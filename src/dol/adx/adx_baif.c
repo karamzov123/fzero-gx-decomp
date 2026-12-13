@@ -84,20 +84,20 @@ typedef struct AdxBasicDecoder {
 extern int ADXPD_GetStat(AdxXpnd *decoder);
 extern s32 memcmp(const void *, const void *, u32);
 
-void fn_80043460(AdxBasicDecoder *d);
-void fn_80043798(AdxBasicDecoder *d);
-unsigned char *fn_80043D34(unsigned char *header, int *rate, int *channels, int *bits,
+void ADXB_ExecOneAiff8(AdxBasicDecoder *d);
+void ADXB_ExecOneAiff16(AdxBasicDecoder *d);
+unsigned char *AIFF_GetInfo(unsigned char *header, int *rate, int *channels, int *bits,
                            int *samples);
 
-void fn_8004342C(AdxBasicDecoder *arg0) {
+void ADXB_ExecOneAiff(AdxBasicDecoder *arg0) {
     if (arg0->field_9A == 1) {
-        fn_80043460(arg0);
+        ADXB_ExecOneAiff8(arg0);
     } else {
-        fn_80043798(arg0);
+        ADXB_ExecOneAiff16(arg0);
     }
 }
 
-void fn_80043460(AdxBasicDecoder *d) {
+void ADXB_ExecOneAiff8(AdxBasicDecoder *d) {
     AdxDecodeParams *dp;
     unsigned char *input;
     unsigned short *pcm, *left, *right;
@@ -133,7 +133,7 @@ void fn_80043460(AdxBasicDecoder *d) {
     }
 }
 
-void fn_80043798(AdxBasicDecoder *d) {
+void ADXB_ExecOneAiff16(AdxBasicDecoder *d) {
     AdxDecodeParams *dp;
     unsigned short *pcm, *left, *right;
     unsigned short *input;
@@ -173,7 +173,7 @@ void fn_80043798(AdxBasicDecoder *d) {
     }
 }
 
-int fn_80043B48(AdxBasicDecoder *d, signed char *input, int length) {
+int ADXB_DecodeHeaderAiff(AdxBasicDecoder *d, signed char *input, int length) {
     short data_length;
     int samples, bits, channels, rate, result;
     signed char *data;
@@ -182,7 +182,7 @@ int fn_80043B48(AdxBasicDecoder *d, signed char *input, int length) {
         data_length = 0;
         result = -1;
     } else {
-        data = (signed char *)fn_80043D34((unsigned char *)input, &rate, &channels, &bits, &samples);
+        data = (signed char *)AIFF_GetInfo((unsigned char *)input, &rate, &channels, &bits, &samples);
         if (data == ((void *)0)) {
             result = -1;
         } else {
@@ -222,7 +222,7 @@ int fn_80043B48(AdxBasicDecoder *d, signed char *input, int length) {
     return data_length;
 }
 
-s32 fn_80043CCC(const u8 *arg0) {
+s32 ADXB_CheckAiff(const u8 *arg0) {
     u32 v0;
     if (memcmp(arg0, "FORM", 4) == 0 &&
         memcmp(arg0 + 8, "AIFF", 4) == 0) {
@@ -233,7 +233,7 @@ s32 fn_80043CCC(const u8 *arg0) {
     return v0;
 }
 
-unsigned char *fn_80043D34(unsigned char *header, int *rate, int *channels, int *bits,
+unsigned char *AIFF_GetInfo(unsigned char *header, int *rate, int *channels, int *bits,
                            int *samples) {
     unsigned char *p;
     unsigned char *end;

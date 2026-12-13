@@ -1,4 +1,7 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "rel/main_rel/part_display.h"
+#include "version.h"
 #include "game/pad.h"
 #include "rel/customize/globals.h"
 #include "rel/main_rel/globals.h"
@@ -287,13 +290,6 @@ typedef struct Vec3 {
     f32 y;
     f32 z;
 } Vec3;
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    Vec3 pos;
-    u32 unk_18[7];
-} Fn3_1FF7C_Camera;
 typedef struct Vec3f {
     f32 x, y, z;
 } Vec3f;
@@ -441,9 +437,6 @@ struct QView {
     u8 pad_F[0x1];
     u8 unk_10;
 };
-struct fn_3_20374_lbl_1_data_1E5C0 {
-u32 unk_0,unk_4,unk_8; f32 unk_C,unk_10,unk_14; u32 unk_18,unk_1C,unk_20,unk_24,unk_28,unk_2C,unk_30;
-};
 typedef struct { u32 id; f32 x,y,z; u32 rest[18]; } Packet23524;
 typedef struct Rgba {
     u8 r, g, b, a;
@@ -511,20 +504,6 @@ typedef struct Light1E5C0 {
     u32 unk_30;
 } Light1E5C0;
 typedef struct {
-    u32 unk_0[3];
-    f32 x;
-    f32 y;
-    f32 z;
-    u32 unk_18[7];
-} fn_3_2C290_Light;
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    fn_3_20B3C_Vec unk_C;
-    u32 unk_18[7];
-} fn_3_20B3C_Camera;
-typedef struct {
     u32 flags;
     u8 pad_4[0x1C];
 } fn_3_2C290_Entry;
@@ -545,21 +524,6 @@ typedef struct {
 struct fn_3_1EFE4_lbl_1_bss_38460 {
     u8 pad_0[0xC];
     u32 unk_C;
-};
-struct fn_3_1EFE4_lbl_1_data_1E5C0 {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    u32 unk_18;
-    u32 unk_1C;
-    u32 unk_20;
-    u32 unk_24;
-    u32 unk_28;
-    u32 unk_2C;
-    u32 unk_30;
 };
 typedef struct { u32 a, b, c; } fn_3_2C73C_Word3;
 struct fn_3_2C73C_Pool {
@@ -723,10 +687,6 @@ typedef struct {
     u8 pad0[0xc];
     fn_3_1F81C_CustomizeManager *manager;
 } fn_3_1F81C_CustomizeRoot;
-struct fn_3_1F958_lbl_1_data_1E5C0 {
- u32 unk_0,unk_4,unk_8; f32 unk_C,unk_10,unk_14;
- u32 unk_18,unk_1C,unk_20,unk_24,unk_28,unk_2C,unk_30;
-};
 struct fn_3_1F958_lbl_801A66A0 {u32 unk_0;};
 struct fn_3_1F958_lbl_1_bss_38460 {u8 pad_0[12]; u32 unk_C;};
 typedef struct Sig_fn_8006F038_Vec3 { f32 x,y,z; } Sig_fn_8006F038_Vec3;
@@ -981,8 +941,6 @@ typedef void (*fn_3_1D338_F_fn_1_495C8)(s32);
 typedef f32 (*fn_3_1D338_F_lbl_8006D188)(s32);
 typedef u8  fn_3_1EC2C_V_lbl_801A66B4[0x4];
 typedef void (*fn_3_1EC2C_F_fn_8006F038)(fn_3_1EC2C_Vec3 *, fn_3_1EC2C_Vec3 *, s16);
-typedef void (*fn_3_1EC2C_F_fn_1_F7870)(Light1E5C0 *);
-typedef s16 (*fn_3_1EC2C_F_fn_1_14F118)(s16, s16);
 typedef u8  fn_3_1F81C_V_lbl_801A66B4[0x4];
 typedef f32 (*fn_3_1F81C_F_lbl_8006D188)(s16);
 typedef void (*fn_3_1F81C_F_fn_1_56018)(s32);
@@ -995,11 +953,9 @@ typedef u32 (*fn_3_1F958_F_mathutil_mtxA_rotate_y)(u32);
 typedef u32 (*fn_3_1F958_F_lbl_8006D784)(u32);
 typedef void (*fn_3_1F958_F_fn_1_151BDC)(void *);
 typedef struct { u8 pad_0[0xC]; u8 *unk_C; }  fn_3_1FF7C_V_lbl_1_bss_38460;
-typedef Fn3_1FF7C_Camera  fn_3_1FF7C_V_lbl_1_data_1E5C0;
 typedef Fn3_1FF7C_Mtx * fn_3_1FF7C_V_lbl_801A6D00;
 typedef f32 (*fn_3_1FF7C_F_lbl_8006D188)(s16);
 typedef void (*fn_3_1FF7C_F_fn_8006F038)(Vec3 *, Vec3 *, s16);
-typedef void (*fn_3_1FF7C_F_fn_1_F7870)(Fn3_1FF7C_Camera *);
 typedef void (*fn_3_1FF7C_F_mathutil_mtxA_rotate_x)(s16);
 typedef void (*fn_3_1FF7C_F_mathutil_mtxA_rotate_y)(s16);
 typedef void (*fn_3_1FF7C_F_fn_1_56018)(s32);
@@ -1010,7 +966,6 @@ typedef void (*fn_3_1FF7C_F_lbl_8006DB74)(Vec3 *);
 typedef void (*fn_3_1FF7C_F_fn_1_151BDC)(void *);
 typedef void (*fn_3_1FF7C_F_lbl_8006DBAC)(Vec3 *);
 typedef CustomizeRoot  fn_3_20374_V_lbl_1_bss_38460;
-typedef struct fn_3_20374_lbl_1_data_1E5C0  fn_3_20374_V_lbl_1_data_1E5C0;
 typedef CustomizeObject * fn_3_20374_V_lbl_801A6D00;
 typedef struct fn_3_2BFB4_lbl_801A66B4  fn_3_20374_V_lbl_801A66B4;
 typedef void (*fn_3_20374_F_fn_3_1B130)(void *data, s16 x, s16 y, Rgba color);
@@ -1033,7 +988,6 @@ typedef s32 (*fn_3_20374_F_fn_3_1EC2C)(u32);
 typedef void (*fn_3_20374_F_fn_3_23724)(u32 arg0, u32 arg1, u32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6);
 typedef u32 (*fn_3_20374_F_fn_3_21300)(u32, u32, u32);
 typedef CustomizeRoot  fn_3_20748_V_lbl_1_bss_38460;
-typedef struct fn_3_20374_lbl_1_data_1E5C0  fn_3_20748_V_lbl_1_data_1E5C0;
 typedef CustomizeObject * fn_3_20748_V_lbl_801A6D00;
 typedef struct fn_3_2BFB4_lbl_801A66B4  fn_3_20748_V_lbl_801A66B4;
 typedef void (*fn_3_20748_F_fn_3_1B130)(void *data, s16 x, s16 y, Rgba color);
@@ -1056,11 +1010,9 @@ typedef s32 (*fn_3_20748_F_fn_3_1EC2C)(u32);
 typedef void (*fn_3_20748_F_fn_3_23724)(u32 arg0, u32 arg1, u32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6);
 typedef u32 (*fn_3_20748_F_fn_3_21300)(u32, u32, u32);
 typedef struct { u8 pad_0[0xC]; u8 *unk_C; }  fn_3_20B3C_V_lbl_1_bss_38460;
-typedef fn_3_20B3C_Camera  fn_3_20B3C_V_lbl_1_data_1E5C0;
 typedef fn_3_20B3C_Mtx * fn_3_20B3C_V_lbl_801A6D00;
 typedef f32 (*fn_3_20B3C_F_lbl_8006D188)(s16);
 typedef void (*fn_3_20B3C_F_fn_8006F038)(fn_3_20B3C_Vec *, fn_3_20B3C_Vec *, s16);
-typedef void (*fn_3_20B3C_F_fn_1_F7870)(fn_3_20B3C_Camera *);
 typedef void (*fn_3_20B3C_F_fn_1_870BC)(void *, s8, void *, s32, u8, f32);
 typedef void (*fn_3_20B3C_F_fn_1_56018)(s32);
 typedef void (*fn_3_20B3C_F_lbl_8006D784)(fn_3_20B3C_Vec *);
@@ -1142,11 +1094,9 @@ typedef u32 (*fn_3_2C164_F_fn_1_134AD4)(void);
 typedef u32 (*fn_3_2C164_F_fn_3_2B778)(s16, u32, u32, u32, u32);
 typedef fn_1_568F8_Pool  fn_3_2C290_V_lbl_1_rodata_28B0;
 typedef fn_3_2C290_Bss38460  fn_3_2C290_V_lbl_1_bss_38460;
-typedef fn_3_2C290_Light  fn_3_2C290_V_lbl_1_data_1E5C0;
 typedef fn_3_2C290_Fx * fn_3_2C290_V_lbl_801A6D00;
 typedef f32 (*fn_3_2C290_F_lbl_8006D188)(s16);
 typedef void (*fn_3_2C290_F_fn_8006F038)(fn_3_2C290_Vec *, fn_3_2C290_Vec *, s16);
-typedef void (*fn_3_2C290_F_fn_1_F7870)(fn_3_2C290_Light *);
 typedef void (*fn_3_2C290_F_mathutil_mtxA_rotate_y)(s16);
 typedef void (*fn_3_2C290_F_fn_1_870BC)(fn_1_568F8_Data *, s8, fn_1_568F8_Data *, s32, u8, f32);
 typedef void (*fn_3_2C290_F_fn_800725DC)(fn_1_568F8_Color);
@@ -1227,10 +1177,6 @@ extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 void fn_3_1F81C(void);
 extern void fn_1_55FF0(f32);
-extern s16 fn_1_14F118(s16, void *);
-extern void fn_1_14DE80(void *, void *, void *, s16, f32);
-extern void fn_1_14E054(void *, fn_3_1EC2C_Vec3 *, s16, f32);
-extern void fn_1_14E198(void *, fn_3_1EC2C_Vec3 *, s16, f32);
 extern void fn_1_870BC(fn_1_568F8_Data *, s8, void *, s32, u8, f32);
 extern void C_MTXOrtho(fn_1_568F8_Mtx44 *, f32, f32, f32, f32, f32, f32);
 extern void fn_800737E4(fn_1_568F8_Mtx44 *, s32);
@@ -1248,11 +1194,8 @@ extern void fn_80072558(void);
 extern void lbl_8006E14C(f32);
 extern void lbl_8006DB74(void *);
 extern void fn_1_151BDC(u32);
-extern void fn_1_14DEA4(void *,void **,void **,s16,f32);
 extern void lbl_8006DAEC(void);
-extern void fn_1_14E078(void *,void *,s16,f32);
 extern void lbl_8006DB30(void);
-extern void fn_1_14E1BC(void *,void *,s16,f32);
 extern void lbl_8006DBAC(void *);
 extern void fn_1_FCFA4(void *);
 extern void fn_1_14E2DC(void *, s16, f32);
@@ -1277,6 +1220,9 @@ extern void fn_1_133DBC(void *);
 extern void fn_1_8D1EC(void *, s32 (*)(u32), void *);
 extern void fn_1_134AD4(void);
 extern u32 fn_1_13ABA8(u32);
+/* The two screen-mode words of fn_1_13ABA8; GFZP01 passes 0x2400/0x2408 in place of 0x2800/0x2810. */
+#define TOOLKIT_B_MODE_A VERSION_SELECT(0x28000000, 0x24000000, 0x28000000)
+#define TOOLKIT_B_MODE_B VERSION_SELECT(0x28100000, 0x24080000, 0x28100000)
 extern void fn_1_138120(void *);
 extern void fn_1_49748(f32);
 extern char * fn_1_14EA74(s32, void *, s16);
@@ -1350,7 +1296,17 @@ extern void fn_80077B04(f32);
 void fn_3_2C290(fn_3_2C290_Arg *arg0);
 extern s16 fn_1_14EF40(s16, s16, s16);
 
-CustomizeMessage lbl_3_data_4648[55] = {
+/* GFZJ01 has no "BOOSTER" row (30) in the message table, so its ids from "Pilot" up are one lower. */
+#define TOOLKIT_B_MSG(id) VERSION_SELECT(id, id, (id) - 1)
+/* ... and the booster label reuses the "BOOST" row. */
+#define TOOLKIT_B_MSG_BOOSTER VERSION_SELECT(30, 30, 29)
+#if VERSION == VERSION_PAL
+#define TOOLKIT_B_EURO(de, fr, es, it) de, fr, es, it
+#else
+#define TOOLKIT_B_EURO(de, fr, es, it) "", "", "", ""
+#endif
+
+CustomizeMessage lbl_3_data_4648[VERSION_SELECT(55, 55, 51)] = {
     {{
         "Really\077\n",
         "",
@@ -1361,18 +1317,12 @@ CustomizeMessage lbl_3_data_4648[55] = {
     }},
     {{
         "YES\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("JA", "OUI", "S\315", "S\354"),
         "\202\315\202\242\n",
     }},
     {{
         "NO\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("NEIN", "NON", "NO", "No"),
         "\202\242\202\242\202\246\n",
     }},
     {{
@@ -1441,234 +1391,149 @@ CustomizeMessage lbl_3_data_4648[55] = {
     }},
     {{
         "Change Parts\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Teile \344ndern", "Changer les\n\351l\351ments", "Cambiar\nm\363dulos", "Cambia pezzi"),
         "\203p\201[\203c\203`\203F\203\223\203W\n",
     }},
     {{
         "Change Color\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Farbe \344ndern", "Changer\nla couleur", "Cambiar\ncolor", "Cambia\ncolore"),
         "\203J\203\211\201[\203`\203F\203\223\203W\n",
     }},
     {{
-        "Attach\nEmblem\n",
-        "",
-        "",
-        "",
-        "",
+        VERSION_SELECT("Attach\nEmblem\n", "Attach\nEmblem\n", "Attach Emblem\n"),
+        TOOLKIT_B_EURO("Abzeichen\nanbringen", "Poser un\nembl\350me", "Colocar\nescudo", "Applica\nsimbolo"),
         "\203G\203\223\203u\203\214\203\200\202\360\223\\\202\351\n",
     }},
     {{
-        "Clear\nRegistration\n",
-        "",
-        "",
-        "",
-        "",
+        VERSION_SELECT("Clear\nRegistration\n", "Clear\nRegistration\n", "Clear Registration\n"),
+        TOOLKIT_B_EURO("Anmeldung\nl\366schen", "Annuler\nl'enregistrement", "Borrar\nregistro", "Cancella\nimmatricolazione"),
         "\223o\230^\203N\203\212\203A\n",
     }},
     {{
         "No Data\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Keine Daten vorhanden", "Aucune donn\351e", "No hay datos.", "Vuoto"),
         "\203f\201[\203^\202\252\202\240\202\350\202\334\202\271\202\361\n",
     }},
     {{
-        "Create and\nRegister an\nOriginal Machine\n",
-        "",
-        "",
-        "",
-        "",
+        VERSION_SELECT("Create and\nRegister an\nOriginal Machine\n", "Create and\nRegister an\nOriginal Machine\n", "Create and Register an Original Machine\n"),
+        TOOLKIT_B_EURO("Gestalte und\nmelde einen\nOriginalgleiter an.", "Cr\351er et\nenregister une\nmachine unique", "Crear y\nregistrar una\nnave original", "Crea e immatricola\nuna Vettura\nOriginale"),
         "\203I\203\212\203W\203i\203\213\203}\203V\203\223\202\360\215\354\220\254\202\265\202\304\223o" "\230^\n",
     }},
     {{
-        "Register a\nPilot-Exclusive\nMachine\n",
-        "",
-        "",
-        "",
-        "",
+        VERSION_SELECT("Register a\nPilot-Exclusive\nMachine\n", "Register a\nPilot-Exclusive\nMachine\n", "Register a Pilot-Exclusive Machine\n"),
+        TOOLKIT_B_EURO("Melde den\nGleiter eines\nPiloten an.\n", "Enregistrer la\nmachine exclusive\nd'un pilote\n", "Registrar una\nnave exclusiva\nde un piloto", "Immatricola una\nVettura Esclusiva"),
         "\203p\203C\203\215\203b\203g\220\352\227p\203}\203V\203\223\202\360\223o\230^\n",
     }},
     {{
-        "Pilot-exclusive machine available!\n",
-        "",
-        "",
-        "",
-        "",
+        VERSION_SELECT("Pilot-exclusive machine available!\n", "Pilot-exclusive machine available!\n", "You can get a pilot-exclusive machine!\n"),
+        TOOLKIT_B_EURO("Gleiter der Piloten erh\344ltlich!", "Machines exclusives disponibles!", "\241Consigue naves de otros pilotos!", "Disponibili Vetture Esclusive!"),
         "\203p\203C\203\215\203b\203g\220\352\227p\203}\203V\203\223\202\360\216\350\202\311\223\374\202" "\352\202\351\202\261\202\306\202\252\202\305\202\253\202\334\202\267\n",
     }},
     {{
-        "Original machine parts available!\n",
-        "",
-        "",
-        "",
-        "",
+        VERSION_SELECT("Original machine parts available!\n", "Original machine parts available!\n", "You can get parts for an original machine!\n"),
+        TOOLKIT_B_EURO("Original-Zubeh\366r erh\344ltlich!", "El\351ments personnalis\351s disponibles!", "\241Consigue m\363dulos originales!", "Disponibili Pezzi Vettura Originali!"),
         "\203I\203\212\203W\203i\203\213\203}\203V\203\223\220\352\227p\203p\201[\203c\202\360\216\350" "\202\311\223\374\202\352\202\351\202\261\202\306\202\252\202\305\202\253\202\334\202\267\n",
     }},
     {{
-        "You can get various items\n",
-        "",
-        "",
-        "",
-        "",
+        VERSION_SELECT("You can get various items\n", "You can get various items\n", "You can get various items!\n"),
+        TOOLKIT_B_EURO("Hier gibt es verschiedene Items!", "Vous pouvez acheter divers articles!", "\241Consigue nuevos objetos!", "Puoi ottenere vari oggetti!"),
         "\202\242\202\353\202\242\202\353\202\310\203A\203C\203e\203\200\202\360\216\350\202\311\223\374" "\202\352\202\351\202\261\202\306\202\252\202\305\202\253\202\334\202\267\n",
     }},
     {{
         "Item\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Items\n", "De nombreux articles F-ZERO.\n", "Art\355culos\n", "Oggetti\n"),
         "\203A\203C\203e\203\200",
     }},
     {{
         "Parts\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Teile\n", "El\351ments\n", "M\363dulos\n", "Pezzi\n"),
         "\203p\201[\203c",
     }},
     {{
         "Body Parts\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Panzerung\n", "Carrosserie\n", "Carrocer\355a\n", "Scocca\n"),
         "\203{\203f\203B\203p\201[\203c",
     }},
     {{
         "Cockpit Parts\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Cockpit\n", "Cockpit\n", "Cabina\n", "Abitacolo"),
         "\203R\203b\203N\203s\203b\203g\203p\201[\203c",
     }},
     {{
         "Booster Parts\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Turbo\n", "Booster\n", "Propulsi\363n\n", "Turbo\n"),
         "\203u\201[\203X\203^\201[\203p\201[\203c",
     }},
     {{
         "BODY",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Panzerung", "Carrosserie", "Carrocer\355a", "Scocca"),
         "\203{\203f\203B",
     }},
     {{
         "GRIP",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Haftung", "Adh\351rence", "Agarre", "Tenuta"),
         "\203O\203\212\203b\203v",
     }},
     {{
         "COCKPIT",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Cockpit", "Cockpit", "Cabina", "Abitacolo"),
         "\203R\203b\203N\203s\203b\203g",
     }},
     {{
         "BOOST",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Turbo", "Booster", "Turbo", "Turbo"),
         "\203u\201[\203X\203^\201[",
     }},
+#if VERSION != VERSION_JPN
     {{
         "BOOSTER",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Turbo", "Booster", "Turbo", "Turbo"),
         "\203u\201[\203X\203^\201[",
     }},
+#endif
     {{
         "Pilot\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Pilot\n", "Pilote\n", "Piloto\n", "Pilota\n"),
         "\203p\203C\203\215\203b\203g",
     }},
     {{
-        "Weight\n",
-        "",
-        "",
-        "",
-        "",
+        VERSION_SELECT("Weight\n", "Weight", "Weight\n"),
+        TOOLKIT_B_EURO("Gewicht", "Poids", "Peso", "Peso"),
         "\217d\227\312",
     }},
     {{
         "Strength",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("H\344rte", "R\351sistance", "Solidez", "Resistenza"),
         "\220\253\224\\",
     }},
     {{
         "Ticket\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Tickets", "Tickets", "Billetes", "Biglietti"),
         "\203`\203P\203b\203g",
     }},
     {{
         "R",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("R", "R", "R", "R"),
         "R",
     }},
     {{
         "G",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("G", "V", "V", "V"),
         "G",
     }},
     {{
         "B",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("B", "B", "A", "A"),
         "B",
     }},
     {{
         "Select a Pilot",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("W\344hle einen Piloten!", "S\351lectionner un pilote.", "Elige un piloto.", "Seleziona pilota."),
         "\203p\203C\203\215\203b\203g\202\360\221I\202\361\202\305\202\255\202\276\202\263\202\242\201B",
     }},
     {{
         "Select Parts",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("W\344hle Teile!", "S\351lectionnez les \351l\351ments.", "Elige los m\363dulos.", "Seleziona pezzi."),
         "\203p\201[\203c\202\360\221I\202\361\202\305\202\255\202\276\202\263\202\242\201B",
     }},
     {{
@@ -1689,18 +1554,12 @@ CustomizeMessage lbl_3_data_4648[55] = {
     }},
     {{
         "Registering a pilot-specific machine. ",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Anmeldung eines Piloten-Gleiters.", "Enregistrement de la machine d'un pilote.", "Registra la nave de un piloto.", "Immatricolazione Vettura Esclusiva."),
         "\203p\203C\203\215\203b\203g\220\352\227p\203}\203V\203\223\202\360\223o\230^\202\265\202\334" "\202\267\201B",
     }},
     {{
         "You can register Garage Data for up to four machines. ",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Du kannst bis zu vier Gleiter in deinem Fuhrpark anmelden.", "Jusqu'\340 4 machines peuvent \352tre enregistr\351es dans les donn\351es du garage.", "Puedes registrar hasta cuatro naves en el garaje.", "Puoi immatricolare fino a quattro vetture nei dati garage."),
         "\203K\203\214\201[\203W\203f\201[\203^\202\3114\221\344\202\334\202\305\203}\203V\203\223\202" "\360\223o\230^\202\305\202\253\202\334\202\267\201B",
     }},
     {{
@@ -1713,50 +1572,32 @@ CustomizeMessage lbl_3_data_4648[55] = {
     }},
     {{
         "You can change part colors. ",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Die Farbe der Gleiterteile kann ver\344ndert werden.", "Vous pouvez modifier la couleur des \351l\351ments.", "Puedes cambiar el color de los m\363dulos.", "Puoi cambiare i colori dei pezzi."),
         "\203p\201[\203c\202\314\220F\202\360\225\317\202\246\202\351\202\261\202\306\202\252\202\305\202" "\253\202\334\202\267\201B",
     }},
     {{
         "Garage",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Fuhrpark", "Garage", "Garaje", "Garage"),
         "\203K\203\214\201[\203W",
     }},
     {{
         "Emblem Editor",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Abzeichen-Editor", "Editeur d'embl\350me", "Editor de escudos", "Editor simbolo"),
         "\203G\203\223\203u\203\214\203\200\203G\203f\203B\203^",
     }},
     {{
         "F-ZERO Shop",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("F-ZERO Shop", "Magasin F-ZERO", "Tienda F-ZERO", "Negozio F-ZERO"),
         "F-ZERO\203V\203\207\203b\203v",
     }},
     {{
-        "Use c0x83ad or c0x83b5 to select. ",
-        "",
-        "",
-        "",
-        "",
+        VERSION_SELECT("Use c0x83ad or c0x83b5 to select. ", "Use c0x83ad or c0x83b5 to select. ", "Select Custommode"),
+        TOOLKIT_B_EURO("Dr\374cke c0x83ad oder c0x83b5 f\374r die Auswahl.", "Utilisez c0x83ad ou c0x83b5 pour choisir.", "Elige una opci\363n con c0x83ad o c0x83b5.", "Usa c0x83ad o c0x83b5 per scegliere."),
         "c0x83ad\202\251c0x83b5\202\305\215\200\226\332\202\360\221I\202\361\202\305\202\255\202\276\202" "\263\202\242\201B",
     }},
     {{
         "There is no item",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Es gibt kein Item.", "Aucun objet.", "No hay ning\372n objeto.", "Non c'\350 alcun oggetto."),
         "\203A\203C\203e\203\200\202\3151\202\302\202\340\202\240\202\350\202\334\202\271\202\361\n",
     }},
     {{
@@ -1767,62 +1608,52 @@ CustomizeMessage lbl_3_data_4648[55] = {
         "Help Mssage",
         "\203w\203\213\203v\203\201\203b\203Z\201[\203W",
     }},
+#if VERSION != VERSION_JPN
     {{
         "Accessing the Memory Card",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Zugriff auf die Memory Card (Speicherkarte)", "Acc\350s \340 la Memory Card (carte m\351moire)", "Accediendo a la Memory Card (tarjeta de memoria)", "Accesso alla Memory Card (Scheda Memoria)"),
         "\203\201\203\202\203\212\201[\203J\201[\203h\202\311\203A\203N\203Z\203X\222\206\202\305\202\267" "\201B   ",
     }},
     {{
         "in Slot A.",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("in Steckplatz A.", "dans le Slot A.", "de la Ranura A.", "nello Slot A"),
         "",
     }},
     {{
         "in Slot B.",
+        TOOLKIT_B_EURO("in Steckplatz B.", "dans le Slot B.", "de la Ranura B.", "nello Slot B"),
         "",
-        "",
-        "",
-        "",
-        ""
-    }},
+    }}
+#endif
 };
 
 Obj_3_bss_A2460 lbl_3_bss_A2460;
 Obj_3_bss_A2468 lbl_3_bss_A2468;
 
-/* WARNING: compiler-diff device, not original code: layout stub. Retail .rodata 0x768..0x77B (0.7f and four
-   marker colours) precedes every literal of fn_3_1C278 and nothing in this TU loads it in that order: most
-   likely stripped static helpers stood here (the light turn mirrors the one in fn_3_1EC2C). */
+/* Loads the scene light turned 45 degrees about the vertical axis. */
 static void toolkit_b_turn_light(void) {
-    fn_3_2C290_Light light;
+    Light1E5C0 *src;
+    Light1E5C0 light;
+    f32 k;
     f32 a;
     f32 b;
 
-    light = *(fn_3_2C290_Light *)&lbl_1_data_1E5C0;
-    a = light.x * 0.7f;
-    b = light.y * 0.7f;
-    light.x = a - b;
-    light.y = a + b;
+    src = (Light1E5C0 *)&lbl_1_data_1E5C0;
+    k = 0.7f;
+    a = src->unk_C * k;
+    b = src->unk_10 * k;
+    light = *src;
+    light.unk_C = a - b;
+    light.unk_10 = a + b;
+    light.unk_14 = src->unk_14;
     fn_1_F7870(&light);
 }
 
-static void toolkit_b_marker_colors(FontColor *colors) {
-    FontColor white = {0xFF, 0xFF, 0xFF, 0x00};
-    FontColor yellow = {0xFF, 0xFF, 0x00, 0x00};
-    FontColor red = {0xFF, 0x00, 0x00, 0x00};
-    FontColor blue = {0x00, 0x00, 0xFF, 0x00};
-
-    colors[0] = white;
-    colors[1] = yellow;
-    colors[2] = red;
-    colors[3] = blue;
-}
+/* Unknown retail object: .rodata 0x76C..0x77B holds four marker colours that no code in this TU reads. */
+const GXColor lbl_3_rodata_76C = {0xFF, 0xFF, 0xFF, 0x00};
+const GXColor lbl_3_rodata_770 = {0xFF, 0xFF, 0x00, 0x00};
+const GXColor lbl_3_rodata_774 = {0xFF, 0x00, 0x00, 0x00};
+const GXColor lbl_3_rodata_778 = {0x00, 0x00, 0xFF, 0x00};
 Obj_3_bss_A2460 lbl_3_bss_A248C;
 s16 lbl_3_bss_A2494;
 fn_3_2C73C_Vec lbl_3_bss_A2498;
@@ -1832,6 +1663,31 @@ fn_3_2C73C_Src lbl_3_bss_A24B0;
 /* Sprite packet as used here: the word at 0x50 carries the colour pointer. */
 
 /* 16-byte records of lbl_3_bss_6D8C0, viewed from their field at +8. */
+
+/* The stat labels of the machine list. GFZP01 indexes them by the language (the Japanese setting shows
+   the English column) and prints them through fn_1_4CF3C with a width; the weight line becomes
+   "%s %4dkg" and calls the four-scale gauge fn_1_136E04. */
+#if VERSION == VERSION_PAL
+extern void fn_1_4CF3C(f32 x, const char *format, ...);
+extern void fn_1_136E04(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, FontVertexCallback arg8);
+#define TOOLKIT_B_PRINT(text, width) fn_1_4CF3C((width), (text))
+#define TOOLKIT_B_NAME_X 446.0f
+#define TOOLKIT_B_LABEL_X 390.0f
+#define TOOLKIT_B_LABEL_SCALE 0.40625f
+#define TOOLKIT_B_LABEL(row) fn_1_4CF3C(54.0f, fn_3_2B750((row), mode == 5 ? 0 : mode))
+#define TOOLKIT_B_WEIGHT(level) \
+    fn_1_4AE0C("%s %4dkg\n", fn_3_2B750(TOOLKIT_B_MSG(0x20), mode), (level)); \
+    fn_1_136E04(100.0f, 13.0f, 118.0f, alpha, (level), 300, 381, 2, color)
+#else
+#define TOOLKIT_B_PRINT(text, width) fn_1_4AE0C(text)
+#define TOOLKIT_B_NAME_X 441.0f
+#define TOOLKIT_B_LABEL_X 395.0f
+#define TOOLKIT_B_LABEL_SCALE 0.48749998f
+#define TOOLKIT_B_LABEL(row) fn_1_4AE0C(fn_3_2B750((row), 0))
+#define TOOLKIT_B_WEIGHT(level) \
+    fn_1_4AE0C("Weight %4dkg\n", (level)); \
+    fn_1_136714(100.0f, 13.0f, alpha, (level), 300, 381, 2, color)
+#endif
 
 void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha) {
     char text[0x40];
@@ -1850,7 +1706,10 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
     }
 
     mode = lbl_3_bss_F0.unk_A;
-    if (lbl_3_bss_F0.unk_A == 5) {
+#if VERSION != VERSION_JPN
+    if (lbl_3_bss_F0.unk_A == 5)
+#endif
+    {
         fn_1_49410();
         fn_1_495FC();
         fn_1_495B0(0x80000000);
@@ -1866,7 +1725,9 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
         fn_1_4AE0C("%s\n", fn_1_14FEAC(a, b, c, text, mode));
     }
 
+#if VERSION != VERSION_JPN
     fn_1_49410();
+#endif
     fn_1_495C8(9);
     fn_1_494DC(0x23);
     fn_1_4962C();
@@ -1894,12 +1755,12 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
     }
     fn_1_495A0(alpha);
 
-    fn_1_496FC(441.0f, 332.0f);
+    fn_1_496FC(TOOLKIT_B_NAME_X, 332.0f);
     table = (fn_3_1C278_Fn3_1C278_Entry *)((u8 *)&lbl_3_bss_6D8C0 + 8);
     fn_1_4AE0C("%s\n", fn_1_14EE00(table[a].name, text, mode));
-    fn_1_496FC(441.0f, 345.0f);
+    fn_1_496FC(TOOLKIT_B_NAME_X, 345.0f);
     fn_1_4AE0C("%s\n", fn_1_14EE00(table[c].name, text, mode));
-    fn_1_496FC(441.0f, 358.0f);
+    fn_1_496FC(TOOLKIT_B_NAME_X, 358.0f);
     fn_1_4AE0C("%s\n", fn_1_14EE00(table[b].name, text, mode));
 
     count = fn_1_14EF40(a, b, c);
@@ -1910,17 +1771,17 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
     fn_1_495B0(0x80000000);
     fn_1_4965C(2);
     fn_1_4954C(100.0f);
-    fn_1_4955C(0.48749998f, 0.5416667f);
+    fn_1_4955C(TOOLKIT_B_LABEL_SCALE, 0.5416667f);
     if (color != NULL) {
         fn_1_49738(color);
     }
     fn_1_495A0(alpha);
-    fn_1_496FC(395.0f, 331.0f);
-    fn_1_4AE0C(fn_3_2B750(0x1A, 0));
-    fn_1_496FC(395.0f, 345.0f);
-    fn_1_4AE0C(fn_3_2B750(0x1D, 0));
-    fn_1_496FC(395.0f, 359.0f);
-    fn_1_4AE0C(fn_3_2B750(0x1B, 0));
+    fn_1_496FC(TOOLKIT_B_LABEL_X, 331.0f);
+    TOOLKIT_B_LABEL(0x1A);
+    fn_1_496FC(TOOLKIT_B_LABEL_X, 345.0f);
+    TOOLKIT_B_LABEL(0x1D);
+    fn_1_496FC(TOOLKIT_B_LABEL_X, 359.0f);
+    TOOLKIT_B_LABEL(0x1B);
 
     packet = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
     packet.image = 0x8903;
@@ -1946,8 +1807,7 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
         fn_1_49738(color);
     }
     fn_1_495A0(alpha);
-    fn_1_4AE0C("Weight %4dkg\n", count);
-    fn_1_136714(100.0f, 13.0f, alpha, count, 300, 381, 2, color);
+    TOOLKIT_B_WEIGHT(count);
 
     icon = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
     icon.image = 0x890F;
@@ -2025,7 +1885,10 @@ void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
 
     mode = lbl_3_bss_F0.unk_A;
     if (id == -1) {
-        if (lbl_3_bss_F0.unk_A == 5) {
+#if VERSION != VERSION_JPN
+        if (lbl_3_bss_F0.unk_A == 5)
+#endif
+        {
             fn_1_49410();
             fn_1_495FC();
             fn_1_495B0(0x80000000);
@@ -2055,7 +1918,10 @@ void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
             0x4900,
         };
 
-        if (lbl_3_bss_F0.unk_A == 5) {
+#if VERSION != VERSION_JPN
+        if (lbl_3_bss_F0.unk_A == 5)
+#endif
+        {
             fn_1_49410();
             fn_1_495FC();
             fn_1_495B0(0x80000000);
@@ -2104,13 +1970,13 @@ void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
         fn_1_495A0(alpha);
 
         SWAP_KIND(lbl_1_data_416B8[idx][0])
-        fn_1_496FC(441.0f, 331.0f);
+        fn_1_496FC(TOOLKIT_B_NAME_X, 331.0f);
         fn_1_4AE0C("%s\n", fn_1_14EE00(kind, text, mode));
         SWAP_KIND(lbl_1_data_416B8[idx][1])
-        fn_1_496FC(441.0f, 345.0f);
+        fn_1_496FC(TOOLKIT_B_NAME_X, 345.0f);
         fn_1_4AE0C("%s\n", fn_1_14EE00(kind, text, mode));
         SWAP_KIND(lbl_1_data_416B8[idx][2])
-        fn_1_496FC(441.0f, 359.0f);
+        fn_1_496FC(TOOLKIT_B_NAME_X, 359.0f);
         fn_1_4AE0C("%s\n", fn_1_14EE00(kind, text, mode));
 
         fn_1_49410();
@@ -2123,12 +1989,12 @@ void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
             fn_1_49738(color);
         }
         fn_1_495A0(alpha);
-        fn_1_496FC(395.0f, 331.0f);
-        fn_1_4AE0C(fn_3_2B750(0x1A, 0));
-        fn_1_496FC(395.0f, 345.0f);
-        fn_1_4AE0C(fn_3_2B750(0x1D, 0));
-        fn_1_496FC(395.0f, 359.0f);
-        fn_1_4AE0C(fn_3_2B750(0x1B, 0));
+        fn_1_496FC(TOOLKIT_B_LABEL_X, 331.0f);
+        TOOLKIT_B_LABEL(0x1A);
+        fn_1_496FC(TOOLKIT_B_LABEL_X, 345.0f);
+        TOOLKIT_B_LABEL(0x1D);
+        fn_1_496FC(TOOLKIT_B_LABEL_X, 359.0f);
+        TOOLKIT_B_LABEL(0x1B);
 
         BAR(0x8903, 320.0f, 362.0f, 200.0f, 10)
 
@@ -2143,8 +2009,7 @@ void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
             fn_1_49738(color);
         }
         fn_1_495A0(alpha);
-        fn_1_4AE0C("Weight %4dkg\n", level);
-        fn_1_136714(100.0f, 13.0f, alpha, level, 300, 381, 2, color);
+        TOOLKIT_B_WEIGHT(level);
 
         icon = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
         icon.image = 0x890F;
@@ -2207,8 +2072,6 @@ void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
         sprite.color.b = 80.0f + 80.0f * TOOLKIT_B_PULSE();                   \
     } while (0)
 
-#pragma opt_propagation off
-
 /* Colours of the unlit slot markers drawn by fn_3_1D338. */
 static const GXColor toolkit_b_dim_color0 = {0, 0, 0, 0};
 static const GXColor toolkit_b_dim_color1 = {0, 0, 0, 0};
@@ -2217,7 +2080,7 @@ static const GXColor toolkit_b_dim_color3 = {0, 0, 0, 0};
 static const GXColor toolkit_b_dim_color4 = {0, 0, 0, 0};
 static const GXColor toolkit_b_dim_color5 = {0, 0, 0, 0};
 
-static inline f32 fn_3_1D338_operand(f32 right, f32 left) { return left * right; }
+#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
 void fn_3_1D338(s16 kind) {
     struct fn_3_1D338_sprite sprite;
@@ -2225,9 +2088,6 @@ void fn_3_1D338(s16 kind) {
     f32 f31;
     f32 f30;
     f32 f29;
-    f32 v;
-    f32 w;
-    f32 clamped;
     f32 lab_t0;
 
     v29 = 640;
@@ -2242,18 +2102,9 @@ void fn_3_1D338(s16 kind) {
         (lbl_3_bss_F0.unk_24 & 0x20000000)) {
         if (lbl_3_bss_F0.unk_2A < 8.0f) {
             f29 = 8.0f;
-            {
-                f32 product = ((((s16)v29 * (f32)lbl_3_bss_F0.unk_2A)));
-                product *= ((0.125f));
-                v = product;
-            }
-clamped = 8.0f;
-clamped = (v < clamped) ? clamped : ((v > ( (s16)v29)) ? ( (s16)v29) : v);
-f30 = clamped;
+            f30 = CLAMP((s16)v29 * (f32)lbl_3_bss_F0.unk_2A / 8.0f, 8.0f, (s16)v29);
         } else if (lbl_3_bss_F0.unk_2A < 16) {
-            v = fn_3_1D338_operand((0.125f), ((62.0f * (lbl_3_bss_F0.unk_2A - 8.0f))));
-clamped = (v < ( 8.0f)) ? ( 8.0f) : ((v > ( 62.0f)) ? ( 62.0f) : v);
-f29 = clamped;
+            f29 = CLAMP(62.0f * (lbl_3_bss_F0.unk_2A - 8.0f) / 8.0f, 8.0f, 62.0f);
             f30 = (s16)v29;
         } else {
             f29 = 62.0f;
@@ -2262,15 +2113,11 @@ f29 = clamped;
     } else if ((lbl_3_bss_F0.unk_24 & 0x80000000) &&
                (lbl_3_bss_F0.unk_24 & 0x10000000)) {
         if (lbl_3_bss_F0.unk_2A < 8.0f) {
-            v = 62.0f * (1.0f - (lbl_3_bss_F0.unk_2A / 8.0f));
-clamped = (v < ( 8.0f)) ? ( 8.0f) : ((v > ( 62.0f)) ? ( 62.0f) : v);
-f29 = clamped;
+            f29 = CLAMP(62.0f * (1.0f - lbl_3_bss_F0.unk_2A / 8.0f), 8.0f, 62.0f);
             f30 = (s16)v29;
         } else if (lbl_3_bss_F0.unk_2A < 16) {
             f29 = 8.0f;
-            v = (s16)v29 * (1.0f - ((lbl_3_bss_F0.unk_2A - 8.0f) / 8.0f));
-clamped = (v < ( 8.0f)) ? ( 8.0f) : ((v > ( (s16)v29)) ? ( (s16)v29) : v);
-f30 = clamped;
+            f30 = CLAMP((s16)v29 * (1.0f - (lbl_3_bss_F0.unk_2A - 8.0f) / 8.0f), 8.0f, (s16)v29);
         } else {
             f30 = 8.0f;
             f29 = 8.0f;
@@ -2331,6 +2178,20 @@ f30 = clamped;
         fn_1_49410();
         ((fn_3_1D338_F_fn_1_495C8)fn_1_495C8)(9);
         fn_1_4955C(0.6666666865348816f, 0.6666666865348816f);
+#if VERSION == VERSION_JPN
+        switch (lbl_3_bss_F0.unk_A) {
+        case 5:
+            break;
+        case 0:
+        default:
+            fn_1_49590(0.5f);
+            fn_1_4955C(0.46666666865348816f, 0.6666666865348816f);
+            break;
+        }
+        fn_1_496FC(180.0f, 215.0f);
+        fn_1_4954C(80.0f);
+        fn_1_4955C(0.6078431606292725f, 0.6078431606292725f);
+#else
         switch (lbl_3_bss_F0.unk_A) {
         case 5:
             fn_1_4955C(0.6078431606292725f, 0.6078431606292725f);
@@ -2345,6 +2206,7 @@ f30 = clamped;
         }
         fn_1_496FC(180.0f, 215.0f);
         fn_1_4954C(80.0f);
+#endif
         if (!fn_1_A5DC4()) {
             fn_1_49738(fn_3_240DC);
         } else {
@@ -2428,8 +2290,16 @@ f30 = clamped;
         switch (lbl_3_bss_F0.unk_A) {
         case 5:
             break;
+#if VERSION == VERSION_PAL
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+#else
         case 0:
         default:
+#endif
             fn_1_49590(0.5f);
             fn_1_4955C(0.46666666865348816f, 0.6666666865348816f);
             break;
@@ -2444,7 +2314,7 @@ f30 = clamped;
         if (kind == 2) {
             fn_1_495A0(0.20000000298023224f);
         }
-        fn_1_4AE0C(fn_3_2B750(11, lbl_3_bss_F0.unk_A));
+        TOOLKIT_B_PRINT(fn_3_2B750(11, lbl_3_bss_F0.unk_A), 133.0f);
         if (!fn_1_A5DC4()) {
             fn_1_49738(fn_3_240DC);
         } else {
@@ -2455,7 +2325,7 @@ f30 = clamped;
         if (kind == 2) {
             fn_1_495A0(0.20000000298023224f);
         }
-        fn_1_4AE0C(fn_3_2B750(12, lbl_3_bss_F0.unk_A));
+        TOOLKIT_B_PRINT(fn_3_2B750(12, lbl_3_bss_F0.unk_A), 133.0f);
         if (!fn_1_A5DC4()) {
             fn_1_49738(fn_3_240DC);
         } else {
@@ -2464,7 +2334,7 @@ f30 = clamped;
         fn_1_496FC(400.0f, 216.0f);
         fn_1_4954C(80.0f);
         fn_1_495A0(1.0f);
-        fn_1_4AE0C(fn_3_2B750(13, lbl_3_bss_F0.unk_A));
+        TOOLKIT_B_PRINT(fn_3_2B750(13, lbl_3_bss_F0.unk_A), 133.0f);
         if (!fn_1_A5DC4()) {
             fn_1_49738(fn_3_240DC);
         } else {
@@ -2473,11 +2343,9 @@ f30 = clamped;
         fn_1_496FC(550.0f, 216.0f);
         fn_1_4954C(80.0f);
         fn_1_495A0(1.0f);
-        fn_1_4AE0C(fn_3_2B750(14, lbl_3_bss_F0.unk_A));
+        TOOLKIT_B_PRINT(fn_3_2B750(14, lbl_3_bss_F0.unk_A), 133.0f);
     }
 }
-
-#pragma opt_propagation reset
 
 #undef SETUP_SPRITE
 #undef SET_COLOR
@@ -2493,12 +2361,7 @@ static inline void set_target(void) {
 }
 
 s32 fn_3_1EC2C(void) {
-    Light1E5C0 *src;
     Entry7E6F0 *entry;
-    Light1E5C0 light;
-    f32 k;
-    f32 a;
-    f32 b;
 
     entry = &(*(Entry7E6F0 (*)[])&lbl_3_bss_7E6F0)[((Bss20 *)&lbl_3_bss_20)->unk_C2];
     fn_80008BEC(&((BssA2468 *)&lbl_3_bss_A2468)->unk_4, 0, 12);
@@ -2508,15 +2371,7 @@ s32 fn_3_1EC2C(void) {
     ((fn_3_1EC2C_F_fn_8006F038)fn_8006F038)(&((BssA2468 *)&lbl_3_bss_A2468)->unk_4, &((BssA2468 *)&lbl_3_bss_A2468)->unk_10, 0);
     lbl_8006DCDC();
 
-    src = &(*(Light1E5C0 *)&lbl_1_data_1E5C0);
-    k = 0.7f;
-    a = src->unk_C * k;
-    b = src->unk_10 * k;
-    light = *src;
-    light.unk_C = a - b;
-    light.unk_10 = a + b;
-    light.unk_14 = src->unk_14;
-    ((fn_3_1EC2C_F_fn_1_F7870)fn_1_F7870)(&light);
+    toolkit_b_turn_light();
 
     lbl_8006DCA4();
     lbl_8006E0B4(0.0f, -0.5f, 0.0f);
@@ -2529,21 +2384,21 @@ s32 fn_3_1EC2C(void) {
     fn_1_55FF0(lbl_3_bss_18 / 10.0f);
 
     {
-    u32 out1 = 0;
-    u32 out0 = 0;
+    void *out1 = 0;
+    void *out0 = 0;
     fn_3_1EC2C_Vec3 color = {0.0f, 0.0f, 0.0f};
     s16 kind = entry->unk_2;
     switch (kind) {
     case 0:
-        fn_1_14DE80(&(*(u8 (*)[])&lbl_3_bss_6DE20)[((fn_3_1EC2C_F_fn_1_14F118)fn_1_14F118)(entry->unk_0, kind) * 0xA20], &out1, &out0,
+        fn_1_14DE80(&(*(u8 (*)[])&lbl_3_bss_6DE20)[fn_1_14F118(entry->unk_0, kind) * 0xA20], &out1, &out0,
                     lbl_3_bss_20848, 1.0f);
         break;
     case 1:
-        fn_1_14E054(&(*(u8 (*)[])&lbl_3_bss_6DE20)[((fn_3_1EC2C_F_fn_1_14F118)fn_1_14F118)(entry->unk_0, kind) * 0xA20], &color,
+        fn_1_14E054(&(*(u8 (*)[])&lbl_3_bss_6DE20)[fn_1_14F118(entry->unk_0, kind) * 0xA20], &color,
                     lbl_3_bss_20848, 1.0f);
         break;
     case 2:
-        fn_1_14E198(&(*(u8 (*)[])&lbl_3_bss_6DE20)[((fn_3_1EC2C_F_fn_1_14F118)fn_1_14F118)(entry->unk_0, kind) * 0xA20], &color,
+        fn_1_14E198(&(*(u8 (*)[])&lbl_3_bss_6DE20)[fn_1_14F118(entry->unk_0, kind) * 0xA20], &color,
                     lbl_3_bss_20848, 1.0f);
         break;
     }
@@ -2552,11 +2407,7 @@ s32 fn_3_1EC2C(void) {
 }
 
 s32 fn_3_1EFE4(void) {
-    struct fn_3_1EFE4_lbl_1_data_1E5C0 *p_lbl_1_data_1E5C0;
     void *v0;
-    u32 v1, v2, v3, v4;
-    f32 v5, v6, v7;
-    f32 v9, v10;
     f32 v17;
     u32 v18;
     s16 v23;
@@ -2576,7 +2427,6 @@ s32 fn_3_1EFE4(void) {
     u32 v44;
     s16 part;
     f32 t28;
-    struct fn_3_1EFE4_lbl_1_data_1E5C0 loc_20;
     u32 loc_14[3];
     u32 loc_8[3];
     v0 = ((u8 *)&lbl_3_bss_7E084 + (*(s16 *)((u8 *)&lbl_3_bss_20 + 0xc2) * 10));
@@ -2592,17 +2442,7 @@ s32 fn_3_1EFE4(void) {
     }
     fn_8006F038( (Vec3 *)((fn_3_1EFE4_Sig_fn_8006F038_Vec3 *)((u8 *)&lbl_3_bss_A2468 + 4)), (Vec3 *)((fn_3_1EFE4_Sig_fn_8006F038_Vec3 *)((u8 *)&lbl_3_bss_A2468 + 16)), 0);
     lbl_8006DCDC();
-    v5 = 0.7f;
-    p_lbl_1_data_1E5C0 = &(*((struct fn_3_1EFE4_lbl_1_data_1E5C0 *)&lbl_1_data_1E5C0));
-    v6 = p_lbl_1_data_1E5C0->unk_C * v5;
-    v7 = p_lbl_1_data_1E5C0->unk_10 * v5;
-    v9 = v6 - v7;
-    v10 = v6 + v7;
-    loc_20 = *p_lbl_1_data_1E5C0;
-    loc_20.unk_C = v9;
-    loc_20.unk_10 = v10;
-    loc_20.unk_14 = p_lbl_1_data_1E5C0->unk_14;
-    fn_1_F7870(&loc_20);
+    toolkit_b_turn_light();
     lbl_8006DCA4();
     v17 = 0.0f;
     lbl_8006E0B4(v17, -0.5f, v17);
@@ -2731,12 +2571,6 @@ static inline f32 uint_float(u32 x, f64 bias) {
  return (v.d-bias);
 }
 
-#pragma force_active on
-
-/* Preserve the shared retail literal-pool order; volatile keeps these primer reads. */
-
-#pragma force_active reset
-
 int fn_3_1F958(void) {
  u8 *v25;
  u32 v23;
@@ -2748,22 +2582,14 @@ int fn_3_1F958(void) {
  u8 *key1;
  u8 *key2;
  u8 *entry;
- struct fn_3_1F958_lbl_1_data_1E5C0 *p_lbl_1_data_1E5C0;
  s32 i;
  s16 v0;
  s32 enabled;
  s32 flag;
- f32 v6;
- f32 v7;
- f32 v8;
- f32 v10;
- f32 v11;
- u32 v12,v13,v14,v15,v16,v17;
  f32 v18;
  u32 v19;
  f32 amount,alpha;
  f32 matrix[12];
- struct fn_3_1F958_lbl_1_data_1E5C0 loc_28;
  void *part1,*part2;
  v0=lbl_3_bss_F0.unk_8;
  v1=lbl_3_bss_F0.unk_6;
@@ -2779,14 +2605,7 @@ int fn_3_1F958(void) {
  }
  ((fn_3_1F958_F_fn_8006F038)fn_8006F038)((fn_3_1F958_Sig_fn_8006F038_Vec3 *)((u8 *)&lbl_3_bss_A2468+4),(fn_3_1F958_Sig_fn_8006F038_Vec3 *)((u8 *)&lbl_3_bss_A2468+16),0);
  lbl_8006DCDC();
- v6=0.7f;
- p_lbl_1_data_1E5C0=(struct fn_3_1F958_lbl_1_data_1E5C0 *)&(*(struct fn_3_1F958_lbl_1_data_1E5C0 *)&lbl_1_data_1E5C0);
- v7=p_lbl_1_data_1E5C0->unk_C*v6;
- v8=p_lbl_1_data_1E5C0->unk_10*v6;
- v10=v7-v8;v11=v7+v8;
- loc_28=*p_lbl_1_data_1E5C0;
- loc_28.unk_C=v10;loc_28.unk_10=v11;loc_28.unk_14=p_lbl_1_data_1E5C0->unk_14;
- fn_1_F7870(&loc_28);
+    toolkit_b_turn_light();
  lbl_8006DCA4();
  v18=0.0f;
  lbl_8006E0B4(v18,-0.5f,v18);
@@ -2855,11 +2674,6 @@ int fn_3_1F958(void) {
 
 s32 fn_3_1FF7C(void) {
     Obj_3_bss_F0 *state = &lbl_3_bss_F0;
-    Fn3_1FF7C_Camera cam;
-    Fn3_1FF7C_Camera *src;
-    f32 k;
-    f32 x;
-    f32 y;
     Fn3_1FF7C_Entry *entries;
     Fn3_1FF7C_Model *model;
     s16 i;
@@ -2880,15 +2694,7 @@ s32 fn_3_1FF7C(void) {
     ((fn_3_1FF7C_F_fn_8006F038)fn_8006F038)((Vec3 *)&lbl_3_bss_A2468.pad_0[4], (Vec3 *)&lbl_3_bss_A2468.pad_0[0x10], 0);
 
     lbl_8006DCDC();
-    src = &(*(fn_3_1FF7C_V_lbl_1_data_1E5C0 *)&lbl_1_data_1E5C0);
-    k = 0.7f;
-    x = src->pos.x * k;
-    y = src->pos.y * k;
-    cam = *src;
-    cam.pos.x = x - y;
-    cam.pos.y = x + y;
-    cam.pos.z = src->pos.z;
-    ((fn_3_1FF7C_F_fn_1_F7870)fn_1_F7870)(&cam);
+    toolkit_b_turn_light();
 
     lbl_8006DCA4();
     lbl_8006E0B4(0.0f, -0.5f, 0.0f);
@@ -2922,15 +2728,13 @@ s32 fn_3_1FF7C(void) {
 }
 
 s32 fn_3_20374(struct fn_3_20374_Arg0 *arg0) {
-struct fn_3_20374_lbl_1_data_1E5C0 *p_lbl_1_data_1E5C0;
 Entry *v14,*v16;
 s16 v13,v15,v17;
 s32 v20;
 u32 v19,v28,v25;
-f32 v1,v2,v3,v18;
+f32 v18;
 
 f32 loc_54[12];
-struct fn_3_20374_lbl_1_data_1E5C0 loc_20;
 struct fn_3_20374_Arg0 loc_14;
 f32 loc_8[3];
 loc_14=*arg0;
@@ -2939,15 +2743,7 @@ fn_80008BEC(&lbl_3_bss_A2468.pad_0[16],0,12);
 lbl_3_bss_A2468.unk_14=loc_14.unk_4;
 ((fn_3_20374_F_fn_8006F038)fn_8006F038)( (Vec3 *)((Sig_fn_8006F038_Vec3*)&lbl_3_bss_A2468.pad_0[4]), (Vec3 *)((Sig_fn_8006F038_Vec3*)&lbl_3_bss_A2468.pad_0[16]),0);
 lbl_8006DCDC();
-v1=0.7f;
-p_lbl_1_data_1E5C0=&(*(fn_3_20374_V_lbl_1_data_1E5C0 *)&lbl_1_data_1E5C0);
-v2=(p_lbl_1_data_1E5C0->unk_C*v1);
-v3=(p_lbl_1_data_1E5C0->unk_10*v1);
-loc_20=*p_lbl_1_data_1E5C0;
-loc_20.unk_C=v2-v3;
-loc_20.unk_10=v2+v3;
-loc_20.unk_14=p_lbl_1_data_1E5C0->unk_14;
-fn_1_F7870(&loc_20);
+    toolkit_b_turn_light();
 for(v13=0;v13<7;v13++) {
 f32 row;
 f32 index=v13;
@@ -2999,13 +2795,11 @@ return 0;
 }
 
 s32 fn_3_20748(struct fn_3_20748_Arg0 *arg0) {
-struct fn_3_20374_lbl_1_data_1E5C0 *p_lbl_1_data_1E5C0;
 fn_3_20748_Entry *v14,*v16;
 s16 v13,v15,v17;
 u32 v19,v28,v25;
-f32 v1,v2,v3,v18;
+f32 v18;
 f32 loc_54[12];
-struct fn_3_20374_lbl_1_data_1E5C0 loc_20;
 struct fn_3_20748_Arg0 loc_14;
 f32 loc_8[3];
 s16 lo, hi;
@@ -3015,15 +2809,7 @@ fn_80008BEC(&lbl_3_bss_A2468.pad_0[16],0,12);
 lbl_3_bss_A2468.unk_14=loc_14.unk_4;
 ((fn_3_20748_F_fn_8006F038)fn_8006F038)( (Vec3 *)((Sig_fn_8006F038_Vec3*)&lbl_3_bss_A2468.pad_0[4]), (Vec3 *)((Sig_fn_8006F038_Vec3*)&lbl_3_bss_A2468.pad_0[16]),0);
 lbl_8006DCDC();
-v1=0.7f;
-p_lbl_1_data_1E5C0=&(*(fn_3_20748_V_lbl_1_data_1E5C0 *)&lbl_1_data_1E5C0);
-v2=(p_lbl_1_data_1E5C0->unk_C*v1);
-v3=(p_lbl_1_data_1E5C0->unk_10*v1);
-loc_20=*p_lbl_1_data_1E5C0;
-loc_20.unk_C=v2-v3;
-loc_20.unk_10=v2+v3;
-loc_20.unk_14=p_lbl_1_data_1E5C0->unk_14;
-fn_1_F7870(&loc_20);
+    toolkit_b_turn_light();
 for(v13=0;v13<7;v13++) {
 f32 index=v13;
 f32 spacing=3.5999999046325684f;
@@ -3090,27 +2876,23 @@ static inline void fn_3_20B3C_model(void) {
     ((fn_3_20B3C_F_fn_1_55210)fn_1_55210)(model);
 }
 
-/* WARNING: compiler-diff device, not original code: layout stub. Retail .rodata 0xA1C..0xA3F holds three
-   camera vectors that nothing in this TU loads: most likely a stripped camera-reset helper stood here. */
-static void toolkit_b_reset_view(fn_3_1EC2C_Vec3 *color) {
-    fn_3_1EC2C_Vec3 eye = {0.0f, 10.0f, -5.0f};
-    fn_3_1EC2C_Vec3 target = {0.0f, 0.0f, 0.0f};
-    fn_3_1EC2C_Vec3 black = {0.0f, 0.0f, 0.0f};
-
-    fn_80008BA8(&((BssA2468 *)&lbl_3_bss_A2468)->unk_4, &eye, 12);
-    fn_80008BA8(&((BssA2468 *)&lbl_3_bss_A2468)->unk_10, &target, 12);
-    *color = black;
-}
+/* Unknown retail object: .rodata 0xA1C..0xA3F holds three camera vectors that no code in this TU reads. */
+const f32 lbl_3_rodata_A1C = 0.0f;
+const f32 lbl_3_rodata_A20 = 10.0f;
+const f32 lbl_3_rodata_A24 = -5.0f;
+const f32 lbl_3_rodata_A28 = 0.0f;
+const f32 lbl_3_rodata_A2C = 0.0f;
+const f32 lbl_3_rodata_A30 = 0.0f;
+const f32 lbl_3_rodata_A34 = 0.0f;
+const f32 lbl_3_rodata_A38 = 0.0f;
+const f32 lbl_3_rodata_A3C = 0.0f;
 
 s32 fn_3_20B3C(s16 *arg0) {
     s16 order[4] = {0, 3, 2, 1};
     s16 base[4] = {0, 1, 2, 3};
-    fn_3_20B3C_Camera *src;
     f32 mtx[12];
-    fn_3_20B3C_Camera cam;
     fn_3_20B3C_Vec pos;
     Obj_3_bss_140_Elem0 *entry;
-    f32 k;
     f32 x;
     f32 y;
     f32 r;
@@ -3134,15 +2916,7 @@ s32 fn_3_20B3C(s16 *arg0) {
     ((fn_3_20B3C_F_fn_8006F038)fn_8006F038)((fn_3_20B3C_Vec *)&lbl_3_bss_A2468.pad_0[4], (fn_3_20B3C_Vec *)&lbl_3_bss_A2468.pad_0[0x10], 0);
 
     lbl_8006DCDC();
-    src = &(*(fn_3_20B3C_V_lbl_1_data_1E5C0 *)&lbl_1_data_1E5C0);
-    k = 0.7f;
-    x = src->unk_C.x * k;
-    y = src->unk_C.y * k;
-    cam = *src;
-    cam.unk_C.x = x - y;
-    cam.unk_C.y = x + y;
-    cam.unk_C.z = src->unk_C.z;
-    ((fn_3_20B3C_F_fn_1_F7870)fn_1_F7870)(&cam);
+    toolkit_b_turn_light();
 
     r = 5.211764812469482f;
     for (i = 0; i < 4; i++) {
@@ -3221,17 +2995,16 @@ s32 fn_3_20B3C(s16 *arg0) {
 
 #define TEXTSTATE() fn_1_4954C(10.0f); fn_1_49738(fn_3_240DC); fn_1_49748(1.0f)
 
-/* WARNING: compiler-diff device, not original code: layout stub. Retail .rodata 0xA6C..0xA8F holds three
-   camera vectors that nothing in this TU loads: most likely a stripped camera-reset helper stood here. */
-static void toolkit_b_reset_close_view(fn_3_1EC2C_Vec3 *color) {
-    fn_3_1EC2C_Vec3 eye = {0.0f, 0.0f, -0.21176471f};
-    fn_3_1EC2C_Vec3 target = {0.0f, 0.0f, 0.0f};
-    fn_3_1EC2C_Vec3 black = {0.0f, 0.0f, 0.0f};
-
-    fn_80008BA8(&((BssA2468 *)&lbl_3_bss_A2468)->unk_4, &eye, 12);
-    fn_80008BA8(&((BssA2468 *)&lbl_3_bss_A2468)->unk_10, &target, 12);
-    *color = black;
-}
+/* Unknown retail object: .rodata 0xA6C..0xA8F holds three camera vectors that no code in this TU reads. */
+const f32 lbl_3_rodata_A6C = 0.0f;
+const f32 lbl_3_rodata_A70 = 0.0f;
+const f32 lbl_3_rodata_A74 = -0.21176471f;
+const f32 lbl_3_rodata_A78 = 0.0f;
+const f32 lbl_3_rodata_A7C = 0.0f;
+const f32 lbl_3_rodata_A80 = 0.0f;
+const f32 lbl_3_rodata_A84 = 0.0f;
+const f32 lbl_3_rodata_A88 = 0.0f;
+const f32 lbl_3_rodata_A8C = 0.0f;
 
 void fn_3_21300(s16 arg0, s16 arg1, s16 arg2) {
     s16 v40;
@@ -3348,14 +3121,32 @@ void fn_3_21300(s16 arg0, s16 arg1, s16 arg2) {
     fn_1_49514(&loc_1C.rgba);
     fn_1_4AE0C(fn_3_2B750(22, v0));
     STATE();
+#if VERSION == VERSION_PAL
+    fn_1_496FC((v40 + 30), v42);
+#else
     fn_1_496FC((v40 + 41), v42);
+#endif
     fn_1_4954C(10.0f);
     fn_1_49748(1.0f);
     loc_18.rgba = (FontColor){0x00, 0xFF, 0x00, 0x00};
     fn_1_49514(&loc_18.rgba);
-    fn_1_4AE0C(fn_3_2B750(32, v0));
+    fn_1_4AE0C(fn_3_2B750(TOOLKIT_B_MSG(32), v0));
     STATE();
+#if VERSION == VERSION_JPN
+    fn_1_496FC((v40 + 98), v42);
+#else
     switch (lbl_3_bss_F0.unk_A) {
+#if VERSION == VERSION_PAL
+    case 5:
+        fn_1_496FC((v40 + 98), v42);
+        break;
+    case 0:
+        fn_1_496FC((v40 + 92), v42);
+        break;
+    default:
+        fn_1_496FC((v40 + 87), v42);
+        break;
+#else
     default:
     case 5:
         fn_1_496FC((v40 + 98), v42);
@@ -3363,22 +3154,39 @@ void fn_3_21300(s16 arg0, s16 arg1, s16 arg2) {
     case 0:
         fn_1_496FC((v40 + 92), v42);
         break;
+#endif
     }
+#endif
     fn_1_4954C(10.0f);
     fn_1_49748(1.0f);
     loc_14.rgba = (FontColor){0x00, 0xFF, 0x00, 0x00};
     fn_1_49514(&loc_14.rgba);
-    fn_1_4AE0C("%s", fn_3_2B750(33, v0));
+#if VERSION == VERSION_PAL
+    {
+        struct fn_3_21300_Entry *entry = (struct fn_3_21300_Entry *)&lbl_3_bss_7E6F0;
+        entry += lbl_3_bss_20.index;
+        switch (entry->unk_2) {
+        case 0: fn_1_4CF3C(111.0f, "%s(%s)", fn_3_2B750(TOOLKIT_B_MSG(33), v0), fn_3_2B750(26, v0 == 5 ? 0 : v0)); break;
+        case 1: fn_1_4CF3C(111.0f, "%s(%s)", fn_3_2B750(TOOLKIT_B_MSG(33), v0), fn_3_2B750(28, v0 == 5 ? 0 : v0)); break;
+        case 2: fn_1_4CF3C(111.0f, "%s(%s)", fn_3_2B750(TOOLKIT_B_MSG(33), v0), fn_3_2B750(TOOLKIT_B_MSG_BOOSTER, v0 == 5 ? 0 : v0)); break;
+        }
+    }
+#else
+    fn_1_4AE0C("%s", fn_3_2B750(TOOLKIT_B_MSG(33), v0));
     {
         struct fn_3_21300_Entry *entry = (struct fn_3_21300_Entry *)&lbl_3_bss_7E6F0;
         entry += lbl_3_bss_20.index;
         switch (entry->unk_2) {
         case 0: fn_1_4AE0C("(%s)", fn_3_2B750(26, 0)); break;
         case 1: fn_1_4AE0C("(%s)", fn_3_2B750(28, 0)); break;
-        case 2: fn_1_4AE0C("(%s)", fn_3_2B750(30, 0)); break;
+        case 2: fn_1_4AE0C("(%s)", fn_3_2B750(TOOLKIT_B_MSG_BOOSTER, 0)); break;
         }
     }
+#endif
     STATE();
+#if VERSION == VERSION_JPN
+    fn_1_496FC((v40 + 207), v42);
+#else
     switch (p_lbl_3_bss_F0->unk_A) {
     default:
     case 5:
@@ -3388,11 +3196,12 @@ void fn_3_21300(s16 arg0, s16 arg1, s16 arg2) {
         fn_1_496FC((v40 + 227), v42);
         break;
     }
+#endif
     fn_1_4954C(10.0f);
     fn_1_49748(1.0f);
     loc_10.rgba = (FontColor){0x00, 0xFF, 0x00, 0x00};
     fn_1_49514(&loc_10.rgba);
-    fn_1_4AE0C(fn_3_2B750(34, v0));
+    fn_1_4AE0C(fn_3_2B750(TOOLKIT_B_MSG(34), v0));
     xpos0 = v40 - 271;
     xpos1 = v40 - 269;
     xpos2 = v40 - 153;
@@ -3461,7 +3270,7 @@ void fn_3_21300(s16 arg0, s16 arg1, s16 arg2) {
                 break;
             case 2:
                 loc_60.a[0] = 0xA313;
-                fn_1_4AE0C(fn_3_2B750(30, v0));
+                fn_1_4AE0C(fn_3_2B750(TOOLKIT_B_MSG_BOOSTER, v0));
                 break;
             }
             PF(4) = v59;
@@ -3709,7 +3518,7 @@ void fn_3_225F8(s16 arg0, s16 arg1, s16 arg2) {
     fn_1_49748(1.0f);
     loc_C.rgba = (FontColor){0x00, 0xFF, 0x00, 0x00};
     fn_1_49514(&loc_C.rgba);
-    t25 = fn_3_2B750(34, v0);
+    t25 = fn_3_2B750(TOOLKIT_B_MSG(34), v0);
     fn_1_4AE0C(t25);
     v61 = (u8 *)&lbl_3_bss_20;
     v48 = (v41 - 40);
@@ -3785,7 +3594,7 @@ void fn_3_225F8(s16 arg0, s16 arg1, s16 arg2) {
                 case 2: loc_54.a[0] = 0xA312; break;
                 case 3: loc_54.a[0] = 0xA314; break;
             }
-            fn_1_4AE0C((const char *)((fn_3_225F8_F_fn_1_F8DC4)fn_1_F8DC4)(category, v0, loc_14));
+            TOOLKIT_B_PRINT((const char *)((fn_3_225F8_F_fn_1_F8DC4)fn_1_F8DC4)(category, v0, loc_14), 73.0f);
             PF(4) = (s32)v54;
             PF(8) = textY;
             PF(12) = 11.0f;
@@ -3874,18 +3683,34 @@ void fn_3_23524(void) {
     lbl_3_bss_241E0.unk_4 = F(0x39c);
     lbl_3_bss_241E0.unk_8 = lbl_3_bss_241E0.unk_20;
     lbl_3_bss_241E0.unk_C = lbl_3_bss_241E0.unk_24;
+#if VERSION == VERSION_JPN
+    fn_1_8D1EC(&lbl_3_bss_241E0, (s32 (*)(u32))fn_3_1EC2C, 0);
+    fn_3_2A2F8(0x228,0x19,5,15,*(s32 *)((*(fn_3_23524_V_lbl_1_bss_7F0C0 *)&lbl_1_bss_7F0C0)+0x48f8));
+#else
     lbl_3_bss_241E0.unk_48 = fn_1_A6FE8();
     fn_1_8D1EC(&lbl_3_bss_241E0, (s32 (*)(u32))fn_3_1EC2C, 0);
     fn_3_2A2F8(0x228,0x19,5,15,*(s32 *)((*(fn_3_23524_V_lbl_1_bss_7F0C0 *)&lbl_1_bss_7F0C0)+0x48f8));
+#endif
+#if VERSION == VERSION_JPN
+    if (lbl_3_bss_7EBA0 > 6) {
+        t = F(0x74)/lbl_3_bss_7EBA0;
+        scale = t < F(0x1d0) ? F(0x1d0) : t > F(0x188) ? F(0x188) : t;
+        fn_3_7A08(&a,&b,6);
+        t = (a+b)/2.0f;
+        ((fn_3_23524_F_fn_3_23724)fn_3_23724)(0x252,0xe6,10,F(0x37c),F(0x3a0),
+            t/(lbl_3_bss_7EBA0-F(0x188)),scale);
+    }
+#else
     t = F(0x74)/lbl_3_bss_7EBA0;
     scale = t < F(0x1d0) ? F(0x1d0) : t > F(0x188) ? F(0x188) : t;
     fn_3_7A08(&a,&b,6);
     t = (a+b)/2.0f;
     ((fn_3_23524_F_fn_3_23724)fn_3_23724)(0x252,0xe6,10,F(0x37c),F(0x3a0),
         t/(lbl_3_bss_7EBA0-F(0x188)),scale);
+#endif
     ((fn_3_23524_F_fn_3_21300)fn_3_21300)(0x12f,0x13c,0xc8);
     fn_1_134AD4();
-    fn_1_13ABA8(0x28000000);
+    fn_1_13ABA8(TOOLKIT_B_MODE_A);
     packet = (*((const Packet23524 *)&lbl_1_rodata_26F8));
     packet.id = 0xa310;
     packet.x = F(0x3a4);
@@ -3931,11 +3756,8 @@ void fn_3_23724(s16 arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg4, f32 arg5, f32 
     fn_1_50164(12.0f, t2, 5.0f, 5.0f, &u);
 }
 
-#pragma pool_data on
 
 /* 3231711232u is -5.0f, 3245342720u is -15.0f (decimal so they are not read as addresses) */
-
-/* volatile: keeps each pooled word a real lwz from the pool instead of a folded li */
 
 void fn_3_23A1C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s32 arg4) {
  Obj_3_bss_F0 *p_lbl_3_bss_F0 = &lbl_3_bss_F0;
@@ -3957,7 +3779,7 @@ void fn_3_23A1C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s32 arg4) {
  union { u32 packed; FontColor rgba; } color1, color2;
  v3=arg3;
  while ((s16)v4 < 4) {
-  loc_10 = (struct fn_3_23A1C_Ids){{0x17, 0x18, 0x19, 0x1F}};
+  loc_10 = (struct fn_3_23A1C_Ids){{0x17, 0x18, 0x19, TOOLKIT_B_MSG(0x1F)}};
   loc_58=(*(struct fn_3_23A1C_Copy88 *)&lbl_1_rodata_26F8);
   xBase=arg0;
   x=xBase+v4*v3;
@@ -3984,10 +3806,19 @@ void fn_3_23A1C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s32 arg4) {
   }
   fn_1_49410();
   fn_1_495C8(1);
+#if VERSION == VERSION_JPN
+  fn_1_4955C(0.5416666865348816f,0.5416666865348816f);
+#else
   switch(p_lbl_3_bss_F0->unk_A) {
+#if VERSION == VERSION_PAL
+  case 5: fn_1_4955C(0.5416666865348816f,0.5416666865348816f); break;
+  case 0: case 1: case 2: case 3: case 4: default: fn_1_4955C(0.4583333432674408f,0.5416666865348816f); break;
+#else
   case 5: default: fn_1_4955C(0.5416666865348816f,0.5416666865348816f); break;
   case 0: fn_1_4955C(0.4583333432674408f,0.5416666865348816f); break;
+#endif
   }
+#endif
   fn_1_4966C(-2.0f,0.0f);
   color1.rgba=(FontColor){0xFF, 0xFF, 0xFF, 0x00};
   fn_1_49514(&color1.rgba);
@@ -3999,7 +3830,7 @@ void fn_3_23A1C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s32 arg4) {
   case 0: default: fn_1_49590(0.5f); break;
   case 5: break;
   }
-  fn_1_4AE0C(fn_3_2B750(loc_10.a[v4],v1));
+  TOOLKIT_B_PRINT(fn_3_2B750(loc_10.a[v4],v1), 99.0f);
   fn_1_49410();
   fn_1_495C8(1);
   fn_1_495B0(0x80000000);
@@ -4030,9 +3861,7 @@ void fn_3_23A1C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s32 arg4) {
  }
 }
 
-#pragma pool_data reset
 
-#pragma pool_data on
 
 void fn_3_2406C(const struct FontDrawPacket *packet, struct FontVertex *vertices) {
     (void)packet;
@@ -4041,9 +3870,7 @@ void fn_3_2406C(const struct FontDrawPacket *packet, struct FontVertex *vertices
                 (*(s16 (*)[4])&lbl_3_bss_A2460)[2], (*(s16 (*)[4])&lbl_3_bss_A2460)[3]);
 }
 
-#pragma pool_data reset
 
-#pragma pool_data on
 
 void fn_3_240A4(const struct FontDrawPacket *packet, struct FontVertex *vertices) {
     (void)packet;
@@ -4052,9 +3879,7 @@ void fn_3_240A4(const struct FontDrawPacket *packet, struct FontVertex *vertices
                 (*(s16 (*)[21])&lbl_3_bss_A248C)[2], (*(s16 (*)[21])&lbl_3_bss_A248C)[3]);
 }
 
-#pragma pool_data reset
 
-#pragma pool_data on
 
 void fn_3_240DC(const struct FontDrawPacket *packet, struct FontVertex *vertices) {
     fn_80074188((*(s16 (*)[4])&lbl_3_bss_A2460)[0],
@@ -4063,11 +3888,6 @@ void fn_3_240DC(const struct FontDrawPacket *packet, struct FontVertex *vertices
                 (*(s16 (*)[4])&lbl_3_bss_A2460)[3]);
     fn_1_5233C(packet, vertices);
 }
-
-#pragma pool_data reset
-
-/* Literal-pool primer: reproduces the TU's .rodata pool ahead of this
-   function (other functions' literals and aggregate initializers). */
 
 static inline void fn_3_24138_print_weight(const char *format, const s32 *value) {
     union {
@@ -4127,10 +3947,23 @@ void fn_3_24138(u32 arg0, u32 arg1, u32 arg2) {
         fn_1_495B0(0x80000000);
         fn_1_4965C(2);
         fn_1_4955C(0.4583333432674408f, 0.4583333432674408f);
+#if VERSION == VERSION_JPN
+        fn_1_496FC(216.0f, 127.0f);
+#else
+#if VERSION == VERSION_JPN
+        fn_1_496FC(216.0f, 127.0f);
+#else
         switch (p_lbl_3_bss_F0->unk_A) {
+#if VERSION == VERSION_PAL
+        case 5: fn_1_496FC(216.0f, 127.0f); break;
+        case 0: default: fn_1_496FC(197.0f, 127.0f); break;
+#else
         case 5: default: fn_1_496FC(216.0f, 127.0f); break;
         case 0: fn_1_496FC(197.0f, 127.0f); break;
+#endif
         }
+#endif
+#endif
         fn_1_4954C(10.0f);
         fn_1_49738(fn_1_5233C);
         fn_1_49748(1.0f);
@@ -4138,15 +3971,24 @@ void fn_3_24138(u32 arg0, u32 arg1, u32 arg2) {
             FontColor color1 = {25, 255, 25, 0};
             fn_1_49514(&color1);
         }
-        fn_1_4AE0C(fn_3_2B750(32, v0));
+        fn_1_4AE0C(fn_3_2B750(TOOLKIT_B_MSG(32), v0));
         fn_1_49410();
         fn_1_495B0(0x80000000);
         fn_1_4965C(2);
         fn_1_4955C(0.4583333432674408f, 0.4583333432674408f);
+#if VERSION == VERSION_JPN
+        fn_1_496FC(269.0f, 127.0f);
+#else
         switch (p_lbl_3_bss_F0->unk_A) {
+#if VERSION == VERSION_PAL
+        case 5: fn_1_496FC(269.0f, 127.0f); break;
+        case 0: default: fn_1_496FC(250.0f, 127.0f); break;
+#else
         case 5: default: fn_1_496FC(269.0f, 127.0f); break;
         case 0: fn_1_496FC(250.0f, 127.0f); break;
+#endif
         }
+#endif
         fn_1_4954C(10.0f);
         fn_1_49738(fn_1_5233C);
         fn_1_49748(1.0f);
@@ -4154,7 +3996,7 @@ void fn_3_24138(u32 arg0, u32 arg1, u32 arg2) {
             FontColor color2 = {25, 255, 25, 0};
             fn_1_49514(&color2);
         }
-        fn_1_4AE0C(fn_3_2B750(33, v0));
+        TOOLKIT_B_PRINT(fn_3_2B750(TOOLKIT_B_MSG(33), v0), 50.0f);
     }
     fn_3_7A08(&first, &last, 6);
     if (first > 0) {
@@ -4350,8 +4192,6 @@ void fn_3_24BC0(s16 arg0, u32 arg1, u32 arg2, u32 arg3, f32 arg4, f32 arg5, f32 
 #undef RF
 #undef RW
 
-#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
-
 void fn_3_255DC(void) {
     s16 mode;
     fn_3_255DC_Packet packet;
@@ -4378,6 +4218,9 @@ void fn_3_255DC(void) {
         ((fn_3_255DC_F_fn_1_8D1EC)fn_1_8D1EC)(&lbl_3_bss_241E0, (int (*)(void))fn_3_1F958, NULL);
         fn_3_24138(0xA6, 0xD6, 0xC8);
         cat = lbl_3_bss_20.category;
+#if VERSION == VERSION_JPN
+        if (lbl_3_bss_20.choices[cat].count > 6.0f) {
+#endif
         ratio = CLAMP(6.0f / lbl_3_bss_20.choices[cat].count, 0.0f, 1.0f);
         for (i = 0; i < lbl_3_bss_20.choices[cat].count; i++) {
             if (lbl_3_bss_20.choices[cat].items[i] == lbl_3_bss_20.parts[cat].id) {
@@ -4402,7 +4245,10 @@ void fn_3_255DC(void) {
         bar.z = 9.0f;
         bar.flags = 10;
         ((fn_3_255DC_F_fn_1_50164)fn_1_50164)(12.0f, height, 5.0f, 5.0f, &bar);
-        fn_1_138120(fn_3_2B750(0x27, mode));
+#if VERSION == VERSION_JPN
+        }
+#endif
+        fn_1_138120(fn_3_2B750(TOOLKIT_B_MSG(0x27), mode));
     } else {
         f32 pulse;
         f32 slideCenter;
@@ -4665,13 +4511,13 @@ void fn_3_255DC(void) {
             }
             fn_3_24BC0(lbl_3_bss_7EBB0[neighbor], (s32)(320.0f + shiftX + offset), 0xD8, 0xDC, alpha, scale, iconScale);
         }
-        fn_1_138120(fn_3_2B750(0x26, mode));
+        fn_1_138120(fn_3_2B750(TOOLKIT_B_MSG(0x26), mode));
     }
     fn_1_134AD4();
     if (fn_3_837C(lbl_3_bss_F0.unk_8) == 1) {
-        fn_1_13ABA8(0x28100000);
+        fn_1_13ABA8(TOOLKIT_B_MODE_B);
     } else {
-        fn_1_13ABA8(0x28000000);
+        fn_1_13ABA8(TOOLKIT_B_MODE_A);
     }
     packet = (*(fn_3_255DC_V_lbl_1_rodata_26F8 *)&lbl_1_rodata_26F8);
     packet.image = 0x890C;
@@ -4682,8 +4528,6 @@ void fn_3_255DC(void) {
     fn_3_23A1C(0x5A, 0x5A, 0xA, 0x97, 0);
     fn_3_1C278(lbl_3_bss_20.machine, lbl_3_bss_20.parts[0].id, lbl_3_bss_20.parts[1].id, lbl_3_bss_20.parts[2].id, NULL, 1.0f);
 }
-
-#undef CLAMP
 
 void fn_3_268D0(fn_3_268D0_CustomizeObject *self) {
     Color color;
@@ -4778,7 +4622,7 @@ void fn_3_26A34(s16 x, s16 y, s16 z) {
     for (i = 0; i < 3; i++) {
         value = fn_1_151E20(obj, i);
         {
-        s16 names[3] = {35, 36, 37};
+        s16 names[3] = {TOOLKIT_B_MSG(35), TOOLKIT_B_MSG(36), TOOLKIT_B_MSG(37)};
 
         pkt = *(FontDrawPacket *)(*(u8 (*)[])&lbl_1_rodata_26F8);
         pkt.image = 0x8912;
@@ -4869,15 +4713,7 @@ void fn_3_26A34(s16 x, s16 y, s16 z) {
     }
 }
 
-#pragma opt_propagation off
-
-#pragma opt_common_subs off
-
 void fn_3_273F4(void) {
-f32 h;
-f32 w;
-f32 y;
-f32 x;
 fn_3_273F4_Pool *pool;
 s16 mode;
 Obj_3_bss_20_273F4 *cfg;
@@ -4890,24 +4726,20 @@ FontDrawPacket pkt;
 state = (Obj_3_bss_F0_273F4 *)&lbl_3_bss_F0;
 mode = state->unk_A;
 ((fn_3_273F4_F_fn_1_133DBC)fn_1_133DBC)((void *)1);
-x = 147.0f;
-y = 0.0f;
-w = lbl_3_bss_241E0.unk_20;
-h = lbl_3_bss_241E0.unk_24;
 lbl_3_bss_241E0.unk_38 = 0;
 lbl_3_bss_241E0.unk_58 = 0;
-lbl_3_bss_241E0.unk_0 = x;
-lbl_3_bss_241E0.unk_4 = y;
-lbl_3_bss_241E0.unk_8 = w;
-lbl_3_bss_241E0.unk_C = h;
+lbl_3_bss_241E0.unk_0 = 147.0f;
+lbl_3_bss_241E0.unk_4 = 0.0f;
+lbl_3_bss_241E0.unk_8 = lbl_3_bss_241E0.unk_20;
+lbl_3_bss_241E0.unk_C = lbl_3_bss_241E0.unk_24;
 fn_1_8D1EC( ((struct Sig_fn_1_8D1EC_fn_1_8D210_car *)&lbl_3_bss_241E0), (s32 (*)(u32))fn_3_1FF7C, 0);
 fn_1_134AD4();
 if (fn_3_837C(lbl_3_bss_F0.unk_8) == 1) {
-fn_1_13ABA8(0x28100000);
+fn_1_13ABA8(TOOLKIT_B_MODE_B);
 } else {
-fn_1_13ABA8(0x28000000);
+fn_1_13ABA8(TOOLKIT_B_MODE_A);
 }
-fn_1_138120(fn_3_2B750(45, state->unk_A));
+fn_1_138120(fn_3_2B750(TOOLKIT_B_MSG(45), state->unk_A));
 ((fn_3_273F4_F_fn_3_23A1C)fn_3_23A1C)(90, 90, 10, 151, 1);
 cfg = (Obj_3_bss_20_273F4 *)&lbl_3_bss_20;
 slot = *((u8 *)cfg + cfg->unk_18 * 8);
@@ -4932,7 +4764,19 @@ fn_1_49514(&color);
 }
 fn_1_4AE0C("%s", fn_1_14EEC4(cfg->unk_18, buf, mode));
 fn_1_49410(); fn_1_495B0(0x80000000); fn_1_4965C(2); fn_1_4955C(0.45833334f, 0.45833334f) ;
+#if VERSION == VERSION_JPN
+fn_1_496FC(214.0f, 128.0f);
+#else
 switch (state->unk_A) {
+#if VERSION == VERSION_PAL
+case 5:
+fn_1_496FC(214.0f, 128.0f);
+break;
+case 0:
+default:
+fn_1_496FC(194.0f, 128.0f);
+break;
+#else
 default:
 case 5:
 fn_1_496FC(214.0f, 128.0f);
@@ -4940,15 +4784,29 @@ break;
 case 0:
 fn_1_496FC(194.0f, 128.0f);
 break;
+#endif
 }
+#endif
 fn_1_4954C(199.0f); fn_1_49738(fn_1_5233C); fn_1_49748(1.0f) ;
 {
 FontColor color = {0x19, 0xFF, 0x19, 0x00};
 fn_1_49514(&color);
 }
-fn_1_4AE0C(fn_3_2B750(0x20, mode));
+fn_1_4AE0C(fn_3_2B750(TOOLKIT_B_MSG(0x20), mode));
 fn_1_49410(); fn_1_495B0(0x80000000); fn_1_4965C(2); fn_1_4955C(0.45833334f, 0.45833334f) ;
+#if VERSION == VERSION_JPN
+fn_1_496FC(269.0f, 128.0f);
+#else
 switch (state->unk_A) {
+#if VERSION == VERSION_PAL
+case 5:
+fn_1_496FC(269.0f, 128.0f);
+break;
+case 0:
+default:
+fn_1_496FC(249.0f, 128.0f);
+break;
+#else
 default:
 case 5:
 fn_1_496FC(269.0f, 128.0f);
@@ -4956,13 +4814,15 @@ break;
 case 0:
 fn_1_496FC(249.0f, 128.0f);
 break;
+#endif
 }
+#endif
 fn_1_4954C(199.0f); fn_1_49738(fn_1_5233C); fn_1_49748(1.0f) ;
 {
 FontColor color = {0x19, 0xFF, 0x19, 0x00};
 fn_1_49514(&color);
 }
-fn_1_4AE0C(fn_3_2B750(0x21, mode));
+TOOLKIT_B_PRINT(fn_3_2B750(TOOLKIT_B_MSG(0x21), mode), 52.0f);
 fn_1_49410(); fn_1_495B0(0x80000000); fn_1_4965C(2); fn_1_4955C(0.45833334f, 0.45833334f) ;
 fn_1_496FC(38.0f, 157.0f);
 fn_1_4954C(199.0f); fn_1_49738(fn_1_5233C); fn_1_49748(1.0f) ;
@@ -4990,10 +4850,6 @@ fn_1_4F734(&pkt);
 fn_3_1C278(lbl_3_bss_20.machine, lbl_3_bss_20.parts[0].id, lbl_3_bss_20.parts[1].id,
 lbl_3_bss_20.parts[2].id, 0, 1.0f);
 }
-
-#pragma opt_common_subs reset
-
-#pragma opt_propagation reset
 
 void fn_3_278F8(s16 x, s16 y, s16 z, s16 value, s16 id, s16 enabled, s16 level, s16 special,
                 u32 icon, s16 left, s16 right) {
@@ -5167,7 +5023,6 @@ void fn_3_278F8(s16 x, s16 y, s16 z, s16 value, s16 id, s16 enabled, s16 level, 
 }
 
 void fn_3_28378(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
-    u32 fzgx_value;
     s16 c = arg2;
     s32 d = arg3;
     FontVertexCallback fnptr = fn_3_2406C;
@@ -5204,8 +5059,7 @@ void fn_3_28378(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
     packet.x = (arg0 - 8);
     packet.y = (arg1 + 1);
     packet.z = c;
-    fzgx_value = 0x100007;
-    packet.unk30 = fzgx_value;
+    packet.unk30 = 0x100007;
     if (fnptr) {
         packet.unk50 = fnptr;
         packet.unk30 |= 0x4000000;
@@ -5315,12 +5169,16 @@ void fn_3_286BC(void) {
     lbl_3_bss_241E0.unk_0 = 0.0f;
     lbl_3_bss_241E0.unk_8 = lbl_3_bss_241E0.unk_20;
     lbl_3_bss_241E0.unk_C = lbl_3_bss_241E0.unk_24;
+#if VERSION == VERSION_JPN
+    fn_1_8D3F8(&lbl_3_bss_241E0, &packet1, fn_3_20374, &loc_1C);
+#else
     lbl_3_bss_241E0.unk_48 = 1.3333333730697632f;
     fn_1_8D3F8(&lbl_3_bss_241E0, &packet1, fn_3_20374, &loc_1C);
+#endif
     }
     fn_1_133DBC((void *)1);
     fn_1_134AD4();
-    fn_1_13ABA8(0x28000000);
+    fn_1_13ABA8(TOOLKIT_B_MODE_A);
     packet2 = (*(struct fn_3_286BC_Copy88 *)&lbl_1_rodata_26F8);
     packet2.a[0] = 0xA310;
     PACKF(packet2,1) = 63.0f;
@@ -5397,10 +5255,6 @@ void fn_3_286BC(void) {
 
 #undef PACKF
 #undef SCROLL
-
-#pragma force_active on
-
-#pragma force_active reset
 
 static inline void finish_impl(struct fn_3_28EBC_Copy88 *p, FontVertexCallback cb) {
     if (cb) {
@@ -5572,13 +5426,17 @@ void fn_3_29508(void) {
     lbl_3_bss_241E0.unk_C = lbl_3_bss_241E0.unk_24;
     packet1.a[12] |= 0x04000000;
     packet1.a[20] = (u32)fn_3_2406C;
+#if VERSION == VERSION_JPN
+    fn_1_8D3F8(&lbl_3_bss_241E0, &packet1, fn_3_20748, &loc_14);
+#else
     lbl_3_bss_241E0.unk_48 = 1.3333333730697632f;
     fn_1_8D3F8(&lbl_3_bss_241E0, &packet1, fn_3_20748, &loc_14);
+#endif
     }
     fn_1_133DBC((void *)1);
     fn_1_134AD4();
-    fn_1_13ABA8(0x28100000);
-    fn_1_138120(fn_3_2B750(0x2A, lbl_3_bss_F0.unk_A));
+    fn_1_13ABA8(TOOLKIT_B_MODE_B);
+    fn_1_138120(fn_3_2B750(TOOLKIT_B_MSG(0x2A), lbl_3_bss_F0.unk_A));
     packet2 = (*(struct fn_3_29508_Copy88 *)&lbl_1_rodata_26F8);
     packet2.a[0] = 0x890C;
     PACKF(packet2,1) = 95.0f;
@@ -5688,12 +5546,16 @@ void fn_3_29C94(void) {
     lbl_3_bss_241E0.unk_4 = -98.0f;
     lbl_3_bss_241E0.unk_8 = lbl_3_bss_241E0.unk_20;
     lbl_3_bss_241E0.unk_C = lbl_3_bss_241E0.unk_24;
+#if VERSION == VERSION_JPN
+    fn_1_8D1EC(&lbl_3_bss_241E0, (s32 (*)(u32))fn_3_20B3C, p8 = &lbl_3_bss_F0.unk_8);
+#else
     lbl_3_bss_241E0.unk_48 = fn_1_A6FE8();
     fn_1_8D1EC(&lbl_3_bss_241E0, (s32 (*)(u32))fn_3_20B3C, p8 = &lbl_3_bss_F0.unk_8);
+#endif
     fn_1_134AD4();
-    fn_1_13ABA8(0x28000000);
+    fn_1_13ABA8(TOOLKIT_B_MODE_A);
     st2 = &lbl_3_bss_F0;
-    fn_1_138120(fn_3_2B750(43, st2->unk_A));
+    fn_1_138120(fn_3_2B750(TOOLKIT_B_MSG(43), st2->unk_A));
     flags = *(u32 *)((u8 *)&lbl_3_bss_140 + *p8 * 0x81C0);
     if (!(flags & 0x80000000)) {
         if (lbl_3_bss_F0.unk_C == 1 || ((lbl_3_bss_F0.unk_24 & 0x80000000) && (lbl_3_bss_F0.unk_24 & 0x10000000))) {
@@ -5986,6 +5848,9 @@ void fn_3_2AAF4(void) {
         fn_1_49410();
         fn_1_496FC(211.0f, 149 + v9 * 98);
         fn_1_4954C(190.0f);
+#if VERSION == VERSION_JPN
+        fn_1_4955C(0.5f, 0.5f);
+#else
         switch (p_lbl_3_bss_F0->unk_A) {
         default:
         case 5:
@@ -5997,16 +5862,17 @@ void fn_3_2AAF4(void) {
             fn_1_4955C(0.48627451062202454f, 0.6117647290229797f);
             break;
         }
+#endif
         switch ((s16)v9) {
-        case 0: fn_1_4AE0C(fn_3_2B750(18, v0)); break;
-        case 1: fn_1_4AE0C(fn_3_2B750(19, v0)); break;
-        case 2: fn_1_4AE0C(fn_3_2B750(20, v0)); break;
+        case 0: TOOLKIT_B_PRINT(fn_3_2B750(18, v0), 322.0f); break;
+        case 1: TOOLKIT_B_PRINT(fn_3_2B750(19, v0), 322.0f); break;
+        case 2: TOOLKIT_B_PRINT(fn_3_2B750(20, v0), 322.0f); break;
         }
         v9++;
     }
     fn_1_133DBC((void *)1);
     fn_1_134AD4();
-    fn_1_13ABA8(0x28000000);
+    fn_1_13ABA8(TOOLKIT_B_MODE_A);
 }
 
 #undef FLT
@@ -6043,10 +5909,16 @@ void fn_3_2B268(void) {
     lbl_3_bss_241E0.unk_4 = -71.0f;
     lbl_3_bss_241E0.unk_8 = lbl_3_bss_241E0.unk_20;
     lbl_3_bss_241E0.unk_C = lbl_3_bss_241E0.unk_24;
+#if VERSION == VERSION_JPN
+#else
     t1 = fn_1_A6FE8();
     lbl_3_bss_241E0.unk_48 = t1;
+#endif
     ((fn_3_2B268_F_fn_1_8D1EC)fn_1_8D1EC)((fn_3_2B268_Sig_fn_1_8D210_fn_1_8D210_car *)&lbl_3_bss_241E0, (fn_3_2B268_Sig_fn_1_8D210_fn_1_8D210_callback)fn_3_1EFE4, (void *)0);
     fn_3_2A2F8(552, 25, 5, 15, (*(struct fn_3_2B268_fn_3_2B268_lbl_1_bss_7F0C0 *)&(*(fn_3_2B268_V_lbl_1_bss_7F0C0 *)&lbl_1_bss_7F0C0)).unk_48F8);
+#if VERSION == VERSION_JPN
+    if (lbl_3_bss_7E23C > 5) {
+#endif
     v4 = 4503601774854144.0;
     v5 = 5.0f;
     v6 = (v5 / lbl_3_bss_7E23C);
@@ -6075,9 +5947,12 @@ void fn_3_2B268(void) {
     loc_10.flags = 10;
     v3 = 5.0f;
     ((fn_3_2B268_F_fn_1_50164)fn_1_50164)(&loc_10, 12.0f, width, v3, v3, loc_10.y, center);
+#if VERSION == VERSION_JPN
+    }
+#endif
     ((fn_3_2B268_F_fn_3_225F8)fn_3_225F8)(303, 326, 200);
     fn_1_134AD4();
-    fn_1_13ABA8(0x28000000);
+    fn_1_13ABA8(TOOLKIT_B_MODE_A);
     loc_68 = *(FontDrawPacket *)&lbl_1_rodata_26F8;
     loc_68.image = 0xA310;
     loc_68.x = 63.0f;
@@ -6108,7 +5983,7 @@ void fn_3_2B268(void) {
         fn_1_495A0(fade);
         v1 = 0.75f;
         fn_1_4955C(v1, v1);
-        fn_1_4AE0C(fn_3_2B750(50, lbl_3_bss_F0.unk_A));
+        fn_1_4AE0C(fn_3_2B750(TOOLKIT_B_MSG(50), lbl_3_bss_F0.unk_A));
         fn_1_54278(0, 0);
     }
 }
@@ -6124,19 +5999,11 @@ char *fn_3_2B750(s16 message, s16 language) {
 void fn_3_2B774(void) {
 }
 
-#pragma pool_data on
-
-#pragma force_active on
-
-#pragma force_active reset
 
 /* Pulsing colour channel: base + base * sin(phase of a 60-frame cycle). */
 
-/* WARNING: compiler-diff device, not original code: layout stub. Retail .rodata 0xE10 holds a zero
-   colour that nothing in this TU loads: most likely a stripped static helper defined here. */
-static void toolkit_b_layout_rodata_E10(GXColor *color) {
-    *color = (GXColor){0, 0, 0, 0};
-}
+/* Unknown retail object: .rodata 0xE10 is a zero colour that no code in this TU reads. */
+const GXColor lbl_3_rodata_E10 = {0, 0, 0, 0};
 
 #define PULSE(base) \
     ((base) + ((base) * lbl_8006D188((s32)(16384.0f + 65536.0f * ((*(struct fn_3_2B778_lbl_801A66A8 *)&lbl_801A66A8).unk_0 % 60) / 60.0f))))
@@ -6226,7 +6093,10 @@ void fn_3_2B778(s32 x, s32 y, s16 z, s16 idx, s32 selected) {
     pkt.alpha = 0.5f;
     fn_1_4F734(&pkt);
 
-    if (lbl_3_bss_F0.unk_A == 5) {
+#if VERSION != VERSION_JPN
+    if (lbl_3_bss_F0.unk_A == 5)
+#endif
+    {
         fn_1_49410();
         fn_1_495FC();
         fn_1_495B0(0x80000000);
@@ -6237,16 +6107,16 @@ void fn_3_2B778(s32 x, s32 y, s16 z, s16 idx, s32 selected) {
         fn_1_4954C(zz - 2);
         switch (sel) {
         case 0:
-            fn_1_4AE0C(lbl_3_data_4648[46].text[lbl_3_bss_F0.unk_A]);
+            fn_1_4AE0C(lbl_3_data_4648[TOOLKIT_B_MSG(46)].text[lbl_3_bss_F0.unk_A]);
             break;
         case 1:
-            fn_1_4AE0C(lbl_3_data_4648[47].text[lbl_3_bss_F0.unk_A]);
+            fn_1_4AE0C(lbl_3_data_4648[TOOLKIT_B_MSG(47)].text[lbl_3_bss_F0.unk_A]);
             break;
         case 2:
-            fn_1_4AE0C(lbl_3_data_4648[48].text[lbl_3_bss_F0.unk_A]);
+            fn_1_4AE0C(lbl_3_data_4648[TOOLKIT_B_MSG(48)].text[lbl_3_bss_F0.unk_A]);
             break;
         default:
-            fn_1_4AE0C(lbl_3_data_4648[46].text[lbl_3_bss_F0.unk_A]);
+            fn_1_4AE0C(lbl_3_data_4648[TOOLKIT_B_MSG(46)].text[lbl_3_bss_F0.unk_A]);
             break;
         }
     }
@@ -6282,16 +6152,17 @@ void fn_3_2B778(s32 x, s32 y, s16 z, s16 idx, s32 selected) {
     }
 }
 
-#pragma pool_data reset
 
 #undef PULSE
 
-#pragma opt_propagation off
-
 void fn_3_2BFB4(void) {
+#if VERSION != VERSION_JPN
     char text[0x108];
+#endif
     FontDrawPacket packet;
+#if VERSION != VERSION_JPN
     u8 buttons;
+#endif
 
     fn_1_133DBC((void *)1);
     fn_1_134AD4();
@@ -6303,7 +6174,11 @@ void fn_3_2BFB4(void) {
     packet.z = 10.0f;
     packet.flags = 10;
     fn_1_4F734(&packet);
-    fn_1_13ABA8(0x28000000);
+    fn_1_13ABA8(TOOLKIT_B_MODE_A);
+#if VERSION == VERSION_JPN
+    /* "Accessing the Memory Card." */
+    fn_1_138120("\203\201\203\202\203\212\201[\203J\201[\203h\202\311\203A\203N\203Z\203X\222\206\202\305\202\267\201B   ");
+#else
     if (lbl_801A66B4 == 0) {
         buttons = fn_1_B7C00();
         if (buttons & 1) {
@@ -6317,9 +6192,9 @@ void fn_3_2BFB4(void) {
         sprintf(text, "%s.", fn_3_2B750(52, lbl_801A66B4));
     }
     fn_1_138120(text);
+#endif
 }
 
-#pragma opt_propagation reset
 
 void fn_3_2C164(void) {
     FontDrawPacket packet;
@@ -6332,7 +6207,7 @@ void fn_3_2C164(void) {
     }
     fn_1_133DBC((void *)1);
     fn_1_134AD4();
-    fn_1_13ABA8(0x28000000);
+    fn_1_13ABA8(TOOLKIT_B_MODE_A);
     packet = *(FontDrawPacket *)&lbl_1_rodata_26F8;
     packet.image = 0x8503;
     packet.x = 167.0f;
@@ -6340,28 +6215,22 @@ void fn_3_2C164(void) {
     packet.z = 10.0f;
     packet.flags = 10;
     fn_1_4F734(&packet);
-    fn_1_138120(fn_3_2B750(49, lbl_3_bss_F0.unk_A));
+    fn_1_138120(fn_3_2B750(TOOLKIT_B_MSG(49), lbl_3_bss_F0.unk_A));
 }
 
-#pragma opt_propagation off
-
-/* WARNING: compiler-diff device, not original code: layout stub. Retail .bss keeps the fade counter
-   (0x34) ahead of the two light vectors and the saved position, but fn_3_2C290 reaches the vectors
-   first: most likely a stripped static reset helper stood here. */
-static void toolkit_b_layout_bss_order(void) {
-    lbl_3_bss_A2494 = 0;
-    lbl_3_bss_A2498.x = 0.0f;
-    lbl_3_bss_A24A4.a = 0;
-    lbl_3_bss_A24B0.x = 0;
+/* Fade level of the machine view, 0 to 15, from the negated frame counter. */
+static s32 toolkit_b_fade(void) {
+    return CLAMP(-lbl_3_bss_A2494, 0, 15);
 }
 
 static inline void fn_3_2C290_place(fn_3_2C290_Vec *pos) {
     f32 angle;
-    s32 deg;
+    s16 deg;
 
-    deg = 0;
+    deg = 0; /* retail wraps the fixed angle at run time */
+    deg %= 360;
     pos->y = 0.0f;
-    angle = 182.04445f * (s16)(deg % 360);
+    angle = 182.04445f * deg;
     {
         f32 radius;
         f32 sine = ((fn_3_2C290_F_lbl_8006D188)lbl_8006D188)(angle);
@@ -6383,40 +6252,18 @@ void fn_3_2C290(fn_3_2C290_Arg *arg0) {
     fn_3_2C290_Model *model;
     s16 i;
     fn_3_2C290_Vec pos;
-    f32 angle;
-    f32 factor;
-    f32 sourceX;
-    f32 a;
-    f32 b;
-    s32 fade;
     fn_3_2C290_Racer *racer;
 
     racer = arg0->racer;
     ((fn_3_2C290_F_fn_8006F038)fn_8006F038)((fn_3_2C290_Vec *)&lbl_3_bss_A2498, (fn_3_2C290_Vec *)&lbl_3_bss_A24A4, 0);
     lbl_8006DCDC();
 
-{
-    fn_3_2C290_Light light;
-    /* rotate the light direction by 45 degrees */
-    light = (*(fn_3_2C290_V_lbl_1_data_1E5C0 *)&lbl_1_data_1E5C0);
-    {
-        factor = 0.7f;
-        sourceX = (*(fn_3_2C290_V_lbl_1_data_1E5C0 *)&lbl_1_data_1E5C0).x;
-        a = sourceX * factor;
-        b = (*(fn_3_2C290_V_lbl_1_data_1E5C0 *)&lbl_1_data_1E5C0).y * factor;
-    }
-    light.x = a - b;
-    light.y = a + b;
-    light.z = (*(fn_3_2C290_V_lbl_1_data_1E5C0 *)&lbl_1_data_1E5C0).z;
-    ((fn_3_2C290_F_fn_1_F7870)fn_1_F7870)(&light);
-}
+    toolkit_b_turn_light();
 
     fn_3_2C290_place(&pos);
     ((fn_3_2C290_F_mathutil_mtxA_rotate_y)mathutil_mtxA_rotate_y)(182.04445f * (360 - lbl_801A66A0 % 360));
 
-    fade = -lbl_3_bss_A2494;
-    fade = (fade < 0) ? 0 : ((fade > 15) ? 15 : fade);
-    fn_80077B04(1.0f - fade / 15.0f);
+    fn_80077B04(1.0f - toolkit_b_fade() / 15.0f);
 
     if (lbl_3_bss_A2494 >= -1) {
         model = *(*(fn_3_2C290_V_lbl_1_bss_38460 *)&lbl_1_bss_38460).holder->model;
@@ -6449,11 +6296,6 @@ void fn_3_2C290(fn_3_2C290_Arg *arg0) {
     }
 }
 
-#pragma opt_propagation reset
-
-
-#define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
-
 static const fn_3_2C73C_Word3 fn_3_2C73C_init = {0, 0, 0};
 
 static inline void fn_3_2C73C_set(fn_3_2C73C_Vec *out, f32 z, f32 y, f32 x) {
@@ -6471,10 +6313,6 @@ static inline void fn_3_2C73C_lerp(fn_3_2C73C_Vec *a, fn_3_2C73C_Vec *b,
     lbl_3_bss_A24B0 = *src;
     fn_3_2C73C_set(&lbl_3_bss_A2498, z, y, x);
 }
-
-#pragma opt_lifetimes off
-
-#pragma opt_propagation off
 
 void fn_3_2C73C(u32 arg0, fn_3_2C73C_Obj **ctx, fn_3_2C73C_Vec *a, fn_3_2C73C_Vec *b,
                 const fn_3_2C73C_Src *src, f32 value, f32 max) {
@@ -6503,8 +6341,3 @@ void fn_3_2C73C(u32 arg0, fn_3_2C73C_Obj **ctx, fn_3_2C73C_Vec *a, fn_3_2C73C_Ve
     }
     ((fn_3_2C73C_F_fn_1_8D1EC)fn_1_8D1EC)(&lbl_3_bss_241E0, (u32 (*)(void *))fn_3_2C290, ctx);
 }
-
-#pragma opt_propagation reset
-
-#pragma opt_lifetimes reset
-

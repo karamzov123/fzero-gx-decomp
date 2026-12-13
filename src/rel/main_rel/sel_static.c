@@ -78,11 +78,6 @@ typedef struct {
     u8 pad_9[0x17];
 } Slot_12C110;
 
-struct Sig_fn_80071718_fn_80071718_Arg0 {
-    u8 pad_0[0xC];
-    u32 unk_C;
-};
-
 typedef struct { s32 values[41]; } MachineMapping;
 
 typedef struct {
@@ -118,7 +113,6 @@ extern s32 fn_1_45850(void *arg0);
 extern s32 fn_1_45B2C(void *arg0);
 extern u32 fn_1_12A350(char *name, u32 arg1);
 extern void *fn_1_12AC28(void *arg0, void **arg1, void **arg2);
-extern s32 fn_1_12ADC8(void *arg0, void *arg1, void *arg2, void *arg3);
 extern s32 fn_1_12BB18(Fn12E0B8_Car *cars, fn_1_12BB18_Car2 *cars2, MachineMenu *data, MachinePlayerState *states, s32 force);
 extern void fn_1_8D168(void *arg);
 extern void fn_1_14DB48(u32 *state, void *arg1, u32 arg2);
@@ -136,7 +130,7 @@ extern s32 lbl_1_bss_8CA44[10];
 extern void *fn_1_435C(void *manager);
 extern void fn_80006E10(const char *path);
 extern void fn_1_12DAEC(fn_1_12DAEC_Object *objs, fn_1_12DAEC_Object *subObjs, u32 arg2, void *owner, s32 *handles, s32 *subHandles, s32 tracked);
-extern void fn_1_12C524(void *arg);
+extern void fn_1_12C524(struct SelStaticEntry *entries);
 extern void fn_1_12C000(void *arg, s16 count);
 extern void fn_1_8CED0(void *arg, u16 a, u16 b);
 extern void fn_1_8D0A4(void *arg);
@@ -1002,36 +996,8 @@ void fn_1_12C47C(void *arg0, void *arg1, s32 arg2) {
 
 /* fzgx:begin fn_1_12C524 */
 
-void fn_1_12C524(void *arg) {
-    struct { s16 value; } j;
-    u8 *q;
-    u8 *p;
-    s16 i;
-    p = arg;
-    i = 0;
-    while (i < 41) {
-        if (*(s8 *)(p + 0x328) >= 0 && *(s8 *)(p + 0x328) <= 40) {
-            j.value = 0;
-            q = p;
-            while (j.value < 4) {
-                if (*(s16 *)(p + 0x3b8) % 4 != j.value) {
-                    if (*(struct Sig_fn_80071718_fn_80071718_Arg0 **)(q + 0x37c)) {
-                        fn_80071718( (void *)(struct Sig_fn_80071718_fn_80071718_Arg0 *)(*(struct Sig_fn_80071718_fn_80071718_Arg0 **)(q + 0x37c)));
-                        *(struct Sig_fn_80071718_fn_80071718_Arg0 **)(q + 0x37c) = 0;
-                    }
-                }
-                q += 4;
-                j.value++;
-            }
-        }
-        p += 0x440;
-        i++;
-    }
-}
-/* fzgx:end fn_1_12C524 */
-
-/* fzgx:begin fn_1_12C5E4 */
-typedef struct {
+/* One 0x440-byte entry of the 41-entry table that fn_1_12C524 walks. */
+typedef struct SelStaticEntry {
     u8 pad0[0x328];
     s8 flag;
     u8 pad329[0x37c - 0x329];
@@ -1039,38 +1005,38 @@ typedef struct {
     u8 pad38c[0x3b8 - 0x38c];
     s16 values[4];
     u8 pad3c0[0x440 - 0x3c0];
-} fn_1_12C5E4_FnData;
+} SelStaticEntry;
 
-void fn_1_12C5E4(fn_1_12C5E4_FnData *arg) {
-    fn_1_12C5E4_FnData *base;
-    struct { s16 value; } outer;
-    fn_1_12C5E4_FnData *p;
-    struct { s16 value; } inner;
-    fn_1_12C5E4_FnData *q;
-    void *zero;
-    s8 tmp_ra2;
+/* Releases every item of an entry except the one its first value selects. */
+static inline void sel_static_release_items(SelStaticEntry *entry) {
+    s16 j;
 
-    base = arg;
-    outer.value = 0;
-    p = base;
-    zero = 0;
-    while (outer.value < 0x29) {
-        tmp_ra2 = p->flag;
-        if (tmp_ra2 >= 0 && tmp_ra2 <= 0x28) {
-            inner.value = 0;
-            q = p;
-            while (inner.value < 4) {
-                if ((p->values[0] % 4) != inner.value && q->items[inner.value] != 0) {
-                    fn_80071718(q->items[inner.value]);
-                    q->items[inner.value] = zero;
-                }
-                inner.value++;
-            }
+    j = 0;
+    while (j < 4) {
+        if (entry->values[0] % 4 != j && entry->items[j] != NULL) {
+            fn_80071718(entry->items[j]);
+            entry->items[j] = NULL;
         }
-        p++;
-        outer.value++;
+        j++;
     }
-    fn_80008BEC(base, 0, (u32)((void *)((u32)0x10000 - 0x51C0)));
+}
+
+void fn_1_12C524(SelStaticEntry *entries) {
+    s16 i;
+
+    for (i = 0; i < 41; i++) {
+        if (entries[i].flag >= 0 && entries[i].flag <= 40) {
+            sel_static_release_items(&entries[i]);
+        }
+    }
+}
+/* fzgx:end fn_1_12C524 */
+
+/* fzgx:begin fn_1_12C5E4 */
+
+void fn_1_12C5E4(SelStaticEntry *arg) {
+    fn_1_12C524(arg);
+    fn_80008BEC(arg, 0, sizeof(SelStaticEntry) * 41);
 }
 /* fzgx:end fn_1_12C5E4 */
 

@@ -22,7 +22,7 @@ extern CARDDir *fn_8002C4BC(CARDControl *card);
 extern void *memcpy(void *, const void *, u32);
 extern s32 memcmp(u32, u32, u32);
 
-s32 fn_80030380(s32 chan, s32 fileNo, void *out) {
+s32 __CARDGetStatusEx(s32 chan, s32 fileNo, void *out) {
     CARDControl *card;
     s32 result;
     s32 access;
@@ -37,17 +37,21 @@ s32 fn_80030380(s32 chan, s32 fileNo, void *out) {
     }
     entry = fn_8002C4BC(card);
     entry += fileNo;
+#if VERSION == VERSION_PAL
+    access = __CARDIsReadable(card, entry);
+#else
     access = __CARDAccess(card, entry);
     if (access == -0xA) {
         access = __CARDIsPublic(entry);
     }
+#endif
     if (access >= 0) {
         memcpy(out, entry, 0x40);
     }
     return __CARDPutControlBlock(card, access);
 }
 
-s32 fn_8003043C(s32 chan, s32 fileNo, CARDStatExEntry *src, CARDCallback callback) {
+s32 __CARDSetStatusExAsync(s32 chan, s32 fileNo, CARDStatExEntry *src, CARDCallback callback) {
     CARDControl *card;
     CARDStatExEntry *base;
     s32 ret;
@@ -64,7 +68,11 @@ s32 fn_8003043C(s32 chan, s32 fileNo, CARDStatExEntry *src, CARDCallback callbac
     }
     base = (CARDStatExEntry *)fn_8002C4BC(card);
     ent = base + fileNo;
+#if VERSION == VERSION_PAL
+    result = __CARDIsWritable(card, (CARDDir *)ent);
+#else
     result = __CARDAccess(card, (CARDDir *)ent);
+#endif
     if (result < 0) {
         return __CARDPutControlBlock(card, result);
     }
@@ -80,6 +88,15 @@ s32 fn_8003043C(s32 chan, s32 fileNo, CARDStatExEntry *src, CARDCallback callbac
             p++;
         }
     }
+#if VERSION == VERSION_PAL
+    if (src->unk_34 & 0x20) {
+        memset(src->name, 0, sizeof(src->name));
+        memset(src->company, 0, sizeof(src->company));
+    }
+    if (src->unk_34 & 0x40) {
+        memset(src->name, 0, sizeof(src->name));
+    }
+#endif
     if (memcmp((u32)ent->fileName, (u32)src->fileName, 0x20) != 0 ||
         memcmp((u32)ent->name, (u32)src->name, 4) != 0 ||
         memcmp((u32)ent->company, (u32)src->company, 2) != 0) {

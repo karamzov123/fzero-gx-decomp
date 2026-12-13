@@ -1,4 +1,6 @@
 #include "types.h"
+#include "rel/main_rel/archive_load.h"
+#include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "dolphin/types.h"
@@ -4417,7 +4419,6 @@ extern void fn_1_12A2D0(s32);
 extern s32 fn_1_12A32C(char *);
 extern u32 fn_1_12A6D8(char *);
 extern void fn_1_12A734(s32 value);
-extern void fn_1_12A7C4(const char *path, Fn80294Car *car, u32 size);
 extern s32 fn_1_12A8A4(void *, void *);
 extern s32 fn_1_12A9BC(void *, void *);
 extern u32 fn_1_12AAC8(char *);
@@ -4425,9 +4426,6 @@ extern void fn_1_12AB38(void *);
 extern void fn_1_12ABB4(void *);
 extern u32 fn_1_12AC00(unsigned char *value);
 extern void *fn_1_12AC28(const char *path, u32 *arg1, u32 *arg2);
-extern Fn80294Model *fn_1_12ADA0(const char *path, void *texture);
-extern Fn80294Model *fn_1_12ADC8(const char *path, void *texture, u32 *arg2, u32 *arg3);
-extern void fn_1_14D728(s16 *ids, Fn80294Part *parts);
 extern void fn_1_14DBCC(Sig_fn_1_7F658_Item *);
 extern void * fn_1_14DD68(u32);
 extern u32 fn_1_14DDF4(u32);
@@ -4602,19 +4600,19 @@ extern void fn_80008204(void *);
 extern u32 fn_800084E8(Sig_fn_80036070_Fn80036070Data *, void *);
 extern void fn_80008BA8(void *dst, const void *src, int size);
 extern void fn_80008BEC(void *, int, u32);
-extern u32 fn_80008E84(u32);
+extern u32 OSSetCurrentHeap(u32);
 extern void fn_80009CAC(void *, u32);
 extern u32 fn_80009FB4(void *);
-extern void fn_8003462C(u32, u32, u32);
-extern void fn_8003526C(u32, u8);
-extern void fn_80035420(GXLightObj *lt, f32 cutoff, s32 fn);
-extern void fn_80035680(GXLightObj *lt, f32 x, f32 y, f32 z);
-extern void fn_80035690(GXLightObj *lt, f32 x, f32 y, f32 z);
-extern void fn_800356AC(GXLightObj *lt, GXColor *c);
-extern void fn_80036070(Sig_fn_80036070_Fn80036070Data *, u32 *, u16 *, u16 *, u32 *, u32 *, u32 *, u8 *);
-extern u32 fn_80038EEC();
-extern void fn_80038F10(f32* out);
-extern void fn_8004D18C(ADXTHandle *, u32);
+extern void GXBegin(u32, u32, u32);
+extern void GXCopyTex(u32, u8);
+extern void GXInitLightSpot(GXLightObj *lt, f32 cutoff, s32 fn);
+extern void GXInitLightPos(GXLightObj *lt, f32 x, f32 y, f32 z);
+extern void GXInitLightDir(GXLightObj *lt, f32 x, f32 y, f32 z);
+extern void GXInitLightColor(GXLightObj *lt, GXColor *c);
+extern void GXGetTexObjAll(Sig_fn_80036070_Fn80036070Data *, u32 *, u16 *, u16 *, u32 *, u32 *, u32 *, u8 *);
+extern u32 GXSetViewport();
+extern void GXGetViewportv(f32* out);
+extern void ADXT_StartFname(ADXTHandle *, u32);
 extern void fn_8006E250(void *, void *);
 extern s16 fn_8006F394(void);
 extern s32 fn_8006FDEC(void);
@@ -9015,7 +9013,7 @@ void fn_1_96C40(void *arg0) {
                 }
                 z0 = (cz + j) - 0.5f;
                 z1 = 0.5f + (cz + j);
-                fn_8003462C(0x80, 7, 4);
+                GXBegin(0x80, 7, 4);
                 GXPosition3f32(x0, 0.0f, z0);
                 GXTexCoord2f32(0.0f, 0.0f);
                 GXPosition3f32(x1, 0.0f, z0);
@@ -9210,7 +9208,7 @@ void fn_1_97288(struct fn_1_97288_Arg0 *arg0) {
         } else {
             sprintf(path, "snd/ahx/%s.ahx", arg0->name);
         }
-        fn_8004D18C((ADXTHandle *)lbl_1_bss_6EAD0.unk_0->unk_4, (u32)path);
+        ADXT_StartFname((ADXTHandle *)lbl_1_bss_6EAD0.unk_0->unk_4, (u32)path);
         arg0->start = 0;
         arg0->kind = arg0->prevKind = arg0->track[arg0->index].kind;
         arg0->count = 0;
@@ -9418,12 +9416,24 @@ void fn_1_977BC(Rob *rob, RobView *arg1) {
 /* fzgx:end fn_1_977BC */
 
 /* fzgx:begin fn_1_97F1C */
+#if VERSION == VERSION_PAL
+extern u32 OSGetEuRgb60Mode(void);
+#endif
 /* Formats the indexed message and stores its parsed value in the object. */
 
 s16 fn_1_97F1C(Fn197F1CObject *object, s16 index) {
     char buffer[0x80];
 
+#if VERSION == VERSION_PAL
+    /* PAL looks for a 50 Hz variant of the lip archive. */
+    if (OSGetEuRgb60Mode()) {
+        sprintf((void *)buffer, (void *)"lip/%s.lip.arc", lbl_1_data_20D1C[index]);
+    } else {
+        sprintf((void *)buffer, (void *)"lip/%s_p.lip.arc", lbl_1_data_20D1C[index]);
+    }
+#else
     sprintf((void *)buffer, (void *)"lip/%s.lip.arc", lbl_1_data_20D1C[index]);
+#endif
     object->unk_4A4 = fn_1_12A32C((void *)buffer);
     return object->unk_4A4;
 }
@@ -9465,7 +9475,7 @@ u8 fn_1_97F80(Fn197F80Object *rob, const char *name) {
     rob->unk_4B0 = (u8 *)resource + 4;
     rob->unk_4B4 = fn_1_4630(lbl_801A6410,
                             (length + 0x20) & ~0x1f,
-                            (void *)((const char *)("rob.c")), 0xfa9);
+                            (void *)((const char *)("rob.c")), VERSION_SELECT(0xfa9, 0xfb0, 0xfa9));
     strcpy((void *)rob->unk_4B4, name);
     return 1;
 }
@@ -9482,7 +9492,7 @@ s16 fn_1_98104(Fn198104Obj *obj) {
 
     saved = ptr->value_1C;
     if (ptr->value_2C != 0) {
-        fn_1_46B4(lbl_801A6410, ptr->value_2C, (void *)"rob.c", 0xfc0);
+        fn_1_46B4(lbl_801A6410, ptr->value_2C, (void *)"rob.c", VERSION_SELECT(0xfc0, 0xfc7, 0xfc0));
         ptr->value_2C = 0;
     }
 

@@ -1,3 +1,4 @@
+#include "version.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -13,7 +14,7 @@ extern u32 lbl_1_data_20D1C[];
 extern u32 lbl_1_bss_7ACEC;
 extern u32 fn_1_45D0(u32, u32, void*, u32);
 extern u32 fn_80008F88(void*, u32);
-extern void fn_80009064(u32);
+extern void OSDestroyHeap(u32);
 extern void fn_1_46B4(u32, u32, u8*, int);
 extern void fn_1_D2F50(void);
 extern void fn_80071718(u32);
@@ -34,12 +35,13 @@ extern u32 lbl_801A6CFC;
 extern void* fn_1_48E8(u32, u32);
 extern void OSLink(void*, void*);
 extern void OSReport(const char*, ...);
-extern u32 fn_80008E84(u32);
+extern u32 OSSetCurrentHeap(u32);
 extern void strcpy(void *, const void *);
 extern void strcat(void *, const void *);
 
 
 /* fzgx:begin fn_1_D1780 */
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 void fn_1_D1780(void) {
     u32 result;
 
@@ -52,7 +54,7 @@ void fn_1_D1780(void) {
 
 /* fzgx:begin fn_1_D17E8 */
 void fn_1_D17E8(void) {
-    fn_80009064(lbl_1_data_3D924);
+    OSDestroyHeap(lbl_1_data_3D924);
     fn_1_46B4(lbl_801A6410, lbl_1_bss_7ACF0, lbl_1_data_3DA2C, 0x152);
     lbl_1_data_3D924 = -1;
 }
@@ -448,7 +450,7 @@ extern u32 lbl_801A6410;
 extern u32 lbl_1_bss_7ACEC;
 extern u32 fn_1_45D0(u32, u32, void*, u32);
 extern u32 fn_80008F88(void*, u32);
-extern void fn_80009064(u32);
+extern void OSDestroyHeap(u32);
 extern void fn_1_46B4(u32, u32, u8*, int);
 extern void fn_1_D2F50(void);
 extern void fn_80071718(u32);
@@ -469,7 +471,7 @@ extern u32 lbl_801A6CFC;
 extern void* fn_1_48E8(u32, u32);
 extern void OSLink(void*, void*);
 extern void OSReport(const char*, ...);
-extern u32 fn_80008E84(u32);
+extern u32 OSSetCurrentHeap(u32);
 extern void strcpy(void *, const void *);
 extern void strcat(void *, const void *);
 
@@ -763,13 +765,13 @@ extern f32 fn_1_867F8(u32);
 extern FaceRacer *fn_1_86254(u32);
 extern void fn_1_556B8(void *);
 extern void lbl_8006DD14(void *, void *);
-extern void fn_80038F10(f32 *);
+extern void GXGetViewportv(f32 *);
 extern void GXGetScissor(u32 *, u32 *, u32 *, u32 *);
 extern void GXGetProjectionv(f32 *);
 extern void fn_80074918(u8, s32, u8);
 extern void C_MTXPerspective(f32 (*)[4], f32, f32, f32, f32);
 extern void fn_800737E4(f32 (*)[4], s32);
-extern void fn_80038EEC(f32, f32, f32, f32, f32, f32);
+extern void GXSetViewport(f32, f32, f32, f32, f32, f32);
 extern void fn_80074188(u32, u32, u32, u32);
 extern void fn_8006F120(FaceVec_2 *, FaceVec_2 *);
 extern void lbl_8006DB74(void *);
@@ -778,7 +780,7 @@ extern void lbl_8006D758(void);
 extern void fn_80074300(u32, u32, u32, u32);
 extern void fn_80074438(s32, s32, s32, s32);
 extern void fn_800744F8(FaceColor, u32);
-extern void fn_8003526C(void *, u8);
+extern void GXCopyTex(void *, u8);
 extern void fn_80007C2C(void);
 extern void fn_80077A18(void);
 extern void *fn_80071268(void *, void *);
@@ -846,14 +848,14 @@ void fn_1_D27B8(void) {
     if (fn_1_58C4() <= 1 && (s32)lbl_1_data_3D924 != -1) {
         fn_1_D2F50();
         lbl_8006DD14(&lbl_801A6D00[1], saved);
-        fn_80038F10(viewport);
+        GXGetViewportv(viewport);
         GXGetScissor(&sx, &sy, &sw, &sh);
         GXGetProjectionv(proj);
         fn_1_550A8();
         fn_80074918(1, 7, 0);
         C_MTXPerspective(persp, 5.0f, 1.0f, 0.1f, 90000.0f);
         fn_800737E4(persp, 0);
-        fn_80038EEC(512.0f, 352.0f, 128.0f, 128.0f, 0.0f, 1.0f);
+        GXSetViewport(512.0f, 352.0f, 128.0f, 128.0f, 0.0f, 1.0f);
         fn_80074188(512, 352, 128, 128);
         e = mgr->entries;
         for (i = 0; i < mgr->countD; i++, e++) {
@@ -893,7 +895,7 @@ void fn_1_D27B8(void) {
                 size = 64.0;
                 fn_80074438(size, size, 5, 1);
                 face_set_color();
-                fn_8003526C(e->unk60, 1);
+                GXCopyTex(e->unk60, 1);
                 fn_80007C2C();
                 if (model != NULL) {
                     id = e->id;
@@ -926,7 +928,7 @@ void fn_1_D27B8(void) {
                         fn_80072558();
                         fn_1_556B8(model);
                     }
-                    fn_8003526C(e->unk60, 1);
+                    GXCopyTex(e->unk60, 1);
                 }
                 GXInvalidateTexAll();
                 fn_1_56298(0.0f, 0.0f, 0.0f, 0.0f);
@@ -935,7 +937,7 @@ void fn_1_D27B8(void) {
         fn_80074918(1, 3, 1);
         fn_1_550E0();
         lbl_8006DD14(saved, &lbl_801A6D00[1]);
-        fn_80038EEC(viewport[0], viewport[1], viewport[2], viewport[3], viewport[4], viewport[5]);
+        GXSetViewport(viewport[0], viewport[1], viewport[2], viewport[3], viewport[4], viewport[5]);
         fn_80074188(sx, sy, sw, sh);
         fn_80072270(proj);
         fn_1_D2F84();
@@ -1023,13 +1025,13 @@ u8 fn_1_D2E44(u32 index) {
 // Stores the initialized enemy-control handle for later subsystem updates.
 extern struct { u32 unk_0; } lbl_1_data_3D928;
 void fn_1_D2F50(void) {
-    lbl_1_data_3D928.unk_0 = fn_80008E84(lbl_1_data_3D924);
+    lbl_1_data_3D928.unk_0 = OSSetCurrentHeap(lbl_1_data_3D924);
 }
 /* fzgx:end fn_1_D2F50 */
 
 /* fzgx:begin fn_1_D2F84 */
 void fn_1_D2F84(void) {
-    fn_80008E84(lbl_1_data_3D928.unk_0);
+    OSSetCurrentHeap(lbl_1_data_3D928.unk_0);
 }
 /* fzgx:end fn_1_D2F84 */
 
@@ -1062,7 +1064,7 @@ void fn_1_D2FC0(void) {
         u32 a[16];
     } loc_8;
 
-    strcpy(&loc_8, "fze.");
+    strcpy(&loc_8, VERSION_SELECT("fze.", "fzp.", "fz."));
     strcat(&loc_8, "window");
     strcat(&loc_8, ".rel");
     fn_1_D3020(&loc_8, &lbl_1_bss_7ACF8);

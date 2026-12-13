@@ -276,7 +276,7 @@ BOOL OSRestoreInterrupts(BOOL level);
 
 s32 DoMount(s32 chan);
 void OSCancelAlarm(OSAlarm *alarm);
-void fn_80029824(s32 chan, s32 result);
+void __CARDDefaultApiCallback(s32 chan, s32 result);
 
 s32 CARDMountAsync(s32 chan, void *workArea, CARDCallback detachCallback,
                    CARDCallback attachCallback) {
@@ -301,7 +301,7 @@ s32 CARDMountAsync(s32 chan, void *workArea, CARDCallback detachCallback,
     card->result = -1;
     card->workArea = workArea;
     card->extCallback = detachCallback;
-    card->apiCallback = attachCallback ? attachCallback : fn_80029824;
+    card->apiCallback = attachCallback ? attachCallback : __CARDDefaultApiCallback;
     card->exiCallback = 0;
     if (!card->attached && !EXIAttach(chan, __CARDExtHandler)) {
         card->result = -3;
@@ -326,7 +326,7 @@ s32 CARDMountAsync(s32 chan, void *workArea, CARDCallback detachCallback,
 extern s32 __CARDSync(s32 chan);
 extern void __CARDSyncCallback(s32 chan, s32 result);
 
-s32 fn_8002DFE0(s32 chan, void *workArea, CARDCallback detachCallback) {
+s32 CARDMount(s32 chan, void *workArea, CARDCallback detachCallback) {
     s32 status = CARDMountAsync(chan, workArea, detachCallback, __CARDSyncCallback);
     if (status < 0) {
         return status;

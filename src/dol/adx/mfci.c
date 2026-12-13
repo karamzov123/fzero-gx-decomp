@@ -38,45 +38,40 @@ unsigned long strtoul(const char *str, char **endptr, int base);
 void *memcpy(void *dst, const void *src, unsigned long n);
 void *memset(void *dst, int c, unsigned long n);
 char *strcpy(char *dst, const char *src);
-u32 fn_80059B44(void);
+u32 SVM_Lock(void);
 void fn_80059AE0(void);
 
-/* WARNING: compiler-diff device, not original code: this .fzgxpool primer (discarded at link) fixes the .bss order
- * and the .rodata string order (both first-use order under GC/1.3.2). Without it 152 .rodata and 68 .text words
- * differ. Honest form: the code that used them first, which this TU does not have.
- */
-#pragma section code_type ".fzgxpool"
-static const void *fzgx_pool_layout(int x) {
-    volatile u8 s; // fzgx-allow: S2 BSS primer ordering
-    s = *(u8 *)&lbl_80190178;
-    s = *(u8 *)&lbl_8019017C;
-    s = *(u8 *)&sMfCiErrorMessage;
-    s = *(u8 *)&sMfCiHandles;
-    if (x == 0) return lbl_80092528;
-    if (x == 1) return "E1041001:invalid entry number.(mfCiOpenEntry)";
-    if (x == 2) return "E1041002:rw is illigal.(mfCiOpenEntry)";
-    if (x == 3) return "E1041002:not enough handle resource.(mfCiOpenEntry)";
-    if (x == 4) return "E01100308:length of '%s' is not 17 bytes.(mfci_get_adr_size)";
-    if (x == 5) return "E01100309:illegal file name format '%s'(mfci_get_adr_size)";
-    if (x == 6) return "E0092912:handl is null.";
-    if (x == 7) return "E0040302:handl is null.";
-    if (x == 8) return "E0040301:handl is null.";
-    if (x == 9) return "E01100307:handl is null.";
-    if (x == 10) return "E01100308:nsct < 0.(mfCiReqRd)";
-    if (x == 11) return "E01100309:buf is null.(mfCiReqRd)";
-    if (x == 12) return "E01100306:handl is null.";
-    if (x == 13) return "E01100305:handl is null.";
-    if (x == 14) return "E01100301:fname is null.(mfCiOpen)";
-    if (x == 15) return "E01100302:rw is illigal.(mfCiOpen)";
-    if (x == 16) return "E01100303:not enough handle resource.(mfCiOpen)";
-    return 0;
-}
-#pragma section code_type ".text"
 
-static inline void mfci_call_errfn(const char *message, void *handle) {
+
+static void mfci_call_errfn(const char *message, void *handle) {
     if (lbl_80190178 != 0) {
         lbl_80190178(lbl_8019017C, message, handle);
     }
+}
+
+/* mfCiOpenEntry as in CRI's mfci.c (MK Deception decomp, CC0; that later version also sets an init flag this build's
+ * .bss does not have). Nothing in this build calls it, so the link strips it; its messages stay in .rodata. */
+MfCiObject *mfCiOpenEntry(int entry, int mode) {
+    MfCiObject *handle;
+
+    if (entry < 0 || entry >= MFCI_MAX_HANDLES) {
+        sprintf(sMfCiErrorMessage, "E1041001:invalid entry number.(mfCiOpenEntry)");
+        mfci_call_errfn(sMfCiErrorMessage, 0);
+        return 0;
+    }
+    if (mode != 0) {
+        sprintf(sMfCiErrorMessage, "E1041002:rw is illigal.(mfCiOpenEntry)");
+        mfci_call_errfn(sMfCiErrorMessage, 0);
+        return 0;
+    }
+    handle = &sMfCiHandles[entry];
+    if (handle->used != 0) {
+        sprintf(sMfCiErrorMessage, "E1041002:not enough handle resource.(mfCiOpenEntry)");
+        mfci_call_errfn(sMfCiErrorMessage, 0);
+        return 0;
+    }
+    handle->used = 1;
+    return handle;
 }
 
 static inline int mfci_ByteToSct(int sector_length, int byte_count) {
@@ -87,7 +82,7 @@ static inline int mfci_ByteToSct(int sector_length, int byte_count) {
     return (sector_count - 1) / sector_length;
 }
 
-static inline MfCiObject *mfci_alloc(void) {
+static MfCiObject *mfci_alloc(void) {
     MfCiObject *handle = 0;
     int index;
 
@@ -100,7 +95,7 @@ static inline MfCiObject *mfci_alloc(void) {
     return handle;
 }
 
-static inline unsigned char *mfci_get_adr_size(const char *filename, int *file_size) {
+static unsigned char *mfci_get_adr_size(const char *filename, int *file_size) {
     char *end;
     unsigned long address;
 
@@ -129,9 +124,9 @@ static inline unsigned char *mfci_get_adr_size(const char *filename, int *file_s
 }
 
 
-u32 fn_80059AB4(void);
+u32 SVM_Unlock(void);
 
-int fn_80059BAC(void *object) {
+int mfCiGetNumTr(void *object) {
     const MfCiObject *handle = object;
     if (handle == NULL) {
         if (lbl_80190178 != NULL) {
@@ -155,7 +150,7 @@ struct fn_80059C0C_Data {
     u8 pad_1C[0x9D4];
 };
 
-void fn_80059C0C(void *object, int arg1) {
+void mfCiSetSctLen(void *object, int arg1) {
     struct fn_80059C0C_Data *arg0 = object;
     struct { s32 value; } v2;
     s32 t;
@@ -177,7 +172,7 @@ void fn_80059C0C(void *object, int arg1) {
     }
 }
 
-int fn_80059CA4(void *object) {
+int mfCiGetSctLen(void *object) {
     const MfCiObject *handle = object;
     if (handle == NULL) {
         if (lbl_80190178 != NULL) {
@@ -189,7 +184,7 @@ int fn_80059CA4(void *object) {
 }
 
 typedef u32 (*fn_80059D04_Fn0)(u32, u32, u32);
-CvFsStatus fn_80059D04(void *object) {
+CvFsStatus mfCiGetStat(void *object) {
     s8 *arg0 = object;
     u32 v0;
     u32 t0;
@@ -219,13 +214,13 @@ void fn_80059D68(void *object) {
                 ((u32)lbl_8019017C), "E0092912:handl is null.", 0);
         }
     } else {
-        fn_80059B44();
+        SVM_Lock();
         self->unk01 = 0;
-        fn_80059AB4();
+        SVM_Unlock();
     }
 }
 
-int fn_80059DD8(void *mfci, int nsct, void *buf) {
+int mfCiReqRd(void *mfci, int nsct, void *buf) {
     MfCiObject *handle = mfci;
     unsigned char *address;
     int file_size;
@@ -257,7 +252,7 @@ int fn_80059DD8(void *mfci, int nsct, void *buf) {
         return 0;
     }
 
-    fn_80059B44();
+    SVM_Lock();
     handle->transfer_length = 0;
     remaining = handle->sector_count - handle->sector_position;
     handle->request_sectors = (nsct < remaining) ? nsct : remaining;
@@ -265,7 +260,7 @@ int fn_80059DD8(void *mfci, int nsct, void *buf) {
     length = handle->request_sectors * handle->sector_length;
     if (length == 0) {
         handle->status = 1;
-        fn_80059AB4();
+        SVM_Unlock();
         return 0;
     }
     handle->source_offset = offset;
@@ -280,11 +275,11 @@ int fn_80059DD8(void *mfci, int nsct, void *buf) {
     handle->transfer_length = handle->request_sectors * handle->sector_length;
     handle->sector_position += handle->request_sectors;
     handle->status = 1;
-    fn_80059AB4();
+    SVM_Unlock();
     return handle->request_sectors;
 }
 
-int fn_8005A060(void *object) {
+int mfCiTell(void *object) {
     const MfCiObject *handle = object;
     if (handle == NULL) {
         if (lbl_80190178 != NULL) {
@@ -297,7 +292,7 @@ int fn_8005A060(void *object) {
 
 typedef u32 (*fn_8005A0C0_Fn0)(u32, u32, u32);
 
-int fn_8005A0C0(void *object, int offset, int origin) {
+int mfCiSeek(void *object, int offset, int origin) {
     MfCiObject *handle = object;
     if (handle == NULL) {
         if (lbl_80190178 != NULL) {
@@ -305,7 +300,7 @@ int fn_8005A0C0(void *object, int offset, int origin) {
         }
         return 0;
     }
-    fn_80059B44();
+    SVM_Lock();
     if (origin == 0) {
         handle->sector_position = offset;
     } else if (origin == 2) {
@@ -315,7 +310,7 @@ int fn_8005A0C0(void *object, int offset, int origin) {
     }
     handle->sector_position = (handle->sector_position < handle->sector_count) ? handle->sector_position : handle->sector_count;
     handle->sector_position = (handle->sector_position > 0) ? handle->sector_position : 0;
-    fn_80059AB4();
+    SVM_Unlock();
     return handle->sector_position;
 }
 
@@ -327,9 +322,9 @@ static inline void mfCiStopTr(void *object) {
         }
         return;
     }
-    fn_80059B44();
+    SVM_Lock();
     handle->status = MFCI_STATUS_IDLE;
-    fn_80059AB4();
+    SVM_Unlock();
 }
 
 void mfCiClose(void *object) {
@@ -343,7 +338,7 @@ void mfCiClose(void *object) {
     }
 }
 
-void *fn_8005A24C(const char *filename, void *parameter, int mode) {
+void *mfCiOpen(const char *filename, void *parameter, int mode) {
     MfCiObject *handle;
     int file_size;
 
@@ -386,42 +381,38 @@ int mfCiGetFileSize(const char *filename) {
     return file_size;
 }
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off to the end of the file keeps
- * fn_8005A59C's `li r0,0; cmpwi r0,40` remnant of its empty 40-handle loop. Without it the body is a
- * bare blr (30 diff lines); while-loop, unsigned and stack-held counters and handle-scanning bodies give 30-44. */
-#pragma opt_propagation off
-
-void fn_8005A588(CvFsErrorCallback callback, void *object) {
+void mfCiEntryErrFunc(CvFsErrorCallback callback, void *object) {
     lbl_80190178 = callback;
     lbl_8019017C = object;
 }
 
-void fn_8005A59C(void) {
-    int i;
-    for (i = 0; i < 40; i++) {
+void mfCiExecServer(void) {
+    s32 i;
+
+    for (i = 0; i < MFCI_MAX_HANDLES; i++) {
     }
 }
 
 CvFsInterface lbl_801324F0 = {
-    fn_8005A59C,
-    fn_8005A588,
+    mfCiExecServer,
+    mfCiEntryErrFunc,
     mfCiGetFileSize,
     NULL,
-    fn_8005A24C,
+    mfCiOpen,
     mfCiClose,
-    fn_8005A0C0,
-    fn_8005A060,
-    fn_80059DD8,
+    mfCiSeek,
+    mfCiTell,
+    mfCiReqRd,
     NULL,
     fn_80059D68,
-    fn_80059D04,
-    fn_80059CA4,
-    fn_80059C0C,
-    fn_80059BAC,
+    mfCiGetStat,
+    mfCiGetSctLen,
+    mfCiSetSctLen,
+    mfCiGetNumTr,
 };
 
 // The retail code performs this read even though its value is discarded.
-CvFsInterface *fn_8005A5A8(void) {
+CvFsInterface *mfCiGetInterface(void) {
     lbl_80092528[0];
     return &lbl_801324F0;
 }

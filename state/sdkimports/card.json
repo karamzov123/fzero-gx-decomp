@@ -30,10 +30,10 @@
       "CreateCallbackFat": "CreateCallbackFat",
       "__CARDAllocBlock": "__CARDAllocBlock",
       "__CARDCompareFileName": "__CARDCompareFileName",
-      "__CARDDefaultApiCallback": "fn_80029824",
+      "__CARDDefaultApiCallback": "__CARDDefaultApiCallback",
       "__CARDGetControlBlock": "__CARDGetControlBlock",
       "__CARDGetDirBlock": "fn_8002C4BC",
-      "__CARDGetFatBlock": "fn_8002C0B8",
+      "__CARDGetFatBlock": "__CARDGetFatBlock",
       "__CARDPutControlBlock": "__CARDPutControlBlock",
       "memcmp": "fn_8008023C",
       "strlen": "strlen",
@@ -52,11 +52,11 @@
     "bindings": {
       "CARDDeleteAsync": "CARDDeleteAsync",
       "DeleteCallback": "DeleteCallback",
-      "__CARDDefaultApiCallback": "fn_80029824",
+      "__CARDDefaultApiCallback": "__CARDDefaultApiCallback",
       "__CARDGetControlBlock": "__CARDGetControlBlock",
       "__CARDGetDirBlock": "fn_8002C4BC",
       "__CARDGetFileNo": "__CARDGetFileNo",
-      "__CARDIsOpened": "fn_8002EDA0",
+      "__CARDIsOpened": "__CARDIsOpened",
       "__CARDPutControlBlock": "__CARDPutControlBlock",
       "__CARDUpdateDir": "__CARDUpdateDir",
       "memset": "memset"
@@ -74,10 +74,10 @@
     "bindings": {
       "CARDFastDeleteAsync": "CARDFastDeleteAsync",
       "DeleteCallback": "DeleteCallback",
-      "__CARDDefaultApiCallback": "fn_80029824",
+      "__CARDDefaultApiCallback": "__CARDDefaultApiCallback",
       "__CARDGetControlBlock": "__CARDGetControlBlock",
       "__CARDGetDirBlock": "fn_8002C4BC",
-      "__CARDIsOpened": "fn_8002EDA0",
+      "__CARDIsOpened": "__CARDIsOpened",
       "__CARDIsWritable": "__CARDAccess",
       "__CARDPutControlBlock": "__CARDPutControlBlock",
       "__CARDUpdateDir": "__CARDUpdateDir",
@@ -99,7 +99,7 @@
       "OSRestoreInterrupts": "OSRestoreInterrupts",
       "__CARDGetControlBlock": "__CARDGetControlBlock",
       "__CARDGetDirBlock": "fn_8002C4BC",
-      "__CARDGetFatBlock": "fn_8002C0B8"
+      "__CARDGetFatBlock": "__CARDGetFatBlock"
     },
     "mw": "GC/1.2.5n",
     "revision": "2a9eb75fefd75c649c0488742db931571cbd7812",
@@ -159,7 +159,7 @@
       "OSDisableInterrupts": "OSDisableInterrupts",
       "OSRestoreInterrupts": "OSRestoreInterrupts",
       "__CARDBlock": "lbl_80177960",
-      "__CARDDefaultApiCallback": "fn_80029824",
+      "__CARDDefaultApiCallback": "__CARDDefaultApiCallback",
       "__CARDExtHandler": "__CARDExtHandler",
       "__CARDMountCallback": "__CARDMountCallback",
       "__CARDUnlockedHandler": "__CARDUnlockedHandler"
@@ -221,7 +221,7 @@
       "DCInvalidateRange": "DCInvalidateRange",
       "ReadCallback": "ReadCallback",
       "__CARDAccess": "__CARDAccess",
-      "__CARDDefaultApiCallback": "fn_80029824",
+      "__CARDDefaultApiCallback": "__CARDDefaultApiCallback",
       "__CARDGetDirBlock": "fn_8002C4BC",
       "__CARDIsPublic": "__CARDIsPublic",
       "__CARDPutControlBlock": "__CARDPutControlBlock",
@@ -311,7 +311,7 @@
       "CARDWriteAsync": "CARDWriteAsync",
       "DCStoreRange": "DCStoreRange",
       "EraseCallback": "EraseCallback_CARDWrite",
-      "__CARDDefaultApiCallback": "fn_80029824",
+      "__CARDDefaultApiCallback": "__CARDDefaultApiCallback",
       "__CARDEraseSector": "__CARDEraseSector",
       "__CARDGetDirBlock": "fn_8002C4BC",
       "__CARDIsWritable": "__CARDAccess",
@@ -496,7 +496,7 @@
     "bindings": {
       "ReadCallback": "ReadCallback",
       "__CARDBlock": "lbl_80177960",
-      "__CARDGetFatBlock": "fn_8002C0B8",
+      "__CARDGetFatBlock": "__CARDGetFatBlock",
       "__CARDPutControlBlock": "__CARDPutControlBlock",
       "__CARDRead": "__CARDRead"
     },
@@ -611,7 +611,7 @@
     "bindings": {
       "VerifyID": "VerifyID",
       "__CARDBlock": "lbl_80177960",
-      "__CARDGetFontEncode": "fn_8002A744",
+      "__CARDGetFontEncode": "__CARDGetFontEncode",
       "__OSLockSramEx": "__OSLockSramEx",
       "__OSUnlockSramEx": "__OSUnlockSramEx",
       "__shr2i": "__shr2i"
@@ -651,7 +651,7 @@
       "__CARDBlock": "lbl_80177960",
       "__CARDEraseSector": "__CARDEraseSector",
       "__CARDGetDirBlock": "fn_8002C4BC",
-      "__CARDGetFatBlock": "fn_8002C0B8",
+      "__CARDGetFatBlock": "__CARDGetFatBlock",
       "__CARDPutControlBlock": "__CARDPutControlBlock",
       "__CARDUpdateDir": "__CARDUpdateDir",
       "__div2i": "__div2i"
@@ -754,7 +754,7 @@
       "FormatCallback": "FormatCallback",
       "OSGetTime": "OSGetTime",
       "__CARDCheckSum": "__CARDCheckSum",
-      "__CARDDefaultApiCallback": "fn_80029824",
+      "__CARDDefaultApiCallback": "__CARDDefaultApiCallback",
       "__CARDEraseSector": "__CARDEraseSector",
       "__CARDFormatRegionAsync": "__CARDFormatRegionAsync",
       "__CARDGetControlBlock": "__CARDGetControlBlock",
@@ -866,7 +866,7 @@
     "bindings": {
       "__CARDGetControlBlock": "__CARDGetControlBlock",
       "__CARDGetDirBlock": "fn_8002C4BC",
-      "__CARDGetFatBlock": "fn_8002C0B8",
+      "__CARDGetFatBlock": "__CARDGetFatBlock",
       "__CARDPutControlBlock": "__CARDPutControlBlock",
       "__CARDSeek": "__CARDSeek"
     },

@@ -2,19 +2,19 @@
 
 extern u8 lbl_8017D708[3680];
 extern s32 lbl_8017D6FC;
-extern void fn_800547C8(void *);
-extern void fn_80054AB0(void *);
-extern s32 fn_80059B44(void);
-extern s32 fn_80059AB4(void);
-extern void *fn_80054B6C(char *, void *, int);
-extern s32 fn_80054930(void *, s32, s32);
-extern s32 fn_800549F0(void *);
-extern s32 fn_800546A0(void *);
-extern s32 fn_80054870(void *, s32, u8 *);
-extern s32 fn_80058A40(s32 *);
+extern void cvFsStopTr(void *);
+extern void cvFsClose(void *);
+extern s32 SVM_Lock(void);
+extern s32 SVM_Unlock(void);
+extern void *cvFsOpen(char *, void *, int);
+extern s32 cvFsSeek(void *, s32, s32);
+extern s32 cvFsTell(void *);
+extern s32 cvFsGetStat(void *);
+extern s32 cvFsReqRd(void *, s32, u8 *);
+extern s32 SVM_TestAndSet(s32 *);
 extern void *memset(void *, int, u32);
-void fn_8004A5F4(void *);
-void fn_8004A80C(void *);
+void ADXSTMF_ExecHndl(void *);
+void adxstmf_stat_exec(void *);
 
 
 typedef struct SJCK {
@@ -97,10 +97,10 @@ struct StmExec_ADXStream {
 
 void ADXSTM_ExecServer(void) {
     s32 index;
-    if (fn_80058A40(&lbl_8017D6FC) != 0) {
+    if (SVM_TestAndSet(&lbl_8017D6FC) != 0) {
         for (index = 0; index < ADXSTM_NUM_OBJECTS; index++) {
             if (((StmExec_ADXStream *)lbl_8017D708)[index].used == 1) {
-                fn_8004A5F4(&((StmExec_ADXStream *)lbl_8017D708)[index]);
+                ADXSTMF_ExecHndl(&((StmExec_ADXStream *)lbl_8017D708)[index]);
             }
         }
         lbl_8017D6FC = 0;
@@ -125,12 +125,11 @@ typedef struct ADXStream {
     u8 pad_46[6];
     char *filename;
     void *directory;
-    /* volatile: retail reloads this field from memory (lwz) after storing it */
-    volatile s32 position;
+    s32 position;
 } ADXStream;
 
-extern void fn_80047464(char *message, char *filename);
-void fn_8004A5F4(void *arg0_v) {
+extern void ADXERR_CallErrFunc2(char *message, char *filename);
+void ADXSTMF_ExecHndl(void *arg0_v) {
     ADXStream *arg0 = (ADXStream *)arg0_v;
     s32 sectors;
     s32 bytes;
@@ -146,29 +145,29 @@ void fn_8004A5F4(void *arg0_v) {
             void *handle = arg0->file;
             if (handle != 0) {
                 arg0->file = 0;
-                fn_80054AB0(handle);
+                cvFsClose(handle);
             }
             arg0->bind_requested = 0;
             arg0->stop_pending = 0;
         }
-        fn_80059B44();
+        SVM_Lock();
         if (arg0->stop_requested == 1) {
             arg0->stop_pending = 1;
-            fn_80059AB4();
+            SVM_Unlock();
             if (arg0->file == 0) {
-                void *handle = fn_80054B6C(arg0->filename, arg0->directory, 0);
+                void *handle = cvFsOpen(arg0->filename, arg0->directory, 0);
                 arg0->file = handle;
                 if (handle == 0) {
-                    fn_80047464("E02110501 adxstmf_stat_exec: can't open ", arg0->filename);
+                    ADXERR_CallErrFunc2("E02110501 adxstmf_stat_exec: can't open ", arg0->filename);
                     arg0->status = 4;
                     arg0->stop_pending = 0;
                     arg0->stop_requested = 0;
                     return;
                 }
-                fn_80054930(arg0->file, 0, 2);
-                sectors = fn_800549F0(arg0->file);
+                cvFsSeek(arg0->file, 0, 2);
+                sectors = cvFsTell(arg0->file);
                 bytes = sectors << 11;
-                fn_80054930(arg0->file, 0, 0);
+                cvFsSeek(arg0->file, 0, 0);
                 if (arg0->file_size + 0x80010000u == 0xF800u) {
                     arg0->file_size = bytes;
                 } else {
@@ -187,7 +186,7 @@ void fn_8004A5F4(void *arg0_v) {
                 arg0->stop_requested = 0;
             }
         } else {
-            fn_80059AB4();
+            SVM_Unlock();
         }
         if (arg0->release_requested == 1) {
             arg0->release_requested = 0;
@@ -195,7 +194,7 @@ void fn_8004A5F4(void *arg0_v) {
     }
     if (arg0->status == 2) {
         if (arg0->stop_pending == 1) {
-            fn_8004A80C(arg0);
+            adxstmf_stat_exec(arg0);
         }
     }
 }
@@ -248,7 +247,7 @@ typedef struct Fn8004A80C_Stm {
 
 extern s32 lbl_8017D700;
 extern s32 lbl_8017D704;
-extern void fn_800589BC(Fn8004A80C_Chunk *ck, s32 nbyte, Fn8004A80C_Chunk *ck1, Fn8004A80C_Chunk *ck2);
+extern void SJ_SplitChunk(Fn8004A80C_Chunk *ck, s32 nbyte, Fn8004A80C_Chunk *ck1, Fn8004A80C_Chunk *ck2);
 static inline void fn_8004A80C_retry(Fn8004A80C_Stm *stm) {
     if (lbl_8017D700 >= 0) {
         if (stm->retry >= lbl_8017D700) {
@@ -259,7 +258,7 @@ static inline void fn_8004A80C_retry(Fn8004A80C_Stm *stm) {
     }
 }
 
-void fn_8004A80C(void *stm_v) {
+void adxstmf_stat_exec(void *stm_v) {
     Fn8004A80C_Stm *stm = (Fn8004A80C_Stm *)stm_v;
     Fn8004A80C_SJ *sj;
     s32 stat;
@@ -271,14 +270,14 @@ void fn_8004A80C(void *stm_v) {
     Fn8004A80C_Chunk ck;
 
     sj = stm->sj;
-    stat = fn_800546A0(stm->fs);
-    fn_80059B44();
+    stat = cvFsGetStat(stm->fs);
+    SVM_Lock();
     if (stm->rqrd == 1) {
         if (stat == 1) {
             stm->rqrd = 0;
-            fn_80059AB4();
+            SVM_Unlock();
             nbyte = stm->nrd << 11;
-            fn_800589BC(&stm->ck, nbyte, &ck1, &ck2);
+            SJ_SplitChunk(&stm->ck, nbyte, &ck1, &ck2);
             sj->vtbl->PutChunk(sj, 1, &ck1);
             sj->vtbl->UngetChunk(sj, 0, &ck2);
             stm->pos += stm->nrd;
@@ -297,13 +296,13 @@ void fn_8004A80C(void *stm_v) {
             stm->retry = 0;
         } else if (stat == 3) {
             stm->rqrd = 0;
-            fn_80059AB4();
+            SVM_Unlock();
             sj->vtbl->UngetChunk(sj, 0, &stm->ck);
             stm->ck.data = NULL;
             stm->ck.len = 0;
             fn_8004A80C_retry(stm);
         } else {
-            fn_80059AB4();
+            SVM_Unlock();
         }
         return;
     }
@@ -311,7 +310,7 @@ void fn_8004A80C(void *stm_v) {
     stm->rqrd = 1;
     stm->ck.data = NULL;
     stm->ck.len = 0;
-    fn_80059AB4();
+    SVM_Unlock();
     if (stm->unk_40 == 1 || stm->req_stop == 1) {
         stm->rqrd = 0;
         return;
@@ -342,8 +341,8 @@ void fn_8004A80C(void *stm_v) {
     if (nsct < end) {
         end = nsct;
     }
-    fn_80054930(stm->fs, stm->ofst + stm->pos, 0);
-    stm->nrd = fn_80054870(stm->fs, end, ck.data);
+    cvFsSeek(stm->fs, stm->ofst + stm->pos, 0);
+    stm->nrd = cvFsReqRd(stm->fs, end, ck.data);
     stm->ck.data = ck.data;
     stm->ck.len = ck.len;
     if (stm->nrd > 0) {
@@ -353,7 +352,7 @@ void fn_8004A80C(void *stm_v) {
     stm->ck.data = NULL;
     stm->ck.len = 0;
     stm->rqrd = 0;
-    if (fn_800546A0(stm->fs) == 3) {
+    if (cvFsGetStat(stm->fs) == 3) {
         fn_8004A80C_retry(stm);
     }
 }
@@ -365,7 +364,7 @@ typedef struct AdxtVoice {
     s32 unk2C;
 } AdxtVoice;
 
-void fn_8004AC04(AdxtVoice* p, int a)
+void ADXSTM_SetEos(AdxtVoice* p, int a)
 {
     if (a >= 0) {
         p->unk2C = a;
@@ -385,7 +384,7 @@ struct fn_8004AC4C_Arg0 {
     u32 unk_38;
 };
 
-void fn_8004AC4C(struct fn_8004AC4C_Arg0 *arg0, u32 arg1, u32 arg2) {
+void ADXSTM_EntryEosFunc(struct fn_8004AC4C_Arg0 *arg0, u32 arg1, u32 arg2) {
     arg0->unk_34 = arg1;
     arg0->unk_38 = arg2;
 }
@@ -409,7 +408,7 @@ typedef struct StmA80C_Stream {
 } StmA80C_Stream;
 
 static inline void endStatus_A80C(StmA80C_Stream *arg0) {
-    fn_80059B44();
+    SVM_Lock();
     if (arg0->status == 2 && arg0->substatus == 1) {
         arg0->f44 = 1;
         if (arg0->f43 == 1) {
@@ -418,35 +417,35 @@ static inline void endStatus_A80C(StmA80C_Stream *arg0) {
     } else {
         arg0->status = 1;
     }
-    fn_80059AB4();
+    SVM_Unlock();
 }
 
 static inline void stopStmA80C_Stream(StmA80C_Stream *arg0) {
     if (arg0->handle != NULL && arg0->f42 == 0) {
-        fn_800547C8(arg0->handle);
+        cvFsStopTr(arg0->handle);
     }
-    fn_80059B44();
+    SVM_Lock();
     arg0->status = 1;
     arg0->substatus = 0;
     arg0->flags20 = 0;
-    fn_80059AB4();
+    SVM_Unlock();
     endStatus_A80C(arg0);
 }
 
 static inline void execServer_A80C(void) {
     s32 index;
 
-    if (fn_80058A40(&lbl_8017D6FC) != 0) {
+    if (SVM_TestAndSet(&lbl_8017D6FC) != 0) {
         for (index = 0; index < 40; index++) {
             if (((StmA80C_Stream *)lbl_8017D708)[index].used == 1) {
-                fn_8004A5F4(&((StmA80C_Stream *)lbl_8017D708)[index]);
+                ADXSTMF_ExecHndl(&((StmA80C_Stream *)lbl_8017D708)[index]);
             }
         }
         lbl_8017D6FC = 0;
     }
 }
 
-void fn_8004AC58(StmA80C_Stream *arg0) {
+void ADXSTM_Stop(StmA80C_Stream *arg0) {
     stopStmA80C_Stream(arg0);
     do {
         execServer_A80C();
@@ -464,8 +463,8 @@ typedef struct Fn8004AD84 {
     s8 unk44;
 } Fn8004AD84;
 
-void fn_8004AD84(Fn8004AD84 *self) {
-    fn_80059B44();
+void ADXSTM_StopNw(Fn8004AD84 *self) {
+    SVM_Lock();
     if (self->unk01 == 2 && self->unk02 == 1) {
         self->unk44 = 1;
         if (self->unk43 == 1) {
@@ -474,14 +473,14 @@ void fn_8004AD84(Fn8004AD84 *self) {
     } else {
         self->unk01 = 1;
     }
-    fn_80059AB4();
+    SVM_Unlock();
 }
 
-extern void fn_80046718(void);
-extern void fn_80046738(void);
+extern void ADXCRS_Unlock(void);
+extern void ADXCRS_Lock(void);
 
-s32 fn_8004ADF4(u32 arg0) {
-    fn_80046738();
+s32 ADXSTM_Start(u32 arg0) {
+    ADXCRS_Lock();
     *(u32 *)((u8 *)arg0 + 48) = 0;
     *(u8 *)((u8 *)arg0 + 3) = 0;
     if ((s32)*(u32 *)(arg0 + 16) == 0) {
@@ -494,7 +493,7 @@ s32 fn_8004ADF4(u32 arg0) {
     *(u32 *)((u8 *)arg0 + 36) = 0;
     *(u8 *)((u8 *)arg0 + 67) = 1;
     *(u32 *)((u8 *)arg0 + 88) = (0x100000 - 1);
-    fn_80046718();
+    ADXCRS_Unlock();
     return 1;
 }
 
@@ -503,7 +502,7 @@ struct fn_8004AE78_Arg0 {
     u32 unk_8;
 };
 
-s32 fn_8004AE78(struct fn_8004AE78_Arg0 *arg0) {
+s32 ADXSTM_Tell(struct fn_8004AE78_Arg0 *arg0) {
     u32 v0;
     v0 = (u32)arg0;
     if (arg0->unk_8 != 0) {
@@ -521,10 +520,10 @@ typedef struct AdxtVoice_u4 {
     s32 unk54;
 } AdxtVoice_u4;
 
-// Donor seed for fn_8004AE94 (addr 0x8004AE94)
-// Extracted from adxt_8004AC04.c (original name: fn_8004AE94)
+// Donor seed for ADXSTM_Seek (addr 0x8004AE94)
+// Extracted from adxt_8004AC04.c (original name: ADXSTM_Seek)
 
-int fn_8004AE94(AdxtVoice_u4* p, int n)
+int ADXSTM_Seek(AdxtVoice_u4* p, int n)
 {
     p->unk54 = n;
     if (p->unk54 * 2048 > p->unk10) {
@@ -538,7 +537,7 @@ struct fn_8004AEE4_Arg0 {
     s8 unk_1;
 };
 
-s32 fn_8004AEE4(struct fn_8004AEE4_Arg0 *arg0) {
+s32 ADXSTM_GetStat(struct fn_8004AEE4_Arg0 *arg0) {
     return arg0->unk_1;
 }
 
@@ -561,7 +560,7 @@ typedef struct StmAEF0_Stream {
 } StmAEF0_Stream;
 
 static inline void endStatus_AEF0(StmAEF0_Stream *arg0) {
-    fn_80059B44();
+    SVM_Lock();
     if (arg0->status == 2 && arg0->substatus == 1) {
         arg0->f44 = 1;
         if (arg0->f43 == 1) {
@@ -570,46 +569,46 @@ static inline void endStatus_AEF0(StmAEF0_Stream *arg0) {
     } else {
         arg0->status = 1;
     }
-    fn_80059AB4();
+    SVM_Unlock();
 }
 
 static inline void stopStmAEF0_Stream(StmAEF0_Stream *arg0) {
     if (arg0->handle != NULL && arg0->f42 == 0) {
-        fn_800547C8(arg0->handle);
+        cvFsStopTr(arg0->handle);
     }
-    fn_80059B44();
+    SVM_Lock();
     arg0->status = 1;
     arg0->substatus = 0;
     arg0->flags20 = 0;
-    fn_80059AB4();
+    SVM_Unlock();
     endStatus_AEF0(arg0);
 }
 
 static inline void execServer_AEF0(void) {
     s32 index;
 
-    if (fn_80058A40((s32 *)((u8 *)&lbl_8017D6FC)) != 0) {
+    if (SVM_TestAndSet((s32 *)((u8 *)&lbl_8017D6FC)) != 0) {
         for (index = 0; index < 40; index++) {
             if (((StmAEF0_Stream *)lbl_8017D708)[index].used == 1) {
-                fn_8004A5F4(&((StmAEF0_Stream *)lbl_8017D708)[index]);
+                ADXSTMF_ExecHndl(&((StmAEF0_Stream *)lbl_8017D708)[index]);
             }
         }
         *(s32 *)((u8 *)&lbl_8017D6FC) = 0;
     }
 }
 
-void fn_8004AEF0(StmAEF0_Stream *arg0) {
+void ADXSTM_ReleaseFile(StmAEF0_Stream *arg0) {
     stopStmAEF0_Stream(arg0);
     do {
         execServer_AEF0();
     } while (arg0->status != 1 || arg0->flags20 != 0);
     endStatus_AEF0(arg0);
-    fn_80059B44();
+    SVM_Lock();
     if (arg0->f45 == 1) {
         arg0->f42 = 1;
     }
     arg0->f41 = 0;
-    fn_80059AB4();
+    SVM_Unlock();
     for (;;) {
         if (arg0->f45 == 0) {
             break;
@@ -630,8 +629,8 @@ typedef struct Fn8004B0EC {
     s8 unk45;
 } Fn8004B0EC;
 
-void fn_8004B0EC(Fn8004B0EC *self) {
-    fn_80059B44();
+void ADXSTM_ReleaseFileNw(Fn8004B0EC *self) {
+    SVM_Lock();
     if (self->unk01 == 2 && self->unk02 == 1) {
         self->unk44 = 1;
         if (self->unk43 == 1) {
@@ -640,28 +639,28 @@ void fn_8004B0EC(Fn8004B0EC *self) {
     } else {
         self->unk01 = 1;
     }
-    fn_80059AB4();
-    fn_80059B44();
+    SVM_Unlock();
+    SVM_Lock();
     if (self->unk45 == 1) {
         self->unk42 = 1;
     }
     self->unk41 = 0;
-    fn_80059AB4();
+    SVM_Unlock();
 }
 
-void fn_8004B180(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
+void ADXSTM_BindFileNw(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     u32 v0;
-    fn_80059B44();
+    SVM_Lock();
     *(u32 *)((u8 *)arg0 + 12) = arg3;
     v0 = (arg4 << 11);
     *(u32 *)((u8 *)arg0 + 16) = v0;
     *(u32 *)((u8 *)arg0 + 76) = arg1;
     *(u32 *)((u8 *)arg0 + 80) = arg2;
     *(u8 *)((u8 *)arg0 + 65) = 1;
-    fn_80059AB4();
+    SVM_Unlock();
 }
 
-void fn_8004B1DC(StmAEF0_Stream *arg0) {
+void ADXSTM_Destroy(StmAEF0_Stream *arg0) {
     if (arg0 != NULL) {
         stopStmAEF0_Stream(arg0);
         do {
@@ -672,12 +671,12 @@ void fn_8004B1DC(StmAEF0_Stream *arg0) {
             execServer_AEF0();
         } while (arg0->status != 1 || arg0->flags20 != 0);
         endStatus_AEF0(arg0);
-        fn_80059B44();
+        SVM_Lock();
         if (arg0->f45 == 1) {
             arg0->f42 = 1;
         }
         arg0->f41 = 0;
-        fn_80059AB4();
+        SVM_Unlock();
         for (;;) {
             if (arg0->f45 == 0) {
                 break;
@@ -726,8 +725,8 @@ s32 lbl_8012B900[4] __attribute__((aligned(32))) = {
     16, 16, 24, 0
 };
 extern s32 lbl_8017D6F8[];
-extern void fn_80046738(void);
-extern void fn_80046718(void);
+extern void ADXCRS_Lock(void);
+extern void ADXCRS_Unlock(void);
 
 static inline AdxStm *adxstm_CreateIn(StmSource *src, s32 start, s32 count) {
     AdxStm *stm;
@@ -743,7 +742,7 @@ static inline AdxStm *adxstm_CreateIn(StmSource *src, s32 start, s32 count) {
     if ((s32)i == count) {
         return 0;
     }
-    fn_80046738();
+    ADXCRS_Lock();
     stm->unk_01 = 1;
     stm->unk_02 = 0;
     stm->src = src;
@@ -763,11 +762,11 @@ static inline AdxStm *adxstm_CreateIn(StmSource *src, s32 start, s32 count) {
     }
     stm->unk_40 = 0;
     stm->used = 1;
-    fn_80046718();
+    ADXCRS_Unlock();
     return stm;
 }
 
-AdxStm *fn_8004B4E0(StmSource *src, s32 kind) {
+AdxStm *ADXSTM_Create(StmSource *src, s32 kind) {
     s32 *config = lbl_8012B900;
     if (kind < 0x100) {
         return adxstm_CreateIn(src, ((lbl_8017D6F8)[0]), config[0]);
@@ -775,11 +774,11 @@ AdxStm *fn_8004B4E0(StmSource *src, s32 kind) {
     return adxstm_CreateIn(src, config[1], config[2]);
 }
 
-// fn_8004B79C: empty in retail (single blr).
-void fn_8004B79C(void) {
+// ADXSTM_Finish: empty in retail (single blr).
+void ADXSTM_Finish(void) {
 }
 
-s32 fn_8004B7A0(void) {
+s32 ADXSTM_Init(void) {
     memset(lbl_8017D708, 0, 3680);
     return 1;
 }

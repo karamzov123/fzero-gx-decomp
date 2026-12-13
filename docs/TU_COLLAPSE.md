@@ -1747,13 +1747,10 @@ Literal-order laws measured with GC/1.3.2 probes:
 
 Added 10 marked devices, all listed in `strip_allow.txt`:
 - `effect_car_stripped_0` to `effect_car_stripped_7` hold the unread literals of eight `.rodata` runs in retail order. Each sits at the source position that the retail pool order implies.
-- `effect_car_order_6AF70` and `effect_car_order_6B8A4` create the first new literals of those two functions in retail order. In both functions retail creates the add constant first but numbers or homes the multiply constant first, without fusion. No spelling reproduced both:
-  - single expressions;
-  - split statements;
-  - all operand orders and cast barriers (96 variants of the `fn_1_6AF70` timer expression);
-  - inline helpers;
-  - constant-holding locals;
-  - per-function or TU-wide `fp_contract off`.
+- `effect_car_order_6AF70` and `effect_car_order_6B8A4` created the first new literals of those two functions in retail order.
+  **Removed 2026-12-12:** these literals come from the out-of-line copies of small `static` helpers that `-inline auto` inlines
+  (slide, trail length, trail count and life time for `fn_1_6AF70`; limit and size for `fn_1_6B8A4`). Within one function the
+  pool order and the register order are always the same, so a difference between them means such a helper.
 - The file's device count goes from 19 to 29.
 
 Regions: the unit stays USA-only, as its 18 predecessors were. `region_config.py --units rel/main_rel/effect_car.c` refuses it for Japan (`.text: symbols move apart`), so Japan and PAL keep their retail objects.
@@ -2015,7 +2012,7 @@ Verification:
 
 Uncertain:
 - Original filenames for `spline_b.c` and `rumble.c` are not proven by retail filename strings (`"RumbleMain"` is a task name in `game.c`).
-- `fn_1_F5458`'s existing `f64 lab_t3` device in `spline.c` and the two new coupled-order stubs (`spline_b_order_F5D94`, `spline_b_order_F65A0`) in `spline_b.c` remain open for natural-C recovery.
+- `fn_1_F5458`'s existing `f64 lab_t3` device in `spline.c` and the coupled-order stub `spline_b_order_F5D94` in `spline_b.c` remain open for natural-C recovery. `spline_b_order_F65A0` is recovered: both clamps are a `CLAMP` macro over the whole expression, which creates the limits before the expression's own literals.
 - `spline_c.c` remains open for boundary review, data ownership, and collapse.
 
 ### `custom_memcard.c` takes its retail boundary from `archive.c` and builds whole
@@ -3209,11 +3206,11 @@ under GC/2.5 or swaps the copy's registers).
 
 ### `live_camera.c` builds whole and owns its data (2026-12-07)
 
-`live_camera.c` (`.text` 0xDA34..0x1304C, 37 functions) is one unit (`rel/main_rel/live_camera/fn_1_103B0.c`, GC/1.3.2) matching in GFZE01;
-the 6 units that also matched Japan/PAL stay in `live_camera_regional_2.c`. The unit defines `.rodata` 0x4E0..0x6B0 (the TU's literal pool),
+`live_camera.c` (`.text` 0xDA34..0x1304C, 37 functions) is one unit (`rel/main_rel/live_camera/fn_1_103B0.c`, GC/1.3.2) matching in GFZE01, GFZJ01 and GFZP01
+(the J and P differences are `#if VERSION` guards: the language tables and `fn_1_F3D0` of the PAL build, the Japanese strings and texture ids; the regional copies are gone). The unit defines `.rodata` 0x4E0..0x6B0 (the TU's literal pool),
 `.data` 0x43B8..0x5180 and `.bss` 0x1148..0x1800 itself: no pool map, no primer. Retired: 10 code units (8 pool-mapped), the data units
 `lbl_1_rodata_4E0`, `lbl_1_bss_17D0`, `lbl_1_bss_17F0`, `lbl_1_bss_17F8` and their 28 import records, every `.fzgxpool` primer and layout
-object of the file and its `noprologue` flags (the regional copies keep theirs). The prologue no longer includes the generated `rel/main_rel/live_camera.h` (it described the
+object of the file and its `noprologue` flags. The prologue no longer includes the generated `rel/main_rel/live_camera.h` (it described the
 TU's own objects from outside, with a stale `lbl_1_bss_17D0` layout); it keeps that header's types and the externs of other TUs' objects.
 
 What decided it:
@@ -4128,6 +4125,8 @@ and `lbl_8_data_7E54` previously parked at the tail of `title.c`), and `.bss` (`
   the `.rodata` `0x160..0x18F` first-use order where `0.1f` is unread by any retail function).
 - Japan/PAL regional units (`fn_8_8C48`, `fn_8_8C80`, `fn_8_BAEC`, `fn_8_BC04`) are preserved in
   `src/rel/title/operation_regional.c` via `config/GFZE01/regional_fragments.json`.
+  Since retired: `operation.c` builds whole for GFZJ01 and GFZP01 too, once the Japanese
+  `GXSetProjectionv` call in `fn_8_C038` (`#if VERSION == VERSION_JPN`) was restored.
 
 Title data units: 10 -> 4 (code units 19 -> 5, pool maps 15 -> 2, primers 135 -> 11). USA-verified:
 16/16 hashes, `fzgx lint` 0 findings; Japan and PAL configure.
@@ -4152,6 +4151,96 @@ Merged `src/rel/title/_prolog.c` (`fn_8_0`..`fn_8_784`, `.text 0x0..0x82C`, `.bs
 Title data units: 4 -> 0 (code units 5 -> 4, pool maps 2 -> 0, primers 11 -> 0). USA-verified:
 16/16 hashes, `fzgx lint` 0 findings; Japan and PAL configure.
 
+Since retired: the five layout stubs, the section attributes and the `explicit_zero_data` pragmas.
+The literals come from static helpers inlined at every call and the `.bss` order from seven
+explicitly zeroed scalars. `title.c` builds whole for GFZJ01 (48 functions) and GFZP01 (53) too.
+
+### 2026-12-12 — AV display state and USA data symbols after PRs 495–500
+
+The locked-cache allocation in avsystem.c reserves 0x1C bytes. The frame swap in
+fn_8006FEFC identifies the current buffer, two buffer addresses, frame counter
+and next index. GX setup and the FIFO calls identify the final two pointers.
+The progressive scan prompt uses the same buffer pair. All three consumers now
+share AvDisplay. MWCC emits a four-byte pointer at lbl_801A6D30. The remaining
+four bytes before lbl_801A6D38 are alignment space. The defining TU is still
+unknown, so the pointer remains in its own data unit.
+
+After linking the combined tree against retail, running
+`python3 tools/consolidate/sync_target_symbols.py --apply` synchronized the AV
+pointer and EXI, DSP, customize and title objects. The USA report credits
+5,068,413 of 5,068,413 data bytes. All three regional builds pass 16 hashes each.
+
+## 2026-12-13 — Shared declarations for the main_rel selection display
+
+From `2bde3b251`, configure GFZE01 and run
+`python3 tools/consolidate/nopro_retire.py --prune --fix --apply rel/main_rel/sel_static_disp.c rel/main_rel/sel_static_disp_c.c`.
+The shared prologues still declared types and externs used only by independent blocks.
+Using the blocks that actually include each prologue as roots removed 365 and 270
+unused declarations respectively. This let 14 and 2 more functions share their
+file's prologue. The project-wide noprologue count fell from 137 to 121.
+A repeat pass found zero further candidates in the two files.
+
+The tool compared affected MWCC objects in their matching regions before writing.
+Four compiler-local pool names changed in two units, with the same defining
+section and offset and the same retail targets. USA, Japan and PAL each passed
+16/16 retail hashes and lint reported zero findings.
+
+## 2026-12-13 — Selection display part interfaces and adjacent units
+
+Starting at `68f14c51b`, the six-argument declaration of `fn_1_14A9D0` in
+`sel_static_disp_b.c` agrees with all its calls. Its old K&R definition had an
+unused seventh parameter. The missing prototype in the shared prologue added a
+byte mask to the calls in four units. The selection count in `fn_1_14B93C`
+comes from byte loads. The name entry code uses the game record at offsets
+0xE0 and 0xE2 and passes the encoded name to the unsigned-byte validator.
+
+The body, cockpit and booster wrapper pairs pass alpha through f1. See calls in
+`bg_cas_c.c`, `toolkit_b.c` and `operation.c`, the comparisons in
+`fn_1_14DEC8`, `fn_1_14E09C`, `fn_1_14E1E0` and the scale argument to
+`fn_1_55FF0` in `objput.c`. The part record accesses at +0x344, +8, +0
+now use one model slot type. The selection table numbers passed to
+`fn_1_14F118` and `fn_1_14F270` are signed halfword indices. The default
+part ordinal in `fn_1_128B00` comes from constants or `fn_1_14D670`.
+Declaring the result as a byte in sel added a mask in `fn_10_3954` and
+`fn_10_75D4` when switching to the shared table interface.
+
+Use `tools/consolidate/nopro_retire.py --fix --apply` after reconciling the
+declarations, with `rel/main_rel/sel_static_disp_c.c` as the TU. Before merging,
+`tools/consolidate/decl_prune.py --blocks --apply` on the two display files
+removed 1,301 declarations in sel_static_disp_c and 1,054 in sel_static_disp.
+The pass retains static primers and compares MWCC objects for every matching
+region. Replayed the former from its intermediate source in a fresh worktree.
+With `relmerge.py --keep` excluding units outside each range, merged
+0x14BCBC..0x14BD94 (two units) and 0x14F118..0x14F344 (three units) into
+one object each across all regions. No new fragments or pool maps.
+
+Project scope changed from 554 to 551 code units and 121 to 91 noprologue
+blocks. All three regions passed 16/16 hashes and lint reported zero findings.
+
+## Selection display and model loading
+
+The Japan and PAL fragments for sel_static_disp and sel_static_disp_c
+can use the primary source for 18 and 21 functions respectively.
+`relmerge.py --share-regional --apply` checked each fragment with its
+regional MWCC profile and retained the regional object boundaries.
+The literal names changed in fn_1_1375C0 and fn_1_14EEC4. The replacement
+maps preserve the defining section and address of each literal.
+
+fn_1_14D728 reads three signed part indices per request. fn_1_14D8DC
+advances requests by 0x10 and fn_1_818BC reserves 0xA20 per vehicle for
+three 0x360 part records. The shared parts header covers both loaders
+and their clients, including the title module.
+
+The inferred reset.c / mdlload.c boundary moves to USA 0xD358C
+(Japan 0xD0A34, PAL 0xD3ABC). The two 0x24-byte wrappers following the
+last reset state accessor pass model loader results to fn_1_D3B6C,
+also used by the compressed loaders. The first direct file string
+reference remains at fn_1_D35D4. Archive and game callers use the
+returned pointers. The wrappers now express those calls in C.
+
+The project retains 551 code units. The noprologue count fell from 91 to 74.
+All three regions passed 16/16 hashes and lint reported zero findings.
+
 ### `main_rel`: `.bss` runs placed among a TU's existing definitions (2026-12-13)
 
 `rel_define.py` gains a `slot` style for `.bss`: the definitions (address or reverse order) go before each
@@ -4167,10 +4256,12 @@ header when the picked type is a typedef the TU cannot see. Applied where it pas
 | `memcard.c` | 0x7AC20..0x7AC48 | two objects, reverse definition order |
 | `enemy_ctrl_b.c` | 0x7ACD8..0x7ACF8 | seven objects, reverse definition order |
 | `sel_static.c` | 0x8CA20..0x8CA28 | four objects, reverse definition order |
-| `rep_memcard.c` | 0x8EF20..0x8F568 | seven objects, reverse definition order |
 
-Every function is byte-identical. 46 data units retired (102 -> 56 in `main_rel`). USA-verified: 16/16
+Every function is byte-identical. 41 data units retired (102 -> 61 in `main_rel`). USA-verified: 16/16
 hashes, lint clean; Japan and PAL configure.
+
+`rep_memcard.c` 0x8EF20..0x8F568 passes for USA but is not applied: GFZP01 places `lbl_1_bss_8EF20` 0x10 past the
+end of `lbl_1_bss_8EDF0`, at the next 32-byte boundary, which points to a TU boundary there.
 
 Still failing on layout with every style and split point: `reset.c` 0x7ACF8..0x7AD48, `custom_memcard.c`
 0x8CA28..0x8CA40, `stcoli.c` 0x3BC0..0x3BE0, `prog.c` 0x6F5C0..0x6F5F0, both neighbours of 0x8E518..0x8ED88.

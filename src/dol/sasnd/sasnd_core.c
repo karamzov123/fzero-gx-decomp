@@ -56,16 +56,16 @@ extern u32 ARFree(u32 *);
 extern void *memcpy(void *dst, const void *src, unsigned long n);
 extern int sprintf(char *, const char *, ...);
 extern double floor(double);
-extern void *fn_80008E34(u32, u32);
-extern void fn_80008E5C(u32, void *);
-extern void fn_800211E0(u32, u32);
-extern void fn_800211EC(u32, u32);
-extern u32 fn_80024378(void *);
-extern u32 fn_80024DF0(void *);
-extern s32 fn_800253F0(void *);
-extern s16 fn_80025C70(void *);
-extern void fn_80026D90(void *, s32);
-extern s32 fn_80026DB8(void *);
+extern void *OSAllocFromHeap(u32, u32);
+extern void OSFreeToHeap(u32, void *);
+extern void AXRegisterAuxACallback(u32, u32);
+extern void AXRegisterAuxBCallback(u32, u32);
+extern u32 AXFXReverbHiShutdown(void *);
+extern u32 AXFXReverbStdShutdown(void *);
+extern s32 AXFXChorusShutdown(void *);
+extern s16 AXFXDelayShutdown(void *);
+extern void MIXSetInput(void *, s32);
+extern s32 MIXGetInput(void *);
 extern void fn_8005CBF4(u32);
 extern void fn_8005FCD8(u32);
 extern void fn_8005FDE0(u32);
@@ -206,7 +206,7 @@ void fn_80065AD0(u32 request) {
     u32 source = ((ARQRequest *)request)->source;
 
     if (source != 0) {
-        fn_80008E5C(lbl_801A6410, (void *)source);
+        OSFreeToHeap(lbl_801A6410, (void *)source);
     }
     lbl_801A6C7C = 0;
 }
@@ -320,7 +320,7 @@ static inline void fn_80065F34_unload(u32 arg0) {
     }
 }
 
-#define SND_ALLOC(dst, sz) { BOOL en = OSDisableInterrupts(); dst = fn_80008E34(lbl_801A6410, sz); OSRestoreInterrupts(en); }
+#define SND_ALLOC(dst, sz) { BOOL en = OSDisableInterrupts(); dst = OSAllocFromHeap(lbl_801A6410, sz); OSRestoreInterrupts(en); }
 static inline s32 fn_80065F34_read_size(SndState * owner) { return owner->unk_19C; }
 s32 fn_80065F34(char *name, u32 slot) {
     u32 i;
@@ -366,7 +366,7 @@ s32 fn_80065F34(char *name, u32 slot) {
             if (hdr[1] == 0x4454504B) {
                 if (hdr[2] >= 0x2280000) {
                     if (lbl_801A6C80->unk_45F == 0) {
-                        fn_80008E5C(lbl_801A6410, hdr);
+                        OSFreeToHeap(lbl_801A6410, hdr);
                         SND_ALLOC(hdr, 0x80);
                         n.value = DVDReadPrio(&fi, hdr, 0x80, off, 2);
                         off += n.value;
@@ -384,7 +384,7 @@ s32 fn_80065F34(char *name, u32 slot) {
                 ret = -2;
             }
 
-            fn_80008E5C(lbl_801A6410, hdr);
+            OSFreeToHeap(lbl_801A6410, hdr);
             SND_ALLOC(hdr, 0x40);
             n.value = DVDReadPrio(&fi, hdr, 0x40, off, 2);
             off += 0x20;
@@ -428,7 +428,7 @@ s32 fn_80065F34(char *name, u32 slot) {
 
             pidx = -1;
             if (ret == 0) {
-                fn_80008E5C(lbl_801A6410, hdr);
+                OSFreeToHeap(lbl_801A6410, hdr);
                 SND_ALLOC(hdr, 0x40);
                 n.value = DVDReadPrio(&fi, hdr, 0x40, off, 2);
                 off += 0x20;
@@ -464,7 +464,7 @@ s32 fn_80065F34(char *name, u32 slot) {
                                     enabled = OSDisableInterrupts();
                                     for (tries = 20, chunk = 0x14000; tries != 0; tries--, chunk -= 0x1000) {
                                         psize = chunk;
-                                        buf = fn_80008E34(lbl_801A6410, chunk);
+                                        buf = OSAllocFromHeap(lbl_801A6410, chunk);
                                         if (buf != NULL) {
                                             break;
                                         }
@@ -543,7 +543,7 @@ s32 fn_80065F34(char *name, u32 slot) {
         } else {
             ret = -2;
         }
-        fn_80008E5C(lbl_801A6410, hdr);
+        OSFreeToHeap(lbl_801A6410, hdr);
         DVDClose(&fi);
     } else {
         ret = -3;
@@ -935,13 +935,13 @@ void fn_80067974(void) {
             }
         } else if (lbl_801A6C80->voice[i].active == 2) {
             if (type == 3) {
-                r = fn_80026DB8(lbl_801A6C80->voice[i].obj);
+                r = MIXGetInput(lbl_801A6C80->voice[i].obj);
                 if (lbl_801A6C80->voice[i].unk_E == 0 || r <= -450) {
                     fn_8005FCD8(i);
                 } else {
                     lbl_801A6C80->voice[i].unk_E--;
                     r += lbl_801A6C80->voice[i].step;
-                    fn_80026D90(lbl_801A6C80->voice[i].obj, r);
+                    MIXSetInput(lbl_801A6C80->voice[i].obj, r);
                 }
             } else if (lbl_801A6C80->voice[i].unk_E == 2 && lbl_801A6C80->voice[i].unk_BC == (s32)0xFC400000) {
                 fn_8005FCD8(i);
@@ -1018,7 +1018,7 @@ u32 fn_80067DE4(void) {
 
 	base_2 = lbl_801A6C80;
 	if (base_2->unk_454 == 0) {
-		fn_80008E5C(lbl_801A6410, (void *)base_2->unk_100);
+		OSFreeToHeap(lbl_801A6410, (void *)base_2->unk_100);
 		ARFree(&val);
 		base_2 = lbl_801A6C80;
 		if (base_2->unk_23C != val) {
@@ -1030,36 +1030,36 @@ u32 fn_80067DE4(void) {
 	base_2 = lbl_801A6C80;
 	switch (base_2->unk_470) {
 	case 0:
-		fn_80024DF0(&lbl_801939B4);
+		AXFXReverbStdShutdown(&lbl_801939B4);
 		break;
 	case 1:
-		fn_80024378(&lbl_80193680);
+		AXFXReverbHiShutdown(&lbl_80193680);
 		break;
 	case 2:
-		fn_800253F0(&lbl_80193404);
+		AXFXChorusShutdown(&lbl_80193404);
 		break;
 	case 3:
-		fn_80025C70(&lbl_80193308);
+		AXFXDelayShutdown(&lbl_80193308);
 		break;
 	}
-	fn_800211E0(0, 0);
+	AXRegisterAuxACallback(0, 0);
 
 	base_2 = lbl_801A6C80;
 	switch (base_2->unk_471) {
 	case 0:
-		fn_80024DF0(&lbl_80193860);
+		AXFXReverbStdShutdown(&lbl_80193860);
 		break;
 	case 1:
-		fn_80024378(&lbl_801934A0);
+		AXFXReverbHiShutdown(&lbl_801934A0);
 		break;
 	case 2:
-		fn_800253F0(&lbl_80193368);
+		AXFXChorusShutdown(&lbl_80193368);
 		break;
 	case 3:
-		fn_80025C70(&lbl_801932A8);
+		AXFXDelayShutdown(&lbl_801932A8);
 		break;
 	}
-	fn_800211EC(0, 0);
+	AXRegisterAuxBCallback(0, 0);
 	return 0;
 }
 
@@ -1193,11 +1193,11 @@ s32 fn_80068BFC(u32 arg0,u32 arg1,u32 arg2,u32 arg3,u32 arg4,u32 arg5) {
         lbl_801A6C80->unk_1A0 = ARAlloc(arg2);
         lbl_801A6C80->unk_1A4 = lbl_801A6C80->unk_1A0;
         enabled = OSDisableInterrupts();
-        lbl_801A6C80->unk_100 = (u32)fn_80008E34(lbl_801A6410,arg1);
+        lbl_801A6C80->unk_100 = (u32)OSAllocFromHeap(lbl_801A6410,arg1);
         OSRestoreInterrupts(enabled);
     }
     arg4 = OSDisableInterrupts();
-    buffer = (u32 *)fn_80008E34(lbl_801A6410,0x100);
+    buffer = (u32 *)OSAllocFromHeap(lbl_801A6410,0x100);
     OSRestoreInterrupts(arg4);
     for (i = 0; i < 64; i++) buffer[i] = 0;
     lbl_801A6C7C = 1;
@@ -1209,8 +1209,8 @@ s32 fn_80068BFC(u32 arg0,u32 arg1,u32 arg2,u32 arg3,u32 arg4,u32 arg5) {
     lbl_801A6C80->unk_1AC[0] = lbl_801A6C80->unk_1A4 + 0x21e0;
     lbl_801A6C80->unk_1A8 = lbl_801A6C80->unk_1A4 + 0x100;
     lbl_801A6C80->unk_104[0] = lbl_801A6C80->unk_100;
-    fn_800211E0(0,0);
-    fn_800211EC(0,0);
+    AXRegisterAuxACallback(0,0);
+    AXRegisterAuxBCallback(0,0);
     return 0;
 }
 

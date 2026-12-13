@@ -1,5 +1,6 @@
 #include "types.h"
 #include "ppc_intrinsics.h"
+#include "version.h"
 
 /* the key string lives in .rodata, so the file builds its literals read-only */
 #pragma readonly_strings on
@@ -19,7 +20,7 @@ extern void OSSetArenaLo(void *);
 extern struct PrologModule *OSAllocFromArenaLo(u32,u32);
 extern u32 OSLinkFixed(struct PrologModule *,void *);
 static inline u32 next_key(u64 state) {
-    return (u64)state * 0x180A9B36BB94ULL + 0xCD8F3;
+    return (u64)state * VERSION_SELECT(0x180A9B36BB94ULL, 0x180A9B36BB94ULL, 0x0CE0B5FB6483ULL) + VERSION_SELECT(0xCD8F3, 0xCD8F3, 0x4F107);
 }
 u32 _prolog(void) {
     const char *magic;
@@ -39,18 +40,22 @@ u32 _prolog(void) {
     void *bss;
     u32 moduleSize;
     void * lab_t0;
+#if VERSION == VERSION_JPN
+    magic = "BAKA";
+#else
     magic = "FUCK";
+#endif
     t0 = fn_18_3FC((0x20000 - 13115), 9561, 324, (0x310000 + 4425));
     v0 = t0 * (((OSGetTick()) & (t0 - 1)) + 1);
-    t2 = fn_18_3FC((0x2CA0000 - 7570), (0x10000 - 12838), 24859, (0x680000 + 17194));
+    t2 = fn_18_3FC(VERSION_SELECT(0x2CA0000 - 7570, 0x2CA0000 - 7570, 0x920000 + 6476), VERSION_SELECT(0x10000 - 12838, 0x10000 - 12838, 0x10000 + 23899), VERSION_SELECT(24859, 24859, 6172), VERSION_SELECT(0x680000 + 17194, 0x680000 + 17194, 0x270000 - 18963));
     v1 = -t2;
     name = (u8 *)(((uintptr_t)&loc_47.a[3] & ~0x3));
     lab_t0 = name;
     t3 = memset(lab_t0, 98, 40);
-    PPC_STWBRX(*(u32 *)magic ^ 11566, name, 0);
-    key = v1 - 0x461CB145;
-    name[2] += 0x10;
-    name[3] += 0x27;
+    PPC_STWBRX(*(u32 *)magic ^ VERSION_SELECT(11566, 11566, 9508), name, 0);
+    key = v1 - VERSION_SELECT(0x461CB145, 0x461CB145, 0x75417F34);
+    name[2] += VERSION_SELECT(0x10, 0x10, 0x24);
+    name[3] += VERSION_SELECT(0x27, 0x27, 0x2B);
     PPC_STWBRX(key,name,4);
     name[16] = name[15] = key >> 8;
     name[11] = name[6];

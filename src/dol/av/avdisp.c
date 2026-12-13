@@ -86,8 +86,8 @@ extern u8 *OSGetArenaHi(void);
 extern void OSPanic(const char *, int, const char *, ...);
 extern void OSReport(const char *, ...);
 extern void OSSetArenaHi(void *);
-extern void fn_80033E7C(void);
-extern void fn_8003458C(void);
+extern void GXResetWriteGatherPipe(void);
+extern void __GXSetDirtyState(void);
 extern void fn_80070D94(void);
 extern void fn_80070E00(void);
 extern void *fn_80071794(u32 size);
@@ -479,7 +479,7 @@ u8 *fn_80078360(AvMaterial *material, AvTexture *textures, AvSkinList *skin, u8 
     fn_8007245C(material->vertexAttributes);
     if (BeginMaterial(material, textures)) {
         WAIT_GATHER_PIPE();
-        fn_8003458C();
+        __GXSetDirtyState();
         WAIT_GATHER_PIPE();
         for (i = 0; i < 2; i++) {
             if (material->lists & (1 << i)) {
@@ -490,7 +490,7 @@ u8 *fn_80078360(AvMaterial *material, AvTexture *textures, AvSkinList *skin, u8 
                     if (model->flags & 0x20) {
                         material->skinnedList[i] = (void *)(((u32)model->skinnedEnd + 31) & ~0x1F);
                         fn_800723B8(material->skinnedList[i], 0x80000);
-                        fn_80033E7C();
+                        GXResetWriteGatherPipe();
                     }
                     if (skin->flags & 1) {
                         fn_80078944(material->vertexAttributes, vertices, list, material->listSize[i]);
@@ -779,7 +779,7 @@ AvMaterial *fn_800789D8(AvModel *model, AvMaterial *material, AvTexture *texture
     next = (u8 *)(material + 1);
     if (BeginMaterial(material, textures)) {
         WAIT_GATHER_PIPE();
-        fn_8003458C();
+        __GXSetDirtyState();
         WAIT_GATHER_PIPE();
         for (i = 0; i < 2; i++) {
             if (material->lists & (1 << i)) {

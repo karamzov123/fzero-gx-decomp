@@ -73,7 +73,7 @@
       },
       {
         "declaration": "EXIControl Ecb[3]",
-        "path": "src/dol/SetExiInterruptMask.c"
+        "path": "src/dol/exi/EXIBios.c"
       },
       {
         "declaration": "EXIControl Ecb[3]",
@@ -1645,7 +1645,7 @@
       },
       {
         "declaration": "u8 lbl_8015CC10[160]",
-        "path": "src/dol/fn_800137C4.c"
+        "path": "src/dol/si/SISteeringAuto.c"
       }
     ],
     "definition": "u8 lbl_8015CC10[160]",
@@ -4620,6 +4620,182 @@
     "unit_align": 8,
     "unit_size": 280,
     "unit_start": 583064
+  },
+  "main_rel:lbl_1_bss_8EF20": {
+    "address": 585504,
+    "align": 32,
+    "declarations": [
+      {
+        "declaration": "Obj_1_bss_8EF20 lbl_1_bss_8EF20",
+        "path": "include/rel/main_rel/ranking.h"
+      }
+    ],
+    "definition": "Obj_1_bss_8EF20 lbl_1_bss_8EF20",
+    "method": "declared-bss",
+    "module": "main_rel",
+    "references": [
+      "fn_1_1554D0",
+      "fn_1_15555C",
+      "fn_1_1555B0",
+      "fn_1_1556B4",
+      "fn_1_155FB4"
+    ],
+    "relocations": [],
+    "section": ".bss",
+    "section_size": 72,
+    "sha256": "834a709ba2534ebe3ee1397fd4f7bd288b2acc1d20a08d6c862dcd99b6f04400",
+    "size": 72,
+    "source": "rel/main_rel/data/lbl_1_bss_8EF20.c",
+    "symbol": "lbl_1_bss_8EF20",
+    "unit_align": 32,
+    "unit_size": 72,
+    "unit_start": 585504
+  },
+  "main_rel:lbl_1_bss_8F3E0": {
+    "address": 586720,
+    "align": 32,
+    "declarations": [
+      {
+        "declaration": "u32 lbl_1_bss_8F3E0",
+        "path": "include/rel/main_rel/ranking.h"
+      }
+    ],
+    "definition": "u32 lbl_1_bss_8F3E0",
+    "method": "declared-bss",
+    "module": "main_rel",
+    "references": [
+      "fn_1_155F7C",
+      "fn_1_155F9C"
+    ],
+    "relocations": [],
+    "section": ".bss",
+    "section_size": 64,
+    "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "size": 4,
+    "source": "rel/main_rel/data/lbl_1_bss_8F3E0.c",
+    "symbol": "lbl_1_bss_8F3E0",
+    "unit_align": 32,
+    "unit_size": 64,
+    "unit_start": 586720
+  },
+  "main_rel:lbl_1_bss_8F3E4": {
+    "address": 586724,
+    "align": 4,
+    "declarations": [
+      {
+        "declaration": "Obj_1_bss_8F3E4 lbl_1_bss_8F3E4",
+        "path": "include/rel/main_rel/ranking.h"
+      }
+    ],
+    "definition": "Obj_1_bss_8F3E4 lbl_1_bss_8F3E4",
+    "method": "declared-bss",
+    "module": "main_rel",
+    "references": [
+      "fn_1_155F8C",
+      "fn_1_155FA8"
+    ],
+    "relocations": [],
+    "section": ".bss",
+    "section_size": 64,
+    "sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0",
+    "size": 24,
+    "source": "rel/main_rel/data/lbl_1_bss_8F3E0.c",
+    "symbol": "lbl_1_bss_8F3E4",
+    "unit_align": 32,
+    "unit_size": 64,
+    "unit_start": 586720
+  },
+  "main_rel:lbl_1_bss_8F3FC": {
+    "address": 586748,
+    "align": 4,
+    "declarations": [
+      {
+        "declaration": "u32 lbl_1_bss_8F3FC[9]",
+        "path": "src/rel/main_rel/ranking.c"
+      },
+      {
+        "declaration": "u32 lbl_1_bss_8F3FC[9]",
+        "path": "src/rel/main_rel/ranking.c"
+      },
+      {
+        "declaration": "u32 lbl_1_bss_8F3FC[9]",
+        "path": "src/rel/main_rel/ranking.c"
+      },
+      {
+        "declaration": "u32 lbl_1_bss_8F3FC[9]",
+        "path": "src/rel/main_rel/ranking.c"
+      },
+      {
+        "declaration": "u32 lbl_1_bss_8F3FC[9]",
+        "path": "src/rel/main_rel/ranking.c"
+      },
+      {
+        "declaration": "u32 lbl_1_bss_8F3FC[9]",
+        "path": "src/rel/main_rel/ranking.c"
+      }
+    ],
+    "definition": "u32 lbl_1_bss_8F3FC[9]",
+    "method": "declared-bss",
+    "module": "main_rel",
+    "references": [
+      "fn_1_156198"
+    ],
+    "relocations": [],
+    "section": ".bss",
+    "section_size": 64,
+    "sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e",
+    "size": 36,
+    "source": "rel/main_rel/data/lbl_1_bss_8F3E0.c",
+    "symbol": "lbl_1_bss_8F3FC",
+    "unit_align": 32,
+    "unit_size": 64,
+    "unit_start": 586720
+  },
+  "main_rel:lbl_1_bss_8F420": {
+    "address": 586784,
+    "align": 32,
+    "declarations": [
+      {
+        "declaration": "u8 lbl_1_bss_8F420[8]",
+        "path": "src/rel/main_rel/ranking.c"
+      },
+      {
+        "declaration": "u8 lbl_1_bss_8F420[8]",
+        "path": "src/rel/main_rel/ranking.c"
+      },
+      {
+        "declaration": "u8 lbl_1_bss_8F420[8]",
+        "path": "src/rel/main_rel/ranking.c"
+      },
+      {
+        "declaration": "u8 lbl_1_bss_8F420[8]",
+        "path": "src/rel/main_rel/ranking.c"
+      },
+      {
+        "declaration": "u8 lbl_1_bss_8F420[8]",
+        "path": "src/rel/main_rel/ranking.c"
+      },
+      {
+        "declaration": "u8 lbl_1_bss_8F420[8]",
+        "path": "src/rel/main_rel/ranking.c"
+      }
+    ],
+    "definition": "u8 lbl_1_bss_8F420[8]",
+    "method": "declared-bss",
+    "module": "main_rel",
+    "references": [
+      "fn_1_15656C"
+    ],
+    "relocations": [],
+    "section": ".bss",
+    "section_size": 8,
+    "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+    "size": 8,
+    "source": "rel/main_rel/data/lbl_1_bss_8F420.c",
+    "symbol": "lbl_1_bss_8F420",
+    "unit_align": 32,
+    "unit_size": 8,
+    "unit_start": 586784
   },
   "main_rel:lbl_1_data_11BA8": {
     "address": 72616,

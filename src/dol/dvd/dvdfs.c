@@ -1,3 +1,4 @@
+#include "version.h"
 #include <dolphin/types.h>
 #include <dolphin/os/OSThread.h>
 #include <dolphin/dvd.h>
@@ -38,8 +39,8 @@ void OSSleepThread(OSThreadQueue *queue);
 void OSWakeupThread(OSThreadQueue *queue);
 
 BOOL DVDGetCurrentDir(char *path, u32 maxlen);
-void fn_80017590(s32 result, DVDCommandBlock *block);
-void fn_800176D8(s32 result, DVDCommandBlock *block);
+void cbForReadAsync(s32 result, DVDCommandBlock *block);
+void cbForReadSync(s32 result, DVDCommandBlock *block);
 
 u32 __DVDLongFileNameFlag;
 u32 lbl_801A68B0;
@@ -123,7 +124,7 @@ s32 DVDConvertPathToEntrynum(const char *pathPtr) {
                 illegal = (1);
             }
             if (illegal) {
-                OSPanic("dvdfs.c", 379,
+                OSPanic("dvdfs.c", VERSION_SELECT(379, 383, 379),
                         invalidShortName,
                         origPathPtr);
             }
@@ -254,19 +255,19 @@ BOOL DVDChangeDir(char *dirName) {
 BOOL DVDReadAsyncPrio(DVDFileInfo *fileInfo, void *addr, int length, int offset,
                       DVDCallback callback, s32 prio) {
     if (offset < 0 || (u32)offset >= fileInfo->length) {
-        OSPanic("dvdfs.c", 0x2e6, readAsyncOutOfRange);
+        OSPanic("dvdfs.c", VERSION_SELECT(742, 746, 742), readAsyncOutOfRange);
     }
     if (offset + length < 0 || (u32)(offset + length) >= fileInfo->length + 0x20) {
-        OSPanic("dvdfs.c", 0x2ec, readAsyncOutOfRange);
+        OSPanic("dvdfs.c", VERSION_SELECT(748, 752, 748), readAsyncOutOfRange);
     }
     fileInfo->callback = callback;
     DVDReadAbsAsyncPrio(&fileInfo->cb, addr, length, (s32)(fileInfo->startAddr + offset),
-                        fn_80017590, prio);
+                        cbForReadAsync, prio);
     return TRUE;
 }
 
 BOOL DVDGetCurrentDir(char *path, u32 maxlen);
-void fn_80017590(s32 result, DVDCommandBlock *block) {
+void cbForReadAsync(s32 result, DVDCommandBlock *block) {
     DVDFileInfo *fileInfo = (DVDFileInfo *)block;
     if (fileInfo->callback) {
         fileInfo->callback(result, fileInfo);
@@ -280,14 +281,14 @@ s32 DVDReadPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, s32 p
     BOOL enabled;
     s32 retVal;
     if (!((0 <= offset) && (offset < fileInfo->length))) {
-        OSPanic("dvdfs.c", 812, readOutOfRange);
+        OSPanic("dvdfs.c", VERSION_SELECT(812, 816, 812), readOutOfRange);
     }
     if (!((0 <= offset + length) && (offset + length < fileInfo->length + 32))) {
-        OSPanic("dvdfs.c", 818, readOutOfRange);
+        OSPanic("dvdfs.c", VERSION_SELECT(818, 822, 818), readOutOfRange);
     }
     block = &fileInfo->cb;
     result =
-        DVDReadAbsAsyncPrio(block, addr, length, (fileInfo->startAddr + offset), fn_800176D8, prio);
+        DVDReadAbsAsyncPrio(block, addr, length, (fileInfo->startAddr + offset), cbForReadSync, prio);
     if (result == (0)) {
         return -1;
     }
@@ -313,7 +314,7 @@ s32 DVDReadPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, s32 p
     return retVal;
 }
 
-void fn_800176D8(s32 result, DVDCommandBlock *block) {
+void cbForReadSync(s32 result, DVDCommandBlock *block) {
     (void)result;
     (void)block;
     OSWakeupThread(&__DVDThreadQueue);

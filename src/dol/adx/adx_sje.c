@@ -123,19 +123,23 @@ typedef struct AdxSjeHandle {
 extern void *memset(void *, int, unsigned long);
 extern void *memcpy(void *, const void *, unsigned long);
 static inline void *adxsje_memcpy16(void *d, const void *s, u16 n) { return memcpy(d, s, n); }
-extern u32 fn_80046718(void);
-extern u32 fn_80046738(void);
-extern s32 fn_80046768(s32 a, s32 b, s32 c, s32 d);
-s32 fn_80048340(AdxSjeHandle *, SJ *);
-s32 fn_80049728(AdxSjeHandle *);
-s32 fn_80049958(AdxSjeHandle *);
+extern u32 ADXCRS_Unlock(void);
+extern u32 ADXCRS_Lock(void);
+extern s32 ADX_CalcHdrInfoLen(s32 a, s32 b, s32 c, s32 d);
+s32 adxsje_output_header(AdxSjeHandle *, SJ *);
+s32 adxsje_write_end_code(AdxSjeHandle *);
+s32 adxsje_encode_data(AdxSjeHandle *);
 struct fn_80049BF4_Arg0;
-u32 fn_80049BF4(struct fn_80049BF4_Arg0 *);
-void fn_800478C0(AdxSjeHandle *encoder);
-void fn_80047A50(void *);
+u32 adxsje_output_sdata(struct fn_80049BF4_Arg0 *);
+void ADXSJE_ExecHndl(AdxSjeHandle *encoder);
+void adxsje_encode_exec(void *);
 
-/* file-scope objects of the retail TU, in retail order */
-u32 lbl_8017B5A8[4];
+/* file-scope objects of the retail TU, in retail order. The three zero-initialized statics come first in .bss
+ * (MWCC lays out initialized objects in definition order, ahead of the uninitialized ones); names and
+ * initializers as in CRI's adx_sje.c (MK Deception decomp, CC0). */
+static s32 skg_init_count = 0;
+static void (*skg_err_func)(void *) = 0;
+static void *skg_err_obj = 0;
 struct AdxSjePredictorFilter lbl_8017B5B8[ADXSJE_MAX_FILTERS];
 struct AdxSjeIirFilter lbl_8017BEB8[ADXSJE_MAX_FILTERS];
 AdxSjeHandle lbl_8017BF78[ADXSJE_MAX_HANDLES];
@@ -144,26 +148,19 @@ AdxSjeHandle lbl_8017BF78[ADXSJE_MAX_HANDLES];
 #define adxsje_iirflt_obj lbl_8017BEB8
 #define adxsje_obj lbl_8017BF78
 
-/* WARNING: compiler-diff device, not original code: this .fzgxpool primer (discarded at link) orders .bss
- * (GC/1.3.2 lays out .bss by TU-wide first reference). Without it 4 .bss objects move and 5 .text words differ.
- * Honest form: the code that first referenced them, which this TU does not have.
- */
-#pragma section code_type ".fzgxpool"
-static void fzgx_bss_layout(void) {
-    volatile u8 s; /* fzgx-allow: S2 BSS primer ordering */
-    s = *(u8 *)&lbl_8017B5A8;
-    s = *(u8 *)&lbl_8017B5B8;
-    s = *(u8 *)&lbl_8017BEB8;
-    s = *(u8 *)&lbl_8017BF78;
+/* CRI's filter-pool reset (MK Deception decomp, CC0). Nothing in this build calls it, so the link strips it; its
+ * memsets are the first references to the two filter pools, which gives .bss its retail order. */
+static void adxsje_flt_init(void) {
+    memset(adxsje_prdflt_obj, 0, sizeof(adxsje_prdflt_obj));
+    memset(adxsje_iirflt_obj, 0, sizeof(adxsje_iirflt_obj));
 }
-#pragma section code_type ".text"
 
 
 void ADXSJE_ExecServer(void) {
     s32 index;
     for (index = 0; index < ADXSJE_MAX_HANDLES; index++) {
         if (lbl_8017BF78[index].used == 1) {
-            fn_800478C0(&lbl_8017BF78[index]);
+            ADXSJE_ExecHndl(&lbl_8017BF78[index]);
         }
     }
 }
@@ -173,7 +170,7 @@ typedef char AdxSjeIirFilterSizeCheck[sizeof(struct AdxSjeIirFilter) == 0x0C ? 1
 typedef char AdxSjePredictorFilterSizeCheck[sizeof(struct AdxSjePredictorFilter) == 0x90 ? 1 : -1];
 
 
-void fn_80046D94(int cutoff, int sample_rate, short *coefficient0, short *coefficient1);
+void ADX_GetCoefficient(int cutoff, int sample_rate, short *coefficient0, short *coefficient1);
 
 
 
@@ -193,7 +190,7 @@ static inline void adxsje_initialize_filter_coefficients(AdxSjeHandle *encoder,
                                                          struct AdxSjePredictorFilter *filter) {
     s16 coefficient0;
     s16 coefficient1;
-    fn_80046D94((s16)encoder->cutoff_frequency, encoder->sample_rate, &coefficient0, &coefficient1);
+    ADX_GetCoefficient((s16)encoder->cutoff_frequency, encoder->sample_rate, &coefficient0, &coefficient1);
     adxsje_prdflt_set_coef(filter, coefficient0, coefficient1);
     adxsje_iirflt_set_coef(filter->iir_filter, coefficient0, coefficient1);
 }
@@ -222,7 +219,7 @@ static inline void adxsje_header_exec(AdxSjeHandle *encoder) {
         encoder->previous0[channel] = encoder->initial_previous0[channel];
         encoder->previous1[channel] = encoder->initial_previous1[channel];
     }
-    header_size = fn_80048340(encoder, output);
+    header_size = adxsje_output_header(encoder, output);
     if (header_size == 0) {
         return;
     }
@@ -233,21 +230,21 @@ static inline void adxsje_header_exec(AdxSjeHandle *encoder) {
     encoder->status = 2;
 }
 
-void fn_800478C0(AdxSjeHandle *encoder) {
+void ADXSJE_ExecHndl(AdxSjeHandle *encoder) {
     if (encoder->status == 1) {
         adxsje_header_exec(encoder);
     } else if (encoder->status == 2) {
-        fn_80047A50(encoder);
+        adxsje_encode_exec(encoder);
     }
 }
 
-void fn_80047A50(void *arg0) {
+void adxsje_encode_exec(void *arg0) {
     s32 temp_r3;
 
 loop_1:
     if ((s8) (*(u8 *)((u8 *)(arg0) + 3)) == 0) {
 loop_2:
-        temp_r3 = fn_80049958((AdxSjeHandle *)(arg0));
+        temp_r3 = adxsje_encode_data((AdxSjeHandle *)(arg0));
         if (temp_r3 != 0) {
             (*(s32 *)((u8 *)(arg0) + 44)) = (s32) ((*(s32 *)((u8 *)(arg0) + 44)) + temp_r3);
             if ((s32) (*(s32 *)((u8 *)(arg0) + 48)) >= (s32) (*(s32 *)((u8 *)(arg0) + 60))) {
@@ -256,7 +253,7 @@ loop_2:
             }
             goto loop_2; /* Preserves the retail branch. */
         }
-    } else if (fn_80049728((AdxSjeHandle *)(arg0)) > 0) {
+    } else if (adxsje_write_end_code((AdxSjeHandle *)(arg0)) > 0) {
         (*(s8 *)((u8 *)(arg0) + 1)) = 3;
     }
 }
@@ -272,7 +269,7 @@ struct fn_80047ADC_Arg0 {
     u32 unk_60;
 };
 
-void fn_80047ADC(struct fn_80047ADC_Arg0 *arg0, u32 arg1, u32 arg2, u32 arg3) {
+void ADXSJE_SetConfigSfa(struct fn_80047ADC_Arg0 *arg0, u32 arg1, u32 arg2, u32 arg3) {
     arg0->unk_58 = arg1;
     arg0->unk_5C = arg2;
     arg0->unk_3C = arg3;
@@ -285,7 +282,7 @@ struct fn_80047AF8_Arg0 {
     u8 unk_3;
 };
 
-void fn_80047AF8(struct fn_80047AF8_Arg0 *arg0) {
+void ADXSJE_Stop(struct fn_80047AF8_Arg0 *arg0) {
     arg0->unk_3 = 1;
 }
 
@@ -315,14 +312,14 @@ void ADXSJE_Start(AdxSjeHandle *encoder) {
     encoder->status = 1;
 }
 
-u32 fn_80047C08(u32 arg0, u32 arg1, u32 arg2) {
+u32 ADXSJE_Destroy(u32 arg0, u32 arg1, u32 arg2) {
     u32 v0;
     u32 v1;
     u32 v2;
     u32 t0, t1, t2, t3, t4;
     v0 = arg0;
     if (arg0 != 0) {
-    t0 = fn_80046738();
+    t0 = ADXCRS_Lock();
     v0 = t0;
     v0 = *(u32 *)(arg0 + 128);
     v1 = arg1;
@@ -351,7 +348,7 @@ u32 fn_80047C08(u32 arg0, u32 arg1, u32 arg2) {
     v2 = 4;
     t3 = (u32)memset((void *)v0, v1, v2);
     v0 = t3;
-    t4 = fn_80046718();
+    t4 = ADXCRS_Unlock();
     v0 = t4;
     }
     return v0;
@@ -401,7 +398,7 @@ static inline struct AdxSjePredictorFilter* adxsje_create_filter(s32 sample_coun
     return filter;
 }
 
-AdxSjeHandle* fn_80047C94(s32 input_count, struct SJ** input, struct SJ* output)
+AdxSjeHandle* ADXSJE_Create(s32 input_count, struct SJ** input, struct SJ* output)
 {
     s32 index;
     AdxSjeHandle* encoder;
@@ -425,7 +422,7 @@ AdxSjeHandle* fn_80047C94(s32 input_count, struct SJ** input, struct SJ* output)
     encoder->output_length = 0;
     encoder->sample_position = 0;
     encoder->maximum_length = 0x7FFF0000;
-    encoder->header_length = fn_80046768(0, 0, 4, 4);
+    encoder->header_length = ADX_CalcHdrInfoLen(0, 0, 4, 4);
     encoder->encoding_type = 3;
     encoder->channel_count = input_count;
     encoder->sample_rate = 44100;
@@ -460,17 +457,13 @@ AdxSjeHandle* fn_80047C94(s32 input_count, struct SJ** input, struct SJ* output)
     return encoder;
 }
 
-void fn_800482B8(void) {
-    u32 v0;
-    v0 = lbl_8017B5A8[0];
-    lbl_8017B5A8[0] = (v0 - 1);
+void ADXSJE_Finish(void) {
+    skg_init_count--;
     memset(lbl_8017BF78, 0, 6016);
 }
 
-void fn_800482FC(void) {
-    u32 v0;
-    v0 = lbl_8017B5A8[0];
-    lbl_8017B5A8[0] = (v0 + 1);
+void ADXSJE_Init(void) {
+    skg_init_count++;
     memset(lbl_8017BF78, 0, 6016);
 }
 
@@ -516,7 +509,7 @@ static inline s32 adxsje_write68(void *source, s32 element_size, s32 count, SJ *
     return count;
 }
 
-s32 fn_80048340(AdxSjeHandle *encoder, SJ *output) {
+s32 adxsje_output_header(AdxSjeHandle *encoder, SJ *output) {
     s32 signature_length;
     s32 written;
     s32 limit;
@@ -668,7 +661,7 @@ static inline void adxsje_put16(SJ *output, void *data) {
     }
 }
 
-s32 fn_80049728(AdxSjeHandle *encoder) {
+s32 adxsje_write_end_code(AdxSjeHandle *encoder) {
     s32 end_size;
     s32 output_size;
     SJ *output;
@@ -707,9 +700,9 @@ typedef char AdxSjePredictorFilterSizeCheck[sizeof(struct AdxSjePredictorFilter)
 
 
 
-void fn_80049E34(AdxSjeHandle *encoder, s32 channel);
+void adxsje_set_rsig(AdxSjeHandle *encoder, s32 channel);
 
-s32 fn_8004A068(AdxSjeHandle *encoder, s32 channel);
+s32 adxsje_calc_rsig(AdxSjeHandle *encoder, s32 channel);
 
 static inline void adxsje_set_hist(AdxSjeHandle *encoder, s32 channel, s16 previous0,
                                    s16 previous1) {
@@ -747,13 +740,13 @@ static inline void adxsje_encode_blocks(AdxSjeHandle *encoder) {
     struct AdxSjePredictorFilter *filter;
     struct AdxSjeIirFilter *iir_filter;
     for (channel = 0; channel < encoder->channel_count; channel++) {
-        fn_8004A068(encoder, channel);
+        adxsje_calc_rsig(encoder, channel);
         filter = encoder->filter[channel];
         iir_filter = filter->iir_filter;
         encoder->scale[channel] = filter->scale;
         encoder->gain[channel] = filter->gain;
         adxsje_set_hist(encoder, channel, iir_filter->previous0, iir_filter->previous1);
-        fn_80049E34(encoder, channel);
+        adxsje_set_rsig(encoder, channel);
     }
 }
 
@@ -767,7 +760,7 @@ static inline void adxsje_pad_pcm(AdxSjeHandle *encoder, s16 **sample_buffer, s3
     }
 }
 
-s32 fn_80049958(AdxSjeHandle *encoder) {
+s32 adxsje_encode_data(AdxSjeHandle *encoder) {
     s32 total_size;
     SJ *output;
     s32 requested_samples;
@@ -802,7 +795,7 @@ s32 fn_80049958(AdxSjeHandle *encoder) {
         if (encoded_samples == 0) {
             break;
         }
-        total_size += fn_80049BF4((struct fn_80049BF4_Arg0 *)encoder);
+        total_size += adxsje_output_sdata((struct fn_80049BF4_Arg0 *)encoder);
     } while (encoder->sample_position < encoder->sample_count);
     return total_size;
 }
@@ -829,7 +822,7 @@ struct fn_80049BF4_Arg0 {
 };
 
 
-u32 fn_80049BF4(struct fn_80049BF4_Arg0 *arg0) {
+u32 adxsje_output_sdata(struct fn_80049BF4_Arg0 *arg0) {
     u8 *p1 = (u8 *)arg0;
     u8 *p2 = (u8 *)arg0;
     s32 i = 0;
@@ -891,7 +884,7 @@ typedef char AdxSjeIirFilterSizeCheck[sizeof(struct AdxSjeIirFilter) == 0x0C ? 1
 
 typedef char AdxSjePredictorFilterSizeCheck[sizeof(struct AdxSjePredictorFilter) == 0x90 ? 1 : -1];
 
-void fn_80049E34(AdxSjeHandle *encoder, s32 channel);
+void adxsje_set_rsig(AdxSjeHandle *encoder, s32 channel);
 
 static inline s32 adxsje_clamp_s16_range(s32 value) {
     return (value < -0x8000 ? -0x8000 : value) > 0x7FFF ? 0x7FFF
@@ -902,7 +895,7 @@ static inline s32 adxsje_clamp_code(s32 value) {
     return (value < -8 ? -8 : value) < 7 ? (value < -8 ? -8 : value) : 7;
 }
 
-void fn_80049E34(AdxSjeHandle *encoder, s32 channel) {
+void adxsje_set_rsig(AdxSjeHandle *encoder, s32 channel) {
     s32 index;
     s32 code;
     s32 bit_index;
@@ -1030,7 +1023,7 @@ static inline void adxsje_iirflt_exec(struct AdxSjeIirFilter* filter, s32 sample
     filter->previous0 = output_sample;
 }
 
-s32 fn_8004A068(AdxSjeHandle* encoder, s32 channel)
+s32 adxsje_calc_rsig(AdxSjeHandle* encoder, s32 channel)
 {
     s16 sample;
     s16* samples;

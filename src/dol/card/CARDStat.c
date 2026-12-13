@@ -77,10 +77,14 @@ s32 CARDGetStatus(s32 chan, s32 fileNo, CARDStat *stat) {
         return result;
     dir = fn_8002C4BC(card);
     ent = &dir[fileNo];
+#if VERSION == VERSION_PAL
+    result = __CARDIsReadable(card, ent);
+#else
     result = __CARDAccess(card, ent);
     if (result == -10) {
         result = __CARDIsPublic(ent);
     }
+#endif
     if (result >= 0) {
         memcpy(stat->gameName, ent->gameName, sizeof(stat->gameName));
         memcpy(stat->company, ent->company, sizeof(stat->company));
@@ -120,7 +124,11 @@ s32 CARDSetStatusAsync(s32 chan, s32 fileNo, CARDStat *stat, CARDCallback callba
     }
     dir = fn_8002C4BC(card);
     ent = &dir[fileNo];
+#if VERSION == VERSION_PAL
+    result = __CARDIsWritable(card, ent);
+#else
     result = __CARDAccess(card, ent);
+#endif
     if (result < 0) {
         return __CARDPutControlBlock(card, result);
     }
@@ -144,7 +152,7 @@ s32 CARDSetStatusAsync(s32 chan, s32 fileNo, CARDStat *stat, CARDCallback callba
 extern s32 __CARDSync(s32 chan);
 extern void __CARDSyncCallback(s32 chan, s32 result);
 
-s32 fn_800300F4(s32 chan, s32 fileNo, CARDStat *stat) {
+s32 CARDSetStatus(s32 chan, s32 fileNo, CARDStat *stat) {
     s32 status = CARDSetStatusAsync(chan, fileNo, stat, __CARDSyncCallback);
     if (status < 0) {
         return status;

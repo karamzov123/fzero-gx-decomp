@@ -110,10 +110,10 @@ extern f32 lbl_8006D668(LightVec_F75D8 *);
 extern void lbl_8006D5F0(LightVec_F75D8 *, LightVec_F75D8 *, f32);
 extern void lbl_8006E1B0(void *, LightVec_F75D8 *);
 extern void lbl_8006E1C0(LightVec_F75D8 *, LightVec_F75D8 *);
-extern void fn_800356AC(LightObj_F75D8 *, LightColor_F75D8 *);
-extern void fn_80035680(LightObj_F75D8 *, f32, f32, f32);
-extern void fn_80035690(LightObj_F75D8 *, f32, f32, f32);
-extern void fn_80035420(LightObj_F75D8 *, f32, s32);
+extern void GXInitLightColor(LightObj_F75D8 *, LightColor_F75D8 *);
+extern void GXInitLightPos(LightObj_F75D8 *, f32, f32, f32);
+extern void GXInitLightDir(LightObj_F75D8 *, f32, f32, f32);
+extern void GXInitLightSpot(LightObj_F75D8 *, f32, s32);
 extern void GXInitLightDistAttn(LightObj_F75D8 *, f32, f32, s32);
 extern void fn_80074CF4(f32, f32, f32);
 extern void lbl_8006DB30(void);
@@ -165,14 +165,14 @@ void fn_1_F75D8(LightDesc_F75D8 **lights, s32 useOverride, s32 mode, s32 unused)
         lbl_8006E1C0(&dir, &dir);
         if (useOverride && lbl_1_bss_7F070[idx] != 0) {
             LightColor_F75D8 color = lbl_1_bss_7F080[idx];
-            fn_800356AC(&obj, &color);
+            GXInitLightColor(&obj, &color);
         } else {
             LightColor_F75D8 color = light->color;
-            fn_800356AC(&obj, &color);
+            GXInitLightColor(&obj, &color);
         }
-        fn_80035680(&obj, pos.x, pos.y, pos.z);
-        fn_80035690(&obj, dir.x, dir.y, dir.z);
-        fn_80035420(&obj, light->cutoff, light->spotFn);
+        GXInitLightPos(&obj, pos.x, pos.y, pos.z);
+        GXInitLightDir(&obj, dir.x, dir.y, dir.z);
+        GXInitLightSpot(&obj, light->cutoff, light->spotFn);
         GXInitLightDistAttn(&obj, light->refDist, light->refBright, light->distFn);
         fn_1_7BB80(&obj, lightId++);
         if (i == 0) {

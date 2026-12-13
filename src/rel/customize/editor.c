@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/editor.h"
@@ -114,7 +115,9 @@ void fn_3_1683C(Arg0 *arg0, s16 off, s16 size);
 void fn_3_169B8(void);
 void fn_3_16E14(s16, s16);
 
+#if VERSION != VERSION_JPN
 u8 lbl_3_bss_A23E8 = 0;
+#endif
 Obj_3_bss_A23EC lbl_3_bss_A23EC;
 u8 lbl_3_bss_A2408;
 s16 lbl_3_bss_A240A;
@@ -133,10 +136,12 @@ void fn_3_1552C(void) {
     lbl_3_bss_A23EC.unk_11 = 1;
     lbl_3_bss_A23EC.unk_16 = 0;
     lbl_3_bss_A23EC.unk_0 = 0;
-    lbl_3_bss_A23EC.unk_4 = (u32)fn_1_45D0((void *)lbl_801A6410, 0x2000, "editor.c", 0x4A);
-    lbl_3_bss_A23EC.unk_8 = (u32)fn_1_45D0((void *)lbl_801A6410, 0x2000, "editor.c", 0x4B);
+    lbl_3_bss_A23EC.unk_4 = (u32)fn_1_45D0((void *)lbl_801A6410, 0x2000, "editor.c", VERSION_SELECT(0x4A, 0x4A, 0x49));
+    lbl_3_bss_A23EC.unk_8 = (u32)fn_1_45D0((void *)lbl_801A6410, 0x2000, "editor.c", VERSION_SELECT(0x4B, 0x4B, 0x4A));
+#if VERSION != VERSION_JPN
     fn_80008BEC((void *)lbl_3_bss_A23EC.unk_4, 0, 0x2000);
     fn_80008BEC((void *)lbl_3_bss_A23EC.unk_8, 0, 0x2000);
+#endif
     lbl_3_bss_A2408 = 0;
 }
 
@@ -150,8 +155,8 @@ void fn_3_15620(void) {
 }
 
 void fn_3_1563C(void) {
-    fn_1_46B4(lbl_801A6410, lbl_3_bss_A23EC.unk_4, "editor.c", 0x71);
-    fn_1_46B4(lbl_801A6410, lbl_3_bss_A23EC.unk_8, "editor.c", 0x72);
+    fn_1_46B4(lbl_801A6410, lbl_3_bss_A23EC.unk_4, "editor.c", VERSION_SELECT(0x71, 0x71, 0x6D));
+    fn_1_46B4(lbl_801A6410, lbl_3_bss_A23EC.unk_8, "editor.c", VERSION_SELECT(0x72, 0x72, 0x6E));
 }
 
 void fn_3_156A8(void) {
@@ -213,7 +218,9 @@ void fn_3_156D0(void) {
                 } else if (!fn_3_14600()) {
                     lbl_3_bss_A23EC.unk_16++;
                 }
+#if VERSION != VERSION_JPN
                 return;
+#endif
             }
         }
         if (BIT(pressed.buttons, 8) && (lbl_3_bss_A23EC.unk_C & 0x80000000)) {
@@ -323,7 +330,9 @@ void fn_3_15F44(void) {
     Obj_3_bss_A23EC *p_lbl_3_bss_A23EC;
     Obj_3_bss_A23EC *p_flags;
     s32 v0, v1, v2;
+#if VERSION != VERSION_JPN
     u32 *textures;
+#endif
     s16 v3, v4, v5, v6;
     f32 v7, v8, v9, v10;
     u32 v11, v12;
@@ -382,7 +391,7 @@ void fn_3_15F44(void) {
     v8 = 192.0f;
     v9 = 105.0f;
     v10 = 90.0f;
-    v11 = 0x863A;
+    v11 = VERSION_SELECT(0x863A, 0x863A, 0x863A - 1);
     v12 = 0x400000A;
     loc_C.a[0] = v11;
     PF(4) = v8; PF(8) = v9; PF(12) = v10;
@@ -395,7 +404,7 @@ void fn_3_15F44(void) {
     loc_C = *(EditPacket *)lbl_1_rodata_26F8;
     v13 = 184.0f;
     v14 = 86.0f;
-    loc_C.a[0] = 0x8607;
+    loc_C.a[0] = VERSION_SELECT(0x8607, 0x8607, 0x8607 - 1);
     PF(4) = v13; PF(8) = v14; PF(12) = 100.0f;
     loc_C.a[12] = 5;
     fn_1_4F734((FontDrawPacket *)&loc_C);
@@ -410,7 +419,7 @@ void fn_3_15F44(void) {
     v22 = lbl_3_bss_A23EC.unk_14;
     v16 = 175.0f;
     v17 = 88.0f;
-    v18 = 0x8605;
+    v18 = VERSION_SELECT(0x8605, 0x8605, 0x8605 - 1);
     v19 = 90.0f;
     v20 = 4503601774854144.0;
     v21 = 0.5f;
@@ -437,7 +446,7 @@ void fn_3_15F44(void) {
 
     loc_C = *(EditPacket *)lbl_1_rodata_26F8;
     v29 = p_lbl_3_bss_A23EC->unk_11;
-    loc_C.a[0] = 0x8603;
+    loc_C.a[0] = VERSION_SELECT(0x8603, 0x8603, 0x8603 - 1);
     v30 = v4;
     v31 = v29 << 1;
     v32 = 4503601774854144.0;
@@ -504,8 +513,12 @@ void fn_3_15F44(void) {
     }
     if (p_lbl_3_bss_A23EC->unk_11 > 1)
         fn_1_517EC((FontDrawPacket *)&loc_C, v52 + (v30-v3), v54 + (v33-v5), v3<<1, v5<<1, 64, 64);
+#if VERSION == VERSION_JPN
+    fn_1_4FC50(&loc_C, 5, 64, 64, (&lbl_3_bss_A23EC.unk_4)[(lbl_3_bss_A23EC.unk_0 + 1) % 2]);
+#else
     textures = &lbl_3_bss_A23EC.unk_4;
     fn_1_4FC50(&loc_C, 5, 64, 64, textures[(lbl_3_bss_A23EC.unk_0 + 1) % 2]);
+#endif
 
     loc_C = *(EditPacket *)lbl_1_rodata_26F8;
     PF(4) = 480.0f;
@@ -521,7 +534,11 @@ void fn_3_15F44(void) {
         PB(0x38) = PB(0x39) = PB(0x3A) = 255;
         PB(0x3C) = PB(0x3D) = PB(0x3A) = 0;
     }
+#if VERSION == VERSION_JPN
+    fn_1_4FC50(&loc_C, 5, 64, 64, (&lbl_3_bss_A23EC.unk_4)[lbl_3_bss_A23EC.unk_0]);
+#else
     fn_1_4FC50(&loc_C, 5, 64, 64, textures[(lbl_3_bss_A23EC.unk_0 + 1) % 2]);
+#endif
     lbl_3_bss_A23EC.unk_0 = (lbl_3_bss_A23EC.unk_0 + 1) % 2;
 }
 #undef PF
@@ -595,7 +612,9 @@ void fn_3_169B8(void)
         moved = 1;
         v = cursor->x - 1;
         cursor->x = CLAMP_POS(v);
+#if VERSION != VERSION_JPN
         lbl_3_bss_A23E8 = 1;
+#endif
     } else if ((x > 0.25f && (lbl_3_bss_A2408 % (SPEED + 6)) == 0) ||
                (x > 0.6f && (lbl_3_bss_A2408 % (SPEED + 4)) == 0) ||
                (x > 0.95f && (lbl_3_bss_A2408 % 4) == 0) ||
@@ -603,7 +622,9 @@ void fn_3_169B8(void)
         moved = 1;
         v = cursor->x + 1;
         cursor->x = CLAMP_POS(v);
+#if VERSION != VERSION_JPN
         lbl_3_bss_A23E8 = 1;
+#endif
     }
 
     if ((y > 0.25f && (lbl_3_bss_A2408 % (SPEED + 6)) == 0) ||
@@ -613,7 +634,9 @@ void fn_3_169B8(void)
         moved = 1;
         v = cursor->y - 1;
         cursor->y = CLAMP_POS(v);
+#if VERSION != VERSION_JPN
         lbl_3_bss_A23E8 = 1;
+#endif
     } else if ((y < -0.25f && (lbl_3_bss_A2408 % (SPEED + 6)) == 0) ||
                (y < -0.6f && (lbl_3_bss_A2408 % (SPEED + 4)) == 0) ||
                (y < -0.95f && (lbl_3_bss_A2408 % 4) == 0) ||
@@ -621,7 +644,9 @@ void fn_3_169B8(void)
         moved = 1;
         v = cursor->y + 1;
         cursor->y = CLAMP_POS(v);
+#if VERSION != VERSION_JPN
         lbl_3_bss_A23E8 = 1;
+#endif
     }
 
     if (moved) {

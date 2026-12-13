@@ -216,9 +216,6 @@ extern u32 lbl_3_data_4B98;
 // lbl_3_bss_A179C: .bss size 0x4, 2 refs from toolkit.c
 extern u32 lbl_3_bss_A179C;
 
-// lbl_3_data_3D14: .data size 0x3C, 2 refs from toolkit.c (own data block)
-extern u8 lbl_3_data_3D14[0x3C];
-
 // lbl_3_bss_21960: .bss size 0x2880, 2 refs from toolkit.c
 extern u8 lbl_3_bss_21960[0x2880];
 

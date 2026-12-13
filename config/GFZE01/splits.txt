@@ -16,7 +16,7 @@ dol/os/OSArena.c:
 	.sdata      start:0x801A6428 end:0x801A6430 align:8
 	.sbss       start:0x801A6790 end:0x801A6798 align:8
 
-dol/__OSInitAudioSystem.c:
+dol/os/OSAudioSystem.c:
 	.text       start:0x8000B380 end:0x8000B614 align:4
 	.data       start:0x801227A8 end:0x80122828 align:8
 
@@ -69,7 +69,7 @@ dol/mix/mix.c:
 	.bss        start:0x80176160 end:0x80177960 align:8
 	.sbss       start:0x801A6B80 end:0x801A6B90 align:4
 
-dol/fn_80028F50.c:
+dol/dsp/dsp_debug.c:
 	.text       start:0x80028F50 end:0x80028FA0 align:4
 
 dol/gx/GXAttr.c:
@@ -84,14 +84,14 @@ dol/adx/adx_bsps.c:
 dol/adx/adx_amp.c:
 	.text       start:0x80046508 end:0x80046718 align:4
 
-dol/fn_8008580C.c:
+dol/runtime/uart_console_io.c:
 	.text       start:0x8008580C end:0x800858E4 align:4
 	.sbss       start:0x801A6DE8 end:0x801A6DF0 align:8
 
-dol/fwide.c:
+dol/runtime/wchar_io.c:
 	.text       start:0x800858E4 end:0x8008596C align:4
 
-dol/fn_8008596C.c:
+dol/runtime/e_acos.c:
 	.text       start:0x8008596C end:0x80085C7C align:4
 	.sdata2     start:0x801A7508 end:0x801A7598 align:8
 
@@ -141,18 +141,18 @@ dol/adx/adx_sje.c:
 	.data       start:0x8012B8F8 end:0x8012B900 align:8
 	.bss        start:0x8017B5A8 end:0x8017D6F8 align:4
 
-dol/SIBios.c:
+dol/si/SIBios.c:
 	.text       start:0x8001191C end:0x800132D4 align:4
 	.data       start:0x80123B50 end:0x80123C68 align:4
 	.bss        start:0x8015CA10 end:0x8015CC10 align:8
 	.sdata      start:0x801A6448 end:0x801A6460 align:8
 	.sbss       start:0x801A6810 end:0x801A6820 align:8
 
-dol/fn_8005A5BC.c:
+dol/adx/rna_err.c:
 	.text       start:0x8005A5BC end:0x8005A628 align:4
 	.bss        start:0x80190B70 end:0x80190C78 align:4
 
-dol/adx/ax_rna_controls.c:
+dol/adx/rna_crs.c:
 	.text       start:0x8005A628 end:0x8005A668 align:4
 
 dol/adx/ax_rna.c:
@@ -161,7 +161,7 @@ dol/adx/ax_rna.c:
 	.data       start:0x80132558 end:0x801325D8 align:8
 	.bss        start:0x80190C78 end:0x80192BD0 align:4
 
-dol/fn_80046718.c:
+dol/adx/adx_crs.c:
 	.text       start:0x80046718 end:0x80046768 align:4
 	.bss        start:0x8017B020 end:0x8017B028 align:4
 
@@ -229,7 +229,7 @@ dol/adx/adx_sjd.c:
 	.rodata     start:0x80090018 end:0x80090060 align:8
 	.bss        start:0x801798C0 end:0x8017A280 align:4
 
-dol/fn_8004ED18.c:
+dol/adx/adx_gc.c:
 	.text       start:0x8004ED18 end:0x8004ED3C align:4
 
 dol/trk/nubevent.c:
@@ -282,11 +282,11 @@ dol/adx/sj_rbf.c:
 	.data       start:0x80132300 end:0x80132330 align:8
 	.bss        start:0x8018B2A0 end:0x8018F2A8 align:8
 
-dol/SJ_SearchTag.c:
+dol/adx/sj_utl.c:
 	.text       start:0x800587A8 end:0x80058A20 align:4
 	.data       start:0x80132330 end:0x801324F0 align:8
 
-dol/fn_80058A20.c:
+dol/adx/sj_err.c:
 	.text       start:0x80058A20 end:0x80058A40 align:4
 
 dol/ahx/ahx_adxt.c:
@@ -309,10 +309,10 @@ dol/runtime/ansi_files.c:
 	.data       start:0x8015AE58 end:0x8015AF98 align:8
 	.bss        start:0x801A33B8 end:0x801A36B8 align:8
 
-dol/DVDCompareDiskID.c:
+dol/dvd/dvdidutils.c:
 	.text       start:0x8001A1F4 end:0x8001A2EC align:4
 
-dol/__DVDPrintFatalMessage.c:
+dol/dvd/dvdFatal.c:
 	.text       start:0x8001A2EC end:0x8001A31C align:4
 	.sbss       start:0x801A6908 end:0x801A6910 align:4
 
@@ -331,7 +331,7 @@ dol/ax/AXSPB.c:
 	.sbss       start:0x801A6B38 end:0x801A6B60 align:4
 	.bss        start:0x80164D20 end:0x80164D60 align:32
 
-dol/fn_800565F0.c:
+dol/adx/gcci_sub.c:
 	.text       start:0x800565F0 end:0x800565FC align:4
 	.data       start:0x801322C8 end:0x801322D0 align:8
 	.bss        start:0x80188870 end:0x80188970 align:8
@@ -347,11 +347,11 @@ dol/ax/DSPCode.c:
 	.data       start:0x80126240 end:0x80128160 align:32
 	.sdata      start:0x801A64F0 end:0x801A64F8 align:8
 
-dol/fn_80047608.c:
+dol/adx/adx_fsvr.c:
 	.text       start:0x80047608 end:0x8004768C align:4
 	.bss        start:0x8017B158 end:0x8017B160 align:4
 
-dol/ADXT_InsertHdrSfa.c:
+dol/adx/adx_insh.c:
 	.text       start:0x8004768C end:0x80047834 align:4
 	.bss        start:0x8017B160 end:0x8017B5A0 align:8
 
@@ -437,7 +437,7 @@ dol/dsp/dsp.c:
 dol/card/CARDBlock.c:
 	.text       start:0x8002C0C0 end:0x8002C4C4 align:4
 
-dol/fn_800433A4.c:
+dol/adx/adx_bahx.c:
 	.text       start:0x800433A4 end:0x8004342C align:4
 	.bss        start:0x8017A280 end:0x8017A288 align:8
 
@@ -450,7 +450,7 @@ dol/adx/adx_fini.c:
 	.rodata     start:0x80091220 end:0x80091258 align:4
 	.bss        start:0x80186630 end:0x80186FA8 align:8
 
-dol/fn_800566F0.c:
+dol/adx/lsc_crs.c:
 	.text       start:0x800566F0 end:0x80056730 align:4
 
 dol/adx/lsc.c:
@@ -495,7 +495,7 @@ dol/av/avcopy.c:
 	.text       start:0x800791A4 end:0x80079654 align:4
 	.sbss       start:0x801A6DB0 end:0x801A6DC0 align:8
 
-dol/__destroy_global_chain.c:
+dol/runtime/global_destructor_chain.c:
 	.text       start:0x8007971C end:0x80079764 align:4
 	.dtors      start:0x8008FF20 end:0x8008FF24 align:4
 	.sbss       start:0x801A6DC0 end:0x801A6DC8 align:32
@@ -506,41 +506,41 @@ dol/runtime/ansi_fp.c:
 	.data       start:0x8015AF98 end:0x8015B100 align:8
 	.sdata2     start:0x801A74B0 end:0x801A74E0 align:8
 
-dol/fn_800885B8.c:
+dol/runtime/math_ppc.c:
 	.text       start:0x800885B8 end:0x80088648 align:4
 
-dol/TRKNubMainLoop.c:
+dol/trk/mainloop.c:
 	.text       start:0x80088648 end:0x80088740 align:4
 
-dol/fn_800884C0.c:
+dol/runtime/s_tan.c:
 	.text       start:0x800884C0 end:0x80088538 align:4
 	.sdata2     start:0x801A78F8 end:0x801A7900 align:8
 
-dol/fn_80088538.c:
+dol/runtime/w_acos.c:
 	.text       start:0x80088538 end:0x80088558 align:4
 
-dol/fn_80088558.c:
+dol/runtime/w_log.c:
 	.text       start:0x80088558 end:0x80088578 align:4
 
-dol/fn_80088578.c:
+dol/runtime/w_log10.c:
 	.text       start:0x80088578 end:0x80088598 align:4
 
-dol/fn_80088598.c:
+dol/runtime/w_pow.c:
 	.text       start:0x80088598 end:0x800885B8 align:4
 
-dol/MWTRACE.c:
+dol/trk/MWTrace.c:
 	.text       start:0x8008E6C8 end:0x8008E718 align:4
 
-dol/fn_8008E718.c:
+dol/trk/MWCriticalSection_gc.c:
 	.text       start:0x8008E718 end:0x8008E770 align:4
 
-dol/AMC_IsStub.c:
+dol/amcstubs/AmcExi2Stubs.c:
 	.text       start:0x8008FED4 end:0x8008FEDC align:4
 
-dol/Hu_IsStub.c:
+dol/odenotstub/odenotstub.c:
 	.text       start:0x8008FEDC end:0x8008FEE4 align:4
 
-dol/fn_8008AF58.c:
+dol/trk/notify.c:
 	.text       start:0x8008AF58 end:0x8008AFF0 align:4
 
 dol/base/PPCArch.c:
@@ -556,7 +556,7 @@ dol/av/mmu.c:
 	.sdata      start:0x801A6400 end:0x801A6408 align:8
 	.sbss       start:0x801A6710 end:0x801A6728 align:4
 
-dol/OS.c:
+dol/os/OS.c:
 	.text       start:0x8000A0FC end:0x8000ABE8 align:4
 	.data       start:0x801225B0 end:0x801227A8 align:8
 	.bss        start:0x8015BF00 end:0x8015BF50 align:4
@@ -603,10 +603,13 @@ dol/av/mathutil_vec.c:
 	.sdata2     start:0x801A73F0 end:0x801A7410 align:8
 
 dol/trk/targimpl.c:
-	.text       start:0x8008B0E0 end:0x8008CB40 align:4
+	.text       start:0x8008B0E0 end:0x8008CB20 align:4
 	.rodata     start:0x80095B20 end:0x80095BB8 align:8
 	.data       start:0x8015B868 end:0x8015B898 align:8
 	.bss        start:0x801A50B8 end:0x801A5638 align:8
+
+dol/trk/targsupp.c:
+	.text       start:0x8008CB20 end:0x8008CB40 align:16
 
 dol/trk/mpc_7xx_603e.c:
 	.text       start:0x8008CB40 end:0x8008CEB0 align:4
@@ -651,7 +654,7 @@ dol/adx/sj_uni.c:
 	.text       start:0x8005870C end:0x800587A8 align:4
 	.bss        start:0x8018F2A8 end:0x8018FEB0 align:4
 
-dol/__OSUnlockAllMutex.c:
+dol/os/OSMutex.c:
 	.text       start:0x8000EA84 end:0x8000EAF4 align:4
 
 dol/runtime/string.c:
@@ -659,7 +662,7 @@ dol/runtime/string.c:
 	.rodata     start:0x80095010 end:0x800953A0 align:8
 	.sdata      start:0x801A6640 end:0x801A6648 align:8
 
-dol/OSError.c:
+dol/os/OSError.c:
 	.text       start:0x8000C41C end:0x8000CAC8 align:4
 	.data       start:0x80122C30 end:0x80122F50 align:8
 	.bss        start:0x8015BF50 end:0x8015BFA0 align:4
@@ -680,7 +683,7 @@ dol/card/CARDUnlock.c:
 	.data       start:0x8012AA60 end:0x8012ABC0 align:8
 	.sdata      start:0x801A6510 end:0x801A6518 align:8
 
-dol/WriteCallback_CARDDir.c:
+dol/card/CARDDir.c:
 	.text       start:0x8002C4C4 end:0x8002C720 align:4
 
 dol/card/CARDFormat.c:
@@ -695,27 +698,27 @@ dol/card/CARDStat.c:
 dol/card/CARDRename.c:
 	.text       start:0x8003013C end:0x80030380 align:4
 
-dol/CARDCheck.c:
+dol/card/CARDCheck.c:
 	.text       start:0x8002C720 end:0x8002D6B0 align:4
 
 dol/card/CARDMount.c:
 	.text       start:0x8002D6B0 end:0x8002E170 align:4
 	.data       start:0x8012ABC0 end:0x8012AC00 align:8
 
-dol/CARDCreate.c:
+dol/card/CARDCreate.c:
 	.text       start:0x8002EDA8 end:0x8002F140 align:4
 
 dol/card/CARDRead.c:
 	.text       start:0x8002F140 end:0x8002F5B8 align:4
 
-dol/CARDOpen.c:
+dol/card/CARDOpen.c:
 	.text       start:0x8002E954 end:0x8002EDA8 align:4
 
 dol/runtime/__ppc_eabi_init.c:
 	.init       start:0x80003400 end:0x80003458 align:4
 	.text       start:0x80011888 end:0x8001191C align:4
 
-dol/SetExiInterruptMask.c:
+dol/exi/EXIBios.c:
 	.text       start:0x80013A88 end:0x80015464 align:4
 	.data       start:0x80123D00 end:0x80123E10 align:8
 	.bss        start:0x8015CCB0 end:0x8015CD70 align:8
@@ -769,7 +772,7 @@ dol/card/CARDBios.c:
 	.sdata      start:0x801A6508 end:0x801A6510 align:8
 	.sbss       start:0x801A6BC0 end:0x801A6BC8 align:4
 
-dol/ClampStick.c:
+dol/pad/Padclamp.c:
 	.text       start:0x8001C0C0 end:0x8001C304 align:4
 	.rodata     start:0x8008FF40 end:0x8008FF50 align:8
 
@@ -845,7 +848,7 @@ dol/runtime/direct_io.c:
 dol/runtime/buffer_io.c:
 	.text       start:0x8007EA58 end:0x8007ED84 align:4
 
-dol/__end_critical_region.c:
+dol/runtime/critical_regions.gamecube.c:
 	.text       start:0x8007ED84 end:0x8007ED90 align:4
 
 dol/runtime/ctype.c:
@@ -882,50 +885,50 @@ dol/runtime/strtoul.c:
 dol/runtime/float.c:
 	.sdata      start:0x801A6648 end:0x801A6678 align:8
 
-dol/__ieee754_log.c:
+dol/runtime/e_log.c:
 	.text       start:0x80085C7C end:0x80085EF8 align:4
 	.sbss       start:0x801A6DF0 end:0x801A6DF8 align:8
 	.sdata2     start:0x801A7598 end:0x801A7618 align:8
 
-dol/__ieee754_log10.c:
+dol/runtime/e_log10.c:
 	.text       start:0x80085EF8 end:0x80086008 align:4
 	.sbss       start:0x801A6DF8 end:0x801A6E00 align:8
 	.sdata2     start:0x801A7618 end:0x801A7648 align:8
 
-dol/__ieee754_rem_pio2.c:
+dol/runtime/e_rem_pio2.c:
 	.text       start:0x800868BC end:0x80086C5C align:4
 	.rodata     start:0x80095408 end:0x80095590 align:8
 	.sdata2     start:0x801A7758 end:0x801A77B0 align:8
 
-dol/__kernel_cos.c:
+dol/runtime/k_cos.c:
 	.text       start:0x80086C5C end:0x80086D50 align:4
 	.sdata2     start:0x801A77B0 end:0x801A77F8 align:8
 
-dol/__kernel_rem_pio2.c:
+dol/runtime/k_rem_pio2.c:
 	.text       start:0x80086D50 end:0x80087BA4 align:4
 	.rodata     start:0x80095590 end:0x800955E0 align:8
 	.sdata2     start:0x801A77F8 end:0x801A7838 align:8
 
-dol/fn_80087BA4.c:
+dol/runtime/k_sin.c:
 	.text       start:0x80087BA4 end:0x80087C44 align:4
 	.sdata2     start:0x801A7838 end:0x801A7870 align:8
 
-dol/floor.c:
+dol/runtime/s_floor.c:
 	.text       start:0x80087F54 end:0x8008809C align:4
 	.sdata2     start:0x801A78B0 end:0x801A78C0 align:8
 
-dol/frexp.c:
+dol/runtime/s_frexp.c:
 	.text       start:0x8008809C end:0x80088128 align:4
 	.sdata2     start:0x801A78C0 end:0x801A78C8 align:8
 
-dol/ldexp.c:
+dol/runtime/s_ldexp.c:
 	.text       start:0x80088128 end:0x800882EC align:4
 	.sdata2     start:0x801A78C8 end:0x801A78F0 align:8
 
-dol/modf.c:
+dol/runtime/s_modf.c:
 	.text       start:0x800882EC end:0x800883E8 align:4
 
-dol/fn_800883E8.c:
+dol/runtime/s_sin.c:
 	.text       start:0x800883E8 end:0x800884C0 align:4
 	.sdata2     start:0x801A78F0 end:0x801A78F8 align:8
 
@@ -967,7 +970,7 @@ dol/ahx/ahx_bits.c:
 	.text       start:0x8004FF68 end:0x80050698 align:4
 	.bss        start:0x80186FA8 end:0x8018710C align:4
 
-dol/fn_800137C4.c:
+dol/si/SISteeringAuto.c:
 	.text       start:0x800137C4 end:0x80013A88 align:4
 	.sbss       start:0x801A6830 end:0x801A6838 align:8
 
@@ -978,7 +981,7 @@ dol/sasnd/sasnd_mix.c:
 	.text       start:0x80069B10 end:0x8006A3DC align:4
 	.sdata2     start:0x801A7350 end:0x801A7370 align:8
 
-dol/TRK_main.c:
+dol/trk/main_TRK.c:
 	.text       start:0x8008D1CC end:0x8008D224 align:4
 	.rodata     start:0x80095BB8 end:0x80095BC8 align:8
 	.bss        start:0x801A5640 end:0x801A5648 align:4
@@ -1015,10 +1018,14 @@ dol/os/OSThread.c:
 	.sbss       start:0x801A67F8 end:0x801A6808 align:4
 
 dol/adx/adx_tlk.c:
-	.text       start:0x8004B7F4 end:0x8004D220 align:4
-	.rodata     start:0x800909C0 end:0x80091098 align:8
+	.text       start:0x8004B7F4 end:0x8004D18C align:4
+	.rodata     start:0x800909C0 end:0x80091068 align:8
 	.data       start:0x8012B910 end:0x8012B918 align:4
 	.bss        start:0x8017E568 end:0x8017E5A8 align:8
+
+dol/adx/adx_tlk2.c:
+	.text       start:0x8004D18C end:0x8004D220 align:4
+	.rodata     start:0x80091068 end:0x80091098 align:8
 
 dol/trk/msghndlr.c:
 	.text       start:0x8008983C end:0x8008A80C align:4
@@ -1030,16 +1037,16 @@ dol/adx/lsc_err.c:
 	.text       start:0x800565FC end:0x800566F0 align:4
 	.bss        start:0x80188970 end:0x80188A78 align:4
 
-dol/adx/lsc_crs.c:
+dol/adx/lsc_ini.c:
 	.text       start:0x80057378 end:0x80057494 align:4
 	.rodata     start:0x80092290 end:0x800922C8 align:8
 	.bss        start:0x80188A88 end:0x8018AE10 align:8
 
-dol/fn_80057494.c:
+dol/adx/lsc_svr.c:
 	.text       start:0x80057494 end:0x800576DC align:4
 	.rodata     start:0x800922C8 end:0x800922E0 align:4
 
-dol/fn_800576DC.c:
+dol/adx/sj_crs.c:
 	.text       start:0x800576DC end:0x80057774 align:4
 	.bss        start:0x8018AE10 end:0x8018AE18 align:4
 
@@ -1047,7 +1054,7 @@ dol/gx/GXMisc.c:
 	.text       start:0x80033D8C end:0x8003458C align:4
 	.sbss       start:0x801A6C10 end:0x801A6C28 align:4
 
-dol/fn_8007E96C.c:
+dol/runtime/bsearch.c:
 	.text       start:0x8007E96C end:0x8007EA58 align:4
 
 dol/gx/GXTexture.c:
@@ -1056,7 +1063,7 @@ dol/gx/GXTexture.c:
 	.sdata      start:0x801A6538 end:0x801A6580 align:8
 	.sdata2     start:0x801A70B8 end:0x801A70F0 align:8
 
-dol/exit.c:
+dol/runtime/abort_exit.c:
 	.text       start:0x8007A060 end:0x8007A150 align:4
 	.bss        start:0x801A3280 end:0x801A3380 align:8
 	.sbss       start:0x801A6DC8 end:0x801A6DD8 align:8
@@ -1100,7 +1107,7 @@ dol/axart/axart.c:
 	.sbss       start:0x801A6B90 end:0x801A6B98 align:4
 	.sdata2     start:0x801A7000 end:0x801A7028 align:8
 
-dol/C_MTXFrustum.c:
+dol/mtx/mtx44.c:
 	.text       start:0x80015D7C end:0x80015F80 align:4
 	.sdata2     start:0x801A6F60 end:0x801A6F78 align:8
 
@@ -1110,7 +1117,7 @@ dol/dvd/dvdlow.c:
 	.sdata      start:0x801A6468 end:0x801A6470 align:8
 	.sbss       start:0x801A6858 end:0x801A68A0 align:4
 
-dol/VI.c:
+dol/vi/vi.c:
 	.text       start:0x8001A55C end:0x8001C0C0 align:4
 	.data       start:0x801241C8 end:0x80124598 align:8
 	.sdata      start:0x801A64A0 end:0x801A64B0 align:8
@@ -1157,7 +1164,7 @@ dol/mtx/mtx.c:
 	.text       start:0x80015B24 end:0x80015D7C align:4
 	.sdata2     start:0x801A6F48 end:0x801A6F60 align:8
 
-dol/fn_8008AFF0.c:
+dol/trk/flush_cache.c:
 	.text       start:0x8008AFF0 end:0x8008B028 align:4
 
 dol/runtime/runtime.c:
@@ -1169,15 +1176,15 @@ dol/gx/GXPixel.c:
 	.data       start:0x8012B3E0 end:0x8012B400 align:8
 	.sdata2     start:0x801A70F8 end:0x801A7130 align:8
 
-dol/fn_80087C44.c:
+dol/runtime/k_tan.c:
 	.text       start:0x80087C44 end:0x80087E58 align:4
 	.rodata     start:0x800955E0 end:0x80095648 align:8
 	.sdata2     start:0x801A7870 end:0x801A78A8 align:8
 
-dol/fn_80087E58.c:
+dol/runtime/s_copysign.c:
 	.text       start:0x80087E58 end:0x80087E80 align:4
 
-dol/fn_80087E80.c:
+dol/runtime/s_cos.c:
 	.text       start:0x80087E80 end:0x80087F54 align:4
 	.sdata2     start:0x801A78A8 end:0x801A78B0 align:8
 
@@ -1186,7 +1193,7 @@ dol/axfx/reverb_std.c:
 	.data       start:0x80128180 end:0x80128190 align:8
 	.sdata2     start:0x801A6FC0 end:0x801A6FF8 align:8
 
-dol/fn_8003D42C.c:
+dol/thp/THPBits.c:
 	.text       start:0x8003D42C end:0x8003D4C0 align:4
 
 dol/adx/adx_sugc.c:
@@ -1198,7 +1205,7 @@ dol/axart/axartcents.c:
 	.data       start:0x801295E0 end:0x801299D0 align:4
 	.sdata2     start:0x801A7038 end:0x801A7040 align:8
 
-dol/TRKTargetContinue.c:
+dol/trk/targcont.c:
 	.text       start:0x8008D77C end:0x8008D7B0 align:4
 
 dol/adx/adx_bau.c:
@@ -1213,7 +1220,7 @@ dol/adx/svm.c:
 
 
 
-dol/fn_8008AF40.c:
+dol/trk/mutex_TRK.c:
 	.text       start:0x8008AF40 end:0x8008AF58 align:4
 
 dol/sasnd/sasnd_track.c:
@@ -1247,7 +1254,7 @@ dol/trk/exi2.c:
 	.sdata      start:0x801A6680 end:0x801A6688 align:8
 	.sbss       start:0x801A6E18 end:0x801A6E28 align:16
 
-dol/fn_8007E914.c:
+dol/runtime/arith.c:
 	.text       start:0x8007E914 end:0x8007E96C align:4
 
 dol/thp/THPDec_draw.c:
@@ -1258,7 +1265,7 @@ dol/sasnd/sasnd_fx.c:
 	.text       start:0x8006331C end:0x80063EF4 align:4
 	.sdata2     start:0x801A7318 end:0x801A7328 align:8
 
-dol/fn_80086008.c:
+dol/runtime/e_pow.c:
 	.text       start:0x80086008 end:0x800868BC align:4
 	.rodata     start:0x800953D8 end:0x80095408 align:8
 	.sdata2     start:0x801A7648 end:0x801A7758 align:8
@@ -1289,7 +1296,7 @@ dol/data/lbl_80095EC0.c:
 
 
 
-dol/gTRKInterruptVectorTable.c:
+dol/trk/__exception.c:
 	.init       start:0x800035E4 end:0x80005518 align:4
 
 dol/adx/adx_dcd5.c:

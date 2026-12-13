@@ -609,7 +609,7 @@
       "cbForStateCheckID1": "cbForStateCheckID1",
       "cbForStateError": "cbForStateError",
       "executing": "executing_801A68C0",
-      "stateMotorStopped": "fn_800186C0",
+      "stateMotorStopped": "stateMotorStopped",
       "stateReady": "stateReady"
     },
     "mw": "GC/1.2.5n",
@@ -672,8 +672,8 @@
       "cbForUnrecoveredError": "fn_80017DA8",
       "executing": "executing_801A68C0",
       "stateCoverClosed": "stateCoverClosed",
-      "stateGoToRetry": "fn_80017EA8",
-      "stateMotorStopped": "fn_800186C0",
+      "stateGoToRetry": "stateGoToRetry",
+      "stateMotorStopped": "stateMotorStopped",
       "stateReady": "stateReady"
     },
     "mw": "GC/1.2.5n",
@@ -703,7 +703,7 @@
       "cbForStateError": "cbForStateError",
       "cbForStateGoToRetry": "cbForStateGoToRetry",
       "executing": "executing_801A68C0",
-      "stateMotorStopped": "fn_800186C0",
+      "stateMotorStopped": "stateMotorStopped",
       "stateReady": "stateReady"
     },
     "mw": "GC/1.2.5n",
@@ -792,7 +792,7 @@
       "...bss.0": "CommandList",
       "AlarmHandler": "fn_800162A0",
       "CommandList": "CommandList",
-      "DVDGetCurrentDiskID": "fn_80019C48",
+      "DVDGetCurrentDiskID": "DVDGetCurrentDiskID",
       "DVDLowRead": "fn_80016524",
       "FirstRead": "lbl_801A6468",
       "LastReadFinished": "lbl_801A6888",

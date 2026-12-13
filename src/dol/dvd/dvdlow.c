@@ -1,3 +1,4 @@
+#include "version.h"
 #include <dolphin/types.h>
 #include <dolphin/os.h>
 #include <dolphin/os/OSAlarm.h>
@@ -55,7 +56,7 @@ BOOL DVDLowSeek(u32 offset, DVDLowCallback callback);
 void AlarmHandler_dvdlow(OSAlarm *alarm, OSContext *context);
 void AlarmHandlerForTimeout(OSAlarm *alarm, OSContext *context);
 void __DVDLowSetWAType(u32 arg0, u32 arg1);
-DVDDiskID *fn_80019C48(void);
+DVDDiskID *DVDGetCurrentDiskID(void);
 void SeekTwiceBeforeRead(void *addr, u32 length, u32 offset, DVDLowCallback callback);
 
 static inline BOOL ProcessNextCommand(void) {
@@ -80,7 +81,7 @@ static inline void SetTimeoutAlarm(OSTime timeout) {
 static inline BOOL HitCache(DVDBuffer *cur, DVDBuffer *prev) {
     u32 uVar1 = (prev->offset + prev->length - 1) >> 15;
     u32 uVar2 = (cur->offset >> 15);
-    u32 iVar3 = (fn_80019C48()->streaming ? 1 : 0) ? 5 : 15;
+    u32 iVar3 = (DVDGetCurrentDiskID()->streaming ? 1 : 0) ? 5 : 15;
     if ((uVar2 > uVar1 - 2) || (uVar2 < uVar1 + iVar3 + 3)) {
         return 1;
     }
@@ -237,7 +238,7 @@ void Read(void *addr, u32 length, u32 offset, DVDLowCallback callback) {
 }
 
 void __DVDLowSetWAType(u32 arg0, u32 arg1);
-DVDDiskID *fn_80019C48(void);
+DVDDiskID *DVDGetCurrentDiskID(void);
 void SeekTwiceBeforeRead(void *addr, u32 length, u32 offset, DVDLowCallback callback) {
     u32 newOffset = offset & ~0x7FFF;
     if (!newOffset) {
@@ -407,6 +408,9 @@ s32 DVDLowBreak(void) {
 DVDLowCallback DVDLowClearCallback() {
     DVDLowCallback old;
     __DIRegs[1] = 0;
+#if VERSION == VERSION_PAL
+    WaitingCoverClose = 0;
+#endif
     old = Callback;
     Callback = ((void *)0);
     return old;
@@ -419,3 +423,15 @@ void __DVDLowSetWAType(u32 arg0, u32 arg1) {
     WorkAroundSeekLocation = (arg1 + 0);
     OSRestoreInterrupts(t0);
 }
+
+#if VERSION == VERSION_PAL
+BOOL __DVDLowTestAlarm(OSAlarm *alarm) {
+    if (alarm == &AlarmForBreak) {
+        return TRUE;
+    }
+    if (alarm == &AlarmForTimeout) {
+        return TRUE;
+    }
+    return FALSE;
+}
+#endif

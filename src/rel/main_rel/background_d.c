@@ -48,7 +48,7 @@ extern u32 GXLoadPosMtxImm(u32, u32);
 extern void lbl_8006DB30(void);
 /* The color is passed by value: MWCC copies it to the stack and passes the copy's address. */
 extern void fn_800736C0();
-extern void fn_8003462C(u32 arg0, u32 arg1, u32 arg2);
+extern void GXBegin(u32 arg0, u32 arg1, u32 arg2);
 extern void lbl_8006E1D8(void *, f32, f32, f32);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void lbl_8006E0A4(void *);
@@ -107,7 +107,7 @@ void fn_1_9E608(s32 count, BgSprite *list) {
         }
         col = sprites->color;
         fn_800736C0(0, col);
-        fn_8003462C(0x90, 0, 8);
+        GXBegin(0x90, 0, 8);
         start = sprites;
         remaining--;
         sprites++;
@@ -129,7 +129,7 @@ void fn_1_9E608(s32 count, BgSprite *list) {
             remaining--;
             sprites++;
         }
-        fn_8003462C(0x80, 0, (u16)(n * 4));
+        GXBegin(0x80, 0, (u16)(n * 4));
         sprites = start;
         while (n > 0) {
             if (!(sprites->flags & 1)) {
@@ -184,7 +184,7 @@ void fn_1_9EA94(BgSprite *sprite) {
     lbl_8006DB30();
     col = sprite->color;
     fn_800736C0(0, col);
-    fn_8003462C(0x90, 0, 8);
+    GXBegin(0x90, 0, 8);
     GXPosition3f32(0.0f, 0.0f, 0.0f);
     GXTexCoord2f32(0.0f, 0.0f);
     GXPosition3f32(0.0f, 0.0f, 0.0f);
@@ -201,7 +201,7 @@ void fn_1_9EA94(BgSprite *sprite) {
     GXTexCoord2f32(0.0f, 0.0f);
     GXPosition3f32(0.0f, 0.0f, 0.0f);
     GXTexCoord2f32(0.0f, 0.0f);
-    fn_8003462C(0x80, 0, 4);
+    GXBegin(0x80, 0, 4);
     size = sprite->size;
     neg = -size;
     lbl_8006DAEC();
@@ -255,7 +255,7 @@ void fn_1_9EDE8(BackgroundQuad *quad) {
     lbl_8006DB30();
     color = quad->color.word;
     fn_800736C0(0, &color);
-    fn_8003462C(0x90, 0, 8);
+    GXBegin(0x90, 0, 8);
     GXPosition3f32(0.0f, 0.0f, 0.0f);
     GXTexCoord2f32(0.0f, 0.0f);
     GXPosition3f32(0.0f, 0.0f, 0.0f);
@@ -272,7 +272,7 @@ void fn_1_9EDE8(BackgroundQuad *quad) {
     GXTexCoord2f32(0.0f, 0.0f);
     GXPosition3f32(0.0f, 0.0f, 0.0f);
     GXTexCoord2f32(0.0f, 0.0f);
-    fn_8003462C(0x80, 0, 4);
+    GXBegin(0x80, 0, 4);
     size = quad->width;
     neg = -size;
     lbl_8006DAEC();
@@ -294,7 +294,7 @@ void fn_1_9EDE8(BackgroundQuad *quad) {
 
 extern s32 fn_1_54E34(void *, f32);
 extern void fn_800736C0();
-extern void fn_8003462C(u32, u32, u32);
+extern void GXBegin(u32, u32, u32);
 extern void lbl_8006DAEC(void);
 extern void lbl_8006DFC4(void *);
 extern void lbl_8006E1D8(void *, f32, f32, f32);
@@ -322,7 +322,7 @@ void fn_1_9F164(BackgroundQuad *quad) {
         quad->flags &= ~1;
         color = quad->color.word;
         fn_800736C0(0, &color);
-        fn_8003462C(0x90, 0, 8);
+        GXBegin(0x90, 0, 8);
         GXPosition3f32(0.0f, 0.0f, 0.0f);
         GXTexCoord2f32(0.0f, 0.0f);
         GXPosition3f32(0.0f, 0.0f, 0.0f);
@@ -339,7 +339,7 @@ void fn_1_9F164(BackgroundQuad *quad) {
         GXTexCoord2f32(0.0f, 0.0f);
         GXPosition3f32(0.0f, 0.0f, 0.0f);
         GXTexCoord2f32(0.0f, 0.0f);
-        fn_8003462C(0x80, 0, 4);
+        GXBegin(0x80, 0, 4);
         size = quad->width;
         neg = -size;
         lbl_8006DAEC();
@@ -372,7 +372,7 @@ void fn_1_9F4B4(BgSprite *sprite) {
         sprite->flags &= ~1;
         col = sprite->color;
         fn_800736C0(0, col);
-        fn_8003462C(0x90, 0, 8);
+        GXBegin(0x90, 0, 8);
         GXPosition3f32(0.0f, 0.0f, 0.0f);
         GXTexCoord2f32(0.0f, 0.0f);
         GXPosition3f32(0.0f, 0.0f, 0.0f);
@@ -389,7 +389,7 @@ void fn_1_9F4B4(BgSprite *sprite) {
         GXTexCoord2f32(0.0f, 0.0f);
         GXPosition3f32(0.0f, 0.0f, 0.0f);
         GXTexCoord2f32(0.0f, 0.0f);
-        fn_8003462C(0x80, 0, 4);
+        GXBegin(0x80, 0, 4);
         size = sprite->size;
         neg = -size;
         lbl_8006DAEC();

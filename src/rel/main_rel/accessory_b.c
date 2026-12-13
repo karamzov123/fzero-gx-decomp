@@ -1,9 +1,12 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way) */
 #include "types.h"
+#include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "game/vec3.h"
 #include "psvec.h"
 #include "mathutil.h"
+#include "mathutil_mtxA_translate_y.h"
 #include "font.h"
 
 /* accessory_b.c: rear-view danger indicator and overhead name/marker tags (main.rel, one TU) */
@@ -39,12 +42,23 @@ struct E30 {
     u8 pad[0x30];
 };
 
+/* The Japanese object lays these two fields out in the opposite order (0x1C0 and 0x1D8);
+   the names keep the USA offsets they are read at. */
+#if VERSION == VERSION_JPN
+struct fn_1_129D9C_chain {
+    u8 pad_0[0x1C0];
+    u32 unk_48;
+    u8 pad_1C4[0x14];
+    u32 unk_38;
+};
+#else
 struct fn_1_129D9C_chain {
     u8 pad_0[0x38];
     u32 unk_38;
     u8 pad_3C[0xC];
     u32 unk_48;
 };
+#endif
 
 typedef struct {
     f32 value0, value1, value2;
@@ -218,36 +232,12 @@ void fn_1_128F54(void) {
 }
 
 #include "mathutil_lc.h"
-/* Translate the locked-cache matrix along its y column: m[i][3] += m[i][1] * y. */
-
-static inline void mtxA_translate_y(f32 y) {
-    f32 *mtx = &mathutilData->mtxA[0][0];
-    f32 s = y;
-    f32 x0, x1, y0, y1, z0, z1;
-    x0 = mtx[1];
-    x1 = mtx[3];
-    y0 = mtx[5];
-    y1 = mtx[7];
-    z0 = mtx[9];
-    z1 = mtx[11];
-    x0 = x0 * s + x1;
-    y0 = y0 * s + y1;
-    z0 = z0 * s + z1;
-    mtx[3] = x0;
-    mtx[7] = y0;
-    mtx[11] = z0;
-}
-
-#pragma opt_propagation off
-
-#pragma opt_lifetimes off
-
 #define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
 
 /* base + x * rate, kept unfused. */
 
 static inline f32 remap(f32 x, f32 base, f32 rate) {
-    return base + (f32)(x * rate);
+    return base + x * rate;
 }
 
 void fn_1_12907C(void) {
@@ -326,7 +316,7 @@ void fn_1_12907C(void) {
     fn_1_862D4(target, &pos);
     lbl_8006D9D8(&pos);
     lbl_8006D7B0();
-    mtxA_translate_y(0.2f);
+    mathutil_mtxA_translate_y_at(&mathutilData->mtxA[0][0], 0.2f);
     psvec_set(&v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     if (v.z > -1.0f) {
         v.z = -1.0f;
@@ -338,7 +328,7 @@ void fn_1_12907C(void) {
     y = 445.0f;
     switch (mode) {
     case 0:
-        x = 320.0f + (f32)(20.0f * sx);
+        x = 320.0f + 20.0f * sx;
         if (x < 15.0f) {
             x = 15.0f;
         } else if (x > 625.0f) {
@@ -349,14 +339,14 @@ void fn_1_12907C(void) {
         switch (player) {
         case 0:
             {
-                f32 t = 320.0f + (f32)(90.0f * sx);
+                f32 t = 320.0f + 90.0f * sx;
                 x = (t < 15.0f) ? 15.0f : ((t > 625.0f) ? 625.0f : t);
             }
             y = 225.0f;
             break;
         case 1:
             {
-                f32 t = 320.0f + (f32)(90.0f * sx);
+                f32 t = 320.0f + 90.0f * sx;
                 x = (t < 15.0f) ? 15.0f : ((t > 625.0f) ? 625.0f : t);
             }
             break;
@@ -387,21 +377,21 @@ void fn_1_12907C(void) {
         switch (player) {
         case 0:
             {
-                f32 t = 320.0f + (f32)(20.0f * sx);
+                f32 t = 320.0f + 20.0f * sx;
                 x = (t < 15.0f) ? 15.0f : ((t > 625.0f) ? 625.0f : t);
             }
             y = 225.0f;
             break;
         case 1:
             {
-                f32 t = 160.0f + (f32)(10.0f * sx);
+                f32 t = 160.0f + 10.0f * sx;
                 x = (t < 10.0f) ? 10.0f : ((t > 310.0f) ? 310.0f : t);
             }
             scale = 0.5f;
             break;
         case 2:
             {
-                f32 t = 480.0f + (f32)(10.0f * sx);
+                f32 t = 480.0f + 10.0f * sx;
                 x = (t < 330.0f) ? 330.0f : ((t > 630.0f) ? 630.0f : t);
             }
             scale = 0.5f;
@@ -412,21 +402,21 @@ void fn_1_12907C(void) {
         switch (player) {
         case 1:
             {
-                f32 t = 320.0f + (f32)(20.0f * sx);
+                f32 t = 320.0f + 20.0f * sx;
                 x = (t < 15.0f) ? 15.0f : ((t > 625.0f) ? 625.0f : t);
             }
             y = 225.0f;
             break;
         case 0:
             {
-                f32 t = 160.0f + (f32)(10.0f * sx);
+                f32 t = 160.0f + 10.0f * sx;
                 x = (t < 10.0f) ? 10.0f : ((t > 310.0f) ? 310.0f : t);
             }
             scale = 0.5f;
             break;
         case 2:
             {
-                f32 t = 480.0f + (f32)(10.0f * sx);
+                f32 t = 480.0f + 10.0f * sx;
                 x = (t < 330.0f) ? 330.0f : ((t > 630.0f) ? 630.0f : t);
             }
             scale = 0.5f;
@@ -437,21 +427,21 @@ void fn_1_12907C(void) {
         switch (player) {
         case 2:
             {
-                f32 t = 320.0f + (f32)(20.0f * sx);
+                f32 t = 320.0f + 20.0f * sx;
                 x = (t < 15.0f) ? 15.0f : ((t > 625.0f) ? 625.0f : t);
             }
             y = 225.0f;
             break;
         case 0:
             {
-                f32 t = 160.0f + (f32)(10.0f * sx);
+                f32 t = 160.0f + 10.0f * sx;
                 x = (t < 10.0f) ? 10.0f : ((t > 310.0f) ? 310.0f : t);
             }
             scale = 0.5f;
             break;
         case 1:
             {
-                f32 t = 480.0f + (f32)(10.0f * sx);
+                f32 t = 480.0f + 10.0f * sx;
                 x = (t < 330.0f) ? 330.0f : ((t > 630.0f) ? 630.0f : t);
             }
             scale = 0.5f;
@@ -505,15 +495,15 @@ void fn_1_12907C(void) {
         f32 k = 0.8f / m;
         v.x *= k;
         v.y *= k;
-        angle = lbl_8006D24C(v.y - (f32)(0.2f * k), v.x) + 0x4000;
+        angle = lbl_8006D24C(v.y - 0.2f * k, v.x) + 0x4000;
     } else {
-        angle = lbl_8006D24C(v.y - (f32)(0.2f * m), v.x) + 0x4000;
+        angle = lbl_8006D24C(v.y - 0.2f * m, v.x) + 0x4000;
     }
     packet = lbl_1_rodata_26F8;
     if (fn_1_485A8(0x94)) {
-        packet.image = 0x944F;
+        packet.image = VERSION_SELECT(0x944F, 0x944F, 0x944E);
     } else if (fn_1_485A8(0x97)) {
-        packet.image = 0x9732;
+        packet.image = VERSION_SELECT(0x9732, 0x9732, 0x9731);
     }
     if ((s32)packet.image != 0) {
         static const GXColor color = {0xFF, 0x88, 0x33, 0x88};
@@ -531,14 +521,17 @@ void fn_1_12907C(void) {
     }
 }
 
-#pragma opt_lifetimes reset
 
-#pragma opt_propagation reset
 
 void fn_1_12999C(void) {
  s32 i;
+#if VERSION == VERSION_JPN
+ u32 t3C[3] = {0x2F, 0x30, 0x31};
+ u32 t2C[4] = {0x33, 0x34, 0x35, 0x36};
+#else
  u32 t3C[3] = {1, 2, 5};
  u32 t2C[4] = {0, 3, 4, 6};
+#endif
  static const char staff_ghost[] = "Staff\nGhost";
  struct Vec3 v20;
  struct Vec3 v14;

@@ -7,275 +7,124 @@
 
 extern u32 lbl_801A6BF0;
 
-u32 fn_80032360(void);
+u32 GXGetCPUFifo(void);
 
 extern u32 lbl_801A6BF4;
 
-u32 fn_80032368(void);
+u32 GXGetGPFifo(void);
 
-void __GXXfVtxSpecs(void) {
-    u32 nCols = 0;
+static void __GXXfVtxSpecs(void) {
+    u32 nCols;
     u32 nNrm;
     u32 nTex;
     u32 reg;
-    nCols = ((int)((gx->vcdLo) >> (13)) & ((1 << (2)) - 1)) ? 1 : 0;
-    nCols += ((int)((gx->vcdLo) >> (15)) & ((1 << (2)) - 1)) ? 1 : 0;
+
+    nCols = 0;
+#if VERSION == VERSION_PAL
     nNrm = gx->hasBiNrms ? 2 : gx->hasNrms ? 1 : 0;
+
+    /* the attributes in use are contiguous from the lowest field up */
+    nCols = 33 - __cntlzw(GET_REG_FIELD(gx->vcdLo, 4, 13));
+    nCols /= 2;
+
+    nTex = 33 - __cntlzw(GET_REG_FIELD(gx->vcdHi, 16, 0));
+    nTex /= 2;
+#else
+    nCols = GET_REG_FIELD(gx->vcdLo, 2, 13) ? 1 : 0;
+    nCols += GET_REG_FIELD(gx->vcdLo, 2, 15) ? 1 : 0;
+
+    nNrm = gx->hasBiNrms ? 2 : gx->hasNrms ? 1 : 0;
+
     nTex = 0;
-    nTex += ((int)((gx->vcdHi) >> (0)) & ((1 << (2)) - 1)) ? 1 : 0;
-    nTex += ((int)((gx->vcdHi) >> (2)) & ((1 << (2)) - 1)) ? 1 : 0;
-    nTex += ((int)((gx->vcdHi) >> (4)) & ((1 << (2)) - 1)) ? 1 : 0;
-    nTex += ((int)((gx->vcdHi) >> (6)) & ((1 << (2)) - 1)) ? 1 : 0;
-    nTex += ((int)((gx->vcdHi) >> (8)) & ((1 << (2)) - 1)) ? 1 : 0;
-    nTex += ((int)((gx->vcdHi) >> (10)) & ((1 << (2)) - 1)) ? 1 : 0;
-    nTex += ((int)((gx->vcdHi) >> (12)) & ((1 << (2)) - 1)) ? 1 : 0;
-    nTex += ((int)((gx->vcdHi) >> (14)) & ((1 << (2)) - 1)) ? 1 : 0;
-    reg = (nCols) | (nNrm << 2) | (nTex << 4);
-    do {
-        GXWGFifo.u8 = (u8)(0x10);
-        GXWGFifo.u32 = (u32)(0x1000 + (8));
-        GXWGFifo.u32 = (u32)(reg);
-        ;
-    } while (0);
-    gx->bpSentNot = ((GXBool)1);
+    nTex += GET_REG_FIELD(gx->vcdHi, 2, 0) ? 1 : 0;
+    nTex += GET_REG_FIELD(gx->vcdHi, 2, 2) ? 1 : 0;
+    nTex += GET_REG_FIELD(gx->vcdHi, 2, 4) ? 1 : 0;
+    nTex += GET_REG_FIELD(gx->vcdHi, 2, 6) ? 1 : 0;
+    nTex += GET_REG_FIELD(gx->vcdHi, 2, 8) ? 1 : 0;
+    nTex += GET_REG_FIELD(gx->vcdHi, 2, 10) ? 1 : 0;
+    nTex += GET_REG_FIELD(gx->vcdHi, 2, 12) ? 1 : 0;
+    nTex += GET_REG_FIELD(gx->vcdHi, 2, 14) ? 1 : 0;
+#endif
+
+    reg = nCols | (nNrm << 2) | (nTex << 4);
+    GX_WRITE_XF_REG(8, reg);
+    gx->bpSentNot = 1;
 }
 
-static inline void SETVCDATTR(GXAttr attr, GXAttrType type) {
-    switch (attr) {
-    case GX_VA_PNMTXIDX:
-        (gx->vcdLo) =
-            (gx->vcdLo &
-             ~(((1 << ((GX_CP_VCD_LO_POSMTXIDX_END - GX_CP_VCD_LO_POSMTXIDX_ST + 1))) - 1)
-               << (31 - (GX_CP_VCD_LO_POSMTXIDX_ST) -
-                   ((GX_CP_VCD_LO_POSMTXIDX_END - GX_CP_VCD_LO_POSMTXIDX_ST + 1)) + 1))) |
-            ((int)(type) << (31 - (GX_CP_VCD_LO_POSMTXIDX_ST) -
-                             ((GX_CP_VCD_LO_POSMTXIDX_END - GX_CP_VCD_LO_POSMTXIDX_ST + 1)) + 1));
-        break;
-    case GX_VA_TEX0MTXIDX:
-        (gx->vcdLo) =
-            (gx->vcdLo &
-             ~(((1 << ((GX_CP_VCD_LO_TEX0MTXIDX_END - GX_CP_VCD_LO_TEX0MTXIDX_ST + 1))) - 1)
-               << (31 - (GX_CP_VCD_LO_TEX0MTXIDX_ST) -
-                   ((GX_CP_VCD_LO_TEX0MTXIDX_END - GX_CP_VCD_LO_TEX0MTXIDX_ST + 1)) + 1))) |
-            ((int)(type) << (31 - (GX_CP_VCD_LO_TEX0MTXIDX_ST) -
-                             ((GX_CP_VCD_LO_TEX0MTXIDX_END - GX_CP_VCD_LO_TEX0MTXIDX_ST + 1)) + 1));
-        break;
-    case GX_VA_TEX1MTXIDX:
-        (gx->vcdLo) =
-            (gx->vcdLo &
-             ~(((1 << ((GX_CP_VCD_LO_TEX1MTXIDX_END - GX_CP_VCD_LO_TEX1MTXIDX_ST + 1))) - 1)
-               << (31 - (GX_CP_VCD_LO_TEX1MTXIDX_ST) -
-                   ((GX_CP_VCD_LO_TEX1MTXIDX_END - GX_CP_VCD_LO_TEX1MTXIDX_ST + 1)) + 1))) |
-            ((int)(type) << (31 - (GX_CP_VCD_LO_TEX1MTXIDX_ST) -
-                             ((GX_CP_VCD_LO_TEX1MTXIDX_END - GX_CP_VCD_LO_TEX1MTXIDX_ST + 1)) + 1));
-        break;
-    case GX_VA_TEX2MTXIDX:
-        (gx->vcdLo) =
-            (gx->vcdLo &
-             ~(((1 << ((GX_CP_VCD_LO_TEX2MTXIDX_END - GX_CP_VCD_LO_TEX2MTXIDX_ST + 1))) - 1)
-               << (31 - (GX_CP_VCD_LO_TEX2MTXIDX_ST) -
-                   ((GX_CP_VCD_LO_TEX2MTXIDX_END - GX_CP_VCD_LO_TEX2MTXIDX_ST + 1)) + 1))) |
-            ((int)(type) << (31 - (GX_CP_VCD_LO_TEX2MTXIDX_ST) -
-                             ((GX_CP_VCD_LO_TEX2MTXIDX_END - GX_CP_VCD_LO_TEX2MTXIDX_ST + 1)) + 1));
-        break;
-    case GX_VA_TEX3MTXIDX:
-        (gx->vcdLo) =
-            (gx->vcdLo &
-             ~(((1 << ((GX_CP_VCD_LO_TEX3MTXIDX_END - GX_CP_VCD_LO_TEX3MTXIDX_ST + 1))) - 1)
-               << (31 - (GX_CP_VCD_LO_TEX3MTXIDX_ST) -
-                   ((GX_CP_VCD_LO_TEX3MTXIDX_END - GX_CP_VCD_LO_TEX3MTXIDX_ST + 1)) + 1))) |
-            ((int)(type) << (31 - (GX_CP_VCD_LO_TEX3MTXIDX_ST) -
-                             ((GX_CP_VCD_LO_TEX3MTXIDX_END - GX_CP_VCD_LO_TEX3MTXIDX_ST + 1)) + 1));
-        break;
-    case GX_VA_TEX4MTXIDX:
-        (gx->vcdLo) =
-            (gx->vcdLo &
-             ~(((1 << ((GX_CP_VCD_LO_TEX4MTXIDX_END - GX_CP_VCD_LO_TEX4MTXIDX_ST + 1))) - 1)
-               << (31 - (GX_CP_VCD_LO_TEX4MTXIDX_ST) -
-                   ((GX_CP_VCD_LO_TEX4MTXIDX_END - GX_CP_VCD_LO_TEX4MTXIDX_ST + 1)) + 1))) |
-            ((int)(type) << (31 - (GX_CP_VCD_LO_TEX4MTXIDX_ST) -
-                             ((GX_CP_VCD_LO_TEX4MTXIDX_END - GX_CP_VCD_LO_TEX4MTXIDX_ST + 1)) + 1));
-        break;
-    case GX_VA_TEX5MTXIDX:
-        (gx->vcdLo) =
-            (gx->vcdLo &
-             ~(((1 << ((GX_CP_VCD_LO_TEX5MTXIDX_END - GX_CP_VCD_LO_TEX5MTXIDX_ST + 1))) - 1)
-               << (31 - (GX_CP_VCD_LO_TEX5MTXIDX_ST) -
-                   ((GX_CP_VCD_LO_TEX5MTXIDX_END - GX_CP_VCD_LO_TEX5MTXIDX_ST + 1)) + 1))) |
-            ((int)(type) << (31 - (GX_CP_VCD_LO_TEX5MTXIDX_ST) -
-                             ((GX_CP_VCD_LO_TEX5MTXIDX_END - GX_CP_VCD_LO_TEX5MTXIDX_ST + 1)) + 1));
-        break;
-    case GX_VA_TEX6MTXIDX:
-        (gx->vcdLo) =
-            (gx->vcdLo &
-             ~(((1 << ((GX_CP_VCD_LO_TEX6MTXIDX_END - GX_CP_VCD_LO_TEX6MTXIDX_ST + 1))) - 1)
-               << (31 - (GX_CP_VCD_LO_TEX6MTXIDX_ST) -
-                   ((GX_CP_VCD_LO_TEX6MTXIDX_END - GX_CP_VCD_LO_TEX6MTXIDX_ST + 1)) + 1))) |
-            ((int)(type) << (31 - (GX_CP_VCD_LO_TEX6MTXIDX_ST) -
-                             ((GX_CP_VCD_LO_TEX6MTXIDX_END - GX_CP_VCD_LO_TEX6MTXIDX_ST + 1)) + 1));
-        break;
-    case GX_VA_TEX7MTXIDX:
-        (gx->vcdLo) =
-            (gx->vcdLo &
-             ~(((1 << ((GX_CP_VCD_LO_TEX7MTXIDX_END - GX_CP_VCD_LO_TEX7MTXIDX_ST + 1))) - 1)
-               << (31 - (GX_CP_VCD_LO_TEX7MTXIDX_ST) -
-                   ((GX_CP_VCD_LO_TEX7MTXIDX_END - GX_CP_VCD_LO_TEX7MTXIDX_ST + 1)) + 1))) |
-            ((int)(type) << (31 - (GX_CP_VCD_LO_TEX7MTXIDX_ST) -
-                             ((GX_CP_VCD_LO_TEX7MTXIDX_END - GX_CP_VCD_LO_TEX7MTXIDX_ST + 1)) + 1));
-        break;
-    case GX_VA_POS:
-        (gx->vcdLo) = (gx->vcdLo & ~(((1 << ((GX_CP_VCD_LO_POS_END - GX_CP_VCD_LO_POS_ST + 1))) - 1)
-                                     << (31 - (GX_CP_VCD_LO_POS_ST) -
-                                         ((GX_CP_VCD_LO_POS_END - GX_CP_VCD_LO_POS_ST + 1)) + 1))) |
-                      ((int)(type) << (31 - (GX_CP_VCD_LO_POS_ST) -
-                                       ((GX_CP_VCD_LO_POS_END - GX_CP_VCD_LO_POS_ST + 1)) + 1));
-        break;
+static inline void SETVCDATTR(GXAttr Attr, GXAttrType Type) {
+    switch (Attr) {
+    case GX_VA_PNMTXIDX:   SET_REG_FIELD(gx->vcdLo, 1, 0, Type); break;
+    case GX_VA_TEX0MTXIDX: SET_REG_FIELD(gx->vcdLo, 1, 1, Type); break;
+    case GX_VA_TEX1MTXIDX: SET_REG_FIELD(gx->vcdLo, 1, 2, Type); break;
+    case GX_VA_TEX2MTXIDX: SET_REG_FIELD(gx->vcdLo, 1, 3, Type); break;
+    case GX_VA_TEX3MTXIDX: SET_REG_FIELD(gx->vcdLo, 1, 4, Type); break;
+    case GX_VA_TEX4MTXIDX: SET_REG_FIELD(gx->vcdLo, 1, 5, Type); break;
+    case GX_VA_TEX5MTXIDX: SET_REG_FIELD(gx->vcdLo, 1, 6, Type); break;
+    case GX_VA_TEX6MTXIDX: SET_REG_FIELD(gx->vcdLo, 1, 7, Type); break;
+    case GX_VA_TEX7MTXIDX: SET_REG_FIELD(gx->vcdLo, 1, 8, Type); break;
+    case GX_VA_POS:        SET_REG_FIELD(gx->vcdLo, 2, 9, Type); break;
     case GX_VA_NRM:
-        if (type != GX_NONE) {
+        if (Type != GX_NONE) {
             gx->hasNrms = 1;
             gx->hasBiNrms = 0;
-            gx->nrmType = type;
+            gx->nrmType = Type;
         } else {
             gx->hasNrms = 0;
         }
         break;
     case GX_VA_NBT:
-        if (type != GX_NONE) {
+        if (Type != GX_NONE) {
             gx->hasBiNrms = 1;
             gx->hasNrms = 0;
-            gx->nrmType = type;
+            gx->nrmType = Type;
         } else {
             gx->hasBiNrms = 0;
         }
         break;
-    case GX_VA_CLR0:
-        (gx->vcdLo) =
-            (gx->vcdLo & ~(((1 << ((GX_CP_VCD_LO_CLRDIF_END - GX_CP_VCD_LO_CLRDIF_ST + 1))) - 1)
-                           << (31 - (GX_CP_VCD_LO_CLRDIF_ST) -
-                               ((GX_CP_VCD_LO_CLRDIF_END - GX_CP_VCD_LO_CLRDIF_ST + 1)) + 1))) |
-            ((int)(type) << (31 - (GX_CP_VCD_LO_CLRDIF_ST) -
-                             ((GX_CP_VCD_LO_CLRDIF_END - GX_CP_VCD_LO_CLRDIF_ST + 1)) + 1));
-        break;
-    case GX_VA_CLR1:
-        (gx->vcdLo) =
-            (gx->vcdLo & ~(((1 << ((GX_CP_VCD_LO_CLRSPEC_END - GX_CP_VCD_LO_CLRSPEC_ST + 1))) - 1)
-                           << (31 - (GX_CP_VCD_LO_CLRSPEC_ST) -
-                               ((GX_CP_VCD_LO_CLRSPEC_END - GX_CP_VCD_LO_CLRSPEC_ST + 1)) + 1))) |
-            ((int)(type) << (31 - (GX_CP_VCD_LO_CLRSPEC_ST) -
-                             ((GX_CP_VCD_LO_CLRSPEC_END - GX_CP_VCD_LO_CLRSPEC_ST + 1)) + 1));
-        break;
-    case GX_VA_TEX0:
-        (gx->vcdHi) =
-            (gx->vcdHi &
-             ~(((1 << ((GX_CP_VCD_HI_TEX0COORD_END - GX_CP_VCD_HI_TEX0COORD_ST + 1))) - 1)
-               << (31 - (GX_CP_VCD_HI_TEX0COORD_ST) -
-                   ((GX_CP_VCD_HI_TEX0COORD_END - GX_CP_VCD_HI_TEX0COORD_ST + 1)) + 1))) |
-            ((int)(type) << (31 - (GX_CP_VCD_HI_TEX0COORD_ST) -
-                             ((GX_CP_VCD_HI_TEX0COORD_END - GX_CP_VCD_HI_TEX0COORD_ST + 1)) + 1));
-        break;
-    case GX_VA_TEX1:
-        (gx->vcdHi) =
-            (gx->vcdHi &
-             ~(((1 << ((GX_CP_VCD_HI_TEX1COORD_END - GX_CP_VCD_HI_TEX1COORD_ST + 1))) - 1)
-               << (31 - (GX_CP_VCD_HI_TEX1COORD_ST) -
-                   ((GX_CP_VCD_HI_TEX1COORD_END - GX_CP_VCD_HI_TEX1COORD_ST + 1)) + 1))) |
-            ((int)(type) << (31 - (GX_CP_VCD_HI_TEX1COORD_ST) -
-                             ((GX_CP_VCD_HI_TEX1COORD_END - GX_CP_VCD_HI_TEX1COORD_ST + 1)) + 1));
-        break;
-    case GX_VA_TEX2:
-        (gx->vcdHi) =
-            (gx->vcdHi &
-             ~(((1 << ((GX_CP_VCD_HI_TEX2COORD_END - GX_CP_VCD_HI_TEX2COORD_ST + 1))) - 1)
-               << (31 - (GX_CP_VCD_HI_TEX2COORD_ST) -
-                   ((GX_CP_VCD_HI_TEX2COORD_END - GX_CP_VCD_HI_TEX2COORD_ST + 1)) + 1))) |
-            ((int)(type) << (31 - (GX_CP_VCD_HI_TEX2COORD_ST) -
-                             ((GX_CP_VCD_HI_TEX2COORD_END - GX_CP_VCD_HI_TEX2COORD_ST + 1)) + 1));
-        break;
-    case GX_VA_TEX3:
-        (gx->vcdHi) =
-            (gx->vcdHi &
-             ~(((1 << ((GX_CP_VCD_HI_TEX3COORD_END - GX_CP_VCD_HI_TEX3COORD_ST + 1))) - 1)
-               << (31 - (GX_CP_VCD_HI_TEX3COORD_ST) -
-                   ((GX_CP_VCD_HI_TEX3COORD_END - GX_CP_VCD_HI_TEX3COORD_ST + 1)) + 1))) |
-            ((int)(type) << (31 - (GX_CP_VCD_HI_TEX3COORD_ST) -
-                             ((GX_CP_VCD_HI_TEX3COORD_END - GX_CP_VCD_HI_TEX3COORD_ST + 1)) + 1));
-        break;
-    case GX_VA_TEX4:
-        (gx->vcdHi) =
-            (gx->vcdHi &
-             ~(((1 << ((GX_CP_VCD_HI_TEX4COORD_END - GX_CP_VCD_HI_TEX4COORD_ST + 1))) - 1)
-               << (31 - (GX_CP_VCD_HI_TEX4COORD_ST) -
-                   ((GX_CP_VCD_HI_TEX4COORD_END - GX_CP_VCD_HI_TEX4COORD_ST + 1)) + 1))) |
-            ((int)(type) << (31 - (GX_CP_VCD_HI_TEX4COORD_ST) -
-                             ((GX_CP_VCD_HI_TEX4COORD_END - GX_CP_VCD_HI_TEX4COORD_ST + 1)) + 1));
-        break;
-    case GX_VA_TEX5:
-        (gx->vcdHi) =
-            (gx->vcdHi &
-             ~(((1 << ((GX_CP_VCD_HI_TEX5COORD_END - GX_CP_VCD_HI_TEX5COORD_ST + 1))) - 1)
-               << (31 - (GX_CP_VCD_HI_TEX5COORD_ST) -
-                   ((GX_CP_VCD_HI_TEX5COORD_END - GX_CP_VCD_HI_TEX5COORD_ST + 1)) + 1))) |
-            ((int)(type) << (31 - (GX_CP_VCD_HI_TEX5COORD_ST) -
-                             ((GX_CP_VCD_HI_TEX5COORD_END - GX_CP_VCD_HI_TEX5COORD_ST + 1)) + 1));
-        break;
-    case GX_VA_TEX6:
-        (gx->vcdHi) =
-            (gx->vcdHi &
-             ~(((1 << ((GX_CP_VCD_HI_TEX6COORD_END - GX_CP_VCD_HI_TEX6COORD_ST + 1))) - 1)
-               << (31 - (GX_CP_VCD_HI_TEX6COORD_ST) -
-                   ((GX_CP_VCD_HI_TEX6COORD_END - GX_CP_VCD_HI_TEX6COORD_ST + 1)) + 1))) |
-            ((int)(type) << (31 - (GX_CP_VCD_HI_TEX6COORD_ST) -
-                             ((GX_CP_VCD_HI_TEX6COORD_END - GX_CP_VCD_HI_TEX6COORD_ST + 1)) + 1));
-        break;
-    case GX_VA_TEX7:
-        (gx->vcdHi) =
-            (gx->vcdHi &
-             ~(((1 << ((GX_CP_VCD_HI_TEX7COORD_END - GX_CP_VCD_HI_TEX7COORD_ST + 1))) - 1)
-               << (31 - (GX_CP_VCD_HI_TEX7COORD_ST) -
-                   ((GX_CP_VCD_HI_TEX7COORD_END - GX_CP_VCD_HI_TEX7COORD_ST + 1)) + 1))) |
-            ((int)(type) << (31 - (GX_CP_VCD_HI_TEX7COORD_ST) -
-                             ((GX_CP_VCD_HI_TEX7COORD_END - GX_CP_VCD_HI_TEX7COORD_ST + 1)) + 1));
-        break;
+    case GX_VA_CLR0: SET_REG_FIELD(gx->vcdLo, 2, 13, Type); break;
+    case GX_VA_CLR1: SET_REG_FIELD(gx->vcdLo, 2, 15, Type); break;
+    case GX_VA_TEX0: SET_REG_FIELD(gx->vcdHi, 2, 0, Type); break;
+    case GX_VA_TEX1: SET_REG_FIELD(gx->vcdHi, 2, 2, Type); break;
+    case GX_VA_TEX2: SET_REG_FIELD(gx->vcdHi, 2, 4, Type); break;
+    case GX_VA_TEX3: SET_REG_FIELD(gx->vcdHi, 2, 6, Type); break;
+    case GX_VA_TEX4: SET_REG_FIELD(gx->vcdHi, 2, 8, Type); break;
+    case GX_VA_TEX5: SET_REG_FIELD(gx->vcdHi, 2, 10, Type); break;
+    case GX_VA_TEX6: SET_REG_FIELD(gx->vcdHi, 2, 12, Type); break;
+    case GX_VA_TEX7: SET_REG_FIELD(gx->vcdHi, 2, 14, Type); break;
     }
 }
 
-void GXSetVtxDesc(GXAttr name, GXAttrType type) {
-    SETVCDATTR(name, type);
+void GXSetVtxDesc(GXAttr attr, GXAttrType type) {
+
+    SETVCDATTR(attr, type);
     if (gx->hasNrms || gx->hasBiNrms) {
-        (gx->vcdLo) = (gx->vcdLo & ~(((1 << (2)) - 1) << (31 - (19) - (2) + 1))) |
-                      ((int)(gx->nrmType) << (31 - (19) - (2) + 1));
+        SET_REG_FIELD(gx->vcdLo, 2, 11, gx->nrmType);
     } else {
-        (gx->vcdLo) = (gx->vcdLo & ~(((1 << (2)) - 1) << (31 - (19) - (2) + 1))) |
-                      ((int)(0) << (31 - (19) - (2) + 1));
+        SET_REG_FIELD(gx->vcdLo, 2, 11, 0);
     }
-    gx->dirtyState |= GX_DIRTY_VCD;
+    gx->dirtyState |= 8;
 }
 
-void GXSetVtxDescv(GXVtxDescList *list) {
-    for (; list->attr != GX_VA_NULL; list++) {
-        SETVCDATTR(list->attr, list->type);
+void GXSetVtxDescv(const GXVtxDescList *attrPtr) {
+
+    while (attrPtr->attr != GX_VA_NULL) {
+        SETVCDATTR(attrPtr->attr, attrPtr->type);
+        attrPtr++;
     }
+
     if (gx->hasNrms || gx->hasBiNrms) {
-        (gx->vcdLo) = (gx->vcdLo & ~(((1 << (2)) - 1) << (31 - (19) - (2) + 1))) |
-                      ((int)(gx->nrmType) << (31 - (19) - (2) + 1));
+        SET_REG_FIELD(gx->vcdLo, 2, 11, gx->nrmType);
     } else {
-        (gx->vcdLo) = (gx->vcdLo & ~(((1 << (2)) - 1) << (31 - (19) - (2) + 1))) |
-                      ((int)(0) << (31 - (19) - (2) + 1));
+        SET_REG_FIELD(gx->vcdLo, 2, 11, 0);
     }
-    gx->dirtyState |= GX_DIRTY_VCD;
+    gx->dirtyState |= 8;
 }
 
 // Hardware or OS state can change asynchronously.
 
 void __GXSetVCD(void) {
-    GXWGFifo.s8 = GX_FIFO_CMD_LOAD_CP_REG;
-    GXWGFifo.s8 = (GX_CP_REG_VCD_LO);
-    GXWGFifo.s32 = (gx->vcdLo);
-    ;
-    GXWGFifo.s8 = GX_FIFO_CMD_LOAD_CP_REG;
-    GXWGFifo.s8 = (GX_CP_REG_VCD_HI);
-    GXWGFifo.s32 = (gx->vcdHi);
-    ;
+    GX_WRITE_SOME_REG4(8, 0x50, gx->vcdLo, -12);
+    GX_WRITE_SOME_REG4(8, 0x60, gx->vcdHi, -12);
     __GXXfVtxSpecs();
 }
 
@@ -371,83 +220,39 @@ void __GXCalculateVLim(void) {
     gx->vLim = vlim;
 }
 
-void GXGetVtxDesc(GXAttr attr, GXAttrType *type) {
+void GXGetVtxDesc(GXAttr attr, GXAttrType* type) {
     u32 cpType;
+
+
     switch (attr) {
-    case GX_VA_PNMTXIDX:
-        cpType = ((int)((gx->vcdLo) >> (0)) & ((1 << (1)) - 1));
-        break;
-    case GX_VA_TEX0MTXIDX:
-        cpType = ((int)((gx->vcdLo) >> (1)) & ((1 << (1)) - 1));
-        break;
-    case GX_VA_TEX1MTXIDX:
-        cpType = ((int)((gx->vcdLo) >> (2)) & ((1 << (1)) - 1));
-        break;
-    case GX_VA_TEX2MTXIDX:
-        cpType = ((int)((gx->vcdLo) >> (3)) & ((1 << (1)) - 1));
-        break;
-    case GX_VA_TEX3MTXIDX:
-        cpType = ((int)((gx->vcdLo) >> (4)) & ((1 << (1)) - 1));
-        break;
-    case GX_VA_TEX4MTXIDX:
-        cpType = ((int)((gx->vcdLo) >> (5)) & ((1 << (1)) - 1));
-        break;
-    case GX_VA_TEX5MTXIDX:
-        cpType = ((int)((gx->vcdLo) >> (6)) & ((1 << (1)) - 1));
-        break;
-    case GX_VA_TEX6MTXIDX:
-        cpType = ((int)((gx->vcdLo) >> (7)) & ((1 << (1)) - 1));
-        break;
-    case GX_VA_TEX7MTXIDX:
-        cpType = ((int)((gx->vcdLo) >> (8)) & ((1 << (1)) - 1));
-        break;
-    case GX_VA_POS:
-        cpType = ((int)((gx->vcdLo) >> (9)) & ((1 << (2)) - 1));
-        break;
-    case GX_VA_NRM:
-        cpType = gx->hasNrms ? ((int)((gx->vcdLo) >> (11)) & ((1 << (2)) - 1)) : 0;
-        break;
-    case GX_VA_NBT:
-        cpType = gx->hasBiNrms ? ((int)((gx->vcdLo) >> (11)) & ((1 << (2)) - 1)) : 0;
-        break;
-    case GX_VA_CLR0:
-        cpType = ((int)((gx->vcdLo) >> (13)) & ((1 << (2)) - 1));
-        break;
-    case GX_VA_CLR1:
-        cpType = ((int)((gx->vcdLo) >> (15)) & ((1 << (2)) - 1));
-        break;
-    case GX_VA_TEX0:
-        cpType = ((int)((gx->vcdHi) >> (0)) & ((1 << (2)) - 1));
-        break;
-    case GX_VA_TEX1:
-        cpType = ((int)((gx->vcdHi) >> (2)) & ((1 << (2)) - 1));
-        break;
-    case GX_VA_TEX2:
-        cpType = ((int)((gx->vcdHi) >> (4)) & ((1 << (2)) - 1));
-        break;
-    case GX_VA_TEX3:
-        cpType = ((int)((gx->vcdHi) >> (6)) & ((1 << (2)) - 1));
-        break;
-    case GX_VA_TEX4:
-        cpType = ((int)((gx->vcdHi) >> (8)) & ((1 << (2)) - 1));
-        break;
-    case GX_VA_TEX5:
-        cpType = ((int)((gx->vcdHi) >> (10)) & ((1 << (2)) - 1));
-        break;
-    case GX_VA_TEX6:
-        cpType = ((int)((gx->vcdHi) >> (12)) & ((1 << (2)) - 1));
-        break;
-    case GX_VA_TEX7:
-        cpType = ((int)((gx->vcdHi) >> (14)) & ((1 << (2)) - 1));
-        break;
-    default:
-        cpType = 0;
-        break;
+    case GX_VA_PNMTXIDX:   cpType = GET_REG_FIELD(gx->vcdLo, 1, 0); break;
+    case GX_VA_TEX0MTXIDX: cpType = GET_REG_FIELD(gx->vcdLo, 1, 1); break;
+    case GX_VA_TEX1MTXIDX: cpType = GET_REG_FIELD(gx->vcdLo, 1, 2); break;
+    case GX_VA_TEX2MTXIDX: cpType = GET_REG_FIELD(gx->vcdLo, 1, 3); break;
+    case GX_VA_TEX3MTXIDX: cpType = GET_REG_FIELD(gx->vcdLo, 1, 4); break;
+    case GX_VA_TEX4MTXIDX: cpType = GET_REG_FIELD(gx->vcdLo, 1, 5); break;
+    case GX_VA_TEX5MTXIDX: cpType = GET_REG_FIELD(gx->vcdLo, 1, 6); break;
+    case GX_VA_TEX6MTXIDX: cpType = GET_REG_FIELD(gx->vcdLo, 1, 7); break;
+    case GX_VA_TEX7MTXIDX: cpType = GET_REG_FIELD(gx->vcdLo, 1, 8); break;
+    case GX_VA_POS:        cpType = GET_REG_FIELD(gx->vcdLo, 2, 9); break;
+    case GX_VA_NRM:        cpType = gx->hasNrms ? GET_REG_FIELD(gx->vcdLo, 2, 11) : 0; break;
+    case GX_VA_NBT:        cpType = gx->hasBiNrms ? GET_REG_FIELD(gx->vcdLo, 2, 11) : 0; break;
+    case GX_VA_CLR0:       cpType = GET_REG_FIELD(gx->vcdLo, 2, 13); break;
+    case GX_VA_CLR1:       cpType = GET_REG_FIELD(gx->vcdLo, 2, 15); break;
+    case GX_VA_TEX0:       cpType = GET_REG_FIELD(gx->vcdHi, 2, 0);  break;
+    case GX_VA_TEX1:       cpType = GET_REG_FIELD(gx->vcdHi, 2, 2);  break;
+    case GX_VA_TEX2:       cpType = GET_REG_FIELD(gx->vcdHi, 2, 4);  break;
+    case GX_VA_TEX3:       cpType = GET_REG_FIELD(gx->vcdHi, 2, 6);  break;
+    case GX_VA_TEX4:       cpType = GET_REG_FIELD(gx->vcdHi, 2, 8);  break;
+    case GX_VA_TEX5:       cpType = GET_REG_FIELD(gx->vcdHi, 2, 10); break;
+    case GX_VA_TEX6:       cpType = GET_REG_FIELD(gx->vcdHi, 2, 12); break;
+    case GX_VA_TEX7:       cpType = GET_REG_FIELD(gx->vcdHi, 2, 14); break;
+    default: cpType = 0; break;
     }
     *type = cpType;
 }
 
-void fn_80032EB8(GXVtxDescList *vcd) {
+void GXGetVtxDescv(GXVtxDescList *vcd) {
     GXAttr attr;
 
     for (attr = GX_VA_PNMTXIDX; attr <= GX_VA_TEX7; attr++) {
@@ -462,337 +267,116 @@ void fn_80032EB8(GXVtxDescList *vcd) {
 
 void GXClearVtxDesc(void) {
     gx->vcdLo = 0;
-    (gx->vcdLo) = (gx->vcdLo & ~(((1 << (2)) - 1) << (31 - (0x15) - (2) + 1))) |
-                  ((int)(GX_DIRECT) << (31 - (0x15) - (2) + 1));
+    SET_REG_FIELD(gx->vcdLo, 2, 9, 1);
     gx->vcdHi = 0;
     gx->hasNrms = 0;
     gx->hasBiNrms = 0;
-    gx->dirtyState |= GX_DIRTY_VCD;
+    gx->dirtyState |= 8;
 }
 
-static inline void SETVAT(u32 *vatA, u32 *vatB, u32 *vatC, GXAttr attr, GXCompCnt compCnt,
-                          GXCompType compType, u8 shift) {
+static inline void SETVAT(u32* va, u32* vb, u32* vc, GXAttr attr, GXCompCnt cnt, GXCompType type, u8 shft) {
     switch (attr) {
     case GX_VA_POS:
-        (*vatA) =
-            (*vatA & ~(((1 << ((GX_CP_VAT_GRP0_POS_CNT_END - GX_CP_VAT_GRP0_POS_CNT_ST + 1))) - 1)
-                       << (31 - (GX_CP_VAT_GRP0_POS_CNT_ST) -
-                           ((GX_CP_VAT_GRP0_POS_CNT_END - GX_CP_VAT_GRP0_POS_CNT_ST + 1)) + 1))) |
-            ((int)(compCnt) << (31 - (GX_CP_VAT_GRP0_POS_CNT_ST) -
-                                ((GX_CP_VAT_GRP0_POS_CNT_END - GX_CP_VAT_GRP0_POS_CNT_ST + 1)) +
-                                1));
-        (*vatA) =
-            (*vatA & ~(((1 << ((GX_CP_VAT_GRP0_POS_TYPE_END - GX_CP_VAT_GRP0_POS_TYPE_ST + 1))) - 1)
-                       << (31 - (GX_CP_VAT_GRP0_POS_TYPE_ST) -
-                           ((GX_CP_VAT_GRP0_POS_TYPE_END - GX_CP_VAT_GRP0_POS_TYPE_ST + 1)) + 1))) |
-            ((int)(compType) << (31 - (GX_CP_VAT_GRP0_POS_TYPE_ST) -
-                                 ((GX_CP_VAT_GRP0_POS_TYPE_END - GX_CP_VAT_GRP0_POS_TYPE_ST + 1)) +
-                                 1));
-        (*vatA) =
-            (*vatA &
-             ~(((1 << ((GX_CP_VAT_GRP0_POS_SHIFT_END - GX_CP_VAT_GRP0_POS_SHIFT_ST + 1))) - 1)
-               << (31 - (GX_CP_VAT_GRP0_POS_SHIFT_ST) -
-                   ((GX_CP_VAT_GRP0_POS_SHIFT_END - GX_CP_VAT_GRP0_POS_SHIFT_ST + 1)) + 1))) |
-            ((int)(shift) << (31 - (GX_CP_VAT_GRP0_POS_SHIFT_ST) -
-                              ((GX_CP_VAT_GRP0_POS_SHIFT_END - GX_CP_VAT_GRP0_POS_SHIFT_ST + 1)) +
-                              1));
+        SET_REG_FIELD(*va, 1, 0, cnt);
+        SET_REG_FIELD(*va, 3, 1, type);
+        SET_REG_FIELD(*va, 5, 4, shft);
         break;
     case GX_VA_NRM:
     case GX_VA_NBT:
-        (*vatA) =
-            (*vatA & ~(((1 << ((GX_CP_VAT_GRP0_NRM_TYPE_END - GX_CP_VAT_GRP0_NRM_TYPE_ST + 1))) - 1)
-                       << (31 - (GX_CP_VAT_GRP0_NRM_TYPE_ST) -
-                           ((GX_CP_VAT_GRP0_NRM_TYPE_END - GX_CP_VAT_GRP0_NRM_TYPE_ST + 1)) + 1))) |
-            ((int)(compType) << (31 - (GX_CP_VAT_GRP0_NRM_TYPE_ST) -
-                                 ((GX_CP_VAT_GRP0_NRM_TYPE_END - GX_CP_VAT_GRP0_NRM_TYPE_ST + 1)) +
-                                 1));
-        if (compCnt == GX_NRM_NBT3) {
-            (*vatA) = (*vatA &
-                       ~(((1 << ((GX_CP_VAT_GRP0_NRM_CNT_END - GX_CP_VAT_GRP0_NRM_CNT_ST + 1))) - 1)
-                         << (31 - (GX_CP_VAT_GRP0_NRM_CNT_ST) -
-                             ((GX_CP_VAT_GRP0_NRM_CNT_END - GX_CP_VAT_GRP0_NRM_CNT_ST + 1)) + 1))) |
-                      ((int)(GX_NRM_NBT)
-                       << (31 - (GX_CP_VAT_GRP0_NRM_CNT_ST) -
-                           ((GX_CP_VAT_GRP0_NRM_CNT_END - GX_CP_VAT_GRP0_NRM_CNT_ST + 1)) + 1));
-            (*vatA) =
-                (*vatA &
-                 ~(((1 << ((GX_CP_VAT_GRP0_NRMIDX3_END - GX_CP_VAT_GRP0_NRMIDX3_ST + 1))) - 1)
-                   << (31 - (GX_CP_VAT_GRP0_NRMIDX3_ST) -
-                       ((GX_CP_VAT_GRP0_NRMIDX3_END - GX_CP_VAT_GRP0_NRMIDX3_ST + 1)) + 1))) |
-                ((int)(1) << (31 - (GX_CP_VAT_GRP0_NRMIDX3_ST) -
-                              ((GX_CP_VAT_GRP0_NRMIDX3_END - GX_CP_VAT_GRP0_NRMIDX3_ST + 1)) + 1));
+        SET_REG_FIELD(*va, 3, 10, type);
+        if (cnt == GX_NRM_NBT3) {
+            SET_REG_FIELD(*va, 1, 9, 1);
+            SET_REG_FIELD(*va, 1, 31, 1);
         } else {
-            (*vatA) = (*vatA &
-                       ~(((1 << ((GX_CP_VAT_GRP0_NRM_CNT_END - GX_CP_VAT_GRP0_NRM_CNT_ST + 1))) - 1)
-                         << (31 - (GX_CP_VAT_GRP0_NRM_CNT_ST) -
-                             ((GX_CP_VAT_GRP0_NRM_CNT_END - GX_CP_VAT_GRP0_NRM_CNT_ST + 1)) + 1))) |
-                      ((int)(compCnt)
-                       << (31 - (GX_CP_VAT_GRP0_NRM_CNT_ST) -
-                           ((GX_CP_VAT_GRP0_NRM_CNT_END - GX_CP_VAT_GRP0_NRM_CNT_ST + 1)) + 1));
-            (*vatA) =
-                (*vatA &
-                 ~(((1 << ((GX_CP_VAT_GRP0_NRMIDX3_END - GX_CP_VAT_GRP0_NRMIDX3_ST + 1))) - 1)
-                   << (31 - (GX_CP_VAT_GRP0_NRMIDX3_ST) -
-                       ((GX_CP_VAT_GRP0_NRMIDX3_END - GX_CP_VAT_GRP0_NRMIDX3_ST + 1)) + 1))) |
-                ((int)(0) << (31 - (GX_CP_VAT_GRP0_NRMIDX3_ST) -
-                              ((GX_CP_VAT_GRP0_NRMIDX3_END - GX_CP_VAT_GRP0_NRMIDX3_ST + 1)) + 1));
+            SET_REG_FIELD(*va, 1, 9, cnt);
+            SET_REG_FIELD(*va, 1, 31, 0);
         }
         break;
     case GX_VA_CLR0:
-        (*vatA) =
-            (*vatA &
-             ~(((1 << ((GX_CP_VAT_GRP0_CLRDIFF_CNT_END - GX_CP_VAT_GRP0_CLRDIFF_CNT_ST + 1))) - 1)
-               << (31 - (GX_CP_VAT_GRP0_CLRDIFF_CNT_ST) -
-                   ((GX_CP_VAT_GRP0_CLRDIFF_CNT_END - GX_CP_VAT_GRP0_CLRDIFF_CNT_ST + 1)) + 1))) |
-            ((int)(compCnt)
-             << (31 - (GX_CP_VAT_GRP0_CLRDIFF_CNT_ST) -
-                 ((GX_CP_VAT_GRP0_CLRDIFF_CNT_END - GX_CP_VAT_GRP0_CLRDIFF_CNT_ST + 1)) + 1));
-        (*vatA) =
-            (*vatA &
-             ~(((1 << ((GX_CP_VAT_GRP0_CLRDIFF_TYPE_END - GX_CP_VAT_GRP0_CLRDIFF_TYPE_ST + 1))) - 1)
-               << (31 - (GX_CP_VAT_GRP0_CLRDIFF_TYPE_ST) -
-                   ((GX_CP_VAT_GRP0_CLRDIFF_TYPE_END - GX_CP_VAT_GRP0_CLRDIFF_TYPE_ST + 1)) + 1))) |
-            ((int)(compType)
-             << (31 - (GX_CP_VAT_GRP0_CLRDIFF_TYPE_ST) -
-                 ((GX_CP_VAT_GRP0_CLRDIFF_TYPE_END - GX_CP_VAT_GRP0_CLRDIFF_TYPE_ST + 1)) + 1));
+        SET_REG_FIELD(*va, 1, 13, cnt);
+        SET_REG_FIELD(*va, 3, 14, type);
         break;
     case GX_VA_CLR1:
-        (*vatA) =
-            (*vatA &
-             ~(((1 << ((GX_CP_VAT_GRP0_CLRSPEC_CNT_END - GX_CP_VAT_GRP0_CLRSPEC_CNT_ST + 1))) - 1)
-               << (31 - (GX_CP_VAT_GRP0_CLRSPEC_CNT_ST) -
-                   ((GX_CP_VAT_GRP0_CLRSPEC_CNT_END - GX_CP_VAT_GRP0_CLRSPEC_CNT_ST + 1)) + 1))) |
-            ((int)(compCnt)
-             << (31 - (GX_CP_VAT_GRP0_CLRSPEC_CNT_ST) -
-                 ((GX_CP_VAT_GRP0_CLRSPEC_CNT_END - GX_CP_VAT_GRP0_CLRSPEC_CNT_ST + 1)) + 1));
-        (*vatA) =
-            (*vatA &
-             ~(((1 << ((GX_CP_VAT_GRP0_CLRSPEC_TYPE_END - GX_CP_VAT_GRP0_CLRSPEC_TYPE_ST + 1))) - 1)
-               << (31 - (GX_CP_VAT_GRP0_CLRSPEC_TYPE_ST) -
-                   ((GX_CP_VAT_GRP0_CLRSPEC_TYPE_END - GX_CP_VAT_GRP0_CLRSPEC_TYPE_ST + 1)) + 1))) |
-            ((int)(compType)
-             << (31 - (GX_CP_VAT_GRP0_CLRSPEC_TYPE_ST) -
-                 ((GX_CP_VAT_GRP0_CLRSPEC_TYPE_END - GX_CP_VAT_GRP0_CLRSPEC_TYPE_ST + 1)) + 1));
+        SET_REG_FIELD(*va, 1, 0x11, cnt);
+        SET_REG_FIELD(*va, 3, 18, type);
         break;
     case GX_VA_TEX0:
-        (*vatA) =
-            (*vatA & ~(((1 << ((GX_CP_VAT_GRP0_TXC0_CNT_END - GX_CP_VAT_GRP0_TXC0_CNT_ST + 1))) - 1)
-                       << (31 - (GX_CP_VAT_GRP0_TXC0_CNT_ST) -
-                           ((GX_CP_VAT_GRP0_TXC0_CNT_END - GX_CP_VAT_GRP0_TXC0_CNT_ST + 1)) + 1))) |
-            ((int)(compCnt) << (31 - (GX_CP_VAT_GRP0_TXC0_CNT_ST) -
-                                ((GX_CP_VAT_GRP0_TXC0_CNT_END - GX_CP_VAT_GRP0_TXC0_CNT_ST + 1)) +
-                                1));
-        (*vatA) = (*vatA &
-                   ~(((1 << ((GX_CP_VAT_GRP0_TXC0_TYPE_END - GX_CP_VAT_GRP0_TXC0_TYPE_ST + 1))) - 1)
-                     << (31 - (GX_CP_VAT_GRP0_TXC0_TYPE_ST) -
-                         ((GX_CP_VAT_GRP0_TXC0_TYPE_END - GX_CP_VAT_GRP0_TXC0_TYPE_ST + 1)) + 1))) |
-                  ((int)(compType)
-                   << (31 - (GX_CP_VAT_GRP0_TXC0_TYPE_ST) -
-                       ((GX_CP_VAT_GRP0_TXC0_TYPE_END - GX_CP_VAT_GRP0_TXC0_TYPE_ST + 1)) + 1));
-        (*vatA) =
-            (*vatA &
-             ~(((1 << ((GX_CP_VAT_GRP0_TXC0_SHIFT_END - GX_CP_VAT_GRP0_TXC0_SHIFT_ST + 1))) - 1)
-               << (31 - (GX_CP_VAT_GRP0_TXC0_SHIFT_ST) -
-                   ((GX_CP_VAT_GRP0_TXC0_SHIFT_END - GX_CP_VAT_GRP0_TXC0_SHIFT_ST + 1)) + 1))) |
-            ((int)(shift) << (31 - (GX_CP_VAT_GRP0_TXC0_SHIFT_ST) -
-                              ((GX_CP_VAT_GRP0_TXC0_SHIFT_END - GX_CP_VAT_GRP0_TXC0_SHIFT_ST + 1)) +
-                              1));
+        SET_REG_FIELD(*va, 1, 0x15, cnt);
+        SET_REG_FIELD(*va, 3, 0x16, type);
+        SET_REG_FIELD(*va, 5, 0x19, shft);
         break;
     case GX_VA_TEX1:
-        (*vatB) =
-            (*vatB & ~(((1 << ((GX_CP_VAT_GRP1_TXC1_CNT_END - GX_CP_VAT_GRP1_TXC1_CNT_ST + 1))) - 1)
-                       << (31 - (GX_CP_VAT_GRP1_TXC1_CNT_ST) -
-                           ((GX_CP_VAT_GRP1_TXC1_CNT_END - GX_CP_VAT_GRP1_TXC1_CNT_ST + 1)) + 1))) |
-            ((int)(compCnt) << (31 - (GX_CP_VAT_GRP1_TXC1_CNT_ST) -
-                                ((GX_CP_VAT_GRP1_TXC1_CNT_END - GX_CP_VAT_GRP1_TXC1_CNT_ST + 1)) +
-                                1));
-        (*vatB) = (*vatB &
-                   ~(((1 << ((GX_CP_VAT_GRP1_TXC1_TYPE_END - GX_CP_VAT_GRP1_TXC1_TYPE_ST + 1))) - 1)
-                     << (31 - (GX_CP_VAT_GRP1_TXC1_TYPE_ST) -
-                         ((GX_CP_VAT_GRP1_TXC1_TYPE_END - GX_CP_VAT_GRP1_TXC1_TYPE_ST + 1)) + 1))) |
-                  ((int)(compType)
-                   << (31 - (GX_CP_VAT_GRP1_TXC1_TYPE_ST) -
-                       ((GX_CP_VAT_GRP1_TXC1_TYPE_END - GX_CP_VAT_GRP1_TXC1_TYPE_ST + 1)) + 1));
-        (*vatB) =
-            (*vatB &
-             ~(((1 << ((GX_CP_VAT_GRP1_TXC1_SHIFT_END - GX_CP_VAT_GRP1_TXC1_SHIFT_ST + 1))) - 1)
-               << (31 - (GX_CP_VAT_GRP1_TXC1_SHIFT_ST) -
-                   ((GX_CP_VAT_GRP1_TXC1_SHIFT_END - GX_CP_VAT_GRP1_TXC1_SHIFT_ST + 1)) + 1))) |
-            ((int)(shift) << (31 - (GX_CP_VAT_GRP1_TXC1_SHIFT_ST) -
-                              ((GX_CP_VAT_GRP1_TXC1_SHIFT_END - GX_CP_VAT_GRP1_TXC1_SHIFT_ST + 1)) +
-                              1));
+        SET_REG_FIELD(*vb, 1, 0, cnt);
+        SET_REG_FIELD(*vb, 3, 1, type);
+        SET_REG_FIELD(*vb, 5, 4, shft);
         break;
     case GX_VA_TEX2:
-        (*vatB) =
-            (*vatB & ~(((1 << ((GX_CP_VAT_GRP1_TXC2_CNT_END - GX_CP_VAT_GRP1_TXC2_CNT_ST + 1))) - 1)
-                       << (31 - (GX_CP_VAT_GRP1_TXC2_CNT_ST) -
-                           ((GX_CP_VAT_GRP1_TXC2_CNT_END - GX_CP_VAT_GRP1_TXC2_CNT_ST + 1)) + 1))) |
-            ((int)(compCnt) << (31 - (GX_CP_VAT_GRP1_TXC2_CNT_ST) -
-                                ((GX_CP_VAT_GRP1_TXC2_CNT_END - GX_CP_VAT_GRP1_TXC2_CNT_ST + 1)) +
-                                1));
-        (*vatB) = (*vatB &
-                   ~(((1 << ((GX_CP_VAT_GRP1_TXC2_TYPE_END - GX_CP_VAT_GRP1_TXC2_TYPE_ST + 1))) - 1)
-                     << (31 - (GX_CP_VAT_GRP1_TXC2_TYPE_ST) -
-                         ((GX_CP_VAT_GRP1_TXC2_TYPE_END - GX_CP_VAT_GRP1_TXC2_TYPE_ST + 1)) + 1))) |
-                  ((int)(compType)
-                   << (31 - (GX_CP_VAT_GRP1_TXC2_TYPE_ST) -
-                       ((GX_CP_VAT_GRP1_TXC2_TYPE_END - GX_CP_VAT_GRP1_TXC2_TYPE_ST + 1)) + 1));
-        (*vatB) =
-            (*vatB &
-             ~(((1 << ((GX_CP_VAT_GRP1_TXC2_SHIFT_END - GX_CP_VAT_GRP1_TXC2_SHIFT_ST + 1))) - 1)
-               << (31 - (GX_CP_VAT_GRP1_TXC2_SHIFT_ST) -
-                   ((GX_CP_VAT_GRP1_TXC2_SHIFT_END - GX_CP_VAT_GRP1_TXC2_SHIFT_ST + 1)) + 1))) |
-            ((int)(shift) << (31 - (GX_CP_VAT_GRP1_TXC2_SHIFT_ST) -
-                              ((GX_CP_VAT_GRP1_TXC2_SHIFT_END - GX_CP_VAT_GRP1_TXC2_SHIFT_ST + 1)) +
-                              1));
+        SET_REG_FIELD(*vb, 1, 9, cnt);
+        SET_REG_FIELD(*vb, 3, 10, type);
+        SET_REG_FIELD(*vb, 5, 13, shft);
         break;
     case GX_VA_TEX3:
-        (*vatB) =
-            (*vatB & ~(((1 << ((GX_CP_VAT_GRP1_TXC3_CNT_END - GX_CP_VAT_GRP1_TXC3_CNT_ST + 1))) - 1)
-                       << (31 - (GX_CP_VAT_GRP1_TXC3_CNT_ST) -
-                           ((GX_CP_VAT_GRP1_TXC3_CNT_END - GX_CP_VAT_GRP1_TXC3_CNT_ST + 1)) + 1))) |
-            ((int)(compCnt) << (31 - (GX_CP_VAT_GRP1_TXC3_CNT_ST) -
-                                ((GX_CP_VAT_GRP1_TXC3_CNT_END - GX_CP_VAT_GRP1_TXC3_CNT_ST + 1)) +
-                                1));
-        (*vatB) = (*vatB &
-                   ~(((1 << ((GX_CP_VAT_GRP1_TXC3_TYPE_END - GX_CP_VAT_GRP1_TXC3_TYPE_ST + 1))) - 1)
-                     << (31 - (GX_CP_VAT_GRP1_TXC3_TYPE_ST) -
-                         ((GX_CP_VAT_GRP1_TXC3_TYPE_END - GX_CP_VAT_GRP1_TXC3_TYPE_ST + 1)) + 1))) |
-                  ((int)(compType)
-                   << (31 - (GX_CP_VAT_GRP1_TXC3_TYPE_ST) -
-                       ((GX_CP_VAT_GRP1_TXC3_TYPE_END - GX_CP_VAT_GRP1_TXC3_TYPE_ST + 1)) + 1));
-        (*vatB) =
-            (*vatB &
-             ~(((1 << ((GX_CP_VAT_GRP1_TXC3_SHIFT_END - GX_CP_VAT_GRP1_TXC3_SHIFT_ST + 1))) - 1)
-               << (31 - (GX_CP_VAT_GRP1_TXC3_SHIFT_ST) -
-                   ((GX_CP_VAT_GRP1_TXC3_SHIFT_END - GX_CP_VAT_GRP1_TXC3_SHIFT_ST + 1)) + 1))) |
-            ((int)(shift) << (31 - (GX_CP_VAT_GRP1_TXC3_SHIFT_ST) -
-                              ((GX_CP_VAT_GRP1_TXC3_SHIFT_END - GX_CP_VAT_GRP1_TXC3_SHIFT_ST + 1)) +
-                              1));
+        SET_REG_FIELD(*vb, 1, 18, cnt);
+        SET_REG_FIELD(*vb, 3, 19, type);
+        SET_REG_FIELD(*vb, 5, 22, shft);
         break;
     case GX_VA_TEX4:
-        (*vatB) =
-            (*vatB & ~(((1 << ((GX_CP_VAT_GRP1_TXC4_CNT_END - GX_CP_VAT_GRP1_TXC4_CNT_ST + 1))) - 1)
-                       << (31 - (GX_CP_VAT_GRP1_TXC4_CNT_ST) -
-                           ((GX_CP_VAT_GRP1_TXC4_CNT_END - GX_CP_VAT_GRP1_TXC4_CNT_ST + 1)) + 1))) |
-            ((int)(compCnt) << (31 - (GX_CP_VAT_GRP1_TXC4_CNT_ST) -
-                                ((GX_CP_VAT_GRP1_TXC4_CNT_END - GX_CP_VAT_GRP1_TXC4_CNT_ST + 1)) +
-                                1));
-        (*vatB) = (*vatB &
-                   ~(((1 << ((GX_CP_VAT_GRP1_TXC4_TYPE_END - GX_CP_VAT_GRP1_TXC4_TYPE_ST + 1))) - 1)
-                     << (31 - (GX_CP_VAT_GRP1_TXC4_TYPE_ST) -
-                         ((GX_CP_VAT_GRP1_TXC4_TYPE_END - GX_CP_VAT_GRP1_TXC4_TYPE_ST + 1)) + 1))) |
-                  ((int)(compType)
-                   << (31 - (GX_CP_VAT_GRP1_TXC4_TYPE_ST) -
-                       ((GX_CP_VAT_GRP1_TXC4_TYPE_END - GX_CP_VAT_GRP1_TXC4_TYPE_ST + 1)) + 1));
-        (*vatC) =
-            (*vatC &
-             ~(((1 << ((GX_CP_VAT_GRP2_TXC4_SHIFT_END - GX_CP_VAT_GRP2_TXC4_SHIFT_ST + 1))) - 1)
-               << (31 - (GX_CP_VAT_GRP2_TXC4_SHIFT_ST) -
-                   ((GX_CP_VAT_GRP2_TXC4_SHIFT_END - GX_CP_VAT_GRP2_TXC4_SHIFT_ST + 1)) + 1))) |
-            ((int)(shift) << (31 - (GX_CP_VAT_GRP2_TXC4_SHIFT_ST) -
-                              ((GX_CP_VAT_GRP2_TXC4_SHIFT_END - GX_CP_VAT_GRP2_TXC4_SHIFT_ST + 1)) +
-                              1));
+        SET_REG_FIELD(*vb, 1, 27, cnt);
+        SET_REG_FIELD(*vb, 3, 28, type);
+        SET_REG_FIELD(*vc, 5, 0, shft);
         break;
     case GX_VA_TEX5:
-        (*vatC) =
-            (*vatC & ~(((1 << ((GX_CP_VAT_GRP2_TXC5_CNT_END - GX_CP_VAT_GRP2_TXC5_CNT_ST + 1))) - 1)
-                       << (31 - (GX_CP_VAT_GRP2_TXC5_CNT_ST) -
-                           ((GX_CP_VAT_GRP2_TXC5_CNT_END - GX_CP_VAT_GRP2_TXC5_CNT_ST + 1)) + 1))) |
-            ((int)(compCnt) << (31 - (GX_CP_VAT_GRP2_TXC5_CNT_ST) -
-                                ((GX_CP_VAT_GRP2_TXC5_CNT_END - GX_CP_VAT_GRP2_TXC5_CNT_ST + 1)) +
-                                1));
-        (*vatC) = (*vatC &
-                   ~(((1 << ((GX_CP_VAT_GRP2_TXC5_TYPE_END - GX_CP_VAT_GRP2_TXC5_TYPE_ST + 1))) - 1)
-                     << (31 - (GX_CP_VAT_GRP2_TXC5_TYPE_ST) -
-                         ((GX_CP_VAT_GRP2_TXC5_TYPE_END - GX_CP_VAT_GRP2_TXC5_TYPE_ST + 1)) + 1))) |
-                  ((int)(compType)
-                   << (31 - (GX_CP_VAT_GRP2_TXC5_TYPE_ST) -
-                       ((GX_CP_VAT_GRP2_TXC5_TYPE_END - GX_CP_VAT_GRP2_TXC5_TYPE_ST + 1)) + 1));
-        (*vatC) =
-            (*vatC &
-             ~(((1 << ((GX_CP_VAT_GRP2_TXC5_SHIFT_END - GX_CP_VAT_GRP2_TXC5_SHIFT_ST + 1))) - 1)
-               << (31 - (GX_CP_VAT_GRP2_TXC5_SHIFT_ST) -
-                   ((GX_CP_VAT_GRP2_TXC5_SHIFT_END - GX_CP_VAT_GRP2_TXC5_SHIFT_ST + 1)) + 1))) |
-            ((int)(shift) << (31 - (GX_CP_VAT_GRP2_TXC5_SHIFT_ST) -
-                              ((GX_CP_VAT_GRP2_TXC5_SHIFT_END - GX_CP_VAT_GRP2_TXC5_SHIFT_ST + 1)) +
-                              1));
+        SET_REG_FIELD(*vc, 1, 5, cnt);
+        SET_REG_FIELD(*vc, 3, 6, type);
+        SET_REG_FIELD(*vc, 5, 9, shft);
         break;
     case GX_VA_TEX6:
-        (*vatC) =
-            (*vatC & ~(((1 << ((GX_CP_VAT_GRP2_TXC6_CNT_END - GX_CP_VAT_GRP2_TXC6_CNT_ST + 1))) - 1)
-                       << (31 - (GX_CP_VAT_GRP2_TXC6_CNT_ST) -
-                           ((GX_CP_VAT_GRP2_TXC6_CNT_END - GX_CP_VAT_GRP2_TXC6_CNT_ST + 1)) + 1))) |
-            ((int)(compCnt) << (31 - (GX_CP_VAT_GRP2_TXC6_CNT_ST) -
-                                ((GX_CP_VAT_GRP2_TXC6_CNT_END - GX_CP_VAT_GRP2_TXC6_CNT_ST + 1)) +
-                                1));
-        (*vatC) = (*vatC &
-                   ~(((1 << ((GX_CP_VAT_GRP2_TXC6_TYPE_END - GX_CP_VAT_GRP2_TXC6_TYPE_ST + 1))) - 1)
-                     << (31 - (GX_CP_VAT_GRP2_TXC6_TYPE_ST) -
-                         ((GX_CP_VAT_GRP2_TXC6_TYPE_END - GX_CP_VAT_GRP2_TXC6_TYPE_ST + 1)) + 1))) |
-                  ((int)(compType)
-                   << (31 - (GX_CP_VAT_GRP2_TXC6_TYPE_ST) -
-                       ((GX_CP_VAT_GRP2_TXC6_TYPE_END - GX_CP_VAT_GRP2_TXC6_TYPE_ST + 1)) + 1));
-        (*vatC) =
-            (*vatC &
-             ~(((1 << ((GX_CP_VAT_GRP2_TXC6_SHIFT_END - GX_CP_VAT_GRP2_TXC6_SHIFT_ST + 1))) - 1)
-               << (31 - (GX_CP_VAT_GRP2_TXC6_SHIFT_ST) -
-                   ((GX_CP_VAT_GRP2_TXC6_SHIFT_END - GX_CP_VAT_GRP2_TXC6_SHIFT_ST + 1)) + 1))) |
-            ((int)(shift) << (31 - (GX_CP_VAT_GRP2_TXC6_SHIFT_ST) -
-                              ((GX_CP_VAT_GRP2_TXC6_SHIFT_END - GX_CP_VAT_GRP2_TXC6_SHIFT_ST + 1)) +
-                              1));
+        SET_REG_FIELD(*vc, 1, 14, cnt);
+        SET_REG_FIELD(*vc, 3, 15, type);
+        SET_REG_FIELD(*vc, 5, 18, shft);
         break;
     case GX_VA_TEX7:
-        (*vatC) =
-            (*vatC & ~(((1 << ((GX_CP_VAT_GRP2_TXC7_CNT_END - GX_CP_VAT_GRP2_TXC7_CNT_ST + 1))) - 1)
-                       << (31 - (GX_CP_VAT_GRP2_TXC7_CNT_ST) -
-                           ((GX_CP_VAT_GRP2_TXC7_CNT_END - GX_CP_VAT_GRP2_TXC7_CNT_ST + 1)) + 1))) |
-            ((int)(compCnt) << (31 - (GX_CP_VAT_GRP2_TXC7_CNT_ST) -
-                                ((GX_CP_VAT_GRP2_TXC7_CNT_END - GX_CP_VAT_GRP2_TXC7_CNT_ST + 1)) +
-                                1));
-        (*vatC) = (*vatC &
-                   ~(((1 << ((GX_CP_VAT_GRP2_TXC7_TYPE_END - GX_CP_VAT_GRP2_TXC7_TYPE_ST + 1))) - 1)
-                     << (31 - (GX_CP_VAT_GRP2_TXC7_TYPE_ST) -
-                         ((GX_CP_VAT_GRP2_TXC7_TYPE_END - GX_CP_VAT_GRP2_TXC7_TYPE_ST + 1)) + 1))) |
-                  ((int)(compType)
-                   << (31 - (GX_CP_VAT_GRP2_TXC7_TYPE_ST) -
-                       ((GX_CP_VAT_GRP2_TXC7_TYPE_END - GX_CP_VAT_GRP2_TXC7_TYPE_ST + 1)) + 1));
-        (*vatC) =
-            (*vatC &
-             ~(((1 << ((GX_CP_VAT_GRP2_TXC7_SHIFT_END - GX_CP_VAT_GRP2_TXC7_SHIFT_ST + 1))) - 1)
-               << (31 - (GX_CP_VAT_GRP2_TXC7_SHIFT_ST) -
-                   ((GX_CP_VAT_GRP2_TXC7_SHIFT_END - GX_CP_VAT_GRP2_TXC7_SHIFT_ST + 1)) + 1))) |
-            ((int)(shift) << (31 - (GX_CP_VAT_GRP2_TXC7_SHIFT_ST) -
-                              ((GX_CP_VAT_GRP2_TXC7_SHIFT_END - GX_CP_VAT_GRP2_TXC7_SHIFT_ST + 1)) +
-                              1));
+        SET_REG_FIELD(*vc, 1, 23, cnt);
+        SET_REG_FIELD(*vc, 3, 24, type);
+        SET_REG_FIELD(*vc, 5, 27, shft);
         break;
     }
 }
 
-void GXSetVtxAttrFmt(GXVtxFmt format, GXAttr attr, GXCompCnt count, GXCompType type, u8 frac) {
-    u32 *vA = (u32 *)&gx->vatA[format];
-    u32 *vB = (u32 *)&gx->vatB[format];
-    u32 *vC = &gx->vatC[format];
-    SETVAT(vA, vB, vC, attr, count, type, frac);
-    gx->dirtyState |= GX_DIRTY_VAT;
-    gx->dirtyVAT |= (u8)(1 << (u8)format);
+void GXSetVtxAttrFmt(GXVtxFmt vtxfmt, GXAttr attr, GXCompCnt cnt, GXCompType type, u8 frac) {
+    u32* va;
+    u32* vb;
+    u32* vc;
+
+
+    va = &gx->vatA[vtxfmt];
+    vb = &gx->vatB[vtxfmt];
+    vc = &gx->vatC[vtxfmt];
+    SETVAT(va, vb, vc, attr, cnt, type, frac);
+
+    gx->dirtyState |= 0x10;
+    gx->dirtyVAT |= (u8)(1 << (u8)vtxfmt);
 }
 
-void GXSetVtxAttrFmtv(GXVtxFmt format, GXVtxAttrFmtList *list) {
-    u32 *vatA;
-    u32 *vatB;
-    u32 *vatC;
-    vatA = (u32 *)&gx->vatA[format];
-    vatB = (u32 *)&gx->vatB[format];
-    vatC = &gx->vatC[format];
-    for (; list->attr != GX_VA_NULL; list++) {
-        SETVAT(vatA, vatB, vatC, list->attr, list->cnt, list->type, list->frac);
+void GXSetVtxAttrFmtv(GXVtxFmt vtxfmt, const GXVtxAttrFmtList* list) {
+    u32* va;
+    u32* vb;
+    u32* vc;
+
+
+    va = &gx->vatA[vtxfmt];
+    vb = &gx->vatB[vtxfmt];
+    vc = &gx->vatC[vtxfmt];
+
+    while (list->attr != GX_VA_NULL) {
+        SETVAT(va, vb, vc, list->attr, list->cnt, list->type, list->frac);
+        list++;
     }
-    gx->dirtyState |= GX_DIRTY_VAT;
-    gx->dirtyVAT |= (u8)(1 << (u8)format);
+    gx->dirtyState |= 0x10;
+    gx->dirtyVAT |= (u8)(1 << (u8)vtxfmt);
 }
 
-void fn_80033650(void) {
+void __GXSetVAT(void) {
     u8 i;
 
     for (i = 0; i < 8; i++) {
@@ -957,212 +541,108 @@ void GXInvalidateVtxCache(void) {
 
 void __GXSetMatrixIndex(GXAttr index);
 
-void GXSetTexCoordGen2(GXTexCoordID dst_coord, GXTexGenType func, GXTexGenSrc src_param, u32 mtx,
-                 GXBool normalize, u32 pt_texmtx) {
+void GXSetTexCoordGen2(GXTexCoordID dst_coord, GXTexGenType func, GXTexGenSrc src_param, u32 mtx, GXBool normalize, u32 pt_texmtx) {
     u32 reg = 0;
     u32 row;
-    u32 bumprow;
+    u32 bumprow;  // unused
     u32 form;
     GXAttr mtxIdAttr;
+
     form = 0;
     row = 5;
     switch (src_param) {
-    case GX_TG_POS:
-        row = 0;
-        form = 1;
-        break;
-    case GX_TG_NRM:
-        row = 1;
-        form = 1;
-        break;
-    case GX_TG_BINRM:
-        row = 3;
-        form = 1;
-        break;
-    case GX_TG_TANGENT:
-        row = 4;
-        form = 1;
-        break;
-    case GX_TG_COLOR0:
-        row = 2;
-        break;
-    case GX_TG_COLOR1:
-        row = 2;
-        break;
-    case GX_TG_TEX0:
-        row = 5;
-        break;
-    case GX_TG_TEX1:
-        row = 6;
-        break;
-    case GX_TG_TEX2:
-        row = 7;
-        break;
-    case GX_TG_TEX3:
-        row = 8;
-        break;
-    case GX_TG_TEX4:
-        row = 9;
-        break;
-    case GX_TG_TEX5:
-        row = 10;
-        break;
-    case GX_TG_TEX6:
-        row = 11;
-        break;
-    case GX_TG_TEX7:
-        row = 12;
-        break;
-    case GX_TG_TEXCOORD0:
-        bumprow;
-        break;
-    case GX_TG_TEXCOORD1:
-        bumprow;
-        break;
-    case GX_TG_TEXCOORD2:
-        bumprow;
-        break;
-    case GX_TG_TEXCOORD3:
-        bumprow;
-        break;
-    case GX_TG_TEXCOORD4:
-        bumprow;
-        break;
-    case GX_TG_TEXCOORD5:
-        bumprow;
-        break;
-    case GX_TG_TEXCOORD6:
-        bumprow;
-        break;
+    case GX_TG_POS:     row = 0; form = 1; break;
+    case GX_TG_NRM:     row = 1; form = 1; break;
+    case GX_TG_BINRM:   row = 3; form = 1; break;
+    case GX_TG_TANGENT: row = 4; form = 1; break;
+    case GX_TG_COLOR0:  row = 2; break;
+    case GX_TG_COLOR1:  row = 2; break;
+    case GX_TG_TEX0:    row = 5; break;
+    case GX_TG_TEX1:    row = 6; break;
+    case GX_TG_TEX2:    row = 7; break;
+    case GX_TG_TEX3:    row = 8; break;
+    case GX_TG_TEX4:    row = 9; break;
+    case GX_TG_TEX5:    row = 10; break;
+    case GX_TG_TEX6:    row = 11; break;
+    case GX_TG_TEX7:    row = 12; break;
+    case GX_TG_TEXCOORD0: bumprow; break;
+    case GX_TG_TEXCOORD1: bumprow; break;
+    case GX_TG_TEXCOORD2: bumprow; break;
+    case GX_TG_TEXCOORD3: bumprow; break;
+    case GX_TG_TEXCOORD4: bumprow; break;
+    case GX_TG_TEXCOORD5: bumprow; break;
+    case GX_TG_TEXCOORD6: bumprow; break;
     default:
         break;
     }
+
     switch (func) {
     case GX_TG_MTX2x4:
-        (reg) = ((u32)(reg) & ~(((1 << (1)) - 1) << (1))) | ((u32)(0) << (1));
-        ;
-        (reg) = ((u32)(reg) & ~(((1 << (1)) - 1) << (2))) | ((u32)(form) << (2));
-        ;
-        (reg) = ((u32)(reg) & ~(((1 << (3)) - 1) << (4))) | ((u32)(0) << (4));
-        ;
-        (reg) = ((u32)(reg) & ~(((1 << (5)) - 1) << (7))) | ((u32)(row) << (7));
-        ;
+        SET_REG_FIELD(reg, 1, 1, 0);
+        SET_REG_FIELD(reg, 1, 2, form);
+        SET_REG_FIELD(reg, 3, 4, 0);
+        SET_REG_FIELD(reg, 5, 7, row);
         break;
     case GX_TG_MTX3x4:
-        (reg) = ((u32)(reg) & ~(((1 << (1)) - 1) << (1))) | ((u32)(1) << (1));
-        ;
-        (reg) = ((u32)(reg) & ~(((1 << (1)) - 1) << (2))) | ((u32)(form) << (2));
-        ;
-        (reg) = ((u32)(reg) & ~(((1 << (3)) - 1) << (4))) | ((u32)(0) << (4));
-        ;
-        (reg) = ((u32)(reg) & ~(((1 << (5)) - 1) << (7))) | ((u32)(row) << (7));
-        ;
+        SET_REG_FIELD(reg, 1, 1, 1);
+        SET_REG_FIELD(reg, 1, 2, form);
+        SET_REG_FIELD(reg, 3, 4, 0);
+        SET_REG_FIELD(reg, 5, 7, row);
         break;
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-    case 9:
-        (reg) = ((u32)(reg) & ~(((1 << (1)) - 1) << (1))) | ((u32)(0) << (1));
-        ;
-        (reg) = ((u32)(reg) & ~(((1 << (1)) - 1) << (2))) | ((u32)(form) << (2));
-        ;
-        (reg) = ((u32)(reg) & ~(((1 << (3)) - 1) << (4))) | ((u32)(1) << (4));
-        ;
-        (reg) = ((u32)(reg) & ~(((1 << (5)) - 1) << (7))) | ((u32)(row) << (7));
-        ;
-        (reg) = ((u32)(reg) & ~(((1 << (3)) - 1) << (12))) | ((u32)(src_param - 12) << (12));
-        ;
-        (reg) = ((u32)(reg) & ~(((1 << (3)) - 1) << (15))) | ((u32)(func - 2) << (15));
-        ;
+    case GX_TG_BUMP0:
+    case GX_TG_BUMP1:
+    case GX_TG_BUMP2:
+    case GX_TG_BUMP3:
+    case GX_TG_BUMP4:
+    case GX_TG_BUMP5:
+    case GX_TG_BUMP6:
+    case GX_TG_BUMP7:
+        SET_REG_FIELD(reg, 1, 1, 0);
+        SET_REG_FIELD(reg, 1, 2, form);
+        SET_REG_FIELD(reg, 3, 4, 1);
+        SET_REG_FIELD(reg, 5, 7, row);
+        SET_REG_FIELD(reg, 3, 12, src_param - 12);
+        SET_REG_FIELD(reg, 3, 15, func - 2);
         break;
     case GX_TG_SRTG:
-        (reg) = ((u32)(reg) & ~(((1 << (1)) - 1) << (1))) | ((u32)(0) << (1));
-        ;
-        (reg) = ((u32)(reg) & ~(((1 << (1)) - 1) << (2))) | ((u32)(form) << (2));
-        ;
+        SET_REG_FIELD(reg, 1, 1, 0);
+        SET_REG_FIELD(reg, 1, 2, form);
         if (src_param == GX_TG_COLOR0) {
-            (reg) = ((u32)(reg) & ~(((1 << (3)) - 1) << (4))) | ((u32)(2) << (4));
-            ;
+            SET_REG_FIELD(reg, 3, 4, 2);
         } else {
-            (reg) = ((u32)(reg) & ~(((1 << (3)) - 1) << (4))) | ((u32)(3) << (4));
-            ;
+            SET_REG_FIELD(reg, 3, 4, 3);
         }
-        (reg) = ((u32)(reg) & ~(((1 << (5)) - 1) << (7))) | ((u32)(2) << (7));
-        ;
+        SET_REG_FIELD(reg, 5, 7, 2);
         break;
     default:
         break;
     }
-    do {
-        GXWGFifo.u8 = (u8)(0x10);
-        GXWGFifo.u32 = (u32)(0x1000 + (dst_coord + 0x40));
-        GXWGFifo.u32 = (u32)(reg);
-        ;
-    } while (0);
+
+    GX_WRITE_XF_REG(dst_coord + 0x40, reg);
     reg = 0;
-    (reg) = ((u32)(reg) & ~(((1 << (6)) - 1) << (0))) | ((u32)(pt_texmtx - 64) << (0));
-    ;
-    (reg) = ((u32)(reg) & ~(((1 << (1)) - 1) << (8))) | ((u32)(normalize) << (8));
-    ;
-    do {
-        GXWGFifo.u8 = (u8)(0x10);
-        GXWGFifo.u32 = (u32)(0x1000 + (dst_coord + 0x50));
-        GXWGFifo.u32 = (u32)(reg);
-        ;
-    } while (0);
+    SET_REG_FIELD(reg, 6, 0, pt_texmtx - 64);
+    SET_REG_FIELD(reg, 1, 8, normalize);
+    GX_WRITE_XF_REG(dst_coord + 0x50, reg);
+
     switch (dst_coord) {
-    case GX_TEXCOORD0:
-        (gx->matIdxA) = ((u32)(gx->matIdxA) & ~(((1 << (6)) - 1) << (6))) | ((u32)(mtx) << (6));
-        ;
-        break;
-    case GX_TEXCOORD1:
-        (gx->matIdxA) = ((u32)(gx->matIdxA) & ~(((1 << (6)) - 1) << (12))) | ((u32)(mtx) << (12));
-        ;
-        break;
-    case GX_TEXCOORD2:
-        (gx->matIdxA) = ((u32)(gx->matIdxA) & ~(((1 << (6)) - 1) << (18))) | ((u32)(mtx) << (18));
-        ;
-        break;
-    case GX_TEXCOORD3:
-        (gx->matIdxA) = ((u32)(gx->matIdxA) & ~(((1 << (6)) - 1) << (24))) | ((u32)(mtx) << (24));
-        ;
-        break;
-    case GX_TEXCOORD4:
-        (gx->matIdxB) = ((u32)(gx->matIdxB) & ~(((1 << (6)) - 1) << (0))) | ((u32)(mtx) << (0));
-        ;
-        break;
-    case GX_TEXCOORD5:
-        (gx->matIdxB) = ((u32)(gx->matIdxB) & ~(((1 << (6)) - 1) << (6))) | ((u32)(mtx) << (6));
-        ;
-        break;
-    case GX_TEXCOORD6:
-        (gx->matIdxB) = ((u32)(gx->matIdxB) & ~(((1 << (6)) - 1) << (12))) | ((u32)(mtx) << (12));
-        ;
-        break;
-    default:
-        (gx->matIdxB) = ((u32)(gx->matIdxB) & ~(((1 << (6)) - 1) << (18))) | ((u32)(mtx) << (18));
-        ;
-        break;
+    case GX_TEXCOORD0: SET_REG_FIELD(gx->matIdxA, 6, 6, mtx);  break;
+    case GX_TEXCOORD1: SET_REG_FIELD(gx->matIdxA, 6, 12, mtx); break;
+    case GX_TEXCOORD2: SET_REG_FIELD(gx->matIdxA, 6, 18, mtx); break;
+    case GX_TEXCOORD3: SET_REG_FIELD(gx->matIdxA, 6, 24, mtx); break;
+    case GX_TEXCOORD4: SET_REG_FIELD(gx->matIdxB, 6, 0, mtx);  break;
+    case GX_TEXCOORD5: SET_REG_FIELD(gx->matIdxB, 6, 6, mtx);  break;
+    case GX_TEXCOORD6: SET_REG_FIELD(gx->matIdxB, 6, 12, mtx); break;
+    default:           SET_REG_FIELD(gx->matIdxB, 6, 18, mtx); break;
     }
+
     mtxIdAttr = dst_coord + 1;
     __GXSetMatrixIndex(mtxIdAttr);
 }
 
 // Hardware FIFO register is intentionally volatile.
 
-void GXSetNumTexGens(u32 value) {
-    GXData *g;
-    u32 masked_value;
-
-    g = gx;
-    masked_value = value & 0xFF;
-    g->genMode = (g->genMode & ~0xFu) | masked_value;
-    GXWGFifo.u8 = 0x10;
-    GXWGFifo.u32 = 0x103F;
-    GXWGFifo.u32 = masked_value;
-    g->dirtyState |= 4;
+void GXSetNumTexGens(u8 nTexGens) {
+    SET_REG_FIELD(gx->genMode, 4, 0, nTexGens);
+    GX_WRITE_XF_REG(0x3F, nTexGens);
+    gx->dirtyState |= 4;
 }

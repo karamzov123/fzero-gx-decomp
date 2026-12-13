@@ -119,18 +119,18 @@ short lbl_8012B6F8[256] = {
 extern s32 memcmp(const void *, const void *, u32);
 
 void ADXB_ExecOneAuUlaw(AdxBasicDecoder *d);
-void fn_800443AC(AdxBasicDecoder *d);
-void fn_800446E4(AdxBasicDecoder *d);
-void *fn_80044C74(void *header, int length, int *rate, int *channels, int *bits, int *samples,
+void ADXB_ExecOneAu8(AdxBasicDecoder *d);
+void ADXB_ExecOneAu16(AdxBasicDecoder *d);
+void *AU_GetInfo(void *header, int length, int *rate, int *channels, int *bits, int *samples,
                   int *codec);
 
-void fn_80043FA4(AdxBasicDecoder *arg0) {
+void ADXB_ExecOneAu(AdxBasicDecoder *arg0) {
     if (arg0->field_9A == 2) {
         ADXB_ExecOneAuUlaw(arg0);
     } else if (arg0->field_9A == 1) {
-        fn_800443AC(arg0);
+        ADXB_ExecOneAu8(arg0);
     } else {
-        fn_800446E4(arg0);
+        ADXB_ExecOneAu16(arg0);
     }
 }
 
@@ -168,7 +168,7 @@ void ADXB_ExecOneAuUlaw(AdxBasicDecoder *d) {
     }
 }
 
-void fn_800443AC(AdxBasicDecoder *d) {
+void ADXB_ExecOneAu8(AdxBasicDecoder *d) {
     AdxDecodeParams *dp;
     unsigned char *input;
     unsigned short *pcm, *left, *right;
@@ -204,7 +204,7 @@ void fn_800443AC(AdxBasicDecoder *d) {
     }
 }
 
-void fn_800446E4(AdxBasicDecoder *d) {
+void ADXB_ExecOneAu16(AdxBasicDecoder *d) {
     AdxDecodeParams *dp;
     unsigned short *pcm, *left, *right;
     unsigned short *input;
@@ -244,7 +244,7 @@ void fn_800446E4(AdxBasicDecoder *d) {
     }
 }
 
-int fn_80044A94(AdxBasicDecoder *d, signed char *input, int length) {
+int ADXB_DecodeHeaderAu(AdxBasicDecoder *d, signed char *input, int length) {
     short data_length;
     int codec, samples, bits, channels, rate, result;
     signed char *data;
@@ -253,7 +253,7 @@ int fn_80044A94(AdxBasicDecoder *d, signed char *input, int length) {
         data_length = 0;
         result = -1;
     } else {
-        data = fn_80044C74(input, length, &rate, &channels, &bits, &samples, &codec);
+        data = AU_GetInfo(input, length, &rate, &channels, &bits, &samples, &codec);
         if (data == ((void *)0)) {
             result = -1;
         } else {
@@ -290,7 +290,7 @@ int fn_80044A94(AdxBasicDecoder *d, signed char *input, int length) {
     return data_length;
 }
 
-s32 fn_80044C0C(const void *arg0) {
+s32 ADXB_CheckAu(const void *arg0) {
     u32 v0;
     if (memcmp(arg0, ".snd", 4) == 0 ||
         memcmp(arg0, ".sd", 4) == 0) {
@@ -308,7 +308,7 @@ s32 fn_80044C0C(const void *arg0) {
     ((((x) >> 24) & 0xFF) | (((x) >> 8) & 0xFF00) |                    \
      (((x) << 8) & 0xFF0000) | ((x) << 24))
 
-void *fn_80044C74(void *header, int length, int *rate, int *channels, int *bits, int *samples,
+void *AU_GetInfo(void *header, int length, int *rate, int *channels, int *bits, int *samples,
                   int *codec) {
     unsigned char *hdr = header;
     unsigned int magic;

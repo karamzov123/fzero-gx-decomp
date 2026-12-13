@@ -1,3 +1,6 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
+ * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
+#include "version.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -5,7 +8,12 @@
 #include "dolphin/hw_regs.h"
 #include "game/vec3.h"
 #include "psvec.h"
+#include "mathutil.h"
+#include "mathutil_vec_distance_sq.h"
+#include "mathutil_vec_dot_prod.h"
 #include "mathutil_mtxA_set_translate.h"
+#include "mathutil_mtxA_set_translate_at.h"
+#include "mathutil_mtxA_translate_y.h"
 #include "mathutil_vec_cross_prod.h"
 #include "fpscr_floorf.h"
 #include "psvec_set_xyz.h"
@@ -3953,7 +3961,6 @@ struct fn_1_2BF8C_lbl_1_rodata_840 {
 extern void ADXT_Stop(void *);
 extern void OSPanic(const char *file, int line, const char *msg, ...);
 extern void OSReport(const char *format, ...);
-extern f32 __fmadds(f32, f32, f32);
 extern void fn_1_12860(void *, void *);
 extern s16 fn_1_12EF24(s16 row, s16 column);
 extern char *fn_1_14EA74(s16 arg0, char *arg1, s16 arg2);
@@ -4031,7 +4038,7 @@ extern void fn_1_F9D68(u32 arg);
 extern void fn_1_F9DE8(u32 param);
 extern void fn_80008BEC(void *, int, u32);
 extern void fn_80008DB4(void *, f32, void *, void *);
-extern void fn_8003462C(u32, u32, u32);
+extern void GXBegin(u32, u32, u32);
 extern void fn_8006E250(void *, void *);
 extern void fn_8006E2B0(void *, Vec3 *);
 extern void fn_8006E5FC(Quat_29A0C *);
@@ -4301,24 +4308,29 @@ f32 fn_1_2BD30(StcoliObj2BD30 *obj, StcoliOut2BD30 *out, Vec3 *src);
 s32 fn_1_2BF8C(struct Fn_1_2BF8C_Machine *arg0);
 u32 fn_1_2C688(u32 arg0, u32 arg1, u32 arg2);
 
+static inline f32 coli_vec_sq_len(const Vec3 *v)
+{
+    f32 x = v->x;
+    f32 y = v->y;
+    f32 z = v->z;
+
+    return mathutil_sum_of_sq_3(x, y, z);
+}
+
+static inline f32 coli_vec_len(const Vec3 *v)
+{
+    return lbl_8006D0B4(coli_vec_sq_len(v));
+}
+
+static inline f32 coli_vec_distance(Vec3 *a, Vec3 *b)
+{
+    return lbl_8006D0B4(mathutil_vec_distance_sq(a, b));
+}
+
 /* fzgx:begin fn_1_2277C */
 /* 0x5c */
 
 /* 0x30 */
-
-static inline f32 stcoli_mag(Vec3 *v)
-{
-    f32 x, y, z;
-    f32 sq;
-
-    x = v->x;
-    y = v->y;
-    z = v->z;
-    sq = x * x;
-    sq += y * y;
-    sq += z * z;
-    return lbl_8006D0B4(sq);
-}
 
 void fn_1_2277C(StcoliObj *obj, StcoliDesc *desc)
 {
@@ -4358,7 +4370,7 @@ void fn_1_2277C(StcoliObj *obj, StcoliDesc *desc)
         pt->vel.x = 0.0f;
         pt->vel.y = 0.0f;
         pt->vel.z = 0.0f;
-        len = stcoli_mag(&pt->pos);
+        len = coli_vec_len(&pt->pos);
         if (obj->maxLen < len) {
             obj->maxLen = len;
         }
@@ -4425,7 +4437,7 @@ void fn_1_229EC(fn_1_229EC_ctrl *ctrl, f32 *out_pos, f32 *out_mag)
 {
     f32 total;
     total = 40.0f * x / 348.0f + *out_pos;
-    falloff = total / (36.0f + (f32)(40.0f * y));
+    falloff = total / (36.0f + (40.0f * y));
     delta = total - mag;
 
     if (falloff < 0.0f) {
@@ -4436,7 +4448,7 @@ void fn_1_229EC(fn_1_229EC_ctrl *ctrl, f32 *out_pos, f32 *out_mag)
         falloff *= 5.0f;
     }
 
-    *out_pos = total - (f32)(((f32)((f32)((delta)) * (f32)((falloff)))));
+    *out_pos = total - ((((f32)((delta)) * ((falloff)))));
 }
     {
         f32 lim;
@@ -4451,8 +4463,8 @@ void fn_1_229EC(fn_1_229EC_ctrl *ctrl, f32 *out_pos, f32 *out_mag)
         delta *= 0.05f;
     }
 
-    *out_mag = *out_mag + (f32)(((f32)((f32)((1000.0f)) * (f32)((delta))))) / ctrl->divisor;
-    *out_mag = *out_mag - (f32)((*out_mag * *out_mag) * 8.0f) / ctrl->divisor;
+    *out_mag = *out_mag + ((((f32)(1000.0f) * ((delta))))) / ctrl->divisor;
+    *out_mag = *out_mag - ((*out_mag * *out_mag) * 8.0f) / ctrl->divisor;
     if (216.0 * *out_mag < 2.0) {
         *out_mag = 0.0f;
     }
@@ -4474,9 +4486,6 @@ static f32 stcoli_param_unknown(f32 x)
     y = y * 0.84;
     return y * 2.0f;
 }
-
-/* WARNING: compiler-diff device, not original code */
-#pragma fp_contract off
 
 void fn_1_22B10(struct fn_1_22B10_Arg0 *p, f32 speed) {
     f32 a;
@@ -4586,7 +4595,6 @@ void fn_1_22B10(struct fn_1_22B10_Arg0 *p, f32 speed) {
     }
 }
 
-#pragma fp_contract reset
 /* fzgx:end fn_1_22B10 */
 
 /* fzgx:begin fn_1_22E8C */
@@ -4935,30 +4943,6 @@ void fn_1_236CC(Body *b) {
 
 #define CLEAR_PAIR() do { U(arg0,0x514) &= ~(0x80000000U >> H(arg1,4)); U(arg1,0x514) &= ~(0x80000000U >> H(arg0,4)); } while (0)
 
-static inline f32 length239C4(Vec3 *p) {
-    f32 x = p->x, y = p->y, z = p->z;
-    f32 v1 = x*x;
-    v1 = y*y+v1;
-    v1 = z*z+v1;
-    return lbl_8006D0B4(v1);
-}
-
-#define LENGTH(p) length239C4(p)
-
-static inline f32 distance239C4(Vec3 *a, Vec3 *b) {
-    f32 x = a->x - b->x;
-    f32 y = a->y;
-    f32 z = a->z;
-    y -= b->y;
-    z -= b->z;
-    x = x*x;
-    x = y*y + x;
-    x = z*z + x;
-    return lbl_8006D0B4(x);
-}
-
-#define DIST(a,b) distance239C4(a,b)
-
 s32 fn_1_239C4(struct fn_1_239C4_Arg0 *arg0, struct fn_1_239C4_Arg0 *arg1) {
     f32 v84, v85, v88, v89, v64, v65, v2, v6, v58, v59, v7, v3, v1;
     f32 v10, v11;
@@ -4973,37 +4957,37 @@ s32 fn_1_239C4(struct fn_1_239C4_Arg0 *arg0, struct fn_1_239C4_Arg0 *arg1) {
 
     if ((arg0->unk_58C | arg1->unk_58C) & 0x10) return 0;
     if (U(arg0,0) & 0x20000000) {
-        if (H(arg0,6) >= 2) v5 = ((f32)(1.0f));
+        if (H(arg0,6) >= 2) v5 = 1.0f;
         else v5 = lbl_1_rodata_3508[H(arg0,6)*2+1];
         v10 = F(arg0,0x510)*v5;
-        v10 = ((f32)(0.800000012f)) * v10;
+        v10 = 0.800000012f * v10;
         v2 = F(arg0,8);
     } else { v10 = F(arg0,0x510); v2 = F(arg0,8); }
     if (U(arg1,0) & 0x20000000) {
-        if (H(arg1,6) >= 2) v9 = ((f32)(1.0f));
+        if (H(arg1,6) >= 2) v9 = 1.0f;
         else v9 = lbl_1_rodata_3508[H(arg1,6)*2+1];
         v11 = F(arg1,0x510)*v9;
-        v11 = ((f32)(0.800000012f)) * v11;
+        v11 = 0.800000012f * v11;
         v6 = F(arg1,8);
     } else { v11 = F(arg1,0x510); v6 = F(arg1,8); }
-    v1 = DIST(&arg0->pos, &arg1->pos);
+    v1 = coli_vec_distance(&arg0->pos, &arg1->pos);
     if (v1 > v11 + (v10 + (F(arg0,0x17c)/((f64)(216.0)) + F(arg1,0x17c)/((f64)(216.0))))) {
         CLEAR_PAIR();
         return 0;
     }
     fn_1_2BBD0((void *)((Sig_fn_1_2BBD0_Fn2BBD0_Self *)arg0),(void *)((Sig_fn_1_2BBD0_Fn2BBD0_Other *)arg1),v1);
     fn_1_2BBD0((void *)((Sig_fn_1_2BBD0_Fn2BBD0_Self *)arg1),(void *)((Sig_fn_1_2BBD0_Fn2BBD0_Other *)arg0),v1);
-    v1 = DIST(&arg0->prevPos,&arg0->pos);
+    v1 = coli_vec_distance(&arg0->prevPos,&arg0->pos);
     if (v1 > ((f64)(13.888888888888889))) {
         psvec_sub(&arg0->pos, &arg0->prevPos, &loc_94);
-        lbl_8006D5F0(&loc_94,&loc_94,((f32)(13.8888893f)));
+        lbl_8006D5F0(&loc_94,&loc_94,13.8888893f);
         psvec_add(&arg0->pos, &loc_94, &loc_94);
         lbl_8006D5F0(&arg0->vel, &loc_7C, (((f64)(13.888888888888889))*v2));
     } else { loc_94 = arg0->prevPos; loc_7C = arg0->vel; }
-    v1 = DIST(&arg1->prevPos,&arg1->pos);
+    v1 = coli_vec_distance(&arg1->prevPos,&arg1->pos);
     if (v1 > ((f64)(13.888888888888889))) {
         psvec_sub(&arg1->pos, &arg1->prevPos, &loc_88);
-        lbl_8006D5F0(&loc_88,&loc_88,((f32)(13.8888893f)));
+        lbl_8006D5F0(&loc_88,&loc_88,13.8888893f);
         psvec_add(&arg1->pos, &loc_88, &loc_88);
         lbl_8006D5F0(&arg1->vel, &loc_70, (((f64)(13.888888888888889))*v6));
     } else { loc_88 = arg1->prevPos; loc_70 = arg1->vel; }
@@ -5012,12 +4996,12 @@ s32 fn_1_239C4(struct fn_1_239C4_Arg0 *arg0, struct fn_1_239C4_Arg0 *arg1) {
         return 0;
     }
     v3 = v10+v11;
-    loc_C = ((f32)(1.0f))-loc_C;
+    loc_C = 1.0f-loc_C;
     lbl_8006D5A4(&loc_94, &arg0->pos, &loc_AC, loc_C);
     lbl_8006D5A4(&loc_88, &arg1->pos, &loc_A0, loc_C);
-    v7 = DIST(&loc_AC,&loc_A0);
+    v7 = coli_vec_distance(&loc_AC,&loc_A0);
     v34 = 0;
-    if (v7 < v3 && v7 > ((f32)(1.1920929e-07f))) v34 = 1;
+    if (v7 < v3 && v7 > 1.1920929e-07f) v34 = 1;
     if (v34) {
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (PPC_RLWNM(U(arg0,0x514), (H(arg1,4)+1)&31, 31, 31) || PPC_RLWNM(U(arg1,0x514), (H(arg0,4)+1)&31, 31, 31)) v34 = 0;
@@ -5026,72 +5010,72 @@ s32 fn_1_239C4(struct fn_1_239C4_Arg0 *arg0, struct fn_1_239C4_Arg0 *arg1) {
         psvec_sub(&loc_A0,&loc_AC,&loc_64);
         lbl_8006D668((void *)&loc_64);
         {
-            f32 offsetB = ((f32)(0.5f))*((((f32)(0.00999999978f))+v3)-v7);
+            f32 offsetB = 0.5f*((0.00999999978f+v3)-v7);
             v41 = -offsetB;
             psvec_scale_add(&loc_AC,&loc_64,v41,&arg0->pos);
             psvec_scale_add(&loc_A0,&loc_64,offsetB,&arg1->pos);
         }
         psvec_add(&arg0->pos,&arg1->pos,&loc_40);
-        psvec_scale(&loc_40,((f32)(0.5f)),&loc_40);
+        psvec_scale(&loc_40,0.5f,&loc_40);
         v3 = fn_1_2BD30((void *)((Sig_fn_1_2BD30_StcoliObj2BD30 *)arg0),(void *)&loc_F0,(void *)&loc_40);
         v1 = fn_1_2BD30((void *)((Sig_fn_1_2BD30_StcoliObj2BD30 *)arg1),(void *)&loc_B8,(void *)&loc_40);
         if (v3 > v1) loc_34 = loc_F0.axis;
         else { loc_34.x = -loc_B8.axis.x; loc_34.y = -loc_B8.axis.y; loc_34.z = -loc_B8.axis.z; }
-        v3 = LENGTH(&loc_7C);
-        if (v3 > ((f32)(1.1920929e-07f))) v7 = v3*(lbl_8006D6FC(&loc_34,&loc_7C)/v2);
-        else v7 = ((f32)(0.0f));
-        v3 = LENGTH(&loc_70);
-        if (v3 > ((f32)(1.1920929e-07f))) v1 = v3*(lbl_8006D6FC(&loc_34,&loc_70)/v6);
-        else v1 = ((f32)(0.0f));
-        v54 = (((f32)(2.0f))*(v7-v1))/(v2+v6);
-        F(arg0,0x224) += (f32)(((f32)(800.0f))*(loc_F0.depth*v54));
-        F(arg1,0x224) += (f32)(((f32)(800.0f))*(loc_B8.depth*v54));
+        v3 = coli_vec_len(&loc_7C);
+        if (v3 > 1.1920929e-07f) v7 = v3*(lbl_8006D6FC(&loc_34,&loc_7C)/v2);
+        else v7 = 0.0f;
+        v3 = coli_vec_len(&loc_70);
+        if (v3 > 1.1920929e-07f) v1 = v3*(lbl_8006D6FC(&loc_34,&loc_70)/v6);
+        else v1 = 0.0f;
+        v54 = (2.0f*(v7-v1))/(v2+v6);
+        F(arg0,0x224) += 800.0f*(loc_F0.depth*v54);
+        F(arg1,0x224) += 800.0f*(loc_B8.depth*v54);
         v1 = F(arg0,0x224);
-        if (v1 < ((f32)(0.0f))) F(arg0,0x224) = ((f32)(0.0f));
+        if (v1 < 0.0f) F(arg0,0x224) = 0.0f;
         v1 = F(arg1,0x224);
-        if (v1 < ((f32)(0.0f))) F(arg1,0x224) = ((f32)(0.0f));
+        if (v1 < 0.0f) F(arg1,0x224) = 0.0f;
         {
         v7 = v2*v54;
         v3 = -v6*v54;
         v58 = fn_1_2A41C((void *)((Sig_fn_1_2A41C_Fn_1_2A41C *)arg0),U(arg1,0)&0x200);
         v59 = fn_1_2A41C((void *)((Sig_fn_1_2A41C_Fn_1_2A41C *)arg1),U(arg0,0)&0x200);
-        if (U(arg0,0)&0x80) { v58 *= ((f32)(1.5f)); v59 *= ((f32)(1.20000005f)); }
-        if (U(arg1,0)&0x80) { v59 *= ((f32)(1.5f)); v58 *= ((f32)(1.20000005f)); }
+        if (U(arg0,0)&0x80) { v58 *= 1.5f; v59 *= 1.20000005f; }
+        if (U(arg1,0)&0x80) { v59 *= 1.5f; v58 *= 1.20000005f; }
         v64 = v59*(v3*v2);
         v65 = v58*(v7*v6);
         }
         psvec_scale(&loc_64,v64,&loc_58);
         psvec_scale(&loc_64,v65,&loc_4C);
-        loc_28.x = ((f32)(0.949999988f))*(loc_58.x*F(arg0,0x1bc));
-        loc_28.y = ((f32)(0.949999988f))*(loc_58.y*F(arg0,0x1c0));
-        loc_28.z = ((f32)(0.949999988f))*(loc_58.z*F(arg0,0x1c4));
+        loc_28.x = 0.949999988f*(loc_58.x*F(arg0,0x1bc));
+        loc_28.y = 0.949999988f*(loc_58.y*F(arg0,0x1c0));
+        loc_28.z = 0.949999988f*(loc_58.z*F(arg0,0x1c4));
         psvec_sub(&loc_58,&loc_28,&loc_58);
-        loc_28.x = ((f32)(0.949999988f))*(loc_4C.x*F(arg1,0x1bc));
-        loc_28.y = ((f32)(0.949999988f))*(loc_4C.y*F(arg1,0x1c0));
-        loc_28.z = ((f32)(0.949999988f))*(loc_4C.z*F(arg1,0x1c4));
+        loc_28.x = 0.949999988f*(loc_4C.x*F(arg1,0x1bc));
+        loc_28.y = 0.949999988f*(loc_4C.y*F(arg1,0x1c0));
+        loc_28.z = 0.949999988f*(loc_4C.z*F(arg1,0x1c4));
         psvec_sub(&loc_4C,&loc_28,&loc_4C);
         *(&arg0->impulse) = loc_58; *(&arg1->impulse) = loc_4C;
-        if ((U(arg0,0)|U(arg1,0))&0x20008) v84 = v85 = ((f32)(1.5f));
-        else v84 = v85 = ((f32)(2.20000005f));
-        if (U(arg0,0)&0x20000000) v84 = ((f32)(1.0f));
-        if (U(arg1,0)&0x20000000) v85 = ((f32)(1.0f));
+        if ((U(arg0,0)|U(arg1,0))&0x20008) v84 = v85 = 1.5f;
+        else v84 = v85 = 2.20000005f;
+        if (U(arg0,0)&0x20000000) v84 = 1.0f;
+        if (U(arg1,0)&0x20000000) v85 = 1.0f;
         psvec_scale(&loc_58,v84,&loc_28);
-        if (LENGTH(&arg0->vel) > ((f32)(0.100000001f)) &&
-            LENGTH(&loc_58) > ((f32)(0.100000001f))) {
+        if (coli_vec_len(&arg0->vel) > 0.100000001f &&
+            coli_vec_len(&loc_58) > 0.100000001f) {
             v88 = lbl_8006D6FC(&arg0->vel,&loc_58);
-            if (v88 > ((f32)(0.0f))) v88 = ((f32)(0.0f));
-            v1 = ((f32)(0.699999988f))*v88;
-            v88 = ((f32)(1.0f)) + v1;
+            if (v88 > 0.0f) v88 = 0.0f;
+            v1 = 0.699999988f*v88;
+            v88 = 1.0f + v1;
             psvec_scale(&loc_28,v88,&loc_28);
         }
         psvec_add(&loc_28,&loc_7C,&arg0->vel);
         psvec_scale(&loc_4C,v85,&loc_28);
-        if (LENGTH(&arg1->vel) > ((f32)(0.100000001f)) &&
-            LENGTH(&loc_4C) > ((f32)(0.100000001f))) {
+        if (coli_vec_len(&arg1->vel) > 0.100000001f &&
+            coli_vec_len(&loc_4C) > 0.100000001f) {
             v89 = lbl_8006D6FC(&arg1->vel,&loc_4C);
-            if (v89 > ((f32)(0.0f))) v89 = ((f32)(0.0f));
-            v1 = ((f32)(0.699999988f))*v89;
-            v89 = ((f32)(1.0f)) + v1;
+            if (v89 > 0.0f) v89 = 0.0f;
+            v1 = 0.699999988f*v89;
+            v89 = 1.0f + v1;
             psvec_scale(&loc_28,v89,&loc_28);
         }
         psvec_add(&loc_28,&loc_70,&arg1->vel);
@@ -5106,27 +5090,27 @@ s32 fn_1_239C4(struct fn_1_239C4_Arg0 *arg0, struct fn_1_239C4_Arg0 *arg1) {
             if (!(U(arg1,0)&0x200) && (U(arg1,0)&0x20008) && !(U(arg0,0)&0x20008)) v99 = 0;
         }
         lbl_8006DBAC((void *)&arg0->vecEC);
-        psvec_scale(&loc_64,((f32)(-0.5f)),&loc_1C);
+        psvec_scale(&loc_64,-0.5f,&loc_1C);
         fn_8006E2B0(&loc_1C,&loc_1C);
         fn_8006E2B0(&loc_58,&loc_10);
         F(arg0,0xc4) += loc_10.x;
         F(arg0,0xc8) += loc_10.z;
 {
         f32 damage0;
-        damage0 = (v59*(((f32)(0.00200000009f))*LENGTH(&loc_58)))/v58;
-        if (v96) damage0 *= ((f32)(0.00100000005f));
-        if (U(arg1,0)&0x80) damage0 *= ((f32)(0.300000012f));
+        damage0 = (v59*(0.00200000009f*coli_vec_len(&loc_58)))/v58;
+        if (v96) damage0 *= 0.00100000005f;
+        if (U(arg1,0)&0x80) damage0 *= 0.300000012f;
         if (v98 && !B(arg0,0x4c5) && fn_1_24F10((void *)((Sig_fn_1_24F10_Fn_1_24F10 *)arg0),damage0)) v94 = 1;
         fn_1_F7338(S(arg0,0x474),(void *)4,(void *)12);
         lbl_8006DBAC((void *)&arg1->vecEC);
-        psvec_scale(&loc_64,((f32)(0.5f)),&loc_1C);
+        psvec_scale(&loc_64,0.5f,&loc_1C);
         fn_8006E2B0(&loc_1C,&loc_1C);
         fn_8006E2B0(&loc_4C,&loc_10);
         F(arg1,0xc4) += loc_10.x;
         F(arg1,0xc8) += loc_10.z;
-        v1 = (v58*(((f32)(0.00200000009f))*LENGTH(&loc_4C)))/v59;
-        if (v96) v1 *= ((f32)(0.00100000005f));
-        if (U(arg0,0)&0x80) v1 *= ((f32)(0.300000012f));
+        v1 = (v58*(0.00200000009f*coli_vec_len(&loc_4C)))/v59;
+        if (v96) v1 *= 0.00100000005f;
+        if (U(arg0,0)&0x80) v1 *= 0.300000012f;
         if (v99 && !B(arg1,0x4c5) && fn_1_24F10((void *)((Sig_fn_1_24F10_Fn_1_24F10 *)arg1),v1)) v95 = 1;
         if (v94) {
             fn_1_2A318((void *)((Sig_fn_1_2A318_Fn_1_2A318 *)arg1));
@@ -5146,8 +5130,8 @@ s32 fn_1_239C4(struct fn_1_239C4_Arg0 *arg0, struct fn_1_239C4_Arg0 *arg1) {
             fn_1_F7338(S(arg0,0x474),(void *)3,(void *)9);
             fn_1_F7338(S(arg1,0x474),(void *)3,(void *)9);
         }
-        if (U(arg0,0)&0x80) F(arg0,0x184) = ((f32)(0.0f));
-        if (U(arg1,0)&0x80) F(arg1,0x184) = ((f32)(0.0f));
+        if (U(arg0,0)&0x80) F(arg0,0x184) = 0.0f;
+        if (U(arg1,0)&0x80) F(arg1,0x184) = 0.0f;
         lbl_8006DB30();
         U(arg0,0) |= 0x2000400; U(arg1,0) |= 0x2000400;
         return 1;
@@ -5171,9 +5155,15 @@ int fn_1_248C0(Fn_1_248C0 *self, int arg) {
             result = 1;
         }
         if (!(self->unk_00 & 0x10000) && self->unk_4b3 == 0) {
+#if VERSION != VERSION_JPN
             if (lbl_1_bss_960 == 9 && lbl_1_bss_9C == 5) {
             } else if (lbl_1_bss_9C == 6) {
-            } else if (self->unk_475 != -1 && !(self->unk_00 & 0x04000200)) {
+            } else
+#else
+            if (lbl_1_bss_960 == 9 && lbl_1_bss_9C == 6) {
+            } else
+#endif
+            if (self->unk_475 != -1 && !(self->unk_00 & 0x04000200)) {
                 fn_1_A2D84(0xA9072100);
             }
             self->unk_4b3 = 1;
@@ -5222,13 +5212,7 @@ static void stcoli_update_speed(fn_1_24A4C_Car *car)
     if (car->flags & 0x8000) {
         car->speed = 0.0f;
     } else {
-        vx = car->vel.x;
-        vy = car->vel.y;
-        vz = car->vel.z;
-        sq = vx * vx;
-        sq += vy * vy;
-        sq += vz * vz;
-        sq = lbl_8006D0B4(sq);
+        sq = coli_vec_len(&car->vel);
         car->speed = 216.0 * (sq / car->mass);
         if (car->speed > car->maxSpeed) {
             below = car->speed < 80.0f + car->maxSpeed;
@@ -5353,13 +5337,7 @@ void fn_1_24A4C(fn_1_24A4C_Car *car) {
         }
     }
     if (car->u4c0 == 0 && !(car->flags & 0x880)) {
-        vx = car->v4b4.x;
-        vy = car->v4b4.y;
-        vz = car->v4b4.z;
-        sq = vx * vx;
-        sq += vy * vy;
-        sq += vz * vz;
-        if (lbl_8006D0B4(sq) < 200.0f) {
+        if (coli_vec_len(&car->v4b4) < 200.0f) {
             car->u4c0 = 60;
         }
     }
@@ -5473,9 +5451,6 @@ void fn_1_250F8(Fn_1_250F8 *self) {
 /* fzgx:end fn_1_250F8 */
 
 /* fzgx:begin fn_1_251F8 */
-/* WARNING: compiler-diff device, not original code */
-#pragma fp_contract off
-
 s32 fn_1_251F8(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *d, f32 *out, s32 *flag, f32 p, f32 q) {
     f32 ux;
     f32 uy;
@@ -5528,7 +5503,6 @@ compute:
     *out = -(dt + lbl_8006D0B4(disc)) / len2;
     return 1;
 }
-#pragma fp_contract reset
 /* fzgx:end fn_1_251F8 */
 
 /* fzgx:begin fn_1_253A4 */
@@ -5597,21 +5571,11 @@ void fn_1_25480(Fn_1_25480_Obj *p, void *vel, f32 rate)
     f32 slip;
     f32 tilt;
     f32 bank;
-    f32 len;
-    f32 vz;
-    f32 vy;
-    f32 len2;
-    f32 wy;
     f32 *mtx;
 
-    vz = p->fD4;
-    vy = p->fD0;
-    len = p->fCC * p->fCC;
-    len = __fmadds(vy, vy, len);
-    len = __fmadds(vz, vz, len);
     drive = -p->fC0;
     yaw = PPC_FABS(p->fB8);
-    speed = lbl_8006D0B4(len);
+    speed = coli_vec_len((Vec3 *)&p->fCC);
     if (!(p->flags & 0x03800000) && speed > (10.0f * p->mass) / 216.0) {
         slip = p->fD4 / speed;
         slip = slip * slip;
@@ -5632,14 +5596,14 @@ void fn_1_25480(Fn_1_25480_Obj *p, void *vel, f32 rate)
     psvec_scale(&p->vel, grip, &p->vel);
 
     if (p->flags & 0x20) {
-        p->fC8 += (f32)(0.05f * drive);
+        p->fC8 += 0.05f * drive;
     } else {
-        p->fC8 += (f32)(0.25f * drive);
+        p->fC8 += 0.25f * drive;
     }
 
     if (p->flags & 0x2) {
         mtx = lbl_801A6D00;
-        grip = 3.4f * (0.3f + ((f32)(mtx[10] * p->f1C4) + ((f32)(mtx[2] * p->f1BC) + (f32)(mtx[6] * p->f1C0))));
+        grip = 3.4f * (0.3f + ((mtx[10] * p->f1C4) + ((mtx[2] * p->f1BC) + (mtx[6] * p->f1C0))));
         if (grip > 1.0f) {
             grip = 1.0f;
         } else {
@@ -5654,7 +5618,7 @@ void fn_1_25480(Fn_1_25480_Obj *p, void *vel, f32 rate)
 
     lbl_8006DAEC();
     tilt = p->f1FC * p->f20;
-    bank = -(tilt + (f32)(p->f1F8 * p->f1C));
+    bank = -(tilt + (p->f1F8 * p->f1C));
     if (p->flags & 0x20000) {
         bank = 0.0f;
     }
@@ -5664,10 +5628,7 @@ void fn_1_25480(Fn_1_25480_Obj *p, void *vel, f32 rate)
     psvec_add(&push, &p->vel, &p->vel);
     lbl_8006DB30();
 
-    wy = p->vel.y;
-    len2 = p->vel.x * p->vel.x;
-    len2 = __fmadds(wy, wy, len2);
-    speed = lbl_8006D0B4(__fmadds(p->vel.z, p->vel.z, len2));
+    speed = coli_vec_len(&p->vel);
     if (speed / p->mass > 0.9259259259259259) {
         if (p->b480 == 6) {
             f32 limit = speed;
@@ -5687,7 +5648,7 @@ void fn_1_25480(Fn_1_25480_Obj *p, void *vel, f32 rate)
     }
 
     p->f1F0 = p->f1EC / 20.0f;
-    p->f1EC = p->f1EC + ((f32)(8.0f * p->f1F8) - (f32)(5.0f * p->f1F0));
+    p->f1EC = p->f1EC + ((8.0f * p->f1F8) - (5.0f * p->f1F0));
 }
 /* fzgx:end fn_1_25480 */
 
@@ -5766,44 +5727,6 @@ void fn_1_25870(Fn_1_25870 *self) {
         (lo).c = CUR->c;          \
     }
 
-static inline void fn_1_25A14_square_length_to(Vec3 *v, f32 *len)
-{
-    f32 x;
-    f32 y;
-    f32 z;
-
-    x = v->x;
-    y = v->y;
-    *len = x * x;
-    *len += y * y;
-    z = v->z;
-    *len += z * z;
-}
-
-static inline f32 fn_1_25A14_square_length(Vec3 *v)
-{
-    f32 sum;
-    f32 x;
-    f32 y;
-    f32 z;
-
-    x = v->x;
-    y = v->y;
-    sum = x * x;
-    sum += y * y;
-    z = v->z;
-    sum += z * z;
-    return sum;
-}
-
-static inline f32 fn_1_25A14_dot_product(Vec3 *a, Vec3 *b)
-{
-    f32 sum = a->x * b->x;
-    sum = a->y * b->y + sum;
-    sum = a->z * b->z + sum;
-    return sum;
-}
-
 static inline void fn_1_25A14_add_bounds(Vec3 *v, Vec3 *lo, Vec3 *hi)
 {
     lbl_8006E1C0(v, &lbl_801A66CC->delta);
@@ -5817,7 +5740,6 @@ s32 fn_1_25A14(fn_1_25A14_Machine *m)
     Vec3 vecs[4][4];
     Vec3 lo[3];
     Vec3 hi[3];
-    f32 dz;
     u32 masks[4];
     Vec3 out0;
     Vec3 out1;
@@ -5845,8 +5767,7 @@ s32 fn_1_25A14(fn_1_25A14_Machine *m)
     s32 ok;
     ColiWork *p;
     fn_1_25A14_Corner30 *cc;
-    f32 dy;
-    f32 dx;
+    f32 dist;
     u32 *refs[4][4];
     f32 best;
     s32 nearest;
@@ -5951,7 +5872,7 @@ s32 fn_1_25A14(fn_1_25A14_Machine *m)
     }
     if (hit && masks[0]) {
         for (i = 0; i < 4; i++) {
-            if (BIT(masks[0], i) && fn_1_25A14_dot_product(&out0, &vecs[i][0]) < 0.0f) {
+            if (BIT(masks[0], i) && mathutil_vec_dot_prod(&out0, &vecs[i][0]) < 0.0f) {
                 vecs[i][0].x = 0.0f;
                 vecs[i][0].y = 0.0f;
                 vecs[i][0].z = 0.0f;
@@ -6014,18 +5935,10 @@ s32 fn_1_25A14(fn_1_25A14_Machine *m)
         p = lbl_801A66CC;
         cc = m->unk_3B4;
         for (i = 0; i < 4; i++, cc++) {
-            dx = p->delta.x;
-            dx -= cc->unk_18.x;
-            dy = p->delta.y;
-            dy -= cc->unk_18.y;
-            dz = p->delta.z;
-            dz -= cc->unk_18.z;
-            dx *= dx;
-            dx += dy * dy;
-            dx += dz * dz;
-            if (i == 0 || best > dx) {
+            dist = mathutil_vec_distance_sq(&p->delta, &cc->unk_18);
+            if (i == 0 || best > dist) {
                 nearest = i;
-                best = dx;
+                best = dist;
             }
         }
         c = &m->unk_3B4[nearest];
@@ -6049,9 +5962,9 @@ s32 fn_1_25A14(fn_1_25A14_Machine *m)
     }
     psvec_add(&hi[0], &lo[0], &sum0);
     psvec_add(&hi[1], &lo[1], &sum1);
-    fn_1_25A14_square_length_to(&sum1, &len1);
-    fn_1_25A14_square_length_to(&sum0, &len0);
-    if (len1 < len0 || (hit && len1 < fn_1_25A14_square_length(&out0))) {
+    len1 = coli_vec_sq_len(&sum1);
+    len0 = coli_vec_sq_len(&sum0);
+    if (len1 < len0 || (hit && len1 < coli_vec_sq_len(&out0))) {
         return 1;
     }
     return 0;
@@ -6063,17 +5976,6 @@ s32 fn_1_25A14(fn_1_25A14_Machine *m)
 
 /* fzgx:begin fn_1_266A8 */
 #define GAME_VEC3_H
-
-static inline f32 collision_vector_squared(const Vec3 *v)
-{
-    f32 sum; f32 x; f32 y; f32 z;
-    x=v->x; y=v->y;
-    sum = (x*x); sum += y*y;
-    z=v->z; sum += z*z;
-    return sum;
-}
-
-#define LENGTH(v) lbl_8006D0B4(collision_vector_squared(&(v)))
 
 static inline f32 collision_factor(f32 speed, CollisionObject *obj,
                                   Vec3 *projected, Vec3 *remainder,
@@ -6094,12 +5996,12 @@ static void stcoli_slide(CollisionObject *obj)
     f32 dot;
     f32 k;
 
-    if (!(LENGTH(obj->velocity) / obj->scale < 0.046296296296296294)) {
+    if (!(coli_vec_len(&obj->velocity) / obj->scale < 0.046296296296296294)) {
         f32 len;
         lbl_8006E1F0((void *)&up, 0.0f, 1.0f, 0.0f);
         k = lbl_8006D6FC(&up, &obj->normal);
         speed = lbl_8006D6FC(&obj->velocity, &obj->normal);
-        len = LENGTH(obj->velocity);
+        len = coli_vec_len(&obj->velocity);
         if (k < 0.0f) {
             k = 0.0f;
         }
@@ -6107,7 +6009,7 @@ static void stcoli_slide(CollisionObject *obj)
         dot = len * speed;
         len = collision_factor(speed, obj, &projected, &remainder, dot);
         if (len < 0.9f) {
-            lbl_8006D5F0(&remainder, &remainder, 0.9f * ((1.0f - (f32)(1.11f * len)) * k));
+            lbl_8006D5F0(&remainder, &remainder, 0.9f * ((1.0f - (1.11f * len)) * k));
         }
         psvec_scale(&projected, k, &projected);
         psvec_sub(&obj->velocity, &projected, &obj->velocity);
@@ -6130,8 +6032,8 @@ void fn_1_266A8(CollisionObject *obj)
     s32 i;
 
     hit = fn_1_25A14((void *)obj);
-    collisionLength = LENGTH(obj->collision);
-    speed = LENGTH(obj->velocity) / obj->scale;
+    collisionLength = coli_vec_len(&obj->collision);
+    speed = coli_vec_len(&obj->velocity) / obj->scale;
     if (collisionLength > 0.0023148148148148147) {
         if (hit != 0) {
             obj->flags |= 0x800000;
@@ -6171,7 +6073,7 @@ void fn_1_266A8(CollisionObject *obj)
                 normalDot = dot;
                 normalDot *= dot;
                 normalDot = (0.15f + normalDot) / 1.5f;
-                normalDot *= LENGTH(obj->velocity);
+                normalDot *= coli_vec_len(&obj->velocity);
                 damage = normalDot;
                 if (obj->flags & 0x200) {
                     damage /= 2000.0f;
@@ -6218,18 +6120,18 @@ void fn_1_266A8(CollisionObject *obj)
                 }
             }
         }
-        lbl_8006D5F0(&obj->collision, &impulse, dot * LENGTH(obj->velocity));
+        lbl_8006D5F0(&obj->collision, &impulse, dot * coli_vec_len(&obj->velocity));
         if (dot < 0.0f) {
             if (obj->field_216 == 0) {
                 f32 t = dot / 0.7f;
-                f32 m = 0.2f + (f32)(0.6f * lbl_8006D0B4(1.0f - (f32)(t * t)));
+                f32 m = 0.2f + (0.6f * lbl_8006D0B4(1.0f - (t * t)));
                 obj->field_224 *= m;
-                obj->field_228 *= 0.3f + (f32)(0.4f * m);
+                obj->field_228 *= 0.3f + (0.4f * m);
             } else {
                 f32 t = dot / 0.7f;
-                f32 m = 0.64f + (f32)(0.35f * lbl_8006D0B4(1.0f - (f32)(t * t)));
+                f32 m = 0.64f + (0.35f * lbl_8006D0B4(1.0f - (t * t)));
                 obj->field_224 *= m;
-                obj->field_228 *= 0.3f + (f32)(0.6f * m);
+                obj->field_228 *= 0.3f + (0.6f * m);
             }
         }
         if (speed > 1.8518518518518519) {
@@ -6281,7 +6183,6 @@ void fn_1_266A8(CollisionObject *obj)
     psvec_add(&obj->position, &obj->collision, &obj->position);
 }
 #undef GAME_VEC3_H
-#undef LENGTH
 /* fzgx:end fn_1_266A8 */
 
 /* fzgx:begin fn_1_26F34 */
@@ -6410,7 +6311,7 @@ f32 fn_1_26F34(u32 arg0, f32 arg1, f32 arg2, f32 arg3) {
   if((u8)v14>B(0x18a)) B(0x18a)=v14;
   U(0)&=~0x40; U(0)|=0x20;
   if(v16<K(68)) v16=K(68);
-  F(0x228)=(F(0x228)+(f32)((K(78)*F(0x230))*v16));
+  F(0x228)=(F(0x228)+((K(78)*F(0x230))*v16));
   fn_1_F7338(*(s8 *)(arg0+0x474),(void *)3,(void *)15);
   if(B(0x4b2)<100) B(0x4b2)++;
  } else if(B(0x18a)) {
@@ -6423,24 +6324,24 @@ f32 fn_1_26F34(u32 arg0, f32 arg1, f32 arg2, f32 arg3) {
   U(0)|=0x20; U(0)&=~0x200000;
   if(v16<K(68)) v16=K(68);
   if(B(0x217)<100) B(0x217)++;
-  F(0x228)=(F(0x228)+(f32)(F(0x230)*v16));
+  F(0x228)=(F(0x228)+(F(0x230)*v16));
   fn_1_F7338(*(s8 *)(arg0+0x474),(void *)1,(void *)15);
  } else {
   U(0)&=0xffdfff9f;
-  F(0x228)=(F(0x228)-((K(34)+(f32)(K(1C)*F(0x228)))/K(258)));
+  F(0x228)=(F(0x228)-((K(34)+(K(1C)*F(0x228)))/K(258)));
  }
  if(U(0)&8) {
   v28=F(0x228);
-  F(0x228)=(v28-((K(25C)+(f32)(K(1C)*v28))/K(258)));
+  F(0x228)=(v28-((K(25C)+(K(1C)*v28))/K(258)));
   v5 *= K(104);
  } else {
   v30=F(0x228);
-  F(0x228)=(v30-((K(78)+(f32)(K(1C)*v30))/K(258)));
+  F(0x228)=(v30-((K(78)+(K(1C)*v30))/K(258)));
  }
  if(F(0x228)<K(C)) F(0x228)=K(C);
  v5 *= (K(28)*F(0x220));
  if(U(0)&0x20) {
-  if(B(0x18b)) { F(0x184)=(F(0x184)-(f32)(K(260)*F(0x4dc))); B(0x18b)--; }
+  if(B(0x18b)) { F(0x184)=(F(0x184)-(K(260)*F(0x4dc))); B(0x18b)--; }
   if(--B(0x18a)==0 && F(0x17c)>K(264)) {
    v36=((F(0x17c)-K(264))/K(258));
    if(v36>K(168)) v36=K(168);
@@ -6461,7 +6362,7 @@ f32 fn_1_26F34(u32 arg0, f32 arg1, f32 arg2, f32 arg3) {
  v40=(K(28)*v2);
  v41+=F(0x224);
  v45=K(78);
- v44=((K(30)+v40)+(f32)(F(0x228)*v45));
+ v44=((K(30)+v40)+(F(0x228)*v45));
  v42=F(8); v43=K(C);
  arg2=((arg2*F(0x220))/v42);
  v2=(v41-arg1);
@@ -6473,8 +6374,8 @@ f32 fn_1_26F34(u32 arg0, f32 arg1, f32 arg2, f32 arg3) {
  else if(v1&0x20) { if(v42>K(44)) v49 *= K(1C); else v49 *= K(130); }
  }
  if(v2>K(C) && (arg1<K(C) || ((U(0x218)>>29)&1))) v49 *= K(3C);
- v52=((K(14)-arg3)*((f32)(v2*v49)+(f32)(arg2*F(0x238))));
- if(F(0x200)<K(14)) v52=(v52*(K(40)+(f32)(K(11C)*F(0x200))));
+ v52=((K(14)-arg3)*((v2*v49)+(arg2*F(0x238))));
+ if(F(0x200)<K(14)) v52=(v52*(K(40)+(K(11C)*F(0x200))));
  F(0x224)=(v41-v52);
  if(F(0x204)>K(40)) { if(B(0x197)<30) B(0x197)++; } else B(0x197)=0;
  if(U(0x58c)&4) {
@@ -6489,14 +6390,14 @@ f32 fn_1_26F34(u32 arg0, f32 arg1, f32 arg2, f32 arg3) {
   else if(v2<K(C)) v2=(v2*(K(1C)*v60));
  }
  if(B(0x241)) {
-  F(0x224)=(F(0x224)*(K(14)-(f32)(K(38)*sq_f32((B(0x240)/(K(25C)*B(0x241)))))));
+  F(0x224)=(F(0x224)*(K(14)-(K(38)*sq_f32((B(0x240)/(K(25C)*B(0x241)))))));
   if(B(0x240)>B(0x241) || F(0x224)<=K(C)) { B(0x240)=0; B(0x241)=0; }
   else B(0x240)++;
  }
  v1=U(0);
  if(v1&0x80) {
   v66=(F(0x17c)/K(16C)); if(v66>K(14)) v66=K(14);
-  v2=(v2*(K(68)-(f32)(K(98)*v66)));
+  v2=(v2*(K(68)-(K(98)*v66)));
  }
  if(v1&0x200020) { if(F(8)>K(44)) v2=K(268)*v2; else v2=K(264)*v2; }
  else v2=K(44)*v2;
@@ -6553,9 +6454,6 @@ f32 fn_1_26F34(u32 arg0, f32 arg1, f32 arg2, f32 arg3) {
 
 #define GAME_VEC3_H
 
-/* WARNING: compiler-diff device, not original code */
-#pragma fp_contract off
-
 f32 fn_1_278B8(u8 *arg0, HoverCorner *arg1, f32 arg2) {
     f64 tmp_call4;
     s32 v0;
@@ -6580,7 +6478,6 @@ f32 fn_1_278B8(u8 *arg0, HoverCorner *arg1, f32 arg2) {
     Vec3 loc_14;
     Vec3 loc_8;
     f64 t3;
-    f32 y;
     v0 = (arg1->flags & 4);
     psvec_sub(&arg1->unk_14, &arg1->unk_20, &loc_2C);
     lbl_8006DAEC();
@@ -6592,11 +6489,7 @@ f32 fn_1_278B8(u8 *arg0, HoverCorner *arg1, f32 arg2) {
     mathutil_mtxA_rotate_y((s16)(v4 / 2));
     v5 = &loc_2C;
     fn_8006E2B0(v5, (Vec3 *)v5);
-    y = loc_2C.y;
-    v1 = loc_2C.x * loc_2C.x;
-    v1 = __fmadds(y, y, v1);
-    v1 = __fmadds(loc_2C.z, loc_2C.z, v1);
-    tmp_call4 = lbl_8006D0B4(v1);
+    tmp_call4 = coli_vec_len(&loc_2C);
     t3 = 216.0 * tmp_call4;
     v6 = 0.0f;
     loc_14.y = v6;
@@ -6684,10 +6577,9 @@ f32 fn_1_278B8(u8 *arg0, HoverCorner *arg1, f32 arg2) {
     fn_8006E2B0(v35, (Vec3 *)v35);
     if (v0 != 0 && (*(u32 *)arg0 & 0x02000000) == 0) arg2 *= *(f32 *)(arg0 + 36);
     v37 = *(f32 *)(arg0 + 164);
-    *(f32 *)((u8 *)arg0 + 164) = v37 - (f32)(0.125f * arg2);
+    *(f32 *)((u8 *)arg0 + 164) = v37 - (0.125f * arg2);
     return v37;
 }
-#pragma fp_contract reset
 /* fzgx:end fn_1_278B8 */
 
 /* fzgx:begin fn_1_27DE4 */
@@ -6795,23 +6687,6 @@ s32 fn_1_27E34(Object *arg0)
 
 /* The TU's shared literal pool, addressed through one base register. */
 
-static inline f32 norm28184(Vec3 *v) {
-    f32 x = v->x, y = v->y, z = v->z;
-    f32 n = x * x;
-    n += y * y;
-    n += z * z;
-    return lbl_8006D0B4(n);
-}
-
-static inline f32 square28184(f32 x) {
-    return x * x;
-}
-
-static inline f32 add28184(f32 k, f32 x, f32 y) {
-    f32 product = k * x;
-    return y + product;
-}
-
 void fn_1_28184(Racer28184 *r) {
     Vec3 pos;
     Vec3 proj;
@@ -6833,11 +6708,8 @@ void fn_1_28184(Racer28184 *r) {
     if (((int)fn_1_163BC((void *)&pos, (void *)&r->center, 0x4000, fn_1_8C66C(r->id))) != 0) {
         psvec_sub(&r->pos, &r->center, &a);
         psvec_sub(&pos, &r->center, &d);
-        len = norm28184(&a);
-        scale = a.x * d.x;
-        scale = __fmadds(a.y, d.y, scale);
-        scale += a.z * d.z;
-        t = scale / (len * len);
+        len = coli_vec_len(&a);
+        t = mathutil_vec_dot_prod(&a, &d) / (len * len);
         psvec_scale(&a, t, &proj);
         psvec_add(&proj, &r->center, &proj);
         if (r->unk_17C > (600.0f)) {
@@ -6846,13 +6718,13 @@ void fn_1_28184(Racer28184 *r) {
             sign = (-1.0f);
         }
         psvec_sub(&proj, &pos, &d);
-        dist = norm28184(&d);
+        dist = coli_vec_len(&d);
         psvec_scale(&r->axis, (dist * lbl_8006D6FC(&r->axis, &d)), &b);
         psvec_add(&b, &pos, &b);
         psvec_sub(&proj, &b, &d);
-        scale = norm28184(&d);
+        scale = coli_vec_len(&d);
         dist = scale / (4.0f);
-        s = sign * lbl_8006D0B4((1.0f) - square28184(dist));
+        s = sign * lbl_8006D0B4(1.0f - dist * dist);
         dist = s * s;
         scale = lbl_8006D0B4((1.0f) - dist);
         if (scale > (1.1920929e-07f)) {
@@ -6875,12 +6747,12 @@ void fn_1_28184(Racer28184 *r) {
         psvec_sub(&r->pos, &pos, &delta);
         lbl_8006DBAC((void *)r->mtx);
         fn_8006E2B0((void *)&delta, &delta);
-        ratio = norm28184(&delta) / (20.0f);
+        ratio = coli_vec_len(&delta) / 20.0f;
         fn_1_A33F0(r->id, ratio < (0.00999999978f) ? (0.00999999978f)
                           : (ratio > (0.600000024f) ? (0.600000024f) : ratio));
         lbl_8006D5F0(&delta, &delta, (5.5555555555555554) * r->unk_8);
-        r->unk_C4 = add28184((6.0f), delta.x, r->unk_C4);
-        r->unk_C8 = add28184((2.0f), delta.z, r->unk_C8);
+        r->unk_C4 = r->unk_C4 + 6.0f * delta.x;
+        r->unk_C8 = r->unk_C8 + 2.0f * delta.z;
         lbl_8006E1C0((void *)&delta, (void *)&delta);
         psvec_add(&delta, &r->vel, &r->vel);
         speed = (20.0f);
@@ -7079,7 +6951,6 @@ void fn_1_289B4(Body *p, u32 *out, void *arg2) {
     f32 ang;
     f32 a;
     f32 b;
-    f32 vx, vy, vz;
     u16 limit;
     u32 flags;
     u8 v;
@@ -7173,13 +7044,7 @@ void fn_1_289B4(Body *p, u32 *out, void *arg2) {
         }
     }
 
-    vx = p->vel.x;
-    vy = p->vel.y;
-    vz = p->vel.z;
-    len = vx * vx;
-    len += vy * vy;
-    len += vz * vz;
-    len = lbl_8006D0B4(len);
+    len = coli_vec_len(&p->vel);
     p->f17C = 216.0 * (len / p->mass);
 
     flags = p->flags;
@@ -7274,13 +7139,7 @@ void fn_1_28F08(ScaleInfo *scale, Vec3 *src, f32 bias)
     v.x /= scale->inv_x;
     v.y /= scale->inv_y;
     v.z /= scale->inv_z;
-    {
-        f32 x = v.x, y = v.y, z = v.z;
-        f32 sq = x * x;
-        sq += y * y;
-        sq += z * z;
-        len = lbl_8006D0B4(sq);
-    }
+    len = coli_vec_len(&v);
 
     fn_8006E7E4(&v, &v, (10430.378f * len));
     lbl_8006DAEC();
@@ -7322,40 +7181,6 @@ void fn_1_29044(Object29044 *self, Vec3 *vec, void *arg2)
 
 /* fzgx:begin fn_1_290E8 */
 /* the machine-state fields this function touches */
-
-static inline f32 vec_len(Vec3 *p)
-{
-    f32 x = p->x, y = p->y, z = p->z;
-    f32 v1 = x * x;
-    v1 = y * y + v1;
-    v1 = z * z + v1;
-    return lbl_8006D0B4(v1);
-}
-
-/* out = a x b; the components are read in this order (y, z of a and b first), as retail loads them */
-
-static inline void cross_vec_290E8(const Vec3 *a, const Vec3 *b, Vec3 *out)
-{
-    f32 ax, ay, az;
-    f32 bx, by, bz;
-    f32 x, y, z;
-
-    ay = a->y;
-    bz = b->z;
-    az = a->z;
-    bx = b->x;
-    ax = a->x;
-    by = b->y;
-    x = ay * bz;
-    x -= az * by;
-    y = az * bx;
-    y -= ax * bz;
-    z = ax * by;
-    z -= ay * bx;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
 
 /* Both branches of fn_1_290E8 are inline helpers: their locals get the retail stack homes (ground helper's
  * after the no-ground helper's, the nested fallback's last). In the no-ground branch the axis pointer, set
@@ -7405,8 +7230,8 @@ static void stcoli_align_to_ground(Racer290E8 *p)
         } else {
             rate = 15.0f;
         }
-        cross_vec_290E8(&dir, &p->unk_1BC, &axis);
-        len = vec_len(&axis);
+        mathutil_vec_cross_prod(&dir, &p->unk_1BC, &axis);
+        len = coli_vec_len(&axis);
         if (len < 0.1f || tilt < 0.00800000037997961f) {
             stcoli_fallback_axis(p, &axis);
         }
@@ -7440,7 +7265,7 @@ static inline void stcoli_align_to_up(Racer290E8 *p)
             dot = dot / 0.7f;
         }
         dot = 1.0f - dot;
-        cross_vec_290E8(&up2, &p->unk_1BC, axis_p = &axis2);
+        mathutil_vec_cross_prod(&up2, &p->unk_1BC, axis_p = &axis2);
         fn_8006E7E4(q2, (void *)axis_p, 182.04444885253906f * (40.0f * dot));
         lbl_8006DB74(m2);
         mathutil_mtxA_from_quat(q2);
@@ -7522,16 +7347,11 @@ void fn_1_294D0(fn_1_294D0_Body *p) {
     f32 down;
     f32 along;
     f32 t;
-    f32 sum;
     Vec3 push;
     Vec3 drag;
     Vec3 dir;
 
-    sum = p->vel.y;
-    t = p->vel.x * p->vel.x;
-    t = __fmadds(sum, sum, t);
-    t = __fmadds(p->vel.z, p->vel.z, t);
-    speed = lbl_8006D0B4(t) / p->mass;
+    speed = coli_vec_len(&p->vel) / p->mass;
     if (216.0 * speed < 2.0) {
         p->vel.x = 0.0f;
         p->vel.y = 0.0f;
@@ -7573,7 +7393,7 @@ void fn_1_294D0(fn_1_294D0_Body *p) {
 
     if (!(p->flags & 0x20) && (p->flags & 2)) {
         if (along < 0.0f && down > 0.8f) {
-            along *= 0.6f + (f32)(4.0f * (down - 0.8f));
+            along *= 0.6f + (4.0f * (down - 0.8f));
         } else {
             along *= 0.6f;
         }
@@ -7677,20 +7497,6 @@ void fn_1_29968(Machine *self)
 
 #define LC ((f32 *)LC_BASE)
 
-static inline f32 fn_1_29A0C_length(Vec3 *p)
-{
-    f32 x = p->x, y = p->y, z = p->z;
-    f32 v1 = x * x;
-    v1 = y * y + v1;
-    v1 = z * z + v1;
-    return lbl_8006D0B4(v1);
-}
-
-/* retail's in-place fmadds translate (x = x * lift + LC[3] in one register) needs opt_lifetimes off */
-
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_lifetimes off
-
 void fn_1_29A0C(Machine *m)
 {
     Mtx34 mtx;
@@ -7718,14 +7524,14 @@ void fn_1_29A0C(Machine *m)
     if (m->unk_481 < 90) {
         sway *= m->unk_481 / 90.0f;
     }
-    m->unk_5D4 = m->unk_5D4 + (f32)(0.05f * (sway - m->unk_5D4));
+    m->unk_5D4 = m->unk_5D4 + (0.05f * (sway - m->unk_5D4));
     a = m->unk_5D4;
     t = (s16)(182.04444885253906f * (0.5f * (a * lbl_8006D188((lbl_801A66A0 * 0x109)))));
     bounce = 0.006f * (a * lbl_8006D188((lbl_801A66A0 * 0x1A3)));
     if (m->unk_481 < 90 && m->unk_6 > 40) {
-        bounce = bounce + (f32)(0.5f * (1.0f - m->unk_481 / 90.0f));
+        bounce = bounce + (0.5f * (1.0f - m->unk_481 / 90.0f));
     }
-    lbl_8006E1F0((void *)&pos, 0.0f, bounce - (f32)(0.2f * a), 0.0f);
+    lbl_8006E1F0((void *)&pos, 0.0f, bounce - (0.2f * a), 0.0f);
     psvec_add(&pos, &m->unk_7C, &pos);
     lbl_8006DA50();
     LC[3] = 0.0f;
@@ -7743,10 +7549,10 @@ void fn_1_29A0C(Machine *m)
         lbl_8006DAEC();
         lbl_8006D758();
         if (m->unk_0 & 0x400) {
-            m->unk_4D8 = m->unk_4D8 + (f32)(0.05f * (m->unk_4D4 - m->unk_4D8));
+            m->unk_4D8 = m->unk_4D8 + (0.05f * (m->unk_4D4 - m->unk_4D8));
             mathutil_mtxA_rotate_y((182.04444885253906f * m->unk_4D8));
         }
-        speed = fn_1_29A0C_length(&m->unk_94) / m->unk_8 / 4.62962962962963;
+        speed = coli_vec_len(&m->unk_94) / m->unk_8 / 4.62962962962963;
         scale = m->unk_1C / 15.0f;
         m->unk_4B0 = 182.04444885253906f * (scale * (-5.0f * m->unk_1F0 * speed));
         angle = (s16)(10430.3779296875f * (speed * (4.5f * (m->unk_A4 / m->unk_B0))));
@@ -7801,30 +7607,15 @@ void fn_1_29A0C(Machine *m)
         if (w < 0.0f) {
             w = 0.0f;
         }
-        m->unk_18C = m->unk_18C + (f32)(0.2f * ((f32)(4.5f * (w / m->unk_AC)) - m->unk_18C));
+        m->unk_18C = m->unk_18C + (0.2f * ((4.5f * (w / m->unk_AC)) - m->unk_18C));
         if (m->unk_18C > 0.3f) {
             m->unk_18C = 0.3f;
         }
     } else {
-        m->unk_18C = m->unk_18C - (f32)(0.05f * m->unk_18C);
+        m->unk_18C = m->unk_18C - (0.05f * m->unk_18C);
     }
     /* and is raised along its y column by M+0x18C */
-    {
-        f32 z;
-        f32 y;
-        f32 x;
-        f32 lift;
-        x = LC[1];
-        y = LC[5];
-        z = LC[9];
-        lift = m->unk_18C;
-        x = x * lift + LC[3];
-        y = y * lift + LC[7];
-        z = z * lift + LC[11];
-        LC[3] = x;
-        LC[7] = y;
-        LC[11] = z;
-    }
+    mathutil_mtxA_translate_y(m->unk_18C);
     if ((m->unk_218 >> 29) & 1) {
         t = 0.1f + m->unk_17C / 900.0f;
         if (t > 1.0f) {
@@ -7845,7 +7636,6 @@ void fn_1_29A0C(Machine *m)
     lbl_8006DB30();
 }
 
-#pragma opt_lifetimes reset
 #undef GAME_VEC3_H
 #undef LC
 /* fzgx:end fn_1_29A0C */
@@ -7996,19 +7786,7 @@ s32 fn_1_2A500(void *self, Vec3 *out, Vec3 *pos, void *a, void *b, f32 *outF)
                        *(s32 *)((u8 *)self + 0x498), self);
 
     if (found != 0) {
-        f32 dz = out->z;
-        f32 dy = out->y;
-        f32 dx = out->x;
-        f32 d;
-
-        dz = dz - pos->z;
-        dy = dy - pos->y;
-        dx = dx - pos->x;
-        d = (dx * dx);
-        d = d + dy * dy;
-        d = d + dz * dz;
-
-        f = (1.0f - scale) * lbl_8006D0B4(d);
+        f = (1.0f - scale) * coli_vec_distance(out, pos);
 
         *out = v;
         found_2 = 1;
@@ -8153,23 +7931,6 @@ int fn_1_2A8D0(Sig_fn_1_2A694_O_2A8D0 * arg0, u8 * arg1, u32 * arg2, u32 arg3, V
 /* fzgx:begin fn_1_2ABD4 */
 /* Machine body fields read by the wheel suspension step. */
 
-static inline f32 fn_1_2ABD4_distance(Vec3 *a, Vec3 *b) {
-    f32 t;
-    f32 dy;
-    f32 dz;
-    t = a->x;
-    t -= b->x;
-    dy = a->y;
-    dy -= b->y;
-    dz = a->z;
-    dz -= b->z;
-    t = t * t;
-    t = dy * dy + t;
-    t = dz * dz + t;
-    return lbl_8006D0B4(t);
-}
-
-
 void fn_1_2ABD4(fn_1_2ABD4_Body *body, fn_1_2ABD4_Wheel *wheel) {
     f32 k;
     f32 limit;
@@ -8177,7 +7938,7 @@ void fn_1_2ABD4(fn_1_2ABD4_Body *body, fn_1_2ABD4_Wheel *wheel) {
     f32 prev;
     f32 len;
     f32 rate;
-    f32 dx, dy, dz;
+    f32 dx;
     fn_1_2ABD4_Node *node;
     int hit;
     u32 flags;
@@ -8204,7 +7965,7 @@ void fn_1_2ABD4(fn_1_2ABD4_Body *body, fn_1_2ABD4_Wheel *wheel) {
         start = wheel->contact;
         if (((int)fn_1_15578((void *)&start, (void *)&end, (void *)&frac, (void *)&wheel->hitNormal, 0x60005, (void *)&node->v9c,
                        (s32)((void *)node->v98), (s32)0, body->f498, (void *)body)) != 0) {
-            dist = fn_1_2ABD4_distance(&wheel->contact, &end);
+            dist = coli_vec_distance(&wheel->contact, &end);
             dist = ((1.0f) - frac) * dist;
             hit = 1;
             wheel->contact = start;
@@ -8240,8 +8001,8 @@ void fn_1_2ABD4(fn_1_2ABD4_Body *body, fn_1_2ABD4_Wheel *wheel) {
             k = (0.0f);
         }
         rate = body->mass / (1200.0f);
-        k += (f32)((0.00900000054f) * ((9000.0f) * len) * rate);
-        k -= (f32)(rate * ((10000.0f) * ((0.00900000054f) * (wheel->compression - len))));
+        k += 0.00900000054f * (9000.0f * len) * rate;
+        k -= rate * (10000.0f * (0.00900000054f * (wheel->compression - len)));
         wheel->compression = len;
         wheel->normal = wheel->hitNormal;
     }
@@ -8257,26 +8018,6 @@ void fn_1_2ABD4(fn_1_2ABD4_Body *body, fn_1_2ABD4_Wheel *wheel) {
 /* Corner indices a, b, c, d: the normal is (a - b) x (c - d). */
 
 /* One quad per set of corners probed: all four, then three with corner 0, 1, 2 or 3 missing. */
-
-static inline void hover_cross(const Vec3 *a, const Vec3 *b, Vec3 *out) {
-    f32 ax, ay, az, bx, by, bz;
-    f32 x, y, z;
-    ay = a->y;
-    ax = a->x;
-    az = a->z;
-    by = b->y;
-    bx = b->x;
-    bz = b->z;
-    x = ay * bz;
-    x -= az * by;
-    y = az * bx;
-    y -= ax * bz;
-    z = ax * by;
-    z -= ay * bx;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
 
 static inline s32 coli_modulated_course(void) {
     s32 modulated = 1;
@@ -8383,7 +8124,7 @@ s32 fn_1_2AF0C(HoverMachine *racer, Vec3 *normal) {
     if (quad != NULL) {
         psvec_sub(&racer->unk_244[quad->unk_0[0]].unk_20, &racer->unk_244[quad->unk_0[1]].unk_20, &up);
         psvec_sub(&racer->unk_244[quad->unk_0[2]].unk_20, &racer->unk_244[quad->unk_0[3]].unk_20, &edge);
-        hover_cross(&up, &edge, &up);
+        mathutil_vec_cross_prod(&up, &edge, &up);
         len = lbl_8006D668(&up);
         if ((*(u32 *)&len & 0x7F800000) != 0x7F800000) {
             for (i = 0, c = racer->unk_244; i < 4; i++, c++) {
@@ -8441,8 +8182,8 @@ void fn_1_2B524(Fn2B524_Self *self) {
     h = h ^ self->h3;
     a = (h ^ *(u32 *)&self->vel.x) & 0xFFFF;
     b = (h ^ *(u32 *)&self->vel.y) & 0xFFFF;
-    fa = (f32)(2.0f * (a / 65536.0f)) - 1.0f;
-    fb = 0.5f + (f32)(1.5f * (b / 65536.0f));
+    fa = (2.0f * (a / 65536.0f)) - 1.0f;
+    fb = 0.5f + (1.5f * (b / 65536.0f));
     if (fa > 0.0f) {
         v.x = fn_1_2B524_add(fa, 0.5f);
     } else {
@@ -8495,12 +8236,11 @@ void fn_1_2B684(Fn2B684Obj *obj) {
     f32 scale;
     f32 dot;
     f32 top;
-    f32 sq;
 
     hash = obj->seed7C ^ obj->seed80 ^ obj->seed84;
-    dir.x = (f32)(2.0f * (((hash ^ *(u32 *)&obj->posA0.x) & 0xFFFF) / 65536.0f)) - 1.0f;
+    dir.x = (2.0f * (((hash ^ *(u32 *)&obj->posA0.x) & 0xFFFF) / 65536.0f)) - 1.0f;
     dir.y = 0.0f;
-    dir.z = (f32)(2.0f * (((hash ^ *(u32 *)&obj->posA0.y) & 0xFFFF) / 65536.0f)) - 1.0f;
+    dir.z = (2.0f * (((hash ^ *(u32 *)&obj->posA0.y) & 0xFFFF) / 65536.0f)) - 1.0f;
     t = dir.x;
     if (t > 0.0f) {
         t += 0.5f;
@@ -8514,7 +8254,7 @@ void fn_1_2B684(Fn2B684Obj *obj) {
         dir.z -= 0.5f;
     }
 
-    t = (f32)(0.0015f * obj->f17C) - 1.0f;
+    t = (0.0015f * obj->f17C) - 1.0f;
     k = fn_1_2B684_clamp(t);
     top = 450.0f;
     scale = k * (top / 216.0);
@@ -8536,15 +8276,8 @@ void fn_1_2B684(Fn2B684Obj *obj) {
         lbl_8006E1F0((void *)&up, 0.0f, 1.0f, 0.0f);
         dot = lbl_8006D6FC(&up, &obj->dir1BC);
         if (dot < 0.99f) {
-            f32 x, y, z;
             mathutil_vec_cross_prod(&up, &obj->dir1BC, &axis);
-            x = axis.x;
-            y = axis.y;
-            z = axis.z;
-            sq = x * x;
-            sq += y * y;
-            sq += z * z;
-            if (lbl_8006D0B4(sq) > 0.1f) {
+            if (coli_vec_len(&axis) > 0.1f) {
                 t = 1.0f - fn_1_2B684_square(dot);
                 t = 1365.0f * t;
                 fn_8006E7E4((void *)&q, (void *)&axis, t);
@@ -8570,15 +8303,17 @@ void fn_1_2B684(Fn2B684Obj *obj) {
 
 /* fzgx:begin fn_1_2BA48 */
 void fn_1_2BA48(St *p) {
-	s32 v = 0x3c;
+	s32 v = VERSION_SELECT(0x3c, 0x3c, 0xf0);
 	Other *g;
 	f32 z;
 	u32 n;
 	U24 c;
 
+#if VERSION != VERSION_JPN
 	if (lbl_1_bss_960 != 9) {
 		v = 0xf0;
 	}
+#endif
 	if (!(p->unk_0 & 0x2)) {
 		fn_1_2B684((void *)((u32)p));
 	}
@@ -8587,7 +8322,7 @@ void fn_1_2BA48(St *p) {
 	}
 	n = p->unk_50d + 1;
 	p->unk_50d = n;
-	if ((u8)n >= (u16)v) {
+	if ((u8)n >= VERSION_SELECT((u16)v, (u16)v, 0xf0)) {
 		if (!(p->unk_0 & 0x2)) {
 			z = 0.0f;
 			p->unk_94 = z;
@@ -8620,18 +8355,8 @@ void fn_1_2BA48(St *p) {
 void fn_1_2BBD0(Fn_1_2BBD0 *self, Fn_1_2BBD0Arg *other, f32 threshold) {
     if (self->active == 0) {
         Vec3 vec;
-        f32 sum;
-        f32 z;
-        f32 y;
-        f32 x;
 
-        x = self->position.x;
-        y = self->position.y;
-        z = self->position.z;
-        sum = x * x;
-        sum += y * y;
-        sum += z * z;
-        if (threshold < lbl_8006D0B4(sum)) {
+        if (threshold < coli_vec_len(&self->position)) {
             lbl_8006DAEC();
             lbl_8006DBAC((void *)(((0xec) + ((char *)self))));
             mathutil_mtxA_set_translate(&self->pos);
@@ -8695,8 +8420,6 @@ f32 fn_1_2BD30(StcoliObj2BD30 *obj, StcoliOut2BD30 *out, Vec3 *src) {
     Vec3 local;
     f32 m;
     f32 ax, ay, az;
-    f32 vx, vy, vz;
-    f32 lengthSquared;
     f32 z, y, x;
 
     lbl_8006DAEC();
@@ -8705,13 +8428,7 @@ f32 fn_1_2BD30(StcoliObj2BD30 *obj, StcoliOut2BD30 *out, Vec3 *src) {
     fn_8006E250((void *)src, (void *)&out->dir);
     fn_8006E2B0(obj->ref, &local);
     psvec_sub(&out->dir, &local, &out->dir);
-    vx = out->dir.x;
-    vy = out->dir.y;
-    vz = out->dir.z;
-    lengthSquared = vx * vx;
-    lengthSquared += vy * vy;
-    lengthSquared += vz * vz;
-    if (lbl_8006D0B4(lengthSquared) > 0.00000011920929f) {
+    if (coli_vec_len(&out->dir) > 0.00000011920929f) {
         lbl_8006D668(&out->dir);
     } else {
         vec_set_xyz(&out->dir, 0.0f, 0.0f, -1.0f);
@@ -8746,10 +8463,7 @@ f32 fn_1_2BD30(StcoliObj2BD30 *obj, StcoliOut2BD30 *out, Vec3 *src) {
     if (fn_1_2BD30_nonfinite(x) || fn_1_2BD30_nonfinite(y = obj->velY) || fn_1_2BD30_nonfinite(z = obj->velZ)) {
         out->speed = 0.0f;
     } else {
-        lengthSquared = (x * x);
-        lengthSquared += y * y;
-        lengthSquared += z * z;
-        out->speed = lbl_8006D0B4(lengthSquared) / obj->scale;
+        out->speed = lbl_8006D0B4(mathutil_sum_of_sq_3(x, y, z)) / obj->scale;
     }
     lbl_8006E1C0(&out->axis, &out->axis);
     lbl_8006DB30();
@@ -8814,13 +8528,10 @@ typedef struct Fn_1_2BF8C_Machine {
 
 #define fn_1_2BF8C_clamp(value, bound) ((value) < (bound) ? (bound) : ((value) > 1.0f ? 1.0f : (value)))
 
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_dead_assignments off
 s32 fn_1_2BF8C(Fn_1_2BF8C_Machine *m) {
     u32 timer;
     Vec3 loc_8;
     s32 i;
-    f32 zero;
 
     if (m->unk_5D8 != 0) {
         m->unk_514 = -1;
@@ -8866,12 +8577,9 @@ s32 fn_1_2BF8C(Fn_1_2BF8C_Machine *m) {
             m->timer = 0;
             lbl_8006DAEC();
             lbl_8006DBAC(&m->mtx_14c);
-            zero = 0.0f;
             psvec_set(&m->pos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
             psvec_set(&m->pos2, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
-            mathutilData->mtxA[0][3] = zero;
-            mathutilData->mtxA[1][3] = zero;
-            mathutilData->mtxA[2][3] = zero;
+            mathutil_mtxA_set_translate_at(&mathutilData->mtxA[0][0], 0.0f, 0.0f, 0.0f);
             lbl_8006DB74(&m->mtx_ec);
             lbl_8006DB74(&m->mtx_11c);
             lbl_8006DB30();
@@ -8953,8 +8661,13 @@ s32 fn_1_2BF8C(Fn_1_2BF8C_Machine *m) {
                             fn_1_8A168(m);
                             lbl_8006DB74(&m->mtx_594);
                             lbl_8006DB30();
+#if VERSION != VERSION_JPN
                             return 1;
+#endif
                         }
+#if VERSION == VERSION_JPN
+                        return 0;
+#endif
                     } else {
                         m->mtx_14c.unk_0[0][3] = m->pos.x;
                         m->mtx_14c.unk_0[1][3] = m->pos.y;
@@ -8970,8 +8683,6 @@ s32 fn_1_2BF8C(Fn_1_2BF8C_Machine *m) {
 #undef GAME_MAIN_REL_CAMERA_TYPES_H
 #undef GAME_VEC3_H
 #undef fn_1_2BF8C_clamp
-
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_1_2BF8C */
 
 /* fzgx:begin fn_1_2C688 */

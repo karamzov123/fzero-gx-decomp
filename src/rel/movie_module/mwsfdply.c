@@ -8,7 +8,7 @@ extern char *strcpy(char *destination, const char *source);
 extern char *strncpy(char *destination, const char *source, u32 size);
 extern int fn_8004F818(int partition, int file, char *filename, int *offset, int *length, int *end_position); /* ADXF_GetFnameRangeEx */
 extern void fn_80056CD0(LSC *loader);                                /* LSC_Stop */
-extern SJ *fn_80057B9C(void *buffer, int size);                      /* SJMEM_Create */
+extern SJ *SJMEM_Create(void *buffer, int size);                      /* SJMEM_Create */
 extern int fn_12_2AD88(SfdHandle *sfd);                              /* SFD_Standby */
 extern int fn_12_2AF5C(SfdHandle *sfd, int paused);                  /* SFD_Pause */
 extern int fn_12_2B138(SfdHandle *sfd);                              /* SFD_GetPaStat */
@@ -139,7 +139,7 @@ void fn_12_393F0(MwsPlayer *player, void *buffer, int size) {
     }
     fn_12_390E4(player);
     player->memory_sj->interface->destroy(player->memory_sj);
-    player->memory_sj = fn_80057B9C(buffer, size);
+    player->memory_sj = SJMEM_Create(buffer, size);
     player->supply_sj = player->memory_sj;
     player->memory_buffer = buffer;
     player->memory_buffer_size = size;

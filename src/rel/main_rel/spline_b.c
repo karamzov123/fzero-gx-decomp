@@ -1,9 +1,14 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
+ * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "types.h"
+#include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/burner.h"
 #include "rel/main_rel/camera.h"
 #include "game/vec3.h"
+#include "mathutil.h"
+#include "mathutil_vec_distance_sq.h"
 #include "rel/main_rel/car_test.h"
 #include "dolphin/gx.h"
 
@@ -88,7 +93,7 @@ typedef struct {
 } NodeTarget;
 
 typedef struct {
-    u8 pad[0xA0];
+    u8 pad[VERSION_SELECT(0xA0, 0xA0, 0x40)];
     NodeTarget *unk_A0;
 } NodeContainer;
 
@@ -183,6 +188,8 @@ extern f32 lbl_8006D0B4(f32);
 
 
 
+#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : (x) > (hi) ? (hi) : (x))
+
 #define F(o) (*(f32 *)((u8 *)v13 + (o)))
 #define I(o) (*(s32 *)((u8 *)v13 + (o)))
 static inline s32 fn_1_F5D94_rnd(void) {
@@ -191,17 +198,13 @@ static inline s32 fn_1_F5D94_rnd(void) {
 }
 #define RND() ((f32)fn_1_F5D94_rnd() / 32767.0f)
 
-static inline f32 fn_1_F5D94_distance(fn_1_9CCE8_Vec3 *a, fn_1_9CCE8_Vec3 *b) {
-    f32 dx = a->x;
-    f32 dy = a->y;
-    f32 dz = a->z;
-    dx -= b->x;
-    dy -= b->y;
-    dz -= b->z;
-    dx = (dx * dx);
-    dx += dy * dy;
-    dx += dz * dz;
-    return lbl_8006D0B4(dx);
+/* squared length of a vector */
+static inline f32 spline_vec_sq_len(const void *v) {
+    f32 x = ((const Vec3 *)v)->x;
+    f32 y = ((const Vec3 *)v)->y;
+    f32 z = ((const Vec3 *)v)->z;
+
+    return mathutil_sum_of_sq_3(x, y, z);
 }
 
 static inline f32 fn_1_F5D94_clamp(f32 value, f32 low, f32 high) {
@@ -211,11 +214,11 @@ static inline f32 fn_1_F5D94_clamp(f32 value, f32 low, f32 high) {
 }
 
 static inline f32 fn_1_F5D94_reciprocal(f32 value) {
-    return 1.0f / (1.0f + (f32)(2.5f * value));
+    return 1.0f / (1.0f + 2.5f * value);
 }
 void fn_1_F5D94(void *arg0) {
     f32 v5;
-    f32 v0, v1, v2, v6, v9, v10, v11;
+    f32 v0, v2, v6, v9, v10, v11;
     s32 v12;
     void *v13 = arg0;
     s32 v8;
@@ -228,9 +231,9 @@ void fn_1_F5D94(void *arg0) {
     fn_8006E294(&loc_8);
     lbl_8006DBAC((Vec3 *)((u8 *)lbl_801A6D00 + 48));
     fn_8006E294(&loc_14);
-    F(8) = fn_1_F5D94_distance(&loc_14, &loc_8);
+    F(8) = lbl_8006D0B4(mathutil_vec_distance_sq((Vec3 *)&loc_14, (Vec3 *)&loc_8));
     v2 = F(12);
-    F(12) = v2 + (f32)(0.1f * (1.0f - v2));
+    F(12) = v2 + 0.1f * (1.0f - v2);
     v5 = F(8);
     v8 = (36.0f * F(12));
     if (v5 > 0.5) {
@@ -249,42 +252,37 @@ void fn_1_F5D94(void *arg0) {
             F(4) = 6.0f * RND();
             F(8) = 6.0f * RND();
             *(fn_1_9CCE8_Vec3 *)((u8 *)v13 + 12) = *(fn_1_9CCE8_Vec3 *)v13;
-            F(24) = v21 + (f32)(0.4f * (RND() - 0.5f));
-            F(28) = 0.1f + (f32)(0.2f * RND());
-            F(32) = v21 + (f32)(0.4f * (RND() - 0.5f));
+            F(24) = v21 + 0.4f * (RND() - 0.5f);
+            F(28) = 0.1f + 0.2f * RND();
+            F(32) = v21 + 0.4f * (RND() - 0.5f);
             F(36) = v21;
             F(40) = 0.02f * (1.0f + RND());
             F(44) = 0.02f * (1.0f + RND());
             F(40) = F(44);
-            I(48) = (30.0f + (f32)(180.0f * RND()));
+            I(48) = (30.0f + 180.0f * RND());
         }
         if (I(48) > 0) {
-            v0 = F(24);
-            v1 = F(28);
-            v2 = F(32);
-            v0 = (f32)(v0 * v0);
-            v0 += v1 * v1;
-            v0 += v2 * v2;
-            v5 = fn_1_F5D94_reciprocal(v36 = lbl_8006D0B4(v0));
-            F(40) = (1.0f - (f32)(v5 * RND())) * F(44);
+            v36 = lbl_8006D0B4(spline_vec_sq_len(&F(24)));
+            v5 = fn_1_F5D94_reciprocal(v36);
+            F(40) = (1.0f - v5 * RND()) * F(44);
             v0 = RND();
-            F(24) = F(24) + (f32)(0.025f * (v36 * (v0 - 0.5f)));
+            F(24) = F(24) + 0.025f * (v36 * (v0 - 0.5f));
             v0 = RND();
-            F(28) = F(28) + (f32)(0.025f * (v36 * (v0 - 0.5f)));
+            F(28) = F(28) + 0.025f * (v36 * (v0 - 0.5f));
             v0 = RND();
-            F(32) += (f32)(0.025f * (v36 * (v0 - 0.5f)));
+            F(32) += 0.025f * (v36 * (v0 - 0.5f));
             v21 = 0.0f;
             F(28) += 0.0005f;
-            F(24) += (f32)(0.04f * (v21 - F(24)));
-            F(28) += (f32)(0.04f * (0.2f - F(28)));
-            F(32) += (f32)(0.04f * (v21 - F(32)));
+            F(24) += 0.04f * (v21 - F(24));
+            F(28) += 0.04f * (0.2f - F(28));
+            F(32) += 0.04f * (v21 - F(32));
             *(fn_1_9CCE8_Vec3 *)((u8 *)v13 + 12) = *(fn_1_9CCE8_Vec3 *)v13;
             v0 = RND();
-            F(0) = F(0) + (F(24) + (f32)(0.05f * (v0 - 0.5f)));
+            F(0) = F(0) + (F(24) + 0.05f * (v0 - 0.5f));
             v0 = RND();
-            F(4) = F(4) + (F(28) + (f32)(0.05f * (v0 - 0.5f)));
+            F(4) = F(4) + (F(28) + 0.05f * (v0 - 0.5f));
             v0 = RND();
-            F(8) = F(8) + (F(32) + (f32)(0.05f * (v0 - 0.5f)));
+            F(8) = F(8) + (F(32) + 0.05f * (v0 - 0.5f));
             while (F(0) < 0.0f) F(0) += 6.0f;
             while (F(0) > 6.0f) F(0) -= 6.0f;
             while (F(4) < 0.0f) F(4) += 6.0f;
@@ -295,7 +293,7 @@ void fn_1_F5D94(void *arg0) {
             if (I(48) < 15.0f) {
                 F(36) = F(36) * ((f32)I(48) / (I(48) + 1));
             } else {
-                F(36) = F(36) + (f32)(0.2f * (1.0f - F(36)));
+                F(36) = F(36) + 0.2f * (1.0f - F(36));
             }
             if (I(48) <= 0) {
                 F(36) = 0.0f;
@@ -304,15 +302,6 @@ void fn_1_F5D94(void *arg0) {
         }
         v13 = (u8 *)v13 + 52;
     }
-}
-
-/* WARNING: compiler-diff device, not original code: orders 0.8f before 0.049999997f and 20.0f before 3.8f in fn_1_F65A0's clamps without changing branch/register layout (strip_allow.txt). */
-static void spline_b_order_F65A0(f32 *f) {
-    f[0] = 0.8f;
-    f[1] = 0.049999997f;
-    f[2] = -10.0f;
-    f[3] = 0.16666667f;
-    f[4] = 20.0f;
 }
 
 
@@ -408,7 +397,7 @@ extern u32 lbl_8006D7DC(void *);
 extern u32 lbl_8006DB74(void *);
 extern u32 lbl_8006E0C8(void *);
 extern u32 mathutil_mtxA_rotate_z(s16);
-extern void fn_8003462C(u32, u32, u32);
+extern void GXBegin(u32, u32, u32);
 extern void fn_8007245C(u32);
 extern void fn_800724C8(void);
 extern void fn_80072864(u32);
@@ -456,16 +445,15 @@ static inline F65Color F65AssignColor(F65Color *dst, F65Color src) {
 /* Byte view of the current colour: indexed access keeps &cur.g/&cur.b live. */
 #define CUR(i) (((u8 *)&cur)[i])
 
-static inline f32 F65Scale(f32 factor, f32 age) {
-    return 1.0f - (f32)((age - 1.0f) * factor);
+
+
+
+
+
+/* fades from 1 by `rate` a frame once `age` passes 1, down to `low` */
+static inline f32 F65Fade(f32 age, f32 rate, f32 low) {
+    return CLAMP(1.0f - (age - 1.0f) * rate, low, 1.0f);
 }
-
-
-static inline f32 F65SquareAdd(f32 value, f32 sum) {
-    return sum + value * value;
-}
-
-
 
 void fn_1_F65A0(struct fn_1_F65A0_Arg0 *obj) {
 #define arg0 effect
@@ -488,7 +476,6 @@ void fn_1_F65A0(struct fn_1_F65A0_Arg0 *obj) {
     f32 size;
     f32 grow;
     f32 dist;
-    f32 ratio;
     f32 width;
     f32 len;
     struct fn_1_F65A0_Arg0 *effect;
@@ -497,8 +484,7 @@ void fn_1_F65A0(struct fn_1_F65A0_Arg0 *obj) {
     s16 angle;
 
     effect = obj;
-    scale = F65Scale(0.049999997f, arg0->unk_8);
-    scale = scale < 0.8f ? 0.8f : scale > 1.0f ? 1.0f : scale;
+    scale = F65Fade(arg0->unk_8, 0.049999997f, 0.8f);
 
     fn_80073778(arg0->unk_0, 0);
     fn_800728A8(1, 1, 1, 0);
@@ -528,7 +514,7 @@ void fn_1_F65A0(struct fn_1_F65A0_Arg0 *obj) {
     CUR(2) = 76;
     CUR(3) = 255;
     fn_800736C0(0, cur);
-    fn_8003462C(0x90, 0, 8);
+    GXBegin(0x90, 0, 8);
     F65_DUMMY_QUADS();
 
     lbl_8006DBAC((Vec3 *)((u8 *)lbl_801A6D00 + 0x30));
@@ -573,8 +559,7 @@ void fn_1_F65A0(struct fn_1_F65A0_Arg0 *obj) {
                         goto next; /* Keep the verified branch to next. */
                     }
                     size = 2.0f * node->size;
-                    ratio = (f32)(3.8f * arg0->unk_8) + 1.0f;
-                    grow = ratio < 1.0f ? 1.0f : ratio > 20.0f ? 20.0f : ratio;
+                    grow = CLAMP(3.8f * arg0->unk_8 + 1.0f, 1.0f, 20.0f);
                     lbl_8006DBAC((Vec3 *)&mtxC);
                     if (fn_1_54E34(node, size * grow) == 0) {
                         goto next; /* goto: loop step */
@@ -583,10 +568,7 @@ void fn_1_F65A0(struct fn_1_F65A0_Arg0 *obj) {
                     if (pos.z >= -0.1) {
                         goto next; /* goto: loop step */
                     }
-                    dist = pos.x * pos.x;
-                    dist = F65SquareAdd(pos.y, dist);
-                    dist += pos.z * pos.z;
-                    dist = lbl_8006D0B4(dist);
+                    dist = lbl_8006D0B4(mathutil_sum_of_sq_3(pos.x, pos.y, pos.z));
                     if (dist > 10.0f) {
                         goto next; /* goto: loop step */
                     }
@@ -633,10 +615,10 @@ void fn_1_F65A0(struct fn_1_F65A0_Arg0 *obj) {
                         snap[2] = 0.0f;
                         len = lbl_8006D668(snap);
                         width = 2.0f * size;
-                        pos.x -= (f32)(size * snap[0]);
-                        pos.y -= (f32)(size * snap[1]);
-                        dir.x += (f32)(size * snap[0]);
-                        dir.y += (f32)(size * snap[1]);
+                        pos.x -= size * snap[0];
+                        pos.y -= size * snap[1];
+                        dir.x += size * snap[0];
+                        dir.y += size * snap[1];
                         len += width;
                         angle = lbl_8006D24C(snap[1], snap[0]);
                         lbl_8006D7DC(&pos);
@@ -655,10 +637,10 @@ void fn_1_F65A0(struct fn_1_F65A0_Arg0 *obj) {
                     if (CUR(0) != newColor.r || CUR(1) != newColor.g || CUR(2) != newColor.b) {
                         newColor.a = 255;
                         fn_800736C0(0, F65AssignColor(&cur, newColor));
-                        fn_8003462C(0x90, 0, 8);
+                        GXBegin(0x90, 0, 8);
                         F65_DUMMY_QUADS();
                     }
-                    fn_8003462C(0x80, 0, 4);
+                    GXBegin(0x80, 0, 4);
                     GXWGFifo.f32 = quad[0].x;
                     GXWGFifo.f32 = quad[0].y;
                     GXWGFifo.f32 = quad[0].z;

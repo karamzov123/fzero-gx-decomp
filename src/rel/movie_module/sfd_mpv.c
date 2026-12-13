@@ -1176,7 +1176,7 @@ extern void *fn_12_2AB68(void *);
 extern u32 fn_12_2AAD4(void *);
 extern void fn_12_2E374(void *, void *, void *);
 extern s64 fn_12_335B8(void);
-extern u32 fn_80057D88(void *, s32, s32);
+extern u32 SJRBF_GetFlowCnt(void *, s32, s32);
 extern int fn_12_A858(void *, void *, void *);
 extern void SFTMR_AddTsum(void *, long long elapsed);
 extern void fn_12_21E20(void *, s32 buffer, s32 size);
@@ -2075,9 +2075,9 @@ static inline int sfmpv_SkipFrm(b_fn_12_28CC4_SfdHandle *handle, b_fn_12_28CC4_S
     if (current->value < timer->reference_time_origin) {
         *previous = *current;
     }
-    flow_before = fn_80057D88(stream, 0, 1);
+    flow_before = SJRBF_GetFlowCnt(stream, 0, 1);
     result = fn_12_A7B0(decoder, stream);
-    consumed = fn_80057D88(stream, 0, 1) - flow_before;
+    consumed = SJRBF_GetFlowCnt(stream, 0, 1) - flow_before;
     switch (result) {
     case 0:
         result = 0;
@@ -2514,9 +2514,9 @@ int fn_12_284F8(fn_12_284F8_2_SfdHandle *handle, SJCK *chunk, SJ *stream, int fl
     decoder = work->decoder;
     picture = &work->picture_info;
     fn_12_CA84(decoder, work->picture_buffer_size, work->picture_buffer);
-    before = ((int)fn_80057D88((void *)(SJ *)(stream), 0, 1));
+    before = ((int)SJRBF_GetFlowCnt((void *)(SJ *)(stream), 0, 1));
     error = fn_12_C2C8(decoder, stream);
-    consumed = ((int)fn_80057D88((void *)(SJ *)(stream), 0, 1)) - before;
+    consumed = ((int)SJRBF_GetFlowCnt((void *)(SJ *)(stream), 0, 1)) - before;
     error = check_result(handle, error, consumed, 0xFF000F04);
     fn_12_21E20( (fn_12_28CC4_SfdHandle *)(fn_12_284F8_2_SfdHandle *)(handle), handle->video_parameter, consumed);
     if (error != 0) {
@@ -3876,9 +3876,9 @@ int fn_12_27478(b_fn_12_27478_SfdHandle *handle, b_fn_12_27478_SJ *stream) {
     sfmpv_SetVofst(handle);
 
     start = fn_12_335B8();
-    flow_before = fn_80057D88(stream, 0, 1);
+    flow_before = SJRBF_GetFlowCnt(stream, 0, 1);
     result = fn_12_A858(decoder, stream, &buffers);
-    consumed = fn_80057D88(stream, 0, 1) - flow_before;
+    consumed = SJRBF_GetFlowCnt(stream, 0, 1) - flow_before;
     SFTMR_AddTsum(&handle->timer_summaries[picture->picture_type], fn_12_335B8() - start);
     handle->error_field_0C += buffers.decoded_dct_count;
     handle->error_field_10 += buffers.skipped_dct_count;

@@ -389,7 +389,7 @@ typedef struct {
     s16 y;
 } Scale;
 
-extern FnResult fn_8007E914(void *arg0, void *arg1);
+extern FnResult div(void *arg0, void *arg1);
 
 void fn_12_77F4(MovieObject *movie, void *arg1, int *out, const Scale *scale) {
     FnResult result;
@@ -398,7 +398,7 @@ void fn_12_77F4(MovieObject *movie, void *arg1, int *out, const Scale *scale) {
     int first;
     int second;
 
-    result = fn_8007E914(arg1, movie->value);
+    result = div(arg1, movie->value);
     first = result.first;
     second = result.second;
     x = scale->x;

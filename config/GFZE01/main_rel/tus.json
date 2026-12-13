@@ -3117,7 +3117,7 @@
       "file": "reset.c",
       "text": [
         864788,
-        865748
+        865676
       ],
       "data_sec": 5,
       "data": [
@@ -3132,20 +3132,18 @@
         "fn_1_D3214",
         "fn_1_D332C",
         "fn_1_D3474",
-        "fn_1_D357C",
-        "fn_1_D358C",
-        "fn_1_D35B0"
+        "fn_1_D357C"
       ],
       "confidence": {
         "text+data": 2,
-        "text-range": 4,
+        "text-range": 2,
         "data-vote": 0
       }
     },
     {
       "file": "mdlload.c",
       "text": [
-        865748,
+        865676,
         875632
       ],
       "data_sec": 5,
@@ -3160,6 +3158,8 @@
         866892
       ],
       "functions": [
+        "fn_1_D358C",
+        "fn_1_D35B0",
         "fn_1_D35D4",
         "fn_1_D3768",
         "fn_1_D3884",
@@ -3196,9 +3196,10 @@
       ],
       "confidence": {
         "text+data": 0,
-        "text-range": 33,
+        "text-range": 35,
         "data-vote": 0
-      }
+      },
+      "notes": "The first two functions load models via fn_80070F44 and fn_80071100 and pass their results to fn_1_D3B6C, as do the adjacent compressed model loaders. fn_1_D357C ends the reset state accessors. The first mdlload.c string reference is in fn_1_D35D4."
     },
     {
       "file": "bg_lig.c",

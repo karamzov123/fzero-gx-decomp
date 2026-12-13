@@ -1,3 +1,4 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/camera.h"
@@ -6,6 +7,7 @@
 #include "dolphin/hw_regs.h"
 #include "psvec.h"
 #include "game/vec3.h"
+#include "version.h"
 
 
 
@@ -319,7 +321,6 @@ extern f32 lbl_1_rodata_2E0[32];
 extern f32 lbl_8006D6FC(f32 *value, void *target);
 extern s32 fn_1_6514(s32 value);
 
-/* fzgx:begin fn_1_8B10 */
 
 
 typedef struct CameraData {
@@ -395,11 +396,10 @@ void fn_1_8B10(fn_1_8B10_CameraObject *camera, CameraOutput *output) {
         }
     }
 }
-/* fzgx:end fn_1_8B10 */
 
-/* fzgx:begin fn_1_8D08 */
 #include "mathutil_lc.h"
 #include "mathutil_mtxA_set_translate.h"
+#include "mathutil_mtxA_point_z.h"
 /* begin game/main_rel/car_test_types.h (deltawave784/windows-and-types@cf9407c75) */
 #ifndef GAME_MAIN_REL_CAR_TEST_TYPES_H
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
@@ -509,25 +509,13 @@ static void fzgx_pool_fzgx_camera_38(void) {
 #define camera_update_look(cam) { \
     /* Read the scale before the locked-cache matrix column. */ \
     dist = *(f32 *)fzgx_pool_fzgx_camera_distance; \
-    /* Preserve locked-cache matrix access order. */ \
-    x = mathutilDataV->mtxA[0][2]; \
-    x = x * dist + mathutilData->mtxA[0][3]; \
-    y = mathutilData->mtxA[1][2]; \
-    y = y * dist + mathutilData->mtxA[1][3]; \
-    z = mathutilData->mtxA[2][2]; \
-    z = z * dist + mathutilData->mtxA[2][3]; \
-    cam->look.x = x; \
-    cam->look.y = y; \
-    cam->look.z = z; \
+    mathutil_mtxA_point_z(dist, (Vec3 *)&cam->look); \
 }
 
 static inline f32 (* fn_1_8D08_read_pointer_(fn_1_8D08_Camera * owner))[4] { return owner->mtx; }
 static inline f32 (* fn_1_8D08_read_pointer__(fn_1_8D08_Camera * owner))[4] { return owner->mtx; }
 #pragma opt_lifetimes off
 void fn_1_8D08(fn_1_8D08_Camera *cam, f32 arg1) {
-    f32 z;
-    f32 y;
-    f32 x;
     f32 dist;
     Sig_fn_1_8B10_CameraOutput out;
     f32 mtx[3][4];
@@ -649,31 +637,12 @@ void fn_1_8D08(fn_1_8D08_Camera *cam, f32 arg1) {
         lbl_8006DC6C(fn_1_8D08_read_pointer__(cam));
         mathutil_mtxA_set_translate(&cam->pos);
         mathutil_mtxA_rotate_x(cam->angle);
-        {
-            f32 look_z;
-            /* Read the scale before the locked-cache matrix column. */
-            dist = *(f32 *)fzgx_pool_fzgx_camera_distance;
-            /* Preserve locked-cache matrix access order. */
-            x = mathutilDataV->mtxA[0][2];
-            x = x * dist + mathutilData->mtxA[0][3];
-            y = mathutilData->mtxA[1][2];
-            /* Preserve matrix-column load order. */
-            /* Preserve locked-cache matrix access order. */
-            z = mathutilDataV->mtxA[1][3];
-            y = y * dist + z;
-            look_z = mathutilData->mtxA[2][2];
-            look_z = look_z * dist + mathutilData->mtxA[2][3];
-            cam->look.x = x;
-            cam->look.y = y;
-            cam->look.z = look_z;
-        }
+        camera_update_look(cam);
     }
     fn_1_8A0C(((s32)fn_1_5910()));
 }
 #pragma opt_lifetimes reset
-/* fzgx:end fn_1_8D08 */
 
-/* fzgx:begin fn_1_90E0 */
 typedef struct {
     u32 x;
     u32 y;
@@ -896,7 +865,7 @@ u32 lbl_1_data_36EC[0x36] = {
     0x3FC00000, 0x0, 0xFF2C0000, 0x3FC00000, 0x0, 0xFF2C0000, 0x3FC00000, 0x0,
     0x1AAA0000, 0x403C28F6, 0x40E6147B, 0xF7EF0000, 0x40800000, 0x40A00000, 0xFA000000, 0x404F5C29,
     0x410EB852, 0x9000000, 0x40F33333, 0x4144CCCD, 0xF2000000, 0x410CCCCD, 0x40BCCCCD, 0xEF000000,
-    0x40833333, 0x41100000, 0x10000000, 0x41480000, 0x416B0A3D, 0xEE080000, 0x41480000, 0x416B0A3D,
+    0x40833333, 0x41100000, 0x10000000, VERSION_SELECT(0x41480000, 0x41480000, 0x415028F6), 0x416B0A3D, 0xEE080000, VERSION_SELECT(0x41480000, 0x41480000, 0x415028F6), 0x416B0A3D,
     0xEE080000, 0x41080000, 0x41A80000, 0x13000000, 0x3FC00000, 0x40C00000, 0xFCDE0000, 0x3FE66666,
     0x4089999A, 0x660000, 0x40133333, 0x40E00000, 0x11050000, 0x40C00000, 0x41200000, 0xF4F90000,
     0x40C00000, 0x4124CCCD, 0xFD080000, 0x40923D71, 0x41711EB8, 0x11050000
@@ -933,6 +902,8 @@ v->x = x;
 v->y = y;
 v->z = z;
 }
+/* Remaining volatile-store spelling of mathutil_mtxA_set_translate: at these three sites the kernel changes
+ * the lis/stfs scheduling (lis r7 instead of r5), measured 2026-12-12. The other six sites use the kernel. */
 static inline void trans90(V90 *v) {
 struct { u32 value; } fzgx_lc;
 f32 x = v->x;
@@ -942,22 +913,6 @@ fzgx_lc.value = LC_BASE;
 ((f32 *)fzgx_lc.value)[3] = x;
 ((volatile f32 *)fzgx_lc.value)[7] = y;  /* fzgx-allow: S2 volatile view keeps the verified load order */
 ((volatile f32 *)fzgx_lc.value)[11] = z;  /* fzgx-allow: S2 volatile view keeps the verified load order */
-}
-/* mtxA column 2 scaled plus the translation column */
-static inline void project90(V90 *v, f32 scale) {
-f32 x, cx, y, cy, z, cz;
-x = ((f32 *)LC_BASE)[2];
-cx = ((f32 *)LC_BASE)[3];
-y = ((f32 *)LC_BASE)[6];
-cy = ((f32 *)LC_BASE)[7];
-z = ((f32 *)LC_BASE)[10];
-cz = ((f32 *)LC_BASE)[11];
-x = __fmadds(x, scale, cx);
-y = __fmadds(y, scale, cy);
-z = __fmadds(z, scale, cz);
-v->x = x;
-v->y = y;
-v->z = z;
 }
 /* eased approach rate: shrinks as `cur` nears 3.0, clamped to [0.08, hi] */
 #define RATE90(cur) (0.2 - 0.04 * (f32)(P32(fzgx_pool_rodata_lbl_1_rodata_200_98) - (cur)))
@@ -1128,11 +1083,11 @@ k = P32(fzgx_pool_rodata_lbl_1_rodata_200_C0) ;
 if (fn_1_8683C(arg0->unk_2) == 0)
 fn_80008DB4(&arg0->unk_34, &loc_E0, &arg0->unk_34, k);
 lbl_8006DC6C(&arg0->unk_34);
-trans90((V90 *)&loc_D4);
+mathutil_mtxA_set_translate((Vec3 *)&loc_D4);
 lbl_8006E1B0(&arg0->unk_8C, &arg0->unk_10);
-trans90(&arg0->unk_10);
+mathutil_mtxA_set_translate((Vec3 *)&arg0->unk_10);
 mathutil_mtxA_rotate_x(arg0->unk_6);
-project90(&arg0->unk_28, *(f32 *)fzgx_pool_fzgx_camera_distance );
+mathutil_mtxA_point_z(*(f32 *)fzgx_pool_fzgx_camera_distance, (Vec3 *)&arg0->unk_28);
 if (fn_1_8683C(arg0->unk_2) != 0)
 fn_1_869E0(arg0->unk_2, (u32 *)&loc_C8);
 else {
@@ -1208,7 +1163,7 @@ arg0->unk_7C += (f32)(P32(fzgx_pool_rodata_lbl_1_rodata_200_D0) * -arg0->unk_7C)
 arg0->unk_80 += (f32)(P32(fzgx_pool_rodata_lbl_1_rodata_200_D0) * -arg0->unk_80);
 }
 lbl_8006DC6C(&arg0->unk_34);
-trans90((V90 *)&loc_D4);
+mathutil_mtxA_set_translate((Vec3 *)&loc_D4);
 loc_A4 = arg0->unk_8C;
 loc_A4.y -= arg0->unk_7C;
 lbl_8006E1B0(&loc_A4, &arg0->unk_10);
@@ -1226,7 +1181,7 @@ fn_1_ABAC((ABACObject *)arg0);
 entry = ((u8 *)lbl_1_data_37C4);
 entry += arg0->unk_A4 * 0x20;
 lbl_8006DC6C(&loc_134);
-trans90((V90 *)&loc_D4);
+mathutil_mtxA_set_translate((Vec3 *)&loc_D4);
 lbl_8006E1B0(entry, &arg0->unk_10);
 lbl_8006E1B0(entry + 0xC, &arg0->unk_28);
 arg0->unk_8 = ((f32)((arg0->unk_8) + ((P64(fzgx_pool_rodata_lbl_1_rodata_200_158)) - (arg0->unk_8)) * (P64(fzgx_pool_rodata_lbl_1_rodata_200_150)))) ;
@@ -1259,12 +1214,11 @@ lbl_8006E1B0(&loc_80, &loc_BC);
 loc_C8 = PV(fzgx_pool_rodata_lbl_1_rodata_200_60) ;
 lbl_8006E1C0(&loc_C8, &loc_C8);
 lbl_8006DC6C(&loc_134);
-trans90((V90 *)&loc_D4);
+mathutil_mtxA_set_translate((Vec3 *)&loc_D4);
 lbl_8006E1B0(&loc_80, &loc_8C);
-trans90(&loc_8C);
+mathutil_mtxA_set_translate((Vec3 *)&loc_8C);
 mathutil_mtxA_rotate_x(loc_110.a0);
-project90(&loc_98, *(f32 *)fzgx_pool_fzgx_camera_distance );
-#pragma fp_contract off
+mathutil_mtxA_point_z(*(f32 *)fzgx_pool_fzgx_camera_distance, (Vec3 *)&loc_98);
 if ((f32)(u32)(fn_1_8664C(arg0->unk_2) - 20) < P32(fzgx_pool_rodata_lbl_1_rodata_200_168) ) arg0->unk_1F4 -= P32(fzgx_pool_rodata_lbl_1_rodata_200_16C) ;
 else arg0->unk_1F4 += P32(fzgx_pool_rodata_lbl_1_rodata_200_16C) ;
 arg0->unk_1F0 += arg0->unk_1F4;
@@ -1372,7 +1326,6 @@ lbl_8006DB30();
 }
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
-#pragma fp_contract reset
 
 static u8 lbl_1_data_39D4[0x58] = {
     0x50U, 0x45U, 0x52U, 0x53U, 0x3AU, 0x25U, 0x33U, 0x2EU, 0x31U, 0x66U, 0x0AU, 0x00U, 0x79U, 0x3AU, 0x25U, 0x36U,
@@ -1412,9 +1365,7 @@ u8 lbl_1_data_3A2C[0x1A4] = {
     0x3EU, 0xCFU, 0xDFU, 0x3BU, 0x3FU, 0xBEU, 0x14U, 0x7BU, 0x42U, 0xA0U, 0x00U, 0x00U, 0x08U, 0x00U, 0x00U, 0x00U,
     0x00U, 0x02U, 0x00U, 0x00U
 };
-/* fzgx:end fn_1_90E0 */
 
-/* fzgx:begin fn_1_A888 */
 #pragma section code_type ".fzgxpool"
 __declspec(section ".fzgxpool") static void fzgx_pool_prime_tail(void) {
     volatile f32 s; volatile f64 d;  /* fzgx-allow: S2 pool primer sinks */
@@ -1543,9 +1494,7 @@ f32 fn_1_A888(void *arg0) {
     lbl_8006DB30();
     return res;
 }
-/* fzgx:end fn_1_A888 */
 
-/* fzgx:begin fn_1_AA54 */
 struct fn_1_AA54_Arg0 {
     u8 pad_0[0x2];
     s16 unk_2;
@@ -1593,9 +1542,7 @@ block_7:
         }
     }
 }
-/* fzgx:end fn_1_AA54 */
 
-/* fzgx:begin fn_1_ABAC */
 #include "game/pad.h"
 extern GamePad lbl_1_bss_9F8[4];
 
@@ -1681,9 +1628,7 @@ void fn_1_ABAC(ABACObject *arg0) {
         }
     }
 }
-/* fzgx:end fn_1_ABAC */
 
-/* fzgx:begin camera_get_position_delta */
 // Computes the displacement between two camera positions.
 void camera_get_position_delta(u32 index, camera_get_position_delta_Vec3 *out) {
     u8 idx = index;
@@ -1696,17 +1641,13 @@ void camera_get_position_delta(u32 index, camera_get_position_delta_Vec3 *out) {
     out->y = first.y - second.y;
     out->z = first.z - second.z;
 }
-/* fzgx:end camera_get_position_delta */
 
-/* fzgx:begin camera_reset_transition */
 // Resets the camera transition state before refreshing the camera.
 void camera_reset_transition(camera_reset_transition_Camera *camera) {
     camera->unk_A4 = 0;
     fn_1_AEB8(camera);
 }
-/* fzgx:end camera_reset_transition */
 
-/* fzgx:begin camera_update_transition */
 
 
 // Advances the camera's transition state and updates its active view.
@@ -1725,9 +1666,13 @@ void camera_update_transition(camera_update_transition_Camera *camera) {
         camera->unk_78--;
     }
 }
-/* fzgx:end camera_update_transition */
 
-/* fzgx:begin fn_1_AEB8 */
+extern s32 fn_80008E30(u32);
+#if VERSION == VERSION_PAL
+#define CAMERA_B_UNPACK(x) fn_80008E30(x)
+#else
+#define CAMERA_B_UNPACK(x) (x)
+#endif
 
 
 typedef struct {
@@ -1788,16 +1733,20 @@ position = config.position;
 camera->unk_1E4 = position;
 camera->unk_1F0 = 0.0f;
 camera->unk_1F4 = 0.0f;
-camera->unk_78 = preset->mode;
+camera->unk_78 = CAMERA_B_UNPACK(preset->mode);
 camera->unk_8C = config.position;
 camera->unk_98 = config.target;
 camera->unk_1FA = config.count;
 camera->unk_8 = config.value;
 camera->unk_1FA = config.count;
 }
-/* fzgx:end fn_1_AEB8 */
 
-/* fzgx:begin fn_1_AFC8 */
+extern s32 fn_80008E30(u32);
+#if VERSION == VERSION_PAL
+#define CAMERA_B_UNPACK(x) fn_80008E30(x)
+#else
+#define CAMERA_B_UNPACK(x) (x)
+#endif
 
 extern s8 fn_1_86634(s32 index);
 
@@ -1842,11 +1791,9 @@ void fn_1_AFC8(fn_1_AFC8_Camera *cam) {
     f32 mtx[3][4];
     f32 t;
     u32 n;
-    f32 z;
-    f32 y;
-    f32 x;
     s32 index;
     f32 step;
+    u32 elapsed;
 
     index = cam->unk_A4;
     if (lbl_1_bss_960 == 14) {
@@ -1861,16 +1808,17 @@ void fn_1_AFC8(fn_1_AFC8_Camera *cam) {
     if (cam->unk_78 > 0) {
         switch (preset->unk_50) {
         case 0:
-            t = 1.0 - (f32)cam->unk_78 / preset->unk_0;
+            t = 1.0 - (f32)cam->unk_78 / CAMERA_B_UNPACK(preset->unk_0);
             lbl_8006D5A4(&from.pos, &to.pos, &cam->unk_8C, t);
             lbl_8006D5A4(&from.at, &to.at, &cam->unk_98, t);
             cam->unk_8 = from.unk_1C + (f32)(t * (to.unk_1C - from.unk_1C));
             cam->unk_1FA = from.unk_20 + (s16)(t * (to.unk_20 - from.unk_20));
             break;
         case 3:
-            n = preset->unk_0;
+            elapsed = cam->unk_78;
+            n = CAMERA_B_UNPACK(preset->unk_0);
             step = P32(fzgx_pool_rodata_lbl_1_rodata_2E0) / (n * n / 4);
-            if ((u32)cam->unk_78 < n * P32(fzgx_pool_rodata_lbl_1_rodata_200_130)) {
+            if (elapsed < n * P32(fzgx_pool_rodata_lbl_1_rodata_200_130)) {
                 cam->unk_1F4 -= step;
             } else {
                 cam->unk_1F4 += step;
@@ -1894,20 +1842,12 @@ void fn_1_AFC8(fn_1_AFC8_Camera *cam) {
         fn_1_863E4(cam->unk_2, mtx);
         fn_80008DB4(cam->unk_34, mtx, cam->unk_34, 0.1f);
         lbl_8006DC6C(cam->unk_34);
-        /* mtxA's translation column in the locked cache */
-        x = *(volatile f32 *)&pos.x;  /* fzgx-allow: S2 volatile view keeps the verified load order */
-        y = pos.y;
-        z = pos.z;
-        *(f32 *)(LC_BASE + 0xC) = x;
-        *(f32 *)(LC_BASE + 0x1C) = y;
-        *(f32 *)(LC_BASE + 0x2C) = z;
+        mathutil_mtxA_set_translate((Vec3 *)&pos);
         lbl_8006E1B0(&cam->unk_8C, &cam->unk_10);
         lbl_8006E1B0(&cam->unk_98, &cam->unk_28);
     }
 }
-/* fzgx:end fn_1_AFC8 */
 
-/* fzgx:begin camera_get_target_orientation */
 // Updates the camera orientation from the active target transform.
 f32 camera_get_target_orientation(camera_get_target_orientation_CameraObject *camera) {
     Transform *target = camera->unk_49C;
@@ -1924,9 +1864,7 @@ f32 camera_get_target_orientation(camera_get_target_orientation_CameraObject *ca
     lbl_801A66CC->unk_DC = -lbl_801A6D00->unk_28;
     return lbl_8006D6FC(&lbl_801A66CC->unk_D4, &target->unk_50);
 }
-/* fzgx:end camera_get_target_orientation */
 
-/* fzgx:begin fn_1_B4D4 */
 void fn_1_B4D4(LiveCamera_fn_1_B4D4 *camera) {
     const LiveCameraPool *pool = (const LiveCameraPool *)&lbl_1_rodata_200;
     f64 damping;
@@ -1991,4 +1929,3 @@ for (fzgx_loop_i_7616 = 0; fzgx_loop_i_7616 < 3; fzgx_loop_i_7616++) {
         }
     }
 }
-/* fzgx:end fn_1_B4D4 */

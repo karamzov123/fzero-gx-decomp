@@ -13,7 +13,8 @@ Run from the repository root; dry-run first.
 | `apply_reloc_derived_multi_primer.py [--dry-run]` | pooled REL merges; pool maps re-derived from relocations |
 | `apply_reloc_derived_dol_mm.py [--dry-run]` | the same for dol/ and movie_module/ |
 | `apply_multisection_rels.py`, `apply_multisection_dol_mm.py` | merges whose `.data/.rodata/.bss` must also be contiguous |
-| `nopro_retire.py [--fix] [--apply] [TU...]` | drops `noprologue` when the prologue-deduped block leaves the unit's object identical; `--fix` reconciles duplicate/retyped declarations (`declfix.py`, cast views disabled) |
+| `decl_prune.py --blocks [--apply] TU...` | After configuring GFZE01 and running `ninja build.ninja`, drop unused declarations inside blocks. Keep functions and references from other blocks in the same unit. Check each affected object's sections, relocations, definitions and pool bindings across matching regions before writing the file. |
+| `nopro_retire.py [--fix] [--prune] [--apply] [TU...]` | drops `noprologue` when the prologue-deduped block leaves the unit's object identical; `--fix` reconciles duplicate/retyped declarations (`declfix.py`, cast views disabled). With `--prune`, discard shared declarations unused by blocks that include the prologue. Apply checks every affected object in its matching regions and updates literal names by section and offset. |
 | `devprobe.py` | removes each pragma device's pragma and reports whether the unit's object is unchanged |
 | `devprobe_tokens.py` | the same for `volatile` and one-member-carrier devices |
 | `unitcmp.py [--version V] FILE...` | every unit of FILE, git HEAD vs working tree, in all regions of its `matching_for` |
@@ -73,3 +74,10 @@ change the object when the pragma is removed.
   soloparen 395, carrier 4 (volatile/register are not pruned in the DOL).
   Remaining instances change code. A member access is not always equivalent to the lifter's
   byte view: in car_test fn_1_7D6B8 only 7 of 16 offsets convert with an identical object.
+
+For a block-based TU with a separate regional copy, run
+`python3 tools/consolidate/relmerge.py rel/MODULE/TU.c --share-regional`.
+This compares the regional fragments against the primary source under each
+applicable regional compiler profile. It restores the USA configuration.
+Repeat with `--apply` to redirect the fragments and delete the redundant
+copy. Keep the regional object boundaries and run the full gate afterward.

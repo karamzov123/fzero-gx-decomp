@@ -8,7 +8,7 @@ typedef struct MkVaListState {
     char *reg_save_area;
 } __va_list[1];
 
-int fn_8008077C(char *output, const char *format, __va_list args);
+int vsprintf(char *output, const char *format, __va_list args);
 
 typedef void (*SVMCallbackFunction)(void *object);
 typedef void (*SVMErrorFunction)(void *object, const char *message);
@@ -29,12 +29,13 @@ struct SVMErrorCallback {
     void *object;
 };
 
+/* Zero-initialized as in CRI's svm.c, so MWCC places the three lock words first in .bss. */
 // Hardware or OS state can change asynchronously.
-volatile int lbl_8018FEB0;
+volatile int lbl_8018FEB0 = 0;
 // Hardware or OS state can change asynchronously.
-volatile int lbl_8018FEB4;
+volatile int lbl_8018FEB4 = 0;
 // Hardware or OS state can change asynchronously.
-volatile int lbl_8018FEB8;
+volatile int lbl_8018FEB8 = 0;
 char lbl_8018FEBC[16];
 struct SVMCallback lbl_8018FECC;
 struct SVMCallback lbl_8018FED4;
@@ -55,44 +56,58 @@ static const char lbl_800923F4[] = "1071302:SVM_ExecSvrFuncId:illegal svtype";
 extern void SVM_CallErr(const char *message, ...);
 extern void *memset(void *destination, int value, unsigned long size);
 extern char *strncpy(char *destination, const char *source, unsigned long size);
+extern unsigned long strlen(const char *string);
 
-/* WARNING: compiler-diff device, not original code: this .fzgxpool primer (discarded at link) orders .bss
- * (GC/1.3.2 lays out .bss by TU-wide first reference). Without it 15 .bss objects move and 221 .text words differ.
- * Honest form: the code that first referenced them, which this TU does not have.
- */
-#pragma section code_type ".fzgxpool"
-static void fzgx_bss_layout(void) {
-    volatile u8 s; // fzgx-allow: S2 BSS primer ordering
-    s = *(u8 *)&lbl_8018FEB0;
-    s = *(u8 *)&lbl_8018FEB4;
-    s = *(u8 *)&lbl_8018FEB8;
-    s = *(u8 *)&lbl_8018FEBC;
-    s = *(u8 *)&lbl_8018FECC;
-    s = *(u8 *)&lbl_8018FED4;
-    s = *(u8 *)&lbl_8018FEDC;
-    s = *(u8 *)&lbl_8018FEE0;
-    s = *(u8 *)&lbl_8018FF60;
-    s = *(u8 *)&lbl_8018FF68;
-    s = *(u8 *)&lbl_8018FF70;
-    s = *(u8 *)&lbl_8018FF78;
-    s = *(u8 *)&lbl_8018FFB8;
-    s = *(u8 *)&lbl_80190138;
-    s = *(u8 *)&lbl_80190158;
-    s = *(u8 *)&lbl_80092384;
-    s = *(u8 *)&lbl_800923CC;
-    s = *(u8 *)&lbl_800923F4;
+
+
+
+/* svm_itoa, SVM_SetCbWaitVsync and SVM_SetCbTestAndSet as in CRI's svm.c (MK Deception decomp, CC0). Nothing in
+ * this build calls them, so the link strips them; with the plain static helpers below (inlined at their callers, their
+ * out-of-line copies stripped too) they are the first references that give .bss its retail order. */
+static void svm_itoa(int value, char *string, int length) {
+    int index;
+    int digit_count;
+    int copy_count;
+
+    for (index = 0; index < (int)sizeof(lbl_8018FEBC); index++) {
+        lbl_8018FEBC[index] = value % 10;
+        value /= 10;
+        if (value == 0) {
+            lbl_8018FEBC[index] = '\0';
+            break;
+        }
+    }
+    digit_count = strlen(lbl_8018FEBC);
+    copy_count = length - 1;
+    if (digit_count < copy_count) {
+        copy_count = digit_count;
+    }
+    for (index = 0; index < copy_count; index++) {
+        string[index] = lbl_8018FEBC[copy_count - 1 - index];
+    }
+    string[index] = '\0';
 }
-#pragma section code_type ".text"
 
+void SVM_SetCbWaitVsync(SVMCallbackFunction pre_function, void *pre_object, SVMCallbackFunction post_function,
+                        void *post_object) {
+    lbl_8018FECC.function = post_function;
+    lbl_8018FECC.object = post_object;
+    lbl_8018FED4.function = pre_function;
+    lbl_8018FED4.object = pre_object;
+}
 
-static inline void svm_call_err1(const char *message) {
+void SVM_SetCbTestAndSet(int (*function)(int *value)) {
+    lbl_8018FEDC = function;
+}
+
+static void svm_call_err1(const char *message) {
     strncpy(lbl_8018FEE0, message, sizeof(lbl_8018FEE0) - 1);
     if (lbl_8018FF60.function != 0) {
         lbl_8018FF60.function(lbl_8018FF60.object, lbl_8018FEE0);
     }
 }
 
-static inline void svm_unlock(int type) {
+static void svm_unlock(int type) {
     if (lbl_8018FF68.function != 0) {
         lbl_8018FEB4 = lbl_8018FEB4 - 1;
         if (lbl_8018FEB4 == 0) {
@@ -105,7 +120,7 @@ static inline void svm_unlock(int type) {
     }
 }
 
-static inline void svm_lock(int type) {
+static void svm_lock(int type) {
     if (lbl_8018FF70.function != 0) {
         lbl_8018FF70.function(lbl_8018FF70.object);
         if (lbl_8018FEB4 == 0) {
@@ -116,7 +131,24 @@ static inline void svm_lock(int type) {
 }
 
 
-static inline int svm_exec_svr(int server_type) {
+void SVM_SetCbGotoSvrBorder(int server_type, SVMCallbackFunction function, void *object) {
+    lbl_8018FF78[server_type].function = function;
+    lbl_8018FF78[server_type].object = object;
+}
+
+int SVM_GetNumCbSvr(int server_type) {
+    int index;
+    int count = 0;
+
+    for (index = 0; index < 6; index++) {
+        if (lbl_8018FFB8[server_type][index].function != 0) {
+            count++;
+        }
+    }
+    return count;
+}
+
+static int svm_exec_svr(int server_type) {
     struct SVMServerCallback *callback;
     int index;
     int result;
@@ -136,7 +168,7 @@ static inline int svm_exec_svr(int server_type) {
 }
 
 
-unsigned int fn_80058A40(int *value) {
+unsigned int SVM_TestAndSet(int *value) {
     unsigned int result;
     int previous;
     if (lbl_8018FEDC != 0) {
@@ -153,7 +185,7 @@ unsigned int fn_80058A40(int *value) {
 
 
 
-static inline void svm_clear(void) {
+static void svm_clear(void) {
     int index;
     int *counter;
 
@@ -167,7 +199,7 @@ static inline void svm_clear(void) {
     lbl_8018FEDC = 0;
 }
 
-void fn_80058B54(void) {
+void SVM_Finish(void) {
     lbl_8018FEB0--;
     if (lbl_8018FEB0 == 0) {
         svm_clear();
@@ -179,7 +211,7 @@ void fn_80058B54(void) {
 
 
 
-void fn_80058BFC(void) {
+void SVM_Init(void) {
     if (lbl_8018FEB0 == 0) {
         svm_clear();
     }
@@ -189,29 +221,29 @@ void fn_80058BFC(void) {
 
 
 
-int fn_80058C94(void) { return svm_exec_svr(6); }
+int SVM_ExecSvrMwIdle(void) { return svm_exec_svr(6); }
 
 
 
 
-int fn_80058D24(void) { return svm_exec_svr(5); }
+int SVM_ExecSvrMain(void) { return svm_exec_svr(5); }
 
 
 
 
-int fn_80058DB4(void) { return svm_exec_svr(4); }
+int SVM_ExecSvrFs(void) { return svm_exec_svr(4); }
 
 
 
 
-int fn_80058E44(void) { return svm_exec_svr(2); }
+int SVM_ExecSvrVsync(void) { return svm_exec_svr(2); }
 
-void fn_80058ED4(SVMCallbackFunction func, void *obj) {
+void SVM_SetCbUnlock(SVMCallbackFunction func, void *obj) {
     lbl_8018FF68.function = func;
     lbl_8018FF68.object = obj;
 }
 
-void fn_80058EE4(SVMCallbackFunction func, void *obj) {
+void SVM_SetCbLock(SVMCallbackFunction func, void *obj) {
     lbl_8018FF70.function = func;
     lbl_8018FF70.object = obj;
 }
@@ -219,14 +251,14 @@ void fn_80058EE4(SVMCallbackFunction func, void *obj) {
 
 
 
-void fn_80058EF4(SVMErrorFunction function, void *object) {
+void SVM_SetCbErr(SVMErrorFunction function, void *object) {
     svm_lock(1);
     lbl_8018FF60.function = function;
     lbl_8018FF60.object = object;
     svm_unlock(1);
 }
 
-void fn_80058FE4(int idx) {
+void SVM_GotoSvrBorder(int idx) {
     if (lbl_8018FF78[idx].function != 0) {
         lbl_8018FF78[idx].function(lbl_8018FF78[idx].object);
     }
@@ -235,7 +267,7 @@ void fn_80058FE4(int idx) {
 
 
 
-void fn_80059028(int server_id, SVMCallbackFunction function, void *object) {
+void SVM_SetCbBdr(int server_id, SVMCallbackFunction function, void *object) {
     svm_lock(1);
     lbl_8018FF78[server_id].function = function;
     lbl_8018FF78[server_id].object = object;
@@ -245,7 +277,7 @@ void fn_80059028(int server_id, SVMCallbackFunction function, void *object) {
 
 
 
-void fn_8005912C(int server_type, int id, SVMServerFunction function, void *object) {
+void SVM_SetCbSvrId(int server_type, int id, SVMServerFunction function, void *object) {
     struct SVMServerCallback *callback;
 
     if (id < 0 || id >= 6) {
@@ -267,7 +299,7 @@ void fn_8005912C(int server_type, int id, SVMServerFunction function, void *obje
 
 
 
-void fn_800592E0(int server_type, int id) {
+void SVM_DelCbSvr(int server_type, int id) {
     if (id < 0 || id >= 6) {
         svm_call_err1("1051002:SVM_DelCbSvr:illegal id");
     }
@@ -280,7 +312,7 @@ void fn_800592E0(int server_type, int id) {
 
 
 
-int fn_80059428(int server_type, SVMServerFunction function, void *object) {
+int SVM_SetCbSvr(int server_type, SVMServerFunction function, void *object) {
     int id;
     struct SVMServerCallback *callback;
 
@@ -303,7 +335,7 @@ int fn_80059428(int server_type, SVMServerFunction function, void *object) {
     return id;
 }
 
-void fn_800595A4(const char *msg) {
+void SVM_CallErr1(const char *msg) {
     strncpy(lbl_8018FEE0, msg, 127);
     if (lbl_8018FF60.function != 0) {
         lbl_8018FF60.function(lbl_8018FF60.object, lbl_8018FEE0);
@@ -314,7 +346,7 @@ void SVM_CallErr(const char *message, ...) {
     __va_list arguments;
     memset(lbl_8018FEE0, 0, sizeof(lbl_8018FEE0));
     ((void)(message), __builtin_va_info(&(arguments)));
-    fn_8008077C(lbl_8018FEE0, message, arguments);
+    vsprintf(lbl_8018FEE0, message, arguments);
     if (lbl_8018FF60.function != 0) {
         lbl_8018FF60.function(lbl_8018FF60.object, lbl_8018FEE0);
     }
@@ -364,11 +396,11 @@ void fn_80059A4C(void) { svm_lock(2); }
 
 
 
-void fn_80059AB4(void) { svm_unlock(1); }
+void SVM_Unlock(void) { svm_unlock(1); }
 
 
 
 
-void fn_80059B44(void) { svm_lock(1); }
+void SVM_Lock(void) { svm_lock(1); }
 
 const char lbl_800924F4[] = " ";

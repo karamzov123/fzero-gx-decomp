@@ -1,4 +1,6 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "version.h"
 #include "game/pad.h"
 #include "ppc_intrinsics.h"
 #include "rel/customize/globals.h"
@@ -50,6 +52,9 @@ extern GamePad lbl_1_bss_9F8[4];
 extern void fn_1_A2D84(u32);
 extern u8 lbl_1_rodata_26F8[];
 extern u32 lbl_801A66A0;
+#if VERSION == VERSION_PAL
+extern s32 lbl_801A66B4; /* the language */
+#endif
 extern f32 lbl_8006D188(s32);
 extern void fn_1_49410(void);
 extern void fn_1_4954C(f32);
@@ -268,6 +273,30 @@ void fn_3_17830(void) {
 #define EDITOR lbl_3_bss_A2410
 #define RGB(i) ((&lbl_3_bss_A2410.unk_10)[i])
 
+#if VERSION == VERSION_JPN
+/* Sprite images from 0x8602 up are numbered one lower in the Japanese build. */
+#define EDITOR_B_IMAGE(id) ((id) - 1)
+#else
+#define EDITOR_B_IMAGE(id) (id)
+#endif
+
+#if VERSION == VERSION_PAL
+/* The letters of the green and blue sliders: PAL shows them in the menu's language. */
+static inline u8 green_label(void) {
+    if (lbl_801A66B4 == 2 || lbl_801A66B4 == 3 || lbl_801A66B4 == 4) {
+        return 'V';
+    }
+    return 'G';
+}
+
+static inline u8 blue_label(void) {
+    if (lbl_801A66B4 == 3) {
+        return 'A';
+    }
+    return 'B';
+}
+#endif
+
 void fn_3_17854(void) {
     FontDrawPacket pkt;
     u8 step;
@@ -283,7 +312,7 @@ void fn_3_17854(void) {
     EDITOR.unk_1C = CLAMP(EDITOR.unk_1C + 0.1f, 0.0f, 1.0f);
 
     pkt = (*(const FontDrawPacket *)&lbl_1_rodata_26F8);
-    pkt.image = 0x8609;
+    pkt.image = EDITOR_B_IMAGE(0x8609);
     pkt.x = 456.0f;
     pkt.y = 86.0f;
     pkt.z = 75.0f;
@@ -291,7 +320,7 @@ void fn_3_17854(void) {
     fn_1_4F734(&pkt);
 
     pkt = (*(const FontDrawPacket *)&lbl_1_rodata_26F8);
-    pkt.image = 0x860B;
+    pkt.image = EDITOR_B_IMAGE(0x860B);
     pkt.x = 474.0f;
     pkt.y = 141.0f;
     pkt.z = 60.0f;
@@ -304,7 +333,7 @@ void fn_3_17854(void) {
     fn_1_4F734(&pkt);
 
     pkt = (*(const FontDrawPacket *)&lbl_1_rodata_26F8);
-    pkt.image = 0x860A;
+    pkt.image = EDITOR_B_IMAGE(0x860A);
     pkt.x = 474.0f;
     pkt.y = 294.0f;
     pkt.z = 60.0f;
@@ -317,7 +346,7 @@ void fn_3_17854(void) {
     fn_1_4F734(&pkt);
 
     pkt = (*(const FontDrawPacket *)&lbl_1_rodata_26F8);
-    pkt.image = 0x8634;
+    pkt.image = EDITOR_B_IMAGE(0x8634);
     pkt.x = 564.0f;
     pkt.y = 91.0f;
     pkt.z = 40.0f;
@@ -338,7 +367,7 @@ void fn_3_17854(void) {
     fn_1_4F734(&pkt);
 
     pkt = (*(const FontDrawPacket *)&lbl_1_rodata_26F8);
-    pkt.image = 0x860D;
+    pkt.image = EDITOR_B_IMAGE(0x860D);
     pkt.x = 565.0f;
     pkt.y = 152.0f;
     pkt.z = 50.0f;
@@ -364,7 +393,7 @@ void fn_3_17854(void) {
 
     if (EDITOR.unk_8 & 0x40000000) {
         pkt = (*(const FontDrawPacket *)&lbl_1_rodata_26F8);
-        pkt.image = 0x8635;
+        pkt.image = EDITOR_B_IMAGE(0x8635);
         pkt.x = 474 + (EDITOR.unk_C % 4) * 33 + (EDITOR.unk_C % 4) / 2;
         pkt.y = (EDITOR.unk_C / 4) * 24 + 297;
         pkt.z = 40.0f;
@@ -375,7 +404,7 @@ void fn_3_17854(void) {
 
     if ((EDITOR.unk_8 & 0x80000000) && EDITOR.unk_C < 3) {
         pkt = (*(const FontDrawPacket *)&lbl_1_rodata_26F8);
-        pkt.image = 0x8636;
+        pkt.image = EDITOR_B_IMAGE(0x8636);
         pkt.x = 472.0f;
         pkt.y = EDITOR.unk_C * 40 + 186;
         pkt.z = 40.0f;
@@ -389,7 +418,7 @@ void fn_3_17854(void) {
     }
 
     pkt = (*(const FontDrawPacket *)&lbl_1_rodata_26F8);
-    pkt.image = 0x863A;
+    pkt.image = EDITOR_B_IMAGE(0x863A);
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 4; j++) {
             pkt.x = 482 + j * 33 + j / 2;
@@ -416,16 +445,24 @@ void fn_3_17854(void) {
     fn_1_4955C(0.5f, 0.5f);
     fn_1_495C8(0);
     fn_1_495B0(0x80000000);
+#if VERSION == VERSION_PAL
+    fn_1_4AE0C("%c%3u", green_label(), EDITOR.unk_12);
+#else
     fn_1_4AE0C("G%3u", EDITOR.unk_12);
+#endif
     fn_1_49410();
     fn_1_4954C(30.0f);
     fn_1_496FC(484.0f, 255.0f);
     fn_1_495B0(0x80000000);
     fn_1_495C8(0);
     fn_1_4955C(0.5f, 0.5f);
+#if VERSION == VERSION_PAL
+    fn_1_4AE0C("%c%3u", blue_label(), EDITOR.unk_14);
+#else
     fn_1_4AE0C("B%3u", EDITOR.unk_14);
+#endif
 
-    pkt.image = 0x863A;
+    pkt.image = EDITOR_B_IMAGE(0x863A);
     pkt.z = 30.0f;
     pkt.scale_x = 0.5f;
     pkt.scale_y = 1.5f;

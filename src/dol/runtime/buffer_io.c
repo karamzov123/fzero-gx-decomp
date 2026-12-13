@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 
 typedef u32 file_handle;
 typedef u32 file_position;
@@ -56,8 +57,8 @@ typedef struct FILE {
 } FILE;
 
 extern int fflush(FILE *file);
-extern void *fn_8007A1C0(unsigned long size);
-extern void fn_8007A150(void *allocation);
+extern void *malloc(unsigned long size);
+extern void free(void *allocation);
 extern u8 __lower_map[256];
 
 void __begin_critical_region(int region);
@@ -65,97 +66,143 @@ void __end_critical_region(int region);
 
 int setvbuf(FILE *file, char *buffer, int mode, size_t size);
 int __flush_buffer(FILE *file, size_t *bytes_flushed);
-s32 fn_8007EC80(FILE *arg0, u32 *arg1, s32 arg2);
-void __prep_buffer(FILE *buffer);
+int __load_buffer(FILE *file, size_t *bytes_loaded, int alignment);
+void __prep_buffer(FILE *file);
 
-void __prep_buffer(FILE *buffer) {
-    buffer->buffer_ptr = buffer->buffer;
-    buffer->buffer_length = buffer->buffer_size;
-    buffer->buffer_length -= buffer->position & buffer->buffer_alignment;
-    buffer->buffer_position = buffer->position;
+static void __convert_from_newlines(u8 *buffer, size_t *length) {}
+
+static void __convert_to_newlines(u8 *buffer, size_t *length) {}
+
+void __prep_buffer(FILE *file) {
+    file->buffer_ptr = file->buffer;
+    file->buffer_length = file->buffer_size;
+    file->buffer_length -= file->position & file->buffer_alignment;
+    file->buffer_position = file->position;
 }
 
-s32 fn_8007EC80(FILE *arg0, u32 *arg1, s32 arg2) {
-    s32 result;
+int __load_buffer(FILE *file, size_t *bytes_loaded, int alignment) {
+    int io_result;
 
-    arg0->buffer_ptr = arg0->buffer;
-    arg0->buffer_length = arg0->buffer_size;
-    arg0->buffer_length -= arg0->position & arg0->buffer_alignment;
-    arg0->buffer_position = arg0->position;
-    if (arg2 == 1) {
-        arg0->buffer_length = arg0->buffer_size;
+    __prep_buffer(file);
+
+    if (alignment == 1) {
+        file->buffer_length = file->buffer_size;
     }
-    result = arg0->read_proc(arg0->handle, arg0->buffer, &arg0->buffer_length, arg0->idle_proc);
-    if (result == 2) {
-        arg0->buffer_length = 0;
+
+    io_result = file->read_proc(file->handle, file->buffer, &file->buffer_length, file->idle_proc);
+
+    if (io_result == 2) {
+        file->buffer_length = 0;
     }
-    if (arg1 != 0) {
-        *arg1 = arg0->buffer_length;
+
+    if (bytes_loaded) {
+        *bytes_loaded = file->buffer_length;
     }
-    if (result != 0) {
-        return result;
+
+    if (io_result) {
+        return io_result;
     }
-    arg0->position += arg0->buffer_length;
+
+    file->position += file->buffer_length;
+
+    if (!file->mode.bits.binary_io) {
+#if VERSION == VERSION_PAL
+        int n = file->buffer_length;
+        u8 *p = file->buffer;
+
+        while (n--) {
+            if (*p++ == '\n') {
+                file->position++;
+            }
+        }
+#else
+        __convert_to_newlines(file->buffer, &file->buffer_length);
+#endif
+    }
+
     return 0;
 }
 
 int __flush_buffer(FILE *file, size_t *bytes_flushed) {
     size_t buffer_len;
     int io_result;
+
     buffer_len = file->buffer_ptr - file->buffer;
-    if (buffer_len != 0) {
+
+    if (buffer_len) {
         file->buffer_length = buffer_len;
+
+        if (!file->mode.bits.binary_io) {
+            __convert_from_newlines(file->buffer, &file->buffer_length);
+        }
+
         io_result =
             file->write_proc(file->handle, file->buffer, &file->buffer_length, file->idle_proc);
-        if (bytes_flushed != 0)
+
+        if (bytes_flushed) {
             *bytes_flushed = file->buffer_length;
-        if (io_result != 0)
+        }
+
+        if (io_result) {
             return io_result;
+        }
+
         file->position += file->buffer_length;
     }
-    file->buffer_ptr = file->buffer;
-    file->buffer_length = file->buffer_size;
-    file->buffer_length -= file->position & file->buffer_alignment;
-    file->buffer_position = file->position;
+
+    __prep_buffer(file);
+
     return 0;
 }
 
 int setvbuf(FILE *file, char *buffer, int mode, size_t size) {
-    int io_mode;
-    io_mode = (file->mode.half[0] >> 6) & 7;
-    if (mode == 0)
+    int file_kind = file->mode.bits.file_kind;
+
+    if (mode == 0) {
         fflush(file);
-    if (file->state.io_state != 0 || io_mode == 0)
+    }
+
+    if (file->state.io_state != 0 || file_kind == 0) {
         return -1;
-    if (mode != 0 && mode != 1 && mode != 2)
+    }
+
+    if (mode != 0 && mode != 1 && mode != 2) {
         return -1;
-    if (file->buffer != 0 && file->state.free_buffer)
-        fn_8007A150(file->buffer);
+    }
+
+    if (file->buffer && file->state.free_buffer) {
+        free(file->buffer);
+    }
+
     __begin_critical_region(2);
+
     file->mode.bits.buffer_mode = mode;
     file->state.free_buffer = 0;
-    file->buffer = (u8 *)&file->char_buffer;
-    file->buffer_ptr = (u8 *)&file->char_buffer;
+    file->buffer = &file->char_buffer;
+    file->buffer_ptr = &file->char_buffer;
     file->buffer_size = 1;
     file->buffer_length = 0;
     file->buffer_alignment = 0;
+
     if (mode == 0 || size < 1) {
         *file->buffer_ptr = 0;
         __end_critical_region(2);
         return 0;
     }
-    if (buffer == 0) {
-        buffer = fn_8007A1C0(size);
-        if (buffer == 0) {
+
+    if (!buffer) {
+        if (!(buffer = malloc(size))) {
             __end_critical_region(2);
             return -1;
         }
         file->state.free_buffer = 1;
     }
+
     file->buffer = (u8 *)buffer;
     file->buffer_ptr = file->buffer;
     file->buffer_size = size;
     file->buffer_alignment = 0;
+
     __end_critical_region(2);
     return 0;
 }

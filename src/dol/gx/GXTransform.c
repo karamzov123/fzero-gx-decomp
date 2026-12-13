@@ -155,9 +155,9 @@ void GXLoadTexMtxImm(const f32 mtx[3][4], u32 id, s32 type) {
     }
 }
 
-extern void fn_80038878(f32 near_z, f32 side_x);
+extern void __GXSetRange(f32 near_z, f32 side_x);
 
-void fn_80038DE8(f32 left, f32 top, f32 width, f32 height, f32 near_z, f32 far_z, u32 field) {
+void GXSetViewportJitter(f32 left, f32 top, f32 width, f32 height, f32 near_z, f32 far_z, u32 field) {
     f32 sx;
     f32 sy;
     f32 sz;
@@ -187,7 +187,7 @@ void fn_80038DE8(f32 left, f32 top, f32 width, f32 height, f32 near_z, f32 far_z
     gx->vpNearz = near_z;
     gx->vpFarz = far_z;
     if (gx->fgRange != 0) {
-        fn_80038878(near_z, gx->fgSideX);
+        __GXSetRange(near_z, gx->fgSideX);
     }
     GXWGFifo.u8 = 0x10;
     GXWGFifo.u32 = 0x5101a;
@@ -200,11 +200,11 @@ void fn_80038DE8(f32 left, f32 top, f32 width, f32 height, f32 near_z, f32 far_z
     gx->bpSentNot = 1;
 }
 
-void fn_80038EEC(f32 left, f32 top, f32 width, f32 height, f32 near_z, f32 far_z) {
-    fn_80038DE8(left, top, width, height, near_z, far_z, 1);
+void GXSetViewport(f32 left, f32 top, f32 width, f32 height, f32 near_z, f32 far_z) {
+    GXSetViewportJitter(left, top, width, height, near_z, far_z, 1);
 }
 
-void fn_80038F10(f32* out) {
+void GXGetViewportv(f32* out) {
     GXData * context = gx;
     out[0] = context->vpLeft;
     out[1] = context->vpTop;
@@ -236,8 +236,6 @@ void GXSetScissor(u32 left, u32 top, u32 width, u32 height) {
     gx->bpSentNot = 0;
 }
 
-#define SET_REG_FIELD(reg, size, shift, val) \
-    ((reg) = ((reg) & ~(((1 << (size)) - 1) << (shift))) | ((val) << (shift)))
 
 void GXGetScissor(u32 *left, u32 *top, u32 *width, u32 *height) {
     u32 y0 = gx->suScis0 & 0x7ff;

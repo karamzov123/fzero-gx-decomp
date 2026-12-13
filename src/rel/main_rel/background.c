@@ -7,6 +7,7 @@
 #include "rel/main_rel/car_test.h"
 #include "rel/main_rel/screen_effect.h"
 #include "mathutil_lc.h"
+#include "version.h"
 // lbl_1_bss_84: .bss size 0x18, 2 refs from burner.c
 #ifndef FZGX_TYPEDEF_Obj_1_bss_84_At0
 #define FZGX_TYPEDEF_Obj_1_bss_84_At0
@@ -810,7 +811,11 @@ char *lbl_1_data_2AA24[22] = {
     "GREEN PLANT",
     "FIRE FIELD",
     "FIRE FIELD",
+#if VERSION == VERSION_JPN
+    "VEGAS PALACE",
+#else
     "CASINO PALACE",
+#endif
     "OUTER SPACE",
     "AEROPOLIS",
     "COSMO TERMINAL",
@@ -834,7 +839,11 @@ char *lbl_1_data_2AB54[22] = {
     "\203O\203\212\201[\203\223 \203v\203\211\203\223\203g",
     "\203t\203@\203C\203A \203t\203B\201[\203\213\203h",
     "\203t\203@\203C\203A \203t\203B\201[\203\213\203h",
+#if VERSION == VERSION_JPN
+    "\203x\203K\203X \203p\203\214\203X",
+#else
     "\203J\203W\203m \203p\203\214\203X",
+#endif
     "\203A\203E\203^\201[ \203X\203y\201[\203X",
     "\203G\203A\203\215\203|\203\212\203X",
     "\203R\203X\203\202 \203^\201[\203~\203i\203\213",
@@ -1068,45 +1077,52 @@ char *lbl_1_data_2B2B8[111] = {
     "---",
     "---",
 };
+/* GFZE01 and GFZJ01 carry placeholder names ("GER Twist Road") for the four European languages;
+   GFZP01 has the real names, which are the English ones, so each column shares one string. */
+#if VERSION == VERSION_PAL
+#define BG_LANG(lang, name) name
+#else
+#define BG_LANG(lang, name) lang " " name
+#endif
 char *lbl_1_data_2BD54[111][6] = {
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
-    {"Twist Road", "GER Twist Road", "FRE Twist Road", "SPA Twist Road", "ITA Twist Road", "\203c\203C\203X\203g\203\215\201[\203h"},
+    {"Twist Road", BG_LANG("GER", "Twist Road"), BG_LANG("FRE", "Twist Road"), BG_LANG("SPA", "Twist Road"), BG_LANG("ITA", "Twist Road"), "\203c\203C\203X\203g\203\215\201[\203h"},
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
-    {"Serial Gaps", "GER Serial Gaps", "FRE Serial Gaps", "SPA Serial Gaps", "ITA Serial Gaps", "\203V\203\212\203A\203\213\203M\203\203\203b\203v"},
+    {"Serial Gaps", BG_LANG("GER", "Serial Gaps"), BG_LANG("FRE", "Serial Gaps"), BG_LANG("SPA", "Serial Gaps"), BG_LANG("ITA", "Serial Gaps"), "\203V\203\212\203A\203\213\203M\203\203\203b\203v"},
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
-    {"Multiplex", "GER Multiplex", "FRE Multiplex", "SPA Multiplex", "ITA Multiplex", "\203}\203\213\203`\203v\203\214\203b\203N\203X"},
+    {"Multiplex", BG_LANG("GER", "Multiplex"), BG_LANG("FRE", "Multiplex"), BG_LANG("SPA", "Multiplex"), BG_LANG("ITA", "Multiplex"), "\203}\203\213\203`\203v\203\214\203b\203N\203X"},
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
-    {"Aero Dive", "GER Aero Dive", "FRE Aero Dive", "SPA Aero Dive", "ITA Aero Dive", "\203G\203A\203\215\203_\203C\203u"},
-    {"Loop Cross", "GER Loop Cross", "FRE Loop Cross", "SPA Loop Cross", "ITA Loop Cross", "\203\213\201[\203v\203N\203\215\203X"},
-    {"Half Pipe", "GER Half Pipe", "FRE Half Pipe", "SPA Half Pipe", "ITA Half Pipe", "\203n\201[\203t\203p\203C\203v"},
-    {"Intersection", "GER Intersection", "FRE Intersection", "SPA Intersection", "ITA Intersection", "\203C\203\223\203^\201[\203Z\203N\203V\203\207\203\223"},
-    {"Mobius Ring", "GER Mobius Ring", "FRE Mobius Ring", "SPA Mobius Ring", "ITA Mobius Ring", "\203\201\203r\203E\203X\203\212\203\223\203O"},
+    {"Aero Dive", BG_LANG("GER", "Aero Dive"), BG_LANG("FRE", "Aero Dive"), BG_LANG("SPA", "Aero Dive"), BG_LANG("ITA", "Aero Dive"), "\203G\203A\203\215\203_\203C\203u"},
+    {"Loop Cross", BG_LANG("GER", "Loop Cross"), BG_LANG("FRE", "Loop Cross"), BG_LANG("SPA", "Loop Cross"), BG_LANG("ITA", "Loop Cross"), "\203\213\201[\203v\203N\203\215\203X"},
+    {"Half Pipe", BG_LANG("GER", "Half Pipe"), BG_LANG("FRE", "Half Pipe"), BG_LANG("SPA", "Half Pipe"), BG_LANG("ITA", "Half Pipe"), "\203n\201[\203t\203p\203C\203v"},
+    {"Intersection", BG_LANG("GER", "Intersection"), BG_LANG("FRE", "Intersection"), BG_LANG("SPA", "Intersection"), BG_LANG("ITA", "Intersection"), "\203C\203\223\203^\201[\203Z\203N\203V\203\207\203\223"},
+    {"Mobius Ring", BG_LANG("GER", "Mobius Ring"), BG_LANG("FRE", "Mobius Ring"), BG_LANG("SPA", "Mobius Ring"), BG_LANG("ITA", "Mobius Ring"), "\203\201\203r\203E\203X\203\212\203\223\203O"},
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
-    {"Long Pipe", "GER Long Pipe", "FRE Long Pipe", "SPA Long Pipe", "ITA Long Pipe", "\203\215\203\223\203O\203p\203C\203v"},
-    {"Drift Highway", "GER Drift Highway", "FRE Drift Highway", "SPA Drift Highway", "ITA Drift Highway", "\203h\203\212\203t\203g\203n\203C\203E\203F\203C"},
-    {"Cylinder Knot", "GER Cylinder Knot", "FRE Cylinder Knot", "SPA Cylinder Knot", "ITA Cylinder Knot", "\203V\203\212\203\223\203_\201[\203m\203b\203g"},
-    {"Split Oval", "GER Split Oval", "FRE Split Oval", "SPA Split Oval", "ITA Split oval", "\203X\203v\203\212\203b\203g\203I\201[\203o\203\213"},
-    {"Undulation", "GER Undulation", "FRE Undulation", "SPA Undulation", "ITA Undulation", "\203A\203\223\203f\203\205\203\214\201[\203V\203\207\203\223"},
-    {"---", "---", "---", "---", "---", "\226\242\222\350"},
-    {"---", "---", "---", "---", "---", "\226\242\222\350"},
-    {"---", "---", "---", "---", "---", "\226\242\222\350"},
-    {"Dragon Slope", "GER Dragon Slope", "FRE Dragon Slope", "SPA Dragon Slope", "ITA Dragon Slope", "\203h\203\211\203S\203\223\203X\203\215\201[\203v"},
+    {"Long Pipe", BG_LANG("GER", "Long Pipe"), BG_LANG("FRE", "Long Pipe"), BG_LANG("SPA", "Long Pipe"), BG_LANG("ITA", "Long Pipe"), "\203\215\203\223\203O\203p\203C\203v"},
+    {"Drift Highway", BG_LANG("GER", "Drift Highway"), BG_LANG("FRE", "Drift Highway"), BG_LANG("SPA", "Drift Highway"), BG_LANG("ITA", "Drift Highway"), "\203h\203\212\203t\203g\203n\203C\203E\203F\203C"},
+    {"Cylinder Knot", BG_LANG("GER", "Cylinder Knot"), BG_LANG("FRE", "Cylinder Knot"), BG_LANG("SPA", "Cylinder Knot"), BG_LANG("ITA", "Cylinder Knot"), "\203V\203\212\203\223\203_\201[\203m\203b\203g"},
+    {"Split Oval", BG_LANG("GER", "Split Oval"), BG_LANG("FRE", "Split Oval"), BG_LANG("SPA", "Split Oval"), BG_LANG("ITA", "Split oval"), "\203X\203v\203\212\203b\203g\203I\201[\203o\203\213"},
+    {"Undulation", BG_LANG("GER", "Undulation"), BG_LANG("FRE", "Undulation"), BG_LANG("SPA", "Undulation"), BG_LANG("ITA", "Undulation"), "\203A\203\223\203f\203\205\203\214\201[\203V\203\207\203\223"},
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
-    {"Trident", "GER Trident", "FRE Trident", "SPA Trident", "ITA Trident", "\203g\203\211\203C\203f\203\223\203g"},
-    {"Lateral Shift", "GER Lateral Shift", "FRE Lateral Shift", "SPA Lateral Shift", "ITA Lateral Shift", "\203\211\203e\203\211\203\213\203V\203t\203g"},
-    {"Surface Slide", "GER Surface Slide", "FRE Surface Slide", "SPA Surface Slide", "ITA Surface Slide", "\203T\201[\203t\203F\203X\203X\203\211\203C\203h"},
-    {"Ordeal", "GER Ordeal", "FRE Ordeal", "SPA Ordeal", "ITA Ordeal", "\203I\201[\203f\203B\201[\203\213"},
-    {"Slim-line Slits", "GER Slim-line Slits", "FRE Slim-line Slits", "SPA Slim-line Slits", "ITA Slim-line Slits", "\203X\203\212\203\200\203\211\203C\203\223\203X\203\212\203b\203g"},
-    {"Double Branches", "GER Double Branches", "FRE Double Branches", "SPA Double Branches", "ITA Double Branches", "\203_\203u\203\213\203u\203\211\203\223\203`"},
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
-    {"Screw Drive", "GER Screw Drive", "FRE Screw Drive", "SPA Screw Drive", "ITA Screw Drive", "\203X\203N\203\212\203\205\201[\203h\203\211\203C\203u"},
-    {"Meteor Stream", "GER Meteor Stream", "FRE Meteor Stream", "SPA Meteor Stream", "ITA Meteor Stream", "\203\201\203e\203I\203X\203g\203\212\201[\203\200"},
-    {"Cylinder Wave", "GER Cylinder Wave", "FRE Cylinder Wave", "SPA Cylinder Wave", "ITA Cylinder Wave", "\203V\203\212\203\223\203_\201[\203E\203F\201[\203u"},
-    {"Thunder Road", "GER Thunder Road", "FRE Thunder Road", "SPA Thunder Road", "ITA Thunder Road", "\203T\203\223\203_\201[\203\215\201[\203h"},
-    {"Spiral", "GER Spiral", "FRE Spiral", "SPA Spiral", "ITA Spiral", "\203X\203p\203C\203\211\203\213"},
-    {"Sonic Oval", "GER Sonic Oval", "FRE Sonic Oval", "SPA Sonic Oval", "ITA Sonic Oval", "\203\\\203j\203b\203N\203I\201[\203o\203\213"},
-    {"Sonic Oval", "GER Sonic Oval", "FRE Sonic Oval", "SPA Sonic Oval", "ITA Sonic Oval", "\203\\\203j\203b\203N\203I\201[\203o\203\213"},
+    {"Dragon Slope", BG_LANG("GER", "Dragon Slope"), BG_LANG("FRE", "Dragon Slope"), BG_LANG("SPA", "Dragon Slope"), BG_LANG("ITA", "Dragon Slope"), "\203h\203\211\203S\203\223\203X\203\215\201[\203v"},
+    {"---", "---", "---", "---", "---", "\226\242\222\350"},
+    {"---", "---", "---", "---", "---", "\226\242\222\350"},
+    {"Trident", BG_LANG("GER", "Trident"), BG_LANG("FRE", "Trident"), BG_LANG("SPA", "Trident"), BG_LANG("ITA", "Trident"), "\203g\203\211\203C\203f\203\223\203g"},
+    {"Lateral Shift", BG_LANG("GER", "Lateral Shift"), BG_LANG("FRE", "Lateral Shift"), BG_LANG("SPA", "Lateral Shift"), BG_LANG("ITA", "Lateral Shift"), "\203\211\203e\203\211\203\213\203V\203t\203g"},
+    {"Surface Slide", BG_LANG("GER", "Surface Slide"), BG_LANG("FRE", "Surface Slide"), BG_LANG("SPA", "Surface Slide"), BG_LANG("ITA", "Surface Slide"), "\203T\201[\203t\203F\203X\203X\203\211\203C\203h"},
+    {"Ordeal", BG_LANG("GER", "Ordeal"), BG_LANG("FRE", "Ordeal"), BG_LANG("SPA", "Ordeal"), BG_LANG("ITA", "Ordeal"), "\203I\201[\203f\203B\201[\203\213"},
+    {"Slim-line Slits", BG_LANG("GER", "Slim-line Slits"), BG_LANG("FRE", "Slim-line Slits"), BG_LANG("SPA", "Slim-line Slits"), BG_LANG("ITA", "Slim-line Slits"), "\203X\203\212\203\200\203\211\203C\203\223\203X\203\212\203b\203g"},
+    {"Double Branches", BG_LANG("GER", "Double Branches"), BG_LANG("FRE", "Double Branches"), BG_LANG("SPA", "Double Branches"), BG_LANG("ITA", "Double Branches"), "\203_\203u\203\213\203u\203\211\203\223\203`"},
+    {"---", "---", "---", "---", "---", "\226\242\222\350"},
+    {"Screw Drive", BG_LANG("GER", "Screw Drive"), BG_LANG("FRE", "Screw Drive"), BG_LANG("SPA", "Screw Drive"), BG_LANG("ITA", "Screw Drive"), "\203X\203N\203\212\203\205\201[\203h\203\211\203C\203u"},
+    {"Meteor Stream", BG_LANG("GER", "Meteor Stream"), BG_LANG("FRE", "Meteor Stream"), BG_LANG("SPA", "Meteor Stream"), BG_LANG("ITA", "Meteor Stream"), "\203\201\203e\203I\203X\203g\203\212\201[\203\200"},
+    {"Cylinder Wave", BG_LANG("GER", "Cylinder Wave"), BG_LANG("FRE", "Cylinder Wave"), BG_LANG("SPA", "Cylinder Wave"), BG_LANG("ITA", "Cylinder Wave"), "\203V\203\212\203\223\203_\201[\203E\203F\201[\203u"},
+    {"Thunder Road", BG_LANG("GER", "Thunder Road"), BG_LANG("FRE", "Thunder Road"), BG_LANG("SPA", "Thunder Road"), BG_LANG("ITA", "Thunder Road"), "\203T\203\223\203_\201[\203\215\201[\203h"},
+    {"Spiral", BG_LANG("GER", "Spiral"), BG_LANG("FRE", "Spiral"), BG_LANG("SPA", "Spiral"), BG_LANG("ITA", "Spiral"), "\203X\203p\203C\203\211\203\213"},
+    {"Sonic Oval", BG_LANG("GER", "Sonic Oval"), BG_LANG("FRE", "Sonic Oval"), BG_LANG("SPA", "Sonic Oval"), BG_LANG("ITA", "Sonic Oval"), "\203\\\203j\203b\203N\203I\201[\203o\203\213"},
+    {"Sonic Oval", BG_LANG("GER", "Sonic Oval"), BG_LANG("FRE", "Sonic Oval"), BG_LANG("SPA", "Sonic Oval"), BG_LANG("ITA", "Sonic Oval"), "\203\\\203j\203b\203N\203I\201[\203o\203\213"},
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
@@ -3072,9 +3088,16 @@ void fn_1_9DB04(void) {
             lbl_1_data_2A7E0.unk_74 = 0;
         }
         angle = (s16)(fn_1_9E14C(5, keys, x) * 182.04445f);
+#if VERSION == VERSION_JPN
+        /* GFZJ01 has no fn_1_3FC48 gate on this trigger. */
+        if (3.0 == x && (s16)fn_1_3F0C8() == 0x28) {
+            fn_1_A2D84(0xa9091700);
+        }
+#else
         if (3.0 == x && (s16)fn_1_3F0C8() == 0x28 && fn_1_3FC48() == 0) {
             fn_1_A2D84(0xa9091700);
         }
+#endif
     } else {
         angle = 0;
     }

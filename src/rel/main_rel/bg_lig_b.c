@@ -1,3 +1,4 @@
+#include "version.h"
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_lig.h"
@@ -250,18 +251,18 @@ void fn_1_D6C10(Vec3 *arg0, f32 arg1) {
                 f64 v1;
                 memset(&loc_14, 0, sizeof(loc_14));
                 {
-                    struct { f64 value; } product;
+                    f64 product;
                     v1 = 0.09;
                     loc_14.unk_18 = 0;
                     v1 = v1 * v8;
-                    product.value = v1;
+                    product = v1;
                     loc_14.unk_C = 13;
                     v2 = 1;
                     loc_14.unk_1A = 0xFFFF;
-                    coefficient = product.value;
+                    coefficient = product;
                 }
                 v5 = 0x43300000;
-                loc_14.unk_34 = *(u32 *)(lbl_1_bss_38458->unk_8 + 360);
+                loc_14.unk_34 = *(u32 *)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(360, 360, 0xA0));
                 while ((u8)v2 != 0) {
                     loc_14.unk_3C = *arg0;
                     t8 = fn_1_584AC();

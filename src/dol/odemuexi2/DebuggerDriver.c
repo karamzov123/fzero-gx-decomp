@@ -5,15 +5,15 @@
 #include "dolphin/os/OSInterrupt.h"
 #include <dolphin/types.h>
 
-// fn_8008F454: empty in retail (single blr).
-void fn_8008F454(void) {
+// DBClose: empty in retail (single blr).
+void DBClose(void) {
 }
 
-// fn_8008F458: empty in retail (single blr).
-void fn_8008F458(void) {
+// DBOpen: empty in retail (single blr).
+void DBOpen(void) {
 }
 
-int fn_8008F45C(const void *src, int size);
+int DBWrite(const void *src, int size);
 
 int OSDisableInterrupts(void);
 
@@ -23,9 +23,9 @@ int OSRestoreInterrupts(int enabled);
 
 u8 lbl_801A6688 = 0x80U;
 
-BOOL fn_8008FC3C(void *buf, s32 len, u32 type);
+BOOL DBGEXIImm(void *buf, s32 len, u32 type);
 
-BOOL fn_8008F9D8(u32 count, const void *buffer, s32 size);
+BOOL DBGWrite(u32 count, const void *buffer, s32 size);
 
 static inline u32 DBGEXISelect(u32 device) {
     u32 state = __EXIRegs[10];
@@ -53,7 +53,7 @@ static inline BOOL DBGWriteMailbox(u32 p1) {
     BOOL total = 0;
     DBGEXISelect(4);
     v = (base & 0x1FFFFFFF) | cmd;
-    total |= !((fn_8008FC3C(&v, sizeof(v), 1)) != 0);
+    total |= !((DBGEXIImm(&v, sizeof(v), 1)) != 0);
     total |= !((DBGEXISync()) != 0);
     total |= !((DBGEXIDeselect()) != 0);
     return !((total) != 0);
@@ -64,15 +64,15 @@ static inline BOOL _DBGReadStatus(u32 *p1) {
     u32 v;
     DBGEXISelect(4);
     v = 1 << 30;
-    total |= !((fn_8008FC3C(&v, 2, 1)) != 0);
+    total |= !((DBGEXIImm(&v, 2, 1)) != 0);
     total |= !((DBGEXISync()) != 0);
-    total |= !((fn_8008FC3C(p1, sizeof(*p1), 0)) != 0);
+    total |= !((DBGEXIImm(p1, sizeof(*p1), 0)) != 0);
     total |= !((DBGEXISync()) != 0);
     total |= !((DBGEXIDeselect()) != 0);
     return !((total) != 0);
 }
 
-int fn_8008F45C(const void *src, int size) {
+int DBWrite(const void *src, int size) {
     u32 v;
     u32 busyFlag;
     BOOL interrupts = OSDisableInterrupts();
@@ -81,7 +81,7 @@ int fn_8008F45C(const void *src, int size) {
     } while (busyFlag & 2);
     lbl_801A6688++;
     v = (lbl_801A6688 & 1) ? 0x1000 : 0;
-    while (!fn_8008F9D8(v | 0x1C000, src, (((size) + (4) - 1) & (-(4))))) {
+    while (!DBGWrite(v | 0x1C000, src, (((size) + (4) - 1) & (-(4))))) {
     }
     do {
         _DBGReadStatus(&busyFlag);
@@ -104,9 +104,9 @@ u32 lbl_801A6E30;
 u32 lbl_801A6E2C;
 u32 lbl_801A6E28 __attribute__((aligned(8)));
 
-BOOL fn_8008FAB4(u32 count, u32 *buffer, s32 size);
+BOOL DBGRead(u32 count, u32 *buffer, s32 size);
 
-u32 fn_8008F6BC(u32 arg0, u32 arg1) {
+u32 DBRead(u32 arg0, u32 arg1) {
     u32 interrupt_state;
     u32 base;
     interrupt_state = OSDisableInterrupts();
@@ -117,26 +117,26 @@ u32 fn_8008F6BC(u32 arg0, u32 arg1) {
     }
     base += 0x20000;
     base -= 0x2000;
-    fn_8008FAB4(base, (u32 *)arg0, (arg1 + 3) & ~3);
+    DBGRead(base, (u32 *)arg0, (arg1 + 3) & ~3);
     lbl_801A6E34 = 0;
     lbl_801A6E3C = 0;
     OSRestoreInterrupts(interrupt_state);
     return 0;
 }
 
-BOOL fn_8008F92C(u32 *value);
-BOOL fn_8008FB90(u32 *value);
+BOOL DBGReadStatus(u32 *value);
+BOOL DBGReadMailbox(u32 *value);
 
-u32 fn_8008F748(void) {
+u32 DBQueryData(void) {
     u32 v0;
     u32 v1;
 
     lbl_801A6E3C = 0;
     if (lbl_801A6E34 == 0) {
         v0 = OSDisableInterrupts();
-        fn_8008F92C(&v1);
+        DBGReadStatus(&v1);
         if (v1 & 1) {
-            fn_8008FB90(&v1);
+            DBGReadMailbox(&v1);
             v1 &= 0x1FFFFFFF;
             if ((v1 & 0x1F000000) == 0x1F000000) {
                 lbl_801A6E30 = v1;
@@ -152,20 +152,20 @@ u32 fn_8008F748(void) {
 extern u32 __OSMaskInterrupts(u32);
 extern u32 __OSSetInterruptHandler(u32, u32);
 extern u32 __OSUnmaskInterrupts(u32);
-void fn_8008F8B0(s32 arg0, void *arg1);
-void fn_8008F8F0(void);
+void DBGHandler(s32 arg0, void *arg1);
+void MWCallback(void);
 
-u32 fn_8008F7E4(void) {
+u32 DBInitInterrupts(void) {
     __OSMaskInterrupts((0x20000 + -32768));
     __OSMaskInterrupts(64);
-    lbl_801A6E2C = (u32)fn_8008F8F0;
-    __OSSetInterruptHandler(25, (u32)fn_8008F8B0);
+    lbl_801A6E2C = (u32)MWCallback;
+    __OSSetInterruptHandler(25, (u32)DBGHandler);
     return __OSUnmaskInterrupts(64);
 }
 
 
 
-void fn_8008F838(u32 *arg0, u32 arg1) {
+void DBInitComm(u32 *arg0, u32 arg1) {
     BOOL enabled = OSDisableInterrupts();
     lbl_801A6E38 = (u32)&lbl_801A6E3C;
     *arg0 = lbl_801A6E38;
@@ -176,7 +176,7 @@ void fn_8008F838(u32 *arg0, u32 arg1) {
 }
 
 
-void fn_8008F8B0(s32 arg0, void *arg1) {
+void DBGHandler(s32 arg0, void *arg1) {
     __PIRegs[0] = 0x1000;
     if (lbl_801A6E2C != 0) {
         ((void (*)(s16, void *))lbl_801A6E2C)(arg0, arg1);
@@ -184,7 +184,7 @@ void fn_8008F8B0(s32 arg0, void *arg1) {
 }
 
 
-void fn_8008F8F0(void) {
+void MWCallback(void) {
     lbl_801A6E3C = 1;
     if (lbl_801A6E28 != 0) {
         ((void (*)(s32))lbl_801A6E28)(0);
@@ -199,7 +199,7 @@ void fn_8008F8F0(void) {
 
 
 
-BOOL fn_8008F92C(u32 *value) { return _DBGReadStatus(value); }
+BOOL DBGReadStatus(u32 *value) { return _DBGReadStatus(value); }
 
 
 // Hardware or OS state can change asynchronously.
@@ -208,18 +208,18 @@ BOOL fn_8008F92C(u32 *value) { return _DBGReadStatus(value); }
 
 
 
-BOOL fn_8008F9D8(u32 count, const void *buffer, s32 size) {
+BOOL DBGWrite(u32 count, const void *buffer, s32 size) {
     BOOL failed = 0;
     const u32 *cursor = buffer;
     u32 command;
     u32 value;
     DBGEXISelect(4);
     command = (count & 0x1FFFC) << 8 | 0xA0000000;
-    failed |= !((fn_8008FC3C(&command, sizeof(command), 1)) != 0);
+    failed |= !((DBGEXIImm(&command, sizeof(command), 1)) != 0);
     failed |= !((DBGEXISync()) != 0);
     while (size != 0) {
         value = *cursor++;
-        failed |= !((fn_8008FC3C(&value, sizeof(value), 1)) != 0);
+        failed |= !((DBGEXIImm(&value, sizeof(value), 1)) != 0);
         failed |= !((DBGEXISync()) != 0);
         size -= sizeof(*cursor);
         if (size < 0) {
@@ -237,17 +237,17 @@ BOOL fn_8008F9D8(u32 count, const void *buffer, s32 size) {
 
 
 
-BOOL fn_8008FAB4(u32 count, u32 *buffer, s32 size) {
+BOOL DBGRead(u32 count, u32 *buffer, s32 size) {
     BOOL failed = 0;
     u32 *cursor = buffer;
     u32 command;
     u32 value;
     DBGEXISelect(4);
     command = (count & 0x1FFFC) << 8 | 0x20000000;
-    failed |= !((fn_8008FC3C(&command, sizeof(command), 1)) != 0);
+    failed |= !((DBGEXIImm(&command, sizeof(command), 1)) != 0);
     failed |= !((DBGEXISync()) != 0);
     while (size != 0) {
-        failed |= !((fn_8008FC3C(&value, sizeof(value), 0)) != 0);
+        failed |= !((DBGEXIImm(&value, sizeof(value), 0)) != 0);
         failed |= !((DBGEXISync()) != 0);
         *cursor++ = value;
         size -= sizeof(*cursor);
@@ -266,21 +266,21 @@ BOOL fn_8008FAB4(u32 count, u32 *buffer, s32 size) {
 
 
 
-BOOL fn_8008FB90(u32 *value) {
+BOOL DBGReadMailbox(u32 *value) {
     BOOL total = 0;
     u32 v;
     DBGEXISelect(4);
     v = 0x60000000;
-    total |= !((fn_8008FC3C(&v, 2, 1)) != 0);
+    total |= !((DBGEXIImm(&v, 2, 1)) != 0);
     total |= !((DBGEXISync()) != 0);
-    total |= !((fn_8008FC3C(value, sizeof(*value), 0)) != 0);
+    total |= !((DBGEXIImm(value, sizeof(*value), 0)) != 0);
     total |= !((DBGEXISync()) != 0);
     total |= !((DBGEXIDeselect()) != 0);
     return !((total) != 0);
 }
 
 
-BOOL fn_8008FC3C(void *buf, s32 len, u32 type) {
+BOOL DBGEXIImm(void *buf, s32 len, u32 type) {
     u32 data;
     int i;
 

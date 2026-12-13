@@ -1,6 +1,5 @@
 #include "types.h"
-#include "rel/main_rel/ranking.h"
-#include "rel/main_rel/rank_entries.h"
+#include "version.h"
 
 /* replay data loaded from or saved to the memory card, 0x4C bytes */
 typedef struct {
@@ -19,7 +18,7 @@ typedef struct {
     u8 unk_1;
 } RepMemcardChar;
 
-/* message text state, 0x130 bytes */
+/* message text state, 0x130 bytes (0x12C in Japan) */
 typedef struct {
     u32 unk_0;
     u32 unk_4;
@@ -32,7 +31,9 @@ typedef struct {
     u32 unk_20;
     u32 unk_24;
     f32 unk_28;
-    f32 unk_2C;
+#if VERSION != VERSION_JPN
+    f32 unk_2C; /* share of the text width the lines are centred by: always half in Japan */
+#endif
     u32 unk_30;
     u8 text[0xFC];
 } RepMemcardText;
@@ -47,8 +48,11 @@ extern s16 lbl_1_bss_960;
 
 extern void *memset(void *dest, int value, u32 size);
 extern s32 atoi(u8 *text);
+#if VERSION == VERSION_PAL
+extern s32 fn_80008E30(u32); /* GFZP01: frame-rate conversion; the USA build has an empty stub */
+#endif
 extern void fn_80008BA8(void *dest, void *src, u32 size);
-extern f64 fn_80083E84(u8 *text);
+extern f64 atof(u8 *text);
 extern s32 fn_1_3F8C(void *name, void (*func)(void), s32 arg2, s32 arg3);
 extern void fn_1_426C(s32 id);
 extern void fn_1_435C(u32 arg0);
@@ -105,15 +109,6 @@ u32 lbl_1_bss_8ED9C = 0;
 u8 lbl_1_bss_8EDA0 = 0;
 RepMemcardReplay lbl_1_bss_8EDA4;
 RepMemcardText lbl_1_bss_8EDF0;
-
-/* MWCC lays out these .bss objects in reverse definition order. */
-Obj_1_bss_8F428 lbl_1_bss_8F428;
-u8 lbl_1_bss_8F420[8];
-u32 lbl_1_bss_8F3FC[9];
-Obj_1_bss_8F3E4 lbl_1_bss_8F3E4;
-u32 lbl_1_bss_8F3E0;
-Obj_1_bss_8EF68 lbl_1_bss_8EF68;
-Obj_1_bss_8EF20 lbl_1_bss_8EF20;
 
 void fn_1_154708(u32 arg0) {
     lbl_1_bss_8ED9C = arg0;
@@ -320,8 +315,10 @@ void fn_1_154E4C(void) {
     lbl_1_bss_8EDF0.unk_10 = 0;
     lbl_1_bss_8EDF0.unk_20 = 80;
     lbl_1_bss_8EDF0.unk_24 = 385;
+#if VERSION != VERSION_JPN
     lbl_1_bss_8EDF0.unk_2C = 0.5f;
     fn_1_154FA8();
+#endif
 }
 
 void fn_1_154ED0(RepMemcardSource *src) {
@@ -348,6 +345,7 @@ void fn_1_154F74(u32 x, u32 y) {
     lbl_1_bss_8EDF0.unk_24 = y;
 }
 
+#if VERSION != VERSION_JPN
 // Stores the current float value in the memory-card state.
 void fn_1_154F88(f32 value) {
     lbl_1_bss_8EDF0.unk_2C = value;
@@ -364,6 +362,7 @@ void fn_1_154FA8(void) {
 void fn_1_154FC0(void) {
     lbl_1_bss_8EDF0.unk_8 &= ~4;
 }
+#endif
 
 void fn_1_154FD8(void) {
     RepMemcardText *obj;
@@ -387,10 +386,15 @@ void fn_1_154FD8(void) {
     fn_1_495FC();
     value = fn_1_4B090(obj->text);
     ratio = value / (fn_1_4B16C(obj->text));
+#if VERSION != VERSION_JPN
     fn_1_4966C(0.0f, ratio * obj->unk_2C);
     if (fn_1_FA638() != 0) {
         fn_1_4AF64(obj->text);
     }
+#else
+    fn_1_4966C(0.0f, 0.5f * ratio);
+    fn_1_4AF64(obj->text);
+#endif
     fn_1_49614();
 }
 
@@ -482,18 +486,26 @@ u8 *fn_1_15530C(u8 *text) {
     {
         f32 value;
         text++;
-        value = fn_80083E84(text);
+        value = atof(text);
         while ((*text >= '0' && *text <= '9') || *text == '.') {
             text++;
         }
+#if VERSION == VERSION_PAL
+        obj->unk_4 = (s16)fn_80008E30((s32)(60.0f * value));
+#else
         obj->unk_4 = (s16)(60.0f * value);
+#endif
         break;
     }
     case 't':
     {
         s32 value;
         text++;
+#if VERSION == VERSION_PAL
+        value = fn_80008E30(atoi(text));
+#else
         value = atoi(text);
+#endif
         while ((*text >= '0' && *text <= '9') || *text == '.') {
             text++;
         }
@@ -523,7 +535,7 @@ u8 *fn_1_15530C(u8 *text) {
     {
         f32 value;
         text++;
-        value = fn_80083E84(text);
+        value = atof(text);
         while ((*text >= '0' && *text <= '9') || *text == '.') {
             text++;
         }

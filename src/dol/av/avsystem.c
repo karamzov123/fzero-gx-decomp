@@ -1,5 +1,6 @@
 /* AV system: locked-cache blocks, arenas, video mode and GX start-up. */
 #include "types.h"
+#include "dol/av_display.h"
 #include "dolphin/os/OSTime.h"
 #include "dol/av_vertex_format.h"
 #include "dol/globals.h"
@@ -54,7 +55,6 @@ extern AvSysRenderMode GXNtsc480Int;
 extern AvSysRenderMode GXNtsc480Prog;
 extern AvSysRenderMode GXMpal480IntDf;
 extern AvSysRenderMode GXPal528IntDf;
-extern u32 *lbl_801A6D30;
 
 extern void VISetNextFrameBuffer(u32);
 extern void VIFlush(void);
@@ -67,7 +67,7 @@ extern u32 GXSetDispCopyYScale(f32);
 extern void GXInitFifoBase(void *, u32, u32);
 extern void GXInitFifoPtrs(void *, u32, u32);
 extern void GXSetDispCopyGamma(u32);
-extern void fn_80035110(void *, u8);
+extern void GXCopyDisp(void *, u8);
 extern void OSPanic(const char *, int, const char *, ...);
 extern void *OSGetArenaLo(void);
 extern void *OSGetArenaHi(void);
@@ -77,9 +77,9 @@ extern u32 LCEnable(void);
 extern void DCFlushRange(void *, u32);
 extern u32 OSGetConsoleSimulatedMemSize(void);
 extern u32 OSGetPhysicalMemSize(void);
-extern void fn_80034ECC(u8, u8 *, u32, u8 *);
-extern u32 fn_80037D40(u32, u32);
-extern u32 fn_80038EEC(f32, f32, f32, f32, f32, f32);
+extern void GXSetCopyFilter(u8, u8 *, u32, u8 *);
+extern u32 GXSetDstAlpha(u32, u32);
+extern u32 GXSetViewport(f32, f32, f32, f32, f32, f32);
 extern void fn_80071D30(void);
 extern void fn_80074188(u32, u32, u32, u32);
 extern void fn_8007423C(u32, u32, u32, u32);
@@ -89,8 +89,8 @@ typedef struct GXColor {
 } GXColor;
 
 extern void fn_800744F8(GXColor, u32);
-extern void fn_80037C2C(AvSysPixelFmt, AvSysZFmt16);
-extern void fn_80037D14(u8);
+extern void GXSetPixelFmt(AvSysPixelFmt, AvSysZFmt16);
+extern void GXSetDither(u8);
 extern void lbl_8006D758(void);
 extern void lbl_8006DCDC(void);
 
@@ -135,7 +135,7 @@ void fn_80070158(s32 useLC) {
     }
     lbl_801A6CEC = 0;
     lbl_801A6D00 = (AvSysState *)LCAlloc(0x1C0);
-    lbl_801A6D30 = (u32 *)LCAlloc(0x1C);
+    lbl_801A6D30 = (AvDisplay *)LCAlloc(sizeof(AvDisplay));
     lbl_801A6CEC = (((lbl_801A6CEC - 1) >> 5) + 1) << 5;
     lbl_801A6D38 = LCAlloc(0xCA0);
     lbl_801A6CEC = (lbl_801A6CEC + 0x3FF) & ~0x3FF;
@@ -239,8 +239,7 @@ void fn_80070538(void) {
 
 #ifdef VERSION_GFZP01
 extern u32 OSGetEuRgb60Mode(void);
-extern AvSysRenderMode avPal528Mode;
-extern AvSysRenderMode avEuRgb60Mode;
+extern AvSysRenderMode GXEurgb60Hz480IntDf;
 #endif
 
 void fn_80070620(s32 arg0) {
@@ -259,9 +258,9 @@ void fn_80070620(s32 arg0) {
 #ifdef VERSION_GFZP01
     case 5:
         if (OSGetEuRgb60Mode() == 1) {
-            lbl_801A6CF4 = &avEuRgb60Mode;
+            lbl_801A6CF4 = &GXEurgb60Hz480IntDf;
         } else {
-            lbl_801A6CF4 = &avPal528Mode;
+            lbl_801A6CF4 = &GXPal528IntDf;
         }
 #else
         lbl_801A6CF4 = &GXPal528IntDf;
@@ -296,7 +295,7 @@ void fn_80070704(s32 arg0) {
     } else {
         table = (u8 *)&GXNtsc480Int;
     }
-    fn_80034ECC(table[0x19], table + 0x1a, 1, table + 0x32);
+    GXSetCopyFilter(table[0x19], table + 0x1a, 1, table + 0x32);
 }
 
 void fn_8007075C(u32 arg0) {
@@ -325,42 +324,42 @@ void fn_80070774(u32 arg0, u32 arg1, u32 arg2) {
     t4 = (u32)fn_80070CF8(arg1);
     lbl_801A6CE4 = arg1;
     t5 = GXInit(t4, arg1);
-    lbl_801A6D30[5] = (u32)t5;
+    lbl_801A6D30->fifos[0] = t5;
     if ((s32)arg0 != 0) {
         lbl_801A6CE0 = (lbl_801A6CE0 | 4);
-        lbl_801A6D30[6] = (u32)lbl_8019E18C;
+        lbl_801A6D30->fifos[1] = lbl_8019E18C;
         t4 = (u32)fn_80070CF8(arg1);
         GXInitFifoBase(lbl_8019E18C, t4, arg1);
         GXInitFifoPtrs(lbl_8019E18C, t4, t4);
     }
-    lbl_801A6D30[1] = t0;
+    lbl_801A6D30->frameBuffers[0] = t0;
     if ((lbl_801A6CE0 & 0x10) != 0) {
-        lbl_801A6D30[2] = t0;
+        lbl_801A6D30->frameBuffers[1] = t0;
     } else {
-        lbl_801A6D30[2] = v2;
+        lbl_801A6D30->frameBuffers[1] = v2;
     }
-    lbl_801A6D30[0] = lbl_801A6D30[2];
-    lbl_801A6D30[3] = 0;
-    lbl_801A6D30[4] = 0;
+    lbl_801A6D30->currentBuffer = lbl_801A6D30->frameBuffers[1];
+    lbl_801A6D30->frameCount = 0;
+    lbl_801A6D30->nextBuffer = 0;
     fn_80071D30();
-    fn_80038EEC(0.0f, 0.0f, lbl_801A6CF4->unk_4, lbl_801A6CF4->unk_6, 0.0f, 1.0f);
+    GXSetViewport(0.0f, 0.0f, lbl_801A6CF4->unk_4, lbl_801A6CF4->unk_6, 0.0f, 1.0f);
     fn_80074188(0, 0, lbl_801A6CF4->unk_4, lbl_801A6CF4->unk_6);
     fn_8007423C(0, 0, lbl_801A6CF4->unk_4, lbl_801A6CF4->unk_6);
     fn_800743C4(lbl_801A6CF4->unk_4, lbl_801A6CF4->unk_8);
     GXSetDispCopyYScale((f32)lbl_801A6CF4->unk_8 / lbl_801A6CF4->unk_6);
-    fn_80034ECC(lbl_801A6CF4->unk_19, lbl_801A6CF4->unk_1A, 1, lbl_801A6CF4->unk_32);
+    GXSetCopyFilter(lbl_801A6CF4->unk_19, lbl_801A6CF4->unk_1A, 1, lbl_801A6CF4->unk_32);
     if ((s32)arg2 != 0) {
-        fn_80037C2C(AVSYS_GX_PF_RGBA6_Z24, AVSYS_GX_ZC_LINEAR);
-        fn_80037D14(1);
-        fn_80037D40(1, 0);
+        GXSetPixelFmt(AVSYS_GX_PF_RGBA6_Z24, AVSYS_GX_ZC_LINEAR);
+        GXSetDither(1);
+        GXSetDstAlpha(1, 0);
     } else {
-        fn_80037C2C(AVSYS_GX_PF_RGB8_Z24, AVSYS_GX_ZC_LINEAR);
-        fn_80037D14(0);
+        GXSetPixelFmt(AVSYS_GX_PF_RGB8_Z24, AVSYS_GX_ZC_LINEAR);
+        GXSetDither(0);
     }
     fn_800744F8((GXColor){0, 0, 0, 0}, 0xFFFFFF);
-    fn_80035110((void *)lbl_801A6D30[1], 1);
-    fn_80035110((void *)lbl_801A6D30[2], 0);
-    fn_80035110((void *)lbl_801A6D30[1], 0);
+    GXCopyDisp((void *)lbl_801A6D30->frameBuffers[0], 1);
+    GXCopyDisp((void *)lbl_801A6D30->frameBuffers[1], 0);
+    GXCopyDisp((void *)lbl_801A6D30->frameBuffers[0], 0);
     GXSetDispCopyGamma(0);
     VIConfigure(lbl_801A6CF4);
     VISetNextFrameBuffer(t0);

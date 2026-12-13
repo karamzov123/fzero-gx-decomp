@@ -1,4 +1,8 @@
 #include "types.h"
+#include "version.h"
+#if VERSION == VERSION_PAL
+#include "game/tv_mode.h"
+#endif
 #include "ppc_intrinsics.h"
 #include "dolphin/hw_regs.h"
 
@@ -97,9 +101,9 @@ extern void fn_80074CF4(f32, f32, f32);
 extern void fn_1_4502C(void);
 extern void fn_1_9E1B8(void);
 extern void fn_1_40F78(void);
-extern void *fn_8002A7AC(s32);
+extern void *CARDGetDiskID(s32);
 extern void fn_80008BA8(void *, void *, u32);
-extern s32 fn_8002A7C4(s32, CardSlot);
+extern s32 CARDSetDiskID(s32, CardSlot);
 extern void fn_8006FEFC(void);
 extern u32 fn_1_A8DC4(void);
 extern void fn_8006FFC4(s32);
@@ -147,7 +151,7 @@ extern void fn_80007C60(s32);
 extern void fn_1_D3474(void);
 extern void fn_1_4928(void);
 extern void fn_1_9E1D0(void);
-extern void fn_80039954(u32 *, u32 *);
+extern void GXReadGPMetric(u32 *, u32 *);
 extern u32 fn_8006FFBC(void);
 extern s32 fn_1_3F164(void);
 extern void fn_1_14FCE4(void *data, s32 value);
@@ -171,6 +175,11 @@ void fn_1_668(void);
 void fn_1_6D4(void *data);
 void fn_1_798(void);
 void fn_1_814(void *arg0);
+#if VERSION == VERSION_PAL
+extern u32 OSGetEuRgb60Mode(void);
+extern u8 OSGetLanguage(void);
+void rgn_fn_1_888(void);
+#endif
 void fn_1_95C(void);
 void fn_1_E34(void);
 void fn_1_E78(void);
@@ -188,6 +197,9 @@ const u32 lbl_1_rodata_28[10] = {
 u32 lbl_1_bss_0 = 0;
 u32 lbl_1_bss_4 = 0;
 static u32 s_bss_8 = 0;
+#if VERSION == VERSION_PAL
+static u32 s_gmo_buffer = 0; /* the language's .gmo file: kept, because the language can change */
+#endif
 u32 lbl_1_bss_C;
 static CardSlot s_card_slot0;
 static CardSlot s_card_slot1;
@@ -212,6 +224,9 @@ static u32 s_bss_78;
 static u32 s_bss_7C;
 u8 lbl_1_bss_9C[0xC];
 u8 lbl_1_bss_84[0x18];
+#if VERSION == VERSION_PAL
+static u32 s_pal_bss_88; /* Unknown retail object: only PAL has it and nothing reads it */
+#endif
 static u32 s_bss_80;
 
 f32 lbl_1_data_0 = 1.17549435e-38f;
@@ -331,6 +346,30 @@ void _prolog(void) {
 
     fn_1_A7024(55.0f, fn_1_A6FE8(), 0.1f, 90000.0f);
     fn_8006F774(640.0f, 480.0f);
+#if VERSION == VERSION_PAL
+    rgn_lbl_1_bss_7031C.euRgb60 = OSGetEuRgb60Mode();
+    switch (OSGetLanguage()) {
+    case 0:
+        lbl_801A66B4 = 0;
+        break;
+    case 1:
+        lbl_801A66B4 = 1;
+        break;
+    case 2:
+        lbl_801A66B4 = 2;
+        break;
+    case 3:
+        lbl_801A66B4 = 3;
+        break;
+    case 4:
+        lbl_801A66B4 = 4;
+        break;
+    case 5:
+    default:
+        lbl_801A66B4 = 0;
+        break;
+    }
+#endif
     fn_1_668();
     fn_1_A8D84();
     fn_80006914(fn_1_D3214);
@@ -379,14 +418,14 @@ void _prolog(void) {
         CARDInit();
     }
     if (lbl_1_bss_7180C != 0) {
-        fn_80008BA8(&s_card_slot0, fn_8002A7AC(0), 0x20);
+        fn_80008BA8(&s_card_slot0, CARDGetDiskID(0), 0x20);
         s_card_slot0.unk_4 = 0x38;
         s_card_slot0.unk_5 = 0x50;
-        fn_8002A7C4(0, s_card_slot0);
-        fn_80008BA8(&s_card_slot1, fn_8002A7AC(1), 0x20);
+        CARDSetDiskID(0, s_card_slot0);
+        fn_80008BA8(&s_card_slot1, CARDGetDiskID(1), 0x20);
         s_card_slot1.unk_4 = 0x38;
         s_card_slot1.unk_5 = 0x50;
-        fn_8002A7C4(1, s_card_slot1);
+        CARDSetDiskID(1, s_card_slot1);
     }
     fn_8006FEFC();
     s_prev_tick = fn_1_A8DC4();
@@ -396,6 +435,9 @@ void _prolog(void) {
     lbl_801A66B8 = 0;
     lbl_1_bss_54 = 1;
     fn_8006FFC4(1);
+#if VERSION == VERSION_PAL
+    rgn_fn_1_888();
+#else
     switch (lbl_801A66B4) {
     case 0:
         fn_1_814("en");
@@ -405,6 +447,7 @@ void _prolog(void) {
         fn_1_814("ja");
         break;
     }
+#endif
     fn_80008BEC(lbl_1_bss_58, 0, 0x20);
     fn_1_44B4();
     fn_1_9FFD8();
@@ -476,7 +519,7 @@ void _prolog(void) {
         fn_1_9E1D0();
         start = OSGetTick();
         fn_8006FEFC();
-        fn_80039954(&s_bss_78, &s_bss_7C);
+        GXReadGPMetric(&s_bss_78, &s_bss_7C);
         lbl_1_bss_4 = ((OSGetTick() - start) * 8) / (OS_TIMER_CLOCK / 125000);
         s_bss_8 = 0xC0000 - fn_8006FFBC();
         now = fn_1_A8DC4();
@@ -602,6 +645,33 @@ void fn_1_798(void) {
 }
 
 
+#if VERSION == VERSION_PAL
+/* Loads the .gmo file of the selected language. */
+void rgn_fn_1_888(void) {
+    switch (lbl_801A66B4) {
+    case 0:
+    default:
+        fn_1_814("en");
+        break;
+    case 5:
+        fn_1_814("ja");
+        break;
+    case 1:
+        fn_1_814("gr");
+        break;
+    case 2:
+        fn_1_814("fr");
+        break;
+    case 3:
+        fn_1_814("sp");
+        break;
+    case 4:
+        fn_1_814("it");
+        break;
+    }
+}
+#endif
+
 struct fn_1_814_Arg0 {
     u8 unk_0;
     u8 unk_1;
@@ -628,20 +698,45 @@ void fn_1_814(void *raw_arg0) {
         v2 = fn_1_45B2C(&loc_8);
         unk_4 = v2 + 0x1f;
         v2 = unk_4 & ~0x1F;
+#if VERSION == VERSION_PAL
+        if (s_gmo_buffer == 0) {
+            v3 = OSGetArenaHi() - 0x2800;
+            OSSetArenaHi(v3);
+            s_gmo_buffer = v3;
+        } else {
+            v3 = s_gmo_buffer;
+        }
+        fn_1_458A0(&loc_8, v3, v2, 0);
+        fn_1_45850(&loc_8);
+#else
         t3 = OSGetArenaHi();
         v3 = t3 - v2;
         fn_1_458A0(&loc_8, v3, v2, 0);
         fn_1_45850(&loc_8);
         OSSetArenaHi(v3);
+#endif
     }
     fn_1_15B970(v3);
     fn_80006E10((".."));
 }
 
+#if VERSION == VERSION_PAL
+/* Changes the language. */
+void rgn_fn_1_A08(s32 language) {
+    lbl_801A66B4 = language;
+    fn_1_48780();
+    rgn_fn_1_888();
+}
+
+void fn_1_8D4(void) {
+    rgn_fn_1_A08(lbl_801A66BC);
+}
+#else
 void fn_1_8D4(void) {
     lbl_801A66B4 = lbl_801A66BC;
     fn_1_48780();
 }
+#endif
 
 
 u32 fn_1_904(void) {

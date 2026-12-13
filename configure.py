@@ -339,9 +339,16 @@ config.libs = [
 #   "mw_version": null|"GC/1.3", "extra_cflags": [...],
 #   "pool_for": {<VERSION>: <replacement pool map>} (optional),
 #   "split_end_for": {<VERSION>: {<section>: <first omitted USA symbol>}} (optional),
+#   "extra_cflags_for": {<VERSION>: [...]} (optional: replaces "extra_cflags" in that version only),
 #   "split_resize_for": {<VERSION>: {<section>: [<resized function>, ...]}} (optional),
 #   "split_next_for": {<VERSION>: {<section>: <USA symbol right after the section>}} (optional:
-#       the section spans its first symbol both tables place up to that symbol)}
+#       the section spans its first symbol both tables place up to that symbol; a "0x..." value
+#       is the region address of the section's end, for the last unit of a module)}
+#   "split_start_for": {<VERSION>: {<section>: <symbol of this version's own symbols.txt>}} (optional:
+#       with split_next_for, the section starts at that symbol; the region has objects ahead of
+#       the first shared symbol that the USA build does not have, or lacks the USA's first objects; for
+#       a section the USA split lacks altogether, it is the whole extent, with an optional alignment:
+#       [<start>, <align>])
 # As in dtk-template: "matching" alone is Matching (every version); with "matching_for"
 # it is MatchingFor(*matching_for). Other versions build only the units that match them,
 # from their own symbols.txt (GFZE01 names at their addresses); their splits are the
@@ -400,6 +407,16 @@ def _split_symbols(path: Path) -> Dict[str, Tuple[str, int, int]]:
             size = re.search(r"\btype:function size:0x([0-9A-Fa-f]+)\b", line[m.end():])
             # MWCC local names (@stringBase0, @1) repeat across objects: the first one names the symbol
             out.setdefault(m.group(1), (m.group(2), int(m.group(3), 16), int(size[1], 16) if size else 0))
+    return out
+
+
+def _split_symbols_all(path: Path) -> Dict[str, List[Tuple[str, int]]]:
+    """Every (section, address) of each name, including repeated MWCC local names."""
+    out: Dict[str, List[Tuple[str, int]]] = {}
+    for line in path.read_text().splitlines():
+        m = re.match(r"(\S+) = (\.\w+):0x([0-9A-Fa-f]+);", line)
+        if m:
+            out.setdefault(m.group(1), []).append((m.group(2), int(m.group(3), 16)))
     return out
 
 
@@ -474,23 +491,74 @@ def render_version_config(units: List[Dict[str, Any]]) -> Path:
                 if next_at is not None:
                     shared = sorted((a, rg_syms[s][1]) for s, (ssec, a, _) in us_syms.items()
                                     if ssec == sec and lo <= a < hi and s in rg_syms and rg_syms[s][0] == sec)
-                    us_sec, us_addr, _ = us_syms.get(next_at, (None, 0, 0))
-                    rg_sec, rg_addr, _ = rg_syms.get(next_at, (None, 0, 0))
+                    if next_at.startswith("0x"):
+                        # the last object of the module: its end is the region section's end
+                        us_sec, us_addr, rg_sec, rg_addr = sec, hi, sec, int(next_at, 16)
+                    else:
+                        us_sec, us_addr, _ = us_syms.get(next_at, (None, 0, 0))
+                        rg_sec, rg_addr, _ = rg_syms.get(next_at, (None, 0, 0))
                     if (resizes or not shared or us_sec != sec or rg_sec != sec or us_addr != hi
                             or any(x[1] >= y[1] for x, y in zip(shared, shared[1:]))
                             or shared[-1][1] >= rg_addr):
                         sys.exit(f"{config.version}: {u['source']} {sec} cannot end at {next_at}")
                     d, end = shared[0][1] - lo, rg_addr
+                    start_at = u.get("split_start_for", {}).get(config.version, {}).get(sec)
+                    if start_at is not None:
+                        if start_at not in rg_syms or rg_syms[start_at][0] != sec or rg_syms[start_at][1] > shared[0][1]:
+                            sys.exit(f"{config.version}: {u['source']} {sec} cannot start at {start_at}")
+                        d = rg_syms[start_at][1] - lo
                 else:
                     deltas = {rg_syms[s][1] - a - sum(growth for _, end, growth in resizes if end <= a)
                               for s, (ssec, a, _) in us_syms.items()
                               if ssec == sec and lo <= a < hi and s in rg_syms and rg_syms[s][0] == sec}
+                    if len(deltas) != 1:
+                        # Repeated local names (@N) name the first object in each table, which may
+                        # belong to another unit. Place by the names each table holds only once, else by
+                        # the delta that some occurrence of every name allows.
+                        us_all = _split_symbols_all(module_dir(CANONICAL_VERSION, mod) / "symbols.txt")
+                        rg_all = _split_symbols_all(module_dir(version, mod) / "symbols.txt")
+                        cands = {rg_all[s][0][1] - occ[0][1] - sum(growth for _, end, growth in resizes
+                                                                       if end <= occ[0][1])
+                                 for s, occ in us_all.items()
+                                 if len(occ) == 1 and occ[0][0] == sec and lo <= occ[0][1] < hi
+                                 and len(rg_all.get(s, [])) == 1 and rg_all[s][0][0] == sec}
+                        if len(cands) != 1:
+                            # No unique name: the one delta every name can take through some
+                            # occurrence of it in both tables.
+                            cands = None
+                            for s, occ in us_all.items():
+                                here = [a for ssec, a in occ if ssec == sec and lo <= a < hi]
+                                there = [a for ssec, a in rg_all.get(s, []) if ssec == sec]
+                                if here and there:
+                                    ds = {b - a - sum(growth for _, end, growth in resizes if end <= a)
+                                          for a in here for b in there}
+                                    cands = ds if cands is None else cands & ds
+                            if cands is not None and len(cands) > 1:
+                                # Several occurrences fit: the one beside the symbol that follows
+                                # the section in both tables.
+                                cands &= {rg_syms[s][1] - a for s, (ssec, a, _) in us_syms.items()
+                                          if ssec == sec and a == hi and s in rg_syms
+                                          and rg_syms[s][0] == sec}
+                        if cands is not None and len(cands) == 1:
+                            deltas = cands
                     if len(deltas) != 1:
                         sys.exit(f"{config.version}: {u['source']} {sec} cannot be placed "
                                  f"(its symbols in config/{config.version} do not move together)")
                     d = deltas.pop()
                     end = hi + d + sum(growth for _, _, growth in resizes)
                 moved.append(f"{r.group(1)}{lo + d:08X}{r.group(4)}{end:08X}{r.group(6)}")
+            # Sections only this version has (an SDK release that added data to the file).
+            have = {x.split()[0] for x in moved}
+            for sec, start_at in u.get("split_start_for", {}).get(config.version, {}).items():
+                if sec in have:
+                    continue
+                first, align = start_at if isinstance(start_at, list) else (start_at, 8)
+                next_at = u["split_next_for"][config.version][sec]
+                lo = rg_syms.get(first, (None, 0, 0))
+                end = int(next_at, 16) if next_at.startswith("0x") else rg_syms.get(next_at, (sec, 0, 0))[1]
+                if lo[0] != sec or lo[1] >= end:
+                    sys.exit(f"{config.version}: {u['source']} {sec} cannot span {first} to {next_at}")
+                moved.append(f"\t{sec:<11} start:0x{lo[1]:08X} end:0x{end:08X} align:{align}")
             start = min(int(re.search(r"start:0x([0-9A-F]+)", x).group(1), 16) for x in moved)
             body.append((start, f"{u['source']}:\n" + "\n".join(moved)))
         out = out_dir / rel.relative_to(Path("config") / config.version)
@@ -520,7 +588,7 @@ def load_generated_units() -> None:
         from fzgx import tufile as _tufile  # scoped: same
         _tufile.regenerate(_Project(config.version), units)
     for u in units:
-        extra = list(u.get("extra_cflags") or [])
+        extra = list(u.get("extra_cflags_for", {}).get(config.version, u.get("extra_cflags")) or [])
         opts: Dict[str, Any] = {"extra_cflags": [f for f in extra if not f.startswith("-O")]}
         olevel = [f for f in extra if f.startswith("-O")]
         if olevel:  # mwcc keeps the first -O it sees: an override must replace the module's
@@ -574,12 +642,14 @@ if config.version != CANONICAL_VERSION:
         config.reconfig_deps.append(REGIONAL_FRAGMENTS)
     config.config_path = render_version_config(version_units())
     # tools/project.py reads <config dir>/<module>/strip_allow.txt; the shared source strips the same
-    # locals in every version, so the region build uses the GFZE01 lists
+    # locals in every version, so the region build uses the GFZE01 lists, without the entries whose
+    # comment says "not <version>:" (a function that only this region calls)
     for _allow in (Path("config") / CANONICAL_VERSION).glob("*/strip_allow.txt"):
         _dest = config.config_path.parent / _allow.parent.name / "strip_allow.txt"
         _dest.parent.mkdir(parents=True, exist_ok=True)
-        if not _dest.exists() or _dest.read_text() != _allow.read_text():
-            _dest.write_text(_allow.read_text())
+        _text = "".join(l for l in _allow.read_text().splitlines(True) if f"not {config.version}:" not in l)
+        if not _dest.exists() or _dest.read_text() != _text:
+            _dest.write_text(_text)
         config.reconfig_deps.append(_allow)
     for d in (Path("config") / CANONICAL_VERSION, Path("config") / config.version):
         config.reconfig_deps += sorted(d.glob("**/splits.txt")) + sorted(d.glob("**/symbols.txt"))

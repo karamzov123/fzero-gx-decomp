@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 
 typedef struct AXFXChorusSrc {
     u32 *unk_0;
@@ -29,9 +30,9 @@ typedef struct AXFXChorus {
     s32 unk_84;
     u32 trigger;
     u32 target;
-    u32 unk_90;
-    u32 unk_94;
-    u32 unk_98;
+    u32 baseDelay;
+    u32 variation;
+    u32 period;
 } AXFXChorus;
 
 extern void *(*__AXFXAlloc)(u32);
@@ -46,7 +47,7 @@ static f32 lbl_80128190[512] = {
 /* Dolphin SDK axfx/chorus.c: the two delay-line resampling kernels are CodeWarrior asm
  * functions in the original (hand-scheduled FPR code with their own frames and the 2^52
  * int-to-float bias); the rest is C. */
-asm void fn_80024E6C(register void *info) {
+asm void do_src1(register void *info) {
     nofralloc
     stwu r1, -0x40(r1)
     stmw r26, 0x28(r1)
@@ -157,7 +158,7 @@ L_80024FCC:
     blr
 }
 
-asm void fn_80025004(register void *info) {
+asm void do_src2(register void *info) {
     nofralloc
     stwu r1, -0x40(r1)
     stmw r26, 0x28(r1)
@@ -290,14 +291,20 @@ L_800251B0:
     blr
 }
 
-u32 fn_80025440(AXFXChorus *arg0);
+u32 AXFXChorusSettings(AXFXChorus *arg0);
 
-s32 fn_800251F0(AXFXChorus *c) {
+s32 AXFXChorusInit(AXFXChorus *c) {
     s32 *left;
     s32 *right;
     s32 *sur;
     u32 i;
     BOOL old;
+
+#if VERSION == VERSION_PAL
+    if (c->baseDelay < 5 || c->baseDelay > 15 || c->variation < 0 || c->variation > 5 || c->period < 500 || c->period > 10000) {
+        return 0;
+    }
+#endif
 
     old = OSDisableInterrupts();
     c->lastLeft[0] = __AXFXAlloc(0x1680);
@@ -324,13 +331,13 @@ s32 fn_800251F0(AXFXChorus *c) {
         c->trigger = 480;
         c->target = 0;
         OSRestoreInterrupts(old);
-        return fn_80025440(c);
+        return AXFXChorusSettings(c);
     }
     OSRestoreInterrupts(old);
     return 0;
 }
 
-s32 fn_800253F0(AXFXChorus *arg0) {
+s32 AXFXChorusShutdown(AXFXChorus *arg0) {
     u32 t0;
     t0 = OSDisableInterrupts();
     __AXFXFree(arg0->lastLeft[0]);
@@ -338,21 +345,27 @@ s32 fn_800253F0(AXFXChorus *arg0) {
     return 1;
 }
 
-u32 fn_80025440(AXFXChorus *arg0) {
+u32 AXFXChorusSettings(AXFXChorus *arg0) {
     u32 t0;
 
+#if VERSION == VERSION_PAL
+    if (arg0->baseDelay < 5 || arg0->baseDelay > 15 || arg0->variation < 0 || arg0->variation > 5 || arg0->period < 500 || arg0->period > 10000) {
+        return 0;
+    }
+#endif
+
     t0 = OSDisableInterrupts();
-    arg0->unk_5c = 0x140 - ((arg0->unk_90 - 5) * 32);
+    arg0->unk_5c = 0x140 - ((arg0->baseDelay - 5) * 32);
     arg0->unk_58 = 0;
     arg0->unk_5c = (arg0->unk_5c + ((arg0->currentLast - 1) * 160)) % 480;
-    arg0->unk_68 = (((arg0->unk_98 / 5) + 1) & ~1);
+    arg0->unk_68 = (((arg0->period / 5) + 1) & ~1);
     arg0->unk_64 = arg0->unk_68 / 2;
-    arg0->unk_60 = (arg0->unk_94 << 16) / (arg0->unk_68 * 5);
+    arg0->unk_60 = (arg0->variation << 16) / (arg0->unk_68 * 5);
     OSRestoreInterrupts(t0);
     return 1;
 }
 
-void fn_80025504(AXFXChorusSrc *arg0, AXFXChorus *arg1) {
+void AXFXChorusCallback(AXFXChorusSrc *arg0, AXFXChorus *arg1) {
     u8 v5;
 
     u32 *v12;
@@ -404,10 +417,10 @@ void fn_80025504(AXFXChorusSrc *arg0, AXFXChorus *arg1) {
         }
         switch (arg1->unk_84) {
         case 0:
-            fn_80024E6C(&arg1->unk_6c);
+            do_src1(&arg1->unk_6c);
             break;
         case 1:
-            fn_80025004(&arg1->unk_6c);
+            do_src2(&arg1->unk_6c);
             break;
         }
     }

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 #include "dolphin/gx.h"
 #include "rel/sel/globals.h"
 #include "rel/sel/name_entry.h"
@@ -48,8 +49,8 @@ extern void fn_80008BA8(void *, const void *, u32);
 extern void OSPanic(const char *, int, const char *, ...);
 extern void fn_1_B7CE4(int, void *);
 extern void fn_1_AA6D8(int, int, void *);
-extern void fn_8003462C(u32, u32, u32);
-extern void fn_800371F8(s32, void *);
+extern void GXBegin(u32, u32, u32);
+extern void GXSetTevColor(s32, void *);
 extern void fn_8007245C(u32);
 extern void fn_80072864(u32);
 extern void fn_800728A8(s32, s32, s32, s32);
@@ -77,6 +78,9 @@ extern void fn_1_49514(Color);
 extern u32 fn_1_4D4C8(Color, f32, f32);
 extern void fn_1_49528(Color);
 
+#if VERSION == VERSION_JPN
+static
+#endif
 void fn_10_261E4(s32 arg0, u8 arg1);
 void fn_10_26424(void);
 u8 fn_10_26434(void);
@@ -92,30 +96,63 @@ typedef struct {
 } SndTable;
 
 static const char *sEraseQuestion[6] __attribute__((aligned(4))) = {
+#if VERSION == VERSION_JPN
+    "", "", "", "", "",
+#else
     "OK to erase this course record?",
+#if VERSION == VERSION_PAL
+    "Streckenrekord l\xf6schen?",
+    "Voulez-vous effacer le\ntemps de cette course?",
+    "\xbfQuieres borrar el\nr\xe9" "cord de este circuito?",
+    "Cancellare il record\ndella pista?",
+#else
     "GER OK to erase this course record?",
     "FRE OK to erase this course record?",
     "SPA OK to erase this course record?",
     "ITA OK to erase this course record?",
+#endif
+#endif
     "\x82\xb1\x82\xcc\x83R\x81[\x83X\x82\xcc\x83\x8c\x83R\x81[\x83h\x82\xf0\n"
     "\x83N\x83\x8a\x83\x41\x82\xb5\x82\xc4\x82\xe0\x82\xe6\x82\xeb\x82\xb5\x82\xa2\x82\xc5\x82\xb7\x82\xa9?",
 };
 
 static const char *sEraseYes[6] = {
+#if VERSION == VERSION_JPN
+    "", "", "", "", "",
+#else
     "YES",
+#if VERSION == VERSION_PAL
+    "JA",
+    "OUI",
+    "S\xcd",
+    "S\xcd",
+#else
     "GER YES",
     "FRE YES",
     "SPA YES",
     "ITA YES",
+#endif
+#endif
     "\x82\xcd\x82\xa2",
 };
 
 static const char *sEraseNo[6] = {
+#if VERSION == VERSION_JPN
+    "", "", "", "", "",
+#else
     "NO",
+#if VERSION == VERSION_PAL
+    "NEIN",
+    "NON",
+    "NO",
+    "NO",
+#else
     "GER NO",
     "FRE NO",
     "SPA NO",
     "ITA NO",
+#endif
+#endif
     "\x82\xa2\x82\xa2\x82\xa6",
 };
 
@@ -253,8 +290,10 @@ static void record_draw_dialog_box(const char *str, s32 y) {
     fn_1_49410();
     fn_1_4955C(0.75f, 0.75f);
     fn_1_4954C(0.09f);
+#if VERSION != VERSION_JPN
     fn_1_495B0(0x80000000);
     fn_1_49590(0.5f);
+#endif
     fn_1_495C8(9);
     fn_1_496FC(320.0f, y);
     fn_1_4966C(-1.0f, 8.0f);
@@ -263,6 +302,11 @@ static void record_draw_dialog_box(const char *str, s32 y) {
     fn_1_4AEB4(0.0f);
 }
 
+/* GFZJ01 draws the dialog without the centring calls, which makes this helper small enough for the
+ * compiler to inline into fn_10_266AC; its out-of-line copy is then stripped by the link (strip_allow.txt). */
+#if VERSION == VERSION_JPN
+static
+#endif
 void fn_10_261E4(s32 arg0, u8 arg1) {
     Color col = fn_800081C8((Color){0xA0, 0x50, 0x50, 0x00}, (Color){0xA0, 0xA0, 0xA0, 0x00}, 1.0f);
 
@@ -270,8 +314,10 @@ void fn_10_261E4(s32 arg0, u8 arg1) {
     fn_1_4955C(0.75f, 0.75f);
     fn_1_4954C(0.09f);
     fn_1_495C8(9);
+#if VERSION != VERSION_JPN
     fn_1_495B0(0x80000000);
     fn_1_49590(0.5f);
+#endif
     fn_1_496FC(288.0f, arg0);
     fn_1_495C8(10);
     if (!arg1) {
@@ -352,7 +398,7 @@ void fn_10_26554(void) {
         fn_80008BA8(p + 4, lbl_1_bss_8B3A0 + 0x8c, 6);
         fn_80008BA8(p + 0xa, lbl_1_bss_8B3A0 + 0xc, 0x80);
         if ((u32)((p + 0x8a) - (lbl_1_bss_718C0 + 4)) != 0x8a) {
-            OSPanic("record.c", 0x184, "OKASII by tokieda\n");
+            OSPanic("record.c", VERSION_SELECT(0x184, 0x184, 0x180), "OKASII by tokieda\n");
         }
         fn_1_B7CE4(1, work);
         {
@@ -390,8 +436,8 @@ void fn_10_266AC(void) {
         fn_80072864(2);
         fn_8007245C(512);
         color = (Color){0x00, 0x00, 0x00, 0xA0};
-        fn_800371F8(1, &color);
-        fn_8003462C(128, 7, 4);
+        GXSetTevColor(1, &color);
+        GXBegin(128, 7, 4);
         GXWGFifo.f32 = 0.0f;
         GXWGFifo.f32 = 0.0f;
         GXWGFifo.f32 = -1.0f;
@@ -419,8 +465,10 @@ void fn_10_266AC(void) {
         fn_1_49410();
         fn_1_4955C(0.75f, 0.75f);
         fn_1_4954C(0.09f);
+#if VERSION != VERSION_JPN
         fn_1_495B0(0x80000000);
         fn_1_49590(0.5f);
+#endif
         fn_1_495C8(9);
         fn_1_496FC(320.0f, 220.0f);
         fn_1_4966C(-1.0f, 8.0f);

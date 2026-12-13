@@ -1,6 +1,6 @@
 #include "types.h"
 
-/* --- dol/fn_80046F88.c --- */
+/* --- dol/ADXERR_ItoA2.c --- */
 /* --- dol/ADX_DecodeInfoExLoop.c --- */
 /* --- dol/ADX_DecodeInfoExLoop.c --- */
 typedef union AdxHeaderMagic {
@@ -55,9 +55,9 @@ int ADX_DecodeInfoExLoop(signed char *buffer, int buffer_len, int *inserted_samp
                 short *loop_type, int *start_sample, int *start_offset, int *end_sample,
                 int *end_offset);
 
-/* --- dol/fn_80046AC0.c --- */
-/* --- dol/fn_80046AC0.c --- */
-/* --- dol/fn_80046AC0.c --- */
+/* --- dol/ADX_DecodeInfoExIdly.c --- */
+/* --- dol/ADX_DecodeInfoExIdly.c --- */
+/* --- dol/ADX_DecodeInfoExIdly.c --- */
 struct fn_80046AC0_Arg0 {
     u16 unk_0;
     s16 unk_2;
@@ -65,9 +65,9 @@ struct fn_80046AC0_Arg0 {
     u8 unk_12;
 };
 
-s32 fn_80046AC0(struct fn_80046AC0_Arg0 *arg0, s32 arg1, u16 *arg2, u16 *arg3);
+s32 ADX_DecodeInfoExIdly(struct fn_80046AC0_Arg0 *arg0, s32 arg1, u16 *arg2, u16 *arg3);
 
-/* --- dol/fn_80046B90.c --- */
+/* --- dol/ADX_DecodeInfoExVer.c --- */
 struct fn_80046B90_Arg2 {
     u8 unk_0;
 };
@@ -76,17 +76,17 @@ struct fn_80046B90_Arg3 {
 };
 
 
-s32 fn_80046B90(u32 arg0, u32 arg1, struct fn_80046B90_Arg2 *arg2, struct fn_80046B90_Arg3 *arg3);
+s32 ADX_DecodeInfoExVer(u32 arg0, u32 arg1, struct fn_80046B90_Arg2 *arg2, struct fn_80046B90_Arg3 *arg3);
 
-/* --- dol/fn_80046BE0.c --- */
+/* --- dol/ADX_DecodeInfoExADPCM2.c --- */
 struct fn_80046BE0_Arg2 {
     u16 unk_0;
 };
 
 
-s32 fn_80046BE0(u32 arg0, u32 arg1, struct fn_80046BE0_Arg2 *arg2);
+s32 ADX_DecodeInfoExADPCM2(u32 arg0, u32 arg1, struct fn_80046BE0_Arg2 *arg2);
 
-/* --- dol/fn_80046C28.c --- */
+/* --- dol/ADX_DecodeInfo.c --- */
 struct fn_80046C28_Arg1 {
     u32 unk_0;
 };
@@ -127,22 +127,22 @@ struct fn_80046C28_Data {
     u8 b15;
 };
 
-s32 fn_80046C28(struct fn_80046C28_Data *arg0, u32 arg1, struct fn_80046C28_Arg2 *arg2, struct fn_80046C28_Arg3 *arg3, struct fn_80046C28_Arg4 *arg4, struct fn_80046C28_Arg5 *arg5, struct fn_80046C28_Arg6 *arg6, struct fn_80046C28_Arg7 *arg7, struct fn_80046C28_Arg1 *arg8, struct fn_80046C28_Arg1 *arg9);
+s32 ADX_DecodeInfo(struct fn_80046C28_Data *arg0, u32 arg1, struct fn_80046C28_Arg2 *arg2, struct fn_80046C28_Arg3 *arg3, struct fn_80046C28_Arg4 *arg4, struct fn_80046C28_Arg5 *arg5, struct fn_80046C28_Arg6 *arg6, struct fn_80046C28_Arg7 *arg7, struct fn_80046C28_Arg1 *arg8, struct fn_80046C28_Arg1 *arg9);
 
 /* --- dol/ADX_ScanInfoCode.c --- */
 int ADX_ScanInfoCode(signed char *buffer, int buffer_len, short *data_len);
 
-/* --- dol/fn_80046D94.c --- */
+/* --- dol/ADX_GetCoefficient.c --- */
 /* ADX_GetCoefficient (adx_dcd.c, CRI ADX): IIR prediction coefficients for a cutoff. */
 
 extern f64 fn_80087E80(f32);
 
-void fn_80046D94(s32 arg0, s32 arg1, short *arg2, short *arg3);
+void ADX_GetCoefficient(s32 arg0, s32 arg1, short *arg2, short *arg3);
 
 /* --- dol/fn_80046F7C.c --- */
 void fn_80046F7C(u32 value);
 
-/* --- dol/fn_80046F88.c --- */
+/* --- dol/ADXERR_ItoA2.c --- */
 /* ADXERR_ItoA2, from the CC0 MK Deception decomp (adx_errs.c) */
 
 extern unsigned long strlen(const char *string);
@@ -179,7 +179,7 @@ static inline void adxerr_itoa(int value, signed char* string, int length)
     string[i] = '\0';
 }
 
-void fn_80046F88(int value1, int value2, signed char* string, int length)
+void ADXERR_ItoA2(int value1, int value2, signed char* string, int length)
 {
     adxerr_itoa(value1, string, length);
     strncat((char*)string, " ", length - strlen((const char*)string) - 1);
@@ -191,10 +191,10 @@ void fn_80046F88(int value1, int value2, signed char* string, int length)
 
 extern u32 SVM_CallErr(u32, ...);
 extern void strncpy(void *, void *, int);
-extern u32 fn_80058EF4(u32, u32);
+extern u32 SVM_SetCbErr(u32, u32);
 extern u32 memset(u32, u32, u32);
 
-void fn_80047464(u32 arg0, u32 arg1) {
+void ADXERR_CallErrFunc2(u32 arg0, u32 arg1) {
     strncpy(adxerr_msg, (void *)arg0, 255);
     strncat(adxerr_msg, (const char *)arg1, 255);
     if (adxerr_func != 0) {
@@ -203,7 +203,7 @@ void fn_80047464(u32 arg0, u32 arg1) {
     SVM_CallErr((u32)adxerr_msg);
 }
 
-void fn_800474E4(u32 arg0) {
+void ADXERR_CallErrFunc1(u32 arg0) {
     strncpy(adxerr_msg, (void *)arg0, 255);
     if (adxerr_func != 0) {
         adxerr_func(adxerr_obj, adxerr_msg);
@@ -214,16 +214,16 @@ void fn_800474E4(u32 arg0) {
 void fn_80047548(u32 arg0, u32 arg1) {
     adxerr_func = (AdxErrCallback)arg0;
     adxerr_obj = (void *)arg1;
-    fn_80058EF4(arg0, arg1);
+    SVM_SetCbErr(arg0, arg1);
 }
 
-void fn_80047578(void) {
+void ADXERR_Finish(void) {
     memset((u32)adxerr_msg, 0, 256);
     adxerr_func = 0;
     adxerr_obj = 0;
 }
 
-void fn_800475C0(void) {
+void ADXERR_Init(void) {
     memset((u32)adxerr_msg, 0, 256);
     adxerr_func = 0;
     adxerr_obj = 0;

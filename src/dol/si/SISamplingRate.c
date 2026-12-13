@@ -4,7 +4,6 @@
 #include <dolphin/types.h>
 #include "sdk_addresses.h"
 #include "dolphin/hw_regs.h"
-#pragma dont_inline on
 
 typedef struct XY {
     u16 line;
@@ -16,12 +15,12 @@ u32 VIGetTvFormat();
 void OSReport(const char *msg, ...);
 
 
-static XY fzgx_pool_XYNTSC[12] = {
+static XY XYNTSC[12] = {
     {263 - 17, 2}, {15, 18}, {30, 9}, {44, 6},  {52, 5},  {65, 4},
     {87, 3},       {87, 3},  {87, 3}, {131, 2}, {131, 2}, {131, 2},
 };
 
-static XY fzgx_pool_XYPAL[12] = {
+static XY XYPAL[12] = {
     {313 - 17, 2}, {15, 21}, {29, 11}, {45, 7},  {52, 6},  {63, 5},
     {78, 4},       {104, 3}, {104, 3}, {104, 3}, {104, 3}, {156, 2},
 };
@@ -40,15 +39,15 @@ void SISetSamplingRate(u32 msec) {
     case 0:
     case 2:
     case 5:
-        xy = fzgx_pool_XYNTSC;
+        xy = XYNTSC;
         break;
     case 1:
-        xy = fzgx_pool_XYPAL;
+        xy = XYPAL;
         break;
     default:
         OSReport("SISetSamplingRate: unknown TV format. Use default.");
         msec = 0;
-        xy = fzgx_pool_XYNTSC;
+        xy = XYNTSC;
         break;
     }
     SISetXY((__VIRegs[54] & 1 ? 2u : 1u) * xy[msec].line, xy[msec].count);

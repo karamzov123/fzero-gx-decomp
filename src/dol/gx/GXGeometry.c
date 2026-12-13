@@ -5,44 +5,54 @@
 #include <dolphin/gx/GXPriv.h>
 
 void __GXSetSUTexRegs(void);
-void fn_80036F24(void);
+void __GXUpdateBPMask(void);
 void __GXSetGenMode(void);
 void __GXSetVCD(void);
-void fn_80033650(void);
+void __GXSetVAT(void);
 void __GXCalculateVLim(void);
 void __GXSendFlushPrim(void);
 
-void fn_8003458C(void) {
-    if (gx->dirtyState & 1) {
+/* The PAL library reads the dirty flags once, the USA and Japan one before every test. */
+#define DIRTY_STATE VERSION_SELECT(gx->dirtyState, dState, gx->dirtyState)
+
+void __GXSetDirtyState(void) {
+#if VERSION == VERSION_PAL
+    u32 dState = gx->dirtyState;
+#endif
+
+    if (DIRTY_STATE & 1) {
         __GXSetSUTexRegs();
     }
-    if (gx->dirtyState & 2) {
-        fn_80036F24();
+    if (DIRTY_STATE & 2) {
+        __GXUpdateBPMask();
     }
-    if (gx->dirtyState & 4) {
+    if (DIRTY_STATE & 4) {
         __GXSetGenMode();
     }
-    if (gx->dirtyState & 8) {
+    if (DIRTY_STATE & 8) {
         __GXSetVCD();
     }
-    if (gx->dirtyState & 0x10) {
-        fn_80033650();
+    if (DIRTY_STATE & 0x10) {
+        __GXSetVAT();
     }
-    if (gx->dirtyState & 0x18) {
+    if (DIRTY_STATE & 0x18) {
         __GXCalculateVLim();
     }
+
     gx->dirtyState = 0;
 }
 
-void fn_8003462C(u32 type, u32 vtxfmt, u16 nverts) {
+void GXBegin(GXPrimitive type, GXVtxFmt vtxfmt, u16 nverts) {
+
     if (gx->dirtyState != 0) {
-        fn_8003458C();
+        __GXSetDirtyState();
     }
-    if (*(u32 *)&gx->vNumNot == 0) {
+
+    if (*(u32*)&gx->vNumNot == 0) {  // checks both vNum and bpSentNot
         __GXSendFlushPrim();
     }
-    GXWGFifo.u8 = vtxfmt | type;
-    GXWGFifo.u16 = nverts;
+    GX_WRITE_U8(vtxfmt | type);
+    GX_WRITE_U16(nverts);
 }
 
 void __GXSendFlushPrim(void) {
@@ -56,54 +66,26 @@ void __GXSendFlushPrim(void) {
     gx->bpSentNot = 1;
 }
 
-void GXSetLineWidth(u8 width, GXTexOffset offsets) {
-    GXData *data = gx;
-    (data->lpSize) = (data->lpSize & ~(((1 << (8)) - 1) << (31 - (24) - (8) + 1))) |
-                     ((int)(width) << (31 - (24) - (8) + 1));
-    (data->lpSize) = (data->lpSize & ~(((1 << (3)) - 1) << (31 - (13) - (3) + 1))) |
-                     ((int)(offsets) << (31 - (13) - (3) + 1));
-    GXWGFifo.u8 = 0x61;
-    GXWGFifo.u32 = data->lpSize;
-    data->bpSentNot = 0;
+void GXSetLineWidth(u8 width, GXTexOffset texOffsets) {
+    SET_REG_FIELD(gx->lpSize, 8, 0, width);
+    SET_REG_FIELD(gx->lpSize, 3, 16, texOffsets);
+    GX_WRITE_RAS_REG(gx->lpSize);
+    gx->bpSentNot = 0;
 }
 
-void GXSetPointSize(u32 arg0, u32 arg1) {
-    GXData *reg;
-    u32 shifted;
-    u32 command;
-    // The FIFO pointer is volatile because it names memory-mapped hardware.
-    volatile u8 *fifo;
-    u16 zero;
-
-    reg = gx;
-    shifted = arg1 << 19;
-    command = 0x61;
-    // The GX write-gather FIFO is memory-mapped hardware.
-    fifo = (volatile u8 *)((u8 *)0xCC010000 + -32768); /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    reg->lpSize = ((reg->lpSize & 0xFFFF00FF) & ~0xFF00) | ((arg0 << 8) & 0xFF00);
-    zero = 0;
-    reg->lpSize = (reg->lpSize & 0xFFC7FFFF) | shifted;
-    *fifo = command;
-    // The FIFO write is volatile because it accesses memory-mapped hardware.
-    *(volatile u32 *)fifo = reg->lpSize;
-    reg->bpSentNot = zero;
+void GXSetPointSize(u8 pointSize, GXTexOffset texOffsets) {
+    SET_REG_FIELD(gx->lpSize, 8, 8, pointSize);
+    SET_REG_FIELD(gx->lpSize, 3, 19, texOffsets);
+    GX_WRITE_RAS_REG(gx->lpSize);
+    gx->bpSentNot = 0;
 }
 
-void fn_80034834(u32 arg0, u32 arg1, u32 arg2) {
-    GXData *reg;
-    u32 command;
-    // The GX write-gather FIFO is memory-mapped hardware.
-    volatile u8 *fifo;
+void GXEnableTexOffsets(GXTexCoordID coord, u8 line_enable, u8 point_enable) {
 
-    reg = gx;
-    reg->suTs0[arg0] = (reg->suTs0[arg0] & 0xFFFBFFFF) | ((arg1 & 0xFF) << 18);
-    reg->suTs0[arg0] = (reg->suTs0[arg0] & 0xFFF7FFFF) | ((arg2 & 0xFF) << 19);
-    command = 0x61;
-    fifo = (volatile u8 *)((u8 *)0xCC010000 + -32768); /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *fifo = command;
-    // The FIFO data write is volatile because it accesses memory-mapped hardware.
-    *(volatile u32 *)fifo = *(u32 *)((u8 *)reg->suTs0 + arg0 * 4);
-    reg->bpSentNot = 0;
+    SET_REG_FIELD(gx->suTs0[coord], 1, 18, line_enable);
+    SET_REG_FIELD(gx->suTs0[coord], 1, 19, point_enable);
+    GX_WRITE_RAS_REG(gx->suTs0[coord]);
+    gx->bpSentNot = 0;
 }
 
 typedef struct {
@@ -113,34 +95,27 @@ typedef struct {
     u32 field4f4;
 } GxState;
 
-void fn_80034890(s32 mode) {
-    GxState *state;
-
-    switch (mode) {
-    case 1:
-        mode = 2;
+void GXSetCullMode(GXCullMode mode) {
+    switch (mode) { /* the hardware numbers the two single-sided modes the other way round */
+    case GX_CULL_FRONT:
+        mode = GX_CULL_BACK;
         break;
-    case 2:
-        mode = 1;
+    case GX_CULL_BACK:
+        mode = GX_CULL_FRONT;
         break;
     }
 
-    state = (GxState *)gx;
-    state->field204 = (state->field204 & 0xffff3fff) | (mode << 14);
-    state->field4f4 |= 4;
+    SET_REG_FIELD(gx->genMode, 2, 14, mode);
+    gx->dirtyState |= 4;
 }
 
-void GXSetCoPlanar(u32 arg0) {
-    GXData *data;
-    u32 value;
+void GXSetCoPlanar(GXBool enable) {
+    u32 reg;
 
-    data = gx;
-    value = (arg0 & 0xFF) << 19;
-    data->genMode = (data->genMode & 0xFFF7FFFF) | value;
-    *(volatile u8 *)((u8 *)0xCC010000 + -32768) = 0x61; /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile u32 *)((u8 *)0xCC010000 + -32768) = 0xFE080000; /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile u8 *)((u8 *)0xCC010000 + -32768) = 0x61; /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile u32 *)((u8 *)0xCC010000 + -32768) = data->genMode; /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
+    SET_REG_FIELD(gx->genMode, 1, 19, enable);
+    reg = 0xFE080000;
+    GX_WRITE_RAS_REG(reg);
+    GX_WRITE_RAS_REG(gx->genMode);
 }
 
 void __GXSetGenMode(void) {

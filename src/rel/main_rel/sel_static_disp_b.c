@@ -118,21 +118,6 @@ struct fn_1_149C64_lbl_1_bss_8E440 {
     u32 unk_0;
 };
 
-/* fn_1_1420A4 */
-typedef struct {
-    s16 indices[2];
-    u8 pad8[4];
-    u32 flags;
-} Source;
-
-/* fn_1_1420A4 */
-typedef struct {
-    s16 index;
-    u8 pad2[0x1e];
-    char text[0x320];
-    void *object;
-    void *handle[4];
-} Display;
 
 /* fn_1_1420A4 */
 struct Sig_fn_80071718_fn_80071718_Arg0 {
@@ -1238,9 +1223,7 @@ extern u32 __cvt_fp2unsigned(f32);
 extern void fn_1_103090(void *entry);
 extern void fn_1_1030A4(void *entry);
 extern void fn_1_103264(void *entry, void *arg);
-extern void fn_1_12A7C4(const char *src, char *dst, int size);
 extern void fn_1_12AB38(void *arg0);
-extern void *fn_1_12ADA0(char *dst, void *arg);
 extern s16 fn_1_12C930(s16);
 extern s16 fn_1_12EF24(s16, s16);
 extern void fn_1_12EF80(s16, void *, void *);
@@ -1270,7 +1253,6 @@ extern void fn_1_140EE8(u8 arg0, int arg1, int arg2);
 extern void fn_1_141338(u32 arg0, u32 arg1, u32 arg2, u32 arg3, f32 arg4);
 extern u32 fn_1_141360(u32, u32, u32, u32, f32, f32);
 extern u32 fn_1_14D6D8(s16 index);
-extern void fn_1_14D728(Source *source, Display *displays);
 extern void fn_1_14DEC8(void *arg0, void *arg1, void *arg2, void *arg3, int arg4);
 extern void fn_1_14E09C();
 extern void fn_1_14E1E0();
@@ -1649,8 +1631,8 @@ void fn_1_14B8FC(void);
 void fn_1_14B93C(void);
 void fn_1_14BC3C(void);
 void fn_1_14BC40(void);
-void fn_1_14BCBC(u32 arg0, u32 arg1);
-void fn_1_14BD44(void *arg0, void *arg1);
+void fn_1_14BCBC(u8 *sel, s16 port);
+void fn_1_14BD44(u8 *sel, s16 port);
 void fn_1_14BD74(void);
 void fn_1_14BD94(const u8 *arg0);
 u32 fn_1_14BE30(void);

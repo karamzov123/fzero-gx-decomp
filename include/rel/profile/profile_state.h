@@ -2,6 +2,7 @@
 #define REL_PROFILE_PROFILE_STATE_H
 
 #include "types.h"
+#include "version.h"
 
 typedef struct {
     u32 count;
@@ -32,6 +33,22 @@ struct ProfileSub {
     u8 pad6[2];
     Car car;
 };
+
+/* a machine's engine and maker names, per language (English, German, French, Spanish, Italian, Japanese) */
+typedef struct {
+    char engine[6][0x40];
+    char maker[6][VERSION_SELECT(0x40, 0x80, 0x40)];
+} ProfileMachineText;
+
+/* one machine of the machine page */
+typedef struct {
+    u8 pad_0[0x324];
+    s32 handle;
+    u8 pad_328[0x10];
+    void *objects[5][3];
+    u8 pad_374[8];
+    u32 items[49];
+} ProfileMachine;
 
 /* The profile screen state (lbl_1_bss_8B614, owned by main.rel). Each module function sees it
  * through one type; fields whose signedness differs between functions share an offset in a union. */

@@ -56,7 +56,7 @@ extern void *lbl_801A6410;
 extern f32 (*lbl_801A6D00)[4];
 
 extern void fn_80008BA8(void *dst, const void *src, u32 size);
-extern void fn_8003462C(u32 prim, u32 fmt, u16 count);
+extern void GXBegin(u32 prim, u32 fmt, u16 count);
 extern void lbl_8006DB74(void *);
 extern void lbl_8006DCA4(void);
 extern void fn_800720B0(u32);
@@ -104,7 +104,7 @@ void fn_1_5773C(AvVec *a, AvVec *b, AvColor *color) {
     fn_1_57DC0();
     c = *color;
     GXLoadPosMtxImm(lbl_801A6D00, 0);
-    fn_8003462C(0xA8, 0, 2);
+    GXBegin(0xA8, 0, 2);
     GXPosition3f32(a->x, a->y, a->z);
     GXColor4u8(c.r, c.g, c.b, c.a);
     GXPosition3f32(b->x, b->y, b->z);
@@ -122,7 +122,7 @@ void fn_1_57810(u16 n, AvVec *verts, AvColor *color) {
     fn_1_57DC0();
     c = *color;
     GXLoadPosMtxImm(lbl_801A6D00, 0);
-    fn_8003462C(0xB0, 0, n);
+    GXBegin(0xB0, 0, n);
     p = verts;
     for (i = n; i > 0; i--) {
         GXPosition3f32(p->x, p->y, p->z);
@@ -134,7 +134,7 @@ void fn_1_57810(u16 n, AvVec *verts, AvColor *color) {
 void fn_1_579A0(AvVertex *a, AvVertex *b) {
     fn_1_57DC0();
     GXLoadPosMtxImm(lbl_801A6D00, 0);
-    fn_8003462C(0xA8, 0, 2);
+    GXBegin(0xA8, 0, 2);
     GXPosition3f32(a->x, a->y, a->z);
     GXColor4u8(a->color.r, a->color.g, a->color.b, a->color.a);
     GXPosition3f32(b->x, b->y, b->z);
@@ -150,7 +150,7 @@ void fn_1_57A70(u16 n, AvVertex *verts) {
     }
     fn_1_57DC0();
     GXLoadPosMtxImm(lbl_801A6D00, 0);
-    fn_8003462C(0xB0, 0, n);
+    GXBegin(0xB0, 0, n);
     p = verts;
     for (i = n; i > 0; i--) {
         GXPosition3f32(p->x, p->y, p->z);
@@ -240,7 +240,7 @@ void fn_1_57E84(AvLineDraw *draw) {
     fn_1_57DC0(); /* retail inlines this same-TU function here */
     fn_80074918(1, 3, 1);
     GXLoadPosMtxImm(draw->mtx, 0);
-    fn_8003462C(draw->prim, 0, draw->count);
+    GXBegin(draw->prim, 0, draw->count);
     count = draw->count;
     v = draw->verts;
     for (i = 0; i < count; i++) {
@@ -279,7 +279,7 @@ static inline void AvLine_draw(u16 count, AvVertex *v) {
     s32 i;
 
     if (count >= 2) {
-        fn_8003462C(0xB0, 0, count);
+        GXBegin(0xB0, 0, count);
         for (i = 0; i < count; i++) {
             GXPosition3f32(v->x, v->y, v->z);
             GXColor4u8(v->color.r, v->color.g, v->color.b, v->color.a);

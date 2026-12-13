@@ -1,3 +1,4 @@
+#include "version.h"
 #include "types.h"
 #include "dolphin/gx.h"
 #include "dolphin/gx/GXPriv.h"
@@ -36,7 +37,7 @@ extern s32 lbl_801A6728;
 extern s32 lbl_801A66A0;
 extern void *lbl_801A6D00;
 
-extern void fn_8003462C(u32, u32, u32);
+extern void GXBegin(u32, u32, u32);
 extern f32 lbl_8006D188(s32);
 extern f32 lbl_8006D668(void *);
 extern void lbl_8006D758(void);
@@ -307,7 +308,7 @@ void fn_80008204(GXColor *color) {
     lbl_8006D758();
     GXLoadPosMtxImm(lbl_801A6D00, 0);
     lbl_8006DB30();
-    fn_8003462C(0x80, 0, 4);
+    GXBegin(0x80, 0, 4);
     GX_WRITE_F32(x1);
     GX_WRITE_F32(y0);
     GX_WRITE_F32(z);
@@ -345,12 +346,12 @@ void fn_800084E8(void *texture, RenderRect *rect) {
     top = sy * (rect->top * rect->z);
     bottom = sy * (rect->bottom * rect->z);
 
-    fn_8003462C(0x80, 0, 4);
+    GXBegin(0x80, 0, 4);
     RenderTexturedQuad(rect, left, top, right, bottom);
 
     fn_80008A4C(rect);
     z = rect->z;
-    fn_8003462C(0xB0, 0, 5);
+    GXBegin(0xB0, 0, 5);
     RenderPosition(left, top, z);
     RenderPosition(right, top, z);
     RenderPosition(right, bottom, z);
@@ -358,14 +359,14 @@ void fn_800084E8(void *texture, RenderRect *rect) {
     RenderPosition(left, top, z);
 
     if (rect->show_corners != 0) {
-        fn_8003462C(0xB0, 0, 5);
+        GXBegin(0xB0, 0, 5);
         RenderPosition(rect->corners[0].x, rect->corners[0].y, rect->corners[0].z);
         RenderPosition(rect->corners[1].x, rect->corners[1].y, rect->corners[1].z);
         RenderPosition(rect->corners[2].x, rect->corners[2].y, rect->corners[2].z);
         RenderPosition(rect->corners[3].x, rect->corners[3].y, rect->corners[3].z);
         RenderPosition(rect->corners[0].x, rect->corners[0].y, rect->corners[0].z);
 
-        fn_8003462C(0xA8, 0, 8);
+        GXBegin(0xA8, 0, 8);
         RenderPosition(rect->corners[0].x, rect->corners[0].y, rect->corners[0].z);
         RenderPosition(left, top, z);
         RenderPosition(rect->corners[1].x, rect->corners[1].y, rect->corners[1].z);
@@ -517,7 +518,20 @@ void fn_80008DB4(void *first, f32 amount, void *second, void *out) {
     PSMTXQuat(out, &result);
 }
 
-#if defined(VERSION_GFZE01)
+#if VERSION == VERSION_USA
 void fn_80008E30(void) {
+}
+#elif VERSION == VERSION_PAL
+extern u32 OSGetEuRgb60Mode(void);
+
+/* Converts a frame count to 50 Hz unless the 60 Hz mode is on; 1 and -1 stay as they are. */
+s32 fn_80008E30(s32 frames) {
+    if (OSGetEuRgb60Mode() == 0) {
+        if (frames == 1 || frames == -1) {
+            return frames;
+        }
+        return 50.0f * frames / 60.0f;
+    }
+    return frames;
 }
 #endif

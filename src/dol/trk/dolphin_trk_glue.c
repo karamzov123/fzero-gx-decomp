@@ -118,7 +118,7 @@ void TRKUARTInterruptHandler(void) {
 void InitializeProgramEndTrap(void) {
     u8 *trap = (u8 *)PPCHalt;
 
-    fn_800035C0(trap + 4, EndofProgramInstruction, 4);
+    TRK_memcpy(trap + 4, EndofProgramInstruction, 4);
     ICInvalidateRange(trap + 4, 4);
     DCFlushRange(trap + 4, 4);
 }
@@ -135,23 +135,23 @@ void ReserveEXI2Port(void) {
     ((DBCommVoidFn)gDBCommTable.post_stop)();
 }
 
-s32 fn_8008D398(u32 arg0, u32 arg1) {
+s32 TRKWriteUARTN(u32 arg0, u32 arg1) {
     u32 t0;
     t0 = ((DBCommIOFn)gDBCommTable.write)(arg0, arg1);
     return ((s32)((-t0) | t0) >> 31);
 }
 
-s32 fn_8008D3D4(u32 arg0, u32 arg1) {
+s32 TRKReadUARTN(u32 arg0, u32 arg1) {
     u32 t0;
     t0 = ((DBCommIOFn)gDBCommTable.read)(arg0, arg1);
     return ((s32)((-t0) | t0) >> 31);
 }
 
-void fn_8008D410(void) {
+void TRKPollUART(void) {
     ((DBCommVoidFn)gDBCommTable.peek)();
 }
 
-void fn_8008D440(void) {
+void EnableEXI2Interrupts(void) {
     if (TRK_Use_BBA == 0 && gDBCommTable.initialize_interrupts != 0) {
         ((DBCommVoidFn)gDBCommTable.initialize_interrupts)();
     }

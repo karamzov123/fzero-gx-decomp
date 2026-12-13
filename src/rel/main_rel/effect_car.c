@@ -1,4 +1,6 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/effect_car.h"
@@ -13,6 +15,9 @@
 #include "mathutil_mtxA_set_translate.h"
 #include "mathutil_lc.h"
 #include "mathutil_vec_dot_prod.h"
+#include "mathutil_vec_cross_prod.h"
+#include "mathutil_dot_3.h"
+#include "mathutil_cross_3.h"
 #include "mathutil_vec_distance_sq.h"
 #include "mathutil.h"
 
@@ -94,11 +99,7 @@ struct fn_1_6F90C_EffectCar {
     u16 field_b2;
 };
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec_6D7BC;
+typedef Vec3 Vec_6D7BC;
 
 typedef struct { f32 x, y, z; } Fn1_6DD68Vec;
 
@@ -361,6 +362,10 @@ extern s16 fn_1_58F50(const void *source);
 extern s16 camera_get_entry_field_0xa4(u32 index);
 extern void fn_1_6E140(Vec3_T *arg0, Vec3_T *arg1, f32 arg2);
 extern void fn_1_A5594(u32 arg0, void *pos);
+extern u8 lbl_1_bss_9C[0xC];
+
+/* Offsets into the loaded-model table (lbl_1_bss_38458->unk_8). The table's field order differs in the Japanese build. */
+#define EFFECT_MODEL(usa, jpn) VERSION_SELECT(usa, usa, jpn)
 extern void fn_1_6D7BC(Source_6D7BC *src, void *arg1, f32 strength);
 extern void fn_1_6FFA0(Fn6FFA0Car *car, void *arg1, u32 arg2);
 extern void fn_1_714A8(struct Fn1_714A8Car *car, f32 *axis, u32 arg2, f32 size);
@@ -468,16 +473,12 @@ static inline f32 effect_distance(const Vec3 *a, const Vec3 *b) {
     f32 dx = a->x;
     f32 dy = a->y;
     f32 dz = a->z;
-    f32 sum;
 
     dx -= b->x;
     dy -= b->y;
     dz -= b->z;
 
-    sum = dx * dx;
-    sum += dy * dy;
-    sum += dz * dz;
-    return lbl_8006D0B4(sum);
+    return lbl_8006D0B4(mathutil_sum_of_sq_3(dx, dy, dz));
 }
 
 /* Distance from pos to the nearest player. */
@@ -498,23 +499,7 @@ static inline f32 effect_nearest_player_distance(const Vec3 *pos) {
 }
 
 static inline void fn_1_68284_cross(const Vec3f *a, const Vec3f *b, f32 *out) {
-    f32 ax, ay, az, bx, by, bz;
-    f32 x, y, z;
-    ay = a->y;
-    bz = b->z;
-    az = a->z;
-    bx = b->x;
-    by = b->y;
-    ax = a->x;
-    x = ay * bz;
-    y = az * bx;
-    z = ax * by;
-    x -= az * by;
-    y -= ax * bz;
-    z -= ay * bx;
-    out[0] = x;
-    out[1] = y;
-    out[2] = z;
+    mathutil_vec_cross_prod((Vec3 *)a, (Vec3 *)b, (Vec3 *)out);
 }
 void fn_1_68284(u32 arg0) {
     u32 flags;
@@ -567,7 +552,11 @@ void fn_1_68284(u32 arg0) {
         fn_1_A3C78(S16_AT(data,4),lbl_801A66A0 % divisor);
     }
     if (U16_AT(data,0x214)) {
+#if VERSION == VERSION_JPN
+        fn_1_A5594(0xa9092e00, (Fn183D28Vec3 *)(arg0 + 0x3c));
+#else
         if (!(lbl_801A66C8 & 0xf)) fn_1_A2D84(0xa9092e00);
+#endif
         fn_1_71CA0((void *)arg0,&loc_38,U16_AT(data,0x214));
         if (U16_AT(data,0x214) < 180) return;
     }
@@ -690,20 +679,35 @@ typedef struct Effect68B6C {
     u32 mtx[12];
 } Effect68B6C;
 
-static inline f32 dot68B6C(f32 ax, f32 ay, f32 az, f32 bx, f32 by, f32 bz) {
-    f32 v = ax * bx;
-    v = __fmadds(ay, by, v);
-    v = __fmadds(az, bz, v);
-    return v;
+#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : (x) > (hi) ? (hi) : (x))
+
+/* removes t's part along the normal n */
+static inline void project68B6C(Vec68B6C *t, Vec68B6C *n) {
+    f32 d = -mathutil_vec_dot_prod((Vec3 *)t, (Vec3 *)n);
+
+    t->x = t->x + d * n->x;
+    t->y = t->y + d * n->y;
+    t->z = t->z + d * n->z;
 }
 
-/* WARNING: compiler-diff device, not original code: fp_contract off; removal changes 359 disassembly lines (effect_car/fn_1_680F8.c) */
-#pragma fp_contract off
-/* WARNING: compiler-diff device, not original code: opt_lifetimes off; removal changes 250 disassembly lines (effect_car/fn_1_680F8.c) */
-#pragma opt_lifetimes off
+/* is a longer than b? */
+static inline s32 is_longer68B6C(Vec68B6C *a, Vec68B6C *b) {
+    register f32 lenB, lenA;
+    register f32 bx, by, bz;
+    register f32 ax, ay, az;
+
+    ax = a->x;
+    ay = a->y;
+    az = a->z;
+    bx = b->x;
+    by = b->y;
+    bz = b->z;
+    MATHUTIL_DOT_3(lenA, ax, ay, az, ax, ay, az);
+    MATHUTIL_DOT_3(lenB, bx, by, bz, bx, by, bz);
+    return lenA >= lenB;
+}
+
 void fn_1_68B6C(s8 a, s8 b) {
-    f32 intensity;
-    f32 spread;
     Effect68B6C effect;
     u32 matA[12];
     u32 matB[12];
@@ -716,30 +720,21 @@ void fn_1_68B6C(s8 a, s8 b) {
     Vec68B6C upA;
     Vec68B6C upB;
     Vec68B6C dir;
-    f32 rel[3];
+    Vec68B6C rel;
     Player68B6C *pa;
     Player68B6C *pb;
     Car68B6C *carA;
     Car68B6C *carB;
-    s8 ia;
-    s8 ib;
     f32 speed;
-    f32 spread_r1;
-    f32 lenA_r1;
-    f32 c255, c1_5, c0_5, c0_1, c0_7, c0_4, cRand, c0_0, c85, c1_0, c0_8;
-    f64 c2_0;
-    f32 lenB;
+    f32 intensity;
+    f32 spread;
     f32 scale;
-    f32 bx, by, bz;
-    f32 ax, ay, az;
     f32 k;
     s32 effectType;
     s32 id;
 
-    ia = a;
-    ib = b;
-    pa = fn_1_86254(ia);
-    pb = fn_1_86254(ib);
+    pa = fn_1_86254(a);
+    pb = fn_1_86254(b);
     carA = fn_1_868C0(a);
     carB = fn_1_868C0(b);
     {
@@ -749,32 +744,32 @@ void fn_1_68B6C(s8 a, s8 b) {
         if (state >= 3 && pa->camera == -1) return;
     }
 
-    memset(&effect, 0, 0xe8);
+    memset(&effect, 0, sizeof(effect));
     effect.flags = 0xffff;
     effect.color.x = 255.0f;
     effect.color.y = 102.0f;
     effect.color.z = 0.0f;
-    fn_1_862D4(ia, &posA);
-    fn_1_862D4(ib, &posB);
-    fn_1_8658C(ia, &prevA);
-    fn_1_8658C(ib, &prevB);
-    fn_1_8636C(ia, matA);
-    fn_1_8636C(ib, matB);
+    fn_1_862D4(a, &posA);
+    fn_1_862D4(b, &posB);
+    fn_1_8658C(a, &prevA);
+    fn_1_8658C(b, &prevB);
+    fn_1_8636C(a, matA);
+    fn_1_8636C(b, matB);
     velA.x = posA.x - prevA.x;
     velA.y = posA.y - prevA.y;
     velA.z = posA.z - prevA.z;
     velB.x = posB.x - prevB.x;
     velB.y = posB.y - prevB.y;
     velB.z = posB.z - prevB.z;
-    rel[0] = velB.x - velA.x;
-    rel[1] = velB.y - velA.y;
-    rel[2] = velB.z - velA.z;
+    rel.x = velB.x - velA.x;
+    rel.y = velB.y - velA.y;
+    rel.z = velB.z - velA.z;
     dir.x = posB.x - posA.x;
     dir.y = posB.y - posA.y;
     dir.z = posB.z - posA.z;
     lbl_8006D668(&dir);
-    fn_1_862A8(ia, &upA);
-    fn_1_862A8(ib, &upB);
+    fn_1_862A8(a, &upA);
+    fn_1_862A8(b, &upB);
     upA.x += 0.8 * dir.x;
     upA.y += 0.8 * dir.y;
     upA.z += 0.8 * dir.z;
@@ -782,19 +777,12 @@ void fn_1_68B6C(s8 a, s8 b) {
     upB.y -= 0.8 * dir.y;
     upB.z -= 0.8 * dir.z;
     lbl_8006D5F0(1.6f, &dir, &dir);
-    {
-        f32 length;
-        Vec68B6C *r = (Vec68B6C *)rel;
-        length = r->x * r->x;
-        length = __fmadds(r->y, r->y, length);
-        length = __fmadds(r->z, r->z, length);
-        speed = length;
-    }
+    speed = mathutil_vec_dot_prod((Vec3 *)&rel, (Vec3 *)&rel);
     posA.x += dir.x;
     posA.y += dir.y;
     posA.z += dir.z;
     speed = 3.0f * speed;
-    intensity = speed < 0.01f ? 0.01f : speed > 0.6f ? 0.6f : speed;
+    intensity = CLAMP(speed, 0.01f, 0.6f);
     id = a;
     fn_1_A33F0(id, intensity);
     effect.offset = posA;
@@ -812,121 +800,60 @@ void fn_1_68B6C(s8 a, s8 b) {
     fn_1_6CF3C((struct fn_1_6CF3C_Arg0 *)&effect, (struct fn_1_6CF3C_Vec *)&upB, 0.3 * intensity, 0.7f);
     if (intensity <= 0.2f) return;
 
-    cRand = 32767.0f;
-    c0_4 = 0.4f;
-    c0_7 = 0.7f;
-    c0_1 = 0.1f;
-    c0_5 = 0.5f;
-    c1_5 = 1.5f;
-    c2_0 = 2.0;
-    c0_8 = 0.8f;
-    c255 = 255.0f;
-    c1_0 = 1.0f;
-    c85 = 85.0f;
-    c0_0 = 0.0f;
     for (effectType = 1; effectType < 2; effectType++) {
-    memset(&effect, 0, 0xe8);
-    {
-        f32 v0, v1;
-        f32 v2, v3;
-        f32 lengthA, lengthB;
-        v0 = velA.x;
-        lengthA = v0 * v0;
-        v1 = velA.y;
-        lengthA = __fmadds(v1, v1, lengthA);
-        v0 = velA.z;
-        v2 = velB.x;
-        lengthA = __fmadds(v0, v0, lengthA);
-        lengthB = v2 * v2;
-        v2 = velB.y;
-        lengthB = __fmadds(v2, v2, lengthB);
-        v3 = velB.z;
-        lengthB = __fmadds(v3, v3, lengthB);
-        lenA_r1 = lengthA;
-        lenB = lengthB;
-    }
-    if (lenA_r1 >= lenB) {
-        id = a;
-    } else {
-        id = b;
-    }
-    effect.id = id;
-    effect.kind = 5;
-    effect.flags = 1;
-    if (effectType == 2) {
-        effect.attr |= 0x8000;
-    } else {
-        effect.attr |= 0x10000;
-    }
-    effect.offset = posA;
-    scale = c0_7 + c0_4 * (fn_1_584AC() / cRand);
-    effect.tangent.x = velA.x * scale;
-    effect.tangent.y = velA.y * scale;
-    effect.tangent.z = velA.z * scale;
-    spread_r1 = lbl_8006D0B4((dot68B6C(velA.x, velA.y, velA.z, velA.x, velA.y, velA.z)));
-    spread_r1 = c0_1 * spread_r1;
-    effect.tangent.x += spread_r1 * (fn_1_584AC() / cRand - c0_5);
-    effect.tangent.y += spread_r1 * (fn_1_584AC() / cRand - c0_5);
-    effect.tangent.z += spread_r1 * (fn_1_584AC() / cRand - c0_5);
-    {
-        f32 tz, d, uz, uy;
-        f64 ux;
-        f32 ty, tx, projection;
-        tx = effect.tangent.x;
-        ux = upA.x;
-        tz = effect.tangent.z;
-        ty = effect.tangent.y;
-        uy = upA.y;
-        uz = upA.z;
-        projection = tx * (f32)ux;
-        projection = __fmadds(ty, uy, projection);
-        projection = __fmadds(tz, uz, projection);
-        d = -projection;
-        {
-            Vec68B6C correction;
-            correction.x = d * (f32)ux;
-            correction.y = d * uy;
-            correction.z = d * uz;
-            effect.tangent.x = tx + correction.x;
-            effect.tangent.y = ty + correction.y;
-            effect.tangent.z = tz + correction.z;
+        memset(&effect, 0, sizeof(effect));
+        if (is_longer68B6C(&velA, &velB)) {
+            id = a;
+        } else {
+            id = b;
         }
-    }
-    effect.position = posB;
-    bx = c1_5 * velB.x;
-    by = c1_5 * velB.y;
-    bz = c1_5 * velB.z;
-    effect.velocity.x = bx;
-    effect.velocity.y = by;
-    effect.velocity.z = bz;
-    spread = lbl_8006D0B4(dot68B6C(effect.velocity.x, effect.velocity.y, effect.velocity.z, effect.velocity.x, effect.velocity.y, effect.velocity.z));
-    spread = c2_0 * spread;
-    effect.velocity.x += spread * (fn_1_584AC() / cRand - c0_5);
-    effect.velocity.y += spread * (fn_1_584AC() / cRand - c0_5);
-    effect.velocity.z += spread * (fn_1_584AC() / cRand - c0_5);
-    {
-        f32 colorScale = c0_8 + 0.2f * (fn_1_584AC() / cRand);
-        effect.color.x = (c255 * (c0_5 * (c1_0 + colorScale))) / c255;
-        effect.color.y = (c85 * colorScale) / c255;
-        effect.color.z = c0_0;
-    }
-    effect.direction.x = upA.x + c0_4 * (fn_1_584AC() / cRand - c0_5);
-    effect.direction.y = upA.y + c0_4 * (fn_1_584AC() / cRand - c0_5);
-    effect.direction.z = upA.z + c0_4 * (fn_1_584AC() / cRand - c0_5);
-    lbl_8006D668(&effect.direction);
-    effect.lifetime = 24;
-    fn_1_58F50(&effect);
+        effect.id = id;
+        effect.kind = 5;
+        effect.flags = 1;
+        if (effectType == 2) {
+            effect.attr |= 0x8000;
+        } else {
+            effect.attr |= 0x10000;
+        }
+        effect.offset = posA;
+        scale = 0.7f + 0.4f * (fn_1_584AC() / 32767.0f);
+        effect.tangent.x = velA.x * scale;
+        effect.tangent.y = velA.y * scale;
+        effect.tangent.z = velA.z * scale;
+        spread = 0.1f * lbl_8006D0B4(mathutil_sum_of_sq_3(velA.x, velA.y, velA.z));
+        effect.tangent.x += spread * (fn_1_584AC() / 32767.0f - 0.5f);
+        effect.tangent.y += spread * (fn_1_584AC() / 32767.0f - 0.5f);
+        effect.tangent.z += spread * (fn_1_584AC() / 32767.0f - 0.5f);
+        project68B6C(&effect.tangent, &upA);
+        effect.position = posB;
+        effect.velocity.x = 1.5f * velB.x;
+        effect.velocity.y = 1.5f * velB.y;
+        effect.velocity.z = 1.5f * velB.z;
+        spread = 2.0 * lbl_8006D0B4(mathutil_sum_of_sq_3(effect.velocity.x, effect.velocity.y, effect.velocity.z));
+        effect.velocity.x += spread * (fn_1_584AC() / 32767.0f - 0.5f);
+        effect.velocity.y += spread * (fn_1_584AC() / 32767.0f - 0.5f);
+        effect.velocity.z += spread * (fn_1_584AC() / 32767.0f - 0.5f);
+        {
+            f32 shade = 0.8f + 0.2f * (fn_1_584AC() / 32767.0f);
+            effect.color.x = (255.0f * (0.5f * (1.0f + shade))) / 255.0f;
+            effect.color.y = (85.0f * shade) / 255.0f;
+            effect.color.z = 0.0f;
+        }
+        effect.direction.x = upA.x + 0.4f * (fn_1_584AC() / 32767.0f - 0.5f);
+        effect.direction.y = upA.y + 0.4f * (fn_1_584AC() / 32767.0f - 0.5f);
+        effect.direction.z = upA.z + 0.4f * (fn_1_584AC() / 32767.0f - 0.5f);
+        lbl_8006D668(&effect.direction);
+        effect.lifetime = 24;
+        fn_1_58F50(&effect);
     }
     if (speed <= 0.5f) return;
     if (camera_get_entry_field_0xa4((u8)pa->camera) == 0) return;
     if (camera_get_entry_field_0xa4((u8)pb->camera) == 0) return;
-    k = speed / 4.0f;
-    k = k < 0.1f ? 0.1f : k > 1.0f ? 1.0f : k;
+    k = CLAMP(speed / 4.0f, 0.1f, 1.0f);
     fn_1_6E140((Vec3_T *)&posA, (Vec3_T *)&velA, k);
     fn_1_6E140((Vec3_T *)&posB, (Vec3_T *)&velB, k);
 }
-#pragma opt_lifetimes reset
-#pragma fp_contract reset
+#undef CLAMP
 typedef struct Effect694A4 {
     u8 pad0[0x8];
     u32 attr;
@@ -957,8 +884,6 @@ static inline f32 clamp694A4(f32 x, f32 lo, f32 hi) {
     return x < lo ? lo : x > hi ? hi : x;
 }
 
-/* WARNING: compiler-diff device, not original code: fp_contract off; removal changes 370 disassembly lines (effect_car/fn_1_680F8.c) */
-#pragma fp_contract off
 void fn_1_694A4(s32 id, Vec694A4 *pos, Vec694A4 *up, f32 scale) {
     static const Vec694A4 zero = { 0.0f, 0.0f, 0.0f };
     Effect694A4 effect;
@@ -1069,7 +994,6 @@ void fn_1_694A4(s32 id, Vec694A4 *pos, Vec694A4 *up, f32 scale) {
         }
     }
 }
-#pragma fp_contract reset
 typedef struct fn_1_69BBC_EffectCar {
     u8 pad_00[0x1a];
     u16 field_1a;
@@ -1142,8 +1066,6 @@ static inline void rejectl69BCC(Vec69BCC *t, Vec69BCC *n) {
     t->z = t->z + d * n->z;
 }
 
-/* WARNING: compiler-diff device, not original code: fp_contract off; removal changes 369 disassembly lines (effect_car/fn_1_680F8.c) */
-#pragma fp_contract off
 void fn_1_69BCC(Effect69BCC *effect) {
     Effect69BCC spark;
     Effect69BCC glow;
@@ -1327,7 +1249,6 @@ void fn_1_69BCC(Effect69BCC *effect) {
         trail.tangent = delta;
     }
 }
-#pragma fp_contract reset
 typedef struct VecA7 {
     f32 x, y, z;
 } VecA7;
@@ -1419,14 +1340,14 @@ void fn_1_6A7A4(u32 arg0, void *arg1) {
     effect.kind = 5;
     effect.flags = 0xffff;
     effect.field88 = CARF(0x88);
-    v4 = 0.8f + (f32)(0.2f * (fn_1_584AC() / 32767.0f));
+    v4 = 0.8f + (0.2f * (fn_1_584AC() / 32767.0f));
     z = 0.5f * (1.0f + v4);
     effect.color.x = (128.0f * v4) / 255.0f;
     effect.color.y = (224.0f * v4) / 255.0f;
     effect.color.z = (255.0f * z) / 255.0f;
-    effect.direction.x = normal->x + (f32)(0.4f * (fn_1_584AC() / 32767.0f - 0.5f));
-    effect.direction.y = normal->y + (f32)(0.4f * (fn_1_584AC() / 32767.0f - 0.5f));
-    effect.direction.z = normal->z + (f32)(0.4f * (fn_1_584AC() / 32767.0f - 0.5f));
+    effect.direction.x = normal->x + (0.4f * (fn_1_584AC() / 32767.0f - 0.5f));
+    effect.direction.y = normal->y + (0.4f * (fn_1_584AC() / 32767.0f - 0.5f));
+    effect.direction.z = normal->z + (0.4f * (fn_1_584AC() / 32767.0f - 0.5f));
     lbl_8006D668(&effect.direction);
     effect.lifetime = 0x12;
     if (!fn_1_66B8((void *)(arg0 + 0x3c), 8.0f)) return;
@@ -1445,45 +1366,42 @@ void fn_1_6A7A4(u32 arg0, void *arg1) {
                 effect.offset.z -= 1.0f;
             }
             lbl_8006E1B0(&effect.offset, &effect.offset);
-            factor = 0.7f + (f32)(0.4f * (fn_1_584AC() / 32767.0f));
+            factor = 0.7f + (0.4f * (fn_1_584AC() / 32767.0f));
             effect.tangent.x = CARF(0x48) * factor;
             effect.tangent.y = CARF(0x4c) * factor;
             effect.tangent.z = CARF(0x50) * factor;
             dot = effect.tangent.x * normal->x;
-            dot += effect.tangent.y * normal->y;
-            dot += effect.tangent.z * normal->z;
+            dot = __fmadds(effect.tangent.y, normal->y, dot);
+            dot = __fmadds(effect.tangent.z, normal->z, dot);
             dot = -dot;
-            effect.tangent.x += (f32)(dot * normal->x);
-            effect.tangent.y += (f32)(dot * normal->y);
-            effect.tangent.z += (f32)(dot * normal->z);
+            effect.tangent.x += (dot * normal->x);
+            effect.tangent.y += (dot * normal->y);
+            effect.tangent.z += (dot * normal->z);
             if (fn_1_584AC() % 3 == 0) {
-                factor = 0.4f + (f32)(0.3f * (fn_1_584AC() / 32767.0f));
+                factor = 0.4f + (0.3f * (fn_1_584AC() / 32767.0f));
                 speed = *(f32 *)((u8 *)v0 + 0x17c) / 500.0f - 0.2f;
                 clamp = speed < 0.0f ? 0.0f : speed > 1.0f ? 1.0f : speed;
                 factor *= clamp;
-                effect.tangent.x += (f32)(factor * normal->x);
-                effect.tangent.y += (f32)(factor * normal->y);
-                effect.tangent.z += (f32)(factor * normal->z);
+                effect.tangent.x += (factor * normal->x);
+                effect.tangent.y += (factor * normal->y);
+                effect.tangent.z += (factor * normal->z);
             }
             effect.offset.x -= effect.tangent.x;
             effect.offset.y -= effect.tangent.y;
             effect.offset.z -= effect.tangent.z;
             effect.position.x = 0.5f * (effect.offset.x + CARF(0x3c));
-            effect.position.y = 0.3f + (f32)(0.5f * (effect.offset.y + CARF(0x40)));
+            effect.position.y = 0.3f + (0.5f * (effect.offset.y + CARF(0x40)));
             effect.position.z = 0.5f * (effect.offset.z + CARF(0x44));
             tx = 1.5f * CARF(0x48);
             effect.velocity.x = tx;
-            dot = tx * tx;
             ty = 1.5f * CARF(0x4c);
             effect.velocity.y = ty;
-            dot += ty * ty;
             tz = 1.5f * CARF(0x50);
             effect.velocity.z = tz;
-            dot += tz * tz;
-            v4 = lbl_8006D0B4(dot);
-            effect.velocity.x += (f32)(v4 * (fn_1_584AC() / 32767.0f - 0.5f));
-            effect.velocity.y += (f32)(v4 * (fn_1_584AC() / 32767.0f - 0.5f));
-            effect.velocity.z += (f32)(v4 * (fn_1_584AC() / 32767.0f - 0.5f));
+            v4 = lbl_8006D0B4(mathutil_sum_of_sq_3(tx, ty, tz));
+            effect.velocity.x += (v4 * (fn_1_584AC() / 32767.0f - 0.5f));
+            effect.velocity.y += (v4 * (fn_1_584AC() / 32767.0f - 0.5f));
+            effect.velocity.z += (v4 * (fn_1_584AC() / 32767.0f - 0.5f));
             fn_1_58F50(&effect);
         }
         v2 += 0x5c;
@@ -1491,15 +1409,6 @@ void fn_1_6A7A4(u32 arg0, void *arg1) {
 }
 #undef CARF
 #undef CARF
-/* WARNING: compiler-diff device, not original code. Creates fn_1_6AF70's new literals (0.93f, 5.0f, 2.0f, 0.05f, 0.08f) in retail pool order: retail orders 0.05f before 0.08f but numbers the 0.08f register first, and no spelling of the timer expression reproduces both (strip_allow.txt). */
-static void effect_car_order_6AF70(f32 *f) {
-    f[0] = 0.93f;
-    f[1] = 5.0f;
-    f[2] = 2.0f;
-    f[3] = 0.05f;
-    f[4] = 0.08f;
-}
-
 static inline f32 fn_1_6AF70_random(void) {
     return fn_1_584AC() / (32767.0f);
 }
@@ -1511,26 +1420,25 @@ static inline void fn_1_6AF70_scale(fn_1_6AF70_Vec *dst, const fn_1_6AF70_Vec *s
     dst->z = scale * src->z;
 }
 static inline f32 fn_1_6AF70_dot(const fn_1_6AF70_Vec *a, const fn_1_6AF70_Vec *b) {
-    f32 x = a->x;
-    f32 y = a->y;
-    f32 z = a->z;
-    f32 bx = b->x;
-    f32 by = b->y;
-    f32 bz = b->z;
-    f32 result = x * bx;
-    result += y * by;
-    result += z * bz;
-    return result;
+    register f32 r;
+    register f32 x = a->x;
+    register f32 y = a->y;
+    register f32 z = a->z;
+    register f32 bx = b->x;
+    register f32 by = b->y;
+    register f32 bz = b->z;
+    MATHUTIL_DOT_3(r, x, y, z, bx, by, bz);
+    return r;
 }
 static inline void fn_1_6AF70_add_scaled(fn_1_6AF70_Vec *dst, const fn_1_6AF70_Vec *src, f32 scale) {
-    dst->x = dst->x + (f32)(src->x * scale);
-    dst->y = dst->y + (f32)(src->y * scale);
-    dst->z = dst->z + (f32)(src->z * scale);
+    dst->x = dst->x + (src->x * scale);
+    dst->y = dst->y + (src->y * scale);
+    dst->z = dst->z + (src->z * scale);
 }
 static inline void fn_1_6AF70_sub_scaled(fn_1_6AF70_Vec *dst, const fn_1_6AF70_Vec *src, f32 scale) {
-    dst->x = dst->x - (f32)(src->x * scale);
-    dst->y = dst->y - (f32)(src->y * scale);
-    dst->z = dst->z - (f32)(src->z * scale);
+    dst->x = dst->x - (src->x * scale);
+    dst->y = dst->y - (src->y * scale);
+    dst->z = dst->z - (src->z * scale);
 }
 static inline void fn_1_6AF70_project_sub(fn_1_6AF70_Vec *dst, const fn_1_6AF70_Vec *src, f32 scale) {
     dst->x = dst->x - (f32)(scale * src->x);
@@ -1541,14 +1449,40 @@ static inline f32 fn_1_6AF70_distance(const fn_1_6AF70_Vec *a, const fn_1_6AF70_
     f32 x = a->x;
     f32 y = a->y;
     f32 z = a->z;
-    f32 result;
     x -= b->x;
     y -= b->y;
     z -= b->z;
-    result = x * x;
-    result += y * y;
-    result += z * z;
-    return lbl_8006D0B4(result);
+    return lbl_8006D0B4(mathutil_sum_of_sq_3(x, y, z));
+}
+
+/* keeps most of the side's movement and removes the part along its contact normal */
+static void fn_1_6AF70_slide(fn_1_6AF70_Vec *dst, const fn_1_6AF70_Vec *move, const fn_1_6AF70_Vec *normal) {
+    f32 dot;
+
+    fn_1_6AF70_scale(dst, move, 0.93f);
+    dot = fn_1_6AF70_dot(dst, normal);
+    fn_1_6AF70_project_sub(dst, normal, dot);
+}
+
+/* distance of two points, at most 5 */
+static f32 fn_1_6AF70_trail_length(const fn_1_6AF70_Vec *a, const fn_1_6AF70_Vec *b) {
+    return fn_1_6AF70_distance(a, b) < 0.0f ? 0.0f : fn_1_6AF70_distance(a, b) > 5.0f ? 5.0f : fn_1_6AF70_distance(a, b);
+}
+
+/* number of particles along a trail */
+static void fn_1_6AF70_trail_count(f32 length, s32 *count) {
+    if (length > 4.0f) {
+        *count = 3;
+    } else if (length > 2.0f) {
+        *count = 2;
+    } else {
+        *count = 1;
+    }
+}
+
+/* particle life time in frames */
+static s32 fn_1_6AF70_life(f32 power) {
+    return 60.0f * (0.05f + 0.08f * (power * (fn_1_584AC() / 32767.0f)));
 }
 
 void fn_1_6AF70(u32 arg0, void * arg1) {
@@ -1565,17 +1499,16 @@ void fn_1_6AF70(u32 arg0, void * arg1) {
     f32 v65;
     f32 v4;
     u32 v5;
-    /* side delta and direction: declared highest-to-lowest so dz/dy colour before dx and nz before ny */
-    f32 dz;
-    f32 dy;
-    f32 dx;
-    f32 nx;
-    f32 nz;
-    f32 ny;
-    f32 v32;
+    /* side delta and direction */
+    register f32 dz;
+    register f32 dy;
+    register f32 dx;
+    register f32 nx;
+    register f32 nz;
+    register f32 ny;
+    register f32 v32;
     s16 v33;
     u32 v34;
-    f32 v41;
     u32 v43;
     f32 v44;
     f32 v45;
@@ -1590,8 +1523,6 @@ void fn_1_6AF70(u32 arg0, void * arg1) {
     f32 v55;
     u32 v56;
     f32 v57;
-    f32 v67;
-    f32 v69;
     f32 v71;
     f32 v73;
     f32 v74;
@@ -1634,19 +1565,17 @@ outer_loop:
     v5 = *(u32 *)(v1);
     v7 = 0;
     if ((v5 & 0x2) == 0 && (v5 & 0x4) != 0) {
-    /* direction loads stay locals: the delta stores below may alias arg1 */
-    dx = *(f32 *)(v1 + 32) - *(f32 *)(v1 + 20);
-    dy = *(f32 *)(v1 + 36) - *(f32 *)(v1 + 24);
-    dz = *(f32 *)(v1 + 40) - *(f32 *)(v1 + 28);
+    /* side delta first, then its components as the dot operands (the stores forward to the registers) */
+    delta.x = *(f32 *)(v1 + 32) - *(f32 *)(v1 + 20);
+    delta.y = *(f32 *)(v1 + 36) - *(f32 *)(v1 + 24);
+    delta.z = *(f32 *)(v1 + 40) - *(f32 *)(v1 + 28);
+    dx = delta.x;
+    dy = delta.y;
+    dz = delta.z;
     nx = *(f32 *)arg1;
     ny = *(f32 *)((u8 *)arg1 + 4);
     nz = *(f32 *)((u8 *)arg1 + 8);
-    loc_20 = dx;
-    loc_24 = dy;
-    loc_28 = dz;
-    v32 = dx * nx;
-    v32 += dy * ny;
-    v32 += dz * nz;
+    MATHUTIL_DOT_3(v32, dx, dy, dz, nx, ny, nz);
     v6 = v32;
     if (v32 > (0.0f)) {
         if (v75 == 3 || v75 == 1) goto next_side; /* Keep the verified branch to next_side. */
@@ -1672,11 +1601,9 @@ outer_loop:
         *(u16 *)((u8 *)&loc_5C + 12) = 2;
         *(u16 *)((u8 *)&loc_5C + 26) = 3;
         v34 = lbl_1_bss_38458->unk_8;
-        *(u32 *)((u8 *)&loc_5C + 52) = *(u32 *)((u8 *)v34 + 232);
+        *(u32 *)((u8 *)&loc_5C + 52) = *(u32 *)((u8 *)v34 + EFFECT_MODEL(232, 328));
     }
-    fn_1_6AF70_scale((fn_1_6AF70_Vec *)&loc_5C[18], (const fn_1_6AF70_Vec *)&delta, (0.930000007f));
-    v41 = fn_1_6AF70_dot((const fn_1_6AF70_Vec *)&loc_5C[18], (const fn_1_6AF70_Vec *)(v1 + 56));
-    fn_1_6AF70_project_sub((fn_1_6AF70_Vec *)&loc_5C[18], (const fn_1_6AF70_Vec *)(v1 + 56), v41);
+    fn_1_6AF70_slide((fn_1_6AF70_Vec *)&loc_5C[18], (const fn_1_6AF70_Vec *)&delta, (const fn_1_6AF70_Vec *)(v1 + 56));
     t3 = fn_1_584AC();
     v43 = t3;
     v44 = v43;
@@ -1718,37 +1645,20 @@ outer_loop:
     loc_C = *(u32 *)(v1 + 24);
     loc_1C = v56;
     loc_10 = *(u32 *)(v1 + 28);
-#define SIDE_DISTANCE fn_1_6AF70_distance((const fn_1_6AF70_Vec *)&loc_14, (const fn_1_6AF70_Vec *)&loc_8)
-    v8 = SIDE_DISTANCE < (0.0f) ? (0.0f) :
-         SIDE_DISTANCE > (5.0f) ? (5.0f) : SIDE_DISTANCE;
-#undef SIDE_DISTANCE
+    v8 = fn_1_6AF70_trail_length((const fn_1_6AF70_Vec *)&loc_14, (const fn_1_6AF70_Vec *)&loc_8);
     v9 = v8;
-    if (v8 > (4.0f)) {
-    v10 = 3;
-    } else {
-    if (v8 > (2.0f)) {
-    v10 = 2;
-    } else {
-    v10 = 1;
-    }
-    }
+    fn_1_6AF70_trail_count(v8, &v10);
     v11 = 0;
     goto inner_test; /* Bottom-tested particle-count loop. */
 inner_loop:
     v64 = v9 / v8;
     v65 = ((1.0f)) - v64;
-    v67 = fn_1_6AF70_random();
-    /* reassigned step by step: a single-use local is re-lowered at its use, which
-       would hoist 60 and 0.05 ahead of 0.08 */
-    v69 = (v6 * v67);
-    v69 = v69 * (0.0799999982f);
-    v69 = v69 + (0.0500000007f);
-    *(u32 *)((u8 *)&loc_5C + 16) = (s32)(f32)(v69 * (60.0f));
-    loc_5C[15] = (f32)(*(f32 *)&loc_14 * v64) + (f32)(*(f32 *)&loc_8 * v65);
-    loc_5C[16] = (f32)(*(f32 *)&loc_18 * v64) + (f32)(*(f32 *)&loc_C * v65);
+    *(u32 *)((u8 *)&loc_5C + 16) = fn_1_6AF70_life(v6);
+    loc_5C[15] = (*(f32 *)&loc_14 * v64) + (*(f32 *)&loc_8 * v65);
+    loc_5C[16] = (*(f32 *)&loc_18 * v64) + (*(f32 *)&loc_C * v65);
     *(u32 *)((u8 *)&loc_5C + 60) = loc_14;
     *(u32 *)((u8 *)&loc_5C + 64) = loc_18;
-    loc_5C[17] = (f32)(*(f32 *)&loc_1C * v64) + (f32)(*(f32 *)&loc_10 * v65);
+    loc_5C[17] = (*(f32 *)&loc_1C * v64) + (*(f32 *)&loc_10 * v65);
     *(u32 *)((u8 *)&loc_5C + 68) = loc_1C;
     t10 = fn_1_584AC();
     v4 = t10;
@@ -1765,11 +1675,11 @@ inner_loop:
     t12 = fn_1_584AC();
     v71 = t12;
     v73 = v71 / ((32767.0f));
-    loc_5C[17] = loc_5C[17] + (f32)(((0.800000012f)) * (v73 - ((0.5f))));
+    loc_5C[17] = loc_5C[17] + (((0.800000012f)) * (v73 - ((0.5f))));
     fn_1_6AF70_sub_scaled((fn_1_6AF70_Vec *)&loc_5C[15], (const fn_1_6AF70_Vec *)&loc_5C[18], (1.0f));
     t13 = fn_1_584AC();
     {
-        f32 product = ((((0.5f)) + (f32)(((0.300000012f)) * (t13 / ((32767.0f))))));
+        f32 product = ((((0.5f)) + (((0.300000012f)) * (t13 / ((32767.0f))))));
         product *= ((0.5f));
         loc_5C[11] = product;
     }
@@ -1782,7 +1692,7 @@ inner_loop:
         loc_5C[10] = product;
     }
     t15 = fn_1_584AC();
-    v74 = ((0.5f)) + (f32)(((0.300000012f)) * (t15 / ((32767.0f))));
+    v74 = ((0.5f)) + (((0.300000012f)) * (t15 / ((32767.0f))));
     v4 = ((0.5f)) * v74;
     loc_5C[8] = v4;
     loc_5C[7] = ((0.800000012f)) * v74;
@@ -1815,11 +1725,16 @@ done:
 #undef loc_C
 #undef loc_10
 #undef SIDE_DISTANCE
-/* WARNING: compiler-diff device, not original code. Creates fn_1_6B8A4's new literals (0.9f, (f64)0.3f, 0.2) in retail pool order: retail orders (f64)0.3f before 0.2 but homes 0.2 first, and no spelling reproduces both (strip_allow.txt). */
-static void effect_car_order_6B8A4(f32 *f, f64 *d) {
-    f[0] = 0.9f;
-    d[0] = 0.30000001192092896;
-    d[1] = 0.2;
+/* a power of at most 0.9 */
+static void fn_1_6B8A4_limit(f32 *power) {
+    if (*power > 0.9f) {
+        *power = 0.9f;
+    }
+}
+
+/* particle size */
+static f64 fn_1_6B8A4_size(f32 power) {
+    return 0.3f + 0.2 * (power * (fn_1_584AC() / 32767.0f));
 }
 
 void fn_1_6B8A4(arg0, arg1, arg2)
@@ -1831,45 +1746,43 @@ f32 arg2;
     s32 v1;
     u32 v2;
     s32 v3;
-    f32 v4;
+    register f32 v4;
     f32 v5;
     f32 v6;
     u32 v8;
     f32 v9;
-    f32 v12;
-    f32 v11;
-    f32 v10;
-    f32 v54;
-    f32 v23;
-    f32 v22;
-    f32 v24;
-    f32 v25;
+    register f32 v39;
+    register f32 v38;
+    register f32 v37;
+    register f32 v12;
+    register f32 v11;
+    register f32 v10;
+    register f32 v40;
+    register f32 v21;
+    register f32 v23;
+    register f32 v22;
+    register f32 v24;
     s16 v26;
     f32 v27;
-    f32 v28;
-    f32 v29;
+    register f32 v28;
+    register f32 v29;
     f32 v31;
     f32 v32;
     f32 v33;
-    f32 v39;
-    f32 v38;
-    f32 v37;
     f32 v34;
-    f32 v30;
-    f32 v40;
+    register f32 v30;
     f32 v35;
     f32 v41;
     f32 v42;
     f32 v43;
-    f32 v46;
-    f32 v45;
-    f32 v44;
+    register f32 v46;
+    register f32 v45;
+    register f32 v44;
     f32 v47;
     f32 v48;
     f32 v49;
     f32 v50;
     f32 v51;
-    f64 v55;
     f32 v56;
     u32 v59;
     EffectParticle loc_50;
@@ -1887,7 +1800,6 @@ f32 arg2;
     u32 t7;
     u32 t9;
     u32 t10;
-    u32 t11;
     u32 t12;
     u32 t13;
     u32 t14;
@@ -1905,17 +1817,13 @@ f32 arg2;
     v3 = 4;
     do {
     if ((*(u32 *)(v2) & 0x2) == 0) {
-    v24 = *(f32 *)(arg0 + 72) * *(f32 *)(arg0 + 72);
+    v21 = *(f32 *)(arg0 + 72);
     v22 = *(f32 *)(arg0 + 76);
-    v24 += v22 * v22;
     v23 = *(f32 *)(arg0 + 80);
-    v24 += v23 * v23;
+    MATHUTIL_DOT_3(v24, v21, v22, v23, v21, v22, v23);
     v5 = v24;
+    fn_1_6B8A4_limit(&v5);
     {
-    v25 = 0.9f;
-    if (v5 > v25) {
-    v5 = v25;
-    }
     if (loc_50.owner == 0) {
     t3 = (memset( (void *)(&loc_50), 0, 232));
     v1 = (s32)(t3);
@@ -1924,25 +1832,23 @@ f32 arg2;
     loc_50.kind = 24;
     loc_50.owner = 1;
     v1 = lbl_1_bss_38458->unk_8;
-    loc_50.model = *(u32 *)((u8 *)v1 + 160);
+    loc_50.model = *(u32 *)((u8 *)v1 + EFFECT_MODEL(160, 64));
     }
     v4 = 0.8f;
-    loc_50.vel.x = (f32)(*(f32 *)((u8 *)arg0 + 72) * v4);
-    loc_50.vel.y = (f32)(*(f32 *)((u8 *)arg0 + 76) * v4);
-    loc_50.vel.z = (f32)(*(f32 *)((u8 *)arg0 + 80) * v4);
+    loc_50.vel.x = (*(f32 *)((u8 *)arg0 + 72) * v4);
+    loc_50.vel.y = (*(f32 *)((u8 *)arg0 + 76) * v4);
+    loc_50.vel.z = (*(f32 *)((u8 *)arg0 + 80) * v4);
     v27 = 0.3f;
     if (v3 == 3 || v3 == 1) {
     v27 *= -1.0f;
     }
     v4 = loc_50.vel.x;
-    v28 = (v4 + (f32)(*(f32 *)(arg1) * v27));
+    v28 = (v4 + (*(f32 *)(arg1) * v27));
     loc_50.vel.x = v28;
-    v4 = (v28 * v28);
-    v29 = (loc_50.vel.y + (f32)(*(f32 *)((u8 *)arg1 + 4) * v27));
+    v29 = (loc_50.vel.y + (*(f32 *)((u8 *)arg1 + 4) * v27));
     loc_50.vel.y = v29;
-    v4 += v29 * v29;
-    v30 = (loc_50.vel.z + (f32)(*(f32 *)((u8 *)arg1 + 8) * v27));
-    v4 += v30 * v30;
+    v30 = (loc_50.vel.z + (*(f32 *)((u8 *)arg1 + 8) * v27));
+    MATHUTIL_DOT_3(v4, v28, v29, v30, v28, v29, v30);
     loc_50.vel.z = v30;
     t4 = lbl_8006D0B4(v4);
     v4 = t4;
@@ -1955,7 +1861,7 @@ f32 arg2;
     v32 = (v31 / 32767.0f);
     v4 = (v32 - v4);
     v4 = (v6 * v4);
-    loc_50.vel.x = (f32)(loc_50.vel.x + v4);
+    loc_50.vel.x = (loc_50.vel.x + v4);
     t6 = fn_1_584AC();
     v1 = t6;
     v1 = (v1 & 0xFFFF);
@@ -1964,17 +1870,18 @@ f32 arg2;
     v34 = (v33 / 32767.0f);
     v4 = (v34 - v4);
     v4 = (v6 * v4);
-    loc_50.vel.y = (f32)(loc_50.vel.y + v4);
+    loc_50.vel.y = (loc_50.vel.y + v4);
     t7 = fn_1_584AC();
     v1 = t7;
     v1 = (v1 & 0xFFFF);
     v10 = loc_50.vel.x;
     v11 = loc_50.vel.y;
     v35 = 0.8f;
-    v4 = 0.5f;
-    v4 = (((u32)v1 / 32767.0f) - v4);
-    v4 = (v6 * v4);
-    v12 = (loc_50.vel.z + v4);
+    /* own variable: sharing v4 (also the lbl_8006D0B4 argument) pins this chain to the argument register, retail keeps it elsewhere */
+    v31 = 0.5f;
+    v31 = (((u32)v1 / 32767.0f) - v31);
+    v31 = (v6 * v31);
+    v12 = (loc_50.vel.z + v31);
     loc_50.vel.z = v12;
     v37 = *(f32 *)(v2 + 56);
     v38 = *(f32 *)(v2 + 60);
@@ -1982,18 +1889,16 @@ f32 arg2;
     v31 = (v37 * v35);
     v32 = (v38 * v35);
     v33 = (v39 * v35);
-    v40 = v10 * v37;
-    v40 += v11 * v38;
-    v40 += v12 * v39;
-    v41 = (v10 - (f32)(v40 * v37));
-    v42 = (v11 - (f32)(v40 * v38));
-    v43 = (v12 - (f32)(v40 * v39));
+    MATHUTIL_DOT_3(v40, v10, v11, v12, v37, v38, v39);
+    v41 = (v10 - (v40 * v37));
+    v42 = (v11 - (v40 * v38));
+    v43 = (v12 - (v40 * v39));
     loc_50.vel.x = v41;
     loc_50.vel.y = v42;
     loc_50.vel.z = v43;
-    loc_50.vel.x = (f32)(v41 + v31);
-    loc_50.vel.y = (f32)(v42 + v32);
-    loc_50.vel.z = (f32)(v43 + v33);
+    loc_50.vel.x = (v41 + v31);
+    loc_50.vel.y = (v42 + v32);
+    loc_50.vel.z = (v43 + v33);
     v1 = *(u32 *)(v2 + 32);
     loc_14 = v1;
     v1 = *(u32 *)(v2 + 36);
@@ -2007,13 +1912,10 @@ f32 arg2;
     loc_10 = *(u32 *)(v2 + 28);
     v45 = *(f32 *)&loc_18;
     v45 -= *(f32 *)&loc_C;
-    v4 = (v44 * v44);
     v46 = *(f32 *)&loc_1C;
     v46 -= *(f32 *)&loc_10;
-    v4 += v45 * v45;
-    v4 += v46 * v46;
-    v4 = (lbl_8006D0B4(v4));
-    v6 = v4;
+    MATHUTIL_DOT_3(v4, v44, v45, v46, v44, v45, v46);
+    v6 = lbl_8006D0B4(v4);
     v8 = 0x43300000;
     v9 = v6;
     while (v9 > 0.0f) {
@@ -2029,9 +1931,9 @@ f32 arg2;
     v50 = 0.1f + v50;
     v50 = 60.0f * v50;
     loc_50.timer = (s32)v50;
-    loc_50.pos.x = (f32)((f32)((*(f32 *)&loc_14) * v48) + (f32)((*(f32 *)&loc_8) * v49));
-    loc_50.pos.y = (f32)((f32)((*(f32 *)&loc_18) * v48) + (f32)((*(f32 *)&loc_C) * v49));
-    loc_50.pos.z = (f32)((f32)((*(f32 *)&loc_1C) * v48) + (f32)((*(f32 *)&loc_10) * v49));
+    loc_50.pos.x = ((f32)((*(f32 *)&loc_14) * v48) + (f32)((*(f32 *)&loc_8) * v49));
+    loc_50.pos.y = ((f32)((*(f32 *)&loc_18) * v48) + (f32)((*(f32 *)&loc_C) * v49));
+    loc_50.pos.z = ((f32)((*(f32 *)&loc_1C) * v48) + (f32)((*(f32 *)&loc_10) * v49));
     t10 = fn_1_584AC();
     v1 = t10;
     v47 = ((u32)(v1 & 0xFFFF));
@@ -2039,21 +1941,14 @@ f32 arg2;
     v47 = ((0.1f * v47));
     v47 = ((0.3f + v47));
     loc_50.unk_2C = v47;
-    t11 = fn_1_584AC();
-    v1 = t11;
-    v54 = (u32)(v1 & 0xFFFF);
-    v54 /= 32767.0f;
-    v54 = v5 * v54;
-    v55 = 0.2 * v54;
-    v55 = 0.30000001192092896 + v55;
-    v56 = v55;
+    v56 = fn_1_6B8A4_size(v5);
     loc_50.scale = v56;
-    loc_50.pos.x += (f32)(v56 * *(f32 *)((u8 *)v2 + 56));
-    loc_50.pos.y += (f32)(v56 * *(f32 *)((u8 *)v2 + 60));
-    loc_50.pos.z += (f32)(v56 * *(f32 *)((u8 *)v2 + 64));
-    loc_50.pos.x -= (f32)(0.8f * loc_50.vel.x);
-    loc_50.pos.y -= (f32)(0.8f * loc_50.vel.y);
-    loc_50.pos.z -= (f32)(0.8f * loc_50.vel.z);
+    loc_50.pos.x += (v56 * *(f32 *)((u8 *)v2 + 56));
+    loc_50.pos.y += (v56 * *(f32 *)((u8 *)v2 + 60));
+    loc_50.pos.z += (v56 * *(f32 *)((u8 *)v2 + 64));
+    loc_50.pos.x -= (0.8f * loc_50.vel.x);
+    loc_50.pos.y -= (0.8f * loc_50.vel.y);
+    loc_50.pos.z -= (0.8f * loc_50.vel.z);
     t12 = fn_1_584AC();
     v1 = t12;
     v4 = (u32)(v1 & 0xFFFF);
@@ -2110,9 +2005,9 @@ static inline f32 fn_1_6BFB8_mag(Vec3 *v) {
     f32 s, y, z;
     s = v->x * v->x;
     y = v->y;
-    s = (f32)(y * y + s);
+    s = __fmadds(y, y, s);
     z = v->z;
-    s = (f32)(z * z + s);
+    s = __fmadds(z, z, s);
     return lbl_8006D0B4(s);
 }
 
@@ -2144,12 +2039,12 @@ void fn_1_6BFB8(u32 arg0) {
     loc_20.id = FIELD(s16,arg0,0x18);
     loc_20.kind = 12;
     loc_20.owner = 0xffff;
-    loc_20.model = FIELD(u32,lbl_1_bss_38458->unk_8,0xd0);
+    loc_20.model = FIELD(u32,lbl_1_bss_38458->unk_8,EFFECT_MODEL(0xd0, 272));
     v4 = 0.1f * fn_1_6BFB8_mag(&loc_20.vel);
     loc_68 = &loc_20.vel;
-    loc_20.vel.x = FIELD(f32,arg0,0x48) + (f32)(v4 * (RAND() - 0.5f));
-    loc_20.vel.y = FIELD(f32,arg0,0x4c) + (f32)(v4 * (RAND() - 0.5f));
-    loc_20.vel.z = FIELD(f32,arg0,0x50) + (f32)(v4 * (RAND() - 0.5f));
+    loc_20.vel.x = FIELD(f32,arg0,0x48) + (v4 * (RAND() - 0.5f));
+    loc_20.vel.y = FIELD(f32,arg0,0x4c) + (v4 * (RAND() - 0.5f));
+    loc_20.vel.z = FIELD(f32,arg0,0x50) + (v4 * (RAND() - 0.5f));
     lbl_8006DC6C(arg0 + 0xb8);
     fn_8006E2B0(loc_68, &loc_14);
     loc_14.x *= -0.3;
@@ -2157,7 +2052,7 @@ void fn_1_6BFB8(u32 arg0) {
     loc_14.z *= -1.0;
     loc_20.vel = loc_14;
     v5 = fn_1_8652C(FIELD(s16,arg0,0x18));
-    v40 = 0.3f + (f32)(0.2f * RAND());
+    v40 = 0.3f + (0.2f * RAND());
     switch (FIELD(s16,v0,6)) {
     case 2: case 10: case 23: case 28: case 35: case 36: case 38:
         v3 = 0.9f; v41 = 0.8f; v42 = 0.5f; break;
@@ -2179,14 +2074,14 @@ void fn_1_6BFB8(u32 arg0) {
         FIELD(s16,arg0,0xac) = 15;
         loc_20.unk_B2 = 0;
         if ((s8)FIELD(u8,v0,0x475) != -1 && fn_1_6EC0(FIELD(u8,v0,0x475)) && !camera_get_entry_field_0xa4(FIELD(u8,v0,0x475))) return;
-        loc_20.timer = 20.0f + (f32)(10.0f * RAND());
+        loc_20.timer = 20.0f + (10.0f * RAND());
         loc_20.unk_94.x = 0.0f;
         loc_20.unk_94.y = 0.2f;
         loc_20.unk_94.z = -loc_20.vel.z;
         loc_20.unk_2C = 5.0f + RAND();
         loc_20.scale = 30.0 + (f64)(3.0 * RAND());
         loc_20.unk_88 = 0.001f * RAND();
-        loc_20.unk_8C = 0.001f + (f32)(0.002f * RAND());
+        loc_20.unk_8C = 0.001f + (0.002f * RAND());
         loc_20.unk_B4 = 1.0f;
         fn_1_59078( (Obj_1_bss_6C84C_Target *)(((Obj_1_bss_6C84C_Target *)&loc_20)));
     }
@@ -2198,10 +2093,10 @@ void fn_1_6BFB8(u32 arg0) {
     }
     loc_20.unk_B2 = 1;
     while ((u8)v2) {
-        loc_20.timer = 10.0f + (f32)(10.0f * RAND());
-        loc_20.model = FIELD(u32,lbl_1_bss_38458->unk_8,0x70);
+        loc_20.timer = 10.0f + (10.0f * RAND());
+        loc_20.model = FIELD(u32,lbl_1_bss_38458->unk_8,EFFECT_MODEL(0x70, 16));
         loc_20.unk_94.x = 1.9f * (RAND() - 0.5f);
-        loc_20.unk_94.y = 0.8f + (f32)(0.4f * RAND());
+        loc_20.unk_94.y = 0.8f + (0.4f * RAND());
         loc_20.unk_94.z = 0.3f * (RAND() - 0.5f);
         if ((s8)FIELD(u8,v0,0x475) != -1 && fn_1_6EC0(FIELD(u8,v0,0x475)) && !camera_get_entry_field_0xa4(FIELD(u8,v0,0x475))) {
             if (loc_20.unk_94.x > 0.0f) {
@@ -2212,10 +2107,10 @@ void fn_1_6BFB8(u32 arg0) {
             loc_20.unk_94.y += 0.5f;
             loc_20.unk_94.z -= 5.0f;
         }
-        loc_20.unk_2C = 0.001f + (f32)((v5 / 10000.0f) * RAND());
-        loc_20.scale = 0.01f + (f32)((v5 / 3000.0f) * RAND());
+        loc_20.unk_2C = 0.001f + ((v5 / 10000.0f) * RAND());
+        loc_20.scale = 0.01f + ((v5 / 3000.0f) * RAND());
         loc_20.unk_88 = 0.05f * RAND();
-        loc_20.unk_8C = 0.05f + (f32)(0.05f * RAND());
+        loc_20.unk_8C = 0.05f + (0.05f * RAND());
         loc_20.unk_B4 = 0.5f;
         fn_1_58F50(&loc_20);
         v2--;
@@ -2297,7 +2192,7 @@ void fn_1_6C87C(Fn1_6C87CCar *car, Fn1_6C87CVec *dir, f32 arg2) {
     work.unk_18 = car->unk_18;
     work.unk_0c = 13;
     work.unk_1a = 0xffff;
-    work.unk_34 = *(u32 *)(lbl_1_bss_38458->unk_8 + 0x168);
+    work.unk_34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(0x168, 160));
     {
         Fn1_6C87CVec dir = {0.0f, 0.1f, 1.5f};
 
@@ -2498,7 +2393,7 @@ void fn_1_6D6A8(struct Fn1_6D6A8Car *car) {
     work.field_18 = car->field_18;
     work.field_0c = 0xe;
     work.field_1a = 0xffff;
-    work.field_34 = *(u32 *)(lbl_1_bss_38458->unk_8 + 0x88);
+    work.field_34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(0x88, 40));
     work.field_08 |= 0x40000;
     fn_1_867CC(car->field_18, work.field_3c);
     work.field_28 = 4.0f;
@@ -2544,28 +2439,6 @@ typedef struct Effect_6D7BC {
     u8 pad_ae[0x3a];
 } Effect_6D7BC;
 
-/* out = a x b; the first product stays a plain multiply, the second fuses. */
-static inline void cross_6D7BC(const Vec_6D7BC *a, const Vec_6D7BC *b, f32 *out) {
-    f32 ax, ay, az;
-    f32 bx, by, bz;
-    f32 x, y, z;
-    ay = a->y;
-    bz = b->z;
-    x = ay * bz;
-    az = a->z;
-    bx = b->x;
-    y = az * bx;
-    ax = a->x;
-    by = b->y;
-    z = ax * by;
-    x -= az * by;
-    y -= ax * bz;
-    z -= ay * bx;
-    out[0] = x;
-    out[1] = y;
-    out[2] = z;
-}
-
 /* Spawns one kind-16 effect at the machine's position, drawing from both random generators. */
 void fn_1_6D7BC(Source_6D7BC *src, void *arg1, f32 strength) {
     Effect_6D7BC work;
@@ -2588,12 +2461,12 @@ void fn_1_6D7BC(Source_6D7BC *src, void *arg1, f32 strength) {
     for (count = 1; count != 0; count--) {
         work.unk_54 = fn_1_584AC();
         work.unk_56 = fn_1_584AC();
-        work.unk_5a = 16.0f + (f32)(4096.0f * (fn_1_584AC() / 32767.0f));
-        work.unk_5c = 16.0f + (f32)(4096.0f * (fn_1_584AC() / 32767.0f));
+        work.unk_5a = 16.0f + (4096.0f * (fn_1_584AC() / 32767.0f));
+        work.unk_5c = 16.0f + (4096.0f * (fn_1_584AC() / 32767.0f));
         lbl_801A63C0 = (lbl_801A63C0) * 0x676A4B6B + 0x33CB;
-        work.unk_28 = 3.0f * (0.4f + (f32)(0.6f * ((s32)((lbl_801A63C0 >> 16) & 0x7FFF) / 32767.0f)));
+        work.unk_28 = 3.0f * (0.4f + (0.6f * ((s32)((lbl_801A63C0 >> 16) & 0x7FFF) / 32767.0f)));
         lbl_801A63C0 = (lbl_801A63C0) * 0x676A4B6B + 0x33CB;
-        work.unk_2c = 6.0f * (0.8f + (f32)(0.2f * ((s32)((lbl_801A63C0 >> 16) & 0x7FFF) / 32767.0f)));
+        work.unk_2c = 6.0f * (0.8f + (0.2f * ((s32)((lbl_801A63C0 >> 16) & 0x7FFF) / 32767.0f)));
         lbl_8006DC6C(src->unk_B8);
         mathutil_mtxA_set_translate((Vec3 *)&pos);
         mathutil_mtxA_rotate_y(work.unk_56);
@@ -2610,18 +2483,18 @@ void fn_1_6D7BC(Source_6D7BC *src, void *arg1, f32 strength) {
         work.unk_a0.x = src->unk_48.x;
         work.unk_a0.y = src->unk_48.y;
         work.unk_a0.z = src->unk_48.z;
-        work.unk_a0.x += (f32)(0.25f * (fn_1_584AC() / 32767.0f - 0.5f));
-        work.unk_a0.y += (f32)(0.25f * (fn_1_584AC() / 32767.0f - 0.5f));
-        work.unk_a0.z += (f32)(0.25f * (fn_1_584AC() / 32767.0f - 0.5f));
+        work.unk_a0.x += (0.25f * (fn_1_584AC() / 32767.0f - 0.5f));
+        work.unk_a0.y += (0.25f * (fn_1_584AC() / 32767.0f - 0.5f));
+        work.unk_a0.z += (0.25f * (fn_1_584AC() / 32767.0f - 0.5f));
         k = strength / 100.0f;
-        t = 0.8f + (f32)(0.2f * (fn_1_584AC() / 32767.0f));
+        t = 0.8f + (0.2f * (fn_1_584AC() / 32767.0f));
         work.unk_1c.x = ((255.0f * (0.5f * (1.0f + t))) / 255.0f) * k;
         work.unk_1c.y = (85.0f * t) / 255.0f;
         work.unk_1c.z = work.unk_1c.y * (1.0f - k);
-        cross_6D7BC(&src->unk_48, &work.unk_a0, side);
-        work.unk_70.x = side[0] + (f32)(0.4f * (fn_1_584AC() / 32767.0f - 0.5f));
-        work.unk_70.y = side[1] + (f32)(0.4f * (fn_1_584AC() / 32767.0f - 0.5f));
-        work.unk_70.z = side[2] + (f32)(0.4f * (fn_1_584AC() / 32767.0f - 0.5f));
+        mathutil_cross_3(&src->unk_48, &work.unk_a0, side);
+        work.unk_70.x = side[0] + (0.4f * (fn_1_584AC() / 32767.0f - 0.5f));
+        work.unk_70.y = side[1] + (0.4f * (fn_1_584AC() / 32767.0f - 0.5f));
+        work.unk_70.z = side[2] + (0.4f * (fn_1_584AC() / 32767.0f - 0.5f));
         lbl_8006D668(&work.unk_70);
         work.unk_ac = 24;
         if (state->unk_475 != -1) {
@@ -2753,7 +2626,7 @@ typedef struct {
 } Loc_T;
 
 typedef struct {
-    u8 pad_0[0xE8];
+    u8 pad_0[EFFECT_MODEL(0xE8, 328)];
     u32 unk_E8;
 } Tgt_T;
 
@@ -2896,39 +2769,40 @@ f32 arg2;
     s32 v1;
     u32 v2;
     s32 v3;
-    f32 v4;
+    register f32 v4;
     f32 v5;
     f32 v6;
     u32 v8;
     f32 v9;
-    f32 v12;
-    f32 v11;
-    f32 v10;
+    register f32 v39;
+    register f32 v38;
+    register f32 v37;
+    register f32 v12;
+    register f32 v11;
+    register f32 v10;
+    register f32 v40;
     f32 v54;
-    f32 v23;
-    f32 v22;
-    f32 v24;
+    register f32 v21;
+    register f32 v23;
+    register f32 v22;
+    register f32 v24;
     f32 v25;
     s16 v26;
     f32 v27;
-    f32 v28;
-    f32 v29;
+    register f32 v28;
+    register f32 v29;
     f32 v31;
     f32 v32;
     f32 v33;
-    f32 v39;
-    f32 v38;
-    f32 v37;
     f32 v34;
-    f32 v30;
-    f32 v40;
+    register f32 v30;
     f32 v35;
     f32 v41;
     f32 v42;
     f32 v43;
-    f32 v46;
-    f32 v45;
-    f32 v44;
+    register f32 v46;
+    register f32 v45;
+    register f32 v44;
     f32 v47;
     f32 v48;
     f32 v49;
@@ -2976,11 +2850,10 @@ f32 arg2;
     v8 = v0;
     do {
     if ((*(u32 *)(v2) & 0x2) == 0) {
-    v24 = *(f32 *)((u8 *)arg0 + 72) * *(f32 *)((u8 *)arg0 + 72);
+    v21 = *(f32 *)((u8 *)arg0 + 72);
     v22 = *(f32 *)((u8 *)arg0 + 76);
-    v24 += v22 * v22;
     v23 = *(f32 *)((u8 *)arg0 + 80);
-    v24 += v23 * v23;
+    MATHUTIL_DOT_3(v24, v21, v22, v23, v21, v22, v23);
     v4 = 3.0f;
     v5 = (v24 / v4);
     if (0.0f != v5) {
@@ -2995,25 +2868,23 @@ f32 arg2;
     loc_50.kind = 24;
     loc_50.owner = 1;
     v1 = lbl_1_bss_38458->unk_8;
-    loc_50.model = *(u32 *)((u8 *)v1 + 160);
+    loc_50.model = *(u32 *)((u8 *)v1 + EFFECT_MODEL(160, 64));
     }
     v4 = 0.9f;
-    loc_50.vel.x = (f32)(*(f32 *)((u8 *)arg0 + 72) * v4);
-    loc_50.vel.y = (f32)(*(f32 *)((u8 *)arg0 + 76) * v4);
-    loc_50.vel.z = (f32)(*(f32 *)((u8 *)arg0 + 80) * v4);
+    loc_50.vel.x = (*(f32 *)((u8 *)arg0 + 72) * v4);
+    loc_50.vel.y = (*(f32 *)((u8 *)arg0 + 76) * v4);
+    loc_50.vel.z = (*(f32 *)((u8 *)arg0 + 80) * v4);
     v27 = 0.3f;
     if (v3 == 3 || v3 == 1) {
     v27 *= -1.0f;
     }
     v4 = loc_50.vel.x;
-    v28 = (v4 + (f32)(*(f32 *)(arg1) * v27));
+    v28 = (v4 + (*(f32 *)(arg1) * v27));
     loc_50.vel.x = v28;
-    v4 = (v28 * v28);
-    v29 = (loc_50.vel.y + (f32)(*(f32 *)((u8 *)arg1 + 4) * v27));
+    v29 = (loc_50.vel.y + (*(f32 *)((u8 *)arg1 + 4) * v27));
     loc_50.vel.y = v29;
-    v4 += v29 * v29;
-    v30 = (loc_50.vel.z + (f32)(*(f32 *)((u8 *)arg1 + 8) * v27));
-    v4 += v30 * v30;
+    v30 = (loc_50.vel.z + (*(f32 *)((u8 *)arg1 + 8) * v27));
+    MATHUTIL_DOT_3(v4, v28, v29, v30, v28, v29, v30);
     loc_50.vel.z = v30;
     t4 = lbl_8006D0B4(v4);
     v4 = t4;
@@ -3026,7 +2897,7 @@ f32 arg2;
     v32 = (v31 / 32767.0f);
     v4 = (v32 - v4);
     v4 = (v6 * v4);
-    loc_50.vel.x = (f32)(loc_50.vel.x + v4);
+    loc_50.vel.x = (loc_50.vel.x + v4);
     t6 = fn_1_584AC();
     v1 = t6;
     v1 = (v1 & 0xFFFF);
@@ -3035,7 +2906,7 @@ f32 arg2;
     v34 = (v33 / 32767.0f);
     v4 = (v34 - v4);
     v4 = (v6 * v4);
-    loc_50.vel.y = (f32)(loc_50.vel.y + v4);
+    loc_50.vel.y = (loc_50.vel.y + v4);
     t7 = fn_1_584AC();
     v1 = t7;
     v1 = (v1 & 0xFFFF);
@@ -3053,18 +2924,16 @@ f32 arg2;
     v31 = (v37 * v35);
     v32 = (v38 * v35);
     v33 = (v39 * v35);
-    v40 = v10 * v37;
-    v40 += v11 * v38;
-    v40 += v12 * v39;
-    v41 = (v10 - (f32)(v40 * v37));
-    v42 = (v11 - (f32)(v40 * v38));
-    v43 = (v12 - (f32)(v40 * v39));
+    MATHUTIL_DOT_3(v40, v10, v11, v12, v37, v38, v39);
+    v41 = (v10 - (v40 * v37));
+    v42 = (v11 - (v40 * v38));
+    v43 = (v12 - (v40 * v39));
     loc_50.vel.x = v41;
     loc_50.vel.y = v42;
     loc_50.vel.z = v43;
-    loc_50.vel.x = (f32)(v41 + v31);
-    loc_50.vel.y = (f32)(v42 + v32);
-    loc_50.vel.z = (f32)(v43 + v33);
+    loc_50.vel.x = (v41 + v31);
+    loc_50.vel.y = (v42 + v32);
+    loc_50.vel.z = (v43 + v33);
     v1 = *(u32 *)(v2 + 32);
     loc_14 = v1;
     v1 = *(u32 *)(v2 + 36);
@@ -3078,13 +2947,10 @@ f32 arg2;
     loc_10 = *(u32 *)(v2 + 28);
     v45 = *(f32 *)&loc_18;
     v45 -= *(f32 *)&loc_C;
-    v4 = (v44 * v44);
     v46 = *(f32 *)&loc_1C;
     v46 -= *(f32 *)&loc_10;
-    v4 += v45 * v45;
-    v4 += v46 * v46;
-    v4 = (lbl_8006D0B4(v4));
-    v6 = v4;
+    MATHUTIL_DOT_3(v4, v44, v45, v46, v44, v45, v46);
+    v6 = lbl_8006D0B4(v4);
     v8 = 0x43300000;
     v9 = v6;
     while (v9 > 0.0f) {
@@ -3100,13 +2966,13 @@ f32 arg2;
     v50 = 0.1f + v50;
     v50 = 60.0f * v50;
     loc_50.timer = (s32)v50;
-    loc_50.pos.x = (f32)((f32)((*(f32 *)&loc_14) * v48) + (f32)((*(f32 *)&loc_8) * v49));
-    loc_50.pos.y = (f32)((f32)((*(f32 *)&loc_18) * v48) + (f32)((*(f32 *)&loc_C) * v49));
-    loc_50.pos.z = (f32)((f32)((*(f32 *)&loc_1C) * v48) + (f32)((*(f32 *)&loc_10) * v49));
+    loc_50.pos.x = ((f32)((*(f32 *)&loc_14) * v48) + (f32)((*(f32 *)&loc_8) * v49));
+    loc_50.pos.y = ((f32)((*(f32 *)&loc_18) * v48) + (f32)((*(f32 *)&loc_C) * v49));
+    loc_50.pos.z = ((f32)((*(f32 *)&loc_1C) * v48) + (f32)((*(f32 *)&loc_10) * v49));
     t10 = fn_1_584AC();
     v1 = t10;
     v47 = ((u32)(v1 & 0xFFFF));
-    v47 = (f32)((v47 / 32767.0f));
+    v47 = ((v47 / 32767.0f));
     v47 = ((0.1f * v47));
     v47 = ((0.8f + v47));
     loc_50.unk_2C = v47;
@@ -3119,38 +2985,38 @@ f32 arg2;
     v55 = 0.4000000059604645 + v55;
     v56 = v55;
     loc_50.scale = v56;
-    loc_50.pos.x += (f32)(v56 * *(f32 *)((u8 *)v2 + 56));
-    loc_50.pos.y += (f32)(v56 * *(f32 *)((u8 *)v2 + 60));
-    loc_50.pos.z += (f32)(v56 * *(f32 *)((u8 *)v2 + 64));
-    loc_50.pos.x -= (f32)(0.8f * loc_50.vel.x);
-    loc_50.pos.y -= (f32)(0.8f * loc_50.vel.y);
-    loc_50.pos.z -= (f32)(0.8f * loc_50.vel.z);
+    loc_50.pos.x += (v56 * *(f32 *)((u8 *)v2 + 56));
+    loc_50.pos.y += (v56 * *(f32 *)((u8 *)v2 + 60));
+    loc_50.pos.z += (v56 * *(f32 *)((u8 *)v2 + 64));
+    loc_50.pos.x -= (0.8f * loc_50.vel.x);
+    loc_50.pos.y -= (0.8f * loc_50.vel.y);
+    loc_50.pos.z -= (0.8f * loc_50.vel.z);
     t12 = fn_1_584AC();
     v1 = t12;
     v4 = (u32)(v1 & 0xFFFF);
-    v4 = (f32)(v4 / 32767.0f);
-    v4 = (f32)(v4 - 0.5f);
+    v4 = (v4 / 32767.0f);
+    v4 = (v4 - 0.5f);
     v4 = (0.3f * v4);
     loc_50.pos.x += v4;
     t13 = fn_1_584AC();
     v1 = t13;
     v4 = (u32)(v1 & 0xFFFF);
-    v4 = (f32)(v4 / 32767.0f);
-    v4 = (f32)(v4 - 0.5f);
+    v4 = (v4 / 32767.0f);
+    v4 = (v4 - 0.5f);
     v4 = (0.3f * v4);
     loc_50.pos.y += v4;
     t14 = fn_1_584AC();
     v1 = t14;
     v4 = (u32)(v1 & 0xFFFF);
-    v4 = (f32)(v4 / 32767.0f);
-    v4 = (f32)(v4 - 0.5f);
+    v4 = (v4 / 32767.0f);
+    v4 = (v4 - 0.5f);
     v4 = (0.3f * v4);
     loc_50.pos.z += v4;
     t15 = fn_1_584AC();
     v1 = t15;
     v59 = (v1 & 0xFFFF);
     v47 = v59;
-    v47 = (f32)((v47 / 32767.0f));
+    v47 = ((v47 / 32767.0f));
     v47 = ((0.5f * v47));
     v47 = ((0.5f + v47));
     v47 = ((0.5f * v47));
@@ -3184,69 +3050,57 @@ static inline f32 rand_unit(void) {
  return fn_1_584AC()/32767.0f;
 }
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 360 disassembly lines (effect_car/fn_1_6E62C.c) */
-#pragma opt_propagation off
+#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : (x) > (hi) ? (hi) : (x))
+
 void fn_1_6ED40(struct fn_1_6ED40_Arg0 *arg0, void *arg1) {
- f32 v20, v4, v6, v9, v12, v19;
- u8 v2;
- struct EffectPacket6ED40 loc_14;
- Fn183D28Vec3 loc_8;
- f32 color, spread;
- f64 clamp;
- f64 random;
+ f32 speed, accel, color, spread;
+ u8 count;
+ struct EffectPacket6ED40 packet;
+ Fn183D28Vec3 pos;
  f32 *dir = arg1;
- v20=fn_1_8652C(arg0->unk_18);
- if (v20 < 300.0f) return;
- memset( &loc_14,0,232);
- loc_14.id=arg0->unk_18;
- loc_14.kind=27;
- loc_14.flag=1;
- loc_14.owner=*(u32 *)(lbl_1_bss_38458->unk_8+0xb0);
+
+ speed=fn_1_8652C(arg0->unk_18);
+ if (speed < 300.0f) return;
+ memset(&packet,0,232);
+ packet.id=arg0->unk_18;
+ packet.kind=27;
+ packet.flag=1;
+ packet.owner=*(u32 *)(lbl_1_bss_38458->unk_8+EFFECT_MODEL(0xb0, 352));
  {
   static const Fn183D28Vec3 init = {0.0f, 0.1f, 1.5f};
-  loc_8 = init;
+  pos = init;
  }
  lbl_8006DC6C(arg0->unk_B8);
  mathutil_mtxA_set_translate((Vec3 *)&arg0->unk_3C);
- lbl_8006E1B0( (Fn183D28Vec3 *)(&loc_8), (Fn183D28Vec3 *)(&loc_8));
- v2=1;
- while(v2) {
- v4=v20/1000.0f;
- v6=v20/1250.0f;
- v19=0.1f+v4;
- v9=v20/5000.0f;
- v12=v20/25.0f;
- loc_14.pos=loc_8;
- loc_14.life=(60.0f*(0.2f+(fn_1_584AC()/32767.0f)));
- loc_14.life*=v4 < 0.0 ? 0.0 : v4 > 1.0 ? 1.0 : v4;
- clamp=v6 < 0.2f ? 0.2f : v6 > 0.8 ? 0.8 : v6;
- spread=clamp;
- loc_14.vel.x+=(f64)(spread*((fn_1_584AC()/32767.0f)-0.5));
- loc_14.vel.z+=(f64)(spread*((fn_1_584AC()/32767.0f)-0.5));
- loc_14.vel.x+=(f32)(dir[0]*v19);
- loc_14.vel.y+=(f32)(dir[1]*v19);
- loc_14.vel.z+=(f32)(dir[2]*v19);
- loc_14.pos.x-=loc_14.vel.x;
- loc_14.pos.y-=loc_14.vel.y;
- loc_14.pos.z-=loc_14.vel.z;
- clamp=v9 < 0.0 ? 0.0 : v9 > 0.2 ? 0.2 : v9;
- loc_14.size=0.1+clamp;
- clamp=v12 < 10.0 ? 10.0 : v12 > 40.0 ? 40.0 : v12;
- random=rand_unit();
- random*=clamp;
- loc_14.speed=30.0+random;
- color=0.8f+(f32)(0.2f*(fn_1_584AC()/32767.0f));
- loc_14.r=(136.0f*(0.5f*(1.0f+color)))/255.0f;
- loc_14.g=(136.0f*color)/255.0f;
- loc_14.b=(136.0f*color)/255.0f;
- loc_14.angle=0.0003*(fn_1_584AC()/32767.0f);
- loc_14.rate=(0.02+v4);
- loc_14.texture=182;
- fn_1_58F50(&loc_14);
- v2--;
+ lbl_8006E1B0(&pos, &pos);
+ count=1;
+ while(count) {
+  packet.pos=pos;
+  packet.life=60.0f*(0.2f+(fn_1_584AC()/32767.0f));
+  packet.life*=CLAMP(speed/1000.0f, 0.0, 1.0);
+  spread=CLAMP(speed/1250.0f, 0.2f, 0.8);
+  packet.vel.x+=spread*((fn_1_584AC()/32767.0f)-0.5);
+  packet.vel.z+=spread*((fn_1_584AC()/32767.0f)-0.5);
+  accel=0.1f+speed/1000.0f;
+  packet.vel.x+=dir[0]*accel;
+  packet.vel.y+=dir[1]*accel;
+  packet.vel.z+=dir[2]*accel;
+  packet.pos.x-=packet.vel.x;
+  packet.pos.y-=packet.vel.y;
+  packet.pos.z-=packet.vel.z;
+  packet.size=0.1+CLAMP(speed/5000.0f, 0.0, 0.2);
+  packet.speed=30.0+rand_unit()*CLAMP(speed/25.0f, 10.0, 40.0);
+  color=0.8f+0.2f*(fn_1_584AC()/32767.0f);
+  packet.r=(136.0f*(0.5f*(1.0f+color)))/255.0f;
+  packet.g=(136.0f*color)/255.0f;
+  packet.b=(136.0f*color)/255.0f;
+  packet.angle=0.0003*(fn_1_584AC()/32767.0f);
+  packet.rate=0.02+speed/1000.0f;
+  packet.texture=182;
+  fn_1_58F50(&packet);
+  count--;
  }
 }
-#pragma opt_propagation reset
 struct EffectData {
     u8 pad_00[0x08];
     u32 field_1c;
@@ -3404,8 +3258,13 @@ void fn_1_6F8D0(void *arg0, void *arg1) {
         u16 field_b2;
     };
     struct EffectCar *self = (struct EffectCar *)arg0;
+    struct EffectData *data = self->field_38;
 
-    if ((self->field_38->field_58c & 0x10) != 0 && self->field_b2 == 0) {
+    if (
+#if VERSION == VERSION_JPN
+        (s32)lbl_1_bss_9C[0] == 6 &&
+#endif
+        (data->field_58c & 0x10) != 0 && self->field_b2 == 0) {
         fn_1_6F90C( (struct fn_1_6F90C_EffectCar *)(arg0), arg1);
     }
 }
@@ -3645,11 +3504,11 @@ void fn_1_702A0(void *arg0, void *arg1, u8 count_arg, u8 arg3) {
         loc_8.unkc = 31;
         loc_8.unk1a = 0xffff;
         switch (rand702A0(&lbl_801A63C0) % 5) {
-        case 0: loc_8.unk34 = *(u32 *)(lbl_1_bss_38458->unk_8 + 456); break;
-        case 1: loc_8.unk34 = *(u32 *)(lbl_1_bss_38458->unk_8 + 464); break;
-        case 2: loc_8.unk34 = *(u32 *)(lbl_1_bss_38458->unk_8 + 472); break;
-        case 3: loc_8.unk34 = *(u32 *)(lbl_1_bss_38458->unk_8 + 480); break;
-        case 4: loc_8.unk34 = *(u32 *)(lbl_1_bss_38458->unk_8 + 488); break;
+        case 0: loc_8.unk34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(456, 288)); break;
+        case 1: loc_8.unk34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(464, 296)); break;
+        case 2: loc_8.unk34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(472, 480)); break;
+        case 3: loc_8.unk34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(480, 488)); break;
+        case 4: loc_8.unk34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(488, 496)); break;
         }
         arg2 = (u8)arg2;
         v4 = 32767.0f;
@@ -3732,7 +3591,7 @@ void fn_1_7099C(struct fn_1_7099C_Arg0 *arg0, Fn183D28Vec3 *arg1, u32 arg2, f32 
  loc_14.kind=29;
  loc_14.owner=0xffff;
  /* Read the resource manager pointer once for this effect. */
- loc_14.model=*(u32 *)((*slot)->unk_8+0x148);
+ loc_14.model=*(u32 *)((*slot)->unk_8+EFFECT_MODEL(0x148, 320));
  {
   Fn183D28Vec3 init = {0.0f, 0.1f, 1.5f};
   loc_8 = init;
@@ -3849,17 +3708,17 @@ void fn_1_71024(Fn1_71024Car *car, Fn1_71024Vec *vel, u32 count, f32 scale) {
     work.unk_18 = car->unk_18;
     work.unk_0c = 0x22;
     if (fn_1_584AC() % 2) {
-        work.unk_34 = *(u32 *)(lbl_1_bss_38458->unk_8 + 0x50);
+        work.unk_34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(0x50, 456));
     } else {
-        work.unk_34 = *(u32 *)(lbl_1_bss_38458->unk_8 + 0x58);
+        work.unk_34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(0x58, 504));
     }
     work.pos.x = car->pos.x + fn_1_71024_jitter();
     work.pos.y = car->pos.y + fn_1_71024_jitter();
     work.pos.z = car->pos.z + fn_1_71024_jitter();
     work.vel = car->vel;
-    work.vel.x += (f32)(0.5f * vel->x);
-    work.vel.y += (f32)(0.5f * vel->y);
-    work.vel.z += (f32)(0.5f * vel->z);
+    work.vel.x += (0.5f * vel->x);
+    work.vel.y += (0.5f * vel->y);
+    work.vel.z += (0.5f * vel->z);
     work.pos.x -= work.vel.x;
     work.pos.y -= work.vel.y;
     work.pos.z -= work.vel.z;
@@ -3936,7 +3795,7 @@ void fn_1_714A8(struct Fn1_714A8Car *car, f32 *axis, u32 arg2, f32 size) {
     memset(&work, 0, sizeof(work));
     work.field_1a = 0xffff;
     work.field_0c = 0x16;
-    work.field_34 = *(u32 *)(lbl_1_bss_38458->unk_8 + 0x168);
+    work.field_34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(0x168, 160));
 
     work.field_3c = car->field_3c + (f64)(2.0 * ((fn_1_584AC() / 32767.0f) - 0.5));
     work.field_40 = car->field_40 + (f64)(2.0 * ((fn_1_584AC() / 32767.0f) - 0.5));
@@ -4020,22 +3879,22 @@ void fn_1_71768(u32 arg0, u32 arg1) {
     v25 = (loc_14.scale / 3.0f);
     v26 = (v26 * (v25 < 1.0f ? 1.0f : (v25 > (v5 = 5.0f) ? v5 : v25)));
     v27 = ((v26) * (((((u32)((fn_1_584AC()) & 0xFFFF) / 32767.0f)) - (0.5))));
-    loc_14.vel.x = (f32)(f64)((f64)(loc_14.vel.x) + (f64)(v27));
+    loc_14.vel.x = (f64)((f64)(loc_14.vel.x) + (f64)(v27));
     v28 = ((v26) * (((((u32)(fn_1_584AC() & 0xFFFF) / 32767.0f)) - (0.5))));
-    loc_14.vel.y = (f32)(f64)((f64)(loc_14.vel.y) + (f64)(v28));
+    loc_14.vel.y = (f64)((f64)(loc_14.vel.y) + (f64)(v28));
     v31 = ((v26) * (((((u32)(fn_1_584AC() & 0xFFFF) / 32767.0f)) - (0.5))));
-    loc_14.vel.z = (f32)(f64)((f64)(loc_14.vel.z) + (f64)(v31));
+    loc_14.vel.z = (f64)((f64)(loc_14.vel.z) + (f64)(v31));
     v30 = 1.0f;
     v30 *= CLAMP(loc_14.scale / 3.0f, 1.0f, 5.0f);
     lbl_8006D5F0(v30, (void *)(arg1), (void *)(arg1));
-    loc_14.vel.x = (f32)(loc_14.vel.x + *(f32 *)((u8 *)arg1 + 0));
-    loc_14.vel.y = (f32)(loc_14.vel.y + *(f32 *)((u8 *)arg1 + 4));
-    loc_14.vel.z = (f32)(loc_14.vel.z + *(f32 *)((u8 *)arg1 + 8));
-    loc_14.pos.x = (f32)(loc_14.pos.x - *(f32 *)((u8 *)arg0 + 72));
-    loc_14.pos.y = (f32)(loc_14.pos.y - *(f32 *)((u8 *)arg0 + 76));
-    loc_14.pos.z = (f32)(loc_14.pos.z - *(f32 *)((u8 *)arg0 + 80));
+    loc_14.vel.x = (loc_14.vel.x + *(f32 *)((u8 *)arg1 + 0));
+    loc_14.vel.y = (loc_14.vel.y + *(f32 *)((u8 *)arg1 + 4));
+    loc_14.vel.z = (loc_14.vel.z + *(f32 *)((u8 *)arg1 + 8));
+    loc_14.pos.x = (loc_14.pos.x - *(f32 *)((u8 *)arg0 + 72));
+    loc_14.pos.y = (loc_14.pos.y - *(f32 *)((u8 *)arg0 + 76));
+    loc_14.pos.z = (loc_14.pos.z - *(f32 *)((u8 *)arg0 + 80));
     t12 = fn_1_584AC();
-    loc_14.unk_88 = (f32)(0.0005f * (f32)((f32)(u32)(t12 & 0xFFFF) / 32767.0f));
+    loc_14.unk_88 = (0.0005f * (f32)((f32)(u32)(t12 & 0xFFFF) / 32767.0f));
     loc_14.unk_8C = 0.01f;
     t13 = fn_1_584AC();
     v32 = 0.2f * ((t13 & 0xFFFF) / 32767.0f);
@@ -4046,7 +3905,7 @@ void fn_1_71768(u32 arg0, u32 arg1) {
     v34 = v32 / 255.0f;
     loc_14.color.y = v34;
     loc_14.color.z = v34;
-    loc_14.color.x = (f32)((f32)(136.0f * v33) / 255.0f);
+    loc_14.color.x = ((f32)(136.0f * v33) / 255.0f);
     if ((s8)*(u8 *)(v0 + 1141) != -1) {
     fn_1_59078( (Obj_1_bss_6C84C_Target *)(((Obj_1_bss_6C84C_Target *)&loc_14)));
     } else {
@@ -4111,28 +3970,6 @@ typedef struct Fn1_71D0CEffect {
 static inline s32 rand_71D0C(void) {
     lbl_801A63C0 = (lbl_801A63C0) * 0x676A4B6B + 0x33CB;
     return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
-/* out = a x b; the first product stays a plain multiply, the second fuses. */
-static inline void cross_71D0C(const Fn183D28Vec3 *a, const Fn183D28Vec3 *b, f32 *out) {
-    f32 ax, ay, az;
-    f32 bx, by, bz;
-    f32 x, y, z;
-    ay = a->y;
-    bz = b->z;
-    x = ay * bz;
-    az = a->z;
-    bx = b->x;
-    y = az * bx;
-    ax = a->x;
-    by = b->y;
-    z = ax * by;
-    x -= az * by;
-    y -= ax * bz;
-    z -= ay * bx;
-    out[0] = x;
-    out[1] = y;
-    out[2] = z;
 }
 
 void fn_1_71D0C(Fn1_71D0CCar *car) {
@@ -4206,7 +4043,7 @@ void fn_1_71D0C(Fn1_71D0CCar *car) {
         work.color.x = (128.0f * t) / 255.0f;
         work.color.y = (224.0f * t) / 255.0f;
         work.color.z = (255.0f * (0.5f * (1.0f + t))) / 255.0f;
-        cross_71D0C(&car->vel, &work.vel, side);
+        mathutil_cross_3(&car->vel, &work.vel, side);
         work.dir.x = side[0] + (f32)(0.4f * (fn_1_584AC() / 32767.0f - 0.5f));
         work.dir.y = side[1] + (f32)(0.4f * (fn_1_584AC() / 32767.0f - 0.5f));
         work.dir.z = side[2] + (f32)(0.4f * (fn_1_584AC() / 32767.0f - 0.5f));

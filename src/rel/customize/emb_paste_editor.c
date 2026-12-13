@@ -1,4 +1,6 @@
 #include "types.h"
+#include "game/main_rel/parts.h"
+#include "rel/main_rel/part_display.h"
 #include "ppc_intrinsics.h"
 #include "font.h"
 #include "psvec.h"
@@ -173,10 +175,6 @@ typedef struct {
     u8 pad_18[0x8];
 } AnalogPad;
 
-typedef struct {
-    s16 a, b, c, pad;
-    s32 flag, pad_C;
-} PasteParts;
 
 typedef struct GXLightObj {
     u32 dummy[16];
@@ -232,19 +230,16 @@ extern void mathutil_mtxA_rotate_y(s16);
 extern void fn_80072558(void);
 extern void lbl_8006DB74(void *);
 extern void lbl_8006DBAC(void *);
-extern void fn_1_14DE80(void *, void **, void **, s32, f32);
-extern void fn_1_14E054(void *, Vec *, s32, f32);
-extern void fn_1_14E198(void *, Vec *, s32, f32);
 extern void fn_1_55210(void *);
 extern void fn_1_FCFA4(void *);
 extern void fn_1_FD388(void *, f32);
 extern void fn_3_2C73C(void *, void *, Vec *, Vec *, Rot *, f32, f32);
 extern void lbl_8006E1D8(Vec3 *, f32, f32, f32);
 extern void fn_1_7BCCC(Vec3 *);
-extern void fn_80035680(GXLightObj *, f32, f32, f32);
-extern void fn_80035690(GXLightObj *, f32, f32, f32);
-extern void fn_80035420(GXLightObj *, f32, int);
-extern void fn_800356AC(GXLightObj *, GXColor *);
+extern void GXInitLightPos(GXLightObj *, f32, f32, f32);
+extern void GXInitLightDir(GXLightObj *, f32, f32, f32);
+extern void GXInitLightSpot(GXLightObj *, f32, int);
+extern void GXInitLightColor(GXLightObj *, GXColor *);
 extern void GXInitLightDistAttn(GXLightObj *, f32, f32, int);
 extern void fn_1_7BB80(GXLightObj *, int);
 extern void fn_1_7BD6C(int);
@@ -271,7 +266,6 @@ extern void fn_8006E250(void *, void *);
 extern void fn_1_A176C(void *, u32);
 extern s32 fn_1_3F8C(void *, void (*)(void), u32, u32);
 extern s32 fn_1_80CC4(u32, u32, u32, void *);
-extern void fn_1_14D8DC(void *, void *, s16);
 extern void *fn_1_7F254(void *, s32);
 extern int fn_1_45730(void *, LoadResult *);
 extern u32 fn_1_45B2C(LoadResult *);
@@ -1579,11 +1573,11 @@ void fn_3_F878(void) {
     scale = 200.0f;
     lbl_8006E1D8(&pos, scale, scale, scale);
     fn_1_7BCCC(&pos);
-    fn_80035680(&light, pos.x, pos.y, pos.z);
-    fn_80035690(&light, pos.x, pos.y, pos.z);
-    fn_80035420(&light, 0.0f, 0);
+    GXInitLightPos(&light, pos.x, pos.y, pos.z);
+    GXInitLightDir(&light, pos.x, pos.y, pos.z);
+    GXInitLightSpot(&light, 0.0f, 0);
     color = (GXColor){255, 255, 255, 255};
-    fn_800356AC(&light, &color);
+    GXInitLightColor(&light, &color);
     GXInitLightDistAttn(&light, 0.0f, 0.0f, 0);
     fn_1_7BB80(&light, 1);
     fn_1_7BD6C(1);
@@ -2550,7 +2544,7 @@ void fn_3_11FF0(void) {
     Vec3 pos = {0.0f, 0.0f, 5.0f};
     Vec3 target = {0.0f, 0.0f, 0.0f};
     Vec3 up = {0.0f, 1.0f, 0.0f};
-    PasteParts parts;
+    PartSelection parts;
     
     s8 mode;
     u8 i, j;
@@ -2625,12 +2619,12 @@ void fn_3_11FF0(void) {
     } else {
         lbl_3_bss_7EDC8 = fn_1_45D0(lbl_801A6410, 0xA20, "emb_paste_editor.c", 0xA5F);
         fn_80008BEC(lbl_3_bss_7EDC8, 0, 0xA20);
-        fn_80008BEC(&parts, 0, sizeof(PasteParts));
+        fn_80008BEC(&parts, 0, sizeof(parts));
         {
             for (j = 0; j < 3; j++) {
-                ((s16 *)&parts)[j] = CUR.unk_81A4[j].unk_0;
+                parts.indices[j] = CUR.unk_81A4[j].unk_0;
             }
-            parts.flag = 1;
+            parts.lod_mask = 1;
             mode = 1;
             fn_1_14D8DC(&parts, lbl_3_bss_7EDC8, 1);
         }

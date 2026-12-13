@@ -98,22 +98,22 @@ extern int ADXPD_GetStat(AdxXpnd *decoder);
 
 void ADXB_ExecOneWav4(AdxBasicDecoder *decoder);
 void ADXB_ExecOneWav8(AdxBasicDecoder *decoder);
-void fn_80042D24(AdxBasicDecoder *decoder);
-s32 fn_8004313C(u8 *buf, s32 size, s16 *dataOffset, s8 *encoding, s8 *bits, s8 *blockAlign,
+void ADXB_ExecOneWav16(AdxBasicDecoder *decoder);
+s32 ADX_DecodeInfoWav(u8 *buf, s32 size, s16 *dataOffset, s8 *encoding, s8 *bits, s8 *blockAlign,
                 s8 *channels, s32 *sampleRate, s32 *sampleCount, s32 *samplesPerBlock,
                 s16 *codec);
 
-void fn_8004251C(AdxBasicDecoder *arg0) {
+void ADXB_ExecOneWav(AdxBasicDecoder *arg0) {
     if (arg0->field_9A == 2) {
         ADXB_ExecOneWav4(arg0);
     } else if (arg0->field_9A == 1) {
         ADXB_ExecOneWav8(arg0);
     } else if (arg0->field_9A == 0) {
-        fn_80042D24(arg0);
+        ADXB_ExecOneWav16(arg0);
     }
 }
 
-s32 fn_80042568(const void *arg0) {
+s32 ADXB_CheckWav(const void *arg0) {
     u32 v0;
     if (memcmp(arg0, "RIFF", 4) == 0 &&
         memcmp((const u8 *)arg0 + 8, "WAVE", 4) == 0) {
@@ -212,7 +212,7 @@ void ADXB_ExecOneWav8(AdxBasicDecoder *decoder) {
     }
 }
 
-void fn_80042D24(AdxBasicDecoder *decoder) {
+void ADXB_ExecOneWav16(AdxBasicDecoder *decoder) {
     const unsigned short *input;
     unsigned short *left;
     unsigned short *right;
@@ -254,12 +254,12 @@ void fn_80042D24(AdxBasicDecoder *decoder) {
     }
 }
 
-s16 fn_80043050(AdxBasicDecoder *arg0, u8 *arg1, s32 arg2) {
+s16 ADXB_DecodeHeaderWav(AdxBasicDecoder *arg0, u8 *arg1, s32 arg2) {
     s16 local;
     s32 result;
 
     arg0->header_decoded = 1;
-    result = fn_8004313C(arg1, arg2, &local, &arg0->encoding, &arg0->bits_per_sample,
+    result = ADX_DecodeInfoWav(arg1, arg2, &local, &arg0->encoding, &arg0->bits_per_sample,
                          &arg0->block_length, &arg0->channel_count, (s32 *)&arg0->sample_rate,
                          (s32 *)&arg0->total_samples, (s32 *)&arg0->samples_per_block,
                          &arg0->field_9A);
@@ -295,9 +295,9 @@ s16 fn_80043050(AdxBasicDecoder *arg0, u8 *arg1, s32 arg2) {
 #define WAV_SWAP32(x) ((((x) >> 24) & 0xFF) | (((x) >> 8) & 0xFF00) | (((x) << 8) & 0xFF0000) | ((x) << 24))
 
 /* WARNING: compiler-diff device, not original code: keeps the dead address compares at the start of
- * fn_8004313C alive until register allocation (see there). The body is exact with the pragma on; whether it has other dead assignments that the pragma also keeps was not checked. */
+ * ADX_DecodeInfoWav alive until register allocation (see there). The body is exact with the pragma on; whether it has other dead assignments that the pragma also keeps was not checked. */
 #pragma opt_dead_assignments off
-s32 fn_8004313C(u8 *buf, s32 size, s16 *dataOffset, s8 *encoding, s8 *bits, s8 *blockAlign,
+s32 ADX_DecodeInfoWav(u8 *buf, s32 size, s16 *dataOffset, s8 *encoding, s8 *bits, s8 *blockAlign,
                 s8 *channels, s32 *sampleRate, s32 *sampleCount, s32 *samplesPerBlock,
                 s16 *codec) {
     WavFormat *fmt;

@@ -1,3 +1,4 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
 
 extern u32 lbl_801A6410[];
@@ -5,8 +6,8 @@ extern u32 fn_1_4630(u32, u32, const char *, u32);
 extern void fn_1_46B4(u32, u32, const char *, u32);
 extern void fn_8006EB4C(void *arg0, void *arg1, void *arg2, f32 arg3);
 extern void mathutil_quat_mult(f32 *, f32 *, f32 *);
-extern f64 fn_80088538(f32);
-extern f64 fn_800883E8(f32);
+extern f64 acos(f32);
+extern f64 sin(f32);
 extern f32 lbl_8006D0B4(f32);
 extern f64 fn_80087E80(f32);
 extern void fn_8006E8DC(void *);
@@ -195,8 +196,8 @@ void fn_1_F56F8(f32 *out, f32 *in) {
     f32 scale;
     f32 zero;
 
-    value = fn_80088538(in[3]);
-    scale = fn_800883E8(value);
+    value = acos(in[3]);
+    scale = sin(value);
     zero = 0.0f;
     out[3] = zero;
     if (scale > zero) {
@@ -216,7 +217,7 @@ void fn_1_F57A8(f32 *out, f32 *in) {
     f32 angle;
 
     length = lbl_8006D0B4(in[0] * in[0] + in[1] * in[1] + in[2] * in[2]);
-    scale = fn_800883E8(length);
+    scale = sin(length);
     angle = fn_80087E80(length);
     out[3] = angle;
     if (length > 0.0f) {
@@ -239,10 +240,10 @@ void fn_1_F588C(f32 *out, f32 *a, f32 *b, f32 t) {
 
     dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
     if (dot > -0.95f && dot < 0.95f) {
-        angle = fn_80088538(dot);
-        sin_angle = fn_800883E8(angle);
-        sin_t_angle = fn_800883E8(angle * t);
-        sin_rem_angle = fn_800883E8(angle * (1.0f - t));
+        angle = acos(dot);
+        sin_angle = sin(angle);
+        sin_t_angle = sin(angle * t);
+        sin_rem_angle = sin(angle * (1.0f - t));
         out[0] = (a[0] * sin_rem_angle + b[0] * sin_t_angle) / sin_angle;
         out[1] = (a[1] * sin_rem_angle + b[1] * sin_t_angle) / sin_angle;
         out[2] = (a[2] * sin_rem_angle + b[2] * sin_t_angle) / sin_angle;

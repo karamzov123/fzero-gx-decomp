@@ -1,3 +1,4 @@
+#include "version.h"
 #include <types.h>
 #include <dolphin/os/OSInterrupt.h>
 #include <dolphin/types.h>
@@ -84,7 +85,11 @@ void OSRegisterVersion(const char *id);
 
 __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 
+#if VERSION == VERSION_PAL
+const char *__ARVersion = "<< Dolphin SDK - AR\trelease build: Apr 17 2003 12:33:55 (0x2301) >>";
+#else
 const char *__ARVersion = "<< Dolphin SDK - AR\trelease build: Sep  5 2002 05:34:27 (0x2301) >>";
+#endif
 
 
 // Hardware or OS state can change asynchronously.
@@ -137,12 +142,26 @@ void __ARClearInterrupt(void);
 
 
 
+#if VERSION == VERSION_PAL
+/* PAL's SDK build keeps these two as ordinary functions between __ARHandler and __ARChecksize. */
+void __ARClearInterrupt(void) {
+    u16 tmp;
+    tmp = __DSPRegs[5];
+    tmp = (u16)((tmp & ~(0x00000080 | 0x00000008)) | 0x00000020);
+    __DSPRegs[5] = tmp;
+}
+
+u16 __ARGetInterruptStatus(void) {
+    return (u16)(__DSPRegs[5] & 0x00000020);
+}
+#else
 static inline void __ARClearInterrupt(void) {
     u16 tmp;
     tmp = __DSPRegs[5];
     tmp = (u16)((tmp & ~(0x00000080 | 0x00000008)) | 0x00000020);
     __DSPRegs[5] = tmp;
 }
+#endif
 
 static inline void __ARWaitForDMA(void) {
     while (__DSPRegs[5] & 0x0200) {

@@ -170,70 +170,70 @@ AdxSjdHandle lbl_801798C0[ADXSJD_MAX_HANDLES];
 
 extern void *memset(void *, int, u32);
 extern void *memcpy(void *, const void *, u32);
-extern u32 fn_8004541C(void *);
-extern u32 fn_80045468(void *);
-extern u32 fn_800454B4(void *, u32);
-extern u32 fn_800454C4(void *);
-extern u32 fn_800454CC(void *);
-extern u32 fn_800454D4(void *);
-extern u32 fn_800454DC(void *);
-extern u32 fn_800454E4(void *);
-extern u32 fn_800454FC(void *);
-extern u32 fn_80045504(void *);
-extern u32 fn_8004550C(void *);
-extern u32 fn_80045514(void *);
-extern u32 fn_8004551C(void *);
-extern s32 fn_80045588(void *);
-extern u32 fn_80045594(void *);
-extern s32 fn_8004559C(void *);
-extern s16 *fn_800455A4(void *);
-extern void fn_800455AC(AdxBasicDecoderExt *decoder, AdxGetWriteInfo function, void *object);
-extern s32 fn_800455B8(void *adxb, u8 *data, s32 len);
-extern s32 fn_80045414(void *);
-extern void fn_80044E7C(void *);
-extern u32 fn_80045304(void *);
-extern u32 fn_800452FC(void *);
-extern void fn_8004530C(void *);
-extern void fn_80045354(void *);
-extern void fn_8004538C(void *);
-extern void fn_800453A4(void *, void *, s32);
+extern u32 ADXB_RestoreSnapshot(void *);
+extern u32 ADXB_TakeSnapshot(void *);
+extern u32 ADXB_GetDefPan(void *, u32);
+extern u32 ADXB_GetDefOutVol(void *);
+extern u32 ADXB_GetAinfLen(void *);
+extern u32 ADXB_GetLpEndOfst(void *);
+extern u32 ADXB_GetLpEndPos(void *);
+extern u32 ADXB_GetLpStartOfst(void *);
+extern u32 ADXB_GetLpStartPos(void *);
+extern u32 ADXB_GetNumLoop(void *);
+extern u32 ADXB_GetTotalNumSmpl(void *);
+extern u32 ADXB_GetBlkSmpl(void *);
+extern u32 ADXB_GetOutBps(void *);
+extern s32 ADXB_GetNumChan(void *);
+extern u32 ADXB_GetSfreq(void *);
+extern s32 ADXB_GetFormat(void *);
+extern s16 *ADXB_GetPcmBuf(void *);
+extern void ADXB_EntryGetWrFunc(AdxBasicDecoderExt *decoder, AdxGetWriteInfo function, void *object);
+extern s32 ADXB_DecodeHeader(void *adxb, u8 *data, s32 len);
+extern s32 ADXB_GetStat(void *);
+extern void ADXB_ExecHndl(void *);
+extern u32 ADXB_GetDecDtLen(void *);
+extern u32 ADXB_GetDecNumSmpl(void *);
+extern void ADXB_Reset(void *);
+extern void ADXB_Stop(void *);
+extern void ADXB_Start(void *);
+extern void ADXB_EntryData(void *, void *, s32);
 extern u32 fn_80045D3C(void *);
-extern u32 fn_80045FA4(void);
+extern u32 ADXB_Init(void);
 extern AdxBasicDecoderExt *ADXB_Create(s32 max_channels, s16 *pcm_buffer, s32 pcm_size,
                                        s32 pcm_distance);
-extern u32 fn_800589BC(void *, u32, SJCK *, SJCK *);
-extern u8 *fn_80057DB0(SJ *sj);
-extern s32 fn_80057DA8(SJ *sj);
-extern s32 fn_80057DA0(SJ *sj);
-extern void fn_80047464(const char *msg1, const char *msg2);
-extern u32 fn_800433D0(void *, u32);
-extern u32 fn_800433F4(void *, u32);
-extern void fn_80046718(void);
-extern void fn_80046738(void);
+extern u32 SJ_SplitChunk(void *, u32, SJCK *, SJCK *);
+extern u8 *SJRBF_GetBufPtr(SJ *sj);
+extern s32 SJRBF_GetBufSize(SJ *sj);
+extern s32 SJRBF_GetXtrSize(SJ *sj);
+extern void ADXERR_CallErrFunc2(const char *msg1, const char *msg2);
+extern u32 ADXB_SetAhxDecSmpl(void *, u32);
+extern u32 ADXB_SetAhxInSj(void *, u32);
+extern void ADXCRS_Unlock(void);
+extern void ADXCRS_Lock(void);
 
-void fn_80041BF8(AdxSjdHandle *arg0);
-void fn_80041EF8(AdxSjdHandle *adxt);
+void adxsjd_decexec_start(AdxSjdHandle *arg0);
+void adxsjd_decode_prep(AdxSjdHandle *adxt);
 void adxsjd_get_wr(void *object, int *write_position, int *writable_samples, int *limit_samples);
 
-void fn_80041410(AdxSjdHandle *arg0) {
-    fn_8004541C(arg0->decoder);
+void ADXSJD_RestoreSnapshot(AdxSjdHandle *arg0) {
+    ADXB_RestoreSnapshot(arg0->decoder);
 }
 
-void fn_80041434(AdxSjdHandle *arg0) {
-    fn_80045468(arg0->decoder);
+void ADXSJD_TakeSnapshot(AdxSjdHandle *arg0) {
+    ADXB_TakeSnapshot(arg0->decoder);
 }
 
-void *fn_80041458(void *ptr) {
+void *ADXSJD_GetSpsdInfo(void *ptr) {
     return (u8 *)ptr + 0x58;
 }
 
-s32 fn_80041460(AdxSjdHandle *arg0, u32 arg1) {
+s32 ADXSJD_GetDefPan(AdxSjdHandle *arg0, u32 arg1) {
     u32 v0;
     u32 t0, t1;
-    t0 = fn_800454CC(arg0->decoder);
+    t0 = ADXB_GetAinfLen(arg0->decoder);
     v0 = t0;
     if ((s32)t0 > 0 && (arg0->status == 2 || arg0->status == 3)) {
-        t1 = fn_800454B4(arg0->decoder, arg1);
+        t1 = ADXB_GetDefPan(arg0->decoder, arg1);
         v0 = t1;
     } else {
         v0 = -128;
@@ -241,13 +241,13 @@ s32 fn_80041460(AdxSjdHandle *arg0, u32 arg1) {
     return v0;
 }
 
-s32 fn_800414D0(AdxSjdHandle *arg0) {
+s32 ADXSJD_GetDefOutVol(AdxSjdHandle *arg0) {
     u32 v0;
     u32 t0, t1;
-    t0 = fn_800454CC(arg0->decoder);
+    t0 = ADXB_GetAinfLen(arg0->decoder);
     v0 = t0;
     if ((s32)t0 > 0 && (arg0->status == 2 || arg0->status == 3)) {
-        t1 = fn_800454C4(arg0->decoder);
+        t1 = ADXB_GetDefOutVol(arg0->decoder);
         v0 = t1;
     } else {
         v0 = 0;
@@ -255,80 +255,82 @@ s32 fn_800414D0(AdxSjdHandle *arg0) {
     return v0;
 }
 
-void fn_80041530(AdxSjdHandle *arg0) {
-    fn_800454D4(arg0->decoder);
+void ADXSJD_GetLpEndOfst(AdxSjdHandle *arg0) {
+    ADXB_GetLpEndOfst(arg0->decoder);
 }
 
-void fn_80041554(AdxSjdHandle *arg0) {
-    fn_800454DC(arg0->decoder);
+void ADXSJD_GetLpEndPos(AdxSjdHandle *arg0) {
+    ADXB_GetLpEndPos(arg0->decoder);
 }
 
-u32 fn_80041578(AdxSjdHandle *arg0) {
+u32 ADXSJD_GetLpStartOfst(AdxSjdHandle *arg0) {
     u32 v0;
     if (arg0 == 0) {
         v0 = 0;
     } else {
-        v0 = fn_800454E4(arg0->decoder);
+        v0 = ADXB_GetLpStartOfst(arg0->decoder);
     }
     return v0;
 }
 
-void fn_800415AC(AdxSjdHandle *arg0) {
-    fn_800454FC(arg0->decoder);
+void ADXSJD_GetLpStartPos(AdxSjdHandle *arg0) {
+    ADXB_GetLpStartPos(arg0->decoder);
 }
 
-void fn_800415D0(AdxSjdHandle *arg0) {
-    fn_80045504(arg0->decoder);
+void ADXSJD_GetNumLoop(AdxSjdHandle *arg0) {
+    ADXB_GetNumLoop(arg0->decoder);
 }
 
-void fn_800415F4(AdxSjdHandle *arg0) {
-    fn_8004550C(arg0->decoder);
+void ADXSJD_GetTotalNumSmpl(AdxSjdHandle *arg0) {
+    ADXB_GetTotalNumSmpl(arg0->decoder);
 }
 
-void fn_80041618(AdxSjdHandle *arg0) {
-    fn_80045514(arg0->decoder);
+void ADXSJD_GetBlkSmpl(AdxSjdHandle *arg0) {
+    ADXB_GetBlkSmpl(arg0->decoder);
 }
 
-void fn_8004163C(AdxSjdHandle *arg0) {
-    fn_8004551C(arg0->decoder);
+void ADXSJD_GetOutBps(AdxSjdHandle *arg0) {
+    ADXB_GetOutBps(arg0->decoder);
 }
 
-void fn_80041660(AdxSjdHandle *arg0) {
-    fn_80045588(arg0->decoder);
+void ADXSJD_GetNumChan(AdxSjdHandle *arg0) {
+    ADXB_GetNumChan(arg0->decoder);
 }
 
-void fn_80041684(AdxSjdHandle *arg0) {
-    fn_80045594(arg0->decoder);
+void ADXSJD_GetSfreq(AdxSjdHandle *arg0) {
+    ADXB_GetSfreq(arg0->decoder);
 }
 
-void fn_800416A8(AdxSjdHandle *arg0) {
-    fn_8004559C(arg0->decoder);
+void ADXSJD_GetFormat(AdxSjdHandle *arg0) {
+    ADXB_GetFormat(arg0->decoder);
 }
 
-void fn_800416CC(AdxSjdHandle *arg0, u32 arg1) {
+void ADXSJD_SetTrapDtLen(AdxSjdHandle *arg0, u32 arg1) {
     arg0->trap_data_length = arg1;
 }
 
-void fn_800416D4(AdxSjdHandle *arg0, u32 arg1) {
+void ADXSJD_SetTrapCnt(AdxSjdHandle *arg0, u32 arg1) {
     arg0->trap_count = arg1;
 }
 
-void fn_800416DC(AdxSjdHandle *arg0, u32 arg1) {
+void ADXSJD_SetTrapNumSmpl(AdxSjdHandle *arg0, u32 arg1) {
     arg0->trap_num_samples = arg1;
 }
 
-void fn_800416E4(AdxSjdHandle *arg0, AdxSjdTrapCallback arg1, void *arg2) {
+void ADXSJD_EntryTrapFunc(AdxSjdHandle *arg0, AdxSjdTrapCallback arg1, void *arg2) {
     arg0->trap_callback = arg1;
     arg0->trap_object = arg2;
 }
 
-void fn_800416F0(AdxSjdHandle *arg0, u32 arg1) {
+void ADXSJD_SetLnkSw(AdxSjdHandle *arg0, u32 arg1) {
     arg0->decode_position = arg1;
 }
 
-u32 fn_800416F8(AdxSjdHandle *arg0) {
+u32 ADXSJD_SetDecPos(AdxSjdHandle *arg0) {
     return arg0->decoded_samples;
 }
+
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 static inline void adxsjd_decexec_end(AdxSjdHandle *handle) {
     SJCK decoded_chunk;
@@ -342,18 +344,15 @@ static inline void adxsjd_decexec_end(AdxSjdHandle *handle) {
 
     decoder = handle->decoder;
     input = handle->input;
-    output_samples = fn_8004550C(decoder);
-    decoded_length = fn_80045304(decoder);
-    decoded_samples = fn_800452FC(decoder);
-    output_samples -= handle->decode_position;
-    if (decoded_samples < output_samples) {
-        output_samples = decoded_samples;
-    }
-    fn_800589BC(&handle->input_chunk, decoded_length, &decoded_chunk, &remainder);
+    output_samples = ADXB_GetTotalNumSmpl(decoder);
+    decoded_length = ADXB_GetDecDtLen(decoder);
+    decoded_samples = ADXB_GetDecNumSmpl(decoder);
+    output_samples = MIN(decoded_samples, output_samples - handle->decode_position);
+    SJ_SplitChunk(&handle->input_chunk, decoded_length, &decoded_chunk, &remainder);
     input->interface->put_chunk(input, 0, &decoded_chunk);
     input->interface->unget_chunk(input, 1, &remainder);
-    for (channel = 0; channel < fn_80045588(handle->decoder); channel++) {
-        fn_800589BC(&handle->output_chunk[channel], output_samples * 2, &decoded_chunk, &remainder);
+    for (channel = 0; channel < ADXB_GetNumChan(handle->decoder); channel++) {
+        SJ_SplitChunk(&handle->output_chunk[channel], output_samples * 2, &decoded_chunk, &remainder);
         if (handle->output_callback != NULL) {
             handle->output_callback(handle->output_object, channel, decoded_chunk.data, decoded_chunk.len);
         }
@@ -365,7 +364,7 @@ static inline void adxsjd_decexec_end(AdxSjdHandle *handle) {
     handle->decode_position += output_samples;
     handle->trap_count += output_samples;
     handle->trap_data_length += decoded_length;
-    fn_8004530C(decoder);
+    ADXB_Reset(decoder);
 }
 
 static inline void adxsjd_rawexec_end(AdxSjdHandle *handle) {
@@ -375,13 +374,10 @@ static inline void adxsjd_rawexec_end(AdxSjdHandle *handle) {
     s32 decoded_samples;
 
     decoder = handle->decoder;
-    output_samples = fn_8004550C(decoder);
-    decoded_length = fn_80045304(decoder);
-    decoded_samples = fn_800452FC(decoder);
-    output_samples -= handle->decode_position;
-    if (decoded_samples < output_samples) {
-        output_samples = decoded_samples;
-    }
+    output_samples = ADXB_GetTotalNumSmpl(decoder);
+    decoded_length = ADXB_GetDecDtLen(decoder);
+    decoded_samples = ADXB_GetDecNumSmpl(decoder);
+    output_samples = MIN(decoded_samples, output_samples - handle->decode_position);
     handle->decoded_samples += output_samples;
     handle->decoded_data_length += decoded_length;
     handle->decode_position += output_samples;
@@ -392,11 +388,11 @@ static inline void adxsjd_decode(AdxSjdHandle *handle) {
 
     if (handle->status == 2) {
         decoder = handle->decoder;
-        if (fn_80045414(decoder) == 0) {
-            fn_80041BF8(handle);
+        if (ADXB_GetStat(decoder) == 0) {
+            adxsjd_decexec_start(handle);
         }
-        fn_80044E7C(decoder);
-        if (fn_80045414(decoder) == 3) {
+        ADXB_ExecHndl(decoder);
+        if (ADXB_GetStat(decoder) == 3) {
             adxsjd_decexec_end(handle);
         }
         if (decoder->base.format_type == 10 || decoder->base.format_type == 20 ||
@@ -404,94 +400,27 @@ static inline void adxsjd_decode(AdxSjdHandle *handle) {
             adxsjd_rawexec_end(handle);
         }
     } else if (handle->status == 1) {
-        fn_80041EF8(handle);
+        adxsjd_decode_prep(handle);
     }
 }
 
-void fn_80041700(void) {
-    /* WARNING: compiler-diff device, not original code: one-field carriers voice/len/v/j/main/v2 (this loop body is the fn_80041990 body, copied: the call form needs -inline deferred, which reorders the whole object; a static inline helper placed before fn_80041700 and called from both functions gives 196 diff lines, 210 without its carriers); plain voice 96 diff lines, len 260, v 80, j 26, main 10, v2 8 (v2 at every declaration position 8). Calling adxsjd_decode (above, exact for fn_80041990) through a handle pointer local gives 88 diff lines: only handle and output_samples swap r28/r27 (10 loop/declaration spellings) */
-    struct { AdxBasicDecoderExt *value; } voice;
-    struct { s32 value; } len;
-    struct { AdxBasicDecoderExt *value; } v;
-    AdxSjdHandle *ch;
-    s32 count;
+void ADXSJD_ExecServer(void) {
     s32 i;
-    struct { s32 value; } j;
-    struct { SJ *value; } main;
-    /* WARNING: compiler-diff device, not original code: one-field carrier (see above): plain v2 8 diff lines at every declaration position */
-    struct { AdxBasicDecoderExt *value; } v2;
-    s32 avail;
-    s32 len2;
-    s32 n;
-    s32 lim;
-    SJCK b;
-    SJCK a;
+    AdxSjdHandle *handle;
 
-    for (i = 0; i < 16; i++) {
-        ch = &lbl_801798C0[i];
-        if ((s32)(u8)ch->used != 1) {
-            continue;
-        }
-        if (ch->status == 2) {
-            voice.value = ch->decoder;
-            if (fn_80045414(voice.value) == 0) {
-                fn_80041BF8(ch);
-            }
-            fn_80044E7C(voice.value);
-            if (fn_80045414(voice.value) == 3) {
-                len.value = 0;
-                v.value = ch->decoder;
-                main.value = ch->input;
-                count = fn_8004550C(v.value);
-                len.value = fn_80045304(v.value);
-                lim = fn_800452FC(v.value);
-                count -= ch->decode_position;
-                if (lim < count) {
-                    count = lim;
-                }
-                fn_800589BC(&ch->input_chunk, len.value, &a, &b);
-                main.value->interface->put_chunk(main.value, 0, &a);
-                main.value->interface->unget_chunk(main.value, 1, &b);
-                for (j.value = 0; j.value < fn_80045588(ch->decoder); j.value++) {
-                    fn_800589BC(&ch->output_chunk[j.value], count * 2, &a, &b);
-                    if (ch->output_callback != NULL) {
-                        ch->output_callback(ch->output_object, j.value, a.data, a.len);
-                    }
-                    ch->output[j.value]->interface->put_chunk(ch->output[j.value], 1, &a);
-                    ch->output[j.value]->interface->unget_chunk(ch->output[j.value], 0, &b);
-                }
-                ch->decoded_samples += count;
-                ch->decoded_data_length += len.value;
-                ch->decode_position += count;
-                ch->trap_count += count;
-                ch->trap_data_length += len.value;
-                fn_8004530C(v.value);
-            }
-            if (voice.value->base.format_type == 10 || voice.value->base.format_type == 20 ||
-                voice.value->base.format_type == 11 || voice.value->base.format_type == 15) {
-                v2.value = ch->decoder;
-                avail = fn_8004550C(v2.value);
-                len2 = fn_80045304(v2.value);
-                lim = fn_800452FC(v2.value);
-                n = avail - ch->decode_position;
-                if (lim < n) {
-                    n = lim;
-                }
-                ch->decoded_samples += n;
-                ch->decoded_data_length += len2;
-                ch->decode_position += n;
-            }
-        } else if (ch->status == 1) {
-            fn_80041EF8(ch);
+    for (i = 0; i < ADXSJD_MAX_HANDLES; i++) {
+        handle = &lbl_801798C0[i];
+        if (handle->used == 1) {
+            adxsjd_decode(handle);
         }
     }
 }
 
-void fn_80041990(AdxSjdHandle *ch) {
+void ADXSJD_ExecHndl(AdxSjdHandle *ch) {
     adxsjd_decode(ch);
 }
 
-void fn_80041BF8(AdxSjdHandle *arg0) {
+void adxsjd_decexec_start(AdxSjdHandle *arg0) {
     AdxBasicDecoderExt *obj4;
     SJ *obj8;
     s32 s;
@@ -513,18 +442,18 @@ void fn_80041BF8(AdxSjdHandle *arg0) {
         }
     }
     obj8->interface->get_chunk(obj8, 1, 0x7FFFFFFF, &arg0->input_chunk);
-    if (fn_8004559C(obj4) == 0 && arg0->input_chunk.len >= 2 &&
+    if (ADXB_GetFormat(obj4) == 0 && arg0->input_chunk.len >= 2 &&
         (u16)*(s16 *)arg0->input_chunk.data == 0x8001) {
         arg0->status = 3;
         obj8->interface->unget_chunk(obj8, 1, &arg0->input_chunk);
         return;
     }
-    if (arg0->decode_position >= (s32)fn_8004550C(arg0->decoder)) {
+    if (arg0->decode_position >= (s32)ADXB_GetTotalNumSmpl(arg0->decoder)) {
         arg0->status = 3;
         obj8->interface->unget_chunk(obj8, 1, &arg0->input_chunk);
         return;
     }
-    s = fn_80045514(arg0->decoder);
+    s = ADXB_GetBlkSmpl(arg0->decoder);
     {
         SJ *objC = arg0->output[0];
         n = objC->interface->get_num_data(objC, 0);
@@ -533,11 +462,11 @@ void fn_80041BF8(AdxSjdHandle *arg0) {
         obj8->interface->unget_chunk(obj8, 1, &arg0->input_chunk);
         return;
     }
-    if (fn_8004559C(obj4) == 0xA) {
+    if (ADXB_GetFormat(obj4) == 0xA) {
         obj8->interface->unget_chunk(obj8, 1, &arg0->input_chunk);
     }
-    fn_800453A4(obj4, arg0->input_chunk.data, arg0->input_chunk.len);
-    fn_8004538C(obj4);
+    ADXB_EntryData(obj4, arg0->input_chunk.data, arg0->input_chunk.len);
+    ADXB_Start(obj4);
 }
 
 void adxsjd_get_wr(void *object, int *write_position, int *writable_samples, int *limit_samples) {
@@ -546,11 +475,11 @@ void adxsjd_get_wr(void *object, int *write_position, int *writable_samples, int
     s32 channel;
     s32 samples;
     s32 available_samples;
-    for (channel = 0; channel < fn_80045588(handle->decoder); channel++) {
+    for (channel = 0; channel < ADXB_GetNumChan(handle->decoder); channel++) {
         handle->output[channel]->interface->get_chunk(
             handle->output[channel], 0, ADXSJD_MAX_OUTPUT_CHUNK, &handle->output_chunk[channel]);
     }
-    *write_position = (handle->output_chunk[0].data - fn_80057DB0(first_output)) / 2;
+    *write_position = (handle->output_chunk[0].data - SJRBF_GetBufPtr(first_output)) / 2;
     samples = handle->max_decode_samples;
     available_samples = handle->output_chunk[0].len / 2;
     if (available_samples < samples) {
@@ -562,10 +491,10 @@ void adxsjd_get_wr(void *object, int *write_position, int *writable_samples, int
     } else {
         *limit_samples = 0x1FFFFFFF;
     }
-    (void)fn_800455A4(handle->decoder);
+    (void)ADXB_GetPcmBuf(handle->decoder);
 }
 
-void fn_80041EF8(AdxSjdHandle *adxt) {
+void adxsjd_decode_prep(AdxSjdHandle *adxt) {
     void *adxb;
     SJ *sj;
     SJCK ck;
@@ -580,41 +509,41 @@ void fn_80041EF8(AdxSjdHandle *adxt) {
         sj->interface->unget_chunk(sj, 1, &ck);
         return;
     }
-    hdrlen = fn_800455B8(adxb, ck.data, ck.len);
+    hdrlen = ADXB_DecodeHeader(adxb, ck.data, ck.len);
     if (hdrlen == 0 || hdrlen > ck.len) {
         sj->interface->unget_chunk(sj, 1, &ck);
         return;
     }
     if (hdrlen < 0) {
         sj->interface->unget_chunk(sj, 1, &ck);
-        fn_80047464("E03010901 ADXB_DecodeHeader: ", "Can not decode this file format.");
+        ADXERR_CallErrFunc2("E03010901 ADXB_DecodeHeader: ", "Can not decode this file format.");
         adxt->status = 4;
         return;
     }
     adxt->header_length = hdrlen;
-    if (fn_8004559C(adxb) == 4) {
+    if (ADXB_GetFormat(adxb) == 4) {
         adxt->wait_for_input = 1;
     }
-    if (fn_8004559C(adxb) == 2) {
+    if (ADXB_GetFormat(adxb) == 2) {
         memcpy(adxt->spsd_info, ck.data, (ck.len < 0x40) ? ck.len : 0x40);
     }
-    fmt = fn_8004559C(adxb);
+    fmt = ADXB_GetFormat(adxb);
     if (fmt == 10 || fmt == 11 || fmt == 20 || fmt == 15) {
         sj->interface->unget_chunk(sj, 1, &ck);
     } else {
-        fn_800589BC(&ck, hdrlen, &ck, &ck2);
+        SJ_SplitChunk(&ck, hdrlen, &ck, &ck2);
         sj->interface->put_chunk(sj, 0, &ck);
         sj->interface->unget_chunk(sj, 1, &ck2);
     }
     adxt->status = 2;
 }
 
-void fn_800420F4(AdxSjdHandle *arg0) {
-    fn_80045354(arg0->decoder);
+void ADXSJD_Stop(AdxSjdHandle *arg0) {
+    ADXB_Stop(arg0->decoder);
     arg0->status = 0;
 }
 
-void fn_8004212C(AdxSjdHandle *arg0) {
+void ADXSJD_Start(AdxSjdHandle *arg0) {
     arg0->header_length = 0;
     arg0->decoded_samples = 0;
     arg0->decoded_data_length = 0;
@@ -627,25 +556,25 @@ void fn_8004212C(AdxSjdHandle *arg0) {
     arg0->status = 1;
 }
 
-// fn_8004216C: empty in retail (single blr).
-void fn_8004216C(void) {
+// ADXSJD_TermSupply: empty in retail (single blr).
+void ADXSJD_TermSupply(void) {
 }
 
-void fn_80042170(AdxSjdHandle *arg0, u32 arg1) {
+void ADXSJD_SetMaxDecSmpl(AdxSjdHandle *arg0, u32 arg1) {
     arg0->max_decode_samples = arg1;
-    fn_800433D0(arg0->decoder, arg1);
+    ADXB_SetAhxDecSmpl(arg0->decoder, arg1);
 }
 
-void fn_80042198(AdxSjdHandle *arg0, u32 arg1) {
+void ADXSJD_SetInSj(AdxSjdHandle *arg0, u32 arg1) {
     arg0->input = (SJ *)arg1;
-    fn_800433F4(arg0->decoder, arg1);
+    ADXB_SetAhxInSj(arg0->decoder, arg1);
 }
 
-s32 fn_800421C0(AdxSjdHandle *arg0) {
+s32 ADXSJD_GetStat(AdxSjdHandle *arg0) {
     return arg0->status;
 }
 
-void fn_800421CC(AdxSjdHandle *arg0) {
+void ADXSJD_Destroy(AdxSjdHandle *arg0) {
     AdxBasicDecoderExt *v0;
     if (arg0 != 0) {
         v0 = arg0->decoder;
@@ -653,13 +582,13 @@ void fn_800421CC(AdxSjdHandle *arg0) {
             arg0->decoder = 0;
             fn_80045D3C(v0);
         }
-        fn_80046738();
+        ADXCRS_Lock();
         memset(arg0, 0, 156);
-        fn_80046718();
+        ADXCRS_Unlock();
     }
 }
 
-AdxSjdHandle *fn_80042228(SJ *input, s32 channel_count, SJ **output) {
+AdxSjdHandle *ADXSJD_Create(SJ *input, s32 channel_count, SJ **output) {
     u8 *pcm_buffer;
     s32 pcm_size;
     s32 index;
@@ -676,15 +605,15 @@ AdxSjdHandle *fn_80042228(SJ *input, s32 channel_count, SJ **output) {
         return 0;
     }
     handle = &lbl_801798C0[index];
-    pcm_buffer = fn_80057DB0(first_output);
-    pcm_size = fn_80057DA8(first_output) / 2;
-    pcm_extra = fn_80057DA0(first_output) / 2;
+    pcm_buffer = SJRBF_GetBufPtr(first_output);
+    pcm_size = SJRBF_GetBufSize(first_output) / 2;
+    pcm_extra = SJRBF_GetXtrSize(first_output) / 2;
     handle->decoder =
         ADXB_Create(channel_count, (s16 *)pcm_buffer, pcm_size, pcm_size + pcm_extra);
     if (handle->decoder == 0) {
         return 0;
     }
-    fn_800455AC(handle->decoder, adxsjd_get_wr, handle);
+    ADXB_EntryGetWrFunc(handle->decoder, adxsjd_get_wr, handle);
     handle->input = input;
     handle->channel_count = channel_count;
     for (index = 0; index < channel_count; index++) {
@@ -708,11 +637,11 @@ AdxSjdHandle *fn_80042228(SJ *input, s32 channel_count, SJ **output) {
     return handle;
 }
 
-void fn_800424B8(void) {
+void ADXSJD_Finish(void) {
     memset(&lbl_801798C0, 0, 2496);
 }
 
-void fn_800424E8(void) {
-    fn_80045FA4();
+void ADXSJD_Init(void) {
+    ADXB_Init();
     memset(&lbl_801798C0, 0, 2496);
 }

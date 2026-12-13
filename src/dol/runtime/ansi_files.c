@@ -53,13 +53,13 @@ u8 lbl_801A33B8[256] __attribute__((aligned(8)));
 AnsiFile __files[4] __attribute__((aligned(8))) = {
     {0, {0, 1, 1, 2, 0, 0}, {0}, 0, 0, 0, {0}, {0}, 0,
      lbl_801A35B8, sizeof(lbl_801A35B8), lbl_801A35B8, 0, 0, 0, 0,
-     0, fn_8008DCCC, fn_80085814, fn_8008580C, 0, &__files[1]},
+     0, __read_console, __write_console, __close_console, 0, &__files[1]},
     {1, {0, 2, 1, 2, 0, 0}, {0}, 0, 0, 0, {0}, {0}, 0,
      lbl_801A34B8, sizeof(lbl_801A34B8), lbl_801A34B8, 0, 0, 0, 0,
-     0, fn_8008DCCC, fn_80085814, fn_8008580C, 0, &__files[2]},
+     0, __read_console, __write_console, __close_console, 0, &__files[2]},
     {2, {0, 2, 0, 2, 0, 0}, {0}, 0, 0, 0, {0}, {0}, 0,
      lbl_801A33B8, sizeof(lbl_801A33B8), lbl_801A33B8, 0, 0, 0, 0,
-     0, fn_8008DCCC, fn_80085814, fn_8008580C, 0, &__files[3]},
+     0, __read_console, __write_console, __close_console, 0, &__files[3]},
     {0}
 };
 
@@ -67,42 +67,40 @@ extern void __begin_critical_region(s32);
 extern void __end_critical_region(s32);
 extern void fclose(AnsiFile *);
 extern s32 fflush(AnsiFile *);
-extern void *fn_8007A1C0(u32);
-extern void fn_8007A150(void *);
+extern void *malloc(u32);
+extern void free(void *);
 extern void *memset(void *, int, u32);
 extern int setvbuf(AnsiFile *, char *, int, size_t);
 
-s32 fn_8007B028(void);
-s32 fn_8007B0B4(void);
+s32 __flush_line_buffered_output_files(void);
+s32 __flush_all(void);
 void __close_all(void);
-void fn_8007B1CC(AnsiFile *file, FileMode mode, char *buf, u32 size);
-AnsiFile *fn_8007B2A8(void);
+void __init_file(AnsiFile *file, FileMode mode, char *buf, u32 size);
+AnsiFile *__find_unopened_file(void);
 
-AnsiFile *fn_8007B2A8(void) {
+AnsiFile *__find_unopened_file(void) {
     AnsiFile *file;
-    AnsiFile *created;
     AnsiFile *last;
 
     file = __files[2].next_file;
     while (file != 0) {
-        if (!(file->mode.file_kind != 0)) {
+        if (file->mode.file_kind == 0) {
             return file;
-        } else {
-            last = file;
-            file = file->next_file;
         }
+        last = file;
+        file = file->next_file;
     }
-    created = fn_8007A1C0(0x50);
-    if (created != 0) {
-        memset(created, 0, 0x50);
-        created->is_dynamically_allocated = 1;
-        last->next_file = created;
-        return created;
+    file = malloc(sizeof(AnsiFile));
+    if (file != 0) {
+        memset(file, 0, sizeof(AnsiFile));
+        file->is_dynamically_allocated = 1;
+        last->next_file = file;
+        return file;
     }
     return 0;
 }
 
-void fn_8007B1CC(AnsiFile *file, FileMode mode, char *buf, u32 size) {
+void __init_file(AnsiFile *file, FileMode mode, char *buf, u32 size) {
     file->handle = 0;
     file->mode = mode;
     file->state.io_state = 0;
@@ -118,10 +116,10 @@ void fn_8007B1CC(AnsiFile *file, FileMode mode, char *buf, u32 size) {
     file->buffer_ptr = file->buffer;
     file->buffer_length = 0;
     if (file->mode.file_kind == 1) {
-        file->position_proc = fn_8008D7CC;
-        file->read_proc = fn_8008DB5C;
-        file->write_proc = fn_8008DAA8;
-        file->close_proc = fn_8008D8A8;
+        file->position_proc = __position_file;
+        file->read_proc = __read_file;
+        file->write_proc = __write_file;
+        file->close_proc = __close_file;
     }
     file->idle_proc = 0;
 }
@@ -141,7 +139,7 @@ void __close_all(void) {
             current = file;
             file = file->next_file;
             if (current->is_dynamically_allocated != 0) {
-                fn_8007A150(current);
+                free(current);
             } else {
                 current->mode.file_kind = 3;
                 if (file != 0 && file->is_dynamically_allocated != 0) {
@@ -153,7 +151,7 @@ void __close_all(void) {
     __end_critical_region(2);
 }
 
-s32 fn_8007B0B4(void) {
+s32 __flush_all(void) {
     s32 result;
     AnsiFile *file;
 
@@ -170,7 +168,7 @@ s32 fn_8007B0B4(void) {
     return result;
 }
 
-s32 fn_8007B028(void) {
+s32 __flush_line_buffered_output_files(void) {
     s32 result;
     AnsiFile *file;
 

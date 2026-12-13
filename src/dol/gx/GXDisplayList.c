@@ -9,13 +9,12 @@ typedef struct FifoBackup {
 } FifoBackup;
 
 FifoBackup lbl_801783A0;
-extern volatile u32 *__piReg; /* hardware register */
 struct __GXFifoObj *lbl_801A6C28;
 
-extern struct __GXFifoObj *fn_80032360(void);
-extern void fn_8003458C(void);
+extern struct __GXFifoObj *GXGetCPUFifo(void);
+extern void __GXSetDirtyState(void);
 extern void *memcpy(void *dest, const void *src, u32 n);
-extern void fn_80031FF4(struct __GXFifoObj *);
+extern void GXSaveCPUFifo(struct __GXFifoObj *);
 extern void __GXSaveCPUFifoAux(struct __GXFifoObj *);
 extern void GXSetCPUFifo(struct __GXFifoObj *);
 extern void __GXSendFlushPrim(void);
@@ -29,37 +28,37 @@ static inline void InitFifoBase(struct __GXFifoObj *fifo, void *base, u32 size) 
     fifo->wrPtr = base;
 }
 
-void fn_8003887C(void *start, u32 size) {
+void GXBeginDisplayList(void *start, u32 size) {
     struct __GXFifoObj *token;
-    token = fn_80032360();
+    token = GXGetCPUFifo();
     if (gx->dirtyState != 0) {
-        fn_8003458C();
+        __GXSetDirtyState();
     }
     if (gx->dlSaveContext != 0) {
-        memcpy(&lbl_801783A0.gx, gx, 0x4f8);
+        memcpy(&lbl_801783A0.gx, gx, sizeof(GXData));
     }
     InitFifoBase(&lbl_801783A0.fifo, start, size);
     gx->inDispList = 1;
-    fn_80031FF4(token);
+    GXSaveCPUFifo(token);
     lbl_801A6C28 = token;
     GXSetCPUFifo(&lbl_801783A0.fifo);
 }
 
-u32 fn_80038944(void) {
+u32 GXEndDisplayList(void) {
     u32 flag;
     s32 enabled;
     u32 saved;
 
     if (gx->dirtyState != 0) {
-        fn_8003458C();
+        __GXSetDirtyState();
     }
-    flag = (__piReg[5] >> 26) & 1;
+    flag = (GX_GET_PI_REG(5) >> 26) & 1;
     __GXSaveCPUFifoAux(&lbl_801783A0.fifo);
     GXSetCPUFifo(lbl_801A6C28);
     if (gx->dlSaveContext != 0) {
         enabled = OSDisableInterrupts();
         saved = gx->cpEnable;
-        memcpy(gx, &lbl_801783A0.gx, 0x4f8);
+        memcpy(gx, &lbl_801783A0.gx, sizeof(GXData));
         gx->cpEnable = saved;
         OSRestoreInterrupts(enabled);
     }
@@ -70,14 +69,17 @@ u32 fn_80038944(void) {
     return 0;
 }
 
-void GXCallDisplayList(void *list, u32 nbytes) {
+void GXCallDisplayList(void* list, u32 nbytes) {
+
     if (gx->dirtyState != 0) {
-        fn_8003458C();
+        __GXSetDirtyState();
     }
-    if (*(u32 *)gx == 0) {
+
+    if (*(u32*)&gx->vNumNot == 0) {  // checks both vNum and bpSent
         __GXSendFlushPrim();
     }
-    GXWGFifo.u8 = 0x40;
-    GXWGFifo.u32 = (u32)list;
-    GXWGFifo.u32 = nbytes;
+
+    GX_WRITE_U8(GX_CMD_CALL_DL);
+    GX_WRITE_U32(list);
+    GX_WRITE_U32(nbytes);
 }

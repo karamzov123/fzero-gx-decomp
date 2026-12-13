@@ -1,6 +1,12 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
+ * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
+#include "version.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "game/vec3.h"
+#include "mathutil.h"
+#include "mathutil_vec_cross_prod.h"
+#include "mathutil_vec_distance_sq.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_san.h"
 
@@ -290,7 +296,6 @@ static inline s32 rand(void) {
     return (lbl_801A63C0 >> 16) & 0x7FFF;
 }
 
-#pragma fp_contract off
 void fn_1_D7758(Vec *pos, f32 scale) {
     f32 size = 100.0f * scale;
     f32 speed = 3.0f * scale;
@@ -329,7 +334,6 @@ void fn_1_D7758(Vec *pos, f32 scale) {
         i++;
     }
 }
-#pragma fp_contract reset
 
 void fn_1_D79E4(void *obj) {
     memset((u8 *)obj + 0x30, 0, 0x3c0);
@@ -352,8 +356,6 @@ typedef struct LigSeg {
 	s16 s5c;
 } LigSeg;
 
-static inline f64 fn_1_D7A10_operand(f64 right, f64 left) { return left * right; }
-static inline f64 fn_1_D7A10_operand_(f64 right, f64 left) { return left * right; }
 
 
 void fn_1_D7A10(LigSeg *obj) {
@@ -363,23 +365,15 @@ void fn_1_D7A10(LigSeg *obj) {
 		if (obj->s5c > 0) {
 			f64 t;
 
-			obj->f3c = (fn_1_D7A10_operand((0.98), obj->f3c));
-			{
-			    f64 product_value = obj->f40;
-			    product_value *= ((0.98));
-			    obj->f40 = product_value;
-			}
-			{
-			    f64 product = obj->f44;
-			    product *= ((0.98));
-			    obj->f44 = product;
-			}
+			obj->f3c *= 0.98;
+			obj->f40 *= 0.98;
+			obj->f44 *= 0.98;
 			obj->f40 = obj->f40 - 0.08f;
 			obj->f30 = obj->f30 + obj->f3c;
 			obj->f34 = obj->f34 + obj->f40;
 			obj->f38 = obj->f38 + obj->f44;
 			obj->s58 = obj->s58 + obj->s5a;
-			obj->s5a = (fn_1_D7A10_operand_((0.99), obj->s5a));
+			obj->s5a *= 0.99;
 			t = 0.02 * (400.0f - obj->f54);
 			obj->f54 = obj->f54 + t;
 			if (obj->s5c < 0x50) {
@@ -499,7 +493,7 @@ void fn_1_D7C44(LigEvt *arg0) {
 	u32 handle;
 
 	src = arg0->unk_8;
-	unk = *(u32 **)(lbl_1_bss_38458->unk_8 + 0x170);
+	unk = *(u32 **)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(0x170, 0x170, 0xC8));
 	lbl_8006DCA4();
 	lbl_8006E1B0(src, stackbuf);
 	lbl_8006D7DC(stackbuf);
@@ -537,7 +531,6 @@ void fn_1_D7C44(LigEvt *arg0) {
 	fn_1_9EDE8(&obj);
 }
 
-#include "mathutil_vec_cross_prod.h"
 #include "rel/main_rel/bg_lig.h"
 
 extern u32 lbl_801A63C0;
@@ -569,14 +562,14 @@ static inline f32 lig_randf(s32 r) {
 
 // out = base + dir * len
 static inline void lig_offset(Vec3 *out, Vec3 *base, Vec3 *dir, f32 len) {
-    out->x = base->x + (f32)(dir->x * len);
-    out->y = base->y + (f32)(dir->y * len);
-    out->z = base->z + (f32)(dir->z * len);
+    out->x = base->x + dir->x * len;
+    out->y = base->y + dir->y * len;
+    out->z = base->z + dir->z * len;
 }
 
 // max scaled down by t
 static inline f32 lig_fade(f32 t, f32 max) {
-    return max - (f32)(t * max);
+    return max - t * max;
 }
 
 // Respawns a lighting entry at a random point in front of the camera.
@@ -623,10 +616,10 @@ void fn_1_D7EF4(LigParticle *e, u32 index) {
     lbl_8006D668(&dir);
     fn_1_A714C(&a, &b, &c, &d);
     pos = eye;
-    t = (f32)(1.5f * (rand15() / 32767.0f)) - 0.5f;
+    t = 1.5f * (rand15() / 32767.0f) - 0.5f;
     base = scale / 10.0f;
     r = rand15();
-    dist = base + (c + (f32)(t * (100.0f - c)));
+    dist = base + (c + t * (100.0f - c));
     lig_offset(&pos, &pos, &dir, dist);
     s = (dist / 10.0f) * fn_1_A71AC() * lig_randf(r);
     r = rand15();
@@ -640,7 +633,7 @@ void fn_1_D7EF4(LigParticle *e, u32 index) {
     e->scale.x = 170.0f * k;
     e->scale.y = 120.0f * k;
     e->scale.z = 32.0f * k;
-    e->value = (90.0f + base) * (0.6f + (f32)(0.4f * (rand15() / 32767.0f)));
+    e->value = (90.0f + base) * (0.6f + 0.4f * (rand15() / 32767.0f));
     e->phase = rand15();
     e->step = 768.0f * lig_randf(rand15());
     e->count = 15;
@@ -709,29 +702,36 @@ extern s32 fn_1_66B8(void *, f32);
 extern f32 lbl_8006D0B4(f32);
 extern f32 lbl_8006D668(void *);
 
-// Distance between an entry's position and a probe point.
-static inline f32 lig_dist(LigParticle *e, LigVec *v) {
-    f32 dx = e->pos.x;
-    f32 dy = e->pos.y;
-    f32 dz = e->pos.z;
-    dx -= v->x;
-    dy -= v->y;
-    dz -= v->z;
-    dx *= dx;
-    dx += dy * dy;
-    dx += dz * dz;
-    return lbl_8006D0B4(dx);
+#define LIG_MIN(a, b) ((a) < (b) ? (a) : (b))
+
+/* distance between two points */
+static inline f32 lig_dist(LigVec *a, LigVec *b) {
+    return lbl_8006D0B4(mathutil_vec_distance_sq(a, b));
+}
+
+/* distance from a point to the nearest camera */
+static inline f32 lig_camera_dist(LigVec *pos, LigVec *cam) {
+    f32 dist;
+    u32 i;
+    u32 count = fn_1_58C4();
+
+    fn_1_681C(0, cam);
+    dist = lig_dist(pos, cam);
+    for (i = 1; i < count; i++) {
+        fn_1_681C(i, cam);
+        dist = LIG_MIN(dist, lig_dist(pos, cam));
+    }
+    return dist;
 }
 
 // out = base + dir * len
 static inline void lig_target_offset(LigVec *out, LigVec *base, LigVec *dir, f32 len) {
-    out->x = base->x + (f32)(dir->x * len);
-    out->y = base->y + (f32)(dir->y * len);
-    out->z = base->z + (f32)(dir->z * len);
+    out->x = base->x + dir->x * len;
+    out->y = base->y + dir->y * len;
+    out->z = base->z + dir->z * len;
 }
 
 // Updates the lighting entries and the light target for the current camera.
-#pragma opt_propagation off
 void fn_1_D83E4(LigLightObj *obj, u32 index) {
     LigVec cam;
     LigVec eye;
@@ -739,8 +739,6 @@ void fn_1_D83E4(LigLightObj *obj, u32 index) {
     LigVec to;
     LigVec dir;
     LigVec probe;
-    u32 count;
-    u32 j;
     LigLightObj *e;
     s32 i;
     s32 mode;
@@ -762,11 +760,11 @@ void fn_1_D83E4(LigLightObj *obj, u32 index) {
     scale = fn_1_8652C(mode);
     flags = fn_1_1FB80(&cam, 3);
     if (flags & 1) {
-        obj->unk_6c0 = obj->unk_6c0 + (f64)(0.05 * (1.0f - obj->unk_6c0));
+        obj->unk_6c0 = obj->unk_6c0 + 0.05 * (1.0f - obj->unk_6c0);
     } else if (flags & 2) {
-        obj->unk_6c0 = obj->unk_6c0 + (f64)(0.05 * (0.5f - obj->unk_6c0));
+        obj->unk_6c0 = obj->unk_6c0 + 0.05 * (0.5f - obj->unk_6c0);
     } else {
-        obj->unk_6c0 = obj->unk_6c0 + (f64)(0.05 * -obj->unk_6c0);
+        obj->unk_6c0 = obj->unk_6c0 + 0.05 * -obj->unk_6c0;
     }
 
     drift_x = 2.5f;
@@ -776,17 +774,7 @@ void fn_1_D83E4(LigLightObj *obj, u32 index) {
         e->entries[0].pos.x += drift_x;
         e->entries[0].pos.z += drift_z;
         e->entries[0].phase += e->entries[0].step;
-        count = fn_1_58C4();
-        fn_1_681C(0, &probe);
-        best = lig_dist(e->entries, &probe);
-        for (j = 1; j < count; j++) {
-            fn_1_681C(j, &probe);
-            if (best < lig_dist(e->entries, &probe)) {
-                best = best;
-            } else {
-                best = lig_dist(e->entries, &probe);
-            }
-        }
+        best = lig_camera_dist(&e->entries[0].pos, &probe);
         if (fn_1_66B8(e->entries, e->entries[0].value) == 0) {
             e->entries[0].count++;
         } else if (best > 50.0f + scale / 10.0f) {
@@ -815,7 +803,6 @@ void fn_1_D83E4(LigLightObj *obj, u32 index) {
     obj->unk_6ac = 120.0f;
     obj->unk_6b0 = 33.0f;
 }
-#pragma opt_propagation reset
 
 struct LigSource;
 extern void fn_1_D8878(struct LigSource *);
@@ -919,42 +906,7 @@ extern void fn_80074918(u8, s32, u8);
 extern void fn_800720B0(s32);
 extern void fn_800728A8(s32, s32, s32, s32);
 
-#define LIG_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define LIG_CLAMP01(x) ((x) < 0.0f ? 0.0f : ((x) > 1.0f ? 1.0f : (x)))
-
-/* squared distance between two points, accumulated into len
- * (the first distance accumulates straight into the caller's variable) */
-#define LIG_LEN2(len, a, b)      \
-    do {                         \
-        f32 x;                   \
-        f32 z;                   \
-        f32 y;                   \
-        x = (a)->x;              \
-        y = (a)->y;              \
-        z = (a)->z;              \
-        x -= (b)->x;             \
-        y -= (b)->y;             \
-        z -= (b)->z;             \
-        len = x * x;           \
-        (len) += y * y;          \
-        (len) += z * z;          \
-    } while (0)
-
-/* distance between two points */
-static inline f32 lig_source_dist(LigVec *a, LigVec *b) {
-    f32 x = a->x;
-    f32 y = a->y;
-    f32 z = a->z;
-    f32 len;
-
-    x -= b->x;
-    y -= b->y;
-    z -= b->z;
-    len = x * x;
-    len += y * y;
-    len += z * z;
-    return lbl_8006D0B4(len);
-}
 
 /* src arrives as the owning object; its light source entry sits at +8 */
 void fn_1_D8878(LigSource *src) {
@@ -962,8 +914,6 @@ void fn_1_D8878(LigSource *src) {
     LigVec tmp;
     LigVec cam;
     void *scene;
-    int count;
-    u32 i;
     void *view;
     Obj_1_data_2A7E0_At3C *env;
     f32 dist;
@@ -973,7 +923,7 @@ void fn_1_D8878(LigSource *src) {
     s16 fade;
 
     env = lbl_1_data_2A7E0.unk_3C;
-    scene = *(void **)(lbl_1_bss_38458->unk_8 + 0x170);
+    scene = *(void **)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(0x170, 0x170, 0xC8));
     src = ((LigObject *)src)->source;
 
     lbl_8006DCA4();
@@ -981,14 +931,7 @@ void fn_1_D8878(LigSource *src) {
     lbl_8006D7DC(&tmp);
     mathutil_mtxA_rotate_z(src->angle);
 
-    count = fn_1_58C4();
-    fn_1_681C(0, &cam);
-    LIG_LEN2(dist, &src->pos, &cam);
-    dist = lbl_8006D0B4(dist);
-    for (i = 1; i < count; i++) {
-        fn_1_681C(i, &cam);
-        dist = LIG_MIN(dist, lig_source_dist(&src->pos, &cam));
-    }
+    dist = lig_camera_dist(&src->pos, &cam);
 
     if (dist < 20.0f) {
         dist = dist / 20.0f;
@@ -1212,7 +1155,6 @@ s32 fn_1_D8FC4(s32 arg0, s32 arg1) {
     return 1;
 }
 
-#include "mathutil.h"
 
 typedef struct {
     f32 x;
@@ -1270,19 +1212,6 @@ extern void *fn_80077B14(void *);
 extern void fn_80008BEC(void *, int, u32);
 extern f32 lbl_8006D0B4(f32);
 
-static inline f32 sqdist_D9224(fn_1_D9224_Vec *a, fn_1_D9224_Vec *b) {
-    f32 dx = a->x;
-    f32 dy = a->y;
-    f32 dz = a->z;
-    dx -= b->x;
-    dy -= b->y;
-    dz -= b->z;
-    dx = dx * dx;
-    dx += dy * dy;
-    dx += dz * dz;
-    return dx;
-}
-
 #define CLAMP_D9224(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
 void fn_1_D9224(fn_1_D9224_State *state, void *model) {
@@ -1330,7 +1259,7 @@ void fn_1_D9224(fn_1_D9224_State *state, void *model) {
             fn_1_D9224_Node *g = nodes;
 
             for (j = 0; j < m; j++, g++) {
-                if (sqdist_D9224(&g->unk_10, &verts->unk_0) < 1e-05) {
+                if (mathutil_vec_distance_sq((Vec3 *)&g->unk_10, (Vec3 *)&verts->unk_0) < 1e-05) {
                     found = j;
                     break;
                 }
@@ -1493,11 +1422,7 @@ void fn_1_D9224(fn_1_D9224_State *state, void *model) {
     }
 }
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} fn_1_D9D8C_Vec;
+typedef Vec3 fn_1_D9D8C_Vec;
 
 /* one 0x44-byte node of the state's node array */
 typedef struct {
@@ -1546,22 +1471,15 @@ static inline f64 randf_D9D8C(void) {
     return (s32)((lbl_801A63C0 >> 16) & 0x7FFF) / 32767.0f;
 }
 
-static inline f32 sqlen_D9D8C(f32 x, f32 y, f32 z) {
-    x *= x;
-    x += y * y;
-    x += z * z;
-    return x;
-}
-
 /* random push added to a node's velocity */
 static inline void jitter_D9D8C(fn_1_D9D8C_Node *node) {
-    node->unk_34.x += (f64)(0.02f * randf_D9D8C()) - 0.005f;
-    node->unk_34.y += (f32)(0.004f * (f32)randf_D9D8C());
-    node->unk_34.z += (f64)(0.02f * 10.0 * randf_D9D8C()) - 0.02f * 5.0;
+    node->unk_34.x += 0.02f * randf_D9D8C() - 0.005f;
+    node->unk_34.y += 0.004f * (f32)randf_D9D8C();
+    node->unk_34.z += 0.02f * 10.0 * randf_D9D8C() - 0.02f * 5.0;
 }
 /* Steps the node and link arrays of `state`: moves free nodes by their velocity, relaxes the links four
  * times, damps the velocities and adds a random push, then copies each node's position into the model's
- * vertices listed in the node. The casts keep products unfused, as retail has no fused multiply-adds there. */
+ * vertices listed in the node. */
 void fn_1_D9D8C(fn_1_D9D8C_State *state, void *model, s32 index) {
     fn_1_D9D8C_Vertex *verts;
     u32 j;
@@ -1603,7 +1521,7 @@ void fn_1_D9D8C(fn_1_D9D8C_State *state, void *model, s32 index) {
                     dp->x = a->unk_10.x - b->unk_10.x;
                     dp->y = a->unk_10.y - b->unk_10.y;
                     dp->z = a->unk_10.z - b->unk_10.z;
-                    len = sqlen_D9D8C(dp->x, dp->y, dp->z);
+                    len = mathutil_sum_of_sq_3(dp->x, dp->y, dp->z);
                     if (len - 0.0001f > link->unk_8) {
                         inv = lbl_8006D118(len, &len);
                         r = lbl_8006D0B4(link->unk_8);
@@ -1616,12 +1534,12 @@ void fn_1_D9D8C(fn_1_D9D8C_State *state, void *model, s32 index) {
                         r = 1.0f / (wa + wb);
                         fa = wa * r;
                         fb = wb * r;
-                        a->unk_10.x -= (f32)(dp->x * fa);
-                        a->unk_10.y -= (f32)(dp->y * fa);
-                        a->unk_10.z -= (f32)(dp->z * fa);
-                        b->unk_10.x += (f32)(dp->x * fb);
-                        b->unk_10.y += (f32)(dp->y * fb);
-                        b->unk_10.z += (f32)(dp->z * fb);
+                        a->unk_10.x -= dp->x * fa;
+                        a->unk_10.y -= dp->y * fa;
+                        a->unk_10.z -= dp->z * fa;
+                        b->unk_10.x += dp->x * fb;
+                        b->unk_10.y += dp->y * fb;
+                        b->unk_10.z += dp->z * fb;
                     }
                 }
             }
@@ -1631,9 +1549,9 @@ void fn_1_D9D8C(fn_1_D9D8C_State *state, void *model, s32 index) {
             node->unk_34.x *= 0.9;
             node->unk_34.y *= 0.9;
             node->unk_34.z *= 0.9;
-            node->unk_34.x += (f64)(0.1 * (node->unk_10.x - node->unk_1C.x));
-            node->unk_34.y += (f64)(0.1 * (node->unk_10.y - node->unk_1C.y));
-            node->unk_34.z += (f64)(0.1 * (node->unk_10.z - node->unk_1C.z));
+            node->unk_34.x += 0.1 * (node->unk_10.x - node->unk_1C.x);
+            node->unk_34.y += 0.1 * (node->unk_10.y - node->unk_1C.y);
+            node->unk_34.z += 0.1 * (node->unk_10.z - node->unk_1C.z);
             /* retail repeats the same push on both paths of index (the loop is compiled twice) */
             if (index == 0) {
                 jitter_D9D8C(node);
@@ -1655,27 +1573,7 @@ void fn_1_D9D8C(fn_1_D9D8C_State *state, void *model, s32 index) {
 
 extern f32 lbl_8006D668(void *);
 
-struct VecLocal { f32 a[3]; };
-struct VertexLocal { u8 pad[12]; struct VecLocal normal; u8 rest[40]; };
-static inline void cross(const struct VecLocal *a, const struct VecLocal *b, struct VecLocal *out) {
- f32 ax, ay, az, bx, bz, by;
- f32 x, y, z;
- ay = a->a[1];
- bz = b->a[2];
- az = a->a[2];
- bx = b->a[0];
- by = b->a[1];
- ax = a->a[0];
- x = ay * bz;
- y = az * bx;
- z = ax * by;
- x = x - az * by;
- y = y - ax * bz;
- z = z - ay * bx;
- out->a[0] = x;
- out->a[1] = y;
- out->a[2] = z;
-}
+struct VertexLocal { u8 pad[12]; Vec3 normal; u8 rest[40]; };
 void fn_1_DA3A0(void *arg0) {
  u32 v0;
  s32 v1;
@@ -1685,9 +1583,9 @@ void fn_1_DA3A0(void *arg0) {
  u32 v17;
  s32 v18;
  s32 v19;
- struct VecLocal loc_20;
- struct VecLocal loc_14;
- struct VecLocal loc_8;
+ Vec3 loc_20;
+ Vec3 loc_14;
+ Vec3 loc_8;
  if (arg0 != 0) {
   v0 = *(u32 *)((u8 *)arg0 + 4);
   if (v0 != 0) {
@@ -1701,13 +1599,13 @@ void fn_1_DA3A0(void *arg0) {
       psvec_sub(v3 + -732, v3 + 16, &loc_14);
       lbl_8006D668(&loc_20);
       lbl_8006D668(&loc_14);
-      cross(&loc_20, &loc_14, &loc_8);
+      mathutil_vec_cross_prod(&loc_20, &loc_14, &loc_8);
      } else {
       psvec_sub(v3 + -732, v3 + 16, &loc_20);
       psvec_sub(v3 + 84, v3 + 16, &loc_14);
       lbl_8006D668(&loc_20);
       lbl_8006D668(&loc_14);
-      cross(&loc_20, &loc_14, &loc_8);
+      mathutil_vec_cross_prod(&loc_20, &loc_14, &loc_8);
      }
     } else {
      if (v2 + 1 == 11) {
@@ -1715,13 +1613,13 @@ void fn_1_DA3A0(void *arg0) {
       psvec_sub(v3 + -52, v3 + 16, &loc_14);
       lbl_8006D668(&loc_20);
       lbl_8006D668(&loc_14);
-      cross(&loc_20, &loc_14, &loc_8);
+      mathutil_vec_cross_prod(&loc_20, &loc_14, &loc_8);
      } else {
       psvec_sub(v3 + 84, v3 + 16, &loc_20);
       psvec_sub(v3 + 764, v3 + 16, &loc_14);
       lbl_8006D668(&loc_20);
       lbl_8006D668(&loc_14);
-      cross(&loc_20, &loc_14, &loc_8);
+      mathutil_vec_cross_prod(&loc_20, &loc_14, &loc_8);
      }
     }
     v16 = v3;

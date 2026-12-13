@@ -4,17 +4,17 @@
 /* --- dol/CARDCreate.c --- */
 u32 __OSBusClock : FZGX_ADDR___OSBusClock;
 
-void fn_80029824(s32 chan, s32 result);
+void __CARDDefaultApiCallback(s32 chan, s32 result);
 
 CARDDir *fn_8002C4BC(CARDControl *card);
 
-u16 *fn_8002C0B8(CARDControl *card);
+u16 *__CARDGetFatBlock(CARDControl *card);
 
 extern CARDControl lbl_80177960[2];
 
 /* --- dol/__CARDSeek.c --- */
 CARDDir *fn_8002C4BC(CARDControl *card);
-u16 *fn_8002C0B8(CARDControl *card);
+u16 *__CARDGetFatBlock(CARDControl *card);
 
 s32 __CARDSeek(CARDFileInfo *fileInfo, s32 length, s32 offset, CARDControl **pcard) {
     CARDControl *card;
@@ -45,7 +45,7 @@ s32 __CARDSeek(CARDFileInfo *fileInfo, s32 length, s32 offset, CARDControl **pca
             return __CARDPutControlBlock(card, -6);
         }
     }
-    fat = fn_8002C0B8(card);
+    fat = __CARDGetFatBlock(card);
     while (fileInfo->offset < (((u32)(offset)) & ~((card->sectorSize) - 1))) {
         fileInfo->offset += card->sectorSize;
         fileInfo->iBlock = fat[fileInfo->iBlock];
@@ -59,7 +59,7 @@ s32 __CARDSeek(CARDFileInfo *fileInfo, s32 length, s32 offset, CARDControl **pca
 }
 
 /* --- dol/ReadCallback.c --- */
-u16 *fn_8002C0B8(CARDControl *card);
+u16 *__CARDGetFatBlock(CARDControl *card);
 
 void ReadCallback(s32 chan, s32 result) {
     CARDControl *card;
@@ -82,7 +82,7 @@ void ReadCallback(s32 chan, s32 result) {
     if (fileInfo->length <= 0) {
         goto error; // fzgx-allow: S1 SDK error cleanup path
     }
-    fat = fn_8002C0B8(card);
+    fat = __CARDGetFatBlock(card);
     fileInfo->offset += length;
     fileInfo->iBlock = fat[fileInfo->iBlock];
     if (!(5 <= (fileInfo->iBlock) && (fileInfo->iBlock) < (card)->cBlock)) {
@@ -107,7 +107,7 @@ error:
 extern CARDDir *fn_8002C4BC(CARDControl *card);
 
 void DCInvalidateRange(void *start, u32 nBytes);
-extern void fn_80029824(s32 chan, s32 result);
+extern void __CARDDefaultApiCallback(s32 chan, s32 result);
 void ReadCallback(s32 chan, s32 result);
 
 s32 CARDReadAsync(CARDFileInfo *fileInfo, void *buf, s32 length, s32 offset,
@@ -126,14 +126,18 @@ s32 CARDReadAsync(CARDFileInfo *fileInfo, void *buf, s32 length, s32 offset,
         return result;
     dir = fn_8002C4BC(card);
     ent = &dir[fileInfo->fileNo];
+#if VERSION == VERSION_PAL
+    result = __CARDIsReadable(card, ent);
+#else
     result = __CARDAccess(card, ent);
     if (result == -10) {
         result = __CARDIsPublic(ent);
     }
+#endif
     if (result < 0)
         return __CARDPutControlBlock(card, result);
     DCInvalidateRange(buf, (u32)length);
-    card->apiCallback = callback ? callback : fn_80029824;
+    card->apiCallback = callback ? callback : __CARDDefaultApiCallback;
     offset = (s32)(((u32)(fileInfo->offset) & ((card->sectorSize) - 1)));
     length = (length < card->sectorSize - offset) ? length : card->sectorSize - offset;
     result = __CARDRead(fileInfo->chan, card->sectorSize * (u32)fileInfo->iBlock + offset, length,
@@ -146,7 +150,7 @@ s32 CARDReadAsync(CARDFileInfo *fileInfo, void *buf, s32 length, s32 offset,
 extern s32 __CARDSync(s32 chan);
 extern void __CARDSyncCallback(s32 chan, s32 result);
 
-s32 fn_8002F570(CARDFileInfo *fileInfo, void *buf, s32 length, s32 offset) {
+s32 CARDRead(CARDFileInfo *fileInfo, void *buf, s32 length, s32 offset) {
     s32 result = CARDReadAsync(fileInfo, buf, length, offset, __CARDSyncCallback);
     if (result < 0) {
         return result;

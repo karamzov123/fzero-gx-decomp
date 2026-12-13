@@ -1,28 +1,27 @@
 #include "types.h"
 #include "msl/math.h"
-#include "ppc_intrinsics.h"
 
-/* --- dol/fn_80046768.c --- */
-/* --- dol/fn_80046718.c --- */
-/* --- dol/fn_80046718.c --- */
-extern u32 fn_80059AB4(void);
+/* --- dol/ADX_CalcHdrInfoLen.c --- */
+/* --- dol/ADXCRS_Unlock.c --- */
+/* --- dol/ADXCRS_Unlock.c --- */
+extern u32 SVM_Unlock(void);
 
-void fn_80046718(void);
+void ADXCRS_Unlock(void);
 
-/* --- dol/fn_80046738.c --- */
-extern u32 fn_80059B44(void);
+/* --- dol/ADXCRS_Lock.c --- */
+extern u32 SVM_Lock(void);
 
-void fn_80046738(void);
+void ADXCRS_Lock(void);
 
-/* --- dol/fn_80046758.c --- */
+/* --- dol/ADXCRS_Init.c --- */
 extern u32 lbl_8017B020[];
 
-void fn_80046758(void);
+void ADXCRS_Init(void);
 
-/* --- dol/fn_80046768.c --- */
+/* --- dol/ADX_CalcHdrInfoLen.c --- */
 extern u32 strlen(char *);
 
-u32 fn_80046768(s32 flag, u32 subtrahend, u32 value, u32 divisor) {
+u32 ADX_CalcHdrInfoLen(s32 flag, u32 subtrahend, u32 value, u32 divisor) {
     if (flag == 0) {
         return (0x1b + subtrahend + strlen("(c)CRI") + value + divisor) / divisor * divisor -
                value;
@@ -30,13 +29,13 @@ u32 fn_80046768(s32 flag, u32 subtrahend, u32 value, u32 divisor) {
     return (0x33 + subtrahend + strlen("(c)CRI") + value + divisor) / divisor * divisor - value;
 }
 
-/* --- dol/fn_80046804.c --- */
+/* --- dol/ADX_DecodeFooter.c --- */
 struct fn_80046804_Arg2 {
     u16 unk_0;
 };
 
 
-s32 fn_80046804(u32 arg0, u32 arg1, struct fn_80046804_Arg2 *arg2) {
+s32 ADX_DecodeFooter(u32 arg0, u32 arg1, struct fn_80046804_Arg2 *arg2) {
     u32 v0;
     s16 v1;
     v0 = arg0;
@@ -54,7 +53,7 @@ s32 fn_80046804(u32 arg0, u32 arg1, struct fn_80046804_Arg2 *arg2) {
     return v0;
 }
 
-/* --- dol/fn_8004683C.c --- */
+/* --- dol/ADX_DecodeInfoAinf.c --- */
 typedef union AdxHeaderMagic {
     u16 value;
     struct {
@@ -104,7 +103,7 @@ static inline int decode_info_header(AdxHeader *header, int buffer_len, u32 *ver
     return result;
 }
 
-int fn_8004683C(u8 *buffer, int buffer_len, int *ainf_len, u8 ainf[16],
+int ADX_DecodeInfoAinf(u8 *buffer, int buffer_len, int *ainf_len, u8 ainf[16],
                 s16 *default_out_volume, s16 default_pan[2]) {
     u32 version;
     int result;
@@ -198,9 +197,9 @@ int ADX_DecodeInfoExLoop(signed char *buffer, int buffer_len, int *inserted_samp
     return 0;
 }
 
-/* --- dol/fn_80046AC0.c --- */
-/* --- dol/fn_80046AC0.c --- */
-/* --- dol/fn_80046AC0.c --- */
+/* --- dol/ADX_DecodeInfoExIdly.c --- */
+/* --- dol/ADX_DecodeInfoExIdly.c --- */
+/* --- dol/ADX_DecodeInfoExIdly.c --- */
 struct fn_80046AC0_Arg0 {
     u16 unk_0;
     s16 unk_2;
@@ -208,7 +207,7 @@ struct fn_80046AC0_Arg0 {
     u8 unk_12;
 };
 
-s32 fn_80046AC0(struct fn_80046AC0_Arg0 *arg0, s32 arg1, u16 *arg2, u16 *arg3) {
+s32 ADX_DecodeInfoExIdly(struct fn_80046AC0_Arg0 *arg0, s32 arg1, u16 *arg2, u16 *arg3) {
     u8 v1;
     s32 v0;
 
@@ -252,7 +251,7 @@ s32 fn_80046AC0(struct fn_80046AC0_Arg0 *arg0, s32 arg1, u16 *arg2, u16 *arg3) {
     return 0;
 }
 
-/* --- dol/fn_80046B90.c --- */
+/* --- dol/ADX_DecodeInfoExVer.c --- */
 struct fn_80046B90_Arg2 {
     u8 unk_0;
 };
@@ -261,7 +260,7 @@ struct fn_80046B90_Arg3 {
 };
 
 
-s32 fn_80046B90(u32 arg0, u32 arg1, struct fn_80046B90_Arg2 *arg2, struct fn_80046B90_Arg3 *arg3) {
+s32 ADX_DecodeInfoExVer(u32 arg0, u32 arg1, struct fn_80046B90_Arg2 *arg2, struct fn_80046B90_Arg3 *arg3) {
     u32 v0;
     u8 v1;
     v0 = arg0;
@@ -284,13 +283,13 @@ s32 fn_80046B90(u32 arg0, u32 arg1, struct fn_80046B90_Arg2 *arg2, struct fn_800
     return v0;
 }
 
-/* --- dol/fn_80046BE0.c --- */
+/* --- dol/ADX_DecodeInfoExADPCM2.c --- */
 struct fn_80046BE0_Arg2 {
     u16 unk_0;
 };
 
 
-s32 fn_80046BE0(u32 arg0, u32 arg1, struct fn_80046BE0_Arg2 *arg2) {
+s32 ADX_DecodeInfoExADPCM2(u32 arg0, u32 arg1, struct fn_80046BE0_Arg2 *arg2) {
     u32 v0;
     u16 v1;
     v0 = arg0;
@@ -312,7 +311,7 @@ s32 fn_80046BE0(u32 arg0, u32 arg1, struct fn_80046BE0_Arg2 *arg2) {
     return v0;
 }
 
-/* --- dol/fn_80046C28.c --- */
+/* --- dol/ADX_DecodeInfo.c --- */
 struct fn_80046C28_Arg1 {
     u32 unk_0;
 };
@@ -353,7 +352,7 @@ struct fn_80046C28_Data {
     u8 b15;
 };
 
-s32 fn_80046C28(struct fn_80046C28_Data *arg0, u32 arg1, struct fn_80046C28_Arg2 *arg2, struct fn_80046C28_Arg3 *arg3, struct fn_80046C28_Arg4 *arg4, struct fn_80046C28_Arg5 *arg5, struct fn_80046C28_Arg6 *arg6, struct fn_80046C28_Arg7 *arg7, struct fn_80046C28_Arg1 *arg8, struct fn_80046C28_Arg1 *arg9) {
+s32 ADX_DecodeInfo(struct fn_80046C28_Data *arg0, u32 arg1, struct fn_80046C28_Arg2 *arg2, struct fn_80046C28_Arg3 *arg3, struct fn_80046C28_Arg4 *arg4, struct fn_80046C28_Arg5 *arg5, struct fn_80046C28_Arg6 *arg6, struct fn_80046C28_Arg7 *arg7, struct fn_80046C28_Arg1 *arg8, struct fn_80046C28_Arg1 *arg9) {
     if ((s32)arg1 < 16) {
         return -1;
     }
@@ -397,39 +396,21 @@ int ADX_ScanInfoCode(signed char *buffer, int buffer_len, short *data_len) {
     }
 }
 
-/* --- dol/fn_80046D94.c --- */
+/* --- dol/ADX_GetCoefficient.c --- */
 /* ADX_GetCoefficient (adx_dcd.c, CRI ADX): IIR prediction coefficients for a cutoff. */
 
 extern f64 fn_80087E80(f32);
 
-static inline f64 fn_80046D94_refine(f64 x) {
-    f64 r;
-    r = PPC_FRSQRTE(x);
-    r = 0.5 * r * (3.0 - x * (r * r));
-    r = 0.5 * r * (3.0 - x * (r * r));
-    r = 0.5 * r * (3.0 - x * (r * r));
-    return x * r;
-}
-
-void fn_80046D94(s32 arg0, s32 arg1, short *arg2, short *arg3) {
-    volatile f32 sa; /* retail rounds each square root through a float stack slot */
-    volatile f32 sb; /* retail rounds each square root through a float stack slot */
-    volatile f32 vr; /* retail rounds each square root through a float stack slot */
+void ADX_GetCoefficient(s32 arg0, s32 arg1, short *arg2, short *arg3) {
     f32 v;
     f32 ang;
     f32 d;
     f32 e;
     f32 t;
     ang = (f32)fn_80087E80(6.28318548f * (f32)arg0 / (f32)arg1);
-    sa = (f32)fn_80046D94_refine(2.0);
-    d = sa - ang;
-    sb = (f32)fn_80046D94_refine(2.0);
-    e = sb - 1.0f;
-    v = (d + e) * (d - e);
-    if (v > 0.0f) {
-        vr = (f32)fn_80046D94_refine(v);
-        v = vr;
-    }
+    d = sqrtf(2.0f) - ang;
+    e = sqrtf(2.0f) - 1.0f;
+    v = sqrtf((d + e) * (d - e));
     t = (d - v) / e;
     *arg2 = 4096.0f * (2.0f * t);
     *arg3 = 4096.0f * (-t * t);

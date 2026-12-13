@@ -658,7 +658,7 @@ struct fn_12_C2C8_2_SJ_u0 {
 };
 extern void fn_12_9730(Sig_fn_12_9730_MovieModule *);
 extern void fn_12_9744(MovieState *movie);
-extern u32 fn_800589BC(MovieBits *, s32, MovieBits *, void *);
+extern u32 SJ_SplitChunk(MovieBits *, s32, MovieBits *, void *);
 int fn_12_A660(fn_12_AE70_MPVContext *handle, int error);
 extern u8 *fn_12_A0D8(u8 *data, s32 size, u32 mask);
 extern u32 fn_12_A2C4(const u8 *data);
@@ -740,7 +740,7 @@ static const MovieFn mpvhdec_tbl_854[2][5] = {
     { 0, 0, 0, fn_12_120E4, 0 },
     { 0, 0, 0, fn_12_86B8, 0 }
 };
-extern fn_12_C218_MovieObject_u1 *fn_80057B9C(u32 arg0, u32 arg1);
+extern fn_12_C218_MovieObject_u1 *SJMEM_Create(u32 arg0, u32 arg1);
 typedef struct C2C8_SJ_u0 C2C8_SJ_u0;
 extern int fn_12_C2C8(void *handle, C2C8_SJ_u0 *stream);
 extern s32 fn_12_CAB4(void *arg0);
@@ -850,7 +850,7 @@ SJ *stream;
 
     context->bit_rest = bit_offset & 7;
     consumed = ((const u8 *)(words - 2) + ((bit_offset - context->bit_rest + 7) >> 3)) - context->header_chunk.data;
-    fn_800589BC((MovieBits *)&context->header_chunk, consumed, (MovieBits *)&context->header_chunk, &remainder);
+    SJ_SplitChunk((MovieBits *)&context->header_chunk, consumed, (MovieBits *)&context->header_chunk, &remainder);
     stream->interface->put_chunk(stream, 0, &context->header_chunk);
     stream->interface->unget_chunk(stream, 1, &remainder);
     context->decode_macroblock(context, stream);
@@ -1016,7 +1016,7 @@ int fn_12_AE70(fn_12_AE70_MPVContext *context, fn_12_AE70_SJ *stream) {
                 fzgx_live = chunk.fields.view_data.data;
                 delimiter = ((const unsigned char *)fn_12_A0D8( (u8 *)(const unsigned char *)(fzgx_live), chunk.fields.view_len.len, -1));
                 if (delimiter == 0) {
-                    fn_800589BC( (MovieBits *)(const fn_12_AE70_SJCK *)(&chunk), chunk.fields.view_len.len - 3, (MovieBits *)(fn_12_AE70_SJCK *)(&chunk), (void *)(fn_12_AE70_SJCK *)(&remainder));
+                    SJ_SplitChunk( (MovieBits *)(const fn_12_AE70_SJCK *)(&chunk), chunk.fields.view_len.len - 3, (MovieBits *)(fn_12_AE70_SJCK *)(&chunk), (void *)(fn_12_AE70_SJCK *)(&remainder));
                     (stream->fields.view_interface.interface)->fields.view_put_chunk.put_chunk(
                         stream, 0, &chunk);
                     stream->fields.view_interface.interface->fields.view_unget_chunk.unget_chunk(
@@ -1025,7 +1025,7 @@ int fn_12_AE70(fn_12_AE70_MPVContext *context, fn_12_AE70_SJ *stream) {
                 }
                 delimiter_type.value = ((int)fn_12_A2C4( (const u8 *)(const unsigned char *)(delimiter)));
                 fzgx_live = chunk.fields.view_data.data;
-                fn_800589BC( (MovieBits *)(const fn_12_AE70_SJCK *)(&chunk), delimiter - fzgx_live, (MovieBits *)(fn_12_AE70_SJCK *)(&chunk), (void *)(fn_12_AE70_SJCK *)(&remainder));
+                SJ_SplitChunk( (MovieBits *)(const fn_12_AE70_SJCK *)(&chunk), delimiter - fzgx_live, (MovieBits *)(fn_12_AE70_SJCK *)(&chunk), (void *)(fn_12_AE70_SJCK *)(&remainder));
                 stream->fields.view_interface.interface->fields.view_put_chunk.put_chunk(
                     stream, 0, &chunk);
                 stream->fields.view_interface.interface->fields.view_unget_chunk.unget_chunk(
@@ -1077,13 +1077,13 @@ int MPV_GoNextDelimSj(SJ *stream) {
         }
         delimiter = ((const unsigned char *)fn_12_A0D8( (u8 *)(const unsigned char *)(chunk.data), chunk.len, -1));
         if (delimiter == 0) {
-            fn_800589BC( (MovieBits *)(const SJCK *)(&chunk), chunk.len - 3, (MovieBits *)(SJCK *)(&chunk), (void *)(SJCK *)(&remainder));
+            SJ_SplitChunk( (MovieBits *)(const SJCK *)(&chunk), chunk.len - 3, (MovieBits *)(SJCK *)(&chunk), (void *)(SJCK *)(&remainder));
             stream->interface->put_chunk(stream, 0, &chunk);
             stream->interface->unget_chunk(stream, 1, &remainder);
             continue;
         }
         delimiter_type = ((int)fn_12_A2C4( (const u8 *)(const unsigned char *)(delimiter)));
-        fn_800589BC( (MovieBits *)(const SJCK *)(&chunk), delimiter - chunk.data, (MovieBits *)(SJCK *)(&chunk), (void *)(SJCK *)(&remainder));
+        SJ_SplitChunk( (MovieBits *)(const SJCK *)(&chunk), delimiter - chunk.data, (MovieBits *)(SJCK *)(&chunk), (void *)(SJCK *)(&remainder));
         stream->interface->put_chunk(stream, 0, &chunk);
         stream->interface->unget_chunk(stream, 1, &remainder);
         break;
@@ -1346,7 +1346,7 @@ s32 fn_12_B598(MovieState *ctx, fn_12_B598_MovieObject_u1 *movie) {
     }
 
     ctx->bits.bit = shift & 7;
-    fn_800589BC(&ctx->bits, ((u8 *)(p - 2) + ((shift - ctx->bits.bit + 7) >> 3)) - (u8 *)ctx->bits.address, &ctx->bits, &result);
+    SJ_SplitChunk(&ctx->bits, ((u8 *)(p - 2) + ((shift - ctx->bits.bit + 7) >> 3)) - (u8 *)ctx->bits.address, &ctx->bits, &result);
     movie->vtable->method_0020(movie, 0, &ctx->bits);
     movie->vtable->method_001c(movie, 1, &result);
     return 0;
@@ -1437,7 +1437,7 @@ s32 fn_12_B9E8(struct fn_12_B9E8_Arg0 *arg0, void *arg1) {
     v8 = *(u32 *)((u8 *)arg0 + 4808);
     v9 = (v3 - *(u32 *)((u8 *)arg0 + 4816));
     v1 = (v1 + ((s32)(v9 + 7) >> 3));
-    fn_800589BC( (MovieBits *)(u32)(((u32)arg0 + 4808)), ((v1 - 8) - v8), (MovieBits *)((struct Sig_fn_800589BC_fn_800589BC_Arg2 *)((u32)arg0 + 4808)), (void *)((struct Sig_fn_800589BC_fn_800589BC_Arg3 *)&loc_8));
+    SJ_SplitChunk( (MovieBits *)(u32)(((u32)arg0 + 4808)), ((v1 - 8) - v8), (MovieBits *)((struct Sig_fn_800589BC_fn_800589BC_Arg2 *)((u32)arg0 + 4808)), (void *)((struct Sig_fn_800589BC_fn_800589BC_Arg3 *)&loc_8));
     v8 = *(u32 *)((u8 *)arg1 + 0);
     v10 = v8;
     ((fn_12_B9E8_Fn1)*(u32 *)((u8 *)v10 + 32))(arg1, 0, &((MovieHdrView *)(u32)arg0)->f_12c8);
@@ -1572,7 +1572,7 @@ int fn_12_BBC0(fn_12_BBC0_MPVContext *context, SJ *stream) {
     }
 
     context->unk_12d0 = shift & 7;
-    fn_800589BC( (MovieBits *)(const SJCK *)(&context->unk_12c8), ((const u8 *)(p - 2) + ((shift - context->unk_12d0 + 7) >> 3)) - context->unk_12c8.data, (MovieBits *)(SJCK *)(&context->unk_12c8), (void *)(SJCK *)(&remainder));
+    SJ_SplitChunk( (MovieBits *)(const SJCK *)(&context->unk_12c8), ((const u8 *)(p - 2) + ((shift - context->unk_12d0 + 7) >> 3)) - context->unk_12c8.data, (MovieBits *)(SJCK *)(&context->unk_12c8), (void *)(SJCK *)(&remainder));
     stream->interface->put_chunk(stream, 0, &context->unk_12c8);
     stream->interface->unget_chunk(stream, 1, &remainder);
     return 0;
@@ -1592,7 +1592,7 @@ s32 fn_12_C218(void *arg0, MovieArgs *args, s32 *result) {
     s32 elapsed;
     fn_12_C218_MovieObject_u1 *movie;
 
-    movie = fn_80057B9C(args->field_0000, args->field_0004);
+    movie = SJMEM_Create(args->field_0000, args->field_0004);
     if (movie == 0) {
         return -1;
     }
@@ -1756,13 +1756,13 @@ static inline int mpvhdec_ReadDelimSj(C2C8_SJ_u0 *stream) {
         if (delimiter != 0) {
             break;
         }
-        fn_800589BC((MovieBits *)&chunk, chunk.fields.view_len.len - 3, (MovieBits *)&chunk, &remainder);
+        SJ_SplitChunk((MovieBits *)&chunk, chunk.fields.view_len.len - 3, (MovieBits *)&chunk, &remainder);
         stream->fields.view_interface.interface->fields.view_put_chunk.put_chunk(stream, 0, &chunk);
         stream->fields.view_interface.interface->fields.view_unget_chunk.unget_chunk(stream, 1,
                                                                                      &remainder);
     }
     delimiter_type = fn_12_A2C4(delimiter);
-    fn_800589BC((MovieBits *)&chunk, delimiter - chunk.fields.view_data.data, (MovieBits *)&chunk, &remainder);
+    SJ_SplitChunk((MovieBits *)&chunk, delimiter - chunk.fields.view_data.data, (MovieBits *)&chunk, &remainder);
     stream->fields.view_interface.interface->fields.view_put_chunk.put_chunk(stream, 0, &chunk);
     stream->fields.view_interface.interface->fields.view_unget_chunk.unget_chunk(stream, 1,
                                                                                  &remainder);
@@ -1845,7 +1845,7 @@ static inline int C2C8_MPV_GoNextDelimSj(C2C8_SJ_u0 *stream) {
         }
         delimiter = fn_12_A0D8(chunk.fields.view_data.data, chunk.fields.view_len.len, -1);
         if (delimiter == 0) {
-            fn_800589BC((MovieBits *)&chunk, chunk.fields.view_len.len - 3, (MovieBits *)&chunk, &remainder);
+            SJ_SplitChunk((MovieBits *)&chunk, chunk.fields.view_len.len - 3, (MovieBits *)&chunk, &remainder);
             stream->fields.view_interface.interface->fields.view_put_chunk.put_chunk(stream, 0,
                                                                                      &chunk);
             stream->fields.view_interface.interface->fields.view_unget_chunk.unget_chunk(
@@ -1853,7 +1853,7 @@ static inline int C2C8_MPV_GoNextDelimSj(C2C8_SJ_u0 *stream) {
             continue;
         }
         delimiter_type = fn_12_A2C4(delimiter);
-        fn_800589BC((MovieBits *)&chunk, delimiter - chunk.fields.view_data.data, (MovieBits *)&chunk, &remainder);
+        SJ_SplitChunk((MovieBits *)&chunk, delimiter - chunk.fields.view_data.data, (MovieBits *)&chunk, &remainder);
         stream->fields.view_interface.interface->fields.view_put_chunk.put_chunk(stream, 0, &chunk);
         stream->fields.view_interface.interface->fields.view_unget_chunk.unget_chunk(stream, 1,
                                                                                      &remainder);
@@ -1885,7 +1885,7 @@ static inline void mpvhdec_ConsumeDelim(C2C8_MPVContext_u0 *context, C2C8_SJ_u0 
     context->fields.view_bit_offset.bit_offset = bits & 7;
     cnt = (bits - context->fields.view_bit_offset.bit_offset + 7) >> 3;
     cursor = (u8 *)(p - 1) + cnt;
-    fn_800589BC((MovieBits *)&context->fields.view_header_chunk.header_chunk, cursor - context->fields.view_header_chunk.header_chunk.fields.view_data.data, (MovieBits *)&context->fields.view_header_chunk.header_chunk, &remainder);
+    SJ_SplitChunk((MovieBits *)&context->fields.view_header_chunk.header_chunk, cursor - context->fields.view_header_chunk.header_chunk.fields.view_data.data, (MovieBits *)&context->fields.view_header_chunk.header_chunk, &remainder);
     stream->fields.view_interface.interface->fields.view_put_chunk.put_chunk(stream, 0, &context->fields.view_header_chunk.header_chunk);
     stream->fields.view_interface.interface->fields.view_unget_chunk.unget_chunk(stream, 1, &remainder);
     C2C8_MPV_GoNextDelimSj(stream);
@@ -1917,7 +1917,7 @@ static inline void mpvhdec_ConsumeUserData(C2C8_MPVContext_u0 *context, C2C8_SJ_
     context->fields.view_bit_offset.bit_offset = bits & 7;
     cnt = (bits - context->fields.view_bit_offset.bit_offset + 7) >> 3;
     cursor = (u8 *)(p - 1) + cnt;
-    fn_800589BC((MovieBits *)&context->fields.view_header_chunk.header_chunk, cursor - context->fields.view_header_chunk.header_chunk.fields.view_data.data, (MovieBits *)&context->fields.view_header_chunk.header_chunk, &remainder);
+    SJ_SplitChunk((MovieBits *)&context->fields.view_header_chunk.header_chunk, cursor - context->fields.view_header_chunk.header_chunk.fields.view_data.data, (MovieBits *)&context->fields.view_header_chunk.header_chunk, &remainder);
     stream->fields.view_interface.interface->fields.view_put_chunk.put_chunk(stream, 0, &context->fields.view_header_chunk.header_chunk);
     stream->fields.view_interface.interface->fields.view_unget_chunk.unget_chunk(stream, 1, &remainder);
     C2C8_MPV_GoNextDelimSj(stream);

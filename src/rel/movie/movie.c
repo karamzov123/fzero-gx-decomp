@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 #include "font.h"
 #include "dolphin/gx.h"
 
@@ -206,6 +207,10 @@ extern void fn_1_495C8(u8);
 extern void fn_1_495FC(void);
 extern void fn_1_4965C(u8);
 extern void fn_1_496FC(f32, f32);
+#if VERSION == VERSION_PAL
+/* PAL only: copies a string, turning each \ooo escape into its character */
+extern void decode_octal_escapes(const char *, char *);
+#endif
 extern u32 fn_1_4AEC0(u32);
 extern u32 fn_1_4AEE8(u32);
 extern int fn_1_45730(const char *, MovieLoadResult *);
@@ -233,6 +238,9 @@ extern void GXInvalidateTexAll(void);
 extern u32 GXGetTexBufferSize(u16, u16, u32, u8, u8);
 extern void GXInitTexObj(GXTexObj *, void *, u16, u16, u32, u32, u32, u8);
 extern void GXInitTexObjLOD(GXTexObj *, u32, u32, f32, f32, f32, u8, u8, u32);
+#if VERSION == VERSION_PAL
+extern u32 OSGetEuRgb60Mode(void);
+#endif
 extern u32 VIGetNextField(void);
 extern void VIWaitForRetrace(void);
 extern void OSPanic(const char *, int, const char *, ...);
@@ -249,7 +257,7 @@ extern void fn_8006CE1C(f32);
 extern f32 fn_8006CD40(f32);
 extern void fn_8006CD50(void);
 extern void fn_80070704(s32);
-extern void fn_80036058(GXTexObj *, void *);
+extern void GXInitTexObjData(GXTexObj *, void *);
 extern void fn_80074660(u32);
 extern void fn_800745A4(u32, s32, s32, u32, u32, u32);
 extern void fn_80073678(u32);
@@ -262,7 +270,7 @@ extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
 extern void fn_800735C8(s32, s32);
 extern void fn_80073620(s32, s32);
 extern void fn_80072AB0(s32, s32, s32);
-extern void fn_8003726C(u32, GXColorS10 *);
+extern void GXSetTevColorS10(u32, GXColorS10 *);
 extern void fn_800736C0(u32, GXColor *);
 extern void fn_800729B0(s32, s32, s32, s32, s32);
 extern void fn_80074788(u32);
@@ -274,7 +282,7 @@ extern void fn_800724C8(void);
 extern void fn_8007245C(u32);
 extern void fn_8007264C(u32, s32, s32, s32, u8);
 extern void fn_80072864(u32);
-extern void fn_8003462C(u32, u32, u32);
+extern void GXBegin(u32, u32, u32);
 extern void fn_80072808(void);
 
 void fn_5_200(void);
@@ -335,7 +343,12 @@ static s8 sSkipMask;        /* 0x60 */
 static s8 sLogo;            /* 0x61 */
 static s8 sPadPort;         /* 0x62 */
 static s16 sVolume;         /* 0x64 */
+#if VERSION == VERSION_PAL
+static s8 sPal50;           /* the TV mode is 50 Hz, not EURGB60 */
+#endif
+#if VERSION != VERSION_JPN
 static s8 sSubtitles;       /* 0x66 */
+#endif
 static s8 sFadeMode;        /* 0x67 */
 static f32 sFade;           /* 0x68 */
 static f32 sFadeStep;       /* 0x6C */
@@ -363,12 +376,12 @@ u16 lbl_5_data_0[10] = { 0x2E4, 0x19A, 0x1F4, 0x1FE, 0x2DA, 0x140, 0x280, 0x3CA,
 void _prolog(void) {
     u32 heap;
 
-    sHeap0 = (u32)fn_1_45D0(lbl_801A6410, 0x584, "movie.c", 0xF4);
-    sHeap1 = (u32)fn_1_45D0(lbl_801A6410, 0x584, "movie.c", 0xF5);
+    sHeap0 = (u32)fn_1_45D0(lbl_801A6410, 0x584, "movie.c", VERSION_SELECT(244, 254, 243));
+    sHeap1 = (u32)fn_1_45D0(lbl_801A6410, 0x584, "movie.c", VERSION_SELECT(245, 255, 244));
     fn_1_3CF0(sHeap0, 2);
     fn_1_3CF0(sHeap1, 2);
-    sHeap2 = (u32)fn_1_45D0(lbl_801A6410, 0x584, "movie.c", 0xF8);
-    heap = (u32)fn_1_45D0(lbl_801A6410, 0x584, "movie.c", 0xF9);
+    sHeap2 = (u32)fn_1_45D0(lbl_801A6410, 0x584, "movie.c", VERSION_SELECT(248, 258, 247));
+    heap = (u32)fn_1_45D0(lbl_801A6410, 0x584, "movie.c", VERSION_SELECT(249, 259, 248));
     sHeap3 = heap;
     fn_1_3CF0(sHeap2, 2);
     fn_1_3CF0(sHeap3, 2);
@@ -382,7 +395,7 @@ void _prolog(void) {
     lbl_1_bss_7167C = (u32)fn_5_200;
     lbl_1_bss_71680 = (u32)fn_5_220;
     lbl_1_bss_71684 = (u32)fn_5_320;
-    fn_1_A5AA0("fze.movie_module.rel", sRelInfo);
+    fn_1_A5AA0(VERSION_SELECT("fze.movie_module.rel", "fzp.movie_module.rel", "fz.movie_module.rel"), sRelInfo);
     if (lbl_1_bss_964 != 0xF) {
         fn_8006CE1C(0.0f);
     } else {
@@ -538,6 +551,9 @@ void fn_5_37C(void) {
     sLogo = lbl_1_bss_58.unk_16;
     sPadPort = lbl_1_bss_58.unk_17;
     sVolume = lbl_1_bss_58.unk_18;
+#if VERSION == VERSION_PAL
+    sPal50 = OSGetEuRgb60Mode() != 1;
+#endif
     if (sBackground) {
         fn_1_47F74(0x9a);
         fn_1_47F74(0x9b);
@@ -547,7 +563,9 @@ void fn_5_37C(void) {
     if (sLogo) {
         fn_1_47F74(1);
     }
+#if VERSION != VERSION_JPN
     sSubtitles = sLanguage == 0 ? (s8)fn_1_FA638() : 1;
+#endif
     lbl_1_bss_58.unk_1C = 0;
     if (sKind == 2) {
         lbl_1_bss_970.unk_0 = 1;
@@ -557,38 +575,45 @@ void fn_5_37C(void) {
 /* fzgx:end fn_5_37C */
 
 /* fzgx:begin fn_5_4C8 */
-static inline u16 padWord(u16 *field, s32 port) {
-    port *= sizeof(PadInput) / sizeof(u16);
-    field += port;
-    return *field;
+#if VERSION != VERSION_JPN
+static inline void toggleSubtitles(void) {
+    sSubtitles = !sSubtitles;
+    fn_1_FA650();
 }
+#endif
 
 void fn_5_4C8(void) {
     u32 flags;
     s32 a;
     s32 b;
     s32 y;
+#if VERSION != VERSION_JPN
     s32 x;
+#endif
 
     if (sMode == 1 || sMode == 0) {
         flags = 0;
         if (sFadeMode == 1) {
+#if VERSION != VERSION_JPN
             x = 0;
+#endif
             y = 0;
             b = 0;
             a = 0;
         } else if (!(sPadPort < 0 || sPadPort >= 4)) {
-            u16 buttons = padWord(&lbl_1_bss_9F8[0].pressed.buttons, sPadPort);
-            a = (buttons >> 8) & 1;
-            b = (buttons >> 9) & 1;
-            x = (buttons >> 4) & 1;
-            y = (buttons >> 12) & 1;
+            a = PAD_BIT(lbl_1_bss_9F8[sPadPort].pressed.buttons, 8);
+            b = PAD_BIT(lbl_1_bss_9F8[sPadPort].pressed.buttons, 9);
+#if VERSION != VERSION_JPN
+            x = PAD_BIT(lbl_1_bss_9F8[sPadPort].pressed.buttons, 4);
+#endif
+            y = PAD_BIT(lbl_1_bss_9F8[sPadPort].pressed.buttons, 12);
         } else {
-            u16 buttons = lbl_1_bss_9F8[0].pressed.buttons;
-            a = (buttons >> 8) & 1;
-            b = (buttons >> 9) & 1;
-            x = (buttons >> 4) & 1;
-            y = (buttons >> 12) & 1;
+            a = PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8);
+            b = PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 9);
+#if VERSION != VERSION_JPN
+            x = PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 4);
+#endif
+            y = PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 12);
         }
         if ((sSkipMask & 1) && a != 0) {
             flags |= 1;
@@ -597,10 +622,16 @@ void fn_5_4C8(void) {
         } else if ((sSkipMask & 4) && y != 0) {
             flags |= 4;
         }
+#if VERSION == VERSION_USA
         if (x != 0) {
-            sSubtitles = !sSubtitles;
-            fn_1_FA650();
+            toggleSubtitles();
         }
+#elif VERSION == VERSION_PAL
+        /* the other languages always keep their subtitles on */
+        if (x != 0 && sLanguage == 0) {
+            toggleSubtitles();
+        }
+#endif
         if (flags != 0) {
             fn_5_3C44();
             lbl_1_bss_58.unk_1C = flags;
@@ -644,16 +675,21 @@ void fn_5_6E8(void) {
     sMode = -2;
     sPauseReq = 0;
     sWork = 0;
-    sLanguage = lbl_801A66B4;
+    sLanguage = VERSION_SELECT(lbl_801A66B4, lbl_801A66B4, 5);
     sFurigana = 1;
     sPosX = 0;
     sPosY = 0;
     sScaleX = one;
     sScaleY = one;
     sDeflicker = 1;
+#if VERSION == VERSION_PAL
+    sPal50 = OSGetEuRgb60Mode() != 1;
+#endif
     sBackground = 0;
     sVolume = -1;
+#if VERSION == VERSION_USA
     sSubtitles = 1;
+#endif
     lbl_1_bss_970.unk_4 = 0;
     fn_1_47F74(154);
     fn_1_47F74(155);
@@ -712,8 +748,12 @@ void fn_5_7A0(void) {
     }
 
     if (PAD_BIT(lbl_1_bss_D58.unk_8, 10)) {
+#if VERSION == VERSION_PAL
+        sPal50 = !sPal50;
+#else
         sDeflicker = 1 - sDeflicker;
         fn_80070704(sDeflicker);
+#endif
     }
     if (PAD_BIT(lbl_1_bss_D58.unk_8, 11)) {
         sFurigana = 1 - sFurigana;
@@ -892,6 +932,9 @@ void fn_5_7A0(void) {
             sDeflicker = 1;
             break;
         }
+#if VERSION == VERSION_PAL
+        sSubtitles = sLanguage == 0 ? (s8)fn_1_FA638() : 1;
+#endif
         fn_5_169C();
     }
 
@@ -934,7 +977,7 @@ void fn_5_1404(MovieMenuEntry *menu) {
         if (i == lbl_1_bss_970.unk_4) {
             fn_1_496FC(x - 12.0f - 4.0f, y);
             {
-                GXColor color = {0xFF, 0x00, 0x00, 0xFF};
+                GXColor color = {0xFF, 0x00, VERSION_SELECT(0x00, 0xFF, 0x00), 0xFF};
                 fn_1_49514(&color);
             }
             fn_1_4A0D8("\x81\x84");
@@ -951,7 +994,11 @@ void fn_5_1404(MovieMenuEntry *menu) {
     fn_1_496FC(80.0f, 360.0f);
     fn_1_4955C(0.6f, 0.6f);
     fn_1_4965C(2);
+#if VERSION == VERSION_PAL
+    fn_1_4AE0C("\203\214\201[\203g\201@\201@\201@ : %-5s   ( CHANGE:X )\n", !sPal50 ? "59.94" : "50.00");
+#else
     fn_1_4AE0C("\x83" "f\x83t\x83\x8A\x83" "b\x83J\x81[ : %-3s     ( CHANGE:X )\n", sDeflicker ? "ON" : "OFF");
+#endif
     fn_1_4AE0C("\x83X\x83P\x81[\x83\x8B   : %3.1f     ( CHANGE:L\x83g\x83\x8A\x83K\x81[+\x83p\x83" "b\x83hUD )\n", sScaleX);
     fn_1_4AE0C("\x83|\x83W\x83V\x83\x87\x83\x93  : %3d,%3d ( CHANGE:R\x83g\x83\x8A\x83K\x81[+\x83p\x83" "b\x83h )\n", sPosX, sPosY);
     fn_1_4AE0C("\x82\xB0\x82\xF1\x82\xB2    : %8s( CHANGE:Z )\n",
@@ -985,8 +1032,8 @@ void fn_5_169C(void) {
     sTexSizeY = (GXGetTexBufferSize(sWidth, sHeight, 1, 0, 0) + 31) & ~31;
     sTexSizeUV = (GXGetTexBufferSize(sWidth / 2, sHeight / 2, 3, 0, 0) + 31) & ~31;
     for (i = 0; i < 2; i++) {
-        sPlaneY[i] = fn_1_45D0(lbl_801A6410, sTexSizeY, "movie.c", 0x432);
-        sPlaneUV[i] = fn_1_45D0(lbl_801A6410, sTexSizeUV, "movie.c", 0x433);
+        sPlaneY[i] = fn_1_45D0(lbl_801A6410, sTexSizeY, "movie.c", VERSION_SELECT(1074, 1103, 1052));
+        sPlaneUV[i] = fn_1_45D0(lbl_801A6410, sTexSizeUV, "movie.c", VERSION_SELECT(1075, 1104, 1053));
         DCInvalidateRange(sPlaneY[i], sTexSizeY);
         DCInvalidateRange(sPlaneUV[i], sTexSizeUV);
         fn_80008BEC(sPlaneY[i], 0, sTexSizeY);
@@ -998,13 +1045,17 @@ void fn_5_169C(void) {
     GXInitTexObjLOD(&sTexUV, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     if (lbl_1_bss_964 != 15) {
         sCaptureSize = (GXGetTexBufferSize(320, 224, 1, 0, 0) + 31) & ~31;
-        sCapture = fn_1_45D0(lbl_801A6410, sCaptureSize, "movie.c", 0x441);
+        sCapture = fn_1_45D0(lbl_801A6410, sCaptureSize, "movie.c", VERSION_SELECT(1089, 1118, 1067));
         DCInvalidateRange(sCapture, sCaptureSize);
     } else {
         sCapture = 0;
     }
     fn_80008BEC(&init, 0, 0x20);
+#if VERSION == VERSION_PAL
+    init.rate = !sPal50 ? 59.94f : 50.0f;
+#else
     init.rate = 59.94f;
+#endif
     init.unk_4 = 1;
     init.unk_8 = 1;
     init.unk_C = 0;
@@ -1018,7 +1069,7 @@ void fn_5_169C(void) {
     config.unk_10 = 3;
     config.unk_14 = 4;
     config.unk_1C = lbl_1_bss_18C(&config);
-    config.unk_18 = fn_1_45D0(lbl_801A6410, config.unk_1C, "movie.c", 0x459);
+    config.unk_18 = fn_1_45D0(lbl_801A6410, config.unk_1C, "movie.c", VERSION_SELECT(1113, 1146, 1091));
     sPlayer = lbl_1_bss_188(&config);
     sWork = config.unk_18;
     fn_80008BEC(&sFrame, 0, 0x4C);
@@ -1090,6 +1141,9 @@ void fn_5_169C(void) {
                 case 1: language[0] = 'g'; break;
                 case 2: language[0] = 'f'; break;
                 case 4: language[0] = 'i'; break;
+#if VERSION == VERSION_PAL
+                case 3: language[0] = 's'; break;
+#endif
                 default: language[0] = 0; break;
                 }
                 sprintf(path, "%s%s.txt", lbl_1_bss_198[sLineCount], language);
@@ -1098,9 +1152,9 @@ void fn_5_169C(void) {
                 } else {
                     size = (fn_1_45B2C(&result) + 31) & ~31;
                     if (sSubtitleFiles[sLineCount] != NULL) {
-                        OSPanic("movie.c", 0x4C7, "QA");
+                        OSPanic("movie.c", VERSION_SELECT(1223, 1257, 1201), "QA");
                     }
-                    sSubtitleFiles[sLineCount] = fn_1_4630(lbl_801A6410, size, "movie.c", 0x4C8);
+                    sSubtitleFiles[sLineCount] = fn_1_4630(lbl_801A6410, size, "movie.c", VERSION_SELECT(1224, 1258, 1202));
                     fn_1_458A0(&result, sSubtitleFiles[sLineCount], size, 0);
                 }
             }
@@ -1139,6 +1193,9 @@ void fn_5_20FC(void) {
     f32 frameScale;
     f32 textY;
     s16 start, end;
+#if VERSION == VERSION_PAL
+    char text[256];
+#endif
 
     maxDuration = 0;
 
@@ -1155,7 +1212,11 @@ void fn_5_20FC(void) {
             break;
         case 10:
             if (sStaffRoll == 0) {
+#if VERSION == VERSION_PAL
+                fn_1_1577D0(0, 0, OSGetEuRgb60Mode() == 1 ? 0.79f : 0.86f);
+#else
                 fn_1_1577D0(0, 0, 0.75f);
+#endif
                 fn_1_435C(sHeap0);
                 fn_1_3F8C("StaffRollMain", fn_1_157820, 0, 2);
                 fn_1_435C(sHeap1);
@@ -1298,9 +1359,11 @@ void fn_5_20FC(void) {
             }
             textY = ((s8)fn_1_A5DC4() ? 360 : 334);
             maxDuration = duration > maxDuration ? duration : maxDuration;
+#if VERSION != VERSION_JPN
             if (!sSubtitles) {
                 continue;
             }
+#endif
             fn_1_49410();
             fn_1_495FC();
             fn_1_495B0(0x80000000);
@@ -1312,18 +1375,32 @@ void fn_5_20FC(void) {
             }
             fn_1_495C8(1);
             fn_1_49590(0.5f);
+#if VERSION == VERSION_PAL
+            decode_octal_escapes((char *)subtitle.text, text);
+#else
             fn_1_4AEE8(sFurigana);
             fn_1_4AEC0(1);
+#endif
             fn_1_496FC(320.0f, textY + ((subtitle.size + 14) * subtitle.line));
+#if VERSION == VERSION_PAL
+            fn_1_4AE0C("%s", text);
+#else
             fn_1_4AE0C("%s", subtitle.text);
+#endif
             fn_1_496FC(321.0f, textY + ((subtitle.size + 14) * subtitle.line));
+#if VERSION == VERSION_PAL
+            fn_1_4AE0C("%s", text);
+#else
             fn_1_4AE0C("%s", subtitle.text);
+#endif
+#if VERSION != VERSION_PAL
             fn_1_4AEC0(0);
+#endif
         }
         if (sFrame.valid != 0) {
             GXInvalidateTexAll();
-            fn_80036058(&sTexY, sPlaneY[sBufIndex]);
-            fn_80036058(&sTexUV, sPlaneUV[sBufIndex]);
+            GXInitTexObjData(&sTexY, sPlaneY[sBufIndex]);
+            GXInitTexObjData(&sTexUV, sPlaneUV[sBufIndex]);
             lbl_1_bss_E4(sPlayer, &sFrame, sPlaneY[sBufIndex], sPlaneUV[sBufIndex]);
             DCFlushRangeNoSync(sPlaneY[sBufIndex], sTexSizeY);
             DCFlushRangeNoSync(sPlaneUV[sBufIndex], sTexSizeUV);
@@ -1442,11 +1519,27 @@ void fn_5_2E00(void) {
 
     entry = &sCommands[sCmdIndex];
     if (sBackground != 0) {
+#if VERSION == VERSION_PAL
+        char *playing[5] = {
+            "Now Playing a Movie.",
+            "Film abspielen.",
+            "Visionnage en cours.",
+            "Est\341s viendo una pel\355cula.",
+            "Filmato in corso.",
+        };
+
+#endif
         fn_1_134AD4();
         fn_1_13ABA8(0x20000000);
+#if VERSION == VERSION_PAL
+        fn_1_1380F0(playing[lbl_801A66B4]);
+#elif VERSION == VERSION_JPN
+        fn_1_1380F0("\203\200\201[\203r\201[\215\304\220\266\222\206\202\305\202\267\201B");
+#else
         fn_1_1380F0("Now Playing a Movie. ");
+#endif
         loc_128 = TEMPLATE;
-        loc_128.image = 0x9301;
+        loc_128.image = VERSION_SELECT(0x9301, 0x9301, 0x9300);
         loc_128.x = 167.0f;
         loc_128.y = 38.0f;
         loc_128.z = 90.0f;
@@ -1540,10 +1633,12 @@ void fn_5_2E00(void) {
             fn_800745A4(0, 1, 4, 60, 0, 125);
             fn_800745A4(1, 1, 4, 60, 0, 125);
             fn_80073678(4);
+#if VERSION != VERSION_JPN
             fn_80073C6C(0);
             fn_80073C6C(1);
             fn_80073C6C(2);
             fn_80073C6C(3);
+#endif
             fn_800734A8(0, 0, 1, 255);
             fn_80072C24(0, 15, 8, 14, 2);
             fn_80072D64(0, 0, 0, 0, 0, 0);
@@ -1576,7 +1671,7 @@ void fn_5_2E00(void) {
             fn_80072AB0(3, 0, 0);
             fn_800735C8(3, 15);
             { GXColorS10 color_18 = {-111, 0, -138, 68};
-              fn_8003726C(1, &color_18); }
+              GXSetTevColorS10(1, &color_18); }
             { GXColor color_14 = {102, 0, 255, 50};
               fn_800736C0(0, &color_14); }
             { GXColor color_10 = {148, 0, 148, 148};
@@ -1599,7 +1694,7 @@ void fn_5_2E00(void) {
             fn_8007264C(0, 9, 1, 4, 0);
             fn_8007264C(0, 13, 1, 3, 0);
             fn_80072864(2);
-            fn_8003462C(128, 0, 4);
+            GXBegin(128, 0, 4);
             h = sHeight;
             left = sPosX + (f32)((screenW - (sWidth * sScaleX)) / 2.0f);
             top = sPosY + (f32)((screenH - (f32)(h * sScaleX)) / 2.0f);
@@ -1671,13 +1766,13 @@ void fn_5_3C44(void) {
     player->vtbl->stop(player);
     lbl_1_bss_190();
     sPlayer = 0;
-    fn_1_46B4(lbl_801A6410, sWork, "movie.c", 1945);
+    fn_1_46B4(lbl_801A6410, sWork, "movie.c", VERSION_SELECT(1945, 2001, 1911));
     sWork = 0;
     sSubtitleText = 0;
 
     while ((n = sLineCount) >= 0) {
         if (sSubtitleFiles[n] != 0) {
-            fn_1_46B4(lbl_801A6410, sSubtitleFiles[n], "movie.c", 1951);
+            fn_1_46B4(lbl_801A6410, sSubtitleFiles[n], "movie.c", VERSION_SELECT(1951, 2007, 1917));
         }
         sSubtitleFiles[sLineCount] = 0;
         sLineCount--;
@@ -1685,16 +1780,16 @@ void fn_5_3C44(void) {
 
     for (i = 0; i < 2; i++) {
         if (sPlaneY[i] != 0) {
-            fn_1_46B4(lbl_801A6410, sPlaneY[i], "movie.c", 1957);
+            fn_1_46B4(lbl_801A6410, sPlaneY[i], "movie.c", VERSION_SELECT(1957, 2013, 1923));
             sPlaneY[i] = 0;
         }
         if (sPlaneUV[i] != 0) {
-            fn_1_46B4(lbl_801A6410, sPlaneUV[i], "movie.c", 1958);
+            fn_1_46B4(lbl_801A6410, sPlaneUV[i], "movie.c", VERSION_SELECT(1958, 2014, 1924));
             sPlaneUV[i] = 0;
         }
     }
     if (sCapture != 0) {
-        fn_1_46B4(lbl_801A6410, sCapture, "movie.c", 1960);
+        fn_1_46B4(lbl_801A6410, sCapture, "movie.c", VERSION_SELECT(1960, 2016, 1926));
         sCapture = 0;
     }
     fn_1_157940();

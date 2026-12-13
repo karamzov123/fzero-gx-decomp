@@ -266,7 +266,7 @@ extern void lbl_8006DB74(void *);
 extern void lbl_8006DB30(void);
 extern void lbl_8006DFD8(void *);
 extern u32 GXLoadTexMtxImm(u32, u32, u32);
-extern void fn_8003462C(u32, u32, u32);
+extern void GXBegin(u32, u32, u32);
 extern void lbl_8006DC20(void);
 
 
@@ -409,7 +409,7 @@ void fn_1_FAB40(void) {
                     lbl_8006DFD8(matrix);
                     lbl_8006DFD8((list->matrix[i]));
                     GXLoadTexMtxImm(lbl_801A6D00, 30, 0);
-                    fn_8003462C(128, 0, 4);
+                    GXBegin(128, 0, 4);
                     GXPosition3f32(vertices[0].x, vertices[0].y, vertices[0].z);
                     GXPosition3f32(vertices[1].x, vertices[1].y, vertices[1].z);
                     GXPosition3f32(vertices[2].x, vertices[2].y, vertices[2].z);

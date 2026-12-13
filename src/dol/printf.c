@@ -1,3 +1,4 @@
+#include "msl/ctype.h"
 #include "msl/decimal.h"
 
 /* MSL C printf.c (Metrowerks runtime library). The formatter body is adapted
@@ -109,8 +110,6 @@ typedef struct {
 extern FILE __files[4];
 
 /* __ctype_map */
-extern unsigned char __ctype_map[];
-
 int fwide(FILE *file, int mode);
 void __begin_critical_region(int region);
 void __end_critical_region(int region);
@@ -126,25 +125,25 @@ void *__va_arg(__va_list args, int type);
 
 int __pformatter(void *(*WriteProc)(void *, const char *, size_t), void *WriteProcArg,
                  const char *format_str, va_list arg);
-void *fn_80080974(void *pCtrl, const char *pBuffer, size_t char_num);
+void *__StringWrite(void *pCtrl, const char *pBuffer, size_t char_num);
 void *__FileWrite(void *pFile, const char *pBuffer, size_t char_num);
 const char *parse_format(const char *format_string, va_list *arg, print_format *format);
 char *long2str(long num, char *buff, print_format format);
 char *longlong2str(long long num, char *buff, print_format format);
 char *double2hex(long double num, char *buff, print_format format);
 /* round_decimal */
-void fn_800818C8(decimal *dec, int new_length);
+void round_decimal(decimal *dec, int new_length);
 char *float2str(long double num, char *buff, print_format format);
 
 int sprintf(char *s, const char *format, ...);
-int fn_8008077C(char *s, const char *format, va_list arg);
+int vsprintf(char *s, const char *format, va_list arg);
 int vprintf(const char *format, va_list arg);
 int printf(const char *format, ...);
-void *fn_80080974(void *pCtrl, const char *pBuffer, size_t char_num);
+void *__StringWrite(void *pCtrl, const char *pBuffer, size_t char_num);
 void *__FileWrite(void *pFile, const char *pBuffer, size_t char_num);
 int __pformatter(void *(*WriteProc)(void *, const char *, size_t), void *WriteProcArg, const char *format_str, va_list arg);
 char *float2str(long double num, char *buff, print_format format);
-void fn_800818C8(decimal *dec, int new_length);
+void round_decimal(decimal *dec, int new_length);
 char *double2hex(long double num, char *buff, print_format format);
 char *longlong2str(long long num, char *buff, print_format format);
 char *long2str(long num, char *buff, print_format format);
@@ -547,32 +546,33 @@ char *longlong2str(long long num, char *buff, print_format format) {
     return p;
 }
 
+/* from zeldaret/tp (CC0, state/sdkimports/licenses/tp.txt) */
 char *double2hex(long double num, char *buff, print_format format) {
-    char *p;
-    u8 *q;
-    s32 working_byte;
-    f64 ld;
-    s16 expbits;
-    s32 exp;
+    char *p, *q;
+    char working_byte;
+    long double ld;
+    short *sptr;
+    short snum;
+    long exp;
     print_format exp_format;
-    u8 b;
-    s32 hex_precision;
+    int hex_precision;
     decform form;
     decimal dec;
 
     p = buff;
     ld = num;
+    sptr = (short *)&ld;
 
     if (format.precision > 509) {
         return 0;
     }
 
-    form.style = 0;
+    form.style = (char)0;
     form.digits = 0x20;
     __num2dec(&form, num, &dec);
 
     if (*dec.sig.text == 'I') {
-        if (*(s16 *)&ld & 0x8000) {
+        if (*sptr & 0x8000) {
             p = buff - 5;
             if (format.conversion_char == 'A')
                 strcpy(p, "-INF");
@@ -585,9 +585,10 @@ char *double2hex(long double num, char *buff, print_format format) {
             else
                 strcpy(p, "inf");
         }
+
         return p;
     } else if (*dec.sig.text == 'N') {
-        if (*(u8 *)&num & 0x80) {
+        if (*(char *)&num & 0x80) {
             p = buff - 5;
             if (format.conversion_char == 'A')
                 strcpy(p, "-NAN");
@@ -600,61 +601,79 @@ char *double2hex(long double num, char *buff, print_format format) {
             else
                 strcpy(p, "nan");
         }
+
         return p;
     }
 
-    exp_format.justification_options = 1;
-    exp_format.sign_options = 1;
+    exp_format.justification_options = right_justification;
+    exp_format.sign_options = sign_always;
     exp_format.precision_specified = 0;
     exp_format.alternate_form = 0;
-    exp_format.argument_options = 0;
-    exp_format.conversion_char = 'd';
+    exp_format.argument_options = normal_argument;
     exp_format.field_width = 0;
     exp_format.precision = 1;
+    exp_format.conversion_char = 'd';
 
-    expbits = (*(s16 *)&ld & 0x7ff0) >> 4;
-    exp = expbits - 1023;
+    snum = (*sptr & 0x7ff0) >> 4;
+
+    exp = snum - 0x3FF;
+
     p = long2str(exp, buff, exp_format);
     if (format.conversion_char == 'a')
         *--p = 'p';
     else
         *--p = 'P';
 
-    q = (u8 *)&num;
+    q = (char *)&num;
+
     for (hex_precision = format.precision; hex_precision >= 1; hex_precision--) {
-        int c;
-        b = q[hex_precision / 2 + 1];
-        working_byte = (hex_precision % 2) ? (b & 0x0f) : (char)(b >> 4);
-        if ((char)working_byte < 10)
-            c = working_byte + '0';
-        else if (format.conversion_char == 'a')
-            c = working_byte - 10 + 'a';
+        working_byte = *(q + 1 + hex_precision / 2);
+        if (hex_precision % 2)
+            working_byte = working_byte & 0x0f;
         else
-            c = working_byte - 10 + 'A';
-        *--p = c;
+            working_byte = (working_byte >> 4) & 0x0f;
+
+        if (working_byte < 10) {
+            working_byte += '0';
+        } else {
+            working_byte -= 10;
+
+            if (format.conversion_char == 'a') {
+                working_byte += 'a';
+            } else {
+                working_byte += 'A';
+            }
+        }
+
+        *--p = working_byte;
     }
 
-    if (format.precision || format.alternate_form)
+    if (format.precision || format.alternate_form) {
         *--p = '.';
+    }
 
     *--p = '1';
-    if (format.conversion_char == 'a')
+
+    if (format.conversion_char == 'a') {
         *--p = 'x';
-    else
+    } else {
         *--p = 'X';
+    }
+
     *--p = '0';
 
-    if (*(s16 *)&ld & 0x8000)
+    if (*sptr & 0x8000) {
         *--p = '-';
-    else if (format.sign_options == 1)
+    } else if (format.sign_options == sign_always) {
         *--p = '+';
-    else if (format.sign_options == 2)
+    } else if (format.sign_options == space_holder) {
         *--p = ' ';
+    }
 
     return p;
 }
 
-void fn_800818C8(decimal *dec, int new_length) {
+void round_decimal(decimal *dec, int new_length) {
     char c;
     char *p;
     int carry;
@@ -763,7 +782,7 @@ char *float2str(long double num, char *buff, print_format format) {
     case 'g':
     case 'G':
         if (dec.sig.length > format.precision) {
-            fn_800818C8(&dec, format.precision);
+            round_decimal(&dec, format.precision);
         }
         if (dec.exp < -4 || dec.exp >= format.precision) {
             if (format.alternate_form) {
@@ -788,7 +807,7 @@ char *float2str(long double num, char *buff, print_format format) {
     case 'E':
     e_format:
         if (dec.sig.length > format.precision + 1) {
-            fn_800818C8(&dec, format.precision + 1);
+            round_decimal(&dec, format.precision + 1);
         }
         n = dec.exp;
         sign = '+';
@@ -830,7 +849,7 @@ char *float2str(long double num, char *buff, print_format format) {
         if ((frac_digits = -dec.exp + dec.sig.length - 1) < 0)
             frac_digits = 0;
         if (frac_digits > format.precision) {
-            fn_800818C8(&dec, dec.sig.length - (frac_digits - format.precision));
+            round_decimal(&dec, dec.sig.length - (frac_digits - format.precision));
             if ((frac_digits = -dec.exp + dec.sig.length - 1) < 0)
                 frac_digits = 0;
         }
@@ -1091,13 +1110,16 @@ void *__FileWrite(void *pFile, const char *pBuffer, size_t char_num) {
 }
 
 /* __StringWrite */
-void *fn_80080974(void *pCtrl, const char *pBuffer, size_t char_num) {
+void *__StringWrite(void *pCtrl, const char *pBuffer, size_t char_num) {
     size_t chars;
     __OutStrCtrl *ctrl = (__OutStrCtrl *)pCtrl;
+    void *res;
+
     chars = ((ctrl->CharsWritten + char_num) <= ctrl->MaxCharCount) ? char_num
                                                                     : ctrl->MaxCharCount - ctrl->CharsWritten;
-    memcpy(ctrl->CharStr + ctrl->CharsWritten, pBuffer, chars);
+    res = (void *)memcpy(ctrl->CharStr + ctrl->CharsWritten, pBuffer, chars);
     ctrl->CharsWritten += chars;
+
     return (void *)1;
 }
 
@@ -1115,6 +1137,19 @@ int printf(const char *format, ...) {
     return ret;
 }
 
+int fprintf(FILE *file, const char *format, ...) {
+    int ret;
+    va_list args;
+    if (fwide(file, -1) >= 0) {
+        return -1;
+    }
+    __begin_critical_region(2);
+    ((void)(format), __builtin_va_info(&(args)));
+    ret = __pformatter(&__FileWrite, (void *)file, format, args);
+    __end_critical_region(2);
+    return ret;
+}
+
 int vprintf(const char *format, va_list arg) {
     int ret;
     if (fwide(&__files[1], -1) >= 0) {
@@ -1127,7 +1162,20 @@ int vprintf(const char *format, va_list arg) {
 }
 
 /* vsprintf */
-int fn_8008077C(char *s, const char *format, va_list arg) {
+int vsnprintf(char *s, size_t n, const char *format, va_list arg) {
+    int end;
+    __OutStrCtrl osc;
+    osc.CharStr = s;
+    osc.MaxCharCount = n;
+    osc.CharsWritten = 0;
+    end = __pformatter(&__StringWrite, &osc, format, arg);
+    if (s) {
+        s[(end < n) ? end : n - 1] = '\0';
+    }
+    return end;
+}
+
+int vsprintf(char *s, const char *format, va_list arg) {
     return vsnprintf(s, 0xFFFFFFFF, format, arg);
 }
 
@@ -1137,19 +1185,3 @@ int sprintf(char *s, const char *format, ...) {
     return vsnprintf(s, 0xFFFFFFFF, format, args);
 }
 
-static inline int vsnprintf(char *s, size_t n, const char *format, va_list arg) {
-    int end;
-    __OutStrCtrl osc;
-    osc.CharStr = s;
-    osc.MaxCharCount = n;
-    osc.CharsWritten = 0;
-    end = __pformatter(&fn_80080974, &osc, format, arg);
-    if (s) {
-        s[(end < n) ? end : n - 1] = '\0';
-    }
-    return end;
-}
-
-static inline int isupper(int c) { return (int)(__ctype_map[(unsigned char)c] & 0x80); }
-
-static inline int isdigit(int c) { return (int)(__ctype_map[(unsigned char)c] & 0x10); }

@@ -1,6 +1,6 @@
 #include "dolphin/axart.h"
 
-extern u32 fn_80025EEC(void);
+extern u32 MIXGetSoundMode(void);
 
 static u8 __AXART3DPan[360] = {
     64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
@@ -165,7 +165,7 @@ void AXART3DSound(AXART_3D *articulator) {
         vAngle = 0;
     }
     articulator->update = 0;
-    if (fn_80025EEC() == 3) {
+    if (MIXGetSoundMode() == 3) {
         articulator->pan = __AXART3DPanDPL2[hAngle];
     } else {
         articulator->pan = __AXART3DPan[hAngle];

@@ -20,7 +20,7 @@ typedef void (*AdxmIdleCallback)(u32);
 typedef struct AdxmState {
     void (*err_func)(void);      /* 0x000 */
     s32 init_level;              /* 0x004 */
-    volatile s32 lock_count;     /* 0x008 */
+    s32 lock_count;     /* 0x008 */
     s32 unk_C;                   /* 0x00C */
     s32 count_10;                /* 0x010 */
     s32 count_14;                /* 0x014 */
@@ -52,39 +52,39 @@ typedef struct AdxmVsyncCounter {
     u32 unk_0;
 } AdxmVsyncCounter;
 
-extern void fn_80058B54(void);
-extern void fn_80058BFC(const char *build);
-extern void fn_80058EE4(SVMCallbackFunction function, void *object);
-extern void fn_80058ED4(SVMCallbackFunction function, void *object);
-extern void fn_80059028(int server_id, SVMCallbackFunction function, void *object);
+extern void SVM_Finish(void);
+extern void SVM_Init(const char *build);
+extern void SVM_SetCbLock(SVMCallbackFunction function, void *object);
+extern void SVM_SetCbUnlock(SVMCallbackFunction function, void *object);
+extern void SVM_SetCbBdr(int server_id, SVMCallbackFunction function, void *object);
 extern ADXMThread *fn_800102AC(void);
-extern u32 fn_80011358(void);
-extern u32 fn_80058EF4(void);
-extern s32 fn_80058C94(void);
-extern void fn_80058DB4(void);
-extern void fn_80058E44(void);
-extern void fn_800595A4(const char *message);
+extern u32 OSGetThreadPriority(void);
+extern u32 SVM_SetCbErr(void);
+extern s32 SVM_ExecSvrMwIdle(void);
+extern void SVM_ExecSvrFs(void);
+extern void SVM_ExecSvrVsync(void);
+extern void SVM_CallErr1(const char *message);
 extern void VIWaitForRetrace(void);
 extern u32 OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(u32);
 extern void OSDisableScheduler(void);
 extern void OSEnableScheduler(void);
-extern u32 fn_80059AB4(void);
-extern u32 fn_80059B44(void);
-extern u32 fn_80058D24(void);
+extern u32 SVM_Unlock(void);
+extern u32 SVM_Lock(void);
+extern u32 SVM_ExecSvrMain(void);
 
 const char *const lbl_8009115C = "\nADXGC Ver.1.21 Build:May  9 2003 17:11:17\n";
 ADXMThreadParams lbl_8012B918 = {0};
 AdxmCallbackPair lbl_8012B930 = {0};
 extern AdxmVsyncCounter lbl_80178CB8;
 
-void fn_8004E7D4(void);
-void fn_8004E8A0(void);
-void fn_8004E8F8(void);
-void fn_8004E9A8(void);
-void fn_8004E9D8(void);
-void fn_8004EA94(void);
-void fn_8004EB00(void);
+void adxm_mwidle_proc(void);
+void adxm_fs_proc(void);
+void adxm_vsync_proc(void);
+void adxm_safe_proc(void);
+void adxm_goto_mwidle_border(void);
+void adxm_unlock(void);
+void adxm_lock(void);
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 void (*lbl_8017E980)(void);
@@ -177,7 +177,7 @@ static void fzgx_bss_layout(void) {
 }
 #pragma section code_type ".text"
 
-void fn_8004E4DC(void) {
+void ADXM_ShutdownThrd(void) {
     AdxmState *state = (AdxmState *)&lbl_8017E980;
 
     if (--state->init_level == 0) {
@@ -193,21 +193,21 @@ void fn_8004E4DC(void) {
         while (state->field_CA8 == 0) {
             OSResumeThread(&state->thread_970);
         }
-        fn_80058B54();
+        SVM_Finish();
     }
 }
 
-u32 fn_8004E580(void) {
+u32 ADXM_IsSetupThrd(void) {
     return (u32)(((-adxm_init_level) | adxm_init_level)) >> 31;
 }
 
-void fn_8004E59C(ADXMThreadParams *params) {
+void ADXM_SetupThrd(ADXMThreadParams *params) {
     const char *build = lbl_8009115C;
 
     if (adxm_init_level == 0) {
-        fn_80058BFC(build);
-        fn_80058EE4((SVMCallbackFunction)fn_8004EB00, 0);
-        fn_80058ED4((SVMCallbackFunction)fn_8004EA94, 0);
+        SVM_Init(build);
+        SVM_SetCbLock((SVMCallbackFunction)adxm_lock, 0);
+        SVM_SetCbUnlock((SVMCallbackFunction)adxm_unlock, 0);
 
         if (params == 0) {
             adxm_save_tprm.field_10 = 16;
@@ -220,19 +220,19 @@ void fn_8004E59C(ADXMThreadParams *params) {
             adxm_save_tprm = *params;
         }
 
-        OSCreateThread((OSThread *)&adxm_safe_thread, (void *(*)(void *))fn_8004E9A8, 0,
+        OSCreateThread((OSThread *)&adxm_safe_thread, (void *(*)(void *))adxm_safe_proc, 0,
                        adxm_stack_safe + sizeof(adxm_stack_safe),
                        sizeof(adxm_stack_safe),
                        adxm_save_tprm.safe_priority, 1);
-        OSCreateThread((OSThread *)&adxm_vsync_thread, (void *(*)(void *))fn_8004E8F8, 0,
+        OSCreateThread((OSThread *)&adxm_vsync_thread, (void *(*)(void *))adxm_vsync_proc, 0,
                        adxm_stack_vsync + sizeof(adxm_stack_vsync),
                        sizeof(adxm_stack_vsync),
                        adxm_save_tprm.vsync_priority, 1);
-        OSCreateThread((OSThread *)&adxm_fs_thread, (void *(*)(void *))fn_8004E8A0, 0,
+        OSCreateThread((OSThread *)&adxm_fs_thread, (void *(*)(void *))adxm_fs_proc, 0,
                        adxm_stack_fs + sizeof(adxm_stack_fs),
                        sizeof(adxm_stack_fs),
                        adxm_save_tprm.fs_priority, 1);
-        OSCreateThread((OSThread *)&adxm_mwidle_thread, (void *(*)(void *))fn_8004E7D4, 0,
+        OSCreateThread((OSThread *)&adxm_mwidle_thread, (void *(*)(void *))adxm_mwidle_proc, 0,
                        adxm_stack_mwidle + sizeof(adxm_stack_mwidle),
                        sizeof(adxm_stack_mwidle),
                        adxm_save_tprm.mwidle_priority, 1);
@@ -251,19 +251,19 @@ void fn_8004E59C(ADXMThreadParams *params) {
         OSResumeThread((OSThread *)&adxm_vsync_thread);
         OSResumeThread((OSThread *)&adxm_fs_thread);
         OSResumeThread((OSThread *)&adxm_mwidle_thread);
-        fn_80059028(6, (SVMCallbackFunction)fn_8004E9D8, 0);
+        SVM_SetCbBdr(6, (SVMCallbackFunction)adxm_goto_mwidle_border, 0);
     }
     adxm_init_level++;
 }
 
-void fn_8004E7B4(void) {
-    fn_80058EF4();
+void ADXM_SetCbErr(void) {
+    SVM_SetCbErr();
 }
 
-void fn_8004E7D4(void) {
+void adxm_mwidle_proc(void) {
     while (adxm_mwidle_act == 1) {
         lbl_8017E99C += 1;
-        if (fn_80058C94() == 0 || lbl_8017E98C == 1) {
+        if (SVM_ExecSvrMwIdle() == 0 || lbl_8017E98C == 1) {
             if (lbl_8017E98C == 1) {
                 lbl_8017E98C = 0;
                 OSSetThreadPriority((OSThread *)&adxm_mwidle_thread, adxm_save_tprm.mwidle_priority);
@@ -277,23 +277,23 @@ void fn_8004E7D4(void) {
     adxm_mwidle_end = 1;
 }
 
-void fn_8004E8A0(void) {
+void adxm_fs_proc(void) {
     AdxmState *state = (AdxmState *)&lbl_8017E980;
 
     while (state->field_C94 == 1) {
         VIWaitForRetrace();
         state->count_18 += 1;
-        fn_80058DB4();
+        SVM_ExecSvrFs();
     }
     state->field_C90 = 1;
 }
 
-void fn_8004E8F8(void) {
+void adxm_vsync_proc(void) {
     while (adxm_vsync_act == 1) {
         VIWaitForRetrace();
         lbl_8017E994 += 1;
         lbl_80178CB8.unk_0 += 1;
-        fn_80058E44();
+        SVM_ExecSvrVsync();
         if (adxm_mwidle_end == 0) {
             OSResumeThread((OSThread *)&adxm_mwidle_thread);
             if (lbl_8012B930.callback_0 != 0) {
@@ -304,7 +304,7 @@ void fn_8004E8F8(void) {
     adxm_vsync_end = 1;
 }
 
-void fn_8004E9A8(void) {
+void adxm_safe_proc(void) {
     AdxmState *state = (AdxmState *)&lbl_8017E980;
 
     while (state->field_CAC == 1) {
@@ -313,7 +313,7 @@ void fn_8004E9A8(void) {
     state->field_CA8 = 1;
 }
 
-void fn_8004E9D8(void) {
+void adxm_goto_mwidle_border(void) {
     s32 i;
     s32 limit;
 
@@ -331,13 +331,13 @@ void fn_8004E9D8(void) {
             i += 1;
         }
         if (i == limit) {
-            fn_800595A4("1060102: Internal Error: adxm_goto_mwidle_border");
+            SVM_CallErr1("1060102: Internal Error: adxm_goto_mwidle_border");
         }
         OSSetThreadPriority((OSThread *)&adxm_mwidle_thread, adxm_save_tprm.mwidle_priority);
     }
 }
 
-void fn_8004EA94(void) {
+void adxm_unlock(void) {
     OSThread *value;
 
     lbl_8017E988--;
@@ -348,7 +348,7 @@ void fn_8004EA94(void) {
     }
 }
 
-void fn_8004EB00(void) {
+void adxm_lock(void) {
     u32 interrupts;
     OSThread *value;
     u32 result;
@@ -358,7 +358,7 @@ void fn_8004EB00(void) {
         OSDisableScheduler();
         adxm_set_prio = 1;
         value = (OSThread *)fn_800102AC();
-        result = fn_80011358();
+        result = OSGetThreadPriority();
         OSSetThreadPriority(value, adxm_save_tprm.lock_priority);
         lbl_8017F608 = result;
         adxm_set_prio = 0;
@@ -370,17 +370,17 @@ void fn_8004EB00(void) {
 }
 
 void fn_8004EBB4(void) {
-    fn_80059AB4();
+    SVM_Unlock();
 }
 
 void fn_8004EBD4(void) {
-    fn_80059B44();
+    SVM_Lock();
 }
 
-void fn_8004EBF4(void) {
-    fn_80058D24();
+void ADXM_ExecMain(void) {
+    SVM_ExecSvrMain();
 }
 
-void fn_8004EC14(void) {
+void ADXM_WaitVsync(void) {
     VIWaitForRetrace();
 }

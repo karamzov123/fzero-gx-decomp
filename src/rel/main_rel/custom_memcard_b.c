@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/custom_memcard.h"
 
@@ -20,6 +21,7 @@ u8 lbl_1_bss_8E3E0[4];
 u8 lbl_1_bss_8E3D0[16];
 
 /* fzgx:begin fn_1_13198C */
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 typedef struct {
     f32 x;
     f32 y;
@@ -805,13 +807,13 @@ void fn_1_132774(void *arg0) {
 
     if (work->unk_94 & 0x20000000) {
         if (lbl_1_bss_960 == 2) {
-            fn_1_13ABA8(0x88000000);
+            fn_1_13ABA8(VERSION_SELECT(0x88000000, 0x84000000, 0x88000000));
         } else if (lbl_1_bss_960 == 9) {
-            fn_1_13ABA8(0x08000000);
+            fn_1_13ABA8(VERSION_SELECT(0x08000000, 0x04000000, 0x08000000));
         } else if (work->unk_94 & 0x02000000) {
-            fn_1_13ABA8(0x28000000);
+            fn_1_13ABA8(VERSION_SELECT(0x28000000, 0x24000000, 0x28000000));
         } else {
-            fn_1_13ABA8(0xA8000000);
+            fn_1_13ABA8(VERSION_SELECT(0xA8000000, 0xA4000000, 0xA8000000));
         }
     }
 
@@ -838,7 +840,7 @@ void fn_1_132774(void *arg0) {
         }
     } else {
         packet = lbl_1_rodata_26F8;
-        packet.image = 0x9D11;
+        packet.image = VERSION_SELECT(0x9D11, 0x9D11, 0x9D10);
         packet.x = lbl_1_rodata_8668;
         packet.y = lbl_1_rodata_866C;
         packet.z = lbl_1_rodata_8670;

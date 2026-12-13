@@ -15,7 +15,11 @@ __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterr
 void __AI_SRC_INIT(void);
 void __AICallbackStackSwitch(register AIDCallback cb);
 
+#ifdef VERSION_GFZP01
+const char *__AIVersion = "<< Dolphin SDK - AI\trelease build: Apr 17 2003 12:33:54 (0x2301) >>";
+#else
 const char *__AIVersion = "<< Dolphin SDK - AI\trelease build: Sep  5 2002 05:34:25 (0x2301) >>";
+#endif
 OSTime lbl_801A69D8;
 OSTime lbl_801A69D0;
 OSTime lbl_801A69C8;

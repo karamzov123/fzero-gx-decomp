@@ -1,4 +1,6 @@
 #include "types.h"
+#include "version.h"
+#include "game/flag_bit.h"
 #include "game/pad.h"
 #include "ppc_intrinsics.h"
 
@@ -52,7 +54,12 @@ extern u32 lbl_801A66A0;
 extern u32 lbl_801A6410;
 extern const FontDrawPacket lbl_1_rodata_26F8;
 extern GamePad lbl_1_bss_9F8[4];
-extern u8 lbl_1_bss_A48[];
+/* The analog inputs of one port; only the stick is read here. */
+typedef struct PadStick {
+    s8 stickX;
+    u8 pad_1[0xF];
+} PadStick;
+extern PadStick lbl_1_bss_A48[];
 extern u32 lbl_1_data_418D4[];
 
 extern void *fn_1_45D0(u32, u32, const char *, u32);
@@ -176,6 +183,83 @@ const char lbl_4_rodata_A50[] =
 const char lbl_4_rodata_A94[] = "Numbers";
 const char lbl_4_rodata_A9C[] = "\202O\202P\202Q\202R\202S\202T\202U\202V\202W\202X\201\347\201\350";
 
+#if VERSION == VERSION_PAL
+const char name_entry_german_capitals_label[] = "Gro\337buchstaben";
+const char name_entry_german_capitals[] =
+    "\202`\202a\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k"
+    "\202l\202m\202n\202o\202p\202q\202r\202s\202t\202u\202v\202w"
+    "\202x\202y\206\304\206\326\206\334\201\347\201\350";
+const char name_entry_german_small_label[] = "Kleinbuchstaben";
+const char name_entry_german_small[] =
+    "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214"
+    "\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230"
+    "\202\231\202\232\206\337\206\344\206\366\206\374\201\347\201\350";
+const char name_entry_german_signs_label[] = "Zeichen";
+const char name_entry_german_signs[] =
+    "\201C\201D\201H\201I\201{\201|\201^\201_\201\201\201\203\201\204\201F"
+    "\201G\201L\201M\201O\201Q\201b\201i\201j\201m\201n\201o\201p"
+    "\201\220\201\223\201\224\201\225\201\226\201\227\201\347\201\350";
+const char name_entry_german_numbers_label[] = "Zahlen";
+const char name_entry_german_numbers[] =
+    "\202O\202P\202Q\202R\202S\202T\202U\202V\202W\202X\201\347\201\350";
+const char name_entry_french_capitals_label[] = "Majuscules";
+const char name_entry_french_capitals[] =
+    "\202`\202a\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k"
+    "\202l\202m\202n\202o\202p\202q\202r\202s\202t\202u\202v\202w"
+    "\202x\202y\206\302\206\300\206\304\206\307\206\311\206\310\206\312\206\313\206\316\206\317"
+    "\206\324\206\275\206\326\206\331\206\333\206\334\201\347\201\350";
+const char name_entry_french_small_label[] = "Minuscules";
+const char name_entry_french_small[] =
+    "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214"
+    "\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230"
+    "\202\231\202\232\206\342\206\340\206\344\206\347\206\351\206\350\206\352\206\353\206\356\206\357"
+    "\206\364\206\276\206\366\206\371\206\373\206\374\201\347\201\350";
+const char name_entry_french_signs_label[] = "Symboles";
+const char name_entry_french_signs[] =
+    "\201C\201D\201H\201I\201{\201|\201^\201_\201\201\201\203\201\204\201F"
+    "\201G\201L\201M\201O\201Q\201b\201i\201j\201m\201n\201o\201p"
+    "\201\220\201\223\201\224\201\225\201\226\201\227\201\347\201\350";
+const char name_entry_french_numbers_label[] = "Chiffres";
+const char name_entry_french_numbers[] =
+    "\202O\202P\202Q\202R\202S\202T\202U\202V\202W\202X\201\347\201\350";
+const char name_entry_spanish_capitals_label[] = "May\372sculas";
+const char name_entry_spanish_capitals[] =
+    "\202`\202a\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k"
+    "\202l\202m\202n\202o\202p\202q\202r\202s\202t\202u\202v\202w"
+    "\202x\202y\206\301\206\311\206\315\206\321\206\323\206\332\206\334\201\347\201\350";
+const char name_entry_spanish_small_label[] = "Min\372sculas";
+const char name_entry_spanish_small[] =
+    "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214"
+    "\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230"
+    "\202\231\202\232\206\341\206\351\206\355\206\361\206\363\206\372\206\374\201\347\201\350";
+const char name_entry_spanish_signs_label[] = "S\355mbolos";
+const char name_entry_spanish_signs[] =
+    "\201C\201D\201H\201I\201{\201|\201^\201_\201\201\201\203\201\204\201F"
+    "\201G\201L\201M\201O\201Q\201b\201i\201j\201m\201n\201o\201p"
+    "\201\220\201\223\201\224\201\225\201\226\201\227\206\277\206\241\201\347\201\350";
+const char name_entry_spanish_numbers_label[] = "N\372meros";
+const char name_entry_spanish_numbers[] =
+    "\202O\202P\202Q\202R\202S\202T\202U\202V\202W\202X\201\347\201\350";
+const char name_entry_italian_capitals_label[] = "Maiuscole";
+const char name_entry_italian_capitals[] =
+    "\202`\202a\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k"
+    "\202l\202m\202n\202o\202p\202q\202r\202s\202t\202u\202v\202w"
+    "\202x\202y\206\300\206\310\206\311\206\314\206\322\206\331\201\347\201\350";
+const char name_entry_italian_small_label[] = "Minuscole";
+const char name_entry_italian_small[] =
+    "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214"
+    "\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230"
+    "\202\231\202\232\206\340\206\350\206\351\206\354\206\362\206\371\201\347\201\350";
+const char name_entry_italian_signs_label[] = "Simboli";
+const char name_entry_italian_signs[] =
+    "\201C\201D\201H\201I\201{\201|\201^\201_\201\201\201\203\201\204\201F"
+    "\201G\201L\201M\201O\201Q\201b\201i\201j\201m\201n\201o\201p"
+    "\201\220\201\223\201\224\201\225\201\226\201\227\201\347\201\350";
+const char name_entry_italian_numbers_label[] = "Numeri";
+const char name_entry_italian_numbers[] =
+    "\202O\202P\202Q\202R\202S\202T\202U\202V\202W\202X\201\347\201\350";
+#endif
+
 /* The character pages of the Japanese version: letters and digits, symbols, hiragana, katakana. */
 NameEntryPage lbl_4_data_2F78[4] = {
     {0, 0x40, {lbl_4_rodata_418, lbl_4_rodata_49C, NULL}, lbl_4_rodata_410},
@@ -192,11 +276,54 @@ NameEntryPage lbl_4_data_2FC8[4] = {
     {0, 0x0C, {lbl_4_rodata_A9C, NULL, NULL}, lbl_4_rodata_A94},
 };
 
+#if VERSION == VERSION_PAL
+/* The character pages of the other PAL languages, in the same order. */
+NameEntryPage name_entry_pages_german[4] = {
+    {0, 0x1F, {name_entry_german_capitals, NULL, NULL}, name_entry_german_capitals_label},
+    {0, 0x20, {name_entry_german_small, NULL, NULL}, name_entry_german_small_label},
+    {0, 0x20, {name_entry_german_signs, NULL, NULL}, name_entry_german_signs_label},
+    {0, 0x0C, {name_entry_german_numbers, NULL, NULL}, name_entry_german_numbers_label},
+};
+
+NameEntryPage name_entry_pages_french[4] = {
+    {0, 0x2C, {name_entry_french_capitals, NULL, NULL}, name_entry_french_capitals_label},
+    {0, 0x2C, {name_entry_french_small, NULL, NULL}, name_entry_french_small_label},
+    {0, 0x20, {name_entry_french_signs, NULL, NULL}, name_entry_french_signs_label},
+    {0, 0x0C, {name_entry_french_numbers, NULL, NULL}, name_entry_french_numbers_label},
+};
+
+NameEntryPage name_entry_pages_spanish[4] = {
+    {0, 0x23, {name_entry_spanish_capitals, NULL, NULL}, name_entry_spanish_capitals_label},
+    {0, 0x23, {name_entry_spanish_small, NULL, NULL}, name_entry_spanish_small_label},
+    {0, 0x22, {name_entry_spanish_signs, NULL, NULL}, name_entry_spanish_signs_label},
+    {0, 0x0C, {name_entry_spanish_numbers, NULL, NULL}, name_entry_spanish_numbers_label},
+};
+
+NameEntryPage name_entry_pages_italian[4] = {
+    {0, 0x22, {name_entry_italian_capitals, NULL, NULL}, name_entry_italian_capitals_label},
+    {0, 0x22, {name_entry_italian_small, NULL, NULL}, name_entry_italian_small_label},
+    {0, 0x20, {name_entry_italian_signs, NULL, NULL}, name_entry_italian_signs_label},
+    {0, 0x0C, {name_entry_italian_numbers, NULL, NULL}, name_entry_italian_numbers_label},
+};
+
+/* The pages of each language (lbl_801A66B4), and how many it has. */
+NameEntryPage *name_entry_pages[6] = {
+    lbl_4_data_2FC8,
+    name_entry_pages_german,
+    name_entry_pages_french,
+    name_entry_pages_spanish,
+    name_entry_pages_italian,
+    lbl_4_data_2F78,
+};
+s32 name_entry_page_counts[6] = {4, 4, 4, 4, 4, 4};
+#endif
+
 Obj_4_bss_5680_Target *lbl_4_bss_5680 = NULL;
 u8 lbl_4_bss_5684;
 u8 lbl_4_bss_5685;
 
 /* fzgx:begin fn_4_ADF4 */
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #pragma pack(1)
 struct fn_8_D630_obj {
 u8 unk_0;
@@ -224,7 +351,7 @@ u32 n2;
 s32 e;
 p = arg0;
 if (lbl_4_bss_5684 != 0) {
-fn_1_46B4(lbl_801A6410, (u32)p, "name_entry.c", 0xFB);
+fn_1_46B4(lbl_801A6410, (u32)p, "name_entry.c", VERSION_SELECT(251, 351, 251));
 fn_1_4060();
 return;
 }
@@ -330,7 +457,7 @@ fn_1_4955C(1.6666666f, 1.6666666f);
 break;
 case 4:
 if (p->unk_1 == 0) {
-fn_1_46B4(lbl_801A6410, (u32)p, "name_entry.c", 0x169);
+fn_1_46B4(lbl_801A6410, (u32)p, "name_entry.c", VERSION_SELECT(361, 461, 361));
 fn_1_4060();
 return;
 }
@@ -347,6 +474,9 @@ fn_1_495A0(alpha);
 }
 break;
 }
+#if VERSION == VERSION_PAL
+fn_1_495B0(0x80000000U);
+#endif
 fn_1_4A0D8((const char *)name);
 p->unk_1--;
 }
@@ -399,7 +529,7 @@ void fn_4_B528(NameEntryLine *line) {
     fn_800793D4(lbl_801A63D0, 0, 1024);
     text = lbl_801A63D0;
     if (lbl_4_bss_5684 != 0) {
-        fn_1_46B4(lbl_801A6410, (u32)line, "name_entry.c", 465);
+        fn_1_46B4(lbl_801A6410, (u32)line, "name_entry.c", VERSION_SELECT(465, 566, 465));
         fn_1_4060();
         return;
     }
@@ -526,311 +656,257 @@ void fn_4_B528(NameEntryLine *line) {
 /* fzgx:end fn_4_B528 */
 
 /* fzgx:begin fn_4_BC04 */
-typedef struct {
-u16 cur;
-u16 max;
-u8 *p4;
-u8 *p8;
-u8 *pC;
-u32 pad;
-} MenuEntry;
-/* WARNING: compiler-diff device, not original code (opt_common_subs off, as sel fn_10_2406C: 591 words without) */
-#pragma opt_common_subs off
+/* Creates the letter object that flies from the strip to its place in the name. */
+static inline void name_entry_fly_letter(u8 index, const char *letter, MenuColor color) {
+    struct fn_8_D630_obj *e = fn_1_45D0(lbl_801A6410, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
+
+    e->unk_8 = index * 56 + 0x7E;
+    e->unk_A = 0x17A;
+    e->unk_0 = 1;
+    e->unk_1 = 0x18;
+    e->unk_4 = 0x140;
+    e->unk_6 = 0xB2;
+    e->name[0] = letter[0];
+    e->name[1] = letter[1];
+    e->color = color;
+    e->unk_C = index;
+    fn_1_435C(lbl_4_bss_5680->unk_8);
+    fn_1_3F8C("name_entry_fixed_letter", (TaskCallback)fn_4_ADF4, e, 0xB);
+}
+
 void fn_4_BC04(void) {
-void *rp;
-u8 *q;
-u32 cnt;
-s32 flA;
-s32 flB;
-s32 flC;
-u8 buf[2];
-s32 i;
-u16 *repeat;
-u16 *held;
-Obj_4_bss_5680_Target *state;
-u8 *t8;
-MenuEntry *e;
-s32 inputIndex;
-Obj_4_bss_5680_Target *active;
-Obj_4_bss_5680_Target **inputRef;
-s32 prev;
-u8 *alternate;
-flA = 0;
-flB = 0;
-flC = 0;
-if (lbl_4_bss_5680->unk_0 >> 31) {
-if (lbl_4_bss_5685 == 0) {
-goto end; /* matches retail's single early-exit block */
+    char letter[2];
+    NameEntryPage *page;
+    const char *src;
+    s32 pos;
+    s32 added;
+    s32 erased;
+    s32 changed;
+    s32 i;
+
+    added = 0;
+    erased = 0;
+    changed = 0;
+    if (FLAG_BIT(lbl_4_bss_5680->unk_0, 31) && lbl_4_bss_5685 == 0) {
+        return;
+    }
+    page = (NameEntryPage *)lbl_4_bss_5680->unk_3C + lbl_4_bss_5680->unk_D;
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].pressed.buttons, 12)) {
+        if (page->cursor == page->count - 1) {
+            lbl_4_bss_5680->unk_0 |= 0x20000000;
+            fn_1_A2D84(0xA9010F00);
+        } else {
+            NameEntryPage *end;
+
+#if VERSION != VERSION_JPN
+            lbl_4_bss_5680->unk_F = 0;
+#endif
+            end = (NameEntryPage *)lbl_4_bss_5680->unk_3C;
+            for (i = 0; i < lbl_4_bss_5680->unk_3B; i++, end++) {
+                end->cursor = end->count - 1;
+            }
+            fn_1_A2D84(0xA9010F00);
+        }
+    } else if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].pressed.buttons, 8) && lbl_4_bss_5685 == 0) {
+        if (page->cursor == page->count - 1) {
+            lbl_4_bss_5680->unk_0 |= 0x20000000;
+            fn_1_A2D84(0xA9010F00);
+        } else {
+            pos = lbl_4_bss_5680->unk_E;
+            added = 1;
+            if (lbl_4_bss_5680->unk_E == 7 && lbl_4_bss_5680->unk_36 != 0) {
+                erased = 1;
+            }
+            switch (lbl_4_bss_5680->unk_F) {
+            case 0:
+                src = page->rows[0] + page->cursor * 2;
+                break;
+            case 1:
+                src = page->rows[1] + page->cursor * 2;
+                break;
+            case 2:
+                src = page->rows[2] + page->cursor * 2;
+                break;
+            }
+            strncpy(letter, src, 2);
+            if (strncmp(src, "\201\347", 2) == 0) {
+                strncpy((char *)&lbl_4_bss_5680->name[lbl_4_bss_5680->unk_E * 2], "\201@", 2);
+            } else {
+                strncpy((char *)&lbl_4_bss_5680->name[lbl_4_bss_5680->unk_E * 2], src, 2);
+            }
+            if (lbl_4_bss_5680->unk_E < 7) {
+                lbl_4_bss_5680->unk_E++;
+            } else {
+                NameEntryPage *end = (NameEntryPage *)lbl_4_bss_5680->unk_3C;
+                s32 j;
+
+                for (j = 0; j < lbl_4_bss_5680->unk_3B; j++, end++) {
+                    end->cursor = end->count - 1;
+                }
+            }
+            lbl_4_bss_5680->unk_F = 0;
+        }
+    } else if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].pressed.buttons, 9) && lbl_4_bss_5685 == 0) {
+        erased = lbl_4_bss_5680->unk_E != 0;
+        if (lbl_4_bss_5680->unk_E == 7 && lbl_4_bss_5680->unk_36 != 0) {
+            lbl_4_bss_5680->unk_36 = 0;
+            lbl_4_bss_5680->unk_37 = 0;
+        } else {
+            if (lbl_4_bss_5680->unk_E != 0) {
+                lbl_4_bss_5680->unk_E--;
+            }
+            for (i = lbl_4_bss_5680->unk_E; i <= 7; i++) {
+                if (i < 7) {
+                    lbl_4_bss_5680->name[i * 2] = lbl_4_bss_5680->name[i * 2 + 2];
+                    lbl_4_bss_5680->name[i * 2 + 1] = lbl_4_bss_5680->name[i * 2 + 3];
+                } else {
+                    lbl_4_bss_5680->name[i * 2] = 0;
+                    lbl_4_bss_5680->name[i * 2 + 1] = 0;
+                }
+            }
+        }
+        lbl_4_bss_5680->unk_F = 0;
+        pos = lbl_4_bss_5680->unk_E;
+    } else if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 3)) {
+        if (lbl_4_bss_5680->unk_D == 0) {
+            lbl_4_bss_5680->unk_D = lbl_4_bss_5680->unk_3B - 1;
+        } else {
+            lbl_4_bss_5680->unk_D--;
+        }
+        lbl_4_bss_5680->unk_F = 0;
+    } else if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 2)) {
+        if (lbl_4_bss_5680->unk_D == lbl_4_bss_5680->unk_3B - 1) {
+            lbl_4_bss_5680->unk_D = 0;
+        } else {
+            lbl_4_bss_5680->unk_D++;
+        }
+        lbl_4_bss_5680->unk_F = 0;
+    } else if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 0) ||
+               PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 8)) {
+        if (page->cursor == 0) {
+            page->cursor = page->count - 1;
+        } else {
+            page->cursor--;
+        }
+        lbl_4_bss_5680->unk_F = 0;
+    } else if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 1) ||
+               PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 9)) {
+        if (page->cursor == page->count - 1) {
+            page->cursor = 0;
+        } else {
+            page->cursor++;
+        }
+        lbl_4_bss_5680->unk_F = 0;
+    } else if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].pressed.buttons, 11)) {
+        changed = 1;
+        lbl_4_bss_5680->unk_F++;
+        if (lbl_4_bss_5680->unk_F > 2) {
+            lbl_4_bss_5680->unk_F = 0;
+        } else if (lbl_4_bss_5680->unk_F == 1) {
+            if (page->rows[1] == NULL) {
+                changed = 0;
+                lbl_4_bss_5680->unk_F = 0;
+            } else if (strncmp(page->rows[1] + page->cursor * 2, "\201@", 2) == 0) {
+                changed = 0;
+                lbl_4_bss_5680->unk_F = 0;
+            }
+        } else if (lbl_4_bss_5680->unk_F == 2) {
+            if (page->rows[2] == NULL) {
+                lbl_4_bss_5680->unk_F = 0;
+            } else if (strncmp(page->rows[2] + page->cursor * 2, "\201@", 2) == 0) {
+                lbl_4_bss_5680->unk_F = 0;
+            }
+        }
+    }
+    {
+        s32 previous = lbl_4_bss_5680->unk_10;
+
+        lbl_4_bss_5680->unk_10 = lbl_1_bss_A48[lbl_4_bss_5680->unk_C].stickX >> 2;
+        if (lbl_4_bss_5680->unk_10 == 0) {
+            if (lbl_1_bss_A48[lbl_4_bss_5680->unk_C].stickX > 0) {
+                lbl_4_bss_5680->unk_10 = 1;
+            } else if (lbl_1_bss_A48[lbl_4_bss_5680->unk_C].stickX < 0) {
+                lbl_4_bss_5680->unk_10 = -1;
+            } else {
+                lbl_4_bss_5680->unk_10 = previous < 0 ? -1 : 1;
+            }
+        }
+        lbl_4_bss_5680->unk_11 -= lbl_4_bss_5680->unk_10;
+    }
+    {
+        s32 diff = lbl_4_bss_5680->unk_E * 56 + 98 - lbl_4_bss_5680->unk_12;
+        f64 step = 0.3 * diff;
+
+        if ((s32)step != 0) {
+            lbl_4_bss_5680->unk_12 += step;
+        } else {
+            lbl_4_bss_5680->unk_12 += diff < 0 ? -1 : diff > 0;
+        }
+    }
+    if (lbl_4_bss_5680->unk_14 != 0) {
+        lbl_4_bss_5680->unk_14--;
+    }
+    if (lbl_4_bss_5680->unk_15 != 0) {
+        lbl_4_bss_5680->unk_15--;
+    }
+    if (lbl_4_bss_5680->unk_16 != 0) {
+        lbl_4_bss_5680->unk_16--;
+    }
+    if (lbl_4_bss_5680->unk_17 != 0) {
+        lbl_4_bss_5680->unk_17--;
+    }
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 3)) {
+        lbl_4_bss_5680->unk_14 = 8;
+    }
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 2)) {
+        lbl_4_bss_5680->unk_15 = 8;
+    }
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 0) ||
+        PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 8)) {
+        lbl_4_bss_5680->unk_16 = 8;
+    }
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 1) ||
+        PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 9)) {
+        lbl_4_bss_5680->unk_17 = 8;
+    }
+    if (added) {
+        MenuColor color = {0, 255, 255, 0};
+
+        name_entry_fly_letter(pos, letter, color);
+    }
+    if (erased) {
+        lbl_4_bss_5680->unk_20 |= 0x80000000U >> pos;
+    }
+    if (added) {
+        lbl_4_bss_5680->unk_3A = 12;
+    }
+    if (added) {
+        fn_1_A2D84(0xA9010F00);
+    }
+    if (erased) {
+        fn_1_A2D84(0xA9010200);
+    }
+    if (changed) {
+        fn_1_A2D84(0xA9010000);
+    }
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 3) ||
+        PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 2)) {
+        fn_1_A2D84(0xA9010000);
+    }
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 0) ||
+        PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 8) || PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.buttons, 1) ||
+        PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 1) || PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 9)) {
+        fn_1_A2D84(0xA9010000);
+    }
+    if (lbl_4_bss_5685 != 0) {
+        fn_1_A2D84(0xA9010200);
+        lbl_4_bss_5680->unk_0 &= ~0x80000000U;
+    }
+    lbl_4_bss_5685 = 0;
 }
-}
-state = lbl_4_bss_5680;
-e = (MenuEntry *)state->unk_3C + state->unk_D;
-t8 = (u8 *)&lbl_1_bss_9F8[0].pressed;
-if ((((u16 *)t8)[state->unk_C * 10] >> 12) & 1) {
-if (e->cur == e->max - 1) {
-lbl_4_bss_5680->unk_0 |= 0x20000000;
-fn_1_A2D84(0xA9010F00);
-} else {
-MenuEntry *z;
-lbl_4_bss_5680->unk_F = 0;
-z = (MenuEntry *)lbl_4_bss_5680->unk_3C;
-for (i = 0; i < lbl_4_bss_5680->unk_3B; i++) {
-z->cur = z->max - 1;
-z++;
-}
-fn_1_A2D84(0xA9010F00);
-}
-} else if (((((u16 *)t8)[state->unk_C * 10] >> 8) & 1) && lbl_4_bss_5685 == 0) {
-s32 cur = e->cur;
-if (cur == e->max - 1) {
-lbl_4_bss_5680->unk_0 |= 0x20000000;
-fn_1_A2D84(0xA9010F00);
-} else {
-cnt = (u8)(state->unk_E);
-flA = 1;
-if (cnt == 7 && state->unk_36 != 0) {
-flB = 1;
-}
-{
-switch (state->unk_F) {
-case 0: q = e->p4 + cur * 2; break;
-case 1: q = e->p8 + cur * 2; break;
-case 2: q = e->pC + cur * 2; break;
-}
-}
-strncpy((char *)buf, (char *)q, 2);
-if (strncmp((char *)q, "\201\347", 2) == 0) {
-strncpy((char *)((u8 *)lbl_4_bss_5680 + lbl_4_bss_5680->unk_E * 2 + 0x28), "\201@", 2);
-} else {
-strncpy((char *)((u8 *)lbl_4_bss_5680 + lbl_4_bss_5680->unk_E * 2 + 0x28), (char *)q, 2);
-}
-{
-Obj_4_bss_5680_Target **advanceRef = &lbl_4_bss_5680;
-Obj_4_bss_5680_Target *advance = *advanceRef;
-if (advance->unk_E < 7) {
-advance->unk_E = advance->unk_E + 1;
-} else {
-MenuEntry *z;
-s32 j;
-z = (MenuEntry *)advance->unk_3C;
-for (j = 0; j < (*advanceRef)->unk_3B; j++) {
-z->cur = z->max - 1;
-z++;
-}
-}
-}
-lbl_4_bss_5680->unk_F = 0;
-}
-} else if (((((u16 *)t8) [lbl_4_bss_5680->unk_C * 10] >> 9) & 1) && lbl_4_bss_5685 == 0) {
-u32 pos;
-state = lbl_4_bss_5680;
-pos = state->unk_E;
-flB = pos != 0;
-if (pos == 7 && state->unk_36 != 0) {
-lbl_4_bss_5680->unk_36 = 0;
-lbl_4_bss_5680->unk_37 = 0;
-} else {
-if (pos != 0) {
-state->unk_E = state->unk_E - 1;
-}
-for (i = lbl_4_bss_5680->unk_E; i <= 7; i++) {
-if (i < 7) {
-u8 *shift = (u8 *)lbl_4_bss_5680 + i * 2;
-shift[0x28] = shift[0x2a];
-shift = (u8 *)lbl_4_bss_5680 + i * 2;
-shift[0x29] = shift[0x2b];
-} else {
-*((u8 *)lbl_4_bss_5680 + i * 2 + 0x28) = 0;
-*((u8 *)lbl_4_bss_5680 + i * 2 + 0x29) = 0;
-}
-}
-}
-lbl_4_bss_5680->unk_F = 0;
-cnt = lbl_4_bss_5680->unk_E;
-} else {
-held = (u16 *)(&lbl_1_bss_9F8[0].repeat.buttons);
-if (((held[lbl_4_bss_5680->unk_C * 10] >> 3) & 1) || (((repeat = (u16 *)(&lbl_1_bss_9F8[0].repeat.analog), repeat[lbl_4_bss_5680->unk_C * 10]) >> 3) & 1)) {
-if (lbl_4_bss_5680->unk_D == 0) {
-lbl_4_bss_5680->unk_D = lbl_4_bss_5680->unk_3B - 1;
-} else {
-lbl_4_bss_5680->unk_D = lbl_4_bss_5680->unk_D - 1;
-}
-lbl_4_bss_5680->unk_F = 0;
-} else if (((held[lbl_4_bss_5680->unk_C * 10] >> 2) & 1) || ((repeat[lbl_4_bss_5680->unk_C * 10] >> 2) & 1)) {
-if (lbl_4_bss_5680->unk_D == lbl_4_bss_5680->unk_3B - 1) {
-lbl_4_bss_5680->unk_D = 0;
-} else {
-lbl_4_bss_5680->unk_D = lbl_4_bss_5680->unk_D + 1;
-}
-lbl_4_bss_5680->unk_F = 0;
-} else if ((held[lbl_4_bss_5680->unk_C * 10] & 1) || (repeat[lbl_4_bss_5680->unk_C * 10] & 1) || ((repeat[lbl_4_bss_5680->unk_C * 10] >> 8) & 1)) {
-if (e->cur == 0) {
-e->cur = e->max - 1;
-} else {
-e->cur = e->cur - 1;
-}
-lbl_4_bss_5680->unk_F = 0;
-} else if (((held[lbl_4_bss_5680->unk_C * 10] >> 1) & 1) || ((repeat[lbl_4_bss_5680->unk_C * 10] >> 1) & 1) || ((repeat[lbl_4_bss_5680->unk_C * 10] >> 9) & 1)) {
-if (e->cur == e->max - 1) {
-e->cur = 0;
-} else {
-e->cur = e->cur + 1;
-}
-lbl_4_bss_5680->unk_F = 0;
-} else if ((((u16 *)t8)[lbl_4_bss_5680->unk_C * 10] >> 11) & 1) {
-flC = 1;
-lbl_4_bss_5680->unk_F = lbl_4_bss_5680->unk_F + 1;
-if (lbl_4_bss_5680->unk_F > 2) {
-lbl_4_bss_5680->unk_F = 0;
-} else if (lbl_4_bss_5680->unk_F == 1) {
-alternate = e->p8;
-if (alternate == 0) {
-flC = 0;
-lbl_4_bss_5680->unk_F = 0;
-} else if (strncmp((char *)(alternate + e->cur * 2), "\201@", 2) == 0) {
-flC = 0;
-lbl_4_bss_5680->unk_F = 0;
-}
-} else if (lbl_4_bss_5680->unk_F == 2) {
-alternate = e->pC;
-if (alternate == 0) {
-lbl_4_bss_5680->unk_F = 0;
-} else if (strncmp((char *)(alternate + e->cur * 2), "\201@", 2) == 0) {
-lbl_4_bss_5680->unk_F = 0;
-}
-}
-}
-}
-{
-Obj_4_bss_5680_Target **ref = &lbl_4_bss_5680;
-/* Observe the shared state pointer independently before this update stage. */
-/* WARNING: compiler-diff device, not original code (no-op pointer cast: retail reloads the target pointer; a plain *ref read differs, carried from main) */
-Obj_4_bss_5680_Target *before = *(Obj_4_bss_5680_Target **)ref;
-Obj_4_bss_5680_Target *after;
-s32 prev;
-prev = before->unk_10;
-before->unk_10 = ((s8 *)lbl_1_bss_A48)[before->unk_C << 4] >> 2;
-after = *ref;
-if (after->unk_10 == 0) {
-u8 t = lbl_1_bss_A48[after->unk_C << 4];
-if ((s8)t > 0) {
-after->unk_10 = 1;
-} else if ((s8)t < 0) {
-after->unk_10 = -1;
-} else {
-after->unk_10 = prev < 0 ? -1 : 1;
-}
-}
-}
-{
-Obj_4_bss_5680_Target **smoothRef = &lbl_4_bss_5680;
-/* Observe the shared state pointer again for the animation update. */
-/* WARNING: compiler-diff device, not original code (no-op pointer cast: retail reloads the target pointer; a plain *ref read differs, carried from main) */
-Obj_4_bss_5680_Target *phase = *(Obj_4_bss_5680_Target **)smoothRef;
-u32 old12;
-s32 x;
-f64 d;
-Obj_4_bss_5680_Target *smooth;
-phase->unk_11 = phase->unk_11 - phase->unk_10;
-smooth = *smoothRef;
-old12 = smooth->unk_12;
-x = smooth->unk_E * 56 + 98 - old12;
-d = 0.3 * x;
-if ((s32)d != 0) {
-smooth->unk_12 = (old12 + d);
-} else {
-s32 step;
-if (x < 0) {
-step = -1;
-} else {
-step = x > 0;
-}
-smooth->unk_12 += step;
-}
-}
-if (lbl_4_bss_5680->unk_14 != 0) {
-lbl_4_bss_5680->unk_14 = lbl_4_bss_5680->unk_14 - 1;
-}
-if (lbl_4_bss_5680->unk_15 != 0) {
-lbl_4_bss_5680->unk_15 = lbl_4_bss_5680->unk_15 - 1;
-}
-if (lbl_4_bss_5680->unk_16 != 0) {
-lbl_4_bss_5680->unk_16 = lbl_4_bss_5680->unk_16 - 1;
-}
-if (lbl_4_bss_5680->unk_17 != 0) {
-lbl_4_bss_5680->unk_17 = lbl_4_bss_5680->unk_17 - 1;
-}
-q = (u8 *)&lbl_1_bss_9F8[0].repeat.buttons;
-if (((*(u16 *)(q + lbl_4_bss_5680->unk_C * 20) >> 3) & 1) || ((*(u16 *)((u8 *)&lbl_1_bss_9F8[0].repeat.analog + lbl_4_bss_5680->unk_C * 20) >> 3) & 1)) {
-lbl_4_bss_5680->unk_14 = 8;
-}
-if (((*(u16 *)(q + lbl_4_bss_5680->unk_C * 20) >> 2) & 1) || ((*(u16 *)((u8 *)&lbl_1_bss_9F8[0].repeat.analog + lbl_4_bss_5680->unk_C * 20) >> 2) & 1)) {
-lbl_4_bss_5680->unk_15 = 8;
-}
-if ((*(u16 *)(q + lbl_4_bss_5680->unk_C * 20) & 1) || ((repeat = (u16 *)(&lbl_1_bss_9F8[0].repeat.analog), repeat[lbl_4_bss_5680->unk_C * 10]) & 1) ||
-((repeat[lbl_4_bss_5680->unk_C * 10] >> 8) & 1)) {
-lbl_4_bss_5680->unk_16 = 8;
-}
-if (((*(u16 *)(q + lbl_4_bss_5680->unk_C * 20) >> 1) & 1) || (((repeat = (u16 *)(&lbl_1_bss_9F8[0].repeat.analog), repeat[lbl_4_bss_5680->unk_C * 10]) >> 1) & 1) ||
-((repeat[lbl_4_bss_5680->unk_C * 10] >> 9) & 1)) {
-lbl_4_bss_5680->unk_17 = 8;
-}
-if (flA != 0) {
-MenuColor v68 = {0, 255, 255, 0};
-rp = fn_1_45D0 (lbl_801A6410, 0x12, "name_entry.c", 0xd4);
-*(u16 *)((u8 *)rp + 8) = (u16)((u32)(cnt & 0xFF) * 56 + 0x7e);
-*(u16 *)((u8 *)rp + 10) = 0x17a;
-*(u8 *)((u8 *)rp + 0) = 1;
-*(u8 *)((u8 *)rp + 1) = 0x18;
-*(u16 *)((u8 *)rp + 4) = 0x140;
-*(u16 *)((u8 *)rp + 6) = 0xb2;
-*(u8 *)((u8 *)rp + 2) = buf[0];
-*(u8 *)((u8 *)rp + 3) = buf[1];
-*(MenuColor *)((u8 *)rp + 0xd) = v68;
-*(u8 *)((u8 *)rp + 0xc) = cnt;
-fn_1_435C(lbl_4_bss_5680->unk_8);
-fn_1_3F8C("name_entry_fixed_letter", (TaskCallback)fn_4_ADF4, rp, 0xb);
-}
-if (flB != 0) {
-lbl_4_bss_5680->unk_20 |= ((u32)0x80000000 >> cnt);
-}
-if (flA != 0) {
-lbl_4_bss_5680->unk_3A = 12;
-}
-if (flA != 0) {
-fn_1_A2D84(0xA9010F00);
-}
-if (flB != 0) {
-fn_1_A2D84(0xA9010200);
-}
-if (flC != 0) {
-fn_1_A2D84(0xA9010000);
-}
-if (((*(u16 *)(q + lbl_4_bss_5680->unk_C * 20) >> 3) & 1) || (((repeat = (u16 *)(&lbl_1_bss_9F8[0].repeat.analog), repeat[lbl_4_bss_5680->unk_C * 10]) >> 3) & 1) ||
-((*(u16 *)(q + lbl_4_bss_5680->unk_C * 20) >> 2) & 1) || ((repeat[lbl_4_bss_5680->unk_C * 10] >> 2) & 1)) {
-fn_1_A2D84(0xA9010000);
-}
-if ((*(u16 *)(q + lbl_4_bss_5680->unk_C * 20) & 1) || ((repeat = (u16 *)(&lbl_1_bss_9F8[0].repeat.analog), repeat[lbl_4_bss_5680->unk_C * 10]) & 1) || ((repeat[lbl_4_bss_5680->unk_C * 10] >> 8) & 1) ||
-((*(u16 *)(q + lbl_4_bss_5680->unk_C * 20) >> 1) & 1) || ((repeat[lbl_4_bss_5680->unk_C * 10] >> 1) & 1) || ((repeat[lbl_4_bss_5680->unk_C * 10] >> 9) & 1)) {
-fn_1_A2D84(0xA9010000);
-}
-if (lbl_4_bss_5685 != 0) {
-fn_1_A2D84(0xA9010200);
-lbl_4_bss_5680->unk_0 &= ~0x80000000u;
-}
-lbl_4_bss_5685 = 0;
-end:
-return;
-}
-#pragma opt_common_subs reset
 /* fzgx:end fn_4_BC04 */
 
 /* fzgx:begin fn_4_C768 */
-/* Packet templates are copied in full, including the callback and texture fields. */
-struct NameEntryPacketWords {
-    u32 words[22];
-};
-
 /* Retail builds the add colour in signed byte channels (u8 channels reschedule the loads), then copies it as one word. */
 struct NameEntryColor {
     s8 r, g, b, a;
@@ -878,16 +954,29 @@ void fn_4_C768(void) {
             packet.flags = 0xA;
             fn_1_4F734((FontDrawPacket *)&packet);
         }
-        if (((lbl_4_bss_5680->unk_0) >> 0x1FU) == 0) {
+        if (!FLAG_BIT(lbl_4_bss_5680->unk_0, 31)) {
+#if VERSION == VERSION_PAL
+            char *prompts[6] = {
+                "Please enter your name.",
+                "Bitte gib deinen Namen ein.",
+                "Veuillez entrer votre nom.",
+                "Introduce tu nombre.",
+                "Inserisci il tuo nome.",
+                "\226\274\221O\202\360\223\374\202\352\202\304\202\255\202\276\202\263\202\242\201B",
+            };
+
+            fn_1_1380F0(prompts[lbl_801A66B4]);
+#else
             if (lbl_801A66B4 == 5) {
                 fn_1_1380F0("\x96\xbc\x91O\x82\xf0\x93\xfc\x82\xea\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2\x81\x42");
             } else {
                 fn_1_1380F0("Please enter your name.  ");
             }
+#endif
         } else {
             fn_1_1380F0((void *)lbl_1_data_418D4[lbl_801A66B4]);
         }
-        fn_1_13ABA8(0x18000000U);
+        fn_1_13ABA8(VERSION_SELECT(0x18000000U, 0x14000000U, 0x18000000U));
         packet = lbl_1_rodata_26F8;
         packet.image = 0x8F0A;
         packet.x = (0.0f);
@@ -1026,11 +1115,8 @@ void fn_4_C768(void) {
                 text_index += 1;
             }
         }
-        if (((lbl_4_bss_5680->unk_0) >> 0x1FU) == 0) {
-            /* WARNING: compiler-diff device, not original code (packet copy through a word view:
-               the cast store ends the cached lbl_4_bss_5680 load; a plain FontDrawPacket copy is 141 words) */
-            *(struct NameEntryPacketWords *)&packet =
-                *(const struct NameEntryPacketWords *)&lbl_1_rodata_26F8;
+        if (!FLAG_BIT(lbl_4_bss_5680->unk_0, 31)) {
+            packet = lbl_1_rodata_26F8;
             packet.image = 0x8F00;
             packet.x = (lbl_4_bss_5680->unk_12);
             packet.y = (346.0f);
@@ -1062,6 +1148,9 @@ void fn_4_C768(void) {
             f64 t = (2.1666666666666665) * pulse_scale;
             fn_1_4955C(t, t);
         }
+#if VERSION == VERSION_PAL
+        fn_1_495B0(0x80000000U);
+#endif
         fn_1_4A0D8((const char *)buf);
         packet = lbl_1_rodata_26F8;
         packet.image = 0x8F03;
@@ -1114,7 +1203,7 @@ u32 unk_3c;
 static inline void name_entry_add_letter(u8 index, const u8 *ch, MenuColor color) {
     struct fn_8_D630_obj *e;
 
-    e = fn_1_45D0(lbl_801A6410, 0x12, "name_entry.c", 0xD4);
+    e = fn_1_45D0(lbl_801A6410, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
     e->unk_8 = index * 0x38 + 0x7E;
     e->unk_A = 0x17A;
     e->unk_0 = 2;
@@ -1159,7 +1248,7 @@ Node *n;
 u32 i;
 
 u16 *clear;
-lbl_4_bss_5680 = (Obj_4_bss_5680_Target *)fn_1_45D0(lbl_801A6410, 0x40, "name_entry.c", 0x4ef);
+lbl_4_bss_5680 = (Obj_4_bss_5680_Target *)fn_1_45D0(lbl_801A6410, 0x40, "name_entry.c", VERSION_SELECT(1263, 1363, 1261));
 fn_800793D4(lbl_4_bss_5680, 0, 0x40);
 lbl_4_bss_5680->unk_4 = arg0;
 lbl_4_bss_5680->unk_8 = arg1;
@@ -1173,6 +1262,10 @@ fn_1_411A4(1);
 }
 fn_1_435C(arg1);
 lbl_4_bss_5680->unk_1C = fn_1_3F8C("name_entry_disp_main", (TaskCallback)fn_4_C768, 0, 0xa);
+#if VERSION == VERSION_PAL
+lbl_4_bss_5680->unk_3C = (u32)name_entry_pages[lbl_801A66B4];
+lbl_4_bss_5680->unk_3B = name_entry_page_counts[lbl_801A66B4];
+#else
 if (lbl_801A66B4 == 5) {
 lbl_4_bss_5680->unk_3C = (u32)lbl_4_data_2F78;
 lbl_4_bss_5680->unk_3B = 4;
@@ -1180,9 +1273,10 @@ lbl_4_bss_5680->unk_3B = 4;
 lbl_4_bss_5680->unk_3C = (u32)lbl_4_data_2FC8;
 lbl_4_bss_5680->unk_3B = 4;
 }
+#endif
 i = 0;
 while (i < lbl_4_bss_5680->unk_3B) {
-n = (Node *)fn_1_45D0(lbl_801A6410, 0xc, "name_entry.c", 0x1a5);
+n = (Node *)fn_1_45D0(lbl_801A6410, 0xc, "name_entry.c", VERSION_SELECT(421, 522, 421));
 fn_800793D4(n, 0, 0xc);
 n->unk_0 = i;
 switch ((u8)i) {
@@ -1227,7 +1321,7 @@ s32 fn_4_D420(void) {
     u32 i;
 
     res = 0;
-    if ((lbl_4_bss_5680->unk_0 >> 30) & 1) {
+    if (FLAG_BIT(lbl_4_bss_5680->unk_0, 30)) {
         {
             MenuColor color = {0x00, 0xFF, 0xFF, 0x00};
 
@@ -1240,15 +1334,15 @@ s32 fn_4_D420(void) {
         }
         {
             u32 flags = lbl_4_bss_5680->unk_0;
-            /* Retail reloads the target pointer after reading its flags. */
-            /* WARNING: compiler-diff device, not original code (no-op pointer cast on the store target: retail reloads the pointer, carried from main) */
+            /* WARNING: compiler-diff device, not original code (no-op pointer cast on the store target): retail reads
+             * the flags, loads the pointer again, then clears the bit. `&= ~0x40000000` keeps the pointer (6 rows). */
             (*(Obj_4_bss_5680_Target * *)&lbl_4_bss_5680)->unk_0 = flags & ~0x40000000;
         }
     }
-    if (lbl_4_bss_5680->unk_0 >> 31) {
+    if (FLAG_BIT(lbl_4_bss_5680->unk_0, 31)) {
         return 1;
     }
-    if (((lbl_4_bss_5680->unk_0 >> 29) & 1) || ((lbl_4_bss_5680->unk_0 >> 28) & 1)) {
+    if (FLAG_BIT(lbl_4_bss_5680->unk_0, 29) || FLAG_BIT(lbl_4_bss_5680->unk_0, 28)) {
         fn_1_A2D84(0xA9010100);
         lbl_4_bss_5680->unk_0 &= ~0x20000000;
         lbl_4_bss_5680->unk_0 &= ~0x10000000;
@@ -1287,7 +1381,7 @@ void fn_4_D760(void) {
 
     fn_1_435C(lbl_4_bss_5680->unk_8);
     fn_1_426C(lbl_4_bss_5680->unk_1C);
-    fn_1_46B4(lbl_801A6410, (u32)lbl_4_bss_5680, "name_entry.c", 1378);
+    fn_1_46B4(lbl_801A6410, (u32)lbl_4_bss_5680, "name_entry.c", VERSION_SELECT(1378, 1482, 1376));
     lbl_4_bss_5680 = 0;
 }
 /* fzgx:end fn_4_D760 */

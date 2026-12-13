@@ -3,8 +3,8 @@
 extern int sprintf(char *, const char *, ...);
 #include "rel/main_rel/globals.h"
 
-u32 lbl_1_data_5180 = 0x10000;
-volatile u32 lbl_1_data_5184 = 0x8000;  /* fzgx-allow: S2 volatile keeps the verified access order */
+volatile u32 lbl_1_data_5180 = 0x10000;  /* fzgx-allow: S2 retail reloads it at every use, with no call or store between the loads */
+volatile u32 lbl_1_data_5184 = 0x8000;  /* fzgx-allow: S2 retail reloads it at every use, with no call or store between the loads */
 char lbl_1_data_5188[] = "som.c";
 
 extern u32 lbl_1_bss_3BBC;
@@ -172,21 +172,21 @@ u8 fn_1_1350C(void *arg0, u8 *arg1) {
     if (lbl_1_bss_3B28 == 0) {
         size = lbl_1_data_5180;
         /* volatile: the shared streaming state is read in program order, not CSEd or hoisted */
-        if (*(volatile u32 *)&lbl_1_bss_3B2C + *(volatile u32 *)&lbl_1_data_5180 > fn_1_45B2C(arg0)) {
+        if (*(volatile u32 *)&lbl_1_bss_3B2C + lbl_1_data_5180 > fn_1_45B2C(arg0)) {
             size = (fn_1_45B2C(arg0) - lbl_1_bss_3B2C + 0x1F) & ~0x1F;
         }
         if (size > 0) {
             fn_1_458A0(arg0, arg1, size, lbl_1_bss_3B2C);
         }
         /* volatile: the two global words are accumulated in the order retail loads them */
-        *(volatile u32 *)&lbl_1_bss_3B2C += *(volatile u32 *)&lbl_1_data_5180;
+        *(volatile u32 *)&lbl_1_bss_3B2C += lbl_1_data_5180;
     }
     /* volatile: the index counter is a live shared object, read and advanced as written */
     result = arg1[*(volatile u32 *)&lbl_1_bss_3B28];
     /* volatile: the index counter is a live shared object, read and advanced as written */
     (lbl_1_bss_3B28)++;
     /* volatile: the index counter is a live shared object, read and advanced as written */
-    if (*(volatile u32 *)&lbl_1_bss_3B28 >= *(volatile u32 *)&lbl_1_data_5180) {
+    if (*(volatile u32 *)&lbl_1_bss_3B28 >= lbl_1_data_5180) {
         lbl_1_bss_3B28 = 0;
     }
     return result;

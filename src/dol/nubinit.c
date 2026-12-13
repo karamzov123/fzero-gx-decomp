@@ -8,7 +8,7 @@ typedef union {
 } EndianTest;
 
 extern void TRK_board_display(const char *);
-extern u32 fn_80089380(void);
+extern u32 TRKTerminateSerialHandler(void);
 BOOL gTRKBigEndian __attribute__((aligned(8)));
 extern void MWTRACE(u32, ...);
 extern void usr_put_initialize(void);
@@ -31,7 +31,7 @@ void TRKNubWelcome(void) {
 }
 
 s32 TRKTerminateNub(void) {
-    fn_80089380();
+    TRKTerminateSerialHandler();
     return 0;
 }
 

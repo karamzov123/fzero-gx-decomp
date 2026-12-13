@@ -12,8 +12,8 @@ typedef struct Vec4 {
 } Vec4;
 
 extern f32 (*lbl_801A6D00)[4];
-extern f64 fn_800883E8(f64);
-extern f64 fn_80088538(f64);
+extern f64 sin(f64);
+extern f64 acos(f64);
 
 extern f32 lbl_8006D0B4(f32);
 extern f32 lbl_8006D0E8(f32);
@@ -184,11 +184,11 @@ void fn_8006EB4C(Vec4 *arg0, const Vec4 *arg1, const Vec4 *arg2, f32 arg3) {
         bw = -bw;
     }
     if (1.0f - dot > 1e-06) {
-        ang = fn_80088538(dot);
-        s = fn_800883E8(ang);
+        ang = acos(dot);
+        s = sin(ang);
         w0 = 1.0f - arg3;
-        w0 = fn_800883E8(w0 * ang) / s;
-        w1 = fn_800883E8(arg3 * ang) / s;
+        w0 = sin(w0 * ang) / s;
+        w1 = sin(arg3 * ang) / s;
     } else {
         w0 = 1.0f - arg3;
         w1 = arg3;

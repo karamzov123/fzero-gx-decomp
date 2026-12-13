@@ -1021,14 +1021,13 @@ extern s16 fn_1_E5568(s16 id);
 extern int fn_1_EB0B0(void);
 extern void *fn_1_EB0D8(u32 i);
 extern void fn_80006E10(u32 arg0);
-extern u32 fn_80008E84(u32 arg0);
-extern void fn_8003432C(u16 x, u16 y, u32 *color);
+extern u32 OSSetCurrentHeap(u32 arg0);
+extern void GXPeekARGB(u16 x, u16 y, u32 *color);
 extern void fn_8006E250(f32 *src, f32 *dst);
 extern void fn_8006E2B0(f32 *src, f32 *dst);
 extern void fn_8006F78C(Fn183D28Vec3 *, Sig_fn_8006F78C_Fn8006F78CData *, f32);
-extern u32 fn_80071100(u32 arg0, u32 arg1, u32 arg2);
 extern u32 fn_800793D4(u8 *arg0, u32 arg1, u32 arg2);
-extern f64 fn_80088598(f64, f64);
+extern f64 pow(f64, f64);
 extern u32 lbl_1_bss_523C[8];
 extern u32 lbl_1_bss_8B4EC[32];
 extern u32 lbl_1_bss_8B5CC[8];
@@ -1121,65 +1120,6 @@ extern void fn_1_C489C(void *arg0);
 extern void fn_1_CB424();
 extern void fn_1_CC280();
 
-/* main scaffold aliases (temporary) */
-extern u8 lbl_1_data_3D290__fzgx_offset_0[];
-extern u8 lbl_1_data_3D294__fzgx_offset_0[];
-extern u8 lbl_1_data_3D2A0__fzgx_offset_0[];
-extern u8 lbl_1_data_3D2AC__fzgx_offset_0[];
-extern u8 lbl_1_data_3D2B8__fzgx_offset_0[];
-extern u8 lbl_1_data_3D2C4__fzgx_offset_0[];
-extern u8 lbl_1_data_3D2CC__fzgx_offset_0[];
-extern u8 lbl_1_data_3D2D4__fzgx_offset_0[];
-extern u8 lbl_1_data_3D2DC__fzgx_offset_0[];
-extern u8 lbl_1_data_3D2E4__fzgx_offset_0[];
-extern u8 lbl_1_data_3D2F0__fzgx_offset_0[];
-extern u8 lbl_1_data_3D300__fzgx_offset_0[];
-extern u8 lbl_1_data_3D310__fzgx_offset_0[];
-extern u8 lbl_1_data_3D318__fzgx_offset_0[];
-extern u8 lbl_1_data_3D320__fzgx_offset_0[];
-extern u8 lbl_1_data_3D32C__fzgx_offset_0[];
-extern u8 lbl_1_data_3D338__fzgx_offset_0[];
-extern u8 lbl_1_data_3D348__fzgx_offset_0[];
-extern u8 lbl_1_data_3D350__fzgx_offset_0[];
-extern u8 lbl_1_data_3D35C__fzgx_offset_0[];
-extern u8 lbl_1_data_3D368__fzgx_offset_0[];
-extern u8 lbl_1_data_3D378__fzgx_offset_0[];
-extern u8 lbl_1_data_3D380__fzgx_offset_0[];
-extern u8 lbl_1_data_3D38C__fzgx_offset_0[];
-extern u8 lbl_1_data_3D398__fzgx_offset_0[];
-extern u8 lbl_1_data_3D3A8__fzgx_offset_0[];
-extern u8 lbl_1_data_3D3B0__fzgx_offset_0[];
-extern u8 lbl_1_data_3D3BC__fzgx_offset_0[];
-extern u8 lbl_1_data_3D3C4__fzgx_offset_0[];
-extern u8 lbl_1_data_3D3D0__fzgx_offset_0[];
-extern u8 lbl_1_data_3D3E0__fzgx_offset_0[];
-extern u8 lbl_1_data_3D3EC__fzgx_offset_0[];
-extern u8 lbl_1_data_3D3F8__fzgx_offset_0[];
-extern u8 lbl_1_data_3D400__fzgx_offset_0[];
-extern u8 lbl_1_data_3D414__fzgx_offset_0[];
-extern u8 lbl_1_data_3D424__fzgx_offset_0[];
-extern u8 lbl_1_data_3D434__fzgx_offset_0[];
-extern u8 lbl_1_data_3D440__fzgx_offset_0[];
-extern u8 lbl_1_data_3D44C__fzgx_offset_0[];
-extern u8 lbl_1_data_3D45C__fzgx_offset_0[];
-extern u8 lbl_1_data_3D464__fzgx_offset_0[];
-extern u8 lbl_1_data_3D470__fzgx_offset_0[];
-extern u8 lbl_1_data_3D478__fzgx_offset_0[];
-extern u8 lbl_1_data_3D480__fzgx_offset_0[];
-extern u8 lbl_1_data_3D488__fzgx_offset_0[];
-extern u8 fn_1_CB6D8__fzgx_offset_34C[];
-extern u8 fn_1_CB6D8__fzgx_offset_364[];
-extern u8 fn_1_CB6D8__fzgx_offset_37C[];
-extern u8 fn_1_CB6D8__fzgx_offset_388[];
-extern u8 fn_1_CB6D8__fzgx_offset_394[];
-extern u8 fn_1_CB6D8__fzgx_offset_3A0[];
-extern u8 fn_1_CB6D8__fzgx_offset_3AC[];
-extern u8 fn_1_CB6D8__fzgx_offset_3B8[];
-extern u8 fn_1_CB6D8__fzgx_offset_3C4[];
-extern u8 fn_1_CB6D8__fzgx_offset_3D0[];
-extern u8 fn_1_CB6D8__fzgx_offset_3E0[];
-extern u8 fn_1_CB6D8__fzgx_offset_3F0[];
-
 Obj_1_data_3D648 lbl_1_data_3D648 = {
     0, 320, 240, 240, {0}, 25, 25, 6, 100, 100, {0}, 0xFF000000, 0, 0, 0, 0, {0}
 };
@@ -1270,7 +1210,7 @@ u8* fn_1_D0E64(void) {
 
 void fn_1_D0E74(void) {
     GXPokeAlphaRead((2U));
-    fn_8003432C(((*(struct fn_1_D0E74_lbl_1_data_3D648 *)&lbl_1_data_3D648).unk_4), ((*(struct fn_1_D0E74_lbl_1_data_3D648 *)&lbl_1_data_3D648).unk_6), (u32 *)((struct Sig_fn_8003432C_fn_8003432C_Arg2 *)((struct Sig_fn_8003432C_fn_8003432C_Arg2 *) (((u8 *)(&(*(struct fn_1_D0E74_lbl_1_data_3D648 *)&lbl_1_data_3D648)) + 28)))));
+    GXPeekARGB(((*(struct fn_1_D0E74_lbl_1_data_3D648 *)&lbl_1_data_3D648).unk_4), ((*(struct fn_1_D0E74_lbl_1_data_3D648 *)&lbl_1_data_3D648).unk_6), (u32 *)((struct Sig_fn_8003432C_fn_8003432C_Arg2 *)((struct Sig_fn_8003432C_fn_8003432C_Arg2 *) (((u8 *)(&(*(struct fn_1_D0E74_lbl_1_data_3D648 *)&lbl_1_data_3D648)) + 28)))));
     (*(struct fn_1_D0E74_lbl_1_data_3D648 *)&lbl_1_data_3D648).unk_20 = ((*(u32 *)((u8 *)(&(*(struct fn_1_D0E74_lbl_1_data_3D648 *)&lbl_1_data_3D648)) + 28)) >> 0x18U);
     (*(struct fn_1_D0E74_lbl_1_data_3D648 *)&lbl_1_data_3D648).unk_21 = ((*(u32 *)((u8 *)(&(*(struct fn_1_D0E74_lbl_1_data_3D648 *)&lbl_1_data_3D648)) + 28)) >> 0x10U);
     (*(struct fn_1_D0E74_lbl_1_data_3D648 *)&lbl_1_data_3D648).unk_22 = ((*(u32 *)((u8 *)(&(*(struct fn_1_D0E74_lbl_1_data_3D648 *)&lbl_1_data_3D648)) + 28)) >> 8U);
@@ -1280,7 +1220,7 @@ void fn_1_D0E74(void) {
 }
 
 /* Debug EFB magnifier: reads the (cols+1) x (rows+1) framebuffer pixels around (unk_4, unk_6)
- * with GXPeekARGB (fn_8003432C) and draws each as a cell_w x cell_h square at (x0, y0), outlining
+ * with GXPeekARGB (GXPeekARGB) and draws each as a cell_w x cell_h square at (x0, y0), outlining
  * the centre cell and the sampled area in white. Off-screen pixels are skipped. */
 
 void fn_1_D0F60(void) {
@@ -1311,7 +1251,7 @@ void fn_1_D0F60(void) {
         for (j = -hh; j <= hh; j++) {
             if (((lbl_1_data_3D648.unk_4 + i) > 639.0f ? 0 : (lbl_1_data_3D648.unk_4 + i) >= 0)
                 && ((y = lbl_1_data_3D648.unk_6 + j) > fn_1_A5DB0() - 1 ? 0 : y >= 0)) {
-                fn_8003432C(lbl_1_data_3D648.unk_4 + i, y, &argb);
+                GXPeekARGB(lbl_1_data_3D648.unk_4 + i, y, &argb);
                 c.a = (argb & 0xFF000000) >> 24;
                 c.r = (argb & 0xFF0000) >> 16;
                 c.g = (argb & 0xFF00) >> 8;
@@ -1474,7 +1414,7 @@ s32 fn_1_D123C(u32 arg0) {
     aligned2 = (u32 *)((u8 *)entry2 + 0x20);
     DCInvalidateRange(aligned2, (void *)size2);
     fn_1_458A0(&res, aligned2, (void *)size2, 0);
-    fn_80071100((u32)aligned2, (u32)entry2, (*(u32 **)&lbl_1_bss_7ACE0)[(u8)arg0]);
+    fn_80071100(aligned2, (AvModelArchive *)entry2, (void *)(*(u32 **)&lbl_1_bss_7ACE0)[(u8)arg0]);
     entry2->flags &= ~AV_MODEL_ARCHIVE_CALLER_STORAGE;
     (*(u32 **)&lbl_1_bss_7ACDC)[(u8)arg0] = (u32)entry2;
     fn_80006E10((u32)(base + 0x3B8));

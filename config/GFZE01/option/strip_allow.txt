@@ -10,6 +10,7 @@ option_draw_title            # _prolog.c, inlined at every call
 option_draw_caption          # _prolog.c, inlined at every call
 option_cal_kind              # _prolog.c, inlined at every call
 option_cal_set_center        # _prolog.c, inlined at every call
+fn_4_2D4                     # _prolog.c, inlined at every call in the Japanese version
 fn_4_EF8_sound               # _prolog.c, inlined at every call
 option_cal_set_gate          # _prolog.c, inlined at every call
 option_begin_2d              # _prolog.c, inlined at every call

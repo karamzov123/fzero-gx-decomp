@@ -1,7 +1,7 @@
 #include <dolphin/card/CARDPriv.h>
 #include "types.h"
 
-void fn_80029824(s32 chan, s32 result);
+void __CARDDefaultApiCallback(s32 chan, s32 result);
 CARDDir *fn_8002C4BC(CARDControl *card);
 
 extern CARDControl lbl_80177960[2];
@@ -37,16 +37,20 @@ s32 CARDFastDeleteAsync(s32 chan, s32 fileNo, CARDCallback callback) {
     }
     dir = fn_8002C4BC(card);
     ent = &dir[fileNo];
+#if VERSION == VERSION_PAL
+    result = __CARDIsWritable(card, ent);
+#else
     result = __CARDAccess(card, ent);
+#endif
     if (result < 0) {
         return __CARDPutControlBlock(card, result);
     }
-    if (fn_8002EDA0(card, fileNo)) {
+    if (__CARDIsOpened(card, fileNo)) {
         return __CARDPutControlBlock(card, -1);
     }
     card->startBlock = ent->startBlock;
     memset(ent, 0xff, sizeof(CARDDir));
-    card->apiCallback = callback ? callback : fn_80029824;
+    card->apiCallback = callback ? callback : __CARDDefaultApiCallback;
     result = __CARDUpdateDir(chan, DeleteCallback);
     if (result < 0) {
         __CARDPutControlBlock(card, result);
@@ -68,14 +72,14 @@ s32 CARDDeleteAsync(s32 chan, const char *fileName, CARDCallback callback) {
     if (result < 0) {
         return __CARDPutControlBlock(card, result);
     }
-    if (fn_8002EDA0(card, fileNo)) {
+    if (__CARDIsOpened(card, fileNo)) {
         return __CARDPutControlBlock(card, -1);
     }
     dir = fn_8002C4BC(card);
     ent = &dir[fileNo];
     card->startBlock = ent->startBlock;
     memset(ent, 0xff, sizeof(CARDDir));
-    card->apiCallback = callback ? callback : fn_80029824;
+    card->apiCallback = callback ? callback : __CARDDefaultApiCallback;
     result = __CARDUpdateDir(chan, DeleteCallback);
     if (result < 0) {
         __CARDPutControlBlock(card, result);
@@ -83,7 +87,7 @@ s32 CARDDeleteAsync(s32 chan, const char *fileName, CARDCallback callback) {
     return result;
 }
 
-s32 fn_8002FC14(u32 arg0, void *arg1) {
+s32 CARDDelete(u32 arg0, void *arg1) {
     s32 result;
 
     result = CARDDeleteAsync(arg0, arg1, __CARDSyncCallback);

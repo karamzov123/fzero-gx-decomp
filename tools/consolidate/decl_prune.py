@@ -3,6 +3,8 @@
 
   decl_prune.py [--apply] SOURCE...        (sources under src/, e.g. rel/movie_module/fn_12_4D4.c)
 
+  decl_prune.py --blocks [--apply] TU...  (block-format sources, configured for GFZE01)
+
 Recut pieces (tu_cut.py) and merged lifts carry the declarations of functions that now live in
 other units: prototypes, externs, struct views and typedefs that their remaining functions never
 name. Those leftovers are what makes the blocks of one TU disagree when they are reconciled
@@ -114,7 +116,7 @@ def enumerators(s):
     return {x.split('=')[0].strip() for x in m[1].split(',') if x.split('=')[0].strip()} if m else set()
 
 
-def prune(text):
+def prune(text, roots=()):
     its = items(text)
     info = [(a, b) + classify(k, text[a:b]) for a, b, k in its]
     keep = [not rem for _, _, rem, _ in info]
@@ -122,13 +124,61 @@ def prune(text):
     changed = True
     while changed:
         changed = False
-        need = set().union(*(refs[k] for k in range(len(info)) if keep[k]))
+        need = set(roots).union(*(refs[k] for k in range(len(info)) if keep[k]))
         for k, (_, _, rem, names) in enumerate(info):
             if not keep[k] and names & need:
                 keep[k] = changed = True
     out = ''.join(text[a:b] if keep[k] else re.sub(r'[^\n]', '', '') for k, (a, b, _, _) in enumerate(info))
     out += text[its[-1][1]:] if its else text
     return re.sub(r'\n{3,}', '\n\n', out), sum(not k for k in keep)
+
+
+def prune_blocks(src, units, nu, apply):
+    """Remove unused declarations within blocks while preserving their unit's other users."""
+    from nopro_retire import check_regions, gen, tufile
+
+    path = pathlib.Path('src', src)
+    text = path.read_text()
+    tf = tufile.parse(text)
+    total = 0
+    for unit in units:
+        if unit.get('tu') != src or unit.get('data'):
+            continue
+        names = unit['symbols']
+        blocks = [tf.get(name) for name in names]
+        if None in blocks:
+            raise ValueError(f"{unit['source']}: incomplete block list")
+        before = gen(tf, names)
+        count = 0
+        for block in blocks:
+            roots = set()  # The prologue precedes declarations local to the block.
+            for other in blocks:
+                if other is not block:
+                    roots.update(IDENT.findall(other.body))
+            # Keep static definitions too, including BSS first-access primers.
+            for start, end, kind in items(block.body):
+                if kind == 'fn':
+                    roots.update(IDENT.findall(block.body[start:end].split('{', 1)[0]))
+            body, dropped = prune(block.body, roots)
+            if not dropped:
+                continue
+            old = block.render()
+            if text.count(old) != 1:
+                raise ValueError(f'{block.name}: cannot round-trip block')
+            block.body = body.lstrip('\n')
+            text = text.replace(old, block.render())
+            count += dropped
+        if count:
+            profile = nu['build/GFZE01/gen/' + unit['source']]
+            candidate = json.loads(json.dumps(unit))
+            check_regions(candidate, profile, before, gen(tufile.parse(text), names))
+            if candidate != unit:
+                raise ValueError(f"{unit['source']}: pool bindings would change")
+            print(unit['source'], count, 'unused declarations')
+            total += count
+    if apply and total:
+        path.write_text(text)
+    return total
 
 
 def main():
@@ -138,6 +188,9 @@ def main():
     nu = d.ninja_units()
     total = 0
     for src in args:
+        if '--blocks' in sys.argv:
+            total += prune_blocks(src, units.values(), nu, apply)
+            continue
         path = pathlib.Path('src', src)
         text = path.read_text()
         new, dropped = prune(text)

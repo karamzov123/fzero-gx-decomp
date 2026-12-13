@@ -1,17 +1,17 @@
 #include "types.h"
-extern void fn_80056710(void *);
-extern void fn_800566F0(void *);
-extern void fn_8004AC58(void *);
+extern void LSC_LockCrs(void *);
+extern void LSC_UnlockCrs(void *);
+extern void ADXSTM_Stop(void *);
 
-extern u32 fn_800565FC(const char *, ...);
+extern u32 LSC_CallErrFunc(const char *, ...);
 
 
-u32 fn_80056730(u32 arg0, u32 arg1) {
+u32 LSC_SetLpFlg(u32 arg0, u32 arg1) {
     u32 v0;
     u32 t0;
     v0 = arg0;
     if (arg0 == 0) {
-    t0 = fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
+    t0 = LSC_CallErrFunc("E0003: Illigal parameter lsc=NULL\n");
     v0 = t0;
     } else {
     *(u8 *)((u8 *)v0 + 3) = arg1;
@@ -28,7 +28,7 @@ struct fn_8005676C_lbl_80188A78 {
 
 struct fn_8005676C_lbl_80188A78 lbl_80188A78;
 
-void fn_8005676C(void) {
+void LSC_CallStatFunc(void) {
     u32 v0;
     u32 t0;
     if (lbl_80188A78.unk_0 != 0) {
@@ -43,7 +43,7 @@ u32 fn_800567AC(u32 arg0) {
     u32 t0;
     v0 = arg0;
     if (arg0 == 0) {
-    t0 = fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
+    t0 = LSC_CallErrFunc("E0003: Illigal parameter lsc=NULL\n");
     v0 = t0;
     v0 = -1;
     } else {
@@ -53,16 +53,16 @@ u32 fn_800567AC(u32 arg0) {
 }
 
 
-u32 fn_800567EC(u32 arg0, u32 arg1) {
+u32 LSC_SetFlowLimit(u32 arg0, u32 arg1) {
     u32 v0;
     u32 t0, t1;
     v0 = arg0;
     if (arg0 == 0) {
-    t0 = fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
+    t0 = LSC_CallErrFunc("E0003: Illigal parameter lsc=NULL\n");
     v0 = t0;
     } else {
     if ((s32)arg1 < 0 || (s32)arg1 > (s32)*(u32 *)(v0 + 24)) {
-    t1 = fn_800565FC("E0010: Illigal parameter min=%d\n", arg1);
+    t1 = LSC_CallErrFunc("E0010: Illigal parameter min=%d\n", arg1);
     v0 = t1;
     } else {
     *(u32 *)((u8 *)v0 + 20) = arg1;
@@ -89,7 +89,7 @@ u32 fn_80056850(u32 arg0, u32 arg1) {
 
     v0 = arg0;
     if (arg0 == 0) {
-    fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
+    LSC_CallErrFunc("E0003: Illigal parameter lsc=NULL\n");
     v0 = 0;
     } else {
     tbl = (Table *)arg0;
@@ -99,7 +99,7 @@ u32 fn_80056850(u32 arg0, u32 arg1) {
     }
     }
     if (v3 == 16) {
-    fn_800565FC("E0012: Can not find stream ID =%d\n", arg1);
+    LSC_CallErrFunc("E0012: Can not find stream ID =%d\n", arg1);
     v0 = 0;
     } else {
     v0 = tbl->entries[v3].val;
@@ -124,7 +124,7 @@ int fn_80056950(Lsc950Table *tbl, int value) {
     int count;
 
     if (tbl == 0) {
-        fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
+        LSC_CallErrFunc("E0003: Illigal parameter lsc=NULL\n");
         return -1;
     }
 
@@ -135,7 +135,7 @@ int fn_80056950(Lsc950Table *tbl, int value) {
     }
 
     if (count == 16) {
-        fn_800565FC("E0012: Can not find stream ID =%d\n");
+        LSC_CallErrFunc("E0012: Can not find stream ID =%d\n");
         return -1;
     }
 
@@ -146,7 +146,7 @@ u32 fn_80056A50(s32 *arg0, s32 arg1) {
     s32 i;
 
     if (arg0 == 0) {
-        fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
+        LSC_CallErrFunc("E0003: Illigal parameter lsc=NULL\n");
         return 0;
     }
 
@@ -158,7 +158,7 @@ u32 fn_80056A50(s32 *arg0, s32 arg1) {
     }
 
     if (i == 16) {
-        fn_800565FC("E0012: Can not find stream ID =%d\n");
+        LSC_CallErrFunc("E0012: Can not find stream ID =%d\n");
         return 0;
     }
 
@@ -176,11 +176,11 @@ typedef struct {
 
 s32 fn_80056B50(Fn80056B50Data *arg0, s32 arg1) {
     if (arg0 == 0) {
-        fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
+        LSC_CallErrFunc("E0003: Illigal parameter lsc=NULL\n");
         return -1;
     }
     if (arg1 < 0 || arg1 >= (s32)arg0->count) {
-        fn_800565FC("E0009: Illigal parameter no=%d\n");
+        LSC_CallErrFunc("E0009: Illigal parameter no=%d\n");
         return -1;
     }
     arg1 = arg0->offset + arg1;
@@ -188,12 +188,12 @@ s32 fn_80056B50(Fn80056B50Data *arg0, s32 arg1) {
     return arg0->values[0];
 }
 
-u32 fn_80056BE0(u32 arg0) {
+u32 LSC_GetNumStm(u32 arg0) {
     u32 v0;
     u32 t0;
     v0 = arg0;
     if (arg0 == 0) {
-    t0 = fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
+    t0 = LSC_CallErrFunc("E0003: Illigal parameter lsc=NULL\n");
     v0 = t0;
     v0 = -1;
     } else {
@@ -202,13 +202,13 @@ u32 fn_80056BE0(u32 arg0) {
     return v0;
 }
 
-u32 fn_80056C20(u32 arg0) {
+u32 LSC_GetStat(u32 arg0) {
     u32 v0;
     u32 t0;
 
     v0 = arg0;
     if (arg0 == 0) {
-        t0 = fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
+        t0 = LSC_CallErrFunc("E0003: Illigal parameter lsc=NULL\n");
         v0 = t0;
         v0 = -1;
     } else {
@@ -217,7 +217,7 @@ u32 fn_80056C20(u32 arg0) {
     return v0;
 }
 
-extern void fn_80057494(void *);
+extern void lsc_ExecHndl(void *);
 
 typedef struct Fn80056C64_Lsc950Entry {
     s8 flag;
@@ -226,19 +226,19 @@ typedef struct Fn80056C64_Lsc950Entry {
 
 extern Fn80056C64_Lsc950Entry lsc_obj[16];
 
-void fn_80056C64(void) {
+void LSC_ExecServer(void) {
     u8 local[16];
     s32 i;
 
-    fn_80056710(local);
+    LSC_LockCrs(local);
     i = 0;
     do {
         if (lsc_obj[i].flag == 1) {
-            fn_80057494(&lsc_obj[i]);
+            lsc_ExecHndl(&lsc_obj[i]);
         }
         i++;
     } while (i < 0x10);
-    fn_800566F0(local);
+    LSC_UnlockCrs(local);
 }
 
 
@@ -258,16 +258,16 @@ typedef struct Fn80056CD0 {
 
 void fn_80056CD0(Fn80056CD0 *arg0) {
     if (arg0 == 0) {
-        fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
+        LSC_CallErrFunc("E0003: Illigal parameter lsc=NULL\n");
     } else if (arg0->flag1) {
         arg0->flag1 = 0;
         if (arg0->resource != 0 && arg0->flag2 == 1) {
-            fn_8004AC58((void *)arg0->resource);
+            ADXSTM_Stop((void *)arg0->resource);
             arg0->flag2 = 0;
         }
         arg0->field2c = 0;
         if (arg0 == 0) {
-            fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
+            LSC_CallErrFunc("E0003: Illigal parameter lsc=NULL\n");
         } else if (!arg0->flag1) {
             arg0->field1c = 0;
             arg0->field20 = 0;
@@ -345,7 +345,7 @@ typedef struct LSCObject {
 
 static inline void lsc_ResetEntries(LSCObject *lsc) {
     if (lsc == 0) {
-        fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
+        LSC_CallErrFunc("E0003: Illigal parameter lsc=NULL\n");
     } else if (lsc->state == 0) {
         lsc->write_position = 0;
         lsc->read_position = 0;
@@ -355,13 +355,13 @@ static inline void lsc_ResetEntries(LSCObject *lsc) {
 
 static inline void LSC_Stop(LSCObject *lsc) {
     if (lsc == 0) {
-        fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
+        LSC_CallErrFunc("E0003: Illigal parameter lsc=NULL\n");
         return;
     }
     if (lsc->state != 0) {
         lsc->state = 0;
         if (lsc->stream != 0 && lsc->reading == 1) {
-            fn_8004AC58(lsc->stream);
+            ADXSTM_Stop(lsc->stream);
             lsc->reading = 0;
         }
         lsc->file_sectors = 0;
@@ -373,10 +373,10 @@ static inline void LSC_Stop(LSCObject *lsc) {
 void LSC_Start(LSCObject *lsc) {
     s32 critical_state;
     if (lsc == 0) {
-        fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
+        LSC_CallErrFunc("E0003: Illigal parameter lsc=NULL\n");
         return;
     }
-    fn_80056710(&critical_state);
+    LSC_LockCrs(&critical_state);
     if (lsc->state != 0) {
         LSC_Stop(lsc);
     }
@@ -385,7 +385,7 @@ void LSC_Start(LSCObject *lsc) {
     } else {
         lsc->state = 1;
     }
-    fn_800566F0(&critical_state);
+    LSC_UnlockCrs(&critical_state);
 }
 
 typedef struct LSCObject_u1 {
@@ -410,25 +410,25 @@ typedef struct LSCObject_u1 {
     LSCStreamInfo stream_info[16];
 } LSCObject_u1;
 
-void fn_8005676C(void);
-s32 fn_80056E9C(LSCObject_u1 *lsc, const char *filename, void *directory, s32 offset, s32 sector_count);
+void LSC_CallStatFunc(void);
+s32 LSC_EntryFileRange(LSCObject_u1 *lsc, const char *filename, void *directory, s32 offset, s32 sector_count);
 unsigned long strlen(const char *str);
-s32 fn_8004AEE4(ADXStream *stream);
-s32 fn_8004AE78(ADXStream *stream);
-void fn_8004AD84(ADXStream *stream);
-void fn_8004B0EC(ADXStream *stream);
-void fn_8004B180(ADXStream *stream, const char *filename, void *directory, s32 offset, s32 sector_count);
-void fn_8004AC04(ADXStream *stream, s32 sector_count);
+s32 ADXSTM_GetStat(ADXStream *stream);
+s32 ADXSTM_Tell(ADXStream *stream);
+void ADXSTM_StopNw(ADXStream *stream);
+void ADXSTM_ReleaseFileNw(ADXStream *stream);
+void ADXSTM_BindFileNw(ADXStream *stream, const char *filename, void *directory, s32 offset, s32 sector_count);
+void ADXSTM_SetEos(ADXStream *stream, s32 sector_count);
 s32 fn_8004A550(ADXStream *stream, s32 minimum_size, s32 buffer_size);
-void fn_8004AE94(ADXStream *stream, s32 position);
-void fn_8004ADF4(ADXStream *stream);
+void ADXSTM_Seek(ADXStream *stream, s32 position);
+void ADXSTM_Start(ADXStream *stream);
 
 
 static inline LSCStreamInfo *lsc_GetWriteEntry(LSCObject_u1 *lsc) {
     return &lsc->stream_info[lsc->write_position];
 }
 
-s32 fn_80056E9C(LSCObject_u1 *lsc, const char *filename, void *directory, s32 offset, s32 sector_count) {
+s32 LSC_EntryFileRange(LSCObject_u1 *lsc, const char *filename, void *directory, s32 offset, s32 sector_count) {
     LSCStreamInfo *info;
     s32 stream_id;
     u32 *words;
@@ -436,14 +436,14 @@ s32 fn_80056E9C(LSCObject_u1 *lsc, const char *filename, void *directory, s32 of
     unsigned long filename_length;
 
     if (lsc == 0) {
-        fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
+        LSC_CallErrFunc("E0003: Illigal parameter lsc=NULL\n");
         return -1;
     }
     if (lsc->stream_count >= 16) {
         return -1;
     }
     if (filename == 0) {
-        fn_800565FC("E0011: Illigal parameter fname=%s\n", filename);
+        LSC_CallErrFunc("E0011: Illigal parameter fname=%s\n", filename);
         return -1;
     }
 
@@ -472,8 +472,8 @@ s32 fn_80056E9C(LSCObject_u1 *lsc, const char *filename, void *directory, s32 of
     return stream_id;
 }
 
-void fn_800570DC(u32 arg0, u32 arg1) {
-    fn_80056E9C((void *)arg0, (void *)arg1, 0, 0, (0x100000 - 1));
+void LSC_EntryFname(u32 arg0, u32 arg1) {
+    LSC_EntryFileRange((void *)arg0, (void *)arg1, 0, 0, (0x100000 - 1));
 }
 
 typedef struct {
@@ -481,33 +481,33 @@ typedef struct {
     int value;
 } Fn8005710CObject;
 
-void fn_8005710C(Fn8005710CObject *object, int value) {
+void LSC_SetStmHndl(Fn8005710CObject *object, int value) {
     object->value = value;
 }
 
 extern u32 memset(u32, u32, u32);
 
-u32 fn_80057114(u32 arg0) {
+u32 LSC_Destroy(u32 arg0) {
     u32 v0;
     u32 t0, t1, t2, t3;
     v0 = arg0;
     if (arg0 != 0) {
     if (arg0 == 0) {
-    t0 = fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
+    t0 = LSC_CallErrFunc("E0003: Illigal parameter lsc=NULL\n");
     v0 = t0;
     } else {
     if ((s8)*(u8 *)(arg0 + 1) != 0) {
     *(u8 *)((u8 *)arg0 + 1) = 0;
     v0 = *(u32 *)(arg0 + 40);
     if (v0 != 0 && (s32)*(u8 *)(arg0 + 2) == 1) {
-    fn_8004AC58((void *)v0);
+    ADXSTM_Stop((void *)v0);
     v0 = t1;
     *(u8 *)((u8 *)arg0 + 2) = 0;
     }
     v0 = 0;
     *(u32 *)((u8 *)arg0 + 44) = v0;
     if (arg0 == 0) {
-    t2 = fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
+    t2 = LSC_CallErrFunc("E0003: Illigal parameter lsc=NULL\n");
     v0 = t2;
     } else {
     if ((s8)*(u8 *)(arg0 + 1) == 0) {
@@ -570,21 +570,21 @@ static inline Fn800571EC_Entry *fn_800571EC_FindFree(void) {
     return entry;
 }
 
-Fn800571EC_Entry *fn_800571EC(Fn800571EC_Stream *stream) {
+Fn800571EC_Entry *LSC_Create(Fn800571EC_Stream *stream) {
     u8 lock[8];
     Fn800571EC_Entry *entry;
     s32 i;
 
     if (stream == NULL) {
-        fn_800565FC("E0001: Illigal parameter=sj (LSC_Create)\n");
+        LSC_CallErrFunc("E0001: Illigal parameter=sj (LSC_Create)\n");
         return NULL;
     }
 
-    fn_80056710(lock);
+    LSC_LockCrs(lock);
     entry = fn_800571EC_FindFree();
 
     if (entry == NULL) {
-        fn_800565FC("E0002: Not enough instance (LSC_Create)\n");
+        LSC_CallErrFunc("E0002: Not enough instance (LSC_Create)\n");
     } else {
         entry->unk_8 = stream;
         entry->unk_1 = 0;
@@ -595,6 +595,6 @@ Fn800571EC_Entry *fn_800571EC(Fn800571EC_Stream *stream) {
         }
         entry->unk_0 = 1;
     }
-    fn_800566F0(lock);
+    LSC_UnlockCrs(lock);
     return entry;
 }

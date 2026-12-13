@@ -2,6 +2,9 @@
 #include "types.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
+#if VERSION == VERSION_PAL
+#include "dol/av_display.h"
+#endif
 
 typedef struct {
     u8 pad[0x34];
@@ -46,7 +49,7 @@ extern void fn_800721FC(f32, f32, f32, f32);
 extern u32 fn_80072BD0(u32);
 extern u32 fn_800728A8(s32, s32, s32, s32);
 extern u32 GXSetAlphaCompare(u32, u32, u32, u32, u32);
-extern u32 fn_80037D40(u32, u32);
+extern u32 GXSetDstAlpha(u32, u32);
 extern void fn_80007A44(void);
 extern void fn_8006CDFC(GXColor);
 extern void fn_8006CE1C(f32);
@@ -57,7 +60,7 @@ extern void *memset(void *, int, u32);
 extern void *memcpy(void *, const void *, u32);
 extern s32 DVDOpen(char *, DVDFileInfo *);
 extern void *OSAllocFromArenaHi(u32, u32);
-extern void fn_8000DD68(void *);
+extern void OSSetStringTable(void *);
 extern s32 DVDClose(DVDFileInfo *);
 extern u32 PADInit(void);
 extern u32 PADSetAnalogMode(u32);
@@ -79,6 +82,53 @@ u8 fn_800058D8(void);
 void fn_8000591C(void);
 void fn_80005A08(void);
 
+#if VERSION == VERSION_PAL
+typedef struct RenderMode {
+    u32 viTVmode;
+    u16 fbWidth;
+    u16 efbHeight;
+    u16 xfbHeight;
+    u16 viXOrigin;
+    u16 viYOrigin;
+    u16 viWidth;
+    u16 viHeight;
+    u32 xFBmode;
+    u8 field_rendering;
+    u8 aa;
+    u8 sample_pattern[12][2];
+    u8 vfilter[7];
+} RenderMode;
+
+extern RenderMode GXNtsc480IntDf;
+extern RenderMode GXNtsc480Prog;
+extern RenderMode GXMpal480IntDf;
+extern RenderMode GXPal528IntDf;
+extern RenderMode GXEurgb60Hz480IntDf;
+extern RenderMode *lbl_801A6CF4;
+extern RenderMode lbl_8019E150;
+
+extern u32 OSGetEuRgb60Mode(void);
+extern void OSSetEuRgb60Mode(u32);
+extern void OSPanic(const char *, int, const char *, ...);
+extern s32 VIGetTvFormat(void);
+extern void VIConfigure(RenderMode *);
+extern void VIFlush(void);
+extern void VIWaitForRetrace(void);
+extern void GXAdjustForOverscan(RenderMode *, RenderMode *, u16, u16);
+extern f32 GXGetYScaleFactor(u16, u16);
+extern u32 GXSetDispCopyYScale(f32);
+extern void GXCopyDisp(void *, u8);
+extern void GXSetViewport(f32, f32, f32, f32, f32, f32);
+extern void GXSetCopyFilter(u8, u8 (*)[2], u8, u8 *);
+extern void fn_80074188(u32, u32, u32, u32);
+extern void fn_8007423C(u32, u32, u32, u32);
+extern void fn_800743C4(s32, u32);
+
+void initVideoMode(void);
+void adjustFor60Hz(void);
+void adjustFor50Hz(void);
+#endif
+
 u32 lbl_801A63C0 = 1;
 
 u8 *lbl_801A66CC;
@@ -91,6 +141,9 @@ u8 lbl_801A66BA;
 u8 lbl_801A66B9;
 u8 lbl_801A66B8;
 u32 lbl_801A66B4;
+#if VERSION == VERSION_PAL
+u32 savedEuRgb60Mode; /* the console's setting, read before the game turns it off */
+#endif
 u8 lbl_801A66B0[4];
 u8 lbl_801A66AC;
 u32 lbl_801A66A8;
@@ -179,10 +232,15 @@ void fn_80005738(void) {
     fn_80072BD0(1);
     fn_800728A8(1, 4, 5, 0);
     GXSetAlphaCompare(4, 0, 0, 4, 0);
-    fn_80037D40(0, 0);
+    GXSetDstAlpha(0, 0);
     fn_80007A44();
     fn_8006CDFC(color);
     fn_8006CE1C(0.0f);
+#if VERSION == VERSION_PAL
+    savedEuRgb60Mode = OSGetEuRgb60Mode();
+    OSSetEuRgb60Mode(0);
+    initVideoMode();
+#endif
 }
 
 void fn_800057CC(void) {
@@ -214,7 +272,7 @@ void fn_80005858(void) {
         size = (info.size + 0x1f) & ~0x1f;
         buffer = OSAllocFromArenaHi(size, 0x20);
         if (fn_80006354((DVDFileInfo *)&info, buffer, size, 0)) {
-            fn_8000DD68(buffer);
+            OSSetStringTable(buffer);
         }
         DVDClose((DVDFileInfo *)&info);
     }
@@ -262,3 +320,54 @@ void fn_8000591C(void) {
     entry();
 }
 
+#if VERSION == VERSION_PAL
+void initVideoMode(void) {
+    switch (VIGetTvFormat()) {
+    case 0:
+        lbl_801A6CF4 = OSGetProgressiveMode() ? &GXNtsc480Prog : &GXNtsc480IntDf;
+        adjustFor60Hz();
+        break;
+    case 2:
+        lbl_801A6CF4 = &GXMpal480IntDf;
+        adjustFor60Hz();
+        break;
+    case 1:
+    case 5:
+        if (OSGetEuRgb60Mode() == 1) {
+            lbl_801A6CF4 = &GXEurgb60Hz480IntDf;
+            adjustFor60Hz();
+        } else {
+            lbl_801A6CF4 = &GXPal528IntDf;
+            adjustFor50Hz();
+        }
+        break;
+    default:
+        OSPanic("mainmain.c", 414, "init_system: invalid TV format\n");
+        break;
+    }
+
+    lbl_801A6CF4 = &lbl_8019E150;
+    fn_8007423C(0, 0, lbl_801A6CF4->fbWidth, lbl_801A6CF4->efbHeight);
+    fn_800743C4(lbl_801A6CF4->fbWidth, lbl_801A6CF4->xfbHeight);
+    GXSetDispCopyYScale(GXGetYScaleFactor(lbl_801A6CF4->efbHeight, lbl_801A6CF4->xfbHeight));
+    GXCopyDisp((void *)lbl_801A6D30->frameBuffers[0], 1);
+    GXCopyDisp((void *)lbl_801A6D30->frameBuffers[1], 0);
+    GXCopyDisp((void *)lbl_801A6D30->frameBuffers[0], 0);
+    VIConfigure(lbl_801A6CF4);
+    VIWaitForRetrace();
+    VIWaitForRetrace();
+    VIFlush();
+    GXSetViewport(0.0f, 0.0f, lbl_801A6CF4->fbWidth, lbl_801A6CF4->efbHeight, 0.0f, 1.0f);
+    fn_80074188(0, 0, lbl_801A6CF4->fbWidth, lbl_801A6CF4->efbHeight);
+    GXSetCopyFilter(lbl_801A6CF4->aa, lbl_801A6CF4->sample_pattern, 1, lbl_801A6CF4->vfilter);
+}
+
+void adjustFor60Hz(void) {
+    GXAdjustForOverscan(lbl_801A6CF4, &lbl_8019E150, 0, 16);
+}
+
+void adjustFor50Hz(void) {
+    GXAdjustForOverscan(lbl_801A6CF4, &lbl_8019E150, 0, 0);
+    lbl_8019E150.efbHeight = 448;
+}
+#endif

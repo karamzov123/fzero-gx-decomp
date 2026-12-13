@@ -31,9 +31,9 @@
     "bindings": {
       "ADXB_Create": "ADXB_Create",
       "ADXPD_Create": "ADXPD_Create",
-      "ADXPD_Destroy": "fn_8004E278",
-      "adxb_DefAddWr": "fn_80045F58",
-      "adxb_DefGetWr": "fn_80045F74",
+      "ADXPD_Destroy": "ADXPD_Destroy",
+      "adxb_DefAddWr": "adxb_DefAddWr",
+      "adxb_DefGetWr": "adxb_DefGetWr",
       "adxb_obj": "lbl_8017A29C",
       "memset": "memset"
     },
@@ -203,12 +203,12 @@
   },
   "ADXF_ExecServer": {
     "bindings": {
-      "ADXCRS_Lock": "fn_80046738",
-      "ADXCRS_Unlock": "fn_80046718",
+      "ADXCRS_Lock": "ADXCRS_Lock",
+      "ADXCRS_Unlock": "ADXCRS_Unlock",
       "ADXF_ExecServer": "ADXF_ExecServer",
       "ADXF_Ocbi": "fn_8004F7F8",
-      "ADXSTM_GetStat": "fn_8004AEE4",
-      "ADXSTM_Tell": "fn_8004AE78",
+      "ADXSTM_GetStat": "ADXSTM_GetStat",
+      "ADXSTM_Tell": "ADXSTM_Tell",
       "adxf_obj": "lbl_80186B68",
       "adxf_ocbi_fg": "lbl_80186764"
     },
@@ -238,7 +238,7 @@
   "ADXPD_Create": {
     "bindings": {
       "ADXPD_Create": "ADXPD_Create",
-      "ADX_GetCoefficient": "fn_80046D94",
+      "ADX_GetCoefficient": "ADX_GetCoefficient",
       "adxpd_obj": "lbl_8017E5BC",
       "memset": "memset"
     },
@@ -268,8 +268,8 @@
   "ADXPD_ExecHndl": {
     "bindings": {
       "ADXPD_ExecHndl": "ADXPD_ExecHndl",
-      "ADX_DecodeMono4": "fn_8004F55C",
-      "ADX_DecodeSte4": "fn_8004EFA8",
+      "ADX_DecodeMono4": "ADX_DecodeMono4",
+      "ADX_DecodeSte4": "ADX_DecodeSte4",
       "adxpd_internal_error": "lbl_8017E5B8"
     },
     "changes": [],
@@ -297,7 +297,7 @@
   },
   "ADXSJE_ExecServer": {
     "bindings": {
-      "ADXSJE_ExecHndl": "fn_800478C0",
+      "ADXSJE_ExecHndl": "ADXSJE_ExecHndl",
       "ADXSJE_ExecServer": "ADXSJE_ExecServer",
       "adxsje_obj": "lbl_8017BF78"
     },
@@ -366,9 +366,9 @@
   },
   "ADXSTM_ExecServer": {
     "bindings": {
-      "ADXSTMF_ExecHndl": "fn_8004A5F4",
+      "ADXSTMF_ExecHndl": "ADXSTMF_ExecHndl",
       "ADXSTM_ExecServer": "ADXSTM_ExecServer",
-      "SVM_TestAndSet": "fn_80058A40",
+      "SVM_TestAndSet": "SVM_TestAndSet",
       "adxstmf_execsvr_flg": "lbl_8017D6FC",
       "adxstmf_obj": "lbl_8017D708"
     },
@@ -450,20 +450,20 @@
   },
   "ADXT_Finish": {
     "bindings": {
-      "ADXCRS_Lock": "fn_80046738",
-      "ADXCRS_Unlock": "fn_80046718",
-      "ADXERR_Finish": "fn_80047578",
+      "ADXCRS_Lock": "ADXCRS_Lock",
+      "ADXCRS_Unlock": "ADXCRS_Unlock",
+      "ADXERR_Finish": "ADXERR_Finish",
       "ADXF_Finish": "fn_8004F6B0",
-      "ADXRNA_Finish": "fn_8004EF68",
-      "ADXSJD_Finish": "fn_800424B8",
-      "ADXSTM_Finish": "fn_8004B79C",
+      "ADXRNA_Finish": "ADXRNA_Finish",
+      "ADXSJD_Finish": "ADXSJD_Finish",
+      "ADXSTM_Finish": "ADXSTM_Finish",
       "ADXT_Finish": "ADXT_Finish",
-      "LSC_Finish": "fn_80057378",
-      "SJMEM_Finish": "fn_80057CC4",
-      "SJRBF_Finish": "fn_80058630",
-      "SJUNI_Finish": "fn_8005870C",
-      "SVM_DelCbSvr": "fn_800592E0",
-      "SVM_Finish": "fn_80058B54",
+      "LSC_Finish": "LSC_Finish",
+      "SJMEM_Finish": "SJMEM_Finish",
+      "SJRBF_Finish": "SJRBF_Finish",
+      "SJUNI_Finish": "SJUNI_Finish",
+      "SVM_DelCbSvr": "SVM_DelCbSvr",
+      "SVM_Finish": "SVM_Finish",
       "lbl_80178CA8": "lbl_80178CA8"
     },
     "changes": [],
@@ -493,17 +493,17 @@
   },
   "ADXT_InsertHdrSfa": {
     "bindings": {
-      "ADXSJE_Create": "fn_80047C94",
-      "ADXSJE_Destroy": "fn_80047C08",
+      "ADXSJE_Create": "ADXSJE_Create",
+      "ADXSJE_Destroy": "ADXSJE_Destroy",
       "ADXSJE_ExecServer": "ADXSJE_ExecServer",
-      "ADXSJE_Finish": "fn_800482B8",
-      "ADXSJE_Init": "fn_800482FC",
-      "ADXSJE_SetConfigSfa": "fn_80047ADC",
+      "ADXSJE_Finish": "ADXSJE_Finish",
+      "ADXSJE_Init": "ADXSJE_Init",
+      "ADXSJE_SetConfigSfa": "ADXSJE_SetConfigSfa",
       "ADXSJE_Start": "ADXSJE_Start",
-      "ADXSJE_Stop": "fn_80047AF8",
+      "ADXSJE_Stop": "ADXSJE_Stop",
       "ADXT_InsertHdrSfa": "ADXT_InsertHdrSfa",
-      "SJMEM_Create": "fn_80057B9C",
-      "SJRBF_Create": "fn_80058498",
+      "SJMEM_Create": "SJMEM_Create",
+      "SJRBF_Create": "SJRBF_Create",
       "adxt_dmybuf": "lbl_8017B160",
       "adxt_hdbuf": "lbl_8017B1A0",
       "memcpy": "memcpy"
@@ -533,11 +533,11 @@
   },
   "ADXT_Pause": {
     "bindings": {
-      "ADXCRS_Lock": "fn_80046738",
-      "ADXCRS_Unlock": "fn_80046718",
-      "ADXERR_CallErrFunc1": "fn_800474E4",
-      "ADXRNA_SetPlaySw": "fn_8004EEA4",
-      "ADXT_GetTime": "fn_8004C164",
+      "ADXCRS_Lock": "ADXCRS_Lock",
+      "ADXCRS_Unlock": "ADXCRS_Unlock",
+      "ADXERR_CallErrFunc1": "ADXERR_CallErrFunc1",
+      "ADXRNA_SetPlaySw": "ADXRNA_SetPlaySw",
+      "ADXT_GetTime": "ADXT_GetTime",
       "ADXT_Pause": "ADXT_Pause",
       "__cvt_fp2unsigned": "__cvt_fp2unsigned",
       "adxt_pause_error": "lbl_80090A58",
@@ -570,9 +570,9 @@
   },
   "ADXT_SetOutPan": {
     "bindings": {
-      "ADXERR_CallErrFunc1": "fn_800474E4",
-      "ADXRNA_SetOutPan": "fn_8004EDC4",
-      "ADXSJD_GetDefPan": "fn_80041460",
+      "ADXERR_CallErrFunc1": "ADXERR_CallErrFunc1",
+      "ADXRNA_SetOutPan": "ADXRNA_SetOutPan",
+      "ADXSJD_GetDefPan": "ADXSJD_GetDefPan",
       "ADXT_SetOutPan": "ADXT_SetOutPan",
       "adxt_set_pan_channel_error": "lbl_80090EDC",
       "adxt_set_pan_error": "lbl_80090EB0"
@@ -602,14 +602,14 @@
   },
   "ADXT_Stop": {
     "bindings": {
-      "ADXAMP_Stop": "fn_80046510",
-      "ADXCRS_Lock": "fn_80046738",
-      "ADXCRS_Unlock": "fn_80046718",
-      "ADXERR_CallErrFunc1": "fn_800474E4",
-      "ADXRNA_SetPlaySw": "fn_8004EEA4",
-      "ADXRNA_SetTransSw": "fn_8004EEC4",
-      "ADXSJD_Stop": "fn_800420F4",
-      "ADXSTM_ReleaseFileNw": "fn_8004B0EC",
+      "ADXAMP_Stop": "ADXAMP_Stop",
+      "ADXCRS_Lock": "ADXCRS_Lock",
+      "ADXCRS_Unlock": "ADXCRS_Unlock",
+      "ADXERR_CallErrFunc1": "ADXERR_CallErrFunc1",
+      "ADXRNA_SetPlaySw": "ADXRNA_SetPlaySw",
+      "ADXRNA_SetTransSw": "ADXRNA_SetTransSw",
+      "ADXSJD_Stop": "ADXSJD_Stop",
+      "ADXSTM_ReleaseFileNw": "ADXSTM_ReleaseFileNw",
       "ADXT_Stop": "ADXT_Stop",
       "LSC_Stop": "fn_80056CD0",
       "adxt_stop_error": "lbl_80090FC4"
@@ -722,15 +722,15 @@
   },
   "AXRNA_Finish": {
     "bindings": {
-      "AXFreeVoice": "fn_80020ABC",
+      "AXFreeVoice": "AXFreeVoice",
       "AXRNA_Finish": "AXRNA_Finish",
       "AXRNA_SetPlaySw": "fn_8005B0C4",
       "AXRNA_SetTransSw": "fn_8005B264",
-      "GCRNA_LockCs": "fn_8005A648",
-      "GCRNA_UnlockCs": "fn_8005A628",
-      "MIXReleaseChannel": "fn_80026D70",
-      "RNARES_Destroy": "fn_8005BE98",
-      "RNARES_Finish": "fn_8005BFB4",
+      "GCRNA_LockCs": "GCRNA_LockCs",
+      "GCRNA_UnlockCs": "GCRNA_UnlockCs",
+      "MIXReleaseChannel": "MIXReleaseChannel",
+      "RNARES_Destroy": "RNARES_Destroy",
+      "RNARES_Finish": "RNARES_Finish",
       "axrna_init_cnt": "lbl_80190C78",
       "axrna_obj": "lbl_80191D4C",
       "memset": "memset"
@@ -761,9 +761,9 @@
   "AXRNA_SetOutPan": {
     "bindings": {
       "AXRNA_SetOutPan": "AXRNA_SetOutPan",
-      "GCRNA_LockCs": "fn_8005A648",
-      "GCRNA_UnlockCs": "fn_8005A628",
-      "MIXSetPan": "fn_80026EE0",
+      "GCRNA_LockCs": "GCRNA_LockCs",
+      "GCRNA_UnlockCs": "GCRNA_UnlockCs",
+      "MIXSetPan": "MIXSetPan",
       "axrna_pan_tbl": "lbl_8013255C"
     },
     "changes": [],
@@ -1122,11 +1122,11 @@
   "LSC_Start": {
     "bindings": {
       "@40": "@40",
-      "ADXSTM_Stop": "fn_8004AC58",
-      "LSC_CallErrFunc": "fn_800565FC",
-      "LSC_LockCrs": "fn_80056710",
+      "ADXSTM_Stop": "ADXSTM_Stop",
+      "LSC_CallErrFunc": "LSC_CallErrFunc",
+      "LSC_LockCrs": "LSC_LockCrs",
       "LSC_Start": "LSC_Start",
-      "LSC_UnlockCrs": "fn_800566F0"
+      "LSC_UnlockCrs": "LSC_UnlockCrs"
     },
     "changes": [],
     "corrections": [],
@@ -1350,7 +1350,7 @@
   "RNARES_Create": {
     "bindings": {
       "@35": "@35",
-      "RNAERR_CallErrFunc": "fn_8005A5BC",
+      "RNAERR_CallErrFunc": "RNAERR_CallErrFunc",
       "RNARES_Create": "RNARES_Create",
       "rnares_obj": "lbl_80192BE4"
     },
@@ -1412,7 +1412,7 @@
       "memset": "memset",
       "svm_err_func": "lbl_8018FF60",
       "svmerr_msg": "lbl_8018FEE0",
-      "vsprintf": "fn_8008077C"
+      "vsprintf": "vsprintf"
     },
     "changes": [],
     "corrections": [],
@@ -1452,7 +1452,7 @@
       "TRKReadBuffer1_ui64": "TRKReadBuffer1_ui64",
       "TRKReadBuffer_ui32": "TRKReadBuffer_ui32",
       "TRK_fill_mem": "TRK_fill_mem",
-      "TRK_memcpy": "fn_800035C0",
+      "TRK_memcpy": "TRK_memcpy",
       "gTRKBigEndian": "gTRKBigEndian"
     },
     "changes": [],
@@ -1485,7 +1485,7 @@
       "GetFontCode": "GetFontCode",
       "TRKAppendBuffer1_ui64": "TRKAppendBuffer1_ui64",
       "TRKAppendBuffer_ui32": "TRKAppendBuffer_ui32",
-      "TRK_memcpy": "fn_800035C0",
+      "TRK_memcpy": "TRK_memcpy",
       "gTRKBigEndian": "gTRKBigEndian"
     },
     "changes": [],
@@ -1517,7 +1517,7 @@
       "GXInitTexObj": "GXInitTexObj",
       "GetFontCode": "GetFontCode",
       "TRKAppendBuffer_ui32": "TRKAppendBuffer_ui32",
-      "TRK_memcpy": "fn_800035C0",
+      "TRK_memcpy": "TRK_memcpy",
       "gTRKBigEndian": "gTRKBigEndian"
     },
     "changes": [],
@@ -1550,23 +1550,23 @@
       "GXInitLightDistAttn": "GXInitLightDistAttn",
       "GXInitTexObj": "GXInitTexObj",
       "GetFontCode": "GetFontCode",
-      "TRKAcquireMutex": "fn_8008AF48",
+      "TRKAcquireMutex": "TRKAcquireMutex",
       "TRKAppendBuffer": "TRKAppendBuffer",
       "TRKAppendBuffer1_ui64": "TRKAppendBuffer1_ui64",
       "TRKAppendBuffer_ui32": "TRKAppendBuffer_ui32",
       "TRKAppendBuffer_ui8": "TRKAppendBuffer_ui8",
       "TRKGetNextEvent": "TRKGetNextEvent",
       "TRKInitializeMessageBuffers": "TRKInitializeMessageBuffers",
-      "TRKInitializeMutex": "fn_8008AF50",
+      "TRKInitializeMutex": "TRKInitializeMutex",
       "TRKNubMainLoop": "TRKNubMainLoop",
       "TRKPostEvent": "TRKPostEvent",
       "TRKReadBuffer": "TRKReadBuffer",
       "TRKReadBuffer1_ui64": "TRKReadBuffer1_ui64",
       "TRKReadBuffer_ui32": "TRKReadBuffer_ui32",
       "TRKReadBuffer_ui8": "TRKReadBuffer_ui8",
-      "TRKReleaseMutex": "fn_8008AF40",
+      "TRKReleaseMutex": "TRKReleaseMutex",
       "TRK_fill_mem": "TRK_fill_mem",
-      "TRK_memcpy": "fn_800035C0",
+      "TRK_memcpy": "TRK_memcpy",
       "__GXDefaultTexRegionCallback": "__GXDefaultTexRegionCallback",
       "gTRKBigEndian": "gTRKBigEndian",
       "gTRKMsgBufs": "lbl_801A36E8"
@@ -1600,7 +1600,7 @@
       "GXInitLightDistAttn": "GXInitLightDistAttn",
       "GXInitTexObj": "GXInitTexObj",
       "GetFontCode": "GetFontCode",
-      "TRKAcquireMutex": "fn_8008AF48",
+      "TRKAcquireMutex": "TRKAcquireMutex",
       "TRKAppendBuffer1_ui64": "TRKAppendBuffer1_ui64",
       "TRKAppendBuffer_ui32": "TRKAppendBuffer_ui32",
       "TRKGetNextEvent": "TRKGetNextEvent",
@@ -1608,9 +1608,9 @@
       "TRKPostEvent": "TRKPostEvent",
       "TRKReadBuffer1_ui64": "TRKReadBuffer1_ui64",
       "TRKReadBuffer_ui32": "TRKReadBuffer_ui32",
-      "TRKReleaseMutex": "fn_8008AF40",
+      "TRKReleaseMutex": "TRKReleaseMutex",
       "TRK_fill_mem": "TRK_fill_mem",
-      "TRK_memcpy": "fn_800035C0",
+      "TRK_memcpy": "TRK_memcpy",
       "gTRKEventQueue": "lbl_801A36B8"
     },
     "changes": [],
@@ -1642,22 +1642,22 @@
       "GXInitLightDistAttn": "GXInitLightDistAttn",
       "GXInitTexObj": "GXInitTexObj",
       "GetFontCode": "GetFontCode",
-      "TRKAcquireMutex": "fn_8008AF48",
+      "TRKAcquireMutex": "TRKAcquireMutex",
       "TRKAppendBuffer": "TRKAppendBuffer",
       "TRKAppendBuffer1_ui64": "TRKAppendBuffer1_ui64",
       "TRKAppendBuffer_ui32": "TRKAppendBuffer_ui32",
       "TRKGetNextEvent": "TRKGetNextEvent",
       "TRKInitializeMessageBuffers": "TRKInitializeMessageBuffers",
-      "TRKInitializeMutex": "fn_8008AF50",
+      "TRKInitializeMutex": "TRKInitializeMutex",
       "TRKNubMainLoop": "TRKNubMainLoop",
       "TRKPostEvent": "TRKPostEvent",
       "TRKReadBuffer": "TRKReadBuffer",
       "TRKReadBuffer1_ui64": "TRKReadBuffer1_ui64",
       "TRKReadBuffer_ui32": "TRKReadBuffer_ui32",
       "TRKReadBuffer_ui8": "TRKReadBuffer_ui8",
-      "TRKReleaseMutex": "fn_8008AF40",
+      "TRKReleaseMutex": "TRKReleaseMutex",
       "TRK_fill_mem": "TRK_fill_mem",
-      "TRK_memcpy": "fn_800035C0",
+      "TRK_memcpy": "TRK_memcpy",
       "__GXDefaultTexRegionCallback": "__GXDefaultTexRegionCallback",
       "gTRKBigEndian": "gTRKBigEndian",
       "gTRKMsgBufs": "lbl_801A36E8"
@@ -1730,15 +1730,15 @@
       "Decode": "Decode",
       "GXInitTexObj": "GXInitTexObj",
       "GetFontCode": "GetFontCode",
-      "TRKAcquireMutex": "fn_8008AF48",
+      "TRKAcquireMutex": "TRKAcquireMutex",
       "TRKAppendBuffer1_ui64": "TRKAppendBuffer1_ui64",
       "TRKAppendBuffer_ui32": "TRKAppendBuffer_ui32",
       "TRKNubMainLoop": "TRKNubMainLoop",
       "TRKPostEvent": "TRKPostEvent",
       "TRKReadBuffer1_ui64": "TRKReadBuffer1_ui64",
       "TRKReadBuffer_ui32": "TRKReadBuffer_ui32",
-      "TRKReleaseMutex": "fn_8008AF40",
-      "TRK_memcpy": "fn_800035C0",
+      "TRKReleaseMutex": "TRKReleaseMutex",
+      "TRK_memcpy": "TRK_memcpy",
       "gTRKEventQueue": "lbl_801A36B8"
     },
     "changes": [],
@@ -1782,7 +1782,7 @@
       "TRKReadBuffer_ui32": "TRKReadBuffer_ui32",
       "TRKReadBuffer_ui8": "TRKReadBuffer_ui8",
       "TRK_fill_mem": "TRK_fill_mem",
-      "TRK_memcpy": "fn_800035C0",
+      "TRK_memcpy": "TRK_memcpy",
       "gTRKBigEndian": "gTRKBigEndian"
     },
     "changes": [],
@@ -1818,7 +1818,7 @@
       "TRKNubMainLoop": "TRKNubMainLoop",
       "TRKReadBuffer1_ui64": "TRKReadBuffer1_ui64",
       "TRKReadBuffer_ui32": "TRKReadBuffer_ui32",
-      "TRK_memcpy": "fn_800035C0",
+      "TRK_memcpy": "TRK_memcpy",
       "gTRKBigEndian": "gTRKBigEndian"
     },
     "changes": [],
@@ -1853,7 +1853,7 @@
       "TRKAppendBuffer_ui32": "TRKAppendBuffer_ui32",
       "TRKNubMainLoop": "TRKNubMainLoop",
       "TRKReadBuffer_ui32": "TRKReadBuffer_ui32",
-      "TRK_memcpy": "fn_800035C0",
+      "TRK_memcpy": "TRK_memcpy",
       "gTRKBigEndian": "gTRKBigEndian"
     },
     "changes": [],
@@ -1896,7 +1896,7 @@
       "TRKReadBuffer_ui32": "TRKReadBuffer_ui32",
       "TRKReadBuffer_ui8": "TRKReadBuffer_ui8",
       "TRK_fill_mem": "TRK_fill_mem",
-      "TRK_memcpy": "fn_800035C0",
+      "TRK_memcpy": "TRK_memcpy",
       "gTRKBigEndian": "gTRKBigEndian"
     },
     "changes": [],
@@ -1999,7 +1999,7 @@
       "DSPReadMailFromDSP": "DSPReadMailFromDSP",
       "DSPSendMailToDSP": "DSPSendMailToDSP",
       "__DSP_boot_task": "__DSP_boot_task",
-      "__DSP_debug_printf": "fn_80028F50"
+      "__DSP_debug_printf": "__DSP_debug_printf"
     },
     "changes": [],
     "corrections": [],
@@ -2026,7 +2026,7 @@
     "bindings": {
       "Decode": "Decode",
       "GXGetFifoPtrs": "GXGetFifoPtrs",
-      "GXGetTexObjFmt": "fn_80036104",
+      "GXGetTexObjFmt": "GXGetTexObjFmt",
       "GXInitLightDistAttn": "GXInitLightDistAttn",
       "GXInitTexObj": "GXInitTexObj",
       "GetFontCode": "GetFontCode",
@@ -2291,8 +2291,8 @@
       "__num2dec_internal": "__num2dec_internal",
       "__strtoul": "__strtoul",
       "__strtoull": "__strtoull",
-      "__timesdec": "fn_8007E69C",
-      "__two_exp": "fn_8007CF18",
+      "__timesdec": "__timesdec",
+      "__two_exp": "__two_exp",
       "adxsjd_get_wr": "adxsjd_get_wr",
       "adxt_eos_entry": "adxt_eos_entry",
       "adxt_set_outpan": "adxt_set_outpan",
@@ -2392,10 +2392,10 @@
       "fflush": "fflush",
       "floor": "floor",
       "fopen": "fopen",
-      "free": "fn_8007A150",
+      "free": "free",
       "is_utf8_complete": "is_utf8_complete",
       "ldexp": "ldexp",
-      "malloc": "fn_8007A1C0",
+      "malloc": "malloc",
       "mbtowc": "mbtowc",
       "memmove": "memmove",
       "mfCiClose": "mfCiClose",
@@ -2919,8 +2919,8 @@
       "__num2dec_internal": "__num2dec_internal",
       "__strtoul": "__strtoul",
       "__strtoull": "__strtoull",
-      "__timesdec": "fn_8007E69C",
-      "__two_exp": "fn_8007CF18",
+      "__timesdec": "__timesdec",
+      "__two_exp": "__two_exp",
       "__va_arg": "__va_arg",
       "adxsjd_get_wr": "adxsjd_get_wr",
       "adxt_eos_entry": "adxt_eos_entry",
@@ -3019,8 +3019,8 @@
       "__num2dec_internal": "__num2dec_internal",
       "__strtoul": "__strtoul",
       "__strtoull": "__strtoull",
-      "__timesdec": "fn_8007E69C",
-      "__two_exp": "fn_8007CF18",
+      "__timesdec": "__timesdec",
+      "__two_exp": "__two_exp",
       "__va_arg": "__va_arg",
       "adxsjd_get_wr": "adxsjd_get_wr",
       "adxt_eos_entry": "adxt_eos_entry",
@@ -3295,9 +3295,9 @@
   },
   "adxsjd_get_wr": {
     "bindings": {
-      "ADXB_GetNumChan": "fn_80045588",
-      "ADXB_GetPcmBuf": "fn_800455A4",
-      "SJRBF_GetBufPtr": "fn_80057DB0",
+      "ADXB_GetNumChan": "ADXB_GetNumChan",
+      "ADXB_GetPcmBuf": "ADXB_GetPcmBuf",
+      "SJRBF_GetBufPtr": "SJRBF_GetBufPtr",
       "adxsjd_get_wr": "adxsjd_get_wr"
     },
     "changes": [],
@@ -3325,10 +3325,10 @@
   },
   "adxt_eos_entry": {
     "bindings": {
-      "ADXSJD_GetLpStartOfst": "fn_80041578",
-      "ADXSJD_SetTrapNumSmpl": "fn_800416DC",
-      "ADXSTM_Seek": "fn_8004AE94",
-      "ADXSTM_SetEos": "fn_8004AC04",
+      "ADXSJD_GetLpStartOfst": "ADXSJD_GetLpStartOfst",
+      "ADXSJD_SetTrapNumSmpl": "ADXSJD_SetTrapNumSmpl",
+      "ADXSTM_Seek": "ADXSTM_Seek",
+      "ADXSTM_SetEos": "ADXSTM_SetEos",
       "adxt_eos_entry": "adxt_eos_entry"
     },
     "changes": [],
@@ -3356,9 +3356,9 @@
   },
   "adxt_set_outpan": {
     "bindings": {
-      "ADXRNA_SetOutPan": "fn_8004EDC4",
-      "ADXSJD_GetDefPan": "fn_80041460",
-      "ADXSJD_GetNumChan": "fn_80041660",
+      "ADXRNA_SetOutPan": "ADXRNA_SetOutPan",
+      "ADXSJD_GetDefPan": "ADXSJD_GetDefPan",
+      "ADXSJD_GetNumChan": "ADXSJD_GetNumChan",
       "adxt_set_outpan": "adxt_set_outpan"
     },
     "changes": [],
@@ -3511,7 +3511,7 @@
   },
   "axrna_voice_drop": {
     "bindings": {
-      "MIXReleaseChannel": "fn_80026D70",
+      "MIXReleaseChannel": "MIXReleaseChannel",
       "axrna_obj": "lbl_80191D4C",
       "axrna_voice_drop": "axrna_voice_drop"
     },
@@ -3617,7 +3617,7 @@
       "axrna_voice_drop": "axrna_voice_drop",
       "cvFsExecServer": "cvFsExecServer",
       "deallocate_from_fixed_pools": "deallocate_from_fixed_pools",
-      "deallocate_from_var_pools": "fn_8007A710",
+      "deallocate_from_var_pools": "deallocate_from_var_pools",
       "exit": "exit",
       "fclose": "fclose",
       "fflush": "fflush",
@@ -3785,17 +3785,17 @@
       "SVM_CallErr": "SVM_CallErr",
       "__begin_critical_region": "__begin_critical_region",
       "__end_critical_region": "__end_critical_region",
-      "__find_unopened_file": "fn_8007B2A8",
-      "__flush_all": "fn_8007B0B4",
+      "__find_unopened_file": "__find_unopened_file",
+      "__flush_all": "__flush_all",
       "__flush_buffer": "__flush_buffer",
       "__fwrite": "__fwrite",
-      "__get_file_modes": "fn_8007F508",
+      "__get_file_modes": "__get_file_modes",
       "__ieee754_log": "__ieee754_log",
       "__ieee754_rem_pio2": "__ieee754_rem_pio2",
-      "__init_file": "fn_8007B1CC",
+      "__init_file": "__init_file",
       "__kernel_rem_pio2": "__kernel_rem_pio2",
       "__num2dec_internal": "__num2dec_internal",
-      "__open_file": "fn_8008D92C",
+      "__open_file": "__open_file",
       "__stdio_atexit": "__stdio_atexit",
       "__strtoul": "__strtoul",
       "__strtoull": "__strtoull",
@@ -3804,11 +3804,11 @@
       "adxt_set_outpan": "adxt_set_outpan",
       "axrna_update_play": "axrna_update_play",
       "axrna_voice_drop": "axrna_voice_drop",
-      "clearerr": "fn_8008068C",
+      "clearerr": "clearerr",
       "cvFsExecServer": "cvFsExecServer",
       "fclose": "fclose",
       "fopen": "fopen",
-      "free": "fn_8007A150",
+      "free": "free",
       "fseek": "fseek",
       "ftell": "fn_8007FE70",
       "ldexp": "ldexp",
@@ -3868,18 +3868,18 @@
       "SVM_CallErr": "SVM_CallErr",
       "__begin_critical_region": "__begin_critical_region",
       "__end_critical_region": "__end_critical_region",
-      "__find_unopened_file": "fn_8007B2A8",
-      "__flush_all": "fn_8007B0B4",
+      "__find_unopened_file": "__find_unopened_file",
+      "__flush_all": "__flush_all",
       "__flush_buffer": "__flush_buffer",
       "__fwrite": "__fwrite",
-      "__get_file_modes": "fn_8007F508",
+      "__get_file_modes": "__get_file_modes",
       "__ieee754_log": "__ieee754_log",
       "__ieee754_rem_pio2": "__ieee754_rem_pio2",
-      "__init_file": "fn_8007B1CC",
+      "__init_file": "__init_file",
       "__kernel_rem_pio2": "__kernel_rem_pio2",
       "__num2dec": "__num2dec",
       "__num2dec_internal": "__num2dec_internal",
-      "__open_file": "fn_8008D92C",
+      "__open_file": "__open_file",
       "__stdio_atexit": "__stdio_atexit",
       "__strtoul": "__strtoul",
       "__strtoull": "__strtoull",
@@ -3888,14 +3888,14 @@
       "adxt_set_outpan": "adxt_set_outpan",
       "axrna_update_play": "axrna_update_play",
       "axrna_voice_drop": "axrna_voice_drop",
-      "clearerr": "fn_8008068C",
+      "clearerr": "clearerr",
       "cvFsExecServer": "cvFsExecServer",
       "deallocate_from_fixed_pools": "deallocate_from_fixed_pools",
       "fclose": "fclose",
       "fflush": "fflush",
       "floor": "floor",
       "fopen": "fopen",
-      "free": "fn_8007A150",
+      "free": "free",
       "fseek": "fseek",
       "ftell": "fn_8007FE70",
       "ldexp": "ldexp",
@@ -4747,7 +4747,7 @@
   },
   "fn_12_3A888": {
     "bindings": {
-      "ADXM_WaitVsync": "fn_8004EC14",
+      "ADXM_WaitVsync": "ADXM_WaitVsync",
       "MWSFLIB_GetLibWorkPtr": "fn_12_38DBC",
       "MWSFSVM_GotoIdleBorder": "fn_12_34B64",
       "SFH_IsExistStmId": "fn_12_32DBC",
@@ -5155,7 +5155,7 @@
       "__OSCurrentThread": "__OSCurrentThread",
       "__OSFPUContext": "__OSFPUContext",
       "__OSPriorInterruptMask": "__OSGlobalInterruptMask",
-      "cbForReadSync": "fn_800176D8",
+      "cbForReadSync": "cbForReadSync",
       "currentDirectory": "lbl_801A68B0",
       "tolower": "fn_8007ED90"
     },
@@ -5215,7 +5215,7 @@
       "__OSCurrentThread": "__OSCurrentThread",
       "__OSFPUContext": "__OSFPUContext",
       "__OSPriorInterruptMask": "__OSGlobalInterruptMask",
-      "cbForReadSync": "fn_800176D8"
+      "cbForReadSync": "cbForReadSync"
     },
     "changes": [],
     "corrections": [
@@ -5260,7 +5260,7 @@
     "source_sha256": "84238c5422766e99dc33d4a32d78f2c7a75896bd916ebea3bce821f9a099303d",
     "symbol": "fn_800175C0"
   },
-  "fn_8002123C": {
+  "__AXNextFrame": {
     "bindings": {
       "ADXAMP_Start": "ADXAMP_Start",
       "ADXB_Create": "ADXB_Create",
@@ -5294,19 +5294,19 @@
       "__AXCommandListCycles": "lbl_801A6B00",
       "__AXCompressor": "lbl_801A6B04",
       "__AXCompressorTable": "lbl_80124800",
-      "__AXGetAuxAInput": "fn_80020E4C",
-      "__AXGetAuxAInputDpl2": "fn_80020E80",
-      "__AXGetAuxAOutput": "fn_80020EA0",
-      "__AXGetAuxAOutputDpl2Ls": "fn_80020EDC",
-      "__AXGetAuxAOutputDpl2R": "fn_80020EBC",
-      "__AXGetAuxAOutputDpl2Rs": "fn_80020EFC",
-      "__AXGetAuxBForDPL2": "fn_80020F6C",
-      "__AXGetAuxBInput": "fn_80020F1C",
-      "__AXGetAuxBOutput": "fn_80020F50",
-      "__AXGetAuxBOutputDPL2": "fn_80020F88",
-      "__AXGetPBs": "fn_80022E5C",
-      "__AXGetStudio": "fn_8002201C",
-      "__AXNextFrame": "fn_8002123C",
+      "__AXGetAuxAInput": "__AXGetAuxAInput",
+      "__AXGetAuxAInputDpl2": "__AXGetAuxAInputDpl2",
+      "__AXGetAuxAOutput": "__AXGetAuxAOutput",
+      "__AXGetAuxAOutputDpl2Ls": "__AXGetAuxAOutputDpl2Ls",
+      "__AXGetAuxAOutputDpl2R": "__AXGetAuxAOutputDpl2R",
+      "__AXGetAuxAOutputDpl2Rs": "__AXGetAuxAOutputDpl2Rs",
+      "__AXGetAuxBForDPL2": "__AXGetAuxBForDPL2",
+      "__AXGetAuxBInput": "__AXGetAuxBInput",
+      "__AXGetAuxBOutput": "__AXGetAuxBOutput",
+      "__AXGetAuxBOutputDPL2": "__AXGetAuxBOutputDPL2",
+      "__AXGetPBs": "__AXGetPBs",
+      "__AXGetStudio": "__AXGetStudio",
+      "__AXNextFrame": "__AXNextFrame",
       "__copy_longs_rev_unaligned": "__copy_longs_rev_unaligned",
       "__copy_longs_unaligned": "__copy_longs_unaligned",
       "__equals_dec": "__equals_dec",
@@ -5319,7 +5319,7 @@
       "__kernel_rem_pio2": "__kernel_rem_pio2",
       "__num2dec": "__num2dec",
       "__num2dec_internal": "__num2dec_internal",
-      "__strtold": "fn_80083F10",
+      "__strtold": "__strtold",
       "__strtoul": "__strtoul",
       "__strtoull": "__strtoull",
       "__va_arg": "__va_arg",
@@ -5371,9 +5371,9 @@
     "size": 1712,
     "source": "src/dolphin/ax/AXCL.c",
     "source_sha256": "db5080bcbf3bd674606d678927d61884689474b23c021f8dbde940adb9cbdbc0",
-    "symbol": "fn_8002123C"
+    "symbol": "__AXNextFrame"
   },
-  "fn_80021B2C": {
+  "__AXDSPResumeCallback": {
     "bindings": {
       "ADXAMP_Start": "ADXAMP_Start",
       "ADXB_Create": "ADXB_Create",
@@ -5402,11 +5402,11 @@
       "RNARES_Create": "RNARES_Create",
       "SJ_SearchTag": "SJ_SearchTag",
       "SVM_CallErr": "SVM_CallErr",
-      "__AXDSPResumeCallback": "fn_80021B2C",
-      "__AXNextFrame": "fn_8002123C",
+      "__AXDSPResumeCallback": "__AXDSPResumeCallback",
+      "__AXNextFrame": "__AXNextFrame",
       "__AXOsTime": "lbl_801A6B18",
       "__AXOutDspReady": "lbl_801A6B14",
-      "__AXOutNewFrame": "fn_80021930",
+      "__AXOutNewFrame": "__AXOutNewFrame",
       "__copy_longs_rev_unaligned": "__copy_longs_rev_unaligned",
       "__copy_longs_unaligned": "__copy_longs_unaligned",
       "__equals_dec": "__equals_dec",
@@ -5419,7 +5419,7 @@
       "__kernel_rem_pio2": "__kernel_rem_pio2",
       "__num2dec": "__num2dec",
       "__num2dec_internal": "__num2dec_internal",
-      "__strtold": "fn_80083F10",
+      "__strtold": "__strtold",
       "__strtoul": "__strtoul",
       "__strtoull": "__strtoull",
       "__va_arg": "__va_arg",
@@ -5471,33 +5471,33 @@
     "size": 88,
     "source": "src/dolphin/ax/AXOut.c",
     "source_sha256": "a429177e1f935e7365ffe798a227709a996a38c06264d329013ffdaca3d1694a",
-    "symbol": "fn_80021B2C"
+    "symbol": "__AXDSPResumeCallback"
   },
-  "fn_80033EB0": {
+  "__GXAbort": {
     "bindings": {
-      "ADXB_ExecOneWav16": "fn_80042D24",
-      "ADXSJE_ExecHndl": "fn_800478C0",
-      "AIFF_GetInfo": "fn_80043D34",
+      "ADXB_ExecOneWav16": "ADXB_ExecOneWav16",
+      "ADXSJE_ExecHndl": "ADXSJE_ExecHndl",
+      "AIFF_GetInfo": "AIFF_GetInfo",
       "AXRNA_SetPlaySw": "fn_8005B0C4",
-      "DBGRead": "fn_8008FAB4",
-      "DBGReadMailbox": "fn_8008FB90",
-      "DBGReadStatus": "fn_8008F92C",
-      "DBGWrite": "fn_8008F9D8",
-      "DBWrite": "fn_8008F45C",
-      "GXGetGPFifo": "fn_80032368",
+      "DBGRead": "DBGRead",
+      "DBGReadMailbox": "DBGReadMailbox",
+      "DBGReadStatus": "DBGReadStatus",
+      "DBGWrite": "DBGWrite",
+      "DBWrite": "DBWrite",
+      "GXGetGPFifo": "GXGetGPFifo",
       "GXWGFifo": "__GXFifo",
       "OSGetTime": "OSGetTime",
-      "TRKDoSetOption": "fn_8008983C",
-      "__GXAbort": "fn_80033EB0",
+      "TRKDoSetOption": "TRKDoSetOption",
+      "__GXAbort": "__GXAbort",
       "__GXData": "gx",
       "__OSBusClock": "__OSBusClock",
       "__OSDeviceCode": "__OSDeviceCode",
       "__PIRegs": "__PIRegs",
       "__memReg": "__memReg",
-      "adxsje_encode_data": "fn_80049958",
-      "adxsje_set_rsig": "fn_80049E34",
-      "adxsje_write_end_code": "fn_80049728",
-      "gcCiExecServer": "fn_8005640C"
+      "adxsje_encode_data": "adxsje_encode_data",
+      "adxsje_set_rsig": "adxsje_set_rsig",
+      "adxsje_write_end_code": "adxsje_write_end_code",
+      "gcCiExecServer": "gcCiExecServer"
     },
     "changes": [
       {
@@ -5531,17 +5531,17 @@
     "size": 364,
     "source": "src/dolphin/gx/GXMisc.c",
     "source_sha256": "0e454a8a54042cacfed1e01697d36a25984432eda8fbf25b85f02236d0dec5ad",
-    "symbol": "fn_80033EB0"
+    "symbol": "__GXAbort"
   },
-  "fn_80042D24": {
+  "ADXB_ExecOneWav16": {
     "bindings": {
-      "ADXB_ExecOneWav16": "fn_80042D24",
+      "ADXB_ExecOneWav16": "ADXB_ExecOneWav16",
       "ADXPD_GetStat": "fn_8004E270",
-      "DBGRead": "fn_8008FAB4",
-      "DBGReadMailbox": "fn_8008FB90",
-      "DBGReadStatus": "fn_8008F92C",
-      "DBGWrite": "fn_8008F9D8",
-      "TRKDoSetOption": "fn_8008983C"
+      "DBGRead": "DBGRead",
+      "DBGReadMailbox": "DBGReadMailbox",
+      "DBGReadStatus": "DBGReadStatus",
+      "DBGWrite": "DBGWrite",
+      "TRKDoSetOption": "TRKDoSetOption"
     },
     "changes": [],
     "corrections": [],
@@ -5563,11 +5563,11 @@
     "size": 812,
     "source": "src/libadxgca/crimw/dev/adx/src/adxt/adx_bwav.c",
     "source_sha256": "07dd1a3652f31b74ef4aef197ac2d6913beb8479a18854dbac29b6faa4ad80b8",
-    "symbol": "fn_80042D24"
+    "symbol": "ADXB_ExecOneWav16"
   },
-  "fn_80043460": {
+  "ADXB_ExecOneAiff8": {
     "bindings": {
-      "ADXB_ExecOneAu8": "fn_80043460",
+      "ADXB_ExecOneAu8": "ADXB_ExecOneAiff8",
       "ADXPD_GetStat": "fn_8004E270"
     },
     "changes": [],
@@ -5590,17 +5590,17 @@
     "size": 824,
     "source": "src/libadxgca/crimw/dev/adx/src/adxt/adx_bau.c",
     "source_sha256": "4cbd8df0b86a0094d458410dfe3a2a798ff1b0acc29e8c538c9a54ed6c27f627",
-    "symbol": "fn_80043460"
+    "symbol": "ADXB_ExecOneAiff8"
   },
-  "fn_80043798": {
+  "ADXB_ExecOneAiff16": {
     "bindings": {
-      "ADXB_ExecOneAu16": "fn_80043798",
+      "ADXB_ExecOneAu16": "ADXB_ExecOneAiff16",
       "ADXPD_GetStat": "fn_8004E270",
-      "DBGRead": "fn_8008FAB4",
-      "DBGReadMailbox": "fn_8008FB90",
-      "DBGReadStatus": "fn_8008F92C",
-      "DBGWrite": "fn_8008F9D8",
-      "TRKDoSetOption": "fn_8008983C"
+      "DBGRead": "DBGRead",
+      "DBGReadMailbox": "DBGReadMailbox",
+      "DBGReadStatus": "DBGReadStatus",
+      "DBGWrite": "DBGWrite",
+      "TRKDoSetOption": "TRKDoSetOption"
     },
     "changes": [],
     "corrections": [],
@@ -5622,18 +5622,18 @@
     "size": 944,
     "source": "src/libadxgca/crimw/dev/adx/src/adxt/adx_bau.c",
     "source_sha256": "a9046ac567b8278deb30d6a9b11d7115e058a6e69f82222000af90b232d8d7fd",
-    "symbol": "fn_80043798"
+    "symbol": "ADXB_ExecOneAiff16"
   },
-  "fn_80043D34": {
+  "AIFF_GetInfo": {
     "bindings": {
-      "ADXB_ExecOneWav16": "fn_80042D24",
-      "AIFF_GetInfo": "fn_80043D34",
-      "DBGRead": "fn_8008FAB4",
-      "DBGReadMailbox": "fn_8008FB90",
-      "DBGReadStatus": "fn_8008F92C",
-      "DBGWrite": "fn_8008F9D8",
-      "TRKDoSetOption": "fn_8008983C",
-      "adxsje_encode_data": "fn_80049958"
+      "ADXB_ExecOneWav16": "ADXB_ExecOneWav16",
+      "AIFF_GetInfo": "AIFF_GetInfo",
+      "DBGRead": "DBGRead",
+      "DBGReadMailbox": "DBGReadMailbox",
+      "DBGReadStatus": "DBGReadStatus",
+      "DBGWrite": "DBGWrite",
+      "TRKDoSetOption": "TRKDoSetOption",
+      "adxsje_encode_data": "adxsje_encode_data"
     },
     "changes": [],
     "corrections": [],
@@ -5655,11 +5655,11 @@
     "size": 624,
     "source": "src/libadxgca/crimw/dev/adx/src/adxt/adx_baif.c",
     "source_sha256": "4f396efb3dd3e8a67d23dac74eab4926cc67a91f63aee4c168a18676391274bd",
-    "symbol": "fn_80043D34"
+    "symbol": "AIFF_GetInfo"
   },
-  "fn_800443AC": {
+  "ADXB_ExecOneAu8": {
     "bindings": {
-      "ADXB_ExecOneAu8": "fn_800443AC",
+      "ADXB_ExecOneAu8": "ADXB_ExecOneAu8",
       "ADXPD_GetStat": "fn_8004E270"
     },
     "changes": [],
@@ -5682,17 +5682,17 @@
     "size": 824,
     "source": "src/libadxgca/crimw/dev/adx/src/adxt/adx_bau.c",
     "source_sha256": "4cbd8df0b86a0094d458410dfe3a2a798ff1b0acc29e8c538c9a54ed6c27f627",
-    "symbol": "fn_800443AC"
+    "symbol": "ADXB_ExecOneAu8"
   },
-  "fn_800446E4": {
+  "ADXB_ExecOneAu16": {
     "bindings": {
-      "ADXB_ExecOneAu16": "fn_800446E4",
+      "ADXB_ExecOneAu16": "ADXB_ExecOneAu16",
       "ADXPD_GetStat": "fn_8004E270",
-      "DBGRead": "fn_8008FAB4",
-      "DBGReadMailbox": "fn_8008FB90",
-      "DBGReadStatus": "fn_8008F92C",
-      "DBGWrite": "fn_8008F9D8",
-      "TRKDoSetOption": "fn_8008983C"
+      "DBGRead": "DBGRead",
+      "DBGReadMailbox": "DBGReadMailbox",
+      "DBGReadStatus": "DBGReadStatus",
+      "DBGWrite": "DBGWrite",
+      "TRKDoSetOption": "TRKDoSetOption"
     },
     "changes": [],
     "corrections": [],
@@ -5714,29 +5714,29 @@
     "size": 944,
     "source": "src/libadxgca/crimw/dev/adx/src/adxt/adx_bau.c",
     "source_sha256": "a9046ac567b8278deb30d6a9b11d7115e058a6e69f82222000af90b232d8d7fd",
-    "symbol": "fn_800446E4"
+    "symbol": "ADXB_ExecOneAu16"
   },
-  "fn_800478C0": {
+  "ADXSJE_ExecHndl": {
     "bindings": {
       "@668": "lbl_80090980",
-      "ADXB_ExecOneWav16": "fn_80042D24",
-      "ADXSJE_ExecHndl": "fn_800478C0",
-      "ADX_GetCoefficient": "fn_80046D94",
-      "AIFF_GetInfo": "fn_80043D34",
+      "ADXB_ExecOneWav16": "ADXB_ExecOneWav16",
+      "ADXSJE_ExecHndl": "ADXSJE_ExecHndl",
+      "ADX_GetCoefficient": "ADX_GetCoefficient",
+      "AIFF_GetInfo": "AIFF_GetInfo",
       "AXRNA_SetPlaySw": "fn_8005B0C4",
-      "DBGRead": "fn_8008FAB4",
-      "DBGReadMailbox": "fn_8008FB90",
-      "DBGReadStatus": "fn_8008F92C",
-      "DBGWrite": "fn_8008F9D8",
-      "DBWrite": "fn_8008F45C",
-      "TRKDoSetOption": "fn_8008983C",
-      "adxsje_calc_rsig": "fn_8004A068",
-      "adxsje_encode_data": "fn_80049958",
-      "adxsje_encode_exec": "fn_80047A50",
-      "adxsje_output_header": "fn_80048340",
-      "adxsje_output_sdata": "fn_80049BF4",
-      "adxsje_set_rsig": "fn_80049E34",
-      "adxsje_write_end_code": "fn_80049728",
+      "DBGRead": "DBGRead",
+      "DBGReadMailbox": "DBGReadMailbox",
+      "DBGReadStatus": "DBGReadStatus",
+      "DBGWrite": "DBGWrite",
+      "DBWrite": "DBWrite",
+      "TRKDoSetOption": "TRKDoSetOption",
+      "adxsje_calc_rsig": "adxsje_calc_rsig",
+      "adxsje_encode_data": "adxsje_encode_data",
+      "adxsje_encode_exec": "adxsje_encode_exec",
+      "adxsje_output_header": "adxsje_output_header",
+      "adxsje_output_sdata": "adxsje_output_sdata",
+      "adxsje_set_rsig": "adxsje_set_rsig",
+      "adxsje_write_end_code": "adxsje_write_end_code",
       "memcpy": "memcpy",
       "memset": "memset"
     },
@@ -5760,24 +5760,24 @@
     "size": 400,
     "source": "src/libadxgca/crimw/dev/adx/src/adxt/adx_sje.c",
     "source_sha256": "d56b79775095f73738b88246813501d62d7c01f8257aecf69b704816e2f61b2f",
-    "symbol": "fn_800478C0"
+    "symbol": "ADXSJE_ExecHndl"
   },
-  "fn_80049728": {
+  "adxsje_write_end_code": {
     "bindings": {
       "@668": "lbl_80090980",
-      "ADXB_ExecOneWav16": "fn_80042D24",
-      "AIFF_GetInfo": "fn_80043D34",
-      "DBGRead": "fn_8008FAB4",
-      "DBGReadMailbox": "fn_8008FB90",
-      "DBGReadStatus": "fn_8008F92C",
-      "DBGWrite": "fn_8008F9D8",
-      "DBWrite": "fn_8008F45C",
-      "TRKDoSetOption": "fn_8008983C",
-      "adxsje_calc_rsig": "fn_8004A068",
-      "adxsje_encode_data": "fn_80049958",
-      "adxsje_output_sdata": "fn_80049BF4",
-      "adxsje_set_rsig": "fn_80049E34",
-      "adxsje_write_end_code": "fn_80049728",
+      "ADXB_ExecOneWav16": "ADXB_ExecOneWav16",
+      "AIFF_GetInfo": "AIFF_GetInfo",
+      "DBGRead": "DBGRead",
+      "DBGReadMailbox": "DBGReadMailbox",
+      "DBGReadStatus": "DBGReadStatus",
+      "DBGWrite": "DBGWrite",
+      "DBWrite": "DBWrite",
+      "TRKDoSetOption": "TRKDoSetOption",
+      "adxsje_calc_rsig": "adxsje_calc_rsig",
+      "adxsje_encode_data": "adxsje_encode_data",
+      "adxsje_output_sdata": "adxsje_output_sdata",
+      "adxsje_set_rsig": "adxsje_set_rsig",
+      "adxsje_write_end_code": "adxsje_write_end_code",
       "memcpy": "memcpy",
       "memset": "memset"
     },
@@ -5801,20 +5801,20 @@
     "size": 560,
     "source": "src/libadxgca/crimw/dev/adx/src/adxt/adx_sje.c",
     "source_sha256": "d56b79775095f73738b88246813501d62d7c01f8257aecf69b704816e2f61b2f",
-    "symbol": "fn_80049728"
+    "symbol": "adxsje_write_end_code"
   },
-  "fn_80049958": {
+  "adxsje_encode_data": {
     "bindings": {
-      "ADXB_ExecOneWav16": "fn_80042D24",
-      "DBGRead": "fn_8008FAB4",
-      "DBGReadMailbox": "fn_8008FB90",
-      "DBGReadStatus": "fn_8008F92C",
-      "DBGWrite": "fn_8008F9D8",
-      "TRKDoSetOption": "fn_8008983C",
-      "adxsje_calc_rsig": "fn_8004A068",
-      "adxsje_encode_data": "fn_80049958",
-      "adxsje_output_sdata": "fn_80049BF4",
-      "adxsje_set_rsig": "fn_80049E34",
+      "ADXB_ExecOneWav16": "ADXB_ExecOneWav16",
+      "DBGRead": "DBGRead",
+      "DBGReadMailbox": "DBGReadMailbox",
+      "DBGReadStatus": "DBGReadStatus",
+      "DBGWrite": "DBGWrite",
+      "TRKDoSetOption": "TRKDoSetOption",
+      "adxsje_calc_rsig": "adxsje_calc_rsig",
+      "adxsje_encode_data": "adxsje_encode_data",
+      "adxsje_output_sdata": "adxsje_output_sdata",
+      "adxsje_set_rsig": "adxsje_set_rsig",
       "memcpy": "memcpy",
       "memset": "memset"
     },
@@ -5838,23 +5838,23 @@
     "size": 668,
     "source": "src/libadxgca/crimw/dev/adx/src/adxt/adx_sje.c",
     "source_sha256": "d56b79775095f73738b88246813501d62d7c01f8257aecf69b704816e2f61b2f",
-    "symbol": "fn_80049958"
+    "symbol": "adxsje_encode_data"
   },
-  "fn_80049E34": {
+  "adxsje_set_rsig": {
     "bindings": {
       "@668": "lbl_80090980",
-      "ADXB_ExecOneWav16": "fn_80042D24",
-      "AIFF_GetInfo": "fn_80043D34",
-      "DBGRead": "fn_8008FAB4",
-      "DBGReadMailbox": "fn_8008FB90",
-      "DBGReadStatus": "fn_8008F92C",
-      "DBGWrite": "fn_8008F9D8",
-      "DBWrite": "fn_8008F45C",
-      "TRKDoSetOption": "fn_8008983C",
-      "adxsje_calc_rsig": "fn_8004A068",
-      "adxsje_encode_data": "fn_80049958",
-      "adxsje_output_sdata": "fn_80049BF4",
-      "adxsje_set_rsig": "fn_80049E34",
+      "ADXB_ExecOneWav16": "ADXB_ExecOneWav16",
+      "AIFF_GetInfo": "AIFF_GetInfo",
+      "DBGRead": "DBGRead",
+      "DBGReadMailbox": "DBGReadMailbox",
+      "DBGReadStatus": "DBGReadStatus",
+      "DBGWrite": "DBGWrite",
+      "DBWrite": "DBWrite",
+      "TRKDoSetOption": "TRKDoSetOption",
+      "adxsje_calc_rsig": "adxsje_calc_rsig",
+      "adxsje_encode_data": "adxsje_encode_data",
+      "adxsje_output_sdata": "adxsje_output_sdata",
+      "adxsje_set_rsig": "adxsje_set_rsig",
       "memcpy": "memcpy",
       "memset": "memset"
     },
@@ -5878,11 +5878,11 @@
     "size": 564,
     "source": "src/libadxgca/crimw/dev/adx/src/adxt/adx_sje.c",
     "source_sha256": "d56b79775095f73738b88246813501d62d7c01f8257aecf69b704816e2f61b2f",
-    "symbol": "fn_80049E34"
+    "symbol": "adxsje_set_rsig"
   },
-  "fn_80054870": {
+  "cvFsReqRd": {
     "bindings": {
-      "cvFsSeek": "fn_80054870",
+      "cvFsSeek": "cvFsReqRd",
       "cvfs_errfn": "lbl_80187430",
       "cvfs_errobj": "lbl_80187434",
       "seek_bad_handle": "lbl_80091CEC",
@@ -5920,11 +5920,11 @@
     "size": 192,
     "source": "src/libadxgca/crimw/dev/adx/src/cvfs/cri_cvfs.c",
     "source_sha256": "3cfb92e91bcd3d37f7736cad18bd8c7971407417d7506d60aa82f9ff8f9ac7f1",
-    "symbol": "fn_80054870"
+    "symbol": "cvFsReqRd"
   },
-  "fn_80054930": {
+  "cvFsSeek": {
     "bindings": {
-      "cvFsSeek": "fn_80054930",
+      "cvFsSeek": "cvFsSeek",
       "cvfs_errfn": "lbl_80187430",
       "cvfs_errobj": "lbl_80187434",
       "seek_bad_handle": "lbl_80091D20",
@@ -5950,30 +5950,30 @@
     "size": 192,
     "source": "src/libadxgca/crimw/dev/adx/src/cvfs/cri_cvfs.c",
     "source_sha256": "3cfb92e91bcd3d37f7736cad18bd8c7971407417d7506d60aa82f9ff8f9ac7f1",
-    "symbol": "fn_80054930"
+    "symbol": "cvFsSeek"
   },
-  "fn_8005640C": {
+  "gcCiExecServer": {
     "bindings": {
-      "ADXB_ExecOneWav16": "fn_80042D24",
-      "ADXSJE_ExecHndl": "fn_800478C0",
-      "AIFF_GetInfo": "fn_80043D34",
+      "ADXB_ExecOneWav16": "ADXB_ExecOneWav16",
+      "ADXSJE_ExecHndl": "ADXSJE_ExecHndl",
+      "AIFF_GetInfo": "AIFF_GetInfo",
       "AXRNA_SetPlaySw": "fn_8005B0C4",
-      "DBGRead": "fn_8008FAB4",
-      "DBGReadMailbox": "fn_8008FB90",
-      "DBGReadStatus": "fn_8008F92C",
-      "DBGWrite": "fn_8008F9D8",
-      "DBWrite": "fn_8008F45C",
+      "DBGRead": "DBGRead",
+      "DBGReadMailbox": "DBGReadMailbox",
+      "DBGReadStatus": "DBGReadStatus",
+      "DBGWrite": "DBGWrite",
+      "DBWrite": "DBWrite",
       "DCInvalidateRange": "DCInvalidateRange",
       "DCStoreRange": "DCStoreRange",
       "DVDGetCommandBlockStatus": "DVDGetCommandBlockStatus",
       "DVDGetTransferredSize": "DVDGetTransferredSize",
-      "TRKDoSetOption": "fn_8008983C",
+      "TRKDoSetOption": "TRKDoSetOption",
       "__OSBusClock": "__OSBusClock",
       "__OSDeviceCode": "__OSDeviceCode",
-      "adxsje_encode_data": "fn_80049958",
-      "adxsje_set_rsig": "fn_80049E34",
-      "adxsje_write_end_code": "fn_80049728",
-      "gcCiExecServer": "fn_8005640C",
+      "adxsje_encode_data": "adxsje_encode_data",
+      "adxsje_set_rsig": "adxsje_set_rsig",
+      "adxsje_write_end_code": "adxsje_write_end_code",
+      "gcCiExecServer": "gcCiExecServer",
       "gcg_ci_debug": "lbl_801878B8",
       "gcg_ci_obj": "lbl_801878CC",
       "memset": "memset"
@@ -5998,27 +5998,27 @@
     "size": 376,
     "source": "src/libadxgca/crimw/dev/adx/src/gcci/gcci.c",
     "source_sha256": "75c2df7c2b7700671b5b395eaf1c17926e7a34ebd1be33ef02185190901f5df2",
-    "symbol": "fn_8005640C"
+    "symbol": "gcCiExecServer"
   },
   "fn_8005B0C4": {
     "bindings": {
-      "ADXB_ExecOneWav16": "fn_80042D24",
-      "AIFF_GetInfo": "fn_80043D34",
+      "ADXB_ExecOneWav16": "ADXB_ExecOneWav16",
+      "AIFF_GetInfo": "AIFF_GetInfo",
       "AXRNA_SetPlaySw": "fn_8005B0C4",
-      "AXSetVoiceAddr": "fn_80023284",
-      "AXSetVoiceState": "fn_80023168",
-      "DBGRead": "fn_8008FAB4",
-      "DBGReadMailbox": "fn_8008FB90",
-      "DBGReadStatus": "fn_8008F92C",
-      "DBGWrite": "fn_8008F9D8",
-      "DBWrite": "fn_8008F45C",
-      "GCRNA_LockCs": "fn_8005A648",
-      "GCRNA_UnlockCs": "fn_8005A628",
-      "RNAERR_CallErrFunc": "fn_8005A5BC",
-      "TRKDoSetOption": "fn_8008983C",
-      "adxsje_encode_data": "fn_80049958",
-      "adxsje_set_rsig": "fn_80049E34",
-      "adxsje_write_end_code": "fn_80049728"
+      "AXSetVoiceAddr": "AXSetVoiceAddr",
+      "AXSetVoiceState": "AXSetVoiceState",
+      "DBGRead": "DBGRead",
+      "DBGReadMailbox": "DBGReadMailbox",
+      "DBGReadStatus": "DBGReadStatus",
+      "DBGWrite": "DBGWrite",
+      "DBWrite": "DBWrite",
+      "GCRNA_LockCs": "GCRNA_LockCs",
+      "GCRNA_UnlockCs": "GCRNA_UnlockCs",
+      "RNAERR_CallErrFunc": "RNAERR_CallErrFunc",
+      "TRKDoSetOption": "TRKDoSetOption",
+      "adxsje_encode_data": "adxsje_encode_data",
+      "adxsje_set_rsig": "adxsje_set_rsig",
+      "adxsje_write_end_code": "adxsje_write_end_code"
     },
     "changes": [],
     "corrections": [],
@@ -6042,7 +6042,7 @@
     "source_sha256": "1684160f4e3212069736c25423f2b0e5c68ed9216e9f59d5645b595ee5ab7026",
     "symbol": "fn_8005B0C4"
   },
-  "fn_80083F10": {
+  "__strtold": {
     "bindings": {
       "ADXAMP_Start": "ADXAMP_Start",
       "ADXB_Create": "ADXB_Create",
@@ -6073,7 +6073,7 @@
       "__copy_longs_rev_unaligned": "__copy_longs_rev_unaligned",
       "__copy_longs_unaligned": "__copy_longs_unaligned",
       "__ctype_map": "lbl_8015B100",
-      "__dec2num": "fn_8007B338",
+      "__dec2num": "__dec2num",
       "__double_huge": "lbl_801A6660",
       "__equals_dec": "__equals_dec",
       "__extended_max": "lbl_801A6670",
@@ -6090,7 +6090,7 @@
       "__lconv": "lbl_8015B400",
       "__num2dec": "__num2dec",
       "__num2dec_internal": "__num2dec_internal",
-      "__strtold": "fn_80083F10",
+      "__strtold": "__strtold",
       "__strtoul": "__strtoul",
       "__strtoull": "__strtoull",
       "__upper_map": "lbl_8015B300",
@@ -6143,20 +6143,20 @@
     "size": 4108,
     "source": "src/runtime/strtold.c",
     "source_sha256": "38768f0a0ae7f0519da24ad48a00d7ea7fd27f4911bbf3368857a3c737286ae6",
-    "symbol": "fn_80083F10"
+    "symbol": "__strtold"
   },
-  "fn_8008983C": {
+  "TRKDoSetOption": {
     "bindings": {
       "...data.0": "lbl_80095890",
-      "DBGRead": "fn_8008FAB4",
-      "DBGReadMailbox": "fn_8008FB90",
-      "DBGReadStatus": "fn_8008F92C",
-      "DBGWrite": "fn_8008F9D8",
-      "SetUseSerialIO": "fn_8008D7C0",
-      "TRKDoSetOption": "fn_8008983C",
-      "TRKWriteUARTN": "fn_8008D398",
+      "DBGRead": "DBGRead",
+      "DBGReadMailbox": "DBGReadMailbox",
+      "DBGReadStatus": "DBGReadStatus",
+      "DBGWrite": "DBGWrite",
+      "SetUseSerialIO": "SetUseSerialIO",
+      "TRKDoSetOption": "TRKDoSetOption",
+      "TRKWriteUARTN": "TRKWriteUARTN",
       "memset": "memset",
-      "usr_puts_serial": "fn_8008963C"
+      "usr_puts_serial": "usr_puts_serial"
     },
     "changes": [],
     "corrections": [],
@@ -6177,14 +6177,14 @@
     "size": 168,
     "source": "src/dolphin/trk_minnow_dolphin/msghndlr.c",
     "source_sha256": "a810b47413e586529dfd7e1c5824ae5fbb8b7a611b3da0ed085decdcc9567b50",
-    "symbol": "fn_8008983C"
+    "symbol": "TRKDoSetOption"
   },
-  "fn_8008F92C": {
+  "DBGReadStatus": {
     "bindings": {
-      "DBGEXIImm": "fn_8008FC3C",
-      "DBGRead": "fn_8008FAB4",
-      "DBGReadStatus": "fn_8008F92C",
-      "DBGWrite": "fn_8008F9D8",
+      "DBGEXIImm": "DBGEXIImm",
+      "DBGRead": "DBGRead",
+      "DBGReadStatus": "DBGReadStatus",
+      "DBGWrite": "DBGWrite",
       "__EXIRegs": "__EXIRegs",
       "__OSBusClock": "__OSBusClock",
       "__OSDeviceCode": "__OSDeviceCode",
@@ -6209,12 +6209,12 @@
     "size": 172,
     "source": "src/dolphin/odemuexi2/DebuggerDriver.c",
     "source_sha256": "8189dd9d89c620c5dd853b1442202e40dc7c1edb412435e16c92473148b595a1",
-    "symbol": "fn_8008F92C"
+    "symbol": "DBGReadStatus"
   },
-  "fn_8008F9D8": {
+  "DBGWrite": {
     "bindings": {
-      "DBGEXIImm": "fn_8008FC3C",
-      "DBGWrite": "fn_8008F9D8",
+      "DBGEXIImm": "DBGEXIImm",
+      "DBGWrite": "DBGWrite",
       "__EXIRegs": "__EXIRegs",
       "__OSBusClock": "__OSBusClock",
       "__OSDeviceCode": "__OSDeviceCode",
@@ -6239,13 +6239,13 @@
     "size": 220,
     "source": "src/dolphin/odemuexi2/DebuggerDriver.c",
     "source_sha256": "8189dd9d89c620c5dd853b1442202e40dc7c1edb412435e16c92473148b595a1",
-    "symbol": "fn_8008F9D8"
+    "symbol": "DBGWrite"
   },
-  "fn_8008FAB4": {
+  "DBGRead": {
     "bindings": {
-      "DBGEXIImm": "fn_8008FC3C",
-      "DBGRead": "fn_8008FAB4",
-      "DBGWrite": "fn_8008F9D8",
+      "DBGEXIImm": "DBGEXIImm",
+      "DBGRead": "DBGRead",
+      "DBGWrite": "DBGWrite",
       "__EXIRegs": "__EXIRegs",
       "__OSBusClock": "__OSBusClock",
       "__OSDeviceCode": "__OSDeviceCode",
@@ -6270,15 +6270,15 @@
     "size": 220,
     "source": "src/dolphin/odemuexi2/DebuggerDriver.c",
     "source_sha256": "8189dd9d89c620c5dd853b1442202e40dc7c1edb412435e16c92473148b595a1",
-    "symbol": "fn_8008FAB4"
+    "symbol": "DBGRead"
   },
-  "fn_8008FB90": {
+  "DBGReadMailbox": {
     "bindings": {
-      "DBGEXIImm": "fn_8008FC3C",
-      "DBGRead": "fn_8008FAB4",
-      "DBGReadMailbox": "fn_8008FB90",
-      "DBGReadStatus": "fn_8008F92C",
-      "DBGWrite": "fn_8008F9D8",
+      "DBGEXIImm": "DBGEXIImm",
+      "DBGRead": "DBGRead",
+      "DBGReadMailbox": "DBGReadMailbox",
+      "DBGReadStatus": "DBGReadStatus",
+      "DBGWrite": "DBGWrite",
       "__EXIRegs": "__EXIRegs",
       "__OSBusClock": "__OSBusClock",
       "__OSDeviceCode": "__OSDeviceCode",
@@ -6303,7 +6303,7 @@
     "size": 172,
     "source": "src/dolphin/odemuexi2/DebuggerDriver.c",
     "source_sha256": "8189dd9d89c620c5dd853b1442202e40dc7c1edb412435e16c92473148b595a1",
-    "symbol": "fn_8008FB90"
+    "symbol": "DBGReadMailbox"
   },
   "fopen": {
     "bindings": {
@@ -6335,17 +6335,17 @@
       "SVM_CallErr": "SVM_CallErr",
       "__begin_critical_region": "__begin_critical_region",
       "__end_critical_region": "__end_critical_region",
-      "__find_unopened_file": "fn_8007B2A8",
-      "__flush_all": "fn_8007B0B4",
+      "__find_unopened_file": "__find_unopened_file",
+      "__flush_all": "__flush_all",
       "__flush_buffer": "__flush_buffer",
       "__fwrite": "__fwrite",
-      "__get_file_modes": "fn_8007F508",
+      "__get_file_modes": "__get_file_modes",
       "__ieee754_log": "__ieee754_log",
       "__ieee754_rem_pio2": "__ieee754_rem_pio2",
-      "__init_file": "fn_8007B1CC",
+      "__init_file": "__init_file",
       "__kernel_rem_pio2": "__kernel_rem_pio2",
       "__num2dec_internal": "__num2dec_internal",
-      "__open_file": "fn_8008D92C",
+      "__open_file": "__open_file",
       "__stdio_atexit": "__stdio_atexit",
       "__strtoul": "__strtoul",
       "__strtoull": "__strtoull",
@@ -6354,10 +6354,10 @@
       "adxt_set_outpan": "adxt_set_outpan",
       "axrna_update_play": "axrna_update_play",
       "axrna_voice_drop": "axrna_voice_drop",
-      "clearerr": "fn_8008068C",
+      "clearerr": "clearerr",
       "cvFsExecServer": "cvFsExecServer",
       "fopen": "fopen",
-      "free": "fn_8007A150",
+      "free": "free",
       "fseek": "fseek",
       "ftell": "fn_8007FE70",
       "mfCiClose": "mfCiClose",
@@ -6616,7 +6616,7 @@
       "atoi": "atoi",
       "axrna_update_play": "axrna_update_play",
       "axrna_voice_drop": "axrna_voice_drop",
-      "copysign": "fn_80087E58",
+      "copysign": "copysign",
       "cvFsExecServer": "cvFsExecServer",
       "deallocate_from_fixed_pools": "deallocate_from_fixed_pools",
       "exit": "exit",
@@ -6850,8 +6850,8 @@
   },
   "mfCiClose": {
     "bindings": {
-      "SVM_Lock": "fn_80059B44",
-      "SVM_Unlock": "fn_80059AB4",
+      "SVM_Lock": "SVM_Lock",
+      "SVM_Unlock": "SVM_Unlock",
       "memset": "memset",
       "mfCiClose": "mfCiClose",
       "mfci_err_func": "lbl_80190178",
@@ -6996,7 +6996,7 @@
   },
   "mwSfdDestroy": {
     "bindings": {
-      "LSC_Destroy": "fn_80057114",
+      "LSC_Destroy": "LSC_Destroy",
       "MWSFLIB_GetLibWorkPtr": "fn_12_38DBC",
       "MWSFLIB_SetErrCode": "fn_12_38A0C",
       "MWSFSFX_Destroy": "fn_12_35D74",
@@ -7321,9 +7321,9 @@
       "fclose": "fclose",
       "fflush": "fflush",
       "fopen": "fopen",
-      "free": "fn_8007A150",
+      "free": "free",
       "ldexp": "ldexp",
-      "malloc": "fn_8007A1C0",
+      "malloc": "malloc",
       "mfCiClose": "mfCiClose",
       "mfCiGetFileSize": "mfCiGetFileSize",
       "qsort": "qsort",
@@ -7381,7 +7381,7 @@
       "SJ_SearchTag": "SJ_SearchTag",
       "SVM_CallErr": "SVM_CallErr",
       "__FileWrite": "__FileWrite",
-      "__StringWrite": "fn_80080974",
+      "__StringWrite": "__StringWrite",
       "__begin_critical_region": "__begin_critical_region",
       "__end_critical_region": "__end_critical_region",
       "__equals_dec": "__equals_dec",

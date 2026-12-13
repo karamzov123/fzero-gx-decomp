@@ -1,10 +1,11 @@
+/* MSL string.c, written in library order (from zeldaret/tp, CC0, state/sdkimports/licenses/tp.txt). */
 #include "types.h"
 #include "msl/errno.h"
 
 char *strtok(char *string, const char *delimiters);
 int sprintf(char *s, const char *format, ...);
 
-u8 *strstr(u8 *str, const u8 *needle);
+char *strstr(const char *str, const char *pat);
 char *strtok(char *string, const char *delimiters);
 char *strrchr(const char *str, int c);
 char *strchr(const char *str, int c);
@@ -15,6 +16,10 @@ char *strcat(char *dest, const char *src);
 char *strncpy(char *dst, const char *src, size_t n);
 char *strcpy(char *dst, const char *src);
 size_t strlen(const char *str);
+
+/* Word-at-a-time test for a zero byte. */
+#define K1 0x80808080 // fzgx-allow: A1 bit mask, not an address
+#define K2 0xFEFEFEFF
 
 size_t strlen(const char *str) {
     const unsigned char *p = (const unsigned char *)str - 1;
@@ -28,54 +33,85 @@ size_t strlen(const char *str) {
 }
 
 char *strcpy(char *dst, const char *src) {
-    u8 *d = (u8 *)dst;
-    const u8 *s = (const u8 *)src;
-    u32 w;
-    u32 n;
+    unsigned char *destb;
+    unsigned char *fromb;
+    unsigned long w;
+    unsigned long t;
+    unsigned long align;
+    unsigned long k1;
+    unsigned long k2;
 
-    if (((u32)dst & 3) == ((u32)src & 3)) {
-        n = (u32)src & 3;
-        if (n != 0) {
-            if ((*d = *s) == 0) {
+    fromb = (unsigned char *)src;
+    destb = (unsigned char *)dst;
+
+    if ((align = ((int)fromb & 3)) != ((int)destb & 3)) {
+        goto bytecopy; /* MSL: unaligned operands take the byte loop */
+    }
+
+    if (align) {
+        if ((*destb = *fromb) == 0) {
+            return dst;
+        }
+
+        for (align = 3 - align; align; align--) {
+            if ((*(++destb) = *(++fromb)) == 0) {
                 return dst;
             }
-            for (n = 3 - n; n != 0; n--) {
-                if ((*++d = *++s) == 0) {
-                    return dst;
-                }
-            }
-            d++;
-            s++;
         }
-        w = *(const u32 *)s;
-        if (((w - 0x01010101) & ~0x7F7F7F7Fu) == 0) {
-            u32 *dw = (u32 *)d - 1;
-            do {
-                *++dw = w;
-                w = *(const u32 *)(s += 4);
-            } while (((w - 0x01010101) & ~0x7F7F7F7Fu) == 0);
-            d = (u8 *)(dw + 1);
-        }
+        ++destb;
+        ++fromb;
     }
-    if ((*d = *s) == 0) {
+
+    w = *((int *)(fromb));
+
+    k2 = K2;
+    k1 = K1;
+
+    t = w + k2;
+    t &= k1;
+    if (t) {
+        goto bytecopy; /* MSL: unaligned operands take the byte loop */
+    }
+    --((int *)(destb));
+
+    do {
+        *(++((int *)(destb))) = w;
+        w = *(++((int *)(fromb)));
+
+        t = w + k2;
+        t &= k1;
+        if (t) {
+            goto adjust; /* MSL: the word holds the end of the string */
+        }
+    } while (1);
+
+adjust:
+    ++((int *)(destb));
+
+bytecopy:
+    if ((*destb = *fromb) == 0) {
         return dst;
     }
-    while ((*++d = *++s) != 0) {
-    }
-    return dst;
+
+    do {
+        if ((*(++destb) = *(++fromb)) == 0) {
+            return dst;
+        }
+    } while (1);
 }
 
 char *strncpy(char *dst, const char *src, size_t n) {
-    const unsigned char *s = (const unsigned char *)src - 1;
-    unsigned char *d = (unsigned char *)dst - 1;
-    n++;
+    const unsigned char *p = (const unsigned char *)src - 1;
+    unsigned char *q = (unsigned char *)dst - 1;
+    unsigned char zero = 0; /* never read; the Japanese library, built at -O0, still stores it */
 
-    while (--n != 0) {
-        if ((*++d = *++s) == 0) {
-            while (--n != 0) {
-                *++d = 0;
+    n++;
+    while (--n) {
+        if (!(*++q = *++p)) {
+            while (--n) {
+                *++q = 0;
             }
-            return dst;
+            break;
         }
     }
 
@@ -94,92 +130,107 @@ char *strcat(char *dest, const char *src) {
     return dest;
 }
 
-char *strncat(char *dest, const char *src, size_t n) {
-    const u8 *s = (const u8 *)src - 1;
-    u8 *d = (u8 *)dest - 1;
-    u8 c;
+char *strncat(char *dst, const char *src, size_t n) {
+    const unsigned char *p = (const unsigned char *)src - 1;
+    unsigned char *q = (unsigned char *)dst - 1;
 
-    while (*++d != 0) {
+    while (*++q) {
     }
-    --d;
-    ++n;
-    while (--n != 0) {
-        c = *++s;
-        *++d = c;
-        if (c == 0) {
-            --d;
+
+    q--;
+    n++;
+
+    while (--n) {
+        if (!(*++q = *++p)) {
+            q--;
             break;
         }
     }
-    *++d = 0;
-    return dest;
+
+    *++q = 0;
+
+    return dst;
 }
 
-int strcmp(const char *s1, const char *s2) {
-    const u8 *left = (const u8 *)s1;
-    const u8 *right = (const u8 *)s2;
-    u32 align;
-    u32 n;
-    u32 lb = *left;
-    u32 rb = *right;
-    u32 lw;
-    u32 rw;
-    s32 diff = (lb - rb);
+int strcmp(const char *str1, const char *str2) {
+    unsigned char *left = (unsigned char *)str1;
+    unsigned char *right = (unsigned char *)str2;
+    unsigned long align, l1, r1, x;
+    unsigned long k1, k2;
 
-    if (diff != 0)
-        return diff;
+    l1 = *left;
+    r1 = *right;
+    if (l1 - r1) {
+        return l1 - r1;
+    }
 
-    if (((u32)right & 3) != (align = (u32)left & 3))
-        goto byte_loop; /* Keep the verified branch to byte_loop. */
+    if ((align = ((int)left & 3)) != ((int)right & 3)) {
+        goto bytecopy; /* MSL: unaligned operands take the byte loop */
+    }
 
-    if (align != 0) {
-        if (lb == 0)
+    if (align) {
+        if (l1 == 0) {
             return 0;
-        for (n = 3 - align; n != 0; --n) {
-            lb = *++left;
-            rb = *++right;
-            diff = (lb - rb);
-            if (diff != 0)
-                return diff;
-            if (lb == 0)
-                return 0;
         }
-        ++left;
-        ++right;
+        for (align = 3 - align; align; align--) {
+            l1 = *(++left);
+            r1 = *(++right);
+            if (l1 - r1) {
+                return l1 - r1;
+            }
+            if (l1 == 0) {
+                return 0;
+            }
+        }
+        left++;
+        right++;
     }
 
-    lw = *(const u32 *)left;
-    rw = *(const u32 *)right;
-    if (((lw - 0x01010101U) & 0x80808080U) != 0)
-        goto byte_cmp; /* Keep the verified branch to byte_cmp. */
-
-    /* Word loop: equality is tested at the bottom; a zero byte found in the
-       advanced word jumps out to the byte comparison. */
-    while (lw == rw) {
-        lw = *(const u32 *)(left += 4);
-        rw = *(const u32 *)(right += 4);
-        if (((lw - 0x01010101U) & 0x80808080U) != 0)
-            goto byte_cmp; /* Keep the verified branch to byte_cmp. */
+    l1 = *(int *)left;
+    r1 = *(int *)right;
+    k2 = K2;
+    k1 = K1;
+    x = l1 + k2;
+    if (x & k1) {
+        goto adjust; /* MSL: the word holds the end of the string */
     }
-    return lw > rw ? 1 : -1;
 
-byte_cmp:
-    lb = *left;
-    rb = *right;
-    diff = (lb - rb);
-    if (diff != 0)
-        return diff;
+    while (l1 == r1) {
+        l1 = *(++((int *)(left)));
+        r1 = *(++((int *)(right)));
+        x = l1 + k2;
+        if (x & k1) {
+            goto adjust; /* MSL: the word holds the end of the string */
+        }
+    }
 
-byte_loop:
-    if (lb == 0)
+    if (l1 > r1) {
+        return 1;
+    }
+    return -1;
+
+adjust:
+    l1 = *left;
+    r1 = *right;
+    if (l1 - r1) {
+        return l1 - r1;
+    }
+
+bytecopy:
+    if (l1 == 0) {
         return 0;
+    }
+
     do {
-        lb = *++left;
-        diff = (lb - *++right);
-        if (diff != 0)
-            return diff;
-    } while (lb != 0);
-    return 0;
+        l1 = *(++left);
+        r1 = *(++right);
+        if (l1 - r1) {
+            return l1 - r1;
+        }
+        if (l1 == 0) {
+            return 0;
+        }
+    } while (1);
 }
 
 s32 strncmp(const char *s1, const char *s2, size_t n) {
@@ -200,114 +251,107 @@ s32 strncmp(const char *s1, const char *s2, size_t n) {
 }
 
 char *strchr(const char *str, int c) {
-    const unsigned char *p = (const unsigned char *)str - 1;
-    u32 target = (u8)c;
-    u32 ch;
+    const unsigned char *p = (unsigned char *)str - 1;
+    unsigned long chr = (c & 0xFF);
+    unsigned long ch;
 
     while ((ch = *++p) != 0) {
-        if (ch == target) {
+        if (ch == chr) {
             return (char *)p;
         }
     }
-    if (target == 0) {
-        return (char *)p;
-    }
-    return 0;
+
+    return chr ? 0 : (char *)p;
 }
 
 char *strrchr(const char *str, int c) {
-    const unsigned char *p = (const unsigned char *)str - 1;
-    u32 target = (u8)c;
-    char *last = 0;
-    u32 ch;
+    const unsigned char *p = (unsigned char *)str - 1;
+    const unsigned char *q = 0;
+    unsigned long chr = (c & 0xFF);
+    unsigned long ch;
 
     while ((ch = *++p) != 0) {
-        if (ch == target) {
-            last = (char *)p;
+        if (ch == chr) {
+            q = p;
         }
     }
 
-    if (last != 0) {
-        return last;
+    if (q != 0) {
+        return (char *)q;
     }
-    if (target != 0) {
-        return 0;
-    }
-    return (char *)p;
+
+    return chr ? 0 : (char *)p;
 }
+
+/* One bit per character. */
+#define set_char_map(map, c) ((map)[(unsigned char)(c) >> 3] |= 1 << ((c) & 7))
+#define tst_char_map(map, c) ((map)[(unsigned char)(c) >> 3] & (1 << ((c) & 7)))
 
 char *strtok(char *string, const char *delimiters) {
     static char *empty = "";
     static char *next = "";
-    unsigned char delimiter_map[32] = {0};
-    unsigned char *scan;
+    unsigned char *p;
+    unsigned char map[32] = {0};
     unsigned char *token;
-    unsigned long value;
+    int c;
 
-    if (string != 0)
+    if (string != 0) {
         next = string;
-
-    scan = (unsigned char *)delimiters - 1;
-    while ((s32)(value = *++scan) != 0) {
-        delimiter_map[(value >> 3) & 0x1FU] |= 1U << (value & 7);
     }
 
-    scan = (unsigned char *)next - 1;
-    while ((s32)(value = *++scan) != 0) {
-        if ((delimiter_map[(value >> 3) & 0x1FU] & (1U << (value & 7))) == 0)
+    p = (unsigned char *)delimiters - 1;
+    while ((c = *++p) != 0) {
+        set_char_map(map, c);
+    }
+
+    p = (unsigned char *)next - 1;
+    while ((c = *++p) != 0) {
+        if (!tst_char_map(map, c)) {
             break;
+        }
     }
 
-    if ((s32)value == 0) {
+    if (c == 0) {
         next = empty;
         return 0;
     }
 
-    token = scan;
-    while ((s32)(value = *++scan) != 0) {
-        if ((delimiter_map[(value >> 3) & 0x1FU] & (1U << (value & 7))) != 0)
+    token = p;
+    while ((c = *++p) != 0) {
+        if (tst_char_map(map, c)) {
             break;
+        }
     }
 
-    if ((s32)value == 0) {
+    if (c == 0) {
         next = empty;
-        return (char *)token;
+    } else {
+        next = (char *)p + 1;
+        *p = 0;
     }
-    next = (char *)scan + 1;
-    *scan = 0;
+
     return (char *)token;
 }
 
-u8 *strstr(u8 *str, const u8 *needle) {
-    u8 *p = str - 1;
-    u8 ch;
-    u32 c;
+char *strstr(const char *str, const char *pat) {
+    const unsigned char *s1 = (const unsigned char *)str - 1;
+    const unsigned char *p1 = (const unsigned char *)pat - 1;
+    unsigned long firstc, c1, c2;
 
-    if (needle == 0) {
-        return str;
-    }
-    c = *needle;
-    if (c == 0) {
-        return str;
+    if (pat == 0 || !(firstc = *++p1)) {
+        return (char *)str;
     }
 
-    while ((ch = *++p) != 0) {
-        if (ch == c) {
-            u32 c1;
-            u32 c2;
-            u8 *s = p - 1;
-            const u8 *n = needle - 1;
+    while ((c1 = *++s1) != 0) {
+        if (c1 == firstc) {
+            const unsigned char *s2 = s1 - 1;
+            const unsigned char *p2 = p1 - 1;
 
-            do {
-                c1 = *++s;
-                c2 = *++n;
-                if (c1 != c2) {
-                    break;
-                }
-            } while (c1 != 0);
+            while ((c1 = *++s2) == (c2 = *++p2) && c1) {
+            }
 
-            if (c2 == 0) {
-                return p;
+            if (!c2) {
+                return (char *)s1;
             }
         }
     }

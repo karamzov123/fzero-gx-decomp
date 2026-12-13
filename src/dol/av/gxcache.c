@@ -9,21 +9,21 @@ extern int memcmp(const void *, const void *, u32);
 extern void fn_800794F0(void *dst, const void *src, s32 size);
 extern void fn_80072270(void *projection);
 
-extern void fn_80034890(s32 mode);
-extern void fn_80034B7C(u16 width, u16 height);
-extern void fn_80034BB8(u16 width, u16 height, s32 format, u8 mipmap);
-extern void fn_8003591C(u8 count);
-extern void fn_80035960(u32 channel, u8 enable, s32 ambient, s32 material, u32 lights, s32 diffuse, s32 attenuation);
-extern void fn_80036AC4(s32 id, const void *offset, s8 exponent);
-extern void fn_800370A0(s32 stage, s32 a, s32 b, s32 c, s32 d);
-extern void fn_800370E4(s32 stage, s32 a, s32 b, s32 c, s32 d);
-extern void fn_80037128(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 out);
-extern void fn_80037190(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 out);
-extern void fn_800372E0(s32 index, GXStateColor color);
-extern void fn_80037B14(s32 type, s32 source, s32 dest, s32 op);
-extern void fn_80037B68(u8 enable);
-extern void fn_80037B94(u8 enable);
-extern void fn_80037BC0(u8 enable, s32 func, u8 update);
+extern void GXSetCullMode(s32 mode);
+extern void GXSetDispCopyDst(u16 width, u16 height);
+extern void GXSetTexCopyDst(u16 width, u16 height, s32 format, u8 mipmap);
+extern void GXSetNumChans(u8 count);
+extern void GXSetChanCtrl(u32 channel, u8 enable, s32 ambient, s32 material, u32 lights, s32 diffuse, s32 attenuation);
+extern void GXSetIndTexMtx(s32 id, const void *offset, s8 exponent);
+extern void GXSetTevColorIn(s32 stage, s32 a, s32 b, s32 c, s32 d);
+extern void GXSetTevAlphaIn(s32 stage, s32 a, s32 b, s32 c, s32 d);
+extern void GXSetTevColorOp(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 out);
+extern void GXSetTevAlphaOp(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 out);
+extern void GXSetTevKColor(s32 index, GXStateColor color);
+extern void GXSetBlendMode(s32 type, s32 source, s32 dest, s32 op);
+extern void GXSetColorUpdate(u8 enable);
+extern void GXSetAlphaUpdate(u8 enable);
+extern void GXSetZMode(u8 enable, s32 func, u8 update);
 extern void GXLoadTexObj(void *object, s32 index);
 extern void GXSetCopyClear(GXStateColor color, u32 z);
 extern void GXSetDispCopySrc(u16 left, u16 top, u16 width, u16 height);
@@ -65,7 +65,7 @@ void fn_80072808(void) {
 
 void fn_80072864(s32 mode) {
     if (mode != lbl_801A6D38->cullMode) {
-        fn_80034890(mode);
+        GXSetCullMode(mode);
         lbl_801A6D38->cullMode = mode;
     }
 }
@@ -75,7 +75,7 @@ void fn_800728A8(s32 type, s32 source, s32 dest, s32 op) {
         if (lbl_801A6D38->blendType == 2 && lbl_801A6D38->blendOp == op) {
             return;
         }
-        fn_80037B14(2, source, dest, op);
+        GXSetBlendMode(2, source, dest, op);
         lbl_801A6D38->blendType = 2;
         lbl_801A6D38->blendSource = source;
         lbl_801A6D38->blendDest = dest;
@@ -87,7 +87,7 @@ void fn_800728A8(s32 type, s32 source, s32 dest, s32 op) {
         lbl_801A6D38->blendDest == dest) {
         return;
     }
-    fn_80037B14(type, source, dest, op);
+    GXSetBlendMode(type, source, dest, op);
     lbl_801A6D38->blendType = type;
     lbl_801A6D38->blendSource = source;
     lbl_801A6D38->blendDest = dest;
@@ -129,14 +129,14 @@ void fn_80072AB0(s32 stage, s32 ras, s32 tex) {
 
 void fn_80072B28(u8 enable) {
     if (lbl_801A6D38->colorUpdate == 0xFF || lbl_801A6D38->colorUpdate != enable) {
-        fn_80037B68(enable);
+        GXSetColorUpdate(enable);
         lbl_801A6D38->colorUpdate = enable;
     }
 }
 
 void fn_80072B7C(u8 enable) {
     if (lbl_801A6D38->alphaUpdate == 0xFF || lbl_801A6D38->alphaUpdate != enable) {
-        fn_80037B94(enable);
+        GXSetAlphaUpdate(enable);
         lbl_801A6D38->alphaUpdate = enable;
     }
 }
@@ -154,7 +154,7 @@ static inline void SetTevColorIn(s32 stage, s32 a, s32 b, s32 c, s32 d) {
     if (in->a == a && in->b == b && in->c == c && in->d == d) {
         return;
     }
-    fn_800370A0(stage, a, b, c, d);
+    GXSetTevColorIn(stage, a, b, c, d);
     in->a = a;
     in->b = b;
     in->c = c;
@@ -171,7 +171,7 @@ static inline void SetTevAlphaIn(s32 stage, s32 a, s32 b, s32 c, s32 d) {
     if (in->a == a && in->b == b && in->c == c && in->d == d) {
         return;
     }
-    fn_800370E4(stage, a, b, c, d);
+    GXSetTevAlphaIn(stage, a, b, c, d);
     in->a = a;
     in->b = b;
     in->c = c;
@@ -189,7 +189,7 @@ static inline void SetTevColorOp(s32 stage, s32 op, s32 bias, s32 scale, u8 clam
         state->bias == bias) {
         return;
     }
-    fn_80037128(stage, op, bias, scale, clamp, out);
+    GXSetTevColorOp(stage, op, bias, scale, clamp, out);
     state->op = op;
     state->bias = bias;
     state->scale = scale;
@@ -208,7 +208,7 @@ static inline void SetTevAlphaOp(s32 stage, s32 op, s32 bias, s32 scale, u8 clam
         state->bias == bias) {
         return;
     }
-    fn_80037190(stage, op, bias, scale, clamp, out);
+    GXSetTevAlphaOp(stage, op, bias, scale, clamp, out);
     state->op = op;
     state->bias = bias;
     state->scale = scale;
@@ -309,7 +309,7 @@ void fn_800736C0(s32 index, GXStateColor color) {
     if (lbl_801A6D38->kColor[index].r != color.r || lbl_801A6D38->kColor[index].g != color.g ||
         lbl_801A6D38->kColor[index].b != color.b || lbl_801A6D38->kColor[index].a != color.a ||
         lbl_801A6D38->kColorForm[index] != 0) {
-        fn_800372E0(index, color);
+        GXSetTevKColor(index, color);
         lbl_801A6D38->kColorForm[index] = 0;
         lbl_801A6D38->kColor[index] = color;
     }
@@ -405,7 +405,7 @@ static inline void SetIndTexMtx(s32 id, const void *offset, s8 exponent) {
         matrix = &lbl_801A6D38->indMatrix[id - 9];
     }
     if (matrix->exponent != exponent || memcmp(matrix, offset, sizeof(matrix->offset)) != 0) {
-        fn_80036AC4(id, offset, exponent);
+        GXSetIndTexMtx(id, offset, exponent);
         fn_800794F0(matrix, offset, sizeof(matrix->offset));
         matrix->exponent = exponent;
     }
@@ -520,7 +520,7 @@ void fn_80074300(u16 left, u16 top, u16 width, u16 height) {
 
 void fn_800743C4(u16 width, u16 height) {
     if (lbl_801A6D38->dispDstWidth != width || lbl_801A6D38->dispDstHeight != height) {
-        fn_80034B7C(width, height);
+        GXSetDispCopyDst(width, height);
         lbl_801A6D38->dispDstWidth = width;
         lbl_801A6D38->dispDstHeight = height;
     }
@@ -529,7 +529,7 @@ void fn_800743C4(u16 width, u16 height) {
 void fn_80074438(u16 width, u16 height, s32 format, u8 mipmap) {
     if (lbl_801A6D38->texDstWidth != width || lbl_801A6D38->texDstHeight != height ||
         lbl_801A6D38->texDstFormat != format || lbl_801A6D38->texDstMipmap != mipmap) {
-        fn_80034BB8(width, height, format, mipmap);
+        GXSetTexCopyDst(width, height, format, mipmap);
         lbl_801A6D38->texDstWidth = width;
         lbl_801A6D38->texDstHeight = height;
         lbl_801A6D38->texDstFormat = format;
@@ -586,7 +586,7 @@ void fn_80074718(u8 size, s32 offset) {
 
 void fn_80074788(u8 count) {
     if (lbl_801A6D38->channelCount != count) {
-        fn_8003591C(count);
+        GXSetNumChans(count);
         lbl_801A6D38->channelCount = count;
     }
 }
@@ -619,7 +619,7 @@ void fn_800747D0(u32 id, u8 enable, s32 ambient, s32 material, u32 lights, s32 d
     }
     if (channel->enable != enable || channel->ambient != ambient || channel->material != material ||
         channel->lights != lights || channel->diffuse != diffuse || channel->attenuation != attenuation) {
-        fn_80035960(id, enable, ambient, material, lights, diffuse, attenuation);
+        GXSetChanCtrl(id, enable, ambient, material, lights, diffuse, attenuation);
         channel->enable = enable;
         channel->ambient = ambient;
         channel->material = material;
@@ -633,7 +633,7 @@ void fn_80074918(u8 enable, s32 func, u8 update) {
     if (lbl_801A6D38->zCompare == enable && lbl_801A6D38->zFunc == func && lbl_801A6D38->zUpdate == update) {
         return;
     }
-    fn_80037BC0(enable, func, update);
+    GXSetZMode(enable, func, update);
     lbl_801A6D38->zCompare = enable;
     lbl_801A6D38->zFunc = func;
     lbl_801A6D38->zUpdate = update;

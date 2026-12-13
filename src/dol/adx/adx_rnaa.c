@@ -20,81 +20,81 @@ extern u32 AXRNA_EntryErrFunc(void);
 extern u32 AXRNA_Finish(void);
 extern u32 AXRNA_Init(void);
 
-void fn_8004ED3C(void) {
+void ADXRNA_SetAdjsfreqFlg(void) {
     AXRNA_SetAdjsfreqFlg();
 }
 
-s32 fn_8004ED5C(void) {
+s32 ADXRNA_SetStmHdInfo(void) {
     AXRNA_SetStmHdInfo();
     return 0;
 }
 
-// fn_8004ED80: empty in retail (single blr).
-void fn_8004ED80(void) {
+// ADXRNA_SetTotalNumSmpl: empty in retail (single blr).
+void ADXRNA_SetTotalNumSmpl(void) {
 }
 
-void fn_8004ED84(void) {
+void ADXRNA_DiscardData(void) {
     AXRNA_DiscardData();
 }
 
-void fn_8004EDA4(void) {
+void ADXRNA_SetBitPerSmpl(void) {
     AXRNA_SetBitPerSmpl();
 }
 
-void fn_8004EDC4(void) {
+void ADXRNA_SetOutPan(void) {
     AXRNA_SetOutPan();
 }
 
-void fn_8004EDE4(struct AXRNAHandle *handle, s32 value) {
+void ADXRNA_SetOutVol(struct AXRNAHandle *handle, s32 value) {
     AXRNA_SetOutVol(handle, value);
 }
 
-void fn_8004EE04(void) {
+void ADXRNA_SetSfreq(void) {
     AXRNA_SetSfreq();
 }
 
-void fn_8004EE24(void) {
+void ADXRNA_SetNumChan(void) {
     AXRNA_SetNumChan();
 }
 
-void fn_8004EE44(void) {
+void ADXRNA_ExecServer(void) {
     AXRNA_ExecServer();
 }
 
-void fn_8004EE64(void) {
+void ADXRNA_GetNumRoom(void) {
     AXRNA_GetNumRoom();
 }
 
-void fn_8004EE84(void) {
+void ADXRNA_GetNumData(void) {
     AXRNA_GetNumData();
 }
 
-void fn_8004EEA4(void) {
+void ADXRNA_SetPlaySw(void) {
     AXRNA_SetPlaySw();
 }
 
-void fn_8004EEC4(void) {
+void ADXRNA_SetTransSw(void) {
     AXRNA_SetTransSw();
 }
 
-void fn_8004EEE4(u32 arg0) {
+void ADXRNA_Destroy(u32 arg0) {
     AXRNA_SetPlaySw(arg0, 0);
     AXRNA_SetTransSw(arg0, 0);
     AXRNA_Destroy(arg0);
 }
 
-void fn_8004EF28(void) {
+void ADXRNA_Create(void) {
     AXRNA_Create();
 }
 
-void fn_8004EF48(void) {
+void ADXRNA_EntryErrFunc(void) {
     AXRNA_EntryErrFunc();
 }
 
-void fn_8004EF68(void) {
+void ADXRNA_Finish(void) {
     AXRNA_Finish();
 }
 
-void fn_8004EF88(void) {
+void ADXRNA_Init(void) {
     AXRNA_Init();
 }

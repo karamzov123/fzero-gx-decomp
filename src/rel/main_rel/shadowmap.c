@@ -7,6 +7,7 @@
 #include "game/vec3.h"
 #include "mathutil_mtxA_set_translate.h"
 #include "mathutil_vec_cross_prod.h"
+#include "mathutil_mtxA_get_translate_vec.h"
 
 typedef Vec3 ShadowVec;
 
@@ -82,11 +83,11 @@ extern void GXSetAlphaCompare(u32, u32, u32, u32, u32);
 extern void GXLoadPosMtxImm(void *, int);
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
 extern void fn_80007C2C(void);
-extern void fn_8003462C(u32 size, u32 heap, u32 alignment);
-extern void fn_8003526C(void *, s32);
-extern u32 fn_800371F8(u32, void *);
-extern void fn_80038EEC(f32, f32, f32, f32, f32, f32);
-extern void fn_80038F10(void *);
+extern void GXBegin(u32 size, u32 heap, u32 alignment);
+extern void GXCopyTex(void *, s32);
+extern u32 GXSetTevColor(u32, void *);
+extern void GXSetViewport(f32, f32, f32, f32, f32, f32);
+extern void GXGetViewportv(void *);
 extern void lbl_8006D668(void *);
 extern void lbl_8006D758(void);
 extern void lbl_8006D848(f32);
@@ -233,7 +234,7 @@ void fn_1_568F8(ShadowMap *map) {
         map->state |= 1;
     }
 
-    fn_80038F10(viewport);
+    GXGetViewportv(viewport);
     GXGetScissor(&left, &top, &width, &height);
     GXGetProjectionv(proj);
 
@@ -267,12 +268,12 @@ void fn_1_568F8(ShadowMap *map) {
 
     C_MTXOrtho(ortho, 3.0f, -3.0f, -3.0f, 3.0f, 0.0f, 100.0f);
     fn_800737E4(ortho, 1);
-    fn_80038EEC(0.0f, 0.0f, 128.0f, 128.0f, 0.0f, 1.0f);
+    GXSetViewport(0.0f, 0.0f, 128.0f, 128.0f, 0.0f, 1.0f);
     fn_80074188(0, 0, 128, 128);
     fn_80074300(0, 0, 128, 128);
     fn_80074438(64, 64, 0, 1);
     fn_800744F8((ShadowColor){0, 0, 0, 0}, 0x00FFFFFF);
-    fn_8003526C(map->texBuf, 1);
+    GXCopyTex(map->texBuf, 1);
     fn_80007C2C();
 
     if (flag) {
@@ -302,9 +303,9 @@ void fn_1_568F8(ShadowMap *map) {
     }
 
     fn_80077BAC(0);
-    fn_8003526C(map->texBuf, 1);
+    GXCopyTex(map->texBuf, 1);
     GXInvalidateTexAll();
-    fn_80038EEC(viewport[0], viewport[1], viewport[2], viewport[3], viewport[4], viewport[5]);
+    GXSetViewport(viewport[0], viewport[1], viewport[2], viewport[3], viewport[4], viewport[5]);
     fn_80074188(left, top, width, height);
     fn_80072270(proj);
 }
@@ -440,7 +441,7 @@ void fn_1_571E8(ShadowQuad *quad) {
     fn_800734A8(0, 0, 0, 0xFF);
     fn_80072AB0(0, 0, 0);
     color = quad->color;
-    fn_800371F8(1, &color);
+    GXSetTevColor(1, &color);
     fn_80072C24(0, 0xF, 0xF, 0xF, 2);
     fn_80072D64(0, 0, 0, 0, 1, 0);
     fn_80072CC4(0, 7, 7, 7, 4);
@@ -452,7 +453,7 @@ void fn_1_571E8(ShadowQuad *quad) {
     fn_80074918(1, quad->mode, 0);
     lbl_8006D758();
     GXLoadPosMtxImm(lbl_801A6D00, 0);
-    fn_8003462C(0x80, 0, 4);
+    GXBegin(0x80, 0, 4);
 
     GXPosition3f32(quad->p0.x, quad->p0.y, quad->p0.z);
     GXTexCoord2f32(0.0f, 0.0f);
@@ -465,16 +466,6 @@ void fn_1_571E8(ShadowQuad *quad) {
 
     fn_80074918(1, 3, 1);
     GXSetAlphaCompare(7, 0, 0, 7, 0);
-}
-
-/* The locked cache holds the transform; the active camera is shared render state. */
-/* WARNING: compiler-diff device, not original code. The volatile camera read keeps the retail lwzu form. */
-static inline void ShadowCam_set_lc(void) {
-    ShadowCam *cam;
-    psvec_set(&cam->pos,
-              (cam = *(ShadowCam *volatile *)&lbl_801A66CC, *(f32 *)(LC_BASE + 0x2C)),  /* fzgx-allow: S2 volatile keeps the verified access order */
-              *(f32 *)(LC_BASE + 0x1C),
-              *(f32 *)(LC_BASE + 0x0C));
 }
 
 /* WARNING: compiler-diff device, not original code. */
@@ -507,8 +498,8 @@ void fn_1_5745C(ShadowMap *src, ShadowColor *color) {
     lbl_8006DFC4(src->mtx);
     list = fn_1_54384(lbl_801A6D00[0][2][3]);
     quad->draw = fn_1_571E8;
-    /* The active camera is shared render state. */
-    ShadowCam_set_lc();
+    /* The camera position is the locked-cache matrix's translation. */
+    mathutil_mtxA_get_translate_vec((f32 *)LC_BASE, &lbl_801A66CC->pos);
     lbl_801A66CC->pos.z = -lbl_801A66CC->pos.z;
     if (lbl_801A66CC->pos.z > 6.1) {
         lbl_8006DB74(lbl_801A6D00[2]);

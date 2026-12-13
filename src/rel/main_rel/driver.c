@@ -1,8 +1,12 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
+ * Retail fuses only the sum of squares of the math library's inline-asm kernels. */
 #include "types.h"
+#include "rel/main_rel/archive_load.h"
 #include "dolphin/types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/driver.h"
 #include "rel/main_rel/prog.h"
+#include "mathutil.h"
 #include "psvec.h"
 #include "rel/main_rel/car.h"
 #include "dolphin/hw_regs.h"
@@ -192,7 +196,7 @@ typedef struct FnA7E60Object {
     u8 pad_fc[0xfc];
     s32 unk_fc;
     s32 unk_100;
-    s32 unk_104;
+    void *unk_104;
     void *unk_108;
 } FnA7E60Object;
 
@@ -571,8 +575,8 @@ typedef struct RelModule {
     void *bss;
 } RelModule;
 
-extern VIRetraceCallback fn_8001A78C(VIRetraceCallback callback);
-extern VIRetraceCallback fn_8001A7D0(VIRetraceCallback callback);
+extern VIRetraceCallback VISetPreRetraceCallback(VIRetraceCallback callback);
+extern VIRetraceCallback VISetPostRetraceCallback(VIRetraceCallback callback);
 extern void fn_1_3920(void);
 extern char *strcpy(char *dst, const char *src);
 extern size_t strlen(const char *str);
@@ -623,7 +627,6 @@ extern void lbl_8006E1F0(void *, f32, f32, f32);
 extern void *fn_1_12AC00(void *arg0);
 extern void fn_1_12A2B8(u32 value);
 extern void fn_1_12A2D0(s32 value);
-extern s32 fn_1_12ADA0(void *arg0, void *arg1);
 extern void fn_1_12A2C4(u32 value);
 extern void fn_1_A7B5C(A7B5C_Obj *obj, A7B5C_Src *src, s8 kind, s8 type, fn_1_A7B5C_Vec3 *pos);
 extern u32 lbl_8006D91C(u32);
@@ -636,7 +639,7 @@ extern Fn1A9250Entry lbl_1_bss_70658[];
 extern void fn_1_A861C(FnA861CCamera *cam, FnA861CVehicle *veh);
 extern void fn_1_A8834(FnA8834Camera *cam, FnA8834Vehicle *veh);
 extern void fn_1_A9420(u8 value);
-extern s32 fn_8008077C(u32 arg0, u32 arg1, u32 arg2);
+extern s32 vsprintf(u32 arg0, u32 arg1, u32 arg2);
 extern int fn_1_A948C(const char *str);
 extern void fn_1_49410(void);
 extern void fn_1_494DC(s16 index);
@@ -1154,6 +1157,7 @@ lbl_8006DFC4((u8 *)obj + 0x18c);
 lbl_8006DB74(&obj->mtx[3]);
 lbl_8006DB30();
 }
+#pragma opt_propagation reset
 
 typedef struct {
     u8 pad0[0x24];
@@ -1420,7 +1424,6 @@ void fn_1_A7F84(void *arg0, u32 arg1) {
     }
 }
 
-#pragma opt_propagation reset
 
 static inline s8 tab_index(s32 c) {
 	const s8 *p = (const s8 *)&lbl_1_data_34348;
@@ -1593,7 +1596,7 @@ void fn_1_A861C(FnA861CCamera *cam, FnA861CVehicle *veh)
     } else {
         f32 rad = -veh->unk_a4 / veh->unk_b0;
         f32 turn = 0.5f * (veh->unk_b8 / veh->unk_8);
-        f32 yaw = (f32)(50.0f * turn) + (f32)(10.0f * (57.2957763671875f * rad));
+        f32 yaw = 50.0f * turn + 10.0f * (57.2957763671875f * rad);
         f32 roll = -10.0f * (turn + 57.2957763671875f * rad);
         f32 lift;
         f32 limit;
@@ -1601,7 +1604,7 @@ void fn_1_A861C(FnA861CCamera *cam, FnA861CVehicle *veh)
 
         lift = veh->unk_c0 / veh->unk_8;
 
-        cam->pitch += (f32)(0.2f * ((f32)(-30.0f * ((lift < -1.8518518209457397f ? -(1.8518518209457397f + lift) : 0.0f) / 4.166666507720947f)) - cam->pitch));
+        cam->pitch += 0.2f * (-30.0f * ((lift < -1.8518518209457397f ? -(1.8518518209457397f + lift) : 0.0f) / 4.166666507720947f) - cam->pitch);
 
         locked = 0;
         if (cam->unk_e9 != 0) {
@@ -1616,14 +1619,14 @@ void fn_1_A861C(FnA861CCamera *cam, FnA861CVehicle *veh)
         } else if (yaw < -limit) {
             yaw = -limit;
         }
-        cam->yaw += (f32)(0.2f * (yaw - cam->yaw));
+        cam->yaw += 0.2f * (yaw - cam->yaw);
 
         if (roll > 30.0f) {
             roll = 30.0f;
         } else if (roll < -30.0f) {
             roll = -30.0f;
         }
-        cam->roll += (f32)(0.2f * (roll - cam->roll));
+        cam->roll += 0.2f * (roll - cam->roll);
     }
     mathutil_mtxA_rotate_z((182.04444885253906f * cam->pitch));
     mathutil_mtxA_rotate_y((s32)(182.04444885253906f * cam->yaw));
@@ -1709,7 +1712,7 @@ void fn_1_A8834(FnA8834Camera *cam, FnA8834Vehicle *veh) {
         } else if (roll < -45.0f) {
             roll = -45.0f;
         }
-        cam->unk_d8 = cam->unk_d8 + (f32)(0.1f * (roll - cam->unk_d8));
+        cam->unk_d8 = cam->unk_d8 + 0.1f * (roll - cam->unk_d8);
     }
     lbl_8006DFC4(cam->unk_90);
     mathutil_mtxA_rotate_x((s32)(182.04444885253906f * (0.75f * cam->unk_dc)));
@@ -1746,8 +1749,6 @@ void fn_1_A89B0(fn_1_A89B0_Obj *obj, fn_1_A89B0_Arg1 *arg1, s32 side) {
     f32 r1;
     f32 lenDiff;
     f32 dist;
-    f32 distsq;
-    f32 delta;
 
     if (arg1 != NULL) {
         v = arg1->unk_1FC;
@@ -1798,22 +1799,19 @@ void fn_1_A89B0(fn_1_A89B0_Obj *obj, fn_1_A89B0_Arg1 *arg1, s32 side) {
     m2 = &obj->joints[j2][0][0];
     lbl_8006DBAC(vec);
 
-    dir.x = delta = tip.x - (*((fzgx_Mtx *)lbl_801A6D00))[0][3];
-    distsq = delta * delta;
-    dir.y = delta = tip.y - (*((fzgx_Mtx *)lbl_801A6D00))[1][3];
-    distsq += delta * delta;
-    dir.z = delta = tip.z - (*((fzgx_Mtx *)lbl_801A6D00))[2][3];
-    distsq += delta * delta;
-    dist = lbl_8006D0B4(distsq);
+    dir.x = tip.x - (*((fzgx_Mtx *)lbl_801A6D00))[0][3];
+    dir.y = tip.y - (*((fzgx_Mtx *)lbl_801A6D00))[1][3];
+    dir.z = tip.z - (*((fzgx_Mtx *)lbl_801A6D00))[2][3];
+    dist = lbl_8006D0B4(mathutil_sum_of_sq_3(dir.x, dir.y, dir.z));
     lbl_8006D668(&dir);
     fn_1_44884( (Vec3 *)(void *)(&dir));
 
     r1 = obj->len1;
     r1sq = r1 * r1;
     lenDiff = r1sq - (obj->len2 * obj->len2);
-    x = (lenDiff + (f32)(dist * dist)) / (2.0f * dist);
+    x = (lenDiff + dist * dist) / (2.0f * dist);
     if (r1 > x) {
-        y = lbl_8006D0B4(r1sq - (f32)(x * x));
+        y = lbl_8006D0B4(r1sq - x * x);
     } else {
         y = 0.0f;
         x = r1;
@@ -1849,8 +1847,8 @@ void fn_1_A8D64(u32 retraceCount) {
 
 void fn_1_A8D84(void) {
     lbl_1_bss_6F640 = 0;
-    fn_8001A78C(fn_1_A8D4C);
-    fn_8001A7D0(fn_1_A8D64);
+    VISetPreRetraceCallback(fn_1_A8D4C);
+    VISetPostRetraceCallback(fn_1_A8D64);
 }
 
 // Returns the current driver state handle.
@@ -1864,7 +1862,7 @@ void fn_1_A8DD4(const char *format, ...) {
 
     fn_1_A9420(0);
     __builtin_va_info(&args);
-    fn_8008077C((u32)buffer, (u32)(format), (u32)(Sig_parse_format_va_list *)(&args));
+    vsprintf((u32)buffer, (u32)(format), (u32)(Sig_parse_format_va_list *)(&args));
     fn_1_A948C(buffer);
 }
 

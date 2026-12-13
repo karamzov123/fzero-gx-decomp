@@ -57,27 +57,27 @@ typedef struct FILE {
 } FILE;
 
 u8 lbl_801A5650[8];
-extern s32 fn_8008A754();
-extern u8 fn_8008CB38(u32 arg0, u32 arg1, u32 arg2, u8 arg3);
-extern u32 fn_8008CB30(u32, u32);
-extern u32 fn_8008CB28(u32, u32, u32, u32);
-extern u32 fn_8008CB20(u32, u32, u32 *, u32);
+extern s32 GetTRKConnected();
+extern u8 TRKPositionFile(u32 arg0, u32 arg1, u32 arg2, u8 arg3);
+extern u32 TRKCloseFile(u32, u32);
+extern u32 TRKOpenFile(u32, u32, u32, u32);
+extern u32 TRKAccessFile(u32, u32, u32 *, u32);
 #pragma dont_inline on
-u8 fn_8008D7B0(void) {
+u8 GetUseSerialIO(void) {
     return lbl_801A5650[0];
 }
 #pragma dont_inline reset
 
-void fn_8008D7C0(u32 arg0) {
+void SetUseSerialIO(u32 arg0) {
     lbl_801A5650[0] = arg0;
 }
 
-int fn_8008D7CC(u32 arg0, u32 *arg1, int arg2, void (*idle)(void)) {
+int __position_file(u32 arg0, u32 *arg1, int arg2, void (*idle)(void)) {
     s32 mode;
     u8 value;
 
     mode = 0;
-    if (fn_8008A754(arg0) == 0) {
+    if (GetTRKConnected(arg0) == 0) {
         return 1;
     }
 
@@ -89,7 +89,7 @@ int fn_8008D7CC(u32 arg0, u32 *arg1, int arg2, void (*idle)(void)) {
         mode = 2;
     }
 
-    value = fn_8008CB38(0xD4, arg0, (u32)arg1, mode);
+    value = TRKPositionFile(0xD4, arg0, (u32)arg1, mode);
     switch (value) {
     case 0:
         return 0;
@@ -101,17 +101,17 @@ int fn_8008D7CC(u32 arg0, u32 *arg1, int arg2, void (*idle)(void)) {
     }
 }
 
-int fn_8008D8A8(u32 arg0) {
+int __close_file(u32 arg0) {
     u32 v0;
     u32 v1;
     u32 t0, t1;
-    t0 = fn_8008A754(arg0);
+    t0 = GetTRKConnected(arg0);
     v0 = t0;
     if ((s32)t0 == 0) {
         v0 = 1;
     } else {
         v0 = 211;
-        t1 = fn_8008CB30(v0, arg0);
+        t1 = TRKCloseFile(v0, arg0);
         v0 = t1;
         v1 = (v0 & 0xFF);
         switch (v1) {
@@ -128,7 +128,7 @@ int fn_8008D8A8(u32 arg0) {
     return v0;
 }
 
-s32 fn_8008D92C(const char *arg0, FileMode *arg1, FILE *arg2) {
+s32 __open_file(const char *arg0, FileMode *arg1, FILE *arg2) {
     u32 v0;
     u8 v1;
     u32 v2;
@@ -137,7 +137,7 @@ s32 fn_8008D92C(const char *arg0, FileMode *arg1, FILE *arg2) {
     u32 t0;
     u32 t1;
 
-    t0 = fn_8008A754(arg0);
+    t0 = GetTRKConnected(arg0);
     v0 = t0;
     if ((s32)t0 == 0) {
         v0 = 1;
@@ -181,7 +181,7 @@ s32 fn_8008D92C(const char *arg0, FileMode *arg1, FILE *arg2) {
             v5 |= 8;
         }
         v0 = 210;
-        t1 = fn_8008CB28(v0, (u32)arg0, v5, (u32)arg2);
+        t1 = TRKOpenFile(v0, (u32)arg0, v5, (u32)arg2);
         v0 = t1;
         v7 = (v0 & 0xFF);
         switch (v7) {
@@ -199,15 +199,15 @@ s32 fn_8008D92C(const char *arg0, FileMode *arg1, FILE *arg2) {
     return v0;
 }
 
-int fn_8008DAA8(u32 arg0, u8 *arg1, size_t *arg2, void (*idle)(void)) {
+int __write_file(u32 arg0, u8 *arg1, size_t *arg2, void (*idle)(void)) {
     u32 v0;
     u32 v1;
 
-    if (fn_8008A754(arg0) == 0) {
+    if (GetTRKConnected(arg0) == 0) {
         return 1;
     }
     v0 = *arg2;
-    v1 = fn_8008CB20(0xd0, arg0, &v0, (u32)arg1);
+    v1 = TRKAccessFile(0xd0, arg0, &v0, (u32)arg1);
     *arg2 = v0;
     switch ((v1 & 0xff)) {
     case 0:
@@ -219,15 +219,15 @@ int fn_8008DAA8(u32 arg0, u8 *arg1, size_t *arg2, void (*idle)(void)) {
     }
 }
 
-int fn_8008DB5C(u32 arg0, u8 *arg1, size_t *arg2, void (*idle)(void)) {
+int __read_file(u32 arg0, u8 *arg1, size_t *arg2, void (*idle)(void)) {
     u32 v0;
     u32 v1;
 
-    if (fn_8008A754(arg0) == 0) {
+    if (GetTRKConnected(arg0) == 0) {
         return 1;
     }
     v0 = *arg2;
-    v1 = fn_8008CB20(0xd1, arg0, &v0, (u32)arg1);
+    v1 = TRKAccessFile(0xd1, arg0, &v0, (u32)arg1);
     *arg2 = v0;
     switch ((v1 & 0xff)) {
     case 0:
@@ -239,18 +239,18 @@ int fn_8008DB5C(u32 arg0, u8 *arg1, size_t *arg2, void (*idle)(void)) {
     }
 }
 
-s32 fn_8008DC10(void *arg0, void *arg1, u32 *arg2) {
+s32 __TRK_write_console(void *arg0, void *arg1, u32 *arg2) {
     u32 v0;
     u32 v1;
 
-    if (!fn_8008D7B0()) {
+    if (!GetUseSerialIO()) {
         return 1;
     }
-    if (fn_8008A754() == 0) {
+    if (GetTRKConnected() == 0) {
         return 1;
     }
     v0 = *arg2;
-    v1 = fn_8008CB20(0xd0, 1, &v0, (u32)arg1);
+    v1 = TRKAccessFile(0xd0, 1, &v0, (u32)arg1);
     *arg2 = v0;
     switch ((v1 & 0xff)) {
     case 0:
@@ -264,21 +264,21 @@ s32 fn_8008DC10(void *arg0, void *arg1, u32 *arg2) {
 
 
 
-/* --- dol/fn_8008DCCC.c --- */
-/* --- dol/fn_8008DCCC.c --- */
+/* --- dol/__read_console.c --- */
+/* --- dol/__read_console.c --- */
 
-int fn_8008DCCC(u32 arg0, u8 *arg1, size_t *arg2, void (*idle)(void)) {
+int __read_console(u32 arg0, u8 *arg1, size_t *arg2, void (*idle)(void)) {
     u32 v0;
     u32 v1;
 
-    if (fn_8008D7B0() == 0) {
+    if (GetUseSerialIO() == 0) {
         return 1;
     }
-    if (fn_8008A754() == 0) {
+    if (GetTRKConnected() == 0) {
         return 1;
     }
     v0 = *arg2;
-    v1 = fn_8008CB20(0xd1, 0, &v0, (u32)arg1);
+    v1 = TRKAccessFile(0xd1, 0, &v0, (u32)arg1);
     *arg2 = v0;
     switch ((v1 & 0xff)) {
     case 0:

@@ -107,7 +107,7 @@ extern void fn_80074C74(ObjPutColor *color);
 extern void fn_80074918(u8 compareEnable, int compareFunc, u8 updateEnable);
 extern void fn_80077B04(f32 value);
 extern void fn_80077BBC(u8 value);
-extern void fn_80037D40(u8 enable, u8 alpha); /* GXSetDstAlpha */
+extern void GXSetDstAlpha(u8 enable, u8 alpha); /* GXSetDstAlpha */
 extern void fn_80074A7C(u32 value);
 extern void fn_80077BAC(u32 value);
 extern void fn_80071ED4(u8 type, f32 start, f32 end); /* fog parameters (avdisp) */
@@ -673,7 +673,7 @@ void fn_1_56470(ObjPutState *state) {
     fn_80074C74(&state->color2);
     fn_80074918(state->zCompareEnable, state->zCompareFunc, state->zUpdateEnable);
     fn_80077BBC(state->unk_F);
-    fn_80037D40(state->dstAlphaEnable, state->dstAlpha);
+    GXSetDstAlpha(state->dstAlphaEnable, state->dstAlpha);
     fn_80074A7C(state->unk_20);
     fn_80077BAC(state->unk_24);
     if (state->unk_24 == 0) {
@@ -700,7 +700,7 @@ void fn_1_56554(void) {
     fn_80074C74(&lbl_1_bss_6C7A4.color2);
     fn_80074918(lbl_1_bss_6C7A4.zCompareEnable, lbl_1_bss_6C7A4.zCompareFunc, lbl_1_bss_6C7A4.zUpdateEnable);
     fn_80077BBC(lbl_1_bss_6C7A4.unk_F);
-    fn_80037D40(lbl_1_bss_6C7A4.dstAlphaEnable, lbl_1_bss_6C7A4.dstAlpha);
+    GXSetDstAlpha(lbl_1_bss_6C7A4.dstAlphaEnable, lbl_1_bss_6C7A4.dstAlpha);
     fn_80074A7C(lbl_1_bss_6C7A4.unk_20);
     fn_80077BAC(lbl_1_bss_6C7A4.unk_24);
 }
@@ -742,7 +742,7 @@ u32 fn_1_566DC(void) {
 void fn_1_566EC(int enable, u8 alpha) {
     lbl_1_bss_6C7A4.dstAlphaEnable = enable;
     lbl_1_bss_6C7A4.dstAlpha = alpha;
-    fn_80037D40(enable, alpha);
+    GXSetDstAlpha(enable, alpha);
 }
 
 int fn_1_56724(void) {

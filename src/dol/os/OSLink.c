@@ -11,15 +11,15 @@ void *memset(void *dest, int val, size_t count);
 void DCFlushRange(void *addr, u32 nBytes);
 void ICInvalidateRange(void *addr, u32 nBytes);
 
-void fn_8000DD60(OSModuleInfo *module) {
+void OSNotifyLink(OSModuleInfo *module) {
     (void)module;
 }
 
-void fn_8000DD64(OSModuleInfo *module) {
+void OSNotifyUnlink(OSModuleInfo *module) {
     (void)module;
 }
 
-void fn_8000DD68(u32 arg0) {
+void OSSetStringTable(u32 arg0) {
     *(u32 *)0x800030D0 = arg0;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
 }
 
@@ -205,7 +205,7 @@ BOOL Link(OSModuleInfo *newModule, void *bss, BOOL fixed) {
         }
     }
     memset(bss, 0, moduleHeader->bssSize);
-    fn_8000DD60(newModule);
+    OSNotifyLink(newModule);
     return 1;
 }
 
@@ -339,7 +339,7 @@ BOOL OSUnlink(OSModuleInfo *oldModule) {
     for (moduleInfo = __OSModuleInfoList.head; moduleInfo; moduleInfo = moduleInfo->link.next) {
         Undo(moduleHeader, (OSModuleHeader *)moduleInfo);
     }
-    fn_8000DD64(oldModule);
+    OSNotifyUnlink(oldModule);
     if (__OSStringTable) {
         oldModule->nameOffset -= (u32)__OSStringTable;
     }

@@ -20,7 +20,7 @@ extern void fn_1_465D0(char *, s32);
 extern int fn_1_45D0();
 extern int fn_80008F88(int, int);
 extern void fn_8006FDEC(void);
-extern void fn_80009064(u32 value);
+extern void OSDestroyHeap(u32 value);
 extern void fn_1_46B4(u32 arg0, u32 arg1, char *arg2, s32 arg3);
 extern void fn_1_4DDC0(void);
 extern void fn_1_4F724(void);
@@ -96,9 +96,7 @@ s32 fn_1_47AD4(BitmapResource *arg0_bmp,s32 arg1,s32 arg2,s32 arg3) {
  fn_8006FDEC();
  name=(const char *)(*((lbl_801A66B4) + arg0->unk_4));
 #if VERSION == VERSION_PAL
- /* PAL falls back to the first language's file when the selected one is missing.
-    (PAL objects still link the retail code: this branch reproduces it except for the
-    callee-saved order of arg0, arg1, arg2, arg3 and handle.) */
+ /* PAL falls back to the first language's file when the selected one is missing. */
  if(fn_1_45730((void *)name,&info)==0) {
   name=(const char *)arg0->unk_4[0];
   if(fn_1_45730((void *)name,&info)==0) return 0;
@@ -109,7 +107,7 @@ s32 fn_1_47AD4(BitmapResource *arg0_bmp,s32 arg1,s32 arg2,s32 arg3) {
  if(arg1==0) *(&lbl_1_data_6CA0.unk_0+arg1*3)=lbl_801A6410;
  handle=*(&lbl_1_data_6CA0.unk_0+arg1*3);
  len=strlen(name);
- if(len>=3 && (len += (u32)name, strncmp((const char *)len-3,lbl_1_data_1A364,3)==0)) {
+ if(len>=3 && strncmp(&name[len-3],lbl_1_data_1A364,3)==0) {
   if(fn_1_458A0(&info,lbl_1_bss_3E000,0x20,0)<0) return 0;
   sizeA=(PPC_LWBRX(lbl_1_bss_3E000,0)+0x27)&~0x1F;
   sizeB=(PPC_LWBRX(lbl_1_bss_3E000,4)+0x1F)&~0x1F;
@@ -408,7 +406,7 @@ void fn_1_484CC(s32 index) {
         texture_record++;
     }
 
-    fn_80009064(bitmap_entry[0]);
+    OSDestroyHeap(bitmap_entry[0]);
     fn_1_46B4(lbl_801A6410, bitmap_entry[1],
               (char *)lbl_1_data_1A368, BITMAP_LINE(0x265));
     bitmap_entry[0] = (u32)-1;

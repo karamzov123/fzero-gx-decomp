@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/gx.h"
 
@@ -43,8 +44,8 @@ extern void fn_1_C0510(MemcardWork *);
 extern void fn_1_C1394(MemcardWork *);
 extern u32 fn_3_1307C(void);
 extern void fn_80008BA8(u32, u32, u32);
-extern void fn_8003462C(s32, s32, s32);
-extern void fn_800371F8(s32, EmbColor);
+extern void GXBegin(s32, s32, s32);
+extern void GXSetTevColor(s32, EmbColor);
 extern void fn_8007245C(s32);
 extern void fn_80072864(s32);
 extern void fn_800728A8(s32, s32, s32, s32);
@@ -71,6 +72,8 @@ void fn_3_C3B4(void);
 
 MemcardWork lbl_3_bss_7ED58;
 u32 *lbl_3_bss_7EDA0;
+/* Unknown retail object: .bss 0x7EDA4..0x7EDC0, 0x1C bytes after the card work area that no code in this TU reads. */
+u8 lbl_3_bss_7EDA4[0x1C];
 
 void (*lbl_3_data_1958[6])(void) = {
     fn_3_C128, fn_3_C188, fn_3_C234, fn_3_C28C, fn_3_C328, fn_3_C3B4,
@@ -101,7 +104,11 @@ void fn_3_BE10(void) {
     fn_1_B9BE0();
     fn_1_B9DE8(&lbl_3_bss_7ED58);
     lbl_3_bss_7ED58.flags |= 0x10;
+#if VERSION == VERSION_JPN
+    lbl_3_bss_7ED58.mode = 2;
+#else
     lbl_3_bss_7ED58.mode = 10;
+#endif
     lbl_3_data_1A18 = 0;
     lbl_3_data_1A10 = fn_3_1307C() & 0xff;
     lbl_3_bss_7EDA0 = lbl_3_bss_A1784;
@@ -147,9 +154,9 @@ void fn_3_BF1C(void) {
     {
         EmbColor color = {0x00, 0x00, 0x00, 0xA0};
 
-        fn_800371F8(1, color);
+        GXSetTevColor(1, color);
     }
-    fn_8003462C(0x80, 7, 4);
+    GXBegin(0x80, 7, 4);
     GXWGFifo.f32 = 0.0f;
     GXWGFifo.f32 = 0.0f;
     GXWGFifo.f32 = -1.0f;
@@ -215,7 +222,11 @@ void fn_3_C28C(void) {
 
     fn_80008BA8(lbl_3_bss_7EDA0[lbl_3_data_1A10], work->buffer, work->size);
     if (work->buffer != 0) {
+#if VERSION == VERSION_JPN
+        fn_1_46B4(lbl_801A6410, work->buffer, "emb_memcard.c", 317);
+#else
         fn_1_46B4(lbl_801A6410, work->buffer, "emb_memcard.c", 316);
+#endif
         work->buffer = 0;
         work->size = 0;
     }
@@ -229,7 +240,11 @@ void fn_3_C328(void) {
         work = &lbl_3_bss_7ED58;
         fn_1_C1394(work);
         if (work->buffer != 0) {
+#if VERSION == VERSION_JPN
+            fn_1_46B4(lbl_801A6410, work->buffer, "emb_memcard.c", 341);
+#else
             fn_1_46B4(lbl_801A6410, work->buffer, "emb_memcard.c", 340);
+#endif
             work->buffer = 0;
             work->size = 0;
         }

@@ -4,6 +4,7 @@
 #include "game/vec3.h"
 #include "mathutil_mtxA_z_axis_scaled.h"
 #include "mathutil_vec_cross_prod.h"
+#include "mathutil_sum_of_sq_2.h"
 
 /* Direction/angle, look-at and projection helpers of the engine math library. A separate retail file
  * from mathutil.c and the quaternion routines: its literal pool (the third of three in .sdata2)
@@ -20,11 +21,6 @@ typedef struct {
     Vec3 pos;
     Vec3 dir;
 } VecPair;
-
-typedef struct {
-    Vec3 dir;
-    Vec3 up;
-} DirUp;
 
 typedef struct {
     s16 angle_y;
@@ -282,42 +278,24 @@ void fn_8006F3E4(s16 *arg0, s16 *arg1, s16 *arg2) {
     lbl_8006DB30();
 }
 
-/* WARNING: compiler-diff device, not original code: without opt_common_subs off fn_8006F4E0 differs by 31 diff rows
- * (8 with separate up/dir locals); the z-axis read is the asm kernel, the residue is the squared-length block */
-#pragma opt_common_subs off
-/* WARNING: compiler-diff device, not original code: without opt_dead_assignments off fn_8006F4E0 differs by 8 diff rows
- * (the 0.0f/1.0f literal family and the squared-length fusion, see MWCC_IDIOMS dead ends) */
-#pragma opt_dead_assignments off
 void fn_8006F4E0(s16 *arg0) {
-    DirUp v;
+    Vec3 up;
+    Vec3 dir;
     lbl_8006DAEC();
-    v.up.x = 0.0f;
-    v.up.y = 1.0f;
-    v.up.z = 0.0f;
-    mathutil_mtxA_z_axis_scaled(&v.dir, -1.0f);
-    lbl_8006E1C0(&v.up, &v.up);
-    {
-        f32 z;
-        f32 x;
-        f32 magnitude;
-        x = v.dir.x;
-        z = v.dir.z;
-        magnitude = x * x;
-        magnitude += z * z;
-        arg0[0] = lbl_8006D24C(v.dir.y, lbl_8006D0B4(magnitude));
-    }
-    arg0[1] = lbl_8006D24C(v.dir.x, v.dir.z) - 0x8000;
+    up.x = 0.0f;
+    up.y = 1.0f;
+    up.z = 0.0f;
+    mathutil_mtxA_z_axis_scaled(&dir, -1.0f);
+    lbl_8006E1C0(&up, &up);
+    arg0[0] = lbl_8006D24C(dir.y, lbl_8006D0B4(mathutil_sum_of_sq_2(dir.x, dir.z)));
+    arg0[1] = lbl_8006D24C(dir.x, dir.z) - 0x8000;
     lbl_8006D8D8(arg0[1]);
     mathutil_mtxA_rotate_x(arg0[0]);
-    fn_8006E2B0(&v.up, &v.up);
-    arg0[2] = -lbl_8006D24C(v.up.x, v.up.y);
+    fn_8006E2B0(&up, &up);
+    arg0[2] = -lbl_8006D24C(up.x, up.y);
     lbl_8006DB30();
 }
-#pragma opt_dead_assignments reset
-#pragma opt_common_subs reset
 
-/* WARNING: compiler-diff device, not original code: without opt_dead_assignments off fn_8006F5C4 differs by 9 instructions (0.0f/1.0f literal family) */
-#pragma opt_dead_assignments off
 void fn_8006F5C4(s16 *arg0, s16 *arg1, s16 *arg2) {
     Vec3 vec0;
     Vec3 vec1;
@@ -335,17 +313,7 @@ void fn_8006F5C4(s16 *arg0, s16 *arg1, s16 *arg2) {
     lbl_8006E1C0(&vec1, &vec1);
 
     *arg0 = lbl_8006D24C(vec0.y, vec0.x);
-    {
-        f32 y;
-        f32 x;
-        f32 magnitude;
-
-        y = vec0.y;
-        x = vec0.x;
-        magnitude = y * y;
-        magnitude += x * x;
-        *arg1 = -lbl_8006D24C(vec0.z, lbl_8006D0B4(magnitude));
-    }
+    *arg1 = -lbl_8006D24C(vec0.z, lbl_8006D0B4(mathutil_sum_of_sq_2(vec0.y, vec0.x)));
 
     lbl_8006D91C(*arg0);
     mathutil_mtxA_rotate_y(*arg1);
@@ -355,14 +323,10 @@ void fn_8006F5C4(s16 *arg0, s16 *arg1, s16 *arg2) {
 
     lbl_8006DB30();
 }
-#pragma opt_dead_assignments reset
 
-/* WARNING: compiler-diff device, not original code: without opt_common_subs off fn_8006F6A8 differs by 12 instructions; the x/y magnitude block of fn_8006F5C4 is codegen-neutral but does not remove it (9) */
-#pragma opt_common_subs off
 void fn_8006F6A8(EulerAngles *self) {
     Vec3 vec_b;
     Vec3 vec_a;
-    f32 sum;
 
     lbl_8006DAEC();
 
@@ -377,9 +341,7 @@ void fn_8006F6A8(EulerAngles *self) {
     lbl_8006E1C0(&vec_b, &vec_b);
 
     self->angle_z = lbl_8006D24C(vec_a.y, vec_a.x);
-    sum = vec_a.y;
-    sum = sum * vec_a.y;
-    self->angle_x = -lbl_8006D24C(vec_a.z, lbl_8006D0B4(sum + vec_a.x * vec_a.x));
+    self->angle_x = -lbl_8006D24C(vec_a.z, lbl_8006D0B4(mathutil_sum_of_sq_2(vec_a.y, vec_a.x)));
 
     lbl_8006D91C(self->angle_z);
     mathutil_mtxA_rotate_y(self->angle_x);
@@ -388,8 +350,6 @@ void fn_8006F6A8(EulerAngles *self) {
 
     lbl_8006DB30();
 }
-#pragma opt_common_subs reset
-
 f32 fn_8006F774(f32 arg0, f32 arg1) {
     lbl_801A6618 = arg0 / 2.0f;
     lbl_801A661C = arg1 / 2.0f;

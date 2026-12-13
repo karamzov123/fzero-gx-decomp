@@ -16,9 +16,7 @@ static u8 GX2HWFiltConv[6] = {0x00, 0x04, 0x01, 0x05, 0x02, 0x06};
 static u8 HW2GXFiltConv[8] = {0x00, 0x02, 0x04, 0x00, 0x01, 0x03, 0x05, 0x00};
 
 
-void fn_80035960(s32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, s32 arg6);
-
-typedef enum _GXCITexFmt { GX_TF_C4 = 8, GX_TF_C8, GX_TF_C14X2 } GXCITexFmt;
+void GXSetChanCtrl(s32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, s32 arg6);
 
 static inline void __GXGetTexTileShift(GXTexFmt format, u32 *widthTiles, u32 *heightTiles) {
     switch (format) {
@@ -107,13 +105,6 @@ void __GetImageTileCount(GXTexFmt format, u16 width, u16 height, u32 *a, u32 *b,
     *c = (format == GX_TF_RGBA8 || format == GX_TF_Z24X8) ? 2 : 1;
 }
 
-typedef enum _GXTexWrapMode {
-    GX_CLAMP,
-    GX_REPEAT,
-    GX_MIRROR,
-    GX_MAX_TEXWRAPMODE,
-} GXTexWrapMode;
-
 typedef struct __GXTexObjInt_struct {
     u32 mode0;
     u32 mode1;
@@ -127,90 +118,102 @@ typedef struct __GXTexObjInt_struct {
     u8 flags;
 } __GXTexObjInt;
 
+// GXTexRegion internal data
+typedef struct __GXTexRegionInt_struct {
+    u32 image1;
+    u32 image2;
+    u16 sizeEven;
+    u16 sizeOdd;
+    u8 is32bMipmap;
+    u8 isCached;
+} __GXTexRegionInt;
+
+// GXTlutObj internal data
+typedef struct __GXTlutObjInt_struct {
+    u32 tlut;
+    u32 loadTlut0;
+    u16 numEntries;
+} __GXTlutObjInt;
+
+// GXTlutRegion internal data
+typedef struct __GXTlutRegionInt_struct {
+    u32 loadTlut1;
+    __GXTlutObjInt tlutObj;
+} __GXTlutRegionInt;
+
 void (*DVDLowClearCallback())(u32);
 
-void GXInitTexObj(GXTexObj *obj, void *image_ptr, u16 width, u16 height, GXTexFmt format,
-                 GXTexWrapMode wrap_s, GXTexWrapMode wrap_t, u8 mipmap) {
+void GXInitTexObj(GXTexObj* obj, void* image_ptr, u16 width, u16 height, GXTexFmt format, GXTexWrapMode wrap_s, GXTexWrapMode wrap_t, GXBool mipmap) {
     u32 imageBase;
     u32 maxLOD;
     u16 rowT;
     u16 colT;
     u32 rowC;
     u32 colC;
-    __GXTexObjInt *t = (__GXTexObjInt *)obj;
+    __GXTexObjInt* t = (__GXTexObjInt*)obj;
+
     memset(t, 0, 0x20);
-    do {
-        (t->mode0) = ((u32)(t->mode0) & ~(((1 << (2)) - 1) << (0))) | ((u32)(wrap_s) << (0));
-    } while (0);
-    do {
-        (t->mode0) = ((u32)(t->mode0) & ~(((1 << (2)) - 1) << (2))) | ((u32)(wrap_t) << (2));
-    } while (0);
-    do {
-        (t->mode0) = ((u32)(t->mode0) & ~(((1 << (1)) - 1) << (4))) | ((u32)(1) << (4));
-    } while (0);
-    if (mipmap != 0) {
+    SET_REG_FIELD(t->mode0, 2, 0, wrap_s);
+    SET_REG_FIELD(t->mode0, 2, 2, wrap_t);
+    SET_REG_FIELD(t->mode0, 1, 4, 1);
+
+    if (mipmap) {
         u8 lmax;
         t->flags |= 1;
-        if ((u32)format - 8 <= 2)
-            t->mode0 = (t->mode0 & 0xFFFFFF1F) | 0xA0;
-        else
-            t->mode0 = (t->mode0 & 0xFFFFFF1F) | 0xC0;
+
+        if (format == 8 || format == 9 || format == 10) {
+            SET_REG_FIELD(t->mode0, 3, 5, 5);
+        } else {
+            SET_REG_FIELD(t->mode0, 3, 5, 6);
+        }
+
         if (width > height) {
             maxLOD = 31 - __cntlzw(width);
         } else {
             maxLOD = 31 - __cntlzw(height);
         }
+    
         lmax = 16.0f * maxLOD;
-        do {
-            (t->mode1) = ((u32)(t->mode1) & ~(((1 << (8)) - 1) << (8))) | ((u32)(lmax) << (8));
-        } while (0);
+        SET_REG_FIELD(t->mode1, 8, 8, lmax);
     } else {
-        t->mode0 = (t->mode0 & 0xFFFFFF1F) | 0x80;
+        SET_REG_FIELD(t->mode0, 3, 5, 4);
     }
+
     t->fmt = format;
-    do {
-        (t->image0) = ((u32)(t->image0) & ~(((1 << (10)) - 1) << (0))) | ((u32)(width - 1) << (0));
-    } while (0);
-    do {
-        (t->image0) =
-            ((u32)(t->image0) & ~(((1 << (10)) - 1) << (10))) | ((u32)(height - 1) << (10));
-    } while (0);
-    do {
-        (t->image0) =
-            ((u32)(t->image0) & ~(((1 << (4)) - 1) << (20))) | ((u32)(format & 0xF) << (20));
-    } while (0);
+    SET_REG_FIELD(t->image0, 10, 0, width - 1);
+    SET_REG_FIELD(t->image0, 10, 10, height - 1);
+    SET_REG_FIELD(t->image0, 4, 20, format & 0xF);
     imageBase = (u32)((u32)image_ptr >> 5) & 0x01FFFFFF;
-    do {
-        (t->image3) = ((u32)(t->image3) & ~(((1 << (21)) - 1) << (0))) | ((u32)(imageBase) << (0));
-    } while (0);
+    SET_REG_FIELD(t->image3, 21, 0, imageBase);
+
     switch (format & 0xF) {
-    case 0:
+    case GX_TF_I4:
     case 8:
         t->loadFmt = 1;
         rowT = 3;
         colT = 3;
         break;
-    case 1:
-    case 2:
+    case GX_TF_I8:
+    case GX_TF_IA4:
     case 9:
         t->loadFmt = 2;
         rowT = 3;
         colT = 2;
         break;
-    case 3:
-    case 4:
-    case 5:
+    case GX_TF_IA8:
+    case GX_TF_RGB565:
+    case GX_TF_RGB5A3:
     case 10:
         t->loadFmt = 2;
         rowT = 2;
         colT = 2;
         break;
-    case 6:
+    case GX_TF_RGBA8:
         t->loadFmt = 3;
         rowT = 2;
         colT = 2;
         break;
-    case 14:
+    case GX_TF_CMPR:
         t->loadFmt = 0;
         rowT = 3;
         colT = 3;
@@ -221,79 +224,60 @@ void GXInitTexObj(GXTexObj *obj, void *image_ptr, u16 width, u16 height, GXTexFm
         colT = 2;
         break;
     }
+
     rowC = (width + (1 << rowT) - 1) >> rowT;
     colC = (height + (1 << colT) - 1) >> colT;
     t->loadCnt = (rowC * colC) & 0x7FFF;
     t->flags |= 2;
 }
 
-void GXInitTexObjLOD(GXTexObj *obj, GXTexFilter minFilter, GXTexFilter maxFilter, f32 minLOD,
-                 f32 maxLOD, f32 lodBias, GXBool doBiasClamp, GXBool doEdgeLOD,
-                 GXAnisotropy maxAniso) {
-    GXTexObj *internal = (GXTexObj *)obj;
-    u8 reg1, reg2;
-    if (lodBias < -4.0f) {
-        lodBias = -4.0f;
-    } else if (lodBias >= 4.0f) {
-        lodBias = 3.99f;
+void GXInitTexObjLOD(GXTexObj* obj, GXTexFilter min_filt, GXTexFilter mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, GXAnisotropy max_aniso) {
+    u8 lbias;
+    u8 lmin;
+    u8 lmax;
+    __GXTexObjInt* t = (__GXTexObjInt*)obj;
+
+    if (lod_bias < -4.0f) {
+        lod_bias = -4.0f;
+    } else if (lod_bias >= 4.0f) {
+        lod_bias = 3.99f;
     }
-    (internal->texture_filter) =
-        (internal->texture_filter &
-         ~(((1 << ((22 - 15 + 1))) - 1) << (31 - (15) - ((22 - 15 + 1)) + 1))) |
-        ((int)((u8)(lodBias * 32.0f)) << (31 - (15) - ((22 - 15 + 1)) + 1));
-    (internal->texture_filter) =
-        (internal->texture_filter &
-         ~(((1 << ((27 - 27 + 1))) - 1) << (31 - (27) - ((27 - 27 + 1)) + 1))) |
-        ((int)(maxFilter == 1 ? 1 : 0) << (31 - (27) - ((27 - 27 + 1)) + 1));
-    (internal->texture_filter) =
-        (internal->texture_filter &
-         ~(((1 << ((26 - 24 + 1))) - 1) << (31 - (24) - ((26 - 24 + 1)) + 1))) |
-        ((int)(GX2HWFiltConv[minFilter]) << (31 - (24) - ((26 - 24 + 1)) + 1));
-    (internal->texture_filter) =
-        (internal->texture_filter &
-         ~(((1 << ((23 - 23 + 1))) - 1) << (31 - (23) - ((23 - 23 + 1)) + 1))) |
-        ((int)(doEdgeLOD ? 0 : 1) << (31 - (23) - ((23 - 23 + 1)) + 1));
-    (internal->texture_filter) =
-        (internal->texture_filter &
-         ~(((1 << ((14 - 14 + 1))) - 1) << (31 - (14) - ((14 - 14 + 1)) + 1))) |
-        ((int)(0) << (31 - (14) - ((14 - 14 + 1)) + 1));
-    (internal->texture_filter) =
-        (internal->texture_filter &
-         ~(((1 << ((13 - 13 + 1))) - 1) << (31 - (13) - ((13 - 13 + 1)) + 1))) |
-        ((int)(0) << (31 - (13) - ((13 - 13 + 1)) + 1));
-    (internal->texture_filter) =
-        (internal->texture_filter &
-         ~(((1 << ((12 - 11 + 1))) - 1) << (31 - (11) - ((12 - 11 + 1)) + 1))) |
-        ((int)(maxAniso) << (31 - (11) - ((12 - 11 + 1)) + 1));
-    (internal->texture_filter) =
-        (internal->texture_filter &
-         ~(((1 << ((10 - 10 + 1))) - 1) << (31 - (10) - ((10 - 10 + 1)) + 1))) |
-        ((int)(doBiasClamp) << (31 - (10) - ((10 - 10 + 1)) + 1));
-    if (minLOD < 0.0f) {
-        minLOD = 0.0f;
-    } else if (minLOD > 10.0f) {
-        minLOD = 10.0f;
+
+    lbias = 32.0f * lod_bias;
+    SET_REG_FIELD(t->mode0, 8, 9, lbias);
+    SET_REG_FIELD(t->mode0, 1, 4, (mag_filt == GX_LINEAR) ? 1 : 0);
+    SET_REG_FIELD(t->mode0, 3, 5, GX2HWFiltConv[min_filt]);
+    SET_REG_FIELD(t->mode0, 1, 8, do_edge_lod ? 0 : 1);
+    SET_REG_FIELD(t->mode0, 1, 17, 0);
+    SET_REG_FIELD(t->mode0, 1, 18, 0);
+    SET_REG_FIELD(t->mode0, 2, 19, max_aniso);
+    SET_REG_FIELD(t->mode0, 1, 21, bias_clamp);
+
+    if (min_lod < 0.0f) {
+        min_lod = 0.0f;
+    } else if (min_lod > 10.0f) {
+        min_lod = 10.0f;
     }
-    reg1 = minLOD * 16.0f;
-    if (maxLOD < 0.0f) {
-        maxLOD = 0.0f;
-    } else if (maxLOD > 10.0f) {
-        maxLOD = 10.0f;
+    lmin = 16.0f * min_lod;
+    if (max_lod < 0.0f) {
+        max_lod = 0.0f;
+    } else if (max_lod > 10.0f) {
+        max_lod = 10.0f;
     }
-    reg2 = maxLOD * 16.0f;
-    (internal->texture_lod) = (internal->texture_lod & ~(((1 << ((31 - 24 + 1))) - 1)
-                                                         << (31 - (24) - ((31 - 24 + 1)) + 1))) |
-                              ((int)(reg1) << (31 - (24) - ((31 - 24 + 1)) + 1));
-    (internal->texture_lod) = (internal->texture_lod & ~(((1 << ((23 - 16 + 1))) - 1)
-                                                         << (31 - (16) - ((23 - 16 + 1)) + 1))) |
-                              ((int)(reg2) << (31 - (16) - ((23 - 16 + 1)) + 1));
+    lmax = 16.0f * max_lod;
+    SET_REG_FIELD(t->mode1, 8, 0, lmin);
+    SET_REG_FIELD(t->mode1, 8, 8, lmax);
 }
 
-void fn_80036058(struct fn_80036058_Arg0 *arg0, u32 arg1) {
-    arg0->unk_C = ((arg0->unk_C & ~0x1FFFFF) | ((arg1 >> 5) & 0x1FFFFFF));
+void GXInitTexObjData(GXTexObj* obj, void* image_ptr) {
+    u32 imageBase;
+    __GXTexObjInt* t = (__GXTexObjInt*)obj;
+
+    imageBase = ((u32)image_ptr >> 5) & 0x01FFFFFF;
+    SET_REG_FIELD(t->image3, 21, 0, imageBase);
 }
 
-void fn_80036070(const Fn80036070Data *data, u32 *out_scaled, u16 *out_width, u16 *out_height,
+void GXGetTexObjAll(const Fn80036070Data *data, u32 *out_scaled, u16 *out_width, u16 *out_height,
                  u32 *out_value, u32 *out_flags_low, u32 *out_flags_high, u8 *out_enabled) {
     *out_scaled = (data->scaled_value & 0x001FFFFFu) << 5;
     *out_width = (u16)((data->dimensions & 0x3FFu) + 1);
@@ -304,7 +288,7 @@ void fn_80036070(const Fn80036070Data *data, u32 *out_scaled, u16 *out_width, u1
     *out_enabled = (u8)(!((data->enabled & 1u) - 1u));
 }
 
-u32 fn_800360D8(struct fn_800360D8_Arg0 *arg0) {
+u32 GXGetTexObjData(struct fn_800360D8_Arg0 *arg0) {
     return ((arg0->unk_C & 0x1FFFFF) << 5);
 }
 
@@ -316,11 +300,18 @@ u32 GXGetTexObjHeight(struct GXGetTexObjHeight_Arg0 *arg0) {
     return (((arg0->unk_8 >> 10) & 0x3FF) + 1);
 }
 
-u32 fn_80036104(struct fn_80036104_Arg0 *arg0) {
+u32 GXGetTexObjFmt(struct fn_80036104_Arg0 *arg0) {
     return arg0->unk_14;
 }
 
-void fn_8003610C(const Fn8003610CData *data, u32 *out_table, u32 *out_bit,
+#if VERSION == VERSION_PAL
+GXBool GXGetTexObjMipMap(const GXTexObj *to) {
+    const __GXTexObjInt *t = (const __GXTexObjInt *)to;
+    return (t->flags & 1) == 1;
+}
+#endif
+
+void GXGetTexObjLODAll(const Fn8003610CData *data, u32 *out_table, u32 *out_bit,
                  f32 *out_low, f32 *out_high, f32 *out_signed,
                  u8 *out_flag, u8 *out_inverse, u32 *out_bits) {
     int sign;
@@ -335,129 +326,115 @@ void fn_8003610C(const Fn8003610CData *data, u32 *out_table, u32 *out_bit,
     *out_bits = (data->flags >> 19) & 3u;
 }
 
-void fn_800361F0(GXTexObj *obj, GXTexRegion *region, GXTexMapID map);
+void GXLoadTexObjPreLoaded(GXTexObj *obj, GXTexRegion *region, GXTexMapID map);
 
-void fn_800361F0(GXTexObj *obj, GXTexRegion *region, GXTexMapID map) {
-    GXTexObj *internalObj = (GXTexObj *)obj;
-    GXTexRegion *internalRegion = (GXTexRegion *)region;
-    (internalObj->texture_filter) =
-        (internalObj->texture_filter &
-         ~(((1 << ((7 - 0 + 1))) - 1) << (31 - (0) - ((7 - 0 + 1)) + 1))) |
-        ((int)(GXTexMode0Ids[map]) << (31 - (0) - ((7 - 0 + 1)) + 1));
-    (internalObj->texture_lod) = (internalObj->texture_lod &
-                                  ~(((1 << ((7 - 0 + 1))) - 1) << (31 - (0) - ((7 - 0 + 1)) + 1))) |
-                                 ((int)(GXTexMode1Ids[map]) << (31 - (0) - ((7 - 0 + 1)) + 1));
-    (internalObj->texture_size) =
-        (internalObj->texture_size &
-         ~(((1 << ((7 - 0 + 1))) - 1) << (31 - (0) - ((7 - 0 + 1)) + 1))) |
-        ((int)(GXTexImage0Ids[map]) << (31 - (0) - ((7 - 0 + 1)) + 1));
-    (internalRegion->tmem_even) =
-        (internalRegion->tmem_even & ~(((1 << ((7 - 0 + 1))) - 1) << (31 - (0) - ((7 - 0 + 1)) + 1))) |
-        ((int)(GXTexImage1Ids[map]) << (31 - (0) - ((7 - 0 + 1)) + 1));
-    (internalRegion->tmem_odd) =
-        (internalRegion->tmem_odd & ~(((1 << ((7 - 0 + 1))) - 1) << (31 - (0) - ((7 - 0 + 1)) + 1))) |
-        ((int)(GXTexImage2Ids[map]) << (31 - (0) - ((7 - 0 + 1)) + 1));
-    (internalObj->texture_address) =
-        (internalObj->texture_address &
-         ~(((1 << ((7 - 0 + 1))) - 1) << (31 - (0) - ((7 - 0 + 1)) + 1))) |
-        ((int)(GXTexImage3Ids[map]) << (31 - (0) - ((7 - 0 + 1)) + 1));
-    GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-    GXWGFifo.s32 = (internalObj->texture_filter);
-    ;
-    GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-    GXWGFifo.s32 = (internalObj->texture_lod);
-    ;
-    GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-    GXWGFifo.s32 = (internalObj->texture_size);
-    ;
-    GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-    GXWGFifo.s32 = (internalRegion->tmem_even);
-    ;
-    GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-    GXWGFifo.s32 = (internalRegion->tmem_odd);
-    ;
-    GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-    GXWGFifo.s32 = (internalObj->texture_address);
-    ;
-    if ((internalObj->texture_flags & 2) == 0) {
-        GXTlutObj *tlut = (GXTlutObj *)gx->tlutRegionCallback(internalObj->tlut_name);
-        (tlut->address) =
-            (tlut->address & ~(((1 << ((7 - 0 + 1))) - 1) << (31 - (0) - ((7 - 0 + 1)) + 1))) |
-            ((int)(GXTexTlutIds[map]) << (31 - (0) - ((7 - 0 + 1)) + 1));
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (tlut->address);
-        ;
+void GXLoadTexObjPreLoaded(GXTexObj* obj, GXTexRegion* region, GXTexMapID id) {
+    __GXTlutRegionInt* tlr;
+    __GXTexObjInt* t = (__GXTexObjInt*)obj;
+    __GXTexRegionInt* r = (__GXTexRegionInt *)region;
+#if VERSION == VERSION_PAL
+    /* The register words before the register numbers are merged in. The library's debug build checks
+       them; the release build kept the six locals, whose stack homes retail's frame still has. */
+    u32 m0 = t->mode0;
+    u32 m1 = t->mode1;
+    u32 img0 = t->image0;
+    u32 img1 = r->image1;
+    u32 img2 = r->image2;
+    u32 img3 = t->image3;
+#endif
+
+
+    SET_REG_FIELD(t->mode0, 8, 24, GXTexMode0Ids[id]);
+    SET_REG_FIELD(t->mode1, 8, 24, GXTexMode1Ids[id]);
+    SET_REG_FIELD(t->image0, 8, 24, GXTexImage0Ids[id]);
+    SET_REG_FIELD(r->image1, 8, 24, GXTexImage1Ids[id]);
+    SET_REG_FIELD(r->image2, 8, 24, GXTexImage2Ids[id]);
+    SET_REG_FIELD(t->image3, 8, 24, GXTexImage3Ids[id]);
+
+    GX_WRITE_RAS_REG(t->mode0);
+    GX_WRITE_RAS_REG(t->mode1);
+    GX_WRITE_RAS_REG(t->image0);
+    GX_WRITE_RAS_REG(r->image1);
+    GX_WRITE_RAS_REG(r->image2);
+    GX_WRITE_RAS_REG(t->image3);
+
+    if (!(t->flags & 2)) {
+        tlr = (__GXTlutRegionInt*)gx->tlutRegionCallback(t->tlutName);
+
+        SET_REG_FIELD(tlr->tlutObj.tlut, 8, 24, GXTexTlutIds[id]);
+        GX_WRITE_RAS_REG(tlr->tlutObj.tlut);
     }
-    gx->tImage0[map] = internalObj->texture_size;
-    gx->tMode0[map] = internalObj->texture_filter;
-    gx->dirtyState |= GX_DIRTY_SU_TEX;
-    gx->bpSentNot = ((GXBool)0);
+
+    gx->tImage0[id] = t->image0;
+    gx->tMode0[id] = t->mode0;
+    gx->dirtyState |= 1;
+    gx->bpSentNot = 0;
 }
 
-void GXLoadTexObj(GXTexObj *obj, GXTexMapID id) {
-    GXTexRegion *region = gx->texRegionCallback(obj, id);
+void GXLoadTexObj(GXTexObj* obj, GXTexMapID id) {
+    GXTexRegion* r;
 
-    fn_800361F0(obj, region, id);
+    r = gx->texRegionCallback(obj, id);
+    GXLoadTexObjPreLoaded(obj, r, id);
 }
 
-void GXInitTexCacheRegion(GXTexRegion *region, u8 enable, u32 tmem_even, s32 size_even,
-                          u32 tmem_odd, s32 size_odd) {
-    s32 even;
-    s32 odd;
+void GXInitTexCacheRegion(GXTexRegion* region, u8 is_32b_mipmap, u32 tmem_even, GXTexCacheSize size_even, u32 tmem_odd, GXTexCacheSize size_odd) {
+    u32 WidthExp2;
+    __GXTexRegionInt* t = (__GXTexRegionInt*)region;
 
     switch (size_even) {
-    case 0:
-        even = 3;
+    case GX_TEXCACHE_32K:
+        WidthExp2 = 3;
         break;
-    case 1:
-        even = 4;
+    case GX_TEXCACHE_128K:
+        WidthExp2 = 4;
         break;
-    case 2:
-        even = 5;
+    case GX_TEXCACHE_512K:
+        WidthExp2 = 5;
         break;
     default:
         break;
-        even = 5;
     }
 
-    region->tmem_even = 0;
-    region->tmem_even = (region->tmem_even & ~0x7FFFu) | (tmem_even >> 5);
-    region->tmem_even = (region->tmem_even & ~0x38000u) | (even << 15);
-    region->tmem_even = (region->tmem_even & ~0x1C0000u) | (even << 18);
-    region->tmem_even &= ~0x200000u;
+    t->image1 = 0;
+    SET_REG_FIELD(t->image1, 15, 0, tmem_even >> 5);
+    SET_REG_FIELD(t->image1, 3, 15, WidthExp2);
+    SET_REG_FIELD(t->image1, 3, 18, WidthExp2);
+    SET_REG_FIELD(t->image1, 1, 21, 0);
 
     switch (size_odd) {
-    case 0:
-        even = 3;
+    case GX_TEXCACHE_32K:
+        WidthExp2 = 3;
         break;
-    case 1:
-        even = 4;
+    case GX_TEXCACHE_128K:
+        WidthExp2 = 4;
         break;
-    case 2:
-        even = 5;
+    case GX_TEXCACHE_512K:
+        WidthExp2 = 5;
         break;
-    case 3:
-        even = 0;
+    case GX_TEXCACHE_NONE:
+        WidthExp2 = 0;
         break;
     default:
         break;
-        even = 0;
     }
 
-    region->tmem_odd = 0;
-    region->tmem_odd = (region->tmem_odd & ~0x7FFFu) | (tmem_odd >> 5);
-    region->tmem_odd = (region->tmem_odd & ~0x38000u) | (even << 15);
-    region->tmem_odd = (region->tmem_odd & ~0x1C0000u) | (even << 18);
-
-    region->enable = enable;
-    region->is_32bit = 1;
+    t->image2 = 0;
+    SET_REG_FIELD(t->image2, 15, 0, tmem_odd >> 5);
+    SET_REG_FIELD(t->image2, 3, 15, WidthExp2);
+    SET_REG_FIELD(t->image2, 3, 18, WidthExp2);
+    t->is32bMipmap = is_32b_mipmap;
+    t->isCached = 1;
 }
 
-void GXInitTlutRegion(GXTlutRegion *arg0, u32 arg1, u32 arg2) {
-    arg0->unk0 = 0;
-    arg0->unk0 = ((arg0->unk0 & ~0x3FF) | ((u32)(arg1 - 0x80000) >> 9));
-    arg0->unk0 = ((arg0->unk0 & 0xFFE003FF) | (arg2 << 10));
-    arg0->unk0 = ((arg0->unk0 & 0xFFFFFF) | 0x65000000);
+void GXInitTlutRegion(GXTlutRegion* region, u32 tmem_addr, GXTlutSize tlut_size) {
+    __GXTlutRegionInt* t = (__GXTlutRegionInt *)region;
+
+    t->loadTlut1 = 0;
+    tmem_addr -= 0x80000;
+    SET_REG_FIELD(t->loadTlut1, 10, 0, tmem_addr >> 9);
+    SET_REG_FIELD(t->loadTlut1, 11, 10, tlut_size);
+    SET_REG_FIELD(t->loadTlut1, 8, 24, 0x65);
 }
 
 void __GXFlushTextureState(void);
@@ -473,199 +450,216 @@ void GXInvalidateTexAll(void) {
     __GXFlushTextureState();
 }
 
-GXTexRegionCallback GXSetTexRegionCallback(GXTexRegionCallback callback) {
-    GXTexRegionCallback old = gx->texRegionCallback;
+GXTexRegionCallback GXSetTexRegionCallback(GXTexRegionCallback f) {
+    GXTexRegionCallback oldcb = gx->texRegionCallback;
 
-    gx->texRegionCallback = callback;
-    return old;
+    gx->texRegionCallback = f;
+    return oldcb;
 }
 
-GXTlutRegionCallback GXSetTlutRegionCallback(GXTlutRegionCallback callback) {
-    GXTlutRegionCallback old = gx->tlutRegionCallback;
+GXTlutRegionCallback GXSetTlutRegionCallback(GXTlutRegionCallback f) {
+    GXTlutRegionCallback oldcb = gx->tlutRegionCallback;
 
-    gx->tlutRegionCallback = callback;
-    return old;
+    gx->tlutRegionCallback = f;
+    return oldcb;
 }
 
-#define SET_REG_FIELD(reg, size, shift, val) \
-    ((reg) = ((reg) & ~(((1 << (size)) - 1) << (shift))) | ((val) << (shift)))
-#define GET_REG_FIELD(reg, size, shift) (((reg) >> (shift)) & ((1 << (size)) - 1))
 
-void fn_800365B4(u32 tex_map, u32 tex_coord) {
-    u32 width;
-    u32 height;
+static void __SetSURegs(u32 tmap, u32 tcoord) {
+    u32 w;
+    u32 h;
     u8 s_bias;
     u8 t_bias;
-    width = GET_REG_FIELD(gx->tImage0[tex_map], 10, 0);
-    height = (gx->tImage0[tex_map] & 0xffc00) >> 10;
-    SET_REG_FIELD(gx->suTs0[tex_coord], 16, 0, width);
-    SET_REG_FIELD(gx->suTs1[tex_coord], 16, 0, height);
-    s_bias = GET_REG_FIELD(gx->tMode0[tex_map], 2, 0) == 1;
-    t_bias = GET_REG_FIELD(gx->tMode0[tex_map], 2, 2) == 1;
-    SET_REG_FIELD(gx->suTs0[tex_coord], 1, 16, s_bias);
-    SET_REG_FIELD(gx->suTs1[tex_coord], 1, 16, t_bias);
-    GX_WRITE_RAS_REG(gx->suTs0[tex_coord]);
-    GX_WRITE_RAS_REG(gx->suTs1[tex_coord]);
+
+    w = GET_REG_FIELD(gx->tImage0[tmap], 10, 0);
+    h = GET_REG_FIELD(gx->tImage0[tmap], 10, 10);
+    SET_REG_FIELD(gx->suTs0[tcoord], 16, 0, w);
+    SET_REG_FIELD(gx->suTs1[tcoord], 16, 0, h);
+    s_bias = GET_REG_FIELD(gx->tMode0[tmap], 2, 0) == 1;
+    t_bias = GET_REG_FIELD(gx->tMode0[tmap], 2, 2) == 1;
+    SET_REG_FIELD(gx->suTs0[tcoord], 1, 16, s_bias);
+    SET_REG_FIELD(gx->suTs1[tcoord], 1, 16, t_bias);
+    GX_WRITE_RAS_REG(gx->suTs0[tcoord]);
+    GX_WRITE_RAS_REG(gx->suTs1[tcoord]);
     gx->bpSentNot = 0;
 }
 
 void __GXSetSUTexRegs(void) {
+    u32 nStages;
+    u32 nIndStages;
     u32 i;
-    u32 b;
-    u32 a;
-    u32 c;
-    u32 d;
-    u32 stackFiller;
-    if (gx->tcsManEnab != 0xff) {
-        a = ((gx->genMode) >> (31 - (18) - ((21 - 18 + 1)) + 1) & ((1 << ((21 - 18 + 1))) - 1)) + 1;
-        b = ((gx->genMode) >> (31 - (13) - ((15 - 13 + 1)) + 1) & ((1 << ((15 - 13 + 1))) - 1));
-        for (i = 0; i < b; i++) {
+    u32 map;
+    u32 tmap;
+    u32 coord;
+    u32* ptref;
+
+    if (gx->tcsManEnab != 0xFF) {
+        nStages = GET_REG_FIELD(gx->genMode, 4, 10) + 1;
+        nIndStages = GET_REG_FIELD(gx->genMode, 3, 16);
+        for (i = 0; i < nIndStages; i++) {
             switch (i) {
             case 0:
-                c = ((gx->iref) >> (31 - (29) - ((31 - 29 + 1)) + 1) &
-                     ((1 << ((31 - 29 + 1))) - 1));
-                d = ((gx->iref) >> (31 - (26) - ((28 - 26 + 1)) + 1) &
-                     ((1 << ((28 - 26 + 1))) - 1));
+                tmap = GET_REG_FIELD(gx->iref, 3, 0);
+                coord = GET_REG_FIELD(gx->iref, 3, 3);
                 break;
             case 1:
-                c = ((gx->iref) >> (31 - (23) - ((25 - 23 + 1)) + 1) &
-                     ((1 << ((25 - 23 + 1))) - 1));
-                d = ((gx->iref) >> (31 - (20) - ((22 - 20 + 1)) + 1) &
-                     ((1 << ((22 - 20 + 1))) - 1));
+                tmap = GET_REG_FIELD(gx->iref, 3, 6);
+                coord = GET_REG_FIELD(gx->iref, 3, 9);
                 break;
             case 2:
-                c = ((gx->iref) >> (31 - (17) - ((19 - 17 + 1)) + 1) &
-                     ((1 << ((19 - 17 + 1))) - 1));
-                d = ((gx->iref) >> (31 - (14) - ((16 - 14 + 1)) + 1) &
-                     ((1 << ((16 - 14 + 1))) - 1));
+                tmap = GET_REG_FIELD(gx->iref, 3, 12);
+                coord = GET_REG_FIELD(gx->iref, 3, 15);
                 break;
             case 3:
-                c = ((gx->iref) >> (31 - (11) - ((13 - 11 + 1)) + 1) &
-                     ((1 << ((13 - 11 + 1))) - 1));
-                d = ((gx->iref) >> (31 - (8) - ((10 - 8 + 1)) + 1) & ((1 << ((10 - 8 + 1))) - 1));
+                tmap = GET_REG_FIELD(gx->iref, 3, 18);
+                coord = GET_REG_FIELD(gx->iref, 3, 21);
                 break;
             }
-            if (!(gx->tcsManEnab & (1 << d))) {
-                fn_800365B4(c, d);
+            if (!(gx->tcsManEnab & (1 << coord))) {
+                __SetSURegs(tmap, coord);
             }
         }
-        for (i = 0; i < a; i++) {
-            u32 *g = &gx->tref[i / 2];
-            c = gx->texmapId[i] & ~0x100;
+
+        i = 0;
+        for (i = 0; i < nStages; i++) {
+            ptref = &gx->tref[i / 2];
+            map = gx->texmapId[i];
+            tmap = map & 0xFFFFFEFF;
             if (i & 1) {
-                d = ((*g) >> (31 - (14) - ((16 - 14 + 1)) + 1) & ((1 << ((16 - 14 + 1))) - 1));
+                coord = GET_REG_FIELD(*ptref, 3, 15);
             } else {
-                d = ((*g) >> (31 - (26) - ((28 - 26 + 1)) + 1) & ((1 << ((28 - 26 + 1))) - 1));
+                coord = GET_REG_FIELD(*ptref, 3, 3);
             }
-            if (c != 0xff && !(gx->tcsManEnab & (1 << d)) && gx->tevTcEnab & (1 << i)) {
-                fn_800365B4(c, d);
+            if ((tmap != 0xFF) && !(gx->tcsManEnab & (1 << coord)) && (gx->tevTcEnab & (1 << i))) {
+                __SetSURegs(tmap, coord);
             }
         }
     }
 }
 
+#if VERSION == VERSION_PAL
 void __GXSetTmemConfig(u32 config) {
     switch (config) {
+    case 2:
+        GX_WRITE_RAS_REG(0x8c0d8000);
+        GX_WRITE_RAS_REG(0x900dc000);
+
+        GX_WRITE_RAS_REG(0x8d0d8800);
+        GX_WRITE_RAS_REG(0x910dc800);
+
+        GX_WRITE_RAS_REG(0x8e0d9000);
+        GX_WRITE_RAS_REG(0x920dd000);
+
+        GX_WRITE_RAS_REG(0x8f0d9800);
+        GX_WRITE_RAS_REG(0x930dd800);
+
+        GX_WRITE_RAS_REG(0xac0da000);
+        GX_WRITE_RAS_REG(0xb00dc400);
+
+        GX_WRITE_RAS_REG(0xad0da800);
+        GX_WRITE_RAS_REG(0xb10dcc00);
+
+        GX_WRITE_RAS_REG(0xae0db000);
+        GX_WRITE_RAS_REG(0xb20dd400);
+
+        GX_WRITE_RAS_REG(0xaf0db800);
+        GX_WRITE_RAS_REG(0xb30ddc00);
+        break;
     case 1:
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0x8c0d8000);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0x900dc000);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0x8d0d8800);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0x910dc800);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0x8e0d9000);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0x920dd000);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0x8f0d9800);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0x930dd800);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0xac0da000);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0xb00de000);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0xad0da800);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0xb10de800);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0xae0db000);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0xb20df000);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0xaf0db800);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0xb30df800);
-        ;
+        GX_WRITE_RAS_REG(0x8c0d8000);
+        GX_WRITE_RAS_REG(0x900dc000);
+
+        GX_WRITE_RAS_REG(0x8d0d8800);
+        GX_WRITE_RAS_REG(0x910dc800);
+
+        GX_WRITE_RAS_REG(0x8e0d9000);
+        GX_WRITE_RAS_REG(0x920dd000);
+
+        GX_WRITE_RAS_REG(0x8f0d9800);
+        GX_WRITE_RAS_REG(0x930dd800);
+
+        GX_WRITE_RAS_REG(0xac0da000);
+        GX_WRITE_RAS_REG(0xb00de000);
+
+        GX_WRITE_RAS_REG(0xad0da800);
+        GX_WRITE_RAS_REG(0xb10de800);
+
+        GX_WRITE_RAS_REG(0xae0db000);
+        GX_WRITE_RAS_REG(0xb20df000);
+
+        GX_WRITE_RAS_REG(0xaf0db800);
+        GX_WRITE_RAS_REG(0xb30df800);
+
         break;
     case 0:
     default:
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0x8c0d8000);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0x900dc000);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0x8d0d8400);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0x910dc400);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0x8e0d8800);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0x920dc800);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0x8f0d8c00);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0x930dcc00);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0xac0d9000);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0xb00dd000);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0xad0d9400);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0xb10dd400);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0xae0d9800);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0xb20dd800);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0xaf0d9c00);
-        ;
-        GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-        GXWGFifo.s32 = (0xb30ddc00);
-        ;
+        GX_WRITE_RAS_REG(0x8c0d8000);
+        GX_WRITE_RAS_REG(0x900dc000);
+
+        GX_WRITE_RAS_REG(0x8d0d8400);
+        GX_WRITE_RAS_REG(0x910dc400);
+
+        GX_WRITE_RAS_REG(0x8e0d8800);
+        GX_WRITE_RAS_REG(0x920dc800);
+
+        GX_WRITE_RAS_REG(0x8f0d8c00);
+        GX_WRITE_RAS_REG(0x930dcc00);
+
+        GX_WRITE_RAS_REG(0xac0d9000);
+        GX_WRITE_RAS_REG(0xb00dd000);
+
+        GX_WRITE_RAS_REG(0xad0d9400);
+        GX_WRITE_RAS_REG(0xb10dd400);
+
+        GX_WRITE_RAS_REG(0xae0d9800);
+        GX_WRITE_RAS_REG(0xb20dd800);
+
+        GX_WRITE_RAS_REG(0xaf0d9c00);
+        GX_WRITE_RAS_REG(0xb30ddc00);
+
         break;
     }
 }
+#else
+void __GXSetTmemConfig(u32 config) {
+    switch (config) {
+    case 1:
+        GX_WRITE_RAS_REG(0x8c0d8000);
+        GX_WRITE_RAS_REG(0x900dc000);
+        GX_WRITE_RAS_REG(0x8d0d8800);
+        GX_WRITE_RAS_REG(0x910dc800);
+        GX_WRITE_RAS_REG(0x8e0d9000);
+        GX_WRITE_RAS_REG(0x920dd000);
+        GX_WRITE_RAS_REG(0x8f0d9800);
+        GX_WRITE_RAS_REG(0x930dd800);
+        GX_WRITE_RAS_REG(0xac0da000);
+        GX_WRITE_RAS_REG(0xb00de000);
+        GX_WRITE_RAS_REG(0xad0da800);
+        GX_WRITE_RAS_REG(0xb10de800);
+        GX_WRITE_RAS_REG(0xae0db000);
+        GX_WRITE_RAS_REG(0xb20df000);
+        GX_WRITE_RAS_REG(0xaf0db800);
+        GX_WRITE_RAS_REG(0xb30df800);
+        break;
+    case 0:
+    default:
+        GX_WRITE_RAS_REG(0x8c0d8000);
+        GX_WRITE_RAS_REG(0x900dc000);
+        GX_WRITE_RAS_REG(0x8d0d8400);
+        GX_WRITE_RAS_REG(0x910dc400);
+        GX_WRITE_RAS_REG(0x8e0d8800);
+        GX_WRITE_RAS_REG(0x920dc800);
+        GX_WRITE_RAS_REG(0x8f0d8c00);
+        GX_WRITE_RAS_REG(0x930dcc00);
+        GX_WRITE_RAS_REG(0xac0d9000);
+        GX_WRITE_RAS_REG(0xb00dd000);
+        GX_WRITE_RAS_REG(0xad0d9400);
+        GX_WRITE_RAS_REG(0xb10dd400);
+        GX_WRITE_RAS_REG(0xae0d9800);
+        GX_WRITE_RAS_REG(0xb20dd800);
+        GX_WRITE_RAS_REG(0xaf0d9c00);
+        GX_WRITE_RAS_REG(0xb30ddc00);
+        break;
+    }
+}
+#endif

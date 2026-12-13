@@ -10,7 +10,7 @@
 
 CARDControl lbl_80177960[2];
 DVDDiskID lbl_80177B80;
-u16 lbl_801A6BC0 __attribute__((aligned(32)));
+u16 lbl_801A6BC0;
 
 void OSCancelAlarm(OSAlarm *alarm);
 void OSSetAlarm(OSAlarm *alarm, OSTime tick, OSAlarmHandler handler);
@@ -21,7 +21,7 @@ s32 __CARDClearStatus(s32 chan);
 s32 __CARDStart(s32 chan, CARDCallback txCallback, CARDCallback exiCallback);
 s32 Retry(s32 chan);
 s32 CARDUnmount(s32 chan);
-u16 *fn_8002C0B8(CARDControl *card);
+u16 *__CARDGetFatBlock(CARDControl *card);
 CARDDir *fn_8002C4BC(CARDControl *card);
 void __CARDSetDiskID(const DVDDiskID *id);
 
@@ -419,7 +419,11 @@ s32 __CARDEraseSector(s32 chan, u32 addr, CARDCallback callback) {
     return result;
 }
 
+#if VERSION == VERSION_PAL
+const char *__CARDVersion = "<< Dolphin SDK - CARD\trelease build: Apr 17 2003 12:34:19 (0x2301) >>";
+#else
 const char *__CARDVersion = "<< Dolphin SDK - CARD\trelease build: Sep  5 2002 05:35:20 (0x2301) >>";
+#endif
 
 s32 OnReset_CARDBios(u32 arg0);
 OSResetFunctionInfo lbl_8012AA50 = {
@@ -436,36 +440,37 @@ extern void OSInitThreadQueue(OSThreadQueue *);
 extern void OSCreateAlarm(OSAlarm *);
 extern void OSRegisterResetFunction(OSResetFunctionInfo *);
 
-#pragma opt_dead_assignments off
 void CARDInit(void) {
-    CARDControl *card = lbl_80177960;
-    s32 i;
+    int chan;
 
-    card = lbl_80177960;
-    if (card[0].diskID == 0 || card[1].diskID == 0) {
-        lbl_801A6BC0 = OSGetFontEncode();
-        OSRegisterVersion(__CARDVersion);
-        DSPInit();
-        OSInitAlarm();
-        i = 0;
-        do {
-            card->result = -3;
-            OSInitThreadQueue(&card->threadQueue);
-            OSCreateAlarm(&card->alarm);
-            i++;
-            card++;
-        } while (i < 2);
-        __CARDSetDiskID((const DVDDiskID *)0x80000000); /* fzgx-allow: A1,A2 OS lowmem disk ID */
-        OSRegisterResetFunction(&lbl_8012AA50);
+    if (lbl_80177960[0].diskID && lbl_80177960[1].diskID) {
+        return;
     }
-}
-#pragma opt_dead_assignments reset
 
-u16 fn_8002A744(void) {
+    lbl_801A6BC0 = OSGetFontEncode();
+
+    OSRegisterVersion(__CARDVersion);
+
+    DSPInit();
+    OSInitAlarm();
+
+    for (chan = 0; chan < 2; ++chan) {
+        CARDControl *card = &lbl_80177960[chan];
+
+        card->result = -3;
+        OSInitThreadQueue(&card->threadQueue);
+        OSCreateAlarm(&card->alarm);
+    }
+    __CARDSetDiskID((const DVDDiskID *)0x80000000); /* fzgx-allow: A1,A2 OS lowmem disk ID */
+
+    OSRegisterResetFunction(&lbl_8012AA50);
+}
+
+u16 __CARDGetFontEncode(void) {
     return lbl_801A6BC0;
 }
 
-u16 fn_8002A74C(u16 encode) {
+u16 __CARDSetFontEncode(u16 encode) {
     u16 prev = lbl_801A6BC0;
     switch (encode) {
     case 0:
@@ -482,11 +487,11 @@ void __CARDSetDiskID(const DVDDiskID *id) {
     storage[1].diskID = id ? id : (const DVDDiskID *)&storage[2];
 }
 
-const DVDDiskID *fn_8002A7AC(s32 chan) {
+const DVDDiskID *CARDGetDiskID(s32 chan) {
     return lbl_80177960[chan].diskID;
 }
 
-s32 fn_8002A7C4(s32 chan, const DVDDiskID *diskID) {
+s32 CARDSetDiskID(s32 chan, const DVDDiskID *diskID) {
     CARDControl *card;
     BOOL enabled;
 
@@ -557,7 +562,7 @@ s32 CARDFreeBlocks(s32 chan, s32 *byteNotUsed, s32 *filesNotUsed) {
     if (result < 0) {
         return result;
     }
-    fat = fn_8002C0B8(card);
+    fat = __CARDGetFatBlock(card);
     dir = fn_8002C4BC(card);
     if (fat == 0 || dir == 0) {
         return __CARDPutControlBlock(card, -6);

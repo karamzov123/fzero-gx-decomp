@@ -206,7 +206,7 @@ typedef struct LGFFData {
     s32 unk_E8;
     s32 unk_EC;
     /* volatile: retail orders this pointer load before the generation load in fn_8006BC84. */
-    /* WARNING: compiler-diff device, not original code: volatile pointer member orders the values load before the generation load in fn_8006BC84; plain u32 * 10 diff lines */
+    /* WARNING: compiler-diff device, not original code: volatile pointer member orders the values load before the generation load in fn_8006BC84; plain u32 * 4 diff lines (the scheduler issues the lbl_801A6C94 load first) */
     u32 *volatile values;
     LGEffect *items[64];
     u8 pad_1F4[0x1000];
@@ -235,12 +235,12 @@ f32 lbl_801327F8[10] __attribute__((aligned(8))) = {
 };
 s32 lbl_8019E114[11];
 
-extern void fn_800137C4(s32, void *);
-extern s32 fn_80013428(s32, void *);
-extern void fn_800139E8(u32, u32, s32);
+extern void SIReadSteering(s32, void *);
+extern s32 SIResetSteeringAsync(s32, void *);
+extern void SIControlSteering(u32, u32, s32);
 extern u32 PADSetSamplingCallback(u32);
-extern f64 fn_80088598(f32, f32);
-extern f64 fn_800883E8(f64);
+extern f64 pow(f32, f32);
+extern f64 sin(f64);
 extern s32 OSGetTick(void);
 
 s32 fn_8006B3F0(Fn8006B048Entry *data);
@@ -425,7 +425,7 @@ void fn_8006AF94(void) {
         entry = (Fn8006B048Entry *)(base + i * 0x1248);
         if (entry->flags.flag7) {
             out = (Fn8006AF94Out *)((u8 *)entry + 0xc);
-            fn_800137C4(i, out);
+            SIReadSteering(i, out);
             switch (out->status) {
             case -1:
                 entry->status.unk_9 = -1;
@@ -499,8 +499,8 @@ void fn_8006B188(void) {
             entry = (Fn8006B048Entry *)(base + i * 0x1248);
             fn_8006B92C((LGFFData *)entry->data_50);
             fn_8006B048(entry, i);
-            fn_80013428(i, fn_8006AA20);
-            fn_800137C4(i, (u8 *)entry + 0xc);
+            SIResetSteeringAsync(i, fn_8006AA20);
+            SIReadSteering(i, (u8 *)entry + 0xc);
             i++;
             off += 0x1248;
         } while (i < 4);
@@ -518,7 +518,7 @@ void fn_8006B224(void) {
         base = (u8 *)lbl_80199670;
         for (i = 0; i < 4; i++) {
             fn_8006B3F0((Fn8006B048Entry *)(base + i * 0x1248));
-            fn_800139E8(i, 0x400, 0);
+            SIControlSteering(i, 0x400, 0);
         }
         lbl_801A6C88 = 0;
     }
@@ -546,10 +546,10 @@ s32 fn_8006B294(s32 index, u32 *out) {
         *out = entry->value;
         return -3;
     }
-    if (fn_80013428(index, fn_8006AA20) != -1) {
+    if (SIResetSteeringAsync(index, fn_8006AA20) != -1) {
         fn_8006B048(entry, index);
         data = (u8 *)entry + 0xc;
-        fn_800137C4(index, data);
+        SIReadSteering(index, data);
         state = ((u8 *)lbl_80199670)[offset + 0x14];
         switch (state) {
         case -1:
@@ -779,7 +779,7 @@ void fn_8006B92C(LGFFData *arg0) {
 
 /* Power curve sample at x / 128; the conversions share one stack slot only when inlined. */
 static inline f32 curve(s32 x) {
-    return fn_80088598(x / 128.0f, 0.6666667f);
+    return pow(x / 128.0f, 0.6666667f);
 }
 
 void fn_8006B99C(void) {
@@ -891,7 +891,6 @@ s32 fn_8006BC50(LGFFData *data) {
 }
 
 /* WARNING: compiler-diff device, not original code: opt_propagation off around fn_8006BC84; without it 10 diff lines */
-#pragma opt_propagation off
 u32 fn_8006BC84(LGFFData *data) {
     u32 count;
     u32 result;
@@ -900,24 +899,17 @@ u32 fn_8006BC84(LGFFData *data) {
     count = lbl_801A6C90;
     result = -1;
     for (i = 0; i < 0x40; i++) {
-        u32 index;
-        u32 packed;
-        u32 *values;
+        u32 index = (i + count) & 0x3f;
 
-        index = (i + count) & 0x3f;
-        if (data->items[index] != 0) {
-            continue;
+        if (data->items[index] == 0) {
+            lbl_801A6C90 = index + 1;
+            lbl_801A6C90 &= 0x3f;
+            result = (index & 0x3f) | (((*data->values << 16) | ((lbl_801A6C94 & 0xff) << 8)) & ~0x3f);
+            break;
         }
-        lbl_801A6C90 = index + 1;
-        lbl_801A6C90 &= 0x3f;
-        values = data->values;
-        packed = (lbl_801A6C94 & 0xff) << 8;
-        result = (((index & 0x3f)) | (((((((*values << 16) & 0xffff0000)) | ((packed & ~0xffff0000)))) & ~0x3f)));
-        break;
     }
     return result;
 }
-#pragma opt_propagation reset
 
 /* Word-aligned clear: eight words per pass, then the byte tail. */
 static inline void ClearAligned(u32 *p, u32 n) {
@@ -959,7 +951,7 @@ void fn_8006BCF8(void *arg0) {
     if (lbl_801A6C98 == 0) {
         for (j = 0; j < 64; j++) {
             /* WARNING: compiler-diff device, not original code: the original statements are
-             *     lbl_8019E014[j] = 1024.0f * (f32)fn_800883E8(3.1415927f * (f32)j / 128.0f);
+             *     lbl_8019E014[j] = 1024.0f * (f32)sin(3.1415927f * (f32)j / 128.0f);
              *     lbl_8019E094[j] = (j * 0x400) / 63;
              * The retail compiler's scheduler treated a float-literal load as possibly aliasing later
              * stores, so the 1024.0f load uncovers the ramp-table store and is issued before `frsp`.
@@ -968,7 +960,7 @@ void fn_8006BCF8(void *arg0) {
              * object really has; the scheduler serialises such accesses against each other, which
              * rebuilds exactly that one edge. They add no instruction and change no operand. */
             {
-                f32 s = (f32)fn_800883E8(*(const f32 *)&lg_pi * (f32)j / 128.0f); /* WARNING: device, see above */
+                f32 s = (f32)sin(*(const f32 *)&lg_pi * (f32)j / 128.0f); /* WARNING: device, see above */
                 lbl_8019E014[j] = *(const volatile f32 *)&lg_1024 * s; /* WARNING: device, see above */
             }
             *(volatile s16 *)&lbl_8019E094[j] = (j * 0x400) / 63; /* WARNING: device, see above */
@@ -1502,9 +1494,9 @@ s32 fn_8006C92C(LGFFData *arg0) {
     if (arg0->unk_EC != r) {
         arg0->unk_EC = r;
         if (r == 0) {
-            fn_800139E8(((LGSub *)arg0->unk_0->values)->unk_0, 0x400, 0);
+            SIControlSteering(((LGSub *)arg0->unk_0->values)->unk_0, 0x400, 0);
         } else {
-            fn_800139E8(((LGSub *)arg0->unk_0->values)->unk_0, 0x600, r);
+            SIControlSteering(((LGSub *)arg0->unk_0->values)->unk_0, 0x600, r);
         }
     }
     return r;

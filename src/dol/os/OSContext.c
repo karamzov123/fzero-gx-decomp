@@ -219,7 +219,7 @@ L_8000BE38:
     blr
 }
 
-OSContext *fn_8000BE5C(void) {
+OSContext *OSGetCurrentContext(void) {
     return (OSContext *)__OSCurrentContext;
 }
 
@@ -320,7 +320,7 @@ L_8000BF3C:
     rfi
 }
 
-asm u32 fn_8000BFC0(void) {
+asm u32 OSGetStackPointer(void) {
     nofralloc
     mr r3, r1
     blr
@@ -404,7 +404,7 @@ void OSDumpContext(OSContext *context) {
         OSContext fpuContext;
         BOOL enabled;
         enabled = OSDisableInterrupts();
-        currentContext = fn_8000BE5C();
+        currentContext = OSGetCurrentContext();
         OSClearContext(&fpuContext);
         OSSetCurrentContext(&fpuContext);
         OSReport("\n\nFPRs----------\n");

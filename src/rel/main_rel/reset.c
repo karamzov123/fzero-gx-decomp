@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/reset.h"
 
@@ -21,14 +22,11 @@ extern void *memcpy(void *dest, const void *src, unsigned long size);
 extern u8 lbl_801A66B0[4];
 extern const f64 lbl_1_rodata_6160;
 extern const f64 lbl_1_rodata_6158;
-extern int fn_8000F5F0(void);
+extern int OSGetResetSwitchState(void);
 extern int fn_1_A6F2C(void);
 extern int fn_80006AF4(void);
 extern int fn_1_A6F6C(void);
 extern int fn_1_A6FA0(void);
-extern void fn_80070F44(void);
-extern void fn_1_D3B6C(void);
-extern void fn_80071100(void);
 
 Obj_1_bss_7AD48 lbl_1_bss_7AD48;
 
@@ -69,7 +67,7 @@ void fn_1_D3214(void) {
             memcpy(RESET_AREA, lbl_801A66B0, 4);
             state->unk_0 = 0;
             OSResetSystem(0, state->unk_8, 0);
-            OSPanic("reset.c", 0x76, "NANDEYANEN!\077\n");
+            OSPanic("reset.c", VERSION_SELECT(0x76, 0x76, 0xAC), "NANDEYANEN!\077\n");
         }
     }
 }
@@ -81,14 +79,14 @@ void fn_1_D332C(u16 *data) {
     Obj_1_bss_7AD48 *state = &lbl_1_bss_7AD48;
     int i;
 
-    if (state->unk_9 == 1 && fn_8000F5F0() == 0) {
+    if (state->unk_9 == 1 && OSGetResetSwitchState() == 0) {
         state->unk_A = 0xff;
         state->unk_8 = 2;
     } else {
         state->unk_8 = 1;
     }
 
-    if (fn_8000F5F0() != 0) {
+    if (OSGetResetSwitchState() != 0) {
         state->unk_9 = 1;
     }
 
@@ -109,6 +107,7 @@ void fn_1_D332C(u16 *data) {
         state->unk_A = 0;
     }
 
+#if VERSION != VERSION_JPN
     if (state->unk_0 != 0 &&
         fn_1_A6F2C() != 0 &&
         fn_80006AF4() == 0) {
@@ -119,6 +118,7 @@ void fn_1_D332C(u16 *data) {
             fn_1_A6FA0();
         }
     }
+#endif
 }
 /* fzgx:end fn_1_D332C */
 
@@ -156,7 +156,7 @@ void fn_1_D3474(void) {
         memcpy(RESET_AREA, lbl_801A66B0, 4);
         state->unk_0 = 0;
         OSResetSystem(0, state->unk_8, 0);
-        OSPanic("reset.c", 0x76, "NANDEYANEN!\077\n");
+        OSPanic("reset.c", VERSION_SELECT(0x76, 0x76, 0xAC), "NANDEYANEN!\077\n");
     }
 }
 /* fzgx:end fn_1_D3474 */
@@ -166,18 +166,3 @@ u8 fn_1_D357C(void) {
     return lbl_1_bss_7AD48.unk_0;
 }
 /* fzgx:end fn_1_D357C */
-
-/* fzgx:begin fn_1_D358C */
-void fn_1_D358C(void) {
-    fn_80070F44();
-    fn_1_D3B6C();
-}
-/* fzgx:end fn_1_D358C */
-
-/* fzgx:begin fn_1_D35B0 */
-// Wrapper that calls fn_80071100 followed by fn_1_D3B6C.
-void fn_1_D35B0(void) {
-    fn_80071100();
-    fn_1_D3B6C();
-}
-/* fzgx:end fn_1_D35B0 */
