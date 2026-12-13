@@ -34,7 +34,8 @@ get_tex_id  # font.c, placeholder for a stripped retail function (its trace: .da
 font_clip_reset  # font.c, inlined in fn_1_4C16C, fn_1_4D0A0 and fn_1_4D494
 font_set_saved  # font.c, inlined in fn_1_4DC20 and fn_1_4DC6C
 font_test  # font.c, placeholder for a stripped retail function (its traces: .rodata 26E8..26F4, .data "%s" "It's Font\nTest.")
-SprBufChg  # sprite.c, placeholder for a stripped retail function (its traces: .data "sprite.c" and the SprBufUnChg/SprBufChg assert string, .bss 4E6D0/646D0 order)
+SprBufChg  # not GFZP01: sprite.c, only called in PAL (profile.c); its assert string is in the .data of all regions
+SprBufUnChg  # not GFZP01: sprite.c, the other half of SprBufChg
 sprite_scale_80_60  # sprite.c, placeholder for a stripped retail function (its trace: .rodata 283C/2840 80.0f 60.0f)
 depth_fade_far  # car.c, removed helper inferred from the unread .rodata 3528 f64 0.1 (body inferred), before fn_1_7EB8C
 fn_1_80294_share  # car.c, auto-inlined in fn_1_80294 (out-of-line copy stripped)

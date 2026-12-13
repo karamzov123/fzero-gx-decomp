@@ -622,12 +622,14 @@ if config.version != CANONICAL_VERSION:
         config.reconfig_deps.append(REGIONAL_FRAGMENTS)
     config.config_path = render_version_config(version_units())
     # tools/project.py reads <config dir>/<module>/strip_allow.txt; the shared source strips the same
-    # locals in every version, so the region build uses the GFZE01 lists
+    # locals in every version, so the region build uses the GFZE01 lists, without the entries whose
+    # comment says "not <version>:" (a function that only this region calls)
     for _allow in (Path("config") / CANONICAL_VERSION).glob("*/strip_allow.txt"):
         _dest = config.config_path.parent / _allow.parent.name / "strip_allow.txt"
         _dest.parent.mkdir(parents=True, exist_ok=True)
-        if not _dest.exists() or _dest.read_text() != _allow.read_text():
-            _dest.write_text(_allow.read_text())
+        _text = "".join(l for l in _allow.read_text().splitlines(True) if f"not {config.version}:" not in l)
+        if not _dest.exists() or _dest.read_text() != _text:
+            _dest.write_text(_text)
         config.reconfig_deps.append(_allow)
     for d in (Path("config") / CANONICAL_VERSION, Path("config") / config.version):
         config.reconfig_deps += sorted(d.glob("**/splits.txt")) + sorted(d.glob("**/symbols.txt"))

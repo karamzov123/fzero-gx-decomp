@@ -7748,10 +7748,15 @@
       "fn_1_542B8"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "split_next_for": {
       "GFZJ01": {
         ".text": "fn_1_542C4"
+      },
+      "GFZP01": {
+        ".text": "fn_1_542C4",
+        ".rodata": "lbl_1_rodata_2870",
+        ".bss": "lbl_1_bss_64710"
       }
     },
     "mw_version": "GC/2.5",
