@@ -1010,7 +1010,7 @@
   },
   {
     "module": "main",
-    "source": "dol/__OSUnlockAllMutex.c",
+    "source": "dol/os/OSMutex.c",
     "symbols": [
       "__OSUnlockAllMutex"
     ],

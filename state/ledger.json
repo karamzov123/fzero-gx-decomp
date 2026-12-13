@@ -10629,7 +10629,7 @@
   {
    "symbol": "__OSUnlockAllMutex",
    "module": "main",
-   "unit": "dol/__OSUnlockAllMutex.c",
+   "unit": "dol/os/OSMutex.c",
    "addr": 2147543684,
    "size": 112,
    "status": "matched",
