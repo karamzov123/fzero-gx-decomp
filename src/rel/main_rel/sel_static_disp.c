@@ -483,7 +483,6 @@ extern const f32 lbl_1_rodata_8BCC;
 extern const f32 lbl_1_rodata_8BD0;
 extern const f32 lbl_1_rodata_8BD4;
 extern const f32 lbl_1_rodata_8BD8;
-extern const f32 lbl_1_rodata_8BF4;
 extern void fn_1_131B90(void);
 extern const f32 lbl_1_rodata_8C00;
 extern const f32 lbl_1_rodata_8C04;
@@ -4984,14 +4983,6 @@ void fn_1_13EE60(s16 arg0, s16 arg1, void *arg2) {
 
 /* fzgx:begin fn_1_13EF64 */
 
-extern const f32 lbl_1_rodata_8E90;
-extern const f32 lbl_1_rodata_8E94;
-extern const f32 lbl_1_rodata_8EA0;
-extern const f32 lbl_1_rodata_8E98;
-extern const f32 lbl_1_rodata_8EA4;
-extern const f32 lbl_1_rodata_8EA8;
-extern const f32 lbl_1_rodata_8EAC;
-extern const f32 lbl_1_rodata_8EB0;
 
 extern f32 lbl_8006D0B4(f32);  /* square root */
 
@@ -5007,8 +4998,6 @@ static inline f32 stat_clamp(f32 x, f32 lo, f32 hi) {
     return r;
 }
 
-#pragma opt_common_subs off
-#pragma opt_lifetimes off
 void fn_1_13EF64(s16 x, s16 y, s16 z, StatRecord *rec, s32 image, GXColor *colorp, FontVertexCallback callback, f32 alpha) {
     GXColor color;
     FontDrawPacket packet;
@@ -5018,65 +5007,63 @@ void fn_1_13EF64(s16 x, s16 y, s16 z, StatRecord *rec, s32 image, GXColor *color
     f32 a;
     f32 b;
     f32 d;
-    f32 len;    /* sqrt term, then the right-hand level */
-    f32 g;
+    f32 len;
     f32 weight;
-    f32 top;
+    f32 h;      /* level from unk_44 */
     f32 left;
-    f32 h;      /* level from unk_44, then the right-hand scale */
-    f32 w;      /* weight term, then the bottom level and scale */
+    f32 right;
+    f32 g;
+    f32 w;      /* weight term, then the bottom level */
 
     color = *colorp;
 
-    t = stat_clamp(rec->unk_44, lbl_1_rodata_8808, lbl_1_rodata_8D7C);
-    t = (t - lbl_1_rodata_8808) / lbl_1_rodata_8A30;
-    t = stat_clamp(t, lbl_1_rodata_861C, lbl_1_rodata_863C);
-    t = lbl_1_rodata_863C + lbl_1_rodata_8B34 * (lbl_1_rodata_863C - t);
-    h = stat_clamp(t, lbl_1_rodata_861C, lbl_1_rodata_8B34);
+    t = stat_clamp(rec->unk_44, 0.4f, 1.3f);
+    t = (t - 0.4f) / 0.9f;
+    t = stat_clamp(t, 0.0f, 1.0f);
+    t = 1.0f + 5.0f * (1.0f - t);
+    h = stat_clamp(t, 0.0f, 5.0f);
 
-    d = lbl_1_rodata_8BF4 - rec->unk_8;
-    b = rec->unk_C - lbl_1_rodata_87AC;
+    d = 0.45f - rec->unk_8;
+    b = rec->unk_C - 0.1f;
     a = d;
-    if (d < lbl_1_rodata_861C) {
-        a = d * lbl_1_rodata_87E8;
-        b *= lbl_1_rodata_85EC;
+    if (d < 0.0f) {
+        a *= 0.25f;
+        b *= 0.75f;
     }
-    a += lbl_1_rodata_863C;
-    b += lbl_1_rodata_863C;
-    a = b * a - lbl_1_rodata_863C;
-    t = lbl_1_rodata_85F0 + lbl_1_rodata_8E90 * a;
-    t = stat_clamp(t, lbl_1_rodata_87AC, lbl_1_rodata_863C);
+    a += 1.0f;
+    b += 1.0f;
+    a = b * a - 1.0f;
+    t = 0.5f + 2.5f * a;
+    t = stat_clamp(t, 0.1f, 1.0f);
     left = t;
-    if (t < lbl_1_rodata_85F0) {
-        left = t * lbl_1_rodata_8A28;
+    if (t < 0.5f) {
+        left *= 0.7f;
     }
 
-    left *= lbl_1_rodata_8B34;
-    dx = lbl_1_rodata_85F0 * (rec->unk_54.x + rec->unk_6C.x);
-    dz = lbl_1_rodata_85F0 * (rec->unk_6C.z - rec->unk_54.z);
-    w = (rec->unk_4 - lbl_1_rodata_8E94) / lbl_1_rodata_8E98;
-    g = lbl_1_rodata_863C + (rec->unk_20 - lbl_1_rodata_8E9C) / lbl_1_rodata_8EA0;
+    left *= 5.0f;
+    dx = 0.5f * (rec->unk_54.x + rec->unk_6C.x);
+    dz = 0.5f * (rec->unk_6C.z - rec->unk_54.z);
+    w = (rec->unk_4 - 700.0f) / 1700.0f;
+    g = 1.0f + (rec->unk_20 - 70.0f) / 130.0f;
     len = lbl_8006D0B4(dx * dx + dz * dz);
     weight = rec->unk_4;
-    t = g - w;
-    t -= weight * len / lbl_1_rodata_8EA4;
-    t = lbl_1_rodata_8A4C * t;
-    w = stat_clamp(t, lbl_1_rodata_861C, lbl_1_rodata_863C);
-    w *= lbl_1_rodata_8B34;
+    len = weight * len / 9000.0f;
+    w = stat_clamp(0.8f * (g - w - len), 0.0f, 1.0f);
+    w *= 5.0f;
 
-    t = (weight - lbl_1_rodata_86F8) / lbl_1_rodata_8EA8;
-    t = stat_clamp(t, lbl_1_rodata_861C, lbl_1_rodata_85EC);
-    t = rec->unk_8 * (lbl_1_rodata_8EAC - t);
-    t = stat_clamp(t, lbl_1_rodata_87B4, lbl_1_rodata_8A28);
-    t = (t - lbl_1_rodata_87B4) / lbl_1_rodata_8EB0;
-    t = stat_clamp(t, lbl_1_rodata_861C, lbl_1_rodata_863C);
-    t = lbl_1_rodata_863C + lbl_1_rodata_8B34 * t;
-    len = stat_clamp(t, lbl_1_rodata_861C, lbl_1_rodata_8B34);
+    t = (weight - 200.0f) / 2800.0f;
+    t = stat_clamp(t, 0.0f, 0.75f);
+    t = rec->unk_8 * (1.35f - t);
+    t = stat_clamp(t, 0.3f, 0.7f);
+    t = (t - 0.3f) / 0.39999998f;
+    t = stat_clamp(t, 0.0f, 1.0f);
+    t = 1.0f + 5.0f * t;
+    right = stat_clamp(t, 0.0f, 5.0f);
 
     if (image == 18) {
-        h *= lbl_1_rodata_8B6C;
-        left *= lbl_1_rodata_8B6C;
-        len *= lbl_1_rodata_8B6C;
+        h *= 3.0f;
+        left *= 3.0f;
+        right *= 3.0f;
     }
 
     packet = *(FontDrawPacket *)lbl_1_rodata_26F8;
@@ -5085,8 +5072,8 @@ void fn_1_13EF64(s16 x, s16 y, s16 z, StatRecord *rec, s32 image, GXColor *color
     packet.y = y;
     packet.z = z;
     packet.flags = 0x8000D;
-    packet.scale_x = left /= lbl_1_rodata_8B34;
-    packet.scale_y = top = h / lbl_1_rodata_8B34;
+    packet.scale_x = left / 5.0f;
+    packet.scale_y = h / 5.0f;
     packet.color = color;
     packet.alpha = alpha;
     if (callback != NULL) {
@@ -5101,8 +5088,8 @@ void fn_1_13EF64(s16 x, s16 y, s16 z, StatRecord *rec, s32 image, GXColor *color
     packet.y = y;
     packet.z = z;
     packet.flags = 15;
-    packet.scale_x = h = len / lbl_1_rodata_8B34;
-    packet.scale_y = top;
+    packet.scale_x = right / 5.0f;
+    packet.scale_y = h / 5.0f;
     packet.color = color;
     packet.alpha = alpha;
     if (callback != NULL) {
@@ -5117,8 +5104,8 @@ void fn_1_13EF64(s16 x, s16 y, s16 z, StatRecord *rec, s32 image, GXColor *color
     packet.y = y;
     packet.z = z;
     packet.flags = 0x180005;
-    packet.scale_x = left;
-    packet.scale_y = w /= lbl_1_rodata_8B34;
+    packet.scale_x = left / 5.0f;
+    packet.scale_y = w / 5.0f;
     packet.color = color;
     packet.alpha = alpha;
     if (callback != NULL) {
@@ -5133,8 +5120,8 @@ void fn_1_13EF64(s16 x, s16 y, s16 z, StatRecord *rec, s32 image, GXColor *color
     packet.y = y;
     packet.z = z;
     packet.flags = 0x100007;
-    packet.scale_x = h;
-    packet.scale_y = w;
+    packet.scale_x = right / 5.0f;
+    packet.scale_y = w / 5.0f;
     packet.color = color;
     packet.alpha = alpha;
     if (callback != NULL) {
@@ -5143,8 +5130,6 @@ void fn_1_13EF64(s16 x, s16 y, s16 z, StatRecord *rec, s32 image, GXColor *color
     }
     fn_1_4F734(&packet);
 }
-#pragma opt_lifetimes reset
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_13EF64 */
 
 /* fzgx:begin fn_1_13F72C */
@@ -5832,99 +5817,74 @@ u32 lbl_1_data_42194 = 0x819A0000U;
 /* fzgx:end fn_1_13FB8C */
 
 /* fzgx:begin fn_1_14083C */
-extern const f32 lbl_1_rodata_9178, lbl_1_rodata_917C, lbl_1_rodata_9180, lbl_1_rodata_9188, lbl_1_rodata_918C, lbl_1_rodata_9190;
-extern const f32 lbl_1_rodata_85F0, lbl_1_rodata_8A30, lbl_1_rodata_9174, lbl_1_rodata_9184;
+extern const f32 lbl_1_rodata_85F0, lbl_1_rodata_8A30;
 
-#define CLAMP(x) (f32)((x) < lbl_1_rodata_861C ? lbl_1_rodata_861C : (x) > lbl_1_rodata_863C ? lbl_1_rodata_863C : (x))
+#define CLAMP(x) ((x) < 0.0f ? 0.0f : (x) > 1.0f ? 1.0f : (x))
 #define MAXF(a, b) ((a) > (b) ? (a) : (b))
-static inline f32 max_f(f32 a, f32 b) { return a > b ? a : b; }
-static inline void inv_clamp(f32 *out, f32 x, f32 d) {
-    f32 t = max_f(x, lbl_1_rodata_861C) / d;
-    *out = lbl_1_rodata_863C - (t < lbl_1_rodata_861C ? lbl_1_rodata_861C
-        : MAXF(x, lbl_1_rodata_861C) / d > lbl_1_rodata_863C ? lbl_1_rodata_863C
-        : MAXF(x, lbl_1_rodata_861C) / d);
-}
-static inline f32 half_f(f32 h) { return h * lbl_1_rodata_85F0; }
-static inline f32 clamp_f(f32 x) { return CLAMP(x); }
-static inline void position_f(FontDrawPacket *p, f32 x, f32 y, f32 z) { p->x = x; p->y = y; p->z = z; }
-#define position(p,x,y,z) position_f((p),(s16)(x),(s16)(y),(z))
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma opt_lifetimes off
+/* REVIEW NOTE: the clamps are inferred. The first rate is worked out once (stat_clamp); the others are
+   worked out again at each use (the macros). */
+
 void fn_1_14083C(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, f32 arg5, f32 arg6) {
-    u32 v0;
-    f32 v2, v3, v5, v6, v7, v8, v9, v10;
-    f32 v14, v16, v17, v18, v19, v21, v22, v23, v24, v26, v27, v28, v29, v31, v32, v34, v33;
-    FontDrawPacket loc_8;
-    f32 v13, v15, v12;
-    v3 = lbl_1_rodata_863C;
-    v0 = lbl_1_bss_8B3A0.unk_140;
-    if ((v0 & 0x80000000) != 0) {
-        v2 = lbl_1_bss_8B3A0.unk_148;
-        v5 = v2 * lbl_1_rodata_85F0;
-        if (v0 & 2) {
-            v6 = lbl_1_bss_8B3A0.unk_146 / v5;
-            v2 = lbl_1_rodata_861C;
-            v2 = v6 < v2 ? v2 : v6 > v3 ? v3 : v6;
-            v3 = v2;
-        } else if (v0 & 1) {
-            inv_clamp(&v3, lbl_1_bss_8B3A0.unk_146 - v5, v5);
+    FontDrawPacket packet;
+    f32 rate;
+    f32 half;
+    f32 width;
+    f32 inner;
+    f32 fade;
+
+    rate = 1.0f;
+    if (lbl_1_bss_8B3A0.unk_140 & 0x80000000) {
+        half = lbl_1_bss_8B3A0.unk_148 / 2.0f;
+        if (lbl_1_bss_8B3A0.unk_140 & 2) {
+            rate = stat_clamp(lbl_1_bss_8B3A0.unk_146 / half, 0.0f, 1.0f);
+        } else if (lbl_1_bss_8B3A0.unk_140 & 1) {
+            rate = 1.0f - CLAMP(MAXF(lbl_1_bss_8B3A0.unk_146 - half, 0.0f) / half);
         }
-    } else if (lbl_1_bss_8B3A0.unk_0 == -1) return;
-    loc_8 = *(FontDrawPacket *)lbl_1_rodata_26F8;
-    loc_8.image = 0xA109;
-    position(&loc_8,arg0,arg1,arg5);
-    v12 = (s16)arg2 * v3;
-    v13 = v12 / lbl_1_rodata_9174;
-    loc_8.alpha = arg6 * clamp_f(v13);
-    loc_8.flags = arg4;
-    v15 = (s16)arg3 * v3;
-    fn_1_50164(&loc_8, v12 > lbl_1_rodata_917C ? v12 : lbl_1_rodata_917C,
-        v15 > lbl_1_rodata_9178 ? v15 : lbl_1_rodata_9178,
-        lbl_1_rodata_8818, lbl_1_rodata_9180);
-    loc_8 = *(FontDrawPacket *)lbl_1_rodata_26F8;
-    loc_8.image = 18;
-    position(&loc_8,arg0,arg1,lbl_1_rodata_85F0 + arg5);
-    v18 = lbl_1_rodata_9184 * v12;
-    v19 = v18 / lbl_1_rodata_9174;
-    loc_8.flags = arg4;
-    loc_8.alpha = lbl_1_rodata_9188 * clamp_f(v19);
-    *(u32 *)((u8 *)&loc_8 + 56) = lbl_1_rodata_9170;
-    fn_1_50164(&loc_8,
-        v18 > lbl_1_rodata_9174 ? v18 : lbl_1_rodata_9174,
-        lbl_1_rodata_8A30 * v15 > lbl_1_rodata_918C ? lbl_1_rodata_8A30 * v15 : lbl_1_rodata_918C,
-        lbl_1_rodata_8638,lbl_1_rodata_8638);
-    loc_8 = *(FontDrawPacket *)lbl_1_rodata_26F8;
-    loc_8.image = 0xA109;
-    loc_8.flags = 6;
-    loc_8.x = (s16)arg0;
-    v26 = (s16)arg1;
-    v27 = half_f(v15 > lbl_1_rodata_9178 ? v15 : lbl_1_rodata_9178);
-    v28 = arg5 - lbl_1_rodata_9190;
-    loc_8.z = v28;
-    v29 = v26 - v27;
-    loc_8.y = v29;
-    loc_8.alpha = arg6 * CLAMP(v13);
-    fn_1_51678(&loc_8,loc_8.image,68,0,8,28);
-    fn_1_4F734(&loc_8);
-    loc_8 = *(FontDrawPacket *)lbl_1_rodata_26F8;
-    loc_8.image = 0xA109;
-    loc_8.flags = 14;
-    loc_8.x = (s16)arg0;
-    v31 = (s16)arg1;
-    v15 = v15 > lbl_1_rodata_9178 ? v15 : lbl_1_rodata_9178;
-    v34 = v15 * lbl_1_rodata_85F0;
-    v33 = arg5 - lbl_1_rodata_9190;
-    loc_8.z = v33;
-    v34 = v31 + v34;
-    loc_8.y = v34;
-    loc_8.alpha = arg6 * CLAMP(v13);
-    fn_1_51678(&loc_8,loc_8.image,68,64,8,28);
-    fn_1_4F734(&loc_8);
+    } else if (lbl_1_bss_8B3A0.unk_0 == -1) {
+        return;
+    }
+    packet = *(FontDrawPacket *)lbl_1_rodata_26F8;
+    packet.image = 0xA109;
+    packet.x = (s16)arg0;
+    packet.y = (s16)arg1;
+    packet.z = arg5;
+    width = (s16)arg2 * rate;
+    fade = width / 96.0f;
+    packet.alpha = arg6 * CLAMP(fade);
+    packet.flags = arg4;
+    fn_1_50164(&packet, MAXF(width, 97.0f), MAXF(((s16)arg3 * rate), 57.0f), 44.0f, 28.0f);
+
+    packet = *(FontDrawPacket *)lbl_1_rodata_26F8;
+    packet.image = 18;
+    packet.x = (s16)arg0;
+    packet.y = (s16)arg1;
+    packet.z = 0.5f + arg5;
+    packet.flags = arg4;
+    inner = 0.99f * width;
+    packet.alpha = 0.64705884f * CLAMP(inner / 96.0f);
+    packet.color = *(GXColor *)&lbl_1_rodata_9170;
+    fn_1_50164(&packet, MAXF(inner, 96.0f), MAXF(0.9f * ((s16)arg3 * rate), 56.0f), 2.0f, 2.0f);
+
+    packet = *(FontDrawPacket *)lbl_1_rodata_26F8;
+    packet.image = 0xA109;
+    packet.flags = 6;
+    packet.x = (s16)arg0;
+    packet.y = (s16)arg1 - MAXF(((s16)arg3 * rate), 57.0f) / 2.0f;
+    packet.z = arg5 - 1e-6f;
+    packet.alpha = arg6 * CLAMP(fade);
+    fn_1_51678(&packet, packet.image, 68, 0, 8, 28);
+    fn_1_4F734(&packet);
+
+    packet = *(FontDrawPacket *)lbl_1_rodata_26F8;
+    packet.image = 0xA109;
+    packet.flags = 14;
+    packet.x = (s16)arg0;
+    packet.y = (s16)arg1 + MAXF(((s16)arg3 * rate), 57.0f) / 2.0f;
+    packet.z = arg5 - 1e-6f;
+    packet.alpha = arg6 * CLAMP(fade);
+    fn_1_51678(&packet, packet.image, 68, 64, 8, 28);
+    fn_1_4F734(&packet);
 }
-#pragma opt_lifetimes reset
-#pragma opt_propagation reset
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_14083C */
 
 /* fzgx:begin fn_1_140EE8 */
