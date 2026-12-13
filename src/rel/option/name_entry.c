@@ -1,5 +1,6 @@
 #include "types.h"
 #include "version.h"
+#include "game/flag_bit.h"
 #include "game/pad.h"
 #include "ppc_intrinsics.h"
 
@@ -686,9 +687,7 @@ void fn_4_BC04(void) {
     added = 0;
     erased = 0;
     changed = 0;
-    /* WARNING: compiler-diff device, not original code: the __rlwinm flag test. Retail loads lbl_4_bss_5680 again
-     * after this check; with a plain `unk_0 >> 31` MWCC keeps the pointer (100 rows). */
-    if (PPC_RLWINM(lbl_4_bss_5680->unk_0, 1, 31, 31) && lbl_4_bss_5685 == 0) {
+    if (FLAG_BIT(lbl_4_bss_5680->unk_0, 31) && lbl_4_bss_5685 == 0) {
         return;
     }
     page = (NameEntryPage *)lbl_4_bss_5680->unk_3C + lbl_4_bss_5680->unk_D;
@@ -908,11 +907,6 @@ void fn_4_BC04(void) {
 /* fzgx:end fn_4_BC04 */
 
 /* fzgx:begin fn_4_C768 */
-/* Packet templates are copied in full, including the callback and texture fields. */
-struct NameEntryPacketWords {
-    u32 words[22];
-};
-
 /* Retail builds the add colour in signed byte channels (u8 channels reschedule the loads), then copies it as one word. */
 struct NameEntryColor {
     s8 r, g, b, a;
@@ -960,7 +954,7 @@ void fn_4_C768(void) {
             packet.flags = 0xA;
             fn_1_4F734((FontDrawPacket *)&packet);
         }
-        if (((lbl_4_bss_5680->unk_0) >> 0x1FU) == 0) {
+        if (!FLAG_BIT(lbl_4_bss_5680->unk_0, 31)) {
 #if VERSION == VERSION_PAL
             char *prompts[6] = {
                 "Please enter your name.",
@@ -1121,11 +1115,8 @@ void fn_4_C768(void) {
                 text_index += 1;
             }
         }
-        if (((lbl_4_bss_5680->unk_0) >> 0x1FU) == 0) {
-            /* WARNING: compiler-diff device, not original code (packet copy through a word view:
-               the cast store ends the cached lbl_4_bss_5680 load; a plain FontDrawPacket copy is 141 words) */
-            *(struct NameEntryPacketWords *)&packet =
-                *(const struct NameEntryPacketWords *)&lbl_1_rodata_26F8;
+        if (!FLAG_BIT(lbl_4_bss_5680->unk_0, 31)) {
+            packet = lbl_1_rodata_26F8;
             packet.image = 0x8F00;
             packet.x = (lbl_4_bss_5680->unk_12);
             packet.y = (346.0f);
@@ -1330,7 +1321,7 @@ s32 fn_4_D420(void) {
     u32 i;
 
     res = 0;
-    if ((lbl_4_bss_5680->unk_0 >> 30) & 1) {
+    if (FLAG_BIT(lbl_4_bss_5680->unk_0, 30)) {
         {
             MenuColor color = {0x00, 0xFF, 0xFF, 0x00};
 
@@ -1343,15 +1334,15 @@ s32 fn_4_D420(void) {
         }
         {
             u32 flags = lbl_4_bss_5680->unk_0;
-            /* Retail reloads the target pointer after reading its flags. */
-            /* WARNING: compiler-diff device, not original code (no-op pointer cast on the store target: retail reloads the pointer, carried from main) */
+            /* WARNING: compiler-diff device, not original code (no-op pointer cast on the store target): retail reads
+             * the flags, loads the pointer again, then clears the bit. `&= ~0x40000000` keeps the pointer (6 rows). */
             (*(Obj_4_bss_5680_Target * *)&lbl_4_bss_5680)->unk_0 = flags & ~0x40000000;
         }
     }
-    if (lbl_4_bss_5680->unk_0 >> 31) {
+    if (FLAG_BIT(lbl_4_bss_5680->unk_0, 31)) {
         return 1;
     }
-    if (((lbl_4_bss_5680->unk_0 >> 29) & 1) || ((lbl_4_bss_5680->unk_0 >> 28) & 1)) {
+    if (FLAG_BIT(lbl_4_bss_5680->unk_0, 29) || FLAG_BIT(lbl_4_bss_5680->unk_0, 28)) {
         fn_1_A2D84(0xA9010100);
         lbl_4_bss_5680->unk_0 &= ~0x20000000;
         lbl_4_bss_5680->unk_0 &= ~0x10000000;
