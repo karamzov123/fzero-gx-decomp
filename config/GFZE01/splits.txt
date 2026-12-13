@@ -1114,7 +1114,7 @@ dol/dvd/dvdlow.c:
 	.sdata      start:0x801A6468 end:0x801A6470 align:8
 	.sbss       start:0x801A6858 end:0x801A68A0 align:4
 
-dol/VI.c:
+dol/vi/vi.c:
 	.text       start:0x8001A55C end:0x8001C0C0 align:4
 	.data       start:0x801241C8 end:0x80124598 align:8
 	.sdata      start:0x801A64A0 end:0x801A64B0 align:8

@@ -948,7 +948,7 @@
   },
   {
     "module": "main",
-    "source": "dol/VI.c",
+    "source": "dol/vi/vi.c",
     "symbols": [
       "__VIRetraceHandler",
       "fn_8001A78C",
