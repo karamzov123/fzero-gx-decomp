@@ -3385,7 +3385,8 @@ extern void fn_1_1502BC(void *, void *, s16);
 extern void fn_1_150464(u32);
 extern void fn_1_151BDC(BurnerBig *);
 extern s32 fn_1_15578(Vec3 *, Vec3 *, f32 *, Vec3 *, u32, s32 *, s32, s32, s32, CarBody *);
-extern void fn_1_17920(s32 index, f32 t, void *arg1);
+/* float first: fn_1_8A1B4 loads t before index */
+extern void fn_1_17920(f32 t, s32 index, void *arg1);
 extern s32 fn_1_17A9C(Vec3 *);
 extern s32 fn_1_17C6C(s32, s32, s32);
 extern s32 fn_1_17FCC(s32, s32, s32);
@@ -8446,7 +8447,7 @@ void fn_1_85934(f32 arg) {
         } else {
             count = 0;
         }
-        fn_1_17920(count, 1.0f, 0);
+        fn_1_17920(1.0f, count, 0);
         value = result->value;
     }
 
@@ -8510,7 +8511,7 @@ void fn_1_85C58(s32 index, f32 arg1) {
         offset = index * step[kind];
         px[2] = z = start + offset;
         hit = fn_1_20994(&pos, &height);
-        fn_1_17920(hit, height, 0);
+        fn_1_17920(height, hit, 0);
         lbl_8006DBAC((void *)((Vec3 *)p));
         if (lbl_1_bss_3BE0->unk_7D != 0 && hit == 0 && height < 0.0f) {
             lbl_8006E0B4(0.0f, 0.0f, z);
@@ -8566,7 +8567,7 @@ void fn_1_85F90(void *obj, f32 a, f32 b, f32 c, f32 d, int mode) {
         child->unk_144 = value;
         if (lbl_1_bss_3BE0->unk_7D != 0 && ((0) == result) && value < 0.0f) {
             p = ((u8 *)fn_1_14F04()) + 0x400;
-            fn_1_17920(0, 0.0f, 0);
+            fn_1_17920(0.0f, 0, 0);
             lbl_8006DBAC( (void *)((Vec3 *)(p)));
             lbl_8006E0A4(p + 0x70);
             lbl_8006E0B4(b, (lbl_1_bss_960 == 9 && !(*(u32 *)obj & (1 << 10))) ? 0.1f : 1.0f, d);
@@ -10480,6 +10481,7 @@ asm void fn_1_892E8(register u32 *p, register u32 val) {
 #include "mathutil_mtxA_get_translate_vec.h"
 #include "mathutil_mtxA_set_translate_at.h"
 #include "mathutil_vec_distance_sq.h"
+#include "mathutil_vec_dot_prod.h"
 static inline Entry8A1B4 *fn_1_8A1B4_table(void) {
     Entry8A1B4 *t;
 
@@ -10726,7 +10728,7 @@ void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
     }
 
     frame = ((Frame892FC *)fn_1_14F04());
-    fn_1_17920(cp, frac, 0);
+    fn_1_17920(frac, cp, 0);
     branch = fn_1_17A9C(&p->unk_148);
     if (fn_1_7B054() == 0x1B && branch == 2) {
         branch = 1;
@@ -11005,7 +11007,8 @@ static inline void fn_1_8A1B4_add(CarTime *dst, CarTime *a, CarTime *b) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code */
+/* WARNING: compiler-diff device, not original code: with opt_dead_assignments on, the unread `d = 0.0f` below is dropped early and
+ * two scheduled instructions (lfs, fsubs) of the first distance swap. */
 #pragma opt_dead_assignments off
 
 void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
@@ -11153,20 +11156,9 @@ void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
                 p->unk_90[i] = r;
                 p->unk_94[i] = frac;
                 {
-                    f32 dz;
-                    f32 dy;
-                    f32 dx;
                     f32 d = 0.0f;
 
-                    dx = car->pos.x;
-                    dx -= pt.x;
-                    dy = car->pos.y;
-                    dy -= pt.y;
-                    dz = car->pos.z;
-                    dz -= pt.z;
-                    d = dx * dx;
-                    d += dy * dy;
-                    d += dz * dz;
+                    d = mathutil_vec_distance_sq(&car->pos, &pt);
                     if (best <= 0 || bestDist >= d) {
                         best = i;
                         bestDist = d;
@@ -11193,20 +11185,8 @@ void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
                 p->unk_B8[i] = r;
                 p->unk_C8[i] = frac2;
                 {
-                    f32 dz;
-                    f32 dy;
-                    f32 dx;
-                    f32 d;
+                    f32 d = mathutil_vec_distance_sq(&car->pos, &pt2);
 
-                    dx = car->pos.x;
-                    dx -= pt2.x;
-                    dy = car->pos.y;
-                    dy -= pt2.y;
-                    dz = car->pos.z;
-                    dz -= pt2.z;
-                    d = dx * dx;
-                    d += dy * dy;
-                    d += dz * dz;
                     if (best <= 0 || bestDist2 >= d) {
                         best = i;
                         bestDist2 = d;
@@ -11225,11 +11205,9 @@ void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
 
     frame = ((Frame892FC *)fn_1_14F04());
     if (p->unk_D8[0] < 0 || p->unk_D8[0] == p->unk_B8[0]) {
-        f32 t = p->unk_94[best];
-        fn_1_17920(p->unk_90[best], t, (void *)car->unk_498);
+        fn_1_17920(p->unk_94[best], p->unk_90[best], (void *)car->unk_498);
     } else {
-        f32 t = p->unk_C8[0];
-        fn_1_17920(p->unk_B8[0], t, (void *)car->unk_498);
+        fn_1_17920(p->unk_C8[0], p->unk_B8[0], (void *)car->unk_498);
     }
     branch = fn_1_17A9C(&car->pos);
     p->unk_88 = frame->unk_1C;
@@ -11253,12 +11231,7 @@ void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
             x *= -1.0f;
             fn_1_8A1B4_set(&lbl_801A66CC->unk_D4, x, y, z);
         }
-        w = p->unk_50.x;
-        dot = w * lbl_801A66CC->unk_D4.x;
-        w = p->unk_50.y;
-        dot += w * lbl_801A66CC->unk_D4.y;
-        w = p->unk_50.z;
-        dot += w * lbl_801A66CC->unk_D4.z;
+        dot = mathutil_vec_dot_prod(&p->unk_50, &lbl_801A66CC->unk_D4);
         if (0.0f > dot) {
             p->unk_114++;
         } else {
@@ -11293,8 +11266,7 @@ void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
             if (p->unk_B8[branch] < 0) {
                 branch = 0;
             }
-            e = &fn_1_8A1B4_table()[p->unk_B8[branch]];
-            sa = &e->unk_4[branch];
+            sa = &fn_1_8A1B4_table()[p->unk_B8[branch]].unk_4[branch];
             p->unk_100 = sa->unk_40 + (f32)(p->unk_C8[branch] * (sa->unk_44 - sa->unk_40));
         }
         cur = p->unk_100;
