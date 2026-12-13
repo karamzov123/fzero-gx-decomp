@@ -551,11 +551,26 @@ extern void *lbl_801A66CC;
 #define CAM_MODE (*(s8 *)&lbl_1_bss_F68->unk_48)
 
 typedef struct {
+    f32 x;
+    f32 y;
+} CamViewportScale;
+
+typedef struct {
     u8 pad_0[0x58];
-    struct { f32 x; f32 y; } vp[4];
+    CamViewportScale scale[4];
 } CamViewport;
 
-#pragma opt_propagation off
+/* REVIEW NOTE: the two setters are inferred. fn_1_5948 reads the camera work pointer again for each
+ * component and addresses the scale off the passed pointer, which plain stores through the global
+ * do not give. fn_1_8708 reads the same two values back. */
+static inline void camera_set_viewport_scale_x(CamViewport *camera, u32 slot, f32 x) {
+    camera->scale[slot].x = x;
+}
+
+static inline void camera_set_viewport_scale_y(CamViewport *camera, u32 slot, f32 y) {
+    camera->scale[slot].y = y;
+}
+
 void fn_1_5948(u32 arg0) {
     f32 v6;
     f32 v7;
@@ -730,24 +745,16 @@ void fn_1_5948(u32 arg0) {
         break;
     }
     if (CAM_MODE == 0 || CAM_MODE == 9) {
-        Obj_1_bss_F68_Target *viewport;
-        viewport = (Obj_1_bss_F68_Target *)((u8 *)lbl_1_bss_F68 + arg0 * 8);
-        viewport->unk_58 = 1.0f;
-        viewport = (Obj_1_bss_F68_Target *)((u8 *)lbl_1_bss_F68 + arg0 * 8);
-        viewport->unk_5C = 1.0f;
+        camera_set_viewport_scale_x((CamViewport *)lbl_1_bss_F68, arg0, 1.0f);
+        camera_set_viewport_scale_y((CamViewport *)lbl_1_bss_F68, arg0, 1.0f);
         GXSetViewport(0.0f, 0.0f, v9, v10, 0.0f, 1.0f);
         fn_80074188(0, 0, v9, v10);
     } else {
-        Obj_1_bss_F68_Target *viewport;
-        u32 viewportOffset;
-        viewportOffset = arg0 * 8;
         v14 *= v9;
         v11 *= v10;
-        viewport = (Obj_1_bss_F68_Target *)((u8 *)lbl_1_bss_F68 + viewportOffset);
-        viewport->unk_58 = v12;
+        camera_set_viewport_scale_x((CamViewport *)lbl_1_bss_F68, arg0, v12);
         v12 *= v9;
-        viewport = (Obj_1_bss_F68_Target *)((u8 *)lbl_1_bss_F68 + viewportOffset);
-        viewport->unk_5C = v13;
+        camera_set_viewport_scale_y((CamViewport *)lbl_1_bss_F68, arg0, v13);
         v13 *= v10;
         GXSetViewport(v14, v11, v12, v13, v15, v16);
         fn_80074188(v14, v11, v12, v13);
@@ -813,7 +820,6 @@ void fn_1_5948(u32 arg0) {
     fn_1_A7024(v38, v40, v47, 90000.0f);
     fn_1_727C();
 }
-#pragma opt_propagation reset
 
 extern u32 fn_1_435C(u32 value);
 extern void fn_1_426C(s16 value);
