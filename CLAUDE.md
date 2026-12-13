@@ -28,8 +28,7 @@ reference input for TU boundaries and names only (its debug `fzD.*.rel` modules 
 names with source files); never commit or copy its bytes. All 16 targets already link
 byte-exactly; that milestone is not completion. The owner
 gives standing authorization to commit and publish every verified progress batch without asking
-again, through the approved `tools/fleet_integrator.py` publisher and its unchanged gates. First
-consolidate already-merged approved GitHub main changes with accepted local work. Preserve dirty
+again, through the approved `tools/fleet_integrator.py` publisher and its unchanged gates. Preserve dirty
 user checkouts and independently read back the exact published SHA. Any agent may pull and merge open PRs unless the owner says otherwise (owner, 2026-11-27): merge each PR
 as a `--no-ff` commit, pass the three-region build, `dtk shasum` and lint, then publish through the
 publisher. See AGENTS.md and PROJECT_MEMORY.md for the durable delivery contract.
@@ -49,6 +48,8 @@ is authored and what each module still costs.
 
 Read the one that matches the work before starting it:
 
+- **Before starting work** → `tools/sync_upstream.sh`: merges upstream into `main` (including PRs
+  upstream merged from rebuilt branches) and gates it; work on a stale `main` conflicts at PR time.
 - **Open work and blockers** → `docs/BACKLOG.md`; counts come from `uv run tools/fzgx.py scope`.
 - **Data ownership, TU collapse** → `tools/consolidate/README.md`, `docs/DATA_IMPORT.md`; batch
   history and evidence in `docs/TU_COLLAPSE.md` (search it, it is a log).
