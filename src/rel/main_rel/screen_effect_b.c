@@ -580,8 +580,8 @@ Obj_1_data_1DFB0 lbl_1_data_1DFB0 __attribute__((aligned(8))) = {
 
 static char str_grid[8] = "GRID";
 
-static u8 s_bss_6D600 __attribute__((aligned(32)));
-static u8 s_bss_6D601;
+static u8 s_bss_6D600 __attribute__((aligned(32))) = 0;
+static u8 s_bss_6D601 = 0;
 ScreenFx lbl_1_bss_6D620[4] __attribute__((aligned(32)));
 static ScreenFx lbl_1_bss_6D680[4];
 static ScreenFx lbl_1_bss_6D6E0[4];
@@ -596,31 +596,6 @@ static s32 lbl_1_bss_6D798;
 static u32 lbl_1_bss_6D79C;
 static u32 lbl_1_bss_6D7A0;
 static u32 lbl_1_bss_6D7A4;
-
-#pragma section code_type ".fzgxpool"
-static void screen_effect_b_bss_order(void) {
-    volatile u8 s; /* fzgx-allow: S2 layout primer sink */
-    s = s_bss_6D600;
-    s = s_bss_6D601;
-    s = *(u8 *)&lbl_1_bss_6D620;
-    s = *(u8 *)&lbl_1_bss_6D680;
-    s = *(u8 *)&lbl_1_bss_6D6E0;
-    s = *(u8 *)&lbl_1_bss_6D740;
-    s = *(u8 *)&lbl_1_bss_6D758;
-    s = *(u8 *)&lbl_1_bss_6D770;
-    s = *(u8 *)&lbl_1_bss_6D774;
-    s = *(u8 *)&s_bss_6D778;
-    s = *(u8 *)&lbl_1_bss_6D77C;
-    s = *(u8 *)&lbl_1_bss_6D78C;
-    s = *(u8 *)&lbl_1_bss_6D798;
-    s = *(u8 *)&lbl_1_bss_6D79C;
-    s = *(u8 *)&lbl_1_bss_6D7A0;
-    s = *(u8 *)&lbl_1_bss_6D7A4;
-}
-#pragma section code_type ".text"
-
-
-
 
 
 /* begin game/main_rel/car_types.h (deltawave784/fzgx, CC0) */
@@ -2168,7 +2143,7 @@ typedef struct {
 } LoadState;
 
 
-static inline void fn_1_7B2E8_bounds(void) {
+static void fn_1_7B2E8_bounds(void) {
     f32 sum[3] = {0.0f, 0.0f, 0.0f};
     s32 i;
     s32 count;
@@ -2228,7 +2203,6 @@ void fn_1_7ACDC(u32 course) {
     fn_1_9A1E8();
     lbl_1_data_1DFA4.unk_4 = 0;
 }
-#pragma opt_propagation reset
 
 
 
@@ -2391,26 +2365,6 @@ typedef struct fn_1_7B558_Camera {
 
 
 
-/* Shared literal pool primer: screen_effect.c pools its literals behind one
-   base (lbl_1_rodata_3278 here). These dummy functions, in a section the link
-   ignores, reference the pooled literals in retail address order. */
-
-#pragma section code_type ".fzgxpool"
-static const u32 screen_effect_b_zero4[4] = {0, 0, 0, 0};
-static void screen_effect_b_rodata_ec(void) {
-    const u32 *volatile p; /* fzgx-allow: S2 layout primer sink */
-    volatile f32 s; /* fzgx-allow: S2 layout primer sink */
-    GXColor col = {0x00, 0x40, 0x3A, 0xFF};
-    p = screen_effect_b_zero4;
-    s = (f32)col.r;
-    s = 63.0f;
-    s = 0.99607843f;
-    s = 0.8f;
-    s = 0.9411765f;
-    s = 0.9f;
-}
-#pragma section code_type ".text"
-
 static inline void drawCourseModels(void) {
     s32 i;
     AvModel *model;
@@ -2429,6 +2383,27 @@ static inline void drawCourseModels(void) {
     }
 }
 
+/* Draws the course preview, spinning it and fading it in unless it is ready. */
+static void draw_course(s32 ready) {
+    f32 alpha;
+    /* Unread retail initializers: no surviving reader. REVIEW NOTE: the two constants sit in .rodata right before
+     * this helper's literals, so they are its locals; their names and purpose are unknown. */
+    f32 unused_zero[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    GXColor unused_color = {0x00, 0x40, 0x3A, 0xFF};
+
+    alpha = 1.0f;
+    if (lbl_1_data_1DFA4.unk_8 != -1) {
+        if (ready == 0) {
+            alpha = (lbl_1_bss_6D7A0 & 0x3F) / 63.0f;
+        }
+        mathutil_mtxA_rotate_y((s16)(lbl_1_bss_6D7A0 + 0x4000));
+        lbl_8006E0B4(-lbl_1_bss_6D77C[0], -lbl_1_bss_6D77C[1], -lbl_1_bss_6D77C[2]);
+        fn_1_55FF0(alpha);
+        fn_80072558();
+        drawCourseModels();
+    }
+}
+
 void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale) {
     f32 mtx[3][4];
     f32 viewport[6];
@@ -2439,7 +2414,6 @@ void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale) {
     u32 sw;
     u32 sh;
     s32 angle;
-    f32 alpha;
     f32 radius;
     f32 fov;
     f32 dist;
@@ -2486,17 +2460,7 @@ void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale) {
     if (arg0 != 0) {
         fn_1_F7870(&lbl_1_data_1E5C0);
     }
-    alpha = 1.0f;
-    if (lbl_1_data_1DFA4.unk_8 != -1) {
-        if (arg1 == 0) {
-            alpha = (lbl_1_bss_6D7A0 & 0x3F) / 63.0f;
-        }
-        mathutil_mtxA_rotate_y((s16)(lbl_1_bss_6D7A0 + 0x4000));
-        lbl_8006E0B4(-lbl_1_bss_6D77C[0], -lbl_1_bss_6D77C[1], -lbl_1_bss_6D77C[2]);
-        fn_1_55FF0(alpha);
-        fn_80072558();
-        drawCourseModels();
-    }
+    draw_course(arg1);
     fn_1_550E0();
     fn_1_A722C();
     fn_80074188(sx, sy, sw, sh);
@@ -2505,6 +2469,8 @@ void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale) {
 }
 
 
+/* WARNING: compiler-diff device, not original code: keeps two .data strings that no function in any region
+ * reads, most likely of a function the link stripped. */
 #pragma section code_type ".fzgxpool"
 static void screen_effect_b_data_tail(void) {
     const char *volatile s; /* fzgx-allow: S2 layout primer sink */

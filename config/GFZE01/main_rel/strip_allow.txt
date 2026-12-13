@@ -122,3 +122,5 @@ fn_1_10AF0_shake  # live_camera.c, inlined one time in fn_1_10AF0
 fn_1_CFF94  # enemy_ctrl_b.c, GFZJ01 only: static there and inlined one time in fn_1_D0428
 fn_1_A5F44  # prog.c, PAL only: the progressive scan prompt PAL no longer calls (its strings and tables are in the retail data)
 fn_1_A6480  # prog.c, PAL only: the input half of the same prompt
+fn_1_7B2E8_bounds  # screen_effect_b.c, inlined in fn_1_7B2E8
+draw_course  # screen_effect_b.c, inlined in fn_1_7B558
