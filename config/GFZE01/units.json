@@ -9182,10 +9182,7 @@
       "off"
     ],
     "pool": {
-      "...rodata.0": "lbl_1_rodata_200",
-      "mathutil_mtxA_rotate_x__fzgx_offset_C": "mathutil_mtxA_rotate_x+0xC",
-      "@606": "lbl_1_rodata_388",
-      "@777": "lbl_1_rodata_230"
+      "mathutil_mtxA_rotate_x__fzgx_offset_C": "mathutil_mtxA_rotate_x+0xC"
     }
   },
   {
@@ -11711,22 +11708,6 @@
         ".data": "lbl_1_data_4BDCC"
       }
     }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_rodata_188.c",
-    "symbols": [
-      "lbl_1_rodata_200",
-      "lbl_1_rodata_204",
-      "lbl_1_rodata_230",
-      "lbl_1_rodata_2E0",
-      "lbl_1_rodata_360",
-      "lbl_1_rodata_388"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
   },
   {
     "module": "main_rel",

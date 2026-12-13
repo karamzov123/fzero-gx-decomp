@@ -127,3 +127,5 @@ screen_effect_create_heap  # screen_effect.c, no caller; inferred from its unrea
 bg_win_banner_init  # bg_win_c.c, inlined into fn_1_15EFEC; MWCC also keeps the out-of-line copy of a plain static helper
 bg_win_banner_open  # bg_win_c.c, inlined into fn_1_15EFEC; MWCC also keeps the out-of-line copy of a plain static helper
 bg_win_draw_split_time  # bg_win_c.c, inlined into fn_1_15EFEC; MWCC also keeps the out-of-line copy of a plain static helper
+camera_b_stripped_literals  # camera_b.c, WARNING: compiler-diff device. Dead function that places 0.02, 64.0f and 135.0 at .rodata 0x3B0. Retail has no copy
+camera_b_stripped_vectors  # camera_b.c, the same device: two zero vectors at .rodata 0x3C8. Retail has no copy
