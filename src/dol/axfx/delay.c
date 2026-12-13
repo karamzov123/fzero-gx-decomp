@@ -45,9 +45,9 @@ extern u32 __AXFXFree;
 extern BOOL OSDisableInterrupts(void);
 extern BOOL OSRestoreInterrupts(BOOL);
 
-s32 fn_80025C70(AXFXDelay *arg0);
+s32 AXFXDelayShutdown(AXFXDelay *arg0);
 
-void fn_80025854(AXFXDelaySrc *arg0, AXFXDelay *arg1) {
+void AXFXDelayCallback(AXFXDelaySrc *arg0, AXFXDelay *arg1) {
     AXFXDelayElem *d;
     AXFXDelayElem *e;
     AXFXDelayElem *f;
@@ -100,7 +100,7 @@ void fn_80025854(AXFXDelaySrc *arg0, AXFXDelay *arg1) {
     arg1->unk_14 = (arg1->unk_14 + 1) % arg1->unk_08;
 }
 
-s32 fn_80025A24(AXFXDelay *arg0) {
+s32 AXFXDelaySettings(AXFXDelay *arg0) {
     u32 i;
     u32 j;
     u32 t0;
@@ -109,7 +109,7 @@ s32 fn_80025A24(AXFXDelay *arg0) {
     u32 *p2;
     s32 old;
 
-    fn_80025C70(arg0);
+    AXFXDelayShutdown(arg0);
     old = OSDisableInterrupts();
 
     arg0->unk_00 = (((arg0->unk_3C - 5) << 5) + 0x9f) / 160;
@@ -153,7 +153,7 @@ s32 fn_80025A24(AXFXDelay *arg0) {
     return 1;
 }
 
-void fn_80025C28(AXFXDelay *state) {
+void AXFXDelayInit(AXFXDelay *state) {
     u32 interrupts;
 
     interrupts = OSDisableInterrupts();
@@ -161,10 +161,10 @@ void fn_80025C28(AXFXDelay *state) {
     state->unk_34 = 0;
     state->unk_38 = 0;
     OSRestoreInterrupts(interrupts);
-    fn_80025A24(state);
+    AXFXDelaySettings(state);
 }
 
-s32 fn_80025C70(AXFXDelay *arg0) {
+s32 AXFXDelayShutdown(AXFXDelay *arg0) {
     BOOL t0;
 
     t0 = OSDisableInterrupts();

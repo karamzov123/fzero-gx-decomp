@@ -17053,7 +17053,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80023684",
+   "symbol": "ReverbHICreate",
    "module": "main",
    "unit": "dol/axfx/reverb_hi.c",
    "addr": 2147628676,
@@ -17070,7 +17070,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80023B70",
+   "symbol": "DoCrossTalk",
    "module": "main",
    "unit": "dol/axfx/reverb_hi.c",
    "addr": 2147629936,
@@ -17087,7 +17087,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80023D00",
+   "symbol": "HandleReverb_reverb_hi",
    "module": "main",
    "unit": "dol/axfx/reverb_hi.c",
    "addr": 2147630336,
@@ -17104,7 +17104,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8002420C",
+   "symbol": "ReverbHIFree",
    "module": "main",
    "unit": "dol/axfx/reverb_hi.c",
    "addr": 2147631628,
@@ -17121,7 +17121,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80024308",
+   "symbol": "AXFXReverbHiInit",
    "module": "main",
    "unit": "dol/axfx/reverb_hi.c",
    "addr": 2147631880,
@@ -17138,7 +17138,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80024378",
+   "symbol": "AXFXReverbHiShutdown",
    "module": "main",
    "unit": "dol/axfx/reverb_hi.c",
    "addr": 2147631992,
@@ -17155,7 +17155,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800243C4",
+   "symbol": "AXFXReverbHiCallback",
    "module": "main",
    "unit": "dol/axfx/reverb_hi.c",
    "addr": 2147632068,
@@ -17172,7 +17172,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800244C8",
+   "symbol": "ReverbSTDCreate",
    "module": "main",
    "unit": "dol/axfx/reverb_std.c",
    "addr": 2147632328,
@@ -17189,7 +17189,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800248D4",
+   "symbol": "HandleReverb_reverb_std",
    "module": "main",
    "unit": "dol/axfx/reverb_std.c",
    "addr": 2147633364,
@@ -17206,7 +17206,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80024C88",
+   "symbol": "ReverbSTDFree",
    "module": "main",
    "unit": "dol/axfx/reverb_std.c",
    "addr": 2147634312,
@@ -17223,7 +17223,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80024D84",
+   "symbol": "AXFXReverbStdInit",
    "module": "main",
    "unit": "dol/axfx/reverb_std.c",
    "addr": 2147634564,
@@ -17240,7 +17240,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80024DF0",
+   "symbol": "AXFXReverbStdShutdown",
    "module": "main",
    "unit": "dol/axfx/reverb_std.c",
    "addr": 2147634672,
@@ -17257,7 +17257,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80024E3C",
+   "symbol": "AXFXReverbStdCallback",
    "module": "main",
    "unit": "dol/axfx/reverb_std.c",
    "addr": 2147634748,
@@ -17274,7 +17274,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80024E6C",
+   "symbol": "do_src1",
    "module": "main",
    "unit": "dol/axfx/chorus.c",
    "addr": 2147634796,
@@ -17291,7 +17291,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80025004",
+   "symbol": "do_src2",
    "module": "main",
    "unit": "dol/axfx/chorus.c",
    "addr": 2147635204,
@@ -17308,7 +17308,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800251F0",
+   "symbol": "AXFXChorusInit",
    "module": "main",
    "unit": "dol/axfx/chorus.c",
    "addr": 2147635696,
@@ -17325,7 +17325,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800253F0",
+   "symbol": "AXFXChorusShutdown",
    "module": "main",
    "unit": "dol/axfx/chorus.c",
    "addr": 2147636208,
@@ -17342,7 +17342,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80025440",
+   "symbol": "AXFXChorusSettings",
    "module": "main",
    "unit": "dol/axfx/chorus.c",
    "addr": 2147636288,
@@ -17359,7 +17359,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80025504",
+   "symbol": "AXFXChorusCallback",
    "module": "main",
    "unit": "dol/axfx/chorus.c",
    "addr": 2147636484,
@@ -17376,7 +17376,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80025854",
+   "symbol": "AXFXDelayCallback",
    "module": "main",
    "unit": "dol/axfx/delay.c",
    "addr": 2147637332,
@@ -17393,7 +17393,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80025A24",
+   "symbol": "AXFXDelaySettings",
    "module": "main",
    "unit": "dol/axfx/delay.c",
    "addr": 2147637796,
@@ -17410,7 +17410,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80025C28",
+   "symbol": "AXFXDelayInit",
    "module": "main",
    "unit": "dol/axfx/delay.c",
    "addr": 2147638312,
@@ -17427,7 +17427,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80025C70",
+   "symbol": "AXFXDelayShutdown",
    "module": "main",
    "unit": "dol/axfx/delay.c",
    "addr": 2147638384,
@@ -225400,7 +225400,7 @@
   },
   {
    "id": 4776,
-   "symbol": "fn_80025C28",
+   "symbol": "AXFXDelayInit",
    "agent": "dol1-codex-117",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -229075,7 +229075,7 @@
   },
   {
    "id": 4951,
-   "symbol": "fn_80023B70",
+   "symbol": "DoCrossTalk",
    "agent": "dol1-codex-296",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -261058,7 +261058,7 @@
   },
   {
    "id": 6474,
-   "symbol": "fn_80024E3C",
+   "symbol": "AXFXReverbStdCallback",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -267106,7 +267106,7 @@
   },
   {
    "id": 6762,
-   "symbol": "fn_800243C4",
+   "symbol": "AXFXReverbHiCallback",
    "agent": "stmw1-codex-65",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -268345,7 +268345,7 @@
   },
   {
    "id": 6821,
-   "symbol": "fn_80024E6C",
+   "symbol": "do_src1",
    "agent": "stmw1-codex-125",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -268891,7 +268891,7 @@
   },
   {
    "id": 6847,
-   "symbol": "fn_80025004",
+   "symbol": "do_src2",
    "agent": "stmw1-codex-150",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -271432,7 +271432,7 @@
   },
   {
    "id": 6968,
-   "symbol": "fn_80025504",
+   "symbol": "AXFXChorusCallback",
    "agent": "stmw1-codex-271",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -271810,7 +271810,7 @@
   },
   {
    "id": 6986,
-   "symbol": "fn_800248D4",
+   "symbol": "HandleReverb_reverb_std",
    "agent": "stmw1-codex-289",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -271978,7 +271978,7 @@
   },
   {
    "id": 6994,
-   "symbol": "fn_800244C8",
+   "symbol": "ReverbSTDCreate",
    "agent": "stmw1-codex-297",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -272251,7 +272251,7 @@
   },
   {
    "id": 7007,
-   "symbol": "fn_80023684",
+   "symbol": "ReverbHICreate",
    "agent": "stmw1-codex-311",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -272356,7 +272356,7 @@
   },
   {
    "id": 7012,
-   "symbol": "fn_80023D00",
+   "symbol": "HandleReverb_reverb_hi",
    "agent": "stmw1-codex-315",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -278131,7 +278131,7 @@
   },
   {
    "id": 7287,
-   "symbol": "fn_80024308",
+   "symbol": "AXFXReverbHiInit",
    "agent": "small1-codex-242",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -278173,7 +278173,7 @@
   },
   {
    "id": 7289,
-   "symbol": "fn_80024378",
+   "symbol": "AXFXReverbHiShutdown",
    "agent": "small1-codex-243",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -278194,7 +278194,7 @@
   },
   {
    "id": 7290,
-   "symbol": "fn_80024D84",
+   "symbol": "AXFXReverbStdInit",
    "agent": "small1-codex-244",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -278215,7 +278215,7 @@
   },
   {
    "id": 7291,
-   "symbol": "fn_80024DF0",
+   "symbol": "AXFXReverbStdShutdown",
    "agent": "small1-codex-245",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -278236,7 +278236,7 @@
   },
   {
    "id": 7292,
-   "symbol": "fn_800253F0",
+   "symbol": "AXFXChorusShutdown",
    "agent": "small1-codex-246",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -278257,7 +278257,7 @@
   },
   {
    "id": 7293,
-   "symbol": "fn_80025440",
+   "symbol": "AXFXChorusSettings",
    "agent": "small1-codex-247",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -278278,7 +278278,7 @@
   },
   {
    "id": 7294,
-   "symbol": "fn_80025C70",
+   "symbol": "AXFXDelayShutdown",
    "agent": "small1-codex-248",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -296989,7 +296989,7 @@
   },
   {
    "id": 8185,
-   "symbol": "fn_80024378",
+   "symbol": "AXFXReverbHiShutdown",
    "agent": "luna128b-codex-152",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -297052,7 +297052,7 @@
   },
   {
    "id": 8188,
-   "symbol": "fn_80024DF0",
+   "symbol": "AXFXReverbStdShutdown",
    "agent": "luna128b-codex-153",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -297283,7 +297283,7 @@
   },
   {
    "id": 8199,
-   "symbol": "fn_800253F0",
+   "symbol": "AXFXChorusShutdown",
    "agent": "luna128b-codex-171",
    "harness": null,
    "model": null,
@@ -298774,7 +298774,7 @@
   },
   {
    "id": 8270,
-   "symbol": "fn_800253F0",
+   "symbol": "AXFXChorusShutdown",
    "agent": "luna128c-codex-16",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -301483,7 +301483,7 @@
   },
   {
    "id": 8399,
-   "symbol": "fn_80024D84",
+   "symbol": "AXFXReverbStdInit",
    "agent": "luna128c-codex-150",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -301924,7 +301924,7 @@
   },
   {
    "id": 8420,
-   "symbol": "fn_80024308",
+   "symbol": "AXFXReverbHiInit",
    "agent": "luna128c-codex-172",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -321580,7 +321580,7 @@
   },
   {
    "id": 9356,
-   "symbol": "fn_80025440",
+   "symbol": "AXFXChorusSettings",
    "agent": "near95-under500-20260910-001452-codex-232",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -322882,7 +322882,7 @@
   },
   {
    "id": 9418,
-   "symbol": "fn_80025C70",
+   "symbol": "AXFXDelayShutdown",
    "agent": "deterministic-repair",
    "harness": null,
    "model": null,
@@ -323134,7 +323134,7 @@
   },
   {
    "id": 9430,
-   "symbol": "fn_80025440",
+   "symbol": "AXFXChorusSettings",
    "agent": "deterministic-repair",
    "harness": null,
    "model": null,
@@ -328846,7 +328846,7 @@
   },
   {
    "id": 9702,
-   "symbol": "fn_80025440",
+   "symbol": "AXFXChorusSettings",
    "agent": "shadow-deepseek-near95-16checks-20260910-081910-codex-232",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -332836,7 +332836,7 @@
   },
   {
    "id": 9892,
-   "symbol": "fn_80025440",
+   "symbol": "AXFXChorusSettings",
    "agent": "shadow-deepseek-near95-retry-20260910-084656-codex-130",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -332983,7 +332983,7 @@
   },
   {
    "id": 9899,
-   "symbol": "fn_80025440",
+   "symbol": "AXFXChorusSettings",
    "agent": "shadow-deepseek-near95-isolated-20260910-090055-codex-41",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -335797,7 +335797,7 @@
   },
   {
    "id": 10033,
-   "symbol": "fn_80024C88",
+   "symbol": "ReverbSTDFree",
    "agent": "deepseek-fresh-under512-128-20260910-095154-codex-3",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -335881,7 +335881,7 @@
   },
   {
    "id": 10037,
-   "symbol": "fn_8002420C",
+   "symbol": "ReverbHIFree",
    "agent": "deepseek-fresh-under512-128-20260910-095154-codex-2",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -338842,7 +338842,7 @@
   },
   {
    "id": 10178,
-   "symbol": "fn_80025854",
+   "symbol": "AXFXDelayCallback",
    "agent": "deepseek-fresh-under512-128-20260910-095154-codex-146",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -351379,7 +351379,7 @@
   },
   {
    "id": 10775,
-   "symbol": "fn_80024D84",
+   "symbol": "AXFXReverbStdInit",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-532",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -351400,7 +351400,7 @@
   },
   {
    "id": 10776,
-   "symbol": "fn_80024308",
+   "symbol": "AXFXReverbHiInit",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-529",
    "harness": null,
    "model": null,
@@ -352723,7 +352723,7 @@
   },
   {
    "id": 10839,
-   "symbol": "fn_80024308",
+   "symbol": "AXFXReverbHiInit",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-529",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -361606,7 +361606,7 @@
   },
   {
    "id": 11262,
-   "symbol": "fn_80024D84",
+   "symbol": "AXFXReverbStdInit",
    "agent": "deepseek-released-appserver-457-low-20260910-codex-416",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -365428,7 +365428,7 @@
   },
   {
    "id": 11444,
-   "symbol": "fn_80024378",
+   "symbol": "AXFXReverbHiShutdown",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-87",
    "harness": null,
    "model": null,
@@ -365449,7 +365449,7 @@
   },
   {
    "id": 11445,
-   "symbol": "fn_80024DF0",
+   "symbol": "AXFXReverbStdShutdown",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-88",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -365701,7 +365701,7 @@
   },
   {
    "id": 11457,
-   "symbol": "fn_800253F0",
+   "symbol": "AXFXChorusShutdown",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-100",
    "harness": null,
    "model": null,
@@ -367003,7 +367003,7 @@
   },
   {
    "id": 11519,
-   "symbol": "fn_80024D84",
+   "symbol": "AXFXReverbStdInit",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-162",
    "harness": null,
    "model": null,
@@ -379750,7 +379750,7 @@
   },
   {
    "id": 12126,
-   "symbol": "fn_80024D84",
+   "symbol": "AXFXReverbStdInit",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-102",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -389200,7 +389200,7 @@
   },
   {
    "id": 12576,
-   "symbol": "fn_800243C4",
+   "symbol": "AXFXReverbHiCallback",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-552",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -409969,7 +409969,7 @@
   },
   {
    "id": 13565,
-   "symbol": "fn_80023B70",
+   "symbol": "DoCrossTalk",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-749",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -414799,7 +414799,7 @@
   },
   {
    "id": 13795,
-   "symbol": "fn_800251F0",
+   "symbol": "AXFXChorusInit",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-979",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -415114,7 +415114,7 @@
   },
   {
    "id": 13810,
-   "symbol": "fn_80025A24",
+   "symbol": "AXFXDelaySettings",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-994",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -428344,7 +428344,7 @@
   },
   {
    "id": 14440,
-   "symbol": "fn_800243C4",
+   "symbol": "AXFXReverbHiCallback",
    "agent": "all-none-20260911-codex-528",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -439684,7 +439684,7 @@
   },
   {
    "id": 14980,
-   "symbol": "fn_800243C4",
+   "symbol": "AXFXReverbHiCallback",
    "agent": "all-none-fixed-20260911-codex-510",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -447076,7 +447076,7 @@
   },
   {
    "id": 15332,
-   "symbol": "fn_80023B70",
+   "symbol": "DoCrossTalk",
    "agent": "all-none-fixed-20260911-codex-862",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -451591,7 +451591,7 @@
   },
   {
    "id": 15547,
-   "symbol": "fn_800251F0",
+   "symbol": "AXFXChorusInit",
    "agent": "all-none-fixed-20260911-codex-1077",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -451906,7 +451906,7 @@
   },
   {
    "id": 15562,
-   "symbol": "fn_80025A24",
+   "symbol": "AXFXDelaySettings",
    "agent": "all-none-fixed-20260911-codex-1092",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -469420,7 +469420,7 @@
   },
   {
    "id": 16396,
-   "symbol": "fn_80025504",
+   "symbol": "AXFXChorusCallback",
    "agent": "all-none-workers-20260911-codex-424",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -471268,7 +471268,7 @@
   },
   {
    "id": 16484,
-   "symbol": "fn_800248D4",
+   "symbol": "HandleReverb_reverb_std",
    "agent": "all-none-workers-20260911-codex-512",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -472780,7 +472780,7 @@
   },
   {
    "id": 16556,
-   "symbol": "fn_800244C8",
+   "symbol": "ReverbSTDCreate",
    "agent": "all-none-workers-20260911-codex-584",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -475846,7 +475846,7 @@
   },
   {
    "id": 16702,
-   "symbol": "fn_80023684",
+   "symbol": "ReverbHICreate",
    "agent": "all-none-workers-20260911-codex-730",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -476182,7 +476182,7 @@
   },
   {
    "id": 16718,
-   "symbol": "fn_80023D00",
+   "symbol": "HandleReverb_reverb_hi",
    "agent": "all-none-workers-20260911-codex-746",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -494788,7 +494788,7 @@
   },
   {
    "id": 17604,
-   "symbol": "fn_80025A24",
+   "symbol": "AXFXDelaySettings",
    "agent": "claude-probe",
    "harness": null,
    "model": null,
@@ -556423,7 +556423,7 @@
   },
   {
    "id": 20539,
-   "symbol": "fn_800251F0",
+   "symbol": "AXFXChorusInit",
    "agent": "fleet-v2-cline-1791008087808569921-cline-3",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -573118,7 +573118,7 @@
   },
   {
    "id": 21334,
-   "symbol": "fn_80025504",
+   "symbol": "AXFXChorusCallback",
    "agent": "fleet-v2-gpt-1791065747339023203-codex-2",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -574945,7 +574945,7 @@
   },
   {
    "id": 21421,
-   "symbol": "fn_800251F0",
+   "symbol": "AXFXChorusInit",
    "agent": "fleet-v2-cline-1791070599029996212-cline-7",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -586075,7 +586075,7 @@
   },
   {
    "id": 21951,
-   "symbol": "fn_800248D4",
+   "symbol": "HandleReverb_reverb_std",
    "agent": "fleet-v2-oc1-1791136444381885673-opencode-2",
    "harness": "opencode",
    "model": null,
@@ -587608,7 +587608,7 @@
   },
   {
    "id": 22024,
-   "symbol": "fn_80023684",
+   "symbol": "ReverbHICreate",
    "agent": "fleet-v2-gpt-1791148316849893900-codex-2",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -587692,7 +587692,7 @@
   },
   {
    "id": 22028,
-   "symbol": "fn_80023684",
+   "symbol": "ReverbHICreate",
    "agent": "fleet-v2-oc4-1791148565185207025-opencode-1",
    "harness": "opencode",
    "model": null,
@@ -590779,7 +590779,7 @@
   },
   {
    "id": 22175,
-   "symbol": "fn_800244C8",
+   "symbol": "ReverbSTDCreate",
    "agent": "fleet-v2-cline-1791173446594368616-cline-6",
    "harness": "cline",
    "model": null,
@@ -590905,7 +590905,7 @@
   },
   {
    "id": 22181,
-   "symbol": "fn_800244C8",
+   "symbol": "ReverbSTDCreate",
    "agent": "fleet-v2-cline-1791175032231722569-cline-5",
    "harness": "cline",
    "model": null,
@@ -592438,7 +592438,7 @@
   },
   {
    "id": 22254,
-   "symbol": "fn_80023D00",
+   "symbol": "HandleReverb_reverb_hi",
    "agent": "fleet-v2-gpt-1791187348939461795-codex-5",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -596050,7 +596050,7 @@
   },
   {
    "id": 22426,
-   "symbol": "fn_800244C8",
+   "symbol": "ReverbSTDCreate",
    "agent": "fleet-v2-cline-1791208674803073443-cline-1",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -611443,7 +611443,7 @@
   },
   {
    "id": 23159,
-   "symbol": "fn_80023D00",
+   "symbol": "HandleReverb_reverb_hi",
    "agent": "fleet-v2-gpt-1791508388621188349-codex-4",
    "harness": "codex",
    "model": "gpt-6-luna",
@@ -613837,7 +613837,7 @@
   },
   {
    "id": 23273,
-   "symbol": "fn_800251F0",
+   "symbol": "AXFXChorusInit",
    "agent": "deterministic-fixup",
    "harness": "fixup",
    "model": null,
@@ -614089,7 +614089,7 @@
   },
   {
    "id": 23285,
-   "symbol": "fn_800244C8",
+   "symbol": "ReverbSTDCreate",
    "agent": "deterministic-fixup",
    "harness": "fixup",
    "model": null,
@@ -668752,7 +668752,7 @@
   },
   {
    "id": 25888,
-   "symbol": "fn_80023684",
+   "symbol": "ReverbHICreate",
    "agent": "fork-deltawave784",
    "harness": "fork-harvest",
    "model": "deltawave784/fzgx@13b0aeca (CC0)",

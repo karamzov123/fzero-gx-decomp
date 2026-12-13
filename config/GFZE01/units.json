@@ -3285,12 +3285,12 @@
     "module": "main",
     "source": "dol/axfx/chorus.c",
     "symbols": [
-      "fn_80024E6C",
-      "fn_80025004",
-      "fn_800251F0",
-      "fn_800253F0",
-      "fn_80025440",
-      "fn_80025504"
+      "do_src1",
+      "do_src2",
+      "AXFXChorusInit",
+      "AXFXChorusShutdown",
+      "AXFXChorusSettings",
+      "AXFXChorusCallback"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -3302,10 +3302,10 @@
     "module": "main",
     "source": "dol/axfx/delay.c",
     "symbols": [
-      "fn_80025854",
-      "fn_80025A24",
-      "fn_80025C28",
-      "fn_80025C70"
+      "AXFXDelayCallback",
+      "AXFXDelaySettings",
+      "AXFXDelayInit",
+      "AXFXDelayShutdown"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -3317,13 +3317,13 @@
     "module": "main",
     "source": "dol/axfx/reverb_hi.c",
     "symbols": [
-      "fn_80023684",
-      "fn_80023B70",
-      "fn_80023D00",
-      "fn_8002420C",
-      "fn_80024308",
-      "fn_80024378",
-      "fn_800243C4"
+      "ReverbHICreate",
+      "DoCrossTalk",
+      "HandleReverb_reverb_hi",
+      "ReverbHIFree",
+      "AXFXReverbHiInit",
+      "AXFXReverbHiShutdown",
+      "AXFXReverbHiCallback"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -3335,12 +3335,12 @@
     "module": "main",
     "source": "dol/axfx/reverb_std.c",
     "symbols": [
-      "fn_800244C8",
-      "fn_800248D4",
-      "fn_80024C88",
-      "fn_80024D84",
-      "fn_80024DF0",
-      "fn_80024E3C"
+      "ReverbSTDCreate",
+      "HandleReverb_reverb_std",
+      "ReverbSTDFree",
+      "AXFXReverbStdInit",
+      "AXFXReverbStdShutdown",
+      "AXFXReverbStdCallback"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],

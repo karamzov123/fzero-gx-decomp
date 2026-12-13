@@ -60,10 +60,10 @@ extern void *fn_80008E34(u32, u32);
 extern void fn_80008E5C(u32, void *);
 extern void AXRegisterAuxACallback(u32, u32);
 extern void AXRegisterAuxBCallback(u32, u32);
-extern u32 fn_80024378(void *);
-extern u32 fn_80024DF0(void *);
-extern s32 fn_800253F0(void *);
-extern s16 fn_80025C70(void *);
+extern u32 AXFXReverbHiShutdown(void *);
+extern u32 AXFXReverbStdShutdown(void *);
+extern s32 AXFXChorusShutdown(void *);
+extern s16 AXFXDelayShutdown(void *);
 extern void MIXSetInput(void *, s32);
 extern s32 MIXGetInput(void *);
 extern void fn_8005CBF4(u32);
@@ -1030,16 +1030,16 @@ u32 fn_80067DE4(void) {
 	base_2 = lbl_801A6C80;
 	switch (base_2->unk_470) {
 	case 0:
-		fn_80024DF0(&lbl_801939B4);
+		AXFXReverbStdShutdown(&lbl_801939B4);
 		break;
 	case 1:
-		fn_80024378(&lbl_80193680);
+		AXFXReverbHiShutdown(&lbl_80193680);
 		break;
 	case 2:
-		fn_800253F0(&lbl_80193404);
+		AXFXChorusShutdown(&lbl_80193404);
 		break;
 	case 3:
-		fn_80025C70(&lbl_80193308);
+		AXFXDelayShutdown(&lbl_80193308);
 		break;
 	}
 	AXRegisterAuxACallback(0, 0);
@@ -1047,16 +1047,16 @@ u32 fn_80067DE4(void) {
 	base_2 = lbl_801A6C80;
 	switch (base_2->unk_471) {
 	case 0:
-		fn_80024DF0(&lbl_80193860);
+		AXFXReverbStdShutdown(&lbl_80193860);
 		break;
 	case 1:
-		fn_80024378(&lbl_801934A0);
+		AXFXReverbHiShutdown(&lbl_801934A0);
 		break;
 	case 2:
-		fn_800253F0(&lbl_80193368);
+		AXFXChorusShutdown(&lbl_80193368);
 		break;
 	case 3:
-		fn_80025C70(&lbl_801932A8);
+		AXFXDelayShutdown(&lbl_801932A8);
 		break;
 	}
 	AXRegisterAuxBCallback(0, 0);

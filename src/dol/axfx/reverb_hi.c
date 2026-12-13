@@ -54,7 +54,7 @@ static inline void delay_init(Delay *d, s32 *len) {
     delay_set(d, *len);
 }
 
-s32 fn_80023684(Reverb *r, f32 room, f32 time, f32 mix, f32 damp, f32 pre, f32 width) {
+s32 ReverbHICreate(Reverb *r, f32 room, f32 time, f32 mix, f32 damp, f32 pre, f32 width) {
     u8 i;
     Reverb *self;
     u8 j;
@@ -136,7 +136,7 @@ static const f32 lbl_801A6FB8 = 0.6f;
 /* Dolphin SDK axfx/reverb_hi.c: the cross-talk and reverb kernels are CodeWarrior asm
  * functions in the original (hand-scheduled FPR code with their own frames and the 2^52
  * int-to-float bias); the rest is C. */
-asm void fn_80023B70(register u32 left, register u32 right, register f32 a, register f32 b) {
+asm void DoCrossTalk(register u32 left, register u32 right, register f32 a, register f32 b) {
     nofralloc
     stwu r1, -0x30(r1)
     stfd f14, 0x28(r1)
@@ -241,7 +241,7 @@ L_80023C08:
     blr
 }
 
-asm void fn_80023D00(register u32 input, register u32 rv, register u32 channel) {
+asm void HandleReverb_reverb_hi(register u32 input, register u32 rv, register u32 channel) {
     nofralloc
     stwu r1, -0xc0(r1)
     stmw r14, 0x8(r1)
@@ -598,7 +598,7 @@ L_80024164:
 }
 
 
-void fn_8002420C(Reverb *rv) {
+void ReverbHIFree(Reverb *rv) {
     u8 i;
 
     for (i = 0; i < 9; i++) {
@@ -616,21 +616,21 @@ void fn_8002420C(Reverb *rv) {
     }
 }
 
-s32 fn_80024308(struct ReverbHiParam *arg0) {
+s32 AXFXReverbHiInit(struct ReverbHiParam *arg0) {
     s32 v1;
     BOOL v0;
 
     v0 = OSDisableInterrupts();
     arg0->active = 0;
-    v1 = fn_80023684(&arg0->rv, arg0->coloration, arg0->time, arg0->mix, arg0->damping, arg0->predelay, arg0->crosstalk_param);
+    v1 = ReverbHICreate(&arg0->rv, arg0->coloration, arg0->time, arg0->mix, arg0->damping, arg0->predelay, arg0->crosstalk_param);
     OSRestoreInterrupts(v0);
     return v1;
 }
 
-BOOL fn_80024378(struct ReverbHiParam *arg0) {
+BOOL AXFXReverbHiShutdown(struct ReverbHiParam *arg0) {
     BOOL t0;
     t0 = OSDisableInterrupts();
-    fn_8002420C(&arg0->rv);
+    ReverbHIFree(&arg0->rv);
     OSRestoreInterrupts(t0);
     return 1;
 }
@@ -642,21 +642,21 @@ static inline void ReverbHICallback(u32 left, u32 right, u32 sur, struct ReverbH
         switch (i) {
         case 0:
             if (rev->rv.width != 0.0f) {
-                fn_80023B70(left, right, rev->rv.width * 0.5f, 1.0f - rev->rv.width * 0.5f);
+                DoCrossTalk(left, right, rev->rv.width * 0.5f, 1.0f - rev->rv.width * 0.5f);
             }
-            fn_80023D00(left, (u32)rev, 0);
+            HandleReverb_reverb_hi(left, (u32)rev, 0);
             break;
         case 1:
-            fn_80023D00(right, (u32)rev, 1);
+            HandleReverb_reverb_hi(right, (u32)rev, 1);
             break;
         case 2:
-            fn_80023D00(sur, (u32)rev, 2);
+            HandleReverb_reverb_hi(sur, (u32)rev, 2);
             break;
         }
     }
 }
 
-void fn_800243C4(struct ReverbHiBuf *arg0, struct ReverbHiParam *arg1) {
+void AXFXReverbHiCallback(struct ReverbHiBuf *arg0, struct ReverbHiParam *arg1) {
     if (!arg1->active) {
         ReverbHICallback(arg0->left, arg0->right, arg0->surround, arg1);
     }

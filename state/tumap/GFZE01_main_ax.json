@@ -1711,97 +1711,97 @@
    "ax": "8019E8E4",
    "files": []
   },
-  "fn_80023684": {
+  "ReverbHICreate": {
    "gx": "80023684",
    "ax": "8019E900",
    "files": []
   },
-  "fn_80023B70": {
+  "DoCrossTalk": {
    "gx": "80023B70",
    "ax": "8019EDEC",
    "files": []
   },
-  "fn_80023D00": {
+  "HandleReverb_reverb_hi": {
    "gx": "80023D00",
    "ax": "8019EF7C",
    "files": []
   },
-  "fn_80024308": {
+  "AXFXReverbHiInit": {
    "gx": "80024308",
    "ax": "8019F584",
    "files": []
   },
-  "fn_800243C4": {
+  "AXFXReverbHiCallback": {
    "gx": "800243C4",
    "ax": "8019F640",
    "files": []
   },
-  "fn_800244C8": {
+  "ReverbSTDCreate": {
    "gx": "800244C8",
    "ax": "8019F744",
    "files": []
   },
-  "fn_800248D4": {
+  "HandleReverb_reverb_std": {
    "gx": "800248D4",
    "ax": "8019FB50",
    "files": []
   },
-  "fn_80024D84": {
+  "AXFXReverbStdInit": {
    "gx": "80024D84",
    "ax": "801A0000",
    "files": []
   },
-  "fn_80024E3C": {
+  "AXFXReverbStdCallback": {
    "gx": "80024E3C",
    "ax": "801A00B8",
    "files": []
   },
-  "fn_80024E6C": {
+  "do_src1": {
    "gx": "80024E6C",
    "ax": "801A00E8",
    "files": []
   },
-  "fn_80025004": {
+  "do_src2": {
    "gx": "80025004",
    "ax": "801A0280",
    "files": []
   },
-  "fn_800251F0": {
+  "AXFXChorusInit": {
    "gx": "800251F0",
    "ax": "801A046C",
    "files": []
   },
-  "fn_800253F0": {
+  "AXFXChorusShutdown": {
    "gx": "800253F0",
    "ax": "801A066C",
    "files": []
   },
-  "fn_80025440": {
+  "AXFXChorusSettings": {
    "gx": "80025440",
    "ax": "801A06BC",
    "files": []
   },
-  "fn_80025504": {
+  "AXFXChorusCallback": {
    "gx": "80025504",
    "ax": "801A0780",
    "files": []
   },
-  "fn_80025854": {
+  "AXFXDelayCallback": {
    "gx": "80025854",
    "ax": "801A0AD0",
    "files": []
   },
-  "fn_80025A24": {
+  "AXFXDelaySettings": {
    "gx": "80025A24",
    "ax": "801A0CA0",
    "files": []
   },
-  "fn_80025C28": {
+  "AXFXDelayInit": {
    "gx": "80025C28",
    "ax": "801A0EA4",
    "files": []
   },
-  "fn_80025C70": {
+  "AXFXDelayShutdown": {
    "gx": "80025C70",
    "ax": "801A0EEC",
    "files": []

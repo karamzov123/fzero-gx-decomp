@@ -46,7 +46,7 @@ static f32 lbl_80128190[512] = {
 /* Dolphin SDK axfx/chorus.c: the two delay-line resampling kernels are CodeWarrior asm
  * functions in the original (hand-scheduled FPR code with their own frames and the 2^52
  * int-to-float bias); the rest is C. */
-asm void fn_80024E6C(register void *info) {
+asm void do_src1(register void *info) {
     nofralloc
     stwu r1, -0x40(r1)
     stmw r26, 0x28(r1)
@@ -157,7 +157,7 @@ L_80024FCC:
     blr
 }
 
-asm void fn_80025004(register void *info) {
+asm void do_src2(register void *info) {
     nofralloc
     stwu r1, -0x40(r1)
     stmw r26, 0x28(r1)
@@ -290,9 +290,9 @@ L_800251B0:
     blr
 }
 
-u32 fn_80025440(AXFXChorus *arg0);
+u32 AXFXChorusSettings(AXFXChorus *arg0);
 
-s32 fn_800251F0(AXFXChorus *c) {
+s32 AXFXChorusInit(AXFXChorus *c) {
     s32 *left;
     s32 *right;
     s32 *sur;
@@ -324,13 +324,13 @@ s32 fn_800251F0(AXFXChorus *c) {
         c->trigger = 480;
         c->target = 0;
         OSRestoreInterrupts(old);
-        return fn_80025440(c);
+        return AXFXChorusSettings(c);
     }
     OSRestoreInterrupts(old);
     return 0;
 }
 
-s32 fn_800253F0(AXFXChorus *arg0) {
+s32 AXFXChorusShutdown(AXFXChorus *arg0) {
     u32 t0;
     t0 = OSDisableInterrupts();
     __AXFXFree(arg0->lastLeft[0]);
@@ -338,7 +338,7 @@ s32 fn_800253F0(AXFXChorus *arg0) {
     return 1;
 }
 
-u32 fn_80025440(AXFXChorus *arg0) {
+u32 AXFXChorusSettings(AXFXChorus *arg0) {
     u32 t0;
 
     t0 = OSDisableInterrupts();
@@ -352,7 +352,7 @@ u32 fn_80025440(AXFXChorus *arg0) {
     return 1;
 }
 
-void fn_80025504(AXFXChorusSrc *arg0, AXFXChorus *arg1) {
+void AXFXChorusCallback(AXFXChorusSrc *arg0, AXFXChorus *arg1) {
     u8 v5;
 
     u32 *v12;
@@ -404,10 +404,10 @@ void fn_80025504(AXFXChorusSrc *arg0, AXFXChorus *arg1) {
         }
         switch (arg1->unk_84) {
         case 0:
-            fn_80024E6C(&arg1->unk_6c);
+            do_src1(&arg1->unk_6c);
             break;
         case 1:
-            fn_80025004(&arg1->unk_6c);
+            do_src2(&arg1->unk_6c);
             break;
         }
     }

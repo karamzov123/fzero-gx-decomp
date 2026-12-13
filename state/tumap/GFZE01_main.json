@@ -1461,13 +1461,13 @@
         "800244C8"
       ],
       "functions": [
-        "fn_80023684",
-        "fn_80023B70",
-        "fn_80023D00",
-        "fn_8002420C",
-        "fn_80024308",
-        "fn_80024378",
-        "fn_800243C4"
+        "ReverbHICreate",
+        "DoCrossTalk",
+        "HandleReverb_reverb_hi",
+        "ReverbHIFree",
+        "AXFXReverbHiInit",
+        "AXFXReverbHiShutdown",
+        "AXFXReverbHiCallback"
       ],
       "how": {
         "sdk-order": 7
@@ -1481,12 +1481,12 @@
         "80024E6C"
       ],
       "functions": [
-        "fn_800244C8",
-        "fn_800248D4",
-        "fn_80024C88",
-        "fn_80024D84",
-        "fn_80024DF0",
-        "fn_80024E3C"
+        "ReverbSTDCreate",
+        "HandleReverb_reverb_std",
+        "ReverbSTDFree",
+        "AXFXReverbStdInit",
+        "AXFXReverbStdShutdown",
+        "AXFXReverbStdCallback"
       ],
       "how": {
         "sdk-order": 6
@@ -1500,12 +1500,12 @@
         "80025854"
       ],
       "functions": [
-        "fn_80024E6C",
-        "fn_80025004",
-        "fn_800251F0",
-        "fn_800253F0",
-        "fn_80025440",
-        "fn_80025504"
+        "do_src1",
+        "do_src2",
+        "AXFXChorusInit",
+        "AXFXChorusShutdown",
+        "AXFXChorusSettings",
+        "AXFXChorusCallback"
       ],
       "how": {
         "sdk-order": 6
@@ -1519,10 +1519,10 @@
         "80025D00"
       ],
       "functions": [
-        "fn_80025854",
-        "fn_80025A24",
-        "fn_80025C28",
-        "fn_80025C70"
+        "AXFXDelayCallback",
+        "AXFXDelaySettings",
+        "AXFXDelayInit",
+        "AXFXDelayShutdown"
       ],
       "how": {
         "sdk-order": 4
