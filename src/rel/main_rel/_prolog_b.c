@@ -12,9 +12,6 @@
 #include "rel/main_rel/task.h"
 #include "rel/main_rel/heap.h"
 
-
-
-
 typedef struct {
     s8 x;
     s8 y;
@@ -274,18 +271,15 @@ const InputConfig lbl_1_rodata_80 = {
     0x0010, 0x0004, 0x0020, 0x8000, 0x00200000, 0x00100000, 0x80000000, 0x80000000, 0x00000800,
 };
 
-#pragma explicit_zero_data on
 u8 lbl_1_data_2A40[12] __attribute__((aligned(8))) = {
     0x4FU, 0x56U, 0x45U, 0x52U, 0x54U, 0x41U, 0x4BU, 0x45U, 0x00U, 0x00U, 0x00U, 0x00U
 };
-#pragma explicit_zero_data reset
 char lbl_1_data_2A4C[5] __attribute__((aligned(4))) = "JUMP";
 char lbl_1_data_2A54[9] __attribute__((aligned(4))) = "ENEMYHIT";
 char lbl_1_data_2A60[8] __attribute__((aligned(8))) = "WALLHIT";
 char lbl_1_data_2A68[11] __attribute__((aligned(8))) = "SIDEBYSIDE";
 char lbl_1_data_2A74[6] __attribute__((aligned(4))) = "START";
 char lbl_1_data_2A7C[5] __attribute__((aligned(4))) = "GOAL";
-#pragma explicit_zero_data on
 Data_lbl_1_data_2A88 lbl_1_data_2A88 __attribute__((aligned(8))) = {
     (u8 *)&lbl_1_data_2A40,
     (u8 *)&lbl_1_data_2A4C,
@@ -302,7 +296,6 @@ Data_lbl_1_data_2A88 lbl_1_data_2A88 __attribute__((aligned(8))) = {
     0x00000000U,
     0x00000000U
 };
-#pragma explicit_zero_data reset
 
 StickPoint lbl_1_data_2AC0[4][8] __attribute__((aligned(8))) = {
     { { 75, 0 }, { 53, 53 }, { 0, 75 }, { -53, 53 }, { -75, 0 }, { -53, -53 }, { 0, -75 }, { 53, -53 } },
@@ -325,7 +318,6 @@ u8 lbl_1_data_2B64 __attribute__((aligned(4))) = 1;
 u32 lbl_1_data_2B68[4] __attribute__((aligned(8))) = { 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU };
 u8 lbl_1_data_2B78[8] __attribute__((aligned(8))) = { 1, 1, 1, 1, 0, 0, 0, 0 };
 
-#pragma explicit_zero_data on
 Data_lbl_1_data_2B80 lbl_1_data_2B80 __attribute__((aligned(8))) = {
     0x202D2D20U,
     0x4C657665U,
@@ -388,15 +380,6 @@ Data_lbl_1_data_2B80 lbl_1_data_2B80 __attribute__((aligned(8))) = {
     0x2535640AU,
     0x00000000U
 };
-#pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-#pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-#pragma explicit_zero_data reset
-
-
 
 u32 lbl_1_bss_978 __attribute__((aligned(8)));
 u32 lbl_1_bss_97C;
@@ -462,8 +445,6 @@ static void prolog_b_layout_order(void) {
     s = *(u8 *)&lbl_1_bss_DB0;
 }
 
-
-
 extern const struct fn_1_1304_lbl_1_rodata_9C_pool {
     f32 unk_0;
 } lbl_1_rodata_9C;
@@ -491,9 +472,6 @@ typedef struct PadSrc {
 #define gbaStates lbl_1_data_2B78
 
 /* layout primer: touches the .bss objects in retail order */
-
-
-
 
 void fn_1_1304(Sig_fn_8001CF80_PADStatus *pads) {
     s32 i;
@@ -616,9 +594,6 @@ void fn_1_1304(Sig_fn_8001CF80_PADStatus *pads) {
 
     fn_1_D332C(pads);
 }
-
-
-
 
 /* Ideal octagonal gate of the control stick. */
 
@@ -912,20 +887,9 @@ s8 fn_1_1FE8(u16 *arg0, struct fn_1_1FE8_Arg1 *arg1, u32 arg2, s8 arg3) {
 
 #define CLAMP(x, l, h) (((x) < (l)) ? (l) : (((x) > (h)) ? (h) : (x)))
 
-
-
-
-
-
-
-
-
 struct fn_1_1FE8_Arg1;
 
 /* Ideal octagonal gate of the control stick. */
-
-
-
 
 static const u8 lbl_1_rodata_CC[10][3] = {
     { 1, 0x1F, 0x1E }, { 1, 0x1D, 0x1C }, { 1, 0x16, 0x17 }, { 1, 0x14, 0x15 }, { 0, 0x1F, 0x1E },
@@ -1707,9 +1671,6 @@ void fn_1_3CC4(void) {
 
 /* 0x24-byte work node: 32 fixed nodes follow the manager, then `count` extra nodes */
 
-
-
-
 static inline void fn_1_3CF0_init_fixed(struct fn_1_3CF0_Mgr *mgr, struct fn_1_3CF0_Node *nodes, struct fn_1_3CF0_lbl_1_data_2B80 *data, u32 j) {
     struct fn_1_3CF0_Node *fixed_e;
     for (fixed_e = nodes; j < 32; j++, fixed_e++) {
@@ -2016,8 +1977,6 @@ struct fn_1_4338_root {
     struct fn_1_4338_target *unk_0;
 };
 
-
-
 // Return the value stored in the pointed-to object's field at offset 0x14.
 u32 fn_1_4338(void) {
     return ((struct fn_1_4338_root *)&lbl_1_bss_DAC)->unk_0->unk_14;
@@ -2067,8 +2026,6 @@ typedef struct ListManager {
     u32 reserved;
     ListNode *current;
 } ListManager;
-
-
 
 void fn_1_43A4(void) {
     ListNode *next;
