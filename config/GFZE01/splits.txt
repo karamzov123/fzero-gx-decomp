@@ -845,7 +845,7 @@ dol/runtime/direct_io.c:
 dol/runtime/buffer_io.c:
 	.text       start:0x8007EA58 end:0x8007ED84 align:4
 
-dol/__end_critical_region.c:
+dol/runtime/critical_regions.gamecube.c:
 	.text       start:0x8007ED84 end:0x8007ED90 align:4
 
 dol/runtime/ctype.c:

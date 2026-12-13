@@ -40158,7 +40158,7 @@
   {
    "symbol": "__end_critical_region",
    "module": "main",
-   "unit": "dol/__end_critical_region.c",
+   "unit": "dol/runtime/critical_regions.gamecube.c",
    "addr": 2148003204,
    "size": 4,
    "status": "matched",
@@ -40175,7 +40175,7 @@
   {
    "symbol": "__begin_critical_region",
    "module": "main",
-   "unit": "dol/__end_critical_region.c",
+   "unit": "dol/runtime/critical_regions.gamecube.c",
    "addr": 2148003208,
    "size": 4,
    "status": "matched",
@@ -40192,7 +40192,7 @@
   {
    "symbol": "__kill_critical_regions",
    "module": "main",
-   "unit": "dol/__end_critical_region.c",
+   "unit": "dol/runtime/critical_regions.gamecube.c",
    "addr": 2148003212,
    "size": 4,
    "status": "matched",

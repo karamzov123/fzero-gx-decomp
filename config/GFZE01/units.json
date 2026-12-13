@@ -1032,7 +1032,7 @@
   },
   {
     "module": "main",
-    "source": "dol/__end_critical_region.c",
+    "source": "dol/runtime/critical_regions.gamecube.c",
     "symbols": [
       "__end_critical_region",
       "__begin_critical_region",
