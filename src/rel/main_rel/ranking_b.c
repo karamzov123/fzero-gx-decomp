@@ -1,5 +1,6 @@
 #include "types.h"
 #include "version.h"
+#include "rel/main_rel/credit_line.h"
 #include "game/pad.h"
 extern GamePad lbl_1_bss_9F8[4];
 #include "rel/main_rel/globals.h"
@@ -46,9 +47,11 @@ extern void fn_1_48004(s16 value, u32 arg);
 extern u32 lbl_1_rodata_DAF8[16];
 extern void fn_1_9A508(void);
 
-extern u8 lbl_1_data_4A430[];
-extern u8 lbl_1_data_4B368[];
-extern u8 lbl_1_data_4BDCC[];
+extern CreditLine lbl_1_data_4A430[];
+extern CreditLine lbl_1_data_4B368[];
+#if VERSION != VERSION_PAL
+extern CreditLine lbl_1_data_4BDCC[];
+#endif
 
 typedef struct {
     u8 pad_0[0x2];
@@ -76,8 +79,10 @@ s32 lbl_1_bss_8F57C;
 s32 lbl_1_bss_8F580;
 
 #if VERSION == VERSION_PAL
-/* Unknown retail object: four zero bytes that open this unit's .data in the PAL build, no reader found. */
-u32 lbl_1_data_557C0[1] = {0};
+/* The third roll holds only its end line in PAL. */
+CreditLine lbl_1_data_4BDCC[] = {
+    {-2, 1820, 0, 0, 0, 0, 0, 0, 0x00FFFFFF, 0},
+};
 #endif
 u32 lbl_1_data_4C788[3] = {(u32)lbl_1_data_4A430, (u32)lbl_1_data_4B368, (u32)lbl_1_data_4BDCC};
 

@@ -4,7 +4,8 @@
 #include "rel/main_rel/globals.h"
 
 
-char lbl_1_data_27E20[12] __attribute__((aligned(8))) = "Red Gazelle";
+/* 32-byte aligned in every region: PAL leaves 8 bytes after burner.c for it. */
+char lbl_1_data_27E20[12] __attribute__((aligned(32))) = "Red Gazelle";
 
 char lbl_1_data_27E2C[10] __attribute__((aligned(4))) = "White Cat";
 
