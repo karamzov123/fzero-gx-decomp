@@ -84,95 +84,21 @@ enum {
 void __stdio_atexit(void);
 int __flush_buffer(FILE *file, size_t *bytes_flushed);
 int __flush_all(void);
-void __init_file(FILE *file, const FileMode *mode, char *buffer, size_t buffer_size);
+void __init_file(FILE *file, FileMode mode, char *buffer, size_t buffer_size);
 FILE *__find_unopened_file(void);
-int __open_file(const char *name, FileMode *mode, FILE *file);
+int __open_file(const char *name, FileMode mode, FILE *file);
 int fseek(FILE *file, u32 offset, int origin);
 long ftell(FILE *file);
 void clearerr(FILE *file);
 void free(void *allocation);
 
 int __get_file_modes(const char *mode, FileMode *modes);
-FILE *fopen(const char *name, const char *mode_string);
+FILE *fopen(const char *name, const char *mode);
+FILE *freopen(const char *name, const char *mode, FILE *file);
 int fflush(FILE *file);
 int fclose(FILE *file);
 
 int fclose(FILE *file) {
-    return close_file(file);
-}
-
-int fflush(FILE *file) {
-    int position;
-    if (file == 0) {
-        return __flush_all();
-    }
-    if (file->state.error || file->mode.bits.file_kind == FILE_KIND_CLOSED) {
-        return -1;
-    }
-    if (file->mode.bits.io_mode == IO_MODE_READ) {
-        return 0;
-    }
-    if (file->state.io_state >= IO_STATE_REREADING) {
-        file->state.io_state = IO_STATE_READING;
-    }
-    if (file->state.io_state == IO_STATE_READING) {
-        file->buffer_length = 0;
-    }
-    if (file->state.io_state != IO_STATE_WRITING) {
-        file->state.io_state = IO_STATE_NEUTRAL;
-        return 0;
-    }
-    if (file->mode.bits.file_kind != FILE_KIND_DISK) {
-        position = 0;
-    } else {
-        position = ftell(file);
-    }
-    if (__flush_buffer(file, 0) != 0) {
-        file->state.error = 1;
-        file->buffer_length = 0;
-        return -1;
-    }
-    file->state.io_state = IO_STATE_NEUTRAL;
-    file->position = position;
-    file->buffer_length = 0;
-    return 0;
-}
-
-FILE *fopen(const char *name, const char *mode_string) {
-    FILE *file;
-    FileMode open_mode;
-    FileMode init_mode;
-    FileMode mode;
-    __begin_critical_region(2);
-    file = __find_unopened_file();
-    __stdio_atexit();
-    if (file == 0) {
-        file = 0;
-    } else {
-        close_file(file);
-        clearerr(file);
-        if (!__get_file_modes(mode_string, &mode)) {
-            file = 0;
-        } else {
-            init_mode = mode;
-            __init_file(file, &init_mode, 0, 0x400);
-            open_mode = mode;
-            if (__open_file(name, &open_mode, file) != 0) {
-                file->mode.bits.file_kind = FILE_KIND_CLOSED;
-                if (file->state.free_buffer) {
-                    free(file->buffer);
-                }
-                file = 0;
-            } else if (mode.io_mode & IO_MODE_APPEND) {
-                fseek(file, 0, 2);
-            }
-        }
-    }
-    __end_critical_region(2);
-    return file;
-}
-
-static inline int close_file(FILE *file) {
     int flush_result;
     int close_result;
     if (file == 0) {
@@ -181,7 +107,7 @@ static inline int close_file(FILE *file) {
     if (file->mode.bits.file_kind == FILE_KIND_CLOSED) {
         return 0;
     }
-    flush_result = flush_file(file);
+    flush_result = fflush(file);
     close_result = file->close_proc(file->handle);
     file->mode.bits.file_kind = FILE_KIND_CLOSED;
     file->handle = 0;
@@ -191,8 +117,9 @@ static inline int close_file(FILE *file) {
     return flush_result || close_result ? -1 : 0;
 }
 
-static inline int flush_file(FILE *file) {
-    int position;
+int fflush(FILE *file) {
+    file_position position;
+
     if (file == 0) {
         return __flush_all();
     }
@@ -212,11 +139,12 @@ static inline int flush_file(FILE *file) {
         file->state.io_state = IO_STATE_NEUTRAL;
         return 0;
     }
-    if (file->mode.bits.file_kind != FILE_KIND_DISK) {
+
+    /* the second test is never true: file_position is unsigned */
+    if (file->mode.bits.file_kind != FILE_KIND_DISK || (position = ftell(file)) < 0) {
         position = 0;
-    } else {
-        position = ftell(file);
     }
+
     if (__flush_buffer(file, 0) != 0) {
         file->state.error = 1;
         file->buffer_length = 0;
@@ -228,17 +156,64 @@ static inline int flush_file(FILE *file) {
     return 0;
 }
 
+FILE *fopen(const char *name, const char *mode) {
+    FILE *file;
+
+    __begin_critical_region(2);
+    file = freopen(name, mode, __find_unopened_file());
+    __end_critical_region(2);
+
+    return file;
+}
+
+FILE *freopen(const char *name, const char *mode, FILE *file) {
+    FileMode modes;
+
+    __stdio_atexit();
+
+    if (file == 0) {
+        return 0;
+    }
+
+    fclose(file);
+    clearerr(file);
+
+    if (!__get_file_modes(mode, &modes)) {
+        return 0;
+    }
+
+    __init_file(file, modes, 0, 0x400);
+
+    if (__open_file(name, modes, file)) {
+        file->mode.bits.file_kind = FILE_KIND_CLOSED;
+
+        if (file->state.free_buffer) {
+            free(file->buffer);
+        }
+
+        return 0;
+    }
+
+    if (modes.io_mode & IO_MODE_APPEND) {
+        fseek(file, 0, 2);
+    }
+
+    return file;
+}
+
 int __get_file_modes(const char *mode, FileMode *modes) {
-    int ch;
+    const char *mode_ptr = mode;
+    unsigned long mode_str;
     unsigned char open_mode;
-    int io_mode;
-    struct { const char *value; } next;
+    unsigned char io_mode;
 
     modes->file_kind = __disk_file;
     modes->file_orientation = __unoriented;
     modes->binary_io = 0;
 
-    switch (ch = *mode++) {
+    mode_str = *mode_ptr++;
+
+    switch (mode_str) {
     case 'r':
         open_mode = __must_exist;
         break;
@@ -251,25 +226,25 @@ int __get_file_modes(const char *mode, FileMode *modes) {
     default:
         return 0;
     }
+
     modes->open_mode = open_mode;
 
-    next.value = mode;
-    switch (*next.value++) {
+    switch (*mode_ptr++) {
     case 'b':
         modes->binary_io = 1;
-        if (*next.value == '+') {
-            ch = (ch << 8) | '+';
+        if (*mode_ptr == '+') {
+            mode_str = (mode_str << 8) | '+';
         }
         break;
     case '+':
-        ch = (ch << 8) | '+';
-        if (*next.value == 'b') {
+        mode_str = (mode_str << 8) | '+';
+        if (*mode_ptr == 'b') {
             modes->binary_io = 1;
         }
         break;
     }
 
-    switch (ch) {
+    switch (mode_str) {
     case 'r':
         io_mode = __read;
         break;
@@ -289,6 +264,7 @@ int __get_file_modes(const char *mode, FileMode *modes) {
         io_mode = __read_write | __append;
         break;
     }
+
     modes->io_mode = io_mode;
 
     return 1;

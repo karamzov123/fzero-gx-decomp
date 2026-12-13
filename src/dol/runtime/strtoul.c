@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/ctype.h"
 
 enum __ReadProcActions {
     __GetAChar,
@@ -21,8 +22,6 @@ enum ScanState {
     SCAN_FAILURE = 0x40,
 };
 
-extern unsigned char __ctype_map[];
-extern unsigned char __upper_map[];
 #include "msl/errno.h"
 
 int __StringRead(void *context, int character, int action);
@@ -134,8 +133,7 @@ unsigned long __strtoul(int base, int max_width, int (*read_proc)(void *, int, i
     }
     if (!((scan_state) & (SCAN_LEADING_ZERO | SCAN_DIGIT_LOOP | SCAN_FINISHED))) {
         count = 0;
-        value = 0;
-        *chars_scanned = 0;
+        value = *chars_scanned = 0;
     } else {
         count--;
         *chars_scanned = count + spaces;
@@ -161,7 +159,7 @@ unsigned long long __strtoull(int base, int max_width, int (*read_proc)(void *, 
         c = (count++, read_proc(read_context, 0, __GetAChar));
     }
     if (base != 0) {
-        value_max = 0xFFFFFFFFFFFFFFFFULL / base;
+        value_max = ullong_max / base;
     }
     while (count <= max_width && c != -1 && !((scan_state) & (SCAN_FINISHED | SCAN_FAILURE))) {
         switch (scan_state) {
@@ -242,8 +240,7 @@ unsigned long long __strtoull(int base, int max_width, int (*read_proc)(void *, 
         }
     }
     if (!((scan_state) & (SCAN_LEADING_ZERO | SCAN_DIGIT_LOOP | SCAN_FINISHED))) {
-        count = 0;
-        value = *chars_scanned = 0;
+        count = value = *chars_scanned = 0;
     } else {
         count--;
         *chars_scanned = count + spaces;
@@ -274,28 +271,29 @@ unsigned long strtoul(const char *str, char **end, int base) {
     return value;
 }
 
-int atoi(const char *str) {
-    unsigned long value;
-    int overflow;
-    int negative;
+long strtol(const char *str, char **end, int base) {
+    unsigned long uvalue;
+    long svalue;
     int count;
+    int negative;
+    int overflow;
     __InStrCtrl input;
     input.NextChar = (char *)str;
     input.NullCharDetected = 0;
-    value = __strtoul(10, 0x7FFFFFFF, __StringRead, &input, &count, &negative, &overflow);
-    if (overflow || (!negative && value > 0x7FFFFFFFUL) || (negative && value > 0x80000000UL)) {
-        value = negative ? 0x80000000UL : 0x7FFFFFFFUL;
-        errno = ERANGE;
-    } else if (negative) {
-        value = (unsigned long)-(long)value;
+    uvalue =
+        __strtoul(base, 0x7FFFFFFF, &__StringRead, (void *)&input, &count, &negative, &overflow);
+    if (end != 0) {
+        *end = (char *)str + count;
     }
-    return (int)value;
+    if (overflow || (!negative && uvalue > 0x7FFFFFFF) || (negative && uvalue > 0x80000000)) {
+        svalue = (negative ? 0x80000000 : 0x7FFFFFFF);
+        errno = ERANGE;
+    } else {
+        svalue = (negative ? (long)-uvalue : (long)uvalue);
+    }
+    return svalue;
 }
 
-static inline int toupper(int c) { return c == -1 ? -1 : (int)__upper_map[(unsigned char)c]; }
-
-static inline int isspace(int c) { return (int)(__ctype_map[(unsigned char)c] & (0x02 | 0x04)); }
-
-static inline int isdigit(int c) { return (int)(__ctype_map[(unsigned char)c] & 0x10); }
-
-static inline int isalpha(int c) { return (int)(__ctype_map[(unsigned char)c] & (0x40 | 0x80)); }
+int atoi(const char *str) {
+    return strtol(str, 0, 10);
+}

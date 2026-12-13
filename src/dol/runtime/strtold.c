@@ -1,3 +1,4 @@
+#include "msl/ctype.h"
 #include "msl/decimal.h"
 
 struct lconv {
@@ -76,8 +77,6 @@ extern double exp(double);
 extern int __float_huge[];
 extern f64 __dec2num(const decimal *);
 extern struct lconv lbl_8015B400;
-extern unsigned char __ctype_map[];
-extern unsigned char __upper_map[];
 extern unsigned long __float_nan[];
 extern unsigned long __double_huge[];
 extern unsigned long __extended_min[];
@@ -86,7 +85,15 @@ extern unsigned long __extended_max[];
 long double __strtold(int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg,
                         int *chars_scanned, int *overflow);
 
-void atof(u32 arg0);
+typedef struct __InStrCtrl {
+    char *NextChar;
+    int NullCharDetected;
+} __InStrCtrl;
+
+static double fabs(double x) { return __fabs(x); }
+
+double strtod(const char *str, char **end);
+double atof(const char *str);
 long double __strtold(int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg, int *chars_scanned, int *overflow);
 
 long double __strtold(int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg,
@@ -514,30 +521,31 @@ long double __strtold(int max_width, int (*ReadProc)(void *, int, int), void *Re
     }
 }
 
-void atof(u32 arg0) {
-    struct {
-        u32 a[2];
-    } loc_10;
-    int loc_C;
-    int loc_8;
+double strtod(const char *str, char **end) {
     long double value;
-    long double abs_value;
+    double abs_value;
+    int count;
+    int overflow;
+    __InStrCtrl input;
 
-    loc_10.a[0] = arg0;
-    loc_10.a[1] = 0;
-    value = __strtold((0x80000000 - 1), __StringRead, &loc_10, &loc_8, &loc_C);
-    abs_value = __fabs(value);
-    if (loc_C != 0 || (value != 0.0 && (abs_value < __double_min[0] || abs_value > __double_max[0]))) {
+    input.NextChar = (char *)str;
+    input.NullCharDetected = 0;
+
+    value = __strtold(0x7FFFFFFF, __StringRead, &input, &count, &overflow);
+
+    if (end) {
+        *end = (char *)str + count;
+    }
+
+    abs_value = fabs(value);
+
+    if (overflow || (value != 0.0 && (abs_value < __double_min[0] || abs_value > __double_max[0]))) {
         errno = ERANGE;
     }
+
+    return value;
 }
 
-static inline int toupper(int c) { return c == -1 ? -1 : (int)__upper_map[(unsigned char)c]; }
-
-static inline int isxdigit(int c) { return (int)(__ctype_map[(unsigned char)c] & 0x20); }
-
-static inline int isspace(int c) { return (int)(__ctype_map[(unsigned char)c] & (0x02 | 0x04)); }
-
-static inline int isdigit(int c) { return (int)(__ctype_map[(unsigned char)c] & 0x10); }
-
-static inline int isalpha(int c) { return (int)(__ctype_map[(unsigned char)c] & (0x40 | 0x80)); }
+double atof(const char *str) {
+    return strtod(str, 0);
+}
