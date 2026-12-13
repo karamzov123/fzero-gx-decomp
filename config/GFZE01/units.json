@@ -4321,7 +4321,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_8008AF58.c",
+    "source": "dol/trk/notify.c",
     "symbols": [
       "fn_8008AF58"
     ],
