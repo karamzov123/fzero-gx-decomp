@@ -8264,3 +8264,4 @@ lbl_1_bss_8E560 = .bss:0x0008E540; // type:object
 fn_1_1013C0 = .text:0x000FE5E4; // type:function
 fn_1_15EC40 = .text:0x0015BA78; // type:function size:0x384
 rgn_lbl_1_data_1EA40 = .data:0x0001EA40; // type:object
+fn_1_B9904 = .text:0x000B8108; // type:function size:0x2DC
