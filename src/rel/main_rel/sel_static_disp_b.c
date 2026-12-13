@@ -1402,7 +1402,6 @@ extern u32 lbl_1_bss_8E424;
 extern u8 lbl_1_bss_9C;
 extern u8 lbl_1_data_1A2B4[176];
 extern struct fn_1_14267C_lbl_1_data_1E5C0 lbl_1_data_1E5C0;
-extern u8 lbl_1_data_21078[180];
 extern Obj_1_bss_4B9CC *lbl_1_data_414D8[120];
 extern u8 lbl_1_data_424D0[];
 extern u8 lbl_1_data_424E4[];
@@ -1873,8 +1872,8 @@ void fn_1_14267C(u32 arg0, u32 arg1, u32 arg2) {
  fn_1_4954C(40.0f);
  fn_1_4AE0C("NAME:");
  fn_1_496FC(x+15,y+32);
- v8=t3<<2;
- fn_1_4A0D8((char *)*(u32 *)((u8 *)&lbl_1_data_212A8.unk_0+v8));
+ v8=t3 * sizeof(u32);
+ fn_1_4A0D8(lbl_1_data_212A8[t3]);
  fn_1_496FC(x+15,y+54);
  fn_1_4AE0C("MACHINE");
  fn_1_496FC(x+15,y+70);
@@ -3587,10 +3586,10 @@ void fn_1_147508(s32 mode, fn_1_147508_Entry *entry) {
         set_color_144F40(color);
     }
     if (lbl_1_bss_8E52C != 0) {
-        if (fn_8006FC1C((void *)(((char **)&lbl_1_data_212A8)[fn_1_12C930(entry->unk_24)]), "GOMAR & SHIOH")) {
+        if (fn_8006FC1C((void *)(lbl_1_data_212A8[fn_1_12C930(entry->unk_24)]), "GOMAR & SHIOH")) {
             fn_1_4A0D8("GOMAR , SHIOH");
         } else {
-            fn_1_4A0D8(((char **)&lbl_1_data_212A8)[fn_1_12C930(entry->unk_24)]);
+            fn_1_4A0D8(lbl_1_data_212A8[fn_1_12C930(entry->unk_24)]);
         }
     } else if (entry->unk_35 < 41) {
         fn_1_4A0D8(((char *)fn_1_7F49C(entry->unk_35, 0, (void *)buf)));
@@ -3787,10 +3786,10 @@ void fn_1_147A04(s32 arg0, const fn_1_147A04_Obj *arg1) {
             }
         }
         if (lbl_1_bss_8E52C != 0) {
-            if (fn_8006FC1C((void *)(&lbl_1_data_212A8.unk_0)[fn_1_12C930(arg1->unk_24)], "GOMAR & SHIOH") != 0) {
+            if (fn_8006FC1C((void *)lbl_1_data_212A8[fn_1_12C930(arg1->unk_24)], "GOMAR & SHIOH") != 0) {
                 fn_1_4CE48(170.0f, (Obj_1_bss_4B9CC *)"GOMAR , SHIOH");
             } else {
-                fn_1_4CE48(170.0f, (Obj_1_bss_4B9CC *)(&lbl_1_data_212A8.unk_0)[fn_1_12C930(arg1->unk_24)]);
+                fn_1_4CE48(170.0f, (Obj_1_bss_4B9CC *)lbl_1_data_212A8[fn_1_12C930(arg1->unk_24)]);
             }
         } else {
             fn_1_4CE48(170.0f, arg1->unk_2C);

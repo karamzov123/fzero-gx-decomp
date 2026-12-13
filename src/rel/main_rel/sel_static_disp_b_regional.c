@@ -2072,10 +2072,10 @@ void fn_1_147508(s32 mode, fn_1_147508_Entry *entry) {
         fn_1_49514(color);
     }
     if (lbl_1_bss_8E52C != 0) {
-        if (fn_8006FC1C(((char **)&lbl_1_data_212A8)[fn_1_12C930(entry->unk_24)], (char *)lbl_1_data_425C8)) {
+        if (fn_8006FC1C(lbl_1_data_212A8[fn_1_12C930(entry->unk_24)], (char *)lbl_1_data_425C8)) {
             fn_1_4A0D8((char *)lbl_1_data_425D8);
         } else {
-            fn_1_4A0D8(((char **)&lbl_1_data_212A8)[fn_1_12C930(entry->unk_24)]);
+            fn_1_4A0D8(lbl_1_data_212A8[fn_1_12C930(entry->unk_24)]);
         }
     } else if (entry->unk_35 < 41) {
         fn_1_4A0D8(fn_1_7F49C(entry->unk_35, 0, buf));

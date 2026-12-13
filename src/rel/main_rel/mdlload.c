@@ -2,6 +2,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the squared distances and the cross product of the math library's inline-asm kernels. */
 #include "types.h"
+#include "rel/main_rel/sprite_color.h"
 #include "rel/main_rel/archive_load.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -73,13 +74,12 @@ extern s32 fn_1_6EC0(u8 index);
 extern s32 fn_1_7000(void);
 extern s32 fn_1_1FB80(void *data, s32 mode);
 extern s16 fn_1_3F0C8(void);
-extern u32 fn_1_539CC(void *a, void *b, f32 t);
 extern void fn_1_862A8(s32 mode, Vec3 *out);
 extern void fn_1_8636C(s32 mode, void *out);
 extern u32 fn_1_864E8(s32 mode);
 extern f32 fn_1_8652C(s32 mode);
 extern void fn_1_9A508(void);
-extern void fn_1_9A7A8(u32 *color);
+extern void fn_1_9A7A8(GXColor *color);
 extern void fn_1_9AD54(void);
 extern void fn_1_9AD88(Obj_1_data_2A7E0 *obj);
 extern void *fn_1_9D260(void);
@@ -560,15 +560,11 @@ struct D4370State {
     s32 unk_38;
 };
 
-struct FzgxCopy_4 { u32 words[1]; };
-
 void fn_1_D4370(void *arg0) {
-    struct FzgxCopy_4 loc_1C;
-    struct FzgxCopy_4 loc_18;
-    struct FzgxCopy_4 loc_14;
-    u32 sp10;
-    u32 spC;
-    u32 sp8;
+    GXColor color;
+    GXColor white;
+    GXColor pink;
+    GXColor from, to, sp8;
     f32 temp_f4;
     f32 temp_f4_2;
     f32 var_f0;
@@ -634,31 +630,31 @@ void fn_1_D4370(void *arg0) {
         }
     }
     temp_f4 = *(f32 *)((u8 *)(arg0) + 49216);
-    (*(u8 *)(&loc_18)) = 0xFF;
-    (*((u8 *)(&loc_18) + 1)) = 0xFF;
-    (*((u8 *)(&loc_18) + 2)) = 0xFF;
-    (*((u8 *)(&loc_18) + 3)) = 0x80;
-    (*(u8 *)(&loc_14)) = 0xEB;
-    (*((u8 *)(&loc_14) + 1)) = 0xB4;
-    (*((u8 *)(&loc_14) + 2)) = 0xD2;
-    (*((u8 *)(&loc_14) + 3)) = 0x80;
+    white.r = 0xFF;
+    white.g = 0xFF;
+    white.b = 0xFF;
+    white.a = 0x80;
+    pink.r = 0xEB;
+    pink.g = 0xB4;
+    pink.b = 0xD2;
+    pink.a = 0x80;
     if (temp_f4 > (0.99000001f)) {
-        loc_1C.words[0] = loc_18.words[0];
-        (*(u8 *)(&loc_1C)) = ((*(u8 *)(&loc_1C)) * temp_f4);
-        (*((u8 *)(&loc_1C) + 1)) = ((*((u8 *)(&loc_1C) + 1)) * temp_f4);
-        (*((u8 *)(&loc_1C) + 2)) = ((*((u8 *)(&loc_1C) + 2)) * temp_f4);
-        (*((u8 *)(&loc_1C) + 3)) = ((*((u8 *)(&loc_1C) + 3)) * temp_f4);
+        color = white;
+        color.r = (color.r * temp_f4);
+        color.g = (color.g * temp_f4);
+        color.b = (color.b * temp_f4);
+        color.a = (color.a * temp_f4);
     } else {
-        spC = loc_14.words[0];
-        sp10 = loc_18.words[0];
-        loc_1C.words[0] = fn_1_539CC(&sp10, &spC, ((0.5f) * (*(f32 *)((u8 *)(arg0) + 49216))));
+        to = pink;
+        from = white;
+        color = fn_1_539CC(&from, &to, ((0.5f) * (*(f32 *)((u8 *)(arg0) + 49216))));
         temp_f4_2 = (*(f32 *)((u8 *)(arg0) + 49216)) / (1.64999998f);
-        (*(u8 *)(&loc_1C)) = ((*(u8 *)(&loc_1C)) * temp_f4_2);
-        (*((u8 *)(&loc_1C) + 1)) = ((*((u8 *)(&loc_1C) + 1)) * temp_f4_2);
-        (*((u8 *)(&loc_1C) + 2)) = ((*((u8 *)(&loc_1C) + 2)) * temp_f4_2);
-        (*((u8 *)(&loc_1C) + 3)) = ((*((u8 *)(&loc_1C) + 3)) * temp_f4_2);
+        color.r = (color.r * temp_f4_2);
+        color.g = (color.g * temp_f4_2);
+        color.b = (color.b * temp_f4_2);
+        color.a = (color.a * temp_f4_2);
     }
-    sp8 = loc_1C.words[0];
+    sp8 = color;
     fn_1_9A7A8(&sp8);
 }
 

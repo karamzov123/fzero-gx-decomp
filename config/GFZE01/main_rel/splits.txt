@@ -181,9 +181,6 @@ rel/main_rel/custom_memcard_b.c:
 rel/main_rel/sel_static_disp/fn_1_137288.c:
 	.text       start:0x00137288 end:0x001373B0
 
-rel/main_rel/sel_static_disp/fn_1_13A848.c:
-	.text       start:0x0013A848 end:0x0013A9B8 align:4
-
 rel/main_rel/sel_static_disp/fn_1_13EE60.c:
 	.text       start:0x0013EE60 end:0x0013EF64
 
@@ -274,9 +271,6 @@ rel/main_rel/reset.c:
 	.data       start:0x0003DBC0 end:0x0003DBD8 align:8
 	.bss        start:0x0007AD48 end:0x0007AD60 align:8
 
-rel/main_rel/sel_static_disp/fn_1_13923C.c:
-	.text       start:0x0013923C end:0x00139D60 align:4
-
 rel/main_rel/sel_static_disp_c/fn_1_14E1E0.c:
 	.text       start:0x0014E1E0 end:0x0014E2DC align:4
 
@@ -288,9 +282,6 @@ rel/main_rel/sel_static_disp_c/fn_1_14BED0.c:
 
 rel/main_rel/relocation.c:
 	.text       start:0x000A5C98 end:0x000A5D88 align:4
-
-rel/main_rel/sel_static_disp/fn_1_13A9B8.c:
-	.text       start:0x0013A9B8 end:0x0013ABA8 align:4
 
 rel/main_rel/sel_static_disp_c/fn_1_14FDAC.c:
 	.text       start:0x0014FDAC end:0x00150500 align:4
@@ -345,9 +336,6 @@ rel/main_rel/driver_b.c:
 	.rodata     start:0x00004AA0 end:0x00004AE0 align:8
 	.bss        start:0x00071690 end:0x000716C0 align:8
 
-rel/main_rel/sel_static_disp/fn_1_139D60.c:
-	.text       start:0x00139D60 end:0x0013A848 align:4
-
 rel/main_rel/sel_static_disp/fn_1_1332FC.c:
 	.text       start:0x001332FC end:0x00134EE4 align:4
 
@@ -360,7 +348,7 @@ rel/main_rel/sel_static_disp/fn_1_14108C.c:
 	.text       start:0x0014108C end:0x00141338 align:4
 
 rel/main_rel/sel_static_disp/fn_1_1373B0.c:
-	.text       start:0x001373B0 end:0x00138A04 align:4
+	.text       start:0x001373B0 end:0x0013ABA8 align:4
 	.data       start:0x00041AD0 end:0x00041AF8 align:8
 
 rel/main_rel/sel_static_disp/fn_1_1368A0.c:
@@ -510,12 +498,6 @@ rel/main_rel/sel_static_disp/fn_1_1363F0.c:
 
 rel/main_rel/sel_static_disp/fn_1_13EA9C.c:
 	.text       start:0x0013EA9C end:0x0013EDDC align:4
-
-rel/main_rel/sel_static_disp/fn_1_138E44.c:
-	.text       start:0x00138E44 end:0x0013923C align:4
-
-rel/main_rel/sel_static_disp/fn_1_138A04.c:
-	.text       start:0x00138A04 end:0x00138E44 align:4
 
 rel/main_rel/sel_static_disp/fn_1_136CC4.c:
 	.text       start:0x00136CC4 end:0x00137288 align:4

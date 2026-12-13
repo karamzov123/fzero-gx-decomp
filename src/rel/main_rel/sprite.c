@@ -3,6 +3,7 @@
  * not have (289 and 80 words off), and no function of the TU needs it on. font.c shows the same in five
  * functions (fn_1_492F0, fn_1_4A0D8, fn_1_4B6D4, fn_1_4B788, fn_1_4C16C). */
 #include "types.h"
+#include "rel/main_rel/sprite_color.h"
 #include "version.h"
 #include "dolphin/types.h"
 #define lbl_1_bss_4C688 globals_h_lbl_1_bss_4C688
@@ -479,7 +480,7 @@ void fn_1_52BF8(const FontDrawPacket *arg0, FontVertex *arg1, s16 arg2);
 void fn_1_530C8(const FontDrawPacket *arg0, FontVertex *vertices);
 void fn_1_535A0(GXColor color, f32 x, f32 y, f32 z, f32 width, f32 height, f32 thickness);
 void fn_1_53830(u32 period, f32 x, u8 val, GXColor *a, GXColor *b);
-GXColor fn_1_539CC(const GXColor *a, const GXColor *b, f32 t);
+
 void fn_1_53B14(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e);
 void fn_1_53BD8(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e);
 void fn_1_53C9C(u8 *color, const char *id, f32 x, f32 y, f32 z, f32 s, f32 t);

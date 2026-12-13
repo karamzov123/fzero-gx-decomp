@@ -109,12 +109,9 @@ extern u32 lbl_1_data_42198;
 // lbl_1_data_40F58: .data size 0x4, 4 refs from sel_static_disp.c
 extern u32 lbl_1_data_40F58;
 
-// lbl_1_data_212A8: .data size 0xB4, 4 refs from sel_static_disp.c
-typedef struct {
-    u32 unk_0;  // 1 loads, 0 stores
-    u8 pad_4[0xB0];
-} Obj_1_data_212A8;
-extern Obj_1_data_212A8 lbl_1_data_212A8;
+/* Machine and pilot names defined in rob.c. */
+extern char *lbl_1_data_21078[45];
+extern char *lbl_1_data_212A8[45];
 
 // lbl_1_bss_8E540: .bss size 0x4, 3 refs from sel_static_disp.c
 extern u32 lbl_1_bss_8E540;
