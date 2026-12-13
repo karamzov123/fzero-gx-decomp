@@ -152,7 +152,7 @@ dol/adx/rna_err.c:
 	.text       start:0x8005A5BC end:0x8005A628 align:4
 	.bss        start:0x80190B70 end:0x80190C78 align:4
 
-dol/adx/ax_rna_controls.c:
+dol/adx/rna_crs.c:
 	.text       start:0x8005A628 end:0x8005A668 align:4
 
 dol/adx/ax_rna.c:

@@ -32049,7 +32049,7 @@
   {
    "symbol": "fn_8005A628",
    "module": "main",
-   "unit": "dol/adx/ax_rna_controls.c",
+   "unit": "dol/adx/rna_crs.c",
    "addr": 2147853864,
    "size": 32,
    "status": "matched",
@@ -32066,7 +32066,7 @@
   {
    "symbol": "fn_8005A648",
    "module": "main",
-   "unit": "dol/adx/ax_rna_controls.c",
+   "unit": "dol/adx/rna_crs.c",
    "addr": 2147853896,
    "size": 32,
    "status": "matched",

@@ -1844,7 +1844,7 @@
   },
   {
     "module": "main",
-    "source": "dol/adx/ax_rna_controls.c",
+    "source": "dol/adx/rna_crs.c",
     "symbols": [
       "fn_8005A628",
       "fn_8005A648"
