@@ -12664,7 +12664,7 @@
       "fn_1_A6FA0"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": null,
     "extra_cflags": [],
     "split_next_for": {
@@ -12673,11 +12673,22 @@
         ".data": "lbl_1_data_34348",
         ".bss": "lbl_1_bss_6F608",
         ".rodata": "lbl_1_rodata_49F8"
+      },
+      "GFZP01": {
+        ".text": "fn_1_A6FE8",
+        ".rodata": "lbl_1_rodata_49F8",
+        ".data": "lbl_1_data_34348",
+        ".bss": "lbl_1_bss_6F608"
       }
     },
     "split_start_for": {
       "GFZJ01": {
         ".rodata": "lbl_1_rodata_49B8"
+      },
+      "GFZP01": {
+        ".rodata": "rgn_lbl_1_rodata_4BB8",
+        ".data": "rgn_lbl_1_data_34908",
+        ".bss": "tv_mode_language"
       }
     }
   },

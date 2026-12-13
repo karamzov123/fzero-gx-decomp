@@ -1,5 +1,8 @@
 #include "types.h"
 #include "version.h"
+#if VERSION == VERSION_PAL
+#include "game/tv_mode.h"
+#endif
 #include "ppc_intrinsics.h"
 #include "dolphin/hw_regs.h"
 
@@ -174,15 +177,6 @@ void fn_1_6D4(void *data);
 void fn_1_798(void);
 void fn_1_814(void *arg0);
 #if VERSION == VERSION_PAL
-/* 50/60 Hz display choice. */
-typedef struct {
-    s16 ask;
-    s16 unk_2;
-    s16 unk_4;
-    s16 unk_6;
-    s16 unk_8; /* the console's 60 Hz setting */
-} TvMode;
-extern TvMode rgn_lbl_1_bss_7031C;
 extern u32 OSGetEuRgb60Mode(void);
 extern u8 OSGetLanguage(void);
 void rgn_fn_1_888(void);
@@ -340,7 +334,7 @@ void _prolog(void) {
     fn_1_A7024(55.0f, fn_1_A6FE8(), 0.1f, 90000.0f);
     fn_8006F774(640.0f, 480.0f);
 #if VERSION == VERSION_PAL
-    rgn_lbl_1_bss_7031C.unk_8 = OSGetEuRgb60Mode();
+    rgn_lbl_1_bss_7031C.euRgb60 = OSGetEuRgb60Mode();
     switch (OSGetLanguage()) {
     case 0:
         lbl_801A66B4 = 0;
