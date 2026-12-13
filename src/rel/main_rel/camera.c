@@ -1584,62 +1584,31 @@ s32 fn_1_7000(void) {
     return 0;
 }
 
-typedef struct {
-    u8 pad_0[2];
-    s16 unk_2;
-    u8 pad_4[0x1F8];
-} fn_1_707C_Entry;
-
-typedef struct {
-    u8 pad_0[0x6];
-    s16 unk_6;
-} fn_1_707C_Flag;
-
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 
-static inline fn_1_707C_Flag * fn_1_707C_read_pointer(void) { return (fn_1_707C_Flag *)live_camera; }
 s32 fn_1_707C(u8 arg0) {
-    u32 i;
-    s32 value;
-    fn_1_707C_Entry *cur;
-    u32 count;
-    u32 id;
-    fn_1_707C_Entry *entries;
-    fn_1_707C_Flag *flags;
     Obj_1_bss_F68_Target *obj;
-    fn_1_707C_Entry * fzgx_live;
+    u32 i;
+    u32 value;
 
-    if ((obj = (Obj_1_bss_F68_Target *)lbl_1_bss_F68) == 0) {
+    obj = lbl_1_bss_F68;
+    if (obj == 0) {
         return 0;
     }
 
-    fzgx_live = (fn_1_707C_Entry *)game_camera_entries;
-    entries = fzgx_live;
-    i = 0;
-    id = arg0;
-    count = obj->unk_49;
-    flags = fn_1_707C_read_pointer();
-    cur = entries;
-
-    {
-    u32 fzgx_loop_i_1063;
-for (fzgx_loop_i_1063 = 0; fzgx_loop_i_1063 < count; fzgx_loop_i_1063++) {
-        if ((fzgx_loop_i_1063 == 0 && ((s8)obj->unk_48 == 9 || (s8)obj->unk_48 == 10)) ||
-            (fzgx_loop_i_1063 == 3 && (s8)obj->unk_48 == 6)) {
-            value = flags->unk_6;
-        } else if (fzgx_loop_i_1063 == 1 && (s8)obj->unk_48 == 10) {
-            value = entries->unk_2;
+    for (i = 0; i < obj->unk_49; i++) {
+        if ((i == 0 && ((s8)obj->unk_48 == 9 || (s8)obj->unk_48 == 10)) || (i == 3 && (s8)obj->unk_48 == 6)) {
+            value = live_camera->unk_6;
+        } else if (i == 1 && (s8)obj->unk_48 == 10) {
+            value = game_camera_entries[0].unk_2;
         } else {
-            value = cur->unk_2;
+            value = game_camera_entries[i].unk_2;
         }
-        if (value == id) {
+        if (value == arg0) {
             return 1;
         }
-        cur = (fn_1_707C_Entry *)((u8 *)cur + 0x1FC);
     }
-    i = fzgx_loop_i_1063;
-}
     return 0;
 }
 
