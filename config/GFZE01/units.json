@@ -4100,7 +4100,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_8005A5BC.c",
+    "source": "dol/adx/rna_err.c",
     "symbols": [
       "fn_8005A5BC",
       "fn_8005A614"

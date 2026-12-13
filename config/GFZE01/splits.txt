@@ -148,7 +148,7 @@ dol/SIBios.c:
 	.sdata      start:0x801A6448 end:0x801A6460 align:8
 	.sbss       start:0x801A6810 end:0x801A6820 align:8
 
-dol/fn_8005A5BC.c:
+dol/adx/rna_err.c:
 	.text       start:0x8005A5BC end:0x8005A628 align:4
 	.bss        start:0x80190B70 end:0x80190C78 align:4
 
