@@ -358,6 +358,8 @@ CANONICAL_UNITS = Path("config") / CANONICAL_VERSION / "units.json"
 REGIONAL_FRAGMENTS = CANONICAL_UNITS.with_name("regional_fragments.json")
 # Fragments use the standard unit schema plus `regional_split` (canonical
 # addresses) and, for a retained whole object, an optional `compile_source`.
+# A file that only the region's SDK release has takes an empty `regional_split` and gives every
+# section in `split_start_for`/`split_next_for`.
 
 
 def unit_matches(u: Dict[str, Any], version: str) -> bool:
@@ -377,7 +379,7 @@ def version_units() -> List[Dict[str, Any]]:
             versions = u.get("matching_for", [])
             if (u.get("status") != "matching" or not versions or
                     not set(versions) <= set(VERSIONS) - {CANONICAL_VERSION} or
-                    not u.get("regional_split")):
+                    not (u.get("regional_split") or u.get("split_start_for"))):
                 sys.exit(f"Invalid regional fragment: {u['source']}")
         units.extend(fragments)
     seen = set()

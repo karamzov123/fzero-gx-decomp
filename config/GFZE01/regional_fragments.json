@@ -1432,5 +1432,38 @@
     "regional_split": [
       "\t.text       start:0x0013EF64 end:0x0013F72C align:4"
     ]
+  },
+  {
+    "module": "main",
+    "source": "dol/axart/axartlpf.c",
+    "symbols": [
+      "AXARTLpf"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.2.5n",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "collapsed": true,
+    "matching_for": [
+      "GFZP01"
+    ],
+    "regional_split": [],
+    "split_start_for": {
+      "GFZP01": {
+        ".text": [
+          "AXARTLpf",
+          4
+        ],
+        ".data": "__coefs"
+      }
+    },
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "0x8002A9F0",
+        ".data": "0x8012D130"
+      }
+    }
   }
 ]
