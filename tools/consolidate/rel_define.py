@@ -8,7 +8,9 @@ Each object is defined with the type of the TU's `extern` (local or header) or o
 objects with the import's initializer, trying definition order, `static` and the compiler's literal
 emission. The edit is kept only if the compiled code is unchanged (bytes and the address of every
 relocation), every object lies at its retail address and initialized bytes and relocations equal the
-import units'. Run the three-region gate afterwards.
+import units'. Before that, in every region the TU builds for, the run must shift by the same delta as the
+TU's object beside it (else it is a TU boundary the USA layout hides). Applying moves `split_next_for` hints
+that named the old section end and configures all three regions; then build and gate as usual.
 
 .bss layout on GC/1.3.2 (measured; docs/TU_COLLAPSE.md, movie_module batch): objects defined before the
 code take first-reference order, `= 0` scalars first in definition order (`= {0}` arrays go to .data);
@@ -28,6 +30,7 @@ from fzgx.project import dump_units
 import tempfile
 
 UNITS, IMPORTS = 'config/GFZE01/units.json', 'state/dataimports/GFZE01.json'
+REGIONS = ('GFZJ01', 'GFZP01')
 ORDER = ['.text', '.ctors', '.dtors', '.rodata', '.data', '.bss']
 BLOCK = re.compile(r'#pragma explicit_zero_data on\n__declspec\(section "[^"]+"\) (.*?)#pragma explicit_zero_data reset\n', re.S)
 DEF = re.compile(r'(?P<decl>.*?\b(?P<name>\w+)(?P<dims>(?:\[[^\]]*\])*)) __attribute__\(\(aligned\((?P<align>\d+)\)\)\)(?: = (?P<init>.*))?;\s*$', re.S)
@@ -82,6 +85,56 @@ def code(sg, syms, pool, bases):
     return out
 
 
+def region_syms(ver, mod):
+    p = pathlib.Path('config', ver, mod, 'symbols.txt')
+    return {m[1]: (m[2], int(m[3], 16), int(m[4] or '0', 16)) for m in re.finditer(r'^(\S+) = (\.\w+):0x(\w+);(?:.*?size:0x(\w+))?', p.read_text(), re.M)} if p.exists() else {}
+
+
+def regional(mod, target, sec, lo, hi, old, syms):
+    """Why the run LO..HI cannot join TARGET's SECTION range OLD in a region the TU builds for, or None.
+
+    The run must move by one delta in each region, and by the delta of the TU's own object beside it: a
+    different shift (GFZP01 putting the run on a fresh 32-byte boundary) is a TU boundary the USA layout hides."""
+    for ver in [v for v in REGIONS if v in (target.get('matching_for') or REGIONS)]:
+        rs = region_syms(ver, mod)
+        shift = lambda n: rs[n][1] - syms[n][1] if n in rs and rs[n][0] == sec else None
+        run = sorted((syms[n][1], n) for n in syms if syms[n][0] == sec and lo <= syms[n][1] < hi and shift(n) is not None)
+        deltas = {shift(n) for _, n in run}
+        if len(deltas) > 1:
+            return f'{ver}: the run does not move together ({", ".join(sorted(f"{x:+#x}" for x in deltas))})'
+        if not old or not deltas:
+            continue
+        mine = sorted((syms[n][1], n) for n in syms if syms[n][0] == sec and old[0] <= syms[n][1] < old[1] and shift(n) is not None)
+        if not mine:
+            continue
+        near = mine[-1][1] if old[1] == lo else mine[0][1]
+        if old[1] == lo and sec in target.get('split_next_for', {}).get(ver, {}):
+            # A hint may reflect a resized object. A known, unchanged final object
+            # still exposes a regional gap (e.g. Japan's memcard.c before 7AC20).
+            size = syms[near][2]
+            if not size or syms[near][1] + size != lo or rs[near][2] != size:
+                print(f'note: {ver} {sec} ends at a hint without a fixed-size neighbour; only the run is checked')
+                continue
+        if shift(near) != next(iter(deltas)):
+            return (f'{ver}: the run moves by {next(iter(deltas)):+#x}, the TU\'s {near} by {shift(near):+#x}; '
+                    'a TU boundary, or that object resizes in the region')
+    return None
+
+
+def retarget_hints(target, sec, old, end, syms):
+    """Point TARGET's split_next_for SECTION hints at the symbol that now ends its range."""
+    for ver, hints in target.get('split_next_for', {}).items():
+        was = hints.get(sec)
+        if was is None or syms.get(was, (None, None))[:2] != (sec, old[1]):
+            continue
+        rs = region_syms(ver, target['module'])
+        now = sorted(n for n in syms if syms[n][:2] == (sec, end) and n in rs)
+        if not now:
+            raise SystemExit(f'{ver}: no {sec} symbol at {end:#x} for split_next_for (was {was})')
+        hints[sec] = now[0]
+        print(f'split_next_for {ver} {sec}: {was} -> {now[0]}')
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     mod, tu, sec, lo, hi = args[0], args[1], args[2], int(args[3], 16), int(args[4], 16)
@@ -113,6 +166,9 @@ def main():
     if old and not (old[1] == lo or old[0] == hi):
         raise SystemExit(f'not adjacent to own range {old[0]:#x}-{old[1]:#x}')
     start = min(lo, old[0]) if old else lo; end = max(hi, old[1]) if old else hi
+    why = regional(mod, target, sec, lo, hi, old, syms)
+    if why:
+        print(f'FAIL {tu} {sec} {lo:X}-{hi:X}: {why}'); return 1
     key = next(k for k in (f'src/{target["source"]}', f'build/GFZE01/gen/{target["source"]}') if k in nu)
     mv, cf = nu[key]; pool = target.get('pool', {})
     path = pathlib.Path('src', tu); text = path.read_text()
@@ -128,7 +184,7 @@ def main():
         if bad:
             print(f'FAIL {tu} {sec} {lo:X}-{hi:X}: layout {bad[:3]}'); return 1
         print(f'OK   {tu} {sec} {lo:X}-{hi:X}: {len(names)} objects already defined at their offsets')
-        return bookkeeping(mod, target, sec, start, end, align, donors, names, pool, st, splits, units, imports)
+        return bookkeeping(mod, target, sec, start, end, align, donors, names, pool, st, splits, units, imports, old, syms)
     bases = {s: own[s][0] if s in own else None for s in ('.rodata', '.data', '.bss')}
     before = code(base0, syms, pool, bases)
     # import definitions, includes, expected bytes
@@ -286,11 +342,13 @@ def main():
     if '--apply' not in sys.argv:
         return 0
     path.write_text(new)
-    return bookkeeping(mod, target, sec, start, end, align, donors, names, pool, st, splits, units, imports)
+    return bookkeeping(mod, target, sec, start, end, align, donors, names, pool, st, splits, units, imports, old, syms)
 
 
-def bookkeeping(mod, target, sec, start, end, align, donors, names, pool, st, splits, units, imports):
-    """Retire the donor data units into TARGET's SECTION range start..end."""
+def bookkeeping(mod, target, sec, start, end, align, donors, names, pool, st, splits, units, imports, old, syms):
+    """Retire the donor data units into TARGET's SECTION range start..end, then configure every region."""
+    if old and old[1] != end:
+        retarget_hints(target, sec, old, end, syms)
     gone = {u['source'] for u in donors}
     for u in donors:
         pathlib.Path('src', u['source']).unlink()
@@ -307,7 +365,14 @@ def bookkeeping(mod, target, sec, start, end, align, donors, names, pool, st, sp
     pathlib.Path(splits).write_text(st.rstrip('\n') + '\n')
     pathlib.Path(UNITS).write_text(dump_units([u for u in units if not (u['module'] == mod and u['source'] in gone and u.get('data'))]))
     pathlib.Path(IMPORTS).write_text(json.dumps(imports, indent=2, sort_keys=True) + '\n')
-    print('applied'); return 0
+    print('applied')
+    failed = 0
+    for ver in REGIONS + ('GFZE01',):  # GFZE01 last: it is the configuration left in build.ninja
+        r = subprocess.run([sys.executable, 'configure.py', '--version', ver], capture_output=True, text=True)
+        if r.returncode:
+            failed = 1
+            print(f'configure {ver} failed: {(r.stdout + r.stderr).strip().splitlines()[-1]}')
+    return failed
 
 
 if __name__ == '__main__':
