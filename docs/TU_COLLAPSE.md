@@ -4240,3 +4240,30 @@ returned pointers. The wrappers now express those calls in C.
 
 The project retains 551 code units. The noprologue count fell from 91 to 74.
 All three regions passed 16/16 hashes and lint reported zero findings.
+
+### `main_rel`: `.bss` runs placed among a TU's existing definitions (2026-12-13)
+
+`rel_define.py` gains a `slot` style for `.bss`: the definitions (address or reverse order) go before each
+existing top-level definition ahead of the first function, keeping the TU's `extern` lines. It now also
+requires every object the TU already defined in the section to keep its offset, and includes a donor's
+header when the picked type is a typedef the TU cannot see. Applied where it passes:
+
+| TU | now owns `.bss` | form |
+|---|---|---|
+| `_prolog.c` | 0xA8..0x960 | 60 `u32` (the movie function table `movie_module`'s prolog fills), `lbl_1_bss_198[0x7C0]`, `lbl_1_bss_958[2]`, reverse definition order between `lbl_1_bss_58` and `s_bss_78` |
+| `camera.c` | 0x1008..0x1010 | `s16 camera_transition_count` ahead of the native `.data` |
+| `game_b.c` | 0x384B8..0x384C0 | `u8 lbl_1_bss_384B8[8]` |
+| `memcard.c` | 0x7AC20..0x7AC48 | two objects, reverse definition order |
+| `enemy_ctrl_b.c` | 0x7ACD8..0x7ACF8 | seven objects, reverse definition order |
+| `sel_static.c` | 0x8CA20..0x8CA28 | four objects, reverse definition order |
+
+Every function is byte-identical. 41 data units retired (102 -> 61 in `main_rel`). USA-verified: 16/16
+hashes, lint clean; Japan and PAL configure.
+
+`rep_memcard.c` 0x8EF20..0x8F568 passes for USA but is not applied: GFZP01 places `lbl_1_bss_8EF20` 0x10 past the
+end of `lbl_1_bss_8EDF0`, at the next 32-byte boundary, which points to a TU boundary there.
+
+Still failing on layout with every style and split point: `reset.c` 0x7ACF8..0x7AD48, `custom_memcard.c`
+0x8CA28..0x8CA40, `stcoli.c` 0x3BC0..0x3BE0, `prog.c` 0x6F5C0..0x6F5F0, both neighbours of 0x8E518..0x8ED88.
+`prog.c` 0x6F520 and `stcoli.c` 0x1800..0x3BC0 fail because the donor's header (`camera.h`, the
+`live_camera` types) redeclares objects the TU types differently.
