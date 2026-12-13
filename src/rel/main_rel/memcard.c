@@ -26,6 +26,7 @@
 #include "rel/main_rel/driver.h"
 #include "rel/main_rel/prog.h"
 #include "rel/main_rel/car.h"
+#include "rel/main_rel/alloc.h"
 #include "dolphin/types.h"
 #include "dolphin/hw_regs.h"
 #include "dolphin/card.h"
@@ -4222,6 +4223,11 @@ static void *lbl_1_data_3C714[41] = {(void *)fn_1_AAF18, (void *)fn_1_AB434, (vo
 
 /* VIEWS */
 #define lbl_1_bss_718B2 (*(u8 *)&lbl_1_bss_718B2)
+
+/* MWCC lays out these .bss objects in reverse definition order. */
+u32 lbl_1_bss_7AC40;
+Obj_1_bss_7AC20 lbl_1_bss_7AC20;
+
 void fn_1_AA590(void)
 {
 

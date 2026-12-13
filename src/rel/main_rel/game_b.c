@@ -24,6 +24,7 @@ extern u32 strlen(const char *s);
 extern int strcmp(const char *a, const char *b);
 extern u32 lbl_801A6CE0;
 
+u8 lbl_1_bss_384B8[8];
 char *lbl_1_data_66A0[8] = {
     "init/ptnfz",
     "init/sel",

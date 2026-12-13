@@ -138,6 +138,8 @@ extern u8 fn_1_A3D5C(u32, s8 *, s8 *, u8 *);
 extern void fn_1_A4268(u32, u32, u8, u8);
 extern void fn_1_A3654(u32, u32);
 
+s16 camera_transition_count;
+
 /* Native .data (0x32A8..0x3314) */
 const char *lbl_1_data_32F0[8] = {
     "OVERTAKE", "JUMP", "ENEMYHIT", "WALLHIT",

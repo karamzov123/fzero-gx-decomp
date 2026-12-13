@@ -1,4 +1,6 @@
 #include "types.h"
+#include "rel/main_rel/ranking.h"
+#include "rel/main_rel/rank_entries.h"
 
 /* replay data loaded from or saved to the memory card, 0x4C bytes */
 typedef struct {
@@ -103,6 +105,15 @@ u32 lbl_1_bss_8ED9C = 0;
 u8 lbl_1_bss_8EDA0 = 0;
 RepMemcardReplay lbl_1_bss_8EDA4;
 RepMemcardText lbl_1_bss_8EDF0;
+
+/* MWCC lays out these .bss objects in reverse definition order. */
+Obj_1_bss_8F428 lbl_1_bss_8F428;
+u8 lbl_1_bss_8F420[8];
+u32 lbl_1_bss_8F3FC[9];
+Obj_1_bss_8F3E4 lbl_1_bss_8F3E4;
+u32 lbl_1_bss_8F3E0;
+Obj_1_bss_8EF68 lbl_1_bss_8EF68;
+Obj_1_bss_8EF20 lbl_1_bss_8EF20;
 
 void fn_1_154708(u32 arg0) {
     lbl_1_bss_8ED9C = arg0;
