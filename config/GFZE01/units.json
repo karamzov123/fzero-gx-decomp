@@ -3945,7 +3945,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_8003D42C.c",
+    "source": "dol/thp/THPBits.c",
     "symbols": [
       "fn_8003D42C"
     ],

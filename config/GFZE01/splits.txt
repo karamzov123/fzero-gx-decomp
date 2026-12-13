@@ -1190,7 +1190,7 @@ dol/axfx/reverb_std.c:
 	.data       start:0x80128180 end:0x80128190 align:8
 	.sdata2     start:0x801A6FC0 end:0x801A6FF8 align:8
 
-dol/fn_8003D42C.c:
+dol/thp/THPBits.c:
 	.text       start:0x8003D42C end:0x8003D4C0 align:4
 
 dol/adx/adx_sugc.c:

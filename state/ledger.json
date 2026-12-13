@@ -23634,7 +23634,7 @@
   {
    "symbol": "fn_8003D42C",
    "module": "main",
-   "unit": "dol/fn_8003D42C.c",
+   "unit": "dol/thp/THPBits.c",
    "addr": 2147734572,
    "size": 148,
    "status": "matched",
