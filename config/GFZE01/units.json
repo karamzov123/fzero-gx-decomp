@@ -5217,9 +5217,24 @@
       "__GXSetMatrixIndex"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
-    "collapsed": true
+    "collapsed": true,
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "GXSetGPMetric",
+        ".sdata2": "lbl_801A7178"
+      }
+    },
+    "split_start_for": {
+      "GFZP01": {
+        ".sdata2": "rgn_801AA698"
+      }
+    }
   },
   {
     "module": "main",

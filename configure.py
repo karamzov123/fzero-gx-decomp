@@ -499,18 +499,21 @@ def render_version_config(units: List[Dict[str, Any]]) -> Path:
                     else:
                         us_sec, us_addr, _ = us_syms.get(next_at, (None, 0, 0))
                         rg_sec, rg_addr, _ = rg_syms.get(next_at, (None, 0, 0))
-                    # A named start also admits a release that defines the shared objects in another order.
+                    # A named start also admits a release that defines the shared objects in another order
+                    # or shares none of them.
                     start_at = u.get("split_start_for", {}).get(config.version, {}).get(sec)
-                    if (resizes or not shared or us_sec != sec or rg_sec != sec or us_addr != hi
+                    if (resizes or not (shared or start_at) or us_sec != sec or rg_sec != sec or us_addr != hi
                             or (start_at is None and any(x[1] >= y[1] for x, y in zip(shared, shared[1:])))
-                            or max(x[1] for x in shared) >= rg_addr):
+                            or any(x[1] >= rg_addr for x in shared)):
                         sys.exit(f"{config.version}: {u['source']} {sec} cannot end at {next_at}")
-                    d, end = shared[0][1] - lo, rg_addr
+                    end = rg_addr
                     if start_at is not None:
                         if (start_at not in rg_syms or rg_syms[start_at][0] != sec
-                                or rg_syms[start_at][1] > min(x[1] for x in shared)):
+                                or any(rg_syms[start_at][1] > x[1] for x in shared)):
                             sys.exit(f"{config.version}: {u['source']} {sec} cannot start at {start_at}")
                         d = rg_syms[start_at][1] - lo
+                    else:
+                        d = shared[0][1] - lo
                 else:
                     deltas = {rg_syms[s][1] - a - sum(growth for _, end, growth in resizes if end <= a)
                               for s, (ssec, a, _) in us_syms.items()

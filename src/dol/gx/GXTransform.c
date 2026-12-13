@@ -4,15 +4,48 @@
 #include "sdk_addresses.h"
 #include "types.h"
 #include "psvec_fifo.h"
+#include "psvec_copy6.h"
 #include "dolphin/hw_regs.h"
 
+/* Built with -fp_contract off (extra_cflags in units.json): retail never fuses the viewport depth offset. */
+
+#if VERSION != VERSION_PAL
 /* WARNING: compiler-diff device, not original code: the literal pool opens with 0.5f ahead of
  * GXGetProjectionv's conversion constant, the order of code the linker stripped. This uncalled stub stands in
  * for it and is stripped the same way. */
 static f32 GXTransform_stripped_layout(f32 value) {
     return value * 0.5f;
 }
+#endif
 
+#if VERSION == VERSION_PAL
+static void __GXSetProjection(void) {
+    u32 reg = 0x00061020;
+
+    GX_WRITE_U8(GX_LOAD_XF_REG);
+    GX_WRITE_U32(reg);
+    WriteProjPS(gx->projMtx, &GXWGFifo);
+    GX_WRITE_U32(gx->projType);
+}
+
+void GXSetProjection(const Mtx44 proj, GXProjectionType type) {
+    gx->projType = type;
+    gx->projMtx[0] = proj[0][0];
+    gx->projMtx[2] = proj[1][1];
+    gx->projMtx[4] = proj[2][2];
+    gx->projMtx[5] = proj[2][3];
+    if (type == GX_ORTHOGRAPHIC) {
+        gx->projMtx[1] = proj[0][3];
+        gx->projMtx[3] = proj[1][3];
+    } else {
+        gx->projMtx[1] = proj[0][2];
+        gx->projMtx[3] = proj[1][2];
+    }
+
+    __GXSetProjection();
+    gx->bpSentNot = 1;
+}
+#else
 void GXSetProjection(const Mtx44 proj, GXProjectionType type) {
 // Hardware or OS state can change asynchronously.
     volatile void *fifo; // fzgx-allow: S2 SDK asynchronous state
@@ -61,8 +94,22 @@ void GXSetProjection(const Mtx44 proj, GXProjectionType type) {
     } while (0);
     gx->bpSentNot = ((GXBool)1);
 }
+#endif
 
+#if VERSION == VERSION_PAL
+void GXSetProjectionv(f32 *values) {
+    gx->projType = values[0] == 0.0f ? GX_PERSPECTIVE : GX_ORTHOGRAPHIC;
+    Copy6Floats(&values[1], gx->projMtx);
 
+    __GXSetProjection();
+    gx->bpSentNot = 1;
+}
+
+void GXGetProjectionv(f32 *out) {
+    out[0] = (u32)gx->projType != GX_PERSPECTIVE ? 1.0f : 0.0f;
+    Copy6Floats(gx->projMtx, &out[1]);
+}
+#else
 extern u32 __cvt_fp2unsigned(f32);
 
 void GXSetProjectionv(f32* values) {
@@ -99,6 +146,7 @@ void GXGetProjectionv(f32* out) {
     out[5] = context->projMtx[4];
     out[6] = context->projMtx[5];
 }
+#endif
 
 void GXLoadPosMtxImm(const f32 mtx[3][4], u32 id) {
     u32 reg;
@@ -125,8 +173,7 @@ void GXLoadNrmMtxImm(const f32 mtx[3][4], u32 id) {
 extern void __GXSetMatrixIndex(GXAttr index);
 
 void GXSetCurrentMtx(u32 value) {
-    GXData * context = gx;
-    context->matIdxA = (context->matIdxA & ~0x3fu) | value;
+    SET_REG_FIELD(gx->matIdxA, 6, 0, value);
     __GXSetMatrixIndex(0);
 }
 
@@ -155,6 +202,56 @@ void GXLoadTexMtxImm(const f32 mtx[3][4], u32 id, s32 type) {
     }
 }
 
+#if VERSION == VERSION_PAL
+void __GXSetViewport(void) {
+    f32 sx;
+    f32 sy;
+    f32 sz;
+    f32 ox;
+    f32 oy;
+    f32 oz;
+    f32 zmin;
+    f32 zmax;
+    u32 reg;
+
+    sx = gx->vpWd / 2.0f;
+    sy = -gx->vpHt / 2.0f;
+    ox = 342.0f + (gx->vpLeft + (gx->vpWd / 2.0f));
+    oy = 342.0f + (gx->vpTop + (gx->vpHt / 2.0f));
+
+    zmin = gx->vpNearz * gx->zScale;
+    zmax = gx->vpFarz * gx->zScale;
+
+    sz = zmax - zmin;
+    oz = zmax + gx->zOffset;
+
+    reg = 0x5101A;
+    GX_WRITE_U8(GX_LOAD_XF_REG);
+    GX_WRITE_U32(reg);
+    GX_WRITE_F32(sx);
+    GX_WRITE_F32(sy);
+    GX_WRITE_F32(sz);
+    GX_WRITE_F32(ox);
+    GX_WRITE_F32(oy);
+    GX_WRITE_F32(oz);
+}
+
+void GXSetViewportJitter(f32 left, f32 top, f32 width, f32 height, f32 near_z, f32 far_z, u32 field) {
+    if (field == 0) {
+        top -= 0.5f;
+    }
+
+    gx->vpLeft = left;
+    gx->vpTop = top;
+    gx->vpWd = width;
+    gx->vpHt = height;
+    gx->vpNearz = near_z;
+    gx->vpFarz = far_z;
+
+    __GXSetViewport();
+    gx->bpSentNot = 1;
+}
+#else
 extern void __GXSetRange(f32 near_z, f32 side_x);
 
 void GXSetViewportJitter(f32 left, f32 top, f32 width, f32 height, f32 near_z, f32 far_z, u32 field) {
@@ -199,11 +296,17 @@ void GXSetViewportJitter(f32 left, f32 top, f32 width, f32 height, f32 near_z, f
     GXWGFifo.f32 = oz;
     gx->bpSentNot = 1;
 }
+#endif
 
 void GXSetViewport(f32 left, f32 top, f32 width, f32 height, f32 near_z, f32 far_z) {
     GXSetViewportJitter(left, top, width, height, near_z, far_z, 1);
 }
 
+#if VERSION == VERSION_PAL
+void GXGetViewportv(f32 *out) {
+    Copy6Floats(&gx->vpLeft, out);
+}
+#else
 void GXGetViewportv(f32* out) {
     GXData * context = gx;
     out[0] = context->vpLeft;
@@ -213,8 +316,7 @@ void GXGetViewportv(f32* out) {
     out[4] = context->vpNearz;
     out[5] = context->vpFarz;
 }
-
-#define MASK(bitCount, bitShift) ((u32)(((1 << (bitCount)) - 1) << (bitShift)))
+#endif
 
 void GXSetScissor(u32 left, u32 top, u32 width, u32 height) {
     u32 y1, x1, y2, x2;
@@ -223,19 +325,16 @@ void GXSetScissor(u32 left, u32 top, u32 width, u32 height) {
     x1 = left + 342;
     y2 = y1 + height - 1;
     x2 = x1 + width - 1;
-    (gx->suScis0) = (gx->suScis0 & ~MASK(11, GX_BP_SCISSORTL_TOP_ST)) | y1;
-    (gx->suScis0) = (gx->suScis0 & ~MASK(11, GX_BP_SCISSORTL_LEFT_ST)) | (x1 << GX_BP_SCISSORTL_LEFT_ST);
-    (gx->suScis1) = (gx->suScis1 & ~MASK(11, GX_BP_SCISSORBR_BOT_ST)) | y2;
-    (gx->suScis1) = (gx->suScis1 & ~MASK(11, GX_BP_SCISSORBR_RIGHT_ST)) | (x2 << GX_BP_SCISSORBR_RIGHT_ST);
-    GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-    GXWGFifo.s32 = (gx->suScis0);
-    ;
-    GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-    GXWGFifo.s32 = (gx->suScis1);
-    ;
+
+    SET_REG_FIELD(gx->suScis0, 11, 0, y1);
+    SET_REG_FIELD(gx->suScis0, 11, 12, x1);
+    SET_REG_FIELD(gx->suScis1, 11, 0, y2);
+    SET_REG_FIELD(gx->suScis1, 11, 12, x2);
+
+    GX_WRITE_RAS_REG(gx->suScis0);
+    GX_WRITE_RAS_REG(gx->suScis1);
     gx->bpSentNot = 0;
 }
-
 
 void GXGetScissor(u32 *left, u32 *top, u32 *width, u32 *height) {
     u32 y0 = gx->suScis0 & 0x7ff;
@@ -249,15 +348,19 @@ void GXGetScissor(u32 *left, u32 *top, u32 *width, u32 *height) {
     *height = y1 - y0 + 1;
 }
 
-u32 GXSetScissorBoxOffset(s32 x, s32 y) {
-    u32 temp = ((u32)(x + 0x156) >> 1) & 0xfff003ff;
-    GXData * context = gx;
-    u32 value = (temp | (((u32)(y + 0x156) >> 1) << 10)) & 0x00ffffff;
-    *(volatile u8 *)((u8 *)0xCC010000 + -32768) = 0x61; /* fzgx-allow: A1,A2 GX FIFO hardware register */
-    value |= 0x59000000;
-    *(volatile u32 *)((u8 *)0xCC010000 + -32768) = value; /* fzgx-allow: A1,A2 GX FIFO hardware register */
-    context->bpSentNot = 0;
-    return (u32)context;
+void GXSetScissorBoxOffset(s32 x, s32 y) {
+    u32 reg = 0;
+    u32 hx;
+    u32 hy;
+
+    hx = (u32)(x + 342) >> 1;
+    hy = (u32)(y + 342) >> 1;
+
+    SET_REG_FIELD(reg, 10, 0, hx);
+    SET_REG_FIELD(reg, 10, 10, hy);
+    SET_REG_FIELD(reg, 8, 24, 0x59);
+    GX_WRITE_RAS_REG(reg);
+    gx->bpSentNot = 0;
 }
 
 void GXSetClipMode(GXClipMode mode) {
