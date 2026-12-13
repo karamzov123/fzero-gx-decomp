@@ -389,20 +389,19 @@ static Elem sGridElems[66];
 static u32 sGridAlpha[66];
 
 
-/* WARNING: compiler-diff device, not original code. A function that touches three objects of one section makes
-   MWCC create that section's base object, and section bases take virtual registers in creation order. Retail
-   fn_1_729F8 and fn_1_77C5C need the .bss base created before the .data base (fn_1_727BC) and the .rodata pool
-   base (fn_1_729F8): r31 over r30, the lis temporary in r6, and r6 over r7. No retained function touches three
-   .bss objects before then; the unread word 0x6C8E0 suggests code the link stripped. The three leading `= 0`
-   words keep their definition-order layout, and the link drops .fzgxpool. */
-#pragma section code_type ".fzgxpool"
-static void screen_effect_fzgx_bss_base(void) {
-    volatile u32 s;  /* fzgx-allow: S2 section-base primer sink */
-    s = lbl_1_bss_6C8D8;
-    s = lbl_1_bss_6C8DC;
-    s = lbl_1_bss_6C8E0;
+extern char lbl_1_data_1DAD0[];
+
+/* REVIEW NOTE: inferred. Every region strips this function, but its message ("Can't Double Create Heap") and its size word
+   (0x6C8E0) have no other user, fn_1_72648 frees the block it allocates, and fn_1_769FC and fn_1_76C60 run in the heap it
+   creates. fn_1_D1780 in face.c is its twin for the face windows. The original line numbers are not known. */
+void screen_effect_create_heap(u32 size) {
+    if (lbl_1_bss_6C8DC != 0) {
+        OSPanic((const char *)lbl_1_data_1DAC0, __LINE__, lbl_1_data_1DAD0);
+    }
+    lbl_1_bss_6C8E0 = size;
+    lbl_1_bss_6C8DC = fn_1_45D0(lbl_801A6410, size, (const char *)lbl_1_data_1DAC0, __LINE__);
+    lbl_1_bss_6C8E4 = fn_80008F88((void *)lbl_1_bss_6C8DC, (void *)(lbl_1_bss_6C8DC + lbl_1_bss_6C8E0));
 }
-#pragma section code_type ".text"
 
 void fn_1_72648(void) {
     if (lbl_1_bss_6C8DC != 0) {

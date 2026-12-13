@@ -128,3 +128,4 @@ fn_1_7B2E8_bounds  # screen_effect_b.c, inlined in fn_1_7B2E8
 draw_course  # screen_effect_b.c, inlined in fn_1_7B558
 face_set_projection  # face.c, inlined into fn_1_D27B8; MWCC also keeps the out-of-line copy of a plain static helper
 face_draw_model  # face.c, inlined into fn_1_D27B8
+screen_effect_create_heap  # screen_effect.c, no caller; inferred from its unread string, its size word and the paired free
