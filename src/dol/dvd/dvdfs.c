@@ -38,8 +38,8 @@ void OSSleepThread(OSThreadQueue *queue);
 void OSWakeupThread(OSThreadQueue *queue);
 
 BOOL DVDGetCurrentDir(char *path, u32 maxlen);
-void fn_80017590(s32 result, DVDCommandBlock *block);
-void fn_800176D8(s32 result, DVDCommandBlock *block);
+void cbForReadAsync(s32 result, DVDCommandBlock *block);
+void cbForReadSync(s32 result, DVDCommandBlock *block);
 
 u32 __DVDLongFileNameFlag;
 u32 lbl_801A68B0;
@@ -261,12 +261,12 @@ BOOL DVDReadAsyncPrio(DVDFileInfo *fileInfo, void *addr, int length, int offset,
     }
     fileInfo->callback = callback;
     DVDReadAbsAsyncPrio(&fileInfo->cb, addr, length, (s32)(fileInfo->startAddr + offset),
-                        fn_80017590, prio);
+                        cbForReadAsync, prio);
     return TRUE;
 }
 
 BOOL DVDGetCurrentDir(char *path, u32 maxlen);
-void fn_80017590(s32 result, DVDCommandBlock *block) {
+void cbForReadAsync(s32 result, DVDCommandBlock *block) {
     DVDFileInfo *fileInfo = (DVDFileInfo *)block;
     if (fileInfo->callback) {
         fileInfo->callback(result, fileInfo);
@@ -287,7 +287,7 @@ s32 DVDReadPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, s32 p
     }
     block = &fileInfo->cb;
     result =
-        DVDReadAbsAsyncPrio(block, addr, length, (fileInfo->startAddr + offset), fn_800176D8, prio);
+        DVDReadAbsAsyncPrio(block, addr, length, (fileInfo->startAddr + offset), cbForReadSync, prio);
     if (result == (0)) {
         return -1;
     }
@@ -313,7 +313,7 @@ s32 DVDReadPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, s32 p
     return retVal;
 }
 
-void fn_800176D8(s32 result, DVDCommandBlock *block) {
+void cbForReadSync(s32 result, DVDCommandBlock *block) {
     (void)result;
     (void)block;
     OSWakeupThread(&__DVDThreadQueue);

@@ -13517,7 +13517,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80017590",
+   "symbol": "cbForReadAsync",
    "module": "main",
    "unit": "dol/dvd/dvdfs.c",
    "addr": 2147579280,
@@ -13551,7 +13551,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800176D8",
+   "symbol": "cbForReadSync",
    "module": "main",
    "unit": "dol/dvd/dvdfs.c",
    "addr": 2147579608,
@@ -13636,7 +13636,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80017838",
+   "symbol": "stateReadingFST",
    "module": "main",
    "unit": "dol/dvd/dvd.c",
    "addr": 2147579960,
@@ -13789,7 +13789,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80017EA8",
+   "symbol": "stateGoToRetry",
    "module": "main",
    "unit": "dol/dvd/dvd.c",
    "addr": 2147581608,
@@ -13840,7 +13840,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80018108",
+   "symbol": "stateCheckID3",
    "module": "main",
    "unit": "dol/dvd/dvd.c",
    "addr": 2147582216,
@@ -13857,7 +13857,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8001813C",
+   "symbol": "stateCheckID2a",
    "module": "main",
    "unit": "dol/dvd/dvd.c",
    "addr": 2147582268,
@@ -13925,7 +13925,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80018330",
+   "symbol": "cbForStateCheckID2",
    "module": "main",
    "unit": "dol/dvd/dvd.c",
    "addr": 2147582768,
@@ -14027,7 +14027,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800186C0",
+   "symbol": "stateMotorStopped",
    "module": "main",
    "unit": "dol/dvd/dvd.c",
    "addr": 2147583680,
@@ -14248,7 +14248,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8001989C",
+   "symbol": "DVDSetAutoInvalidation",
    "module": "main",
    "unit": "dol/dvd/dvd.c",
    "addr": 2147588252,
@@ -14316,7 +14316,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80019C24",
+   "symbol": "cbForCancelSync",
    "module": "main",
    "unit": "dol/dvd/dvd.c",
    "addr": 2147589156,
@@ -14333,7 +14333,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80019C48",
+   "symbol": "DVDGetCurrentDiskID",
    "module": "main",
    "unit": "dol/dvd/dvd.c",
    "addr": 2147589192,
@@ -242620,7 +242620,7 @@
   },
   {
    "id": 5596,
-   "symbol": "fn_80017EA8",
+   "symbol": "stateGoToRetry",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -244006,7 +244006,7 @@
   },
   {
    "id": 5662,
-   "symbol": "fn_800186C0",
+   "symbol": "stateMotorStopped",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -244216,7 +244216,7 @@
   },
   {
    "id": 5672,
-   "symbol": "fn_80018108",
+   "symbol": "stateCheckID3",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -244237,7 +244237,7 @@
   },
   {
    "id": 5673,
-   "symbol": "fn_8001813C",
+   "symbol": "stateCheckID2a",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -245434,7 +245434,7 @@
   },
   {
    "id": 5730,
-   "symbol": "fn_8001989C",
+   "symbol": "DVDSetAutoInvalidation",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -255136,7 +255136,7 @@
   },
   {
    "id": 6192,
-   "symbol": "fn_80019C48",
+   "symbol": "DVDGetCurrentDiskID",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -261667,7 +261667,7 @@
   },
   {
    "id": 6503,
-   "symbol": "fn_800176D8",
+   "symbol": "cbForReadSync",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -261688,7 +261688,7 @@
   },
   {
    "id": 6504,
-   "symbol": "fn_80019C24",
+   "symbol": "cbForCancelSync",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -276682,7 +276682,7 @@
   },
   {
    "id": 7218,
-   "symbol": "fn_80017590",
+   "symbol": "cbForReadAsync",
    "agent": "small1-codex-173",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -276766,7 +276766,7 @@
   },
   {
    "id": 7222,
-   "symbol": "fn_80017838",
+   "symbol": "stateReadingFST",
    "agent": "small1-codex-176",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -276892,7 +276892,7 @@
   },
   {
    "id": 7228,
-   "symbol": "fn_80018330",
+   "symbol": "cbForStateCheckID2",
    "agent": "small1-codex-182",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -305158,7 +305158,7 @@
   },
   {
    "id": 8574,
-   "symbol": "fn_80018330",
+   "symbol": "cbForStateCheckID2",
    "agent": "sweep",
    "harness": null,
    "model": null,
@@ -370174,7 +370174,7 @@
   },
   {
    "id": 11670,
-   "symbol": "fn_80017838",
+   "symbol": "stateReadingFST",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-313",
    "harness": null,
    "model": null,
@@ -382270,7 +382270,7 @@
   },
   {
    "id": 12246,
-   "symbol": "fn_80017838",
+   "symbol": "stateReadingFST",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-222",
    "harness": "codex",
    "model": "deepseek-flash",

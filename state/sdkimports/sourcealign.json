@@ -5155,7 +5155,7 @@
       "__OSCurrentThread": "__OSCurrentThread",
       "__OSFPUContext": "__OSFPUContext",
       "__OSPriorInterruptMask": "__OSGlobalInterruptMask",
-      "cbForReadSync": "fn_800176D8",
+      "cbForReadSync": "cbForReadSync",
       "currentDirectory": "lbl_801A68B0",
       "tolower": "fn_8007ED90"
     },
@@ -5215,7 +5215,7 @@
       "__OSCurrentThread": "__OSCurrentThread",
       "__OSFPUContext": "__OSFPUContext",
       "__OSPriorInterruptMask": "__OSGlobalInterruptMask",
-      "cbForReadSync": "fn_800176D8"
+      "cbForReadSync": "cbForReadSync"
     },
     "changes": [],
     "corrections": [

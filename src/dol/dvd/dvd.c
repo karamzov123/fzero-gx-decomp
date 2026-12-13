@@ -104,7 +104,7 @@ BOOL DVDLowAudioBufferConfig(BOOL enable, u32 size, DVDLowCallback callback);
 void DVDLowReset(void);
 BOOL DVDLowBreak(void);
 DVDLowCallback DVDLowClearCallback(void);
-void fn_80017838(void);
+void stateReadingFST(void);
 void cbForStateReadingFST(u32 intType);
 void cbForStateError(u32 intType);
 void stateTimeout(void);
@@ -113,28 +113,28 @@ int CategorizeError(u32 error);
 void cbForStateGettingError(u32 intType);
 void cbForUnrecoveredError(u32 intType);
 void cbForUnrecoveredErrorRetry(u32 intType);
-void fn_80017EA8(void);
+void stateGoToRetry(void);
 void cbForStateGoToRetry(u32 intType);
 void stateCheckID(void);
-void fn_80018108(DVDCommandBlock *block);
-void fn_8001813C(DVDCommandBlock *block);
+void stateCheckID3(DVDCommandBlock *block);
+void stateCheckID2a(DVDCommandBlock *block);
 void cbForStateCheckID2a(u32 intType);
 void stateCheckID2(DVDCommandBlock *block);
 void cbForStateCheckID1(u32 intType);
-void fn_80018330(u32 intType);
+void cbForStateCheckID2(u32 intType);
 void cbForStateCheckID3(u32 intType);
 void AlarmHandler(OSAlarm *alarm, OSContext *context);
 void stateCoverClosed(void);
 void stateCoverClosed_CMD(DVDCommandBlock *block);
 void cbForStateCoverClosed(u32 intType);
-void fn_800186C0(void);
+void stateMotorStopped(void);
 void cbForStateMotorStopped(u32 intType);
 void stateReady(void);
 void stateBusy(DVDCommandBlock *block);
 void cbForStateBusy(u32 intType);
 void DVDReset(void);
 BOOL DVDCancelAsync(DVDCommandBlock *block, DVDCBCallback callback);
-void fn_80019C24(s32 result, DVDCommandBlock *block);
+void cbForCancelSync(s32 result, DVDCommandBlock *block);
 
 BOOL autoInvalidation = TRUE;
 static void defaultOptionalCommandChecker(DVDCommandBlock *block, DVDLowCallback cb) {
@@ -205,8 +205,8 @@ void DVDInit() {
     }
 }
 
-void fn_80017838(void) {
-    lbl_801A6904 = (stateFunc)fn_80017838;
+void stateReadingFST(void) {
+    lbl_801A6904 = (stateFunc)stateReadingFST;
     if (bootInfo->FSTMaxLength < BB2.FSTLength) {
         OSPanic("dvd.c", 0x287, "DVDChangeDisk(): FST in the new disc is too big.   ");
     }
@@ -341,7 +341,7 @@ void cbForStateGettingError(u32 intType) {
         return;
     if (errorCategory == 2) {
         __DVDStoreErrorCode(error);
-        fn_80017EA8();
+        stateGoToRetry();
         return;
     }
     if (errorCategory == 3) {
@@ -354,7 +354,7 @@ void cbForStateGettingError(u32 intType) {
     }
     if (status == 0x01000000) {
         executing->state = 5;
-        fn_800186C0();
+        stateMotorStopped();
         return;
     } else if (status == 0x02000000) {
         executing->state = 3;
@@ -362,7 +362,7 @@ void cbForStateGettingError(u32 intType) {
         return;
     } else if (status == 0x03000000) {
         executing->state = 4;
-        fn_800186C0();
+        stateMotorStopped();
         return;
     } else {
         executing->state = -1;
@@ -378,7 +378,7 @@ void cbForUnrecoveredError(u32 state) {
         DVDReset();
         cbForStateError(0);
     } else if (state & 1) {
-        fn_80017EA8();
+        stateGoToRetry();
     } else {
         DVDLowRequestError(cbForUnrecoveredErrorRetry);
     }
@@ -402,7 +402,7 @@ void cbForUnrecoveredErrorRetry(u32 state) {
     }
 }
 
-void fn_80017EA8(void) {
+void stateGoToRetry(void) {
     DVDLowStopMotor(cbForStateGoToRetry);
 }
 
@@ -424,7 +424,7 @@ void cbForStateGoToRetry(u32 intType) {
     }
     if (!CheckCancel(2)) {
         executing->state = 11;
-        fn_800186C0();
+        stateMotorStopped();
     }
 }
 
@@ -435,8 +435,8 @@ void stateCheckID(void) {
             memcpy(IDShouldBe, &CurrDiskID, 0x20);
             executing->state = 1;
             DCInvalidateRange(&BB2.bootFilePosition, 0x20);
-            lbl_801A6904 = (stateFunc)fn_8001813C;
-            fn_8001813C(executing);
+            lbl_801A6904 = (stateFunc)stateCheckID2a;
+            stateCheckID2a(executing);
         } else {
             DVDLowStopMotor(cbForStateCheckID1);
         }
@@ -445,18 +445,18 @@ void stateCheckID(void) {
         if (memcmp(&CurrDiskID, IDShouldBe, 0x20)) {
             DVDLowStopMotor(cbForStateCheckID1);
         } else {
-            lbl_801A6904 = (stateFunc)fn_80018108;
-            fn_80018108(executing);
+            lbl_801A6904 = (stateFunc)stateCheckID3;
+            stateCheckID3(executing);
         }
         break;
     }
 }
 
-void fn_80018108(DVDCommandBlock *block) {
+void stateCheckID3(DVDCommandBlock *block) {
     DVDLowAudioBufferConfig(IDShouldBe->streaming, 10, cbForStateCheckID3);
 }
 
-void fn_8001813C(DVDCommandBlock *block) {
+void stateCheckID2a(DVDCommandBlock *block) {
     DVDLowAudioBufferConfig(IDShouldBe->streaming, 10, cbForStateCheckID2a);
 }
 
@@ -475,7 +475,7 @@ void cbForStateCheckID2a(u32 state) {
 }
 
 void stateCheckID2(DVDCommandBlock *block) {
-    DVDLowRead(&BB2, 32, 1056, fn_80018330);
+    DVDLowRead(&BB2, 32, 1056, cbForStateCheckID2);
 }
 
 void cbForStateCheckID1(u32 intType) {
@@ -492,11 +492,11 @@ void cbForStateCheckID1(u32 intType) {
     lbl_801A68F4 = 0;
     if (!CheckCancel(1)) {
         executing->state = 6;
-        fn_800186C0();
+        stateMotorStopped();
     }
 }
 
-void fn_80018330(u32 state) {
+void cbForStateCheckID2(u32 state) {
     if (state == 0x10) {
         executing->state = -1;
         __DVDStoreErrorCode(0x01234568);
@@ -504,7 +504,7 @@ void fn_80018330(u32 state) {
         cbForStateError(0);
     } else if (state & 1) {
         lbl_801A68F4 = 0;
-        lbl_801A6904 = (stateFunc)fn_80017838;
+        lbl_801A6904 = (stateFunc)stateReadingFST;
         if (bootInfo->FSTMaxLength < BB2.FSTLength) {
             OSPanic("dvd.c", 0x287, "DVDChangeDisk(): FST in the new disc is too big.   ");
         }
@@ -583,7 +583,7 @@ void cbForStateCoverClosed(u32 state) {
     }
 }
 
-void fn_800186C0(void) {
+void stateMotorStopped(void) {
     DVDLowWaitCoverClose(cbForStateMotorStopped);
 }
 
@@ -1160,7 +1160,7 @@ s32 DVDGetDriveStatus(void) {
     return v1;
 }
 
-BOOL fn_8001989C(BOOL autoInval) {
+BOOL DVDSetAutoInvalidation(BOOL autoInval) {
     BOOL prev;
     prev = autoInvalidation;
     autoInvalidation = autoInval;
@@ -1269,7 +1269,7 @@ s32 DVDCancel(DVDCommandBlock *block) {
     s32 status;
     u32 state;
 
-    if (DVDCancelAsync(block, fn_80019C24) == 0) {
+    if (DVDCancelAsync(block, cbForCancelSync) == 0) {
         return -1;
     }
 
@@ -1291,11 +1291,11 @@ s32 DVDCancel(DVDCommandBlock *block) {
     return 0;
 }
 
-void fn_80019C24(s32 result, DVDCommandBlock *block) {
+void cbForCancelSync(s32 result, DVDCommandBlock *block) {
     OSWakeupThread(&__DVDThreadQueue);
 }
 
-DVDDiskID *fn_80019C48(void) {
+DVDDiskID *DVDGetCurrentDiskID(void) {
     return (DVDDiskID *)0x80000000; /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
 }
 

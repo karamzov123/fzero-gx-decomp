@@ -16,7 +16,7 @@ typedef struct _ApploaderHeader {
 
 void DVDInit();
 
-BOOL fn_8001989C(BOOL autoInval);
+BOOL DVDSetAutoInvalidation(BOOL autoInval);
 
 void DVDResume();
 
@@ -24,7 +24,7 @@ s32 DVDGetCommandBlockStatus(const DVDCommandBlock *block);
 
 BOOL DVDCancelStreamAsync(DVDCommandBlock *block, DVDCBCallback callback);
 
-DVDDiskID *fn_80019C48();
+DVDDiskID *DVDGetCurrentDiskID();
 
 int DVDCheckDisk();
 
@@ -71,7 +71,7 @@ static inline void ReadApploader(OSTime time1) {
 
 
 static inline BOOL IsStreamEnabled(void) {
-    if (fn_80019C48()->streaming) {
+    if (DVDGetCurrentDiskID()->streaming) {
         return 1;
     }
     return 0;
@@ -110,7 +110,7 @@ void __OSReboot(u16 resetCode, u32 bootDol) {
     OSClearContext(&exceptionContext);
     OSSetCurrentContext(&exceptionContext);
     DVDInit();
-    fn_8001989C(1);
+    DVDSetAutoInvalidation(1);
     DVDResume();
     lbl_801A67C8 = 0;
     __DVDPrepareResetAsync(fn_8000EB04);

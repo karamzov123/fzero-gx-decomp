@@ -3066,7 +3066,7 @@ extern void fn_80008204(void *);
 extern void fn_80008BA8(void *, void *, u32);
 extern void fn_80008BEC(void *dst, s32 value, s32 size);
 extern u32 fn_80008E84(u32 arg0);
-extern const char *fn_80019C48(void);
+extern const char *DVDGetCurrentDiskID(void);
 extern void VISetPreRetraceCallback(void (*func)(void));
 extern void VISetPostRetraceCallback(void (*func)(void));
 extern int fn_8002A744(void);
@@ -8533,7 +8533,7 @@ void fn_1_B171C(void *arg0) {
  u32 len;
  const char *game;
  char *end;
- game = fn_80019C48();
+ game = DVDGetCurrentDiskID();
  prefix = lbl_1_rodata_4AE0[2].name;
  len = strlen(prefix);
  end = ((char *)strstr((void *)p->unk_24->unk_20, (void *)(".dat")));
@@ -8555,7 +8555,7 @@ void fn_1_B171C(void *arg0) {
  u32 len;
  const char *game;
  char *end;
- game = fn_80019C48();
+ game = DVDGetCurrentDiskID();
  prefix = lbl_1_rodata_4AE0[4].name;
  len = strlen(prefix);
  end = ((char *)strstr((void *)p->unk_24->unk_20, (void *)(".dat")));
@@ -8578,7 +8578,7 @@ void fn_1_B171C(void *arg0) {
  u32 len;
  const char *game;
  char *end;
- game = fn_80019C48();
+ game = DVDGetCurrentDiskID();
  prefix = lbl_1_rodata_4AE0[5].name;
  len = strlen(prefix);
  end = ((char *)strstr((void *)p->unk_24->unk_20, (void *)(".dat")));
@@ -8654,7 +8654,7 @@ void fn_1_B22AC(MemcardCtx *ctx, s32 kind) {
     u32 value;
     size_t n;
 
-    code = fn_80019C48();
+    code = DVDGetCurrentDiskID();
     info = &lbl_1_rodata_4AE0[kind];
     len = strlen(info->name);
     p1 = ((char *)strstr((void *)ctx->unk_24->unk_20, ".dat"));
@@ -9854,7 +9854,7 @@ void fn_1_B40C0(void *arg0)
             case -128: case -3: s->unk_3 = 1; break;
             case -4: case -10: s->unk_2C++; break;
             case 0:
-                game = fn_80019C48();
+                game = DVDGetCurrentDiskID();
                 end = ((u8 *)strstr((void *)((u8 *)&s->unk_24->unk_20), ".dat"));
                 if (strncmp((char *)s->unk_24->unk_20.gameName, game, 4) == 0 &&
                     strncmp((char *)s->unk_24->unk_20.company, lbl_1_data_3CB50, 2) == 0) {
