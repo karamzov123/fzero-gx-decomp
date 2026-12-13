@@ -918,7 +918,7 @@ dol/runtime/s_frexp.c:
 	.text       start:0x8008809C end:0x80088128 align:4
 	.sdata2     start:0x801A78C0 end:0x801A78C8 align:8
 
-dol/ldexp.c:
+dol/runtime/s_ldexp.c:
 	.text       start:0x80088128 end:0x800882EC align:4
 	.sdata2     start:0x801A78C8 end:0x801A78F0 align:8
 

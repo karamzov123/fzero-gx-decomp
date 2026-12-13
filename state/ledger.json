@@ -41535,7 +41535,7 @@
   {
    "symbol": "ldexp",
    "module": "main",
-   "unit": "dol/ldexp.c",
+   "unit": "dol/runtime/s_ldexp.c",
    "addr": 2148041000,
    "size": 452,
    "status": "matched",
