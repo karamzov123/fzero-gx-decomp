@@ -41399,7 +41399,7 @@
   {
    "symbol": "__kernel_cos",
    "module": "main",
-   "unit": "dol/__kernel_cos.c",
+   "unit": "dol/runtime/k_cos.c",
    "addr": 2148035676,
    "size": 244,
    "status": "matched",

@@ -1087,7 +1087,7 @@
   },
   {
     "module": "main",
-    "source": "dol/__kernel_cos.c",
+    "source": "dol/runtime/k_cos.c",
     "symbols": [
       "__kernel_cos"
     ],

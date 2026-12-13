@@ -897,7 +897,7 @@ dol/runtime/e_rem_pio2.c:
 	.rodata     start:0x80095408 end:0x80095590 align:8
 	.sdata2     start:0x801A7758 end:0x801A77B0 align:8
 
-dol/__kernel_cos.c:
+dol/runtime/k_cos.c:
 	.text       start:0x80086C5C end:0x80086D50 align:4
 	.sdata2     start:0x801A77B0 end:0x801A77F8 align:8
 
