@@ -3107,16 +3107,23 @@
       "__AXOutAiCallback",
       "__AXDSPInitCallback",
       "__AXDSPResumeCallback",
-      "cbForCancelAllSync",
+      "__AXDSPDoneCallback",
       "__AXOutInitDSP",
       "__AXOutInit",
       "__AXOutQuit",
       "AXRegisterCallback"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "__AXGetStudio",
+        ".bss": "lbl_80164D20",
+        ".sbss": "lbl_801A6B38"
+      }
+    }
   },
   {
     "module": "main",
@@ -3186,10 +3193,17 @@
       "AXSetVoiceAdpcmLoop"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "__AXGetCurrentProfile",
+        ".bss": "lbl_80176160",
+        ".sdata2": "lbl_801A6F80"
+      }
+    }
   },
   {
     "module": "main",
