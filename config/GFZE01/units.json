@@ -4058,7 +4058,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_80057494.c",
+    "source": "dol/adx/lsc_svr.c",
     "symbols": [
       "fn_80057494"
     ],

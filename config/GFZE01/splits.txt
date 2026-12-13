@@ -1039,7 +1039,7 @@ dol/adx/lsc_ini.c:
 	.rodata     start:0x80092290 end:0x800922C8 align:8
 	.bss        start:0x80188A88 end:0x8018AE10 align:8
 
-dol/fn_80057494.c:
+dol/adx/lsc_svr.c:
 	.text       start:0x80057494 end:0x800576DC align:4
 	.rodata     start:0x800922C8 end:0x800922E0 align:4
 
