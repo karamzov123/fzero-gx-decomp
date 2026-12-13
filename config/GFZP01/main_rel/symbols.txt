@@ -9903,6 +9903,7 @@ rgn_lbl_1_data_49AC8 = .data:0x00049AC8; // type:object
 rgn_lbl_1_data_4C788 = .data:0x0004C788; // type:object
 rgn_lbl_1_data_4C810 = .data:0x0004C810; // type:object
 rgn_fn_1_4DD90 = .text:0x0004DD90; // type:function
+fn_1_4D784 = .text:0x0004DE14; // type:function size:0x524
 rgn_fn_1_A728C = .text:0x000A728C; // type:function
 fn_1_FE7D4 = .text:0x000FED34; // type:function
 fn_1_105768 = .text:0x00105CC8; // type:function
