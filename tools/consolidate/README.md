@@ -74,3 +74,10 @@ change the object when the pragma is removed.
   soloparen 395, carrier 4 (volatile/register are not pruned in the DOL).
   Remaining instances change code. A member access is not always equivalent to the lifter's
   byte view: in car_test fn_1_7D6B8 only 7 of 16 offsets convert with an identical object.
+
+For a block-based TU with a separate regional copy, run
+`python3 tools/consolidate/relmerge.py rel/MODULE/TU.c --share-regional`.
+This compares the regional fragments against the primary source under each
+applicable regional compiler profile. It restores the USA configuration.
+Repeat with `--apply` to redirect the fragments and delete the redundant
+copy. Keep the regional object boundaries and run the full gate afterward.

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/archive_load.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/archive.h"
@@ -6,7 +7,7 @@
 extern s32 lbl_1_bss_897A4;
 extern s32 lbl_1_bss_897A8;
 extern void OSPanic(const char *file, int line, const char *format, ...);
-extern s32 fn_1_45730(void *arg0, void *arg1);
+extern s32 fn_1_45730(const char *path, void *info);
 extern u32 fn_1_12A4B0(void *arg0, s32 arg1, s32 arg2);
 extern size_t strlen(const char *str);
 extern s32 strncmp(const char *s1, const char *s2, size_t n);
@@ -22,11 +23,8 @@ extern void fn_80008BA8(void *dst, void *src, u32 size);
 extern u32 fn_1_4630();
 extern void *fn_1_D38A4(void *data, void *base);
 extern void *fn_1_D3884(void *name);
-extern s32 fn_1_D35B0(void *arg0, u32 arg1, void *arg2);
-extern s32 fn_1_D358C(void *arg0, void *arg1);
 extern u32 fn_1_12A350(char *name, u32 arg1);
 extern void *fn_1_12AC28(void *arg0, void **arg1, void **arg2);
-extern s32 fn_1_12ADC8(void *arg0, void *arg1, void *arg2, void *arg3);
 
 extern void fn_80006E10(const char *path);
 extern void fn_1_12A2D0(s32 value);
@@ -215,28 +213,28 @@ void fn_1_12A734(s32 idx) {
 /* fzgx:end fn_1_12A734 */
 
 /* fzgx:begin fn_1_12A7C4 */
-s32 fn_1_12A7C4(void *arg0, void *arg1, void *arg2) {
+s32 fn_1_12A7C4(const char *path, void *dst, u32 size) {
     void *result;
     ARCFileInfo work;
     u8 info[0x60];
 
     if (lbl_1_bss_897A4 != 0) {
         s32 count = lbl_1_bss_897A0;
-        if (fn_8006A480(&lbl_1_bss_897AC.entries[count].handle, arg0, &work) != 0) {
+        if (fn_8006A480(&lbl_1_bss_897AC.entries[count].handle, path, &work) != 0) {
             result = fn_8006A998(&work);
         } else {
             result = 0;
         }
         if (result != 0) {
-            fn_80008BA8( (void *)((u32)arg1), (void *)((u32)result), (u32)arg2);
+            fn_80008BA8(dst, result, size);
         } else {
             return 0;
         }
     } else {
-        if (fn_1_45730(arg0, info) != 0) {
+        if (fn_1_45730(path, info) != 0) {
             s32 aligned;
             aligned = (fn_1_45B2C(info) + 0x1F) & ~0x1F;
-            fn_1_458A0(info, arg1, aligned, 0);
+            fn_1_458A0(info, dst, aligned, 0);
             fn_1_45850(info);
         }
     }
@@ -404,46 +402,46 @@ void *fn_1_12AC28(void *arg0, void **arg1, void **arg2) {
 /* fzgx:end fn_1_12AC28 */
 
 /* fzgx:begin fn_1_12ADA0 */
-s32 fn_1_12ADA0(void *arg0, void *arg1) {
-    return fn_1_12ADC8(arg0, arg1, 0, 0);
+void *fn_1_12ADA0(const char *path, void *texture) {
+    return fn_1_12ADC8(path, texture, 0, 0);
 }
 /* fzgx:end fn_1_12ADA0 */
 
 /* fzgx:begin fn_1_12ADC8 */
-s32 fn_1_12ADC8(void *arg0, void *arg1, void *arg2, void *arg3) {
+void *fn_1_12ADC8(const char *path, void *texture, u32 *copy, u32 *size) {
     ARCFileInfo loc_14;
     ARCFileInfo loc_8;
-    u32 v0;
-    u32 v26;
+    void *v0;
+    void *v26;
 
     if (lbl_1_bss_897A4 != 0) {
-        if (fn_8006A480(&lbl_1_bss_897AC.entries[lbl_1_bss_897A0].handle, arg0, &loc_14) != 0) {
-            v0 = (u32)fn_8006A998(&loc_14);
+        if (fn_8006A480(&lbl_1_bss_897AC.entries[lbl_1_bss_897A0].handle, path, &loc_14) != 0) {
+            v0 = fn_8006A998(&loc_14);
         } else {
             v0 = 0;
         }
         v26 = v0;
         if (v0 != 0) {
-            if ((arg2 != 0) && (arg3 != 0)) {
-                if (fn_8006A480(&lbl_1_bss_897AC.entries[lbl_1_bss_897A0].handle, arg0, &loc_8) == 0) {
+            if ((copy != 0) && (size != 0)) {
+                if (fn_8006A480(&lbl_1_bss_897AC.entries[lbl_1_bss_897A0].handle, path, &loc_8) == 0) {
                     OSPanic(lbl_1_data_40608, 0x1BE, lbl_1_data_4076C);
                 }
-                *(u32 *)arg3 = (u32)fn_8006A9AC(&loc_8);
-                if (*(u32 *)arg3 != 0) {
-                    *(u32 *)arg2 = fn_1_4630(lbl_801A6410, *(u32 *)arg3, lbl_1_data_40608, 0x22A);
-                    fn_80008BA8((void *)*(u32 *)arg2, (void *)v0, *(u32 *)arg3);
-                    v26 = *(u32 *)arg2;
+                *size = (u32)fn_8006A9AC(&loc_8);
+                if (*size != 0) {
+                    *copy = fn_1_4630(lbl_801A6410, *size, lbl_1_data_40608, 0x22A);
+                    fn_80008BA8((void *)*copy, v0, *size);
+                    v26 = (void *)*copy;
                 }
-                return fn_1_D35B0((void *)v26, 0, arg1);
+                return fn_1_D35B0(v26, 0, texture);
             }
-            return fn_1_D35B0((void *)v0, 0, arg1);
+            return fn_1_D35B0(v0, 0, texture);
         }
         if (lbl_1_bss_897A8 != 0) {
-            return fn_1_D358C(arg0, arg1);
+            return fn_1_D358C(path, texture);
         }
         return 0;
     }
-    return fn_1_D358C(arg0, arg1);
+    return fn_1_D358C(path, texture);
 }
 
 /* fzgx:end fn_1_12ADC8 */

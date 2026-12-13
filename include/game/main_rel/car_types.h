@@ -61,21 +61,7 @@ typedef struct CarTexList {
     u32 unk_8;
 } CarTexList;
 
-/* one level of detail of a part set */
-typedef struct CarPartLod {
-    u32 unk_0;
-    CarModel *unk_4;
-    CarModel **unk_8;
-} CarPartLod;
-
-/* one of the three part sets a machine's unk_3A0 points to (fn_1_818BC hands each machine
-   0xA20 bytes of lbl_1_bss_6D840) */
-typedef struct CarPart {
-    u8 pad_0[0x340];
-    void *unk_340;
-    CarPartLod *unk_344[6];
-    u8 pad_35C[0x4];
-} CarPart;
+#include "game/main_rel/parts.h"
 
 /* a lap time: frame count, fraction and the minutes / seconds / milliseconds it reads as */
 typedef struct CarTime {

@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sum of squares of the math library's inline-asm kernels. */
 #include "types.h"
+#include "rel/main_rel/archive_load.h"
 #include "dolphin/types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/driver.h"
@@ -195,7 +196,7 @@ typedef struct FnA7E60Object {
     u8 pad_fc[0xfc];
     s32 unk_fc;
     s32 unk_100;
-    s32 unk_104;
+    void *unk_104;
     void *unk_108;
 } FnA7E60Object;
 
@@ -626,7 +627,6 @@ extern void lbl_8006E1F0(void *, f32, f32, f32);
 extern void *fn_1_12AC00(void *arg0);
 extern void fn_1_12A2B8(u32 value);
 extern void fn_1_12A2D0(s32 value);
-extern s32 fn_1_12ADA0(void *arg0, void *arg1);
 extern void fn_1_12A2C4(u32 value);
 extern void fn_1_A7B5C(A7B5C_Obj *obj, A7B5C_Src *src, s8 kind, s8 type, fn_1_A7B5C_Vec3 *pos);
 extern u32 lbl_8006D91C(u32);

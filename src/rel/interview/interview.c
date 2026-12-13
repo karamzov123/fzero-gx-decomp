@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/main_rel/parts.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/interview/data/lbl_17_data_63E30.h"
@@ -205,7 +206,6 @@ extern void fn_1_9A7BC(void);
 extern void fn_1_7ACDC(int);
 extern void fn_1_79100(void);
 extern void fn_80006E10(const char *);
-extern void fn_1_14D728(void *, void *);
 extern void DCFlushRange(void *, u32);
 extern void fn_1_7F518(s16, char *, s32);
 extern s32 fn_1_12A350(char *, s32);
@@ -95229,14 +95229,7 @@ typedef struct {
     u8 unk_8;
     u8 pad_9[0x3];
     u32 unk_C;
-    struct {
-        s16 unk_0;
-        s16 unk_2;
-        s16 unk_4;
-        u8 pad_6[0x2];
-        u32 unk_8;
-        u32 unk_C;
-    } unk_10;
+    PartSelection parts;
 } fn_17_49DC_Entry;
 
 /* local view of the record lbl_17_bss_10 points to's +0x0 pointer */
@@ -95339,16 +95332,16 @@ void fn_17_49DC(void) {
     if (entry.unk_2 >= 41) {
         machine = mode->unk_0;
         if (machine != NULL && (machine->unk_0 & 0x80000000)) {
-            fn_80008BEC(&entry.unk_10, 0, sizeof(entry.unk_10));
+            fn_80008BEC(&entry.parts, 0, sizeof(entry.parts));
             if (machine->unk_0 & 0x40000000) {
                 entry.unk_C |= 0x04000000;
-                entry.unk_10.unk_0 = machine->unk_81A4;
-                entry.unk_10.unk_2 = machine->unk_81AC;
-                entry.unk_10.unk_4 = machine->unk_81B4;
+                entry.parts.indices[0] = machine->unk_81A4;
+                entry.parts.indices[1] = machine->unk_81AC;
+                entry.parts.indices[2] = machine->unk_81B4;
             } else {
                 entry.unk_2 = machine->unk_81A0;
             }
-            entry.unk_10.unk_8 = entry.unk_4;
+            entry.parts.lod_mask = entry.unk_4;
         }
     }
     fn_80008BEC(&lbl_17_bss_308, 0, 4);
@@ -95356,7 +95349,7 @@ void fn_17_49DC(void) {
     if (entry.unk_C & 0x04000000) {
         lbl_17_bss_30C = fn_1_4630(lbl_801A6410, 0xA20, "interview.c", IV_LINE(2936, 2881));
         fn_80006E10("vehicle_parts/");
-        fn_1_14D728(&entry.unk_10, lbl_17_bss_30C);
+        fn_1_14D728(&entry.parts, lbl_17_bss_30C);
         fn_80006E10("..");
         lbl_17_bss_308 = fn_1_4630(lbl_801A6410, 0x440, "interview.c", IV_LINE(2942, 2887));
         ((fn_17_49DC_Model *)lbl_17_bss_308)->unk_3BA = 0;

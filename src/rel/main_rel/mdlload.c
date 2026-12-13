@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the squared distances and the cross product of the math library's inline-asm kernels. */
 #include "types.h"
+#include "rel/main_rel/archive_load.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "game/vec3.h"
@@ -44,6 +45,7 @@ extern u8 lbl_1_bss_6D620[0x78];
 extern void *OSGetArenaHi(void);
 extern void DCFlushRange(void *address, u32 length);
 extern void fn_80008BEC(void *dst, int value, u32 size);
+extern void *fn_80070F44(const char *path, void *texture);
 extern void *fn_80071100(void *data, void *base, void *user);
 extern void *fn_80071484(void *name);
 extern void *fn_80071678(void *data, void *base);
@@ -137,6 +139,14 @@ s32 lbl_1_bss_7AD64;
 s32 lbl_1_bss_7AD68;
 s32 lbl_1_bss_7AD6C;
 s32 lbl_1_bss_7AD70;
+
+void *fn_1_D358C(const char *path, void *texture) {
+    return fn_1_D3B6C(fn_80070F44(path, texture));
+}
+
+void *fn_1_D35B0(void *data, void *base, void *texture) {
+    return fn_1_D3B6C(fn_80071100(data, base, texture));
+}
 
 void *fn_1_D35D4(void *name, void *user) {
     u8 local[0x58];

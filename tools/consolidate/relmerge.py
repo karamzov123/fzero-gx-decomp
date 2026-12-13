@@ -2,6 +2,11 @@
 
   relmerge.py rel/MODULE/TU.c [--keep SYM,...] [--own] [--apply]
 
+  relmerge.py rel/MODULE/TU.c --share-regional [--apply]
+
+--share-regional compares a regional copy to the primary blocks with Japan and PAL
+compiler profiles. It keeps regional splits and returns to the USA configuration.
+
 Regions: when the committed units disagree on matching_for, the merged unit is USA-only and every
 committed unit that also matched Japan or PAL is kept for those regions in regional_fragments.json
 (its committed blocks in <tu>_regional.c). Commit before merging: git HEAD is the regional source.
@@ -107,7 +112,63 @@ def attempt(us, names, tf, mv, cf):
     return pool, bad
 
 
+def share_regional(tu, apply):
+    """Retire a regional copy only if each fragment matches under its actual region profile."""
+    from nopro_retire import check_regions
+
+    path = pathlib.Path('config/GFZE01/regional_fragments.json')
+    fragments = json.loads(path.read_text())
+    regional_name = tu.removesuffix('.c') + '_regional.c'
+    selected = [u for u in fragments if u.get('tu') == regional_name]
+    if not selected:
+        sys.exit(f'{tu}: no regional copy')
+    regional_path = pathlib.Path('src', regional_name)
+    old = tufile.parse(regional_path.read_text())
+    new = tufile.parse(pathlib.Path('src', tu).read_text())
+    names = {s for u in selected for s in u['symbols']}
+    if names != {b.name for b in old.blocks} or not all(new.get(s) for s in names):
+        sys.exit(f'{tu}: incomplete block coverage')
+    units = json.loads(pathlib.Path('config/GFZE01/units.json').read_text())
+    if any(u.get('tu') == regional_name or u['source'] == regional_name for u in units):
+        sys.exit(f'{tu}: regional source still owns a primary unit')
+    versions = {v for u in selected for v in u['matching_for']}
+    if not versions <= set(VERSIONS[1:]) or any(not u['matching_for'] for u in selected):
+        sys.exit(f'{tu}: expected explicit Japan or PAL fragments')
+    try:
+        for version in sorted(versions):
+            subprocess.run([sys.executable, 'configure.py', '--version', version], check=True)
+            subprocess.run(['ninja', 'build.ninja'], check=True)
+            profiles = d.ninja_units()
+            for unit in selected:
+                if version not in unit['matching_for']:
+                    continue
+                profile = profiles[f"build/{version}/gen/{unit['source']}"]
+                if f'-DVERSION_{version}' not in profile[1]:
+                    sys.exit(f'{version}: unexpected profile for {unit["source"]}')
+                before, after = (tufile.units_gen_text(tf, unit['symbols']) for tf in (old, new))
+                single = dict(unit, matching_for=[version], pool_for=dict(unit.get('pool_for', {})))
+                check_regions(single, profile, before, after)
+                if version in single['pool_for']:
+                    unit.setdefault('pool_for', {})[version] = single['pool_for'][version]
+                print(version, unit['source'], 'verified')
+    finally:
+        subprocess.run([sys.executable, 'configure.py'], check=True)
+    for unit in selected:
+        unit['tu'] = tu
+        maps = unit.get('pool_for', {})
+        if maps and set(maps) == set(unit['matching_for']) and all(
+                pool == next(iter(maps.values())) for pool in maps.values()):
+            unit['pool'] = next(iter(maps.values()))
+            del unit['pool_for']
+    print(tu, len(selected), 'fragments can share', len(names), 'functions')
+    if apply:
+        path.write_text(json.dumps(fragments, indent=2) + '\n')
+        regional_path.unlink()
+
+
 def main():
+    if '--share-regional' in sys.argv:
+        return share_regional(sys.argv[1], '--apply' in sys.argv)
     tu = sys.argv[1]; mod = tu.split('/')[1]
     U = json.load(open('config/GFZE01/units.json'))
     keep = set(sys.argv[sys.argv.index('--keep') + 1].split(',')) if '--keep' in sys.argv else set()

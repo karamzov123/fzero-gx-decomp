@@ -1,5 +1,6 @@
 #include "scene_id.h"
 #include "types.h"
+#include "game/main_rel/parts.h"
 #include "rel/main_rel/part_display.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
@@ -216,13 +217,6 @@ typedef struct fn_14_2C80_Rec {
     fn_14_2C80_Elem unk_0[3];
 } fn_14_2C80_Rec;
 
-/* the 0x10-byte records fn_1_14D8DC reads */
-typedef struct fn_14_2C80_Slot {
-    s16 unk_0[3];
-    u32 unk_8;
-    u8 pad_C[0x4];
-} fn_14_2C80_Slot;
-
 /* Lap-rank sprite of one score category: name table, position and scale. */
 typedef struct fn_14_1090_Sprite {
     char **names;
@@ -266,7 +260,6 @@ extern u32 fn_1_41488(void *, const char *);
 extern u8 *fn_1_36AD0(void);
 extern void *fn_1_4630(u32, u32, const char *, int);
 extern void fn_1_12BF7C(void *, s16, u32, u32);
-extern void fn_1_14D8DC(void *, void *, s16);
 extern void fn_1_8F198(fn_14_2C80_Elem *, s32, u32, u32);
 extern void fn_1_8F62C(void *);
 extern void fn_1_933D8(fn_14_2C80_Elem *, void *, u16);
@@ -1728,7 +1721,7 @@ void fn_14_2C80(void) {
     s16 col;
     s16 n;
     s16 machines[2];
-    fn_14_2C80_Slot slots[3];
+    PartSelection slots[3];
     fn_14_2C80_Elem *elem;
 
     mask = lbl_14_data_2F30;
@@ -1740,9 +1733,9 @@ void fn_14_2C80(void) {
 
     word = lbl_14_data_2F38;
     for (j = 0; j < 3; j++) {
-        slots[0].unk_0[j] = fn_1_14F270(fn_1_128B00(j), j, mask);
+        slots[0].indices[j] = fn_1_14F270(fn_1_128B00(j), j, mask);
     }
-    slots[0].unk_8 = word;
+    slots[0].lod_mask = word;
     machine = fn_1_128B00(j);
 
     np = 0;
@@ -1750,8 +1743,8 @@ void fn_14_2C80(void) {
     col = 0;
     for (i = 0; i < sizeof(lbl_14_bss_110.unk_8) / sizeof(lbl_14_bss_110.unk_8[0]); i++) {
         if (lbl_14_bss_110.unk_8[i].unk_4 & 8) {
-            slots[j].unk_0[col] = lbl_14_bss_110.unk_8[i].unk_0;
-            slots[j].unk_8 = word;
+            slots[j].indices[col] = lbl_14_bss_110.unk_8[i].unk_0;
+            slots[j].lod_mask = word;
             if (lbl_14_bss_110.unk_8[i].unk_4 & 0x20) {
                 j = 1;
                 col++;
@@ -1764,8 +1757,8 @@ void fn_14_2C80(void) {
             np++;
         }
     }
-    fn_1_14D8DC(slots, lbl_14_bss_8340, lbl_14_bss_164);
-    fn_1_14D8DC(slots, lbl_14_bss_8344, lbl_14_bss_164);
+    fn_1_14D8DC(slots, (CarPart *)lbl_14_bss_8340, lbl_14_bss_164);
+    fn_1_14D8DC(slots, (CarPart *)lbl_14_bss_8344, lbl_14_bss_164);
 
     {
         char name[8] = "CAR_SEL";

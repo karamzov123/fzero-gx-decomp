@@ -27,9 +27,6 @@ extern int fn_1_A6F2C(void);
 extern int fn_80006AF4(void);
 extern int fn_1_A6F6C(void);
 extern int fn_1_A6FA0(void);
-extern void fn_80070F44(void);
-extern void fn_1_D3B6C(void);
-extern void fn_80071100(void);
 
 Obj_1_bss_7AD48 lbl_1_bss_7AD48;
 
@@ -169,18 +166,3 @@ u8 fn_1_D357C(void) {
     return lbl_1_bss_7AD48.unk_0;
 }
 /* fzgx:end fn_1_D357C */
-
-/* fzgx:begin fn_1_D358C */
-void fn_1_D358C(void) {
-    fn_80070F44();
-    fn_1_D3B6C();
-}
-/* fzgx:end fn_1_D358C */
-
-/* fzgx:begin fn_1_D35B0 */
-// Wrapper that calls fn_80071100 followed by fn_1_D3B6C.
-void fn_1_D35B0(void) {
-    fn_80071100();
-    fn_1_D3B6C();
-}
-/* fzgx:end fn_1_D35B0 */

@@ -2924,7 +2924,6 @@ extern void fn_1_12A734(s32 idx);
 extern s32 fn_1_12A8A4(u32 arg0, void *arg1);
 extern void fn_1_12AB38(void *arg0);
 extern void *fn_1_12AC00(void *arg0);
-extern s32 fn_1_12ADA0(void *arg0, void *arg1);
 extern s16 fn_1_12C930(s16 arg0);
 extern s16 fn_1_12CCB0(s16 arg0, s16 arg1);
 extern void fn_1_1358BC(s32, s32, s32, s32, s16, s32, s32, s32, f32, f32, f32);

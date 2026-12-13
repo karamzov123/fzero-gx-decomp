@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/main_rel/parts.h"
 #include "ppc_intrinsics.h"
 #include "game/pad.h"
 #include "rel/main_rel/heap.h"
@@ -165,7 +166,6 @@ void fn_1_14E9E4(s16, void *); /* rel/main_rel/sel_static_disp_c.c (defined with
 void fn_1_12AB38(void *); /* rel/main_rel/archive.c */
 void * fn_1_D3884(void *); /* rel/main_rel/mdlload.c */
 void fn_1_12A2C4(u32); /* rel/main_rel/archive.c */
-void fn_1_14D994(u8 *, u32, int); /* rel/main_rel/sel_static_disp_c.c */
 int memcmp(const void *, const void *, size_t); /* dol/runtime/mem.c */
 void fn_1_151BDC(void *); /* rel/main_rel/bg_aur_b.c */
 void fn_1_FE5C4(s16, void *, void *, u8); /* rel/main_rel/bg_cas_c.c (defined with u32 pointers) */
@@ -3473,7 +3473,7 @@ void fn_3_5E88(s16 index) {
 static void customize_load_parts(void) {
     fn_1_12A2B8(1);
     fn_1_12A2C4(1);
-    fn_1_14D994(lbl_3_bss_6DE20, 1 << lbl_3_bss_20848, 1);
+    fn_1_14D994((CarPart *)lbl_3_bss_6DE20, 1 << lbl_3_bss_20848, 1);
     fn_1_12A2B8(0);
     fn_1_12A2C4(0);
 }

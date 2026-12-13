@@ -2,6 +2,7 @@
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "msl/math.h"
 #include "types.h"
+#include "game/main_rel/parts.h"
 #include "game/vec3.h"
 #include "mathutil.h"
 #include "mathutil_vec_distance_sq.h"
@@ -109,12 +110,6 @@ u8 min;
 u8 sec;
 u16 ms;
 } GhostPlayer;
-typedef struct {
-    s16 unk_0[3];
-    u8 pad_6[0x2];
-    u32 unk_8;
-    u8 pad_C[0x4];
-} Source;
 typedef struct {
     u16 index;    /* 0x0 */
     s16 id;       /* 0x2 */
@@ -878,7 +873,6 @@ extern u8 *fn_1_36AD0(void);
 void fn_1_F0168(void);
 extern void DCInvalidateRange(void *, u32);
 extern void fn_80006E10(char *);
-extern void fn_1_14D728(Source *, void *);
 extern void fn_1_80058(s8, void *);
 extern void fn_1_80130();
 extern void fn_1_800C4();
@@ -1730,14 +1724,6 @@ void fn_1_E9CFC(void) {
 
 #endif
 
-/* the parts record fn_1_14D728 reads (sel_static_disp.c's Source, with its third index and 4 more bytes) */
-
-#ifndef FZGX_TYPEDEF_Source
-
-#define FZGX_TYPEDEF_Source
-
-#endif
-
 void fn_1_EA314(s32 arg) {
     char save1[0x100];
     char save2[0x100];
@@ -1745,7 +1731,7 @@ void fn_1_EA314(s32 arg) {
     char carobj[0x100];
     char path[0x20];
     char name[0x20];
-    Source parts;
+    PartSelection parts;
     f32 value;
     u32 a;
     u32 b;
@@ -1939,15 +1925,15 @@ void fn_1_EA314(s32 arg) {
                 DCInvalidateRange(lbl_1_bss_7C928[i], 0xA20);
                 sprintf(pcarobj, "pcarobj[%d]\n", i);
                 if (lbl_1_bss_7C8CE <= 1) {
-                    parts.unk_8 = 1;
+                    parts.lod_mask = 1;
                 } else if (lbl_1_bss_7C8CE <= 3) {
-                    parts.unk_8 = 2;
+                    parts.lod_mask = 2;
                 } else {
-                    parts.unk_8 = 4;
+                    parts.lod_mask = 4;
                 }
-                parts.unk_0[0] = lbl_1_bss_7C970.unk_0[i][0];
-                parts.unk_0[1] = lbl_1_bss_7C970.unk_0[i][1];
-                parts.unk_0[2] = lbl_1_bss_7C970.unk_0[i][2];
+                parts.indices[0] = lbl_1_bss_7C970.unk_0[i][0];
+                parts.indices[1] = lbl_1_bss_7C970.unk_0[i][1];
+                parts.indices[2] = lbl_1_bss_7C970.unk_0[i][2];
                 fn_80006E10("vehicle_parts/");
                 fn_1_14D728(&parts, lbl_1_bss_7C928[i]);
                 fn_80006E10("..");

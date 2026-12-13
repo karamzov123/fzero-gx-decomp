@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/archive_load.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #define lbl_1_bss_6D820 globals_h_6D820
@@ -652,9 +653,7 @@ typedef struct Fn80294Entry {
     u8 unk_8;
     u8 pad_9[0x3];
     u32 unk_C;
-    s16 unk_10[3];
-    u8 pad_16[0x2];
-    u32 unk_18;
+    PartSelection parts;
 } Fn80294Entry;
 
 /* fn_1_80294 */
@@ -3368,7 +3367,6 @@ extern void fn_1_12A2D0(s32);
 extern s32 fn_1_12A32C(char *);
 extern u32 fn_1_12A6D8(char *);
 extern void fn_1_12A734(s32 value);
-extern void fn_1_12A7C4(const char *path, Car *car, u32 size);
 extern s32 fn_1_12A8A4(void *, void *);
 extern s32 fn_1_12A9BC(void *, void *);
 extern u32 fn_1_12AAC8(char *);
@@ -3376,9 +3374,6 @@ extern void fn_1_12AB38(void *);
 extern void fn_1_12ABB4(void *);
 extern u32 fn_1_12AC00(unsigned char *value);
 extern void *fn_1_12AC28(const char *path, u32 *arg1, u32 *arg2);
-extern CarModelInfo *fn_1_12ADA0(const char *path, void *texture);
-extern CarModelInfo *fn_1_12ADC8(const char *path, void *texture, u32 *arg2, u32 *arg3);
-extern void fn_1_14D728(s16 *ids, CarPart *parts);
 extern void fn_1_14DBCC(CarPart *);
 extern void * fn_1_14DD68(u32);
 extern u32 fn_1_14DDF4(u32);
@@ -5963,8 +5958,8 @@ static inline void fn_1_80294_parts(Fn80294Entry *entry, Car *car) {
 
     fn_1_12AB38((void *)lbl_1_data_1FFF8);
     fn_1_12AB38((void *)lbl_1_data_205D4);
-    car->lod_mask = entry->unk_18 = entry->unk_4;
-    fn_1_14D728(entry->unk_10, car->unk_3A0);
+    car->lod_mask = entry->parts.lod_mask = entry->unk_4;
+    fn_1_14D728(&entry->parts, car->unk_3A0);
     car->unk_3A8 = 0;
     car->unk_3B0 = 0;
     for (j = 0; j < 3U; j++) {
@@ -5972,7 +5967,7 @@ static inline void fn_1_80294_parts(Fn80294Entry *entry, Car *car) {
             car->unk_3A8 += fn_80077D40((void *)car->unk_3A0[j].unk_340);
         }
         for (k = 0; k < 6; k++) {
-            if ((1 << k) & entry->unk_18) {
+            if ((1 << k) & entry->parts.lod_mask) {
                 lbl_1_bss_6D830 += fn_80077BD4((void *)car->unk_3A0[j].unk_344[k]);
             }
         }

@@ -5120,7 +5120,6 @@ extern void fn_1_D27B8(void);
 extern u32 fn_1_D2FB0(void);
 extern void fn_1_D3214(void);
 extern void fn_1_D3474(void);
-extern void fn_1_D358C();
 extern void fn_1_D3884();
 extern void fn_1_DCF54(GameVec *, GameVec *, GameVec *);
 extern u32 fn_1_E3324(void);

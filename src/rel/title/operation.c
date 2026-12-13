@@ -1,6 +1,7 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
 #include "types.h"
+#include "game/main_rel/parts.h"
 #include "rel/main_rel/part_display.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
@@ -144,7 +145,6 @@ extern void (*lbl_1_bss_26C60)(void);
 extern u8 lbl_1_bss_8B3A0[];
 extern u8 lbl_1_bss_7EFD8[];
 
-extern void fn_1_14D728(void *, u32);
 extern void fn_1_14DBCC(void *);
 extern void fn_1_2C688(void *);
 extern void fn_1_3308(void);
@@ -686,17 +686,11 @@ typedef struct {
     u32 unk_CC;
 } OpTask;
 
-typedef struct {
-    u16 r, g, b;
-    s32 unk_8;
-    s32 unk_C;
-} OpLight;
-
 void fn_8_663C(void *arg0) {
     OpTask *task = arg0;
     u32 flags;
-    OpLight light1;
-    OpLight light0;
+    PartSelection parts1;
+    PartSelection parts0;
     u32 t1;
     u32 t2;
 
@@ -715,17 +709,17 @@ void fn_8_663C(void *arg0) {
     t2 = OSSetCurrentHeap(t1);
     lbl_8_bss_2B8 = (void *)fn_1_4630(lbl_801A6410, 2592, "operation.c", 985);
     lbl_8_bss_2BC = (void *)fn_1_4630(lbl_801A6410, 2592, "operation.c", 986);
-    light1.unk_8 = 2;
-    light1.r = 7;
-    light1.g = 31;
-    light1.b = 50;
-    light0.unk_8 = 2;
-    light0.r = 7;
-    light0.g = 27;
-    light0.b = 59;
+    parts1.lod_mask = 2;
+    parts1.indices[0] = 7;
+    parts1.indices[1] = 31;
+    parts1.indices[2] = 50;
+    parts0.lod_mask = 2;
+    parts0.indices[0] = 7;
+    parts0.indices[1] = 27;
+    parts0.indices[2] = 59;
     fn_80006E10((u32)"vehicle_parts/");
-    fn_1_14D728(&light1, (u32)lbl_8_bss_2B8);
-    fn_1_14D728(&light0, (u32)lbl_8_bss_2BC);
+    fn_1_14D728(&parts1, lbl_8_bss_2B8);
+    fn_1_14D728(&parts0, lbl_8_bss_2BC);
     fn_80006E10((u32)"..");
     OSSetCurrentHeap(t2);
 }

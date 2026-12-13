@@ -1,4 +1,6 @@
 #include "types.h"
+#include "rel/main_rel/archive_load.h"
+#include "game/main_rel/parts.h"
 #include "rel/main_rel/part_display.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
@@ -12,20 +14,6 @@
 typedef float f32;
 
 typedef unsigned char u8;
-
-typedef struct {
-    s16 indices[2];
-    u8 pad8[4];
-    u32 flags;
-} Source;
-
-typedef struct {
-    s16 index;
-    u8 pad2[0x1e];
-    char text[0x320];
-    void *object;
-    void *handle[4];
-} Display;
 
 typedef struct {
     u8 data[4];
@@ -68,14 +56,11 @@ extern void fn_1_14A9D0(u8 arg0, s32 arg1, u32 arg2, u32 arg3, s32 arg4, s32 arg
 extern void fn_1_14BFD8(s16 port, u8 *sel, s32 arg2);
 extern void fn_1_14CA4C(void);
 extern u8 lbl_1_rodata_9B04[300];
-extern s32 fn_1_12ADA0(void *arg0, void *arg1);
 extern void fn_1_8019C(void *arg0);
-extern s32 fn_1_12A7C4(void *arg0, void *arg1, void *arg2);
 extern u8 __lower_map[];
 extern size_t strlen(const char *str);
 extern void fn_1_12AB38(void *arg0);
 extern void *fn_1_D3884(void *name);
-extern void fn_1_14D728(Source *source, Display *displays);
 extern void fn_80071718(void *arg0);
 extern void fn_800711A8(void *arg0);
 extern s16 fn_1_14F344(s16);
@@ -2723,13 +2708,13 @@ u32 fn_1_14D6D8(s16 index) {
 /* fzgx:end fn_1_14D6D8 */
 
 /* fzgx:begin fn_1_14D728 */
-typedef struct { u32 values[75]; } InitTable;
+typedef struct { char *names[75]; } InitTable;
 
-void fn_1_14D728(Source *source, Display *displays) {
-    char * data = (((char *)&lbl_1_data_43E78));
+void fn_1_14D728(PartSelection *source, CarPart *displays) {
+    char *data = (char *)lbl_1_data_43E78;
     InitTable table;
-    struct { Display * value; } current;
-    Source * base;
+    struct { CarPart * value; } current;
+    PartSelection * base;
     struct { s16 * value; } index_ptr;
     s16 group;
 
@@ -2744,39 +2729,39 @@ void fn_1_14D728(Source *source, Display *displays) {
         if (index != -1) {
             s16 slot;
             s16 pos;
-            for (pos = 0; pos < strlen((char *)((table.values)[index])); pos++) {
-                u8 *p = (u8 *)((table.values)[index]);
-                u8 c = ((p)[pos]);
-                p[pos] = (c == -1) ? -1 : (((((u8 *)&__lower_map)))[c]);
+            for (pos = 0; pos < strlen(table.names[index]); pos++) {
+                u8 *p = (u8 *)table.names[index];
+                u8 c = p[pos];
+                p[pos] = c == -1 ? -1 : __lower_map[c];
             }
             for (slot = 0; slot < 4; slot++) {
-                if (current.value->handle[slot] == 0 && (base->flags & (1 << slot)) != 0) {
+                if (current.value->unk_344[slot] == 0 && (base->lod_mask & (1 << slot)) != 0) {
                     char buffer[0x20];
                     if (slot == 0)
-                        sprintf(buffer, data + 0x1338, ((table.values)[index]), slot);
+                        sprintf(buffer, data + 0x1338, table.names[index], slot);
                     else
-                        sprintf(buffer, data + 0x1348, ((table.values)[index]), slot + 1);
-                    current.value->handle[slot] = ((void *)fn_1_12ADA0( (void *)(char *)(buffer), current.value->object));
-                    fn_1_8019C(((slot)[current.value->handle]));
+                        sprintf(buffer, data + 0x1348, table.names[index], slot + 1);
+                    current.value->unk_344[slot] = fn_1_12ADA0(buffer, current.value->unk_340);
+                    fn_1_8019C(current.value->unk_344[slot]);
                 }
             }
             {
                 char buffer[0x20];
-                sprintf(buffer, data + 0x135c, ((table.values)[index]));
-                fn_1_12A7C4( (void *)(const char *)(buffer), (void *)((char *)current.value + 0x20), (void *)(int)(0x320));
+                sprintf(buffer, data + 0x135c, table.names[index]);
+                fn_1_12A7C4(buffer, current.value->data, sizeof(current.value->data));
             }
         }
         index_ptr.value++;
-        current.value = (Display *)((u8 *)current.value + 0x360);
+        current.value++;
     }
 }
 /* fzgx:end fn_1_14D728 */
 
 /* fzgx:begin fn_1_14D8DC */
-void fn_1_14D8DC(u8 *arg0, u8 *arg1, s16 arg2) {
+void fn_1_14D8DC(PartSelection *arg0, CarPart *arg1, s16 arg2) {
     u8 *data;
-    u8 *p1;
-    u8 *p0;
+    CarPart *p1;
+    PartSelection *p0;
     s16 i;
 
     data = lbl_1_data_43E78;
@@ -2791,46 +2776,34 @@ void fn_1_14D8DC(u8 *arg0, u8 *arg1, s16 arg2) {
     p1 = arg1;
     p0 = arg0;
     for (i = 0; i < arg2; i++) {
-        fn_1_14D728( (Source *)(p0), (Display *)(p1));
-        p1 += 0xa20;
-        p0 += 0x10;
+        fn_1_14D728(p0, p1);
+        p1 += 3;
+        p0++;
     }
 
     fn_1_12AB38(data + 0x1388);
 }
 /* fzgx:end fn_1_14D8DC */
 
-/* fzgx:begin fn_1_14D994 noprologue */
-#include "rel/main_rel/sel_static_disp.h"
-
-extern void *fn_1_D3884(u32);
-typedef struct {
-    s16 a;
-    s16 b;
-    s16 c;
-    u8 pad[2];
-    u32 v;
-    u32 pad2;
-} Ent_14D994;
-
-static inline void init_14D994(Ent_14D994 *e, u32 v, s32 i)
+/* fzgx:begin fn_1_14D994 */
+static inline void init_14D994(PartSelection *e, u32 v, s32 i)
 {
-    e->v = v;
-    e->a = i;
-    e->b = i + 25;
-    e->c = i + 50;
+    e->lod_mask = v;
+    e->indices[0] = i;
+    e->indices[1] = i + 25;
+    e->indices[2] = i + 50;
 }
 
-void fn_1_14D994(u8 *arg0, u32 arg1, int flag)
+void fn_1_14D994(CarPart *arg0, u32 arg1, int flag)
 {
-    Ent_14D994 ents[25];
-    Ent_14D994 *p = ents;
+    PartSelection ents[25];
+    PartSelection *p = ents;
     u8 *d = lbl_1_data_43E78;
     struct { s16 value; } j;
     s16 k;
-    u8 *q_else;
-    struct { u8 *ptr; } q;
-    struct { Ent_14D994 *ptr; } e;
+    CarPart *q_else;
+    struct { CarPart *ptr; } q;
+    struct { PartSelection *ptr; } e;
     s16 i;
     e.ptr = p;
     for (i = 0; i < 25; i++) {
@@ -2840,7 +2813,7 @@ void fn_1_14D994(u8 *arg0, u32 arg1, int flag)
     if (flag) {
         if (lbl_1_bss_6D82C.unk_0 == 0) {
             fn_1_12AB38(d + 0x136c);
-            *(void **)&lbl_1_bss_6D82C = fn_1_D3884((u32)(d + 0x1378));
+            lbl_1_bss_6D82C.unk_0 = (u32)fn_1_D3884(d + 0x1378);
             fn_1_12AB38(d + 0x1388);
         }
         fn_1_12AB38(d + 0x138c);
@@ -2848,7 +2821,7 @@ void fn_1_14D994(u8 *arg0, u32 arg1, int flag)
         q.ptr = arg0;
         for (; j.value < 25; j.value++) {
             fn_1_14D728(p, q.ptr);
-            q.ptr += 0xa20;
+            q.ptr += 3;
             p++;
         }
         fn_1_12AB38(d + 0x1388);
@@ -2857,7 +2830,7 @@ void fn_1_14D994(u8 *arg0, u32 arg1, int flag)
         q_else = arg0;
         for (k = 0; k < 25; k++) {
             fn_1_14D728(p, q_else);
-            q_else += 0xa20;
+            q_else += 3;
             p++;
         }
         fn_1_12AB38(d + 0x1388);
@@ -2866,11 +2839,6 @@ void fn_1_14D994(u8 *arg0, u32 arg1, int flag)
 /* fzgx:end fn_1_14D994 */
 
 /* fzgx:begin fn_1_14DB48 */
-typedef struct {
-    u16 values[3];
-    u32 extra;
-} StaticDispPacket;
-
 void fn_1_14DB48(u32 *state, void *arg1, u32 arg2) {
     u32 flags = *state;
 
@@ -2880,45 +2848,38 @@ void fn_1_14DB48(u32 *state, void *arg1, u32 arg2) {
 
     {
         u8 *base = (u8 *)state + 0x10000;
-        StaticDispPacket packet;
+        PartSelection packet;
 
-        packet.extra = arg2;
-        packet.values[0] = base[0x81a4 - 0x10000];
-        packet.values[1] = base[0x81ac - 0x10000];
-        packet.values[2] = base[0x81b4 - 0x10000];
+        packet.lod_mask = arg2;
+        packet.indices[0] = base[0x81a4 - 0x10000];
+        packet.indices[1] = base[0x81ac - 0x10000];
+        packet.indices[2] = base[0x81b4 - 0x10000];
         fn_1_12AB38(lbl_1_data_45204);
-        fn_1_14D728( (Source *)(&packet), (Display *)(arg1));
+        fn_1_14D728(&packet, arg1);
         fn_1_12AB38(&lbl_1_data_45200);
     }
 }
 /* fzgx:end fn_1_14DB48 */
 
 /* fzgx:begin fn_1_14DBCC */
-typedef struct {
-    u8 pad[0x340];
-    void *field_340;
-    void *fields_344[4];
-    u8 tail[0xc];
-} Fn1_14DBCC_Item;
-
-void fn_1_14DBCC(Fn1_14DBCC_Item *arg0) {
-    Fn1_14DBCC_Item *base;
+void fn_1_14DBCC(CarPart *arg0) {
+    CarPart *base;
     s16 i;
     s16 j;
-    Fn1_14DBCC_Item *item;
+    CarPart *item;
 
     base = arg0;
     for (i = 0; (u32)i < 3; i++) {
         item = base;
         for (j = 0; j < 4; j++) {
-            if (item->fields_344[j] != 0) {
-                fn_800711A8(item->fields_344[j]);
-                item->fields_344[j] = 0;
+            if (item->unk_344[j] != 0) {
+                fn_800711A8(item->unk_344[j]);
+                item->unk_344[j] = 0;
             }
         }
-        if (base->field_340 != 0) {
-            fn_80071718(base->field_340);
-            base->field_340 = 0;
+        if (base->unk_340 != 0) {
+            fn_80071718(base->unk_340);
+            base->unk_340 = 0;
         }
         base++;
     }
@@ -4509,7 +4470,6 @@ extern int sprintf(char *s, const char *format, ...);
 extern char *strcpy(char *dst, const char *src);
 #include "rel/main_rel/game.h"
 
-extern void *fn_1_12ADA0(char *dst, void *arg);
 extern void fn_1_8019C(void *arg0);
 extern u8 __lower_map[];
 extern size_t strlen(const char *str);
@@ -5201,11 +5161,11 @@ done:
 /* fzgx:end fn_1_14FEAC */
 
 /* fzgx:begin fn_1_1502BC noprologue */
+#include "rel/main_rel/archive_load.h"
 extern int sprintf(char *s, const char *format, ...);
 extern size_t strlen(const char *str);
 extern u8 __lower_map[];
 extern void fn_1_12AB38(void *arg0);
-extern void *fn_1_12ADA0(char *dst, void *arg);
 extern void fn_1_8019C(void *arg0);
 
 struct Entry {

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/archive_load.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -4418,7 +4419,6 @@ extern void fn_1_12A2D0(s32);
 extern s32 fn_1_12A32C(char *);
 extern u32 fn_1_12A6D8(char *);
 extern void fn_1_12A734(s32 value);
-extern void fn_1_12A7C4(const char *path, Fn80294Car *car, u32 size);
 extern s32 fn_1_12A8A4(void *, void *);
 extern s32 fn_1_12A9BC(void *, void *);
 extern u32 fn_1_12AAC8(char *);
@@ -4426,9 +4426,6 @@ extern void fn_1_12AB38(void *);
 extern void fn_1_12ABB4(void *);
 extern u32 fn_1_12AC00(unsigned char *value);
 extern void *fn_1_12AC28(const char *path, u32 *arg1, u32 *arg2);
-extern Fn80294Model *fn_1_12ADA0(const char *path, void *texture);
-extern Fn80294Model *fn_1_12ADC8(const char *path, void *texture, u32 *arg2, u32 *arg3);
-extern void fn_1_14D728(s16 *ids, Fn80294Part *parts);
 extern void fn_1_14DBCC(Sig_fn_1_7F658_Item *);
 extern void * fn_1_14DD68(u32);
 extern u32 fn_1_14DDF4(u32);

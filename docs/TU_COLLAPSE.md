@@ -4216,3 +4216,27 @@ one object each across all regions. No new fragments or pool maps.
 
 Project scope changed from 554 to 551 code units and 121 to 91 noprologue
 blocks. All three regions passed 16/16 hashes and lint reported zero findings.
+
+## Selection display and model loading
+
+The Japan and PAL fragments for sel_static_disp and sel_static_disp_c
+can use the primary source for 18 and 21 functions respectively.
+`relmerge.py --share-regional --apply` checked each fragment with its
+regional MWCC profile and retained the regional object boundaries.
+The literal names changed in fn_1_1375C0 and fn_1_14EEC4. The replacement
+maps preserve the defining section and address of each literal.
+
+fn_1_14D728 reads three signed part indices per request. fn_1_14D8DC
+advances requests by 0x10 and fn_1_818BC reserves 0xA20 per vehicle for
+three 0x360 part records. The shared parts header covers both loaders
+and their clients, including the title module.
+
+The inferred reset.c / mdlload.c boundary moves to USA 0xD358C
+(Japan 0xD0A34, PAL 0xD3ABC). The two 0x24-byte wrappers following the
+last reset state accessor pass model loader results to fn_1_D3B6C,
+also used by the compressed loaders. The first direct file string
+reference remains at fn_1_D35D4. Archive and game callers use the
+returned pointers. The wrappers now express those calls in C.
+
+The project retains 551 code units. The noprologue count fell from 91 to 74.
+All three regions passed 16/16 hashes and lint reported zero findings.
