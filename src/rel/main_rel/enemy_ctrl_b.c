@@ -3,6 +3,7 @@
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
+#include "rel/main_rel/face.h"
 
 /* Race HUD image ids from 0x9420 up: the Japanese image table has one entry less ahead of them. */
 #define HUD_IMAGE(id) VERSION_SELECT(id, id, (id) - 1)
@@ -1286,6 +1287,15 @@ f32 lbl_1_data_3D56C = 160.0f;
 
 Obj_1_bss_7ACA0 lbl_1_bss_7ACA0[4];
 struct fn_1_D07E0_lbl_1_bss_7ACD0 lbl_1_bss_7ACD0;
+
+/* MWCC lays out these .bss objects in reverse definition order. */
+u32 lbl_1_bss_7ACF0;
+u32 lbl_1_bss_7ACEC;
+u32 lbl_1_bss_7ACE8;
+u8 lbl_1_bss_7ACE5;
+u8 lbl_1_bss_7ACE0[5];
+u32 lbl_1_bss_7ACDC;
+Obj_1_bss_7ACD8_Target *lbl_1_bss_7ACD8;
 
 /* fzgx:begin fn_1_C6F8C */
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */

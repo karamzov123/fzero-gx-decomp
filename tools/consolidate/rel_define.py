@@ -13,7 +13,9 @@ import units'. Run the three-region gate afterwards.
 .bss layout on GC/1.3.2 (measured; docs/TU_COLLAPSE.md, movie_module batch): objects defined before the
 code take first-reference order, `= 0` scalars first in definition order (`= {0}` arrays go to .data);
 objects defined after the code take reverse definition order. The search tries both (`zero` and the
-`tail` style, which keeps the TU's `extern` lines so codegen still sees their declared sizes).
+`tail` style, which keeps the TU's `extern` lines so codegen still sees their declared sizes). The `slot`
+style inserts the block before each top-level definition ahead of the first function, since an object's
+place among the TU's own definitions decides its offset. Objects the TU already defines must keep theirs.
 
 --apply-only: the TU already defines the objects (written by hand); check that each lies at its
 retail offset in SECTION, then do only the bookkeeping (splits, units.json, import records, donor files).
@@ -189,7 +191,12 @@ def main():
     prefixes = ['', 'static '] if sec == '.bss' else ['']
     zeros = [False, True] if sec == '.bss' else [False]
     names = [o['name'] for o in objs]
-    for style, zero, pre, pick in itertools.product(['place', 'group', 'reverse', 'tail'], zeros, prefixes, itertools.product(*[range(len(p[2])) for p in per])):
+    first_fn = re.search(r'^(?:static |asm )?\w[\w \*]*\([^;{]*\)\s*\{', text, re.M)
+    slots = [m.start() for m in re.finditer(r'^(?!extern\b|typedef\b|#|/|\s|\})[A-Za-z_][^;{(\n]*(?:=|;)', text[:first_fn.start() if first_fn else len(text)], re.M)]
+    styles = ['place', 'group', 'reverse', 'tail'] + ([('slot', at, rev) for at in slots for rev in (False, True)] if sec == '.bss' else [])
+    shift = old[0] - start if old else 0
+    own_defs = {(n, v + shift) for n, s, v, z, b in base0['defs'] if s == sec and not n.startswith('...')}
+    for style, zero, pre, pick in itertools.product(styles, zeros, prefixes, itertools.product(*[range(len(p[2])) for p in per])):
         new, defs = text, []
         for (o, lines, opts, hd), k in zip(per, pick):
             init = f' = {o["init"]}' if o['init'] is not None else ' = 0' if zero and '[' not in opts[k] else ''
@@ -204,7 +211,7 @@ def main():
             later = [p for p in per if p[0]['init'] and re.search(rf'\b{o["name"]}\b', p[0]['init']) and syms[p[0]['name']][1] < syms[o['name']][1]]
             if later and not lines and not hd:
                 fwd += f'extern {o["decl"]};\n'
-        tmpl = [i for i in incs if i not in text and '/data/' in i and any(re.search(r'\b' + t + r'\b', ' '.join(p[2][k] for p, k in zip(per, pick)))
+        tmpl = [i for i in incs if i not in text and pathlib.Path('include', re.search(r'"([^"]+)"', i)[1]).exists() and any(re.search(r'\b' + t + r'\b', ' '.join(p[2][k] for p, k in zip(per, pick))) and not re.search(r'\}\s*' + t + r'\s*;', heads + text)
                 for t in re.findall(r'^\}\s*(\w+);', pathlib.Path('include', re.search(r'"([^"]+)"', i)[1]).read_text(), re.M))]
         if style == 'place' and all(p[1] for p in per):
             for (o, lines, opts, hd), dd in zip(per, defs):
@@ -215,6 +222,10 @@ def main():
             new = new[:first] + ''.join(t + '\n' for t in tmpl) + fwd + new[first:]
         elif style == 'place':
             continue
+        elif isinstance(style, tuple):
+            # Insert the definitions before an existing top-level definition; the TU's extern lines stay.
+            _, at, rev = style
+            new = new[:at] + ''.join(t + '\n' for t in tmpl) + fwd + ''.join(defs[::-1] if rev else defs) + new[at:]
         elif style == 'tail':
             if pre or any(o['init'] for o in objs):
                 continue
@@ -238,6 +249,7 @@ def main():
         got = {n: (s, v, z) for n, s, v, z, b in sg['defs']}
         off = lambda n: syms[n][1] - start
         bad = [(n, got.get(n), hex(off(n))) for n in names if n not in got or got[n][0] != sec or got[n][1] != off(n)]
+        bad += [(n, got.get(n), hex(v)) for n, v in own_defs if n not in got or got[n][:2] != (sec, v)]
         if bad:
             reason = reason or f'layout {bad[:3]}'; continue
         stray = [k for k, v in pool.items() if v.lstrip('=+').split('+')[0] in names and k in got and got[k][0] != sec]
@@ -266,7 +278,8 @@ def main():
                 i1 = old[0] - start; ob = base0['sections'].get(sec, b'')
                 if blob[i1:i1 + len(ob)] != ob:
                     reason = reason or 'own bytes moved'; continue
-        won = (style + (' zero' if zero else ''), pre, defs); break
+        label = f'slot@{text.count(chr(10), 0, style[1]) + 1}{" reverse" if style[2] else ""}' if isinstance(style, tuple) else style
+        won = (label + (' zero' if zero else ''), pre, defs); break
     if not won:
         print(f'FAIL {tu} {sec} {lo:X}-{hi:X}: {reason}'); return 1
     print(f'OK   {tu} {sec} {lo:X}-{hi:X} {len(objs)} objects {won[0]} {won[1]}| ' + ' '.join(x.split('=')[0].strip()[:60] for x in won[2][:4]))

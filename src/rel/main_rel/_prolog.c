@@ -39,7 +39,6 @@ struct Bss58 {
     u32 unk_28;
 };
 
-extern u32 lbl_1_bss_958[2];
 extern u8 lbl_1_bss_8B3A0[];
 extern u8 lbl_1_bss_64710[];
 extern s32 lbl_1_bss_7180C;
@@ -207,6 +206,20 @@ static CardSlot s_card_slot1;
 static u32 s_prev_tick;
 u32 lbl_1_bss_54;
 u8 lbl_1_bss_58[0x20];
+/* These objects take reverse definition order. 0xA8..0x198 is the movie function table that
+   movie_module's prolog fills. */
+u32 lbl_1_bss_958[2];
+u8 lbl_1_bss_198[0x7C0];
+u32 lbl_1_bss_194, lbl_1_bss_190, lbl_1_bss_18C, lbl_1_bss_188, lbl_1_bss_184, lbl_1_bss_180;
+u32 lbl_1_bss_17C, lbl_1_bss_178, lbl_1_bss_174, lbl_1_bss_170, lbl_1_bss_16C, lbl_1_bss_168;
+u32 lbl_1_bss_164, lbl_1_bss_160, lbl_1_bss_15C, lbl_1_bss_158, lbl_1_bss_154, lbl_1_bss_150;
+u32 lbl_1_bss_14C, lbl_1_bss_148, lbl_1_bss_144, lbl_1_bss_140, lbl_1_bss_13C, lbl_1_bss_138;
+u32 lbl_1_bss_134, lbl_1_bss_130, lbl_1_bss_12C, lbl_1_bss_128, lbl_1_bss_124, lbl_1_bss_120;
+u32 lbl_1_bss_11C, lbl_1_bss_118, lbl_1_bss_114, lbl_1_bss_110, lbl_1_bss_10C, lbl_1_bss_108;
+u32 lbl_1_bss_104, lbl_1_bss_100, lbl_1_bss_FC, lbl_1_bss_F8, lbl_1_bss_F4, lbl_1_bss_F0;
+u32 lbl_1_bss_EC, lbl_1_bss_E8, lbl_1_bss_E4, lbl_1_bss_E0, lbl_1_bss_DC, lbl_1_bss_D8;
+u32 lbl_1_bss_D4, lbl_1_bss_D0, lbl_1_bss_CC, lbl_1_bss_C8, lbl_1_bss_C4, lbl_1_bss_C0;
+u32 lbl_1_bss_BC, lbl_1_bss_B8, lbl_1_bss_B4, lbl_1_bss_B0, lbl_1_bss_AC, lbl_1_bss_A8;
 static u32 s_bss_78;
 static u32 s_bss_7C;
 u8 lbl_1_bss_9C[0xC];
