@@ -1,6 +1,5 @@
 #include "types.h"
 #include "msl/math.h"
-#include "ppc_intrinsics.h"
 
 /* --- dol/ADX_CalcHdrInfoLen.c --- */
 /* --- dol/ADXCRS_Unlock.c --- */
@@ -402,34 +401,16 @@ int ADX_ScanInfoCode(signed char *buffer, int buffer_len, short *data_len) {
 
 extern f64 fn_80087E80(f32);
 
-static inline f64 fn_80046D94_refine(f64 x) {
-    f64 r;
-    r = PPC_FRSQRTE(x);
-    r = 0.5 * r * (3.0 - x * (r * r));
-    r = 0.5 * r * (3.0 - x * (r * r));
-    r = 0.5 * r * (3.0 - x * (r * r));
-    return x * r;
-}
-
 void ADX_GetCoefficient(s32 arg0, s32 arg1, short *arg2, short *arg3) {
-    volatile f32 sa; /* retail rounds each square root through a float stack slot */
-    volatile f32 sb; /* retail rounds each square root through a float stack slot */
-    volatile f32 vr; /* retail rounds each square root through a float stack slot */
     f32 v;
     f32 ang;
     f32 d;
     f32 e;
     f32 t;
     ang = (f32)fn_80087E80(6.28318548f * (f32)arg0 / (f32)arg1);
-    sa = (f32)fn_80046D94_refine(2.0);
-    d = sa - ang;
-    sb = (f32)fn_80046D94_refine(2.0);
-    e = sb - 1.0f;
-    v = (d + e) * (d - e);
-    if (v > 0.0f) {
-        vr = (f32)fn_80046D94_refine(v);
-        v = vr;
-    }
+    d = sqrtf(2.0f) - ang;
+    e = sqrtf(2.0f) - 1.0f;
+    v = sqrtf((d + e) * (d - e));
     t = (d - v) / e;
     *arg2 = 4096.0f * (2.0f * t);
     *arg3 = 4096.0f * (-t * t);
