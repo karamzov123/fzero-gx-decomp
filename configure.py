@@ -346,7 +346,7 @@ config.libs = [
 #       is the region address of the section's end, for the last unit of a module)}
 #   "split_start_for": {<VERSION>: {<section>: <symbol of this version's own symbols.txt>}} (optional:
 #       with split_next_for, the section starts at that symbol; the region has objects ahead of
-#       the first shared symbol that the USA build does not have)
+#       the first shared symbol that the USA build does not have, or lacks the USA's first objects)
 # As in dtk-template: "matching" alone is Matching (every version); with "matching_for"
 # it is MatchingFor(*matching_for). Other versions build only the units that match them,
 # from their own symbols.txt (GFZE01 names at their addresses); their splits are the
@@ -502,7 +502,7 @@ def render_version_config(units: List[Dict[str, Any]]) -> Path:
                     d, end = shared[0][1] - lo, rg_addr
                     start_at = u.get("split_start_for", {}).get(config.version, {}).get(sec)
                     if start_at is not None:
-                        if start_at not in rg_syms or rg_syms[start_at][0] != sec or rg_syms[start_at][1] >= shared[0][1]:
+                        if start_at not in rg_syms or rg_syms[start_at][0] != sec or rg_syms[start_at][1] > shared[0][1]:
                             sys.exit(f"{config.version}: {u['source']} {sec} cannot start at {start_at}")
                         d = rg_syms[start_at][1] - lo
                 else:

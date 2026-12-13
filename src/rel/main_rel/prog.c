@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 #include "dol/av_display.h"
 #include "game/pad.h"
 #include "ppc_intrinsics.h"
@@ -87,7 +88,9 @@ s32 fn_1_A6480(void);
 void fn_1_A6870(u32 *mode);
 
 u32 lbl_1_bss_6F5F0;
+#if VERSION != VERSION_JPN
 u32 lbl_1_bss_6F5F4;
+#endif
 s32 lbl_1_bss_6F600;
 static ProgScan lbl_1_bss_6F5F8;
 ProgScan *lbl_1_data_341B8 = &lbl_1_bss_6F5F8;
@@ -144,6 +147,75 @@ void fn_1_A5EFC(void) {
     }
 }
 
+#if VERSION == VERSION_JPN
+static char s_display_in[] = "\203v\203\215\203O\203\214\203b\203V\203u\203\202\201[\203h\202\305";
+static char s_prog_question[] = "\225\\[\202\320\202\345\202\244]\216\246[\202\266]\202\265\202\334\202\267\202\251\201H";
+static char s_yes[] = "\202\315\202\242";
+static char s_no[] = "\202\242\202\242\202\246";
+static char s_cursor_yes[] = "[\201@\201@]";
+static char s_cursor_no[] = "[\201@\201@\201@]";
+static char s_set_to[] = "\211\346[\202\252]\226\312[\202\337\202\361 ]\225\\[\202\320\202\345\202\244]\216\246[\202\266]\203\202\201[\203h\202\315";
+static char s_prog_mode[] = "\203v\203\215\203O\203\214\203b\203V\203u\203\202\201[\203h\202\311";
+static char s_interlace[] = "\203C\203\223\203^\201[\203\214\201[\203X\203\202\201[\203h\202\311";
+static char s_was_set[] = "\203Z\203b\203g\202\263\202\352\202\334\202\265\202\275\201B";
+/* The English wording: in the retail data, but nothing shows it. */
+static char s_display_in_english[] = "Would you like to display in";
+static char s_prog_question_english[] = "progressive scan mode?";
+static char s_yes_english[] = "Yes";
+static char s_no_english[] = "No";
+static char s_cursor_yes_english[] = "<     >";
+static char s_cursor_no_english[] = "<    >";
+static char s_set_to_english[] = "Screen display has been set to";
+static char s_prog_mode_english[] = "progressive scan mode.";
+static char s_interlace_english[] = "interlace mode.";
+
+void fn_1_A5F44(void) {
+    ProgColor color;
+
+    fn_1_49410();
+    fn_1_494DC(42);
+    fn_1_495B0(0x80000000);
+    fn_1_4965C(0);
+    color = (ProgColor){0xFF, 0xFF, 0xFF, 0x00};
+    fn_1_49514(&color);
+    fn_1_4954C(0.1f);
+    fn_1_495C8(9);
+    switch (lbl_1_data_341B8->state) {
+    case 0:
+        fn_1_496FC(320.0f, 184.0f);
+        fn_1_4AF10(s_display_in);
+        fn_1_496FC(320.0f, 221.0f);
+        fn_1_4AF10(s_prog_question);
+        fn_1_496FC(256.0f, 258.0f);
+        fn_1_4AF10(s_yes);
+        if ((s32)lbl_1_data_341B8->progressive == 1) {
+            fn_1_496FC(256.0f, 258.0f);
+            fn_1_4A0D8(s_cursor_yes);
+        }
+        fn_1_496FC(384.0f, 258.0f);
+        fn_1_4AF10(s_no);
+        if ((s32)lbl_1_data_341B8->progressive != 1) {
+            fn_1_496FC(384.0f, 258.0f);
+            fn_1_4A0D8(s_cursor_no);
+        }
+        break;
+    case 4:
+        fn_1_496FC(320.0f, 184.0f);
+        fn_1_4AF10(s_set_to);
+        fn_1_496FC(320.0f, 258.0f);
+        fn_1_4AF10(s_was_set);
+        fn_1_496FC(320.0f, 221.0f);
+        if ((s32)lbl_1_data_341B8->progressive == 1) {
+            fn_1_4AF10(s_prog_mode);
+        } else {
+            fn_1_4AF10(s_interlace);
+        }
+        break;
+    case 1:
+        return;
+    }
+}
+#else
 void fn_1_A5F44(void) {
     char *displayIn[6] = {"Would you like to display in", "", "", "", "",
                           "\203v\203\215\203O\203\214\203b\203V\203u\203\202\201[\203h\202\305"};
@@ -208,12 +280,17 @@ void fn_1_A5F44(void) {
         return;
     }
 }
+#endif
 
 s32 fn_1_A6480(void) {
     s32 buttonA;
+#if VERSION == VERSION_JPN /* Japan's code keeps start and buttonB in each other's registers */
+    s32 start;
+    s32 buttonB;
+#else
     s32 buttonB;
     s32 start;
-    s8 state;
+#endif
 
     buttonA = 1;
     if (!PAD_BIT(lbl_1_bss_D58.down, 0) && !PAD_BIT(lbl_1_bss_D58.unk_A, 0)) {
@@ -224,10 +301,11 @@ s32 fn_1_A6480(void) {
         buttonB = 0;
     }
     start = PAD_BIT(lbl_1_bss_D58.down, 8);
-    state = lbl_1_data_341B8->state;
-    switch (state) {
+    switch (lbl_1_data_341B8->state) {
     case 0:
+#if VERSION != VERSION_JPN
         fn_8006CE1C(0.0f);
+#endif
         if (((u32)PPC_CNTLZW(((-2147483647 - 1) - OSGetResetCode())) >> 5) != 0) {
             lbl_1_data_341B8->state = 2;
         } else {
@@ -264,6 +342,7 @@ s32 fn_1_A6480(void) {
             return 1;
         }
         break;
+#if VERSION != VERSION_JPN
     case 5:
         if (fn_1_4C10() == 0) {
             lbl_1_data_341B8->state = 0;
@@ -271,6 +350,7 @@ s32 fn_1_A6480(void) {
             lbl_1_data_341B8->timer = 600;
         }
         break;
+#endif
     }
     return 0;
 }
@@ -279,7 +359,9 @@ s32 fn_1_A6480(void) {
 s32 fn_1_A66FC(s32 value) {
     s32 result;
 
+#if VERSION != VERSION_JPN
     lbl_1_bss_6F5F4 = value;
+#endif
     if (((u32)PPC_CNTLZW(((-2147483647 - 1) - OSGetResetCode())) >> 5) != 0) {
         if (OSGetProgressiveMode() != 0) {
             result = 1;
@@ -356,7 +438,7 @@ void fn_1_A6870(u32 *mode) {
         *lbl_801A6CF4 = GXMpal480IntDf;
         break;
     default:
-        OSPanic("prog.c", 557, "init_system: invalid TV format\n");
+        OSPanic("prog.c", VERSION_SELECT(557, 650, 573), "init_system: invalid TV format\n");
         break;
     }
 
@@ -455,6 +537,7 @@ u32 fn_1_A6F1C(void) {
     return lbl_1_bss_6F5F0;
 }
 
+#if VERSION != VERSION_JPN
 s32 fn_1_A6F2C(void) {
     s32 result = 0;
     s8 state;
@@ -485,3 +568,4 @@ void fn_1_A6FA0(void) {
     fn_1_4A00(0, 0x3c, lbl_1_bss_6F5F4);
     lbl_1_data_341B8->state = 5;
 }
+#endif
