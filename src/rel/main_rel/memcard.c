@@ -10496,7 +10496,7 @@ typedef void (*MemcardChannelFunc)(fn_1_B4AC0_Channel *);
 #define MC_ALL_PADS (*(GamePad *)&lbl_1_bss_D58) /* every port's buttons ORed */
 
 /* Puts `val`, rotated left by `rot`, into bits mb..me of `reg`.
- * REVIEW NOTE: the __rlwimi intrinsic is a reconstruction, like PAD_BIT in game/pad.h. Retail inserts each field into a
+ * WARNING: compiler-diff device, not original code. Super Monkey Ball's game code uses no such intrinsic. Retail inserts each field into a
  * fresh zero that plain masks fold away and that bit-field stores share between the two arms; GXTev.c's register
  * field macro is built on the same intrinsic. No retail name proves it. */
 #ifdef __MWERKS__
