@@ -14857,10 +14857,23 @@
       "fn_5_3FF0"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZJ01": {
+        ".text": "0x3FD0",
+        ".data": "0x1792",
+        ".bss": "0xBB8"
+      },
+      "GFZP01": {
+        ".text": "0x4114",
+        ".rodata": "0xF0",
+        ".data": "0x17FA",
+        ".bss": "0xBBC"
+      }
+    }
   },
   {
     "module": "movie_module",
@@ -15728,12 +15741,25 @@
       "fn_4_A82C"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/2.5",
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ]
+    ],
+    "split_next_for": {
+      "GFZJ01": {
+        ".text": "fn_4_AB30",
+        ".rodata": "lbl_4_rodata_410",
+        ".data": "lbl_4_data_2F00"
+      },
+      "GFZP01": {
+        ".text": "fn_4_AB30",
+        ".rodata": "lbl_4_rodata_410",
+        ".data": "lbl_4_data_2F00",
+        ".bss": "lbl_4_bss_5628"
+      }
+    }
   },
   {
     "module": "option",
@@ -15782,12 +15808,26 @@
       "fn_4_D878"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ]
+    ],
+    "split_next_for": {
+      "GFZJ01": {
+        ".text": "0xE1E0",
+        ".rodata": "0xC1C",
+        ".data": "0x1AD8",
+        ".bss": "0x5686"
+      },
+      "GFZP01": {
+        ".text": "0xE6B0",
+        ".rodata": "0x1114",
+        ".data": "0x6FEC",
+        ".bss": "0x5696"
+      }
+    }
   },
   {
     "module": "pilotpoint",
@@ -16406,12 +16446,24 @@
       "fn_7_4094"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": null,
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ]
+    ],
+    "split_next_for": {
+      "GFZJ01": {
+        ".text": "fn_7_4108",
+        ".rodata": "0x460",
+        ".data": "lbl_7_data_13FE0"
+      },
+      "GFZP01": {
+        ".text": "fn_7_4108",
+        ".rodata": "lbl_7_rodata_780",
+        ".data": "lbl_7_data_13FE0"
+      }
+    }
   },
   {
     "module": "story",
@@ -16426,9 +16478,17 @@
       "fn_7_4FD0"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZP01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": null,
-    "extra_cflags": []
+    "extra_cflags": [],
+    "split_next_for": {
+      "GFZJ01": {
+        ".text": "0x6334",
+        ".rodata": "0x490",
+        ".data": "0x143EC",
+        ".bss": "0x1A59"
+      }
+    }
   },
   {
     "module": "title",

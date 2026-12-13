@@ -7,6 +7,7 @@
 #include "dolphin/types.h"
 #include "dolphin/hw_regs.h"
 #include "game/vec3.h"
+#include "game/flag_bit.h"
 #include "psvec.h"
 #include "psvec_sub_vec3.h"
 #include "mathutil.h"
@@ -6507,7 +6508,7 @@ void fn_1_19AE0(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg *seg, Vec3 *scale, Ctx *ct
             }
         }
     }
-    if (in && above && !((hit >> 29) & 1)) {
+    if (in && above && !FLAG_BIT(hit, 29)) {
         seen |= 0x20000000;
         if (up->flags == 0) {
             hit = 0x20000000;
@@ -6528,20 +6529,20 @@ void fn_1_19AE0(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg *seg, Vec3 *scale, Ctx *ct
         }
     }
     if (hit != 0) {
-        if ((hit << 6 >> 31)) {
+        if (FLAG_BIT(hit, 25)) {
             c = down;
         } else {
             c = up;
         }
         psvec_sub_scale_add(&p0, &p1, t, &delta, &pt);
         if (__fabsf(pt.x) <= w ||
-            (!((hit >> 25) & 1) && (arg2 & 0x02000000) && in &&
+            (!FLAG_BIT(hit, 25) && (arg2 & 0x02000000) && in &&
              ((pt.x > 0.0f && (seg->unk_0 & 0x800) &&
                coli_bit(ctx->unk_4->unk_3C[ctx->unk_0->unk_0], 1)) ||
               (pt.x <= 0.0f && (seg->unk_0 & 0x400) &&
                coli_bit(ctx->unk_4->unk_3C[ctx->unk_0->unk_0], 0))))) {
             psvec_sub_scale_add(arg0, arg1, t, &delta, &c->point);
-            if ((hit >> 25) & 1) {
+            if (FLAG_BIT(hit, 25)) {
                 c->normal.x = -lbl_801A6D00[1];
                 c->normal.y = -lbl_801A6D00[5];
                 c->normal.z = -lbl_801A6D00[9];
@@ -6576,7 +6577,7 @@ void fn_1_19AE0(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg *seg, Vec3 *scale, Ctx *ct
             hit = 0;
             seen = 0;
         }
-        if ((hit >> 25) & 1) {
+        if (FLAG_BIT(hit, 25)) {
             hit = 0;
             rail = 0;
         }
@@ -6600,7 +6601,7 @@ void fn_1_19AE0(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg *seg, Vec3 *scale, Ctx *ct
         }
         if (-w >= p0.x) rail &= 0x7FFFFFFF;
         if (right) {
-            if (fn_1_192E8((void *)arg0, (void *)arg1, (void *)&p0, (void *)&p1, (void *)seg, (void *)&scale->x, (void *)ctx, id, (void *)&rail, !((hit >> 29) & 1), 1.0f)) {
+            if (fn_1_192E8((void *)arg0, (void *)arg1, (void *)&p0, (void *)&p1, (void *)seg, (void *)&scale->x, (void *)ctx, id, (void *)&rail, !FLAG_BIT(hit, 29), 1.0f)) {
                 hit |= 0x80000000;
             }
         }
@@ -6630,7 +6631,7 @@ void fn_1_19AE0(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg *seg, Vec3 *scale, Ctx *ct
         }
         if (w <= p0.x) rail &= ~0x40000000;
         if (left) {
-            if (fn_1_192E8((void *)arg0, (void *)arg1, (void *)&p0, (void *)&p1, (void *)seg, (void *)&scale->x, (void *)ctx, id, (void *)&rail, !((hit >> 29) & 1), -1.0f)) {
+            if (fn_1_192E8((void *)arg0, (void *)arg1, (void *)&p0, (void *)&p1, (void *)seg, (void *)&scale->x, (void *)ctx, id, (void *)&rail, !FLAG_BIT(hit, 29), -1.0f)) {
                 hit |= 0x40000000;
             }
         }
@@ -6642,8 +6643,8 @@ void fn_1_19AE0(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg *seg, Vec3 *scale, Ctx *ct
         }
     }
     if ((arg2 & 0x01000000) && fn_1_7B054() == 0x26 && hit == 0) {
-        if (!((rail >> 29) & 1) && p0.x > 0.0f) fn_1_1ACC0((void *)arg0, (void *)arg1, (void *)seg, (void *)scale, p0.x);
-        if (!(rail >> 31) && p0.x <= 0.0f) fn_1_1ACC0((void *)arg0, (void *)arg1, (void *)seg, (void *)scale, p0.x);
+        if (!FLAG_BIT(rail, 29) && p0.x > 0.0f) fn_1_1ACC0((void *)arg0, (void *)arg1, (void *)seg, (void *)scale, p0.x);
+        if (!FLAG_BIT(rail, 31) && p0.x <= 0.0f) fn_1_1ACC0((void *)arg0, (void *)arg1, (void *)seg, (void *)scale, p0.x);
     }
     if (((rail | hit) & ~0x1FFFFFFFU) == ~0x1FFFFFFFU && (arg2 & 0x01000004) == 0x01000004 &&
         lbl_801A66CC->state.segment == 0x6B && fn_1_7B054() == 1) {
@@ -6681,14 +6682,14 @@ void fn_1_19AE0(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg *seg, Vec3 *scale, Ctx *ct
         u32 seen2 = seen & ~0x02000000;
         ctx->unk_0->unk_1C[ctx->unk_0->unk_0] = seg;
         ctx->unk_0->unk_2C[ctx->unk_0->unk_0] = scale->x;
-        ctx->unk_0->unk_3C[ctx->unk_0->unk_0] = seg->unk_0 | (((hit >> 25) & 1) ? 4 : 0);
+        ctx->unk_0->unk_3C[ctx->unk_0->unk_0] = seg->unk_0 | (FLAG_BIT(hit, 25) ? 4 : 0);
         if (rail != 0 || hit2 != 0 || seen2 != 0) {
             ctx->unk_0->unk_3C[ctx->unk_0->unk_0] |= seen2 | (rail | hit2) | 0x10000000;
         }
-        if (hit2 >> 31) {
+        if (FLAG_BIT(hit2, 31)) {
             ctx->unk_0->unk_3C[ctx->unk_0->unk_0] &= ~0xC000;
             ctx->unk_0->unk_3C[ctx->unk_0->unk_0] |= 0x8000;
-        } else if ((hit2 >> 30) & 1) {
+        } else if (FLAG_BIT(hit2, 30)) {
             ctx->unk_0->unk_3C[ctx->unk_0->unk_0] &= ~0xC000;
             ctx->unk_0->unk_3C[ctx->unk_0->unk_0] |= 0x4000;
         }
@@ -7078,7 +7079,7 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
             }
         }
     }
-    if (in && above && !((hit >> 29) & 1)) {
+    if (in && above && !FLAG_BIT(hit, 29)) {
         seen |= 0x20000000;
         if (up->flags == 0) {
             hit = 0x20000000;
@@ -7101,20 +7102,20 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
     if (hit != 0) {
         ColiContact *c;
 
-        if ((hit << 6 >> 31)) {
+        if (FLAG_BIT(hit, 25)) {
             c = down;
         } else {
             c = up;
         }
         psvec_sub_scale_add(&p0, &p1, t, &delta, &pt);
         if (PPC_FABS(pt.x) <= 0.5 ||
-            (!((hit >> 25) & 1) && (arg2 & 0x02000000) && in &&
+            (!FLAG_BIT(hit, 25) && (arg2 & 0x02000000) && in &&
              ((pt.x > 0.0f && (seg->unk_0 & 0x800) &&
                coli_bit(ctx->unk_4->unk_3C[ctx->unk_0->unk_0], 1)) ||
               (pt.x <= 0.0f && (seg->unk_0 & 0x400) &&
                coli_bit(ctx->unk_4->unk_3C[ctx->unk_0->unk_0], 0))))) {
             psvec_sub_scale_add(arg0, arg1, t, &delta, &c->point);
-            if ((hit >> 25) & 1) {
+            if (FLAG_BIT(hit, 25)) {
                 zero = 0.0f;
                 c->normal.x = -lbl_801A6D00[1];
                 c->normal.y = -lbl_801A6D00[5];
@@ -7151,7 +7152,7 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
             hit = 0;
             seen = 0;
         }
-        if ((hit >> 25) & 1) {
+        if (FLAG_BIT(hit, 25)) {
             hit = 0;
             rail = 0;
         }
@@ -7168,7 +7169,7 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
         p1.y -= lift;
         if (-0.5f >= p0.x) rail &= 0x7FFFFFFF;
         if (right) {
-            if (fn_1_192E8((void *)arg0, (void *)arg1, (void *)&p0, (void *)&p1, (void *)seg, (void *)&scale->x, (void *)ctx, id, (void *)&rail, !((hit >> 29) & 1), 1.0f)) {
+            if (fn_1_192E8((void *)arg0, (void *)arg1, (void *)&p0, (void *)&p1, (void *)seg, (void *)&scale->x, (void *)ctx, id, (void *)&rail, !FLAG_BIT(hit, 29), 1.0f)) {
                 hit |= 0x80000000;
             }
         }
@@ -7185,7 +7186,7 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
         p1.y -= lift2;
         if (0.5f <= p0.x) rail &= ~0x40000000;
         if (left) {
-            if (fn_1_192E8((void *)arg0, (void *)arg1, (void *)&p0, (void *)&p1, (void *)seg, (void *)&scale->x, (void *)ctx, id, (void *)&rail, !((hit >> 29) & 1), -1.0f)) {
+            if (fn_1_192E8((void *)arg0, (void *)arg1, (void *)&p0, (void *)&p1, (void *)seg, (void *)&scale->x, (void *)ctx, id, (void *)&rail, !FLAG_BIT(hit, 29), -1.0f)) {
                 hit |= 0x40000000;
             }
         }
@@ -7196,14 +7197,14 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
         u32 seen2 = seen & ~0x02000000;
         ctx->unk_0->unk_1C[ctx->unk_0->unk_0] = seg;
         ctx->unk_0->unk_2C[ctx->unk_0->unk_0] = scale->x;
-        ctx->unk_0->unk_3C[ctx->unk_0->unk_0] = seg->unk_0 | (((hit >> 25) & 1) ? 4 : 0);
+        ctx->unk_0->unk_3C[ctx->unk_0->unk_0] = seg->unk_0 | (FLAG_BIT(hit, 25) ? 4 : 0);
         if (rail != 0 || hit2 != 0 || seen2 != 0) {
             ctx->unk_0->unk_3C[ctx->unk_0->unk_0] |= seen2 | (rail | hit2) | 0x10000000;
         }
-        if (hit2 >> 31) {
+        if (FLAG_BIT(hit2, 31)) {
             ctx->unk_0->unk_3C[ctx->unk_0->unk_0] &= ~0xC000;
             ctx->unk_0->unk_3C[ctx->unk_0->unk_0] |= 0x8000;
-        } else if ((hit2 >> 30) & 1) {
+        } else if (FLAG_BIT(hit2, 30)) {
             ctx->unk_0->unk_3C[ctx->unk_0->unk_0] &= ~0xC000;
             ctx->unk_0->unk_3C[ctx->unk_0->unk_0] |= 0x4000;
         }
@@ -7369,9 +7370,6 @@ static inline f32 fn_1_1C0D0_last(fn_1_1C0D0_Wall *wall)
     return wall->unk_30;
 }
 
-/* WARNING: compiler-diff device, not original code: the eight __rlwinm(hit, ...) bit tests. Retail
- * extracts the bit at every site; `(hit >> 29) & 1` or `hit & 0x20000000` matches at any one site alone, but two or
- * more natural sites turn into rlwinm. mask tests (2 words and up, 580 for all eight). */
 void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
     fn_1_1C0D0_Ctx *ctx, void *arg6, int id, f32 arg8)
 {
@@ -7493,7 +7491,7 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
         }
     }
 
-    if (ok && below && !PPC_RLWINM(hit, 3, 31, 31)) {
+    if (ok && below && !FLAG_BIT(hit, 29)) {
         seen |= 0x20000000;
         if (contact1->flags == 0) {
             hit = 0x20000000;
@@ -7517,7 +7515,7 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
     }
 
     if (hit != 0) {
-        if (PPC_RLWINM(hit, 7, 31, 31)) {
+        if (FLAG_BIT(hit, 25)) {
             contact = contact0;
         } else {
             contact = contact1;
@@ -7526,7 +7524,7 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
         inside = PPC_FABS(p.x) <= 0.5;
         if (inside ||
             (ok &&
-             ((!use_own && !PPC_RLWINM(hit, 7, 31, 31) && (flags & 0x02000000) &&
+             ((!use_own && !FLAG_BIT(hit, 25) && (flags & 0x02000000) &&
                ((p.x > 0.0f && right && coli_bit(ctx->unk_4->unk_3C[ctx->unk_0->unk_0], 1)) ||
                 (p.x <= 0.0f && left && coli_bit(ctx->unk_4->unk_3C[ctx->unk_0->unk_0], 0)))) ||
               (use_own &&
@@ -7549,7 +7547,7 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
                     }
                 }
             }
-            if (PPC_RLWINM(hit, 7, 31, 31)) {
+            if (FLAG_BIT(hit, 25)) {
                 contact->normal.x = -lbl_801A6D00[1];
                 contact->normal.y = -lbl_801A6D00[5];
                 contact->normal.z = -lbl_801A6D00[9];
@@ -7591,7 +7589,7 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
             hit = 0;
             seen = 0;
         }
-        if (PPC_RLWINM(hit, 7, 31, 31)) {
+        if (FLAG_BIT(hit, 25)) {
             hit = 0;
             mask = 0;
         }
@@ -7620,7 +7618,7 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
         if (-0.5f >= pa.x) {
             mask &= ~0x80000000;
         }
-        if (fn_1_192E8((void *)a, (void *)b, (void *)&pa, (void *)&pb, (void *)wall, (void *)scale, (void *)ctx, id, (void *)&mask, !PPC_RLWINM(hit, 3, 31, 31), 1.0f)) {
+        if (fn_1_192E8((void *)a, (void *)b, (void *)&pa, (void *)&pb, (void *)wall, (void *)scale, (void *)ctx, id, (void *)&mask, !FLAG_BIT(hit, 29), 1.0f)) {
             hit |= 0x80000000;
         }
         lbl_8006DB30();
@@ -7649,7 +7647,7 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
         if (0.5f <= pa.x) {
             mask &= ~0x40000000;
         }
-        if (fn_1_192E8((void *)a, (void *)b, (void *)&pa, (void *)&pb, (void *)wall, (void *)scale, (void *)ctx, id, (void *)&mask, !PPC_RLWINM(hit, 3, 31, 31), -1.0f)) {
+        if (fn_1_192E8((void *)a, (void *)b, (void *)&pa, (void *)&pb, (void *)wall, (void *)scale, (void *)ctx, id, (void *)&mask, !FLAG_BIT(hit, 29), -1.0f)) {
             hit |= 0x40000000;
         }
         lbl_8006DB30();
@@ -7660,7 +7658,7 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
         seen_rest = seen & ~0x02000000;
         ctx->unk_0->unk_1C[ctx->unk_0->unk_0] = wall;
         ctx->unk_0->unk_2C[ctx->unk_0->unk_0] = scale[0];
-        ctx->unk_0->unk_3C[ctx->unk_0->unk_0] = wall->unk_0 | (PPC_RLWINM(hit, 7, 31, 31) ? 4 : 0);
+        ctx->unk_0->unk_3C[ctx->unk_0->unk_0] = wall->unk_0 | (FLAG_BIT(hit, 25) ? 4 : 0);
         if (mask != 0 || hit_rest != 0 || seen_rest != 0) {
             ctx->unk_0->unk_3C[ctx->unk_0->unk_0] |= seen_rest | (mask | hit_rest) | 0x10000000;
         }
@@ -7835,7 +7833,7 @@ void fn_1_1D0CC(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment *arg3, Vec3 *arg4, Col
                 crossed |= 0x20000000;
                 if (second->flags == 0 || t < second->t) found = 0x20000000;
             }
-            if (test2 && !ok[0] && !((found >> 29) & 1)) {
+            if (test2 && !ok[0] && !FLAG_BIT(found, 29)) {
                 t = -(b - root) / a;
                 if (0.0f <= t && t <= 1.0f && finite(t)) {
                     crossed |= 0x02000000;
@@ -7844,7 +7842,7 @@ void fn_1_1D0CC(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment *arg3, Vec3 *arg4, Col
             }
         }
     }
-    if (ok[0] && inside && !((found >> 29) & 1) && (arg2 & 0x02000000)) {
+    if (ok[0] && inside && !FLAG_BIT(found, 29) && (arg2 & 0x02000000)) {
         crossed |= 0x20000000;
         if (second->flags == 0) {
             found = 0x20000000;
@@ -7860,10 +7858,10 @@ void fn_1_1D0CC(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment *arg3, Vec3 *arg4, Col
             t = 0.0f;
         }
     }
-    if (((found >> 29) & 1) && !bit0 && (arg2 & 0x04000000) && !out) found &= ~0x20000000;
+    if (FLAG_BIT(found, 29) && !bit0 && (arg2 & 0x04000000) && !out) found &= ~0x20000000;
     if (found != 0) {
         psvec_scale_add(&v1, &d, t, &p);
-        if ((found >> 25) & 1) {
+        if (FLAG_BIT(found, 25)) {
             sign = -sign;
             bit0 = !bit0;
             mask = 0;
@@ -7929,7 +7927,7 @@ void fn_1_1D0CC(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment *arg3, Vec3 *arg4, Col
         u32 rest = crossed & ~0x02000000;
         arg5->unk_0->unk_1C[arg5->unk_0->unk_0] = arg3;
         arg5->unk_0->unk_2C[arg5->unk_0->unk_0] = arg4->x;
-        arg5->unk_0->unk_3C[arg5->unk_0->unk_0] = arg3->unk_0 | (((crossed >> 25) & 1) ? 4 : 0);
+        arg5->unk_0->unk_3C[arg5->unk_0->unk_0] = arg3->unk_0 | (FLAG_BIT(crossed, 25) ? 4 : 0);
         if (mask != 0 || found != 0 || rest != 0) {
             arg5->unk_0->unk_3C[arg5->unk_0->unk_0] |= 0xF0000000;
         }
@@ -8580,7 +8578,7 @@ void fn_1_1EBD4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment *seg, Vec3 *scale, Ctx
     }
     if (!(seg->unk_0 & 1)) {
         any = 0;
-        if ((edge >> 31) || ((edge >> 30) & 1) || (((edge >> 29) & 1) && ((edge >> 28) & 1))) any = 1;
+        if (FLAG_BIT(edge, 31) || FLAG_BIT(edge, 30) || (FLAG_BIT(edge, 29) && FLAG_BIT(edge, 28))) any = 1;
         if (any || hits != 0) {
             outer = 0xF0000000;
         } else {
