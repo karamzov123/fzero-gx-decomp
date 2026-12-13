@@ -1,3 +1,4 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/spline.h"
@@ -270,6 +271,8 @@ extern void GXBegin(u32, u32, u32);
 extern void lbl_8006DC20(void);
 
 
+#include "mathutil_vec_distance_sq.h"
+
 typedef struct {
     u32 flags;
     u32 mask;
@@ -289,56 +292,23 @@ typedef struct {
     u32 image;
 } DrawList;
 
-/* The early return exits both visibility loops without an extra branch. */
-static inline void visibility(u8 *selected, DrawList *list, Vec3 *pos) {
-    s32 count;
-    /* WARNING: compiler-diff device, not original code */
-    /* Scalarized index and explicit cursor preserve distinct register homes. */
-    struct { s32 value; } j;
-    s32 i;
-    u8 *scan;
-    DrawRecord *record;
-    Vec3 *origin;
-    f32 dx, dy, dz;
-    count = fn_1_58C4();
-    for (i = 0; i < count; i++) {
-        fn_1_5948(i);
-        lbl_8006DCA4();
-        fn_1_681C((u8)i, pos);
-        for (scan = (u8 *)list, j.value = 0; j.value < list->count; scan += 4, j.value++) {
-            record = *(DrawRecord **)(scan + 4);
-            if ((record->mask == -1U || (record->mask & lbl_1_data_2A7E0.unk_50)) &&
-                (record->flags & lbl_1_data_2A7E0.unk_4C)) {
-                origin = &record->origin;
-                dx = pos->x;
-                dx = dx - origin->x;
-                dy = pos->y - origin->y;
-                dz = pos->z - origin->z;
-                if ((f32)(dx * dx) + dy * dy + dz * dz < (490000.0f) &&
-                    fn_1_54E34(origin, (20.0f))) {
-                    *selected = 0;
-                    return;
-                }
-            }
-        }
-    }
-}
-
 #include "dolphin/GXVert.h"
 
 void fn_1_FAB40(void) {
+    s32 view;
     Vec3 vertices[4];
     f32 matrix[12];
     Vec3 pos;
     Sig_fn_8006F900_Fn8006F900Data transformed;
     Vec3 center;
     Obj_1_data_2A7E0_At3C *obj;
-    /* WARNING: compiler-diff device, not original code */
-    struct { u8 value; } selected;
+    u8 selected;
     s32 count;
     DrawList *list;
     s32 j;
+    DrawRecord *record;
     DrawRecord *record_2;
+    s32 slot;
     u8 *indices;
     Vec3 *points;
     /* Unsigned address induction, with the retail signed loop comparison. */
@@ -352,9 +322,25 @@ void fn_1_FAB40(void) {
         return;
     if (fn_1_3F0C8() == 45)
         return;
-    selected.value = 1;
-    visibility(&selected.value, list, &pos);
-    fn_1_76BD0(obj->unk_16C, selected.value);
+    selected = 1;
+    count = fn_1_58C4();
+    for (view = 0; view < count; view++) {
+        fn_1_5948(view);
+        lbl_8006DCA4();
+        fn_1_681C((u8)view, &pos);
+        for (slot = 0; slot < list->count; slot++) {
+            record = list->records[slot];
+            if ((record->mask == -1U || (record->mask & lbl_1_data_2A7E0.unk_50)) &&
+                (record->flags & lbl_1_data_2A7E0.unk_4C)) {
+                if (mathutil_vec_distance_sq(&pos, &record->origin) < 490000.0f && fn_1_54E34(&record->origin, 20.0f)) {
+                    selected = 0;
+                    goto done;
+                }
+            }
+        }
+    }
+done:
+    fn_1_76BD0(obj->unk_16C, selected);
     count = fn_1_58C4();
     for (i = 0; (s32)i < count; i++) {
         fn_1_5948(i);
