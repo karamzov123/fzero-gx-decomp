@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "version.h"
 #include "dolphin/gx.h"
 
 struct Mtx44Struct {
@@ -57,6 +58,8 @@ typedef struct {
     s8 unk0A;
 } RecC;
 
+#define SPACE_WIDTH VERSION_SELECT(8.0, 8.0, 12.0)
+
 extern u32 lbl_801A6D00[2];
 FontGlyph lbl_8015B940[128];
 
@@ -70,7 +73,9 @@ s32 (*lbl_801A66DC)(void);
 u8 lbl_801A66DB;
 u8 lbl_801A66DA;
 u8 lbl_801A66D9;
+#if VERSION != VERSION_JPN
 u8 lbl_801A66D8;
+#endif
 
 extern u32 GXLoadPosMtxImm(u32, u32);
 extern u32 GXSetTevColor(u32, GXColor);
@@ -128,11 +133,18 @@ void fn_80006914(void (*arg0)(void));
 void fn_8000691C(void);
 void fn_80006AEC(s32 (*arg0)(void));
 
+#if VERSION == VERSION_JPN
+char *lbl_80121F1C[2] = {
+    "The Disc Cover is open.",
+    "If you continue to play the game, please close the Disc Cover.",
+};
+#else
 char *lbl_80121F1C[3] = {
     "The Disc Cover is open.",
     "If you want to continue the game,",
     "please close the Disc Cover.",
 };
+#endif
 
 char *lbl_801A63D8[2] = {
     "Please insert",
@@ -152,6 +164,73 @@ char *lbl_80121FC8[5] = {
     "for more information.",
 };
 
+#if VERSION == VERSION_JPN
+char *lbl_80122030[6] = {
+    "An error has occurred.",
+    "",
+    "Press the POWER Button to turn off",
+    "the Nintendo GameCube.",
+    "",
+    "Follow the instructions in the Instruction Booklet.",
+};
+
+char *lbl_801A63EC[1] = {
+    "Now reading Game Disc.",
+};
+
+/* Shift-JIS text, used when the console font is Japanese. */
+char *discCoverOpenJapanese[3] = {
+    "\x83\x66\x83\x42\x83\x58\x83\x4e\x83\x4a\x83\x6f\x81\x5b\x82\xaa\x8a\x4a\x82\xa2\x82\xc4\x82\xa2\x82\xdc\x82\xb7\x81\x42", /* The Disc Cover is open. */
+    "\x83\x51\x81\x5b\x83\x80\x82\xf0\x91\xb1\x82\xaf\x82\xe9\x8f\xea\x8d\x87\x82\xcd\x81\x41", /* If you want to continue the game, */
+    "\x83\x66\x83\x42\x83\x58\x83\x4e\x83\x4a\x83\x6f\x81\x5b\x82\xf0\x95\xc2\x82\xdf\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2\x81\x42", /* please close the Disc Cover. */
+};
+
+char *insertDiscJapanese[2] = {
+    "\x82\x65\x81\x7c\x82\x79\x82\x64\x82\x71\x82\x6e\x81\x40\x82\x66\x82\x77\x82\xcc", /* the F-ZERO GX */
+    "\x83\x66\x83\x42\x83\x58\x83\x4e\x82\xf0\x83\x5a\x83\x62\x83\x67\x82\xb5\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2\x81\x42", /* Please insert the disc. */
+};
+
+char *wrongDiscJapanese[2] = {
+    "\x82\x65\x81\x7c\x82\x79\x82\x64\x82\x71\x82\x6e\x81\x40\x82\x66\x82\x77\x82\xcc", /* the F-ZERO GX */
+    "\x83\x66\x83\x42\x83\x58\x83\x4e\x82\xf0\x83\x5a\x83\x62\x83\x67\x82\xb5\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2\x81\x42", /* Please insert the disc. */
+};
+
+char *discReadErrorJapanese[4] = {
+    "\x83\x66\x83\x42\x83\x58\x83\x4e\x82\xf0\x93\xc7\x82\xdf\x82\xdc\x82\xb9\x82\xf1\x82\xc5\x82\xb5\x82\xbd\x81\x42", /* The disc could not be read. */
+    "",
+    "\x82\xad\x82\xed\x82\xb5\x82\xad\x82\xcd\x81\x41\x96\x7b\x91\xcc\x82\xcc\x8e\xe6\x88\xb5\x90\xe0\x96\xbe\x8f\x91\x82\xf0", /* For details, the console Instruction Booklet */
+    "\x82\xa8\x93\xc7\x82\xdd\x82\xad\x82\xbe\x82\xb3\x82\xa2\x81\x42", /* please read. */
+};
+
+char *discFatalErrorJapanese[4] = {
+    "\x83\x47\x83\x89\x81\x5b\x82\xaa\x94\xad\x90\xb6\x82\xb5\x82\xdc\x82\xb5\x82\xbd\x81\x42", /* An error has occurred. */
+    "",
+    "\x96\x7b\x91\xcc\x82\xcc\x83\x70\x83\x8f\x81\x5b\x83\x7b\x83\x5e\x83\x93\x82\xf0\x89\x9f\x82\xb5\x82\xc4\x93\x64\x8c\xb9\x82\xf0\x82\x6e\x82\x65\x82\x65\x82\xc9\x82\xb5\x81\x41", /* Press the POWER Button to turn the power off, */
+    "\x96\x7b\x91\xcc\x82\xcc\x8e\xe6\x88\xb5\x90\xe0\x96\xbe\x8f\x91\x82\xcc\x8e\x77\x8e\xa6\x82\xc9\x8f\x5d\x82\xc1\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2\x81\x42", /* follow the console Instruction Booklet. */
+};
+
+char *readingDiscJapanese[1] = {
+    "\x83\x66\x83\x42\x83\x58\x83\x4e\x82\xf0\x93\xc7\x82\xf1\x82\xc5\x82\xa2\x82\xdc\x82\xb7\x81\x42", /* Reading the disc. */
+};
+
+StringGroup discMessagesJapanese[6] = {
+    {discCoverOpenJapanese, 3},
+    {insertDiscJapanese, 2},
+    {wrongDiscJapanese, 2},
+    {discReadErrorJapanese, 4},
+    {discFatalErrorJapanese, 4},
+    {readingDiscJapanese, 1},
+};
+
+StringGroup lbl_8012205C[6] = {
+    {lbl_80121F1C, 2},
+    {lbl_801A63D8, 2},
+    {lbl_801A63E0, 2},
+    {lbl_80121FC8, 5},
+    {lbl_80122030, 6},
+    {lbl_801A63EC, 1},
+};
+#else
 char *lbl_80122030[5] = {
     "An error has occurred.",
     "",
@@ -172,6 +251,7 @@ StringGroup lbl_8012205C[6] = {
     {lbl_80122030, 5},
     {lbl_801A63EC, 1},
 };
+#endif
 
 static inline FontGlyph *find_glyph(s32 code) {
     FontGlyph *glyph = lbl_8015B940;
@@ -242,7 +322,7 @@ void fn_800060D8(f32 x, f32 y, f32 z, u8 *str) {
             str += 1;
         }
         if (code == 0x20) {
-            x += 8.0;
+            x += SPACE_WIDTH;
             continue;
         }
         glyph = find_glyph(code);
@@ -317,7 +397,7 @@ static inline void InitFontCache(void) {
     u32 arena;
 
     if ((OSGetFontEncode() & 0xFFFF) == 1) {
-        lbl_801A66F4 = lbl_8012205C;
+        lbl_801A66F4 = VERSION_SELECT(lbl_8012205C, lbl_8012205C, discMessagesJapanese);
         lbl_801A66F0 = 6;
     } else {
         lbl_801A66F4 = lbl_8012205C;
@@ -395,7 +475,7 @@ static inline s32 get_text_width(u8 *str) {
             str += 1;
         }
         if (code == 0x20) {
-            width += 8.0;
+            width += SPACE_WIDTH;
             continue;
         }
         glyph = find_glyph(code);
@@ -448,9 +528,13 @@ void fn_8000659C(void) {
     do {
         status = DVDGetDriveStatus();
         if (status != -1) {
+#if VERSION != VERSION_JPN
             lbl_801A66D8 = 1;
+#endif
             lbl_801A66E0();
+#if VERSION != VERSION_JPN
             lbl_801A66D8 = 0;
+#endif
         }
         switch (status) {
         case 4:
@@ -568,6 +652,8 @@ void fn_80006AEC(s32 (*arg0)(void)) {
     lbl_801A66DC = arg0;
 }
 
+#if VERSION != VERSION_JPN
 u8 fn_80006AF4(void) {
     return lbl_801A66D8;
 }
+#endif

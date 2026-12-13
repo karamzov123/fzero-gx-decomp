@@ -503,7 +503,7 @@ def render_version_config(units: List[Dict[str, Any]]) -> Path:
                     d, end = shared[0][1] - lo, rg_addr
                     start_at = u.get("split_start_for", {}).get(config.version, {}).get(sec)
                     if start_at is not None:
-                        if start_at not in rg_syms or rg_syms[start_at][0] != sec or rg_syms[start_at][1] >= shared[0][1]:
+                        if start_at not in rg_syms or rg_syms[start_at][0] != sec or rg_syms[start_at][1] > shared[0][1]:
                             sys.exit(f"{config.version}: {u['source']} {sec} cannot start at {start_at}")
                         d = rg_syms[start_at][1] - lo
                 else:
