@@ -914,7 +914,7 @@ dol/runtime/s_floor.c:
 	.text       start:0x80087F54 end:0x8008809C align:4
 	.sdata2     start:0x801A78B0 end:0x801A78C0 align:8
 
-dol/frexp.c:
+dol/runtime/s_frexp.c:
 	.text       start:0x8008809C end:0x80088128 align:4
 	.sdata2     start:0x801A78C0 end:0x801A78C8 align:8
 

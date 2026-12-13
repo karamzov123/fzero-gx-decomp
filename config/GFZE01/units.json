@@ -4353,7 +4353,7 @@
   },
   {
     "module": "main",
-    "source": "dol/frexp.c",
+    "source": "dol/runtime/s_frexp.c",
     "symbols": [
       "frexp"
     ],

@@ -41518,7 +41518,7 @@
   {
    "symbol": "frexp",
    "module": "main",
-   "unit": "dol/frexp.c",
+   "unit": "dol/runtime/s_frexp.c",
    "addr": 2148040860,
    "size": 140,
    "status": "matched",
