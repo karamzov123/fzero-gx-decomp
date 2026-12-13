@@ -3746,8 +3746,8 @@ s16 lbl_16_bss_860B8[4];
 ProfileRect lbl_16_bss_860C0;
 
 #if VERSION == VERSION_PAL
-extern void fn_1_4FF78(FontDrawPacket *list, u32 count); /* draws text through this packet list */
-extern void fn_1_50008(void); /* back to the main module's own packet list */
+extern void SprBufChg(FontDrawPacket *list, u32 count); /* draws text through this packet list */
+extern void SprBufUnChg(void); /* back to the main module's own packet list */
 #endif
 
 /* fzgx:begin _prolog */
@@ -3923,7 +3923,7 @@ void _prolog(void) {
     }
     fn_16_A34();
 #if VERSION == VERSION_PAL
-    fn_1_4FF78(drawPackets, 2000);
+    SprBufChg(drawPackets, 2000);
 #endif
 }
 
@@ -4054,7 +4054,7 @@ void _epilog(void) {
         VIWaitForRetrace();
     }
 #if VERSION == VERSION_PAL
-    fn_1_50008();
+    SprBufUnChg();
 #endif
 }
 /* fzgx:end _epilog */

@@ -346,8 +346,9 @@ config.libs = [
 #       is the region address of the section's end, for the last unit of a module)}
 #   "split_start_for": {<VERSION>: {<section>: <symbol of this version's own symbols.txt>}} (optional:
 #       with split_next_for, the section starts at that symbol; the region has objects ahead of
-#       the first shared symbol that the USA build does not have; for a section the USA split lacks
-#       altogether, it is the whole extent, with an optional alignment: [<start>, <align>])
+#       the first shared symbol that the USA build does not have, or lacks the USA's first objects; for
+#       a section the USA split lacks altogether, it is the whole extent, with an optional alignment:
+#       [<start>, <align>])
 # As in dtk-template: "matching" alone is Matching (every version); with "matching_for"
 # it is MatchingFor(*matching_for). Other versions build only the units that match them,
 # from their own symbols.txt (GFZE01 names at their addresses); their splits are the
@@ -641,12 +642,14 @@ if config.version != CANONICAL_VERSION:
         config.reconfig_deps.append(REGIONAL_FRAGMENTS)
     config.config_path = render_version_config(version_units())
     # tools/project.py reads <config dir>/<module>/strip_allow.txt; the shared source strips the same
-    # locals in every version, so the region build uses the GFZE01 lists
+    # locals in every version, so the region build uses the GFZE01 lists, without the entries whose
+    # comment says "not <version>:" (a function that only this region calls)
     for _allow in (Path("config") / CANONICAL_VERSION).glob("*/strip_allow.txt"):
         _dest = config.config_path.parent / _allow.parent.name / "strip_allow.txt"
         _dest.parent.mkdir(parents=True, exist_ok=True)
-        if not _dest.exists() or _dest.read_text() != _allow.read_text():
-            _dest.write_text(_allow.read_text())
+        _text = "".join(l for l in _allow.read_text().splitlines(True) if f"not {config.version}:" not in l)
+        if not _dest.exists() or _dest.read_text() != _text:
+            _dest.write_text(_text)
         config.reconfig_deps.append(_allow)
     for d in (Path("config") / CANONICAL_VERSION, Path("config") / config.version):
         config.reconfig_deps += sorted(d.glob("**/splits.txt")) + sorted(d.glob("**/symbols.txt"))
