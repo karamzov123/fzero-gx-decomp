@@ -91,7 +91,7 @@ dol/runtime/uart_console_io.c:
 dol/fwide.c:
 	.text       start:0x800858E4 end:0x8008596C align:4
 
-dol/fn_8008596C.c:
+dol/runtime/e_acos.c:
 	.text       start:0x8008596C end:0x80085C7C align:4
 	.sdata2     start:0x801A7508 end:0x801A7598 align:8
 

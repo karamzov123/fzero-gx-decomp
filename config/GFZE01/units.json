@@ -4165,7 +4165,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_8008596C.c",
+    "source": "dol/runtime/e_acos.c",
     "symbols": [
       "fn_8008596C"
     ],
