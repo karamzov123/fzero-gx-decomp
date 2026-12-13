@@ -317,7 +317,7 @@
       "fn_3_146BC"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZP01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": null,
     "extra_cflags": [],
     "split_next_for": {
@@ -9129,9 +9129,15 @@
       "fn_1_C37A0"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZP01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "split_next_for": {
       "GFZP01": {
+        ".text": "fn_1_C39FC",
+        ".rodata": "lbl_1_rodata_5168",
+        ".data": "lbl_1_data_3D138",
+        ".bss": "lbl_1_bss_7AC20"
+      },
+      "GFZJ01": {
         ".text": "fn_1_C39FC",
         ".rodata": "lbl_1_rodata_5168",
         ".data": "lbl_1_data_3D138",
