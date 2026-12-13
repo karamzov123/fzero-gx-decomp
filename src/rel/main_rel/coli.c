@@ -4264,6 +4264,43 @@ s32 fn_1_15248(Vec3 *pos, Vec3 *arg1, fn_1_15248_Poly *poly, s32 n, f32 radius)
 /* fzgx:end fn_1_15248 */
 
 /* fzgx:begin fn_1_15578 */
+/* Move a segment's start, direction and end into an animated cell's space. Any of them may be NULL: retail keeps
+ * the branch over the direction call and the end block where a caller passes none. */
+static inline void coli_world_to_cell(s32 cell, Vec3 *start, Vec3 *dir, Vec3 *end) {
+    if (cell > 0) {
+        CellMtx *cm = &lbl_1_bss_3BE4[cell];
+        lbl_8006DBAC(cm->mtx0);
+        if (start) {
+            fn_8006E250(start, start);
+        }
+        if (dir) {
+            fn_8006E2B0(dir, dir);
+        }
+        if (end) {
+            lbl_8006DBAC(cm->mtx1);
+            fn_8006E250(end, end);
+        }
+    }
+}
+
+/* The inverse of coli_world_to_cell. */
+static inline void coli_cell_to_world(s32 cell, Vec3 *start, Vec3 *dir, Vec3 *end) {
+    if (cell > 0) {
+        CellMtx *cm = &lbl_1_bss_3BE4[cell];
+        lbl_8006DBAC(cm->mtx0);
+        if (start) {
+            lbl_8006E1B0(start, start);
+        }
+        if (dir) {
+            lbl_8006E1C0(dir, dir);
+        }
+        if (end) {
+            lbl_8006DBAC(cm->mtx1);
+            lbl_8006E1B0(end, end);
+        }
+    }
+}
+
 static inline void hit_reset(ColiContact *h) {
     h->flags = 0;
     h->t = -1.0f;
@@ -4430,15 +4467,8 @@ s32 fn_1_15578(Vec3 *arg0, Vec3 *arg1, f32 *outT, Vec3 *outNrm, u32 flags, s32 *
         for (i = 0; i < ((ColiCourse *)lbl_1_bss_3BE0)->ncells; i++, cell++) {
             a = p0;
             b = *arg1;
-            if (i != 0 && i > 0) {
-                CellMtx *cm = &lbl_1_bss_3BE4[i];
-                lbl_8006DBAC(cm->mtx0);
-                /* WARNING: compiler-diff device, not original code. Retail keeps a dead
-                 * `b +8; bl fn_8006E2B0` after this call (same device as fn_1_163BC).
-                 * Honest form: `fn_8006E250(&a, &a);`. */
-                (fn_8006E250(&a, &a), 1) || (fn_8006E2B0(&a, (void *)&a), 1);
-                lbl_8006DBAC(cm->mtx1);
-                fn_8006E250(&b, &b);
+            if (i != 0) {
+                coli_world_to_cell(i, &a, NULL, &b);
             }
             idx = cell_index(cell, b.x, b.z);
             if (idx >= 0) {
@@ -4634,18 +4664,8 @@ s32 fn_1_15578(Vec3 *arg0, Vec3 *arg1, f32 *outT, Vec3 *outNrm, u32 flags, s32 *
             }
         }
     }
-    if (best > 0 && best > 0) {
-        CellMtx *cm = &lbl_1_bss_3BE4[best];
-        lbl_8006DBAC(cm->mtx0);
-        if (hitPos) {
-            lbl_8006E1B0(hitPos, hitPos);
-        }
-        if (hitNrm) {
-            /* WARNING: compiler-diff device, not original code. Retail keeps an
-             * unreachable `bl lbl_8006DBAC; li r3,0; li r4,0; bl lbl_8006E1B0` after
-             * this call. Honest form: `lbl_8006E1C0(hitNrm, hitNrm);` (misses by 5 rows). */
-            (lbl_8006E1C0(hitNrm, hitNrm), 1) || (lbl_8006DBAC(cm->mtx0), lbl_8006E1B0(NULL, NULL), 1);
-        }
+    if (best > 0) {
+        coli_cell_to_world(best, hitPos, hitNrm, NULL);
     }
     if (w->flags) {
         psvec_sub_vec3(&p0, hitPos, &lbl_801A66CC->delta);
@@ -4732,16 +4752,8 @@ s32 fn_1_163BC(Vec3 *arg0, Vec3 *arg1, s32 mask, s32 arg3) {
     for (i = 0; i < ((ColiCourse *)lbl_1_bss_3BE0)->ncells; i++, cell++) {
         a = pos;
         b = *arg1;
-        if (i != 0 && i > 0) {
-            CellMtx *cm = &lbl_1_bss_3BE4[i];
-            lbl_8006DBAC(cm->mtx0);
-            /* WARNING: compiler-diff device, not original code. Retail has a dead
-             * `b; bl fn_8006E2B0` here (likely a constant-condition macro choosing between the
-             * two transforms); this constant-true `||` reproduces it. Honest form
-             * `fn_8006E250(&a, &a);` misses the dead pair: 2 words, 3 rows. */
-            (fn_8006E250(&a, &a), 1) || (fn_8006E2B0(&a, (void *)&a), 1);
-            lbl_8006DBAC(cm->mtx1);
-            fn_8006E250(&b, &b);
+        if (i != 0) {
+            coli_world_to_cell(i, &a, NULL, &b);
         }
         idx = cell_index(cell, b.x, b.z);
         if (idx >= 0) {
