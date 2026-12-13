@@ -41620,7 +41620,7 @@
   {
    "symbol": "fn_80088558",
    "module": "main",
-   "unit": "dol/fn_80088558.c",
+   "unit": "dol/runtime/w_log.c",
    "addr": 2148042072,
    "size": 32,
    "status": "matched",

@@ -519,7 +519,7 @@ dol/runtime/s_tan.c:
 dol/runtime/w_acos.c:
 	.text       start:0x80088538 end:0x80088558 align:4
 
-dol/fn_80088558.c:
+dol/runtime/w_log.c:
 	.text       start:0x80088558 end:0x80088578 align:4
 
 dol/fn_80088578.c:

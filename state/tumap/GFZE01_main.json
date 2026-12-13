@@ -5328,7 +5328,7 @@
       "lib": "runtime"
     },
     {
-      "file": "w_atan2.c",
+      "file": "w_log.c",
       "text": [
         "80088558",
         "80088578"

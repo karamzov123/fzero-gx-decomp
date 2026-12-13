@@ -4260,7 +4260,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_80088558.c",
+    "source": "dol/runtime/w_log.c",
     "symbols": [
       "fn_80088558"
     ],
