@@ -448,7 +448,7 @@ u32 fn_1_4E408(const u8 *s);
 u32 fn_1_4E440(const u8 *s, s32 font);
 FontAccent *fn_1_4E478(u32 c, s32 font, s32 accent);
 void fn_1_4B14C(const FontInfo *font, FontState *state, FontPacket *pkt, u16 *c, u32 *adv, u16 **p);
-void fn_1_4E4C8(const u8 *src, u8 *dst);
+void decode_octal_escapes(const u8 *src, u8 *dst);
 #endif
 void fn_1_4DC20(void);
 void fn_1_4DC6C(void);
@@ -3918,7 +3918,7 @@ FontAccent *fn_1_4E478(u32 c, s32 font, s32 accent) {
     }
 }
 
-void fn_1_4E4C8(const u8 *src, u8 *dst) {
+void decode_octal_escapes(const u8 *src, u8 *dst) {
     u32 c;
 
     do {
