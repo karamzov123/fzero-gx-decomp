@@ -317,7 +317,7 @@
       "fn_3_146BC"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZP01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": null,
     "extra_cflags": [],
     "split_next_for": {
@@ -9159,9 +9159,15 @@
       "fn_1_C37A0"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZP01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "split_next_for": {
       "GFZP01": {
+        ".text": "fn_1_C39FC",
+        ".rodata": "lbl_1_rodata_5168",
+        ".data": "lbl_1_data_3D138",
+        ".bss": "lbl_1_bss_7AC20"
+      },
+      "GFZJ01": {
         ".text": "fn_1_C39FC",
         ".rodata": "lbl_1_rodata_5168",
         ".data": "lbl_1_data_3D138",
@@ -9169,7 +9175,10 @@
       }
     },
     "mw_version": "GC/1.3.2",
-    "extra_cflags": []
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ]
   },
   {
     "module": "main_rel",
@@ -15822,11 +15831,25 @@
       "fn_16_2528"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZP01", "GFZJ01"],
     "mw_version": "GC/1.3.2",
     "collapsed": true,
     "tu": "rel/profile/profile.c",
-    "extra_cflags": []
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "fn_16_2560",
+        ".bss": "0xB1048",
+        ".data": "lbl_16_data_82DB0"
+      },
+      "GFZJ01": {
+        ".text": "fn_16_2560",
+        ".bss": "0x860C8"
+      }
+    }
   },
   {
     "module": "profile",
@@ -15849,9 +15872,24 @@
       "fn_16_6CD8"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZP01", "GFZJ01"],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": []
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "split_next_for": {
+      "GFZJ01": {
+        ".text": "0x6A44",
+        ".rodata": "0x24C",
+        ".data": "0x8352E"
+      },
+      "GFZP01": {
+        ".text": "0x6DC8",
+        ".rodata": "0x248",
+        ".data": "0x875A6"
+      }
+    }
   },
   {
     "module": "replay",
