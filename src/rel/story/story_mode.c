@@ -5662,19 +5662,23 @@ s32 fn_7_2514(void) {
 /* fzgx:end fn_7_2514 */
 
 /* fzgx:begin fn_7_2538 */
+/* The camera record the menu screens hand to fn_8006F038: eye at 0x4, target at 0x10, 0x24 bytes. Two other modules
+ * keep one in .bss with the same size and offsets (pilotpoint lbl_14_bss_92C4, customize lbl_3_bss_A2468). Retail's
+ * frame here has the same 0x24 bytes; neither this function nor those two use unk_0 or unk_1C. */
+typedef struct ViewCamera {
+    u32 unk_0;
+    Vec eye;
+    Vec at;
+    u32 unk_1C[2];
+} ViewCamera;
+
 void fn_7_2538(void) {
     FontDrawPacket pkt1;
     FontDrawPacket pkt2;
     FontDrawPacket pkt3;
     FontDrawPacket pkt4;
     FontDrawPacket pkt5;
-    /* WARNING: compiler-diff device, not original code (carried from main: the unused words around eye and at reserve the retail frame homes) */
-    struct {
-        u32 unk_0;
-        Vec eye;
-        Vec at;
-        u32 unk_1C[2];
-    } cam;
+    ViewCamera cam;
     s32 hard;
     s32 chapter = lbl_7_bss_10->chapter;
 #if VERSION == VERSION_PAL
