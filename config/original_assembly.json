@@ -1105,14 +1105,14 @@
     {
       "symbol": "u_gxutil_upload_some_mtx",
       "form": "asm-function",
-      "sha256": "e3100e85541b62533dcae2997258ecd77e73648027b086839b988e9310c3f824",
-      "evidence": "Retail 0x800724CC..0x80072558: frameless leaf that loads a 3x4 matrix with psq_l and streams it to the write-gather FIFO twice with psq_st (position matrix, then the 3x3 normal part with single-lane stores), lis/ori FIFO base in r6; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#av-gxutil)."
+      "sha256": "96a73b8cba98a694da5128b628416176b12915d922dceadd055e835477e6c028",
+      "evidence": "Retail 0x800724CC..0x80072558: frameless leaf that loads a 3x4 matrix with psq_l and streams it to the write-gather FIFO twice with psq_st (position matrix, then the 3x3 normal part with single-lane stores), lis/ori FIFO base in r6; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#av-gxutil). GFZP01 0x80073BB0..0x80073C6C adds three inline write-gather waits (sync; mfspr r8,WPAR; clrlwi. r9,r8,31; bne) under VERSION_PAL."
     },
     {
       "symbol": "fn_80072558",
       "form": "asm-function",
-      "sha256": "a52eb0a983a85af1b6f91d2b5600ab178b32d283f49a90836d56618a073b32fa",
-      "evidence": "Retail 0x80072558..0x800725DC: the same psq_l/psq_st FIFO burst from the locked cache at 0xE0000000 for matrix 0, with xor r3,r3,r3 to clear the index; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#av-gxutil)."
+      "sha256": "3f4f6425e7fc419cdfeb7f5c821ca482d2b369277bf429eaf63941b215358c2f",
+      "evidence": "Retail 0x80072558..0x800725DC: the same psq_l/psq_st FIFO burst from the locked cache at 0xE0000000 for matrix 0, with xor r3,r3,r3 to clear the index; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#av-gxutil). GFZP01 0x80073C6C..0x80073D20 adds three inline write-gather waits (sync; mfspr r8,WPAR; clrlwi. r9,r8,31; bne) under VERSION_PAL."
     }
   ],
   "src/dol/av/avdisp.c": [
