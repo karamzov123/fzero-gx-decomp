@@ -21,6 +21,14 @@ static inline void ppc_dcbi(register void *base, register s32 offset) {
     asm { dcbi base, offset }
 }
 
+/* dcbi 0, line: the form with a literal r0 base, which ppc_dcbi cannot give (it loads a register
+ * with zero first). MetroTRK's TRK__write_aram writes it that way: GFZP01 0x8008EC8C and
+ * 0x8008ECE8 are `dcbi 0, r28` on its aligned stack buffer, `asm { dcbi r0, bf }` in
+ * zeldaret/tp's dolphin_trk.c (CC0, dcb97bed). */
+static inline void ppc_dcbi_line(register void *line) {
+    asm { dcbi r0, line }
+}
+
 /* The 64-bit time base read with the upper-word retry (mftbu, mftb, mftbu, cmpw, bne), the
  * SDK's OSGetTime inlined. Validated 2026-11-04: retail movie_module fn_12_335B8
  * (`if (lbl_12_bss_1B778 == 1) return 0; return ppc_get_time_base();`, returning s64) is
@@ -44,6 +52,7 @@ static inline s64 ppc_get_time_base(void) {
  * layer, which provides the SDK's OSGetTime. */
 s64 OSGetTime(void);
 static inline void ppc_dcbi(void *base, s32 offset) { (void)base; (void)offset; }
+static inline void ppc_dcbi_line(void *line) { (void)line; }
 static inline s64 ppc_get_time_base(void) { return OSGetTime(); }
 
 #endif  /* __MWERKS__ */
