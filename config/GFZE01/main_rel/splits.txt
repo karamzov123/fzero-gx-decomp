@@ -322,9 +322,6 @@ rel/main_rel/effect_car.c:
 	.data       start:0x0001D8A8 end:0x0001D960 align:8
 	.bss        start:0x0006C878 end:0x0006C8D8 align:8
 
-rel/main_rel/sel_static_disp/fn_1_13B24C.c:
-	.text       start:0x0013B24C end:0x0013B548 align:4
-
 rel/main_rel/game.c:
 	.text       start:0x0002C768 end:0x00040F54 align:4
 	.rodata     start:0x00000BD8 end:0x00000F30 align:8
@@ -348,8 +345,8 @@ rel/main_rel/sel_static_disp/fn_1_14108C.c:
 	.text       start:0x0014108C end:0x00141338 align:4
 
 rel/main_rel/sel_static_disp/fn_1_1373B0.c:
-	.text       start:0x001373B0 end:0x0013ABA8 align:4
-	.data       start:0x00041AD0 end:0x00041AF8 align:8
+	.text       start:0x001373B0 end:0x0013E080 align:4
+	.data       start:0x00041AD0 end:0x00041EA8 align:8
 
 rel/main_rel/sel_static_disp/fn_1_1368A0.c:
 	.text       start:0x001368A0 end:0x00136CC4 align:4
@@ -502,10 +499,6 @@ rel/main_rel/sel_static_disp/fn_1_13EA9C.c:
 rel/main_rel/sel_static_disp/fn_1_136CC4.c:
 	.text       start:0x00136CC4 end:0x00137288 align:4
 
-rel/main_rel/sel_static_disp/fn_1_13B548.c:
-	.text       start:0x0013B548 end:0x0013E080 align:4
-	.data       start:0x00041DF0 end:0x00041E50 align:8
-
 rel/main_rel/background_b.c:
 	.text       start:0x0009DDA8 end:0x0009E14C align:4
 	.rodata     start:0x000042A0 end:0x000042C0 align:8
@@ -566,10 +559,6 @@ rel/main_rel/stcoli.c:
 
 rel/main_rel/sel_static_disp/fn_1_141A80.c:
 	.text       start:0x00141A80 end:0x001420E0 align:4
-
-rel/main_rel/sel_static_disp/fn_1_13ABA8.c:
-	.text       start:0x0013ABA8 end:0x0013B24C align:4
-	.data       start:0x00041AF8 end:0x00041B90 align:8
 
 rel/main_rel/sel_static_disp_c/fn_1_14E2DC.c:
 	.text       start:0x0014E2DC end:0x0014F118 align:4
@@ -729,9 +718,6 @@ rel/main_rel/data/lbl_1_data_3D288.c:
 rel/main_rel/data/lbl_1_data_41AB8.c:
 	.data       start:0x00041AB8 end:0x00041AD0 align:8
 
-rel/main_rel/data/lbl_1_data_41B90.c:
-	.data       start:0x00041B90 end:0x00041DF0 align:8
-
 rel/main_rel/data/lbl_1_data_41EC8.c:
 	.data       start:0x00041EC8 end:0x00042118 align:8
 
@@ -842,9 +828,6 @@ rel/main_rel/data/lbl_1_data_416B8.c:
 
 rel/main_rel/data/lbl_1_data_41940.c:
 	.data       start:0x00041940 end:0x00041A30 align:8
-
-rel/main_rel/data/lbl_1_data_41E50.c:
-	.data       start:0x00041E50 end:0x00041EA8 align:8
 
 rel/main_rel/data/lbl_1_data_42878.c:
 	.data       start:0x00042878 end:0x000462B8 align:8

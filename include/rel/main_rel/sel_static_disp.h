@@ -214,13 +214,13 @@ extern u8 lbl_1_data_41AF8[0x24];
 extern u8 jumptable_1_data_41DF0[0x2C];
 
 // lbl_1_data_41DEC: .data size 0x4, 1 refs from sel_static_disp.c (own data block)
-extern u32 lbl_1_data_41DEC;
+extern char lbl_1_data_41DEC[4];
 
 // lbl_1_data_41AB8: .data size 0x7, 1 refs from sel_static_disp.c (own data block)
 extern u32 lbl_1_data_41AB8;
 
 // lbl_1_data_41DE4: .data size 0x3, 1 refs from sel_static_disp.c (own data block)
-extern u32 lbl_1_data_41DE4;
+extern char lbl_1_data_41DE4[3];
 
 // jumptable_1_data_42174: .data size 0x20, 1 refs from sel_static_disp.c (own data block)
 extern u8 jumptable_1_data_42174[0x20];

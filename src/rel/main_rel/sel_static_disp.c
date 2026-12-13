@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 #include "rel/main_rel/sprite_color.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
@@ -563,7 +564,7 @@ extern f32 lbl_1_rodata_8A40;
 extern f32 lbl_1_rodata_8A44;
 extern s32 lbl_1_rodata_8A34;
 extern u8 lbl_1_rodata_8558[84];
-extern s32 fn_1_13B548(u32 arg0, s32 arg1, s32 arg2, u32 arg3);
+extern s32 fn_1_13B548(s32 arg0, s32 arg1, s32 arg2, u8 arg3);
 extern const f32 lbl_1_rodata_882C;
 extern const f32 lbl_1_rodata_8830;
 extern const f32 lbl_1_rodata_8BEC;
@@ -3562,33 +3563,33 @@ void fn_1_13ABA8(u32 arg0) {
         if (pass == 0) totalWidth = width;
     }
 }
+
+char lbl_1_data_41B90[12] = " \225\266\216\232\221I\221\360\000\000";
+char lbl_1_data_41B9C[8] = " \221I\221\360\000\000";
+char lbl_1_data_41BA4[16] = " \203Z\203b\203e\203B\203\223\203O\000\000";
+char lbl_1_data_41BB4[12] = " \203X\203L\203b\203v\000\000";
+char lbl_1_data_41BC0[53] = "Relax and pick up all of the capsules on the course!";
+char lbl_1_data_41BF8[66] = "Dodge the boulders falling in your path! Use your booster wisely!";
+char lbl_1_data_41C3C[45] = "Make the most of the jumps along your route!";
+char lbl_1_data_41C6C[56] = "Restore your energy by making the rival machines crash!";
+char lbl_1_data_41CA4[66] = "Get the energy tanks along the course to slightly restore energy!";
+char lbl_1_data_41CE8[62] = "If you use the Drift Turn effectively, your speed won't drop!";
+char lbl_1_data_41D28[66] = "Make sure you get the most out of the Pit Areas along the course!";
+char lbl_1_data_41D6C[56] = "Avoid Deathborn's attacks while dodging the land mines!";
+char lbl_1_data_41DA4[61] = "There's no guardrail! Use your Slide and Drift Turns wisely!";
+char lbl_1_data_41DE4[3] = "%s";
+f32 lbl_1_data_41DE8 = 1.0f;
+char lbl_1_data_41DEC[4] = "%1d";
 /* fzgx:end fn_1_13ABA8 */
 
-/* fzgx:begin fn_1_13B24C noprologue */
-#include "types.h"
-#include "game/pad.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/sel_static_disp.h"
-#include "font.h"
-
+/* fzgx:begin fn_1_13B24C */
 typedef struct {
     const char *p[9];
-} PtrTab;
-extern f32 lbl_1_rodata_26F8[22];
-extern const f32 lbl_1_rodata_861C;
-extern const f32 lbl_1_rodata_85F0;
-extern void fn_1_49410(void);
-extern void fn_1_496FC(f32 value1, f32 value2);
-extern void fn_1_4955C(f32 value1, f32 value2);
-extern void fn_1_49590(f32 value);
+} ButtonLabels;
+
 extern const f32 lbl_1_rodata_85FC;
-extern f32 fn_1_4B068(const char*);
-extern const f32 lbl_1_rodata_8C44;
-extern const f32 lbl_1_rodata_8C48;
-extern const f32 lbl_1_rodata_8C70;
 extern const f32 lbl_1_rodata_8C74;
-extern PtrTab lbl_1_rodata_8C4C;
-extern s32 fn_1_13B548(s32, s32, s32, u8);
+extern ButtonLabels lbl_1_rodata_8C4C;
 
 s32 fn_1_13B24C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, const char* arg4) {
     f32 temp;
@@ -3603,22 +3604,21 @@ s32 fn_1_13B24C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, const char* arg4) {
 }
 /* fzgx:end fn_1_13B24C */
 
-/* fzgx:begin fn_1_13B328 noprologue */
-#include "ppc_intrinsics.h"
-void fn_1_13B328(u32 arg0, s32 arg1) {
+/* fzgx:begin fn_1_13B328 */
+void fn_1_13B328(u32 buttons, s32 alternate) {
     FontDrawPacket packet;
-    PtrTab tab;
-    const char *temp_r29;
-    s32 var_r28;
-    s32 var_r27;
-    s32 var_r26;
-    s32 var_r25;
-    u32 var_r24;
-    u8 var_r23;
+    ButtonLabels tab;
+    const char *label;
+    s32 start;
+    s32 pass;
+    s32 totalWidth;
+    s32 width;
+    u32 remaining;
+    u8 button;
 
-    var_r26 = 0;
+    totalWidth = 0;
     packet = *(FontDrawPacket *)lbl_1_rodata_26F8;
-    packet.image = (arg1 != 0) ? 0x9E02 : 0x9A02;
+    packet.image = (alternate != 0) ? 0x9E02 : 0x9A02;
     packet.x = lbl_1_rodata_861C;
     packet.y = lbl_1_rodata_8C44;
     packet.z = lbl_1_rodata_8C48;
@@ -3627,39 +3627,39 @@ void fn_1_13B328(u32 arg0, s32 arg1) {
     if (lbl_1_bss_8B3A0.unk_129 != 0) {
         fn_1_49410();
         fn_1_49590(lbl_1_rodata_85F0);
-        var_r27 = 0;
+        pass = 0;
         do {
-            var_r24 = arg0;
-            var_r23 = PPC_CNTLZW(arg0);
-            var_r25 = 0;
-            var_r28 = 320 - var_r26 / 2;
-            while (var_r24 != 0) {
+            remaining = buttons;
+            button = PPC_CNTLZW(buttons);
+            width = 0;
+            start = 320 - totalWidth / 2;
+            while (remaining != 0) {
                 tab = lbl_1_rodata_8C4C;
-                var_r25 += fn_1_13B548(var_r27, var_r25 + var_r28, 0x1AC, var_r23);
-                if (var_r23 != 6) {
-                    temp_r29 = tab.p[var_r23];
+                width += fn_1_13B548(pass, width + start, 0x1AC, button);
+                if (button != 6) {
+                    label = tab.p[button];
                     fn_1_4955C(lbl_1_rodata_8C70, lbl_1_rodata_8C70);
-                    if (var_r27 != 0) {
-                        fn_1_496FC((var_r25 + var_r28), lbl_1_rodata_8C74);
-                        fn_1_4A0D8(temp_r29);
+                    if (pass != 0) {
+                        fn_1_496FC((width + start), lbl_1_rodata_8C74);
+                        fn_1_4A0D8(label);
                     }
-                    var_r25 += (s32)fn_1_4B068(temp_r29);
-                    var_r25 += 0x18;
+                    width += (s32)fn_1_4B068(label);
+                    width += 0x18;
                 }
-                var_r24 &= ~(0x80000000U >> var_r23);
-                var_r23 = PPC_CNTLZW(var_r24);
+                remaining &= ~(0x80000000U >> button);
+                button = PPC_CNTLZW(remaining);
             }
-            if (var_r27 == 0) {
-                var_r26 = var_r25 - 0x18;
+            if (pass == 0) {
+                totalWidth = width - 0x18;
             }
-            var_r27++;
-        } while (var_r27 <= 1);
+            pass++;
+        } while (pass <= 1);
     }
 }
 /* fzgx:end fn_1_13B328 */
 
 /* fzgx:begin fn_1_13B548 */
-s32 fn_1_13B548(u32 arg0, s32 arg1, s32 arg2, u32 arg3) {
+s32 fn_1_13B548(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
     f32 v0;
     u32 v64;
     u32 v4;
@@ -3939,7 +3939,7 @@ void fn_1_13C1A0(u8 *arg0) {
         temp_r30 = lbl_1_rodata_8B58;
         lab_t2 = (lbl_1_rodata_861C * fn_1_A5D88());
         fn_1_7B558(1, 1, lab_t2, temp_r30, temp_r28, temp_r31, var_f31);
-        sprintf(buf, (const char *)&lbl_1_data_41DE4, loc_B8.words[(s8)tempbyte][lbl_801A66B4]);
+        sprintf(buf, lbl_1_data_41DE4, loc_B8.words[(s8)tempbyte][lbl_801A66B4]);
         fn_1_138144( (s32)(void*)(buf), lbl_1_bss_8B3A0.unk_94 & 0x40000000);
         return;
     }
@@ -4211,7 +4211,7 @@ void fn_1_13D02C(void) {
         v12 = lbl_1_rodata_8C9C;
         fn_1_4954C(v12);
         v21 = (v13 & 0xFF);
-        fn_1_4AE0C((const char *)&lbl_1_data_41DEC, v21);
+        fn_1_4AE0C(lbl_1_data_41DEC, v21);
         fn_1_494DC(38);
         v12 = lbl_1_rodata_8DB4;
         fn_1_496FC(v12, lbl_1_rodata_8D94);
@@ -4222,7 +4222,7 @@ void fn_1_13D02C(void) {
         v22 = (v12 + (lbl_1_rodata_8808 * t3));
         v12 = v22;
         fn_1_495A0(v12);
-        fn_1_4AE0C((const char *)&lbl_1_data_41DEC, v21);
+        fn_1_4AE0C(lbl_1_data_41DEC, v21);
         fn_1_49410();
         v12 = lbl_1_rodata_8DB8;
         fn_1_496FC(v12, lbl_1_rodata_8D94);
@@ -4232,7 +4232,7 @@ void fn_1_13D02C(void) {
         v12 = lbl_1_rodata_8C9C;
         fn_1_4954C(v12);
         v23 = (v14 & 0xFF);
-        fn_1_4AE0C((const char *)&lbl_1_data_41DEC, v23);
+        fn_1_4AE0C(lbl_1_data_41DEC, v23);
         fn_1_494DC(38);
         v12 = lbl_1_rodata_8DB8;
         fn_1_496FC(v12, lbl_1_rodata_8D94);
@@ -4241,7 +4241,7 @@ void fn_1_13D02C(void) {
         fn_1_4954C(v12);
         v12 = v22;
         fn_1_495A0(v12);
-        fn_1_4AE0C((const char *)&lbl_1_data_41DEC, v23);
+        fn_1_4AE0C(lbl_1_data_41DEC, v23);
     }
 }
 
@@ -4503,11 +4503,20 @@ void fn_1_13DDB8(void) {
 /* fzgx:end fn_1_13DDB8 */
 
 /* fzgx:begin fn_1_13E054 */
-void fn_1_13E054(void* arg0, void* arg1, void* arg2, int arg3) {
-    u8* fixed = (u8*)0;
-    fixed += 0xA204;
-    fn_1_13E080( (s32)(void*)(arg0), (s32)(void*)(arg1), (u32)(void*)(fixed), 31);
+void fn_1_13E054(s32 x, s32 y) {
+    fn_1_13E080(x, y, 0xA204, 31);
 }
+
+#if VERSION == VERSION_USA
+char lbl_1_data_41E50[11] = "Heavy Load";
+char lbl_1_data_41E5C[8] = "\217d\227\312\213\211\000";
+char lbl_1_data_41E64[12] = "Medium Load";
+char lbl_1_data_41E70[8] = "\222\206\227\312\213\211\000";
+char lbl_1_data_41E78[11] = "Light Load";
+char lbl_1_data_41E84[8] = "\214y\227\312\213\211\000";
+char lbl_1_data_41E8C[16] = "Very Light Load";
+char lbl_1_data_41E9C[12] = "\222\264\214y\227\312\213\211\000\000\000";
+#endif
 /* fzgx:end fn_1_13E054 */
 
 /* fzgx:begin fn_1_13E080 noprologue */

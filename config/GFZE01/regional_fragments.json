@@ -1196,5 +1196,30 @@
     "regional_split": [
       "\t.text       start:0x0013A9B8 end:0x0013ABA8 align:4"
     ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/sel_static_disp/fn_1_13B24C.c",
+    "symbols": [
+      "fn_1_13B24C",
+      "fn_1_13B328"
+    ],
+    "status": "matching",
+    "matching_for": [
+      "GFZJ01"
+    ],
+    "mw_version": "GC/2.5",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "tu": "rel/main_rel/sel_static_disp.c",
+    "pool": {
+      "@12": "lbl_1_rodata_8600"
+    },
+    "collapsed": true,
+    "regional_split": [
+      "\t.text       start:0x0013B24C end:0x0013B548 align:4"
+    ]
   }
 ]
