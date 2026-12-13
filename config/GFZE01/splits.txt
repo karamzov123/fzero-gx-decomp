@@ -331,7 +331,7 @@ dol/ax/AXSPB.c:
 	.sbss       start:0x801A6B38 end:0x801A6B60 align:4
 	.bss        start:0x80164D20 end:0x80164D60 align:32
 
-dol/fn_800565F0.c:
+dol/adx/gcci_sub.c:
 	.text       start:0x800565F0 end:0x800565FC align:4
 	.data       start:0x801322C8 end:0x801322D0 align:8
 	.bss        start:0x80188870 end:0x80188970 align:8

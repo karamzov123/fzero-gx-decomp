@@ -30247,7 +30247,7 @@
   {
    "symbol": "fn_800565F0",
    "module": "main",
-   "unit": "dol/fn_800565F0.c",
+   "unit": "dol/adx/gcci_sub.c",
    "addr": 2147837424,
    "size": 12,
    "status": "matched",

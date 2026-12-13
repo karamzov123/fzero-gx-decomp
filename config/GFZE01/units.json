@@ -4031,7 +4031,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_800565F0.c",
+    "source": "dol/adx/gcci_sub.c",
     "symbols": [
       "fn_800565F0"
     ],
