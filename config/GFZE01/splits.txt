@@ -282,7 +282,7 @@ dol/adx/sj_rbf.c:
 	.data       start:0x80132300 end:0x80132330 align:8
 	.bss        start:0x8018B2A0 end:0x8018F2A8 align:8
 
-dol/SJ_SearchTag.c:
+dol/adx/sj_utl.c:
 	.text       start:0x800587A8 end:0x80058A20 align:4
 	.data       start:0x80132330 end:0x801324F0 align:8
 

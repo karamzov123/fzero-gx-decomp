@@ -31267,7 +31267,7 @@
   {
    "symbol": "SJ_SearchTag",
    "module": "main",
-   "unit": "dol/SJ_SearchTag.c",
+   "unit": "dol/adx/sj_utl.c",
    "addr": 2147846056,
    "size": 532,
    "status": "matched",
@@ -31284,7 +31284,7 @@
   {
    "symbol": "fn_800589BC",
    "module": "main",
-   "unit": "dol/SJ_SearchTag.c",
+   "unit": "dol/adx/sj_utl.c",
    "addr": 2147846588,
    "size": 100,
    "status": "matched",

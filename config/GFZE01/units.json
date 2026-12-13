@@ -845,7 +845,7 @@
   },
   {
     "module": "main",
-    "source": "dol/SJ_SearchTag.c",
+    "source": "dol/adx/sj_utl.c",
     "symbols": [
       "SJ_SearchTag",
       "fn_800589BC"
