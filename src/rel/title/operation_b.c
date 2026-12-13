@@ -2,7 +2,6 @@
 #include "types.h"
 
 typedef struct { u8 r, g, b, a; } Color8;
-typedef union { struct { u16 pad : 7; u16 value : 9; } a; } Bits;
 
 /* The work object fn_8_CF94 sets up. */
 typedef struct ScreenTask {
@@ -102,7 +101,6 @@ void fn_8_D024(void) {
     lbl_8_bss_544 = 4;
 }
 
-#pragma opt_propagation off
 void fn_8_D034(void) {
     const char *msgs[6] = {
         "By inputting data with the Paddle lever, view\nchange button and/or start button during the\nran"    "king display, you can sort by best laps,\nmaximum speed and machine type ranking. ",
@@ -111,7 +109,6 @@ void fn_8_D034(void) {
     };
     s32 n;
     s32 m;
-    s32 idx;
     f32 x;
     f64 curve;
     f32 alpha;
@@ -146,14 +143,13 @@ void fn_8_D034(void) {
         fn_1_A2D84(0xA9121C00);
     }
     if (lbl_8_bss_54C == 0) {
-        idx = lbl_8_bss_548;
-        curve = idx < 795.0 ? (f32)(idx - 795.0) / 15.0
-              : (idx > 975.0 ? (f32)(idx - 975.0) / 15.0 : 0.0);
+        curve = lbl_8_bss_548 < 795.0 ? (f32)(lbl_8_bss_548 - 795.0) / 15.0
+              : (lbl_8_bss_548 > 975.0 ? (f32)(lbl_8_bss_548 - 975.0) / 15.0 : 0.0);
         x = 320.0 + (640.0 * curve);
-        t = (idx < 780.0 || 990.0 < idx) ? 0.0
-          : ((795.0 < idx && idx < 975.0) ? 1.0
-          : ((780.0 <= idx && idx <= 795.0) ? (f32)(idx - 780.0) / 15.0
-          : (f32)(990.0 - idx) / 15.0));
+        t = (lbl_8_bss_548 < 780.0 || 990.0 < lbl_8_bss_548) ? 0.0
+          : ((795.0 < lbl_8_bss_548 && lbl_8_bss_548 < 975.0) ? 1.0
+          : ((780.0 <= lbl_8_bss_548 && lbl_8_bss_548 <= 795.0) ? (f32)(lbl_8_bss_548 - 780.0) / 15.0
+          : (f32)(990.0 - lbl_8_bss_548) / 15.0));
         alpha = t;
         alpha *= alpha;
         fn_1_49410();
@@ -180,11 +176,9 @@ void fn_8_D034(void) {
         }
     }
     fn_1_14BCBC(&lbl_8_bss_540, 0);
-    /* WARNING: compiler-diff device, not original code (9-bit field view of the pad word: retail keeps the word in r3 and
-     * the base in r4; plain shifts, masks, a pointer local and an s16 view all swap them) */
-    if (((((Bits *)&lbl_1_bss_9F8[1].pressed.buttons)->a.value >> 3) & 1) || ((lbl_1_bss_9F8[1].pressed.buttons >> 2) & 1) || (lbl_1_bss_9F8[1].pressed.buttons & 1)
-        || ((lbl_1_bss_9F8[1].pressed.buttons >> 1) & 1) || ((lbl_1_bss_9F8[0].pressed.buttons >> 11) & 1) || ((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1)
-        || ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1)) {
+    if (PAD_BIT(lbl_1_bss_9F8[1].pressed.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[1].pressed.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[1].pressed.buttons, 0)
+        || PAD_BIT(lbl_1_bss_9F8[1].pressed.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 11) || PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 9)
+        || PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
         if (0 == lbl_8_bss_54C) {
             lbl_8_bss_548 += 1800.0;
             lbl_8_bss_54C = 1;
@@ -198,7 +192,6 @@ void fn_8_D034(void) {
         fn_1_3F894();
     }
 }
-#pragma opt_propagation reset
 
 void fn_8_D5F4(void) {
     u32 t2, t3;
