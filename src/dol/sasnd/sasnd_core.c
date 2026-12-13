@@ -11,6 +11,26 @@ typedef struct SndAxVoice {
     u16 state;
 } SndAxVoice;
 
+#if VERSION == VERSION_PAL
+/* Header of a bank file: "gcax", then "DTPK" for a sound bank or "PCMD" for its wave data. 1.30
+ * keeps the two in separate files, and a loaded bank keeps its header. */
+typedef struct SndFileHeader {
+    u32 magic;
+    u32 type;
+    u32 version;
+    u32 size; /* of the data after the first 0x20 bytes */
+    u8 pad_10[0x34];
+    u32 unk_44;
+    u8 pad_48;
+    u8 trackCount;
+    u8 pad_4A[2];
+    u8 unk_4C;
+    u8 unk_4D;
+    u8 pad_4E[2];
+    u32 unk_50;
+    u32 unk_54;
+} SndFileHeader;
+#else
 /* sound bank file header: magics "gcax" and "DTPK" at +0x0, "TBLD" at +0xA4 */
 typedef struct SndFileHeader {
     u32 unk_0;
@@ -42,6 +62,7 @@ typedef struct SndFileChunk {
     u8 pad_10[0x10];
     u32 unk_20;
 } SndFileChunk;
+#endif
 
 extern BOOL OSDisableInterrupts(void);
 extern BOOL OSRestoreInterrupts(BOOL);
@@ -62,13 +83,25 @@ extern void AXRegisterAuxACallback(u32, u32);
 extern void AXRegisterAuxBCallback(u32, u32);
 extern u32 AXFXReverbHiShutdown(void *);
 extern u32 AXFXReverbStdShutdown(void *);
+#if VERSION == VERSION_PAL
+extern u32 AXFXReverbHiShutdownDpl2(void *);
+#endif
 extern s32 AXFXChorusShutdown(void *);
 extern s16 AXFXDelayShutdown(void *);
 extern void MIXSetInput(void *, s32);
 extern s32 MIXGetInput(void *);
 extern void fn_8005CBF4(u32);
 extern void fn_8005FCD8(u32);
+#if VERSION == VERSION_PAL
+extern void fn_80061D38(void);
+extern void fn_80061DA8(void);
+extern void fn_80061DF8(void);
+extern void fn_80061E28(void);
+extern void fn_80061E64(void);
+extern void fn_80061FB4(void);
+#else
 extern void fn_8005FDE0(u32);
+#endif
 extern u32 fn_8006060C(u32);
 extern void fn_800622B0(void);
 extern void fn_800631EC(void);
@@ -80,6 +113,9 @@ extern void fn_8006A1F8(void);
 extern const u16 lbl_80092C38[132];
 extern const s16 *const lbl_801A7348;
 extern u32 lbl_801A6410;
+#if VERSION == VERSION_PAL
+SndFxDpl2 lbl_801964A8;
+#endif
 SndFx3 lbl_801932A8;
 SndFx3 lbl_80193308;
 SndFx2 lbl_80193368;
@@ -94,7 +130,9 @@ SndState lbl_80193B48;
 SndState *lbl_801A6C80;
 volatile s32 lbl_801A6C7C; /* Updated asynchronously by the ARQ callback while polling. */
 BOOL lbl_801A6C78;
-static const char lbl_80092BD8[] = "\nsasnd Ver 1.13h Build:Jul  1 2003 21:06:15\n";
+static const char lbl_80092BD8[] =
+    VERSION_SELECT("\nsasnd Ver 1.13h Build:Jul  1 2003 21:06:15\n", "\nsasnd Ver 1.30 Build:Jun  2 2003 14:39:42\n",
+                   "\nsasnd Ver 1.13h Build:Jul  1 2003 21:06:15\n");
 static const char lbl_80092C08[] = "Cannot open %s";
 static const char lbl_80092C18[] = "Not Sound Allocation Size %d";
 const char *const lbl_801A7328 = lbl_80092BD8;
@@ -114,6 +152,9 @@ void fn_8006953C(u32 cmd);
 #pragma section code_type ".fzgxpool"
 static void fzgx_bss_layout(void) {
     volatile u8 s;  /* fzgx-allow: S2 layout primer sink: MWCC emits .bss objects in first-access order */
+#if VERSION == VERSION_PAL
+    s = *(u8 *)&lbl_801964A8;
+#endif
     s = *(u8 *)&lbl_801932A8;
     s = *(u8 *)&lbl_80193308;
     s = *(u8 *)&lbl_80193368;
@@ -173,6 +214,48 @@ s32 fn_800658B4(s32 arg0, u32 arg1) {
     return QueuePush(arg1);
 }
 
+#if VERSION == VERSION_PAL
+/* Frees the voices that ended and steps the ones that fade out. */
+void fn_800675D4(void) {
+    u8 i;
+    u8 type;
+    s32 r;
+    SndNote *motion;
+
+    for (i = 0; i < 0x40; i++) {
+        type = lbl_801A6C80->voice[i].state;
+        if (type == 0xFF) {
+            continue;
+        }
+        if (((SndAxVoice *)lbl_801A6C80->voice[i].obj)->state == 0) {
+            if (type != 4 || lbl_801A6C80->voice[i].active != 0) {
+                fn_8005FCD8(i);
+            }
+        } else if (lbl_801A6C80->voice[i].active == 2) {
+            if (type == 3) {
+                r = MIXGetInput(lbl_801A6C80->voice[i].obj);
+                if (lbl_801A6C80->voice[i].unk_E == 0 || r <= -450) {
+                    fn_8005FCD8(i);
+                } else {
+                    lbl_801A6C80->voice[i].unk_E--;
+                    r += lbl_801A6C80->voice[i].step;
+                    MIXSetInput(lbl_801A6C80->voice[i].obj, r);
+                }
+            } else if (lbl_801A6C80->voice[i].unk_E == 2 && lbl_801A6C80->voice[i].unk_BC == (s32)0xFC400000) {
+                fn_8005FCD8(i);
+            }
+        } else if (lbl_801A6C80->voice[i].active == 1) {
+            if (lbl_801A6C80->voice[i].unk_E == 0 && lbl_801A6C80->voice[i].unk_BC == 0) {
+                motion = lbl_801A6C80->voice[i].note;
+                lbl_801A6C80->voice[i].unk_B4 = motion->unk_E << 16;
+                lbl_801A6C80->voice[i].unk_B8 = motion->unk_10 << 16;
+                lbl_801A6C80->voice[i].unk_E = 1;
+            }
+        }
+    }
+}
+#endif
+
 void fn_80065A7C(u32 arg0) {
     if (lbl_801A6C80->outCount >= 0x40) {
         return;
@@ -195,6 +278,435 @@ void fn_80065AD0(u32 request) {
     lbl_801A6C7C = 0;
 }
 
+#if VERSION == VERSION_PAL
+s32 fn_80065D70(u32 arg0) {
+    s32 ret = 0;
+
+    if (arg0 >= 16) {
+        ret = -1;
+    } else if (lbl_801A6C80->chan[arg0].unk_0 != 0xFFFFFFFF) {
+        fn_8006060C(arg0);
+        fn_80064D4C(arg0, 0);
+        fn_80064D4C(arg0, 1);
+        lbl_801A6C80->unk_460 -= lbl_801A6C80->chan[arg0].unk_C;
+        lbl_801A6C80->chan[arg0].unk_0 = -1;
+        lbl_801A6C80->chan[arg0].unk_E = 0xFF;
+        lbl_801A6C80->chan[arg0].id = 0xFF;
+        lbl_801A6C80->chan[arg0].unk_C = 0;
+        lbl_801A6C80->unk_184[arg0] = 0;
+        lbl_801A6C80->chan[arg0].bank = NULL;
+        lbl_801A6C80->unk_22C[arg0] = 0;
+        lbl_801A6C80->chan[arg0].base = 0;
+    } else {
+        ret = -2;
+    }
+    return ret;
+}
+
+/* Divides the bank memory and the wave memory into 16 areas each. An area in use keeps its size. */
+s32 fn_800678E4(u32 *bankSize, u32 *waveSize) {
+    u32 *size = bankSize;
+    s32 ret = 0;
+    u32 total = 0;
+    s32 used = -1;
+    s32 first = 16;
+    s32 i;
+    u32 next;
+
+    for (i = 1; i < 16; i++) {
+        if (lbl_801A6C80->unk_184[i - 1] == 1) {
+            used = i - 1;
+            break;
+        }
+    }
+    for (i = 1; i < 16; i++, size++) {
+        if (lbl_801A6C80->unk_144[i - 1] != *size) {
+            first = i - 1;
+            break;
+        }
+    }
+    for (i = 0, size = bankSize; i < 16; i++, size++) {
+        if (*size & 0x1F) {
+            ret = -3;
+            break;
+        }
+    }
+    if (used < first && ret == 0) {
+        for (i = 1; i < 16; i++, bankSize++) {
+            total += *bankSize;
+            next = lbl_801A6C80->unk_104[i - 1] + *bankSize;
+            if (total <= lbl_801A6C80->unk_194) {
+                lbl_801A6C80->unk_144[i - 1] = *bankSize;
+                lbl_801A6C80->unk_104[i] = next;
+            } else {
+                ret = -1;
+                break;
+            }
+        }
+        if (ret == 0) {
+            total += *bankSize;
+            lbl_801A6C80->unk_144[15] = *bankSize;
+            lbl_801A6C80->unk_198 = (u8 *)(lbl_801A6C80->unk_104[0] + total);
+            lbl_801A6C80->unk_19C = lbl_801A6C80->unk_194 - total;
+        }
+    } else {
+        ret = -2;
+    }
+
+    if (ret == 0) {
+        size = waveSize;
+        first = 16;
+        for (i = 1; i < 16; i++, size++) {
+            if (lbl_801A6C80->unk_1EC[i - 1] != *size) {
+                first = i - 1;
+                break;
+            }
+        }
+        for (i = 0, size = waveSize; i < 16; i++, size++) {
+            if (*size & 0x3F) {
+                ret = -4;
+                break;
+            }
+        }
+        total = 0;
+        if (used < first && ret == 0) {
+            for (i = 1; i < 16; i++, waveSize++) {
+                total += *waveSize;
+                next = lbl_801A6C80->unk_1AC[i - 1] + *waveSize;
+                if (total <= lbl_801A6C80->unk_23C) {
+                    lbl_801A6C80->unk_1AC[i] = next;
+                    lbl_801A6C80->unk_1EC[i - 1] = *waveSize;
+                } else {
+                    ret = -5;
+                    break;
+                }
+            }
+            if (ret == 0) {
+                lbl_801A6C80->unk_1EC[15] = *waveSize;
+            }
+        } else {
+            ret = -6;
+        }
+        if (ret == 0) {
+            lbl_801A6C80->unk_45F = 1;
+        }
+    }
+    return ret;
+}
+
+/* Opens the bank that is already in memory area arg0. */
+s32 fn_80067EC0(u32 arg0) {
+    s32 ret = 0;
+    SndFileHeader *hdr;
+
+    if (arg0 >= 16) {
+        return -1;
+    }
+    if (lbl_801A6C80->unk_45F == 0) {
+        return -4;
+    }
+    if (lbl_801A6C80->chan[arg0].unk_0 == 0xFFFFFFFF) {
+        if (lbl_801A6C80->unk_184[arg0] == 0) {
+            hdr = (SndFileHeader *)lbl_801A6C80->unk_104[arg0];
+            if (hdr->magic != 'gcax' || hdr->type != 'DTPK') {
+                ret = -2;
+            } else if (hdr->version < 0x23C0000) {
+                ret = -7;
+            } else {
+                if (lbl_801A6C80->unk_460 + hdr->trackCount <= 0x40) {
+                    lbl_801A6C80->unk_460 += hdr->trackCount;
+                    lbl_801A6C80->unk_184[arg0] = 1;
+                    lbl_801A6C80->chan[arg0].bank = (SndBank *)hdr;
+                    lbl_801A6C80->chan[arg0].unk_C = hdr->trackCount;
+                    lbl_801A6C80->chan[arg0].unk_0 = hdr->unk_44;
+                    lbl_801A6C80->chan[arg0].id = hdr->unk_4C;
+                    lbl_801A6C80->chan[arg0].unk_E = hdr->unk_4D;
+                    lbl_801A6C80->unk_478 = hdr->unk_50;
+                    lbl_801A6C80->unk_47C = hdr->unk_54;
+                    fn_800657F4(arg0);
+                } else {
+                    ret = -5;
+                }
+            }
+        } else {
+            ret = -6;
+        }
+    } else {
+        ret = -3;
+    }
+    return ret;
+}
+
+#define SND_ALLOC(dst, sz) { BOOL en = OSDisableInterrupts(); dst = OSAllocFromHeap(lbl_801A6410, sz); OSRestoreInterrupts(en); }
+
+/* Size of bank area i. The helper is inferred: fn_80065F34 of the older versions reads its free space through
+ * the same kind of inline. */
+static inline s32 AreaSize(SndState *state, u32 i) {
+    return state->unk_144[i];
+}
+
+/* Loads wave file arg1 into wave area arg2, then bank file arg0 into bank area arg2. */
+s32 fn_80068030(char *bankName, char *waveName, u32 arg2) {
+    u32 size;
+    s32 len;
+    SndFileHeader *hdr;
+    s32 rem;
+    SndFileHeader *info;
+    u32 dst;
+    u32 off;
+    DVDFileInfo fi;
+    s32 ret = 0;
+    u32 chunk;
+    s32 tries;
+    s32 idx;
+    BOOL enabled;
+    u8 *buf;
+    u8 *bank;
+
+    if (arg2 >= 16) {
+        return -1;
+    }
+    if (lbl_801A6C80->unk_45F == 0) {
+        return -4;
+    }
+    if (lbl_801A6C80->unk_144[arg2] == 0) {
+        return -6;
+    }
+    if (lbl_801A6C80->chan[arg2].unk_0 == 0xFFFFFFFF) {
+        if (!DVDOpen(waveName, &fi)) {
+            char msg[0x400];
+            sprintf(msg, lbl_80092C08, waveName);
+            return -1;
+        }
+        hdr = (SndFileHeader *)lbl_801A6C80->unk_104[arg2];
+        len = DVDReadPrio(&fi, hdr, 0x20, 0, 2);
+        DCInvalidateRange(hdr, len);
+        idx = -1;
+        if (hdr->type == 'PCMD') {
+            size = hdr->size + 0x20;
+            if (lbl_801A6C80->unk_1EC[arg2] >= size && lbl_801A6C80->unk_22C[arg2] == 0) {
+                idx = arg2;
+            }
+            if (idx >= 0) {
+                lbl_801A6C80->unk_22C[idx] = 1;
+                lbl_801A6C80->chan[idx].base = lbl_801A6C80->unk_1AC[idx];
+                if (size != 0) {
+                    SND_ALLOC(buf, size);
+                    if (buf != NULL) {
+                        len = DVDReadPrio(&fi, buf, size, 0, 2);
+                        DCInvalidateRange(buf, len);
+                        lbl_801A6C7C = 1;
+                        ARQPostRequest(&lbl_80193B08, 0, 0, 1, (u32)buf, lbl_801A6C80->unk_1AC[idx], size, fn_80065AD0);
+                        while (1) {
+                            if (lbl_801A6C7C == 0) {
+                                break;
+                            }
+                        }
+                    } else {
+                        rem = size;
+                        off = 0;
+                        if (size >= 0x20000) {
+                            enabled = OSDisableInterrupts();
+                            for (tries = 20, chunk = 0x14000; tries != 0; tries--, chunk -= 0x1000) {
+                                size = chunk;
+                                buf = OSAllocFromHeap(lbl_801A6410, chunk);
+                                if (buf != NULL) {
+                                    break;
+                                }
+                            }
+                            OSRestoreInterrupts(enabled);
+                        } else {
+                            buf = NULL;
+                        }
+                        if (buf != NULL) {
+                            dst = lbl_801A6C80->unk_1AC[idx];
+                            while ((s32)(rem - size) > 0) {
+                                len = DVDReadPrio(&fi, buf, size, off, 2);
+                                off += len;
+                                rem -= len;
+                                DCInvalidateRange(buf, len);
+                                lbl_801A6C7C = 1;
+                                ARQPostRequest(&lbl_80193B08, 0, 0, 1, (u32)buf, dst, size, fn_80065AC4);
+                                while (lbl_801A6C7C != 0) {
+                                }
+                                dst += len;
+                            }
+                            if (rem >= 0) {
+                                len = DVDReadPrio(&fi, buf, rem, off, 2);
+                                DCInvalidateRange(buf, len);
+                                lbl_801A6C7C = 1;
+                                ARQPostRequest(&lbl_80193B08, 0, 0, 1, (u32)buf, dst, rem, fn_80065AD0);
+                                while (1) {
+                                    if (lbl_801A6C7C == 0) {
+                                        break;
+                                    }
+                                }
+                            }
+                        } else if ((chunk = AreaSize(lbl_801A6C80, arg2)) != 0) {
+                            buf = (u8 *)lbl_801A6C80->unk_104[arg2];
+                            dst = lbl_801A6C80->unk_1AC[idx];
+                            while ((s32)(rem - chunk) >= 0) {
+                                len = DVDReadPrio(&fi, buf, chunk, off, 2);
+                                off += len;
+                                rem -= len;
+                                DCInvalidateRange(buf, len);
+                                lbl_801A6C7C = 1;
+                                ARQPostRequest(&lbl_80193B08, 0, 0, 1, (u32)buf, dst, chunk, fn_80065AC4);
+                                while (lbl_801A6C7C != 0) {
+                                }
+                                dst += len;
+                            }
+                            if (rem != 0) {
+                                len = DVDReadPrio(&fi, buf, rem, off, 2);
+                                DCInvalidateRange(buf, len);
+                                lbl_801A6C7C = 1;
+                                ARQPostRequest(&lbl_80193B08, 0, 0, 1, (u32)buf, dst, rem, fn_80065AC4);
+                                while (1) {
+                                    if (lbl_801A6C7C == 0) {
+                                        break;
+                                    }
+                                }
+                            }
+                        } else {
+                            ret = -8;
+                        }
+                    }
+                } else {
+                    ret = -7;
+                }
+            } else {
+                ret = -6;
+            }
+        } else {
+            ret = -2;
+        }
+        DVDClose(&fi);
+
+        if (ret == 0) {
+            if (!DVDOpen(bankName, &fi)) {
+                char msg[0x400];
+                sprintf(msg, lbl_80092C08, bankName);
+                return -1;
+            }
+            hdr = (SndFileHeader *)lbl_801A6C80->unk_104[arg2];
+            len = DVDReadPrio(&fi, hdr, 0xC0, 0, 2);
+            DCInvalidateRange(hdr, len);
+            if (hdr->magic != 'gcax' || hdr->type != 'DTPK') {
+                ret = -2;
+            } else if (hdr->version < 0x23C0000) {
+                ret = -9;
+            } else {
+                if (lbl_801A6C80->unk_144[arg2] >= hdr->size + 0x20 && lbl_801A6C80->unk_184[arg2] == 0) {
+                    idx = arg2;
+                }
+                if (idx >= 0) {
+                    if (lbl_801A6C80->unk_460 + hdr->trackCount <= 0x40 && ret == 0) {
+                        bank = (u8 *)lbl_801A6C80->unk_104[arg2];
+                        DVDReadPrio(&fi, bank, hdr->size + 0x20, 0, 2);
+                        info = (SndFileHeader *)lbl_801A6C80->unk_104[arg2];
+                        lbl_801A6C80->unk_460 += info->trackCount;
+                        lbl_801A6C80->unk_184[arg2] = 1;
+                        lbl_801A6C80->chan[arg2].bank = (SndBank *)bank;
+                        lbl_801A6C80->chan[arg2].unk_C = info->trackCount;
+                        lbl_801A6C80->chan[arg2].unk_0 = info->unk_44;
+                        lbl_801A6C80->chan[arg2].id = info->unk_4C;
+                        lbl_801A6C80->chan[arg2].unk_E = info->unk_4D;
+                        lbl_801A6C80->unk_478 = info->unk_50;
+                        lbl_801A6C80->unk_47C = info->unk_54;
+                        fn_800657F4(arg2);
+                    } else {
+                        ret = -5;
+                    }
+                } else {
+                    ret = -6;
+                }
+            }
+            DVDClose(&fi);
+        }
+    } else {
+        ret = -3;
+    }
+    return ret;
+}
+
+/* Copies bank file image arg0 and wave file image arg1 into areas arg2. */
+s32 fn_800686C4(SndFileHeader *hdr, SndFileHeader *wave, u32 arg2) {
+    s32 ret = 0;
+    s32 idx;
+    SndFileHeader *info;
+    u8 *bank;
+
+    if (arg2 >= 16) {
+        return -1;
+    }
+    if (lbl_801A6C80->unk_45F == 0) {
+        return -4;
+    }
+    if (lbl_801A6C80->chan[arg2].unk_0 == 0xFFFFFFFF) {
+        if (hdr->magic != 'gcax' || hdr->type != 'DTPK') {
+            ret = -2;
+        } else if (hdr->version < 0x23C0000) {
+            ret = -9;
+        } else {
+            if (lbl_801A6C80->unk_144[arg2] >= hdr->size + 0x20 && lbl_801A6C80->unk_184[arg2] == 0) {
+                idx = arg2;
+            }
+            if (idx >= 0) {
+                if (lbl_801A6C80->unk_460 + hdr->trackCount <= 0x40 && ret == 0) {
+                    bank = (u8 *)lbl_801A6C80->unk_104[arg2];
+                    memcpy(bank, hdr, hdr->size + 0x20);
+                    info = (SndFileHeader *)lbl_801A6C80->unk_104[arg2];
+                    lbl_801A6C80->unk_460 += info->trackCount;
+                    lbl_801A6C80->unk_184[arg2] = 1;
+                    lbl_801A6C80->chan[arg2].bank = (SndBank *)bank;
+                    lbl_801A6C80->chan[arg2].unk_C = info->trackCount;
+                    lbl_801A6C80->chan[arg2].unk_0 = info->unk_44;
+                    lbl_801A6C80->chan[arg2].id = info->unk_4C;
+                    lbl_801A6C80->chan[arg2].unk_E = info->unk_4D;
+                    lbl_801A6C80->unk_478 = info->unk_50;
+                    lbl_801A6C80->unk_47C = info->unk_54;
+                    fn_800657F4(arg2);
+                } else {
+                    ret = -5;
+                }
+            } else {
+                ret = -6;
+            }
+        }
+    } else {
+        ret = -3;
+    }
+
+    if (ret == 0) {
+        idx = -1;
+        if (lbl_801A6C80->unk_1EC[arg2] >= wave->size + 0x20) {
+            idx = arg2;
+        }
+        if (idx >= 0) {
+            if (wave->magic != 'gcax' || wave->type != 'PCMD') {
+                ret = -8;
+            }
+            if (ret == 0) {
+                lbl_801A6C80->unk_22C[idx] = 1;
+                lbl_801A6C80->chan[arg2].base = lbl_801A6C80->unk_1AC[idx];
+                if (wave->size != 0) {
+                    lbl_801A6C7C = 1;
+                    ARQPostRequest(&lbl_80193B08, 0, 0, 1, (u32)wave, lbl_801A6C80->unk_1AC[idx], wave->size + 0x20,
+                                   fn_80065AC4);
+                    while (1) {
+                        if (lbl_801A6C7C == 0) {
+                            break;
+                        }
+                    }
+                }
+            }
+        } else {
+            ret = -7;
+        }
+    }
+    return ret;
+}
+#else
 #pragma opt_dead_assignments off
 s32 fn_80065B08(u32 arg0) {
  u32 v0; s32 v1; u32 v2; s32 v3; s32 v4;
@@ -683,6 +1195,7 @@ s32 fn_80066C14(SndFileHeader *data, u32 arg1) {
     }
     return ret;
 }
+#endif
 
 s32 fn_800672E4(u32 arg0, s32 arg1) {
     u8 *base;
@@ -878,6 +1391,94 @@ u32 __OSBusClock : FZGX_ADDR___OSBusClock;
 #define OS_BUS_CLOCK __OSBusClock
 #define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
 
+#if VERSION == VERSION_PAL
+BOOL fn_8006A3A4(void);
+
+static inline void PushOut(u32 msg) {
+    if (lbl_801A6C80->outCount < 0x40) {
+        lbl_801A6C80->outQueue[lbl_801A6C80->outWrite] = msg;
+        lbl_801A6C80->outWrite = (lbl_801A6C80->outWrite + 1) & 0x3F;
+        lbl_801A6C80->outCount++;
+    }
+}
+
+/* Runs one event of the output queue. */
+static inline void HandleEvent(u32 msg) {
+    lbl_801A6C80->command = msg;
+    if ((msg >> 24) >= 0x80) {
+        switch ((msg >> 24) & 0xF0) {
+        case 0x80:
+            fn_80061DF8();
+            break;
+        case 0x90:
+            fn_80061DA8();
+            break;
+        case 0xA0:
+            fn_80061D38();
+            break;
+        case 0xB0:
+            fn_80061FB4();
+            break;
+        case 0xC0:
+            fn_80061E64();
+            break;
+        case 0xD0:
+            break;
+        case 0xE0:
+            fn_80061E28();
+            break;
+        case 0xF0:
+            break;
+        }
+    }
+}
+
+void fn_80067974(void) {
+    u32 msg;
+    u8 n;
+
+    if (lbl_801A6C80->ready != 1) {
+        return;
+    }
+    lbl_801A6C80->ready = 0;
+    fn_8006A3A4();
+    fn_800675D4();
+
+    n = lbl_801A6C80->budget;
+    if (lbl_801A6C80->inCount != 0) {
+        do {
+            msg = lbl_801A6C80->inQueue[lbl_801A6C80->inRead];
+            if ((msg >> 24) == 0xA0) {
+                PushOut(msg | 0x40);
+                fn_8006953C(msg | 0x40);
+            } else if ((msg >> 24) < 0xA8) {
+                PushOut(msg);
+            } else if ((msg >> 24) < 0xAD) {
+                fn_8006953C(msg);
+            } else {
+                PushOut(msg);
+            }
+            n--;
+            lbl_801A6C80->inQueue[lbl_801A6C80->inRead] = 0;
+            lbl_801A6C80->inRead = (lbl_801A6C80->inRead + 1) & 0x3F;
+            lbl_801A6C80->inCount--;
+        } while (lbl_801A6C80->inCount != 0 && n != 0);
+    }
+
+    if (lbl_801A6C80->outCount != 0) {
+        do {
+            msg = lbl_801A6C80->outQueue[lbl_801A6C80->outRead];
+            HandleEvent(msg);
+            lbl_801A6C80->outQueue[lbl_801A6C80->outRead] = 0;
+            lbl_801A6C80->outRead = (lbl_801A6C80->outRead + 1) & 0x3F;
+            lbl_801A6C80->outCount--;
+        } while (lbl_801A6C80->outCount != 0);
+    }
+
+    fn_80068EB4();
+    lbl_801A6C80->ready = 1;
+}
+#else
 void fn_80067974(void) {
     u32 tick;
     u32 elapsed;
@@ -986,6 +1587,7 @@ void fn_80067974(void) {
     lbl_801A6C80->frames++;
     lbl_801A6C80->ready = 1;
 }
+#endif
 
 u32 fn_80067DE4(void) {
 	SndState *base;
@@ -1025,6 +1627,11 @@ u32 fn_80067DE4(void) {
 	case 3:
 		AXFXDelayShutdown(&lbl_80193308);
 		break;
+#if VERSION == VERSION_PAL
+	case 4:
+		AXFXReverbHiShutdownDpl2(&lbl_801964A8);
+		break;
+#endif
 	}
 	AXRegisterAuxACallback(0, 0);
 
@@ -1077,8 +1684,10 @@ void fn_80067F68(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
     lbl_801A6C80->unk_46C = 0;
     lbl_801A6C80->unk_465 = 0;
     lbl_801A6C80->unk_5B18 = 0;
+#if VERSION != VERSION_PAL
     lbl_801A6C80->callback = 0;
     lbl_801A6C80->unk_5B20 = -1;
+#endif
 
     for (i = 0; i < 64; i++) {
         lbl_801A6C80->inQueue[i] = 0;
@@ -1196,6 +1805,33 @@ s32 fn_80068BFC(u32 arg0,u32 arg1,u32 arg2,u32 arg3,u32 arg4,u32 arg5) {
     return 0;
 }
 
+
+#if VERSION == VERSION_PAL
+/* Advances the sequencers by the time since the last call. */
+BOOL fn_8006A3A4(void) {
+    BOOL ticked = FALSE;
+    u32 tick = OSGetTick();
+    u32 elapsed;
+    u8 i;
+    s32 active;
+
+    /* OSTicksToMilliseconds, rounded */
+    elapsed = floor((f32)(0.5 + (f32)(((tick - lbl_801A6C80->lastTick) * 8) / (OS_TIMER_CLOCK / 125000)) / 1000.0));
+    lbl_801A6C80->elapsed = elapsed;
+    if (elapsed != 0) {
+        for (i = 0; i < 0x10; i++) {
+            active = lbl_801A6C80->seq[i].flags;
+            if (active != 0 && !(active & 1)) {
+                lbl_801A6C80->seq[i].wait -= lbl_801A6C80->seq[i].tempo * elapsed;
+                lbl_801A6C80->frames++;
+            }
+        }
+        ticked = TRUE;
+    }
+    lbl_801A6C80->lastTick = tick;
+    return ticked;
+}
+#endif
 
 /* Sentinel stored in SeqTrack.loop: no return address pending. */
 #define SEQ_NO_LOOP 0xFF000000u
@@ -1594,9 +2230,12 @@ void fn_8006953C(u32 cmd) {
         lbl_801A6C80->seq[idx].cur = rec_2 + 1;
     }
     fn_80068EB4();
-    } else if (lbl_801A6C80->callback != NULL) {
+    }
+#if VERSION != VERSION_PAL
+    else if (lbl_801A6C80->callback != NULL) {
         lbl_801A6C80->callback(-3, cmd);
     }
+#endif
 }
 
 void fn_80069AE0(void) {

@@ -6752,13 +6752,25 @@
       "fn_80069AE0"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-inline",
       "on,noauto"
     ],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "fn_80069B10",
+        ".rodata": "lbl_80092C38",
+        ".bss": "lbl_80199670"
+      }
+    },
+    "split_start_for": {
+      "GFZP01": {
+        ".bss": "lbl_801964A8"
+      }
+    }
   },
   {
     "module": "main",
