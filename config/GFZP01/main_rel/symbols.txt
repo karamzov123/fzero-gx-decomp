@@ -6930,6 +6930,7 @@ fn_1_4D494 = .text:0x0004DAA0; // type:function size:0x34
 fn_1_4D4C8 = .text:0x0004DAD4; // type:function size:0x2BC
 lbl_1_data_43E78 = .data:0x0004E0E0; // type:object
 fn_1_4DCB8 = .text:0x0004E3B8; // type:function size:0x18
+decode_octal_escapes = .text:0x0004E4C8; // type:function size:0x5C
 fn_1_4DCD0 = .text:0x0004E524; // type:function size:0x10
 fn_1_4DCE0 = .text:0x0004E534; // type:function size:0x10
 fn_1_4DCF0 = .text:0x0004E544; // type:function size:0x10
