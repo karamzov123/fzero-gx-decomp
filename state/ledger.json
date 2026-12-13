@@ -44408,7 +44408,7 @@
   {
    "symbol": "fn_8008E718",
    "module": "main",
-   "unit": "dol/fn_8008E718.c",
+   "unit": "dol/trk/MWCriticalSection_gc.c",
    "addr": 2148067096,
    "size": 36,
    "status": "matched",
@@ -44425,7 +44425,7 @@
   {
    "symbol": "fn_8008E73C",
    "module": "main",
-   "unit": "dol/fn_8008E718.c",
+   "unit": "dol/trk/MWCriticalSection_gc.c",
    "addr": 2148067132,
    "size": 48,
    "status": "matched",
@@ -44442,7 +44442,7 @@
   {
    "symbol": "fn_8008E76C",
    "module": "main",
-   "unit": "dol/fn_8008E718.c",
+   "unit": "dol/trk/MWCriticalSection_gc.c",
    "addr": 2148067180,
    "size": 4,
    "status": "matched",

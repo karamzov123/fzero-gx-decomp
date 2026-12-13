@@ -4342,7 +4342,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_8008E718.c",
+    "source": "dol/trk/MWCriticalSection_gc.c",
     "symbols": [
       "fn_8008E718",
       "fn_8008E73C",

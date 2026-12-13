@@ -531,7 +531,7 @@ dol/runtime/w_pow.c:
 dol/MWTRACE.c:
 	.text       start:0x8008E6C8 end:0x8008E718 align:4
 
-dol/fn_8008E718.c:
+dol/trk/MWCriticalSection_gc.c:
 	.text       start:0x8008E718 end:0x8008E770 align:4
 
 dol/AMC_IsStub.c:
