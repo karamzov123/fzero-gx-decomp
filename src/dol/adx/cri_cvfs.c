@@ -19,160 +19,157 @@ typedef struct CvFsDevice {
 } CvFsDevice;
 
 
-#pragma section ".fzgxpool" ".fzgxpool"
-#pragma push
-#pragma force_active on
-static const char fzgx_pool_ver[48] = "\nCVFS/GC Ver.2.33 Build:May  9 2003 17:09:56\n";
+static const char ver[48] = "\nCVFS/GC Ver.2.33 Build:May  9 2003 17:09:56\n";
 /* volatile required to keep CRI build version pointer in .rodata */
-const char* const volatile lbl_80091390__fzgx_offset_30 = fzgx_pool_ver;
-static const char fzgx_pool_path_format[8] = "%s:%s";
-static const char fzgx_pool_set_default_volume_bad_device[40] =
+const char* const volatile lbl_80091390__fzgx_offset_30 = ver;
+static const char path_format[8] = "%s:%s";
+static const char set_default_volume_bad_device[40] =
     "cvFsSetDefVol #1:illegal device name";
-static const char fzgx_pool_set_default_volume_bad_volume[40] =
+static const char set_default_volume_bad_volume[40] =
     "cvFsSetDefVol #2:illegal volume name";
-static const char fzgx_pool_set_default_volume_no_device[36] =
+static const char set_default_volume_no_device[36] =
     "cvFsSetDefVol #3:device not found";
-static const char fzgx_pool_get_volume_info_bad_device[44] =
+static const char get_volume_info_bad_device[44] =
     "cvFsGetVolumeInfo #1:illegal device name";
-static const char fzgx_pool_get_volume_info_bad_volume[44] =
+static const char get_volume_info_bad_volume[44] =
     "cvFsGetVolumeInfo #2:illegal volume name";
-static const char fzgx_pool_get_volume_info_no_device[40] =
+static const char get_volume_info_no_device[40] =
     "cvFsGetVolumeInfo #3:device not found";
-static const char fzgx_pool_delete_volume_bad_device[40] =
+static const char delete_volume_bad_device[40] =
     "cvFsDelVolume #1:illegal device name";
-static const char fzgx_pool_delete_volume_bad_volume[40] =
+static const char delete_volume_bad_volume[40] =
     "cvFsDelVolume #2:illegal volume name";
-static const char fzgx_pool_delete_volume_no_device[36] =
+static const char delete_volume_no_device[36] =
     "cvFsDelVolume #3:device not found";
-static const char fzgx_pool_add_volume_bad_device[40] =
+static const char add_volume_bad_device[40] =
     "cvFsAddVolumeEx #1:illegal device name";
-static const char fzgx_pool_add_volume_bad_volume[40] =
+static const char add_volume_bad_volume[40] =
     "cvFsAddVolumeEx #2:illegal volume name";
-static const char fzgx_pool_add_volume_bad_handle[40] =
+static const char add_volume_bad_handle[40] =
     "cvFsAddVolumeEx #3:illegal image handle";
-static const char fzgx_pool_add_volume_no_device[36] =
+static const char add_volume_no_device[36] =
     "cvFsAddVolumeEx #3:device not found";
-static const char fzgx_pool_set_volume_bad_device[40] =
+static const char set_volume_bad_device[40] =
     "cvFsSetCurVolume #1:illegal device name";
-static const char fzgx_pool_set_volume_bad_handle[44] =
+static const char set_volume_bad_handle[44] =
     "cvFsSetCurVolume #2:illegal image handle";
-static const char fzgx_pool_set_volume_no_device[40] =
+static const char set_volume_no_device[40] =
     "cvFsSetCurVolume #3:device not found";
-static const char fzgx_pool_opt2_bad_handle[28] = "cvFsOptFn2 #1:handle error";
-static const char fzgx_pool_opt2_bad_interface[28] = "cvFsOptFn2 #2:vtbl error";
-static const char fzgx_pool_opt1_bad_handle[28] = "cvFsOptFn1 #1:handle error";
-static const char fzgx_pool_opt1_bad_interface[28] = "cvFsOptFn1 #2:vtbl error";
-static const char fzgx_pool_get_device_name_bad_interface[32] =
+static const char opt2_bad_handle[28] = "cvFsOptFn2 #1:handle error";
+static const char opt2_bad_interface[28] = "cvFsOptFn2 #2:vtbl error";
+static const char opt1_bad_handle[28] = "cvFsOptFn1 #1:handle error";
+static const char opt1_bad_interface[28] = "cvFsOptFn1 #2:vtbl error";
+static const char get_device_name_bad_interface[32] =
     "cvFsGetDevName #1:vtbl error";
-static const char fzgx_pool_delete_file_bad_name[36] =
+static const char delete_file_bad_name[36] =
     "cvFsDeleteFile #1:illegal file name";
-static const char fzgx_pool_delete_file_bad_device[40] =
+static const char delete_file_bad_device[40] =
     "cvFsDeleteFile #2:illegal device name";
-static const char fzgx_pool_delete_file_no_device[36] =
+static const char delete_file_no_device[36] =
     "cvFsDeleteFile #3:device not found";
-static const char fzgx_pool_delete_file_bad_interface[32] =
+static const char delete_file_bad_interface[32] =
     "cvFsDeleteFile #4:vtbl error";
-static const char fzgx_pool_remove_dir_bad_name[40] =
+static const char remove_dir_bad_name[40] =
     "cvFsRemoveDir #1:illegal directory name";
-static const char fzgx_pool_remove_dir_bad_device[40] =
+static const char remove_dir_bad_device[40] =
     "cvFsRemoveDir #2:illegal device name";
-static const char fzgx_pool_remove_dir_no_device[36] =
+static const char remove_dir_no_device[36] =
     "cvFsRemoveDir #3:device not found";
-static const char fzgx_pool_remove_dir_bad_interface[28] =
+static const char remove_dir_bad_interface[28] =
     "cvFsRemoveDir #4:vtbl error";
-static const char fzgx_pool_make_dir_bad_name[40] =
+static const char make_dir_bad_name[40] =
     "cvFsMakeDir #1:illegal directory name";
-static const char fzgx_pool_make_dir_bad_device[36] =
+static const char make_dir_bad_device[36] =
     "cvFsMakeDir #2:illegal device name";
-static const char fzgx_pool_make_dir_no_device[32] =
+static const char make_dir_no_device[32] =
     "cvFsMakeDir #3:device not found";
-static const char fzgx_pool_make_dir_bad_interface[28] =
+static const char make_dir_bad_interface[28] =
     "cvFsMakeDir #4:vtbl error";
-static const char fzgx_pool_max_rate_bad_handle[36] =
+static const char max_rate_bad_handle[36] =
     "cvFsGetMaxByteRate #1:handle error";
-static const char fzgx_pool_max_rate_bad_interface[36] =
+static const char max_rate_bad_interface[36] =
     "cvFsGetMaxByteRate #2:vtbl error";
-static const char fzgx_pool_exists_bad_device[40] =
+static const char exists_bad_device[40] =
     "cvFsIsExistFile #2:illegal device name";
-static const char fzgx_pool_exists_bad_name[40] =
+static const char exists_bad_name[40] =
     "cvFsIsExistFile #1:illegal file name";
-static const char fzgx_pool_exists_no_device[36] =
+static const char exists_no_device[36] =
     "cvFsIsExistFile #3:device not found";
-static const char fzgx_pool_exists_bad_interface[32] =
+static const char exists_bad_interface[32] =
     "cvFsIsExistFile #4:vtbl error";
-static const char fzgx_pool_change_dir_bad_name[40] =
+static const char change_dir_bad_name[40] =
     "cvFsChangeDir #1:illegal directory name";
-static const char fzgx_pool_change_dir_bad_device[40] =
+static const char change_dir_bad_device[40] =
     "cvFsChangeDir #2:illegal device name";
-static const char fzgx_pool_change_dir_no_device[36] =
+static const char change_dir_no_device[36] =
     "cvFsChangeDir #3:device not found";
-static const char fzgx_pool_change_dir_bad_interface[28] =
+static const char change_dir_bad_interface[28] =
     "cvFsChangeDir #4:vtbl error";
-static const char fzgx_pool_num_transfers_bad_handle[32] =
+static const char num_transfers_bad_handle[32] =
     "cvFsGetNumTr #1:handle error";
-static const char fzgx_pool_num_transfers_bad_interface[28] =
+static const char num_transfers_bad_interface[28] =
     "cvFsGetNumTr #2:vtbl error";
-static const char fzgx_pool_set_sector_bad_handle[32] =
+static const char set_sector_bad_handle[32] =
     "cvFsSetSctLen #3:handle error";
-static const char fzgx_pool_set_sector_bad_interface[28] =
+static const char set_sector_bad_interface[28] =
     "cvFsSetSctLen #4:vtbl error";
-static const char fzgx_pool_get_sector_bad_handle[32] =
+static const char get_sector_bad_handle[32] =
     "cvFsGetSctLen #1:handle error";
-static const char fzgx_pool_get_sector_bad_interface[28] =
+static const char get_sector_bad_interface[28] =
     "cvFsGetSctLen #2:vtbl error";
-static const char fzgx_pool_free_size_no_device[36] =
+static const char free_size_no_device[36] =
     "cvFsGetFreeSize #5:device not found";
-static const char fzgx_pool_free_size_bad_interface[32] =
+static const char free_size_bad_interface[32] =
     "cvFsGetFreeSize #6:vtbl error";
-static const char fzgx_pool_size_by_handle_bad_handle[48] =
+static const char size_by_handle_bad_handle[48] =
     "cvFsGetFileSizeByHndl #1:illegal file handle";
-static const char fzgx_pool_size_ex_bad_name[40] =
+static const char size_ex_bad_name[40] =
     "cvFsGetFileSizeEx #1:illegal file name";
-static const char fzgx_pool_size_ex_bad_device[44] =
+static const char size_ex_bad_device[44] =
     "cvFsGetFileSizeEx #2:illegal device name";
-static const char fzgx_pool_size_ex_no_device[40] =
+static const char size_ex_no_device[40] =
     "cvFsGetFileSizeEx #3:device not found";
-static const char fzgx_pool_size_ex_bad_interface[32] =
+static const char size_ex_bad_interface[32] =
     "cvFsGetFileSizeEx #4:vtbl error";
-static const char fzgx_pool_size_bad_name[40] =
+static const char size_bad_name[40] =
     "cvFsGetFileSize #1:illegal file name";
-static const char fzgx_pool_size_bad_device[40] =
+static const char size_bad_device[40] =
     "cvFsGetFileSize #2:illegal device name";
-static const char fzgx_pool_size_no_device[36] =
+static const char size_no_device[36] =
     "cvFsGetFileSize #3:device not found";
-static const char fzgx_pool_size_bad_interface[32] =
+static const char size_bad_interface[32] =
     "cvFsGetFileSize #4:vtbl error";
-static const char fzgx_pool_status_bad_handle[28] = "cvFsGetStat #1:handle error";
-static const char fzgx_pool_status_bad_interface[28] = "cvFsGetStat #2:vtbl error";
-static const char fzgx_pool_stop_bad_handle[28] = "cvFsStopTr #1:handle error";
-static const char fzgx_pool_stop_bad_interface[28] = "cvFsStopTr #2:vtbl error";
-static const char fzgx_pool_write_bad_handle[28] = "cvFsReqWr #1:handle error";
-static const char fzgx_pool_write_bad_interface[24] = "cvFsReqWr #2:vtbl error";
-static const char fzgx_pool_read_bad_handle[28] = "cvFsReqRd #1:handle error";
-static const char fzgx_pool_read_bad_interface[24] = "cvFsReqRd #2:vtbl error";
-static const char fzgx_pool_seek_bad_handle[28] = "cvFsSeek #1:handle error";
-static const char fzgx_pool_seek_bad_interface[24] = "cvFsSeek #2:vtbl error";
-static const char fzgx_pool_tell_bad_handle[28] = "cvFsTell #1:handle error";
-static const char fzgx_pool_tell_bad_interface[24] = "cvFsTell #2:vtbl error";
-static const char fzgx_pool_close_bad_handle[28] = "cvFsClose #1:handle error";
-static const char fzgx_pool_close_bad_interface[24] = "cvFsClose #2:vtbl error";
-static const char fzgx_pool_open_bad_name[32] = "cvFsOpen #1:illegal file name";
-static const char fzgx_pool_open_no_handle[36] = "cvFsOpen #3:failed handle alloced";
-static const char fzgx_pool_open_bad_device[32] = "cvFsOpen #2:illegal device name";
-static const char fzgx_pool_open_no_device[32] = "cvFsOpen #4:device not found";
-static const char fzgx_pool_open_bad_interface[24] = "cvFsOpen #5:vtbl error";
-static const char fzgx_pool_open_failed[24] = "cvFsOpen #6:open failed";
-static const char fzgx_pool_set_default_bad_device[40] =
+static const char status_bad_handle[28] = "cvFsGetStat #1:handle error";
+static const char status_bad_interface[28] = "cvFsGetStat #2:vtbl error";
+static const char stop_bad_handle[28] = "cvFsStopTr #1:handle error";
+static const char stop_bad_interface[28] = "cvFsStopTr #2:vtbl error";
+static const char write_bad_handle[28] = "cvFsReqWr #1:handle error";
+static const char write_bad_interface[24] = "cvFsReqWr #2:vtbl error";
+static const char read_bad_handle[28] = "cvFsReqRd #1:handle error";
+static const char read_bad_interface[24] = "cvFsReqRd #2:vtbl error";
+static const char seek_bad_handle[28] = "cvFsSeek #1:handle error";
+static const char seek_bad_interface[24] = "cvFsSeek #2:vtbl error";
+static const char tell_bad_handle[28] = "cvFsTell #1:handle error";
+static const char tell_bad_interface[24] = "cvFsTell #2:vtbl error";
+static const char close_bad_handle[28] = "cvFsClose #1:handle error";
+static const char close_bad_interface[24] = "cvFsClose #2:vtbl error";
+static const char open_bad_name[32] = "cvFsOpen #1:illegal file name";
+static const char open_no_handle[36] = "cvFsOpen #3:failed handle alloced";
+static const char open_bad_device[32] = "cvFsOpen #2:illegal device name";
+static const char open_no_device[32] = "cvFsOpen #4:device not found";
+static const char open_bad_interface[24] = "cvFsOpen #5:vtbl error";
+static const char open_failed[24] = "cvFsOpen #6:open failed";
+static const char set_default_bad_device[40] =
     "cvFsSetDefDev #1:illegal device name";
-static const char fzgx_pool_set_default_unknown_device[40] =
+static const char set_default_unknown_device[40] =
     "cvFsSetDefDev #2:unknown device name";
-static const char fzgx_pool_delete_device_bad_name[36] =
+static const char delete_device_bad_name[36] =
     "cvFsDelDev #1:illegal device name";
-static const char fzgx_pool_add_device_bad_name[36] =
+static const char add_device_bad_name[36] =
     "cvFsAddDev #1:illegal device name";
-static const char fzgx_pool_add_device_bad_factory[36] =
+static const char add_device_bad_factory[36] =
     "cvFsAddDev #2:illegal I/F func name";
-static const char fzgx_pool_add_device_failed[36] =
+static const char add_device_failed[36] =
     "cvFsAddDev #3:failed added a device";
 
 static CvFsErrorCallback lbl_80187430 = NULL;
@@ -182,7 +179,6 @@ static char lbl_8018743C[297];
 static char lbl_80187568[9];
 static CvFsDevice lbl_80187574[32];
 static CvFsObject lbl_80187774[40];
-#pragma pop
 #define cvfs_build lbl_80091390__fzgx_offset_30
 #define cvfs_errfn lbl_80187430
 #define cvfs_errobj lbl_80187434
@@ -213,18 +209,10 @@ static inline void toUpperStr(char* string)
     }
 }
 
-static inline void cvfs_add_dev_inline(char* file, const char* device)
+static void prefixDeviceName(char* file, const char* device)
 {
     strcpy(add_dev_tmp, file);
-    sprintf(file, fzgx_pool_path_format, device, add_dev_tmp);
-}
-__declspec(section ".fzgxpool") static void fzgx_pool_primer(void)
-{
-    cvfs_errfn = NULL;
-    add_dev_tmp[0] = fzgx_pool_path_format[0];
-    cvfs_defdev[0] = 0;
-    cvfs_tbl[0].interface = NULL;
-    cvfs_obj[0].object = NULL;
+    sprintf(file, path_format, device, add_dev_tmp);
 }
 
 static inline CvFsInterface* getDevice(const char* name)
@@ -377,7 +365,7 @@ static inline CvFsInterface* resolveDevice(char* device, char* file,
     length = strlen(lookup_name);
     table = cvfs_tbl;
     if (wantsDevicePrefix(table, lookup_name, length)) {
-        cvfs_add_dev_inline(file, lookup_name);
+        prefixDeviceName(file, lookup_name);
     }
     interface = searchDevice(table, device);
     if (interface == NULL) {
@@ -453,6 +441,40 @@ void cvFsEntryErrFunc(u32 arg0, u32 arg1) {
     }
 }
 
+/* REVIEW NOTE: this game does not call cvFsGetFileSize, so the link dropped it, but its messages stay in .rodata
+ * and its first references to the work areas give retail's .bss order. The body is from the MK Deception
+ * decomp (CC0), which has it at this place in the file. */
+int cvFsGetFileSize(const char* filename)
+{
+    CvFsInterface* interface;
+    char device[297];
+    char file[297];
+
+    if (filename == NULL) {
+        cvFsError(size_bad_name);
+        return 0;
+    }
+
+    splitPath(device, file, filename);
+    if (file[0] == '\0') {
+        cvFsError(size_bad_name);
+        return 0;
+    }
+
+    interface = resolveDevice(device, file, filename);
+    if (device == NULL) {
+        cvFsError(size_bad_device);
+    }
+    if (interface == NULL) {
+        cvFsError(size_no_device);
+    }
+    if (interface->GetFileSize != NULL) {
+        return interface->GetFileSize(file);
+    }
+    cvFsError(size_bad_interface);
+    return 0;
+}
+
 typedef u32 (*fn_800546A0_Fn0)(u32, u32, u32);
 typedef u32 (*fn_800546A0_Fn1)(u32);
 
@@ -467,13 +489,13 @@ s32 cvFsGetStat(struct fn_800546A0_Object *arg0) {
 
     if (arg0 == 0) {
         if (cvfs_errfn != 0) {
-            ((fn_800546A0_Fn0)cvfs_errfn)(((u32)cvfs_errobj), (u32)fzgx_pool_status_bad_handle, 0);
+            ((fn_800546A0_Fn0)cvfs_errfn)(((u32)cvfs_errobj), (u32)status_bad_handle, 0);
         }
         return 3;
     } else if (*(u32 *)((u8 *)arg0->vtable + 44) != 0) {
         result = ((fn_800546A0_Fn1)*(u32 *)((u8 *)arg0->vtable + 44))(arg0->value);
     } else if (cvfs_errfn != 0) {
-        ((fn_800546A0_Fn0)cvfs_errfn)(((u32)cvfs_errobj), (u32)fzgx_pool_status_bad_interface, 0);
+        ((fn_800546A0_Fn0)cvfs_errfn)(((u32)cvfs_errobj), (u32)status_bad_interface, 0);
     }
 
     return result;
@@ -498,14 +520,14 @@ typedef u32 (*fn_800547C8_Fn1)(u32);
 void cvFsStopTr(u32 arg0) {
     if (arg0 == 0) {
         if (((u32)cvfs_errfn) != 0) {
-            ((fn_800547C8_Fn0)((u32)cvfs_errfn))(((u32)cvfs_errobj), (u32)fzgx_pool_stop_bad_handle, 0);
+            ((fn_800547C8_Fn0)((u32)cvfs_errfn))(((u32)cvfs_errobj), (u32)stop_bad_handle, 0);
         }
     } else {
         if (*(u32 *)((u8 *)*(u32 *)(arg0) + 40) != 0) {
             ((fn_800547C8_Fn1)*(u32 *)((u8 *)*(u32 *)(arg0) + 40))(*(u32 *)(arg0 + 4));
         } else {
             if (((u32)cvfs_errfn) != 0) {
-                ((fn_800547C8_Fn0)((u32)cvfs_errfn))(((u32)cvfs_errobj), (u32)fzgx_pool_stop_bad_interface, 0);
+                ((fn_800547C8_Fn0)((u32)cvfs_errfn))(((u32)cvfs_errobj), (u32)stop_bad_interface, 0);
             }
         }
     }
@@ -514,7 +536,7 @@ void cvFsStopTr(u32 arg0) {
 int cvFsReqRd(CvFsObject *handle, int offset, int origin) {
     int result;
     if (handle == ((void *)0)) {
-        cvFsError(fzgx_pool_read_bad_handle);
+        cvFsError(read_bad_handle);
         return 0;
     }
     if (handle->interface->ReqRd != ((void *)0)) {
@@ -522,7 +544,7 @@ int cvFsReqRd(CvFsObject *handle, int offset, int origin) {
             handle->object, offset, (void *)origin);
     } else {
         result = 0;
-        cvFsError(fzgx_pool_read_bad_interface);
+        cvFsError(read_bad_interface);
     }
     return result;
 }
@@ -530,14 +552,14 @@ int cvFsReqRd(CvFsObject *handle, int offset, int origin) {
 int cvFsSeek(CvFsObject *handle, int offset, int origin) {
     int result;
     if (handle == ((void *)0)) {
-        cvFsError(fzgx_pool_seek_bad_handle);
+        cvFsError(seek_bad_handle);
         return 0;
     }
     if (handle->interface->Seek != ((void *)0)) {
         result = handle->interface->Seek(handle->object, offset, origin);
     } else {
         result = 0;
-        cvFsError(fzgx_pool_seek_bad_interface);
+        cvFsError(seek_bad_interface);
     }
     return result;
 }
@@ -557,7 +579,7 @@ s32 cvFsTell(u32 arg0, u32 arg1, u32 arg2) {
     v2 = arg2;
     if (((u32)cvfs_errfn) != 0) {
     v2 = (u32)&lbl_80187434;
-    v1 = (u32)fzgx_pool_tell_bad_handle;
+    v1 = (u32)tell_bad_handle;
     v0 = *(u32 *)(v2);
     v2 = 0;
     t0 = ((fn_800549F0_Fn0)((u32)cvfs_errfn))(v0, v1, v2);
@@ -576,7 +598,7 @@ s32 cvFsTell(u32 arg0, u32 arg1, u32 arg2) {
     v3 = 0;
     if (((u32)cvfs_errfn) != 0) {
     v0 = ((u32)cvfs_errobj);
-    t2 = ((fn_800549F0_Fn2)((u32)cvfs_errfn))(v0, (u32)fzgx_pool_tell_bad_interface, 0);
+    t2 = ((fn_800549F0_Fn2)((u32)cvfs_errfn))(v0, (u32)tell_bad_interface, 0);
     v0 = t2;
     }
     }
@@ -593,7 +615,7 @@ void cvFsClose(void *arg0) {
 
     if (arg0 == NULL) {
         if (((u32)cvfs_errfn) != 0) {
-            ((s32 (*)(u32, u32 *, s32))(((u32)cvfs_errfn)))(((u32)cvfs_errobj), (u32 *)fzgx_pool_close_bad_handle, 0);
+            ((s32 (*)(u32, u32 *, s32))(((u32)cvfs_errfn)))(((u32)cvfs_errobj), (u32 *)close_bad_handle, 0);
         }
     } else {
         temp_r12 = (s32 (*)(s32))(*(s32 (**)(s32))((u8 *)((*(void **)((u8 *)(arg0)))) + 20));
@@ -604,7 +626,7 @@ void cvFsClose(void *arg0) {
             return;
         }
         if (((u32)cvfs_errfn) != 0) {
-            ((s32 (*)(u32, u32 *, s32))(((u32)cvfs_errfn)))(((u32)cvfs_errobj), (u32 *)fzgx_pool_close_bad_interface, 0);
+            ((s32 (*)(u32, u32 *, s32))(((u32)cvfs_errfn)))(((u32)cvfs_errobj), (u32 *)close_bad_interface, 0);
         }
     }
 }
@@ -617,19 +639,19 @@ CvFsObject* cvFsOpen(const char* filename, void* parameter, int mode)
     char* device_name;
 
     if (filename == NULL) {
-        cvFsError(fzgx_pool_open_bad_name);
+        cvFsError(open_bad_name);
         return NULL;
     }
 
     splitPath(device, file, filename);
     if (file[0] == '\0') {
-        cvFsError(fzgx_pool_open_bad_name);
+        cvFsError(open_bad_name);
         return NULL;
     }
 
     handle = allocateHandle();
     if (handle == NULL) {
-        cvFsError(fzgx_pool_open_no_handle);
+        cvFsError(open_no_handle);
         return NULL;
     }
 
@@ -637,24 +659,24 @@ CvFsObject* cvFsOpen(const char* filename, void* parameter, int mode)
     handle->interface = resolveDevice(device_name, file, filename);
     if (device == NULL) {
         releaseHandle(handle);
-        cvFsError(fzgx_pool_open_bad_device);
+        cvFsError(open_bad_device);
         return NULL;
     }
     if (handle->interface == NULL) {
         releaseHandle(handle);
-        cvFsError(fzgx_pool_open_no_device);
+        cvFsError(open_no_device);
         return NULL;
     }
     if (handle->interface->Open != NULL) {
         handle->object = handle->interface->Open(file, parameter, mode);
     } else {
         releaseHandle(handle);
-        cvFsError(fzgx_pool_open_bad_interface);
+        cvFsError(open_bad_interface);
         return NULL;
     }
     if (handle->object == NULL) {
         releaseHandle(handle);
-        cvFsError(fzgx_pool_open_failed);
+        cvFsError(open_failed);
         return NULL;
     }
     return handle;
@@ -694,7 +716,7 @@ void cvFsSetDefDev(char *arg0) {
     state = ((struct fn_800551D0_state *)&lbl_80187430);
     if (arg0 == 0) {
         if (state->callback != 0) {
-            state->callback(state->callback_arg, (u32)fzgx_pool_set_default_bad_device, 0);
+            state->callback(state->callback_arg, (u32)set_default_bad_device, 0);
         }
         return;
     }
@@ -714,7 +736,7 @@ void cvFsSetDefDev(char *arg0) {
         return;
     }
     if (state->callback != 0) {
-        state->callback(state->callback_arg, (u32)fzgx_pool_set_default_unknown_device, 0);
+        state->callback(state->callback_arg, (u32)set_default_unknown_device, 0);
     }
 }
 
@@ -725,17 +747,17 @@ void cvFsAddDev(char* name, CvFsInterfaceFactory factory, void* init_parameter)
     cvfs_build;
 
     if (name == NULL) {
-        cvFsError(fzgx_pool_add_device_bad_name);
+        cvFsError(add_device_bad_name);
         return;
     }
     if (factory == NULL) {
-        cvFsError(fzgx_pool_add_device_bad_factory);
+        cvFsError(add_device_bad_factory);
         return;
     }
 
     interface = addDevice(name, factory);
     if (interface == NULL) {
-        cvFsError(fzgx_pool_add_device_failed);
+        cvFsError(add_device_failed);
     } else if (interface->EntryErrFunc != NULL) {
         interface->EntryErrFunc((CvFsErrorCallback)cvFsCallUsrErrFn, NULL);
     }
