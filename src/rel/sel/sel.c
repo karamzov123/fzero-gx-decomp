@@ -7033,50 +7033,40 @@ inline int fn_10_A7DC(s16 mode) {
 
 /* fzgx:begin fn_10_A90C */
 #include "game/pad.h"
-#pragma opt_loop_invariants off
-#pragma opt_dead_assignments off
+/* Wraps value around the inclusive range [min, max]. */
+#define SEL_WRAP(value, min, max) ((value) > (max) ? (min) : (value) < (min) ? (max) : (value))
+
 void fn_10_A90C(SelState *state) {
-    u8 *p_lbl_1_bss_9C8;
-    s16 delta;
-    SelState *p_lbl_1_bss_8B3A0;
+    s16 delta = 0;
     s16 i;
-    void *v2;
-    p_lbl_1_bss_9C8 = (u8 *)&lbl_1_bss_9C8;
-    v2 = &lbl_1_bss_9F8;
-    p_lbl_1_bss_8B3A0 = &lbl_1_bss_8B3A0;
-    delta = 0;
-    i = 0;
-    while (i < 4) {
-        if (lbl_1_bss_9C8[i].unk_a != -1) {
-            if (PPC_RLWNM(p_lbl_1_bss_8B3A0->unk_98, (i + 1) & 31, 31, 31)) {
-                if (PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 0)) delta--;
-                if (PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 1)) delta++;
-                if (PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 1)) {
-                    fn_1_12F128(i);
-                } else if (PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 0)) {
-                    fn_1_12F128(i);
-                }
+
+    for (i = 0; i < 4; i++) {
+        if (lbl_1_bss_9C8[i].unk_a != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.unk_98, (i + 1) & 31, 31, 31)) {
+            if (PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 0)) {
+                delta--;
+            }
+            if (PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 1)) {
+                delta++;
+            }
+            if (PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 1)) {
+                fn_1_12F128(i);
+            } else if (PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 0)) {
+                fn_1_12F128(i);
             }
         }
-        i++;
     }
     if (delta != 0) {
         if (state->unk_94 & 0x40000000) {
-            s32 value = state->unk_8C + delta;
-            state->unk_8C = value > 8 ? 6 : value < 6 ? 8 : value;
+            state->unk_8C = SEL_WRAP(state->unk_8C + delta, 6, 8);
         } else {
-            v2 = (void *)delta;
             do {
-                s32 value = state->unk_8C + (s32)v2;
-                state->unk_8C = value > 10 ? 0 : value < 0 ? 10 : value;
+                state->unk_8C = SEL_WRAP(state->unk_8C + delta, 0, 10);
             } while (!fn_10_A7DC(state->unk_8C));
         }
         state->unk_8E = 0;
         fn_1_A2D84(0xa9010000);
     }
 }
-#pragma opt_loop_invariants reset
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_10_A90C */
 
 /* fzgx:begin fn_10_AB98 */
