@@ -4293,7 +4293,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_800885B8.c",
+    "source": "dol/runtime/math_ppc.c",
     "symbols": [
       "fn_800885B8",
       "fn_800885DC",

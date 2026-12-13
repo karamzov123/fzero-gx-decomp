@@ -41671,7 +41671,7 @@
   {
    "symbol": "fn_800885B8",
    "module": "main",
-   "unit": "dol/fn_800885B8.c",
+   "unit": "dol/runtime/math_ppc.c",
    "addr": 2148042168,
    "size": 36,
    "status": "matched",
@@ -41688,7 +41688,7 @@
   {
    "symbol": "fn_800885DC",
    "module": "main",
-   "unit": "dol/fn_800885B8.c",
+   "unit": "dol/runtime/math_ppc.c",
    "addr": 2148042204,
    "size": 36,
    "status": "matched",
@@ -41705,7 +41705,7 @@
   {
    "symbol": "fn_80088600",
    "module": "main",
-   "unit": "dol/fn_800885B8.c",
+   "unit": "dol/runtime/math_ppc.c",
    "addr": 2148042240,
    "size": 36,
    "status": "matched",
@@ -41722,7 +41722,7 @@
   {
    "symbol": "fn_80088624",
    "module": "main",
-   "unit": "dol/fn_800885B8.c",
+   "unit": "dol/runtime/math_ppc.c",
    "addr": 2148042276,
    "size": 36,
    "status": "matched",
