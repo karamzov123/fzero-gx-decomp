@@ -105,14 +105,7 @@ extern void DCFlushRange(void *, u32);
 extern void GXInitTexObj(void *, void *, u16, u16, s32, s32, s32, u8);
 extern void GXLoadTexMtxImm(u32, u32, u32);
 #if VERSION == VERSION_PAL
-/* 50/60 Hz display choice. */
-typedef struct {
-    s16 ask;
-    s16 unk_2;
-    s16 unk_4;
-    s16 unk_6;
-} TitleTvMode;
-extern TitleTvMode rgn_lbl_1_bss_7031C;
+#include "game/tv_mode.h"
 extern u32 VIGetTvFormat(void);
 extern s32 fn_80008E30(s32); /* 60 Hz frame count to the display's frame rate */
 extern void rgn_fn_1_A721C(void);
@@ -5183,13 +5176,13 @@ void fn_8_2120(void) {
 /* The 50/60 Hz question. */
 void rgn_fn_8_2454(void) {
     fn_8006CE1C(0.0f);
-    if (rgn_lbl_1_bss_7031C.unk_6 != 2) {
+    if (rgn_lbl_1_bss_7031C.state != 2) {
         rgn_fn_1_A721C();
     }
 }
 
 void rgn_fn_8_2494(void) {
-    if (rgn_lbl_1_bss_7031C.unk_6 == 2 || rgn_fn_1_A728C() != 0) {
+    if (rgn_lbl_1_bss_7031C.state == 2 || rgn_fn_1_A728C() != 0) {
         lbl_1_bss_96A = 0x9A;
     }
 }

@@ -110,6 +110,83 @@ static const char lbl_8_rodata_A48[] = "\x81\x43\x81\x44\x81H\x81I\x81{\x81|\x81
 static const char lbl_8_rodata_A8C[] = "Numbers";
 static const char lbl_8_rodata_A94[] = "\x82O\x82P\x82Q\x82R\x82S\x82T\x82U\x82V\x82W\x82X\x81\xe7\x81\xe8";
 
+#if VERSION == VERSION_PAL
+static const char name_entry_german_capitals_label[] = "Gro\337buchstaben";
+static const char name_entry_german_capitals[] =
+    "\202`\202a\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k"
+    "\202l\202m\202n\202o\202p\202q\202r\202s\202t\202u\202v\202w"
+    "\202x\202y\206\304\206\326\206\334\201\347\201\350";
+static const char name_entry_german_small_label[] = "Kleinbuchstaben";
+static const char name_entry_german_small[] =
+    "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214"
+    "\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230"
+    "\202\231\202\232\206\337\206\344\206\366\206\374\201\347\201\350";
+static const char name_entry_german_signs_label[] = "Zeichen";
+static const char name_entry_german_signs[] =
+    "\201C\201D\201H\201I\201{\201|\201^\201_\201\201\201\203\201\204\201F"
+    "\201G\201L\201M\201O\201Q\201b\201i\201j\201m\201n\201o\201p"
+    "\201\220\201\223\201\224\201\225\201\226\201\227\201\347\201\350";
+static const char name_entry_german_numbers_label[] = "Zahlen";
+static const char name_entry_german_numbers[] =
+    "\202O\202P\202Q\202R\202S\202T\202U\202V\202W\202X\201\347\201\350";
+static const char name_entry_french_capitals_label[] = "Majuscules";
+static const char name_entry_french_capitals[] =
+    "\202`\202a\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k"
+    "\202l\202m\202n\202o\202p\202q\202r\202s\202t\202u\202v\202w"
+    "\202x\202y\206\302\206\300\206\304\206\307\206\311\206\310\206\312\206\313\206\316\206\317"
+    "\206\324\206\275\206\326\206\331\206\333\206\334\201\347\201\350";
+static const char name_entry_french_small_label[] = "Minuscules";
+static const char name_entry_french_small[] =
+    "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214"
+    "\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230"
+    "\202\231\202\232\206\342\206\340\206\344\206\347\206\351\206\350\206\352\206\353\206\356\206\357"
+    "\206\364\206\276\206\366\206\371\206\373\206\374\201\347\201\350";
+static const char name_entry_french_signs_label[] = "Symboles";
+static const char name_entry_french_signs[] =
+    "\201C\201D\201H\201I\201{\201|\201^\201_\201\201\201\203\201\204\201F"
+    "\201G\201L\201M\201O\201Q\201b\201i\201j\201m\201n\201o\201p"
+    "\201\220\201\223\201\224\201\225\201\226\201\227\201\347\201\350";
+static const char name_entry_french_numbers_label[] = "Chiffres";
+static const char name_entry_french_numbers[] =
+    "\202O\202P\202Q\202R\202S\202T\202U\202V\202W\202X\201\347\201\350";
+static const char name_entry_spanish_capitals_label[] = "May\372sculas";
+static const char name_entry_spanish_capitals[] =
+    "\202`\202a\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k"
+    "\202l\202m\202n\202o\202p\202q\202r\202s\202t\202u\202v\202w"
+    "\202x\202y\206\301\206\311\206\315\206\321\206\323\206\332\206\334\201\347\201\350";
+static const char name_entry_spanish_small_label[] = "Min\372sculas";
+static const char name_entry_spanish_small[] =
+    "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214"
+    "\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230"
+    "\202\231\202\232\206\341\206\351\206\355\206\361\206\363\206\372\206\374\201\347\201\350";
+static const char name_entry_spanish_signs_label[] = "S\355mbolos";
+static const char name_entry_spanish_signs[] =
+    "\201C\201D\201H\201I\201{\201|\201^\201_\201\201\201\203\201\204\201F"
+    "\201G\201L\201M\201O\201Q\201b\201i\201j\201m\201n\201o\201p"
+    "\201\220\201\223\201\224\201\225\201\226\201\227\206\277\206\241\201\347\201\350";
+static const char name_entry_spanish_numbers_label[] = "N\372meros";
+static const char name_entry_spanish_numbers[] =
+    "\202O\202P\202Q\202R\202S\202T\202U\202V\202W\202X\201\347\201\350";
+static const char name_entry_italian_capitals_label[] = "Maiuscole";
+static const char name_entry_italian_capitals[] =
+    "\202`\202a\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k"
+    "\202l\202m\202n\202o\202p\202q\202r\202s\202t\202u\202v\202w"
+    "\202x\202y\206\300\206\310\206\311\206\314\206\322\206\331\201\347\201\350";
+static const char name_entry_italian_small_label[] = "Minuscole";
+static const char name_entry_italian_small[] =
+    "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214"
+    "\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230"
+    "\202\231\202\232\206\340\206\350\206\351\206\354\206\362\206\371\201\347\201\350";
+static const char name_entry_italian_signs_label[] = "Simboli";
+static const char name_entry_italian_signs[] =
+    "\201C\201D\201H\201I\201{\201|\201^\201_\201\201\201\203\201\204\201F"
+    "\201G\201L\201M\201O\201Q\201b\201i\201j\201m\201n\201o\201p"
+    "\201\220\201\223\201\224\201\225\201\226\201\227\201\347\201\350";
+static const char name_entry_italian_numbers_label[] = "Numeri";
+static const char name_entry_italian_numbers[] =
+    "\202O\202P\202Q\202R\202S\202T\202U\202V\202W\202X\201\347\201\350";
+#endif
+
 /* Japanese pages. */
 NameEntryAlphabet lbl_8_data_A1E8[4] = {
     { 0, 0x40, lbl_8_rodata_410, lbl_8_rodata_494, NULL, lbl_8_rodata_408 },
@@ -125,6 +202,48 @@ NameEntryAlphabet lbl_8_data_A238[4] = {
     { 0, 0x0C, lbl_8_rodata_A94, NULL, NULL, lbl_8_rodata_A8C },
 };
 
+#if VERSION == VERSION_PAL
+/* The character pages of the other PAL languages, in the same order. */
+NameEntryAlphabet name_entry_pages_german[4] = {
+    { 0, 0x1F, name_entry_german_capitals, NULL, NULL, name_entry_german_capitals_label },
+    { 0, 0x20, name_entry_german_small, NULL, NULL, name_entry_german_small_label },
+    { 0, 0x20, name_entry_german_signs, NULL, NULL, name_entry_german_signs_label },
+    { 0, 0x0C, name_entry_german_numbers, NULL, NULL, name_entry_german_numbers_label },
+};
+
+NameEntryAlphabet name_entry_pages_french[4] = {
+    { 0, 0x2C, name_entry_french_capitals, NULL, NULL, name_entry_french_capitals_label },
+    { 0, 0x2C, name_entry_french_small, NULL, NULL, name_entry_french_small_label },
+    { 0, 0x20, name_entry_french_signs, NULL, NULL, name_entry_french_signs_label },
+    { 0, 0x0C, name_entry_french_numbers, NULL, NULL, name_entry_french_numbers_label },
+};
+
+NameEntryAlphabet name_entry_pages_spanish[4] = {
+    { 0, 0x23, name_entry_spanish_capitals, NULL, NULL, name_entry_spanish_capitals_label },
+    { 0, 0x23, name_entry_spanish_small, NULL, NULL, name_entry_spanish_small_label },
+    { 0, 0x22, name_entry_spanish_signs, NULL, NULL, name_entry_spanish_signs_label },
+    { 0, 0x0C, name_entry_spanish_numbers, NULL, NULL, name_entry_spanish_numbers_label },
+};
+
+NameEntryAlphabet name_entry_pages_italian[4] = {
+    { 0, 0x22, name_entry_italian_capitals, NULL, NULL, name_entry_italian_capitals_label },
+    { 0, 0x22, name_entry_italian_small, NULL, NULL, name_entry_italian_small_label },
+    { 0, 0x20, name_entry_italian_signs, NULL, NULL, name_entry_italian_signs_label },
+    { 0, 0x0C, name_entry_italian_numbers, NULL, NULL, name_entry_italian_numbers_label },
+};
+
+/* The pages of each language (lbl_801A66B4), and how many it has. */
+NameEntryAlphabet *name_entry_pages[6] = {
+    lbl_8_data_A238,
+    name_entry_pages_german,
+    name_entry_pages_french,
+    name_entry_pages_spanish,
+    name_entry_pages_italian,
+    lbl_8_data_A1E8,
+};
+s32 name_entry_page_counts[6] = {4, 4, 4, 4, 4, 4};
+#endif
+
 Obj_4_bss_5680_Target *lbl_8_bss_550 = 0;
 u8 lbl_8_bss_554;
 u8 lbl_8_bss_555;
@@ -132,6 +251,7 @@ u8 lbl_8_bss_555;
 /* fzgx:begin fn_8_D630 */
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 extern void fn_1_495A0(f32);
+extern void fn_1_495B0(u32);
 
 #pragma pack(1)
 struct NameEntryLetter {
@@ -160,7 +280,7 @@ u32 n2;
 s32 e;
 p = arg0;
 if (lbl_8_bss_554 != 0) {
-fn_1_46B4(lbl_801A6410, (u32)p, "name_entry.c", 0xFB);
+fn_1_46B4(lbl_801A6410, (u32)p, "name_entry.c", VERSION_SELECT(251, 351, 251));
 fn_1_4060();
 return;
 }
@@ -265,7 +385,7 @@ fn_1_4955C(1.6666666f, 1.6666666f);
 break;
 case 4:
 if (p->unk_1 == 0) {
-fn_1_46B4(lbl_801A6410, (u32)p, "name_entry.c", 0x169);
+fn_1_46B4(lbl_801A6410, (u32)p, "name_entry.c", VERSION_SELECT(361, 461, 361));
 fn_1_4060();
 return;
 }
@@ -282,6 +402,9 @@ fn_1_495A0(alpha);
 }
 break;
 }
+#if VERSION == VERSION_PAL
+fn_1_495B0(0x80000000U);
+#endif
 fn_1_4A0D8((const char *)name);
 p->unk_1--;
 }
@@ -336,7 +459,7 @@ void fn_8_DD64(NameEntryLine *line) {
     fn_800793D4(lbl_801A63D0, 0, 1024);
     text = lbl_801A63D0;
     if (lbl_8_bss_554 != 0) {
-        fn_1_46B4(lbl_801A6410, (u32)line, "name_entry.c", 465);
+        fn_1_46B4(lbl_801A6410, (u32)line, "name_entry.c", VERSION_SELECT(465, 566, 465));
         fn_1_4060();
         return;
     }
@@ -734,7 +857,6 @@ extern void fn_1_1380F0(void *);
 extern u32 fn_1_13ABA8(u32);
 extern f32 lbl_8006D188(s16);
 extern void fn_1_49590(f32);
-extern void fn_1_495B0(u32);
 
 static inline f32 name_entry_pulse_scale(u8 c) {
     if (c > 9) {
@@ -779,15 +901,28 @@ void fn_8_EFA4(void) {
             fn_1_4F734((FontDrawPacket *)&packet);
         }
         if (!FLAG_BIT(lbl_8_bss_550->unk_0, 31)) {
+#if VERSION == VERSION_PAL
+            char *prompts[6] = {
+                "Please enter your name.",
+                "Bitte gib deinen Namen ein.",
+                "Veuillez entrer votre nom.",
+                "Introduce tu nombre.",
+                "Inserisci il tuo nome.",
+                "\x96\xbc\x91O\x82\xf0\x93\xfc\x82\xea\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2\x81\x42",
+            };
+
+            fn_1_1380F0(prompts[lbl_801A66B4]);
+#else
             if (lbl_801A66B4 == 5) {
                 fn_1_1380F0("\x96\xbc\x91O\x82\xf0\x93\xfc\x82\xea\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2\x81\x42");
             } else {
                 fn_1_1380F0("Please enter your name.  ");
             }
+#endif
         } else {
             fn_1_1380F0(lbl_1_data_418D4[lbl_801A66B4]);
         }
-        fn_1_13ABA8(0x18000000U);
+        fn_1_13ABA8(VERSION_SELECT(0x18000000U, 0x14000000U, 0x18000000U));
         packet = lbl_1_rodata_26F8;
         packet.image = 0x8F0A;
         packet.x = (0.0f);
@@ -959,6 +1094,9 @@ void fn_8_EFA4(void) {
             f64 t = (2.1666666666666665) * pulse_scale;
             fn_1_4955C(t, t);
         }
+#if VERSION == VERSION_PAL
+        fn_1_495B0(0x80000000U);
+#endif
         fn_1_4A0D8((const char *)buf);
         packet = lbl_1_rodata_26F8;
         packet.image = 0x8F03;
@@ -991,7 +1129,7 @@ void fn_8_EFA4(void) {
 static void name_entry_add_letter(u8 index, const u8 *ch, NameEntryRGBA color) {
     struct NameEntryLetter *e;
 
-    e = fn_1_45D0(lbl_801A6410, 0x12, "name_entry.c", 0xD4);
+    e = fn_1_45D0(lbl_801A6410, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
     e->unk_8 = index * 0x38 + 0x7E;
     e->unk_A = 0x17A;
     e->unk_0 = 2;
@@ -1081,6 +1219,10 @@ fn_1_411A4(1);
 }
 fn_1_435C(arg1);
 lbl_8_bss_550->unk_1C = fn_1_3F8C("name_entry_disp_main", (TaskCallback)fn_8_EFA4, 0, 0xa);
+#if VERSION == VERSION_PAL
+lbl_8_bss_550->unk_3C = (u32)name_entry_pages[lbl_801A66B4];
+lbl_8_bss_550->unk_3B = name_entry_page_counts[lbl_801A66B4];
+#else
 if (lbl_801A66B4 == 5) {
 lbl_8_bss_550->unk_3C = (u32)lbl_8_data_A1E8;
 lbl_8_bss_550->unk_3B = 4;
@@ -1088,9 +1230,10 @@ lbl_8_bss_550->unk_3B = 4;
 lbl_8_bss_550->unk_3C = (u32)lbl_8_data_A238;
 lbl_8_bss_550->unk_3B = 4;
 }
+#endif
 i = 0;
 while (i < lbl_8_bss_550->unk_3B) {
-n = (Node *)fn_1_45D0(lbl_801A6410, 0xc, "name_entry.c", 0x1a5);
+n = (Node *)fn_1_45D0(lbl_801A6410, 0xc, "name_entry.c", VERSION_SELECT(421, 522, 421));
 fn_800793D4(n, 0, 0xc);
 n->unk_0 = i;
 switch ((u8)i) {
