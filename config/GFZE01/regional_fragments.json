@@ -1221,5 +1221,104 @@
     "regional_split": [
       "\t.text       start:0x0013B24C end:0x0013B548 align:4"
     ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/sel_static_disp/fn_1_14083C.c",
+    "symbols": [
+      "fn_1_14083C",
+      "fn_1_140EE8"
+    ],
+    "status": "matching",
+    "tu": "rel/main_rel/sel_static_disp.c",
+    "pool": {
+      "@106": "lbl_1_rodata_8600"
+    },
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "mw_version": "GC/2.5",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x0014083C end:0x0014108C align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/sel_static_disp/fn_1_14108C.c",
+    "symbols": [
+      "fn_1_14108C"
+    ],
+    "status": "matching",
+    "mw_version": "GC/2.5",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "tu": "rel/main_rel/sel_static_disp.c",
+    "pool": {
+      "@17": "lbl_1_rodata_8600"
+    },
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x0014108C end:0x00141338 align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/sel_static_disp/fn_1_141614.c",
+    "symbols": [
+      "fn_1_141614",
+      "fn_1_141754"
+    ],
+    "status": "matching",
+    "mw_version": "GC/2.5",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "tu": "rel/main_rel/sel_static_disp.c",
+    "collapsed": true,
+    "pool": {
+      "@28": "lbl_1_rodata_8600"
+    },
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00141614 end:0x001418EC align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/sel_static_disp/fn_1_1418EC.c",
+    "symbols": [
+      "fn_1_1418EC"
+    ],
+    "status": "matching",
+    "mw_version": "GC/2.5",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "tu": "rel/main_rel/sel_static_disp.c",
+    "pool": {
+      "@20": "lbl_1_rodata_8600"
+    },
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x001418EC end:0x00141A80 align:4"
+    ]
   }
 ]

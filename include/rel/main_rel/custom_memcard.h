@@ -65,12 +65,7 @@ extern const char *lbl_1_data_418D4[0x6];
 // lbl_1_data_40F30: .data size 0x22, 1 refs from custom_memcard.c (own data block)
 extern u8 lbl_1_data_40F30[0x22];
 
-// lbl_1_data_414D8: .data size 0x1E0, 1 refs from custom_memcard.c (own data block)
-typedef struct {
-    u32 unk_0;  // 1 loads, 0 stores
-    u8 pad_4[0x1DC];
-} Obj_1_data_414D8;
-extern Obj_1_data_414D8 lbl_1_data_414D8;
+#include "rel/main_rel/data/lbl_1_data_414D8.h"
 
 // lbl_1_data_40F0C: .data size 0x22, 1 refs from custom_memcard.c (own data block)
 extern u8 lbl_1_data_40F0C[0x22];

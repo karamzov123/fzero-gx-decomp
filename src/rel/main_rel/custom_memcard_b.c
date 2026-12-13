@@ -599,7 +599,7 @@ extern void fn_1_136174(s32, s32, s32, s16, s16, s16, s32, f32, f32);
 extern void fn_1_1363F0(s32, s32, s32);
 extern void fn_1_13DDB8(void);
 extern void fn_1_13EA9C(void *);
-extern void *fn_1_13F7F8(s32, s32);
+extern const char *fn_1_13F7F8(s16, s16);
 extern void fn_1_132FB4(void);
 extern void fn_1_133DBC(s32);
 extern void fn_1_134A4C(void);
@@ -654,7 +654,7 @@ void fn_1_1324C4(void *arg0) {
     if (lbl_1_bss_8B3A0.unk_A4->unk_19 != 0) {
         fn_1_1380F0(((void **)lbl_1_data_418D4)[lbl_801A66B4]);
     } else {
-        fn_1_1380F0(fn_1_13F7F8(1, (s16)lbl_801A66B4));
+        fn_1_1380F0((void *)fn_1_13F7F8(1, (s16)lbl_801A66B4));
     }
     fn_1_13B328(0x30800000, 0);
     v1 = fn_1_8623C();
@@ -803,7 +803,7 @@ void fn_1_132774(void *arg0) {
     fn_1_133DBC(1);
     fn_1_134AD4();
     fn_1_134A4C();
-    fn_1_1380F0(fn_1_13F7F8(2, (s16)lbl_801A66B4));
+    fn_1_1380F0((void *)fn_1_13F7F8(2, (s16)lbl_801A66B4));
 
     if (work->unk_94 & 0x20000000) {
         if (lbl_1_bss_960 == 2) {
