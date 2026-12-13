@@ -4004,7 +4004,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_80047608.c",
+    "source": "dol/adx/adx_fsvr.c",
     "symbols": [
       "fn_80047608"
     ],
