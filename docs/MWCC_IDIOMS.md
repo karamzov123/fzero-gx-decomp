@@ -131,6 +131,9 @@ file from what actually unblocked functions; keep each item one or two lines.
   - Sign: a single-use value that retail keeps apart from its destination, next to a repeated quotient or product.
   - Stack slots: a conditional expression allocates its conversion slots without freeing earlier ones. An `if`/`goto` or an
     early return of an inlined helper frees them, so a frame 16 bytes short means `?:` in the original, not `if`.
+- `opt_lifetimes off` around a loop whose constants were held in locals (effect_car.c `fn_1_68B6C`, removed 2026-12-12):
+  write the literals inside the loop and let the compiler hoist them, use the mathutil kernels for the dot products, and keep
+  `id` a local used at both call sites. The hand-hoisted constants were numbered as locals, which no pragma-free order fixed.
 - **Auto-inline limit (measured on GC/1.3.2 -inline auto, 2026-12-12, car.c):** a function without `inline` is
   auto-inlined into later callers only if it has at most 30 lowered statements, the closing return included (each
   `goto`, `if` test and `return` counts; labels do not). It also keeps its out-of-line copy, which the retail link

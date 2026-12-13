@@ -679,18 +679,35 @@ typedef struct Effect68B6C {
     u32 mtx[12];
 } Effect68B6C;
 
-static inline f32 dot68B6C(f32 ax, f32 ay, f32 az, f32 bx, f32 by, f32 bz) {
-    f32 v = ax * bx;
-    v = __fmadds(ay, by, v);
-    v = __fmadds(az, bz, v);
-    return v;
+#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : (x) > (hi) ? (hi) : (x))
+
+/* removes t's part along the normal n */
+static inline void project68B6C(Vec68B6C *t, Vec68B6C *n) {
+    f32 d = -mathutil_vec_dot_prod((Vec3 *)t, (Vec3 *)n);
+
+    t->x = t->x + d * n->x;
+    t->y = t->y + d * n->y;
+    t->z = t->z + d * n->z;
 }
 
-/* WARNING: compiler-diff device, not original code: opt_lifetimes off; removal changes 250 disassembly lines (effect_car/fn_1_680F8.c) */
-#pragma opt_lifetimes off
+/* is a longer than b? */
+static inline s32 is_longer68B6C(Vec68B6C *a, Vec68B6C *b) {
+    register f32 lenB, lenA;
+    register f32 bx, by, bz;
+    register f32 ax, ay, az;
+
+    ax = a->x;
+    ay = a->y;
+    az = a->z;
+    bx = b->x;
+    by = b->y;
+    bz = b->z;
+    MATHUTIL_DOT_3(lenA, ax, ay, az, ax, ay, az);
+    MATHUTIL_DOT_3(lenB, bx, by, bz, bx, by, bz);
+    return lenA >= lenB;
+}
+
 void fn_1_68B6C(s8 a, s8 b) {
-    f32 intensity;
-    f32 spread;
     Effect68B6C effect;
     u32 matA[12];
     u32 matB[12];
@@ -703,30 +720,21 @@ void fn_1_68B6C(s8 a, s8 b) {
     Vec68B6C upA;
     Vec68B6C upB;
     Vec68B6C dir;
-    f32 rel[3];
+    Vec68B6C rel;
     Player68B6C *pa;
     Player68B6C *pb;
     Car68B6C *carA;
     Car68B6C *carB;
-    s8 ia;
-    s8 ib;
     f32 speed;
-    f32 spread_r1;
-    f32 lenA_r1;
-    f32 c255, c1_5, c0_5, c0_1, c0_7, c0_4, cRand, c0_0, c85, c1_0, c0_8;
-    f64 c2_0;
-    f32 lenB;
+    f32 intensity;
+    f32 spread;
     f32 scale;
-    f32 bx, by, bz;
-    f32 ax, ay, az;
     f32 k;
     s32 effectType;
     s32 id;
 
-    ia = a;
-    ib = b;
-    pa = fn_1_86254(ia);
-    pb = fn_1_86254(ib);
+    pa = fn_1_86254(a);
+    pb = fn_1_86254(b);
     carA = fn_1_868C0(a);
     carB = fn_1_868C0(b);
     {
@@ -736,32 +744,32 @@ void fn_1_68B6C(s8 a, s8 b) {
         if (state >= 3 && pa->camera == -1) return;
     }
 
-    memset(&effect, 0, 0xe8);
+    memset(&effect, 0, sizeof(effect));
     effect.flags = 0xffff;
     effect.color.x = 255.0f;
     effect.color.y = 102.0f;
     effect.color.z = 0.0f;
-    fn_1_862D4(ia, &posA);
-    fn_1_862D4(ib, &posB);
-    fn_1_8658C(ia, &prevA);
-    fn_1_8658C(ib, &prevB);
-    fn_1_8636C(ia, matA);
-    fn_1_8636C(ib, matB);
+    fn_1_862D4(a, &posA);
+    fn_1_862D4(b, &posB);
+    fn_1_8658C(a, &prevA);
+    fn_1_8658C(b, &prevB);
+    fn_1_8636C(a, matA);
+    fn_1_8636C(b, matB);
     velA.x = posA.x - prevA.x;
     velA.y = posA.y - prevA.y;
     velA.z = posA.z - prevA.z;
     velB.x = posB.x - prevB.x;
     velB.y = posB.y - prevB.y;
     velB.z = posB.z - prevB.z;
-    rel[0] = velB.x - velA.x;
-    rel[1] = velB.y - velA.y;
-    rel[2] = velB.z - velA.z;
+    rel.x = velB.x - velA.x;
+    rel.y = velB.y - velA.y;
+    rel.z = velB.z - velA.z;
     dir.x = posB.x - posA.x;
     dir.y = posB.y - posA.y;
     dir.z = posB.z - posA.z;
     lbl_8006D668(&dir);
-    fn_1_862A8(ia, &upA);
-    fn_1_862A8(ib, &upB);
+    fn_1_862A8(a, &upA);
+    fn_1_862A8(b, &upB);
     upA.x += 0.8 * dir.x;
     upA.y += 0.8 * dir.y;
     upA.z += 0.8 * dir.z;
@@ -769,19 +777,12 @@ void fn_1_68B6C(s8 a, s8 b) {
     upB.y -= 0.8 * dir.y;
     upB.z -= 0.8 * dir.z;
     lbl_8006D5F0(1.6f, &dir, &dir);
-    {
-        f32 length;
-        Vec68B6C *r = (Vec68B6C *)rel;
-        length = r->x * r->x;
-        length = __fmadds(r->y, r->y, length);
-        length = __fmadds(r->z, r->z, length);
-        speed = length;
-    }
+    speed = mathutil_vec_dot_prod((Vec3 *)&rel, (Vec3 *)&rel);
     posA.x += dir.x;
     posA.y += dir.y;
     posA.z += dir.z;
     speed = 3.0f * speed;
-    intensity = speed < 0.01f ? 0.01f : speed > 0.6f ? 0.6f : speed;
+    intensity = CLAMP(speed, 0.01f, 0.6f);
     id = a;
     fn_1_A33F0(id, intensity);
     effect.offset = posA;
@@ -799,120 +800,60 @@ void fn_1_68B6C(s8 a, s8 b) {
     fn_1_6CF3C((struct fn_1_6CF3C_Arg0 *)&effect, (struct fn_1_6CF3C_Vec *)&upB, 0.3 * intensity, 0.7f);
     if (intensity <= 0.2f) return;
 
-    cRand = 32767.0f;
-    c0_4 = 0.4f;
-    c0_7 = 0.7f;
-    c0_1 = 0.1f;
-    c0_5 = 0.5f;
-    c1_5 = 1.5f;
-    c2_0 = 2.0;
-    c0_8 = 0.8f;
-    c255 = 255.0f;
-    c1_0 = 1.0f;
-    c85 = 85.0f;
-    c0_0 = 0.0f;
     for (effectType = 1; effectType < 2; effectType++) {
-    memset(&effect, 0, 0xe8);
-    {
-        f32 v0, v1;
-        f32 v2, v3;
-        f32 lengthA, lengthB;
-        v0 = velA.x;
-        lengthA = v0 * v0;
-        v1 = velA.y;
-        lengthA = __fmadds(v1, v1, lengthA);
-        v0 = velA.z;
-        v2 = velB.x;
-        lengthA = __fmadds(v0, v0, lengthA);
-        lengthB = v2 * v2;
-        v2 = velB.y;
-        lengthB = __fmadds(v2, v2, lengthB);
-        v3 = velB.z;
-        lengthB = __fmadds(v3, v3, lengthB);
-        lenA_r1 = lengthA;
-        lenB = lengthB;
-    }
-    if (lenA_r1 >= lenB) {
-        id = a;
-    } else {
-        id = b;
-    }
-    effect.id = id;
-    effect.kind = 5;
-    effect.flags = 1;
-    if (effectType == 2) {
-        effect.attr |= 0x8000;
-    } else {
-        effect.attr |= 0x10000;
-    }
-    effect.offset = posA;
-    scale = c0_7 + c0_4 * (fn_1_584AC() / cRand);
-    effect.tangent.x = velA.x * scale;
-    effect.tangent.y = velA.y * scale;
-    effect.tangent.z = velA.z * scale;
-    spread_r1 = lbl_8006D0B4((dot68B6C(velA.x, velA.y, velA.z, velA.x, velA.y, velA.z)));
-    spread_r1 = c0_1 * spread_r1;
-    effect.tangent.x += spread_r1 * (fn_1_584AC() / cRand - c0_5);
-    effect.tangent.y += spread_r1 * (fn_1_584AC() / cRand - c0_5);
-    effect.tangent.z += spread_r1 * (fn_1_584AC() / cRand - c0_5);
-    {
-        f32 tz, d, uz, uy;
-        f64 ux;
-        f32 ty, tx, projection;
-        tx = effect.tangent.x;
-        ux = upA.x;
-        tz = effect.tangent.z;
-        ty = effect.tangent.y;
-        uy = upA.y;
-        uz = upA.z;
-        projection = tx * (f32)ux;
-        projection = __fmadds(ty, uy, projection);
-        projection = __fmadds(tz, uz, projection);
-        d = -projection;
-        {
-            Vec68B6C correction;
-            correction.x = d * (f32)ux;
-            correction.y = d * uy;
-            correction.z = d * uz;
-            effect.tangent.x = tx + correction.x;
-            effect.tangent.y = ty + correction.y;
-            effect.tangent.z = tz + correction.z;
+        memset(&effect, 0, sizeof(effect));
+        if (is_longer68B6C(&velA, &velB)) {
+            id = a;
+        } else {
+            id = b;
         }
-    }
-    effect.position = posB;
-    bx = c1_5 * velB.x;
-    by = c1_5 * velB.y;
-    bz = c1_5 * velB.z;
-    effect.velocity.x = bx;
-    effect.velocity.y = by;
-    effect.velocity.z = bz;
-    spread = lbl_8006D0B4(dot68B6C(effect.velocity.x, effect.velocity.y, effect.velocity.z, effect.velocity.x, effect.velocity.y, effect.velocity.z));
-    spread = c2_0 * spread;
-    effect.velocity.x += spread * (fn_1_584AC() / cRand - c0_5);
-    effect.velocity.y += spread * (fn_1_584AC() / cRand - c0_5);
-    effect.velocity.z += spread * (fn_1_584AC() / cRand - c0_5);
-    {
-        f32 colorScale = c0_8 + 0.2f * (fn_1_584AC() / cRand);
-        effect.color.x = (c255 * (c0_5 * (c1_0 + colorScale))) / c255;
-        effect.color.y = (c85 * colorScale) / c255;
-        effect.color.z = c0_0;
-    }
-    effect.direction.x = upA.x + c0_4 * (fn_1_584AC() / cRand - c0_5);
-    effect.direction.y = upA.y + c0_4 * (fn_1_584AC() / cRand - c0_5);
-    effect.direction.z = upA.z + c0_4 * (fn_1_584AC() / cRand - c0_5);
-    lbl_8006D668(&effect.direction);
-    effect.lifetime = 24;
-    fn_1_58F50(&effect);
+        effect.id = id;
+        effect.kind = 5;
+        effect.flags = 1;
+        if (effectType == 2) {
+            effect.attr |= 0x8000;
+        } else {
+            effect.attr |= 0x10000;
+        }
+        effect.offset = posA;
+        scale = 0.7f + 0.4f * (fn_1_584AC() / 32767.0f);
+        effect.tangent.x = velA.x * scale;
+        effect.tangent.y = velA.y * scale;
+        effect.tangent.z = velA.z * scale;
+        spread = 0.1f * lbl_8006D0B4(mathutil_sum_of_sq_3(velA.x, velA.y, velA.z));
+        effect.tangent.x += spread * (fn_1_584AC() / 32767.0f - 0.5f);
+        effect.tangent.y += spread * (fn_1_584AC() / 32767.0f - 0.5f);
+        effect.tangent.z += spread * (fn_1_584AC() / 32767.0f - 0.5f);
+        project68B6C(&effect.tangent, &upA);
+        effect.position = posB;
+        effect.velocity.x = 1.5f * velB.x;
+        effect.velocity.y = 1.5f * velB.y;
+        effect.velocity.z = 1.5f * velB.z;
+        spread = 2.0 * lbl_8006D0B4(mathutil_sum_of_sq_3(effect.velocity.x, effect.velocity.y, effect.velocity.z));
+        effect.velocity.x += spread * (fn_1_584AC() / 32767.0f - 0.5f);
+        effect.velocity.y += spread * (fn_1_584AC() / 32767.0f - 0.5f);
+        effect.velocity.z += spread * (fn_1_584AC() / 32767.0f - 0.5f);
+        {
+            f32 shade = 0.8f + 0.2f * (fn_1_584AC() / 32767.0f);
+            effect.color.x = (255.0f * (0.5f * (1.0f + shade))) / 255.0f;
+            effect.color.y = (85.0f * shade) / 255.0f;
+            effect.color.z = 0.0f;
+        }
+        effect.direction.x = upA.x + 0.4f * (fn_1_584AC() / 32767.0f - 0.5f);
+        effect.direction.y = upA.y + 0.4f * (fn_1_584AC() / 32767.0f - 0.5f);
+        effect.direction.z = upA.z + 0.4f * (fn_1_584AC() / 32767.0f - 0.5f);
+        lbl_8006D668(&effect.direction);
+        effect.lifetime = 24;
+        fn_1_58F50(&effect);
     }
     if (speed <= 0.5f) return;
     if (camera_get_entry_field_0xa4((u8)pa->camera) == 0) return;
     if (camera_get_entry_field_0xa4((u8)pb->camera) == 0) return;
-    k = speed / 4.0f;
-    k = k < 0.1f ? 0.1f : k > 1.0f ? 1.0f : k;
+    k = CLAMP(speed / 4.0f, 0.1f, 1.0f);
     fn_1_6E140((Vec3_T *)&posA, (Vec3_T *)&velA, k);
     fn_1_6E140((Vec3_T *)&posB, (Vec3_T *)&velB, k);
 }
-#pragma opt_lifetimes reset
+#undef CLAMP
 typedef struct Effect694A4 {
     u8 pad0[0x8];
     u32 attr;
