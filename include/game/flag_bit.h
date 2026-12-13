@@ -1,0 +1,20 @@
+#ifndef GAME_FLAG_BIT_H
+#define GAME_FLAG_BIT_H
+
+#include "ppc_intrinsics.h"
+
+/* Bit n of a flag word, as 0 or 1. Bit 0 is the least significant bit.
+ *
+ * The name is ours: no retail string or symbol gives the original one. Evidence that the original
+ * had a macro on the CodeWarrior __rlwinm intrinsic:
+ * - Retail reads the bit with a one-bit rlwinm (lwz or lhz, then rlwinm rD, rS, 32 - n, 31, 31). A plain
+ *   `(x >> n) & 1` becomes a mask test once two or more tests of the same variable share the value.
+ * - After the test, retail loads other globals again. GC/1.3.2 treats the intrinsic like a call, so it
+ *   keeps no global in a register across it; with a plain shift it does.
+ * - One spelling matches whole files: every one-bit test in main_rel/coli.c, all pad tests (PAD_BIT,
+ *   game/pad.h) and the state flags in the three name_entry.c files.
+ * Most flag words in retail use a plain `flags & MASK`. Use this macro only where retail has the
+ * one-bit rlwinm. It tests a bit; it does not clear one. */
+#define FLAG_BIT(word, n) PPC_RLWINM((word), (32 - (n)) & 31, 31, 31)
+
+#endif
