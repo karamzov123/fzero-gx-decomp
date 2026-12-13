@@ -20,6 +20,7 @@
 #define lbl_1_data_3D108 hdr_data_3D108
 #define lbl_1_data_3D11C hdr_data_3D11C
 #define lbl_1_data_3D124 hdr_data_3D124
+#include "rel/main_rel/machine_display.h"
 #include "types.h"
 #include "version.h"
 /* __LINE__ arguments of OSPanic/OSAlloc calls: the PAL release has extra source lines ahead of each call. */
@@ -2926,8 +2927,6 @@ extern void fn_1_12AB38(void *arg0);
 extern void *fn_1_12AC00(void *arg0);
 extern s16 fn_1_12C930(s16 arg0);
 extern s16 fn_1_12CCB0(s16 arg0, s16 arg1);
-extern void fn_1_1358BC(s32, s32, s32, s32, s16, s32, s32, s32, f32, f32, f32);
-extern void fn_1_135D7C(s32, s32, s32, s32, s16, s32, s32, f32, f32, f32);
 extern void *fn_1_14DD68(void *arg0);
 extern u8 * fn_1_14F04(void);
 extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, void *arg3);
@@ -14240,10 +14239,10 @@ void fn_1_BC310(McMenu *menu) {
                 if (lbl_1_bss_960 == 2) {
                     fn_1_C0374(0x214, 0x160, 0.6f, ghost_a->unk_0, ghost_a->unk_6, ghost_a->unk_7, ghost_a->unk_8, ghost_a->unk_9, 0.0600000024f);
                 } else if (ghost_a->unk_0 >= 0x29 && ghost_a->unk_6 != 0) {
-                    fn_1_1358BC(0x214, 0x160, 10, ghost_a->unk_0, lbl_801A66B4, ghost_a->unk_7, ghost_a->unk_8,
-                                ghost_a->unk_9, 0.65f, 0.65f, 0.0600000024f);
+                    fn_1_1358BC(0x214, 0x160, 10, ghost_a->unk_0, 0.65f, 0.65f,
+                                lbl_801A66B4, ghost_a->unk_7, ghost_a->unk_8, ghost_a->unk_9, 0.0600000024f);
                 } else {
-                    fn_1_135D7C(0x214, 0x160, 10, ghost_a->unk_0, lbl_801A66B4, 0, 0, 0.65f, 0.65f, 0.0600000024f);
+                    fn_1_135D7C(0x214, 0x160, 10, ghost_a->unk_0, 0.65f, 0.65f, lbl_801A66B4, 0, 0, 0.0600000024f);
                 }
             }
             if (ghost_b != NULL) {
@@ -14253,10 +14252,10 @@ void fn_1_BC310(McMenu *menu) {
                 if (lbl_1_bss_960 == 2) {
                     fn_1_C0374(0x214, 0x160, 0.6f, ghost_b->unk_0, ghost_b->unk_4, ghost_b->unk_5, ghost_b->unk_6, ghost_b->unk_7, 0.0600000024f);
                 } else if (ghost_b->unk_0 >= 0x29 && ghost_b->unk_4 != 0) {
-                    fn_1_1358BC(0x214, 0x160, 10, ghost_b->unk_0, lbl_801A66B4, ghost_b->unk_5, ghost_b->unk_6,
-                                ghost_b->unk_7, 0.65f, 0.65f, 0.0600000024f);
+                    fn_1_1358BC(0x214, 0x160, 10, ghost_b->unk_0, 0.65f, 0.65f,
+                                lbl_801A66B4, ghost_b->unk_5, ghost_b->unk_6, ghost_b->unk_7, 0.0600000024f);
                 } else {
-                    fn_1_135D7C(0x214, 0x160, 10, ghost_b->unk_0, lbl_801A66B4, 0, 0, 0.65f, 0.65f, 0.0600000024f);
+                    fn_1_135D7C(0x214, 0x160, 10, ghost_b->unk_0, 0.65f, 0.65f, lbl_801A66B4, 0, 0, 0.0600000024f);
                 }
             }
         } else if (lbl_1_bss_77380[menu->card][menu->cursor].type == 4) {
@@ -14286,10 +14285,10 @@ void fn_1_BC310(McMenu *menu) {
             if (lbl_1_bss_960 == 2) {
                 fn_1_C0374(0x214, 0x172, 0.6f, key->unk_3, key->unk_4, key->unk_5, key->unk_6, key->unk_7, 0.0600000024f);
             } else if (key->unk_3 >= 0x29 && key->unk_4 != 0) {
-                fn_1_1358BC(0x214, 0x172, 10, key->unk_3, lbl_801A66B4, key->unk_5, key->unk_6, key->unk_7,
-                            0.65f, 0.65f, 0.0600000024f);
+                fn_1_1358BC(0x214, 0x172, 10, key->unk_3, 0.65f, 0.65f,
+                            lbl_801A66B4, key->unk_5, key->unk_6, key->unk_7, 0.0600000024f);
             } else {
-                fn_1_135D7C(0x214, 0x172, 10, key->unk_3, lbl_801A66B4, 0, 0, 0.65f, 0.65f, 0.0600000024f);
+                fn_1_135D7C(0x214, 0x172, 10, key->unk_3, 0.65f, 0.65f, lbl_801A66B4, 0, 0, 0.0600000024f);
             }
         } else if (!(menu->options & 1)) {
             if ((menu->options & 4) && menu->state == 5) {

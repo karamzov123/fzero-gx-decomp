@@ -1,3 +1,4 @@
+#include "rel/main_rel/machine_display.h"
 #include "version.h"
 
 /* Image ids of the F-ZERO emblem icons: GFZJ01 numbers them one lower than the other releases. */
@@ -2538,9 +2539,7 @@ extern void fn_10_10DB0(void);
 extern void fn_10_18A50(const struct fn_10_18A50_Arg0 *arg0, s32 y);
 extern void fn_10_21DA8(void);
 extern void fn_1_134EE4(s32 arg0, s32 arg1, s32 arg2, f32 farg0);
-extern void fn_1_135894(s16 x, s16 y, s32 arg2, s16 arg3, s32 arg4, s16 arg5, s32 arg6, f32 arg7, f32 arg8);
 extern void fn_1_136174(s16 x, s16 y, s32 type, s16 glyph, s16 id, s16 slot, s32 unknown, f32 scale_x, f32 scale_y);
-extern void fn_1_13EDDC(u32 arg0, u32 arg1, u32 arg2, s16 arg3, s32 arg4);
 extern void fn_1_1363F0(s16 arg0, s32 arg1, s32 arg2);
 extern void fn_1_1368A0(s16 arg0, s16 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4);
 extern int fn_1_4CAC(void);
@@ -2789,7 +2788,6 @@ extern u8 lbl_1_bss_8E52C;
 extern u32 lbl_1_bss_8E55C;
 extern u32 lbl_1_bss_8E560;
 extern s32 fn_10_22760(s32 arg0);
-extern u32 fn_1_1358BC(s32, s32, u32, u32, u32, u32, u32, u32, f32, f32, f32);
 extern u8 * fn_1_15AC00(void);
 extern u8 * fn_1_15B418(void);
 /* image ids by font index, read by fn_10_F57C */
@@ -10216,7 +10214,7 @@ void fn_10_2287C(void) {
 
 /* fzgx:begin fn_10_22998 */
 static inline void draw_emblem(f32 x, f32 y, s16 id, u8 *obj) {
-    fn_1_1358BC(x, y, 10, id, (s16)(*((u32 *)&lbl_801A66B4)), obj[29], obj[30], obj[31], 0.9f, 0.9f, (0.1f));
+    fn_1_1358BC(x, y, 10, id, 0.9f, 0.9f, (s16)(*((u32 *)&lbl_801A66B4)), obj[29], obj[30], obj[31], (0.1f));
 }
 
 /* gauge needle offset: maps 0..100 onto -15..+15 */

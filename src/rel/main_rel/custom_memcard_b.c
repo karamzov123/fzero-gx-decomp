@@ -1,3 +1,4 @@
+#include "rel/main_rel/machine_display.h"
 #include "types.h"
 #include "version.h"
 #include "rel/main_rel/globals.h"
@@ -604,7 +605,6 @@ extern void fn_1_132FB4(void);
 extern void fn_1_133DBC(s32);
 extern void fn_1_134A4C(void);
 extern void fn_1_134EE4(s32, s32, s32, f32);
-extern void fn_1_135894(s16, s16, s32, s16, s32, s16, s32, f32, f32);
 extern void fn_1_1368A0(s16, s32, s32, f32, f32, f32, f32, f32);
 extern void fn_1_13750C(s32, s32, s16, s16);
 extern void fn_1_1380F0(void *);
@@ -618,7 +618,6 @@ extern void fn_1_13D02C(void);
 extern void fn_1_13DA0C(void);
 extern void fn_1_13DC54(void);
 extern void fn_1_13E054(s32, s32);
-extern void fn_1_13EDDC(s32, s32, s32, s32, s32);
 extern void fn_1_49410(void);
 
 

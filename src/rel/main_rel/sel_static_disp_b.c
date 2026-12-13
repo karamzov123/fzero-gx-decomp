@@ -1232,7 +1232,6 @@ extern void fn_1_131B90(void);
 extern void fn_1_131C08(void);
 extern void fn_1_133E04(void* arg0, s32 arg1);
 extern u32 fn_1_134AD4(void);
-extern void fn_1_135D7C(void* arg0, void* arg1, void* arg2, void* arg3, void* arg4, void* arg5, void* arg6, f32 arg7, f32 arg8, f32 arg9);
 extern void fn_1_137288(int index, void* value0, void* value1, void* value2, s16 selector);
 extern void fn_1_137364();
 extern void fn_1_1373B0(s16 arg0, u8* arg1, u8* arg2, u8* arg3, s16 arg4);

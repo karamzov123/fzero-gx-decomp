@@ -1,3 +1,4 @@
+#include "rel/main_rel/machine_display.h"
 #include "scene_id.h"
 #include "types.h"
 #include "game/main_rel/parts.h"
@@ -4480,7 +4481,6 @@ extern u8 fn_1_15B3F8(void);
 extern u8 fn_1_15B408(void);
 extern s16 fn_1_14F090(s16, s16);
 /* sel_static_disp.c defines the 5th to 8th parameters as int and void *; retail passes them sign-extended */
-extern void fn_1_1358BC(s16, s16, s32, s16, s16, s16, s16, s16, f32, f32, f32);
 
 struct { s32 unk_0; } lbl_14_bss_9460;
 PPRecord lbl_14_bss_9464;
@@ -4685,8 +4685,8 @@ void fn_14_B484(void) {
     fn_1_4AE0C("%01d'%02d\"%03d", ms / 1000 / 60, ms / 1000 % 60, ms % 1000);
     /* through a local: retail converts 217.0f at run time (fctiwz), where a literal argument is folded */
     y = 217.0f;
-    fn_1_1358BC(166.0f - dx, y, 10, cell, lbl_801A66B4, fn_1_14F090(0, fn_1_15B3E8()),
-                fn_1_14F090(1, fn_1_15B3F8()), fn_1_14F090(2, fn_1_15B408()), 0.9f, 0.9f, 0.1f);
+    fn_1_1358BC(166.0f - dx, y, 10, cell, 0.9f, 0.9f, lbl_801A66B4, fn_1_14F090(0, fn_1_15B3E8()),
+                fn_1_14F090(1, fn_1_15B3F8()), fn_1_14F090(2, fn_1_15B408()), 0.1f);
 }
 /* fzgx:end fn_14_B484 */
 
