@@ -1,5 +1,10 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
+ * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "msl/math.h"
 #include "types.h"
+#include "game/vec3.h"
+#include "mathutil.h"
+#include "mathutil_vec_distance_sq.h"
 #include "version.h"
 #include "dolphin/types.h"
 #include "rel/main_rel/globals.h"
@@ -53,11 +58,6 @@ extern Obj_1_bss_77380 lbl_1_bss_77380[256];
 typedef float f32;
 typedef unsigned char u8;
 typedef signed short s16;
-typedef struct Vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
 typedef struct {
     u32 field_0;
     s16 field_4;
@@ -154,7 +154,7 @@ typedef struct {
     u8 unk_329[0x0B];
     void ***unk_334;
 } fn_1_F23E8_GhostEntry;
-typedef struct { f32 x, y, z; } V3;
+typedef Vec3 V3;
 typedef struct fn_1_EEB44_Vec3 {
 f32 x;
 f32 y;
@@ -323,9 +323,6 @@ typedef struct GCar {
     u8 pad_3A8[0x3BA - 0x3A8];
     s16 unk_3BA;
 } GCar;
-typedef struct { f32 x,y,z; } EEVec;
-typedef struct { void **model; u32 a,b; } EEModel;
-typedef struct { u8 pad[0x334]; EEModel models[3]; } EEObject;
 typedef struct {
 u8 pad0[0x24];
 u8 min;
@@ -977,7 +974,6 @@ extern void fn_1_983CC(void *, void *);
 void fn_1_F23E8(void);
 void fn_1_F143C(FnObject *obj, s32 index, const f32 *a, const f32 *b, void *arg5);
 extern f32 lbl_8006D0B4(f32);
-extern f32 __fmadds(f32, f32, f32);
 extern s32 fn_1_3F164(void);
 s32 fn_1_F17B4(const void *value);
 u32 fn_1_F1588(void);
@@ -1036,7 +1032,7 @@ extern s32 fn_1_465D0(char *, s32);
 extern void fn_1_14F46C(GhostDisplayState *, void *);
 extern void fn_1_F4F08(u32, void *, f32 *, void *);
 void fn_1_F1300(u32 count, GhostVec4 *records, const u8 *xbytes, const s16 *values, const u8 *zbytes);
-extern f32 fn_1_F4E3C(s32, f32 *, f32 *, f32 *, f32);
+extern f32 fn_1_F4E3C(f32, s32, f32 *, f32 *, f32 *);
 extern void mathutil_mtxA_rotate_z(s16 value);
 extern void mathutil_mtxA_rotate_y(s16 value);
 extern void mathutil_mtxA_rotate_x(s16 value);
@@ -2616,8 +2612,15 @@ int fn_1_EB85C(void) {
 
 #define PB(p,o) (*((u8 *)&(p)+(o)))
 
-#pragma fp_contract off
 
+/* squared length of v */
+static inline f32 ghost_vec_sq_len(Vec3 *v) {
+    f32 x = v->x;
+    f32 y = v->y;
+    f32 z = v->z;
+
+    return mathutil_sum_of_sq_3(x, y, z);
+}
 
 void fn_1_EB8F4(void)
 {
@@ -2912,8 +2915,6 @@ void fn_1_EB8F4(void)
     fn_1_49410();
     fn_1_49614();
 }
-
-#pragma fp_contract reset
 
 /* fzgx-tu: fn_1_EC900 */
 
@@ -3246,12 +3247,11 @@ void fn_1_ECF88(void) {
     } else {
         lbl_1_bss_7EA3C = 1.0f - v1 / 1.6e+04f;
         v3 = fn_1_86254(0);
-        {
-            /* These flag reads are separate snapshots in the retail code. */
-            u32 mask = -((*(volatile u32 *)v3 >> 2) & 1);
-            lbl_1_bss_7EA40 = (lbl_1_bss_7EA40 + 1) & mask;
+        if ((*(u32 *)v3 & 4) != 0) {
+            lbl_1_bss_7EA40++;
+        } else {
+            lbl_1_bss_7EA40 = 0;
         }
-        /* Volatile: this flag read is a separate snapshot after the counter update. */
         if ((*(u32 *)v3 & 8) != 0) {
             lbl_1_bss_7EA38++;
         } else if (lbl_1_bss_7EA38 != 0) {
@@ -3271,11 +3271,7 @@ void fn_1_ECF88(void) {
                 *(u8 *)lbl_1_bss_7EA30 = 1;
             } else {
                 if ((v1 & 0x800000) != 0 || (v1 & 0x10) != 0) {
-                    f32 y = *(f32 *)((u8 *)v3 + 152);
-                    v9 = *(f32 *)((u8 *)v3 + 148) * *(f32 *)((u8 *)v3 + 148);
-                    v9 = __fmadds(y, y, v9);
-                    v9 = __fmadds(*(f32 *)((u8 *)v3 + 156), *(f32 *)((u8 *)v3 + 156), v9);
-                    v9 = lbl_8006D0B4(v9);
+                    v9 = lbl_8006D0B4(ghost_vec_sq_len((Vec3 *)((u8 *)v3 + 148)));
                     {
                     f64 speed = v9 / *(f32 *)((u8 *)v3 + 8);
                     if (216.0 * speed > 500.0) {
@@ -3412,16 +3408,9 @@ packed_flag:
 
 #define SIGN_CHAR(t) ((t) > 0 ? ':' : ((t) < 0 ? ';' : ' '))
 
-#pragma opt_common_subs off
-
-#pragma opt_lifetimes off
-
 /* Dead-store elimination off, as fn_1_F23E8 in this file: retail keeps the fade reset
  * before the ghost loop until register allocation. */
-#pragma opt_dead_assignments off
 void fn_1_ED540(void) {
-    GVec *posTable;
-    GMtx *shadow;
     s32 i;
     s32 best;
     s32 lod;
@@ -3452,12 +3441,9 @@ void fn_1_ED540(void) {
     } else {
         lod = 2;
     }
-    posTable = lbl_1_bss_7C8D8;
-    shadow = lbl_1_bss_7CA58;
     best = 0x80000001;  /* fzgx-allow: A1 sentinel (INT_MIN + 1), not an address */
-    fade = 0.0f;  /* reset before the loop; every path sets fade again before reading it */
     for (i = 0; i < lbl_1_bss_7C8CE; i++) {
-        fn_80008BEC(shadow, 0, sizeof(GMtx));
+        fn_80008BEC(&lbl_1_bss_7CA58[i], 0, sizeof(GMtx));
         lbl_8006DD14(&lbl_1_bss_7EA44[i], &mtx);
         pos = lbl_1_bss_7EB34[i];
         {
@@ -3491,30 +3477,15 @@ void fn_1_ED540(void) {
             fn_1_5621C(d, d, d, d);
             fn_1_681C((u8)fn_1_5910(), &cam);
             {
-                f32 dz;
-                f32 dy;
-                f32 dist;
-                f32 dx;
-                dx = cam.x;
-                dx -= pos.x;
-                dy = cam.y;
-                dy -= pos.y;
-                dz = cam.z;
-                dz -= pos.z;
-                dist = dx * dx;
-                dist += dy * dy;
-                dist += dz * dz;
+                f32 dist = mathutil_vec_distance_sq(&cam, &pos);
                 fade = gclamp(gfade(dist), 0.0f, 0.5f);
             }
             if (fade < 0.05f) {
-                goto next; /* skip the draw; the loop tail still advances the shadow pointer */
+                continue;
             }
             fn_1_681C((u8)fn_1_5910(), &cam);
             psvec_sub(&pos, &cam, &cam);
-            d = cam.x * cam.x;
-            d = cam.y * cam.y + d;
-            d = cam.z * cam.z + d;
-            len = lbl_8006D0B4(d);
+            len = lbl_8006D0B4(ghost_vec_sq_len(&cam));
             lbl_8006D668(&cam);
             psvec_scale(&cam, 0.05f, &cam);
             psvec_add(&pos, &cam, &cam);
@@ -3546,36 +3517,24 @@ void fn_1_ED540(void) {
             fn_1_56000(1, 3, 1);
             fn_1_681C((u8)fn_1_5910(), &cam);
             {
-                f32 dz;
-                f32 dy;
-                f32 dist;
-                f32 dx;
-                dx = cam.x;
-                dx -= pos.x;
-                dy = cam.y;
-                dy -= pos.y;
-                dz = cam.z;
-                dz -= pos.z;
-                dist = dx * dx;
-                dist += dy * dy;
-                dist += dz * dz;
+                f32 dist = mathutil_vec_distance_sq(&cam, &pos);
                 fade = gclamp(gfade(dist), 0.0f, 0.5f);
             }
             lbl_8006DCA4();
             lbl_8006E0A4(&pos);
             lbl_8006DFC4(&mtx);
-            lbl_8006DB74(shadow);
+            lbl_8006DB74(&lbl_1_bss_7CA58[i]);
             fn_80072558();
             {
                 s32 j;
                 for (j = 0; j < i; j++) {
-                    if (PPC_FABS(lbl_1_bss_7C8D8[i].x - posTable[j].x) < 0.0010000000474974513 &&
-                        PPC_FABS(lbl_1_bss_7C8D8[i].y - posTable[j].y) < 0.0010000000474974513 &&
-                        PPC_FABS(lbl_1_bss_7C8D8[i].z - posTable[j].z) < 0.0010000000474974513) {
+                    if (PPC_FABS(lbl_1_bss_7C8D8[i].x - lbl_1_bss_7C8D8[j].x) < 0.0010000000474974513 &&
+                        PPC_FABS(lbl_1_bss_7C8D8[i].y - lbl_1_bss_7C8D8[j].y) < 0.0010000000474974513 &&
+                        PPC_FABS(lbl_1_bss_7C8D8[i].z - lbl_1_bss_7C8D8[j].z) < 0.0010000000474974513) {
                         if (lbl_801A66A0 / 60 % 5 == i) {
                             fn_80008BEC(&lbl_1_bss_7CA58[j], 0, sizeof(GMtx));
                         } else {
-                            fn_80008BEC(shadow, 0, sizeof(GMtx));
+                            fn_80008BEC(&lbl_1_bss_7CA58[i], 0, sizeof(GMtx));
                         }
                     }
                     break;
@@ -3616,8 +3575,6 @@ void fn_1_ED540(void) {
             fn_1_5621C(d, d, d, d);
             fn_1_56000(1, 3, 1);
         }
-next:
-        shadow++;
     }
 
     if (lbl_1_bss_7C948 != 0 && (lbl_1_bss_960 == 2 || lbl_1_bss_960 == 9)) {
@@ -3699,12 +3656,6 @@ next:
         }
     }
 }
-
-#pragma opt_dead_assignments reset
-
-#pragma opt_lifetimes reset
-
-#pragma opt_common_subs reset
 
 #undef FZGX_TYPEDEF_GVec
 #undef FZGX_TYPEDEF_GColor
@@ -3930,140 +3881,119 @@ void fn_1_EE3F4(void) {
 
 static inline f32 eefade(f32 value) { return 2.0f*(eeclamp(value-15.0f,0.0f,5e+01f)/35.0f); }
 
-#pragma opt_common_subs off
-
-#pragma opt_lifetimes off
-
 void fn_1_EE530(void) {
-  u8 *v2;
- f32 **v5;
- s32 *v6;
- u8 *v7, *v8; u32 v10; u8 *v4, *v3, *v1;
- u32 v0;
- s32 v9;
- u32 off;
- u32 v11;
- s32 v13;
- f32 v12;
- f32 v21;
- f32 v30,v29,v31,v32,v33,v34,v35;
- f32 dx;
- s8 v37;
- f32 loc_50[12];
- f32 loc_20[12];
- f32 loc_14[3];
- f32 loc_8[3];
- if ((s32)lbl_1_bss_7B188 != 0) {
- if (lbl_1_bss_7C8CE <= 1) v0=0;
- else if (lbl_1_bss_7C8CE <= 3) v0=1;
- else v0=2;
+    s32 best;
+    s32 lod;
+    u32 i;
+    f32 d;
+    f32 len;
+    f32 fade;
+    s8 model;
+    GMtx mtx;
+    GMtx mtx2;
+    Vec3 pos;
+    Vec3 cam;
 
- v1=(u8 *)(u8 *)lbl_1_bss_7EA44;
- v2=(u8 *)(u32 *)lbl_1_bss_7EB34;
- v3=(u8 *)&lbl_1_bss_7EB70[0];
- v4=(u8 *)&lbl_1_bss_7C980[0];
- v5=(f32 **)lbl_1_bss_7C780;
- v6=&lbl_1_bss_7C9A4[0];
- v7=(u8 *)lbl_1_bss_7C928;
- v8=(u8 *)lbl_1_bss_7C914;
- off=v0*12;
- v9=-32767;
- for(v10=0;v10<lbl_1_bss_7C8CE;v10++) {
- lbl_8006DD14((void *)v1,loc_50);
- v13=*(s32 *)v3;
- *(EEVec *)loc_14=*(EEVec *)v2;
- if(v9<v13) v9=v13;
- if (*(u16 *)v4>1 &&
- !((*(f32 **)v5)[*v6-1] <= (f32)*(u16 *)v4)) {
- v12=0.0f;
- fn_1_56298(v12,v12,v12,v12);
- v12=1.0f;
- fn_1_5621C(v12,v12,v12,v12);
- fn_1_681C((u8)fn_1_5910(),(u32 *)loc_8);
- psvec_sub(loc_14,loc_8,loc_8);
- v12=loc_8[0]*loc_8[0];
- v12=loc_8[1]*loc_8[1]+v12;
- v12=loc_8[2]*loc_8[2]+v12;
- v21=lbl_8006D0B4(v12);
- lbl_8006D668(loc_8);
- psvec_scale(loc_8,0.05f,loc_8);
- psvec_add(loc_14,loc_8,loc_8);
- fn_1_56000(1,3,1);
- lbl_8006DCA4();
- lbl_8006E0A4(loc_8);
- lbl_8006DFC4(loc_50);
- lbl_8006E14C((0.05f+v21)/v21);
- fn_80072558();
- fn_1_55FF0(0.01f);
- if ((s32)lbl_1_bss_7B1A0 != 0 && v10==lbl_1_bss_7C8CE-1) {
- v12=0.7f; fn_1_5621C(v12,v12,1.0f,1.0f);
- } else {v12=1.0f; fn_1_5621C(v12,v12,0.7f,v12);}
- v11=*(u32 *)v7;
- if(v11) {
- fn_1_14E5E4((void *)v11,*(s16 *)((u8 *)*(u32 *)v8+954),0.01f);
- } else {
- v11=*(u32 *)v8;
- if(v11) {
- fn_1_556B8(**(void ***)(off+v11+820));
- lbl_8006DAEC();
- v11=*(u32 *)v8;
- fn_1_87610((Sig_fn_1_87610_Fn187610Object *)v11,(Sig_fn_1_87610_Fn187610Data *)v11);
- v11=*(u32 *)v8;
- fn_1_875B4((void *)v11,(void *)v11,(s8)*(s16 *)(v11+954),0.01f);
- lbl_8006DC20();
- }}
- v12=0.0f; fn_1_5621C(v12,v12,v12,v12);
- fn_1_56000(1,3,1);
- fn_1_681C((u8)fn_1_5910(),(u32 *)loc_8);
- dx=loc_8[0];
- dx-=loc_14[0];
- v29=loc_8[1];
- v29-=loc_14[1];
- v30=loc_8[2];
- v30-=loc_14[2];
- v31=dx*dx;
- v31=v29*v29+v31;
- v31=v30*v30+v31;
- v33=eeclamp(eefade(v31),0.0f,0.5f);
- lbl_8006DCA4();lbl_8006E0A4(loc_14);lbl_8006DFC4(loc_50);fn_80072558();fn_80074A60(4,1);
- if((s32)lbl_1_bss_7B1A0!=0 && v10==lbl_1_bss_7C8CE-1) {
- v12=0.7f;fn_1_5621C(v12,v12,1.0f,1.0f);
- }else {v12=1.0f;fn_1_5621C(v12,v12,0.7f,v12);}
- v11=*(u32 *)v8;
- if(v11) {
- v37=(s8)*(s16 *)(v11+954);
- lbl_8006DB74(loc_20);
- v11=*(u32 *)v8;
- if((*(u32 *)(v11+912)&0x4000000)!=0) {
- v11=*(u32 *)(v11+928);
- if(!v11) return;
- fn_1_14E5E4((void *)v11,v37,v33);
- } else {
- if((s8)*(u8 *)(v11+808)>=41) OSPanic((char *)"ghost.c",GHOST_LINE(3173),(char *)"type is invalid\n");
- {
- u32 object;
- v11=v37*12;
- object=*(u32 *)v8;
- fn_1_556B8(**(void ***)(object+v11+820));
- }
- lbl_8006DAEC();
- v11=*(u32 *)v8;
- fn_1_87610((Sig_fn_1_87610_Fn187610Object *)v11,(Sig_fn_1_87610_Fn187610Data *)v11);
- v11=*(u32 *)v8;
- fn_1_875EC((void *)v11,(void *)v11,(s8)*(s16 *)(v11+954),v33);
- lbl_8006DC20();
- }}
- fn_80074A6C();
- v12=1.0f;fn_1_5621C(v12,v12,v12,v12);fn_1_56000(1,3,1);
- }
- v1+=48; v2+=12; v3+=4; v4+=2; v5++; v6++; v7+=4; v8+=4;
- }
- }
+    if (lbl_1_bss_7B188 == 0) {
+        return;
+    }
+    if (lbl_1_bss_7C8CE <= 1) {
+        lod = 0;
+    } else if (lbl_1_bss_7C8CE <= 3) {
+        lod = 1;
+    } else {
+        lod = 2;
+    }
+    best = -32767;
+    for (i = 0; i < lbl_1_bss_7C8CE; i++) {
+        lbl_8006DD14(&lbl_1_bss_7EA44[i], &mtx);
+        pos = lbl_1_bss_7EB34[i];
+        {
+            s32 t = lbl_1_bss_7EB70[i];
+            if (best < t) {
+                best = t;
+            }
+        }
+        if (lbl_1_bss_7C980[i] > 1 && !(lbl_1_bss_7C780[i][lbl_1_bss_7C9A4[i] - 1] <= lbl_1_bss_7C980[i])) {
+            d = 0.0f;
+            fn_1_56298(d, d, d, d);
+            d = 1.0f;
+            fn_1_5621C(d, d, d, d);
+            fn_1_681C((u8)fn_1_5910(), &cam);
+            psvec_sub(&pos, &cam, &cam);
+            len = lbl_8006D0B4(ghost_vec_sq_len(&cam));
+            lbl_8006D668(&cam);
+            psvec_scale(&cam, 0.05f, &cam);
+            psvec_add(&pos, &cam, &cam);
+            fn_1_56000(1, 3, 1);
+            lbl_8006DCA4();
+            lbl_8006E0A4(&cam);
+            lbl_8006DFC4(&mtx);
+            lbl_8006E14C((0.05f + len) / len);
+            fn_80072558();
+            fn_1_55FF0(0.01f);
+            if (lbl_1_bss_7B1A0 != 0 && i == lbl_1_bss_7C8CE - 1) {
+                d = 0.7f;
+                fn_1_5621C(d, d, 1.0f, 1.0f);
+            } else {
+                d = 1.0f;
+                fn_1_5621C(d, d, 0.7f, d);
+            }
+            if (lbl_1_bss_7C928[i] != NULL) {
+                fn_1_14E5E4(lbl_1_bss_7C928[i], lbl_1_bss_7C914[i]->unk_3BA, 0.01f);
+            } else if (lbl_1_bss_7C914[i] != NULL) {
+                fn_1_556B8(*lbl_1_bss_7C914[i]->models[lod].model);
+                lbl_8006DAEC();
+                fn_1_87610(lbl_1_bss_7C914[i], lbl_1_bss_7C914[i]);
+                fn_1_875B4(lbl_1_bss_7C914[i], lbl_1_bss_7C914[i], lbl_1_bss_7C914[i]->unk_3BA, 0.01f);
+                lbl_8006DC20();
+            }
+            d = 0.0f;
+            fn_1_5621C(d, d, d, d);
+            fn_1_56000(1, 3, 1);
+            fn_1_681C((u8)fn_1_5910(), &cam);
+            {
+                f32 dist = mathutil_vec_distance_sq(&cam, &pos);
+                fade = eeclamp(eefade(dist), 0.0f, 0.5f);
+            }
+            lbl_8006DCA4();
+            lbl_8006E0A4(&pos);
+            lbl_8006DFC4(&mtx);
+            fn_80072558();
+            fn_80074A60(4, 1);
+            if (lbl_1_bss_7B1A0 != 0 && i == lbl_1_bss_7C8CE - 1) {
+                d = 0.7f;
+                fn_1_5621C(d, d, 1.0f, 1.0f);
+            } else {
+                d = 1.0f;
+                fn_1_5621C(d, d, 0.7f, d);
+            }
+            if (lbl_1_bss_7C914[i] != NULL) {
+                model = lbl_1_bss_7C914[i]->unk_3BA;
+                lbl_8006DB74(&mtx2);
+                if (lbl_1_bss_7C914[i]->flags & 0x4000000) {
+                    if (lbl_1_bss_7C914[i]->unk_3A0 == NULL) {
+                        return;
+                    }
+                    fn_1_14E5E4(lbl_1_bss_7C914[i]->unk_3A0, model, fade);
+                } else {
+                    if (lbl_1_bss_7C914[i]->unk_328 >= 41) {
+                        OSPanic("ghost.c", GHOST_LINE(3173), "type is invalid\n");
+                    }
+                    fn_1_556B8(*lbl_1_bss_7C914[i]->models[model].model);
+                    lbl_8006DAEC();
+                    fn_1_87610(lbl_1_bss_7C914[i], lbl_1_bss_7C914[i]);
+                    fn_1_875EC(lbl_1_bss_7C914[i], lbl_1_bss_7C914[i], lbl_1_bss_7C914[i]->unk_3BA, fade);
+                    lbl_8006DC20();
+                }
+            }
+            fn_80074A6C();
+            d = 1.0f;
+            fn_1_5621C(d, d, d, d);
+            fn_1_56000(1, 3, 1);
+        }
+    }
 }
-
-#pragma opt_lifetimes reset
-
-#pragma opt_common_subs reset
 
 #undef FZGX_TYPEDEF_Sig_fn_1_87610_Fn187610Data
 #undef FZGX_TYPEDEF_Sig_fn_1_87610_Fn187610Object
@@ -4112,7 +4042,6 @@ s16 *course;
 u32 ptime;
 u32 rtime;
 u32 i;
-struct { u32 value; } ghostCounter;
 union { u8 *slot; GhostObject **objs; } cursor;
 union { void **items; u8 *ghost; } otherCursor;
 s32 j;
@@ -4241,8 +4170,8 @@ otherCursor.items[i] = ((void *)0) ;
 }
 }
 otherCursor.ghost = (u8 *)lbl_1_bss_7CB48;
-for (ghostCounter.value = 0; ghostCounter.value < lbl_1_bss_7C8CE; ghostCounter.value++) {
-fn_1_984F0(otherCursor.ghost + ghostCounter.value * 0x620);
+for (i = 0; i < lbl_1_bss_7C8CE; i++) {
+fn_1_984F0(otherCursor.ghost + i * 0x620);
 }
 lbl_1_data_3E530 = 0;
 }
@@ -4505,15 +4434,12 @@ void fn_1_EF4F4(void) {
 /* fzgx-tu: fn_1_EF4F8 */
 
 void fn_1_EF4F8(void) {
-    struct { u32 * value; } entries;
     s32 i;
     MainRelData *data;
-    u32 *global;
 
-    s32 zero;
     s32 status;
 
-    data = &(*(MainRelData *)"OVERTAKE");
+    data = (MainRelData *)"OVERTAKE";
     fn_1_EE530();
     status = (s8)fn_1_BA144(&lbl_1_bss_7ECB4);
     if (status == 2) {
@@ -4527,16 +4453,11 @@ void fn_1_EF4F8(void) {
 
     fn_1_BC29C((u8 *)&lbl_1_bss_7ECB4);
     fn_1_B9C0C();
-    entries.value = (u32 *)lbl_1_bss_7C584;
-    global = &(*(u32 *)&lbl_801A6410);
-    i = 0;
-    zero = 0;
-    for (; i < 0x7F; i++) {
-        if (*entries.value != 0) {
-            fn_1_46B4(*global, (void *)(*entries.value), (const char *)(void *)(&data->work[0xF0]), GHOST_LINE(0xEBA));
-            *entries.value = zero;
+    for (i = 0; i < 0x7F; i++) {
+        if (lbl_1_bss_7C584[i] != 0) {
+            fn_1_46B4(lbl_801A6410, (void *)lbl_1_bss_7C584[i], (const char *)(void *)&data->work[0xF0], GHOST_LINE(0xEBA));
+            lbl_1_bss_7C584[i] = 0;
         }
-        entries.value++;
     }
     data->state = data->saved_state;
     fn_1_1596DC(2);
@@ -5852,16 +5773,14 @@ void fn_1_F0508(void) {
 #endif
 
 
-#pragma opt_propagation off
-
 s32 fn_1_F0B5C(s32 i, V3 *out) {
     u16 *frames;
     s32 *counts;
     V3 def = {0.0f, 10000.0f, 0.0f};
     frames = lbl_1_bss_7C980;
-    out->x = fn_1_F4E3C((counts = lbl_1_bss_7C9A4)[i], lbl_1_bss_7C780[i], lbl_1_bss_7C794[i], ((f32 *)lbl_1_bss_7C86C[i]), frames[i]);
-    out->y = fn_1_F4E3C(counts[i], lbl_1_bss_7C780[i], lbl_1_bss_7C7A8[i], ((f32 *)lbl_1_bss_7C880[i]), frames[i]);
-    out->z = fn_1_F4E3C(counts[i], lbl_1_bss_7C780[i], lbl_1_bss_7C7BC[i], ((f32 *)lbl_1_bss_7C894[i]), frames[i]);
+    out->x = fn_1_F4E3C(frames[i], (counts = lbl_1_bss_7C9A4)[i], lbl_1_bss_7C780[i], lbl_1_bss_7C794[i], ((f32 *)lbl_1_bss_7C86C[i]));
+    out->y = fn_1_F4E3C(frames[i], counts[i], lbl_1_bss_7C780[i], lbl_1_bss_7C7A8[i], ((f32 *)lbl_1_bss_7C880[i]));
+    out->z = fn_1_F4E3C(frames[i], counts[i], lbl_1_bss_7C780[i], lbl_1_bss_7C7BC[i], ((f32 *)lbl_1_bss_7C894[i]));
     if (frames[i] >= lbl_1_bss_7C780[i][counts[i] - 1]) {
         *out = def;
         return 0;
@@ -5869,8 +5788,6 @@ s32 fn_1_F0B5C(s32 i, V3 *out) {
     lbl_1_bss_7C8D8[i] = *out;
     return 1;
 }
-
-#pragma opt_propagation reset
 
 #undef FZGX_TYPEDEF_V3
 
@@ -6075,7 +5992,7 @@ s32 fn_1_F0E00(s32 idx, s32 *out) {
         hi += hiw[i + 1] * 0xFFFF;
         b = tbl[i + 1] - t0;
         r = (f32)a / b;
-        cur = (f32)(lo * (1.0f - r)) + (f32)(hi * r);
+        cur = lo * (1.0f - r) + hi * r;
     }
     target = 65535.0f * (lbl_1_bss_7EA20 + lbl_1_bss_7EA24);
     if (target > cur) {
@@ -6124,7 +6041,7 @@ s32 fn_1_F0E00(s32 idx, s32 *out) {
         b = vals[j + 1] + hiw[j + 1] * 0xFFFF - lo;
         r = (f32)a / b;
         t = lbl_1_bss_7C780[idx];
-        r = t[j] + (f32)(r * (t[j + 1] - t[j]));
+        r = t[j] + r * (t[j + 1] - t[j]);
         r = lbl_1_bss_7C980[idx] - r;
         *out = 1e+03f * r / 6e+01f;
     }
@@ -6208,9 +6125,6 @@ void fn_1_F1300(u32 count, GhostVec4 *records, const u8 *xbytes,
 
 void fn_1_F143C(FnObject *obj, s32 index, const f32 *a, const f32 *b, void *arg5) {
     u32 *entry;
-    f32 dz;
-    f32 dy;
-    f32 dx;
     f32 d2;
     f32 t;
 
@@ -6225,15 +6139,7 @@ void fn_1_F143C(FnObject *obj, s32 index, const f32 *a, const f32 *b, void *arg5
     lbl_8006DD14(arg5, obj->_pad_ec);
     obj->field_475 = 0;
 
-    dx = a[0];
-    dx = dx - b[0];
-    dy = a[1];
-    dy = dy - b[1];
-    dz = a[2];
-    dz = dz - b[2];
-    d2 = dx * dx;
-    d2 = d2 + dy * dy;
-    d2 = d2 + dz * dz;
+    d2 = mathutil_vec_distance_sq((Vec3 *)a, (Vec3 *)b);
 
     if (d2 < 1e+01f) {
         t = lbl_8006D0B4(d2 / 1e+01f);
@@ -6942,8 +6848,6 @@ void fn_1_F23D8(void) {
 
 #define ghostTimer lbl_1_bss_7ED58[0]
 
-#pragma opt_dead_assignments off
-
 void fn_1_F23E8(void) {
     GhostMtx mtx;
     GhostQuat quat;
@@ -6957,11 +6861,11 @@ void fn_1_F23E8(void) {
         lab_t4_ = 0.0f;
         fn_1_F5458((void *)(&quat), (u32)(ghostFrame), lab_t4_, (f32 *)(lbl_1_bss_7C780[0]), (void *)(lbl_1_bss_7C8A8[0]));
         lab_t4 = 0.0f;
-        pos.x = fn_1_F4E3C(ghostFrame, (f32 *)lbl_1_bss_7C780[0], (f32 *)lbl_1_bss_7C794[0], (f32 *)lbl_1_bss_7C86C[0], lab_t4);
+        pos.x = fn_1_F4E3C(lab_t4, ghostFrame, (f32 *)lbl_1_bss_7C780[0], (f32 *)lbl_1_bss_7C794[0], (f32 *)lbl_1_bss_7C86C[0]);
         lab_t4 = 0.0f;
-        pos.y = fn_1_F4E3C(ghostFrame, (f32 *)lbl_1_bss_7C780[0], (f32 *)lbl_1_bss_7C7A8[0], (f32 *)lbl_1_bss_7C880[0], lab_t4);
+        pos.y = fn_1_F4E3C(lab_t4, ghostFrame, (f32 *)lbl_1_bss_7C780[0], (f32 *)lbl_1_bss_7C7A8[0], (f32 *)lbl_1_bss_7C880[0]);
         lab_t4 = 0.0f;
-        pos.z = fn_1_F4E3C(ghostFrame, (f32 *)lbl_1_bss_7C780[0], (f32 *)lbl_1_bss_7C7BC[0], (f32 *)lbl_1_bss_7C894[0], lab_t4);
+        pos.z = fn_1_F4E3C(lab_t4, ghostFrame, (f32 *)lbl_1_bss_7C780[0], (f32 *)lbl_1_bss_7C7BC[0], (f32 *)lbl_1_bss_7C894[0]);
 
         if (ghostTimer > 180 && ghostTimer < 300) {
             height = ghostTimer - 180;
@@ -7019,8 +6923,6 @@ void fn_1_F23E8(void) {
         ghostTimer++;
     }
 }
-
-#pragma opt_dead_assignments reset
 
 /* fzgx-tu: fn_1_F2740 */
 

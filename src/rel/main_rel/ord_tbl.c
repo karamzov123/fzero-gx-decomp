@@ -42,9 +42,8 @@ void fn_1_54668(OrdTblNode *ordTbl, s32 count, u32 order);
 void fn_1_547F8(OrdTblNode *node);
 void fn_1_54848(void);
 
-/* The table's entries (0x1000 nodes); _prolog passes it to fn_1_542C4.
- * 16-byte aligned: sprite.c's .bss ends at 0x64708 and retail places this array at 0x64710. */
-OrdTblNode lbl_1_bss_64710[0x1000] __attribute__((aligned(16)));
+/* The table's entries (0x1000 nodes); _prolog passes it to fn_1_542C4. */
+OrdTblNode lbl_1_bss_64710[0x1000];
 
 /* Sets the table buffer and depth range, then resets the table (SMB1 ord_tbl_init). */
 void fn_1_542C4(OrdTblNode *buffer, s32 maxEntries, f32 depthOffset, f32 minDepth, f32 maxDepth) {

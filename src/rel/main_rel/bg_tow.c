@@ -1,4 +1,7 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
+ * Retail fuses only the sum of squares of the math library's inline-asm kernels. */
 #include "types.h"
+#include "mathutil.h"
 #include "rel/main_rel/globals.h"
 #include "psvec.h"
 
@@ -180,7 +183,7 @@ void fn_1_153B24(BgTowWork *work) {
             work->timer[i] = 0.031f;
         }
 
-        work->level[i] = 0.005f + (f32)(-0.032f * work->step[i]);
+        work->level[i] = 0.005f + -0.032f * work->step[i];
 
         if (work->level[i] <= -0.923f) {
             work->timer[i] = -0.95f;
@@ -290,19 +293,16 @@ void fn_1_153D74(BgTowWork *work) {
             lbl_8006DB74(search->camMtx[i]);
             lbl_8006DB30();
         }
-        search->target[i].x = v.x + (f32)(search->offset[i].x * k1) + (f32)(search->up[i].x * k2);
-        search->target[i].y = v.y + (f32)(search->offset[i].y * k1) + (f32)(search->up[i].y * k2);
-        search->target[i].z = v.z + (f32)(search->offset[i].z * k1) + (f32)(search->up[i].z * k2);
+        search->target[i].x = v.x + search->offset[i].x * k1 + search->up[i].x * k2;
+        search->target[i].y = v.y + search->offset[i].y * k1 + search->up[i].y * k2;
+        search->target[i].z = v.z + search->offset[i].z * k1 + search->up[i].z * k2;
         dx = (search->target[i].x - search->pos[i].x) * k3;
         d.x = dx;
         dy = (search->target[i].y - search->pos[i].y) * k3;
         d.y = dy;
         dz = (search->target[i].z - search->pos[i].z) * k3;
         d.z = dz;
-        len = dx * dx;
-        len += dy * dy;
-        len += dz * dz;
-        len = lbl_8006D0B4(len);
+        len = lbl_8006D0B4(mathutil_sum_of_sq_3(dx, dy, dz));
         if (len > k4) {
             s = k4 / len;
             d.x = d.x * s;
@@ -397,8 +397,8 @@ s32 fn_1_154410(s32 kind, BgTowObj *obj) {
     case 0:
         obj->flags |= 0x80000000;
         work->windows[work->windowCount] = obj;
-        work->timer[work->windowCount] = -0.95f + (f32)(0.981f * bg_tow_randf());
-        work->level[work->windowCount] = 0.005f + (f32)(-0.928f * bg_tow_randf());
+        work->timer[work->windowCount] = -0.95f + 0.981f * bg_tow_randf();
+        work->level[work->windowCount] = 0.005f + -0.928f * bg_tow_randf();
         work->step[work->windowCount] = ((work->level[work->windowCount] - 0.005f) / -0.032f);
         work->wait[work->windowCount] = 0.0f;
         lbl_8006D7DC(&obj->pos);
