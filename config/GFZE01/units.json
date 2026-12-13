@@ -4072,7 +4072,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_800576DC.c",
+    "source": "dol/adx/sj_crs.c",
     "symbols": [
       "fn_800576DC",
       "fn_80057728"

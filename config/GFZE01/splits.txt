@@ -1043,7 +1043,7 @@ dol/adx/lsc_svr.c:
 	.text       start:0x80057494 end:0x800576DC align:4
 	.rodata     start:0x800922C8 end:0x800922E0 align:4
 
-dol/fn_800576DC.c:
+dol/adx/sj_crs.c:
 	.text       start:0x800576DC end:0x80057774 align:4
 	.bss        start:0x8018AE10 end:0x8018AE18 align:4
 
