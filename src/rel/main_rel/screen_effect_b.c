@@ -1,5 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dol/av_material.h"
+#include "game/vec3.h"
 #include "version.h"
 #include "dolphin/types.h"
 #include "rel/main_rel/globals.h"
@@ -54,11 +56,6 @@ u8 pad_0[0x2C];
 f32 unk_2C;
 } CameraLike;
 
-typedef struct {
-f32 x;
-f32 y;
-f32 z;
-} Fn183D28Vec3;
 
 typedef struct { u8 r, g, b, a; } fzgx_pool_Color;
 
@@ -202,10 +199,6 @@ typedef struct CarR29 {
     f32 unk_14;
 } CarR29;
 
-typedef struct Vec3f {
-    f32 x, y, z;
-} Vec3f;
-
 typedef struct {
     u8 pad[0x15];
     u8 code;
@@ -215,12 +208,6 @@ typedef struct {
     u8 pad[4];
     State *state;
 } fn_1_8E3A4_Object;
-
-typedef struct Vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
 
 typedef struct {
     u32 x;
@@ -301,11 +288,6 @@ typedef struct Sig_fn_80036070_Fn80036070Data {
     u8 enabled;
 } Sig_fn_80036070_Fn80036070Data;
 
-typedef struct fn_1_7B558_Vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-} fn_1_7B558_Vec3;
 
 typedef struct {
     u8 unk00[0x2c];
@@ -345,31 +327,6 @@ typedef struct {
     u32 d;
 } LoadArgs;
 
-typedef struct MapEntry {
-    s32 data;
-    const u8 *name;
-} MapEntry;
-
-typedef struct {
-    s32 count;
-    u32 pad4;
-    struct MapEntry *entries;
-} MapList;
-
-typedef struct {
-    u8 pad_0[0x8];
-    f32 unk_8[3];
-    f32 unk_14;
-} fn_1_7B2E8_Model;
-
-typedef struct {
-    s32 unk_0;
-    u32 unk_4;
-    struct {
-        fn_1_7B2E8_Model *unk_0;
-        char *unk_4;
-    } *unk_8;
-} fn_1_7B2E8_List;
 
 typedef s32 (*fn_1_8D210_callback)(u32);
 
@@ -383,28 +340,15 @@ extern void fn_1_76DBC(void);
 extern void fn_1_4E500(void);
 extern void fn_1_4E638(s32 arg);
 extern void fn_1_4E6F4(void);
-extern void fn_80073778(void *obj, s32 index);
 extern u16 fn_1_A5D9C(void);
 extern const f32 lbl_1_rodata_31AC;
 extern int OSSetCurrentHeap(int heap);
 extern void fn_1_77238(void);
 extern void fn_1_772E0(void);
 extern void fn_1_77384(void *arg);
-extern void fn_80072864(u32 arg0);
-extern void fn_800745A4(u32 arg0, s32 arg1, s32 arg2, u32 arg3, u32 arg4, u32 arg5);
-extern void fn_80074660(u32 arg0);
-extern void fn_80073678(u32 arg0);
-extern void fn_80073898(u32 arg0);
-extern void fn_80074788(u32 arg0);
-extern void fn_800738E0(s32 arg0, s32 arg1, s32 arg2);
-extern void fn_80073D60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern void fn_800734A8(u32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void fn_80072EDC(s32 arg0, s32 arg1);
 extern f32 lbl_1_rodata_31B0[10];
 extern const f64 lbl_1_rodata_31A0;
 extern void lbl_8006D784(f32 *arg);
-extern void fn_80073A58(int index, void *arg, s8 value);
-extern void fn_800739E0(s32 index, s32 arg1, s32 arg2);
 extern void GXLoadTexMtxImm(f32 *arg0, int arg1, int arg2);
 extern s32 fn_8006FDEC(void);
 extern void fn_8006FEFC(void);
@@ -429,8 +373,6 @@ extern void fn_1_46EA8(u32 value);
 extern void fn_1_12620(s32 arg0);
 extern s32 fn_1_46DC4(s32 value);
 extern u32 GXCopyTex(u32, u32);
-extern void fn_80074300(u16 arg0, u16 arg1, u16 arg2, u16 arg3, u32 lab_unused0);
-extern void fn_80074438(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
 extern s32 fn_1_8D210(fn_1_8D210_car *car, fn_1_8D210_callback callback, u32 arg, s32 enable);
 extern void fn_1_95158(Fn195158Car *car);
 extern s32 fn_1_97174(EventNode *arg0, s32 arg1, void *arg2);
@@ -486,7 +428,6 @@ extern void fn_1_51914(const FontDrawPacket *src);
 extern void fn_1_51990(void *obj);
 extern void fn_1_D07E0(f32 arg0, f32 arg1, f32 arg2);
 extern void GXSetViewport(f32 left, f32 top, f32 width, f32 height, f32 near_z, f32 far_z);
-extern u32 fn_80074188(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
 extern void GXGetTexObjAll(const Sig_fn_80036070_Fn80036070Data *, u32 *, u16 *, u16 *, u32 *, u32 *, u32 *, u8 *);
 extern void fn_8006F120(Vec3 *arg0, Vec3 *arg1);
 extern f32 fn_8006F774(f32 arg0, f32 arg1);
@@ -652,8 +593,8 @@ static ScreenFx lbl_1_bss_6D680[4];
 static ScreenFx lbl_1_bss_6D6E0[4];
 static ScreenFx lbl_1_bss_6D740;
 ScreenFx lbl_1_bss_6D758 __attribute__((aligned(8)));
-u32 lbl_1_bss_6D770 __attribute__((aligned(16)));
-u32 lbl_1_bss_6D774 __attribute__((aligned(4)));
+struct AvTextureList *lbl_1_bss_6D770 __attribute__((aligned(16)));
+AvModelArchive *lbl_1_bss_6D774 __attribute__((aligned(4)));
 static Obj_1_bss_6D778_At0 *s_bss_6D778 __attribute__((aligned(8)));
 static f32 lbl_1_bss_6D77C[4];
 static f32 lbl_1_bss_6D78C[3];
@@ -1091,12 +1032,12 @@ void fn_1_79100(void) {
         }
 
         if (lbl_1_bss_6D770 != 0) {
-            fn_80071718((void *)lbl_1_bss_6D770);
+            fn_80071718(lbl_1_bss_6D770);
             lbl_1_bss_6D770 = 0;
         }
 
         if (lbl_1_bss_6D774 != 0) {
-            fn_800711A8((void *)lbl_1_bss_6D774);
+            fn_800711A8(lbl_1_bss_6D774);
             lbl_1_bss_6D774 = 0;
         }
     }
@@ -1106,44 +1047,34 @@ void fn_1_79100(void) {
     lbl_1_data_1DFA4.unk_8 = -1;
 }
 
-typedef struct {
-    Obj_1_bss_6D778_At0 *unk_0;
-    const u8 *unk_4;
-} ScreenEffectEntry;
-
-typedef struct {
-    s32 count;
-    u8 pad_4[0x4];
-    ScreenEffectEntry *entries;
-} ScreenEffectTable;
-
 #pragma opt_common_subs off
 /* Finds the entry whose name has the C??_MAP form. */
-static inline void screen_effect_find_map(ScreenEffectTable *table) {
+static inline void screen_effect_find_map(AvModelArchive *table) {
     s32 i;
 
-    for (i = 0; i < table->count; i++) {
-        if (table->entries[i].unk_4[0] == 'C' &&
-            table->entries[i].unk_4[3] == '_' &&
-            table->entries[i].unk_4[4] == 'M' &&
-            table->entries[i].unk_4[5] == 'A' &&
-            table->entries[i].unk_4[6] == 'P' &&
-            table->entries[i].unk_4[7] == '\0') {
-            s_bss_6D778 = table->entries[i].unk_0;
+    for (i = 0; i < (s32)table->count; i++) {
+        const u8 *name = (const u8 *)table->entries[i].name;
+        if (name[0] == 'C' &&
+            name[3] == '_' &&
+            name[4] == 'M' &&
+            name[5] == 'A' &&
+            name[6] == 'P' &&
+            name[7] == '\0') {
+            s_bss_6D778 = (Obj_1_bss_6D778_At0 *)table->entries[i].model;
             return;
         }
     }
 }
 
 void fn_1_791B0(void) {
-    ScreenEffectTable *table;
+    AvModelArchive *table;
 
     s_bss_6D778 = 0;
     if (lbl_1_data_1DFA4.unk_8 < 0) {
         return;
     }
 
-    table = (ScreenEffectTable *)lbl_1_bss_6D774;
+    table = lbl_1_bss_6D774;
     if (table == 0) {
         return;
     }
@@ -1578,7 +1509,7 @@ f32 t;
 f32 k;
 f32 prevTime;
 fn_1_79E54_EffectEntry *p;
-Fn183D28Vec3 pos;
+Vec3 pos;
 blend = scale;
 c = (const struct fn_1_7A240_lbl_1_rodata_3278 *)&lbl_1_rodata_3278;
 *outF = c->unk_54;
@@ -1598,7 +1529,7 @@ result = c->unk_70;
 } else {
 result = lbl_1_data_4;
 }
-lbl_8006E1B0((Fn183D28Vec3 *)obj->unk_8, &pos);
+lbl_8006E1B0((Vec3 *)obj->unk_8, &pos);
 depth = -pos.z;
 dist = -lbl_801A6D00->unk_2C;
 if (tbl->flags & 2) {
@@ -1725,7 +1656,7 @@ f32 t;
 f32 k;
 f32 prevTime;
 fn_1_7A240_EffectEntry *p;
-Fn183D28Vec3 pos;
+Vec3 pos;
 c = (const struct fn_1_7A240_lbl_1_rodata_3278 *)&lbl_1_rodata_3278;
 *outF = c->unk_54;
 obj = ((EffectHolder *)arg0->entries)->obj;
@@ -1748,7 +1679,7 @@ result = c->unk_70;
 } else {
 result = lbl_1_data_4;
 }
-lbl_8006E1B0((Fn183D28Vec3 *)obj->unk_8, &pos);
+lbl_8006E1B0((Vec3 *)obj->unk_8, &pos);
 depth = -pos.z;
 if (arg0->flags & 2) {
 dist = -lbl_801A6D00->unk_2C;
@@ -2276,37 +2207,36 @@ typedef struct {
 } CourseItem;
 
 
-static inline void fn_1_7ACDC_find_map(MapList *maps) {
+static inline void fn_1_7ACDC_find_map(AvModelArchive *maps) {
     s32 off;
     s32 i;
     const u8 *name;
-    struct MapEntry *entries;
-    for (i = 0, off = 0; i < maps->count; off += 8, i++) {
+    AvModelEntry *entries;
+    for (i = 0, off = 0; i < (s32)maps->count; off += sizeof(AvModelEntry), i++) {
         entries = maps->entries;
-        name = ((struct MapEntry *)((u8 *)entries + off))->name;
+        name = (const u8 *)((AvModelEntry *)((u8 *)entries + off))->name;
         if (name[0] == 'C' && name[3] == '_' && name[4] == 'M' &&
             name[5] == 'A' && name[6] == 'P' && name[7] == 0) {
-            s_bss_6D778 = (Obj_1_bss_6D778_At0 *)entries[i].data;
+            s_bss_6D778 = (Obj_1_bss_6D778_At0 *)entries[i].model;
             return;
         }
     }
 }
 static inline void fn_1_7B2E8_bounds(void) {
     f32 sum[3] = {0.0f, 0.0f, 0.0f};
-    s32 off;
     s32 i;
     s32 count;
     f32 scale;
     f32 radius;
-    fn_1_7B2E8_Model *model;
+    AvModel *model;
 
     count = 0;
-    for (i = 0, off = 0; i < (*(fn_1_7B2E8_List **)&lbl_1_bss_6D774)->unk_0; off += 8, i++) {
-        model = *(fn_1_7B2E8_Model **)((u8 *)(*(fn_1_7B2E8_List **)&lbl_1_bss_6D774)->unk_8 + off);
-        if (strstr(*(char **)((u8 *)(*(fn_1_7B2E8_List **)&lbl_1_bss_6D774)->unk_8 + off + 4), str_grid) == 0) {
-            radius = model->unk_14 > radius ? model->unk_14 : radius;
+    for (i = 0; i < (s32)lbl_1_bss_6D774->count; i++) {
+        model = lbl_1_bss_6D774->entries[i].model;
+        if (strstr(lbl_1_bss_6D774->entries[i].name, str_grid) == 0) {
+            radius = model->radius > radius ? model->radius : radius;
             count++;
-            psvec_add(sum, model->unk_8, sum);
+            psvec_add(sum, &model->center, sum);
         }
     }
     scale = 1.0f / count;
@@ -2323,7 +2253,7 @@ void fn_1_7ACDC(u32 course)
     s32 i;
     Obj_1_bss_3BE4 *dest;
     Obj_1_data_1DFA4 *control = &lbl_1_data_1DFA4;
-    MapList *maps;
+    AvModelArchive *maps;
     u32 saved;
     LoadArgs args = {0};
     char texture_file[32];
@@ -2338,11 +2268,11 @@ void fn_1_7ACDC(u32 course)
                 fn_8006FDEC();
             }
             if (lbl_1_bss_6D770) {
-                fn_80071718((void *)lbl_1_bss_6D770);
+                fn_80071718(lbl_1_bss_6D770);
                 lbl_1_bss_6D770 = 0;
             }
             if (lbl_1_bss_6D774) {
-                fn_800711A8((void *)lbl_1_bss_6D774);
+                fn_800711A8(lbl_1_bss_6D774);
                 lbl_1_bss_6D774 = 0;
             }
         }
@@ -2352,9 +2282,9 @@ void fn_1_7ACDC(u32 course)
         if (!fn_1_7B074()) {
             sprintf(texture_file, "%sst%02d.tpl.lz", "stage/", course_local);
             sprintf(file, "%sst%02d.gma.lz", "stage/", course_local);
-            lbl_1_bss_6D770 = (u32)fn_1_D3A4C(texture_file);
+            lbl_1_bss_6D770 = fn_1_D3A4C(texture_file);
             lbl_1_bss_6D798 = fn_80077D40();
-            lbl_1_bss_6D774 = (u32)fn_1_D3768(file, (void *)lbl_1_bss_6D770);
+            lbl_1_bss_6D774 = fn_1_D3768(file, lbl_1_bss_6D770);
             lbl_1_bss_6D79C = fn_80077BD4();
         }
         fn_1_13B98(course_local, 1);
@@ -2406,7 +2336,7 @@ void fn_1_7ACDC(u32 course)
     }
     fn_1_79948();
     s_bss_6D778 = 0;
-    if (control->unk_8 >= 0 && (maps = (MapList *)lbl_1_bss_6D774) != 0) {
+    if (control->unk_8 >= 0 && (maps = lbl_1_bss_6D774) != 0) {
         fn_1_7ACDC_find_map(maps);
     }
     fn_1_9A1E8();
@@ -2422,7 +2352,7 @@ s16 fn_1_7B054(void) {
     return lbl_1_data_1DFA4.unk_8;
 }
 
-u32 fn_1_7B064(void) {
+AvModelArchive *fn_1_7B064(void) {
     return lbl_1_bss_6D774;
 }
 
@@ -2533,10 +2463,10 @@ void fn_1_7B2E8(u32 course) {
         fn_1_7B4C0();
         sprintf(text_a, "%sselst%02d.tpl.lz", "stage/", course);
         sprintf(text_b, "%sselst%02d.gma.lz", "stage/", course);
-        (*(void **)&lbl_1_bss_6D770) = fn_1_D38C4(text_a);
-        (*(fn_1_7B2E8_List **)&lbl_1_bss_6D774) = fn_1_D35D4(text_b, (*(void **)&lbl_1_bss_6D770));
+        lbl_1_bss_6D770 = fn_1_D38C4(text_a);
+        lbl_1_bss_6D774 = fn_1_D35D4(text_b, lbl_1_bss_6D770);
     }
-    if ((*(void **)&lbl_1_bss_6D770) != NULL && (*(fn_1_7B2E8_List **)&lbl_1_bss_6D774) != NULL) {
+    if (lbl_1_bss_6D770 != NULL && lbl_1_bss_6D774 != NULL) {
         fn_1_7B2E8_bounds();
     }
     lbl_1_data_1DFA4.unk_8 = course;
@@ -2549,12 +2479,12 @@ void fn_1_7B4C0(void) {
     }
 
     if (lbl_1_bss_6D770 != 0) {
-        fn_80071718((void *)lbl_1_bss_6D770);
+        fn_80071718(lbl_1_bss_6D770);
         lbl_1_bss_6D770 = 0;
     }
 
     if (lbl_1_bss_6D774 != 0) {
-        fn_800711A8((void *)lbl_1_bss_6D774);
+        fn_800711A8(lbl_1_bss_6D774);
         lbl_1_bss_6D774 = 0;
     }
 
@@ -2563,22 +2493,13 @@ void fn_1_7B4C0(void) {
 
 
 
-typedef struct fn_1_7B558_List {
-    u32 count;
-    u32 pad_4;
-    struct {
-        void *model;
-        char *name;
-    } *entries;
-} fn_1_7B558_List;
-
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 
 extern u32 lbl_801A66CC;
 typedef struct fn_1_7B558_Camera {
     u8 pad_0[0xD4];
-    fn_1_7B558_Vec3 dir;
+    Vec3 dir;
 } fn_1_7B558_Camera;
 
 
@@ -2604,11 +2525,29 @@ static void screen_effect_b_rodata_ec(void) {
 }
 #pragma section code_type ".text"
 
+static inline void drawCourseModels(void) {
+    s32 i;
+    AvModel *model;
+
+    for (i = 0; i < lbl_1_bss_6D774->count; i++) {
+        model = lbl_1_bss_6D774->entries[i].model;
+        if (lbl_1_bss_960 == 5) {
+            if (strstr(lbl_1_bss_6D774->entries[i].name, str_grid) == 0) {
+                fn_1_5621C(0.9960784316062927f, 0.800000011920929f, 0.9411764740943909f, 0.8999999761581421f);
+                fn_1_556B8(model);
+                fn_1_5621C(1.0f, 1.0f, 1.0f, 1.0f);
+            }
+        } else {
+            fn_1_556B8(model);
+        }
+    }
+}
+
 void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale) {
     f32 mtx[3][4];
     f32 viewport[6];
-    fn_1_7B558_Vec3 at;
-    fn_1_7B558_Vec3 eye;
+    Vec3 at;
+    Vec3 eye;
     u32 sx;
     u32 sy;
     u32 sw;
@@ -2618,8 +2557,6 @@ void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale) {
     f32 radius;
     f32 fov;
     f32 dist;
-    struct { s32 value; s32 offset; } i;
-    void *model;
 
 #if VERSION != VERSION_JPN
     if (fn_1_A5DC4() != 0) {
@@ -2672,18 +2609,7 @@ void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale) {
         lbl_8006E0B4(-lbl_1_bss_6D77C[0], -lbl_1_bss_6D77C[1], -lbl_1_bss_6D77C[2]);
         fn_1_55FF0(alpha);
         fn_80072558();
-        for (i.value = 0, i.offset = 0; i.value < ((fn_1_7B558_List *)lbl_1_bss_6D774)->count; i.offset += 8, i.value++) {
-            arg1 = (s32)*(void **)((u8 *)((fn_1_7B558_List *)lbl_1_bss_6D774)->entries + i.offset);
-            if (lbl_1_bss_960 == 5) {
-                if (strstr(*(char **)((u8 *)((fn_1_7B558_List *)lbl_1_bss_6D774)->entries + i.offset + 4), str_grid) == 0) {
-                    fn_1_5621C(0.9960784316062927f, 0.800000011920929f, 0.9411764740943909f, 0.8999999761581421f);
-                    fn_1_556B8((void *)arg1);
-                    fn_1_5621C(1.0f, 1.0f, 1.0f, 1.0f);
-                }
-            } else {
-                fn_1_556B8((void *)arg1);
-            }
-        }
+        drawCourseModels();
     }
     fn_1_550E0();
     fn_1_A722C();

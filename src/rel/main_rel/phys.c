@@ -262,7 +262,7 @@ extern u32 fn_1_4630();
 extern u32 lbl_1_bss_85288[2];
 extern char *strcpy(char *dst, const char *src);
 extern s32 fn_8006FC5C(void *, void *, u32);
-extern u32 fn_1_7B064(void);
+extern struct AvModelArchive *fn_1_7B064(void);
 extern struct fn_1_E252C_lbl_1_bss_384B4 lbl_1_bss_384B4;
 extern u32 fn_1_E86FC(StringValueTable* table, const char* string);
 extern void fn_1_E1E9C(PhysObj *obj);
@@ -2511,7 +2511,7 @@ void fn_1_E252C(s16 arg0, s16 arg1, PhysObj * arg2) {
     v25 = 0.0016666667f;
     arg2->unk_24 = v24;
     arg2->unk_28 = v25;
-    t0 = (Sig_fn_1_E86FC_StringValueTable *)(((Sig_fn_1_E86FC_StringValueTable *)fn_1_7B064()));
+    t0 = (Sig_fn_1_E86FC_StringValueTable *)fn_1_7B064();
     t1 = fn_1_E86FC( (StringValueTable*)((Sig_fn_1_E86FC_StringValueTable *)t0), "IWA");
     arg2->unk_0 = t1;
     if (t1 == 0) {
@@ -2547,7 +2547,7 @@ void fn_1_E252C(s16 arg0, s16 arg1, PhysObj * arg2) {
     v33 = 0.0016666667f;
     arg2->unk_24 = v32;
     arg2->unk_28 = v33;
-    t3 = (Sig_fn_1_E86FC_StringValueTable *)(((Sig_fn_1_E86FC_StringValueTable *)fn_1_7B064()));
+    t3 = (Sig_fn_1_E86FC_StringValueTable *)fn_1_7B064();
     t4 = fn_1_E86FC( (StringValueTable*)((Sig_fn_1_E86FC_StringValueTable *)t3), "IWA");
     arg2->unk_0 = t4;
     if (t4 == 0) {
