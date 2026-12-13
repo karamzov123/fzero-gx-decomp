@@ -1600,6 +1600,29 @@ extern void *__piReg;
     } while (0)
 #define GX_WRITE_XF_REG_2(addr, value) GX_WRITE_U32(value)
 #define GX_WRITE_XF_REG_F(addr, value) GX_WRITE_F32(value)
+
+/* Command processor register groups; the low nibble is the vertex format or array index. */
+#define CP_PERF_SEL 0x20
+#define CP_VAT_B 0x80
+#define CP_ARRAY_BASE 0xA0
+#define CP_ARRAY_STRIDE 0xB0
+
+/* Loads one CP register through the FIFO and keeps the CPU copy of the four index arrays (12 to 15) current.
+   GXSetArray carries the same statements written out. The group tests are inferred: the USA and the PAL GXInit
+   both reserve a stack slot for regAddr in loads that are not array loads. */
+#define GX_WRITE_CP_REG(group, index, value) \
+    do { \
+        s32 regAddr; \
+        GX_WRITE_U8(GX_LOAD_CP_REG); \
+        GX_WRITE_U8((group) | (index)); \
+        GX_WRITE_U32(value); \
+        regAddr = (index) - 12; \
+        if ((group) == CP_ARRAY_BASE && regAddr >= 0 && regAddr < 4) { \
+            gx->indexBase[regAddr] = (value); \
+        } else if ((group) == CP_ARRAY_STRIDE && regAddr >= 0 && regAddr < 4) { \
+            gx->indexStride[regAddr] = (value); \
+        } \
+    } while (0)
 #define GX_WRITE_SOME_REG4(a, b, c, addr) \
     do { \
         GX_WRITE_U8(a); \
@@ -1631,7 +1654,10 @@ extern void *__piReg;
 #if VERSION == VERSION_PAL
 #define SET_REG_FIELD(reg, size, shift, val) SET_REG_FIELD_RLWIMI(reg, size, shift, val)
 #else
-#define SET_REG_FIELD(reg, size, shift, val) SET_REG_FIELD_MASK(reg, size, shift, val)
+#define SET_REG_FIELD(reg, size, shift, val) \
+    do { \
+        SET_REG_FIELD_MASK(reg, size, shift, val); \
+    } while (0)
 #endif
 #define GET_REG_FIELD(reg, size, shift) ((int)((reg) >> (shift)) & ((1 << (size)) - 1))
 

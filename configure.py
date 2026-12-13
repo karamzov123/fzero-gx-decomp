@@ -358,6 +358,8 @@ CANONICAL_UNITS = Path("config") / CANONICAL_VERSION / "units.json"
 REGIONAL_FRAGMENTS = CANONICAL_UNITS.with_name("regional_fragments.json")
 # Fragments use the standard unit schema plus `regional_split` (canonical
 # addresses) and, for a retained whole object, an optional `compile_source`.
+# A file that only the region's SDK release has takes an empty `regional_split` and gives every
+# section in `split_start_for`/`split_next_for`.
 
 
 def unit_matches(u: Dict[str, Any], version: str) -> bool:
@@ -377,7 +379,7 @@ def version_units() -> List[Dict[str, Any]]:
             versions = u.get("matching_for", [])
             if (u.get("status") != "matching" or not versions or
                     not set(versions) <= set(VERSIONS) - {CANONICAL_VERSION} or
-                    not u.get("regional_split")):
+                    not (u.get("regional_split") or u.get("split_start_for"))):
                 sys.exit(f"Invalid regional fragment: {u['source']}")
         units.extend(fragments)
     seen = set()
@@ -497,16 +499,21 @@ def render_version_config(units: List[Dict[str, Any]]) -> Path:
                     else:
                         us_sec, us_addr, _ = us_syms.get(next_at, (None, 0, 0))
                         rg_sec, rg_addr, _ = rg_syms.get(next_at, (None, 0, 0))
-                    if (resizes or not shared or us_sec != sec or rg_sec != sec or us_addr != hi
-                            or any(x[1] >= y[1] for x, y in zip(shared, shared[1:]))
-                            or shared[-1][1] >= rg_addr):
-                        sys.exit(f"{config.version}: {u['source']} {sec} cannot end at {next_at}")
-                    d, end = shared[0][1] - lo, rg_addr
+                    # A named start also admits a release that defines the shared objects in another order
+                    # or shares none of them.
                     start_at = u.get("split_start_for", {}).get(config.version, {}).get(sec)
+                    if (resizes or not (shared or start_at) or us_sec != sec or rg_sec != sec or us_addr != hi
+                            or (start_at is None and any(x[1] >= y[1] for x, y in zip(shared, shared[1:])))
+                            or any(x[1] >= rg_addr for x in shared)):
+                        sys.exit(f"{config.version}: {u['source']} {sec} cannot end at {next_at}")
+                    end = rg_addr
                     if start_at is not None:
-                        if start_at not in rg_syms or rg_syms[start_at][0] != sec or rg_syms[start_at][1] > shared[0][1]:
+                        if (start_at not in rg_syms or rg_syms[start_at][0] != sec
+                                or any(rg_syms[start_at][1] > x[1] for x in shared)):
                             sys.exit(f"{config.version}: {u['source']} {sec} cannot start at {start_at}")
                         d = rg_syms[start_at][1] - lo
+                    else:
+                        d = shared[0][1] - lo
                 else:
                     deltas = {rg_syms[s][1] - a - sum(growth for _, end, growth in resizes if end <= a)
                               for s, (ssec, a, _) in us_syms.items()
