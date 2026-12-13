@@ -11038,12 +11038,9 @@ s32 ids[2];
 s32 subs[2];
 s32 names[2];
 Color color;
-/* WARNING: compiler-diff device, not original code */
-struct { u32 value; } first;
 u32 cardmask;
 s32 nameidx;
-u8 avail;
-fn_1_AAB98_Entry *cards;
+u32 avail;
 s32 title;
 s32 flag;
 u32 bits;
@@ -11130,8 +11127,7 @@ if (flag) {
 title = 0x46;
 }
 avail = fn_1_B7C00();
-first.value = avail & 1;
-if (first.value) {
+if (avail & 1) {
 if (lbl_1_bss_716C8 [0].unk_24->unk_0 == 4 && lbl_1_bss_716C8 [0].unk_2 == 0 && lbl_1_bss_716C8 [0].unk_4 == 0xb) {
 title = -1;
 }
@@ -11142,7 +11138,7 @@ title = -1;
 }
 if (title != -1) {
 fn_1_B5258((void *)buf, (void *)(((StrRow_1_B6B28 *)(((u8 *)lbl_1_data_3B74C))) [title][lbl_801A66B4]), (void *)((char *)(((u8 *)"FILE"))), (void *)(((StrRow_1_B6B28 *)(((u8 *)lbl_1_data_3B74C))) [nameidx][lbl_801A66B4]));
-if (first.value) {
+if (avail & 1) {
 fn_1_B5258((void *)buf, (void *)buf, (void *)((char *)(((u8 *)"SLOT"))), (void *)SLOT_TEXT_A);
 } else if (avail & 2) {
 fn_1_B5258((void *)buf, (void *)buf, (void *)((char *)(((u8 *)"SLOT"))), (void *)SLOT_TEXT_B);
@@ -11151,8 +11147,7 @@ fn_1_B5258((void *)buf, (void *)buf, (void *)((char *)(((u8 *)"SLOT"))), (void *
 buf[0] = 0;
 }
 }
-cards = lbl_1_bss_716C8 ;
-if ((status0 = cards[0].unk_4) == 5 || (status1 = cards[1].unk_4) == 5) {
+if ((status0 = lbl_1_bss_716C8[0].unk_4) == 5 || (status1 = lbl_1_bss_716C8[1].unk_4) == 5) {
 if ((lbl_1_bss_77320) <= 10) { if ((lbl_1_bss_77320) == 0) { fn_1_A2DC4(0xA9010600); } t = (f32)(lbl_1_bss_77320) / 10.0f; fn_1_54278((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); fn_1_5428C(t * t); } else { fn_1_54278(0, 0); fn_1_5428C(1.0f); } (lbl_1_bss_77320)++ ;
 ready = memcard_ready(lbl_1_bss_716C8);
 if (ready != 0) {
@@ -11167,7 +11162,7 @@ if (status0 == 0xb || status1 == 0xb) {
 if ((lbl_1_bss_77324) <= 10) { if ((lbl_1_bss_77324) == 0) { fn_1_A2DC4(0xA9010600); } t = (f32)(lbl_1_bss_77324) / 10.0f; fn_1_54278((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); fn_1_5428C(t * t); } else { fn_1_54278(0, 0); fn_1_5428C(1.0f); } (lbl_1_bss_77324)++ ;
 ready = memcard_ready(lbl_1_bss_716C8);
 if (ready != 0) {
-fn_1_AAB98_Entry *cur = (cards[0].unk_4 == 0xb) ? &lbl_1_bss_716C8 [0] : &lbl_1_bss_716C8 [1];
+fn_1_AAB98_Entry *cur = (lbl_1_bss_716C8[0].unk_4 == 0xb) ? &lbl_1_bss_716C8 [0] : &lbl_1_bss_716C8 [1];
 if (cur->unk_24->unk_0 == 4) {
 fn_1_496FC(320.0f , 120.0f );
 fn_1_495A0(0.0001f );
@@ -11184,9 +11179,9 @@ fn_1_B5A3C(); color = white_3; color.a = 0xff; fn_1_4D274(color, 40.0f); fn_1_54
 return;
 }
 lbl_1_bss_77324 = 0;
-if ((cards[0].unk_2A | cards[1].unk_2A) & 2) {
+if ((lbl_1_bss_716C8[0].unk_2A | lbl_1_bss_716C8[1].unk_2A) & 2) {
 if ((lbl_1_bss_77328[0]) <= 10) { if ((lbl_1_bss_77328[0]) == 0) { fn_1_A2DC4(0xA9010600); } t = (f32)(lbl_1_bss_77328[0]) / 10.0f; fn_1_54278((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); fn_1_5428C(t * t); } else { fn_1_54278(0, 0); fn_1_5428C(1.0f); } (lbl_1_bss_77328[0])++ ;
-ready = memcard_ready(cards);
+ready = memcard_ready(lbl_1_bss_716C8);
 if (ready != 0) {
 fn_1_496FC(320.0f , 120.0f );
 fn_1_4A0D8((void *)buf);
@@ -11199,11 +11194,11 @@ cardmask = 0;
 bits = 0;
 ids[0] = -1;
 ids[1] = -1;
-if (cards[0].unk_8 != -1) {
-fn_1_AAB98_Obj *w = cards[0].unk_24;
+if (lbl_1_bss_716C8[0].unk_8 != -1) {
+fn_1_AAB98_Obj *w = lbl_1_bss_716C8[0].unk_24;
 cardmask |= 1;
-ids[0] = cards[0].unk_8;
-subs[0] = cards[0].unk_A;
+ids[0] = lbl_1_bss_716C8[0].unk_8;
+subs[0] = lbl_1_bss_716C8[0].unk_A;
 names[0] = w->unk_8C->unk_3F;
 bits |= w->unk_8;
 }
@@ -11224,7 +11219,7 @@ lbl_1_data_3C1E4 = 0;
 lbl_1_bss_772C0 [0] = ids[0];
 lbl_1_bss_772C0 [1] = ids[1];
 if ((lbl_1_data_3C1E4) <= 10) { if ((lbl_1_data_3C1E4) == 0) { fn_1_A2DC4(0xA9010600); } t = (f32)(lbl_1_data_3C1E4) / 10.0f; fn_1_54278((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); fn_1_5428C(t * t); } else { fn_1_54278(0, 0); fn_1_5428C(1.0f); } (lbl_1_data_3C1E4)++ ;
-ready = memcard_ready(cards);
+ready = memcard_ready(lbl_1_bss_716C8);
 if (ready != 0) {
 fn_1_496FC(320.0f , 120.0f );
 fn_1_4A0D8((void *)buf);
