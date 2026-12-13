@@ -437,7 +437,7 @@ dol/dsp/dsp.c:
 dol/card/CARDBlock.c:
 	.text       start:0x8002C0C0 end:0x8002C4C4 align:4
 
-dol/fn_800433A4.c:
+dol/adx/adx_bahx.c:
 	.text       start:0x800433A4 end:0x8004342C align:4
 	.bss        start:0x8017A280 end:0x8017A288 align:8
 

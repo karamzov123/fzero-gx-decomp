@@ -24926,7 +24926,7 @@
   {
    "symbol": "fn_800433A4",
    "module": "main",
-   "unit": "dol/fn_800433A4.c",
+   "unit": "dol/adx/adx_bahx.c",
    "addr": 2147759012,
    "size": 44,
    "status": "matched",
@@ -24943,7 +24943,7 @@
   {
    "symbol": "fn_800433D0",
    "module": "main",
-   "unit": "dol/fn_800433A4.c",
+   "unit": "dol/adx/adx_bahx.c",
    "addr": 2147759056,
    "size": 36,
    "status": "matched",
@@ -24960,7 +24960,7 @@
   {
    "symbol": "fn_800433F4",
    "module": "main",
-   "unit": "dol/fn_800433A4.c",
+   "unit": "dol/adx/adx_bahx.c",
    "addr": 2147759092,
    "size": 56,
    "status": "matched",

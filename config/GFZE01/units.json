@@ -3968,7 +3968,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_800433A4.c",
+    "source": "dol/adx/adx_bahx.c",
     "symbols": [
       "fn_800433A4",
       "fn_800433D0",
