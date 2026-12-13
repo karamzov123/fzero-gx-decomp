@@ -42674,7 +42674,7 @@
   {
    "symbol": "fn_8008AF40",
    "module": "main",
-   "unit": "dol/fn_8008AF40.c",
+   "unit": "dol/trk/mutex_TRK.c",
    "addr": 2148052800,
    "size": 8,
    "status": "matched",
@@ -42691,7 +42691,7 @@
   {
    "symbol": "fn_8008AF48",
    "module": "main",
-   "unit": "dol/fn_8008AF40.c",
+   "unit": "dol/trk/mutex_TRK.c",
    "addr": 2148052808,
    "size": 8,
    "status": "matched",
@@ -42708,7 +42708,7 @@
   {
    "symbol": "fn_8008AF50",
    "module": "main",
-   "unit": "dol/fn_8008AF40.c",
+   "unit": "dol/trk/mutex_TRK.c",
    "addr": 2148052816,
    "size": 8,
    "status": "matched",

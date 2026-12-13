@@ -1217,7 +1217,7 @@ dol/adx/svm.c:
 
 
 
-dol/fn_8008AF40.c:
+dol/trk/mutex_TRK.c:
 	.text       start:0x8008AF40 end:0x8008AF58 align:4
 
 dol/sasnd/sasnd_track.c:

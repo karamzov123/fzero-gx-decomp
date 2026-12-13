@@ -4308,7 +4308,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_8008AF40.c",
+    "source": "dol/trk/mutex_TRK.c",
     "symbols": [
       "fn_8008AF40",
       "fn_8008AF48",
