@@ -3282,56 +3282,41 @@ static void draw_card(void) {
     }
 }
 
-#define FN_14_7584_CLAMP01(v) ((v) < 0.0f ? 0.0f : ((v) > 1.0f ? 1.0f : (v)))
+#define clamp01(v) ((v) < 0.0f ? 0.0f : ((v) > 1.0f ? 1.0f : (v)))
 
 /* Per-screen-mode layout (title bar edge width, text scale) and the
  * fade-in / fade-out alphas for the title bar and the headline text. */
 
-static inline void fn_14_7584_setup(s32 *edge, f32 *scale, f32 *barAlpha, f32 *textAlpha, f32 edgeScale) {
-    s32 initial;
-    f32 edgeFactor;
-    s32 t;
+static inline void fn_14_7584_setup(s16 *edge, f32 *scale, f32 *barAlpha, f32 *textAlpha) {
 
     *scale = 1.0f;
     *edge = 470;
     switch (lbl_801A66B4) {
     case 0:
-        initial = 470;
-        edgeFactor = initial;
-        *edge = edgeFactor * edgeScale;
-        *scale *= 0.83137256f;
+        *edge *= 1.2901961f; *scale *= 0.83137256f;
         break;
     }
     if (lbl_14_bss_92C0 != 0) {
-        t = lbl_14_bss_92BC;
-        *barAlpha = FN_14_7584_CLAMP01(t / 10.0f);
-        *textAlpha = FN_14_7584_CLAMP01((t - 10.0f) / 20.0f);
+        
+        *barAlpha = clamp01(lbl_14_bss_92BC / 10.0f);
+        *textAlpha = clamp01((lbl_14_bss_92BC - 10.0f) / 20.0f);
     } else {
-        t = lbl_14_bss_92BC;
-        *barAlpha = 1.0f - FN_14_7584_CLAMP01((t - 10.0f) / 20.0f);
-        *textAlpha = 1.0f - FN_14_7584_CLAMP01(t / 10.0f);
+        
+        *barAlpha = 1.0f - clamp01((lbl_14_bss_92BC - 10.0f) / 20.0f);
+        *textAlpha = 1.0f - clamp01(lbl_14_bss_92BC / 10.0f);
     }
 }
 
-#define FN_14_7584_MIN_SIZE(v) (8.001f > (v) ? 8.001f : (v))
-
-/* WARNING: compiler-diff device, not original code (opt_propagation off, carried from main) */
-#pragma push
-#pragma opt_propagation off
-
+#define PP_MAX(a, b) ((a) > (b) ? (a) : (b))
 void fn_14_7584(void) {
     f32 v1;
     f32 v11;
-    struct { f32 value; } height; /* WARNING: compiler-diff device, not original code (one-field carrier, carried from main) */
-    f32 heightMin;
-    f32 width;
-    f32 widthMin;
     f32 v0;
     FontDrawPacket loc_C4;
     FontDrawPacket loc_6C;
-    s32 edge;
+    s16 edge;
 
-    fn_14_7584_setup(&edge, &v0, &v11, &v1, 1.2901961f);
+    fn_14_7584_setup(&edge, &v0, &v11, &v1);
     if (0.0f != v11) {
         loc_C4 = lbl_1_rodata_26F8;
         loc_C4.image = 0x8407;
@@ -3339,17 +3324,10 @@ void fn_14_7584(void) {
         loc_C4.y = 240.0f;
         loc_C4.z = 0.01f;
         loc_C4.flags = 10;
-        heightMin = 8.001f;
-        height.value = 100.0f * v11;
-        if (height.value > 8.001f) heightMin = height.value;
-        width = (s16)edge * v11;
-        widthMin = 8.001f;
-        if (width > widthMin) widthMin = width;
-        fn_1_50164(&loc_C4, widthMin, heightMin, 8.0f, 8.0f);
+        fn_1_50164(&loc_C4, PP_MAX(edge * v11, 8.001f), PP_MAX(100.0f * v11, 8.001f), 8.0f, 8.0f);
         loc_C4.z = 0.02f;
         loc_C4.alpha = 0.5f;
-        height.value = height.value > 8.001f ? height.value : 8.001f;
-        fn_1_50164(&loc_C4, width > 8.001f ? width : 8.001f, height.value, 8.0f, 8.0f);
+        fn_1_50164(&loc_C4, PP_MAX(edge * v11, 8.001f), PP_MAX(100.0f * v11, 8.001f), 8.0f, 8.0f);
     }
     if (0.0f != v1) {
         fn_1_49410();
@@ -3410,7 +3388,6 @@ void fn_14_7584(void) {
     fn_1_13B328(0x40800000,1);
     fn_1_13D02C();
 }
-#pragma pop
 /* fzgx:end fn_14_7584 */
 
 /* fzgx:begin fn_14_7E04 */
