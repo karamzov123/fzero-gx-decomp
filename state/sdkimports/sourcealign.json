@@ -1999,7 +1999,7 @@
       "DSPReadMailFromDSP": "DSPReadMailFromDSP",
       "DSPSendMailToDSP": "DSPSendMailToDSP",
       "__DSP_boot_task": "__DSP_boot_task",
-      "__DSP_debug_printf": "fn_80028F50"
+      "__DSP_debug_printf": "__DSP_debug_printf"
     },
     "changes": [],
     "corrections": [],

@@ -78,7 +78,7 @@ extern DSPTaskInfo *lbl_801A6BB0;
 extern DSPTaskInfo *lbl_801A6BAC;
 extern u32 lbl_801A6BA8;
 
-void fn_80028F50(const char *fmt, ...);
+void __DSP_debug_printf(const char *fmt, ...);
 
 BOOL lbl_801A6BA0;
 
@@ -87,7 +87,7 @@ extern void __DSPHandler(__OSInterrupt, OSContext *);
 void DSPInit(void) {
     BOOL old;
     u16 tmp;
-    fn_80028F50("DSPInit(): Build Date: %s %s\n", "Sep  5 2002", "05:35:13");
+    __DSP_debug_printf("DSPInit(): Build Date: %s %s\n", "Sep  5 2002", "05:35:13");
     if (lbl_801A6BA0 == 1)
         return;
     OSRegisterVersion(__DSPVersion);
@@ -107,7 +107,7 @@ void DSPInit(void) {
 extern void __DSP_insert_task(DSPTaskInfo *);
 extern void __DSP_boot_task(DSPTaskInfo *);
 
-u32 fn_80028DD0(void) {
+u32 DSPCheckInit(void) {
     return lbl_801A6BA0;
 }
 
@@ -123,14 +123,14 @@ DSPTaskInfo *DSPAddTask(DSPTaskInfo *task) {
     return task;
 }
 
-DSPTaskInfo *fn_80028E48(DSPTaskInfo *task) {
+DSPTaskInfo *DSPCancelTask(DSPTaskInfo *task) {
     BOOL enabled = OSDisableInterrupts();
     task->flags |= 2;
     OSRestoreInterrupts(enabled);
     return task;
 }
 
-DSPTaskInfo *fn_80028E88(DSPTaskInfo *task) {
+DSPTaskInfo *DSPAssertTask(DSPTaskInfo *task) {
     BOOL enabled = OSDisableInterrupts();
     if (lbl_801A6BBC == task) {
         lbl_801A6BAC = task;

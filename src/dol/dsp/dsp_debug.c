@@ -2,10 +2,10 @@
 #include "dolphin/hw_regs.h"
 
 
-/* --- dol/fn_80028DD0.c --- */
+/* --- dol/DSPCheckInit.c --- */
 extern u32 lbl_801A6BA0;
 
-u32 fn_80028DD0(void);
+u32 DSPCheckInit(void);
 
 /* --- dol/DSPAddTask.c --- */
 /* --- dol/DSPAddTask.c --- */
@@ -23,17 +23,17 @@ typedef struct {
 
 void *DSPAddTask(Fn80028DD8Data *data);
 
-/* --- dol/fn_80028E48.c --- */
-/* --- dol/fn_80028E48.c --- */
+/* --- dol/DSPCancelTask.c --- */
+/* --- dol/DSPCancelTask.c --- */
 
 typedef struct {
     u8 pad0[8];
     u32 field8;
 } Fn80028E48Data;
 
-Fn80028E48Data *fn_80028E48(Fn80028E48Data *data);
+Fn80028E48Data *DSPCancelTask(Fn80028E48Data *data);
 
-/* --- dol/fn_80028E88.c --- */
+/* --- dol/DSPAssertTask.c --- */
 /* Hardware state can change asynchronously. */
 
 typedef struct Fn80028E88Data {
@@ -45,8 +45,8 @@ extern Fn80028E88Data *lbl_801A6BBC;
 extern Fn80028E88Data *lbl_801A6BAC;
 extern u32 lbl_801A6BA8;
 
-Fn80028E88Data *fn_80028E88(Fn80028E88Data *data);
+Fn80028E88Data *DSPAssertTask(Fn80028E88Data *data);
 
-/* --- dol/fn_80028F50.c --- */
-void fn_80028F50(u32 arg, ...) {
+/* --- dol/__DSP_debug_printf.c --- */
+void __DSP_debug_printf(u32 arg, ...) {
 }

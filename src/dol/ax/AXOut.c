@@ -78,10 +78,10 @@ extern u32 __AXProcessAux(void);
 extern u32 __AXNextFrame(u32, u32);
 extern u32 __AXGetNumVoices(void);
 extern u32 __AXGetCurrentProfile(void);
-extern void fn_80028E88(void *);
+extern void DSPAssertTask(void *);
 extern void OSWakeupThread(OSThreadQueue *queue);
 extern void OSInitThreadQueue(OSThreadQueue *queue);
-extern s32 fn_80028DD0(void);
+extern s32 DSPCheckInit(void);
 extern void DSPInit(void);
 extern void DSPAddTask(void *);
 extern void DCFlushRange(void *, u32);
@@ -142,7 +142,7 @@ void __AXOutAiCallback(void) {
         __AXOutNewFrame(0);
     } else {
         lbl_801A6B14 = 2;
-        fn_80028E88(&task);
+        DSPAssertTask(&task);
     }
 }
 
@@ -182,7 +182,7 @@ void __AXOutInitDSP(void) {
     lbl_801A6B24 = 0;
     lbl_801A6B28 = 0;
     OSInitThreadQueue(&__AXOutThreadQueue);
-    if (!fn_80028DD0()) {
+    if (!DSPCheckInit()) {
         DSPInit();
     }
     DSPAddTask(&task);
@@ -225,7 +225,7 @@ extern u32 AIStopDMA(void);
 extern u32 OSDisableInterrupts(void);
 extern u32 OSRestoreInterrupts(u32);
 extern void OSSleepThread(OSThreadQueue *queue);
-extern u32 fn_80028E48(u32);
+extern u32 DSPCancelTask(u32);
 
 void __AXOutQuit(void) {
     u32 v0;
@@ -233,7 +233,7 @@ void __AXOutQuit(void) {
     t0 = OSDisableInterrupts();
     lbl_801A6B20 = 0;
     v0 = t0;
-    fn_80028E48((u32)&task);
+    DSPCancelTask((u32)&task);
     OSSleepThread(&__AXOutThreadQueue);
     AIStopDMA();
     OSRestoreInterrupts(v0);

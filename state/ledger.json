@@ -18311,7 +18311,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80028DD0",
+   "symbol": "DSPCheckInit",
    "module": "main",
    "unit": "dol/dsp/dsp.c",
    "addr": 2147651024,
@@ -18345,7 +18345,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80028E48",
+   "symbol": "DSPCancelTask",
    "module": "main",
    "unit": "dol/dsp/dsp.c",
    "addr": 2147651144,
@@ -18362,7 +18362,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80028E88",
+   "symbol": "DSPAssertTask",
    "module": "main",
    "unit": "dol/dsp/dsp.c",
    "addr": 2147651208,
@@ -18379,7 +18379,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80028F50",
+   "symbol": "__DSP_debug_printf",
    "module": "main",
    "unit": "dol/dsp/dsp_debug.c",
    "addr": 2147651408,
@@ -225127,7 +225127,7 @@
   },
   {
    "id": 4763,
-   "symbol": "fn_80028E48",
+   "symbol": "DSPCancelTask",
    "agent": "dol1-codex-105",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -239869,7 +239869,7 @@
   },
   {
    "id": 5465,
-   "symbol": "fn_80028DD0",
+   "symbol": "DSPCheckInit",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -278614,7 +278614,7 @@
   },
   {
    "id": 7310,
-   "symbol": "fn_80028E88",
+   "symbol": "DSPAssertTask",
    "agent": "small1-codex-264",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -278635,7 +278635,7 @@
   },
   {
    "id": 7311,
-   "symbol": "fn_80028F50",
+   "symbol": "__DSP_debug_printf",
    "agent": "small1-codex-265",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -322168,7 +322168,7 @@
   },
   {
    "id": 9384,
-   "symbol": "fn_80028E88",
+   "symbol": "DSPAssertTask",
    "agent": "near95-under500-20260910-001452-codex-261",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -329539,7 +329539,7 @@
   },
   {
    "id": 9735,
-   "symbol": "fn_80028E88",
+   "symbol": "DSPAssertTask",
    "agent": "shadow-deepseek-near95-16checks-20260910-081910-codex-261",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -334957,7 +334957,7 @@
   },
   {
    "id": 9993,
-   "symbol": "fn_80028E88",
+   "symbol": "DSPAssertTask",
    "agent": "deepseek-import-fn_80028E88",
    "harness": "codex",
    "model": "deepseek-flash",

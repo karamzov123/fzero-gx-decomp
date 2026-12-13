@@ -3658,10 +3658,10 @@
       "DSPReadMailFromDSP",
       "DSPSendMailToDSP",
       "DSPInit",
-      "fn_80028DD0",
+      "DSPCheckInit",
       "DSPAddTask",
-      "fn_80028E48",
-      "fn_80028E88"
+      "DSPCancelTask",
+      "DSPAssertTask"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -3907,7 +3907,7 @@
     "module": "main",
     "source": "dol/dsp/dsp_debug.c",
     "symbols": [
-      "fn_80028F50"
+      "__DSP_debug_printf"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n",

@@ -287,7 +287,7 @@ struct DSPTaskMessages lbl_8012A8C8 __attribute__((aligned(8))) = {
     "__DSP_add_task() : Added task    : 0x%08X\n",
 };
 
-void fn_80028F50(const char *fmt, ...);
+void __DSP_debug_printf(const char *fmt, ...);
 
 void __DSP_boot_task(DSPTaskInfo_u1 *task) {
 // Hardware or OS state can change asynchronously.
@@ -325,12 +325,12 @@ void __DSP_boot_task(DSPTaskInfo_u1 *task) {
     DSPSendMailToDSP((u32)(0xffff & task->dsp_init_vector));
     while (DSPCheckMailToDSP()) {
     }
-    fn_80028F50(lbl_8012A8C8.booting, task);
-    fn_80028F50(lbl_8012A8C8.iramMemoryAddress, (u32)(task->iram_mmem_addr));
-    fn_80028F50(lbl_8012A8C8.iramDspAddress, (u32)(task->iram_addr));
-    fn_80028F50(lbl_8012A8C8.iramLength, (u32)(task->iram_length));
-    fn_80028F50(lbl_8012A8C8.dramMemoryAddress, (u32)(task->dram_length));
-    fn_80028F50(lbl_8012A8C8.startVector, (u32)(task->dsp_init_vector));
+    __DSP_debug_printf(lbl_8012A8C8.booting, task);
+    __DSP_debug_printf(lbl_8012A8C8.iramMemoryAddress, (u32)(task->iram_mmem_addr));
+    __DSP_debug_printf(lbl_8012A8C8.iramDspAddress, (u32)(task->iram_addr));
+    __DSP_debug_printf(lbl_8012A8C8.iramLength, (u32)(task->iram_length));
+    __DSP_debug_printf(lbl_8012A8C8.dramMemoryAddress, (u32)(task->dram_length));
+    __DSP_debug_printf(lbl_8012A8C8.startVector, (u32)(task->dsp_init_vector));
 }
 
 void __DSP_insert_task(DSPTaskInfo *task) {

@@ -1697,10 +1697,10 @@
         "DSPReadMailFromDSP",
         "DSPSendMailToDSP",
         "DSPInit",
-        "fn_80028DD0",
+        "DSPCheckInit",
         "DSPAddTask",
-        "fn_80028E48",
-        "fn_80028E88"
+        "DSPCancelTask",
+        "DSPAssertTask"
       ],
       "how": {
         "donor-name": 2,
@@ -1716,7 +1716,7 @@
         "80028FA0"
       ],
       "functions": [
-        "fn_80028F50"
+        "__DSP_debug_printf"
       ],
       "how": {
         "sdk-order": 1
