@@ -1293,7 +1293,7 @@ dol/data/lbl_80095EC0.c:
 
 
 
-dol/gTRKInterruptVectorTable.c:
+dol/trk/__exception.c:
 	.init       start:0x800035E4 end:0x80005518 align:4
 
 dol/adx/adx_dcd5.c:

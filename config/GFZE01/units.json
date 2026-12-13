@@ -4387,7 +4387,7 @@
   },
   {
     "module": "main",
-    "source": "dol/gTRKInterruptVectorTable.c",
+    "source": "dol/trk/__exception.c",
     "symbols": [
       "gTRKInterruptVectorTable"
     ],

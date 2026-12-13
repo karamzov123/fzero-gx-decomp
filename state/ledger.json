@@ -6923,7 +6923,7 @@
   {
    "symbol": "gTRKInterruptVectorTable",
    "module": "main",
-   "unit": "dol/gTRKInterruptVectorTable.c",
+   "unit": "dol/trk/__exception.c",
    "addr": 2147497444,
    "size": 7988,
    "status": "asm",
