@@ -977,7 +977,7 @@
   },
   {
     "module": "main",
-    "source": "dol/WriteCallback_CARDDir.c",
+    "source": "dol/card/CARDDir.c",
     "symbols": [
       "WriteCallback_CARDDir",
       "EraseCallback_CARDDir",

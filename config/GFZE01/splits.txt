@@ -680,7 +680,7 @@ dol/card/CARDUnlock.c:
 	.data       start:0x8012AA60 end:0x8012ABC0 align:8
 	.sdata      start:0x801A6510 end:0x801A6518 align:8
 
-dol/WriteCallback_CARDDir.c:
+dol/card/CARDDir.c:
 	.text       start:0x8002C4C4 end:0x8002C720 align:4
 
 dol/card/CARDFormat.c:

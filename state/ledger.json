@@ -19265,7 +19265,7 @@
   {
    "symbol": "WriteCallback_CARDDir",
    "module": "main",
-   "unit": "dol/WriteCallback_CARDDir.c",
+   "unit": "dol/card/CARDDir.c",
    "addr": 2147665092,
    "size": 208,
    "status": "matched",
@@ -19282,7 +19282,7 @@
   {
    "symbol": "EraseCallback_CARDDir",
    "module": "main",
-   "unit": "dol/WriteCallback_CARDDir.c",
+   "unit": "dol/card/CARDDir.c",
    "addr": 2147665300,
    "size": 200,
    "status": "matched",
@@ -19299,7 +19299,7 @@
   {
    "symbol": "__CARDUpdateDir",
    "module": "main",
-   "unit": "dol/WriteCallback_CARDDir.c",
+   "unit": "dol/card/CARDDir.c",
    "addr": 2147665500,
    "size": 196,
    "status": "matched",
