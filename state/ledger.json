@@ -41654,7 +41654,7 @@
   {
    "symbol": "fn_80088598",
    "module": "main",
-   "unit": "dol/fn_80088598.c",
+   "unit": "dol/runtime/w_pow.c",
    "addr": 2148042136,
    "size": 32,
    "status": "matched",

@@ -525,7 +525,7 @@ dol/runtime/w_log.c:
 dol/runtime/w_log10.c:
 	.text       start:0x80088578 end:0x80088598 align:4
 
-dol/fn_80088598.c:
+dol/runtime/w_pow.c:
 	.text       start:0x80088598 end:0x800885B8 align:4
 
 dol/MWTRACE.c:
