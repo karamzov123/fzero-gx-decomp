@@ -209,6 +209,16 @@
           "fn_3_169B8"
         ]
       }
+    },
+    "split_start_for": {
+      "GFZJ01": {
+        ".bss": "lbl_3_bss_A23EC"
+      }
+    },
+    "split_next_for": {
+      "GFZJ01": {
+        ".bss": "lbl_3_bss_A2410"
+      }
     }
   },
   {
@@ -385,7 +395,7 @@
     "extra_cflags": [],
     "split_next_for": {
       "GFZJ01": {
-        ".bss": "lbl_3_bss_A23E8"
+        ".bss": "0xA23E8"
       }
     }
   },
