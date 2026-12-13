@@ -922,7 +922,7 @@ dol/runtime/s_ldexp.c:
 	.text       start:0x80088128 end:0x800882EC align:4
 	.sdata2     start:0x801A78C8 end:0x801A78F0 align:8
 
-dol/modf.c:
+dol/runtime/s_modf.c:
 	.text       start:0x800882EC end:0x800883E8 align:4
 
 dol/runtime/s_sin.c:

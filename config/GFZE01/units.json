@@ -4888,7 +4888,7 @@
   },
   {
     "module": "main",
-    "source": "dol/modf.c",
+    "source": "dol/runtime/s_modf.c",
     "symbols": [
       "modf"
     ],
