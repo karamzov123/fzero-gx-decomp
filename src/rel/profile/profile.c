@@ -3100,17 +3100,6 @@ struct fn_16_18CC_ProfileHandles {
     struct fn_16_18CC_Tbl tbl; /* 0x2B54 */
 };
 
-/* one 0x4E8-byte entry; the first one starts at the head of lbl_1_bss_8B614 */
-struct fn_16_18CC_Entry {
-    u8 pad_0[0xC];
-    s16 unk_C;
-    u8 pad_E[0x4A];
-    s16 unk_58;
-    u8 pad_5A[0x1A];
-    Sig_fn_1_8F494_Fn1_8F494_Object obj; /* 0x74 */
-    u8 pad_8C[0x4E8 - 0x8C];
-};
-
 struct fn_16_18CC_lbl_16_bss_220_elem {
     u8 pad_0[0x324];
     u32 unk_324;
@@ -3125,23 +3114,10 @@ extern s32 fn_1_12CB04(s16);
 extern void fn_1_48140(int);
 extern void fn_1_80F1C(s32, void *);
 
-void fn_16_18CC(void) {
-    /* WARNING: compiler-diff device, not original code: one-field carrier; with plain s32 i, idx and the carried ent, callee-saved order differs (3 words) */
-    struct { s32 value; } i;
-    /* WARNING: compiler-diff device, not original code: one-field carrier; same: i, idx and ent must be numbered together */
-    struct { s16 value; } idx;
-    /* WARNING: compiler-diff device, not original code: one-field carrier; a plain ent pointer gives `addi r0; mr` instead of retail's direct addi (98.8%) */
-    struct { struct fn_16_18CC_Entry *value; } ent;
-    s32 *handles;
-    struct fn_16_18CC_lbl_16_bss_220_elem *e;
+/* frees the car models profile_start_cars loaded and removes their display tasks */
+static inline void profile_stop_cars(s16 idx) {
+    s16 i;
 
-    if (lbl_16_data_82B00 != -1) {
-        fn_1_435C(lbl_16_bss_150);
-        fn_1_426C(lbl_16_data_82B00);
-        lbl_16_data_82B00 = -1;
-    }
-    i.value = 0;
-    idx.value = lbl_1_bss_8B614.unk_C;
     if (lbl_1_bss_8B614.busy == 4) {
         fn_1_8F494(&lbl_1_bss_8B614.subs[0].car);
         if (lbl_16_data_82B04 != -1) {
@@ -3149,20 +3125,27 @@ void fn_16_18CC(void) {
             fn_1_426C(lbl_16_data_82B04);
             lbl_16_data_82B04 = -1;
         }
-        ent.value = (struct fn_16_18CC_Entry *)&lbl_1_bss_8B614;
-        handles = lbl_16_data_82B08;
-        for (i.value = 0; (s16)i.value < (s16)fn_1_12CB04(idx.value); i.value++) {
-            fn_1_8F494(&ent.value[1].obj);
-            if (*handles != -1) {
+        for (i = 0; i < (s16)fn_1_12CB04(idx); i++) {
+            fn_1_8F494(&(&lbl_1_bss_8B614.subs[1])[i].car);
+            if (lbl_16_data_82B08[i] != -1) {
                 fn_1_435C(lbl_16_bss_14C);
-                fn_1_426C(*handles);
-                *handles = -1;
+                fn_1_426C(lbl_16_data_82B08[i]);
+                lbl_16_data_82B08[i] = -1;
             }
-            ent.value++;
-            handles++;
         }
         lbl_1_bss_8B614.busy = 0;
     }
+}
+
+void fn_16_18CC(void) {
+    struct fn_16_18CC_lbl_16_bss_220_elem *e;
+
+    if (lbl_16_data_82B00 != -1) {
+        fn_1_435C(lbl_16_bss_150);
+        fn_1_426C(lbl_16_data_82B00);
+        lbl_16_data_82B00 = -1;
+    }
+    profile_stop_cars(lbl_1_bss_8B614.unk_C);
     fn_1_48140(lbl_16_data_82B54[lbl_1_bss_8B614.unk_C]);
     e = &((struct fn_16_18CC_lbl_16_bss_220_elem *)lbl_16_bss_220)[lbl_1_bss_8B614.unk_C];
     fn_1_80F1C((s16)e->unk_324, e);
