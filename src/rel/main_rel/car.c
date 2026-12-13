@@ -811,6 +811,12 @@ typedef struct CarInitEvent {
     u8 pad3c[0xac];
 } CarInitEvent;
 
+/* one part of a custom machine (body, cockpit, booster) */
+typedef struct {
+    u8 unk_0;
+    u8 unk_1[0x7];
+} Fn1_82C70_Part;
+
 /* fn_1_82C70 */
 typedef struct {
     u32 unk_0;
@@ -820,6 +826,8 @@ typedef struct {
     u8 unk_7;
     u8 pad_8[0x8198];
     u8 unk_81A0;
+    u8 pad_81A1[0x3];
+    Fn1_82C70_Part unk_81A4[3];
 } Fn1_82C70_Record;
 
 /* fn_1_82C70 */
@@ -5307,36 +5315,41 @@ extern GamePad lbl_1_bss_9F8[4];
 #undef lbl_1_bss_6D7E8
 
 void *fn_1_7F254(void *arg0, s16 arg1) {
-    u8 kind = ((u8 *)arg0)[5];
-    s16 type;
+    Fn1_82C70_Record *record = arg0;
+    u8 kind = record->unk_5;
+    s16 count;
+    s32 size;
     void *result;
 
     if (kind == 4) {
-        type = 2;
+        count = 2;
     } else if (kind == 0x28 || kind >= 0x29) {
-        type = 3;
+        count = 3;
     } else {
-        type = 1;
+        count = 1;
     }
 
-    if ((((u32 *)arg0)[0] & 0x40000000) == 0) {
+    if (!(record->unk_0 & 0x40000000)) {
         fn_1_12AB38(lbl_1_data_1FFE4);
-        result = fn_1_45D0(lbl_801A6410, type * 0x30, lbl_1_data_1FFF0, 0x1d5);
-        fn_80008BEC(result, 0, type * 0x30);
-        fn_1_80F80((void *)result, ((u8 *)arg0)[0x81a0], arg1);
+        size = count * 0x30;
+        result = fn_1_45D0(lbl_801A6410, size, lbl_1_data_1FFF0, 0x1d5);
+        fn_80008BEC(result, 0, size);
+        fn_1_80F80(result, record->unk_81A0, arg1);
         fn_1_12AB38(lbl_1_data_1FFF8);
     } else {
-        struct {
-            u16 a;
-            u16 b;
-            u16 c;
-        } info = {0, 0, 0};
-        info.a = ((u8 *)arg0)[0x81a4];
-        info.b = ((u8 *)arg0)[0x81ac];
-        info.c = ((u8 *)arg0)[0x81b4];
-        result = fn_1_45D0(lbl_801A6410, 0x90, lbl_1_data_1FFF0, 0x1e2);
-        fn_80008BEC(result, 0, 0x90);
-        fn_1_1502BC(result, &info, arg1);
+        s16 parts[3] = {0, 0, 0};
+        s32 i;
+        Fn1_82C70_Part *part;
+
+        part = record->unk_81A4;
+        for (i = 0; i < 3; i++) {
+            parts[i] = part->unk_0;
+            part++;
+        }
+        size = 3 * 0x30;
+        result = fn_1_45D0(lbl_801A6410, size, lbl_1_data_1FFF0, 0x1e2);
+        fn_80008BEC(result, 0, size);
+        fn_1_1502BC(result, parts, arg1);
     }
     return result;
 }
@@ -5913,24 +5926,15 @@ void fn_1_80270(void *arg0, void *arg1) {
 /* fzgx:end fn_1_80270 */
 
 /* fzgx:begin fn_1_80294 */
-/* Unknown retail function: the retail link removed it and no surviving code holds a copy of it.
-   Its literal is .rodata 3A50 (100.0f), created before fn_1_80294's local initializer ids[6] (.rodata 3A54).
-   The retail body is not known: this placeholder only recreates the literal 3A50 in retail order.
-   WARNING: compiler-diff device, not original code (the body is a placeholder that only rebuilds the literals) */
-/* WARNING: compiler-diff device, not original code */
-static f32 car_literal_order_3A50(f32 x)
-{
-    return 100.0f * x;
+/* percentage of the arena that *size bytes take */
+static f32 fn_1_80294_share(u32 *size) {
+    return 100.0f * (s32)*size / ((u32)OSGetArenaHi() - OSGetArenaLo());
 }
 
 static inline void fn_1_80294_table(CarModelInfo *model) {
     CarTexRemapTable table = car_tex_remap;
 
     fn_800712E4((void *)model, (u32)lbl_1_bss_6D82C, table.entries);
-}
-
-static inline f32 fn_1_80294_share(u32 *size) {
-    return 100.0f * (s32)*size / ((u32)OSGetArenaHi() - OSGetArenaLo());
 }
 
 static inline void fn_1_80294_name(char *buf, s16 id, s32 common) {
@@ -7782,8 +7786,9 @@ s8 fn_1_84408(Car *car)
     s8 downCount;
 
     if (car->body == NULL) {
-        fn_1_84408_findUp(car, 3, &up);
-        fn_1_84408_findDown(car, 3, &downCount);
+        cur = 3;
+        fn_1_84408_findUp(car, cur, &up);
+        fn_1_84408_findDown(car, cur, &downCount);
     }
     cur = fn_1_83D28(car, 0.5f);
     upCount = fn_1_84408_findUp(car, cur, &up);
@@ -7967,17 +7972,11 @@ static char *const lbl_1_rodata_3B30[14] = {
 static const GXColor burner_tint_clear = {0, 0, 0, 0};
 static const GXColor burner_tint_reset = {0, 0, 0, 0};
 
-/* Unknown retail function: the retail link removed it and no surviving code holds a copy of it.
-   Its literals are .rodata 3B70..3B7F (f64 0.0, f64 1.0), created before fn_1_84860's first literal (15.0f at .rodata 3B80).
-   The retail body is not known: this placeholder only recreates the literals 3B70..3B7F in retail order.
-   WARNING: compiler-diff device, not original code (the body is a placeholder that only rebuilds the literals) */
-/* WARNING: compiler-diff device, not original code */
-static f64 car_literal_order_3B70(f64 x)
-{
+static f64 clamp_01(f32 x) {
     if (x < 0.0) {
-        x = -x;
+        return 0.0;
     }
-    return x - 1.0;
+    return x > 1.0 ? 1.0 : x;
 }
 /* VIEWS2 */
 /* VIEWS */
@@ -8081,8 +8080,9 @@ void fn_1_84860(Car *car) {
             if (lbl_1_bss_6D87C[body->index] < 15) {
                 lbl_1_bss_6D87C[body->index]++;
             }
-            /* fade progress, clamped to 0..1 */
-            t = (t = lbl_1_bss_6D87C[body->index] / 15.0f) < 0.0 ? 0.0 : (t > 1.0 ? 1.0 : t);
+            /* fade progress */
+            t = lbl_1_bss_6D87C[body->index];
+            t = clamp_01(t / 15.0f);
             color.r *= 1.0f - t;
             color.g *= 1.0f - t;
             color.b *= 1.0f - t;
@@ -8096,7 +8096,8 @@ void fn_1_84860(Car *car) {
         mode = fn_1_7B054();
         if (mode == 40 && lbl_1_bss_6D87C[body->index] > 0) {
             lbl_1_bss_6D87C[body->index]--;
-            t = (t = lbl_1_bss_6D87C[body->index] / 15.0f) < 0.0 ? 0.0 : (t > 1.0 ? 1.0 : t);
+            t = lbl_1_bss_6D87C[body->index];
+            t = clamp_01(t / 15.0f);
             color = (*lbl_1_data_2A8D8[lbl_1_data_2B0D4[mode]])->color;
             color.r *= 1.0f - t;
             color.g *= 1.0f - t;
@@ -10488,17 +10489,55 @@ asm void fn_1_892E8(register u32 *p, register u32 val) {
 #include "mathutil_dot_3.h"
 #include "mathutil_mtxA_get_translate_vec.h"
 #include "mathutil_mtxA_set_translate_at.h"
-/* Unknown retail function: the retail link removed it and no surviving code holds a copy of it.
-   Its literals are .rodata 3C34..3C38 (200.0f, 40000.0f), created before fn_1_892FC's local initializer table (.rodata 3C3C).
-   The retail body is not known: this placeholder only recreates the literals 3C34..3C38 in retail order.
-   WARNING: compiler-diff device, not original code (the body is a placeholder that only rebuilds the literals) */
-/* WARNING: compiler-diff device, not original code */
-static f32 car_literal_order_3C34(f32 x)
-{
-    f32 y;
+#include "mathutil_vec_distance_sq.h"
+static inline Entry8A1B4 *fn_1_8A1B4_table(void) {
+    Entry8A1B4 *t;
 
-    y = 40000.0f * x;
-    return y * 200.0f;
+    t = (Entry8A1B4 *)lbl_1_bss_3BE0->unk_C;
+    return t;
+}
+
+/* the car is clear of every segment around checkpoint *cp */
+
+static s32 fn_1_8A1B4_clear(CarBody *car, s32 *cp, s32 count) {
+    s32 k;
+    s32 j;
+    Entry8A1B4 *e;
+    Seg8A1B4 *s;
+    Vec3 tmp;
+
+    for (k = -1; k <= 1; k++) {
+        e = &fn_1_8A1B4_table()[(count + (*cp - k)) % count];
+        for (j = 0; j < e->unk_0; j++) {
+            s = &e->unk_4[j];
+            if (k == -1) {
+                if (car->pos.y > s->unk_34.y - 200.0f) {
+                    return 0;
+                }
+                if (mathutil_vec_distance_sq(&car->pos, &s->unk_34) <= 40000.0f) {
+                    return 0;
+                }
+            } else if (k == 1) {
+                if (car->pos.y > s->unk_18.y - 200.0f) {
+                    return 0;
+                }
+                if (mathutil_vec_distance_sq(&car->pos, &s->unk_18) <= 40000.0f) {
+                    return 0;
+                }
+            } else {
+                if (car->pos.y > s->unk_34.y - 200.0f) {
+                    return 0;
+                }
+                if (car->pos.y > s->unk_18.y - 200.0f) {
+                    return 0;
+                }
+                if (200.0f >= fn_1_1FDB0(&car->pos, &s->unk_18, &s->unk_34, &tmp)) {
+                    return 0;
+                }
+            }
+        }
+    }
+    return 1;
 }
 
 /* one 0x50-byte segment of a checkpoint (course data) */
@@ -10867,13 +10906,6 @@ void fn_1_8A190(void *arg0, void *arg1) {
 
 /* one 0xC-byte checkpoint entry of the course table */
 
-static inline Entry8A1B4 *fn_1_8A1B4_table(void) {
-    Entry8A1B4 *t;
-
-    t = (Entry8A1B4 *)lbl_1_bss_3BE0->unk_C;
-    return t;
-}
-
 /* exponent all ones (inf or NaN) */
 
 static inline s32 fn_1_8A1B4_nonfinite(f32 x) {
@@ -10977,69 +11009,6 @@ static inline void fn_1_8A1B4_add(CarTime *dst, CarTime *a, CarTime *b) {
         dst->sec = 59;
         dst->min = 99;
     }
-}
-
-/* the car is clear of every segment around checkpoint *cp */
-
-static inline s32 fn_1_8A1B4_clear(CarBody *car, s32 *cp, s32 count) {
-    s32 k;
-    s32 j;
-    Entry8A1B4 *e;
-    Seg8A1B4 *s;
-    Vec3 tmp;
-
-    for (k = -1; k <= 1; k++) {
-        e = &fn_1_8A1B4_table()[(count + (*cp - k)) % count];
-        for (j = 0; j < e->unk_0; j++) {
-            s = &e->unk_4[j];
-            if (k == -1) {
-                if (car->pos.y > s->unk_34.y - 200.0f) {
-                    return 0;
-                }
-                {
-                    f32 dx;
-                    f32 dy;
-                    f32 dz;
-
-                    dx = car->pos.x;
-                    dx -= s->unk_34.x;
-                    dy = car->pos.y - s->unk_34.y;
-                    dz = car->pos.z - s->unk_34.z;
-                    if ((f32)(dx * dx) + dy * dy + dz * dz <= 40000.0f) {
-                        return 0;
-                    }
-                }
-            } else if (k == 1) {
-                if (car->pos.y > s->unk_18.y - 200.0f) {
-                    return 0;
-                }
-                {
-                    f32 dx;
-                    f32 dy;
-                    f32 dz;
-
-                    dx = car->pos.x;
-                    dx -= s->unk_18.x;
-                    dy = car->pos.y - s->unk_18.y;
-                    dz = car->pos.z - s->unk_18.z;
-                    if ((f32)(dx * dx) + dy * dy + dz * dz <= 40000.0f) {
-                        return 0;
-                    }
-                }
-            } else {
-                if (car->pos.y > s->unk_34.y - 200.0f) {
-                    return 0;
-                }
-                if (car->pos.y > s->unk_18.y - 200.0f) {
-                    return 0;
-                }
-                if (200.0f >= fn_1_1FDB0(&car->pos, &s->unk_18, &s->unk_34, &tmp)) {
-                    return 0;
-                }
-            }
-        }
-    }
-    return 1;
 }
 
 /* WARNING: compiler-diff device, not original code */
@@ -11543,14 +11512,8 @@ void fn_1_8B8A4(void *arg) {
 
 /* fzgx:begin fn_1_8B9B8 */
 #include "mathutil_lc.h"
-/* Unknown retail function: the retail link removed it and no surviving code holds a copy of it.
-   Its literal is .rodata 3CF0 (f64 -1.0), created before fn_1_8B9B8's first literal (f64 0.05 at .rodata 3CF8).
-   The retail body is not known: this placeholder only recreates the literal 3CF0 in retail order.
-   WARNING: compiler-diff device, not original code (the body is a placeholder that only rebuilds the literals) */
-/* WARNING: compiler-diff device, not original code */
-static f64 car_literal_order_3CF0(f64 x)
-{
-    return -1.0 * x;
+static f64 sign_of(f32 x) {
+    return (x < 0.0f) ? -1.0 : 1.0;
 }
 
 /* the locked-cache matrix at 0xE0000000 (car_test.c spells it the same way) */
@@ -11732,11 +11695,11 @@ void fn_1_8B9B8(Race8B9B8 *race) {
                 }
                 psvec_set(&b, HW_F32(0x2C), HW_F32(0x1C), HW_F32(0xC));
                 {
-                    f64 sign = (b.x < 0.0f) ? -1.0 : 1.0;
+                    f64 s = sign_of(b.x);
                     lbl_8006D6FC(&a, &b);
-                    ang = sign * lbl_8006D46C();
+                    ang = s * lbl_8006D46C();
                     if (q->unk_7C & 1) {
-                        ang = ((ang < 0.0f) ? -1.0 : 1.0) * (32768.0 - PPC_FABS(ang));
+                        ang = sign_of(ang) * (32768.0 - PPC_FABS(ang));
                     }
                 }
                 q->unk_108 = q->unk_84 * (ang / (65536.0f * q->unk_6C));
@@ -11775,11 +11738,11 @@ void fn_1_8B9B8(Race8B9B8 *race) {
                 } else {
                     b.x = (b.x < 0.0f) ? b.x + half : b.x - half;
                     {
-                        f64 sign = (b.x < 0.0f) ? -1.0 : 1.0;
+                        f64 s = sign_of(b.x);
                         lbl_8006D6FC(&a, &b);
-                        ang = sign * lbl_8006D46C();
+                        ang = s * lbl_8006D46C();
                         if (q->unk_7C & 1) {
-                            ang = ((ang < 0.0f) ? -1.0 : 1.0) * (32768.0 - PPC_FABS(ang));
+                            ang = sign_of(ang) * (32768.0 - PPC_FABS(ang));
                         }
                     }
                     q->unk_108 = 0.5 * ((ang / 32768.0f) * q->unk_84);
