@@ -2,16 +2,21 @@
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
-#define lbl_1_bss_7ACD8 _face_h_lbl_1_bss_7ACD8
 #include "rel/main_rel/face.h"
-#undef lbl_1_bss_7ACD8
-typedef struct { Obj_1_bss_7ACD8_Target *entries; void **list4; void **list8; u8 countC; u8 countD; u8 padE[2]; s32 unk10; } FaceMgrGlobal;
-extern FaceMgrGlobal lbl_1_bss_7ACD8;
+
+/* the face windows: entries, the two per-racer texture lists, racer count, window count, split-screen flag */
+Obj_1_bss_7ACD8_Target *lbl_1_bss_7ACD8 = 0;
+void **lbl_1_bss_7ACDC = 0;
+void **lbl_1_bss_7ACE0 = 0;
+u8 lbl_1_bss_7ACE4 = 0;
+u8 lbl_1_bss_7ACE5 = 0;
+u32 lbl_1_bss_7ACE8 = 0;
+u32 lbl_1_bss_7ACEC;
+u32 lbl_1_bss_7ACF0;
 
 extern u32 lbl_801A6410;
 extern u8 lbl_1_data_3D670[];
 extern u32 lbl_1_data_20D1C[];
-extern u32 lbl_1_bss_7ACEC;
 extern u32 fn_1_45D0(u32, u32, void*, u32);
 extern u32 fn_80008F88(void*, u32);
 extern void OSDestroyHeap(u32);
@@ -71,28 +76,6 @@ typedef union {
 } FlagU;
 extern u32 GXGetTexBufferSize(u16, u16, u32, Sig_GXGetTexBufferSize_GXBool, u8);
 
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-u32 fzgx_obj_lbl_1_bss_7ACD8;
-u32 lbl_1_bss_7ACDC;
-u32 lbl_1_bss_7ACE0;
-u8 lbl_1_bss_7ACE0__fzgx_offset_4;
-u8 fzgx_obj_lbl_1_bss_7ACE5;
-u16 fzgx_pool_lbl_1_bss_7ACD8_gap_7ACE6;
-u32 fzgx_obj_lbl_1_bss_7ACE8;
-
-#pragma section code_type ".fzgxpool"
-static void fzgx_bss_layout(void) {
-    volatile u8 s;  /* fzgx-allow: S2 layout primer sink: MWCC emits .bss objects in first-access order */
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_7ACD8;
-    s = *(u8 *)&lbl_1_bss_7ACDC;
-    s = *(u8 *)&lbl_1_bss_7ACE0;
-    s = lbl_1_bss_7ACE0__fzgx_offset_4;
-    s = fzgx_obj_lbl_1_bss_7ACE5;
-    s = *(u8 *)&fzgx_pool_lbl_1_bss_7ACD8_gap_7ACE6;
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_7ACE8;
-}
-#pragma section code_type ".text"
-
 extern void OSReport(const char *, ...);
 
 typedef struct { f32 x, y, z; } FaceInit;
@@ -105,14 +88,14 @@ void fn_1_D1848(void) {
 
     
     fn_1_D2F50();
-    fzgx_obj_lbl_1_bss_7ACD8 = fn_1_4630(lbl_801A6410, 6 * sizeof(*obj), lbl_1_data_3DA2C, 0x15F);
-    fzgx_obj_lbl_1_bss_7ACE8 = 0;
+    lbl_1_bss_7ACD8 = (Obj_1_bss_7ACD8_Target *)fn_1_4630(lbl_801A6410, 6 * sizeof(*obj), lbl_1_data_3DA2C, 0x15F);
+    lbl_1_bss_7ACE8 = 0;
     idx = fn_1_86624();
-    lbl_1_bss_7ACE0__fzgx_offset_4 = idx;
-    lbl_1_bss_7ACDC = fn_1_4630(lbl_801A6410, idx * sizeof(void *), lbl_1_data_3DA2C, 0x173);
-    lbl_1_bss_7ACE0 = fn_1_4630(lbl_801A6410, lbl_1_bss_7ACE0__fzgx_offset_4 * sizeof(void *), lbl_1_data_3DA2C, 0x174);
+    lbl_1_bss_7ACE4 = idx;
+    lbl_1_bss_7ACDC = (void **)fn_1_4630(lbl_801A6410, idx * sizeof(void *), lbl_1_data_3DA2C, 0x173);
+    lbl_1_bss_7ACE0 = (void **)fn_1_4630(lbl_801A6410, lbl_1_bss_7ACE4 * sizeof(void *), lbl_1_data_3DA2C, 0x174);
     texsize = GXGetTexBufferSize(0x40, 0x40, 5, 0, 0);
-    obj = (Obj_1_bss_7ACD8_Target *)fzgx_obj_lbl_1_bss_7ACD8;
+    obj = lbl_1_bss_7ACD8;
     for (i = 0; i < 6; i++) {
         FaceInit init = { 0.0f, 0.0f, 1.8f };
         *(FaceInit *)&obj->unk_2C = init;
@@ -279,53 +262,51 @@ extern void fn_80071718(u32);
 extern void fn_800711A8(u32);
 
 void fn_1_D1C94(void) {
-    FaceMgrGlobal *p;
     Ent *obj;
     s32 count;
     u32 mask;
     s32 i;
     s32 n;
 
-    p = &lbl_1_bss_7ACD8;
     if ((s32)lbl_1_data_3D924 != -1) {
         fn_1_D2F50();
-        if (p->unk10 != 0) {
-            u8 c = p->countC;
-            p->countD = c;
+        if ((s32)lbl_1_bss_7ACE8 != 0) {
+            u8 c = lbl_1_bss_7ACE4;
+            lbl_1_bss_7ACE5 = c;
             if (c > 4) {
-                p->countD = 4;
+                lbl_1_bss_7ACE5 = 4;
             }
         } else {
-            p->countD = 0;
+            lbl_1_bss_7ACE5 = 0;
             mask = 0x20000880;
             n = 0;
-            while ((u32)n < p->countC) {
+            while ((u32)n < lbl_1_bss_7ACE4) {
                 if ((fn_1_864E8(n) & mask) == 0) {
-                    p->countD++;
+                    lbl_1_bss_7ACE5++;
                 }
                 n++;
             }
-            if (p->countD > 6) {
-                p->countD = 6;
+            if (lbl_1_bss_7ACE5 > 6) {
+                lbl_1_bss_7ACE5 = 6;
             }
         }
 
-        obj = (Ent *)p->entries;
+        obj = (Ent *)lbl_1_bss_7ACD8;
         i = 0;
-        while ((u32)i < p->countD) {
+        while ((u32)i < lbl_1_bss_7ACE5) {
             if (obj == 0) {
                 fn_1_D2F84();
                 return;
             }
             if (obj->unk_4 != 0xff) {
                 u32 off = obj->unk_4 & 0xFF;
-                if (p->list8[off] != NULL) {
-                    fn_80071718((u32)p->list8[off]);
-                    p->list8[off] = NULL;
+                if (lbl_1_bss_7ACE0[off] != NULL) {
+                    fn_80071718((u32)lbl_1_bss_7ACE0[off]);
+                    lbl_1_bss_7ACE0[off] = NULL;
                 }
-                if (p->list4[off] != NULL) {
-                    fn_800711A8((u32)p->list4[off]);
-                    p->list4[off] = NULL;
+                if (lbl_1_bss_7ACDC[off] != NULL) {
+                    fn_800711A8((u32)lbl_1_bss_7ACDC[off]);
+                    lbl_1_bss_7ACDC[off] = NULL;
                 }
             }
             i++;
@@ -333,16 +314,16 @@ void fn_1_D1C94(void) {
         }
 
         count = 0;
-        if (p->unk10 != 0) {
+        if ((s32)lbl_1_bss_7ACE8 != 0) {
             i = 0;
-            obj = (Ent *)p->entries;
-            while ((u32)i < p->countD) {
+            obj = (Ent *)lbl_1_bss_7ACD8;
+            while ((u32)i < lbl_1_bss_7ACE5) {
                 u8 res = fn_1_D2E44(i);
                 if (obj == 0) {
                     fn_1_D2F84();
                     return;
                 }
-                if ((u32)count <= (p->countD - 1)) {
+                if ((u32)count <= (lbl_1_bss_7ACE5 - 1)) {
                     u32 v = res;
                     obj->unk_10 = v;
                     obj->unk_14 = v;
@@ -363,16 +344,16 @@ void fn_1_D1C94(void) {
                 i++;
             }
         } else {
-            obj = (Ent *)p->entries;
+            obj = (Ent *)lbl_1_bss_7ACD8;
             n = 0;
-            while ((u32)n < p->countC) {
+            while ((u32)n < lbl_1_bss_7ACE4) {
                 u8 res = fn_1_D2E44(n);
                 s32 lim;
                 if (obj == 0) {
                     fn_1_D2F84();
                     return;
                 }
-                lim = p->countD - 1;
+                lim = lbl_1_bss_7ACE5 - 1;
                 if ((s32)(res & 0xFF) <= lim && (u32)count <= lim) {
                     u32 v = res;
                     obj->unk_10 = v;
@@ -401,44 +382,42 @@ void fn_1_D1C94(void) {
 
 /* fzgx:begin fn_1_D1F88 */
 void fn_1_D1F88(void) {
-    FaceMgrGlobal *state;
     s32 i;
     Obj_1_bss_7ACD8_Target* obj;
     u32 index;
 
-    state = &lbl_1_bss_7ACD8;
     if ((s32)lbl_1_data_3D924 != -1) {
         fn_1_D2F50();
         i = 0;
-        obj = state->entries;
+        obj = lbl_1_bss_7ACD8;
         for (; i < 6; i++, obj++) {
             if (obj->texture != NULL) {
                 fn_1_46B4(lbl_801A6410, (u32)obj->texture, lbl_1_data_3DA2C, 0x271);
                 obj->texture = NULL;
             }
-            if (i < state->countD) {
+            if (i < lbl_1_bss_7ACE5) {
                 index = obj->unk_4 & 0xFF;
-                if (state->list8[index] != NULL) {
-                    fn_80071718((u32)state->list8[index]);
-                    state->list8[index] = NULL;
+                if (lbl_1_bss_7ACE0[index] != NULL) {
+                    fn_80071718((u32)lbl_1_bss_7ACE0[index]);
+                    lbl_1_bss_7ACE0[index] = NULL;
                 }
-                if (state->list4[index] != NULL) {
-                    fn_800711A8((u32)state->list4[index]);
-                    state->list4[index] = NULL;
+                if (lbl_1_bss_7ACDC[index] != NULL) {
+                    fn_800711A8((u32)lbl_1_bss_7ACDC[index]);
+                    lbl_1_bss_7ACDC[index] = NULL;
                 }
             }
         }
-        if (state->list4 != 0) {
-            fn_1_46B4(lbl_801A6410, (u32)state->list4, lbl_1_data_3DA2C, 0x277);
-            state->list4 = 0;
+        if (lbl_1_bss_7ACDC != 0) {
+            fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_7ACDC, lbl_1_data_3DA2C, 0x277);
+            lbl_1_bss_7ACDC = 0;
         }
-        if (state->list8 != 0) {
-            fn_1_46B4(lbl_801A6410, (u32)state->list8, lbl_1_data_3DA2C, 0x278);
-            state->list8 = 0;
+        if (lbl_1_bss_7ACE0 != 0) {
+            fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_7ACE0, lbl_1_data_3DA2C, 0x278);
+            lbl_1_bss_7ACE0 = 0;
         }
-        if (state->entries != 0) {
-            fn_1_46B4(lbl_801A6410, (u32)state->entries, lbl_1_data_3DA2C, 0x27B);
-            state->entries = 0;
+        if (lbl_1_bss_7ACD8 != 0) {
+            fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_7ACD8, lbl_1_data_3DA2C, 0x27B);
+            lbl_1_bss_7ACD8 = 0;
         }
         fn_1_D2F84();
     }
@@ -447,7 +426,6 @@ void fn_1_D1F88(void) {
 
 /* fzgx:begin fn_1_D2110 */
 extern u32 lbl_801A6410;
-extern u32 lbl_1_bss_7ACEC;
 extern u32 fn_1_45D0(u32, u32, void*, u32);
 extern u32 fn_80008F88(void*, u32);
 extern void OSDestroyHeap(u32);
@@ -571,7 +549,6 @@ extern s8 fn_1_86690(s8);
 extern s16 fn_1_12C7B8(s16);
 
 void fn_1_D2404(void) {
-    FaceManager *mgr = (FaceManager *)&lbl_1_bss_7ACD8;
     s8 player;
     s32 id;
     u8 j;
@@ -591,12 +568,12 @@ void fn_1_D2404(void) {
 
     if (fn_1_58C4() <= 1 && (s32)lbl_1_data_3D924 != -1) {
         fn_1_D2F50();
-        e = mgr->entries;
-        for (i = 0; i < mgr->countD; i++, e++) {
+        e = (FaceEntry *)lbl_1_bss_7ACD8;
+        for (i = 0; i < lbl_1_bss_7ACE5; i++, e++) {
             e->unk14 = fn_1_D2E44((u8)e->id);
         }
-        e_2 = mgr->entries;
-        for (j = 0; j < mgr->countD; j++, e_2++) {
+        e_2 = (FaceEntry *)lbl_1_bss_7ACD8;
+        for (j = 0; j < lbl_1_bss_7ACE5; j++, e_2++) {
             fn_1_D2110((void *)e_2);
             if (e_2->unk3C != 0) {
                 e_2->unk3C--;
@@ -615,17 +592,17 @@ void fn_1_D2404(void) {
             if (e_2->unk1C != 0) {
                 continue;
             }
-            f = mgr->entries;
-            for (k = 0; k < mgr->countD; k++, f++) {
-                if (mgr->unk10 == 0 && f->unk10 < 6 && f->unk14 >= 6) {
+            f = (FaceEntry *)lbl_1_bss_7ACD8;
+            for (k = 0; k < lbl_1_bss_7ACE5; k++, f++) {
+                if ((s32)lbl_1_bss_7ACE8 == 0 && f->unk10 < 6 && f->unk14 >= 6) {
                     idx = (u8)f->id;
-                    if (mgr->list8[idx] != NULL) {
-                        fn_80071718((u32)mgr->list8[idx]);
-                        mgr->list8[idx] = NULL;
+                    if (lbl_1_bss_7ACE0[idx] != NULL) {
+                        fn_80071718((u32)lbl_1_bss_7ACE0[idx]);
+                        lbl_1_bss_7ACE0[idx] = NULL;
                     }
-                    if (mgr->list4[idx] != NULL) {
-                        fn_800711A8((u32)mgr->list4[idx]);
-                        mgr->list4[idx] = NULL;
+                    if (lbl_1_bss_7ACDC[idx] != NULL) {
+                        fn_800711A8((u32)lbl_1_bss_7ACDC[idx]);
+                        lbl_1_bss_7ACDC[idx] = NULL;
                     }
                 }
                 if (f->unk10 != 0 && f->unk14 == 0 && fn_1_3F0C8() == 41) {
@@ -634,26 +611,26 @@ void fn_1_D2404(void) {
                     f->unk3C = 0;
                 }
                 f->unk10 = f->unk14;
-                if (mgr->unk10 != 0) {
+                if ((s32)lbl_1_bss_7ACE8 != 0) {
                     f->unk18 = f->id;
                 } else {
                     f->unk18 = fn_1_3F440(f->unk14);
                 }
             }
-            if (mgr->unk10 != 0) {
+            if ((s32)lbl_1_bss_7ACE8 != 0) {
                 continue;
             }
             player = j;
-            for (m = 0; m < mgr->countC; m++) {
+            for (m = 0; m < lbl_1_bss_7ACE4; m++) {
                 id = m;
                 slot = fn_1_D2E44((u8)id);
                 if (slot >= 6) {
                     continue;
                 }
-                g = mgr->entries;
+                g = (FaceEntry *)lbl_1_bss_7ACD8;
                 found = 1;
                 f = g;
-                for (n = 0; n < mgr->countD; n++, f++) {
+                for (n = 0; n < lbl_1_bss_7ACE5; n++, f++) {
                     if (f->unk10 < 6 && found && m == f->id) {
                         found = 0;
                     }
@@ -662,13 +639,13 @@ void fn_1_D2404(void) {
                     continue;
                 }
                 pending = 1;
-                for (q = 0; q < mgr->countD; q++, g++) {
+                for (q = 0; q < lbl_1_bss_7ACE5; q++, g++) {
                     if (g->unk10 >= 6 && pending) {
                         g->unk10 = slot;
                         g->unk14 = slot;
                         g->id = id;
                         g->unk8 = fn_1_12C7B8(fn_1_86690(player));
-                        if (mgr->unk10 != 0) {
+                        if ((s32)lbl_1_bss_7ACE8 != 0) {
                             g->unk18 = m;
                         } else {
                             g->unk18 = fn_1_3F440(g->unk14);
@@ -792,37 +769,66 @@ extern void fn_80072558(void);
 extern void GXInvalidateTexAll(void);
 extern void fn_80072270(f32 *);
 
-#pragma section code_type ".fzgxpool"
 
-/* layout primer: this function's literals at 0x58-0x6F */
-static void fzgx_pool_layout_3(f32 *f) {
-    f[5] = 5.0f;
-    f[6] = 0.1f;
-    f[7] = 90000.0f;
-    f[8] = 0.0f;
-    f[9] = 1.0f;
-    f[10] = -0.02f;
+/* REVIEW NOTE: face_set_projection and face_draw_model are inferred. Retail inlines both; the order of this unit's float
+   literals (5, 0.1, 90000, 0, 1, then -0.02, 4e-5, 65536, 10430.378) is the order of their bodies. */
+static void face_set_projection(u32 x, u32 y, u32 width, u32 height) {
+    f32 persp[4][4];
+
+    C_MTXPerspective(persp, 5.0f, (f32)width / (f32)height, 0.1f, 90000.0f);
+    fn_800737E4(persp, 0);
+    GXSetViewport(x, y, width, height, 0.0f, 1.0f);
+    fn_80074188(x, y, width, height);
 }
 
-/* layout primer: this function's literals at 0x70-0x78, before its initializers at 0x7C */
-static void fzgx_pool_layout_4(f32 *f) {
-    f[11] = 4e-5f;
-    f[12] = 65536.0f;
-    f[13] = 10430.378f;
+static void face_draw_model(void *model, u32 id) {
+    f32 view[3][4];
+
+    fn_80077A18();
+    lbl_8006DB74(view);
+    model = fn_80071268(model, lbl_1_data_3DB00);
+    if (model != NULL) {
+        lbl_8006DFE8(view);
+        mathutil_mtxA_rotate_x(-0x4000);
+        mathutil_mtxA_rotate_z(-0x4000);
+        mathutil_mtxA_translate_z(-0.02f);
+        if (fn_1_3F0C8() == 41) {
+            FaceRacer *racer = fn_1_86254(id);
+            u32 seed;
+            f32 a;
+            f32 b;
+            f32 k;
+            f32 rx;
+            f32 ry;
+
+            if (racer->unk190 != 0) {
+                if (racer->unk196 != 0) {
+                    mathutil_mtxA_rotate_z(-racer->unk190);
+                } else {
+                    mathutil_mtxA_rotate_z(racer->unk190);
+                }
+            }
+            seed = racer->unk94 ^ racer->unk98 ^ racer->unk9C;
+            k = 4e-5f * racer->unk478;
+            a = ((seed ^ racer->unkA4) & 0xFFFF) / 65536.0f;
+            b = ((seed ^ racer->unkA0) & 0xFFFF) / 65536.0f;
+            rx = k * a;
+            ry = k * b;
+            mathutil_mtxA_rotate_x((s16)(10430.378f * rx) * 2);
+            mathutil_mtxA_rotate_y((s16)(10430.378f * ry) * 2);
+        }
+        fn_80072558();
+        fn_1_556B8(model);
+    }
 }
-#pragma section code_type ".text"
 
 static inline void face_set_color(void) {
     FaceColor c = { 0, 0, 0, 0 };
     fn_800744F8(c, 0xFFFFFF);
 }
 
-/* retail translates mtxA in place (each fmadds result in its multiplicand register) */
 void fn_1_D27B8(void) {
-    FaceManager_2 *mgr = (FaceManager_2 *)&lbl_1_bss_7ACD8;
     f32 saved[3][4];
-    f32 persp[4][4];
-    f32 view[3][4];
     f32 viewport[6];
     f32 proj[7];
     u32 sx;
@@ -832,18 +838,10 @@ void fn_1_D27B8(void) {
     void *model;
     s32 i;
     FaceEntry_2 *e;
-    u32 id;
-    FaceRacer *racer;
     f32 energy;
     s32 period;
     f32 t;
-    f32 a;
-    f32 b;
-    f32 k;
     f64 size;
-    f32 rx;
-    f32 ry;
-    u32 seed;
 
     if (fn_1_58C4() <= 1 && (s32)lbl_1_data_3D924 != -1) {
         fn_1_D2F50();
@@ -853,12 +851,9 @@ void fn_1_D27B8(void) {
         GXGetProjectionv(proj);
         fn_1_550A8();
         fn_80074918(1, 7, 0);
-        C_MTXPerspective(persp, 5.0f, 1.0f, 0.1f, 90000.0f);
-        fn_800737E4(persp, 0);
-        GXSetViewport(512.0f, 352.0f, 128.0f, 128.0f, 0.0f, 1.0f);
-        fn_80074188(512, 352, 128, 128);
-        e = mgr->entries;
-        for (i = 0; i < mgr->countD; i++, e++) {
+        face_set_projection(512, 352, 128, 128);
+        e = (FaceEntry_2 *)lbl_1_bss_7ACD8;
+        for (i = 0; i < lbl_1_bss_7ACE5; i++, e++) {
             if (e->unk10 < 6) {
                 if (fn_1_3F0C8() == 42) {
                     e->unk38 = e->unk3C = 0;
@@ -889,7 +884,7 @@ void fn_1_D27B8(void) {
                 } else {
                     fn_80074CF4(1.0f, 1.0f, 1.0f);
                 }
-                model = mgr->list4[e->id];
+                model = lbl_1_bss_7ACDC[e->id];
                 lbl_8006D758();
                 fn_80074300(512, 352, 128, 128);
                 size = 64.0;
@@ -898,36 +893,7 @@ void fn_1_D27B8(void) {
                 GXCopyTex(e->unk60, 1);
                 fn_80007C2C();
                 if (model != NULL) {
-                    id = e->id;
-                    fn_80077A18();
-                    lbl_8006DB74(view);
-                    model = fn_80071268(model, lbl_1_data_3DB00);
-                    if (model != NULL) {
-                        lbl_8006DFE8(view);
-                        mathutil_mtxA_rotate_x(-0x4000);
-                        mathutil_mtxA_rotate_z(-0x4000);
-                        mathutil_mtxA_translate_z(-0.02f);
-                        if (fn_1_3F0C8() == 41) {
-                            racer = fn_1_86254(id);
-                            if (racer->unk190 != 0) {
-                                if (racer->unk196 != 0) {
-                                    mathutil_mtxA_rotate_z(-racer->unk190);
-                                } else {
-                                    mathutil_mtxA_rotate_z(racer->unk190);
-                                }
-                            }
-                            seed = racer->unk94 ^ racer->unk98 ^ racer->unk9C;
-                            a = ((seed ^ racer->unkA4) & 0xFFFF) / 65536.0f;
-                            b = ((seed ^ racer->unkA0) & 0xFFFF) / 65536.0f;
-                            k = 4e-5f * racer->unk478;
-                            rx = k * a;
-                            ry = k * b;
-                            mathutil_mtxA_rotate_x((s16)(10430.378f * rx) * 2);
-                            mathutil_mtxA_rotate_y((s16)(10430.378f * ry) * 2);
-                        }
-                        fn_80072558();
-                        fn_1_556B8(model);
-                    }
+                    face_draw_model(model, e->id);
                     GXCopyTex(e->unk60, 1);
                 }
                 GXInvalidateTexAll();
@@ -947,7 +913,7 @@ void fn_1_D27B8(void) {
 
 /* fzgx:begin fn_1_D2D24 */
 Obj_1_bss_7ACD8_Target *fn_1_D2D24(s32 index) {
-    return &lbl_1_bss_7ACD8.entries[index];
+    return &lbl_1_bss_7ACD8[index];
 }
 /* fzgx:end fn_1_D2D24 */
 
@@ -968,12 +934,12 @@ Obj_1_bss_7ACD8_Target *fn_1_D2D58(void *obj) {
     s32 i;
 
     for (i = 0; i < lbl_1_bss_7ACE5; i++) {
-        if ((u32)obj == lbl_1_bss_7ACD8.entries[i].unk_10) {
+        if ((u32)obj == lbl_1_bss_7ACD8[i].unk_10) {
             if (fn_1_3F0C8(obj) == 0x29 &&
-                (fn_1_864E8(lbl_1_bss_7ACD8.entries[i].unk_4) & 0x20000880) != 0) {
+                (fn_1_864E8(lbl_1_bss_7ACD8[i].unk_4) & 0x20000880) != 0) {
                 return 0;
             }
-            return &lbl_1_bss_7ACD8.entries[i];
+            return &lbl_1_bss_7ACD8[i];
         }
     }
     return 0;

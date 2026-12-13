@@ -1288,15 +1288,6 @@ f32 lbl_1_data_3D56C = 160.0f;
 Obj_1_bss_7ACA0 lbl_1_bss_7ACA0[4];
 struct fn_1_D07E0_lbl_1_bss_7ACD0 lbl_1_bss_7ACD0;
 
-/* MWCC lays out these .bss objects in reverse definition order. */
-u32 lbl_1_bss_7ACF0;
-u32 lbl_1_bss_7ACEC;
-u32 lbl_1_bss_7ACE8;
-u8 lbl_1_bss_7ACE5;
-u8 lbl_1_bss_7ACE0[5];
-u32 lbl_1_bss_7ACDC;
-Obj_1_bss_7ACD8_Target *lbl_1_bss_7ACD8;
-
 /* fzgx:begin fn_1_C6F8C */
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 static const fn_1_C6F8C_Msg lbl_1_rodata_59C0 = {24, 24, 72.0f, 18, 24, 24, 102, 64.0f, 18, 102, 24, 172, 64.0f, 18, 172, 24, 242, 56.0f, 20, 242, 24, 304, 56.0f, 20, 304, 24, 366, 56.0f, 20, 366};

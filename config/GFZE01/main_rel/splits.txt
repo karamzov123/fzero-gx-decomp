@@ -161,6 +161,7 @@ rel/main_rel/face.c:
 	.text       start:0x000D1780 end:0x000D3214 align:4
 	.rodata     start:0x000060A0 end:0x00006158 align:8
 	.data       start:0x0003DB40 end:0x0003DBC0 align:8
+	.bss        start:0x0007ACD8 end:0x0007ACF8 align:8
 
 rel/main_rel/bg_cas_b.c:
 	.text       start:0x000FB870 end:0x000FC414 align:4
@@ -396,7 +397,7 @@ rel/main_rel/enemy_ctrl_b.c:
 	.text       start:0x000C6F8C end:0x000D0D88 align:4
 	.rodata     start:0x000059C0 end:0x00006078 align:8
 	.data       start:0x0003D290 end:0x0003D648 align:8
-	.bss        start:0x0007ACA0 end:0x0007ACF8 align:8
+	.bss        start:0x0007ACA0 end:0x0007ACD8 align:8
 
 rel/main_rel/bg_aur.c:
 	.text       start:0x00150500 end:0x00151AF0 align:4
