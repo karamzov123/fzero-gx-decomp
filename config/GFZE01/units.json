@@ -7480,12 +7480,19 @@
       "fn_1_15F618"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZP01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/2.0",
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ]
+    ],
+    "split_resize_for": {
+      "GFZJ01": {
+        ".text": [
+          "fn_1_15EC40"
+        ]
+      }
+    }
   },
   {
     "module": "main_rel",
@@ -7600,7 +7607,7 @@
       "fn_1_4DCB8"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/2.5",
     "extra_cflags": [
       "-fp_contract",
@@ -7618,6 +7625,12 @@
       "GFZJ01": {
         ".rodata": "lbl_1_rodata_26F8",
         ".data": "lbl_1_data_1C500"
+      },
+      "GFZP01": {
+        ".text": "fn_1_4DCD0",
+        ".rodata": "lbl_1_rodata_26F8",
+        ".data": "lbl_1_data_1C500",
+        ".bss": "lbl_1_bss_4C678"
       }
     }
   },
@@ -7746,7 +7759,7 @@
       "fn_1_548EC"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/2.5",
     "extra_cflags": []
   },
@@ -11931,12 +11944,19 @@
       "fn_1_D0D68"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZP01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ]
+    ],
+    "split_next_for": {
+      "GFZJ01": {
+        ".text": "fn_1_D0D88",
+        ".rodata": "lbl_1_rodata_6078",
+        ".data": "lbl_1_data_3D648"
+      }
+    }
   },
   {
     "module": "main_rel",
@@ -16234,7 +16254,7 @@
       "fn_10_CFDC"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZP01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-fp_contract",
@@ -16246,6 +16266,14 @@
       "GFZP01": {
         ".text": [
           "fn_10_4D78"
+        ]
+      },
+      "GFZJ01": {
+        ".text": [
+          "fn_10_1F9C",
+          "fn_10_21EC",
+          "fn_10_4AE0",
+          "fn_10_B2C8"
         ]
       }
     }
