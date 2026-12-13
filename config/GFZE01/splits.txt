@@ -978,7 +978,7 @@ dol/sasnd/sasnd_mix.c:
 	.text       start:0x80069B10 end:0x8006A3DC align:4
 	.sdata2     start:0x801A7350 end:0x801A7370 align:8
 
-dol/TRK_main.c:
+dol/trk/main_TRK.c:
 	.text       start:0x8008D1CC end:0x8008D224 align:4
 	.rodata     start:0x80095BB8 end:0x80095BC8 align:8
 	.bss        start:0x801A5640 end:0x801A5648 align:4

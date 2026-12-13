@@ -930,7 +930,7 @@
   },
   {
     "module": "main",
-    "source": "dol/TRK_main.c",
+    "source": "dol/trk/main_TRK.c",
     "symbols": [
       "TRK_main"
     ],
