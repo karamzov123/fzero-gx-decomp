@@ -4903,7 +4903,7 @@
       "PSMTXIdentity",
       "PSMTXScale",
       "PSMTXQuat",
-      "fn_80015C1C",
+      "C_MTXLightFrustum",
       "C_MTXLightPerspective"
     ],
     "status": "matching",

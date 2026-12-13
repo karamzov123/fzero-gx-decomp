@@ -12939,7 +12939,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80015C1C",
+   "symbol": "C_MTXLightFrustum",
    "module": "main",
    "unit": "dol/mtx/mtx.c",
    "addr": 2147572764,
@@ -276304,7 +276304,7 @@
   },
   {
    "id": 7200,
-   "symbol": "fn_80015C1C",
+   "symbol": "C_MTXLightFrustum",
    "agent": "small1-codex-154",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -370153,7 +370153,7 @@
   },
   {
    "id": 11669,
-   "symbol": "fn_80015C1C",
+   "symbol": "C_MTXLightFrustum",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-312",
    "harness": null,
    "model": null,
@@ -382249,7 +382249,7 @@
   },
   {
    "id": 12245,
-   "symbol": "fn_80015C1C",
+   "symbol": "C_MTXLightFrustum",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-221",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -397033,7 +397033,7 @@
   },
   {
    "id": 12949,
-   "symbol": "fn_80015C1C",
+   "symbol": "C_MTXLightFrustum",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-134",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -416752,7 +416752,7 @@
   },
   {
    "id": 13888,
-   "symbol": "fn_80015C1C",
+   "symbol": "C_MTXLightFrustum",
    "agent": "deterministic-fixup",
    "harness": "fixup",
    "model": null,

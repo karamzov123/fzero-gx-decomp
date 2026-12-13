@@ -166,7 +166,7 @@ extern void fn_1_FCA10(void);
 extern int fn_1_FCF50(void);
 extern void fn_80008BA8(void *dst, void *src, u32 size);
 extern void fn_80008BEC(void *dest, int value, u32 size);
-extern void fn_80015C1C(f32 *out, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9);
+extern void C_MTXLightFrustum(f32 *out, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9);
 extern void fn_8003462C(u32 type, u32 vtxfmt, u16 nverts);
 extern u32 fn_800371F8(u32, void *);
 extern void fn_8006E294(void *);

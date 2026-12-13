@@ -111,7 +111,7 @@ extern void C_MTXFrustum(void *, f32, f32, f32, f32, f32, f32);
 extern void fn_80008BA8(void *dst, void *src, u32 size);
 extern void fn_80008BEC(void *dest, int value, u32 size);
 extern void fn_80007C2C(void);
-extern void fn_80015C1C(f32 *out, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9);
+extern void C_MTXLightFrustum(f32 *out, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9);
 extern void fn_8003462C(u32 type, u32 vtxfmt, u16 nverts);
 extern void fn_8003526C(void *, u8);
 extern u32 fn_800371F8(u32, void *);
@@ -280,7 +280,7 @@ void fn_1_FC760(CasManager *arg0, CasView *arg1) {
     v0 = 0.5f;
     v1 = arg1->unk_40E4;
     v2 = arg1->unk_40E8;
-    fn_80015C1C(loc_88.m, -v2, v2, -v1, v1, lbl_1_bss_850D4, v0, v0, v0, v0);
+    C_MTXLightFrustum(loc_88.m, -v2, v2, -v1, v1, lbl_1_bss_850D4, v0, v0, v0, v0);
     near = lbl_1_bss_850D4;
     far = lbl_1_bss_850D8;
     range = far - near;
@@ -638,7 +638,7 @@ void fn_1_FD3A8(CasTex *arg0, f32 arg1) {
     lbl_8006DBAC(&loc_78);
     mathutil_mtxA_translate_z(-v9);
     lbl_8006DB74(&loc_48); lbl_8006DCA4(); lbl_8006DFC4(&loc_48); fn_80072558();
-    { f32 h = 0.5f; fn_80015C1C(loc_18.m, v5, v6, v4, v3, lbl_1_bss_850D4, h, h, h, h); }
+    { f32 h = 0.5f; C_MTXLightFrustum(loc_18.m, v5, v6, v4, v3, lbl_1_bss_850D4, h, h, h, h); }
     lbl_8006DBAC(&loc_18); lbl_8006DFC4(&lbl_801A6D00[2]);
     mathutil_mtxA_translate_z(5.0f - v9);
     GXInitTexObj(lbl_1_data_3EFA8[0]->texobj2, arg0->image, 64, 64, 5, 0, 0, 0);
