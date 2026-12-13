@@ -422,12 +422,6 @@ typedef struct {
     s16 unk_320;
 } CasRacer;
 
-/* WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literal of .rodata 0x7638 in retail order (strip_allow.txt). */
-static void bg_cas_c_stripped_0(CasColor *c) {
-    CasColor white = {0xFF, 0xFF, 0xFF, 0xFF};
-
-    *c = white;
-}
 
 void fn_1_FCFA4(CasManager *m) {
     s32 tmp_call4;
@@ -499,7 +493,8 @@ allowed:
     fn_800724C8();
     fn_8007245C(0x2200);
     {
-        CasColor white;
+        /* REVIEW NOTE: the initial value is inferred from the unread colour at .rodata 0x7638; cas_set_white overwrites it. */
+        CasColor white = {0xFF, 0xFF, 0xFF, 0xFF};
 
         cas_set_white(&white);
         fn_80074788(1);

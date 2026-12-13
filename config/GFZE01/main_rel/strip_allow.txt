@@ -86,7 +86,6 @@ fn_1_6B8A4_limit  # effect_car.c, auto-inlined in fn_1_6B8A4 (out-of-line copy s
 fn_1_6B8A4_size  # effect_car.c, auto-inlined in fn_1_6B8A4 (out-of-line copy stripped)
 spline_b_order_F5D94  # spline_b.c, WARNING: compiler-diff device. Orders 1.5f before 2.0f in fn_1_F5D94 clamp without changing branch/register layout. Retail has no copy
 custom_memcard_set_loaded  # custom_memcard.c, auto-inlined in fn_1_1317C4 and fn_1_1318D4 (out-of-line copy stripped)
-bg_cas_c_stripped_0  # bg_cas_c.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
 bg_cas_c_stripped_1  # bg_cas_c.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
 bg_cas_c_stripped_2  # bg_cas_c.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
 spline_d_stripped_0  # spline_d.c, WARNING: compiler-diff device. Stub for a debug dump retail stripped; creates the unread .data format strings 0x3E910..0x3E9B0 in retail order. Retail has no copy
@@ -109,7 +108,6 @@ bg_win_c_layout_rodata_DD68  # bg_win_c.c, WARNING: compiler-diff device. Layout
 bg_win_c_layout_rodata_DE54  # bg_win_c.c, WARNING: compiler-diff device. Layout stub placing 150.0f/0.125f/the unsigned bias at 0xDE54. Retail has no copy
 bg_win_c_layout_rodata_DEC8  # bg_win_c.c, WARNING: compiler-diff device. Layout stub placing 15.0f/300.0f at 0xDEC8 and "%02d<%02d=%03d" at .data 0x4C9A0. Retail has no copy
 fn_1_9AF80_restart  # background.c, inlined two times in fn_1_9AF80
-background_layout_rodata_4264  # background.c, WARNING: compiler-diff device. Layout stub holding .rodata 0x4264..0x4280 (aggregate templates of a stripped function). Retail has no copy
 ghost_probe_7E9E8  # ghost.c, WARNING: compiler-diff device. Stands in for a stripped function that first used lbl_1_bss_7E9E8 (.bss first-use order); retail has no copy
 ghost_debug_strings  # ghost.c, WARNING: compiler-diff device. Keeps the .data strings of stripped printing functions; retail has no copy
 phys_stripped_DD890  # phys.c, WARNING: compiler-diff device. Stripped-function stand-in (the -0.98f/360 pool word after fn_1_DD890); retail has no copy

@@ -3058,13 +3058,6 @@ void fn_1_9D9E4(void) {
         i++;
     }
 }
-/* WARNING: compiler-diff device, not original code. Layout stub for .rodata 0x4264..0x4280: aggregate
- * templates of a function the link stripped (no retail code reads them); it sits ahead of fn_1_9DB04's own literals. */
-static void background_layout_rodata_4264(volatile u32 *o) { /* volatile keeps the copy and its template */
-    u32 t[7] = {0x00FF00FF, 0, 0, 0, 0, 0, 0};
-    o[0] = t[0];
-    o[1] = t[6];
-}
 
 void fn_1_9DB04(void) {
     static BackgroundCurveKey keys[5] = {
@@ -3074,6 +3067,10 @@ void fn_1_9DB04(void) {
         {1, 6.0f, -60.0f, 54.54546f, 54.54546f},
         {1, 6.1f, 0.0f, 0.0f, 0.0f},
     };
+    /* REVIEW NOTE: these three locals are inferred from the unread initialisers at .rodata 0x4264 (a green, two zero points). */
+    GXColor color = {0, 255, 0, 255};
+    Vec start = {0.0f, 0.0f, 0.0f};
+    Vec end = {0.0f, 0.0f, 0.0f};
     f32 v[3];
     f32 arr[30];
     s16 angle;
