@@ -2187,13 +2187,10 @@ static void option_panel_origin(s32 left, u16 depth, f32 *x, f32 *y, f32 *z) {
     *z = -0.01f * depth;
 }
 
-/* WARNING: compiler-diff device, not original code. Reason: retail .rodata 0x11C-0x120 holds
-   1.1f, 1.4f (the stick-to-panel scale of fn_4_18B8) before fn_4_1444's own literals. fn_4_18B8
-   scales x by 1.4f and y by 1.1f, but calling this helper there changes its FPR order (lane O).
-   Nothing calls it. The out-of-line copy is stripped at link. */
-static void option_stick_scale(f32 *x, f32 *y) {
-    *y *= 1.1f;
-    *x *= 1.4f;
+/* Stick units to panel pixels. */
+static void option_panel_scale(f32 *sx, f32 *sy) {
+    *sy = 1.1f;
+    *sx = 1.4f;
 }
 
 // Draw a framed text box (filled quad plus outline) with an inner frame.
@@ -2315,8 +2312,11 @@ static inline void draw_fan(GXColor c, f32 *xs, f32 *ys, f32 z) {
 
 static inline void draw_marker(f32 ox, f32 x, f32 y) {
     FontDrawPacket packet;
-    x *= 1.4f;
-    y *= 1.1f;
+    f32 sx;
+    f32 sy;
+    option_panel_scale(&sx, &sy);
+    x *= sx;
+    y *= sy;
     x = ox + x;
     y = 210.0f - y;
     packet = lbl_1_rodata_26F8;
@@ -2524,12 +2524,12 @@ fn_1_4AE0C("%4d", value);
 }
 
 
-/* WARNING: compiler-diff device, not original code. Reason: retail .rodata 0x194-0x19C holds
-   64.0f, 280.0f, 576.0f (the bar panel of fn_4_28FC) before fn_4_2700's 2.0f. No helper shape
-   that places them there was found (lane O). The out-of-line copy is stripped at link. */
-static void option_pool_bar_panel(void) {
-    fn_1_496FC(64.0f, 280.0f);
-    fn_1_496FC(576.0f, 0.0f);
+/* Corners of the bar panel. */
+static void option_bar_rect(f32 *x0, f32 *y0, f32 *x1, f32 *y1) {
+    *x0 = 64.0f;
+    *y0 = 280.0f;
+    *x1 = 576.0f;
+    *y1 = 320.0f;
 }
 
 // Draws a filled box centred on x=320 with an outline in a second colour.
@@ -2598,12 +2598,9 @@ void fn_4_2700(u16 depth, GXColor outline, GXColor fill, f32 width, f32 height) 
     GXWGFifo.f32 = z;
 }
 
-/* Tip of a bar marker: above or below the bar at 300, pointing at the bar. */
-static void option_marker_pos(f32 pos, s32 below, f32 *x, f32 *y, f32 *d) {
-    /* WARNING: compiler-diff device, not original code (carried from main). `pos = pos;` makes MWCC
-       number the converted position after the 2.0f and 320.0f loads (retail FPR order). BLOCKED. */
-    pos = pos;
-    *x = 320.0f + 2.0f * pos;
+/* Tip of a bar marker: turns the bar position in *x into a screen x, and picks the side of the bar at 300. */
+static void option_marker_pos(s32 below, f32 *x, f32 *y, f32 *d) {
+    *x = 320.0f + 2.0f * *x;
     *y = 300.0f;
     if (below) {
         *y += 32.0f;
@@ -2614,64 +2611,10 @@ static void option_marker_pos(f32 pos, s32 below, f32 *x, f32 *y, f32 *d) {
     }
 }
 
-static inline void bar_marker(f32 pos, s32 below, GXColor fill, GXColor line) {
-    f32 x;
+static inline void bar_marker(f32 x, s32 below, GXColor fill, GXColor line) {
     f32 y;
     f32 d;
-    /* WARNING: compiler-diff device, not original code (carried from main). `pos = pos;` makes MWCC
-       number the converted position after the 2.0f and 320.0f loads (retail FPR order). BLOCKED. */
-    pos = pos;
-    x = 320.0f + 2.0f * pos;
-    y = 300.0f;
-    if (below) {
-        y += 32.0f;
-        d = -10.0f;
-    } else {
-        y -= 32.0f;
-        d = 10.0f;
-    }
-    GXSetTevColor(1, fill);
-    GXBegin(0x90, 7, 3);
-    GXWGFifo.f32 = x - d;
-    GXWGFifo.f32 = y - d;
-    GXWGFifo.f32 = -0.031f;
-    GXWGFifo.f32 = x + d;
-    GXWGFifo.f32 = y - d;
-    GXWGFifo.f32 = -0.031f;
-    GXWGFifo.f32 = x;
-    GXWGFifo.f32 = y + d;
-    GXWGFifo.f32 = -0.031f;
-
-    GXSetTevColor(1, line);
-    fn_800746A8(10, 0);
-    GXBegin(0xA8, 7, 2);
-    GXWGFifo.f32 = x - d;
-    GXWGFifo.f32 = y - d;
-    GXWGFifo.f32 = -0.03f;
-    GXWGFifo.f32 = x + d;
-    GXWGFifo.f32 = y - d;
-    GXWGFifo.f32 = -0.03f;
-    GXBegin(0xA8, 7, 2);
-    GXWGFifo.f32 = x + d;
-    GXWGFifo.f32 = y - d;
-    GXWGFifo.f32 = -0.03f;
-    GXWGFifo.f32 = x;
-    GXWGFifo.f32 = y + d;
-    GXWGFifo.f32 = -0.03f;
-    GXBegin(0xA8, 7, 2);
-    GXWGFifo.f32 = x;
-    GXWGFifo.f32 = y + d;
-    GXWGFifo.f32 = -0.03f;
-    GXWGFifo.f32 = x - d;
-    GXWGFifo.f32 = y - d;
-    GXWGFifo.f32 = -0.03f;
-}
-
-static inline void bar_marker2(f32 pos, s32 below, GXColor fill, GXColor line) {
-    f32 y;
-    f32 x;
-    f32 d;
-    option_marker_pos(pos, below, &x, &y, &d);
+    option_marker_pos(below, &x, &y, &d);
     GXSetTevColor(1, fill);
     GXBegin(0x90, 7, 3);
     GXWGFifo.f32 = x - d;
@@ -2773,10 +2716,7 @@ void fn_4_28FC(void) {
 
     option_begin_2d();
 
-    x0 = 64.0f;
-    y0 = 280.0f;
-    x1 = 576.0f;
-    y1 = 320.0f;
+    option_bar_rect(&x0, &y0, &x1, &y1);
     bar_panel(x0, y0, x1, y1, c2, c0);
 
     fn_4_2700(4, c1, c4, lbl_4_bss_1C.y, lbl_4_bss_1C.x);
@@ -2786,7 +2726,7 @@ void fn_4_28FC(void) {
     fn_4_2394(lbl_4_data_D6C[lbl_801A66B4], 1, 4, c0, c2, lbl_4_bss_58);
 
     value = fn_1_1ACC(lbl_4_bss_58, &lbl_4_bss_18.x, &lbl_4_bss_1C.x);
-    bar_marker2(1.28f * value, 1, c5, c1);
+    bar_marker(1.28f * value, 1, c5, c1);
     fn_4_2394(lbl_4_data_DA0[lbl_801A66B4], 0, 4, c0, c2, value);
 
     option_end_2d();
