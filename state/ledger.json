@@ -39325,7 +39325,7 @@
   {
    "symbol": "__destroy_global_chain",
    "module": "main",
-   "unit": "dol/__destroy_global_chain.c",
+   "unit": "dol/runtime/global_destructor_chain.c",
    "addr": 2147981084,
    "size": 72,
    "status": "matched",

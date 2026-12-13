@@ -495,7 +495,7 @@ dol/av/avcopy.c:
 	.text       start:0x800791A4 end:0x80079654 align:4
 	.sbss       start:0x801A6DB0 end:0x801A6DC0 align:8
 
-dol/__destroy_global_chain.c:
+dol/runtime/global_destructor_chain.c:
 	.text       start:0x8007971C end:0x80079764 align:4
 	.dtors      start:0x8008FF20 end:0x8008FF24 align:4
 	.sbss       start:0x801A6DC0 end:0x801A6DC8 align:32

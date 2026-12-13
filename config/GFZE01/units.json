@@ -1020,7 +1020,7 @@
   },
   {
     "module": "main",
-    "source": "dol/__destroy_global_chain.c",
+    "source": "dol/runtime/global_destructor_chain.c",
     "symbols": [
       "__destroy_global_chain",
       "__global_destructor_chain"
