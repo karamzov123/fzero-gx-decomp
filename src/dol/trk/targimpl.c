@@ -1061,28 +1061,3 @@ DSError TRKValidMemory32(const void *addr, size_t length, ValidMemoryOptions rea
     return err;
 }
 #pragma auto_inline reset
-
-asm void TRKAccessFile(void) {
-    nofralloc
-    twi 31, r0, 0x0
-    blr
-}
-
-asm void TRKOpenFile(void) {
-    nofralloc
-    twi 31, r0, 0x0
-    blr
-}
-
-asm void TRKCloseFile(void) {
-    nofralloc
-    twi 31, r0, 0x0
-    blr
-}
-
-asm void TRKPositionFile(void) {
-    nofralloc
-    twi 31, r0, 0x0
-    blr
-}
-

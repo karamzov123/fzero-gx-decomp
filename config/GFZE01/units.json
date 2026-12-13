@@ -6586,11 +6586,7 @@
       "TRKTargetAccessDefault",
       "TRKTargetReadInstruction",
       "TRKTargetAccessMemory",
-      "TRKValidMemory32",
-      "TRKAccessFile",
-      "TRKOpenFile",
-      "TRKCloseFile",
-      "TRKPositionFile"
+      "TRKValidMemory32"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -6606,6 +6602,21 @@
       "on"
     ],
     "collapsed": true
+  },
+  {
+    "module": "main",
+    "source": "dol/trk/targsupp.c",
+    "symbols": [
+      "TRKAccessFile",
+      "TRKOpenFile",
+      "TRKCloseFile",
+      "TRKPositionFile"
+    ],
+    "status": "matching",
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
+    "mw_version": null,
+    "extra_cflags": [],
+    "asm": true
   },
   {
     "module": "main",
