@@ -73,7 +73,7 @@
       },
       {
         "declaration": "EXIControl Ecb[3]",
-        "path": "src/dol/SetExiInterruptMask.c"
+        "path": "src/dol/exi/EXIBios.c"
       },
       {
         "declaration": "EXIControl Ecb[3]",

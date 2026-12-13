@@ -12346,7 +12346,7 @@
   {
    "symbol": "SetExiInterruptMask",
    "module": "main",
-   "unit": "dol/SetExiInterruptMask.c",
+   "unit": "dol/exi/EXIBios.c",
    "addr": 2147564168,
    "size": 244,
    "status": "matched",
@@ -12363,7 +12363,7 @@
   {
    "symbol": "EXIImm",
    "module": "main",
-   "unit": "dol/SetExiInterruptMask.c",
+   "unit": "dol/exi/EXIBios.c",
    "addr": 2147564412,
    "size": 604,
    "status": "matched",
@@ -12380,7 +12380,7 @@
   {
    "symbol": "EXIImmEx",
    "module": "main",
-   "unit": "dol/SetExiInterruptMask.c",
+   "unit": "dol/exi/EXIBios.c",
    "addr": 2147565016,
    "size": 160,
    "status": "matched",
@@ -12397,7 +12397,7 @@
   {
    "symbol": "EXIDma",
    "module": "main",
-   "unit": "dol/SetExiInterruptMask.c",
+   "unit": "dol/exi/EXIBios.c",
    "addr": 2147565176,
    "size": 236,
    "status": "matched",
@@ -12414,7 +12414,7 @@
   {
    "symbol": "EXISync",
    "module": "main",
-   "unit": "dol/SetExiInterruptMask.c",
+   "unit": "dol/exi/EXIBios.c",
    "addr": 2147565412,
    "size": 588,
    "status": "matched",
@@ -12431,7 +12431,7 @@
   {
    "symbol": "EXIClearInterrupts",
    "module": "main",
-   "unit": "dol/SetExiInterruptMask.c",
+   "unit": "dol/exi/EXIBios.c",
    "addr": 2147566000,
    "size": 72,
    "status": "matched",
@@ -12448,7 +12448,7 @@
   {
    "symbol": "EXISetExiCallback",
    "module": "main",
-   "unit": "dol/SetExiInterruptMask.c",
+   "unit": "dol/exi/EXIBios.c",
    "addr": 2147566072,
    "size": 124,
    "status": "matched",
@@ -12465,7 +12465,7 @@
   {
    "symbol": "__EXIProbe",
    "module": "main",
-   "unit": "dol/SetExiInterruptMask.c",
+   "unit": "dol/exi/EXIBios.c",
    "addr": 2147566196,
    "size": 372,
    "status": "matched",
@@ -12482,7 +12482,7 @@
   {
    "symbol": "EXIProbe",
    "module": "main",
-   "unit": "dol/SetExiInterruptMask.c",
+   "unit": "dol/exi/EXIBios.c",
    "addr": 2147566568,
    "size": 128,
    "status": "matched",
@@ -12499,7 +12499,7 @@
   {
    "symbol": "EXIProbeEx",
    "module": "main",
-   "unit": "dol/SetExiInterruptMask.c",
+   "unit": "dol/exi/EXIBios.c",
    "addr": 2147566696,
    "size": 180,
    "status": "matched",
@@ -12516,7 +12516,7 @@
   {
    "symbol": "EXIAttach",
    "module": "main",
-   "unit": "dol/SetExiInterruptMask.c",
+   "unit": "dol/exi/EXIBios.c",
    "addr": 2147566876,
    "size": 268,
    "status": "matched",
@@ -12533,7 +12533,7 @@
   {
    "symbol": "EXIDetach",
    "module": "main",
-   "unit": "dol/SetExiInterruptMask.c",
+   "unit": "dol/exi/EXIBios.c",
    "addr": 2147567144,
    "size": 188,
    "status": "matched",
@@ -12550,7 +12550,7 @@
   {
    "symbol": "EXISelect",
    "module": "main",
-   "unit": "dol/SetExiInterruptMask.c",
+   "unit": "dol/exi/EXIBios.c",
    "addr": 2147567332,
    "size": 300,
    "status": "matched",
@@ -12567,7 +12567,7 @@
   {
    "symbol": "EXIDeselect",
    "module": "main",
-   "unit": "dol/SetExiInterruptMask.c",
+   "unit": "dol/exi/EXIBios.c",
    "addr": 2147567632,
    "size": 272,
    "status": "matched",
@@ -12584,7 +12584,7 @@
   {
    "symbol": "EXIIntrruptHandler",
    "module": "main",
-   "unit": "dol/SetExiInterruptMask.c",
+   "unit": "dol/exi/EXIBios.c",
    "addr": 2147567904,
    "size": 200,
    "status": "matched",
@@ -12601,7 +12601,7 @@
   {
    "symbol": "TCIntrruptHandler",
    "module": "main",
-   "unit": "dol/SetExiInterruptMask.c",
+   "unit": "dol/exi/EXIBios.c",
    "addr": 2147568104,
    "size": 536,
    "status": "matched",
@@ -12618,7 +12618,7 @@
   {
    "symbol": "EXTIntrruptHandler",
    "module": "main",
-   "unit": "dol/SetExiInterruptMask.c",
+   "unit": "dol/exi/EXIBios.c",
    "addr": 2147568640,
    "size": 208,
    "status": "matched",
@@ -12635,7 +12635,7 @@
   {
    "symbol": "EXIInit",
    "module": "main",
-   "unit": "dol/SetExiInterruptMask.c",
+   "unit": "dol/exi/EXIBios.c",
    "addr": 2147568848,
    "size": 468,
    "status": "matched",
@@ -12652,7 +12652,7 @@
   {
    "symbol": "EXILock",
    "module": "main",
-   "unit": "dol/SetExiInterruptMask.c",
+   "unit": "dol/exi/EXIBios.c",
    "addr": 2147569316,
    "size": 244,
    "status": "matched",
@@ -12669,7 +12669,7 @@
   {
    "symbol": "EXIUnlock",
    "module": "main",
-   "unit": "dol/SetExiInterruptMask.c",
+   "unit": "dol/exi/EXIBios.c",
    "addr": 2147569560,
    "size": 220,
    "status": "matched",
@@ -12686,7 +12686,7 @@
   {
    "symbol": "EXIGetState",
    "module": "main",
-   "unit": "dol/SetExiInterruptMask.c",
+   "unit": "dol/exi/EXIBios.c",
    "addr": 2147569780,
    "size": 24,
    "status": "matched",
@@ -12703,7 +12703,7 @@
   {
    "symbol": "UnlockedHandler",
    "module": "main",
-   "unit": "dol/SetExiInterruptMask.c",
+   "unit": "dol/exi/EXIBios.c",
    "addr": 2147569804,
    "size": 40,
    "status": "matched",
@@ -12720,7 +12720,7 @@
   {
    "symbol": "EXIGetID",
    "module": "main",
-   "unit": "dol/SetExiInterruptMask.c",
+   "unit": "dol/exi/EXIBios.c",
    "addr": 2147569844,
    "size": 944,
    "status": "matched",

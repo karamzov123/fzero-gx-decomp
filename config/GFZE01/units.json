@@ -860,7 +860,7 @@
   },
   {
     "module": "main",
-    "source": "dol/SetExiInterruptMask.c",
+    "source": "dol/exi/EXIBios.c",
     "symbols": [
       "SetExiInterruptMask",
       "EXIImm",

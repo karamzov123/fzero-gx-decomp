@@ -715,7 +715,7 @@ dol/runtime/__ppc_eabi_init.c:
 	.init       start:0x80003400 end:0x80003458 align:4
 	.text       start:0x80011888 end:0x8001191C align:4
 
-dol/SetExiInterruptMask.c:
+dol/exi/EXIBios.c:
 	.text       start:0x80013A88 end:0x80015464 align:4
 	.data       start:0x80123D00 end:0x80123E10 align:8
 	.bss        start:0x8015CCB0 end:0x8015CD70 align:8
