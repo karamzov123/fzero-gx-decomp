@@ -6992,7 +6992,10 @@
       }
     },
     "mw_version": "GC/2.5",
-    "extra_cflags": []
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ]
   },
   {
     "module": "main_rel",
