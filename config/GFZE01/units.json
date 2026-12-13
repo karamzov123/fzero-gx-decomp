@@ -605,7 +605,7 @@
   },
   {
     "module": "main",
-    "source": "dol/AMC_IsStub.c",
+    "source": "dol/amcstubs/AmcExi2Stubs.c",
     "symbols": [
       "AMC_IsStub"
     ],

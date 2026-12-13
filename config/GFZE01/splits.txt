@@ -534,7 +534,7 @@ dol/trk/MWTrace.c:
 dol/trk/MWCriticalSection_gc.c:
 	.text       start:0x8008E718 end:0x8008E770 align:4
 
-dol/AMC_IsStub.c:
+dol/amcstubs/AmcExi2Stubs.c:
 	.text       start:0x8008FED4 end:0x8008FEDC align:4
 
 dol/Hu_IsStub.c:

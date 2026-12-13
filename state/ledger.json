@@ -44986,7 +44986,7 @@
   {
    "symbol": "AMC_IsStub",
    "module": "main",
-   "unit": "dol/AMC_IsStub.c",
+   "unit": "dol/amcstubs/AmcExi2Stubs.c",
    "addr": 2148073172,
    "size": 8,
    "status": "matched",
