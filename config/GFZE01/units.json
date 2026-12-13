@@ -1473,8 +1473,6 @@
       "0",
       "-sdata2",
       "0",
-      "-use_lmw_stmw",
-      "off",
       "-str",
       "readonly"
     ]
@@ -1624,8 +1622,6 @@
       "8",
       "-use_lmw_stmw",
       "on",
-      "-inline",
-      "on,noauto",
       "-str",
       "readonly"
     ],
