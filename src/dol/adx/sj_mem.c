@@ -35,7 +35,7 @@ u32 SJMEM_IsGetChunk(u32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
 
 typedef struct SJCK {
     unsigned char *data;
-    int len;
+    s32 len;
 } SJCK;
 
 typedef struct SJ SJ;
@@ -72,7 +72,7 @@ typedef struct SJMemory {
     const SJInterface *interface;
     int used;
     const SJMemoryUuid *uuid;
-    int available;
+    s32 available;
     int read_position;
     u8 *buffer;
     int buffer_size;
@@ -81,49 +81,43 @@ typedef struct SJMemory {
 } SJMemory;
 
 
-/* WARNING: compiler-diff device, not original code: opt_dead_assignments off keeps the chunk->len load ahead of read_position (retail lwz 4(r30) first); without it 4 diff lines (two loads swapped); no spelling tried (-len + pos, pos -= len, local len, direct) reorders them */
-#pragma opt_dead_assignments off
-u32 SJMEM_UngetChunk(SJ *sj, int channel, SJCK *chunk) {
-    int chunk_len;
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+
+void SJMEM_UngetChunk(SJ *sj, int channel, SJCK *chunk) {
     int position;
     int clamped_position;
     int data_position;
     SJMemory *memory;
 
     memory = (SJMemory *)sj;
-    if (chunk->len > 0) {
-        if (chunk->data == 0) {
-            return (u32)memory;
-        }
-        SJCRS_Lock();
-        if (channel == 0) {
-            if (memory->error_callback != 0) {
-                memory->error_callback(memory->error_object, -3);
-            }
-        } else if (channel == 1) {
-            chunk_len = chunk->len;
-            position = memory->read_position;
-            position = position - chunk_len;
-            clamped_position = position > 0 ? position : 0;
-            memory->read_position = clamped_position;
-            position = memory->available + chunk->len;
-            memory->available = memory->buffer_size < position ? memory->buffer_size : position;
-            data_position = chunk->data - memory->buffer;
-            if (clamped_position != data_position && memory->error_callback != 0) {
-                memory->error_callback(memory->error_object, -3);
-            }
-        } else {
-            chunk->len = 0;
-            chunk->data = 0;
-            if (memory->error_callback != 0) {
-                memory->error_callback(memory->error_object, -3);
-            }
-        }
-        return SJCRS_Unlock();
+    if (chunk->len <= 0 || chunk->data == 0) {
+        return;
     }
-    return (u32)memory;
+    SJCRS_Lock();
+    if (channel == 0) {
+        if (memory->error_callback != 0) {
+            memory->error_callback(memory->error_object, -3);
+        }
+    } else if (channel == 1) {
+        clamped_position = MAX(memory->read_position - chunk->len, 0);
+        memory->read_position = clamped_position;
+
+        position = memory->available + chunk->len;
+        memory->available = memory->buffer_size < position ? memory->buffer_size : position;
+
+        data_position = chunk->data - memory->buffer;
+        if (clamped_position != data_position && memory->error_callback != 0) {
+            memory->error_callback(memory->error_object, -3);
+        }
+    } else {
+        chunk->len = 0;
+        chunk->data = 0;
+        if (memory->error_callback != 0) {
+            memory->error_callback(memory->error_object, -3);
+        }
+    }
+    SJCRS_Unlock();
 }
-#pragma opt_dead_assignments reset
 
 typedef u32 (*fn_8005795C_Fn0)(u32, u32);
 struct fn_8005795C_Arg2 {
@@ -266,7 +260,7 @@ static SJInterface sjmem_vtbl = {
     (const void *(*)(SJ *))SJMEM_GetUuid,
     (void (*)(SJ *))SJMEM_Reset,
     (void (*)(SJ *, int, int, SJCK *))SJMEM_GetChunk,
-    (void (*)(SJ *, int, SJCK *))SJMEM_UngetChunk,
+    SJMEM_UngetChunk,
     (void (*)(SJ *, int, SJCK *))SJMEM_PutChunk,
     (int (*)(SJ *, int))SJMEM_GetNumData,
     (int (*)(SJ *, int, int, int *))SJMEM_IsGetChunk,
