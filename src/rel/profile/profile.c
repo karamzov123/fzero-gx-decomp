@@ -2702,13 +2702,10 @@ s16 fn_16_E20(void) {
 #include "rel/profile/data/lbl_16_bss_B0B8.h"
 #include "rel/profile/profile_state.h"
 
-/* held view of the state block (keeps the address a variable, not a constant) */
-/* WARNING: compiler-diff device, not original code: one-field carrier type; plain struct ProfileState * locals give 521 diff lines */
-struct ProfileStateRef { struct ProfileState *p; };
-struct fn_16_1038_Entry {
+struct Entry {
     u8 pad0[0x324]; s32 handle; u8 pad328[0x10]; void *objects[5][3]; u8 pad374[8]; u32 items[49];
 };
-struct fn_16_1038_Params { s16 a, b; u32 c; u8 d; u8 pad[23]; };
+struct Params { s16 a, b; u32 c; u8 d; u8 pad[23]; };
 struct Panel { u8 pad0[0xA8]; f32 depth; };
 
 
@@ -2772,10 +2769,6 @@ static void profile_layout_rodata_30(volatile f32 *o) { /* volatile keeps every 
     o[0] = 1.0f;
 }
 
-/* WARNING: compiler-diff device, not original code: 570 diff lines without it */
-#pragma opt_common_subs off
-/* WARNING: compiler-diff device, not original code: 245 diff lines without it */
-#pragma opt_propagation off
 /* Ending-movie path setup. Defined ahead of fn_16_1038 in the original: its three string
  * literals precede "DriverProfileDisp" in retail .data, and fn_16_14D4 inlines it. */
 extern char lbl_1_bss_198[];
@@ -2789,114 +2782,88 @@ static void profile_ending_movie(struct ProfileState *state) {
     strcpy(lbl_1_bss_198 + 0x80, "end");
 }
 
-void fn_16_1038(void) {
-    s16 index2;
-    struct ProfileStateRef state7;
-    struct ProfileStateRef state6;
-    s16 i;
-    struct ProfileStateRef state5;
-    struct ProfileStateRef p;
-    struct ProfileStateRef state3;
-    s16 j;
-    s32 offset;
+/* loads machine index into its table entry and draws it once with its default parameters */
+static inline void profileLoadMachine(s16 index) {
+    /* only the handle store goes through this local: retail recomputes the entry address for it */
+    struct Entry *machines = (struct Entry *)lbl_16_bss_220;
+    struct Params params;
+
+    machines[index].handle = (s16)fn_1_80CC4(index, 0, 0, &((struct Entry *)lbl_16_bss_220)[index]);
+    fn_80008BEC(&params, 0, sizeof(params));
+    params.b = index;
+    params.c = 0;
+    params.d = 15;
+    params.a = index;
+    fn_1_12AB38(lbl_16_data_82D24);
+    fn_1_80270(&params, &((struct Entry *)lbl_16_bss_220)[index]);
+    fn_1_12AB38(lbl_16_data_82D30);
+}
+
+/* frees the last pilot's portrait and machine pictures and starts loading those of pilot index */
+static inline void profileLoadPictures(s16 index) {
     s32 count;
-    struct fn_16_1038_Entry *entry;
-    struct ProfileStateRef state2;
-    struct ProfileStateRef state4;
-    struct ProfileStateRef state;
-    /* WARNING: compiler-diff device, not original code: one-field carrier; plain s16 index gives 20 diff lines */
-    struct { s16 value; } index;
-    s16 key;
-    struct fn_16_1038_Params params;
+    s16 i;
+    s16 j;
+
+    count = fn_1_12CB04(index);
+    if (lbl_1_bss_8B614.subs[0].id != -1) {
+        fn_1_46838(lbl_1_bss_8B614.subs[0].id);
+    }
+    for (i = 0; i < 2; i++) {
+        if (lbl_1_bss_8B614.subs[i + 1].id != -1) {
+            fn_1_46838(lbl_1_bss_8B614.subs[i + 1].id);
+        }
+    }
+    if (lbl_1_bss_8B614.cursor != -1) {
+        fn_1_46838(lbl_1_bss_8B614.cursor);
+    }
+    lbl_1_bss_8B614.busy = 0;
+    lbl_1_bss_8B614.subs[0].id = fn_1_465D0(lbl_1_bss_8B614.subs[0].handle = fn_1_12D254(fn_1_12C930(index), lbl_1_bss_8B614.unk_5Cs), 1);
+    for (j = 0; j < (s16)count; j++) {
+        lbl_1_bss_8B614.subs[j + 1].handle = fn_1_12D254(fn_1_12CCB0(index, j), lbl_1_bss_8B614.unk_5Cs);
+        lbl_1_bss_8B614.subs[j + 1].id = fn_1_465D0(lbl_1_bss_8B614.subs[j + 1].handle, 1);
+    }
+    lbl_1_bss_8B614.busy = 1;
+    lbl_1_bss_8B614.cursor = fn_1_46B44(lbl_1_bss_8B614.unk_64u, lbl_1_bss_8B614.unk_68);
+}
+
+void fn_16_1038(void) {
+    /* the model columns of the machine table, one table entry apart */
+    void *(*objects)[sizeof(struct Entry) / sizeof(void *)];
     char buf[2048];
 
-    
     fn_1_49410();
     fn_1_495B0(0x80000000);
     fn_1_4965C(2);
     fn_1_4955C(0.625f, 0.625f);
-    state.p = &lbl_1_bss_8B614;
-    switch (state.p->unk_A) {
+    switch (lbl_1_bss_8B614.unk_A) {
     case 0:
         fn_1_49590(0.5f);
         break;
     case 5:
         break;
     }
-    if (state.p->unk_A == 5) {
-        fn_1_4D784(0, 0, 1, 0xE4, buf, lbl_16_bss_4[lbl_1_bss_8B614.unk_C] + (state.p->unk_A << 11));
+    if (lbl_1_bss_8B614.unk_A == 5) {
+        fn_1_4D784(0, 0, 1, 0xE4, buf, lbl_16_bss_4[lbl_1_bss_8B614.unk_C] + (lbl_1_bss_8B614.unk_A << 11));
     } else {
-        fn_1_4D784(1, 0, 1, 0xE4, buf, lbl_16_bss_4[lbl_1_bss_8B614.unk_C] + (state.p->unk_A << 11));
+        fn_1_4D784(1, 0, 1, 0xE4, buf, lbl_16_bss_4[lbl_1_bss_8B614.unk_C] + (lbl_1_bss_8B614.unk_A << 11));
     }
-    state2.p = &lbl_1_bss_8B614;
-    strcpy(lbl_16_bss_B0B8.biographies[state2.p->unk_C][state.p->unk_A], buf);
+    strcpy(lbl_16_bss_B0B8.biographies[lbl_1_bss_8B614.unk_C][lbl_1_bss_8B614.unk_A], buf);
     lbl_1_bss_8B614.unk_E = 0;
-    lbl_16_bss_860B8[0] = fn_1_4B16C((s32)lbl_16_bss_B0B8.biographies[state2.p->unk_C][state.p->unk_A]);
-    index.value = state2.p->unk_C;
-    count = fn_1_12CB04(index.value);
-    state3.p = &lbl_1_bss_8B614;
-    if (state3.p->subs[0].id != -1) {
-        fn_1_46838(state3.p->subs[0].id);
-    }
-    /* walk the per-slot records, sizeof(struct ProfileSub) apart */
-    state4.p = &lbl_1_bss_8B614;
-    {
-        struct ProfileState *walk = state4.p;
-        for (i = 0; i < 2; i++) {
-            if (walk->subs[1].id != -1) {
-                fn_1_46838(walk->subs[1].id);
-            }
-            walk = (struct ProfileState *)((u8 *)walk + sizeof(struct ProfileSub));
-        }
-    }
-    state5.p = &lbl_1_bss_8B614;
-    if (state5.p->cursor != -1) {
-        fn_1_46838(state5.p->cursor);
-    }
-    state6.p = &lbl_1_bss_8B614;
-    state6.p->busy = 0;
-    key = fn_1_12C930(index.value);
-    state7.p = &lbl_1_bss_8B614;
-    state3.p->subs[0].id = fn_1_465D0(lbl_1_bss_8B614.subs[0].handle = fn_1_12D254(key, state7.p->unk_5Cs), 1);
-    for (j = 0; j < (s16)count; j++) {
-        state4.p->subs[1].handle = fn_1_12D254(fn_1_12CCB0(index.value, j), state7.p->unk_5Cs);
-        state4.p->subs[1].id = fn_1_465D0(state4.p->subs[1].handle, 1);
-        state4.p = (struct ProfileState *)((u8 *)state4.p + sizeof(struct ProfileSub));
-    }
-    state6.p->busy = 1;
-    state5.p->cursor = fn_1_46B44(lbl_1_bss_8B614.unk_64u, lbl_1_bss_8B614.unk_68);
+    lbl_16_bss_860B8[0] = fn_1_4B16C((s32)lbl_16_bss_B0B8.biographies[lbl_1_bss_8B614.unk_C][lbl_1_bss_8B614.unk_A]);
+    profileLoadPictures(lbl_1_bss_8B614.unk_C);
 
     fn_1_435C(lbl_16_bss_150);
     fn_1_4A00(1, 15, lbl_16_bss_150);
     lbl_16_bss_B0B4 = 0;
     lbl_16_data_82B00 = fn_1_3F8C("DriverProfileDisp", fn_16_6508, NULL, 8);
-    index2 = state2.p->unk_C;
     lbl_16_bss_21C = -1;
-    offset = index2 * 0x440;
-    entry = (struct fn_16_1038_Entry *)(lbl_16_bss_220 + offset);
-    ((struct fn_16_1038_Entry *)(lbl_16_bss_220 + offset))->handle = (s16)fn_1_80CC4(index2, 0, 0, entry);
-    fn_80008BEC(&params, 0, 32);
-    params.b = index2;
-    params.c = 0;
-    params.d = 15;
-    params.a = index2;
-    fn_1_12AB38(lbl_16_data_82D24);
-    fn_1_80270(&params, entry);
-    fn_1_12AB38(lbl_16_data_82D30);
-    {
-        struct ProfileState *second = (struct ProfileState *)&lbl_1_bss_8B614;
-        s32 off = state2.p->unk_C * 0x440;
-        u8 *objects = lbl_16_bss_220 + 0x338;
-        s32 slot = state7.p->unk_5Cs;
-        void *model = *(void **)(objects + off + slot * 12);
-        u32 item = ((struct fn_16_1038_Entry *)(lbl_16_bss_220 + off))->items[second->unk_30];
-        fn_800713E0(model, item);
-        fn_1_8019C(*(void **)(objects + state2.p->unk_C * 0x440 + state7.p->unk_5Cs * 12));
-    }
-    {
-        s32 *handles = (s32 *)lbl_16_data_82B54;
-        fn_1_47F74(handles[state2.p->unk_C]);
-    }
+    profileLoadMachine(lbl_1_bss_8B614.unk_C);
+    objects = (void *(*)[sizeof(struct Entry) / sizeof(void *)])(lbl_16_bss_220 + 0x338);
+    fn_800713E0(objects[lbl_1_bss_8B614.unk_C][lbl_1_bss_8B614.unk_5Cs * 3],
+                ((struct Entry *)lbl_16_bss_220)[lbl_1_bss_8B614.unk_C].items[lbl_1_bss_8B614.unk_30]);
+    fn_1_8019C(objects[lbl_1_bss_8B614.unk_C][lbl_1_bss_8B614.unk_5Cs * 3]);
+    fn_1_47F74(lbl_16_data_82B54[lbl_1_bss_8B614.unk_C]);
     lbl_1_bss_8B614.unk_10 = 0.5f;
     lbl_1_bss_8B614.unk_14 = -4.5f;
     lbl_1_bss_8B614.unk_18 = -17.5f;
@@ -2919,11 +2886,9 @@ void fn_16_1038(void) {
     lbl_1_bss_8B614.unk_52 = 0;
     lbl_1_bss_8B614.unk_54 = 15;
     if (lbl_1_bss_966 != 0xC1) {
-        fn_1_A1964((u8)state2.p->unk_C);
+        fn_1_A1964((u8)lbl_1_bss_8B614.unk_C);
     }
 }
-#pragma opt_propagation reset
-#pragma opt_common_subs reset
 /* fzgx:end fn_16_1038 */
 
 /* fzgx:begin fn_16_14D4 */
@@ -3303,10 +3268,6 @@ s32 fn_16_1A24(void) {
 #include "rel/profile/profile_modes.h"
 
 /* --- rel/profile/fn_16_1D18.c --- */
-struct Entry {
-u8 pad0[0x324]; s32 handle; u8 pad328[0x10]; void *objects[5][3]; u8 pad374[8]; u32 items[49];
-};
-struct Params { s16 a,b; u32 c; u8 d; u8 pad[23]; };
 extern u32 lbl_16_bss_B0B4;
 extern s32 lbl_16_bss_21C;
 extern void fn_16_6B24(void *context);
@@ -3317,23 +3278,6 @@ extern void fn_1_80270(void *,void *);
 extern void fn_800713E0(void *,u32);
 extern void fn_1_8019C(void *);
 extern void fn_1_47F74(s32);
-/* loads machine index into its table entry and draws it once with its default parameters */
-static inline void profileLoadMachine(s16 index) {
-    struct Entry *machines = (struct Entry *)lbl_16_bss_220;
-    struct Entry *entry;
-    struct Params params;
-
-    entry = &((struct Entry *)lbl_16_bss_220)[index];
-    machines[index].handle = (s16)fn_1_80CC4(index, 0, 0, entry);
-    fn_80008BEC(&params, 0, sizeof(params));
-    params.b = index;
-    params.c = 0;
-    params.d = 15;
-    params.a = index;
-    fn_1_12AB38(lbl_16_data_82D24);
-    fn_1_80270(&params, entry);
-    fn_1_12AB38(lbl_16_data_82D30);
-}
 
 void fn_16_1D18(void) {
     struct ProfileState *state;
