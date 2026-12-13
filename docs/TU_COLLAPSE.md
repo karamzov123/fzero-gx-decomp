@@ -2015,7 +2015,7 @@ Verification:
 
 Uncertain:
 - Original filenames for `spline_b.c` and `rumble.c` are not proven by retail filename strings (`"RumbleMain"` is a task name in `game.c`).
-- `fn_1_F5458`'s existing `f64 lab_t3` device in `spline.c` and the two new coupled-order stubs (`spline_b_order_F5D94`, `spline_b_order_F65A0`) in `spline_b.c` remain open for natural-C recovery.
+- `fn_1_F5458`'s existing `f64 lab_t3` device in `spline.c` and the coupled-order stub `spline_b_order_F5D94` in `spline_b.c` remain open for natural-C recovery. `spline_b_order_F65A0` is recovered: both clamps are a `CLAMP` macro over the whole expression, which creates the limits before the expression's own literals.
 - `spline_c.c` remains open for boundary review, data ownership, and collapse.
 
 ### `custom_memcard.c` takes its retail boundary from `archive.c` and builds whole
