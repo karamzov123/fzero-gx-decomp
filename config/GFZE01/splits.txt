@@ -351,7 +351,7 @@ dol/adx/adx_fsvr.c:
 	.text       start:0x80047608 end:0x8004768C align:4
 	.bss        start:0x8017B158 end:0x8017B160 align:4
 
-dol/ADXT_InsertHdrSfa.c:
+dol/adx/adx_insh.c:
 	.text       start:0x8004768C end:0x80047834 align:4
 	.bss        start:0x8017B160 end:0x8017B5A0 align:8
 
