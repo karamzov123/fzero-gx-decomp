@@ -55,12 +55,14 @@
         ".text": [
           "fn_1_E6B28",
           4
-        ]
+        ],
+        ".bss": "rgn_lbl_1_bss_7B140"
       }
     },
     "split_next_for": {
       "GFZJ01": {
-        ".text": "0x000E6B48"
+        ".text": "0x000E6B48",
+        ".bss": "0x0007B160"
       }
     }
   },
