@@ -10033,12 +10033,24 @@
       "fn_1_14A008"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/2.5",
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ]
+    ],
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "0x14A87C",
+        ".rodata": "lbl_1_rodata_9828",
+        ".data": "lbl_1_data_42878"
+      },
+      "GFZJ01": {
+        ".text": "fn_1_14A00C",
+        ".rodata": "lbl_1_rodata_9828",
+        ".data": "lbl_1_data_42878"
+      }
+    }
   },
   {
     "module": "main_rel",
