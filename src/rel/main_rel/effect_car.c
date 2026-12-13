@@ -1468,15 +1468,6 @@ void fn_1_6A7A4(u32 arg0, void *arg1) {
 }
 #undef CARF
 #undef CARF
-/* WARNING: compiler-diff device, not original code. Creates fn_1_6AF70's new literals (0.93f, 5.0f, 2.0f, 0.05f, 0.08f) in retail pool order: retail orders 0.05f before 0.08f but numbers the 0.08f register first, and no spelling of the timer expression reproduces both (strip_allow.txt). */
-static void effect_car_order_6AF70(f32 *f) {
-    f[0] = 0.93f;
-    f[1] = 5.0f;
-    f[2] = 2.0f;
-    f[3] = 0.05f;
-    f[4] = 0.08f;
-}
-
 static inline f32 fn_1_6AF70_random(void) {
     return fn_1_584AC() / (32767.0f);
 }
@@ -1523,6 +1514,36 @@ static inline f32 fn_1_6AF70_distance(const fn_1_6AF70_Vec *a, const fn_1_6AF70_
     return lbl_8006D0B4(mathutil_sum_of_sq_3(x, y, z));
 }
 
+/* keeps most of the side's movement and removes the part along its contact normal */
+static void fn_1_6AF70_slide(fn_1_6AF70_Vec *dst, const fn_1_6AF70_Vec *move, const fn_1_6AF70_Vec *normal) {
+    f32 dot;
+
+    fn_1_6AF70_scale(dst, move, 0.93f);
+    dot = fn_1_6AF70_dot(dst, normal);
+    fn_1_6AF70_project_sub(dst, normal, dot);
+}
+
+/* distance of two points, at most 5 */
+static f32 fn_1_6AF70_trail_length(const fn_1_6AF70_Vec *a, const fn_1_6AF70_Vec *b) {
+    return fn_1_6AF70_distance(a, b) < 0.0f ? 0.0f : fn_1_6AF70_distance(a, b) > 5.0f ? 5.0f : fn_1_6AF70_distance(a, b);
+}
+
+/* number of particles along a trail */
+static void fn_1_6AF70_trail_count(f32 length, s32 *count) {
+    if (length > 4.0f) {
+        *count = 3;
+    } else if (length > 2.0f) {
+        *count = 2;
+    } else {
+        *count = 1;
+    }
+}
+
+/* particle life time in frames */
+static s32 fn_1_6AF70_life(f32 power) {
+    return 60.0f * (0.05f + 0.08f * (power * (fn_1_584AC() / 32767.0f)));
+}
+
 void fn_1_6AF70(u32 arg0, void * arg1) {
     s32 v7;
     u32 v0;
@@ -1547,7 +1568,6 @@ void fn_1_6AF70(u32 arg0, void * arg1) {
     register f32 v32;
     s16 v33;
     u32 v34;
-    f32 v41;
     u32 v43;
     f32 v44;
     f32 v45;
@@ -1562,8 +1582,6 @@ void fn_1_6AF70(u32 arg0, void * arg1) {
     f32 v55;
     u32 v56;
     f32 v57;
-    f32 v67;
-    f32 v69;
     f32 v71;
     f32 v73;
     f32 v74;
@@ -1644,9 +1662,7 @@ outer_loop:
         v34 = lbl_1_bss_38458->unk_8;
         *(u32 *)((u8 *)&loc_5C + 52) = *(u32 *)((u8 *)v34 + EFFECT_MODEL(232, 328));
     }
-    fn_1_6AF70_scale((fn_1_6AF70_Vec *)&loc_5C[18], (const fn_1_6AF70_Vec *)&delta, (0.930000007f));
-    v41 = fn_1_6AF70_dot((const fn_1_6AF70_Vec *)&loc_5C[18], (const fn_1_6AF70_Vec *)(v1 + 56));
-    fn_1_6AF70_project_sub((fn_1_6AF70_Vec *)&loc_5C[18], (const fn_1_6AF70_Vec *)(v1 + 56), v41);
+    fn_1_6AF70_slide((fn_1_6AF70_Vec *)&loc_5C[18], (const fn_1_6AF70_Vec *)&delta, (const fn_1_6AF70_Vec *)(v1 + 56));
     t3 = fn_1_584AC();
     v43 = t3;
     v44 = v43;
@@ -1688,32 +1704,15 @@ outer_loop:
     loc_C = *(u32 *)(v1 + 24);
     loc_1C = v56;
     loc_10 = *(u32 *)(v1 + 28);
-#define SIDE_DISTANCE fn_1_6AF70_distance((const fn_1_6AF70_Vec *)&loc_14, (const fn_1_6AF70_Vec *)&loc_8)
-    v8 = SIDE_DISTANCE < (0.0f) ? (0.0f) :
-         SIDE_DISTANCE > (5.0f) ? (5.0f) : SIDE_DISTANCE;
-#undef SIDE_DISTANCE
+    v8 = fn_1_6AF70_trail_length((const fn_1_6AF70_Vec *)&loc_14, (const fn_1_6AF70_Vec *)&loc_8);
     v9 = v8;
-    if (v8 > (4.0f)) {
-    v10 = 3;
-    } else {
-    if (v8 > (2.0f)) {
-    v10 = 2;
-    } else {
-    v10 = 1;
-    }
-    }
+    fn_1_6AF70_trail_count(v8, &v10);
     v11 = 0;
     goto inner_test; /* Bottom-tested particle-count loop. */
 inner_loop:
     v64 = v9 / v8;
     v65 = ((1.0f)) - v64;
-    v67 = fn_1_6AF70_random();
-    /* reassigned step by step: a single-use local is re-lowered at its use, which
-       would hoist 60 and 0.05 ahead of 0.08 */
-    v69 = (v6 * v67);
-    v69 = v69 * (0.0799999982f);
-    v69 = v69 + (0.0500000007f);
-    *(u32 *)((u8 *)&loc_5C + 16) = (s32)(v69 * (60.0f));
+    *(u32 *)((u8 *)&loc_5C + 16) = fn_1_6AF70_life(v6);
     loc_5C[15] = (*(f32 *)&loc_14 * v64) + (*(f32 *)&loc_8 * v65);
     loc_5C[16] = (*(f32 *)&loc_18 * v64) + (*(f32 *)&loc_C * v65);
     *(u32 *)((u8 *)&loc_5C + 60) = loc_14;
@@ -1785,11 +1784,16 @@ done:
 #undef loc_C
 #undef loc_10
 #undef SIDE_DISTANCE
-/* WARNING: compiler-diff device, not original code. Creates fn_1_6B8A4's new literals (0.9f, (f64)0.3f, 0.2) in retail pool order: retail orders (f64)0.3f before 0.2 but homes 0.2 first, and no spelling reproduces both (strip_allow.txt). */
-static void effect_car_order_6B8A4(f32 *f, f64 *d) {
-    f[0] = 0.9f;
-    d[0] = 0.30000001192092896;
-    d[1] = 0.2;
+/* a power of at most 0.9 */
+static void fn_1_6B8A4_limit(f32 *power) {
+    if (*power > 0.9f) {
+        *power = 0.9f;
+    }
+}
+
+/* particle size */
+static f64 fn_1_6B8A4_size(f32 power) {
+    return 0.3f + 0.2 * (power * (fn_1_584AC() / 32767.0f));
 }
 
 void fn_1_6B8A4(arg0, arg1, arg2)
@@ -1813,12 +1817,10 @@ f32 arg2;
     register f32 v11;
     register f32 v10;
     register f32 v40;
-    f32 v54;
     register f32 v21;
     register f32 v23;
     register f32 v22;
     register f32 v24;
-    f32 v25;
     s16 v26;
     f32 v27;
     register f32 v28;
@@ -1840,7 +1842,6 @@ f32 arg2;
     f32 v49;
     f32 v50;
     f32 v51;
-    f64 v55;
     f32 v56;
     u32 v59;
     EffectParticle loc_50;
@@ -1858,7 +1859,6 @@ f32 arg2;
     u32 t7;
     u32 t9;
     u32 t10;
-    u32 t11;
     u32 t12;
     u32 t13;
     u32 t14;
@@ -1881,11 +1881,8 @@ f32 arg2;
     v23 = *(f32 *)(arg0 + 80);
     MATHUTIL_DOT_3(v24, v21, v22, v23, v21, v22, v23);
     v5 = v24;
+    fn_1_6B8A4_limit(&v5);
     {
-    v25 = 0.9f;
-    if (v5 > v25) {
-    v5 = v25;
-    }
     if (loc_50.owner == 0) {
     t3 = (memset( (void *)(&loc_50), 0, 232));
     v1 = (s32)(t3);
@@ -2003,14 +2000,7 @@ f32 arg2;
     v47 = ((0.1f * v47));
     v47 = ((0.3f + v47));
     loc_50.unk_2C = v47;
-    t11 = fn_1_584AC();
-    v1 = t11;
-    v54 = (u32)(v1 & 0xFFFF);
-    v54 /= 32767.0f;
-    v54 = v5 * v54;
-    v55 = 0.2 * v54;
-    v55 = 0.30000001192092896 + v55;
-    v56 = v55;
+    v56 = fn_1_6B8A4_size(v5);
     loc_50.scale = v56;
     loc_50.pos.x += (v56 * *(f32 *)((u8 *)v2 + 56));
     loc_50.pos.y += (v56 * *(f32 *)((u8 *)v2 + 60));

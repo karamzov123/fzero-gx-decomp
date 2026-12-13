@@ -130,6 +130,8 @@ file from what actually unblocked functions; keep each item one or two lines.
   - unread literals just before a function can be the out-of-line copy of a plain `static` helper that the next
     functions inline. Compare the literals, in order, with the inlined code before writing a placeholder (car.c's
     four literal-order placeholders were a percentage, a clamp, a sign and a course-clearance helper).
+  - if retail's pool has two constants in one order but loads or hoists them in the other, an out-of-line helper copy
+    created them (effect_car.c `60 * (0.05 + 0.08 * k)`): within one function both orders are the same.
   - if `-inline auto` inlines a function that retail calls, the source had more statements: look for a loop, a
     local or an assignment that the current body folds away, not for `-inline on,noauto`.
 - `-inline auto`: small `static` functions in the same file are inlined into
