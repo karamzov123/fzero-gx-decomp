@@ -737,9 +737,6 @@ void fn_1_15E260(s32 index) {
 }
 
 
-
-
-
 void fn_1_15E27C(void) {
     s32 i;
 
@@ -788,13 +785,6 @@ void fn_1_15E434(u32 value) {
 }
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-
-
-
-
-
-
-
 
 
 void fn_1_15E44C(void) {
@@ -874,11 +864,26 @@ void fn_1_15E764(s32 index, void *arg) {
     lbl_1_bss_8FDA8[index].unk_A = 0xff;
 }
 
-/* WARNING: compiler-diff device, not original code: layout stub. Retail .rodata 0xDE54..0xDE64 (150.0f,
-   0.125f, the unsigned int-to-float bias) precedes fn_1_15E7F4's templates though only fn_1_15EFEC's second
-   banner uses them: most likely a stripped static helper (the banner fade) defined here. */
-static void bg_win_c_layout_rodata_DE54(u8 t, f32 *out) {
-    out[0] = 150.0f + 0.125f * t;
+
+/* REVIEW NOTE: bg_win_banner_init, bg_win_banner_open and bg_win_draw_split_time are inferred. Retail inlines them into
+   fn_1_15EFEC; their literals stay where their bodies are, ahead of fn_1_15E7F4's and fn_1_15EC40's. */
+static void bg_win_banner_init(FontDrawPacket *packet, s32 index, u32 image, f32 z) {
+    *packet = lbl_1_rodata_26F8;
+    packet->x = fn_1_519FC(320.0f);
+    packet->y = fn_1_51AC0(150.0f);
+    packet->z = z;
+    packet->image = image;
+    packet->flags = 0x400000A;
+    packet->vertex_callback = (void (*)(const FontDrawPacket *, FontVertex *))fn_1_15C4EC;
+    *(f32 *)((u8 *)packet + 84) = (f32)index;
+}
+
+static void bg_win_banner_open(FontDrawPacket *packet, u8 time) {
+    f32 rate = time / 8.0f;
+
+    packet->alpha = rate;
+    packet->scale_y *= rate;
+    packet->scale_x *= 3.0f - 1.5f * rate;
 }
 
 void fn_1_15E7F4(void *arg0, s32 arg1) {
@@ -988,32 +993,29 @@ void fn_1_15E7F4(void *arg0, s32 arg1) {
 }
 
 
+static void bg_win_draw_split_time(BgWinPlayer *player) {
+    f32 fade;
+    f32 alpha;
+    u8 time = player->unk_3;
+    u32 value;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* WARNING: compiler-diff device, not original code: layout stub. Retail .rodata 0xDEC8 (15.0f), 0xDECC
-   (300.0f) and .data 0x4C9A0 ("%02d<%02d=%03d") precede fn_1_15EC40's literals though only fn_1_15EFEC's
-   time display uses them: most likely a stripped static helper (the time display) defined here. */
-static void bg_win_c_layout_rodata_DEC8(f32 *out, f32 x) {
-    out[0] = x / 15.0f;
-    out[1] = x + 300.0f;
-    fn_1_4AE0C("%02d<%02d=%03d");
+    if (time > 75) {
+        fade = (90 - time) / 15.0f;
+        alpha = 0.5f * fade;
+    } else if (time < 15) {
+        fade = time / 15.0f;
+        alpha = 0.5f * fade;
+    } else {
+        alpha = 0.5f;
+        fade = 1.0f;
+    }
+    fn_1_494DC(10);
+    fn_1_495B0(0x80000000);
+    fn_1_4955C(fade * (fn_1_58C4() == 1 ? 1.0f : 0.8f), fn_1_58C4() == 1 ? 1.0f : 0.8f);
+    fn_1_495A0(alpha);
+    fn_1_496FC(fn_1_519FC(320.0f), fn_1_51AC0(300.0f));
+    value = player->unk_4;
+    fn_1_4AE0C("%02d<%02d=%03d", (value >> 20) & 255, (value >> 12) & 255, value & 4095);
 }
 
 static inline u32 time_difference(u32 a, u32 b) {
@@ -1115,14 +1117,11 @@ void fn_1_15EFEC(s32 arg0) {
  BgWinPlayer *player;
  s32 index;
  u32 v2;
- f32 v9,v10,v12,v14,v15,v16,v17,v23,v24,v25,v26,v29,v30,v31,v32,v39,v46;
- f32 v35;
+ f32 v9,v10,v12,v23,v24,v25,v26;
  f32 v34;
- f32 sy;
  u8 v11,v27,v33;
  s32 v13,v28;
- f32 t10,t11,t21,t30;
- u32 v40;
+ f32 t10,t11,t21;
  FontDrawPacket loc_60;
  FontDrawPacket loc_8;
  index = arg0;
@@ -1138,14 +1137,7 @@ void fn_1_15EFEC(s32 arg0) {
  if (fn_1_3F864()) { fn_1_A2D84(0xA9061A00); fn_1_A2D84(0xA9092800); }
  player->unk_A = 120;
  }
- loc_60 = lbl_1_rodata_26F8;
- loc_60.x = fn_1_519FC(320.0f);
- loc_60.y = fn_1_51AC0(150.0f);
- loc_60.z = 0.01f;
- loc_60.image = BG_WIN_IMAGE(0x9431);
- loc_60.flags = 0x400000A;
- loc_60.vertex_callback = (void (*)(const FontDrawPacket*,FontVertex*))fn_1_15C4EC;
- *(f32*)((u8*)&loc_60+84) = (f32)index;
+ bg_win_banner_init(&loc_60, index, BG_WIN_IMAGE(0x9431), 0.01f);
  v9 = fn_1_58C4() == 1 ? 1.0f : 0.8f;
  loc_60.scale_x *= v9;
  v10 = fn_1_58C4() == 1 ? 1.0f : 0.8f;
@@ -1159,13 +1151,7 @@ void fn_1_15EFEC(s32 arg0) {
  v13 = (255.0f * t10);
  loc_60.color_add.b = v13; loc_60.color_add.g = v13; loc_60.color_add.r = v13;
  } else if (v11 < 8) {
- v14 = 0.125f;
- v15 = 3.0f;
- v16 = v11*v14;
- loc_60.alpha = v16;
- v17 = v12*v16;
- loc_60.scale_y = v17;
- loc_60.scale_x *= v15 - (f32)(1.5f*v16);
+ bg_win_banner_open(&loc_60, v11);
  }
  fn_1_4F734(&loc_60);
  v4=0;
@@ -1177,14 +1163,7 @@ void fn_1_15EFEC(s32 arg0) {
  if (fn_1_3F864()) fn_1_A2D84(0xA9061600);
  player->unk_1=120;
  }
- loc_8 = lbl_1_rodata_26F8;
- loc_8.x = fn_1_519FC(320.0f);
- loc_8.y = fn_1_51AC0(150.0f);
- loc_8.z = 0.001f;
- loc_8.image = 0x940B;
- loc_8.flags = 0x400000A;
- loc_8.vertex_callback = (void (*)(const FontDrawPacket*,FontVertex*))fn_1_15C4EC;
- *(f32*)((u8*)&loc_8+84) = (f32)index;
+ bg_win_banner_init(&loc_8, index, 0x940B, 0.001f);
  v23 = fn_1_58C4()==1 ? 1.0f : 0.8f;
  loc_8.scale_x *= (0.9f*v23);
  v24 = fn_1_58C4()==1 ? 1.0f : 0.8f;
@@ -1201,13 +1180,7 @@ void fn_1_15EFEC(s32 arg0) {
  v28 = (255.0f*t21);
  loc_8.color_add.b=v28; loc_8.color_add.g=v28; loc_8.color_add.r=v28;
  } else if (v27<8) {
- v29=0.125f;
- v30=3.0f;
- v31=v27*v29;
- loc_8.alpha=v31;
- v32=loc_8.scale_y*v31;
- loc_8.scale_y=v32;
- loc_8.scale_x *= v30-(f32)(1.5f*v31);
+ bg_win_banner_open(&loc_8, v27);
  }
  fn_1_4F734(&loc_8);
  }
@@ -1215,24 +1188,7 @@ void fn_1_15EFEC(s32 arg0) {
  }
  v33=player->unk_3;
  if (v33 && (p_lbl_1_data_3D544[v2]&0x1000000)) {
- if (v33>75) {
- v34=(90-v33)/15.0f;
- v35=0.5f*v34;
- } else if (v33<15) {
- v34=v33/15.0f;
- v35=0.5f*v34;
- } else { v35=0.5f; v34=1.0f; }
- fn_1_494DC(10);
- fn_1_495B0(0x80000000);
- /* if/else (not ?:) keeps the y scale a declared web below v35/v34 (f29). */
- if (fn_1_58C4()==1) { sy = 1.0f; } else { sy = 0.8f; }
- fn_1_4955C(v34*(fn_1_58C4()==1 ? 1.0f : 0.8f),sy);
- fn_1_495A0(v35);
- v35=fn_1_51AC0(300.0f);
- t30=fn_1_519FC(320.0f);
- fn_1_496FC(t30,v35);
- v40=player->unk_4;
- fn_1_4AE0C("%02d<%02d=%03d",(v40>>20)&255,(v40>>12)&255,v40&4095);
+ bg_win_draw_split_time(player);
  }
  if (player->unk_9 && (p_lbl_1_data_3D544[v2]&0x400000)) fn_1_15EC40( (struct fn_1_15EC40_Arg0 *)(void*)(player));
  else player->unk_0 &= ~0x18;
