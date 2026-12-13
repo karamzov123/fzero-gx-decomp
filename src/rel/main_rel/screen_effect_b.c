@@ -1041,40 +1041,29 @@ void fn_1_79100(void) {
     lbl_1_data_1DFA4.unk_8 = -1;
 }
 
-#pragma opt_common_subs off
-/* Finds the entry whose name has the C??_MAP form. */
-static inline void screen_effect_find_map(AvModelArchive *table) {
+/* Finds the model whose name has the C??_MAP form. */
+static inline void screen_effect_find_map(AvModelArchive *models) {
     s32 i;
+    const u8 *name;
+    AvModelEntry *entries;
 
-    for (i = 0; i < (s32)table->count; i++) {
-        const u8 *name = (const u8 *)table->entries[i].name;
-        if (name[0] == 'C' &&
-            name[3] == '_' &&
-            name[4] == 'M' &&
-            name[5] == 'A' &&
-            name[6] == 'P' &&
+    for (i = 0; i < (s32)models->count; i++) {
+        entries = models->entries;
+        name = (const u8 *)entries[i].name;
+        if (name[0] == 'C' && name[3] == '_' && name[4] == 'M' && name[5] == 'A' && name[6] == 'P' &&
             name[7] == '\0') {
-            s_bss_6D778 = (Obj_1_bss_6D778_At0 *)table->entries[i].model;
+            s_bss_6D778 = (Obj_1_bss_6D778_At0 *)entries[i].model;
             return;
         }
     }
 }
 
 void fn_1_791B0(void) {
-    AvModelArchive *table;
-
     s_bss_6D778 = 0;
-    if (lbl_1_data_1DFA4.unk_8 < 0) {
-        return;
+    if (lbl_1_data_1DFA4.unk_8 >= 0 && lbl_1_bss_6D774 != 0) {
+        screen_effect_find_map(lbl_1_bss_6D774);
     }
-
-    table = lbl_1_bss_6D774;
-    if (table == 0) {
-        return;
-    }
-    screen_effect_find_map(table);
 }
-#pragma opt_common_subs reset
 
 
 
@@ -1262,10 +1251,9 @@ void fn_1_79810(void) {
     ScreenEffectSource *src;
     s32 i;
 
-    i = 0;
     dst = *(Obj_1_bss_3BE4 **)&lbl_1_bss_3BE4;
     src = (ScreenEffectSource *)lbl_1_bss_3BE0->unk_1C;
-    while (i < (s32)lbl_1_bss_3BE0->unk_18) {
+    for (i = 0; i < (s32)lbl_1_bss_3BE0->unk_18; i++, src = (ScreenEffectSource *)((u8 *)src + 0x4b0), dst++) {
         source_flags = dst->unk_9C;
         fn_80008BEC(dst, 0, 0xa0);
         dst->unk_9C = source_flags;
@@ -1288,11 +1276,7 @@ void fn_1_79810(void) {
         if (src->unk_F4 != 0) {
             dst->unk_98 = *(f32 *)((u8 *)src->unk_F4 + 0xc);
         }
-        source_flags = src->unk_104;
-        dst->unk_0 |= source_flags;
-        i++;
-        src = (ScreenEffectSource *)((u8 *)src + 0x4b0);
-        dst = (Obj_1_bss_3BE4 *)((u8 *)dst + 0xa0);
+        dst->unk_0 |= src->unk_104;
     }
 }
 
@@ -2182,40 +2166,8 @@ typedef struct {
     s32 texture_size;
     u32 map_size;
 } LoadState;
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    s16 rx;
-    s16 ry;
-    s16 rz;
-    u8 pad12[6];
-    f32 ox;
-    f32 oy;
-    f32 oz;
-    u8 pad24[0xD0];
-    struct { u8 pad0[12]; f32 value; } *extra;
-    u8 padF8[12];
-    u32 flags;
-    u8 pad108[0x3A8];
-} CourseItem;
 
 
-static inline void fn_1_7ACDC_find_map(AvModelArchive *maps) {
-    s32 off;
-    s32 i;
-    const u8 *name;
-    AvModelEntry *entries;
-    for (i = 0, off = 0; i < (s32)maps->count; off += sizeof(AvModelEntry), i++) {
-        entries = maps->entries;
-        name = (const u8 *)((AvModelEntry *)((u8 *)entries + off))->name;
-        if (name[0] == 'C' && name[3] == '_' && name[4] == 'M' &&
-            name[5] == 'A' && name[6] == 'P' && name[7] == 0) {
-            s_bss_6D778 = (Obj_1_bss_6D778_At0 *)entries[i].model;
-            return;
-        }
-    }
-}
 static inline void fn_1_7B2E8_bounds(void) {
     f32 sum[3] = {0.0f, 0.0f, 0.0f};
     s32 i;
@@ -2241,51 +2193,26 @@ static inline void fn_1_7B2E8_bounds(void) {
     lbl_1_bss_6D78C[2] = radius;
 }
 
-#pragma opt_propagation off
-void fn_1_7ACDC(u32 course)
-{
-    s32 i;
-    Obj_1_bss_3BE4 *dest;
-    Obj_1_data_1DFA4 *control = &lbl_1_data_1DFA4;
-    AvModelArchive *maps;
-    u32 saved;
+void fn_1_7ACDC(u32 course) {
     LoadArgs args = {0};
     char texture_file[32];
     char file[32];
 
-    {
-    u32 course_local = course;
-    if (control->unk_8 != course_local) {
-        fn_1_9A864();
+    if (lbl_1_data_1DFA4.unk_8 != course) {
+        fn_1_79100();
         if (!fn_1_7B074()) {
-            if (lbl_1_bss_6D770 || lbl_1_bss_6D774) {
-                fn_8006FDEC();
-            }
-            if (lbl_1_bss_6D770) {
-                fn_80071718(lbl_1_bss_6D770);
-                lbl_1_bss_6D770 = 0;
-            }
-            if (lbl_1_bss_6D774) {
-                fn_800711A8(lbl_1_bss_6D774);
-                lbl_1_bss_6D774 = 0;
-            }
-        }
-        fn_1_14CB4();
-        fn_1_FA84();
-        control->unk_8 = -1;
-        if (!fn_1_7B074()) {
-            sprintf(texture_file, "%sst%02d.tpl.lz", "stage/", course_local);
-            sprintf(file, "%sst%02d.gma.lz", "stage/", course_local);
+            sprintf(texture_file, "%sst%02d.tpl.lz", "stage/", course);
+            sprintf(file, "%sst%02d.gma.lz", "stage/", course);
             lbl_1_bss_6D770 = fn_1_D3A4C(texture_file);
             lbl_1_bss_6D798 = fn_80077D40();
             lbl_1_bss_6D774 = fn_1_D3768(file, lbl_1_bss_6D770);
             lbl_1_bss_6D79C = fn_80077BD4();
         }
-        fn_1_13B98(course_local, 1);
+        fn_1_13B98(course, 1);
         fn_1_F6A8();
     }
     if (!s_bss_6D601) {
-        fn_1_9AABC(course_local);
+        fn_1_9AABC(course);
     }
     args.a = &lbl_1_bss_6D774;
     args.b = &lbl_1_bss_38460[2];
@@ -2293,46 +2220,11 @@ void fn_1_7ACDC(u32 course)
         args.c = &lbl_1_bss_384B4;
     }
     fn_1_1384C(&args);
-    i = 0;
-    control->unk_8 = course_local;
-    }
-    {
-    Obj_1_bss_3BE4 **dest_base = (Obj_1_bss_3BE4 **)&lbl_1_bss_3BE4;
-    CourseItem *source;
-    s_bss_6D601 = i;
-    source = (CourseItem *)lbl_1_bss_3BE0->unk_1C;
-    dest = *dest_base;
-    for (; i < (s32)lbl_1_bss_3BE0->unk_18; i++, source++, dest++) {
-        saved = dest->unk_9C;
-        fn_80008BEC(dest, 0, 0xA0);
-        dest->unk_9C = saved;
-        dest->unk_8 = source->x;
-        dest->unk_C = source->y;
-        dest->unk_10 = source->z;
-        dest->unk_14 = source->x - source->ox;
-        dest->unk_18 = source->y - source->oy;
-        dest->unk_1C = source->z - source->oz;
-        dest->unk_20 = source->rx;
-        dest->unk_22 = source->ry;
-        dest->unk_24 = source->rz;
-        dest->unk_26 = source->rx;
-        dest->unk_28 = source->ry;
-        dest->unk_2A = source->rz;
-        lbl_8006D758();
-        lbl_8006DB74(dest->pad_2C);
-        lbl_8006E0C8(&source->ox);
-        lbl_8006DB74(dest->pad_2C + 0x30);
-        if (source->extra) {
-            dest->unk_98 = source->extra->value;
-        }
-        dest->unk_0 |= source->flags;
-    }
-    }
+    lbl_1_data_1DFA4.unk_8 = course;
+    s_bss_6D601 = 0;
+    fn_1_79810();
     fn_1_79948();
-    s_bss_6D778 = 0;
-    if (control->unk_8 >= 0 && (maps = lbl_1_bss_6D774) != 0) {
-        fn_1_7ACDC_find_map(maps);
-    }
+    fn_1_791B0();
     fn_1_9A1E8();
     lbl_1_data_1DFA4.unk_4 = 0;
 }
