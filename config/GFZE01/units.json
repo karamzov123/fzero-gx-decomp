@@ -14283,7 +14283,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/sound/fn_1_9FE74.c",
+    "source": "rel/main_rel/sound.c",
     "symbols": [
       "fn_1_9FE74",
       "fn_1_9FEE8",
@@ -14450,7 +14450,6 @@
     },
     "mw_version": "GC/1.3.2",
     "extra_cflags": [],
-    "tu": "rel/main_rel/sound.c",
     "pool": {
       "@1524": "lbl_1_rodata_42F0",
       "@1987": "lbl_1_rodata_4470",
