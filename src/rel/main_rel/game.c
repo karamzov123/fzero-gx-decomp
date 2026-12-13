@@ -5036,6 +5036,10 @@ extern Racer *fn_1_86254(s32);
 extern u32 fn_1_8627C(int index);
 extern void fn_1_862D4(u32 arg0, void *arg1);
 extern s8 fn_1_86624(void);
+#if VERSION == VERSION_JPN
+extern u8 fn_1_8AD6C(void);
+extern void camera_set_selected_value(u8 value);
+#endif
 extern u8 fn_1_86810(s32);
 extern GameCar *fn_1_868C0(s8 index);
 extern GameCar *fn_1_86900(s8);
@@ -5595,7 +5599,10 @@ struct GameCar {
     void *unk_3A0;
     u8 pad_3A4[0x14];
     s16 unk_3B8;
-    u8 pad_3BA[0x86];
+    u8 pad_3BA[0x6];
+    /* Some member needs 8-byte alignment: the known members end at 0x43C of 0x440, and the Japanese executable pads the
+       array lbl_1_bss_2A7E0 to an 8-byte boundary. Which member it is is not known. */
+    u64 pad_3C0[0x10];
 };
 
 /* Objects of other translation units that this file reads. */
@@ -5715,6 +5722,39 @@ u8 lbl_1_data_5B84 = 1;
 s16 lbl_1_data_5B86 = -1;
 s32 lbl_1_data_5B88 = -1;
 s32 lbl_1_data_5B8C[2] = {-1, -1};
+#if VERSION == VERSION_JPN
+char *lbl_1_data_5BF8[6] = {
+    "This race replay and\nghost is not save.",
+    "This race replay\nis not save.",
+    "This race ghost\nis not save.",
+    "This race replay and\nghost is not save.",
+    "This race replay\nis not save.",
+    "This race ghost\nis not save.",
+};
+char *lbl_1_data_5C68 = "Purchase of the\n/bc00ffff/%s/bcffffff/\nwhich is the new part was attained.\nIt can purchase at a shop.";
+char *lbl_1_data_5CBC = "Purchase of the\n/bc00ffff/%s/bcffffff/\nwhich is the new car was attained.\nIt can purchase at a shop.";
+char *lbl_1_data_5D18 = "Purchase of the staff ghost of a\n/bc00ffff/%s/bcffffff/\nwas attained.\nIt can purchase at a shop.";
+char *lbl_1_data_5D74 = "Purchase of the\n/bc00ffff/%s/bcffffff/\nwhich is the course of\nan arcade was attained.\nIt can purchase at a shop.";
+char *lbl_1_data_5DC4 = "Purchase of the\n/bc00ffff/%s/bcffffff/\nof story mode was attained.\nIt can purchase at a shop.";
+char *lbl_1_data_5E18 = "Purchase of BGM\n/bc00ffff/%s/bcffffff/\nwas attained.\nIt can purchase at a shop.";
+char *lbl_1_data_5E38 = "%d ticket(s)\n came to hand";
+char *lbl_1_data_5ED0[14] = {
+    "CONTINUE",
+    "FORWARD NEXT",
+    "FORWARD NEXT",
+    "RETRY",
+    "MISSION",
+    "SETTING",
+    "COURSE SELECT",
+    "REPLAY",
+    "REPLAY SAVE",
+    "GHOST SAVE",
+    "STATUS",
+    "FORCE WIN",
+    "RESET",
+    "EXIT",
+};
+#else
 char *lbl_1_data_5BF8[6] = {
     "This replay and ghost\n cannot be saved.",
     "This replay cannot be saved.",
@@ -5746,6 +5786,7 @@ char *lbl_1_data_5ED0[14] = {
     "Reset",
     "Quit",
 };
+#endif
 /* Unknown retail object: .data 5F08 = 01 00 00 00. No retail code reads it (fn_1_2EBB8 only forms the end address of
    lbl_1_data_5ED0, which equals 5F08). Type assumed u8. */
 u8 lbl_1_data_5F08 = 1;
@@ -5793,7 +5834,11 @@ u32 lbl_1_bss_25B88;
 u16 *lbl_1_bss_25B8C;
 s32 lbl_1_bss_25B90;
 u32 lbl_1_bss_25B94;
+#if VERSION == VERSION_JPN
+u16 lbl_1_bss_25B98;
+#else
 extern u16 lbl_1_bss_25B98;
+#endif
 s32 lbl_1_bss_25B9C;
 extern s32 lbl_1_bss_25BA0;
 extern s32 lbl_1_bss_25BA4;
@@ -5845,7 +5890,9 @@ extern s32 lbl_1_bss_25E80;
 extern s32 lbl_1_bss_25E84;
 extern s32 lbl_1_bss_25E88;
 extern s32 lbl_1_bss_25E8C;
+#if VERSION != VERSION_JPN
 extern u8 lbl_1_bss_25E90;
+#endif
 extern s32 lbl_1_bss_25E94;
 u8 lbl_1_bss_25E98[4];
 GameEntry lbl_1_bss_25E9C[30];
@@ -5949,9 +5996,11 @@ void fn_1_2C768(u32 *arg0) {
     if (lbl_1_bss_3C2A != 0x29 || (lbl_1_bss_3C30.unk_0 & 0x800)) {
         return;
     }
+#if VERSION != VERSION_JPN
     if (lbl_1_bss_3C30.unk_5 == 2 && *arg0 != lbl_1_bss_3C30.unk_1474) {
         lbl_1_bss_3C30.unk_5 = 6;
     }
+#endif
     *arg0 += 1;
 }
 /* fzgx:end fn_1_2C768 */
@@ -6214,7 +6263,13 @@ static inline void fn_1_2CBAC_unlock(void) {
             lbl_1_bss_5138.unk_E4++;
         }
     }
+#if VERSION == VERSION_JPN
+    if (!fn_1_FA180(3, 4)) {
+        lbl_1_bss_5138.unk_EB = 1;
+    }
+#else
     lbl_1_bss_5138.unk_EB = 1;
+#endif
 }
 
 /* WARNING: compiler-diff device, not original code (carried from main): opt_dead_assignments off keeps the two
@@ -6427,7 +6482,9 @@ void fn_1_2D038(void) {
     fn_1_49410();
     fn_1_495FC();
     fn_1_4954C(0.0006f);
+#if VERSION != VERSION_JPN
     fn_1_49590(0.4f);
+#endif
     fn_1_4955C(0.75f, 0.75f);
     fn_1_495C8(1);
     fn_1_495A0(fade);
@@ -6460,8 +6517,6 @@ void fn_1_2D524(Obj5138 *arg0) {
     u32 t0;
     char *s;
     u32 t32;
-    char buf30[0x40];
-    char buf10[0x20];
 
     v0 = arg0->unk_E1;
     if (v0 == 0) {
@@ -6474,6 +6529,22 @@ void fn_1_2D524(Obj5138 *arg0) {
         sprintf(arg0->unk_20, fn_1_15BA78(lbl_1_data_5D18), s);
         fn_1_F2008(lbl_1_bss_3C30.unk_6);
     } else if (v0 == 2) {
+#if VERSION == VERSION_JPN
+        char *tbl[10] = {
+            "\x83v\x83\x8D\x83\x8D\x81[\x83O\x81@\x8B\xFC[\x82\xAD\x82\xC2 ]\x90J[\x82\xB6\x82\xE5\x82\xAD]\x82\xCC\x83u\x83\x89\x83" "b\x83N\x83V\x83\x83\x83h\x81[",
+            "\x91\xE6" "1\x98" "b\x81@\x83L\x83\x83\x83v\x83" "e\x83\x93\x83t\x83@\x83\x8B\x83R\x83\x93\x82\xCC\x93\xC1[\x82\xC6\x82\xC1]\x8CP[\x82\xAD\x82\xF1]",
+            "\x91\xE6" "2\x98" "b\x81@\x95\x9C[\x82\xD3\x82\xAD ]\x8FQ[\x82\xB5\x82\xE3\x82\xA4]\x82\xCC\x83T\x83\x80\x83\x89\x83" "C\x83S\x83\x8D\x81[",
+            "\x91\xE6" "3\x98" "b\x81@\x83~\x83\x85\x81[\x83g\x83V\x83" "e\x83" "B\x82\xC5\x91\xE5[\x82\xA8\x82\xA8]\x8F\x9F[\x82\xB5\x82\xE5]\x95\x89[\x82\xA4\x82\xD4]",
+            "\x91\xE6" "4\x98" "b\x81@\x89" "F[\x82\xA4\x82\xBF]\x92\x88[\x82\xE3\x82\xA4]\x96\x5C[\x82\xDA\x82\xA4]\x91\x96[\x82\xBB\x82\xA4]\x91\xB0[\x82\xBC\x82\xAD]\x82\xCC\x92\xA7[\x82\xBF\x82\xE5\x82\xA4]\x90\xED[ \x82\xB9\x82\xF1]",
+            "\x91\xE6" "5\x98" "b\x81@\x83W\x83\x87\x83" "f\x83" "B\x82\xF0\x8B~[\x82\xB7\x82\xAD]\x82\xA6\x81I",
+            "\x91\xE6" "6\x98" "b\x81@\x83u\x83\x89\x83" "b\x83N\x83V\x83\x83\x83h\x81[\x82\xCC\xE3\xA9[\x82\xED\x82\xC8]",
+            "\x91\xE6" "7\x98" "b\x81@F-ZERO\x83O\x83\x89\x83\x93\x83v\x83\x8A",
+            "\x91\xE6" "8\x98" "b\x81@\x83`\x83\x83\x83\x93\x83s\x83I\x83\x93\x83x\x83\x8B\x83g\x82\xCC\x94\xE9[\x82\xD0]\x96\xA7[\x82\xDD\x82\xC2]",
+            "\x91\xE6" "9\x98" "b\x81@\x91n[\x83N\x83\x8A]\x91\xA2[\x83G\x83" "C]\x8E\xE5[\x83^\x81[]\x82\xC6\x82\xCC\x8D\xC5[\x82\xB3\x82\xA2 ]\x8FI[\x82\xB5\x82\xE3\x82\xA4]\x8C\x88[ \x82\xAF\x82\xC1]\x90\xED[ \x82\xB9\x82\xF1]",
+        };
+
+        sprintf(arg0->unk_20, fn_1_15BA78(lbl_1_data_5DC4), tbl[arg0->unk_E5 & 0xF]);
+#else
         char *tbl[10][5] = {
 #if VERSION == VERSION_PAL
             {"/bc7fffff/Prologue/bcffffff/   Black Shadow's Disgrace", "/bc7fffff/Prolog/bcffffff/   Black Shadows Schande", "/bc7fffff/Prologue/bcffffff/   La disgr\xE2" "ce de Black Shadow", "/bc7fffff/Pr\xF3logo/bcffffff/   La ca\xED" "da en desgracia de Black Shadow", "/bc7fffff/Prologo/bcffffff/   La vergogna di Black Shadow"},
@@ -6501,6 +6572,7 @@ void fn_1_2D524(Obj5138 *arg0) {
         };
 
         sprintf(arg0->unk_20, fn_1_15BA78(lbl_1_data_5DC4), tbl[arg0->unk_E5 & 0xF][lbl_801A66B4]);
+#endif
         fn_1_F9D68(arg0->unk_E5 & 0xF);
         fn_1_F9DE8(arg0->unk_E5 & 0xF);
     } else if (v0 == 3) {
@@ -6512,10 +6584,14 @@ void fn_1_2D524(Obj5138 *arg0) {
     } else {
         v8 = v0 - 4;
         if (v8 < arg0->unk_3) {
+            char buf10[0x20];
+
             fn_1_7F49C(arg0->unk_4[v8], lbl_801A66B4, buf10);
             sprintf(arg0->unk_20, fn_1_15BA78(lbl_1_data_5CBC), buf10);
             fn_1_F7F48(arg0->unk_4[v8]);
         } else if (v8 < arg0->unk_3 + arg0->unk_2) {
+            char buf30[0x40];
+
             v8 -= arg0->unk_3;
             fn_1_14EA74(arg0->unk_8[v8], buf30, lbl_801A66B4);
             sprintf(arg0->unk_20, fn_1_15BA78(lbl_1_data_5C68), buf30);
@@ -6528,9 +6604,11 @@ void fn_1_2D524(Obj5138 *arg0) {
         }
     }
     fn_1_49410();
-    fn_1_4955C(0.8f, 0.8f);
+    fn_1_4955C(VERSION_SELECT(0.8f, 0.8f, 0.75f), VERSION_SELECT(0.8f, 0.8f, 0.75f));
     fn_1_49590(0.4f);
+#if VERSION != VERSION_JPN
     fn_1_495B0(0x80000000);
+#endif
     fn_1_495C8(1);
     t32 = fn_1_4AEC0(1);
     arg0->unk_14 = 80.0f + fn_1_4B068(arg0->unk_20);
@@ -6759,7 +6837,9 @@ u16 lbl_1_bss_25B80 = 0;
 
 s32 fn_1_2DF98(void)
 {
+#if VERSION != VERSION_JPN
     u32 ready;
+#endif
     void *saved;
     u16 *state;
     s32 count;
@@ -6790,8 +6870,10 @@ s32 fn_1_2DF98(void)
     if (ch < 1) ch = 1;
     state = lbl_1_bss_25B8C;
     if (state == 0) return 1;
+#if VERSION != VERSION_JPN
     ready = lbl_1_bss_3C30.unk_5;
     if (ready == 0) ch -= 1;
+#endif
     count = lbl_1_bss_25B90;
     if (count >= ch) {
         if (*state == 0x10) {
@@ -6808,7 +6890,9 @@ s32 fn_1_2DF98(void)
             }
             fn_1_4A00(0, 0xF, lbl_1_bss_5100);
         } else if (*state == 0) {
+#if VERSION != VERSION_JPN
             if (ready == 0) return count > ch;
+#endif
             return 1;
         }
         lbl_1_bss_25B94 = *lbl_1_bss_25B8C;
@@ -6818,7 +6902,9 @@ s32 fn_1_2DF98(void)
 /* fzgx:end fn_1_2DF98 */
 
 /* fzgx:begin fn_1_2E1B8 */
+#if VERSION != VERSION_JPN
 u16 lbl_1_bss_25B98 = 0;
+#endif
 
 void fn_1_2E1B8(void) {
 
@@ -6891,9 +6977,9 @@ static void game_draw_sprite_strip(void)
 
     packet = lbl_1_rodata_26F8;
     if (fn_1_485A8(0x94) != 0) {
-        packet.image = 0x942A;
+        packet.image = VERSION_SELECT(0x942A, 0x942A, 0x9429);
     } else if (fn_1_485A8(0x97) != 0) {
-        packet.image = 0x9722;
+        packet.image = VERSION_SELECT(0x9722, 0x9722, 0x9721);
     } else {
         return;
     }
@@ -7184,14 +7270,6 @@ static void game_copy_names(void) {
     }
 }
 
-static inline void fill_colors(GXColor *dst, s32 n, GXColor c) {
-    s32 i;
-
-    for (i = 0; i < n; i++, dst++) {
-        *dst = c;
-    }
-}
-
 s32 fn_1_2EBB8(u32 flags, u8 kind) {
     s32 i;
     s32 count;
@@ -7203,7 +7281,7 @@ s32 fn_1_2EBB8(u32 flags, u8 kind) {
     }
     if (kind == 0 && (lbl_1_bss_3C30.unk_0 & 0x800)) {
         fn_1_4068C(&lbl_1_bss_5108);
-        lbl_1_bss_5108.text = fn_1_15BA78("Quitting Replay. OK?");
+        lbl_1_bss_5108.text = fn_1_15BA78(VERSION_SELECT("Quitting Replay. OK?", "Quitting Replay. OK?", "Exit replay"));
         lbl_1_bss_5108.state = 2;
         lbl_1_bss_5108.enabled = 1;
         lbl_1_bss_3C30.unk_C4 = fn_1_2C97C;
@@ -7228,12 +7306,17 @@ s32 fn_1_2EBB8(u32 flags, u8 kind) {
     lbl_1_data_5B78 = 280.0f;
     {
         GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-        fill_colors(lbl_1_bss_25C00, 10, white);
+        GXColor *p = lbl_1_bss_25C00;
+
+        for (i = 0; i < 10; i++, p++) {
+            *p = white;
+        }
     }
     {
         GXColor gray = {0x80, 0x80, 0x80, 0x00};
         lbl_1_bss_25C28[0] = lbl_1_bss_25C28[1] = gray;
     }
+#if VERSION != VERSION_JPN
     fn_1_49410();
     fn_1_495FC();
     fn_1_495C8(1);
@@ -7241,6 +7324,7 @@ s32 fn_1_2EBB8(u32 flags, u8 kind) {
     fn_1_495B0(0x80000000);
     fn_1_494DC(0x2A);
     fn_1_4955C(0.75f, 0.75f);
+#endif
     count = 0;
     width = 0.0f;
     for (i = 14; i > 0; i--) {
@@ -7340,31 +7424,31 @@ s32 fn_1_2EE3C(void) {
             lbl_1_bss_25BEC = -2;
             switch (lbl_1_bss_3C30.unk_5) {
             case 1:
-                lbl_1_bss_25C3C = "Quitting Grand Prix.";
+                lbl_1_bss_25C3C = VERSION_SELECT("Quitting Grand Prix.", "Quitting Grand Prix.", "Exit Grand Prix");
                 break;
             case 2:
-                lbl_1_bss_25C3C = "Quitting Time Attack.";
+                lbl_1_bss_25C3C = VERSION_SELECT("Quitting Time Attack.", "Quitting Time Attack.", "Exit time attack");
                 break;
             case 5:
-                lbl_1_bss_25C3C = "Quitting this scenario.";
+                lbl_1_bss_25C3C = VERSION_SELECT("Quitting this scenario.", "Quitting this scenario.", "Exit from this scenario");
                 break;
             default:
-                lbl_1_bss_25C3C = "Quitting the race.";
+                lbl_1_bss_25C3C = VERSION_SELECT("Quitting the race.", "Quitting the race.", "Exit from race");
                 break;
             }
             break;
         case 0x8:
             if (lbl_1_bss_3C2A < 0x2A) {
-                decided = confirm("Starting race over.");
+                decided = confirm(VERSION_SELECT("Starting race over.", "Starting race over.", "Retry race"));
             }
             break;
         case 0x20:
             if (lbl_1_bss_3C2A < 0x2A) {
-                decided = confirm("Entering Settings screen.");
+                decided = confirm(VERSION_SELECT("Entering Settings screen.", "Entering Settings screen.", "Goto setting"));
             }
             break;
         case 0x40:
-            decided = confirm("Entering Select Course screen.");
+            decided = confirm(VERSION_SELECT("Entering Select Course screen.", "Entering Select Course screen.", "Select course"));
             break;
         case 0x1000:
             decided = confirm("System reset");
@@ -7553,7 +7637,7 @@ void fn_1_2F294(void) {
             fn_1_495A0(fade);
 #if VERSION == VERSION_PAL
             /* the European text table can leave this line blank, and long questions start 10 units higher */
-            confirm = (u8 *)fn_1_15BA78("Is this OK?");
+            confirm = (u8 *)fn_1_15BA78(VERSION_SELECT("Is this OK?", "Is this OK?", "Are you sure?"));
             if (*confirm != ' ') {
                 fn_1_496FC(lbl_1_data_5B74, (60.0f + lbl_1_data_5B78) + 20.0f * (1.0f - fade));
                 fn_1_4A0D8((char *)confirm);
@@ -7572,7 +7656,7 @@ void fn_1_2F294(void) {
             fn_1_496FC(lbl_1_data_5B74, (30.0f + lbl_1_data_5B78) + 50.0f * (1.0f - fade));
             fn_1_4A0D8(fn_1_15BA78(lbl_1_bss_25C3C));
             fn_1_496FC(lbl_1_data_5B74, (60.0f + lbl_1_data_5B78) + 20.0f * (1.0f - fade));
-            fn_1_4A0D8(fn_1_15BA78("Is this OK?"));
+            fn_1_4A0D8(fn_1_15BA78(VERSION_SELECT("Is this OK?", "Is this OK?", "Are you sure?")));
 #endif
             for (i = 0; i < 2; i++) {
                 char *answers[2] = {"YES", "NO"};
@@ -7716,9 +7800,11 @@ void fn_1_2FAA0(void) {
 /* fzgx:end fn_1_2FAA0 */
 
 /* fzgx:begin fn_1_2FDBC */
+#if VERSION != VERSION_JPN
 static inline void fn_1_2FDBC_set(Obj3C30 *f) {
     f->unk_5 = 6;
 }
+#endif
 
 void fn_1_2FDBC(struct fn_1_2FDBC_arg *arg0) {
     s32 sum;
@@ -7786,9 +7872,12 @@ void fn_1_2FDBC(struct fn_1_2FDBC_arg *arg0) {
             flag = 1;
         }
     }
+#if VERSION != VERSION_JPN
+    /* the Japanese executable makes the same checks and does nothing with the result */
     if (flag != 0) {
         fn_1_2FDBC_set(&lbl_1_bss_3C30);
     }
+#endif
 }
 
 /* Static helper: inlined five times in fn_1_36330. Its out-of-line copy registers the .bss table
@@ -7950,7 +8039,9 @@ s32 lbl_1_bss_25E80 = 0;
 s32 lbl_1_bss_25E84 = 0;
 s32 lbl_1_bss_25E88 = 0;
 s32 lbl_1_bss_25E8C = 0;
+#if VERSION != VERSION_JPN
 u8 lbl_1_bss_25E90 = 0;
+#endif
 s32 lbl_1_bss_25E94 = 0;
 
 /* The replay work release that fn_1_30824, fn_1_30D84 and fn_1_3129C share (retail holds one inlined copy in each). */
@@ -8033,9 +8124,11 @@ void fn_1_30824(void)
         }
         fn_1_4060();
         fn_1_A1588(lbl_1_bss_6EAD0.unk_0->unk_0, 0x2D);
+#if VERSION != VERSION_JPN
         lbl_1_bss_25E90 = 0;
     } else {
         lbl_1_bss_25E90 = 1;
+#endif
     }
 }
 /* fzgx:end fn_1_30824 */
@@ -8234,9 +8327,11 @@ void fn_1_3129C(s32 arg)
             lbl_1_bss_3C30.unk_13F6--;
         }
         fn_1_4060();
+#if VERSION != VERSION_JPN
         lbl_1_bss_25E90 = 0;
     } else {
         lbl_1_bss_25E90 = 1;
+#endif
     }
 }
 /* fzgx:end fn_1_3129C */
@@ -8390,9 +8485,12 @@ void fn_1_3181C(void)
         if (sub != NULL) {
             pl->unk_81 = sub->unk_B;
             if (sub->name >= 0x29) {
+#if VERSION != VERSION_JPN
                 t = res[i].unk_474;
-                if (t != -1) {
-                    racer = &lbl_1_bss_5480[t];
+                if (t != -1)
+#endif
+                {
+                    racer = &lbl_1_bss_5480[VERSION_SELECT(t, t, i)];
                     pl->unk_80 = racer->unk_81A0;
                     pl->unk_82 = racer->unk_4.name;
                     pl->unk_7C = racer->unk_81A4;
@@ -8600,6 +8698,16 @@ static inline void fn_1_32200_countdown(Racer *racer, u16 limit, u16 start) {
     if (lbl_1_bss_50EC[player] > limit) {
         lbl_1_bss_50EC[player] = start;
         timer = &lbl_1_bss_50EC[racer->unk_475];
+#if VERSION == VERSION_JPN
+        if (lbl_1_bss_25B8C == NULL) {
+            lbl_1_bss_25B8C = timer;
+            lbl_1_bss_25B84 = 0;
+        } else if (*lbl_1_bss_25B8C == 0 || lbl_1_bss_25B84 == 0) {
+            lbl_1_bss_25B8C = timer;
+            lbl_1_bss_25B84 = 0;
+        }
+        lbl_1_bss_25B90++;
+#else
         lbl_1_bss_25B90++;
         if (lbl_1_bss_25B98 == 0) {
             if (lbl_1_bss_25B8C == NULL) {
@@ -8610,6 +8718,7 @@ static inline void fn_1_32200_countdown(Racer *racer, u16 limit, u16 start) {
                 lbl_1_bss_25B84 = 0;
             }
         }
+#endif
     } else {
         lbl_1_bss_50EC[player] -= lbl_1_bss_50EC[player] != 0;
     }
@@ -8772,9 +8881,11 @@ void fn_1_327F8(Racer *arg0, u32 arg1) {
         fn_1_15E688(arg0->unk_475, v2, v5, lbl_1_bss_25B88);
     }
     if ((*((struct fn_1_327F8_lbl_1_bss_3C30 *)&lbl_1_bss_3C30)).unk_1474 <= 0x50000 + 0x6ff4) {
+#if VERSION != VERSION_JPN
         if ((arg0->unk_0 & 0x08000000) != 0) {
             v3 = 0;
         }
+#endif
         if (*(v0 + 0x115) == 0) {
             if (v5 > (*((struct fn_1_327F8_lbl_1_bss_3C30 *)&lbl_1_bss_3C30)).unk_13F4) {
                 *(u32 *)((u8 *)&(*((struct fn_1_327F8_lbl_1_bss_3C30 *)&lbl_1_bss_3C30)) + (((v5 - 1) & 3) << 2) + 0x13b4) = v3;
@@ -8843,11 +8954,17 @@ static void game_goal_slot(Racer *racer)
             }
             {
                 u16 *timer = &lbl_1_bss_50EC[racer->unk_475];
+#if VERSION == VERSION_JPN
+                lbl_1_bss_25B8C = timer;
+                lbl_1_bss_25B84 = 1;
+                lbl_1_bss_25B90++;
+#else
                 lbl_1_bss_25B90++;
                 if (lbl_1_bss_25B98 == 0) {
                     lbl_1_bss_25B8C = timer;
                     lbl_1_bss_25B84 = 1;
                 }
+#endif
             }
             if (lbl_1_bss_50FC == -1) {
                 lbl_1_bss_50FC = racer->unk_475;
@@ -8870,7 +8987,9 @@ void fn_1_32A40(Racer *racer) {
     s8 idx;
     s32 a;
     s32 b;
+#if VERSION != VERSION_JPN
     s32 c;
+#endif
     RacerStatus status;
 
     idx = racer->unk_474;
@@ -8887,11 +9006,13 @@ void fn_1_32A40(Racer *racer) {
                 b = 1;
             }
         }
+#if VERSION != VERSION_JPN
         c = 0;
         if (b && lbl_1_bss_3C2A != 42) {
             c = 1;
         }
-        if (c) {
+#endif
+        if (VERSION_SELECT(c, c, b)) {
             if (racer->unk_0 & 0x8000) {
                 status.flags |= 1;
             } else {
@@ -8994,9 +9115,11 @@ void fn_1_32A40(Racer *racer) {
         }
 
         if (lbl_1_bss_3C30.unk_5 == 2 && !(racer->unk_0 & 0x10000)) {
+#if VERSION != VERSION_JPN
             if (racer->unk_58C & 0x40) {
                 lbl_1_bss_3C30.unk_5 = 6;
             }
+#endif
             lbl_1_bss_26B44 = racer->unk_184;
         }
         if (racer->unk_474 != -1 && lbl_1_bss_3C30.unk_5 == 1) {
@@ -9089,7 +9212,9 @@ void fn_1_331EC(Racer *r) {
   r->unk_1FC=0.0f; r->unk_1F4=0.0f; r->unk_204=0.3f; r->unk_1F8=0.0f; r->unk_200=0.0f;
   r->unk_0 &=0xfff7dfff; r->unk_0 &=0xfffdfff7;
  }
+#if VERSION != VERSION_JPN
  if(lbl_1_bss_3C30.unk_5==2 && !(r->unk_0&0x10000) && (r->unk_58C&0x40)) lbl_1_bss_3C30.unk_5=6;
+#endif
  if(r->unk_474!=-1 && lbl_1_bss_26B48 && !r->unk_590) {
   if(lbl_1_bss_3C30.unk_0&0x800000) {
    if(!fn_1_F2F34()) {
@@ -9619,10 +9744,12 @@ void fn_1_35178(u32* arg0) {
                     if (lbl_1_bss_3C30.unk_14A8 != value) {
                         lbl_1_bss_3C30.unk_14A8 = value;
                     }
+#if VERSION != VERSION_JPN
                     if (lbl_1_bss_26B7A == -1 ||
                         lbl_1_bss_26300 == -1) {
                         lbl_1_bss_3C30.unk_5 = 6;
                     }
+#endif
                 }
                 *arg0 -= 1;
             }
@@ -10115,7 +10242,9 @@ void fn_1_36330(void) {
     lbl_801A66CC->unk_8B4 = 0;
     lbl_801A66CC->unk_8B5 = 0;
     lbl_801A66CC->unk_8B6 = 0;
+#if VERSION != VERSION_JPN
     lbl_1_bss_25E90 = 0;
+#endif
     lbl_1_bss_3C30.unk_A8 = NULL;
     lbl_1_bss_3C30.unk_C8 = NULL;
     lbl_1_bss_3C30.unk_AC = NULL;
@@ -10247,9 +10376,11 @@ static inline s32 fn_1_36B10_ready(void)
     if (fn_1_EB248() != 0 || fn_1_154C84() != 0) {
         return 0;
     }
+#if VERSION != VERSION_JPN
     if (lbl_1_bss_3C30.unk_0 & 0x08000000) {
         return 0;
     }
+#endif
     if ((lbl_1_bss_3C30.unk_0 & 0x800) && lbl_1_bss_3C2A <= 0x28) {
         return 0;
     }
@@ -10315,13 +10446,42 @@ static inline u32 fn_1_36B10_flags(void)
     return f;
 }
 
+#if VERSION == VERSION_JPN
+/* The camera that the second pad selects (left and right on the direction pad step through them). */
+static u8 game_selected_camera = 1;
+#endif
+
 void fn_1_36B10(void)
 {
     u32 result;
     u32 flags;
+#if VERSION == VERSION_JPN
+    u8 old;
+#endif
 
     lbl_1_bss_26B50 = 0;
     lbl_1_bss_25C44 = 0;
+#if VERSION == VERSION_JPN
+    if (fn_1_8AD6C() == 0) {
+        old = game_selected_camera;
+        if (PAD_BIT(lbl_1_bss_9F8[1].pressed.buttons, 3)) {
+            game_selected_camera++;
+            if (game_selected_camera > fn_1_86624()) {
+                game_selected_camera = 1;
+            }
+        }
+        if (PAD_BIT(lbl_1_bss_9F8[1].pressed.buttons, 2)) {
+            game_selected_camera--;
+            if (game_selected_camera == 0) {
+                game_selected_camera = fn_1_86624();
+            }
+        }
+        if (game_selected_camera != old) {
+            camera_set_selected_value(game_selected_camera);
+            fn_1_5370(0, 0);
+        }
+    }
+#endif
     lbl_1_bss_25B9C = 0;
     if (lbl_1_bss_3C30.unk_A8 != NULL) {
         result = lbl_1_bss_3C30.unk_A8(&lbl_1_bss_3C30);
@@ -11681,17 +11841,21 @@ void fn_1_3B11C(void)
     s32 cup;
     GameCar *car;
     s16 v;
+#if VERSION != VERSION_JPN
     s32 j;
+#endif
 
     fn_1_435C(lbl_1_bss_25B88);
     fn_1_8D988();
     fn_1_5370(1, lbl_1_bss_50FC);
     fn_1_A0C68();
     fn_1_14A17C();
+#if VERSION != VERSION_JPN
     for (j = 0; j < 4; j++) {
         fn_1_156754(j);
     }
     fn_1_F7578();
+#endif
     if (lbl_1_bss_3C30.unk_0 & 0x00100000) {
         lbl_1_bss_3C30.unk_0 &= ~0x00100000;
         lbl_1_bss_381F4 = 1;
@@ -12077,10 +12241,16 @@ void fn_1_3CE94(void)
         }
     }
     if (lbl_1_bss_3C30.unk_13F6 == 0) {
+#if VERSION != VERSION_JPN
         if (++lbl_1_bss_26C28 > 300) {
             lbl_1_bss_26C28 = 300;
         }
-        if (lbl_1_bss_26C28 >= 300 && fn_1_402D4() != 0 && lbl_1_bss_25BA0 == 0 &&
+#endif
+        if (
+#if VERSION != VERSION_JPN
+            lbl_1_bss_26C28 >= 300 &&
+#endif
+            fn_1_402D4() != 0 && lbl_1_bss_25BA0 == 0 &&
             lbl_1_bss_50E8 != 0x2D && lbl_1_bss_3C2A != 0x2D && fn_1_4C10() == 0 &&
             lbl_1_bss_25BA4 == 0) {
             game_start_gameover_event();
@@ -12276,9 +12446,13 @@ void fn_1_3DE80(void)
     up.y = 1.0f;
     up.z = 0.0f;
     fn_1_DCF54(&eye, &at, &up);
+#if VERSION == VERSION_JPN
+    lbl_1_bss_26C28++;
+#else
     if ((s32)++lbl_1_bss_26C28 > 1200) {
         lbl_1_bss_26C28 = 1200;
     }
+#endif
 
     packet = lbl_1_rodata_26F8;
     packet.image = 0x12;
@@ -12321,7 +12495,11 @@ void fn_1_3DE80(void)
     packet.z = 40.0f;
     fn_1_4F734(&packet);
 
-    if (lbl_1_bss_25BA0 == 0 && lbl_1_bss_26C28 > 60 && fn_1_402D4() != 0) {
+    if (lbl_1_bss_25BA0 == 0 &&
+#if VERSION != VERSION_JPN
+        lbl_1_bss_26C28 > 60 &&
+#endif
+        fn_1_402D4() != 0) {
         fn_1_304A8();
     }
 }
@@ -12542,7 +12720,9 @@ static inline s16 current_mode(void) {
 void fn_1_3EF14(void *arg1) {
     if (lbl_1_bss_3C12 != 0 ||
         (u16)(current_mode() - 13) <= 1 ||
+#if VERSION != VERSION_JPN
         current_mode() == 10 ||
+#endif
         current_mode() == 16) {
         fn_80008BA8(arg1, &lbl_1_bss_3C30, sizeof(Obj3C30));
     } else {
@@ -13520,6 +13700,9 @@ void fn_1_403D4(Fn40710Object *obj) {
     fn_1_496FC(obj->unk_10, h + ((obj->unk_14 - lineH) + (1.0f - fade) * lineH));
     fn_1_4A0D8(text);
     fn_1_496FC(obj->unk_10, h + ((obj->unk_14 - 10.0f) + 10.0f * (1.0f - fade)));
+#if VERSION == VERSION_JPN
+    fn_1_4A0D8(fn_1_15BA78("Are you sure?"));
+#endif
     for (i = 0; i < 2; i++) {
         char *labels[2] = {"YES", "NO"};
         GXColor color = (&obj->unk_28)[i];
@@ -13849,7 +14032,9 @@ u32 fn_1_40F34(void) {
 /* fzgx:end fn_1_40F34 */
 
 /* fzgx:begin fn_1_40F44 */
+#if VERSION != VERSION_JPN
 u8 fn_1_40F44(void) {
     return lbl_1_bss_25E90;
 }
+#endif
 /* fzgx:end fn_1_40F44 */
