@@ -191,26 +191,18 @@ s32 fn_1_48B0(u32 arg0, u32 arg1) {
 
 
 
-#pragma opt_propagation off
-s32 fn_1_48E8(u32 arg0, u32 arg1) {
-    u32 step;
-    u32 *counter;
-    u32 value;
-    s32 result;
-    u32 total;
+s32 fn_1_48E8(u32 size, u32 align) {
+    s32 start = lbl_801A6CFC;
+    u32 end;
 
-    counter = &lbl_801A6CFC;
-    value = *counter;
-    step = ((value - 1) / arg1) + 1;
-    result = arg1 * step;
-    total = result + arg0;
-    if (total > (*(u32 *)&lbl_801A6CF8)) {
+    start = align * ((start - 1) / align + 1);
+    end = start + size;
+    if (end > lbl_801A6CF8) {
         return 0;
     }
-    *counter = total;
-    return result;
+    lbl_801A6CFC = end;
+    return start;
 }
-#pragma opt_propagation reset
 
 u32 lbl_1_bss_F58;
 u32 lbl_1_bss_F5C;
