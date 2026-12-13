@@ -3109,69 +3109,57 @@ static inline f32 rand_unit(void) {
  return fn_1_584AC()/32767.0f;
 }
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 360 disassembly lines (effect_car/fn_1_6E62C.c) */
-#pragma opt_propagation off
+#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : (x) > (hi) ? (hi) : (x))
+
 void fn_1_6ED40(struct fn_1_6ED40_Arg0 *arg0, void *arg1) {
- f32 v20, v4, v6, v9, v12, v19;
- u8 v2;
- struct EffectPacket6ED40 loc_14;
- Fn183D28Vec3 loc_8;
- f32 color, spread;
- f64 clamp;
- f64 random;
+ f32 speed, accel, color, spread;
+ u8 count;
+ struct EffectPacket6ED40 packet;
+ Fn183D28Vec3 pos;
  f32 *dir = arg1;
- v20=fn_1_8652C(arg0->unk_18);
- if (v20 < 300.0f) return;
- memset( &loc_14,0,232);
- loc_14.id=arg0->unk_18;
- loc_14.kind=27;
- loc_14.flag=1;
- loc_14.owner=*(u32 *)(lbl_1_bss_38458->unk_8+EFFECT_MODEL(0xb0, 352));
+
+ speed=fn_1_8652C(arg0->unk_18);
+ if (speed < 300.0f) return;
+ memset(&packet,0,232);
+ packet.id=arg0->unk_18;
+ packet.kind=27;
+ packet.flag=1;
+ packet.owner=*(u32 *)(lbl_1_bss_38458->unk_8+EFFECT_MODEL(0xb0, 352));
  {
   static const Fn183D28Vec3 init = {0.0f, 0.1f, 1.5f};
-  loc_8 = init;
+  pos = init;
  }
  lbl_8006DC6C(arg0->unk_B8);
  mathutil_mtxA_set_translate((Vec3 *)&arg0->unk_3C);
- lbl_8006E1B0( (Fn183D28Vec3 *)(&loc_8), (Fn183D28Vec3 *)(&loc_8));
- v2=1;
- while(v2) {
- v4=v20/1000.0f;
- v6=v20/1250.0f;
- v19=0.1f+v4;
- v9=v20/5000.0f;
- v12=v20/25.0f;
- loc_14.pos=loc_8;
- loc_14.life=(60.0f*(0.2f+(fn_1_584AC()/32767.0f)));
- loc_14.life*=v4 < 0.0 ? 0.0 : v4 > 1.0 ? 1.0 : v4;
- clamp=v6 < 0.2f ? 0.2f : v6 > 0.8 ? 0.8 : v6;
- spread=clamp;
- loc_14.vel.x+=(f64)(spread*((fn_1_584AC()/32767.0f)-0.5));
- loc_14.vel.z+=(f64)(spread*((fn_1_584AC()/32767.0f)-0.5));
- loc_14.vel.x+=(f32)(dir[0]*v19);
- loc_14.vel.y+=(f32)(dir[1]*v19);
- loc_14.vel.z+=(f32)(dir[2]*v19);
- loc_14.pos.x-=loc_14.vel.x;
- loc_14.pos.y-=loc_14.vel.y;
- loc_14.pos.z-=loc_14.vel.z;
- clamp=v9 < 0.0 ? 0.0 : v9 > 0.2 ? 0.2 : v9;
- loc_14.size=0.1+clamp;
- clamp=v12 < 10.0 ? 10.0 : v12 > 40.0 ? 40.0 : v12;
- random=rand_unit();
- random*=clamp;
- loc_14.speed=30.0+random;
- color=0.8f+(f32)(0.2f*(fn_1_584AC()/32767.0f));
- loc_14.r=(136.0f*(0.5f*(1.0f+color)))/255.0f;
- loc_14.g=(136.0f*color)/255.0f;
- loc_14.b=(136.0f*color)/255.0f;
- loc_14.angle=0.0003*(fn_1_584AC()/32767.0f);
- loc_14.rate=(0.02+v4);
- loc_14.texture=182;
- fn_1_58F50(&loc_14);
- v2--;
+ lbl_8006E1B0(&pos, &pos);
+ count=1;
+ while(count) {
+  packet.pos=pos;
+  packet.life=60.0f*(0.2f+(fn_1_584AC()/32767.0f));
+  packet.life*=CLAMP(speed/1000.0f, 0.0, 1.0);
+  spread=CLAMP(speed/1250.0f, 0.2f, 0.8);
+  packet.vel.x+=spread*((fn_1_584AC()/32767.0f)-0.5);
+  packet.vel.z+=spread*((fn_1_584AC()/32767.0f)-0.5);
+  accel=0.1f+speed/1000.0f;
+  packet.vel.x+=dir[0]*accel;
+  packet.vel.y+=dir[1]*accel;
+  packet.vel.z+=dir[2]*accel;
+  packet.pos.x-=packet.vel.x;
+  packet.pos.y-=packet.vel.y;
+  packet.pos.z-=packet.vel.z;
+  packet.size=0.1+CLAMP(speed/5000.0f, 0.0, 0.2);
+  packet.speed=30.0+rand_unit()*CLAMP(speed/25.0f, 10.0, 40.0);
+  color=0.8f+0.2f*(fn_1_584AC()/32767.0f);
+  packet.r=(136.0f*(0.5f*(1.0f+color)))/255.0f;
+  packet.g=(136.0f*color)/255.0f;
+  packet.b=(136.0f*color)/255.0f;
+  packet.angle=0.0003*(fn_1_584AC()/32767.0f);
+  packet.rate=0.02+speed/1000.0f;
+  packet.texture=182;
+  fn_1_58F50(&packet);
+  count--;
  }
 }
-#pragma opt_propagation reset
 struct EffectData {
     u8 pad_00[0x08];
     u32 field_1c;

@@ -123,6 +123,14 @@ file from what actually unblocked functions; keep each item one or two lines.
   or a different register.
 - `int` vs `u8/s16` locals change sign/zero extension (`extsb`, `extsh`,
   `rlwinm ... 0xff`). Match the extension you see.
+- A clamp that only matched under `opt_propagation off` was a `CLAMP(expression, lo, hi)` macro (effect_car.c `fn_1_6ED40`,
+  2026-12-12). The macro repeats its expression, common-subexpression elimination holds it in a temporary assigned inside the
+  condition (`(t = speed / 1250.0f) < lo ? ...`), and an expression that contains an assignment is never propagated into the
+  next one. The result then gets its own register (`lfd f0 / fmr f0 / frsp f14, f0`). With the quotient in a named local the
+  clamp is propagated and its arms are written straight into the destination (`lfd f14 / frsp f14, f14`).
+  - Sign: a single-use value that retail keeps apart from its destination, next to a repeated quotient or product.
+  - Stack slots: a conditional expression allocates its conversion slots without freeing earlier ones. An `if`/`goto` or an
+    early return of an inlined helper frees them, so a frame 16 bytes short means `?:` in the original, not `if`.
 - **Auto-inline limit (measured on GC/1.3.2 -inline auto, 2026-12-12, car.c):** a function without `inline` is
   auto-inlined into later callers only if it has at most 30 lowered statements, the closing return included (each
   `goto`, `if` test and `return` counts; labels do not). It also keeps its out-of-line copy, which the retail link
