@@ -892,7 +892,7 @@
   },
   {
     "module": "main",
-    "source": "dol/TRKNubMainLoop.c",
+    "source": "dol/trk/mainloop.c",
     "symbols": [
       "TRKNubMainLoop"
     ],

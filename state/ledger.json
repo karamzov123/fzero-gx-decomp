@@ -41739,7 +41739,7 @@
   {
    "symbol": "TRKNubMainLoop",
    "module": "main",
-   "unit": "dol/TRKNubMainLoop.c",
+   "unit": "dol/trk/mainloop.c",
    "addr": 2148042312,
    "size": 248,
    "status": "matched",

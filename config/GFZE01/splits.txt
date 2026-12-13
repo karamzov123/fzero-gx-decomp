@@ -509,7 +509,7 @@ dol/runtime/ansi_fp.c:
 dol/runtime/math_ppc.c:
 	.text       start:0x800885B8 end:0x80088648 align:4
 
-dol/TRKNubMainLoop.c:
+dol/trk/mainloop.c:
 	.text       start:0x80088648 end:0x80088740 align:4
 
 dol/runtime/s_tan.c:
