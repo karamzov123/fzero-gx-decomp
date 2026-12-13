@@ -81,7 +81,7 @@ extern f32 GXGetYScaleFactor(u16 efbHeight, u16 xfbHeight);
 extern u32 GXSetDispCopyYScale(f32 vscale);
 extern GXRenderModeObj avPal528Mode;
 extern GXRenderModeObj avEuRgb60Mode;
-extern u32 rgn_lbl_801A9B54;
+extern u32 savedEuRgb60Mode;
 extern void fn_1_4955C(f32 x, f32 y);
 extern void fn_1_49590(f32 value);
 extern void fn_1_4AE0C(const char *format, ...);
@@ -815,7 +815,7 @@ static char *tv_mode_text(s16 message, s16 language);
 
 /* Starts the 50/60 Hz question. */
 void rgn_fn_1_A721C(void) {
-    rgn_lbl_1_bss_7031C.use60 = rgn_lbl_801A9B54 != 0;
+    rgn_lbl_1_bss_7031C.use60 = savedEuRgb60Mode != 0;
     rgn_lbl_1_bss_7031C.timer = 0;
     rgn_lbl_1_bss_7031C.state = 0;
     OSSetEuRgb60Mode(0);
