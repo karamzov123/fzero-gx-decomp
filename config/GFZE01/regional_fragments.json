@@ -1278,5 +1278,215 @@
     "regional_split": [
       "\t.text       start:0x0013EF64 end:0x0013F72C align:4"
     ]
+  },
+  {
+    "module": "main",
+    "source": "dol/axart/axartlpf.c",
+    "symbols": [
+      "AXARTLpf"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.2.5n",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "collapsed": true,
+    "matching_for": [
+      "GFZP01"
+    ],
+    "regional_split": [],
+    "split_start_for": {
+      "GFZP01": {
+        ".text": [
+          "AXARTLpf",
+          4
+        ],
+        ".data": "__coefs"
+      }
+    },
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "0x8002A9F0",
+        ".data": "0x8012D130"
+      }
+    }
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/fn_1_E6B28.c",
+    "symbols": [
+      "fn_1_E6B28",
+      "fn_1_E6B38"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "collapsed": true,
+    "matching_for": [
+      "GFZJ01"
+    ],
+    "regional_split": [],
+    "split_start_for": {
+      "GFZJ01": {
+        ".text": [
+          "fn_1_E6B28",
+          4
+        ]
+      }
+    },
+    "split_next_for": {
+      "GFZJ01": {
+        ".text": "0x000E6B48"
+      }
+    }
+  },
+  {
+    "module": "main",
+    "source": "dol/runtime/e_sqrt.c",
+    "symbols": [
+      "__ieee754_sqrt"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "collapsed": true,
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [],
+    "split_start_for": {
+      "GFZJ01": {
+        ".text": [
+          "__ieee754_sqrt",
+          4
+        ],
+        ".sdata2": "rgn_801A7178"
+      },
+      "GFZP01": {
+        ".text": [
+          "__ieee754_sqrt",
+          4
+        ],
+        ".sdata2": "rgn_801AAE20"
+      }
+    },
+    "split_next_for": {
+      "GFZJ01": {
+        ".text": "0x80087AE0",
+        ".sdata2": "0x801A7180"
+      },
+      "GFZP01": {
+        ".text": "0x80089F70",
+        ".sdata2": "0x801AAE28"
+      }
+    }
+  },
+  {
+    "module": "main",
+    "source": "dol/runtime/w_sqrt.c",
+    "symbols": [
+      "sqrt"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "collapsed": true,
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [],
+    "split_start_for": {
+      "GFZJ01": {
+        ".text": [
+          "sqrt",
+          4
+        ]
+      },
+      "GFZP01": {
+        ".text": [
+          "sqrt",
+          4
+        ]
+      }
+    },
+    "split_next_for": {
+      "GFZJ01": {
+        ".text": "0x80087C10"
+      },
+      "GFZP01": {
+        ".text": "0x8008A020"
+      }
+    }
+  },
+  {
+    "module": "main",
+    "source": "dol/runtime/math_api.c",
+    "symbols": [
+      "__fpclassifyd"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "collapsed": true,
+    "matching_for": [
+      "GFZJ01"
+    ],
+    "regional_split": [],
+    "split_start_for": {
+      "GFZJ01": {
+        ".text": [
+          "__fpclassifyd",
+          4
+        ]
+      }
+    },
+    "split_next_for": {
+      "GFZJ01": {
+        ".text": "0x80087BF0"
+      }
+    }
+  },
+  {
+    "module": "main",
+    "source": "dol/axfx/reverb_hi_4ch.c",
+    "symbols": [
+      "ReverbHICreateDpl2",
+      "HandleReverbDpl2",
+      "ReverbHIDpl2Free",
+      "AXFXReverbHiInitDpl2",
+      "AXFXReverbHiShutdownDpl2",
+      "AXFXReverbHiCallbackDpl2"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.2.5n",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "collapsed": true,
+    "matching_for": [
+      "GFZP01"
+    ],
+    "regional_split": [],
+    "split_start_for": {
+      "GFZP01": {
+        ".text": [
+          "ReverbHICreateDpl2",
+          4
+        ],
+        ".sdata2": "rgn_801AA4F8",
+        ".data": "lens$16"
+      }
+    },
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "0x800279E4",
+        ".sdata2": "0x801AA530",
+        ".data": "0x8012B218"
+      }
+    }
   }
 ]

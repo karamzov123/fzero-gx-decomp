@@ -3486,7 +3486,10 @@
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
     "collapsed": true,
     "split_next_for": {
       "GFZP01": {
@@ -5004,7 +5007,20 @@
     "mw_version": "GC/1.2.5n",
     "collapsed": true,
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"]
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "GXCPInterruptHandler",
+        ".data": "jumptable_8012AD40",
+        ".bss": "lbl_80178118"
+      }
+    },
+    "split_start_for": {
+      "GFZP01": {
+        ".data": "rgn_8012D500",
+        ".bss": "FifoObj"
+      }
+    }
   },
   {
     "module": "main",
@@ -5218,9 +5234,24 @@
       "__GXSetMatrixIndex"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
-    "collapsed": true
+    "collapsed": true,
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "GXSetGPMetric",
+        ".sdata2": "lbl_801A7178"
+      }
+    },
+    "split_start_for": {
+      "GFZP01": {
+        ".sdata2": "rgn_801AA698"
+      }
+    }
   },
   {
     "module": "main",

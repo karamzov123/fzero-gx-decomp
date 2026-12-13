@@ -1,3 +1,11 @@
+# dtk misses the atan table reference of lbl_8006D24C (see config/GFZE01/config.yml).
+add_relocations:
+- source: .text:0x8006D318
+  type: ha
+  target: lbl_80152860
+- source: .text:0x8006D31C
+  type: l
+  target: lbl_80152860
 detect_objects: true
 detect_strings: true
 extract:
