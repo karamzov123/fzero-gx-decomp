@@ -1,5 +1,9 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
+ * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "types.h"
 #include "version.h"
+#include "mathutil.h"
+#include "mathutil_vec_distance_sq.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/spline.h"
 #include "dolphin/hw_regs.h"
@@ -392,7 +396,6 @@ typedef struct {
 /* Literal pool of the retail TU (lbl_1_rodata_76A8): MWCC pools literals in
  * first-use order across the TU, so the earlier functions' literals come first. */
 
-#pragma fp_contract off
 void fn_1_FE7D8(u8 *arg0, s32 arg1) {
     FE7D8_Particle *p = (FE7D8_Particle *)arg0;
     FE7D8_Spawn *e;
@@ -433,7 +436,6 @@ void fn_1_FE7D8(u8 *arg0, s32 arg1) {
     p->spin_y = (s32)(768.0f * RANDF()) + 256;
     p->unk_34 = 0.0f;
 }
-#pragma fp_contract reset
 
 void fn_1_FEC7C(void *object) {
     s32 count;
@@ -476,7 +478,6 @@ typedef struct {
     f32 unk_9C;
     f32 unk_A0;
 } RoData_76A8;
-static inline f32 fn_1_FED34_operand(f32 right, f32 left) { return left + right; }
 void fn_1_FED34(void *arg0) {
     u8 sp8[16];
     s32 var_r30;
@@ -541,7 +542,7 @@ void fn_1_FED34(void *arg0) {
             *(Vec3 *)(var_r28 + 20) = *(Vec3 *)(var_r28 + 8);
             if (*(s32 *)(var_r28 + 4) >= 0x3C) {
                 if (*(f32 *)(var_r28 + 52) < (1.0f)) {
-                    *(f32 *)(var_r28 + 52) = fn_1_FED34_operand(((0.0500000007f)), (*(f32 *)(var_r28 + 52)));
+                    *(f32 *)(var_r28 + 52) += 0.05f;
                 }
                 if (*(f32 *)(var_r28 + 52) > (1.0f)) {
                     *(f32 *)(var_r28 + 52) = (1.0f);
@@ -620,9 +621,6 @@ void fn_1_FF038(void *owner_raw) {
     f32 width;
     f32 len;
     f32 dist;
-    f32 dy;
-    f32 dx;
-    f32 dz;
     f32 k;
     f32 alpha;
     f32 cr;
@@ -646,21 +644,15 @@ void fn_1_FF038(void *owner_raw) {
             } else {
                 len = 30.0f * e->scale / 4.0f;
             }
-            end.x = e->pos.x - (f32)(e->dir.x * len);
-            end.y = e->pos.y - (f32)(e->dir.y * len);
-            end.z = e->pos.z - (f32)(e->dir.z * len);
+            end.x = e->pos.x - e->dir.x * len;
+            end.y = e->pos.y - e->dir.y * len;
+            end.z = e->pos.z - e->dir.z * len;
             a = end;
             b = e->pos;
             mid.x = 0.5f * (a.x + b.x);
             mid.y = 0.5f * (a.y + b.y);
             mid.z = 0.5f * (a.z + b.z);
-            dx = a.x - b.x;
-            dy = a.y - b.y;
-            dz = a.z - b.z;
-            dist = dx * dx;
-            dist = dy * dy + dist;
-            dist = dz * dz + dist;
-            dist = 0.9 * lbl_8006D0B4(dist);
+            dist = 0.9 * lbl_8006D0B4(mathutil_vec_distance_sq((Vec3 *)&a, (Vec3 *)&b));
             if (fn_1_54E34(&mid, dist)) {
                 lbl_8006E1B0(&mid, &mid);
                 lbl_8006E1B0(&a, &a);
@@ -676,7 +668,7 @@ void fn_1_FF038(void *owner_raw) {
                 memset(&sprite, 0, sizeof(sprite));
                 lbl_8006DB74(sprite.mtx);
                 {
-                    k = 0.6f + (f32)(0.4f * ((u16)fn_1_584AC() / 32767.0f));
+                    k = 0.6f + 0.4f * ((u16)fn_1_584AC() / 32767.0f);
                     cr = 255.0f * (0.5f * (1.0f + k));
                     cg = 255.0f * (0.8f * k);
                     cb = 255.0f * (0.3f * k);
@@ -877,8 +869,8 @@ typedef struct {
 /* random fraction in [0, 1] */
 #define RAND_FRAC() ((f32)(u16)fn_1_584AC() / 32767.0f)
 
-/* velocity jittered by up to 10%; the casts keep retail's separate fmul/fadd */
-#define JITTER(v) ((f64)(0.9 * (v)) + (f64)(0.1 * (v) * RAND_FRAC()))
+/* velocity jittered by up to 10% */
+#define JITTER(v) (0.9 * (v) + 0.1 * (v) * RAND_FRAC())
 
 void fn_1_FF420(void *em_raw) {
     CasEmitter *em = (CasEmitter *)em_raw;
@@ -889,7 +881,7 @@ void fn_1_FF420(void *em_raw) {
     p = em->particles;
     memset(p, 0, sizeof(em->particles));
     for (i = 0; i < 20; i++, p++) {
-        p->life = (30.0f + (f32)(10.0f * RAND_FRAC()));
+        p->life = (30.0f + 10.0f * RAND_FRAC());
         p->pos = em->pos;
         p->prev = em->pos;
         v = em->vel.x;
@@ -917,7 +909,7 @@ void fn_1_FF6B8(void *em_raw) {
             p->life--;
         }
         if (p->life <= 0 && em->active > 0) {
-            p->life = (30.0f + (f32)(10.0f * RAND_FRAC()));
+            p->life = (30.0f + 10.0f * RAND_FRAC());
             p->pos = em->pos;
             p->prev = em->pos;
             v = em->vel.x;
@@ -991,15 +983,7 @@ void fn_1_FFA0C(void *em_raw) {
                 lbl_8006D7B0();
                 mathutil_mtxA_rotate_z(p->rot);
                 psvec_set(vec, *(f32 *)(LC_BASE + 0x2C), *(f32 *)(LC_BASE + 0x1C), *(f32 *)(LC_BASE + 0xC));
-                {
-                    f32 x = vec[0];
-                    f32 y = vec[1];
-                    f32 z = *(f32 *)(LC_BASE + 0x2C);
-                    x = x * x;
-                    x = y * y + x;
-                    x = z * z + x;
-                    dist = lbl_8006D0B4(x);
-                }
+                dist = lbl_8006D0B4(mathutil_sum_of_sq_3(vec[0], vec[1], *(f32 *)(LC_BASE + 0x2C)));
                 if (dist > 0.1f + size) {
                     lbl_8006DB74(mtx);
                     lbl_8006D848((dist - size) / dist);
@@ -1079,7 +1063,7 @@ void fn_1_FFC60(void *arg0) {
         *(f32 *)((u8 *)v2 + 28) = v0;
         *(f32 *)((u8 *)v2 + 32) = v0;
         *(f32 *)((u8 *)v2 + 36) = v0;
-        *(f32 *)((u8 *)v2 + 44) = v7 * (v6 + (f32)((f32)(u32)(fn_1_584AC() & 0xFFFF) / v3));
+        *(f32 *)((u8 *)v2 + 44) = v7 * (v6 + (f32)(u32)(fn_1_584AC() & 0xFFFF) / v3);
         *(f32 *)((u8 *)v2 + 40) = *(f32 *)((u8 *)v2 + 44);
         t5 = fn_1_584AC();
         --v11;
@@ -1161,9 +1145,21 @@ static inline s32 fn_1_FFE7C_less_equal(s32 quota, s32 index) {
     return quota <= index;
 }
 
+/* squared length of a vector */
+static inline f32 cas_vec_sq_len(const void *v) {
+    f32 x = ((const Vec3 *)v)->x;
+    f32 y = ((const Vec3 *)v)->y;
+    f32 z = ((const Vec3 *)v)->z;
+
+    return mathutil_sum_of_sq_3(x, y, z);
+}
+
+/* moves a value towards a target by a fraction of the distance */
+static inline void cas_approach(f32 *value, f32 target, f32 rate) {
+    *value += rate * (target - *value);
+}
+
 void fn_1_FFE7C(void *arg0) {
-    f32 v0;
-    f32 v1;
     f32 v2;
     f64 v3;
     f32 v4;
@@ -1179,16 +1175,7 @@ void fn_1_FFE7C(void *arg0) {
     s32 v8;
     f32 v16;
     f32 v38;
-    f32 v40;
-    f32 v41;
     f32 v43;
-    f32 v52;
-    f32 v55;
-    f32 v56;
-    f32 v57;
-    f32 v58;
-    f32 v59;
-    f32 v60;
     f32 v70;
     f32 v71;
     u32 v80;
@@ -1199,23 +1186,13 @@ void fn_1_FFE7C(void *arg0) {
     /* frame */
     f32 t4;
     u32 t6;
-    f32 t16;
     /* 13 instruction(s) not lifted: see the ??? markers */
 
     lbl_8006DBAC((Vec3 *)lbl_801A66CC);
     fn_8006E294((fn_1_9CCE8_Vec3 *)&loc_14);
     lbl_8006DBAC((Vec3 *)((u8 *)lbl_801A6D00 + 0x30));
     fn_8006E294(&loc_20);
-    v0 = loc_20.x;
-    v2 = loc_20.y;
-    v1 = loc_20.z;
-    v0 -= loc_14.x;
-    v2 -= loc_14.y;
-    v1 -= loc_14.z;
-    v0 = v0 * v0;
-    v0 = v2 * v2 + v0;
-    v0 = v1 * v1 + v0;
-    t4 = lbl_8006D0B4(v0);
+    t4 = lbl_8006D0B4(mathutil_vec_distance_sq((Vec3 *)&loc_20, (Vec3 *)&loc_14));
     *(f32 *)((u8 *)arg0 + 8) = t4;
     fn_1_681C(0, (u32 *)(void *)(loc_8));
     t6 = fn_1_1FB80(loc_8, 4096);
@@ -1227,7 +1204,7 @@ void fn_1_FFE7C(void *arg0) {
     v2 = *(f32 *)((u8 *)arg0 + 12);
     v3 = 0.5;
     v4 = 20.0f;
-    *(f32 *)((u8 *)arg0 + 12) = (f32)(v2 + (f32)(0.15f * (f32)(v6 - v2)));
+    *(f32 *)((u8 *)arg0 + 12) = v2 + 0.15f * (v6 - v2);
     v5 = *(f32 *)((u8 *)arg0 + 8);
     v6 = (v4 * *((u8 *)arg0 + 12));
     v7 = t6;
@@ -1248,55 +1225,35 @@ void fn_1_FFE7C(void *arg0) {
     /* Skip spawning when the active-particle quota is exhausted. */
     if (fn_1_FFE7C_less_equal(v8, v13)) goto active;
     if ((s32)*(u32 *)((u8 *)v14 + 48) == 0) {
-    *(f32 *)((u8 *)v14 + 0) = 6.0f * (f32)((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
-    *(f32 *)((u8 *)v14 + 4) = 6.0f * (f32)((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
-    *(f32 *)((u8 *)v14 + 8) = 6.0f * (f32)((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
+    *(f32 *)((u8 *)v14 + 0) = 6.0f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
+    *(f32 *)((u8 *)v14 + 4) = 6.0f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
+    *(f32 *)((u8 *)v14 + 8) = 6.0f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
     *(fn_1_9CCE8_Vec3 *)((u8 *)v14 + 12) = *(fn_1_9CCE8_Vec3 *)v14;
-    *(f32 *)((u8 *)v14 + 24) = -0.075f + (f32)(0.4f * (f32)((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f));
-    *(f32 *)((u8 *)v14 + 28) = -0.1f + (f32)(0.4f * (f32)((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f));
+    *(f32 *)((u8 *)v14 + 24) = -0.075f + 0.4f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f);
+    *(f32 *)((u8 *)v14 + 28) = -0.1f + 0.4f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f);
     v16 = 0.0f;
-    *(f32 *)((u8 *)v14 + 32) = v16 + (f32)(0.4f * (f32)((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f));
+    *(f32 *)((u8 *)v14 + 32) = v16 + 0.4f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f);
     *(f32 *)((u8 *)v14 + 36) = v16;
-    *(f32 *)((u8 *)v14 + 40) = 0.02f * (f32)(1.0f + (f32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
-    *(f32 *)((u8 *)v14 + 44) = 0.02f * (f32)(1.0f + (f32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
+    *(f32 *)((u8 *)v14 + 40) = 0.02f * (1.0f + (f32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
+    *(f32 *)((u8 *)v14 + 44) = 0.02f * (1.0f + (f32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
     *(f32 *)((u8 *)v14 + 40) = *(f32 *)((u8 *)v14 + 44);
-    *(u32 *)((u8 *)v14 + 48) = (s32)(30.0f + (f32)(180.0f * (f32)((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f)));
+    *(u32 *)((u8 *)v14 + 48) = (s32)(30.0f + 180.0f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f));
     }
 active:
     if ((s32)*(u32 *)((u8 *)v14 + 48) > 0) {
-    v40 = *(f32 *)((u8 *)v14 + 24);
-    v41 = *(f32 *)((u8 *)v14 + 28);
-    v38 = *(f32 *)((u8 *)v14 + 32);
-    v0 = v40 * v40;
-    v0 = v41 * v41 + v0;
-    v0 = v38 * v38 + v0;
-    t16 = lbl_8006D0B4(v0);
-    v38 = (f32)(t16);
-    v43 = v38;
-    *(f32 *)((u8 *)v14 + 40) = *(f32 *)((u8 *)v14 + 44) * (f32)(1.0f - (f32)((f32)(1.0f / (f32)(1.0f + (f32)(2.5f * v43))) * (f32)((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f)));
-    *(f32 *)((u8 *)v14 + 24) += (f32)(0.04f * (f32)(v43 * (f32)((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f)));
-    *(f32 *)((u8 *)v14 + 28) += (f32)(0.04f * (f32)(v43 * (f32)((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f)));
-    *(f32 *)((u8 *)v14 + 32) += (f32)(0.04f * (f32)(v43 * (f32)((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f)));
-    v52 = 0.04f;
-    v38 = -0.2f;
-    v55 = (-0.15f);
-    v56 = 0.0f;
-    v57 = 0.0005f;
-    v58 = *(f32 *)((u8 *)v14 + 28);
-    *(f32 *)((u8 *)v14 + 28) = (f32)(v58 - v57);
-    v59 = *(f32 *)((u8 *)v14 + 24);
-    *(f32 *)((u8 *)v14 + 24) = (f32)(v59 + (f32)(v52 * (f32)(v55 - v59)));
-    v60 = *(f32 *)((u8 *)v14 + 28);
-    v38 = (f32)((v38 - v60));
-    v38 = ((v52 * v38));
-    v38 = ((v60 + v38));
-    *(f32 *)((u8 *)v14 + 28) = v38;
-    v38 = (*(f32 *)((u8 *)v14 + 32));
-    *(f32 *)((u8 *)v14 + 32) = (f32)(v38 + (f32)(v52 * (f32)(v56 - v38)));
+    v43 = lbl_8006D0B4(cas_vec_sq_len((u8 *)v14 + 24));
+    *(f32 *)((u8 *)v14 + 40) = *(f32 *)((u8 *)v14 + 44) * (1.0f - (1.0f / (1.0f + 2.5f * v43)) * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f));
+    *(f32 *)((u8 *)v14 + 24) += 0.04f * (v43 * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f));
+    *(f32 *)((u8 *)v14 + 28) += 0.04f * (v43 * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f));
+    *(f32 *)((u8 *)v14 + 32) += 0.04f * (v43 * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f));
+    *(f32 *)((u8 *)v14 + 28) -= 0.0005f;
+    cas_approach((f32 *)((u8 *)v14 + 24), -0.15f, 0.04f);
+    cas_approach((f32 *)((u8 *)v14 + 28), -0.2f, 0.04f);
+    cas_approach((f32 *)((u8 *)v14 + 32), 0.0f, 0.04f);
     *(fn_1_9CCE8_Vec3 *)((u8 *)v14 + 12) = *(fn_1_9CCE8_Vec3 *)v14;
-    *(f32 *)((u8 *)v14 + 0) += (f32)(*(f32 *)((u8 *)v14 + 24) + (f32)(0.05f * (f32)((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f)));
-    *(f32 *)((u8 *)v14 + 4) += (f32)(*(f32 *)((u8 *)v14 + 28) + (f32)(0.05f * (f32)((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f)));
-    *(f32 *)((u8 *)v14 + 8) += (f32)(*(f32 *)((u8 *)v14 + 32) + (f32)(0.05f * (f32)((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f)));
+    *(f32 *)((u8 *)v14 + 0) += *(f32 *)((u8 *)v14 + 24) + 0.05f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f);
+    *(f32 *)((u8 *)v14 + 4) += *(f32 *)((u8 *)v14 + 28) + 0.05f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f);
+    *(f32 *)((u8 *)v14 + 8) += *(f32 *)((u8 *)v14 + 32) + 0.05f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f);
     v70 = 6.0f;
     v71 = 0.0f;
     while (*(f32 *)(v14) < v71) {
@@ -1324,7 +1281,7 @@ active:
     } else {
     v81 = *(f32 *)((u8 *)v14 + 36);
     v38 = (0.2f);
-    *(f32 *)((u8 *)v14 + 36) = (f32)(v81 + (f32)(v38 * (f32)(1.0f - v81)));
+    *(f32 *)((u8 *)v14 + 36) = v81 + v38 * (1.0f - v81);
     }
     if ((s32)*(u32 *)((u8 *)v14 + 48) <= 0) {
     *(f32 *)((u8 *)v14 + 36) = 0.0f;
@@ -1407,12 +1364,9 @@ static inline F65Color F65AssignColor(F65Color *dst, F65Color src) {
 #define CUR(i) (((u8 *)&cur)[i])
 
 static inline f32 F65Scale(f32 factor, f32 age) {
-    return 1.0f - (f32)((age - 1.0f) * factor);
+    return 1.0f - (age - 1.0f) * factor;
 }
 
-static inline f32 F65SquareAdd(f32 value, f32 sum) {
-    return sum + value * value;
-}
 void fn_1_10069C(void *obj_raw) {
     struct fn_1_10069C_Arg0 *obj = (struct fn_1_10069C_Arg0 *)obj_raw;
 #define arg0 effect
@@ -1521,7 +1475,7 @@ void fn_1_10069C(void *obj_raw) {
                         goto next; /* Keep the verified branch to next. */
                     }
                     size = 2.0f * node->size;
-                    ratio = (f32)(3.8f * arg0->unk_8) + 1.0f;
+                    ratio = 3.8f * arg0->unk_8 + 1.0f;
                     grow = ratio < 1.0f ? 1.0f : ratio > 20.0f ? 20.0f : ratio;
                     lbl_8006DBAC((Vec3 *)&mtxC);
                     if (fn_1_54E34(node, size * grow) == 0) {
@@ -1531,10 +1485,7 @@ void fn_1_10069C(void *obj_raw) {
                     if (pos.z >= -0.1) {
                         goto next; /* goto: loop step */
                     }
-                    dist = pos.x * pos.x;
-                    dist = F65SquareAdd(pos.y, dist);
-                    dist += pos.z * pos.z;
-                    dist = lbl_8006D0B4(dist);
+                    dist = lbl_8006D0B4(mathutil_sum_of_sq_3(pos.x, pos.y, pos.z));
                     if (dist > 10.0f) {
                         goto next; /* goto: loop step */
                     }
@@ -1580,10 +1531,10 @@ void fn_1_10069C(void *obj_raw) {
                     if (0.0f != snap[0] || 0.0f != snap[1]) {
                         snap[2] = 0.0f;
                         len = lbl_8006D668(snap);
-                        pos.x -= (f32)(size * snap[0]);
-                        pos.y -= (f32)(size * snap[1]);
-                        dir.x += (f32)(size * snap[0]);
-                        dir.y += (f32)(size * snap[1]);
+                        pos.x -= size * snap[0];
+                        pos.y -= size * snap[1];
+                        dir.x += size * snap[0];
+                        dir.y += size * snap[1];
                         width = 2.0f * size;
                         len += width;
                         lbl_8006D7DC(&pos);

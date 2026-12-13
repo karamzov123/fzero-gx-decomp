@@ -1,3 +1,5 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
+ * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "version.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
@@ -6,6 +8,8 @@
 #include "dolphin/hw_regs.h"
 #include "dolphin/os/OSFastCast.h"
 #include "lc_mtx.h"
+#include "mathutil.h"
+#include "mathutil_vec_distance_sq.h"
 #include "mathutil_mtxA_set_translate.h"
 
 extern u8 lbl_1_rodata_EB4[124];
@@ -855,9 +859,9 @@ void fn_1_98E18(fn_1_98E18_Burner *b) {
 
     p = b->pos;
     r = 0.5f * (10.0f * (b->radius / 0.5f));
-    p.x = p.x + (f32)(b->dir.x * r);
-    p.y = p.y + (f32)(b->dir.y * r);
-    p.z = p.z + (f32)(b->dir.z * r);
+    p.x = p.x + b->dir.x * r;
+    p.y = p.y + b->dir.y * r;
+    p.z = p.z + b->dir.z * r;
     r += 1.7f;
 
     lbl_8006DCA4();
@@ -891,6 +895,10 @@ typedef struct {
     u8 pad_0[0x4];
     s16 cam;
     s16 kind;
+    u8 pad_8[0x74];
+    fn_1_98F28_Vec pos;     /* 0x7C */
+    u8 pad_88[0x3ED];
+    s8 player;              /* 0x475 */
 } fn_1_98F28_Owner;
 
 typedef struct {
@@ -925,7 +933,7 @@ typedef struct {
 } fn_1_98F28_Event;
 
 
-extern f32 fn_1_9A0A8(u8 *p);
+extern f32 fn_1_9A0A8(fn_1_98F28_Owner *owner);
 extern f32 fn_1_A71AC(void);
 extern f32 fn_800728A8(s32, s32, s32, s32);
 extern f32 lbl_8006D534(void *, void *);
@@ -1013,7 +1021,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
     fn_1_98F28_Emitter *emit;
 
     color = b->color;
-    bright = fn_1_9A0A8((u8 *)owner);
+    bright = fn_1_9A0A8(owner);
     if (1.0f == bright) {
         if (b->bright > 0.0f) {
             bright = b->bright;
@@ -1026,7 +1034,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
     if (b->boost) {
         size *= 1.0f + (b->boost * b->boost) / 900.0f / 5.0f;
     }
-    fade = 1.0f - (f32)(0.05f * (b->flags & 1));
+    fade = 1.0f - 0.05f * (b->flags & 1);
     dist = fn_1_A71AC();
     dir = b->dir;
     lbl_8006DCA4();
@@ -1126,7 +1134,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
             f32 ex = speed - 1.2f;
             emit = *(fn_1_98F28_Emitter **)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(0xb8, 0xb8, 0x50));
             lbl_8006D7B0(lbl_8006D9D8(&b->pos));
-            sz = 0.24f + (f32)(0.64f * fwd.z);
+            sz = 0.24f + 0.64f * fwd.z;
             psvec_set(&pos, LC_MTX[11], LC_MTX[7], LC_MTX[3]);
             if (pos.z < 0.0f) {
                 sz = dist * (sz * (-0.2f * pos.z));
@@ -1142,7 +1150,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
                     t = (2.0f * ex) / (-0.2f * pos.z);
                     fn_1_98F28_min(&t, 0.5f);
                     t = t * fwd.z;
-                    t = t * (0.5f + (f32)(0.5f * (b->flags & 1)));
+                    t = t * (0.5f + 0.5f * (b->flags & 1));
                     c.x = bright * (color.x * t);
                     c.y = bright * (color.y * t);
                     c.z = bright * (color.z * t);
@@ -1152,9 +1160,9 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
                     p.color.a = 255;
                     lbl_8006E15C(1.0f, 0.6f, 1.0f);
                     psvec_set(&pos, LC_MTX[11], LC_MTX[7], LC_MTX[3]);
-                    p.rot = ((f32)(32768.0f * pos.x) + (f32)(24576.0f * pos.y)) / pos.z;
+                    p.rot = (32768.0f * pos.x + 24576.0f * pos.y) / pos.z;
                     fn_1_9EA94(&p);
-                    p.rot = (s16)(((f32)(53248.0f * pos.x) + (f32)(40960.0f * pos.y)) / pos.z) + 0x6000;
+                    p.rot = (s16)((53248.0f * pos.x + 40960.0f * pos.y) / pos.z) + 0x6000;
                     p.size *= 0.75f;
                     fn_1_9EA94(&p);
                 }
@@ -1172,7 +1180,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
         lbl_8006DCA4();
         lbl_8006E1B0(&b->pos, &pos);
         edge = (1.0 - PPC_FABS(lbl_8006D534(&pos, &fwd)));
-        fa = 0.11313709f * (10.0f + (f32)(80.0f * edge));
+        fa = 0.11313709f * (10.0f + 80.0f * edge);
         fa = -(fa * size / (pos.z * dist));
         if (fa > 0.05f) {
             fn_1_98F28_Color col;
@@ -1192,7 +1200,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
             rem = b->speed;
             cy = color.y;
             cz = color.z;
-            sz = 0.11313709f * (1.0f + (f32)(0.9f * rem));
+            sz = 0.11313709f * (1.0f + 0.9f * rem);
             sz *= size;
             em = *(fn_1_98F28_Emitter **)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(0x168, 0x168, 0xA0));
             c.x = bright * (color.x * g);
@@ -1212,9 +1220,9 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
             while (rem > 0.0f) {
                 lbl_8006E1B0(&pos, &b->trail[lbl_1_bss_6EA08][n]);
                 pp->pos = pos;
-                pp->pos.x += (f32)(0.2f * ((u16)fn_1_584AC() / 32767.0f - 0.5f));
-                pp->pos.y += (f32)(0.2f * ((u16)fn_1_584AC() / 32767.0f - 0.5f));
-                pp->pos.z += (f32)(0.2f * ((u16)fn_1_584AC() / 32767.0f - 0.5f));
+                pp->pos.x += 0.2f * ((u16)fn_1_584AC() / 32767.0f - 0.5f);
+                pp->pos.y += 0.2f * ((u16)fn_1_584AC() / 32767.0f - 0.5f);
+                pp->pos.z += 0.2f * ((u16)fn_1_584AC() / 32767.0f - 0.5f);
                 pp->size = 0.70710677f * sz;
                 pp->rot = ang;
                 if (rem < 4.0f) {
@@ -1230,9 +1238,9 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
                 }
                 rem -= 0.5f;
                 pp++;
-                pos.x += (f32)(0.4f * (dir.x * sz));
-                pos.y += (f32)(0.4f * (dir.y * sz));
-                pos.z += (f32)(0.4f * (dir.z * sz));
+                pos.x += 0.4f * (dir.x * sz);
+                pos.y += 0.4f * (dir.y * sz);
+                pos.z += 0.4f * (dir.z * sz);
                 n++;
                 ang += 0x2345;
                 sz *= 0.95f;
@@ -1273,7 +1281,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
                         rem = b->speed;
                         g = 1.0f;
                         em = *(fn_1_98F28_Emitter **)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(0x168, 0x168, 0xA0));
-                        sz = 0.11313709f * (1.0f + (f32)(0.9f * rem));
+                        sz = 0.11313709f * (1.0f + 0.9f * rem);
             sz *= size;
                         if (i < (s32)lbl_1_bss_6EA08) {
                             age = i + 4;
@@ -1298,27 +1306,15 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
                         for (j = 0; rem > 0.0f; rem -= 0.5f, j++) {
                             fn_1_98F28_Vec *prev = &b->trail[lbl_1_bss_6EA08][j];
                             fn_1_98F28_Vec *cur = &b->trail[i][j];
-                            f32 dz;
-                            f32 dy;
-                            f32 dx;
-                            f32 d2;
-                            dx = cur->x;
-                            dy = cur->y;
-                            dz = cur->z;
-                            dx -= prev->x;
-                            dy -= prev->y;
-                            dz -= prev->z;
-                            d2 = dx * dx;
-                            d2 += dy * dy;
-                            d2 += dz * dz;
+                            f32 d2 = mathutil_vec_distance_sq(cur, prev);
                             if (d2 < 0.05) {
                                 continue;
                             }
                             {
                                 lbl_8006E1B0(cur, pp);
-                                pp->pos.x += (f32)(0.15f * ((u16)fn_1_584AC() / 32767.0f - 0.5f));
-                                pp->pos.y += (f32)(0.15f * ((u16)fn_1_584AC() / 32767.0f - 0.5f));
-                                pp->pos.z += (f32)(0.15f * ((u16)fn_1_584AC() / 32767.0f - 0.5f));
+                                pp->pos.x += 0.15f * ((u16)fn_1_584AC() / 32767.0f - 0.5f);
+                                pp->pos.y += 0.15f * ((u16)fn_1_584AC() / 32767.0f - 0.5f);
+                                pp->pos.z += 0.15f * ((u16)fn_1_584AC() / 32767.0f - 0.5f);
                                 pp->size = 0.70710677f * sz * fn_1_98F28_clamp(2.0f * d2, 0.1f, 1.0f);
                                 pp->rot = ang;
                                 if (rem < 4.0f) {
@@ -1334,9 +1330,9 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
                                 }
                                 ang += 0x2345;
                                 n++;
-                                pos.x += (f32)(0.4f * (dir.x * sz));
-                                pos.y += (f32)(0.4f * (dir.y * sz));
-                                pos.z += (f32)(0.4f * (dir.z * sz));
+                                pos.x += 0.4f * (dir.x * sz);
+                                pos.y += 0.4f * (dir.y * sz);
+                                pos.z += 0.4f * (dir.z * sz);
                                 pp++;
                                 sz *= 0.95f;
                             }
@@ -1359,7 +1355,7 @@ void fn_1_9A0A4(void) {
 
 extern int fn_1_6EC0(u8);
 extern u32 fn_1_5910(void);
-extern void fn_1_681C(u32, f32 *);
+extern void fn_1_681C(u8, void *);
 
 static inline f32 clampz(f32 t)
 {
@@ -1369,26 +1365,17 @@ static inline f32 clampz(f32 t)
     return 0.0f;
 }
 
-/* WARNING: compiler-diff device, not original code. */
-#pragma opt_propagation off
-f32 fn_1_9A0A8(u8 *p)
+/* 0 when the car is close to the current camera, rising to 1 at a squared distance of 50 */
+f32 fn_1_9A0A8(fn_1_98F28_Owner *owner)
 {
-    f32 v[3];
+    Vec3 camera;
     f32 r = 1.0f;
-    f32 a, c, b, d;
-    u8 id;
-    id = p[0x475];
-    if (fn_1_6EC0(id)) {
-        if ((s8)p[0x475] == fn_1_5910()) {
-            fn_1_681C(p[0x475], v);
-            a = v[0] - *(f32 *)(p + 0x7c);
-            b = v[1];
-            b = b - *(f32 *)(p + 0x80);
-            c = v[2];
-            c = c - *(f32 *)(p + 0x84);
-            d = a * a;
-            d = d + b * b;
-            d = d + c * c;
+    f32 d;
+
+    if (fn_1_6EC0(owner->player)) {
+        if (owner->player == fn_1_5910()) {
+            fn_1_681C(owner->player, &camera);
+            d = mathutil_vec_distance_sq(&camera, &owner->pos);
             if (clampz(d - 15.0f) / 35.0f < 0.0f) {
                 r = 0.0f;
             } else if (clampz(d - 15.0f) / 35.0f > 1.0f) {
@@ -1400,7 +1387,6 @@ f32 fn_1_9A0A8(u8 *p)
     }
     return r;
 }
-#pragma opt_propagation reset
 
 #if VERSION != VERSION_JPN
 /* Unknown retail object: 12 zero bytes after the "burner.c" literal in GFZE01/GFZP01 .data; GFZJ01 has none. */
