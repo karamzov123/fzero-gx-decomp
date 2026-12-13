@@ -180,7 +180,7 @@ extern void fn_1_12D354(void *, void *, void *);
 extern void fn_1_8F198(void *, s32, u32, u32);
 extern void fn_1_8F45C(Fn1_8F45C_Object *obj, s32 idx, u32 mask, u32 mask2);
 extern void fn_1_8F62C(void *context);
-extern void fn_1_12CEA8(u32 arg0, u32 arg1, u32 arg2, u32 arg3, s32 arg4);
+extern void fn_1_12CEA8(s16 arg0, Fn12E0B8_Car *cars, u32 arg2, u32 arg3, s32 arg4);
 extern void fn_1_8F494(void *);
 extern int fn_1_41488(Sig_fn_1_41488_Fn41488Data *, const char *);
 extern void fn_1_933D8(Fn12E0B8_Car *, void *, u16);
@@ -419,28 +419,21 @@ p->e[i].v[j] = fn_1_151BE8(p->e[i].b, k + j);
 
 /* fzgx:begin fn_1_12B5B4 */
 
-typedef struct {
-    u32 unk_0;
-    u32 pad_4;
-} Fn_1_12B5B4Entry;
-
-typedef struct {
-    u8 pad_0[0x81A8];
-    Fn_1_12B5B4Entry unk_81A8[3];
-} Fn_1_12B5B4Data;
-
-#pragma opt_unroll_loops off
 void fn_1_12B5B4(s16 arg0, s16 arg1)
 {
-    Fn_1_12B5B4Data* data = (Fn_1_12B5B4Data*)fn_1_36AD0() + arg0;
-    s16 i = 0;
-    while (i < 3) {
-        data->unk_81A8[i].unk_0 =
-            lbl_1_bss_8B2E0.colors[arg0][(s16)(arg1 % 4)][i];
-        i++;
+    struct Blk *p;
+    s16 i;
+    s16 j;
+    s16 k;
+
+    p = (struct Blk *)fn_1_36AD0() + arg0;
+    k = arg1 % 4;
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 1; j++) {
+            p->e[i].v[j] = lbl_1_bss_8B2E0.colors[arg0][k][i];
+        }
     }
 }
-#pragma opt_unroll_loops reset
 /* fzgx:end fn_1_12B5B4 */
 
 /* fzgx:begin fn_1_12B664 */
@@ -1163,99 +1156,23 @@ s16 fn_1_12CCB0(s16 arg0, s16 arg1) {
 /* fzgx:end fn_1_12CCB0 */
 
 /* fzgx:begin fn_1_12CEA8 */
-static inline u32 get_kind(u32 arg0) {
-    MachineRecord *base;
+/* Sets up the one or two machines that come with machine `id` (fn_1_12CCB0). */
+void fn_1_12CEA8(s16 id, Fn12E0B8_Car *cars, u32 mask, u32 mask2, s32 tracked) {
     s16 i;
-    if ((s16)arg0 < 41)
-        return arg0;
-    base = fn_1_12F118();
-    if (!base)
-        return 6;
-    if ((u8 *)base != fn_1_36AD0()) {
-        for (i = 0; i < 9; i++) {
-            if ((s16)arg0 == base[i].id)
-                return base[i].kind;
-        }
-    } else {
-        if ((s16)arg0 >= 50 && (s16)arg0 <= 53)
-            return base[(s16)arg0 - 50].kind;
-        if ((s16)arg0 >= 54 && (s16)arg0 <= 57)
-            return base[(s16)arg0 - 54].kind;
-        for (i = 0; i < 4; i++) {
-            if ((s16)arg0 == base[i].id)
-                return base[i].kind;
-        }
-    }
-    return 6;
-}
+    s32 machine;
 
-static inline s16 get_item(u32 arg0, s16 i) {
-    switch ((s16)get_kind(arg0)) {
-    case 21:
-        switch (i) {
-        case 0: return 41;
-        default: return -1;
-        }
-    case 33:
-        switch (i) {
-        case 0: return 42;
-        case 1: return 43;
-        default: return -1;
-        }
-    default: return -1;
-    }
-}
-
-static inline s16 get_count(u32 arg0) {
-    switch ((s16)get_kind(arg0)) {
-    case 21: return 1;
-    case 33: return 2;
-    default: return 0;
-    }
-}
-
-#pragma opt_dead_assignments off
-void fn_1_12CEA8(u32 arg0, u32 arg1, u32 arg2, u32 arg3, s32 arg4) {
-    u32 v9;
-    u32 v1;
-    u32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    u32 v6;
-    u32 v7;
-    u32 v8;
-    s16 v0;
-    s32 item;
-    v0 = arg0;
-    v1 = v0 - 50;
-    v2 = 0x81c0;
-    v3 = v1 * v2;
-{
-    s32 fzgx_loop_v5_2101;
-    v4 = (v0 - 54) * v2;
-    fzgx_loop_v5_2101 = 0;
-    v6 = v2;
-    v7 = arg1;
-    v8 = 0;
-    v9 = arg1;
-    while ((s16)fzgx_loop_v5_2101 < get_count(arg0)) {
-        item = get_item(arg0, fzgx_loop_v5_2101);
-        if (item != -1) {
-            if (arg4) {
-                fn_1_12D354((void *)item, (void *)arg2, (void *)v9);
-                fn_1_8F198((void *)v9, item, arg2, arg3);
+    for (i = 0; i < fn_1_12CB04(id); i++) {
+        machine = fn_1_12CCB0(id, i);
+        if (machine != -1) {
+            if (tracked) {
+                fn_1_12D354((void *)machine, (void *)mask, &cars[i]);
+                fn_1_8F198(&cars[i], machine, mask, mask2);
             } else {
-                fn_1_8F45C((Fn1_8F45C_Object *)v9, item, arg2, arg3);
+                fn_1_8F45C((Fn1_8F45C_Object *)&cars[i], machine, mask, mask2);
             }
         }
-        v9 += 0x4e0;
-        fzgx_loop_v5_2101++;
     }
-    v5 = fzgx_loop_v5_2101;
 }
-}
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_1_12CEA8 */
 
 /* fzgx:begin fn_1_12D254 */
@@ -1359,7 +1276,7 @@ void fn_1_12D404(u8 *machines, u8 *children, u32 mask, u32 heap,
             }
             fn_1_435C((void *)priority);
             *handle = fn_1_3F8C(robExec, fn_1_8F62C, machine, taskPriority);
-            fn_1_12CEA8(id, (u32)child, playerMask, mask2, tracked);
+            fn_1_12CEA8(id, (Fn12E0B8_Car *)child, playerMask, mask2, tracked);
             startChildTasks(id, child, *childHandle, taskPriority, priority);
             fn_1_12E0B8(player, id, (Fn12E0B8_Car *)(machine), (Fn12E0B8_Car *)(child), 0, names, 1);
         }
