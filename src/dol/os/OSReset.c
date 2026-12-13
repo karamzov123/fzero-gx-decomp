@@ -1,3 +1,4 @@
+#include "version.h"
 #include "types.h"
 #include <dolphin/os.h>
 #include "dolphin/os/OSReset.h"
@@ -10,7 +11,13 @@ typedef struct OSResetQueue {
     OSResetFunctionInfo *last;
 } OSResetQueue;
 
-OSResetQueue ResetFunctionQueue;
+static OSResetQueue ResetFunctionQueue;
+#if VERSION == VERSION_PAL
+static u32 bootThisDol;
+#define KEEP_CALIBRATION(reset) ((reset) == 2 || ((reset) == 0 && bootThisDol))
+#else
+#define KEEP_CALIBRATION(reset) ((reset) == 2)
+#endif
 
 void OSRegisterResetFunction(OSResetFunctionInfo *func) {
     OSResetFunctionInfo *tmp;
@@ -155,7 +162,7 @@ void OSResetSystem(int arg0, u32 arg1, int arg2) {
     OSSram *t5;
     OSDisableScheduler();
     __OSStopAudioSystem();
-    if (arg0 == 2) {
+    if (KEEP_CALIBRATION(arg0)) {
         v0 = __PADDisableRecalibration(1);
     }
     while (!CallResetFunctions(0)) {}
@@ -174,6 +181,11 @@ void OSResetSystem(int arg0, u32 arg1, int arg2) {
         ICFlashInvalidate();
         Reset(arg1 << 3);
     } else if (arg0 == 0) {
+#if VERSION == VERSION_PAL
+        if ((*(u32 *)RESET_CACHED(0x30ec) = bootThisDol) != 0) {
+            __PADDisableRecalibration(v0);
+        }
+#endif
         KillThreads();
         OSEnableScheduler();
         __OSReboot(arg1, arg2);

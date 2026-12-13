@@ -37,7 +37,11 @@ s32 CARDFastDeleteAsync(s32 chan, s32 fileNo, CARDCallback callback) {
     }
     dir = fn_8002C4BC(card);
     ent = &dir[fileNo];
+#if VERSION == VERSION_PAL
+    result = __CARDIsWritable(card, ent);
+#else
     result = __CARDAccess(card, ent);
+#endif
     if (result < 0) {
         return __CARDPutControlBlock(card, result);
     }

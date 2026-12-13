@@ -1,8 +1,10 @@
+#include "version.h"
 #include <dolphin/os.h>
 #include <dolphin/os/OSAlarm.h>
 #include <dolphin/os/OSContext.h>
 #include <dolphin/os/OSError.h>
 #include <dolphin/os/OSInterrupt.h>
+#include <dolphin/os/OSReset.h>
 #include <dolphin/os/OSTime.h>
 
 void PPCMtdec(u32 val);
@@ -16,6 +18,13 @@ struct OSAlarmQueue {
     OSAlarm *head;
     OSAlarm *tail;
 } AlarmQueue;
+
+#if VERSION == VERSION_PAL
+BOOL __DVDTestAlarm(OSAlarm *alarm);
+static BOOL OnReset_OSAlarm(BOOL final);
+
+static OSResetFunctionInfo ResetFunctionInfo_OSAlarm = {OnReset_OSAlarm, 0xFFFFFFFF, NULL, NULL};
+#endif
 
 static inline void SetTimer(OSAlarm *alarm) {
     OSTime delta;
@@ -33,6 +42,9 @@ void OSInitAlarm(void) {
     if (__OSGetExceptionHandler(8) != (void *)DecrementerExceptionHandler) {
         AlarmQueue.head = AlarmQueue.tail = 0;
         __OSSetExceptionHandler(8, (void *)DecrementerExceptionHandler);
+#if VERSION == VERSION_PAL
+        OSRegisterResetFunction(&ResetFunctionInfo_OSAlarm);
+#endif
     }
 }
 
@@ -191,3 +203,23 @@ static asm void DecrementerExceptionHandler(register __OSException exception, re
     stwu r1, -0x8(r1)
     b DecrementerExceptionCallback
 }
+
+#if VERSION == VERSION_PAL
+static BOOL OnReset_OSAlarm(BOOL final) {
+    OSAlarm *alarm;
+    OSAlarm *next;
+
+    if (final) {
+        alarm = AlarmQueue.head;
+        next = alarm ? alarm->next : NULL;
+        while (alarm) {
+            if (!__DVDTestAlarm(alarm)) {
+                OSCancelAlarm(alarm);
+            }
+            alarm = next;
+            next = alarm ? alarm->next : NULL;
+        }
+    }
+    return TRUE;
+}
+#endif

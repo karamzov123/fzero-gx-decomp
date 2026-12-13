@@ -1,3 +1,4 @@
+#include "version.h"
 #include <dolphin/si/SIPriv.h>
 #include <dolphin/os.h>
 #include <dolphin/os/OSAlarm.h>
@@ -19,7 +20,11 @@ void SISetSamplingRate(u32 msec);
 
 u32 lbl_801A6818;
 
+#if VERSION == VERSION_PAL
+const char *__SIVersion = "<< Dolphin SDK - SI\trelease build: Apr 17 2003 12:33:19 (0x2301) >>";
+#else
 const char *__SIVersion = "<< Dolphin SDK - SI\trelease build: Sep  5 2002 05:33:08 (0x2301) >>";
+#endif
 
 static SIControl Si = {
     -1, 0, 0, ((void *)0), ((void *)0),

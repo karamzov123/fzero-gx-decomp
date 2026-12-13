@@ -1,3 +1,4 @@
+#include "version.h"
 #include <dolphin/types.h>
 #include <dolphin/os.h>
 #include <dolphin/os/OSAlarm.h>
@@ -51,7 +52,11 @@ static DVDCommandBlock DummyCommandBlock;
 static OSAlarm ResetAlarm;
 
 typedef void (*stateFunc)(DVDCommandBlock *block);
+#if VERSION == VERSION_PAL
+const char *__DVDVersion = "<< Dolphin SDK - DVD\trelease build: Jul 23 2003 11:27:57 (0x2301) >>";
+#else
 const char *__DVDVersion = "<< Dolphin SDK - DVD\trelease build: Oct 29 2002 09:56:49 (0x2301) >>";
+#endif
 stateFunc lbl_801A6904;
 BOOL DVDInitialized;
 BOOL FirstTimeInBootrom;
@@ -208,7 +213,7 @@ void DVDInit() {
 void stateReadingFST(void) {
     lbl_801A6904 = (stateFunc)stateReadingFST;
     if (bootInfo->FSTMaxLength < BB2.FSTLength) {
-        OSPanic("dvd.c", 0x287, "DVDChangeDisk(): FST in the new disc is too big.   ");
+        OSPanic("dvd.c", VERSION_SELECT(647, 650, 647), "DVDChangeDisk(): FST in the new disc is too big.   ");
     }
     DVDLowRead(bootInfo->FSTLocation, (BB2.FSTLength + 0x1f) & ~0x1f,
                 BB2.FSTPosition, cbForStateReadingFST);
@@ -506,7 +511,7 @@ void cbForStateCheckID2(u32 state) {
         lbl_801A68F4 = 0;
         lbl_801A6904 = (stateFunc)stateReadingFST;
         if (bootInfo->FSTMaxLength < BB2.FSTLength) {
-            OSPanic("dvd.c", 0x287, "DVDChangeDisk(): FST in the new disc is too big.   ");
+            OSPanic("dvd.c", VERSION_SELECT(647, 650, 647), "DVDChangeDisk(): FST in the new disc is too big.   ");
         }
         DVDLowRead(bootInfo->FSTLocation,
                     (BB2.FSTLength + 0x1f) & ~0x1f,
@@ -1405,3 +1410,14 @@ void __DVDPrepareResetAsync(DVDCBCallback callback) {
     }
     OSRestoreInterrupts(enabled);
 }
+
+#if VERSION == VERSION_PAL
+BOOL __DVDLowTestAlarm(OSAlarm *alarm);
+
+BOOL __DVDTestAlarm(OSAlarm *alarm) {
+    if (alarm == &ResetAlarm) {
+        return TRUE;
+    }
+    return __DVDLowTestAlarm(alarm);
+}
+#endif

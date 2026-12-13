@@ -10,7 +10,7 @@
 
 CARDControl lbl_80177960[2];
 DVDDiskID lbl_80177B80;
-u16 lbl_801A6BC0 __attribute__((aligned(32)));
+u16 lbl_801A6BC0;
 
 void OSCancelAlarm(OSAlarm *alarm);
 void OSSetAlarm(OSAlarm *alarm, OSTime tick, OSAlarmHandler handler);
@@ -419,7 +419,11 @@ s32 __CARDEraseSector(s32 chan, u32 addr, CARDCallback callback) {
     return result;
 }
 
+#if VERSION == VERSION_PAL
+const char *__CARDVersion = "<< Dolphin SDK - CARD\trelease build: Apr 17 2003 12:34:19 (0x2301) >>";
+#else
 const char *__CARDVersion = "<< Dolphin SDK - CARD\trelease build: Sep  5 2002 05:35:20 (0x2301) >>";
+#endif
 
 s32 OnReset_CARDBios(u32 arg0);
 OSResetFunctionInfo lbl_8012AA50 = {
