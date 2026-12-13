@@ -1,3 +1,4 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 /* get_line.c: the course "line" debug probe. fn_1_106EB0 prints the player's lateral position on its
  * line entry and records it, once per position step, in a 512-sample buffer per lap (`il`);
  * fn_1_1071E8 rebuilds a point, its half-width and normal from a recorded sample. */
@@ -5,13 +6,11 @@
 #include "ppc_intrinsics.h"
 #include "fpscr.h"
 #include "dolphin/hw_regs.h"
+#include "game/vec3.h"
+#include "mathutil_mtxA_set_translate.h"
+#include "mathutil_mtxA_translate_col.h"
+#include "mathutil_mtxA_translate_y.h"
 #include "psvec.h"
-
-typedef struct Vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
 
 /* one course line entry (0x80 bytes); fn_1_20258 measures it */
 typedef struct LineEntry {
@@ -143,6 +142,7 @@ void fn_1_1071C0(void) {
     }
 }
 
+/* out = the locked-cache matrix's y axis times factor */
 #define normal_out(dst, factor) do { \
  f32 z,y,x,s; \
  Vec3 *out=dst; \
@@ -152,23 +152,13 @@ void fn_1_1071C0(void) {
  x*=s; y*=s; z*=s; \
  out->x=x; out->y=y; out->z=z; \
 } while (0)
-/* Translate the locked-cache matrix along one of its columns. */
-#define TRANSLATE_COL(p, c, sc) \
- p##x=m[0][c]; p##y=m[1][c]; p##z=m[2][c]; \
- p##wz=m[2][3]; p##wy=m[1][3]; p##wx=m[0][3]; \
- p##s=sc; \
- p##z=p##z*p##s+p##wz; p##y=p##y*p##s+p##wy; p##x=p##x*p##s+p##wx; \
- m[0][3]=p##x; m[1][3]=p##y; m[2][3]=p##z
 #define SAMPLE(i) (*(s8 *)(lbl_1_bss_86EC0 + (i) + (lbl_1_bss_86EC7 << 9)))
 #define SAMPLE_AT(i) (*(s8 *)(lbl_1_bss_86EC0 + ((i) + (lbl_1_bss_86EC7 << 9))))
-#pragma opt_lifetimes off
+/* WARNING: compiler-diff device, not original code: opt_dead_assignments off. Without it only the two copies of
+ * normal_out differ (20 rows: the factor takes f0 where retail has f3). That block has the shape of the kernel
+ * mathutil_mtxA_z_axis_scaled for column 1, which this tree does not have. */
 #pragma opt_dead_assignments off
 u32 fn_1_1071E8(u8 *arg0,u32 arg1,void *arg2,void *arg3,void *arg4) {
- f32 az,ay,ax,awz,awy,awx,as;
- f32 bz,by,bx,bwz,bwy,bwx,bs;
- f32 f;
- f32 cz,cy,cx,cwz,cwy,cwx,cs;
- f32 dz,dy,dx,dwy,dwz,dwx,ds;
  f32 loc_C,loc_8;
  s32 v1,v2;
  LineEntry *v4;
@@ -187,20 +177,17 @@ u32 fn_1_1071E8(u8 *arg0,u32 arg1,void *arg2,void *arg3,void *arg4) {
   while(arg1!=0 && SAMPLE_AT(arg1)==-128) --arg1;
  }
  if(0.0==loc_C) {
-  f32 z,y,x;
   lbl_8006DC6C(v4);
-  x=*(volatile f32*)&v4->pos.x;  /* fzgx-allow: S2 volatile view keeps the verified load order */
-  y=v4->pos.y; z=v4->pos.z;
-  m[0][3]=x;m[1][3]=y;m[2][3]=z;
+  mathutil_mtxA_set_translate(&v4->pos);
  } else lbl_8006DBAC(v4);
  if(v4->flags&1) loc_C=-loc_C;
  if(v4->flags&0x02200000) {
-  TRANSLATE_COL(a, 0, (t2*(SAMPLE(arg1)/256.0)));
+  mathutil_mtxA_translate_x(t2*(SAMPLE(arg1)/256.0));
   half=0.0f;
  } else if(v4->flags&0x01800000) {
   if(1.0!=loc_C) lbl_8006E15C(1.0f,loc_C,1.0f);
-  mathutil_mtxA_rotate_z((32768.0*(v4->hcylin*(SAMPLE(arg1)/128.0))));
-  TRANSLATE_COL(b, 1, (0.5*-v4->unk_68));
+  mathutil_mtxA_rotate_z(32768.0*(v4->hcylin*(SAMPLE(arg1)/128.0)));
+  mathutil_mtxA_translate_y(0.5*-v4->unk_68);
   half=0.5*v4->unk_68;
  } else {
   width=0.5*(v4->scl_x/t2);
@@ -210,12 +197,12 @@ u32 fn_1_1071E8(u8 *arg0,u32 arg1,void *arg2,void *arg3,void *arg4) {
   if(PPC_FABS(pos)<width) {
    lbl_8006E0B4(pos*t2,(0.5*-v4->scl_y),0.0f);
   } else if(PPC_FABS(pos)>0.5-width) {
-   lbl_8006E0B4((t2*((f64)(0.5*sign)-pos)),(0.5*v4->scl_y),0.0f);
+   lbl_8006E0B4((t2*(0.5*sign-pos)),(0.5*v4->scl_y),0.0f);
   } else {
-   f=(pos-(f32)(sign*width))/(0.5-(f64)(2.0*width));
-   TRANSLATE_COL(c, 0, (0.5*(sign*v4->scl_x)));
-   mathutil_mtxA_rotate_z((32768.0f*f));
-   TRANSLATE_COL(d, 1, (0.5*-v4->scl_y));
+   pos=(pos-sign*width)/(0.5-2.0*width);
+   mathutil_mtxA_translate_x(0.5*(sign*v4->scl_x));
+   mathutil_mtxA_rotate_z(32768.0f*pos);
+   mathutil_mtxA_translate_y(0.5*-v4->scl_y);
   }
   half=0.5*v4->scl_y;
  }
@@ -230,7 +217,6 @@ u32 fn_1_1071E8(u8 *arg0,u32 arg1,void *arg2,void *arg3,void *arg4) {
  return v4->flags;
 }
 #pragma opt_dead_assignments reset
-#pragma opt_lifetimes reset
 
 void fn_1_10780C(void *arg0, void *arg1, u32 *arg2, void *arg3) {
     u8 *t0;
