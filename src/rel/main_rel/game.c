@@ -10579,12 +10579,12 @@ void fn_1_36B10(void)
     if (lbl_1_bss_3C30.unk_0 & 4) {
         return;
     }
-    /* A debug button check without its body. Retail tests bit 10 of the held buttons and then does nothing with the
-     * result. F-Zero AX (disc GFZJ8P Rev C, main.dol, address 80061794) has the same dead test at the same place, so it
-     * was in the source.
-     * REVIEW NOTE: the second half is inferred. An empty body alone loses the test; a second one-bit test in front of it
-     * keeps the first and leaves no code itself. Bit 11 of the pressed buttons is taken from camera_c.c, which resets
-     * its debug views on exactly this pair; retail does not show which bit it was here. */
+    /* WARNING: compiler-diff device, not original code: the second button test below. It is there because it matches;
+     * nothing shows which test, if any, stood there.
+     * The first test is original: a debug button check without its body. Retail tests bit 10 of the held buttons and
+     * then does nothing with the result. F-Zero AX (disc GFZJ8P Rev C, main.dol, address 80061794) has the same dead
+     * test at the same place. An empty body alone loses it; a second one-bit test keeps it and leaves no code itself.
+     * Bit 11 of the pressed buttons comes from camera_c.c, which resets its debug views on this pair. */
     if (PAD_BIT(lbl_1_bss_D58.unk_0, 10) && PAD_BIT(lbl_1_bss_D58.unk_8, 11)) {
     }
     if (lbl_1_bss_50E8 != -1) {

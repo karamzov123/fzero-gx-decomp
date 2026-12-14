@@ -10488,7 +10488,9 @@ typedef void (*MemcardChannelFunc)(fn_1_B4AC0_Channel *);
 /* Puts `val`, rotated left by `rot`, into bits mb..me of `reg`.
  * WARNING: compiler-diff device, not original code. Super Monkey Ball's game code uses no such intrinsic. Retail inserts each field into a
  * fresh zero that plain masks fold away and that bit-field stores share between the two arms; GXTev.c's register
- * field macro is built on the same intrinsic. No retail name proves it. */
+ * field macro is built on the same intrinsic. No retail name proves it.
+ * F-Zero AX (disc GFZJ8P Rev C, main.dol, 8007b5c4) also inserts each field into a fresh zero and narrows the result.
+ * Compiled the way AX seems to be, only the intrinsic does that: masks fold, and bit-fields narrow the value instead. */
 #define PAD_FIELD_INSERT(reg, val, rot, mb, me) ((reg) = PPC_RLWIMI((reg), (val), (rot), (mb), (me)))
 #define SET_DIRS_LOW(val) PAD_FIELD_INSERT(lbl_1_bss_77309, (val), 0, 28, 31)
 #define SET_DIRS_HIGH(buttons) PAD_FIELD_INSERT(lbl_1_bss_77309, (buttons), 28, 24, 27)

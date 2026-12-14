@@ -143,6 +143,9 @@ file from what actually unblocked functions; keep each item one or two lines.
     four literal-order placeholders were a percentage, a clamp, a sign and a course-clearance helper).
   - if retail's pool has two constants in one order but loads or hoists them in the other, an out-of-line helper copy
     created them (effect_car.c `60 * (0.05 + 0.08 * k)`): within one function both orders are the same.
+  - if retail inlines a function *and* keeps it on its own, and ours is too big to inline, do not copy its body into a
+    `static inline`: parts of it were inlines themselves. rob.c fn_1_8F494 is inlined in both of its callers once its
+    two loop bodies are helpers (2026-12-13);
   - if `-inline auto` inlines a function that retail calls, the source had more statements: look for a loop, a
     local or an assignment that the current body folds away, not for `-inline on,noauto`.
 - `-inline auto`: small `static` functions in the same file are inlined into
@@ -1322,6 +1325,10 @@ if GX's own bytes ask for it.
 - `vec_set_xyz` (`include/psvec_set_xyz.h`) is an original helper: three debug modules have it as a function.
 - `FLAG_BIT` (`include/game/flag_bit.h`) is an original macro: the debug modules test single bits with a one-bit
   rlwinm and compare the result as signed. Its name is ours.
+- A section base that needs a carrier can mean a wrong file boundary. face.c fn_1_D19B8 read its strings from a base owned
+  by two data units. The function before face.c, then in enemy_ctrl_c.c, used the same base, and all its strings in `.data`
+  order: it was face.c's loader. With it and the `.data` in face.c every string is a literal and the base appears unasked.
+  The reverse holds too: fn_1_D2FC0 has a base of its own, so the file ended before it.
 - `FLAG_CLEAR` (same header) is inferred, not an accepted original. `word &= ~MASK` is the normal spelling. The
   macro is for the sites where retail loads the pointer again between the read and the store (the three
   name_entry.c files), or uses rlwinm although the mask constant is in a register (coli.c `fn_1_1D0CC`). Each use

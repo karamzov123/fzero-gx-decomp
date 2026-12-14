@@ -154,15 +154,19 @@ rel/main_rel/enemy_ctrl.c:
 	.bss        start:0x0007AC48 end:0x0007ACA0 align:8
 
 rel/main_rel/enemy_ctrl_c.c:
-	.text       start:0x000D0D88 end:0x000D1780 align:4
+	.text       start:0x000D0D88 end:0x000D123C align:4
 	.rodata     start:0x00006078 end:0x000060A0 align:8
 	.data       start:0x0003D648 end:0x0003D670 align:8
 
 rel/main_rel/face.c:
-	.text       start:0x000D1780 end:0x000D3214 align:4
+	.text       start:0x000D123C end:0x000D2FC0 align:4
 	.rodata     start:0x000060A0 end:0x00006158 align:8
-	.data       start:0x0003DB40 end:0x0003DBC0 align:8
+	.data       start:0x0003D670 end:0x0003DB40 align:8
 	.bss        start:0x0007ACD8 end:0x0007ACF8 align:8
+
+rel/main_rel/window_loader.c:
+	.text       start:0x000D2FC0 end:0x000D3214 align:4
+	.data       start:0x0003DB40 end:0x0003DBC0 align:8
 
 rel/main_rel/bg_cas_b.c:
 	.text       start:0x000FB870 end:0x000FC414 align:4
@@ -605,12 +609,6 @@ rel/main_rel/data/lbl_1_data_27E20.c:
 
 rel/main_rel/data/lbl_1_data_2CD20.c:
 	.data       start:0x0002CD20 end:0x0002CD30 align:8
-
-rel/main_rel/data/lbl_1_data_3D670.c:
-	.data       start:0x0003D670 end:0x0003D680 align:8
-
-rel/main_rel/data/lbl_1_data_3D870.c:
-	.data       start:0x0003D680 end:0x0003DB40 align:8
 
 rel/main_rel/data/lbl_1_data_40F58.c:
 	.data       start:0x00040F58 end:0x000414D8 align:8

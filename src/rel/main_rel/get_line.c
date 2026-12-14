@@ -10,6 +10,7 @@
 #include "mathutil_mtxA_set_translate.h"
 #include "mathutil_mtxA_translate_col.h"
 #include "mathutil_mtxA_translate_y.h"
+#include "mathutil_mtxA_y_axis_scaled.h"
 #include "psvec.h"
 
 /* one course line entry (0x80 bytes); fn_1_20258 measures it */
@@ -142,22 +143,8 @@ void fn_1_1071C0(void) {
     }
 }
 
-/* out = the locked-cache matrix's y axis times factor */
-#define normal_out(dst, factor) do { \
- f32 z,y,x,s; \
- Vec3 *out=dst; \
- f32 (*a)[4]=(void*)LC_BASE; \
- s=factor; \
- x=a[0][1]; y=a[1][1]; z=a[2][1]; \
- x*=s; y*=s; z*=s; \
- out->x=x; out->y=y; out->z=z; \
-} while (0)
 #define SAMPLE(i) (*(s8 *)(lbl_1_bss_86EC0 + (i) + (lbl_1_bss_86EC7 << 9)))
 #define SAMPLE_AT(i) (*(s8 *)(lbl_1_bss_86EC0 + ((i) + (lbl_1_bss_86EC7 << 9))))
-/* WARNING: compiler-diff device, not original code: opt_dead_assignments off. Without it only the two copies of
- * normal_out differ (20 rows: the factor takes f0 where retail has f3). That block has the shape of the kernel
- * mathutil_mtxA_z_axis_scaled for column 1, which this tree does not have. */
-#pragma opt_dead_assignments off
 u32 fn_1_1071E8(u8 *arg0,u32 arg1,void *arg2,void *arg3,void *arg4) {
  f32 loc_C,loc_8;
  s32 v1,v2;
@@ -209,14 +196,13 @@ u32 fn_1_1071E8(u8 *arg0,u32 arg1,void *arg2,void *arg3,void *arg4) {
  if(arg4) *(f32*)arg4=half;
  if(arg3) {
   if((v4->flags&0x01400000) || ((v4->flags&0x00800001)==0x00800001 && PPC_FABS(loc_C)>0.5)) {
-   if(v4->flags&1) normal_out(arg3,-1.0f);
-   else normal_out(arg3,1.0f);
+   if(v4->flags&1) mathutil_mtxA_y_axis_scaled(arg3,-1.0f);
+   else mathutil_mtxA_y_axis_scaled(arg3,1.0f);
   } else *(Vec3*)arg3=v4->normal;
  }
  psvec_set(arg2,m[2][3],m[1][3],m[0][3]);
  return v4->flags;
 }
-#pragma opt_dead_assignments reset
 
 void fn_1_10780C(void *arg0, void *arg1, u32 *arg2, void *arg3) {
     u8 *t0;

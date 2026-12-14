@@ -1047,8 +1047,10 @@ f32 unk_58;
 u8 pad_5C[0xF74];
 } fn_1_A7B5C_Obj_1_data_345D4;
 
-/* REVIEW NOTE: the vec_set_xyz calls are inferred; AX's inlined code was not checked for it. With plain stores 27 rows differ: retail
- * keeps 0.0f in one register through all of these stores. */
+/* The vec_set_xyz calls: F-Zero AX (disc GFZJ8P Rev C, main.dol, 8002e674) has them at the same places. At (-0.1, 0, 0.1) it loads z,
+ * then x, and only then stores x, y and z, as an inline's arguments are; where it stores members one by one, further
+ * down, each store follows its own load. With plain stores 27 rows differ: retail keeps 0.0f in one register through
+ * all of these stores. */
 static inline void A7B5C_init(A7B5C_Obj *obj, s8 kind, s8 type) {
     obj->unk_e0 = 0.0f;
     obj->unk_dc = 0.0f;

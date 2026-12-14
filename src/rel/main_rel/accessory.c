@@ -458,7 +458,7 @@ typedef struct RopeNode {
 typedef struct { RopeNode *a, *b; f32 length; } RopeLink;
 
 /* fn_1_10976C */
-typedef struct { u8 pad[8]; u8 *base; } RopeModel;
+typedef struct { u8 pad[8]; u8 *base; u8 pad0C[0x40]; f32 unk4C; } RopeModel;
 
 /* fn_1_10976C */
 typedef struct { u8 pad[0x150]; RopeModel *model; } RopeOwner;
@@ -1060,17 +1060,20 @@ typedef struct Link_10DDE4 {
     f32 unk_8;
 } Link_10DDE4;
 
-/* fn_1_10DDE4 */
-typedef struct RopeOwner_10DDE4 {
+/* the owner of a rope or cloth: fn_1_10DDE4, fn_1_10E3B4, fn_1_1137E4, fn_1_1201E4, fn_1_120804, fn_1_122348 */
+typedef struct AccOwner {
     u8 pad_0[0x88];
     s32 unk_88;
-    s32 unk_8C;
-} RopeOwner_10DDE4;
+    s32 kind;
+    u8 pad_90[0x148 - 0x90];
+    u8 unk148[8];
+    RopeModel *model;
+} AccOwner;
 
 /* fn_1_10DDE4 */
 typedef struct Rope_10DDE4 {
     u8 pad_0[0xC];
-    RopeOwner_10DDE4 *unk_C;
+    AccOwner *unk_C;
     u8 pad_10[0x8];
     u32 unk_18;
     u32 unk_1C;
@@ -1096,10 +1099,7 @@ typedef struct Node_10E3B4 {
 typedef struct { Node_10E3B4 *a, *b; f32 length; } Link_10E3B4;
 
 /* fn_1_10E3B4 */
-typedef struct { u8 pad[0x8c]; s32 kind; u8 pad90[0x148 - 0x90]; u8 unk148[8]; RopeModel *model; } Owner_10E3B4;
-
-/* fn_1_10E3B4 */
-typedef struct { u8 flags; u8 pad[7]; u32 index; Owner_10E3B4 *owner;
+typedef struct { u8 flags; u8 pad[7]; u32 index; AccOwner *owner;
  struct Sig_fn_80077B14_fn_80077B14_Arg0_10E3B4 *obj;
  u32 pad14, count, linkCount, pad20; Node_10E3B4 *nodes; Link_10E3B4 *links; } Work_10E3B4;
 
@@ -2928,7 +2928,7 @@ typedef struct Rope_1137E4 {
     u8 flags;
     u8 pad_1[0x7];
     u32 kind;
-    RopeOwner_10DDE4 *owner;
+    AccOwner *owner;
     void *skin;
     u8 pad_14[0x4];
     u32 count;
@@ -3523,23 +3523,6 @@ typedef struct { u8 flags; u8 pad[7]; u32 index; Owner_11492C *owner;
  u32 pad14,count,linkCount,pad20; Node *nodes; Link *links; } Work_11F250;
 
 /* fn_1_120804 */
-typedef struct AccModel {
-    u8 pad[8];
-    u8 *base;
-    u8 pad0C[0x40];
-    f32 unk4C;
-} AccModel;
-
-/* fn_1_120804 */
-typedef struct AccOwner {
-    u8 pad[0x8C];
-    s32 kind;
-    u8 pad90[0x148 - 0x90];
-    u8 unk148[8];
-    AccModel *model;
-} AccOwner;
-
-/* fn_1_120804 */
 typedef struct AccWork {
     u8 flags;
     u8 pad[7];
@@ -3567,14 +3550,8 @@ typedef struct {
 
 /* fn_1_122348 */
 typedef struct {
-    u8 pad_0[0x8C];
-    s32 mode;
-} Owner122348;
-
-/* fn_1_122348 */
-typedef struct {
     u8 pad_0[0xC];
-    Owner122348 *owner;
+    AccOwner *owner;
     u8 pad_10[8];
     u32 count;
     u8 pad_1C[8];
@@ -7318,11 +7295,12 @@ void fn_1_10D7D4(Work_10D7D4 *arg0) {
 #undef dif
 #undef delta
 
-/* VIEWS */
-/* REVIEW NOTE: this helper is inferred. fn_1_10E3B4 and fn_1_1137E4 make the same choice in place; here
- * the count takes the register of a returned value. */
-static inline s32 rope_columns(Rope_10DDE4 *rope) {
-    return rope->unk_C->unk_8C == 2 ? 7 : 13;
+/* How many columns of nodes a rope or cloth has: 13, or fewer for an owner of kind 2.
+ * REVIEW NOTE: inferred, no retail name shows it, but six functions make this choice (fn_1_10DDE4, fn_1_10E3B4,
+ * fn_1_1137E4, fn_1_1201E4, fn_1_120804 and fn_1_122348), and all six match through this one helper. In fn_1_1137E4
+ * and fn_1_10DDE4 the count takes the register of a returned value, which the choice written in place does not. */
+static inline u32 rope_columns(AccOwner *owner, s32 few) {
+    return owner->kind == 2 ? few : 13;
 }
 
 void fn_1_10DDE4(Rope_10DDE4 *rope) {
@@ -7338,12 +7316,12 @@ void fn_1_10DDE4(Rope_10DDE4 *rope) {
     RopeNode_10DDE4 *q;
     u32 k;
     u32 rows;
-    s32 cols;
+    u32 cols;
 
     if (rope == NULL) {
         return;
     }
-    cols = rope_columns(rope);
+    cols = rope_columns(rope->unk_C, 7);
     fn_1_10846C((void *)rope);
 
     for (i = 0, n = rope->unk_24; i < rope->unk_18; i++, n++) {
@@ -7391,7 +7369,7 @@ void fn_1_10DDE4(Rope_10DDE4 *rope) {
 
     rows = (rope->unk_18 - (p - rope->unk_24)) / cols;
     for (j = 0; j < rows; j++) {
-        for (c = 0; c < cols; c++) {
+        for (c = 0; c < (s32)cols; c++) {
             p[c].unk_40 = -(f32)(j + 1) / (rows + 1);
         }
         for (c = 0, n = p; c < cols; c++, n++) {
@@ -7401,23 +7379,23 @@ void fn_1_10DDE4(Rope_10DDE4 *rope) {
                 }
             }
         }
-        p += cols;
+        p += (s32)cols;
     }
 
     rows = (rope->unk_18 - 3) / cols;
     rope->unk_1C = rows * (cols - 1) + (rows - 1) * cols + (cols - 1) * 2;
     rope->unk_28 = fn_1_4630(lbl_801A6410, rope->unk_1C * sizeof(Link_10DDE4), "accessory.c", 0xF31);
 
-    last = (u32)cols - 1;
+    last = cols - 1;
     for (i = 0, k = 0, a = &rope->unk_24[3]; i < last; i++, a++) {
         rope->unk_28[k].unk_0 = a;
-        rope->unk_28[k].unk_4 = a + cols + 1;
+        rope->unk_28[k].unk_4 = a + (s32)cols + 1;
         rope->unk_28[k].unk_8 = fn_1_1289BC((void *)rope->unk_28[k].unk_0, (void *)rope->unk_28[k].unk_4);
         k++;
     }
     for (i = 0, a = &rope->unk_24[3]; i < last; i++, a++) {
         rope->unk_28[k].unk_0 = a + 1;
-        rope->unk_28[k].unk_4 = a + cols;
+        rope->unk_28[k].unk_4 = a + (s32)cols;
         rope->unk_28[k].unk_8 = fn_1_1289BC((void *)rope->unk_28[k].unk_0, (void *)rope->unk_28[k].unk_4);
         k++;
     }
@@ -7431,16 +7409,17 @@ void fn_1_10DDE4(Rope_10DDE4 *rope) {
     }
     for (i = 3, a = &rope->unk_24[3]; i < rope->unk_18 - cols; i++, a++) {
         rope->unk_28[k].unk_0 = a;
-        rope->unk_28[k].unk_4 = a + (u32)cols;
-        rope->unk_28[k].unk_8 = fn_1_1289BC((void *)a, (void *)(a + (u32)cols));
+        rope->unk_28[k].unk_4 = a + cols;
+        rope->unk_28[k].unk_8 = fn_1_1289BC((void *)a, (void *)(a + cols));
         k++;
     }
 }
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
-/* REVIEW NOTE: the vec_set_xyz calls of these helpers are inferred; AX's inlined code was not checked for it. With
- * plain stores the registers of the constants change. */
+/* REVIEW NOTE: the vec_set_xyz calls of these helpers are inferred. F-Zero AX (disc GFZJ8P Rev C, main.dol, 80137ef8, and its siblings
+ * 80134b98 and 801367ec) has the three stores in a row before each sphere, but the values are in registers already, so
+ * its code fits plain stores as well. With plain stores the registers of the constants change here. */
 static inline void fn_1_10E3B4_sphere(Work_10E3B4 *arg0, u32 base, f32 cx, f32 cy, f32 cz, f32 radius, f32 strength) {
  Vec3 center;
  Vec3 diff;
@@ -7560,7 +7539,7 @@ void fn_1_10E3B4(Work_10E3B4 *arg0) {
  Node_10E3B4 *n2;
  f32 g;
  Vec3 push;
- Owner_10E3B4 *owner;
+ AccOwner *owner;
  f32 w2;
  Node_10E3B4 *wn;
  u16 *lp;
@@ -7570,7 +7549,7 @@ void fn_1_10E3B4(Work_10E3B4 *arg0) {
  Node_10E3B4 *n6;
  if (arg0 && arg0->obj) {
   fn_80077B14(arg0->obj);
-  n = (arg0->owner->kind == 2) ? 7 : 13;
+  n = rope_columns(arg0->owner, 7);
   if (arg0->flags & 2) {
    arg0->flags &= ~2;
    owner = arg0->owner;
@@ -7866,8 +7845,9 @@ void fn_1_110008(fn_1_10D2F0_Obj *obj) {
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
-/* REVIEW NOTE: the vec_set_xyz call is inferred; AX's inlined code was not checked for it. With plain stores the registers of the
- * constants change. */
+/* REVIEW NOTE: the vec_set_xyz call is inferred. F-Zero AX (disc GFZJ8P Rev C, main.dol, 801367ec) has the three stores in a row before
+ * each sphere, but the values are in registers already, so its code fits plain stores as well. With plain stores the
+ * registers of the constants change here. */
 static inline void fn_1_110478_sphere(Work_110478 *arg0, u32 base, f32 cx, f32 cy, f32 cz, f32 radius, f32 strength) {
  Vec3 center;
  Vec3 diff;
@@ -8270,8 +8250,9 @@ void fn_1_111510(fn_1_10D2F0_Obj *obj) {
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
-/* REVIEW NOTE: the vec_set_xyz call is inferred; AX's inlined code was not checked for it. With plain stores the registers of the
- * constants change. */
+/* REVIEW NOTE: the vec_set_xyz call is inferred. F-Zero AX (disc GFZJ8P Rev C, main.dol, 80134b98) has the three stores in a row before
+ * each sphere, but the values are in registers already, so its code fits plain stores as well. With plain stores the
+ * registers of the constants change here. */
 static inline void fn_1_111980_sphere(Work_111980 *arg0, u32 base, f32 cx, f32 cy, f32 cz, f32 radius, f32 strength) {
  Vec3 center;
  Vec3 diff;
@@ -9067,11 +9048,7 @@ void fn_1_1137E4(Rope_1137E4 *rope) {
     if (rope == NULL) {
         return;
     }
-    j = 13;
-    if (rope->owner->unk_8C == 2) {
-        j = 9;
-    }
-    cols = j;
+    cols = rope_columns(rope->owner, 9);
     fn_1_10846C((void *)rope);
 
     for (i = 0, a = rope->nodes; i < rope->count; i++, a++) {
@@ -13637,7 +13614,7 @@ void fn_1_1201E4(Rope_10DDE4 *rope) {
     if (rope == NULL) {
         return;
     }
-    cols = (rope->unk_C->unk_8C == 2) ? 9 : 13;
+    cols = rope_columns(rope->unk_C, 9);
     fn_1_10846C((void *)rope);
 
     for (i = 0, n = rope->unk_24; i < rope->unk_18; i++, n++) {
@@ -13848,7 +13825,7 @@ void fn_1_120804(AccWork *arg0) {
     fn_1_A8EB0(20, 20);
     if (arg0 && arg0->obj) {
     fmodel = fn_80077B14(arg0->obj);
-    cols = (arg0->owner->kind == 2) ? 9 : 13;
+    cols = rope_columns(arg0->owner, 9);
     if (arg0->flags & 2) {
         arg0->flags &= ~2;
         lbl_8006DBAC(arg0->owner->model->base + INDEX(arg0->index) * 396 + 136);
@@ -14041,7 +14018,7 @@ void fn_1_122348(Obj122348 *obj) {
     if (obj == NULL) {
         return;
     }
-    num = (obj->owner->mode == 2) ? 9 : 13;
+    num = rope_columns(obj->owner, 9);
     fn_1_10846C((void *)obj);
 
     k = 0;
@@ -14210,7 +14187,7 @@ void fn_1_12295C(Rope_10DDE4 *rope) {
     if (rope == NULL) {
         return;
     }
-    cols = (rope->unk_C->unk_8C == 2) ? 8 : 12;
+    cols = (rope->unk_C->kind == 2) ? 8 : 12;
     fn_1_10846C((void *)rope);
 
     for (i = 0, n = rope->unk_24; i < rope->unk_18; i++, n++) {
