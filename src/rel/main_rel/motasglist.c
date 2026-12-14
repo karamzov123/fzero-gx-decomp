@@ -3,10 +3,6 @@
 
 typedef MotaSignal SigData;
 
-extern const f32 lbl_1_rodata_F30;
-extern const f32 lbl_1_rodata_F34;
-extern const f32 lbl_1_rodata_F38;
-
 struct fn_1_41BDC_MotasglistData;
 struct Fn42044Data;
 struct Fn42044Key;
@@ -483,8 +479,8 @@ void fn_1_41E34(fn_1_41E34_MotasglistData *data, u32 index, MotasglistResult *re
     result->first = entry_a->id;
     result->second = entry_b->id;
     delta = (entry_b->frame - entry_a->frame);
-    if (lbl_1_rodata_F34 == delta) {
-        delta = lbl_1_rodata_F30;
+    if (0.0f == delta) {
+        delta = 1.0f;
     }
     result->value = (data->object->value - entry_a->frame) / delta;
     if (result->first == result->second) {
@@ -492,7 +488,7 @@ void fn_1_41E34(fn_1_41E34_MotasglistData *data, u32 index, MotasglistResult *re
         end = entry_b->offset;
         value = result->value * (end - start);
         result->value = start + value;
-        result->value = result->value / lbl_1_rodata_F38;
+        result->value = result->value / 10000.0f;
     }
     result->third = entry_b->value;
 }

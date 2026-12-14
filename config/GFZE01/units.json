@@ -10237,17 +10237,6 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_data_3BD0.c",
-    "symbols": [
-      "lbl_1_data_3BD0"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
     "source": "rel/main_rel/data/lbl_1_data_67F0.c",
     "symbols": [
       "lbl_1_data_67F0",
@@ -10928,18 +10917,6 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_data_4C810.c",
-    "symbols": [
-      "lbl_1_data_4C810",
-      "lbl_1_data_4C900"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
     "source": "rel/main_rel/data/lbl_1_bss_8EF20.c",
     "symbols": [
       "lbl_1_bss_8EF20"
@@ -11264,17 +11241,6 @@
     "symbols": [
       "lbl_1_rodata_4820",
       "lbl_1_rodata_48C4"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_rodata_6158.c",
-    "symbols": [
-      "lbl_1_rodata_6158"
     ],
     "status": "matching",
     "data": true,
@@ -11671,40 +11637,6 @@
         ".rodata": "lbl_1_rodata_D920"
       }
     }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_rodata_DAF8.c",
-    "symbols": [
-      "lbl_1_rodata_DAF8",
-      "lbl_1_rodata_DB38",
-      "lbl_1_rodata_DB58",
-      "lbl_1_rodata_DB94",
-      "lbl_1_rodata_DB9C",
-      "lbl_1_rodata_DBDC",
-      "lbl_1_rodata_DBE4",
-      "lbl_1_rodata_DCD4",
-      "lbl_1_rodata_DCDC",
-      "lbl_1_rodata_DD2C",
-      "lbl_1_rodata_DD34"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_rodata_F30.c",
-    "symbols": [
-      "lbl_1_rodata_F30",
-      "lbl_1_rodata_F34",
-      "lbl_1_rodata_F38"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
   },
   {
     "module": "main_rel",
@@ -12741,7 +12673,10 @@
     ],
     "status": "matching",
     "mw_version": null,
-    "extra_cflags": []
+    "extra_cflags": [
+      "-pool",
+      "off"
+    ]
   },
   {
     "module": "main_rel",

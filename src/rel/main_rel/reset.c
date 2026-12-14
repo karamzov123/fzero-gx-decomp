@@ -21,7 +21,6 @@ extern void *memset(void *dest, int value, unsigned long size);
 extern void *memcpy(void *dest, const void *src, unsigned long size);
 extern u8 lbl_801A66B0[4];
 extern const f64 lbl_1_rodata_6160;
-extern const f64 lbl_1_rodata_6158;
 extern int OSGetResetSwitchState(void);
 extern int fn_1_A6F2C(void);
 extern int fn_80006AF4(void);
@@ -90,7 +89,7 @@ void fn_1_D332C(u16 *data) {
         state->unk_9 = 1;
     }
 
-    if (state->unk_A > lbl_1_rodata_6158) {
+    if (state->unk_A > 30.0) {
         state->unk_0 = 1;
     }
 
