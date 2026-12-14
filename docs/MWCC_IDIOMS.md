@@ -143,6 +143,9 @@ file from what actually unblocked functions; keep each item one or two lines.
     four literal-order placeholders were a percentage, a clamp, a sign and a course-clearance helper).
   - if retail's pool has two constants in one order but loads or hoists them in the other, an out-of-line helper copy
     created them (effect_car.c `60 * (0.05 + 0.08 * k)`): within one function both orders are the same.
+  - if retail inlines a function *and* keeps it on its own, and ours is too big to inline, do not copy its body into a
+    `static inline`: parts of it were inlines themselves. rob.c fn_1_8F494 is inlined in both of its callers once its
+    two loop bodies are helpers (2026-12-13);
   - if `-inline auto` inlines a function that retail calls, the source had more statements: look for a loop, a
     local or an assignment that the current body folds away, not for `-inline on,noauto`.
 - `-inline auto`: small `static` functions in the same file are inlined into
