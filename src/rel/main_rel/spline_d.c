@@ -299,10 +299,10 @@ s32 fn_1_F7BE4(s16 arg0) {
 }
 extern u64 __shl2i(u32, u32, s32);
 
-s16 fn_1_F7C48(s16 arg) {
+s32 fn_1_F7C48(s16 arg) {
     u64 mask = (u64)1 << arg;
     u64 bits = lbl_1_bss_7F0C0.unk_48;
-    s16 ret;
+    s32 ret;
 
     if (bits & mask) {
         ret = 1;

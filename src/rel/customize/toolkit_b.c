@@ -178,78 +178,7 @@ typedef struct {
     Vec3 target;
     u8 pad_1C[0x8];
 } Obj_3_bss_A2468;
-typedef struct {
-    u32 flags;
-    u8 pad[0x1c];
-} fn_3_1F81C_CustomizeEntry;
-typedef struct CustomizeObject CustomizeObject;
-struct CustomizeObject {
-    u8 pad0[0x18];
-    u16 count;
-    u8 pad1[0x26];
-    fn_3_1F81C_CustomizeEntry entries[1];
-    u8 pad2[0xc];
-    f32 value;
-};
-typedef struct {
-    u32 flags;
-    u8 pad_4[0x1C];
-} fn_3_2C290_Entry;
-typedef struct {
-    u8 pad_0[0x18];
-    u16 count;
-    u8 pad_1A[0x26];
-    fn_3_2C290_Entry entries[1];
-} fn_3_2C290_Model;
-typedef struct {
-    u8 pad_0[0x8];
-    fn_3_2C290_Model **model;
-} fn_3_2C290_Holder;
-typedef struct {
-    u8 pad_0[0xC];
-    fn_3_2C290_Holder *holder;
-} fn_3_2C290_Bss38460;
-typedef struct fn_3_1F81C_CustomizeObject fn_3_1F81C_CustomizeObject;
-struct fn_3_1F81C_CustomizeObject {
-    u8 pad0[0x18];
-    u16 count;
-    u8 pad1[0x26];
-    fn_3_1F81C_CustomizeEntry entries[1];
-    u8 pad2[0xc];
-    f32 value;
-};
-typedef struct {
-    f32 m[3][4];
-} fn_3_2C290_Mtx;
-typedef struct {
-    u8 pad_0[0x390];
-    u32 flags;
-    u8 pad_394[0xC];
-    void *unk_3A0;
-} fn_3_2C290_Racer;
-typedef struct {
-    fn_3_2C290_Racer *racer;
-} fn_3_2C290_Arg;
-typedef struct {
-    s16 name;
-    u8 pad_2[14];
-} fn_3_1C278_Fn3_1C278_Entry;
-struct fn_3_1D338_a2460 {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-};
-typedef struct {
-    u8 pad_0[0x390];
-    u32 flags;
-} fn_3_2C73C_Obj;
-typedef struct fn_3_1D338_a2460  fn_3_1D338_V_lbl_3_bss_A2460;
 extern char *lbl_1_data_21078[];
-typedef s32 (*fn_3_286BC_F_fn_1_F7C48)(s16);
-typedef u32 (*fn_3_286BC_F_fn_3_278F8)(s16, s16, u32, s16, s16, s16, s16, s16, u32, u32, u32);
-typedef void (*fn_3_286BC_F_fn_3_28378)(s16, s16, u32, u32);
-typedef fn_3_2C290_Bss38460  fn_3_2C290_V_lbl_1_bss_38460;
 extern const FontDrawPacket lbl_1_rodata_26F8;
 extern u32 lbl_801A66A8;
 extern u32 lbl_801A66A0;
@@ -339,10 +268,10 @@ s32 fn_3_1EFE4(void);
 void fn_3_2A2F8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4);
 extern void fn_3_7A08(s16 *, s16 *, int);
 void fn_3_225F8(s16 arg0, s16 arg1, s16 arg2);
-extern void fn_1_54278(u32, u32);
+extern void fn_1_54278(s32, s32);
 extern void fn_1_5428C(f32);
 extern void fn_1_53BD8(void *, f32, f32, f32, f32, f32);
-void fn_3_2B778(s32 x, s32 y, s16 z, s16 idx, s32 selected);
+void fn_3_2B778(s16 x, s16 y, s16 z, s16 item, s32 selected);
 extern void fn_1_5621C(f32, f32, f32, f32);
 extern void lbl_8006D7DC(void*);
 extern void lbl_8006DFE8(void*);
@@ -375,25 +304,24 @@ extern void fn_1_151E74(u32 *, s16, int);
 void fn_3_268D0(const struct FontDrawPacket *packet, struct FontVertex *vertices);
 extern s32 fn_1_F7EDC(s16);
 extern u32 fn_1_8D5F0(s16);
-extern s16 fn_1_F7C48(s16);
+extern s32 fn_1_F7C48(s16);
 extern s16 fn_1_8D640(s16);
 s32 fn_3_20374(Vec3 *);
 extern u32 fn_1_8D3F8(void *, void *, void *, void *);
 void fn_3_278F8(s16 x, s16 y, s16 z, s16 value, s16 id, s16 enabled, s16 level, s16 special, u32 icon, s16 left, s16 right);
 void fn_3_28378(s16 x, s16 y, s16 z, s32 image);
 s32 fn_3_20748(Vec3 *);
-void fn_3_28EBC(s16 arg0, s16 arg1, s16 arg2, u32 arg3, s16 arg4, s16 arg5, u32 arg6, s16 arg7, s16 arg8);
+void fn_3_28EBC(s16 x, s16 y, s16 z, s16 unused, s16 locked, s16 is_new, u32 icon, s16 left, s16 right);
 s32 fn_3_20B3C(s16 *);
 void fn_3_1D338(s16 kind);
 extern void fn_3_0(s16);
 extern u32 fn_1_50A90(void *, u32, u32, u32, u32);
 extern void fn_80077B04(f32);
-void fn_3_2C290(fn_3_2C290_Arg *arg0);
+void fn_3_2C290(CustomizeModel *model);
 extern s16 fn_1_14EF40(s16, s16, s16);
 /* The two screen-mode words of fn_1_13ABA8; GFZP01 passes 0x2400/0x2408 in place of 0x2800/0x2810. */
 #define TOOLKIT_B_MODE_A VERSION_SELECT(0x28000000, 0x24000000, 0x28000000)
 #define TOOLKIT_B_MODE_B VERSION_SELECT(0x28100000, 0x24080000, 0x28100000)
-
 
 /* GFZJ01 has no "BOOSTER" row (30) in the message table, so its ids from "Pilot" up are one lower. */
 #define TOOLKIT_B_MSG(id) VERSION_SELECT(id, id, (id) - 1)
@@ -759,10 +687,6 @@ Vec3 lbl_3_bss_A2498;
 Vec3 lbl_3_bss_A24A4;
 S16Vec3 lbl_3_bss_A24B0;
 
-/* Sprite packet as used here: the word at 0x50 carries the colour pointer. */
-
-/* 16-byte records of lbl_3_bss_6D8C0, viewed from their field at +8. */
-
 /* The stat labels of the machine list. GFZP01 indexes them by the language (the Japanese setting shows
    the English column) and prints them through fn_1_4CF3C with a width; the weight line becomes
    "%s %4dkg" and calls the four-scale gauge fn_1_136E04. */
@@ -793,7 +717,6 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
     FontDrawPacket packet;
     FontDrawPacket icon;
     char desc[0xB8];
-    fn_3_1C278_Fn3_1C278_Entry *table;
     s16 mode;
     s16 count;
     s32 col;
@@ -855,12 +778,11 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
     fn_1_495A0(alpha);
 
     fn_1_496FC(TOOLKIT_B_NAME_X, 332.0f);
-    table = (fn_3_1C278_Fn3_1C278_Entry *)((u8 *)&lbl_3_bss_6D8C0 + 8);
-    fn_1_4AE0C("%s\n", fn_1_14EE00(table[a].name, text, mode));
+    fn_1_4AE0C("%s\n", fn_1_14EE00(lbl_3_bss_6D8C0[a].grade, text, mode));
     fn_1_496FC(TOOLKIT_B_NAME_X, 345.0f);
-    fn_1_4AE0C("%s\n", fn_1_14EE00(table[c].name, text, mode));
+    fn_1_4AE0C("%s\n", fn_1_14EE00(lbl_3_bss_6D8C0[c].grade, text, mode));
     fn_1_496FC(TOOLKIT_B_NAME_X, 358.0f);
-    fn_1_4AE0C("%s\n", fn_1_14EE00(table[b].name, text, mode));
+    fn_1_4AE0C("%s\n", fn_1_14EE00(lbl_3_bss_6D8C0[b].grade, text, mode));
 
     count = fn_1_14EF40(a, b, c);
     fn_1_14F6F8(a, b, c, desc);
@@ -941,10 +863,6 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
         fn_1_13EF64(0x1FB, 0x16A, 100, desc, 0x8906, &color1, color, 0.3f * alpha);
     }
 }
-
-/* Sprite packet as used here: the word at 0x50 carries the colour pointer. */
-
-/* 16-byte records of lbl_3_bss_6D8C0, viewed from their field at +8. */
 
 #define SWAP_KIND(v) \
     switch (v) { \
@@ -1214,8 +1132,8 @@ void fn_3_1D338(s16 kind) {
         }
     }
     lbl_3_bss_A2460.unk_0 = 320.0f - width / 2.0f;
-    (*(fn_3_1D338_V_lbl_3_bss_A2460 *)&lbl_3_bss_A2460).unk4 = width;
-    lbl_3_bss_A2460.unk_2 = (215.0f - (height / 2.0f)) * scale;
+    lbl_3_bss_A2460.unk_4 = width;
+    lbl_3_bss_A2460.unk_2 = (215.0f - height / 2.0f) * scale;
     lbl_3_bss_A2460.unk_6 = height * scale;
 
     sprite = lbl_1_rodata_26F8;
@@ -1439,7 +1357,6 @@ void fn_3_1D338(s16 kind) {
 #undef SETUP_SPRITE
 #undef SET_COLOR
 
-
 s32 fn_3_1EC2C(void) {
     CustomizeItem *item;
 
@@ -1592,13 +1509,6 @@ void fn_3_1F81C(void) {
     }
     fn_80072558();
     fn_1_55210(shape);
-}
-
-static inline f32 uint_float(u32 x, f64 bias) {
- union { f64 d; struct { u32 hi,lo; } w; } v;
- v.w.hi=0x43300000;
- v.w.lo=x;
- return (v.d-bias);
 }
 
 /* Whether the button that shows every part at full strength is held.
@@ -2271,8 +2181,6 @@ void fn_3_21300(s16 x, s16 y, s16 z) {
     }
 }
 
-#define RESET_PACKET() (loc_54 = lbl_1_rodata_26F8)
-
 void fn_3_225F8(s16 x, s16 y, s16 z) {
     FontDrawPacket pkt;
     char text[64];
@@ -2474,8 +2382,6 @@ void fn_3_225F8(s16 x, s16 y, s16 z) {
         }
     }
 }
-
-#undef RESET_PACKET
 
 void fn_3_23524(void) {
     FontDrawPacket pkt;
@@ -3870,457 +3776,427 @@ void fn_3_28378(s16 x, s16 y, s16 z, s32 image) {
     fn_1_4F734(&pkt);
 }
 
-static inline void fn_3_286BC_SetViewport(s16 x, s16 y, s16 w, s16 h) {
-    lbl_3_bss_A2460.unk_4 = w;
-    lbl_3_bss_A2460.unk_0 = x;
-    lbl_3_bss_A2460.unk_6 = h;
-    lbl_3_bss_A2460.unk_2 = y;
-}
-
-#define SCROLL (*(s16 *)((u8 *)&lbl_3_bss_20 + 0xC4))
-
+/* The machine shop: the 7x7 grid, three rows at a time. */
 void fn_3_286BC(void) {
-    s32 x;
-    s32 y;
+    FontDrawPacket pkt;
+    FontDrawPacket view;
+    s16 first;
+    s16 last;
+    s16 i;
     s16 col;
-    s32 v1;
-    u32 edge;
-    u32 width;
-    s16 sx;
-    s16 sy;
+    s16 offset;
+    s32 all_shown;
+    s16 left;
+    s16 right;
+    s16 x;
+    s16 y;
     s16 id;
-    s16 enabled;
-    s16 special;
-    s16 level;
+    s16 sold_out;
+    s16 owned;
+    s16 is_new;
     u32 icon;
-    s16 row;
-    CustomizeState *p_lbl_3_bss_F0;
-    s16 v0;
-    u32 v2;
-    s16 v3;
-    s32 v4;
-    s16 v5;
-    f32 v7;
-    f32 v8;
-    f32 v9;
-    f32 v10;
-    f32 v12;
-    f32 v13;
-    s16 first, last;
-    FontDrawPacket packet2;
-    FontDrawPacket packet1;
-    s16 maxrows;
-    CustomizeGridCell *entry;
-    f32 pulse, scale;
-    u16 t2;
+    s16 direction;
+    s16 last_row;
+    f32 scale;
+    f32 wave;
 
-    v1 = 0;
-    v0 = 0;
-    while (v0 < 41) {
-        if ((fn_1_8D5F0(v0) & 0x10000000) != 0 && fn_1_F7EDC(v0) != 0) {
-            v1 = 1;
+    all_shown = 0;
+    for (i = 0; i < 41; i++) {
+        if ((fn_1_8D5F0(i) & 0x10000000) && fn_1_F7EDC(i)) {
+            all_shown = 1;
             break;
         }
-        v0++;
     }
-    p_lbl_3_bss_F0 = &lbl_3_bss_F0;
-    v2 = p_lbl_3_bss_F0->status;
-    if ((v2 & 0x80000000) && (v2 & 0x800000)) {
-        v4 = 1;
-        if (p_lbl_3_bss_F0->unk_28 > 0) v4 = -1;
-        v5 = v4;
-        v7 = 76.0f;
-        v8 = (v7 * v5);
-        v9 = (v7 * (SCROLL - v5));
-        v3 = (v9 + (v8 * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
+    if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x00800000)) {
+        direction = lbl_3_bss_F0.unk_28 > 0 ? -1 : 1;
+        offset = 76.0f * (lbl_3_bss_20.scroll - direction) + 76.0f * direction * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration);
     } else {
-        v3 = (SCROLL * 76);
+        offset = lbl_3_bss_20.scroll * 76;
     }
-    t2 = fn_1_A5DB0();
-    v10 = t2 / 480.0f;
-    v12 = 229.0f;
-    v13 = 74.0f;
-    fn_3_286BC_SetViewport(0, v13 * v10, 640, v12 * v10);
+
+    scale = fn_1_A5DB0() / 480.0f;
+    lbl_3_bss_A2460.unk_4 = 640;
+    lbl_3_bss_A2460.unk_0 = 0;
+    lbl_3_bss_A2460.unk_6 = 229.0f * scale;
+    lbl_3_bss_A2460.unk_2 = 74.0f * scale;
     {
-    Vec3 loc_1C = {0.0f, -20.0f, 0.0f};
-    packet1 = lbl_1_rodata_26F8;
-    packet1.x = 320.0f;
-    packet1.y = 299.0f + v3;
-    packet1.z = 80.0f;
-    packet1.flags = 10;
-    packet1.flags |= 0x04000000;
-    packet1.vertex_callback = fn_3_2406C;
-    lbl_3_bss_241E0.unk_38 = 1;
-    lbl_3_bss_241E0.unk_58 = 1;
-    lbl_3_bss_241E0.unk_4 = 0.0f;
-    lbl_3_bss_241E0.unk_0 = 0.0f;
-    lbl_3_bss_241E0.unk_8 = lbl_3_bss_241E0.unk_20;
-    lbl_3_bss_241E0.unk_C = lbl_3_bss_241E0.unk_24;
-#if VERSION == VERSION_JPN
-    fn_1_8D3F8(&lbl_3_bss_241E0, &packet1, fn_3_20374, &loc_1C);
-#else
-    lbl_3_bss_241E0.unk_48 = 1.3333333730697632f;
-    fn_1_8D3F8(&lbl_3_bss_241E0, &packet1, fn_3_20374, &loc_1C);
+        Vec3 origin = {0.0f, -20.0f, 0.0f};
+
+        view = lbl_1_rodata_26F8;
+        view.x = 320.0f;
+        view.y = 299.0f + offset;
+        view.z = 80.0f;
+        view.flags = 10;
+        view.flags |= 0x04000000;
+        view.vertex_callback = fn_3_2406C;
+        lbl_3_bss_241E0.unk_38 = 1;
+        lbl_3_bss_241E0.unk_58 = 1;
+        lbl_3_bss_241E0.unk_0 = lbl_3_bss_241E0.unk_4 = 0.0f;
+        lbl_3_bss_241E0.unk_8 = lbl_3_bss_241E0.unk_20;
+        lbl_3_bss_241E0.unk_C = lbl_3_bss_241E0.unk_24;
+#if VERSION != VERSION_JPN
+        lbl_3_bss_241E0.unk_48 = 1.3333334f;
 #endif
+        fn_1_8D3F8(&lbl_3_bss_241E0, &view, fn_3_20374, &origin);
     }
     fn_1_133DBC((void *)1);
     fn_1_134AD4();
     fn_1_13ABA8(TOOLKIT_B_MODE_A);
-    packet2 = lbl_1_rodata_26F8;
-    packet2.image = 0xA310;
-    packet2.x = 63.0f;
-    packet2.y = 16.0f;
-    packet2.z = 10.0f;
-    fn_1_4F734(&packet2);
-    maxrows = 3;
-    if (v1 == 1) maxrows = 5;
-    fn_3_7A08(&first, &last, 3);
-    if (first > 0 || ((p_lbl_3_bss_F0->status & 0x80000000) && (p_lbl_3_bss_F0->status & 0x800000) && lbl_3_bss_F0.duration < 0)) {
-        packet2 = lbl_1_rodata_26F8;
-        packet2.image = 0xA30D;
-        packet2.x = 320.0f;
-        packet2.y = 69.0f;
-        packet2.z = 85.0f;
-        packet2.scale_x = packet2.scale_y = 1.0f;
-        packet2.alpha = 1.0f;
-        packet2.flags = 10;
-        fn_1_51678(&packet2, 0xA30D, 0, 0, 20, 12);
-        if ((p_lbl_3_bss_F0->status & 0x80000000) && (p_lbl_3_bss_F0->status & 0x800000) && lbl_3_bss_F0.duration < 0) {
-            pulse = lbl_8006D188(182.04444885253906f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
-            packet2.scale_x *= 1.0f + 0.5f * pulse;
-            packet2.scale_y *= 1.0f + 0.5f * pulse;
-            packet2.alpha = 1.0f - 0.5f * pulse;
-        }
-        fn_1_4F734(&packet2);
+    pkt = lbl_1_rodata_26F8;
+    pkt.image = 0xA310;
+    pkt.x = 63.0f;
+    pkt.y = 16.0f;
+    pkt.z = 10.0f;
+    fn_1_4F734(&pkt);
+
+    last_row = 3;
+    if (all_shown == 1) {
+        last_row = 5;
     }
-    if (last < maxrows || ((p_lbl_3_bss_F0->status & 0x80000000) && (p_lbl_3_bss_F0->status & 0x800000) && lbl_3_bss_F0.duration > 0)) {
-        packet2 = lbl_1_rodata_26F8;
-        packet2.image = 0xA30D;
-        packet2.x = 320.0f;
-        packet2.y = 309.0f;
-        packet2.z = 85.0f;
-        packet2.scale_x = packet2.scale_y = 1.0f;
-        packet2.alpha = 1.0f;
-        packet2.flags = 10;
-        fn_1_51678(&packet2, 0xA30D, 20, 0, 20, 12);
-        if ((p_lbl_3_bss_F0->status & 0x80000000) && (p_lbl_3_bss_F0->status & 0x800000) && lbl_3_bss_F0.duration > 0) {
-            pulse = lbl_8006D188(182.04444885253906f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
-            packet2.scale_x *= 1.0f + 0.5f * pulse;
-            packet2.scale_y *= 1.0f + 0.5f * pulse;
-            packet2.alpha = 1.0f - 0.5f * pulse;
+    fn_3_7A08(&first, &last, 3);
+    if (first > 0 || ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x00800000) && lbl_3_bss_F0.duration < 0)) {
+        pkt = lbl_1_rodata_26F8;
+        pkt.image = 0xA30D;
+        pkt.x = 320.0f;
+        pkt.y = 69.0f;
+        pkt.z = 85.0f;
+        pkt.scale_x = pkt.scale_y = 1.0f;
+        pkt.alpha = 1.0f;
+        pkt.flags = 10;
+        fn_1_51678(&pkt, 0xA30D, 0, 0, 20, 12);
+        if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x00800000) && lbl_3_bss_F0.duration < 0) {
+            wave = lbl_8006D188(182.04445f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
+            pkt.scale_x *= 1.0f + 0.5f * wave;
+            pkt.scale_y *= 1.0f + 0.5f * wave;
+            pkt.alpha = 1.0f - 0.5f * wave;
         }
-        fn_1_4F734(&packet2);
+        fn_1_4F734(&pkt);
+    }
+    if (last < last_row || ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x00800000) && lbl_3_bss_F0.duration > 0)) {
+        pkt = lbl_1_rodata_26F8;
+        pkt.image = 0xA30D;
+        pkt.x = 320.0f;
+        pkt.y = 309.0f;
+        pkt.z = 85.0f;
+        pkt.scale_x = pkt.scale_y = 1.0f;
+        pkt.alpha = 1.0f;
+        pkt.flags = 10;
+        fn_1_51678(&pkt, 0xA30D, 20, 0, 20, 12);
+        if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x00800000) && lbl_3_bss_F0.duration > 0) {
+            wave = lbl_8006D188(182.04445f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
+            pkt.scale_x *= 1.0f + 0.5f * wave;
+            pkt.scale_y *= 1.0f + 0.5f * wave;
+            pkt.alpha = 1.0f - 0.5f * wave;
+        }
+        fn_1_4F734(&pkt);
     }
     fn_3_2A2F8(552, 25, 5, 15, lbl_1_bss_7F0C0.unk_48F8);
-    for (row = 0; row < 7; row++) {
+
+    for (i = 0; i < 7; i++) {
         for (col = 0; col < 7; col++) {
-            entry = &lbl_3_bss_2C584[row][col];
-            edge = 0;
-            id = entry->id;
-            enabled = entry->flags >> 31;
-            special = (entry->flags >> 27) & 1;
-            level = ((fn_3_286BC_F_fn_1_F7C48)fn_1_F7C48)(id);
+            left = 0;
+            id = lbl_3_bss_2C584[i][col].id;
+            sold_out = (lbl_3_bss_2C584[i][col].flags & 0x80000000) ? 1 : 0;
+            owned = (lbl_3_bss_2C584[i][col].flags & 0x08000000) ? 1 : 0;
+            is_new = fn_1_F7C48(id);
             icon = 0xA305;
-            if (special == 1) level = 0;
-            if (fn_1_8D5F0(id) & 0x10000000) icon = 0xA306;
-            if (id != -1 && !(entry->flags & 0x40000000)) {
-                sx = 74 + col * 82;
-                sy = 113 + row * 76;
-                if (col == 0) edge = 2;
-                if (col == 6) width = 2;
-                else if ((v1 == 0 && id == 30) || (v1 == 1 && id == 40)) width = 2;
-                else width = 1;
-                ((fn_3_286BC_F_fn_3_278F8)fn_3_278F8)(sx, (sy + v3), 90, fn_1_8D640(id), id, enabled, level, special, icon, edge, width);
+            if (owned == 1) {
+                is_new = 0;
+            }
+            if (fn_1_8D5F0(id) & 0x10000000) {
+                icon = 0xA306;
+            }
+            if (id != -1 && !(lbl_3_bss_2C584[i][col].flags & 0x40000000)) {
+                x = 74 + col * 82;
+                y = 113 + i * 76;
+                if (col == 0) {
+                    left = 2;
+                }
+                if (col == 6) {
+                    right = 2;
+                } else if ((all_shown == 0 && id == 30) || (all_shown == 1 && id == 40)) {
+                    right = 2;
+                } else {
+                    right = 1;
+                }
+                fn_3_278F8(x, y + offset, 90, fn_1_8D640(id), id, sold_out, is_new, owned, icon, left, right);
                 if (id == lbl_3_data_C4) {
-                    ((fn_3_286BC_F_fn_3_28378)fn_3_28378)(sx, (sy - 10 + v3), 81, 0xA30E);
+                    fn_3_28378(x, y - 10 + offset, 81, 0xA30E);
                 }
             }
         }
     }
-    fn_3_1C8D0(fn_1_F7EDC(lbl_3_data_C4) != 0 ? lbl_3_data_C4 : -1, 0, 1.0f);
+    fn_3_1C8D0(fn_1_F7EDC(lbl_3_data_C4) ? lbl_3_data_C4 : -1, NULL, 1.0f);
 }
 
-#undef SCROLL
-
-static inline void finish_impl(FontDrawPacket *p, FontVertexCallback cb) {
-    if (cb) {
-        p->vertex_callback = cb;
-        p->flags |= 0x4000000;
-    }
-    p->alpha = 1.0f;
-    fn_1_4F734(p);
-}
-
-void fn_3_28EBC(s16 arg0, s16 arg1, s16 arg2, u32 arg3, s16 arg4, s16 arg5, u32 arg6, s16 arg7, s16 arg8) {
-    FontDrawPacket p;
-    FontVertexCallback cb;
+void fn_3_28EBC(s16 x, s16 y, s16 z, s16 unused, s16 locked, s16 is_new, u32 icon, s16 left, s16 right) {
+    FontDrawPacket pkt;
     f32 back;
-    back = (arg2 - 20);
-    cb = fn_3_2406C;
-    p = lbl_1_rodata_26F8;
-    p.image = arg6;
-    p.x = arg0;
-    p.y = arg1;
-    p.z = arg2;
-    p.flags = 10;
-    if (fn_3_2406C) {
-        p.vertex_callback = cb;
-        p.flags |= 0x4000000;
+    FontVertexCallback clip;
+
+    back = z - 20;
+    clip = fn_3_2406C;
+
+    pkt = lbl_1_rodata_26F8;
+    pkt.image = icon;
+    pkt.x = x;
+    pkt.y = y;
+    pkt.z = z;
+    pkt.flags = 10;
+    if (clip != NULL) {
+        pkt.vertex_callback = clip;
+        pkt.flags |= 0x04000000;
     }
-    p.alpha = 1.0f;
-    fn_1_4F734(&p);
-    if (arg4) {
-        p = lbl_1_rodata_26F8;
-        p.image = 0x892a;
-        p.x = arg0;
-        p.y = arg1;
-        p.z = arg2 + 1;
-        p.flags = 10;
-        finish_impl(&p, cb);
-    }
-    if (arg5) {
-        p = lbl_1_rodata_26F8;
-        p.image = 0x8908;
-        p.x = arg0;
-        p.y = arg1;
-        p.z = arg2 + 1;
-        p.flags = 10;
-        p.rotation_z = (lbl_801A66A0 % 360) * 182.04444885253906f;
-        p.scale_x = p.scale_y = 1.0f + (0.125f * lbl_8006D188(((lbl_801A66A0 * 2) % 360) * 182.04444885253906f));
-        finish_impl(&p, cb);
-        p = lbl_1_rodata_26F8;
-        p.image = 0x8907;
-        p.x = arg0;
-        p.y = arg1;
-        p.z = back;
-        p.flags = 10;
-        finish_impl(&p, cb);
-    }
-    if (arg7) {
-        s32 arrow_x;
-        p = lbl_1_rodata_26F8;
-        arrow_x = arg0;
-        p.image = 0x8923;
-        p.x = arrow_x - 26;
-        if (arg7 > 1) {
-            p.image = 0x8922;
-            p.x = arrow_x - 28;
+    pkt.alpha = 1.0f;
+    fn_1_4F734(&pkt);
+
+    if (locked) {
+        pkt = lbl_1_rodata_26F8;
+        pkt.image = 0x892A;
+        pkt.x = x;
+        pkt.y = y;
+        pkt.z = z + 1;
+        pkt.flags = 10;
+        if (clip != NULL) {
+            pkt.vertex_callback = clip;
+            pkt.flags |= 0x04000000;
         }
-        p.y = arg1 - 36;
-        p.z = arg2;
-        p.flags = 7;
-        finish_impl(&p, cb);
+        pkt.alpha = 1.0f;
+        fn_1_4F734(&pkt);
     }
-    if (arg8) {
-        s32 arrow_x;
-        p = lbl_1_rodata_26F8;
-        arrow_x = arg0;
-        p.image = 0x8923;
-        p.x = arrow_x + 26;
-        if (arg8 > 1) {
-            p.image = 0x8922;
-            p.x = arrow_x + 28;
+
+    if (is_new) {
+        pkt = lbl_1_rodata_26F8;
+        pkt.image = 0x8908;
+        pkt.x = x;
+        pkt.y = y;
+        pkt.z = z + 1;
+        pkt.flags = 10;
+        pkt.rotation_z = 182.04445f * (lbl_801A66A0 % 360);
+        pkt.scale_x = pkt.scale_y = 1.0f + 0.125f * lbl_8006D188(182.04445f * (lbl_801A66A0 * 2 % 360));
+        if (clip != NULL) {
+            pkt.vertex_callback = clip;
+            pkt.flags |= 0x04000000;
         }
-        p.y = arg1 - 36;
-        p.z = arg2;
-        p.flags = 0x80005;
-        finish_impl(&p, cb);
+        pkt.alpha = 1.0f;
+        fn_1_4F734(&pkt);
+
+        pkt = lbl_1_rodata_26F8;
+        pkt.image = 0x8907;
+        pkt.x = x;
+        pkt.y = y;
+        pkt.z = back;
+        pkt.flags = 10;
+        if (clip != NULL) {
+            pkt.vertex_callback = clip;
+            pkt.flags |= 0x04000000;
+        }
+        pkt.alpha = 1.0f;
+        fn_1_4F734(&pkt);
+    }
+
+    if (left) {
+        pkt = lbl_1_rodata_26F8;
+        pkt.image = 0x8923;
+        pkt.x = x - 26;
+        if (left > 1) {
+            pkt.image = 0x8922;
+            pkt.x = x - 28;
+        }
+        pkt.y = y - 36;
+        pkt.z = z;
+        pkt.flags = 7;
+        if (clip != NULL) {
+            pkt.vertex_callback = clip;
+            pkt.flags |= 0x04000000;
+        }
+        pkt.alpha = 1.0f;
+        fn_1_4F734(&pkt);
+    }
+
+    if (right) {
+        pkt = lbl_1_rodata_26F8;
+        pkt.image = 0x8923;
+        pkt.x = x + 26;
+        if (right > 1) {
+            pkt.image = 0x8922;
+            pkt.x = x + 28;
+        }
+        pkt.y = y - 36;
+        pkt.z = z;
+        pkt.flags = 0x80005;
+        if (clip != NULL) {
+            pkt.vertex_callback = clip;
+            pkt.flags |= 0x04000000;
+        }
+        pkt.alpha = 1.0f;
+        fn_1_4F734(&pkt);
     }
 }
 
-/* the definition types these u32 but casts each to s16 (all but arg6); retail passes y unextended until the call */
-
-static inline void fn_3_29508_SetViewport(s16 x, s16 y, s16 w, s16 h) {
-    lbl_3_bss_A2460.unk_4 = w;
-    lbl_3_bss_A2460.unk_0 = x;
-    lbl_3_bss_A2460.unk_6 = h;
-    lbl_3_bss_A2460.unk_2 = y;
-}
-
-#define SCROLL (*(s16 *)((u8 *)&lbl_3_bss_20 + 0xC4))
-
+/* The garage's machine grid. */
 void fn_3_29508(void) {
+    FontDrawPacket pkt;
+    FontDrawPacket view;
+    s16 first;
+    s16 last;
     s16 col;
     s16 offset;
-    s16 limit;
-    s16 sx;
-    s16 sy;
-    s16 id;
-    s16 enabled;
-    s32 found;
-    CustomizeState *p_lbl_3_bss_F0;
+    s16 direction;
+    s16 last_row;
+    s16 right;
     s16 i;
-    u32 flags;
-    s16 edge;
-    s32 dir;
-    s16 step;
-    f32 rowh;
-    f32 base;
-    f32 cur;
+    s16 left;
+    s16 locked;
+    s16 x;
+    s16 y;
+    s16 id;
+    s32 all_shown;
     f32 scale;
-    f32 h;
-    f32 y;
-    s16 first, last;
-    FontDrawPacket packet2;
-    FontDrawPacket packet1;
-    s16 width;
-    CustomizeGridCell *entry;
-    f32 pulse;
-    u16 height;
+    f32 wave;
 
-    found = 0;
-    i = 0;
-    while (i < 41) {
-        if ((fn_1_8D5F0(i) & 0x10000000) != 0 && fn_1_F7BE4(i) != 0) {
-            found = 1;
+    all_shown = 0;
+    for (i = 0; i < 41; i++) {
+        if ((fn_1_8D5F0(i) & 0x10000000) && fn_1_F7BE4(i)) {
+            all_shown = 1;
             break;
         }
-        i++;
     }
-    p_lbl_3_bss_F0 = &lbl_3_bss_F0;
-    flags = p_lbl_3_bss_F0->status;
-    if ((flags & 0x80000000) && (flags & 0x800000)) {
-        dir = 1;
-        if (p_lbl_3_bss_F0->unk_28 > 0) dir = -1;
-        step = dir;
-        rowh = 76.0f;
-        base = (rowh * step);
-        cur = (rowh * (SCROLL - step));
-        offset = (cur + (base * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
+    if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x00800000)) {
+        direction = lbl_3_bss_F0.unk_28 > 0 ? -1 : 1;
+        offset = 76.0f * (lbl_3_bss_20.scroll - direction) + 76.0f * direction * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration);
     } else {
-        offset = (SCROLL * 76);
+        offset = lbl_3_bss_20.scroll * 76;
     }
-    height = fn_1_A5DB0();
-    scale = height / 480.0f;
-    h = 229.0f;
-    y = 74.0f;
-    fn_3_29508_SetViewport(0, y * scale, 640, h * scale);
+
+    scale = fn_1_A5DB0() / 480.0f;
+    lbl_3_bss_A2460.unk_4 = 640;
+    lbl_3_bss_A2460.unk_0 = 0;
+    lbl_3_bss_A2460.unk_6 = 229.0f * scale;
+    lbl_3_bss_A2460.unk_2 = 74.0f * scale;
     {
-    Vec3 loc_14 = {0.0f, -20.0f, 0.0f};
-    packet1 = lbl_1_rodata_26F8;
-    packet1.x = 320.0f;
-    packet1.y = 308.0f + offset;
-    packet1.z = 80.0f;
-    packet1.flags = 10;
-    lbl_3_bss_241E0.unk_38 = 1;
-    lbl_3_bss_241E0.unk_58 = 1;
-    lbl_3_bss_241E0.unk_4 = 0.0f;
-    lbl_3_bss_241E0.unk_0 = 0.0f;
-    lbl_3_bss_241E0.unk_8 = lbl_3_bss_241E0.unk_20;
-    lbl_3_bss_241E0.unk_C = lbl_3_bss_241E0.unk_24;
-    packet1.flags |= 0x04000000;
-    packet1.vertex_callback = fn_3_2406C;
-#if VERSION == VERSION_JPN
-    fn_1_8D3F8(&lbl_3_bss_241E0, &packet1, fn_3_20748, &loc_14);
-#else
-    lbl_3_bss_241E0.unk_48 = 1.3333333730697632f;
-    fn_1_8D3F8(&lbl_3_bss_241E0, &packet1, fn_3_20748, &loc_14);
+        Vec3 origin = {0.0f, -20.0f, 0.0f};
+
+        view = lbl_1_rodata_26F8;
+        view.x = 320.0f;
+        view.y = 308.0f + offset;
+        view.z = 80.0f;
+        view.flags = 10;
+        lbl_3_bss_241E0.unk_38 = 1;
+        lbl_3_bss_241E0.unk_58 = 1;
+        lbl_3_bss_241E0.unk_0 = lbl_3_bss_241E0.unk_4 = 0.0f;
+        lbl_3_bss_241E0.unk_8 = lbl_3_bss_241E0.unk_20;
+        lbl_3_bss_241E0.unk_C = lbl_3_bss_241E0.unk_24;
+        view.flags |= 0x04000000;
+        view.vertex_callback = fn_3_2406C;
+#if VERSION != VERSION_JPN
+        lbl_3_bss_241E0.unk_48 = 1.3333334f;
 #endif
+        fn_1_8D3F8(&lbl_3_bss_241E0, &view, fn_3_20748, &origin);
     }
     fn_1_133DBC((void *)1);
     fn_1_134AD4();
     fn_1_13ABA8(TOOLKIT_B_MODE_B);
-    fn_1_138120(fn_3_2B750(TOOLKIT_B_MSG(0x2A), lbl_3_bss_F0.language));
-    packet2 = lbl_1_rodata_26F8;
-    packet2.image = 0x890C;
-    packet2.x = 95.0f;
-    packet2.y = 16.0f;
-    packet2.z = 10.0f;
-    fn_1_4F734(&packet2);
-    limit = 4;
-    if (found == 1) limit = 5;
+    fn_1_138120(fn_3_2B750(TOOLKIT_B_MSG(42), lbl_3_bss_F0.language));
+    pkt = lbl_1_rodata_26F8;
+    pkt.image = 0x890C;
+    pkt.x = 95.0f;
+    pkt.y = 16.0f;
+    pkt.z = 10.0f;
+    fn_1_4F734(&pkt);
+
+    last_row = 4;
+    if (all_shown == 1) {
+        last_row = 5;
+    }
     fn_3_7A08(&first, &last, 3);
-    if (first > 0 || ((p_lbl_3_bss_F0->status & 0x80000000) && (p_lbl_3_bss_F0->status & 0x800000) && lbl_3_bss_F0.duration < 0)) {
-        packet2 = lbl_1_rodata_26F8;
-        packet2.image = 0x8909;
-        packet2.x = 320.0f;
-        packet2.y = 69.0f;
-        packet2.z = 85.0f;
-        packet2.scale_x = packet2.scale_y = 1.0f;
-        packet2.alpha = 1.0f;
-        packet2.flags = 10;
-        fn_1_51678(&packet2, 0x8909, 0, 0, 20, 12);
-        if ((p_lbl_3_bss_F0->status & 0x80000000) && (p_lbl_3_bss_F0->status & 0x800000) && lbl_3_bss_F0.duration < 0) {
-            pulse = lbl_8006D188(182.04444885253906f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
-            packet2.scale_x *= 1.0f + 0.5f * pulse;
-            packet2.scale_y *= 1.0f + 0.5f * pulse;
-            packet2.alpha = 1.0f - 0.5f * pulse;
+    if (first > 0 || ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x00800000) && lbl_3_bss_F0.duration < 0)) {
+        pkt = lbl_1_rodata_26F8;
+        pkt.image = 0x8909;
+        pkt.x = 320.0f;
+        pkt.y = 69.0f;
+        pkt.z = 85.0f;
+        pkt.scale_x = pkt.scale_y = 1.0f;
+        pkt.alpha = 1.0f;
+        pkt.flags = 10;
+        fn_1_51678(&pkt, 0x8909, 0, 0, 20, 12);
+        if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x00800000) && lbl_3_bss_F0.duration < 0) {
+            wave = lbl_8006D188(182.04445f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
+            pkt.scale_x *= 1.0f + 0.5f * wave;
+            pkt.scale_y *= 1.0f + 0.5f * wave;
+            pkt.alpha = 1.0f - 0.5f * wave;
         }
-        fn_1_4F734(&packet2);
+        fn_1_4F734(&pkt);
     }
-    if (last < limit || ((p_lbl_3_bss_F0->status & 0x80000000) && (p_lbl_3_bss_F0->status & 0x800000) && lbl_3_bss_F0.duration > 0)) {
-        packet2 = lbl_1_rodata_26F8;
-        packet2.image = 0x8909;
-        packet2.x = 320.0f;
-        packet2.y = 309.0f;
-        packet2.z = 85.0f;
-        packet2.scale_x = packet2.scale_y = 1.0f;
-        packet2.alpha = 1.0f;
-        packet2.flags = 10;
-        fn_1_51678(&packet2, 0x8909, 20, 0, 20, 12);
-        if ((p_lbl_3_bss_F0->status & 0x80000000) && (p_lbl_3_bss_F0->status & 0x800000) && lbl_3_bss_F0.duration > 0) {
-            pulse = lbl_8006D188(182.04444885253906f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
-            packet2.scale_x *= 1.0f + 0.5f * pulse;
-            packet2.scale_y *= 1.0f + 0.5f * pulse;
-            packet2.alpha = 1.0f - 0.5f * pulse;
+    if (last < last_row || ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x00800000) && lbl_3_bss_F0.duration > 0)) {
+        pkt = lbl_1_rodata_26F8;
+        pkt.image = 0x8909;
+        pkt.x = 320.0f;
+        pkt.y = 309.0f;
+        pkt.z = 85.0f;
+        pkt.scale_x = pkt.scale_y = 1.0f;
+        pkt.alpha = 1.0f;
+        pkt.flags = 10;
+        fn_1_51678(&pkt, 0x8909, 20, 0, 20, 12);
+        if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x00800000) && lbl_3_bss_F0.duration > 0) {
+            wave = lbl_8006D188(182.04445f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
+            pkt.scale_x *= 1.0f + 0.5f * wave;
+            pkt.scale_y *= 1.0f + 0.5f * wave;
+            pkt.alpha = 1.0f - 0.5f * wave;
         }
-        fn_1_4F734(&packet2);
+        fn_1_4F734(&pkt);
     }
+
     for (i = 0; i < 7; i++) {
         for (col = 0; col < 7; col++) {
-            entry = &lbl_3_bss_2C584[i][col];
-            edge = 0;
-            id = entry->id;
-            enabled = entry->flags >> 31;
-            if (id != -1 && !(entry->flags & 0x40000000)) {
-                sx = 74 + col * 82;
-                sy = 113 + i * 76;
-                if (col == 0) edge = 2;
-                if (col == 6) width = 2;
-                else if ((found == 0 && id == 30) || (found == 1 && id == 40)) width = 2;
-                else width = 1;
-                fn_3_28EBC(sx, sy + offset, 90, id, enabled, 0, 0x8905, edge, width);
+            left = 0;
+            id = lbl_3_bss_2C584[i][col].id;
+            locked = (lbl_3_bss_2C584[i][col].flags & 0x80000000) ? 1 : 0;
+            if (id != -1 && !(lbl_3_bss_2C584[i][col].flags & 0x40000000)) {
+                x = 74 + col * 82;
+                y = 113 + i * 76;
+                if (col == 0) {
+                    left = 2;
+                }
+                if (col == 6) {
+                    right = 2;
+                } else if ((all_shown == 0 && id == 30) || (all_shown == 1 && id == 40)) {
+                    right = 2;
+                } else {
+                    right = 1;
+                }
+                fn_3_28EBC(x, y + offset, 90, id, locked, 0, 0x8905, left, right);
                 if (id == lbl_3_data_C4) {
-                    fn_3_28378(sx, sy + offset, 81, 0x890B);
+                    fn_3_28378(x, y + offset, 81, 0x890B);
                 }
             }
         }
     }
-    fn_3_1C8D0(fn_1_F7BE4(lbl_3_data_C4) != 0 ? lbl_3_data_C4 : -1, 0, 1.0f);
+    fn_3_1C8D0(fn_1_F7BE4(lbl_3_data_C4) ? lbl_3_data_C4 : -1, NULL, 1.0f);
 }
 
-#undef SCROLL
-
-/* retail .rodata 0x768-0xD70: the TU's literal pool up to this function's own aggregates, so its constants land at their retail offsets */
-
-/* lbl_3_bss_140 holds 0x81C0-byte records (as in fn_3_0); retail reads these bytes as (base + field) + offset */
-
-#define REC_BYTE(off, field) (*(u8 *)((uintptr_t)&lbl_3_bss_140 + (field) + (off)))
-
-static inline void draw_slot(s16 idx, f32 alpha) {
-    s32 off = idx * 0x81C0;
-    u32 flags = *(u32 *)((u8 *)&lbl_3_bss_140 + off);
-    if (!(flags & 0x80000000)) {
-        fn_3_1C278(-1, -1, -1, -1, 0, alpha);
-    } else if (!(flags & 0x40000000)) {
-        fn_3_1C278(REC_BYTE(off, 0x81A0), -1, -1, -1, 0, alpha);
+/* Shows what garage slot `index` holds. A function of its own in AX's debug build (GFZJ8P Rev C,
+   fzD.customize.rel 0x90021D1C); GX has it inlined in fn_3_29C94. */
+static inline void toolkit_b_draw_slot(s16 index, FontVertexCallback clip, f32 alpha) {
+    if (!(lbl_3_bss_140[index].flags & 0x80000000)) {
+        fn_3_1C278(-1, -1, -1, -1, clip, alpha);
+    } else if (!(lbl_3_bss_140[index].flags & 0x40000000)) {
+        fn_3_1C278(lbl_3_bss_140[index].machine, -1, -1, -1, clip, alpha);
     } else {
-        fn_3_1C278(REC_BYTE(off, 0x81A0), REC_BYTE(off, 0x81A4), REC_BYTE(off, 0x81AC), REC_BYTE(off, 0x81B4), 0, alpha);
+        fn_3_1C278(lbl_3_bss_140[index].machine, lbl_3_bss_140[index].parts[0].id, lbl_3_bss_140[index].parts[1].id,
+                   lbl_3_bss_140[index].parts[2].id, clip, alpha);
     }
 }
 
-/* retail keeps the halving multiplies apart from the subtracts (fmuls; fsubs, no fnmsubs) */
-
 void fn_3_29C94(void) {
-    s16 *p8;
-    CustomizeState *st;
-    CustomizeState *st2;
-    u32 flags;
-    f32 frac, scale, a, b;
-    s16 dir;
-    s16 m;
-    s16 idx;
     FontDrawPacket pkt;
+    f32 scale;
+    f32 turn;
+    f32 fade;
+    f32 open;
+    s16 i;
+    s16 direction;
+    s16 slot;
 
     fn_1_133DBC((void *)1);
     lbl_3_bss_241E0.unk_38 = 0;
@@ -4329,180 +4205,141 @@ void fn_3_29C94(void) {
     lbl_3_bss_241E0.unk_4 = -98.0f;
     lbl_3_bss_241E0.unk_8 = lbl_3_bss_241E0.unk_20;
     lbl_3_bss_241E0.unk_C = lbl_3_bss_241E0.unk_24;
-#if VERSION == VERSION_JPN
-    fn_1_8D1EC(&lbl_3_bss_241E0, fn_3_20B3C, p8 = &lbl_3_bss_F0.index);
-#else
+#if VERSION != VERSION_JPN
     lbl_3_bss_241E0.unk_48 = fn_1_A6FE8();
-    fn_1_8D1EC(&lbl_3_bss_241E0, fn_3_20B3C, p8 = &lbl_3_bss_F0.index);
 #endif
+    fn_1_8D1EC(&lbl_3_bss_241E0, fn_3_20B3C, &lbl_3_bss_F0.index);
     fn_1_134AD4();
     fn_1_13ABA8(TOOLKIT_B_MODE_A);
-    st2 = &lbl_3_bss_F0;
-    fn_1_138120(fn_3_2B750(TOOLKIT_B_MSG(43), st2->language));
-    flags = *(u32 *)((u8 *)&lbl_3_bss_140 + *p8 * 0x81C0);
-    if (!(flags & 0x80000000)) {
+    fn_1_138120(fn_3_2B750(TOOLKIT_B_MSG(43), lbl_3_bss_F0.language));
+    if (!(lbl_3_bss_140[lbl_3_bss_F0.index].flags & 0x80000000)) {
         if (lbl_3_bss_F0.unk_C == 1 || ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x10000000))) {
             fn_3_1D338(0);
         }
-    } else {
-        st = &lbl_3_bss_F0;
-        m = st->unk_C;
-        if (m == 1 || ((st->status & 0x80000000) && (st->status & 0x10000000))) {
-            if (!(flags & 0x40000000)) {
-                fn_3_1D338(2);
-            } else {
-                fn_3_1D338(1);
+    } else if (lbl_3_bss_F0.unk_C == 1 || ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x10000000))) {
+        if (!(lbl_3_bss_140[lbl_3_bss_F0.index].flags & 0x40000000)) {
+            fn_3_1D338(2);
+        } else {
+            fn_3_1D338(1);
+        }
+    } else if (lbl_3_bss_F0.unk_C == 2) {
+        s16 answers[2] = {2, 1};
+
+        fn_1_49410();
+        fn_1_495C8(1);
+        fn_1_496FC(320.0f, 240.0f);
+        TEXT_COLOR(0xFF, 0x00, 0x00, 0x00);
+        fn_1_4AE0C(fn_3_2B750(0, lbl_3_bss_F0.language));
+        TEXT_COLOR(0xFF, 0xFF, 0xFF, 0x00);
+        for (i = 0; i <= 1; i++) {
+            TEXT_COLOR(0xFF, 0xFF, 0xFF, 0x00);
+            if (lbl_3_bss_F0.choice[lbl_3_bss_F0.unk_C] == i) {
+                TEXT_COLOR(0x00, 0xFF, 0x00, 0x00);
             }
-        } else if (m == 2) {
-            s16 ids[2] = {2, 1};
-            fn_1_49410();
-            fn_1_495C8(1);
-            fn_1_496FC(320.0f, 240.0f);
-            {
-                FontColor c = {0xFF, 0x00, 0x00, 0x00};
-                fn_1_49514(&c);
-            }
-            fn_1_4AE0C(fn_3_2B750(0, st2->language));
-            {
-                FontColor c = {0xFF, 0xFF, 0xFF, 0x00};
-                fn_1_49514(&c);
-            }
-            for (m = 0; m <= 1; m++) {
-                {
-                    FontColor c = {0xFF, 0xFF, 0xFF, 0x00};
-                    fn_1_49514(&c);
-                }
-                if (lbl_3_bss_F0.choice[st->unk_C] == m) {
-                    FontColor c = {0x00, 0xFF, 0x00, 0x00};
-                    fn_1_49514(&c);
-                }
-                fn_1_4AE0C(fn_3_2B750(ids[m], st2->language));
-                {
-                    FontColor c = {0xFF, 0xFF, 0xFF, 0x00};
-                    fn_1_49514(&c);
-                }
-            }
+            fn_1_4AE0C(fn_3_2B750(answers[i], lbl_3_bss_F0.language));
+            TEXT_COLOR(0xFF, 0xFF, 0xFF, 0x00);
         }
     }
+
     pkt = lbl_1_rodata_26F8;
     pkt.image = 0x890C;
     pkt.x = 95.0f;
     pkt.y = 16.0f;
     pkt.z = 10.0f;
     fn_1_4F734(&pkt);
+
     scale = fn_1_A5DB0() / 480.0f;
-    st = &lbl_3_bss_F0;
-    frac = PPC_FABS((f32)(st->duration - st->timer)) / 90.0;
-    a = PPC_FABS(lbl_8006D188((s32)(182.04444885253906f * (180.0f * frac)) + 0x4000));
-    b = PPC_FABS(lbl_8006D188(182.04444885253906f * (90.0f * frac)));
+    turn = PPC_FABS((f32)(lbl_3_bss_F0.duration - lbl_3_bss_F0.timer)) / 90.0;
+    open = PPC_FABS(lbl_8006D188((s32)(182.04445f * (180.0f * turn)) + 0x4000));
+    fade = PPC_FABS(lbl_8006D188(182.04445f * (90.0f * turn)));
     lbl_3_bss_A248C.unk_4 = 640;
     lbl_3_bss_A248C.unk_0 = 320.0f - lbl_3_bss_A248C.unk_4 / 2.0f;
-    lbl_3_bss_A248C.unk_6 = 100.0f * a;
+    lbl_3_bss_A248C.unk_6 = 100.0f * open;
     lbl_3_bss_A248C.unk_2 = (362.0f - lbl_3_bss_A248C.unk_6 / 2.0f) * scale;
     if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x40000000)) {
-        dir = 1;
-        idx = *p8;
-        if (st->duration > st->timer) {
-            dir = -1;
-        }
-        idx = (idx + dir + 4) % 4;
-        fn_3_0(idx);
-        draw_slot(idx, b);
-        fn_3_0(*p8);
-        draw_slot(*p8, 1.0f - b);
+        direction = lbl_3_bss_F0.duration > lbl_3_bss_F0.timer ? -1 : 1;
+        slot = (lbl_3_bss_F0.index + direction + 4) % 4;
+        fn_3_0(slot);
+        toolkit_b_draw_slot(slot, NULL, fade);
+        fn_3_0(lbl_3_bss_F0.index);
+        toolkit_b_draw_slot(lbl_3_bss_F0.index, NULL, 1.0f - fade);
     } else {
-        draw_slot(*p8, 1.0f);
+        toolkit_b_draw_slot(lbl_3_bss_F0.index, NULL, 1.0f);
     }
 }
 
-#undef REC_BYTE
-
-void fn_3_2A2F8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4) {
+/* The point total, counting down one a frame to the amount and five digits wide. */
+void fn_3_2A2F8(s16 x, s16 y, s16 z, s16 step, s32 amount) {
+    FontDrawPacket pkt;
     s32 digit;
-    s32 value;
-    FontDrawPacket loc_8;
 
-    if (arg4 < 0) {
-        value = 0;
-    } else {
-        value = 0x1869F;
-        if (arg4 <= 0x1869F) {
-            value = arg4;
-        }
-    }
-    if (lbl_3_bss_24370 - 1 > value) {
-        value = lbl_3_bss_24370 - 1;
-    }
-    lbl_3_bss_24370 = value;
+    amount = CLAMP(amount, 0, 99999);
+    lbl_3_bss_24370 = lbl_3_bss_24370 - 1 > amount ? lbl_3_bss_24370 - 1 : amount;
 
-    loc_8 = lbl_1_rodata_26F8;
-    loc_8.image = 0xA302;
-    loc_8.x = (arg0 - 0x32);
-    loc_8.y = arg1;
-    loc_8.z = (arg2 - 1);
-    fn_1_4F734(&loc_8);
+    pkt = lbl_1_rodata_26F8;
+    pkt.image = 0xA302;
+    pkt.x = x - 50;
+    pkt.y = y;
+    pkt.z = z - 1;
+    fn_1_4F734(&pkt);
 
-    loc_8 = lbl_1_rodata_26F8;
-    loc_8.image = 0xA311;
-    loc_8.x = (arg0 - 0x3F);
-    loc_8.y = (arg1 - 0xF);
-    loc_8.z = arg2;
-    fn_1_4F734(&loc_8);
+    pkt = lbl_1_rodata_26F8;
+    pkt.image = 0xA311;
+    pkt.x = x - 63;
+    pkt.y = y - 15;
+    pkt.z = z;
+    fn_1_4F734(&pkt);
 
     digit = lbl_3_bss_24370 % 10;
-    loc_8 = lbl_1_rodata_26F8;
-    loc_8.image = 0xA300;
-    loc_8.x = ((((arg3 * 3) + arg0) + (3)));
-    loc_8.y = arg1;
-    loc_8.z = (arg2 - 2);
-    fn_1_51564(0, 0, 0x10, 0x14, 0xA, 1);
-    fn_1_5158C(&loc_8, loc_8.image, (digit % 10), (digit / 10));
-    fn_1_4F734(&loc_8);
+    pkt = lbl_1_rodata_26F8;
+    pkt.image = 0xA300;
+    pkt.x = x + step * 3 + 3;
+    pkt.y = y;
+    pkt.z = z - 2;
+    fn_1_51564(0, 0, 16, 20, 10, 1);
+    fn_1_5158C(&pkt, pkt.image, digit % 10, digit / 10);
+    fn_1_4F734(&pkt);
 
-    digit = (lbl_3_bss_24370 / 10) % 10;
-    loc_8 = lbl_1_rodata_26F8;
-    loc_8.image = 0xA300;
-    loc_8.x = ((((arg3 * 2) + arg0) + (3)));
-    loc_8.y = arg1;
-    loc_8.z = (arg2 - 2);
-    fn_1_51564(0, 0, 0x10, 0x14, 0xA, 1);
-    fn_1_5158C(&loc_8, loc_8.image, (digit % 10), (digit / 10));
-    fn_1_4F734(&loc_8);
+    digit = lbl_3_bss_24370 / 10 % 10;
+    pkt = lbl_1_rodata_26F8;
+    pkt.image = 0xA300;
+    pkt.x = x + step * 2 + 3;
+    pkt.y = y;
+    pkt.z = z - 2;
+    fn_1_51564(0, 0, 16, 20, 10, 1);
+    fn_1_5158C(&pkt, pkt.image, digit % 10, digit / 10);
+    fn_1_4F734(&pkt);
 
-    digit = (lbl_3_bss_24370 / 100) % 10;
-    loc_8 = lbl_1_rodata_26F8;
-    loc_8.image = 0xA300;
-    loc_8.x = (((((arg0) + arg3)) + (3)));
-    loc_8.y = arg1;
-    loc_8.z = (arg2 - 2);
-    fn_1_51564(0, 0, 0x10, 0x14, 0xA, 1);
-    fn_1_5158C(&loc_8, loc_8.image, (digit % 10), (digit / 10));
-    fn_1_4F734(&loc_8);
+    digit = lbl_3_bss_24370 / 100 % 10;
+    pkt = lbl_1_rodata_26F8;
+    pkt.image = 0xA300;
+    pkt.x = x + step + 3;
+    pkt.y = y;
+    pkt.z = z - 2;
+    fn_1_51564(0, 0, 16, 20, 10, 1);
+    fn_1_5158C(&pkt, pkt.image, digit % 10, digit / 10);
+    fn_1_4F734(&pkt);
 
-    digit = (lbl_3_bss_24370 / 1000) % 10;
-    loc_8 = lbl_1_rodata_26F8;
-    loc_8.image = 0xA300;
-    loc_8.x = (arg0 + 3);
-    loc_8.y = arg1;
-    loc_8.z = (arg2 - 2);
-    fn_1_51564(0, 0, 0x10, 0x14, 0xA, 1);
-    fn_1_5158C(&loc_8, loc_8.image, (digit % 10), (digit / 10));
-    fn_1_4F734(&loc_8);
+    digit = lbl_3_bss_24370 / 1000 % 10;
+    pkt = lbl_1_rodata_26F8;
+    pkt.image = 0xA300;
+    pkt.x = x + 3;
+    pkt.y = y;
+    pkt.z = z - 2;
+    fn_1_51564(0, 0, 16, 20, 10, 1);
+    fn_1_5158C(&pkt, pkt.image, digit % 10, digit / 10);
+    fn_1_4F734(&pkt);
 
-    digit = (lbl_3_bss_24370 / 10000) % 10;
-    loc_8 = lbl_1_rodata_26F8;
-    loc_8.image = 0xA300;
-    loc_8.x = ((arg0 - arg3) + 3);
-    loc_8.y = arg1;
-    loc_8.z = (arg2 - 2);
-    fn_1_51564(0, 0, 0x10, 0x14, 0xA, 1);
-    fn_1_5158C(&loc_8, loc_8.image, (digit % 10), (digit / 10));
-    fn_1_4F734(&loc_8);
+    digit = lbl_3_bss_24370 / 10000 % 10;
+    pkt = lbl_1_rodata_26F8;
+    pkt.image = 0xA300;
+    pkt.x = x - step + 3;
+    pkt.y = y;
+    pkt.z = z - 2;
+    fn_1_51564(0, 0, 16, 20, 10, 1);
+    fn_1_5158C(&pkt, pkt.image, digit % 10, digit / 10);
+    fn_1_4F734(&pkt);
 }
-
-/* Shared retail literal-pool layout. */
-
-/* These u32 tables hold IEEE-754 literal-pool bits, not addresses. */
 
 static void fn_3_2AAF4_frame(FontDrawPacket *packet, s32 selected) {
     packet->scale_x *= 56.350002f;
@@ -4614,30 +4451,15 @@ void fn_3_2AAF4(void) {
     fn_1_13ABA8(TOOLKIT_B_MODE_A);
 }
 
-#define clamp(value, min, max) ((value) < (min) ? (min) : (value) > (max) ? (max) : (value))
-
 void fn_3_2B268(void) {
-    f32 v0;
-    f32 v1;
-    f32 v3;
-    f64 v4;
-    f32 v5;
-    f32 v6;
-    f32 v7;
-    f64 v8;
-    u32 v9;
-    f32 v10;
-    GXColor loc_C;
-    FontDrawPacket loc_68;
-    FontDrawPacket loc_10;
-    s16 loc_A;
-    s16 loc_8;
-    f32 t1;
-    f32 width;
-    f32 half;
-    f32 center;
-    f32 fade;
+    FontDrawPacket pkt;
+    s16 first;
+    s16 last;
+    f32 length;
+    f32 position;
+    f32 alpha;
     f32 time;
+
     fn_1_133DBC((void *)1);
     lbl_3_bss_241E0.unk_38 = 0;
     lbl_3_bss_241E0.unk_58 = 0;
@@ -4645,70 +4467,45 @@ void fn_3_2B268(void) {
     lbl_3_bss_241E0.unk_4 = -71.0f;
     lbl_3_bss_241E0.unk_8 = lbl_3_bss_241E0.unk_20;
     lbl_3_bss_241E0.unk_C = lbl_3_bss_241E0.unk_24;
-#if VERSION == VERSION_JPN
-#else
-    t1 = fn_1_A6FE8();
-    lbl_3_bss_241E0.unk_48 = t1;
+#if VERSION != VERSION_JPN
+    lbl_3_bss_241E0.unk_48 = fn_1_A6FE8();
 #endif
-    fn_1_8D1EC(&lbl_3_bss_241E0, fn_3_1EFE4, (void *)0);
+    fn_1_8D1EC(&lbl_3_bss_241E0, fn_3_1EFE4, 0);
     fn_3_2A2F8(552, 25, 5, 15, lbl_1_bss_7F0C0.unk_48F8);
 #if VERSION == VERSION_JPN
-    if (lbl_3_bss_7E23C > 5) {
+    if (lbl_3_bss_7E23C > 5)
 #endif
-    v4 = 4503601774854144.0;
-    v5 = 5.0f;
-    v6 = (v5 / lbl_3_bss_7E23C);
-    v7 = clamp(v6, 0.0f, 1.0f);
-    fn_3_7A08(&loc_A, &loc_8, 5);
-    v8 = 4503601774854144.0;
-    v0 = (loc_A + loc_8);
-    v1 = 0.5f;
-    v10 = ((v0 * v1) / (lbl_3_bss_7E23C - 1.0f));
-    loc_10 = lbl_1_rodata_26F8;
-    v3 = 7.0f;
-    loc_10.image = 0x8921;
-    loc_10.x = 594.0f;
-    loc_10.y = 250.0f;
-    loc_10.z = 10.0f;
-    loc_10.flags = 6;
-    fn_1_50190(&loc_10, 16.0f, 152.0f, v3, v3, 23.0f, v3);
-    width = 124.0f * clamp(v7, 0.0f, 1.0f);
-    loc_10 = lbl_1_rodata_26F8;
-    loc_10.image = 0x8902;
-    loc_10.x = 594.0f;
-    center = clamp(24.0f + (124.0f * clamp(v10, 0.0f, 1.0f)),
-                   24.0f + (half = (width * (v0 = 0.5f))), 148.0f - half);
-    loc_10.y = 250.0f + center;
-    loc_10.z = 9.0f;
-    loc_10.flags = 10;
-    v3 = 5.0f;
-    fn_1_50164(&loc_10, 12.0f, width, v3, v3);
-#if VERSION == VERSION_JPN
+    {
+        length = CLAMP(5.0f / lbl_3_bss_7E23C, 0.0f, 1.0f);
+        fn_3_7A08(&first, &last, 5);
+        position = (first + last) / 2.0f / (lbl_3_bss_7E23C - 1.0f);
+        fn_3_23724(594, 250, 10, 16.0f, 152.0f, position, length);
     }
-#endif
     fn_3_225F8(303, 326, 200);
     fn_1_134AD4();
     fn_1_13ABA8(TOOLKIT_B_MODE_A);
-    loc_68 = lbl_1_rodata_26F8;
-    loc_68.image = 0xA310;
-    loc_68.x = 63.0f;
-    loc_68.y = 16.0f;
-    loc_68.z = 10.0f;
-    fn_1_4F734(&loc_68);
+    pkt = lbl_1_rodata_26F8;
+    pkt.image = 0xA310;
+    pkt.x = 63.0f;
+    pkt.y = 16.0f;
+    pkt.z = 10.0f;
+    fn_1_4F734(&pkt);
+
     if (lbl_3_bss_7E23C == 0) {
-        fade = 1.0f;
-        v9 = lbl_801A66C0[0];
-        if (v9 < 25) {
-            time = v9 / 25.0f;
-            v1 = fade - time;
-            fn_1_54278((s32)((320.0f * v1) * v1), 0);
-            fade = time * time;
+        alpha = 1.0f;
+        if (lbl_801A66C0[0] < 25) {
+            time = lbl_801A66C0[0] / 25.0f;
+            fn_1_54278(320.0f * (1.0f - time) * (1.0f - time), 0);
+            alpha = time * time;
         } else {
             fn_1_54278(0, 0);
         }
-        fn_1_5428C(fade);
-        loc_C = (GXColor){0xFF, 0xFF, 0xFF, 0xFF};
-        fn_1_53BD8(&loc_C, 320.0f, 240.0f, 300.0f, 100.0f, 0.1f);
+        fn_1_5428C(alpha);
+        {
+            GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
+
+            fn_1_53BD8(&white, 320.0f, 240.0f, 300.0f, 100.0f, 0.1f);
+        }
         fn_1_49410();
         fn_1_495FC();
         fn_1_495B0(0x80000000);
@@ -4716,15 +4513,12 @@ void fn_3_2B268(void) {
         fn_1_495C8(9);
         fn_1_496FC(320.0f, 240.0f);
         fn_1_4954C(0.001f);
-        fn_1_495A0(fade);
-        v1 = 0.75f;
-        fn_1_4955C(v1, v1);
+        fn_1_495A0(alpha);
+        fn_1_4955C(0.75f, 0.75f);
         fn_1_4AE0C(fn_3_2B750(TOOLKIT_B_MSG(50), lbl_3_bss_F0.language));
         fn_1_54278(0, 0);
     }
 }
-
-#undef clamp
 
 char *fn_3_2B750(s16 message, s16 language) {
     return lbl_3_data_4648[message].text[language];
@@ -4735,36 +4529,29 @@ char *fn_3_2B750(s16 message, s16 language) {
 void fn_3_2B774(void) {
 }
 
-
-/* Pulsing colour channel: base + base * sin(phase of a 60-frame cycle). */
-
 /* Unknown retail object: .rodata 0xE10 is a zero colour that no code in this TU reads. */
 const GXColor lbl_3_rodata_E10 = {0, 0, 0, 0};
 
-#define PULSE(base) \
-    ((base) + ((base) * lbl_8006D188(16384.0f + 65536.0f * (lbl_801A66A8 % 60) / 60.0f)))
-
-void fn_3_2B778(s32 x, s32 y, s16 z, s16 idx, s32 selected) {
-    s16 sel;
-    s16 bx;
-    s16 by;
+void fn_3_2B778(s16 x, s16 y, s16 z, s16 item, s32 selected) {
     FontDrawPacket pkt;
+    s16 left;
+    s16 top;
 
-    bx = x - 90;
-    by = y - 112;
+    left = x - 90;
+    top = y - 112;
     if (fn_1_B7C00() != 0) {
         return;
     }
     pkt = lbl_1_rodata_26F8;
     pkt.image = 18;
-    pkt.x = (s16)x;
-    pkt.y = (s16)y;
+    pkt.x = x;
+    pkt.y = y;
     pkt.z = z;
     pkt.flags = 10;
     if (selected == 1) {
-        pkt.color.r = PULSE(40.0f);
-        pkt.color.g = PULSE(80.0f);
-        pkt.color.b = PULSE(80.0f);
+        pkt.color.r = 40.0f + 40.0f * TOOLKIT_B_PULSE();
+        pkt.color.g = 80.0f + 80.0f * TOOLKIT_B_PULSE();
+        pkt.color.b = 80.0f + 80.0f * TOOLKIT_B_PULSE();
     } else {
         pkt.color = (GXColor){0, 0, 0, 0};
     }
@@ -4773,20 +4560,16 @@ void fn_3_2B778(s32 x, s32 y, s16 z, s16 idx, s32 selected) {
     pkt.scale_y = 27.0f;
     fn_1_4F734(&pkt);
 
-    {
-    s16 zz;
     pkt = lbl_1_rodata_26F8;
-    zz = z;
     pkt.image = 0xA109;
-    pkt.x = (s16)x;
-    pkt.y = (s16)y;
-    pkt.z = zz - 1;
+    pkt.x = x;
+    pkt.y = y;
+    pkt.z = z - 1;
     pkt.flags = 10;
     fn_1_50A90(&pkt, 30, 28, 180, 224);
 
     pkt = lbl_1_rodata_26F8;
-    sel = idx;
-    switch (sel) {
+    switch (item) {
     case 0:
         pkt.image = 0x8506;
         break;
@@ -4800,14 +4583,14 @@ void fn_3_2B778(s32 x, s32 y, s16 z, s16 idx, s32 selected) {
         pkt.image = 0x8506;
         break;
     }
-    pkt.x = bx + 90;
-    pkt.y = by + 53;
-    pkt.z = zz - 3;
+    pkt.x = left + 90;
+    pkt.y = top + 53;
+    pkt.z = z - 3;
     pkt.flags = 10;
     fn_1_4F734(&pkt);
 
     pkt = lbl_1_rodata_26F8;
-    switch (sel) {
+    switch (item) {
     case 0:
         pkt.image = 0x8507;
         break;
@@ -4821,9 +4604,9 @@ void fn_3_2B778(s32 x, s32 y, s16 z, s16 idx, s32 selected) {
         pkt.image = 0x8507;
         break;
     }
-    pkt.x = bx + 90;
-    pkt.y = by + 53;
-    pkt.z = zz - 2;
+    pkt.x = left + 90;
+    pkt.y = top + 53;
+    pkt.z = z - 2;
     pkt.color = (GXColor){255, 208, 0, 0};
     pkt.flags = 10;
     pkt.alpha = 0.5f;
@@ -4839,9 +4622,9 @@ void fn_3_2B778(s32 x, s32 y, s16 z, s16 idx, s32 selected) {
         fn_1_4965C(2);
         fn_1_495C8(9);
         fn_1_4955C(0.5f, 0.5f);
-        fn_1_496FC(bx + 90, by + 92);
-        fn_1_4954C(zz - 2);
-        switch (sel) {
+        fn_1_496FC(left + 90, top + 92);
+        fn_1_4954C(z - 2);
+        switch (item) {
         case 0:
             fn_1_4AE0C(lbl_3_data_4648[TOOLKIT_B_MSG(46)].text[lbl_3_bss_F0.language]);
             break;
@@ -4858,7 +4641,7 @@ void fn_3_2B778(s32 x, s32 y, s16 z, s16 idx, s32 selected) {
     }
 
     pkt = lbl_1_rodata_26F8;
-    switch (sel) {
+    switch (item) {
     case 0:
         pkt.image = 0x8501;
         break;
@@ -4872,24 +4655,20 @@ void fn_3_2B778(s32 x, s32 y, s16 z, s16 idx, s32 selected) {
         pkt.image = 0x8501;
         break;
     }
-    pkt.x = bx + 90;
-    pkt.y = by + 154;
-    pkt.z = zz - 3;
+    pkt.x = left + 90;
+    pkt.y = top + 154;
+    pkt.z = z - 3;
     pkt.flags = 10;
     fn_1_4F734(&pkt);
 
     pkt = lbl_1_rodata_26F8;
     pkt.image = 12;
-    pkt.x = bx + 90;
-    pkt.y = by + 154;
-    pkt.z = zz - 2;
+    pkt.x = left + 90;
+    pkt.y = top + 154;
+    pkt.z = z - 2;
     pkt.flags = 10;
     fn_1_50164(&pkt, 136.0f, 100.0f, 8.0f, 8.0f);
-    }
 }
-
-
-#undef PULSE
 
 void fn_3_2BFB4(void) {
 #if VERSION != VERSION_JPN
@@ -4931,132 +4710,100 @@ void fn_3_2BFB4(void) {
 #endif
 }
 
-
 void fn_3_2C164(void) {
-    FontDrawPacket packet;
-    s16 x;
+    FontDrawPacket pkt;
     s16 i;
 
-    for (i = 0, x = 128; i < 3; i++) {
-        fn_3_2B778(x, 236, 10, i, lbl_3_bss_F0.unk_4 == i);
-        x += 192;
+    for (i = 0; i < 3; i++) {
+        fn_3_2B778(128 + i * 192, 236, 10, i, lbl_3_bss_F0.unk_4 == i);
     }
     fn_1_133DBC((void *)1);
     fn_1_134AD4();
     fn_1_13ABA8(TOOLKIT_B_MODE_A);
-    packet = lbl_1_rodata_26F8;
-    packet.image = 0x8503;
-    packet.x = 167.0f;
-    packet.y = 38.0f;
-    packet.z = 10.0f;
-    packet.flags = 10;
-    fn_1_4F734(&packet);
+    pkt = lbl_1_rodata_26F8;
+    pkt.image = 0x8503;
+    pkt.x = 167.0f;
+    pkt.y = 38.0f;
+    pkt.z = 10.0f;
+    pkt.flags = 10;
+    fn_1_4F734(&pkt);
     fn_1_138120(fn_3_2B750(TOOLKIT_B_MSG(49), lbl_3_bss_F0.language));
 }
 
-/* Fade level of the machine view, 0 to 15, from the negated frame counter. */
+/* Fade level of the machine view, 0 to 15, from the negated frame counter.
+   REVIEW NOTE: inferred. Retail's .bss has the counter ahead of the view's two vectors, so a function before
+   fn_3_2C290 refers to it; AX's debug build has this clamp written in place there instead. */
 static s32 toolkit_b_fade(void) {
     return CLAMP(-lbl_3_bss_A2494, 0, 15);
 }
 
-static inline void fn_3_2C290_place(Vec3 *pos) {
-    f32 angle;
-    s16 deg;
-
-    deg = 0; /* retail wraps the fixed angle at run time */
-    deg %= 360;
-    pos->y = 0.0f;
-    angle = 182.04445f * deg;
-    {
-        f32 radius;
-        f32 sine = lbl_8006D188(angle);
-        radius = 5.2117648f;
-        radius = -radius;
-        pos->x = radius * sine;
-        pos->z = radius * lbl_8006D188((s32)angle + 0x4000);
-    }
-    lbl_8006DCA4();
-    pos->y -= 0.5f;
-    lbl_8006E0A4(pos);
-}
-
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-
-void fn_3_2C290(fn_3_2C290_Arg *arg0) {
-    fn_3_2C290_Mtx mtx;
-    fn_3_2C290_Entry *entry;
-    fn_3_2C290_Model *model;
-    s16 i;
+/* The machine view of fn_3_2C73C. F-Zero AX's debug build (GFZJ8P Rev C, fzD.customize.rel 0x90036820) calls the
+   stand function here, keeps the distance in a local and places the machine from an angle wrapped at run time. */
+void fn_3_2C290(CustomizeModel *model) {
+    CustomizeEntry *entry;
+    f32 distance = 5.2117648f;
+    s16 angle;
+    f32 mtx[3][4];
     Vec3 pos;
-    fn_3_2C290_Racer *racer;
 
-    racer = arg0->racer;
-    fn_8006F038((Vec3 *)&lbl_3_bss_A2498, (Vec3 *)&lbl_3_bss_A24A4, 0);
+    entry = model->entry;
+    fn_8006F038(&lbl_3_bss_A2498, &lbl_3_bss_A24A4, 0);
     lbl_8006DCDC();
-
     toolkit_b_turn_light();
 
-    fn_3_2C290_place(&pos);
+    angle = 0;
+    angle %= 360;
+    pos.y = 0.0f;
+    pos.x = -distance * lbl_8006D188(182.04445f * angle);
+    pos.z = -distance * lbl_8006D188((s32)(182.04445f * angle) + 0x4000);
+    lbl_8006DCA4();
+    pos.y -= 0.5f;
+    lbl_8006E0A4(&pos);
     mathutil_mtxA_rotate_y(182.04445f * (360 - lbl_801A66A0 % 360));
-
     fn_80077B04(1.0f - toolkit_b_fade() / 15.0f);
-
     if (lbl_3_bss_A2494 >= -1) {
-        model = *(*(fn_3_2C290_V_lbl_1_bss_38460 *)&lbl_1_bss_38460).holder->model;
-        entry = model->entries;
-        for (i = 0; i < model->count; i++, entry++) {
-            if (entry->flags & 0x20000) {
-                fn_1_56018(1);
-                lbl_8006D784(lbl_801A6D00->unk_60);
-                lbl_801A6D00->unk_60[0][3] = 1.0f - lbl_8006D188((s32)(182.04445f * (lbl_801A66A0 % 180)) + 0x4000);
-                fn_1_560F0(0, lbl_801A6D00->unk_60);
-            }
-        }
-        fn_80072558();
-        fn_1_55210(model);
+        fn_3_1F81C();
     }
-
     fn_80077B04(1.0f);
+
     lbl_8006DCA4();
     lbl_8006E0A4(&pos);
-    if (racer->flags & 0x04000000) {
+    if (entry->flags & 0x04000000) {
         mathutil_mtxA_rotate_y(182.04445f * (lbl_801A66A0 % 360));
-        lbl_8006DB74(&mtx);
-        fn_1_14E2DC(racer->unk_3A0, 0, 1.0f);
-        lbl_8006DBAC(&mtx);
-        fn_1_FCFA4(arg0);
+        lbl_8006DB74(mtx);
+        fn_1_14E2DC(entry->unk_3A0, 0, 1.0f);
+        lbl_8006DBAC(mtx);
+        fn_1_FCFA4(model);
     } else {
         mathutil_mtxA_rotate_y(182.04445f * (lbl_801A66A0 % 360));
-        fn_1_870BC(racer, 0, racer, 0, 4, 1.0f);
-        fn_1_FCFA4(arg0);
+        fn_1_870BC(entry, 0, entry, 0, 4, 1.0f);
+        fn_1_FCFA4(model);
     }
 }
 
-void fn_3_2C73C(void *arg0, fn_3_2C73C_Obj **ctx, Vec3 a, Vec3 b, S16Vec3 src, f32 value, f32 max) {
-    fn_3_2C73C_Obj *obj;
+void fn_3_2C73C(void *colors, CustomizeModel *model, Vec3 from, Vec3 to, S16Vec3 angles, f32 time, f32 duration) {
+    CustomizeEntry *entry;
     f32 t;
     f32 ratio;
-    f32 inv;
+    f32 rest;
 
-    obj = *ctx;
-
-    t = CLAMP(value, 0.0f, max);
-    ratio = t / max;
-    inv = 1.0f - ratio;
-    lbl_3_bss_A24B0 = src;
-    lbl_3_bss_A2498.x = a.x * inv + b.x * ratio;
-    lbl_3_bss_A2498.y = a.y * inv + b.y * ratio;
-    lbl_3_bss_A2498.z = a.z * inv + b.z * ratio;
+    entry = model->entry;
+    t = CLAMP(time, 0.0f, duration);
+    ratio = t / duration;
+    rest = 1.0f - ratio;
+    lbl_3_bss_A24B0 = angles;
+    lbl_3_bss_A2498.x = from.x * rest + to.x * ratio;
+    lbl_3_bss_A2498.y = from.y * rest + to.y * ratio;
+    lbl_3_bss_A2498.z = from.z * rest + to.z * ratio;
     lbl_3_bss_A24A4 = (Vec3){0.0f, 0.0f, 0.0f};
     lbl_3_bss_A2494 = t;
     lbl_3_bss_241E0.unk_38 = 0;
     lbl_3_bss_241E0.unk_58 = 0;
-
     lbl_3_bss_241E0.unk_0 = 14.0f * CLAMP(t, 0.0f, 10.0f);
-    lbl_3_bss_241E0.unk_4 = -99.0f + 4.3f * CLAMP(t, 0.0f, max);
-
-    if (obj->flags & 0x04000000) {
-        fn_1_151BDC(arg0);
+    lbl_3_bss_241E0.unk_4 = -99.0f + 4.3f * CLAMP(t, 0.0f, duration);
+    if (entry->flags & 0x04000000) {
+        fn_1_151BDC(colors);
     }
-    fn_1_8D1EC(&lbl_3_bss_241E0, fn_3_2C290, ctx);
+    fn_1_8D1EC(&lbl_3_bss_241E0, fn_3_2C290, model);
 }
+
