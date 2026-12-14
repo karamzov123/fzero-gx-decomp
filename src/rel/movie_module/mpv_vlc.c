@@ -45,7 +45,7 @@ unsigned char lbl_12_bss_5D70[0x80];      /* mpvvlt_y_dcsiz */
 unsigned char lbl_12_bss_5CF0[0x80];      /* mpvvlt_c_dcsiz */
 unsigned char lbl_12_bss_58F0[0x400];     /* mpvvlt2_y_dcsiz */
 unsigned char lbl_12_bss_54F0[0x400];     /* mpvvlt2_c_dcsiz */
-unsigned int lbl_12_bss_52F0[0x80];       /* mpvvlt_run_level_8 */
+u32 lbl_12_bss_52F0[0x80];       /* mpvvlt_run_level_8 */
 
 extern void fn_12_33364(unsigned int *destination, unsigned int *source, unsigned int count);
 extern DivResult div(s32 numer, s32 denom);
@@ -62,14 +62,6 @@ void fn_12_ED30(void);
 void mpvvlc2_InitDcSizY(void);
 void mpvvlc2_InitDcSizC(void);
 void fn_12_E0F4(void);
-static inline void mpvvlc_fill_u32(unsigned int **output, long count, unsigned int value) {
-    int i;
-    for (i = 0; i < count; i++) {
-        *(*output)++ = value;
-    }
-}
-
-
 static inline void mpvvlc_EmitDc(signed char **output, long count, signed char value) {
     int i;
     for (i = 0; i < count; i++) {
@@ -167,16 +159,15 @@ void fn_12_11188(MovieContext *movie, u32 value, u32 *out, const MovieDimensions
     out[0] = (d.quot << 3) * width + (d.rem << 3);
     out[1] = (d.quot << 4) * height + (d.rem << 4);
 }
-#pragma opt_propagation off
-s32 fn_12_11168(void) {
-    s32 second = 0x5b0;
-{
-    s32 first = 0x5b0;
-    return first < second;
-}
-}
-#pragma opt_propagation reset
 #define MPVVLC_VLC_AREA_SIZE 0x5B0
+
+/* MPVVLC_IsVlcSizErr: tests the size of the tables that fn_12_10D68 copies to the work area. */
+s32 fn_12_11168(void) {
+    s32 size = MPVVLC_VLC_AREA_SIZE;
+
+    return size > MPVVLC_VLC_AREA_SIZE;
+}
+
 
 static const u32 mpvvlt_run_level_0c[8] = {
     0x12011101, 0x10010F01, 0x03060210, 0x020F020E, 0x020D020C, 0x020B011F, 0x011E011D, 0x011C011B,
@@ -237,7 +228,7 @@ void fn_12_10F3C(u8 *vlc, void *ixa) {
     lbl_12_bss_68FC = (u32 *)mpvvlt_run_level_1;
     lbl_12_bss_68F8 = (u32 *)mpvvlt_run_level_2;
     lbl_12_bss_68F4 = (u32 *)mpvvlt_run_level_4;
-    lbl_12_bss_68F0 = (u32 *)lbl_12_bss_52F0;
+    lbl_12_bss_68F0 = lbl_12_bss_52F0;
 
     if (vlc != 0) {
         u8 *p;
@@ -983,35 +974,36 @@ void mpvvlc2_InitDcSizC(void) {
 }
 
 /* --- rel/movie_module/mpvvlc2_InitDcSizY.c --- */
-#pragma opt_propagation off
-void fn_12_E0F4(void) {
-    unsigned int *output = lbl_12_bss_52F0;
-    int i = 0;
-    mpvvlc_fill_u32(&output, 4, 0x00000000);
-    mpvvlc_fill_u32(&output, 4, 0x00064040);
-    mpvvlc_fill_u32(&output, 2, 0x00080202);
-    mpvvlc_fill_u32(&output, 2, 0x00080109);
-    mpvvlc_fill_u32(&output, 2, 0x00080400);
-    mpvvlc_fill_u32(&output, 2, 0x00080108);
-    mpvvlc_fill_u32(&output, 4, 0x00070107);
-    mpvvlc_fill_u32(&output, 4, 0x00070106);
-    mpvvlc_fill_u32(&output, 4, 0x00070201);
-    mpvvlc_fill_u32(&output, 4, 0x00070105);
-    mpvvlc_fill_u32(&output, 1, 0x0009010D);
-    mpvvlc_fill_u32(&output, 1, 0x00090600);
-    mpvvlc_fill_u32(&output, 1, 0x0009010C);
-    mpvvlc_fill_u32(&output, 1, 0x0009010B);
-    mpvvlc_fill_u32(&output, 1, 0x00090203);
-    mpvvlc_fill_u32(&output, 1, 0x00090301);
-    mpvvlc_fill_u32(&output, 1, 0x00090500);
-    mpvvlc_fill_u32(&output, 1, 0x0009010A);
-    mpvvlc_fill_u32(&output, 8, 0x00060300);
-    mpvvlc_fill_u32(&output, 8, 0x00060104);
-    mpvvlc_fill_u32(&output, 8, 0x00060103);
-    for (i = 0; i < 16; i++)
-        *output++ = 0x00050200;
-    mpvvlc_fill_u32(&output, 16, 0x00050102);
-    mpvvlc_fill_u32(&output, 32, 0x00040101);
-}
+#define RL(len, run, level) (((len) << 16) | ((run) << 8) | (level))
 
-#pragma opt_propagation reset
+/* mpvvlc_InitIntRunLevel */
+void fn_12_E0F4(void) {
+    u32 *p;
+    s32 i;
+
+    p = lbl_12_bss_52F0;
+    for (i = 0; i < 4; i++) *p++ = RL(0, 0, 0);
+    for (i = 0; i < 4; i++) *p++ = RL(6, 0x40, 0x40);
+    for (i = 0; i < 2; i++) *p++ = RL(8, 2, 2);
+    for (i = 0; i < 2; i++) *p++ = RL(8, 1, 9);
+    for (i = 0; i < 2; i++) *p++ = RL(8, 4, 0);
+    for (i = 0; i < 2; i++) *p++ = RL(8, 1, 8);
+    for (i = 0; i < 4; i++) *p++ = RL(7, 1, 7);
+    for (i = 0; i < 4; i++) *p++ = RL(7, 1, 6);
+    for (i = 0; i < 4; i++) *p++ = RL(7, 2, 1);
+    for (i = 0; i < 4; i++) *p++ = RL(7, 1, 5);
+    *p++ = RL(9, 1, 13);
+    *p++ = RL(9, 6, 0);
+    *p++ = RL(9, 1, 12);
+    *p++ = RL(9, 1, 11);
+    *p++ = RL(9, 2, 3);
+    *p++ = RL(9, 3, 1);
+    *p++ = RL(9, 5, 0);
+    *p++ = RL(9, 1, 10);
+    for (i = 0; i < 8; i++) *p++ = RL(6, 3, 0);
+    for (i = 0; i < 8; i++) *p++ = RL(6, 1, 4);
+    for (i = 0; i < 8; i++) *p++ = RL(6, 1, 3);
+    for (i = 0; i < 16; i++) *p++ = RL(5, 2, 0);
+    for (i = 0; i < 16; i++) *p++ = RL(5, 1, 2);
+    for (i = 0; i < 32; i++) *p++ = RL(4, 1, 1);
+}
