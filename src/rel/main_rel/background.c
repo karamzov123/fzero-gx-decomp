@@ -2283,7 +2283,8 @@ typedef struct {
 
 /* Builds the draw-group mask placed objects are tested against (Big Blue swaps its above- and under-water
  * groups by camera height) and records the followed machine and viewport slot for this frame.
- * REVIEW NOTE: the vec_set_xyz call is inferred; AX's inlined code was not checked for it. With plain stores 5 rows differ. */
+ * REVIEW NOTE: the vec_set_xyz call is inferred. The counterpart in F-Zero AX (disc GFZJ8P Rev C, main.dol, 80008f78)
+ * has no branch for this camera mode, so it shows nothing about the call. With plain stores 5 rows differ. */
 
 void fn_1_9C724(void) {
     static s32 lbl_1_data_2CC2C = -1;

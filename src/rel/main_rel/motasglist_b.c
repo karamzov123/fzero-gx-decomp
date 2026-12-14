@@ -1030,8 +1030,9 @@ void fn_1_433E0(void *arg) {
     }
 }
 
-/* REVIEW NOTE: the vec_set_xyz call is inferred; AX's inlined code was not checked for it. With plain stores 13 rows differ: the register
- * of the zero. */
+/* REVIEW NOTE: the vec_set_xyz call is inferred. F-Zero AX (disc GFZJ8P Rev C, main.dol, 80088dc4) sets this vector too, but x, y and z
+ * share one constant, so its code fits plain stores as well. With plain stores 13 rows differ here: the register of
+ * the zero. */
 void fn_1_438AC(Fn142E74Object *arg0, Fn142E74Entry *arg1, s32 arg2) {
     u32 v1;
     u16 v2;
@@ -1133,8 +1134,9 @@ void fn_1_438AC(Fn142E74Object *arg0, Fn142E74Entry *arg1, s32 arg2) {
     }
 }
 
-/* REVIEW NOTE: the vec_set_xyz calls are inferred; AX's inlined code was not checked for it. With the members stored
- * directly 8 rows differ; a setter written in C fits here as well. */
+/* REVIEW NOTE: the vec_set_xyz calls are inferred. F-Zero AX (disc GFZJ8P Rev C, main.dol, 80088934) sets these vectors too, but x, y
+ * and z share one constant, so its code fits plain stores as well. With the members stored directly 8 rows differ; a
+ * setter written in C fits here as well. */
 void fn_1_43E08(Fn143E08Obj *object, Fn143E08Entry *entry, u16 frameA, u16 frameB, f32 value) {
     MotVec3 scale;
     MotVec3 rot;

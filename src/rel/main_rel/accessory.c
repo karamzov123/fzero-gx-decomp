@@ -7439,8 +7439,9 @@ void fn_1_10DDE4(Rope_10DDE4 *rope) {
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
-/* REVIEW NOTE: the vec_set_xyz calls of these helpers are inferred; AX's inlined code was not checked for it. With
- * plain stores the registers of the constants change. */
+/* REVIEW NOTE: the vec_set_xyz calls of these helpers are inferred. F-Zero AX (disc GFZJ8P Rev C, main.dol, 80137ef8, and its siblings
+ * 80134b98 and 801367ec) has the three stores in a row before each sphere, but the values are in registers already, so
+ * its code fits plain stores as well. With plain stores the registers of the constants change here. */
 static inline void fn_1_10E3B4_sphere(Work_10E3B4 *arg0, u32 base, f32 cx, f32 cy, f32 cz, f32 radius, f32 strength) {
  Vec3 center;
  Vec3 diff;
@@ -7866,8 +7867,9 @@ void fn_1_110008(fn_1_10D2F0_Obj *obj) {
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
-/* REVIEW NOTE: the vec_set_xyz call is inferred; AX's inlined code was not checked for it. With plain stores the registers of the
- * constants change. */
+/* REVIEW NOTE: the vec_set_xyz call is inferred. F-Zero AX (disc GFZJ8P Rev C, main.dol, 801367ec) has the three stores in a row before
+ * each sphere, but the values are in registers already, so its code fits plain stores as well. With plain stores the
+ * registers of the constants change here. */
 static inline void fn_1_110478_sphere(Work_110478 *arg0, u32 base, f32 cx, f32 cy, f32 cz, f32 radius, f32 strength) {
  Vec3 center;
  Vec3 diff;
@@ -8270,8 +8272,9 @@ void fn_1_111510(fn_1_10D2F0_Obj *obj) {
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
-/* REVIEW NOTE: the vec_set_xyz call is inferred; AX's inlined code was not checked for it. With plain stores the registers of the
- * constants change. */
+/* REVIEW NOTE: the vec_set_xyz call is inferred. F-Zero AX (disc GFZJ8P Rev C, main.dol, 80134b98) has the three stores in a row before
+ * each sphere, but the values are in registers already, so its code fits plain stores as well. With plain stores the
+ * registers of the constants change here. */
 static inline void fn_1_111980_sphere(Work_111980 *arg0, u32 base, f32 cx, f32 cy, f32 cz, f32 radius, f32 strength) {
  Vec3 center;
  Vec3 diff;
