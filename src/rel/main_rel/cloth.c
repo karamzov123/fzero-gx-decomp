@@ -4,6 +4,7 @@
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
+#include "game/pad.h"
 #include "game/vec3.h"
 #include "mathutil.h"
 #include "mathutil_vec_distance_sq.h"
@@ -311,9 +312,6 @@ break;
 }
 }
 
-/* WARNING: compiler-diff device, not original code: opt_common_subs off. Without it 33 rows of fn_1_1018BC
- * differ, all register numbers (28 when the state object is used directly instead of through st). */
-#pragma opt_common_subs off
 void fn_1_1018BC(void) {
     fn_1_1018BC_State *st = (fn_1_1018BC_State *)&lbl_1_bss_85250;
     fn_1_1018BC_Camera *cam;
@@ -327,7 +325,7 @@ void fn_1_1018BC(void) {
     if (table == NULL) {
         return;
     }
-    if ((lbl_1_bss_D58.unk_8 & 1) || ((lbl_1_bss_D58.unk_8 >> 1) & 1)) {
+    if (PAD_BIT(lbl_1_bss_D58.unk_8, 0) || PAD_BIT(lbl_1_bss_D58.unk_8, 1)) {
         return;
     }
     model = table->unk_8[st->unk_4 * 2];
@@ -375,7 +373,6 @@ void fn_1_1018BC(void) {
         fn_1_57BBC(&v[0], &v[1]);
     }
 }
-#pragma opt_common_subs reset
 
 struct fn_1_101AE8_lbl_1_bss_85250 {
     u8 pad_0[0xC];
