@@ -2555,11 +2555,10 @@
       "file": "THPBits.c",
       "text": [
         "8003D42C",
-        "8003D4E0"
+        "8003D4C0"
       ],
       "functions": [
-        "fn_8003D42C",
-        "fn_8003D4C0"
+        "fn_8003D42C"
       ],
       "how": {
         "data-evidence": 1,
@@ -2567,6 +2566,21 @@
       },
       "lib": "thp",
       "notes": "fn_8003D42C, the bit reader of the MCU decoder, matches only at -O2 while THPDec.c and THPDecDraw.c match at -O4,p, so it is another TU. fn_8003D4C0 (ECID read, asm) follows; no data decides whether it shares that TU. The file name is a placeholder."
+    },
+    {
+      "file": "fn_8003D4C0.c",
+      "text": [
+        "8003D4C0",
+        "8003D4E0"
+      ],
+      "functions": [
+        "fn_8003D4C0"
+      ],
+      "how": {
+        "unit": 1
+      },
+      "lib": "thp",
+      "notes": "The ECID read (assembly) after THPBits.c; nothing shows whether it shares that TU, and it is built as its own unit. The file name is a placeholder."
     },
     {
       "file": "perf.c",
@@ -3017,7 +3031,7 @@
       "file": "adx_tlk.c",
       "text": [
         "8004B7F4",
-        "8004D220"
+        "8004D18C"
       ],
       "functions": [
         "ADXT_InsertSilence",
@@ -3048,8 +3062,7 @@
         "ADXT_StartSj",
         "adxt_start_stm",
         "ADXT_Destroy",
-        "ADXT_Create",
-        "ADXT_StartFname"
+        "ADXT_Create"
       ],
       "how": {
         "pool-vote": 15,
@@ -3060,6 +3073,21 @@
       },
       "lib": "adxt",
       "notes": "Starts at 0x8004B7F4 with ADXT_InsertSilence, ADXT_IsEndcode and ADXT_IsHeader, the first functions of the MK Deception (CC0) adx_tlk.c."
+    },
+    {
+      "file": "adx_tlk2.c",
+      "text": [
+        "8004D18C",
+        "8004D220"
+      ],
+      "functions": [
+        "ADXT_StartFname"
+      ],
+      "how": {
+        "unit": 1
+      },
+      "lib": "adxt",
+      "notes": "ADXT_StartFname calls ADXT_Stop, which every adx_tlk.c caller inlines under -inline auto, so it is its own TU after adx_tlk.c (e2b793fee)."
     },
     {
       "file": "adx_tsvr.c",
@@ -5539,7 +5567,7 @@
       "file": "msghndlr.c",
       "text": [
         "8008983C",
-        "8008A5AC"
+        "8008A80C"
       ],
       "functions": [
         "TRKDoSetOption",
@@ -5549,7 +5577,16 @@
         "TRKDoWriteRegisters",
         "TRKDoReadRegisters",
         "TRKDoWriteMemory",
-        "TRKDoReadMemory"
+        "TRKDoReadMemory",
+        "TRKDoSupportMask",
+        "TRKDoVersions",
+        "TRKDoOverride",
+        "TRKDoReset",
+        "TRKDoDisconnect",
+        "TRKDoConnect",
+        "SetTRKConnected",
+        "GetTRKConnected",
+        "OutputData"
       ],
       "how": {
         "sdkimport": 1,
@@ -5561,19 +5598,10 @@
     {
       "file": "support.c",
       "text": [
-        "8008A5AC",
+        "8008A80C",
         "8008AF40"
       ],
       "functions": [
-        "TRKDoSupportMask",
-        "TRKDoVersions",
-        "TRKDoOverride",
-        "TRKDoReset",
-        "TRKDoDisconnect",
-        "TRKDoConnect",
-        "SetTRKConnected",
-        "GetTRKConnected",
-        "OutputData",
         "HandlePositionFileSupportRequest",
         "HandleCloseFileSupportRequest",
         "HandleOpenFileSupportRequest",
@@ -5647,7 +5675,7 @@
       "file": "targimpl.c",
       "text": [
         "8008B0E0",
-        "8008CB40"
+        "8008CB20"
       ],
       "functions": [
         "__TRK_get_MSR",
@@ -5675,17 +5703,31 @@
         "TRKTargetAccessDefault",
         "TRKTargetReadInstruction",
         "TRKTargetAccessMemory",
-        "TRKValidMemory32",
-        "TRKAccessFile",
-        "TRKOpenFile",
-        "TRKCloseFile",
-        "TRKPositionFile"
+        "TRKValidMemory32"
       ],
       "how": {
         "sdkimport": 1,
         "sdk-order": 29
       },
       "lib": "TRK_MINNOW_DOLPHIN"
+    },
+    {
+      "file": "targsupp.c",
+      "text": [
+        "8008CB20",
+        "8008CB40"
+      ],
+      "functions": [
+        "TRKAccessFile",
+        "TRKOpenFile",
+        "TRKCloseFile",
+        "TRKPositionFile"
+      ],
+      "how": {
+        "unit": 4
+      },
+      "lib": "TRK_MINNOW_DOLPHIN",
+      "notes": "MetroTRK targsupp.s: the file-support stubs are original assembly (2999c2119); the map name follows the MetroTRK source tree."
     },
     {
       "file": "mpc_7xx_603e.c",
@@ -5907,10 +5949,10 @@
       "lib": "trk"
     },
     {
-      "file": "exi2.c",
+      "file": "exi2_driver.c",
       "text": [
         "8008E770",
-        "8008F454"
+        "8008EDB0"
       ],
       "functions": [
         "AmcEXIImm",
@@ -5921,7 +5963,21 @@
         "AmcEXIDeselect",
         "AmcDebugIntHandler",
         "AmcEXIEnableInterrupts",
-        "AmcEXIInit",
+        "AmcEXIInit"
+      ],
+      "how": {
+        "unit": 9
+      },
+      "lib": "odemuexi2",
+      "notes": "Split from exi2.c (2f029c064): the channel-2 EXIBios copy (AmcEXI*) owns its own .data/.bss ahead of the EXI2_* debugger API. The file name is a placeholder."
+    },
+    {
+      "file": "exi2.c",
+      "text": [
+        "8008EDB0",
+        "8008F454"
+      ],
+      "functions": [
         "EXI2_CallBack",
         "EXI2_Init",
         "EXI2_EnableInterrupts",
