@@ -5074,7 +5074,7 @@ void fn_10_12024(void) {
                 scale.x *= size;
                 scale.y *= size;
                 rot = 0;
-                color.r = color.g = color.b = 127.0f * s;
+                color.r = color.g = color.b = 127.0f * s; /* dead store in retail: overwritten two lines below */
                 alpha = 1.0f - s;
                 color.r = color.g = color.b = 0;
             }
