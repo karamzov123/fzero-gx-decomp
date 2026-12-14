@@ -117,6 +117,15 @@ typedef struct SndTrack {
     u8 voices[16][SND_STEP_SIZE];
 } SndTrack;
 
+#if VERSION == VERSION_PAL
+typedef struct SndLpf { /* AXPBLPF, a voice's low-pass filter */
+    u16 on;
+    u16 yn1;
+    u16 a0;
+    u16 b0;
+} SndLpf;
+#endif
+
 typedef struct SndNote {
     u8 key;
     u8 flags;
@@ -148,7 +157,14 @@ typedef struct SndNote {
     u16 unk_28;
     u16 unk_2A;
     u8 unk_2C;
+#if VERSION == VERSION_PAL
+    u8 pad_2D[2];
+    u8 srcType;
+    SndLpf lpf;
+    u8 pad_38[8];
+#else
     u8 pad_2D[3];
+#endif
 } SndNote;
 
 typedef struct SndHeader {
@@ -398,9 +414,11 @@ typedef struct SndState {
     s16 trackLevelInit[16];
     u32 lastTick;
     void (*unk_5B18)(u32, u32);
+#if VERSION != VERSION_PAL
     void (*callback)(s32, u32);
     s32 unk_5B20;
     u8 pad_5B24[4];
+#endif
 } SndState;
 
 /* The AXFX library's effect work areas; only the parameters sasnd writes are named. */
@@ -466,7 +484,7 @@ CHECK_SIZE(SndSlot, 0x20);
 CHECK_SIZE(SndWave, 0x44);
 CHECK_SIZE(SndVoice, 0x118);
 CHECK_SIZE(SndSeq, 0x28);
-CHECK_SIZE(SndState, 0x5B28);
+CHECK_SIZE(SndState, VERSION_SELECT(0x5B28, 0x5B1C, 0x5B28));
 CHECK_OFFSET(SndNote, unk_2C, 0x2C);
 CHECK_OFFSET(SndHeader, min, 0x20);
 CHECK_OFFSET(SndSlot, split, 0x18);
@@ -494,7 +512,9 @@ CHECK_OFFSET(SndState, volume, 0x5A08);
 CHECK_OFFSET(SndState, chanLevel, 0x5A14);
 CHECK_OFFSET(SndState, trackLevel, 0x5A74);
 CHECK_OFFSET(SndState, trackLevelInit, 0x5AF4);
+#if VERSION != VERSION_PAL
 CHECK_OFFSET(SndState, callback, 0x5B1C);
+#endif
 
 /* ARAM request block; layout of the SDK's ARQRequest. */
 typedef void (*ARQCallback)(u32 pointerToARQRequest);

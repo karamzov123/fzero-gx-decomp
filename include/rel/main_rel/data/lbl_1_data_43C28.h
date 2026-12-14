@@ -2,6 +2,7 @@
 #define DATA_LBL_1_DATA_43C28_H
 
 #include "types.h"
+#include "version.h"
 
 typedef struct {
     u32 at_0;
@@ -151,7 +152,9 @@ typedef struct {
     u8 *at_240;
     u8 *at_244;
     u8 *at_248;
+#if VERSION != VERSION_PAL /* alignment padding */
     u32 at_24C;
+#endif
 } Data_lbl_1_data_43C28;
 extern Data_lbl_1_data_43C28 lbl_1_data_43C28;
 
