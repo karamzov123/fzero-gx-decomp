@@ -76,7 +76,7 @@ extern void fn_1_51564(u16, u16, u16, u16, u16, u16);
 extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
 extern void fn_1_52250(void);
 extern s16 fn_1_12C930(s16);
-extern s32 fn_1_12CB04(s16);
+extern s16 fn_1_12CB04(s16);
 extern f32 lbl_8006D188(s32);
 extern s16 fn_1_F7B80(void);
 extern s32 fn_1_F7BE4(s16);
@@ -1278,7 +1278,7 @@ s32 fn_16_607C(u32 arg0) {
     fn_1_9250C((void *)(arg0 + 116));
     elem = arg0;
     i = 0;
-    while (i < (s16)fn_1_12CB04(*(s16 *)(arg0 + 12))) {
+    while (i < fn_1_12CB04(*(s16 *)(arg0 + 12))) {
         *(f32 *)(elem + 1540) = 0.0f;
         *(f32 *)(elem + 1544) = 0.0f;
         *(f32 *)(elem + 1548) = 0.0f;
