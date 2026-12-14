@@ -94706,8 +94706,6 @@ void fn_17_424C(void) {
 }
 
 void fn_17_4540(void) {
-    /* WARNING: compiler-diff device, not original code. A pointer for one read; reading lbl_17_bss_60.unk_C directly
-     * costs 5 rows. */
     Obj_17_bss_60 *data = &lbl_17_bss_60;
 
     if (lbl_17_bss_D8[0]->unk_88 != 7)
@@ -95088,26 +95086,13 @@ extern void ADXT_SetOutVol(void *, s32);
 extern void ADXT_Stop(void *);
 extern void fn_1_97204(void *, const char *);
 
-/* steps slot->unk_0 by dir, wrapping at the table's count, and passes a change on to fn_1_933D8 */
-static inline void fn_17_50F0_cycle_slot(fn_17_50F0_IvEntry *obj, IvSlot *slot, s32 dir) {
-    u16 n = slot->unk_C->count;
+/* Steps slot->unk_0 by dir, wrapping at count (the entries of the slot's table), and passes a change on to fn_1_933D8.
+ * REVIEW NOTE: the order of the parameters is not known; fn_17_50F0 compiles the same for every order. The count is an
+ * argument because retail reads it before it works out the address of an object's own slot. */
+static inline void fn_17_50F0_cycle_slot(fn_17_50F0_IvEntry *obj, IvSlot *slot, s32 dir, u16 count) {
     s32 next = slot->unk_0 + dir;
 
-    next = (next + n) % n;
-    if (slot->unk_0 != next) {
-        fn_1_933D8(obj, slot, next);
-    }
-}
-
-/* WARNING: compiler-diff device, not original code. The same as fn_17_50F0_cycle_slot, for an object's own slot, with
- * the count read through obj. One helper for both kinds of call costs 232 rows in fn_17_50F0, reading the count
- * through slot here costs 8. */
-static inline void fn_17_50F0_cycle(fn_17_50F0_IvEntry *obj, s32 dir) {
-    IvSlot *slot = &obj->unk_148;
-    u16 n = obj->unk_148.unk_C->count;
-    s32 next = slot->unk_0 + dir;
-
-    next = (next + n) % n;
+    next = (next + count) % count;
     if (slot->unk_0 != next) {
         fn_1_933D8(obj, slot, next);
     }
@@ -95173,19 +95158,22 @@ void fn_17_50F0(void) {
             slot = &obj->unk_148;
             switch (fn_1_12CB04(kind)) {
             case 2:
-                fn_17_50F0_cycle_slot(obj, slot, dir);
+                fn_17_50F0_cycle_slot(obj, slot, dir, slot->unk_C->count);
                 obj = lbl_17_bss_D8[2];
-                fn_17_50F0_cycle(obj, dir);
+                slot = &obj->unk_148;
+                fn_17_50F0_cycle_slot(obj, slot, dir, obj->unk_148.unk_C->count);
                 obj = lbl_17_bss_D8[3];
-                fn_17_50F0_cycle(obj, dir);
+                slot = &obj->unk_148;
+                fn_17_50F0_cycle_slot(obj, slot, dir, obj->unk_148.unk_C->count);
                 break;
             case 1:
-                fn_17_50F0_cycle_slot(obj, slot, dir);
+                fn_17_50F0_cycle_slot(obj, slot, dir, slot->unk_C->count);
                 obj = lbl_17_bss_D8[2];
-                fn_17_50F0_cycle(obj, dir);
+                slot = &obj->unk_148;
+                fn_17_50F0_cycle_slot(obj, slot, dir, obj->unk_148.unk_C->count);
                 break;
             case 0:
-                fn_17_50F0_cycle_slot(obj, slot, dir);
+                fn_17_50F0_cycle_slot(obj, slot, dir, slot->unk_C->count);
                 break;
             }
             break;
@@ -95217,7 +95205,8 @@ void fn_17_50F0(void) {
             break;
         case 8:
             obj = lbl_17_bss_D8[1];
-            fn_17_50F0_cycle(obj, dir);
+            slot = &obj->unk_148;
+            fn_17_50F0_cycle_slot(obj, slot, dir, obj->unk_148.unk_C->count);
             break;
         case 9:
             lbl_17_bss_60.unk_C = (lbl_17_bss_60.unk_C + dir + 16) % 16;
