@@ -20,7 +20,6 @@ fn_3_2AAF4_frame               # toolkit_b.c, inlined into fn_3_2AAF4
 toolkit_b_turn_light           # toolkit_b.c, inlined into fn_3_1EC2C and seven other scene setups
 toolkit_b_fade                 # toolkit_b.c, inlined into fn_3_2C290
 # emb_paste_editor.c: emb_paste_draw_confirm is inlined into fn_3_E6F8 (its out-of-line body is stripped); the
-# other two are layout stubs (marked compiler-diff devices) fixing the .bss order/base registers and .data order.
+# other one is a layout stub (marked compiler-diff device) fixing the .data order.
 emb_paste_draw_confirm         # emb_paste_editor.c, inlined into fn_3_E6F8
-emb_paste_layout_bss_order     # emb_paste_editor.c, .bss first-access order and anchor register order
 emb_paste_layout_data_file     # emb_paste_editor.c, "emb_paste_editor.c" literal ahead of the card row states

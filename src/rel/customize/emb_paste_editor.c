@@ -312,14 +312,15 @@ char *fn_3_11FD0(s32 index, u32 value);
 void fn_3_12E4C(Car *self, u8 index, Vec3 *lo, Vec3 *hi);
 void fn_3_12FD4(u32 arg0, u8 arg1, u8 arg2, f32 *x, f32 *y);
 
-static PasteSlot *lbl_3_bss_7EDC0;
-static u32 lbl_3_bss_7EDC4;
-static void *lbl_3_bss_7EDC8;
-static Car *lbl_3_bss_7EDCC;
-static void *lbl_3_bss_7EDD0;
-static u8 lbl_3_bss_7EDD4;
-static u8 lbl_3_bss_7EDD5;
-static u8 lbl_3_bss_7EDD6;
+/* Retail .bss: the initialised scalars come first, in definition order; everything after them is in first-use order. */
+static PasteSlot *lbl_3_bss_7EDC0 = NULL;
+static u32 lbl_3_bss_7EDC4 = 0;  /* unused in the TU */
+static void *lbl_3_bss_7EDC8 = NULL;
+static Car *lbl_3_bss_7EDCC = NULL;
+static void *lbl_3_bss_7EDD0 = NULL;
+static u8 lbl_3_bss_7EDD4 = 0;
+static u8 lbl_3_bss_7EDD5 = 0;
+static u8 lbl_3_bss_7EDD6 = 0;
 static PasteState lbl_3_bss_7EDD8;
 PasteSlot lbl_3_bss_7EE40 __attribute__((aligned(32)));
 static PasteBank lbl_3_bss_87000[3] __attribute__((aligned(32)));
@@ -516,46 +517,6 @@ static PasteStateHandler lbl_3_data_3234[10] = {
     {8, "", fn_3_1180C},
     {9, "", fn_3_113AC}
 };
-
-
-/* WARNING: compiler-diff device, not original code: layout stub (code stripped, strip_allow.txt).
-   MWCC lays .bss out in first-access order, and fn_3_C400 reaches the state (0x7EDD8) and lbl_3_bss_7EE40
-   before the card and machine pointers. The function's anchor uses also set the callee-saved register
-   order of every later function: .rodata pool base first, then .data, then .bss (without the literals and
-   tables here, fn_3_E6F8, fn_3_FD30, fn_3_10CB8, fn_3_113AC and fn_3_11FF0 swap their base registers).
-   Most likely a stripped static setup helper stood here. */
-static void emb_paste_layout_bss_order(void) {
-    fn_1_50164(50.0f, 500.0f, 31.2f, 312.0f, NULL);
-    fn_3_131C(0, lbl_3_data_1AB4[0]);
-    fn_3_131C(0, lbl_3_data_1B9C[0]);
-    fn_3_131C(0, lbl_3_data_1C4C[0]);
-    fn_80008BEC(&lbl_3_bss_7EDC0, 0, sizeof(lbl_3_bss_7EDC0));
-    fn_80008BEC(&lbl_3_bss_7EDC4, 0, sizeof(lbl_3_bss_7EDC4));
-    fn_80008BEC(&lbl_3_bss_7EDC8, 0, sizeof(lbl_3_bss_7EDC8));
-    fn_80008BEC(&lbl_3_bss_7EDCC, 0, sizeof(lbl_3_bss_7EDCC));
-    fn_80008BEC(&lbl_3_bss_7EDD0, 0, sizeof(lbl_3_bss_7EDD0));
-    fn_80008BEC(&lbl_3_bss_7EDD4, 0, sizeof(lbl_3_bss_7EDD4));
-    fn_80008BEC(&lbl_3_bss_7EDD5, 0, sizeof(lbl_3_bss_7EDD5));
-    fn_80008BEC(&lbl_3_bss_7EDD6, 0, sizeof(lbl_3_bss_7EDD6));
-    fn_80008BEC(&lbl_3_bss_7EDD8, 0, sizeof(lbl_3_bss_7EDD8));
-    fn_80008BEC(&lbl_3_bss_7EE40, 0, sizeof(lbl_3_bss_7EE40));
-    fn_80008BEC(&lbl_3_bss_87000, 0, sizeof(lbl_3_bss_87000));
-    fn_80008BEC(&lbl_3_bss_87040, 0, sizeof(lbl_3_bss_87040));
-    fn_80008BEC(&lbl_3_bss_8F200, 0, sizeof(lbl_3_bss_8F200));
-    fn_80008BEC(&lbl_3_bss_9F640, 0, sizeof(lbl_3_bss_9F640));
-    fn_80008BEC(&lbl_3_bss_9F664, 0, sizeof(lbl_3_bss_9F664));
-    fn_80008BEC(&lbl_3_bss_9F665, 0, sizeof(lbl_3_bss_9F665));
-    fn_80008BEC(&lbl_3_bss_9F668, 0, sizeof(lbl_3_bss_9F668));
-    fn_80008BEC(&lbl_3_bss_9F66C, 0, sizeof(lbl_3_bss_9F66C));
-    fn_80008BEC(&lbl_3_bss_9F690, 0, sizeof(lbl_3_bss_9F690));
-    fn_80008BEC(&lbl_3_bss_9F6B4, 0, sizeof(lbl_3_bss_9F6B4));
-    fn_80008BEC(&lbl_3_bss_9F6B8, 0, sizeof(lbl_3_bss_9F6B8));
-    fn_80008BEC(&lbl_3_bss_9F6BC, 0, sizeof(lbl_3_bss_9F6BC));
-    fn_80008BEC(&lbl_3_bss_9F6C4, 0, sizeof(lbl_3_bss_9F6C4));
-    fn_80008BEC(&lbl_3_bss_9F6C8, 0, sizeof(lbl_3_bss_9F6C8));
-    fn_80008BEC(&lbl_3_bss_9F6D4, 0, sizeof(lbl_3_bss_9F6D4));
-    fn_80008BEC(&lbl_3_bss_9F6E0, 0, sizeof(lbl_3_bss_9F6E0));
-}
 
 #define DRAW() fn_1_4F734(&pkt)
 #define INIT() (pkt = lbl_1_rodata_26F8)
