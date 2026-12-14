@@ -4,8 +4,6 @@
 #include "version.h"
 #include "dolphin/types.h"
 #include "rel/main_rel/globals.h"
-#include "rel/main_rel/data/lbl_1_data_2A88.h"
-#include "rel/main_rel/data/lbl_1_data_2B80.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/hw_regs.h"
 #include "rel/main_rel/task_manager.h"

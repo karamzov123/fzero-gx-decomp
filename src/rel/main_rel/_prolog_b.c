@@ -3,8 +3,6 @@
 #include "version.h"
 #include "dolphin/types.h"
 #include "rel/main_rel/globals.h"
-#include "rel/main_rel/data/lbl_1_data_2A88.h"
-#include "rel/main_rel/data/lbl_1_data_2B80.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/hw_regs.h"
 #include "rel/main_rel/task_manager.h"
@@ -143,7 +141,11 @@ char lbl_1_data_2A60[8] __attribute__((aligned(8))) = "WALLHIT";
 char lbl_1_data_2A68[11] __attribute__((aligned(8))) = "SIDEBYSIDE";
 char lbl_1_data_2A74[6] __attribute__((aligned(4))) = "START";
 char lbl_1_data_2A7C[5] __attribute__((aligned(4))) = "GOAL";
-Data_lbl_1_data_2A88 lbl_1_data_2A88 __attribute__((aligned(8))) = {
+struct {
+    u8 *names[8];
+    u32 pad[6];
+} lbl_1_data_2A88 __attribute__((aligned(8))) = {
+    {
     (u8 *)&lbl_1_data_2A40,
     (u8 *)&lbl_1_data_2A4C,
     (u8 *)&lbl_1_data_2A54,
@@ -152,12 +154,8 @@ Data_lbl_1_data_2A88 lbl_1_data_2A88 __attribute__((aligned(8))) = {
     (u8 *)&lbl_1_data_2A74,
     (u8 *)&lbl_1_data_2A7C,
     (u8 *)"LAP",
-    0x00000000U,
-    0x00000000U,
-    0x00000000U,
-    0x00000000U,
-    0x00000000U,
-    0x00000000U
+    },
+    {0},
 };
 
 StickPoint lbl_1_data_2AC0[4][8] __attribute__((aligned(8))) = {

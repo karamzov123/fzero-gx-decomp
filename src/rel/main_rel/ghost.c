@@ -186,17 +186,7 @@ typedef struct {
     f32 x, y, z, w;
 } GhostQuat;
 typedef struct { f32 x, y, z, w; } Quat;
-typedef void (*ARQCallback)(u32 pointerToARQRequest);
-typedef struct ARQRequest {
-    struct ARQRequest *next;
-    u32 owner;
-    u32 type;
-    u32 priority;
-    u32 source;
-    u32 dest;
-    u32 length;
-    ARQCallback callback;
-} ARQRequest;
+#include "dolphin/ar.h"
 typedef struct GCar Obj440;
 typedef struct Obj1838 {
     s16 unk_0;
@@ -3134,48 +3124,7 @@ void fn_1_ECF68(void) {
 
 /* rel/main_rel/ghost.h: inlined above */
 
-/* begin dolphin/ar.h (deltawave784/fzgx@13b0aeca (CC0)) */
-
-#ifndef DOLPHIN_AR_H
-
-#define DOLPHIN_AR_H
-
-/* ARAM DMA request queue (ARQ), Dolphin SDK names. */
-
-/* begin layout_check.h (deltawave784/fzgx@13b0aeca (CC0)) */
-
-#ifndef LAYOUT_CHECK_H
-
-#define LAYOUT_CHECK_H
-
-/* Compile-time layout checks for owned types. They declare array typedefs
- * only, so they emit no code or data under MWCC: a wrong size or offset is
- * a negative array bound and fails the compile. */
-#define LAYOUT_CHECK_JOIN2(a, b) a##b
-#define LAYOUT_CHECK_JOIN(a, b) LAYOUT_CHECK_JOIN2(a, b)
-#define CHECK_SIZE(T, size) \
-    typedef char LAYOUT_CHECK_JOIN(layout_size_, T)[(sizeof(T) == size) ? 1 : -1]
-#define CHECK_OFFSET(T, field, offset) \
-    typedef char LAYOUT_CHECK_JOIN(LAYOUT_CHECK_JOIN(layout_offset_, T), __LINE__) \
-        [((size_t)&((T *)0)->field == offset) ? 1 : -1]
-
-#endif
-
-/* end layout_check.h */
-
-#ifndef FZGX_TYPEDEF_ARQRequest
-
-#define FZGX_TYPEDEF_ARQRequest
-
-#endif
-
-CHECK_OFFSET(ARQRequest, dest, 0x14);
-
-CHECK_SIZE(ARQRequest, 0x20);
-
-#endif
-
-/* end dolphin/ar.h */
+#include "dolphin/ar.h"
 
 /* begin game/vec3.h (deltawave784/fzgx@13b0aeca (CC0)) */
 

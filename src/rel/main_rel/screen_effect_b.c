@@ -7,7 +7,6 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/background_curve.h"
 #include "rel/main_rel/screen_effect.h"
-#include "rel/main_rel/data/lbl_1_data_1DEF0.h"
 #include "rel/main_rel/car.h"
 #include "dolphin/hw_regs.h"
 #include "psvec.h"
@@ -513,7 +512,7 @@ const ScreenFxEntry lbl_1_rodata_3278[5] = {
 };
 
 /* Owned .data and .bss for screen_effect_b.c */
-Data_lbl_1_data_1DEF0 lbl_1_data_1DEF0 __attribute__((aligned(8))) = {
+u8 *lbl_1_data_1DEF0[45] __attribute__((aligned(8))) = {
     (u8 *)"NON",
     (u8 *)"MASTER RECV",
     (u8 *)"MASTER SEND",

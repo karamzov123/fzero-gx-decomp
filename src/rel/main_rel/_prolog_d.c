@@ -4,8 +4,6 @@
 #include "version.h"
 #include "dolphin/types.h"
 #include "rel/main_rel/globals.h"
-#include "rel/main_rel/data/lbl_1_data_2A88.h"
-#include "rel/main_rel/data/lbl_1_data_2B80.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/hw_regs.h"
 #include "rel/main_rel/task_manager.h"
@@ -74,14 +72,24 @@ extern void fn_1_43A4(void);
 extern void fn_1_4370(void);
 extern void fn_1_4374(fn_1_4374_Node **list, fn_1_4374_Node *node);
 
-Data_lbl_1_data_2B80 lbl_1_data_2B80 __attribute__((aligned(8))) = {
+typedef struct {
+    u32 head[6];
+    u8 *self_label;
+    u32 tail[53];
+} PrologEventStrings;
+
+extern PrologEventStrings lbl_1_data_2B80;
+PrologEventStrings lbl_1_data_2B80 __attribute__((aligned(8))) = {
+    {
     0x202D2D20U,
     0x4C657665U,
     0x6C205365U,
     0x70617261U,
     0x746F7220U,
     0x2D2D0000U,
+    },
     (u8 *)&lbl_1_data_2B80,
+    {
     0x4576656EU,
     0x743A2069U,
     0x6E697420U,
@@ -135,6 +143,7 @@ Data_lbl_1_data_2B80 lbl_1_data_2B80 __attribute__((aligned(8))) = {
     0x3130733AU,
     0x2535640AU,
     0x00000000U
+    },
 };
 
 u32 lbl_1_bss_DA8 = 0;

@@ -457,12 +457,17 @@ Obj_1_data_2CDC lbl_1_data_2CDC = {
 };
 u8 lbl_1_data_2CEC[0xA] = "fade_ctrl";
 
-#include "rel/main_rel/data/lbl_1_data_2ECC.h"
-#include "rel/main_rel/data/lbl_1_data_3210.h"
+typedef struct {
+    u32 head[5];
+    u8 *desc[32];
+    u32 tail;
+} DipSwitchDescTable;
+
+extern DipSwitchDescTable lbl_1_data_3210;
 
 
 #pragma explicit_zero_data on
-__declspec(section ".data") Data_lbl_1_data_2ECC lbl_1_data_2ECC __attribute__((aligned(4))) = {
+__declspec(section ".data") u8 *lbl_1_data_2ECC[32] __attribute__((aligned(4))) = {
     (u8 *)"DIP_DEBUG",
     (u8 *)"DIP_DISP",
     (u8 *)"DIP_PERF",
@@ -499,12 +504,15 @@ __declspec(section ".data") Data_lbl_1_data_2ECC lbl_1_data_2ECC __attribute__((
 #pragma explicit_zero_data reset
 
 #pragma explicit_zero_data on
-__declspec(section ".data") Data_lbl_1_data_3210 lbl_1_data_3210 __attribute__((aligned(4))) = {
+__declspec(section ".data") DipSwitchDescTable lbl_1_data_3210 __attribute__((aligned(4))) = {
+    {
     0x83708375U,
     0x97704449U,
     0x50816994U,
     0xC4977081U,
     0x6A000000U,
+    },
+    {
     (u8 *)"\203f\203o\203b\203O\202\360\227L\214\370\202\311\202\267\202\351\000\000\000",
     (u8 *)"\203f\203o\203b\203O\225\\\216\246\202\360\215s\202\244\000",
     (u8 *)"\203p\203t\203H\201[\203}\203\223\203X\203\202\203j\203^\217\355\202\311\225\\\216\246\000\000" "\000",
@@ -537,6 +545,7 @@ __declspec(section ".data") Data_lbl_1_data_3210 lbl_1_data_3210 __attribute__((
     (u8 *)"\212J\224\255\222\206\202\314\203Z\203\214\203N\203^\202\311\215s\202\253\202\334\202\267\000",
     (u8 *)"CAM\203R\203\223\203g\203\215\201[\203\213 from 2P Pad",
     (u8 *)&lbl_1_data_3210,
+    },
     0x00000000U
 };
 #pragma explicit_zero_data reset

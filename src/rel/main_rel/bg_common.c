@@ -7,10 +7,34 @@
 #include "game/vec3.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/background_curve.h"
-#include "rel/main_rel/data/lbl_1_data_3F1CC.h"
-#include "rel/main_rel/data/lbl_1_data_3F244.h"
-#include "rel/main_rel/data/lbl_1_data_3F28C.h"
-#include "rel/main_rel/data/lbl_1_data_3F2EC.h"
+#include "dolphin/ar.h"
+
+typedef struct {
+    u32 head;
+    u8 *names[8];
+    u32 tail[2];
+} BgCommonEventNames;
+
+typedef struct {
+    s32 type;
+    char *str;
+} ClothPartRule;
+
+typedef struct {
+    u8 vtx[4];
+    f32 normal[3];
+} ClothBoxFace;
+
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} ClothBoxVertex;
+
+extern BgCommonEventNames lbl_1_data_3F1CC;
+extern ClothPartRule lbl_1_data_3F244[8];
+extern ClothBoxFace lbl_1_data_3F28C[6];
+extern ClothBoxVertex lbl_1_data_3F2EC[8];
 
 /* GFZJ01 ships its own build of this file: the source is nine lines shorter before the
    debug calls below (their __LINE__ arguments), and the asset table behind
@@ -111,51 +135,6 @@ extern void fn_1_103AA8(void);
 extern void fn_1_103AD4(void);
 extern void fn_1_105768(void);
 extern void fn_1_9E5B8(void *);
-
-/* begin dolphin/ar.h (deltawave784/windows-and-types@cf9407c75) */
-#ifndef DOLPHIN_AR_H
-#define DOLPHIN_AR_H
-
-/* ARAM DMA request queue (ARQ), Dolphin SDK names. */
-
-/* begin layout_check.h (deltawave784/windows-and-types@cf9407c75) */
-#ifndef LAYOUT_CHECK_H
-#define LAYOUT_CHECK_H
-
-/* Compile-time layout checks for owned types. They declare array typedefs
- * only, so they emit no code or data under MWCC: a wrong size or offset is
- * a negative array bound and fails the compile. */
-#define LAYOUT_CHECK_JOIN2(a, b) a##b
-#define LAYOUT_CHECK_JOIN(a, b) LAYOUT_CHECK_JOIN2(a, b)
-#define CHECK_SIZE(T, size) \
-    typedef char LAYOUT_CHECK_JOIN(layout_size_, T)[(sizeof(T) == size) ? 1 : -1]
-#define CHECK_OFFSET(T, field, offset) \
-    typedef char LAYOUT_CHECK_JOIN(LAYOUT_CHECK_JOIN(layout_offset_, T), __LINE__) \
-        [((size_t)&((T *)0)->field == offset) ? 1 : -1]
-
-#endif
-
-/* end layout_check.h */
-
-typedef void (*ARQCallback)(u32 pointerToARQRequest);
-
-typedef struct ARQRequest {
-    struct ARQRequest *next;
-    u32 owner;
-    u32 type;
-    u32 priority;
-    u32 source;
-    u32 dest;
-    u32 length;
-    ARQCallback callback;
-} ARQRequest;
-
-CHECK_OFFSET(ARQRequest, dest, 0x14);
-CHECK_SIZE(ARQRequest, 0x20);
-
-#endif
-
-/* end dolphin/ar.h */
 
 /* the two models registered through fn_1_106DB4 (cases 3 and 4) */
 typedef struct {
@@ -358,8 +337,9 @@ char lbl_1_data_3F1B0[11] __attribute__((aligned(8))) = "SIDEBYSIDE";
 char lbl_1_data_3F1BC[6] __attribute__((aligned(4))) = "START";
 char lbl_1_data_3F1C4[5] __attribute__((aligned(4))) = "GOAL";
 #pragma explicit_zero_data on
-__declspec(section ".data") Data_lbl_1_data_3F1CC lbl_1_data_3F1CC __attribute__((aligned(4))) = {
+__declspec(section ".data") BgCommonEventNames lbl_1_data_3F1CC __attribute__((aligned(4))) = {
     0x4C415000U,
+    {
     (u8 *)&lbl_1_data_3F188,
     (u8 *)&lbl_1_data_3F194,
     (u8 *)&lbl_1_data_3F19C,
@@ -368,8 +348,8 @@ __declspec(section ".data") Data_lbl_1_data_3F1CC lbl_1_data_3F1CC __attribute__
     (u8 *)&lbl_1_data_3F1BC,
     (u8 *)&lbl_1_data_3F1C4,
     (u8 *)&lbl_1_data_3F1CC,
-    0x00000003U,
-    0x00000000U
+    },
+    { 0x00000003U, 0x00000000U },
 };
 #pragma explicit_zero_data reset
 char lbl_1_data_3F1F8[7] __attribute__((aligned(8))) = "_NOISE";

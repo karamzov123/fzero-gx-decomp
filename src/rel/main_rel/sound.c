@@ -14,7 +14,6 @@
 #include "mathutil_vec_distance_sq.h"
 #include "rel/main_rel/car_test.h"
 #include "version.h"
-#include "rel/main_rel/data/lbl_1_data_32FD0.h"
 
 /* Sound channel passed to the channel calls: GFZP01 uses channel 1 where the other releases use 2 or 3. */
 #if VERSION == VERSION_PAL
@@ -573,7 +572,7 @@ __declspec(section ".data") s16 lbl_1_data_2D93C[0x62] = {
 #pragma explicit_zero_data reset
 
 #pragma explicit_zero_data on
-__declspec(section ".data") Data_lbl_1_data_32FD0 lbl_1_data_32FD0 = {
+__declspec(section ".data") u8 *lbl_1_data_32FD0[947] = {
     (u8 *)"snd/ahx/arrow_1.ahx",
     (u8 *)"snd/ahx/arrow_10.ahx",
     (u8 *)"snd/ahx/arrow_11.ahx",

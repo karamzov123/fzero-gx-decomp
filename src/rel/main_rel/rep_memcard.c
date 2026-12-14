@@ -544,9 +544,26 @@ u8 *fn_1_15530C(u8 *text) {
 }
 
 extern const u8 lbl_1_rodata_D5B8[];
-#include "rel/main_rel/data/lbl_1_rodata_D5DC.h"
+typedef struct {
+    u8 pad_0[44];
+    struct {
+        u16 unk_0;
+        u8 pad_2[10];
+        u16 unk_C;
+        u16 unk_E;
+        u16 unk_10;
+        u16 unk_12;
+        u16 unk_14;
+    } window;
+    u8 pad_42[44];
+} RepMemcardWindowSpec;
+extern const RepMemcardWindowSpec lbl_1_rodata_D5DC[6];
 extern const u32 lbl_1_rodata_D870[];
-#include "rel/main_rel/data/lbl_1_rodata_D888.h"
+typedef struct {
+    u32 unk_0;
+    u32 unk_4;
+} RepMemcardPair;
+extern const RepMemcardPair lbl_1_rodata_D888[6];
 extern const u16 lbl_1_rodata_D8B8[];
 
 #pragma explicit_zero_data on
@@ -556,7 +573,7 @@ __declspec(section ".rodata") const u8 lbl_1_rodata_D5B8[] __attribute__((aligne
 #pragma explicit_zero_data reset
 
 #pragma explicit_zero_data on
-__declspec(section ".rodata") const Data_lbl_1_rodata_D5DC lbl_1_rodata_D5DC[6] __attribute__((aligned(4))) = {
+__declspec(section ".rodata") const RepMemcardWindowSpec lbl_1_rodata_D5DC[6] __attribute__((aligned(4))) = {
     {
         {0x00U, 0x46U, 0x00U, 0x4BU, 0x00U, 0x7DU, 0x00U, 0xAFU, 0x01U, 0x13U, 0x01U, 0x77U, 0x00U, 0x16U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x02U, 0x00U, 0x46U, 0x00U, 0x4BU, 0x00U, 0x7DU, 0x00U, 0xAFU, 0x01U, 0x13U, 0x01U, 0x77U, 0x00U, 0x15U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x02U},
         {
@@ -645,7 +662,7 @@ __declspec(section ".rodata") const u32 lbl_1_rodata_D870[] __attribute__((align
 #pragma explicit_zero_data reset
 
 #pragma explicit_zero_data on
-__declspec(section ".rodata") const Data_lbl_1_rodata_D888 lbl_1_rodata_D888[6] __attribute__((aligned(8))) = {
+__declspec(section ".rodata") const RepMemcardPair lbl_1_rodata_D888[6] __attribute__((aligned(8))) = {
     {
         0x0000001EU,
         0x0000000AU

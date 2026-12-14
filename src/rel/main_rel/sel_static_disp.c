@@ -14,8 +14,6 @@
 #include "rel/main_rel/custom_memcard.h"
 #include "rel/main_rel/burner.h"
 #include "fpscr_trunc.h"
-#include "rel/main_rel/data/lbl_1_data_41158.h"
-#include "rel/main_rel/data/lbl_1_data_414D8.h"
 #include "psvec.h"
 
 typedef struct {
@@ -780,7 +778,7 @@ extern void *fn_80008BEC(void *dest, int value, u32 size);
 
 char lbl_1_data_40F58[4] = "NON";
 
-Data_lbl_1_data_41158 lbl_1_data_41158 = {
+u8 *lbl_1_data_41158[45] = {
     (u8 *)&lbl_1_data_40F58,
     (u8 *)"MASTER RECV",
     (u8 *)"MASTER SEND",
@@ -1103,7 +1101,7 @@ extern char lbl_1_data_414A8[];
 extern char lbl_1_data_414C0[];
 
 #if VERSION == VERSION_USA
-Data_lbl_1_data_414D8 lbl_1_data_414D8 = {
+SelStaticTextTable lbl_1_data_414D8 = {
     lbl_1_data_4120C,
     lbl_1_data_4122C,
     lbl_1_data_4122C,
@@ -1298,7 +1296,7 @@ extern char help_save_changes_spanish[];
 extern char help_save_changes_italian[];
 #endif
 /* each help text in English, German, French, Spanish, Italian, Japanese */
-Data_lbl_1_data_414D8 lbl_1_data_414D8 = {{
+SelStaticTextTable lbl_1_data_414D8 = {{
 #if VERSION == VERSION_PAL
     {lbl_1_data_4120C, lbl_1_data_4122C, lbl_1_data_4122C, lbl_1_data_4122C, lbl_1_data_4122C, lbl_1_data_41230},
     {lbl_1_data_41274, lbl_1_data_4122C, lbl_1_data_4122C, lbl_1_data_4122C, lbl_1_data_4122C, lbl_1_data_41294},

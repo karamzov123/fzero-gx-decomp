@@ -65,7 +65,12 @@ extern const char *lbl_1_data_418D4[0x6];
 // lbl_1_data_40F30: .data size 0x22, 1 refs from custom_memcard.c (own data block)
 extern u8 lbl_1_data_40F30[0x22];
 
-#include "rel/main_rel/data/lbl_1_data_414D8.h"
+#include "version.h"
+
+typedef struct {
+    char *text[VERSION_SELECT(20, 21, 18)][6];
+} SelStaticTextTable;
+extern SelStaticTextTable lbl_1_data_414D8;
 
 // lbl_1_data_40F0C: .data size 0x22, 1 refs from custom_memcard.c (own data block)
 extern u8 lbl_1_data_40F0C[0x22];
