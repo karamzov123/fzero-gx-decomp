@@ -1,51 +1,26 @@
 #include "types.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
-#include "rel/customize/globals.h"
-#include "rel/customize/editor.h"
+#include "rel/customize/emblem_editor.h"
 #include "font.h"
 #include "game/pad.h"
 
-typedef struct EditObj {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    s16 unk_C;
-    s16 unk_E;
-    s16 unk_10;
-    s16 unk_12;
-    u8 pad_14[8];
-    u8 unk_1C;
-    u8 pad_1D[3];
-    void *unk_20;
-} EditObj;
-
-typedef struct { u32 c; } Col4;
-
-typedef struct EditPacket {
-    union {
-        u32 a[22];
-        struct {
-            u8 pad_0[0x50];
-            void (*callback)(void);
-            u32 unk_54;
-        } named;
-    };
-} EditPacket;
-
-typedef struct DrawPacket {
-    s32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    u8 pad_18[0x18];
-    u32 unk_30;
-    u8 pad_34[0x8];
-    u32 unk_3C;
-    u8 pad_40[0x18];
-} DrawPacket;
+/* the editing window (lbl_3_bss_A23EC) */
+typedef struct EditWindow {
+    u8 page; /* the preview canvas shown now; the other one is drawn into */
+    u8 pad_1[3];
+    u8 *preview[2];
+    u32 flags;
+    u8 dragging; /* a line, box or circle has its first corner */
+    u8 zoom;     /* 1, 2 or 4 */
+    u8 port;
+    u8 pad_13;
+    s16 fade;
+    u8 hold; /* frames the button has been held */
+    u8 unk_17;
+    u8 unk_18;
+    u8 pad_19[3];
+} EditWindow;
 
 typedef struct StickInput {
     f32 x;
@@ -53,525 +28,476 @@ typedef struct StickInput {
     u8 pad[0x18];
 } StickInput;
 
-typedef struct Cursor {
-    u8 pad[0x10];
-    s16 x;
-    s16 y;
-    u8 pad14[0x8];
-    u8 result;
-} Cursor;
-
-typedef struct Arg0 {
-    u8 pad_0[4];
-    f32 unk_4;
-    f32 unk_8;
-} Arg0;
-
-typedef struct BorderColor { u8 r, g, b, a; } BorderColor;
-
-typedef struct {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} Color;
-
-typedef void (*EditorFunc)(EditObj *);
-
-extern EditObj *fn_3_14074(void);
-extern void *fn_1_45D0(void *, u32, char *, u32);
-extern void fn_80008BEC(void *, u32, u32);
-extern void fn_1_46B4(u32, u32, char *, int);
+extern void *fn_1_45D0(u32, s32, const char *, int);
+extern void fn_1_46B4(u32, void *, const char *, int);
+extern void fn_80008BEC(void *, int, u32);
 extern u32 lbl_801A6410;
 extern u32 lbl_801A66A0;
 extern GamePad lbl_1_bss_9F8[4];
 extern StickInput lbl_1_bss_BF0[];
-extern u8 lbl_1_rodata_26F8[];
+extern const FontDrawPacket lbl_1_rodata_26F8;
+extern void (*lbl_3_data_3738[18])(EmblemEditor *);
 extern u8 fn_3_19C94(void);
-extern u32 fn_3_17820(void);
+extern GXColor fn_3_17820(void);
 extern void fn_3_1445C(void);
 extern u8 fn_3_14600(void);
-extern u32 fn_3_19F7C(void *, s32, s32);
+extern GXColor fn_3_19F7C(u8 *, s16, s16);
 extern void fn_3_17830(void);
-void fn_3_177AC(Color color);
-void fn_3_16FD0(void *arg0);
+void fn_3_177AC(GXColor color);
+void fn_3_16FD0(u8 *canvas);
 extern void fn_3_19CA4(void);
 extern void fn_3_19CCC(void);
 extern void DCInvalidateRange(void *, u32);
 extern void DCStoreRange(void *, u32);
 extern void fn_1_A2D84(u32);
-extern f32 lbl_8006D188(u32);
-extern s32 fn_1_4FC50(void *, u32, u16, u16, u32);
+extern f32 lbl_8006D188(s32);
+extern s32 fn_1_4FC50(const FontDrawPacket *, u32, u16, u16, void *);
 extern u16 fn_1_48690(u32);
-extern u32 fn_1_52690();
+extern void fn_1_52690(const FontDrawPacket *, FontVertex *);
 extern void GXInvalidateTexAll(void);
-extern s32 fn_1_A5DC4(void);
-extern void fn_1_A9868();
-extern u32 fn_1_A9FFC(s16, s16, s16, s16, void *);
+extern s8 fn_1_A5DC4(void);
+extern void fn_1_A9868(void);
+extern void fn_1_A9FFC(s16, s16, s16, s16, GXColor);
 extern void fn_1_AA538(void);
 extern void fn_1_4E0F4(void);
-extern u32 fn_3_14794(void *, s16, s16, void *);
-void fn_3_1683C(Arg0 *arg0, s16 off, s16 size);
+extern void fn_3_14794(u8 *, s16, s16, const GXColor *);
+void fn_3_1683C(const FontDrawPacket *packet, FontVertex *vertices);
 void fn_3_169B8(void);
 void fn_3_16E14(s16, s16);
 
 #if VERSION != VERSION_JPN
 u8 lbl_3_bss_A23E8 = 0;
 #endif
-Obj_3_bss_A23EC lbl_3_bss_A23EC;
+EditWindow lbl_3_bss_A23EC;
 u8 lbl_3_bss_A2408;
 s16 lbl_3_bss_A240A;
 s16 lbl_3_bss_A240C;
 
 /* Unknown retail object: .rodata 0x538, 4 bytes (colour FF FF FF FF). No code or data in any REL refers to it. */
-const Col4 lbl_3_rodata_538 = {0xFFFFFFFF};
+const GXColor lbl_3_rodata_538 = {0xFF, 0xFF, 0xFF, 0xFF};
+
+#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
+#define WINDOW lbl_3_bss_A23EC
+/* the preview canvas being drawn */
+#define PREVIEW WINDOW.preview[(WINDOW.page + 1) % 2]
 
 void fn_3_1552C(void) {
-    EditObj *ptr;
+    EmblemEditor *editor;
 
-    ptr = fn_3_14074();
-    ptr->unk_10 = 0x20;
-    ptr->unk_12 = 0x20;
-    lbl_3_bss_A23EC.unk_C = 0x20000000;
-    lbl_3_bss_A23EC.unk_11 = 1;
-    lbl_3_bss_A23EC.unk_16 = 0;
-    lbl_3_bss_A23EC.unk_0 = 0;
-    lbl_3_bss_A23EC.unk_4 = (u32)fn_1_45D0((void *)lbl_801A6410, 0x2000, "editor.c", VERSION_SELECT(0x4A, 0x4A, 0x49));
-    lbl_3_bss_A23EC.unk_8 = (u32)fn_1_45D0((void *)lbl_801A6410, 0x2000, "editor.c", VERSION_SELECT(0x4B, 0x4B, 0x4A));
+    editor = fn_3_14074();
+    editor->x = 0x20;
+    editor->y = 0x20;
+    WINDOW.flags = 0x20000000;
+    WINDOW.zoom = 1;
+    WINDOW.hold = 0;
+    WINDOW.page = 0;
+    WINDOW.preview[0] = fn_1_45D0(lbl_801A6410, 0x2000, "editor.c", VERSION_SELECT(0x4A, 0x4A, 0x49));
+    WINDOW.preview[1] = fn_1_45D0(lbl_801A6410, 0x2000, "editor.c", VERSION_SELECT(0x4B, 0x4B, 0x4A));
 #if VERSION != VERSION_JPN
-    fn_80008BEC((void *)lbl_3_bss_A23EC.unk_4, 0, 0x2000);
-    fn_80008BEC((void *)lbl_3_bss_A23EC.unk_8, 0, 0x2000);
+    fn_80008BEC(WINDOW.preview[0], 0, 0x2000);
+    fn_80008BEC(WINDOW.preview[1], 0, 0x2000);
 #endif
     lbl_3_bss_A2408 = 0;
 }
 
 void fn_3_1560C(void) {
-    lbl_3_bss_A23EC.unk_C = (u32)1 << 31;
+    WINDOW.flags = 0x80000000;
 }
 
 void fn_3_15620(void) {
-    lbl_3_bss_A23EC.unk_10 = 0;
-    lbl_3_bss_A23EC.unk_C = 0x40000000;
+    WINDOW.dragging = 0;
+    WINDOW.flags = 0x40000000;
 }
 
 void fn_3_1563C(void) {
-    fn_1_46B4(lbl_801A6410, lbl_3_bss_A23EC.unk_4, "editor.c", VERSION_SELECT(0x71, 0x71, 0x6D));
-    fn_1_46B4(lbl_801A6410, lbl_3_bss_A23EC.unk_8, "editor.c", VERSION_SELECT(0x72, 0x72, 0x6E));
+    fn_1_46B4(lbl_801A6410, WINDOW.preview[0], "editor.c", VERSION_SELECT(0x71, 0x71, 0x6D));
+    fn_1_46B4(lbl_801A6410, WINDOW.preview[1], "editor.c", VERSION_SELECT(0x72, 0x72, 0x6E));
 }
 
 void fn_3_156A8(void) {
-    u8 value = (lbl_3_bss_A23EC.unk_11 & 0x7f) << 1;
-    lbl_3_bss_A23EC.unk_11 = value;
-    if (value > 6) {
-        lbl_3_bss_A23EC.unk_11 = 1;
+    WINDOW.zoom *= 2;
+    if (WINDOW.zoom > 6) {
+        WINDOW.zoom = 1;
     }
 }
 
-#define BUF ((void **)&lbl_3_bss_A23EC.unk_4)[(lbl_3_bss_A23EC.unk_0 + 1) % 2]
-#define CALL(n) (((EditorFunc *)&lbl_3_data_3738)[n])(obj)
-#define INPUT(f) (lbl_1_bss_9F8[state->unk_12].f)
-#define BIT(f, n) ((INPUT(f) >> (n)) & 1)
+#define PAD lbl_1_bss_9F8[WINDOW.port]
+#define RUN_TOOL(n) lbl_3_data_3738[n](editor)
 
 void fn_3_156D0(void) {
-    EditObj *obj;
-    Obj_3_bss_A23EC *state;
-    void *saved;
-    u32 color;
-    obj = fn_3_14074();
-    fn_80008BEC(BUF, 0, 0x2000);
-    if (!(lbl_3_bss_A23EC.unk_C & 0x20000000)) {
-        if (fn_3_19C94() != 9 && fn_3_19C94() != 10)
+    EmblemEditor *editor;
+    u8 *canvas;
+    GXColor color;
+
+    editor = fn_3_14074();
+    fn_80008BEC(PREVIEW, 0, 0x2000);
+    if (!(WINDOW.flags & 0x20000000)) {
+        if (fn_3_19C94() != 9 && fn_3_19C94() != 10) {
             fn_3_169B8();
-        else
-            obj->unk_1C = fn_3_19C94();
-        if ((lbl_1_bss_9F8[(state = &lbl_3_bss_A23EC)->unk_12].pressed.buttons >> 8 & 1) && (lbl_3_bss_A23EC.unk_C & 0x40000000)) {
-            obj = fn_3_14074();
-            saved = obj->unk_20;
-            obj->unk_20 = BUF;
-            obj->unk_8 = fn_3_17820();
-            CALL(0);
-            obj->unk_20 = saved;
-            lbl_3_bss_A23EC.unk_C = 0x80000000;
+        } else {
+            editor->tool = fn_3_19C94();
+        }
+        if ((PAD_BIT(PAD.pressed.buttons, 8)) && (WINDOW.flags & 0x40000000)) {
+            editor = fn_3_14074();
+            canvas = editor->canvas;
+            editor->canvas = PREVIEW;
+            editor->color = fn_3_17820();
+            RUN_TOOL(0);
+            editor->canvas = canvas;
+            WINDOW.flags = 0x80000000;
             return;
         }
-        /* Sample the controller index again for the held-button state. */
-        if (((lbl_1_bss_9F8[state->unk_12].held.buttons >> 8) & 1) && (lbl_3_bss_A23EC.unk_C & 0x80000000)) {
-            switch (obj->unk_1C) {
+        if (PAD_BIT(PAD.held.buttons, 8) && (WINDOW.flags & 0x80000000)) {
+            switch (editor->tool) {
             case 1:
-                obj->unk_8 = fn_3_17820();
-                CALL(obj->unk_1C);
-                if (lbl_3_bss_A23EC.unk_16 > 39) {
-                    obj->unk_0 |= 0x04000000;
+                editor->color = fn_3_17820();
+                RUN_TOOL(editor->tool);
+                if (WINDOW.hold > 39) {
+                    editor->flags |= 0x04000000;
                     fn_3_1445C();
-                    lbl_3_bss_A23EC.unk_16 = 0;
+                    WINDOW.hold = 0;
                 } else if (!fn_3_14600()) {
-                    lbl_3_bss_A23EC.unk_16++;
+                    WINDOW.hold++;
                 }
                 break;
             case 0:
-                obj->unk_8 = fn_3_17820();
-                CALL(obj->unk_1C);
-                if (lbl_3_bss_A23EC.unk_16 > 39) {
-                    obj->unk_0 |= 0x04000000;
+                editor->color = fn_3_17820();
+                RUN_TOOL(editor->tool);
+                if (WINDOW.hold > 39) {
+                    editor->flags |= 0x04000000;
                     fn_3_1445C();
-                    lbl_3_bss_A23EC.unk_16 = 0;
+                    WINDOW.hold = 0;
                 } else if (!fn_3_14600()) {
-                    lbl_3_bss_A23EC.unk_16++;
+                    WINDOW.hold++;
                 }
 #if VERSION != VERSION_JPN
                 return;
 #endif
             }
         }
-        if (BIT(pressed.buttons, 8) && (lbl_3_bss_A23EC.unk_C & 0x80000000)) {
-            obj->unk_8 = fn_3_17820();
-            switch (obj->unk_1C) {
+        if ((PAD_BIT(PAD.pressed.buttons, 8)) && (WINDOW.flags & 0x80000000)) {
+            editor->color = fn_3_17820();
+            switch (editor->tool) {
             case 2:
-                CALL(obj->unk_1C);
+                RUN_TOOL(editor->tool);
                 fn_3_1445C();
                 break;
-            case 3: case 4: case 5: case 7: case 8:
-                if (!lbl_3_bss_A23EC.unk_10) {
-                    obj->unk_C = obj->unk_10;
-                    obj->unk_E = obj->unk_12;
-                    lbl_3_bss_A23EC.unk_10 = 1;
+            case 3:
+            case 4:
+            case 5:
+            case 7:
+            case 8:
+                if (!WINDOW.dragging) {
+                    editor->start_x = editor->x;
+                    editor->start_y = editor->y;
+                    WINDOW.dragging = 1;
                 } else {
-                    lbl_3_bss_A23EC.unk_10 = 0;
-                    DCInvalidateRange(BUF, 0x2000);
-                    CALL(obj->unk_1C);
-                    DCStoreRange(BUF, 0x2000);
+                    WINDOW.dragging = 0;
+                    DCInvalidateRange(PREVIEW, 0x2000);
+                    RUN_TOOL(editor->tool);
+                    DCStoreRange(PREVIEW, 0x2000);
                     fn_3_1445C();
                 }
                 break;
             }
         }
-        if (obj->unk_1C == 9) {
-            if ((INPUT(pressed.buttons) & 1) || (INPUT(pressed.analog) & 1)) obj->unk_4 |= 0x20000000;
-            if (BIT(pressed.buttons, 1) || BIT(pressed.analog, 1)) obj->unk_4 |= 0x10000000;
-            CALL(fn_3_19C94());
+        if (editor->tool == 9) {
+            if (PAD_BIT(PAD.pressed.buttons, 0) || PAD_BIT(PAD.pressed.analog, 0)) {
+                editor->turn |= 0x20000000;
+            }
+            if ((PAD_BIT(PAD.pressed.buttons, 1)) || (PAD_BIT(PAD.pressed.analog, 1))) {
+                editor->turn |= 0x10000000;
+            }
+            RUN_TOOL(fn_3_19C94());
         }
-        if (obj->unk_1C == 10) {
-            if ((INPUT(pressed.buttons) & 1) || (INPUT(pressed.analog) & 1)) obj->unk_4 |= 0x20000000;
-            if (BIT(pressed.buttons, 1) || BIT(pressed.analog, 1)) obj->unk_4 |= 0x10000000;
-            if (BIT(pressed.buttons, 3) || BIT(pressed.analog, 3)) obj->unk_4 |= 0x80000000;
-            if (BIT(pressed.buttons, 2) || BIT(pressed.analog, 2)) obj->unk_4 |= 0x40000000;
-            CALL(fn_3_19C94());
+        if (editor->tool == 10) {
+            if (PAD_BIT(PAD.pressed.buttons, 0) || PAD_BIT(PAD.pressed.analog, 0)) {
+                editor->turn |= 0x20000000;
+            }
+            if ((PAD_BIT(PAD.pressed.buttons, 1)) || (PAD_BIT(PAD.pressed.analog, 1))) {
+                editor->turn |= 0x10000000;
+            }
+            if ((PAD_BIT(PAD.pressed.buttons, 3)) || (PAD_BIT(PAD.pressed.analog, 3))) {
+                editor->turn |= 0x80000000;
+            }
+            if ((PAD_BIT(PAD.pressed.buttons, 2)) || (PAD_BIT(PAD.pressed.analog, 2))) {
+                editor->turn |= 0x40000000;
+            }
+            RUN_TOOL(fn_3_19C94());
         }
     }
-    if ((lbl_1_bss_9F8[(state = &lbl_3_bss_A23EC)->unk_12].pressed.buttons >> 10 & 1)) {
-        color = fn_3_19F7C(obj->unk_20, obj->unk_10, obj->unk_12);
-        obj->unk_8 = color;
-        if (((u8 *)&color)[3]) {
+    if ((PAD_BIT(PAD.pressed.buttons, 10))) {
+        color = fn_3_19F7C(editor->canvas, editor->x, editor->y);
+        editor->color = color;
+        if (color.a) {
             fn_3_17830();
-            fn_3_177AC(*(Color *)&color);
+            fn_3_177AC(color);
         }
     }
-    switch (obj->unk_1C) {
-    case 3: case 4: case 5: case 7: case 8:
-        if (lbl_3_bss_A23EC.unk_10) {
-            saved = obj->unk_20;
-            obj->unk_20 = BUF;
-            obj->unk_8 = fn_3_17820();
-            DCInvalidateRange(BUF, 0x2000);
-            if (obj->unk_1C == 7) CALL(4);
-            else if (obj->unk_1C == 8) CALL(5);
-            else CALL(obj->unk_1C);
-            fn_3_16FD0(BUF);
-            DCStoreRange(BUF, 0x2000);
-            obj->unk_20 = saved;
+    switch (editor->tool) {
+    case 3:
+    case 4:
+    case 5:
+    case 7:
+    case 8:
+        if (WINDOW.dragging) {
+            canvas = editor->canvas;
+            editor->canvas = PREVIEW;
+            editor->color = fn_3_17820();
+            DCInvalidateRange(PREVIEW, 0x2000);
+            if (editor->tool == 7) {
+                RUN_TOOL(4);
+            } else if (editor->tool == 8) {
+                RUN_TOOL(5);
+            } else {
+                RUN_TOOL(editor->tool);
+            }
+            fn_3_16FD0(PREVIEW);
+            DCStoreRange(PREVIEW, 0x2000);
+            editor->canvas = canvas;
         } else {
-            obj->unk_8 = fn_3_17820();
-            saved = obj->unk_20;
-            obj->unk_20 = BUF;
-            CALL(0);
-            obj->unk_20 = saved;
+            editor->color = fn_3_17820();
+            canvas = editor->canvas;
+            editor->canvas = PREVIEW;
+            RUN_TOOL(0);
+            editor->canvas = canvas;
         }
         break;
     default:
-        saved = obj->unk_20;
-        obj->unk_8 = fn_3_17820();
-        obj->unk_20 = BUF;
-        CALL(0);
-        obj->unk_20 = saved;
+        canvas = editor->canvas;
+        editor->color = fn_3_17820();
+        editor->canvas = PREVIEW;
+        RUN_TOOL(0);
+        editor->canvas = canvas;
         break;
     }
-    if (BIT(pressed.buttons, 9)) {
+    if ((PAD_BIT(PAD.pressed.buttons, 9))) {
         fn_1_A2D84(0xA9150500);
-        switch (obj->unk_1C) {
-        case 3: case 4: case 5: case 7: case 8:
-            if (!lbl_3_bss_A23EC.unk_10) {
-                lbl_3_bss_A23EC.unk_10 = 0;
-                lbl_3_bss_A23EC.unk_C = 0x20000000;
+        switch (editor->tool) {
+        case 3:
+        case 4:
+        case 5:
+        case 7:
+        case 8:
+            if (!WINDOW.dragging) {
+                WINDOW.dragging = 0;
+                WINDOW.flags = 0x20000000;
                 fn_3_19CA4();
             } else {
-                lbl_3_bss_A23EC.unk_10 = 0;
+                WINDOW.dragging = 0;
             }
             break;
-        case 0: case 1: case 9: case 10:
+        case 0:
+        case 1:
+        case 9:
+        case 10:
             fn_3_1445C();
+            /* fall through */
         default:
-            lbl_3_bss_A23EC.unk_10 = 0;
-            lbl_3_bss_A23EC.unk_C = 0x20000000;
+            WINDOW.dragging = 0;
+            WINDOW.flags = 0x20000000;
             fn_3_19CCC();
             break;
         }
     }
-    obj->unk_4 = 0;
+    editor->turn = 0;
 }
-#undef BUF
-#undef CALL
-#undef INPUT
-#undef BIT
 
-#define PF(off) (*(f32 *)((u8 *)&loc_C + (off)))
-#define PB(off) (*((u8 *)&loc_C + (off)))
+/* draws the editing window: the grid, its frame, the canvas at the current zoom, the cursor and the small view */
+void fn_3_15F44(s16 time) {
+    s16 half_w;
+    s16 half_h;
+    s16 x;
+    s16 y;
+    u8 off_x;
+    u8 off_y;
+    u8 pulse;
+    GXColor color;
+    FontDrawPacket p;
+    EmblemEditor *editor;
+    s32 size;
 
-void fn_3_15F44(void) {
-    Obj_3_bss_A23EC *p_lbl_3_bss_A23EC;
-    Obj_3_bss_A23EC *p_flags;
-    s32 v0, v1, v2;
-#if VERSION != VERSION_JPN
-    u32 *textures;
-#endif
-    s16 v3, v4, v5, v6;
-    f32 v7, v8, v9, v10;
-    u32 v11, v12;
-    f32 v13, v14;
-    f64 v15;
-    f32 v16, v17;
-    u32 v18;
-    f32 v19;
-    f64 v20;
-    f32 v21, v23, v24, v25, v26, v27, v28;
-    s16 v22;
-    s32 v29;
-    s16 v30;
-    s32 v31;
-    f64 v32;
-    s16 v33;
-    f32 v34;
-    s32 v35;
-    u8 v36;
-    f32 v37, v38, v39, v40, v41, v42, v43, v44, v45;
-    u32 v46;
-    f64 v47;
-    f32 v48;
-    u8 v49, v50, v51;
-    u32 v52;
-    f32 v53;
-    u32 v54, v55;
-    s32 v56;
-    u32 v57, v58;
-    EditPacket loc_C;
-    u32 loc_8;
-    u8 *t0;
-    u16 t3;
-    u32 t15;
-    t0 = (u8 *)fn_3_14074();
-    p_flags = &lbl_3_bss_A23EC;
-    if ((p_flags->unk_C & 0x20000000) != 0) {
-        v0 = p_flags->unk_14 - 1;
-        p_flags->unk_14 = v0 < 0 ? 0 : v0 > 5 ? 5 : v0;
+    editor = fn_3_14074();
+    if (WINDOW.flags & 0x20000000) {
+        WINDOW.fade = CLAMP(WINDOW.fade - 1, 0, 5);
     } else {
-        v1 = p_flags->unk_14 + 1;
-        p_flags->unk_14 = v1 < 0 ? 0 : v1 > 5 ? 5 : v1;
+        WINDOW.fade = CLAMP(WINDOW.fade + 1, 0, 5);
     }
-    v0 = 64 / (p_lbl_3_bss_A23EC = &lbl_3_bss_A23EC)->unk_11;
-    v4 = *(s16 *)(t0 + 16);
-    v6 = *(s16 *)(t0 + 18);
-    v3 = (v0 / 2);
-    v5 = (v0 / 2);
-    if (v4 - v3 < 0) v4 = v3;
-    else if (v4 + v3 >= 64) v4 = 64 - v3;
-    if (v6 - v5 < 0) v6 = v5;
-    else if (v6 + v5 >= 64) v6 = 64 - v5;
+    size = 64 / WINDOW.zoom;
+    x = editor->x;
+    y = editor->y;
+    half_w = size / 2;
+    half_h = size / 2;
+    if (x - half_w < 0) {
+        x = half_w;
+    } else if (x + half_w >= 64) {
+        x = 64 - half_w;
+    }
+    if (y - half_h < 0) {
+        y = half_h;
+    } else if (y + half_h >= 64) {
+        y = 64 - half_h;
+    }
 
-    loc_C = *(EditPacket *)lbl_1_rodata_26F8;
-    v7 = 32.0f;
-    v8 = 192.0f;
-    v9 = 105.0f;
-    v10 = 90.0f;
-    v11 = VERSION_SELECT(0x863A, 0x863A, 0x863A - 1);
-    v12 = 0x400000A;
-    loc_C.a[0] = v11;
-    PF(4) = v8; PF(8) = v9; PF(12) = v10;
-    PF(16) = v7; PF(20) = v7;
-    loc_C.a[12] = v12;
-    PF(44) = 0.0f;
-    loc_C.a[20] = (u32)fn_3_1683C;
-    fn_1_4F734((FontDrawPacket *)&loc_C);
+    p = lbl_1_rodata_26F8;
+    p.image = VERSION_SELECT(0x863A, 0x863A, 0x8639);
+    p.x = 192.0f;
+    p.y = 105.0f;
+    p.z = 90.0f;
+    p.scale_x = 32.0f;
+    p.scale_y = 32.0f;
+    p.flags = 0x400000A;
+    p.alpha = 0.0f;
+    p.vertex_callback = fn_3_1683C;
+    fn_1_4F734(&p);
 
-    loc_C = *(EditPacket *)lbl_1_rodata_26F8;
-    v13 = 184.0f;
-    v14 = 86.0f;
-    loc_C.a[0] = VERSION_SELECT(0x8607, 0x8607, 0x8607 - 1);
-    PF(4) = v13; PF(8) = v14; PF(12) = 100.0f;
-    loc_C.a[12] = 5;
-    fn_1_4F734((FontDrawPacket *)&loc_C);
-    t3 = fn_1_48690(loc_C.a[0]);
-    v15 = 4503601774854144.0;
-    PF(4) = ((t3 & 0xFFFF) + 184);
-    loc_C.a[12] |= 0x80000;
-    fn_1_4F734((FontDrawPacket *)&loc_C);
-    if ((*(u32 *)t0 & 0x80000000) != 0) fn_3_16E14(192, 105);
+    p = lbl_1_rodata_26F8;
+    p.image = VERSION_SELECT(0x8607, 0x8607, 0x8606);
+    p.x = 184.0f;
+    p.y = 86.0f;
+    p.z = 100.0f;
+    p.flags = 5;
+    fn_1_4F734(&p);
+    p.x = fn_1_48690(p.image) + 184;
+    p.flags |= 0x80000;
+    fn_1_4F734(&p);
+    if (editor->flags & 0x80000000) {
+        fn_3_16E14(192, 105);
+    }
 
-    loc_C = *(EditPacket *)lbl_1_rodata_26F8;
-    v22 = lbl_3_bss_A23EC.unk_14;
-    v16 = 175.0f;
-    v17 = 88.0f;
-    v18 = VERSION_SELECT(0x8605, 0x8605, 0x8605 - 1);
-    v19 = 90.0f;
-    v20 = 4503601774854144.0;
-    v21 = 0.5f;
-    loc_C.a[0] = v18;
-    PF(4) = v16; PF(8) = v17; PF(12) = v19;
-    PF(44) = v21 + (v22 / 10.0f);
-    loc_C.a[12] = 5;
-    fn_1_4F734((FontDrawPacket *)&loc_C);
-    v23 = 420.0f;
-    v24 = 88.0f;
-    PF(4) = v23; PF(8) = v24; PF(12) = 90.0f;
-    loc_C.a[12] = 0x80005;
-    fn_1_4F734((FontDrawPacket *)&loc_C);
-    v25 = 175.0f;
-    v26 = 334.0f;
-    PF(4) = v25; PF(8) = v26; PF(12) = 90.0f;
-    loc_C.a[12] = 0x100005;
-    fn_1_4F734((FontDrawPacket *)&loc_C);
-    v27 = 420.0f;
-    v28 = 334.0f;
-    PF(4) = v27; PF(8) = v28; PF(12) = 90.0f;
-    loc_C.a[12] |= 0x80000;
-    fn_1_4F734((FontDrawPacket *)&loc_C);
+    p = lbl_1_rodata_26F8;
+    p.image = VERSION_SELECT(0x8605, 0x8605, 0x8604);
+    p.x = 175.0f;
+    p.y = 88.0f;
+    p.z = 90.0f;
+    p.alpha = 0.5f + WINDOW.fade / 10.0f;
+    p.flags = 5;
+    fn_1_4F734(&p);
+    p.x = 420.0f;
+    p.y = 88.0f;
+    p.z = 90.0f;
+    p.flags = 0x80005;
+    fn_1_4F734(&p);
+    p.x = 175.0f;
+    p.y = 334.0f;
+    p.z = 90.0f;
+    p.flags = 0x100005;
+    fn_1_4F734(&p);
+    p.x = 420.0f;
+    p.y = 334.0f;
+    p.z = 90.0f;
+    p.flags |= 0x80000;
+    fn_1_4F734(&p);
 
-    loc_C = *(EditPacket *)lbl_1_rodata_26F8;
-    v29 = p_lbl_3_bss_A23EC->unk_11;
-    loc_C.a[0] = VERSION_SELECT(0x8603, 0x8603, 0x8603 - 1);
-    v30 = v4;
-    v31 = v29 << 1;
-    v32 = 4503601774854144.0;
-    v33 = v6;
-    v34 = (202 + 4 * (v29 * (v3 + (*(s16 *)(t0 + 16) - v30))) + v31);
-    PF(4) = v34;
-    v35 = 94 + 4 * (v29 * (v5 + (*(s16 *)(t0 + 18) - v33))) + v31;
-    PF(8) = v35;
-    PF(12) = 29.0f;
-    loc_C.a[12] = 10;
-    fn_1_4F734((FontDrawPacket *)&loc_C);
+    p = lbl_1_rodata_26F8;
+    p.image = VERSION_SELECT(0x8603, 0x8603, 0x8602);
+    p.x = 202 + (half_w + (editor->x - x)) * WINDOW.zoom * 4 + WINDOW.zoom * 2;
+    p.y = 94 + (half_h + (editor->y - y)) * WINDOW.zoom * 4 + WINDOW.zoom * 2;
+    p.z = 29.0f;
+    p.flags = 10;
+    fn_1_4F734(&p);
     GXInvalidateTexAll();
 
-    loc_C = *(EditPacket *)lbl_1_rodata_26F8;
-    v36 = p_lbl_3_bss_A23EC->unk_11;
-    v37 = 320.0f;
-    v38 = 232.0f;
-    v39 = 4.0f;
-    v40 = 50.0f;
-    PF(4) = 320.0f;
-    PF(8) = 232.0f; PF(12) = 50.0f;
-    PF(16) = PF(20) = 4.0f * v36;
-    loc_C.a[12] = 0x400000A;
-    loc_C.named.callback = (void (*)(void))fn_1_52690;
-    if (v36 > 1) fn_1_517EC((FontDrawPacket *)&loc_C, v30-v3, v33-v5, v3<<1, v5<<1, 64, 64);
-    fn_1_4FC50(&loc_C, 5, 64, 64, *(u32 *)(t0 + 32));
-
-    loc_C = *(EditPacket *)lbl_1_rodata_26F8;
-    v42 = 480.0f;
-    v43 = 92.0f;
-    v44 = 50.0f;
-    v45 = 1.0f;
-    PF(4) = v42; PF(8) = v43; PF(12) = v44;
-    PF(16) = v45; PF(20) = 1.0714285373687744f;
-    loc_C.a[12] = 5;
-    fn_1_4FC50(&loc_C, 5, 64, 64, *(u32 *)(t0 + 32));
-
-    t15 = fn_3_17820();
-    v46 = lbl_801A66A0;
-    v47 = 4503599627370496.0;
-    v48 = 65535.0f;
-    loc_8 = t15;
-    v52 = (lbl_3_bss_A23EC.unk_17 * p_lbl_3_bss_A23EC->unk_11) & 0xFF;
-    v53 = v48 * (v46 % 120);
-    v54 = (lbl_3_bss_A23EC.unk_18 * p_lbl_3_bss_A23EC->unk_11) & 0xFF;
-    v56 = (64.0f * (1.0f + lbl_8006D188((s32)(v53 / 119.0f))));
-
-    loc_C = *(EditPacket *)lbl_1_rodata_26F8;
-    v36 = p_lbl_3_bss_A23EC->unk_11;
-    PF(4) = 320.0f;
-    PF(8) = 232.0f;
-    PF(12) = 30.0f;
-    PF(16) = PF(20) = 4.0f * v36;
-    loc_C.a[12] = 10;
-    loc_C.named.callback = (void (*)(void))fn_1_52690;
-    if (!PPC_RLWNM(p_flags->unk_C, 3, 31, 31)) {
-        if (((u8 *)&loc_8)[0] >= 8 || ((u8 *)&loc_8)[1] >= 8 || ((u8 *)&loc_8)[2] >= 8)
-            PB(0x38) = PB(0x39) = PB(0x3A) = 255 - v56;
-        if (((u8 *)&loc_8)[0] < 248 || ((u8 *)&loc_8)[1] < 248 || ((u8 *)&loc_8)[2] < 248)
-            PB(0x3C) = PB(0x3D) = PB(0x3E) = v56;
-    } else {
-        PB(0x38) = PB(0x39) = PB(0x3A) = 255;
-        PB(0x3C) = PB(0x3D) = PB(0x3E) = 0;
+    p = lbl_1_rodata_26F8;
+    p.x = 320.0f;
+    p.y = 232.0f;
+    p.z = 50.0f;
+    p.scale_x = p.scale_y = 4.0f * WINDOW.zoom;
+    p.flags = 0x400000A;
+    p.vertex_callback = fn_1_52690;
+    if (WINDOW.zoom > 1) {
+        fn_1_517EC(&p, x - half_w, y - half_h, half_w * 2, half_h * 2, 64, 64);
     }
-    if (p_lbl_3_bss_A23EC->unk_11 > 1)
-        fn_1_517EC((FontDrawPacket *)&loc_C, v52 + (v30-v3), v54 + (v33-v5), v3<<1, v5<<1, 64, 64);
-#if VERSION == VERSION_JPN
-    fn_1_4FC50(&loc_C, 5, 64, 64, (&lbl_3_bss_A23EC.unk_4)[(lbl_3_bss_A23EC.unk_0 + 1) % 2]);
-#else
-    textures = &lbl_3_bss_A23EC.unk_4;
-    fn_1_4FC50(&loc_C, 5, 64, 64, textures[(lbl_3_bss_A23EC.unk_0 + 1) % 2]);
-#endif
+    fn_1_4FC50(&p, 5, 64, 64, editor->canvas);
 
-    loc_C = *(EditPacket *)lbl_1_rodata_26F8;
-    PF(4) = 480.0f;
-    PF(8) = 92.0f;
-    PF(12) = 30.0f;
-    PF(16) = 1.0f;
-    PF(20) = 1.0714285373687744f;
-    loc_C.a[12] = 5;
-    if (!PPC_RLWNM(p_flags->unk_C, 3, 31, 31)) {
-        PB(0x38) = PB(0x39) = PB(0x3A) = 255 - (u8)v56 * 2;
-        PB(0x3C) = PB(0x3D) = PB(0x3E) = ((u8)v56 * 2);
+    p = lbl_1_rodata_26F8;
+    p.x = 480.0f;
+    p.y = 92.0f;
+    p.z = 50.0f;
+    p.scale_x = 1.0f;
+    p.scale_y = 480.0f / 448.0f;
+    p.flags = 5;
+    fn_1_4FC50(&p, 5, 64, 64, editor->canvas);
+
+    color = fn_3_17820();
+    off_x = WINDOW.unk_17 * WINDOW.zoom;
+    off_y = WINDOW.unk_18 * WINDOW.zoom;
+    pulse = 64.0f * (1.0f + lbl_8006D188(65535.0f * (lbl_801A66A0 % 120) / 119.0f));
+
+    p = lbl_1_rodata_26F8;
+    p.x = 320.0f;
+    p.y = 232.0f;
+    p.z = 30.0f;
+    p.scale_x = p.scale_y = 4.0f * WINDOW.zoom;
+    p.flags = 10;
+    p.vertex_callback = fn_1_52690;
+    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
+    if (!PPC_RLWNM(WINDOW.flags, 3, 31, 31)) {
+        if (color.r >= 8 || color.g >= 8 || color.b >= 8) {
+            p.color.r = p.color.g = p.color.b = 255 - pulse;
+        }
+        if (color.r < 248 || color.g < 248 || color.b < 248) {
+            p.color_add.r = p.color_add.g = p.color_add.b = pulse;
+        }
     } else {
-        PB(0x38) = PB(0x39) = PB(0x3A) = 255;
-        PB(0x3C) = PB(0x3D) = PB(0x3A) = 0;
+        p.color.r = p.color.g = p.color.b = 255;
+        p.color_add.r = p.color_add.g = p.color_add.b = 0;
+    }
+    if (WINDOW.zoom > 1) {
+        fn_1_517EC(&p, off_x + (x - half_w), off_y + (y - half_h), half_w * 2, half_h * 2, 64, 64);
+    }
+    fn_1_4FC50(&p, 5, 64, 64, PREVIEW);
+
+    p = lbl_1_rodata_26F8;
+    p.x = 480.0f;
+    p.y = 92.0f;
+    p.z = 30.0f;
+    p.scale_x = 1.0f;
+    p.scale_y = 480.0f / 448.0f;
+    p.flags = 5;
+    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
+    if (!PPC_RLWNM(WINDOW.flags, 3, 31, 31)) {
+        p.color.r = p.color.g = p.color.b = 255 - pulse * 2;
+        p.color_add.r = p.color_add.g = p.color_add.b = pulse * 2;
+    } else {
+        p.color.r = p.color.g = p.color.b = 255;
+        p.color_add.r = p.color_add.g = p.color.b = 0; /* retail clears color.b here, not color_add.b */
     }
 #if VERSION == VERSION_JPN
-    fn_1_4FC50(&loc_C, 5, 64, 64, (&lbl_3_bss_A23EC.unk_4)[lbl_3_bss_A23EC.unk_0]);
+    fn_1_4FC50(&p, 5, 64, 64, WINDOW.preview[WINDOW.page]);
 #else
-    fn_1_4FC50(&loc_C, 5, 64, 64, textures[(lbl_3_bss_A23EC.unk_0 + 1) % 2]);
+    fn_1_4FC50(&p, 5, 64, 64, PREVIEW);
 #endif
-    lbl_3_bss_A23EC.unk_0 = (lbl_3_bss_A23EC.unk_0 + 1) % 2;
+    WINDOW.page = (WINDOW.page + 1) % 2;
 }
-#undef PF
-#undef PB
 
-void fn_3_1683C(Arg0 *arg0, s16 off, s16 size) {
+/* draws the checkerboard behind the canvas (vertex callback of the grid's packet) */
+void fn_3_1683C(const FontDrawPacket *packet, FontVertex *vertices) {
     s16 x;
     s16 y;
     u8 i;
     u8 j;
-    Col4 colA;
-    Col4 colB;
-    Obj_3_bss_A23EC *p = &lbl_3_bss_A23EC;
-    static const Col4 dark = {0x00000064};
-    static const Col4 light = {0x37373764};
-    x = arg0->unk_4;
-    y = arg0->unk_8;
+    GXColor dark;
+    GXColor light;
+    s16 size;
+    s16 off;
+
+    x = packet->x;
+    y = packet->y;
     off = 0;
-    size = p->unk_11 << 3;
-    colA = dark;
-    colB = light;
-    if ((s8)fn_1_A5DC4()) {
-        off = 4 / p->unk_11;
+    size = WINDOW.zoom * 8;
+    dark = (GXColor){0x00, 0x00, 0x00, 0x64};
+    light = (GXColor){0x37, 0x37, 0x37, 0x64};
+    if (fn_1_A5DC4()) {
+        off = 4 / WINDOW.zoom;
     }
     fn_1_A9868();
     for (i = 0; i < 256 / size; i++) {
         for (j = off; j < 256 / size - off; j++) {
-            if (((i % 2) ^ (j % 2)) != 0) {
-                Col4 t = colA;
-                fn_1_A9FFC(x + size * j, y + size * i, size, size, &t);
+            if ((i % 2) ^ (j % 2)) {
+                fn_1_A9FFC(x + size * j, y + size * i, size, size, dark);
             } else {
-                Col4 t = colB;
-                fn_1_A9FFC(x + size * j, y + size * i, size, size, &t);
+                fn_1_A9FFC(x + size * j, y + size * i, size, size, light);
             }
         }
     }
@@ -579,71 +505,56 @@ void fn_3_1683C(Arg0 *arg0, s16 off, s16 size) {
     fn_1_4E0F4();
 }
 
-#define SPEED (lbl_3_bss_A23EC.unk_11)
-#define PORT (lbl_3_bss_A23EC.unk_12)
-/* one bit of a controller's held-button word (0x14-byte pad records).
- * Accepted shortcut: PAD_BIT (the __rlwinm pad accessor of game/pad.h). Retail re-reads the port byte at each
- * button test and keeps the pad field on the base (`addi 16; lhzx`); plain `(w >> n) & 1` tests merge the reads
- * (the port needed a forced re-read), PAD_BIT matches with plain reads. */
-#define BUTTON(p, n) PAD_BIT(lbl_1_bss_9F8[p].repeat.buttons, n)
-#define CLAMP_POS(v) ((v) < 1 ? 1 : ((v) > 62 ? 62 : (v)))
-
-void fn_3_169B8(void)
-{
-    Cursor *cursor;
+/* moves the cursor with the stick and the direction buttons */
+void fn_3_169B8(void) {
+    EmblemEditor *editor;
     u8 moved;
     f32 x;
     f32 y;
-    s32 v;
-    s16 half;
-    u32 port;
+    s16 half_w;
+    s16 half_h;
 
     moved = 0;
-    cursor = (Cursor *)fn_3_14074();
-    port = PORT;
+    editor = fn_3_14074();
     lbl_3_bss_A2408++;
-    x = ((port)[lbl_1_bss_BF0]).x;
-    y = ((port)[lbl_1_bss_BF0]).y;
+    x = lbl_1_bss_BF0[WINDOW.port].x;
+    y = lbl_1_bss_BF0[WINDOW.port].y;
 
-    if ((x < -0.25f && (lbl_3_bss_A2408 % (SPEED + 6)) == 0) ||
-        (x < -0.6f && (lbl_3_bss_A2408 % (SPEED + 4)) == 0) ||
-        (x < -0.95f && (lbl_3_bss_A2408 % 4) == 0) ||
-        BUTTON(port, 0)) {
+    if ((x < -0.25f && lbl_3_bss_A2408 % (WINDOW.zoom + 6) == 0) ||
+        (x < -0.6f && lbl_3_bss_A2408 % (WINDOW.zoom + 4) == 0) ||
+        (x < -0.95f && lbl_3_bss_A2408 % 4 == 0) ||
+        PAD_BIT(PAD.repeat.buttons, 0)) {
         moved = 1;
-        v = cursor->x - 1;
-        cursor->x = CLAMP_POS(v);
+        editor->x = CLAMP(editor->x - 1, 1, 62);
 #if VERSION != VERSION_JPN
         lbl_3_bss_A23E8 = 1;
 #endif
-    } else if ((x > 0.25f && (lbl_3_bss_A2408 % (SPEED + 6)) == 0) ||
-               (x > 0.6f && (lbl_3_bss_A2408 % (SPEED + 4)) == 0) ||
-               (x > 0.95f && (lbl_3_bss_A2408 % 4) == 0) ||
-               BUTTON(PORT, 1)) {
+    } else if ((x > 0.25f && lbl_3_bss_A2408 % (WINDOW.zoom + 6) == 0) ||
+               (x > 0.6f && lbl_3_bss_A2408 % (WINDOW.zoom + 4) == 0) ||
+               (x > 0.95f && lbl_3_bss_A2408 % 4 == 0) ||
+               PAD_BIT(PAD.repeat.buttons, 1)) {
         moved = 1;
-        v = cursor->x + 1;
-        cursor->x = CLAMP_POS(v);
+        editor->x = CLAMP(editor->x + 1, 1, 62);
 #if VERSION != VERSION_JPN
         lbl_3_bss_A23E8 = 1;
 #endif
     }
 
-    if ((y > 0.25f && (lbl_3_bss_A2408 % (SPEED + 6)) == 0) ||
-        (y > 0.6f && (lbl_3_bss_A2408 % (SPEED + 4)) == 0) ||
-        (y > 0.95f && (lbl_3_bss_A2408 % 4) == 0) ||
-        BUTTON(PORT, 3)) {
+    if ((y > 0.25f && lbl_3_bss_A2408 % (WINDOW.zoom + 6) == 0) ||
+        (y > 0.6f && lbl_3_bss_A2408 % (WINDOW.zoom + 4) == 0) ||
+        (y > 0.95f && lbl_3_bss_A2408 % 4 == 0) ||
+        PAD_BIT(PAD.repeat.buttons, 3)) {
         moved = 1;
-        v = cursor->y - 1;
-        cursor->y = CLAMP_POS(v);
+        editor->y = CLAMP(editor->y - 1, 1, 62);
 #if VERSION != VERSION_JPN
         lbl_3_bss_A23E8 = 1;
 #endif
-    } else if ((y < -0.25f && (lbl_3_bss_A2408 % (SPEED + 6)) == 0) ||
-               (y < -0.6f && (lbl_3_bss_A2408 % (SPEED + 4)) == 0) ||
-               (y < -0.95f && (lbl_3_bss_A2408 % 4) == 0) ||
-               BUTTON(PORT, 2)) {
+    } else if ((y < -0.25f && lbl_3_bss_A2408 % (WINDOW.zoom + 6) == 0) ||
+               (y < -0.6f && lbl_3_bss_A2408 % (WINDOW.zoom + 4) == 0) ||
+               (y < -0.95f && lbl_3_bss_A2408 % 4 == 0) ||
+               PAD_BIT(PAD.repeat.buttons, 2)) {
         moved = 1;
-        v = cursor->y + 1;
-        cursor->y = CLAMP_POS(v);
+        editor->y = CLAMP(editor->y + 1, 1, 62);
 #if VERSION != VERSION_JPN
         lbl_3_bss_A23E8 = 1;
 #endif
@@ -653,73 +564,69 @@ void fn_3_169B8(void)
         lbl_3_bss_A2408 = 1;
     }
 
-    half = (64 / SPEED) / 2;
-    if (lbl_3_bss_A240A + half / 2 < 63 || lbl_3_bss_A240A - half / 2 > 0) {
-        lbl_3_bss_A240A = cursor->x;
+    half_w = (64 / WINDOW.zoom) / 2;
+    half_h = (64 / WINDOW.zoom) / 2;
+    if (lbl_3_bss_A240A + half_w / 2 < 63 || lbl_3_bss_A240A - half_w / 2 > 0) {
+        lbl_3_bss_A240A = editor->x;
     }
-    {
-        s32 half2 = half;
-        if (lbl_3_bss_A240C + half2 / 2 < 63 || lbl_3_bss_A240C - half2 / 2 > 0) {
-            lbl_3_bss_A240C = cursor->y;
-        }
+    if (lbl_3_bss_A240C + half_h / 2 < 63 || lbl_3_bss_A240C - half_h / 2 > 0) {
+        lbl_3_bss_A240C = editor->y;
     }
 
-    cursor->result = fn_3_19C94();
+    editor->tool = fn_3_19C94();
 }
-#undef SPEED
-#undef PORT
-#undef BUTTON
-#undef CLAMP_POS
 
+/* draws the pixel grid over the canvas */
 void fn_3_16E14(s16 x, s16 y) {
-	u16 width;
-	DrawPacket pkt;
-	u8 count;
-	u8 i;
-	static const Col4 white = {0xFFFFFFFF};
+    u16 width;
+    FontDrawPacket p;
+    u8 count;
+    u8 i;
 
-	width = 0x40 / lbl_3_bss_A23EC.unk_11;
-	count = 0x100 / width - 1;
-	pkt = *(DrawPacket *)lbl_1_rodata_26F8;
-	pkt.unk_0 = 0xC;
-	pkt.unk_30 = 5;
-	pkt.unk_C = 28.0f;
-	pkt.unk_3C = white.c;
-	for (i = 0; i < count; i++) {
-		pkt.unk_4 = (s32)((i + 1) * width + 191);
-		pkt.unk_8 = 105.0f;
-		pkt.unk_10 = 0.06f;
-		pkt.unk_14 = 10.68f;
-		fn_1_4F734((FontDrawPacket *)&pkt);
-		pkt.unk_4 = 192.0f;
-		pkt.unk_8 = (s32)((i + 1) * width + 104);
-		pkt.unk_10 = 10.68f;
-		if (i >= count >> 1 && i < (count >> 1) + 5) {
-			pkt.unk_14 = 0.04f;
-		} else {
-			pkt.unk_14 = 0.06f;
-		}
-		fn_1_4F734((FontDrawPacket *)&pkt);
-	}
+    width = 0x40 / WINDOW.zoom;
+    count = 0x100 / width - 1;
+    p = lbl_1_rodata_26F8;
+    p.image = 12;
+    p.flags = 5;
+    p.z = 28.0f;
+    p.color_add = (GXColor){0xFF, 0xFF, 0xFF, 0xFF};
+    for (i = 0; i < count; i++) {
+        p.x = (i + 1) * width + 191;
+        p.y = 105.0f;
+        p.scale_x = 0.06f;
+        p.scale_y = 10.68f;
+        fn_1_4F734(&p);
+        p.x = 192.0f;
+        p.y = (i + 1) * width + 104;
+        p.scale_x = 10.68f;
+        if (i >= count / 2 && i < count / 2 + 5) {
+            p.scale_y = 0.04f;
+        } else {
+            p.scale_y = 0.06f;
+        }
+        fn_1_4F734(&p);
+    }
 }
 
-void fn_3_16FD0(void *arg0) {
-    BorderColor color = {0, 0, 0, 0};
+/* clears the outermost pixels of a canvas */
+void fn_3_16FD0(u8 *canvas) {
+    GXColor clear = {0, 0, 0, 0};
     u32 i;
+
     for (i = 0; i < 64; i++) {
-        BorderColor top = color;
-        fn_3_14794(arg0, i, 0, &top);
-        {
-            BorderColor bottom = color;
-            fn_3_14794(arg0, i, 63, &bottom);
-        }
+        GXColor top = clear;
+        GXColor bottom;
+
+        fn_3_14794(canvas, i, 0, &top);
+        bottom = clear;
+        fn_3_14794(canvas, i, 63, &bottom);
     }
     for (i = 0; i < 64; i++) {
-        BorderColor left = color;
-        fn_3_14794(arg0, 0, i, &left);
-        {
-            BorderColor right = color;
-            fn_3_14794(arg0, 63, i, &right);
-        }
+        GXColor left = clear;
+        GXColor right;
+
+        fn_3_14794(canvas, 0, i, &left);
+        right = clear;
+        fn_3_14794(canvas, 63, i, &right);
     }
 }
