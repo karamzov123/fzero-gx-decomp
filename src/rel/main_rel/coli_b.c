@@ -4,6 +4,7 @@
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
+#include "rel/main_rel/background_curve.h"
 #include "dolphin/types.h"
 #include "dolphin/hw_regs.h"
 #include "game/vec3.h"
@@ -2250,23 +2251,14 @@ typedef struct {
 
 /* fn_1_2221C */
 typedef struct {
-    s32 type;
-    f32 time;
-    f32 value;
-    f32 tanIn;
-    f32 tanOut;
-} Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey;
-
-/* fn_1_2221C */
-typedef struct {
     u8 pad_0[0x4];
     u32 unk_4;
     u8 pad_8[0x10];
     u32 unk_18;
     u8 pad_1C[0xC];
-    Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey *unk_28;
+    BackgroundCurveKey *unk_28;
     u8 pad_2C[0x10];
-    Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey *unk_3C;
+    BackgroundCurveKey *unk_3C;
 } fn_1_2221C_Anim;
 
 /* fn_1_2221C */
@@ -4013,9 +4005,6 @@ extern void fn_1_8E084(CarTestCar *, u32 *, s32);
 extern u32 fn_1_9D260(void);
 extern void fn_1_9D420(void *, s32);
 extern void fn_1_9D77C(u32, u32);
-extern f32 fn_1_9E14C(f32, u32, u32);
-extern f32 fn_1_9E170(u32, u32, void *, f32);
-extern f32 fn_1_9E194(f32, u32, void *);
 extern u32 fn_1_A1588(void *, u32);
 extern void fn_1_A2D84(u32);
 extern void fn_1_A2DC4(u32 arg0);

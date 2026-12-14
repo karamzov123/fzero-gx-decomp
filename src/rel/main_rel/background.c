@@ -2,6 +2,7 @@
 #include "psvec_set_xyz.h"
 #include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/globals.h"
+#include "rel/main_rel/background_curve.h"
 #include "fpscr.h"
 #include "psvec.h"
 #include "ppc_intrinsics.h"
@@ -29,13 +30,6 @@ typedef struct {
 #endif
 extern Obj_1_bss_84 lbl_1_bss_84;
 
-typedef struct {
-    s32 type; /* 0: constant, 1: linear, otherwise Hermite */
-    f32 time;
-    f32 value;
-    f32 tanIn;
-    f32 tanOut;
-} BackgroundCurveKey;
 /* the background module's per-background name-match rule: type 0 prefix, 1 exact, 2 suffix; a NULL name ends a list */
 typedef struct {
     s32 type;
@@ -335,7 +329,6 @@ extern void fn_1_9D994(int);
 extern s8 fn_1_86624(void);
 extern void fn_1_9ADCC(Obj_1_data_2A7E0_At3C *, s32);
 extern void fn_1_42E74(void *object);
-extern f32 fn_1_9E170(s32 count, const BackgroundCurveKey *keys, s32 *cursor, f32 t);
 extern void lbl_8006DFE8(Fn183D28Vec3 *);
 extern s32 fn_1_79C88(EffectManager *manager, u32 *out, s32 reverse, f32 value);
 extern u32 lbl_1_bss_38460[21];
@@ -398,7 +391,6 @@ extern void fn_1_45850(void *);
 extern void fn_1_4247C(void *, void *, void *);
 extern void fn_1_426E4(void *, void *);
 extern s32 fn_1_9D93C(s32 arg0, u32 *arg1);
-extern f32 fn_1_9E14C(f32 t, s32 count, BackgroundCurveKey *keys);
 extern void fn_1_A2D84(u32 arg0);
 extern void fn_1_555D0(Sig_fn_1_555D0_Object *);
 extern void lbl_8006E0B4(f32, f32, f32);

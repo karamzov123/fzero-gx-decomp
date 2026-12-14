@@ -1317,7 +1317,12 @@ MWCC creates the argument loads, and the scheduler keeps it where nothing else d
 time last. With the time first every caller is exact, and two need it: phys.c `fn_1_E2DCC` (12 rows) and operation.c
 `fn_8_B380` (8 rows, hidden until then by two pointers to the curve table).
 
+- `fn_1_9E194` (the curve's slope) is the same case: coli.c `fn_1_1C0D0` needs the time first (2 rows), phys.c fits both.
 - When a near-miss is a few swapped argument loads before a call, change the order of the callee's parameters first.
+- It explains argument loads only. A sweep over every mixed callee and inline helper of ten marked near-misses (and over
+  pairs of them) brought none of them closer: about 1,600 variants.
+- Two inline helpers that differ only in how they read one value are one helper that takes the value as an argument
+  (interview.c `fn_17_50F0`: the table's count, read through the slot for one object and through the object for others).
 - A `(s16)` at every use of a result means the callee returns s16 and the result is an s16 local. With an s32 prototype
   MWCC needs the casts (profile.c `fn_16_1F1C`, `fn_16_23A8`, `fn_16_14D4`).
 - A loop over `(&array[1])[i]` means the first record is a member of its own (profile.c: one pilot, three partners).

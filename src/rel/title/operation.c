@@ -3,6 +3,7 @@
 #include "types.h"
 #include "game/main_rel/parts.h"
 #include "rel/main_rel/part_display.h"
+#include "rel/main_rel/background_curve.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/gx.h"
@@ -10,20 +11,6 @@
 typedef struct {
     u8 r, g, b, a;
 } OpColor;
-
-/* One key of an animation curve (fn_1_9E14C evaluates a curve at a time). */
-typedef struct {
-    s32 type;
-    f32 time;
-    f32 value;
-    f32 tanIn;
-    f32 tanOut;
-} OpCurveKey;
-
-typedef struct {
-    u32 count;
-    OpCurveKey *keys;
-} OpCurve;
 
 /* A 2D sprite of the card pages: angle, scale and position. */
 typedef struct {
@@ -192,7 +179,6 @@ extern void fn_1_5621C(f32, f32, f32, f32);
 extern void fn_1_56298(f32, f32, f32, f32);
 extern OpMachine *fn_1_86254(u32);
 extern void fn_1_985EC(void *);
-extern f32 fn_1_9E14C(f32, s32, OpCurveKey *);
 extern u32 fn_1_A1588(void *, u32);
 extern void fn_1_A2D84(u32);
 extern f32 fn_1_A6FE8(void);
@@ -1802,7 +1788,7 @@ void fn_8_9B40(void) {
 }
 
 /* Animation curves of the card pages (x, y, z, scale, and the two blend curves). */
-static OpCurveKey lbl_8_data_8CF8[17] = {
+static BackgroundCurveKey lbl_8_data_8CF8[17] = {
     {2, 0.0f, -177.00002f, 0.0f, 0.0f},
     {2, 0.2f, -184.29779f, -111.64445f, -111.64445f},
     {2, 0.266667f, -194.14139f, -180.8272f, -180.8272f},
@@ -1821,7 +1807,7 @@ static OpCurveKey lbl_8_data_8CF8[17] = {
     {2, 0.766667f, 137.99571f, 303.45953f, 303.45953f},
     {2, 1.0f, 160.00002f, 0.0f, 0.0f},
 };
-static OpCurveKey lbl_8_data_8E4C[16] = {
+static BackgroundCurveKey lbl_8_data_8E4C[16] = {
     {2, 0.0f, 138.0f, 0.0f, 0.0f},
     {2, 0.183333f, 125.271f, -216.68176f, -216.68176f},
     {2, 0.35f, 42.899998f, -856.38934f, -856.38934f},
@@ -1839,28 +1825,28 @@ static OpCurveKey lbl_8_data_8E4C[16] = {
     {2, 0.75f, 66.58791f, 298.7617f, 298.7617f},
     {2, 1.0f, 9e+01f, 0.0f, 0.0f},
 };
-static OpCurveKey lbl_8_data_8F8C[2] = {
+static BackgroundCurveKey lbl_8_data_8F8C[2] = {
     {2, 0.0f, 0.0f, 0.0f, 0.0f},
     {2, 1.0f, 0.0f, 0.0f, 0.0f},
 };
-static OpCurveKey lbl_8_data_8FB4[3] = {
+static BackgroundCurveKey lbl_8_data_8FB4[3] = {
     {2, 0.0f, 0.0f, 0.0f, 0.0f},
     {2, 0.580228f, 0.795051f, 1.0f, 1.0f},
     {2, 1.0f, 1.0f, 0.0f, 0.0f},
 };
-static OpCurveKey lbl_8_data_8FF0[3] = {
+static BackgroundCurveKey lbl_8_data_8FF0[3] = {
     {2, 0.0f, 0.5f, 0.0f, 0.0f},
     {2, 0.5f, 0.5f, 0.0f, 0.0f},
     {2, 1.0f, 0.5f, 0.0f, 0.0f},
 };
-static OpCurve lbl_8_data_902C[5] = {
+static BackgroundCurve lbl_8_data_902C[5] = {
     {17, lbl_8_data_8CF8},
     {16, lbl_8_data_8E4C},
     {2, lbl_8_data_8F8C},
     {3, lbl_8_data_8FB4},
     {3, lbl_8_data_8FF0},
 };
-static OpCurveKey lbl_8_data_9054[10] = {
+static BackgroundCurveKey lbl_8_data_9054[10] = {
     {2, 0.0f, -161.49538f, 0.0f, 0.0f},
     {2, 0.2f, -155.60663f, 82.429054f, 82.429054f},
     {2, 0.266667f, -147.56592f, 173.49886f, 173.49886f},
@@ -1872,7 +1858,7 @@ static OpCurveKey lbl_8_data_9054[10] = {
     {2, 0.716667f, 126.328926f, 330.98026f, 330.98026f},
     {2, 1.0f, 160.1824f, 0.0f, 0.0f},
 };
-static OpCurveKey lbl_8_data_911C[9] = {
+static BackgroundCurveKey lbl_8_data_911C[9] = {
     {2, 0.0f, 90.093445f, 0.0f, 0.0f},
     {2, 0.216667f, 73.16291f, -205.13216f, -205.13216f},
     {2, 0.283333f, 56.18966f, -297.7627f, -297.7627f},
@@ -1883,28 +1869,28 @@ static OpCurveKey lbl_8_data_911C[9] = {
     {2, 0.7f, 73.69887f, 162.1952f, 162.1952f},
     {2, 1.0f, 91.408676f, 0.0f, 0.0f},
 };
-static OpCurveKey lbl_8_data_91D0[2] = {
+static BackgroundCurveKey lbl_8_data_91D0[2] = {
     {2, 0.0f, 0.0f, 0.0f, 0.0f},
     {2, 1.0f, 0.0f, 0.0f, 0.0f},
 };
-static OpCurveKey lbl_8_data_91F8[3] = {
+static BackgroundCurveKey lbl_8_data_91F8[3] = {
     {2, 0.0f, 0.0f, 0.0f, 0.0f},
     {2, 0.649339f, 0.858503f, 1.0f, 1.0f},
     {2, 1.0f, 1.0f, 0.0f, 0.0f},
 };
-static OpCurveKey lbl_8_data_9234[3] = {
+static BackgroundCurveKey lbl_8_data_9234[3] = {
     {2, 0.0f, 0.5f, 0.0f, 0.0f},
     {2, 0.5f, 0.5f, 0.0f, 0.0f},
     {2, 1.0f, 0.5f, 0.0f, 0.0f},
 };
-static OpCurve lbl_8_data_9270[5] = {
+static BackgroundCurve lbl_8_data_9270[5] = {
     {10, lbl_8_data_9054},
     {9, lbl_8_data_911C},
     {2, lbl_8_data_91D0},
     {3, lbl_8_data_91F8},
     {3, lbl_8_data_9234},
 };
-static OpCurveKey lbl_8_data_9298[15] = {
+static BackgroundCurveKey lbl_8_data_9298[15] = {
     {2, 0.0f, -71.0f, 0.0f, 0.0f},
     {2, 0.216667f, -88.80731f, -272.35635f, -272.35635f},
     {2, 0.283333f, -113.4f, -470.6827f, -470.6827f},
@@ -1921,7 +1907,7 @@ static OpCurveKey lbl_8_data_9298[15] = {
     {2, 0.766667f, 141.97197f, 262.5364f, 262.5364f},
     {2, 1.0f, 160.00002f, 0.0f, 0.0f},
 };
-static OpCurveKey lbl_8_data_93C4[17] = {
+static BackgroundCurveKey lbl_8_data_93C4[17] = {
     {2, 0.0f, 9e+01f, 0.0f, 0.0f},
     {2, 0.216667f, 76.83815f, -203.32216f, -203.32216f},
     {2, 0.316667f, 43.453022f, -502.0282f, -502.0282f},
@@ -1940,21 +1926,21 @@ static OpCurveKey lbl_8_data_93C4[17] = {
     {2, 0.716667f, 53.875824f, 419.70862f, 419.70862f},
     {2, 1.0f, 9e+01f, 0.0f, 0.0f},
 };
-static OpCurveKey lbl_8_data_9518[2] = {
+static BackgroundCurveKey lbl_8_data_9518[2] = {
     {2, 0.0f, 0.0f, 0.0f, 0.0f},
     {2, 1.0f, 0.0f, 0.0f, 0.0f},
 };
-static OpCurveKey lbl_8_data_9540[3] = {
+static BackgroundCurveKey lbl_8_data_9540[3] = {
     {2, 0.0f, 0.0f, 0.0f, 0.0f},
     {2, 0.5f, 0.717514f, 1.33686f, 1.33686f},
     {2, 1.0f, 1.0f, 0.0f, 0.0f},
 };
-static OpCurveKey lbl_8_data_957C[3] = {
+static BackgroundCurveKey lbl_8_data_957C[3] = {
     {2, 0.0f, 0.5f, 0.0f, 0.0f},
     {2, 0.5f, 0.5f, 0.0f, 0.0f},
     {2, 1.0f, 0.5f, 0.0f, 0.0f},
 };
-static OpCurve lbl_8_data_95B8[5] = {
+static BackgroundCurve lbl_8_data_95B8[5] = {
     {15, lbl_8_data_9298},
     {17, lbl_8_data_93C4},
     {2, lbl_8_data_9518},

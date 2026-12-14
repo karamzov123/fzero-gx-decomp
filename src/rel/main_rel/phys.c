@@ -2,6 +2,7 @@
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
 #include "types.h"
 #include "rel/main_rel/globals.h"
+#include "rel/main_rel/background_curve.h"
 #include "game/pad.h"
 #include "rel/main_rel/phys.h"
 #include "psvec.h"
@@ -159,8 +160,6 @@ extern void fn_1_E5840(void *base, const void *value);
 extern void lbl_8006E1C0(void *, void *);
 extern void fn_8006E978(f32 *arg0, Vec3 *arg1, Vec3 *arg2);
 extern void mathutil_mtxA_from_quat(void *);
-extern f32 fn_1_9E14C(f32, s32, u32);
-extern f32 fn_1_9E194(u32, void *, f32);
 extern void fn_1_A5594(u32 arg0, Vec3 *pos);
 extern CarBody *fn_1_86254(s32 index);
 extern void lbl_8006E0B4(f32, f32, f32);
@@ -1092,7 +1091,7 @@ static inline f32 phys_vec_distance_sq(Vec3 *a, Vec3 *b) {
 }
 
 void fn_1_DE9C4(PhysObj *arg0) {
-    s32 *v2 = arg0->unk_160;
+    BackgroundCurve *v2 = arg0->unk_160;
     f32 v12;
     f32 v16;
     f32 v17;
@@ -1107,10 +1106,10 @@ void fn_1_DE9C4(PhysObj *arg0) {
     mathutil_mtxA_rotate_z((182.04444885253906f * arg0->unk_168->z));
     mathutil_mtxA_rotate_y((182.04444885253906f * arg0->unk_168->y));
     mathutil_mtxA_rotate_x((182.04444885253906f * arg0->unk_168->x));
-    lbl_8006E0B4(fn_1_9E14C(v4, v2[6], v2[7]), fn_1_9E14C(v4, v2[8], v2[9]), fn_1_9E14C(v4, v2[10], v2[11]));
-    mathutil_mtxA_rotate_z((182.04444885253906f * fn_1_9E14C(v4, v2[4], v2[5])));
-    mathutil_mtxA_rotate_y((182.04444885253906f * fn_1_9E14C(v4, v2[2], v2[3])));
-    mathutil_mtxA_rotate_x((182.04444885253906f * fn_1_9E14C(v4, v2[0], v2[1])));
+    lbl_8006E0B4(fn_1_9E14C(v4, v2[3].count, v2[3].keys), fn_1_9E14C(v4, v2[4].count, v2[4].keys), fn_1_9E14C(v4, v2[5].count, v2[5].keys));
+    mathutil_mtxA_rotate_z((182.04444885253906f * fn_1_9E14C(v4, v2[2].count, v2[2].keys)));
+    mathutil_mtxA_rotate_y((182.04444885253906f * fn_1_9E14C(v4, v2[1].count, v2[1].keys)));
+    mathutil_mtxA_rotate_x((182.04444885253906f * fn_1_9E14C(v4, v2[0].count, v2[0].keys)));
     psvec_set(&arg0->unk_54, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     fn_8006F6A8(&loc_8);
     arg0->unk_78.x = 9.58738019107841e-05f * loc_8.angle_y;
@@ -1120,8 +1119,8 @@ void fn_1_DE9C4(PhysObj *arg0) {
     if ((arg0->unk_138 & 8192) == 0) arg0->unk_15C++;
     if (lbl_1_bss_960 == 9 && arg0->unk_A == 2) {
         next = arg0->unk_15C / 60.0f;
-        v16 = fn_1_9E194(v2[8], (void *)v2[9], v4);
-        v17 = fn_1_9E194(v2[8], (void *)v2[9], next);
+        v16 = fn_1_9E194(v4, v2[4].count, v2[4].keys);
+        v17 = fn_1_9E194(next, v2[4].count, v2[4].keys);
         if (v16 < v17) {
             t19 = fn_1_86254(0);
             v19 = phys_vec_distance_sq(&((CarBody *)t19)->pos, &arg0->unk_54);
@@ -2824,7 +2823,7 @@ typedef struct {
     u8 unk_2;
     u8 unk_3;
     Vec3 unk_4;
-    s32 *unk_10;
+    BackgroundCurve *unk_10;
     Vec3 unk_14;
     Vec3 unk_20;
     Vec3 unk_2C;
@@ -2841,7 +2840,7 @@ void fn_1_E2DCC(void) {
     Record24 *rec;
     Record38 *story;
     PhysObj *obj;
-    s32 *curves;
+    BackgroundCurve *curves;
     s16 n;
     s16 counts[6];
 
@@ -2901,11 +2900,11 @@ void fn_1_E2DCC(void) {
                 mathutil_mtxA_rotate_z(182.04444885253906f * story->unk_20.z);
                 mathutil_mtxA_rotate_y(182.04444885253906f * story->unk_20.y);
                 mathutil_mtxA_rotate_x(182.04444885253906f * story->unk_20.x);
-                lbl_8006E0B4(fn_1_9E14C(0.0f, curves[6], curves[7]), fn_1_9E14C(0.0f, curves[8], curves[9]),
-                             fn_1_9E14C(0.0f, curves[10], curves[11]));
-                mathutil_mtxA_rotate_z(182.04444885253906f * fn_1_9E14C(0.0f, curves[4], curves[5]));
-                mathutil_mtxA_rotate_y(182.04444885253906f * fn_1_9E14C(0.0f, curves[2], curves[3]));
-                mathutil_mtxA_rotate_x(182.04444885253906f * fn_1_9E14C(0.0f, curves[0], curves[1]));
+                lbl_8006E0B4(fn_1_9E14C(0.0f, curves[3].count, curves[3].keys), fn_1_9E14C(0.0f, curves[4].count, curves[4].keys),
+                             fn_1_9E14C(0.0f, curves[5].count, curves[5].keys));
+                mathutil_mtxA_rotate_z(182.04444885253906f * fn_1_9E14C(0.0f, curves[2].count, curves[2].keys));
+                mathutil_mtxA_rotate_y(182.04444885253906f * fn_1_9E14C(0.0f, curves[1].count, curves[1].keys));
+                mathutil_mtxA_rotate_x(182.04444885253906f * fn_1_9E14C(0.0f, curves[0].count, curves[0].keys));
                 obj->unk_F4.x = story->unk_14.x * story->unk_4.x;
                 obj->unk_F4.y = story->unk_14.y * story->unk_4.y;
                 obj->unk_F4.z = story->unk_14.z * story->unk_4.z;

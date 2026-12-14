@@ -5,6 +5,7 @@
 #include "version.h"
 #include "dolphin/types.h"
 #include "rel/main_rel/globals.h"
+#include "rel/main_rel/background_curve.h"
 #include "rel/main_rel/screen_effect.h"
 #include "rel/main_rel/data/lbl_1_data_1DEF0.h"
 #include "rel/main_rel/car.h"
@@ -305,11 +306,6 @@ typedef struct {
     void *entries;
 } EffectTable;
 
-typedef struct fn_1_7AA50_Key {
-    u32 unk_0;
-    f32 time;
-    u8 pad_8[0xC];
-} fn_1_7AA50_Key;
 
 typedef struct fn_1_7AA50_Fx {
     u32 unk_0;
@@ -447,7 +443,6 @@ extern void lbl_8006D758(void);
 extern void lbl_8006DB74(void *);
 extern void lbl_8006E0C8(void *);
 extern void fn_1_7E8F4(void);
-extern f32 fn_1_9E14C(f32, void *, u32);
 extern void lbl_8006D7DC(void *);
 extern u32 lbl_1_bss_38460[21];
 extern u8 lbl_1_bss_384B4;
@@ -1748,14 +1743,9 @@ void *fn_1_7A67C(EffectTable *table) {
 }
 
 
-typedef struct fn_1_7A6B4_Curve {
-    void *keys;
-    u32 count;
-} fn_1_7A6B4_Curve;
-
 typedef struct fn_1_7A6B4_Anim {
-    fn_1_7A6B4_Curve rot[3];
-    fn_1_7A6B4_Curve pos[3];
+    BackgroundCurve rot[3];
+    BackgroundCurve pos[3];
 } fn_1_7A6B4_Anim;
 
 typedef struct fn_1_7A6B4_Source {
@@ -1801,29 +1791,29 @@ void fn_1_7A6B4(void) {
                 t += src->start;
             }
             t /= 60.0f;
-            if (anim->rot[0].count != 0) {
+            if (anim->rot[0].keys != 0) {
                 dst->unk_26 = dst->unk_20;
-                dst->unk_20 = 182.044449f * fn_1_9E14C(t, anim->rot[0].keys, anim->rot[0].count);
+                dst->unk_20 = 182.044449f * fn_1_9E14C(t, anim->rot[0].count, anim->rot[0].keys);
             }
-            if (anim->rot[1].count != 0) {
+            if (anim->rot[1].keys != 0) {
                 dst->unk_28 = dst->unk_22;
-                dst->unk_22 = 182.044449f * fn_1_9E14C(t, anim->rot[1].keys, anim->rot[1].count);
+                dst->unk_22 = 182.044449f * fn_1_9E14C(t, anim->rot[1].count, anim->rot[1].keys);
             }
-            if (anim->rot[2].count != 0) {
+            if (anim->rot[2].keys != 0) {
                 dst->unk_2A = dst->unk_24;
-                dst->unk_24 = 182.044449f * fn_1_9E14C(t, anim->rot[2].keys, anim->rot[2].count);
+                dst->unk_24 = 182.044449f * fn_1_9E14C(t, anim->rot[2].count, anim->rot[2].keys);
             }
-            if (anim->pos[0].count != 0) {
+            if (anim->pos[0].keys != 0) {
                 dst->unk_14 = dst->unk_8 - src->base_x;
-                dst->unk_8 = fn_1_9E14C(t, anim->pos[0].keys, anim->pos[0].count);
+                dst->unk_8 = fn_1_9E14C(t, anim->pos[0].count, anim->pos[0].keys);
             }
-            if (anim->pos[1].count != 0) {
+            if (anim->pos[1].keys != 0) {
                 dst->unk_18 = dst->unk_C - src->base_y;
-                dst->unk_C = fn_1_9E14C(t, anim->pos[1].keys, anim->pos[1].count);
+                dst->unk_C = fn_1_9E14C(t, anim->pos[1].count, anim->pos[1].keys);
             }
-            if (anim->pos[2].count != 0) {
+            if (anim->pos[2].keys != 0) {
                 dst->unk_1C = dst->unk_10 - src->base_z;
-                dst->unk_10 = fn_1_9E14C(t, anim->pos[2].keys, anim->pos[2].count);
+                dst->unk_10 = fn_1_9E14C(t, anim->pos[2].count, anim->pos[2].keys);
             }
             lbl_8006D7DC(&dst->unk_8);
             mathutil_mtxA_rotate_z(dst->unk_24);
@@ -1886,21 +1876,17 @@ void fn_1_7A9B8(void) {
 
 
 
-typedef struct fn_1_7AA50_Curve {
-    u32 count;
-    fn_1_7AA50_Key *keys;
-} fn_1_7AA50_Curve;
 
 
 
 void fn_1_7AA50(f32 time) {
-    fn_1_7AA50_Curve *c;
+    BackgroundCurve *c;
     f32 hi;
     f32 lo;
     f32 t;
     f32 len;
 
-    c = (fn_1_7AA50_Curve *)lbl_1_bss_3BE0->unk_80;
+    c = (BackgroundCurve *)lbl_1_bss_3BE0->unk_80;
     lo = lbl_1_data_4;
     hi = 0.0f;
     if (lo > c[0].keys[0].time) {
@@ -1940,11 +1926,11 @@ void fn_1_7AA50(f32 time) {
     t -= (len * fpscr_floor(t / len));
     t += lo;
     t /= 60.0f;
-    lbl_1_bss_6D758.unk_4 = fn_1_9E14C(t, (void *)c[0].count, (s32)c[0].keys);
-    lbl_1_bss_6D758.unk_8 = fn_1_9E14C(t, (void *)c[1].count, (s32)c[1].keys);
-    lbl_1_bss_6D758.unk_C = 255.0f * fn_1_9E14C(t, (void *)c[2].count, (s32)c[2].keys);
-    lbl_1_bss_6D758.unk_D = 255.0f * fn_1_9E14C(t, (void *)c[3].count, (s32)c[3].keys);
-    lbl_1_bss_6D758.unk_E = 255.0f * fn_1_9E14C(t, (void *)c[4].count, (s32)c[4].keys);
+    lbl_1_bss_6D758.unk_4 = fn_1_9E14C(t, c[0].count, c[0].keys);
+    lbl_1_bss_6D758.unk_8 = fn_1_9E14C(t, c[1].count, c[1].keys);
+    lbl_1_bss_6D758.unk_C = 255.0f * fn_1_9E14C(t, c[2].count, c[2].keys);
+    lbl_1_bss_6D758.unk_D = 255.0f * fn_1_9E14C(t, c[3].count, c[3].keys);
+    lbl_1_bss_6D758.unk_E = 255.0f * fn_1_9E14C(t, c[4].count, c[4].keys);
 }
 
 

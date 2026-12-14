@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_BACKGROUND_H
 
 #include "types.h"
+#include "rel/main_rel/background_curve.h"
 #include "rel/main_rel/globals.h"
 
 typedef struct {
@@ -16,14 +17,6 @@ typedef struct {
 } BackgroundQuad;
 
 void fn_1_9EDE8(BackgroundQuad *quad);
-
-typedef struct {
-    s32 type; /* 0: constant, 1: linear, otherwise Hermite */
-    f32 time;
-    f32 value;
-    f32 tanIn;
-    f32 tanOut;
-} BackgroundCurveKey;
 
 f32 fn_1_9DDA8(s32 count, BackgroundCurveKey *keys, s32 derivative, f32 t);
 f32 fn_1_9DFB8(s32 count, const BackgroundCurveKey *keys, s32 *cursor, s32 derivative, f32 t);
