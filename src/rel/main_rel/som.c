@@ -263,3 +263,12 @@ u8 fn_1_1361C(void *a, void *b_ptr) {
 void fn_1_1383C(void) {
     lbl_1_bss_3BBC = 1;
 }
+
+/* MWCC emits .bss objects defined after code in reverse definition order. */
+#include "rel/main_rel/live_camera.h"
+u32 lbl_1_bss_3BBC __attribute__((aligned(4)));
+Obj_1_bss_3B30 lbl_1_bss_3B30 __attribute__((aligned(16)));
+u32 lbl_1_bss_3B2C;
+u32 lbl_1_bss_3B28;
+u8 lbl_1_bss_1810[8984] __attribute__((aligned(16)));
+u8 lbl_1_bss_1800[0x10] __attribute__((aligned(32)));

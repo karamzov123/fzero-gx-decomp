@@ -250,6 +250,8 @@ rel/main_rel/reset.c:
 
 rel/main_rel/relocation.c:
 	.text       start:0x000A5C98 end:0x000A5D88 align:4
+	.data       start:0x00033FF0 end:0x000341B8 align:8
+	.bss        start:0x0006F5C0 end:0x0006F5F0 align:32
 
 rel/main_rel/accessory_b.c:
 	.text       start:0x00128F10 end:0x0012A290 align:4
@@ -439,6 +441,7 @@ rel/main_rel/load.c:
 rel/main_rel/som.c:
 	.text       start:0x0001304C end:0x0001384C align:4
 	.data       start:0x00005180 end:0x00005190 align:8
+	.bss        start:0x00001800 end:0x00003BC0 align:32
 
 rel/main_rel/stcoli.c:
 	.text       start:0x0001384C end:0x00014F04 align:4
@@ -459,23 +462,11 @@ rel/main_rel/data/lbl_1_bss_7AC40.c:
 rel/main_rel/data/lbl_1_bss_8CA28.c:
 	.bss        start:0x0008CA28 end:0x0008CA40 align:8
 
-rel/main_rel/data/lbl_1_bss_1800.c:
-	.bss        start:0x00001800 end:0x00003B28 align:32
-
-rel/main_rel/data/lbl_1_bss_3B28.c:
-	.bss        start:0x00003B28 end:0x00003B30 align:8
-
-rel/main_rel/data/lbl_1_bss_3B30.c:
-	.bss        start:0x00003B30 end:0x00003BC0 align:16
-
 rel/main_rel/data/lbl_1_bss_3BC0.c:
 	.bss        start:0x00003BC0 end:0x00003BE0 align:32
 
 rel/main_rel/data/lbl_1_bss_6F520.c:
 	.bss        start:0x0006F520 end:0x0006F5C0 align:32
-
-rel/main_rel/data/lbl_1_bss_6F5C0.c:
-	.bss        start:0x0006F5C0 end:0x0006F5F0 align:32
 
 rel/main_rel/bg_san.c:
 	.text       start:0x000D720C end:0x000DA7B8 align:4
@@ -522,9 +513,6 @@ rel/main_rel/bg_tow.c:
 rel/main_rel/data/lbl_1_data_3D288.c:
 	.data       start:0x0003D288 end:0x0003D290 align:8
 
-rel/main_rel/data/lbl_1_data_33FF0.c:
-	.data       start:0x00033FF0 end:0x000341B8 align:8
-
 rel/main_rel/avline.c:
 	.text       start:0x00057714 end:0x000584AC align:4
 	.data       start:0x0001C670 end:0x0001C698 align:8
@@ -559,6 +547,7 @@ rel/main_rel/prog_b.c:
 rel/main_rel/ptclput.c:
 	.text       start:0x0009F7DC end:0x0009FE74 align:4
 	.rodata     start:0x000042D8 end:0x000042E0 align:8
+	.data       start:0x0002CD20 end:0x0002CD30 align:8
 	.bss        start:0x0006EA88 end:0x0006EA98 align:8
 
 rel/main_rel/data/lbl_1_data_2CF8.c:
@@ -578,9 +567,6 @@ rel/main_rel/data/lbl_1_data_19FB8.c:
 
 rel/main_rel/data/lbl_1_data_27E20.c:
 	.data       start:0x00027E20 end:0x0002A0C0 align:8
-
-rel/main_rel/data/lbl_1_data_2CD20.c:
-	.data       start:0x0002CD20 end:0x0002CD30 align:8
 
 rel/main_rel/data/lbl_1_data_40F58.c:
 	.data       start:0x00040F58 end:0x000414D8 align:8

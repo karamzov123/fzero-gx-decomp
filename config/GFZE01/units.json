@@ -10336,42 +10336,6 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_bss_1800.c",
-    "symbols": [
-      "lbl_1_bss_1800",
-      "lbl_1_bss_1810"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_bss_3B28.c",
-    "symbols": [
-      "lbl_1_bss_3B28",
-      "lbl_1_bss_3B2C"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_bss_3B30.c",
-    "symbols": [
-      "lbl_1_bss_3B30",
-      "lbl_1_bss_3BBC"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
     "source": "rel/main_rel/data/lbl_1_bss_3BC0.c",
     "symbols": [
       "lbl_1_bss_3BC0"
@@ -10445,18 +10409,6 @@
       "lbl_1_bss_6F520",
       "lbl_1_bss_6F524",
       "lbl_1_bss_6F59C"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_bss_6F5C0.c",
-    "symbols": [
-      "lbl_1_bss_6F5C0",
-      "lbl_1_bss_6F5C4"
     ],
     "status": "matching",
     "data": true,
@@ -11263,17 +11215,6 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_data_2CD20.c",
-    "symbols": [
-      "lbl_1_data_2CD20"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
     "source": "rel/main_rel/data/lbl_1_data_40F58.c",
     "symbols": [
       "lbl_1_data_40F58",
@@ -11421,19 +11362,6 @@
       "lbl_1_data_46528",
       "lbl_1_data_476D4",
       "lbl_1_data_48878"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_data_33FF0.c",
-    "symbols": [
-      "lbl_1_data_33FF0",
-      "lbl_1_data_34140",
-      "lbl_1_data_34194"
     ],
     "status": "matching",
     "data": true,
