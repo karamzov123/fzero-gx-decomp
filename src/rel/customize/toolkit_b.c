@@ -6,7 +6,7 @@
 #include "game/pad.h"
 #include "game/vec3.h"
 #include "rel/customize/toolkit_render.h"
-#include "rel/customize/data/lbl_3_data_4648.h"
+#include "rel/customize/customize_messages.h"
 #include "rel/main_rel/burner.h"
 #include "rel/main_rel/car_name.h"
 #include "rel/main_rel/globals.h"

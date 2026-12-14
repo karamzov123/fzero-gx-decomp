@@ -30,7 +30,7 @@ typedef struct fn_12_27C58_SJInterface fn_12_27C58_SJInterface;
 typedef struct fn_12_27C58_SfdMpvPictureUserData fn_12_27C58_SfdMpvPictureUserData;
 typedef struct fn_12_27C58_SfdTransportSetup fn_12_27C58_SfdTransportSetup;
 #include "sofdec/sj.h"
-#include "rel/movie_module/data/lbl_12_rodata_A18.h"
+extern void (*const lbl_12_rodata_A18[14])(void);
 
 typedef struct fn_12_270AC_MovieObject {
     u8 pad_0038[0x38];
@@ -1155,7 +1155,7 @@ extern s32 fn_12_D0B8(s32 id, void *buf);
 extern void *memset(void *dst, int c, u32 n);
 extern u32 fn_12_2A85C(u32);
 
-#include "rel/movie_module/data/lbl_12_rodata_BD8.h"
+extern void (*const lbl_12_rodata_BD8[14])(void);
 
 extern const SfdDropFrameTiming lbl_12_rodata_C34;
 extern const SfdDropFrameTiming lbl_12_rodata_C54;
@@ -1816,7 +1816,7 @@ typedef struct b_fn_12_28CC4_SJInterface {
 struct b_fn_12_28CC4_SJ {
     const b_fn_12_28CC4_SJInterface *interface;
 };
-#include "rel/movie_module/data/lbl_12_rodata_A18.h"
+extern void (*const lbl_12_rodata_A18[14])(void);
 
 /* sfmpv_DecodeOneUnit (CRI Sofdec, sfd_mpv.c), GX version. */
 
@@ -4402,7 +4402,7 @@ int fn_12_267C0(fn_12_267C0_2_MovieObject *self) {
     return 0;
 }
 
-const Data_lbl_12_rodata_BD8 lbl_12_rodata_BD8 = {
+void (*const lbl_12_rodata_BD8[14])(void) = {
     (void (*)(void))fn_12_2A34C,
     (void (*)(void))fn_12_2A328,
     (void (*)(void))fn_12_2A308,

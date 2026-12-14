@@ -8,8 +8,7 @@
 #include "rel/main_rel/car_name.h"
 #include "rel/main_rel/selection_text.h"
 #include "rel/profile/profile_state.h"
-#include "rel/profile/data/lbl_16_bss_B0B8.h"
-#include "rel/profile/data/lbl_16_bss_860C0.h"
+#include "rel/profile/profile_shared.h"
 
 /* one 0x64-byte record per player panel, set up by fn_1_8CED0 */
 typedef struct {

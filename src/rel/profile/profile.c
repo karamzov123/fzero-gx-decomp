@@ -6,8 +6,8 @@
 #include "font.h"
 #include "rel/profile/profile_state.h"
 #include "rel/profile/profile_modes.h"
-#include "rel/profile/data/lbl_16_bss_B0B8.h"
-#include "rel/profile/data/lbl_16_bss_860C0.h"
+#include "rel/profile/profile_shared.h"
+#include "rel/profile/profile_shared.h"
 
 /* one 0x64-byte record per player panel, set up by fn_1_8CED0 */
 typedef struct {
@@ -3940,7 +3940,7 @@ char lbl_16_data_82D34[8] = "RobExec";
 
 #include "types.h"
 #include "rel/profile/profile_state.h"
-#include "rel/profile/data/task_managers.h"
+#include "rel/profile/profile_shared.h"
 extern s32 lbl_16_bss_21C;
 extern s16 lbl_16_bss_B060[41];
 extern s16 lbl_16_bss_B0B2;
@@ -4081,7 +4081,7 @@ void fn_16_96C(void) {
 
 /* --- rel/profile/fn_16_9EC.c --- */
 
-#include "rel/profile/data/task_managers.h"
+#include "rel/profile/profile_shared.h"
 extern void fn_1_3CC4(void);
 extern void fn_1_407C(void);
 
@@ -4331,7 +4331,7 @@ s16 fn_16_E20(void) {
 
 #include "rel/profile/profile_modes.h"
 #include "types.h"
-#include "rel/profile/data/lbl_16_bss_B0B8.h"
+#include "rel/profile/profile_shared.h"
 #include "rel/profile/profile_state.h"
 
 struct Panel { u8 pad0[0xA8]; f32 depth; };
@@ -4658,7 +4658,7 @@ void fn_16_14D4(void) {
 #include "rel/profile/profile_state.h"
 
 extern GamePad lbl_1_bss_9F8[4];
-#include "rel/profile/data/task_managers.h"
+#include "rel/profile/profile_shared.h"
 #include "rel/profile/profile_modes.h"
 void fn_16_18CC(void);
 s16 fn_16_1A24(void);
@@ -4682,7 +4682,7 @@ extern void fn_1_4A00(s32 enabled, u8 mode, void *value);
 /* save handles after the profile text data; retail addresses them off one base (data_0 + 0x80000) */
 
 
-#include "rel/profile/data/task_managers.h"
+#include "rel/profile/profile_shared.h"
 
 #include "rel/main_rel/task_manager.h"
 extern void fn_1_8F494(void *);
@@ -5030,7 +5030,7 @@ s16 fn_16_24FC(void) {
 
 /* --- rel/profile/fn_16_2528.c --- */
 
-#include "rel/profile/data/lbl_16_bss_860C0.h"
+#include "rel/profile/profile_shared.h"
 extern void fn_80074188(u32 left, u32 top, u32 width, u32 height);
 
 void fn_16_2528(void) {

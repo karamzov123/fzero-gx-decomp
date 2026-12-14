@@ -137,7 +137,7 @@ extern Obj_3_bss_20854 lbl_3_bss_20854;
 // lbl_3_bss_18: .bss size 0x8, 3 refs from toolkit.c
 extern s16 lbl_3_bss_18;
 
-#include "rel/customize/data/lbl_3_data_4648.h"
+#include "rel/customize/customize_messages.h"
 
 // lbl_3_data_4B84: .data size 0x14, 3 refs from toolkit.c (own data block)
 extern u8 lbl_3_data_4B84[0x14];
