@@ -1345,3 +1345,16 @@ if GX's own bytes ask for it.
   and leaves no instruction. In a function with many long-lived locals that alone can change which local gets which
   saved register (bg_win_c.c `fn_1_15C6C0`, 123 rows). Declare the function and call it plainly before anything else.
   Do not keep a variable that two unrelated blocks share only because a pragma needed it.
+
+## Two more levers from the near-miss pass (2026-12-13, lane n28, GC/1.3.2 and GC/2.5)
+
+- `char *p = buf;` with `buf` a local array is folded to `addi r3,r1,off` at each use only inside one basic block. Any
+  block boundary between the definition and the use keeps `p` in a register, even when the branch that made the boundary is
+  deleted later: `if (c) goto next; next:`, `while (1) { ...; break; }` and a one-iteration `for` all do it and leave no
+  instruction. `do { } while (0)`, `if (1)`, an empty `if (c) { }` and inline functions do not. That is what retail shows in
+  sel_static_disp.c `fn_1_13EA9C`; the control flow that was there is unknown, so its pragma stays marked.
+- Look for `extern` declarations inside functions that disagree with the definition. sasnd_voice.c declared `fn_8005D258` as
+  `s32 (..., u32, ...)` in two callers and defined it as `s16 (..., u8, ...)`; with the one true prototype the callers also
+  need no `(s16)` re-assignment of the result.
+- Spill choice, GC/1.3.2: copies merged before colouring still count as neighbours. A callee whose result is assigned
+  without a conversion gives each value live across the call one more of them than a callee whose result needs `extsh`.
