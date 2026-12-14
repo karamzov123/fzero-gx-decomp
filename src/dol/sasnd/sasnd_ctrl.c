@@ -34,11 +34,34 @@ s32 fn_80063EF4(u8 index, s8 positive, s8 negative) {
     return (value * factor) >> 6;
 }
 
-static inline void SndSlotEvent(u16 event, u8 k, u8 channel, s8 delta) {
-    s8 offset;
+/* A slot's volume on a channel: the channel's level plus its offset from 0x40, kept in 0..0x7F. */
+static inline s16 SndMixVolume(u8 k, u8 channel) {
+    s8 offset = 0;
     u8 level;
-    SndSplit *split;
     s16 sum;
+
+    if ((s8)lbl_801A6C80->slot[k].unk_1 & 2) {
+        level = lbl_801A6C80->mix[channel].unk_B;
+        if (lbl_801A6C80->mix[channel].unk_D != 0x40) {
+            offset = ((s8)lbl_801A6C80->mix[channel].unk_D - 0x40) * 2;
+        }
+    } else {
+        level = lbl_801A6C80->mix[channel].unk_A;
+        if (lbl_801A6C80->mix[channel].unk_C != 0x40) {
+            offset = ((s8)lbl_801A6C80->mix[channel].unk_C - 0x40) * 2;
+        }
+    }
+    sum = (s8)level + offset;
+    if (sum < 0) {
+        return 0;
+    } else if (sum > 0x7F) {
+        return 0x7F;
+    }
+    return sum;
+}
+
+static inline void SndSlotEvent(u16 event, u8 k, u8 channel, s8 delta) {
+    SndSplit *split;
 
     switch (event) {
     case 1:
@@ -57,25 +80,7 @@ static inline void SndSlotEvent(u16 event, u8 k, u8 channel, s8 delta) {
         lbl_801A6C80->slot[k].unk_F = split->unk_E;
         break;
     case 0xA004:
-        offset = 0;
-        if ((s8)lbl_801A6C80->slot[k].unk_1 & 2) {
-            level = (s8)lbl_801A6C80->mix[channel].unk_B;
-            if (lbl_801A6C80->mix[channel].unk_D != 0x40) {
-                offset = ((s8)lbl_801A6C80->mix[channel].unk_D - 0x40) * 2;
-            }
-        } else {
-            level = (s8)lbl_801A6C80->mix[channel].unk_A;
-            if (lbl_801A6C80->mix[channel].unk_C != 0x40) {
-                offset = ((s8)lbl_801A6C80->mix[channel].unk_C - 0x40) * 2;
-            }
-        }
-        sum = (s8)level + offset;
-        if (sum < 0) {
-            sum = 0;
-        } else if (sum > 0x7F) {
-            sum = 0x7F;
-        }
-        lbl_801A6C80->slot[k].unk_10 = sum;
+        lbl_801A6C80->slot[k].unk_10 = SndMixVolume(k, channel);
         break;
     case 0xA007:
         if ((s8)lbl_801A6C80->slot[k].unk_1 & 1) {
@@ -583,35 +588,6 @@ void fn_80064E84(u8 channel, u8 index) {
     } else {
         lbl_801A6C80->slot[index].seq = 0;
     }
-}
-
-/* A slot's volume on a channel: the channel's level plus its offset from 0x40, kept in 0..0x7F. SndSlotEvent
- * computes the same value for event 0xA004.
- * REVIEW NOTE: that this was a function of its own is inferred. Written out in fn_80064FDC, its level byte gets
- * another register. */
-static inline u8 SndMixVolume(u8 k, u8 channel) {
-    s8 offset = 0;
-    u8 level;
-    s16 sum;
-
-    if (lbl_801A6C80->slot[k].unk_1 & 2) {
-        level = lbl_801A6C80->mix[channel].unk_B;
-        if (lbl_801A6C80->mix[channel].unk_D != 0x40) {
-            offset = ((s8)lbl_801A6C80->mix[channel].unk_D - 0x40) * 2;
-        }
-    } else {
-        level = lbl_801A6C80->mix[channel].unk_A;
-        if (lbl_801A6C80->mix[channel].unk_C != 0x40) {
-            offset = ((s8)lbl_801A6C80->mix[channel].unk_C - 0x40) * 2;
-        }
-    }
-    sum = (s8)level + offset;
-    if (sum < 0) {
-        sum = 0;
-    } else if (sum > 0x7F) {
-        sum = 0x7F;
-    }
-    return sum;
 }
 
 void fn_80064FDC(u8 arg0, u8 *arg1) {
