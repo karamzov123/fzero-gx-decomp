@@ -22,7 +22,17 @@
  *   game/pad.h) and the state flags in the three name_entry.c files. There, a signed cast instead leaves 145 to
  *   512 differing rows.
  * Most flag words in retail use a plain `flags & MASK`. Use this macro only where retail has the
- * one-bit rlwinm. It tests a bit; it does not clear one. */
+ * one-bit rlwinm. It tests a bit; FLAG_CLEAR below clears one. */
 #define FLAG_BIT(word, n) PPC_RLWINM((word), (32 - (n)) & 31, 31, 31)
+
+/* Clears bit n of a flag word.
+ *
+ * REVIEW NOTE: inferred, name and text are ours. F-Zero AX supports it but does not prove it. Its debug modules clear
+ * bits 30, 29 and 28 in three statements (fzD.title.rel 90015c84, fzD.sel.rel 900353d0), each one read, one rlwinm
+ * with a wrapped mask and one store, with no local in between; `&= ~MASK` gives the same code there. Its optimized
+ * modules (fz.title.rel 9000e7c4, fz.sel.rel 9002867c) load the pointer again between the read and the store of bit
+ * 30, as GX does, and `&= ~MASK` does not: the compiler keeps no global in a register across the intrinsic. Other
+ * source could reload the pointer as well. Use it only where `&= ~MASK` does not match. */
+#define FLAG_CLEAR(word, n) ((word) = PPC_RLWINM((word), 0, (32 - (n)) & 31, (30 - (n)) & 31))
 
 #endif

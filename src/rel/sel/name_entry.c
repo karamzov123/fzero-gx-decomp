@@ -900,7 +900,7 @@ void fn_10_2406C(void) {
     }
     if (lbl_10_bss_55CDD != 0) {
         fn_1_A2D84(0xA9010200);
-        lbl_10_bss_55CD8->unk_0 &= ~0x80000000U;
+        FLAG_CLEAR(lbl_10_bss_55CD8->unk_0, 31);
     }
     lbl_10_bss_55CDD = 0;
 }
@@ -1332,20 +1332,15 @@ s32 fn_10_25888(void) {
                 i++;
             }
         }
-        {
-            u32 flags = lbl_10_bss_55CD8->unk_0;
-            /* WARNING: compiler-diff device, not original code (no-op pointer cast on the store target): retail reads
-             * the flags, loads the pointer again, then clears the bit. `&= ~0x40000000` keeps the pointer (6 rows). */
-            (*(Obj_10_bss_55CD8_Target * *)&lbl_10_bss_55CD8)->unk_0 = flags & ~0x40000000;
-        }
+        FLAG_CLEAR(lbl_10_bss_55CD8->unk_0, 30);
     }
     if (FLAG_BIT(lbl_10_bss_55CD8->unk_0, 31)) {
         return 1;
     }
     if (FLAG_BIT(lbl_10_bss_55CD8->unk_0, 29) || FLAG_BIT(lbl_10_bss_55CD8->unk_0, 28)) {
         fn_1_A2D84(0xA9010100);
-        lbl_10_bss_55CD8->unk_0 &= ~0x20000000;
-        lbl_10_bss_55CD8->unk_0 &= ~0x10000000;
+        FLAG_CLEAR(lbl_10_bss_55CD8->unk_0, 29);
+        FLAG_CLEAR(lbl_10_bss_55CD8->unk_0, 28);
         lbl_10_bss_55CD8->unk_0 |= 0x80000000;
         if (fn_1_14CEB8((u32)lbl_10_bss_55CD8->name) != 0) {
             bit = 0;

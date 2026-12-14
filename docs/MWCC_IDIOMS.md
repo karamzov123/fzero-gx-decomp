@@ -1321,4 +1321,9 @@ if GX's own bytes ask for it.
   (customize.c `lbl_3_bss_20840`).
 - `vec_set_xyz` (`include/psvec_set_xyz.h`) is an original helper: three debug modules have it as a function.
 - `FLAG_BIT` (`include/game/flag_bit.h`) is an original macro: the debug modules test single bits with a one-bit
-  rlwinm and compare the result as signed. Its name is ours. A clear-bit form is not accepted.
+  rlwinm and compare the result as signed. Its name is ours.
+- `FLAG_CLEAR` (same header) is inferred, not an accepted original. `word &= ~MASK` is the normal spelling. The
+  macro is for the sites where retail loads the pointer again between the read and the store (the three
+  name_entry.c files), or uses rlwinm although the mask constant is in a register (coli.c `fn_1_1D0CC`). Each use
+  needs a REVIEW NOTE. F-Zero AX has the same reload in its name entry code; that supports the macro but does not
+  prove it.

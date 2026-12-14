@@ -10579,11 +10579,13 @@ void fn_1_36B10(void)
     if (lbl_1_bss_3C30.unk_0 & 4) {
         return;
     }
-    /* WARNING: compiler-diff device, not original code (carried from main): __cntlzw(0) keeps retail's dead
-       pad test (lhz; rlwinm. with no branch). The body must be something the optimizer keeps and the code
-       generator deletes: an empty body, `;`, an empty inline call or a dead local store drop the whole test. */
-    if (PAD_BIT(lbl_1_bss_D58.unk_0, 10)) {
-        PPC_CNTLZW(0);
+    /* A debug button check without its body. Retail tests bit 10 of the held buttons and then does nothing with the
+     * result. F-Zero AX (disc GFZJ8P Rev C, main.dol, address 80061794) has the same dead test at the same place, so it
+     * was in the source.
+     * REVIEW NOTE: the second half is inferred. An empty body alone loses the test; a second one-bit test in front of it
+     * keeps the first and leaves no code itself. Bit 11 of the pressed buttons is taken from camera_c.c, which resets
+     * its debug views on exactly this pair; retail does not show which bit it was here. */
+    if (PAD_BIT(lbl_1_bss_D58.unk_0, 10) && PAD_BIT(lbl_1_bss_D58.unk_8, 11)) {
     }
     if (lbl_1_bss_50E8 != -1) {
         if (lbl_1_bss_50E8 == 0x24) {
