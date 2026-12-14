@@ -67,8 +67,10 @@ extern Obj_1_bss_84 lbl_1_bss_84;
 // Each name field is independently bound by a retail ADDR32 relocation.
 typedef struct {
     const char *name;
-    f32 unk_4;  // 2 loads, 0 stores
-    u8 fields_8[0xAC];  // Remaining field types are not yet recovered.
+    f32 unk_4;  // weight (kg)
+    f32 stats_8[16];
+    u8 grades_48[4];
+    f32 stats_4C[26];
 } MachineParameterRecord;
 
 // lbl_1_data_28060: .data size 0x2060, 2 refs from burner.c (own data block)
