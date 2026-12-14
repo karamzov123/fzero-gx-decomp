@@ -94853,14 +94853,6 @@ extern s16 fn_1_12C710(s32);
 extern s16 fn_1_12CB04(s16);
 
 
-/* fzgx: the address is an argument of an inlined function, so MWCC re-materialises
-   it per call instead of CSE-ing it off the TU base (retail 0x3F58 lis/addi r3). */
-/* WARNING: compiler-diff device, not original code: helper with parameter self-assignments forces the per-site lis/addi of lbl_17_bss_D8; removing the self-assignments or the helper: 326 lines */
-static inline Obj_17_bss_D8_Slot *slot_ptr(void *db, u32 offset) {
-    db = db;
-    offset = offset;
-    return *(Obj_17_bss_D8_Slot **)((u8 *)db + offset);
-}
 #define ROWS ((fn_17_3E08_InterviewVec *)lbl_17_data_62A48)
 #define SEAT_NODE(expr, Type) \
     do { \
@@ -94890,9 +94882,14 @@ static inline Obj_17_bss_D8_Slot *slot_ptr(void *db, u32 offset) {
         } \
     } while (0)
 
+/* Places the two characters of lbl_17_bss_D8[0] and [1], and the rest of each one's crew.
+ * F-Zero AX (disc GFZJ8P Rev C, fzD.interview.rel, address 90003c2c) keeps the slots of the second and third
+ * racer in two halfword locals, the third computed from the second. GX supports it: retail takes the address of
+ * lbl_17_bss_D8 again for the third slot only. */
 void fn_17_3E08(void) {
     Obj_17_bss_D8_Slot *o;
     s16 i;
+    s16 second, third; /* the slots of the second and third racer of a crew */
     /* WARNING: compiler-diff device, not original code: pool reads through a pointer colour row_x/row_z f3/f2 as retail; literals swap them (66 words) */
     const f32 *rod = (const f32 *)&iv_origin;
     s32 flag;
@@ -94900,13 +94897,16 @@ void fn_17_3E08(void) {
         o = lbl_17_bss_D8[i];
         switch ((s16)fn_1_12CB04(fn_1_12C710(o->unk_88))) {
         case 2:
+            second = 2;
+            third = second + 1;
             SEAT_NODE(o, Obj_17_bss_D8_Slot);
-            SEAT_NODE(lbl_17_bss_D8[2], Obj_17_bss_D8_Slot);
-            SEAT_NODE(slot_ptr(&lbl_17_bss_D8, 0xC), Obj_17_bss_D8_Slot);
+            SEAT_NODE(lbl_17_bss_D8[second], Obj_17_bss_D8_Slot);
+            SEAT_NODE(lbl_17_bss_D8[third], Obj_17_bss_D8_Slot);
             break;
         case 1:
+            second = 2;
             SEAT_NODE(o, Obj_17_bss_D8_Slot);
-            SEAT_NODE(lbl_17_bss_D8[2], Obj_17_bss_D8_Slot);
+            SEAT_NODE(lbl_17_bss_D8[second], Obj_17_bss_D8_Slot);
             break;
         case 0:
             SEAT_NODE(o, Obj_17_bss_D8_Slot);
