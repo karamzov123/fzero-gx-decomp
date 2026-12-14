@@ -5729,24 +5729,11 @@ extern const f32 lbl_1_rodata_87F4;
 extern u8 fn_1_F8CF0(s32);
 extern void fn_1_49528(u32 *);
 
-static inline s32 fn_1_141C10_elapsed(const u32 *last) {
-    s32 elapsed;
-    u32 start;
-    const u32 *current;
-    /* WARNING: compiler-diff device, not original code: 6 rows without the volatile read */
-    start = *(volatile const u32 *)last;  /* fzgx-allow: S2 marked device */
-    current = &lbl_801A66A0;
-    elapsed = *(const u32 *)current;
-    elapsed = elapsed - start;
-    return elapsed;
-}
-
 void fn_1_141C10(u8 arg0) {
     s32 flag;
     s32 blink;
     u8 *table;
     u32 idx;
-    s32 diff;
     f32 wave;
     f32 scaled;
     s32 level;
@@ -5797,9 +5784,8 @@ void fn_1_141C10(u8 arg0) {
         packet.color.r = 0x80;
     }
     if (blink != 0) {
-        diff = fn_1_141C10_elapsed(&lbl_1_bss_8E424);
-        if ((u32)diff < 15) {
-            wave = lbl_8006D188((s32)(lbl_1_rodata_9164 + (lbl_1_rodata_8B2C * (diff % 60)) / lbl_1_rodata_8B30));
+        if (lbl_801A66A0 - lbl_1_bss_8E424 < 15) {
+            wave = lbl_8006D188((s32)(lbl_1_rodata_9164 + (lbl_1_rodata_8B2C * (((s32)lbl_801A66A0 - (s32)lbl_1_bss_8E424) % 60)) / lbl_1_rodata_8B30));
             level = (lbl_1_rodata_8D9C * wave);
             packet.color_add.b = level;
             packet.color_add.g = level;
@@ -5813,8 +5799,7 @@ void fn_1_141C10(u8 arg0) {
     fn_1_4954C(lbl_1_rodata_8A54);
     fn_1_495C8(9);
     if (blink == 0) {
-        diff = lbl_801A66A0 - lbl_1_bss_8E424;
-        scaled = lbl_1_rodata_863C + lbl_8006D188((s32)(lbl_1_rodata_9164 + (lbl_1_rodata_8B2C * (diff % 60)) / lbl_1_rodata_8B30));
+        scaled = lbl_1_rodata_863C + lbl_8006D188((s32)(lbl_1_rodata_9164 + (lbl_1_rodata_8B2C * (((s32)lbl_801A66A0 - (s32)lbl_1_bss_8E424) % 60)) / lbl_1_rodata_8B30));
         bytes[3] = 0;
         level = (lbl_1_rodata_87F4 * scaled / 2.0f);
         bytes[2] = level;
