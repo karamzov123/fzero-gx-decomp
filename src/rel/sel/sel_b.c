@@ -8754,26 +8754,20 @@ void fn_10_1C2D8(struct Arg0 *arg0) {
 /* fzgx:end fn_10_1C2D8 */
 
 /* fzgx:begin fn_10_1D314 */
+/* The cursor locals follow F-Zero AX (disc GFZJ8P Rev C, fzD.sel.rel, 0x90027258), the little-optimized build of
+ * this function: the two halves share one column (x), one line (y) and one counter, the column is set once per half
+ * and the calls subtract from it, and b is reused for the line the two columns start from. The numbers are GX's. */
 void fn_10_1D314(struct fn_10_1D314_Arg0 *arg0) {
     char buf[256];
     FontDrawPacket sp;
-    /* WARNING: compiler-diff device, not original code (carried from main: union carrier for a; plain s32 a: 1044 words) */
-    union { s32 value; s32 copy; } horizontal;
-#define a horizontal.value
+    s32 a;
     s32 b;
-    s32 y;
-    s32 yb;
-    f32 dy;
-    s32 panel_index;
-    /* WARNING: compiler-diff device, not original code (carried from main: x = a before the two last loops and a = x inside them; without: 84 words) */
-    s32 x;
-    s32 n;
-    s32 k;
     s32 i;
+    s32 x;
+    s32 y;
 
-    panel_index = arg0->unk_0;
-    a = panel_index % 2 == 0 ? 0x4E : 0x142;
-    b = panel_index / 2 == 0 ? 0x45 : 0x10B;
+    a = arg0->unk_0 % 2 == 0 ? 0x4E : 0x142;
+    b = arg0->unk_0 / 2 == 0 ? 0x45 : 0x10B;
 
     sp = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     sp.image = 0x9E2B;
@@ -8887,14 +8881,14 @@ void fn_10_1D314(struct fn_10_1D314_Arg0 *arg0) {
         fn_1_4CE48((110.0f), (Obj_1_bss_4B9CC *)"\x82\xC6\x82\xC4\x82\xE0\x82\xA0\x82\xF1\x82\xE7\x82\xC1\x82\xAB\x81[\x83\x89\x83" "C\x83Z\x83\x93\x83X");
         fn_1_53FE4(&sp, 0);
 
-        y += (28.0f);
-        yb = y;
+        y += 28.0f;
+        b = y;
         fn_1_4955C((0.5f), (0.5f));
 
-        dy = (14.0f);
-        {
+        y = b;
+        x = a + 10;
         for (i = 0; i < 6; i++) {
-            fn_1_496FC((f32)(a + 0xA), (f32)y);
+            fn_1_496FC(x, y);
             fn_1_49590((0.5f));
             fn_1_495C8( (void *)(u32)(8));
             { GXColor s58 = {160, 255, 0, 255};
@@ -8905,25 +8899,19 @@ void fn_10_1D314(struct fn_10_1D314_Arg0 *arg0) {
             { GXColor s50 = {160, 255, 0, 255};
               fn_1_49514((const FontColor *)&s50); }
             fn_1_49590((1.0f));
-            y += dy;
+            y += 14.0f;
         }
-
-}
-
         fn_1_495C8( (void *)(u32)(8));
         if (lbl_801A66B4 == 5) {
-            y = yb;
-            y = (s32)((f32)y - (14.0f));
-            n = a + 0x66;
-            fn_1_496FC((f32)(n - 6), (f32)y);
+            y = b - 14.0f;
+            x = a + 0x66;
+            fn_1_496FC(x - 6, y);
             fn_1_4CF3C((70.0f), "%s",lbl_10_data_66E8[lbl_801A66B4]);
-            dy = (14.0f);
-            yb = (s32)((f32)y + dy);
-            {
-            for (k = 0; k < 6; k++) {
-                fn_1_496FC((f32)n, (f32)yb);
-                sprintf(buf,"%3d", arg0->unk_24[k]);
-                if (lbl_801A66B4 == 5 || arg0->unk_24[k] < 2) {
+            y += 14.0f;
+            for (i = 0; i < 6; i++) {
+                fn_1_496FC(x, y);
+                sprintf(buf,"%3d", arg0->unk_24[i]);
+                if (lbl_801A66B4 == 5 || arg0->unk_24[i] < 2) {
                     fn_1_495C8( (void *)(u32)(8));
                     { GXColor s4C = {160, 255, 0, 255};
                       fn_1_49514((const FontColor *)&s4C); }
@@ -8944,18 +8932,15 @@ void fn_10_1D314(struct fn_10_1D314_Arg0 *arg0) {
                       fn_1_49514((const FontColor *)&s38); }
                     fn_1_4CF3C((28.0f), "%ss",lbl_10_data_649C[lbl_801A66B4]);
                 }
-                yb += dy;
+                y += 14.0f;
             }
-}
-            n = a + 0xBC;
-            fn_1_496FC((f32)(n - 6), (f32)y);
+            y = b - 14.0f;
+            x = a + 0xBC;
+            fn_1_496FC(x - 6, y);
             fn_1_4CF3C((59.0f), "%s",lbl_10_data_63D0[lbl_801A66B4]);
-            dy = (14.0f);
-            yb = y;
-            yb += dy;
-            {
+            y += 14.0f;
             for (i = 0; i < 6; i++) {
-                fn_1_496FC((f32)n, (f32)yb);
+                fn_1_496FC(x, y);
                 if (arg0->unk_3C[i] == 0) {
                     sprintf(buf,"---", arg0->unk_3C[i]);
                 } else {
@@ -8970,20 +8955,16 @@ void fn_10_1D314(struct fn_10_1D314_Arg0 *arg0) {
                 { GXColor s2C = {160, 255, 0, 255};
                   fn_1_49514((const FontColor *)&s2C); }
                 fn_1_4CF3C((28.0f), "%s",lbl_10_data_64C0[lbl_801A66B4]);
-                yb = (s32)((f32)yb + dy);
+                y += 14.0f;
             }
-}
         } else {
-            yb = (s32)((f32)yb - (14.0f));
-            fn_1_496FC((f32)(a + 0x60), (f32)yb);
+            y = b - 14.0f;
+            x = a + 0x66;
+            fn_1_496FC(x - 6, y);
             fn_1_4CF3C((70.0f), "%s",lbl_10_data_66E8[lbl_801A66B4]);
-            dy = (14.0f);
-            y = (s32)((f32)yb + dy);
-            x = a;
-            {
+            y += 14.0f;
             for (i = 0; i < 6; i++) {
-                fn_1_496FC((f32)(a + 0x5E), (f32)y);
-                a = x;
+                fn_1_496FC(x - 8, y);
                 sprintf(buf,"%3d", arg0->unk_24[i]);
                 if (lbl_801A66B4 == 5 || arg0->unk_24[i] < 2) {
                     fn_1_495C8( (void *)(u32)(8));
@@ -9006,40 +8987,36 @@ void fn_10_1D314(struct fn_10_1D314_Arg0 *arg0) {
                       fn_1_49514((const FontColor *)&s14); }
                     fn_1_4CF3C((39.0f), "%ss",lbl_10_data_649C[lbl_801A66B4]);
                 }
-                y += dy;
+                y += 14.0f;
             }
-}
-            fn_1_496FC((f32)(a + 0xAE), (f32)yb);
+            y = b - 14.0f;
+            x = a + 0xBC;
+            fn_1_496FC(x - 14, y);
             fn_1_49590((0.5f));
             fn_1_4CF3C((66.0f), "%s",lbl_10_data_63D0[lbl_801A66B4]);
             fn_1_49590((1.0f));
-            dy = (14.0f);
-            yb += dy;
-            {
-            for (k = 0; k < 6; k++) {
-                fn_1_496FC((f32)(a + 0xAE), (f32)yb);
-                a = x;
-                if (arg0->unk_3C[k] == 0) {
-                    sprintf(buf,"---", arg0->unk_3C[k]);
+            y += 14.0f;
+            for (i = 0; i < 6; i++) {
+                fn_1_496FC(x - 14, y);
+                if (arg0->unk_3C[i] == 0) {
+                    sprintf(buf,"---", arg0->unk_3C[i]);
                 } else {
-                    sprintf(buf,"%2d", arg0->unk_3C[k]);
+                    sprintf(buf,"%2d", arg0->unk_3C[i]);
                 }
                 fn_1_495C8( (void *)(u32)(8));
                 { GXColor s10 = {160, 255, 0, 255};
                   fn_1_49514((const FontColor *)&s10); }
                 { GXColor sC = {255, 255, 255, 0};
                   fn_1_49514((const FontColor *)&sC); }
-                fn_1_4CF3C((24.0f), "%s%s", buf, fn_1_5417C(arg0->unk_3C[k]));
+                fn_1_4CF3C((24.0f), "%s%s", buf, fn_1_5417C(arg0->unk_3C[i]));
                 { GXColor s8 = {160, 255, 0, 255};
                   fn_1_49514((const FontColor *)&s8); }
                 fn_1_4CF3C((28.0f), "%s",lbl_10_data_64C0[lbl_801A66B4]);
-                yb = (s32)((f32)yb + dy);
+                y += 14.0f;
             }
-}
         }
     }
 }
-#undef a
 /* fzgx:end fn_10_1D314 */
 
 /* fzgx:begin fn_10_1E398 */
