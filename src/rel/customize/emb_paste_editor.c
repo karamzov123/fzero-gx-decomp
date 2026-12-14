@@ -1703,6 +1703,15 @@ extern void fn_1_B9C0C(void);
 extern void fn_1_FE004(void);
 
 
+/* copies one card entry's 0x2000-byte block into a new allocation of its bank */
+/* REVIEW NOTE: inferred helper. Retail .data has the file name literal ahead of the row states defined below, so a
+ * function that names the file was compiled before them; only its copies inlined through copy_row are left. */
+static void emb_paste_copy_entry(s32 row, u8 i) {
+    lbl_3_bss_87000[row].unk_8[i] = fn_1_45D0(lbl_801A6410, 0x2000, "emb_paste_editor.c", VERSION_SELECT(0x61B, 0x661, 0x601));
+    fn_80008BA8(lbl_3_bss_87000[row].unk_8[i], lbl_1_bss_77380[row][i].unk_2C, 0x2000);
+    lbl_3_bss_87000[row].unk_4[i] = 1;
+}
+
 /* card row `row`: on its first pass fn_1_B9CCC(row, 16); once fn_1_B7CD4 reports done, copies each
  * lbl_1_bss_77380 entry's 0x2000-byte block into a new allocation and stores the clamped count; returns the
  * row's next state */
@@ -1722,9 +1731,7 @@ static inline u8 copy_row(s32 row, u8 *state) {
                 if (lbl_1_bss_77380[row][i].unk_24 == 0 || lbl_1_bss_77380[row][i].unk_2C == NULL) {
                     lbl_3_bss_87000[row].unk_8[i] = NULL;
                 } else {
-                    lbl_3_bss_87000[row].unk_8[i] = fn_1_45D0(lbl_801A6410, 0x2000, "emb_paste_editor.c", VERSION_SELECT(0x61B, 0x661, 0x601));
-                    fn_80008BA8(lbl_3_bss_87000[row].unk_8[i], lbl_1_bss_77380[row][i].unk_2C, 0x2000);
-                    lbl_3_bss_87000[row].unk_4[i] = 1;
+                    emb_paste_copy_entry(row, i);
                     count++;
                 }
             }
@@ -1739,13 +1746,6 @@ static inline u8 copy_row(s32 row, u8 *state) {
     } else {
         return 2;
     }
-}
-
-/* WARNING: compiler-diff device, not original code: layout stub. Retail .data has the file name literal
-   ahead of the card row states below, so a function compiled before them used it first (most likely a
-   stripped allocation helper). Its code is stripped (strip_allow.txt). */
-static void *emb_paste_layout_data_file(u32 size) {
-    return fn_1_45D0(lbl_801A6410, size, "emb_paste_editor.c", 0);
 }
 
 /* the two card rows' load states */
