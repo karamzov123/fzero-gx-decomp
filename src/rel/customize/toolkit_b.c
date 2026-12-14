@@ -14,28 +14,6 @@
 // functions or living in its .data block), layouts recovered from every access in the module.
 
 // lbl_3_bss_A2438: .bss size 0x1C, 17 refs from toolkit.c
-#ifndef FZGX_TYPEDEF_Obj_3_bss_A2438
-#define FZGX_TYPEDEF_Obj_3_bss_A2438
-typedef struct {
-    u8 unk_0;  // 23 loads, 1 stores
-    u8 pad_1[0x3];
-    u32 unk_4;  // 3 loads, 14 stores
-    u32 unk_8;  // 10 loads, 6 stores
-    u8 unk_C;  // 13 loads, 2 stores
-    u8 unk_D;  // 0 loads, 1 stores
-    u8 unk_E;  // 1 loads, 13 stores
-    u8 unk_F;  // 13 loads, 5 stores
-    u8 unk_10;  // 14 loads, 14 stores
-    u8 pad_11[0x1];
-    s16 unk_12;  // 12 loads, 3 stores
-    u8 unk_14;  // 9 loads, 3 stores
-    u8 unk_15;  // 11 loads, 5 stores
-    s16 unk_16;  // 3 loads, 2 stores
-    s16 unk_18;  // 2 loads, 4 stores
-    s16 unk_1A;  // 2 loads, 4 stores
-} Obj_3_bss_A2438;
-#endif
-extern Obj_3_bss_A2438 lbl_3_bss_A2438;
 
 // lbl_3_bss_20: .bss size 0xD0, 12 refs from toolkit.c
 typedef struct {
@@ -144,7 +122,6 @@ extern s16 lbl_3_bss_18;
 // lbl_3_data_4B84: .data size 0x14, 3 refs from toolkit.c (own data block)
 
 // lbl_3_bss_A2454: .bss size 0x4, 3 refs from toolkit.c
-extern u32 lbl_3_bss_A2454;
 
 // lbl_3_bss_2C7C0: .bss size 0x41100, 3 refs from toolkit.c
 #ifndef FZGX_TYPEDEF_Obj_3_bss_2C7C0_At0
@@ -184,13 +161,6 @@ extern Obj_3_bss_7E084 lbl_3_bss_7E084;
 extern s16 lbl_3_bss_7EBA0;
 
 // lbl_3_bss_A248C: .bss size 0x2A, 2 refs from toolkit.c
-typedef struct {
-    s16 unk_0;  // 1 loads, 1 stores
-    s16 unk_2;  // 1 loads, 1 stores
-    s16 unk_4;  // 1 loads, 1 stores
-    s16 unk_6;  // 1 loads, 1 stores
-    u8 pad_8[0x22];
-} Obj_3_bss_A248C;
 
 // lbl_3_bss_7E6F0: .bss size 0x4B0, 2 refs from toolkit.c
 typedef struct {
@@ -211,10 +181,8 @@ extern u8 lbl_3_bss_6DE20[0xFD40];
 // lbl_3_data_4B98: .data size 0x7, 2 refs from toolkit.c (own data block)
 
 // lbl_3_bss_A179C: .bss size 0x4, 2 refs from toolkit.c
-extern u32 lbl_3_bss_A179C;
 
 // lbl_3_data_3D14: .data size 0x3C, 2 refs from toolkit.c (own data block)
-extern u8 lbl_3_data_3D14[0x3C];
 
 // lbl_3_bss_21960: .bss size 0x2880, 2 refs from toolkit.c
 extern u8 lbl_3_bss_21960[0x2880];
@@ -246,42 +214,12 @@ struct fn_3_1D338_sprite {
     FontVertexCallback draw;
     u8 pad54[4];
 };
-typedef struct fn_1_568F8_Color {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} fn_1_568F8_Color;
-typedef struct fn_1_568F8_Vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-} fn_1_568F8_Vec3;
-typedef struct fn_1_568F8_Pool {
-    fn_1_568F8_Color tev_color;  // 0x00
-    f32 zero;                    // 0x04
-    fn_1_568F8_Vec3 axis_x;      // 0x08
-    fn_1_568F8_Vec3 axis_y;      // 0x14
-    fn_1_568F8_Vec3 axis_z;      // 0x20
-    fn_1_568F8_Vec3 up;          // 0x2c
-    fn_1_568F8_Color clear_color;  // 0x38
-    fn_1_568F8_Color chan_color;   // 0x3c
-    f32 neg_three;               // 0x40
-    f32 one;                     // 0x44
-    f32 twenty;                  // 0x48
-    f32 three;                   // 0x4c
-    f32 hundred;                 // 0x50
-    f32 size;                    // 0x54
-} fn_1_568F8_Pool;
 typedef struct fn_1_568F8_Data {
     u8 pad_0[0x38c];
     u8 light_mask;               // 0x38c
     u8 pad_38d[0x2b];
     s16 light_param;             // 0x3b8
 } fn_1_568F8_Data;
-typedef struct fn_1_568F8_Mtx44 {
-    f32 m[4][4];
-} fn_1_568F8_Mtx44;
 typedef struct {
     u32 flags;
     u8 pad[0x1c];
@@ -301,46 +239,6 @@ typedef struct {
     Vec3 pos;
     f32 unk_6C;
 } Fn3_1FF7C_Mtx;
-typedef struct Sig_fn_1_8D210_fn_1_8D210_car {
-    f32 position[6];
-    f32 scale_z;
-    f32 scale_y;
-    f32 scale_x;
-    f32 field_24;
-    u16 field_28;
-    u16 field_2a;
-    u16 field_2c;
-    u16 field_2e;
-    u16 field_30;
-    u16 field_32;
-    u32 field_34;
-    u8 field_38;
-    u8 field_39;
-    u8 field_3a;
-    u8 pad_3b;
-    u32 field_3c;
-    u8 field_40;
-    u8 pad_41[3];
-    f32 field_44;
-    f32 field_48;
-    f32 field_4c;
-    f32 field_50;
-    s16 field_54;
-    u8 pad_56[2];
-    s32 field_58;
-    u8 field_5c[4];
-    u32 field_60;
-} Sig_fn_1_8D210_fn_1_8D210_car;
-struct fn_3_2BFB4_lbl_801A66B4 {
-    u32 unk_0;
-};
-typedef struct {
-    u8 pad_0[0x8];
-    u16 unk_8;
-    u8 pad_A[0x6];
-    u16 unk_10;
-    u16 unk_12;
-} fn_3_1A648_Pad;
 typedef struct fn_3_273F4_Pool {
     u8 pad_0[0x1c];
     f32 unk_1C;
@@ -385,21 +283,6 @@ typedef struct fn_3_273F4_Pool {
     f32 unk_5C8;
     f32 unk_5CC;
 } fn_3_273F4_Pool;
-typedef s32 (*Sig_fn_1_8D210_fn_1_8D210_callback)(u32);
-struct fn_3_23724_Copy88 {
-    u32 flags;
-    f32 x, y, z;
-    u32 pad[8];
-    u32 mode;
-    u32 tail[9];
-};
-struct fn_3_2B268_lbl_1_bss_7F0C0 {
-    u8 pad_0[0x48F8];
-    u32 unk_48F8;
-};
-typedef struct {
-    u8 r, g, b, a;
-} QColor;
 typedef struct CustomizeObject CustomizeObject;
 struct CustomizeObject {
     u8 pad0[0x18];
@@ -409,40 +292,10 @@ struct CustomizeObject {
     u8 pad2[0xc];
     f32 value;
 };
-typedef struct {
-    CustomizeObject *object;
-} CustomizeSlot;
-typedef struct {
-    u8 pad0[8];
-    CustomizeSlot *slot;
-} CustomizeManager;
-typedef struct {
-    u8 pad0[0xc];
-    CustomizeManager *manager;
-} CustomizeRoot;
-struct QView {
-    u8 unk_0;
-    u8 pad_1[0x3];
-    u32 unk_4;
-    u32 unk_8;
-    u8 pad_C[0x2];
-    u8 unk_E;
-    u8 pad_F[0x1];
-    u8 unk_10;
-};
 typedef struct { u32 id; f32 x,y,z; u32 rest[18]; } Packet23524;
-typedef struct Rgba {
-    u8 r, g, b, a;
-} Rgba;
 typedef struct Sig_fn_1_87610_Fn187610Data {
 u8 pad_000[2]; s8 field_002; u8 pad_003[0x205]; u8 field_208[0x120];
 } Sig_fn_1_87610_Fn187610Data;
-typedef struct CustomizeData {
-    u32 unk_00[2];
-    u32 unk_08;
-    u8 pad_0c[0x14];
-    void *unk_20;
-} CustomizeData;
 typedef struct {
     u8 r, g, b, a;
 } fn_3_255DC_Rgba;
@@ -621,19 +474,6 @@ typedef struct {
     s16 name;
     u8 pad_2[14];
 } fn_3_1C278_Fn3_1C278_Entry;
-typedef struct {
-    s16 name;
-    u8 pad_2[14];
-} fn_3_1C8D0_Fn3_1C278_Entry;
-struct fn_3_1D338_bss_F0 {
-    u8 pad0[0xA];
-    s16 unkA;
-    s16 unkC;
-    s16 unkE[11];
-    u32 unk24;
-    u8 pad28[2];
-    s16 unk2A;
-};
 struct fn_3_1D338_a2460 {
     s16 unk0;
     s16 unk2;
@@ -724,28 +564,6 @@ typedef struct {
     s16 machine;
 } CustomizePanel;
 extern CustomizePanel lbl_3_bss_20;
-typedef struct {
-    f32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    u8 pad_10[0x10];
-    f32 unk_20;
-    f32 unk_24;
-    u8 pad_28[0x10];
-    u8 unk_38;
-    u8 pad_39[0xF];
-    f32 unk_48;
-    u8 pad_4C[0xC];
-    u32 unk_58;
-    u8 pad_5C[0x134];
-} Obj_3_bss_241E0_255DC;
-typedef struct {
-    s16 unk_0;
-    s16 unk_2;
-    s16 unk_4;
-    s16 unk_6;
-} Obj_3_bss_A2460_255DC;
 typedef union Color {
     u8 bytes[4];
     u32 word;
@@ -792,22 +610,6 @@ s16 unk_2C;
 u8 pad_2E[0xA2];
 } Obj_3_bss_20_273F4;
 typedef struct {
-f32 unk_0;
-f32 unk_4;
-f32 unk_8;
-f32 unk_C;
-u8 pad_10[0x10];
-f32 unk_20;
-f32 unk_24;
-u8 pad_28[0x10];
-u8 unk_38;
-u8 pad_39[0xF];
-f32 unk_48;
-u8 pad_4C[0xC];
-u32 unk_58;
-u8 pad_5C[0x134];
-} Obj_3_bss_241E0_273F4;
-typedef struct {
 u8 pad_0[0x2];
 s16 unk_2;
 f32 unk_4;
@@ -829,7 +631,6 @@ typedef struct Packet {
 } Packet;
 typedef struct { f32 x, y, z; } fn_3_286BC_Vec;
 struct fn_3_286BC_Copy88 { u32 a[22]; };
-struct Sig_fn_3_20374_fn_3_20374_Arg0 { u32 unk_0, unk_4, unk_8; };
 struct fn_3_28EBC_Copy88 {
     u32 id;
     f32 x, y, z, sx, sy;
@@ -844,15 +645,11 @@ struct fn_3_28EBC_Copy88 {
 };
 typedef struct { f32 x, y, z; } fn_3_29508_Vec;
 struct fn_3_29508_Copy88 { u32 a[22]; };
-struct fn_3_29508_Arg0 { u32 unk_0, unk_4, unk_8; };
-typedef struct { u8 r, g, b, a; } fn_3_29C94_Rgba;
-struct fn_3_2A2F8_Copy88 { u32 a[22]; };
 struct fn_3_2AAF4_Copy88 { u32 a[22]; };
 struct fn_3_2AAF4_Color { u8 r, g, b, a; };
 struct fn_3_2AAF4_lbl_1_bss_7F0C0 {
     u8 pad_0[0x48F8]; u32 unk_48F8;
 };
-struct fn_3_2B268_Copy88 { u32 a[22]; };
 struct fn_3_2B268_fn_3_2B268_lbl_1_bss_7F0C0 {
     u8 pad_0[0x48F8];
     u32 unk_48F8;
@@ -860,58 +657,17 @@ struct fn_3_2B268_fn_3_2B268_lbl_1_bss_7F0C0 {
 struct fn_3_2B778_lbl_801A66A8 {
     u32 unk_0;
 };
-struct fn_3_2BFB4_lbl_3_data_3D50 {
-    u8 pad_0[0x8F8];
-    u8 unk_8F8[0x800];
-};
-struct fn_3_2C164_Copy88 { u32 a[22]; };
-struct fn_3_2C164_lbl_3_bss_F0 {
-    u8 pad_0[0x4];
-    s16 unk_4;
-    u8 pad_6[0x4];
-    s16 unk_A;
-};
-typedef struct {
-    u8 pad_0[0x34];
-    s16 unk_34;
-    u8 pad_36[2];
-    fn_3_2C290_Vec unk_38;
-    fn_3_2C290_Vec unk_44;
-} fn_3_2C290_State;
 typedef struct {
     u8 pad_0[0x390];
     u32 flags;
 } fn_3_2C73C_Obj;
-typedef u8  PRO_V_lbl_801A66B4[0x4];
-typedef u32 (*PRO_F_fn_80074188)(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
-typedef void (*PRO_F_fn_8006F038)(Vec3 *arg0, Vec3 *arg1, s16 arg2);
-typedef void (*PRO_F_fn_1_870BC)(fn_1_568F8_Data *, s8, fn_1_568F8_Data *, s32, u8, f32);
-typedef void (*PRO_F_lbl_8006DB74)(void*);
-typedef void (*PRO_F_lbl_8006DBAC)(Vec3 *);
-typedef void (*PRO_F_fn_3_141A8)(u32 flags);
-typedef void (*PRO_F_fn_1_133DBC)(void* arg0);
-typedef void (*PRO_F_fn_1_13ABA8)(u32 arg0);
-typedef void (*PRO_F_fn_1_138120)(void* arg0);
-typedef char * (*PRO_F_fn_1_14EA74)(s16 arg0, char *arg1, s16 arg2);
-typedef void (*PRO_F_fn_1_53BD8)(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e);
-typedef void (*PRO_F_fn_3_1ADA4)(void *canvas, s32 left, s16 top, s16 right, s16 bottom);
-typedef void (*PRO_F_fn_3_1AE40)(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
-typedef void (*PRO_F_fn_3_14E18)(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1);
-typedef size_t (*PRO_F_strlen)(const char *str);
-typedef s32 (*PRO_F_fn_3_20B3C)(u32);
-typedef void (*PRO_F_fn_1_50A90)(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
 typedef struct fn_3_1D338_sprite  fn_3_1D338_V_lbl_1_rodata_26F8;
-typedef struct fn_3_1D338_bss_F0  fn_3_1D338_V_lbl_3_bss_F0;
 typedef struct fn_3_1D338_a2460  fn_3_1D338_V_lbl_3_bss_A2460;
 typedef void (*fn_3_1D338_F_fn_1_495C8)(s32);
-typedef f32 (*fn_3_1D338_F_lbl_8006D188)(s32);
-typedef u8  fn_3_1EC2C_V_lbl_801A66B4[0x4];
 typedef void (*fn_3_1EC2C_F_fn_8006F038)(fn_3_1EC2C_Vec3 *, fn_3_1EC2C_Vec3 *, s16);
-typedef u8  fn_3_1F81C_V_lbl_801A66B4[0x4];
 typedef f32 (*fn_3_1F81C_F_lbl_8006D188)(s16);
 typedef void (*fn_3_1F81C_F_fn_1_56018)(s32);
 typedef void (*fn_3_1F81C_F_fn_1_55210)(fn_3_1F81C_CustomizeObject *);
-typedef u8  fn_3_1F958_V_lbl_801A66B4[0x4];
 typedef f32 (*fn_3_1F958_F_lbl_8006D188)(s16);
 typedef void (*fn_3_1F958_F_fn_8006F038)(fn_3_1F958_Sig_fn_8006F038_Vec3 *, fn_3_1F958_Sig_fn_8006F038_Vec3 *, s16);
 typedef u32 (*fn_3_1F958_F_mathutil_mtxA_rotate_x)(u32);
@@ -931,50 +687,14 @@ typedef void (*fn_3_1FF7C_F_fn_1_560F0)(s32, Vec3 *);
 typedef void (*fn_3_1FF7C_F_lbl_8006DB74)(Vec3 *);
 typedef void (*fn_3_1FF7C_F_fn_1_151BDC)(void *);
 typedef void (*fn_3_1FF7C_F_lbl_8006DBAC)(Vec3 *);
-typedef CustomizeRoot  fn_3_20374_V_lbl_1_bss_38460;
-typedef CustomizeObject * fn_3_20374_V_lbl_801A6D00;
-typedef struct fn_3_2BFB4_lbl_801A66B4  fn_3_20374_V_lbl_801A66B4;
-typedef void (*fn_3_20374_F_fn_3_1B130)(void *data, s16 x, s16 y, Rgba color);
 typedef void (*fn_3_20374_F_fn_80008BA8)(u32 *, void *, s32);
-typedef s32 (*fn_3_20374_F_fn_1_A5DC4)(void);
-typedef f32 (*fn_3_20374_F_lbl_8006D188)(s32);
 typedef void (*fn_3_20374_F_fn_8006F038)(Vec3 *arg0, Vec3 *arg1, s16 arg2);
 typedef u32 (*fn_3_20374_F_fn_1_870BC)(u32, u32, Sig_fn_1_87610_Fn187610Data*, u32, u32, f32);
-typedef void (*fn_3_20374_F_fn_1_55210)(CustomizeObject *);
 typedef void (*fn_3_20374_F_lbl_8006DB74)(void*);
-typedef void (*fn_3_20374_F_lbl_8006DBAC)(Vec3 *);
-typedef u32 (*fn_3_20374_F_fn_3_23A1C)(u32, u32, u32, u32, u32);
-typedef u32 (*fn_3_20374_F_fn_3_26A34)(u32, u32, u32);
-typedef void (*fn_3_20374_F_fn_1_133DBC)(void* arg0);
-typedef char * (*fn_3_20374_F_fn_1_14EA74)(s32, char *, s16);
-typedef u32 (*fn_3_20374_F_fn_3_1EFE4)(void);
-typedef u32 (*fn_3_20374_F_fn_3_225F8)(u32, u32, u32);
-typedef u32 (*fn_3_20374_F_fn_3_2B778)(s16, u32, u32, u32, u32);
-typedef s32 (*fn_3_20374_F_fn_3_1EC2C)(u32);
-typedef void (*fn_3_20374_F_fn_3_23724)(u32 arg0, u32 arg1, u32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6);
-typedef u32 (*fn_3_20374_F_fn_3_21300)(u32, u32, u32);
-typedef CustomizeRoot  fn_3_20748_V_lbl_1_bss_38460;
-typedef CustomizeObject * fn_3_20748_V_lbl_801A6D00;
-typedef struct fn_3_2BFB4_lbl_801A66B4  fn_3_20748_V_lbl_801A66B4;
-typedef void (*fn_3_20748_F_fn_3_1B130)(void *data, s16 x, s16 y, Rgba color);
 typedef void (*fn_3_20748_F_fn_80008BA8)(u32 *, void *, s32);
-typedef s32 (*fn_3_20748_F_fn_1_A5DC4)(void);
-typedef f32 (*fn_3_20748_F_lbl_8006D188)(s32);
 typedef void (*fn_3_20748_F_fn_8006F038)(Vec3 *arg0, Vec3 *arg1, s16 arg2);
 typedef u32 (*fn_3_20748_F_fn_1_870BC)(u32, u32, Sig_fn_1_87610_Fn187610Data*, u32, u32, f32);
-typedef void (*fn_3_20748_F_fn_1_55210)(CustomizeObject *);
 typedef void (*fn_3_20748_F_lbl_8006DB74)(void*);
-typedef void (*fn_3_20748_F_lbl_8006DBAC)(Vec3 *);
-typedef u32 (*fn_3_20748_F_fn_3_23A1C)(u32, u32, u32, u32, u32);
-typedef u32 (*fn_3_20748_F_fn_3_26A34)(u32, u32, u32);
-typedef void (*fn_3_20748_F_fn_1_133DBC)(void* arg0);
-typedef char * (*fn_3_20748_F_fn_1_14EA74)(s32, char *, s16);
-typedef u32 (*fn_3_20748_F_fn_3_1EFE4)(void);
-typedef u32 (*fn_3_20748_F_fn_3_225F8)(u32, u32, u32);
-typedef u32 (*fn_3_20748_F_fn_3_2B778)(s16, u32, u32, u32, u32);
-typedef s32 (*fn_3_20748_F_fn_3_1EC2C)(u32);
-typedef void (*fn_3_20748_F_fn_3_23724)(u32 arg0, u32 arg1, u32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6);
-typedef u32 (*fn_3_20748_F_fn_3_21300)(u32, u32, u32);
 typedef struct { u8 pad_0[0xC]; u8 *unk_C; }  fn_3_20B3C_V_lbl_1_bss_38460;
 typedef fn_3_20B3C_Mtx * fn_3_20B3C_V_lbl_801A6D00;
 typedef f32 (*fn_3_20B3C_F_lbl_8006D188)(s16);
@@ -986,104 +706,58 @@ typedef void (*fn_3_20B3C_F_fn_1_55210)(fn_3_20B3C_Model *);
 typedef void (*fn_3_20B3C_F_fn_1_560F0)(s32, fn_3_20B3C_Vec *);
 typedef void (*fn_3_20B3C_F_lbl_8006DB74)(f32 *);
 typedef void (*fn_3_20B3C_F_lbl_8006DBAC)(f32 *);
-typedef u8  fn_3_21300_V_lbl_801A66B4[0x4];
 typedef char * (*fn_3_21300_F_fn_1_14EA74)(s32, char *, s16);
-typedef u8  fn_3_225F8_V_lbl_801A66B4[0x4];
 typedef u32 (*fn_3_225F8_F_fn_1_F8DC4)(s16, s16, void *);
-typedef u8  fn_3_23524_V_lbl_801A66B4[0x4];
 typedef u8  fn_3_23524_V_lbl_1_bss_7F0C0[];
-typedef void (*fn_3_23524_F_fn_80008BA8)(u32 *, void *, s32);
-typedef s32 (*fn_3_23524_F_fn_1_A5DC4)(void);
-typedef f32 (*fn_3_23524_F_lbl_8006D188)(s32);
-typedef void (*fn_3_23524_F_fn_8006F038)(Vec3 *arg0, Vec3 *arg1, s16 arg2);
-typedef u32 (*fn_3_23524_F_fn_1_870BC)(u32, u32, Sig_fn_1_87610_Fn187610Data*, u32, u32, f32);
-typedef void (*fn_3_23524_F_fn_1_55210)(CustomizeObject *);
-typedef void (*fn_3_23524_F_lbl_8006DB74)(void*);
-typedef void (*fn_3_23524_F_lbl_8006DBAC)(Vec3 *);
-typedef u32 (*fn_3_23524_F_fn_3_23A1C)(u32, u32, u32, u32, u32);
-typedef u32 (*fn_3_23524_F_fn_3_26A34)(u32, u32, u32);
 typedef void (*fn_3_23524_F_fn_1_133DBC)(void* arg0);
-typedef char * (*fn_3_23524_F_fn_1_14EA74)(s32, char *, s16);
-typedef u32 (*fn_3_23524_F_fn_3_1EFE4)(void);
-typedef u32 (*fn_3_23524_F_fn_3_225F8)(u32, u32, u32);
-typedef u32 (*fn_3_23524_F_fn_3_2B778)(s16, u32, u32, u32, u32);
-typedef s32 (*fn_3_23524_F_fn_3_1EC2C)(u32);
 typedef void (*fn_3_23524_F_fn_3_23724)(u32 arg0, u32 arg1, u32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6);
 typedef u32 (*fn_3_23524_F_fn_3_21300)(u32, u32, u32);
-typedef u8  fn_3_23724_V_lbl_801A66B4[0x4];
-typedef u8  fn_3_23A1C_V_lbl_801A66B4[0x4];
 typedef char *fn_3_23A1C_V_lbl_1_data_212A8[];
 extern char *lbl_1_data_21078[];
 typedef char * (*fn_3_23A1C_F_fn_1_14EA74)(s16, char *, s16);
-typedef u8  fn_3_24138_V_lbl_801A66B4[0x4];
 typedef char * (*fn_3_24138_F_fn_1_14EA74)(s16, void *, s16);
 typedef fn_3_255DC_Packet  fn_3_255DC_V_lbl_1_rodata_26F8;
-typedef CustomizePanel  fn_3_255DC_V_lbl_3_bss_20;
 typedef f32 (*fn_3_255DC_F_lbl_8006D188)(s32);
 typedef void (*fn_3_255DC_F_fn_1_50164)(f32, f32, f32, f32, fn_3_255DC_Packet *);
 typedef void (*fn_3_255DC_F_fn_1_50190)(fn_3_255DC_Packet *, f32, f32, f32, f32, f32, f32);
 typedef void (*fn_3_255DC_F_fn_1_8D1EC)(void *, int (*)(void), void *);
-typedef u8  fn_3_26A34_V_lbl_801A66B4[0x4];
 typedef f32 (*fn_3_26A34_F_lbl_8006D188)(s32);
 typedef void (*fn_3_26A34_F_fn_1_50164)(void *, f32, f32, f32, f32);
-typedef void (*fn_3_26A34_F_fn_3_268D0)(const FontDrawPacket *, FontVertex *);
 typedef u32 (*fn_3_273F4_F_fn_3_23A1C)(u32, u32, u32, u32, u32);
 typedef u32 (*fn_3_273F4_F_fn_3_26A34)(u32, u32, u32);
 typedef void (*fn_3_273F4_F_fn_1_133DBC)(void* arg0);
 typedef char * (*fn_3_273F4_F_fn_1_14EA74)(s32, char *, s16);
-typedef u8  fn_3_278F8_V_lbl_801A66B4[0x4];
 typedef f32 (*fn_3_278F8_F_lbl_8006D188)(s32);
-typedef u8  fn_3_286BC_V_lbl_801A66B4[0x4];
 typedef u8  fn_3_286BC_V_lbl_1_bss_7F0C0[];
 typedef s32 (*fn_3_286BC_F_fn_1_F7C48)(s16);
-typedef s32 (*fn_3_286BC_F_fn_3_20374)(struct Sig_fn_3_20374_fn_3_20374_Arg0 *);
 typedef u32 (*fn_3_286BC_F_fn_3_278F8)(s16, s16, u32, s16, s16, s16, s16, s16, u32, u32, u32);
 typedef void (*fn_3_286BC_F_fn_3_28378)(s16, s16, u32, u32);
-typedef u8  fn_3_29C94_V_lbl_801A66B4[0x4];
 typedef f32 (*fn_3_29C94_F_lbl_8006D188)(s16);
-typedef s32 (*fn_3_29C94_F_fn_3_20B3C)(u32);
-typedef u8  fn_3_2AAF4_V_lbl_801A66B4[0x4];
 typedef u8  fn_3_2AAF4_V_lbl_1_bss_7F0C0[];
-typedef u8  fn_3_2B268_V_lbl_801A66B4[0x4];
 typedef u8  fn_3_2B268_V_lbl_1_bss_7F0C0[];
 typedef void (*fn_3_2B268_F_fn_1_50164)(void *, f32, f32, f32, f32, f32, f32);
 typedef u32 (*fn_3_2B268_F_fn_1_50190)(void *, f32, f32, f32, f32, f32, f32);
 typedef void (*fn_3_2B268_F_fn_1_8D1EC)(fn_3_2B268_Sig_fn_1_8D210_fn_1_8D210_car *, fn_3_2B268_Sig_fn_1_8D210_fn_1_8D210_callback, void *);
-typedef u32 (*fn_3_2B268_F_fn_3_1EFE4)(void);
 typedef u32 (*fn_3_2B268_F_fn_3_225F8)(u32, u32, u32);
-typedef u8  fn_3_2B778_V_lbl_801A66B4[0x4];
-typedef struct fn_3_2BFB4_lbl_801A66B4  fn_3_2BFB4_V_lbl_801A66B4;
-typedef struct fn_3_2BFB4_lbl_3_data_3D50  fn_3_2BFB4_V_lbl_3_data_3D50;
-typedef u32 (*fn_3_2BFB4_F_fn_1_134AD4)(void);
-typedef struct fn_3_2C164_lbl_3_bss_F0  fn_3_2C164_V_lbl_3_bss_F0;
-typedef u32 (*fn_3_2C164_F_fn_1_134AD4)(void);
-typedef u32 (*fn_3_2C164_F_fn_3_2B778)(s16, u32, u32, u32, u32);
-typedef fn_1_568F8_Pool  fn_3_2C290_V_lbl_1_rodata_28B0;
 typedef fn_3_2C290_Bss38460  fn_3_2C290_V_lbl_1_bss_38460;
 typedef fn_3_2C290_Fx * fn_3_2C290_V_lbl_801A6D00;
 typedef f32 (*fn_3_2C290_F_lbl_8006D188)(s16);
 typedef void (*fn_3_2C290_F_fn_8006F038)(fn_3_2C290_Vec *, fn_3_2C290_Vec *, s16);
 typedef void (*fn_3_2C290_F_mathutil_mtxA_rotate_y)(s16);
 typedef void (*fn_3_2C290_F_fn_1_870BC)(fn_1_568F8_Data *, s8, fn_1_568F8_Data *, s32, u8, f32);
-typedef void (*fn_3_2C290_F_fn_800725DC)(fn_1_568F8_Color);
-typedef void (*fn_3_2C290_F_fn_80072614)(fn_1_568F8_Color);
 typedef void (*fn_3_2C290_F_fn_1_55210)(fn_3_2C290_Model *);
 typedef void (*fn_3_2C290_F_lbl_8006DB74)(fn_3_2C290_Mtx *);
 typedef void (*fn_3_2C290_F_lbl_8006DBAC)(fn_3_2C290_Mtx *);
 typedef void (*fn_3_2C290_F_fn_1_14E2DC)(u32, u32, f32);
 typedef void (*fn_3_2C290_F_lbl_8006E0A4)(fn_3_2C290_Vec *);
 typedef void (*fn_3_2C73C_F_fn_1_8D1EC)(void *, u32 (*)(void *), void *);
-typedef u32 (*fn_3_2C73C_F_fn_3_2C290)(void *);
-extern u32 lbl_801A6410;
 extern u32 lbl_1_rodata_26F8;
 extern u32 lbl_801A66A8;
-extern u8 lbl_1_rodata_28B0[0x4];
 extern u8 lbl_1_bss_38460[0x54];
 extern u8 lbl_1_data_1E5C0[0x34];
 extern u32 lbl_801A66A0;
 extern u32 lbl_801A6D00;
 extern u32 lbl_3_bss_7EC04;
-extern u8 lbl_3_bss_A2458[8];
 extern u32 lbl_801A66C0[1];
 extern s32 lbl_3_bss_24370;
 extern s32 lbl_801A66B4;
@@ -1115,16 +789,6 @@ extern void fn_1_51564(u16, u16, u16, u16, u16, u16);
 extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
 extern void fn_1_51990(FontDrawPacket *);
 extern u32 fn_1_13EF64(u32, u32, u32, char *, u32, FontColor *, void *, f32);
-extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
-extern void fn_3_1ABD8(void *arg0, s16 x1, s16 y1, s16 x2, s16 y2, u32 *value);
-extern void fn_3_1B130(void *, s16, s16, u32 *);
-extern u32 fn_3_149AC(u8 *data, s16 x, s16 y);
-extern void fn_3_1BA20(void *, s16, s16, s16, s16, s32 *);
-extern void fn_3_1BF08(void *, s16, s16, s16, s16, u32 *);
-extern void fn_3_BD98(void);
-extern void fn_3_BEF0(void);
-extern void fn_3_BE88(void);
-extern void fn_3_156A8(void);
 extern void fn_80074188(s16, s16, s16, s16);
 extern void fn_80008BA8(void *, void *, u32);
 extern u16 fn_1_A5DB0(void);
@@ -1144,11 +808,6 @@ extern void mathutil_mtxA_rotate_y(s32);
 void fn_3_1F81C(void);
 extern void fn_1_55FF0(f32);
 extern void fn_1_870BC(fn_1_568F8_Data *, s8, void *, s32, u8, f32);
-extern void C_MTXOrtho(fn_1_568F8_Mtx44 *, f32, f32, f32, f32, f32, f32);
-extern void fn_800737E4(fn_1_568F8_Mtx44 *, s32);
-extern void fn_800744F8(fn_1_568F8_Color, u32);
-extern void fn_800725DC(u32 *);
-extern void fn_80072614(u32 *);
 extern s16 fn_1_F22E4(s32 arg);
 extern u32 fn_1_56018(s32);
 extern void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale);
@@ -1165,18 +824,6 @@ extern void lbl_8006DB30(void);
 extern void lbl_8006DBAC(void *);
 extern void fn_1_FCFA4(void *);
 extern void fn_1_14E2DC(void *, s16, f32);
-extern void fn_3_BE10(void);
-extern void fn_3_1445C(void);
-extern s32 memcmp(u32 arg0, u32 arg1, u32 arg2);
-extern u32 fn_3_141A8(u32);
-extern u8 fn_3_1443C(void);
-extern u32 fn_3_14064(void);
-extern u32 fn_3_1401C(void);
-extern u32 fn_3_1402C(u8 index);
-extern void fn_1_A2D84(u32 arg0);
-extern void fn_3_1B4BC(void *, s16, s16, s16, s16, u32 *);
-extern void fn_3_14794(void *, u32, u32, u32 *);
-extern void fn_3_146C0(void *arg0, s16 x, s16 y, s16 delta, u32 *arg4);
 extern void fn_1_50190(void *, f32, f32, f32, f32, f32, f32);
 s32 fn_3_1FF7C(void);
 extern s32 fn_3_837C(s16);
@@ -1201,17 +848,6 @@ extern void fn_1_54278(u32, u32);
 extern void fn_1_5428C(f32);
 extern void fn_1_53BD8(void *, f32, f32, f32, f32, f32);
 void fn_3_2B778(s32 x, s32 y, s16 z, s16 idx, s32 selected);
-extern f32 lbl_8006D118(f32 *, f32);
-extern void fn_3_1AB34(void *obj, s16 start, s16 base, u32 *items);
-extern u32 fn_3_17820(void);
-extern void fn_3_1ADA4(void *, int, int, int, int);
-extern void fn_3_1AE40(void *, u32, u32, s16, s16);
-extern void fn_3_1AEE4(void *data, u32 x1, u32 y1, u32 x2, u32 y2);
-extern void fn_3_1B008(void *data, u32 x1, u32 y1, u32 x2, u32 y2);
-extern u8 fn_3_1441C(void);
-extern void fn_3_14008(void);
-extern void fn_3_152BC(u32, s32, s32, s32, s32, QColor);
-extern void fn_3_14E18(void *, u32, u32, s16, u32);
 extern void fn_1_5621C(f32, f32, f32, f32);
 extern void lbl_8006D7DC(void*);
 extern void lbl_8006DFE8(void*);
@@ -1225,9 +861,7 @@ extern void fn_1_AA538(void);
 extern void fn_1_4E0F4(void);
 extern int sprintf(char *, const char *, ...);
 extern u8 fn_1_B7C00(void);
-extern void fn_3_1ACE4(void *data, s32 first_a, s32 second_a, s32 first_b, s32 second_b, u32 *values);
 extern void lbl_8006E0A4(void *);
-extern void fn_3_15240(u8 *canvas, s16 x0, s16 y0, u16 n, s16 x1, s16 y1);
 extern s32 fn_1_F8158(s32);
 extern s32 fn_1_F809C(s32);
 extern s32 fn_1_F965C(s16);
@@ -3828,7 +3462,6 @@ void fn_3_23A1C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s32 arg4) {
 }
 
 
-
 void fn_3_2406C(const struct FontDrawPacket *packet, struct FontVertex *vertices) {
     (void)packet;
     (void)vertices;
@@ -3837,14 +3470,12 @@ void fn_3_2406C(const struct FontDrawPacket *packet, struct FontVertex *vertices
 }
 
 
-
 void fn_3_240A4(const struct FontDrawPacket *packet, struct FontVertex *vertices) {
     (void)packet;
     (void)vertices;
     fn_80074188((*(s16 (*)[21])&lbl_3_bss_A248C)[0], (*(s16 (*)[21])&lbl_3_bss_A248C)[1],
                 (*(s16 (*)[21])&lbl_3_bss_A248C)[2], (*(s16 (*)[21])&lbl_3_bss_A248C)[3]);
 }
-
 
 
 void fn_3_240DC(const struct FontDrawPacket *packet, struct FontVertex *vertices) {
