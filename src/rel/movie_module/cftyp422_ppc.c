@@ -187,7 +187,6 @@ void fn_12_3B65C(struct fn_12_3B65C_Arg0 *arg0) {
 }
 
 /* --- rel/movie_module/fn_12_3BEF0.c --- */
-const char fzgx_pool_head[0x34] = "\nCRI CFT/GC Ver.1.29 Build:May  9 2003 15:17:25\n";
 
 /* YCbCr -> RGB conversion tables (Y, Cb, Cr) plus an alpha ramp in column 0. */
 void fn_12_3BEF0(s32 mode, s32 lo, s32 hi, f32 *tbl) {
