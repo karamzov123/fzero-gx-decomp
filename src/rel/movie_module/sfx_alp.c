@@ -1,4 +1,3 @@
-#include "types.h"
 #include "sofdec/sfx.h"
 
 typedef struct SFXAWork {
@@ -8,8 +7,6 @@ typedef struct SFXAWork {
 } SFXAWork;
 
 void *memset(void *dst, int value, u32 size);
-void fn_12_3B65C(void *table);
-void fn_12_3BEF0(s32 reverse, s32 low, s32 high, void *table);
 
 SFXAWork lbl_12_bss_4C0;
 
@@ -30,11 +27,11 @@ s32 fn_12_34DC(SFXAObject *object) {
     return object->need_luminance_update;
 }
 
-void fn_12_34E4(SFXAObject *object, void *unused, void *table) {
+void fn_12_34E4(SFXAObject *object, s32 adjustment, CFTArgbTable *table) {
     fn_12_3B65C(table);
 }
 
-void fn_12_3508(SFXAObject *object, void *unused, void *table) {
+void fn_12_3508(SFXAObject *object, s32 adjustment, CFTArgbTable *table) {
     fn_12_3BEF0(object->reverse_luminance, object->luminance_low, object->luminance_high, table);
     object->need_luminance_update = 0;
 }

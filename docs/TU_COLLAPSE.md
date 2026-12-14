@@ -4334,3 +4334,16 @@ The public fn_12_26664 calls fn_12_26534 directly without dont_inline.
 The entire 0x192C-byte .text matches the extracted USA object before
 linking, and all three regions pass 16 hashes. This resolves the inlining
 warning. The inferred sfmps_ReadAll handle type remains under review.
+
+### ARGB lookup table and shared SFX interface (2026-12-14)
+
+fn_12_3CB74 advances its two chroma bases by 0x1000 and 0x2000 and scales
+each sample index by 16. The alpha builders fn_12_3B65C and fn_12_3BEF0
+write three sets of 256 four-float entries. CFTArgbTable gives the first
+builder its component arrays and the second its 768-entry view. The shared
+SFXHandle field at +8 supplies the output pitch when nonzero, otherwise
+the ARGB paths use four times the source width. The registered converter
+signature now names the table type. Its assembly body is unchanged.
+
+All eight CFT functions match the extracted .text before linking. The two
+ARGB converters still need C control flow around their paired-single kernels.

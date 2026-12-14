@@ -1257,7 +1257,7 @@
     {
       "symbol": "fn_12_3CB74",
       "form": "asm-function",
-      "sha256": "f86e5967194cfd4d1eced8646431de50a7f1b1e734d5cbbab5e7154656806c5c",
+      "sha256": "050b54af9cf98048ff0b5a4b712b75ea3f0f819549b8f3539b56909a5efc777d",
       "evidence": "Retail 0x3CB74..0x3D144, caller-provided conversion table. GQR4 programming, dcbz, paired merges and quantized psq_st tile writes. Retained mixed routine from the verified standalone object. The frame and outer C control flow remain mixed-review, see docs/findings/gfze01-assembly-origin-audit.md#movie-middleware."
     },
     {

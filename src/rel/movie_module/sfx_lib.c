@@ -81,7 +81,7 @@ SFXHandle *fn_12_3148(void *buffer, s32 buffer_size) {
     }
     memset(handle, 0, sizeof(*handle));
     handle->composition_mode = 0;
-    handle->effect_type = 0;
+    handle->output_pitch = 0;
     handle->output_width = 0;
     handle->depth_enabled = 1;
     handle->field_28 = 0;

@@ -2,244 +2,108 @@
 #include "sofdec/cft_argb.h"
 #include "sofdec/cft_y84c44_ppc.h"
 #include "sofdec/cft_yuyv_ppc.h"
-/* --- rel/movie_module/fn_12_3B65C.c --- */
-struct fn_12_3B65C_Arg0 {
-    f32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    f32 unk_18;
-    f32 unk_1C;
-    f32 unk_20;
-    f32 unk_24;
-    f32 unk_28;
-    f32 unk_2C;
-    f32 unk_30;
-    f32 unk_34;
-    f32 unk_38;
-    f32 unk_3C;
-    f32 unk_40;
-    f32 unk_44;
-    f32 unk_48;
-    f32 unk_4C;
-    f32 unk_50;
-    f32 unk_54;
-    f32 unk_58;
-    f32 unk_5C;
-    f32 unk_60;
-    f32 unk_64;
-    f32 unk_68;
-    f32 unk_6C;
-    f32 unk_70;
-    f32 unk_74;
-    f32 unk_78;
-    f32 unk_7C;
-    f32 unk_80;
-    f32 unk_84;
-    f32 unk_88;
-    f32 unk_8C;
-    f32 unk_90;
-    f32 unk_94;
-    f32 unk_98;
-    f32 unk_9C;
-    f32 unk_A0;
-    f32 unk_A4;
-    f32 unk_A8;
-    f32 unk_AC;
-    f32 unk_B0;
-    f32 unk_B4;
-    f32 unk_B8;
-    f32 unk_BC;
-    f32 unk_C0;
-    f32 unk_C4;
-    f32 unk_C8;
-    f32 unk_CC;
-    f32 unk_D0;
-    f32 unk_D4;
-    f32 unk_D8;
-    f32 unk_DC;
-    f32 unk_E0;
-    f32 unk_E4;
-    f32 unk_E8;
-    f32 unk_EC;
-    f32 unk_F0;
-    f32 unk_F4;
-    f32 unk_F8;
-    f32 unk_FC;
-    u8 pad_100[0x700];
-    f32 unk_800;
-    f32 unk_804;
-    f32 unk_808;
-    f32 unk_80C;
-    f32 unk_810;
-    f32 unk_814;
-    f32 unk_818;
-    f32 unk_81C;
-    f32 unk_820;
-    f32 unk_824;
-    f32 unk_828;
-    f32 unk_82C;
-    f32 unk_830;
-    f32 unk_834;
-    f32 unk_838;
-    f32 unk_83C;
-    f32 unk_840;
-    f32 unk_844;
-    f32 unk_848;
-    f32 unk_84C;
-    f32 unk_850;
-    f32 unk_854;
-    f32 unk_858;
-    f32 unk_85C;
-    f32 unk_860;
-    f32 unk_864;
-    f32 unk_868;
-    f32 unk_86C;
-    f32 unk_870;
-    f32 unk_874;
-    f32 unk_878;
-    f32 unk_87C;
-    f32 unk_880;
-    f32 unk_884;
-    f32 unk_888;
-    f32 unk_88C;
-    f32 unk_890;
-    f32 unk_894;
-    f32 unk_898;
-    f32 unk_89C;
-    f32 unk_8A0;
-    f32 unk_8A4;
-    f32 unk_8A8;
-    f32 unk_8AC;
-    f32 unk_8B0;
-    f32 unk_8B4;
-    f32 unk_8B8;
-    f32 unk_8BC;
-    f32 unk_8C0;
-    f32 unk_8C4;
-    f32 unk_8C8;
-    f32 unk_8CC;
-    f32 unk_8D0;
-    f32 unk_8D4;
-    f32 unk_8D8;
-    f32 unk_8DC;
-    f32 unk_8E0;
-    f32 unk_8E4;
-    f32 unk_8E8;
-    f32 unk_8EC;
-    f32 unk_8F0;
-    f32 unk_8F4;
-    f32 unk_8F8;
-    f32 unk_8FC;
-};
 
 const char lbl_12_rodata_2E10[] = "\nCRI CFT/GC Ver.1.29 Build:May  9 2003 15:17:25\n";
 
-void fn_12_3B65C(struct fn_12_3B65C_Arg0 *arg0) {
-    s32 v12;
-    s32 v24;
-    s32 v55;
-    f32 *v10 = (f32 *)((u8 *)arg0 + 4096);
-    f32 *v11 = (f32 *)((u8 *)arg0 + 8192);
-    f32 *v18 = (f32 *)arg0;
-    f32 v23;
-    s32 v15;
+/* Split the luma range into two ramps with half and full opacity. */
+void fn_12_3B65C(CFTArgbTable *table) {
+    s32 chroma;
+    s32 lower;
+    s32 upper;
+    f32 *cb = (f32 *)&table->planes.cb;
+    f32 *cr = (f32 *)&table->planes.cr;
+    f32 *y = (f32 *)&table->planes.y;
+    f32 luma;
+    s32 level;
 
-    for (v12 = 0; v12 < 256; v12++) {
-        v10[v12 * 4 + 3] = 0.5f + 2.017f * (f32)(v12 - 128);
-        v10[v12 * 4 + 2] = 0.5f + -0.392f * (f32)(v12 - 128);
-        v10[v12 * 4 + 1] = 0.0f;
-        v10[v12 * 4 + 0] = 0.0f;
-        v11[v12 * 4 + 3] = 0.0f;
-        v11[v12 * 4 + 2] = 0.5f + -0.813f * (f32)(v12 - 128);
-        v11[v12 * 4 + 1] = 0.5f + 1.596f * (f32)(v12 - 128);
-        v11[v12 * 4 + 0] = 0.0f;
+    for (chroma = 0; chroma < 256; chroma++) {
+        cb[chroma * CFT_CHANNELS + CFT_BLUE] = 0.5f + 2.017f * (f32)(chroma - 128);
+        cb[chroma * CFT_CHANNELS + CFT_GREEN] = 0.5f + -0.392f * (f32)(chroma - 128);
+        cb[chroma * CFT_CHANNELS + CFT_RED] = 0.0f;
+        cb[chroma * CFT_CHANNELS + CFT_ALPHA] = 0.0f;
+        cr[chroma * CFT_CHANNELS + CFT_BLUE] = 0.0f;
+        cr[chroma * CFT_CHANNELS + CFT_GREEN] = 0.5f + -0.813f * (f32)(chroma - 128);
+        cr[chroma * CFT_CHANNELS + CFT_RED] = 0.5f + 1.596f * (f32)(chroma - 128);
+        cr[chroma * CFT_CHANNELS + CFT_ALPHA] = 0.0f;
     }
-    for (v24 = 0; v24 < 16; v24++) {
-        v18[v24 * 4 + 3] = 0.0f;
-        v18[v24 * 4 + 2] = 0.0f;
-        v18[v24 * 4 + 1] = 0.0f;
-        v18[v24 * 4 + 0] = 0.0f;
+    for (lower = 0; lower < 16; lower++) {
+        y[lower * CFT_CHANNELS + CFT_BLUE] = 0.0f;
+        y[lower * CFT_CHANNELS + CFT_GREEN] = 0.0f;
+        y[lower * CFT_CHANNELS + CFT_RED] = 0.0f;
+        y[lower * CFT_CHANNELS + CFT_ALPHA] = 0.0f;
     }
-    for (v24 = 16; v24 < 128; v24++) {
-        v15 = ((v24 - 16) << 8) / 112;
-        v23 = 0.5f + 1.164f * (f32)(v15 - 16);
-        v18[v24 * 4 + 3] = v23;
-        v18[v24 * 4 + 2] = v23;
-        v18[v24 * 4 + 1] = v23;
-        v18[v24 * 4 + 0] = 127.0f;
+    for (lower = 16; lower < 128; lower++) {
+        level = ((lower - 16) << 8) / 112;
+        luma = 0.5f + 1.164f * (f32)(level - 16);
+        y[lower * CFT_CHANNELS + CFT_BLUE] = luma;
+        y[lower * CFT_CHANNELS + CFT_GREEN] = luma;
+        y[lower * CFT_CHANNELS + CFT_RED] = luma;
+        y[lower * CFT_CHANNELS + CFT_ALPHA] = 127.0f;
     }
-    for (v55 = 128; v55 < 144; v55++) {
-        v18[v55 * 4 + 3] = 278.696f;
-        v18[v55 * 4 + 2] = 278.696f;
-        v18[v55 * 4 + 1] = 278.696f;
-        v18[v55 * 4 + 0] = 255.0f;
+    for (upper = 128; upper < 144; upper++) {
+        y[upper * CFT_CHANNELS + CFT_BLUE] = 278.696f;
+        y[upper * CFT_CHANNELS + CFT_GREEN] = 278.696f;
+        y[upper * CFT_CHANNELS + CFT_RED] = 278.696f;
+        y[upper * CFT_CHANNELS + CFT_ALPHA] = 255.0f;
     }
-    for (v55 = 144; v55 < 256; v55++) {
-        v15 = 255 - (((v55 - 144) << 8) / 112);
-        v23 = 0.5f + 1.164f * (f32)(v15 - 16);
-        v18[v55 * 4 + 3] = v23;
-        v18[v55 * 4 + 2] = v23;
-        v18[v55 * 4 + 1] = v23;
-        v18[v55 * 4 + 0] = 255.0f;
+    for (upper = 144; upper < 256; upper++) {
+        level = 255 - (((upper - 144) << 8) / 112);
+        luma = 0.5f + 1.164f * (f32)(level - 16);
+        y[upper * CFT_CHANNELS + CFT_BLUE] = luma;
+        y[upper * CFT_CHANNELS + CFT_GREEN] = luma;
+        y[upper * CFT_CHANNELS + CFT_RED] = luma;
+        y[upper * CFT_CHANNELS + CFT_ALPHA] = 255.0f;
     }
 }
 
-/* --- rel/movie_module/fn_12_3BEF0.c --- */
-
 /* YCbCr -> RGB conversion tables (Y, Cb, Cr) plus an alpha ramp in column 0. */
-void fn_12_3BEF0(s32 mode, s32 lo, s32 hi, f32 *tbl) {
+void fn_12_3BEF0(s32 reverse, s32 lo, s32 hi, CFTArgbTable *table) {
     s32 i;
     s32 j;
     f32 scale;
-    f32 (*t)[4] = (f32 (*)[4])tbl;
+    CFTArgbEntry *t = (CFTArgbEntry *)table;
     s32 k;
     s32 m;
 
     for (i = 0, k = 256, m = 512; i < 256; i++, k++, m++) {
         f32 y = 1.164f * (f32)(i - 16) + 0.5f;
-        t[i][3] = y;
-        t[i][2] = y;
-        t[i][1] = y;
-        t[k][3] = 2.017f * (f32)(i - 128) + 0.5f;
-        t[k][2] = -0.392f * (f32)(i - 128) + 0.5f;
-        t[k][1] = 0.0f;
-        t[k][0] = 0.0f;
-        t[m][3] = 0.0f;
-        t[m][2] = -0.813f * (f32)(i - 128) + 0.5f;
-        t[m][1] = 1.596f * (f32)(i - 128) + 0.5f;
-        t[m][0] = 0.0f;
+        t[i][CFT_BLUE] = y;
+        t[i][CFT_GREEN] = y;
+        t[i][CFT_RED] = y;
+        t[k][CFT_BLUE] = 2.017f * (f32)(i - 128) + 0.5f;
+        t[k][CFT_GREEN] = -0.392f * (f32)(i - 128) + 0.5f;
+        t[k][CFT_RED] = 0.0f;
+        t[k][CFT_ALPHA] = 0.0f;
+        t[m][CFT_BLUE] = 0.0f;
+        t[m][CFT_GREEN] = -0.813f * (f32)(i - 128) + 0.5f;
+        t[m][CFT_RED] = 1.596f * (f32)(i - 128) + 0.5f;
+        t[m][CFT_ALPHA] = 0.0f;
     }
 
     scale = 255.0f / (f32)(hi - lo);
-    if (mode == 1) {
+    if (reverse == 1) {
         for (i = 0, j = 255; i < 256; i++, j--) {
             if (i < lo) {
-                tbl[i * 4] = 255.0f;
+                t[i][CFT_ALPHA] = 255.0f;
             } else if (i > hi) {
-                tbl[i * 4] = 0.0f;
+                t[i][CFT_ALPHA] = 0.0f;
             } else {
-                tbl[i * 4] = scale * (f32)(hi - j);
+                t[i][CFT_ALPHA] = scale * (f32)(hi - j);
             }
         }
     } else {
         for (i = 0; i < 256; i++) {
             if (i < lo) {
-                tbl[i * 4] = 0.0f;
+                t[i][CFT_ALPHA] = 0.0f;
             } else if (i > hi) {
-                tbl[i * 4] = 255.0f;
+                t[i][CFT_ALPHA] = 255.0f;
             } else {
-                tbl[i * 4] = scale * (f32)(i - lo);
+                t[i][CFT_ALPHA] = scale * (f32)(i - lo);
             }
         }
     }
 }
 
-/* --- rel/movie_module/fn_12_3C17C.c --- */
-/* --- rel/movie_module/fn_12_3C17C.c --- */
-/* --- rel/movie_module/fn_12_3C17C.c --- */
 /* CRI CFT/GC: Ycc420 planar -> Y8 + C44 tiles (CFT_Ycc420plnToY84C44 in CRI's library). The luma plane
  * becomes 8x4 tiles (four 8-byte rows per tile), the two chroma planes become tiles of four rows of two
  * words, each word interleaving two Cb and two Cr samples. Cache control and the luma tile store are the
@@ -330,7 +194,6 @@ void fn_12_3C17C(const CFTYcc420Planar *src, u8 *dst_y, register u32 *c_output, 
     }
 }
 
-/* --- rel/movie_module/fn_12_3C4A8.c --- */
 typedef struct CFTYcc422Output {
     u8 *data;
     u32 width;
@@ -606,7 +469,6 @@ void fn_12_3C4A8(const CFTYcc420Planar *src, CFTYcc422Output *dst, const u32 *y_
     }
 }
 
-/* --- rel/movie_module/fn_12_3C8CC.c --- */
 /* CRI CFT/GC: Ycc420 planar -> Ycc422 (YUYV) packed. Each pass of the outer loop converts two luma rows,
  * which share one chroma row, into two output rows; the inner loop consumes two words of Cb and Cr and
  * four words of each luma row (16 pixels) per iteration. The packing itself is the inline-assembly kernel
@@ -718,7 +580,7 @@ void fn_12_3C8CC(const CFTYcc420Planar *src, CFTYcc422Output *dst) {
  * paired stores and clear destination cache lines with dcbz. Retain the
  * verified instruction streams, including the still-unrecovered C loops.
  * This variant uses the caller's conversion table. */
-asm void fn_12_3CB74(const CFTYcc420Planar *src, CFTArgb8888Output *dst, void *table) {
+asm void fn_12_3CB74(const CFTYcc420Planar *src, CFTArgb8888Output *dst, const CFTArgbTable *table) {
     nofralloc
     stwu r1, -0x150(r1)
     stfd f31, 0x140(r1)
