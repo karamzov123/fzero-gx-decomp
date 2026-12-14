@@ -94706,6 +94706,8 @@ void fn_17_424C(void) {
 }
 
 void fn_17_4540(void) {
+    /* WARNING: compiler-diff device, not original code. A pointer for one read; reading lbl_17_bss_60.unk_C directly
+     * costs 5 rows. */
     Obj_17_bss_60 *data = &lbl_17_bss_60;
 
     if (lbl_17_bss_D8[0]->unk_88 != 7)
@@ -94863,9 +94865,6 @@ typedef struct fn_17_49DC_Projector {
     void *unk_1042C;
 } fn_17_49DC_Projector;
 
-
-/* this function's strings at 0x640F8 in retail order; with three or more references this primer creates the
- * .data base before the .bss primer does, which gives retail's prologue (the .data base materialised first) */
 
 
 extern void fn_80008BEC(void *, int, u32);
@@ -95100,7 +95099,9 @@ static inline void fn_17_50F0_cycle_slot(fn_17_50F0_IvEntry *obj, IvSlot *slot, 
     }
 }
 
-/* the same for an object's own slot; reading the table through obj first keeps retail's load order */
+/* WARNING: compiler-diff device, not original code. The same as fn_17_50F0_cycle_slot, for an object's own slot, with
+ * the count read through obj. One helper for both kinds of call costs 232 rows in fn_17_50F0, reading the count
+ * through slot here costs 8. */
 static inline void fn_17_50F0_cycle(fn_17_50F0_IvEntry *obj, s32 dir) {
     IvSlot *slot = &obj->unk_148;
     u16 n = obj->unk_148.unk_C->count;
@@ -96414,7 +96415,6 @@ void fn_17_7A74(IvChild *state) {
     }
     switch (entry->unk_50) {
     case 0:
-        /* the (f32) casts on the products keep them out of fmadds, as in retail */
         t = 1.0 - (f32)state->unk_22 / state->unk_24;
         lbl_8006D5A4(t, &from.eye, &to.eye, &state->unk_28);
         lbl_8006D5A4(t, &from.target, &to.target, &state->unk_34);
