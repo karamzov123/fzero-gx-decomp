@@ -7466,18 +7466,16 @@ void fn_1_10DDE4(Rope_10DDE4 *rope) {
     }
 }
 
-
-/* WARNING: compiler-diff device, not original code: opt_propagation off (262 rows without it). */
-#pragma opt_propagation off
-
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
+/* REVIEW NOTE: the vec_set_xyz calls of these helpers are inferred; AX does not show them. With
+ * plain stores the registers of the constants change. */
 static inline void fn_1_10E3B4_sphere(Work_10E3B4 *arg0, u32 base, f32 cx, f32 cy, f32 cz, f32 radius, f32 strength) {
  Vec3 center;
  Vec3 diff;
  u32 ki;
  Node_10E3B4 *kn;
- center.x = cx; center.y = cy; center.z = cz;
+ vec_set_xyz(&center, cx, cy, cz);
  lbl_8006DBAC(arg0->owner->model->base + base);
  lbl_8006E1B0(&center, &center);
  for (ki = 0, kn = arg0->nodes; ki < arg0->count; ki++, kn++) {
@@ -7496,29 +7494,10 @@ static inline void fn_1_10E3B4_spherec(Work_10E3B4 *arg0, u32 *count, u32 base, 
  Vec3 diff;
  u32 ki;
  Node_10E3B4 *kn;
- center.x = cx; center.y = cy; center.z = cz;
+ vec_set_xyz(&center, cx, cy, cz);
  lbl_8006DBAC(arg0->owner->model->base + base);
  lbl_8006E1B0(&center, &center);
  for (ki = 0, kn = arg0->nodes; ki < (*count = arg0->count); ki++, kn++) {
-  if (!(kn->flags & 1)) {
-   f32 r;
-   r = mathutil_vec_distance_sq(&kn->pos, &center);
-   if (r < radius) {
-    psvec_sub_scale_add(&kn->pos, &center, strength * lbl_8006D0E8(r), &diff, &kn->pos);
-   }
-  }
- }
-}
-
-static inline void fn_1_10E3B4_spherex(Work_10E3B4 *arg0, u32 base, f32 cx, f32 cy, f32 cz, f32 radius, f32 strength) {
- Vec3 center;
- Vec3 diff;
- u32 ki;
- Node_10E3B4 *kn;
- center.y = cy; center.x = cx; center.z = cz;
- lbl_8006DBAC(arg0->owner->model->base + base);
- lbl_8006E1B0(&center, &center);
- for (ki = 0, kn = arg0->nodes; ki < arg0->count; ki++, kn++) {
   if (!(kn->flags & 1)) {
    f32 r;
    r = mathutil_vec_distance_sq(&kn->pos, &center);
@@ -7534,7 +7513,7 @@ static inline void fn_1_10E3B4_sphere4(Work_10E3B4 *arg0, u32 count, u32 base, f
  Vec3 diff;
  u32 ki;
  Node_10E3B4 *kn;
- center.y = cy; center.x = cx; center.z = cz;
+ vec_set_xyz(&center, cx, cy, cz);
  lbl_8006DBAC(arg0->owner->model->base + base);
  lbl_8006E1B0(&center, &center);
  for (ki = count / 4, kn = arg0->nodes; ki < count; ki++, kn++) {
@@ -7591,11 +7570,9 @@ void fn_1_10E3B4(Work_10E3B4 *arg0) {
  Node_10E3B4 *fn;
  u32 vi;
  Node_10E3B4 *n3;
- f32 c1a8;
  f32 len;
  u8 *model3;
  Link_10E3B4 *l;
- f32 c68;
  u32 fj;
  u32 fi;
  u32 count;
@@ -7658,7 +7635,6 @@ void fn_1_10E3B4(Work_10E3B4 *arg0) {
   }
   kmax = (arg0->owner->kind == 2) ? 2 : 4;
   lim = (n - 1) * 2;
-  c68 = 0.0f;
   for (k = 0; k < kmax; k++) {
    for (li = 0, l = arg0->links; li < arg0->linkCount; li++, l++) {
     a = l->a; b = l->b;
@@ -7677,9 +7653,8 @@ void fn_1_10E3B4(Work_10E3B4 *arg0) {
      }
     }
    }
-   c1a8 = 0.115f;
-   fn_1_10E3B4_sphere(arg0, 0x214, c1a8, c68, c68, 0.020164002f, 0.142f);
-   fn_1_10E3B4_spherec(arg0, &count, 0x1948, c68, c68, c68, 0.017160999f, 0.131f);
+   fn_1_10E3B4_sphere(arg0, 0x214, 0.115f, 0.0f, 0.0f, 0.020164002f, 0.142f);
+   fn_1_10E3B4_spherec(arg0, &count, 0x1948, 0.0f, 0.0f, 0.0f, 0.017160999f, 0.131f);
    if (arg0->owner->kind == 2) {
     fn_1_10E3B4_sphere4(arg0, count, 0x1c60, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
     fn_1_10E3B4_sphere4(arg0, arg0->count, 0x241c, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
@@ -7688,16 +7663,16 @@ void fn_1_10E3B4(Work_10E3B4 *arg0) {
     fn_1_10E3B4_sphere4(arg0, arg0->count, 0x25a8, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
     fn_1_10E3B4_sphere4(arg0, arg0->count, 0x25a8, 0.2f, 0.0f, 0.0f, 0.040000003f, 0.2f);
    } else {
-    fn_1_10E3B4_spherex(arg0, 0x1c60, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
-    fn_1_10E3B4_spherex(arg0, 0x1c60, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
-    fn_1_10E3B4_spherex(arg0, 0x241c, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
-    fn_1_10E3B4_spherex(arg0, 0x241c, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
-    fn_1_10E3B4_spherex(arg0, 0x1dec, 0.051f, 0.0f, 0.0f, 0.014161001f, 0.119f);
-    fn_1_10E3B4_spherex(arg0, 0x1dec, 0.183f, 0.0f, 0.0f, 0.013225f, 0.115f);
-    fn_1_10E3B4_spherex(arg0, 0x1dec, 0.298f, 0.0f, 0.0f, 0.0225f, 0.15f);
-    fn_1_10E3B4_spherex(arg0, 0x25a8, 0.051f, 0.0f, 0.0f, 0.014161001f, 0.119f);
-    fn_1_10E3B4_spherex(arg0, 0x25a8, 0.183f, 0.0f, 0.0f, 0.013225f, 0.115f);
-    fn_1_10E3B4_spherex(arg0, 0x25a8, 0.298f, 0.0f, 0.0f, 0.0225f, 0.15f);
+    fn_1_10E3B4_sphere(arg0, 0x1c60, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
+    fn_1_10E3B4_sphere(arg0, 0x1c60, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
+    fn_1_10E3B4_sphere(arg0, 0x241c, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
+    fn_1_10E3B4_sphere(arg0, 0x241c, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
+    fn_1_10E3B4_sphere(arg0, 0x1dec, 0.051f, 0.0f, 0.0f, 0.014161001f, 0.119f);
+    fn_1_10E3B4_sphere(arg0, 0x1dec, 0.183f, 0.0f, 0.0f, 0.013225f, 0.115f);
+    fn_1_10E3B4_sphere(arg0, 0x1dec, 0.298f, 0.0f, 0.0f, 0.0225f, 0.15f);
+    fn_1_10E3B4_sphere(arg0, 0x25a8, 0.051f, 0.0f, 0.0f, 0.014161001f, 0.119f);
+    fn_1_10E3B4_sphere(arg0, 0x25a8, 0.183f, 0.0f, 0.0f, 0.013225f, 0.115f);
+    fn_1_10E3B4_sphere(arg0, 0x25a8, 0.298f, 0.0f, 0.0f, 0.0225f, 0.15f);
    }
   }
   if (strcmp((void *)(fn_1_950E8(&arg0->owner->unk148)), "CAR_SEL") == 0 ||
@@ -7764,7 +7739,6 @@ void fn_1_10E3B4(Work_10E3B4 *arg0) {
 
 #undef INDEX
 #undef LINKFIX
-#pragma opt_propagation reset
 
 /* begin game/main_rel/accessory_types.h (deltawave784/fzgx, CC0) */
 
@@ -7919,27 +7893,25 @@ void fn_1_110008(fn_1_10D2F0_Obj *obj) {
 
 /* end rel/main_rel/accessory.h */
 
-
-/* WARNING: compiler-diff device, not original code: opt_propagation off. Without it 40 rows
- * of float registers differ: the sphere centres' constants. */
-#pragma opt_propagation off
-
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
+/* REVIEW NOTE: the vec_set_xyz call is inferred; AX does not show it. With plain stores the registers of the
+ * constants change. */
 static inline void fn_1_110478_sphere(Work_110478 *arg0, u32 base, f32 cx, f32 cy, f32 cz, f32 radius, f32 strength) {
  Vec3 center;
  Vec3 diff;
  u32 ki;
  Node *kn;
- center.x = cx; center.y = cy; center.z = cz;
+ vec_set_xyz(&center, cx, cy, cz);
  lbl_8006DBAC((Vec3 *)(arg0->owner->model->base+base));
  lbl_8006E1B0(&center,&center);
  for(ki=0,kn=arg0->nodes;ki<arg0->count;ki++,kn++) {
  if(!(kn->flags&1)) {
- f32 r;
+ f32 r; f32 scale;
  r = mathutil_vec_distance_sq(&kn->pos, &center);
  if(r<radius) {
- psvec_sub_scale_add(&kn->pos,&center,strength*lbl_8006D0E8(r),&diff,&kn->pos);
+ scale=strength*lbl_8006D0E8(r);
+ psvec_sub_scale_add(&kn->pos,&center,scale,&diff,&kn->pos);
  }
  }
  }
@@ -8021,17 +7993,13 @@ void fn_1_110478(Work_110478 *arg0) {
  u32 fj;
  u8 *model3;
  u32 ki;
- f32 c1a8;
  u32 fi;
  u32 i3;
  u32 vi;
  u16 *lp;
  Node *n2;
  u32 i2;
- f32 c68;
  Node *vn;
- f32 c1d0;
- f32 c1dc;
  u32 i6;
  Node *n6;
  u8 *model6;
@@ -8077,7 +8045,6 @@ void fn_1_110478(Work_110478 *arg0) {
  lbl_8006DC20();
  }
  for(k=0;k<4;k++) {
- c68=(0.0f); c1a8=(0.115f); c1d0=(0.027f); c1dc=(0.141f);
  for(li=0,l=arg0->links;li<arg0->linkCount;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
@@ -8105,12 +8072,12 @@ void fn_1_110478(Work_110478 *arg0) {
  }
  }
  }
- SPHERE(532,c1a8,c68,c68,(0.020164002f),(0.142f))
- SPHERE(0x1948,c68,c68,c68,(0.017160999f),(0.131f))
- SPHERE(0x1c60,c1d0,c68,c68,(0.016384002f),(0.128f))
- SPHERE(0x1c60,c1dc,c68,c68,(0.0169f),(0.13f))
- SPHERE(0x241c,c1d0,c68,c68,(0.016384002f),(0.128f))
- SPHERE(0x241c,c1dc,c68,c68,(0.0169f),(0.13f))
+ SPHERE(532,0.115f,0.0f,0.0f,(0.020164002f),(0.142f))
+ SPHERE(0x1948,0.0f,0.0f,0.0f,(0.017160999f),(0.131f))
+ SPHERE(0x1c60,0.027f,0.0f,0.0f,(0.016384002f),(0.128f))
+ SPHERE(0x1c60,0.141f,0.0f,0.0f,(0.0169f),(0.13f))
+ SPHERE(0x241c,0.027f,0.0f,0.0f,(0.016384002f),(0.128f))
+ SPHERE(0x241c,0.141f,0.0f,0.0f,(0.0169f),(0.13f))
  }
  if(strcmp((void *)(fn_1_950E8(&arg0->owner->unk148)),"SEL_DEC")!=0 && strcmp((void *)(fn_1_950E8(&arg0->owner->unk148)),"WIN_1ST")!=0) {
  for(wi=0,wn=arg0->nodes;wi<arg0->count;wi++,wn++) {
@@ -8175,7 +8142,6 @@ void fn_1_110478(Work_110478 *arg0) {
 #undef INDEX
 #undef SPHERE
 #undef LINKFIX
-#pragma opt_propagation reset
 #undef delta
 
 /* begin game/main_rel/accessory_types.h (deltawave784/fzgx, CC0) */
@@ -8331,26 +8297,25 @@ void fn_1_111510(fn_1_10D2F0_Obj *obj) {
 
 /* end rel/main_rel/accessory.h */
 
-
-/* WARNING: compiler-diff device, not original code: opt_propagation off (103 rows without it). */
-#pragma opt_propagation off
-
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
+/* REVIEW NOTE: the vec_set_xyz call is inferred; AX does not show it. With plain stores the registers of the
+ * constants change. */
 static inline void fn_1_111980_sphere(Work_111980 *arg0, u32 base, f32 cx, f32 cy, f32 cz, f32 radius, f32 strength) {
  Vec3 center;
  Vec3 diff;
  u32 ki;
  Node *kn;
- center.x = cx; center.y = cy; center.z = cz;
+ vec_set_xyz(&center, cx, cy, cz);
  lbl_8006DBAC((Vec3 *)(arg0->owner->model->base+base));
  lbl_8006E1B0(&center,&center);
  for(ki=0,kn=arg0->nodes;ki<arg0->count;ki++,kn++) {
  if(!(kn->flags&1)) {
- f32 r;
+ f32 r; f32 scale;
  r = mathutil_vec_distance_sq(&kn->pos, &center);
  if(r<radius) {
- psvec_sub_scale_add(&kn->pos,&center,strength*lbl_8006D0E8(r),&diff,&kn->pos);
+ scale=strength*lbl_8006D0E8(r);
+ psvec_sub_scale_add(&kn->pos,&center,scale,&diff,&kn->pos);
  }
  }
  }
@@ -8432,20 +8397,13 @@ void fn_1_111980(Work_111980 *arg0) {
  u32 fj;
  u8 *model3;
  u32 ki;
- f32 c1a8;
  u32 fi;
  u32 i3;
  u32 vi;
  u16 *lp;
  Node *n2;
  u32 i2;
- f32 c68;
  Node *vn;
- f32 c1d0;
- f32 c1dc;
- f32 c1e8;
- f32 c1f4;
- f32 c1fc;
  u32 i6;
  Node *n6;
  u8 *model6;
@@ -8491,7 +8449,6 @@ void fn_1_111980(Work_111980 *arg0) {
  lbl_8006DC20();
  }
  for(k=0;k<4;k++) {
- c68=(0.0f); c1a8=(0.115f); c1d0=(0.027f); c1dc=(0.141f); c1e8=(0.051f); c1f4=(0.183f); c1fc=(0.298f);
  for(li=0,l=arg0->links;li<arg0->linkCount;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
@@ -8519,18 +8476,18 @@ void fn_1_111980(Work_111980 *arg0) {
  }
  }
  }
- SPHERE(532,c1a8,c68,c68,(0.020164002f),(0.142f))
- SPHERE(0x1948,c68,c68,c68,(0.017160999f),(0.131f))
- SPHERE(0x1c60,c1d0,c68,c68,(0.021904001f),(0.148f))
- SPHERE(0x1c60,c1dc,c68,c68,(0.028900001f),(0.17f))
- SPHERE(0x241c,c1d0,c68,c68,(0.021904001f),(0.148f))
- SPHERE(0x241c,c1dc,c68,c68,(0.028900001f),(0.17f))
- SPHERE(0x1dec,c1e8,c68,c68,(0.014161001f),(0.119f))
- SPHERE(0x1dec,c1f4,c68,c68,(0.013225f),(0.115f))
- SPHERE(0x1dec,c1fc,c68,c68,(0.010000001f),(0.1f))
- SPHERE(0x25a8,c1e8,c68,c68,(0.014161001f),(0.119f))
- SPHERE(0x25a8,c1f4,c68,c68,(0.013225f),(0.115f))
- SPHERE(0x25a8,c1fc,c68,c68,(0.010000001f),(0.1f))
+ SPHERE(532,0.115f,0.0f,0.0f,(0.020164002f),(0.142f))
+ SPHERE(0x1948,0.0f,0.0f,0.0f,(0.017160999f),(0.131f))
+ SPHERE(0x1c60,0.027f,0.0f,0.0f,(0.021904001f),(0.148f))
+ SPHERE(0x1c60,0.141f,0.0f,0.0f,(0.028900001f),(0.17f))
+ SPHERE(0x241c,0.027f,0.0f,0.0f,(0.021904001f),(0.148f))
+ SPHERE(0x241c,0.141f,0.0f,0.0f,(0.028900001f),(0.17f))
+ SPHERE(0x1dec,0.051f,0.0f,0.0f,(0.014161001f),(0.119f))
+ SPHERE(0x1dec,0.183f,0.0f,0.0f,(0.013225f),(0.115f))
+ SPHERE(0x1dec,0.298f,0.0f,0.0f,(0.010000001f),(0.1f))
+ SPHERE(0x25a8,0.051f,0.0f,0.0f,(0.014161001f),(0.119f))
+ SPHERE(0x25a8,0.183f,0.0f,0.0f,(0.013225f),(0.115f))
+ SPHERE(0x25a8,0.298f,0.0f,0.0f,(0.010000001f),(0.1f))
  }
  if(strcmp((void *)(fn_1_950E8(&arg0->owner->unk148)),"CAR_SEL")==0 || strcmp((void *)(fn_1_950E8(&arg0->owner->unk148)),"SEL_WAIT_01")==0 || strcmp((void *)(fn_1_950E8(&arg0->owner->unk148)),"SEL_WAIT")==0) {
  for(wi=0,wn=arg0->nodes;wi<arg0->count;wi++,wn++) {
@@ -8595,7 +8552,6 @@ void fn_1_111980(Work_111980 *arg0) {
 #undef INDEX
 #undef SPHERE
 #undef LINKFIX
-#pragma opt_propagation reset
 #undef delta
 
 /* VIEWS */
