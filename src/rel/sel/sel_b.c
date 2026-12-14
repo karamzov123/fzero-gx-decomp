@@ -6389,9 +6389,6 @@ void fn_10_1615C(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *arg0, s32 arg1) {
     s16 t;
     f32 fade;
     s32 active;
-    /* WARNING: compiler-diff device, not original code. Carried from main's fn_10_1615C
-     * (s64 cursor with no-op re-truncations). A plain s32 cursor takes r22, retail r29. */
-    s64 sx;
 
     fn_1_12EF80(lbl_10_bss_5568C, &loc_A, &loc_8);
     pkt = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
@@ -6710,10 +6707,13 @@ void fn_10_1615C(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *arg0, s32 arg1) {
             }
 
             if (loc_8 != -1) {
+                /* The frame's centre. Retail keeps only loc_8 * 82; that the four corners are offsets from a centre is
+                 * how F-Zero AX has them (disc GFZJ8P Rev C, fzD.sel.rel, 0x9001b1a0). The numbers are GX's. */
+                s32 cursorX = loc_8 * 82 + 113;
+                s32 cursorY = 329;
                 u8 *entry;
                 static const GXColor cursorColor = {0xFF, 0x00, 0xFF, 0x00};
 
-                sx = (u32)(loc_8 * 82);
                 entry = (u8 *)arg0 + arg0->unk_9E * 4;
                 if (*(s32 *)(entry + 0x100) == 6 && *(s32 *)(entry + 0x110) != 0) {
                     fade = 1.0f;
@@ -6724,26 +6724,22 @@ void fn_10_1615C(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *arg0, s32 arg1) {
                 pkt.image = 0x9F36;
                 pkt.alpha = fade;
                 pkt.z = 0.1f;
-                pkt.x = (s32)sx + 105;
-                pkt.y = 320.0f;
+                pkt.x = cursorX - 8;
+                pkt.y = cursorY - 9;
                 pkt.flags = 15;
                 fn_1_4F734(&pkt);
-                sx = (s32)sx;
-                pkt.x = (s32)sx + 121;
-                pkt.y = 320.0f;
+                pkt.x = cursorX + 8;
+                pkt.y = cursorY - 9;
                 pkt.flags = 0x8000D;
                 fn_1_4F734(&pkt);
-                sx = (s32)sx;
-                pkt.x = (s32)sx + 105;
-                pkt.y = 338.0f;
+                pkt.x = cursorX - 8;
+                pkt.y = cursorY + 9;
                 pkt.flags = 0x100007;
                 fn_1_4F734(&pkt);
-                sx = (s32)sx;
-                pkt.x = (s32)sx + 121;
-                pkt.y = 338.0f;
+                pkt.x = cursorX + 8;
+                pkt.y = cursorY + 9;
                 pkt.flags = 0x180005;
                 fn_1_4F734(&pkt);
-                sx = (s32)sx;
 
                 pkt = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
                 pkt.image = 0x9F37;
@@ -6751,23 +6747,20 @@ void fn_10_1615C(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *arg0, s32 arg1) {
                 pkt.color = cursorColor;
                 pkt.alpha = fade;
                 pkt.z = 0.6f;
-                pkt.x = (s32)sx + 105;
-                pkt.y = 320.0f;
+                pkt.x = cursorX - 8;
+                pkt.y = cursorY - 9;
                 pkt.flags = 15;
                 fn_1_4F734(&pkt);
-                sx = (s32)sx;
-                pkt.x = (s32)sx + 121;
-                pkt.y = 320.0f;
+                pkt.x = cursorX + 8;
+                pkt.y = cursorY - 9;
                 pkt.flags = 0x8000D;
                 fn_1_4F734(&pkt);
-                sx = (s32)sx;
-                pkt.x = (s32)sx + 105;
-                pkt.y = 338.0f;
+                pkt.x = cursorX - 8;
+                pkt.y = cursorY + 9;
                 pkt.flags = 0x100007;
                 fn_1_4F734(&pkt);
-                sx = (s32)sx;
-                pkt.x = (s32)sx + 121;
-                pkt.y = 338.0f;
+                pkt.x = cursorX + 8;
+                pkt.y = cursorY + 9;
                 pkt.flags = 0x180005;
                 fn_1_4F734(&pkt);
             }
