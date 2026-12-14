@@ -31,10 +31,9 @@ double lbl_12_bss_BB0[64];
 float lbl_12_bss_DB0[64][64];
 
 /* fzgx:begin DCT_FsriInitScanTbl */
-static inline int dctFsriScanIndex(int index) {
+static inline int dctFsriScanIndex(s32 index) {
     int row = index / 8;
     int offset = index % 8;
-    int result;
 
     if ((row % 2) == 0) {
         offset *= 2;
@@ -42,12 +41,12 @@ static inline int dctFsriScanIndex(int index) {
         row--;
         offset = offset * 2 + 1;
     }
-    result = offset + row * 8;
-    if ((result < 0) || (result >= 256)) {
+    index = offset + row * 8;
+    if ((index < 0) || (index >= 256)) {
         while (1) {
         }
     }
-    return result;
+    return index;
 }
 
 static inline void dctFsriStoreSparseCoefficient(int coefficient, int index, const double *value) {
@@ -205,9 +204,6 @@ static void dctFsriInitTbl(void) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code: retail recomputes the scan index in the inner loop;
- * without the pragma 78 diff lines. */
-#pragma opt_loop_invariants off
 void DCT_FsriInitSparseTbl(void) {
     double source[64];
     double destination[64];
@@ -230,7 +226,6 @@ void DCT_FsriInitSparseTbl(void) {
         }
     }
 }
-#pragma opt_loop_invariants reset
 /* fzgx:end DCT_FsriInitSparseTbl */
 
 /* fzgx:begin fn_12_5548 */
