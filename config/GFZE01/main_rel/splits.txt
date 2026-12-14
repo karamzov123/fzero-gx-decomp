@@ -184,7 +184,7 @@ rel/main_rel/sel_static_disp.c:
 	.data       start:0x00041A30 end:0x00042198 align:8
 
 rel/main_rel/data/lbl_1_rodata_9828.c:
-	.rodata     start:0x00009828 end:0x0000CF40 align:8
+	.rodata     start:0x00009828 end:0x000099D8 align:8
 
 rel/main_rel/sel_static_disp_c/fn_1_14A17C.c:
 	.text       start:0x0014A17C end:0x0014A1AC
@@ -201,12 +201,11 @@ rel/main_rel/sel_static_disp_c/fn_1_14B4FC.c:
 rel/main_rel/sel_static_disp_c/fn_1_14C7F4.c:
 	.text       start:0x0014C7F4 end:0x0014CEB8 align:4
 
-rel/main_rel/sel_static_disp_c/fn_1_14D994.c:
-	.text       start:0x0014D994 end:0x0014F608 align:4
-	.data       start:0x000462B8 end:0x00046300 align:8
-
-rel/main_rel/sel_static_disp_c/fn_1_14FD7C.c:
-	.text       start:0x0014FD7C end:0x0014FDAC
+rel/main_rel/sel_static_disp_d.c:
+	.text       start:0x0014D5CC end:0x00150500 align:4
+	.rodata     start:0x000099D8 end:0x0000CF40 align:8
+	.data       start:0x00043E78 end:0x000463C8 align:8
+	.bss        start:0x0008E598 end:0x0008E6B0 align:8
 
 rel/main_rel/rep_memcard.c:
 	.text       start:0x00154708 end:0x001554D0 align:4
@@ -262,9 +261,6 @@ rel/main_rel/sel_static_disp_c/fn_1_14BED0.c:
 
 rel/main_rel/relocation.c:
 	.text       start:0x000A5C98 end:0x000A5D88 align:4
-
-rel/main_rel/sel_static_disp_c/fn_1_14FDAC.c:
-	.text       start:0x0014FDAC end:0x00150500 align:4
 
 rel/main_rel/accessory_b.c:
 	.text       start:0x00128F10 end:0x0012A290 align:4
@@ -411,9 +407,6 @@ rel/main_rel/live_camera.c:
 	.data       start:0x000043B8 end:0x00005180 align:8
 	.bss        start:0x00001148 end:0x00001800 align:8
 
-rel/main_rel/sel_static_disp_c/fn_1_14F608.c:
-	.text       start:0x0014F608 end:0x0014FD7C align:4
-
 rel/main_rel/sel_static_disp_b.c:
 	.text       start:0x001420E0 end:0x0014A00C align:4
 	.rodata     start:0x000092C0 end:0x00009828 align:8
@@ -519,9 +512,6 @@ rel/main_rel/data/lbl_1_bss_8E560.c:
 rel/main_rel/data/lbl_1_bss_8E570.c:
 	.bss        start:0x0008E570 end:0x0008E598 align:16
 
-rel/main_rel/data/lbl_1_bss_8E598.c:
-	.bss        start:0x0008E598 end:0x0008E6B0 align:8
-
 rel/main_rel/data/lbl_1_bss_8E6B0.c:
 	.bss        start:0x0008E6B0 end:0x0008ED88 align:16
 
@@ -550,7 +540,7 @@ rel/main_rel/sel_static_disp_c/fn_1_14C35C.c:
 	.text       start:0x0014C35C end:0x0014C6F8 align:4
 
 rel/main_rel/sel_static_disp_c/fn_1_14CEB8.c:
-	.text       start:0x0014CEB8 end:0x0014D994 align:4
+	.text       start:0x0014CEB8 end:0x0014D5CC align:4
 
 rel/main_rel/data/lbl_1_bss_1800.c:
 	.bss        start:0x00001800 end:0x00003B28 align:32
@@ -718,10 +708,7 @@ rel/main_rel/data/lbl_1_data_41940.c:
 	.data       start:0x00041940 end:0x00041A30 align:8
 
 rel/main_rel/data/lbl_1_data_42878.c:
-	.data       start:0x00042878 end:0x000462B8 align:8
-
-rel/main_rel/data/lbl_1_data_46300.c:
-	.data       start:0x00046300 end:0x000463C8 align:8
+	.data       start:0x00042878 end:0x00043E78 align:8
 
 rel/main_rel/data/lbl_1_data_46528.c:
 	.data       start:0x00046468 end:0x00049A18 align:8

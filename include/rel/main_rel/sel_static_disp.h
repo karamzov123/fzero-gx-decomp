@@ -49,7 +49,7 @@ extern Obj_1_bss_8E428 lbl_1_bss_8E428;
 extern u8 lbl_1_bss_8E524;
 
 // lbl_1_data_43E78: .data size 0xA, 8 refs from sel_static_disp.c (own data block)
-extern u8 lbl_1_data_43E78[0xA];
+extern char lbl_1_data_43E78[10];
 
 // lbl_1_bss_8CA28: .bss size 0x18, 7 refs from sel_static_disp.c
 typedef struct {
@@ -180,10 +180,10 @@ extern u32 lbl_1_bss_3C04;
 extern u32 lbl_1_bss_8E520;
 
 // lbl_1_data_45204: .data size 0xF, 2 refs from sel_static_disp.c (own data block)
-extern u8 lbl_1_data_45204[0xF];
+extern char lbl_1_data_45204[15];
 
 // lbl_1_data_45200: .data size 0x3, 2 refs from sel_static_disp.c (own data block)
-extern u32 lbl_1_data_45200;
+extern char lbl_1_data_45200[3];
 
 // lbl_1_data_42488: .data size 0x18, 2 refs from sel_static_disp.c (own data block)
 extern u8 lbl_1_data_42488[0x18];
@@ -213,7 +213,7 @@ extern u32 lbl_1_data_42808;
 extern u8 lbl_1_data_42810[0x68];
 
 // lbl_1_data_4634C: .data size 0x7C, 1 refs from sel_static_disp.c (own data block)
-extern u8 lbl_1_data_4634C[0x7C];
+extern char lbl_1_data_4634C[12];
 
 // lbl_1_data_424A0: .data size 0xC, 1 refs from sel_static_disp.c (own data block)
 extern u8 lbl_1_data_424A0[0xC];
@@ -284,7 +284,7 @@ extern u8 jumptable_1_data_41A8C[0x2C];
 extern u8 jumptable_1_data_41EA8[0x20];
 
 // lbl_1_data_462A0: .data size 0x2, 1 refs from sel_static_disp.c (own data block)
-extern u16 lbl_1_data_462A0;
+extern char lbl_1_data_462A0[2];
 
 // lbl_1_data_462A4: .data size 0x14, 1 refs from sel_static_disp.c (own data block)
 extern u8 lbl_1_data_462A4[0x14];
