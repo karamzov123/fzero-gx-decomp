@@ -77,7 +77,6 @@ typedef void (*fn_1_15C36C_F_fn_80038F10)(f32 *values);
 typedef void (*fn_1_15C36C_F_fn_1_15DFD4)(s32 index, u32 mask);
 typedef s32 (*fn_1_15C36C_F_fn_1_485A8)(s32 value);
 typedef void (*fn_1_15C36C_F_fn_1_49728)(s32 value);
-typedef void * (*fn_1_15C6C0_F_fn_1_86254)(s32);
 typedef s32 (*fn_1_15C6C0_F_fn_1_156218)(s16, void *, void *, void *);
 typedef s32 (*fn_1_15C6C0_F_fn_1_F1B94)(void);
 typedef s8 (*fn_1_15C6C0_F_fn_1_149FB4)(s32);
@@ -278,10 +277,6 @@ static inline s32 fn_1_15C6C0_ordinal(s32 n) {
     return teen ? 3 : last - 1;
 }
 
-/* WARNING: compiler-diff device, not original code: opt_lifetimes off (123 rows of register numbers
- * in fn_1_15C6C0 without it). */
-#pragma opt_lifetimes off
-
 void fn_1_15C6C0(s32 arg0, s32 arg1) {
     FontDrawPacket p;
     Strips strips = {{{0, 0, 75, 100}, {76, 0, 35, 100}, {152, 0, 75, 100}, {76, 0, 35, 100}, {228, 0, 75, 100}, {304, 0, 75, 100}}};
@@ -320,7 +315,7 @@ void fn_1_15C6C0(s32 arg0, s32 arg1) {
     else if (lbl_1_bss_3C30.unk_0 & 0x4000000) start = 0;
     else start = 300;
 
-    entry = (PlayerRecord *)((u8 *)&lbl_1_bss_3C30 + ((Player *)((fn_1_15C6C0_F_fn_1_86254)fn_1_86254)(arg1))->index * 0xA0 + 0xD4);
+    entry = (PlayerRecord *)((u8 *)&lbl_1_bss_3C30 + ((Player *)fn_1_86254(arg1))->index * 0xA0 + 0xD4);
     height = (fn_1_486C4(0x941D) >> 1) & 0x7FFF;
     width = fn_1_486C4(0x941D);
     ((fn_1_15C6C0_F_fn_1_156218)fn_1_156218)(lbl_1_bss_3C30.unk_6, &rank1, &rank2, &rank3);
@@ -340,10 +335,11 @@ void fn_1_15C6C0(s32 arg0, s32 arg1) {
     }
 
     if (lbl_1_bss_3C30.unk_5 == 2 && ((fn_1_15C6C0_F_fn_1_F1B94)fn_1_F1B94)()) {
-        work = 480 - arg0;
-        fade = CLAMP(work / 120.0f, 0.0f, 1.0f);
+        s32 elapsed = 480 - arg0;
+
+        fade = CLAMP(elapsed / 120.0f, 0.0f, 1.0f);
         if (((fn_1_15C6C0_F_fn_1_F1B94)fn_1_F1B94)() == 1) {
-            f32 amount = CLAMP(work / 10.0f, 0.0f, 1.0f);
+            f32 amount = CLAMP(elapsed / 10.0f, 0.0f, 1.0f);
             f32 growth;
             p = lbl_1_rodata_26F8;
             growth = 20.0f * (1.0f - amount);
@@ -417,7 +413,7 @@ void fn_1_15C6C0(s32 arg0, s32 arg1) {
     }
 
     if (lbl_1_bss_3C30.unk_5 == 2) {
-        entry2 = (PlayerRecord *)((u8 *)&lbl_1_bss_3C30 + ((Player *)((fn_1_15C6C0_F_fn_1_86254)fn_1_86254)(arg1))->index * 0xA0 + 0xD4);
+        entry2 = (PlayerRecord *)((u8 *)&lbl_1_bss_3C30 + ((Player *)fn_1_86254(arg1))->index * 0xA0 + 0xD4);
         bad = 0;
         fn_1_12EF80(lbl_1_bss_3C30.unk_6, &a, &b);
         best = lbl_1_bss_3C30.unk_1464;
@@ -592,8 +588,6 @@ void fn_1_15C6C0(s32 arg0, s32 arg1) {
         }
     }
 }
-
-#pragma opt_lifetimes reset
 
 #undef CLAMP
 #undef CONVERT
