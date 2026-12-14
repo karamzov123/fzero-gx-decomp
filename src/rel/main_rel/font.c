@@ -85,7 +85,7 @@ typedef struct fn_1_48D80_Sprite {
     FontColor color;
     FontColor addColor;
     u8 pad_40[0x10];
-    void (*draw)(struct fn_1_48D80_Sprite *, Vec3 *);
+    void (*draw)(const struct fn_1_48D80_Sprite *, Vec3 *);
 } fn_1_48D80_Sprite;
 
 /* fn_1_492F0 */
@@ -373,7 +373,7 @@ extern int strncmp(const char *, const char *, size_t);
 void fn_1_487EC(void);
 int fn_1_48A0C(int ch, s32 idx, FontInfo *font, int noLoad);
 void fn_1_48C28(int index);
-void fn_1_48D80(fn_1_48D80_Sprite *sprite);
+void fn_1_48D80(const fn_1_48D80_Sprite *sprite);
 void fn_1_492F0(ShapeParams *arg, f32 out[4][3]);
 void fn_1_49410(void);
 void fn_1_494CC(u8 value);
@@ -913,7 +913,9 @@ char lbl_1_data_1BCF4[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopq
 #define GX_FIFO_F32 (*(volatile f32 *)GX_FIFO_BASE)
 
 
-void fn_1_48D80(fn_1_48D80_Sprite *sprite) {
+/* F-Zero AX (GFZJ8P Rev C, main.dol, 80051cc8) reads the flags again after the last vertex. Retail reads them during
+ * the vertices because `sprite` points to const: the scheduler moves a load from a const object past volatile stores. */
+void fn_1_48D80(const fn_1_48D80_Sprite *sprite) {
     /* the font data block also holds the texture table and the assert strings */
     Vec3 *p2;
     Vec3 *p3;
@@ -931,7 +933,6 @@ void fn_1_48D80(fn_1_48D80_Sprite *sprite) {
     FontColor addColor;
     FontColor color;
     u32 id;
-    u32 flags;
     f32 x;
     f32 y;
     f32 z;
@@ -1055,13 +1056,7 @@ void fn_1_48D80(fn_1_48D80_Sprite *sprite) {
     }
 
     GXBegin(0x80, 7, 4);
-    /* WARNING: compiler-diff device, not original code (carried from main): the two volatile reads
-     * order the first coordinate and the flag snapshot with the FIFO submission. */
-    {
-        f32 firstX = *(volatile f32 *)&v0.x; /* ordered submission snapshot */
-        flags = *(volatile u32 *)&sprite->flags; /* ordered submission snapshot */
-        GX_FIFO_F32 = firstX;
-    }
+    GX_FIFO_F32 = v0.x;
     GX_FIFO_F32 = v0.y;
     GX_FIFO_F32 = z;
     GX_FIFO_F32 = u0;
@@ -1082,7 +1077,7 @@ void fn_1_48D80(fn_1_48D80_Sprite *sprite) {
     GX_FIFO_F32 = u0;
     GX_FIFO_F32 = t1;
 
-    if (flags & 0x4000000) {
+    if (sprite->flags & 0x4000000) {
         fn_1_4E0F4();
         fn_80074188(0, 0, fn_1_A5D88(), fn_1_A5DB0());
     }
