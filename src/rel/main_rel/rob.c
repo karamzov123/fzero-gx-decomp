@@ -396,12 +396,6 @@ typedef struct {
 
 /* fn_1_7F3AC */
 typedef struct {
-    s32 active;
-    s32 entries[5];
-} Fn1_8F494_Object;
-
-/* fn_1_7F3AC */
-typedef struct {
     u8 pad_0[0x148];
     u8 pad_148[0x20];
     u8 pad_168[0x40];
@@ -5005,7 +4999,7 @@ void fn_1_8E728(struct Unk_1_8E728 *p, u8 arg1);
 void fn_1_8E7D0(Fn8E7D0Car *car, s32 idx, u32 mask, u32 mask2);
 void fn_1_8F198(Fn1_8F198_Object *obj, s32 idx, u32 mask, u32 mask2);
 void fn_1_8F45C(Fn1_8F45C_Object *obj, s32 idx, u32 mask, u32 mask2);
-void fn_1_8F494(Fn1_8F494_Object *obj);
+void fn_1_8F494(Fn9012CCar *obj);
 void fn_1_8F5A4(Fn1_8F5A4_Object *obj);
 void fn_1_8F62C(void *context);
 void fn_1_8FE74(Fn8FE74Obj *arg0, Fn8FE74Entry *arg1, s32 arg2);
@@ -6370,23 +6364,38 @@ void fn_1_8F45C(Fn1_8F45C_Object *obj, s32 idx, u32 mask, u32 mask2) {
 /* fzgx:end fn_1_8F45C */
 
 /* fzgx:begin fn_1_8F494 */
-void fn_1_8F494(Fn1_8F494_Object *obj) {
+/* The first archive slot in use, or -1. */
+static inline s32 rob_first_slot(Fn9012CCar *obj) {
+    s32 value = -1;
     s32 i;
-    s32 *entry;
+
+    for (i = 0; i < 5; i++) {
+        if (obj->unk_4[i] != -1) {
+            value = obj->unk_4[i];
+            break;
+        }
+    }
+    return value;
+}
+
+static inline void rob_free_slot(s32 *slot) {
+    if (*slot != -1) {
+        fn_1_12A734(*slot);
+        *slot = -1;
+    }
+}
+
+/* Frees the car's archive slots.
+ * REVIEW NOTE: the two helpers above are inferred. Retail inlines this function in fn_1_9012C and fn_1_913FC and also
+ * keeps it on its own. MWCC does both unasked only if the function is small before its own inlines are expanded; with
+ * the two loop bodies as helpers it is, and all three match. F-Zero AX (disc GFZJ8P Rev C, main.dol, 800a2a4c) has the
+ * same two loops and calls the function from its counterparts of both callers. */
+void fn_1_8F494(Fn9012CCar *obj) {
     s32 value;
-    s32 *entry2;
     s32 k;
 
-    if (obj->active != 0) {
-        value = -1;
-        entry = &obj->active;
-        for (i = 0; i < 5; i++) {
-            if (entry[1] != -1) {
-                value = obj->entries[i];
-                break;
-            }
-            entry++;
-        }
+    if (obj->unk_0 != 0) {
+        value = rob_first_slot(obj);
         if (value != -1) {
             fn_1_12A2B8(1);
             fn_1_12A2D0(value);
@@ -6394,23 +6403,18 @@ void fn_1_8F494(Fn1_8F494_Object *obj) {
             fn_1_12A2B8(0);
         }
         fn_1_9724C(obj);
-        fn_1_107C4C( (Fn1_8F494_Object *)(obj));
+        fn_1_107C4C(obj);
         fn_1_966A0((void *)obj);
         fn_1_95EF0((void *)obj);
-        fn_1_8F5A4( (Fn1_8F5A4_Object *)(Fn1_8F494_Object *)(obj));
+        fn_1_8F5A4((Fn1_8F5A4_Object *)obj);
         GXInvalidateTexAll();
-        entry2 = (s32 *)obj;
         for (k = 0; k < 5; k++) {
-            if (entry2[1] != -1) {
-                fn_1_12A734(entry2[1]);
-                entry2[1] = -1;
-            }
-            entry2++;
+            rob_free_slot(&obj->unk_4[k]);
         }
         if (value != -1) {
             fn_1_12A2B8(0);
         }
-        obj->active = 0;
+        obj->unk_0 = 0;
     }
 }
 /* fzgx:end fn_1_8F494 */
@@ -6650,57 +6654,6 @@ void fn_1_900C4(void) {
 /* fzgx:end fn_1_900C4 */
 
 /* fzgx:begin fn_1_9012C */
-/* fn_1_8F494, inlined */
-
-/* WARNING: compiler-diff device, not original code: static inline copy of fn_1_8F494, shared by fn_1_9012C and
- * fn_1_913FC (retail inlines it in both). Calling fn_1_8F494 is not auto-inlined (434 words); declaring it `inline`
- * drops its out-of-line copy; making fn_1_8F494 a wrapper of this helper loses its `mr r4,r27` entry copy. Both
- * callers must pass the parameter's own type: any pointer conversion at the call (cast or void *) turns the
- * `obj->unk_4[i]` load into `addi r0,r3,4; lwzx` (3 words). */
-static inline void fn_1_8F494_inline(Fn9012CCar *obj) {
-    s32 *entry;
-    s32 i;
-    s32 *entry2;
-    s32 value;
-    s32 k;
-
-    if (obj->unk_0 != 0) {
-        value = -1;
-        entry = &obj->unk_0;
-        for (i = 0; i < 5; i++) {
-            if (entry[1] != -1) {
-                value = obj->unk_4[i];
-                break;
-            }
-            entry++;
-        }
-        if (value != -1) {
-            fn_1_12A2B8(1);
-            fn_1_12A2D0(value);
-        } else {
-            fn_1_12A2B8(0);
-        }
-        fn_1_9724C(obj);
-        fn_1_107C4C(obj);
-        fn_1_966A0((void *)obj);
-        fn_1_95EF0((void *)obj);
-        fn_1_8F5A4((Fn1_8F5A4_Object *)obj);
-        GXInvalidateTexAll();
-        entry2 = (s32 *)obj;
-        for (k = 0; k < 5; k++) {
-            if (entry2[1] != -1) {
-                fn_1_12A734(entry2[1]);
-                entry2[1] = -1;
-            }
-            entry2++;
-        }
-        if (value != -1) {
-            fn_1_12A2B8(0);
-        }
-        obj->unk_0 = 0;
-    }
-}
-
 static inline int fn_1_9012C_cycle(Fn9012CCar *car, Fn9012CPart *part, s32 step) {
     s32 count;
     s32 id;
@@ -6981,7 +6934,7 @@ void fn_1_9012C(Fn9012CCar *car) {
                 }
             }
         }
-        fn_1_8F494_inline(car);
+        fn_1_8F494(car);
         fn_1_8F198((void *)car, lbl_1_bss_6E964, 0xF8000000, 0xF0000000);
         if (same) {
             if (car->unk_148[0].unk_8 != NULL && car->unk_148[0].unk_C != NULL) {
@@ -7237,7 +7190,7 @@ void fn_1_913FC(Fn9012CCar *car) {
                 }
             }
         }
-        fn_1_8F494_inline(car);
+        fn_1_8F494(car);
         fn_1_8F198((void *)car, lbl_1_bss_6E964, 0xF8000000, 0xF0000000);
         if (keep) {
             if (car->unk_148[0].unk_8 != NULL && car->unk_148[0].unk_C != NULL) {

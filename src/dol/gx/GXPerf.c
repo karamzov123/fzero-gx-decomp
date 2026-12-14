@@ -179,6 +179,8 @@ void GXSetGPMetric(GXPerf0 perf0, GXPerf1 perf1) {
     gx->bpSentNot = 0;
 }
 
+/* The SDK source has these scheduling pragmas: zeldaret/tp's CC0 GXPerf.c puts the same off/reset pair around each of
+ * the functions here that read hardware counters. */
 #pragma scheduling off
 
 /* GXReadGPMetric: reads the four CP performance counters. */

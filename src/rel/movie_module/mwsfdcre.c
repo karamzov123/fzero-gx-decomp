@@ -211,9 +211,6 @@ static int mwsfcre_CnvBufFmt(int format) {
 
 /* Adds up the sizes that fn_12_3763C allocates for these parameters. MWCC folds the constants of a sum only
  * within one type, so the int, long and u32 terms keep retail's three constants (0x20, 0x840, 0x4800). */
-/* WARNING: compiler-diff device, not original code: the last terms of the sum are in another order without
- * it (6 words). */
-#pragma opt_propagation off
 int fn_12_38704(MwsCreateParams *params) {
     int frame_count;
     long work_sjb;
@@ -227,8 +224,7 @@ int fn_12_38704(MwsCreateParams *params) {
     int bps;
     int file_type;
     int sector_count;
-    int frame_size;
-    int work_tab;
+    long work_tab;
     int work_rfb;
 
     sector_count = params->decoder_count;
@@ -265,14 +261,12 @@ int fn_12_38704(MwsCreateParams *params) {
     if (params->buffer_format >= 4 || params->buffer_format < 0) {
         MWSFSVM_Error("E206011: MwsfdCrePrm: illigal buffmt.");
     }
-    frame_size = mwsfcre_CalcFrameSize(width, height);
-    work_rfb = frame_size * 2;
-    work_tab = frame_count * frame_size;
+    work_tab = mwsfcre_CalcFrameSize(width, height); /* one frame, then frame_count of them */
+    work_rfb = work_tab * 2;
+    work_tab = frame_count * work_tab;
     return work_sib + work_vib + work_aib + 0x20 + work_sjb + 0x40 + 0x800 + work_rfb + work_tab +
            work_adxibuf + work_adxwk + 0x4000 + 0x700 + 0x100;
 }
-
-#pragma opt_propagation reset
 
 static int mwsfcre_CalcCompoWork(MwsCreateParams *params) {
     int size = fn_12_35DB4(params->width, params->height);
@@ -353,7 +347,7 @@ int fn_12_38340(MwsPlayer *player, MwsCreateParams *params, void **buffers) {
 static int mwsfcre_MallocFrmTbl(MwsPlayer *player, const MwsCreateParams *params, void **frame_buffers) {
     int result = 0;
     int frame_count = params->frame_count;
-    int frame_size;
+    long frame_size;
     int index;
     int width;
     int height;
@@ -383,9 +377,6 @@ static void *mwsfcre_MallocX(MwsPlayer *player, int size) {
     return mwsfcre_Malloc(player, size);
 }
 
-/* WARNING: compiler-diff device, not original code: three words of the second frame-size sum are in another
- * order without it (70 spellings of the sum and of the helpers tried). */
-#pragma opt_dead_assignments off
 /* mwsfcre_CreateSfd */
 SfdHandle *fn_12_3763C(MwsPlayer *player, MwsCreateParams *params) {
     int frame_height;
@@ -569,7 +560,6 @@ SfdHandle *fn_12_3763C(MwsPlayer *player, MwsCreateParams *params) {
     return sfd;
 }
 
-#pragma opt_dead_assignments reset
 
 /* Not in the retail code. */
 void mwPlyAttachPicUsrBuf(MwsPlayer *player, MwsPictureUserConfig *config) {

@@ -4,6 +4,7 @@
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
+#include "rel/main_rel/background_curve.h"
 #include "dolphin/types.h"
 #include "dolphin/hw_regs.h"
 #include "dolphin/os/OSCache.h"
@@ -484,21 +485,12 @@ typedef struct {
 
 /* fn_1_59EE4 */
 typedef struct {
-    s32 type;
-    f32 time;
-    f32 value;
-    f32 tanIn;
-    f32 tanOut;
-} Fn59EE4CurveKey;
-
-/* fn_1_59EE4 */
-typedef struct {
     u8 pad_0[0xf90];
     u32 seed;
     u8 pad_f94[0x1c];
-    Fn59EE4CurveKey curve_x[2];
-    Fn59EE4CurveKey curve_y[2];
-    Fn59EE4CurveKey curve_z[2];
+    BackgroundCurveKey curve_x[2];
+    BackgroundCurveKey curve_y[2];
+    BackgroundCurveKey curve_z[2];
 } Fn59EE4Data;
 
 /* fn_1_59EE4 */
@@ -1313,7 +1305,6 @@ typedef struct FnNode {
 } FnNode;
 
 /* fn_1_5EB98 */
-typedef struct { s32 type; f32 time, value, tanIn, tanOut; } Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey;
 
 /* fn_1_5EB98 */
 struct Sig_fn_1_9EA94_fn_1_9EA94_Arg0 { u8 pad_0[0xC]; f32 unk_C; };
@@ -3178,7 +3169,6 @@ extern u16 fn_1_96A68(Fn196A68Object_635BC *object, void *arg1);
 extern u16 fn_1_96BC0(Fn196BC0Object_635BC *object, void *arg1);
 extern s32 fn_1_97174(EventNode *arg0, s32 arg1, void *arg2);
 extern void *fn_1_9CE1C(const char *, s32);
-extern f32 fn_1_9E14C(s32, void *, f32);
 extern void fn_1_9EA94(void *);
 extern void fn_1_9F7DC(void);
 extern void fn_1_9F870(void);
@@ -4545,9 +4535,9 @@ void fn_1_59D54(fn_1_59D54_Effect *effect) {
 /* fzgx:end fn_1_59D54 */
 
 /* fzgx:begin fn_1_59EE4 */
-static Fn59EE4CurveKey lbl_1_data_1D648[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
-static Fn59EE4CurveKey lbl_1_data_1D670[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
-static Fn59EE4CurveKey lbl_1_data_1D698[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
+static BackgroundCurveKey lbl_1_data_1D648[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
+static BackgroundCurveKey lbl_1_data_1D670[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
+static BackgroundCurveKey lbl_1_data_1D698[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
 
 static inline f32 fn_1_59EE4_vec_len(Fn59EE4Vec *v) {
     return lbl_8006D0B4(mathutil_sum_of_sq_3(v->x, v->y, v->z));
@@ -4661,9 +4651,9 @@ void fn_1_59EE4(Fn59EE4Effect *effect) {
     step = 1.0f / 12.0f;
     for (i = 5; i > 0; i--) {
         t = 1.0f - ((i + 1) * step);
-        cur.x = fn_1_9E14C(2, lbl_1_data_1D648, t);
-        cur.y = fn_1_9E14C(2, lbl_1_data_1D670, t);
-        cur.z = fn_1_9E14C(2, lbl_1_data_1D698, t);
+        cur.x = fn_1_9E14C(t, 2, lbl_1_data_1D648);
+        cur.y = fn_1_9E14C(t, 2, lbl_1_data_1D670);
+        cur.z = fn_1_9E14C(t, 2, lbl_1_data_1D698);
         {
             Fn59EE4Vertex *v = &out[1];
             v->pos.x = cur.x + fn_1_59EE4_jitter(0.25f);
@@ -6260,9 +6250,9 @@ void fn_1_5EB08(FnObj *object) {
 
 /* fzgx:begin fn_1_5EB98 */
 #include "mathutil_lc.h"
-static Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey lbl_1_data_1D7A8[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
-static Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey lbl_1_data_1D7D0[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
-static Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey lbl_1_data_1D7F8[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
+static BackgroundCurveKey lbl_1_data_1D7A8[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
+static BackgroundCurveKey lbl_1_data_1D7D0[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
+static BackgroundCurveKey lbl_1_data_1D7F8[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
 #define GAME_MAIN_REL_CAMERA_TYPES_H
 
 /* end game/main_rel/camera_types.h */
@@ -6345,9 +6335,9 @@ verts[0].color=loc_20;
 vout=&verts[1];
 for(v44=14; v44>0; v44--) {
 v42=1.0f - ((v44+1) / 16.0f);
-t4=fn_1_9E14C(2,(Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey *)(((u8 *)lbl_1_data_1D7A8)),v42);
-t5=fn_1_9E14C(2,(Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey *)(((u8 *)lbl_1_data_1D7D0)),v42);
-t6=fn_1_9E14C(2,(Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey *)(((u8 *)lbl_1_data_1D7F8)),v42);
+t4=fn_1_9E14C(v42, 2, lbl_1_data_1D7A8);
+t5=fn_1_9E14C(v42, 2, lbl_1_data_1D7D0);
+t6=fn_1_9E14C(v42, 2, lbl_1_data_1D7F8);
 if((*(u16 *)((v0)+(178))) ==1) v43=v31;
 else v43=0.25f;
 v48 = effect_rand_step() / 32767.0f - 0.5f;

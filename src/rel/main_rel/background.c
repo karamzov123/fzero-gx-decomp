@@ -1,7 +1,9 @@
 #include "rel/main_rel/course_background.h"
 #include "types.h"
+#include "psvec_set_xyz.h"
 #include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/globals.h"
+#include "rel/main_rel/background_curve.h"
 #include "fpscr.h"
 #include "psvec.h"
 #include "ppc_intrinsics.h"
@@ -29,13 +31,6 @@ typedef struct {
 #endif
 extern Obj_1_bss_84 lbl_1_bss_84;
 
-typedef struct {
-    s32 type; /* 0: constant, 1: linear, otherwise Hermite */
-    f32 time;
-    f32 value;
-    f32 tanIn;
-    f32 tanOut;
-} BackgroundCurveKey;
 /* the background module's per-background name-match rule: type 0 prefix, 1 exact, 2 suffix; a NULL name ends a list */
 typedef struct {
     s32 type;
@@ -335,7 +330,6 @@ extern void fn_1_9D994(int);
 extern s8 fn_1_86624(void);
 extern void fn_1_9ADCC(Obj_1_data_2A7E0_At3C *, s32);
 extern void fn_1_42E74(void *object);
-extern f32 fn_1_9E170(s32 count, const BackgroundCurveKey *keys, s32 *cursor, f32 t);
 extern void lbl_8006DFE8(Fn183D28Vec3 *);
 extern s32 fn_1_79C88(EffectManager *manager, u32 *out, s32 reverse, f32 value);
 extern u32 lbl_1_bss_38460[21];
@@ -398,7 +392,6 @@ extern void fn_1_45850(void *);
 extern void fn_1_4247C(void *, void *, void *);
 extern void fn_1_426E4(void *, void *);
 extern s32 fn_1_9D93C(s32 arg0, u32 *arg1);
-extern f32 fn_1_9E14C(s32 count, BackgroundCurveKey *keys, f32 t);
 extern void fn_1_A2D84(u32 arg0);
 extern void fn_1_555D0(Sig_fn_1_555D0_Object *);
 extern void lbl_8006E0B4(f32, f32, f32);
@@ -2281,11 +2274,10 @@ typedef struct {
     fn_1_9C724_Part *unk_8;
 } fn_1_9C724_Entry;
 
-/* WARNING: compiler-diff device, not original code: 130 diff lines without it */
-#pragma opt_propagation off
-
 /* Builds the draw-group mask placed objects are tested against (Big Blue swaps its above- and under-water
- * groups by camera height) and records the followed machine and viewport slot for this frame. */
+ * groups by camera height) and records the followed machine and viewport slot for this frame.
+ * REVIEW NOTE: the vec_set_xyz call is inferred. The counterpart in F-Zero AX (disc GFZJ8P Rev C, main.dol, 80008f78)
+ * has no branch for this camera mode, so it shows nothing about the call. With plain stores 5 rows differ. */
 
 void fn_1_9C724(void) {
     static s32 lbl_1_data_2CC2C = -1;
@@ -2310,8 +2302,6 @@ void fn_1_9C724(void) {
     fn_1_9C724_Part *part;
     s32 t;
     u32 off;
-    u32 root_group;
-    f32 z;
 
     viewports = fn_1_58C4();
     slot = ((s32)fn_1_5910());
@@ -2375,13 +2365,8 @@ void fn_1_9C724(void) {
                 stored = lbl_1_bss_6EA40[slot];
             }
         } else if (((s32)camera_is_mode_0x0b()) != 0) {
-            z = -0.1f;
-            pos.y = 1.0f;
-            pos.x = 0.0f;
-            pos.z = z;
-            part = ((fn_1_9C724_Entry *)lbl_1_bss_3BE0->unk_C)->unk_8;
-            root_group = part != NULL ? part->unk_38 : 0;
-            group = root_group;
+            vec_set_xyz(&pos, 0.0f, 1.0f, -0.1f);
+            group = ((fn_1_9C724_Entry *)lbl_1_bss_3BE0->unk_C)->unk_8 != NULL ? ((fn_1_9C724_Entry *)lbl_1_bss_3BE0->unk_C)->unk_8->unk_38 : 0;
         } else if (car_flag == 0 && (flags & 0x800)) {
             pos = (((fn_1_9C724_Vec *)&lbl_1_bss_6EA10))[slot];
             group = lbl_1_bss_6EA40[slot];
@@ -2426,7 +2411,6 @@ void fn_1_9C724(void) {
     }
 }
 
-#pragma opt_propagation reset
 
 typedef struct {
     u8 pad[0x30];
@@ -3059,13 +3043,6 @@ void fn_1_9D9E4(void) {
         i++;
     }
 }
-/* WARNING: compiler-diff device, not original code. Layout stub for .rodata 0x4264..0x4280: aggregate
- * templates of a function the link stripped (no retail code reads them); it sits ahead of fn_1_9DB04's own literals. */
-static void background_layout_rodata_4264(volatile u32 *o) { /* volatile keeps the copy and its template */
-    u32 t[7] = {0x00FF00FF, 0, 0, 0, 0, 0, 0};
-    o[0] = t[0];
-    o[1] = t[6];
-}
 
 void fn_1_9DB04(void) {
     static BackgroundCurveKey keys[5] = {
@@ -3075,12 +3052,14 @@ void fn_1_9DB04(void) {
         {1, 6.0f, -60.0f, 54.54546f, 54.54546f},
         {1, 6.1f, 0.0f, 0.0f, 0.0f},
     };
+    /* REVIEW NOTE: these three locals are inferred from the unread initialisers at .rodata 0x4264 (a green, two zero points). */
+    GXColor color = {0, 255, 0, 255};
+    Vec start = {0.0f, 0.0f, 0.0f};
+    Vec end = {0.0f, 0.0f, 0.0f};
     f32 v[3];
     f32 arr[30];
     s16 angle;
     s32 i;
-    struct { s32 value; } j;
-    f32 zero;
     f32 x;
 
     if ((s32)lbl_1_data_2A7E0.unk_74 != 0) {
@@ -3088,7 +3067,7 @@ void fn_1_9DB04(void) {
         if (x > keys[4].time) {
             lbl_1_data_2A7E0.unk_74 = 0;
         }
-        angle = (s16)(fn_1_9E14C(5, keys, x) * 182.04445f);
+        angle = (s16)(fn_1_9E14C(x, 5, keys) * 182.04445f);
 #if VERSION == VERSION_JPN
         /* GFZJ01 has no fn_1_3FC48 gate on this trigger. */
         if (3.0 == x && (s16)fn_1_3F0C8() == 0x28) {
@@ -3133,16 +3112,15 @@ void fn_1_9DB04(void) {
         }
     }
 
-    zero = 0.0f;
     if (lbl_1_data_2A7E0.unk_80 != 0 && (s32)lbl_1_data_2A7E0.unk_74 != 0) {
-        for (j.value = 0; j.value < (s8)lbl_1_data_2A7E0.unk_70; j.value++) {
-            if (arr[j.value] <= zero) {
+        for (i = 0; i < (s8)lbl_1_data_2A7E0.unk_70; i++) {
+            if (arr[i] <= 0.0f) {
                 continue;
             }
-            lbl_8006DFE8((Fn183D28Vec3 *)(lbl_1_data_2A7E0.unk_78 + ((0x30) * j.value)));
+            lbl_8006DFE8((Fn183D28Vec3 *)(lbl_1_data_2A7E0.unk_78 + ((0x30) * i)));
             lbl_8006E0B4(0.0f, 0.05f, 2.75f);
             mathutil_mtxA_rotate_x(angle);
-            fn_1_55FF0(arr[j.value]);
+            fn_1_55FF0(arr[i]);
             fn_1_555D0((Sig_fn_1_555D0_Object *)lbl_1_data_2A7E0.unk_80);
         }
     }

@@ -8,6 +8,7 @@
 #include "psvec.h"
 #include "game/pad.h"
 #include "scene_id.h"
+#include "rel/main_rel/grand_prix_cup.h"
 
 /* Accepted shortcut (for now): the prototypes of functions of other translation units in this file follow the
  * retail call sites of game.c. Some differ from the definition that main has in the other file:
@@ -5068,8 +5069,6 @@ extern void fn_1_9CC6C(void *arg0, s32 arg1);
 extern u32 fn_1_9D260(void);
 extern void fn_1_9D360(void);
 extern void fn_1_9D77C(u32, u32);
-extern void fn_1_9E14C();
-extern void fn_1_9E170(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
 extern void fn_1_A0680(void);
 extern void fn_1_A0978(void);
 extern u32 fn_1_A0AA4(void);
@@ -5371,10 +5370,9 @@ extern void *lbl_801A63D0;
    the load `lis; addi; lwz 0(rX)`. */
 /* fzgx-allow: S2 the SDK's OSAlloc.c declares the current heap handle volatile */
 extern volatile u32 lbl_801A6410;
-/* WARNING: compiler-diff device, not original code (the dead reads are carried from main, this spelling is a
-   reconstruction that retail does not prove). game.c is the only TU with reads of the heap handle whose value is
-   discarded (21 sites, each after a loading step). They are what is left of a debug call that took the handle; its body
-   is not in the retail build. The bare statement `lbl_801A6410;` compiles to the same code. */
+/* REVIEW NOTE: retail loads the current heap handle at 21 places in this file, each after a loading step, and never uses
+   the value. The handle is volatile, so each load stands for a real expression in the source: most likely a heap report
+   that the release build compiled out. The reads are retail's; only this function and its name are inferred. */
 static inline void game_heap_report(u32 heap) { }
 extern u32 lbl_801A66A0;
 extern u32 lbl_801A66B4;
@@ -5523,7 +5521,6 @@ u32 fn_1_3FC48(void);
 u32 fn_1_3FC58(void);
 void fn_1_3FC68(s32 enabled);
 u32 fn_1_3FC8C(void);
-u8 fn_1_3FC9C(void);
 void fn_1_3FCB0(s32 value);
 void fn_1_3FCD4(u32 mask);
 u32 fn_1_3FCF8(void);
@@ -5967,7 +5964,9 @@ u8 lbl_1_bss_38218[0x238];
 
 /* fzgx:begin fn_1_2C768 */
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
-/* WARNING: compiler-diff device, not original code (NEW, not on main, owner accepted 2026-11-23).
+/* LOST CODE (docs/LOST_CODE.md): a debug print function is gone. Only its four strings and its place at the top of
+ * the file are left.
+ * WARNING: compiler-diff device, not original code (NEW, not on main, owner accepted 2026-11-23).
  * A function that no retail code calls. It holds four debug strings and it must be the first function of the file.
  * Retail evidence: (1) .data 0x5F0C..0x5F5B holds these four strings before the first string of fn_1_2C97C, and no
  * retail code reads them. (2) MWCC numbers the pool base registers of a function by the order in which the file first
@@ -10572,11 +10571,13 @@ void fn_1_36B10(void)
     if (lbl_1_bss_3C30.unk_0 & 4) {
         return;
     }
-    /* WARNING: compiler-diff device, not original code (carried from main): __cntlzw(0) keeps retail's dead
-       pad test (lhz; rlwinm. with no branch). The body must be something the optimizer keeps and the code
-       generator deletes: an empty body, `;`, an empty inline call or a dead local store drop the whole test. */
-    if (PAD_BIT(lbl_1_bss_D58.unk_0, 10)) {
-        PPC_CNTLZW(0);
+    /* WARNING: compiler-diff device, not original code: the second button test below. It is there because it matches;
+     * nothing shows which test, if any, stood there.
+     * The first test is original: a debug button check without its body. Retail tests bit 10 of the held buttons and
+     * then does nothing with the result. F-Zero AX (disc GFZJ8P Rev C, main.dol, address 80061794) has the same dead
+     * test at the same place. An empty body alone loses it; a second one-bit test keeps it and leaves no code itself.
+     * Bit 11 of the pressed buttons comes from camera_c.c, which resets its debug views on this pair. */
+    if (PAD_BIT(lbl_1_bss_D58.unk_0, 10) && PAD_BIT(lbl_1_bss_D58.unk_8, 11)) {
     }
     if (lbl_1_bss_50E8 != -1) {
         if (lbl_1_bss_50E8 == 0x24) {

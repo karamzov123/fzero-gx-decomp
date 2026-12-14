@@ -1,6 +1,7 @@
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
+#include "msl/math.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/sound.h"
 #include "dolphin/hw_regs.h"
@@ -3236,7 +3237,9 @@ void fn_1_A2A70(u32 arg0, s32 arg1) {
     s32 v0_2;
     f32 v1;
     s32 v0;
-    /* WARNING: compiler-diff device, not original code: volatile stack slot; a plain s32 changes 90 disassembly lines */
+    /* WARNING: compiler-diff device, not original code: volatile stack slot; a plain s32 changes 90 disassembly lines.
+     * Tried: helpers that take the value or the result by pointer, pointer to const included, and structs, unions and
+     * arrays; MWCC keeps the value in a register in all of them. No other function in GX has this store and reload. */
     volatile s32 loc_8;  /* fzgx-allow: S2 retail round-trips the float through a stack slot */
     u8 *v11;
     s32 i;
@@ -3739,9 +3742,6 @@ void fn_1_A3C78(s32 arg0, s32 arg1) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code: pool_data off. With 3+ native float literals MWCC pools them behind a ...rodata.0 base register; retail addresses each constant directly (lis/lfs sym@ha/@l). Removing it changes 309 instructions (reading the constants as lbl_1_rodata_XXXX objects still leaves 189, a permuted FPR allocation). */
-#pragma pool_data off
-
 #define SQ(x) ((x) * (x))
 static inline f32 fn_1_A3D5C_CLAMP(f32 x, f32 lo, f32 hi) {
     if (x < lo) {
@@ -3849,7 +3849,6 @@ u8 fn_1_A3D5C(void *obj, s8 *pan, s8 *span, u8 *vol) {
     }
     return ret;
 }
-#pragma pool_data reset
 
 /* The sound TU's .bss (retail lbl_1_bss_6EA98): retail addresses every
    object below off one section base register, so they are defined here in
@@ -4056,9 +4055,6 @@ void fn_1_A4268(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code: pool_data off. Same cause as fn_1_A3D5C; removing it changes 223 instructions (named lbl_1_rodata_XXXX reads leave 94). */
-#pragma pool_data off
-
 static inline f32 fn_1_A47F4_CLAMP(f32 x, f32 lo, f32 hi) {
     if (x < lo) {
         return lo;
@@ -4153,7 +4149,6 @@ void fn_1_A47F4(s32 index, u8 vol, u32 player, s8 *pitch, s8 *fine) {
     *pitch = (*pitch < -3) ? -3 : ((*pitch > 32) ? 32 : *pitch);
     *fine = (*fine < -64) ? -64 : ((*fine > 63) ? 63 : *fine);
 }
-#pragma pool_data reset
 
 typedef struct {
     u8 pad[0x10C];

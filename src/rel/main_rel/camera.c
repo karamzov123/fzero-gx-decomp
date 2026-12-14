@@ -551,11 +551,26 @@ extern void *lbl_801A66CC;
 #define CAM_MODE (*(s8 *)&lbl_1_bss_F68->unk_48)
 
 typedef struct {
+    f32 x;
+    f32 y;
+} CamViewportScale;
+
+typedef struct {
     u8 pad_0[0x58];
-    struct { f32 x; f32 y; } vp[4];
+    CamViewportScale scale[4];
 } CamViewport;
 
-#pragma opt_propagation off
+/* REVIEW NOTE: the two setters are inferred. fn_1_5948 reads the camera work pointer again for each
+ * component and addresses the scale off the passed pointer, which plain stores through the global
+ * do not give. fn_1_8708 reads the same two values back. */
+static inline void camera_set_viewport_scale_x(CamViewport *camera, u32 slot, f32 x) {
+    camera->scale[slot].x = x;
+}
+
+static inline void camera_set_viewport_scale_y(CamViewport *camera, u32 slot, f32 y) {
+    camera->scale[slot].y = y;
+}
+
 void fn_1_5948(u32 arg0) {
     f32 v6;
     f32 v7;
@@ -730,24 +745,16 @@ void fn_1_5948(u32 arg0) {
         break;
     }
     if (CAM_MODE == 0 || CAM_MODE == 9) {
-        Obj_1_bss_F68_Target *viewport;
-        viewport = (Obj_1_bss_F68_Target *)((u8 *)lbl_1_bss_F68 + arg0 * 8);
-        viewport->unk_58 = 1.0f;
-        viewport = (Obj_1_bss_F68_Target *)((u8 *)lbl_1_bss_F68 + arg0 * 8);
-        viewport->unk_5C = 1.0f;
+        camera_set_viewport_scale_x((CamViewport *)lbl_1_bss_F68, arg0, 1.0f);
+        camera_set_viewport_scale_y((CamViewport *)lbl_1_bss_F68, arg0, 1.0f);
         GXSetViewport(0.0f, 0.0f, v9, v10, 0.0f, 1.0f);
         fn_80074188(0, 0, v9, v10);
     } else {
-        Obj_1_bss_F68_Target *viewport;
-        u32 viewportOffset;
-        viewportOffset = arg0 * 8;
         v14 *= v9;
         v11 *= v10;
-        viewport = (Obj_1_bss_F68_Target *)((u8 *)lbl_1_bss_F68 + viewportOffset);
-        viewport->unk_58 = v12;
+        camera_set_viewport_scale_x((CamViewport *)lbl_1_bss_F68, arg0, v12);
         v12 *= v9;
-        viewport = (Obj_1_bss_F68_Target *)((u8 *)lbl_1_bss_F68 + viewportOffset);
-        viewport->unk_5C = v13;
+        camera_set_viewport_scale_y((CamViewport *)lbl_1_bss_F68, arg0, v13);
         v13 *= v10;
         GXSetViewport(v14, v11, v12, v13, v15, v16);
         fn_80074188(v14, v11, v12, v13);
@@ -813,7 +820,6 @@ void fn_1_5948(u32 arg0) {
     fn_1_A7024(v38, v40, v47, 90000.0f);
     fn_1_727C();
 }
-#pragma opt_propagation reset
 
 extern u32 fn_1_435C(u32 value);
 extern void fn_1_426C(s16 value);
@@ -1578,62 +1584,31 @@ s32 fn_1_7000(void) {
     return 0;
 }
 
-typedef struct {
-    u8 pad_0[2];
-    s16 unk_2;
-    u8 pad_4[0x1F8];
-} fn_1_707C_Entry;
-
-typedef struct {
-    u8 pad_0[0x6];
-    s16 unk_6;
-} fn_1_707C_Flag;
-
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 
-static inline fn_1_707C_Flag * fn_1_707C_read_pointer(void) { return (fn_1_707C_Flag *)live_camera; }
 s32 fn_1_707C(u8 arg0) {
-    u32 i;
-    s32 value;
-    fn_1_707C_Entry *cur;
-    u32 count;
-    u32 id;
-    fn_1_707C_Entry *entries;
-    fn_1_707C_Flag *flags;
     Obj_1_bss_F68_Target *obj;
-    fn_1_707C_Entry * fzgx_live;
+    u32 i;
+    u32 value;
 
-    if ((obj = (Obj_1_bss_F68_Target *)lbl_1_bss_F68) == 0) {
+    obj = lbl_1_bss_F68;
+    if (obj == 0) {
         return 0;
     }
 
-    fzgx_live = (fn_1_707C_Entry *)game_camera_entries;
-    entries = fzgx_live;
-    i = 0;
-    id = arg0;
-    count = obj->unk_49;
-    flags = fn_1_707C_read_pointer();
-    cur = entries;
-
-    {
-    u32 fzgx_loop_i_1063;
-for (fzgx_loop_i_1063 = 0; fzgx_loop_i_1063 < count; fzgx_loop_i_1063++) {
-        if ((fzgx_loop_i_1063 == 0 && ((s8)obj->unk_48 == 9 || (s8)obj->unk_48 == 10)) ||
-            (fzgx_loop_i_1063 == 3 && (s8)obj->unk_48 == 6)) {
-            value = flags->unk_6;
-        } else if (fzgx_loop_i_1063 == 1 && (s8)obj->unk_48 == 10) {
-            value = entries->unk_2;
+    for (i = 0; i < obj->unk_49; i++) {
+        if ((i == 0 && ((s8)obj->unk_48 == 9 || (s8)obj->unk_48 == 10)) || (i == 3 && (s8)obj->unk_48 == 6)) {
+            value = live_camera->unk_6;
+        } else if (i == 1 && (s8)obj->unk_48 == 10) {
+            value = game_camera_entries[0].unk_2;
         } else {
-            value = cur->unk_2;
+            value = game_camera_entries[i].unk_2;
         }
-        if (value == id) {
+        if (value == arg0) {
             return 1;
         }
-        cur = (fn_1_707C_Entry *)((u8 *)cur + 0x1FC);
     }
-    i = fzgx_loop_i_1063;
-}
     return 0;
 }
 

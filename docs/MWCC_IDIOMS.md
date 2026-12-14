@@ -143,6 +143,9 @@ file from what actually unblocked functions; keep each item one or two lines.
     four literal-order placeholders were a percentage, a clamp, a sign and a course-clearance helper).
   - if retail's pool has two constants in one order but loads or hoists them in the other, an out-of-line helper copy
     created them (effect_car.c `60 * (0.05 + 0.08 * k)`): within one function both orders are the same.
+  - if retail inlines a function *and* keeps it on its own, and ours is too big to inline, do not copy its body into a
+    `static inline`: parts of it were inlines themselves. rob.c fn_1_8F494 is inlined in both of its callers once its
+    two loop bodies are helpers (2026-12-13);
   - if `-inline auto` inlines a function that retail calls, the source had more statements: look for a loop, a
     local or an assignment that the current body folds away, not for `-inline on,noauto`.
 - `-inline auto`: small `static` functions in the same file are inlined into
@@ -916,10 +919,9 @@ example a sphere centre loaded z, y, x but stored x, y, z), hoisted out of the l
 FPRs. That is an unpropagated variable. `#pragma opt_propagation off` around the function confirms it
 (use it as a probe only). The accessory.c sphere family (fn_1_11A774, fn_1_11F250, fn_1_123050,
 fn_1_124AD4, fn_1_1256EC, fn_1_12744C) is the worked case: no natural C was found, and the functions
-landed with the marked device kernel `vec_set_xyz` (include/psvec_set_xyz.h), whose operands are not
-propagated. SMB1 writes register floats with inline-asm `stfs` in its mathutil helpers
-(`mathutil_mtxA_set_translate_xyz`), so an original asm store helper is plausible but unproven. The
-owners decide whether it is original. The whole-TU `-opt nopropagation` and the compilers 1.3, 1.3.2r
+landed with the kernel `vec_set_xyz` (include/psvec_set_xyz.h), whose operands are not propagated. It is
+accepted as an original helper (2026-12-13): F-Zero AX's debug modules have it as a function of its own.
+Its assembly body is inferred. The whole-TU `-opt nopropagation` and the compilers 1.3, 1.3.2r
 and 1.2.5n were measured and are wrong for this TU (21/99 match, 57, 49 and 101 failures).
 
 Levers from the same collapse that removed devices without new ones:
@@ -1306,3 +1308,71 @@ What decides registers and instructions at this setting:
 
 Use this build to check a shared library source. At `-O0` the compiler keeps nearly every choice of the source,
 so a form that matches both here and at `-O4,p` is close to the original text.
+
+## Parameter order is decided by the callers (2026-12-13, lane e24b, GC/1.3.2)
+
+Integer and float arguments travel in separate registers, so a function that only passes its parameters on compiles the
+same for `(s32 n, T *p, f32 t)` and `(f32 t, s32 n, T *p)`. The order still shows at the calls: it is the order in which
+MWCC creates the argument loads, and the scheduler keeps it where nothing else decides. `fn_1_9E14C` was defined with the
+time last. With the time first every caller is exact, and two need it: phys.c `fn_1_E2DCC` (12 rows) and operation.c
+`fn_8_B380` (8 rows, hidden until then by two pointers to the curve table).
+
+- `fn_1_9E194` (the curve's slope) is the same case: coli.c `fn_1_1C0D0` needs the time first (2 rows), phys.c fits both.
+- When a near-miss is a few swapped argument loads before a call, change the order of the callee's parameters first.
+- It explains argument loads only. A sweep over every mixed callee and inline helper of ten marked near-misses (and over
+  pairs of them) brought none of them closer: about 1,600 variants.
+- Two inline helpers that differ only in how they read one value are one helper that takes the value as an argument
+  (interview.c `fn_17_50F0`: the table's count, read through the slot for one object and through the object for others).
+- A `(s16)` at every use of a result means the callee returns s16 and the result is an s16 local. With an s32 prototype
+  MWCC needs the casts (profile.c `fn_16_1F1C`, `fn_16_23A8`, `fn_16_14D4`).
+- A loop over `(&array[1])[i]` means the first record is a member of its own (profile.c: one pilot, three partners).
+
+## Source shapes read from F-Zero AX's debug modules (2026-12-13, lane x25a)
+
+The `fzD.*.rel` modules of F-Zero AX (disc GFZJ8P Rev C) are barely optimized, so they show the statements, the
+locals and the helper calls of functions GX shares. AX is evidence only: the C is written for GX, and it stays only
+if GX's own bytes ask for it.
+
+- Array slots held in locals. `second = 2; third = second + 1;` and `slots[third]` makes GC/2.5 take the address of
+  `slots` again for the third slot, while `slots[3]` reuses the register (interview.c `fn_17_3E08`).
+- A clamp macro evaluates its value more than once. `CLAMP(x - 2.0f, 1.5f, 2.0f)` creates 1.5f before 2.0f in the
+  pool; with the difference in a local, or with an inline clamp helper, 2.0f comes first (spline_b.c `fn_1_F5D94`).
+- `.bss` order. A definition with a zero initializer takes its place where it stands in the file. One without takes
+  it at its first use. A variable out of first-use order needs an initializer, not a stripped function
+  (customize.c `lbl_3_bss_20840`).
+- `vec_set_xyz` (`include/psvec_set_xyz.h`) is an original helper: three debug modules have it as a function.
+- `FLAG_BIT` (`include/game/flag_bit.h`) is an original macro: the debug modules test single bits with a one-bit
+  rlwinm and compare the result as signed. Its name is ours.
+- A section base that needs a carrier can mean a wrong file boundary. face.c fn_1_D19B8 read its strings from a base owned
+  by two data units. The function before face.c, then in enemy_ctrl_c.c, used the same base, and all its strings in `.data`
+  order: it was face.c's loader. With it and the `.data` in face.c every string is a literal and the base appears unasked.
+  The reverse holds too: fn_1_D2FC0 has a base of its own, so the file ended before it.
+- `FLAG_CLEAR` (same header) is inferred, not an accepted original. `word &= ~MASK` is the normal spelling. The
+  macro is for the sites where retail loads the pointer again between the read and the store (the three
+  name_entry.c files), or uses rlwinm although the mask constant is in a register (coli.c `fn_1_1D0CC`). Each use
+  needs a REVIEW NOTE. F-Zero AX has the same reload in its name entry code; that supports the macro but does not
+  prove it.
+
+## Two levers found with F-Zero AX at hand (2026-12-13, lane d20a, GC/2.0 and GC/2.5)
+
+- A parameter that points to const lets the scheduler move its loads past volatile stores. font.c `fn_1_48D80` reads
+  `sprite->flags` after the last FIFO write in the source; retail has the load before the second one. With
+  `const T *sprite` that is what MWCC does. A const cast at the read, a const local copy, a const member and
+  `__restrict` do not do it.
+- A call through a function-pointer cast, `((T)fn_1_86254)(x)`, makes one more register candidate than the plain call,
+  and leaves no instruction. In a function with many long-lived locals that alone can change which local gets which
+  saved register (bg_win_c.c `fn_1_15C6C0`, 123 rows). Declare the function and call it plainly before anything else.
+  Do not keep a variable that two unrelated blocks share only because a pragma needed it.
+
+## Two more levers from the near-miss pass (2026-12-13, lane n28, GC/1.3.2 and GC/2.5)
+
+- `char *p = buf;` with `buf` a local array is folded to `addi r3,r1,off` at each use only inside one basic block. Any
+  block boundary between the definition and the use keeps `p` in a register, even when the branch that made the boundary is
+  deleted later: `if (c) goto next; next:`, `while (1) { ...; break; }` and a one-iteration `for` all do it and leave no
+  instruction. `do { } while (0)`, `if (1)`, an empty `if (c) { }` and inline functions do not. That is what retail shows in
+  sel_static_disp.c `fn_1_13EA9C`; the control flow that was there is unknown, so its pragma stays marked.
+- Look for `extern` declarations inside functions that disagree with the definition. sasnd_voice.c declared `fn_8005D258` as
+  `s32 (..., u32, ...)` in two callers and defined it as `s16 (..., u8, ...)`; with the one true prototype the callers also
+  need no `(s16)` re-assignment of the result.
+- Spill choice, GC/1.3.2: copies merged before colouring still count as neighbours. A callee whose result is assigned
+  without a conversion gives each value live across the call one more of them than a callee whose result needs `extsh`.

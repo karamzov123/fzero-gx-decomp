@@ -4,6 +4,7 @@
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
+#include "rel/main_rel/background_curve.h"
 #include "dolphin/types.h"
 #include "dolphin/hw_regs.h"
 #include "game/vec3.h"
@@ -403,8 +404,8 @@ typedef struct Fn_1_20258Constants {
 
 /* fn_1_14CB4 */
 typedef struct {
-    u32 f00, f04, f08, f0c, f10, f14, f18, f1c, f20, f24;
-    u32 f28, f2c, f30, f34, f38, f3c, f40, f44;
+    s32 f00, f04, f08, f0c, f10, f14, f18, f1c, f20; /* key counts of the curves at f24 to f44 */
+    BackgroundCurveKey *f24, *f28, *f2c, *f30, *f34, *f38, *f3c, *f40, *f44;
 } Cfg;
 
 /* fn_1_14CB4 */
@@ -474,24 +475,24 @@ struct fn_1_21950_lbl_1_rodata_6C8 {
 
 /* fn_1_14CB4 */
 typedef struct {
-    u32 f00;
-    u32 f04;
-    u32 f08;
-    u32 f0c;
-    u32 f10;
-    u32 f14;
-    u32 f18;
-    u32 f1c;
-    u32 f20;
-    u32 f24;
-    u32 f28;
-    u32 f2c;
-    u32 f30;
-    u32 f34;
-    u32 f38;
-    u32 f3c;
-    u32 f40;
-    u32 f44;
+    s32 f00;
+    s32 f04;
+    s32 f08;
+    s32 f0c;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    s32 f1c;
+    s32 f20;
+    BackgroundCurveKey *f24;
+    BackgroundCurveKey *f28;
+    BackgroundCurveKey *f2c;
+    BackgroundCurveKey *f30;
+    BackgroundCurveKey *f34;
+    BackgroundCurveKey *f38;
+    BackgroundCurveKey *f3c;
+    BackgroundCurveKey *f40;
+    BackgroundCurveKey *f44;
 } fn_1_18784_Cfg;
 
 /* fn_1_14CB4 */
@@ -1352,18 +1353,10 @@ u8 *cfg;
 
 /* fn_1_1B2A4 */
 typedef struct {
-    u8 pad_0[0x4];
-    f32 unk_4;
-    f32 unk_8;
-    u8 pad_C[0x8];
-} Key;
-
-/* fn_1_1B2A4 */
-typedef struct {
     u8 pad_0[0x1C];
     s32 unk_1C;
     u8 pad_20[0x20];
-    Key *unk_40;
+    BackgroundCurveKey *unk_40;
 } SegChild;
 
 /* fn_1_1B2A4 */
@@ -1379,19 +1372,10 @@ typedef struct {
 
 /* fn_1_1C0D0 */
 typedef struct {
-    s32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
-} fn_1_1C0D0_Key;
-
-/* fn_1_1C0D0 */
-typedef struct {
     u8 pad_0[0x1C];
     s32 unk_1C;
     u8 pad_20[0x20];
-    fn_1_1C0D0_Key *unk_40;
+    BackgroundCurveKey *unk_40;
 } fn_1_1C0D0_Cfg;
 
 /* fn_1_1C0D0 */
@@ -1442,9 +1426,9 @@ typedef struct {
 /* fn_1_1DCD8 */
 typedef struct {
     u8 pad_0[0x4];
-    u32 unk_4;
+    s32 unk_4;
     u8 pad_8[0x20];
-    u32 unk_28;
+    BackgroundCurveKey *unk_28;
 } SegCfg;
 
 /* fn_1_1DCD8 */
@@ -1864,9 +1848,9 @@ typedef struct Fn_1_21BE4 {
 /* fn_1_21F18 */
 typedef struct {
     u8 pad_0[0x4];
-    u32 key;
+    s32 key;
     u8 pad_8[0x20];
-    void *curve;
+    BackgroundCurveKey *curve;
 } StcoliCurveSrc;
 
 /* fn_1_21F18 */
@@ -1886,23 +1870,14 @@ typedef struct {
 
 /* fn_1_2221C */
 typedef struct {
-    s32 type;
-    f32 time;
-    f32 value;
-    f32 tanIn;
-    f32 tanOut;
-} Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey;
-
-/* fn_1_2221C */
-typedef struct {
     u8 pad_0[0x4];
-    u32 unk_4;
+    s32 unk_4;
     u8 pad_8[0x10];
-    u32 unk_18;
+    s32 unk_18;
     u8 pad_1C[0xC];
-    Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey *unk_28;
+    BackgroundCurveKey *unk_28;
     u8 pad_2C[0x10];
-    Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey *unk_3C;
+    BackgroundCurveKey *unk_3C;
 } fn_1_2221C_Anim;
 
 /* fn_1_2221C */
@@ -3697,9 +3672,6 @@ extern void fn_1_8E084(CarTestCar *, u32 *, s32);
 extern u32 fn_1_9D260(void);
 extern void fn_1_9D420(void *, s32);
 extern void fn_1_9D77C(u32, u32);
-extern f32 fn_1_9E14C(u32, u32, f32);
-extern f32 fn_1_9E170(u32, u32, void *, f32);
-extern f32 fn_1_9E194(f32, u32, void *);
 extern u32 fn_1_A1588(void *, u32);
 extern void fn_1_A2D84(u32);
 extern void fn_1_A2DC4(u32 arg0);
@@ -3919,7 +3891,7 @@ f32 fn_1_1FDB0(struct fn_1_1FDB0_Arg0 *arg0, struct fn_1_1FDB0_Arg1 *arg1, struc
 f32 fn_1_1FFA0(Vec3 *p1, Vec3 *p2, Vec3 *p3, Vec3 *p4, Vec3 *outA, Vec3 *outB);
 f32 fn_1_20258(Fn_1_20258 *self, f32 *out_ratio);
 void fn_1_203E4(fn_1_203E4_Obj *obj, s32 noOut, Vec3 *out, f32 pos, f32 scale, f32 dir);
-void fn_1_207DC(struct fn_1_207DC_obj *obj, void *out, f32 x);
+void fn_1_207DC(struct fn_1_207DC_obj *obj, f32 x, void *out);
 int fn_1_20994(void *arg, f32 *out);
 s32 fn_1_20A5C(Vec3 *pos, f32 *out_t);
 s32 fn_1_210A8(Vec3 *pos, f32 *out_t, s32 index, s32 mode, Vec3 *out_pos);
@@ -5779,47 +5751,47 @@ void fn_1_181F0(int a, int b, int c) {
 /* fzgx:begin fn_1_18214 */
 void fn_1_18214(Entity *arg0, f32 *arg1, Stack *arg2, f32 t) {
     Cfg *v0 = arg0->cfg;
-    u8 *slot;
+    s32 *slot;
     f32 a;
     f32 b;
     f32 c;
     f32 r;
 
     if (arg2 != 0) {
-        slot = (u8 *)arg2 + arg2->count * 36 + 44;
+        slot = (s32 *)((u8 *)arg2 + arg2->count * 36 + 44);
         if (arg2->entries[arg2->count] != (u32)arg0) {
             fn_80008BEC((u8 *)arg2 + arg2->count * 36 + 44, 0, (u32)((void *)36));
         }
-        if (v0->f3c != 0) {
+        if (v0->f3c != NULL) {
             a = fn_1_9E170(v0->f18, v0->f3c, slot, t);
         } else {
             a = arg0->sxv;
         }
-        if (v0->f40 != 0) {
-            b = fn_1_9E170(v0->f1c, v0->f40, slot + 4, t);
+        if (v0->f40 != NULL) {
+            b = fn_1_9E170(v0->f1c, v0->f40, slot + 1, t);
         } else {
             b = arg0->syv;
         }
-        if (v0->f44 != 0) {
-            c = fn_1_9E170(v0->f20, v0->f44, slot + 8, t);
+        if (v0->f44 != NULL) {
+            c = fn_1_9E170(v0->f20, v0->f44, slot + 2, t);
         } else {
             c = arg0->szv;
         }
         if (0.0f != a || 0.0f != b || 0.0f != c) {
             lbl_8006E0B4(arg1[0] * a, arg1[1] * b, arg1[2] * c);
         }
-        if (v0->f30 != 0) {
-            a = fn_1_9E170(v0->f0c, v0->f30, slot + 12, t);
+        if (v0->f30 != NULL) {
+            a = fn_1_9E170(v0->f0c, v0->f30, slot + 3, t);
         } else {
             a = arg0->rxv;
         }
-        if (v0->f34 != 0) {
-            b = fn_1_9E170(v0->f10, v0->f34, slot + 16, t);
+        if (v0->f34 != NULL) {
+            b = fn_1_9E170(v0->f10, v0->f34, slot + 4, t);
         } else {
             b = arg0->ryv;
         }
-        if (v0->f38 != 0) {
-            c = fn_1_9E170(v0->f14, v0->f38, slot + 20, t);
+        if (v0->f38 != NULL) {
+            c = fn_1_9E170(v0->f14, v0->f38, slot + 5, t);
         } else {
             c = arg0->rzv;
         }
@@ -5838,55 +5810,55 @@ void fn_1_18214(Entity *arg0, f32 *arg1, Stack *arg2, f32 t) {
                 mathutil_mtxA_rotate_x((s16)(u16)(s32)(182.04445f * a));
             }
         }
-        if (v0->f24 != 0) {
-            r = fn_1_9E170(v0->f00, v0->f24, slot + 24, t);
+        if (v0->f24 != NULL) {
+            r = fn_1_9E170(v0->f00, v0->f24, slot + 6, t);
         } else {
             r = arg0->fx;
         }
         arg1[0] = arg1[0] * r;
-        if (v0->f28 != 0) {
-            r = fn_1_9E170(v0->f04, v0->f28, slot + 28, t);
+        if (v0->f28 != NULL) {
+            r = fn_1_9E170(v0->f04, v0->f28, slot + 7, t);
         } else {
             r = arg0->fy;
         }
         arg1[1] = arg1[1] * r;
-        if (v0->f2c != 0) {
-            r = fn_1_9E170(v0->f08, v0->f2c, slot + 32, t);
+        if (v0->f2c != NULL) {
+            r = fn_1_9E170(v0->f08, v0->f2c, slot + 8, t);
         } else {
             r = arg0->fz;
         }
         arg1[2] = arg1[2] * r;
     } else {
-        if (v0->f3c != 0) {
-            a = fn_1_9E14C(v0->f18, v0->f3c, t);
+        if (v0->f3c != NULL) {
+            a = fn_1_9E14C(t, v0->f18, v0->f3c);
         } else {
             a = arg0->sxv;
         }
-        if (v0->f40 != 0) {
-            b = fn_1_9E14C(v0->f1c, v0->f40, t);
+        if (v0->f40 != NULL) {
+            b = fn_1_9E14C(t, v0->f1c, v0->f40);
         } else {
             b = arg0->syv;
         }
-        if (v0->f44 != 0) {
-            c = fn_1_9E14C(v0->f20, v0->f44, t);
+        if (v0->f44 != NULL) {
+            c = fn_1_9E14C(t, v0->f20, v0->f44);
         } else {
             c = arg0->szv;
         }
         if (0.0f != a || 0.0f != b || 0.0f != c) {
             lbl_8006E0B4(arg1[0] * a, arg1[1] * b, arg1[2] * c);
         }
-        if (v0->f30 != 0) {
-            b = fn_1_9E14C(v0->f0c, v0->f30, t);
+        if (v0->f30 != NULL) {
+            b = fn_1_9E14C(t, v0->f0c, v0->f30);
         } else {
             b = arg0->rxv;
         }
-        if (v0->f34 != 0) {
-            a = fn_1_9E14C(v0->f10, v0->f34, t);
+        if (v0->f34 != NULL) {
+            a = fn_1_9E14C(t, v0->f10, v0->f34);
         } else {
             a = arg0->ryv;
         }
-        if (v0->f38 != 0) {
-            c = fn_1_9E14C(v0->f14, v0->f38, t);
+        if (v0->f38 != NULL) {
+            c = fn_1_9E14C(t, v0->f14, v0->f38);
         } else {
             c = arg0->rzv;
         }
@@ -5905,20 +5877,20 @@ void fn_1_18214(Entity *arg0, f32 *arg1, Stack *arg2, f32 t) {
                 mathutil_mtxA_rotate_x((s16)(u16)(s32)(182.04445f * b));
             }
         }
-        if (v0->f24 != 0) {
-            r = fn_1_9E14C(v0->f00, v0->f24, t);
+        if (v0->f24 != NULL) {
+            r = fn_1_9E14C(t, v0->f00, v0->f24);
         } else {
             r = arg0->fx;
         }
         arg1[0] = arg1[0] * r;
-        if (v0->f28 != 0) {
-            r = fn_1_9E14C(v0->f04, v0->f28, t);
+        if (v0->f28 != NULL) {
+            r = fn_1_9E14C(t, v0->f04, v0->f28);
         } else {
             r = arg0->fy;
         }
         arg1[1] = arg1[1] * r;
-        if (v0->f2c != 0) {
-            r = fn_1_9E14C(v0->f08, v0->f2c, t);
+        if (v0->f2c != NULL) {
+            r = fn_1_9E14C(t, v0->f08, v0->f2c);
         } else {
             r = arg0->fz;
         }
@@ -5980,9 +5952,9 @@ void fn_1_18784(u32 arg0, Motion *a, Vec3 *b, void *c, f32 d)
     }
     if ((a->f00 & 0x400000) != 0) {
         cf = a->cfg;
-        scx = (cf->f3c != 0) ? fn_1_9E14C(cf->f18, cf->f3c, d) : a->f2c;
+        scx = (cf->f3c != NULL) ? fn_1_9E14C(d, cf->f18, cf->f3c) : a->f2c;
         scx = 2.0f * scx;
-        s2 = (cf->f28 != 0) ? fn_1_9E14C(cf->f04, cf->f28, d) : a->f18;
+        s2 = (cf->f28 != NULL) ? fn_1_9E14C(d, cf->f04, cf->f28) : a->f18;
 {
     f32 bx;
         bx = b->x;
@@ -6006,7 +5978,7 @@ void fn_1_18784(u32 arg0, Motion *a, Vec3 *b, void *c, f32 d)
         if ((a->f00 & 0x800000) != 0 && a->f0c == 1) {
             fn_1_18784_Cfg *c2 = ((Src *)a->f10)->cfg;
             p->d0 = b->x;
-            p->d1 = (c2->f28 != 0) ? fn_1_9E14C(c2->f04, c2->f28, d) : ((Src *)a->f10)->f18;
+            p->d1 = (c2->f28 != NULL) ? fn_1_9E14C(d, c2->f04, c2->f28) : ((Src *)a->f10)->f18;
         } else if ((a->f00 & 0x200000) == 0) {
             p->d0 = (a->f00 & 0x400000) ? px : b->x;
             p->d1 = 1.0f;
@@ -6479,17 +6451,17 @@ void fn_1_19AE0(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg *seg, Vec3 *scale, Ctx *ct
     if (!(seg->unk_0 & 0x400) && !(seg->unk_0 & 0x800)) {
         w = 0.5f + lbl_801A66CC->state.unk_1B4 / scale->x;
         if ((-w > p1.x && -w > p0.x) || (w < p1.x && w < p0.x)) rail = 0;
-        if (lbl_801A66CC->state.count > 1 && p0.y > 5.0f && p1.y > 5.0f) rail &= ~0x20000000;
+        if (lbl_801A66CC->state.count > 1 && p0.y > 5.0f && p1.y > 5.0f) FLAG_CLEAR(rail, 29);
     }
     if (fn_1_7B054() == 3 && lbl_801A66CC->state.segment >= 0x7C && lbl_801A66CC->state.segment <= 0x8B &&
         p0.y > 50.0f && p1.y > 50.0f) {
-        rail &= ~0x20000000;
+        FLAG_CLEAR(rail, 29);
     }
     if (p0.x > 0.0f) right = 0;
     /* retail reloads p0.x here */
     if (!(*(f32 *)&p0 > 0.0f)) left = 0;
     above = 0.0f >= p0.y;
-    if (above) rail &= ~0x20000000;
+    if (above) FLAG_CLEAR(rail, 29);
     in = fn_1_19AE0_match(ctx, seg, id);
     if (!((-w > p1.x && -w > p0.x) || (w < p1.x && w < p0.x))) {
         t = p1.y / (p1.y - p0.y);
@@ -6629,7 +6601,7 @@ void fn_1_19AE0(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg *seg, Vec3 *scale, Ctx *ct
             p1.x /= scale->x;
             lbl_8006DB30();
         }
-        if (w <= p0.x) rail &= ~0x40000000;
+        if (w <= p0.x) FLAG_CLEAR(rail, 30);
         if (left) {
             if (fn_1_192E8((void *)arg0, (void *)arg1, (void *)&p0, (void *)&p1, (void *)seg, (void *)&scale->x, (void *)ctx, id, (void *)&rail, !FLAG_BIT(hit, 29), -1.0f)) {
                 hit |= 0x40000000;
@@ -7030,10 +7002,10 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
     lbl_8006DB30();
     {
         SegChild *child = seg->unk_4;
-        Key *keys = child->unk_40;
+        BackgroundCurveKey *keys = child->unk_40;
         if (keys != NULL) {
-            first = keys[0].unk_4;
-            span = keys[child->unk_1C - 1].unk_4 - first;
+            first = keys[0].time;
+            span = keys[child->unk_1C - 1].time - first;
             if (arg2 & 0x80000) {
                 place = 0.5f * (p1.x + p0.x);
             } else if (arg2 & 0x40000) {
@@ -7041,7 +7013,7 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
             } else {
                 place = p0.x;
             }
-            h = fn_1_9E14C(child->unk_1C, (u32)keys, first + ((0.5f + place) * span));
+            h = fn_1_9E14C(first + ((0.5f + place) * span), child->unk_1C, keys);
         } else {
             h = seg->unk_30;
         }
@@ -7060,7 +7032,7 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
     /* retail reloads p0.x here */
     if (!(*(f32 *)&p0 > 0.0f)) left = 0;
     above = h >= p0.y;
-    if (above) rail &= ~0x20000000;
+    if (above) FLAG_CLEAR(rail, 29);
     in = fn_1_1B2A4_match(ctx, seg, id);
     if (!((-0.5f > p1.x && -0.5f > p0.x) || (0.5f < p1.x && 0.5f < p0.x))) {
         t = (p1.y - h) / (p1.y - p0.y);
@@ -7162,7 +7134,7 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
         lbl_8006DAEC();
         y0 = p0.y;
         y1 = p1.y;
-        lift = child->unk_40 != NULL ? child->unk_40->unk_8 : seg->unk_30;
+        lift = child->unk_40 != NULL ? child->unk_40->value : seg->unk_30;
         lift *= scale->y;
         mathutil_mtxA_translate_y(lift);
         p0.y -= lift;
@@ -7179,12 +7151,12 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
     }
     if (seg->unk_0 & 0x800) {
         SegChild *child = seg->unk_4;
-        lift2 = child->unk_40 != NULL ? child->unk_40[child->unk_1C - 1].unk_8 : seg->unk_30;
+        lift2 = child->unk_40 != NULL ? child->unk_40[child->unk_1C - 1].value : seg->unk_30;
         lift2 *= scale->y;
         mathutil_mtxA_translate_y(lift2);
         p0.y -= lift2;
         p1.y -= lift2;
-        if (0.5f <= p0.x) rail &= ~0x40000000;
+        if (0.5f <= p0.x) FLAG_CLEAR(rail, 30);
         if (left) {
             if (fn_1_192E8((void *)arg0, (void *)arg1, (void *)&p0, (void *)&p1, (void *)seg, (void *)&scale->x, (void *)ctx, id, (void *)&rail, !FLAG_BIT(hit, 29), -1.0f)) {
                 hit |= 0x40000000;
@@ -7355,7 +7327,7 @@ static inline void fn_1_1C0D0_lift(Vec3 *out, f32 depth)
 static inline f32 fn_1_1C0D0_first(fn_1_1C0D0_Wall *wall)
 {
     if (wall->unk_4->unk_40 != NULL) {
-        return wall->unk_4->unk_40[0].unk_8;
+        return wall->unk_4->unk_40[0].value;
     }
     return wall->unk_30;
 }
@@ -7365,7 +7337,7 @@ static inline f32 fn_1_1C0D0_last(fn_1_1C0D0_Wall *wall)
     fn_1_1C0D0_Cfg *cfg = wall->unk_4;
 
     if (cfg->unk_40 != NULL) {
-        return cfg->unk_40[cfg->unk_1C - 1].unk_8;
+        return cfg->unk_40[cfg->unk_1C - 1].value;
     }
     return wall->unk_30;
 }
@@ -7384,7 +7356,7 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
     s32 below;
     ColiWork *mgr;
     fn_1_1C0D0_Cfg *cfg;
-    fn_1_1C0D0_Key *keys;
+    BackgroundCurveKey *keys;
     ColiContact *contact;
     Vec3 pa;
     Vec3 pb;
@@ -7419,8 +7391,8 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
     has_ctx = ctx != NULL;
     if (wall->unk_4->unk_40 != NULL) {
         keys = wall->unk_4->unk_40;
-        start = keys[0].unk_4;
-        end = keys[wall->unk_4->unk_1C - 1].unk_4;
+        start = keys[0].time;
+        end = keys[wall->unk_4->unk_1C - 1].time;
         span = end - start;
     }
     done_right = 0;
@@ -7454,9 +7426,9 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
         }
         at = start + ((0.5f + at) * span);
         if (end < at) {
-            h = keys[cfg->unk_1C - 1].unk_8 + (keys[cfg->unk_1C - 1].unk_C * (at - end));
+            h = keys[cfg->unk_1C - 1].value + (keys[cfg->unk_1C - 1].tanIn * (at - end));
         } else {
-            h = fn_1_9E14C(cfg->unk_1C, (u32)keys, at);
+            h = fn_1_9E14C(at, cfg->unk_1C, keys);
         }
     } else {
         h = wall->unk_30;
@@ -7464,7 +7436,7 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
     h *= scale[1];
     below = h >= pa.y;
     if (below) {
-        mask &= ~0x20000000;
+        FLAG_CLEAR(mask, 29);
     }
 
     ok = fn_1_1C0D0_pick(use_own ? lbl_801A66CC->state.ctx : ctx, wall, id);
@@ -7616,7 +7588,7 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
         mathutil_mtxA_translate_x(dx1);
         fn_1_1C0D0_project(a, b, &pa, &pb, scale);
         if (-0.5f >= pa.x) {
-            mask &= ~0x80000000;
+            FLAG_CLEAR(mask, 31);
         }
         if (fn_1_192E8((void *)a, (void *)b, (void *)&pa, (void *)&pb, (void *)wall, (void *)scale, (void *)ctx, id, (void *)&mask, !FLAG_BIT(hit, 29), 1.0f)) {
             hit |= 0x80000000;
@@ -7645,7 +7617,7 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
         mathutil_mtxA_translate_x(dx1);
         fn_1_1C0D0_project(a, b, &pa, &pb, scale);
         if (0.5f <= pa.x) {
-            mask &= ~0x40000000;
+            FLAG_CLEAR(mask, 30);
         }
         if (fn_1_192E8((void *)a, (void *)b, (void *)&pa, (void *)&pb, (void *)wall, (void *)scale, (void *)ctx, id, (void *)&mask, !FLAG_BIT(hit, 29), -1.0f)) {
             hit |= 0x40000000;
@@ -7817,9 +7789,11 @@ void fn_1_1D0CC(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment *arg3, Vec3 *arg4, Col
     sign = bit0 ? 1.0f : -1.0f;
     psvec_sub_vec3(&v0, &v1, &d);
     inside = !(sign * ((v0.x * v0.x) + (v0.y * v0.y) - 0.25f) >= 0.0f);
-    /* WARNING: compiler-diff device, not original code: retail clears bit 29 with rlwinm from a freshly
-     * loaded 0x20000000, which `&= ~0x20000000` does not give (the constant is hoisted: 654 words) */
-    if (inside) mask = PPC_RLWINM(mask, 0, 3, 1);
+    /* REVIEW NOTE: FLAG_CLEAR is inferred here and at this file's other clears. With `&= ~0x20000000` the
+     * compiler takes the constant from a register (654 words differ in this function). F-Zero AX (disc GFZJ8P
+     * Rev C, main.dol, address 800263bc) clears the same bits with one rlwinm each, but `&= ~MASK` gives that code
+     * there too, so it does not decide between them. */
+    if (inside) FLAG_CLEAR(mask, 29);
     ok[0] = allowed(arg5, arg3, arg7, 2);
     a = dot2(&d, &d);
     b = dot2(&d, &v1);
@@ -7858,7 +7832,7 @@ void fn_1_1D0CC(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment *arg3, Vec3 *arg4, Col
             t = 0.0f;
         }
     }
-    if (FLAG_BIT(found, 29) && !bit0 && (arg2 & 0x04000000) && !out) found &= ~0x20000000;
+    if (FLAG_BIT(found, 29) && !bit0 && (arg2 & 0x04000000) && !out) FLAG_CLEAR(found, 29);
     if (found != 0) {
         psvec_scale_add(&v1, &d, t, &p);
         if (FLAG_BIT(found, 25)) {
@@ -7951,7 +7925,7 @@ static inline int fn_1_1DCD8_finite(f32 x)
 static inline f32 fn_1_1DCD8_seg_fraction(Segment_1DCD8 *seg, f32 t)
 {
     SegSrc *src = seg->unk_10;
-    return src->unk_4->unk_28 != 0 ? fn_1_9E14C(src->unk_4->unk_4, src->unk_4->unk_28, t) : src->unk_18;
+    return src->unk_4->unk_28 != NULL ? fn_1_9E14C(t, src->unk_4->unk_4, src->unk_4->unk_28) : src->unk_18;
 }
 
 static inline int fn_1_1DCD8_allowed(CollCtx *ctx, Segment_1DCD8 *seg, s32 id, int side)
@@ -8902,7 +8876,7 @@ static inline void set_f32(f32 *dst, f32 v) {
     }
 }
 
-void fn_1_207DC(struct fn_1_207DC_obj *obj, void *out, f32 x) {
+void fn_1_207DC(struct fn_1_207DC_obj *obj, f32 x, void *out) {
     u32 flags = obj->unk_7C;
     u32 flags2;
     f32 t;
@@ -9673,7 +9647,7 @@ void fn_1_21F18(StcoliDrawEntity *entity, f32 *scale, f32 time) {
         owner = entity->owner;
         src = owner->src;
         if (src->curve != NULL) {
-            t = fn_1_9E14C(src->key, (u32)src->curve, time);
+            t = fn_1_9E14C(time, src->key, src->curve);
         } else {
             t = owner->value;
         }
@@ -9726,14 +9700,14 @@ void fn_1_2221C(fn_1_2221C_Obj *obj, Vec3 *scale, f32 t) {
     Vec3 buf[18];
 
     anim = obj->anim;
-    if (anim->unk_3C != 0) {
-        value = fn_1_9E14C(anim->unk_18, (u32)anim->unk_3C, t);
+    if (anim->unk_3C != NULL) {
+        value = fn_1_9E14C(t, anim->unk_18, anim->unk_3C);
     } else {
         value = obj->unk_2C;
     }
     width = PPC_FABS(value * (2.0f * scale->x));
-    if (anim->unk_28 != 0) {
-        value = fn_1_9E14C(anim->unk_4, (u32)anim->unk_28, t);
+    if (anim->unk_28 != NULL) {
+        value = fn_1_9E14C(t, anim->unk_4, anim->unk_28);
     } else {
         value = obj->unk_18;
     }

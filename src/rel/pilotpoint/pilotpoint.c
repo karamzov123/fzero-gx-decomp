@@ -270,7 +270,6 @@ extern void fn_1_128B60(u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8
 extern s16 fn_1_14F19C(s16, s16, u32);
 extern s16 fn_1_14D5CC(s16, u32, u32);
 extern u32 fn_1_14D6D8(s16);
-extern u32 fn_1_151BE8(s16, s16);
 extern void fn_1_12B4EC(s16, s16);
 
 /* a machine's catalogue entry, filled by fn_1_14E9E4 */
@@ -633,7 +632,7 @@ s16 lbl_14_bss_162;
 s16 lbl_14_bss_164;
 s16 lbl_14_bss_166;
 fn_14_2590_Record lbl_14_bss_180 __attribute__((aligned(32)));
-struct PilotPoint *lbl_14_bss_8340;
+void *lbl_14_bss_8340; /* struct PilotPoint records */
 struct PilotPoint *lbl_14_bss_8344;
 void *lbl_14_bss_8348;
 void *lbl_14_bss_834C;
@@ -921,8 +920,7 @@ void fn_14_904(void) {
     s32 rank;
     fn_14_1090_Score *score;
     s32 i;
-    /* WARNING: compiler-diff device, not original code (volatile: retail reloads each row's index when testing display eligibility) */
-    volatile fn_14_1090_Row *row;
+    fn_14_1090_Row *row;
     s32 total;
     u8 mask;
     u32 oldFlags;
@@ -1005,8 +1003,7 @@ void fn_14_904(void) {
         score = &lbl_14_data_2C20[row->index];
         if (score->cur + score->prev != 0 || row->always == 0) {
             if ((row->mask & mask) != 0) {
-                s32 index = row->index;
-                if (index != 11 && (u32)(index - 12) > 1) {
+                if (!(row->index == 11 || row->index == 12 || row->index == 13)) {
                     lbl_14_bss_10++;
                 }
             }
@@ -1657,9 +1654,14 @@ void fn_14_2590(void) {
 }
 /* fzgx:end fn_14_2590 */
 
+/* The allocated record table, typed.
+ * REVIEW NOTE: inferred accessor. The pointer is void * like the two beside it; fn_14_2AFC and fn_14_6758 read it
+ * through this and fn_14_4008 casts it in place, which is the only combination found that matches all three. */
+static inline struct PilotPoint *pilotpoint_records(void) {
+    return lbl_14_bss_8340;
+}
 /* fzgx:begin fn_14_2AFC */
 void fn_14_2AFC(void) {
-    struct PilotPoint *v0;
     s32 v5;
     s16 loc_10[6];
     s16 loc_C[2];
@@ -1667,20 +1669,19 @@ void fn_14_2AFC(void) {
     s16 loc_8;
     u8 * t9;
     fn_14_316C(loc_C, &loc_A, &loc_8);
-    v0 = lbl_14_bss_8340;
-    loc_C[0] = v0[loc_C[0]].part[0].id;
-    loc_A = v0[loc_A].part[1].id;
-    loc_8 = v0[loc_8].part[2].id;
+    loc_C[0] = pilotpoint_records()[loc_C[0]].part[0].id;
+    loc_A = pilotpoint_records()[loc_A].part[1].id;
+    loc_8 = pilotpoint_records()[loc_8].part[2].id;
     fn_14_342C();
     fn_14_3230(loc_C, &loc_A, &loc_8);
     if (loc_C[0] != 15) {
-        loc_C[0] = lbl_14_bss_8340[loc_C[0]].part[0].id;
+        loc_C[0] = pilotpoint_records()[loc_C[0]].part[0].id;
     }
     if (loc_A != 15) {
-        loc_A = lbl_14_bss_8340[loc_A].part[1].id;
+        loc_A = pilotpoint_records()[loc_A].part[1].id;
     }
     if (loc_8 != 15) {
-        loc_8 = lbl_14_bss_8340[loc_8].part[2].id;
+        loc_8 = pilotpoint_records()[loc_8].part[2].id;
     }
     fn_14_34A8();
     loc_10[0] = 75;
@@ -2270,29 +2271,28 @@ s32 fn_14_4008(void) {
     sel1 = 0;
     fn_14_316C(&a, &b, &c);
 
-    if (lbl_14_bss_8340[a].part[0].id == fn_1_14F270(fn_1_128B00(0), 0, 0x80000000)) {
+    if (((struct PilotPoint *)lbl_14_bss_8340)[a].part[0].id == fn_1_14F270(fn_1_128B00(0), 0, 0x80000000)) {
         fn_1_151BDC(fn_1_36AD0() + fn_14_DC2C() * sizeof(fn_14_2590_Record));
     } else {
         fn_1_151BDC(&lbl_14_bss_180);
     }
-    fn_1_14DE80(&lbl_14_bss_8340[a], &sel0, &sel1, lbl_14_data_2F36, 1.0f);
+    fn_1_14DE80(&((struct PilotPoint *)lbl_14_bss_8340)[a], &sel0, &sel1, lbl_14_data_2F36, 1.0f);
     lbl_8006DAEC();
 
-    /* WARNING: compiler-diff device, not original code (part-array view: retail adds the part offset to the record index) */
-    if (((PPPart (*)[3])lbl_14_bss_8340)[b][1].id == fn_1_14F270(fn_1_128B00(1), 1, 0x80000000)) {
+    if (((struct PilotPoint *)lbl_14_bss_8340)[b].part[1].id == fn_1_14F270(fn_1_128B00(1), 1, 0x80000000)) {
         fn_1_151BDC(fn_1_36AD0() + fn_14_DC2C() * sizeof(fn_14_2590_Record));
     } else {
         fn_1_151BDC(&lbl_14_bss_180);
     }
-    fn_1_14E054(&((PPPart (*)[3])lbl_14_bss_8340)[b], sel0, lbl_14_data_2F36, 1.0f);
+    fn_1_14E054(&((struct PilotPoint *)lbl_14_bss_8340)[b], sel0, lbl_14_data_2F36, 1.0f);
     lbl_8006DBE4();
 
-    if (((PPPart (*)[3])lbl_14_bss_8340)[c][2].id == fn_1_14F270(fn_1_128B00(2), 2, 0x80000000)) {
+    if (((struct PilotPoint *)lbl_14_bss_8340)[c].part[2].id == fn_1_14F270(fn_1_128B00(2), 2, 0x80000000)) {
         fn_1_151BDC(fn_1_36AD0() + fn_14_DC2C() * sizeof(fn_14_2590_Record));
     } else {
         fn_1_151BDC(&lbl_14_bss_180);
     }
-    fn_1_14E198(&((PPPart (*)[3])lbl_14_bss_8340)[c], sel1, lbl_14_data_2F36, 1.0f);
+    fn_1_14E198(&((struct PilotPoint *)lbl_14_bss_8340)[c], sel1, lbl_14_data_2F36, 1.0f);
     lbl_8006DC20();
     return 0;
 }
@@ -3050,14 +3050,14 @@ void fn_14_6758(s16 x, s16 y) {
     s16 a1, b1, c1;
 
     fn_14_6758_GetSelected(&a0, &b0, &c0);
-    a0 = lbl_14_bss_8340[a0].part[0].id;
-    b0 = lbl_14_bss_8340[b0].part[1].id;
-    c0 = lbl_14_bss_8340[c0].part[2].id;
+    a0 = pilotpoint_records()[a0].part[0].id;
+    b0 = pilotpoint_records()[b0].part[1].id;
+    c0 = pilotpoint_records()[c0].part[2].id;
 
     fn_14_6758_GetActive(&a1, &b1, &c1);
-    a1 = lbl_14_bss_8340[a1].part[0].id;
-    b1 = lbl_14_bss_8340[b1].part[1].id;
-    c1 = lbl_14_bss_8340[c1].part[2].id;
+    a1 = pilotpoint_records()[a1].part[0].id;
+    b1 = pilotpoint_records()[b1].part[1].id;
+    c1 = pilotpoint_records()[c1].part[2].id;
 
     fn_1_49410();
     fn_1_495FC();
@@ -3230,16 +3230,16 @@ void fn_14_6758(s16 x, s16 y) {
         fn_14_1090_Color selected;
 
         fn_14_6758_GetSelectedLate(&a0, &b0, &c0);
-        a0 = lbl_14_bss_8340[a0].part[0].id;
-        b0 = lbl_14_bss_8340[b0].part[1].id;
-        c0 = lbl_14_bss_8340[c0].part[2].id;
+        a0 = pilotpoint_records()[a0].part[0].id;
+        b0 = pilotpoint_records()[b0].part[1].id;
+        c0 = pilotpoint_records()[c0].part[2].id;
         selected = selected_color;
         fn_1_13EF64(x + 0x4B, y + 0x4B, 10, fn_1_14F6F8(a0, b0, c0, &disp), 0x8401, &selected, 0, 0.3f);
 
         fn_14_6758_GetActive(&a0, &b0, &c0);
-        a0 = lbl_14_bss_8340[a0].part[0].id;
-        b0 = lbl_14_bss_8340[b0].part[1].id;
-        c0 = lbl_14_bss_8340[c0].part[2].id;
+        a0 = pilotpoint_records()[a0].part[0].id;
+        b0 = pilotpoint_records()[b0].part[1].id;
+        c0 = pilotpoint_records()[c0].part[2].id;
         active = active_color;
         fn_1_13EF64(x + 0x4B, y + 0x4B, 11, fn_1_14F6F8(a0, b0, c0, &disp), 0x8401, &active, 0, 0.3f);
     }
@@ -3282,56 +3282,41 @@ static void draw_card(void) {
     }
 }
 
-#define FN_14_7584_CLAMP01(v) ((v) < 0.0f ? 0.0f : ((v) > 1.0f ? 1.0f : (v)))
+#define clamp01(v) ((v) < 0.0f ? 0.0f : ((v) > 1.0f ? 1.0f : (v)))
 
 /* Per-screen-mode layout (title bar edge width, text scale) and the
  * fade-in / fade-out alphas for the title bar and the headline text. */
 
-static inline void fn_14_7584_setup(s32 *edge, f32 *scale, f32 *barAlpha, f32 *textAlpha, f32 edgeScale) {
-    s32 initial;
-    f32 edgeFactor;
-    s32 t;
+static inline void fn_14_7584_setup(s16 *edge, f32 *scale, f32 *barAlpha, f32 *textAlpha) {
 
     *scale = 1.0f;
     *edge = 470;
     switch (lbl_801A66B4) {
     case 0:
-        initial = 470;
-        edgeFactor = initial;
-        *edge = edgeFactor * edgeScale;
-        *scale *= 0.83137256f;
+        *edge *= 1.2901961f; *scale *= 0.83137256f;
         break;
     }
     if (lbl_14_bss_92C0 != 0) {
-        t = lbl_14_bss_92BC;
-        *barAlpha = FN_14_7584_CLAMP01(t / 10.0f);
-        *textAlpha = FN_14_7584_CLAMP01((t - 10.0f) / 20.0f);
+        
+        *barAlpha = clamp01(lbl_14_bss_92BC / 10.0f);
+        *textAlpha = clamp01((lbl_14_bss_92BC - 10.0f) / 20.0f);
     } else {
-        t = lbl_14_bss_92BC;
-        *barAlpha = 1.0f - FN_14_7584_CLAMP01((t - 10.0f) / 20.0f);
-        *textAlpha = 1.0f - FN_14_7584_CLAMP01(t / 10.0f);
+        
+        *barAlpha = 1.0f - clamp01((lbl_14_bss_92BC - 10.0f) / 20.0f);
+        *textAlpha = 1.0f - clamp01(lbl_14_bss_92BC / 10.0f);
     }
 }
 
-#define FN_14_7584_MIN_SIZE(v) (8.001f > (v) ? 8.001f : (v))
-
-/* WARNING: compiler-diff device, not original code (opt_propagation off, carried from main) */
-#pragma push
-#pragma opt_propagation off
-
+#define PP_MAX(a, b) ((a) > (b) ? (a) : (b))
 void fn_14_7584(void) {
     f32 v1;
     f32 v11;
-    struct { f32 value; } height; /* WARNING: compiler-diff device, not original code (one-field carrier, carried from main) */
-    f32 heightMin;
-    f32 width;
-    f32 widthMin;
     f32 v0;
     FontDrawPacket loc_C4;
     FontDrawPacket loc_6C;
-    s32 edge;
+    s16 edge;
 
-    fn_14_7584_setup(&edge, &v0, &v11, &v1, 1.2901961f);
+    fn_14_7584_setup(&edge, &v0, &v11, &v1);
     if (0.0f != v11) {
         loc_C4 = lbl_1_rodata_26F8;
         loc_C4.image = 0x8407;
@@ -3339,17 +3324,10 @@ void fn_14_7584(void) {
         loc_C4.y = 240.0f;
         loc_C4.z = 0.01f;
         loc_C4.flags = 10;
-        heightMin = 8.001f;
-        height.value = 100.0f * v11;
-        if (height.value > 8.001f) heightMin = height.value;
-        width = (s16)edge * v11;
-        widthMin = 8.001f;
-        if (width > widthMin) widthMin = width;
-        fn_1_50164(&loc_C4, widthMin, heightMin, 8.0f, 8.0f);
+        fn_1_50164(&loc_C4, PP_MAX(edge * v11, 8.001f), PP_MAX(100.0f * v11, 8.001f), 8.0f, 8.0f);
         loc_C4.z = 0.02f;
         loc_C4.alpha = 0.5f;
-        height.value = height.value > 8.001f ? height.value : 8.001f;
-        fn_1_50164(&loc_C4, width > 8.001f ? width : 8.001f, height.value, 8.0f, 8.0f);
+        fn_1_50164(&loc_C4, PP_MAX(edge * v11, 8.001f), PP_MAX(100.0f * v11, 8.001f), 8.0f, 8.0f);
     }
     if (0.0f != v1) {
         fn_1_49410();
@@ -3410,7 +3388,6 @@ void fn_14_7584(void) {
     fn_1_13B328(0x40800000,1);
     fn_1_13D02C();
 }
-#pragma pop
 /* fzgx:end fn_14_7584 */
 
 /* fzgx:begin fn_14_7E04 */

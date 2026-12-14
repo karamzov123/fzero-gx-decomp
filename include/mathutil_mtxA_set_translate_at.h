@@ -20,6 +20,9 @@
  * keeps IRO_SplitLifetimes from splitting it). The parameters are (z, y, x), as in psvec_set,
  * which is the order that numbers x, y, z the way retail's registers fall. 0 diff on
  * fn_1_433E0 without the pragma.
+ * DOL avmaterial.c fn_80074D88 sets the translation to (0, 0, 1) with the same stores off one
+ * `lis rB, 0xE000` (SMB1's mathutil_mtxA_set_translate_xyz); plain C there swaps the constants'
+ * and the base's registers (16 rows). 0 diff with this kernel.
  * Own header: a landed header never grows (@N numbering). */
 
 #ifdef __MWERKS__

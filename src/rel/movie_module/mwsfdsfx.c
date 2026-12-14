@@ -490,13 +490,16 @@ void fn_12_35484(MwsPlayer *player) {
     }
 }
 
-static int mwsftag_IsMemory(MwsPlayer *player) {
-    return player->create.file_type == 2 ? 1 : 0;
-}
-
 /* MWSFTAG_SetAinfSj */
 int fn_12_35418(MwsPlayer *player) {
-    if (mwsftag_IsMemory(player) == 1) {
+    int video_only;
+
+    if (player->create.file_type == 2) {
+        video_only = 1;
+    } else {
+        video_only = 0;
+    }
+    if (video_only == 1) {
         return 0;
     }
     if (player->additional_info_sj == 0) {
@@ -530,15 +533,15 @@ void fn_12_3530C(MwsPlayer *player) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code: retail calls this function; without the pragma
- * -inline auto expands it in fn_12_3530C. */
-#pragma dont_inline on
+/* REVIEW NOTE: the written-out file type test is from the CC0 source of the same library in the MK Deception
+ * decomp. MWCC never inlines a function of more than 30 statements by itself, and retail calls this one. */
 void mwsftag_GetAinfFromSj(MwsPlayer *player) {
     SJCK source;
     SJCK result;
     SJCK consumed;
     SJ *sj = player->additional_info_sj;
     int num_data;
+    int video_only;
 
     num_data = sj->interface->get_num_data(sj, 1);
     if (num_data == 0) {
@@ -568,12 +571,16 @@ void mwsftag_GetAinfFromSj(MwsPlayer *player) {
     player->tag_data = result.data;
     player->tag_size = result.len;
     player->tag_state = 1;
-    if (mwsftag_IsMemory(player) != 1 && player->additional_info_sj != 0) {
+    if (player->create.file_type == 2) {
+        video_only = 1;
+    } else {
+        video_only = 0;
+    }
+    if (video_only != 1 && player->additional_info_sj != 0) {
         fn_12_2FA90(player->sfd, 2, 0, 0);
     }
 }
 
-#pragma dont_inline reset
 
 /* Not in the retail code. */
 void mwPlyAttachAddInfBuf(MwsPlayer *player, void *buffer, int size) {

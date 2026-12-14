@@ -1,0 +1,70 @@
+# Lost code
+
+Some functions of the original game cannot be recovered. The programmers wrote them, but nothing called them in the
+finished game, so the original linker left their instructions out of the disc. What stayed behind is what they used:
+numbers, strings, or the order of variables in memory.
+
+We still have to put those leftovers at the right address, or the rebuilt files differ from the retail ones. So each lost
+function has a small stand-in. The stand-in only makes the compiler emit the leftovers. Our linker then drops the
+stand-in too, as the original linker dropped the real function (see `strip_allow.txt` of each module).
+
+**A stand-in shows what is left, not what the original did.** Its name and body are ours.
+
+In the source each one has a comment that starts with `LOST CODE`. It also keeps the line
+`WARNING: compiler-diff device, not original code`, because the stand-in is not original. Count the two apart: a device
+without `LOST CODE` is something we may still solve, and one with it needs new evidence.
+
+## Where they are
+
+37 comments cover 39 stand-ins.
+
+| File | Stand-in | What is left in retail | What we checked |
+|---|---|---|---|
+| `dol/av/avmaterial.c` | `avmaterial_stripped_layout` | The order of `.bss`, and 0.0 and 255.0 at the start of the pool | F-Zero AX has the same order and no such function either |
+| `rel/customize/customize.c` | `customize_layout_rodata_0` | 0, 320, 240, 0.001, 0.01, 0.5, 480, 2 | No file kept a copy of its body |
+| `rel/customize/customize.c` | `customize_layout_rodata_face` | "chara" and other strings, a white colour, literals | No copy of the body in any module |
+| `rel/interview/interview.c` | `interview_layout_rodata_200` | 9.0, 0.04, 1.04 | No function reads the three together |
+| `rel/main_rel/_prolog.c` | `prolog_stripped_file_name` | The string "main.c" | No reader in GX, and F-Zero AX lacks the string |
+| `rel/main_rel/bg_cas_c.c` | `bg_cas_c_stripped_1` | A run of numbers | No reader, and no other function has the run |
+| `rel/main_rel/bg_cas_c.c` | `bg_cas_c_stripped_2` | A run of numbers | No reader, and no other function has the run |
+| `rel/main_rel/bg_lig_b.c` | `bg_lig_b_stripped_spawner_a` | An up vector, a zero vector and numbers | 0.008 is read nowhere else; the closest function shares 31% of the numbers |
+| `rel/main_rel/bg_lig_b.c` | `bg_lig_b_stripped_spawner_b` | An up vector | Same search |
+| `rel/main_rel/bg_win_c.c` | `bg_win_c_layout_rodata_DD68` | A colour and twenty numbers | 3.3 is read nowhere else; the closest function shares 39% of the numbers |
+| `rel/main_rel/camera_b.c` | `camera_b_stripped_literals`, `camera_b_stripped_vectors` | 0.02, 64, 135, and two zero vectors | The numbers never occur together elsewhere |
+| `rel/main_rel/camera_c.c` | `camera_c_stripped_pers` | The position of 55.0 | Plain helpers give the same order, but then MWCC inlines four functions that retail calls |
+| `rel/main_rel/camera_c.c` | `camera_c_stripped_half` | The position of 0.5 | Same as above |
+| `rel/main_rel/coli_b.c` | `stcoli_param_unknown` | 0.25, 0.07, 0.2, 0.84, 2.0 | 0.84 and 0.07 are read nowhere in retail |
+| `rel/main_rel/effect_car.c` | `effect_car_stripped_0` | A run of numbers | Any overlap with other functions looks like chance |
+| `rel/main_rel/effect_car.c` | `effect_car_stripped_1` | A run of numbers | Any overlap with other functions looks like chance |
+| `rel/main_rel/effect_car.c` | `effect_car_stripped_2` | A run of numbers | Any overlap with other functions looks like chance |
+| `rel/main_rel/effect_car.c` | `effect_car_stripped_3` | A run of numbers | Any overlap with other functions looks like chance |
+| `rel/main_rel/effect_car.c` | `effect_car_stripped_5` | A run of numbers | Any overlap with other functions looks like chance |
+| `rel/main_rel/effect_car.c` | `effect_car_stripped_6` | A run of numbers | Any overlap with other functions looks like chance |
+| `rel/main_rel/effect_car.c` | `effect_car_stripped_7` | A run of numbers | Any overlap with other functions looks like chance |
+| `rel/main_rel/game.c` | `game_debug_scenario` | "Clear Scenario8" and three more debug strings, and the order in which the file first uses its pools | No retail code reads the strings |
+| `rel/main_rel/ghost.c` | `ghost_probe_7E9E8` | The position of one variable | Reversed function order does not explain it |
+| `rel/main_rel/ghost.c` | `ghost_debug_strings` | Ghost battle names and time formats | F-Zero AX uses the strings in a banner, but its numbers are missing here, so GX had another function |
+| `rel/main_rel/live_camera.c` | `live_camera_layout_rodata_130` | 17.0, -1.0, 0.4f, 0.4 | No function has the run |
+| `rel/main_rel/live_camera.c` | `live_camera_layout_rodata_1c8` | 0.03 | No function of the file reads it |
+| `rel/main_rel/phys.c` | `phys_stripped_model_names` | "BIGROCK02" and "C38_ROAD02" | No reader |
+| `rel/main_rel/phys.c` | `phys_stripped_axis`, `phys_stripped_yellow` | An axis vector, six green colours, 200.0 and a yellow colour | No reader |
+| `rel/main_rel/screen_effect_b.c` | `screen_effect_b_data_tail` | "FC" and "ROAD_MDL_NOCOLI" | No reader in any region, and F-Zero AX lacks the strings |
+| `rel/main_rel/sprite.c` | `sprite_scale_80_60` | 80.0 and 60.0 | No retail code refers to them |
+| `rel/profile/profile.c` | `profile_layout_rodata_4` | 0, 320, 240, 0.001, 0.01, 0.5, 480, 2 | No file kept a copy of its body |
+| `rel/sel/sel.c` | `sel_stripped_rodata_4` | 0, 320, 240, 1e-5, 1e-4, 0.5, 480, 2 | No file kept a copy of its body |
+| `rel/sel/sel_b.c` | `fzgx_pool_prime_1D4` | 0.07 | F-Zero AX has a size-pulse helper here with the same number; one number is too little to write it into GX |
+| `rel/sel/sel_b.c` | `fzgx_data_prime_5E6C` | "MemCard %d", "Pad[%1d]:" and seven more strings | F-Zero AX has neither the function nor the strings |
+| `rel/sel/sel_b.c` | `fzgx_pool_prime_26C` | 0.75 and 250.0 | F-Zero AX has nothing at this place |
+| `rel/title/operation.c` | `op_layout_rodata_page` | 15, 320, 640, 1, 150, 0.1, 20, 0.83 | 0.1 is read nowhere, and no page has this order |
+| `rel/winning/winning.c` | `winning_stripped_suffix` | 9.0 and 1.04 | No function reads the two together |
+
+`customize.c` also has two unread pieces of `.bss` (a word at 0x14 and 332 bytes at the end). They may be lost code or
+unused variables; they are marked as a device.
+
+## If you want to solve one
+
+- Look for evidence first: another function, module or region that uses the same numbers in the same order, or an older
+  build that still has the function.
+- Do not write a body because it looks likely. Many different functions would leave the same numbers.
+- If you do find evidence, write the function, say in a `REVIEW NOTE` what is inferred and from what, and remove its line
+  here.

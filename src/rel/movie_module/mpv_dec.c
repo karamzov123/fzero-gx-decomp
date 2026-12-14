@@ -50,9 +50,7 @@ struct fn_12_8F80_SJ {
     } fields;
 };
 
-struct Sig_fn_800589BC_fn_800589BC_Arg2 { u8 lab_pad[8]; u32 unk_0, unk_4; };
 
-struct Sig_fn_800589BC_fn_800589BC_Arg3 { u32 unk_0, unk_4; };
 
 typedef struct MovieBits {
     s32 field_0;

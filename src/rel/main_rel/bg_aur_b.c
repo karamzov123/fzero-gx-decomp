@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/part_display.h"
 
 extern int fn_8003BE1C(void *arg0, void *arg1);
 extern int fn_8003C1A4(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4);
@@ -101,7 +102,7 @@ void fn_1_151BDC(MenuColorData *data) {
     lbl_1_bss_8ED88 = data;
 }
 
-u32 fn_1_151BE8(s16 row, s16 col) {
+u32 fn_1_151BE8(s16 part, s16 column) {
     u32 colors[75][4] = {
         { 0xFA323201, 0x008C2801, 0x328CFA01, 0xFADC6401 },
         { 0xFADC6401, 0xFA323201, 0x008C2801, 0x328CFA01 },
@@ -180,7 +181,7 @@ u32 fn_1_151BE8(s16 row, s16 col) {
         { 0x005A2801, 0x8C64DC01, 0xFABA6401, 0xFA78C801 },
     };
 
-    return colors[row][col];
+    return colors[part][column];
 }
 
 void fn_1_151C3C(s16 index, s16 row) {

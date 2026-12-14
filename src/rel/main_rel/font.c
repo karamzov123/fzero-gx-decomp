@@ -85,7 +85,7 @@ typedef struct fn_1_48D80_Sprite {
     FontColor color;
     FontColor addColor;
     u8 pad_40[0x10];
-    void (*draw)(struct fn_1_48D80_Sprite *, Vec3 *);
+    void (*draw)(const struct fn_1_48D80_Sprite *, Vec3 *);
 } fn_1_48D80_Sprite;
 
 /* fn_1_492F0 */
@@ -373,7 +373,7 @@ extern int strncmp(const char *, const char *, size_t);
 void fn_1_487EC(void);
 int fn_1_48A0C(int ch, s32 idx, FontInfo *font, int noLoad);
 void fn_1_48C28(int index);
-void fn_1_48D80(fn_1_48D80_Sprite *sprite);
+void fn_1_48D80(const fn_1_48D80_Sprite *sprite);
 void fn_1_492F0(ShapeParams *arg, f32 out[4][3]);
 void fn_1_49410(void);
 void fn_1_494CC(u8 value);
@@ -913,7 +913,9 @@ char lbl_1_data_1BCF4[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopq
 #define GX_FIFO_F32 (*(volatile f32 *)GX_FIFO_BASE)
 
 
-void fn_1_48D80(fn_1_48D80_Sprite *sprite) {
+/* F-Zero AX (GFZJ8P Rev C, main.dol, 80051cc8) reads the flags again after the last vertex. Retail reads them during
+ * the vertices because `sprite` points to const: the scheduler moves a load from a const object past volatile stores. */
+void fn_1_48D80(const fn_1_48D80_Sprite *sprite) {
     /* the font data block also holds the texture table and the assert strings */
     Vec3 *p2;
     Vec3 *p3;
@@ -931,7 +933,6 @@ void fn_1_48D80(fn_1_48D80_Sprite *sprite) {
     FontColor addColor;
     FontColor color;
     u32 id;
-    u32 flags;
     f32 x;
     f32 y;
     f32 z;
@@ -1055,13 +1056,7 @@ void fn_1_48D80(fn_1_48D80_Sprite *sprite) {
     }
 
     GXBegin(0x80, 7, 4);
-    /* WARNING: compiler-diff device, not original code (carried from main): the two volatile reads
-     * order the first coordinate and the flag snapshot with the FIFO submission. */
-    {
-        f32 firstX = *(volatile f32 *)&v0.x; /* ordered submission snapshot */
-        flags = *(volatile u32 *)&sprite->flags; /* ordered submission snapshot */
-        GX_FIFO_F32 = firstX;
-    }
+    GX_FIFO_F32 = v0.x;
     GX_FIFO_F32 = v0.y;
     GX_FIFO_F32 = z;
     GX_FIFO_F32 = u0;
@@ -1082,7 +1077,7 @@ void fn_1_48D80(fn_1_48D80_Sprite *sprite) {
     GX_FIFO_F32 = u0;
     GX_FIFO_F32 = t1;
 
-    if (flags & 0x4000000) {
+    if (sprite->flags & 0x4000000) {
         fn_1_4E0F4();
         fn_80074188(0, 0, fn_1_A5D88(), fn_1_A5DB0());
     }
@@ -1578,10 +1573,9 @@ s32 fn_1_49B70(u8 *arg0, FontState *arg1) {
     return ret;
 }
 
-/* WARNING: compiler-diff device, not original code. Stripped placeholder for literal order; a bulk explicit-data replacement failed the retail hash. */
-/* Its only trace is the signed int-to-float constant .rodata 10F8, emitted before fn_1_49F08's tables. */
-static f32 font_int_to_float(s32 value) {
-    return value;
+/* The x advance of one character: the letter spacing plus its scaled width. adv is the result of fn_1_49F08. */
+static f32 font_advance(const FontState *state, u32 adv) {
+    return state->spacing + (s32)(adv & 0xFFFF) * state->scale_x;
 }
 
 /* The advance of character c: the font width, scaled for a space; with flag bit 31 the entry of c in the
@@ -1889,8 +1883,9 @@ u32 fn_1_49F08(u32 c, FontState *state, const FontInfo *font) {
     return adv;
 }
 
-/* WARNING: compiler-diff device, not original code. Stripped placeholder for literal order; a bulk explicit-data replacement failed the retail hash. */
-/* Named by its error string (.data 1C39C); the search is the glyph lookup fn_1_4A0D8 open-codes. */
+/* REVIEW NOTE: this function is reconstructed. Nothing calls it and the linker strips it (strip_allow.txt).
+ * Evidence: its error string (.data 1C39C) names it and prints the character that was not found.
+ * Inferred: the body, which is the glyph lookup that fn_1_4A0D8 open-codes. */
 static s32 get_tex_id(FontInfo *font, u16 ch) {
     s32 i;
     u16 *code;
@@ -2062,7 +2057,7 @@ void fn_1_4A0D8(const char *s) {
                     continue;
                 }
                 if (c == ' ') {
-                    state->x += state->spacing + (s32)(adv & 0xFFFF) * state->scale_x;
+                    state->x += font_advance(state, adv);
                     continue;
                 }
                 if (lbl_1_bss_3E058 != 0 && c == '[') {
@@ -2100,7 +2095,7 @@ void fn_1_4A0D8(const char *s) {
                 }
                 if (c < font->first || c > font->last) {
                     adv = fn_1_49F08(' ', state, font);
-                    state->x += state->spacing + (s32)(adv & 0xFFFF) * state->scale_x;
+                    state->x += font_advance(state, adv);
                     continue;
                 }
             } else {
@@ -2110,7 +2105,7 @@ void fn_1_4A0D8(const char *s) {
             base = fn_1_4E440((const u8 *)s, state->font);
             if (!(pkt.flags & 0x400000) && (base == ' ' || base < font->first || base > font->last)) {
                 adv = fn_1_49F08(' ', state, font);
-                state->x += state->spacing + (s32)(adv & 0xFFFF) * state->scale_x;
+                state->x += font_advance(state, adv);
                 continue;
             }
             c = base;
@@ -2131,7 +2126,7 @@ void fn_1_4A0D8(const char *s) {
             c = (c << 8) | *(const u8 *)++s;
             adv = fn_1_49F08(c, state, font);
             if (c == 0x8140) {
-                state->x += state->spacing + (s32)(adv & 0xFFFF) * state->scale_x;
+                state->x += font_advance(state, adv);
                 continue;
             }
             if (pkt.flags & 0x400000) {
@@ -2175,7 +2170,7 @@ void fn_1_4A0D8(const char *s) {
                     continue;
                 }
                 if ((u16)c == ' ') {
-                    state->x += state->spacing + (s32)(adv & 0xFFFF) * state->scale_x;
+                    state->x += font_advance(state, adv);
                     continue;
                 }
                 if (lbl_1_bss_3E058 != 0 && (u16)c == '[') {
@@ -2212,7 +2207,7 @@ void fn_1_4A0D8(const char *s) {
                     continue;
                 }
                 if ((u16)c < font->first || (u16)c > font->last) {
-                    state->x += state->spacing + (s32)(adv & 0xFFFF) * state->scale_x;
+                    state->x += font_advance(state, adv);
                     continue;
                 }
             } else {
@@ -2240,7 +2235,7 @@ void fn_1_4A0D8(const char *s) {
             c = (((u16)c << 8) | *(const u8 *)++s) & 0xFFFF;
             if (c == 0x8140) {
                 adv = fn_1_49F08(c, state, font);
-                state->x += state->spacing + (s32)(adv & 0xFFFF) * state->scale_x;
+                state->x += font_advance(state, adv);
                 continue;
             }
             pkt.image = -2;
@@ -2386,7 +2381,7 @@ void fn_1_4A0D8(const char *s) {
         }
         lastX = x;
         lastY = y;
-        state->x += spacing + (state->spacing + (s32)(adv & 0xFFFF) * state->scale_x);
+        state->x += spacing + font_advance(state, adv);
     }
 
     switch (state->align & 0x18) {
@@ -3785,8 +3780,10 @@ u32 fn_1_4DCB8(u32 value) {
 }
 
 #if VERSION != VERSION_JPN /* GFZJ01 has no font_test traces in .rodata/.data */
-/* WARNING: compiler-diff device, not original code. Stripped placeholder for literal order; a bulk explicit-data replacement failed the retail hash. */
-/* Its traces: .rodata 26E8 (a magenta FontColor) 240.0f 0.09f 0.095f and .data "%s" "It's Font\nTest." */
+/* REVIEW NOTE: this function is reconstructed. Nothing calls it and the linker strips it (strip_allow.txt).
+ * Evidence: retail keeps a magenta FontColor, 240.0f, 0.09f and 0.095f (.rodata 26E8) and the test text (.data "%s",
+ * "It's Font\nTest."; PAL has the accented letters, plain and after a 0x86 byte, instead).
+ * Inferred: the name, and which font call takes which number. */
 #if VERSION == VERSION_PAL
 static void font_test(void) {
     static const FontColor color = {0xFF, 0x00, 0xFF, 0xFF};

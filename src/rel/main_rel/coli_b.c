@@ -4,6 +4,7 @@
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
+#include "rel/main_rel/background_curve.h"
 #include "dolphin/types.h"
 #include "dolphin/hw_regs.h"
 #include "game/vec3.h"
@@ -2250,23 +2251,14 @@ typedef struct {
 
 /* fn_1_2221C */
 typedef struct {
-    s32 type;
-    f32 time;
-    f32 value;
-    f32 tanIn;
-    f32 tanOut;
-} Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey;
-
-/* fn_1_2221C */
-typedef struct {
     u8 pad_0[0x4];
     u32 unk_4;
     u8 pad_8[0x10];
     u32 unk_18;
     u8 pad_1C[0xC];
-    Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey *unk_28;
+    BackgroundCurveKey *unk_28;
     u8 pad_2C[0x10];
-    Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey *unk_3C;
+    BackgroundCurveKey *unk_3C;
 } fn_1_2221C_Anim;
 
 /* fn_1_2221C */
@@ -4013,9 +4005,6 @@ extern void fn_1_8E084(CarTestCar *, u32 *, s32);
 extern u32 fn_1_9D260(void);
 extern void fn_1_9D420(void *, s32);
 extern void fn_1_9D77C(u32, u32);
-extern f32 fn_1_9E14C(u32, u32, f32);
-extern f32 fn_1_9E170(u32, u32, void *, f32);
-extern f32 fn_1_9E194(f32, u32, void *);
 extern u32 fn_1_A1588(void *, u32);
 extern void fn_1_A2D84(u32);
 extern void fn_1_A2DC4(u32 arg0);
@@ -4233,7 +4222,7 @@ f32 fn_1_1FDB0(struct fn_1_1FDB0_Arg0 *arg0, struct fn_1_1FDB0_Arg1 *arg1, struc
 f32 fn_1_1FFA0(Vec3 *p1, Vec3 *p2, Vec3 *p3, Vec3 *p4, Vec3 *outA, Vec3 *outB);
 f32 fn_1_20258(Fn_1_20258 *self, f32 *out_ratio);
 void fn_1_203E4(fn_1_203E4_Obj *obj, s32 noOut, Vec3 *out, f32 pos, f32 scale, f32 dir);
-void fn_1_207DC(struct fn_1_207DC_obj *obj, void *out, f32 x);
+void fn_1_207DC(struct fn_1_207DC_obj *obj, f32 x, void *out);
 int fn_1_20994(void *arg, f32 *out);
 s32 fn_1_20A5C(Vec3 *pos, f32 *out_t);
 s32 fn_1_210A8(Vec3 *pos, f32 *out_t, s32 index, s32 mode, Vec3 *out_pos);
@@ -4475,6 +4464,7 @@ void fn_1_229EC(fn_1_229EC_ctrl *ctrl, f32 *out_pos, f32 *out_mag)
 /* Unknown retail function: the retail link removed it and no surviving code holds a copy of it.
    Its literals are .rodata 8A0..8BC (0.25f, 0.07f, 0.2f, 0.84, 2.0f; 0.07f and 0.84 have no retail reader).
    The retail body is not known: this placeholder only recreates the literals 8A0..8BC in retail order.
+   LOST CODE (docs/LOST_CODE.md): the function that used these five numbers is gone. Nothing shows what it did.
    WARNING: compiler-diff device, not original code (the body is a placeholder that only rebuilds the literals) */
 static f32 stcoli_param_unknown(f32 x)
 {

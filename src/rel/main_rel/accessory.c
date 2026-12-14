@@ -458,7 +458,7 @@ typedef struct RopeNode {
 typedef struct { RopeNode *a, *b; f32 length; } RopeLink;
 
 /* fn_1_10976C */
-typedef struct { u8 pad[8]; u8 *base; } RopeModel;
+typedef struct { u8 pad[8]; u8 *base; u8 pad0C[0x40]; f32 unk4C; } RopeModel;
 
 /* fn_1_10976C */
 typedef struct { u8 pad[0x150]; RopeModel *model; } RopeOwner;
@@ -1060,16 +1060,20 @@ typedef struct Link_10DDE4 {
     f32 unk_8;
 } Link_10DDE4;
 
-/* fn_1_10DDE4 */
-typedef struct RopeOwner_10DDE4 {
-    u8 pad_0[0x8C];
-    s32 unk_8C;
-} RopeOwner_10DDE4;
+/* the owner of a rope or cloth: fn_1_10DDE4, fn_1_10E3B4, fn_1_1137E4, fn_1_1201E4, fn_1_120804, fn_1_122348 */
+typedef struct AccOwner {
+    u8 pad_0[0x88];
+    s32 unk_88;
+    s32 kind;
+    u8 pad_90[0x148 - 0x90];
+    u8 unk148[8];
+    RopeModel *model;
+} AccOwner;
 
 /* fn_1_10DDE4 */
 typedef struct Rope_10DDE4 {
     u8 pad_0[0xC];
-    RopeOwner_10DDE4 *unk_C;
+    AccOwner *unk_C;
     u8 pad_10[0x8];
     u32 unk_18;
     u32 unk_1C;
@@ -1095,10 +1099,7 @@ typedef struct Node_10E3B4 {
 typedef struct { Node_10E3B4 *a, *b; f32 length; } Link_10E3B4;
 
 /* fn_1_10E3B4 */
-typedef struct { u8 pad[0x8c]; s32 kind; u8 pad90[0x148 - 0x90]; u8 unk148[8]; RopeModel *model; } Owner_10E3B4;
-
-/* fn_1_10E3B4 */
-typedef struct { u8 flags; u8 pad[7]; u32 index; Owner_10E3B4 *owner;
+typedef struct { u8 flags; u8 pad[7]; u32 index; AccOwner *owner;
  struct Sig_fn_80077B14_fn_80077B14_Arg0_10E3B4 *obj;
  u32 pad14, count, linkCount, pad20; Node_10E3B4 *nodes; Link_10E3B4 *links; } Work_10E3B4;
 
@@ -2927,7 +2928,7 @@ typedef struct Rope_1137E4 {
     u8 flags;
     u8 pad_1[0x7];
     u32 kind;
-    RopeOwner_10DDE4 *owner;
+    AccOwner *owner;
     void *skin;
     u8 pad_14[0x4];
     u32 count;
@@ -3522,23 +3523,6 @@ typedef struct { u8 flags; u8 pad[7]; u32 index; Owner_11492C *owner;
  u32 pad14,count,linkCount,pad20; Node *nodes; Link *links; } Work_11F250;
 
 /* fn_1_120804 */
-typedef struct AccModel {
-    u8 pad[8];
-    u8 *base;
-    u8 pad0C[0x40];
-    f32 unk4C;
-} AccModel;
-
-/* fn_1_120804 */
-typedef struct AccOwner {
-    u8 pad[0x8C];
-    s32 kind;
-    u8 pad90[0x148 - 0x90];
-    u8 unk148[8];
-    AccModel *model;
-} AccOwner;
-
-/* fn_1_120804 */
 typedef struct AccWork {
     u8 flags;
     u8 pad[7];
@@ -3566,14 +3550,8 @@ typedef struct {
 
 /* fn_1_122348 */
 typedef struct {
-    u8 pad_0[0x8C];
-    s32 mode;
-} Owner122348;
-
-/* fn_1_122348 */
-typedef struct {
     u8 pad_0[0xC];
-    Owner122348 *owner;
+    AccOwner *owner;
     u8 pad_10[8];
     u32 count;
     u8 pad_1C[8];
@@ -4162,7 +4140,7 @@ void fn_1_1177C4(Rope_1177C4 *rope);
 void fn_1_117D5C(Rope_117D5C *rope);
 void fn_1_1185B4(Obj1185B4 *obj);
 void fn_1_1188CC(Rope_1188CC *rope);
-void fn_1_118D90(u32 arg0, f32 arg1);
+void fn_1_118D90(Rope_10DDE4 *rope);
 void fn_1_1192D0(Work_1192D0 *arg0);
 void fn_1_11A158(fn_1_10D2F0_Obj *obj);
 void fn_1_11A774(Work_11A774 *arg0);
@@ -5837,20 +5815,14 @@ void fn_1_10A6A0(fn_1_10A6A0_Object *self)
 
 /* VIEWS */
 void fn_1_10A8D0(Graph_10A8D0 *g) {
-
-    struct { u32 value; } offset;
     u32 k;
-    struct { u32 value; } crossIndex;
+    Node_10A8D0 *b;
     Node_10A8D0 *c;
     u32 j;
-    u32 i;
-    struct { Node_10A8D0 *value; } pairA;
-    Node_10A8D0 *a;
-    struct { Node_10A8D0 *value; } b;
-    Node_10A8D0 *p;
     u32 half;
-    struct { u32 value; } inner;
-    struct { u32 value; } edgeOffset;
+    u32 i;
+    Node_10A8D0 *a;
+    Node_10A8D0 *p;
 
     if (g == NULL) {
         return;
@@ -5869,43 +5841,31 @@ void fn_1_10A8D0(Graph_10A8D0 *g) {
     }
 
     /* flagged nodes first */
-    i = 0;
-    a = g->nodes;
-    offset.value = i;
-    for (; i < g->nodeCount; offset.value += sizeof(Node_10A8D0), i++, a++) {
-        b.value = (Node_10A8D0 *)((u8 *)g->nodes + offset.value) + 1;
-        for (j = i + 1; j < g->nodeCount; j++, b.value++) {
-            if ((a->flag & 1) && !(b.value->flag & 1)) {
-                fn_1_128884((void *)a, (void *)b.value, sizeof(Node_10A8D0));
+    for (i = 0, a = g->nodes; i < g->nodeCount; i++, a++) {
+        for (j = i + 1, p = &g->nodes[i] + 1; j < g->nodeCount; j++, p++) {
+            if ((a->flag & 1) && !(p->flag & 1)) {
+                fn_1_128884((void *)a, (void *)p, sizeof(Node_10A8D0));
             }
         }
     }
 
     /* within a flag group, by keyB descending */
-    i = 0;
-    a = g->nodes;
-    offset.value = i;
-    for (; i < g->nodeCount; offset.value += sizeof(Node_10A8D0), i++, a++) {
-        b.value = (Node_10A8D0 *)((u8 *)g->nodes + offset.value) + 1;
-        for (j = i + 1; j < g->nodeCount; j++, b.value++) {
-            if (a->flag == b.value->flag && a->keyB > b.value->keyB) {
-                fn_1_128884((void *)a, (void *)b.value, sizeof(Node_10A8D0));
+    for (i = 0, a = g->nodes; i < g->nodeCount; i++, a++) {
+        for (j = i + 1, b = &g->nodes[i] + 1; j < g->nodeCount; j++, b++) {
+            if (a->flag == b->flag && a->keyB > b->keyB) {
+                fn_1_128884((void *)a, (void *)b, sizeof(Node_10A8D0));
             }
         }
     }
 
     /* then by keyA, direction depending on the sign of keyB */
-    i = 0;
-    a = g->nodes;
-    offset.value = i;
-    for (; i < g->nodeCount; offset.value += sizeof(Node_10A8D0), i++, a++) {
-        b.value = (Node_10A8D0 *)((u8 *)g->nodes + offset.value) + 1;
-        for (j = i + 1; j < g->nodeCount; j++, b.value++) {
-            if (a->flag == b.value->flag) {
-                if (a->keyA < b.value->keyA && a->keyB > 0.0f && b.value->keyB > 0.0f) {
-                    fn_1_128884((void *)a, (void *)b.value, sizeof(Node_10A8D0));
-                } else if (a->keyA > b.value->keyA && a->keyB < 0.0f && b.value->keyB < 0.0f) {
-                    fn_1_128884((void *)a, (void *)b.value, sizeof(Node_10A8D0));
+    for (i = 0, a = g->nodes; i < g->nodeCount; i++, a++) {
+        for (j = i + 1, b = &g->nodes[i] + 1; j < g->nodeCount; j++, b++) {
+            if (a->flag == b->flag) {
+                if (a->keyA < b->keyA && a->keyB > 0.0f && b->keyB > 0.0f) {
+                    fn_1_128884((void *)a, (void *)b, sizeof(Node_10A8D0));
+                } else if (a->keyA > b->keyA && a->keyB < 0.0f && b->keyB < 0.0f) {
+                    fn_1_128884((void *)a, (void *)b, sizeof(Node_10A8D0));
                 }
             }
         }
@@ -5913,51 +5873,45 @@ void fn_1_10A8D0(Graph_10A8D0 *g) {
 
     /* edges inside each half plus the ones joining the halves */
     half = g->nodeCount / 2;
-    inner.value = (half - 1) * 2;
-    g->edgeCount = inner.value + half;
+    k = (half - 1) * 2;
+    g->edgeCount = k + half;
     g->edges = fn_1_4630(lbl_801A6410, g->edgeCount * sizeof(Edge_10A8D0), "accessory.c", 0x8e1);
 
-    i = 0;
-    edgeOffset.value = i;
-    k = 0;
-    a = g->nodes;
-    for (; i < g->nodeCount - 1; i++, a++) {
+    for (i = 0, k = 0, a = g->nodes; i < g->nodeCount - 1; i++, a++) {
         if (a->flag == a[1].flag) {
-            ((Edge_10A8D0 *)((u8 *)g->edges + edgeOffset.value))->a = a;
-            ((Edge_10A8D0 *)((u8 *)g->edges + edgeOffset.value))->b = a + 1;
-            ((Edge_10A8D0 *)((u8 *)g->edges + edgeOffset.value))->weight = fn_1_1289BC((void *)a, (void *)(a + 1));
-            edgeOffset.value += sizeof(Edge_10A8D0);
+            g->edges[k].a = a;
+            g->edges[k].b = a + 1;
+            g->edges[k].weight = fn_1_1289BC((void *)a, (void *)(a + 1));
             k++;
         }
     }
 
-    pairA.value = g->nodes;
-    p = pairA.value;
+    a = g->nodes;
+    b = a;
     for (i = 0; i < g->nodeCount; i++) {
-        if (p->flag != p[1].flag) {
-            c = p + 1;
+        if (b->flag != b[1].flag) {
+            c = b + 1;
             break;
         }
-        p++;
+        b++;
     }
 
-    inner.value = k * sizeof(Edge_10A8D0);
-    for (crossIndex.value = 0; crossIndex.value < g->nodeCount; crossIndex.value++, pairA.value++, c++) {
-        ((Edge_10A8D0 *)((u8 *)g->edges + inner.value))->a = pairA.value;
-        ((Edge_10A8D0 *)((u8 *)g->edges + inner.value))->b = c;
-        ((Edge_10A8D0 *)((u8 *)g->edges + inner.value))->weight = fn_1_1289BC((void *)pairA.value, (void *)c);
-        inner.value += sizeof(Edge_10A8D0);
-        if (pairA.value->flag != pairA.value[1].flag) {
+    for (i = 0; i < g->nodeCount; i++, a++, c++) {
+        g->edges[k].a = a;
+        g->edges[k].b = c;
+        g->edges[k].weight = fn_1_1289BC((void *)a, (void *)c);
+        k++;
+        if (a->flag != a[1].flag) {
             break;
         }
     }
 
-    p = &g->nodes[g->nodeCount / 2];
-    for (i = g->nodeCount / 2; i < g->nodeCount; i++, p++) {
+    a = &g->nodes[g->nodeCount / 2];
+    for (i = g->nodeCount / 2; i < g->nodeCount; i++, a++) {
         half = g->nodeCount / 2;
-        p->value = -1.0 * PPC_FABS(lbl_8006D188((s16)(((i - half) << 15) / half + 0x4000)));
-        p->value *= 0.75f;
-        p->value -= 0.25f;
+        a->value = -1.0 * PPC_FABS(lbl_8006D188((s16)(((i - half) << 15) / half + 0x4000)));
+        a->value *= 0.75f;
+        a->value -= 0.25f;
     }
 }
 
@@ -6930,8 +6884,7 @@ void fn_1_10CC38(Rope *arg0) {
  Particle *group;
  Particle *p;
  u32 i;
- struct { u8 *value; } base_holder;
-#define base base_holder.value
+ u8 *base;
  u16 *link;
  u8 *vertices;
  Vec3 loc_20, loc_14, loc_8;
@@ -6960,10 +6913,10 @@ void fn_1_10CC38(Rope *arg0) {
  p_r2->vel.y-=0.0027222224f;
  }
  }
- { u8 *b2; u32 k;
- b2=BASE(arg0); p_r3=arg0->particles;
+ { u32 k;
+ base=BASE(arg0); p_r3=arg0->particles;
  for(k=0;k<arg0->count;k++,p_r3++) {
- SETMAT(b2); lbl_8006DAEC();
+ SETMAT(base); lbl_8006DAEC();
  if(p_r3->flags&1) { lbl_8006DBE4(); TRANS(&p_r3->local,&p_r3->pos); }
  lbl_8006DC20();
  } }
@@ -7050,7 +7003,6 @@ void fn_1_10CC38(Rope *arg0) {
 #undef BASE
 #undef SETMAT
 #undef TRANS
-#undef base
 
 /* VIEWS */
 void fn_1_10D2F0(Ctx *arg0) {
@@ -7343,7 +7295,14 @@ void fn_1_10D7D4(Work_10D7D4 *arg0) {
 #undef dif
 #undef delta
 
-/* VIEWS */
+/* How many columns of nodes a rope or cloth has: 13, or fewer for an owner of kind 2.
+ * REVIEW NOTE: inferred, no retail name shows it, but six functions make this choice (fn_1_10DDE4, fn_1_10E3B4,
+ * fn_1_1137E4, fn_1_1201E4, fn_1_120804 and fn_1_122348), and all six match through this one helper. In fn_1_1137E4
+ * and fn_1_10DDE4 the count takes the register of a returned value, which the choice written in place does not. */
+static inline u32 rope_columns(AccOwner *owner, s32 few) {
+    return owner->kind == 2 ? few : 13;
+}
+
 void fn_1_10DDE4(Rope_10DDE4 *rope) {
     u32 i;
     u32 m;
@@ -7357,15 +7316,12 @@ void fn_1_10DDE4(Rope_10DDE4 *rope) {
     RopeNode_10DDE4 *q;
     u32 k;
     u32 rows;
-    struct { s32 value; } cols;
+    u32 cols;
 
     if (rope == NULL) {
         return;
     }
-    cols.value = 13;
-    if (rope->unk_C->unk_8C == 2) {
-        cols.value = 7;
-    }
+    cols = rope_columns(rope->unk_C, 7);
     fn_1_10846C((void *)rope);
 
     for (i = 0, n = rope->unk_24; i < rope->unk_18; i++, n++) {
@@ -7394,8 +7350,8 @@ void fn_1_10DDE4(Rope_10DDE4 *rope) {
         }
     }
 
-    for (i = 0, a = &rope->unk_24[3]; i < cols.value; i++, a++) {
-        for (j = i + 1, b = a + 1; j < cols.value; j++, b++) {
+    for (i = 0, a = &rope->unk_24[3]; i < cols; i++, a++) {
+        for (j = i + 1, b = a + 1; j < cols; j++, b++) {
             if (a->unk_10.z > b->unk_10.z) {
                 fn_1_128884((void *)a, (void *)b, sizeof(RopeNode_10DDE4));
             }
@@ -7411,65 +7367,65 @@ void fn_1_10DDE4(Rope_10DDE4 *rope) {
     }
     p++;
 
-    rows = (rope->unk_18 - (p - rope->unk_24)) / cols.value;
+    rows = (rope->unk_18 - (p - rope->unk_24)) / cols;
     for (j = 0; j < rows; j++) {
-        for (c = 0; c < cols.value; c++) {
+        for (c = 0; c < (s32)cols; c++) {
             p[c].unk_40 = -(f32)(j + 1) / (rows + 1);
         }
-        for (c = 0, n = p; c < cols.value; c++, n++) {
-            for (m = c + 1, q = n + 1; m < cols.value; m++, q++) {
+        for (c = 0, n = p; c < cols; c++, n++) {
+            for (m = c + 1, q = n + 1; m < cols; m++, q++) {
                 if (n->unk_10.z > q->unk_10.z) {
                     fn_1_128884((void *)n, (void *)q, sizeof(RopeNode_10DDE4));
                 }
             }
         }
-        p += cols.value;
+        p += (s32)cols;
     }
 
-    rows = (rope->unk_18 - 3) / cols.value;
-    rope->unk_1C = rows * (cols.value - 1) + (rows - 1) * cols.value + (cols.value - 1) * 2;
+    rows = (rope->unk_18 - 3) / cols;
+    rope->unk_1C = rows * (cols - 1) + (rows - 1) * cols + (cols - 1) * 2;
     rope->unk_28 = fn_1_4630(lbl_801A6410, rope->unk_1C * sizeof(Link_10DDE4), "accessory.c", 0xF31);
 
-    last = (u32)cols.value - 1;
+    last = cols - 1;
     for (i = 0, k = 0, a = &rope->unk_24[3]; i < last; i++, a++) {
         rope->unk_28[k].unk_0 = a;
-        rope->unk_28[k].unk_4 = a + cols.value + 1;
+        rope->unk_28[k].unk_4 = a + (s32)cols + 1;
         rope->unk_28[k].unk_8 = fn_1_1289BC((void *)rope->unk_28[k].unk_0, (void *)rope->unk_28[k].unk_4);
         k++;
     }
     for (i = 0, a = &rope->unk_24[3]; i < last; i++, a++) {
         rope->unk_28[k].unk_0 = a + 1;
-        rope->unk_28[k].unk_4 = a + cols.value;
+        rope->unk_28[k].unk_4 = a + (s32)cols;
         rope->unk_28[k].unk_8 = fn_1_1289BC((void *)rope->unk_28[k].unk_0, (void *)rope->unk_28[k].unk_4);
         k++;
     }
     for (i = 3, a = &rope->unk_24[3]; i < rope->unk_18 - 1; i++, a++) {
-        if ((i - 2) % cols.value != 0) {
+        if ((i - 2) % cols != 0) {
             rope->unk_28[k].unk_0 = a;
             rope->unk_28[k].unk_4 = a + 1;
             rope->unk_28[k].unk_8 = fn_1_1289BC((void *)a, (void *)(a + 1));
             k++;
         }
     }
-    for (i = 3, a = &rope->unk_24[3]; i < rope->unk_18 - cols.value; i++, a++) {
+    for (i = 3, a = &rope->unk_24[3]; i < rope->unk_18 - cols; i++, a++) {
         rope->unk_28[k].unk_0 = a;
-        rope->unk_28[k].unk_4 = a + (u32)cols.value;
-        rope->unk_28[k].unk_8 = fn_1_1289BC((void *)a, (void *)(a + (u32)cols.value));
+        rope->unk_28[k].unk_4 = a + cols;
+        rope->unk_28[k].unk_8 = fn_1_1289BC((void *)a, (void *)(a + cols));
         k++;
     }
 }
 
-
-#pragma opt_propagation off
-
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
+/* REVIEW NOTE: the vec_set_xyz calls of these helpers are inferred. F-Zero AX (disc GFZJ8P Rev C, main.dol, 80137ef8, and its siblings
+ * 80134b98 and 801367ec) has the three stores in a row before each sphere, but the values are in registers already, so
+ * its code fits plain stores as well. With plain stores the registers of the constants change here. */
 static inline void fn_1_10E3B4_sphere(Work_10E3B4 *arg0, u32 base, f32 cx, f32 cy, f32 cz, f32 radius, f32 strength) {
  Vec3 center;
  Vec3 diff;
  u32 ki;
  Node_10E3B4 *kn;
- center.x = cx; center.y = cy; center.z = cz;
+ vec_set_xyz(&center, cx, cy, cz);
  lbl_8006DBAC(arg0->owner->model->base + base);
  lbl_8006E1B0(&center, &center);
  for (ki = 0, kn = arg0->nodes; ki < arg0->count; ki++, kn++) {
@@ -7488,29 +7444,10 @@ static inline void fn_1_10E3B4_spherec(Work_10E3B4 *arg0, u32 *count, u32 base, 
  Vec3 diff;
  u32 ki;
  Node_10E3B4 *kn;
- center.x = cx; center.y = cy; center.z = cz;
+ vec_set_xyz(&center, cx, cy, cz);
  lbl_8006DBAC(arg0->owner->model->base + base);
  lbl_8006E1B0(&center, &center);
  for (ki = 0, kn = arg0->nodes; ki < (*count = arg0->count); ki++, kn++) {
-  if (!(kn->flags & 1)) {
-   f32 r;
-   r = mathutil_vec_distance_sq(&kn->pos, &center);
-   if (r < radius) {
-    psvec_sub_scale_add(&kn->pos, &center, strength * lbl_8006D0E8(r), &diff, &kn->pos);
-   }
-  }
- }
-}
-
-static inline void fn_1_10E3B4_spherex(Work_10E3B4 *arg0, u32 base, f32 cx, f32 cy, f32 cz, f32 radius, f32 strength) {
- Vec3 center;
- Vec3 diff;
- u32 ki;
- Node_10E3B4 *kn;
- center.y = cy; center.x = cx; center.z = cz;
- lbl_8006DBAC(arg0->owner->model->base + base);
- lbl_8006E1B0(&center, &center);
- for (ki = 0, kn = arg0->nodes; ki < arg0->count; ki++, kn++) {
   if (!(kn->flags & 1)) {
    f32 r;
    r = mathutil_vec_distance_sq(&kn->pos, &center);
@@ -7526,7 +7463,7 @@ static inline void fn_1_10E3B4_sphere4(Work_10E3B4 *arg0, u32 count, u32 base, f
  Vec3 diff;
  u32 ki;
  Node_10E3B4 *kn;
- center.y = cy; center.x = cx; center.z = cz;
+ vec_set_xyz(&center, cx, cy, cz);
  lbl_8006DBAC(arg0->owner->model->base + base);
  lbl_8006E1B0(&center, &center);
  for (ki = count / 4, kn = arg0->nodes; ki < count; ki++, kn++) {
@@ -7583,11 +7520,9 @@ void fn_1_10E3B4(Work_10E3B4 *arg0) {
  Node_10E3B4 *fn;
  u32 vi;
  Node_10E3B4 *n3;
- f32 c1a8;
  f32 len;
  u8 *model3;
  Link_10E3B4 *l;
- f32 c68;
  u32 fj;
  u32 fi;
  u32 count;
@@ -7604,7 +7539,7 @@ void fn_1_10E3B4(Work_10E3B4 *arg0) {
  Node_10E3B4 *n2;
  f32 g;
  Vec3 push;
- Owner_10E3B4 *owner;
+ AccOwner *owner;
  f32 w2;
  Node_10E3B4 *wn;
  u16 *lp;
@@ -7614,7 +7549,7 @@ void fn_1_10E3B4(Work_10E3B4 *arg0) {
  Node_10E3B4 *n6;
  if (arg0 && arg0->obj) {
   fn_80077B14(arg0->obj);
-  n = (arg0->owner->kind == 2) ? 7 : 13;
+  n = rope_columns(arg0->owner, 7);
   if (arg0->flags & 2) {
    arg0->flags &= ~2;
    owner = arg0->owner;
@@ -7650,7 +7585,6 @@ void fn_1_10E3B4(Work_10E3B4 *arg0) {
   }
   kmax = (arg0->owner->kind == 2) ? 2 : 4;
   lim = (n - 1) * 2;
-  c68 = 0.0f;
   for (k = 0; k < kmax; k++) {
    for (li = 0, l = arg0->links; li < arg0->linkCount; li++, l++) {
     a = l->a; b = l->b;
@@ -7669,9 +7603,8 @@ void fn_1_10E3B4(Work_10E3B4 *arg0) {
      }
     }
    }
-   c1a8 = 0.115f;
-   fn_1_10E3B4_sphere(arg0, 0x214, c1a8, c68, c68, 0.020164002f, 0.142f);
-   fn_1_10E3B4_spherec(arg0, &count, 0x1948, c68, c68, c68, 0.017160999f, 0.131f);
+   fn_1_10E3B4_sphere(arg0, 0x214, 0.115f, 0.0f, 0.0f, 0.020164002f, 0.142f);
+   fn_1_10E3B4_spherec(arg0, &count, 0x1948, 0.0f, 0.0f, 0.0f, 0.017160999f, 0.131f);
    if (arg0->owner->kind == 2) {
     fn_1_10E3B4_sphere4(arg0, count, 0x1c60, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
     fn_1_10E3B4_sphere4(arg0, arg0->count, 0x241c, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
@@ -7680,16 +7613,16 @@ void fn_1_10E3B4(Work_10E3B4 *arg0) {
     fn_1_10E3B4_sphere4(arg0, arg0->count, 0x25a8, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
     fn_1_10E3B4_sphere4(arg0, arg0->count, 0x25a8, 0.2f, 0.0f, 0.0f, 0.040000003f, 0.2f);
    } else {
-    fn_1_10E3B4_spherex(arg0, 0x1c60, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
-    fn_1_10E3B4_spherex(arg0, 0x1c60, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
-    fn_1_10E3B4_spherex(arg0, 0x241c, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
-    fn_1_10E3B4_spherex(arg0, 0x241c, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
-    fn_1_10E3B4_spherex(arg0, 0x1dec, 0.051f, 0.0f, 0.0f, 0.014161001f, 0.119f);
-    fn_1_10E3B4_spherex(arg0, 0x1dec, 0.183f, 0.0f, 0.0f, 0.013225f, 0.115f);
-    fn_1_10E3B4_spherex(arg0, 0x1dec, 0.298f, 0.0f, 0.0f, 0.0225f, 0.15f);
-    fn_1_10E3B4_spherex(arg0, 0x25a8, 0.051f, 0.0f, 0.0f, 0.014161001f, 0.119f);
-    fn_1_10E3B4_spherex(arg0, 0x25a8, 0.183f, 0.0f, 0.0f, 0.013225f, 0.115f);
-    fn_1_10E3B4_spherex(arg0, 0x25a8, 0.298f, 0.0f, 0.0f, 0.0225f, 0.15f);
+    fn_1_10E3B4_sphere(arg0, 0x1c60, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
+    fn_1_10E3B4_sphere(arg0, 0x1c60, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
+    fn_1_10E3B4_sphere(arg0, 0x241c, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
+    fn_1_10E3B4_sphere(arg0, 0x241c, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
+    fn_1_10E3B4_sphere(arg0, 0x1dec, 0.051f, 0.0f, 0.0f, 0.014161001f, 0.119f);
+    fn_1_10E3B4_sphere(arg0, 0x1dec, 0.183f, 0.0f, 0.0f, 0.013225f, 0.115f);
+    fn_1_10E3B4_sphere(arg0, 0x1dec, 0.298f, 0.0f, 0.0f, 0.0225f, 0.15f);
+    fn_1_10E3B4_sphere(arg0, 0x25a8, 0.051f, 0.0f, 0.0f, 0.014161001f, 0.119f);
+    fn_1_10E3B4_sphere(arg0, 0x25a8, 0.183f, 0.0f, 0.0f, 0.013225f, 0.115f);
+    fn_1_10E3B4_sphere(arg0, 0x25a8, 0.298f, 0.0f, 0.0f, 0.0225f, 0.15f);
    }
   }
   if (strcmp((void *)(fn_1_950E8(&arg0->owner->unk148)), "CAR_SEL") == 0 ||
@@ -7756,7 +7689,6 @@ void fn_1_10E3B4(Work_10E3B4 *arg0) {
 
 #undef INDEX
 #undef LINKFIX
-#pragma opt_propagation reset
 
 /* begin game/main_rel/accessory_types.h (deltawave784/fzgx, CC0) */
 
@@ -7911,25 +7843,26 @@ void fn_1_110008(fn_1_10D2F0_Obj *obj) {
 
 /* end rel/main_rel/accessory.h */
 
-
-#pragma opt_propagation off
-
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
+/* REVIEW NOTE: the vec_set_xyz call is inferred. F-Zero AX (disc GFZJ8P Rev C, main.dol, 801367ec) has the three stores in a row before
+ * each sphere, but the values are in registers already, so its code fits plain stores as well. With plain stores the
+ * registers of the constants change here. */
 static inline void fn_1_110478_sphere(Work_110478 *arg0, u32 base, f32 cx, f32 cy, f32 cz, f32 radius, f32 strength) {
  Vec3 center;
  Vec3 diff;
  u32 ki;
  Node *kn;
- center.x = cx; center.y = cy; center.z = cz;
+ vec_set_xyz(&center, cx, cy, cz);
  lbl_8006DBAC((Vec3 *)(arg0->owner->model->base+base));
  lbl_8006E1B0(&center,&center);
  for(ki=0,kn=arg0->nodes;ki<arg0->count;ki++,kn++) {
  if(!(kn->flags&1)) {
- f32 r;
+ f32 r; f32 scale;
  r = mathutil_vec_distance_sq(&kn->pos, &center);
  if(r<radius) {
- psvec_sub_scale_add(&kn->pos,&center,strength*lbl_8006D0E8(r),&diff,&kn->pos);
+ scale=strength*lbl_8006D0E8(r);
+ psvec_sub_scale_add(&kn->pos,&center,scale,&diff,&kn->pos);
  }
  }
  }
@@ -8011,17 +7944,13 @@ void fn_1_110478(Work_110478 *arg0) {
  u32 fj;
  u8 *model3;
  u32 ki;
- f32 c1a8;
  u32 fi;
  u32 i3;
  u32 vi;
  u16 *lp;
  Node *n2;
  u32 i2;
- f32 c68;
  Node *vn;
- f32 c1d0;
- f32 c1dc;
  u32 i6;
  Node *n6;
  u8 *model6;
@@ -8067,7 +7996,6 @@ void fn_1_110478(Work_110478 *arg0) {
  lbl_8006DC20();
  }
  for(k=0;k<4;k++) {
- c68=(0.0f); c1a8=(0.115f); c1d0=(0.027f); c1dc=(0.141f);
  for(li=0,l=arg0->links;li<arg0->linkCount;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
@@ -8095,12 +8023,12 @@ void fn_1_110478(Work_110478 *arg0) {
  }
  }
  }
- SPHERE(532,c1a8,c68,c68,(0.020164002f),(0.142f))
- SPHERE(0x1948,c68,c68,c68,(0.017160999f),(0.131f))
- SPHERE(0x1c60,c1d0,c68,c68,(0.016384002f),(0.128f))
- SPHERE(0x1c60,c1dc,c68,c68,(0.0169f),(0.13f))
- SPHERE(0x241c,c1d0,c68,c68,(0.016384002f),(0.128f))
- SPHERE(0x241c,c1dc,c68,c68,(0.0169f),(0.13f))
+ SPHERE(532,0.115f,0.0f,0.0f,(0.020164002f),(0.142f))
+ SPHERE(0x1948,0.0f,0.0f,0.0f,(0.017160999f),(0.131f))
+ SPHERE(0x1c60,0.027f,0.0f,0.0f,(0.016384002f),(0.128f))
+ SPHERE(0x1c60,0.141f,0.0f,0.0f,(0.0169f),(0.13f))
+ SPHERE(0x241c,0.027f,0.0f,0.0f,(0.016384002f),(0.128f))
+ SPHERE(0x241c,0.141f,0.0f,0.0f,(0.0169f),(0.13f))
  }
  if(strcmp((void *)(fn_1_950E8(&arg0->owner->unk148)),"SEL_DEC")!=0 && strcmp((void *)(fn_1_950E8(&arg0->owner->unk148)),"WIN_1ST")!=0) {
  for(wi=0,wn=arg0->nodes;wi<arg0->count;wi++,wn++) {
@@ -8165,7 +8093,6 @@ void fn_1_110478(Work_110478 *arg0) {
 #undef INDEX
 #undef SPHERE
 #undef LINKFIX
-#pragma opt_propagation reset
 #undef delta
 
 /* begin game/main_rel/accessory_types.h (deltawave784/fzgx, CC0) */
@@ -8321,25 +8248,26 @@ void fn_1_111510(fn_1_10D2F0_Obj *obj) {
 
 /* end rel/main_rel/accessory.h */
 
-
-#pragma opt_propagation off
-
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
+/* REVIEW NOTE: the vec_set_xyz call is inferred. F-Zero AX (disc GFZJ8P Rev C, main.dol, 80134b98) has the three stores in a row before
+ * each sphere, but the values are in registers already, so its code fits plain stores as well. With plain stores the
+ * registers of the constants change here. */
 static inline void fn_1_111980_sphere(Work_111980 *arg0, u32 base, f32 cx, f32 cy, f32 cz, f32 radius, f32 strength) {
  Vec3 center;
  Vec3 diff;
  u32 ki;
  Node *kn;
- center.x = cx; center.y = cy; center.z = cz;
+ vec_set_xyz(&center, cx, cy, cz);
  lbl_8006DBAC((Vec3 *)(arg0->owner->model->base+base));
  lbl_8006E1B0(&center,&center);
  for(ki=0,kn=arg0->nodes;ki<arg0->count;ki++,kn++) {
  if(!(kn->flags&1)) {
- f32 r;
+ f32 r; f32 scale;
  r = mathutil_vec_distance_sq(&kn->pos, &center);
  if(r<radius) {
- psvec_sub_scale_add(&kn->pos,&center,strength*lbl_8006D0E8(r),&diff,&kn->pos);
+ scale=strength*lbl_8006D0E8(r);
+ psvec_sub_scale_add(&kn->pos,&center,scale,&diff,&kn->pos);
  }
  }
  }
@@ -8421,20 +8349,13 @@ void fn_1_111980(Work_111980 *arg0) {
  u32 fj;
  u8 *model3;
  u32 ki;
- f32 c1a8;
  u32 fi;
  u32 i3;
  u32 vi;
  u16 *lp;
  Node *n2;
  u32 i2;
- f32 c68;
  Node *vn;
- f32 c1d0;
- f32 c1dc;
- f32 c1e8;
- f32 c1f4;
- f32 c1fc;
  u32 i6;
  Node *n6;
  u8 *model6;
@@ -8480,7 +8401,6 @@ void fn_1_111980(Work_111980 *arg0) {
  lbl_8006DC20();
  }
  for(k=0;k<4;k++) {
- c68=(0.0f); c1a8=(0.115f); c1d0=(0.027f); c1dc=(0.141f); c1e8=(0.051f); c1f4=(0.183f); c1fc=(0.298f);
  for(li=0,l=arg0->links;li<arg0->linkCount;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
@@ -8508,18 +8428,18 @@ void fn_1_111980(Work_111980 *arg0) {
  }
  }
  }
- SPHERE(532,c1a8,c68,c68,(0.020164002f),(0.142f))
- SPHERE(0x1948,c68,c68,c68,(0.017160999f),(0.131f))
- SPHERE(0x1c60,c1d0,c68,c68,(0.021904001f),(0.148f))
- SPHERE(0x1c60,c1dc,c68,c68,(0.028900001f),(0.17f))
- SPHERE(0x241c,c1d0,c68,c68,(0.021904001f),(0.148f))
- SPHERE(0x241c,c1dc,c68,c68,(0.028900001f),(0.17f))
- SPHERE(0x1dec,c1e8,c68,c68,(0.014161001f),(0.119f))
- SPHERE(0x1dec,c1f4,c68,c68,(0.013225f),(0.115f))
- SPHERE(0x1dec,c1fc,c68,c68,(0.010000001f),(0.1f))
- SPHERE(0x25a8,c1e8,c68,c68,(0.014161001f),(0.119f))
- SPHERE(0x25a8,c1f4,c68,c68,(0.013225f),(0.115f))
- SPHERE(0x25a8,c1fc,c68,c68,(0.010000001f),(0.1f))
+ SPHERE(532,0.115f,0.0f,0.0f,(0.020164002f),(0.142f))
+ SPHERE(0x1948,0.0f,0.0f,0.0f,(0.017160999f),(0.131f))
+ SPHERE(0x1c60,0.027f,0.0f,0.0f,(0.021904001f),(0.148f))
+ SPHERE(0x1c60,0.141f,0.0f,0.0f,(0.028900001f),(0.17f))
+ SPHERE(0x241c,0.027f,0.0f,0.0f,(0.021904001f),(0.148f))
+ SPHERE(0x241c,0.141f,0.0f,0.0f,(0.028900001f),(0.17f))
+ SPHERE(0x1dec,0.051f,0.0f,0.0f,(0.014161001f),(0.119f))
+ SPHERE(0x1dec,0.183f,0.0f,0.0f,(0.013225f),(0.115f))
+ SPHERE(0x1dec,0.298f,0.0f,0.0f,(0.010000001f),(0.1f))
+ SPHERE(0x25a8,0.051f,0.0f,0.0f,(0.014161001f),(0.119f))
+ SPHERE(0x25a8,0.183f,0.0f,0.0f,(0.013225f),(0.115f))
+ SPHERE(0x25a8,0.298f,0.0f,0.0f,(0.010000001f),(0.1f))
  }
  if(strcmp((void *)(fn_1_950E8(&arg0->owner->unk148)),"CAR_SEL")==0 || strcmp((void *)(fn_1_950E8(&arg0->owner->unk148)),"SEL_WAIT_01")==0 || strcmp((void *)(fn_1_950E8(&arg0->owner->unk148)),"SEL_WAIT")==0) {
  for(wi=0,wn=arg0->nodes;wi<arg0->count;wi++,wn++) {
@@ -8584,7 +8504,6 @@ void fn_1_111980(Work_111980 *arg0) {
 #undef INDEX
 #undef SPHERE
 #undef LINKFIX
-#pragma opt_propagation reset
 #undef delta
 
 /* VIEWS */
@@ -9129,11 +9048,7 @@ void fn_1_1137E4(Rope_1137E4 *rope) {
     if (rope == NULL) {
         return;
     }
-    j = 13;
-    if (rope->owner->unk_8C == 2) {
-        j = 9;
-    }
-    cols = j;
+    cols = rope_columns(rope->owner, 9);
     fn_1_10846C((void *)rope);
 
     for (i = 0, a = rope->nodes; i < rope->count; i++, a++) {
@@ -11292,225 +11207,102 @@ void fn_1_1188CC(Rope_1188CC *rope) {
 
 /* end game/main_rel/accessory_types.h */
 
-void fn_1_118D90(u32 arg0, f32 arg1) {
-    f32 v8;
-    f32 v0;
-    u32 v1;
-    u32 v2;
-    u32 v3;
-    u32 v5;
-    u32 v7;
-    u32 v10;
-    u32 v11;
-    u32 v4;
-    u32 v12;
-    u32 v13;
-    u32 v14;
-    u32 v16;
-    u32 v19;
-    u32 v21;
-    u32 v23;
-    u32 v24;
-    s32 v25;
-    u32 v26;
-    u32 v27;
-    u32 v28;
-    u32 v29;
-    u32 v30;
-    u32 v31;
-    u32 v32;
-    u32 t9;
-    f32 t10;
-    f32 t11;
-    f32 t12;
-    v0 = arg1;
-    v1 = arg0;
-    if (arg0 != 0) {
-        fn_1_10846C((void *)((Obj10846C *)v1));
-        v7 = *(u32 *)(arg0 + 36);
-        v2 = 0;
-        v0 = -1.0f;
-        v5 = 0;
-        v8 = 0.0f;
-        v1 = 1;
-        while (v2 < *(u32 *)(arg0 + 24)) {
-            if ((*(u8 *)(v7) & 0x1) != 0) {
-                *(u8 *)((u8 *)v7 + 0) = v5;
-                *(f32 *)((u8 *)v7 + 64) = v0;
+void fn_1_118D90(Rope_10DDE4 *rope) {
+    u32 k;
+    u32 i;
+    u32 j;
+    RopeNode_10DDE4 *a;
+    RopeNode_10DDE4 *b;
+
+    if (rope != NULL) {
+        fn_1_10846C((void *)rope);
+
+        for (i = 0, a = rope->unk_24; i < rope->unk_18; i++, a++) {
+            if (a->unk_0 & 1) {
+                a->unk_0 = 0;
+                a->unk_40 = -1.0f;
             } else {
-                *(u8 *)((u8 *)v7 + 0) = v1;
-                *(f32 *)((u8 *)v7 + 64) = v8;
+                a->unk_0 = 1;
+                a->unk_40 = 0.0f;
             }
-            v2++;
-            v7 += 68;
         }
-        v2 = 0;
-        v10 = *(u32 *)(arg0 + 36);
-        v11 = v10;
-        while (v2 < *(u32 *)(arg0 + 24)) {
-            v3 = v2 * 68;
-            v4 = v2 + 1;
-            v12 = *(u32 *)(arg0 + 36) + v3 + 68;
-            v13 = v12;
-            while (v4 < *(u32 *)(arg0 + 24)) {
-                if (*(u8 *)v11 != 0 && *(u8 *)v13 == 0) {
-                    fn_1_128884((void *)v11, (void *)v13, 68);
+
+        for (i = 0, a = rope->unk_24; i < rope->unk_18; i++, a++) {
+            for (j = i + 1, b = &rope->unk_24[i] + 1; j < rope->unk_18; j++, b++) {
+                if (a->unk_0 != 0 && b->unk_0 == 0) {
+                    fn_1_128884((void *)a, (void *)b, sizeof(RopeNode_10DDE4));
                 }
-                v4++;
-                v13 += 68;
             }
-            v2++;
-            v11 += 68;
         }
-        v2 = 0;
-        v14 = *(u32 *)(arg0 + 36);
-        v11 = v14;
-        while (v2 < *(u32 *)(arg0 + 24)) {
-            v3 = v2 * 68;
-            v4 = v2 + 1;
-            v16 = *(u32 *)(arg0 + 36) + v3 + 68;
-            v13 = v16;
-            while (v4 < *(u32 *)(arg0 + 24)) {
-                if (*(u8 *)v11 == *(u8 *)v13 &&
-                    *(f32 *)((u8 *)v11 + 16) < *(f32 *)((u8 *)v13 + 16)) {
-                    fn_1_128884((void *)v11, (void *)v13, 68);
+
+        for (i = 0, a = rope->unk_24; i < rope->unk_18; i++, a++) {
+            for (j = i + 1, b = &rope->unk_24[i] + 1; j < rope->unk_18; j++, b++) {
+                if (a->unk_0 == b->unk_0 && a->unk_10.x < b->unk_10.x) {
+                    fn_1_128884((void *)a, (void *)b, sizeof(RopeNode_10DDE4));
                 }
-                v4++;
-                v13 += 68;
             }
-            v2++;
-            v11 += 68;
         }
-        v1 = *(u32 *)(arg0 + 12);
-        if (*(s32 *)(v1 + 136) == 41) {
-            v2 = 0;
-            v11 = *(u32 *)(arg0 + 36);
-            while (v2 < *(u32 *)(arg0 + 24)) {
-                v3 = v2 * 68;
-                v4 = v2 + 1;
-                v19 = *(u32 *)(arg0 + 36) + v3 + 68;
-                v13 = v19;
-                while (v4 < *(u32 *)(arg0 + 24)) {
-                    if (*(u8 *)v11 == 0 && *(u8 *)v13 == 0 &&
-                        *(f32 *)((u8 *)v11 + 20) < *(f32 *)((u8 *)v13 + 20)) {
-                        fn_1_128884((void *)v11, (void *)v13, 68);
-                    } else if (*(u8 *)v11 != 0 && *(u8 *)v13 != 0 &&
-                        *(f32 *)((u8 *)v11 + 16) < 0.025f &&
-                        *(f32 *)((u8 *)v13 + 16) < 0.025f &&
-                        *(f32 *)((u8 *)v11 + 20) < *(f32 *)((u8 *)v13 + 20)) {
-                        fn_1_128884((void *)v11, (void *)v13, 68);
-                    } else if (*(u8 *)v11 != 0 && *(u8 *)v13 != 0 &&
-                        *(f32 *)((u8 *)v11 + 16) > 0.025f &&
-                        *(f32 *)((u8 *)v13 + 16) > 0.025f &&
-                        *(f32 *)((u8 *)v11 + 20) < *(f32 *)((u8 *)v13 + 20)) {
-                        fn_1_128884((void *)v11, (void *)v13, 68);
+
+        if (rope->unk_C->unk_88 == 41) {
+            for (i = 0, a = rope->unk_24; i < rope->unk_18; i++, a++) {
+                for (j = i + 1, b = &rope->unk_24[i] + 1; j < rope->unk_18; j++, b++) {
+                    if (a->unk_0 == 0 && b->unk_0 == 0 && a->unk_10.y < b->unk_10.y) {
+                        fn_1_128884((void *)a, (void *)b, sizeof(RopeNode_10DDE4));
+                    } else if (a->unk_0 != 0 && b->unk_0 != 0 && a->unk_10.x < 0.025f && b->unk_10.x < 0.025f &&
+                               a->unk_10.y < b->unk_10.y) {
+                        fn_1_128884((void *)a, (void *)b, sizeof(RopeNode_10DDE4));
+                    } else if (a->unk_0 != 0 && b->unk_0 != 0 && a->unk_10.x > 0.025f && b->unk_10.x > 0.025f &&
+                               a->unk_10.y < b->unk_10.y) {
+                        fn_1_128884((void *)a, (void *)b, sizeof(RopeNode_10DDE4));
                     }
-                    v4++;
-                    v13 += 68;
                 }
-                v2++;
-                v11 += 68;
             }
         } else {
-            v2 = 0;
-            v11 = *(u32 *)(arg0 + 36);
-            while (v2 < *(u32 *)(arg0 + 24)) {
-                v3 = v2 * 68;
-                v4 = v2 + 1;
-                v21 = *(u32 *)(arg0 + 36) + v3 + 68;
-                v13 = v21;
-                while (v4 < *(u32 *)(arg0 + 24)) {
-                    if (*(u8 *)v11 == 0 && *(u8 *)v13 == 0 &&
-                        *(f32 *)((u8 *)v11 + 20) < *(f32 *)((u8 *)v13 + 20)) {
-                        fn_1_128884((void *)v11, (void *)v13, 68);
-                    } else if (*(u8 *)v11 != 0 && *(u8 *)v13 != 0 &&
-                        *(f32 *)((u8 *)v11 + 16) < 0.08f &&
-                        *(f32 *)((u8 *)v13 + 16) < 0.08f &&
-                        *(f32 *)((u8 *)v11 + 20) < *(f32 *)((u8 *)v13 + 20)) {
-                        fn_1_128884((void *)v11, (void *)v13, 68);
-                    } else if (*(u8 *)v11 != 0 && *(u8 *)v13 != 0 &&
-                        *(f32 *)((u8 *)v11 + 16) > 0.08f &&
-                        *(f32 *)((u8 *)v13 + 16) > 0.08f &&
-                        *(f32 *)((u8 *)v11 + 20) < *(f32 *)((u8 *)v13 + 20)) {
-                        fn_1_128884((void *)v11, (void *)v13, 68);
+            for (i = 0, a = rope->unk_24; i < rope->unk_18; i++, a++) {
+                for (j = i + 1, b = &rope->unk_24[i] + 1; j < rope->unk_18; j++, b++) {
+                    if (a->unk_0 == 0 && b->unk_0 == 0 && a->unk_10.y < b->unk_10.y) {
+                        fn_1_128884((void *)a, (void *)b, sizeof(RopeNode_10DDE4));
+                    } else if (a->unk_0 != 0 && b->unk_0 != 0 && a->unk_10.x < 0.08f && b->unk_10.x < 0.08f &&
+                               a->unk_10.y < b->unk_10.y) {
+                        fn_1_128884((void *)a, (void *)b, sizeof(RopeNode_10DDE4));
+                    } else if (a->unk_0 != 0 && b->unk_0 != 0 && a->unk_10.x > 0.08f && b->unk_10.x > 0.08f &&
+                               a->unk_10.y < b->unk_10.y) {
+                        fn_1_128884((void *)a, (void *)b, sizeof(RopeNode_10DDE4));
                     }
-                    v4++;
-                    v13 += 68;
                 }
-                v2++;
-                v11 += 68;
             }
         }
-        *(u32 *)((u8 *)arg0 + 28) = 20;
-        v1 = lbl_801A6410;
-        t9 = ((u32)fn_1_4630(v1, *(u32 *)(arg0 + 28) * 12, "accessory.c", 0x1c51));
-        *(u32 *)((u8 *)arg0 + 40) = t9;
-        {
-            struct { u32 value; } val26;
-            struct { u32 value; } val25;
-            struct { u32 value; } val24;
-#define v26 val26.value
-#define v25 val25.value
-#define v24 val24.value
-            u32 v23;
-            u32 v3;
-        v26 = 0;
-        v25 = 0;
-        v24 = 0;
-        v4 = 0;
-        v25 = v4;
-        v3 = 0;
-        v23 = *(u32 *)(arg0 + 36);
-        v26 = v23;
-        v24 = v23;
-        while (v4 < 4) {
-            v27 = v24 + 272;
-            *(u32 *)((u8 *)*(u32 *)((u8 *)arg0 + 40) + v25) = v26;
-            v28 = *(u32 *)(arg0 + 40);
-            *(u32 *)((u8 *)v28 + v25 + 4) = v27;
-            t10 = fn_1_1289BC((void *)((const Point1024C4 *)v26), (void *)((const Point1024C4 *)v27));
-            v29 = v24 + 340;
-            *(f32 *)((u8 *)*(u32 *)((u8 *)arg0 + 40) + v25 + 8) = t10;
-            v2 = (v3 + 1) * 12;
-            *(u32 *)((u8 *)*(u32 *)((u8 *)arg0 + 40) + v2) = v26;
-            v30 = *(u32 *)(arg0 + 40);
-            *(u32 *)((u8 *)v30 + v2 + 4) = v29;
-            t11 = fn_1_1289BC((void *)((const Point1024C4 *)v26), (void *)((const Point1024C4 *)v29));
-            v31 = v24 + 408;
-            *(f32 *)((u8 *)*(u32 *)((u8 *)arg0 + 40) + v2 + 8) = t11;
-            v2 = (v3 + 2) * 12;
-            *(u32 *)((u8 *)*(u32 *)((u8 *)arg0 + 40) + v2) = v26;
-            v32 = *(u32 *)(arg0 + 40);
-            *(u32 *)((u8 *)v32 + v2 + 4) = v31;
-            t12 = fn_1_1289BC((void *)((const Point1024C4 *)v26), (void *)((const Point1024C4 *)v31));
-            v4++;
-            *(f32 *)((u8 *)*(u32 *)((u8 *)arg0 + 40) + v2 + 8) = t12;
-            v25 += 36;
-            v3 += 3;
-            v26 += 68;
-            v24 += 136;
+
+        rope->unk_1C = 20;
+        rope->unk_28 = fn_1_4630(lbl_801A6410, rope->unk_1C * sizeof(Link_10DDE4), "accessory.c", 0x1C51);
+
+        b = rope->unk_24;
+        for (i = 0, k = 0; i < 4; i++) {
+            a = &b[i];
+            rope->unk_28[k].unk_0 = a;
+            rope->unk_28[k].unk_4 = &b[i * 2] + 4;
+            rope->unk_28[k].unk_8 = fn_1_1289BC((void *)a, (void *)(&b[i * 2] + 4));
+            k++;
+            rope->unk_28[k].unk_0 = a;
+            rope->unk_28[k].unk_4 = &b[i * 2] + 5;
+            rope->unk_28[k].unk_8 = fn_1_1289BC((void *)a, (void *)(&b[i * 2] + 5));
+            k++;
+            rope->unk_28[k].unk_0 = a;
+            rope->unk_28[k].unk_4 = &b[i * 2] + 6;
+            rope->unk_28[k].unk_8 = fn_1_1289BC((void *)a, (void *)(&b[i * 2] + 6));
+            k++;
         }
-        v4 = 4;
-        while (v4 < 12) {
-            v26 = v23 + v4 * 68;
-            v25 = v3 * 12;
-            v27 = v26 + 68;
-            *(u32 *)((u8 *)*(u32 *)((u8 *)arg0 + 40) + v25) = v26;
-            v28 = *(u32 *)(arg0 + 40);
-            *(u32 *)((u8 *)v28 + v25 + 4) = v27;
-            t10 = fn_1_1289BC((void *)((const Point1024C4 *)v26), (void *)((const Point1024C4 *)v27));
-            v4++;
-            *(f32 *)((u8 *)*(u32 *)((u8 *)arg0 + 40) + v25 + 8) = t10;
-            v3++;
-        }
+        for (i = 4; i < 12; i++) {
+            a = &b[i];
+            rope->unk_28[k].unk_0 = a;
+            rope->unk_28[k].unk_4 = a + 1;
+            rope->unk_28[k].unk_8 = fn_1_1289BC((void *)a, (void *)(a + 1));
+            k++;
         }
     }
 }
 #undef GAME_MAIN_REL_ACCESSORY_TYPES_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
-#undef v26
-#undef v25
-#undef v24
 
 /* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
@@ -13822,7 +13614,7 @@ void fn_1_1201E4(Rope_10DDE4 *rope) {
     if (rope == NULL) {
         return;
     }
-    cols = (rope->unk_C->unk_8C == 2) ? 9 : 13;
+    cols = rope_columns(rope->unk_C, 9);
     fn_1_10846C((void *)rope);
 
     for (i = 0, n = rope->unk_24; i < rope->unk_18; i++, n++) {
@@ -14033,7 +13825,7 @@ void fn_1_120804(AccWork *arg0) {
     fn_1_A8EB0(20, 20);
     if (arg0 && arg0->obj) {
     fmodel = fn_80077B14(arg0->obj);
-    cols = (arg0->owner->kind == 2) ? 9 : 13;
+    cols = rope_columns(arg0->owner, 9);
     if (arg0->flags & 2) {
         arg0->flags &= ~2;
         lbl_8006DBAC(arg0->owner->model->base + INDEX(arg0->index) * 396 + 136);
@@ -14226,7 +14018,7 @@ void fn_1_122348(Obj122348 *obj) {
     if (obj == NULL) {
         return;
     }
-    num = (obj->owner->mode == 2) ? 9 : 13;
+    num = rope_columns(obj->owner, 9);
     fn_1_10846C((void *)obj);
 
     k = 0;
@@ -14395,7 +14187,7 @@ void fn_1_12295C(Rope_10DDE4 *rope) {
     if (rope == NULL) {
         return;
     }
-    cols = (rope->unk_C->unk_8C == 2) ? 8 : 12;
+    cols = (rope->unk_C->kind == 2) ? 8 : 12;
     fn_1_10846C((void *)rope);
 
     for (i = 0, n = rope->unk_24; i < rope->unk_18; i++, n++) {
@@ -14613,7 +14405,6 @@ static inline void sim_pull(SimRope *r, u8 *unused_bone, SimNode *unused_node, u
 }
 
 void fn_1_123050(SimRope *r) {
-    f32 fzgx_live;
     Vec3 delta, noise, diff, anchor;
     f32 length;
     SimLink *link;
@@ -14700,12 +14491,11 @@ void fn_1_123050(SimRope *r) {
                     psvec_scale_add(&a->pos, &delta, -ma, &a->pos);
                     psvec_scale_add(&b->pos, &delta, mb, &b->pos);
                 }
-                fzgx_live = a->pos.y;
-                if ((fzgx_live < 0.0f || b->pos.y < 0.0f) &&
+                if ((a->pos.y < 0.0f || b->pos.y < 0.0f) &&
                     !(a->flags & 1) && !(b->flags & 1)) {
                     f32 inv;
                     f32 rest, ma, mb, sum, one, mass_b, mass_a;
-                    if (fzgx_live < 0.0f) a->pos.y = 0.00001f;
+                    if (a->pos.y < 0.0f) a->pos.y = 0.00001f;
                     if (b->pos.y < 0.0f) b->pos.y = 0.00001f;
                     psvec_sub(&a->pos, &b->pos, &delta);
                     length = sim_dot(&delta);
@@ -15593,8 +15383,8 @@ void fn_1_125DF0(Work_125DF0 *arg0) {
 #define GAME_MAIN_REL_SHARED_TYPES_H
 
 void fn_1_1262A4(ClothObj1262A4 *obj) {
+    u32 i2;
     u32 c0;
-    ClothNode1262A4 *e4;
     ClothNode1262A4 *e0;
     ClothNode1262A4 *nodes;
     ClothNode1262A4 *e2;
@@ -15609,7 +15399,7 @@ void fn_1_1262A4(ClothObj1262A4 *obj) {
     ClothNode1262A4 *e3;
     ClothNode1262A4 * ring_2;
     ClothNode1262A4 sorted[8];
-    struct { u32 value; } i;
+    u32 i;
     u32 ja;
     u32 jb;
     u32 g;
@@ -15649,7 +15439,7 @@ void fn_1_1262A4(ClothObj1262A4 *obj) {
     /* move the first raised pinned node to the end */
     nodes = obj->nodes;
     e2 = nodes;
-    for (i.value = 0; i.value < obj->nodeCount; i.value++, e2++) {
+    for (i = 0; i < obj->nodeCount; i++, e2++) {
         if (e2->height > 0.05f && (e2->flags & 1)) {
             pb = e2;
             break;
@@ -15662,8 +15452,8 @@ void fn_1_1262A4(ClothObj1262A4 *obj) {
     /* order each ring of eight */
     ring = obj->nodes;
     for (g = 0; g < obj->nodeCount / 8; g++, ring += 8) {
-        for (i.value = 0, pb = ring; i.value < 8; i.value++, pb++) {
-            jb = i.value + 1;
+        for (i = 0, pb = ring; i < 8; i++, pb++) {
+            jb = i + 1;
             pc = pb + 1;
             for (; jb < 8; jb++, pc++) {
                 if (pb->order < pc->order) {
@@ -15702,7 +15492,7 @@ void fn_1_1262A4(ClothObj1262A4 *obj) {
     ring_2 = obj->nodes;
     for (g = 0; g < obj->nodeCount / 8 - 1; g++, ring_2 += 8) {
         e3 = ring_2;
-        for (i.value = 0; i.value < 7; i.value++, e3++) {
+        for (ja = 0; ja < 7; ja++, e3++) {
             obj->links[idx].a = e3;
             obj->links[idx].b = e3 + 1;
             obj->links[idx].len = fn_1_1289BC((Point1024C4 *)e3, (Point1024C4 *)(e3 + 1));
@@ -15715,11 +15505,11 @@ void fn_1_1262A4(ClothObj1262A4 *obj) {
     }
     ring_2 = obj->nodes;
     for (g = 0; g < obj->nodeCount / 8 - 1; g++, ring_2 += 8) {
-        e4 = ring_2;
-        for (i.value = 0; i.value < 8; i.value++, e4++) {
-            obj->links[idx].a = e4;
-            obj->links[idx].b = e4 + 8;
-            obj->links[idx].len = fn_1_1289BC((Point1024C4 *)e4, (Point1024C4 *)(e4 + 8));
+        e2 = ring_2;
+        for (i2 = 0; i2 < 8; i2++, e2++) {
+            obj->links[idx].a = e2;
+            obj->links[idx].b = e2 + 8;
+            obj->links[idx].len = fn_1_1289BC((Point1024C4 *)e2, (Point1024C4 *)(e2 + 8));
             idx++;
         }
     }

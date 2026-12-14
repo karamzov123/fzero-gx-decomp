@@ -1,3 +1,4 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -5,6 +6,8 @@
 #include "psvec.h"
 #include "dolphin/hw_regs.h"
 #include "game/vec3.h"
+#include "mathutil.h"
+#include "mathutil_vec_distance_sq.h"
 #include "mathutil_lc.h"
 #include "mathutil_mtxA_set_translate.h"
 #include "game/pad.h"
@@ -2162,8 +2165,6 @@ void fn_1_E174(f32 arg0) {
 }
 
 /* retail keeps every product separate (fmuls; fadds), with no fused multiply-add */
-/* WARNING: compiler-diff device, not original code: fp_contract off; removal changes 347 disassembly lines (live_camera/fn_1_E688.c) */
-#pragma fp_contract off
 void fn_1_E688(f32 alpha) {
     char text[5][35];
     FontDrawPacket packet;
@@ -2257,7 +2258,6 @@ void fn_1_E688(f32 alpha) {
     packet.alpha = alpha;
     fn_1_50190(&packet, fn_1_A5DC4() ? 940.0f : 650.0f, 36.0f, 0.0f, 0.0f, 3.0f, 3.0f);
 }
-#pragma fp_contract reset
 
 struct fn_1_EBE4_Arg0 {
     u8 pad_0[0xC];
@@ -3091,22 +3091,37 @@ void fn_1_103B0(fn_1_103B0_LiveCamState *cam) {
 
 /* one livecam_N.bin record (0x28 bytes); fn_1_F6A8 loads them to lbl_1_bss_17C4+0x4 */
 
+/* index of the point nearest pos.
+ * REVIEW NOTE: inferred helper, shared by fn_1_107B8 and fn_1_10AF0, which repeat this loop instruction for instruction. */
+static inline s32 live_camera_nearest_point(Vec3 *pos, Vec3 *points, u32 count) {
+    s32 best;
+    Vec3 *b;
+    u32 i;
+    f32 d;
+    f32 bestd;
+
+    best = 0;
+    bestd = mathutil_vec_distance_sq(&points[0], pos);
+    for (i = 1, b = &points[1]; i < count; b++, i++) {
+        d = mathutil_vec_distance_sq(b, pos);
+        if (!(bestd < d)) {
+            bestd = d;
+            best = i;
+        }
+    }
+    return best;
+}
+
 void fn_1_107B8(fn_1_107B8_Sig_fn_1_101D0_Fn_1_101D0_State *cam) {
-    f32 dz;
     LiveCamRecord *rec;
     u32 nrec;
-    u32 nball;
-    Vec3 *ball;
     u32 i;
-    Vec3 *b;
+    Vec3 *ball;
     s32 n;
     s32 best;
     s32 *p;
     LiveCamRecord *r;
-    f32 dy;
-    f32 dx;
     f32 d;
-    f32 bestd;
     Vec3 target;
     Vec3 here;
     Vec3 pos;
@@ -3119,37 +3134,14 @@ void fn_1_107B8(fn_1_107B8_Sig_fn_1_101D0_Fn_1_101D0_State *cam) {
     if (mode == 5 || mode <= 1 || mode == 2) {
         nrec = lbl_1_data_44F8;
         fn_1_862D4(cam->unk_6, &here);  /* retail fetches this position and never reads it */
-        nball = lbl_1_data_44FC;
+        /* REVIEW NOTE: i holds the point count before it is the record index below; inferred from the registers (retail
+         * copies n's zero to i, which a separate count variable does not give). fn_1_10AF0 does the same. */
+        i = lbl_1_data_44FC;
         ball = lbl_1_bss_17CC;
         fn_1_862D4(cam->unk_6, &pos);
         /* the ball point nearest the followed machine */
-        best = 0;
-        dz = ball[0].z;
-        dy = ball[0].y;
-        dx = ball[0].x;
-        dx -= pos.x;
-        dy -= pos.y;
-        dz -= pos.z;
-        bestd = dx * dx;
-        bestd += dy * dy;
-        bestd += dz * dz;
-        for (i = 1, b = &ball[1]; i < nball; b++, i++) {
-            dz = b->z;
-            dy = b->y;
-            dx = b->x;
-            dz -= pos.z;
-            dy -= pos.y;
-            dx -= pos.x;
-            d = dx * dx;
-            d += dy * dy;
-            d += dz * dz;
-            if (!(bestd < d)) {
-                bestd = d;
-                best = i;
-            }
-        }
+        best = live_camera_nearest_point(&pos, ball, i);
         /* n is first the changed flag, then the count of tied records; mode becomes the none-found flag */
-        /* n is first the changed flag, then the count of tied records */
         n = 0;
         if (lbl_1_bss_17B8 != best) {
             lbl_1_bss_17B8 = best;
@@ -3190,15 +3182,7 @@ void fn_1_107B8(fn_1_107B8_Sig_fn_1_101D0_Fn_1_101D0_State *cam) {
     lbl_1_bss_17B4 = rec->unk_24;
     cam->unk_5C = rec->unk_1C;
     cam->unk_58 = rec->unk_20;
-    dz = cam->unk_1C.z;
-    dy = cam->unk_1C.y;
-    dx = cam->unk_1C.x;
-    dz -= target.z;
-    dy -= target.y;
-    dx -= target.x;
-    d = dx * dx;
-    d += dy * dy;
-    d += dz * dz;
+    d = mathutil_vec_distance_sq(&cam->unk_1C, &target);
     lbl_1_bss_17E8 = d;
     lbl_1_bss_17EC = d;
     switch (rec->unk_24) {
@@ -3249,27 +3233,20 @@ static void fn_1_10AF0_shake(f32 d, Vec3 *tmp, Vec3 *shake) {
 }
 
 void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
-    f32 dz;
     s32 j;
     LiveCamRecord *rec;
     u32 raw;
     s32 count;
     s32 last;
     u32 nrec;
-    u32 nball;
-    Vec3 *ball;
+    u8 flag;
     u32 i;
-    Vec3 *b;
+    Vec3 *ball;
     s32 n;
     s32 best;
     s32 *p;
     LiveCamRecord *r;
-    f32 dy;
-    f32 dx;
-    /* WARNING: compiler-diff device, not original code: one-field flag; a plain u8 changes 16 disassembly lines */
-    struct { u8 value; } none;
     f32 d;
-    f32 bestd;
     u16 point;
     s32 list[20];
     Vec3 target;
@@ -3286,10 +3263,13 @@ void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
     case 3:
         count = (s16)raw;
         if (fn_1_40BB4() == 0) {
-            if ((lbl_1_bss_9F8[0].pressed.analog >> 1) & 1) {
+            /* REVIEW NOTE: one flag local for both buttons and for the none-found test below; inferred from the registers */
+            flag = (lbl_1_bss_9F8[0].pressed.analog >> 1) & 1;
+            if (flag) {
                 cam->unk_14++;
             }
-            if (lbl_1_bss_9F8[0].pressed.analog & 1) {
+            flag = lbl_1_bss_9F8[0].pressed.analog & 1;
+            if (flag) {
                 cam->unk_14--;
             }
             last = count - 1;
@@ -3313,34 +3293,10 @@ void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
         nrec = lbl_1_data_44F8;
         r = lbl_1_bss_17C8;
         fn_1_862D4(cam->unk_6, (Vec3 *)(void *)(&here));
-        nball = lbl_1_data_44FC;
+        i = lbl_1_data_44FC;
         ball = lbl_1_bss_17CC;
         fn_1_862D4(cam->unk_6, (Vec3 *)(void *)(&pos));
-        best = 0;
-        dz = ball[0].z;
-        dy = ball[0].y;
-        dx = ball[0].x;
-        dx -= pos.x;
-        dy -= pos.y;
-        dz -= pos.z;
-        bestd = dx * dx;
-        bestd += dy * dy;
-        bestd += dz * dz;
-        for (i = 1, b = &ball[1]; i < nball; b++, i++) {
-            dz = b->z;
-            dy = b->y;
-            dx = b->x;
-            dz -= pos.z;
-            dy -= pos.y;
-            dx -= pos.x;
-            d = dx * dx;
-            d += dy * dy;
-            d += dz * dz;
-            if (!(bestd < d)) {
-                bestd = d;
-                best = i;
-            }
-        }
+        best = live_camera_nearest_point(&pos, ball, i);
         n = 0;
         if (lbl_1_bss_17B8 != best) {
             lbl_1_bss_17B8 = best;
@@ -3349,16 +3305,16 @@ void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
         if (n) {
             n = 0;
             p = list;
-            none.value = 1;
+            flag = 1;
             for (i = 0; i < nrec; r++, i++) {
                 if (best == r->unk_0) {
                     *p = i;
-                    none.value = 0;
+                    flag = 0;
                     p++;
                     n++;
                 }
             }
-            if (none.value) {
+            if (flag) {
                 lbl_1_bss_17BC = 0;
             } else {
                 lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
@@ -3377,15 +3333,7 @@ void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
     case 0:
         fn_1_8840();
         cam->unk_4C = target;
-        dz = cam->unk_1C.z;
-        dy = cam->unk_1C.y;
-        dx = cam->unk_1C.x;
-        dx -= target.x;
-        dy -= target.y;
-        dz -= target.z;
-        d = dx * dx;
-        d += dy * dy;
-        d += dz * dz;
+        d = mathutil_vec_distance_sq(&cam->unk_1C, &target);
         if (d > lbl_1_bss_17E8) {
             cam->unk_58 = cam->unk_58 + (f64)(0.02 * (65.0 - cam->unk_58) * PPC_ABS(lbl_1_data_4484));
         } else if (d != lbl_1_bss_17E8) {
@@ -3396,15 +3344,7 @@ void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
     case 3:
         for (j = 0; j < fn_1_86624(); j++) {
             fn_1_862D4(j, (Vec3 *)(void *)(&pos3));
-            dz = cam->unk_1C.z;
-            dy = cam->unk_1C.y;
-            dx = cam->unk_1C.x;
-            dx -= pos3.x;
-            dy -= pos3.y;
-            dz -= pos3.z;
-            d = dx * dx;
-            d += dy * dy;
-            d += dz * dz;
+            d = mathutil_vec_distance_sq(&cam->unk_1C, &pos3);
             d = lbl_8006D0B4(d);
             fn_1_10AF0_shake(d, &tmp, &shake);
         }
@@ -3427,15 +3367,7 @@ void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
             fn_1_10AF0_approach(&cam->unk_1C, &rec->unk_10, lbl_1_data_4484);
         }
         cam->unk_4C = target;
-        dz = cam->unk_1C.z;
-        dy = cam->unk_1C.y;
-        dx = cam->unk_1C.x;
-        dx -= target.x;
-        dy -= target.y;
-        dz -= target.z;
-        d = dx * dx;
-        d += dy * dy;
-        d += dz * dz;
+        d = mathutil_vec_distance_sq(&cam->unk_1C, &target);
         lbl_1_bss_17EC = MIN(lbl_1_bss_17EC, d);
         if (rec->unk_24 == 5) {
             break;
@@ -3497,9 +3429,6 @@ void fn_1_1138C(fn_1_1138C_Cam *c)
     }
 }
 
-/* WARNING: compiler-diff device, not original code: fp_contract off; removal changes 89 disassembly lines (live_camera/fn_1_11544.c) */
-#pragma fp_contract off
-
 static inline void fn_1_11544_approach(Vec3f *cur, Vec3f *target, f32 t) {
     cur->x = cur->x + t * (0.05f * (target->x - cur->x));
     cur->y = cur->y + t * (0.05f * (target->y - cur->y));
@@ -3548,9 +3477,9 @@ void fn_1_11544(LiveCam *cam) {
     fn_1_15578(cam->unk_1c, (fn_1_11544_LiveCamVec *)(void *)(&sp_24), &sp_10, &sp_18, 0x40005, &sp_14, 1, 0, 0, 0);
     lbl_8006DB30();
 }
-#pragma fp_contract reset
 
-/* WARNING: compiler-diff device, not original code: retail .rodata 0x130..0x14F (17.0, -1.0, 0.4f, 0.4) is read by no function of
+/* LOST CODE (docs/LOST_CODE.md): the function that used these four numbers is gone. Nothing shows what it did.
+ * WARNING: compiler-diff device, not original code: retail .rodata 0x130..0x14F (17.0, -1.0, 0.4f, 0.4) is read by no function of
  * the TU: it belongs to code the link removed. This stub (stripped too) puts those literals at their retail offsets. */
 static void live_camera_layout_rodata_130(f64 *d, f32 *f) { d[0] = 17.0; d[1] = -1.0; *f = 0.4f; d[2] = 0.4; }
 
@@ -3676,11 +3605,6 @@ void fn_1_11ABC(fn_1_11ABC_LiveCamera *camera) {
 
 /* local view of the live camera record, fields as this function uses them */
 
-/* fp_contract off: retail keeps each product separate (fmuls; fadds). opt_propagation off, with the x/y/z
- * temporaries for the locked-cache stores, gives retail's register colouring (as in fn_1_11544) */
-/* WARNING: compiler-diff device, not original code: fp_contract off; removal changes 200 disassembly lines (live_camera/fn_1_11C08.c) */
-#pragma fp_contract off
-
 /* moves dst toward src by rate * f of the difference, per component */
 static inline void fn_1_11C08_follow(fn_1_11C08_Vec *dst, f32 *src, f32 rate, f32 f) {
     dst->x = dst->x + f * (rate * (src[0] - dst->x));
@@ -3728,7 +3652,6 @@ void fn_1_11C08(fn_1_11C08_Camera *cam) {
     fn_1_15578( (void *)(fn_1_11C08_Vec *)(&cam->unk_1C), (fn_1_11544_LiveCamVec *)(fn_1_11C08_Vec *)(&target), (void *)(u32 *)(&buf), (void *)(fn_1_11C08_Vec *)(&hit), 0x40005, (void *)(u32 *)(&id), 1, 0, 0, 0);
     lbl_8006DB30();
 }
-#pragma fp_contract reset
 
 #ifndef REL_MAIN_REL_LIVE_CAMERA_H
 #define REL_MAIN_REL_LIVE_CAMERA_H
@@ -3754,10 +3677,7 @@ static inline f32 fn_1_11E98_dist2(Cam11E98Vec *a, Cam11E98Vec *b) {
     x -= b->x;
     y -= b->y;
     z -= b->z;
-    x *= x;
-    x += y * y;
-    x += z * z;
-    return x;
+    return mathutil_sum_of_sq_3(x, y, z);
 }
 
 // Write a translation into the current (locked-cache) matrix.
@@ -3824,12 +3744,7 @@ static inline f32 Lc1212C_Dist2(Lc1212CVec *a, Lc1212CVec *b) {
     x -= b->x;
     y -= b->y;
     z -= b->z;
-    {
-        f32 d = x * x;
-        d += y * y;
-        d += z * z;
-        return d;
-    }
+    return mathutil_sum_of_sq_3(x, y, z);
 }
 
 /* Move dst a frame-scaled step toward src. */
@@ -4252,8 +4167,10 @@ typedef struct {
 u32 fn_1_12FD4(u32 arg0, u32 arg1, u32 arg2) {
     u32 *t0;
     /* Publish the cleared header before updating the request fields. */
-    /* WARNING: compiler-diff device, not original code: volatile request pointer; a plain pointer changes 45 disassembly lines */
-    volatile LiveCameraRequest *obj = (LiveCameraRequest *)&lbl_1_bss_3B30;
+    /* WARNING: compiler-diff device, not original code: volatile request pointer; with a plain pointer MWCC splits the
+     * first store into two instructions and moves it (3 lines). Tried: the name as a char array, and every mix of
+     * const and plain pointer parameter types for fn_1_1304C and field types here (1,701 forms); all 3 lines or more. */
+    volatile LiveCameraRequest *obj = (LiveCameraRequest *)&lbl_1_bss_3B30; /* fzgx-allow: S2 marked device, see above */
     obj->unk_0 = 0;
     obj->unk_80 = arg1;
     obj->unk_84 = 0;
@@ -4266,6 +4183,7 @@ u32 fn_1_13018(void) {
     return OSIsThreadTerminated(lbl_1_bss_1810) == 0;
 }
 
-/* WARNING: compiler-diff device, not original code: retail .rodata 0x1C8 (0.03) is read by no function of the TU (removed code); this
+/* LOST CODE (docs/LOST_CODE.md): the code that used 0.03 is gone. Nothing shows what it did.
+ * WARNING: compiler-diff device, not original code: retail .rodata 0x1C8 (0.03) is read by no function of the TU (removed code); this
  * stripped stub puts it last. */
 static void live_camera_layout_rodata_1c8(f64 *d) { *d = 0.03; }

@@ -162,7 +162,9 @@ void fn_1_B81C(CamVec *pos, CamVec *at, s16 roll) {
     camera_state.roll = roll;
 }
 
-/* WARNING: compiler-diff device, not original code. Retail .rodata holds 55.0f right after
+/* LOST CODE (docs/LOST_CODE.md): the code that first used 55.0 is gone. Only the position of the number shows that
+ * it existed.
+ * WARNING: compiler-diff device, not original code. Retail .rodata holds 55.0f right after
  * fn_1_B724's literals and ahead of fn_1_B870's zero aggregates, which MWCC creates when it parses
  * fn_1_B870: only a function compiled between the two creates it there. Retail has no such
  * function (the dead-stripping link removed it; strip_allow.txt), F-Zero AX neither. */
@@ -175,17 +177,10 @@ void camera_save_parameters(f32 first_parameter, f32 second_parameter) {
     lbl_1_bss_1044 = second_parameter;
 }
 
-/* WARNING: compiler-diff device, not original code. Through the cast MWCC reads the pad as an
- * indirect access: it re-reads the held buttons after the stores to the stick offsets and keeps
- * the pad's address in a register, as retail fn_1_B870 does. A plain `lbl_1_bss_9F8[0].held.analog`
- * (or a const pointer, a qualified array, an incomplete array) keeps one read and differs. */
-#define PAD0 ((CamPad *)lbl_1_bss_9F8)
 void fn_1_B870(void) {
     f32 speed;
     f32 clamped;
     f32 scale;
-    s32 rot;
-    s32 zoom;
     u32 buttons;
     s16 rotX;
     s16 rotY;
@@ -208,15 +203,15 @@ void fn_1_B870(void) {
         CamVec tmp;
         f32 dist;
 
-        if (camera_flag_1 != 0 && !((PAD0->unk_0 >> 6) & 1)) {
+        if (camera_flag_1 != 0 && !PAD_BIT(lbl_1_bss_9F8[0].held.buttons, 6)) {
             offsetA.x = speed * lbl_1_bss_A48[0].stick[0] / 60.0;
-            if ((PAD0->unk_2 >> 9) & 1) {
+            if (PAD_BIT(lbl_1_bss_9F8[0].held.analog, 9)) {
                 offsetA.y = clamped * lbl_1_bss_A48[0].stick[1] / 60.0;
             } else {
                 offsetA.z = -clamped * lbl_1_bss_A48[0].stick[1] / 60.0;
             }
             offsetB.x = speed * lbl_1_bss_A48[0].stick[2] / 60.0;
-            if ((PAD0->unk_2 >> 9) & 1) {
+            if (PAD_BIT(lbl_1_bss_9F8[0].held.analog, 9)) {
                 offsetB.y = clamped * lbl_1_bss_A48[0].stick[3] / 60.0;
             } else {
                 offsetB.z = -clamped * lbl_1_bss_A48[0].stick[3] / 60.0;
@@ -244,27 +239,12 @@ void fn_1_B870(void) {
         }
     }
     lbl_1_bss_103C = lbl_8006D0B4(mathutil_vec_distance_sq(&camera_state.pos, &camera_state.at));
-    if (((PAD0->unk_2 >> 9) & 1) && camera_flag_1 != 0) {
-        buttons = PAD0->unk_0;
-        if (buttons & 1) {
-            rot = 0x800;
-        } else {
-            rot = ((buttons >> 1) & 1) ? -0x800 : 0;
-        }
-        {
-            CamKey *cam = &camera_state;
-            cam->roll += rot;
-        }
-        buttons = PAD0->unk_0;
-        if ((buttons >> 2) & 1) {
-            zoom = 1;
-        } else {
-            zoom = ((buttons >> 3) & 1) ? -1 : 0;
-        }
-        camera_state.pers += zoom;
+    if (PAD_BIT(lbl_1_bss_9F8[0].held.analog, 9) && camera_flag_1 != 0) {
+        camera_state.roll += PAD_BIT(lbl_1_bss_9F8[0].held.buttons, 0) ? 0x800 : PAD_BIT(lbl_1_bss_9F8[0].held.buttons, 1) ? -0x800 : 0;
+        camera_state.pers += PAD_BIT(lbl_1_bss_9F8[0].held.buttons, 2) ? 1 : PAD_BIT(lbl_1_bss_9F8[0].held.buttons, 3) ? -1 : 0;
         camera_state.pers = (camera_state.pers < 0.1) ? 0.1
                           : (camera_state.pers > 90000.0) ? 90000.0 : camera_state.pers;
-        if ((PAD0->unk_8 >> 9) & 1) {
+        if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 9)) {
             camera_state.roll = 0;
             camera_state.pers = 55.0f;
         }
@@ -352,9 +332,14 @@ void fn_1_C038(f32 start, f32 end, s32 frames) {
     lbl_1_bss_10C0.remaining = converted;
 }
 
-/* WARNING: compiler-diff device, not original code. Retail .rodata holds 0.5f between fn_1_C038's
+/* LOST CODE (docs/LOST_CODE.md): the code that first used 0.5 is gone. Only the position of the number shows that it
+ * existed.
+ * WARNING: compiler-diff device, not original code. Retail .rodata holds 0.5f between fn_1_C038's
  * 0.0f and fn_1_C268's 55.0, while its first users (fn_1_C3B8, fn_1_CC5C) come later. Stripped
- * like camera_c_stripped_pers. */
+ * like camera_c_stripped_pers.
+ * Measured for both: under -inline auto a plain static lens reset before fn_1_B870 and a plain static easing step
+ * before camera_save_slot create these two words and fn_1_B870 and fn_1_C3B8 still match, but fn_1_C770 then
+ * inlines four functions that retail calls, so the file keeps -inline on,noauto and the helpers stay calls. */
 static f32 camera_c_stripped_half(f32 value) {
     return value * 0.5f;
 }

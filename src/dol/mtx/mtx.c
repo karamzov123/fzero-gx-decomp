@@ -9,15 +9,23 @@ typedef struct Quaternion { f32 x, y, z, w; } Quaternion;
 
 extern f32 tanf(f32);
 
-
-/* WARNING: compiler-diff device, not original code: the pool opens with 1.0f, 0.0f, 0.5f and 2.0f, the
- * first-use order of code the linker stripped (PSMTXIdentity alone would put 0.0f first). This uncalled stub
- * stands in for it and is stripped the same way. */
-static void mtx_stripped_layout(f32 *m) {
-    m[0] = 1.0f;
-    m[1] = 0.0f;
-    m[2] = 0.5f;
-    m[3] = 2.0f;
+/* C_MTXIdentity and __PSMTXRotAxisRadInternal follow zeldaret/tp (CC0, dcb97bed, libs/dolphin/src/mtx/mtx.c).
+ * Nothing in this game calls them and the linker strips both. REVIEW NOTE: that this build's mtx.c had them is
+ * inferred from the order of its constants, 1.0f, 0.0f, 0.5f, 2.0f: the first two in C_MTXIdentity's order, then
+ * 0.5f from the rotation. The 3.0f the rotation also uses has no other user, so it is stripped too. */
+void C_MTXIdentity(Mtx m) {
+    m[0][0] = 1;
+    m[0][1] = 0;
+    m[0][2] = 0;
+    m[0][3] = 0;
+    m[1][0] = 0;
+    m[1][1] = 1;
+    m[1][2] = 0;
+    m[1][3] = 0;
+    m[2][0] = 0;
+    m[2][1] = 0;
+    m[2][2] = 1;
+    m[2][3] = 0;
 }
 
 asm void PSMTXIdentity(register Mtx m) {
@@ -33,6 +41,60 @@ asm void PSMTXIdentity(register Mtx m) {
     psq_st f1, 0x0(r3), 0, 0
     psq_st f1, 0x28(r3), 0, 0
     blr
+}
+
+typedef struct Vec { f32 x, y, z; } Vec;
+
+static void __PSMTXRotAxisRadInternal(register Mtx m, const register Vec * axis, register f32 sT, register f32 cT) {
+    register f32 tT, fc0;
+    register f32 tmp0, tmp1, tmp2, tmp3, tmp4;
+    register f32 tmp5, tmp6, tmp7, tmp8, tmp9;
+    tmp9 = 0.5f;
+    tmp8 = 3.0f;
+
+    asm {
+        frsp cT, cT;
+        psq_l tmp0, 0(axis), 0, 0;
+        frsp sT, sT;
+        lfs tmp1, 8(axis);
+        ps_mul tmp2, tmp0, tmp0;
+        fadds tmp7, tmp9, tmp9;
+        ps_madd tmp3, tmp1, tmp1, tmp2;
+        fsubs fc0, tmp9, tmp9;
+        ps_sum0 tmp4, tmp3, tmp1, tmp2;
+        fsubs tT, tmp7, cT;
+        frsqrte tmp5, tmp4;
+        fmuls tmp2, tmp5, tmp5;
+        fmuls tmp3, tmp5, tmp9;
+        fnmsubs tmp2, tmp2, tmp4, tmp8;
+        fmuls tmp5, tmp2, tmp3;
+        ps_merge00  cT, cT, cT;
+        ps_muls0 tmp0, tmp0, tmp5;
+        ps_muls0 tmp1, tmp1, tmp5;
+        ps_muls0 tmp4, tmp0, tT;
+        ps_muls0 tmp9, tmp0, sT;
+        ps_muls0 tmp5, tmp1, tT;
+        ps_muls1 tmp3, tmp4, tmp0;
+        ps_muls0 tmp2, tmp4, tmp0;
+        ps_muls0 tmp4, tmp4, tmp1;
+        fnmsubs tmp6, tmp1, sT, tmp3;
+        fmadds tmp7, tmp1, sT, tmp3;
+        ps_neg tmp0, tmp9;
+        ps_sum0 tmp8, tmp4, fc0, tmp9;
+        ps_sum0 tmp2, tmp2, tmp6, cT;
+        ps_sum1 tmp3, cT, tmp7, tmp3;
+        ps_sum0 tmp6, tmp0, fc0, tmp4;
+        psq_st tmp8, 8(m), 0, 0;
+        ps_sum0 tmp0, tmp4, tmp4, tmp0;
+        psq_st tmp2, 0(m), 0, 0;
+        ps_muls0 tmp5, tmp5, tmp1;
+        psq_st tmp3, 16(m), 0, 0;
+        ps_sum1 tmp4, tmp9, tmp0, tmp4;
+        psq_st tmp6, 24(m), 0, 0;
+        ps_sum0 tmp5, tmp5, fc0, cT;
+        psq_st tmp4, 32(m), 0, 0;
+        psq_st tmp5, 40(m), 0, 0;
+    }
 }
 
 asm void PSMTXScale(register Mtx m, register f32 xS, register f32 yS, register f32 zS) {

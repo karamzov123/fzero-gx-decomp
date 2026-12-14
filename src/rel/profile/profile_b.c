@@ -32,7 +32,6 @@ extern ProfileMachine lbl_16_bss_220[41];
 extern s16 lbl_16_bss_B060[41];
 extern s16 lbl_16_bss_B0B2;
 extern s16 lbl_16_bss_860B8[4];
-extern u32 lbl_16_bss_B0B4;
 extern ProfileBiographyBuffer lbl_16_bss_B0B8;
 extern ProfileRect lbl_16_bss_860C0;
 
@@ -77,7 +76,7 @@ extern void fn_1_51564(u16, u16, u16, u16, u16, u16);
 extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
 extern void fn_1_52250(void);
 extern s16 fn_1_12C930(s16);
-extern s32 fn_1_12CB04(s16);
+extern s16 fn_1_12CB04(s16);
 extern f32 lbl_8006D188(s32);
 extern s16 fn_1_F7B80(void);
 extern s32 fn_1_F7BE4(s16);
@@ -490,15 +489,12 @@ void fn_16_3340(s16 pilot) {
     f32 offset;
     f32 progress;
     s16 shift;
-    s32 height;
-    struct ProfileState *state;
-    s32 textX;
+    s16 height;
     f32 half;
     f32 t;
     f32 pulse;
 
-    state = &lbl_1_bss_8B614;
-    offset = state->unk_E * -22;
+    offset = lbl_1_bss_8B614.unk_E * -22;
     shift = 0;
     if (fn_1_A5DC4()) {
         shift = 94;
@@ -511,9 +507,9 @@ void fn_16_3340(s16 pilot) {
     if ((lbl_1_bss_8B614.unk_4C & 0x80000000) && (lbl_1_bss_8B614.unk_4C & 0x02000000)) {
         progress = CLAMP01((f32)lbl_1_bss_8B614.unk_52 / lbl_1_bss_8B614.unk_54);
         if (lbl_1_bss_8B614.unk_54 > 0) {
-            offset = ((state->unk_E - 1) * -22) - 22.0f * progress;
+            offset = ((lbl_1_bss_8B614.unk_E - 1) * -22) - 22.0f * progress;
         } else {
-            offset = 22.0f * progress + ((state->unk_E + 1) * -22);
+            offset = 22.0f * progress + ((lbl_1_bss_8B614.unk_E + 1) * -22);
         }
     } else {
         progress = 1.0f;
@@ -543,7 +539,7 @@ void fn_16_3340(s16 pilot) {
     packet.y = 102.0f;
     packet.z = 1.0f;
     packet.alpha = 0.6f;
-    fn_1_50190(&packet, 248.0f, (s16)height, 5.0f, 5.0f, 24.0f, 8.0f);
+    fn_1_50190(&packet, 248.0f, height, 5.0f, 5.0f, 24.0f, 8.0f);
     fn_1_49410();
     fn_1_494DC(5);
     fn_1_495B0(0x80000000);
@@ -552,8 +548,7 @@ void fn_16_3340(s16 pilot) {
     fn_1_4955C(0.7777778f, 0.7777778f);
     fn_1_4962C();
     fn_1_495A0(1.0f);
-    textX = 34 - shift;
-    fn_1_496FC(textX, 107.0f);
+    fn_1_496FC(34 - shift, 107.0f);
     {
         FontColor color = { 0xFF, 0xFF, 0x00, 0x00 };
         fn_1_49514(&color);
@@ -587,13 +582,13 @@ void fn_16_3340(s16 pilot) {
         break;
     }
 #endif
-    fn_1_496FC(textX, 141.0f + offset);
+    fn_1_496FC(34 - shift, 141.0f + offset);
     fn_1_495A0(alpha);
     fn_1_4954C(0.5f);
     fn_1_49738(fn_16_2528);
     fn_1_4966C(0.0f, 7.0f);
     fn_1_4A0D8(lbl_16_bss_B0B8.biographies[pilot][lbl_1_bss_8B614.unk_A]);
-    if (state->unk_E != 0) {
+    if (lbl_1_bss_8B614.unk_E != 0) {
         pulse = lbl_8006D188(182.04445f * (180.0f * progress));
         if (lbl_1_bss_8B614.unk_54 > 0) {
             pulse = 0.0f;
@@ -610,7 +605,7 @@ void fn_16_3340(s16 pilot) {
         fn_1_51678(&packet, packet.image, 0, 0, 20, fn_1_486C4(packet.image));
         fn_1_4F734(&packet);
     }
-    if (lbl_16_bss_860B8[0] - 10 - state->unk_E > 0) {
+    if (lbl_16_bss_860B8[0] - 10 - lbl_1_bss_8B614.unk_E > 0) {
         pulse = lbl_8006D188(182.04445f * (180.0f * progress));
         if (lbl_1_bss_8B614.unk_54 < 0) {
             pulse = 0.0f;
@@ -987,9 +982,9 @@ void fn_16_4E90(void *context) {
             lbl_16_bss_860C0.width = 290;
         }
     }
-    lbl_16_bss_860C0.x = 320.0f - (f32)(lbl_16_bss_860C0.width / 2.0f);
+    lbl_16_bss_860C0.x = 320.0f - (lbl_16_bss_860C0.width / 2.0f);
     lbl_16_bss_860C0.height = 201;
-    lbl_16_bss_860C0.y = (216.0f - (f32)(lbl_16_bss_860C0.height / 2.0f)) * scale;
+    lbl_16_bss_860C0.y = (216.0f - (lbl_16_bss_860C0.height / 2.0f)) * scale;
     state = &lbl_1_bss_8B614;
     flags = state->unk_4C;
     active = flags & 0x80000000;
@@ -1251,7 +1246,7 @@ s32 fn_16_5F18(u32 arg0) {
     lbl_8006DCDC();
     fn_1_F7870(&lbl_1_data_1E5C0);
     lbl_8006D758();
-    mathutil_mtxA_rotate_x((s32)(182.04445f * (f32)*(s16 *)(arg0 + 40)));
+    mathutil_mtxA_rotate_x((s32)(182.04445f * *(s16 *)(arg0 + 40)));
     mathutil_mtxA_rotate_y((s32)(182.04445f * (lbl_801A66A0[0] % 360)));
     lbl_8006E14C(2.0f);
     lbl_8006DB74((void *)(lbl_801A6D00[0] + 96));
@@ -1263,7 +1258,6 @@ s32 fn_16_5F18(u32 arg0) {
 }
 
 s32 fn_16_607C(u32 arg0) {
-    struct ProfileState *state;
     u32 elem;
     s16 i;
 
@@ -1277,19 +1271,18 @@ s32 fn_16_607C(u32 arg0) {
     lbl_8006DB74((void *)(lbl_801A6D00[0] + 96));
     lbl_8006DFE8((void *)(lbl_801A6D00[0] + 96));
     fn_80072558();
-    *(f32 *)((u8 *)arg0 + 284) = 0.0f;
-    *(f32 *)((u8 *)arg0 + 288) = 0.0f;
-    *(f32 *)((u8 *)arg0 + 292) = 0.0f;
-    state = &lbl_1_bss_8B614;
-    fn_1_8E728((void *)(arg0 + 116), state->unk_30 & 0xFF);
+    *(f32 *)(arg0 + 284) = 0.0f;
+    *(f32 *)(arg0 + 288) = 0.0f;
+    *(f32 *)(arg0 + 292) = 0.0f;
+    fn_1_8E728((void *)(arg0 + 116), lbl_1_bss_8B614.unk_30 & 0xFF);
     fn_1_9250C((void *)(arg0 + 116));
     elem = arg0;
     i = 0;
-    while (i < (s16)fn_1_12CB04(*(s16 *)(arg0 + 12))) {
-        *(f32 *)((u8 *)elem + 1540) = 0.0f;
-        *(f32 *)((u8 *)elem + 1544) = 0.0f;
-        *(f32 *)((u8 *)elem + 1548) = 0.0f;
-        fn_1_8E728((void *)(elem + 1372), state->unk_30 & 0xFF);
+    while (i < fn_1_12CB04(*(s16 *)(arg0 + 12))) {
+        *(f32 *)(elem + 1540) = 0.0f;
+        *(f32 *)(elem + 1544) = 0.0f;
+        *(f32 *)(elem + 1548) = 0.0f;
+        fn_1_8E728((void *)(elem + 1372), lbl_1_bss_8B614.unk_30 & 0xFF);
         fn_1_9250C((void *)(elem + 1372));
         elem += 1256;
         i++;
@@ -1308,12 +1301,10 @@ static inline f32 profile_clamp01(f32 x) {
 
 void fn_16_61D4(void) {
     FontDrawPacket packet;
-    f32 t;
     f32 fade;
 
     if ((lbl_1_bss_8B614.unk_4C & 0x80000000) != 0 && (lbl_1_bss_8B614.unk_4C & 0x04000000) != 0) {
-        t = lbl_1_bss_8B614.unk_52 / (lbl_1_bss_8B614.unk_54 / 2.0f);
-        fade = profile_clamp01(t);
+        fade = profile_clamp01(lbl_1_bss_8B614.unk_52 / (lbl_1_bss_8B614.unk_54 / 2.0f));
         packet = lbl_1_rodata_26F8;
         packet.x = 440.0f;
         packet.y = 484.0f;
@@ -1356,25 +1347,20 @@ void fn_16_61D4(void) {
 }
 
 void fn_16_6508(void *context) {
-    struct ProfileState *state;
 #if VERSION != VERSION_JPN
-    char **namesA;
-    char **namesB;
     s16 x;
-    s32 y;
 #endif
     FontDrawPacket packet;
 
     packet = lbl_1_rodata_26F8;
-    state = &lbl_1_bss_8B614;
     packet.x = 320.0f;
-    packet.y = 240.0f + lbl_1_rodata_8558[state->unk_C];
+    packet.y = 240.0f + lbl_1_rodata_8558[lbl_1_bss_8B614.unk_C];
     packet.z = 300.0f;
     packet.flags = 10;
-    fn_1_8D3F8(lbl_16_bss_154, &packet, fn_16_5F18, state);
+    fn_1_8D3F8(lbl_16_bss_154, &packet, fn_16_5F18, &lbl_1_bss_8B614);
     fn_16_61D4();
     fn_1_133DBC(NULL);
-    fn_16_2560(state->unk_C);
+    fn_16_2560(lbl_1_bss_8B614.unk_C);
     fn_1_49410();
     fn_1_495B0(0x80000000);
     fn_1_4965C(2);
@@ -1398,7 +1384,7 @@ void fn_16_6508(void *context) {
     }
     fn_1_4AE0C(lbl_16_data_82F28[6][lbl_1_bss_8B614.unk_A]);
 
-    if (fn_1_FA1A8(state->unk_C) == 1) {
+    if (fn_1_FA1A8(lbl_1_bss_8B614.unk_C) == 1) {
         if (fn_1_A5DC4()) {
             fn_1_496FC(612.0f, 74.0f);
         } else {
@@ -1418,39 +1404,36 @@ void fn_16_6508(void *context) {
 #else
     fn_1_4955C(0.5f, 0.5f);
 
-    namesB = lbl_16_data_82F28[7];
-    namesA = lbl_16_data_82F28[6];
-    x = 629 - (s32)MAX(fn_1_4B068(profile_caption(namesA, lbl_1_bss_8B614.unk_A)),
-                       fn_1_4B068(profile_caption(namesB, lbl_1_bss_8B614.unk_A)));
+    x = 629 - (s32)MAX(fn_1_4B068(profile_caption(lbl_16_data_82F28[6], lbl_1_bss_8B614.unk_A)),
+                       fn_1_4B068(profile_caption(lbl_16_data_82F28[7], lbl_1_bss_8B614.unk_A)));
     if (fn_1_A5DC4()) {
         x += 94;
     }
-    y = x - 20;
 
-    fn_1_496FC(y, 56.0f);
+    fn_1_496FC(x - 20, 56.0f);
     fn_1_4954C(5.0f);
     fn_1_4955C(0.6666667f, 0.6666667f);
     fn_1_4AE0C("c0x83b4");
     fn_1_4955C(0.5f, 0.5f);
     fn_1_496FC(x, 56.0f);
-    fn_1_4AE0C(profile_caption(namesA, lbl_1_bss_8B614.unk_A));
+    fn_1_4AE0C(profile_caption(lbl_16_data_82F28[6], lbl_1_bss_8B614.unk_A));
 
-    if (fn_1_FA1A8(state->unk_C) == 1) {
-        fn_1_496FC(y, 74.0f);
+    if (fn_1_FA1A8(lbl_1_bss_8B614.unk_C) == 1) {
+        fn_1_496FC(x - 20, 74.0f);
         fn_1_4955C(0.6666667f, 0.6666667f);
         fn_1_4AE0C("c0x83b2");
         fn_1_4955C(0.5f, 0.5f);
         fn_1_496FC(x, 74.0f);
-        fn_1_4AE0C(profile_caption(namesB, lbl_1_bss_8B614.unk_A));
+        fn_1_4AE0C(profile_caption(lbl_16_data_82F28[7], lbl_1_bss_8B614.unk_A));
     }
 
 #endif
     if (fn_1_A5DC4()) {
-        fn_16_2EEC(state->unk_C, -70, 380);
+        fn_16_2EEC(lbl_1_bss_8B614.unk_C, -70, 380);
     } else {
-        fn_16_2EEC(state->unk_C, 24, 380);
+        fn_16_2EEC(lbl_1_bss_8B614.unk_C, 24, 380);
     }
-    fn_16_3340(state->unk_C);
+    fn_16_3340(lbl_1_bss_8B614.unk_C);
 }
 
 /* Height of a pilot's model above the turntable. */
@@ -1516,8 +1499,8 @@ s32 fn_16_69B8(u32 arg0) {
     lbl_8006DCDC();
     fn_1_F7870(&lbl_1_data_1E5C0);
     lbl_8006D758();
-    mathutil_mtxA_rotate_x((s32)(182.04445f * (s32)*(s16 *)(arg0 + 40)));
-    mathutil_mtxA_rotate_y((s32)(182.04445f * (s32)*(s16 *)(arg0 + 42)));
+    mathutil_mtxA_rotate_x((s32)(182.04445f * *(s16 *)(arg0 + 40)));
+    mathutil_mtxA_rotate_y((s32)(182.04445f * *(s16 *)(arg0 + 42)));
     lbl_8006E0A4(&offset);
     lbl_8006E14C(2.0f);
     lbl_8006DB74((void *)(lbl_801A6D00[0] + 96));
@@ -1529,7 +1512,6 @@ s32 fn_16_69B8(u32 arg0) {
 }
 
 void fn_16_6B24(void *context) {
-    struct ProfileState *state;
     FontDrawPacket packet;
 
     packet = lbl_1_rodata_26F8;
@@ -1543,18 +1525,17 @@ void fn_16_6B24(void *context) {
     packet.flags = 10;
     fn_1_8D3F8(lbl_16_bss_154, &packet, fn_16_69B8, &lbl_1_bss_8B614);
     fn_1_133DBC(0);
-    state = &lbl_1_bss_8B614;
-    if (state->unk_2C == 0) {
-        fn_16_2560(state->unk_C);
+    if (lbl_1_bss_8B614.unk_2C == 0) {
+        fn_16_2560(lbl_1_bss_8B614.unk_C);
         if (fn_1_A5DC4() != 0) {
-            fn_16_2EEC(state->unk_C, -70, 102);
+            fn_16_2EEC(lbl_1_bss_8B614.unk_C, -70, 102);
         } else {
-            fn_16_2EEC(state->unk_C, 24, 102);
+            fn_16_2EEC(lbl_1_bss_8B614.unk_C, 24, 102);
         }
 #if VERSION == VERSION_JPN
-        fn_16_3BCC(state->unk_C);
+        fn_16_3BCC(lbl_1_bss_8B614.unk_C);
 #else
-        fn_16_3BCC(state->unk_C, 616, 439);
+        fn_16_3BCC(lbl_1_bss_8B614.unk_C, 616, 439);
 #endif
     }
     fn_1_49410();

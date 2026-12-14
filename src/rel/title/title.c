@@ -154,7 +154,7 @@ extern s32 fn_1_509C(void);
 extern void fn_1_5104(void);
 extern void fn_1_5370(s32, s32);
 extern void fn_1_3EB78(s32, s32, s32, s32);
-extern void fn_1_3ED8C(s32, s32, s32, u8, s32, s32, s32);
+extern void fn_1_3ED8C(void *, u8, u8, u8, u8, u8, u32);
 extern void fn_1_3EF08(u8);
 extern void fn_1_3EF14(void *);
 extern void fn_1_3EF8C(u8);
@@ -556,8 +556,7 @@ static void draw_copyright(void) {
 
 /* Choose what follows the attract loop: the opening movie on every other pass, else the demo race. */
 static void start_demo(void) {
-    s32 opening = lbl_1_bss_58.opening;
-    switch (opening) {
+    switch (lbl_1_bss_58.opening) {
     case 1:
     case 3:
         lbl_1_bss_96A = 0xA4;
@@ -568,7 +567,7 @@ static void start_demo(void) {
         lbl_1_bss_96A = 0x9C;
         break;
     }
-    lbl_1_bss_58.opening = (opening + 1) & 3;
+    lbl_1_bss_58.opening = (lbl_1_bss_58.opening + 1) & 3;
     if (lbl_1_bss_96A == 0x9C) {
         fn_1_3EF8C(6);
         fn_1_3ED8C(0, 3, 1, lbl_8_bss_224, 10, 30, 0);
@@ -5461,7 +5460,7 @@ void fn_8_2660(void) {
     }
     if (lbl_8_bss_244 < 10) {
         f32 f = lbl_8_bss_244 / 10.0f;
-        fn_1_54278((s32)(320.0f * (1.0f - f) * (1.0f - f)), 0);
+        fn_1_54278(320.0f * (1.0f - f) * (1.0f - f), 0);
         fn_1_5428C(f * f);
     } else {
         fn_1_54278(0, 0);

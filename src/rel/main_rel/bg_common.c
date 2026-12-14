@@ -6,6 +6,7 @@
 #include "version.h"
 #include "game/vec3.h"
 #include "rel/main_rel/globals.h"
+#include "rel/main_rel/background_curve.h"
 #include "rel/main_rel/data/lbl_1_data_3F1CC.h"
 #include "rel/main_rel/data/lbl_1_data_3F244.h"
 #include "rel/main_rel/data/lbl_1_data_3F28C.h"
@@ -103,7 +104,6 @@ extern void fn_1_469BC(void);
 extern void fn_1_466B0(s32 arg0, s32 arg1);
 
 
-extern f32 fn_1_9E14C(u32, u32, f32);
 extern void fn_1_105744(void);
 extern s32 fn_1_106DB4(u32 arg0, u32 arg1);
 extern void fn_1_9D0EC(u32, u32, void *, void *);
@@ -281,14 +281,11 @@ typedef struct fn_1_1030D4_Anim {
     f32 start;
     f32 end;
     u8 pad_8[0x6C];
-    u32 keys_x;
-    u32 count_x;
+    BackgroundCurve rot_x;
     u8 pad_7C[0x10];
-    u32 keys_y;
-    u32 count_y;
+    BackgroundCurve rot_y;
     u8 pad_94[0x10];
-    u32 keys_z;
-    u32 count_z;
+    BackgroundCurve rot_z;
 } fn_1_1030D4_Anim;
 
 typedef struct fn_1_1030D4_Obj {
@@ -336,14 +333,14 @@ void fn_1_1030D4(fn_1_1030D4_Arg *arg) {
     }
     t += anim->start;
     t /= 6.0e1f;
-    if (anim->count_x != 0) {
-        obj->rot_x = 182.04445f * fn_1_9E14C(anim->keys_x, anim->count_x, t);
+    if (anim->rot_x.keys != 0) {
+        obj->rot_x = 182.04445f * fn_1_9E14C(t, anim->rot_x.count, anim->rot_x.keys);
     }
-    if (anim->count_y != 0) {
-        obj->rot_y = 182.04445f * fn_1_9E14C(anim->keys_y, anim->count_y, t);
+    if (anim->rot_y.keys != 0) {
+        obj->rot_y = 182.04445f * fn_1_9E14C(t, anim->rot_y.count, anim->rot_y.keys);
     }
-    if (anim->count_z != 0) {
-        obj->rot_z = 182.04445f * fn_1_9E14C(anim->keys_z, anim->count_z, t);
+    if (anim->rot_z.keys != 0) {
+        obj->rot_z = 182.04445f * fn_1_9E14C(t, anim->rot_z.count, anim->rot_z.keys);
     }
 }
 

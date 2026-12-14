@@ -3772,9 +3772,9 @@ void _prolog(void) {
     lbl_1_bss_8B614.cursor = -1;
     lbl_1_bss_8B614.unk_64 = fn_16_B10;
     lbl_1_bss_8B614.unk_68 = 0;
-    lbl_1_bss_8B614.subs[0].id = -1;
-    lbl_1_bss_8B614.subs[1].id = -1;
-    lbl_1_bss_8B614.subs[2].id = -1;
+    lbl_1_bss_8B614.pilot.id = -1;
+    lbl_1_bss_8B614.partners[0].id = -1;
+    lbl_1_bss_8B614.partners[1].id = -1;
     lbl_16_bss_4[0] = bio00[0];
     lbl_16_bss_4[1] = bio01[0];
     lbl_16_bss_4[2] = bio02[0];
@@ -3949,7 +3949,7 @@ void _epilog(void);
 void fn_16_910(void);
 void fn_16_9EC(void);
 void fn_16_A34(void);
-u32 fn_16_A38(void);
+s32 fn_16_A38(void);
 void fn_16_AA8(void);
 void * fn_16_B10(void);
 void fn_16_B24(void);
@@ -3958,13 +3958,9 @@ void fn_16_DC8(void);
 s16 fn_16_E20(void);
 extern void fn_1_4A00(s32 enabled, u8 mode, void *value);
 extern s32 fn_1_4C10(void);
-extern s32 fn_1_F7BE4();
+extern s32 fn_1_F7BE4(s16);
 
 /* --- rel/profile/_epilog.c --- */
-typedef struct Sig_fn_1_8D168_Fn1_8D168State {
-    u8 pad[0x60];
-    u32 field_60;
-} Sig_fn_1_8D168_Fn1_8D168State;
 
 extern int lbl_801A6410;
 extern u32 fn_1_412A0(u32);
@@ -3977,19 +3973,15 @@ extern void fn_1_451E4(void);
 extern void fn_1_469BC(void);
 #include "rel/main_rel/heap.h"
 extern void fn_1_48140(int);
-extern void fn_1_8D168(Sig_fn_1_8D168_Fn1_8D168State *);
+extern void fn_1_8D168(ProfileSlot *);
 extern void fn_1_D3214(void);
 extern void VIWaitForRetrace(void);
 
 void _epilog(void) {
-    Sig_fn_1_8D168_Fn1_8D168State * v2;
-    s16 v1;
-    v1 = 0;
-    v2 = (Sig_fn_1_8D168_Fn1_8D168State *)(&lbl_16_bss_154[0]);
-    while ((u32)v1 < 2) {
-        fn_1_8D168(v2);
-        v2 = (Sig_fn_1_8D168_Fn1_8D168State *)(((u8 *)v2 + 0x64));
-        v1++;
+    s16 i;
+
+    for (i = 0; i < sizeof(lbl_16_bss_154) / sizeof(lbl_16_bss_154[0]); i++) {
+        fn_1_8D168(&lbl_16_bss_154[i]);
     }
     fn_1_412A0(1);
     fn_1_48140(0x93);
@@ -4064,11 +4056,10 @@ extern ProfileModeCallback lbl_1_bss_71688;
 extern ProfileModeCallback lbl_1_bss_7168C;
 
 void fn_16_910(void) {
-    ProfileMode *modes = lbl_16_data_82C1C;
     s32 index = lbl_1_bss_962 - PROFILE_MODE_TOP;
-    lbl_1_bss_71688 = modes[index].update;
-    lbl_1_bss_7168C = modes[index].leave;
-    modes[index].enter();
+    lbl_1_bss_71688 = lbl_16_data_82C1C[index].update;
+    lbl_1_bss_7168C = lbl_16_data_82C1C[index].leave;
+    lbl_16_data_82C1C[index].enter();
 }
 
 /* --- rel/profile/fn_16_96C.c --- */
@@ -4076,19 +4067,13 @@ void fn_16_910(void) {
 extern s16 lbl_1_bss_968;
 
 void fn_16_96C(void) {
-    u32 v1;
-    u32 v2;
     fn_16_AA8();
-    if ((s32)fn_16_A38() == 0 && (s32)fn_1_4C10() == 0) {
-        v1 = lbl_1_bss_8B614.unk_4;
-        v2 = v1;
-        if ((v1 & ~0x7FFFFFFF) != 0) {
-            v2 = (v2 & 0x7FFFFFFF);
-            lbl_1_bss_8B614.unk_4 = v2;
+    if (fn_16_A38() == 0 && fn_1_4C10() == 0) {
+        if ((lbl_1_bss_8B614.unk_4 & 0x80000000) != 0) {
+            lbl_1_bss_8B614.unk_4 &= ~0x80000000;
             lbl_1_bss_968 = 1;
-        } else if ((v2 & 0x40000000) != 0) {
-            v2 = (v2 & 0xBFFFFFFF);
-            lbl_1_bss_8B614.unk_4 = v2;
+        } else if ((lbl_1_bss_8B614.unk_4 & 0x40000000) != 0) {
+            lbl_1_bss_8B614.unk_4 &= ~0x40000000;
             lbl_1_bss_968 = 8;
         }
     }
@@ -4100,12 +4085,6 @@ void fn_16_96C(void) {
 extern void fn_1_3CC4(void);
 extern void fn_1_407C(void);
 
-struct fn_16_9EC_lbl_16_bss_14C {
-    u32 unk_0;
-};
-struct fn_16_9EC_lbl_16_bss_150 {
-    u32 unk_0;
-};
 
 void fn_16_9EC(void) {
     fn_1_435C(lbl_16_bss_14C);
@@ -4123,22 +4102,14 @@ void fn_16_A34(void) {
 
 /* --- rel/profile/fn_16_A38.c --- */
 
-struct fn_16_A38_lbl_1_bss_8B614 {
-    u8 pad_0[0x4];
-    u32 unk_4;
-    u8 pad_8[0x44];
-    u32 unk_4C;
-};
 
 
-u32 fn_16_A38(void) {
-    u32 flags;
-    if ((s32)lbl_16_bss_21C == -1) {
+s32 fn_16_A38(void) {
+    if (lbl_16_bss_21C == -1) {
         fn_1_4C10();
     }
-    flags = lbl_1_bss_8B614.unk_4C;
-    if ((flags & 0x80000000) != 0 &&
-        (flags & 0x1) == 0 &&
+    if ((lbl_1_bss_8B614.unk_4C & 0x80000000) != 0 &&
+        (lbl_1_bss_8B614.unk_4C & 0x1) == 0 &&
         (lbl_1_bss_8B614.unk_4 & 0x10000000) == 0) {
         return 1;
     }
@@ -4147,45 +4118,27 @@ u32 fn_16_A38(void) {
 
 /* --- rel/profile/fn_16_AA8.c --- */
 
-struct fn_16_AA8_lbl_1_bss_8B614 {
-    u8 pad_0[0x4C];
-    u32 unk_4C;
-    s16 unk_50;
-    s16 unk_52;
-    s16 unk_54;
-};
 
 
 void fn_16_AA8(void) {
-    s16 delta;
-    s16 value;
-    struct ProfileState *p = &lbl_1_bss_8B614;
-
-    if (!(p->unk_4C & 0x80000000)) {
+    if (!(lbl_1_bss_8B614.unk_4C & 0x80000000)) {
         return;
     }
-    delta = p->unk_50;
-    value = p->unk_52;
-    value += delta;
-    p->unk_52 = value;
-    if (delta <= 0 || value < p->unk_54) {
-        if (delta >= 0) {
+    lbl_1_bss_8B614.unk_52 += lbl_1_bss_8B614.unk_50;
+    if (lbl_1_bss_8B614.unk_50 <= 0 || lbl_1_bss_8B614.unk_52 < lbl_1_bss_8B614.unk_54) {
+        if (lbl_1_bss_8B614.unk_50 >= 0) {
             return;
         }
-        if (p->unk_52 > lbl_1_bss_8B614.unk_54) {
+        if (lbl_1_bss_8B614.unk_52 > lbl_1_bss_8B614.unk_54) {
             return;
         }
     }
-    p->unk_4C = 0;
+    lbl_1_bss_8B614.unk_4C = 0;
 }
 
 /* --- rel/profile/fn_16_B10.c --- */
 
 
-struct fn_16_B10_lbl_1_bss_8B614 {
-    u8 pad_0[0x58];
-    u16 unk_58;
-};
 
 void * fn_16_B10(void) {
     lbl_1_bss_8B614.busy = 2;
@@ -4228,15 +4181,15 @@ static void profileLoadMachine(s16 index) {
 
 /* lists the unlocked pilots in order, pilot 30 first */
 static void profile_list_pilots(void) {
-    s32 i;
-    s32 count = 0;
+    s16 i;
+    s16 count = 0;
 
     if (fn_1_F7BE4(30)) {
-        lbl_16_bss_B060[(s16)count++] = 30;
+        lbl_16_bss_B060[count++] = 30;
     }
-    for (i = 0; (u32)(s16)i < 41; i++) {
-        if ((s16)i != 30 && fn_1_F7BE4(i)) {
-            lbl_16_bss_B060[(s16)count++] = i;
+    for (i = 0; i < sizeof(lbl_16_bss_B060) / sizeof(lbl_16_bss_B060[0]); i++) {
+        if (i != 30 && fn_1_F7BE4(i)) {
+            lbl_16_bss_B060[count++] = i;
         }
     }
     lbl_16_bss_B0B2 = count;
@@ -4244,25 +4197,6 @@ static void profile_list_pilots(void) {
 
 /* --- rel/profile/fn_16_B24.c --- */
 
-struct fn_16_B24_lbl_16_bss_150 {
-    u32 unk_0;
-};
-struct fn_16_B24_lbl_16_bss_B060 {
-    u16 unk_0[41];
-};
-struct fn_16_B24_lbl_1_bss_8B614 {
-    u8 pad_0[0xC];
-    s16 unk_C;
-    u8 pad_E[0x22];
-    u16 unk_30;
-    u8 pad_32[0x1A];
-    u32 unk_4C;
-    s16 unk_50;
-    s16 unk_52;
-    s16 unk_54;
-    u8 pad_56[2];
-    s16 unk_58;
-};
 struct fn_16_B24_lbl_1_bss_6EAD0 {
     u32 unk_0;
 };
@@ -4274,14 +4208,10 @@ extern u32 fn_1_A1588(u32, u32);
 extern u32 lbl_16_bss_B0B4;
 
 void fn_16_B24(void) {
-    u32 v6;
-    s32 t2;
-
     fn_1_435C(lbl_16_bss_150);
     fn_1_4A00(1, 15, lbl_16_bss_150);
     lbl_16_bss_B0B4 = 0;
-    t2 = fn_1_3F8C("ProfileMenuDisp", fn_16_4E90, NULL, 8);
-    lbl_16_data_82B00 = t2;
+    lbl_16_data_82B00 = fn_1_3F8C("ProfileMenuDisp", fn_16_4E90, NULL, 8);
     lbl_16_bss_21C = -1;
     profile_list_pilots();
     if (lbl_1_bss_8B614.unk_C == -1) {
@@ -4289,40 +4219,25 @@ void fn_16_B24(void) {
     }
     lbl_1_bss_8B614.unk_4C = 0;
     lbl_1_bss_8B614.unk_4C |= 0x80000000;
-    v6 = lbl_1_bss_6EAD0.unk_0;
     lbl_1_bss_8B614.unk_4C |= 0x10000000;
     lbl_1_bss_8B614.unk_50 = 1;
     lbl_1_bss_8B614.unk_52 = 0;
     lbl_1_bss_8B614.unk_54 = 15;
     lbl_1_bss_8B614.unk_30 = 0;
-    fn_1_A1588(*(u32 *)(v6), 32);
+    fn_1_A1588(*(u32 *)(lbl_1_bss_6EAD0.unk_0), 32);
 }
 
 /* --- rel/profile/fn_16_CAC.c --- */
-struct fn_16_CAC_lbl_16_bss_21C {
-    s32 unk_0;
-};
-struct fn_16_CAC_lbl_1_bss_8B614 {
-    u8 pad_0[0x4];
-    u32 unk_4;
-    u8 pad_8[0x44];
-    u32 unk_4C;
-};
-struct fn_16_CAC_lbl_16_bss_150 {
-    u32 unk_0;
-};
 extern s16 lbl_1_bss_96A;
 
 
 void fn_16_CAC(void) {
     s16 temp_r3;
-    u32 temp_r4;
 
     if (!profile_is_busy()) {
         if (lbl_16_bss_21C != -1) {
-            temp_r4 = lbl_16_bss_21C;
-            lbl_16_bss_21C = -1U;
-            lbl_1_bss_96A = temp_r4;
+            lbl_1_bss_96A = lbl_16_bss_21C;
+            lbl_16_bss_21C = -1;
             return;
         }
         temp_r3 = fn_16_E20();
@@ -4356,19 +4271,6 @@ void fn_16_DC8(void) {
 /* --- rel/profile/fn_16_E20.c --- */
 #include "game/pad.h"
 
-struct fn_16_E20_state {
-    u8 pad_0[8];
-    s16 unk_8;
-    u16 unk_A;
-    s16 unk_C;
-    u8 pad_E[0x3E];
-    u32 unk_4C;
-    s16 unk_50;
-    s16 unk_52;
-    s16 unk_54;
-    u8 pad_56[2];
-    s16 unk_58;
-};
 extern GamePad lbl_1_bss_9F8[4];
 extern void fn_1_A2D84(u32);
 
@@ -4378,7 +4280,6 @@ s16 fn_16_E20(void) {
     s16 i;
     s16 found;
     s32 t;
-    s32 max;
 
     idx = lbl_1_bss_8B614.unk_8;
     v = 0;
@@ -4412,9 +4313,8 @@ s16 fn_16_E20(void) {
             }
         }
         do {
-            max = lbl_16_bss_B0B2 - 1;
             t = found + v;
-            found = (t > max) ? 0 : ((t < 0) ? max : t);
+            found = (t > (lbl_16_bss_B0B2 - 1)) ? 0 : ((t < 0) ? (lbl_16_bss_B0B2 - 1) : t);
         } while (fn_1_F7BE4(lbl_16_bss_B060[found]) == 0);
         lbl_1_bss_8B614.unk_C = lbl_16_bss_B060[found];
     }
@@ -4452,7 +4352,7 @@ extern void fn_1_4D784(s32, s32, s32, s32, char *, ...);
 #endif
 extern char *strcpy(char *, const char *);
 extern s32 fn_1_4B16C(s32);
-extern s32 fn_1_12CB04(s16);
+extern s16 fn_1_12CB04(s16);
 extern void fn_1_46838(s16);
 extern s16 fn_1_12C930(s16);
 extern u8 *fn_1_12D254(s32, s32);
@@ -4472,7 +4372,8 @@ extern void fn_1_47F74(s32);
 extern u32 fn_1_A1964(u32);
 
 
-/* WARNING: compiler-diff device, not original code. Layout stub for .rodata 0x4..0x2C: a zero word, 320/240
+/* LOST CODE (docs/LOST_CODE.md): a helper shared with sel.c and customize.c is gone. Only its numbers are left.
+   WARNING: compiler-diff device, not original code. Layout stub for .rodata 0x4..0x2C: a zero word, 320/240
    (screen centre), 0.001, 0.01, 0.5, 480, 2.0 and the unsigned int-to-float bias. Nothing in retail reads them
    except 0.5 (fn_16_1038). customize.c and sel.c start with the same run (sel with 1e-5 and 1e-4), so the
    original was a static helper copied into each file; no module kept its code. Retail has no copy; the link
@@ -4487,7 +4388,7 @@ static void profile_layout_rodata_4(f32 *o, u32 *w, u32 u) {
     o[4] = 0.5f;
     o[5] = 480.0f;
     o[6] = 2.0f;
-    o[7] = (f32)u;
+    o[7] = u;
 }
 
 struct Screen {
@@ -4572,27 +4473,27 @@ static void profile_ending_movie(struct ProfileState *state) {
 
 /* frees the last pilot's portrait and machine pictures and starts loading those of pilot index */
 static inline void profileLoadPictures(s16 index) {
-    s32 count;
+    s16 count;
     s16 i;
     s16 j;
 
     count = fn_1_12CB04(index);
-    if (lbl_1_bss_8B614.subs[0].id != -1) {
-        fn_1_46838(lbl_1_bss_8B614.subs[0].id);
+    if (lbl_1_bss_8B614.pilot.id != -1) {
+        fn_1_46838(lbl_1_bss_8B614.pilot.id);
     }
     for (i = 0; i < 2; i++) {
-        if (lbl_1_bss_8B614.subs[i + 1].id != -1) {
-            fn_1_46838(lbl_1_bss_8B614.subs[i + 1].id);
+        if (lbl_1_bss_8B614.partners[i].id != -1) {
+            fn_1_46838(lbl_1_bss_8B614.partners[i].id);
         }
     }
     if (lbl_1_bss_8B614.cursor != -1) {
         fn_1_46838(lbl_1_bss_8B614.cursor);
     }
     lbl_1_bss_8B614.busy = 0;
-    lbl_1_bss_8B614.subs[0].id = fn_1_465D0(lbl_1_bss_8B614.subs[0].handle = fn_1_12D254(fn_1_12C930(index), lbl_1_bss_8B614.unk_5Cs), 1);
-    for (j = 0; j < (s16)count; j++) {
-        lbl_1_bss_8B614.subs[j + 1].handle = fn_1_12D254(fn_1_12CCB0(index, j), lbl_1_bss_8B614.unk_5Cs);
-        lbl_1_bss_8B614.subs[j + 1].id = fn_1_465D0(lbl_1_bss_8B614.subs[j + 1].handle, 1);
+    lbl_1_bss_8B614.pilot.id = fn_1_465D0(lbl_1_bss_8B614.pilot.handle = fn_1_12D254(fn_1_12C930(index), lbl_1_bss_8B614.unk_5Cs), 1);
+    for (j = 0; j < count; j++) {
+        lbl_1_bss_8B614.partners[j].handle = fn_1_12D254(fn_1_12CCB0(index, j), lbl_1_bss_8B614.unk_5Cs);
+        lbl_1_bss_8B614.partners[j].id = fn_1_465D0(lbl_1_bss_8B614.partners[j].handle, 1);
     }
     lbl_1_bss_8B614.busy = 1;
     lbl_1_bss_8B614.cursor = fn_1_46B44(lbl_1_bss_8B614.unk_64u, lbl_1_bss_8B614.unk_68);
@@ -4661,13 +4562,6 @@ void fn_16_1038(void) {
 #include "rel/profile/profile_state.h"
 
 
-struct Bss0 {
-    u8 pad0[0x14C];
-    u32 handle14C;
-    u32 handle150;
-    u8 pad154[0x21C - 0x154];
-    s32 next21C;
-};
 
 extern u32 lbl_801A66C0;
 extern u32 lbl_801A66B4;
@@ -4676,7 +4570,7 @@ extern char lbl_1_bss_198[];
 extern char *lbl_1_data_370[];
 extern struct Screen lbl_1_bss_58;
 
-extern s32 fn_16_1A24(void);
+extern s16 fn_16_1A24(void);
 extern s16 fn_1_12C930(s16);
 extern void fn_1_8F198(void *, s32, u32, u32);
 extern int fn_1_41488(StringTable *, const char *);
@@ -4685,7 +4579,7 @@ extern void fn_1_933D8(void *, Slot *, u16);
 #include "rel/main_rel/task.h"
 extern void fn_1_8F62C(void *context);
 extern s16 fn_1_12CCB0(s16, s16);
-extern s32 fn_1_12CB04(s16);
+extern s16 fn_1_12CB04(s16);
 extern s32 fn_1_4C10(void);
 extern void fn_1_4A00(s32 enabled, u8 mode, void *value);
 extern int sprintf(char *, const char *, ...);
@@ -4697,37 +4591,31 @@ extern char *strcpy(char *, const char *);
 static inline void profile_start_cars(s16 index, struct ProfileState *s2, int name) {
     s16 i;
 
-    for (i = 0; i < (s16)fn_1_12CB04(index); i++) {
-        fn_1_8F198(&(&lbl_1_bss_8B614.subs[1])[i].car, fn_1_12CCB0(index, i), s2->unk_5C, s2->unk_60);
-        fn_1_933D8(&(&lbl_1_bss_8B614.subs[1])[i].car, &(&lbl_1_bss_8B614.subs[1])[i].car.slot, name);
+    for (i = 0; i < fn_1_12CB04(index); i++) {
+        fn_1_8F198(&lbl_1_bss_8B614.partners[i].car, fn_1_12CCB0(index, i), s2->unk_5C, s2->unk_60);
+        fn_1_933D8(&lbl_1_bss_8B614.partners[i].car, &lbl_1_bss_8B614.partners[i].car.slot, name);
         fn_1_435C(lbl_16_bss_14C);
-        lbl_16_data_82B08[i] = fn_1_3F8C(lbl_16_data_82D34, fn_1_8F62C, &(&lbl_1_bss_8B614.subs[1])[i].car, 8);
+        lbl_16_data_82B08[i] = fn_1_3F8C(lbl_16_data_82D34, fn_1_8F62C, &lbl_1_bss_8B614.partners[i].car, 8);
     }
 }
 
 void fn_16_14D4(void) {
-    struct ProfileState *state;
     s16 index;
-    struct ProfileState *s2;
-    int name;
-    s32 res;
+    s32 name;
+    s16 res;
 
-    
-    
-    state = (struct ProfileState *)&lbl_1_bss_8B614;
-    index = state->unk_C;
-    if (state->busy == 2 && lbl_801A66C0 >= 120) {
+    index = lbl_1_bss_8B614.unk_C;
+    if (lbl_1_bss_8B614.busy == 2 && lbl_801A66C0 >= 120) {
         s32 t = fn_1_12C930(index);
         Car *car;
-        s2 = (struct ProfileState *)&lbl_1_bss_8B614;
-        car = &s2->subs[0].car;
-        fn_1_8F198(car, t, s2->unk_5C, s2->unk_60);
-        name = fn_1_41488(lbl_1_bss_8B614.subs[0].car.slot.field_8->table, (char *)lbl_16_data_82B34[0]);
-        fn_1_933D8(car, &lbl_1_bss_8B614.subs[0].car.slot, name);
+        car = &lbl_1_bss_8B614.pilot.car;
+        fn_1_8F198(car, t, lbl_1_bss_8B614.unk_5C, lbl_1_bss_8B614.unk_60);
+        name = fn_1_41488(lbl_1_bss_8B614.pilot.car.slot.field_8->table, lbl_16_data_82B34[0]);
+        fn_1_933D8(car, &lbl_1_bss_8B614.pilot.car.slot, name);
         fn_1_435C(lbl_16_bss_14C);
         lbl_16_data_82B04 = fn_1_3F8C(lbl_16_data_82D34, fn_1_8F62C, car, 8);
-        profile_start_cars(index, s2, name);
-        state->busy = 4;
+        profile_start_cars(index, &lbl_1_bss_8B614, name);
+        lbl_1_bss_8B614.busy = 4;
         lbl_1_bss_8B614.unk_4C = 0;
         lbl_1_bss_8B614.unk_4C |= 0x80000000;
         lbl_1_bss_8B614.unk_4C |= 0x04000001;
@@ -4739,13 +4627,12 @@ void fn_16_14D4(void) {
         return;
     }
     if (lbl_16_bss_21C != -1) {
-        s32 next = lbl_16_bss_21C;
+        lbl_1_bss_96A = lbl_16_bss_21C;
         lbl_16_bss_21C = -1;
-        lbl_1_bss_96A = next;
         return;
     }
     res = fn_16_1A24();
-    if ((s16)res != 0) {
+    if (res != 0) {
         fn_1_4A00(0, 15, lbl_16_bss_150);
         lbl_1_bss_8B614.unk_4C = 0;
         lbl_1_bss_8B614.unk_4C |= 0x80000000;
@@ -4755,13 +4642,13 @@ void fn_16_14D4(void) {
         lbl_1_bss_8B614.unk_52 = 0;
         lbl_1_bss_8B614.unk_54 = 15;
     }
-    if ((s16)res == -1) {
+    if (res == -1) {
         lbl_16_bss_21C = PROFILE_MODE_MENU;
     }
-    if ((s16)res == 1) {
+    if (res == 1) {
         lbl_16_bss_21C = PROFILE_MODE_MACHINE;
-    } else if ((s16)res == 2) {
-        profile_ending_movie(state);
+    } else if (res == 2) {
+        profile_ending_movie(&lbl_1_bss_8B614);
         lbl_1_bss_8B614.unk_4 |= 0x40000000;
     }
 }
@@ -4773,17 +4660,16 @@ void fn_16_14D4(void) {
 extern GamePad lbl_1_bss_9F8[4];
 #include "rel/profile/data/task_managers.h"
 #include "rel/profile/profile_modes.h"
-extern const f32 lbl_16_rodata_0[22];
 void fn_16_18CC(void);
-s32 fn_16_1A24(void);
+s16 fn_16_1A24(void);
 void fn_16_1D18(void);
 void fn_16_1F1C(void);
 void fn_16_2054(void);
-s32 fn_16_20F4(void);
+s16 fn_16_20F4(void);
 void fn_16_2328(void);
 void fn_16_23A8(void);
 void fn_16_24A4(void);
-s32 fn_16_24FC(void);
+s16 fn_16_24FC(void);
 void fn_16_2528(void);
 #include "rel/main_rel/task.h"
 extern void fn_1_426C(u32);
@@ -4791,30 +4677,16 @@ extern void fn_1_4A00(s32 enabled, u8 mode, void *value);
 
 /* --- rel/profile/fn_16_18CC.c --- */
 
-typedef struct {
-    s32 active;
-    s32 entries[5];
-} Sig_fn_1_8F494_Fn1_8F494_Object;
 
-struct fn_16_18CC_Tbl {
-    u32 unk_0[1];
-};
 
 /* save handles after the profile text data; retail addresses them off one base (data_0 + 0x80000) */
-struct fn_16_18CC_ProfileHandles {
-    u8 pad_0[0x2B00];
-    s32 bioHandle;      /* 0x2B00 */
-    s32 machineHandle;  /* 0x2B04 */
-    s32 entryHandle[19];/* 0x2B08 */
-    struct fn_16_18CC_Tbl tbl; /* 0x2B54 */
-};
 
 
 #include "rel/profile/data/task_managers.h"
 
 #include "rel/main_rel/task_manager.h"
 extern void fn_1_8F494(void *);
-extern s32 fn_1_12CB04(s16);
+extern s16 fn_1_12CB04(s16);
 extern void fn_1_48140(int);
 extern void fn_1_80F1C(s32, void *);
 
@@ -4823,14 +4695,14 @@ static inline void profile_stop_cars(s16 idx) {
     s16 i;
 
     if (lbl_1_bss_8B614.busy == 4) {
-        fn_1_8F494(&lbl_1_bss_8B614.subs[0].car);
+        fn_1_8F494(&lbl_1_bss_8B614.pilot.car);
         if (lbl_16_data_82B04 != -1) {
             fn_1_435C(lbl_16_bss_14C);
             fn_1_426C(lbl_16_data_82B04);
             lbl_16_data_82B04 = -1;
         }
-        for (i = 0; i < (s16)fn_1_12CB04(idx); i++) {
-            fn_1_8F494(&(&lbl_1_bss_8B614.subs[1])[i].car);
+        for (i = 0; i < fn_1_12CB04(idx); i++) {
+            fn_1_8F494(&lbl_1_bss_8B614.partners[i].car);
             if (lbl_16_data_82B08[i] != -1) {
                 fn_1_435C(lbl_16_bss_14C);
                 fn_1_426C(lbl_16_data_82B08[i]);
@@ -4865,16 +4737,15 @@ extern void fn_1_933D8(void *, Slot *, u16);
 extern void fn_1_A2D84(u32);
 extern GamePad lbl_1_bss_9F8[4];
 extern char *lbl_16_data_82B34[8];
-s32 fn_16_1A24(void) {
+s16 fn_16_1A24(void) {
     s16 idx;
-    s32 dir;
+    s16 dir;
     s32 sel;
     s16 max;
     s16 prev;
-    s32 i;
+    s16 i;
     s32 name;
     Car *car;
-    struct ProfileState *state;
 
     idx = lbl_1_bss_8B614.unk_8;
     dir = 0;
@@ -4896,9 +4767,9 @@ s32 fn_16_1A24(void) {
     if (PAD_BIT(lbl_1_bss_9F8[idx].repeat.analog, 9)) {
         dir--;
     }
-    sel = lbl_1_bss_8B614.unk_30 + (s16)dir;
+    sel = lbl_1_bss_8B614.unk_30 + dir;
     lbl_1_bss_8B614.unk_30 = (sel > 3) ? 0 : ((sel < 0) ? 3 : sel);
-    if ((s16)dir != 0) {
+    if (dir != 0) {
         fn_1_A2D84(0xA9010000);
     }
     max = lbl_16_bss_860B8[0] - 10;
@@ -4911,7 +4782,7 @@ s32 fn_16_1A24(void) {
         if (PAD_BIT(lbl_1_bss_9F8[idx].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[idx].repeat.analog, 3)) {
             dir--;
         }
-        sel = lbl_1_bss_8B614.unk_E + (s16)dir;
+        sel = lbl_1_bss_8B614.unk_E + dir;
         if (sel < 0) {
             sel = 0;
         } else if (sel > max) {
@@ -4933,13 +4804,12 @@ s32 fn_16_1A24(void) {
         fn_1_A2D84(0xA9010000);
     }
     if (lbl_1_bss_8B614.busy == 4) {
-        car = &lbl_1_bss_8B614.subs[0].car;
+        car = &lbl_1_bss_8B614.pilot.car;
         if (fn_1_95120(&car->slot) != 0) {
             name = fn_1_41488(car->slot.field_8->table, lbl_16_data_82B34[lbl_1_bss_8B614.unk_0]);
             fn_1_933D8(car, &car->slot, name);
-            state = &lbl_1_bss_8B614;
-            for (i = 0; (s16)i < (s16)fn_1_12CB04(state->unk_C); i++) {
-                fn_1_933D8(&(&state->subs[1])[i].car, &(&state->subs[1])[i].car.slot, name);
+            for (i = 0; i < fn_1_12CB04(lbl_1_bss_8B614.unk_C); i++) {
+                fn_1_933D8(&lbl_1_bss_8B614.partners[i].car, &lbl_1_bss_8B614.partners[i].car.slot, name);
             }
             lbl_1_bss_8B614.unk_0++;
             lbl_1_bss_8B614.unk_0 &= 7;
@@ -4963,19 +4833,16 @@ extern void fn_1_8019C(void *);
 extern void fn_1_47F74(s32);
 
 void fn_16_1D18(void) {
-    struct ProfileState *state;
-
     fn_1_435C(lbl_16_bss_150);
     fn_1_4A00(1, 15, lbl_16_bss_150);
     lbl_16_bss_B0B4 = 0;
     lbl_16_data_82B00 = fn_1_3F8C("MachineProfileDisp", fn_16_6B24, NULL, 8);
-    state = &lbl_1_bss_8B614;
     lbl_16_bss_21C = -1;
     profileSetMachineView();
-    profileLoadMachine(state->unk_C);
-    fn_800713E0(lbl_16_bss_220[state->unk_C].objects[lbl_1_bss_8B614.unk_5Cs][0], lbl_16_bss_220[state->unk_C].items[lbl_1_bss_8B614.unk_30]);
-    fn_1_8019C(lbl_16_bss_220[state->unk_C].objects[lbl_1_bss_8B614.unk_5Cs][0]);
-    fn_1_47F74(lbl_16_data_82B54[state->unk_C]);
+    profileLoadMachine(lbl_1_bss_8B614.unk_C);
+    fn_800713E0(lbl_16_bss_220[lbl_1_bss_8B614.unk_C].objects[lbl_1_bss_8B614.unk_5Cs][0], lbl_16_bss_220[lbl_1_bss_8B614.unk_C].items[lbl_1_bss_8B614.unk_30]);
+    fn_1_8019C(lbl_16_bss_220[lbl_1_bss_8B614.unk_C].objects[lbl_1_bss_8B614.unk_5Cs][0]);
+    fn_1_47F74(lbl_16_data_82B54[lbl_1_bss_8B614.unk_C]);
     lbl_1_bss_8B614.unk_4C = 0;
     lbl_1_bss_8B614.unk_4C |= 0x80000000;
     lbl_1_bss_8B614.unk_4C |= 0x10000000;
@@ -4991,28 +4858,25 @@ extern s16 lbl_1_bss_96A;
 extern s32 fn_1_4C10(void);
 
 void fn_16_1F1C(void) {
-    s32 v;
-    u32 v2;
+    s16 v;
 
     if (!profile_is_busy()) {
-        s32 *slot = &lbl_16_bss_21C;
-        if ((s32)*slot != -1) {
-            v2 = *slot;
-            *slot = -1;
-            lbl_1_bss_96A = v2;
+        if (lbl_16_bss_21C != -1) {
+            lbl_1_bss_96A = lbl_16_bss_21C;
+            lbl_16_bss_21C = -1;
         } else {
             v = fn_16_20F4();
-            if ((s16)v != 0) {
+            if (v != 0) {
                 fn_1_4A00(0, 15, lbl_16_bss_150);
                 lbl_1_bss_8B614.unk_4C = 0;
                 lbl_1_bss_8B614.unk_4C |= 0x80000000;
                 lbl_16_bss_B0B4 = 0;
                 lbl_1_bss_8B614.unk_4C |= 0x08000000;
-                lbl_1_bss_8B614.unk_50u = 1;
-                lbl_1_bss_8B614.unk_52u = 0;
-                lbl_1_bss_8B614.unk_54u = 15;
+                lbl_1_bss_8B614.unk_50 = 1;
+                lbl_1_bss_8B614.unk_52 = 0;
+                lbl_1_bss_8B614.unk_54 = 15;
             }
-            if ((s16)v == -1) {
+            if (v == -1) {
                 lbl_16_bss_21C = PROFILE_MODE_DRIVER;
             }
         }
@@ -5040,14 +4904,6 @@ void fn_16_2054(void) {
 
 /* --- rel/profile/fn_16_20F4.c --- */
 #include "game/pad.h"
-struct fn_16_20F4_9F8 {
-    u16 unk_0;
-    u8 pad_2[0x6];
-    u16 unk_8;
-    u16 unk_A;
-    u8 pad_C[0x6];
-    u16 unk_12;
-};
 struct fn_16_20F4_A48 {
     s8 unk_0;
     s8 unk_1;
@@ -5085,7 +4941,7 @@ static inline f32 clampRange(f32 v, f32 lo, f32 hi) {
     return v;
 }
 
-s32 fn_16_20F4(void) {
+s16 fn_16_20F4(void) {
     s32 idx = lbl_1_bss_8B614.unk_8;
     s16 flag = 0;
     lbl_1_bss_8B614.unk_2A = wrapIndex(lbl_1_bss_8B614.unk_2A + lbl_1_bss_A48[idx].unk_0 / 20, 0x168);
@@ -5116,17 +4972,12 @@ s32 fn_16_20F4(void) {
 
 extern void fn_16_6CD8(void *context);
 
-struct fn_16_2328_lbl_16_bss_150 {
-    u32 unk_0;
-};
 
 void fn_16_2328(void) {
-    s32 t2;
     fn_1_435C(lbl_16_bss_150);
     fn_1_4A00(1, 15, lbl_16_bss_150);
     lbl_16_bss_B0B4 = 0;
-    t2 = fn_1_3F8C("MovieProfileDisp", fn_16_6CD8, NULL, 8);
-    lbl_16_data_82B00 = t2;
+    lbl_16_data_82B00 = fn_1_3F8C("MovieProfileDisp", fn_16_6CD8, NULL, 8);
     lbl_16_bss_21C = -1;
 }
 
@@ -5134,21 +4985,19 @@ void fn_16_2328(void) {
 
 
 void fn_16_23A8(void) {
-    s32 r;
+    s16 r;
 
     if (!profile_is_busy()) {
-        s32 *p = &lbl_16_bss_21C;
-        if ((s32)*p != -1) {
-            u32 t = *p;
-            *p = -1;
-            lbl_1_bss_96A = t;
+        if (lbl_16_bss_21C != -1) {
+            lbl_1_bss_96A = lbl_16_bss_21C;
+            lbl_16_bss_21C = -1;
         } else {
             r = fn_16_24FC();
-            if ((s16)r != 0) {
+            if (r != 0) {
                 fn_1_4A00(0, 15, lbl_16_bss_150);
                 lbl_16_bss_B0B4 = 0;
             }
-            if ((s16)r == -1) {
+            if (r == -1) {
                 lbl_16_bss_21C = PROFILE_MODE_DRIVER;
             }
         }
@@ -5171,17 +5020,12 @@ void fn_16_24A4(void) {
 /* --- rel/profile/fn_16_24FC.c --- */
 
 
-struct fn_16_24FC_lbl_1_bss_9F8_0_E20 {
-    u8 pad_0[0x8];
-    u16 unk_8;
-    u8 pad_A[0xA];
-};
-struct fn_16_24FC_lbl_1_bss_9F8 {
-    struct fn_16_24FC_lbl_1_bss_9F8_0_E20 unk_0[1];
-};
 
-s32 fn_16_24FC(void) {
-    return (-((lbl_1_bss_9F8[lbl_1_bss_8B614.unk_8].pressed.buttons >> 9) & 0x1));
+s16 fn_16_24FC(void) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_8B614.unk_8].pressed.buttons, 9)) {
+        return -1;
+    }
+    return 0;
 }
 
 /* --- rel/profile/fn_16_2528.c --- */

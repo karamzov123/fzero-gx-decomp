@@ -908,6 +908,15 @@ struct fn_10_F050_lbl_10_rodata_158 {
     f32 unk_1CC;
     f32 unk_1D0;
 };
+/* sel_debug_course_select */
+typedef struct CourseSelectPanel {
+    u8 pad_0[0x8C];
+    s16 cup;
+    s16 cup_course;
+    s16 course;
+    u8 pad_92[0x12];
+    u8 *items;
+} CourseSelectPanel;
 /* fn_10_F57C */
 typedef struct fn_10_F57C_SelState {
     s16 unk_0;
@@ -2405,7 +2414,6 @@ extern u8 lbl_10_bss_51748[6];
 extern void fn_1_EC910(void);
 extern void fn_1_7B4C0(void);
 extern void fn_10_BEF0();
-extern u32 fn_1_151BE8(s16 arg0, s16 arg1);
 extern void fn_1_152970(s16 *, s16 *, s32, s32, fn_10_3A98_SelSlot *, s16, s16);
 extern int fn_1_B7E98(int index);
 extern void fn_1_13F848(u32 arg0);
@@ -3566,19 +3574,6 @@ void fn_10_E034(Panel *arg) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code (carried from main: .fzgxpool primer filler).
- * .data 0x5E30..0x5E4B: debug strings that no retail function reads. They are the strings of a stripped
- * function between fn_10_E034 and fn_10_F57C. "%s" (0x5E34) is shared with later users of that literal. */
-#pragma section code_type ".fzgxpool"
-__declspec(section ".fzgxpool") static void fzgx_data_prime_5E30(void) {  /* fzgx-allow: S2 pool primer sink */
-    const char *volatile s;
-    s = "\n\n";
-    s = "%s";
-    s = "\n";
-    s = "[%d]\n";
-    s = "%2d:%s\n";
-}
-#pragma section code_type ".text"
 /* fzgx:end fn_10_E034 */
 
 /* fzgx:begin fn_10_E294 */
@@ -3937,29 +3932,94 @@ void fn_10_F050(s32 arg0, s32 arg1) {
 /* fzgx:end fn_10_F050 */
 
 /* fzgx:begin fn_10_F57C */
-/* WARNING: compiler-diff device, not original code (carried from main: .fzgxpool primer filler).
- * Pool 0x1D4..0x228: constants of a function the linker stripped. No retail code reads them. */
+/* LOST CODE (docs/LOST_CODE.md): the function that used 0.07 is gone. Only that number is left.
+ * WARNING: compiler-diff device, not original code (carried from main: .fzgxpool primer filler).
+ * Pool 0x1D4: 0.07f, the only trace of a function the linker stripped here. F-Zero AX (disc GFZJ8P Rev C,
+ * fzD.sel.rel, 0x90012958) still has a small size-pulse helper in this place that uses the same number, but
+ * GX shows nothing else of it, so its body is not written here. */
 #pragma section code_type ".fzgxpool"
 __declspec(section ".fzgxpool") static void fzgx_pool_prime_1D4(void) {
     volatile f32 s;  /* fzgx-allow: S2 pool primer sinks */
     s = 0.07f;
 }
 #pragma section code_type ".text"
-/* Unknown retail object: .rodata 0x1D8..0x214, initializers of a function the link stripped. No surviving reader. */
-static const u32 unknown_retail_rodata_1D8[15] = {0x00170018, 0x0019001A, 0x001B001C, 0x001D001E, 0x001F0021, 0x00220000, 0x00FF0000, 0xFFFFFF00, 0x00FF0000, 0xFFFFFF00, 0x00FF0000, 0xFFFFFF00, 0x00FF0000, 0xFFFFFF00, 0x00FF0000};
-/* WARNING: compiler-diff device, not original code (carried from main: .fzgxpool primer filler).
- * Pool 0x214..0x228: constants of a function the linker stripped. No retail code reads them. fn_10_10168 later reads 160 and 130 from here. */
-#pragma section code_type ".fzgxpool"
-__declspec(section ".fzgxpool") static void fzgx_pool_prime_214(void) {
-    volatile f32 s;  /* fzgx-allow: S2 pool primer sinks */
-    s = 119.0f;
-    s = 141.0f;
-    s = 160.0f;
-    s = 163.0f;
-    s = 43.0f;
-    s = 130.0f;
+
+/* Debug text for the course select screen: all cups, the four basic cups, or the chosen cup and course. The
+ * counterpart of fn_10_E034, which does the same for the mode select screen.
+ * REVIEW NOTE: inferred. Nothing in GX calls it and the linker strips it. GX keeps its traces: the five strings at
+ * .data 0x5E30, the row table and nine colours at .rodata 0x330 and the six sizes after them, in this order. The
+ * rows pick the cup names of lbl_10_data_2CDC.
+ * F-Zero AX (disc GFZJ8P Rev C, fzD.sel.rel, 0x90012a88) has a function with the same traces in the same place,
+ * called by the counterpart of fn_10_F57C. It showed the branches, the loop bounds and which field each line
+ * prints; the fields here are GX's own, which sit 4 bytes later than in AX. */
+static void sel_debug_course_select(CourseSelectPanel *arg) {
+    s16 page = *(s16 *)(arg->items + (s16)(lbl_1_bss_962 - 14) * 0x94 + 0x14);
+    s16 rows[11] = {0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F, 0x21, 0x22};
+    s16 i;
+
+    switch (page) {
+    case 0:
+        if (((State *)&lbl_1_bss_8B3A0)->flags & 0x200) {
+            GXColor c = {0x00, 0xFF, 0x00, 0x00};
+            fn_1_535A0(&c, 0.0f, 87.0f, 1.0f, 119.0f, 141.0f, 1.0f);
+            fn_1_49410();
+            fn_1_496FC(5.0f, 60.0f);
+            fn_1_4955C(0.5f, 0.7f);
+            fn_1_4AE0C("\n\n");
+            for (i = 0; i < 11; i++) {
+                GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
+                fn_1_49514((const FontColor *)&white);
+                if (i == arg->cup) {
+                    GXColor green = {0x00, 0xFF, 0x00, 0x00};
+                    fn_1_49514((const FontColor *)&green);
+                }
+                fn_1_4AE0C("%s\n", lbl_10_data_2CDC[rows[i]][lbl_801A66B4]);
+                {
+                    GXColor white2 = {0xFF, 0xFF, 0xFF, 0x00};
+                    fn_1_49514((const FontColor *)&white2);
+                }
+            }
+        } else if (!(((State *)&lbl_1_bss_8B3A0)->flags & 0x40000000)) {
+            GXColor c = {0x00, 0xFF, 0x00, 0x00};
+            fn_1_535A0(&c, 0.0f, 87.0f, 1.0f, 119.0f, 77.0f, 1.0f);
+            fn_1_49410();
+            fn_1_496FC(5.0f, 60.0f);
+            fn_1_4955C(0.5f, 0.7f);
+            fn_1_4AE0C("\n\n");
+            for (i = 1; i < 5; i++) {
+                GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
+                fn_1_49514((const FontColor *)&white);
+                if (i == arg->cup) {
+                    GXColor green = {0x00, 0xFF, 0x00, 0x00};
+                    fn_1_49514((const FontColor *)&green);
+                }
+                fn_1_4AE0C("%s\n", lbl_10_data_2CDC[rows[i]][lbl_801A66B4]);
+                {
+                    GXColor white2 = {0xFF, 0xFF, 0xFF, 0x00};
+                    fn_1_49514((const FontColor *)&white2);
+                }
+            }
+        }
+        break;
+    case 1: {
+        GXColor c = {0x00, 0xFF, 0x00, 0x00};
+        fn_1_535A0(&c, 0.0f, 160.0f, 1.0f, 163.0f, 43.0f, 1.0f);
+        fn_1_49410();
+        fn_1_496FC(5.0f, 130.0f);
+        fn_1_4955C(0.5f, 0.7f);
+        fn_1_4AE0C("\n\n");
+        fn_1_4AE0C("%s", lbl_10_data_2CDC[rows[arg->cup]][lbl_801A66B4]);
+        if (arg->cup == 0) {
+            fn_1_4AE0C("\n");
+        } else {
+            fn_1_4AE0C("[%d]\n", arg->cup_course);
+        }
+        fn_1_4AE0C("%2d:%s\n", arg->course, lbl_1_data_2AA24[lbl_1_data_2B0D4[arg->course]]);
+        break;
+    }
+    }
 }
-#pragma section code_type ".text"
+
 void fn_10_F57C(void) {
     s16 mode;
     u8 font_index;
@@ -4163,9 +4223,11 @@ void fn_10_FBEC(fn_10_FBEC_SelSlot *slots, f32 x, f32 y, f32 sx, f32 sy) {
 }
 
 
-/* WARNING: compiler-diff device, not original code (carried from main: .fzgxpool primer filler).
+/* LOST CODE (docs/LOST_CODE.md): a debug report about memory cards and pads is gone. Only its strings are left.
+ * WARNING: compiler-diff device, not original code (carried from main: .fzgxpool primer filler).
  * .data 0x5E6C..0x5EBA: debug strings that no retail function reads (a stripped memory card and pad
- * report after fn_10_FBEC). */
+ * report after fn_10_FBEC). F-Zero AX (disc GFZJ8P Rev C, fzD.sel.rel and fz.sel.rel) has neither the function nor
+ * the strings, so nothing shows its body. */
 #pragma section code_type ".fzgxpool"
 __declspec(section ".fzgxpool") static void fzgx_data_prime_5E6C(void) {  /* fzgx-allow: S2 pool primer sink */
     const char *volatile s;
@@ -4194,8 +4256,12 @@ void fn_10_FF08(void) {
 /* fzgx:end fn_10_FF08 */
 
 /* fzgx:begin fn_10_FF54 */
-/* WARNING: compiler-diff device, not original code (carried from main: .fzgxpool primer filler).
- * Pool 0x26C..0x270: constants of a function the linker stripped. No retail code reads them. */
+/* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone, perhaps the memory card and pad
+ * report.
+ * WARNING: compiler-diff device, not original code (carried from main: .fzgxpool primer filler).
+ * Pool 0x26C..0x270: constants of a function the linker stripped. No retail code reads them. They stand where the
+ * report with the strings at .data 0x5E6C was, so they may be that function's. F-Zero AX (disc GFZJ8P Rev C,
+ * fzD.sel.rel) has nothing between the counterparts of fn_10_FBEC and fn_10_FF08. */
 #pragma section code_type ".fzgxpool"
 __declspec(section ".fzgxpool") static void fzgx_pool_prime_26C(void) {
     volatile f32 s;  /* fzgx-allow: S2 pool primer sinks */
@@ -4850,122 +4916,9 @@ void fn_10_117D0(void) {
 /* fzgx:begin fn_10_12024 */
 #define MIN(a, b) ((a) > (b) ? (b) : (a))
 
-/* RULE-EXCEPTION: the second timer test re-reads the slot through the same pointer; retail
- * reloads it (lhax off the timer address) where an open-coded *timer is CSE'd with the
- * first test and a fresh lvalue recomputes the address. The draw helper's `timer` stays
- * non-const for the same reason (const there lets the reload be CSE'd: 24 rows). */
-
-static inline void sel_clear_flash_if_idle(const s16 *timer, GXColor *color) {
-    if (*timer == 0) {
-        color->r = color->g = color->b = 0;
-    }
-}
-
-
-/* Retail inlines this per-player draw; MWCC needs the raised limit to inline a body this size. */
-
-/* WARNING: compiler-diff device, not original code (carried from main: inline_max_size(4096); measured 2026-11-18 under GC/2.5: without it the helper is not inlined) */
-#pragma inline_max_size(4096)
-
-/* RULE-EXCEPTION: alpha/color/rot are the caller's locals, not this helper's. MWCC numbers
- * inline-helper objects above the CSE temp that the sy copy coalesces into, so helper-local
- * alpha would colour above sy (f27/f26 swapped) and a helper-local rot would have its
- * `rot = 0` forwarded into the colour stores. col/row (fn_10_0's grid cell) come in by
- * const pointer: by-value copies are held in callee-saved GPRs (213 rows, first or last). */
-
-static inline void sel_draw_player_icon(s16 player, const s16 *col, const s16 *row, s16 anim, s16 *timer, u8 slot, const s16 *xtab, f32 *alpha, GXColor *color, s16 *rot) {
-    fn_10_12024_Sig_fn_1_B7F58_Result res;
-    FontDrawPacket packet;
-    f32 sy, sx, z, y, x;
-    if ((((fn_10_12024_SelState *)&lbl_1_bss_8B3A0)->flags & 0x40000000) && lbl_1_bss_8CA26 == 0) {
-        s16 left;
-        s16 step;
-        if (fn_1_B7F58( (Sig_fn_1_B7F58_Result *)(fn_10_12024_Sig_fn_1_B7F58_Result *)(&res)) == 1) {
-            left = 50;
-            step = 30;
-        } else {
-            left = 81;
-            step = 35;
-        }
-        sx = sy = 0.75f;
-        x = (*((struct { f32 x, y; } *)&lbl_10_bss_55698)).x + (*((struct { f32 x, y; } *)&lbl_10_bss_55690)).x * (f32)(left + *col * step);
-        y = (*((struct { f32 x, y; } *)&lbl_10_bss_55698)).y + (*((struct { f32 x, y; } *)&lbl_10_bss_55690)).y * (f32)(277 + *row * 40);
-    } else {
-        sx = (*((struct { f32 x, y; } *)&lbl_10_bss_55690)).x;
-        sy = (*((struct { f32 x, y; } *)&lbl_10_bss_55690)).y;
-        x = (*((struct { f32 x, y; } *)&lbl_10_bss_55698)).x + (*((struct { f32 x, y; } *)&lbl_10_bss_55690)).x * xtab[*col];
-        y = (*((struct { f32 x, y; } *)&lbl_10_bss_55698)).y + (*((struct { f32 x, y; } *)&lbl_10_bss_55690)).y * (98 + *row * 52);
-    }
-    z = 0.5f + 0.01f * (f32)(anim + 1);
-    *rot = 182.04444885253906f * (f32)(360 - (s16)(0.5f * lbl_801A66A0) % 360);
-    if (*timer != 0) {
-        f32 s;
-        f32 scale;
-        s16 ang;
-        ang = MIN((lbl_801A66A0 - ((fn_10_12024_SelState *)&lbl_1_bss_8B3A0)->start[player]) * 8, 180);
-        s = lbl_8006D188(182.04444885253906f * (f32)ang);
-        scale = 1.0f + 0.4f * s;
-        if (ang >= 180) {
-            z += 0.05f;
-        } else {
-            z -= 0.05f;
-        }
-        sx *= scale;
-        sy *= scale;
-        color->r = color->g = color->b = 127.0f * s; /* retail dead store, overwritten below */
-        *alpha = 1.0f - s;
-        *rot = 0;
-        color->r = color->g = color->b = 0;
-    }
-    fn_1_51564(0, 0, 72, 72, 2, 2);
-    packet = (*((FontDrawPacket *)&lbl_1_rodata_26F8));
-    packet.image = 0x9A09;
-    packet.x = x;
-    packet.y = y;
-    packet.z = z;
-    packet.flags = 10;
-    packet.rotation_z = *rot;
-    packet.scale_x = sx;
-    packet.scale_y = sy;
-    packet.alpha = *alpha;
-    packet.color_add = *color;
-    if ((((fn_10_12024_SelState *)&lbl_1_bss_8B3A0)->flags & 0x40000000) && lbl_1_bss_8CA26 == 0) {
-        fn_1_5158C(&packet, packet.image, fn_1_8623C() % 2, fn_1_8623C() / 2);
-    } else {
-        fn_1_5158C(&packet, packet.image, slot % 2, slot / 2);
-    }
-    fn_1_4F734(&packet);
-
-    *rot = 182.04444885253906f * (f32)((s16)(3.427f * lbl_801A66A0) % 360);
-    if (*timer != 0) {
-        *rot = 0;
-    }
-    sel_clear_flash_if_idle(timer, color);
-    fn_1_51564(0, 0, 72, 72, 2, 2);
-    packet = (*((FontDrawPacket *)&lbl_1_rodata_26F8));
-    packet.image = 0x9A0A;
-    packet.x = x;
-    packet.y = y;
-    packet.z = z - 0.001f;
-    if ((((fn_10_12024_SelState *)&lbl_1_bss_8B3A0)->flags & 0x40000000) && lbl_1_bss_8CA26 == 0) {
-        packet.scale_x = packet.scale_y = 0.75f;
-    } else {
-        packet.scale_x = (*((struct { f32 x, y; } *)&lbl_10_bss_55690)).x;
-        packet.scale_y = (*((struct { f32 x, y; } *)&lbl_10_bss_55690)).y;
-    }
-    packet.flags = 10;
-    packet.rotation_z = *rot;
-    packet.alpha = *alpha;
-    packet.color_add = *color;
-    if ((((fn_10_12024_SelState *)&lbl_1_bss_8B3A0)->flags & 0x40000000) && lbl_1_bss_8CA26 == 0) {
-        fn_1_5158C(&packet, packet.image, fn_1_8623C() % 2, fn_1_8623C() / 2);
-    } else {
-        fn_1_5158C(&packet, packet.image, slot % 2, slot / 2);
-    }
-    fn_1_4F734(&packet);
-}
-
-
+/* The per-player icon follows F-Zero AX (disc GFZJ8P Rev C, fzD.sel.rel, 0x9001722c), the little-optimized build of
+ * this loop: it is written out here, not in a helper, with the position and the scale as structs, and the second
+ * timer test is an if/else. The numbers and the surrounding code are GX's. */
 void fn_10_12024(void) {
     SelRow backup[6];
     s16 xtab[19] = {-100, -100, -100, -100, 49, 105, 159, 213, 267, 321, 375, 429, 483, 537, 593, 1000, 1000, 1000, 1000};
@@ -5077,12 +5030,102 @@ void fn_10_12024(void) {
             continue;
         }
         {
-        /* appear-animation state shared by both draws */
-        GXColor color = {0, 0, 0, 0};
-        f32 alpha = 1.0f;
-        s16 rot;
+            fn_10_12024_Sig_fn_1_B7F58_Result res;
+            SelVec pos;
+            struct {
+                f32 x, y;
+            } scale;
+            FontDrawPacket packet;
+            f32 alpha = 1.0f;
+            GXColor color = {0, 0, 0, 0};
+            s16 rot;
 
-        sel_draw_player_icon(i, &col, &row, anim, timer, slot, xtab, &alpha, &color, &rot);
+            if ((((fn_10_12024_SelState *)&lbl_1_bss_8B3A0)->flags & 0x40000000) && lbl_1_bss_8CA26 == 0) {
+                s16 left;
+                s16 step;
+
+                if (fn_1_B7F58((Sig_fn_1_B7F58_Result *)&res) == 1) {
+                    left = 50;
+                    step = 30;
+                } else {
+                    left = 81;
+                    step = 35;
+                }
+                pos.x = lbl_10_bss_55698.unk_0 + lbl_10_bss_55690.unk_0 * (left + col * step);
+                pos.y = lbl_10_bss_55698.unk_4 + lbl_10_bss_55690.unk_4 * (277 + row * 40);
+                scale.x = scale.y = 0.75f;
+            } else {
+                pos.x = lbl_10_bss_55698.unk_0 + lbl_10_bss_55690.unk_0 * xtab[col];
+                pos.y = lbl_10_bss_55698.unk_4 + lbl_10_bss_55690.unk_4 * (98 + row * 52);
+                scale.x = lbl_10_bss_55690.unk_0;
+                scale.y = lbl_10_bss_55690.unk_4;
+            }
+            pos.z = 0.5f + 0.01f * (anim + 1);
+            rot = 182.04444885253906f * (360 - (s16)(0.5f * lbl_801A66A0) % 360);
+            if (*timer != 0) {
+                s16 ang = MIN((lbl_801A66A0 - ((fn_10_12024_SelState *)&lbl_1_bss_8B3A0)->start[i]) * 8, 180);
+                f32 s = lbl_8006D188(182.04444885253906f * ang);
+                f32 size = 1.0f + 0.4f * s;
+
+                if (ang >= 180) {
+                    pos.z += 0.05f;
+                } else {
+                    pos.z -= 0.05f;
+                }
+                scale.x *= size;
+                scale.y *= size;
+                rot = 0;
+                color.r = color.g = color.b = 127.0f * s; /* dead store in retail: overwritten two lines below */
+                alpha = 1.0f - s;
+                color.r = color.g = color.b = 0;
+            }
+            fn_1_51564(0, 0, 72, 72, 2, 2);
+            packet = *(FontDrawPacket *)&lbl_1_rodata_26F8;
+            packet.image = 0x9A09;
+            packet.x = pos.x;
+            packet.y = pos.y;
+            packet.z = pos.z;
+            packet.flags = 10;
+            packet.rotation_z = rot;
+            packet.scale_x = scale.x;
+            packet.scale_y = scale.y;
+            packet.alpha = alpha;
+            packet.color_add = color;
+            if ((((fn_10_12024_SelState *)&lbl_1_bss_8B3A0)->flags & 0x40000000) && lbl_1_bss_8CA26 == 0) {
+                fn_1_5158C(&packet, packet.image, fn_1_8623C() % 2, fn_1_8623C() / 2);
+            } else {
+                fn_1_5158C(&packet, packet.image, slot % 2, slot / 2);
+            }
+            fn_1_4F734(&packet);
+
+            rot = 182.04444885253906f * ((s16)(3.427f * lbl_801A66A0) % 360);
+            if (*timer != 0) {
+                rot = 0;
+            } else {
+                color.r = color.g = color.b = 0;
+            }
+            fn_1_51564(0, 0, 72, 72, 2, 2);
+            packet = *(FontDrawPacket *)&lbl_1_rodata_26F8;
+            packet.image = 0x9A0A;
+            packet.x = pos.x;
+            packet.y = pos.y;
+            packet.z = pos.z - 0.001f;
+            if ((((fn_10_12024_SelState *)&lbl_1_bss_8B3A0)->flags & 0x40000000) && lbl_1_bss_8CA26 == 0) {
+                packet.scale_x = packet.scale_y = 0.75f;
+            } else {
+                packet.scale_x = lbl_10_bss_55690.unk_0;
+                packet.scale_y = lbl_10_bss_55690.unk_4;
+            }
+            packet.flags = 10;
+            packet.rotation_z = rot;
+            packet.alpha = alpha;
+            packet.color_add = color;
+            if ((((fn_10_12024_SelState *)&lbl_1_bss_8B3A0)->flags & 0x40000000) && lbl_1_bss_8CA26 == 0) {
+                fn_1_5158C(&packet, packet.image, fn_1_8623C() % 2, fn_1_8623C() / 2);
+            } else {
+                fn_1_5158C(&packet, packet.image, slot % 2, slot / 2);
+            }
+            fn_1_4F734(&packet);
         }
     }
     fn_80008BA8(&lbl_10_bss_1C, backup, sizeof(backup));
@@ -5563,15 +5606,41 @@ static SelIconLayout sel_icon_layout[7] = {
     {0xE0, 0x158, SEL_ICON(0xA115), SEL_ICON(0xA116), 5},
     {0x1A0, 0x158, SEL_ICON(0xA119), SEL_ICON(0xA11A), 6},
 };
-/* WARNING: compiler-diff device, not original code (carried from main: .fzgxpool primer filler).
- * Pool 0x4A0..0x4A4: constants of a function the linker stripped. No retail code reads them. fn_10_13ECC later reads 44.0 from here. */
-#pragma section code_type ".fzgxpool"
-__declspec(section ".fzgxpool") static void fzgx_pool_prime_4A0(void) {
-    volatile f32 s;  /* fzgx-allow: S2 pool primer sinks */
-    s = 44.0f;
-    s = 1e-06f;
+/* A course panel: the body and its two end pieces, half the height above and below. fn_10_13ECC draws nine of them.
+ * MWCC inlines the call, and the linker strips this copy; its 44.0f and 1e-06f are in retail's literal pool ahead of
+ * fn_10_13ECC's, which has only the folded results (46.0f, 9.999999f). F-Zero AX (disc GFZJ8P Rev C, fzD.sel.rel,
+ * 0x90019408) has it as a function of its own, called by the counterpart of fn_10_13ECC, and showed the parameters.
+ * REVIEW NOTE: the name is ours. */
+static void sel_draw_panel(s16 x, s16 y, s16 z, s16 w, s16 h) {
+    FontDrawPacket packet;
+
+    packet = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+    packet.image = 0xA109;
+    packet.flags = 10;
+    packet.x = x;
+    packet.y = y;
+    packet.z = z;
+    fn_1_50164(w, h, 44.0f, 28.0f, &packet);
+
+    packet = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+    packet.image = 0xA109;
+    packet.flags = 6;
+    packet.x = x;
+    packet.y = y - h * 0.5f;
+    packet.z = z - 1e-06f;
+    fn_1_51678(&packet, packet.image, 68, 0, 8, 28);
+    fn_1_4F734(&packet);
+
+    packet = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+    packet.image = 0xA109;
+    packet.flags = 14;
+    packet.x = x;
+    packet.y = y + h * 0.5f;
+    packet.z = z - 1e-06f;
+    fn_1_51678(&packet, packet.image, 68, 64, 8, 28);
+    fn_1_4F734(&packet);
 }
-#pragma section code_type ".text"
+
 #define pool32(off) ((off)==0x44 ? 1.0f : (off)==0x48 ? 0.5f : (off)==0x4C ? 0.0f : \
 (off)==0x54 ? 0.4f : (off)==0x74 ? 16384.0f : (off)==0x78 ? 65536.0f : \
 (off)==0x7C ? 60.0f : (off)==0x134 ? 40.0f : (off)==0x138 ? 80.0f : \
@@ -5634,7 +5703,6 @@ void fn_10_13ECC(void) {
     static const GXColor shadow_color = {0, 0, 0, 0};
     static const GXColor text_color = {0, 0xF0, 0xF0, 0xFF};
     FontDrawPacket loc_6C;
-    FontDrawPacket loc_14;
     struct { u8 a8[8]; u8 a10[4]; } colors;
 #define loc_8 colors.a8
 #define loc_10 colors.a10
@@ -5700,32 +5768,7 @@ void fn_10_13ECC(void) {
         if ((s16)v26 != 9U) {
             v35 = (s16)((s16)v26 % 3 * 192 + 128);
             v36 = (s16)((s16)v26 / 3 * 106 + 132);
-            loc_14 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
-            loc_14.image = 0xA109;
-            loc_14.flags = 10;
-            loc_14.x = (f32)v35;
-            loc_14.y = (f32)v36;
-            loc_14.z = pool32(0x29C);
-            fn_1_50164(pool32(0x548), pool32(0x54C), pool32(0x4A0), pool32(0x3C0), &loc_14);
-            loc_14 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
-            loc_14.image = 0xA109;
-            loc_14.flags = 6;
-            loc_14.x = (f32)v35;
-            loc_14.y = (f32)v36 - pool32(0x388);
-            loc_14.z = pool32(0x550);
-            fn_1_51678(&loc_14, 0xA109, 68, 0, 8, 28);
-            fn_1_4F734(&loc_14);
-            loc_14 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
-            loc_14.image = 0xA109;
-            loc_14.flags = 14;
-            loc_14.x = (f32)v35;
-            v6 = (f32)v36;
-            v7 = pool32(0x388);
-            v7 = v6 + v7;
-            loc_14.y = v7;
-            loc_14.z = pool32(0x550);
-            fn_1_51678(&loc_14, 0xA109, 68, 64, 8, 28);
-            fn_1_4F734(&loc_14);
+            sel_draw_panel(v35, v36, 10, 180, 92);
             fn_1_51564(0, 0, 40, 64, 4, 2);
 
             loc_6C = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
@@ -6350,9 +6393,6 @@ void fn_10_1615C(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *arg0, s32 arg1) {
     s16 t;
     f32 fade;
     s32 active;
-    /* WARNING: compiler-diff device, not original code. Carried from main's fn_10_1615C
-     * (s64 cursor with no-op re-truncations). A plain s32 cursor takes r22, retail r29. */
-    s64 sx;
 
     fn_1_12EF80(lbl_10_bss_5568C, &loc_A, &loc_8);
     pkt = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
@@ -6671,10 +6711,13 @@ void fn_10_1615C(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *arg0, s32 arg1) {
             }
 
             if (loc_8 != -1) {
+                /* The frame's centre. Retail keeps only loc_8 * 82; that the four corners are offsets from a centre is
+                 * how F-Zero AX has them (disc GFZJ8P Rev C, fzD.sel.rel, 0x9001b1a0). The numbers are GX's. */
+                s32 cursorX = loc_8 * 82 + 113;
+                s32 cursorY = 329;
                 u8 *entry;
                 static const GXColor cursorColor = {0xFF, 0x00, 0xFF, 0x00};
 
-                sx = (u32)(loc_8 * 82);
                 entry = (u8 *)arg0 + arg0->unk_9E * 4;
                 if (*(s32 *)(entry + 0x100) == 6 && *(s32 *)(entry + 0x110) != 0) {
                     fade = 1.0f;
@@ -6685,26 +6728,22 @@ void fn_10_1615C(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *arg0, s32 arg1) {
                 pkt.image = 0x9F36;
                 pkt.alpha = fade;
                 pkt.z = 0.1f;
-                pkt.x = (s32)sx + 105;
-                pkt.y = 320.0f;
+                pkt.x = cursorX - 8;
+                pkt.y = cursorY - 9;
                 pkt.flags = 15;
                 fn_1_4F734(&pkt);
-                sx = (s32)sx;
-                pkt.x = (s32)sx + 121;
-                pkt.y = 320.0f;
+                pkt.x = cursorX + 8;
+                pkt.y = cursorY - 9;
                 pkt.flags = 0x8000D;
                 fn_1_4F734(&pkt);
-                sx = (s32)sx;
-                pkt.x = (s32)sx + 105;
-                pkt.y = 338.0f;
+                pkt.x = cursorX - 8;
+                pkt.y = cursorY + 9;
                 pkt.flags = 0x100007;
                 fn_1_4F734(&pkt);
-                sx = (s32)sx;
-                pkt.x = (s32)sx + 121;
-                pkt.y = 338.0f;
+                pkt.x = cursorX + 8;
+                pkt.y = cursorY + 9;
                 pkt.flags = 0x180005;
                 fn_1_4F734(&pkt);
-                sx = (s32)sx;
 
                 pkt = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
                 pkt.image = 0x9F37;
@@ -6712,23 +6751,20 @@ void fn_10_1615C(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *arg0, s32 arg1) {
                 pkt.color = cursorColor;
                 pkt.alpha = fade;
                 pkt.z = 0.6f;
-                pkt.x = (s32)sx + 105;
-                pkt.y = 320.0f;
+                pkt.x = cursorX - 8;
+                pkt.y = cursorY - 9;
                 pkt.flags = 15;
                 fn_1_4F734(&pkt);
-                sx = (s32)sx;
-                pkt.x = (s32)sx + 121;
-                pkt.y = 320.0f;
+                pkt.x = cursorX + 8;
+                pkt.y = cursorY - 9;
                 pkt.flags = 0x8000D;
                 fn_1_4F734(&pkt);
-                sx = (s32)sx;
-                pkt.x = (s32)sx + 105;
-                pkt.y = 338.0f;
+                pkt.x = cursorX - 8;
+                pkt.y = cursorY + 9;
                 pkt.flags = 0x100007;
                 fn_1_4F734(&pkt);
-                sx = (s32)sx;
-                pkt.x = (s32)sx + 121;
-                pkt.y = 338.0f;
+                pkt.x = cursorX + 8;
+                pkt.y = cursorY + 9;
                 pkt.flags = 0x180005;
                 fn_1_4F734(&pkt);
             }
@@ -8692,26 +8728,20 @@ void fn_10_1C2D8(struct Arg0 *arg0) {
 /* fzgx:end fn_10_1C2D8 */
 
 /* fzgx:begin fn_10_1D314 */
+/* The cursor locals follow F-Zero AX (disc GFZJ8P Rev C, fzD.sel.rel, 0x90027258), the little-optimized build of
+ * this function: the two halves share one column (x), one line (y) and one counter, the column is set once per half
+ * and the calls subtract from it, and b is reused for the line the two columns start from. The numbers are GX's. */
 void fn_10_1D314(struct fn_10_1D314_Arg0 *arg0) {
     char buf[256];
     FontDrawPacket sp;
-    /* WARNING: compiler-diff device, not original code (carried from main: union carrier for a; plain s32 a: 1044 words) */
-    union { s32 value; s32 copy; } horizontal;
-#define a horizontal.value
+    s32 a;
     s32 b;
-    s32 y;
-    s32 yb;
-    f32 dy;
-    s32 panel_index;
-    /* WARNING: compiler-diff device, not original code (carried from main: x = a before the two last loops and a = x inside them; without: 84 words) */
-    s32 x;
-    s32 n;
-    s32 k;
     s32 i;
+    s32 x;
+    s32 y;
 
-    panel_index = arg0->unk_0;
-    a = panel_index % 2 == 0 ? 0x4E : 0x142;
-    b = panel_index / 2 == 0 ? 0x45 : 0x10B;
+    a = arg0->unk_0 % 2 == 0 ? 0x4E : 0x142;
+    b = arg0->unk_0 / 2 == 0 ? 0x45 : 0x10B;
 
     sp = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     sp.image = 0x9E2B;
@@ -8825,14 +8855,14 @@ void fn_10_1D314(struct fn_10_1D314_Arg0 *arg0) {
         fn_1_4CE48((110.0f), (Obj_1_bss_4B9CC *)"\x82\xC6\x82\xC4\x82\xE0\x82\xA0\x82\xF1\x82\xE7\x82\xC1\x82\xAB\x81[\x83\x89\x83" "C\x83Z\x83\x93\x83X");
         fn_1_53FE4(&sp, 0);
 
-        y += (28.0f);
-        yb = y;
+        y += 28.0f;
+        b = y;
         fn_1_4955C((0.5f), (0.5f));
 
-        dy = (14.0f);
-        {
+        y = b;
+        x = a + 10;
         for (i = 0; i < 6; i++) {
-            fn_1_496FC((f32)(a + 0xA), (f32)y);
+            fn_1_496FC(x, y);
             fn_1_49590((0.5f));
             fn_1_495C8( (void *)(u32)(8));
             { GXColor s58 = {160, 255, 0, 255};
@@ -8843,25 +8873,19 @@ void fn_10_1D314(struct fn_10_1D314_Arg0 *arg0) {
             { GXColor s50 = {160, 255, 0, 255};
               fn_1_49514((const FontColor *)&s50); }
             fn_1_49590((1.0f));
-            y += dy;
+            y += 14.0f;
         }
-
-}
-
         fn_1_495C8( (void *)(u32)(8));
         if (lbl_801A66B4 == 5) {
-            y = yb;
-            y = (s32)((f32)y - (14.0f));
-            n = a + 0x66;
-            fn_1_496FC((f32)(n - 6), (f32)y);
+            y = b - 14.0f;
+            x = a + 0x66;
+            fn_1_496FC(x - 6, y);
             fn_1_4CF3C((70.0f), "%s",lbl_10_data_66E8[lbl_801A66B4]);
-            dy = (14.0f);
-            yb = (s32)((f32)y + dy);
-            {
-            for (k = 0; k < 6; k++) {
-                fn_1_496FC((f32)n, (f32)yb);
-                sprintf(buf,"%3d", arg0->unk_24[k]);
-                if (lbl_801A66B4 == 5 || arg0->unk_24[k] < 2) {
+            y += 14.0f;
+            for (i = 0; i < 6; i++) {
+                fn_1_496FC(x, y);
+                sprintf(buf,"%3d", arg0->unk_24[i]);
+                if (lbl_801A66B4 == 5 || arg0->unk_24[i] < 2) {
                     fn_1_495C8( (void *)(u32)(8));
                     { GXColor s4C = {160, 255, 0, 255};
                       fn_1_49514((const FontColor *)&s4C); }
@@ -8882,18 +8906,15 @@ void fn_10_1D314(struct fn_10_1D314_Arg0 *arg0) {
                       fn_1_49514((const FontColor *)&s38); }
                     fn_1_4CF3C((28.0f), "%ss",lbl_10_data_649C[lbl_801A66B4]);
                 }
-                yb += dy;
+                y += 14.0f;
             }
-}
-            n = a + 0xBC;
-            fn_1_496FC((f32)(n - 6), (f32)y);
+            y = b - 14.0f;
+            x = a + 0xBC;
+            fn_1_496FC(x - 6, y);
             fn_1_4CF3C((59.0f), "%s",lbl_10_data_63D0[lbl_801A66B4]);
-            dy = (14.0f);
-            yb = y;
-            yb += dy;
-            {
+            y += 14.0f;
             for (i = 0; i < 6; i++) {
-                fn_1_496FC((f32)n, (f32)yb);
+                fn_1_496FC(x, y);
                 if (arg0->unk_3C[i] == 0) {
                     sprintf(buf,"---", arg0->unk_3C[i]);
                 } else {
@@ -8908,20 +8929,16 @@ void fn_10_1D314(struct fn_10_1D314_Arg0 *arg0) {
                 { GXColor s2C = {160, 255, 0, 255};
                   fn_1_49514((const FontColor *)&s2C); }
                 fn_1_4CF3C((28.0f), "%s",lbl_10_data_64C0[lbl_801A66B4]);
-                yb = (s32)((f32)yb + dy);
+                y += 14.0f;
             }
-}
         } else {
-            yb = (s32)((f32)yb - (14.0f));
-            fn_1_496FC((f32)(a + 0x60), (f32)yb);
+            y = b - 14.0f;
+            x = a + 0x66;
+            fn_1_496FC(x - 6, y);
             fn_1_4CF3C((70.0f), "%s",lbl_10_data_66E8[lbl_801A66B4]);
-            dy = (14.0f);
-            y = (s32)((f32)yb + dy);
-            x = a;
-            {
+            y += 14.0f;
             for (i = 0; i < 6; i++) {
-                fn_1_496FC((f32)(a + 0x5E), (f32)y);
-                a = x;
+                fn_1_496FC(x - 8, y);
                 sprintf(buf,"%3d", arg0->unk_24[i]);
                 if (lbl_801A66B4 == 5 || arg0->unk_24[i] < 2) {
                     fn_1_495C8( (void *)(u32)(8));
@@ -8944,40 +8961,36 @@ void fn_10_1D314(struct fn_10_1D314_Arg0 *arg0) {
                       fn_1_49514((const FontColor *)&s14); }
                     fn_1_4CF3C((39.0f), "%ss",lbl_10_data_649C[lbl_801A66B4]);
                 }
-                y += dy;
+                y += 14.0f;
             }
-}
-            fn_1_496FC((f32)(a + 0xAE), (f32)yb);
+            y = b - 14.0f;
+            x = a + 0xBC;
+            fn_1_496FC(x - 14, y);
             fn_1_49590((0.5f));
             fn_1_4CF3C((66.0f), "%s",lbl_10_data_63D0[lbl_801A66B4]);
             fn_1_49590((1.0f));
-            dy = (14.0f);
-            yb += dy;
-            {
-            for (k = 0; k < 6; k++) {
-                fn_1_496FC((f32)(a + 0xAE), (f32)yb);
-                a = x;
-                if (arg0->unk_3C[k] == 0) {
-                    sprintf(buf,"---", arg0->unk_3C[k]);
+            y += 14.0f;
+            for (i = 0; i < 6; i++) {
+                fn_1_496FC(x - 14, y);
+                if (arg0->unk_3C[i] == 0) {
+                    sprintf(buf,"---", arg0->unk_3C[i]);
                 } else {
-                    sprintf(buf,"%2d", arg0->unk_3C[k]);
+                    sprintf(buf,"%2d", arg0->unk_3C[i]);
                 }
                 fn_1_495C8( (void *)(u32)(8));
                 { GXColor s10 = {160, 255, 0, 255};
                   fn_1_49514((const FontColor *)&s10); }
                 { GXColor sC = {255, 255, 255, 0};
                   fn_1_49514((const FontColor *)&sC); }
-                fn_1_4CF3C((24.0f), "%s%s", buf, fn_1_5417C(arg0->unk_3C[k]));
+                fn_1_4CF3C((24.0f), "%s%s", buf, fn_1_5417C(arg0->unk_3C[i]));
                 { GXColor s8 = {160, 255, 0, 255};
                   fn_1_49514((const FontColor *)&s8); }
                 fn_1_4CF3C((28.0f), "%s",lbl_10_data_64C0[lbl_801A66B4]);
-                yb = (s32)((f32)yb + dy);
+                y += 14.0f;
             }
-}
         }
     }
 }
-#undef a
 /* fzgx:end fn_10_1D314 */
 
 /* fzgx:begin fn_10_1E398 */

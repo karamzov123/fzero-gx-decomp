@@ -643,8 +643,8 @@ static inline SfdTimeSourceFn sftim_ReadTimeFn(SfdTimeSourceFn *sources, int ind
 }
 
 /* WARNING: compiler-diff device, not original code: with opt_common_subs on, and without the one-field
- * carrier callback and the expanded fn_12_2E714, the library pointer is in r27 and not in r31 (44 words;
- * 800 spellings tried). */
+ * carrier callback and the expanded fn_12_2E714, the library pointer is in r27 and not in r31 (45 words).
+ * A plain call of fn_12_2E714 with neither gives retail's instructions with only the registers different. */
 #pragma opt_common_subs off
 /* sftim_IsGetFrmTime */
 void fn_12_2DBD4(SfdHandle *handle, int value, int scale, int *ready, int adjustment) {

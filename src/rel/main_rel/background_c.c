@@ -10,7 +10,7 @@ extern void GXPeekARGB(u32, u32, u32 *);
 Obj_1_bss_6EA80_Target *lbl_1_bss_6EA80;
 void *lbl_1_bss_6EA84;
 
-f32 fn_1_9E14C(s32 count, BackgroundCurveKey *keys, f32 t) {
+f32 fn_1_9E14C(f32 t, s32 count, BackgroundCurveKey *keys) {
     return fn_1_9DDA8(count, keys, 0, t);
 }
 
@@ -18,7 +18,7 @@ f32 fn_1_9E170(s32 count, const BackgroundCurveKey *keys, s32 *cursor, f32 t) {
     return fn_1_9DFB8(count, keys, cursor, 0, t);
 }
 
-f32 fn_1_9E194(s32 count, BackgroundCurveKey *keys, f32 t) {
+f32 fn_1_9E194(f32 t, s32 count, BackgroundCurveKey *keys) {
     return fn_1_9DDA8(count, keys, 1, t);
 }
 

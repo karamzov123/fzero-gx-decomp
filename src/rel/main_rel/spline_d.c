@@ -76,24 +76,54 @@ Obj_1_bss_7F0C0 lbl_1_bss_7F0C0;
 u32 lbl_1_bss_84420;
 
 extern void OSReport(const char *msg, ...);
+extern s16 fn_1_F7B80(void);
+extern s32 fn_1_F7EDC(s16 value);
+extern s32 fn_1_F809C(s32 value);
+extern int fn_1_F8334(s16 value);
+extern s32 fn_1_F9028(s16 item);
+extern s32 fn_1_F9244(s16 item);
 
 #if VERSION != VERSION_JPN
-/* WARNING: compiler-diff device, not original code. Stub for a debug dump retail stripped from
-   USA and PAL (Japan has no such strings): it creates the unread format strings of .data 0x3E910..0x3E9B0 in retail order
-   (strip_allow.txt). */
-static void spline_d_stripped_0(char *car, s32 num, char *carShop, char *parts, char *partsShop,
-                                s32 course, s32 courseShop, s32 music, s32 musicShop, s32 ghost) {
-    OSReport("[Car   ]%s\n", car);
-    OSReport("Num %d\n", num);
-    OSReport("[C_Shop]%s\n", carShop);
-    OSReport("[Parts ]%s\n", parts);
-    OSReport("[P_Shop]%s\n", partsShop);
-    OSReport("[Course    ]%d\n", course);
-    OSReport("[CourseShop]%d\n", courseShop);
-    OSReport("[Music     ]%d\n", music);
-    OSReport("[Music Shop]%d\n", musicShop);
-    OSReport("[GhostShop%2d]%d\n", ghost, ghost);
-    OSReport("[Ghost    %2d]%d\n", ghost, ghost);
+/* REVIEW NOTE: this function is reconstructed. Nothing calls it and the linker strips it (strip_allow.txt).
+ * Evidence: its eleven format strings (.data 0x3E910..0x3E9B0 in USA and PAL; Japan does not have them). Their labels are
+ * the four kinds of shop item that fn_1_F9028 (bought) and fn_1_F9244 (on sale) tell apart, the cars and the custom parts.
+ * Inferred: the body and the name. Each value comes from the state that those functions read, "Num" under the cars is the
+ * count of fn_1_F7B80, the loop lengths are those of this file, and the 26 staff ghosts are items 16 to 41 of
+ * lbl_1_rodata_6E38. It takes the state by pointer, as fn_1_F85A0 does: a direct use here would put lbl_1_bss_7F0C0 ahead
+ * of lbl_1_bss_7F0A0 in .bss. */
+static void spline_print_shop_state(Obj_1_bss_7F0C0 *save) {
+    char bits[76];
+    s16 i;
+
+    for (i = 0; i < 41; i++) {
+        bits[i] = fn_1_F7BE4(i) ? '1' : '0';
+    }
+    bits[i] = 0;
+    OSReport("[Car   ]%s\n", bits);
+    OSReport("Num %d\n", fn_1_F7B80());
+    for (i = 0; i < 41; i++) {
+        bits[i] = fn_1_F7EDC(i) ? '1' : '0';
+    }
+    bits[i] = 0;
+    OSReport("[C_Shop]%s\n", bits);
+    for (i = 0; i < 75; i++) {
+        bits[i] = fn_1_F809C(i) ? '1' : '0';
+    }
+    bits[i] = 0;
+    OSReport("[Parts ]%s\n", bits);
+    for (i = 0; i < 75; i++) {
+        bits[i] = fn_1_F8334(i) ? '1' : '0';
+    }
+    bits[i] = 0;
+    OSReport("[P_Shop]%s\n", bits);
+    OSReport("[Course    ]%d\n", save->unk_4900);
+    OSReport("[CourseShop]%d\n", save->unk_4904);
+    OSReport("[Music     ]%d\n", save->unk_4914);
+    OSReport("[Music Shop]%d\n", save->unk_4910);
+    for (i = 0; i < 26; i++) {
+        OSReport("[GhostShop%2d]%d\n", i, fn_1_F9244(i + 16));
+        OSReport("[Ghost    %2d]%d\n", i, fn_1_F9028(i + 16));
+    }
 }
 #endif
 
@@ -299,10 +329,10 @@ s32 fn_1_F7BE4(s16 arg0) {
 }
 extern u64 __shl2i(u32, u32, s32);
 
-s16 fn_1_F7C48(s16 arg) {
+s32 fn_1_F7C48(s16 arg) {
     u64 mask = (u64)1 << arg;
     u64 bits = lbl_1_bss_7F0C0.unk_48;
-    s16 ret;
+    s32 ret;
 
     if (bits & mask) {
         ret = 1;
@@ -737,11 +767,11 @@ void fn_1_F8D5C(s16 index, fn_1_F9028_Element *dst) {
     loc_8 = lbl_1_rodata_6E38;
     fn_80008BA8(dst, &loc_8.elements[index], 10);
 }
-void fn_1_F8DC4(s16 index0, s16 index1, void *arg0) {
+char *fn_1_F8DC4(s16 index0, s16 index1, char *buffer) {
     struct Table table;
 
     table = lbl_1_rodata_6FF0;
-    strcpy(arg0, table.values[index0][index1]);
+    return strcpy(buffer, table.values[index0][index1]);
 }
 extern const char *lbl_1_data_2AB54[22];
 extern const char *lbl_1_data_2AA24[22];

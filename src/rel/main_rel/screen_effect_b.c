@@ -5,6 +5,7 @@
 #include "version.h"
 #include "dolphin/types.h"
 #include "rel/main_rel/globals.h"
+#include "rel/main_rel/background_curve.h"
 #include "rel/main_rel/screen_effect.h"
 #include "rel/main_rel/data/lbl_1_data_1DEF0.h"
 #include "rel/main_rel/car.h"
@@ -305,11 +306,6 @@ typedef struct {
     void *entries;
 } EffectTable;
 
-typedef struct fn_1_7AA50_Key {
-    u32 unk_0;
-    f32 time;
-    u8 pad_8[0xC];
-} fn_1_7AA50_Key;
 
 typedef struct fn_1_7AA50_Fx {
     u32 unk_0;
@@ -447,7 +443,6 @@ extern void lbl_8006D758(void);
 extern void lbl_8006DB74(void *);
 extern void lbl_8006E0C8(void *);
 extern void fn_1_7E8F4(void);
-extern f32 fn_1_9E14C(void *, u32, f32);
 extern void lbl_8006D7DC(void *);
 extern u32 lbl_1_bss_38460[21];
 extern u8 lbl_1_bss_384B4;
@@ -518,7 +513,6 @@ const ScreenFxEntry lbl_1_rodata_3278[5] = {
 };
 
 /* Owned .data and .bss for screen_effect_b.c */
-#pragma explicit_zero_data on
 Data_lbl_1_data_1DEF0 lbl_1_data_1DEF0 __attribute__((aligned(8))) = {
     (u8 *)"NON",
     (u8 *)"MASTER RECV",
@@ -566,28 +560,23 @@ Data_lbl_1_data_1DEF0 lbl_1_data_1DEF0 __attribute__((aligned(8))) = {
     (u8 *)"PAUSE",
     (u8 *)"ERROR"
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
 Obj_1_data_1DFA4 lbl_1_data_1DFA4 __attribute__((aligned(4))) = {
     0.0f,
     0x00000000U,
     -1,
     {0x00U, 0x00U}
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
 Obj_1_data_1DFB0 lbl_1_data_1DFB0 __attribute__((aligned(8))) = {
     30.0f,
     {0xC4U, 0xAEU, 0xB0U, 0x00U, 0x45U, 0x3FU, 0x9CU, 0xCDU, 0x45U, 0x26U, 0x47U, 0xD7U, 0xBEU, 0x2DU, 0x0EU, 0x56U, 0x42U, 0x03U, 0xA1U, 0xCBU, 0x44U, 0x56U, 0x2BU, 0x12U, 0x41U, 0xF0U, 0x00U, 0x00U, 0xC4U, 0xB5U, 0xA3U, 0x33U, 0x45U, 0x3FU, 0x9CU, 0xCDU, 0x45U, 0x23U, 0x96U, 0x3DU, 0xC2U, 0x5FU, 0x37U, 0x4CU, 0x42U, 0x03U, 0xA1U, 0xCBU, 0x44U, 0x4BU, 0x64U, 0xCDU, 0x41U, 0xF0U, 0x00U, 0x00U, 0xC4U, 0xAEU, 0xB0U, 0x00U, 0x45U, 0x3FU, 0x9CU, 0xCDU, 0x45U, 0x26U, 0x47U, 0xD7U, 0xBEU, 0x2DU, 0x0EU, 0x56U, 0x42U, 0x03U, 0xA1U, 0xCBU, 0x44U, 0x56U, 0x2BU, 0x12U, 0x41U, 0xF0U, 0x00U, 0x00U, 0xC4U, 0xE7U, 0x49U, 0x9AU, 0x45U, 0x26U, 0x55U, 0x9AU, 0x45U, 0x4EU, 0xD9U, 0x71U, 0x42U, 0xC9U, 0x6BU, 0x02U, 0xC3U, 0xD3U, 0xE6U, 0x66U, 0x43U, 0xADU, 0x55U, 0x81U, 0x41U, 0xF0U, 0x00U, 0x00U, 0xC4U, 0xAEU, 0xB0U, 0x00U, 0x45U, 0x3FU, 0x9CU, 0xCDU, 0x45U, 0x26U, 0x47U, 0xD7U, 0xBEU, 0x2DU, 0x0EU, 0x56U, 0x42U, 0x03U, 0xA1U, 0xCBU, 0x44U, 0x56U, 0x2BU, 0x12U, 0x41U, 0xF0U, 0x00U, 0x00U, 0x45U, 0x1BU, 0xF2U, 0x8FU, 0x45U, 0x48U, 0x12U, 0x3DU, 0x45U, 0x16U, 0xFAU, 0xE1U, 0xC3U, 0x45U, 0x70U, 0xA4U, 0x43U, 0x3CU, 0xAFU, 0xDFU, 0x42U, 0x76U, 0xA8U, 0xF6U, 0x41U, 0xF0U, 0x00U, 0x00U, 0xC4U, 0xAEU, 0xB0U, 0x00U, 0x45U, 0x3FU, 0x9CU, 0xCDU, 0x45U, 0x26U, 0x47U, 0xD7U, 0xBEU, 0x2DU, 0x0EU, 0x56U, 0x42U, 0x03U, 0xA1U, 0xCBU, 0x44U, 0x56U, 0x2BU, 0x12U, 0x42U, 0x24U, 0x00U, 0x00U, 0xC4U, 0x6CU, 0x6AU, 0xE1U, 0x45U, 0xAAU, 0x83U, 0x5CU, 0x45U, 0x32U, 0x15U, 0x9AU, 0x44U, 0x1EU, 0x65U, 0xF4U, 0xC3U, 0x08U, 0x3AU, 0xE1U, 0x44U, 0x39U, 0xAEU, 0x25U, 0x41U, 0xF0U, 0x00U, 0x00U, 0xC4U, 0xDFU, 0xC0U, 0x00U, 0x44U, 0xFCU, 0xBBU, 0x85U, 0xC5U, 0x25U, 0xFCU, 0xCDU, 0x44U, 0x10U, 0xC5U, 0xD3U, 0xC1U, 0xC5U, 0x26U, 0xE9U, 0xC3U, 0xEBU, 0xACU, 0xCDU, 0x41U, 0xF0U, 0x00U, 0x00U, 0x44U, 0x84U, 0x67U, 0x5CU, 0x46U, 0x0FU, 0xD2U, 0x85U, 0x44U, 0x80U, 0x94U, 0xCDU, 0x44U, 0x4FU, 0xA3U, 0xC7U, 0x41U, 0xBBU, 0x62U, 0x4EU, 0x44U, 0x5AU, 0xBDU, 0xB2U, 0x41U, 0xF0U, 0x00U, 0x00U, 0x44U, 0x09U, 0xDDU, 0x71U, 0x45U, 0x83U, 0x6DU, 0x85U, 0x45U, 0x2FU, 0xAFU, 0x0AU, 0x44U, 0x7CU, 0xAEU, 0xB8U, 0xC3U, 0x41U, 0x3AU, 0xE1U, 0x43U, 0x74U, 0xB4U, 0x7BU, 0x41U, 0xF0U, 0x00U, 0x00U, 0xC4U, 0x78U, 0x6BU, 0x85U, 0x45U, 0x4AU, 0xEDU, 0x48U, 0x44U, 0xF9U, 0x78U, 0xF6U, 0x43U, 0xAEU, 0x25U, 0xC3U, 0xC2U, 0xF9U, 0xA3U, 0xD7U, 0x43U, 0xFCU, 0xC3U, 0x75U, 0x41U, 0xF0U, 0x00U, 0x00U, 0xC4U, 0xAEU, 0xB0U, 0x00U, 0x45U, 0x3FU, 0x9CU, 0xCDU, 0x45U, 0x26U, 0x47U, 0xD7U, 0xBEU, 0x2DU, 0x0EU, 0x56U, 0x42U, 0x03U, 0xA1U, 0xCBU, 0x44U, 0x56U, 0x2BU, 0x12U, 0x41U, 0xF0U, 0x00U, 0x00U, 0x41U, 0xCDU, 0xCCU, 0xCDU, 0x45U, 0x7CU, 0x0CU, 0x00U, 0x45U, 0xB0U, 0xECU, 0x7BU, 0x44U, 0x78U, 0xF7U, 0x4CU, 0xC3U, 0x55U, 0x26U, 0x66U, 0x44U, 0x63U, 0xADU, 0x3FU, 0x41U, 0xF0U, 0x00U, 0x00U, 0x44U, 0x77U, 0x2CU, 0x9CU, 0x45U, 0x63U, 0xBFU, 0xAEU, 0x44U, 0xE4U, 0x96U, 0x66U, 0x44U, 0x14U, 0x9FU, 0x7DU, 0x42U, 0x9AU, 0x67U, 0xF0U, 0x44U, 0x30U, 0xECU, 0x29U, 0x41U, 0xF0U, 0x00U, 0x00U, 0x44U, 0xEEU, 0x28U, 0x52U, 0x45U, 0x8FU, 0x66U, 0x14U, 0x45U, 0xAEU, 0xB7U, 0x1FU, 0x44U, 0x51U, 0x31U, 0x06U, 0xC3U, 0x0EU, 0x38U, 0x52U, 0x44U, 0x93U, 0x10U, 0x00U, 0x41U, 0xF0U, 0x00U, 0x00U, 0x45U, 0x28U, 0x4BU, 0x5CU, 0x45U, 0x47U, 0x9BU, 0x5CU, 0x45U, 0x30U, 0x01U, 0x1FU, 0xC3U, 0xE5U, 0x55U, 0xC3U, 0x43U, 0xCEU, 0xFEU, 0x35U, 0x43U, 0x41U, 0x61U, 0x89U, 0x41U, 0xF0U, 0x00U, 0x00U, 0xC5U, 0x4EU, 0x16U, 0x66U, 0x45U, 0xF9U, 0x62U, 0xCDU, 0x45U, 0x28U, 0x26U, 0xB8U, 0xC4U, 0xDBU, 0x33U, 0x33U, 0x43U, 0x26U, 0xE1U, 0x06U, 0x43U, 0x6FU, 0xABU, 0x02U, 0x41U, 0xF0U, 0x00U, 0x00U, 0xC4U, 0xAEU, 0xB0U, 0x00U, 0x45U, 0x3FU, 0x9CU, 0xCDU, 0x45U, 0x26U, 0x47U, 0xD7U, 0xBEU, 0x2DU, 0x0EU, 0x56U, 0x42U, 0x03U, 0xA1U, 0xCBU, 0x44U, 0x56U, 0x2BU, 0x12U, 0x41U, 0xF0U, 0x00U, 0x00U, 0xC4U, 0xAEU, 0xB0U, 0x00U, 0x45U, 0x3FU, 0x9CU, 0xCDU, 0x45U, 0x26U, 0x47U, 0xD7U, 0xBEU, 0x2DU, 0x0EU, 0x56U, 0x42U, 0x03U, 0xA1U, 0xCBU, 0x44U, 0x56U, 0x2BU, 0x12U, 0x41U, 0xF0U, 0x00U, 0x00U, 0xC4U, 0xAEU, 0xB0U, 0x00U, 0x45U, 0x3FU, 0x9CU, 0xCDU, 0x45U, 0x26U, 0x47U, 0xD7U, 0xBEU, 0x2DU, 0x0EU, 0x56U, 0x42U, 0x03U, 0xA1U, 0xCBU, 0x44U, 0x56U, 0x2BU, 0x12U, 0x41U, 0xF0U, 0x00U, 0x00U, 0x45U, 0xDCU, 0x87U, 0x85U, 0x44U, 0xE0U, 0x0DU, 0x71U, 0xC5U, 0xE9U, 0xF1U, 0x9AU, 0x45U, 0x12U, 0x8BU, 0x85U, 0xC4U, 0xBFU, 0x93U, 0x33U, 0x43U, 0x2CU, 0x1EU, 0x77U, 0x41U, 0xF0U, 0x00U, 0x00U, 0xC4U, 0xAEU, 0xB0U, 0x00U, 0x45U, 0x3FU, 0x9CU, 0xCDU, 0x45U, 0x26U, 0x47U, 0xD7U, 0xBEU, 0x2DU, 0x0EU, 0x56U, 0x42U, 0x03U, 0xA1U, 0xCBU, 0x44U, 0x56U, 0x2BU, 0x12U, 0x41U, 0xF0U, 0x00U, 0x00U, 0xC4U, 0xAEU, 0xB0U, 0x00U, 0x45U, 0x3FU, 0x9CU, 0xCDU, 0x45U, 0x26U, 0x47U, 0xD7U, 0xBEU, 0x2DU, 0x0EU, 0x56U, 0x42U, 0x03U, 0xA1U, 0xCBU, 0x44U, 0x56U, 0x2BU, 0x12U, 0x41U, 0xF0U, 0x00U, 0x00U, 0x45U, 0x50U, 0xA2U, 0x8FU, 0x46U, 0x5CU, 0xADU, 0x9AU, 0x44U, 0x7EU, 0x03U, 0xD7U, 0x44U, 0x81U, 0x43U, 0xD7U, 0x43U, 0x9FU, 0xE2U, 0x2DU, 0xC5U, 0x05U, 0xABU, 0x33U, 0x41U, 0xF0U, 0x00U, 0x00U, 0x44U, 0xAEU, 0x7EU, 0xB8U, 0x45U, 0xD5U, 0x59U, 0x85U, 0xC2U, 0xCDU, 0x1EU, 0xB8U, 0x44U, 0xAEU, 0x7EU, 0xB8U, 0xC2U, 0x31U, 0x46U, 0xA8U, 0xC2U, 0xCDU, 0x1EU, 0xB8U, 0x41U, 0xF0U, 0x00U, 0x00U, 0xC3U, 0x66U, 0x68U, 0xF6U, 0x45U, 0xA9U, 0xE4U, 0xA4U, 0x44U, 0xC8U, 0x25U, 0x1FU, 0xC4U, 0x08U, 0x6AU, 0x3DU, 0xC2U, 0xACU, 0xAEU, 0x98U, 0x44U, 0x3FU, 0xE0U, 0xA4U, 0x41U, 0xF0U, 0x00U, 0x00U, 0x45U, 0x48U, 0x9DU, 0xECU, 0x45U, 0xE7U, 0xB5U, 0xD7U, 0x45U, 0x7EU, 0xA3U, 0x5CU, 0x42U, 0x4BU, 0x61U, 0x48U, 0xC4U, 0x20U, 0x83U, 0x33U, 0x44U, 0xA1U, 0x35U, 0x1FU, 0x41U, 0xF0U, 0x00U, 0x00U, 0xC3U, 0x23U, 0xB5U, 0xC3U, 0x45U, 0x56U, 0xCBU, 0x85U, 0xC4U, 0x46U, 0x5EU, 0xB8U, 0x43U, 0xF2U, 0x4DU, 0xD3U, 0x42U, 0xC6U, 0xE8U, 0xF6U, 0x43U, 0x82U, 0x16U, 0xC9U, 0x41U, 0xF0U, 0x00U, 0x00U, 0x45U, 0x10U, 0x1DU, 0xC3U, 0x45U, 0x53U, 0x9FU, 0x33U, 0xC5U, 0x14U, 0x98U, 0x00U, 0xC4U, 0x7EU, 0x20U, 0x00U, 0xC4U, 0x04U, 0x05U, 0x1FU, 0xC3U, 0x1CU, 0xD7U, 0x0AU, 0x41U, 0xF0U, 0x00U, 0x00U, 0xC4U, 0xAEU, 0xB0U, 0x00U, 0x45U, 0x3FU, 0x9CU, 0xCDU, 0x45U, 0x26U, 0x47U, 0xD7U, 0xBEU, 0x2DU, 0x0EU, 0x56U, 0x42U, 0x03U, 0xA1U, 0xCBU, 0x44U, 0x56U, 0x2BU, 0x12U, 0x41U, 0xF0U, 0x00U, 0x00U, 0x44U, 0x46U, 0xD1U, 0x89U, 0x45U, 0x82U, 0xE0U, 0x14U, 0x44U, 0x4EU, 0xAFU, 0x6DU, 0x43U, 0x00U, 0x77U, 0x8DU, 0xC1U, 0xD5U, 0x56U, 0x04U, 0x42U, 0xC6U, 0x94U, 0x7BU, 0x41U, 0xF0U, 0x00U, 0x00U, 0xC4U, 0x8CU, 0x56U, 0x66U, 0x45U, 0x11U, 0x82U, 0x3DU, 0x45U, 0x8DU, 0xCDU, 0xAEU, 0x42U, 0xDCU, 0xCBU, 0xC7U, 0x42U, 0xD1U, 0x29U, 0xFCU, 0x43U, 0xFFU, 0x7FU, 0x7DU, 0x41U, 0xF0U, 0x00U, 0x00U, 0xC4U, 0xB2U, 0x20U, 0x00U, 0x45U, 0xBEU, 0xE8U, 0xA4U, 0x45U, 0x31U, 0xF5U, 0x71U, 0x43U, 0x5AU, 0x49U, 0x37U, 0xC0U, 0xFBU, 0x33U, 0x33U, 0x44U, 0x19U, 0x0AU, 0x1DU, 0x41U, 0xF0U, 0x00U, 0x00U, 0xC4U, 0xECU, 0xC6U, 0x66U, 0x45U, 0xCAU, 0xABU, 0xAEU, 0x45U, 0xA9U, 0xA9U, 0x48U, 0x43U, 0x4BU, 0xD6U, 0x46U, 0x42U, 0xE9U, 0x99U, 0x9AU, 0x44U, 0x52U, 0x28U, 0x00U, 0x42U, 0x48U, 0x00U, 0x00U, 0xC3U, 0x24U, 0x0FU, 0x5CU, 0x45U, 0x5FU, 0xB9U, 0x9AU, 0x44U, 0xDFU, 0x8FU, 0x0AU, 0x44U, 0x3DU, 0xDDU, 0x2FU, 0xC2U, 0xAEU, 0xCCU, 0x4AU, 0x43U, 0x6BU, 0xABU, 0x44U, 0x41U, 0xF0U, 0x00U, 0x00U, 0x43U, 0xD6U, 0xE0U, 0x00U, 0x45U, 0x92U, 0x4DU, 0x9AU, 0x44U, 0x2BU, 0x53U, 0x33U, 0xC3U, 0xBDU, 0x4CU, 0xCDU, 0x43U, 0x65U, 0xADU, 0xD3U, 0xC2U, 0x5CU, 0x06U, 0x25U, 0x41U, 0xF0U, 0x00U, 0x00U, 0x43U, 0xD6U, 0xE0U, 0x00U, 0x45U, 0x92U, 0x4DU, 0x9AU, 0x44U, 0x2BU, 0x53U, 0x33U, 0xC3U, 0xBDU, 0x4CU, 0xCDU, 0x43U, 0x65U, 0xADU, 0xD3U, 0xC2U, 0x5CU, 0x06U, 0x25U, 0x41U, 0xF0U, 0x00U, 0x00U, 0xC4U, 0x85U, 0x59U, 0x9AU, 0x46U, 0x5FU, 0x59U, 0x33U, 0xC5U, 0x7DU, 0xF3U, 0x33U, 0xC4U, 0x94U, 0x76U, 0x66U, 0xC2U, 0x8AU, 0xE5U, 0x60U, 0xC5U, 0x81U, 0x67U, 0x33U, 0x41U, 0xF0U, 0x00U, 0x00U, 0x44U, 0x07U, 0xD0U, 0xA4U, 0x45U, 0xCAU, 0x09U, 0x1FU, 0x44U, 0x12U, 0xD7U, 0xCFU, 0x43U, 0xFBU, 0xC6U, 0x25U, 0xC2U, 0xC1U, 0x56U, 0x87U, 0x44U, 0x05U, 0xC8U, 0x83U, 0x41U, 0xF0U, 0x00U, 0x00U, 0x45U, 0x81U, 0x71U, 0x1FU, 0x46U, 0x83U, 0x0DU, 0x9AU, 0xC5U, 0x3AU, 0x13U, 0x33U, 0x45U, 0x81U, 0x71U, 0x1FU, 0x43U, 0x0CU, 0xD4U, 0x7BU, 0xC5U, 0x3AU, 0x13U, 0x33U, 0x42U, 0x70U, 0x00U, 0x00U, 0x43U, 0xA3U, 0x48U, 0x31U, 0x46U, 0x87U, 0x89U, 0x9AU, 0xC5U, 0xBBU, 0x43U, 0x33U, 0x43U, 0xA3U, 0x48U, 0x31U, 0xC1U, 0x20U, 0x00U, 0x00U, 0xC5U, 0xBBU, 0x43U, 0x33U, 0x41U, 0xF0U, 0x00U, 0x00U, 0x44U, 0x91U, 0x02U, 0x3DU, 0x46U, 0x60U, 0xA1U, 0x33U, 0xC5U, 0x4CU, 0xE9U, 0x9AU, 0x44U, 0x91U, 0x02U, 0x3DU, 0x43U, 0xF1U, 0x72U, 0xF2U, 0xC5U, 0x4CU, 0xE9U, 0x9AU, 0x41U, 0xF0U, 0x00U, 0x00U, 0x43U, 0x19U, 0x3BU, 0xA6U, 0x45U, 0x71U, 0xB4U, 0x00U, 0x45U, 0x63U, 0x73U, 0x85U, 0x44U, 0x15U, 0xF2U, 0x7FU, 0xC3U, 0x16U, 0x70U, 0xA4U, 0x44U, 0x67U, 0xC4U, 0xDDU, 0x41U, 0xF0U, 0x00U, 0x00U, 0x45U, 0x2EU, 0x5AU, 0xE1U, 0x45U, 0x6CU, 0xEDU, 0x9AU, 0x44U, 0xB3U, 0xF0U, 0x52U, 0x44U, 0x93U, 0xC5U, 0x71U, 0xC3U, 0x65U, 0x02U, 0x8FU, 0xC3U, 0x4FU, 0xBAU, 0xE1U, 0x41U, 0xF0U, 0x00U, 0x00U, 0x45U, 0x27U, 0xDEU, 0x8FU, 0x45U, 0x5FU, 0xCCU, 0x00U, 0xC5U, 0x1AU, 0x91U, 0x9AU, 0x44U, 0x58U, 0x16U, 0x14U, 0xC1U, 0xC2U, 0x39U, 0x58U, 0xC4U, 0x40U, 0xD0U, 0xA4U}
 };
-#pragma explicit_zero_data reset
 
 static char str_grid[8] = "GRID";
 
-static u8 s_bss_6D600 __attribute__((aligned(32)));
-static u8 s_bss_6D601;
+static u8 s_bss_6D600 __attribute__((aligned(32))) = 0;
+static u8 s_bss_6D601 = 0;
 ScreenFx lbl_1_bss_6D620[4] __attribute__((aligned(32)));
 static ScreenFx lbl_1_bss_6D680[4];
 static ScreenFx lbl_1_bss_6D6E0[4];
@@ -602,31 +591,6 @@ static s32 lbl_1_bss_6D798;
 static u32 lbl_1_bss_6D79C;
 static u32 lbl_1_bss_6D7A0;
 static u32 lbl_1_bss_6D7A4;
-
-#pragma section code_type ".fzgxpool"
-static void screen_effect_b_bss_order(void) {
-    volatile u8 s; /* fzgx-allow: S2 layout primer sink */
-    s = s_bss_6D600;
-    s = s_bss_6D601;
-    s = *(u8 *)&lbl_1_bss_6D620;
-    s = *(u8 *)&lbl_1_bss_6D680;
-    s = *(u8 *)&lbl_1_bss_6D6E0;
-    s = *(u8 *)&lbl_1_bss_6D740;
-    s = *(u8 *)&lbl_1_bss_6D758;
-    s = *(u8 *)&lbl_1_bss_6D770;
-    s = *(u8 *)&lbl_1_bss_6D774;
-    s = *(u8 *)&s_bss_6D778;
-    s = *(u8 *)&lbl_1_bss_6D77C;
-    s = *(u8 *)&lbl_1_bss_6D78C;
-    s = *(u8 *)&lbl_1_bss_6D798;
-    s = *(u8 *)&lbl_1_bss_6D79C;
-    s = *(u8 *)&lbl_1_bss_6D7A0;
-    s = *(u8 *)&lbl_1_bss_6D7A4;
-}
-#pragma section code_type ".text"
-
-
-
 
 
 /* begin game/main_rel/car_types.h (deltawave784/fzgx, CC0) */
@@ -957,7 +921,6 @@ void fn_1_78EBC(void) {
     u8 *v18;
     Obj_1_data_2A7E0 *v2;
     u32 v14;
-    struct { u32 value; } v19;
     f32 v6,v16,v20;
     if(lbl_1_data_1DFA4.unk_8 != -1) {
         v0=&lbl_1_bss_3BE0;
@@ -997,8 +960,8 @@ void fn_1_78EBC(void) {
                 }
                 v18=*(u8 **)(((u8 *)(*v0)->unk_1C + 216) + v4*1200);
                 lbl_8006DAEC();
-                v19.value=0;
-                while(v19.value < ((Rec_D4 *)(*v0)->unk_1C)[v4].count) {
+                v11=0;
+                while(v11 < ((Rec_D4 *)(*v0)->unk_1C)[v4].count) {
                     lbl_8006DBE4();
                     lbl_8006E0A4((u32)(v18+4));
                     mathutil_mtxA_rotate_z(*(s16 *)(v18+20));
@@ -1010,7 +973,7 @@ void fn_1_78EBC(void) {
                     fn_1_55FC4(v20);
                     {u32 v8=fn_1_79C88(*(EffectManager **)v18, 0, 0, v20);
                     if(v8) fn_1_5575C((Sig_fn_1_5575C_Fn1_5575CObject *)v8);}
-                    v19.value++; v18+=36;
+                    v11++; v18+=36;
                 }
                 lbl_8006DC20();
                 v4++; v3+=160; v1+=1200;
@@ -1047,40 +1010,29 @@ void fn_1_79100(void) {
     lbl_1_data_1DFA4.unk_8 = -1;
 }
 
-#pragma opt_common_subs off
-/* Finds the entry whose name has the C??_MAP form. */
-static inline void screen_effect_find_map(AvModelArchive *table) {
+/* Finds the model whose name has the C??_MAP form. */
+static inline void screen_effect_find_map(AvModelArchive *models) {
     s32 i;
+    const u8 *name;
+    AvModelEntry *entries;
 
-    for (i = 0; i < (s32)table->count; i++) {
-        const u8 *name = (const u8 *)table->entries[i].name;
-        if (name[0] == 'C' &&
-            name[3] == '_' &&
-            name[4] == 'M' &&
-            name[5] == 'A' &&
-            name[6] == 'P' &&
+    for (i = 0; i < (s32)models->count; i++) {
+        entries = models->entries;
+        name = (const u8 *)entries[i].name;
+        if (name[0] == 'C' && name[3] == '_' && name[4] == 'M' && name[5] == 'A' && name[6] == 'P' &&
             name[7] == '\0') {
-            s_bss_6D778 = (Obj_1_bss_6D778_At0 *)table->entries[i].model;
+            s_bss_6D778 = (Obj_1_bss_6D778_At0 *)entries[i].model;
             return;
         }
     }
 }
 
 void fn_1_791B0(void) {
-    AvModelArchive *table;
-
     s_bss_6D778 = 0;
-    if (lbl_1_data_1DFA4.unk_8 < 0) {
-        return;
+    if (lbl_1_data_1DFA4.unk_8 >= 0 && lbl_1_bss_6D774 != 0) {
+        screen_effect_find_map(lbl_1_bss_6D774);
     }
-
-    table = lbl_1_bss_6D774;
-    if (table == 0) {
-        return;
-    }
-    screen_effect_find_map(table);
 }
-#pragma opt_common_subs reset
 
 
 
@@ -1094,7 +1046,6 @@ typedef struct fn_1_7926C_Entry {
 
 
 void fn_1_7926C(s32 arg0) {
-    f32 fzgx_live;
     FontDrawPacket packet;
     FontDrawPacket packet2;
     u32 texture;
@@ -1187,8 +1138,7 @@ void fn_1_7926C(s32 arg0) {
     entry = &((fn_1_7926C_Entry *)&lbl_1_data_1DFB0)[idx];
     fn_8006F120((Vec3 *)entry->unk_4, (Vec3 *)entry->unk_10);
     fn_8006F774(width * packet.scale_x, height * packet.scale_y);
-    fzgx_live = entry->unk_0;
-    fn_1_D07E0(fzgx_live, x, y);
+    fn_1_D07E0(entry->unk_0, x, y);
     fn_8006F774(640.0f, 480.0f);
 }
 
@@ -1208,7 +1158,6 @@ void fn_1_79654(void) {
     u8 mode;
     u32 i;
     s8 state;
-    struct { s32 value; } flag;
 
     if ((lbl_1_bss_960 == 2 || lbl_1_bss_960 == 9) && s_bss_6D778 != 0) {
         mode = 0;
@@ -1230,11 +1179,7 @@ void fn_1_79654(void) {
             GXGetScissor(&a, &b, &c, &d);
             GXGetProjectionv(vp);
             fn_1_550A8();
-            flag.value = 1;
-            if (!((u8)(mode - 3) <= 1)) {
-                flag.value = 0;
-            }
-            fn_1_7926C(flag.value);
+            fn_1_7926C(mode == 3 || mode == 4);
             fn_1_550E0();
             fn_80072270(vp);
             fn_80074188(a, b, c, d);
@@ -1268,10 +1213,9 @@ void fn_1_79810(void) {
     ScreenEffectSource *src;
     s32 i;
 
-    i = 0;
     dst = *(Obj_1_bss_3BE4 **)&lbl_1_bss_3BE4;
     src = (ScreenEffectSource *)lbl_1_bss_3BE0->unk_1C;
-    while (i < (s32)lbl_1_bss_3BE0->unk_18) {
+    for (i = 0; i < (s32)lbl_1_bss_3BE0->unk_18; i++, src = (ScreenEffectSource *)((u8 *)src + 0x4b0), dst++) {
         source_flags = dst->unk_9C;
         fn_80008BEC(dst, 0, 0xa0);
         dst->unk_9C = source_flags;
@@ -1294,11 +1238,7 @@ void fn_1_79810(void) {
         if (src->unk_F4 != 0) {
             dst->unk_98 = *(f32 *)((u8 *)src->unk_F4 + 0xc);
         }
-        source_flags = src->unk_104;
-        dst->unk_0 |= source_flags;
-        i++;
-        src = (ScreenEffectSource *)((u8 *)src + 0x4b0);
-        dst = (Obj_1_bss_3BE4 *)((u8 *)dst + 0xa0);
+        dst->unk_0 |= src->unk_104;
     }
 }
 
@@ -1400,7 +1340,6 @@ typedef struct {
 
 static inline f32 fn_1_79C88_operand(f32 left, f32 right) { return left * right; }
 s32 fn_1_79C88(EffectManager *manager, u32 *out, s32 reverse, f32 value) {
-    void * fzgx_live;
     EffectData *data;
     f32 *rodata = (((f32 *)&lbl_1_rodata_3278));
     EffectNode *node;
@@ -1467,8 +1406,7 @@ s32 fn_1_79C88(EffectManager *manager, u32 *out, s32 reverse, f32 value) {
         if (out != 0) {
             *out = node->type;
         }
-        fzgx_live = node->resource;
-        return (s32)fzgx_live;
+        return (s32)node->resource;
     }
     if (out != 0) {
         *out = 0;
@@ -1805,14 +1743,9 @@ void *fn_1_7A67C(EffectTable *table) {
 }
 
 
-typedef struct fn_1_7A6B4_Curve {
-    void *keys;
-    u32 count;
-} fn_1_7A6B4_Curve;
-
 typedef struct fn_1_7A6B4_Anim {
-    fn_1_7A6B4_Curve rot[3];
-    fn_1_7A6B4_Curve pos[3];
+    BackgroundCurve rot[3];
+    BackgroundCurve pos[3];
 } fn_1_7A6B4_Anim;
 
 typedef struct fn_1_7A6B4_Source {
@@ -1858,29 +1791,29 @@ void fn_1_7A6B4(void) {
                 t += src->start;
             }
             t /= 60.0f;
-            if (anim->rot[0].count != 0) {
+            if (anim->rot[0].keys != 0) {
                 dst->unk_26 = dst->unk_20;
-                dst->unk_20 = 182.044449f * fn_1_9E14C(anim->rot[0].keys, anim->rot[0].count, t);
+                dst->unk_20 = 182.044449f * fn_1_9E14C(t, anim->rot[0].count, anim->rot[0].keys);
             }
-            if (anim->rot[1].count != 0) {
+            if (anim->rot[1].keys != 0) {
                 dst->unk_28 = dst->unk_22;
-                dst->unk_22 = 182.044449f * fn_1_9E14C(anim->rot[1].keys, anim->rot[1].count, t);
+                dst->unk_22 = 182.044449f * fn_1_9E14C(t, anim->rot[1].count, anim->rot[1].keys);
             }
-            if (anim->rot[2].count != 0) {
+            if (anim->rot[2].keys != 0) {
                 dst->unk_2A = dst->unk_24;
-                dst->unk_24 = 182.044449f * fn_1_9E14C(anim->rot[2].keys, anim->rot[2].count, t);
+                dst->unk_24 = 182.044449f * fn_1_9E14C(t, anim->rot[2].count, anim->rot[2].keys);
             }
-            if (anim->pos[0].count != 0) {
+            if (anim->pos[0].keys != 0) {
                 dst->unk_14 = dst->unk_8 - src->base_x;
-                dst->unk_8 = fn_1_9E14C(anim->pos[0].keys, anim->pos[0].count, t);
+                dst->unk_8 = fn_1_9E14C(t, anim->pos[0].count, anim->pos[0].keys);
             }
-            if (anim->pos[1].count != 0) {
+            if (anim->pos[1].keys != 0) {
                 dst->unk_18 = dst->unk_C - src->base_y;
-                dst->unk_C = fn_1_9E14C(anim->pos[1].keys, anim->pos[1].count, t);
+                dst->unk_C = fn_1_9E14C(t, anim->pos[1].count, anim->pos[1].keys);
             }
-            if (anim->pos[2].count != 0) {
+            if (anim->pos[2].keys != 0) {
                 dst->unk_1C = dst->unk_10 - src->base_z;
-                dst->unk_10 = fn_1_9E14C(anim->pos[2].keys, anim->pos[2].count, t);
+                dst->unk_10 = fn_1_9E14C(t, anim->pos[2].count, anim->pos[2].keys);
             }
             lbl_8006D7DC(&dst->unk_8);
             mathutil_mtxA_rotate_z(dst->unk_24);
@@ -1943,21 +1876,17 @@ void fn_1_7A9B8(void) {
 
 
 
-typedef struct fn_1_7AA50_Curve {
-    u32 count;
-    fn_1_7AA50_Key *keys;
-} fn_1_7AA50_Curve;
 
 
 
 void fn_1_7AA50(f32 time) {
-    fn_1_7AA50_Curve *c;
+    BackgroundCurve *c;
     f32 hi;
     f32 lo;
     f32 t;
     f32 len;
 
-    c = (fn_1_7AA50_Curve *)lbl_1_bss_3BE0->unk_80;
+    c = (BackgroundCurve *)lbl_1_bss_3BE0->unk_80;
     lo = lbl_1_data_4;
     hi = 0.0f;
     if (lo > c[0].keys[0].time) {
@@ -1997,11 +1926,11 @@ void fn_1_7AA50(f32 time) {
     t -= (len * fpscr_floor(t / len));
     t += lo;
     t /= 60.0f;
-    lbl_1_bss_6D758.unk_4 = fn_1_9E14C((void *)c[0].count, (s32)c[0].keys, t);
-    lbl_1_bss_6D758.unk_8 = fn_1_9E14C((void *)c[1].count, (s32)c[1].keys, t);
-    lbl_1_bss_6D758.unk_C = 255.0f * fn_1_9E14C((void *)c[2].count, (s32)c[2].keys, t);
-    lbl_1_bss_6D758.unk_D = 255.0f * fn_1_9E14C((void *)c[3].count, (s32)c[3].keys, t);
-    lbl_1_bss_6D758.unk_E = 255.0f * fn_1_9E14C((void *)c[4].count, (s32)c[4].keys, t);
+    lbl_1_bss_6D758.unk_4 = fn_1_9E14C(t, c[0].count, c[0].keys);
+    lbl_1_bss_6D758.unk_8 = fn_1_9E14C(t, c[1].count, c[1].keys);
+    lbl_1_bss_6D758.unk_C = 255.0f * fn_1_9E14C(t, c[2].count, c[2].keys);
+    lbl_1_bss_6D758.unk_D = 255.0f * fn_1_9E14C(t, c[3].count, c[3].keys);
+    lbl_1_bss_6D758.unk_E = 255.0f * fn_1_9E14C(t, c[4].count, c[4].keys);
 }
 
 
@@ -2188,41 +2117,9 @@ typedef struct {
     s32 texture_size;
     u32 map_size;
 } LoadState;
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    s16 rx;
-    s16 ry;
-    s16 rz;
-    u8 pad12[6];
-    f32 ox;
-    f32 oy;
-    f32 oz;
-    u8 pad24[0xD0];
-    struct { u8 pad0[12]; f32 value; } *extra;
-    u8 padF8[12];
-    u32 flags;
-    u8 pad108[0x3A8];
-} CourseItem;
 
 
-static inline void fn_1_7ACDC_find_map(AvModelArchive *maps) {
-    s32 off;
-    s32 i;
-    const u8 *name;
-    AvModelEntry *entries;
-    for (i = 0, off = 0; i < (s32)maps->count; off += sizeof(AvModelEntry), i++) {
-        entries = maps->entries;
-        name = (const u8 *)((AvModelEntry *)((u8 *)entries + off))->name;
-        if (name[0] == 'C' && name[3] == '_' && name[4] == 'M' &&
-            name[5] == 'A' && name[6] == 'P' && name[7] == 0) {
-            s_bss_6D778 = (Obj_1_bss_6D778_At0 *)entries[i].model;
-            return;
-        }
-    }
-}
-static inline void fn_1_7B2E8_bounds(void) {
+static void fn_1_7B2E8_bounds(void) {
     f32 sum[3] = {0.0f, 0.0f, 0.0f};
     s32 i;
     s32 count;
@@ -2247,51 +2144,26 @@ static inline void fn_1_7B2E8_bounds(void) {
     lbl_1_bss_6D78C[2] = radius;
 }
 
-#pragma opt_propagation off
-void fn_1_7ACDC(u32 course)
-{
-    s32 i;
-    Obj_1_bss_3BE4 *dest;
-    Obj_1_data_1DFA4 *control = &lbl_1_data_1DFA4;
-    AvModelArchive *maps;
-    u32 saved;
+void fn_1_7ACDC(u32 course) {
     LoadArgs args = {0};
     char texture_file[32];
     char file[32];
 
-    {
-    u32 course_local = course;
-    if (control->unk_8 != course_local) {
-        fn_1_9A864();
+    if (lbl_1_data_1DFA4.unk_8 != course) {
+        fn_1_79100();
         if (!fn_1_7B074()) {
-            if (lbl_1_bss_6D770 || lbl_1_bss_6D774) {
-                fn_8006FDEC();
-            }
-            if (lbl_1_bss_6D770) {
-                fn_80071718(lbl_1_bss_6D770);
-                lbl_1_bss_6D770 = 0;
-            }
-            if (lbl_1_bss_6D774) {
-                fn_800711A8(lbl_1_bss_6D774);
-                lbl_1_bss_6D774 = 0;
-            }
-        }
-        fn_1_14CB4();
-        fn_1_FA84();
-        control->unk_8 = -1;
-        if (!fn_1_7B074()) {
-            sprintf(texture_file, "%sst%02d.tpl.lz", "stage/", course_local);
-            sprintf(file, "%sst%02d.gma.lz", "stage/", course_local);
+            sprintf(texture_file, "%sst%02d.tpl.lz", "stage/", course);
+            sprintf(file, "%sst%02d.gma.lz", "stage/", course);
             lbl_1_bss_6D770 = fn_1_D3A4C(texture_file);
             lbl_1_bss_6D798 = fn_80077D40();
             lbl_1_bss_6D774 = fn_1_D3768(file, lbl_1_bss_6D770);
             lbl_1_bss_6D79C = fn_80077BD4();
         }
-        fn_1_13B98(course_local, 1);
+        fn_1_13B98(course, 1);
         fn_1_F6A8();
     }
     if (!s_bss_6D601) {
-        fn_1_9AABC(course_local);
+        fn_1_9AABC(course);
     }
     args.a = &lbl_1_bss_6D774;
     args.b = &lbl_1_bss_38460[2];
@@ -2299,50 +2171,14 @@ void fn_1_7ACDC(u32 course)
         args.c = &lbl_1_bss_384B4;
     }
     fn_1_1384C(&args);
-    i = 0;
-    control->unk_8 = course_local;
-    }
-    {
-    Obj_1_bss_3BE4 **dest_base = (Obj_1_bss_3BE4 **)&lbl_1_bss_3BE4;
-    CourseItem *source;
-    s_bss_6D601 = i;
-    source = (CourseItem *)lbl_1_bss_3BE0->unk_1C;
-    dest = *dest_base;
-    for (; i < (s32)lbl_1_bss_3BE0->unk_18; i++, source++, dest++) {
-        saved = dest->unk_9C;
-        fn_80008BEC(dest, 0, 0xA0);
-        dest->unk_9C = saved;
-        dest->unk_8 = source->x;
-        dest->unk_C = source->y;
-        dest->unk_10 = source->z;
-        dest->unk_14 = source->x - source->ox;
-        dest->unk_18 = source->y - source->oy;
-        dest->unk_1C = source->z - source->oz;
-        dest->unk_20 = source->rx;
-        dest->unk_22 = source->ry;
-        dest->unk_24 = source->rz;
-        dest->unk_26 = source->rx;
-        dest->unk_28 = source->ry;
-        dest->unk_2A = source->rz;
-        lbl_8006D758();
-        lbl_8006DB74(dest->pad_2C);
-        lbl_8006E0C8(&source->ox);
-        lbl_8006DB74(dest->pad_2C + 0x30);
-        if (source->extra) {
-            dest->unk_98 = source->extra->value;
-        }
-        dest->unk_0 |= source->flags;
-    }
-    }
+    lbl_1_data_1DFA4.unk_8 = course;
+    s_bss_6D601 = 0;
+    fn_1_79810();
     fn_1_79948();
-    s_bss_6D778 = 0;
-    if (control->unk_8 >= 0 && (maps = lbl_1_bss_6D774) != 0) {
-        fn_1_7ACDC_find_map(maps);
-    }
+    fn_1_791B0();
     fn_1_9A1E8();
     lbl_1_data_1DFA4.unk_4 = 0;
 }
-#pragma opt_propagation reset
 
 
 
@@ -2505,26 +2341,6 @@ typedef struct fn_1_7B558_Camera {
 
 
 
-/* Shared literal pool primer: screen_effect.c pools its literals behind one
-   base (lbl_1_rodata_3278 here). These dummy functions, in a section the link
-   ignores, reference the pooled literals in retail address order. */
-
-#pragma section code_type ".fzgxpool"
-static const u32 screen_effect_b_zero4[4] = {0, 0, 0, 0};
-static void screen_effect_b_rodata_ec(void) {
-    const u32 *volatile p; /* fzgx-allow: S2 layout primer sink */
-    volatile f32 s; /* fzgx-allow: S2 layout primer sink */
-    GXColor col = {0x00, 0x40, 0x3A, 0xFF};
-    p = screen_effect_b_zero4;
-    s = (f32)col.r;
-    s = 63.0f;
-    s = 0.99607843f;
-    s = 0.8f;
-    s = 0.9411765f;
-    s = 0.9f;
-}
-#pragma section code_type ".text"
-
 static inline void drawCourseModels(void) {
     s32 i;
     AvModel *model;
@@ -2543,6 +2359,27 @@ static inline void drawCourseModels(void) {
     }
 }
 
+/* Draws the course preview, spinning it and fading it in unless it is ready. */
+static void draw_course(s32 ready) {
+    f32 alpha;
+    /* Unread retail initializers: no surviving reader. REVIEW NOTE: the two constants sit in .rodata right before
+     * this helper's literals, so they are its locals; their names and purpose are unknown. */
+    f32 unused_zero[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    GXColor unused_color = {0x00, 0x40, 0x3A, 0xFF};
+
+    alpha = 1.0f;
+    if (lbl_1_data_1DFA4.unk_8 != -1) {
+        if (ready == 0) {
+            alpha = (lbl_1_bss_6D7A0 & 0x3F) / 63.0f;
+        }
+        mathutil_mtxA_rotate_y((s16)(lbl_1_bss_6D7A0 + 0x4000));
+        lbl_8006E0B4(-lbl_1_bss_6D77C[0], -lbl_1_bss_6D77C[1], -lbl_1_bss_6D77C[2]);
+        fn_1_55FF0(alpha);
+        fn_80072558();
+        drawCourseModels();
+    }
+}
+
 void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale) {
     f32 mtx[3][4];
     f32 viewport[6];
@@ -2553,7 +2390,6 @@ void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale) {
     u32 sw;
     u32 sh;
     s32 angle;
-    f32 alpha;
     f32 radius;
     f32 fov;
     f32 dist;
@@ -2600,17 +2436,7 @@ void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale) {
     if (arg0 != 0) {
         fn_1_F7870(&lbl_1_data_1E5C0);
     }
-    alpha = 1.0f;
-    if (lbl_1_data_1DFA4.unk_8 != -1) {
-        if (arg1 == 0) {
-            alpha = (lbl_1_bss_6D7A0 & 0x3F) / 63.0f;
-        }
-        mathutil_mtxA_rotate_y((s16)(lbl_1_bss_6D7A0 + 0x4000));
-        lbl_8006E0B4(-lbl_1_bss_6D77C[0], -lbl_1_bss_6D77C[1], -lbl_1_bss_6D77C[2]);
-        fn_1_55FF0(alpha);
-        fn_80072558();
-        drawCourseModels();
-    }
+    draw_course(arg1);
     fn_1_550E0();
     fn_1_A722C();
     fn_80074188(sx, sy, sw, sh);
@@ -2619,6 +2445,9 @@ void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale) {
 }
 
 
+/* LOST CODE (docs/LOST_CODE.md): the function that used these two strings is gone. Only the strings are left.
+ * WARNING: compiler-diff device, not original code: keeps two .data strings that no function in any region
+ * reads, most likely of a function the link stripped. */
 #pragma section code_type ".fzgxpool"
 static void screen_effect_b_data_tail(void) {
     const char *volatile s; /* fzgx-allow: S2 layout primer sink */

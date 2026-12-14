@@ -1,3062 +1,329 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
 #include "version.h"
-#include "rel/main_rel/archive_load.h"
-#include "game/main_rel/parts.h"
-#include "rel/main_rel/part_display.h"
-#include "ppc_intrinsics.h"
 #include "dolphin/types.h"
+#include "ppc_intrinsics.h"
+#include "game/vec3.h"
+#include "game/main_rel/parts.h"
+#include "rel/main_rel/archive_load.h"
+#include "rel/main_rel/part_display.h"
+#include "rel/main_rel/selection_text.h"
 #include "rel/main_rel/globals.h"
-#include "game/pad.h"
-#include "rel/main_rel/sel_static_disp.h"
-#include "font.h"
 #include "rel/main_rel/game.h"
-#include "rel/main_rel/car_test.h"
 
-typedef float f32;
-
-typedef unsigned char u8;
-
-typedef struct {
-    u8 data[4];
-    f32 value;
-    u8 tail[8];
-} Fn1_14E9E4Entry;
-
-typedef unsigned short u16;
-
-/* The three part records have stride 0x360. Each model slot points to
- * a reference with the model handle at offset 8. */
-typedef struct {
-    void *model;
-} PartModelHandle;
-
-typedef struct {
-    u8 pad[8];
-    PartModelHandle *handle;
-} PartModelRef;
-
-typedef struct {
-    u8 pad[0x344];
-    PartModelRef *ref;
-} PartModelSlot;
-
-typedef struct CompareEntry {
-    s16 index;
-    f32 value;
-} CompareEntry;
-extern u32 lbl_801A66A4;
-extern void fn_1_14A1AC(u8 arg);
-extern void fn_1_A2D84(u32 arg0);
-extern f64 lbl_1_rodata_99B0;
-extern int fn_1_8623C(void);
-extern u32 lbl_801A66B4;
-extern void fn_1_14E9E4(s16 arg0, void *arg1);
+extern u32 lbl_801A63C0;
+extern u32 lbl_1_bss_6D82C;
+extern u8 __lower_map[];
 extern int sprintf(char *s, const char *format, ...);
 extern char *strcpy(char *dst, const char *src);
-extern void fn_1_14A9D0(u8 arg0, s32 arg1, u32 arg2, u32 arg3, s32 arg4, s32 arg5);
-extern void fn_1_14BFD8(s16 port, u8 *sel, s32 arg2);
-extern void fn_1_14CA4C(void);
-extern void fn_1_8019C(void *arg0);
-extern u8 __lower_map[];
 extern size_t strlen(const char *str);
-extern void fn_1_12AB38(void *arg0);
-extern void *fn_1_D3884(void *name);
+extern char *strtok(char *string, const char *delimiters);
+extern void qsort(void *arg0, u32 arg1, s32 arg2, void *callback);
+extern void *bsearch(const void *key, const void *base, u32 count, u32 size, void *compare);
+extern void fn_80008BA8(void *dst, void *src, u32 size);
 extern void fn_80071718(void *arg0);
 extern void fn_800711A8(void *arg0);
-extern s16 fn_1_14F344(s16);
-extern u8 *fn_1_14F608(s16 arg0);
-extern void fn_80008BA8(void *dst, void *src, u32 size);
-extern s32 fn_1_14FE48(void *arg0, void *arg1);
-extern void *fn_1_14FDAC(void *arg0, void *arg1, s16 arg2, void *arg3);
-extern s16 fn_1_14F090(s16, s16);
-extern s16 fn_1_14F01C(s16);
-extern s32 fn_1_465D0(char *path, s32 arg1);
-extern void fn_1_14BFB8(void);
-extern u32 lbl_801A63C0;
-extern u32 fn_1_14D6D8(s16 index);
-extern void fn_1_14DEC8(void *arg0, void **arg1, void **arg2, s16 arg3, int mode, f32 alpha);
-extern void fn_1_14E09C(void *arg0, void *arg1, s16 arg2, int mode, f32 alpha);
-extern void fn_1_14E1E0(void *arg0, void *arg1, s16 arg2, int mode, f32 alpha);
-extern void fn_1_3F2A0(void);
-extern void fn_1_1556B4(u8 arg0, u8 arg1);
-extern u32 fn_1_155F8C(void);
-extern s32 fn_1_14CEB8(u8 *name);
-extern void fn_1_155FB4(char *arg);
-extern char *strncpy(char *dst, const char *src, size_t n);
-extern void fn_80008BEC(void *dest, int value, u32 size);
-extern u8 *strstr(const u8 *str, const u8 *needle);
-extern const u8 lbl_1_rodata_9828[172];
-extern const u8 lbl_1_rodata_98D4[208];
-extern void fn_1_55FF0(f32 scale);
 extern void fn_80072558(void);
-extern void fn_1_151C3C(s16 index, s16 row);
-extern void fn_1_556B8(void *value);
-extern void fn_1_55210(void *value);
-extern void fn_1_151C78(void);
-extern void lbl_8006E0A4(void *);
 extern void lbl_8006DAEC(void);
 extern void lbl_8006DBE4(void);
 extern void lbl_8006DC20(void);
-extern char * fn_1_14EBF8(s16, char *, s16);
-extern char * fn_1_14EA74(s16, char *, s16);
-extern s32 fn_1_14ED00(s16 arg0, void *arg1, s16 arg2);
-extern u8 lbl_1_bss_718E0[];
-extern u32 fn_1_155F7C(void);
+extern void lbl_8006E0A4(void *);
+extern void *fn_1_36AD0(s16 arg0, u32 arg1);
+extern s32 fn_1_465D0(char *path, s32 arg1);
+extern void fn_1_55210(void *value);
+extern void fn_1_556B8(void *value);
+extern void fn_1_55FF0(f32 scale);
+extern void fn_1_8019C(void *arg0);
+extern void fn_1_12AB38(const char *arg0);
+extern void fn_1_151C3C(s16 index, s16 row);
+extern void fn_1_151C78(void);
+extern void *fn_1_D3884(const char *name);
 
+/* Which of the three parts of a machine a part is; part numbers 0-24, 25-49 and 50-74. */
+enum { PART_BODY, PART_COCKPIT, PART_BOOSTER };
+#define PART_KINDS 3u /* unsigned: retail compares the kind unsigned in every loop over the three */
 
-#include "rel/main_rel/data/lbl_1_data_45214.h"
-#include "rel/main_rel/data/lbl_1_rodata_9B04.h"
-#include "rel/main_rel/data/lbl_1_rodata_9C30.h"
-#include "rel/main_rel/data/lbl_1_rodata_A18C.h"
-#include "rel/main_rel/data/lbl_1_rodata_A894.h"
-#include "rel/main_rel/data/lbl_1_rodata_AF9C.h"
-#include "rel/main_rel/data/lbl_1_rodata_B794.h"
-#include "rel/main_rel/data/lbl_1_rodata_B884.h"
-#include "rel/main_rel/data/lbl_1_rodata_CE10.h"
+/* One part on the customize list. The sort functions below and their names (default, points, performance, weight)
+ * tell the fields. */
+typedef struct {
+    s16 id;
+    s16 kind;
+    f32 weight; /* 0 in the tables; fn_1_14E9E4 takes it from the part's figures */
+    s16 performance;
+    s16 points;
+    u32 flags;
+} PartInfo;
 
+/* One machine's figures; those of a customized machine are the sum of its three parts' figures. */
+typedef struct {
+    u8 *name;
+    f32 weight;
+    f32 unk_8;
+    f32 unk_C;
+    f32 unk_10;
+    f32 unk_14;
+    f32 unk_18;
+    f32 unk_1C;
+    f32 unk_20;
+    f32 unk_24;
+    f32 unk_28;
+    f32 unk_2C;
+    f32 unk_30;
+    f32 unk_34;
+    f32 unk_38;
+    f32 unk_3C;
+    f32 unk_40;
+    f32 unk_44;
+    u8 unk_48;
+    u8 unk_49;
+    f32 unk_4C;
+    f32 unk_50;
+    Vec3 unk_54[4];
+    Vec3 unk_84[4];
+} PartParams;
 
+/* The last 20 machine names made, with the part code and language of each. */
+typedef struct {
+    s16 language;
+    u32 code;
+    char name[0x40];
+} NameCacheEntry;
 
+typedef struct {
+    s16 next;
+    NameCacheEntry entries[20];
+} NameCache;
 
+u32 fn_1_14D6D8(s16 part);
+void fn_1_14DEC8(CarPart *parts, void **cockpit, void **booster, s16 index, int arg4, f32 alpha);
+void fn_1_14E09C(CarPart *parts, void *origin, s16 index, int arg3, f32 alpha);
+void fn_1_14E1E0(CarPart *parts, void *origin, s16 index, int arg3, f32 alpha);
+int fn_1_14E8A4(const PartInfo *a, const PartInfo *b);
+int fn_1_14E8CC(const PartInfo *a, const PartInfo *b);
+int fn_1_14E8F4(const PartInfo *a, const PartInfo *b);
+int fn_1_14E91C(const PartInfo *a, const PartInfo *b);
+int fn_1_14E944(const PartInfo *a, const PartInfo *b);
+s32 fn_1_14E96C(const PartInfo *a, const PartInfo *b);
+s32 fn_1_14E9A8(const PartInfo *a, const PartInfo *b);
+s16 fn_1_14F01C(s16 kind);
+s16 fn_1_14F090(s16 kind, s16 index);
+s16 fn_1_14F344(s16 part);
+PartParams *fn_1_14F608(s16 part);
+PartParams *fn_1_14F6F8(s16 body, s16 cockpit, s16 booster, PartParams *out);
+s32 fn_1_14FD6C(s32 *a, s32 *b);
+void fn_1_14FD7C(u32 *codes, u32 count);
+char *fn_1_14FDAC(char *text, char *delimiters, s16 index, char *out);
+s32 fn_1_14FE48(char *text, char *delimiters);
 
-extern const u8 lbl_1_rodata_B8D8[1200];
-extern const u8 lbl_1_rodata_BD88[2400];
-extern const u8 lbl_1_rodata_C6E8[1200];
-extern const u8 *const lbl_1_rodata_CB98[75];
+s32 lbl_1_bss_8E6B0[77]; /* the part codes of the named machines, in rising order */
+NameCache lbl_1_bss_8E7E4;
 
-extern char lbl_1_data_462B8[3];
-extern char lbl_1_data_462BC[2];
-extern char lbl_1_data_462C0[3];
-extern char lbl_1_data_462C4[2];
-extern char lbl_1_data_462C8[3];
-extern char lbl_1_data_462CC[3];
-extern char lbl_1_data_462D0[2];
-extern char lbl_1_data_462D4[3];
-extern char lbl_1_data_462D8[2];
-extern char lbl_1_data_46300[5];
-extern char lbl_1_data_46308[8];
-extern char lbl_1_data_46310[8];
-extern char lbl_1_data_46318[16];
-extern char lbl_1_data_46328[6];
-extern char lbl_1_data_46330[28];
+/* A name in the six languages: every one but Japanese uses the English name. */
+#define NAME(english, japanese) { english, english, english, english, english, japanese }
+#define NO_NAME(english, japanese) { english, "", "", "", "", japanese }
 
-u8 lbl_1_bss_8E62C[132] __attribute__((aligned(4)));
-u8 lbl_1_bss_8E598[148] __attribute__((aligned(8)));
-
-
-char lbl_1_data_43E78[10] __attribute__((aligned(8))) = "Gladiator";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") u8 lbl_1_data_43E84[4] __attribute__((aligned(4))) = {
-    0x00U, 0x00U, 0x00U, 0x00U
+/* Names of the 77 machines that a set of three parts makes (Shift-JIS Japanese), in the order of their part codes. */
+char *lbl_1_data_44818[77][6] = {
+    NO_NAME("Gladiator", "\203\117\203\211\203\146\203\102\203\107\201\133\203\136\201\133"),
+    NO_NAME("Jabberwock", "\203\127\203\203\203\157\203\105\203\110\203\142\203\116"),
+    NO_NAME("Final Evolution", "\203\164\203\100\203\103\203\151\203\213\201\100\203\107\203\173\203\212\203\205\201\133\203\126\203\207\203\223"),
+    NO_NAME("Super Nova", "\203\130\201\133\203\160\201\133\201\100\203\155\203\224\203\100"),
+    NO_NAME("Satellite Orb", "\203\124\203\145\203\211\203\103\203\147 \203\111\201\133\203\165"),
+    NO_NAME("Hard Banger", "\203\156\201\133\203\150\201\100\203\157\203\223\203\113\201\133"),
+    NO_NAME("Big Ace", "\203\162\203\142\203\117\201\100\203\107\201\133\203\130"),
+    NO_NAME("Hippopotamus", "\203\161\203\174\203\160\203\136\203\175\203\130"),
+    NO_NAME("Don Quixote", "\203\150\203\223\201\100\203\114\203\172\201\133\203\145"),
+    NO_NAME("Red Salamander", "\203\214\203\142\203\150\201\100\203\124\203\211\203\175\203\223\203\137\201\133"),
+    NO_NAME("Queen Sapphire", "\203\116\203\103\201\133\203\223 \203\124\203\164\203\100\203\103\203\101"),
+    NO_NAME("Centaurus", "\203\120\203\223\203\136\203\105\203\213\203\130"),
+    NO_NAME("Grand Elephant", "\203\117\203\211\203\223\203\150 \203\107\203\214\203\164\203\100\203\223\203\147"),
+    NO_NAME("Triumph", "\203\147\203\211\203\103\203\101\203\223\203\164"),
+    NO_NAME("Scorcher", "\203\130\203\122\203\142\203\140\203\203\201\133"),
+    NO_NAME("Blue Streak", "\203\165\203\213\201\133\203\130\201\100\203\147\203\212\201\133\203\116"),
+    NO_NAME("White Sylph", "\203\172\203\217\203\103\203\147\201\100\203\126\203\213\203\164"),
+    NO_NAME("Carbuncle", "\203\112\201\133\203\157\203\223\203\116\203\213"),
+    NO_NAME("Pleiades", "\203\166\203\214\203\101\203\146\203\102\201\133\203\131"),
+    NO_NAME("Chrono Symphony", "\203\116\203\215\203\155 \203\126\203\223\203\164\203\110\203\152\201\133"),
+    NO_NAME("Icarus Wing", "\203\103\203\112\203\215\203\130 \203\105\203\103\203\223\203\117"),
+    NO_NAME("Gargoyle", "\203\113\201\133\203\123\203\103\203\213"),
+    NO_NAME("Out Rider", "\203\101\203\105\203\147\203\211\203\103\203\137\201\133"),
+    NO_NAME("Liberator", "\203\212\203\170\203\214\203\103\203\136\201\133"),
+    NO_NAME("Trickster", "\203\147\203\212\203\142\203\116\203\130\203\136\201\133"),
+    NO_NAME("Savanna Buggy", "\203\124\203\157\203\223\203\151 \203\157\203\115\201\133"),
+    NO_NAME("Blue Undine", "\203\165\203\213\201\133\201\100\203\105\203\223\203\146\203\102\201\133\203\154"),
+    NO_NAME("Valkyrie", "\203\224\203\100\203\213\203\114\203\212\201\133"),
+    NO_NAME("Fortissimo", "\203\164\203\110\203\213\203\145\203\102\203\142\203\126\203\202"),
+    NO_NAME("Bird Of Paradise", "\203\157\201\133\203\150\201\100\203\111\203\165\201\100\203\160\203\211\203\137\203\103\203\130"),
+    NO_NAME("Bahamut", "\203\157\203\156\203\200\201\133\203\147"),
+    NO_NAME("Southern Cross", "\203\124\203\125\203\223\201\100\203\116\203\215\203\130"),
+    NO_NAME("Sockdolager", "\203\134\203\142\203\116\203\150\203\214\203\103\203\113\201\133"),
+    NO_NAME("High Roller", "\203\156\203\103 \203\215\201\133\203\211\201\133"),
+    NO_NAME("Strong Gustav", "\203\130\203\147\203\215\203\223\203\117 \203\117\203\130\203\136\203\164"),
+    NO_NAME("Desert Camel", "\203\146\203\125\201\133\203\147\201\100\203\114\203\203\203\201\203\213"),
+    NO_NAME("Mammoth Impact", "\203\175\203\223\203\202\203\130\201\100\203\103\203\223\203\160\203\116\203\147"),
+    NO_NAME("Curio Rider", "\203\116\203\212\203\111\201\100\203\211\203\103\203\137\201\133"),
+    NO_NAME("Muscle Empress", "\203\175\203\142\203\130\203\213 \203\107\203\223\203\166\203\214\203\130"),
+    NO_NAME("Nightmare", "\203\151\203\103\203\147\203\201\203\101"),
+    NO_NAME("Almagest", "\203\101\203\213\203\175\203\121\203\130\203\147"),
+    NO_NAME("King Neptune", "\203\114\203\223\203\117 \203\154\203\166\203\140\203\205\201\133\203\223"),
+    NO_NAME("Bandersnatch", "\203\157\203\223\203\137\201\133\203\130\203\151\203\142\203\140"),
+    NO_NAME("Beat The Beast", "\203\162\201\133\203\147 \203\125 \203\162\201\133\203\130\203\147"),
+    NO_NAME("Liberty Triton", "\203\212\203\157\203\145\203\102 \203\147\203\212\203\147\203\223"),
+    NO_NAME("Fire Ball", "\203\164\203\100\203\103\203\101\201\133\201\100\203\173\201\133\203\213"),
+    NO_NAME("Poseidon", "\203\174\203\132\203\103\203\150\203\223"),
+    NO_NAME("Leviathan", "\203\212\203\157\203\103\203\101\203\124\203\223"),
+    NO_NAME("Final Revolution", "\203\164\203\100\203\103\203\151\203\213\201\100\203\214\203\173\203\212\203\205\201\133\203\126\203\207\203\223"),
+    NO_NAME("Notorious Gear", "\203\155\201\133\203\147\203\212\203\101\203\130\201\100\203\115\203\101"),
+    NO_NAME("Trailblazer", "\203\147\203\214\203\103\203\213\203\165\203\214\203\103\203\125\201\133"),
+    NO_NAME("Enigma", "\203\107\203\152\203\117\203\175"),
+    NO_NAME("Alexander", "\203\101\203\214\203\116\203\124\203\223\203\137\201\133"),
+    NO_NAME("Excalibur", "\203\107\203\116\203\130\203\112\203\212\203\157\201\133"),
+    NO_NAME("Hermes Star", "\203\167\203\213\203\201\203\130 \203\130\203\136\201\133"),
+    NO_NAME("Thunder Storm", "\203\124\203\223\203\137\201\133\201\100\203\130\203\147\201\133\203\200"),
+    NO_NAME("Crazy Minotaur", "\203\116\203\214\203\103\203\127\201\133\201\100\203\176\203\155\203\136\203\105\203\211\203\130"),
+    NO_NAME("Kaleidoscope", "\203\112\203\214\203\103\203\150\203\130\203\122\201\133\203\166"),
+    NO_NAME("Eliminator", "\203\107\203\212\203\176\203\154\203\103\203\136\201\133"),
+    NO_NAME("Long Shot", "\203\215\203\223\203\117\201\100\203\126\203\207\203\142\203\147"),
+    NO_NAME("Salvation", "\203\124\203\213\203\170\203\103\203\126\203\207\203\223"),
+    NO_NAME("Sleipnir", "\203\130\203\214\203\103\203\166\203\152\203\213"),
+    NO_NAME("Emerald Pegasus", "\203\107\203\201\203\211\203\213\203\150 \203\171\203\113\203\124\203\130"),
+    NO_NAME("Master Work", "\203\175\203\130\203\136\201\133\201\100\203\217\201\133\203\116"),
+    NO_NAME("Van Guard", "\203\224\203\100\203\223\201\100\203\113\201\133\203\150"),
+    NO_NAME("Splash Mermaid", "\203\130\203\166\203\211\203\142\203\126\203\205 \203\175\201\133\203\201\203\103\203\150"),
+    NO_NAME("Aqua Griffin", "\203\101\203\116\203\101\201\100\203\117\203\212\203\164\203\102\203\223"),
+    NO_NAME("Turbulence", "\203\136\201\133\203\162\203\205\203\211\203\223\203\130"),
+    NO_NAME("Hermit Crab", "\203\156\201\133\203\176\203\142\203\147 \203\116\203\211\203\165"),
+    NO_NAME("Astro Scorpion", "\203\101\203\130\203\147\203\215\201\100\203\130\203\122\201\133\203\163\203\111\203\223"),
+    NO_NAME("Prominence", "\203\166\203\215\203\176\203\154\203\223\203\130"),
+    NO_NAME("El Dorado", "\203\107\203\213 \203\150\203\211\201\133\203\150"),
+    NO_NAME("Paper Craft", "\203\171\201\133\203\160\201\133\201\100\203\116\203\211\203\164\203\147"),
+    NO_NAME("Dragoon", "\203\150\203\211\203\117\201\133\203\223"),
+    NO_NAME("Junk Rider", "\203\127\203\203\203\223\203\116\201\100\203\211\203\103\203\137\201\133"),
+    NO_NAME("Ground Wave", "\203\117\203\211\203\223\203\150\201\100\203\105\203\106\203\103\203\165"),
+    NO_NAME("Fantasista", "\203\164\203\100\203\223\203\136\203\127\203\130\203\136"),
 };
-#pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-__declspec(section ".data") struct {
-    u8 *entries[462];
-    u32 sentinel[2];
-} lbl_1_data_44818 __attribute__((aligned(8))) = {
-    {
-    (u8 *)&lbl_1_data_43E78,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203O\203\211\203f\203B\203G\201[\203^\201[\000\000\000",
-    (u8 *)"Jabberwock",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203W\203\203\203o\203E\203H\203b\203N\000",
-    (u8 *)"Final Evolution",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203t\203@\203C\203i\203\213\201@\203G\203{\203\212\203\205\201[\203V\203\207\203\223\000\000" "\000",
-    (u8 *)"Super Nova",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203X\201[\203p\201[\201@\203m\203\224\203@\000\000\000",
-    (u8 *)"Satellite Orb",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203T\203e\203\211\203C\203g \203I\201[\203u\000\000",
-    (u8 *)"Hard Banger",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203n\201[\203h\201@\203o\203\223\203K\201[\000\000\000",
-    (u8 *)"Big Ace",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203r\203b\203O\201@\203G\201[\203X\000",
-    (u8 *)"Hippopotamus",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203q\203|\203p\203^\203}\203X\000\000\000",
-    (u8 *)"Don Quixote",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203h\203\223\201@\203L\203z\201[\203e\000",
-    (u8 *)"Red Salamander",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203\214\203b\203h\201@\203T\203\211\203}\203\223\203_\201[\000\000\000",
-    (u8 *)"Queen Sapphire",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203N\203C\201[\203\223 \203T\203t\203@\203C\203A",
-    (u8 *)"Centaurus",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203P\203\223\203^\203E\203\213\203X\000\000\000",
-    (u8 *)"Grand Elephant",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203O\203\211\203\223\203h \203G\203\214\203t\203@\203\223\203g\000\000",
-    (u8 *)"Triumph",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203g\203\211\203C\203A\203\223\203t\000\000\000",
-    (u8 *)"Scorcher",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203X\203R\203b\203`\203\203\201[\000\000\000",
-    (u8 *)"Blue Streak",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203u\203\213\201[\203X\201@\203g\203\212\201[\203N\000",
-    (u8 *)"White Sylph",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203z\203\217\203C\203g\201@\203V\203\213\203t\000\000\000",
-    (u8 *)"Carbuncle",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203J\201[\203o\203\223\203N\203\213\000\000\000",
-    (u8 *)"Pleiades",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203v\203\214\203A\203f\203B\201[\203Y\000",
-    (u8 *)"Chrono Symphony",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203N\203\215\203m \203V\203\223\203t\203H\203j\201[",
-    (u8 *)"Icarus Wing",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203C\203J\203\215\203X \203E\203C\203\223\203O\000\000",
-    (u8 *)"Gargoyle",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203K\201[\203S\203C\203\213\000",
-    (u8 *)"Out Rider",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203A\203E\203g\203\211\203C\203_\201[\000",
-    (u8 *)"Liberator",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203\212\203x\203\214\203C\203^\201[\000\000\000",
-    (u8 *)"Trickster",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203g\203\212\203b\203N\203X\203^\201[\000",
-    (u8 *)"Savanna Buggy",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203T\203o\203\223\203i \203o\203M\201[",
-    (u8 *)"Blue Undine",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203u\203\213\201[\201@\203E\203\223\203f\203B\201[\203l\000\000\000",
-    (u8 *)"Valkyrie",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203\224\203@\203\213\203L\203\212\201[\000\000\000",
-    (u8 *)"Fortissimo",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203t\203H\203\213\203e\203B\203b\203V\203\202\000\000\000",
-    (u8 *)"Bird Of Paradise",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203o\201[\203h\201@\203I\203u\201@\203p\203\211\203_\203C\203X\000\000\000",
-    (u8 *)"Bahamut",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203o\203n\203\200\201[\203g\000",
-    (u8 *)"Southern Cross",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203T\203U\203\223\201@\203N\203\215\203X\000",
-    (u8 *)"Sockdolager",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203\\\203b\203N\203h\203\214\203C\203K\201[\000\000\000",
-    (u8 *)"High Roller",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203n\203C \203\215\201[\203\211\201[\000\000",
-    (u8 *)"Strong Gustav",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203X\203g\203\215\203\223\203O \203O\203X\203^\203t",
-    (u8 *)"Desert Camel",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203f\203U\201[\203g\201@\203L\203\203\203\201\203\213\000",
-    (u8 *)"Mammoth Impact",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203}\203\223\203\202\203X\201@\203C\203\223\203p\203N\203g\000\000\000",
-    (u8 *)"Curio Rider",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203N\203\212\203I\201@\203\211\203C\203_\201[\000\000\000",
-    (u8 *)"Muscle Empress",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203}\203b\203X\203\213 \203G\203\223\203v\203\214\203X",
-    (u8 *)"Nightmare",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203i\203C\203g\203\201\203A\000",
-    (u8 *)"Almagest",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203A\203\213\203}\203Q\203X\203g\000\000\000",
-    (u8 *)"King Neptune",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203L\203\223\203O \203l\203v\203`\203\205\201[\203\223",
-    (u8 *)"Bandersnatch",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203o\203\223\203_\201[\203X\203i\203b\203`\000\000\000",
-    (u8 *)"Beat The Beast",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203r\201[\203g \203U \203r\201[\203X\203g\000",
-    (u8 *)"Liberty Triton",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203\212\203o\203e\203B \203g\203\212\203g\203\223\000\000",
-    (u8 *)"Fire Ball",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203t\203@\203C\203A\201[\201@\203{\201[\203\213\000",
-    (u8 *)"Poseidon",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203|\203Z\203C\203h\203\223\000",
-    (u8 *)"Leviathan",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203\212\203o\203C\203A\203T\203\223\000\000\000",
-    (u8 *)"Final Revolution",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203t\203@\203C\203i\203\213\201@\203\214\203{\203\212\203\205\201[\203V\203\207\203\223\000\000" "\000",
-    (u8 *)"Notorious Gear",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203m\201[\203g\203\212\203A\203X\201@\203M\203A\000",
-    (u8 *)"Trailblazer",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203g\203\214\203C\203\213\203u\203\214\203C\203U\201[\000",
-    (u8 *)"Enigma",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203G\203j\203O\203}\000\000\000",
-    (u8 *)"Alexander",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203A\203\214\203N\203T\203\223\203_\201[\000",
-    (u8 *)"Excalibur",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203G\203N\203X\203J\203\212\203o\201[\000",
-    (u8 *)"Hermes Star",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203w\203\213\203\201\203X \203X\203^\201[",
-    (u8 *)"Thunder Storm",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203T\203\223\203_\201[\201@\203X\203g\201[\203\200\000",
-    (u8 *)"Crazy Minotaur",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203N\203\214\203C\203W\201[\201@\203~\203m\203^\203E\203\211\203X\000\000\000",
-    (u8 *)"Kaleidoscope",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203J\203\214\203C\203h\203X\203R\201[\203v\000\000\000",
-    (u8 *)"Eliminator",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203G\203\212\203~\203l\203C\203^\201[\000",
-    (u8 *)"Long Shot",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203\215\203\223\203O\201@\203V\203\207\203b\203g\000\000\000",
-    (u8 *)"Salvation",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203T\203\213\203x\203C\203V\203\207\203\223\000",
-    (u8 *)"Sleipnir",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203X\203\214\203C\203v\203j\203\213\000\000\000",
-    (u8 *)"Emerald Pegasus",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203G\203\201\203\211\203\213\203h \203y\203K\203T\203X",
-    (u8 *)"Master Work",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203}\203X\203^\201[\201@\203\217\201[\203N\000\000\000",
-    (u8 *)"Van Guard",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203\224\203@\203\223\201@\203K\201[\203h\000",
-    (u8 *)"Splash Mermaid",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203X\203v\203\211\203b\203V\203\205 \203}\201[\203\201\203C\203h",
-    (u8 *)"Aqua Griffin",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203A\203N\203A\201@\203O\203\212\203t\203B\203\223\000",
-    (u8 *)"Turbulence",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203^\201[\203r\203\205\203\211\203\223\203X\000",
-    (u8 *)"Hermit Crab",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203n\201[\203~\203b\203g \203N\203\211\203u\000\000",
-    (u8 *)"Astro Scorpion",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203A\203X\203g\203\215\201@\203X\203R\201[\203s\203I\203\223\000",
-    (u8 *)"Prominence",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203v\203\215\203~\203l\203\223\203X\000\000\000",
-    (u8 *)"El Dorado",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203G\203\213 \203h\203\211\201[\203h\000\000",
-    (u8 *)"Paper Craft",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203y\201[\203p\201[\201@\203N\203\211\203t\203g\000",
-    (u8 *)"Dragoon",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203h\203\211\203O\201[\203\223\000",
-    (u8 *)"Junk Rider",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203W\203\203\203\223\203N\201@\203\211\203C\203_\201[\000",
-    (u8 *)"Ground Wave",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203O\203\211\203\223\203h\201@\203E\203F\203C\203u\000",
-    (u8 *)"Fantasista",
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)&lbl_1_data_43E84,
-    (u8 *)"\203t\203@\203\223\203^\203W\203X\203^"
-    },
-    { 0xFFFFFFFFU, 0xFFFFFFFFU }
-};
-#pragma explicit_zero_data reset
-
-char lbl_1_data_44F58[6] __attribute__((aligned(8))) = "BDY01";
-
-char lbl_1_data_44F60[6] __attribute__((aligned(8))) = "BDY02";
-
-char lbl_1_data_44F68[6] __attribute__((aligned(8))) = "BDY03";
-
-char lbl_1_data_44F70[6] __attribute__((aligned(8))) = "BDY04";
-
-char lbl_1_data_44F78[6] __attribute__((aligned(8))) = "BDY05";
-
-char lbl_1_data_44F80[6] __attribute__((aligned(8))) = "BDY06";
-
-char lbl_1_data_44F88[6] __attribute__((aligned(8))) = "BDY07";
-
-char lbl_1_data_44F90[6] __attribute__((aligned(8))) = "BDY08";
-
-char lbl_1_data_44F98[6] __attribute__((aligned(8))) = "BDY09";
-
-char lbl_1_data_44FA0[6] __attribute__((aligned(8))) = "BDY10";
-
-char lbl_1_data_44FA8[6] __attribute__((aligned(8))) = "BDY11";
-
-char lbl_1_data_44FB0[6] __attribute__((aligned(8))) = "BDY12";
-
-char lbl_1_data_44FB8[6] __attribute__((aligned(8))) = "BDY13";
-
-char lbl_1_data_44FC0[6] __attribute__((aligned(8))) = "BDY14";
-
-char lbl_1_data_44FC8[6] __attribute__((aligned(8))) = "BDY15";
-
-char lbl_1_data_44FD0[6] __attribute__((aligned(8))) = "BDY16";
-
-char lbl_1_data_44FD8[6] __attribute__((aligned(8))) = "BDY17";
-
-char lbl_1_data_44FE0[6] __attribute__((aligned(8))) = "BDY18";
-
-char lbl_1_data_44FE8[6] __attribute__((aligned(8))) = "BDY19";
-
-char lbl_1_data_44FF0[6] __attribute__((aligned(8))) = "BDY20";
-
-char lbl_1_data_44FF8[6] __attribute__((aligned(8))) = "BDY21";
-
-char lbl_1_data_45000[6] __attribute__((aligned(8))) = "BDY22";
-
-char lbl_1_data_45008[6] __attribute__((aligned(8))) = "BDY23";
-
-char lbl_1_data_45010[6] __attribute__((aligned(8))) = "BDY24";
-
-char lbl_1_data_45018[6] __attribute__((aligned(8))) = "BDY25";
-
-char lbl_1_data_45020[6] __attribute__((aligned(8))) = "CPT01";
-
-char lbl_1_data_45028[6] __attribute__((aligned(8))) = "CPT02";
-
-char lbl_1_data_45030[6] __attribute__((aligned(8))) = "CPT03";
-
-char lbl_1_data_45038[6] __attribute__((aligned(8))) = "CPT04";
-
-char lbl_1_data_45040[6] __attribute__((aligned(8))) = "CPT05";
-
-char lbl_1_data_45048[6] __attribute__((aligned(8))) = "CPT06";
-
-char lbl_1_data_45050[6] __attribute__((aligned(8))) = "CPT07";
-
-char lbl_1_data_45058[6] __attribute__((aligned(8))) = "CPT08";
-
-char lbl_1_data_45060[6] __attribute__((aligned(8))) = "CPT09";
-
-char lbl_1_data_45068[6] __attribute__((aligned(8))) = "CPT10";
-
-char lbl_1_data_45070[6] __attribute__((aligned(8))) = "CPT11";
-
-char lbl_1_data_45078[6] __attribute__((aligned(8))) = "CPT12";
-
-char lbl_1_data_45080[6] __attribute__((aligned(8))) = "CPT13";
-
-char lbl_1_data_45088[6] __attribute__((aligned(8))) = "CPT14";
-
-char lbl_1_data_45090[6] __attribute__((aligned(8))) = "CPT15";
-
-char lbl_1_data_45098[6] __attribute__((aligned(8))) = "CPT16";
-
-char lbl_1_data_450A0[6] __attribute__((aligned(8))) = "CPT17";
-
-char lbl_1_data_450A8[6] __attribute__((aligned(8))) = "CPT18";
-
-char lbl_1_data_450B0[6] __attribute__((aligned(8))) = "CPT19";
-
-char lbl_1_data_450B8[6] __attribute__((aligned(8))) = "CPT20";
-
-char lbl_1_data_450C0[6] __attribute__((aligned(8))) = "CPT21";
-
-char lbl_1_data_450C8[6] __attribute__((aligned(8))) = "CPT22";
-
-char lbl_1_data_450D0[6] __attribute__((aligned(8))) = "CPT23";
-
-char lbl_1_data_450D8[6] __attribute__((aligned(8))) = "CPT24";
-
-char lbl_1_data_450E0[6] __attribute__((aligned(8))) = "CPT25";
-
-char lbl_1_data_450E8[6] __attribute__((aligned(8))) = "BST01";
-
-char lbl_1_data_450F0[6] __attribute__((aligned(8))) = "BST02";
-
-char lbl_1_data_450F8[6] __attribute__((aligned(8))) = "BST03";
-
-char lbl_1_data_45100[6] __attribute__((aligned(8))) = "BST04";
-
-char lbl_1_data_45108[6] __attribute__((aligned(8))) = "BST05";
-
-char lbl_1_data_45110[6] __attribute__((aligned(8))) = "BST06";
-
-char lbl_1_data_45118[6] __attribute__((aligned(8))) = "BST07";
-
-char lbl_1_data_45120[6] __attribute__((aligned(8))) = "BST08";
-
-char lbl_1_data_45128[6] __attribute__((aligned(8))) = "BST09";
-
-char lbl_1_data_45130[6] __attribute__((aligned(8))) = "BST10";
-
-char lbl_1_data_45138[6] __attribute__((aligned(8))) = "BST11";
-
-char lbl_1_data_45140[6] __attribute__((aligned(8))) = "BST12";
-
-char lbl_1_data_45148[6] __attribute__((aligned(8))) = "BST13";
-
-char lbl_1_data_45150[6] __attribute__((aligned(8))) = "BST14";
-
-char lbl_1_data_45158[6] __attribute__((aligned(8))) = "BST15";
-
-char lbl_1_data_45160[6] __attribute__((aligned(8))) = "BST16";
-
-char lbl_1_data_45168[6] __attribute__((aligned(8))) = "BST17";
-
-char lbl_1_data_45170[6] __attribute__((aligned(8))) = "BST18";
-
-char lbl_1_data_45178[6] __attribute__((aligned(8))) = "BST19";
-
-char lbl_1_data_45180[6] __attribute__((aligned(8))) = "BST20";
-
-char lbl_1_data_45188[6] __attribute__((aligned(8))) = "BST21";
-
-char lbl_1_data_45190[6] __attribute__((aligned(8))) = "BST22";
-
-char lbl_1_data_45198[6] __attribute__((aligned(8))) = "BST23";
-
-char lbl_1_data_451A0[6] __attribute__((aligned(8))) = "BST24";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_451A8[88] __attribute__((aligned(8))) = "BST25\000\000\000parts_%s.gma\000\000\000\000parts_%s_0%d.gma\000\000\000\000parts_%s.fmi\000"
-    "\000\000\000vehicle/\000\000\000\000carcmntex.tpl\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45200[3] __attribute__((aligned(8))) = "..";
-
-char lbl_1_data_45204[15] __attribute__((aligned(4))) = "vehicle_parts/";
-
-extern int fn_1_14E8A4();
-extern int fn_1_14E8CC();
-extern int fn_1_14E8F4();
-extern int fn_1_14E91C();
-extern int fn_1_14E944();
-extern s32 fn_1_14E96C();
-extern s32 fn_1_14E9A8();
-
-#pragma explicit_zero_data on
-__declspec(section ".data") Data_lbl_1_data_45214 lbl_1_data_45214 __attribute__((aligned(4))) = {
-    (void (*)(void))fn_1_14E8A4,
-    (void (*)(void))fn_1_14E8CC,
-    (void (*)(void))fn_1_14E8F4,
-    (void (*)(void))fn_1_14E91C,
-    (void (*)(void))fn_1_14E944,
-    (void (*)(void))fn_1_14E96C,
-    (void (*)(void))fn_1_14E9A8
-};
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45230[2] __attribute__((aligned(8))) = "C";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45234[16] __attribute__((aligned(4))) = "\203f\203t\203H\203\213\203g\217\207\000\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45244[2] __attribute__((aligned(4))) = "P";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45248[12] __attribute__((aligned(8))) = "\203|\203C\203\223\203g\217\207\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45254[3] __attribute__((aligned(4))) = "RP";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45258[16] __attribute__((aligned(8))) = "\203|\203C\203\223\203g\213t\217\207\000\000\000";
-#pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45268[8] __attribute__((aligned(8))) = "\220\253\224\\\217\207\000";
-#pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45270[12] __attribute__((aligned(8))) = "\220\253\224\\\213t\217\207\000\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_4527C[2] __attribute__((aligned(4))) = "W";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45280[12] __attribute__((aligned(8))) = "\203E\203G\203C\203g\217\207\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_4528C[3] __attribute__((aligned(4))) = "RW";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45290[16] __attribute__((aligned(8))) = "\203E\203G\203C\203g\213t\217\207\000\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_452A0[26] __attribute__((aligned(8))) = "Brave Eagle Strike Condor";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_452BC[40] __attribute__((aligned(4))) = "\203u\203\214\203C\203u \203C\201[\203O\203\213 \203X\203g\203\211\203C\203N \203R\203\223\203h"
-    "\203\213\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_452E4[27] __attribute__((aligned(4))) = "Galaxy Falcon Cosmo Tercel";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45300[40] __attribute__((aligned(8))) = "\203M\203\203\203\211\203N\203V\201[ \203t\203@\203\213\203R\203\223 \203R\203X\203\202 \203^"
-    "\201[\203Z\203\213";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45328[27] __attribute__((aligned(8))) = "Giant Planet Cosmic Circle";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45344[44] __attribute__((aligned(4))) = "\203W\203\203\203C\203A\203\223\203g \203v\203\211\203l\203b\203g \203R\203Y\203~\203b\203N \203"
-    "T\201[\203N\203\213";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45370[29] __attribute__((aligned(8))) = "Megalo Cruiser Heavy Bruiser";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45390[36] __attribute__((aligned(8))) = "\203\201\203K\203\215 \203N\203\213\201[\203U\201[ \203w\203r\201[ \203u\203\213\201[\203U\201[";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_453B4[27] __attribute__((aligned(4))) = "Splash Whale Flush Grampus";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_453D0[44] __attribute__((aligned(8))) = "\203X\203v\203\211\203b\203V\203\205 \203z\203G\201[\203\213 \203t\203\211\203b\203V\203\205 "
-    "\203O\203\211\203\223\203p\203X";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_453FC[25] __attribute__((aligned(4))) = "Wild Chariot Strong Tank";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45418[40] __attribute__((aligned(8))) = "\203\217\203C\203\213\203h \203`\203\203\203\212\203I\203b\203g \203X\203g\203\215\203\223\203O "
-    "\203^\203\223\203N";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45440[31] __attribute__((aligned(8))) = "Valiant Jaguar Berserk Panther";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45460[40] __attribute__((aligned(8))) = "\203o\203\212\203A\203\223\203g \203W\203\203\203K\201[ \203o\201[\203T\203N \203p\203\223\203T"
-    "\201[\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45488[26] __attribute__((aligned(8))) = "Holy Spider Sacred Glider";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_454A4[44] __attribute__((aligned(4))) = "\203z\201[\203\212\201[ \203X\203p\203C\203_\201[ \203Z\203C\203N\203\212\203b\203h \203O\203"
-    "\211\203C\203_\201[";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_454D0[23] __attribute__((aligned(8))) = "Blood Raven Slash Crow";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_454E8[36] __attribute__((aligned(8))) = "\203u\203\211\203b\203h \203\214\203C\203u\203\223 \203X\203\211\203b\203V\203\205 \203N\203\215"
-    "\203E";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_4550C[28] __attribute__((aligned(4))) = "Funny Swallow Pretty Pigeon";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45528[40] __attribute__((aligned(8))) = "\203t\203@\203j\201[ \203X\203\217\203\215\201[ \203v\203\212\203e\203B\201[ \203s\203W\203\207"
-    "\203\223\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45550[26] __attribute__((aligned(8))) = "Optical Wing Photon Blade";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_4556C[40] __attribute__((aligned(4))) = "\203I\203v\203e\203B\203J\203\213 \203E\203B\203\223\203O \203t\203H\203g\203\223 \203u\203\214"
-    "\201[\203h";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45594[22] __attribute__((aligned(4))) = "Mad Bull Rowdy Beetle";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_455AC[32] __attribute__((aligned(4))) = "\203}\203b\203h \203u\203\213 \203\211\203E\203f\203B \203r\201[\203g\203\213\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_455CC[25] __attribute__((aligned(4))) = "Big Tyrant Jumbo Emperor";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_455E8[40] __attribute__((aligned(8))) = "\203r\203b\203O \203^\203C\203\211\203\223\203g \203W\203\203\203\223\203{ \203G\203\223\203y"
-    "\203\211\201[\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45610[25] __attribute__((aligned(8))) = "Grand Base Great General";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_4562C[36] __attribute__((aligned(4))) = "\203O\203\211\203\223\203h \203x\201[\203X \203O\203\214\201[\203g \203W\203F\203l\203\211\203"
-    "\213";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45650[25] __attribute__((aligned(8))) = "Fire Wolf Burning Coyote";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_4566C[40] __attribute__((aligned(4))) = "\203t\203@\203C\203\204\201[ \203E\203\213\203t \203o\201[\203j\203\223\203O \203R\203\210\201["
-    "\203e\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45694[29] __attribute__((aligned(4))) = "Dread Hammer Gallant Gantlet";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_456B4[44] __attribute__((aligned(4))) = "\203h\203\214\203b\203h \203n\203\223\203}\201[ \203K\201[\203\211\203\223\203g \203K\203\223"
-    "\203g\203\214\203b\203g\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_456E0[26] __attribute__((aligned(8))) = "Silver Sword Arch Javelin";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_456FC[36] __attribute__((aligned(4))) = "\203V\203\213\203o\201[ \203\\\201[\203h \203A\201[\203N \203W\203\203\203x\203\212\203\223\000"
-    "\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45720[27] __attribute__((aligned(8))) = "Rage Knight Stormy Bouncer";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_4573C[36] __attribute__((aligned(4))) = "\203\214\203C\203W \203i\203C\203g \203X\203g\201[\203~\201[ \203o\203E\203\223\203T\201[";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45760[26] __attribute__((aligned(8))) = "Rapid Barrel Shock Magnum";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_4577C[36] __attribute__((aligned(4))) = "\203\211\203s\203b\203h \203o\203\214\203\213 \203V\203\207\203b\203N \203}\203O\203i\203\200"
-    "\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_457A0[23] __attribute__((aligned(8))) = "Sky Horse Acro Mustang";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_457B8[32] __attribute__((aligned(8))) = "\203X\203J\203C \203z\201[\203X \203A\203N\203\215 \203\200\203X\203^\203\223\203O";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_457D8[23] __attribute__((aligned(8))) = "Aqua Goose Frost Drake";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_457F0[32] __attribute__((aligned(8))) = "\203A\203N\203A \203O\201[\203X \203t\203\215\203X\203g \203h\203\214\203C\203N";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45810[24] __attribute__((aligned(8))) = "Space Cancer Astro Crab";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45828[36] __attribute__((aligned(8))) = "\203X\203y\201[\203X \203L\203\203\203\223\203T\201[ \203A\203X\203g\203\215 \203N\203\211\203u";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_4584C[25] __attribute__((aligned(4))) = "Metal Shell Steel Turtle";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45868[36] __attribute__((aligned(8))) = "\203\201\203^\203\213 \203V\203F\203\213 \203X\203e\203B\201[\203\213 \203^\201[\203g\203\213"
-    "\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_4588C[27] __attribute__((aligned(4))) = "Speedy Dragon Quick Wyvern";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_458A8[44] __attribute__((aligned(8))) = "\203X\203s\201[\203f\203B\201[ \203h\203\211\203S\203\223 \203N\203C\203b\203N \203\217\203C\203"
-    "o\201[\203\223\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_458D4[27] __attribute__((aligned(4))) = "Liberty Manta Flying Squid";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_458F0[36] __attribute__((aligned(8))) = "\203\212\203o\203e\203B \203}\203\223\203^ \203t\203\211\203C\203\223\203O \203X\203N\203C\203h";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45914[27] __attribute__((aligned(4))) = "Wonder Worm Miracle Insect";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45930[36] __attribute__((aligned(8))) = "\203\217\203\223\203_\201[ \203\217\201[\203\200 \203~\203\211\203N\203\213 \203C\203\223\203Z"
-    "\203N\203g";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45954[26] __attribute__((aligned(4))) = "Rush Cyclone Dash Twister";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45970[40] __attribute__((aligned(8))) = "\203\211\203b\203V\203\205 \203T\203C\203N\203\215\203\223 \203_\203b\203V\203\205 \203c\203C"
-    "\203X\203^\201[";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45998[29] __attribute__((aligned(8))) = "Combat Cannon Tornado Master";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_459B8[40] __attribute__((aligned(8))) = "\203R\203\223\203o\203b\203g \203L\203\203\203m\203\223 \203g\203\213\203l\201[\203h \203}\203X"
-    "\203^\201[";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_459E0[26] __attribute__((aligned(8))) = "Muscle Gorilla Spicy Tusk";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_459FC[36] __attribute__((aligned(4))) = "\203}\203b\203X\203\213 \203S\203\212\203\211 \203X\203p\203C\203V\201[ \203^\203X\203N\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45A20[20] __attribute__((aligned(8))) = "Cyber Fox Jet Vixen";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45A34[40] __attribute__((aligned(4))) = "\203T\203C\203o\201[ \203t\203H\203b\203N\203X \203W\203F\203b\203g \203r\203N\203Z\203\223\000"
-    "\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45A5C[24] __attribute__((aligned(4))) = "Heat Snake Flame Lizard";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45A74[36] __attribute__((aligned(4))) = "\203q\201[\203g \203X\203l\201[\203N \203t\203\214\203C\203\200 \203\212\203U\201[\203h\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45A98[28] __attribute__((aligned(8))) = "Rave Drifter Active Gambler";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45AB4[44] __attribute__((aligned(4))) = "\203\214\203C\203u \203h\203\212\203t\203^\201[ \203A\203N\203e\203B\203u \203M\203\203\203\223"
-    "\203u\203\211\201[\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45AE0[23] __attribute__((aligned(8))) = "Aerial Bullet Air Shot";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45AF8[36] __attribute__((aligned(8))) = "\203G\203A\203\212\203A\203\213 \203o\203\214\203b\203g \203G\203A\201[ \203V\203\207\203b\203g";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45B1C[23] __attribute__((aligned(4))) = "Spark Bird Plasma Kite";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45B34[32] __attribute__((aligned(4))) = "\203X\203p\201[\203N \203o\201[\203h \203v\203\211\203Y\203} \203J\203C\203g";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45B54[26] __attribute__((aligned(4))) = "Blast Camel Blaze Giraffe";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45B70[36] __attribute__((aligned(8))) = "\203u\203\211\203X\203g \203L\203\203\203\201\203\213 \203u\203\214\203C\203Y \203W\203\211\203t"
-    "\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45B94[26] __attribute__((aligned(4))) = "Dark Chaser Shadow Sniper";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45BB0[40] __attribute__((aligned(8))) = "\203_\201[\203N \203`\203F\203C\203T\201[ \203V\203\203\203h\203E \203X\203i\203C\203p\201[\000"
-    "\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45BD8[28] __attribute__((aligned(8))) = "Garnet Phantom Jewel Mirage";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45BF4[44] __attribute__((aligned(4))) = "\203K\201[\203l\203b\203g \203t\203@\203\223\203g\203\200 \203W\203\205\203G\203\213 \203~\203"
-    "\211\201[\203W\203\205\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45C20[28] __attribute__((aligned(8))) = "Bright Spear Shining Lancer";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45C3C[40] __attribute__((aligned(4))) = "\203u\203\211\203C\203g \203X\203s\203A\201[ \203V\203\203\203C\203j\203\223\203O \203\211\203"
-    "\223\203T\201[";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45C64[27] __attribute__((aligned(4))) = "Hyper Stream Battle Vortex";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45C80[40] __attribute__((aligned(8))) = "\203n\203C\203p\201[ \203X\203g\203\212\201[\203\200 \203o\203g\203\213 \203{\203\213\203e\203b"
-    "\203N\203X";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45CA8[24] __attribute__((aligned(8))) = "Super Lynx Ultra Legion";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45CC0[36] __attribute__((aligned(8))) = "\203X\201[\203p\201[ \203\212\203\223\203N\203X \203E\203\213\203g\203\211 \203\214\203M\203I"
-    "\203\223";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45CE4[24] __attribute__((aligned(4))) = "Crystal Egg Royal Rider";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45CFC[36] __attribute__((aligned(4))) = "\203N\203\212\203X\203^\203\213 \203G\203b\203O \203\215\203C\203\204\203\213 \203\211\203C\203_"
-    "\201[";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45D20[26] __attribute__((aligned(8))) = "Windy Shark Slash Typhoon";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45D3C[44] __attribute__((aligned(4))) = "\203E\203C\203\223\203f\203B \203V\203\203\201[\203N \203X\203\211\203b\203V\203\205 \203^\203C"
-    "\203t\201[\203\223\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45D68[21] __attribute__((aligned(8))) = "Red Rex Crimson King";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45D80[36] __attribute__((aligned(8))) = "\203\214\203b\203h \203\214\203b\203N\203X \203N\203\212\203\200\203]\203\223 \203L\203\223\203O"
-    "\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45DA4[30] __attribute__((aligned(4))) = "Sonic Soldier Highway Fighter";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45DC4[44] __attribute__((aligned(4))) = "\203\\\203j\203b\203N \203\\\203\213\203W\203\203\201[ \203n\203C\203E\203F\203C \203t\203@\203C"
-    "\203^\201[\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45DF0[26] __attribute__((aligned(8))) = "Maximum Star Omega Wizard";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45E0C[36] __attribute__((aligned(4))) = "\203}\203L\203V\203}\203\200 \203X\203^\201[ \203I\203\201\203K \203E\203B\203U\201[\203h";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45E30[25] __attribute__((aligned(8))) = "Moon Snail Lunar Lobster";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45E4C[36] __attribute__((aligned(4))) = "\203\200\201[\203\223 \203X\203l\203C\203\213 \203\213\203i\201[ \203\215\203u\203X\203^\201["
-    "\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45E70[27] __attribute__((aligned(8))) = "Crazy Buffalo Mighty Bison";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45E8C[44] __attribute__((aligned(4))) = "\203N\203\214\203C\203W\201[ \203o\203b\203t\203@\203\215\201[ \203}\203C\203e\203B\201[ \203o"
-    "\203C\203\\\203\223";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45EB8[25] __attribute__((aligned(8))) = "Scud Viper Misty Serpent";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45ED4[40] __attribute__((aligned(4))) = "\203X\203J\203b\203h \203o\203C\203p\201[ \203~\203X\203e\203B \203T\201[\203y\203\223\203g\000"
-    "\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45EFC[23] __attribute__((aligned(4))) = "Round Disk Flat Saucer";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45F14[36] __attribute__((aligned(4))) = "\203\211\203E\203\223\203h \203f\203B\203X\203N \203t\203\211\203b\203g \203\\\201[\203T\201[";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45F38[27] __attribute__((aligned(8))) = "Energy Crest Fever Unicorn";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45F54[40] __attribute__((aligned(4))) = "\203G\203i\203W\201[ \203N\203\214\203X\203g \203t\203B\201[\203o\201[ \203\206\203j\203R\201["
-    "\203\223";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45F7C[10] __attribute__((aligned(4))) = "Euros -01";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45F88[12] __attribute__((aligned(8))) = "\203G\203E\203\215\203X-01";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45F94[17] __attribute__((aligned(4))) = "Triangle -GT -GT";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45FA8[24] __attribute__((aligned(8))) = "\203g\203\211\203C\203A\203\223\203O\203\213 GT GT\000\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45FC0[15] __attribute__((aligned(8))) = "Velocity -J -J";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45FD0[16] __attribute__((aligned(8))) = "\203x\203\215\203V\203e\203B J J\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45FE0[12] __attribute__((aligned(8))) = "Sunrise 140";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_45FEC[16] __attribute__((aligned(4))) = "\203T\203\223\203\211\203C\203Y 140\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_45FFC[11] __attribute__((aligned(4))) = "Saturn -SG";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_46008[12] __attribute__((aligned(8))) = "\203T\203^\201[\203\223 SG";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_46014[14] __attribute__((aligned(4))) = "Bluster -X -X";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_46024[16] __attribute__((aligned(4))) = "\203u\203\211\203X\203^\201[ X X\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_46034[18] __attribute__((aligned(4))) = "Devilfish -RX -RX";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_46048[24] __attribute__((aligned(8))) = "\203f\203r\203\213\203t\203B\203b\203V\203\205 RX RX\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_46060[13] __attribute__((aligned(8))) = "Mars -EX -EX";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_46070[16] __attribute__((aligned(8))) = "\203}\201[\203Y EX EX\000\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_46080[14] __attribute__((aligned(8))) = "Titan -G4 -G4";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_46090[16] __attribute__((aligned(8))) = "\203^\203C\203^\203\223 G4 G4\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_460A0[16] __attribute__((aligned(8))) = "Extreme -ZZ -ZZ";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_460B0[24] __attribute__((aligned(8))) = "\203G\203N\203X\203g\203\212\201[\203\200 ZZ ZZ\000\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_460C8[20] __attribute__((aligned(8))) = "Thunderbolt -V2 -V2";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_460DC[24] __attribute__((aligned(4))) = "\203T\203\223\203_\201[\203{\203\213\203g V2 V2\000\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_460F4[10] __attribute__((aligned(4))) = "Boxer -2C";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_46100[12] __attribute__((aligned(8))) = "\203{\203N\203T\201[ 2C";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_4610C[16] __attribute__((aligned(4))) = "Shuttle -M2 -M2";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_4611C[16] __attribute__((aligned(4))) = "\203V\203\203\203g\203\213 M2 M2\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_4612C[17] __attribute__((aligned(4))) = "Punisher -4X -4X";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_46140[20] __attribute__((aligned(8))) = "\203p\203j\203V\203\203\201[ 4X 4X\000\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_46154[15] __attribute__((aligned(4))) = "Scorpion -R -R";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_46164[20] __attribute__((aligned(4))) = "\203X\203R\201[\203s\203I\203\223 R R\000\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_46178[15] __attribute__((aligned(8))) = "Raiden -88 -88";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_46188[16] __attribute__((aligned(8))) = "\203\211\203C\203f\203\223 88 88\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_46198[12] __attribute__((aligned(8))) = "Impulse 220";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_461A4[16] __attribute__((aligned(4))) = "\203C\203\223\203p\203\213\203X 220\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_461B4[12] __attribute__((aligned(4))) = "Bazooka -YS";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_461C0[12] __attribute__((aligned(8))) = "\203o\203Y\201[\203J YS";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_461CC[15] __attribute__((aligned(4))) = "Meteor -RR -RR";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_461DC[16] __attribute__((aligned(4))) = "\203\201\203e\203I RR RR\000\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_461EC[10] __attribute__((aligned(4))) = "Tiger -RZ";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_461F8[12] __attribute__((aligned(8))) = "\203^\203C\203K\201[ RZ";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_46204[15] __attribute__((aligned(4))) = "Hornet -FX -FX";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_46214[20] __attribute__((aligned(4))) = "\203z\201[\203l\203b\203g FX FX\000\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_46228[11] __attribute__((aligned(8))) = "Jupiter -Q";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_46234[16] __attribute__((aligned(4))) = "\203W\203\205\203s\203^\201[ Q\000\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_46244[12] __attribute__((aligned(4))) = "Comet -V -V";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_46250[16] __attribute__((aligned(8))) = "\203R\203\201\203b\203g V V\000\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_46260[14] __attribute__((aligned(8))) = "Crown -77 -77";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_46270[16] __attribute__((aligned(8))) = "\203N\203\211\203E\203\223 77 77\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_46280[13] __attribute__((aligned(8))) = "Triple -Z -Z";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_46290[16] __attribute__((aligned(8))) = "\203g\203\212\203v\203\213 Z Z\000\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_462A0[2] __attribute__((aligned(8))) = " ";
-
-#pragma explicit_zero_data on
-__declspec(section ".data") u8 lbl_1_data_462A4[0x14] __attribute__((aligned(4))) = {
-    0x25U, 0x73U, 0x00U, 0x00U, 0x25U, 0x73U, 0x25U, 0x73U, 0x00U, 0x00U, 0x00U, 0x00U, 0x25U, 0x73U, 0x20U, 0x25U, 0x73U, 0x00U, 0x00U, 0x00U
-};
-#pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const f32 lbl_1_rodata_99D8[75] __attribute__((aligned(4))) = {
-    -0.0f, 2.5243549e-29f, -0.0f, -0.0f, -0.0f, -0.0f, 0.0f, -0.0f, 2.5243549e-29f, 3.68934881e+19f, -0.0f, -2.5243549e-29f, 0.0f, 1.08420217e-19f, 1.08420217e-19f, -0.0f, -0.0f, 2.5243549e-29f, 0.0f, 1.08420217e-19f, 1.08420217e-19f, -0.0f, -2.5243549e-29f, 0.0f, 0.0f, -0.0f, 2.5243549e-29f, -0.0f, 0.0f, -0.0f, -0.0f, -0.0f, 1.08420217e-19f, -0.0f, 3.68934881e+19f, -0.0f, 0.0f, 1.08420217e-19f, 2.5243549e-29f, 0.0f, -0.0f, 0.0f, -0.0f, -0.0f, 2.5243549e-29f, 1.08420217e-19f, -2.5243549e-29f, 0.0f, -2.5243549e-29f, 1.08420217e-19f, -1.26116862e-44f, -3.64337601e-44f, 2.5243555e-29f, 3.68934925e+19f, 3.36311631e-44f, -1.40129846e-44f, -2.80259693e-45f, -2.5243558e-29f, 1.40129846e-44f, -1.54142831e-44f, 3.78350585e-44f, 1.08420424e-19f, -2.5243555e-29f, -2.66246708e-44f, 1.08420553e-19f, 1.54142831e-44f, -3.50324616e-44f, 1.08420217e-19f, -3.78350585e-44f, 1.08420437e-19f, 2.52436031e-29f, -1.12103877e-44f, -2.52233724e-44f, 2.5243558e-29f, 4.20389539e-45f
-};
-#pragma explicit_zero_data reset
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const Data_lbl_1_rodata_9B04 lbl_1_rodata_9B04 __attribute__((aligned(4))) = {
-    (u8 *)&lbl_1_data_44F58,
-    (u8 *)&lbl_1_data_44F60,
-    (u8 *)&lbl_1_data_44F68,
-    (u8 *)&lbl_1_data_44F70,
-    (u8 *)&lbl_1_data_44F78,
-    (u8 *)&lbl_1_data_44F80,
-    (u8 *)&lbl_1_data_44F88,
-    (u8 *)&lbl_1_data_44F90,
-    (u8 *)&lbl_1_data_44F98,
-    (u8 *)&lbl_1_data_44FA0,
-    (u8 *)&lbl_1_data_44FA8,
-    (u8 *)&lbl_1_data_44FB0,
-    (u8 *)&lbl_1_data_44FB8,
-    (u8 *)&lbl_1_data_44FC0,
-    (u8 *)&lbl_1_data_44FC8,
-    (u8 *)&lbl_1_data_44FD0,
-    (u8 *)&lbl_1_data_44FD8,
-    (u8 *)&lbl_1_data_44FE0,
-    (u8 *)&lbl_1_data_44FE8,
-    (u8 *)&lbl_1_data_44FF0,
-    (u8 *)&lbl_1_data_44FF8,
-    (u8 *)&lbl_1_data_45000,
-    (u8 *)&lbl_1_data_45008,
-    (u8 *)&lbl_1_data_45010,
-    (u8 *)&lbl_1_data_45018,
-    (u8 *)&lbl_1_data_45020,
-    (u8 *)&lbl_1_data_45028,
-    (u8 *)&lbl_1_data_45030,
-    (u8 *)&lbl_1_data_45038,
-    (u8 *)&lbl_1_data_45040,
-    (u8 *)&lbl_1_data_45048,
-    (u8 *)&lbl_1_data_45050,
-    (u8 *)&lbl_1_data_45058,
-    (u8 *)&lbl_1_data_45060,
-    (u8 *)&lbl_1_data_45068,
-    (u8 *)&lbl_1_data_45070,
-    (u8 *)&lbl_1_data_45078,
-    (u8 *)&lbl_1_data_45080,
-    (u8 *)&lbl_1_data_45088,
-    (u8 *)&lbl_1_data_45090,
-    (u8 *)&lbl_1_data_45098,
-    (u8 *)&lbl_1_data_450A0,
-    (u8 *)&lbl_1_data_450A8,
-    (u8 *)&lbl_1_data_450B0,
-    (u8 *)&lbl_1_data_450B8,
-    (u8 *)&lbl_1_data_450C0,
-    (u8 *)&lbl_1_data_450C8,
-    (u8 *)&lbl_1_data_450D0,
-    (u8 *)&lbl_1_data_450D8,
-    (u8 *)&lbl_1_data_450E0,
-    (u8 *)&lbl_1_data_450E8,
-    (u8 *)&lbl_1_data_450F0,
-    (u8 *)&lbl_1_data_450F8,
-    (u8 *)&lbl_1_data_45100,
-    (u8 *)&lbl_1_data_45108,
-    (u8 *)&lbl_1_data_45110,
-    (u8 *)&lbl_1_data_45118,
-    (u8 *)&lbl_1_data_45120,
-    (u8 *)&lbl_1_data_45128,
-    (u8 *)&lbl_1_data_45130,
-    (u8 *)&lbl_1_data_45138,
-    (u8 *)&lbl_1_data_45140,
-    (u8 *)&lbl_1_data_45148,
-    (u8 *)&lbl_1_data_45150,
-    (u8 *)&lbl_1_data_45158,
-    (u8 *)&lbl_1_data_45160,
-    (u8 *)&lbl_1_data_45168,
-    (u8 *)&lbl_1_data_45170,
-    (u8 *)&lbl_1_data_45178,
-    (u8 *)&lbl_1_data_45180,
-    (u8 *)&lbl_1_data_45188,
-    (u8 *)&lbl_1_data_45190,
-    (u8 *)&lbl_1_data_45198,
-    (u8 *)&lbl_1_data_451A0,
-    (u8 *)&lbl_1_data_451A8
-};
-#pragma explicit_zero_data reset
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const Data_lbl_1_rodata_9C30 lbl_1_rodata_9C30 __attribute__((aligned(4))) = {
-    0x3F800000U,
-    (u8 *)&lbl_1_data_45230,
-    (u8 *)&lbl_1_data_45230,
-    (u8 *)&lbl_1_data_45230,
-    (u8 *)&lbl_1_data_45230,
-    (u8 *)&lbl_1_data_45230,
-    (u8 *)&lbl_1_data_45234,
-    (u8 *)&lbl_1_data_45244,
-    (u8 *)&lbl_1_data_45244,
-    (u8 *)&lbl_1_data_45244,
-    (u8 *)&lbl_1_data_45244,
-    (u8 *)&lbl_1_data_45244,
-    (u8 *)&lbl_1_data_45248,
-    (u8 *)&lbl_1_data_45254,
-    (u8 *)&lbl_1_data_45254,
-    (u8 *)&lbl_1_data_45254,
-    (u8 *)&lbl_1_data_45254,
-    (u8 *)&lbl_1_data_45254,
-    (u8 *)&lbl_1_data_45258,
-    (u8 *)&lbl_1_data_45244,
-    (u8 *)&lbl_1_data_45244,
-    (u8 *)&lbl_1_data_45244,
-    (u8 *)&lbl_1_data_45244,
-    (u8 *)&lbl_1_data_45244,
-    (u8 *)&lbl_1_data_45268,
-    (u8 *)&lbl_1_data_45254,
-    (u8 *)&lbl_1_data_45254,
-    (u8 *)&lbl_1_data_45254,
-    (u8 *)&lbl_1_data_45254,
-    (u8 *)&lbl_1_data_45254,
-    (u8 *)&lbl_1_data_45270,
-    (u8 *)&lbl_1_data_4527C,
-    (u8 *)&lbl_1_data_4527C,
-    (u8 *)&lbl_1_data_4527C,
-    (u8 *)&lbl_1_data_4527C,
-    (u8 *)&lbl_1_data_4527C,
-    (u8 *)&lbl_1_data_45280,
-    (u8 *)&lbl_1_data_4528C,
-    (u8 *)&lbl_1_data_4528C,
-    (u8 *)&lbl_1_data_4528C,
-    (u8 *)&lbl_1_data_4528C,
-    (u8 *)&lbl_1_data_4528C,
-    (u8 *)&lbl_1_data_45290
-};
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const u8 lbl_1_rodata_9CDC[1200] __attribute__((aligned(4))) = {
-    0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x0FU, 0x10U, 0x00U, 0x00U, 0x00U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x00U, 0x00U, 0x04U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x00U, 0x00U, 0x06U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x04U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x00U, 0x00U, 0x08U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x0FU, 0x10U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x63U, 0x60U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0BU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x0FU, 0x90U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0CU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0DU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x05U, 0x20U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0EU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x03U, 0x20U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0FU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x00U, 0x00U, 0x10U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x00U, 0x00U, 0x11U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x0FU, 0x10U, 0x00U, 0x00U, 0x00U, 0x00U, 0x12U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x13U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x04U, 0x20U, 0x00U, 0x00U, 0x00U, 0x00U, 0x14U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x04U, 0x20U, 0x00U, 0x00U, 0x00U, 0x00U, 0x15U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x00U, 0x00U, 0x16U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x0FU, 0x90U, 0x00U, 0x00U, 0x00U, 0x00U, 0x17U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x18U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x19U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1AU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x0FU, 0x10U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1BU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1CU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x04U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1DU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1EU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1FU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x00U, 0x00U, 0x20U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x03U, 0x20U, 0x00U, 0x00U, 0x00U, 0x00U, 0x21U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x00U, 0x00U, 0x22U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x63U, 0x60U, 0x00U, 0x00U, 0x00U, 0x00U, 0x23U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x00U, 0x00U, 0x24U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x25U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x04U, 0x20U, 0x00U, 0x00U, 0x00U, 0x00U, 0x26U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x0FU, 0x10U, 0x00U, 0x00U, 0x00U, 0x00U, 0x27U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x28U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x00U, 0x00U, 0x29U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2AU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2BU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2CU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x0FU, 0x10U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2DU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x04U, 0x20U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2EU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x0FU, 0x90U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2FU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x30U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x0FU, 0x90U, 0x00U, 0x00U, 0x00U, 0x00U, 0x31U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x05U, 0x20U, 0x00U, 0x00U, 0x00U, 0x00U, 0x32U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x09U, 0x00U, 0x33U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x1AU, 0x00U, 0x34U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x0FU, 0x10U, 0x00U, 0x00U, 0x02U, 0x00U, 0x35U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x63U, 0x60U, 0x00U, 0x00U, 0x01U, 0x00U, 0x36U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x04U, 0x00U, 0x00U, 0x00U, 0x18U, 0x00U, 0x37U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x0AU, 0x00U, 0x38U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x02U, 0x00U, 0x39U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x0FU, 0x90U, 0x00U, 0x00U, 0x03U, 0x00U, 0x3AU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x0AU, 0x00U, 0x3BU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x0BU, 0x00U, 0x3CU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x1BU, 0x00U, 0x3DU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x05U, 0x20U, 0x00U, 0x00U, 0x10U, 0x00U, 0x3EU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x0FU, 0x90U, 0x00U, 0x00U, 0x02U, 0x00U, 0x3FU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x13U, 0x00U, 0x40U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x04U, 0x20U, 0x00U, 0x00U, 0x1AU, 0x00U, 0x41U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x0BU, 0x00U, 0x42U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x19U, 0x00U, 0x43U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x03U, 0x20U, 0x00U, 0x00U, 0x00U, 0x00U, 0x44U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x1BU, 0x00U, 0x45U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x04U, 0x20U, 0x00U, 0x00U, 0x11U, 0x00U, 0x46U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x0FU, 0x10U, 0x00U, 0x00U, 0x12U, 0x00U, 0x47U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x08U, 0x00U, 0x48U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x08U, 0x80U, 0x00U, 0x00U, 0x12U, 0x00U, 0x49U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x0FU, 0x10U, 0x00U, 0x00U, 0x03U, 0x00U, 0x4AU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x03U
-};
-#pragma explicit_zero_data reset
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const Data_lbl_1_rodata_A18C lbl_1_rodata_A18C __attribute__((aligned(4))) = {
-    (u8 *)&lbl_1_data_452A0,
-    (u8 *)&lbl_1_data_452A0,
-    (u8 *)&lbl_1_data_452A0,
-    (u8 *)&lbl_1_data_452A0,
-    (u8 *)&lbl_1_data_452A0,
-    (u8 *)&lbl_1_data_452BC,
-    (u8 *)&lbl_1_data_452E4,
-    (u8 *)&lbl_1_data_452E4,
-    (u8 *)&lbl_1_data_452E4,
-    (u8 *)&lbl_1_data_452E4,
-    (u8 *)&lbl_1_data_452E4,
-    (u8 *)&lbl_1_data_45300,
-    (u8 *)&lbl_1_data_45328,
-    (u8 *)&lbl_1_data_45328,
-    (u8 *)&lbl_1_data_45328,
-    (u8 *)&lbl_1_data_45328,
-    (u8 *)&lbl_1_data_45328,
-    (u8 *)&lbl_1_data_45344,
-    (u8 *)&lbl_1_data_45370,
-    (u8 *)&lbl_1_data_45370,
-    (u8 *)&lbl_1_data_45370,
-    (u8 *)&lbl_1_data_45370,
-    (u8 *)&lbl_1_data_45370,
-    (u8 *)&lbl_1_data_45390,
-    (u8 *)&lbl_1_data_453B4,
-    (u8 *)&lbl_1_data_453B4,
-    (u8 *)&lbl_1_data_453B4,
-    (u8 *)&lbl_1_data_453B4,
-    (u8 *)&lbl_1_data_453B4,
-    (u8 *)&lbl_1_data_453D0,
-    (u8 *)&lbl_1_data_453FC,
-    (u8 *)&lbl_1_data_453FC,
-    (u8 *)&lbl_1_data_453FC,
-    (u8 *)&lbl_1_data_453FC,
-    (u8 *)&lbl_1_data_453FC,
-    (u8 *)&lbl_1_data_45418,
-    (u8 *)&lbl_1_data_45440,
-    (u8 *)&lbl_1_data_45440,
-    (u8 *)&lbl_1_data_45440,
-    (u8 *)&lbl_1_data_45440,
-    (u8 *)&lbl_1_data_45440,
-    (u8 *)&lbl_1_data_45460,
-    (u8 *)&lbl_1_data_45488,
-    (u8 *)&lbl_1_data_45488,
-    (u8 *)&lbl_1_data_45488,
-    (u8 *)&lbl_1_data_45488,
-    (u8 *)&lbl_1_data_45488,
-    (u8 *)&lbl_1_data_454A4,
-    (u8 *)&lbl_1_data_454D0,
-    (u8 *)&lbl_1_data_454D0,
-    (u8 *)&lbl_1_data_454D0,
-    (u8 *)&lbl_1_data_454D0,
-    (u8 *)&lbl_1_data_454D0,
-    (u8 *)&lbl_1_data_454E8,
-    (u8 *)&lbl_1_data_4550C,
-    (u8 *)&lbl_1_data_4550C,
-    (u8 *)&lbl_1_data_4550C,
-    (u8 *)&lbl_1_data_4550C,
-    (u8 *)&lbl_1_data_4550C,
-    (u8 *)&lbl_1_data_45528,
-    (u8 *)&lbl_1_data_45550,
-    (u8 *)&lbl_1_data_45550,
-    (u8 *)&lbl_1_data_45550,
-    (u8 *)&lbl_1_data_45550,
-    (u8 *)&lbl_1_data_45550,
-    (u8 *)&lbl_1_data_4556C,
-    (u8 *)&lbl_1_data_45594,
-    (u8 *)&lbl_1_data_45594,
-    (u8 *)&lbl_1_data_45594,
-    (u8 *)&lbl_1_data_45594,
-    (u8 *)&lbl_1_data_45594,
-    (u8 *)&lbl_1_data_455AC,
-    (u8 *)&lbl_1_data_455CC,
-    (u8 *)&lbl_1_data_455CC,
-    (u8 *)&lbl_1_data_455CC,
-    (u8 *)&lbl_1_data_455CC,
-    (u8 *)&lbl_1_data_455CC,
-    (u8 *)&lbl_1_data_455E8,
-    (u8 *)&lbl_1_data_45610,
-    (u8 *)&lbl_1_data_45610,
-    (u8 *)&lbl_1_data_45610,
-    (u8 *)&lbl_1_data_45610,
-    (u8 *)&lbl_1_data_45610,
-    (u8 *)&lbl_1_data_4562C,
-    (u8 *)&lbl_1_data_45650,
-    (u8 *)&lbl_1_data_45650,
-    (u8 *)&lbl_1_data_45650,
-    (u8 *)&lbl_1_data_45650,
-    (u8 *)&lbl_1_data_45650,
-    (u8 *)&lbl_1_data_4566C,
-    (u8 *)&lbl_1_data_45694,
-    (u8 *)&lbl_1_data_45694,
-    (u8 *)&lbl_1_data_45694,
-    (u8 *)&lbl_1_data_45694,
-    (u8 *)&lbl_1_data_45694,
-    (u8 *)&lbl_1_data_456B4,
-    (u8 *)&lbl_1_data_456E0,
-    (u8 *)&lbl_1_data_456E0,
-    (u8 *)&lbl_1_data_456E0,
-    (u8 *)&lbl_1_data_456E0,
-    (u8 *)&lbl_1_data_456E0,
-    (u8 *)&lbl_1_data_456FC,
-    (u8 *)&lbl_1_data_45720,
-    (u8 *)&lbl_1_data_45720,
-    (u8 *)&lbl_1_data_45720,
-    (u8 *)&lbl_1_data_45720,
-    (u8 *)&lbl_1_data_45720,
-    (u8 *)&lbl_1_data_4573C,
-    (u8 *)&lbl_1_data_45760,
-    (u8 *)&lbl_1_data_45760,
-    (u8 *)&lbl_1_data_45760,
-    (u8 *)&lbl_1_data_45760,
-    (u8 *)&lbl_1_data_45760,
-    (u8 *)&lbl_1_data_4577C,
-    (u8 *)&lbl_1_data_457A0,
-    (u8 *)&lbl_1_data_457A0,
-    (u8 *)&lbl_1_data_457A0,
-    (u8 *)&lbl_1_data_457A0,
-    (u8 *)&lbl_1_data_457A0,
-    (u8 *)&lbl_1_data_457B8,
-    (u8 *)&lbl_1_data_457D8,
-    (u8 *)&lbl_1_data_457D8,
-    (u8 *)&lbl_1_data_457D8,
-    (u8 *)&lbl_1_data_457D8,
-    (u8 *)&lbl_1_data_457D8,
-    (u8 *)&lbl_1_data_457F0,
-    (u8 *)&lbl_1_data_45810,
-    (u8 *)&lbl_1_data_45810,
-    (u8 *)&lbl_1_data_45810,
-    (u8 *)&lbl_1_data_45810,
-    (u8 *)&lbl_1_data_45810,
-    (u8 *)&lbl_1_data_45828,
-    (u8 *)&lbl_1_data_4584C,
-    (u8 *)&lbl_1_data_4584C,
-    (u8 *)&lbl_1_data_4584C,
-    (u8 *)&lbl_1_data_4584C,
-    (u8 *)&lbl_1_data_4584C,
-    (u8 *)&lbl_1_data_45868,
-    (u8 *)&lbl_1_data_4588C,
-    (u8 *)&lbl_1_data_4588C,
-    (u8 *)&lbl_1_data_4588C,
-    (u8 *)&lbl_1_data_4588C,
-    (u8 *)&lbl_1_data_4588C,
-    (u8 *)&lbl_1_data_458A8,
-    (u8 *)&lbl_1_data_458D4,
-    (u8 *)&lbl_1_data_458D4,
-    (u8 *)&lbl_1_data_458D4,
-    (u8 *)&lbl_1_data_458D4,
-    (u8 *)&lbl_1_data_458D4,
-    (u8 *)&lbl_1_data_458F0,
-    (u8 *)&lbl_1_data_45914,
-    (u8 *)&lbl_1_data_45914,
-    (u8 *)&lbl_1_data_45914,
-    (u8 *)&lbl_1_data_45914,
-    (u8 *)&lbl_1_data_45914,
-    (u8 *)&lbl_1_data_45930,
-    (u8 *)&lbl_1_data_45954,
-    (u8 *)&lbl_1_data_45954,
-    (u8 *)&lbl_1_data_45954,
-    (u8 *)&lbl_1_data_45954,
-    (u8 *)&lbl_1_data_45954,
-    (u8 *)&lbl_1_data_45970,
-    (u8 *)&lbl_1_data_45998,
-    (u8 *)&lbl_1_data_45998,
-    (u8 *)&lbl_1_data_45998,
-    (u8 *)&lbl_1_data_45998,
-    (u8 *)&lbl_1_data_45998,
-    (u8 *)&lbl_1_data_459B8,
-    (u8 *)&lbl_1_data_459E0,
-    (u8 *)&lbl_1_data_459E0,
-    (u8 *)&lbl_1_data_459E0,
-    (u8 *)&lbl_1_data_459E0,
-    (u8 *)&lbl_1_data_459E0,
-    (u8 *)&lbl_1_data_459FC,
-    (u8 *)&lbl_1_data_45A20,
-    (u8 *)&lbl_1_data_45A20,
-    (u8 *)&lbl_1_data_45A20,
-    (u8 *)&lbl_1_data_45A20,
-    (u8 *)&lbl_1_data_45A20,
-    (u8 *)&lbl_1_data_45A34,
-    (u8 *)&lbl_1_data_45A5C,
-    (u8 *)&lbl_1_data_45A5C,
-    (u8 *)&lbl_1_data_45A5C,
-    (u8 *)&lbl_1_data_45A5C,
-    (u8 *)&lbl_1_data_45A5C,
-    (u8 *)&lbl_1_data_45A74,
-    (u8 *)&lbl_1_data_45A98,
-    (u8 *)&lbl_1_data_45A98,
-    (u8 *)&lbl_1_data_45A98,
-    (u8 *)&lbl_1_data_45A98,
-    (u8 *)&lbl_1_data_45A98,
-    (u8 *)&lbl_1_data_45AB4,
-    (u8 *)&lbl_1_data_45AE0,
-    (u8 *)&lbl_1_data_45AE0,
-    (u8 *)&lbl_1_data_45AE0,
-    (u8 *)&lbl_1_data_45AE0,
-    (u8 *)&lbl_1_data_45AE0,
-    (u8 *)&lbl_1_data_45AF8,
-    (u8 *)&lbl_1_data_45B1C,
-    (u8 *)&lbl_1_data_45B1C,
-    (u8 *)&lbl_1_data_45B1C,
-    (u8 *)&lbl_1_data_45B1C,
-    (u8 *)&lbl_1_data_45B1C,
-    (u8 *)&lbl_1_data_45B34,
-    (u8 *)&lbl_1_data_45B54,
-    (u8 *)&lbl_1_data_45B54,
-    (u8 *)&lbl_1_data_45B54,
-    (u8 *)&lbl_1_data_45B54,
-    (u8 *)&lbl_1_data_45B54,
-    (u8 *)&lbl_1_data_45B70,
-    (u8 *)&lbl_1_data_45B94,
-    (u8 *)&lbl_1_data_45B94,
-    (u8 *)&lbl_1_data_45B94,
-    (u8 *)&lbl_1_data_45B94,
-    (u8 *)&lbl_1_data_45B94,
-    (u8 *)&lbl_1_data_45BB0,
-    (u8 *)&lbl_1_data_45BD8,
-    (u8 *)&lbl_1_data_45BD8,
-    (u8 *)&lbl_1_data_45BD8,
-    (u8 *)&lbl_1_data_45BD8,
-    (u8 *)&lbl_1_data_45BD8,
-    (u8 *)&lbl_1_data_45BF4,
-    (u8 *)&lbl_1_data_45C20,
-    (u8 *)&lbl_1_data_45C20,
-    (u8 *)&lbl_1_data_45C20,
-    (u8 *)&lbl_1_data_45C20,
-    (u8 *)&lbl_1_data_45C20,
-    (u8 *)&lbl_1_data_45C3C,
-    (u8 *)&lbl_1_data_45C64,
-    (u8 *)&lbl_1_data_45C64,
-    (u8 *)&lbl_1_data_45C64,
-    (u8 *)&lbl_1_data_45C64,
-    (u8 *)&lbl_1_data_45C64,
-    (u8 *)&lbl_1_data_45C80,
-    (u8 *)&lbl_1_data_45CA8,
-    (u8 *)&lbl_1_data_45CA8,
-    (u8 *)&lbl_1_data_45CA8,
-    (u8 *)&lbl_1_data_45CA8,
-    (u8 *)&lbl_1_data_45CA8,
-    (u8 *)&lbl_1_data_45CC0,
-    (u8 *)&lbl_1_data_45CE4,
-    (u8 *)&lbl_1_data_45CE4,
-    (u8 *)&lbl_1_data_45CE4,
-    (u8 *)&lbl_1_data_45CE4,
-    (u8 *)&lbl_1_data_45CE4,
-    (u8 *)&lbl_1_data_45CFC,
-    (u8 *)&lbl_1_data_45D20,
-    (u8 *)&lbl_1_data_45D20,
-    (u8 *)&lbl_1_data_45D20,
-    (u8 *)&lbl_1_data_45D20,
-    (u8 *)&lbl_1_data_45D20,
-    (u8 *)&lbl_1_data_45D3C,
-    (u8 *)&lbl_1_data_45D68,
-    (u8 *)&lbl_1_data_45D68,
-    (u8 *)&lbl_1_data_45D68,
-    (u8 *)&lbl_1_data_45D68,
-    (u8 *)&lbl_1_data_45D68,
-    (u8 *)&lbl_1_data_45D80,
-    (u8 *)&lbl_1_data_45DA4,
-    (u8 *)&lbl_1_data_45DA4,
-    (u8 *)&lbl_1_data_45DA4,
-    (u8 *)&lbl_1_data_45DA4,
-    (u8 *)&lbl_1_data_45DA4,
-    (u8 *)&lbl_1_data_45DC4,
-    (u8 *)&lbl_1_data_45DF0,
-    (u8 *)&lbl_1_data_45DF0,
-    (u8 *)&lbl_1_data_45DF0,
-    (u8 *)&lbl_1_data_45DF0,
-    (u8 *)&lbl_1_data_45DF0,
-    (u8 *)&lbl_1_data_45E0C,
-    (u8 *)&lbl_1_data_45E30,
-    (u8 *)&lbl_1_data_45E30,
-    (u8 *)&lbl_1_data_45E30,
-    (u8 *)&lbl_1_data_45E30,
-    (u8 *)&lbl_1_data_45E30,
-    (u8 *)&lbl_1_data_45E4C,
-    (u8 *)&lbl_1_data_45E70,
-    (u8 *)&lbl_1_data_45E70,
-    (u8 *)&lbl_1_data_45E70,
-    (u8 *)&lbl_1_data_45E70,
-    (u8 *)&lbl_1_data_45E70,
-    (u8 *)&lbl_1_data_45E8C,
-    (u8 *)&lbl_1_data_45EB8,
-    (u8 *)&lbl_1_data_45EB8,
-    (u8 *)&lbl_1_data_45EB8,
-    (u8 *)&lbl_1_data_45EB8,
-    (u8 *)&lbl_1_data_45EB8,
-    (u8 *)&lbl_1_data_45ED4,
-    (u8 *)&lbl_1_data_45EFC,
-    (u8 *)&lbl_1_data_45EFC,
-    (u8 *)&lbl_1_data_45EFC,
-    (u8 *)&lbl_1_data_45EFC,
-    (u8 *)&lbl_1_data_45EFC,
-    (u8 *)&lbl_1_data_45F14,
-    (u8 *)&lbl_1_data_45F38,
-    (u8 *)&lbl_1_data_45F38,
-    (u8 *)&lbl_1_data_45F38,
-    (u8 *)&lbl_1_data_45F38,
-    (u8 *)&lbl_1_data_45F38,
-    (u8 *)&lbl_1_data_45F54,
-    (u8 *)&lbl_1_data_45F7C,
-    (u8 *)&lbl_1_data_45F7C,
-    (u8 *)&lbl_1_data_45F7C,
-    (u8 *)&lbl_1_data_45F7C,
-    (u8 *)&lbl_1_data_45F7C,
-    (u8 *)&lbl_1_data_45F88,
-    (u8 *)&lbl_1_data_45F94,
-    (u8 *)&lbl_1_data_45F94,
-    (u8 *)&lbl_1_data_45F94,
-    (u8 *)&lbl_1_data_45F94,
-    (u8 *)&lbl_1_data_45F94,
-    (u8 *)&lbl_1_data_45FA8,
-    (u8 *)&lbl_1_data_45FC0,
-    (u8 *)&lbl_1_data_45FC0,
-    (u8 *)&lbl_1_data_45FC0,
-    (u8 *)&lbl_1_data_45FC0,
-    (u8 *)&lbl_1_data_45FC0,
-    (u8 *)&lbl_1_data_45FD0,
-    (u8 *)&lbl_1_data_45FE0,
-    (u8 *)&lbl_1_data_45FE0,
-    (u8 *)&lbl_1_data_45FE0,
-    (u8 *)&lbl_1_data_45FE0,
-    (u8 *)&lbl_1_data_45FE0,
-    (u8 *)&lbl_1_data_45FEC,
-    (u8 *)&lbl_1_data_45FFC,
-    (u8 *)&lbl_1_data_45FFC,
-    (u8 *)&lbl_1_data_45FFC,
-    (u8 *)&lbl_1_data_45FFC,
-    (u8 *)&lbl_1_data_45FFC,
-    (u8 *)&lbl_1_data_46008,
-    (u8 *)&lbl_1_data_46014,
-    (u8 *)&lbl_1_data_46014,
-    (u8 *)&lbl_1_data_46014,
-    (u8 *)&lbl_1_data_46014,
-    (u8 *)&lbl_1_data_46014,
-    (u8 *)&lbl_1_data_46024,
-    (u8 *)&lbl_1_data_46034,
-    (u8 *)&lbl_1_data_46034,
-    (u8 *)&lbl_1_data_46034,
-    (u8 *)&lbl_1_data_46034,
-    (u8 *)&lbl_1_data_46034,
-    (u8 *)&lbl_1_data_46048,
-    (u8 *)&lbl_1_data_46060,
-    (u8 *)&lbl_1_data_46060,
-    (u8 *)&lbl_1_data_46060,
-    (u8 *)&lbl_1_data_46060,
-    (u8 *)&lbl_1_data_46060,
-    (u8 *)&lbl_1_data_46070,
-    (u8 *)&lbl_1_data_46080,
-    (u8 *)&lbl_1_data_46080,
-    (u8 *)&lbl_1_data_46080,
-    (u8 *)&lbl_1_data_46080,
-    (u8 *)&lbl_1_data_46080,
-    (u8 *)&lbl_1_data_46090,
-    (u8 *)&lbl_1_data_460A0,
-    (u8 *)&lbl_1_data_460A0,
-    (u8 *)&lbl_1_data_460A0,
-    (u8 *)&lbl_1_data_460A0,
-    (u8 *)&lbl_1_data_460A0,
-    (u8 *)&lbl_1_data_460B0,
-    (u8 *)&lbl_1_data_460C8,
-    (u8 *)&lbl_1_data_460C8,
-    (u8 *)&lbl_1_data_460C8,
-    (u8 *)&lbl_1_data_460C8,
-    (u8 *)&lbl_1_data_460C8,
-    (u8 *)&lbl_1_data_460DC,
-    (u8 *)&lbl_1_data_460F4,
-    (u8 *)&lbl_1_data_460F4,
-    (u8 *)&lbl_1_data_460F4,
-    (u8 *)&lbl_1_data_460F4,
-    (u8 *)&lbl_1_data_460F4,
-    (u8 *)&lbl_1_data_46100,
-    (u8 *)&lbl_1_data_4610C,
-    (u8 *)&lbl_1_data_4610C,
-    (u8 *)&lbl_1_data_4610C,
-    (u8 *)&lbl_1_data_4610C,
-    (u8 *)&lbl_1_data_4610C,
-    (u8 *)&lbl_1_data_4611C,
-    (u8 *)&lbl_1_data_4612C,
-    (u8 *)&lbl_1_data_4612C,
-    (u8 *)&lbl_1_data_4612C,
-    (u8 *)&lbl_1_data_4612C,
-    (u8 *)&lbl_1_data_4612C,
-    (u8 *)&lbl_1_data_46140,
-    (u8 *)&lbl_1_data_46154,
-    (u8 *)&lbl_1_data_46154,
-    (u8 *)&lbl_1_data_46154,
-    (u8 *)&lbl_1_data_46154,
-    (u8 *)&lbl_1_data_46154,
-    (u8 *)&lbl_1_data_46164,
-    (u8 *)&lbl_1_data_46178,
-    (u8 *)&lbl_1_data_46178,
-    (u8 *)&lbl_1_data_46178,
-    (u8 *)&lbl_1_data_46178,
-    (u8 *)&lbl_1_data_46178,
-    (u8 *)&lbl_1_data_46188,
-    (u8 *)&lbl_1_data_46198,
-    (u8 *)&lbl_1_data_46198,
-    (u8 *)&lbl_1_data_46198,
-    (u8 *)&lbl_1_data_46198,
-    (u8 *)&lbl_1_data_46198,
-    (u8 *)&lbl_1_data_461A4,
-    (u8 *)&lbl_1_data_461B4,
-    (u8 *)&lbl_1_data_461B4,
-    (u8 *)&lbl_1_data_461B4,
-    (u8 *)&lbl_1_data_461B4,
-    (u8 *)&lbl_1_data_461B4,
-    (u8 *)&lbl_1_data_461C0,
-    (u8 *)&lbl_1_data_461CC,
-    (u8 *)&lbl_1_data_461CC,
-    (u8 *)&lbl_1_data_461CC,
-    (u8 *)&lbl_1_data_461CC,
-    (u8 *)&lbl_1_data_461CC,
-    (u8 *)&lbl_1_data_461DC,
-    (u8 *)&lbl_1_data_461EC,
-    (u8 *)&lbl_1_data_461EC,
-    (u8 *)&lbl_1_data_461EC,
-    (u8 *)&lbl_1_data_461EC,
-    (u8 *)&lbl_1_data_461EC,
-    (u8 *)&lbl_1_data_461F8,
-    (u8 *)&lbl_1_data_46204,
-    (u8 *)&lbl_1_data_46204,
-    (u8 *)&lbl_1_data_46204,
-    (u8 *)&lbl_1_data_46204,
-    (u8 *)&lbl_1_data_46204,
-    (u8 *)&lbl_1_data_46214,
-    (u8 *)&lbl_1_data_46228,
-    (u8 *)&lbl_1_data_46228,
-    (u8 *)&lbl_1_data_46228,
-    (u8 *)&lbl_1_data_46228,
-    (u8 *)&lbl_1_data_46228,
-    (u8 *)&lbl_1_data_46234,
-    (u8 *)&lbl_1_data_46244,
-    (u8 *)&lbl_1_data_46244,
-    (u8 *)&lbl_1_data_46244,
-    (u8 *)&lbl_1_data_46244,
-    (u8 *)&lbl_1_data_46244,
-    (u8 *)&lbl_1_data_46250,
-    (u8 *)&lbl_1_data_46260,
-    (u8 *)&lbl_1_data_46260,
-    (u8 *)&lbl_1_data_46260,
-    (u8 *)&lbl_1_data_46260,
-    (u8 *)&lbl_1_data_46260,
-    (u8 *)&lbl_1_data_46270,
-    (u8 *)&lbl_1_data_46280,
-    (u8 *)&lbl_1_data_46280,
-    (u8 *)&lbl_1_data_46280,
-    (u8 *)&lbl_1_data_46280,
-    (u8 *)&lbl_1_data_46280,
-    (u8 *)&lbl_1_data_46290
-};
-#pragma explicit_zero_data reset
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const Data_lbl_1_rodata_A894 lbl_1_rodata_A894 __attribute__((aligned(4))) = {
-    (u8 *)&lbl_1_data_452A0,
-    (u8 *)&lbl_1_data_452A0,
-    (u8 *)&lbl_1_data_452A0,
-    (u8 *)&lbl_1_data_452A0,
-    (u8 *)&lbl_1_data_452A0,
-    (u8 *)&lbl_1_data_452BC,
-    (u8 *)&lbl_1_data_452E4,
-    (u8 *)&lbl_1_data_452E4,
-    (u8 *)&lbl_1_data_452E4,
-    (u8 *)&lbl_1_data_452E4,
-    (u8 *)&lbl_1_data_452E4,
-    (u8 *)&lbl_1_data_45300,
-    (u8 *)&lbl_1_data_45328,
-    (u8 *)&lbl_1_data_45328,
-    (u8 *)&lbl_1_data_45328,
-    (u8 *)&lbl_1_data_45328,
-    (u8 *)&lbl_1_data_45328,
-    (u8 *)&lbl_1_data_45344,
-    (u8 *)&lbl_1_data_45370,
-    (u8 *)&lbl_1_data_45370,
-    (u8 *)&lbl_1_data_45370,
-    (u8 *)&lbl_1_data_45370,
-    (u8 *)&lbl_1_data_45370,
-    (u8 *)&lbl_1_data_45390,
-    (u8 *)&lbl_1_data_453B4,
-    (u8 *)&lbl_1_data_453B4,
-    (u8 *)&lbl_1_data_453B4,
-    (u8 *)&lbl_1_data_453B4,
-    (u8 *)&lbl_1_data_453B4,
-    (u8 *)&lbl_1_data_453D0,
-    (u8 *)&lbl_1_data_453FC,
-    (u8 *)&lbl_1_data_453FC,
-    (u8 *)&lbl_1_data_453FC,
-    (u8 *)&lbl_1_data_453FC,
-    (u8 *)&lbl_1_data_453FC,
-    (u8 *)&lbl_1_data_45418,
-    (u8 *)&lbl_1_data_45440,
-    (u8 *)&lbl_1_data_45440,
-    (u8 *)&lbl_1_data_45440,
-    (u8 *)&lbl_1_data_45440,
-    (u8 *)&lbl_1_data_45440,
-    (u8 *)&lbl_1_data_45460,
-    (u8 *)&lbl_1_data_45488,
-    (u8 *)&lbl_1_data_45488,
-    (u8 *)&lbl_1_data_45488,
-    (u8 *)&lbl_1_data_45488,
-    (u8 *)&lbl_1_data_45488,
-    (u8 *)&lbl_1_data_454A4,
-    (u8 *)&lbl_1_data_454D0,
-    (u8 *)&lbl_1_data_454D0,
-    (u8 *)&lbl_1_data_454D0,
-    (u8 *)&lbl_1_data_454D0,
-    (u8 *)&lbl_1_data_454D0,
-    (u8 *)&lbl_1_data_454E8,
-    (u8 *)&lbl_1_data_4550C,
-    (u8 *)&lbl_1_data_4550C,
-    (u8 *)&lbl_1_data_4550C,
-    (u8 *)&lbl_1_data_4550C,
-    (u8 *)&lbl_1_data_4550C,
-    (u8 *)&lbl_1_data_45528,
-    (u8 *)&lbl_1_data_45550,
-    (u8 *)&lbl_1_data_45550,
-    (u8 *)&lbl_1_data_45550,
-    (u8 *)&lbl_1_data_45550,
-    (u8 *)&lbl_1_data_45550,
-    (u8 *)&lbl_1_data_4556C,
-    (u8 *)&lbl_1_data_45594,
-    (u8 *)&lbl_1_data_45594,
-    (u8 *)&lbl_1_data_45594,
-    (u8 *)&lbl_1_data_45594,
-    (u8 *)&lbl_1_data_45594,
-    (u8 *)&lbl_1_data_455AC,
-    (u8 *)&lbl_1_data_455CC,
-    (u8 *)&lbl_1_data_455CC,
-    (u8 *)&lbl_1_data_455CC,
-    (u8 *)&lbl_1_data_455CC,
-    (u8 *)&lbl_1_data_455CC,
-    (u8 *)&lbl_1_data_455E8,
-    (u8 *)&lbl_1_data_45610,
-    (u8 *)&lbl_1_data_45610,
-    (u8 *)&lbl_1_data_45610,
-    (u8 *)&lbl_1_data_45610,
-    (u8 *)&lbl_1_data_45610,
-    (u8 *)&lbl_1_data_4562C,
-    (u8 *)&lbl_1_data_45650,
-    (u8 *)&lbl_1_data_45650,
-    (u8 *)&lbl_1_data_45650,
-    (u8 *)&lbl_1_data_45650,
-    (u8 *)&lbl_1_data_45650,
-    (u8 *)&lbl_1_data_4566C,
-    (u8 *)&lbl_1_data_45694,
-    (u8 *)&lbl_1_data_45694,
-    (u8 *)&lbl_1_data_45694,
-    (u8 *)&lbl_1_data_45694,
-    (u8 *)&lbl_1_data_45694,
-    (u8 *)&lbl_1_data_456B4,
-    (u8 *)&lbl_1_data_456E0,
-    (u8 *)&lbl_1_data_456E0,
-    (u8 *)&lbl_1_data_456E0,
-    (u8 *)&lbl_1_data_456E0,
-    (u8 *)&lbl_1_data_456E0,
-    (u8 *)&lbl_1_data_456FC,
-    (u8 *)&lbl_1_data_45720,
-    (u8 *)&lbl_1_data_45720,
-    (u8 *)&lbl_1_data_45720,
-    (u8 *)&lbl_1_data_45720,
-    (u8 *)&lbl_1_data_45720,
-    (u8 *)&lbl_1_data_4573C,
-    (u8 *)&lbl_1_data_45760,
-    (u8 *)&lbl_1_data_45760,
-    (u8 *)&lbl_1_data_45760,
-    (u8 *)&lbl_1_data_45760,
-    (u8 *)&lbl_1_data_45760,
-    (u8 *)&lbl_1_data_4577C,
-    (u8 *)&lbl_1_data_457A0,
-    (u8 *)&lbl_1_data_457A0,
-    (u8 *)&lbl_1_data_457A0,
-    (u8 *)&lbl_1_data_457A0,
-    (u8 *)&lbl_1_data_457A0,
-    (u8 *)&lbl_1_data_457B8,
-    (u8 *)&lbl_1_data_457D8,
-    (u8 *)&lbl_1_data_457D8,
-    (u8 *)&lbl_1_data_457D8,
-    (u8 *)&lbl_1_data_457D8,
-    (u8 *)&lbl_1_data_457D8,
-    (u8 *)&lbl_1_data_457F0,
-    (u8 *)&lbl_1_data_45810,
-    (u8 *)&lbl_1_data_45810,
-    (u8 *)&lbl_1_data_45810,
-    (u8 *)&lbl_1_data_45810,
-    (u8 *)&lbl_1_data_45810,
-    (u8 *)&lbl_1_data_45828,
-    (u8 *)&lbl_1_data_4584C,
-    (u8 *)&lbl_1_data_4584C,
-    (u8 *)&lbl_1_data_4584C,
-    (u8 *)&lbl_1_data_4584C,
-    (u8 *)&lbl_1_data_4584C,
-    (u8 *)&lbl_1_data_45868,
-    (u8 *)&lbl_1_data_4588C,
-    (u8 *)&lbl_1_data_4588C,
-    (u8 *)&lbl_1_data_4588C,
-    (u8 *)&lbl_1_data_4588C,
-    (u8 *)&lbl_1_data_4588C,
-    (u8 *)&lbl_1_data_458A8,
-    (u8 *)&lbl_1_data_458D4,
-    (u8 *)&lbl_1_data_458D4,
-    (u8 *)&lbl_1_data_458D4,
-    (u8 *)&lbl_1_data_458D4,
-    (u8 *)&lbl_1_data_458D4,
-    (u8 *)&lbl_1_data_458F0,
-    (u8 *)&lbl_1_data_45914,
-    (u8 *)&lbl_1_data_45914,
-    (u8 *)&lbl_1_data_45914,
-    (u8 *)&lbl_1_data_45914,
-    (u8 *)&lbl_1_data_45914,
-    (u8 *)&lbl_1_data_45930,
-    (u8 *)&lbl_1_data_45954,
-    (u8 *)&lbl_1_data_45954,
-    (u8 *)&lbl_1_data_45954,
-    (u8 *)&lbl_1_data_45954,
-    (u8 *)&lbl_1_data_45954,
-    (u8 *)&lbl_1_data_45970,
-    (u8 *)&lbl_1_data_45998,
-    (u8 *)&lbl_1_data_45998,
-    (u8 *)&lbl_1_data_45998,
-    (u8 *)&lbl_1_data_45998,
-    (u8 *)&lbl_1_data_45998,
-    (u8 *)&lbl_1_data_459B8,
-    (u8 *)&lbl_1_data_459E0,
-    (u8 *)&lbl_1_data_459E0,
-    (u8 *)&lbl_1_data_459E0,
-    (u8 *)&lbl_1_data_459E0,
-    (u8 *)&lbl_1_data_459E0,
-    (u8 *)&lbl_1_data_459FC,
-    (u8 *)&lbl_1_data_45A20,
-    (u8 *)&lbl_1_data_45A20,
-    (u8 *)&lbl_1_data_45A20,
-    (u8 *)&lbl_1_data_45A20,
-    (u8 *)&lbl_1_data_45A20,
-    (u8 *)&lbl_1_data_45A34,
-    (u8 *)&lbl_1_data_45A5C,
-    (u8 *)&lbl_1_data_45A5C,
-    (u8 *)&lbl_1_data_45A5C,
-    (u8 *)&lbl_1_data_45A5C,
-    (u8 *)&lbl_1_data_45A5C,
-    (u8 *)&lbl_1_data_45A74,
-    (u8 *)&lbl_1_data_45A98,
-    (u8 *)&lbl_1_data_45A98,
-    (u8 *)&lbl_1_data_45A98,
-    (u8 *)&lbl_1_data_45A98,
-    (u8 *)&lbl_1_data_45A98,
-    (u8 *)&lbl_1_data_45AB4,
-    (u8 *)&lbl_1_data_45AE0,
-    (u8 *)&lbl_1_data_45AE0,
-    (u8 *)&lbl_1_data_45AE0,
-    (u8 *)&lbl_1_data_45AE0,
-    (u8 *)&lbl_1_data_45AE0,
-    (u8 *)&lbl_1_data_45AF8,
-    (u8 *)&lbl_1_data_45B1C,
-    (u8 *)&lbl_1_data_45B1C,
-    (u8 *)&lbl_1_data_45B1C,
-    (u8 *)&lbl_1_data_45B1C,
-    (u8 *)&lbl_1_data_45B1C,
-    (u8 *)&lbl_1_data_45B34,
-    (u8 *)&lbl_1_data_45B54,
-    (u8 *)&lbl_1_data_45B54,
-    (u8 *)&lbl_1_data_45B54,
-    (u8 *)&lbl_1_data_45B54,
-    (u8 *)&lbl_1_data_45B54,
-    (u8 *)&lbl_1_data_45B70,
-    (u8 *)&lbl_1_data_45B94,
-    (u8 *)&lbl_1_data_45B94,
-    (u8 *)&lbl_1_data_45B94,
-    (u8 *)&lbl_1_data_45B94,
-    (u8 *)&lbl_1_data_45B94,
-    (u8 *)&lbl_1_data_45BB0,
-    (u8 *)&lbl_1_data_45BD8,
-    (u8 *)&lbl_1_data_45BD8,
-    (u8 *)&lbl_1_data_45BD8,
-    (u8 *)&lbl_1_data_45BD8,
-    (u8 *)&lbl_1_data_45BD8,
-    (u8 *)&lbl_1_data_45BF4,
-    (u8 *)&lbl_1_data_45C20,
-    (u8 *)&lbl_1_data_45C20,
-    (u8 *)&lbl_1_data_45C20,
-    (u8 *)&lbl_1_data_45C20,
-    (u8 *)&lbl_1_data_45C20,
-    (u8 *)&lbl_1_data_45C3C,
-    (u8 *)&lbl_1_data_45C64,
-    (u8 *)&lbl_1_data_45C64,
-    (u8 *)&lbl_1_data_45C64,
-    (u8 *)&lbl_1_data_45C64,
-    (u8 *)&lbl_1_data_45C64,
-    (u8 *)&lbl_1_data_45C80,
-    (u8 *)&lbl_1_data_45CA8,
-    (u8 *)&lbl_1_data_45CA8,
-    (u8 *)&lbl_1_data_45CA8,
-    (u8 *)&lbl_1_data_45CA8,
-    (u8 *)&lbl_1_data_45CA8,
-    (u8 *)&lbl_1_data_45CC0,
-    (u8 *)&lbl_1_data_45CE4,
-    (u8 *)&lbl_1_data_45CE4,
-    (u8 *)&lbl_1_data_45CE4,
-    (u8 *)&lbl_1_data_45CE4,
-    (u8 *)&lbl_1_data_45CE4,
-    (u8 *)&lbl_1_data_45CFC,
-    (u8 *)&lbl_1_data_45D20,
-    (u8 *)&lbl_1_data_45D20,
-    (u8 *)&lbl_1_data_45D20,
-    (u8 *)&lbl_1_data_45D20,
-    (u8 *)&lbl_1_data_45D20,
-    (u8 *)&lbl_1_data_45D3C,
-    (u8 *)&lbl_1_data_45D68,
-    (u8 *)&lbl_1_data_45D68,
-    (u8 *)&lbl_1_data_45D68,
-    (u8 *)&lbl_1_data_45D68,
-    (u8 *)&lbl_1_data_45D68,
-    (u8 *)&lbl_1_data_45D80,
-    (u8 *)&lbl_1_data_45DA4,
-    (u8 *)&lbl_1_data_45DA4,
-    (u8 *)&lbl_1_data_45DA4,
-    (u8 *)&lbl_1_data_45DA4,
-    (u8 *)&lbl_1_data_45DA4,
-    (u8 *)&lbl_1_data_45DC4,
-    (u8 *)&lbl_1_data_45DF0,
-    (u8 *)&lbl_1_data_45DF0,
-    (u8 *)&lbl_1_data_45DF0,
-    (u8 *)&lbl_1_data_45DF0,
-    (u8 *)&lbl_1_data_45DF0,
-    (u8 *)&lbl_1_data_45E0C,
-    (u8 *)&lbl_1_data_45E30,
-    (u8 *)&lbl_1_data_45E30,
-    (u8 *)&lbl_1_data_45E30,
-    (u8 *)&lbl_1_data_45E30,
-    (u8 *)&lbl_1_data_45E30,
-    (u8 *)&lbl_1_data_45E4C,
-    (u8 *)&lbl_1_data_45E70,
-    (u8 *)&lbl_1_data_45E70,
-    (u8 *)&lbl_1_data_45E70,
-    (u8 *)&lbl_1_data_45E70,
-    (u8 *)&lbl_1_data_45E70,
-    (u8 *)&lbl_1_data_45E8C,
-    (u8 *)&lbl_1_data_45EB8,
-    (u8 *)&lbl_1_data_45EB8,
-    (u8 *)&lbl_1_data_45EB8,
-    (u8 *)&lbl_1_data_45EB8,
-    (u8 *)&lbl_1_data_45EB8,
-    (u8 *)&lbl_1_data_45ED4,
-    (u8 *)&lbl_1_data_45EFC,
-    (u8 *)&lbl_1_data_45EFC,
-    (u8 *)&lbl_1_data_45EFC,
-    (u8 *)&lbl_1_data_45EFC,
-    (u8 *)&lbl_1_data_45EFC,
-    (u8 *)&lbl_1_data_45F14,
-    (u8 *)&lbl_1_data_45F38,
-    (u8 *)&lbl_1_data_45F38,
-    (u8 *)&lbl_1_data_45F38,
-    (u8 *)&lbl_1_data_45F38,
-    (u8 *)&lbl_1_data_45F38,
-    (u8 *)&lbl_1_data_45F54,
-    (u8 *)&lbl_1_data_45F7C,
-    (u8 *)&lbl_1_data_45F7C,
-    (u8 *)&lbl_1_data_45F7C,
-    (u8 *)&lbl_1_data_45F7C,
-    (u8 *)&lbl_1_data_45F7C,
-    (u8 *)&lbl_1_data_45F88,
-    (u8 *)&lbl_1_data_45F94,
-    (u8 *)&lbl_1_data_45F94,
-    (u8 *)&lbl_1_data_45F94,
-    (u8 *)&lbl_1_data_45F94,
-    (u8 *)&lbl_1_data_45F94,
-    (u8 *)&lbl_1_data_45FA8,
-    (u8 *)&lbl_1_data_45FC0,
-    (u8 *)&lbl_1_data_45FC0,
-    (u8 *)&lbl_1_data_45FC0,
-    (u8 *)&lbl_1_data_45FC0,
-    (u8 *)&lbl_1_data_45FC0,
-    (u8 *)&lbl_1_data_45FD0,
-    (u8 *)&lbl_1_data_45FE0,
-    (u8 *)&lbl_1_data_45FE0,
-    (u8 *)&lbl_1_data_45FE0,
-    (u8 *)&lbl_1_data_45FE0,
-    (u8 *)&lbl_1_data_45FE0,
-    (u8 *)&lbl_1_data_45FEC,
-    (u8 *)&lbl_1_data_45FFC,
-    (u8 *)&lbl_1_data_45FFC,
-    (u8 *)&lbl_1_data_45FFC,
-    (u8 *)&lbl_1_data_45FFC,
-    (u8 *)&lbl_1_data_45FFC,
-    (u8 *)&lbl_1_data_46008,
-    (u8 *)&lbl_1_data_46014,
-    (u8 *)&lbl_1_data_46014,
-    (u8 *)&lbl_1_data_46014,
-    (u8 *)&lbl_1_data_46014,
-    (u8 *)&lbl_1_data_46014,
-    (u8 *)&lbl_1_data_46024,
-    (u8 *)&lbl_1_data_46034,
-    (u8 *)&lbl_1_data_46034,
-    (u8 *)&lbl_1_data_46034,
-    (u8 *)&lbl_1_data_46034,
-    (u8 *)&lbl_1_data_46034,
-    (u8 *)&lbl_1_data_46048,
-    (u8 *)&lbl_1_data_46060,
-    (u8 *)&lbl_1_data_46060,
-    (u8 *)&lbl_1_data_46060,
-    (u8 *)&lbl_1_data_46060,
-    (u8 *)&lbl_1_data_46060,
-    (u8 *)&lbl_1_data_46070,
-    (u8 *)&lbl_1_data_46080,
-    (u8 *)&lbl_1_data_46080,
-    (u8 *)&lbl_1_data_46080,
-    (u8 *)&lbl_1_data_46080,
-    (u8 *)&lbl_1_data_46080,
-    (u8 *)&lbl_1_data_46090,
-    (u8 *)&lbl_1_data_460A0,
-    (u8 *)&lbl_1_data_460A0,
-    (u8 *)&lbl_1_data_460A0,
-    (u8 *)&lbl_1_data_460A0,
-    (u8 *)&lbl_1_data_460A0,
-    (u8 *)&lbl_1_data_460B0,
-    (u8 *)&lbl_1_data_460C8,
-    (u8 *)&lbl_1_data_460C8,
-    (u8 *)&lbl_1_data_460C8,
-    (u8 *)&lbl_1_data_460C8,
-    (u8 *)&lbl_1_data_460C8,
-    (u8 *)&lbl_1_data_460DC,
-    (u8 *)&lbl_1_data_460F4,
-    (u8 *)&lbl_1_data_460F4,
-    (u8 *)&lbl_1_data_460F4,
-    (u8 *)&lbl_1_data_460F4,
-    (u8 *)&lbl_1_data_460F4,
-    (u8 *)&lbl_1_data_46100,
-    (u8 *)&lbl_1_data_4610C,
-    (u8 *)&lbl_1_data_4610C,
-    (u8 *)&lbl_1_data_4610C,
-    (u8 *)&lbl_1_data_4610C,
-    (u8 *)&lbl_1_data_4610C,
-    (u8 *)&lbl_1_data_4611C,
-    (u8 *)&lbl_1_data_4612C,
-    (u8 *)&lbl_1_data_4612C,
-    (u8 *)&lbl_1_data_4612C,
-    (u8 *)&lbl_1_data_4612C,
-    (u8 *)&lbl_1_data_4612C,
-    (u8 *)&lbl_1_data_46140,
-    (u8 *)&lbl_1_data_46154,
-    (u8 *)&lbl_1_data_46154,
-    (u8 *)&lbl_1_data_46154,
-    (u8 *)&lbl_1_data_46154,
-    (u8 *)&lbl_1_data_46154,
-    (u8 *)&lbl_1_data_46164,
-    (u8 *)&lbl_1_data_46178,
-    (u8 *)&lbl_1_data_46178,
-    (u8 *)&lbl_1_data_46178,
-    (u8 *)&lbl_1_data_46178,
-    (u8 *)&lbl_1_data_46178,
-    (u8 *)&lbl_1_data_46188,
-    (u8 *)&lbl_1_data_46198,
-    (u8 *)&lbl_1_data_46198,
-    (u8 *)&lbl_1_data_46198,
-    (u8 *)&lbl_1_data_46198,
-    (u8 *)&lbl_1_data_46198,
-    (u8 *)&lbl_1_data_461A4,
-    (u8 *)&lbl_1_data_461B4,
-    (u8 *)&lbl_1_data_461B4,
-    (u8 *)&lbl_1_data_461B4,
-    (u8 *)&lbl_1_data_461B4,
-    (u8 *)&lbl_1_data_461B4,
-    (u8 *)&lbl_1_data_461C0,
-    (u8 *)&lbl_1_data_461CC,
-    (u8 *)&lbl_1_data_461CC,
-    (u8 *)&lbl_1_data_461CC,
-    (u8 *)&lbl_1_data_461CC,
-    (u8 *)&lbl_1_data_461CC,
-    (u8 *)&lbl_1_data_461DC,
-    (u8 *)&lbl_1_data_461EC,
-    (u8 *)&lbl_1_data_461EC,
-    (u8 *)&lbl_1_data_461EC,
-    (u8 *)&lbl_1_data_461EC,
-    (u8 *)&lbl_1_data_461EC,
-    (u8 *)&lbl_1_data_461F8,
-    (u8 *)&lbl_1_data_46204,
-    (u8 *)&lbl_1_data_46204,
-    (u8 *)&lbl_1_data_46204,
-    (u8 *)&lbl_1_data_46204,
-    (u8 *)&lbl_1_data_46204,
-    (u8 *)&lbl_1_data_46214,
-    (u8 *)&lbl_1_data_46228,
-    (u8 *)&lbl_1_data_46228,
-    (u8 *)&lbl_1_data_46228,
-    (u8 *)&lbl_1_data_46228,
-    (u8 *)&lbl_1_data_46228,
-    (u8 *)&lbl_1_data_46234,
-    (u8 *)&lbl_1_data_46244,
-    (u8 *)&lbl_1_data_46244,
-    (u8 *)&lbl_1_data_46244,
-    (u8 *)&lbl_1_data_46244,
-    (u8 *)&lbl_1_data_46244,
-    (u8 *)&lbl_1_data_46250,
-    (u8 *)&lbl_1_data_46260,
-    (u8 *)&lbl_1_data_46260,
-    (u8 *)&lbl_1_data_46260,
-    (u8 *)&lbl_1_data_46260,
-    (u8 *)&lbl_1_data_46260,
-    (u8 *)&lbl_1_data_46270,
-    (u8 *)&lbl_1_data_46280,
-    (u8 *)&lbl_1_data_46280,
-    (u8 *)&lbl_1_data_46280,
-    (u8 *)&lbl_1_data_46280,
-    (u8 *)&lbl_1_data_46280,
-    (u8 *)&lbl_1_data_46290
-};
-#pragma explicit_zero_data reset
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const Data_lbl_1_rodata_AF9C lbl_1_rodata_AF9C __attribute__((aligned(4))) = {
-    (u8 *)&lbl_1_data_452A0,
-    (u8 *)&lbl_1_data_452A0,
-    (u8 *)&lbl_1_data_452A0,
-    (u8 *)&lbl_1_data_452A0,
-    (u8 *)&lbl_1_data_452A0,
-    (u8 *)&lbl_1_data_452BC,
-    (u8 *)&lbl_1_data_452E4,
-    (u8 *)&lbl_1_data_452E4,
-    (u8 *)&lbl_1_data_452E4,
-    (u8 *)&lbl_1_data_452E4,
-    (u8 *)&lbl_1_data_452E4,
-    (u8 *)&lbl_1_data_45300,
-    (u8 *)&lbl_1_data_45328,
-    (u8 *)&lbl_1_data_45328,
-    (u8 *)&lbl_1_data_45328,
-    (u8 *)&lbl_1_data_45328,
-    (u8 *)&lbl_1_data_45328,
-    (u8 *)&lbl_1_data_45344,
-    (u8 *)&lbl_1_data_45370,
-    (u8 *)&lbl_1_data_45370,
-    (u8 *)&lbl_1_data_45370,
-    (u8 *)&lbl_1_data_45370,
-    (u8 *)&lbl_1_data_45370,
-    (u8 *)&lbl_1_data_45390,
-    (u8 *)&lbl_1_data_453B4,
-    (u8 *)&lbl_1_data_453B4,
-    (u8 *)&lbl_1_data_453B4,
-    (u8 *)&lbl_1_data_453B4,
-    (u8 *)&lbl_1_data_453B4,
-    (u8 *)&lbl_1_data_453D0,
-    (u8 *)&lbl_1_data_453FC,
-    (u8 *)&lbl_1_data_453FC,
-    (u8 *)&lbl_1_data_453FC,
-    (u8 *)&lbl_1_data_453FC,
-    (u8 *)&lbl_1_data_453FC,
-    (u8 *)&lbl_1_data_45418,
-    (u8 *)&lbl_1_data_45440,
-    (u8 *)&lbl_1_data_45440,
-    (u8 *)&lbl_1_data_45440,
-    (u8 *)&lbl_1_data_45440,
-    (u8 *)&lbl_1_data_45440,
-    (u8 *)&lbl_1_data_45460,
-    (u8 *)&lbl_1_data_45488,
-    (u8 *)&lbl_1_data_45488,
-    (u8 *)&lbl_1_data_45488,
-    (u8 *)&lbl_1_data_45488,
-    (u8 *)&lbl_1_data_45488,
-    (u8 *)&lbl_1_data_454A4,
-    (u8 *)&lbl_1_data_454D0,
-    (u8 *)&lbl_1_data_454D0,
-    (u8 *)&lbl_1_data_454D0,
-    (u8 *)&lbl_1_data_454D0,
-    (u8 *)&lbl_1_data_454D0,
-    (u8 *)&lbl_1_data_454E8,
-    (u8 *)&lbl_1_data_4550C,
-    (u8 *)&lbl_1_data_4550C,
-    (u8 *)&lbl_1_data_4550C,
-    (u8 *)&lbl_1_data_4550C,
-    (u8 *)&lbl_1_data_4550C,
-    (u8 *)&lbl_1_data_45528,
-    (u8 *)&lbl_1_data_45550,
-    (u8 *)&lbl_1_data_45550,
-    (u8 *)&lbl_1_data_45550,
-    (u8 *)&lbl_1_data_45550,
-    (u8 *)&lbl_1_data_45550,
-    (u8 *)&lbl_1_data_4556C,
-    (u8 *)&lbl_1_data_45594,
-    (u8 *)&lbl_1_data_45594,
-    (u8 *)&lbl_1_data_45594,
-    (u8 *)&lbl_1_data_45594,
-    (u8 *)&lbl_1_data_45594,
-    (u8 *)&lbl_1_data_455AC,
-    (u8 *)&lbl_1_data_455CC,
-    (u8 *)&lbl_1_data_455CC,
-    (u8 *)&lbl_1_data_455CC,
-    (u8 *)&lbl_1_data_455CC,
-    (u8 *)&lbl_1_data_455CC,
-    (u8 *)&lbl_1_data_455E8,
-    (u8 *)&lbl_1_data_45610,
-    (u8 *)&lbl_1_data_45610,
-    (u8 *)&lbl_1_data_45610,
-    (u8 *)&lbl_1_data_45610,
-    (u8 *)&lbl_1_data_45610,
-    (u8 *)&lbl_1_data_4562C,
-    (u8 *)&lbl_1_data_45650,
-    (u8 *)&lbl_1_data_45650,
-    (u8 *)&lbl_1_data_45650,
-    (u8 *)&lbl_1_data_45650,
-    (u8 *)&lbl_1_data_45650,
-    (u8 *)&lbl_1_data_4566C,
-    (u8 *)&lbl_1_data_45694,
-    (u8 *)&lbl_1_data_45694,
-    (u8 *)&lbl_1_data_45694,
-    (u8 *)&lbl_1_data_45694,
-    (u8 *)&lbl_1_data_45694,
-    (u8 *)&lbl_1_data_456B4,
-    (u8 *)&lbl_1_data_456E0,
-    (u8 *)&lbl_1_data_456E0,
-    (u8 *)&lbl_1_data_456E0,
-    (u8 *)&lbl_1_data_456E0,
-    (u8 *)&lbl_1_data_456E0,
-    (u8 *)&lbl_1_data_456FC,
-    (u8 *)&lbl_1_data_45720,
-    (u8 *)&lbl_1_data_45720,
-    (u8 *)&lbl_1_data_45720,
-    (u8 *)&lbl_1_data_45720,
-    (u8 *)&lbl_1_data_45720,
-    (u8 *)&lbl_1_data_4573C,
-    (u8 *)&lbl_1_data_45760,
-    (u8 *)&lbl_1_data_45760,
-    (u8 *)&lbl_1_data_45760,
-    (u8 *)&lbl_1_data_45760,
-    (u8 *)&lbl_1_data_45760,
-    (u8 *)&lbl_1_data_4577C,
-    (u8 *)&lbl_1_data_457A0,
-    (u8 *)&lbl_1_data_457A0,
-    (u8 *)&lbl_1_data_457A0,
-    (u8 *)&lbl_1_data_457A0,
-    (u8 *)&lbl_1_data_457A0,
-    (u8 *)&lbl_1_data_457B8,
-    (u8 *)&lbl_1_data_457D8,
-    (u8 *)&lbl_1_data_457D8,
-    (u8 *)&lbl_1_data_457D8,
-    (u8 *)&lbl_1_data_457D8,
-    (u8 *)&lbl_1_data_457D8,
-    (u8 *)&lbl_1_data_457F0,
-    (u8 *)&lbl_1_data_45810,
-    (u8 *)&lbl_1_data_45810,
-    (u8 *)&lbl_1_data_45810,
-    (u8 *)&lbl_1_data_45810,
-    (u8 *)&lbl_1_data_45810,
-    (u8 *)&lbl_1_data_45828,
-    (u8 *)&lbl_1_data_4584C,
-    (u8 *)&lbl_1_data_4584C,
-    (u8 *)&lbl_1_data_4584C,
-    (u8 *)&lbl_1_data_4584C,
-    (u8 *)&lbl_1_data_4584C,
-    (u8 *)&lbl_1_data_45868,
-    (u8 *)&lbl_1_data_4588C,
-    (u8 *)&lbl_1_data_4588C,
-    (u8 *)&lbl_1_data_4588C,
-    (u8 *)&lbl_1_data_4588C,
-    (u8 *)&lbl_1_data_4588C,
-    (u8 *)&lbl_1_data_458A8,
-    (u8 *)&lbl_1_data_458D4,
-    (u8 *)&lbl_1_data_458D4,
-    (u8 *)&lbl_1_data_458D4,
-    (u8 *)&lbl_1_data_458D4,
-    (u8 *)&lbl_1_data_458D4,
-    (u8 *)&lbl_1_data_458F0,
-    (u8 *)&lbl_1_data_45914,
-    (u8 *)&lbl_1_data_45914,
-    (u8 *)&lbl_1_data_45914,
-    (u8 *)&lbl_1_data_45914,
-    (u8 *)&lbl_1_data_45914,
-    (u8 *)&lbl_1_data_45930,
-    (u8 *)&lbl_1_data_45954,
-    (u8 *)&lbl_1_data_45954,
-    (u8 *)&lbl_1_data_45954,
-    (u8 *)&lbl_1_data_45954,
-    (u8 *)&lbl_1_data_45954,
-    (u8 *)&lbl_1_data_45970,
-    (u8 *)&lbl_1_data_45998,
-    (u8 *)&lbl_1_data_45998,
-    (u8 *)&lbl_1_data_45998,
-    (u8 *)&lbl_1_data_45998,
-    (u8 *)&lbl_1_data_45998,
-    (u8 *)&lbl_1_data_459B8,
-    (u8 *)&lbl_1_data_459E0,
-    (u8 *)&lbl_1_data_459E0,
-    (u8 *)&lbl_1_data_459E0,
-    (u8 *)&lbl_1_data_459E0,
-    (u8 *)&lbl_1_data_459E0,
-    (u8 *)&lbl_1_data_459FC,
-    (u8 *)&lbl_1_data_45A20,
-    (u8 *)&lbl_1_data_45A20,
-    (u8 *)&lbl_1_data_45A20,
-    (u8 *)&lbl_1_data_45A20,
-    (u8 *)&lbl_1_data_45A20,
-    (u8 *)&lbl_1_data_45A34,
-    (u8 *)&lbl_1_data_45A5C,
-    (u8 *)&lbl_1_data_45A5C,
-    (u8 *)&lbl_1_data_45A5C,
-    (u8 *)&lbl_1_data_45A5C,
-    (u8 *)&lbl_1_data_45A5C,
-    (u8 *)&lbl_1_data_45A74,
-    (u8 *)&lbl_1_data_45A98,
-    (u8 *)&lbl_1_data_45A98,
-    (u8 *)&lbl_1_data_45A98,
-    (u8 *)&lbl_1_data_45A98,
-    (u8 *)&lbl_1_data_45A98,
-    (u8 *)&lbl_1_data_45AB4,
-    (u8 *)&lbl_1_data_45AE0,
-    (u8 *)&lbl_1_data_45AE0,
-    (u8 *)&lbl_1_data_45AE0,
-    (u8 *)&lbl_1_data_45AE0,
-    (u8 *)&lbl_1_data_45AE0,
-    (u8 *)&lbl_1_data_45AF8,
-    (u8 *)&lbl_1_data_45B1C,
-    (u8 *)&lbl_1_data_45B1C,
-    (u8 *)&lbl_1_data_45B1C,
-    (u8 *)&lbl_1_data_45B1C,
-    (u8 *)&lbl_1_data_45B1C,
-    (u8 *)&lbl_1_data_45B34,
-    (u8 *)&lbl_1_data_45B54,
-    (u8 *)&lbl_1_data_45B54,
-    (u8 *)&lbl_1_data_45B54,
-    (u8 *)&lbl_1_data_45B54,
-    (u8 *)&lbl_1_data_45B54,
-    (u8 *)&lbl_1_data_45B70,
-    (u8 *)&lbl_1_data_45B94,
-    (u8 *)&lbl_1_data_45B94,
-    (u8 *)&lbl_1_data_45B94,
-    (u8 *)&lbl_1_data_45B94,
-    (u8 *)&lbl_1_data_45B94,
-    (u8 *)&lbl_1_data_45BB0,
-    (u8 *)&lbl_1_data_45BD8,
-    (u8 *)&lbl_1_data_45BD8,
-    (u8 *)&lbl_1_data_45BD8,
-    (u8 *)&lbl_1_data_45BD8,
-    (u8 *)&lbl_1_data_45BD8,
-    (u8 *)&lbl_1_data_45BF4,
-    (u8 *)&lbl_1_data_45C20,
-    (u8 *)&lbl_1_data_45C20,
-    (u8 *)&lbl_1_data_45C20,
-    (u8 *)&lbl_1_data_45C20,
-    (u8 *)&lbl_1_data_45C20,
-    (u8 *)&lbl_1_data_45C3C,
-    (u8 *)&lbl_1_data_45C64,
-    (u8 *)&lbl_1_data_45C64,
-    (u8 *)&lbl_1_data_45C64,
-    (u8 *)&lbl_1_data_45C64,
-    (u8 *)&lbl_1_data_45C64,
-    (u8 *)&lbl_1_data_45C80,
-    (u8 *)&lbl_1_data_45CA8,
-    (u8 *)&lbl_1_data_45CA8,
-    (u8 *)&lbl_1_data_45CA8,
-    (u8 *)&lbl_1_data_45CA8,
-    (u8 *)&lbl_1_data_45CA8,
-    (u8 *)&lbl_1_data_45CC0,
-    (u8 *)&lbl_1_data_45CE4,
-    (u8 *)&lbl_1_data_45CE4,
-    (u8 *)&lbl_1_data_45CE4,
-    (u8 *)&lbl_1_data_45CE4,
-    (u8 *)&lbl_1_data_45CE4,
-    (u8 *)&lbl_1_data_45CFC,
-    (u8 *)&lbl_1_data_45D20,
-    (u8 *)&lbl_1_data_45D20,
-    (u8 *)&lbl_1_data_45D20,
-    (u8 *)&lbl_1_data_45D20,
-    (u8 *)&lbl_1_data_45D20,
-    (u8 *)&lbl_1_data_45D3C,
-    (u8 *)&lbl_1_data_45D68,
-    (u8 *)&lbl_1_data_45D68,
-    (u8 *)&lbl_1_data_45D68,
-    (u8 *)&lbl_1_data_45D68,
-    (u8 *)&lbl_1_data_45D68,
-    (u8 *)&lbl_1_data_45D80,
-    (u8 *)&lbl_1_data_45DA4,
-    (u8 *)&lbl_1_data_45DA4,
-    (u8 *)&lbl_1_data_45DA4,
-    (u8 *)&lbl_1_data_45DA4,
-    (u8 *)&lbl_1_data_45DA4,
-    (u8 *)&lbl_1_data_45DC4,
-    (u8 *)&lbl_1_data_45DF0,
-    (u8 *)&lbl_1_data_45DF0,
-    (u8 *)&lbl_1_data_45DF0,
-    (u8 *)&lbl_1_data_45DF0,
-    (u8 *)&lbl_1_data_45DF0,
-    (u8 *)&lbl_1_data_45E0C,
-    (u8 *)&lbl_1_data_45E30,
-    (u8 *)&lbl_1_data_45E30,
-    (u8 *)&lbl_1_data_45E30,
-    (u8 *)&lbl_1_data_45E30,
-    (u8 *)&lbl_1_data_45E30,
-    (u8 *)&lbl_1_data_45E4C,
-    (u8 *)&lbl_1_data_45E70,
-    (u8 *)&lbl_1_data_45E70,
-    (u8 *)&lbl_1_data_45E70,
-    (u8 *)&lbl_1_data_45E70,
-    (u8 *)&lbl_1_data_45E70,
-    (u8 *)&lbl_1_data_45E8C,
-    (u8 *)&lbl_1_data_45EB8,
-    (u8 *)&lbl_1_data_45EB8,
-    (u8 *)&lbl_1_data_45EB8,
-    (u8 *)&lbl_1_data_45EB8,
-    (u8 *)&lbl_1_data_45EB8,
-    (u8 *)&lbl_1_data_45ED4,
-    (u8 *)&lbl_1_data_45EFC,
-    (u8 *)&lbl_1_data_45EFC,
-    (u8 *)&lbl_1_data_45EFC,
-    (u8 *)&lbl_1_data_45EFC,
-    (u8 *)&lbl_1_data_45EFC,
-    (u8 *)&lbl_1_data_45F14,
-    (u8 *)&lbl_1_data_45F38,
-    (u8 *)&lbl_1_data_45F38,
-    (u8 *)&lbl_1_data_45F38,
-    (u8 *)&lbl_1_data_45F38,
-    (u8 *)&lbl_1_data_45F38,
-    (u8 *)&lbl_1_data_45F54,
-    (u8 *)&lbl_1_data_45F7C,
-    (u8 *)&lbl_1_data_45F7C,
-    (u8 *)&lbl_1_data_45F7C,
-    (u8 *)&lbl_1_data_45F7C,
-    (u8 *)&lbl_1_data_45F7C,
-    (u8 *)&lbl_1_data_45F88,
-    (u8 *)&lbl_1_data_45F94,
-    (u8 *)&lbl_1_data_45F94,
-    (u8 *)&lbl_1_data_45F94,
-    (u8 *)&lbl_1_data_45F94,
-    (u8 *)&lbl_1_data_45F94,
-    (u8 *)&lbl_1_data_45FA8,
-    (u8 *)&lbl_1_data_45FC0,
-    (u8 *)&lbl_1_data_45FC0,
-    (u8 *)&lbl_1_data_45FC0,
-    (u8 *)&lbl_1_data_45FC0,
-    (u8 *)&lbl_1_data_45FC0,
-    (u8 *)&lbl_1_data_45FD0,
-    (u8 *)&lbl_1_data_45FE0,
-    (u8 *)&lbl_1_data_45FE0,
-    (u8 *)&lbl_1_data_45FE0,
-    (u8 *)&lbl_1_data_45FE0,
-    (u8 *)&lbl_1_data_45FE0,
-    (u8 *)&lbl_1_data_45FEC,
-    (u8 *)&lbl_1_data_45FFC,
-    (u8 *)&lbl_1_data_45FFC,
-    (u8 *)&lbl_1_data_45FFC,
-    (u8 *)&lbl_1_data_45FFC,
-    (u8 *)&lbl_1_data_45FFC,
-    (u8 *)&lbl_1_data_46008,
-    (u8 *)&lbl_1_data_46014,
-    (u8 *)&lbl_1_data_46014,
-    (u8 *)&lbl_1_data_46014,
-    (u8 *)&lbl_1_data_46014,
-    (u8 *)&lbl_1_data_46014,
-    (u8 *)&lbl_1_data_46024,
-    (u8 *)&lbl_1_data_46034,
-    (u8 *)&lbl_1_data_46034,
-    (u8 *)&lbl_1_data_46034,
-    (u8 *)&lbl_1_data_46034,
-    (u8 *)&lbl_1_data_46034,
-    (u8 *)&lbl_1_data_46048,
-    (u8 *)&lbl_1_data_46060,
-    (u8 *)&lbl_1_data_46060,
-    (u8 *)&lbl_1_data_46060,
-    (u8 *)&lbl_1_data_46060,
-    (u8 *)&lbl_1_data_46060,
-    (u8 *)&lbl_1_data_46070,
-    (u8 *)&lbl_1_data_46080,
-    (u8 *)&lbl_1_data_46080,
-    (u8 *)&lbl_1_data_46080,
-    (u8 *)&lbl_1_data_46080,
-    (u8 *)&lbl_1_data_46080,
-    (u8 *)&lbl_1_data_46090,
-    (u8 *)&lbl_1_data_460A0,
-    (u8 *)&lbl_1_data_460A0,
-    (u8 *)&lbl_1_data_460A0,
-    (u8 *)&lbl_1_data_460A0,
-    (u8 *)&lbl_1_data_460A0,
-    (u8 *)&lbl_1_data_460B0,
-    (u8 *)&lbl_1_data_460C8,
-    (u8 *)&lbl_1_data_460C8,
-    (u8 *)&lbl_1_data_460C8,
-    (u8 *)&lbl_1_data_460C8,
-    (u8 *)&lbl_1_data_460C8,
-    (u8 *)&lbl_1_data_460DC,
-    (u8 *)&lbl_1_data_460F4,
-    (u8 *)&lbl_1_data_460F4,
-    (u8 *)&lbl_1_data_460F4,
-    (u8 *)&lbl_1_data_460F4,
-    (u8 *)&lbl_1_data_460F4,
-    (u8 *)&lbl_1_data_46100,
-    (u8 *)&lbl_1_data_4610C,
-    (u8 *)&lbl_1_data_4610C,
-    (u8 *)&lbl_1_data_4610C,
-    (u8 *)&lbl_1_data_4610C,
-    (u8 *)&lbl_1_data_4610C,
-    (u8 *)&lbl_1_data_4611C,
-    (u8 *)&lbl_1_data_4612C,
-    (u8 *)&lbl_1_data_4612C,
-    (u8 *)&lbl_1_data_4612C,
-    (u8 *)&lbl_1_data_4612C,
-    (u8 *)&lbl_1_data_4612C,
-    (u8 *)&lbl_1_data_46140,
-    (u8 *)&lbl_1_data_46154,
-    (u8 *)&lbl_1_data_46154,
-    (u8 *)&lbl_1_data_46154,
-    (u8 *)&lbl_1_data_46154,
-    (u8 *)&lbl_1_data_46154,
-    (u8 *)&lbl_1_data_46164,
-    (u8 *)&lbl_1_data_46178,
-    (u8 *)&lbl_1_data_46178,
-    (u8 *)&lbl_1_data_46178,
-    (u8 *)&lbl_1_data_46178,
-    (u8 *)&lbl_1_data_46178,
-    (u8 *)&lbl_1_data_46188,
-    (u8 *)&lbl_1_data_46198,
-    (u8 *)&lbl_1_data_46198,
-    (u8 *)&lbl_1_data_46198,
-    (u8 *)&lbl_1_data_46198,
-    (u8 *)&lbl_1_data_46198,
-    (u8 *)&lbl_1_data_461A4,
-    (u8 *)&lbl_1_data_461B4,
-    (u8 *)&lbl_1_data_461B4,
-    (u8 *)&lbl_1_data_461B4,
-    (u8 *)&lbl_1_data_461B4,
-    (u8 *)&lbl_1_data_461B4,
-    (u8 *)&lbl_1_data_461C0,
-    (u8 *)&lbl_1_data_461CC,
-    (u8 *)&lbl_1_data_461CC,
-    (u8 *)&lbl_1_data_461CC,
-    (u8 *)&lbl_1_data_461CC,
-    (u8 *)&lbl_1_data_461CC,
-    (u8 *)&lbl_1_data_461DC,
-    (u8 *)&lbl_1_data_461EC,
-    (u8 *)&lbl_1_data_461EC,
-    (u8 *)&lbl_1_data_461EC,
-    (u8 *)&lbl_1_data_461EC,
-    (u8 *)&lbl_1_data_461EC,
-    (u8 *)&lbl_1_data_461F8,
-    (u8 *)&lbl_1_data_46204,
-    (u8 *)&lbl_1_data_46204,
-    (u8 *)&lbl_1_data_46204,
-    (u8 *)&lbl_1_data_46204,
-    (u8 *)&lbl_1_data_46204,
-    (u8 *)&lbl_1_data_46214,
-    (u8 *)&lbl_1_data_46228,
-    (u8 *)&lbl_1_data_46228,
-    (u8 *)&lbl_1_data_46228,
-    (u8 *)&lbl_1_data_46228,
-    (u8 *)&lbl_1_data_46228,
-    (u8 *)&lbl_1_data_46234,
-    (u8 *)&lbl_1_data_46244,
-    (u8 *)&lbl_1_data_46244,
-    (u8 *)&lbl_1_data_46244,
-    (u8 *)&lbl_1_data_46244,
-    (u8 *)&lbl_1_data_46244,
-    (u8 *)&lbl_1_data_46250,
-    (u8 *)&lbl_1_data_46260,
-    (u8 *)&lbl_1_data_46260,
-    (u8 *)&lbl_1_data_46260,
-    (u8 *)&lbl_1_data_46260,
-    (u8 *)&lbl_1_data_46260,
-    (u8 *)&lbl_1_data_46270,
-    (u8 *)&lbl_1_data_46280,
-    (u8 *)&lbl_1_data_46280,
-    (u8 *)&lbl_1_data_46280,
-    (u8 *)&lbl_1_data_46280,
-    (u8 *)&lbl_1_data_46280,
-    (u8 *)&lbl_1_data_46290,
-    (u8 *)&lbl_1_data_462B8,
-    (u8 *)&lbl_1_data_462B8,
-    (u8 *)&lbl_1_data_462B8,
-    (u8 *)&lbl_1_data_462B8,
-    (u8 *)&lbl_1_data_462B8,
-    (u8 *)&lbl_1_data_462B8,
-    (u8 *)&lbl_1_data_462BC,
-    (u8 *)&lbl_1_data_462BC,
-    (u8 *)&lbl_1_data_462BC,
-    (u8 *)&lbl_1_data_462BC,
-    (u8 *)&lbl_1_data_462BC,
-    (u8 *)&lbl_1_data_462BC,
-    (u8 *)&lbl_1_data_462C0,
-    (u8 *)&lbl_1_data_462C0,
-    (u8 *)&lbl_1_data_462C0,
-    (u8 *)&lbl_1_data_462C0,
-    (u8 *)&lbl_1_data_462C0,
-    (u8 *)&lbl_1_data_462C0,
-    (u8 *)&lbl_1_data_462C4,
-    (u8 *)&lbl_1_data_462C4,
-    (u8 *)&lbl_1_data_462C4,
-    (u8 *)&lbl_1_data_462C4,
-    (u8 *)&lbl_1_data_462C4,
-    (u8 *)&lbl_1_data_462C4,
-    (u8 *)&lbl_1_data_462C8,
-    (u8 *)&lbl_1_data_462C8,
-    (u8 *)&lbl_1_data_462C8,
-    (u8 *)&lbl_1_data_462C8,
-    (u8 *)&lbl_1_data_462C8,
-    (u8 *)&lbl_1_data_462C8,
-    (u8 *)&lbl_1_data_45230,
-    (u8 *)&lbl_1_data_45230,
-    (u8 *)&lbl_1_data_45230,
-    (u8 *)&lbl_1_data_45230,
-    (u8 *)&lbl_1_data_45230,
-    (u8 *)&lbl_1_data_45230,
-    (u8 *)&lbl_1_data_462CC,
-    (u8 *)&lbl_1_data_462CC,
-    (u8 *)&lbl_1_data_462CC,
-    (u8 *)&lbl_1_data_462CC,
-    (u8 *)&lbl_1_data_462CC,
-    (u8 *)&lbl_1_data_462CC,
-    (u8 *)&lbl_1_data_462D0,
-    (u8 *)&lbl_1_data_462D0,
-    (u8 *)&lbl_1_data_462D0,
-    (u8 *)&lbl_1_data_462D0,
-    (u8 *)&lbl_1_data_462D0,
-    (u8 *)&lbl_1_data_462D0,
-    (u8 *)&lbl_1_data_462D4,
-    (u8 *)&lbl_1_data_462D4,
-    (u8 *)&lbl_1_data_462D4,
-    (u8 *)&lbl_1_data_462D4,
-    (u8 *)&lbl_1_data_462D4,
-    (u8 *)&lbl_1_data_462D4,
-    (u8 *)&lbl_1_data_462D8,
-    (u8 *)&lbl_1_data_462D8,
-    (u8 *)&lbl_1_data_462D8,
-    (u8 *)&lbl_1_data_462D8,
-    (u8 *)&lbl_1_data_462D8,
-    (u8 *)&lbl_1_data_462D8
-};
-#pragma explicit_zero_data reset
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const Data_lbl_1_rodata_B794 lbl_1_rodata_B794 __attribute__((aligned(4))) = {
-    (u8 *)&lbl_1_data_462B8,
-    (u8 *)&lbl_1_data_462B8,
-    (u8 *)&lbl_1_data_462B8,
-    (u8 *)&lbl_1_data_462B8,
-    (u8 *)&lbl_1_data_462B8,
-    (u8 *)&lbl_1_data_462B8,
-    (u8 *)&lbl_1_data_462BC,
-    (u8 *)&lbl_1_data_462BC,
-    (u8 *)&lbl_1_data_462BC,
-    (u8 *)&lbl_1_data_462BC,
-    (u8 *)&lbl_1_data_462BC,
-    (u8 *)&lbl_1_data_462BC,
-    (u8 *)&lbl_1_data_462C0,
-    (u8 *)&lbl_1_data_462C0,
-    (u8 *)&lbl_1_data_462C0,
-    (u8 *)&lbl_1_data_462C0,
-    (u8 *)&lbl_1_data_462C0,
-    (u8 *)&lbl_1_data_462C0,
-    (u8 *)&lbl_1_data_462C4,
-    (u8 *)&lbl_1_data_462C4,
-    (u8 *)&lbl_1_data_462C4,
-    (u8 *)&lbl_1_data_462C4,
-    (u8 *)&lbl_1_data_462C4,
-    (u8 *)&lbl_1_data_462C4,
-    (u8 *)&lbl_1_data_462C8,
-    (u8 *)&lbl_1_data_462C8,
-    (u8 *)&lbl_1_data_462C8,
-    (u8 *)&lbl_1_data_462C8,
-    (u8 *)&lbl_1_data_462C8,
-    (u8 *)&lbl_1_data_462C8,
-    (u8 *)&lbl_1_data_45230,
-    (u8 *)&lbl_1_data_45230,
-    (u8 *)&lbl_1_data_45230,
-    (u8 *)&lbl_1_data_45230,
-    (u8 *)&lbl_1_data_45230,
-    (u8 *)&lbl_1_data_45230,
-    (u8 *)&lbl_1_data_462CC,
-    (u8 *)&lbl_1_data_462CC,
-    (u8 *)&lbl_1_data_462CC,
-    (u8 *)&lbl_1_data_462CC,
-    (u8 *)&lbl_1_data_462CC,
-    (u8 *)&lbl_1_data_462CC,
-    (u8 *)&lbl_1_data_462D0,
-    (u8 *)&lbl_1_data_462D0,
-    (u8 *)&lbl_1_data_462D0,
-    (u8 *)&lbl_1_data_462D0,
-    (u8 *)&lbl_1_data_462D0,
-    (u8 *)&lbl_1_data_462D0,
-    (u8 *)&lbl_1_data_462D4,
-    (u8 *)&lbl_1_data_462D4,
-    (u8 *)&lbl_1_data_462D4,
-    (u8 *)&lbl_1_data_462D4,
-    (u8 *)&lbl_1_data_462D4,
-    (u8 *)&lbl_1_data_462D4,
-    (u8 *)&lbl_1_data_462D8,
-    (u8 *)&lbl_1_data_462D8,
-    (u8 *)&lbl_1_data_462D8,
-    (u8 *)&lbl_1_data_462D8,
-    (u8 *)&lbl_1_data_462D8,
-    (u8 *)&lbl_1_data_462D8
-};
-#pragma explicit_zero_data reset
-
-
-#if VERSION == VERSION_PAL
-extern char part_body_german[];
-extern char part_body_french[];
-extern char part_body_spanish[];
-extern char part_body_italian[];
-extern char part_cockpit_german[];
-extern char part_cockpit_spanish[];
-extern char part_cockpit_italian[];
-extern char part_boost_french[];
-#endif
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const Data_lbl_1_rodata_B884 lbl_1_rodata_B884 __attribute__((aligned(4))) = {
-#if VERSION == VERSION_PAL /* English, German, French, Spanish, Italian, Japanese */
-    (u8 *)&lbl_1_data_46300,
-    (u8 *)&part_body_german,
-    (u8 *)&part_body_french,
-    (u8 *)&part_body_spanish,
-    (u8 *)&part_body_italian,
-    (u8 *)&lbl_1_data_46308,
-    (u8 *)&lbl_1_data_46310,
-    (u8 *)&part_cockpit_german,
-    (u8 *)&part_cockpit_german,
-    (u8 *)&part_cockpit_spanish,
-    (u8 *)&part_cockpit_italian,
-    (u8 *)&lbl_1_data_46318,
-    (u8 *)&lbl_1_data_46328,
-    (u8 *)&part_boost_french,
-    (u8 *)&lbl_1_data_46328,
-    (u8 *)&part_boost_french,
-    (u8 *)&part_boost_french,
-    (u8 *)&lbl_1_data_46330,
-#else
-    (u8 *)&lbl_1_data_46300,
-    (u8 *)&lbl_1_data_46300,
-    (u8 *)&lbl_1_data_46300,
-    (u8 *)&lbl_1_data_46300,
-    (u8 *)&lbl_1_data_46300,
-    (u8 *)&lbl_1_data_46308,
-    (u8 *)&lbl_1_data_46310,
-    (u8 *)&lbl_1_data_46310,
-    (u8 *)&lbl_1_data_46310,
-    (u8 *)&lbl_1_data_46310,
-    (u8 *)&lbl_1_data_46310,
-    (u8 *)&lbl_1_data_46318,
-    (u8 *)&lbl_1_data_46328,
-    (u8 *)&lbl_1_data_46328,
-    (u8 *)&lbl_1_data_46328,
-    (u8 *)&lbl_1_data_46328,
-    (u8 *)&lbl_1_data_46328,
-    (u8 *)&lbl_1_data_46330,
-#endif
-    0x00000000U
-};
-#pragma explicit_zero_data reset
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+u8 lbl_1_data_44F50[8] = { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }; /* Unknown retail object: nothing reads it. */
+
+/* The runtime library's tolower. */
+static inline int to_lower(int c) {
+    return c == -1 ? -1 : __lower_map[c];
+}
+
+/* The archive names of the 75 parts. */
+#define PART_FILES { \
+    "BDY01", "BDY02", "BDY03", "BDY04", "BDY05", "BDY06", "BDY07", "BDY08", "BDY09", "BDY10", "BDY11", "BDY12", \
+    "BDY13", "BDY14", "BDY15", "BDY16", "BDY17", "BDY18", "BDY19", "BDY20", "BDY21", "BDY22", "BDY23", "BDY24", \
+    "BDY25", "CPT01", "CPT02", "CPT03", "CPT04", "CPT05", "CPT06", "CPT07", "CPT08", "CPT09", "CPT10", "CPT11", \
+    "CPT12", "CPT13", "CPT14", "CPT15", "CPT16", "CPT17", "CPT18", "CPT19", "CPT20", "CPT21", "CPT22", "CPT23", \
+    "CPT24", "CPT25", "BST01", "BST02", "BST03", "BST04", "BST05", "BST06", "BST07", "BST08", "BST09", "BST10", \
+    "BST11", "BST12", "BST13", "BST14", "BST15", "BST16", "BST17", "BST18", "BST19", "BST20", "BST21", "BST22", \
+    "BST23", "BST24", "BST25",                                                                                  \
+}
+
+/* The parts' own names (Shift-JIS Japanese): two words for the full name, two for the short one. */
+#define PART_NAMES { \
+    NAME("Brave Eagle Strike Condor", "\203\165\203\214\203\103\203\165 \203\103\201\133\203\117\203\213 \203\130\203\147\203\211\203\103\203\116 \203\122\203\223\203\150\203\213"),\
+    NAME("Galaxy Falcon Cosmo Tercel", "\203\115\203\203\203\211\203\116\203\126\201\133 \203\164\203\100\203\213\203\122\203\223 \203\122\203\130\203\202 \203\136\201\133\203\132\203\213"),\
+    NAME("Giant Planet Cosmic Circle", "\203\127\203\203\203\103\203\101\203\223\203\147 \203\166\203\211\203\154\203\142\203\147 \203\122\203\131\203\176\203\142\203\116 \203\124\201\133\203\116\203\213"),\
+    NAME("Megalo Cruiser Heavy Bruiser", "\203\201\203\113\203\215 \203\116\203\213\201\133\203\125\201\133 \203\167\203\162\201\133 \203\165\203\213\201\133\203\125\201\133"),\
+    NAME("Splash Whale Flush Grampus", "\203\130\203\166\203\211\203\142\203\126\203\205 \203\172\203\107\201\133\203\213 \203\164\203\211\203\142\203\126\203\205 \203\117\203\211\203\223\203\160\203\130"),\
+    NAME("Wild Chariot Strong Tank", "\203\217\203\103\203\213\203\150 \203\140\203\203\203\212\203\111\203\142\203\147 \203\130\203\147\203\215\203\223\203\117 \203\136\203\223\203\116"),\
+    NAME("Valiant Jaguar Berserk Panther", "\203\157\203\212\203\101\203\223\203\147 \203\127\203\203\203\113\201\133 \203\157\201\133\203\124\203\116 \203\160\203\223\203\124\201\133"),\
+    NAME("Holy Spider Sacred Glider", "\203\172\201\133\203\212\201\133 \203\130\203\160\203\103\203\137\201\133 \203\132\203\103\203\116\203\212\203\142\203\150 \203\117\203\211\203\103\203\137\201\133"),\
+    NAME("Blood Raven Slash Crow", "\203\165\203\211\203\142\203\150 \203\214\203\103\203\165\203\223 \203\130\203\211\203\142\203\126\203\205 \203\116\203\215\203\105"),\
+    NAME("Funny Swallow Pretty Pigeon", "\203\164\203\100\203\152\201\133 \203\130\203\217\203\215\201\133 \203\166\203\212\203\145\203\102\201\133 \203\163\203\127\203\207\203\223"),\
+    NAME("Optical Wing Photon Blade", "\203\111\203\166\203\145\203\102\203\112\203\213 \203\105\203\102\203\223\203\117 \203\164\203\110\203\147\203\223 \203\165\203\214\201\133\203\150"),\
+    NAME("Mad Bull Rowdy Beetle", "\203\175\203\142\203\150 \203\165\203\213 \203\211\203\105\203\146\203\102 \203\162\201\133\203\147\203\213"),\
+    NAME("Big Tyrant Jumbo Emperor", "\203\162\203\142\203\117 \203\136\203\103\203\211\203\223\203\147 \203\127\203\203\203\223\203\173 \203\107\203\223\203\171\203\211\201\133"),\
+    NAME("Grand Base Great General", "\203\117\203\211\203\223\203\150 \203\170\201\133\203\130 \203\117\203\214\201\133\203\147 \203\127\203\106\203\154\203\211\203\213"),\
+    NAME("Fire Wolf Burning Coyote", "\203\164\203\100\203\103\203\204\201\133 \203\105\203\213\203\164 \203\157\201\133\203\152\203\223\203\117 \203\122\203\210\201\133\203\145"),\
+    NAME("Dread Hammer Gallant Gantlet", "\203\150\203\214\203\142\203\150 \203\156\203\223\203\175\201\133 \203\113\201\133\203\211\203\223\203\147 \203\113\203\223\203\147\203\214\203\142\203\147"),\
+    NAME("Silver Sword Arch Javelin", "\203\126\203\213\203\157\201\133 \203\134\201\133\203\150 \203\101\201\133\203\116 \203\127\203\203\203\170\203\212\203\223"),\
+    NAME("Rage Knight Stormy Bouncer", "\203\214\203\103\203\127 \203\151\203\103\203\147 \203\130\203\147\201\133\203\176\201\133 \203\157\203\105\203\223\203\124\201\133"),\
+    NAME("Rapid Barrel Shock Magnum", "\203\211\203\163\203\142\203\150 \203\157\203\214\203\213 \203\126\203\207\203\142\203\116 \203\175\203\117\203\151\203\200"),\
+    NAME("Sky Horse Acro Mustang", "\203\130\203\112\203\103 \203\172\201\133\203\130 \203\101\203\116\203\215 \203\200\203\130\203\136\203\223\203\117"),\
+    NAME("Aqua Goose Frost Drake", "\203\101\203\116\203\101 \203\117\201\133\203\130 \203\164\203\215\203\130\203\147 \203\150\203\214\203\103\203\116"),\
+    NAME("Space Cancer Astro Crab", "\203\130\203\171\201\133\203\130 \203\114\203\203\203\223\203\124\201\133 \203\101\203\130\203\147\203\215 \203\116\203\211\203\165"),\
+    NAME("Metal Shell Steel Turtle", "\203\201\203\136\203\213 \203\126\203\106\203\213 \203\130\203\145\203\102\201\133\203\213 \203\136\201\133\203\147\203\213"),\
+    NAME("Speedy Dragon Quick Wyvern", "\203\130\203\163\201\133\203\146\203\102\201\133 \203\150\203\211\203\123\203\223 \203\116\203\103\203\142\203\116 \203\217\203\103\203\157\201\133\203\223"),\
+    NAME("Liberty Manta Flying Squid", "\203\212\203\157\203\145\203\102 \203\175\203\223\203\136 \203\164\203\211\203\103\203\223\203\117 \203\130\203\116\203\103\203\150"),\
+    NAME("Wonder Worm Miracle Insect", "\203\217\203\223\203\137\201\133 \203\217\201\133\203\200 \203\176\203\211\203\116\203\213 \203\103\203\223\203\132\203\116\203\147"),\
+    NAME("Rush Cyclone Dash Twister", "\203\211\203\142\203\126\203\205 \203\124\203\103\203\116\203\215\203\223 \203\137\203\142\203\126\203\205 \203\143\203\103\203\130\203\136\201\133"),\
+    NAME("Combat Cannon Tornado Master", "\203\122\203\223\203\157\203\142\203\147 \203\114\203\203\203\155\203\223 \203\147\203\213\203\154\201\133\203\150 \203\175\203\130\203\136\201\133"),\
+    NAME("Muscle Gorilla Spicy Tusk", "\203\175\203\142\203\130\203\213 \203\123\203\212\203\211 \203\130\203\160\203\103\203\126\201\133 \203\136\203\130\203\116"),\
+    NAME("Cyber Fox Jet Vixen", "\203\124\203\103\203\157\201\133 \203\164\203\110\203\142\203\116\203\130 \203\127\203\106\203\142\203\147 \203\162\203\116\203\132\203\223"),\
+    NAME("Heat Snake Flame Lizard", "\203\161\201\133\203\147 \203\130\203\154\201\133\203\116 \203\164\203\214\203\103\203\200 \203\212\203\125\201\133\203\150"),\
+    NAME("Rave Drifter Active Gambler", "\203\214\203\103\203\165 \203\150\203\212\203\164\203\136\201\133 \203\101\203\116\203\145\203\102\203\165 \203\115\203\203\203\223\203\165\203\211\201\133"),\
+    NAME("Aerial Bullet Air Shot", "\203\107\203\101\203\212\203\101\203\213 \203\157\203\214\203\142\203\147 \203\107\203\101\201\133 \203\126\203\207\203\142\203\147"),\
+    NAME("Spark Bird Plasma Kite", "\203\130\203\160\201\133\203\116 \203\157\201\133\203\150 \203\166\203\211\203\131\203\175 \203\112\203\103\203\147"),\
+    NAME("Blast Camel Blaze Giraffe", "\203\165\203\211\203\130\203\147 \203\114\203\203\203\201\203\213 \203\165\203\214\203\103\203\131 \203\127\203\211\203\164"),\
+    NAME("Dark Chaser Shadow Sniper", "\203\137\201\133\203\116 \203\140\203\106\203\103\203\124\201\133 \203\126\203\203\203\150\203\105 \203\130\203\151\203\103\203\160\201\133"),\
+    NAME("Garnet Phantom Jewel Mirage", "\203\113\201\133\203\154\203\142\203\147 \203\164\203\100\203\223\203\147\203\200 \203\127\203\205\203\107\203\213 \203\176\203\211\201\133\203\127\203\205"),\
+    NAME("Bright Spear Shining Lancer", "\203\165\203\211\203\103\203\147 \203\130\203\163\203\101\201\133 \203\126\203\203\203\103\203\152\203\223\203\117 \203\211\203\223\203\124\201\133"),\
+    NAME("Hyper Stream Battle Vortex", "\203\156\203\103\203\160\201\133 \203\130\203\147\203\212\201\133\203\200 \203\157\203\147\203\213 \203\173\203\213\203\145\203\142\203\116\203\130"),\
+    NAME("Super Lynx Ultra Legion", "\203\130\201\133\203\160\201\133 \203\212\203\223\203\116\203\130 \203\105\203\213\203\147\203\211 \203\214\203\115\203\111\203\223"),\
+    NAME("Crystal Egg Royal Rider", "\203\116\203\212\203\130\203\136\203\213 \203\107\203\142\203\117 \203\215\203\103\203\204\203\213 \203\211\203\103\203\137\201\133"),\
+    NAME("Windy Shark Slash Typhoon", "\203\105\203\103\203\223\203\146\203\102 \203\126\203\203\201\133\203\116 \203\130\203\211\203\142\203\126\203\205 \203\136\203\103\203\164\201\133\203\223"),\
+    NAME("Red Rex Crimson King", "\203\214\203\142\203\150 \203\214\203\142\203\116\203\130 \203\116\203\212\203\200\203\135\203\223 \203\114\203\223\203\117"),\
+    NAME("Sonic Soldier Highway Fighter", "\203\134\203\152\203\142\203\116 \203\134\203\213\203\127\203\203\201\133 \203\156\203\103\203\105\203\106\203\103 \203\164\203\100\203\103\203\136\201\133"),\
+    NAME("Maximum Star Omega Wizard", "\203\175\203\114\203\126\203\175\203\200 \203\130\203\136\201\133 \203\111\203\201\203\113 \203\105\203\102\203\125\201\133\203\150"),\
+    NAME("Moon Snail Lunar Lobster", "\203\200\201\133\203\223 \203\130\203\154\203\103\203\213 \203\213\203\151\201\133 \203\215\203\165\203\130\203\136\201\133"),\
+    NAME("Crazy Buffalo Mighty Bison", "\203\116\203\214\203\103\203\127\201\133 \203\157\203\142\203\164\203\100\203\215\201\133 \203\175\203\103\203\145\203\102\201\133 \203\157\203\103\203\134\203\223"),\
+    NAME("Scud Viper Misty Serpent", "\203\130\203\112\203\142\203\150 \203\157\203\103\203\160\201\133 \203\176\203\130\203\145\203\102 \203\124\201\133\203\171\203\223\203\147"),\
+    NAME("Round Disk Flat Saucer", "\203\211\203\105\203\223\203\150 \203\146\203\102\203\130\203\116 \203\164\203\211\203\142\203\147 \203\134\201\133\203\124\201\133"),\
+    NAME("Energy Crest Fever Unicorn", "\203\107\203\151\203\127\201\133 \203\116\203\214\203\130\203\147 \203\164\203\102\201\133\203\157\201\133 \203\206\203\152\203\122\201\133\203\223"),\
+    NAME("Euros -01", "\203\107\203\105\203\215\203\130-01"),                                                   \
+    NAME("Triangle -GT -GT", "\203\147\203\211\203\103\203\101\203\223\203\117\203\213 GT GT"),                 \
+    NAME("Velocity -J -J", "\203\170\203\215\203\126\203\145\203\102 J J"),                                     \
+    NAME("Sunrise 140", "\203\124\203\223\203\211\203\103\203\131 140"),                                        \
+    NAME("Saturn -SG", "\203\124\203\136\201\133\203\223 SG"),                                                  \
+    NAME("Bluster -X -X", "\203\165\203\211\203\130\203\136\201\133 X X"),                                      \
+    NAME("Devilfish -RX -RX", "\203\146\203\162\203\213\203\164\203\102\203\142\203\126\203\205 RX RX"),        \
+    NAME("Mars -EX -EX", "\203\175\201\133\203\131 EX EX"),                                                     \
+    NAME("Titan -G4 -G4", "\203\136\203\103\203\136\203\223 G4 G4"),                                            \
+    NAME("Extreme -ZZ -ZZ", "\203\107\203\116\203\130\203\147\203\212\201\133\203\200 ZZ ZZ"),                  \
+    NAME("Thunderbolt -V2 -V2", "\203\124\203\223\203\137\201\133\203\173\203\213\203\147 V2 V2"),              \
+    NAME("Boxer -2C", "\203\173\203\116\203\124\201\133 2C"),                                                   \
+    NAME("Shuttle -M2 -M2", "\203\126\203\203\203\147\203\213 M2 M2"),                                          \
+    NAME("Punisher -4X -4X", "\203\160\203\152\203\126\203\203\201\133 4X 4X"),                                 \
+    NAME("Scorpion -R -R", "\203\130\203\122\201\133\203\163\203\111\203\223 R R"),                             \
+    NAME("Raiden -88 -88", "\203\211\203\103\203\146\203\223 88 88"),                                           \
+    NAME("Impulse 220", "\203\103\203\223\203\160\203\213\203\130 220"),                                        \
+    NAME("Bazooka -YS", "\203\157\203\131\201\133\203\112 YS"),                                                 \
+    NAME("Meteor -RR -RR", "\203\201\203\145\203\111 RR RR"),                                                   \
+    NAME("Tiger -RZ", "\203\136\203\103\203\113\201\133 RZ"),                                                   \
+    NAME("Hornet -FX -FX", "\203\172\201\133\203\154\203\142\203\147 FX FX"),                                   \
+    NAME("Jupiter -Q", "\203\127\203\205\203\163\203\136\201\133 Q"),                                           \
+    NAME("Comet -V -V", "\203\122\203\201\203\142\203\147 V V"),                                                \
+    NAME("Crown -77 -77", "\203\116\203\211\203\105\203\223 77 77"),                                            \
+    NAME("Triple -Z -Z", "\203\147\203\212\203\166\203\213 Z Z"),                                               \
+}
+
+/* The parts by number. The functions that use this list read the kinds only; its last column is not the points that
+ * fn_1_14E9E4's list has there. */
+#define PART_INFO { \
+    { 0, 0, 0.0f, 7, 0 }, { 1, 0, 0.0f, 9, 0 }, { 2, 0, 0.0f, 3, 0 }, { 3, 0, 0.0f, 1, 0 },                     \
+    { 4, 0, 0.0f, 9, 0 }, { 5, 0, 0.0f, 3, 0 }, { 6, 0, 0.0f, 3, 0 }, { 7, 0, 0.0f, 5, 0 },                     \
+    { 8, 0, 0.0f, 5, 0 }, { 9, 0, 0.0f, 7, 0 }, { 10, 0, 0.0f, 7, 0 }, { 11, 0, 0.0f, 3, 0 },                   \
+    { 12, 0, 0.0f, 1, 0 }, { 13, 0, 0.0f, 1, 0 }, { 14, 0, 0.0f, 3, 0 }, { 15, 0, 0.0f, 1, 0 },                 \
+    { 16, 0, 0.0f, 5, 0 }, { 17, 0, 0.0f, 7, 0 }, { 18, 0, 0.0f, 5, 0 }, { 19, 0, 0.0f, 5, 0 },                 \
+    { 20, 0, 0.0f, 5, 0 }, { 21, 0, 0.0f, 5, 0 }, { 22, 0, 0.0f, 3, 0 }, { 23, 0, 0.0f, 9, 0 },                 \
+    { 24, 0, 0.0f, 7, 0 }, { 25, 1, 0.0f, 7, 0 }, { 26, 1, 0.0f, 7, 0 }, { 27, 1, 0.0f, 1, 0 },                 \
+    { 28, 1, 0.0f, 5, 0 }, { 29, 1, 0.0f, 5, 0 }, { 30, 1, 0.0f, 3, 0 }, { 31, 1, 0.0f, 9, 0 },                 \
+    { 32, 1, 0.0f, 9, 0 }, { 33, 1, 0.0f, 3, 0 }, { 34, 1, 0.0f, 7, 0 }, { 35, 1, 0.0f, 9, 0 },                 \
+    { 36, 1, 0.0f, 1, 0 }, { 37, 1, 0.0f, 5, 0 }, { 38, 1, 0.0f, 3, 0 }, { 39, 1, 0.0f, 3, 0 },                 \
+    { 40, 1, 0.0f, 7, 0 }, { 41, 1, 0.0f, 9, 0 }, { 42, 1, 0.0f, 5, 0 }, { 43, 1, 0.0f, 5, 0 },                 \
+    { 44, 1, 0.0f, 1, 0 }, { 45, 1, 0.0f, 7, 0 }, { 46, 1, 0.0f, 1, 0 }, { 47, 1, 0.0f, 5, 0 },                 \
+    { 48, 1, 0.0f, 5, 0 }, { 49, 1, 0.0f, 3, 0 }, { 50, 2, 0.0f, 9, 9 }, { 51, 2, 0.0f, 5, 26 },                \
+    { 52, 2, 0.0f, 5, 2 }, { 53, 2, 0.0f, 9, 1 }, { 54, 2, 0.0f, 7, 24 }, { 55, 2, 0.0f, 5, 10 },               \
+    { 56, 2, 0.0f, 1, 2 }, { 57, 2, 0.0f, 7, 3 }, { 58, 2, 0.0f, 3, 10 }, { 59, 2, 0.0f, 3, 11 },               \
+    { 60, 2, 0.0f, 1, 27 }, { 61, 2, 0.0f, 5, 16 }, { 62, 2, 0.0f, 3, 2 }, { 63, 2, 0.0f, 3, 19 },              \
+    { 64, 2, 0.0f, 5, 26 }, { 65, 2, 0.0f, 3, 11 }, { 66, 2, 0.0f, 7, 25 }, { 67, 2, 0.0f, 7, 0 },              \
+    { 68, 2, 0.0f, 3, 27 }, { 69, 2, 0.0f, 5, 17 }, { 70, 2, 0.0f, 1, 18 }, { 71, 2, 0.0f, 7, 8 },              \
+    { 72, 2, 0.0f, 5, 18 }, { 73, 2, 0.0f, 7, 3 }, { 74, 2, 0.0f, 1, 3 },                                       \
+}
+
+/* fzgx:begin fn_1_14D5CC */
 // Keep sampling candidates until one satisfies the required and forbidden flags.
 s16 fn_1_14D5CC(s16 arg0, u32 required_mask, u32 forbidden_mask) {
     s16 candidate_index;
@@ -3073,7 +340,9 @@ s16 fn_1_14D5CC(s16 arg0, u32 required_mask, u32 forbidden_mask) {
 
     return candidate_index;
 }
+/* fzgx:end fn_1_14D5CC */
 
+/* fzgx:begin fn_1_14D670 */
 s16 fn_1_14D670(void) {
     u32 value;
     s32 sample;
@@ -3088,692 +357,273 @@ s16 fn_1_14D670(void) {
 
     return result;
 }
+/* fzgx:end fn_1_14D670 */
 
-typedef struct {
-    u32 values[75];
-} Table75;
-
+/* fzgx:begin fn_1_14D6D8 */
+/* A part's flags: which game rewards it, and how its name goes into a machine's. */
 u32 fn_1_14D6D8(s16 index) {
-    Table75 values = *(Table75 *)lbl_1_rodata_99D8;
+    u32 flags[75] = {
+        0x80000000, 0x10000000, 0x80000000, 0x80000000, 0x80000000, 0x80000000, 0x00000000, 0x80000000, 0x10000000,  /* fzgx-allow: A1 flag words, not addresses */
+        0x60000000, 0x80000000, 0x90000000, 0x00000000, 0x20000000, 0x20000000, 0x80000000, 0x80000000, 0x10000000,  /* fzgx-allow: A1 flag words, not addresses */
+        0x00000000, 0x20000000, 0x20000000, 0x80000000, 0x90000000, 0x00000000, 0x00000000, 0x80000000, 0x10000000,  /* fzgx-allow: A1 flag words, not addresses */
+        0x80000000, 0x00000000, 0x80000000, 0x80000000, 0x80000000, 0x20000000, 0x80000000, 0x60000000, 0x80000000,  /* fzgx-allow: A1 flag words, not addresses */
+        0x00000000, 0x20000000, 0x10000000, 0x00000000, 0x80000000, 0x00000000, 0x80000000, 0x80000000, 0x10000000,  /* fzgx-allow: A1 flag words, not addresses */
+        0x20000000, 0x90000000, 0x00000000, 0x90000000, 0x20000000, 0x80000009, 0x8000001A, 0x10000002, 0x60000001,  /* fzgx-allow: A1 flag words, not addresses */
+        0x00000018, 0x8000000A, 0x80000002, 0x90000003, 0x0000000A, 0x8000000B, 0x0000001B, 0x20000010, 0x90000002,  /* fzgx-allow: A1 flag words, not addresses */
+        0x80000013, 0x2000001A, 0x0000000B, 0x80000019, 0x20000000, 0x8000001B, 0x20000011, 0x10000012, 0x80000008,  /* fzgx-allow: A1 flag words, not addresses */
+        0x80000012, 0x10000003, 0x00000003,  /* fzgx-allow: A1 flag words, not addresses */
+    };
 
-    return values.values[index];
+    return flags[index];
 }
+/* fzgx:end fn_1_14D6D8 */
 
-typedef struct { char *names[75]; } InitTable;
-
+/* fzgx:begin fn_1_14D728 */
 void fn_1_14D728(PartSelection *source, CarPart *displays) {
-    char *data = (char *)lbl_1_data_43E78;
-    InitTable table;
-    struct { CarPart * value; } current;
-    PartSelection * base;
-    struct { s16 * value; } index_ptr;
-    s16 group;
+    char *names[75] = PART_FILES;
+    s16 kind;
+    s16 lod;
+    s16 i;
+    s16 part;
+    u8 c;
+    void *model;
+    char gma[0x20];
+    char fmi[0x20];
 
-    table = *(InitTable *)&lbl_1_rodata_9B04;
-    base = source;
-    index_ptr.value = source->indices;
-    current.value = displays;
-
-    for (group = 0; group < 3u; group++) {
-        s16 index = *index_ptr.value;
-        current.value->index = index;
-        if (index != -1) {
-            s16 slot;
-            s16 pos;
-            for (pos = 0; pos < strlen(table.names[index]); pos++) {
-                u8 *p = (u8 *)table.names[index];
-                u8 c = p[pos];
-                p[pos] = c == -1 ? -1 : __lower_map[c];
-            }
-            for (slot = 0; slot < 4; slot++) {
-                if (current.value->unk_344[slot] == 0 && (base->lod_mask & (1 << slot)) != 0) {
-                    char buffer[0x20];
-                    if (slot == 0)
-                        sprintf(buffer, data + 0x1338, table.names[index], slot);
-                    else
-                        sprintf(buffer, data + 0x1348, table.names[index], slot + 1);
-                    current.value->unk_344[slot] = fn_1_12ADA0(buffer, current.value->unk_340);
-                    fn_1_8019C(current.value->unk_344[slot]);
+    for (kind = 0; kind < PART_KINDS; kind++) {
+        part = source->indices[kind];
+        displays[kind].index = part;
+        if (part == -1) {
+            continue;
+        }
+        for (i = 0; i < strlen(names[part]); i++) {
+            c = names[part][i];
+            names[part][i] = to_lower(c);
+        }
+        for (lod = 0; lod < 4; lod++) {
+            if (displays[kind].unk_344[lod] == NULL && (source->lod_mask & (1 << lod)) != 0) {
+                if (lod == 0) {
+                    sprintf(gma, "parts_%s.gma", names[part], lod);
+                } else {
+                    sprintf(gma, "parts_%s_0%d.gma", names[part], lod + 1);
                 }
-            }
-            {
-                char buffer[0x20];
-                sprintf(buffer, data + 0x135c, table.names[index]);
-                fn_1_12A7C4(buffer, current.value->data, sizeof(current.value->data));
+                model = fn_1_12ADA0(gma, displays[kind].unk_340);
+                displays[kind].unk_344[lod] = model;
+                fn_1_8019C(displays[kind].unk_344[lod]);
             }
         }
-        index_ptr.value++;
-        current.value++;
+        sprintf(fmi, "parts_%s.fmi", names[part]);
+        fn_1_12A7C4(fmi, displays[kind].data, sizeof(displays[kind].data));
+    }
+}
+/* fzgx:end fn_1_14D728 */
+
+/* fzgx:begin fn_1_14D8DC */
+/* The texture that every part shares.
+ * REVIEW NOTE: inferred helper. fn_1_14D8DC and, through it, fn_1_14D994 have this code at their start. */
+static inline void load_texture(void) {
+    if (lbl_1_bss_6D82C == 0) {
+        fn_1_12AB38("vehicle/");
+        lbl_1_bss_6D82C = (u32)fn_1_D3884("carcmntex.tpl");
+        fn_1_12AB38("..");
     }
 }
 
-void fn_1_14D8DC(PartSelection *arg0, CarPart *arg1, s16 arg2) {
-    u8 *data;
-    CarPart *p1;
-    PartSelection *p0;
+void fn_1_14D8DC(PartSelection *selections, CarPart *parts, s16 count) {
     s16 i;
 
-    data = (u8 *)lbl_1_data_43E78;
-    if (lbl_1_bss_6D82C.unk_0 == 0) {
-        fn_1_12AB38(data + 0x136c);
-        lbl_1_bss_6D82C.unk_0 = (u32)fn_1_D3884(data + 0x1378);
-        fn_1_12AB38(data + 0x1388);
+    load_texture();
+    fn_1_12AB38("vehicle_parts/");
+    for (i = 0; i < count; i++) {
+        fn_1_14D728(&selections[i], ((CarPart (*)[PART_KINDS])parts)[i]);
     }
+    fn_1_12AB38("..");
+}
+/* fzgx:end fn_1_14D8DC */
 
-    fn_1_12AB38(data + 0x138c);
-
-    p1 = arg1;
-    p0 = arg0;
-    for (i = 0; i < arg2; i++) {
-        fn_1_14D728(p0, p1);
-        p1 += 3;
-        p0++;
-    }
-
-    fn_1_12AB38(data + 0x1388);
+/* fzgx:begin fn_1_14D994 */
+/* Parts 0-24 are bodies, 25-49 cockpits and 50-74 boosters: one of each makes a car.
+ * REVIEW NOTE: inferred helper. Retail works the three numbers out from the 32-bit value of the loop's s16 counter. */
+static inline void select_car(PartSelection *selection, s32 car, u32 lod_mask) {
+    selection->lod_mask = lod_mask;
+    selection->indices[PART_BODY] = car;
+    selection->indices[PART_COCKPIT] = car + 25;
+    selection->indices[PART_BOOSTER] = car + 50;
 }
 
-static inline void init_14D994(PartSelection *e, u32 v, s32 i)
-{
-    e->lod_mask = v;
-    e->indices[0] = i;
-    e->indices[1] = i + 25;
-    e->indices[2] = i + 50;
-}
-
-void fn_1_14D994(CarPart *arg0, u32 arg1, int flag)
-{
-    PartSelection ents[25];
-    PartSelection *p = ents;
-    u8 *d = (u8 *)lbl_1_data_43E78;
-    struct { s16 value; } j;
-    s16 k;
-    CarPart *q_else;
-    struct { CarPart *ptr; } q;
-    struct { PartSelection *ptr; } e;
+void fn_1_14D994(CarPart *parts, u32 lod_mask, int flag) {
+    PartSelection selections[25];
     s16 i;
-    e.ptr = p;
+
     for (i = 0; i < 25; i++) {
-        init_14D994(e.ptr, arg1, i);
-        e.ptr++;
+        select_car(&selections[i], i, lod_mask);
     }
     if (flag) {
-        if (lbl_1_bss_6D82C.unk_0 == 0) {
-            fn_1_12AB38(d + 0x136c);
-            lbl_1_bss_6D82C.unk_0 = (u32)fn_1_D3884(d + 0x1378);
-            fn_1_12AB38(d + 0x1388);
-        }
-        fn_1_12AB38(d + 0x138c);
-        j.value = 0;
-        q.ptr = arg0;
-        for (; j.value < 25; j.value++) {
-            fn_1_14D728(p, q.ptr);
-            q.ptr += 3;
-            p++;
-        }
-        fn_1_12AB38(d + 0x1388);
+        fn_1_14D8DC(selections, parts, 25);
     } else {
-        fn_1_12AB38(d + 0x138c);
-        q_else = arg0;
-        for (k = 0; k < 25; k++) {
-            fn_1_14D728(p, q_else);
-            q_else += 3;
-            p++;
+        fn_1_12AB38("vehicle_parts/");
+        for (i = 0; i < 25; i++) {
+            fn_1_14D728(&selections[i], ((CarPart (*)[PART_KINDS])parts)[i]);
         }
-        fn_1_12AB38(d + 0x1388);
+        fn_1_12AB38("..");
     }
 }
+/* fzgx:end fn_1_14D994 */
 
-void fn_1_14DB48(u32 *state, void *arg1, u32 arg2) {
-    u32 flags = *state;
+/* fzgx:begin fn_1_14DB48 */
+void fn_1_14DB48(u32 *state, CarPart *parts, u32 lod_mask) {
+    PartSelection selection;
+    u8 *data = (u8 *)state;
 
-    if ((flags & (1u << 31)) == 0 || (flags & (1u << 30)) == 0) {
+    if ((*state & (1u << 31)) == 0 || (*state & (1u << 30)) == 0) {
         return;
     }
-
-    {
-        u8 *base = (u8 *)state + 0x10000;
-        PartSelection packet;
-
-        packet.lod_mask = arg2;
-        packet.indices[0] = base[0x81a4 - 0x10000];
-        packet.indices[1] = base[0x81ac - 0x10000];
-        packet.indices[2] = base[0x81b4 - 0x10000];
-        fn_1_12AB38(lbl_1_data_45204);
-        fn_1_14D728(&packet, arg1);
-        fn_1_12AB38(&lbl_1_data_45200);
-    }
+    selection.lod_mask = lod_mask;
+    selection.indices[0] = data[0x81A4];
+    selection.indices[1] = data[0x81AC];
+    selection.indices[2] = data[0x81B4];
+    fn_1_12AB38("vehicle_parts/");
+    fn_1_14D728(&selection, parts);
+    fn_1_12AB38("..");
 }
+/* fzgx:end fn_1_14DB48 */
 
-void fn_1_14DBCC(CarPart *arg0) {
-    CarPart *base;
+/* fzgx:begin fn_1_14DBCC */
+void fn_1_14DBCC(CarPart *parts) {
     s16 i;
     s16 j;
-    CarPart *item;
 
-    base = arg0;
-    for (i = 0; (u32)i < 3; i++) {
-        item = base;
+    for (i = 0; i < PART_KINDS; i++) {
         for (j = 0; j < 4; j++) {
-            if (item->unk_344[j] != 0) {
-                fn_800711A8(item->unk_344[j]);
-                item->unk_344[j] = 0;
+            if (parts[i].unk_344[j] != NULL) {
+                fn_800711A8(parts[i].unk_344[j]);
+                parts[i].unk_344[j] = NULL;
             }
         }
-        if (base->unk_340 != 0) {
-            fn_80071718(base->unk_340);
-            base->unk_340 = 0;
+        if (parts[i].unk_340 != NULL) {
+            fn_80071718(parts[i].unk_340);
+            parts[i].unk_340 = NULL;
         }
-        base++;
     }
 }
+/* fzgx:end fn_1_14DBCC */
 
-typedef struct {
-    u8 pad_0[0x340];
-    void *unk_340;
-    void *unk_344;
-    u8 pad_348[0x18];
-} fn_1_14DC68_StaticDispEntry;
-
-void fn_1_14DC68(fn_1_14DC68_StaticDispEntry *arg0, s16 arg1) {
-    struct { s16 value; } k;
-    s16 j;
-    fn_1_14DC68_StaticDispEntry *cursor;
-    fn_1_14DC68_StaticDispEntry *base;
-    fn_1_14DC68_StaticDispEntry *p;
+/* fzgx:begin fn_1_14DC68 */
+void fn_1_14DC68(CarPart *parts, s16 count) {
     s16 i;
 
-    if (lbl_1_bss_6D82C.unk_0 != 0) {
-        fn_80071718((void *)lbl_1_bss_6D82C.unk_0);
-        lbl_1_bss_6D82C.unk_0 = 0;
+    if (lbl_1_bss_6D82C != 0) {
+        fn_80071718((void *)lbl_1_bss_6D82C);
+        lbl_1_bss_6D82C = 0;
     }
-
-    p = arg0;
-
-    fn_1_12AB38(lbl_1_data_45204);
-
-    for (i = 0; i < arg1; i++) {
-        base = p;
-        for (j = 0; j < 3u; j++) {
-            cursor = base;
-            for (k.value = 0; k.value < 4; k.value++) {
-                if (cursor->unk_344 != 0) {
-                    fn_800711A8(cursor->unk_344);
-                    cursor->unk_344 = 0;
-                }
-                cursor = (fn_1_14DC68_StaticDispEntry *)((u8 *)cursor + 4);
-            }
-            if (base->unk_340 != 0) {
-                fn_80071718(base->unk_340);
-                base->unk_340 = 0;
-            }
-            base = (fn_1_14DC68_StaticDispEntry *)((u8 *)base + 0x360);
-        }
-        p = (fn_1_14DC68_StaticDispEntry *)((u8 *)p + 0xa20);
+    fn_1_12AB38("vehicle_parts/");
+    for (i = 0; i < count; i++) {
+        fn_1_14DBCC(((CarPart (*)[PART_KINDS])parts)[i]);
     }
-
-    fn_1_12AB38(&lbl_1_data_45200);
+    fn_1_12AB38("..");
 }
+/* fzgx:end fn_1_14DC68 */
 
-static inline u8 *fn_1_14DD68_find(u8 *base) {
-    u8 *p;
-    u8 *result;
+/* fzgx:begin fn_1_14DD68 */
+/* A part's record of the body: where the cockpit and the booster go.
+ * REVIEW NOTE: inferred helper. The two functions below are the same but for the offset. */
+static inline void *find_point(CarPart *parts, int offset) {
+    void *found = NULL;
     s16 i;
 
-    result = 0;
-    i = 0;
-    p = base;
-
-    for (; (u32)i < 3; i++) {
-        if (((s16)fn_1_14F344( (s16)((void *)(s16)(*(s16 *)p)))) == 0) {
-            result = base + i * 0x360 + 0x23c;
+    for (i = 0; i < PART_KINDS; i++) {
+        if (fn_1_14F344(parts[i].index) == PART_BODY) {
+            found = (u8 *)&parts[i] + offset;
             break;
         }
-        p += 0x360;
     }
-    return result;
+    return found;
 }
 
-void *fn_1_14DD68(void *arg0) {
-    return fn_1_14DD68_find(arg0);
+void *fn_1_14DD68(CarPart *parts) {
+    return find_point(parts, 0x23C);
 }
+/* fzgx:end fn_1_14DD68 */
 
-static inline u8 *fn_1_14DDF4_find(u8 *base) {
-    u8 *p;
-    u8 *result;
-    s16 i;
-
-    result = 0;
-    i = 0;
-    p = base;
-
-    for (; (u32)i < 3; i++) {
-        if (((s16)fn_1_14F344( (s16)((void *)(s16)(*(s16 *)p)))) == 0) {
-            result = base + i * 0x360 + 0x228;
-            break;
-        }
-        p += 0x360;
-    }
-    return result;
+/* fzgx:begin fn_1_14DDF4 */
+void *fn_1_14DDF4(CarPart *parts) {
+    return find_point(parts, 0x228);
 }
+/* fzgx:end fn_1_14DDF4 */
 
-void *fn_1_14DDF4(void *arg0) {
-    return fn_1_14DDF4_find(arg0);
-}
-
+/* fzgx:begin fn_1_14DE80 */
 void fn_1_14DE80(void *arg0, void **arg1, void **arg2, s16 arg3, f32 alpha) {
     fn_1_14DEC8(arg0, arg1, arg2, arg3, 0, alpha);
 }
+/* fzgx:end fn_1_14DE80 */
 
+/* fzgx:begin fn_1_14DEA4 */
 void fn_1_14DEA4(void *arg0, void **arg1, void **arg2, s16 arg3, f32 alpha) {
     fn_1_14DEC8(arg0, arg1, arg2, arg3, 1, alpha);
 }
+/* fzgx:end fn_1_14DEA4 */
 
-static inline void *find(void *base, int off) {
-s16 *entry = base;
-void *r = 0;
-s16 i;
-for (i = 0; (u32)i < 3; i++) {
-if (fn_1_14F344(*entry) == 0) {
-r = (u8 *)base + i * 0x360 + off;
-break;
-}
-entry = (s16 *)((u8 *)entry + 0x360);
-}
-return r;
-}
-static inline void *find2(void *base, int off) {
-void *r = 0;
-s16 i;
-s16 *entry;
-i = 0;
-entry = base;
-for (; (u32)i < 3; i++) {
-if (fn_1_14F344(*entry) == 0) {
-r = (u8 *)base + i * 0x360 + off;
-break;
-}
-entry = (s16 *)((u8 *)entry + 0x360);
-}
-return r;
-}
-void fn_1_14DEC8(void *arg0, void **arg1, void **arg2, s16 arg3, int arg4, f32 arg5) {
-s16 *entry;
-PartModelSlot *obj;
-s16 i;
-int same;
-void *value;
-same = (*(const f32 *)&lbl_1_rodata_9C30) == arg5;
-if (!same) {
-fn_1_55FF0(arg5);
-}
-i = 0;
-entry = arg0;
-obj = (PartModelSlot *)((u8 *)arg0 + (arg3 << 2));
-for (; (u32)i < 3; i++) {
-if (fn_1_14F344(*entry) == 0) {
-value = obj->ref->handle->model;
-if (value != 0) {
-fn_80072558();
-fn_1_151C3C(0, *(s16 *)((u8 *)arg0 + i * 0x360));
-if (same || arg4 != 0) {
-fn_1_556B8(value);
-} else {
-fn_1_55210(value);
-}
-fn_1_151C78();
-*arg1 = find(arg0, 0x23c);
-*arg2 = find2(arg0, 0x228);
-break;
-}
-}
-entry = (s16 *)((u8 *)entry + 0x360);
-obj = (PartModelSlot *)((u8 *)obj + 0x360);
-}
-}
-
-void fn_1_14E054(void *arg0, void *arg1, s16 arg2, f32 alpha) {
-    fn_1_14E09C(arg0, arg1, arg2, 0, alpha);
-}
-
-void fn_1_14E078(void *arg0, void *arg1, s16 arg2, f32 alpha) {
-    fn_1_14E09C(arg0, arg1, arg2, 1, alpha);
-}
-
-void fn_1_14E09C(void *arg0, void *arg1, s16 arg2, int arg3, f32 arg4) {
-    s16 *entry;
-    PartModelSlot *obj;
+/* fzgx:begin fn_1_14DEC8 */
+void fn_1_14DEC8(CarPart *parts, void **cockpit, void **booster, s16 lod, int arg4, f32 alpha) {
     s16 i;
     int same;
     void *value;
 
-    same = (*(const f32 *)&lbl_1_rodata_9C30) == arg4;
-    if (arg1 != 0) {
-        if (!same) {
-            fn_1_55FF0(arg4);
-        }
-
-        entry = (s16 *)arg0;
-        obj = (PartModelSlot *)((u8 *)arg0 + (arg2 << 2));
-        for (i = 0; (u32)i < 3; i++) {
-            if (fn_1_14F344(*entry) == 1) {
-                value = obj->ref->handle->model;
-                if (value != 0) {
-                    lbl_8006E0A4(arg1);
-                    fn_80072558();
-                    fn_1_151C3C(1, *entry);
-                    if (same || arg3 != 0) {
-                        fn_1_556B8(value);
-                    } else {
-                        fn_1_55210(value);
-                    }
-                    fn_1_151C78();
-                }
-            }
-            entry = (s16 *)((u8 *)entry + 0x360);
-            obj = (PartModelSlot *)((u8 *)obj + 0x360);
-        }
-    }
-}
-
-void fn_1_14E198(void *arg0, void *arg1, s16 arg2, f32 alpha) {
-    fn_1_14E1E0(arg0, arg1, arg2, 0, alpha);
-}
-
-void fn_1_14E1BC(void *arg0, void *arg1, s16 arg2, f32 alpha) {
-    fn_1_14E1E0(arg0, arg1, arg2, 1, alpha);
-}
-
-void fn_1_14E1E0(void *arg0, void *arg1, s16 arg2, int arg3, f32 arg4) {
-    unsigned char *p;
-    PartModelSlot *q;
-    s16 i;
-    int same;
-    void *value;
-
-    same = ((*(const f32 *)&lbl_1_rodata_9C30) == arg4);
-    if (arg1 != 0) {
-        if (same == 0) {
-            fn_1_55FF0(arg4);
-        }
-
-        p = (unsigned char *)arg0;
-        q = (PartModelSlot *)(p + arg2 * 4);
-        i = 0;
-        while ((u32)i < 3) {
-            if (fn_1_14F344(*(s16 *)p) == 2) {
-                value = q->ref->handle->model;
-                if (value != 0) {
-                    lbl_8006E0A4(arg1);
-                    fn_80072558();
-                    fn_1_151C3C(2, *(s16 *)p);
-                    if (same != 0 || arg3 != 0) {
-                        fn_1_556B8(value);
-                    } else {
-                        fn_1_55210(value);
-                    }
-                    fn_1_151C78();
-                }
-            }
-            p += 0x360;
-            q = (PartModelSlot *)((unsigned char *)q + 0x360);
-            i++;
-        }
-    }
-}
-
-/* fn_1_14DEC8 (the body), inlined with arg4 = 0, its two searches for the record + 0x23C / + 0x228 written out */
-static inline void fn_1_14E2DC_body(void *arg0, void **arg1, void **arg2, s16 arg3, f32 arg5) {
-    PartModelSlot *obj;
-    s16 *entry;
-    void *r;
-    s16 *p;
-    s16 *p1;
-    s16 j;
-    s16 i;
-    void *r1;
-    int same;
-    void *value;
-
-    same = (*(const f32 *)&lbl_1_rodata_9C30) == arg5;
+    same = alpha == 1.0f;
     if (!same) {
-        fn_1_55FF0(arg5);
+        fn_1_55FF0(alpha);
     }
-    entry = arg0;
-    obj = (PartModelSlot *)((u8 *)arg0 + (arg3 << 2));
-    for (i = 0; (u32)i < 3; i++) {
-        if (fn_1_14F344(*entry) == 0) {
-            value = obj->ref->handle->model;
-            if (value != 0) {
+    for (i = 0; i < PART_KINDS; i++) {
+        if (fn_1_14F344(parts[i].index) == PART_BODY) {
+            value = *parts[i].unk_344[lod]->unk_8;
+            if (value != NULL) {
                 fn_80072558();
-                fn_1_151C3C(0, *(s16 *)((u8 *)arg0 + i * 0x360));
-                if (same) {
-                    fn_1_556B8(value);
-                } else {
-                    fn_1_55210(value);
-                }
-                fn_1_151C78();
-                r1 = 0;
-                p1 = arg0;
-                for (j = 0; (u32)j < 3; j++) {
-                    if (fn_1_14F344(*p1) == 0) {
-                        r1 = (u8 *)arg0 + j * 0x360 + 0x23C;
-                        break;
-                    }
-                    p1 = (s16 *)((u8 *)p1 + 0x360);
-                }
-                *arg1 = r1;
-                r = 0;
-                j = 0;
-                p = arg0;
-                for (; (u32)j < 3; j++) {
-                    if (fn_1_14F344(*p) == 0) {
-                        r = (u8 *)arg0 + j * 0x360 + 0x228;
-                        break;
-                    }
-                    p = (s16 *)((u8 *)p + 0x360);
-                }
-                *arg2 = r;
-                break;
-            }
-        }
-        entry = (s16 *)((u8 *)entry + 0x360);
-        obj = (PartModelSlot *)((u8 *)obj + 0x360);
-    }
-}
-
-/* opt_lifetimes off (as fn_1_13A460 and fn_1_13D460 in this file): retail reuses the body loop's registers in the
- * two searches. The cockpit (kind 1) and booster (kind 2) draws of fn_1_14E09C and fn_1_14E1E0 are written out;
- * the booster loop steps slot itself, as retail steps r31 */
-#pragma opt_lifetimes off
-void fn_1_14E2DC(void *parts, s16 index, f32 alpha) {
-    void *cockpit_point = 0;
-    void *booster_point = 0;
-    s16 *entry;
-    PartModelSlot *slot;
-    PartModelSlot *obj;
-    void *value;
-    int same;
-    s16 i;
-
-    fn_1_14E2DC_body(parts, &cockpit_point, &booster_point, index, alpha);
-    slot = (PartModelSlot *)((u8 *)parts + (index << 2));
-    lbl_8006DAEC();
-    same = (*(const f32 *)&lbl_1_rodata_9C30) == alpha;
-    if (cockpit_point != 0) {
-        if (!same) {
-            fn_1_55FF0(alpha);
-        }
-        entry = parts;
-        obj = slot;
-        for (i = 0; (u32)i < 3; i++) {
-            if (fn_1_14F344(*entry) == 1) {
-                value = obj->ref->handle->model;
-                if (value != 0) {
-                    lbl_8006E0A4(cockpit_point);
-                    fn_80072558();
-                    fn_1_151C3C(1, *entry);
-                    if (same) {
-                        fn_1_556B8(value);
-                    } else {
-                        fn_1_55210(value);
-                    }
-                    fn_1_151C78();
-                }
-            }
-            entry = (s16 *)((u8 *)entry + 0x360);
-            obj = (PartModelSlot *)((u8 *)obj + 0x360);
-        }
-    }
-    lbl_8006DBE4();
-    same = (*(const f32 *)&lbl_1_rodata_9C30) == alpha;
-    if (booster_point != 0) {
-        if (!same) {
-            fn_1_55FF0(alpha);
-        }
-        entry = parts;
-        for (i = 0; (u32)i < 3; i++) {
-            if (fn_1_14F344(*entry) == 2) {
-                value = slot->ref->handle->model;
-                if (value != 0) {
-                    lbl_8006E0A4(booster_point);
-                    fn_80072558();
-                    fn_1_151C3C(2, *entry);
-                    if (same) {
-                        fn_1_556B8(value);
-                    } else {
-                        fn_1_55210(value);
-                    }
-                    fn_1_151C78();
-                }
-            }
-            entry = (s16 *)((u8 *)entry + 0x360);
-            slot = (PartModelSlot *)((u8 *)slot + 0x360);
-        }
-    }
-    lbl_8006DC20();
-}
-#pragma opt_lifetimes reset
-
-
-
-
-
-#pragma opt_lifetimes off
-
-/* Returns base + i * 0x360 + off for the first of three entries whose kind is 0. */
-static inline void *fn_1_14E5E4_find(void *base, int off) {
-    s16 i;
-    s16 *entry = base;
-    void *r = 0;
-    for (i = 0; i < 3; i++) {
-        if (fn_1_14F344(*entry) == 0) {
-            r = (u8 *)base + i * 0x360 + off;
-            break;
-        }
-        entry = (entry + 0x360);
-    }
-    return r;
-}
-
-static inline void *fn_1_14E5E4_find2(void *base, int off) {
-    s16 i;
-    s16 *entry;
-    void *r = 0;
-    i = 0;
-    entry = base;
-    for (; i < 3; i++) {
-        if (fn_1_14F344(*entry) == 0) {
-            r = (u8 *)base + i * 0x360 + off;
-            break;
-        }
-        entry = (entry + 0x360);
-    }
-    return r;
-}
-
-/* Same-TU siblings fn_1_14DEC8 / fn_1_14E09C (and its kind-2 twin), inlined here by retail. */
-static inline void drawKind0(void *arg0, void **arg1, void **argB, s16 arg3, int arg4, f32 arg5) {
-    PartModelSlot *obj;
-    s16 *entry;
-    s16 i;
-    int same;
-    void *value;
-    void *second;
-
-    second = *argB;
-    same = (*(const f32 *)&lbl_1_rodata_9C30) == arg5;
-    if (!same) {
-        fn_1_55FF0(arg5);
-    }
-
-    i = 0;
-    entry = arg0;
-    obj = (PartModelSlot *)((u8 *)arg0 + (arg3 << 2));
-    for (; (u32)i < 3; i++) {
-        if (fn_1_14F344(*entry) == 0) {
-            value = obj->ref->handle->model;
-            if (value != 0) {
-                fn_80072558();
-                fn_1_151C3C(0, *(s16 *)((u8 *)arg0 + i * 0x360));
+                fn_1_151C3C(PART_BODY, parts[i].index);
                 if (same || arg4 != 0) {
                     fn_1_556B8(value);
                 } else {
                     fn_1_55210(value);
                 }
                 fn_1_151C78();
-                value = 0;
-                second = arg0;
-                for (i = 0; (u32)i < 3; i++) {
-                    if (fn_1_14F344(*(s16 *)second) == 0) {
-                        value = (u8 *)arg0 + i * 0x360 + 0x23c;
-                        break;
-                    }
-                    second = (u8 *)second + 0x360;
-                }
-                second = 0;
-                *arg1 = value;
-                i = 0;
-                value = arg0;
-                for (; (u32)i < 3; i++) {
-                    if (fn_1_14F344(*(s16 *)value) == 0) {
-                        second = (u8 *)arg0 + i * 0x360 + 0x228;
-                        break;
-                    }
-                    value = (u8 *)value + 0x360;
-                }
+                *cockpit = fn_1_14DD68(parts);
+                *booster = fn_1_14DDF4(parts);
                 break;
             }
         }
-        entry = (s16 *)((u8 *)entry + 0x360);
-        obj = (PartModelSlot *)((u8 *)obj + 0x360);
     }
-    *argB = second;
 }
+/* fzgx:end fn_1_14DEC8 */
 
-static inline void drawKinds(void *arg0, void *arg1, void *argB, s16 arg2, int arg3, f32 arg4) {
+/* fzgx:begin fn_1_14E054 */
+void fn_1_14E054(void *arg0, void *arg1, s16 arg2, f32 alpha) {
+    fn_1_14E09C(arg0, arg1, arg2, 0, alpha);
+}
+/* fzgx:end fn_1_14E054 */
+
+/* fzgx:begin fn_1_14E078 */
+void fn_1_14E078(void *arg0, void *arg1, s16 arg2, f32 alpha) {
+    fn_1_14E09C(arg0, arg1, arg2, 1, alpha);
+}
+/* fzgx:end fn_1_14E078 */
+
+/* fzgx:begin fn_1_14E09C */
+void fn_1_14E09C(CarPart *parts, void *origin, s16 lod, int arg3, f32 alpha) {
     s16 i;
-    void *value;
-    PartModelSlot *obj;
-    PartModelSlot *obj2;
-    s16 *entry;
     int same;
+    void *value;
 
-    same = (*(const f32 *)&lbl_1_rodata_9C30) == arg4;
-    if (arg1 != 0) {
+    same = alpha == 1.0f;
+    if (origin != NULL) {
         if (!same) {
-            fn_1_55FF0(arg4);
+            fn_1_55FF0(alpha);
         }
-
-        entry = arg0;
-        obj = (PartModelSlot *)((u8 *)arg0 + (arg2 << 2));
-        for (i = 0; (u32)i < 3; i++) {
-            if (fn_1_14F344(*entry) == 1) {
-                value = obj->ref->handle->model;
-                if (value != 0) {
-                    lbl_8006E0A4(arg1);
+        for (i = 0; i < PART_KINDS; i++) {
+            if (fn_1_14F344(parts[i].index) == PART_COCKPIT) {
+                value = *parts[i].unk_344[lod]->unk_8;
+                if (value != NULL) {
+                    lbl_8006E0A4(origin);
                     fn_80072558();
-                    fn_1_151C3C(1, *entry);
+                    fn_1_151C3C(PART_COCKPIT, parts[i].index);
                     if (same || arg3 != 0) {
                         fn_1_556B8(value);
                     } else {
@@ -3782,430 +632,371 @@ static inline void drawKinds(void *arg0, void *arg1, void *argB, s16 arg2, int a
                     fn_1_151C78();
                 }
             }
-            entry = (s16 *)((u8 *)entry + 0x360);
-            obj = (PartModelSlot *)((u8 *)obj + 0x360);
-        }
-    }
-    lbl_8006DBE4();
-    same = (*(const f32 *)&lbl_1_rodata_9C30) == arg4;
-    if (argB != 0) {
-        if (!same) {
-            fn_1_55FF0(arg4);
-        }
-
-        entry = arg0;
-        obj2 = (PartModelSlot *)((u8 *)arg0 + (arg2 << 2));
-        for (i = 0; (u32)i < 3; i++) {
-            if (fn_1_14F344(*entry) == 2) {
-                value = obj2->ref->handle->model;
-                if (value != 0) {
-                    lbl_8006E0A4(argB);
-                    fn_80072558();
-                    fn_1_151C3C(2, *entry);
-                    if (same || arg3 != 0) {
-                        fn_1_556B8(value);
-                    } else {
-                        fn_1_55210(value);
-                    }
-                    fn_1_151C78();
-                }
-            }
-            entry = (s16 *)((u8 *)entry + 0x360);
-            obj2 = (PartModelSlot *)((u8 *)obj2 + 0x360);
         }
     }
 }
+/* fzgx:end fn_1_14E09C */
 
-void fn_1_14E5E4(void *arg0, s16 arg1, f32 arg2) {
-    void *a;
-    void *b;
+/* fzgx:begin fn_1_14E198 */
+void fn_1_14E198(void *arg0, void *arg1, s16 arg2, f32 alpha) {
+    fn_1_14E1E0(arg0, arg1, arg2, 0, alpha);
+}
+/* fzgx:end fn_1_14E198 */
 
-    a = 0;
-    b = 0;
-    drawKind0(arg0, &a, &b, arg1, 1, arg2);
+/* fzgx:begin fn_1_14E1BC */
+void fn_1_14E1BC(void *arg0, void *arg1, s16 arg2, f32 alpha) {
+    fn_1_14E1E0(arg0, arg1, arg2, 1, alpha);
+}
+/* fzgx:end fn_1_14E1BC */
+
+/* fzgx:begin fn_1_14E1E0 */
+void fn_1_14E1E0(CarPart *parts, void *origin, s16 lod, int arg3, f32 alpha) {
+    s16 i;
+    int same;
+    void *value;
+
+    same = alpha == 1.0f;
+    if (origin != NULL) {
+        if (!same) {
+            fn_1_55FF0(alpha);
+        }
+        for (i = 0; i < PART_KINDS; i++) {
+            if (fn_1_14F344(parts[i].index) == PART_BOOSTER) {
+                value = *parts[i].unk_344[lod]->unk_8;
+                if (value != NULL) {
+                    lbl_8006E0A4(origin);
+                    fn_80072558();
+                    fn_1_151C3C(PART_BOOSTER, parts[i].index);
+                    if (same || arg3 != 0) {
+                        fn_1_556B8(value);
+                    } else {
+                        fn_1_55210(value);
+                    }
+                    fn_1_151C78();
+                }
+            }
+        }
+    }
+}
+/* fzgx:end fn_1_14E1E0 */
+
+/* fzgx:begin fn_1_14E2DC */
+void fn_1_14E2DC(CarPart *parts, s16 lod, f32 alpha) {
+    void *cockpit = NULL;
+    void *booster = NULL;
+
+    fn_1_14DEC8(parts, &cockpit, &booster, lod, 0, alpha);
     lbl_8006DAEC();
-    drawKinds(arg0, a, b, arg1, 1, arg2);
+    fn_1_14E09C(parts, cockpit, lod, 0, alpha);
+    lbl_8006DBE4();
+    fn_1_14E1E0(parts, booster, lod, 0, alpha);
     lbl_8006DC20();
 }
-#pragma opt_lifetimes reset
+/* fzgx:end fn_1_14E2DC */
 
-typedef struct {
-    s16 value;
-    s16 sort_key;
-} Fn1_14E8A4Entry;
+/* fzgx:begin fn_1_14E5E4 */
+void fn_1_14E5E4(CarPart *parts, s16 lod, f32 alpha) {
+    void *cockpit = NULL;
+    void *booster = NULL;
 
-int fn_1_14E8A4(const Fn1_14E8A4Entry *arg0, const Fn1_14E8A4Entry *arg1) {
-    if (arg0->sort_key == arg1->sort_key) {
-        return arg0->value - arg1->value;
+    fn_1_14DEC8(parts, &cockpit, &booster, lod, 1, alpha);
+    lbl_8006DAEC();
+    fn_1_14E09C(parts, cockpit, lod, 1, alpha);
+    lbl_8006DBE4();
+    fn_1_14E1E0(parts, booster, lod, 1, alpha);
+    lbl_8006DC20();
+}
+/* fzgx:end fn_1_14E5E4 */
+
+/* fzgx:begin fn_1_14E8A4 */
+/* The seven orders of the parts list, and their names. Nothing reads either table; each of the other name tables
+ * belongs to a function, so a function of this file probably used them that the link left out. */
+void *lbl_1_data_45214[7] = {
+    fn_1_14E8A4, fn_1_14E8CC, fn_1_14E8F4, fn_1_14E91C, fn_1_14E944, fn_1_14E96C, fn_1_14E9A8,
+};
+char *const lbl_1_rodata_9C34[7][6] = {
+    NAME("C", "\203\146\203\164\203\110\203\213\203\147\217\207"),
+    NAME("P", "\203\174\203\103\203\223\203\147\217\207"),
+    NAME("RP", "\203\174\203\103\203\223\203\147\213\164\217\207"),
+    NAME("P", "\220\253\224\134\217\207"),
+    NAME("RP", "\220\253\224\134\213\164\217\207"),
+    NAME("W", "\203\105\203\107\203\103\203\147\217\207"),
+    NAME("RW", "\203\105\203\107\203\103\203\147\213\164\217\207"),
+};
+
+int fn_1_14E8A4(const PartInfo *a, const PartInfo *b) {
+    if (a->kind == b->kind) {
+        return a->id - b->id;
     }
-    return arg0->sort_key - arg1->sort_key;
+    return a->kind - b->kind;
 }
+/* fzgx:end fn_1_14E8A4 */
 
-typedef struct {
-    s16 value;
-    u8 pad[8];
-    s16 sort_key;
-} Fn1_14E8CCEntry;
-
-int fn_1_14E8CC(const Fn1_14E8CCEntry *arg0, const Fn1_14E8CCEntry *arg1) {
-    if (arg0->sort_key == arg1->sort_key) {
-        return arg0->value - arg1->value;
+/* fzgx:begin fn_1_14E8CC */
+int fn_1_14E8CC(const PartInfo *a, const PartInfo *b) {
+    if (a->points == b->points) {
+        return a->id - b->id;
     }
-    return arg0->sort_key - arg1->sort_key;
+    return a->points - b->points;
 }
+/* fzgx:end fn_1_14E8CC */
 
-typedef struct {
-    s16 value;
-    u8 padding[8];
-    s16 sort_key;
-} Fn1_14E8F4Entry;
-
-int fn_1_14E8F4(const Fn1_14E8F4Entry *arg0, const Fn1_14E8F4Entry *arg1) {
-    if (arg0->sort_key == arg1->sort_key) {
-        return arg0->value - arg1->value;
+/* fzgx:begin fn_1_14E8F4 */
+int fn_1_14E8F4(const PartInfo *a, const PartInfo *b) {
+    if (a->points == b->points) {
+        return a->id - b->id;
     }
-    return arg1->sort_key - arg0->sort_key;
+    return b->points - a->points;
 }
+/* fzgx:end fn_1_14E8F4 */
 
-typedef struct {
-    s16 value;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 sort_key;
-} Fn1_14E91CEntry;
-
-int fn_1_14E91C(const Fn1_14E91CEntry *arg0, const Fn1_14E91CEntry *arg1) {
-    if (arg0->sort_key == arg1->sort_key) {
-        return arg0->value - arg1->value;
+/* fzgx:begin fn_1_14E91C */
+int fn_1_14E91C(const PartInfo *a, const PartInfo *b) {
+    if (a->performance == b->performance) {
+        return a->id - b->id;
     }
-    return arg0->sort_key - arg1->sort_key;
+    return a->performance - b->performance;
 }
+/* fzgx:end fn_1_14E91C */
 
-typedef struct {
-    s16 value;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 sort_key;
-} Fn1_14E944Entry;
-
-int fn_1_14E944(const Fn1_14E944Entry *arg0, const Fn1_14E944Entry *arg1) {
-    if (arg0->sort_key == arg1->sort_key) {
-        return arg0->value - arg1->value;
+/* fzgx:begin fn_1_14E944 */
+int fn_1_14E944(const PartInfo *a, const PartInfo *b) {
+    if (a->performance == b->performance) {
+        return a->id - b->id;
     }
-    return arg1->sort_key - arg0->sort_key;
+    return b->performance - a->performance;
 }
+/* fzgx:end fn_1_14E944 */
 
-s32 fn_1_14E96C(const CompareEntry *a, const CompareEntry *b)
-{
-    if (a->value == b->value) {
-        return a->index - b->index;
+/* fzgx:begin fn_1_14E96C */
+s32 fn_1_14E96C(const PartInfo *a, const PartInfo *b) {
+    if (a->weight == b->weight) {
+        return a->id - b->id;
     }
-    return (a->value - b->value);
+    return a->weight - b->weight;
 }
+/* fzgx:end fn_1_14E96C */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-s32 fn_1_14E9A8(const CompareEntry *a, const CompareEntry *b)
-{
-    if (a->value == b->value) {
-        return a->index - b->index;
+/* fzgx:begin fn_1_14E9A8 */
+s32 fn_1_14E9A8(const PartInfo *a, const PartInfo *b) {
+    if (a->weight == b->weight) {
+        return a->id - b->id;
     }
-    return (b->value - a->value);
+    return b->weight - a->weight;
 }
+/* fzgx:end fn_1_14E9A8 */
 
-typedef struct {
-    Fn1_14E9E4Entry entries[75];
-} Fn1_14E9E4Blob;
+/* fzgx:begin fn_1_14E9E4 */
+void fn_1_14E9E4(s16 part, PartInfo *out) {
+    PartInfo info[75] = {
+        { 0, 0, 0.0f, 7, 8, 0x80000000 }, { 1, 0, 0.0f, 9, 15, 0x10000000 }, { 2, 0, 0.0f, 3, 8, 0x80000000 },  /* fzgx-allow: A1 flag words, not addresses */
+        { 3, 0, 0.0f, 1, 8, 0x80000000 }, { 4, 0, 0.0f, 9, 8, 0x80000000 }, { 5, 0, 0.0f, 3, 8, 0x80000000 },  /* fzgx-allow: A1 flag words, not addresses */
+        { 6, 0, 0.0f, 3, 4, 0x00000000 }, { 7, 0, 0.0f, 5, 8, 0x80000000 }, { 8, 0, 0.0f, 5, 15, 0x10000000 },  /* fzgx-allow: A1 flag words, not addresses */
+        { 9, 0, 0.0f, 7, 99, 0x60000000 }, { 10, 0, 0.0f, 7, 8, 0x80000000 }, { 11, 0, 0.0f, 3, 15, 0x90000000 },  /* fzgx-allow: A1 flag words, not addresses */
+        { 12, 0, 0.0f, 1, 5, 0x00000000 }, { 13, 0, 0.0f, 1, 5, 0x20000000 }, { 14, 0, 0.0f, 3, 3, 0x20000000 },
+        { 15, 0, 0.0f, 1, 8, 0x80000000 }, { 16, 0, 0.0f, 5, 8, 0x80000000 }, { 17, 0, 0.0f, 7, 15, 0x10000000 },  /* fzgx-allow: A1 flag words, not addresses */
+        { 18, 0, 0.0f, 5, 5, 0x00000000 }, { 19, 0, 0.0f, 5, 4, 0x20000000 }, { 20, 0, 0.0f, 5, 4, 0x20000000 },
+        { 21, 0, 0.0f, 5, 8, 0x80000000 }, { 22, 0, 0.0f, 3, 15, 0x90000000 }, { 23, 0, 0.0f, 9, 10, 0x00000000 },  /* fzgx-allow: A1 flag words, not addresses */
+        { 24, 0, 0.0f, 7, 7, 0x00000000 }, { 25, 1, 0.0f, 7, 8, 0x80000000 }, { 26, 1, 0.0f, 7, 15, 0x10000000 },  /* fzgx-allow: A1 flag words, not addresses */
+        { 27, 1, 0.0f, 1, 8, 0x80000000 }, { 28, 1, 0.0f, 5, 4, 0x00000000 }, { 29, 1, 0.0f, 5, 8, 0x80000000 },  /* fzgx-allow: A1 flag words, not addresses */
+        { 30, 1, 0.0f, 3, 8, 0x80000000 }, { 31, 1, 0.0f, 9, 8, 0x80000000 }, { 32, 1, 0.0f, 9, 3, 0x20000000 },  /* fzgx-allow: A1 flag words, not addresses */
+        { 33, 1, 0.0f, 3, 8, 0x80000000 }, { 34, 1, 0.0f, 7, 99, 0x60000000 }, { 35, 1, 0.0f, 9, 8, 0x80000000 },  /* fzgx-allow: A1 flag words, not addresses */
+        { 36, 1, 0.0f, 1, 10, 0x00000000 }, { 37, 1, 0.0f, 5, 4, 0x20000000 }, { 38, 1, 0.0f, 3, 15, 0x10000000 },
+        { 39, 1, 0.0f, 3, 5, 0x00000000 }, { 40, 1, 0.0f, 7, 8, 0x80000000 }, { 41, 1, 0.0f, 9, 5, 0x00000000 },  /* fzgx-allow: A1 flag words, not addresses */
+        { 42, 1, 0.0f, 5, 8, 0x80000000 }, { 43, 1, 0.0f, 5, 8, 0x80000000 }, { 44, 1, 0.0f, 1, 15, 0x10000000 },  /* fzgx-allow: A1 flag words, not addresses */
+        { 45, 1, 0.0f, 7, 4, 0x20000000 }, { 46, 1, 0.0f, 1, 15, 0x90000000 }, { 47, 1, 0.0f, 5, 7, 0x00000000 },
+        { 48, 1, 0.0f, 5, 15, 0x90000000 }, { 49, 1, 0.0f, 3, 5, 0x20000000 }, { 50, 2, 0.0f, 9, 8, 0x80000009 },  /* fzgx-allow: A1 flag words, not addresses */
+        { 51, 2, 0.0f, 5, 8, 0x8000001A }, { 52, 2, 0.0f, 5, 15, 0x10000002 }, { 53, 2, 0.0f, 9, 99, 0x60000001 },  /* fzgx-allow: A1 flag words, not addresses */
+        { 54, 2, 0.0f, 7, 4, 0x00000018 }, { 55, 2, 0.0f, 5, 8, 0x8000000A }, { 56, 2, 0.0f, 1, 8, 0x80000002 },  /* fzgx-allow: A1 flag words, not addresses */
+        { 57, 2, 0.0f, 7, 15, 0x90000003 }, { 58, 2, 0.0f, 3, 5, 0x0000000A }, { 59, 2, 0.0f, 3, 8, 0x8000000B },  /* fzgx-allow: A1 flag words, not addresses */
+        { 60, 2, 0.0f, 1, 10, 0x0000001B }, { 61, 2, 0.0f, 5, 5, 0x20000010 }, { 62, 2, 0.0f, 3, 15, 0x90000002 },
+        { 63, 2, 0.0f, 3, 8, 0x80000013 }, { 64, 2, 0.0f, 5, 4, 0x2000001A }, { 65, 2, 0.0f, 3, 5, 0x0000000B },  /* fzgx-allow: A1 flag words, not addresses */
+        { 66, 2, 0.0f, 7, 8, 0x80000019 }, { 67, 2, 0.0f, 7, 3, 0x20000000 }, { 68, 2, 0.0f, 3, 8, 0x8000001B },  /* fzgx-allow: A1 flag words, not addresses */
+        { 69, 2, 0.0f, 5, 4, 0x20000011 }, { 70, 2, 0.0f, 1, 15, 0x10000012 }, { 71, 2, 0.0f, 7, 8, 0x80000008 },  /* fzgx-allow: A1 flag words, not addresses */
+        { 72, 2, 0.0f, 5, 8, 0x80000012 }, { 73, 2, 0.0f, 7, 15, 0x10000003 }, { 74, 2, 0.0f, 1, 7, 0x00000003 },  /* fzgx-allow: A1 flag words, not addresses */
+    };
 
-
-void fn_1_14E9E4(s16 arg0, void *arg1) {
-    Fn1_14E9E4Blob buf;
-
-    buf = *(Fn1_14E9E4Blob *)lbl_1_rodata_9CDC;
-    buf.entries[(s16)arg0].value = ((Fn1_14E9E4Entry *)fn_1_14F608(arg0))->value;
-    fn_80008BA8( (void *)((u32)(arg1)), (void *)((u32)(&buf.entries[(s16)arg0])), 16);
+    info[part].weight = fn_1_14F608(part)->weight;
+    fn_80008BA8(out, &info[part], sizeof(PartInfo));
 }
+/* fzgx:end fn_1_14E9E4 */
 
-typedef struct {
-    u8 bytes[0x708];
-} Fn1_14EA74Blob;
-
-
-char * fn_1_14EA74(s16 arg0, char *arg1, s16 arg2) {
+/* fzgx:begin fn_1_14EA74 */
+char *fn_1_14EA74(s16 part, char *out, s16 language) {
     char first[0x40];
-    u8 second[0x40];
-    Fn1_14EA74Blob local;
-    const char *data;
-    u8 *base;
-    s32 index;
+    char second[0x40];
+    char *names[75][6] = PART_NAMES;
 
-    data = (((char *)&lbl_1_data_43E78));
-    local = *(const Fn1_14EA74Blob *)&lbl_1_rodata_A18C;
-    base = local.bytes;
-    index = arg0 * 0x18 + arg2 * 4;
-    if ((s16)fn_1_14FE48(*(void **)(base + index), (void *)(data + 0x2428)) < 2) {
-        sprintf(arg1, data + 0x242c,
-                fn_1_14FDAC(*(void **)(base + index), (void *)(data + 0x2428), 0, first));
+    if ((s16)fn_1_14FE48(names[part][language], " ") < 2) {
+        sprintf(out, "%s", fn_1_14FDAC(names[part][language], " ", 0, first));
     } else {
-        if (fn_1_14F344(arg0) == 0) {
-            fn_1_14FDAC(*(void **)(base + index), (void *)(data + 0x2428), 0, first);
-            fn_1_14FDAC(*(void **)(base + index), (void *)(data + 0x2428), 1, second);
-            if (second[0] == 0x2d) {
-                sprintf(arg1, data + 0x2430, first, second);
+        if (fn_1_14F344(part) == PART_BODY) {
+            fn_1_14FDAC(names[part][language], " ", 0, first);
+            fn_1_14FDAC(names[part][language], " ", 1, second);
+            if ((u8)second[0] == '-') {
+                sprintf(out, "%s%s", first, second);
             } else {
-                sprintf(arg1, data + 0x2438, first, second);
+                sprintf(out, "%s %s", first, second);
             }
         }
-        sprintf(arg1, data + 0x2438,
-                fn_1_14FDAC(*(void **)(base + index), (void *)(data + 0x2428), 0, first),
-                fn_1_14FDAC(*(void **)(base + index), (void *)(data + 0x2428), 1, second));
+        sprintf(out, "%s %s", fn_1_14FDAC(names[part][language], " ", 0, first),
+                fn_1_14FDAC(names[part][language], " ", 1, second));
     }
-    return arg1;
+    return out;
 }
+/* fzgx:end fn_1_14EA74 */
 
-typedef struct {
-    void *word[75][6];
-} Table1800;
+/* fzgx:begin fn_1_14EBF8 */
+char *fn_1_14EBF8(s16 part, char *out, s16 language) {
+    char *names[75][6] = PART_NAMES;
+    char first[0x40];
+    char second[0x40];
 
-char * fn_1_14EBF8(s16 arg0, char *arg1, s16 arg2) {
-    char *data = (char *)lbl_1_data_43E78;
-    char buf0[64];
-    Table1800 table;
-    char buf3[64];
-
-    table = *(Table1800 *)&lbl_1_rodata_A894;
-
-    if (((s16)fn_1_14FE48(table.word[arg0][arg2], data + 0x2428)) < 2) {
-        sprintf((char *)arg1, data + 0x242c,
-                fn_1_14FDAC(table.word[arg0][arg2], data + 0x2428, 0, buf0));
+    if ((s16)fn_1_14FE48(names[part][language], " ") < 2) {
+        sprintf(out, "%s", fn_1_14FDAC(names[part][language], " ", 0, first));
     } else {
-        sprintf((char *)arg1, data + 0x2438,
-                fn_1_14FDAC(table.word[arg0][arg2], data + 0x2428, 2, buf0),
-                fn_1_14FDAC(table.word[arg0][arg2], data + 0x2428, 3, buf3));
+        sprintf(out, "%s %s", fn_1_14FDAC(names[part][language], " ", 2, first),
+                fn_1_14FDAC(names[part][language], " ", 3, second));
     }
-    return (char *)(arg1);
+    return out;
 }
+/* fzgx:end fn_1_14EBF8 */
 
+/* fzgx:begin fn_1_14ED00 */
+char *fn_1_14ED00(s16 part, char *out, s16 language) {
+    char buffer[0x40];
+    char *names[75][6] = PART_NAMES;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-typedef struct {
-    u32 values[5];
-    u32 unk0;
-} Fn1_14ED00Row;
-
-typedef struct {
-    Fn1_14ED00Row rows[75];
-} Fn1_14ED00Blob;
-
-
-s32 fn_1_14ED00(s16 arg0, void *arg1, s16 arg2) {
-    u8 buffer[64];
-    Fn1_14ED00Blob blob = *(const Fn1_14ED00Blob *)&lbl_1_rodata_AF9C;
-    s16 type;
-
-    type = fn_1_14FE48( (void *)(blob.rows[(s16)arg0].values[(s16)arg2]), &lbl_1_data_462A0);
-    if (type < 2) {
-        sprintf(arg1, (const char *)(&lbl_1_data_462A4),
-                    fn_1_14FDAC( (void *)(blob.rows[(s16)arg0].values[(s16)arg2]), &lbl_1_data_462A0, 0, buffer));
+    if ((s16)fn_1_14FE48(names[part][language], " ") < 2) {
+        sprintf(out, "%s", fn_1_14FDAC(names[part][language], " ", 0, buffer));
     } else {
-        sprintf(arg1, (const char *)(&lbl_1_data_462A4),
-                    fn_1_14FDAC( (void *)(blob.rows[(s16)arg0].values[(s16)arg2]), &lbl_1_data_462A0, 2, buffer));
+        sprintf(out, "%s", fn_1_14FDAC(names[part][language], " ", 2, buffer));
     }
-    return (s32)arg1;
+    return out;
 }
+/* fzgx:end fn_1_14ED00 */
 
-#include "rel/main_rel/selection_text.h"
-typedef struct {
-    u32 word[60];
-} Table240;
+/* fzgx:begin fn_1_14EE00 */
+#define GRADE(text) { text, text, text, text, text, text }
+#define GRADE_NAMES { \
+    GRADE("A+"),                                                                                                \
+    GRADE("A"),                                                                                                 \
+    GRADE("B+"),                                                                                                \
+    GRADE("B"),                                                                                                 \
+    GRADE("C+"),                                                                                                \
+    GRADE("C"),                                                                                                 \
+    GRADE("D+"),                                                                                                \
+    GRADE("D"),                                                                                                 \
+    GRADE("E+"),                                                                                                \
+    GRADE("E"),                                                                                                 \
+}
+char *const lbl_1_rodata_B6A4[10][6] = GRADE_NAMES; /* Unknown retail object: nothing reads this copy. */
 
-char lbl_1_data_462B8[3] = "A+";
-char lbl_1_data_462BC[2] = "A";
-char lbl_1_data_462C0[3] = "B+";
-char lbl_1_data_462C4[2] = "B";
-char lbl_1_data_462C8[3] = "C+";
-char lbl_1_data_462CC[3] = "D+";
-char lbl_1_data_462D0[2] = "D";
-char lbl_1_data_462D4[3] = "E+";
-char lbl_1_data_462D8[2] = "E";
+char *fn_1_14EE00(s16 grade, char *out, s16 language) {
+    char *names[10][6] = GRADE_NAMES;
 
-char *fn_1_14EE00(s16 arg0, char *arg1, s16 arg2) {
-    u32 table[60];
-
-    *(Table240 *)table = *(Table240 *)&lbl_1_rodata_B794;
-
-    switch (arg0) {
+    switch (grade) {
     case 0:
-        arg0 = 1;
+        grade = 1;
         break;
     case 2:
-        arg0 = 3;
+        grade = 3;
         break;
     case 4:
-        arg0 = 5;
+        grade = 5;
         break;
     case 6:
-        arg0 = 7;
+        grade = 7;
         break;
     case 8:
-        arg0 = 9;
+        grade = 9;
         break;
     default:
         break;
     }
-
-    strcpy( arg1, ((void *)*(u32 *)((u8 *)table + arg0 * 24 + arg2 * 4)));
-    return arg1;
+    strcpy(out, names[grade][language]);
+    return out;
 }
+/* fzgx:end fn_1_14EE00 */
 
-#include "rel/main_rel/selection_text.h"
-typedef struct {
-    u32 values[3][6];
-} StaticDispTable;
+/* fzgx:begin fn_1_14EEC4 */
+char *fn_1_14EEC4(s16 kind, char *out, s16 language) {
+    char *names[PART_KINDS][6] = {
+#if VERSION == VERSION_PAL
+        { "Body", "Panzerung", "Carrosserie", "Armaz\363n", "Scocca", "\203\173\203\146\203\102" },
+        { "CockPit", "Cockpit", "Cockpit", "Cabina", "Abitacolo", "\203\122\203\142\203\116\203\163\203\142\203\147" },
+        { "Boost", "Turbo", "Boost", "Turbo", "Turbo", "\203\165\201\133\203\130\203\147" },
+#else
+        NAME("Body", "\203\173\203\146\203\102"),
+        NAME("CockPit", "\203\122\203\142\203\116\203\163\203\142\203\147"),
+        NAME("Boost", "\203\165\201\133\203\130\203\147"),
+#endif
+    };
 
-char *fn_1_14EEC4(s16 index, char *obj, s16 subindex) {
-    StaticDispTable table;
-
-    table = *(StaticDispTable *)&lbl_1_rodata_B884;
-    strcpy( obj, (const char *)(table.values[index][subindex]));
-    return obj;
+    strcpy(out, names[kind][language]);
+    return out;
 }
+/* fzgx:end fn_1_14EEC4 */
 
-#pragma opt_lifetimes off
-typedef struct {
-    u8 pad[4];
-    f32 value;
-    u8 tail[8];
-} Fn1_14EF40Value;
+/* fzgx:begin fn_1_14EF40 */
+s16 fn_1_14EF40(s16 body, s16 cockpit, s16 booster) {
+    PartInfo info;
+    s16 total;
 
-
-s16 fn_1_14EF40(s16 arg0, s16 arg1, s16 arg2) {
-    Fn1_14EF40Value value;
-    s16 accum;
-
-    fn_1_14E9E4(arg0, (Fn1_14EF40Value *)(&value));
-    accum = value.value;
-    fn_1_14E9E4(arg1, (Fn1_14EF40Value *)(&value));
-    accum = (accum + value.value);
-    fn_1_14E9E4(arg2, (Fn1_14EF40Value *)(&value));
-    return (accum + value.value);
+    fn_1_14E9E4(body, &info);
+    total = info.weight;
+    fn_1_14E9E4(cockpit, &info);
+    total += info.weight;
+    fn_1_14E9E4(booster, &info);
+    total += info.weight;
+    return total;
 }
-#pragma opt_lifetimes reset
+/* fzgx:end fn_1_14EF40 */
 
+/* fzgx:begin fn_1_14F014 */
 // fn_1_14F014: returns a constant.
 int fn_1_14F014(void) {
     return 75;
 }
+/* fzgx:end fn_1_14F014 */
 
-typedef struct {
-    u8 unk0[2];
-    s16 value;
-    u8 unk4[12];
-} fn_1_14F01C_Entry;
-
-typedef struct {
-    fn_1_14F01C_Entry entries[75];
-} fn_1_14F01C_Table;
-
-// Count entries in the static display table whose value matches the argument.
-s16 fn_1_14F01C(s16 value) {
-    fn_1_14F01C_Table table;
+/* fzgx:begin fn_1_14F01C */
+// Count the parts of one kind.
+s16 fn_1_14F01C(s16 kind) {
+    PartInfo info[75] = PART_INFO;
     s16 count;
     s16 i;
 
-    table = *(fn_1_14F01C_Table *)lbl_1_rodata_B8D8;
-    i = 0;
-    count = 0;
-    while (i < 75) {
-        if (table.entries[i].value == value) {
+    for (i = 0, count = 0; i < 75; i++) {
+        if (info[i].kind == kind) {
             count++;
         }
-        i++;
     }
     return count;
 }
+/* fzgx:end fn_1_14F01C */
 
-typedef struct {
-    u8 unk0[2];
-    s16 value;
-    u8 unk4[12];
-} fn_1_14F090_Entry;
-
-typedef struct {
-    fn_1_14F090_Entry entries[75];
-} fn_1_14F090_Table;
-
-// Finds the index of the requested occurrence of a value in the static table.
-s16 fn_1_14F090(s16 value, s16 occurrence) {
-    fn_1_14F090_Table table;
+/* fzgx:begin fn_1_14F090 */
+// Find the part number of the index-th part of one kind.
+s16 fn_1_14F090(s16 kind, s16 index) {
+    PartInfo info[75] = PART_INFO;
     s16 i;
     s16 count;
 
-    table = *(fn_1_14F090_Table *)lbl_1_rodata_BD88;
-    i = 0;
-    count = 0;
-    while (i < 75) {
-        if (table.entries[i].value == value) {
-            if (count == occurrence) {
+    for (i = 0, count = 0; i < 75; i++) {
+        if (info[i].kind == kind) {
+            if (count == index) {
                 return i;
             }
             count++;
         }
-        i++;
     }
     return -1;
 }
+/* fzgx:end fn_1_14F090 */
+
+/* fzgx:begin fn_1_14F118 */
+const PartInfo lbl_1_rodata_C238[75] = PART_INFO; /* Unknown retail object: nothing reads this copy. */
 
 // Returns the index of the first table entry matching the requested value.
 s16 fn_1_14F118(s16 value, s16 table) {
@@ -4218,1050 +1009,434 @@ s16 fn_1_14F118(s16 value, s16 table) {
     }
     return -1;
 }
+/* fzgx:end fn_1_14F118 */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-typedef struct {
-    u32 values[75];
-} FlagTable;
-
+/* fzgx:begin fn_1_14F19C */
 // Returns the ordinal among enabled entries for the requested value, or -1 if absent.
-s16 fn_1_14F19C(s16 wanted, s16 arg, u32 mask) {
-    FlagTable table;
-    s16 entry_index;
-    s16 enabled_ordinal;
-
-    entry_index = 0;
-    enabled_ordinal = 0;
-    for (; entry_index < fn_1_14F01C(arg); entry_index++) {
-        s16 value;
-
-        value = fn_1_14F090(arg, entry_index);
-        table = *(FlagTable *)lbl_1_rodata_99D8;
-        if (mask & table.values[value]) {
-            if (value == wanted) {
-                return enabled_ordinal;
-            }
-            enabled_ordinal++;
-        }
-    }
-    return -1;
-}
-
-
-typedef struct {
-    u32 values[75];
-} MaskTable;
-
-s16 fn_1_14F270(s16 wanted, s16 arg, u32 mask) {
-    MaskTable table;
-    const MaskTable *source;
+s16 fn_1_14F19C(s16 wanted, s16 kind, u32 mask) {
     s16 i;
     s16 count;
-    s16 index;
+    s16 part;
 
-    source = (const MaskTable *)lbl_1_rodata_99D8;
-    i = 0;
-    count = 0;
-    for (; i < fn_1_14F01C(arg); i++) {
-        index = fn_1_14F090(arg, i);
-        table = *source;
-        if (mask & table.values[index]) {
-            if (count == wanted) {
-                return index;
+    for (i = 0, count = 0; i < fn_1_14F01C(kind); i++) {
+        part = fn_1_14F090(kind, i);
+        if (mask & fn_1_14D6D8(part)) {
+            if (part == wanted) {
+                return count;
             }
             count++;
         }
     }
     return -1;
 }
+/* fzgx:end fn_1_14F19C */
 
+/* fzgx:begin fn_1_14F270 */
+s16 fn_1_14F270(s16 wanted, s16 kind, u32 mask) {
+    s16 i;
+    s16 count;
+    s16 part;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-typedef struct {
-    u8 unk0[2];
-    s16 value;
-    u8 unk4[12];
-} fn_1_14F344_Entry;
-
-typedef struct {
-    fn_1_14F344_Entry entries[75];
-} fn_1_14F344_Table;
-
-s16 fn_1_14F344(s16 index) {
-    fn_1_14F344_Table table;
-
-    table = *(fn_1_14F344_Table *)lbl_1_rodata_C6E8;
-    return table.entries[index].value;
-}
-
-typedef struct {
-    u8 unk0[2];
-    s16 unk2;
-    u8 unk4[6];
-    u32 flags;
-    s16 value;
-} fn_1_14F38C_StaticDisp;
-
-
-static inline s16 find_index(s16 value, s16 table) {
-    s16 index;
-
-    for (index = 0; index < fn_1_14F01C(table); index++) {
-        if (value == fn_1_14F090(table, index)) {
-            return index;
+    for (i = 0, count = 0; i < fn_1_14F01C(kind); i++) {
+        part = fn_1_14F090(kind, i);
+        if (mask & fn_1_14D6D8(part)) {
+            if (count == wanted) {
+                return part;
+            }
+            count++;
         }
     }
     return -1;
 }
+/* fzgx:end fn_1_14F270 */
+
+/* fzgx:begin fn_1_14F344 */
+s16 fn_1_14F344(s16 part) {
+    PartInfo info[75] = PART_INFO;
+
+    return info[part].kind;
+}
+/* fzgx:end fn_1_14F344 */
+
+/* fzgx:begin fn_1_14F38C */
+typedef struct {
+    u8 unk0[2];
+    s16 unk2;
+    u8 unk4[8];
+    u32 flags;
+    s16 parts[PART_KINDS];
+} fn_1_14F38C_StaticDisp;
 
 void fn_1_14F38C(fn_1_14F38C_StaticDisp *disp, u8 *table) {
-    s16 j;
-    s16 value;
-    u8 *p;
-    u8 *cur;
     s16 i;
 
     if (disp->unk2 > 0x28) {
-        p = table;
-        cur = (u8 *)disp;
-        for (i = 0; i < 3u; i++) {
-            *(s16 *)(cur + 0x10) = p[0x81a4];
-            value = *(s16 *)(cur + 0x10);
-            j = find_index(value, i);
-            if (j == -1) {
-                *(s16 *)(cur + 0x10) = fn_1_14F090(i, 0);
+        for (i = 0; i < PART_KINDS; i++) {
+            disp->parts[i] = table[0x81a4 + i * 8];
+            if (fn_1_14F118(disp->parts[i], i) == -1) {
+                disp->parts[i] = fn_1_14F090(i, 0);
             }
-            p += 8;
-            cur += 2;
         }
         disp->flags |= 0x04000000;
     }
 }
+/* fzgx:end fn_1_14F38C */
 
-typedef struct {
-    char *entries[75];
-} StaticDisplayStrings;
-
-typedef struct {
-    u8 unk0[8];
-    u32 flags;
-} DisplayState;
-
-void fn_1_14F46C(DisplayState *state) {
-    StaticDisplayStrings strings;
-    char buffer0[32];
-    char buffer1[32];
-    char buffer2[32];
-    char *data;
-    s16 entry;
+/* fzgx:begin fn_1_14F46C */
+void fn_1_14F46C(PartSelection *selection) {
+    char *names[75] = PART_FILES;
     s16 i;
+    s16 k;
     s16 j;
+    s16 part;
+    u8 c;
+    char gma[0x20];
+    char tpl[0x20];
+    char fmi[0x20];
 
-    data = (((char *)&lbl_1_data_43E78));
-    strings = *(StaticDisplayStrings *)lbl_1_rodata_CB98;
-
-    entry = 0;
-    while ((u32)entry < 3) {
-        s16 index;
-        char *string;
-        s16 i;
-
-        index = ((s16 *)state)[entry];
-        string = strings.entries[index];
-        i = 0;
-        while (i < strlen(string)) {
-            u8 *p = (u8 *)strings.entries[index];
-            int c = p[i];
-            if (c == -1) {
-                c = -1;
-            } else {
-                c = __lower_map[c];
-            }
-            p[i] = c;
-            i++;
+    for (i = 0; i < PART_KINDS; i++) {
+        part = selection->indices[i];
+        for (j = 0; j < strlen(names[part]); j++) {
+            c = names[part][j];
+            names[part][j] = to_lower(c);
         }
-
-        sprintf(buffer1, data + VERSION_SELECT(0x24C4, 0x2510, 0x24C4), strings.entries[index]);
-        fn_1_465D0(buffer1, 1);
-
-        j = 0;
-        while (j < 4) {
-            if (state->flags & (1 << j)) {
-                if (j == 0) {
-                    sprintf(buffer0, data + 0x1338, strings.entries[index]);
+        sprintf(tpl, "parts_%s.tpl", names[part]);
+        fn_1_465D0(tpl, 1);
+        for (k = 0; k < 4; k++) {
+            if (selection->lod_mask & (1 << k)) {
+                if (k == 0) {
+                    sprintf(gma, "parts_%s.gma", names[part]);
                 } else {
-                    sprintf(buffer0, data + 0x1348, strings.entries[index], j + 1);
+                    sprintf(gma, "parts_%s_0%d.gma", names[part], k + 1);
                 }
-                fn_1_465D0(buffer0, 1);
+                fn_1_465D0(gma, 1);
             }
-            j++;
         }
-
-        sprintf(buffer2, data + 0x135c, strings.entries[index]);
-        fn_1_465D0(buffer2, 1);
-        entry++;
+        sprintf(fmi, "parts_%s.fmi", names[part]);
+        fn_1_465D0(fmi, 1);
     }
 }
+/* fzgx:end fn_1_14F46C */
 
+/* fzgx:begin fn_1_14F608 */
+PartParams *fn_1_14F608(s16 part) {
+    PartParams *base;
+    s16 kind = fn_1_14F344(part);
 
-
-
-char lbl_1_data_46300[5] __attribute__((aligned(8))) = "Body";
-#if VERSION == VERSION_PAL
-char part_body_german[10] = "Panzerung";
-char part_body_french[12] = "Carrosserie";
-char part_body_spanish[8] = "Armaz\363n";
-char part_body_italian[7] = "Scocca";
-#endif
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_46308[8] __attribute__((aligned(8))) = "\203{\203f\203B\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_46310[8] __attribute__((aligned(8))) = "CockPit";
-#if VERSION == VERSION_PAL
-char part_cockpit_german[8] = "Cockpit"; /* French too */
-char part_cockpit_spanish[7] = "Cabina";
-char part_cockpit_italian[10] = "Abitacolo";
-#endif
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_46318[16] __attribute__((aligned(VERSION_SELECT(8, 4, 8)))) = "\203R\203b\203N\203s\203b\203g\000\000\000";
-#pragma explicit_zero_data reset
-
-char lbl_1_data_46328[6] __attribute__((aligned(VERSION_SELECT(8, 4, 8)))) = "Boost";
-#if VERSION == VERSION_PAL
-char part_boost_french[6] = "Turbo"; /* Spanish and Italian too */
-#endif
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_46330[28] __attribute__((aligned(VERSION_SELECT(8, 4, 8)))) = "\203u\201[\203X\203g\000\000\000\000parts_%s.tpl\000\000\000";
-#pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_4634C[12] __attribute__((aligned(4))) = "Customize\0\0";
-__declspec(section ".data") char lbl_1_data_46358[8] __attribute__((aligned(4))) = "%s %s%s";
-__declspec(section ".data") u8 lbl_1_data_46360[VERSION_SELECT(0x68, 0x64, 0x68)] __attribute__((aligned(4))) = {
-    0x70U, 0x61U, 0x72U, 0x74U, 0x73U, 0x5FU, 0x25U, 0x73U, 0x5FU, 0x30U, 0x25U, 0x64U, 0x65U, 0x6DU, 0x62U, 0x2EU, 0x67U, 0x6DU, 0x61U, 0x00U, 0x70U, 0x61U, 0x72U, 0x74U, 0x73U, 0x5FU, 0x25U, 0x73U, 0x5FU, 0x65U, 0x6DU, 0x62U, 0x2EU, 0x67U, 0x6DU, 0x61U, 0x00U, 0x00U, 0x00U, 0x00U, 0x50U, 0x5BU, 0x25U, 0x64U, 0x5DU, 0x3AU, 0x20U, 0x25U, 0x73U, 0x20U, 0x2CU, 0x20U, 0x25U, 0x73U, 0x20U, 0x2CU, 0x20U, 0x25U, 0x73U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x50U, 0x5BU, 0x25U, 0x64U, 0x5DU, 0x20U, 0x49U, 0x6EU, 0x76U, 0x61U, 0x6CU, 0x69U, 0x64U, 0x20U, 0x2EU, 0x2EU, 0x2EU, 0x0AU, 0x00U, 0x00U, 0x25U, 0x33U, 0x64U, 0x20U, 0x00U, 0x00U, 0x00U, 0x00U, 0x25U, 0x33U, 0x64U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U
-#if VERSION != VERSION_PAL
-    , 0x00U, 0x00U, 0x00U, 0x00U
-#endif
-};
-#pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const u8 lbl_1_rodata_B8D8[1200] __attribute__((aligned(8))) = {
-    0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x04U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x06U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x08U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0BU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0CU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0DU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0EU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0FU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x10U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x11U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x12U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x13U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x14U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x15U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x16U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x17U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x18U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x19U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1AU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1BU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1CU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1DU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1EU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1FU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x20U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x21U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x22U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x23U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x24U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x25U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x26U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x27U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x28U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x29U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2AU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2BU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2CU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2DU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2EU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2FU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x30U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x31U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x32U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x33U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x1AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x34U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x35U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x36U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x18U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x37U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x38U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x39U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3AU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3BU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x0BU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3CU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x1BU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x10U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3FU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x13U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x40U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x1AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x41U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x0BU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x42U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x19U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x43U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x44U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x1BU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x45U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x11U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x46U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x12U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x47U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x08U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x48U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x12U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x49U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x4AU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U
-};
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const u8 lbl_1_rodata_BD88[2400] __attribute__((aligned(8))) = {
-    0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x04U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x06U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x08U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0BU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0CU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0DU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0EU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0FU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x10U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x11U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x12U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x13U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x14U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x15U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x16U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x17U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x18U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x19U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1AU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1BU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1CU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1DU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1EU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1FU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x20U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x21U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x22U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x23U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x24U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x25U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x26U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x27U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x28U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x29U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2AU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2BU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2CU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2DU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2EU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2FU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x30U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x31U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x32U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x33U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x1AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x34U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x35U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x36U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x18U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x37U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x38U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x39U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3AU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3BU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x0BU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3CU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x1BU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x10U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3FU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x13U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x40U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x1AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x41U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x0BU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x42U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x19U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x43U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x44U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x1BU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x45U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x11U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x46U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x12U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x47U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x08U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x48U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x12U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x49U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x4AU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x04U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x06U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x08U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0BU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0CU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0DU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0EU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0FU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x10U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x11U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x12U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x13U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x14U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x15U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x16U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x17U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x18U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x19U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1AU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1BU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1CU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1DU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1EU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1FU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x20U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x21U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x22U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x23U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x24U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x25U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x26U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x27U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x28U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x29U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2AU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2BU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2CU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2DU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2EU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2FU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x30U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x31U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x32U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x33U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x1AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x34U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x35U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x36U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x18U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x37U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x38U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x39U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3AU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3BU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x0BU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3CU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x1BU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x10U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3FU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x13U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x40U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x1AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x41U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x0BU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x42U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x19U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x43U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x44U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x1BU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x45U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x11U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x46U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x12U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x47U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x08U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x48U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x12U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x49U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x4AU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U
-};
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const u8 lbl_1_rodata_C6E8[1200] __attribute__((aligned(8))) = {
-    0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x04U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x06U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x08U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0BU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0CU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0DU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0EU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x0FU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x10U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x11U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x12U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x13U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x14U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x15U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x16U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x17U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x18U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x19U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1AU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1BU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1CU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1DU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1EU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x1FU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x20U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x21U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x22U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x23U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x24U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x25U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x26U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x27U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x28U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x29U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2AU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2BU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2CU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2DU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2EU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x2FU, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x30U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x31U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x32U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x09U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x33U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x1AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x34U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x35U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x09U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x36U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x18U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x37U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x38U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x39U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3AU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3BU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x0BU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3CU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x1BU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x10U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3FU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x13U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x40U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x1AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x41U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x0BU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x42U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x19U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x43U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x44U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x1BU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x45U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x11U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x46U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x12U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x47U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x08U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x48U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x12U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x49U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x07U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x4AU, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U
-};
-#pragma explicit_zero_data reset
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const u8 *const lbl_1_rodata_CB98[75] __attribute__((aligned(8))) = {
-    (u8 *)&lbl_1_data_44F58,
-    (u8 *)&lbl_1_data_44F60,
-    (u8 *)&lbl_1_data_44F68,
-    (u8 *)&lbl_1_data_44F70,
-    (u8 *)&lbl_1_data_44F78,
-    (u8 *)&lbl_1_data_44F80,
-    (u8 *)&lbl_1_data_44F88,
-    (u8 *)&lbl_1_data_44F90,
-    (u8 *)&lbl_1_data_44F98,
-    (u8 *)&lbl_1_data_44FA0,
-    (u8 *)&lbl_1_data_44FA8,
-    (u8 *)&lbl_1_data_44FB0,
-    (u8 *)&lbl_1_data_44FB8,
-    (u8 *)&lbl_1_data_44FC0,
-    (u8 *)&lbl_1_data_44FC8,
-    (u8 *)&lbl_1_data_44FD0,
-    (u8 *)&lbl_1_data_44FD8,
-    (u8 *)&lbl_1_data_44FE0,
-    (u8 *)&lbl_1_data_44FE8,
-    (u8 *)&lbl_1_data_44FF0,
-    (u8 *)&lbl_1_data_44FF8,
-    (u8 *)&lbl_1_data_45000,
-    (u8 *)&lbl_1_data_45008,
-    (u8 *)&lbl_1_data_45010,
-    (u8 *)&lbl_1_data_45018,
-    (u8 *)&lbl_1_data_45020,
-    (u8 *)&lbl_1_data_45028,
-    (u8 *)&lbl_1_data_45030,
-    (u8 *)&lbl_1_data_45038,
-    (u8 *)&lbl_1_data_45040,
-    (u8 *)&lbl_1_data_45048,
-    (u8 *)&lbl_1_data_45050,
-    (u8 *)&lbl_1_data_45058,
-    (u8 *)&lbl_1_data_45060,
-    (u8 *)&lbl_1_data_45068,
-    (u8 *)&lbl_1_data_45070,
-    (u8 *)&lbl_1_data_45078,
-    (u8 *)&lbl_1_data_45080,
-    (u8 *)&lbl_1_data_45088,
-    (u8 *)&lbl_1_data_45090,
-    (u8 *)&lbl_1_data_45098,
-    (u8 *)&lbl_1_data_450A0,
-    (u8 *)&lbl_1_data_450A8,
-    (u8 *)&lbl_1_data_450B0,
-    (u8 *)&lbl_1_data_450B8,
-    (u8 *)&lbl_1_data_450C0,
-    (u8 *)&lbl_1_data_450C8,
-    (u8 *)&lbl_1_data_450D0,
-    (u8 *)&lbl_1_data_450D8,
-    (u8 *)&lbl_1_data_450E0,
-    (u8 *)&lbl_1_data_450E8,
-    (u8 *)&lbl_1_data_450F0,
-    (u8 *)&lbl_1_data_450F8,
-    (u8 *)&lbl_1_data_45100,
-    (u8 *)&lbl_1_data_45108,
-    (u8 *)&lbl_1_data_45110,
-    (u8 *)&lbl_1_data_45118,
-    (u8 *)&lbl_1_data_45120,
-    (u8 *)&lbl_1_data_45128,
-    (u8 *)&lbl_1_data_45130,
-    (u8 *)&lbl_1_data_45138,
-    (u8 *)&lbl_1_data_45140,
-    (u8 *)&lbl_1_data_45148,
-    (u8 *)&lbl_1_data_45150,
-    (u8 *)&lbl_1_data_45158,
-    (u8 *)&lbl_1_data_45160,
-    (u8 *)&lbl_1_data_45168,
-    (u8 *)&lbl_1_data_45170,
-    (u8 *)&lbl_1_data_45178,
-    (u8 *)&lbl_1_data_45180,
-    (u8 *)&lbl_1_data_45188,
-    (u8 *)&lbl_1_data_45190,
-    (u8 *)&lbl_1_data_45198,
-    (u8 *)&lbl_1_data_451A0,
-    (u8 *)&lbl_1_data_451A8
-};
-#pragma explicit_zero_data reset
-
-
-
-
-
-
-
-typedef struct {
-    u32 words[3];
-} Blend3;
-
-typedef struct {
-    u8 *kind;        /* 0x00: descriptor pointer, byte 3 is the blend key */
-    f32 f04;
-    f32 f08;
-    f32 f0C;
-    f32 f10;
-    f32 f14;
-    f32 f18;
-    f32 f1C;
-    f32 f20;
-    f32 f24;
-    f32 f28;
-    f32 f2C;
-    f32 f30;
-    f32 f34;
-    f32 f38;
-    f32 f3C;
-    f32 f40;
-    f32 f44;
-    u8 b48;
-    u8 b49;
-    u8 pad4A[2];
-    f32 f4C;
-    f32 f50;
-    Blend3 tail[8];  /* 0x54..0xB4 */
-} DispEntry;
-extern void *fn_1_36AD0(s16 arg0, u32 arg1);
-extern void *fn_1_14F6F8(s16 arg0, s16 arg1, s16 arg2, DispEntry *out);
-extern void fn_1_14FD7C(u32 *, u32);
-extern s32 fn_1_14FD6C(s32 *arg0, s32 *arg1);
-extern u8 *fn_1_14F608(s16 arg0);
-extern void fn_80008BA8(void *dst, void *src, u32 size);
-
-// Index of the first table entry matching value, or -1 when absent.
-static inline s16 find_ordinal(s16 table, s16 value) {
-    s16 index;
-
-    for (index = 0; index < fn_1_14F01C(table); index++) {
-        if (fn_1_14F090(table, index) == value) {
-            return index;
-        }
-    }
-    return -1;
-}
-
-u8 *fn_1_14F608(s16 arg0) {
-    u8 *base;
-    s16 table;
-
-    table = fn_1_14F344(arg0);
-
-    switch (table) {
-    case 0:
-        base = (u8 *)0x23801F04; /* fzgx-allow: A2 table base literal matches retail */
+    switch (kind) {
+    case PART_BODY:
+        base = (PartParams *)0x23801F04; /* fzgx-allow: A2 table base literal matches retail */
         break;
-    case 1:
-        base = (u8 *)0x23803098; /* fzgx-allow: A2 table base literal matches retail */
+    case PART_COCKPIT:
+        base = (PartParams *)0x23803098; /* fzgx-allow: A2 table base literal matches retail */
         break;
-    case 2:
-        base = (u8 *)0x2380422C; /* fzgx-allow: A2 table base literal matches retail */
+    case PART_BOOSTER:
+        base = (PartParams *)0x2380422C; /* fzgx-allow: A2 table base literal matches retail */
         break;
     default:
-        base = (u8 *)0x23801F04; /* fzgx-allow: A2 table base literal matches retail */
+        base = (PartParams *)0x23801F04; /* fzgx-allow: A2 table base literal matches retail */
         break;
     }
-
-    return base + find_ordinal(table, arg0) * 0xb4;
+    return &base[fn_1_14F118(part, kind)];
 }
+/* fzgx:end fn_1_14F608 */
 
-
-
-
-static inline s16 find_ordinal_1_14F6F8(s16 table, s16 value) {
-    s16 index;
-
-    for (index = 0; index < fn_1_14F01C(table); index++) {
-        if (fn_1_14F090(table, index) == value) {
-            return index;
-        }
-    }
-    return -1;
-}
-
-static inline s16 ordinal_via_1_14F6F8(s16 table, s16 value) {
-    return find_ordinal_1_14F6F8(table, value);
-}
-
-static inline u8 *select_entry_1_14F6F8(s16 key) {
-    u8 *base;
-    s16 table;
-
-    table = fn_1_14F344(key);
-
-    switch (table) {
-    case 0:
-        base = (u8 *)0x23801F04; /* fzgx-allow: A2 table base literal matches retail */
-        break;
-    case 1:
-        base = (u8 *)0x23803098; /* fzgx-allow: A2 table base literal matches retail */
-        break;
-    case 2:
-        base = (u8 *)0x2380422C; /* fzgx-allow: A2 table base literal matches retail */
-        break;
-    default:
-        base = (u8 *)0x23801F04; /* fzgx-allow: A2 table base literal matches retail */
-        break;
-    }
-
-    return base + find_ordinal_1_14F6F8(table, key) * 0xb4;
-}
-
+/* fzgx:begin fn_1_14F6F8 */
 // Blends three static display entries into one output record.
-void *fn_1_14F6F8(s16 arg0, s16 arg1, s16 arg2, DispEntry *out) {
-    DispEntry *x = (DispEntry *)select_entry_1_14F6F8(arg0);
-    DispEntry *y = (DispEntry *)select_entry_1_14F6F8(arg1);
-    DispEntry *z;
-    s16 t3;
-    u8 *b3;
+PartParams *fn_1_14F6F8(s16 body, s16 cockpit, s16 booster, PartParams *out) {
+    PartParams *x = fn_1_14F608(body);
+    PartParams *y = fn_1_14F608(cockpit);
+    PartParams *z = fn_1_14F608(booster);
     f32 blend;
-    s32 i;
-    s32 delta;
     f32 rate;
+    s32 i;
 
-    t3 = fn_1_14F344(arg2);
-    switch (t3) {
-    case 0:
-        b3 = (u8 *)0x23801F04; /* fzgx-allow: A2 table base literal matches retail */
-        break;
-    case 1:
-        b3 = (u8 *)0x23803098; /* fzgx-allow: A2 table base literal matches retail */
-        break;
-    case 2:
-        b3 = (u8 *)0x2380422C; /* fzgx-allow: A2 table base literal matches retail */
-        break;
-    default:
-        b3 = (u8 *)0x23801F04; /* fzgx-allow: A2 table base literal matches retail */
-        break;
-    }
-    z = (DispEntry *)(b3 + ordinal_via_1_14F6F8(t3, arg2) * 0xb4);
-    delta = x->kind[3] - y->kind[3];
-    rate = delta;
+    rate = x->name[3] - y->name[3];
     rate /= 8.0f;
 
-    out->kind = (((u8 *)&lbl_1_data_4634C));
-    out->f04 = x->f04 + y->f04 + z->f04;
-
-    blend = out->f04;
+    out->name = (u8 *)"Customize";
+    out->weight = x->weight + y->weight + z->weight;
+    blend = out->weight;
     blend -= 1200.0f;
     if (blend > 0.0f) {
         blend *= 0.00022222222469281405f;
     } else {
         blend *= 0.0002142857265425846f;
     }
-    blend += *(const f32 *)&lbl_1_rodata_9C30;
-
-    out->f08 = x->f08 + y->f08 + z->f08;
-    out->f0C = x->f0C + y->f0C + z->f0C;
-    out->f1C = x->f1C + y->f1C + z->f1C;
-    out->f18 = x->f18 + y->f18 + z->f18;
-    {
-        f32 adjust = 0.30000001192092896f * out->f18 * rate;
-        out->f18 += adjust;
-    }
-    out->f20 = x->f20 + y->f20 + z->f20;
-    {
-        f32 adjust = 0.30000001192092896f * out->f20 * rate;
-        out->f20 -= adjust;
-    }
-    out->f24 = x->f24 + y->f24 + z->f24;
-    out->f28 = x->f28 + y->f28 + z->f28;
-    out->f2C = x->f2C + y->f2C + z->f2C;
-    out->f30 = x->f30 + y->f30 + z->f30;
-    out->f34 = (x->f34 + y->f34 + z->f34) * blend;
-    out->f38 = x->f38 + y->f38 + z->f38;
-    out->f3C = x->f3C + y->f3C + z->f3C;
-    out->f40 = x->f40 + y->f40 + z->f40;
-    out->f44 = x->f44 * y->f44;
-    out->b48 = x->b48 + y->b48 + z->b48;
-
-    {
-        f32 scaled = x->f10 * rate;
-        out->f10 = x->f10 + scaled;
-    }
-    {
-        f32 scaled = x->f14 * rate;
-        out->f14 = x->f14 + scaled;
-    }
-
-    out->f4C = y->f4C;
-    out->f50 = y->f50;
-    out->b49 = x->b49 | y->b49 | z->b49;
-
+    blend += 1.0f;
+    out->unk_8 = x->unk_8 + y->unk_8 + z->unk_8;
+    out->unk_C = x->unk_C + y->unk_C + z->unk_C;
+    out->unk_1C = x->unk_1C + y->unk_1C + z->unk_1C;
+    out->unk_18 = x->unk_18 + y->unk_18 + z->unk_18;
+    out->unk_18 += 0.3f * out->unk_18 * rate;
+    out->unk_20 = x->unk_20 + y->unk_20 + z->unk_20;
+    out->unk_20 -= 0.3f * out->unk_20 * rate;
+    out->unk_24 = x->unk_24 + y->unk_24 + z->unk_24;
+    out->unk_28 = x->unk_28 + y->unk_28 + z->unk_28;
+    out->unk_2C = x->unk_2C + y->unk_2C + z->unk_2C;
+    out->unk_30 = x->unk_30 + y->unk_30 + z->unk_30;
+    out->unk_34 = (x->unk_34 + y->unk_34 + z->unk_34) * blend;
+    out->unk_38 = x->unk_38 + y->unk_38 + z->unk_38;
+    out->unk_3C = x->unk_3C + y->unk_3C + z->unk_3C;
+    out->unk_40 = x->unk_40 + y->unk_40 + z->unk_40;
+    out->unk_44 = x->unk_44 * y->unk_44;
+    out->unk_48 = x->unk_48 + y->unk_48 + z->unk_48;
+    out->unk_10 = x->unk_10 + x->unk_10 * rate;
+    out->unk_14 = x->unk_14 + x->unk_14 * rate;
+    out->unk_4C = y->unk_4C;
+    out->unk_50 = y->unk_50;
+    out->unk_49 = x->unk_49 | y->unk_49 | z->unk_49;
     for (i = 0; i < 4; i++) {
-        out->tail[i] = x->tail[i];
-        out->tail[i + 4] = x->tail[i + 4];
+        out->unk_54[i] = x->unk_54[i];
+        out->unk_84[i] = x->unk_84[i];
     }
-
     return out;
 }
+/* fzgx:end fn_1_14F6F8 */
 
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const u8 lbl_1_rodata_CCDC[308] __attribute__((aligned(4))) = {
-    0x00U, 0x00U, 0x04U, 0x34U, 0x00U, 0x00U, 0x05U, 0xC9U, 0x00U, 0x00U, 0x06U, 0xACU, 0x00U, 0x00U, 0x08U, 0xC5U, 0x00U, 0x00U, 0x0AU, 0xEDU, 0x00U, 0x00U, 0x0CU, 0x4AU, 0x00U, 0x00U, 0x0CU, 0xD2U, 0x00U, 0x00U, 0x0DU, 0xE4U, 0x00U, 0x00U, 0x0FU, 0x15U, 0x00U, 0x00U, 0x10U, 0xA1U, 0x00U, 0x00U, 0x11U, 0xF6U, 0x00U, 0x00U, 0x15U, 0x00U, 0x00U, 0x00U, 0x18U, 0xC9U, 0x00U, 0x00U, 0x19U, 0x00U, 0x00U, 0x00U, 0x19U, 0x63U, 0x00U, 0x00U, 0x1CU, 0x01U, 0x00U, 0x00U, 0x1CU, 0x23U, 0x00U, 0x00U, 0x1CU, 0xA0U, 0x00U, 0x00U, 0x1EU, 0x75U, 0x00U, 0x00U, 0x22U, 0x77U, 0x00U, 0x00U, 0x25U, 0x44U, 0x00U, 0x00U, 0x25U, 0x8BU, 0x00U, 0x00U, 0x26U, 0x11U, 0x00U, 0x00U, 0x26U, 0xC5U, 0x00U, 0x00U, 0x28U, 0x90U, 0x00U, 0x00U, 0x28U, 0xA0U, 0x00U, 0x00U, 0x28U, 0xCCU, 0x00U, 0x00U, 0x29U, 0x75U, 0x00U, 0x00U, 0x2AU, 0x35U, 0x00U, 0x00U, 0x2AU, 0x90U, 0x00U, 0x00U, 0x2EU, 0xA7U, 0x00U, 0x00U, 0x2EU, 0xF4U, 0x00U, 0x00U, 0x30U, 0x6BU, 0x00U, 0x00U, 0x30U, 0xD1U, 0x00U, 0x00U, 0x31U, 0x22U, 0x00U, 0x00U, 0x31U, 0x31U, 0x00U, 0x00U, 0x31U, 0xA3U, 0x00U, 0x00U, 0x32U, 0x71U, 0x00U, 0x00U, 0x32U, 0xF7U, 0x00U, 0x00U, 0x34U, 0xEAU, 0x00U, 0x00U, 0x35U, 0x09U, 0x00U, 0x00U, 0x35U, 0xC8U, 0x00U, 0x00U, 0x36U, 0x52U, 0x00U, 0x00U, 0x38U, 0x68U, 0x00U, 0x00U, 0x38U, 0xB0U, 0x00U, 0x00U, 0x39U, 0x6BU, 0x00U, 0x00U, 0x3CU, 0xD2U, 0x00U, 0x00U, 0x3DU, 0x43U, 0x00U, 0x00U, 0x3EU, 0xADU, 0x00U, 0x00U, 0x3EU, 0xB0U, 0x00U, 0x00U, 0x3FU, 0x03U, 0x00U, 0x00U, 0x40U, 0x01U, 0x00U, 0x00U, 0x41U, 0x8DU, 0x00U, 0x00U, 0x42U, 0x6DU, 0x00U, 0x00U, 0x44U, 0x23U, 0x00U, 0x00U, 0x45U, 0xA2U, 0x00U, 0x00U, 0x46U, 0xB7U, 0x00U, 0x00U, 0x48U, 0x24U, 0x00U, 0x00U, 0x48U, 0x46U, 0x00U, 0x00U, 0x48U, 0xEEU, 0x00U, 0x00U, 0x49U, 0x2FU, 0x00U, 0x00U, 0x4CU, 0x25U, 0x00U, 0x00U, 0x4DU, 0x10U, 0x00U, 0x00U, 0x4EU, 0x88U, 0x00U, 0x00U, 0x50U, 0x4AU, 0x00U, 0x00U, 0x50U, 0x90U, 0x00U, 0x00U, 0x52U, 0x46U, 0x00U, 0x00U, 0x53U, 0x17U, 0x00U, 0x00U, 0x54U, 0xD2U, 0x00U, 0x00U, 0x55U, 0x4EU, 0x00U, 0x00U, 0x59U, 0xA7U, 0x00U, 0x00U, 0x5AU, 0xECU, 0x00U, 0x00U, 0x5DU, 0x60U, 0x00U, 0x00U, 0x5DU, 0x8FU, 0x00U, 0x00U, 0x5EU, 0x71U, 0x00U, 0x00U, 0x62U, 0x55U, 0x00U, 0x00U, 0x62U, 0xD8U
-};
-#pragma explicit_zero_data reset
+/* fzgx:begin fn_1_14FC80 */
+void fn_1_14FC80(s16 index, PartParams *out) {
+    u8 *data = (u8 *)fn_1_36AD0(index, (u32)out) + index * 0x81C0;
 
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const Data_lbl_1_rodata_CE10 lbl_1_rodata_CE10 __attribute__((aligned(8))) = {
-    (u8 *)&lbl_1_data_44F58,
-    (u8 *)&lbl_1_data_44F60,
-    (u8 *)&lbl_1_data_44F68,
-    (u8 *)&lbl_1_data_44F70,
-    (u8 *)&lbl_1_data_44F78,
-    (u8 *)&lbl_1_data_44F80,
-    (u8 *)&lbl_1_data_44F88,
-    (u8 *)&lbl_1_data_44F90,
-    (u8 *)&lbl_1_data_44F98,
-    (u8 *)&lbl_1_data_44FA0,
-    (u8 *)&lbl_1_data_44FA8,
-    (u8 *)&lbl_1_data_44FB0,
-    (u8 *)&lbl_1_data_44FB8,
-    (u8 *)&lbl_1_data_44FC0,
-    (u8 *)&lbl_1_data_44FC8,
-    (u8 *)&lbl_1_data_44FD0,
-    (u8 *)&lbl_1_data_44FD8,
-    (u8 *)&lbl_1_data_44FE0,
-    (u8 *)&lbl_1_data_44FE8,
-    (u8 *)&lbl_1_data_44FF0,
-    (u8 *)&lbl_1_data_44FF8,
-    (u8 *)&lbl_1_data_45000,
-    (u8 *)&lbl_1_data_45008,
-    (u8 *)&lbl_1_data_45010,
-    (u8 *)&lbl_1_data_45018,
-    (u8 *)&lbl_1_data_45020,
-    (u8 *)&lbl_1_data_45028,
-    (u8 *)&lbl_1_data_45030,
-    (u8 *)&lbl_1_data_45038,
-    (u8 *)&lbl_1_data_45040,
-    (u8 *)&lbl_1_data_45048,
-    (u8 *)&lbl_1_data_45050,
-    (u8 *)&lbl_1_data_45058,
-    (u8 *)&lbl_1_data_45060,
-    (u8 *)&lbl_1_data_45068,
-    (u8 *)&lbl_1_data_45070,
-    (u8 *)&lbl_1_data_45078,
-    (u8 *)&lbl_1_data_45080,
-    (u8 *)&lbl_1_data_45088,
-    (u8 *)&lbl_1_data_45090,
-    (u8 *)&lbl_1_data_45098,
-    (u8 *)&lbl_1_data_450A0,
-    (u8 *)&lbl_1_data_450A8,
-    (u8 *)&lbl_1_data_450B0,
-    (u8 *)&lbl_1_data_450B8,
-    (u8 *)&lbl_1_data_450C0,
-    (u8 *)&lbl_1_data_450C8,
-    (u8 *)&lbl_1_data_450D0,
-    (u8 *)&lbl_1_data_450D8,
-    (u8 *)&lbl_1_data_450E0,
-    (u8 *)&lbl_1_data_450E8,
-    (u8 *)&lbl_1_data_450F0,
-    (u8 *)&lbl_1_data_450F8,
-    (u8 *)&lbl_1_data_45100,
-    (u8 *)&lbl_1_data_45108,
-    (u8 *)&lbl_1_data_45110,
-    (u8 *)&lbl_1_data_45118,
-    (u8 *)&lbl_1_data_45120,
-    (u8 *)&lbl_1_data_45128,
-    (u8 *)&lbl_1_data_45130,
-    (u8 *)&lbl_1_data_45138,
-    (u8 *)&lbl_1_data_45140,
-    (u8 *)&lbl_1_data_45148,
-    (u8 *)&lbl_1_data_45150,
-    (u8 *)&lbl_1_data_45158,
-    (u8 *)&lbl_1_data_45160,
-    (u8 *)&lbl_1_data_45168,
-    (u8 *)&lbl_1_data_45170,
-    (u8 *)&lbl_1_data_45178,
-    (u8 *)&lbl_1_data_45180,
-    (u8 *)&lbl_1_data_45188,
-    (u8 *)&lbl_1_data_45190,
-    (u8 *)&lbl_1_data_45198,
-    (u8 *)&lbl_1_data_451A0,
-    (u8 *)&lbl_1_data_451A8,
-    0x00000000U
-};
-#pragma explicit_zero_data reset
-
-
-void fn_1_14FC80(s16 arg0, u32 arg1) {
-    u8 *data;
-
-    data = (u8 *)fn_1_36AD0(arg0, arg1) + arg0 * 0x81C0;
-    fn_1_14F6F8((u8)(data[0x81A4]), (u8)(data[0x81AC]), (u8)(data[0x81B4]), (DispEntry *)(u32)(arg1));
+    fn_1_14F6F8(data[0x81A4], data[0x81AC], data[0x81B4], out);
 }
+/* fzgx:end fn_1_14FC80 */
 
-typedef struct {
-    u32 words[77];
-} Data;
+/* fzgx:begin fn_1_14FCE4 */
+/* Fill in the part codes of the named machines. */
+void fn_1_14FCE4(u32 *out, s16 count) {
+    u32 codes[77] = {
+        0x0434, 0x05C9, 0x06AC, 0x08C5, 0x0AED, 0x0C4A, 0x0CD2, 0x0DE4, 0x0F15, 0x10A1, 0x11F6, 0x1500, 0x18C9,
+        0x1900, 0x1963, 0x1C01, 0x1C23, 0x1CA0, 0x1E75, 0x2277, 0x2544, 0x258B, 0x2611, 0x26C5, 0x2890, 0x28A0,
+        0x28CC, 0x2975, 0x2A35, 0x2A90, 0x2EA7, 0x2EF4, 0x306B, 0x30D1, 0x3122, 0x3131, 0x31A3, 0x3271, 0x32F7,
+        0x34EA, 0x3509, 0x35C8, 0x3652, 0x3868, 0x38B0, 0x396B, 0x3CD2, 0x3D43, 0x3EAD, 0x3EB0, 0x3F03, 0x4001,
+        0x418D, 0x426D, 0x4423, 0x45A2, 0x46B7, 0x4824, 0x4846, 0x48EE, 0x492F, 0x4C25, 0x4D10, 0x4E88, 0x504A,
+        0x5090, 0x5246, 0x5317, 0x54D2, 0x554E, 0x59A7, 0x5AEC, 0x5D60, 0x5D8F, 0x5E71, 0x6255, 0x62D8,
+    };
 
-void fn_1_14FCE4(u32 arg0, s16 arg1) {
-    Data data;
-
-    data = *(Data *)lbl_1_rodata_CCDC;
-    fn_1_14FD7C(data.words, 77);
-    fn_80008BA8( (void *)(u32)(arg0), (void *)((u32)(data.words)), arg1 << 2);
+    fn_1_14FD7C(codes, 77);
+    fn_80008BA8(out, codes, count << 2);
 }
+/* fzgx:end fn_1_14FCE4 */
 
-s32 fn_1_14FD6C(s32 *arg0, s32 *arg1) {
-    return *arg0 - *arg1;
+/* fzgx:begin fn_1_14FD6C */
+s32 fn_1_14FD6C(s32 *a, s32 *b) {
+    return *a - *b;
 }
+/* fzgx:end fn_1_14FD6C */
 
-extern void fn_1_14FD7C(u32 *data, u32 count);
+/* fzgx:begin fn_1_14FD7C */
+void fn_1_14FD7C(u32 *codes, u32 count) {
+    s16 n = count;
+    void *compare = fn_1_14FD6C;
 
-extern void qsort(void *arg0, u32 arg1, s32 arg2, void *callback);
-
-// Forward a callback and its selector to the dispatch helper.
-void fn_1_14FD7C(u32 *arg0, u32 arg1) {
-    s16 selector = arg1;
-    void (*callback)(void) = (void (*)(void))fn_1_14FD6C;
-
-    qsort(arg0, selector, 4, callback);
+    qsort(codes, n, 4, compare);
 }
+/* fzgx:end fn_1_14FD7C */
 
+/* fzgx:begin fn_1_14FDAC */
+/* The index-th word of a text, or all of it if it has fewer. */
+char *fn_1_14FDAC(char *text, char *delimiters, s16 index, char *out) {
+    char copy[0x40];
+    char *cursor;
+    s16 i;
+    char *word;
 
-struct Sig_fn_80071718_fn_80071718_Arg0 {
-    u8 pad_0[0xC];
-    u32 unk_C;
-};
-
-struct Sig_fn_800711A8_fn_800711A8_Entry {
-    u8 pad_00[0x24];
-    void *field_24;
-};
-
-struct Sig_fn_800711A8_fn_800711A8_Arg0 {
-    s32 count;
-    u8 pad_04[4];
-    struct Sig_fn_800711A8_fn_800711A8_Entry **entries;
-    u8 pad_0C[4];
-    u32 field_10;
-    void *field_14;
-};
-extern int sprintf(char *s, const char *format, ...);
-extern char *strcpy(char *dst, const char *src);
-
-extern void fn_1_8019C(void *arg0);
-extern u8 __lower_map[];
-extern size_t strlen(const char *str);
-extern void fn_1_12AB38(void *arg0);
-extern void fn_80071718(void *arg0);
-extern void fn_800711A8(void *arg0);
-extern s32 fn_1_14FE48(void *arg0, void *arg1);
-extern void *fn_1_14FDAC(void *arg0, void *arg1, s16 arg2, void *arg3);
-extern s32 fn_1_14FD6C(s32 *arg0, s32 *arg1);
-extern char *strtok(char *string, const char *delimiters);
-
-void *fn_1_14FDAC(void *arg0, void *arg1, s16 arg2, void *arg3) {
-    u8 local[0x40];
-    void *value;
-    s16 index;
-    void *entry;
-
-    strcpy( (char *)(local), arg0);
-    value = local;
-    index = 0;
-    while ((entry = strtok( value, arg1)) != NULL) {
-        if (index == arg2) {
-            strcpy( arg3, entry);
-            return arg3;
+    strcpy(copy, text);
+    cursor = copy;
+    for (i = 0; (word = strtok(cursor, delimiters)) != NULL; i++) {
+        if (i == index) {
+            strcpy(out, word);
+            return out;
         }
-        value = 0;
-        index++;
+        cursor = NULL;
     }
-    strcpy( arg3, arg0);
-    return arg3;
+    strcpy(out, text);
+    return out;
 }
+/* fzgx:end fn_1_14FDAC */
 
-s32 fn_1_14FE48(void *arg0, void *arg1) {
-    u8 data[64];
-    void *value;
+/* fzgx:begin fn_1_14FE48 */
+/* The number of words in a text. */
+s32 fn_1_14FE48(char *text, char *delimiters) {
+    char copy[0x40];
+    char *cursor;
     s32 count;
 
-    strcpy( (char *)(data), arg0);
-    value = data;
-    count = 0;
-    while (strtok( value, arg1) != 0) {
-        value = 0;
-        count += 1;
+    strcpy(copy, text);
+    cursor = copy;
+    for (count = 0; strtok(cursor, delimiters) != NULL; count++) {
+        cursor = NULL;
     }
     return count;
 }
+/* fzgx:end fn_1_14FE48 */
 
-typedef s32 (*Sig_fn_8007E96C_fn_8007E96C_Compare)(u32, u32);
-
-extern u8 lbl_1_bss_8E6B0[308];
-extern u16 lbl_1_bss_8E7E4[722];
-extern char *fn_1_14EBF8(s16, char *, s16);
-extern u32 bsearch(const void *, const void *, u32, u32, Sig_fn_8007E96C_fn_8007E96C_Compare);
-extern int sprintf(char *, const char *, ...);
-
-typedef struct {
-    s16 id;
-    u32 key;
-    char str[0x40];
-} NameCacheEntry;
-
-typedef struct {
-    s16 next;
-    NameCacheEntry entries[20];
-} NameCache;
-
-typedef struct {
-    u32 flags[75];
-} NameFlags;
-
-/* The TU's string literals are addressed off one data base in retail; keep each
-   base + offset address recomputed at its use instead of CSE'd into a register. */
-extern u8 fn_1_14E8A4__fzgx_offset_0[];
-extern u8 fn_1_14E8CC__fzgx_offset_0[];
-extern u8 fn_1_14E8F4__fzgx_offset_0[];
-extern u8 fn_1_14E91C__fzgx_offset_0[];
-extern u8 fn_1_14E944__fzgx_offset_0[];
-extern u8 fn_1_14E96C__fzgx_offset_0[];
-extern u8 fn_1_14E9A8__fzgx_offset_0[];
-extern u8 fn_1_14EE00__fzgx_offset_64[];
-extern u8 fn_1_14EE00__fzgx_offset_6C[];
-extern u8 fn_1_14EE00__fzgx_offset_74[];
-extern u8 fn_1_14EE00__fzgx_offset_7C[];
-extern u8 fn_1_14EE00__fzgx_offset_84[];
-extern u8 fn_1_14EE00__fzgx_offset_88[];
-
-char *fn_1_14FEAC(s16 arg0, s16 arg1, s16 arg2, char *out, s16 arg4) {
-    s16 i;
+/* fzgx:begin fn_1_14FEAC */
+/* The name of a machine made of three parts. */
+char *fn_1_14FEAC(s16 body, s16 cockpit, s16 booster, char *out, s16 language) {
     NameCache *cache;
+    s16 i;
     s16 k;
-    char *p0;
-    char *p1;
-    char *p2;
+    char *w0;
+    char *w1;
+    char *w2;
     u32 code;
     u32 flags;
-    s32 n;
-    s16 j;
-    char *tok;
-    char *str;
-    char *s2;
-    char *s1;
-    u32 found;
-    s16 idx;
-    NameFlags table;
-    char part2[2][0x20];
-    char part1[2][0x20];
-    char part0[2][0x20];
+    char *grade;
+    char *second;
+    char *first;
+    s32 *found;
+    s16 index;
+    char word2[2][0x20];
+    char word1[2][0x20];
+    char word0[2][0x20];
     char name2[0x40];
     char name1[0x40];
     char name0[0x40];
-    char tok0[0x40];
-    char tok1[0x40];
-    char tok2[0x40];
     s32 key;
+    s32 next;
 
-    code = (arg0 << 10) | ((arg1 - 25) << 5) | (arg2 - 50);
+    code = (body << 10) | ((cockpit - 25) << 5) | (booster - 50);
     key = (s16)code;
-    
-    found = bsearch(&key, lbl_1_bss_8E6B0, 77, 4, (Sig_fn_8007E96C_fn_8007E96C_Compare)fn_1_14FD6C);
-    if (found == 0) {
-        idx = -1;
+    found = bsearch(&key, lbl_1_bss_8E6B0, 77, 4, fn_1_14FD6C);
+    if (found == NULL) {
+        index = -1;
     } else {
-        idx = ((s32)found - (s32)lbl_1_bss_8E6B0) / 4;
+        index = ((s32)found - (s32)lbl_1_bss_8E6B0) / 4;
     }
-    if (idx != -1) {
-        strcpy(out, ((char *(*)[6])lbl_1_data_44818.entries)[idx][arg4]);
-        goto done; /* share the final output return with the cache update path */
-    }
-    cache = (NameCache *)lbl_1_bss_8E7E4;
-    for (i = 0; i < 20; i++) {
-        if (cache->entries[i].key == code && arg4 == cache->entries[i].id) {
-            strcpy(out, cache->entries[i].str);
-            return out;
-        }
-    }
-    n = 0;
-    table = *(NameFlags *)lbl_1_rodata_99D8;
-    flags = table.flags[arg2];
-    if (flags & 8) {
-        fn_1_14EBF8(arg0, name0, arg4);
+    if (index != -1) {
+        strcpy(out, lbl_1_data_44818[index][language]);
     } else {
-        fn_1_14EA74(arg0, name0, arg4);
-    }
-    if (flags & 4) {
-        fn_1_14EBF8(arg2, name2, arg4);
-    } else {
-        fn_1_14EA74(arg2, name2, arg4);
-    }
-    if (flags & 0x10) {
-        fn_1_14EBF8(arg1, name1, arg4);
-    } else {
-        fn_1_14EA74(arg1, name1, arg4);
-    }
-    p0 = part0[0];
-    p1 = part1[0];
-    p2 = part2[0];
-    for (k = 0; k < 2; k++) {
-        /* take the k-th token of each name, or the whole name if it has fewer */
-        strcpy(tok0, name0);
-        str = tok0;
-        for (j = 0; (tok = strtok(str, (char *)((u8 *)lbl_1_data_462A0))) != NULL; j++) {
-            if (j == k) {
-                strcpy(p0, tok);
-                goto found0; /* token found: skip the whole-name fallback */
+        cache = &lbl_1_bss_8E7E4;
+        for (i = 0; i < 20; i++) {
+            if (cache->entries[i].code == code && language == cache->entries[i].language) {
+                strcpy(out, cache->entries[i].name);
+                return out;
             }
-            str = NULL;
         }
-        strcpy(p0, name0);
-found0:
-        strcpy(tok1, name1);
-        str = tok1;
-        for (j = 0; (tok = strtok(str, (char *)((u8 *)lbl_1_data_462A0))) != NULL; j++) {
-            if (j == k) {
-                strcpy(p1, tok);
-                goto found1; /* token found: skip the whole-name fallback */
-            }
-            str = NULL;
+        grade = NULL;
+        flags = fn_1_14D6D8(booster);
+        if (flags & 8) {
+            fn_1_14EBF8(body, name0, language);
+        } else {
+            fn_1_14EA74(body, name0, language);
         }
-        strcpy(p1, name1);
-found1:
-        strcpy(tok2, name2);
-        str = tok2;
-        for (j = 0; (tok = strtok(str, (char *)((u8 *)lbl_1_data_462A0))) != NULL; j++) {
-            if (j == k) {
-                strcpy(p2, tok);
-                goto found2; /* token found: skip the whole-name fallback */
-            }
-            str = NULL;
+        if (flags & 4) {
+            fn_1_14EBF8(booster, name2, language);
+        } else {
+            fn_1_14EA74(booster, name2, language);
         }
-        strcpy(p2, name2);
-found2:
-        p0 += 0x20;
-        p1 += 0x20;
-        p2 += 0x20;
+        if (flags & 0x10) {
+            fn_1_14EBF8(cockpit, name1, language);
+        } else {
+            fn_1_14EA74(cockpit, name1, language);
+        }
+        w0 = word0[0];
+        w1 = word1[0];
+        w2 = word2[0];
+        for (k = 0; k < 2; k++) {
+            fn_1_14FDAC(name0, " ", k, w0);
+            fn_1_14FDAC(name1, " ", k, w1);
+            fn_1_14FDAC(name2, " ", k, w2);
+            w0 += 0x20;
+            w1 += 0x20;
+            w2 += 0x20;
+        }
+        first = word0[0];
+        second = word1[1];
+        if (flags & 1) {
+            first = word1[0];
+            second = word0[1];
+        }
+        if (flags & 2) {
+            grade = fn_1_14ED00(booster, name2, language);
+        }
+        sprintf(out, "%s %s%s", first, second, grade);
+        strcpy(cache->entries[cache->next].name, out);
+        cache->entries[cache->next].code = code;
+        cache->entries[cache->next].language = language;
+        next = cache->next + 1;
+        cache->next = (next > 19) ? 0 : ((next < 0) ? 19 : next);
     }
-    s1 = part0[0];
-    s2 = part1[1];
-    if (flags & 1) {
-        s1 = part1[0];
-        s2 = part0[1];
-    }
-    if (flags & 2) {
-        n = fn_1_14ED00(arg2, name2, arg4);
-    }
-    sprintf(out, (char *)((u8 *)lbl_1_data_46358), s1, s2, n);
-    strcpy(cache->entries[cache->next].str, out);
-    cache->entries[cache->next].key = code;
-    cache->entries[cache->next].id = arg4;
-    n = cache->next + 1;
-    cache->next = (n > 19) ? 0 : ((n < 0) ? 19 : n);
-done:
     return out;
 }
+/* fzgx:end fn_1_14FEAC */
 
-extern int sprintf(char *s, const char *format, ...);
-extern size_t strlen(const char *str);
-extern u8 __lower_map[];
-extern void fn_1_12AB38(void *arg0);
-extern void fn_1_8019C(void *arg0);
+/* fzgx:begin fn_1_1502BC */
+typedef struct {
+    void *model;
+    void *texture;
+} PartEmblem;
 
-struct Entry {
-	void *a;
-	void *b;
-};
+typedef PartEmblem PartEmblems[PART_KINDS][6];
 
-struct Group {
-	struct Entry e[6];
-};
+/* REVIEW NOTE: inferred helpers, this one and free_emblems. Each call site passes one part's row and the code of the
+ * row has registers and a name table of its own. */
+static void load_emblems(PartEmblem *emblems, s16 part, s16 mask) {
+    s16 i;
+    s16 j;
+    char *names[75] = PART_FILES;
+    char buffer[0x40];
+    u8 c;
 
-struct Names {
-	u8 *p[75];
-};
-
-
-static inline void fn_1_1502BC_load(struct Group *g, s16 v, s16 mask, char *data)
-{
-	s16 j;
-	s16 k;
-	struct Names names;
-	char buf[64];
-
-	names = *(const struct Names *)&lbl_1_rodata_CE10;
-
-	for (j = 0; j < strlen((const char *)names.p[v]); j++) {
-		u8 c = names.p[v][j];
-
-		names.p[v][j] = (c == -1) ? -1 : __lower_map[c];
-	}
-
-	for (k = 0; k < 3; k++) {
-		if ((mask & (1 << k)) != 0 && g->e[k].a == 0) {
-			if (k != 0) {
-				sprintf(buf, data + VERSION_SELECT(0x24E8, 0x2534, 0x24E8), names.p[v], k + 1);
-			} else {
-				sprintf(buf, data + VERSION_SELECT(0x24FC, 0x2548, 0x24FC), names.p[v]);
-			}
-			g->e[k].b = 0;
-			g->e[k].a = fn_1_12ADA0(buf, g->e[k].b);
-			fn_1_8019C(g->e[k].a);
-		}
-	}
-}
-
-struct Group *fn_1_1502BC(struct Group *arg0, s16 *arg1, s16 arg2)
-{
-	char *data = (char *)lbl_1_data_43E78;
-	s16 i;
-
-	fn_1_12AB38(data + 5004);
-
-	for (i = 0; i < 3; i++) {
-		fn_1_1502BC_load(&arg0[i], arg1[i], arg2, data);
-	}
-
-	fn_1_12AB38(data + 5000);
-	return arg0;
-}
-
-void fn_1_150464(u32 arg0) {
-    u32 v2;
-    u32 v1;
-    s32 v0;
-    struct { s32 value; } v3;
-    u32 v4;
-    u32 v5;
-    v0 = 0;
-    v1 = arg0;
-    while ((s16)v0 < 3) {
-    v2 = v1;
-    v3.value = 0;
-    while ((s16)v3.value < 3) {
-    v4 = *(u32 *)(v2);
-    if (v4 != 0) {
-    fn_800711A8( ((struct Sig_fn_800711A8_fn_800711A8_Arg0 *)v4));
-    *(u32 *)((u8 *)v2 + 0) = 0;
+    for (i = 0; i < strlen(names[part]); i++) {
+        c = names[part][i];
+        names[part][i] = to_lower(c);
     }
-    v5 = *(u32 *)((u8 *)v2 + 4);
-    if (v5 != 0) {
-    fn_80071718( ((struct Sig_fn_80071718_fn_80071718_Arg0 *)v5));
-    *(u32 *)((u8 *)v2 + 4) = 0;
-    }
-    v2 += 8;
-    v3.value++;
-    }
-    v1 += 48;
-    v0++;
+    for (j = 0; j < 3; j++) {
+        if ((mask & (1 << j)) != 0 && emblems[j].model == NULL) {
+            if (j != 0) {
+                sprintf(buffer, "parts_%s_0%demb.gma", names[part], j + 1);
+            } else {
+                sprintf(buffer, "parts_%s_emb.gma", names[part]);
+            }
+            emblems[j].texture = NULL;
+            emblems[j].model = fn_1_12ADA0(buffer, emblems[j].texture);
+            fn_1_8019C(emblems[j].model);
+        }
     }
 }
+
+PartEmblem (*fn_1_1502BC(PartEmblem (*emblems)[6], s16 *parts, s16 mask))[6] {
+    s16 i;
+
+    fn_1_12AB38("vehicle_parts/");
+    for (i = 0; i < 3; i++) {
+        load_emblems(emblems[i], parts[i], mask);
+    }
+    fn_1_12AB38("..");
+    return emblems;
+}
+/* fzgx:end fn_1_1502BC */
+
+/* fzgx:begin fn_1_150464 */
+static inline void free_emblems(PartEmblem *emblems) {
+    s16 i;
+
+    for (i = 0; i < 3; i++) {
+        if (emblems[i].model != NULL) {
+            fn_800711A8(emblems[i].model);
+            emblems[i].model = NULL;
+        }
+        if (emblems[i].texture != NULL) {
+            fn_80071718(emblems[i].texture);
+            emblems[i].texture = NULL;
+        }
+    }
+}
+
+void fn_1_150464(PartEmblem (*emblems)[6]) {
+    s16 i;
+
+    for (i = 0; i < 3; i++) {
+        free_emblems(emblems[i]);
+    }
+}
+
+/* Unknown retail objects: the formats of a printout of part numbers that nothing calls. */
+char lbl_1_data_46388[] = "P[%d]: %s , %s , %s\n";
+char lbl_1_data_463A0[] = "P[%d] Invalid ...\n";
+char lbl_1_data_463B4[] = "%3d ";
+char lbl_1_data_463BC[] = "%3d\n";
+/* fzgx:end fn_1_150464 */

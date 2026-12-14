@@ -4,6 +4,7 @@
 extern GamePad lbl_1_bss_9F8[4];
 #include "ppc_intrinsics.h"
 #include "lc_mtx.h"
+#include "mathutil_distance_2d.h"
 #include "rel/main_rel/globals.h"
 
 typedef struct EnemyFile EnemyFile;
@@ -200,7 +201,7 @@ extern void fn_1_46B4(u32 heap, u32 ptr, const char *file, s32 line);
 extern void fn_1_17920(u32 a, s32 b, f32 c);
 extern void *fn_1_14DC4(void);
 extern void *fn_1_14F04(void);
-extern void fn_1_207DC(struct Sig_fn_1_207DC_A *lane, f32 *dst, f32 t);
+extern void fn_1_207DC(struct Sig_fn_1_207DC_A *lane, f32 t, f32 *dst);
 extern u32 fn_1_214C4(f32 *out, f32 pos, u32 prev);
 extern s32 fn_1_3F164(void);
 extern u8 fn_1_3F1F8(void);
@@ -571,28 +572,11 @@ static inline void SetCourse(CpuLevel *p, u32 course) {
     SetFlags(&lbl_1_bss_7AC64, v);
 }
 
-static inline f32 LineMidpoint(f32 start, f32 end) {
-    f32 mid;
-    if (start > end) {
-        end = 1.0 + end;
-        mid = 0.5 * (start + end);
-        if (mid > 0.5) {
-            mid -= 1.0;
-        }
-    } else {
-        mid = 0.5 * (start + end);
-    }
-    return mid;
-}
-
-static inline void MakePoint(EnemyTrack *track, s32 lane, u32 index, s8 offset) {
-    fn_1_207DC(&track->lanes[lane], lbl_1_bss_7AC58[index], offset / 256.0);
-}
-
-#pragma opt_dead_assignments off
 static inline void GenerateLines(s32 index) {
     CpuZone *e;
     s32 k;
+    f32 start;
+    f32 end;
     f32 mid;
     f32 *dest;
     u32 sublane;
@@ -603,10 +587,16 @@ static inline void GenerateLines(s32 index) {
         if (e->type == 1) {
             continue;
         }
-        {
-            f32 start = e->left;
-            f32 end = e->right;
-            mid = LineMidpoint(start, end);
+        start = e->left;
+        end = e->right;
+        if (start > end) {
+            end = 1.0 + end;
+            mid = 0.5 * (start + end);
+            if (mid > 0.5) {
+                mid -= 1.0;
+            }
+        } else {
+            mid = 0.5 * (start + end);
         }
         dest = ((CpuSlot *)((u8 *)lbl_1_bss_7AC48 + k))->pos;
         sublane = e->group;
@@ -615,7 +605,7 @@ static inline void GenerateLines(s32 index) {
         if (sublane == 0 && t->laneCount > 1) {
             sublane = 1;
         }
-        fn_1_207DC(&t->lanes[sublane], dest, mid);
+        fn_1_207DC(&t->lanes[sublane], mid, dest);
         ((CpuSlot *)((u8 *)lbl_1_bss_7AC48 + k))->zone = index;
         ((CpuSlot *)((u8 *)lbl_1_bss_7AC48 + k))->mask = 0;
         k += sizeof(CpuSlot);
@@ -676,11 +666,7 @@ void fn_1_C3A0C(Machine *arg0, f32 arg1) {
             } else {
                 lane = j % (track->laneCount - 1) + 1;
             }
-            {
-                u32 point = j * 512 + i;
-                s8 offset = (lbl_1_bss_7AC54 + j * 512)[i];
-                MakePoint(track, lane, point, offset);
-            }
+            fn_1_207DC(&track->lanes[lane], lbl_1_bss_7AC54[j * 512 + i] / 256.0, lbl_1_bss_7AC58[j * 512 + i]);
         }
     }
 
@@ -722,7 +708,6 @@ void fn_1_C3A0C(Machine *arg0, f32 arg1) {
     }
     fn_1_C40A0(arg0);
 }
-#pragma opt_dead_assignments reset
 
 void fn_1_C40A0(Machine *racer) {
     CpuBlock *sub;
@@ -981,31 +966,6 @@ void fn_1_C489C(void *arg0) {
 
 static inline s32 cpu_bit(u32 mask, s32 n) {
     return PPC_RLWNM(mask, (n + 1) & 31, 31, 31);
-}
-
-/* the squared length of (x, y) */
-
-static inline f32 cpu_sub(f32 p, f32 q) {
-    p -= q;
-    return p;
-}
-
-/* WARNING: compiler-diff device, not original code. Carried from main: retail fuses this one multiply-add (fmadds)
- * and no other in the TU (1 fused, 68 fmul). The unit has -fp_contract off, so only the intrinsic gives the fused
- * instruction (z * z + sum is 965 words off, -fp_contract on is 20 fusions too many in fn_1_C4ABC). */
-static inline f32 cpu_madd(f32 *a, f32 *b, f32 sum) {
-    f32 z = b[2];
-
-    z = cpu_sub(a[2], z);
-    return __fmadds(z, z, sum);
-}
-
-static inline f32 cpu_dist2(f32 *a, f32 *b) {
-    f32 y = b[1];
-
-    y = cpu_sub(a[1], y);
-    y *= y;
-    return cpu_madd(a, b, y);
 }
 
 static inline s16 cpu_find_slot(u32 zone) {
@@ -1585,7 +1545,7 @@ void fn_1_C4ABC(Machine *car) {
         dist = b[0];
         side = SIGN(dist);
         dist = fabs(dist);
-        angle = -lbl_8006D24C(a[0] - b[0], lbl_8006D0B4(cpu_dist2(a, b)));
+        angle = -lbl_8006D24C(a[0] - b[0], mathutil_distance_2d(a[1], a[2], b[1], b[2]));
         dir = angle > 0 ? 1 : (angle < 0 ? -1 : 0);
         abs_angle = abs(angle);
         ai->target = ai->lateral + b[0] * scale;

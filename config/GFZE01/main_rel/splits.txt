@@ -18,10 +18,19 @@ rel/main_rel/mode.c:
 	.bss        start:0x00000960 end:0x00000978 align:32
 
 rel/main_rel/_prolog_b.c:
-	.text       start:0x00001304 end:0x00004404 align:4
+	.text       start:0x00001304 end:0x00003BDC align:4
 	.rodata     start:0x00000070 end:0x00000160 align:8
-	.data       start:0x00002A40 end:0x00002C70 align:8
-	.bss        start:0x00000978 end:0x00000DB8 align:8
+	.data       start:0x00002A40 end:0x00002B80 align:8
+	.bss        start:0x00000978 end:0x00000D78 align:8
+
+rel/main_rel/_prolog_c.c:
+	.text       start:0x00003BDC end:0x00003CF0 align:4
+	.bss        start:0x00000D78 end:0x00000DA8 align:8
+
+rel/main_rel/_prolog_d.c:
+	.text       start:0x00003CF0 end:0x00004404 align:4
+	.data       start:0x00002B80 end:0x00002C70 align:8
+	.bss        start:0x00000DA8 end:0x00000DB8 align:8
 
 rel/main_rel/alloc.c:
 	.text       start:0x00004404 end:0x00005124 align:4
@@ -145,13 +154,18 @@ rel/main_rel/enemy_ctrl.c:
 	.bss        start:0x0007AC48 end:0x0007ACA0 align:8
 
 rel/main_rel/enemy_ctrl_c.c:
-	.text       start:0x000D0D88 end:0x000D1780 align:4
+	.text       start:0x000D0D88 end:0x000D123C align:4
 	.rodata     start:0x00006078 end:0x000060A0 align:8
 	.data       start:0x0003D648 end:0x0003D670 align:8
 
 rel/main_rel/face.c:
-	.text       start:0x000D1780 end:0x000D3214 align:4
+	.text       start:0x000D123C end:0x000D2FC0 align:4
 	.rodata     start:0x000060A0 end:0x00006158 align:8
+	.data       start:0x0003D670 end:0x0003DB40 align:8
+	.bss        start:0x0007ACD8 end:0x0007ACF8 align:8
+
+rel/main_rel/window_loader.c:
+	.text       start:0x000D2FC0 end:0x000D3214 align:4
 	.data       start:0x0003DB40 end:0x0003DBC0 align:8
 
 rel/main_rel/bg_cas_b.c:
@@ -182,18 +196,6 @@ rel/main_rel/custom_memcard_b.c:
 rel/main_rel/sel_static_disp.c:
 	.text       start:0x001332FC end:0x001420E0 align:4
 	.data       start:0x00041A30 end:0x00042198 align:8
-
-rel/main_rel/sel_static_disp_c.c:
-	.text       start:0x0014A00C end:0x0014D5CC align:4
-	.rodata     start:0x00009828 end:0x000099D8 align:8
-	.data       start:0x00042878 end:0x00043E78 align:8
-	.bss        start:0x0008E518 end:0x0008E598 align:8
-
-rel/main_rel/sel_static_disp_d.c:
-	.text       start:0x0014D5CC end:0x00150500 align:4
-	.rodata     start:0x000099D8 end:0x0000CF40 align:8
-	.data       start:0x00043E78 end:0x000463C8 align:8
-	.bss        start:0x0008E598 end:0x0008E6B0 align:8
 
 rel/main_rel/rep_memcard.c:
 	.text       start:0x00154708 end:0x001554D0 align:4
@@ -323,7 +325,7 @@ rel/main_rel/enemy_ctrl_b.c:
 	.text       start:0x000C6F8C end:0x000D0D88 align:4
 	.rodata     start:0x000059C0 end:0x00006078 align:8
 	.data       start:0x0003D290 end:0x0003D648 align:8
-	.bss        start:0x0007ACA0 end:0x0007ACF8 align:8
+	.bss        start:0x0007ACA0 end:0x0007ACD8 align:8
 
 rel/main_rel/bg_aur.c:
 	.text       start:0x00150500 end:0x00151AF0 align:4
@@ -370,6 +372,18 @@ rel/main_rel/sel_static_disp_b.c:
 	.rodata     start:0x000092C0 end:0x00009828 align:8
 	.data       start:0x00042198 end:0x00042878 align:8
 	.bss        start:0x0008E428 end:0x0008E518 align:8
+
+rel/main_rel/sel_static_disp_c.c:
+	.text       start:0x0014A00C end:0x0014D5CC align:4
+	.rodata     start:0x00009828 end:0x000099D8 align:8
+	.data       start:0x00042878 end:0x00043E78 align:8
+	.bss        start:0x0008E518 end:0x0008E6B0 align:8
+
+rel/main_rel/sel_static_disp_d.c:
+	.text       start:0x0014D5CC end:0x00150500 align:4
+	.rodata     start:0x000099D8 end:0x0000CF40 align:8
+	.data       start:0x00043E78 end:0x000463C8 align:8
+	.bss        start:0x0008E6B0 end:0x0008ED88 align:8
 
 rel/main_rel/effect.c:
 	.text       start:0x000584AC end:0x000680F8 align:4
@@ -436,9 +450,6 @@ rel/main_rel/data/lbl_1_bss_7AC40.c:
 
 rel/main_rel/data/lbl_1_bss_8CA28.c:
 	.bss        start:0x0008CA28 end:0x0008CA40 align:8
-
-rel/main_rel/data/lbl_1_bss_8E6B0.c:
-	.bss        start:0x0008E6B0 end:0x0008ED88 align:16
 
 rel/main_rel/data/lbl_1_bss_8EF20.c:
 	.bss        start:0x0008EF20 end:0x0008EF68 align:32
@@ -598,12 +609,6 @@ rel/main_rel/data/lbl_1_data_27E20.c:
 
 rel/main_rel/data/lbl_1_data_2CD20.c:
 	.data       start:0x0002CD20 end:0x0002CD30 align:8
-
-rel/main_rel/data/lbl_1_data_3D670.c:
-	.data       start:0x0003D670 end:0x0003D680 align:8
-
-rel/main_rel/data/lbl_1_data_3D870.c:
-	.data       start:0x0003D680 end:0x0003DB40 align:8
 
 rel/main_rel/data/lbl_1_data_40F58.c:
 	.data       start:0x00040F58 end:0x000414D8 align:8

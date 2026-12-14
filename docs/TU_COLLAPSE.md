@@ -4272,7 +4272,7 @@ Still failing on layout with every style and split point: `reset.c` 0x7ACF8..0x7
 
 One GC/2.5 compilation now owns the ten code fragments and twelve data units.
 The USA ranges are `.text` 0x14A00C..0x14D5CC, `.rodata` 0x9828..0x99D8,
-`.data` 0x42878..0x43E78 and `.bss` 0x8E518..0x8E598. The selection state
+`.data` 0x42878..0x43E78 and `.bss` 0x8E518..0x8E6B0. The selection state
 follows MWCC first-use order without BSS primers. MWCC inlines the USA
 full-width conversion and all three calls to the scroll limit helper.
 The linker strips their unused out-of-line copies.

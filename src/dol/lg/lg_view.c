@@ -91,21 +91,11 @@ void fn_8006CDA8(void) {
     fn_8006CE44();
 }
 
-/* WARNING: compiler-diff device, not original code. Retail loads all three bytes before the first store. */
-#pragma opt_propagation off
-void fn_8006CDFC(GXColor *color) {
-    u8 b;
-    u8 g;
-    u8 r;
-
-    r = color->r;
-    g = color->g;
-    b = color->b;
-    lbl_801A6CA8.r = r;
-    lbl_801A6CA8.g = g;
-    lbl_801A6CA8.b = b;
+void fn_8006CDFC(GXColor color) {
+    lbl_801A6CA8.r = color.r;
+    lbl_801A6CA8.g = color.g;
+    lbl_801A6CA8.b = color.b;
 }
-#pragma opt_propagation reset
 
 void fn_8006CE1C(f32 alpha) {
     lbl_801A6CA8.a = 255.0f * alpha;

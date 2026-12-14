@@ -10,6 +10,7 @@
 #include "mathutil_mtxA_translate_col.h"
 #include "mathutil_vec_cross_prod.h"
 #include "psvec.h"
+#include "psvec_set_xyz.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/motasglist.h"
 
@@ -377,6 +378,8 @@ static inline f32 mot_vec_sq_len(const MotVec3 *v) {
     return mathutil_sum_of_sq_3(x, y, z);
 }
 
+/* WARNING: compiler-diff device, not original code: opt_propagation off (23 rows of fn_1_4247C
+ * without it). With the stream read through p++, 3 rows are left: retail adds (p + length) + 1 in that order. */
 #pragma opt_propagation off
 static inline void fn_1_4247C_set(MotVec3 *v) {
     v->x = 1.0f;
@@ -1027,16 +1030,9 @@ void fn_1_433E0(void *arg) {
     }
 }
 
-#pragma opt_propagation off
-static inline void fn_1_438AC_set_translate(MotVec3 *v) {
-    f32 x = v->x;
-    f32 y = v->y;
-    f32 z = v->z;
-    mathutilData->mtxA[0][3] = x;
-    mathutilData->mtxA[1][3] = y;
-    mathutilData->mtxA[2][3] = z;
-}
-
+/* REVIEW NOTE: the vec_set_xyz call is inferred. F-Zero AX (disc GFZJ8P Rev C, main.dol, 80088dc4) sets this vector too, but x, y and z
+ * share one constant, so its code fits plain stores as well. With plain stores 13 rows differ here: the register of
+ * the zero. */
 void fn_1_438AC(Fn142E74Object *arg0, Fn142E74Entry *arg1, s32 arg2) {
     u32 v1;
     u16 v2;
@@ -1095,15 +1091,9 @@ void fn_1_438AC(Fn142E74Object *arg0, Fn142E74Entry *arg1, s32 arg2) {
             }
             lbl_8006E1B0(&loc_8, &loc_8);
         }
-        {
-            f32 zero = 0.0f;
-            fn_1_438AC_set_translate(&loc_8);
-            psvec_set(&((struct { u8 pad[196]; MotVec3 v; } *)arg1)->v,
-                mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
-            rot.x = zero;
-            rot.y = zero;
-            rot.z = zero;
-        }
+        mathutil_mtxA_set_translate_at(MTXA, loc_8.z, loc_8.y, loc_8.x);
+        psvec_set(&((struct { u8 pad[196]; MotVec3 v; } *)arg1)->v, MTXA[11], MTXA[7], MTXA[3]);
+        vec_set_xyz(&rot, 0.0f, 0.0f, 0.0f);
         lbl_8006DFC4((u8 *)arg1 + 40);
         if ((arg0->flags & 2) != 0) {
             mathutil_mtxA_rotate_z((182.044449f * ((s8)(*(u8 **)((u8 *)arg1 + 208))[3] * 45)));
@@ -1144,8 +1134,10 @@ void fn_1_438AC(Fn142E74Object *arg0, Fn142E74Entry *arg1, s32 arg2) {
     }
 }
 
+/* REVIEW NOTE: the vec_set_xyz calls are inferred. F-Zero AX (disc GFZJ8P Rev C, main.dol, 80088934) sets these vectors too, but x, y
+ * and z share one constant, so its code fits plain stores as well. With the members stored directly 8 rows differ; a
+ * setter written in C fits here as well. */
 void fn_1_43E08(Fn143E08Obj *object, Fn143E08Entry *entry, u16 frameA, u16 frameB, f32 value) {
-    f32 *fzgx_value;
     MotVec3 scale;
     MotVec3 rot;
     MotVec3 unit;
@@ -1156,14 +1148,10 @@ void fn_1_43E08(Fn143E08Obj *object, Fn143E08Entry *entry, u16 frameA, u16 frame
     parent = entry->parent;
     if (parent == 0xFFFF) {
         lbl_8006D758();
-        scale.x = 1.0f;
-        scale.y = 1.0f;
-        scale.z = 1.0f;
+        vec_set_xyz(&scale, 1.0f, 1.0f, 1.0f);
     } else if (entry->flags & 4) {
         lbl_8006D7B0();
-        scale.x = 1.0f;
-        scale.y = 1.0f;
-        scale.z = 1.0f;
+        vec_set_xyz(&scale, 1.0f, 1.0f, 1.0f);
     } else {
         Fn143E08Entry *parentEntry = (Fn143E08Entry *)(object->entries + parent * 0x18C);
         lbl_8006DBAC(parentEntry->mtx);
@@ -1185,15 +1173,7 @@ void fn_1_43E08(Fn143E08Obj *object, Fn143E08Entry *entry, u16 frameA, u16 frame
         lbl_8006E1B0(&pos, &pos);
     }
 
-    {
-        f32 z, y, x;
-        x = pos.x;
-        y = pos.y;
-        z = pos.z;
-        MTXA[3] = x;
-        MTXA[7] = y;
-        MTXA[11] = z;
-    }
+    mathutil_mtxA_set_translate_at(MTXA, pos.z, pos.y, pos.x);
     psvec_set(&entry->offsetC4, MTXA[11], MTXA[7], MTXA[3]);
 
     lbl_8006DFC4(entry->rot28);
@@ -1211,13 +1191,8 @@ void fn_1_43E08(Fn143E08Obj *object, Fn143E08Entry *entry, u16 frameA, u16 frame
         lbl_8006DFC4(entry->rot58);
     }
 
-    fzgx_value = &unit.x;
-    *fzgx_value = 1.0f;
-    unit.y = 1.0f;
-    unit.z = 1.0f;
-    entry->scale.x = 1.0f;
-    entry->scale.y = 1.0f;
-    entry->scale.z = 1.0f;
+    vec_set_xyz(&unit, 1.0f, 1.0f, 1.0f);
+    vec_set_xyz(&entry->scale, 1.0f, 1.0f, 1.0f);
     fn_1_442D8(&unit, entry, 0, frameA, 0);
     fn_1_442D8(&entry->scale, entry, 0, frameB, 0);
     lbl_8006D5A4(&unit, &entry->scale, &entry->scale, value);
@@ -1235,7 +1210,6 @@ void fn_1_43E08(Fn143E08Obj *object, Fn143E08Entry *entry, u16 frameA, u16 frame
         }
     }
 }
-#pragma opt_propagation reset
 
 /* Evaluate a keyframe track: linear (mode 1) or Hermite (mode 0) between the bracketing keys. */
 #define EVAL_TRACK(idx, dst)                                                                        \

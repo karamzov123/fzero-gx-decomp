@@ -575,10 +575,6 @@ u8 unk_129;
 } Global;
 
 /* fn_10_3350 */
-typedef struct {
-s32 a;
-s32 b;
-} Pair;
 
 /* fn_10_3350 */
 typedef struct {
@@ -2212,7 +2208,7 @@ extern void fn_1_EC910(void);
 extern void fn_1_7B4C0(void);
 u8 lbl_10_bss_51754;
 s32 lbl_10_bss_51758[4];
-Pair lbl_10_bss_51768[4];
+s32 lbl_10_bss_51768[4][2];
 u8 lbl_10_bss_51788[0x64];
 u8 lbl_10_bss_517EC[0x190];
 u8 lbl_10_bss_5197C[0x190];
@@ -2228,7 +2224,6 @@ extern void fn_1_13F81C(void);
 extern void fn_1_13F948(void);
 extern void fn_1_FE004(void);
 extern void fn_10_2324C(void);
-extern u32 fn_1_151BE8(u8, s32);
 extern int lbl_1_bss_7180C;
 extern int fn_1_B7E98(int);
 extern void fn_1_13F848(u8);
@@ -2735,13 +2730,23 @@ void _epilog(void) {
         fn_10_D2C();
     }
 }
-const f32 lbl_10_rodata_4[8] = {0.0f, 320.0f, 240.0f, 1e-5f, 1e-4f, 0.5f, 480.0f, 2.0f};
-/* WARNING: compiler-diff device, not original code (replaces the earlier .fzgxpool primer
-   fzgx_rodata_28). Retail .rodata 0x28 holds the u32->f64 conversion constant ahead of every
-   function that uses it (fn_10_6518 reads it at 0x28). The code that created it there is not in
-   the retail .text. Dead-stripped by the link (config/GFZE01/sel/strip_allow.txt). */
-static void sel_stripped_rodata_28(f64 *d, u32 i) {
-    *d = i;
+/* LOST CODE (docs/LOST_CODE.md): a helper shared with customize.c and profile.c is gone. Only its numbers are left.
+   WARNING: compiler-diff device, not original code. Layout stub for .rodata 0x4..0x30, which no function reads except
+   the u32->f64 bias at 0x28 (fn_10_6518). customize.c and profile.c start with the same run (there with 0.001 and
+   0.01), so the three files most likely shared a static helper, whose body the link dropped. No function of any module,
+   region or F-Zero AX (GFZJ8P Rev C) has this run. Dead-stripped here too (config/GFZE01/sel/strip_allow.txt). */
+static void sel_stripped_rodata_4(f32 *o, u32 *w, u32 i) {
+    static const u32 zero[1] = { 0 };
+
+    w[0] = zero[0];
+    o[0] = 320.0f;
+    o[1] = 240.0f;
+    o[2] = 0.00001f;
+    o[3] = 0.0001f;
+    o[4] = 0.5f;
+    o[5] = 480.0f;
+    o[6] = 2.0f;
+    o[7] = (f32)i;
 }
 /* fzgx:end _epilog */
 
@@ -3756,8 +3761,6 @@ void fn_10_3268(void) {
 /* fzgx:end fn_10_3268 */
 
 /* fzgx:begin fn_10_3350 */
-#pragma opt_unroll_loops off
-
 void fn_10_3350(void) {
 Global *g;
 s16 j;
@@ -3811,9 +3814,10 @@ fn_10_3B44();
 fn_10_3C14();
 fn_1_12F10C(lbl_10_bss_3C0 );
 for (i = 0; i < 4; i++) {
-(*(s32 (*)[4])&lbl_10_bss_51758)[i] = -1;
-lbl_10_bss_51768[i].a = -1;
-lbl_10_bss_51768[i].b = -1;
+lbl_10_bss_51758[i] = -1;
+for (j = 0; j < 2; j++) {
+lbl_10_bss_51768[i][j] = -1;
+}
 }
 {
 u32 table[5] = {0x80000000, 0x80000000, 0x40000000, 0x20000000, 0x20000000};
@@ -3896,7 +3900,6 @@ fn_1_FE004();
 fn_10_2324C();
 return;
 }
-#pragma opt_unroll_loops reset
 /* fzgx:end fn_10_3350 */
 
 /* fzgx:begin fn_10_3954 */
@@ -3927,7 +3930,7 @@ void fn_10_3954(void) {
 
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 1; j++) {
-            SEL->e[i].arr[j] = fn_1_151BE8(SEL->e[i].a, j);
+            SEL->e[i].arr[j] = fn_1_151BE8(SEL->e[i].a, PART_COLOR_FIRST + j);
         }
     }
 }
@@ -4427,23 +4430,17 @@ void fn_10_4A84(void) {
 /* fzgx:begin fn_10_4AE0 */
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
-#pragma opt_dead_assignments off
-
-u32 fn_10_4AE0(u32 arg0, u32 initial_count) {
+u32 fn_10_4AE0(u32 arg0, u32 arg1) {
     s16 v0;
     s64 *mask;
     s64 masks[4];
     s16 *slot;
     s16 i;
     s16 selected;
-    u32 arg1;
-    u8 *base;
-    u8 *p_lbl_10_bss_0;
-    base = (u8 *)&lbl_1_bss_8B3A0.unk_0;
+
     v0 = arg0;
-    p_lbl_10_bss_0 = (u8 *)&(*(u32 (*)[5])&lbl_10_bss_0);
-    arg1 = initial_count;
-    slot = (s16 *)(base + v0 * 32);
+    slot = &lbl_1_bss_8B3A0.unk_0;
+    slot += v0 * 16;
     selected = *(slot += 7);
     if (selected == -1) {
         if (lbl_1_bss_8B3A0.unk_94 & 0x40000000)
@@ -4495,8 +4492,6 @@ u32 fn_10_4AE0(u32 arg0, u32 initial_count) {
     }
     return arg1;
 }
-
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_10_4AE0 */
 
 /* fzgx:begin fn_10_4D78 */
@@ -5603,14 +5598,14 @@ void fn_10_75D4(void) {
         (*(fn_10_75D4_Entry (*)[9])&lbl_10_bss_3C0)[8].unk_5 = 0x31;
         fn_10_75D4_slots();
         for (k = 0; k < 3; k++) {
-            fn_10_75D4_fill(k, 0);
+            fn_10_75D4_fill(k, PART_COLOR_FIRST);
         }
     }
     if (gs->unk_94 & 0x40000000) {
         for (j = 0; j < 3; j++) {
             for (n = 0; n < 1; n++) {
                 (*(fn_10_75D4_Entry (*)[9])&lbl_10_bss_3C0)[8].unk_81A4[j].unk_4[n] =
-                    fn_1_151BE8((*(fn_10_75D4_Entry (*)[9])&lbl_10_bss_3C0)[8].unk_81A4[j].unk_0, (s16)(shift + n));
+                    fn_1_151BE8((*(fn_10_75D4_Entry (*)[9])&lbl_10_bss_3C0)[8].unk_81A4[j].unk_0, shift + n);
             }
         }
         fn_1_12F10C((*(fn_10_75D4_Entry (*)[9])&lbl_10_bss_3C0));

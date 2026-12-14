@@ -90,7 +90,7 @@ extern void OSReport(const char *, ...);
 extern u16 fn_1_48690(u32);
 extern s16 fn_1_3F0C8(void);
 extern u8 fn_1_86810(int);
-extern StoryVehicle *fn_1_86254(s32);
+extern StoryVehicle *fn_1_86254(int);
 extern StoryTime *fn_1_8627C(s32);
 extern s16 fn_1_E5568(s16);
 extern StoryEventObject *fn_1_E54A8(s16, s16);
@@ -132,13 +132,13 @@ extern void fn_1_86194(f32);
 extern int fn_1_24F10(void *,f32);
 extern void *fn_1_868C0(s8);
 extern void fn_1_8E448(void *,u32);
-extern u32 fn_1_864E8(s32);
+extern u32 fn_1_864E8(int);
 extern void fn_1_85F90(void *,void *,f32,f32,f32,f32);
 extern void fn_1_8B880(void);
 extern void *fn_1_214C4(void *,u32,f32);
 extern u32 fn_1_17920(void *,u32,f32);
 extern u8 *fn_1_14F04(void);
-extern void fn_1_207DC(void *,void *,f32);
+extern void fn_1_207DC(void *,f32,void *);
 extern void fn_1_25004(void *);
 extern void fn_1_8D988(void);
 extern void fn_1_8DAB4(void);
@@ -732,8 +732,6 @@ static inline void set_slot(u8 *a,u8 *b,u32 *c,s32 slot,u32 x,u32 y,u32 flags) {
 static inline void clear_object_flags(StoryEventObject *obj,u32 high,u32 low) {
     *(u64 *)&obj->flags138 &= ~(((u64)high << 32) | low);
 }
-/* WARNING: compiler-diff device, not original code (opt_dead_assignments off) */
-#pragma opt_dead_assignments off
 void fn_7_4FD0(StoryContext *arg0,StoryTrigger *arg1) {
     s32 i;
     s32 j;
@@ -1027,7 +1025,6 @@ for(i=first;i<=end;i++) {
         f32 y=arg1->unk_C;
         ActionCar *car;
         u32 flags;
-        u32 index;
         index=arg1->unk_4;
         car=(ActionCar *)fn_1_86254(index);
         fn_1_8627C(index);
@@ -1046,14 +1043,13 @@ for(i=first;i<=end;i++) {
         f32 result;
         ActionVec pos;
         void *entry;
-        u32 index;
         index=arg1->unk_4;
         car=(ActionCar *)fn_1_86254(index);
         fn_1_8627C(index);
         flags=fn_1_864E8(index);
         entry=fn_1_214C4(&result,0,x);
         fn_1_17920(entry,0,result);
-        fn_1_207DC((fn_1_14F04()+0x400),&pos,z);
+        fn_1_207DC((fn_1_14F04()+0x400),z,&pos);
         fn_1_85F90(car,entry,y,pos.x,pos.y,pos.z);
         fn_1_8B880();
         car->flags=flags|(car->flags&0x400);
@@ -1245,4 +1241,3 @@ for(i=first;i<=end;i++) {
     if(lbl_7_bss_198C) lbl_1_bss_6F23C&=~1;
 #endif
 }
-#pragma opt_dead_assignments reset

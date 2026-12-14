@@ -84,6 +84,7 @@ extern void fn_80060BDC(u32);
 extern u32 fn_80063F38(u32, u32);
 extern u32 fn_8006953C(u32);
 extern void fn_8006413C(void *);
+s16 fn_8005D258(SndHeader *arg0, SndNote *info, u8 slot, u8 count, f32 *out_db, s16 *out_level);
 void fn_8005DB68(s16 arg0, f32 arg1, s16 arg2, s16 *arg3, s16 *arg4);
 void fn_8005FBDC(u32 index);
 void fn_8005FCD8(u32 arg0);
@@ -326,7 +327,6 @@ static inline void StereoLevels(s16 arg0, f32 arg1, s16 arg2, s16 *arg3, s16 *ar
 }
 
 void fn_8005C7C0(u32 arg0) {
-    extern s32 fn_8005D258(SndHeader *, SndNote *, u8, u32, f32 *, s16 *);
     SndNote *info;
     s32 result;
     f32 vol;
@@ -364,7 +364,6 @@ void fn_8005C7C0(u32 arg0) {
 }
 
 void fn_8005C9D8(u32 arg0) {
-    extern s32 fn_8005D258(SndHeader *, SndNote *, u8, u32, f32 *, s16 *);
     SndNote *info;
     s32 result;
     f32 vol;
@@ -380,7 +379,6 @@ void fn_8005C9D8(u32 arg0) {
     info = lbl_801A6C80->voice[arg0].note;
     result = fn_8005D258(lbl_801A6C80->voice[arg0].hdr, info, lbl_801A6C80->voice[arg0].slot,
                          flags, &vol, &pan);
-    result = (s16)result;
     if (lbl_801A6C80->voice[arg0].link0 != 0xFF || lbl_801A6C80->voice[arg0].link1 != 0xFF) {
         v = info->pan;
         slot = lbl_801A6C80->voice[arg0].slot;

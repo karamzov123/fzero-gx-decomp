@@ -12,15 +12,13 @@ customize_clear_paint          # customize.c, inlined into fn_3_990C and fn_3_BA
 # Layout stubs of customize.c (marked compiler-diff devices): their code is stripped, their literals and
 # first accesses fix the retail .rodata and .bss order.
 customize_layout_rodata_0      # customize.c, .rodata 0x0..0x27
-customize_layout_emblem_source # customize.c, .bss place of lbl_3_bss_20840
 customize_layout_rodata_face   # customize.c, face/message literal order
 toolkit_layout_rodata_740      # toolkit.c, 0.0 (f64) at .rodata 0x740
 # toolkit_b.c: static helpers inlined at every call; their out-of-line bodies are stripped.
 fn_3_2AAF4_frame               # toolkit_b.c, inlined into fn_3_2AAF4
 toolkit_b_turn_light           # toolkit_b.c, inlined into fn_3_1EC2C and seven other scene setups
 toolkit_b_fade                 # toolkit_b.c, inlined into fn_3_2C290
-# emb_paste_editor.c: emb_paste_draw_confirm is inlined into fn_3_E6F8 (its out-of-line body is stripped); the
-# other two are layout stubs (marked compiler-diff devices) fixing the .bss order/base registers and .data order.
+# emb_paste_editor.c: emb_paste_draw_confirm is inlined into fn_3_E6F8 (its out-of-line body is stripped),
+# and emb_paste_copy_entry into fn_3_F984.
 emb_paste_draw_confirm         # emb_paste_editor.c, inlined into fn_3_E6F8
-emb_paste_layout_bss_order     # emb_paste_editor.c, .bss first-access order and anchor register order
-emb_paste_layout_data_file     # emb_paste_editor.c, "emb_paste_editor.c" literal ahead of the card row states
+emb_paste_copy_entry           # emb_paste_editor.c, inlined into fn_3_F984

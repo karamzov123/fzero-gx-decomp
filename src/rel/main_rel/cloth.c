@@ -4,6 +4,7 @@
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
+#include "game/pad.h"
 #include "game/vec3.h"
 #include "mathutil.h"
 #include "mathutil_vec_distance_sq.h"
@@ -311,7 +312,6 @@ break;
 }
 }
 
-#pragma opt_common_subs off
 void fn_1_1018BC(void) {
     fn_1_1018BC_State *st = (fn_1_1018BC_State *)&lbl_1_bss_85250;
     fn_1_1018BC_Camera *cam;
@@ -325,7 +325,7 @@ void fn_1_1018BC(void) {
     if (table == NULL) {
         return;
     }
-    if ((lbl_1_bss_D58.unk_8 & 1) || ((lbl_1_bss_D58.unk_8 >> 1) & 1)) {
+    if (PAD_BIT(lbl_1_bss_D58.unk_8, 0) || PAD_BIT(lbl_1_bss_D58.unk_8, 1)) {
         return;
     }
     model = table->unk_8[st->unk_4 * 2];
@@ -373,7 +373,6 @@ void fn_1_1018BC(void) {
         fn_1_57BBC(&v[0], &v[1]);
     }
 }
-#pragma opt_common_subs reset
 
 struct fn_1_101AE8_lbl_1_bss_85250 {
     u8 pad_0[0xC];
@@ -469,9 +468,9 @@ void fn_1_101BC4(u32 arg0) {
     f64 v3;
     f64 v5;
     u32 v6;
-    struct { u32 value; } v1;
+    u32 *count;
+    u32 v1;
     u32 v6_2;
-#define v1 v1.value
     u32 v7;
     u32 v8;
     u32 v11;
@@ -518,14 +517,14 @@ void fn_1_101BC4(u32 arg0) {
             fn_1_46B4(lbl_801A6410, v8, "cloth.c", 282);
             p_lbl_1_bss_85250->unk_20 = 0;
         }
-        v1 = (u32)fn_80077B64((struct Sig_fn_80077B64_fn_80077B64_Arg0 *)arg0);
+        count = fn_80077B64((struct Sig_fn_80077B64_fn_80077B64_Arg0 *)arg0);
         v2 = fn_80077B14( (struct Obj1024F8 *)((struct fn_1_101BC4_Sig_fn_80077B14_fn_80077B14_Arg0 *)arg0));
         p_lbl_1_bss_85250->unk_18 = (Obj_1_bss_85250_At18 *)
-            fn_1_4630(lbl_801A6410, *(u32 *)v1 * 68, "cloth.c", 287);
+            fn_1_4630(lbl_801A6410, *count * 68, "cloth.c", 287);
         v3 = 1e-07;
         v4 = 0;
         p_lbl_1_bss_85250->unk_1C = 0;
-        while (v4 < *(u32 *)v1) {
+        while (v4 < *count) {
             v10 = (u32)p_lbl_1_bss_85250->unk_18;
             v0 = p_lbl_1_bss_85250->unk_1C;
             v14 = -1;

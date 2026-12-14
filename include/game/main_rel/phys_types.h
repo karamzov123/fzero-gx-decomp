@@ -7,6 +7,7 @@
 #include "types.h"
 #include "game/vec3.h"
 #include "game/main_rel/car_types.h"
+#include "rel/main_rel/background_curve.h"
 
 /* One 0x1A8-byte entry of the six physics tables at lbl_1_bss_7AE88. Every phys.c view of it (the
  * collision, landing, hit and debug blocks) is this record; fields are named by offset. */
@@ -54,7 +55,7 @@ typedef struct PhysObj {
     u32 unk_154;
     u32 unk_158;
     s32 unk_15C;
-    s32 *unk_160;
+    BackgroundCurve *unk_160;
     Vec3 *unk_164;
     Vec3 *unk_168;
     Vec3 *unk_16C;

@@ -183,7 +183,7 @@ s32 fn_1_45E84(s32 index);
 s32 fn_1_45E98(const char *name, LoadSlot **out);
 int fn_1_46144(LoadSlot *archive, s32 locked, s32 named);
 void fn_1_464BC(ArcInfo *info, u32 index, char *name, u32 size);
-u32 fn_1_467F4(void);
+s32 fn_1_467F4(void);
 void fn_1_469BC(void);
 u32 fn_1_46A8C(u32 value);
 void fn_1_46EB4(u32 start, u32 end);
@@ -835,7 +835,7 @@ u32 fn_1_466B0(u32 arg0, s32 arg1) {
     struct { LoadSlot *value; } tab;
     u32 flags;
 
-    if ((s32)fn_1_467F4() != 0) {
+    if (fn_1_467F4() != 0) {
         fn_1_469BC();
     }
     result.value = -1;
@@ -866,7 +866,7 @@ u32 fn_1_466B0(u32 arg0, s32 arg1) {
     }
 }
 
-u32 fn_1_467F4(void) {
+s32 fn_1_467F4(void) {
     s32 value;
 
     fn_8000659C();
