@@ -37,7 +37,7 @@ rel/main_rel/camera.c:
 
 rel/main_rel/camera_b.c:
 	.text       start:0x00008B10 end:0x0000B724 align:4
-	.data       start:0x00003678 end:0x00003BD0 align:8
+	.data       start:0x00003678 end:0x00004068 align:8
 
 rel/main_rel/camera_c.c:
 	.text       start:0x0000B724 end:0x0000DA34 align:4
@@ -222,7 +222,8 @@ rel/main_rel/ranking_c.c:
 
 rel/main_rel/ranking_d.c:
 	.text       start:0x00159440 end:0x0015B70C align:4
-	.rodata     start:0x0000DA20 end:0x0000DAF8 align:8
+	.rodata     start:0x0000DA20 end:0x0000DD58 align:8
+	.data       start:0x0004C7D0 end:0x0004C930 align:8
 	.bss        start:0x0008F588 end:0x0008F8D0 align:8
 
 rel/main_rel/ranking_b.c:
@@ -251,7 +252,7 @@ rel/main_rel/cloth.c:
 
 rel/main_rel/reset.c:
 	.text       start:0x000D3214 end:0x000D358C align:4
-	.rodata     start:0x00006160 end:0x00006168 align:8
+	.rodata     start:0x00006158 end:0x00006168 align:8
 	.data       start:0x0003DBC0 end:0x0003DBD8 align:8
 	.bss        start:0x0007AD48 end:0x0007AD60 align:8
 
@@ -323,7 +324,7 @@ rel/main_rel/ghost.c:
 
 rel/main_rel/motasglist.c:
 	.text       start:0x00041518 end:0x0004247C align:4
-	.rodata     start:0x00000F40 end:0x00000F50 align:8
+	.rodata     start:0x00000F30 end:0x00000F50 align:8
 	.data       start:0x00006710 end:0x00006730 align:8
 
 rel/main_rel/bitmap.c:
@@ -642,14 +643,8 @@ rel/main_rel/data/lbl_1_rodata_8558.c:
 rel/main_rel/data/lbl_1_rodata_D5B8.c:
 	.rodata     start:0x0000D5B8 end:0x0000D920 align:8
 
-rel/main_rel/data/lbl_1_rodata_DAF8.c:
-	.rodata     start:0x0000DAF8 end:0x0000DD58 align:8
-
 rel/main_rel/data/lbl_1_rodata_188.c:
 	.rodata     start:0x00000200 end:0x00000400 align:8
-
-rel/main_rel/data/lbl_1_rodata_F30.c:
-	.rodata     start:0x00000F30 end:0x00000F40 align:8
 
 rel/main_rel/data/lbl_1_rodata_42E0.c:
 	.rodata     start:0x000042E0 end:0x00004820 align:8
@@ -677,9 +672,6 @@ rel/main_rel/prog_b.c:
 	.rodata     start:0x000049F8 end:0x00004A28 align:8
 	.bss        start:0x0006F608 end:0x0006F640 align:8
 
-rel/main_rel/data/lbl_1_rodata_6158.c:
-	.rodata     start:0x00006158 end:0x00006160 align:8
-
 rel/main_rel/data/lbl_1_rodata_4820.c:
 	.rodata     start:0x00004820 end:0x000048C8 align:8
 
@@ -690,9 +682,6 @@ rel/main_rel/ptclput.c:
 
 rel/main_rel/data/lbl_1_data_2CF8.c:
 	.data       start:0x00002CF8 end:0x000032A8 align:8
-
-rel/main_rel/data/lbl_1_data_3BD0.c:
-	.data       start:0x00003BD0 end:0x00004068 align:8
 
 rel/main_rel/data/lbl_1_data_67F0.c:
 	.data       start:0x000067F0 end:0x00019098 align:8
@@ -738,9 +727,6 @@ rel/main_rel/data/lbl_1_data_46300.c:
 
 rel/main_rel/data/lbl_1_data_46528.c:
 	.data       start:0x00046468 end:0x00049A18 align:8
-
-rel/main_rel/data/lbl_1_data_4C810.c:
-	.data       start:0x0004C7D0 end:0x0004C930 align:8
 
 rel/main_rel/driver.c:
 	.text       start:0x000A7294 end:0x000A8FA0 align:4
