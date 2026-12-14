@@ -88,7 +88,7 @@ fn_1_6B8A4_size  # effect_car.c, auto-inlined in fn_1_6B8A4 (out-of-line copy st
 custom_memcard_set_loaded  # custom_memcard.c, auto-inlined in fn_1_1317C4 and fn_1_1318D4 (out-of-line copy stripped)
 bg_cas_c_stripped_1  # bg_cas_c.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
 bg_cas_c_stripped_2  # bg_cas_c.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
-spline_d_stripped_0  # spline_d.c, WARNING: compiler-diff device. Stub for a debug dump retail stripped; creates the unread .data format strings 0x3E910..0x3E9B0 in retail order. Retail has no copy
+spline_print_shop_state  # spline_d.c, USA and PAL, no GX caller: debug print of the shop state, reconstructed from its format strings (.data 0x3E910..0x3E9B0). Retail has no copy
 update_mode  # live_camera.c, inlined two times in fn_1_EE44; its 9350.0f and 1800.0f pool before the 210.0 compare
 phys_vec_flip  # phys.c, inlined at the -1.0f sites of DDF80..E1A00; defined first because retail pools -1.0f at the TU start
 unit_sign  # phys.c, inlined in fn_1_DEDC4; defined first because retail pools its limits at the TU start
