@@ -1334,3 +1334,14 @@ if GX's own bytes ask for it.
   name_entry.c files), or uses rlwinm although the mask constant is in a register (coli.c `fn_1_1D0CC`). Each use
   needs a REVIEW NOTE. F-Zero AX has the same reload in its name entry code; that supports the macro but does not
   prove it.
+
+## Two levers found with F-Zero AX at hand (2026-12-13, lane d20a, GC/2.0 and GC/2.5)
+
+- A parameter that points to const lets the scheduler move its loads past volatile stores. font.c `fn_1_48D80` reads
+  `sprite->flags` after the last FIFO write in the source; retail has the load before the second one. With
+  `const T *sprite` that is what MWCC does. A const cast at the read, a const local copy, a const member and
+  `__restrict` do not do it.
+- A call through a function-pointer cast, `((T)fn_1_86254)(x)`, makes one more register candidate than the plain call,
+  and leaves no instruction. In a function with many long-lived locals that alone can change which local gets which
+  saved register (bg_win_c.c `fn_1_15C6C0`, 123 rows). Declare the function and call it plainly before anything else.
+  Do not keep a variable that two unrelated blocks share only because a pragma needed it.
