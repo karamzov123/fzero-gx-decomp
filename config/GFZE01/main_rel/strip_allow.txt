@@ -68,7 +68,9 @@ cpu_line_scan  # enemy_ctrl.c: out-of-line copy of an auto-inlined static helper
 cpu_outside_ranges  # enemy_ctrl.c: out-of-line copy of an auto-inlined static helper (-inline auto emits it; nothing calls it)
 cpu_deal_slots  # enemy_ctrl.c: out-of-line copy of an auto-inlined static helper (-inline auto emits it; nothing calls it)
 prolog_stripped_file_name  # _prolog.c, WARNING: compiler-diff device. Dead function that places "main.c" at .data 0x418. Retail has no copy
-bg_aur_stripped  # bg_aur.c, WARNING: compiler-diff device. Stub for code retail stripped; holds the 22 unread literals of .rodata 0xCFC8..0xD028. Retail has no copy
+bg_aur_motes_start  # bg_aur.c, no GX caller: draws and moves ten motes, reconstructed from its .rodata and the same three functions of spline_b.c and bg_cas_d.c. Retail has no copy
+bg_aur_motes_update  # bg_aur.c, as bg_aur_motes_start
+bg_aur_motes_draw  # bg_aur.c, as bg_aur_motes_start
 effect_car_stripped_0  # effect_car.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
 effect_car_stripped_1  # effect_car.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
 effect_car_stripped_2  # effect_car.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
