@@ -64,17 +64,6 @@ typedef struct {
 #endif
 extern Obj_1_bss_25BA0 lbl_1_bss_25BA0;
 
-// lbl_1_data_2B0D4: .data size 0x70, 6 refs from sel_static_disp.c
-#ifndef FZGX_TYPEDEF_Obj_1_data_2B0D4
-#define FZGX_TYPEDEF_Obj_1_data_2B0D4
-typedef struct {
-    u8 pad_0[0xA];
-    s16 unk_A;  // 1 loads, 0 stores
-    u8 pad_C[0x64];
-} Obj_1_data_2B0D4;
-#endif
-extern Obj_1_data_2B0D4 lbl_1_data_2B0D4;
-
 // lbl_1_data_419E0: .data size 0x12, 6 refs from sel_static_disp.c (own data block)
 extern u8 lbl_1_data_419E0[0x12];
 

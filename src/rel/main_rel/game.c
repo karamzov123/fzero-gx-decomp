@@ -1,3 +1,4 @@
+#include "rel/main_rel/course_background.h"
 #include "types.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
@@ -1823,13 +1824,6 @@ typedef struct {
     u16 unk_258;  // 2 loads, 0 stores
     u8 pad_25A[0x5106];
 } Obj_1_bss_7F0C0;
-
-/* fn_1_30054 */
-typedef struct {
-    u8 pad_0[0xA];
-    s16 unk_A;  // 1 loads, 0 stores
-    u8 pad_C[0x64];
-} Obj_1_data_2B0D4;
 
 /* fn_1_30054 */
 typedef struct {
@@ -5335,7 +5329,6 @@ extern u8 lbl_1_data_1A2B4[];
 extern u8 lbl_1_data_1EA28[12];
 extern void *lbl_1_data_2A8D8[21];
 extern void *lbl_1_data_2A92C[21];
-extern u8 lbl_1_data_2B0D4[0x70];
 extern u8 lbl_1_data_2B60[4],lbl_1_bss_D70[8];
 extern char *lbl_1_data_2BD54[][6];
 extern const u32 lbl_1_rodata_0[];
@@ -5668,7 +5661,6 @@ typedef struct {
 extern Obj_1_bss_7EFD8 lbl_1_bss_7EFD8;
 extern u32 lbl_1_bss_7F04C;
 extern Obj_1_bss_D58 lbl_1_bss_D58;
-extern u8 lbl_1_data_2B144[0x18];
 extern u32 lbl_1_data_3D544[4];
 
 extern u8 lbl_1_data_644B;

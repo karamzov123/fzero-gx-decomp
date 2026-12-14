@@ -1,3 +1,4 @@
+#include "rel/main_rel/course_background.h"
 #include "types.h"
 #include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/globals.h"

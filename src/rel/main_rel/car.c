@@ -1,3 +1,4 @@
+#include "rel/main_rel/course_background.h"
 #include "types.h"
 #include "rel/main_rel/archive_load.h"
 #include "version.h"
@@ -4256,7 +4257,6 @@ extern struct fn_1_900C4_lbl_1_data_27920 lbl_1_data_27920;
 extern u32 lbl_1_data_27924;
 extern u8 lbl_1_data_27C00[];
 extern BurnerColorDef **lbl_1_data_2A8D8[];
-extern u8 lbl_1_data_2B0D4[];
 extern u8 lbl_1_data_34348[12];
 extern const f32 lbl_1_rodata_33A8;
 extern const f32 lbl_1_rodata_33AC;

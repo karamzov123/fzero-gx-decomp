@@ -1,3 +1,4 @@
+#include "rel/main_rel/course_background.h"
 #include "types.h"
 #include "version.h"
 #include "dolphin/gx.h"
@@ -14,8 +15,6 @@ extern u8 lbl_1_bss_8B3A0[0x9f];
 extern void fn_1_A2D84(void *);
 extern void fn_1_14BCBC(void *, u8);
 extern u8 lbl_1_bss_8E51D;
-extern u8 lbl_1_data_2B0D4[];
-extern u8 lbl_1_data_2B144[];
 extern s16 fn_1_12EF24(s16, s16);
 extern s32 fn_1_F89E4(u8);
 extern void fn_1_14A1AC(u8);

@@ -68057,6 +68057,10 @@
     "align": 8,
     "declarations": [
       {
+        "declaration": "const s16 lbl_1_rodata_8558[42]",
+        "path": "include/rel/main_rel/machine_display.h"
+      },
+      {
         "declaration": "u8 lbl_1_rodata_8558[84]",
         "path": "src/rel/main_rel/sel_static_disp.c"
       },
@@ -68093,7 +68097,7 @@
         "path": "src/rel/sel/sel.c"
       }
     ],
-    "definition": "const u8 lbl_1_rodata_8558[84]",
+    "definition": "const s16 lbl_1_rodata_8558[42]",
     "method": "typed-data",
     "module": "main_rel",
     "references": [
@@ -68115,6 +68119,10 @@
     "align": 4,
     "declarations": [
       {
+        "declaration": "const u32 lbl_1_rodata_85AC[15]",
+        "path": "include/rel/main_rel/machine_display.h"
+      },
+      {
         "declaration": "u8 lbl_1_rodata_85AC[60]",
         "path": "src/rel/main_rel/burner.c"
       },
@@ -68131,7 +68139,7 @@
         "path": "src/rel/main_rel/burner.c"
       }
     ],
-    "definition": "const u8 lbl_1_rodata_85AC[60]",
+    "definition": "const u32 lbl_1_rodata_85AC[15]",
     "method": "typed-data",
     "module": "main_rel",
     "references": [

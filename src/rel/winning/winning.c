@@ -1,3 +1,4 @@
+#include "rel/main_rel/course_background.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "font.h"
@@ -276,7 +277,6 @@ extern void (*lbl_1_bss_7168C)(void);
 extern u32 lbl_1_data_20B14[];
 extern u8 lbl_1_data_28060[];
 extern StageData lbl_1_data_2A7E0;
-extern u8 lbl_1_data_2B0D4[];
 extern char *lbl_1_data_2BD54[][6];
 extern const FontDrawPacket lbl_1_rodata_26F8;
 

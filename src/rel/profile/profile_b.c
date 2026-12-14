@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file, though it computes a + b * c throughout. */
 #include "types.h"
+#include "rel/main_rel/machine_display.h"
 #include "version.h"
 #include "font.h"
 #include "font_color.h"
@@ -36,7 +37,6 @@ extern ProfileBiographyBuffer lbl_16_bss_B0B8;
 extern ProfileRect lbl_16_bss_860C0;
 
 extern const FontDrawPacket lbl_1_rodata_26F8;
-extern s16 lbl_1_rodata_8558[];
 extern char *lbl_1_data_212A8[];
 extern char *lbl_1_data_21078[];
 extern MachineParameterRecord lbl_1_data_28060[];

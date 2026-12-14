@@ -1,3 +1,4 @@
+#include "rel/main_rel/course_background.h"
 #include "rel/main_rel/machine_display.h"
 #include "rel/main_rel/car_name.h"
 #include "types.h"
@@ -568,8 +569,6 @@ extern const f32 lbl_1_rodata_8E88;
 extern int fn_1_8623C(void);
 extern u32 fn_1_53FE4(FontDrawPacket *, u32);
 extern void fn_1_4CE48(f32 limit, const char *text);
-extern u32 lbl_1_rodata_9194[10];
-extern u8 lbl_1_rodata_85AC[60];
 extern const f32 lbl_1_rodata_91BC;
 extern const f32 lbl_1_rodata_8D7C;
 extern const f32 lbl_1_rodata_8E9C;
@@ -593,7 +592,6 @@ extern f32 lbl_1_rodata_8A3C;
 extern f32 lbl_1_rodata_8A40;
 extern f32 lbl_1_rodata_8A44;
 extern s32 lbl_1_rodata_8A34;
-extern u8 lbl_1_rodata_8558[84];
 extern s32 fn_1_13B548(s32 arg0, s32 arg1, s32 arg2, u8 arg3);
 extern const f32 lbl_1_rodata_882C;
 extern const f32 lbl_1_rodata_8830;
@@ -873,15 +871,6 @@ void fn_1_133DBC(void* arg0) {
 void fn_1_133DE0(void* arg0) {
     fn_1_133E04( (s32)(void*)(arg0), 1);
 }
-
-
-
-#pragma section code_type ".fzgxpool"
-/* primes the TU conversion constants in retail order (signed before unsigned) */
-f32 fzgx_pool_conversions(s32 a, u32 b) {
-    return (f32)a + b;
-}
-#pragma section code_type ".text"
 
 #pragma pool_data off
 void fn_1_133E04(s32 arg0, s32 arg1) {
@@ -2774,7 +2763,7 @@ void fn_1_139D60(StaticDispObj *self) {
 
     ((f32 *)((u8 *)values - 4))[2] = lbl_1_rodata_8BA4;
     if (offset < 0x29) {
-        offset = ((s16 *)lbl_1_rodata_8558)[offset] + 0xf0;
+        offset = lbl_1_rodata_8558[offset] + 0xf0;
     } else {
         offset = 0xf0;
     }
@@ -4055,7 +4044,7 @@ void fn_1_13C5EC(u8 arg0) {
         if (lbl_1_bss_8B3A0.unk_8C == 0) {
             idx = lbl_1_bss_8B3A0.unk_90;
         }
-        icon = (((u8 *)&lbl_1_data_2B144))[(((u8 *)&lbl_1_data_2B0D4))[idx]];
+        icon = lbl_1_data_2B144[lbl_1_data_2B0D4[idx]];
 
         packet = *(FontDrawPacket *)lbl_1_rodata_26F8;
         packet.x = y;
@@ -5731,9 +5720,7 @@ void fn_1_140EE8(u8 arg0, int arg1, int arg2) {
         index = arg0 - 0x24;
         obj.image = choices[index < 0 ? 0 : index > 9 ? 9 : index];
     } else {
-        obj.image = ((u32 *)lbl_1_rodata_85AC)[
-            (*(u8 (*)[24])&lbl_1_data_2B144)[((u8 *)&lbl_1_data_2B0D4)[arg0]]
-        ];
+        obj.image = lbl_1_rodata_85AC[lbl_1_data_2B144[lbl_1_data_2B0D4[arg0]]];
     }
     obj.x = lbl_1_rodata_8658;
     obj.y = lbl_1_rodata_8BA8;
@@ -5863,7 +5850,7 @@ void fn_1_141614(s16 arg0) {
     fn_1_4966C(lbl_1_rodata_8638, lbl_1_rodata_861C);
     fn_1_496FC(lbl_1_rodata_8658, lbl_1_rodata_920C);
     fn_1_4A0D8( (*(void**)(lbl_1_data_2AA24 +
-            4 * ((u8*)&lbl_1_data_2B0D4)[(s16)arg0])));
+            4 * lbl_1_data_2B0D4[(s16)arg0])));
 
     fn_1_49410();
     fn_1_49738(fn_1_5233C);
@@ -6064,7 +6051,7 @@ void fn_1_141C10(u8 arg0) {
     if ((lbl_1_bss_9F8[lbl_1_bss_8B3A0.unk_9E].pressed.buttons >> 4) & 1) {
         lbl_1_bss_8E424 = lbl_801A66A0;
     }
-    table = (u8 *)&lbl_1_data_2B0D4;
+    table = lbl_1_data_2B0D4;
     idx = arg0;
     if (table[idx] == 1 || table[idx] == 17) {
         if (fn_1_F8CF0(0)) {

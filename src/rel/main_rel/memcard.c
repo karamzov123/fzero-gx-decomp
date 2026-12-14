@@ -20,6 +20,7 @@
 #define lbl_1_data_3D108 hdr_data_3D108
 #define lbl_1_data_3D11C hdr_data_3D11C
 #define lbl_1_data_3D124 hdr_data_3D124
+#include "rel/main_rel/course_background.h"
 #include "rel/main_rel/machine_display.h"
 #include "types.h"
 #include "version.h"
@@ -3185,7 +3186,6 @@ extern u32 lbl_1_bss_71670;
 extern u8 lbl_1_bss_8CA28;
 extern fn_1_A948C_Font lbl_1_data_1AEA8[];
 extern void *lbl_1_data_2AA24[];
-extern u8 lbl_1_data_2B0D4[];
 extern u32 lbl_1_rodata_26F8;
 extern f32 lbl_1_rodata_3508[];
 extern f32 lbl_1_rodata_3518[6];

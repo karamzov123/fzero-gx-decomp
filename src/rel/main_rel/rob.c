@@ -4693,7 +4693,6 @@ extern char lbl_1_data_206D8[];
 extern char lbl_1_data_20700[17];
 extern char lbl_1_data_20894[];
 extern BurnerColorDef **lbl_1_data_2A8D8[];
-extern u8 lbl_1_data_2B0D4[];
 extern u8 lbl_1_data_34348[12];
 extern const f32 lbl_1_rodata_33A8;
 extern const f32 lbl_1_rodata_33AC;

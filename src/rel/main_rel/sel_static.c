@@ -1,3 +1,4 @@
+#include "rel/main_rel/course_background.h"
 #include "types.h"
 #include "rel/main_rel/task.h"
 #include "ppc_intrinsics.h"
@@ -188,7 +189,6 @@ extern void fn_1_934CC(void *arg0, void *arg1, void *arg2);
 extern u8 lbl_1_bss_8B5CC[32];
 extern u8 fn_1_12E424(void *arg0, u8 *arg1);
 extern int fn_1_12E468(struct fn_1_12E468_Arg0 *, void *);
-extern u8 lbl_1_data_2B0D4[112];
 extern u8 fn_1_F8CF0(s32 shift);
 
 /* MWCC lays out these .bss objects in reverse definition order. */

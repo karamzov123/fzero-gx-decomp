@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
+#include "rel/main_rel/course_background.h"
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "game/pad.h"
@@ -2329,7 +2330,7 @@ fn_1_E1E9C_PhysEntry *entry;
 s16 j;
 state = ((fn_1_E1E9C_Obj_1_data_2A7E0 *)&lbl_1_data_2A7E0)->unk_3C;
 if ((obj->unk_138 & 0x2000000ULL) != 0) {
-switch ((((u8 *)&lbl_1_data_2B0D4))[fn_1_7B054()]) {
+switch (lbl_1_data_2B0D4[fn_1_7B054()]) {
 case 1:
 switch (obj->unk_A) {
 case 1:
@@ -2924,7 +2925,7 @@ void fn_1_E3324(void) {
     struct { u8 *value; } name;
     s16 j;
 
-    switch (lbl_1_data_2B0D4.pad_0[(s16)fn_1_7B054()]) {
+    switch (lbl_1_data_2B0D4[(s16)fn_1_7B054()]) {
     case 13:
         lbl_1_bss_7AEAC = fn_1_FB0A8()->unk_A;
         break;
@@ -2949,7 +2950,7 @@ void fn_1_E3324(void) {
     fn_1_E2DCC();
     fn_1_E3324_loop2();
     fn_1_E2AE8();
-    switch (lbl_1_data_2B0D4.pad_0[(s16)fn_1_7B054()]) {
+    switch (lbl_1_data_2B0D4[(s16)fn_1_7B054()]) {
     case 13:
         for (i = 0; i < fn_1_E5430(4); i++) {
             fn_1_E5930(fn_1_E54A8(4, i), 3);
@@ -3054,7 +3055,7 @@ void fn_1_E3778(void) {
     fn_1_E2DCC();
     fn_1_E3778_loop2();
     fn_1_E2AE8();
-    switch (lbl_1_data_2B0D4.pad_0[(s16)fn_1_7B054()]) {
+    switch (lbl_1_data_2B0D4[(s16)fn_1_7B054()]) {
     case 13:
         for (j = 0; j < fn_1_E5430(4); j++) {
             fn_1_E5930(fn_1_E54A8(4, j), 3);
