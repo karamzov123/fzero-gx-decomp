@@ -5837,23 +5837,14 @@ void fn_1_10A6A0(fn_1_10A6A0_Object *self)
 
 /* VIEWS */
 void fn_1_10A8D0(Graph_10A8D0 *g) {
-
-    /* WARNING: compiler-diff device, not original code: the six one-member struct locals
-     * (offset, crossIndex, pairA, b, inner, edgeOffset). With plain locals and indexing 80 rows
-     * differ. */
-    struct { u32 value; } offset;
     u32 k;
-    struct { u32 value; } crossIndex;
+    Node_10A8D0 *b;
     Node_10A8D0 *c;
     u32 j;
-    u32 i;
-    struct { Node_10A8D0 *value; } pairA;
-    Node_10A8D0 *a;
-    struct { Node_10A8D0 *value; } b;
-    Node_10A8D0 *p;
     u32 half;
-    struct { u32 value; } inner;
-    struct { u32 value; } edgeOffset;
+    u32 i;
+    Node_10A8D0 *a;
+    Node_10A8D0 *p;
 
     if (g == NULL) {
         return;
@@ -5872,43 +5863,31 @@ void fn_1_10A8D0(Graph_10A8D0 *g) {
     }
 
     /* flagged nodes first */
-    i = 0;
-    a = g->nodes;
-    offset.value = i;
-    for (; i < g->nodeCount; offset.value += sizeof(Node_10A8D0), i++, a++) {
-        b.value = (Node_10A8D0 *)((u8 *)g->nodes + offset.value) + 1;
-        for (j = i + 1; j < g->nodeCount; j++, b.value++) {
-            if ((a->flag & 1) && !(b.value->flag & 1)) {
-                fn_1_128884((void *)a, (void *)b.value, sizeof(Node_10A8D0));
+    for (i = 0, a = g->nodes; i < g->nodeCount; i++, a++) {
+        for (j = i + 1, p = &g->nodes[i] + 1; j < g->nodeCount; j++, p++) {
+            if ((a->flag & 1) && !(p->flag & 1)) {
+                fn_1_128884((void *)a, (void *)p, sizeof(Node_10A8D0));
             }
         }
     }
 
     /* within a flag group, by keyB descending */
-    i = 0;
-    a = g->nodes;
-    offset.value = i;
-    for (; i < g->nodeCount; offset.value += sizeof(Node_10A8D0), i++, a++) {
-        b.value = (Node_10A8D0 *)((u8 *)g->nodes + offset.value) + 1;
-        for (j = i + 1; j < g->nodeCount; j++, b.value++) {
-            if (a->flag == b.value->flag && a->keyB > b.value->keyB) {
-                fn_1_128884((void *)a, (void *)b.value, sizeof(Node_10A8D0));
+    for (i = 0, a = g->nodes; i < g->nodeCount; i++, a++) {
+        for (j = i + 1, b = &g->nodes[i] + 1; j < g->nodeCount; j++, b++) {
+            if (a->flag == b->flag && a->keyB > b->keyB) {
+                fn_1_128884((void *)a, (void *)b, sizeof(Node_10A8D0));
             }
         }
     }
 
     /* then by keyA, direction depending on the sign of keyB */
-    i = 0;
-    a = g->nodes;
-    offset.value = i;
-    for (; i < g->nodeCount; offset.value += sizeof(Node_10A8D0), i++, a++) {
-        b.value = (Node_10A8D0 *)((u8 *)g->nodes + offset.value) + 1;
-        for (j = i + 1; j < g->nodeCount; j++, b.value++) {
-            if (a->flag == b.value->flag) {
-                if (a->keyA < b.value->keyA && a->keyB > 0.0f && b.value->keyB > 0.0f) {
-                    fn_1_128884((void *)a, (void *)b.value, sizeof(Node_10A8D0));
-                } else if (a->keyA > b.value->keyA && a->keyB < 0.0f && b.value->keyB < 0.0f) {
-                    fn_1_128884((void *)a, (void *)b.value, sizeof(Node_10A8D0));
+    for (i = 0, a = g->nodes; i < g->nodeCount; i++, a++) {
+        for (j = i + 1, b = &g->nodes[i] + 1; j < g->nodeCount; j++, b++) {
+            if (a->flag == b->flag) {
+                if (a->keyA < b->keyA && a->keyB > 0.0f && b->keyB > 0.0f) {
+                    fn_1_128884((void *)a, (void *)b, sizeof(Node_10A8D0));
+                } else if (a->keyA > b->keyA && a->keyB < 0.0f && b->keyB < 0.0f) {
+                    fn_1_128884((void *)a, (void *)b, sizeof(Node_10A8D0));
                 }
             }
         }
@@ -5916,51 +5895,45 @@ void fn_1_10A8D0(Graph_10A8D0 *g) {
 
     /* edges inside each half plus the ones joining the halves */
     half = g->nodeCount / 2;
-    inner.value = (half - 1) * 2;
-    g->edgeCount = inner.value + half;
+    k = (half - 1) * 2;
+    g->edgeCount = k + half;
     g->edges = fn_1_4630(lbl_801A6410, g->edgeCount * sizeof(Edge_10A8D0), "accessory.c", 0x8e1);
 
-    i = 0;
-    edgeOffset.value = i;
-    k = 0;
-    a = g->nodes;
-    for (; i < g->nodeCount - 1; i++, a++) {
+    for (i = 0, k = 0, a = g->nodes; i < g->nodeCount - 1; i++, a++) {
         if (a->flag == a[1].flag) {
-            ((Edge_10A8D0 *)((u8 *)g->edges + edgeOffset.value))->a = a;
-            ((Edge_10A8D0 *)((u8 *)g->edges + edgeOffset.value))->b = a + 1;
-            ((Edge_10A8D0 *)((u8 *)g->edges + edgeOffset.value))->weight = fn_1_1289BC((void *)a, (void *)(a + 1));
-            edgeOffset.value += sizeof(Edge_10A8D0);
+            g->edges[k].a = a;
+            g->edges[k].b = a + 1;
+            g->edges[k].weight = fn_1_1289BC((void *)a, (void *)(a + 1));
             k++;
         }
     }
 
-    pairA.value = g->nodes;
-    p = pairA.value;
+    a = g->nodes;
+    b = a;
     for (i = 0; i < g->nodeCount; i++) {
-        if (p->flag != p[1].flag) {
-            c = p + 1;
+        if (b->flag != b[1].flag) {
+            c = b + 1;
             break;
         }
-        p++;
+        b++;
     }
 
-    inner.value = k * sizeof(Edge_10A8D0);
-    for (crossIndex.value = 0; crossIndex.value < g->nodeCount; crossIndex.value++, pairA.value++, c++) {
-        ((Edge_10A8D0 *)((u8 *)g->edges + inner.value))->a = pairA.value;
-        ((Edge_10A8D0 *)((u8 *)g->edges + inner.value))->b = c;
-        ((Edge_10A8D0 *)((u8 *)g->edges + inner.value))->weight = fn_1_1289BC((void *)pairA.value, (void *)c);
-        inner.value += sizeof(Edge_10A8D0);
-        if (pairA.value->flag != pairA.value[1].flag) {
+    for (i = 0; i < g->nodeCount; i++, a++, c++) {
+        g->edges[k].a = a;
+        g->edges[k].b = c;
+        g->edges[k].weight = fn_1_1289BC((void *)a, (void *)c);
+        k++;
+        if (a->flag != a[1].flag) {
             break;
         }
     }
 
-    p = &g->nodes[g->nodeCount / 2];
-    for (i = g->nodeCount / 2; i < g->nodeCount; i++, p++) {
+    a = &g->nodes[g->nodeCount / 2];
+    for (i = g->nodeCount / 2; i < g->nodeCount; i++, a++) {
         half = g->nodeCount / 2;
-        p->value = -1.0 * PPC_FABS(lbl_8006D188((s16)(((i - half) << 15) / half + 0x4000)));
-        p->value *= 0.75f;
-        p->value -= 0.25f;
+        a->value = -1.0 * PPC_FABS(lbl_8006D188((s16)(((i - half) << 15) / half + 0x4000)));
+        a->value *= 0.75f;
+        a->value -= 0.25f;
     }
 }
 
