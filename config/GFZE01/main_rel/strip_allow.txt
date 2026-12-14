@@ -30,10 +30,10 @@ stcoli_slide  # coli_b.c, inlined in fn_1_266A8
 stcoli_fallback_axis  # coli_b.c, inlined in fn_1_290E8
 stcoli_align_to_ground  # coli_b.c, inlined in fn_1_290E8
 font_advance  # font.c, plain static helper inlined at every call in fn_1_4A0D8
-get_tex_id  # font.c, placeholder for a stripped retail function (its trace: .data 1C39C error string)
+get_tex_id  # font.c, no retail caller: reconstructed from its own error string (.data 1C39C)
 font_clip_reset  # font.c, inlined in fn_1_4C16C, fn_1_4D0A0 and fn_1_4D494
 font_set_saved  # font.c, inlined in fn_1_4DC20 and fn_1_4DC6C
-font_test  # font.c, placeholder for a stripped retail function (its traces: .rodata 26E8..26F4, .data "%s" "It's Font\nTest.")
+font_test  # font.c, no retail caller: reconstructed from its strings ("%s", "It's Font\nTest.") and .rodata 26E8..26F4
 SprBufChg  # not GFZP01: sprite.c, only called in PAL (profile.c); its assert string is in the .data of all regions
 SprBufUnChg  # not GFZP01: sprite.c, the other half of SprBufChg
 sprite_scale_80_60  # sprite.c, placeholder for a stripped retail function (its trace: .rodata 283C/2840 80.0f 60.0f)

@@ -1888,8 +1888,9 @@ u32 fn_1_49F08(u32 c, FontState *state, const FontInfo *font) {
     return adv;
 }
 
-/* WARNING: compiler-diff device, not original code. Stripped placeholder for literal order; a bulk explicit-data replacement failed the retail hash. */
-/* Named by its error string (.data 1C39C); the search is the glyph lookup fn_1_4A0D8 open-codes. */
+/* REVIEW NOTE: this function is reconstructed. Nothing calls it and the linker strips it (strip_allow.txt).
+ * Evidence: its error string (.data 1C39C) names it and prints the character that was not found.
+ * Inferred: the body, which is the glyph lookup that fn_1_4A0D8 open-codes. */
 static s32 get_tex_id(FontInfo *font, u16 ch) {
     s32 i;
     u16 *code;
@@ -3784,8 +3785,10 @@ u32 fn_1_4DCB8(u32 value) {
 }
 
 #if VERSION != VERSION_JPN /* GFZJ01 has no font_test traces in .rodata/.data */
-/* WARNING: compiler-diff device, not original code. Stripped placeholder for literal order; a bulk explicit-data replacement failed the retail hash. */
-/* Its traces: .rodata 26E8 (a magenta FontColor) 240.0f 0.09f 0.095f and .data "%s" "It's Font\nTest." */
+/* REVIEW NOTE: this function is reconstructed. Nothing calls it and the linker strips it (strip_allow.txt).
+ * Evidence: retail keeps a magenta FontColor, 240.0f, 0.09f and 0.095f (.rodata 26E8) and the test text (.data "%s",
+ * "It's Font\nTest."; PAL has the accented letters, plain and after a 0x86 byte, instead).
+ * Inferred: the name, and which font call takes which number. */
 #if VERSION == VERSION_PAL
 static void font_test(void) {
     static const FontColor color = {0xFF, 0x00, 0xFF, 0xFF};
