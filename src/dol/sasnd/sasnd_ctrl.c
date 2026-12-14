@@ -11,7 +11,7 @@ extern void fn_8005C9D8(u32);
 #if VERSION == VERSION_PAL
 extern void fn_8005E128(u32);
 #endif
-extern void fn_8005DCEC(u16 *, u32);
+extern void fn_8005DCEC(u16 *, u8);
 extern void fn_8005FBDC(u32);
 extern void fn_8005FCD8(u32);
 extern void fn_80060BDC(u32);
@@ -216,9 +216,7 @@ void fn_800643F4(u32 cmd) {
     u32 i;
     u32 slot;
     u32 flags;
-    /* WARNING: compiler-diff device, not original code: copy carriers lab_t1/lab_t1_ keep ch in one callee-saved web; passing ch directly with fn_8005DCEC's real (u16 *, u8) prototype is 2 diff lines (first call: retail addi r3,r3,8 before mr r4,r26) */
-    u8 lab_t1;
-    s16 lab_t1_;
+    u16 *layer; /* REVIEW NOTE: inferred local; with the expression as the argument the first call swaps two instructions */
 
     command = cmd;
     flags = lbl_801A6C80->command;
@@ -236,15 +234,14 @@ void fn_800643F4(u32 cmd) {
         case 0x9000: {
             chOffset = ((u8)ch) << 5;
             if ((*(u8 *)((u8 *)lbl_801A6C80 + chOffset + 0x589) & 0x80) && (*(u8 **)((u8 *)lbl_801A6C80 + chOffset + 0x5A4)) != NULL) {
-                lab_t1 = ch;
-                lab_t1_ = lab_t1;
-                fn_8005DCEC(&(*(u16 **)((u8 *)lbl_801A6C80 + chOffset + 0x5A4))[4], lab_t1 | lab_t1_);
-                lab_t1 = ch;
-                fn_8005DCEC(&(*(u16 **)((u8 *)lbl_801A6C80 + chOffset + 0x5A4))[5], lab_t1);
-                lab_t1 = ch;
-                fn_8005DCEC(&(*(u16 **)((u8 *)lbl_801A6C80 + chOffset + 0x5A4))[6], lab_t1);
-                lab_t1 = ch;
-                fn_8005DCEC(&(*(u16 **)((u8 *)lbl_801A6C80 + chOffset + 0x5A4))[7], lab_t1);
+                layer = &(*(u16 **)((u8 *)lbl_801A6C80 + chOffset + 0x5A4))[4];
+                fn_8005DCEC(layer, ch);
+                layer = &(*(u16 **)((u8 *)lbl_801A6C80 + chOffset + 0x5A4))[5];
+                fn_8005DCEC(layer, ch);
+                layer = &(*(u16 **)((u8 *)lbl_801A6C80 + chOffset + 0x5A4))[6];
+                fn_8005DCEC(layer, ch);
+                layer = &(*(u16 **)((u8 *)lbl_801A6C80 + chOffset + 0x5A4))[7];
+                fn_8005DCEC(layer, ch);
             }
             break;
         }
