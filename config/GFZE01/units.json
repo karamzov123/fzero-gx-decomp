@@ -17369,7 +17369,7 @@
       "-use_lmw_stmw",
       "on",
       "-inline",
-      "auto,deferred"
+      "on,noauto,deferred"
     ],
     "collapsed": true,
     "source": "rel/movie_module/sfd_mps.c",

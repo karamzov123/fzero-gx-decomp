@@ -135,7 +135,7 @@ int fn_12_26664(SfdHandle *handle) {
     return fn_12_26534(handle);
 }
 
-static int sfmps_GetRead(SfdHandle *handle, const u8 **data, int *size, int *readable) {
+static inline int sfmps_GetRead(SfdHandle *handle, const u8 **data, int *size, int *readable) {
     SfdBufferTransfer transfer;
     int result;
 
@@ -149,7 +149,7 @@ static int sfmps_GetRead(SfdHandle *handle, const u8 **data, int *size, int *rea
     return 0;
 }
 
-static int sfmps_AddRead(SfdHandle *handle, int size) {
+static inline int sfmps_AddRead(SfdHandle *handle, int size) {
     int read_result;
     int result;
 
@@ -167,7 +167,7 @@ void fn_12_252A0(SfdHandle *handle);
 /* REVIEW NOTE: the untyped handle is inferred. Retail keeps one more copy of the handle in this loop than
  * a typed parameter gives (48 words of fn_12_26534 have other registers). The matched CC0 source of the
  * 2005 version of this function (Shadow the Hedgehog, SfdMpsReadAll) needs the same. */
-static int sfmps_ReadAll(void *object) {
+static inline int sfmps_ReadAll(void *object) {
     int result;
     int size;
     const u8 *data;
@@ -199,9 +199,6 @@ static int sfmps_ReadAll(void *object) {
     return result;
 }
 
-/* WARNING: compiler-diff device, not original code: retail calls this function; without the pragma
- * -inline auto expands it in fn_12_26664 (76 words). */
-#pragma dont_inline on
 /* sfmps_ExecServerSub */
 int fn_12_26534(SfdHandle *handle) {
     int result;
@@ -219,9 +216,8 @@ int fn_12_26534(SfdHandle *handle) {
     return result;
 }
 
-#pragma dont_inline reset
 
-static SfdSeeSystem *sfmps_GetSeekSystem(SfdHandle *handle) {
+static inline SfdSeeSystem *sfmps_GetSeekSystem(SfdHandle *handle) {
     SfdSeeWork *see = handle->seek_state.work;
 
     if (see == 0) {
@@ -233,7 +229,7 @@ static SfdSeeSystem *sfmps_GetSeekSystem(SfdHandle *handle) {
     return &see->system;
 }
 
-static int sfmps_IsBufferEnd(SfdHandle *handle, const u8 *data, int size) {
+static inline int sfmps_IsBufferEnd(SfdHandle *handle, const u8 *data, int size) {
     SfdBufferState *buffers = handle->buffers;
     SfdBufferState *buffer = &buffers[handle->transports[1].parameter_10];
 
@@ -247,7 +243,7 @@ static int sfmps_IsBufferEnd(SfdHandle *handle, const u8 *data, int size) {
     return 0;
 }
 
-static void sfmps_SaveSystemHeader(MpsHandle *decoder, SfdSeeSystem *seek, const u8 *data, int size) {
+static inline void sfmps_SaveSystemHeader(MpsHandle *decoder, SfdSeeSystem *seek, const u8 *data, int size) {
     MpsSystemHeader system;
     SfdSystemHeaders *headers = &seek->headers;
     u8 *destination;
@@ -275,7 +271,7 @@ int fn_12_25FA8(SfdHandle *handle, const u8 *data, int available, int *consumed,
 
 /* REVIEW NOTE: this helper and the next one are inferred. The matched CC0 source of the 2005 version of
  * fn_12_26218 (Shadow the Hedgehog, fn_803F2BB8) has the same two (AllZero and SfdMpsFindPack). */
-static int sfmps_IsZero(const s8 *data, int size) {
+static inline int sfmps_IsZero(const s8 *data, int size) {
     int i;
 
     for (i = 0; i < size; i++) {
@@ -287,7 +283,7 @@ static int sfmps_IsZero(const s8 *data, int size) {
 }
 
 /* Skips zeros, or everything before the next delimiter. */
-static void sfmps_SearchDelim(SfdHandle *handle, const u8 *data, int size, int *skip) {
+static inline void sfmps_SearchDelim(SfdHandle *handle, const u8 *data, int size, int *skip) {
     int unit;
     int amount;
 
@@ -356,7 +352,7 @@ int fn_12_26218(SfdHandle *handle, const u8 *data, int size, int *consumed, int 
     return result;
 }
 
-static int sfmps_CopyToSj(SJ *sj, const u8 *data, int size) {
+static inline int sfmps_CopyToSj(SJ *sj, const u8 *data, int size) {
     SJCK second;
     SJCK first;
 
@@ -382,7 +378,7 @@ static int sfmps_CopyToSj(SJ *sj, const u8 *data, int size) {
     return 1;
 }
 
-static int sfmps_CopyToElement(SfmpsWork *work, SJ *output, int stream_id, const u8 *data, int size) {
+static inline int sfmps_CopyToElement(SfmpsWork *work, SJ *output, int stream_id, const u8 *data, int size) {
     void *argument = work->element_argument;
     SfmpsElementFn callback = work->element_callback;
     int result;
@@ -448,7 +444,7 @@ int fn_12_25FA8(SfdHandle *handle, const u8 *data, int available, int *consumed,
     return result;
 }
 
-static int sfmps_CopyToBuffer(SfdHandle *handle, int index, const u8 *data, int size, int pts) {
+static inline int sfmps_CopyToBuffer(SfdHandle *handle, int index, const u8 *data, int size, int pts) {
     SfdPtsEntry entry;
     int result;
     SfdBufferTransfer transfer;
@@ -490,7 +486,7 @@ static int sfmps_CopyToBuffer(SfdHandle *handle, int index, const u8 *data, int 
     return 1;
 }
 
-static int sfmps_IsAudioChange(SfdHandle *handle, SfmpsWork *work, int stream_index) {
+static inline int sfmps_IsAudioChange(SfdHandle *handle, SfmpsWork *work, int stream_index) {
     if (fn_12_2D73C(handle, 0x37) != 0) {
         return stream_index < work->previous_audio_stream;
     }
@@ -539,7 +535,7 @@ int fn_12_25DA8(SfdHandle *handle, int stream_index, const u8 *data, int size, i
     return sfmps_CopyToBuffer(handle, handle->transports[1].parameter_18, data, size, pts);
 }
 
-static void sfmps_UpdateBounds(SfdHandle *handle) {
+static inline void sfmps_UpdateBounds(SfdHandle *handle) {
     SfmpsWork *work = SFMPS_WORK(handle);
     MpsHandle *decoder = work->decoder;
     int max_audio = 0;
@@ -556,7 +552,7 @@ static void sfmps_UpdateBounds(SfdHandle *handle) {
     work->max_video_bound = max_video;
 }
 
-static int sfmps_SelectVideo(SfdHandle *handle, int stream_index) {
+static inline int sfmps_SelectVideo(SfdHandle *handle, int stream_index) {
     SfmpsWork *work;
 
     switch (fn_12_2D73C(handle, 0x3B)) {
@@ -575,7 +571,7 @@ static int sfmps_SelectVideo(SfdHandle *handle, int stream_index) {
     }
 }
 
-static int sfmps_IsVideoHeader(const u8 *data, int size) {
+static inline int sfmps_IsVideoHeader(const u8 *data, int size) {
     u8 code;
 
     if (size < 4) {
@@ -597,7 +593,7 @@ static int sfmps_IsVideoHeader(const u8 *data, int size) {
     return code == 0xB8;
 }
 
-static int sfmps_IsVideoChange(SfdHandle *handle, SfmpsWork *work, int stream_index) {
+static inline int sfmps_IsVideoChange(SfdHandle *handle, SfmpsWork *work, int stream_index) {
     if (fn_12_2D73C(handle, 0x37) != 0) {
         return stream_index < work->previous_video_stream;
     }
@@ -634,7 +630,7 @@ int fn_12_25AAC(SfdHandle *handle, int stream_index, const u8 *data, int size, i
     return sfmps_CopyToBuffer(handle, handle->transports[1].parameter_14, data, size, pts);
 }
 
-static int sfmps_CopyUoch(SfdHandle *handle, int stream_index, const u8 *data, int size) {
+static inline int sfmps_CopyUoch(SfdHandle *handle, int stream_index, const u8 *data, int size) {
     SfdBufferChannel channel;
     SfdBufferHandleFn handle_callback;
     SfdBufferObjectFn object_callback;
@@ -662,7 +658,7 @@ static int sfmps_CopyUoch(SfdHandle *handle, int stream_index, const u8 *data, i
     return result;
 }
 
-static int sfmps_CopyUo(SfdHandle *handle, int stream_index, const u8 *data, int size) {
+static inline int sfmps_CopyUo(SfdHandle *handle, int stream_index, const u8 *data, int size) {
     if (handle->transports[1].parameter_1C == 8) {
         return 1;
     }
@@ -745,7 +741,7 @@ int fn_12_2559C(SfdHandle *handle, const u8 *data, int size, int readable) {
     return 1;
 }
 
-static void sfmps_GetHeaders(SfdHandle *handle) {
+static inline void sfmps_GetHeaders(SfdHandle *handle) {
     SfmpsWork *work;
     MpsHandle *decoder;
     MpsPackHeader pack;
@@ -769,7 +765,7 @@ static void sfmps_GetHeaders(SfdHandle *handle) {
     }
 }
 
-static void sfmps_SaveSeekSystem(SfdHandle *handle) {
+static inline void sfmps_SaveSeekSystem(SfdHandle *handle) {
     SfdSeeSystem *system;
     SfmpsWork *work;
     int audio_pts;
@@ -846,7 +842,7 @@ void fn_12_252A0(SfdHandle *handle) {
     sfmps_SaveSeekSystem(handle);
 }
 
-static void sfmps_InitWork(SfmpsWork *work) {
+static inline void sfmps_InitWork(SfmpsWork *work) {
     int i;
 
     work->decoder = 0;
@@ -943,7 +939,7 @@ int fn_12_24FBC(SfdHandle *handle, int parameter, int value) {
     return fn_12_24A88(handle, 0xFF000D0B);
 }
 
-static int sfmps_DecodeSystemHeaders(SfdHandle *handle, SfmpsWork *work, SfdSeeSystem *system) {
+static inline int sfmps_DecodeSystemHeaders(SfdHandle *handle, SfmpsWork *work, SfdSeeSystem *system) {
     MpsHandle *decoder = work->decoder;
     SfdSystemHeaders *headers = &system->headers;
     int first;

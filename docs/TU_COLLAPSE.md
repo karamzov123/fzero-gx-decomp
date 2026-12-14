@@ -4325,3 +4325,12 @@ The flag is at 0x4E78, the 1024-byte clipping table at 0x4E7C, its biased
 pointer at 0x527C, the 92-byte manager at 0x528C and the version pointer
 at 0x52E8. The deferred initializer sees all definitions in the same
 section. The 0x2000 handle stride is shared by creation and callback setup.
+
+### sfd_mps.c uses explicit inline helpers (2026-12-14)
+
+With GC/1.3.2 -inline on,noauto,deferred, the 22 internal helpers that
+formerly appeared only in the strip list expand at their call sites.
+The public fn_12_26664 calls fn_12_26534 directly without dont_inline.
+The entire 0x192C-byte .text matches the extracted USA object before
+linking, and all three regions pass 16 hashes. This resolves the inlining
+warning. The inferred sfmps_ReadAll handle type remains under review.
