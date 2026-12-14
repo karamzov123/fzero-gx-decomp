@@ -582,7 +582,7 @@ void fn_3_1683C(Arg0 *arg0, s16 off, s16 size) {
 #define SPEED (lbl_3_bss_A23EC.unk_11)
 #define PORT (lbl_3_bss_A23EC.unk_12)
 /* one bit of a controller's held-button word (0x14-byte pad records).
- * Accepted shortcut: PAD_BIT (the __rlwinm pad accessor of game/pad.h). Retail re-reads the port byte at each
+ * PAD_BIT is the pad form of FLAG_BIT (game/flag_bit.h). Retail re-reads the port byte at each
  * button test and keeps the pad field on the base (`addi 16; lhzx`); plain `(w >> n) & 1` tests merge the reads
  * (the port needed a forced re-read), PAD_BIT matches with plain reads. */
 #define BUTTON(p, n) PAD_BIT(lbl_1_bss_9F8[p].repeat.buttons, n)

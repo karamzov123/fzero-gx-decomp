@@ -1320,4 +1320,5 @@ if GX's own bytes ask for it.
   it at its first use. A variable out of first-use order needs an initializer, not a stripped function
   (customize.c `lbl_3_bss_20840`).
 - `vec_set_xyz` (`include/psvec_set_xyz.h`) is an original helper: three debug modules have it as a function.
-- The evidence on FLAG_BIT is in `include/game/flag_bit.h`.
+- `FLAG_BIT` (`include/game/flag_bit.h`) is an original macro: the debug modules test single bits with a one-bit
+  rlwinm and compare the result as signed. Its name is ours. A clear-bit form is not accepted.
