@@ -10,6 +10,7 @@
 #include "mathutil_mtxA_translate_col.h"
 #include "mathutil_vec_cross_prod.h"
 #include "psvec.h"
+#include "psvec_set_xyz.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/motasglist.h"
 
@@ -1029,18 +1030,8 @@ void fn_1_433E0(void *arg) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off. Without it 12 rows
- * differ in fn_1_438AC: the register of the zero stored into rot. */
-#pragma opt_propagation off
-static inline void fn_1_438AC_set_translate(MotVec3 *v) {
-    f32 x = v->x;
-    f32 y = v->y;
-    f32 z = v->z;
-    mathutilData->mtxA[0][3] = x;
-    mathutilData->mtxA[1][3] = y;
-    mathutilData->mtxA[2][3] = z;
-}
-
+/* REVIEW NOTE: the vec_set_xyz call is inferred; AX does not show it. With plain stores 13 rows differ: the register
+ * of the zero. */
 void fn_1_438AC(Fn142E74Object *arg0, Fn142E74Entry *arg1, s32 arg2) {
     u32 v1;
     u16 v2;
@@ -1099,15 +1090,9 @@ void fn_1_438AC(Fn142E74Object *arg0, Fn142E74Entry *arg1, s32 arg2) {
             }
             lbl_8006E1B0(&loc_8, &loc_8);
         }
-        {
-            f32 zero = 0.0f;
-            fn_1_438AC_set_translate(&loc_8);
-            psvec_set(&((struct { u8 pad[196]; MotVec3 v; } *)arg1)->v,
-                mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
-            rot.x = zero;
-            rot.y = zero;
-            rot.z = zero;
-        }
+        mathutil_mtxA_set_translate_at(MTXA, loc_8.z, loc_8.y, loc_8.x);
+        psvec_set(&((struct { u8 pad[196]; MotVec3 v; } *)arg1)->v, MTXA[11], MTXA[7], MTXA[3]);
+        vec_set_xyz(&rot, 0.0f, 0.0f, 0.0f);
         lbl_8006DFC4((u8 *)arg1 + 40);
         if ((arg0->flags & 2) != 0) {
             mathutil_mtxA_rotate_z((182.044449f * ((s8)(*(u8 **)((u8 *)arg1 + 208))[3] * 45)));
@@ -1147,7 +1132,6 @@ void fn_1_438AC(Fn142E74Object *arg0, Fn142E74Entry *arg1, s32 arg2) {
         }
     }
 }
-#pragma opt_propagation reset
 
 /* Set the three components of a vector to one value.
  * WARNING: compiler-diff device, not original code: without the walking
