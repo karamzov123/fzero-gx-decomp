@@ -270,12 +270,6 @@ typedef struct FnA861CCamera {
 } FnA861CCamera;
 
 /* fn_1_AA590 */
-typedef union {
-    u8 u8;
-    f32 f32;
-} PPCWGPipe;
-
-/* fn_1_AA590 */
 
 /* fn_1_AA590 */
 typedef struct FnA7E60Object {

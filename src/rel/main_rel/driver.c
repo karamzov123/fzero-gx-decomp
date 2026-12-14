@@ -181,11 +181,6 @@ typedef struct FnA861CCamera {
     u8 unk_15c[4];
 } FnA861CCamera;
 
-typedef union {
-    u8 u8;
-    f32 f32;
-} PPCWGPipe;
-
 typedef struct {
     u8 r;
     u8 g;

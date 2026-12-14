@@ -1340,7 +1340,7 @@ dol/runtime/errno.c:
 
 
 
-dol/data/lbl_8012D9B8.c:
+dol/ahx/ahx_table.c:
 	.data       start:0x8012D9B8 end:0x80132260 align:8
 
 

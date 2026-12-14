@@ -909,8 +909,7 @@ void fn_1_48C28(int index) {
 char lbl_1_data_1BCF4[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~";
 
 
-/* GX write-gather pipe: every store is a FIFO write */
-#define GX_FIFO_F32 (*(volatile f32 *)GX_FIFO_BASE)
+#include "dolphin/GXVert.h"
 
 
 /* F-Zero AX (GFZJ8P Rev C, main.dol, 80051cc8) reads the flags again after the last vertex. Retail reads them during
@@ -1056,33 +1055,20 @@ void fn_1_48D80(const fn_1_48D80_Sprite *sprite) {
     }
 
     GXBegin(0x80, 7, 4);
-    GX_FIFO_F32 = v0.x;
-    GX_FIFO_F32 = v0.y;
-    GX_FIFO_F32 = z;
-    GX_FIFO_F32 = u0;
-    GX_FIFO_F32 = t0;
-    GX_FIFO_F32 = v1.x;
-    GX_FIFO_F32 = v1.y;
-    GX_FIFO_F32 = z;
-    GX_FIFO_F32 = u1;
-    GX_FIFO_F32 = t0;
-    GX_FIFO_F32 = v3.x;
-    GX_FIFO_F32 = v3.y;
-    GX_FIFO_F32 = z;
-    GX_FIFO_F32 = u1;
-    GX_FIFO_F32 = t1;
-    GX_FIFO_F32 = v2.x;
-    GX_FIFO_F32 = v2.y;
-    GX_FIFO_F32 = z;
-    GX_FIFO_F32 = u0;
-    GX_FIFO_F32 = t1;
+    GXPosition3f32(v0.x, v0.y, z);
+    GXTexCoord2f32(u0, t0);
+    GXPosition3f32(v1.x, v1.y, z);
+    GXTexCoord2f32(u1, t0);
+    GXPosition3f32(v3.x, v3.y, z);
+    GXTexCoord2f32(u1, t1);
+    GXPosition3f32(v2.x, v2.y, z);
+    GXTexCoord2f32(u0, t1);
 
     if (sprite->flags & 0x4000000) {
         fn_1_4E0F4();
         fn_80074188(0, 0, fn_1_A5D88(), fn_1_A5DB0());
     }
 }
-#undef GX_FIFO_F32
 
 void fn_1_492F0(ShapeParams *arg, f32 out[4][3])
 {

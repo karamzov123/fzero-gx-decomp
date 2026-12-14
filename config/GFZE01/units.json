@@ -3795,7 +3795,7 @@
   },
   {
     "module": "main",
-    "source": "dol/data/lbl_8012D9B8.c",
+    "source": "dol/ahx/ahx_table.c",
     "symbols": [
       "lbl_8012D9B8",
       "lbl_8012D9BC",
@@ -3813,8 +3813,13 @@
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "data": true,
-    "mw_version": null,
-    "extra_cflags": []
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [
+      "-sdata",
+      "0",
+      "-sdata2",
+      "0"
+    ]
   },
   {
     "module": "main",

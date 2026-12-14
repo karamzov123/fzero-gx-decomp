@@ -19,7 +19,7 @@ static f32 *ahxSynthWindow = 0;
 static f32 *ahxSynthTransform = 0;
 AhxSynth *ahxSynthSlots[16];
 u32 lbl_801873C0[6];
-extern u8 lbl_801319E0[];
+extern f32 lbl_801319E0[];
 /* 64 rows of 32 coefficients followed by room for in-place alignment. */
 static f32 ahxSynthMatrix[64 * 32 + 32] = {
     0.707106829f, -0.707106829f, -0.707106829f, 0.707106829f, 0.707106829f, -0.707106829f, -0.707106829f, 0.707106829f,
