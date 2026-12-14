@@ -1603,7 +1603,9 @@
       "-str",
       "reuse,readonly",
       "-use_lmw_stmw",
-      "on"
+      "on",
+      "-inline",
+      "deferred"
     ],
     "collapsed": true
   },
