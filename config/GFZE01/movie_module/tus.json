@@ -286,7 +286,7 @@
    "file": "mps_dec.c",
    "text": [
     22544,
-    26532
+    26380
    ],
    "functions": [
     "fn_12_5810",
@@ -294,33 +294,33 @@
     "fn_12_62F8",
     "fn_12_654C",
     "fn_12_6704",
-    "fn_12_6708",
-    "fn_12_670C"
+    "fn_12_6708"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/mps/mps_dec.c",
    "how": {
     "donor-order": 3,
     "interior": 1,
-    "donor-size": 2,
-    "calls": 1
-   },
-   "notes": [
-    "fn_12_670C: calls: its only callers are mps_dec fn_12_5FA0 and fn_12_654C"
-   ]
+    "donor-size": 2
+   }
   },
   {
    "file": "mps_del.c",
    "text": [
-    26532,
+    26380,
     26684
    ],
    "functions": [
+    "fn_12_670C",
     "fn_12_67A4"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/mps/mps_del.c",
    "how": {
+    "jump tables": 1,
     "donor-order": 1
-   }
+   },
+   "notes": [
+    "fn_12_670C: jump tables: the two delimiter classifiers share consecutive 28-byte tables at .data 0x30 and 0x4C; separate GC/1.3.2 objects align each to 8"
+   ]
   },
   {
    "file": "mps_get.c",
@@ -1089,10 +1089,11 @@
    "how": {
     "donor-size": 3,
     "donor-order": 1,
-    "name": 2
+    "name": 2,
+    "error code": 1
    },
    "notes": [
-    "fn_12_2B138: SFD_GetPaStat, error code 0x141 (SFD_Pause is 0x142, SFD_Standby 0x143)"
+    "fn_12_2B138: error code: SFD_GetPaStat uses 0x141 (SFD_Pause is 0x142, SFD_Standby 0x143)"
    ]
   },
   {
@@ -1129,7 +1130,8 @@
     "donor-size": 10,
     "donor-order": 4,
     "interior": 1,
-    "name": 5
+    "name": 5,
+    "rodata": 1
    },
    "notes": [
     "fn_12_2CD8C: SFPLY_Init, the only reader of the last word of the sfd_ply.c condition table"
@@ -1148,7 +1150,7 @@
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/sfd/sfd_pts.c",
    "how": {
-    "donor-order": 3,
+    "donor-order": 2,
     "name": 1
    }
   },
@@ -1189,12 +1191,13 @@
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/sfd/sfd_set.c",
    "how": {
+    "error code": 1,
     "donor-size": 4,
     "interior": 2,
     "name": 2
    },
    "notes": [
-    "fn_12_2D470: error code 0x11C of the sfd_set.c group (0x117 and 0x119 follow it); sfd_see.c uses 0x15x"
+    "fn_12_2D470: error code: 0x11C of the sfd_set.c group (0x117 and 0x119 follow it); sfd_see.c uses 0x15x"
    ]
   },
   {
@@ -1731,10 +1734,10 @@
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/mwply/mwsfdsfx.c",
    "how": {
+    "donor-order": 3,
     "donor-size": 18,
     "interior": 10,
-    "name": 3,
-    "donor-order": 3
+    "name": 3
    },
    "notes": [
     "fn_12_35018, fn_12_3503C: donor-order: MWSFD_IsFrmDivField and MWSFSFX_IsFrmCcs before MWSFSFX_SetPicUsrDat"
@@ -1937,13 +1940,13 @@
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/cft/srcgc/cftyp422_ppc.c",
    "how": {
+    "rodata": 1,
     "donor-order": 3,
     "donor-size": 2,
-    "interior": 2,
-    "inferred": 1
+    "interior": 2
    },
    "notes": [
-    "fn_12_3B65C: inferred: called from sfx_alp fn_12_34E4, not a mwply call; mwsfdsst owns no .rodata and its .data is before E98"
+    "fn_12_3B65C: rodata: fn_12_3B65C builds the color tables using the CFT pool at 0x2E10; called from sfx_alp fn_12_34E4"
    ]
   },
   {

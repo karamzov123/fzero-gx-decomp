@@ -1,5 +1,327 @@
 #include "types.h"
 
+typedef struct Sig_fn_12_4F18_MovieModule {
+    u8 pad_28[0x28];
+    void *field_28;
+} Sig_fn_12_4F18_MovieModule;
+extern void fn_12_4F18(Sig_fn_12_4F18_MovieModule *);
+
+typedef struct Req {
+    u8 pad[0x1c];
+    void *buf;
+} Req;
+
+typedef struct Obj Obj;
+struct Obj {
+    u8 pad0[0x44];
+    Req req;
+    void *f64;
+    s32 f68;
+    u8 pad2[0x74 - 0x6c];
+    s32 f74;
+    u8 flags[8];
+    u8 pad3[0xa0 - 0x80];
+    s32 fa0;
+    u8 pad4[0x2bc - 0xa4];
+    s32 f2bc;
+    u8 pad5[0x314 - 0x2c0];
+    s32 f314;
+    u8 pad6[0x640 - 0x318];
+    s8 bufs[6][0x100];
+    u8 pad7[0x12ec - 0xc40];
+    u8 (*cb)(Obj *, Req *);
+};
+
+s32 fn_12_72F4(Obj *o) {
+    u32 mask;
+    s32 i;
+    Req *req;
+    u8 *flags;
+    Obj * base;
+
+    flags = (u8 *)((u32)o + 0x78);
+    req = &o->req;
+    base = o;
+    i = 0;
+    o->f68 = o->f2bc;
+    *(void **)((u8 *)req + 0x20) = (u8 *)o + 0xc80;
+    o->f74 = 1;
+    mask = o->f314 << 2;
+    o->fa0 = mask;
+    for (i = 0; i < 6; i++) {
+        if ((s32)mask < 0) {
+            req->buf = base->bufs[i];
+            flags[i] = o->cb(o, req);
+        }
+        mask <<= 1;
+    }
+    fn_12_4F18((Sig_fn_12_4F18_MovieModule *)flags);
+    return 0;
+}
+
+typedef struct DctFsriParams {
+    union {
+        unsigned char padding_extent[84];
+        struct {
+            s8 block_nonzero[6];
+        } view_block_nonzero;
+        struct {
+            unsigned char padding_coefficients[44];
+            float *coefficients;
+        } view_coefficients;
+    } fields;
+} DctFsriParams;
+
+typedef struct MPVContext MPVContext;
+
+typedef union MPVDctState {
+    union {
+        unsigned char padding_extent[84];
+        struct {
+            DctFsriParams params;
+        } view_params;
+    } fields;
+} MPVDctState;
+
+typedef union MPVTransformWorkspace {
+    union {
+        unsigned char padding_extent[2304];
+        struct {
+            float coefficients[9][64];
+        } view_coefficients;
+    } fields;
+} MPVTransformWorkspace;
+
+typedef struct MPVCodingBlock {
+    union {
+        unsigned char padding_extent[48];
+        struct {
+            unsigned char padding_coefficients[28];
+            void *coefficients;
+        } view_coefficients;
+        struct {
+            unsigned char padding_quant_matrix[32];
+            const u8 *quant_matrix;
+        } view_quant_matrix;
+        struct {
+            unsigned char padding_quantizer_scale[36];
+            s32 quantizer_scale;
+        } view_quantizer_scale;
+        struct {
+            unsigned char padding_dc_predictor[40];
+            s32 *dc_predictor;
+        } view_dc_predictor;
+        struct {
+            unsigned char padding_dc_size_lut[44];
+            const u8 *dc_size_lut;
+        } view_dc_size_lut;
+    } fields;
+} MPVCodingBlock;
+
+typedef struct MPVCodingWorkspace {
+    union {
+        unsigned char padding_extent[52];
+        struct {
+            MPVCodingBlock block;
+        } view_block;
+        struct {
+            unsigned char padding_non_intra_mode[48];
+            s32 non_intra_mode;
+        } view_non_intra_mode;
+    } fields;
+} MPVCodingWorkspace;
+
+struct MPVContext {
+    union {
+        unsigned char padding_extent[4992];
+        struct {
+            unsigned char padding_coding[68];
+            MPVCodingWorkspace coding;
+        } view_coding;
+        struct {
+            unsigned char padding_dct_state[120];
+            MPVDctState dct_state;
+        } view_dct_state;
+        struct {
+            unsigned char padding_quantizer_scale[700];
+            u32 quantizer_scale;
+        } view_quantizer_scale;
+        struct {
+            unsigned char padding_dc_predictor_y[792];
+            s32 dc_predictor_y;
+        } view_dc_predictor_y;
+        struct {
+            unsigned char padding_dc_predictor_cb[796];
+            s32 dc_predictor_cb;
+        } view_dc_predictor_cb;
+        struct {
+            unsigned char padding_dc_predictor_cr[800];
+            s32 dc_predictor_cr;
+        } view_dc_predictor_cr;
+        struct {
+            unsigned char padding_transform[832];
+            MPVTransformWorkspace transform;
+        } view_transform;
+        struct {
+            unsigned char padding_intra_quant_matrix[3136];
+            s8 intra_quant_matrix[64];
+        } view_intra_quant_matrix;
+        struct {
+            unsigned char padding_decode_intra_block[4840];
+            int (*decode_intra_block)(void *, void *);
+        } view_decode_intra_block;
+        struct {
+            unsigned char padding_y_dc_size[4856];
+            u8 *y_dc_size;
+        } view_y_dc_size;
+        struct {
+            unsigned char padding_chroma_dc_size[4860];
+            u8 *chroma_dc_size;
+        } view_chroma_dc_size;
+    } fields;
+};
+
+typedef union MPVCDECIntraCoefficients {
+    union {
+        unsigned char padding_extent[1536];
+        struct {
+            f64 pairs[192];
+        } view_pairs;
+    } fields;
+} MPVCDECIntraCoefficients;
+
+extern void fn_12_52C4(DctFsriParams *params);
+
+static inline void MPVCDEC_ClearCoefficients(f64 **cursor) {
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+    *(*cursor)++ = 0.0;
+}
+
+s32 MPVCDEC_IntraBlocks(MPVContext *context) {
+    MPVCodingBlock *block;
+    DctFsriParams *params;
+    {
+        MPVCDECIntraCoefficients *coefficients =
+            (MPVCDECIntraCoefficients *)&context->fields.view_transform.transform.fields
+                .view_coefficients.coefficients[3];
+        f64 *cursor = coefficients->fields.view_pairs.pairs;
+        MPVCDEC_ClearCoefficients(&cursor);
+        MPVCDEC_ClearCoefficients(&cursor);
+        MPVCDEC_ClearCoefficients(&cursor);
+        MPVCDEC_ClearCoefficients(&cursor);
+        MPVCDEC_ClearCoefficients(&cursor);
+        MPVCDEC_ClearCoefficients(&cursor);
+    }
+    block = &context->fields.view_coding.coding.fields.view_block.block;
+    params = &context->fields.view_dct_state.dct_state.fields.view_params.params;
+    block->fields.view_quantizer_scale.quantizer_scale =
+        context->fields.view_quantizer_scale.quantizer_scale;
+    block->fields.view_quant_matrix.quant_matrix =
+        (const u8 *)context->fields.view_intra_quant_matrix.intra_quant_matrix;
+    context->fields.view_coding.coding.fields.view_non_intra_mode.non_intra_mode = 0;
+    block->fields.view_dc_size_lut.dc_size_lut = context->fields.view_y_dc_size.y_dc_size;
+    block->fields.view_dc_predictor.dc_predictor =
+        &context->fields.view_dc_predictor_y.dc_predictor_y;
+    block->fields.view_coefficients.coefficients =
+        context->fields.view_transform.transform.fields.view_coefficients.coefficients[3];
+    params->fields.view_block_nonzero.block_nonzero[0] =
+        context->fields.view_decode_intra_block.decode_intra_block(context, block);
+    block->fields.view_coefficients.coefficients =
+        context->fields.view_transform.transform.fields.view_coefficients.coefficients[4];
+    params->fields.view_block_nonzero.block_nonzero[1] =
+        context->fields.view_decode_intra_block.decode_intra_block(context, block);
+    block->fields.view_coefficients.coefficients =
+        context->fields.view_transform.transform.fields.view_coefficients.coefficients[5];
+    params->fields.view_block_nonzero.block_nonzero[2] =
+        context->fields.view_decode_intra_block.decode_intra_block(context, block);
+    block->fields.view_coefficients.coefficients =
+        context->fields.view_transform.transform.fields.view_coefficients.coefficients[6];
+    params->fields.view_block_nonzero.block_nonzero[3] =
+        context->fields.view_decode_intra_block.decode_intra_block(context, block);
+    block->fields.view_dc_size_lut.dc_size_lut = context->fields.view_chroma_dc_size.chroma_dc_size;
+    block->fields.view_dc_predictor.dc_predictor =
+        &context->fields.view_dc_predictor_cb.dc_predictor_cb;
+    block->fields.view_coefficients.coefficients =
+        context->fields.view_transform.transform.fields.view_coefficients.coefficients[7];
+    params->fields.view_block_nonzero.block_nonzero[4] =
+        context->fields.view_decode_intra_block.decode_intra_block(context, block);
+    block->fields.view_dc_predictor.dc_predictor =
+        &context->fields.view_dc_predictor_cr.dc_predictor_cr;
+    block->fields.view_coefficients.coefficients =
+        context->fields.view_transform.transform.fields.view_coefficients.coefficients[8];
+    params->fields.view_block_nonzero.block_nonzero[5] =
+        context->fields.view_decode_intra_block.decode_intra_block(context, block);
+    fn_12_52C4(params);
+    return 0;
+}
+
+/* --- rel/movie_module/fn_12_77F4.c --- */
+typedef struct {
+    int first;
+    int second;
+} FnResult;
+
+typedef struct {
+    char pad[0x1d8];
+    void *value;
+} MovieObject;
+
+typedef struct {
+    char pad[0xc];
+    s16 x;
+    s16 y;
+} Scale;
+
+extern FnResult div(void *arg0, void *arg1);
+
+void fn_12_77F4(MovieObject *movie, void *arg1, int *out, const Scale *scale) {
+    FnResult result;
+    s16 x;
+    s16 y;
+    int first;
+    int second;
+
+    result = div(arg1, movie->value);
+    first = result.first;
+    second = result.second;
+    x = scale->x;
+    y = scale->y;
+    out[0] = (first << 3) * x + (second << 3);
+    out[1] = (first << 4) * y + (second << 4);
+}
+
+/* MWCC lays out .bss objects defined after the code in reverse definition order. */
+
 struct fn_12_7E58_a {
     f64 v[16];
     f64 w[32];

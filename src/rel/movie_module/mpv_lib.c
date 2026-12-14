@@ -360,3 +360,261 @@ u32 lbl_12_bss_528C[25];
 MovieSelection lbl_12_bss_5280;
 struct fn_12_CCC4_lbl_12_bss_527C lbl_12_bss_527C;
 u8 lbl_12_bss_4E78[0x404];
+
+extern s32 fn_12_11168(void);
+extern void fn_12_33428(u32 *dst, u32 value, u32 count);
+extern void fn_12_A790(void);
+extern void fn_12_A9C0(void);
+extern void fn_12_10F3C(u8 *vlc, void *ixa);
+extern void fn_12_6FEC(u8 *data);
+extern void fn_12_12624(void);
+extern void DCT_FsriInit(void);
+extern void DCT_FsriInitScaleTbl(float scale_table[64]);
+extern void fn_12_20188(void);
+
+/* MPV initialization. Retain the verified mixed routine including its HID2
+ * check and seven dcbi/dcbz_l pairs for the Gekko locked cache. */
+asm s32 fn_12_D0B8(s32 id, void *buf) {
+    nofralloc
+    stwu r1, -0x30(r1)
+    mflr r0
+    li r5, 0x340
+    lis r7, lbl_12_bss_4E78@ha
+    stw r0, 0x34(r1)
+    clrlwi. r5, r5, 27
+    lis r6, lbl_12_rodata_890@ha
+    stmw r27, 0x1c(r1)
+    addi r31, r7, lbl_12_bss_4E78@l
+    addi r5, r6, lbl_12_rodata_890@l
+    mr r29, r3
+    mr r30, r4
+    li r28, 0x2000
+    stw r5, 0x470(r31)
+    beq L_0000D108
+    lis r4, 0xff04
+    li r3, 0x0
+    subi r4, r4, 0xff
+    bl fn_12_A660
+    b L_0000D174
+L_0000D108:
+    bl fn_12_11168
+    cmpwi r3, 0x0
+    beq L_0000D128
+    lis r4, 0xff04
+    li r3, 0x0
+    subi r4, r4, 0xfd
+    bl fn_12_A660
+    b L_0000D174
+L_0000D128:
+    cmplwi r28, 0x2000
+    ble L_0000D144
+    lis r4, 0xff04
+    li r3, 0x0
+    subi r4, r4, 0xff
+    bl fn_12_A660
+    b L_0000D174
+L_0000D144:
+    lis r3, lbl_12_rodata_8E4@ha
+    addi r3, r3, lbl_12_rodata_8E4@l
+    lwz r3, 0x40(r3)
+    subis r3, r3, 0x5a5a
+    cmplwi r3, 0x5a5a
+    beq L_0000D170
+    lis r4, 0xff04
+    li r3, 0x0
+    subi r4, r4, 0xfe
+    bl fn_12_A660
+    b L_0000D174
+L_0000D170:
+    li r3, 0x0
+L_0000D174:
+    cmpwi r3, 0x0
+    beq L_0000D190
+    addis r4, r3, 0xfd
+    cmplwi r4, 0xff05
+    bne L_0000D18C
+    b L_0000D418
+L_0000D18C:
+    b L_0000D18C
+L_0000D190:
+    mfspr r0, 920
+    lwz r3, 0x0(r31)
+    stw r0, 0x8(r1)
+    cmpwi r3, 0x0
+    bne L_0000D1AC
+    rlwinm r3, r0, 0, 4, 2
+    stw r3, 0x8(r1)
+L_0000D1AC:
+    addi r4, r31, 0x414
+    lwz r5, 0x8(r1)
+    lwz r3, 0x44(r4)
+    mr r6, r30
+    stw r5, 0x48(r4)
+    cmpwi r3, 0x0
+    beq L_0000D1CC
+    oris r6, r30, 0x200
+L_0000D1CC:
+    addi r4, r6, 0x1f
+    slwi r3, r29, 13
+    clrrwi r27, r4, 5
+    li r4, 0x0
+    addi r5, r3, 0x2000
+    mr r3, r27
+    srwi r5, r5, 2
+    bl fn_12_33428
+    addi r3, r31, 0x414
+    slwi r4, r29, 13
+    lwz r3, 0x48(r3)
+    add r28, r27, r4
+    addi r30, r28, 0x14a0
+    rlwinm. r3, r3, 0, 3, 3
+    beq L_0000D26C
+    li r3, 0xd
+    li r4, 0x0
+    mtctr r3
+L_0000D214:
+    dcbi r30, r4
+    dcbz_l r30, r4
+    addi r4, r4, 0x20
+    dcbi r30, r4
+    dcbz_l r30, r4
+    addi r4, r4, 0x20
+    dcbi r30, r4
+    dcbz_l r30, r4
+    addi r4, r4, 0x20
+    dcbi r30, r4
+    dcbz_l r30, r4
+    addi r4, r4, 0x20
+    dcbi r30, r4
+    dcbz_l r30, r4
+    addi r4, r4, 0x20
+    dcbi r30, r4
+    dcbz_l r30, r4
+    addi r4, r4, 0x20
+    dcbi r30, r4
+    dcbz_l r30, r4
+    addi r4, r4, 0x20
+    bdnz L_0000D214
+L_0000D26C:
+    lis r4, lbl_12_rodata_8E4@ha
+    addi r3, r31, 0x414
+    addi r4, r4, lbl_12_rodata_8E4@l
+    li r5, 0x10
+    bl fn_12_33364
+    addi r3, r31, 0x414
+    stw r28, 0x4c(r3)
+    stw r30, 0x50(r3)
+    stw r29, 0x54(r3)
+    stw r27, 0x58(r3)
+    bl fn_12_A790
+    bl fn_12_A9C0
+    addi r3, r30, 0x1b0
+    bl fn_12_10F3C
+    mr r3, r30
+    bl fn_12_6FEC
+    bl fn_12_12624
+    li r3, 0x30
+    addi r5, r31, 0x4
+    li r4, 0x0
+    mtctr r3
+L_0000D2C0:
+    stb r4, 0x0(r5)
+    stb r4, 0x1(r5)
+    stb r4, 0x2(r5)
+    stb r4, 0x3(r5)
+    stb r4, 0x4(r5)
+    stb r4, 0x5(r5)
+    stb r4, 0x6(r5)
+    stb r4, 0x7(r5)
+    addi r5, r5, 0x8
+    bdnz L_0000D2C0
+    li r3, 0x20
+    li r4, 0x0
+    mtctr r3
+L_0000D2F4:
+    stb r4, 0x0(r5)
+    addi r4, r4, 0x1
+    stb r4, 0x1(r5)
+    addi r4, r4, 0x1
+    stb r4, 0x2(r5)
+    addi r4, r4, 0x1
+    stb r4, 0x3(r5)
+    addi r4, r4, 0x1
+    stb r4, 0x4(r5)
+    addi r4, r4, 0x1
+    stb r4, 0x5(r5)
+    addi r4, r4, 0x1
+    stb r4, 0x6(r5)
+    addi r4, r4, 0x1
+    stb r4, 0x7(r5)
+    addi r5, r5, 0x8
+    addi r4, r4, 0x1
+    bdnz L_0000D2F4
+    li r3, 0x30
+    li r4, 0xff
+    mtctr r3
+L_0000D348:
+    stb r4, 0x0(r5)
+    stb r4, 0x1(r5)
+    stb r4, 0x2(r5)
+    stb r4, 0x3(r5)
+    stb r4, 0x4(r5)
+    stb r4, 0x5(r5)
+    stb r4, 0x6(r5)
+    stb r4, 0x7(r5)
+    addi r5, r5, 0x8
+    bdnz L_0000D348
+    addi r4, r31, 0x4
+    addic. r3, r30, 0x760
+    addi r3, r4, 0x180
+    stw r3, 0x404(r31)
+    beq L_0000D398
+    addi r3, r30, 0x760
+    li r5, 0x100
+    bl fn_12_33364
+    addi r3, r30, 0x8e0
+    stw r3, 0x404(r31)
+L_0000D398:
+    addi r3, r31, 0x414
+    li r5, 0x1
+    lwz r4, 0x54(r3)
+    lwz r6, 0x58(r3)
+    cmpwi r4, 0x0
+    ble L_0000D404
+    srwi. r3, r4, 3
+    mtctr r3
+    beq L_0000D3F4
+L_0000D3BC:
+    stw r5, 0x188(r6)
+    stw r5, 0x2188(r6)
+    stw r5, 0x4188(r6)
+    stw r5, 0x6188(r6)
+    addi r6, r6, 0x6000
+    stw r5, 0x2188(r6)
+    stw r5, 0x4188(r6)
+    stw r5, 0x6188(r6)
+    addi r6, r6, 0x6000
+    stw r5, 0x2188(r6)
+    addi r6, r6, 0x4000
+    bdnz L_0000D3BC
+    andi. r4, r4, 0x7
+    beq L_0000D404
+L_0000D3F4:
+    mtctr r4
+L_0000D3F8:
+    stw r5, 0x188(r6)
+    addi r6, r6, 0x2000
+    bdnz L_0000D3F8
+L_0000D404:
+    bl DCT_FsriInit
+    addi r3, r30, 0x60
+    bl DCT_FsriInitScaleTbl
+    bl fn_12_20188
+    li r3, 0x0
+L_0000D418:
+    lmw r27, 0x1c(r1)
+    lwz r0, 0x34(r1)
+    mtlr r0
+    addi r1, r1, 0x30
+    blr
+}

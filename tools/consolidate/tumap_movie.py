@@ -43,25 +43,25 @@ GAPS = [
     (R('307C'), 'sfx_lib.o', 'bss: 0xC inside sfx_lib .bss 0x8..0x10'),
     (R('34A8', '34C4'), 'sfx_alp.o', 'inferred: SFXA setters called by the sfx_set wrappers 758/77C; the SFXZ setters 3630..3670 open sfx_zmv'),
     (R('3630', '365C', '3670'), 'sfx_zmv.o', 'rodata: 0x4E8..0x4F0 is the start of sfx_zmv .rodata; called by the sfx_set wrappers 7A0/7C4'),
-    (R('670C'), 'mps_dec.o', 'calls: its only callers are mps_dec fn_12_5FA0 and fn_12_654C'),
+    (R('670C'), 'mps_del.o', 'jump tables: the two delimiter classifiers share consecutive 28-byte tables at .data 0x30 and 0x4C; separate GC/1.3.2 objects align each to 8'),
     (R('77F4', '7870', '78C0', '7940', '7E58', '80BC', '8344', '847C', '86B8', '873C', '879C', '87FC', '8878', '89D4', '8A10'),
      'mpv_cdec.o', 'unresolved: no data, no named callers; mpv_cmc starts with the donor first function'),
     (R('11168', '11188', '11204', '11254'), 'mpv_vlc.o', 'unresolved: no data, no callers; mpv_umc starts at its donor second function'),
     (R('215F4'), 'sfd_adxt.o', 'rodata: 0xA78 ("(c)CRI") follows sfd_adxt .rodata 0xA50..0xA70'),
     (R('232DC', '23410', '23700', '2396C', '23BFC', '23E0C'), 'sfd_con.o',
      'inferred: one static call tree under fn_12_23E0C, tables 0xAB8..0xAEC before sfd_lib .rodata 0xB00; sfd_hds starts with the donor first function'),
-    (R('2B138'), 'sfd_ply.o', 'inferred: GX sfd_ply getter before SFD_SetSupplySj'),
-    (R('2D470'), 'sfd_see.o', 'inferred: called from mwsfdfrm; sfd_set starts with the donor first function'),
+    (R('2B138'), 'sfd_pl2.o', 'error code: SFD_GetPaStat uses 0x141 (SFD_Pause is 0x142, SFD_Standby 0x143)'),
+    (R('2D470'), 'sfd_set.o', 'error code: 0x11C of the sfd_set.c group (0x117 and 0x119 follow it); sfd_see.c uses 0x15x'),
     (R('334FC'), 'muldiv.o', 'inferred: rodata 0x1108/0x1110; the GX analogue of donor muldivr.o, which follows muldiv.o'),
     (R('336CC'), 'uty_ppc.o', 'inferred: calls sfh_main; mwsfdfrm starts with its donor first function'),
     (R('341C4'), 'mwsfdrsc.o', 'inferred: 0x20 stub after mwPlySaveRsc'),
     (R('3496C', '349CC', '34AB0'), 'mwsfdsl.o', 'rodata: 0x12E0 is mwsfdsl .rodata (0x12E0..0x130C)'),
-    (R('35018', '3503C'), 'mwsfdsee.o', 'inferred: wrappers called from mwsfdfrm'),
+    (R('35018', '3503C'), 'mwsfdsfx.o', 'donor-order: MWSFD_IsFrmDivField and MWSFSFX_IsFrmCcs before MWSFSFX_SetPicUsrDat'),
     (R('38680', '38704'), 'mwsfdcre.o', 'rodata: 0x2184 inside mwsfdcre .rodata 0x1D88..0x221C; 0x2240 before mwsfdlib 0x2270'),
     (R('39A68', '39CA4', '39CF8', '39DA0'), 'mwsfdset.o',
      'strings: mwsfdset error strings 0x2718 (mwPlyGetSfdHn, the donor last mwsfdset function), 0x287C, 0x28B0, 0x28E0'),
     (R('3A82C'), 'mwsfdset.o', 'strings: 0x2CF4 "mwPlySetAudioSw" inside mwsfdset .rodata 0x2718..0x2D28'),
-    (R('3B65C'), 'mwsfdsst.o', 'inferred: called from sfx_alp fn_12_34E4; the donor mwsfdsbt/mwsfx objects are absent'),
+    (R('3B65C'), 'cftyp422_ppc.o', 'rodata: fn_12_3B65C builds the color tables using the CFT pool at 0x2E10; called from sfx_alp fn_12_34E4'),
     (R('3D730', '3D734', '3D738', '3D73C'), 'cftfx.o', 'inferred: 4-byte stubs before cftfx CFT_MakeArgb8888ColAdjTbl'),
 ]
 
@@ -162,6 +162,9 @@ def main():
             assert f in {g[2] for g in gx} and f not in obj, f
             obj[f] = path[o]
             how[f] = why.split(':')[0]
+    # The donor alignment puts SFPLY_Init in sfd_pts. Its GX data
+    # reference identifies the preceding object without shifting the alignment.
+    obj['fn_12_2CD8C'], how['fn_12_2CD8C'] = path['sfd_ply.o'], 'rodata'
     names = [g[2] for g in gx]
     for i, n in enumerate(names):
         if n in obj or n in PREFIX:
@@ -188,6 +191,10 @@ def main():
         tu = {'file': f'{stem}.c', 'text': [start[fs[0]], hi], 'functions': fs,
               'source': 'CRI Sofdec ' + o.split('//')[1][:-2] + '.c', 'how': counts}
         gap_notes = [f'{", ".join(f for f in g if f in fs)}: {why}' for g, o2, why in GAPS if o2 == o.split('/')[-1]]
+        if stem == 'sfd_ply':
+            gap_notes.append('fn_12_2CD8C: SFPLY_Init, the only reader of the last word of the sfd_ply.c condition table')
+        if stem == 'sfd_con':
+            gap_notes.append('2026-12-01: 22FBC..232DC is the whole donor sfd_con.c; 232DC..23F00 (SFD_GetHdrInf) compiles to the same bytes in this file or in its own, so the boundary is not decided')
         if gap_notes:
             tu['notes'] = gap_notes
         tus.append(tu)

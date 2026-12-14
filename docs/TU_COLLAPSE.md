@@ -4282,3 +4282,32 @@ object separately accounts for PAL's extra function and localized tables.
 The split ranges stayed fixed during symbol synchronization. Objdiff matches
 all code and data in all three regions, including 47 functions each in USA
 and Japan and 48 in PAL.
+
+### GFZE01 movie_module matches its Sofdec map (2026-12-14)
+
+The 78 mapped files own all 789 mapped functions in order. The two REL
+entry points remain in _prolog.c. There are no standalone data or assembly
+units and no mwcc_pool rewrites in this module. The map still records
+uncertain historical boundaries where multiple arrangements match.
+
+- mps_del.c owns both start-code classifiers. GC/1.3.2 emits two 28-byte
+  jump tables at .data 0x30 and 0x4C. Splitting at 0x67A4 gives the second
+  object 8-byte alignment, moving its table to 0x50 and failing the REL hash.
+  The paired tables outweigh the earlier inference from callers.
+- mpv_bdec.c owns the four constant tables through .rodata 0x760 and the two
+  scan buffers. The double at 0x760 belongs to fn_12_72F4 in mpv_cdec.c.
+- mpv_lib.c includes the locked-cache initializer through .text 0xD42C.
+  cftyp422_ppc.c includes both paired-single converters and the final table
+  initializer. Its banner, literal pool, version pointer and five tables
+  now come from one object. The shared alpha load uses the retail relocation
+  at banner + 0x58. The initializer retains deferred code generation locally.
+  Deferring the entire file places both assembly routines before fn_12_3B65C.
+  Removing the separate initializer also removes its literal-pool primer.
+- The three former assembly files retain their instruction streams as
+  CodeWarrior assembly functions. Their hardware kernels are evidenced in
+  docs/findings/gfze01-assembly-origin-audit.md. Their C frames and control
+  flow still need recovery and remain classified as mixed-review.
+
+The map generator includes the earlier SFD and MWSFD boundary decisions.
+Two consecutive runs reproduce the same map. All three regional builds
+pass their 16 retail hashes.
