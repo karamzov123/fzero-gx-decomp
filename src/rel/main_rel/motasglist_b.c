@@ -1133,19 +1133,8 @@ void fn_1_438AC(Fn142E74Object *arg0, Fn142E74Entry *arg1, s32 arg2) {
     }
 }
 
-/* Set the three components of a vector to one value.
- * WARNING: compiler-diff device, not original code: without the walking
- * pointer (plain stores or v[i]) 8 rows of fn_1_43E08 differ.
- * REVIEW NOTE: the helper and its loop are inferred. fn_1_43E08's code needs the stores to go
- * through a walking pointer; nothing else in retail shows this helper's name or form. */
-static inline void mot_vec_fill(f32 *v, f32 value) {
-    s32 i;
-
-    for (i = 0; i < 3; i++) {
-        *v++ = value;
-    }
-}
-
+/* REVIEW NOTE: the vec_set_xyz calls are inferred; AX does not show them. With the members stored
+ * directly 8 rows differ; a setter written in C fits here as well. */
 void fn_1_43E08(Fn143E08Obj *object, Fn143E08Entry *entry, u16 frameA, u16 frameB, f32 value) {
     MotVec3 scale;
     MotVec3 rot;
@@ -1157,10 +1146,10 @@ void fn_1_43E08(Fn143E08Obj *object, Fn143E08Entry *entry, u16 frameA, u16 frame
     parent = entry->parent;
     if (parent == 0xFFFF) {
         lbl_8006D758();
-        mot_vec_fill(&scale.x, 1.0f);
+        vec_set_xyz(&scale, 1.0f, 1.0f, 1.0f);
     } else if (entry->flags & 4) {
         lbl_8006D7B0();
-        mot_vec_fill(&scale.x, 1.0f);
+        vec_set_xyz(&scale, 1.0f, 1.0f, 1.0f);
     } else {
         Fn143E08Entry *parentEntry = (Fn143E08Entry *)(object->entries + parent * 0x18C);
         lbl_8006DBAC(parentEntry->mtx);
@@ -1200,8 +1189,8 @@ void fn_1_43E08(Fn143E08Obj *object, Fn143E08Entry *entry, u16 frameA, u16 frame
         lbl_8006DFC4(entry->rot58);
     }
 
-    mot_vec_fill(&unit.x, 1.0f);
-    mot_vec_fill(&entry->scale.x, 1.0f);
+    vec_set_xyz(&unit, 1.0f, 1.0f, 1.0f);
+    vec_set_xyz(&entry->scale, 1.0f, 1.0f, 1.0f);
     fn_1_442D8(&unit, entry, 0, frameA, 0);
     fn_1_442D8(&entry->scale, entry, 0, frameB, 0);
     lbl_8006D5A4(&unit, &entry->scale, &entry->scale, value);
