@@ -113,20 +113,7 @@ s32 fn_1_D5C70(u32 arg0, u32 *arg1) {
     return 1;
 }
 
-typedef union PPCWGPipe {
-u8 u8;
-u16 u16;
-u32 u32;
-s8 s8;
-s16 s16;
-s32 s32;
-f32 f32;
-f64 f64;
-} PPCWGPipe;
-
-
-/* GX write-gather FIFO: hardware register, every store must reach it. */
-volatile PPCWGPipe GXWGFifo : FZGX_ADDR_GXFIFO;
+#include "dolphin/GXVert.h"
 extern s32 *fn_8000961C(s32);
 extern void *OSGetArenaLo(void);
 extern u32 OSGetArenaHi(void);
@@ -154,7 +141,7 @@ u32 size;
 } HeapBlock;
 typedef struct HeapView { f32 x, y, z; } HeapView;
 typedef struct HeapColor { u8 r, g, b, a; } HeapColor;
-static inline void VERT(f32 x, f32 y, f32 z) { (GXWGFifo.f32 = (f32)(x)) ; (GXWGFifo.f32 = (f32)(y)) ; (GXWGFifo.f32 = (f32)(z)) ; }
+static inline void VERT(f32 x, f32 y, f32 z) { GXPosition3f32(x, y, z); }
 void fn_1_D5FA8(s32 heap, HeapView *pos, f32 width, f32 height) {
 HeapBlock *head;
 u32 lo;

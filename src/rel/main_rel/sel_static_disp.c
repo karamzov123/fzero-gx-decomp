@@ -5792,7 +5792,7 @@ typedef struct {
 	f32 field_2C;
 	u32 flags;
 	u8 pad1[4];
-	u32 unk_38;
+	GXColor color;
 	u8 color_add[3];
 	u8 pad2[0x19];
 } fn_1_13DDB8_Packet;
@@ -5812,7 +5812,7 @@ void fn_1_13DDB8(void) {
 	p.z = 80.0f;
 	p.field_2C = 0.3f;
 	p.flags = 10;
-	*(GXColor *)&p.unk_38 = lbl_1_rodata_8DE8;
+	p.color = lbl_1_rodata_8DE8;
 	p.color_add[0] = p.color_add[1] = p.color_add[2] = 160.0f * (1.0f + lbl_8006D188((s32)(65536.0f * (lbl_801A66A0 % 120) / 120.0f))) / 2.0f;
 	p.field_2C = 0.3f;
 	fn_1_4F734((FontDrawPacket *)&p);
@@ -5824,7 +5824,7 @@ void fn_1_13DDB8(void) {
 		p.y = 396.0f;
 		p.z = 80.0f;
 		p.flags = 0x8000A;
-		*(GXColor *)&p.unk_38 = lbl_1_rodata_8DEC;
+		p.color = lbl_1_rodata_8DEC;
 		p.color_add[0] = p.color_add[1] = p.color_add[2] = 80.0f * (1.0f + lbl_8006D188((s32)(65536.0f * (lbl_801A66A0 % 120) / 120.0f))) / 2.0f;
 		p.field_2C = 0.3f;
 		fn_1_4F734((FontDrawPacket *)&p);

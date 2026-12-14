@@ -1158,19 +1158,7 @@ u32 fn_1_47268(void) {
     return total;
 }
 
-typedef union PPCWGPipe {
-    u8 u8;
-    u16 u16;
-    u32 u32;
-    s8 s8;
-    s16 s16;
-    s32 s32;
-    f32 f32;
-    f64 f64;
-} PPCWGPipe;
-
-/* GX write-gather FIFO: hardware register, every store must reach it. */
-volatile PPCWGPipe GXWGFifo : FZGX_ADDR_GXFIFO;
+#include "dolphin/GXVert.h"
 
 typedef struct Pos {
     f32 x, y, z;
@@ -1181,9 +1169,7 @@ typedef struct Color {
 } Color;
 
 static inline void VERT(f32 x, f32 y, f32 z) {
-    GXWGFifo.f32 = x;
-    GXWGFifo.f32 = y;
-    GXWGFifo.f32 = z;
+    GXPosition3f32(x, y, z);
 }
 
 /* Draws the ARAM map: the whole range, the free range and one bar per slot coloured by its flags. */

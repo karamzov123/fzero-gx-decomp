@@ -1510,54 +1510,7 @@ void fn_1_1049E0(void *arg0, f32 arg1) {
 }
 
 #include "dolphin/types.h"
-#include "dolphin/hw_regs.h"
-
-/* begin dolphin/gx.h (deltawave784/fzgx, CC0) */
-#ifndef DOLPHIN_GX_H
-#define DOLPHIN_GX_H
-
-
-/* The GX write-gather pipe: one memory-mapped port at GX_FIFO_BASE (dolphin/hw_regs.h), written through
-   the member whose width the command needs. Declared as an MWCC absolute object: every store is
-   emitted in order, addressed by literal (`lis rX, 0xCC01; stb rY, -0x8000(rX)`) with no
-   relocation, and the named object cannot alias the `gx` context, which keeps retail's schedule.
-   Proven by GXSetViewportJitter (GXSetViewportJitter) and GXSetFog (GXSetFog). */
-typedef union PPCWGPipe {
-    u8 u8;
-    u16 u16;
-    u32 u32;
-    s8 s8;
-    s16 s16;
-    s32 s32;
-    f32 f32;
-    f64 f64;
-} PPCWGPipe;
-typedef PPCWGPipe WGPipe;
-
-volatile PPCWGPipe GXWGFifo : GX_FIFO_BASE; /* volatile: hardware port */
-
-#define GX_WRITE_U8(v) (GXWGFifo.u8 = (u8)(v))
-#define GX_WRITE_U16(v) (GXWGFifo.u16 = (u16)(v))
-#define GX_WRITE_U32(v) (GXWGFifo.u32 = (u32)(v))
-#define GX_WRITE_F32(v) (GXWGFifo.f32 = (f32)(v))
-
-/* BP (raster) register write: command byte 0x61 followed by the register word. */
-#define GX_WRITE_RAS_REG(value)  \
-    do {                         \
-        GXWGFifo.u8 = 0x61;      \
-        GXWGFifo.u32 = (value);  \
-    } while (0)
-
-/* XF register write: command byte 0x10, then (count - 1) << 16 | address, then the data words. */
-#define GX_WRITE_XF_REG_HDR(addr, count) \
-    do {                                  \
-        GXWGFifo.u8 = 0x10;               \
-        GXWGFifo.u32 = (((count) - 1) << 16) | (addr); \
-    } while (0)
-
-#endif
-
-/* end dolphin/gx.h */
+#include "dolphin/GXVert.h"
 
 typedef struct { f32 x, y, z; } Vec;
 
@@ -1591,7 +1544,6 @@ extern void lbl_8006D758(void);
 extern void lbl_8006DB30(void);
 extern void lbl_8006E0B4(f32, f32, f32);
 extern void lbl_8006E15C(f32, f32, f32);
-#define __WGPIPE GXWGFifo.f32
 
 void fn_1_1050D0(void) {
     Vec *p_lbl_1_data_3F2EC;
@@ -1632,18 +1584,10 @@ void fn_1_1050D0(void) {
         loc[2] = p_lbl_1_data_3F2EC[p_lbl_1_data_3F28C->vtx[2]];
         loc[3] = p_lbl_1_data_3F2EC[p_lbl_1_data_3F28C->vtx[3]];
         GXBegin(128, 0, 4);
-        __WGPIPE = loc[0].x;
-        __WGPIPE = loc[0].y;
-        __WGPIPE = loc[0].z;
-        __WGPIPE = loc[1].x;
-        __WGPIPE = loc[1].y;
-        __WGPIPE = loc[1].z;
-        __WGPIPE = loc[2].x;
-        __WGPIPE = loc[2].y;
-        __WGPIPE = loc[2].z;
-        __WGPIPE = loc[3].x;
-        __WGPIPE = loc[3].y;
-        __WGPIPE = loc[3].z;
+        GXPosition3f32(loc[0].x, loc[0].y, loc[0].z);
+        GXPosition3f32(loc[1].x, loc[1].y, loc[1].z);
+        GXPosition3f32(loc[2].x, loc[2].y, loc[2].z);
+        GXPosition3f32(loc[3].x, loc[3].y, loc[3].z);
     }
     fn_80072864(0);
     fn_1_56000(1, 1, 1);

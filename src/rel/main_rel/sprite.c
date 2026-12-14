@@ -956,16 +956,14 @@ s32 fn_1_4EC74(const FontDrawPacket *packet) {
 
 /* fzgx:begin fn_1_4EDAC */
 #include "dolphin/gx.h"
+#include "dolphin/GXVert.h"
 
 static inline void draw_vertex(Vec3 *v, f32 u, f32 t) {
     f32 z = v->z;
     f32 y = v->y;
     f32 x = v->x;
-    GXWGFifo.f32 = x;
-    GXWGFifo.f32 = y;
-    GXWGFifo.f32 = z;
-    GXWGFifo.f32 = u;
-    GXWGFifo.f32 = t;
+    GXPosition3f32(x, y, z);
+    GXTexCoord2f32(u, t);
 }
 
 static inline u32 draw_perspective(FontDrawPacket *packet) {

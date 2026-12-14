@@ -629,13 +629,14 @@ static inline void DB9B0_cross(Vec3 *a, Vec3 *b, Vec3 *out) {
     out->z = z;
 }
 
+#include "dolphin/GXVert.h"
+
 static inline void DB9B0_position_yzx(f32 y, f32 z, f32 x) {
-    GXWGFifo.f32 = x; GXWGFifo.f32 = y; GXWGFifo.f32 = z;
+    GXPosition3f32(x, y, z);
 }
 static inline void DB9B0_position(f64 x, f32 y, f32 z) {
-    GXWGFifo.f32 = x; GXWGFifo.f32 = y; GXWGFifo.f32 = z;
+    GXPosition3f32((f32)x, y, z);
 }
-#include "dolphin/GXVert.h"
 
 void fn_1_DB9B0(void *arg0) {
     s32 v3_r2;
