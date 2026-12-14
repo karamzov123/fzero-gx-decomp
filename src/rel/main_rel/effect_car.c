@@ -2669,7 +2669,9 @@ void fn_1_6E140(Vec3_T *arg0, Vec3_T *arg1, f32 arg2) {
     fn_1_58F50(&x);
 }
 }
-/* WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x3010..0x301C in retail order (strip_allow.txt). */
+/* WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x3010..0x301C in retail order (strip_allow.txt).
+ * Measured: an unused initialised vector in fn_1_6E320 leaves the same image, but no sibling function has one, so nothing
+ * shows that the vector was there. */
 static void effect_car_stripped_3(f32 *f) {
     f32 v[3] = {0.0f, 0.1f, 2.0f};
 
@@ -3518,7 +3520,8 @@ setup:
     goto loop; /* fzgx-allow: S1 return from shared loop-entry setup */
 }
 #undef FN6FFA0_RAND
-/* WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x30CC..0x30D8 in retail order (strip_allow.txt). */
+/* WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x30CC..0x30D8 in retail order (strip_allow.txt).
+ * Measured: an unused initialised vector in fn_1_702A0 leaves the same image; see effect_car_stripped_3. */
 static void effect_car_stripped_5(f32 *f) {
     f32 v[3] = {0.0f, 0.0f, 0.0f};
 

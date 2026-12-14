@@ -136,7 +136,9 @@ void bg_lig_b_stripped_spawner_a(Vec3 *out_up, Vec3 *out_zero, f64 *out_d, f32 *
     out_d[5] = 1.5;
 }
 
-/* WARNING: compiler-diff device, not original code (see bg_lig_b_stripped_spawner_a). */
+/* WARNING: compiler-diff device, not original code (see bg_lig_b_stripped_spawner_a).
+ * Measured: an unused initialised vector in fn_1_D6C10 leaves the same image. With fn_1_D6C10's zero vector it would
+ * repeat the up and zero pair of bg_lig_b_stripped_spawner_a, but no function in retail shows such an unused vector. */
 void bg_lig_b_stripped_spawner_b(Vec3 *out_up) {
     Vec3 up = {0.0f, 1.0f, 0.0f};
 

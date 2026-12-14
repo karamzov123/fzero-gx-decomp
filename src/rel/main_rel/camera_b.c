@@ -1455,7 +1455,9 @@ typedef struct {
 /* WARNING: compiler-diff device, not original code. Retail .rodata holds 0.02, 64.0f, 135.0 and then 24 zero
  * bytes (two vector templates) between fn_1_A888's literals and fn_1_AFC8's 1.0, and no function of this file
  * reads them. The functions that used them were dead-stripped from the retail link (strip_allow.txt). These two
- * stubs only put the values back; what the originals did is unknown. */
+ * stubs only put the values back; what the originals did is unknown.
+ * Measured: two unused initialised vectors in fn_1_AFC8 leave the same image as camera_b_stripped_vectors. fn_1_B870 has
+ * such a pair but uses it, so nothing shows that fn_1_AFC8 had one. */
 static f32 camera_b_stripped_literals(f32 value) {
     value = 0.02 * value;
     value += 64.0f;

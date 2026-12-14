@@ -332,7 +332,10 @@ void fn_1_C038(f32 start, f32 end, s32 frames) {
 
 /* WARNING: compiler-diff device, not original code. Retail .rodata holds 0.5f between fn_1_C038's
  * 0.0f and fn_1_C268's 55.0, while its first users (fn_1_C3B8, fn_1_CC5C) come later. Stripped
- * like camera_c_stripped_pers. */
+ * like camera_c_stripped_pers.
+ * Measured for both: under -inline auto a plain static lens reset before fn_1_B870 and a plain static easing step
+ * before camera_save_slot create these two words and fn_1_B870 and fn_1_C3B8 still match, but fn_1_C770 then
+ * inlines four functions that retail calls, so the file keeps -inline on,noauto and the helpers stay calls. */
 static f32 camera_c_stripped_half(f32 value) {
     return value * 0.5f;
 }
