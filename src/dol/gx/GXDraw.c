@@ -1,5 +1,6 @@
 #include <dolphin/gx.h>
 #include <dolphin/gx/GXPriv.h>
+#include "msl/math.h"
 
 extern f32 cosf(f32);
 extern f32 sinf(f32);
@@ -45,10 +46,15 @@ static inline void RestoreVertState(void) {
     GXSetVtxAttrFmtv(GX_VTXFMT3, lbl_801781F0);
 }
 
-/* WARNING: compiler-diff device, not original code: the literal pool opens with 0.0f ahead of GXDrawCylinder's
- * 1.0f, the order of code the linker stripped. This uncalled stub stands in for it and is stripped the same way. */
-static void GXDraw_stripped_layout(void) {
-    GXPosition3f32(0.0f, 0.0f, 0.0f);
+/* Follows zeldaret/tp (CC0, dcb97bed, libs/dolphin/src/gx/GXDraw.c), where it precedes GXDrawCylinder. The
+ * polyhedra that call it are not in this game and the linker strips it. REVIEW NOTE: that this build's GXDraw.c
+ * had it is inferred from the 0.0f that opens the literal pool, which is sqrtf's. */
+static void normalize(f32 v[3]) {
+    f32 d = sqrtf((v[0] * v[0]) + (v[1] * v[1]) + (v[2] * v[2]));
+
+    v[0] /= d;
+    v[1] /= d;
+    v[2] /= d;
 }
 
 void GXDrawCylinder(u8 numEdges) {
