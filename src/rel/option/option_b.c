@@ -10,15 +10,15 @@ typedef struct {
 } Obj_4_bss_5630;
 
 extern void fn_1_B9BE0(void);
-extern void fn_1_B9DE8(void *);
-extern u32 fn_1_B9C0C(void);
+extern void fn_1_B9DE8(Obj_4_bss_5630 *);
+extern void fn_1_B9C0C(void);
 extern u32 fn_1_1380F0(char *);
 extern u32 fn_1_13ABA8(u32);
-extern u32 fn_1_B7C00(void);
-extern s8 fn_1_BA144(u32 *);
-extern u32 fn_1_BC310(void *);
-extern u32 fn_1_C0510(void *);
-extern u32 fn_1_C1394(void *);
+extern u8 fn_1_B7C00(void);
+extern s32 fn_1_BA144(Obj_4_bss_5630 *);
+extern void fn_1_BC310(Obj_4_bss_5630 *);
+extern void fn_1_C0510(Obj_4_bss_5630 *);
+extern void fn_1_C1394(Obj_4_bss_5630 *);
 extern s32 lbl_801A66B4;
 
 void fn_4_ACF0(void);
@@ -84,7 +84,7 @@ void fn_4_AC58(void) {
 #if VERSION == VERSION_JPN
     fn_1_13ABA8(0x28000000);
 #else
-    if ((u8)fn_1_B7C00() || (s32)lbl_4_bss_5630.unk_22 == 2) {
+    if (fn_1_B7C00() || (s32)lbl_4_bss_5630.unk_22 == 2) {
         fn_1_13ABA8(0);
     } else {
 #if VERSION == VERSION_PAL
@@ -100,24 +100,18 @@ void fn_4_AC58(void) {
 }
 
 void fn_4_ACF0(void) {
-    u32 v0;
-    u32 t0;
-    t0 = fn_1_BA144((u32 *)&lbl_4_bss_5630);
-    v0 = t0;
-    if (t0 == 0) {
-    lbl_4_data_2F1C = 1;
-    } else {
-    if ((s8)t0 == 1) {
-    lbl_4_bss_5678 = 78;
-    }
+    s8 result = fn_1_BA144(&lbl_4_bss_5630);
+
+    if (result == 0) {
+        lbl_4_data_2F1C = 1;
+    } else if (result == 1) {
+        lbl_4_bss_5678 = 78;
     }
 }
 
 void fn_4_AD44(void) {
-    u32 t0;
-    t0 = fn_1_B7C00();
-    if ((t0 & 0xFF) == 0) {
-    fn_1_BC310(&lbl_4_bss_5630);
+    if (fn_1_B7C00() == 0) {
+        fn_1_BC310(&lbl_4_bss_5630);
     }
 }
 
@@ -131,11 +125,9 @@ void fn_4_ADAC(void) {
 }
 
 void fn_4_ADB0(void) {
-    u32 t0;
-    t0 = fn_1_B7C00();
-    if ((t0 & 0xFF) == 0) {
-    lbl_4_data_2F1C = 0;
-    fn_1_C1394(&lbl_4_bss_5630);
+    if (fn_1_B7C00() == 0) {
+        lbl_4_data_2F1C = 0;
+        fn_1_C1394(&lbl_4_bss_5630);
     }
 }
 

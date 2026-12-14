@@ -11,45 +11,18 @@
 struct fn_4_250_Copy88 { u32 a[22]; };
 
 /* fn_4_250 */
-struct fn_4_250_lbl_4_rodata_0 {
-    f32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-};
 
 /* fn_4_2D4 */
 
 /* fn_4_2D4 */
-typedef struct fn_4_2D4_OptionRow {
-    u32 unk_0;
-    char *text[6];
-} fn_4_2D4_OptionRow;
 
 /* _prolog */
-struct _prolog_lbl_4_bss_0 {
-    u8 pad_0[0x4];
-    u32 unk_4;
-    u32 unk_8;
-    u8 unk_C;
-    u8 unk_D;
-    u8 unk_E;
-};
 
 /* _prolog */
-struct _prolog_data {
-    u8 pad_0[0x1250];
-};
 
 /* _prolog */
-struct _prolog_lbl_801A6410 {
-    u32 unk_0;
-};
 
 /* _prolog */
-struct _prolog_lbl_1_bss_970 {
-    u32 unk_0;
-    u8 unk_4;
-};
 
 /* _prolog */
 struct _prolog_lbl_1_bss_71684 {
@@ -73,46 +46,19 @@ struct OptSoundBank {
 };
 
 /* fn_4_9B0 */
-struct fn_4_9B0_lbl_4_data_1260_0_E44 {
-    u8 pad_0[0x20];
-    u32 unk_20;
-    u32 unk_24;
-    u32 unk_28;
-};
 
 /* fn_4_9B0 */
-struct fn_4_9B0_lbl_4_data_1260 {
-    struct fn_4_9B0_lbl_4_data_1260_0_E44 unk_0[1];
-};
 
 /* fn_4_A0C */
-typedef struct Color4 {
-    u8 c[4];
-} Color4;
 
 /* fn_4_A0C */
-typedef struct OptionRow {
-    u32 unk_0;
-    char *text[6];
-} OptionRow;
 
 /* fn_4_A0C */
-struct fn_4_A0C_bss_970 {
-    u32 unk_0;
-    u8 unk_4;
-};
 
 /* fn_4_A0C */
 typedef struct RowCounter { u32 value; } RowCounter;
 
 /* fn_4_D10 */
-struct fn_4_D10_lbl_4_bss_0 {
-    u16 unk_0;
-    u8 pad_2[0x6];
-    u32 unk_8;
-    u8 pad_C[0x4];
-    u16 unk_10;
-};
 
 /* fn_4_D7C */
 struct fn_4_D7C_lbl_1_bss_970 {
@@ -126,16 +72,8 @@ struct fn_4_D7C_lbl_1_bss_6EAB4 {
 };
 
 /* fn_4_D7C */
-struct fn_4_D7C_lbl_1_bss_9F8 {
-    u8 pad_0[0x8];
-    u16 unk_8;
-};
 
 /* fn_4_D7C */
-struct fn_4_D7C_lbl_4_data_144C {
-    s16 unk_0;
-    u8 pad_2[0x1A];
-};
 
 /* fn_4_EF8 */
 typedef struct { s8 x, y; } StickPoint;
@@ -161,7 +99,6 @@ typedef union PPCWGPipe {
 } PPCWGPipe;
 
 /* fn_4_18B8 */
-typedef PPCWGPipe WGPipe;
 
 /* fn_4_18B8 */
 
@@ -188,56 +125,12 @@ typedef struct {
 
 
 /* fn_4_3128 */
-struct fn_4_3128_Rodata {
-    u8 pad_0[0x8];
-    f32 unk_8;
-    u8 pad_C[0x3C];
-    f32 unk_48;
-    u8 pad_4C[0x4];
-    f32 unk_50;
-    u8 pad_54[0x4];
-    f32 unk_58;
-    u8 pad_5C[0x60];
-    f32 unk_BC;
-    f32 unk_C0;
-    f32 unk_C4;
-    u8 pad_C8[0x4];
-    f32 unk_CC;
-    u8 pad_D0[0x1D4 - 0xD0];
-    f32 unk_1D4;
-    f32 unk_1D8;
-    f32 unk_1DC;
-    f32 unk_1E0;
-};
 
 /* fn_4_347C */
-struct fn_4_347C_lbl_1_bss_9C8_0_E12 {
-    u8 pad_0[0x2];
-    u8 unk_2;
-    u8 unk_3;
-    u8 pad_4[0x8];
-};
 
 /* fn_4_347C */
-struct fn_4_347C_lbl_4_bss_0 {
-    u16 unk_0;
-    u8 pad_2[0x6];
-    u32 unk_8;
-    u8 pad_C[0x4];
-    u16 unk_10;
-    u8 pad_12[0x46];
-    u8 unk_58;
-    u8 unk_59;
-    u8 unk_5A;
-    u8 unk_5B;
-    u8 unk_5C;
-    u8 unk_5D;
-};
 
 /* fn_4_347C */
-struct fn_4_347C_lbl_1_bss_9C8 {
-    struct fn_4_347C_lbl_1_bss_9C8_0_E12 unk_0[1];
-};
 
 /* fn_4_3568 */
 typedef struct { u32 unk_0; u32 unk_4; } Sig_fn_1_B7F58_Result;
@@ -246,30 +139,13 @@ typedef struct { u32 unk_0; u32 unk_4; } Sig_fn_1_B7F58_Result;
 typedef struct { u8 r, g, b, a; } Sig_fn_800081C8_Color;
 
 /* fn_4_3568 */
-typedef Sig_fn_800081C8_Color Sig_fn_1_4D4C8_Color4_4D4C8;
 
 /* fn_4_3568 */
-struct fn_4_9C14_lbl_4_rodata_0 {
-    u8 pad_0[0x8]; f32 unk_8;
-    u8 pad_C[0x40]; f32 unk_4C; f32 unk_50;
-    u8 pad_54[0x4]; f32 unk_58; u8 pad_5C[0x70]; f32 unk_CC;
-    u8 pad_D0[0x58]; f32 unk_128;
-    u8 pad_12C[0x10]; f32 unk_13C;
-    u8 pad_140[0xD0]; f32 unk_210; u8 pad_214[0x188]; f32 unk_39C; f32 unk_3A0; f32 unk_3A4; f32 unk_3A8;
-    u32 unk_3AC; u32 unk_3B0; u32 unk_3B4; u32 unk_3B8; u32 unk_3BC;
-    u32 unk_3C0; u32 unk_3C4; u32 unk_3C8; f32 unk_3CC; f32 unk_3D0;
-    u8 pad_3D4[8]; f32 unk_3DC; f32 unk_3E0;
-    u8 pad_3E4[0xC]; u32 unk_3F0; u32 unk_3F4; f32 unk_3F8;
-    f32 unk_3FC; u32 unk_400; u32 unk_404; u32 unk_408; u32 unk_40C;
-};
 
 /* fn_4_3568 */
 struct fn_4_9C14_Save { u32 words[0x14D8]; };
 
 /* fn_4_3568 */
-struct fn_4_9C14_lbl_1_bss_9F8 {
-    u8 pad_0[8]; u16 unk_8; u8 pad_A[6]; u16 unk_10; u16 unk_12;
-};
 
 /* fn_4_3568 */
 struct fn_4_9C14_Request { u8 unk_0; u8 pad_1[3]; u32 unk_4; void *unk_8; void *unk_C; u8 pad_10[0x14]; };
@@ -297,90 +173,21 @@ typedef double f64;
 struct fn_4_40C4_Copy88 { u32 a[22]; };
 
 /* fn_4_40C4 */
-struct fn_4_40C4_lbl_4_rodata_0 {
-u8 pad_0[8]; f32 unk_8; u32 color_C; f64 unk_10; f64 unk_18; u8 pad20[8]; f64 unk_28; f64 unk_30; u32 color_38; f32 unk_3C; u32 color_40; f32 unk_44; f32 unk_48; f32 unk_4C; f32 unk_50; f32 unk_54; u8 pad58[8]; f64 unk_60; f64 unk_68; f32 unk_70; u32 pad74; f64 unk_78; u8 pad80[16]; f64 unk_90; u8 pad98[0x2c]; f32 unk_C4; f32 unk_C8; u8 padCC[0x74]; f32 unk_140; u8 pad144[0x54]; f32 unk_198; u32 pad19C; f32 unk_1A0; u8 pad1A4[0x44]; f64 unk_1E8; f32 unk_1F0; f32 unk_1F4; f32 unk_1F8; f32 unk_1FC; f64 unk_200; f64 unk_208; f32 unk_210; f32 unk_214;
-};
 
 /* fn_4_40C4 */
 struct D { u8 pad[0x20]; char *t20[6]; u8 pad38[0x8e0-0x38]; char *t8E0[8]; char *t900[8]; };
 
 /* fn_4_467C */
-struct fn_4_467C_lbl_4_bss_0 {
-    u16 unk_0;
-    u8 pad_2[0x2];
-    s32 unk_4;
-    u32 unk_8;
-    u8 pad_C[0x4];
-    u16 unk_10;
-    u8 pad_12[0xA8];
-    u8 unk_BA;
-    u8 unk_BB;
-    u8 unk_BC;
-    u8 unk_BD;
-    s8 unk_BE;
-    u8 unk_BF;
-    u16 unk_C0;
-};
 
 /* fn_4_4784 */
-struct fn_4_4784_lbl_4_bss_0 {
-    u16 unk_0;
-    u8 pad_2[0x2];
-    u32 unk_4;
-    u32 unk_8;
-    u8 pad_C[0x4];
-    u16 unk_10;
-    u8 pad_12[0xA8];
-    u8 unk_BA;
-    u8 unk_BB;
-    u8 pad_BC[0x1];
-    u8 unk_BD;
-    u8 unk_BE;
-    u8 pad_BF[0x1];
-    u16 unk_C0;
-};
 
 /* fn_4_4834 */
-struct fn_4_4834_lbl_4_bss_0 {
-    u8 pad_0[0x8];
-    u32 unk_8;
-    u8 pad_C[0x2];
-    u8 unk_E;
-    u8 pad_F[0x1];
-    u16 unk_10;
-    u8 pad_12[0xA6];
-    u16 unk_B8;
-    u8 unk_BA;
-    u8 unk_BB;
-    u8 unk_BC;
-    u8 unk_BD;
-    u8 unk_BE;
-};
 
 /* fn_4_4834 */
-struct fn_4_4834_lbl_1_bss_9F8 {
-    u8 pad_0[0x8];
-    u16 unk_8;
-    u8 pad_A[0x6];
-    u16 unk_10;
-    u16 unk_12;
-};
 
 /* fn_4_4834 */
-struct fn_4_4834_lbl_1_bss_718E0 {
-    u8 pad_0[0x2];
-    u8 unk_2;
-};
 
 /* fn_4_4B10 */
-struct fn_4_4B10_state {
-    u16 unk_0;
-    u8 pad_2[0x2];
-    u32 unk_4;
-    u32 unk_8;
-    u8 pad_C[0xB4];
-    u16 unk_C0;
-};
 
 /* fn_4_4B74 */
 typedef struct OptionScene {
@@ -412,88 +219,18 @@ typedef struct OptionLabel {
 } OptionLabel;
 
 /* fn_4_4B74 */
-struct fn_4_4B74_obj {
-    u16 unk_0;
-    u16 unk_2;
-    u16 unk_4;
-    u16 unk_6;
-    u32 unk_8;
-    u32 unk_C;
-    u32 unk_10;
-    u32 unk_14;
-    u32 unk_18;
-};
 
 /* fn_4_4DF8 */
 
 /* fn_4_4DF8 */
-typedef struct fn_4_4DF8_Packet {
-    u32 image;
-    f32 x, y, z;
-    f32 scale_x, scale_y;
-    f32 u0, v0, u1, v1;
-    s16 rotation_z, rotation_y;
-    f32 alpha;
-    u32 flags;
-    f32 depth;
-    GXColor color, color_add;
-    u32 format;
-    u16 width, height;
-    void *pixels;
-    void *secondary;
-    void *vertex_callback;
-    u32 unk_54;
-} fn_4_4DF8_Packet;
 
 /* fn_4_4DF8 */
-typedef struct fn_4_4DF8_Bind {
-    u16 button[4];
-    u32 stick[5];
-} fn_4_4DF8_Bind;
 
 /* fn_4_63D4 */
-struct fn_4_63D4_bss {
-u8 pad_0[0x118];
-u8 unk_118;
-u8 pad_119[0x2];
-u8 unk_11B;
-u8 unk_11C;
-u8 pad_11D;
-u8 unk_11E;
-};
 
 /* fn_4_63D4 */
-struct fn_4_63D4_rodata {
-u8 pad_0[0x8];
-f32 unk_8;
-u8 pad_C[0x3C];
-f32 unk_48;
-u8 pad_4C[0x4];
-f32 unk_50;
-u8 pad_54[0x4];
-f32 unk_58;
-u8 pad_5C[0x60];
-f32 unk_BC;
-f32 unk_C0;
-f32 unk_C4;
-};
 
 /* fn_4_6678 */
-struct fn_4_6678_lbl_4_bss_0 {
-    u16 unk_0;
-    u8 pad_2[0x6];
-    u32 unk_8;
-    u8 pad_C[0x4];
-    u16 unk_10;
-    u8 pad_12[0x106];
-    u8 unk_118;
-    u8 pad_119[0x2];
-    u8 unk_11B;
-    u8 pad_11C[0x2];
-    u8 unk_11E;
-    u8 pad_11F[0x155];
-    u8 unk_274;
-};
 
 /* fn_4_6720 */
 /* One controller kind's button bindings: four buttons, then five stick/trigger masks. */
@@ -514,199 +251,36 @@ typedef struct {
 } PadInput;
 
 /* fn_4_6720 */
-typedef struct {
-    u8 pad_0[0x8];
-    u16 unk_8;
-} PadD58;
 
 /* fn_4_7C38 */
-struct fn_4_7C38_lbl_4_bss_0 {
-    u16 unk_0;
-    u8 pad_2[0x6];
-    u32 unk_8;
-    u8 pad_C[0x4];
-    u16 unk_10;
-};
 
 /* fn_4_7CA4 */
-struct fn_4_7CA4_lbl_4_bss_0 {
-    u8 pad_0[0x8];
-    u32 unk_8;
-    u8 unk_C;
-    u8 pad_D[0x3];
-    u16 unk_10;
-};
 
 /* fn_4_80EC */
-struct fn_4_80EC_lbl_4_bss_0 {
-    u16 unk_0;
-    u8 pad_2[0x6];
-    u32 unk_8;
-    u8 pad_C[0x4];
-    u16 unk_10;
-};
 
 /* fn_4_8158 */
-struct fn_4_8158_lbl_4_bss_0 {
-    u8 pad_0[0x8];
-    u32 unk_8;
-    u8 pad_C[0x1];
-    u8 unk_D;
-    u8 pad_E[0x2];
-    u16 unk_10;
-};
 
 /* fn_4_82A0 */
-struct fn_4_82A0_Bss {
-    u8 pad_0[0x2];
-    u8 unk_2;
-    u8 pad_3[0x27D];
-    u8 unk_280;
-    u8 unk_281;
-    u8 unk_282;
-};
 
 /* fn_4_82A0 */
-struct fn_4_82A0_Data {
-    u8 pad_0[0x2D72];
-    u8 unk_2D72;
-    u8 pad_2D73;
-    s16 unk_2D74;
-};
 
 /* fn_4_82A0 */
-struct fn_4_82A0_Rodata {
-    u8 pad_0[0x8];
-    f32 unk_8;
-    u32 unk_C;
-    f64 unk_10;
-    f64 unk_18;
-    u8 pad_20[0x8];
-    f64 unk_28;
-    f64 unk_30;
-    u8 pad_38[0xC];
-    f32 unk_44;
-    f32 unk_48;
-    u8 pad_4C[0x4];
-    f32 unk_50;
-    u8 pad_54[0x4];
-    f32 unk_58;
-    u8 pad_5C[0x4];
-    f64 unk_60;
-    f64 unk_68;
-    u8 pad_70[0x14];
-    f32 unk_84;
-    f64 unk_88;
-    f64 unk_90;
-    f64 unk_98;
-    f32 unk_A0;
-    u8 pad_A4[0x4];
-    f64 unk_A8;
-    u8 pad_B0[0x4];
-    f32 unk_B4;
-    u8 pad_B8[0x4];
-    f32 unk_BC;
-    f32 unk_C0;
-    u8 pad_C4[0x4];
-    f32 unk_C8;
-    f32 unk_CC;
-    u8 pad_D0[0x394 - 0xD0];
-    f32 unk_394;
-    f32 unk_398;
-};
 
 /* fn_4_869C */
-struct fn_4_869C_lbl_4_bss_0 {
-    u16 unk_0;
-    u8 pad_2[0x6];
-    u32 unk_8;
-    u8 pad_C[0x4];
-    u16 unk_10;
-    u8 pad_12[0x26E];
-    u8 unk_280;
-    u8 pad_281[0x1];
-    u8 unk_282;
-    u8 unk_283;
-};
 
 /* fn_4_869C */
-struct fn_4_869C_lbl_1_bss_718E0 {
-    u8 pad_0[0x3];
-    u8 unk_3;
-};
 
 /* fn_4_8720 */
-struct fn_4_8720_lbl_4_bss_0 {
-    u8 pad_0[0x8];
-    u32 unk_8;
-    u8 pad_C[0x2];
-    u8 unk_E;
-    u8 pad_F[0x1];
-    u16 unk_10;
-    u8 pad_12[0xA6];
-    u16 unk_B8;
-    u8 pad_BA[0x1C6];
-    u8 unk_280;
-    u8 unk_281;
-    u8 unk_282;
-    u8 unk_283;
-};
 
 /* fn_4_8720 */
-struct fn_4_8720_lbl_1_bss_9F8 {
-    u8 pad_0[0x8];
-    u16 unk_8;
-    u8 pad_A[0x6];
-    u16 unk_10;
-    u16 unk_12;
-};
 
 /* fn_4_8720 */
-struct fn_4_8720_lbl_1_bss_718E0 {
-    u8 pad_0[0x3];
-    u8 unk_3;
-};
 
 /* fn_4_89E4 */
-struct fn_4_89E4_lbl_4_bss_0 {
-    u16 unk_0;
-    u8 pad_2[0x6];
-    u32 unk_8;
-    u8 pad_C[0x4];
-    u16 unk_10;
-};
 
 /* fn_4_8DC0 */
-struct fn_4_8DC0_lbl_4_bss_0 {
-    u16 unk_0;
-    u8 pad_2[0x6];
-    u32 unk_8;
-    u8 pad_C[0x4];
-    u16 unk_10;
-    u8 pad_12[0x273];
-    u8 unk_285;
-    u8 unk_286;
-};
 
 /* fn_4_9B20 */
-struct fn_4_9B20_lbl_4_bss_0 {
-    u16 unk_0;
-    u8 pad_2[0x6];
-    u32 unk_8;
-    u8 pad_C[0x285];
-    u8 unk_291;
-    u8 pad_292[0x2];
-    u8 unk_294;
-    u8 pad_295[0x5383];
-    u8 unk_5618;
-    u8 unk_5619;
-    u8 unk_561A;
-    u8 unk_561B;
-    u32 unk_561C;
-    u8 unk_5620;
-    u8 unk_5621;
-    u8 unk_5622;
-};
 
 
 extern void ADXT_Stop(u32);
@@ -788,11 +362,6 @@ extern s32 fn_1_B800C(u32);
 extern u32 fn_1_B80F0(u32);
 extern u32 fn_1_B8170(u32);
 extern void fn_1_B9904(u32, u32, u32, u32);
-extern u32 fn_1_B9C0C(void);
-extern s8 fn_1_BA144(u32 *);
-extern u32 fn_1_BC310(void *);
-extern u32 fn_1_C0510(void *);
-extern u32 fn_1_C1394(void *);
 extern void fn_1_C34F0(void);
 extern u32 fn_1_C3688(void);
 extern u32 fn_1_F70D0(u32);
@@ -864,7 +433,6 @@ typedef struct {
 extern OptionSave lbl_1_bss_718E0;
 extern u32 lbl_1_bss_7F0C0[0x14D8];
 extern u8 lbl_1_bss_8B3A0[];
-extern s16 lbl_1_bss_960;
 extern s16 lbl_1_bss_962;
 extern u16 lbl_1_bss_968;
 extern u16 lbl_1_bss_96A;
@@ -1518,19 +1086,14 @@ s16 lbl_4_data_1214 = -1;
 #endif
 
 void fn_4_250(void) {
-    f32 v0;
-    f32 v1;
     FontDrawPacket loc_8;
-    /* frame */
     loc_8 = lbl_1_rodata_26F8;
-    v0 = (167.0f);
-    v1 = (38.0f);
-    loc_8.image = (0x10000 - 28668);
-    loc_8.x = v0;
-    loc_8.y = v1;
-    loc_8.z = (0.5f);
+    loc_8.image = 0x9004;
+    loc_8.x = 167.0f;
+    loc_8.y = 38.0f;
+    loc_8.z = 0.5f;
     loc_8.flags = 10;
-    fn_1_4F734((FontDrawPacket *)&loc_8);
+    fn_1_4F734(&loc_8);
 }
 
 static inline f64 fn_4_2D4_operand(f64 right, f64 left) { return left + right; }
@@ -1547,7 +1110,7 @@ static void option_draw_cursor(f32 x, f32 y, f32 z, f32 w, f32 h, f32 scale) {
     packet.scale_x = (w + 78.0 * scale) / 8.0;
     packet.scale_y = (h + 28.0 * scale) / 8.0;
     packet.flags = 10;
-    packet.alpha = 0.3 * (1.0 + lbl_8006D188(((lbl_4_bss_2 << 10) + 0x4000)));
+    packet.alpha = 0.3 * (1.0 + lbl_8006D188((lbl_4_bss_2 << 10) + 0x4000));
     packet.color = color;
     fn_1_4F734(&packet);
 }
@@ -1581,7 +1144,7 @@ static void option_draw_mark(f32 x, f32 y, f32 z, f32 w) {
     packet.scale_x = w / 8.0;
     packet.scale_y = 3.5f;
     packet.flags = 9;
-    packet.alpha = 0.3 * (1.0 + lbl_8006D188(((lbl_4_bss_2 << 10) + 0x4000)));
+    packet.alpha = 0.3 * (1.0 + lbl_8006D188((lbl_4_bss_2 << 10) + 0x4000));
     packet.color = color;
     fn_1_4F734(&packet);
 }
@@ -1703,7 +1266,7 @@ static void fn_4_2D4(u32 arg0, char *arg1) {
         lbl_4_data_1213 = arg0;
         lbl_4_data_1214 = lbl_1_bss_962;
     }
-    option_draw_cursor(320.0 + (f64)(span * (arg0 == 0 ? -0.5 : 0.5)), 264.0f, 0.015f, right, 0.0f, 1.0f);
+    option_draw_cursor(320.0 + span * (arg0 == 0 ? -0.5 : 0.5), 264.0f, 0.015f, right, 0.0f, 1.0f);
     height = 72.0f;
     fn_1_53BD8(0, 320.0f, 240.0f, 96.0 + width, 48.0 + height, 0.025f);
 }
@@ -1759,10 +1322,7 @@ OptionScene lbl_4_data_1260[VERSION_SELECT(10, 11, 10)] = {
 };
 
 void fn_4_800(void) {
-    u8 value;
-
-    value = lbl_4_bss_2;
-    lbl_4_bss_2 = value + 1;
+    lbl_4_bss_2++;
 
     switch (lbl_1_bss_970.unk_0) {
     case 0:
@@ -1785,14 +1345,12 @@ void fn_4_800(void) {
 
 void fn_4_894(void) {
     u32 first_state;
-    u32 second_state;
 
     first_state = fn_1_435C(lbl_4_bss_4);
     first_state = fn_1_407C(first_state);
     fn_1_3CC4(first_state);
 
-    second_state = fn_1_435C(lbl_4_bss_8);
-    fn_1_407C(second_state);
+    fn_1_407C(fn_1_435C(lbl_4_bss_8));
 }
 
 // Module teardown: fades the overlay, resets the option camera and font state,
@@ -1810,24 +1368,20 @@ void _epilog(void) {
     fn_1_41A8();
     fn_1_435C(((struct OptHandle *)&lbl_4_bss_8)->unk_0);
     fn_1_41A8();
-    if (((struct OptHandle *)&lbl_1_bss_6EAD0)->unk_0 != 0) {
-        ADXT_SetOutVol(((struct OptSoundBank *)((struct OptHandle *)&lbl_1_bss_6EAD0)->unk_0)->unk_0, -999);
-        ADXT_SetOutVol(((struct OptSoundBank *)((struct OptHandle *)&lbl_1_bss_6EAD0)->unk_0)->unk_4, -999);
-        ADXT_Stop(((struct OptSoundBank *)((struct OptHandle *)&lbl_1_bss_6EAD0)->unk_0)->unk_0);
-        ADXT_Stop(((struct OptSoundBank *)((struct OptHandle *)&lbl_1_bss_6EAD0)->unk_0)->unk_4);
+    if (lbl_1_bss_6EAD0.unk_0 != 0) {
+        ADXT_SetOutVol(((struct OptSoundBank *)lbl_1_bss_6EAD0.unk_0)->unk_0, -999);
+        ADXT_SetOutVol(((struct OptSoundBank *)lbl_1_bss_6EAD0.unk_0)->unk_4, -999);
+        ADXT_Stop(((struct OptSoundBank *)lbl_1_bss_6EAD0.unk_0)->unk_0);
+        ADXT_Stop(((struct OptSoundBank *)lbl_1_bss_6EAD0.unk_0)->unk_4);
     }
 }
 
 void fn_4_9B0(void) {
-    OptionScene *p;
-    s16 idx;
+    s32 scene = lbl_1_bss_962 - 75;
 
-    p = lbl_4_data_1260;
-    idx = lbl_1_bss_962;
-    p += idx - 75;
-    lbl_1_bss_71688 = (u32)p->func[1];
-    lbl_1_bss_7168C = (u32)p->func[2];
-    p->func[0]();
+    lbl_1_bss_71688 = (u32)lbl_4_data_1260[scene].func[1];
+    lbl_1_bss_7168C = (u32)lbl_4_data_1260[scene].func[2];
+    lbl_4_data_1260[scene].func[0]();
 }
 
 OptionMenuItem lbl_4_data_144C[VERSION_SELECT(3, 4, 3)] = {
@@ -1883,12 +1437,7 @@ void fn_4_D10(void) {
 }
 
 void fn_4_D7C(void) {
-    struct fn_4_D7C_lbl_1_bss_970 *p;
-    u32 v;
-    struct fn_4_D7C_lbl_1_bss_6EAB4 *q;
-
-    p = &lbl_1_bss_970;
-    if (p->unk_0 <= 0) {
+    if (lbl_1_bss_970.unk_0 <= 0) {
         if (lbl_4_bss_10 != 0) {
             if (fn_1_4C10() == 0) {
                 fn_1_1280(1);
@@ -1896,16 +1445,14 @@ void fn_4_D7C(void) {
                 lbl_4_bss_10 = 0;
             }
         } else {
-            p->unk_4 = fn_4_0(p->unk_4, 0, VERSION_SELECT(2, 3, 2), -1, 0);
+            lbl_1_bss_970.unk_4 = fn_4_0(lbl_1_bss_970.unk_4, 0, VERSION_SELECT(2, 3, 2), -1, 0);
             if ((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1) {
                 fn_1_A2D84(0xA9010200);
-                q = (struct fn_4_D7C_lbl_1_bss_6EAB4 *)&lbl_1_bss_6EAB4;
-                v = q->unk_0;
-                q->unk_0 = v | 0x2C;
+                lbl_1_bss_6EAB4.unk_0 |= 0x2C;
                 lbl_1_bss_970.unk_0 = 1;
             } else if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
                 fn_1_A2D84(0xA9010100);
-                lbl_4_bss_10 = lbl_4_data_144C[p->unk_4].id;
+                lbl_4_bss_10 = lbl_4_data_144C[lbl_1_bss_970.unk_4].id;
                 fn_1_4A00(0, 15, lbl_4_bss_8);
             }
         }
@@ -3278,8 +2825,7 @@ void fn_4_467C(void) {
         break;
     case 2:
         t0 = lbl_4_data_E8[lbl_801A66B4];
-        t1 = lbl_4_data_884[lbl_801A66B4];
-        fn_4_2D4(lbl_4_bss_BC, t1);
+        fn_4_2D4(lbl_4_bss_BC, lbl_4_data_884[lbl_801A66B4]);
         t1 = lbl_4_data_82C[lbl_801A66B4];
         t2 = OPTION_GUIDE_AB;
         break;
@@ -3392,16 +2938,13 @@ void fn_4_4834(void) {
 /* Stop active option sounds and clear the pending sound handle. */
 
 void fn_4_4B10(void) {
-    struct fn_4_4B10_state *state;
-
-    state = (struct fn_4_4B10_state *)&lbl_4_bss_0;
     fn_1_F7308();
-    fn_1_435C(state->unk_4);
-    fn_1_426C(state->unk_C0);
-    if (state->unk_0 != 0) {
-        fn_1_435C(state->unk_8);
-        fn_1_426C(state->unk_0);
-        state->unk_0 = 0;
+    fn_1_435C(lbl_4_bss_4);
+    fn_1_426C(lbl_4_bss_C0);
+    if (lbl_4_bss_0 != 0) {
+        fn_1_435C(lbl_4_bss_8);
+        fn_1_426C(lbl_4_bss_0);
+        lbl_4_bss_0 = 0;
     }
 }
 
@@ -4711,10 +4254,8 @@ fn_1_13ABA8(flags);
 }
 
 void fn_4_6678(void) {
-    u32 t1;
     fn_1_435C(lbl_4_bss_8);
-    t1 = fn_1_3F8C((u32)"option_pcust_disp", (u32)fn_4_63D4, 0, 5);
-    lbl_4_bss_0 = t1;
+    lbl_4_bss_0 = fn_1_3F8C((u32)"option_pcust_disp", (u32)fn_4_63D4, 0, 5);
     fn_80008BA8(lbl_4_bss_120, lbl_1_bss_AA0, sizeof(lbl_4_bss_120));
     memcpy(lbl_4_bss_270, lbl_1_data_2B60, sizeof(lbl_4_bss_270));
     lbl_4_bss_11B = 0;
@@ -5164,24 +4705,19 @@ void fn_4_80EC(void) {
 }
 
 void fn_4_8158(void) {
-    u32 v0;
-    u32 t0, t2, t5;
 
     if (lbl_4_bss_10 != 0) {
-        t0 = fn_1_4C10();
-        if ((s32)t0 == 0) {
+        if (fn_1_4C10() == 0) {
             fn_1_1280(1);
             lbl_1_bss_96A = lbl_4_bss_10;
             lbl_4_bss_10 = 0;
         }
     } else {
-        t2 = fn_4_0(lbl_4_bss_D, 0, 1, -1, 0);
-        lbl_4_bss_D = t2;
-        v0 = lbl_1_bss_9F8[0].pressed.buttons;
-        if (((v0 >> 9) & 1) != 0) {
+        lbl_4_bss_D = fn_4_0(lbl_4_bss_D, 0, 1, -1, 0);
+        if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 9)) {
             fn_1_A2D84(0xA9010200);
             lbl_4_bss_10 = 75;
-        } else if (((v0 >> 8) & 1) != 0) {
+        } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
             fn_1_A2D84(0xA9010100);
             lbl_4_bss_10 = lbl_4_data_2D24[lbl_4_bss_D].id;
         } else {
@@ -5263,7 +4799,7 @@ void fn_4_82A0(void) {
             lbl_4_data_2D72 = lbl_4_bss_282;
             lbl_4_data_2D74 = lbl_1_bss_962;
         }
-        option_draw_cursor(320.0 + (f64)(span * (lbl_4_bss_282 == 0 ? -0.5 : 0.5)), 264.0f, 0.060000002f, right, 0.0f, 1.0f);
+        option_draw_cursor(320.0 + span * (lbl_4_bss_282 == 0 ? -0.5 : 0.5), 264.0f, 0.060000002f, right, 0.0f, 1.0f);
         height = 72.0f;
         fn_1_53BD8(0, 320.0f, 240.0f, 96.0 + width, 48.0 + height, 0.07f);
         flags = OPTION_GUIDE_A;
@@ -5273,12 +4809,10 @@ void fn_4_82A0(void) {
 }
 
 void fn_4_869C(void) {
-    u32 t1;
     lbl_4_bss_283 = lbl_1_bss_718E0.unk_3;
     lbl_4_bss_282 = lbl_1_bss_718E0.unk_3;
     fn_1_435C(lbl_4_bss_8);
-    t1 = fn_1_3F8C((u32)"option_wide_disp", (u32)fn_4_82A0, 0, 5);
-    lbl_4_bss_0 = t1;
+    lbl_4_bss_0 = fn_1_3F8C((u32)"option_wide_disp", (u32)fn_4_82A0, 0, 5);
     lbl_4_bss_280 = 0;
     lbl_4_bss_10 = 0;
     fn_1_4A00(1, 15, lbl_4_bss_8);
@@ -5349,12 +4883,10 @@ void fn_4_898C(void) {
 }
 
 void fn_4_89E4(void) {
-    u32 t2;
     fn_4_AB30();
     lbl_4_bss_10 = 0;
     fn_1_435C(lbl_4_bss_8);
-    t2 = fn_1_3F8C((u32)"OptionGhostDisp", (u32)fn_4_AC58, 0, 5);
-    lbl_4_bss_0 = t2;
+    lbl_4_bss_0 = fn_1_3F8C((u32)"OptionGhostDisp", (u32)fn_4_AC58, 0, 5);
     fn_1_4A00(1, 15, lbl_4_bss_8);
 }
 
@@ -5393,13 +4925,10 @@ void fn_4_8AE0(void) {
 
 /* Draws the heading of a memory-card prompt. */
 static void option_draw_card_heading(char *text, f32 y) {
-    f32 scale;
-
     fn_1_4AEC0(1);
     fn_1_4AEB4(1.5f);
     fn_1_49410();
-    scale = 0.75f;
-    fn_1_4955C(scale, scale);
+    fn_1_4955C(0.75f, 0.75f);
     fn_1_4954C(0.009999998f);
     fn_1_495C8(9);
     fn_1_496FC(320.0f, y);
@@ -5513,12 +5042,10 @@ void fn_4_8B3C(void) {
 }
 
 void fn_4_8DC0(void) {
-    u32 t1;
     lbl_4_bss_286 = 0;
     lbl_4_bss_285 = 0;
     fn_1_435C(lbl_4_bss_8);
-    t1 = fn_1_3F8C((u32)"option_card_gdata_disp", (u32)fn_4_8B3C, 0, 5);
-    lbl_4_bss_0 = t1;
+    lbl_4_bss_0 = fn_1_3F8C((u32)"option_card_gdata_disp", (u32)fn_4_8B3C, 0, 5);
     lbl_4_bss_10 = 0;
     fn_1_4A00(1, 15, lbl_4_bss_8);
 }
