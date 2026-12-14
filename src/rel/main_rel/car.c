@@ -6546,7 +6546,7 @@ void fn_1_8176C(u32 value) {
 void fn_1_81778(void) {
     s32 i;
     i = 0;
-    while (i < *(s8 *)&lbl_1_bss_6D84A) {
+    while (i < (s8)lbl_1_bss_6D84A) {
         lbl_1_bss_6D838[i].unk_0 |= 0x8000;
         i++;
     }

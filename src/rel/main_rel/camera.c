@@ -547,8 +547,13 @@ extern s32 fn_80007CDC(f32 *);
 extern s32 fn_80007D58(f32 *);
 extern void *lbl_801A66CC;
 
+typedef struct {
+    u8 pad_0[0x48];
+    s8 mode;
+} CameraModeView;
+
 /* camera mode byte; retail reads it as a signed char */
-#define CAM_MODE (*(s8 *)&lbl_1_bss_F68->unk_48)
+#define CAM_MODE (((CameraModeView *)lbl_1_bss_F68)->mode)
 
 typedef struct {
     f32 x;

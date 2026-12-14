@@ -224,8 +224,6 @@ extern u32 GXGetTexBufferSize(u16, u16, u32, Sig_GXGetTexBufferSize_GXBool, u8);
 
 extern void OSReport(const char *, ...);
 
-typedef struct { f32 x, y, z; } FaceInit;
-
 void fn_1_D1848(void) {
     u32 texsize;
     s32 i;
@@ -244,7 +242,7 @@ void fn_1_D1848(void) {
     obj = lbl_1_bss_7ACD8;
     for (i = 0; i < 6; i++) {
         FaceInit init = { 0.0f, 0.0f, 1.8f };
-        *(FaceInit *)&obj->unk_2C = init;
+        obj->pos = init;
         obj->unk_1C = 0;
         obj->unk_4 = 0xFF;
         obj->unk_0 &= 0x7FFFFFFFu;

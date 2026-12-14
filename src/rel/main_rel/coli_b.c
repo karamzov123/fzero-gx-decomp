@@ -8115,15 +8115,18 @@ s32 fn_1_2AF0C(HoverMachine *racer, Vec3 *normal) {
         psvec_sub(&racer->unk_244[quad->unk_0[0]].unk_20, &racer->unk_244[quad->unk_0[1]].unk_20, &up);
         psvec_sub(&racer->unk_244[quad->unk_0[2]].unk_20, &racer->unk_244[quad->unk_0[3]].unk_20, &edge);
         mathutil_vec_cross_prod(&up, &edge, &up);
-        len = lbl_8006D668(&up);
-        if ((*(u32 *)&len & 0x7F800000) != 0x7F800000) {
-            for (i = 0, c = racer->unk_244; i < 4; i++, c++) {
-                result = 1;
-                c->unk_38 = up;
-                *normal = c->unk_38;
-                if (!(c->flags & 8)) {
-                    c->unk_2C = up;
-                    psvec_scale(&c->unk_2C, c->unk_58, &c->unk_4C);
+        {
+            union { f32 f; u32 u; } len_bits;
+            len_bits.f = lbl_8006D668(&up);
+            if ((len_bits.u & 0x7F800000) != 0x7F800000) {
+                for (i = 0, c = racer->unk_244; i < 4; i++, c++) {
+                    result = 1;
+                    c->unk_38 = up;
+                    *normal = c->unk_38;
+                    if (!(c->flags & 8)) {
+                        c->unk_2C = up;
+                        psvec_scale(&c->unk_2C, c->unk_58, &c->unk_4C);
+                    }
                 }
             }
         }

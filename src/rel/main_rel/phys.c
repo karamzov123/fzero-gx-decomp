@@ -3223,7 +3223,7 @@ void fn_1_E39F0(void) {
             sp8.unk_10 *= (1.27058828f);
             sp8.unk_14 *= (1.27058828f);
         }
-        *(GXColor *)&sp8.unk_38 = (GXColor){0, 0, 0, 0};
+        sp8.color = (GXColor){0, 0, 0, 0};
         sp8.unk_2C = (0.5f);
         sp8.unk_30 = 10;
         fn_1_4E92C(&sp8, lbl_1_bss_7AEB8.block.unk_240,

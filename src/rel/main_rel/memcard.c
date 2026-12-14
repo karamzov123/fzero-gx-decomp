@@ -786,8 +786,7 @@ typedef struct {
     s32 unk_3C;
     s32 unk_40;
     u8 pad_44[4];
-    s32 unk_48;
-    s32 unk_4C;
+    s64 time;
     s32 unk_50;
     char unk_54[32];
     u8 pad_74[0x24];
@@ -4697,8 +4696,7 @@ void fn_1_AA590(void)
         e->unk_2B = -3;
         e->unk_3C = -1;
         e->unk_40 = -1;
-        e->unk_4C = 0;
-        e->unk_48 = 0;
+        e->time = 0;
         e->unk_50 = 0;
     }
     lbl_1_bss_71810 = lbl_1_bss_716C8[0];
@@ -6396,7 +6394,7 @@ void fn_1_AD264(CardTask *a)
             a->unk_0A = -1;
         } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
             a->unk_03 = 2;
-        } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 11) && !((*(CardMgr **)&a->unk_24)->unk_08 & 2)) {
+        } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 11) && !(a->unk_24->unk_08 & 2)) {
             if (VERSION_SELECT(1, 1, a->unk_05 == 3) && a->unk_0C != 0) {
                 while (CARDUnmount(a->unk_00) == -1) {
                 }
@@ -9166,7 +9164,7 @@ void fn_1_B22AC(MemcardCtx *ctx, s32 kind) {
     }
     entry->unk_1 = kind;
     value = info->unk_40;
-    entry->unk_24 = (*(MemcardWork_B171C **)&ctx->unk_24)->unk_40;
+    entry->unk_24 = ctx->unk_24->unk_40;
     entry->unk_28 = ctx->unk_24->unk_44;
     ctx->unk_2D++;
     ctx->unk_24->unk_08 |= 0x20;
@@ -11874,10 +11872,8 @@ u32 fn_1_B7F08(void) {
 void fn_1_B7F24(void) {
     lbl_1_bss_716C8[0].unk_50 = 0;
     lbl_1_bss_716C8[1].unk_50 = 0;
-    lbl_1_bss_716C8[0].unk_4C = 0;
-    lbl_1_bss_716C8[0].unk_48 = 0;
-    lbl_1_bss_716C8[1].unk_4C = 0;
-    lbl_1_bss_716C8[1].unk_48 = 0;
+    lbl_1_bss_716C8[0].time = 0;
+    lbl_1_bss_716C8[1].time = 0;
     lbl_1_bss_7730A = -1;
 }
 
@@ -11894,8 +11890,7 @@ int fn_1_B7F58(s64 *time) {
         *time = 0;
         return 0;
     }
-    /* unk_48/unk_4C hold one s64 (the generated header splits it into two words) */
-    *time = *(s64 *)&entry->unk_48;
+    *time = entry->time;
     return 1;
 }
 

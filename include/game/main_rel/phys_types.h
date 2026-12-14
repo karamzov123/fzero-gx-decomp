@@ -5,6 +5,7 @@
 // see the file prologue, so each used to carry an identical private copy). Hand-owned (librarian).
 
 #include "types.h"
+#include "dolphin/gx/GXStruct.h"
 #include "game/vec3.h"
 #include "game/main_rel/car_types.h"
 #include "rel/main_rel/background_curve.h"
@@ -76,7 +77,7 @@ typedef struct LocalStruct {
     f32 unk_2C;
     u32 unk_30;
     u32 unk_34;
-    u32 unk_38;
+    GXColor color;
     u8 pad_3C[0x1C];
 } LocalStruct;
 

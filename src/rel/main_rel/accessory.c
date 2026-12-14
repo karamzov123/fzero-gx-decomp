@@ -922,17 +922,15 @@ typedef union {
 
 /* fn_1_10C7B4 */
 typedef struct {
-    u32 x;
-    u32 y;
-    u32 z;
+    f32 x;
+    f32 y;
+    f32 z;
 } Fn1_10C7B4_Triple;
 
 /* fn_1_10C7B4 */
 typedef struct {
     u8 pad_0[0x10];
-    FloatVal unk_10;
-    FloatVal unk_14;
-    FloatVal unk_18;
+    Fn1_10C7B4_Triple pos;
     FloatVal unk_1C;
     FloatVal unk_20;
     FloatVal unk_24;
@@ -6737,8 +6735,8 @@ void fn_1_10C7B4(fn_1_10C7B4_AccessoryObject *self) {
                 j = 0;
                 src = (Fn1_10C7B4_Triple *)&lbl_1_bss_88B50;
                 while (j < self->unk_18) {
-                    *(Fn1_10C7B4_Triple *)&dst->unk_10 = src[j];
-                    dst->unk_14.value = dst->unk_14.value - 0.0001;
+                    dst->pos = src[j];
+                    dst->pos.y = dst->pos.y - 0.0001;
                     j++;
                     dst = (AccessoryItem *)((u8 *)dst + 0x44);
                 }
@@ -6748,9 +6746,9 @@ void fn_1_10C7B4(fn_1_10C7B4_AccessoryObject *self) {
                 u32 k;
                 AccessoryItem *dst = (AccessoryItem *)self->unk_24;
                 for (k = 0; k < self->unk_18; k++) {
-                    dst->unk_34 = dst->unk_10.value - dst->unk_1C.value;
-                    dst->unk_38 = dst->unk_14.value - dst->unk_20.value;
-                    dst->unk_3C = dst->unk_18.value - dst->unk_24.value;
+                    dst->unk_34 = dst->pos.x - dst->unk_1C.value;
+                    dst->unk_38 = dst->pos.y - dst->unk_20.value;
+                    dst->unk_3C = dst->pos.z - dst->unk_24.value;
                     dst = (AccessoryItem *)((u8 *)dst + 0x44);
                 }
             }

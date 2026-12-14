@@ -102,7 +102,17 @@ static inline int rand_next(void) {
     return (lbl_801A63C0 >> 16) & 0x7FFF;
 }
 
-void fn_1_F5B88(Obj_1_data_2A7E0_At3C *arg0) {
+typedef struct {
+    u32 unk_0;
+    u32 unk_4;
+    u32 unk_8;
+    f32 unk_C;
+    u32 unk_10;
+    SplineNode nodes[36];
+} SplineBState;
+
+void fn_1_F5B88(Obj_1_data_2A7E0_At3C *arg0_in) {
+    SplineBState *arg0 = (SplineBState *)arg0_in;
     s32 i;
     SplineNode *node;
     NodeContainer *c;
@@ -115,8 +125,8 @@ void fn_1_F5B88(Obj_1_data_2A7E0_At3C *arg0) {
         return;
     }
 
-    *(f32 *)&arg0->unk_C = 0.0f;
-    node = (SplineNode *)&arg0->unk_14;
+    arg0->unk_C = 0.0f;
+    node = arg0->nodes;
     c = (NodeContainer *)lbl_1_bss_38458->unk_8;
     target = c->unk_A0;
     arg0->unk_0 = target->unk_24;

@@ -21,7 +21,7 @@ typedef struct CvFsDevice {
 
 static const char ver[48] = "\nCVFS/GC Ver.2.33 Build:May  9 2003 17:09:56\n";
 /* volatile required to keep CRI build version pointer in .rodata */
-const char* const volatile lbl_80091390__fzgx_offset_30 = ver;
+const char* const volatile cvfs_build = ver;
 static const char path_format[8] = "%s:%s";
 static const char set_default_volume_bad_device[40] =
     "cvFsSetDefVol #1:illegal device name";
@@ -179,7 +179,6 @@ static char lbl_8018743C[297];
 static char lbl_80187568[9];
 static CvFsDevice lbl_80187574[32];
 static CvFsObject lbl_80187774[40];
-#define cvfs_build lbl_80091390__fzgx_offset_30
 #define cvfs_errfn lbl_80187430
 #define cvfs_errobj lbl_80187434
 #define cvfs_init_cnt lbl_80187438
