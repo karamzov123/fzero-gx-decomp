@@ -7,8 +7,8 @@
 /* one interview camera preset: mode word, eye and target positions, a scalar, and a sub-state halfword (0x24 bytes) */
 typedef struct CamParams {
     u32 unk_0;
-    Vec3f eye;
-    Vec3f target;
+    Vec3 eye;
+    Vec3 target;
     f32 unk_1C;
     s16 unk_20;
     u8 pad_22[2];

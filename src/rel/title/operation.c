@@ -115,17 +115,7 @@ typedef struct {
     u8 pad_3C[0x1C];
 } OpFontPacket;
 
-typedef struct {
-    u8 pad_0[0xA];
-    s8 err;
-    u8 pad_B;
-} OpPadStatus;
 
-typedef struct {
-    u8 pad_0[0x8];
-    u16 buttons;
-    u8 pad_A[0xA];
-} OpPad;
 
 extern s32 lbl_801A66B4;  /* language */
 extern s32 lbl_801A66A0;
@@ -273,7 +263,7 @@ extern void mathutil_mtxA_rotate_z(s32);
 
 void fn_8_5C54(s32 arg0);
 void fn_8_5FD4(void);
-void fn_8_6594(u32 arg0);
+void fn_8_6594(void *arg0);
 void fn_8_663C(void *arg0);
 void fn_8_67B0(void);
 void fn_8_67F8(void);
@@ -471,7 +461,6 @@ void fn_8_5C54(s32 arg0) {
     s32 k;
     u32 i;
     u32 j;
-    u8 v;
     u8 *src;
     s32 tmp;
     s32 n;
@@ -508,8 +497,7 @@ void fn_8_5C54(s32 arg0) {
             if ((u8)tmp) {
                 for (j = 0; j < 0x81C0; j++) {
                     tmp = OP_READ(8);
-                    v = tmp;
-                    ((u8 *)&((OpEntryMachine *)fn_1_36AD0())[i])[j] = v;
+                    ((u8 *)&((OpEntryMachine *)fn_1_36AD0())[i])[j] = tmp;
                 }
                 src = ((OpEntryMachine *)fn_1_36AD0())[i].unk_4;
                 fn_80008BA8(&info[k], src, 12);
@@ -657,24 +645,6 @@ s32 fn_8_6570(void) {
     return 0;
 }
 
-void fn_8_6594(u32 arg0) {
-    u32 v0;
-    u32 t1, t2;
-    *(u32 *)((u8 *)arg0 + 168) = (u32)fn_8_6558;
-    *(u32 *)((u8 *)arg0 + 196) = (u32)fn_8_6568;
-    *(u32 *)((u8 *)arg0 + 204) = (u32)fn_8_6560;
-    *(u32 *)((u8 *)arg0 + 172) = (u32)fn_8_6570;
-    fn_1_5370(0, 0);
-    *(u32 *)((u8 *)arg0 + 0) = (*(u32 *)((u8 *)arg0 + 0) | 513);
-    v0 = (*(u32 *)(arg0) | 0x800000);
-    *(u32 *)((u8 *)arg0 + 0) = v0;
-    lbl_8_bss_2B4 = 0;
-    t1 = fn_1_3F8C0();
-    t2 = OSSetCurrentHeap(t1);
-    fn_1_47F74(148);
-    OSSetCurrentHeap(t2);
-}
-
 typedef struct {
     u32 unk_0;
     u8 pad_4[0xA4];
@@ -686,27 +656,39 @@ typedef struct {
     u32 unk_CC;
 } OpTask;
 
+void fn_8_6594(void *arg0) {
+    OpTask *task = arg0;
+    u32 t2;
+    task->unk_A8 = (u32)fn_8_6558;
+    task->unk_C4 = (u32)fn_8_6568;
+    task->unk_CC = (u32)fn_8_6560;
+    task->unk_AC = (u32)fn_8_6570;
+    fn_1_5370(0, 0);
+    task->unk_0 |= 513;
+    task->unk_0 |= 0x800000;
+    lbl_8_bss_2B4 = 0;
+    t2 = OSSetCurrentHeap(fn_1_3F8C0());
+    fn_1_47F74(148);
+    OSSetCurrentHeap(t2);
+}
+
 void fn_8_663C(void *arg0) {
     OpTask *task = arg0;
-    u32 flags;
     PartSelection parts1;
     PartSelection parts0;
-    u32 t1;
     u32 t2;
 
     task->unk_A8 = (u32)fn_8_6558;
     task->unk_C4 = (u32)fn_8_6568;
     task->unk_CC = (u32)fn_8_6560;
     task->unk_AC = (u32)fn_8_6570;
-    task->unk_0 = task->unk_0 | 513;
+    task->unk_0 |= 513;
     task->unk_0 = (task->unk_0 | 0x200000) | 256;
-    task->unk_0 = task->unk_0 | 32768;
-    flags = task->unk_0 | 0x1000000;
-    task->unk_0 = flags;
+    task->unk_0 |= 32768;
+    task->unk_0 |= 0x1000000;
     lbl_8_bss_2B4 = 0;
     fn_1_5370(1, 0);
-    t1 = fn_1_3F8C0();
-    t2 = OSSetCurrentHeap(t1);
+    t2 = OSSetCurrentHeap(fn_1_3F8C0());
     lbl_8_bss_2B8 = (void *)fn_1_4630(lbl_801A6410, 2592, "operation.c", 985);
     lbl_8_bss_2BC = (void *)fn_1_4630(lbl_801A6410, 2592, "operation.c", 986);
     parts1.lod_mask = 2;
@@ -797,21 +779,11 @@ void fn_8_6A50(void) {
 }
 
 void fn_8_6A70(void) {
-    u32 v0;
-    u32 v1;
-    u32 v3;
-    s32 v5;
     u32 v6;
 
-    v0 = lbl_8_bss_2C0;
-    if ((s32)v0 == 1) {
-        v1 = lbl_801A63C0;
-        v0 = v1 * 0x676A4B6B;
-        v3 = v0 + 0x33CB;
-        v0 = (v3 >> 16) & 0x7FFF;
-        lbl_801A63C0 = v3;
-        v5 = ((s32)v0 >> 8) % 6;
-        switch (v5) {
+    if (lbl_8_bss_2C0 == 1) {
+        lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
+        switch (((s32)((lbl_801A63C0 >> 16) & 0x7FFF) >> 8) % 6) {
         case 0:
             v6 = 31;
             break;
@@ -842,7 +814,7 @@ void fn_8_6A70(void) {
         } else {
             fn_1_411A4(5);
         }
-        lbl_8_bss_2C0 = lbl_8_bss_2C0 - 1;
+        lbl_8_bss_2C0--;
         fn_80008BEC(&lbl_8_bss_2CC, 0, sizeof(OpSprite));
         fn_80008BEC(&lbl_8_bss_308, 0, sizeof(OpSprite));
         fn_80008BEC(&lbl_8_bss_344, 0, sizeof(OpSprite));
@@ -852,8 +824,7 @@ void fn_8_6A70(void) {
         lbl_8_bss_3C4 = 0;
         lbl_8_bss_3C8 = 0;
     } else {
-        lbl_8_bss_2C0 = v0 - 1;
-        if ((s32)v0 <= 0) {
+        if (lbl_8_bss_2C0-- <= 0) {
             fn_8_BD08();
         }
     }
@@ -910,7 +881,7 @@ void fn_8_6C90(void) {
     fn_1_495C8(9);
     fn_1_496FC(n, 150.0f);
     fn_1_4954C(0.09f);
-    if ((lbl_801A66B4) == 5) {
+    if (lbl_801A66B4 == 5) {
         k = 1.0f;
         fn_1_4955C(k, k);
     } else {
@@ -938,18 +909,16 @@ void fn_8_6F1C(void) {
     f32 temp_f2;
     f32 temp_f31;
     s32 var_r30;
-    s32 count;
 
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1) {
         fn_1_A2D84(0xA9120D00U);
     }
-    count = lbl_8_bss_3CC;
-    if (count < 15.0) {
-        temp_f2 = 1.0 - (f32)count / 15.0;
+    if (lbl_8_bss_3CC < 15.0) {
+        temp_f2 = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
         temp_f0 = 640.0f * temp_f2;
         var_r30 = 320.0f + temp_f0;
-    } else if (count > lbl_8_bss_3D0 - 15.0) {
-        temp_f2 = 1.0 - (f32)(lbl_8_bss_3D0 - count) / 15.0;
+    } else if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 15.0) {
+        temp_f2 = 1.0 - (f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0;
         temp_f0 = 640.0f * temp_f2;
         var_r30 = 320.0f - temp_f0;
     } else {
@@ -988,21 +957,19 @@ void fn_8_71A8(void) {
     s32 x;
     f32 t;
     f32 sq;
-    s32 cnt;
     s32 end;
     OpColor c2;
 
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1) {
         fn_1_A2D84(0xA9120A00);
     }
-    cnt = lbl_8_bss_3CC;
-    if (cnt < 15.0) {
-        t = 1.0 - (f32)cnt / 15.0;
+    if (lbl_8_bss_3CC < 15.0) {
+        t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
         x = 320.0f + (640.0f * t);
     } else {
         end = lbl_8_bss_3D0;
-        if (cnt > end - 15.0) {
-            t = 1.0 - (f32)(end - cnt) / 15.0;
+        if (lbl_8_bss_3CC > end - 15.0) {
+            t = 1.0 - (f32)(end - lbl_8_bss_3CC) / 15.0;
             x = 320.0f - (640.0f * t);
         } else {
             t = 0.0f;
@@ -1011,7 +978,7 @@ void fn_8_71A8(void) {
     }
     sq = (1.0f - t) * (1.0f - t);
     end = lbl_8_bss_3D0;
-    if (end > cnt && cnt > end - 180) {
+    if (end > lbl_8_bss_3CC && lbl_8_bss_3CC > end - 180) {
         fn_8_CC4C(0x1B7, 0xB1);
     }
     fn_1_49410();
@@ -1020,7 +987,7 @@ void fn_8_71A8(void) {
     fn_1_495C8(9);
     fn_1_496FC(x, 150.0f);
     fn_1_4954C(0.09f);
-    if ((lbl_801A66B4) == 5) {
+    if (lbl_801A66B4 == 5) {
         fn_1_4955C(1.0f, 1.0f);
     } else {
         fn_1_4955C(0.8333333f, 0.8333333f);
@@ -1045,14 +1012,12 @@ void fn_8_7484(void) {
     s32 x;
     f32 t;
     f32 alpha;
-    s32 now;
 
-    now = lbl_8_bss_3CC;
-    if (now < 15.0) {
-        t = 1.0 - (f32)now / 15.0;
+    if (lbl_8_bss_3CC < 15.0) {
+        t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
         x = (640.0f * t) + 320.0f;
-    } else if (now > lbl_8_bss_3D0 - 15.0) {
-        t = 1.0 - (f32)(lbl_8_bss_3D0 - now) / 15.0;
+    } else if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 15.0) {
+        t = 1.0 - (f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0;
         x = 320.0f - (640.0f * t);
     } else {
         t = 0.0f;
@@ -1060,7 +1025,7 @@ void fn_8_7484(void) {
     }
     alpha = 1.0f - t;
     alpha = alpha * alpha;
-    if (lbl_8_bss_3D0 - 60 > now && now > lbl_8_bss_3D0 - 180) {
+    if (lbl_8_bss_3D0 - 60 > lbl_8_bss_3CC && lbl_8_bss_3CC > lbl_8_bss_3D0 - 180) {
         fn_8_CC4C(0x12e, 0xad);
     }
     fn_1_49410();
@@ -1117,7 +1082,7 @@ void fn_8_7734(void) {
     fn_1_495C8(9);
     fn_1_496FC(x, 150.0f);
     fn_1_4954C(0.09f);
-    if ((lbl_801A66B4) == 5) {
+    if (lbl_801A66B4 == 5) {
         fn_1_4955C(1.0f, 1.0f);
     } else {
         fn_1_4955C(0.8333333f, 0.8333333f);
@@ -1139,7 +1104,6 @@ void fn_8_7734(void) {
 
 void fn_8_79C0(void) {
     OpColor c;
-    f32 temp_f0;
     f32 temp_f31;
     f32 var_f2;
     f32 tmp;
@@ -1160,15 +1124,14 @@ void fn_8_79C0(void) {
         var_f2 = 0.0f;
         var_r30 = 0x140;
     }
-    temp_f0 = 1.0f - var_f2;
-    temp_f31 = temp_f0 * temp_f0;
+    temp_f31 = (1.0f - var_f2) * (1.0f - var_f2);
     fn_1_49410();
     fn_1_495B0(0x80000000U);
     fn_1_49590(0.5f);
     fn_1_495C8(9U);
     fn_1_496FC(var_r30, 150.0f);
     fn_1_4954C(0.0900000036f);
-    if ((lbl_801A66B4) == 5) {
+    if (lbl_801A66B4 == 5) {
         fn_1_4955C(1.0f, 1.0f);
     } else {
         fn_1_4955C(0.833333313f, 0.833333313f);
@@ -1562,14 +1525,9 @@ void fn_8_8E00(void) {
     void *save_f, *save_g;
     OpCue *cue;
     s32 j;
-    struct { OpMotion *p; } motion;
-    s32 next_count;
-    s32 mode;
     void *model0, *model1, *model2, *model3, *model4, *model5, *model6, *model7;
-    f32 x, tx, sz;
     f32 a, b, c, d, e;
     f32 scale;
-    f32 v;
     OpView *src;
 
     fn_1_3EF14(&work);
@@ -1653,7 +1611,6 @@ void fn_8_8E00(void) {
         fn_1_3F894();
     }
     src = &lbl_1_data_1E5C0;
-    mode = lbl_801A66B4;
     lbl_8_bss_3D4++;
     a = lbl_1_bss_C70.a;
     b = lbl_1_bss_C70.b;
@@ -1661,9 +1618,9 @@ void fn_8_8E00(void) {
     d = lbl_1_bss_C70.d;
     e = lbl_1_bss_C70.e;
     view = *src;
-    if (mode == 5 && !lbl_1_bss_38460.jp) return;
-    if (mode != 5 && !lbl_1_bss_38460.en) return;
-    if (mode == 5) {
+    if (lbl_801A66B4 == 5 && !lbl_1_bss_38460.jp) return;
+    if (lbl_801A66B4 != 5 && !lbl_1_bss_38460.en) return;
+    if (lbl_801A66B4 == 5) {
         model0 = lbl_1_bss_38460.jp->models->e[0].model; model1 = lbl_1_bss_38460.jp->models->e[2].model;
         model2 = lbl_1_bss_38460.jp->models->e[3].model; model3 = lbl_1_bss_38460.jp->models->e[4].model;
         model4 = lbl_1_bss_38460.jp->models->e[5].model; model5 = lbl_1_bss_38460.jp->models->e[6].model;
@@ -1675,12 +1632,9 @@ void fn_8_8E00(void) {
         model6 = lbl_1_bss_38460.en->models->e[12].model; model7 = lbl_1_bss_38460.en->models->e[11].model;
     }
     {
-        f32 input3 = src->v[3];
         f32 factor = 0.7f;
-        f32 p3 = input3 * factor;
-        f32 p4 = src->v[4] * factor;
-        view.v[3] = p3 - p4;
-        view.v[4] = p3 + p4;
+        view.v[3] = (src->v[3] * factor) - (src->v[4] * factor);
+        view.v[4] = (src->v[3] * factor) + (src->v[4] * factor);
     }
     view.v[5] = src->v[5];
     fn_1_F7870(&view);
@@ -1693,8 +1647,7 @@ void fn_8_8E00(void) {
     }
     {
         OpVec temp = {0.0f, 0.0f, 0.01f};
-        x = -200.0f * scale;
-        temp.x = x;
+        temp.x = -200.0f * scale;
         temp.y = 120.0f * scale;
         eye = temp;
     }
@@ -1703,10 +1656,8 @@ void fn_8_8E00(void) {
     mathutil_mtxA_from_quat(quat);
     lbl_8006DB74(&m0);
     lbl_8006D758();
-    tx = 200.0f * scale;
-    lbl_8006E0B4(tx, -120.0f * scale, -0.01f);
-    sz = 10.0f * scale;
-    lbl_8006E14C(sz);
+    lbl_8006E0B4(200.0f * scale, -120.0f * scale, -0.01f);
+    lbl_8006E14C(10.0f * scale);
     lbl_8006DB74(&m1);
     lbl_8006DBAC(&m1);
     fn_80072558();
@@ -1717,23 +1668,21 @@ void fn_8_8E00(void) {
     lbl_8006E0B4(1.8f, 0.0f, 0.0f);
     fn_80072558();
     if (model0) fn_1_556B8(model0);
-    v = 1.0f;
-    fn_1_5621C(v, v, v, v);
+    fn_1_5621C(1.0f, 1.0f, 1.0f, 1.0f);
     fn_1_5621C(1.0f, 1.0 - PPC_FABS(e), 1.0 - PPC_FABS(e), 1.0f);
     lbl_8006DBAC(&m1);
     mathutil_mtxA_rotate_x(-10240.0f * e);
     lbl_8006E0B4(-1.8f, 0.0f, 0.0f);
     fn_80072558();
     if (model4) fn_1_556B8(model4);
-    v = 1.0f;
-    fn_1_5621C(v, v, v, v);
+    fn_1_5621C(1.0f, 1.0f, 1.0f, 1.0f);
     {
         static const OpVec up0 = {0.0f, 0.0f, 1.0f};
         up = up0;
     }
     {
         OpVec temp = {0.0f, 0.0f, 0.01f};
-        temp.x = x;
+        temp.x = -200.0f * scale;
         temp.y = -20.0f * scale;
         eye = temp;
     }
@@ -1742,10 +1691,10 @@ void fn_8_8E00(void) {
     mathutil_mtxA_from_quat(quat);
     lbl_8006DB74(&m0);
     lbl_8006D758();
-    lbl_8006E0B4(tx, 20.0f * scale, -0.01f);
+    lbl_8006E0B4(200.0f * scale, 20.0f * scale, -0.01f);
     mathutil_mtxA_rotate_z(-4096.0f * a);
     mathutil_mtxA_rotate_x(-2048.0f * b);
-    lbl_8006E14C(sz);
+    lbl_8006E14C(10.0f * scale);
     lbl_8006DB74(&m1);
     fn_80072558();
     if (model5) fn_1_556B8(model5);
@@ -1754,19 +1703,16 @@ void fn_8_8E00(void) {
     lbl_8006E0B4(1.1f, 0.0f, -0.51f);
     if (c > 0.0f) mathutil_mtxA_rotate_y(4096.0f * c);
     if (model6) fn_1_556B8(model6);
-    v = 1.0f;
-    fn_1_5621C(v, v, v, v);
+    fn_1_5621C(1.0f, 1.0f, 1.0f, 1.0f);
     if (c < 0.0f) fn_1_5621C(1.0f, 1.0 - PPC_FABS(c), 1.0 - PPC_FABS(c), 1.0f);
     lbl_8006DBAC(&m1);
     lbl_8006E0B4(-1.1f, 0.0f, -0.51f);
     if (c < 0.0f) mathutil_mtxA_rotate_y(4096.0f * c);
     if (model7) fn_1_556B8(model7);
-    v = 1.0f;
-    fn_1_5621C(v, v, v, v);
+    fn_1_5621C(1.0f, 1.0f, 1.0f, 1.0f);
     if ((lbl_1_bss_CC0 >> 6) & 1) lbl_8_bss_3E0 = 5;
     if (lbl_8_bss_3E0 > 0) {
-        v = 0.8f;
-        fn_1_56298(v, v, v, v);
+        fn_1_56298(0.8f, 0.8f, 0.8f, 0.8f);
         lbl_8_bss_3E0--;
     }
     lbl_8006DBAC(&m1);
@@ -1775,12 +1721,10 @@ void fn_8_8E00(void) {
     lbl_8006DBAC(&m1);
     fn_80072558();
     if (lbl_8_bss_3E0 > 0) {
-        v = 0.8f;
-        fn_1_56298(v, v, v, v);
+        fn_1_56298(0.8f, 0.8f, 0.8f, 0.8f);
     }
     fn_1_556B8(model2);
-    v = 0.0f;
-    fn_1_56298(v, v, v, v);
+    fn_1_56298(0.0f, 0.0f, 0.0f, 0.0f);
     fn_1_A722C();
 }
 
@@ -2054,7 +1998,6 @@ void fn_8_9B44(void) {
     f32 t;
     f32 alpha;
     f32 f;
-    f64 blend;
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1) {
         fn_1_A2D84(0xA9100100);
     }
@@ -2102,8 +2045,7 @@ void fn_8_9B44(void) {
         lbl_8_bss_2CC.y = fn_1_9E14C(alpha, lbl_8_data_95B8[1].count, lbl_8_data_95B8[1].keys);
         lbl_8_bss_2CC.z = fn_1_9E14C(alpha, lbl_8_data_95B8[2].count, lbl_8_data_95B8[2].keys);
         lbl_8_bss_2CC.scale = fn_1_9E14C(alpha, lbl_8_data_95B8[3].count, lbl_8_data_95B8[3].keys);
-        blend = 0.85 * (lbl_8_bss_2CC.x - first);
-        lbl_8_bss_2CC.x = first + blend;
+        lbl_8_bss_2CC.x = first + (0.85 * (lbl_8_bss_2CC.x - first));
     }
     lbl_8_bss_380.x = -160.0f;
     lbl_8_bss_380.y = 90.0f;
@@ -2127,21 +2069,16 @@ void fn_8_9B44(void) {
 
 void fn_8_9FB4(void) {
     s32 x;
-    s32 end;
-    s32 cnt;
     f32 t;
     f32 sq;
     f32 base;
-    f64 d;
 
-    cnt = lbl_8_bss_3CC;
-    if (cnt < 15.0) {
-        t = 1.0 - (f32)cnt / 15.0;
+    if (lbl_8_bss_3CC < 15.0) {
+        t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
         x = 320.0f + (640.0f * t);
     } else {
-        end = lbl_8_bss_3D0;
-        if (cnt > end - 15.0) {
-            t = 1.0 - (f32)(end - cnt) / 15.0;
+        if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 15.0) {
+            t = 1.0 - (f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0;
             x = 320.0f - (640.0f * t);
         } else {
             t = 0.0f;
@@ -2170,7 +2107,6 @@ void fn_8_9FB4(void) {
         fn_1_4D0D4(&arg, 20.0f);
     }
     {
-        s32 duration;
         if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 30) {
             lbl_8_bss_2CC.x = 112.0f - 272.0f * (lbl_8_bss_3D0 - lbl_8_bss_3CC) / 30.0f;
             lbl_8_bss_2CC.y = 90.0f;
@@ -2180,9 +2116,8 @@ void fn_8_9FB4(void) {
         }
         lbl_8_bss_2CC.angle = 0;
         lbl_8_bss_344.angle = lbl_801A66A0 << 9;
-        duration = lbl_8_bss_3D0 - 90;
-        if (lbl_8_bss_3CC < duration) {
-            t = (f32)lbl_8_bss_3CC / duration;
+        if (lbl_8_bss_3CC < (lbl_8_bss_3D0 - 90)) {
+            t = (f32)lbl_8_bss_3CC / (lbl_8_bss_3D0 - 90);
             t = 2.0f * (1.0f - t);
             if (t > 1.0f) {
                 t = 1.0f;
@@ -2195,8 +2130,7 @@ void fn_8_9FB4(void) {
             lbl_8_bss_344.z = fn_1_9E14C(t, lbl_8_data_9270[2].count, lbl_8_data_9270[2].keys);
             lbl_8_bss_344.y -= 70.0f;
             lbl_8_bss_344.scale = fn_1_9E14C(t, lbl_8_data_9270[3].count, lbl_8_data_9270[3].keys);
-            d = 0.85 * (lbl_8_bss_344.x - base);
-            lbl_8_bss_344.x = base + d;
+            lbl_8_bss_344.x = base + (0.85 * (lbl_8_bss_344.x - base));
         }
     }
 }
@@ -2204,8 +2138,6 @@ void fn_8_9FB4(void) {
 void fn_8_A3A4(void) {
     s32 pos;
     f32 t;
-    f32 u;
-    f32 lab_t0;
 
     if (lbl_8_bss_3CC < 15.0) {
         t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
@@ -2217,8 +2149,7 @@ void fn_8_A3A4(void) {
         t = 0.0f;
         pos = 0x140;
     }
-    u = 1.0f - t;
-    t = u * u;
+    t = (1.0f - t) * (1.0f - t);
     fn_1_49410();
     fn_1_495B0(0x80000000);
     fn_1_49590(0.5f);
@@ -2261,8 +2192,7 @@ void fn_8_A3A4(void) {
     }
     if (lbl_8_bss_3CC <= lbl_8_bss_3D0 * 5 / 6 && lbl_8_bss_3CC > lbl_8_bss_3D0 * 3 / 6) {
         t = (f32)(lbl_8_bss_3CC - lbl_8_bss_3D0 * 3 / 6) / (lbl_8_bss_3D0 / 3);
-        lab_t0 = lbl_8006D0B4(t);
-        fn_1_495A0(lab_t0);
+        fn_1_495A0(lbl_8006D0B4(t));
         fn_1_496FC(160.0f, 150.0f - 60.0f * (1.0f - t) * (1.0f - t));
         fn_1_4AE0C("2000PTS");
     }
@@ -2435,30 +2365,23 @@ static inline void op_place_sprite(OpSprite *sprite, f32 scale, f32 x, f32 y) {
 }
 
 void fn_8_B138(void) {
-    s32 current;
-    s32 limit;
     s32 target;
     f32 blend;
     f32 alpha;
 
-    current = lbl_8_bss_3CC;
-    if (current < 15.0) {
-        blend = 1.0 - ((f32)current / 15.0);
+    if (lbl_8_bss_3CC < 15.0) {
+        blend = 1.0 - ((f32)lbl_8_bss_3CC / 15.0);
         target = (640.0f * blend) + 320.0f;
     } else {
-        limit = lbl_8_bss_3D0;
-        if (current > (limit - 15.0)) {
-            blend = 1.0 - ((f32)(limit - current) / 15.0);
+        if (lbl_8_bss_3CC > (lbl_8_bss_3D0 - 15.0)) {
+            blend = 1.0 - ((f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0);
             target = 320.0f - (blend * 640.0f);
         } else {
             blend = 0.0f;
             target = 0x140;
         }
     }
-    {
-        f32 d = 1.0f - blend;
-        alpha = d * d;
-    }
+    alpha = (1.0f - blend) * (1.0f - blend);
     fn_1_49410();
     fn_1_495B0(0x80000000);
     fn_1_49590(0.5f);
@@ -2484,44 +2407,30 @@ void fn_8_B138(void) {
 }
 
 static inline void op_update_banner(OpSprite *banner) {
-#define dur lbl_8_bss_3D0
-#define timer lbl_8_bss_3CC
-    f32 t;
     banner->x = -160.0f;
     banner->y = 90.0f;
-    if (timer > dur - 60) {
-        t = (dur - timer) / 60.0f;
-        banner->scale = t;
-        banner->scale = t * t;
+    if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 60) {
+        banner->scale = (lbl_8_bss_3D0 - lbl_8_bss_3CC) / 60.0f;
+        banner->scale *= banner->scale;
     } else {
         banner->scale = 1.0f;
     }
     lbl_8_bss_3C0 = 0;
-    if (timer < dur - 90 && timer > dur - 180 && timer % 30 > 10) {
+    if (lbl_8_bss_3CC < lbl_8_bss_3D0 - 90 && lbl_8_bss_3CC > lbl_8_bss_3D0 - 180 && lbl_8_bss_3CC % 30 > 10) {
         lbl_8_bss_3C0 = 1;
     }
 }
 
-
-#undef dur
-#undef timer
-
 void fn_8_B380(void) {
-
-    s32 dur;
-    OpSprite *logo;
-    OpSprite *banner;
-    OpCurve *curves;
+    /* WARNING: compiler-diff device, not original code. Both pointers hold the address of lbl_8_data_902C; naming
+       the array at each of the seven reads, as fn_8_9FB4 does, costs 36 rows. */
     OpCurve *curvesY;
     OpCurve *curvesZ;
     s32 x;
     f32 ratio;
+    f32 fade;
     f32 scale;
-#define fade scale
     f32 base;
-    f32 t;
-    f64 delta;
-    s32 timer;
 
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1) {
         fn_1_A2D84(0xA9121000);
@@ -2564,22 +2473,17 @@ void fn_8_B380(void) {
         if (scale > 1.0f) {
             scale = 1.0f;
         }
-        curves = (OpCurve *)(u8 *)lbl_8_data_902C;
-        base = fn_1_9E14C(0.0f, lbl_8_data_902C[0].count, curves[0].keys);
-        curvesY = (OpCurve *)(u8 *)lbl_8_data_902C;
+        base = fn_1_9E14C(0.0f, lbl_8_data_902C[0].count, lbl_8_data_902C[0].keys);
+        curvesY = (OpCurve *)lbl_8_data_902C;
         fn_1_9E14C(0.0f, curvesY[1].count, curvesY[1].keys);
-        curvesZ = (OpCurve *)(u8 *)lbl_8_data_902C;
+        curvesZ = (OpCurve *)lbl_8_data_902C;
         fn_1_9E14C(0.0f, curvesZ[2].count, curvesZ[2].keys);
-        t = fn_1_9E14C(scale, lbl_8_data_902C[0].count, ((OpCurve *)(u8 *)lbl_8_data_902C)[0].keys);
-        logo = &lbl_8_bss_308;
-        logo->x = t;
-        logo->y = fn_1_9E14C(scale, curvesY[1].count, curvesY[1].keys);
-        logo->z = fn_1_9E14C(scale, curvesZ[2].count, curvesZ[2].keys);
-        logo->scale = fn_1_9E14C(scale, curvesZ[3].count, curvesZ[3].keys);
-        delta = 0.85 * (logo->x - base);
-        t = 20.0f * scale;
-        logo->x = base + delta;
-        logo->y = logo->y + t;
+        lbl_8_bss_308.x = fn_1_9E14C(scale, lbl_8_data_902C[0].count, lbl_8_data_902C[0].keys);
+        lbl_8_bss_308.y = fn_1_9E14C(scale, curvesY[1].count, curvesY[1].keys);
+        lbl_8_bss_308.z = fn_1_9E14C(scale, curvesZ[2].count, curvesZ[2].keys);
+        lbl_8_bss_308.scale = fn_1_9E14C(scale, curvesZ[3].count, curvesZ[3].keys);
+        lbl_8_bss_308.x = base + 0.85 * (lbl_8_bss_308.x - base);
+        lbl_8_bss_308.y += 20.0f * scale;
     }
 
     op_update_banner(&lbl_8_bss_380);
@@ -2601,13 +2505,12 @@ void fn_8_B380(void) {
 void fn_8_B840(void) {
     f32 t;
     f32 opacity;
-    s32 frame = lbl_8_bss_3CC;
     s32 x;
-    if (frame < 15.0) {
-        t = 1.0 - (f32)frame / 15.0;
+    if (lbl_8_bss_3CC < 15.0) {
+        t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
         x = 320.0f + (640.0f * t);
-    } else if (frame > lbl_8_bss_3D0 - 15.0) {
-        t = 1.0 - (f32)(lbl_8_bss_3D0 - frame) / 15.0;
+    } else if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 15.0) {
+        t = 1.0 - (f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0;
         x = 320.0f - (640.0f * t);
     } else {
         t = 0.0f;
@@ -2633,7 +2536,7 @@ void fn_8_B840(void) {
         fn_1_53B14(&color, x, 345.0f, 541.0f, 100.0f, 0.11f);
     }
     fn_1_49410();
-    if ((lbl_801A66B4) == 5) {
+    if (lbl_801A66B4 == 5) {
         fn_1_4955C(0.48f, 0.48f);
     } else {
         fn_1_4955C(0.44f, 0.44f);
@@ -2799,7 +2702,6 @@ static inline void op_draw_band(void *model, f32 x, f32 y, f32 k) {
 }
 
 void fn_8_C038(void) {
-    f32 input3;
     f32 factor;
     OpView camera;
     f32 ortho[4][4];
@@ -2818,9 +2720,8 @@ void fn_8_C038(void) {
     f32 t;
     shadow = 0;
     glow = 0;
-    input3 = lbl_1_data_1E5C0.v[3];
     factor = 0.7f;
-    a = input3 * factor;
+    a = lbl_1_data_1E5C0.v[3] * factor;
     b = lbl_1_data_1E5C0.v[4] * factor;
     camera = lbl_1_data_1E5C0;
     camera.v[3] = a - b;
@@ -2989,22 +2890,19 @@ typedef struct {
 void fn_8_CC2C(void *arg0, void *arg1) {
     OpTextState *state = arg0;
     OpTextValue *value = arg1;
-    f32 current;
     f32 delta;
-    current = value->value;
-    value->value = current + (delta = state->delta);
+    value->value = value->value + (delta = state->delta);
     value->delta = value->delta + delta;
 }
 
 /* The spinning cursor model: its shadow first, then the model itself. */
 void fn_8_CC4C(s32 x, s32 y) {
     void *model;
-    s32 lang = lbl_801A66B4;
     f32 scale;
     f32 t;
 
-    if ((lang != 5 || lbl_1_bss_38460.jp != 0) && (lang == 5 || lbl_1_bss_38460.en != 0)) {
-        if (lang == 5) {
+    if ((lbl_801A66B4 != 5 || lbl_1_bss_38460.jp != 0) && (lbl_801A66B4 == 5 || lbl_1_bss_38460.en != 0)) {
+        if (lbl_801A66B4 == 5) {
             model = lbl_1_bss_38460.jp->models->e[1].model;
         } else {
             model = lbl_1_bss_38460.en->models->e[1].model;
