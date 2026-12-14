@@ -3770,7 +3770,9 @@ void fn_3_28378(s16 x, s16 y, s16 z, s32 image) {
     fn_1_4F734(&pkt);
 }
 
-/* The machine shop: the 7x7 grid, three rows at a time. */
+/* The machine shop: the 7x7 grid, three rows at a time. F-Zero AX's debug build (GFZJ8P Rev C, fzD.customize.rel
+   0x90032620) gave the order the clip rectangle is set in, the variable shared by the first scan and the row loop,
+   and the two cell flags taken as 1 or 0. */
 void fn_3_286BC(void) {
     FontDrawPacket pkt;
     FontDrawPacket view;
@@ -4028,7 +4030,7 @@ void fn_3_28EBC(s16 x, s16 y, s16 z, s16 unused, s16 locked, s16 is_new, u32 ico
     }
 }
 
-/* The garage's machine grid. */
+/* The garage's machine grid, written as fn_3_286BC is (AX fzD.customize.rel 0x90032620). */
 void fn_3_29508(void) {
     FontDrawPacket pkt;
     FontDrawPacket view;
@@ -4725,8 +4727,9 @@ void fn_3_2C164(void) {
 }
 
 /* Fade level of the machine view, 0 to 15, from the negated frame counter.
-   REVIEW NOTE: inferred. Retail's .bss has the counter ahead of the view's two vectors, so a function before
-   fn_3_2C290 refers to it; AX's debug build has this clamp written in place there instead. */
+   WARNING: compiler-diff device, not original code: a function here, ahead of fn_3_2C290, is what puts the counter
+   before the view's two vectors in .bss. With the clamp written in place, as F-Zero AX's debug build has it
+   (GFZJ8P Rev C, fzD.customize.rel 0x90036820), fn_3_2C290 is 4 lines off and fn_3_2C73C 6. */
 static s32 toolkit_b_fade(void) {
     return CLAMP(-lbl_3_bss_A2494, 0, 15);
 }
