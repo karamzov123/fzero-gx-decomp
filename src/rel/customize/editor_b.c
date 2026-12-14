@@ -22,8 +22,6 @@ typedef struct {
     u8 pad_22[0x6];
 } Obj_3_bss_A2410;
 
-typedef struct BorderColor { u8 r, g, b, a; } BorderColor;
-
 typedef struct StickInput {
     u8 pad_0[0x8];
     f32 unk_8;
@@ -192,6 +190,7 @@ void fn_3_17100(void) {
 
 void fn_3_177AC(GXColor color) {
     lbl_3_bss_A2410.cur = color;
+    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (PPC_RLWNM(lbl_3_bss_A2410.unk_8, 3, 31, 31)) {
         GXColor prev = {0, 0, 0, 255};
         prev.r = lbl_3_bss_A2410.unk_10[0];
@@ -290,6 +289,7 @@ void fn_3_17854(void) {
     pkt.x = 564.0f;
     pkt.y = 91.0f;
     pkt.z = 40.0f;
+    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (PPC_RLWNM(EDITOR.unk_8, 2, 31, 31) && !PPC_RLWNM(EDITOR.unk_8, 3, 31, 31)) {
         pkt.color.r = EDITOR.prev.r * (1.0f - EDITOR.unk_1C) + EDITOR.unk_1C * PALETTE[EDITOR.unk_C].r;
         pkt.color.g = EDITOR.prev.g * (1.0f - EDITOR.unk_1C) + EDITOR.unk_1C * PALETTE[EDITOR.unk_C].g;
