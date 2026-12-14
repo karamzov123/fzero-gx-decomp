@@ -15759,15 +15759,13 @@
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-use_lmw_stmw",
-      "on"
+      "on",
+      "-inline",
+      "auto,deferred"
     ],
     "pool": {
       "...rodata.0": "lbl_12_rodata_2E10",
-      "@11": "lbl_12_rodata_2E10+0x4C",
-      "@7": "lbl_12_rodata_2E10+0x3C",
-      "@6": "lbl_12_rodata_2E10+0x38",
-      "@10": "lbl_12_rodata_2E10+0x48",
-      "@9": "lbl_12_rodata_2E10+0x44"
+      "cft_version_string": "lbl_12_rodata_2E10"
     }
   },
   {
