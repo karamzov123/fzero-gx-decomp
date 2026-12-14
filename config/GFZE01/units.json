@@ -10113,18 +10113,6 @@
       "-fp_contract",
       "off"
     ],
-    "pool": {
-      "@100": "lbl_1_rodata_6C8",
-      "@210": "lbl_1_rodata_6D0"
-    },
-    "own": [
-      "lbl_1_rodata_6C8",
-      "lbl_1_rodata_6D0"
-    ],
-    "export": [
-      "lbl_1_rodata_6C8",
-      "lbl_1_rodata_6D0"
-    ],
     "split_resize_for": {
       "GFZJ01": {
         ".text": [
@@ -10205,15 +10193,6 @@
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ],
-    "pool": {
-      "@94": "lbl_1_rodata_84C"
-    },
-    "own": [
-      "lbl_1_rodata_84C"
-    ],
-    "export": [
-      "lbl_1_rodata_84C"
     ],
     "split_resize_for": {
       "GFZJ01": {
