@@ -24,7 +24,7 @@ extern s32 lbl_801A66B4;
 extern u32 fn_1_D0790(void);
 extern u32 fn_1_5370(u32, u32);
 extern u32 fn_1_3EB78(u32, u32, u32, u32);
-extern u32 fn_1_3ED8C(u32, u32, u32, u32, u32, u32, u32);
+extern void fn_1_3ED8C(void *, u8, u8, u8, u8, u8, u32);
 extern void fn_1_3EF08(u8);
 extern void fn_1_3EF8C(u8);
 extern void fn_1_3EFF0(u32, u8);

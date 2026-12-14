@@ -398,7 +398,7 @@ extern void fn_1_45850(void *);
 extern void fn_1_4247C(void *, void *, void *);
 extern void fn_1_426E4(void *, void *);
 extern s32 fn_1_9D93C(s32 arg0, u32 *arg1);
-extern f32 fn_1_9E14C(s32 count, BackgroundCurveKey *keys, f32 t);
+extern f32 fn_1_9E14C(f32 t, s32 count, BackgroundCurveKey *keys);
 extern void fn_1_A2D84(u32 arg0);
 extern void fn_1_555D0(Sig_fn_1_555D0_Object *);
 extern void lbl_8006E0B4(f32, f32, f32);
@@ -3074,7 +3074,7 @@ void fn_1_9DB04(void) {
         if (x > keys[4].time) {
             lbl_1_data_2A7E0.unk_74 = 0;
         }
-        angle = (s16)(fn_1_9E14C(5, keys, x) * 182.04445f);
+        angle = (s16)(fn_1_9E14C(x, 5, keys) * 182.04445f);
 #if VERSION == VERSION_JPN
         /* GFZJ01 has no fn_1_3FC48 gate on this trigger. */
         if (3.0 == x && (s16)fn_1_3F0C8() == 0x28) {

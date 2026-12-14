@@ -154,7 +154,7 @@ extern s32 fn_1_509C(void);
 extern void fn_1_5104(void);
 extern void fn_1_5370(s32, s32);
 extern void fn_1_3EB78(s32, s32, s32, s32);
-extern void fn_1_3ED8C(s32, s32, s32, u8, s32, s32, s32);
+extern void fn_1_3ED8C(void *, u8, u8, u8, u8, u8, u32);
 extern void fn_1_3EF08(u8);
 extern void fn_1_3EF14(void *);
 extern void fn_1_3EF8C(u8);

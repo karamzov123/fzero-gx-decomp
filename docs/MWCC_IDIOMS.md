@@ -1309,6 +1309,19 @@ What decides registers and instructions at this setting:
 Use this build to check a shared library source. At `-O0` the compiler keeps nearly every choice of the source,
 so a form that matches both here and at `-O4,p` is close to the original text.
 
+## Parameter order is decided by the callers (2026-12-13, lane e24b, GC/1.3.2)
+
+Integer and float arguments travel in separate registers, so a function that only passes its parameters on compiles the
+same for `(s32 n, T *p, f32 t)` and `(f32 t, s32 n, T *p)`. The order still shows at the calls: it is the order in which
+MWCC creates the argument loads, and the scheduler keeps it where nothing else decides. `fn_1_9E14C` was defined with the
+time last. With the time first every caller is exact, and two need it: phys.c `fn_1_E2DCC` (12 rows) and operation.c
+`fn_8_B380` (8 rows, hidden until then by two pointers to the curve table).
+
+- When a near-miss is a few swapped argument loads before a call, change the order of the callee's parameters first.
+- A `(s16)` at every use of a result means the callee returns s16 and the result is an s16 local. With an s32 prototype
+  MWCC needs the casts (profile.c `fn_16_1F1C`, `fn_16_23A8`, `fn_16_14D4`).
+- A loop over `(&array[1])[i]` means the first record is a member of its own (profile.c: one pilot, three partners).
+
 ## Source shapes read from F-Zero AX's debug modules (2026-12-13, lane x25a)
 
 The `fzD.*.rel` modules of F-Zero AX (disc GFZJ8P Rev C) are barely optimized, so they show the statements, the

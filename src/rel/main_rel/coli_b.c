@@ -4013,7 +4013,7 @@ extern void fn_1_8E084(CarTestCar *, u32 *, s32);
 extern u32 fn_1_9D260(void);
 extern void fn_1_9D420(void *, s32);
 extern void fn_1_9D77C(u32, u32);
-extern f32 fn_1_9E14C(u32, u32, f32);
+extern f32 fn_1_9E14C(f32, u32, u32);
 extern f32 fn_1_9E170(u32, u32, void *, f32);
 extern f32 fn_1_9E194(f32, u32, void *);
 extern u32 fn_1_A1588(void *, u32);

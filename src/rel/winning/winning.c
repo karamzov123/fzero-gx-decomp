@@ -4,6 +4,7 @@
 #include "font.h"
 #include "game/pad.h"
 #include "scene_id.h"
+#include "rel/main_rel/grand_prix_cup.h"
 
 /* winning.c: the winning run and the award scene (fze.winning.rel, one translation unit) */
 
@@ -303,7 +304,6 @@ extern void fn_1_5948(s16);
 extern void fn_1_627C(s16);
 extern void fn_1_6400(void);
 extern void fn_1_3FDA8(u32, u32);
-extern u8 fn_1_3FC9C(void);
 extern void fn_1_3EF14(void *);
 extern void fn_1_41048(void);
 extern void fn_1_410A0(void);

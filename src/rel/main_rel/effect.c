@@ -3178,7 +3178,7 @@ extern u16 fn_1_96A68(Fn196A68Object_635BC *object, void *arg1);
 extern u16 fn_1_96BC0(Fn196BC0Object_635BC *object, void *arg1);
 extern s32 fn_1_97174(EventNode *arg0, s32 arg1, void *arg2);
 extern void *fn_1_9CE1C(const char *, s32);
-extern f32 fn_1_9E14C(s32, void *, f32);
+extern f32 fn_1_9E14C(f32, s32, void *);
 extern void fn_1_9EA94(void *);
 extern void fn_1_9F7DC(void);
 extern void fn_1_9F870(void);
@@ -4661,9 +4661,9 @@ void fn_1_59EE4(Fn59EE4Effect *effect) {
     step = 1.0f / 12.0f;
     for (i = 5; i > 0; i--) {
         t = 1.0f - ((i + 1) * step);
-        cur.x = fn_1_9E14C(2, lbl_1_data_1D648, t);
-        cur.y = fn_1_9E14C(2, lbl_1_data_1D670, t);
-        cur.z = fn_1_9E14C(2, lbl_1_data_1D698, t);
+        cur.x = fn_1_9E14C(t, 2, lbl_1_data_1D648);
+        cur.y = fn_1_9E14C(t, 2, lbl_1_data_1D670);
+        cur.z = fn_1_9E14C(t, 2, lbl_1_data_1D698);
         {
             Fn59EE4Vertex *v = &out[1];
             v->pos.x = cur.x + fn_1_59EE4_jitter(0.25f);
@@ -6345,9 +6345,9 @@ verts[0].color=loc_20;
 vout=&verts[1];
 for(v44=14; v44>0; v44--) {
 v42=1.0f - ((v44+1) / 16.0f);
-t4=fn_1_9E14C(2,(Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey *)(((u8 *)lbl_1_data_1D7A8)),v42);
-t5=fn_1_9E14C(2,(Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey *)(((u8 *)lbl_1_data_1D7D0)),v42);
-t6=fn_1_9E14C(2,(Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey *)(((u8 *)lbl_1_data_1D7F8)),v42);
+t4=fn_1_9E14C(v42, 2, (Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey *)(((u8 *)lbl_1_data_1D7A8)));
+t5=fn_1_9E14C(v42, 2, (Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey *)(((u8 *)lbl_1_data_1D7D0)));
+t6=fn_1_9E14C(v42, 2, (Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey *)(((u8 *)lbl_1_data_1D7F8)));
 if((*(u16 *)((v0)+(178))) ==1) v43=v31;
 else v43=0.25f;
 v48 = effect_rand_step() / 32767.0f - 0.5f;

@@ -9,6 +9,7 @@
 #include "font.h"
 #include "game/vec3.h"
 #include "dolphin/gx/GXStruct.h"
+#include "rel/main_rel/grand_prix_cup.h"
 #include "rel/interview/pad_status.h"
 #include "rel/interview/sound_state.h"
 #include "rel/interview/data/lbl_17_data_63D20.h"
@@ -146,6 +147,12 @@ typedef struct {
     u8 pad_E3[0x21];
 } InterviewTimer;
 extern InterviewTimer lbl_1_bss_5138;
+/* 1 while the ticket message is on the screen (main.rel sets it when it starts disp_ticket_message).
+ * REVIEW NOTE: the function is inferred. Six tests of this byte in four functions here are signed (cmpwi), as a test
+ * of an int result is; the tests that read the byte themselves are unsigned (cmplwi). */
+static inline s32 interview_ticket_shown(void) {
+    return lbl_1_bss_5138.unk_E2;
+}
 extern u32 lbl_1_bss_6D82C;
 extern u32 lbl_1_bss_6EAB4;
 extern s16 lbl_1_bss_968;
@@ -93141,7 +93148,7 @@ void fn_17_6C8(void) {
     if (!(lbl_17_bss_58 & 0x20000000)) {
         if (lbl_17_bss_F8 == 3) {
             fn_17_3F0();
-        } else if ((s32)lbl_1_bss_5138.unk_E2 == 0) {
+        } else if (!interview_ticket_shown()) {
             lbl_1_bss_968 = ((IvInfo *)lbl_17_bss_10)->unk_190;
         }
     } else {
@@ -93219,7 +93226,7 @@ void fn_17_9F8(void) {
         fn_1_3FDA8((void *)lbl_17_bss_14, (void *)lbl_17_bss_18);
     }
     lbl_17_bss_30 = 1;
-    if ((s32)lbl_1_bss_5138.unk_E2 != 0) {
+    if (interview_ticket_shown()) {
         return;
     }
     if (fn_1_C24A4()) {
@@ -93245,7 +93252,6 @@ extern s16 lbl_1_bss_96A;
 extern void fn_1_3FDA8(void *, void *);
 extern void fn_1_4A00(s32, u8, void *);
 extern void fn_1_3EF14(void *arg0);
-extern u32 fn_1_3FC9C(void);
 extern s32 fn_1_FA088(void);
 extern s32 fn_1_FA0A0(void);
 extern s32 fn_1_FA004(void);
@@ -93323,7 +93329,7 @@ void fn_17_DB4(void) {
     u8 kind;
 
     if (lbl_17_bss_58 & 0x00200000) {
-        if ((s32)lbl_1_bss_5138.unk_E2 != 0) {
+        if (interview_ticket_shown()) {
             s32 pressed = PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_8, 8);
             if (lbl_1_bss_5138.unk_E2 != 0 && pressed != 0 &&
                 lbl_1_bss_5138.unk_E0 >= 15 && lbl_1_bss_5138.unk_E0 <= 120) {
@@ -94025,7 +94031,7 @@ void fn_17_2B9C(void) {
         }
     }
 #endif
-    if ((s32)lbl_1_bss_5138.unk_E2 != 0) {
+    if (interview_ticket_shown()) {
         s32 pressed = (lbl_1_bss_9F8[lbl_1_bss_25E98].unk_8 >> 8) & 1;
         if (lbl_1_bss_5138.unk_E2 != 0 && pressed != 0 &&
             lbl_1_bss_5138.unk_E0 >= 15 && lbl_1_bss_5138.unk_E0 <= 120) {
@@ -94479,18 +94485,16 @@ extern s16 fn_1_12CCB0(s16, s16);
 extern s16 fn_1_12CB04(s16);
 
 
+/* F-Zero AX (disc GFZJ8P Rev C, fzD.interview.rel, address 90003a94) clears the slots with the same 16-bit counter
+ * the loop over the two speakers uses. */
 void fn_17_3C5C(void) {
-    
     s16 i;
     InterviewEntry *obj;
     s16 id;
-    s32 j;
-    Obj_17_bss_D8_Slot **ptr;
 
     obj = lbl_17_bss_10;
-    ptr = lbl_17_bss_D8;
-    for (j = 0; j < 8; j++) {
-        *ptr++ = 0;
+    for (i = 0; i < 8; i++) {
+        lbl_17_bss_D8[i] = NULL;
     }
 
     for (i = 0; i < 2; i++) {
@@ -94702,6 +94706,8 @@ void fn_17_424C(void) {
 }
 
 void fn_17_4540(void) {
+    /* WARNING: compiler-diff device, not original code. A pointer for one read; reading lbl_17_bss_60.unk_C directly
+     * costs 5 rows. */
     Obj_17_bss_60 *data = &lbl_17_bss_60;
 
     if (lbl_17_bss_D8[0]->unk_88 != 7)
@@ -94859,9 +94865,6 @@ typedef struct fn_17_49DC_Projector {
     void *unk_1042C;
 } fn_17_49DC_Projector;
 
-
-/* this function's strings at 0x640F8 in retail order; with three or more references this primer creates the
- * .data base before the .bss primer does, which gives retail's prologue (the .data base materialised first) */
 
 
 extern void fn_80008BEC(void *, int, u32);
@@ -95096,7 +95099,9 @@ static inline void fn_17_50F0_cycle_slot(fn_17_50F0_IvEntry *obj, IvSlot *slot, 
     }
 }
 
-/* the same for an object's own slot; reading the table through obj first keeps retail's load order */
+/* WARNING: compiler-diff device, not original code. The same as fn_17_50F0_cycle_slot, for an object's own slot, with
+ * the count read through obj. One helper for both kinds of call costs 232 rows in fn_17_50F0, reading the count
+ * through slot here costs 8. */
 static inline void fn_17_50F0_cycle(fn_17_50F0_IvEntry *obj, s32 dir) {
     IvSlot *slot = &obj->unk_148;
     u16 n = obj->unk_148.unk_C->count;
@@ -96410,7 +96415,6 @@ void fn_17_7A74(IvChild *state) {
     }
     switch (entry->unk_50) {
     case 0:
-        /* the (f32) casts on the products keep them out of fmadds, as in retail */
         t = 1.0 - (f32)state->unk_22 / state->unk_24;
         lbl_8006D5A4(t, &from.eye, &to.eye, &state->unk_28);
         lbl_8006D5A4(t, &from.target, &to.target, &state->unk_34);
@@ -96507,8 +96511,7 @@ static inline f32 iv_i2f(s32 x) {
 void fn_17_802C(void) {
     f32 v6;
     f32 v17;
-    u8 v24;
-    u32 v36;
+    s32 ticket;
 
     if ((lbl_17_bss_58 & 0x08000000) != 0) {
         fn_17_86C4(320.0f, 413.0f, 640.0f, 94.0f);
@@ -96540,25 +96543,25 @@ void fn_17_802C(void) {
         lbl_17_bss_354[0] = 0.0f;
     }
     if (lbl_17_bss_20 >= IV_UNPACK(lbl_17_data_63058.unk_38) && lbl_17_bss_F9 != 0) {
-        v24 = lbl_1_bss_5138.unk_E2;
+        ticket = interview_ticket_shown();
         if (lbl_17_bss_20 >= IV_UNPACK(lbl_17_data_63058.unk_3C)) {
             lbl_17_bss_FB = 0;
         } else {
             lbl_17_bss_110 = IV_CLAMP(1.0f - (iv_i2f(IV_UNPACK(lbl_17_data_63058.unk_38) + 30 - lbl_17_bss_20) / 30.0f), 0.0f, 1.0f);
         }
-        if ((s32)v24 != 0) {
+        if (ticket != 0) {
             lbl_17_bss_110 = IV_CLAMP(lbl_17_bss_110 - 0.04f, 0.0f, 1.0f);
         }
         fn_17_8870(lbl_17_bss_110);
     }
     if (lbl_17_bss_20 >= IV_UNPACK(lbl_17_data_63058.unk_38) && lbl_17_bss_FA != 0 && lbl_17_bss_F9 == 0) {
-        v36 = lbl_1_bss_5138.unk_E2;
+        ticket = interview_ticket_shown();
         if (lbl_17_bss_20 >= IV_UNPACK(lbl_17_data_63058.unk_3C)) {
             lbl_17_bss_FB = 0;
         } else {
             lbl_17_bss_114 = IV_CLAMP(1.0f - (iv_i2f(IV_UNPACK(lbl_17_data_63058.unk_38) + 30 - lbl_17_bss_20) / 30.0f), 0.0f, 1.0f);
         }
-        if ((s32)v36 != 0) {
+        if (ticket != 0) {
             lbl_17_bss_114 = IV_CLAMP(lbl_17_bss_114 - 0.04f, 0.0f, 1.0f);
         }
         fn_17_8B44(lbl_17_bss_114);

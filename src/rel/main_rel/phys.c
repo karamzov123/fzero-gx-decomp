@@ -159,7 +159,7 @@ extern void fn_1_E5840(void *base, const void *value);
 extern void lbl_8006E1C0(void *, void *);
 extern void fn_8006E978(f32 *arg0, Vec3 *arg1, Vec3 *arg2);
 extern void mathutil_mtxA_from_quat(void *);
-extern f32 fn_1_9E14C(f32, u32, u32);
+extern f32 fn_1_9E14C(f32, s32, u32);
 extern f32 fn_1_9E194(u32, void *, f32);
 extern void fn_1_A5594(u32 arg0, Vec3 *pos);
 extern CarBody *fn_1_86254(s32 index);

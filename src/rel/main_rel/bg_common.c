@@ -103,7 +103,7 @@ extern void fn_1_469BC(void);
 extern void fn_1_466B0(s32 arg0, s32 arg1);
 
 
-extern f32 fn_1_9E14C(u32, u32, f32);
+extern f32 fn_1_9E14C(f32, u32, u32);
 extern void fn_1_105744(void);
 extern s32 fn_1_106DB4(u32 arg0, u32 arg1);
 extern void fn_1_9D0EC(u32, u32, void *, void *);
@@ -337,13 +337,13 @@ void fn_1_1030D4(fn_1_1030D4_Arg *arg) {
     t += anim->start;
     t /= 6.0e1f;
     if (anim->count_x != 0) {
-        obj->rot_x = 182.04445f * fn_1_9E14C(anim->keys_x, anim->count_x, t);
+        obj->rot_x = 182.04445f * fn_1_9E14C(t, anim->keys_x, anim->count_x);
     }
     if (anim->count_y != 0) {
-        obj->rot_y = 182.04445f * fn_1_9E14C(anim->keys_y, anim->count_y, t);
+        obj->rot_y = 182.04445f * fn_1_9E14C(t, anim->keys_y, anim->count_y);
     }
     if (anim->count_z != 0) {
-        obj->rot_z = 182.04445f * fn_1_9E14C(anim->keys_z, anim->count_z, t);
+        obj->rot_z = 182.04445f * fn_1_9E14C(t, anim->keys_z, anim->count_z);
     }
 }
 

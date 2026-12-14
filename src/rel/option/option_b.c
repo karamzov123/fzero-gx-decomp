@@ -5,7 +5,7 @@ typedef struct {
     u32 unk_0;
     u8 unk_4;
     u8 pad_5[0x1D];
-    u8 unk_22;
+    s8 unk_22;
     u8 pad_23[0x25];
 } Obj_4_bss_5630;
 
@@ -84,7 +84,7 @@ void fn_4_AC58(void) {
 #if VERSION == VERSION_JPN
     fn_1_13ABA8(0x28000000);
 #else
-    if (fn_1_B7C00() || (s32)lbl_4_bss_5630.unk_22 == 2) {
+    if (fn_1_B7C00() || lbl_4_bss_5630.unk_22 == 2) {
         fn_1_13ABA8(0);
     } else {
 #if VERSION == VERSION_PAL

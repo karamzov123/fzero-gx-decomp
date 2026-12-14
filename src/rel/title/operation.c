@@ -141,7 +141,7 @@ extern void fn_1_3308(void);
 extern u8 *fn_1_36AD0(void);
 extern void fn_1_3EB78(s32, void *, void *, u32);
 extern void fn_1_3EC88(s32, void *);
-extern void fn_1_3ED8C(u32, u32, u32, u32, u32, u32, u32);
+extern void fn_1_3ED8C(void *, u8, u8, u8, u8, u8, u32);
 extern void fn_1_3EF08(u8);
 extern void fn_1_3EF14(void *);
 extern void fn_1_3EF8C(u8);
@@ -192,7 +192,7 @@ extern void fn_1_5621C(f32, f32, f32, f32);
 extern void fn_1_56298(f32, f32, f32, f32);
 extern OpMachine *fn_1_86254(u32);
 extern void fn_1_985EC(void *);
-extern f32 fn_1_9E14C(f32, u32, OpCurveKey *);
+extern f32 fn_1_9E14C(f32, s32, OpCurveKey *);
 extern u32 fn_1_A1588(void *, u32);
 extern void fn_1_A2D84(u32);
 extern f32 fn_1_A6FE8(void);
@@ -523,7 +523,7 @@ void fn_8_5C54(s32 arg0) {
     }
     if (arg0 != 0) {
         fn_1_3EF8C(6);
-        fn_1_3ED8C(0, 3, 1, (u8)a, 10, (u8)count, 0);
+        fn_1_3ED8C(0, 3, 1, a, 10, count, 0);
         fn_1_3EB78(n, locC, loc8, 0);
         fn_1_3EC88(n, info);
         fn_1_3EFF0(fn_8_6594, 1);
@@ -803,7 +803,7 @@ void fn_8_6A70(void) {
             v6 = 36;
         }
         fn_1_3EF8C(6);
-        fn_1_3ED8C(0, 3, 1, v6 & 0xFF, 10, 15, 0);
+        fn_1_3ED8C(0, 3, 1, v6, 10, 15, 0);
         fn_1_3EB78(0, 0, 0, 0);
         fn_1_3EFF0(fn_8_663C, 1);
         fn_1_3F02C(fn_8_67F8);
@@ -2422,10 +2422,6 @@ static inline void op_update_banner(OpSprite *banner) {
 }
 
 void fn_8_B380(void) {
-    /* WARNING: compiler-diff device, not original code. Both pointers hold the address of lbl_8_data_902C; naming
-       the array at each of the seven reads, as fn_8_9FB4 does, costs 36 rows. */
-    OpCurve *curvesY;
-    OpCurve *curvesZ;
     s32 x;
     f32 ratio;
     f32 fade;
@@ -2474,14 +2470,12 @@ void fn_8_B380(void) {
             scale = 1.0f;
         }
         base = fn_1_9E14C(0.0f, lbl_8_data_902C[0].count, lbl_8_data_902C[0].keys);
-        curvesY = (OpCurve *)lbl_8_data_902C;
-        fn_1_9E14C(0.0f, curvesY[1].count, curvesY[1].keys);
-        curvesZ = (OpCurve *)lbl_8_data_902C;
-        fn_1_9E14C(0.0f, curvesZ[2].count, curvesZ[2].keys);
+        fn_1_9E14C(0.0f, lbl_8_data_902C[1].count, lbl_8_data_902C[1].keys);
+        fn_1_9E14C(0.0f, lbl_8_data_902C[2].count, lbl_8_data_902C[2].keys);
         lbl_8_bss_308.x = fn_1_9E14C(scale, lbl_8_data_902C[0].count, lbl_8_data_902C[0].keys);
-        lbl_8_bss_308.y = fn_1_9E14C(scale, curvesY[1].count, curvesY[1].keys);
-        lbl_8_bss_308.z = fn_1_9E14C(scale, curvesZ[2].count, curvesZ[2].keys);
-        lbl_8_bss_308.scale = fn_1_9E14C(scale, curvesZ[3].count, curvesZ[3].keys);
+        lbl_8_bss_308.y = fn_1_9E14C(scale, lbl_8_data_902C[1].count, lbl_8_data_902C[1].keys);
+        lbl_8_bss_308.z = fn_1_9E14C(scale, lbl_8_data_902C[2].count, lbl_8_data_902C[2].keys);
+        lbl_8_bss_308.scale = fn_1_9E14C(scale, lbl_8_data_902C[3].count, lbl_8_data_902C[3].keys);
         lbl_8_bss_308.x = base + 0.85 * (lbl_8_bss_308.x - base);
         lbl_8_bss_308.y += 20.0f * scale;
     }

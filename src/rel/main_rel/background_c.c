@@ -10,7 +10,9 @@ extern void GXPeekARGB(u32, u32, u32 *);
 Obj_1_bss_6EA80_Target *lbl_1_bss_6EA80;
 void *lbl_1_bss_6EA84;
 
-f32 fn_1_9E14C(s32 count, BackgroundCurveKey *keys, f32 t) {
+/* The time comes first: fn_1_E2DCC (phys.c) and fn_8_B380 (operation.c) load it before the count and the keys.
+   This function's own code is the same for every order. */
+f32 fn_1_9E14C(f32 t, s32 count, BackgroundCurveKey *keys) {
     return fn_1_9DDA8(count, keys, 0, t);
 }
 
