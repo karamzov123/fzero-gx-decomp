@@ -224,6 +224,7 @@ extern u8 lbl_3_bss_21960[0x2880];
 #include "font.h"
 #include "rel/main_rel/shadowmap.h"
 #include "psvec.h"
+#include "game/vec3.h"
 #include "rel/customize/toolkit_render.h"
 #include "rel/customize/data/lbl_3_data_4648.h"
 #include "rel/main_rel/selection_text.h"
@@ -285,14 +286,6 @@ typedef struct {
     u32 flags;
     u8 pad[0x1c];
 } fn_3_1F81C_CustomizeEntry;
-typedef struct Vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
-typedef struct Vec3f {
-    f32 x, y, z;
-} Vec3f;
 typedef struct {
     u32 flags;
     u8 pad_4[0x1C];
@@ -524,21 +517,6 @@ typedef struct {
 struct fn_3_1EFE4_lbl_1_bss_38460 {
     u8 pad_0[0xC];
     u32 unk_C;
-};
-typedef struct { u32 a, b, c; } fn_3_2C73C_Word3;
-struct fn_3_2C73C_Pool {
-    u8 pad_0[0x188];
-    f32 one;            /* 0x188 */
-    u8 pad_18C[0x1D0 - 0x18C];
-    f32 zero;           /* 0x1D0 */
-    u8 pad_1D4[0x22C - 0x1D4];
-    f32 ten;            /* 0x22C */
-    u8 pad_230[0x578 - 0x230];
-    f32 fourteen;       /* 0x578 */
-    u8 pad_57C[0x6B8 - 0x57C];
-    fn_3_2C73C_Word3 init; /* 0x6B8 */
-    f32 base_y;         /* 0x6C4 */
-    f32 scale_y;        /* 0x6C8 */
 };
 struct fn_3_1EFE4_lbl_801A66A0 {
     u32 unk_0;
@@ -900,18 +878,6 @@ typedef struct {
     fn_3_2C290_Vec unk_38;
     fn_3_2C290_Vec unk_44;
 } fn_3_2C290_State;
-typedef struct { f32 x, y, z; } fn_3_2C73C_Vec;
-typedef struct {
-    s16 x, y, z;
-} fn_3_2C73C_Src;
-struct fn_3_2C73C_State {
-    u8 pad_0[0x34];
-    s16 unk_34;
-    u8 pad_36[0x2];
-    fn_3_2C73C_Vec pos;     /* 0x38 */
-    fn_3_2C73C_Word3 init;  /* 0x44 */
-    fn_3_2C73C_Src src; /* 0x50 */
-};
 typedef struct {
     u8 pad_0[0x390];
     u32 flags;
@@ -1656,9 +1622,9 @@ const GXColor lbl_3_rodata_774 = {0xFF, 0x00, 0x00, 0x00};
 const GXColor lbl_3_rodata_778 = {0x00, 0x00, 0xFF, 0x00};
 Obj_3_bss_A2460 lbl_3_bss_A248C;
 s16 lbl_3_bss_A2494;
-fn_3_2C73C_Vec lbl_3_bss_A2498;
-fn_3_2C73C_Word3 lbl_3_bss_A24A4;
-fn_3_2C73C_Src lbl_3_bss_A24B0;
+Vec3 lbl_3_bss_A2498;
+Vec3 lbl_3_bss_A24A4;
+S16Vec3 lbl_3_bss_A24B0;
 
 /* Sprite packet as used here: the word at 0x50 carries the colour pointer. */
 
@@ -6296,26 +6262,7 @@ void fn_3_2C290(fn_3_2C290_Arg *arg0) {
     }
 }
 
-static const fn_3_2C73C_Word3 fn_3_2C73C_init = {0, 0, 0};
-
-static inline void fn_3_2C73C_set(fn_3_2C73C_Vec *out, f32 z, f32 y, f32 x) {
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
-
-static inline void fn_3_2C73C_lerp(fn_3_2C73C_Vec *a, fn_3_2C73C_Vec *b,
-    const fn_3_2C73C_Src *src, f32 inv, f32 ratio) {
-    f32 x, y, z;
-    x = a->x * inv + b->x * ratio;
-    y = a->y * inv + b->y * ratio;
-    z = a->z * inv + b->z * ratio;
-    lbl_3_bss_A24B0 = *src;
-    fn_3_2C73C_set(&lbl_3_bss_A2498, z, y, x);
-}
-
-void fn_3_2C73C(u32 arg0, fn_3_2C73C_Obj **ctx, fn_3_2C73C_Vec *a, fn_3_2C73C_Vec *b,
-                const fn_3_2C73C_Src *src, f32 value, f32 max) {
+void fn_3_2C73C(u32 arg0, fn_3_2C73C_Obj **ctx, Vec3 a, Vec3 b, S16Vec3 src, f32 value, f32 max) {
     fn_3_2C73C_Obj *obj;
     f32 t;
     f32 ratio;
@@ -6323,12 +6270,14 @@ void fn_3_2C73C(u32 arg0, fn_3_2C73C_Obj **ctx, fn_3_2C73C_Vec *a, fn_3_2C73C_Ve
 
     obj = *ctx;
 
-    t = 0.0f;
-    t = CLAMP(value, t, max);
+    t = CLAMP(value, 0.0f, max);
     ratio = t / max;
     inv = 1.0f - ratio;
-    fn_3_2C73C_lerp(a, b, src, inv, ratio);
-    lbl_3_bss_A24A4 = fn_3_2C73C_init;
+    lbl_3_bss_A24B0 = src;
+    lbl_3_bss_A2498.x = a.x * inv + b.x * ratio;
+    lbl_3_bss_A2498.y = a.y * inv + b.y * ratio;
+    lbl_3_bss_A2498.z = a.z * inv + b.z * ratio;
+    lbl_3_bss_A24A4 = (Vec3){0.0f, 0.0f, 0.0f};
     lbl_3_bss_A2494 = t;
     lbl_3_bss_241E0.unk_38 = 0;
     lbl_3_bss_241E0.unk_58 = 0;
