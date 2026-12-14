@@ -1066,7 +1066,10 @@ static const Vec pool_b3 = {0.0f,2.5f,-15.0f};
 
 #define BIT(v,n) PPC_RLWNM(v,n,31,31)
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off (316 diff lines without) */
+/* WARNING: compiler-diff device, not original code: opt_propagation off, with the byte views and constant locals it needs
+ * (316 diff lines without the pragma). A plain version with typed members and no pragma leaves 2 diff lines, both in the
+ * second camera: retail numbers the 5.0f ahead of the 0.0f but stores x, y, z. All 5040 orders of those seven stores were
+ * tried. The cause looks shared with fn_3_10CB8 and fn_3_11A38: a vector setter whose arguments MWCC does not forward. */
 #pragma opt_propagation off
 #define clamp_fade(x) ((x) < 0 ? 0.0f : (f32)(x) > 10.0f ? 10.0f : (f32)(x))
 void fn_3_E6F8(void) {
@@ -1892,8 +1895,9 @@ void fn_3_10CB8(void) {
         lbl_8006D5A4(&VIEW.view.a, &CAM_TARGET.view.a, &VIEW.view.a, BLEND);
         lbl_8006D5A4(&VIEW.view.b, &CAM_TARGET.view.b, &VIEW.view.b, BLEND);
         {
-            /* WARNING: compiler-diff device, not original code: volatile snapshot loads keep retail's load order (no natural spelling known) */
-            volatile PasteCam *snapshot = &VIEW; /* Retail snapshot loads. */
+            /* WARNING: compiler-diff device, not original code: volatile loads (24 diff lines without). They keep retail's
+             * load order and registers; see the note at fn_3_E6F8. */
+            volatile PasteCam *snapshot = &VIEW; /* device: keeps the load order */
             f32 bound, blend;
             set_vec(&CAM.view.a, snapshot->view.a.x, snapshot->view.a.y,
                     ((volatile PasteCam *)&CAM)->view.a.z);  /* fzgx-allow: S2 volatile view keeps the verified load order */
@@ -2178,7 +2182,8 @@ void fn_3_11994(s16 arg0, s16 arg1, PasteEntry *src, PasteEntry *dst) {
 #define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
 
 
-/* WARNING: compiler-diff device, not original code: opt_dead_assignments off (16 diff lines without) */
+/* WARNING: compiler-diff device, not original code: opt_dead_assignments off (16 diff lines without, all registers of the
+ * last two camera positions); see the note at fn_3_E6F8. */
 #pragma opt_dead_assignments off
 void fn_3_11A38(void) {
     Vec3 hi;
