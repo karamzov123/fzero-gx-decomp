@@ -14426,98 +14426,21 @@
     "module": "main_rel",
     "source": "rel/main_rel/sel_static_disp_c/fn_1_14D994.c",
     "symbols": [
-      "fn_1_14D994"
-    ],
-    "status": "matching",
-    "tu": "rel/main_rel/sel_static_disp_c.c",
-    "extra_cflags": [],
-    "mw_version": "GC/2.5"
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/sel_static_disp_c/fn_1_14DB48.c",
-    "symbols": [
+      "fn_1_14D994",
       "fn_1_14DB48",
       "fn_1_14DBCC",
       "fn_1_14DC68",
       "fn_1_14DD68",
       "fn_1_14DDF4",
       "fn_1_14DE80",
-      "fn_1_14DEA4"
-    ],
-    "status": "matching",
-    "mw_version": "GC/2.5",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/sel_static_disp_c.c",
-    "collapsed": true,
-    "pool": {
-      "@58": "lbl_1_data_45204"
-    }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/sel_static_disp_c/fn_1_14DEC8.c",
-    "symbols": [
-      "fn_1_14DEC8"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
-    "tu": "rel/main_rel/sel_static_disp_c.c",
-    "extra_cflags": [],
-    "mw_version": "GC/2.5"
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/sel_static_disp_c/fn_1_14E054.c",
-    "symbols": [
+      "fn_1_14DEA4",
+      "fn_1_14DEC8",
       "fn_1_14E054",
-      "fn_1_14E078"
-    ],
-    "status": "matching",
-    "mw_version": "GC/2.5",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/sel_static_disp_c.c"
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/sel_static_disp_c/fn_1_14E09C.c",
-    "symbols": [
-      "fn_1_14E09C"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
-    "mw_version": "GC/2.5",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/sel_static_disp_c.c"
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/sel_static_disp_c/fn_1_14E198.c",
-    "symbols": [
+      "fn_1_14E078",
+      "fn_1_14E09C",
       "fn_1_14E198",
-      "fn_1_14E1BC"
-    ],
-    "status": "matching",
-    "mw_version": "GC/2.5",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/sel_static_disp_c.c"
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/sel_static_disp_c/fn_1_14E1E0.c",
-    "symbols": [
-      "fn_1_14E1E0"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
-    "mw_version": "GC/2.5",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/sel_static_disp_c.c"
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/sel_static_disp_c/fn_1_14E2DC.c",
-    "symbols": [
+      "fn_1_14E1BC",
+      "fn_1_14E1E0",
       "fn_1_14E2DC",
       "fn_1_14E5E4",
       "fn_1_14E8A4",
@@ -14536,16 +14459,23 @@
       "fn_1_14EF40",
       "fn_1_14F014",
       "fn_1_14F01C",
-      "fn_1_14F090"
+      "fn_1_14F090",
+      "fn_1_14F118",
+      "fn_1_14F19C",
+      "fn_1_14F270",
+      "fn_1_14F344",
+      "fn_1_14F38C",
+      "fn_1_14F46C"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/2.5",
     "tu": "rel/main_rel/sel_static_disp_c.c",
-    "pool": {
-      "@370": "lbl_1_rodata_B8D0"
-    },
     "collapsed": true,
+    "extra_cflags": [],
+    "pool": {
+      "@637": "lbl_1_rodata_B8D0"
+    },
     "split_next_for": {
       "GFZP01": {
         ".data": "0x50568"
@@ -14554,33 +14484,6 @@
         ".data": "0x44BB0"
       }
     }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/sel_static_disp_c/fn_1_14F118.c",
-    "symbols": [
-      "fn_1_14F118",
-      "fn_1_14F19C",
-      "fn_1_14F270"
-    ],
-    "status": "matching",
-    "mw_version": "GC/2.5",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/sel_static_disp_c.c"
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/sel_static_disp_c/fn_1_14F344.c",
-    "symbols": [
-      "fn_1_14F344",
-      "fn_1_14F38C",
-      "fn_1_14F46C"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
-    "mw_version": "GC/2.5",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/sel_static_disp_c.c"
   },
   {
     "module": "main_rel",

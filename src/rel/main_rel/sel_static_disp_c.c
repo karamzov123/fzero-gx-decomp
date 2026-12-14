@@ -3314,7 +3314,7 @@ void fn_1_14DC68(fn_1_14DC68_StaticDispEntry *arg0, s16 arg1) {
 
     p = arg0;
 
-    fn_1_12AB38(&"vehicle_parts/");
+    fn_1_12AB38(lbl_1_data_45204);
 
     for (i = 0; i < arg1; i++) {
         base = p;

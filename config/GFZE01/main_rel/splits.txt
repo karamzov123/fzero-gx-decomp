@@ -200,17 +200,9 @@ rel/main_rel/sel_static_disp_c/fn_1_14B4FC.c:
 rel/main_rel/sel_static_disp_c/fn_1_14C7F4.c:
 	.text       start:0x0014C7F4 end:0x0014CEB8 align:4
 
-rel/main_rel/sel_static_disp_c/fn_1_14E054.c:
-	.text       start:0x0014E054 end:0x0014E09C align:4
-
-rel/main_rel/sel_static_disp_c/fn_1_14E198.c:
-	.text       start:0x0014E198 end:0x0014E1E0 align:4
-
-rel/main_rel/sel_static_disp_c/fn_1_14F118.c:
-	.text       start:0x0014F118 end:0x0014F344 align:4
-
-rel/main_rel/sel_static_disp_c/fn_1_14F344.c:
-	.text       start:0x0014F344 end:0x0014F608 align:4
+rel/main_rel/sel_static_disp_c/fn_1_14D994.c:
+	.text       start:0x0014D994 end:0x0014F608 align:4
+	.data       start:0x000462B8 end:0x00046300 align:8
 
 rel/main_rel/sel_static_disp_c/fn_1_14FD7C.c:
 	.text       start:0x0014FD7C end:0x0014FDAC
@@ -263,12 +255,6 @@ rel/main_rel/reset.c:
 	.data       start:0x0003DBC0 end:0x0003DBD8 align:8
 	.bss        start:0x0007AD48 end:0x0007AD60 align:8
 
-rel/main_rel/sel_static_disp_c/fn_1_14E1E0.c:
-	.text       start:0x0014E1E0 end:0x0014E2DC align:4
-
-rel/main_rel/sel_static_disp_c/fn_1_14E09C.c:
-	.text       start:0x0014E09C end:0x0014E198 align:4
-
 rel/main_rel/sel_static_disp_c/fn_1_14BED0.c:
 	.text       start:0x0014BED0 end:0x0014BFD8 align:4
 
@@ -277,9 +263,6 @@ rel/main_rel/relocation.c:
 
 rel/main_rel/sel_static_disp_c/fn_1_14FDAC.c:
 	.text       start:0x0014FDAC end:0x00150500 align:4
-
-rel/main_rel/sel_static_disp_c/fn_1_14DB48.c:
-	.text       start:0x0014DB48 end:0x0014DEC8 align:4
 
 rel/main_rel/accessory_b.c:
 	.text       start:0x00128F10 end:0x0012A290 align:4
@@ -435,12 +418,6 @@ rel/main_rel/sel_static_disp_b.c:
 	.data       start:0x00042198 end:0x00042878 align:8
 	.bss        start:0x0008E428 end:0x0008E518 align:8
 
-rel/main_rel/sel_static_disp_c/fn_1_14DEC8.c:
-	.text       start:0x0014DEC8 end:0x0014E054 align:4
-
-rel/main_rel/sel_static_disp_c/fn_1_14D994.c:
-	.text       start:0x0014D994 end:0x0014DB48 align:4
-
 rel/main_rel/effect.c:
 	.text       start:0x000584AC end:0x000680F8 align:4
 	.rodata     start:0x00002950 end:0x00002D70 align:8
@@ -502,10 +479,6 @@ rel/main_rel/stcoli.c:
 	.rodata     start:0x000006B0 end:0x000006C8 align:8
 	.data       start:0x00005190 end:0x00005548 align:8
 	.bss        start:0x00003BE0 end:0x00003C00 align:8
-
-rel/main_rel/sel_static_disp_c/fn_1_14E2DC.c:
-	.text       start:0x0014E2DC end:0x0014F118 align:4
-	.data       start:0x000462B8 end:0x00046300 align:8
 
 rel/main_rel/bg_lig_b.c:
 	.text       start:0x000D6748 end:0x000D720C align:4
