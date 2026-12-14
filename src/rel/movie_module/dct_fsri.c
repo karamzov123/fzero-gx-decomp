@@ -205,7 +205,8 @@ static void dctFsriInitTbl(void) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code: retail recomputes the scan index in the inner loop. */
+/* WARNING: compiler-diff device, not original code: retail recomputes the scan index in the inner loop;
+ * without the pragma 78 diff lines. */
 #pragma opt_loop_invariants off
 void DCT_FsriInitSparseTbl(void) {
     double source[64];
