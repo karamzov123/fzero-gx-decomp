@@ -189,7 +189,10 @@ static inline u32 mpvabdec_AlignEscapeLookahead(u32 lookahead)
     return lookahead << 1;
 }
 
-/* Keep the first-code helper expanded into the large, call-free decoder. */
+/* WARNING: compiler-diff device, not original code: the two limits only make MWCC expand the four helpers below, which
+ * this reconstruction needs. Without them MPVABDEC_NintraBlock is 43 instructions instead of 4390 and
+ * MPVABDEC_IntraBlockDc11 differs too. No -inline flag replaces them, and both are needed. The CC0 MK Deception decomp
+ * (mpvabdec.c) has the same helpers and pragmas, which is not evidence for either in the original. */
 #pragma inline_max_size(100000)
 #pragma inline_max_total_size(100000)
 static inline void mpvabdec_DecodeFirst(MPVABDECContext* ctx,
