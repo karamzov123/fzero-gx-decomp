@@ -5,7 +5,7 @@
 #include "version.h"
 
 typedef struct {
-    u8 *text[VERSION_SELECT(20, 21, 18)][6];
+    char *text[VERSION_SELECT(20, 21, 18)][6];
 } Data_lbl_1_data_414D8;
 extern Data_lbl_1_data_414D8 lbl_1_data_414D8;
 

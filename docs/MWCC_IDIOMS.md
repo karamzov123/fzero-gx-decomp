@@ -1376,3 +1376,26 @@ if GX's own bytes ask for it.
   need no `(s16)` re-assignment of the result.
 - Spill choice, GC/1.3.2: copies merged before colouring still count as neighbours. A callee whose result is assigned
   without a conversion gives each value live across the call one more of them than a callee whose result needs `extsh`.
+
+## Literal and aggregate shapes from the merged selection display (2026-12-14, GC/2.5)
+
+Measured while `custom_memcard_b.c` and `sel_static_disp.c` became one compilation (`docs/TU_COLLAPSE.md`, "sel_static_disp.c
+absorbs custom_memcard_b.c"). Each was checked against retail in the whole TU.
+
+- `x = x * K` with a literal `K` compiles as `fmuls fD, fK, fX`; `x *= K` keeps retail's `fmuls fD, fX, fK`. 24 statements
+  in the TU needed the compound form.
+- `pulse / 2.0f` matches where `pulse * 0.5f` does not: the division is folded to a multiply by 0.5 but keeps its
+  operand order and creates no new pool word.
+- A 4-byte colour that retail repeats in `.rodata`, one copy per function, is an aggregate initializer: `GXColor c =
+  {..}` as a local. A `static const` scalar of the same bytes folds into `li/lis`, and a `static const` object is
+  shared and scheduled once.
+- A local aggregate initializer declared inside a loop body (`GXColor hi = {..}` or a block-local `ButtonLabels tab =
+  {..}`) reproduces retail's copy in every iteration and its scheduling. Hoisted out of the loop it is copied once.
+- When retail converts a float constant at run time (`fctiwz`, `__cvt_fp2unsigned`, an unfolded `x * 1.0f` or
+  `x * 0.0f`), the source held the constant in a named `f32` local. The front end folds only literal expressions.
+- An `f32` variable passed to a `double` parameter loads with `lfs`; the literal `4.0f` in the same place becomes an
+  `lfd` of a double constant (`pow(v, 1.5)` in `fn_1_133E04`).
+- `limit = c ? 0.0f : 20.0f;` lets the 0.0 share one register with other zero stores in the loop, where `if (c) limit =
+  0.0f; else limit = 20.0f;` gives the limit its own web. Two loops of `fn_1_133E04` matched only with the ternary.
+- A regional value that a data unit used to provide as a named object (`rgn_lbl_1_rodata_8EF0`) is a literal once the
+  TU owns its `.rodata`: PAL's `308.0f`, `18.0f` and `0.8333333f` then fall at retail's pool offsets.

@@ -135,3 +135,5 @@ bg_win_draw_split_time  # bg_win_c.c, inlined into fn_1_15EFEC; MWCC also keeps 
 camera_b_stripped_literals  # camera_b.c, WARNING: compiler-diff device. Dead function that places 0.02, 64.0f and 135.0 at .rodata 0x3B0. Retail has no copy
 camera_b_stripped_vectors  # camera_b.c, the same device: two zero vectors at .rodata 0x3C8. Retail has no copy
 screen_effect_b_data_tail  # screen_effect_b.c, WARNING: compiler-diff device. Holds the unread "FC"/"ROAD_MDL_NOCOLI" .data strings (lost code, docs/LOST_CODE.md)
+sel_static_disp_stripped_head  # sel_static_disp.c, WARNING: compiler-diff device. Stripped-function stand-in (the literals at the head of .rodata, before fn_1_13198C); retail has no copy
+sel_static_disp_stripped_scales  # sel_static_disp.c, WARNING: compiler-diff device. Stripped-function stand-in (the 0.87f/9.0f/0.65f pool words after fn_1_136CC4); retail has no copy

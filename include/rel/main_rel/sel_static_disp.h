@@ -64,9 +64,6 @@ typedef struct {
 #endif
 extern Obj_1_bss_25BA0 lbl_1_bss_25BA0;
 
-// lbl_1_data_419E0: .data size 0x12, 6 refs from sel_static_disp.c (own data block)
-extern u8 lbl_1_data_419E0[0x12];
-
 // lbl_1_bss_D58: .bss size 0x18, 6 refs from sel_static_disp.c
 #ifndef FZGX_TYPEDEF_Obj_1_bss_D58
 #define FZGX_TYPEDEF_Obj_1_bss_D58
@@ -87,17 +84,8 @@ extern Obj_1_bss_D58 lbl_1_bss_D58;
 // lbl_1_data_2BD54: .data size 0xA68, 5 refs from sel_static_disp.c
 extern u8 lbl_1_data_2BD54[0xA68];
 
-// lbl_1_data_41A30: .data size 0x4, 5 refs from sel_static_disp.c (own data block)
-extern u32 lbl_1_data_41A30;
-
 // lbl_1_data_2AA24: .data size 0x58, 4 refs from sel_static_disp.c
 extern u8 lbl_1_data_2AA24[0x58];
-
-// lbl_1_bss_8E3E4: .bss size 0x20, 4 refs from sel_static_disp.c
-extern u8 lbl_1_bss_8E3E4[0x20];
-
-// lbl_1_bss_8E404: .bss size 0x20, 4 refs from sel_static_disp.c
-extern u8 lbl_1_bss_8E404[0x20];
 
 // lbl_1_bss_8E52C: .bss size 0x1, 4 refs from sel_static_disp.c
 extern u8 lbl_1_bss_8E52C;
@@ -105,8 +93,6 @@ extern u8 lbl_1_bss_8E52C;
 // lbl_1_data_42198: .data size 0x4, 4 refs from sel_static_disp.c (own data block)
 extern u32 lbl_1_data_42198;
 
-// lbl_1_data_40F58: .data size 0x4, 4 refs from sel_static_disp.c
-extern u32 lbl_1_data_40F58;
 
 /* Machine and pilot names defined in rob.c. */
 extern char *lbl_1_data_21078[45];
@@ -184,17 +170,8 @@ extern u8 lbl_1_bss_8E559;
 // lbl_1_data_4244C: .data size 0x2C, 1 refs from sel_static_disp.c (own data block)
 extern u8 lbl_1_data_4244C[0x2C];
 
-// lbl_1_data_42194: .data size 0x4, 1 refs from sel_static_disp.c (own data block)
-extern u32 lbl_1_data_42194;
-
-// lbl_1_data_41B24: .data size 0x18, 1 refs from sel_static_disp.c (own data block)
-extern u8 lbl_1_data_41B24[0x18];
-
 // lbl_1_data_424CC: .data size 0x4, 1 refs from sel_static_disp.c (own data block)
 extern u32 lbl_1_data_424CC;
-
-// lbl_1_data_41A10: .data size 0x20, 1 refs from sel_static_disp.c (own data block)
-extern u8 lbl_1_data_41A10[0x20];
 
 // lbl_1_data_42808: .data size 0x5, 1 refs from sel_static_disp.c (own data block)
 extern u32 lbl_1_data_42808;
@@ -208,23 +185,8 @@ extern char lbl_1_data_4634C[12];
 // lbl_1_data_424A0: .data size 0xC, 1 refs from sel_static_disp.c (own data block)
 extern u8 lbl_1_data_424A0[0xC];
 
-// lbl_1_data_41ACC: .data size 0x2, 1 refs from sel_static_disp.c (own data block)
-extern u16 lbl_1_data_41ACC;
-
-// lbl_1_data_41AF8: .data size 0x24, 1 refs from sel_static_disp.c (own data block)
-extern u8 lbl_1_data_41AF8[0x24];
-
 // jumptable_1_data_41DF0: .data size 0x2C, 1 refs from sel_static_disp.c (own data block)
 extern u8 jumptable_1_data_41DF0[0x2C];
-
-// lbl_1_data_41DEC: .data size 0x4, 1 refs from sel_static_disp.c (own data block)
-extern char lbl_1_data_41DEC[4];
-
-// lbl_1_data_41AB8: .data size 0x7, 1 refs from sel_static_disp.c (own data block)
-extern u32 lbl_1_data_41AB8;
-
-// lbl_1_data_41DE4: .data size 0x3, 1 refs from sel_static_disp.c (own data block)
-extern char lbl_1_data_41DE4[3];
 
 // jumptable_1_data_42174: .data size 0x20, 1 refs from sel_static_disp.c (own data block)
 extern u8 jumptable_1_data_42174[0x20];
@@ -235,26 +197,14 @@ extern u8 jumptable_1_data_42154[0x20];
 // jumptable_1_data_42134: .data size 0x20, 1 refs from sel_static_disp.c (own data block)
 extern u8 jumptable_1_data_42134[0x20];
 
-// lbl_1_data_41E1C: .data size 0x8, 1 refs from sel_static_disp.c (own data block)
-extern u8 lbl_1_data_41E1C[0x8];
-
-// lbl_1_data_41E24: .data size 0xF, 1 refs from sel_static_disp.c (own data block)
-extern u8 lbl_1_data_41E24[0xF];
-
 // lbl_1_data_42570: .data size 0x58, 1 refs from sel_static_disp.c (own data block)
 extern u8 lbl_1_data_42570[0x58];
-
-// lbl_1_data_419F4: .data size 0x1B, 1 refs from sel_static_disp.c (own data block)
-extern u8 lbl_1_data_419F4[0x1B];
 
 // jumptable_1_data_41B54: .data size 0x3C, 1 refs from sel_static_disp.c (own data block)
 extern u8 jumptable_1_data_41B54[0x3C];
 
 // jumptable_1_data_462DC: .data size 0x24, 1 refs from sel_static_disp.c (own data block)
 extern u8 jumptable_1_data_462DC[0x24];
-
-// lbl_1_data_41B3C: .data size 0x18, 1 refs from sel_static_disp.c (own data block)
-extern u8 lbl_1_data_41B3C[0x18];
 
 // lbl_1_data_424AC: .data size 0x20, 1 refs from sel_static_disp.c (own data block)
 extern u8 lbl_1_data_424AC[0x20];
@@ -280,12 +230,6 @@ extern u32 lbl_1_data_42480;
 // lbl_1_data_422B0: .data size 0x8, 1 refs from sel_static_disp.c (own data block)
 extern u32 lbl_1_data_422B0;
 
-// lbl_1_data_41AC0: .data size 0x5, 1 refs from sel_static_disp.c (own data block)
-extern u32 lbl_1_data_41AC0;
-
-// lbl_1_data_41AC8: .data size 0x4, 1 refs from sel_static_disp.c (own data block)
-extern u32 lbl_1_data_41AC8;
-
 // lbl_1_data_425C8: .data size 0xE, 1 refs from sel_static_disp.c (own data block)
 extern u8 lbl_1_data_425C8[0xE];
 
@@ -294,12 +238,6 @@ extern u8 lbl_1_data_425D8[0xE];
 
 // jumptable_1_data_41AD0: .data size 0x28, 1 refs from sel_static_disp.c (own data block)
 extern u8 jumptable_1_data_41AD0[0x28];
-
-// lbl_1_data_41B1C: .data size 0x6, 1 refs from sel_static_disp.c (own data block)
-extern u8 lbl_1_data_41B1C[0x6];
-
-// lbl_1_data_41DE8: .data size 0x4, 1 refs from sel_static_disp.c (own data block)
-extern f32 lbl_1_data_41DE8;
 
 // jumptable_1_data_41A60: .data size 0x2C, 1 refs from sel_static_disp.c (own data block)
 extern u8 jumptable_1_data_41A60[0x2C];

@@ -4604,41 +4604,14 @@
       }
     },
     {
-      "file": "custom_memcard_b.c",
-      "text": [
-        1251724,
-        1258236
-      ],
-      "data_sec": 5,
-      "data": [
-        268584,
-        268608
-      ],
-      "anchor_refs": [],
-      "functions": [
-        "fn_1_13198C",
-        "fn_1_131B90",
-        "fn_1_131C08",
-        "fn_1_132488",
-        "fn_1_1324C4",
-        "fn_1_132774",
-        "fn_1_132FB4"
-      ],
-      "confidence": {
-        "text+data": 7,
-        "text-range": 0,
-        "data-vote": 0
-      }
-    },
-    {
       "file": "sel_static_disp.c",
       "text": [
-        1258236,
+        1251724,
         1319136
       ],
       "data_sec": 5,
       "data": [
-        268768,
+        266072,
         270744
       ],
       "anchor_refs": [
@@ -4650,6 +4623,13 @@
         1309168
       ],
       "functions": [
+        "fn_1_13198C",
+        "fn_1_131B90",
+        "fn_1_131C08",
+        "fn_1_132488",
+        "fn_1_1324C4",
+        "fn_1_132774",
+        "fn_1_132FB4",
         "fn_1_1332FC",
         "fn_1_13354C",
         "fn_1_133748",
@@ -4744,7 +4724,7 @@
         "fn_1_1420A4"
       ],
       "confidence": {
-        "text+data": 42,
+        "text+data": 49,
         "text-range": 210,
         "data-vote": 0
       }

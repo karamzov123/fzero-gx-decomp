@@ -190,14 +190,11 @@ rel/main_rel/custom_memcard.c:
 	.data       start:0x00040D50 end:0x00040F58 align:8
 	.bss        start:0x0008CA40 end:0x0008E3C8 align:32
 
-rel/main_rel/custom_memcard_b.c:
-	.text       start:0x0013198C end:0x001332FC align:4
-	.data       start:0x00041928 end:0x00041940 align:8
-	.bss        start:0x0008E3C8 end:0x0008E428 align:8
-
 rel/main_rel/sel_static_disp.c:
-	.text       start:0x001332FC end:0x001420E0 align:4
-	.data       start:0x00041A30 end:0x00042198 align:8
+	.text       start:0x0013198C end:0x001420E0 align:4
+	.rodata     start:0x00008558 end:0x000092C0 align:8
+	.data       start:0x00040F58 end:0x00042198 align:8
+	.bss        start:0x0008E3C8 end:0x0008E428 align:8
 
 rel/main_rel/rep_memcard.c:
 	.text       start:0x00154708 end:0x001554D0 align:4
@@ -497,9 +494,6 @@ rel/main_rel/avline.c:
 	.data       start:0x0001C670 end:0x0001C698 align:8
 	.bss        start:0x0006C840 end:0x0006C848 align:8
 
-rel/main_rel/data/lbl_1_rodata_8558.c:
-	.rodata     start:0x00008558 end:0x000092C0 align:8
-
 rel/main_rel/mdlload.c:
 	.text       start:0x000D358C end:0x000D5C70 align:4
 	.rodata     start:0x00006168 end:0x00006324 align:8
@@ -543,18 +537,6 @@ rel/main_rel/data/lbl_1_data_19FB8.c:
 
 rel/main_rel/data/lbl_1_data_27E20.c:
 	.data       start:0x00027E20 end:0x0002A0C0 align:8
-
-rel/main_rel/data/lbl_1_data_40F58.c:
-	.data       start:0x00040F58 end:0x000414D8 align:8
-
-rel/main_rel/data/lbl_1_data_414D8.c:
-	.data       start:0x000414D8 end:0x000416B8 align:8
-
-rel/main_rel/data/lbl_1_data_416B8.c:
-	.data       start:0x000416B8 end:0x00041928 align:8
-
-rel/main_rel/data/lbl_1_data_41940.c:
-	.data       start:0x00041940 end:0x00041A30 align:8
 
 rel/main_rel/data/lbl_1_data_46528.c:
 	.data       start:0x00046468 end:0x00049A18 align:8

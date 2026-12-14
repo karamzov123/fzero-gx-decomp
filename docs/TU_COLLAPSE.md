@@ -4388,3 +4388,40 @@ Removing the local dont_inline override and fifteen strip allowances leaves
 one stripped function, mwPlyAttachPicUsrBuf (80 bytes at object offset
 0x1808). Both retained spans match the extracted USA .text, 10,896 bytes
 in total. All three regions passed the 16-target hash check.
+
+### `sel_static_disp.c` absorbs `custom_memcard_b.c` and owns its data (2026-12-14)
+
+The seven functions of `custom_memcard_b.c` (`fn_1_13198C`..`fn_1_132FB4`) and the 92 of `sel_static_disp.c` are one
+retail translation unit. The two parts read one literal pool, and their section bases start at the TU's first object.
+The `"sel_static_disp.c"` assert string at `.data 0x419E0` names the file. One GC/2.5 compilation (`-fp_contract off`) now
+builds all 99 functions in all three regions. It owns these USA ranges:
+
+| Section | Range |
+|---|---|
+| `.text` | 0x13198C..0x1420E0 |
+| `.rodata` | 0x8558..0x92C0 |
+| `.data` | 0x40F58..0x42198 |
+| `.bss` | 0x8E3C8..0x8E428 |
+
+- **Retired**: the two code units and their pool maps (USA plus the Japan and PAL `pool_for` maps). Also retired are
+  the data units `lbl_1_rodata_8558`, `lbl_1_data_40F58`, `lbl_1_data_414D8`, `lbl_1_data_416B8` and `lbl_1_data_41940`
+  (397 import records), and 22 data headers left without an includer. Data units: 14 -> 9 (`main_rel` 11 -> 6).
+- **Data in C**: the 79 named `.rodata` objects are typed definitions placed before their first user, and 535 pool
+  reads are literals. `.data` strings are plain `char` arrays, with no section `__declspec`, alignment attribute or
+  `explicit_zero_data` pragma.
+- **Exported tables**: `lbl_1_rodata_8558`, `85AC` and `9194` stay global, because `sel` and `profile` read the first.
+- **Region differences in source**: Japan's `lbl_1_rodata_8F40` has 7 rows (`VERSION_SELECT(9, 9, 7)`). PAL's bar sizes
+  are literals. The help table `lbl_1_data_414D8` has one `char *` type in every region.
+- **Byte-identical sections**: `.rodata`, `.data` and `.bss` match retail in each region. The one exception is the
+  16-byte weak `sqrtf` constant head of `<msl/math.h>`, which the link strips.
+- **Devices**: two lost-code stand-ins (`strip_allow.txt`). `sel_static_disp_stripped_head` creates the literals
+  retail has before `fn_1_13198C`; one of them, 12.0f, is absent in Japan. `sel_static_disp_stripped_scales` creates
+  0.87f, 9.0f and 0.65f after `fn_1_136CC4`, words that no code loads in any region. The `opt_propagation` device in
+  `fn_1_13EA9C` remains.
+- **Source shapes**: the merge needed callee prototypes in caller-visible register order. `fn_1_13A994` and
+  `fn_1_136174` take the two float scales third and fourth. `fn_1_13FB8C` takes `s32` sizes and casts them to `s16` in
+  its body. The literal and aggregate shapes are in `docs/MWCC_IDIOMS.md` ("Literal and aggregate shapes from the merged
+  selection display").
+- **Verification**: all three regions pass 16/16 `dtk shasum` and lint reports no findings.
+- **Superseded open items**: the original filename of `custom_memcard_b.c` and its `.rodata` ownership (listed open
+  above) are resolved by this merge.
