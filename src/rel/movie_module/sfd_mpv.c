@@ -11,11 +11,6 @@ typedef struct fn_12_27C58_SfdTransportSetup fn_12_27C58_SfdTransportSetup;
 #include "sofdec/sj.h"
 #include "rel/movie_module/data/lbl_12_rodata_A18.h"
 
-typedef struct MovieArgs {
-    u32 field_0000;
-    u32 field_0004;
-} MovieArgs;
-
 typedef struct fn_12_270AC_MovieObject {
     u8 pad_0038[0x38];
     int field_0038;
@@ -777,12 +772,17 @@ typedef struct SfdMpvFrame {
     unsigned int picture_info[20];
 } SfdMpvFrame;
 
+/* The cached sequence header bytes and their length are one record. */
+typedef struct SfdMpvRawHeader {
+    u8 data[0x200];
+    int size;
+} SfdMpvRawHeader;
+
 typedef struct MovieData {
     s32 ready;
     u8 pad04[8];
     MovieBlob blob;
-    u8 pad34[0x200];
-    s32 field_0234;
+    SfdMpvRawHeader raw_header;
 } MovieData;
 
 typedef struct SfdBufferTransfer {
@@ -4478,64 +4478,58 @@ int fn_12_2692C(void *arg0, void *arg1) {
 
 /* --- rel/movie_module/fn_12_267C0.c --- */
 
+/* Decodes the sequence header that the seek work keeps. */
+static inline int sfmpv_SeekVhdr(fn_12_267C0_2_MovieObject *self, int *restored) {
+    fn_12_267C0_2_MovieState *state = self->state;
+    MovieData *cache;
+    SfdMpvRawHeader *raw_header;
+    void *decoder;
+    fn_12_28CC4_SJCK header;
+    s32 consumed;
 
-
-
-
-
-#pragma opt_propagation off
-int fn_12_267C0(fn_12_267C0_2_MovieObject *self) {
-    MovieData * fzgx_live;
-    u32 fzgx_value;
-    MovieData *movie;
-    fn_12_267C0_2_MovieState *state;
-    MovieData *data;
-    void *ctx;
-    MovieArgs args;
-    s32 out;
-    s32 result;
-    s32 success;
-
-    success = 0;
-    fzgx_live = self->movie;
-    movie = fzgx_live;
-    state = self->state;
-    if (movie == 0) {
-        data = 0;
+    if (self->movie == 0) {
+        cache = 0;
     } else if (state->field_0088 > 0) {
-        data = 0;
+        cache = 0;
     } else {
-        data = (MovieData *)((u8 *)movie + 0xac4);
+        cache = (MovieData *)((u8 *)self->movie + 0xac4);
     }
-    if (data == 0) {
-        result = 0;
-    } else if (data->ready == 0) {
-        result = 0;
-    } else {
-        ctx = state->field_0000;
-        self->blob = data->blob;
-        fzgx_value = (u32)((u8 *)data + 0x34);
-        args.field_0000 = fzgx_value;
-        args.field_0004 = (u32)data->field_0234;
-        if (fn_12_C218(ctx, &args, &out) != 0) {
-            result = fn_12_24A88((void *)(fn_12_267C0_2_MovieObject *)(self), 0xff000f1b);
-        } else {
-            success = 1;
-            result = 0;
-        }
+    if (cache == 0) {
+        return 0;
     }
+    if (cache->ready == 0) {
+        return 0;
+    }
+    decoder = state->field_0000;
+    self->blob = cache->blob;
+    raw_header = &cache->raw_header;
+    header.data = raw_header->data;
+    header.len = raw_header->size;
+    if (fn_12_C218(decoder, &header, &consumed) != 0) {
+        return fn_12_24A88(self, 0xff000f1b);
+    }
+    *restored = 1;
+    return 0;
+}
+
+/* SFMPV_Seek */
+int fn_12_267C0(fn_12_267C0_2_MovieObject *self) {
+    int restored = 0;
+    fn_12_267C0_2_MovieState *state = self->state;
+    int result;
+
+    result = sfmpv_SeekVhdr(self, &restored);
     if (result != 0) {
         return result;
     }
     state->field_0074 = 2;
-    if (success == 0 || fn_12_2D73C( (fn_12_270AC_2_MovieObject *)(fn_12_267C0_2_MovieObject *)(self), 0x30) == 0) {
+    if (restored == 0 || fn_12_2D73C((fn_12_270AC_2_MovieObject *)self, 0x30) == 0) {
         state->field_0078 = 0xc0;
     } else {
         state->field_0078 = 0xc8;
     }
     return 0;
 }
-#pragma opt_propagation reset
 
 const Data_lbl_12_rodata_BD8 lbl_12_rodata_BD8 = {
     (void (*)(void))fn_12_2A34C,
