@@ -907,6 +907,15 @@ struct fn_10_F050_lbl_10_rodata_158 {
     f32 unk_1CC;
     f32 unk_1D0;
 };
+/* sel_debug_course_select */
+typedef struct CourseSelectPanel {
+    u8 pad_0[0x8C];
+    s16 cup;
+    s16 cup_course;
+    s16 course;
+    u8 pad_92[0x12];
+    u8 *items;
+} CourseSelectPanel;
 /* fn_10_F57C */
 typedef struct fn_10_F57C_SelState {
     s16 unk_0;
@@ -3568,19 +3577,6 @@ void fn_10_E034(Panel *arg) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code (carried from main: .fzgxpool primer filler).
- * .data 0x5E30..0x5E4B: debug strings that no retail function reads. They are the strings of a stripped
- * function between fn_10_E034 and fn_10_F57C. "%s" (0x5E34) is shared with later users of that literal. */
-#pragma section code_type ".fzgxpool"
-__declspec(section ".fzgxpool") static void fzgx_data_prime_5E30(void) {  /* fzgx-allow: S2 pool primer sink */
-    const char *volatile s;
-    s = "\n\n";
-    s = "%s";
-    s = "\n";
-    s = "[%d]\n";
-    s = "%2d:%s\n";
-}
-#pragma section code_type ".text"
 /* fzgx:end fn_10_E034 */
 
 /* fzgx:begin fn_10_E294 */
@@ -3940,28 +3936,92 @@ void fn_10_F050(s32 arg0, s32 arg1) {
 
 /* fzgx:begin fn_10_F57C */
 /* WARNING: compiler-diff device, not original code (carried from main: .fzgxpool primer filler).
- * Pool 0x1D4..0x228: constants of a function the linker stripped. No retail code reads them. */
+ * Pool 0x1D4: 0.07f, the only trace of a function the linker stripped here. F-Zero AX (disc GFZJ8P Rev C,
+ * fzD.sel.rel, 0x90012958) still has a small size-pulse helper in this place that uses the same number, but
+ * GX shows nothing else of it, so its body is not written here. */
 #pragma section code_type ".fzgxpool"
 __declspec(section ".fzgxpool") static void fzgx_pool_prime_1D4(void) {
     volatile f32 s;  /* fzgx-allow: S2 pool primer sinks */
     s = 0.07f;
 }
 #pragma section code_type ".text"
-/* Unknown retail object: .rodata 0x1D8..0x214, initializers of a function the link stripped. No surviving reader. */
-static const u32 unknown_retail_rodata_1D8[15] = {0x00170018, 0x0019001A, 0x001B001C, 0x001D001E, 0x001F0021, 0x00220000, 0x00FF0000, 0xFFFFFF00, 0x00FF0000, 0xFFFFFF00, 0x00FF0000, 0xFFFFFF00, 0x00FF0000, 0xFFFFFF00, 0x00FF0000};
-/* WARNING: compiler-diff device, not original code (carried from main: .fzgxpool primer filler).
- * Pool 0x214..0x228: constants of a function the linker stripped. No retail code reads them. fn_10_10168 later reads 160 and 130 from here. */
-#pragma section code_type ".fzgxpool"
-__declspec(section ".fzgxpool") static void fzgx_pool_prime_214(void) {
-    volatile f32 s;  /* fzgx-allow: S2 pool primer sinks */
-    s = 119.0f;
-    s = 141.0f;
-    s = 160.0f;
-    s = 163.0f;
-    s = 43.0f;
-    s = 130.0f;
+
+/* Debug text for the course select screen: all cups, the four basic cups, or the chosen cup and course. The
+ * counterpart of fn_10_E034, which does the same for the mode select screen.
+ * REVIEW NOTE: inferred. Nothing in GX calls it and the linker strips it. GX keeps its traces: the five strings at
+ * .data 0x5E30, the row table and nine colours at .rodata 0x330 and the six sizes after them, in this order. The
+ * rows pick the cup names of lbl_10_data_2CDC.
+ * F-Zero AX (disc GFZJ8P Rev C, fzD.sel.rel, 0x90012a88) has a function with the same traces in the same place,
+ * called by the counterpart of fn_10_F57C. It showed the branches, the loop bounds and which field each line
+ * prints; the fields here are GX's own, which sit 4 bytes later than in AX. */
+static void sel_debug_course_select(CourseSelectPanel *arg) {
+    s16 page = *(s16 *)(arg->items + (s16)(lbl_1_bss_962 - 14) * 0x94 + 0x14);
+    s16 rows[11] = {0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F, 0x21, 0x22};
+    s16 i;
+
+    switch (page) {
+    case 0:
+        if (((State *)&lbl_1_bss_8B3A0)->flags & 0x200) {
+            GXColor c = {0x00, 0xFF, 0x00, 0x00};
+            fn_1_535A0(&c, 0.0f, 87.0f, 1.0f, 119.0f, 141.0f, 1.0f);
+            fn_1_49410();
+            fn_1_496FC(5.0f, 60.0f);
+            fn_1_4955C(0.5f, 0.7f);
+            fn_1_4AE0C("\n\n");
+            for (i = 0; i < 11; i++) {
+                GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
+                fn_1_49514((const FontColor *)&white);
+                if (i == arg->cup) {
+                    GXColor green = {0x00, 0xFF, 0x00, 0x00};
+                    fn_1_49514((const FontColor *)&green);
+                }
+                fn_1_4AE0C("%s\n", lbl_10_data_2CDC[rows[i]][lbl_801A66B4]);
+                {
+                    GXColor white2 = {0xFF, 0xFF, 0xFF, 0x00};
+                    fn_1_49514((const FontColor *)&white2);
+                }
+            }
+        } else if (!(((State *)&lbl_1_bss_8B3A0)->flags & 0x40000000)) {
+            GXColor c = {0x00, 0xFF, 0x00, 0x00};
+            fn_1_535A0(&c, 0.0f, 87.0f, 1.0f, 119.0f, 77.0f, 1.0f);
+            fn_1_49410();
+            fn_1_496FC(5.0f, 60.0f);
+            fn_1_4955C(0.5f, 0.7f);
+            fn_1_4AE0C("\n\n");
+            for (i = 1; i < 5; i++) {
+                GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
+                fn_1_49514((const FontColor *)&white);
+                if (i == arg->cup) {
+                    GXColor green = {0x00, 0xFF, 0x00, 0x00};
+                    fn_1_49514((const FontColor *)&green);
+                }
+                fn_1_4AE0C("%s\n", lbl_10_data_2CDC[rows[i]][lbl_801A66B4]);
+                {
+                    GXColor white2 = {0xFF, 0xFF, 0xFF, 0x00};
+                    fn_1_49514((const FontColor *)&white2);
+                }
+            }
+        }
+        break;
+    case 1: {
+        GXColor c = {0x00, 0xFF, 0x00, 0x00};
+        fn_1_535A0(&c, 0.0f, 160.0f, 1.0f, 163.0f, 43.0f, 1.0f);
+        fn_1_49410();
+        fn_1_496FC(5.0f, 130.0f);
+        fn_1_4955C(0.5f, 0.7f);
+        fn_1_4AE0C("\n\n");
+        fn_1_4AE0C("%s", lbl_10_data_2CDC[rows[arg->cup]][lbl_801A66B4]);
+        if (arg->cup == 0) {
+            fn_1_4AE0C("\n");
+        } else {
+            fn_1_4AE0C("[%d]\n", arg->cup_course);
+        }
+        fn_1_4AE0C("%2d:%s\n", arg->course, lbl_1_data_2AA24[lbl_1_data_2B0D4[arg->course]]);
+        break;
+    }
+    }
 }
-#pragma section code_type ".text"
+
 void fn_10_F57C(void) {
     s16 mode;
     u8 font_index;
