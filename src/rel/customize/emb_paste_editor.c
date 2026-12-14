@@ -4,6 +4,7 @@
 #include "ppc_intrinsics.h"
 #include "font.h"
 #include "psvec.h"
+#include "psvec_set_xyz.h"
 #include "game/pad.h"
 #include "game/vec3.h"
 #include "rel/customize/globals.h"
@@ -21,8 +22,6 @@
 #define EMB_PASTE_EURO(de, fr, es, it) "", "", "", ""
 #endif
 
-typedef struct { f32 x, y, z; } Vec;
-typedef struct { s16 x, y, z; } Rot;
 typedef struct { f32 v[4][4]; } Matrix44;
 typedef struct { f32 v[3][4]; } Matrix34;
 
@@ -242,7 +241,7 @@ extern void lbl_8006DBAC(void *);
 extern void fn_1_55210(void *);
 extern void fn_1_FCFA4(void *);
 extern void fn_1_FD388(void *, f32);
-extern void fn_3_2C73C(void *, void *, Vec *, Vec *, Rot *, f32, f32);
+extern void fn_3_2C73C(void *, void *, Vec3, Vec3, S16Vec3, f32, f32);
 extern void lbl_8006E1D8(Vec3 *, f32, f32, f32);
 extern void fn_1_7BCCC(Vec3 *);
 extern void GXInitLightPos(GXLightObj *, f32, f32, f32);
@@ -1047,105 +1046,81 @@ void fn_3_E5D4(PasteCam *cam) {
     }
 }
 
-static const Vec pool_origin = {0.0f,0.0f,0.0f};
-static const Rot pool_rot1 = {0,0,0};
-static const Vec pool_a1 = {0.0f,5.0f,-15.0f};
-static const Vec pool_b1 = {0.0f,2.5f,-15.0f};
-static const Vec pool_a2 = {0.0f,5.0f,-15.0f};
-static const Vec pool_b2 = {0.0f,2.5f,-15.0f};
-static const Rot pool_rot2 = {0,0,0};
-static const Vec pool_a3 = {0.0f,5.0f,-15.0f};
-static const Vec pool_b3 = {0.0f,2.5f,-15.0f};
-
-#define MEM(T,p,o) (*(T *)((u8 *)(p) + (o)))
-#define F(o) MEM(f32,pool,o)
-#define STATE (&lbl_3_bss_7EDD8)
+#define STATE lbl_3_bss_7EDD8
 #define CAR lbl_3_bss_7EDCC
-#define SRC ((u8 *)&lbl_3_bss_87040)
-#define CTX ((u8 *)&lbl_3_bss_8F200)
-
+#define SLOT lbl_3_bss_7EE40
 #define BIT(v,n) PPC_RLWNM(v,n,31,31)
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off, with the byte views and constant locals it needs
- * (316 diff lines without the pragma). A plain version with typed members and no pragma leaves 2 diff lines, both in the
- * second camera: retail numbers the 5.0f ahead of the 0.0f but stores x, y, z. All 5040 orders of those seven stores were
- * tried. The cause looks shared with fn_3_10CB8 and fn_3_11A38: a vector setter whose arguments MWCC does not forward. */
-#pragma opt_propagation off
-#define clamp_fade(x) ((x) < 0 ? 0.0f : (f32)(x) > 10.0f ? 10.0f : (f32)(x))
+/* Draws the selected part of the machine. Inferred helper: AX (disc GFZJ8P Rev C, fzD.customize.rel 0x90018560) keeps
+ * this as a function of its own, and sets the level of detail and its local in one chained assignment. */
+static inline void draw_part(void) {
+    s8 lod;
+
+    lod = CAR->unk_3BA = 0;
+    if (CAR->unk_390 & 0x04000000) {
+        void *first = NULL;
+        void *second = NULL;
+        Vec3 origin = {0.0f, 0.0f, 0.0f};
+        switch (STATE.unk_1C) {
+        case 0: fn_1_14DE80(CAR->unk_3A0, &first, &second, 0, 1.0f); break;
+        case 1: fn_1_14E054(CAR->unk_3A0, &origin, 0, 1.0f); break;
+        case 2: fn_1_14E198(CAR->unk_3A0, &origin, 0, 1.0f); break;
+        }
+    } else {
+        if (STATE.unk_1C == 0) fn_1_87238(CAR, 0, 1.0f);
+        else if (CAR->unk_328 == 4) fn_1_55210(CAR->unk_334[lod].unk_0[STATE.unk_1C]);
+        else if (CAR->unk_328 == 0x28) fn_1_55210(CAR->unk_334[lod].unk_0[STATE.unk_1C + 2]);
+    }
+}
+
+/* REVIEW NOTE: F-Zero AX (disc GFZJ8P Rev C, fzD.customize.rel 0x900188CC) does not call the vector setter in its version of
+ * this function, and its code here differs. The use of vec_set_xyz is inferred from GX's own code:
+ * plain member stores leave 2 diff lines in the second camera. */
 void fn_3_E6F8(void) {
-    PasteState *state;
-    PasteState *state3;
-    PasteState *state2;
-    u8 *slot_flags;
-    u32 flags;
-    s16 phase;
-    s32 tick;
-    s16 fade;
-    PasteState * state3_2;
-    f32 upper, lower;
-    const char *on, *off;
-    s32 choice;
     FontDrawPacket packet1;
-    FontDrawPacket packet2;
     Matrix44 projection;
     Matrix34 matrix;
     PasteCam camera;
-    Vec a1, b1, a2, b2, a3, b3, origin;
-    Rot rot, rot1, rot2, rot3, rot_default;
-    void *second;
-    void *first;
-    C_MTXPerspective(&projection, 55.0f, fn_1_A6FE8(), 0.10000000149011612f, 90000.0f);
+    u32 flags;
+    S16Vec3 rot;
+
+    C_MTXPerspective(&projection, 55.0f, fn_1_A6FE8(), 0.1f, 90000.0f);
     fn_800737E4(&projection, 0);
     fn_3_F878();
-    state = STATE;
-    if ((BIT(state->unk_C, 7) && state->unk_24 <= -15) ||
-        (BIT(STATE->unk_10, 8) && BIT(state->unk_C, 7))) {
-        fn_1_FD844(SRC, CTX);
+    if ((BIT(STATE.unk_C, 7) && STATE.unk_24 <= -15) || (BIT(STATE.unk_10, 8) && BIT(STATE.unk_C, 7))) {
+        fn_1_FD844(&lbl_3_bss_87040, &lbl_3_bss_8F200);
         lbl_3_bss_8F200.unk_1042C = fn_1_FD1D4;
     } else {
-        u8 *src;
-        u8 *source_base;
-        s32 off;
-        f32 x;
-        source_base = SRC;
-        src = (u8 *)STATE;
-        off = src[0x15] * 0x2060;
-        src = source_base + off;
-        x = MEM(f32, src, 0x60);
-        if (0.0f != x) {
-            f32 y = MEM(f32, src, 0x64);
-            if (0.0f != y) {
-                src = (u8 *)&lbl_3_bss_7EE40 + off;
-                MEM(f32,src,0x60) = x;
-                MEM(f32,src,0x64) = y;
-            }
+        if (lbl_3_bss_87040.unk_20[STATE.unk_15].unk_40 != 0.0f && lbl_3_bss_87040.unk_20[STATE.unk_15].unk_44 != 0.0f) {
+            SLOT.unk_20[STATE.unk_15].unk_40 = lbl_3_bss_87040.unk_20[STATE.unk_15].unk_40;
+            SLOT.unk_20[STATE.unk_15].unk_44 = lbl_3_bss_87040.unk_20[STATE.unk_15].unk_44;
         }
-        fn_1_FD844(&lbl_3_bss_7EE40, CTX);
+        fn_1_FD844(&SLOT, &lbl_3_bss_8F200);
         lbl_3_bss_8F200.unk_1042C = fn_1_FD27C;
     }
     fn_1_133DBC(0);
-    if (!(state->unk_C & 0x01000000)) {
+    if (!(STATE.unk_C & 0x01000000)) {
         fn_1_134AD4();
-        if (state->unk_C & 0x40000000) {
+        if (STATE.unk_C & 0x40000000) {
             flags = VERSION_SELECT(0x28000000, 0x24000000, 0x28000000);
             if (fn_3_11930()) flags |= VERSION_SELECT(0x100000, 0x80000, 0x100000);
-            if (BIT(lbl_3_bss_7EE40.unk_20[STATE->unk_15].unk_4,1)) flags |= VERSION_SELECT(0x20000, 0x10000, 0x20000);
+            if (BIT(SLOT.unk_20[STATE.unk_15].unk_4, 1)) flags |= VERSION_SELECT(0x20000, 0x10000, 0x20000);
             fn_1_13ABA8(flags);
-        } else if (state->unk_C & 0x02000000) {
+        } else if (STATE.unk_C & 0x02000000) {
             fn_1_13ABA8(0x20000000);
-        } else if (state->unk_C & 0x08000000) {
+        } else if (STATE.unk_C & 0x08000000) {
             fn_1_13ABA8(VERSION_SELECT(0x28040000, 0x24020000, 0x28040000));
         } else {
             fn_1_13ABA8(VERSION_SELECT(0x28000000, 0x24000000, 0x28000000));
         }
 #if VERSION == VERSION_PAL
-        if (state->unk_C & 0x20000000) {
+        if (STATE.unk_C & 0x20000000) {
             fn_1_138120(emb_paste_remove_text[lbl_801A66B4]);
         } else {
-            fn_1_138120(fn_3_11FD0(lbl_801A66B4, state->unk_C));
+            fn_1_138120(fn_3_11FD0(lbl_801A66B4, STATE.unk_C));
         }
 #else
-        fn_1_138120(fn_3_11FD0(lbl_801A66B4, state->unk_C));
+        fn_1_138120(fn_3_11FD0(lbl_801A66B4, STATE.unk_C));
 #endif
         packet1 = lbl_1_rodata_26F8;
         packet1.image = 0x890c;
@@ -1155,115 +1130,64 @@ void fn_3_E6F8(void) {
         packet1.z = 10.0f;
         fn_1_4F734(&packet1);
     }
-    state2 = STATE;
-    if (state2->unk_24 <= -15 || (state->unk_C & 0x01000000) || (state->unk_C & 0x02000000)) {
-        state3 = STATE;
-        rot = pool_rot1;
-        slot_flags = (u8 *)&lbl_3_bss_7EE40 + 0x24;
-        if (BIT(MEM(u32,slot_flags,state3->unk_15 * 0x2060),1))
-            rot.y = lbl_3_bss_7EE40.unk_20[state3->unk_15].unk_8.y;
+    if (STATE.unk_24 <= -15 || (STATE.unk_C & 0x01000000) || (STATE.unk_C & 0x02000000)) {
+        rot = (S16Vec3){0, 0, 0};
+        if (BIT(SLOT.unk_20[STATE.unk_15].unk_4, 1)) rot.y = SLOT.unk_20[STATE.unk_15].unk_8.y;
         camera_update_state(&lbl_3_bss_9F640);
         lbl_8006DCA4();
-        mathutil_mtxA_rotate_x(STATE->unk_26.x);
-        mathutil_mtxA_rotate_y(STATE->unk_26.y);
+        mathutil_mtxA_rotate_x(STATE.unk_26.x);
+        mathutil_mtxA_rotate_y(STATE.unk_26.y);
         fn_80072558();
         lbl_8006DB74(&matrix);
-        if (BIT(state->unk_C,7)) {
-            phase = state2->unk_24;
-            if (phase <= -15 || (STATE->unk_10 & 0x01000000)) {
-                s32 index = 0;
-                CAR->unk_3BA = index;
-                if (CAR->unk_390 & 0x04000000) {
-                    first = (void *)index;
-                    second = (void *)index;
-                    origin = pool_origin;
-                    switch (STATE->unk_1C) {
-                    case 0: fn_1_14DE80(CAR->unk_3A0,&first,&second,0,1.0f); break;
-                    case 1: fn_1_14E054(CAR->unk_3A0,&origin,0,1.0f); break;
-                    case 2: fn_1_14E198(CAR->unk_3A0,&origin,0,1.0f); break;
-                    }
-                } else {
-                    s16 mode = STATE->unk_1C;
-                    if (mode == 0) fn_1_87238(CAR,0,1.0f);
-                    else if (CAR->unk_328 == 4) {
-                        fn_1_55210(CAR->unk_334[index].unk_0[mode]);
-                    } else if (CAR->unk_328 == 0x28) {
-                        fn_1_55210(((index)[CAR->unk_334]).unk_0[mode + 2]);
-                    }
-                }
+        if (BIT(STATE.unk_C, 7)) {
+            if (STATE.unk_24 <= -15 || (STATE.unk_10 & 0x01000000)) {
+                draw_part();
                 lbl_8006DBAC(&matrix);
                 fn_80072558();
-                fn_1_FCFA4(CTX);
-                if (!BIT(MEM(u32,slot_flags,state3->unk_15 * 0x2060),1)) {
-                    f32 zero = 0.0f;
-                    f32 depth = 5.0f;
-                    camera.view.a.x = zero;
-                    camera.view.a.y = zero;
-                    camera.view.a.z = depth;
-                    camera.view.b.x = zero;
-                    camera.view.b.y = zero;
-                    camera.view.b.z = zero;
+                fn_1_FCFA4(&lbl_3_bss_8F200);
+                if (!BIT(SLOT.unk_20[STATE.unk_15].unk_4, 1)) {
+                    vec_set_xyz(&camera.view.a, 0.0f, 0.0f, 5.0f);
+                    vec_set_xyz(&camera.view.b, 0.0f, 0.0f, 0.0f);
                     camera.unk_20 = 0;
                     camera_update_state(&camera);
                     fn_80072558();
-                    fn_1_FD388(((state3->unk_15 * 0x2060) + ((0x20) + SRC)), 5.0f / lbl_3_bss_9F640.view.a.z);
+                    fn_1_FD388(&lbl_3_bss_87040.unk_20[STATE.unk_15], 5.0f / lbl_3_bss_9F640.view.a.z);
                 }
             } else {
-                rot1 = rot;
-                b1 = pool_b1;
-                a1 = pool_a1;
-                fn_3_2C73C(&lbl_3_bss_7EE40,CTX,&a1,&b1,&rot1,phase,10.0f);
+                fn_3_2C73C(&SLOT, &lbl_3_bss_8F200, (Vec3){0.0f, 5.0f, -15.0f}, (Vec3){0.0f, 2.5f, -15.0f}, rot, STATE.unk_24, 10.0f);
             }
         } else {
-            tick = state2->unk_24 - 15;
-            if (tick >= 0 && !(state->unk_C & 0x02000000)) {
-                rot2 = rot;
-                b2 = pool_b2;
-                a2 = pool_a2;
-                fn_3_2C73C(&lbl_3_bss_7EE40,CTX,&a2,&b2,&rot2,tick,10.0f);
+            s32 tick = STATE.unk_24 - 15;
+
+            if (tick >= 0 && !(STATE.unk_C & 0x02000000)) {
+                fn_3_2C73C(&SLOT, &lbl_3_bss_8F200, (Vec3){0.0f, 5.0f, -15.0f}, (Vec3){0.0f, 2.5f, -15.0f}, rot, tick, 10.0f);
             } else {
                 fn_3_E5D4(&lbl_3_bss_9F640);
                 lbl_8006DBAC(&matrix);
                 fn_80072558();
-                fn_1_FCFA4(CTX);
+                fn_1_FCFA4(&lbl_3_bss_8F200);
             }
         }
     } else {
-        rot_default = pool_rot2;
+        rot = (S16Vec3){0, 0, 0};
         lbl_8006DBAC(&matrix);
         fn_80072558();
-        if (BIT(lbl_3_bss_7EE40.unk_20[state2->unk_15].unk_4,1))
-            rot_default.y = lbl_3_bss_7EE40.unk_20[state2->unk_15].unk_8.y;
-        rot3 = rot_default;
-        b3 = pool_b3;
-        a3 = pool_a3;
-        fn_3_2C73C(&lbl_3_bss_7EE40,CTX,&a3,&b3,&rot3,state2->unk_24,10.0f);
+        if (BIT(SLOT.unk_20[STATE.unk_15].unk_4, 1)) rot.y = SLOT.unk_20[STATE.unk_15].unk_8.y;
+        fn_3_2C73C(&SLOT, &lbl_3_bss_8F200, (Vec3){0.0f, 5.0f, -15.0f}, (Vec3){0.0f, 2.5f, -15.0f}, rot, STATE.unk_24, 10.0f);
     }
-    if (!(state->unk_C & 0x80000000)) {
-        u8 *slots;
-        s32 selected_offset;
+    if (!(STATE.unk_C & 0x80000000)) {
         fn_3_C400();
-        tick = STATE->unk_46 * 0x81c0;
-        selected_offset = tick;
-        slots = (u8 *)lbl_3_bss_7EDC0;
-        if (MEM(u32,slots,selected_offset) & 0x40000000) fn_3_CE94(lbl_801A66B4);
-        else if (*(u8 *)((u32)slots + 0x10000 + selected_offset - 0x7e60) == 4 || *(u8 *)((u32)slots + 0x10000 + selected_offset - 0x7e60) == 0x28) fn_3_CE94(lbl_801A66B4);
+        if (lbl_3_bss_7EDC0[STATE.unk_46].unk_0 & 0x40000000) fn_3_CE94(lbl_801A66B4);
+        else if (lbl_3_bss_7EDC0[STATE.unk_46].unk_81A0 == 4 || lbl_3_bss_7EDC0[STATE.unk_46].unk_81A0 == 40) fn_3_CE94(lbl_801A66B4);
         fn_3_D9A0();
         fn_3_F044();
-        state3_2 = STATE;
-        emb_paste_draw_confirm(state3_2);
+        emb_paste_draw_confirm(&STATE);
     }
 }
-#undef MEM
-#undef F
 #undef STATE
 #undef CAR
-#undef SRC
-#undef CTX
 #undef SLOT
 #undef BIT
-#undef clamp_fade
-#pragma opt_propagation reset
 
 #define COPY() (packet = lbl_1_rodata_26F8)
 void fn_3_F044(void) {
