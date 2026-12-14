@@ -1270,9 +1270,9 @@
   "src/rel/movie_module/mpv_lib.c": [
     {
       "symbol": "fn_12_D0B8",
-      "form": "asm-function",
-      "sha256": "a7c8bbcfe0f1a8fd142bbf7534eb7ae0b00679ae65ec6380b6a5a0aaf09b3b1d",
-      "evidence": "Retail 0xD0B8..0xD42C. Reads HID2 and clears locked cache with seven unrolled dcbi/dcbz_l pairs. Retained mixed routine from the verified standalone object. The frame and outer C control flow remain mixed-review, see docs/findings/gfze01-assembly-origin-audit.md#movie-middleware."
+      "form": "inline-block",
+      "sha256": "c205dd9986d13b9e18a7e9481a184c177cb0d2c4c1ce13d52e4397b8f47ed136",
+      "evidence": "GFZE01 movie_module 0xD190 and 0xD198 read Gekko HID2 (SPR 920) and store it in the local tested for locked-cache enable. MWCC schedules the flag load between them. The cache clear uses ppc_dcbi and ppc_dcbz_l. The remaining initializer is C."
     }
   ]
 }

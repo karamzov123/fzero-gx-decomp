@@ -201,7 +201,7 @@ static inline void mpvvlc_InitCbp(void) {
     mpvvlc_InitCbpSub2(p);
 }
 
-void fn_12_10F3C(u8 *vlc, void *ixa) {
+void fn_12_10F3C(u8 *vlc) {
     fn_12_10980();
     fn_12_105BC();
     fn_12_10200();

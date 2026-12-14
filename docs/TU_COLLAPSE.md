@@ -4311,3 +4311,17 @@ uncertain historical boundaries where multiple arrangements match.
 The map generator includes the earlier SFD and MWSFD boundary decisions.
 Two consecutive runs reproduce the same map. All three regional builds
 pass their 16 retail hashes.
+
+### MPV initialization in C (2026-12-14)
+
+Recovered fn_12_D0B8 from the local agy initialization probe and the GX
+object. Its 884 bytes match in mpv_lib.c. The HID2 read and store surround
+a compiler-scheduled load at 0xD194. The 91 cache lines compile into 13
+groups of seven with ppc_dcbi and ppc_dcbz_l. The VLC initializer receives
+one pointer in r3 and never consumes r4.
+
+The 12 mismatching bytes of the isolated probe were all BSS displacements.
+The flag is at 0x4E78, the 1024-byte clipping table at 0x4E7C, its biased
+pointer at 0x527C, the 92-byte manager at 0x528C and the version pointer
+at 0x52E8. The deferred initializer sees all definitions in the same
+section. The 0x2000 handle stride is shared by creation and callback setup.

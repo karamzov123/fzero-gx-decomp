@@ -9,6 +9,5 @@ typedef struct {
 } MovieSelection;
 
 extern MovieSelection lbl_12_bss_5280;
-extern u32 lbl_12_bss_528C[25];
 
 #endif
