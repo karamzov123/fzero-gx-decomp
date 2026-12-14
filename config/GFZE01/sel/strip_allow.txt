@@ -7,6 +7,7 @@ sel_draw_radar_rings         # sel.c, inlined in fn_10_19924
 sel_update_noise             # sel.c, inlined in fn_10_12E34
 sel_draw_wide_bar            # sel.c, inlined in fn_10_19F70
 sel_draw_narrow_bar          # sel.c, inlined in fn_10_19F70
+sel_draw_panel               # sel_b.c, inlined in fn_10_13ECC
 record_draw_dialog_box      # record.c, the unreferenced erase-dialog function (its literals precede fn_10_261E4's). Retail has no copy
 sel_stripped_rodata_28      # sel.c, WARNING: compiler-diff device. Holds u32->f64 constant at .rodata 0x28 before fn_10_D2C. Retail has no copy
 fn_10_261E4                  # record.c, GFZJ01 only: inlined in fn_10_266AC (its out-of-line copy is stripped, as record_draw_dialog_box is)

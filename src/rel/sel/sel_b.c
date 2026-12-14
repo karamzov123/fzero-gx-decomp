@@ -5602,15 +5602,41 @@ static SelIconLayout sel_icon_layout[7] = {
     {0xE0, 0x158, SEL_ICON(0xA115), SEL_ICON(0xA116), 5},
     {0x1A0, 0x158, SEL_ICON(0xA119), SEL_ICON(0xA11A), 6},
 };
-/* WARNING: compiler-diff device, not original code (carried from main: .fzgxpool primer filler).
- * Pool 0x4A0..0x4A4: constants of a function the linker stripped. No retail code reads them. fn_10_13ECC later reads 44.0 from here. */
-#pragma section code_type ".fzgxpool"
-__declspec(section ".fzgxpool") static void fzgx_pool_prime_4A0(void) {
-    volatile f32 s;  /* fzgx-allow: S2 pool primer sinks */
-    s = 44.0f;
-    s = 1e-06f;
+/* A course panel: the body and its two end pieces, half the height above and below. fn_10_13ECC draws nine of them.
+ * MWCC inlines the call, and the linker strips this copy; its 44.0f and 1e-06f are in retail's literal pool ahead of
+ * fn_10_13ECC's, which has only the folded results (46.0f, 9.999999f). F-Zero AX (disc GFZJ8P Rev C, fzD.sel.rel,
+ * 0x90019408) has it as a function of its own, called by the counterpart of fn_10_13ECC, and showed the parameters.
+ * REVIEW NOTE: the name is ours. */
+static void sel_draw_panel(s16 x, s16 y, s16 z, s16 w, s16 h) {
+    FontDrawPacket packet;
+
+    packet = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+    packet.image = 0xA109;
+    packet.flags = 10;
+    packet.x = x;
+    packet.y = y;
+    packet.z = z;
+    fn_1_50164(w, h, 44.0f, 28.0f, &packet);
+
+    packet = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+    packet.image = 0xA109;
+    packet.flags = 6;
+    packet.x = x;
+    packet.y = y - h * 0.5f;
+    packet.z = z - 1e-06f;
+    fn_1_51678(&packet, packet.image, 68, 0, 8, 28);
+    fn_1_4F734(&packet);
+
+    packet = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+    packet.image = 0xA109;
+    packet.flags = 14;
+    packet.x = x;
+    packet.y = y + h * 0.5f;
+    packet.z = z - 1e-06f;
+    fn_1_51678(&packet, packet.image, 68, 64, 8, 28);
+    fn_1_4F734(&packet);
 }
-#pragma section code_type ".text"
+
 #define pool32(off) ((off)==0x44 ? 1.0f : (off)==0x48 ? 0.5f : (off)==0x4C ? 0.0f : \
 (off)==0x54 ? 0.4f : (off)==0x74 ? 16384.0f : (off)==0x78 ? 65536.0f : \
 (off)==0x7C ? 60.0f : (off)==0x134 ? 40.0f : (off)==0x138 ? 80.0f : \
@@ -5673,7 +5699,6 @@ void fn_10_13ECC(void) {
     static const GXColor shadow_color = {0, 0, 0, 0};
     static const GXColor text_color = {0, 0xF0, 0xF0, 0xFF};
     FontDrawPacket loc_6C;
-    FontDrawPacket loc_14;
     struct { u8 a8[8]; u8 a10[4]; } colors;
 #define loc_8 colors.a8
 #define loc_10 colors.a10
@@ -5739,32 +5764,7 @@ void fn_10_13ECC(void) {
         if ((s16)v26 != 9U) {
             v35 = (s16)((s16)v26 % 3 * 192 + 128);
             v36 = (s16)((s16)v26 / 3 * 106 + 132);
-            loc_14 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
-            loc_14.image = 0xA109;
-            loc_14.flags = 10;
-            loc_14.x = (f32)v35;
-            loc_14.y = (f32)v36;
-            loc_14.z = pool32(0x29C);
-            fn_1_50164(pool32(0x548), pool32(0x54C), pool32(0x4A0), pool32(0x3C0), &loc_14);
-            loc_14 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
-            loc_14.image = 0xA109;
-            loc_14.flags = 6;
-            loc_14.x = (f32)v35;
-            loc_14.y = (f32)v36 - pool32(0x388);
-            loc_14.z = pool32(0x550);
-            fn_1_51678(&loc_14, 0xA109, 68, 0, 8, 28);
-            fn_1_4F734(&loc_14);
-            loc_14 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
-            loc_14.image = 0xA109;
-            loc_14.flags = 14;
-            loc_14.x = (f32)v35;
-            v6 = (f32)v36;
-            v7 = pool32(0x388);
-            v7 = v6 + v7;
-            loc_14.y = v7;
-            loc_14.z = pool32(0x550);
-            fn_1_51678(&loc_14, 0xA109, 68, 64, 8, 28);
-            fn_1_4F734(&loc_14);
+            sel_draw_panel(v35, v36, 10, 180, 92);
             fn_1_51564(0, 0, 40, 64, 4, 2);
 
             loc_6C = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
