@@ -87,7 +87,9 @@ s32 fn_80076CD4(AvMaterial *material, AvTevState *tev, AvTexture *textures, AvTe
  * pool in first-use order. Retail's .bss starts with lbl_8019F040 and puts lbl_8019F140 before lbl_8019F14C, and
  * its pool starts with 0.0f and 255.0f, although no function left in the TU touches them in that order: the
  * linker stripped the code that did. This uncalled stub stands in for it and is stripped the same way.
- * lbl_801A6D54, lbl_801A6D50, lbl_801A6D4C and lbl_801A6D48 are read but never set: the linker removed setters. */
+ * lbl_801A6D54, lbl_801A6D50, lbl_801A6D4C and lbl_801A6D48 are read but never set: the linker removed setters.
+ * Tried: -inline deferred with the file reversed gives every function and the .bss order without the stub, but not
+ * the pool, which then starts with the white colour of fn_80075240 and 1.0f (retail: 0.0f, 255.0f, 1.0f). */
 static void avmaterial_stripped_layout(void) {
     memset(&lbl_8019F040, 0, 0);
     memset(lbl_8019F060, 0, 0);
