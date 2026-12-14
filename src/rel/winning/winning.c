@@ -1,4 +1,5 @@
 #include "types.h"
+#include "psvec_set_xyz.h"
 #include "ppc_intrinsics.h"
 #include "font.h"
 #include "game/pad.h"
@@ -1921,73 +1922,32 @@ void fn_15_30E8(void) {
 /* fzgx:end fn_15_30E8 */
 
 /* fzgx:begin fn_15_3174 */
-/* WARNING: compiler-diff device, not original code (carried from main: opt_propagation off, and
-   the locals that hold the y and z constants before the x store) */
-#pragma opt_propagation off
+/* Places a pilot in one of four rows by its number, with two exceptions, then turns the place by the stage's matrix.
+ * F-Zero AX (disc GFZJ8P Rev C, fzD.winning.rel, address 90002d00) sets each place with a call of vec_set_xyz, and
+ * GX has the same constants. */
 void fn_15_3174(WinRob *rob) {
-    u8 index;
-    StageInfo *info;
-    s16 n;
-    f32 y1;
-    f32 half2;
-    f32 y2;
-    f32 y3;
-    f32 z3;
-    f32 half4;
-    f32 base4;
-    f32 y4;
-    f32 z4;
-    f32 y5;
-    f32 z5;
-    f32 y6;
+    s16 n = rob->unk_4C4;
+    StageInfo *info = lbl_1_data_2A7E0.info;
 
-    index = rob->unk_4C4;
-    info = lbl_1_data_2A7E0.info;
-    n = index;
     if (n < 8) {
-        y1 = 0.0f;
-        rob->unk_A8.x = -1.5f + 0.5f * n;
-        rob->unk_A8.y = y1;
-        rob->unk_A8.z = y1;
+        vec_set_xyz(&rob->unk_A8, -1.5f + 0.5f * n, 0.0f, 0.0f);
     } else if (n < 17) {
-        half2 = 0.5f;
-        y2 = 0.0f;
-        rob->unk_A8.x = -2.25f + half2 * (n - 8);
-        rob->unk_A8.y = y2;
-        rob->unk_A8.z = half2;
+        vec_set_xyz(&rob->unk_A8, -2.25f + 0.5f * (n - 8), 0.0f, 0.5f);
     } else if (n < 26) {
-        y3 = 0.0f;
-        z3 = 1.0f;
-        rob->unk_A8.x = -2.0f + 0.5f * (n - 17);
-        rob->unk_A8.y = y3;
-        rob->unk_A8.z = z3;
+        vec_set_xyz(&rob->unk_A8, -2.0f + 0.5f * (n - 17), 0.0f, 1.0f);
     } else {
-        half4 = 0.5f;
-        base4 = -2.25f;
-        z4 = 1.5f;
-        y4 = 0.2f;
-        rob->unk_A8.x = base4 + half4 * (n - 26);
-        rob->unk_A8.y = y4;
-        rob->unk_A8.z = z4;
+        vec_set_xyz(&rob->unk_A8, -2.25f + 0.5f * (n - 26), 0.2f, 1.5f);
     }
     if (rob->unk_88 == 33 || rob->unk_88 == 42 || rob->unk_88 == 43) {
-        y5 = 0.0f;
-        z5 = -0.2f;
-        rob->unk_A8.x = -2.2f;
-        rob->unk_A8.y = y5;
-        rob->unk_A8.z = z5;
+        vec_set_xyz(&rob->unk_A8, -2.2f, 0.0f, -0.2f);
     }
-    if ((s16)index == 26 && lbl_15_bss_D0 == 0) {
-        y6 = 0.0f;
-        rob->unk_A8.x = -2.0f;
-        rob->unk_A8.y = y6;
-        rob->unk_A8.z = y6;
+    if (n == 26 && lbl_15_bss_D0 == 0) {
+        vec_set_xyz(&rob->unk_A8, -2.0f, 0.0f, 0.0f);
     }
     lbl_8006D7DC(info->mtx);
     lbl_8006E1B0(&rob->unk_A8, &rob->unk_A8);
     rob->unk_B8 = 1.0f;
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_15_3174 */
 
 /* fzgx:begin fn_15_3368 */
@@ -2117,8 +2077,10 @@ static void winning_stripped_suffix(f32 *f) {
     f[1] = 1.04f;
 }
 
-/* WARNING: compiler-diff device, not original code (carried from main: opt_propagation off) */
-#pragma opt_propagation off
+/* REVIEW NOTE: the three vec_set_xyz calls are inferred. AX's version of this function (fzD.winning.rel, address
+ * 90003534) does not set this vector. In GX they are what keeps the zero in its own register in each case; with
+ * three plain stores 38 rows differ. The first two locals are set in one statement because, set one after the other,
+ * two loads at the start change places (6 rows). */
 void fn_15_3B24(void) {
     CarEntry *entry;
     WinRacer *racer;
@@ -2134,12 +2096,10 @@ void fn_15_3B24(void) {
     s16 slot;
     WinMachine *machine;
     f32 scale;
-    f32 x;
     CarEntry entries[3];
     CarParam param;
 
-    win = lbl_15_bss_2C;
-    racers = win->racers;
+    racers = (win = lbl_15_bss_2C)->racers;
     lbl_15_bss_21 = 1;
     lbl_15_bss_24 = fn_1_45D0(lbl_801A6410, 0x173C, "winning.c", 0xA4E);
     lbl_15_bss_28 = fn_1_45D0(lbl_801A6410, 0x173C, "winning.c", 0xA4F);
@@ -2253,33 +2213,21 @@ void fn_15_3B24(void) {
         switch (j) {
         case 0:
             model->unk_32 = 0x22;
-            x = 0.0f;
-            car->unk_7C = x;
+            car->unk_7C = 0.0f;
             car->unk_84 = 1.0f;
-            x = 0.0f;
-            car->unk_94 = x;
-            car->unk_98 = x;
-            car->unk_9C = x;
+            vec_set_xyz(&car->unk_94, 0.0f, 0.0f, 0.0f);
             break;
         case 1:
             model->unk_32 = 0x23;
-            x = 4.0f;
-            car->unk_7C = x;
+            car->unk_7C = 4.0f;
             car->unk_84 = 5.0f;
-            x = 0.0f;
-            car->unk_94 = x;
-            car->unk_98 = x;
-            car->unk_9C = x;
+            vec_set_xyz(&car->unk_94, 0.0f, 0.0f, 0.0f);
             break;
         case 2:
             model->unk_32 = 0x24;
-            x = -4.0f;
-            car->unk_7C = x;
+            car->unk_7C = -4.0f;
             car->unk_84 = 5.0f;
-            x = 0.0f;
-            car->unk_94 = x;
-            car->unk_98 = x;
-            car->unk_9C = x;
+            vec_set_xyz(&car->unk_94, 0.0f, 0.0f, 0.0f);
             break;
         }
         fn_80008BA8(&param, preset, sizeof(CarParam));
@@ -2287,7 +2235,6 @@ void fn_15_3B24(void) {
         car->unk_C = scale;
     }
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_15_3B24 */
 
 /* fzgx:begin fn_15_401C */

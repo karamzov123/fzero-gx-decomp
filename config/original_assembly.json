@@ -517,6 +517,12 @@
       "evidence": "Dolphin SDK mtx/mtx.c writes PSMTXIdentity, PSMTXScale and PSMTXQuat as CodeWarrior asm functions (nofralloc): retail 0x80015B24..0x80015C1C stores and computes matrix rows with psq_l/psq_st, ps_merge, ps_madd/ps_nmsub/ps_sum and fres, paired-single code MWCC does not generate from C, with no compiler frames; the light projection matrices (C_MTXLightFrustum/C_MTXLightPerspective) are compiled C in the same TU. Rewritten as C functions with asm blocks (register f32 constants), the three bodies still match but MWCC GC/1.2.5n then schedules the following C_MTXLightFrustum/C_MTXLightPerspective differently (30+ differing words), so whole asm functions precede them in the original. The asm loads its constants as float literal operands (lfs f0, 0.0f), which share the TU pool with the C literals."
     },
     {
+      "symbol": "__PSMTXRotAxisRadInternal",
+      "form": "inline-block",
+      "sha256": "eafedb4eb1c2bf4a318555aa6c3bee6ae18d80cf7f2ec6cab32564a01d597ddb",
+      "evidence": "SDK mtx.c (zeldaret/tp, CC0, dcb97bed) writes this static helper as C with one paired-single asm block. It is not in retail: nothing calls it and the linker strips it, so there are no instructions to compare. Its presence in this build is inferred from the retail .sdata2 order 1.0f, 0.0f, 0.5f, 2.0f (0x801A6F48), where 0.5f comes before its first use in surviving code. Accepted by the owner on 2026-12-13."
+    },
+    {
       "symbol": "PSMTXScale",
       "form": "asm-function",
       "sha256": "491f58781750180875604699599c041f6646bca2f85ca02fe8dcf02709bb657a",

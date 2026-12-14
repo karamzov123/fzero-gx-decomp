@@ -52,6 +52,7 @@ extern void GXInitTexObj(GXTexObj *, void *, u16, u16, s32, s32, s32, u8);
 extern void GXInitTexObjLOD(GXTexObj *, s32, s32, f32, f32, f32, u8, u8, s32);
 
 void fn_8007174C(u32 arg0, u32 arg1);
+u32 fn_800717BC(u32 arg0, u32 arg1);
 void fn_800718BC(Layer *layer, TexHeader *tex, TexFile *file);
 
 struct fn_80070D60_Arg0 {
@@ -62,13 +63,6 @@ struct fn_80070D60_Arg0 {
     u32 unk_10;
     u32 unk_14;
 };
-
-/* WARNING: compiler-diff device, not original code: the pool opens with 0.0f and the unsigned conversion
- * constant ahead of fn_800718BC's 10.0f, the order of code the linker stripped. This uncalled stub stands in for it
- * and is stripped the same way. */
-static void avload_stripped_layout(GXTexObj *obj, u8 lod) {
-    GXInitTexObjLOD(obj, 0, 0, 0.0f, lod, 0.0f, 0, 0, 0);
-}
 
 void fn_80070D60(struct fn_80070D60_Arg0 *arg0) {
     lbl_801A6D24 = arg0->unk_0;
@@ -474,6 +468,29 @@ struct AvTextureList *fn_80071678(s32 *file, struct AvTextureList *list) {
         list->flags = 0;
     }
     return list;
+}
+
+/* Builds the texture objects of a whole list. Nothing in this game calls it and the linker strips it.
+ * REVIEW NOTE: inferred. Super Monkey Ball's version of this library (avdisp.c) has such a function here, between
+ * its texture list loaders and the release routine, and it passes 0.0f and the byte LOD limit to GXInitTexObjLOD.
+ * This file's literal pool opens with 0.0f and the unsigned conversion constant, ahead of fn_800718BC's 10.0f,
+ * and no function left in it uses them in that order. The body is written from this file's own routines. */
+GXTexObj *AvTextureListCreateTexObjs(struct AvTextureList *list) {
+    TexHeader *tex = list->entries;
+    GXTexObj *objs = ((void *(*)(u32))lbl_801A6D0C)(list->count * sizeof(GXTexObj));
+    u8 max_lod;
+    s32 i;
+
+    for (i = 0; i < list->count; i++, tex++) {
+        max_lod = fn_800717BC(tex->unk_8, tex->unk_A);
+        if (max_lod == 0xFF) {
+            max_lod = 0;
+        }
+        GXInitTexObj(&objs[i], (u8 *)list->file + tex->unk_4, tex->unk_8, tex->unk_A, tex->unk_0 & 0x1F, 1, 1,
+                     max_lod != 0);
+        GXInitTexObjLOD(&objs[i], max_lod != 0 ? 5 : 3, 1, 0.0f, max_lod, 0.0f, 0, 1, 0);
+    }
+    return objs;
 }
 
 void fn_80071718(struct AvTextureList *list) {

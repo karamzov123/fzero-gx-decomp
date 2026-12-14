@@ -1,4 +1,5 @@
 #include "types.h"
+#include "psvec_set_xyz.h"
 #include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/globals.h"
 #include "fpscr.h"
@@ -2280,11 +2281,9 @@ typedef struct {
     fn_1_9C724_Part *unk_8;
 } fn_1_9C724_Entry;
 
-/* WARNING: compiler-diff device, not original code: 130 diff lines without it */
-#pragma opt_propagation off
-
 /* Builds the draw-group mask placed objects are tested against (Big Blue swaps its above- and under-water
- * groups by camera height) and records the followed machine and viewport slot for this frame. */
+ * groups by camera height) and records the followed machine and viewport slot for this frame.
+ * REVIEW NOTE: the vec_set_xyz call is inferred; AX's inlined code was not checked for it. With plain stores 5 rows differ. */
 
 void fn_1_9C724(void) {
     static s32 lbl_1_data_2CC2C = -1;
@@ -2309,8 +2308,6 @@ void fn_1_9C724(void) {
     fn_1_9C724_Part *part;
     s32 t;
     u32 off;
-    u32 root_group;
-    f32 z;
 
     viewports = fn_1_58C4();
     slot = ((s32)fn_1_5910());
@@ -2374,13 +2371,8 @@ void fn_1_9C724(void) {
                 stored = lbl_1_bss_6EA40[slot];
             }
         } else if (((s32)camera_is_mode_0x0b()) != 0) {
-            z = -0.1f;
-            pos.y = 1.0f;
-            pos.x = 0.0f;
-            pos.z = z;
-            part = ((fn_1_9C724_Entry *)lbl_1_bss_3BE0->unk_C)->unk_8;
-            root_group = part != NULL ? part->unk_38 : 0;
-            group = root_group;
+            vec_set_xyz(&pos, 0.0f, 1.0f, -0.1f);
+            group = ((fn_1_9C724_Entry *)lbl_1_bss_3BE0->unk_C)->unk_8 != NULL ? ((fn_1_9C724_Entry *)lbl_1_bss_3BE0->unk_C)->unk_8->unk_38 : 0;
         } else if (car_flag == 0 && (flags & 0x800)) {
             pos = (((fn_1_9C724_Vec *)&lbl_1_bss_6EA10))[slot];
             group = lbl_1_bss_6EA40[slot];
@@ -2425,7 +2417,6 @@ void fn_1_9C724(void) {
     }
 }
 
-#pragma opt_propagation reset
 
 typedef struct {
     u8 pad[0x30];

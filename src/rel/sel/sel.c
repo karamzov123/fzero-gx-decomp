@@ -2730,13 +2730,22 @@ void _epilog(void) {
         fn_10_D2C();
     }
 }
-const f32 lbl_10_rodata_4[8] = {0.0f, 320.0f, 240.0f, 1e-5f, 1e-4f, 0.5f, 480.0f, 2.0f};
-/* WARNING: compiler-diff device, not original code (replaces the earlier .fzgxpool primer
-   fzgx_rodata_28). Retail .rodata 0x28 holds the u32->f64 conversion constant ahead of every
-   function that uses it (fn_10_6518 reads it at 0x28). The code that created it there is not in
-   the retail .text. Dead-stripped by the link (config/GFZE01/sel/strip_allow.txt). */
-static void sel_stripped_rodata_28(f64 *d, u32 i) {
-    *d = i;
+/* WARNING: compiler-diff device, not original code. Layout stub for .rodata 0x4..0x30, which no function reads except
+   the u32->f64 bias at 0x28 (fn_10_6518). customize.c and profile.c start with the same run (there with 0.001 and
+   0.01), so the three files most likely shared a static helper, whose body the link dropped. No function of any module,
+   region or F-Zero AX (GFZJ8P Rev C) has this run. Dead-stripped here too (config/GFZE01/sel/strip_allow.txt). */
+static void sel_stripped_rodata_4(f32 *o, u32 *w, u32 i) {
+    static const u32 zero[1] = { 0 };
+
+    w[0] = zero[0];
+    o[0] = 320.0f;
+    o[1] = 240.0f;
+    o[2] = 0.00001f;
+    o[3] = 0.0001f;
+    o[4] = 0.5f;
+    o[5] = 480.0f;
+    o[6] = 2.0f;
+    o[7] = (f32)i;
 }
 /* fzgx:end _epilog */
 

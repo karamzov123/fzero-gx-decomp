@@ -8,6 +8,7 @@
 #include "rel/main_rel/prog.h"
 #include "mathutil.h"
 #include "psvec.h"
+#include "psvec_set_xyz.h"
 #include "rel/main_rel/car.h"
 #include "dolphin/hw_regs.h"
 
@@ -1046,65 +1047,36 @@ f32 unk_58;
 u8 pad_5C[0xF74];
 } fn_1_A7B5C_Obj_1_data_345D4;
 
-
-
-
-
-/* WARNING: compiler-diff device, not original code. Propagation only changes the inlined init's 0.0f
- * (retail keeps it in f0 across all stores, ours f2 with the 0.1f/-0.1f constants below it); plain
- * literals, assignment chains, an if-chain or switch without the helper all give the same 96 lines. */
-#pragma opt_propagation off
-
-static inline void A7B5C_init(A7B5C_Obj *obj, s8 kind, s8 type, f32 unused) {
-f32 negative;
-f32 positive;
-f32 zero;
-zero = unused;
-obj->unk_e0 = zero;
-obj->unk_dc = zero;
-obj->unk_e4 = zero;
-obj->unk_d8 = zero;
-obj->unk_120 = zero;
-obj->unk_124 = zero;
-obj->unk_128 = zero;
-obj->unk_e8 = type;
-obj->unk_e9 = (kind >= 0x29);
-if (obj->unk_e9 != 0) {
-if (type == 0x21) {
-negative = -0.1f;
-obj->unk_120 = zero;
-obj->unk_124 = zero;
-obj->unk_128 = negative;
-} else if (type == 0x2a) {
-positive = 0.1f;
-obj->unk_120 = positive;
-obj->unk_124 = zero;
-obj->unk_128 = positive;
-} else if (type == 0x2b) {
-negative = -0.1f;
-positive = 0.1f;
-obj->unk_120 = negative;
-obj->unk_124 = zero;
-obj->unk_128 = positive;
-} else if (type == 0x15) {
-positive = 0.1f;
-obj->unk_120 = zero;
-obj->unk_124 = zero;
-obj->unk_128 = positive;
-} else if (type == 0x29) {
-negative = -0.1f;
-obj->unk_120 = zero;
-obj->unk_124 = zero;
-obj->unk_128 = negative;
-}
-}
+/* REVIEW NOTE: the vec_set_xyz calls are inferred; AX's inlined code was not checked for it. With plain stores 27 rows differ: retail
+ * keeps 0.0f in one register through all of these stores. */
+static inline void A7B5C_init(A7B5C_Obj *obj, s8 kind, s8 type) {
+    obj->unk_e0 = 0.0f;
+    obj->unk_dc = 0.0f;
+    obj->unk_e4 = 0.0f;
+    obj->unk_d8 = 0.0f;
+    vec_set_xyz(&obj->unk_120, 0.0f, 0.0f, 0.0f);
+    obj->unk_e8 = type;
+    obj->unk_e9 = (kind >= 0x29);
+    if (obj->unk_e9 != 0) {
+        if (type == 0x21) {
+            vec_set_xyz(&obj->unk_120, 0.0f, 0.0f, -0.1f);
+        } else if (type == 0x2a) {
+            vec_set_xyz(&obj->unk_120, 0.1f, 0.0f, 0.1f);
+        } else if (type == 0x2b) {
+            vec_set_xyz(&obj->unk_120, -0.1f, 0.0f, 0.1f);
+        } else if (type == 0x15) {
+            vec_set_xyz(&obj->unk_120, 0.0f, 0.0f, 0.1f);
+        } else if (type == 0x29) {
+            vec_set_xyz(&obj->unk_120, 0.0f, 0.0f, -0.1f);
+        }
+    }
 }
 void fn_1_A7B5C(A7B5C_Obj *obj, A7B5C_Src *src, s8 kind, s8 type, fn_1_A7B5C_Vec3 *pos) {
 A7B5C_Mtx *parts;
 fn_1_A7B5C_Obj_1_data_345D4 *entry;
 s32 off;
 s32 i;
-A7B5C_init(obj, kind, type, 0.0f);
+A7B5C_init(obj, kind, type);
 if (pos != ((void *)0) ) {
 obj->unk_114 = *pos;
 } else {
@@ -1157,7 +1129,6 @@ lbl_8006DFC4((u8 *)obj + 0x18c);
 lbl_8006DB74(&obj->mtx[3]);
 lbl_8006DB30();
 }
-#pragma opt_propagation reset
 
 typedef struct {
     u8 pad0[0x24];

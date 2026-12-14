@@ -916,10 +916,9 @@ example a sphere centre loaded z, y, x but stored x, y, z), hoisted out of the l
 FPRs. That is an unpropagated variable. `#pragma opt_propagation off` around the function confirms it
 (use it as a probe only). The accessory.c sphere family (fn_1_11A774, fn_1_11F250, fn_1_123050,
 fn_1_124AD4, fn_1_1256EC, fn_1_12744C) is the worked case: no natural C was found, and the functions
-landed with the marked device kernel `vec_set_xyz` (include/psvec_set_xyz.h), whose operands are not
-propagated. SMB1 writes register floats with inline-asm `stfs` in its mathutil helpers
-(`mathutil_mtxA_set_translate_xyz`), so an original asm store helper is plausible but unproven. The
-owners decide whether it is original. The whole-TU `-opt nopropagation` and the compilers 1.3, 1.3.2r
+landed with the kernel `vec_set_xyz` (include/psvec_set_xyz.h), whose operands are not propagated. It is
+accepted as an original helper (2026-12-13): F-Zero AX's debug modules have it as a function of its own.
+Its assembly body is inferred. The whole-TU `-opt nopropagation` and the compilers 1.3, 1.3.2r
 and 1.2.5n were measured and are wrong for this TU (21/99 match, 57, 49 and 101 failures).
 
 Levers from the same collapse that removed devices without new ones:
@@ -1306,3 +1305,25 @@ What decides registers and instructions at this setting:
 
 Use this build to check a shared library source. At `-O0` the compiler keeps nearly every choice of the source,
 so a form that matches both here and at `-O4,p` is close to the original text.
+
+## Source shapes read from F-Zero AX's debug modules (2026-12-13, lane x25a)
+
+The `fzD.*.rel` modules of F-Zero AX (disc GFZJ8P Rev C) are barely optimized, so they show the statements, the
+locals and the helper calls of functions GX shares. AX is evidence only: the C is written for GX, and it stays only
+if GX's own bytes ask for it.
+
+- Array slots held in locals. `second = 2; third = second + 1;` and `slots[third]` makes GC/2.5 take the address of
+  `slots` again for the third slot, while `slots[3]` reuses the register (interview.c `fn_17_3E08`).
+- A clamp macro evaluates its value more than once. `CLAMP(x - 2.0f, 1.5f, 2.0f)` creates 1.5f before 2.0f in the
+  pool; with the difference in a local, or with an inline clamp helper, 2.0f comes first (spline_b.c `fn_1_F5D94`).
+- `.bss` order. A definition with a zero initializer takes its place where it stands in the file. One without takes
+  it at its first use. A variable out of first-use order needs an initializer, not a stripped function
+  (customize.c `lbl_3_bss_20840`).
+- `vec_set_xyz` (`include/psvec_set_xyz.h`) is an original helper: three debug modules have it as a function.
+- `FLAG_BIT` (`include/game/flag_bit.h`) is an original macro: the debug modules test single bits with a one-bit
+  rlwinm and compare the result as signed. Its name is ours.
+- `FLAG_CLEAR` (same header) is inferred, not an accepted original. `word &= ~MASK` is the normal spelling. The
+  macro is for the sites where retail loads the pointer again between the read and the store (the three
+  name_entry.c files), or uses rlwinm although the mask constant is in a register (coli.c `fn_1_1D0CC`). Each use
+  needs a REVIEW NOTE. F-Zero AX has the same reload in its name entry code; that supports the macro but does not
+  prove it.

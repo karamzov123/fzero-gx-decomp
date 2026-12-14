@@ -1,24 +1,55 @@
 #include "types.h"
 
-extern const f32 lbl_12_rodata_2E10[22];
+/* CFT_Ycc420plnToArgb8888Init in CRI's library: the last function of cftyp422_ppc.c. It is a unit of its own here
+ * because the two whole-assembly converters before it (fn_12_3CB74, fn_12_3D144) are assembly units. Data objects,
+ * their order and -inline auto,deferred follow the CC0 MK Deception decomp (cftyp422_ppc.c: CFT_version, CFT_dummy,
+ * y__r, cb_g, cb_b, cr_g, cr_r); deferred inlining emits .bss in reverse. The loop follows the CC0 Shadow the
+ * Hedgehog decomp (src/CRI/cftcnv.c, fn_80409D20). */
 
-const void *lbl_12_data_E98[2] = {
-    &lbl_12_rodata_2E10,
-    0
-};
+static const char cft_version_string[] = "\nCRI CFT/GC Ver.1.29 Build:May  9 2003 15:17:25\n";
 
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-f32 lbl_12_bss_1CC80[256] __attribute__((aligned(32)));
-f32 lbl_12_bss_1D080[256];
-f32 lbl_12_bss_1D480[256];
-f32 lbl_12_bss_1D880[256];
-f32 lbl_12_bss_1DC80[256];
-u32 lbl_12_bss_1E080;
+/* CFT_version, and a zero word */
+const char *lbl_12_data_E98[2] = { cft_version_string, 0 };
 
-const char fzgx_pool_head[0x34] = "\nCRI CFT/GC Ver.1.29 Build:May  9 2003 15:17:25\n";
+const char *lbl_12_bss_1E080;                             /* CFT_dummy */
+f32 lbl_12_bss_1DC80[256] __attribute__((aligned(32))); /* y__r */
+f32 lbl_12_bss_1D880[256];                                /* cb_g */
+f32 lbl_12_bss_1D480[256];                                /* cb_b */
+f32 lbl_12_bss_1D080[256];                                /* cr_g */
+f32 lbl_12_bss_1CC80[256];  /* cr_r */
 
-/* Literal-pool primer: fixes retail's first-use order of the TU's pooled constants.
- * Volatile stores preserve every literal in the pool rather than eliminating overwritten values. */
+/* Builds the five tables of the static YCbCr to RGB conversion, one entry per byte value. */
+void fn_12_3D624(void) {
+    s32 i;
+    f32 *y;
+    f32 *cb_g;
+    f32 *cb_b;
+    f32 *cr_r;
+    f32 *cr_g;
+    s32 level;
+    f32 luma;
+
+    lbl_12_bss_1E080 = lbl_12_data_E98[0];
+    y = lbl_12_bss_1DC80;
+    cb_g = lbl_12_bss_1D880;
+    cb_b = lbl_12_bss_1D480;
+    cr_r = lbl_12_bss_1CC80;
+    cr_g = lbl_12_bss_1D080;
+    for (i = 0; i < 256; i++, y++, cb_g++, cb_b++, cr_r++, cr_g++) {
+        level = i - 16;
+        luma = 1.164f * (f32)level;
+        level = i - 128;
+        *y = luma;
+        *cb_g = -0.392f * (f32)level;
+        *cb_b = 2.017f * (f32)level;
+        *cr_r = 1.596f * (f32)level;
+        *cr_g = -0.813f * (f32)level;
+    }
+}
+
+/* WARNING: compiler-diff device, not original code: stands in for the earlier functions of cftyp422_ppc.c, whose
+ * literals come first in the shared pool; without it 30 words differ (pool offsets). It goes away when this function
+ * joins that file, which needs fn_12_3CB74 and fn_12_3D144 as kernels in it. */
 #pragma section RX ".fzgxpool"
 __declspec(section ".fzgxpool") void fzgx_pool_primer(volatile f32 *p, s32 n) { /* volatile: retain literal-pool primer stores. */
     p[0] = 0.5f;
@@ -33,42 +64,4 @@ __declspec(section ".fzgxpool") void fzgx_pool_primer(volatile f32 *p, s32 n) { 
     p[0] = 255.0f;
     p[0] = (f32)n;
 }
-
-#pragma section code_type ".fzgxpool"
-static void fzgx_bss_layout(void) {
-    volatile u8 s; /* fzgx-allow: S2 BSS primer ordering */
-    s = *(u8 *)&lbl_12_bss_1CC80;
-    s = *(u8 *)&lbl_12_bss_1D080;
-    s = *(u8 *)&lbl_12_bss_1D480;
-    s = *(u8 *)&lbl_12_bss_1D880;
-    s = *(u8 *)&lbl_12_bss_1DC80;
-    s = *(u8 *)&lbl_12_bss_1E080;
-}
 #pragma section code_type ".text"
-
-/* Fills five 256-entry float tables with scaled (i - 16) and (i - 128) values for i = 0..255,
- * after copying the word at lbl_12_data_E98 to the word after them. */
-/* WARNING: compiler-diff device, not original code: opt_propagation off (18 diff lines without it: y and the 1.164f/bias FPRs renumber; dropping y, its declaration position and the store order tried). */
-#pragma opt_propagation off
-void fn_12_3D624(void) {
-    s32 i;
-    f32 y;
-    f32 *p4;
-    f32 *p3;
-    f32 *p2;
-    f32 *p0;
-    f32 *p1;
-
-    lbl_12_bss_1E080 = (u32)lbl_12_data_E98[0];
-    for (i = 0, p4 = lbl_12_bss_1DC80, p3 = lbl_12_bss_1D880,
-        p2 = lbl_12_bss_1D480, p0 = lbl_12_bss_1CC80, p1 = lbl_12_bss_1D080;
-         i < 256; i++, p4++, p3++, p2++, p0++, p1++) {
-        y = 1.164f * (f32)(i - 16);
-        *p4 = y;
-        *p3 = -0.392f * (f32)(i - 128);
-        *p2 = 2.017f * (f32)(i - 128);
-        *p0 = 1.596f * (f32)(i - 128);
-        *p1 = -0.813f * (f32)(i - 128);
-    }
-}
-#pragma opt_propagation reset

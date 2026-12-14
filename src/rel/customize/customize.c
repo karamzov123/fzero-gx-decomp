@@ -843,7 +843,6 @@ CustomizePanel lbl_3_bss_20;
 CustomizeState lbl_3_bss_F0;
 s32 lbl_3_bss_120;
 CustomizePlayer lbl_3_bss_140[4] __attribute__((aligned(32)));
-u32 *lbl_3_bss_20840;
 s16 lbl_3_bss_20844;
 u32 lbl_3_bss_20848;
 void *lbl_3_bss_2084C;
@@ -972,11 +971,13 @@ void fn_3_0(s16 arg0, s32 arg1) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code: nothing in the module writes this pointer, yet _prolog
-   hands it to emblem.c; its .bss place says a function here that mwld stripped used it first. */
-static void customize_layout_emblem_source(void) {
-    lbl_3_bss_20840 = NULL;
-}
+/* The emblem editor's source images, which _prolog hands to emblem.c. Nothing in the game sets it.
+ * F-Zero AX (disc GFZJ8P Rev C, fzD.customize.rel, addresses 900007ec and 90000f5c) uses it in the prolog, and its
+ * epilog frees twelve pointers through it and then the table itself; no function there sets it either, so it is a
+ * leftover in both games. GX has no trace of the freeing code.
+ * REVIEW NOTE: the place of the definition is inferred. Retail has the variable in .bss between the last one used
+ * before _prolog and the first one _prolog uses, where a definition with an initializer here puts it. */
+u32 *lbl_3_bss_20840 = NULL;
 
 /* ==== _prolog ==== */
 

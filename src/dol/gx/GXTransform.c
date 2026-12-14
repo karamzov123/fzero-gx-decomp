@@ -10,11 +10,36 @@
 /* Built with -fp_contract off (extra_cflags in units.json): retail never fuses the viewport depth offset. */
 
 #if VERSION != VERSION_PAL
-/* WARNING: compiler-diff device, not original code: the literal pool opens with 0.5f ahead of
- * GXGetProjectionv's conversion constant, the order of code the linker stripped. This uncalled stub stands in
- * for it and is stripped the same way. */
-static f32 GXTransform_stripped_layout(f32 value) {
-    return value * 0.5f;
+/* Follows zeldaret/tp (CC0, dcb97bedc84a9a4be8a1475298f1816b09a7eb6e, libs/dolphin/src/gx/GXTransform.c), where it
+ * opens the file. Nothing in this game calls it and the linker strips it. REVIEW NOTE: that this build's
+ * GXTransform.c had it is inferred from the literal pool, which opens with its 0.5f ahead of GXGetProjectionv's
+ * conversion constant. */
+void GXProject(f32 x, f32 y, f32 z, const f32 mtx[3][4], const f32 *pm, const f32 *vp, f32 *sx, f32 *sy, f32 *sz) {
+    f32 ex;
+    f32 ey;
+    f32 ez;
+    f32 xc;
+    f32 yc;
+    f32 zc;
+    f32 wc;
+
+    ex = mtx[0][3] + ((mtx[0][2] * z) + ((mtx[0][0] * x) + (mtx[0][1] * y)));
+    ey = mtx[1][3] + ((mtx[1][2] * z) + ((mtx[1][0] * x) + (mtx[1][1] * y)));
+    ez = mtx[2][3] + ((mtx[2][2] * z) + ((mtx[2][0] * x) + (mtx[2][1] * y)));
+    if (pm[0] == 0.0f) {
+        xc = (ex * pm[1]) + (ez * pm[2]);
+        yc = (ey * pm[3]) + (ez * pm[4]);
+        zc = pm[6] + (ez * pm[5]);
+        wc = 1.0f / -ez;
+    } else {
+        xc = pm[2] + (ex * pm[1]);
+        yc = pm[4] + (ey * pm[3]);
+        zc = pm[6] + (ez * pm[5]);
+        wc = 1.0f;
+    }
+    *sx = (vp[2] / 2.0f) + (vp[0] + (wc * (xc * vp[2] / 2.0f)));
+    *sy = (vp[3] / 2.0f) + (vp[1] + (wc * (-yc * vp[3] / 2.0f)));
+    *sz = vp[5] + (wc * (zc * (vp[5] - vp[4])));
 }
 #endif
 

@@ -34,11 +34,34 @@ s32 fn_80063EF4(u8 index, s8 positive, s8 negative) {
     return (value * factor) >> 6;
 }
 
-static inline void SndSlotEvent(u16 event, u8 k, u8 channel, s8 delta) {
-    s8 offset;
+/* A slot's volume on a channel: the channel's level plus its offset from 0x40, kept in 0..0x7F. */
+static inline s16 SndMixVolume(u8 k, u8 channel) {
+    s8 offset = 0;
     u8 level;
-    SndSplit *split;
     s16 sum;
+
+    if ((s8)lbl_801A6C80->slot[k].unk_1 & 2) {
+        level = lbl_801A6C80->mix[channel].unk_B;
+        if (lbl_801A6C80->mix[channel].unk_D != 0x40) {
+            offset = ((s8)lbl_801A6C80->mix[channel].unk_D - 0x40) * 2;
+        }
+    } else {
+        level = lbl_801A6C80->mix[channel].unk_A;
+        if (lbl_801A6C80->mix[channel].unk_C != 0x40) {
+            offset = ((s8)lbl_801A6C80->mix[channel].unk_C - 0x40) * 2;
+        }
+    }
+    sum = (s8)level + offset;
+    if (sum < 0) {
+        return 0;
+    } else if (sum > 0x7F) {
+        return 0x7F;
+    }
+    return sum;
+}
+
+static inline void SndSlotEvent(u16 event, u8 k, u8 channel, s8 delta) {
+    SndSplit *split;
 
     switch (event) {
     case 1:
@@ -57,25 +80,7 @@ static inline void SndSlotEvent(u16 event, u8 k, u8 channel, s8 delta) {
         lbl_801A6C80->slot[k].unk_F = split->unk_E;
         break;
     case 0xA004:
-        offset = 0;
-        if ((s8)lbl_801A6C80->slot[k].unk_1 & 2) {
-            level = (s8)lbl_801A6C80->mix[channel].unk_B;
-            if (lbl_801A6C80->mix[channel].unk_D != 0x40) {
-                offset = ((s8)lbl_801A6C80->mix[channel].unk_D - 0x40) * 2;
-            }
-        } else {
-            level = (s8)lbl_801A6C80->mix[channel].unk_A;
-            if (lbl_801A6C80->mix[channel].unk_C != 0x40) {
-                offset = ((s8)lbl_801A6C80->mix[channel].unk_C - 0x40) * 2;
-            }
-        }
-        sum = (s8)level + offset;
-        if (sum < 0) {
-            sum = 0;
-        } else if (sum > 0x7F) {
-            sum = 0x7F;
-        }
-        lbl_801A6C80->slot[k].unk_10 = sum;
+        lbl_801A6C80->slot[k].unk_10 = SndMixVolume(k, channel);
         break;
     case 0xA007:
         if ((s8)lbl_801A6C80->slot[k].unk_1 & 1) {
@@ -592,13 +597,8 @@ void fn_80064FDC(u8 arg0, u8 *arg1) {
     u32 v7;
     u8 v6;
     u32 v8;
-    u8 *v11;
     u32 v22;
-    s8 adjustment;
-    /* WARNING: compiler-diff device, not original code: one-field carrier; plain u8 volume 28 diff lines (r18/r19/r12 permutation), s8 1050 */
-    struct { u8 value; } volume;
     s32 v11_2;
-    s16 v15;
     SndBank *bank;
     u32 v19;
     u8 *v23;
@@ -609,7 +609,6 @@ void fn_80064FDC(u8 arg0, u8 *arg1) {
     u8 *v30;
     u32 v32;
     u16 v36;
-    u8 v12;
     u32 v44;
     u32 v43;
     u8 count;
@@ -649,22 +648,7 @@ void fn_80064FDC(u8 arg0, u8 *arg1) {
             *(u8 *)(((u32)lbl_801A6C80) + v7 + 0x597) = ((rec)[14]);
             *(u8 *)(((u32)lbl_801A6C80) + v7 + 0x58b) = ((rec)[1]);
             *(u32 *)(((u32)lbl_801A6C80) + v7 + 0x5a0) = (u32)rec;
-            adjustment = 0;
-            if (*(u8 *)(((u32)lbl_801A6C80) + v8 + 0x589) & 2) {
-                v11 = v1 + ((u32)lbl_801A6C80);
-                v12 = *(v11 + 0x495);
-                volume.value = *(v11 + 0x493);
-                if (v12 != 64) adjustment = ((s8)v12 - 64) << 1;
-            } else {
-                v11 = v1 + ((u32)lbl_801A6C80);
-                v12 = *(v11 + 0x494);
-                volume.value = *(v11 + 0x492);
-                if (v12 != 64) adjustment = ((s8)v12 - 64) << 1;
-            }
-            v15 = (s8)volume.value + adjustment;
-            if (v15 < 0) v15 = 0;
-            else if (v15 > 127) v15 = 127;
-            *(u8 *)(((u32)lbl_801A6C80) + v7 + 0x598) = v15;
+            *(u8 *)(((u32)lbl_801A6C80) + v7 + 0x598) = SndMixVolume(v5, arg0);
             v17 = (u8 *)(((u32)lbl_801A6C80) + v8);
             bank = *(SndBank **)(v1 + ((u32)lbl_801A6C80) + 8);
             if (((v17)[0x589]) & 2) {

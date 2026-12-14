@@ -6400,7 +6400,10 @@ return lbl_1_bss_7C8CC;
 /* WARNING: compiler-diff device, not original code. The retail linker removed the functions that printed these
  * .data strings (the four ghost battle names and the time formats), so their bodies are not known. Retail keeps
  * the strings between the literals of fn_1_ED540 and fn_1_F1C54; only real uses keep them. The stub is stripped
- * at link (strip_allow.txt). */
+ * at link (strip_allow.txt).
+ * F-Zero AX (disc GFZJ8P Rev C, sys/main.dol, address 800ed1e8) uses the same strings in the same order in a banner
+ * that names the ghost battle and shows the time to beat. GX's function was not the same: most of the sizes and
+ * positions of that banner are missing from this file's .rodata, so it is not written here. */
 static void ghost_debug_strings(s32 value, char *name) {
     OSReport("CHAMPION GHOST BATTLE");
     OSReport("RIVAL GHOST BATTLE");
