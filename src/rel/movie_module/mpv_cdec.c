@@ -46,28 +46,35 @@ u8 pad_0[0xC];
 s16 unk_C;
 s16 unk_E;
 };
-/* WARNING: compiler-diff device, not original code: opt_propagation off (20 diff lines without it) and opt_lifetimes off (12) for fn_12_7870 (CLAUDE.md: retail keeps addi 0x1344; add unfolded). */
-#pragma opt_propagation off
-#pragma opt_lifetimes off
-void fn_12_7870(u32 arg0, u32 arg1, struct fn_12_7870_Arg2 *arg2, struct fn_12_7870_Arg3 *arg3) {
-u8 *entry;
-s16 y;
-s8 a;
-s8 b;
-s32 a8;
-y = arg3->unk_E;
-arg1 <<= 1;
-entry = (u8 *)arg1 + 0x1344;
-entry = (u8 *)arg0 + (u32)entry;
-a = (s8)entry[0];
-b = (s8)entry[1];
-a8 = a << 3;
-arg2->unk_0 = (a8 * arg3->unk_C) + (b << 3);
-arg2->unk_4 = (a << 4) * y + (b << 4);
-}
+/* The block position of a macroblock. */
+typedef struct MacroblockPos {
+    s8 row;
+    s8 column;
+} MacroblockPos;
 
-#pragma opt_lifetimes reset
-#pragma opt_propagation reset
+typedef struct MacroblockTable {
+    u8 unk_0000[0x1344];
+    MacroblockPos positions[1];
+} MacroblockTable;
+
+/* Gives the offset of a macroblock in a chroma plane (8 lines) and in the luma plane (16 lines). */
+void fn_12_7870(MacroblockTable *movie, s32 index, struct fn_12_7870_Arg2 *offset, struct fn_12_7870_Arg3 *stride) {
+    MacroblockPos *position;
+    s16 column;
+    s32 chroma_line;
+    s16 luma_stride;
+    s16 chroma_stride;
+    s32 luma_line;
+
+    position = &movie->positions[index];
+    column = position->column;
+    chroma_stride = stride->unk_C;
+    luma_stride = stride->unk_E;
+    chroma_line = position->row * 8;
+    luma_line = chroma_line * 2;
+    offset->unk_0 = chroma_line * chroma_stride + column * 8;
+    offset->unk_4 = luma_line * luma_stride + column * 16;
+}
 
 /* --- rel/movie_module/fn_12_78C0.c --- */
 /* --- rel/movie_module/fn_12_78C0.c --- */
