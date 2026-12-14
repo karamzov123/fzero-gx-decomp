@@ -3697,7 +3697,7 @@ extern void fn_1_8E084(CarTestCar *, u32 *, s32);
 extern u32 fn_1_9D260(void);
 extern void fn_1_9D420(void *, s32);
 extern void fn_1_9D77C(u32, u32);
-extern f32 fn_1_9E14C(u32, u32, f32);
+extern f32 fn_1_9E14C(f32, u32, u32);
 extern f32 fn_1_9E170(u32, u32, void *, f32);
 extern f32 fn_1_9E194(f32, u32, void *);
 extern u32 fn_1_A1588(void *, u32);
@@ -5858,17 +5858,17 @@ void fn_1_18214(Entity *arg0, f32 *arg1, Stack *arg2, f32 t) {
         arg1[2] = arg1[2] * r;
     } else {
         if (v0->f3c != 0) {
-            a = fn_1_9E14C(v0->f18, v0->f3c, t);
+            a = fn_1_9E14C(t, v0->f18, v0->f3c);
         } else {
             a = arg0->sxv;
         }
         if (v0->f40 != 0) {
-            b = fn_1_9E14C(v0->f1c, v0->f40, t);
+            b = fn_1_9E14C(t, v0->f1c, v0->f40);
         } else {
             b = arg0->syv;
         }
         if (v0->f44 != 0) {
-            c = fn_1_9E14C(v0->f20, v0->f44, t);
+            c = fn_1_9E14C(t, v0->f20, v0->f44);
         } else {
             c = arg0->szv;
         }
@@ -5876,17 +5876,17 @@ void fn_1_18214(Entity *arg0, f32 *arg1, Stack *arg2, f32 t) {
             lbl_8006E0B4(arg1[0] * a, arg1[1] * b, arg1[2] * c);
         }
         if (v0->f30 != 0) {
-            b = fn_1_9E14C(v0->f0c, v0->f30, t);
+            b = fn_1_9E14C(t, v0->f0c, v0->f30);
         } else {
             b = arg0->rxv;
         }
         if (v0->f34 != 0) {
-            a = fn_1_9E14C(v0->f10, v0->f34, t);
+            a = fn_1_9E14C(t, v0->f10, v0->f34);
         } else {
             a = arg0->ryv;
         }
         if (v0->f38 != 0) {
-            c = fn_1_9E14C(v0->f14, v0->f38, t);
+            c = fn_1_9E14C(t, v0->f14, v0->f38);
         } else {
             c = arg0->rzv;
         }
@@ -5906,19 +5906,19 @@ void fn_1_18214(Entity *arg0, f32 *arg1, Stack *arg2, f32 t) {
             }
         }
         if (v0->f24 != 0) {
-            r = fn_1_9E14C(v0->f00, v0->f24, t);
+            r = fn_1_9E14C(t, v0->f00, v0->f24);
         } else {
             r = arg0->fx;
         }
         arg1[0] = arg1[0] * r;
         if (v0->f28 != 0) {
-            r = fn_1_9E14C(v0->f04, v0->f28, t);
+            r = fn_1_9E14C(t, v0->f04, v0->f28);
         } else {
             r = arg0->fy;
         }
         arg1[1] = arg1[1] * r;
         if (v0->f2c != 0) {
-            r = fn_1_9E14C(v0->f08, v0->f2c, t);
+            r = fn_1_9E14C(t, v0->f08, v0->f2c);
         } else {
             r = arg0->fz;
         }
@@ -5980,9 +5980,9 @@ void fn_1_18784(u32 arg0, Motion *a, Vec3 *b, void *c, f32 d)
     }
     if ((a->f00 & 0x400000) != 0) {
         cf = a->cfg;
-        scx = (cf->f3c != 0) ? fn_1_9E14C(cf->f18, cf->f3c, d) : a->f2c;
+        scx = (cf->f3c != 0) ? fn_1_9E14C(d, cf->f18, cf->f3c) : a->f2c;
         scx = 2.0f * scx;
-        s2 = (cf->f28 != 0) ? fn_1_9E14C(cf->f04, cf->f28, d) : a->f18;
+        s2 = (cf->f28 != 0) ? fn_1_9E14C(d, cf->f04, cf->f28) : a->f18;
 {
     f32 bx;
         bx = b->x;
@@ -6006,7 +6006,7 @@ void fn_1_18784(u32 arg0, Motion *a, Vec3 *b, void *c, f32 d)
         if ((a->f00 & 0x800000) != 0 && a->f0c == 1) {
             fn_1_18784_Cfg *c2 = ((Src *)a->f10)->cfg;
             p->d0 = b->x;
-            p->d1 = (c2->f28 != 0) ? fn_1_9E14C(c2->f04, c2->f28, d) : ((Src *)a->f10)->f18;
+            p->d1 = (c2->f28 != 0) ? fn_1_9E14C(d, c2->f04, c2->f28) : ((Src *)a->f10)->f18;
         } else if ((a->f00 & 0x200000) == 0) {
             p->d0 = (a->f00 & 0x400000) ? px : b->x;
             p->d1 = 1.0f;
@@ -7041,7 +7041,7 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
             } else {
                 place = p0.x;
             }
-            h = fn_1_9E14C(child->unk_1C, (u32)keys, first + ((0.5f + place) * span));
+            h = fn_1_9E14C(first + ((0.5f + place) * span), child->unk_1C, (u32)keys);
         } else {
             h = seg->unk_30;
         }
@@ -7456,7 +7456,7 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
         if (end < at) {
             h = keys[cfg->unk_1C - 1].unk_8 + (keys[cfg->unk_1C - 1].unk_C * (at - end));
         } else {
-            h = fn_1_9E14C(cfg->unk_1C, (u32)keys, at);
+            h = fn_1_9E14C(at, cfg->unk_1C, (u32)keys);
         }
     } else {
         h = wall->unk_30;
@@ -7953,7 +7953,7 @@ static inline int fn_1_1DCD8_finite(f32 x)
 static inline f32 fn_1_1DCD8_seg_fraction(Segment_1DCD8 *seg, f32 t)
 {
     SegSrc *src = seg->unk_10;
-    return src->unk_4->unk_28 != 0 ? fn_1_9E14C(src->unk_4->unk_4, src->unk_4->unk_28, t) : src->unk_18;
+    return src->unk_4->unk_28 != 0 ? fn_1_9E14C(t, src->unk_4->unk_4, src->unk_4->unk_28) : src->unk_18;
 }
 
 static inline int fn_1_1DCD8_allowed(CollCtx *ctx, Segment_1DCD8 *seg, s32 id, int side)
@@ -9675,7 +9675,7 @@ void fn_1_21F18(StcoliDrawEntity *entity, f32 *scale, f32 time) {
         owner = entity->owner;
         src = owner->src;
         if (src->curve != NULL) {
-            t = fn_1_9E14C(src->key, (u32)src->curve, time);
+            t = fn_1_9E14C(time, src->key, (u32)src->curve);
         } else {
             t = owner->value;
         }
@@ -9729,13 +9729,13 @@ void fn_1_2221C(fn_1_2221C_Obj *obj, Vec3 *scale, f32 t) {
 
     anim = obj->anim;
     if (anim->unk_3C != 0) {
-        value = fn_1_9E14C(anim->unk_18, (u32)anim->unk_3C, t);
+        value = fn_1_9E14C(t, anim->unk_18, (u32)anim->unk_3C);
     } else {
         value = obj->unk_2C;
     }
     width = PPC_FABS(value * (2.0f * scale->x));
     if (anim->unk_28 != 0) {
-        value = fn_1_9E14C(anim->unk_4, (u32)anim->unk_28, t);
+        value = fn_1_9E14C(t, anim->unk_4, (u32)anim->unk_28);
     } else {
         value = obj->unk_18;
     }

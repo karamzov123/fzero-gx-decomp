@@ -5075,7 +5075,6 @@ extern void fn_1_9CC6C(void *arg0, s32 arg1);
 extern u32 fn_1_9D260(void);
 extern void fn_1_9D360(void);
 extern void fn_1_9D77C(u32, u32);
-extern void fn_1_9E14C();
 extern void fn_1_9E170(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
 extern void fn_1_A0680(void);
 extern void fn_1_A0978(void);

@@ -447,7 +447,7 @@ extern void lbl_8006D758(void);
 extern void lbl_8006DB74(void *);
 extern void lbl_8006E0C8(void *);
 extern void fn_1_7E8F4(void);
-extern f32 fn_1_9E14C(void *, u32, f32);
+extern f32 fn_1_9E14C(f32, void *, u32);
 extern void lbl_8006D7DC(void *);
 extern u32 lbl_1_bss_38460[21];
 extern u8 lbl_1_bss_384B4;
@@ -1803,27 +1803,27 @@ void fn_1_7A6B4(void) {
             t /= 60.0f;
             if (anim->rot[0].count != 0) {
                 dst->unk_26 = dst->unk_20;
-                dst->unk_20 = 182.044449f * fn_1_9E14C(anim->rot[0].keys, anim->rot[0].count, t);
+                dst->unk_20 = 182.044449f * fn_1_9E14C(t, anim->rot[0].keys, anim->rot[0].count);
             }
             if (anim->rot[1].count != 0) {
                 dst->unk_28 = dst->unk_22;
-                dst->unk_22 = 182.044449f * fn_1_9E14C(anim->rot[1].keys, anim->rot[1].count, t);
+                dst->unk_22 = 182.044449f * fn_1_9E14C(t, anim->rot[1].keys, anim->rot[1].count);
             }
             if (anim->rot[2].count != 0) {
                 dst->unk_2A = dst->unk_24;
-                dst->unk_24 = 182.044449f * fn_1_9E14C(anim->rot[2].keys, anim->rot[2].count, t);
+                dst->unk_24 = 182.044449f * fn_1_9E14C(t, anim->rot[2].keys, anim->rot[2].count);
             }
             if (anim->pos[0].count != 0) {
                 dst->unk_14 = dst->unk_8 - src->base_x;
-                dst->unk_8 = fn_1_9E14C(anim->pos[0].keys, anim->pos[0].count, t);
+                dst->unk_8 = fn_1_9E14C(t, anim->pos[0].keys, anim->pos[0].count);
             }
             if (anim->pos[1].count != 0) {
                 dst->unk_18 = dst->unk_C - src->base_y;
-                dst->unk_C = fn_1_9E14C(anim->pos[1].keys, anim->pos[1].count, t);
+                dst->unk_C = fn_1_9E14C(t, anim->pos[1].keys, anim->pos[1].count);
             }
             if (anim->pos[2].count != 0) {
                 dst->unk_1C = dst->unk_10 - src->base_z;
-                dst->unk_10 = fn_1_9E14C(anim->pos[2].keys, anim->pos[2].count, t);
+                dst->unk_10 = fn_1_9E14C(t, anim->pos[2].keys, anim->pos[2].count);
             }
             lbl_8006D7DC(&dst->unk_8);
             mathutil_mtxA_rotate_z(dst->unk_24);
@@ -1940,11 +1940,11 @@ void fn_1_7AA50(f32 time) {
     t -= (len * fpscr_floor(t / len));
     t += lo;
     t /= 60.0f;
-    lbl_1_bss_6D758.unk_4 = fn_1_9E14C((void *)c[0].count, (s32)c[0].keys, t);
-    lbl_1_bss_6D758.unk_8 = fn_1_9E14C((void *)c[1].count, (s32)c[1].keys, t);
-    lbl_1_bss_6D758.unk_C = 255.0f * fn_1_9E14C((void *)c[2].count, (s32)c[2].keys, t);
-    lbl_1_bss_6D758.unk_D = 255.0f * fn_1_9E14C((void *)c[3].count, (s32)c[3].keys, t);
-    lbl_1_bss_6D758.unk_E = 255.0f * fn_1_9E14C((void *)c[4].count, (s32)c[4].keys, t);
+    lbl_1_bss_6D758.unk_4 = fn_1_9E14C(t, (void *)c[0].count, (s32)c[0].keys);
+    lbl_1_bss_6D758.unk_8 = fn_1_9E14C(t, (void *)c[1].count, (s32)c[1].keys);
+    lbl_1_bss_6D758.unk_C = 255.0f * fn_1_9E14C(t, (void *)c[2].count, (s32)c[2].keys);
+    lbl_1_bss_6D758.unk_D = 255.0f * fn_1_9E14C(t, (void *)c[3].count, (s32)c[3].keys);
+    lbl_1_bss_6D758.unk_E = 255.0f * fn_1_9E14C(t, (void *)c[4].count, (s32)c[4].keys);
 }
 
 
