@@ -604,7 +604,7 @@ void fn_10_23990(NameEntryLine *line) {
     diff = target_y - line->y;
     step = 0.2 * diff;
     if ((s32)step != 0) {
-        line->y = line->y + step;
+        line->y += step;
     } else {
         line->y += fn_10_2325C_sign(diff);
     }
@@ -617,7 +617,7 @@ void fn_10_23990(NameEntryLine *line) {
     diff = -line->offset_x;
     step = 0.2 * diff;
     if ((s32)step != 0) {
-        line->offset_x = line->offset_x + step;
+        line->offset_x += step;
     } else {
         line->offset_x += fn_10_2325C_sign(diff);
     }
@@ -627,7 +627,7 @@ void fn_10_23990(NameEntryLine *line) {
         offset = (mark - text) / 2 - (strlen(text) - 1) / 4;
         packet = lbl_1_rodata_26F8;
         packet.image = 0x8F0E;
-        packet.x = (f32)(line->offset_x + 320) + (f32)offset * line->scale;
+        packet.x = line->offset_x + 320 + offset * line->scale;
         if (PPC_ABS(offset) > 0) {
             sign = 1;
             if (offset < 0) {
@@ -919,14 +919,9 @@ static inline f32 name_entry_pulse_scale(u8 c) {
     return (0.5 + (f32)(10 - c) / 20.0);
 }
 void fn_10_24BD0(void) {
-
     FontDrawPacket packet;
     u8 buf[3];
     f32 pulse_scale;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f0_3;
-    f32 temp_f0_4;
     f32 cursor_scale;
     u32 char_index;
     u32 empty_index;
@@ -936,10 +931,9 @@ void fn_10_24BD0(void) {
     NameEntryPage *alphabet;
     fn_1_49410();
     {
-        u8 c = lbl_10_bss_55CD8->unk_3A;
         alphabet = (NameEntryPage *)lbl_10_bss_55CD8->unk_3C + lbl_10_bss_55CD8->unk_D;
-        if (c != 0) {
-            pulse_scale = name_entry_pulse_scale(c);
+        if (lbl_10_bss_55CD8->unk_3A != 0) {
+            pulse_scale = name_entry_pulse_scale(lbl_10_bss_55CD8->unk_3A);
             lbl_10_bss_55CD8->unk_3A--;
         } else {
             pulse_scale = 1.0f;
@@ -952,7 +946,7 @@ void fn_10_24BD0(void) {
             packet.y = (38.0f);
             packet.z = (0.5f);
             packet.flags = 0xA;
-            fn_1_4F734((FontDrawPacket *)&packet);
+            fn_1_4F734(&packet);
         }
         if (!FLAG_BIT(lbl_10_bss_55CD8->unk_0, 31)) {
 #if VERSION == VERSION_PAL
@@ -982,33 +976,33 @@ void fn_10_24BD0(void) {
         packet.x = (0.0f);
         packet.y = (68.0f);
         packet.z = (10.1999998f);
-        fn_1_4F734((FontDrawPacket *)&packet);
+        fn_1_4F734(&packet);
         packet.x = (320.0f);
         packet.flags |= 0x80000;
-        fn_1_4F734((FontDrawPacket *)&packet);
+        fn_1_4F734(&packet);
         packet = lbl_1_rodata_26F8;
         packet.image = 0x8F08;
         packet.x = (140.0f);
         packet.y = (98.0f);
         packet.z = (0.189999998f);
-        fn_1_4F734((FontDrawPacket *)&packet);
+        fn_1_4F734(&packet);
         packet.x = (320.0f);
         packet.flags |= 0x80000;
-        fn_1_4F734((FontDrawPacket *)&packet);
+        fn_1_4F734(&packet);
         packet = lbl_1_rodata_26F8;
         packet.image = 0x8F05;
         packet.x = (320.0f);
         packet.y = (178.0f);
         packet.z = (0.180000007f);
         packet.flags = 0xA;
-        fn_1_4F734((FontDrawPacket *)&packet);
+        fn_1_4F734(&packet);
         packet = lbl_1_rodata_26F8;
         packet.image = 0x8F06;
         packet.x = (320.0f);
         packet.y = (178.0f);
         packet.z = (0.170000002f);
         packet.flags = 0xA;
-        fn_1_4F734((FontDrawPacket *)&packet);
+        fn_1_4F734(&packet);
         packet = lbl_1_rodata_26F8;
         packet.image = 0x8F0B;
         empty_index = 0;
@@ -1017,7 +1011,7 @@ void fn_10_24BD0(void) {
         packet.z = (0.159999996f);
         do {
             packet.x = char_index;
-            fn_1_4F734((FontDrawPacket *)&packet);
+            fn_1_4F734(&packet);
             empty_index += 1;
             char_index += 0x38;
         } while (empty_index < 8);
@@ -1032,7 +1026,7 @@ void fn_10_24BD0(void) {
             packet.scale_y = pulse_scale;
             packet.scale_x = pulse_scale;
         }
-        fn_1_4F734((FontDrawPacket *)&packet);
+        fn_1_4F734(&packet);
         packet = lbl_1_rodata_26F8;
         packet.x = (320.0f);
         packet.z = (0.140000001f);
@@ -1042,29 +1036,25 @@ void fn_10_24BD0(void) {
         {
             u32 v = lbl_10_bss_55CD8->unk_14;
             struct NameEntryColor tab_color = {0, 0, 0, 0};
-                        tab_color.r = ((v * 0x10) & 0xF0);
-            tab_color.g = ((v * 0x10) & 0xF0);
-            tab_color.b = ((v * 0x10) & 0xF0);
+                        tab_color.r = (v * 0x10) & 0xF0;
+            tab_color.g = (v * 0x10) & 0xF0;
+            tab_color.b = (v * 0x10) & 0xF0;
             *(u32 *)&packet.color_add = *(u32 *)&tab_color;
-            temp_f0 = ((1.0) + v / (12.0));
-            packet.scale_y = temp_f0;
-            packet.scale_x = temp_f0;
+            packet.scale_x = packet.scale_y = 1.0 + v / 12.0;
         }
-        fn_1_4F734((FontDrawPacket *)&packet);
+        fn_1_4F734(&packet);
         packet.y = (250.0f);
         packet.image = 0x8F02;
         {
             u32 v = lbl_10_bss_55CD8->unk_15;
             struct NameEntryColor left_color = {0, 0, 0, 0};
-                        left_color.r = ((v * 0x10) & 0xF0);
-            left_color.g = ((v * 0x10) & 0xF0);
-            left_color.b = ((v * 0x10) & 0xF0);
+                        left_color.r = (v * 0x10) & 0xF0;
+            left_color.g = (v * 0x10) & 0xF0;
+            left_color.b = (v * 0x10) & 0xF0;
             *(u32 *)&packet.color_add = *(u32 *)&left_color;
-            temp_f0_2 = ((1.0) + v / (12.0));
-            packet.scale_y = temp_f0_2;
-            packet.scale_x = temp_f0_2;
+            packet.scale_x = packet.scale_y = 1.0 + v / 12.0;
         }
-        fn_1_4F734((FontDrawPacket *)&packet);
+        fn_1_4F734(&packet);
         packet = lbl_1_rodata_26F8;
         packet.y = (180.0f);
         packet.z = (0.140000001f);
@@ -1074,43 +1064,39 @@ void fn_10_24BD0(void) {
         {
             u32 v = lbl_10_bss_55CD8->unk_16;
             struct NameEntryColor right_color = {0, 0, 0, 0};
-                        right_color.r = ((v * 0x10) & 0xF0);
-            right_color.g = ((v * 0x10) & 0xF0);
-            right_color.b = ((v * 0x10) & 0xF0);
+                        right_color.r = (v * 0x10) & 0xF0;
+            right_color.g = (v * 0x10) & 0xF0;
+            right_color.b = (v * 0x10) & 0xF0;
             *(u32 *)&packet.color_add = *(u32 *)&right_color;
-            temp_f0_3 = ((1.0) + v / (12.0));
-            packet.scale_y = temp_f0_3;
-            packet.scale_x = temp_f0_3;
+            packet.scale_x = packet.scale_y = 1.0 + v / 12.0;
         }
-        fn_1_4F734((FontDrawPacket *)&packet);
+        fn_1_4F734(&packet);
         packet.x = (390.0f);
         packet.flags |= 0x80000;
         {
             u32 v = lbl_10_bss_55CD8->unk_17;
             struct NameEntryColor cursor_color = {0, 0, 0, 0};
-                        cursor_color.r = (u8)((v * 0x10) & 0xF0);
-            cursor_color.g = (u8)((v * 0x10) & 0xF0);
-            cursor_color.b = (u8)((v * 0x10) & 0xF0);
+                        cursor_color.r = (v * 0x10) & 0xF0;
+            cursor_color.g = (v * 0x10) & 0xF0;
+            cursor_color.b = (v * 0x10) & 0xF0;
             *(u32 *)&packet.color_add = *(u32 *)&cursor_color;
-            temp_f0_4 = ((1.0) + v / (12.0));
-            packet.scale_y = temp_f0_4;
-            packet.scale_x = temp_f0_4;
+            packet.scale_x = packet.scale_y = 1.0 + v / 12.0;
         }
-        fn_1_4F734((FontDrawPacket *)&packet);
+        fn_1_4F734(&packet);
         if (lbl_10_bss_55CD8->unk_E != 7 || lbl_10_bss_55CD8->unk_36 == 0) {
             packet = lbl_1_rodata_26F8;
             packet.y = (378.0f);
             packet.image = 0x8F09;
             packet.z = (0.129999995f);
-            cursor_scale = 1.1 + 0.25 * lbl_8006D188((s16)((lbl_801A66A0 << 8) & 0xFF00));
+            cursor_scale = 1.1 + 0.25 * lbl_8006D188((lbl_801A66A0 << 8) & 0xFF00);
             packet.flags = 0xA;
             packet.scale_y = cursor_scale;
             packet.scale_x = cursor_scale;
             text_index = lbl_10_bss_55CD8->unk_E;
             cursor_x = (text_index * 0x38) + 0x7C;
             while (text_index < 8) {
-                packet.x = (f32)cursor_x;
-                fn_1_4F734((FontDrawPacket *)&packet);
+                packet.x = cursor_x;
+                fn_1_4F734(&packet);
                 cursor_x += 0x38;
                 text_index += 1;
             }
@@ -1121,10 +1107,10 @@ void fn_10_24BD0(void) {
             packet.x = (lbl_10_bss_55CD8->unk_12);
             packet.y = (346.0f);
             packet.z = (0.119999997f);
-            fn_1_4F734((FontDrawPacket *)&packet);
+            fn_1_4F734(&packet);
             packet.image = 0x8F01;
             packet.y = (397.0f);
-            fn_1_4F734((FontDrawPacket *)&packet);
+            fn_1_4F734(&packet);
         }
         memset(buf, 0, 3);
         switch (lbl_10_bss_55CD8->unk_F) {
@@ -1157,7 +1143,7 @@ void fn_10_24BD0(void) {
         packet.x = (118.0f);
         packet.y = (118.0f);
         packet.z = (0.189999998f);
-        fn_1_4F734((FontDrawPacket *)&packet);
+        fn_1_4F734(&packet);
         fn_1_49410();
         fn_1_494DC(0x2A);
         fn_1_496FC((140.0f), (118.0f));
@@ -1219,15 +1205,13 @@ static inline void name_entry_add_letter(u8 index, const u8 *ch, MenuColor color
 
 /* Gives an empty name the default name and creates its letter objects. */
 static void name_entry_set_default_name(void) {
-    u8 *ptr;
     u32 i;
 
-    ptr = lbl_10_bss_55CD8->name;
-    if (*ptr == 0) {
+    if (lbl_10_bss_55CD8->name[0] == 0) {
         if (lbl_801A66B4 == 5) {
-            strcpy(ptr, "\203G\203t\203[\203\215");
+            strcpy(lbl_10_bss_55CD8->name, "\203G\203t\203[\203\215");
         } else {
-            strcpy(ptr, "\202e\201|\202y\202d\202q\202n");
+            strcpy(lbl_10_bss_55CD8->name, "\202e\201|\202y\202d\202q\202n");
         }
         {
             MenuColor color = {0x00, 0xFF, 0xFF, 0x00};
