@@ -1089,13 +1089,6 @@ void fn_1_14BFB8(void) {
 /* fzgx:end fn_1_14BFB8 */
 
 /* fzgx:begin fn_1_14BFD8 */
-/* One word of a port's pad record; the records are five words apart.
- * REVIEW NOTE: inferred helper. Retail works the address out before it reads the repeat word, apart from the
- * other reads of the record, and reads only the pressed word through it. */
-static inline void pad_word(GamePadWord *words, s32 port, GamePadWord **out) {
-    *out = &words[port * 5];
-}
-
 void fn_1_14BFD8(s16 port, u8 *sel, s32 arg2) {
     s32 right;
     s32 left;
@@ -1111,7 +1104,10 @@ void fn_1_14BFD8(s16 port, u8 *sel, s32 arg2) {
     GamePadWord *pressed;
 
     blocked = PAD_BIT(lbl_1_bss_9F8[port].held.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[port].held.analog, 3) || PAD_BIT(lbl_1_bss_9F8[port].held.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[port].held.analog, 2);
-    pad_word(&lbl_1_bss_9F8[0].pressed, port, &pressed);
+    /* WARNING: compiler-diff device, not original code: 18 rows without it. Read as an array of pads that
+     * starts at the first pad's pressed word, the pointer is worked out before the repeat word is read, as in
+     * retail. */
+    pressed = &((GamePad *)&lbl_1_bss_9F8[0].pressed)[port].held;
     left = (PAD_BIT(lbl_1_bss_9F8[port].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[port].repeat.analog, 0)) && !blocked;
     right = (PAD_BIT(lbl_1_bss_9F8[port].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[port].repeat.analog, 1)) && !blocked;
     confirm = PAD_BIT(pressed->buttons, 10);
