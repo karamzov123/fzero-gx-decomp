@@ -353,7 +353,7 @@ int fn_12_38340(MwsPlayer *player, MwsCreateParams *params, void **buffers) {
 static int mwsfcre_MallocFrmTbl(MwsPlayer *player, const MwsCreateParams *params, void **frame_buffers) {
     int result = 0;
     int frame_count = params->frame_count;
-    int frame_size;
+    long frame_size;
     int index;
     int width;
     int height;
@@ -383,9 +383,6 @@ static void *mwsfcre_MallocX(MwsPlayer *player, int size) {
     return mwsfcre_Malloc(player, size);
 }
 
-/* WARNING: compiler-diff device, not original code: three words of the second frame-size sum are in another
- * order without it (70 spellings of the sum and of the helpers tried). */
-#pragma opt_dead_assignments off
 /* mwsfcre_CreateSfd */
 SfdHandle *fn_12_3763C(MwsPlayer *player, MwsCreateParams *params) {
     int frame_height;
@@ -569,7 +566,6 @@ SfdHandle *fn_12_3763C(MwsPlayer *player, MwsCreateParams *params) {
     return sfd;
 }
 
-#pragma opt_dead_assignments reset
 
 /* Not in the retail code. */
 void mwPlyAttachPicUsrBuf(MwsPlayer *player, MwsPictureUserConfig *config) {

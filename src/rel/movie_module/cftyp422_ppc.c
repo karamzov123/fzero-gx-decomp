@@ -1,7 +1,6 @@
 #include "types.h"
 #include "sofdec/cft_y84c44_ppc.h"
 #include "sofdec/cft_yuyv_ppc.h"
-#pragma section RX ".fzgxpool"
 /* --- rel/movie_module/fn_12_3B65C.c --- */
 struct fn_12_3B65C_Arg0 {
     f32 unk_0;
@@ -189,22 +188,6 @@ void fn_12_3B65C(struct fn_12_3B65C_Arg0 *arg0) {
 
 /* --- rel/movie_module/fn_12_3BEF0.c --- */
 const char fzgx_pool_head[0x34] = "\nCRI CFT/GC Ver.1.29 Build:May  9 2003 15:17:25\n";
-
-/* Literal-pool primer: fixes retail's first-use order of the TU's pooled constants.
- * Volatile stores preserve every literal in the pool rather than eliminating overwritten values. */
-__declspec(section ".fzgxpool") void fzgx_pool_primer(volatile f32 *p, s32 n) { /* volatile: retain literal-pool primer stores. */
-    p[0] = 0.5f;
-    p[0] = 2.017f;
-    p[0] = -0.392f;
-    p[0] = 0.0f;
-    p[0] = -0.813f;
-    p[0] = 1.596f;
-    p[0] = 1.164f;
-    p[0] = 127.0f;
-    p[0] = 278.696f;
-    p[0] = 255.0f;
-    p[0] = (f32)n;
-}
 
 /* YCbCr -> RGB conversion tables (Y, Cb, Cr) plus an alpha ramp in column 0. */
 void fn_12_3BEF0(s32 mode, s32 lo, s32 hi, f32 *tbl) {

@@ -15,6 +15,9 @@ f32 lbl_12_bss_1D880[256];
 f32 lbl_12_bss_1DC80[256];
 u32 lbl_12_bss_1E080;
 
+/* WARNING: compiler-diff device, not original code: this copy of the version string, the literal-pool primer
+ * and fzgx_bss_layout give the function retail's .rodata and .bss offsets and the link drops them; without
+ * one of them fn_12_3D624 differs in 6, 30 and 6 words. */
 const char fzgx_pool_head[0x34] = "\nCRI CFT/GC Ver.1.29 Build:May  9 2003 15:17:25\n";
 
 /* Literal-pool primer: fixes retail's first-use order of the TU's pooled constants.

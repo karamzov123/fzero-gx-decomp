@@ -110,6 +110,8 @@ CFTConvTable lbl_12_bss_1E2DC;
 #define cft_conv_u_itbl lbl_12_bss_1E1DC
 #define cft_conv_y_itbl lbl_12_bss_1E2DC
 
+/* WARNING: compiler-diff device, not original code: a function that the link drops, which fixes the order of
+ * the .bss objects; without it fn_12_3D740 and fn_12_3D968 differ in 22 and 11 words. */
 #pragma section code_type ".fzgxpool"
 static void fzgx_bss_layout(void) {
     volatile u8 s; /* fzgx-allow: S2 BSS primer ordering */
