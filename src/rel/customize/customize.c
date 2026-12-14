@@ -29,6 +29,9 @@
 #define CUSTOMIZE_CONFIRM_SCALE fn_1_4954C(0.08f);
 #endif
 
+#define WRAP(v, lo, hi) ((v) > (hi) ? (lo) : ((v) < (lo) ? (hi) : (v)))
+#define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
+
 /* ---- other TUs (prototypes from their definitions) ---- */
 void fn_3_1308C(u32 *, void *, void *); /* rel/customize/emblem.c */
 void fn_3_11F60(void *, void *); /* rel/customize/emb_paste_editor.c */
@@ -66,7 +69,7 @@ s16 fn_1_14F118(s16, s16); /* rel/main_rel/sel_static_disp_c.c */
 s32 fn_1_F809C(s16); /* rel/main_rel/spline_d.c */
 s16 fn_1_14F090(s16, s16); /* rel/main_rel/sel_static_disp_c.c */
 s16 fn_1_14F01C(s16); /* rel/main_rel/sel_static_disp_c.c */
-u32 fn_1_151BE8(s16, s16); /* rel/main_rel/bg_aur_b.c */
+u32 fn_1_151BE8(s16, s32); /* rel/main_rel/bg_aur_b.c (defined with an s16 column) */
 s32 fn_1_8D690(s16); /* rel/main_rel/car.c */
 void fn_80008BEC(void *, int, u32); /* dol/render/render_util.c */
 void * fn_1_435C(void *); /* rel/main_rel/_prolog_b.c */
@@ -433,7 +436,8 @@ extern s16 lbl_3_bss_7EBB0[41];
 extern s16 lbl_3_bss_7EC02;
 extern u32 lbl_3_bss_7EC04;
 extern s16 lbl_3_bss_7EC08;
-/* WARNING: compiler-diff device, not original code: retail .bss 0x14 and 0x7EC0C..0x7ED58 are never accessed */
+/* WARNING: compiler-diff device, not original code: retail .bss 0x14 and 0x7EC0C..0x7ED58 are never accessed.
+   Cost: without the word every later .bss object moves by 4; the tail only gives .bss its size (332 bytes). */
 extern s32 customize_bss_unused_14;
 extern u8 customize_bss_tail[0x14C];
 
@@ -809,7 +813,8 @@ s32 lbl_3_data_11D8 = -1;
 
 /* WARNING: compiler-diff device, not original code: literal-pool primer. Retail .rodata 0x0..0x27 holds
    literals nothing in this TU loads in that order (profile.c's pool starts with the same run): the original
-   most likely defined a shared static helper here that mwld stripped. */
+   most likely defined a shared static helper here that mwld stripped. Cost: .rodata is 24 bytes short without it
+   and 22 functions address their literals elsewhere. */
 static const u32 customize_rodata_0_pad[1] = { 0 };
 static void customize_layout_rodata_0(volatile f32 *o, volatile f64 *d, volatile u32 *w) { /* fzgx-allow: S2 layout stub sink */
     w[0] = customize_rodata_0_pad[0];
@@ -897,23 +902,16 @@ u8 customize_bss_tail[0x14C];
 /* the first owned part of each category */
 static void customize_default_parts(CustomizePanel *bss20) {
     s16 i;
-    s32 j;
+    s16 j;
 
     for (i = 0; i < 3; i++) {
         bss20->variants[i] = 0;
         bss20->parts[i].id = fn_1_14F090(i, bss20->variants[i]);
         while (fn_1_F809C(bss20->parts[i].id) == 0) {
-            s32 val;
-
-            if ((val = bss20->variants[i] + 1) > fn_1_14F01C(i) - 1) {
-                val = 0;
-            } else if (val < 0) {
-                val = fn_1_14F01C(i) - 1;
-            }
-            bss20->variants[i] = val;
+            bss20->variants[i] = WRAP(bss20->variants[i] + 1, 0, fn_1_14F01C(i) - 1);
             bss20->parts[i].id = fn_1_14F090(i, bss20->variants[i]);
         }
-        for (j = 0; (s16)j < 1; j++) {
+        for (j = 0; j < 1; j++) {
             bss20->parts[i].object[j] = fn_1_151BE8(bss20->parts[i].id, j);
         }
     }
@@ -2127,8 +2125,6 @@ void fn_3_3AE8(s16 arg0, MenuEntry *arg1, s16 arg2) {
         if (arg1 != NULL) {
             s16 player = lbl_3_bss_F0.controller;
             s16 d = 0;
-            s32 sel;
-            s32 max;
             if (PAD_BIT(lbl_1_bss_9F8[player].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[player].repeat.analog, 0) ||
                 PAD_BIT(lbl_1_bss_9F8[player].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[player].repeat.analog, 3)) {
                 d = -1;
@@ -2137,14 +2133,7 @@ void fn_3_3AE8(s16 arg0, MenuEntry *arg1, s16 arg2) {
                 PAD_BIT(lbl_1_bss_9F8[player].repeat.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[player].repeat.analog, 2)) {
                 d++;
             }
-            max = arg0;
-            sel = lbl_1_bss_970.unk_4 + d;
-            if (sel > max) {
-                sel = 0;
-            } else if (sel < 0) {
-                sel = max;
-            }
-            lbl_1_bss_970.unk_4 = sel;
+            lbl_1_bss_970.unk_4 = WRAP(lbl_1_bss_970.unk_4 + d, 0, arg0);
         }
         if (PAD_BIT(lbl_1_bss_9F8[idx].pressed.buttons, 8)) {
             lbl_3_bss_2C580 = arg1[lbl_1_bss_970.unk_4].unk_2;
@@ -2232,13 +2221,11 @@ static inline void menu_select(void) {
     s16 err;
     s16 d;
     s16 idx;
-    s32 val;
 
     err = 0;
     idx = lbl_3_bss_F0.controller;
     d = menu_step(idx);
-    val = lbl_3_bss_F0.unk_4 + d;
-    lbl_3_bss_F0.unk_4 = val > 2 ? 0 : val < 0 ? 2 : val;
+    lbl_3_bss_F0.unk_4 = WRAP(lbl_3_bss_F0.unk_4 + d, 0, 2);
     if (PAD_BIT(lbl_1_bss_9F8[idx].pressed.buttons, 8)) {
         err = 1;
         fn_1_A2D84(0xA9010100);
@@ -2683,31 +2670,17 @@ void fn_3_4F08(void) {
 
 /* ==== fn_3_5070 ==== */
 
-/* value + delta clamped to [lo, hi]; the sum is formed inside so the operand
- * temporaries are created in retail's order (value load before the delta). */
-static inline s32 stepMenuValue(s32 value, s32 delta, s16 lo, s16 hi) {
-    s32 sum = value + delta;
-    return sum < lo ? lo : (sum > hi ? hi : sum);
-}
-
 s16 fn_3_5070(void) {
-    s16 v;
     s16 player = lbl_3_bss_F0.controller;
     s16 dir;
     s16 lo;
     s16 hi;
     s16 result = 0;
-    s16 prev;
+    s16 prev = -1;
     s16 old;
-    s32 n;
-    s16 state;
-    prev = -1;
+    lbl_3_bss_18 = lbl_3_bss_18 + 1 < 10 ? lbl_3_bss_18 + 1 : 10;
 
-    n = lbl_3_bss_18 + 1;
-    lbl_3_bss_18 = (n < 10) ? n : 10;
-
-    state = lbl_3_bss_F0.unk_C;
-    switch (state) {
+    switch (lbl_3_bss_F0.unk_C) {
     case 0:
         dir = 0;
         if (PAD_BIT(lbl_1_bss_9F8[player].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[player].repeat.analog, 0)) {
@@ -2719,7 +2692,7 @@ s16 fn_3_5070(void) {
         if (dir != 0) {
             fn_1_A2D84(0xA9010000);
             prev = lbl_3_bss_F0.index;
-            lbl_3_bss_F0.index = ((lbl_3_bss_F0.index + dir) > 3) ? 0 : (((lbl_3_bss_F0.index + dir) < 0) ? 3 : (lbl_3_bss_F0.index + dir));
+            lbl_3_bss_F0.index = WRAP(lbl_3_bss_F0.index + dir, 0, 3);
         }
         fn_3_0(lbl_3_bss_F0.index, 1);
         if (prev != -1) {
@@ -2758,13 +2731,7 @@ s16 fn_3_5070(void) {
                 lo = 2;
             }
         }
-        v = lbl_3_bss_F0.choice[state];
-        if (v < lo) {
-            v = lo;
-        } else if (v > hi) {
-            v = hi;
-        }
-        lbl_3_bss_F0.choice[state] = v;
+        lbl_3_bss_F0.choice[lbl_3_bss_F0.unk_C] = CLAMP(lbl_3_bss_F0.choice[lbl_3_bss_F0.unk_C], lo, hi);
         old = lbl_3_bss_F0.choice[lbl_3_bss_F0.unk_C];
         dir = 0;
         if (PAD_BIT(lbl_1_bss_9F8[player].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[player].repeat.analog, 0)) {
@@ -2773,7 +2740,7 @@ s16 fn_3_5070(void) {
         if (PAD_BIT(lbl_1_bss_9F8[player].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[player].repeat.analog, 1)) {
             dir++;
         }
-        lbl_3_bss_F0.choice[lbl_3_bss_F0.unk_C] = stepMenuValue(lbl_3_bss_F0.choice[lbl_3_bss_F0.unk_C], dir, lo, hi);
+        lbl_3_bss_F0.choice[lbl_3_bss_F0.unk_C] = CLAMP(lbl_3_bss_F0.choice[lbl_3_bss_F0.unk_C] + dir, lo, hi);
         if (old != lbl_3_bss_F0.choice[lbl_3_bss_F0.unk_C]) {
             fn_1_A2D84(0xA9010000);
         }
@@ -3121,7 +3088,6 @@ static inline void shop_input(void) {
     s16 horiz;
     s16 vert;
     s32 port;
-    s32 next;
 
     horiz = 0;
     vert = 0;
@@ -3136,8 +3102,7 @@ static inline void shop_input(void) {
         fn_1_A2D84(0xA9010000);
         lbl_801A66A8 = 0;
     }
-    next = lbl_3_bss_20844 + vert;
-    lbl_3_bss_20844 = next > 2 ? 0 : (next < 0 ? 2 : next);
+    lbl_3_bss_20844 = WRAP(lbl_3_bss_20844 + vert, 0, 2);
 
     if (PAD_BIT(lbl_1_bss_9F8[port].pressed.buttons, 9)) {
         horiz = -1;
@@ -3213,7 +3178,7 @@ void fn_3_6540(void) {
 
 /* WARNING: compiler-diff device, not original code: literal primer. Retail keeps the strings
    (.data 0x18C4..0x18E3) and literals (.rodata 0x254..0x25F) of a function mwld stripped here,
-   apparently a pilot-face loader; its body is unknown. */
+   apparently a pilot-face loader; its body is unknown. Cost: .data is 32 and .rodata 16 bytes short without it. */
 static void customize_layout_rodata_face(volatile f32 *o, const char *volatile *s, volatile GXColor *c) { /* fzgx-allow: S2 layout stub sink */
     GXColor white = {255, 255, 255, 255};
     s[0] = "chara";
@@ -3368,7 +3333,6 @@ void fn_3_680C(void) {
 s16 fn_3_6AC4(void) {
     s16 old;
     s16 lo;
-    s32 d;
     s16 id;
     s16 delta;
     s16 hi;
@@ -3384,36 +3348,23 @@ s16 fn_3_6AC4(void) {
         delta++;
     }
 
-    d = delta;
     old = lbl_3_bss_20.index;
-    {
-        s32 cur;
+    lbl_3_bss_20.index = CLAMP(lbl_3_bss_20.index + delta, 0, lbl_3_bss_7E23C - 1);
+    if (old != lbl_3_bss_20.index && lbl_3_bss_7E23C > 0) {
+        CustomizeCourse *course = &lbl_3_bss_7E084[old];
 
-        cur = old;
-        cur += d;
-        if (cur < 0) {
-            cur = 0;
-        } else if (cur > lbl_3_bss_7E23C - 1) {
-            cur = lbl_3_bss_7E23C - 1;
+        if (course->unk_2 == 1) {
+            fn_1_7B4C0();
         }
-        lbl_3_bss_20.index = cur;
-
-        if (old != (s16)cur && lbl_3_bss_7E23C > 0) {
-            CustomizeCourse *course = &lbl_3_bss_7E084[old];
-
-            if (course->unk_2 == 1) {
-                fn_1_7B4C0();
-            }
-            if (lbl_3_bss_7E084[lbl_3_bss_20.index].unk_2 == 1) {
-                fn_1_7B2E8(lbl_3_bss_7E084[lbl_3_bss_20.index].unk_6);
-            }
-            fn_1_A2D84(0xA9010000);
-            lbl_801A66A8 = 0;
-            fn_3_7A08(&lo, &hi, 5);
-            if (lbl_3_bss_20.index < lo || lbl_3_bss_20.index > hi) {
-                fn_3_BD00(delta, 0, d * 10, 0x08000001);
-                lbl_3_bss_20.scroll -= delta;
-            }
+        if (lbl_3_bss_7E084[lbl_3_bss_20.index].unk_2 == 1) {
+            fn_1_7B2E8(lbl_3_bss_7E084[lbl_3_bss_20.index].unk_6);
+        }
+        fn_1_A2D84(0xA9010000);
+        lbl_801A66A8 = 0;
+        fn_3_7A08(&lo, &hi, 5);
+        if (lbl_3_bss_20.index < lo || lbl_3_bss_20.index > hi) {
+            fn_3_BD00(delta, 0, delta * 10, 0x08000001);
+            lbl_3_bss_20.scroll -= delta;
         }
     }
     if (PAD_BIT(lbl_1_bss_9F8[port].pressed.buttons, 8) && lbl_3_bss_7E23C > 0) {
@@ -3577,12 +3528,8 @@ void fn_3_7038(void) {
 
 /* one frame of the parts shop (the lbl_3_bss_7E6F0 list), like fn_3_6AC4. -1 when B is held */
 s16 fn_3_7360(void) {
-    s32 cur;
-    s32 max;
     s16 old;
-    CustomizePanel *panel;
     s16 lo;
-    s32 d;
     s16 id;
     s16 delta;
     s16 hi;
@@ -3598,35 +3545,23 @@ s16 fn_3_7360(void) {
         delta++;
     }
 
-    d = delta;
-    panel = &lbl_3_bss_20;
-    old = panel->index;
-    cur = old;
-    cur += d;
-    if (cur < 0) {
-        cur = 0;
-    } else {
-        max = lbl_3_bss_7EBA0 - 1;
-        if (cur > max) {
-            cur = max;
-        }
-    }
-    panel->index = cur;
+    old = lbl_3_bss_20.index;
+    lbl_3_bss_20.index = CLAMP(lbl_3_bss_20.index + delta, 0, lbl_3_bss_7EBA0 - 1);
     lbl_3_bss_18 = (lbl_3_bss_18 + 1 < 10) ? lbl_3_bss_18 + 1 : 10;
-    if (old != panel->index) {
+    if (old != lbl_3_bss_20.index) {
         lbl_3_bss_18 = 0;
         fn_1_A2D84(0xA9010000);
         lbl_801A66A8 = 0;
-        if (old != panel->index) {
+        if (old != lbl_3_bss_20.index) {
             fn_3_7A08(&lo, &hi, 6);
-            if (panel->index < lo || panel->index > hi) {
-                fn_3_BD00(delta, 0, d * 10, 0x08000001);
+            if (lbl_3_bss_20.index < lo || lbl_3_bss_20.index > hi) {
+                fn_3_BD00(delta, 0, delta * 10, 0x08000001);
                 lbl_3_bss_20.scroll -= delta;
             }
         }
     }
     if (PAD_BIT(lbl_1_bss_9F8[port].pressed.buttons, 8)) {
-        CustomizeItem *entry = &lbl_3_bss_7E6F0[panel->index];
+        CustomizeItem *entry = &lbl_3_bss_7E6F0[lbl_3_bss_20.index];
 
         id = entry->unk_0;
         cost = entry->unk_A;
@@ -3892,24 +3827,31 @@ static void customize_clear_paint(void) {
 
 /* ==== fn_3_7E5C ==== */
 
-/* the position of the selected part in its category's list */
-static inline s16 find_part(void) {
+/* puts the cursor on the selected part of the current category and scrolls it into view (AX 0x90005F70) */
+static inline void select_part(s16 rows) {
     s16 i;
+    s16 lo;
+    s16 hi;
 
     for (i = 0; i < lbl_3_bss_20.choices[lbl_3_bss_20.category].count; i++) {
         if (lbl_3_bss_20.choices[lbl_3_bss_20.category].items[i] == lbl_3_bss_20.parts[lbl_3_bss_20.category].id) {
             break;
         }
     }
-    return i;
+    lbl_3_bss_20.index = i;
+    lbl_3_bss_20.scroll = 0;
+    for (i = 0; i < lbl_3_bss_20.index; i++) {
+        fn_3_7A08(&lo, &hi, rows);
+        if (lbl_3_bss_20.index > hi) {
+            lbl_3_bss_20.scroll--;
+        }
+    }
 }
 
 void fn_3_7E5C(void) {
     s16 i;
-    s32 j;
+    s16 j;
     s16 n;
-    s32 count;
-    s16 k;
 
     lbl_3_bss_1A = 0;
     lbl_3_bss_1B = 0;
@@ -3932,7 +3874,7 @@ void fn_3_7E5C(void) {
         fn_3_78C8(0);
         if (!(lbl_3_bss_140[lbl_3_bss_F0.index].flags & 0x40000000)) {
             for (i = 0; i < 3; i++) {
-                for (j = 0; (s16)j < 1; j++) {
+                for (j = 0; j < 1; j++) {
                     u32 v = fn_1_151BE8(lbl_3_bss_20.parts[i].id, j);
 
                     lbl_3_bss_20.parts[i].object[j] = v;
@@ -3945,14 +3887,7 @@ void fn_3_7E5C(void) {
     lbl_3_bss_120 = -1;
     lbl_3_bss_140[lbl_3_bss_F0.index].unk_5 = lbl_3_bss_F0.index + 0x29;
     lbl_3_bss_140[lbl_3_bss_F0.index].unk_8 = 3;
-    lbl_3_bss_20.index = find_part();
-    lbl_3_bss_20.scroll = 0;
-    for (i = 0; i < (count = lbl_3_bss_20.index); i++) {
-        if (count > (s16)((s16)-lbl_3_bss_20.scroll + 5)) {
-            lbl_3_bss_20.scroll--;
-        }
-    }
-
+    select_part(6);
     lbl_3_bss_140[lbl_3_bss_F0.index].flags |= 0x80000000;
     lbl_3_bss_140[lbl_3_bss_F0.index].flags |= 0x40000000;
     n = 0;
@@ -3981,119 +3916,114 @@ s32 fn_3_837C(s16 index) {
 
 /* ==== fn_3_83CC ==== */
 
-s16 fn_3_83CC(void)
-{
-    s16 result;
-    s16 controller;
-    s16 slot;
-    s16 step;
-    s16 newIndex;
-    s16 oldIndex;
-    s16 tabStep;
+/* one frame of the parts page: the analog shoulders change the category, up and down the part of it, left and right
+ * the machine. F-Zero AX (GFZJ8P Rev C, customize module, 0x90006624) has the same function: the counters and their
+ * reuse, the wrap and clamp macros and the calls follow it. Its scrolling is a function of its own there (0x90005F70),
+ * select_part here, and the machine list and the results 11 to 13 are GX's own. */
+s16 fn_3_83CC(void) {
     s16 i;
-    s32 j;
+    s16 controller;
+    s16 step;
+    s16 j;
+    s16 tabStep;
+    s16 result;
+    s16 slot;
+    s16 old;
+    s16 lo;
+    s16 hi;
 
-    result = 0;
     controller = lbl_3_bss_F0.controller;
-    tabStep = 0;
     slot = lbl_3_bss_F0.index;
+    result = 0;
+    tabStep = 0;
     step = 0;
 
-    if (PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 8))
+    if (PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 8)) {
         tabStep = -1;
-    if (PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 9))
+    }
+    if (PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 9)) {
         tabStep++;
-    if (tabStep) {
-        s32 category;
+    }
+    if (tabStep != 0) {
         lbl_801A66A8 = 0;
         fn_1_A2D84(0xA9010000);
-        category = lbl_3_bss_20.category + tabStep;
-        lbl_3_bss_20.category = category > 3 ? 0 : category < 0 ? 3 : category;
+        lbl_3_bss_20.category = WRAP(lbl_3_bss_20.category + tabStep, 0, 3);
     }
-    /* Observe the current UI mode separately from the following list scan. */
+
     if (lbl_3_bss_20.category != 3) {
-        s32 next;
-        if (PAD_BIT(lbl_1_bss_9F8[controller].repeat.buttons, 3) ||
-            PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 3))
+        if (PAD_BIT(lbl_1_bss_9F8[controller].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 3)) {
             step = -1;
-        if (PAD_BIT(lbl_1_bss_9F8[controller].repeat.buttons, 2) ||
-            PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 2))
-            step++;
-        for (oldIndex = 0; oldIndex < lbl_3_bss_20.choices[lbl_3_bss_20.category].count; oldIndex++) {
-            if (lbl_3_bss_20.choices[lbl_3_bss_20.category].items[oldIndex] ==
-                lbl_3_bss_20.parts[lbl_3_bss_20.category].id)
-                break;
         }
-        next = oldIndex + step;
-        if (next < 0)
-            next = 0;
-        else if (next > lbl_3_bss_20.choices[lbl_3_bss_20.category].count - 1)
-            next = lbl_3_bss_20.choices[lbl_3_bss_20.category].count - 1;
-        newIndex = next;
-        lbl_3_bss_20.parts[lbl_3_bss_20.category].id =
-            lbl_3_bss_20.choices[lbl_3_bss_20.category].items[newIndex];
+        if (PAD_BIT(lbl_1_bss_9F8[controller].repeat.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 2)) {
+            step++;
+        }
+
+        for (i = 0; i < lbl_3_bss_20.choices[lbl_3_bss_20.category].count; i++) {
+            if (lbl_3_bss_20.choices[lbl_3_bss_20.category].items[i] == lbl_3_bss_20.parts[lbl_3_bss_20.category].id) {
+                break;
+            }
+        }
+        old = i;
+        i = CLAMP(i + step, 0, lbl_3_bss_20.choices[lbl_3_bss_20.category].count - 1);
+        lbl_3_bss_20.parts[lbl_3_bss_20.category].id = lbl_3_bss_20.choices[lbl_3_bss_20.category].items[i];
         lbl_3_bss_20.variants[lbl_3_bss_20.category] =
             fn_1_14F118(lbl_3_bss_20.parts[lbl_3_bss_20.category].id, lbl_3_bss_20.category);
+
         lbl_3_bss_18 = lbl_3_bss_18 + 1 < 10 ? lbl_3_bss_18 + 1 : 10;
-        if (oldIndex != newIndex || tabStep) {
+        if (old != i || tabStep != 0) {
             lbl_3_bss_18 = 0;
             fn_1_A2D84(0xA9010000);
             lbl_801A66A8 = 0;
-            if (tabStep) {
-                s32 count;
-                lbl_3_bss_20.index = find_part();
-                for (lbl_3_bss_20.scroll = i = 0;
-                     i < (count = lbl_3_bss_20.index); i++) {
-                    if (count > (s16)((s16)-lbl_3_bss_20.scroll + 5))
-                        lbl_3_bss_20.scroll--;
-                }
+            if (tabStep != 0) {
+                select_part(6);
             }
-            if (oldIndex != newIndex) {
-                s16 selected;
-                s16 top;
-                s16 bottom;
-                for (selected = 0; selected < lbl_3_bss_20.choices[lbl_3_bss_20.category].count; selected++) {
-                    if (lbl_3_bss_20.choices[lbl_3_bss_20.category].items[selected] ==
-                        lbl_3_bss_20.parts[lbl_3_bss_20.category].id)
+            if (old != i) {
+                for (j = 0; j < lbl_3_bss_20.choices[lbl_3_bss_20.category].count; j++) {
+                    if (lbl_3_bss_20.choices[lbl_3_bss_20.category].items[j] == lbl_3_bss_20.parts[lbl_3_bss_20.category].id) {
                         break;
+                    }
                 }
-                lbl_3_bss_20.index = selected;
-                fn_3_7A08(&top, &bottom, 6);
-                if (lbl_3_bss_20.index < top || lbl_3_bss_20.index > bottom) {
-                    fn_3_BD00(step, 0, (s32)(s16)(step * 10), 0x08000001);
+                lbl_3_bss_20.index = j;
+                fn_3_7A08(&lo, &hi, 6);
+                if (lbl_3_bss_20.index < lo || lbl_3_bss_20.index > hi) {
+                    fn_3_BD00(step, 0, step * 10, 0x08000001);
                     lbl_3_bss_20.scroll -= step;
                 }
             }
         }
+
         for (i = 0; i < 3; i++) {
-            for (j = 0; (s16)j < 1; j++)
+            for (j = 0; j < 1; j++) {
                 lbl_3_bss_20.parts[i].object[j] = fn_1_151BE8(lbl_3_bss_20.parts[i].id, j);
+            }
         }
         if ((lbl_3_bss_243C0.flags & 0x80000000) && (lbl_3_bss_243C0.flags & 0x40000000)) {
             for (i = 0; i < 3; i++) {
-                if (lbl_3_bss_243C0.parts[i].id == lbl_3_bss_20.parts[i].id)
-                    fn_80008BA8(lbl_3_bss_20.parts[i].object,
-                        lbl_3_bss_243C0.parts[i].object, 4);
+                if (lbl_3_bss_243C0.parts[i].id == lbl_3_bss_20.parts[i].id) {
+                    fn_80008BA8(lbl_3_bss_20.parts[i].object, lbl_3_bss_243C0.parts[i].object, sizeof(lbl_3_bss_20.parts[i].object));
+                }
             }
         }
     } else {
         s16 selected;
-        if (tabStep) {
+
+        if (tabStep != 0) {
             fn_3_BD00(1, 0, 10, 0x01000000);
             return 0;
         }
-        if (PAD_BIT(lbl_1_bss_9F8[controller].repeat.buttons, 0) ||
-            PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 0))
+        if (PAD_BIT(lbl_1_bss_9F8[controller].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 0)) {
             step = -1;
-        if (PAD_BIT(lbl_1_bss_9F8[controller].repeat.buttons, 1) ||
-            PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 1))
+        }
+        if (PAD_BIT(lbl_1_bss_9F8[controller].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 1)) {
             step++;
-        if (step) {
+        }
+        if (step != 0) {
             fn_1_A2D84(0xA9010000);
-            if (step < 0)
-                fn_3_BD00(step, 0, (s32)(s16)(step * 5), 0x02000001);
-            else
-                fn_3_BD00(step, 0, (s32)(s16)(step * 5), 0x04000001);
+            if (step < 0) {
+                fn_3_BD00(step, 0, step * 5, 0x02000001);
+            } else {
+                fn_3_BD00(step, 0, step * 5, 0x04000001);
+            }
         }
         for (i = 0; i < 41; i++) {
             if (lbl_3_bss_20.machine == lbl_3_bss_7EBB0[i]) {
@@ -4102,39 +4032,33 @@ s16 fn_3_83CC(void)
             }
         }
         do {
-            s32 next = selected + step;
-            s32 last = lbl_3_bss_7EC02 - 1;
-            if (next > last)
-                next = 0;
-            else if (next < 0)
-                next = last;
-            selected = next;
+            selected = WRAP(selected + step, 0, lbl_3_bss_7EC02 - 1);
         } while (!fn_1_F7BE4(lbl_3_bss_7EBB0[selected]));
         lbl_3_bss_20.machine = lbl_3_bss_7EBB0[selected];
     }
-    {
-        fn_80008BA8(lbl_3_bss_140[slot].parts, lbl_3_bss_20.parts, sizeof(lbl_3_bss_20.parts));
-        lbl_3_bss_140[slot].unk_81A0 = lbl_3_bss_20.machine;
-        if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 11)) {
-            result = 12;
-            if (!!memcmp(&lbl_3_bss_243C0, &lbl_3_bss_140[slot], sizeof(CustomizePlayer)) == 1)
-                fn_1_A2D84(0xA9010100);
-            lbl_3_bss_18 = 10;
+
+    fn_80008BA8(lbl_3_bss_140[slot].parts, lbl_3_bss_20.parts, sizeof(lbl_3_bss_20.parts));
+    lbl_3_bss_140[slot].unk_81A0 = lbl_3_bss_20.machine;
+    if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 11)) {
+        result = 12;
+        if (fn_3_837C(slot) == 1) {
+            fn_1_A2D84(0xA9010100);
         }
-        if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 12) ||
-            PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 8)) {
-            result = 11;
-            if (!!memcmp(&lbl_3_bss_243C0, &lbl_3_bss_140[slot], sizeof(CustomizePlayer)) == 1)
-                fn_1_A2D84(0xA9010100);
-            else
-                fn_1_A2D84(0xA9010200);
-            lbl_3_bss_18 = 10;
-        }
-        if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 9)) {
-            result = 13;
+        lbl_3_bss_18 = 10;
+    }
+    if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 12) || PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 8)) {
+        result = 11;
+        if (fn_3_837C(slot) == 1) {
+            fn_1_A2D84(0xA9010100);
+        } else {
             fn_1_A2D84(0xA9010200);
-            lbl_3_bss_18 = 10;
         }
+        lbl_3_bss_18 = 10;
+    }
+    if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 9)) {
+        result = 13;
+        fn_1_A2D84(0xA9010200);
+        lbl_3_bss_18 = 10;
     }
     return result;
 }
@@ -4397,13 +4321,9 @@ typedef struct {
 
 extern Entry_BF0 lbl_1_bss_BF0[];
 
-#define WRAP(v, lo, hi) ((v) > (hi) ? (lo) : ((v) < (lo) ? (hi) : (v)))
-
-static inline s32 wrap(s32 v, s32 lo, s32 hi) {
-    return WRAP(v, lo, hi);
-}
-#define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
-
+/* one frame of the colour page: the analog shoulders change the part, up and down the channel, the stick and left and
+ * right its value. F-Zero AX (GFZJ8P Rev C, customize module, 0x900074B4) has the same function; there too `part`, the
+ * step among a part's colours, stays 0: every part has one. */
 s32 fn_3_9CA8(void) {
     CustomizePlayer *save;
     s16 value_2;
@@ -4412,22 +4332,21 @@ s32 fn_3_9CA8(void) {
     s32 result;
     s16 slot;
     s16 lr;
-    s32 ud;
+    s16 part;
+    s16 ud;
     s16 fine;
     s16 i;
-    s32 count;
-    s32 sum;
     u32 *entry;
     s16 got;
 
     result = 0;
     lr = 0;
+    part = 0;
     ud = 0;
     fine = 0;
     slot = lbl_3_bss_F0.index;
     index = lbl_3_bss_F0.controller;
-    count = lbl_3_bss_18 + 1;
-    lbl_3_bss_18 = (count >= 10) ? 10 : count;
+    lbl_3_bss_18 = lbl_3_bss_18 + 1 < 10 ? lbl_3_bss_18 + 1 : 10;
 
     if (PAD_BIT(lbl_1_bss_9F8[index].repeat.analog, 8)) {
         lr = -1;
@@ -4457,20 +4376,17 @@ s32 fn_3_9CA8(void) {
     if (lr != 0) {
         lbl_801A66A8 = 0;
         fn_1_A2D84(0xA9010000);
-        count = lbl_3_bss_20.category + lr;
-        lbl_3_bss_20.category = WRAP(count, 0, 2);
+        lbl_3_bss_20.category = WRAP(lbl_3_bss_20.category + lr, 0, 2);
     }
 
     do {
-        lbl_3_bss_20.sel[lbl_3_bss_20.category] = wrap(lbl_3_bss_20.sel[lbl_3_bss_20.category], 0, 0);
+        lbl_3_bss_20.sel[lbl_3_bss_20.category] = WRAP(lbl_3_bss_20.sel[lbl_3_bss_20.category] + part, 0, 0);
     } while (fn_1_151E20(lbl_3_bss_20.parts[lbl_3_bss_20.category].object[lbl_3_bss_20.sel[lbl_3_bss_20.category]], 3) == 0xFF);
 
-    count = lbl_3_bss_20.level + (s16)ud;
-    lbl_3_bss_20.level = WRAP(count, 0, 2);
+    lbl_3_bss_20.level = WRAP(lbl_3_bss_20.level + ud, 0, 2);
     entry = &lbl_3_bss_20.parts[lbl_3_bss_20.category].object[lbl_3_bss_20.sel[lbl_3_bss_20.category]];
     got = fn_1_151E20(*entry, lbl_3_bss_20.level);
-    sum = got + value;
-    value_2 = CLAMP(sum, 0, 0xFF);
+    value_2 = CLAMP(got + value, 0, 0xFF);
     fn_1_151E74(entry, lbl_3_bss_20.level, value_2);
 
     if (lbl_3_bss_7EC08 > value_2) {
