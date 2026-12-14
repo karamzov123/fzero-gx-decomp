@@ -4,6 +4,7 @@
 #include "rel/main_rel/sprite_color.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
+#include "msl/math.h"
 #include "rel/main_rel/globals.h"
 #include "game/pad.h"
 #include "rel/main_rel/sel_static_disp.h"
@@ -833,8 +834,17 @@ void fn_1_133DE0(void* arg0) {
 /* fzgx:end fn_1_133DE0 */
 
 /* fzgx:begin fn_1_133E04 */
-/* WARNING: compiler-diff device, not original code: 284 rows without it. The whole file matches under -pool off. */
-#pragma pool_data off
+/* REVIEW NOTE: only pos and target are used here. The type is inferred from the game's 0x24-byte
+ * camera record (camera_state, lbl_3_bss_A2468, lbl_14_bss_92C4): camera_update_state passes the
+ * vectors at 4 and 0x10 and the s16 at 0x20 to fn_8006F038, and fn_1_A7024 takes the angle at
+ * 0x1C as its field of view. */
+typedef struct {
+    u32 flags;
+    Sig_fn_8006F038_Vec3 pos;
+    Sig_fn_8006F038_Vec3 target;
+    f32 fov;
+    s16 roll;
+} SelCamera;
 void fn_1_133E04(s32 arg0, s32 arg1) {
     u32 *p_lbl_1_bss_38460;
     u32 v4;
@@ -864,16 +874,10 @@ void fn_1_133E04(s32 arg0, s32 arg1) {
     u32 v58;
     u32 v62;
     FontDrawPacket loc_90;
-    struct {
-        f32 matrix[3][4];
-        f32 matrixPad; /* WARNING: compiler-diff device, not original code: 166 rows without the two pads */
-        Sig_fn_8006F038_Vec3 cameraPos;
-        Sig_fn_8006F038_Vec3 cameraTarget;
-        u32 cameraPad[2]; /* WARNING: compiler-diff device, see matrixPad */
-    } scratch;
-#define loc_70 scratch.cameraPos
-#define loc_7C scratch.cameraTarget
-#define loc_3C scratch.matrix
+    SelCamera camera;
+    f32 loc_3C[3][4];
+#define loc_70 camera.pos
+#define loc_7C camera.target
     f32 loc_30[3];
     f32 loc_24[3];
     u32 loc_18[3];
@@ -1107,7 +1111,6 @@ void fn_1_133E04(s32 arg0, s32 arg1) {
     fn_1_52070(320);
     }
 }
-#pragma pool_data reset
 /* fzgx:end fn_1_133E04 */
 
 /* fzgx:begin fn_1_134A4C */
@@ -1583,6 +1586,7 @@ void fn_1_135D7C(s16 x, s16 y, u32 format, s16 index, f32 scale_x, f32 scale_y,
 #include "rel/main_rel/car_name.h"
 #include "types.h"
 #include "version.h"
+#include "msl/math.h"
 
 typedef struct Fn1_136174_Color {
     u8 r;
