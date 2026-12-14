@@ -314,7 +314,7 @@ s32 fn_3_20748(Vec3 *);
 void fn_3_28EBC(s16 x, s16 y, s16 z, s16 unused, s16 locked, s16 is_new, u32 icon, s16 left, s16 right);
 s32 fn_3_20B3C(s16 *);
 void fn_3_1D338(s16 kind);
-extern void fn_3_0(s16);
+extern void fn_3_0(s16); /* defined with a second parameter (s32), which the calls here do not set */
 extern u32 fn_1_50A90(void *, u32, u32, u32, u32);
 extern void fn_80077B04(f32);
 void fn_3_2C290(CustomizeModel *model);

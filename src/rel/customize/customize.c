@@ -149,10 +149,7 @@ void fn_1_F8C00(s32); /* rel/main_rel/spline_d.c */
 u32 fn_1_15BBC4(void); /* rel/main_rel/bg_win.c (defined returning u16) */
 void fn_1_FDFF4(void); /* rel/main_rel/bg_cas_c.c */
 void fn_1_FC4E0(void *, int); /* rel/main_rel/bg_cas_c.c */
-void fn_1_BC29C(void); /* rel/main_rel/memcard.c */
-void fn_1_B9C0C(void); /* rel/main_rel/memcard.c */
 u8 fn_1_B7C00(void); /* rel/main_rel/memcard.c */
-u8 fn_1_B7CD4(void); /* rel/main_rel/memcard.c */
 u32 fn_1_B7C5C(void); /* rel/main_rel/memcard.c */
 s16 fn_1_14F014(void); /* rel/main_rel/sel_static_disp_c.c (defined returning int) */
 void fn_1_DCED0(void *); /* rel/main_rel/bg_for.c */
@@ -227,31 +224,6 @@ u32 fn_1_151E20(u32, s16); /* rel/main_rel/bg_aur_b.c */
 void fn_1_151E74(u32 *, s16, int); /* rel/main_rel/bg_aur_b.c */
 void fn_3_286BC(void); /* rel/customize/toolkit_b.c */
 void fn_1_152510(s16 *, s16, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
-void fn_3_C128(void); /* rel/customize/emb_memcard.c */
-void fn_3_C188(void); /* rel/customize/emb_memcard.c */
-void fn_3_C234(void); /* rel/customize/emb_memcard.c */
-void fn_3_C328(void); /* rel/customize/emb_memcard.c */
-void fn_3_C3B4(void); /* rel/customize/emb_memcard.c */
-void fn_1_4FD64(f32); /* rel/main_rel/sprite.c */
-void fn_80074918(u8, s32, u8); /* dol/av/gxcache.c */
-void fn_80074788(u8); /* dol/av/gxcache.c */
-void fn_80074660(u8); /* dol/av/gxcache.c */
-void fn_80073678(u8); /* dol/av/gxcache.c */
-void fn_80073C6C(s32); /* dol/av/gxcache.c */
-void fn_800747D0(u32, u8, s32, s32, u32, s32, s32); /* dol/av/gxcache.c */
-void fn_80072AB0(s32, s32, s32); /* dol/av/gxcache.c */
-void fn_800734A8(s32, s32, s32, s32); /* dol/av/gxcache.c */
-void fn_80072C24(s32, s32, s32, s32, s32); /* dol/av/gxcache.c */
-void fn_80072D64(s32, s32, s32, s32, u8, s32); /* dol/av/gxcache.c */
-void fn_80072CC4(s32, s32, s32, s32, s32); /* dol/av/gxcache.c */
-void fn_80072E20(s32, s32, s32, s32, u8, s32); /* dol/av/gxcache.c */
-void fn_800728A8(s32, s32, s32, s32); /* dol/av/gxcache.c */
-void fn_80072864(s32); /* dol/av/gxcache.c */
-void fn_8007245C(u32); /* dol/av/gxutil.c */
-void GXBegin(u32, u32, u16); /* dol/gx/GXGeometry.c */
-void fn_1_BC310(void *); /* rel/main_rel/memcard.c */
-s32 fn_1_BA144(void *); /* rel/main_rel/memcard.c */
-void fn_1_C0510(void *); /* rel/main_rel/memcard.c */
 s32 fn_1_F7EDC(s16); /* rel/main_rel/spline_d.c */
 s16 fn_1_8D640(s16); /* rel/main_rel/car.c */
 void fn_1_F7CAC(s16); /* rel/main_rel/spline_d.c */
@@ -266,14 +238,13 @@ typedef struct {
     s16 unk_4;
     s16 controller;
     s16 index;
-    s16 unk_A;
+    s16 language; /* 5 is Japanese, 0 English */
     s16 unk_C;
-    s16 unk_E;
-    u8 pad_10[0x14];
-    u32 status;
+    s16 choice[11]; /* indexed by unk_C */
+    u32 status; /* 0x80000000 while a transition runs, the lower bits say which */
     s16 unk_28;
-    s16 unk_2A;
-    s16 unk_2C;
+    s16 timer; /* of the transition, out of duration; negative for one that moves back */
+    s16 duration;
     u8 pad_2E[2];
 } CustomizeState;
 extern CustomizeState lbl_3_bss_F0;
@@ -466,10 +437,9 @@ extern s16 lbl_3_bss_7EC08;
 extern s32 customize_bss_unused_14;
 extern u8 customize_bss_tail[0x14C];
 
-
 /* ---- the TU's .data ---- */
 extern s16 lbl_3_data_A8[6];
-extern u32 lbl_3_data_B4;
+extern s32 lbl_3_data_B4;
 extern s32 lbl_3_data_B8;
 extern u32 lbl_3_data_BC[2];
 extern s16 lbl_3_data_C4;
@@ -526,14 +496,6 @@ typedef struct {
 extern MenuEntry lbl_3_data_1748[5];
 extern MenuEntry lbl_3_data_1814[4];
 
-/* ---- the TU's .rodata (to become literals) ---- */
-extern f32 lbl_3_rodata_0[];
-extern f32 lbl_3_rodata_44[45];
-extern const s16 lbl_3_rodata_19C[4];
-extern u8 lbl_3_rodata_1A4[];
-extern u32 lbl_3_rodata_248[6];
-extern const f32 lbl_3_rodata_260;
-extern const f64 lbl_3_rodata_268;
 /* ---- this TU's functions ---- */
 void fn_3_0(s16 arg0, s32 arg1);
 void _prolog(void);
@@ -640,17 +602,6 @@ typedef struct {
 } Obj_1_bss_970;
 extern Obj_1_bss_970 lbl_1_bss_970;
 extern GamePad lbl_1_bss_9F8[4];
-typedef struct {
-    u8 pad_0[0x20];
-    s16 count;
-    s16 values[10];
-} CustomizeList;
-typedef struct {
-    CustomizeList lists[3];
-    u8 pad_A2[0x22];
-    s16 scroll;
-    u8 pad_C6[0xA];
-} Obj_3_bss_20_Prolog;
 
 extern u32 lbl_801A6410;
 extern s32 lbl_801A66B4;
@@ -669,7 +620,7 @@ s16 lbl_3_data_54[42] = {
     28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, -1
 };
 s16 lbl_3_data_A8[6] = {-1, 0, -1, -1, -1, -1};
-u32 lbl_3_data_B4 = -1;
+s32 lbl_3_data_B4 = -1;
 s32 lbl_3_data_B8 = -1;
 u32 lbl_3_data_BC[2] = {-1, -1};
 s16 lbl_3_data_C4 = -1;
@@ -779,7 +730,6 @@ char *lbl_3_data_F00[6] = {
     CUSTOMIZE_EN("Clearing registration. OK?"), CUSTOMIZE_EURO("Anmeldung l\366schen?", "Voulez-vous annuler l'enregistrement?", "\277Deseas borrar el registro?", "Vuoi cancellare la registrazione?"), "\223o[\202\306\202\244]\230^[\202\353\202\255]\202\360\203N\203\212\203A\202\265\202\334\202\267\201B\n\202\346\202\353\202\265\202\242\202\305\202\267\202\251?",
 };
 
-
 u32 lbl_3_data_F18[18] = {
     0x01000021, 0x01000041, 0x01000081, 0x01000101, 0x01000011, 0x01000011,
     0x01000101, 0x01000081, 0x01000041, 0x01000021, 0x01000011, 0x01000011,
@@ -856,7 +806,6 @@ static void preload_archives(void) {
 s16 lbl_3_data_11D0 = 1;
 s32 lbl_3_data_11D4 = -1;
 s32 lbl_3_data_11D8 = -1;
-
 
 /* WARNING: compiler-diff device, not original code: literal-pool primer. Retail .rodata 0x0..0x27 holds
    literals nothing in this TU loads in that order (profile.c's pool starts with the same run): the original
@@ -943,22 +892,7 @@ u32 lbl_3_bss_7EC04;
 s16 lbl_3_bss_7EC08;
 u8 customize_bss_tail[0x14C];
 
-
 /* ==== fn_3_0 ==== */
-
-typedef struct {
-    u8 field_0;
-    u8 pad[3];
-    u32 field_4[1];
-} Part;
-
-typedef struct {
-    Part parts[3];
-    u8 pad_18[2];
-    s16 indices[3];
-} Bss20;
-
-
 
 /* the first owned part of each category */
 static void customize_default_parts(CustomizePanel *bss20) {
@@ -1005,46 +939,35 @@ static void customize_change_scene(void) {
     lbl_1_bss_96A = next;
 }
 
-/* The index table at the head of the work buffer. */
-#define BSS20 (&lbl_3_bss_20)
-
 void fn_3_0(s16 arg0, s32 arg1) {
-    s32 offset;
-    u8 *p;
-    u32 flags;
-
-    offset = arg0 * 0x81C0;
-    p = (u8 *)&lbl_3_bss_140 + offset;
-    flags = *(u32 *)p;
-
-    if (flags & 0x80000000) {
-        if (flags & 0x40000000) {
+    if (lbl_3_bss_140[arg0].flags & 0x80000000) {
+        if (lbl_3_bss_140[arg0].flags & 0x40000000) {
             s16 i;
             s32 flag = 0;
 
-            fn_80008BA8(&lbl_3_bss_20, p + 0x81A4, 0x18);
+            fn_80008BA8(lbl_3_bss_20.parts, lbl_3_bss_140[arg0].parts, sizeof(lbl_3_bss_20.parts));
             for (i = 0; i < 3; i++) {
-                BSS20->variants[i] = fn_1_14F118(BSS20->parts[i].id, i);
-                if (BSS20->variants[i] == -1) {
+                lbl_3_bss_20.variants[i] = fn_1_14F118(lbl_3_bss_20.parts[i].id, i);
+                if (lbl_3_bss_20.variants[i] == -1) {
                     flag = 1;
                 }
-                if (arg1 != 0 && fn_1_F809C(BSS20->parts[i].id) == 0) {
+                if (arg1 != 0 && fn_1_F809C(lbl_3_bss_20.parts[i].id) == 0) {
                     flag = 1;
                 }
                 if (flag == 1) {
-                    customize_default_parts(BSS20);
+                    customize_default_parts(&lbl_3_bss_20);
                     return;
                 }
             }
 
-            if (arg1 != 0 && fn_1_8D690((&lbl_3_bss_140[0].unk_81A0)[offset]) == 0) {
+            if (arg1 != 0 && fn_1_8D690(lbl_3_bss_140[arg0].unk_81A0) == 0) {
                 lbl_3_bss_20.machine = 6;
             } else {
-                lbl_3_bss_20.machine = (&lbl_3_bss_140[0].unk_81A0)[offset];
+                lbl_3_bss_20.machine = lbl_3_bss_140[arg0].unk_81A0;
             }
         } else {
             customize_default_parts(&lbl_3_bss_20);
-            lbl_3_bss_20.machine = (&lbl_3_bss_140[0].unk_81A0)[offset];
+            lbl_3_bss_20.machine = lbl_3_bss_140[arg0].unk_81A0;
         }
     } else {
         customize_default_parts(&lbl_3_bss_20);
@@ -1059,32 +982,11 @@ static void customize_layout_emblem_source(void) {
 
 /* ==== _prolog ==== */
 
-
-typedef struct {
-    u8 pad_0[0x324];
-    s32 unk_324;
-    u8 pad_328[0x440 - 0x328];
-} PrologRec;
-
-typedef struct {
-    u32 flags;
-    u16 unk_4;
-    u16 unk_6;
-    u16 unk_8;
-    u16 unk_A;
-    u8 pad_C[0x24];
-} PrologF0;
-
-typedef struct {
-    u8 pad[0x64];
-} PrologSlot;
-
 typedef struct {
     u8 pad_0[0x48F8];
     u32 unk_48F8;
 } Obj_1_bss_7F0C0;
 extern Obj_1_bss_7F0C0 lbl_1_bss_7F0C0;
-
 
 extern void (*lbl_1_bss_7167C)(void);
 extern void (*lbl_1_bss_71680)(void);
@@ -1154,14 +1056,13 @@ void _prolog(void) {
     }
     lbl_3_bss_F0.controller = 0;
     lbl_3_bss_F0.index = 0;
-    lbl_3_bss_F0.unk_A = lbl_801A66B4;
+    lbl_3_bss_F0.language = lbl_801A66B4;
     count = lbl_1_bss_7F0C0.unk_48F8;
     lbl_3_bss_24370 = (count > 99999) ? 99999 : count;
     preload_archives();
 }
 
 /* ==== fn_3_844 ==== */
-
 
 extern s16 lbl_1_bss_962;
 extern s16 lbl_1_bss_968;
@@ -1172,7 +1073,7 @@ void fn_3_844(void) {
     fn_3_BD30();
 
     if (lbl_1_bss_962 == 0x5c) {
-        if ((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1) {
+        if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 9)) {
             fn_1_4A00(0, 0xf, lbl_3_bss_20850);
             lbl_1_bss_970.unk_0 = 0x10;
             fn_1_A2D84(0xA9010200);
@@ -1189,7 +1090,6 @@ void fn_3_844(void) {
 
 /* ==== fn_3_8F8 ==== */
 
-
 void fn_3_8F8(void) {
     fn_1_435C(lbl_3_bss_2084C);
     fn_1_407C();
@@ -1200,7 +1100,6 @@ void fn_3_8F8(void) {
 }
 
 /* ==== _epilog ==== */
-
 
 void _epilog(void) {
     u16 i;
@@ -1246,7 +1145,7 @@ static void customize_set_confirm(CustomizeConfirmFn confirm) {
 s32 fn_3_AF8(s16 *index) {
     u32 *entry = &lbl_3_bss_140[*index].flags;
 
-    *entry |= (u32)1 << 31;
+    *entry |= 0x80000000;
     *entry &= 0xBFFFFFFF;
     return 0;
 }
@@ -1254,8 +1153,8 @@ s32 fn_3_AF8(s16 *index) {
 s32 fn_3_B30(s16 *index) {
     u32 *entry = &lbl_3_bss_140[*index].flags;
 
-    *entry |= (u32)1 << 31;
-    *entry |= (u32)1 << 30;
+    *entry |= 0x80000000;
+    *entry |= 0x40000000;
     return 0;
 }
 
@@ -1342,21 +1241,6 @@ static void customize_save_panel(void) {
 
 /* ==== fn_3_CB4 ==== */
 
-typedef struct fn_3_CB4_CustomizeData {
-    u8 pad_0[0x630];
-    char *names[6];
-    u8 pad_648[0xe80 - 0x648];
-    char *paths[1][6];
-    u8 pad_e98[0x15cc - 0xe98];
-    char suffix[4];
-} fn_3_CB4_CustomizeData;
-
-typedef struct CustomizePool {
-    f32 values[0x58 / 4];
-    u32 color;
-    f32 more[9];
-} CustomizePool;
-
 void fn_3_CB4(const char *name) {
     GXColor color = {255, 255, 255, 255};
     char buffer[0x400];
@@ -1391,135 +1275,11 @@ static void message_position(s32 y) {
 
 /* ==== fn_3_E64 ==== */
 
-typedef struct CustomizeNameEntry {
-    const char *names[6];
-} CustomizeNameEntry;
-
-struct fn_3_E64_fn_3_3438_lbl_3_data_B8 {
-    u32 unk_0;
-};
-
-struct fn_3_E64_fn_3_4BEC_lbl_3_data_B8 {
-    u32 unk_0;
-};
-
-struct fn_3_E64_fn_3_9710_lbl_3_data_B8 {
-    u32 unk_0;
-};
-
-struct fn_3_E64_fn_3_61B8_lbl_1_bss_6EAD0 {
-    u32 unk_0;
-};
-
-struct fn_3_E64_fn_3_61B8_lbl_3_bss_120 {
-    u32 unk_0;
-};
-
-struct fn_3_E64_fn_3_61B8_lbl_3_bss_243A8 {
-    u32 unk_0;
-};
-
-typedef struct {
-    u8 pad_0[8];
-    u16 unk_8;
-    u8 pad_A[6];
-    u16 unk_10;
-    u16 unk_12;
-} fn_3_E64_Controller;
-
-typedef struct fn_3_78C8_CustomizeEntry {
-    u8 pad[0x20];
-    s16 count;
-    s16 values[0x0a];
-} fn_3_78C8_CustomizeEntry;
-
-typedef struct {
-    s16 index;
-} fn_3_E64_Fn3AF8Arg;
-
 struct fn_3_E64_Entry { u8 pad_390[0x390]; u32 flags; u8 pad_394[0x10]; u32 ready; u8 pad_3a8[0x98]; };
-
-typedef struct {
-    u8 pad[0x324];
-    s32 value;
-    u8 tail[0x118];
-} fn_3_5E88_CustomizeEntry;
 
 struct fn_3_4C58_Copy160 { u32 a[41]; };
 
-typedef struct {
-    void *value;
-} Sig_fn_1_FD27C_fn_1_FD27C_Fn1FD27CArg0;
-
-typedef struct {
-    u8 pad[0x40f0];
-    void *value;
-} Sig_fn_1_FD27C_fn_1_FD27C_Fn1FD27CArg1;
-
 struct fn_3_E64_InitData { u32 words[41]; };
-
-struct fn_3_E64_fn_3_60C8_lbl_1_bss_6D82C {
-    u32 unk_0;
-};
-
-typedef struct {
-    s16 id;
-    u8 pad_2[0x2];
-    u32 mask;
-    u8 flags;
-    u8 pad_9[0x17];
-} CustomizeSlot;
-
-typedef struct {
-    u8 pad[0x324];
-    u32 value;
-    u8 tail[0x118];
-} fn_3_5F28_CustomizeEntry;
-
-struct fn_3_E64_fn_3_60C8_lbl_3_bss_20854 {
-    u32 unk_0;
-};
-
-struct fn_3_E64_fn_3_60C8_lbl_3_data_11D4 {
-    u32 unk_0;
-};
-
-struct fn_3_E64_fn_3_679C_lbl_3_bss_7E080 {
-    u32 unk_0;
-};
-
-struct fn_3_E64_fn_3_968C_lbl_3_data_11D8 {
-    u32 unk_0;
-};
-
-struct fn_3_E64_fn_3_9710_lbl_3_data_11D8 {
-    u32 unk_0;
-};
-
-
-
-
-
-
-
-
-
-
-
-extern u8 jumptable_3_data_18E4[40];
-
-
-
-
-
-
-
-
-/* Retail .data head (lbl_3_data_0 .. 0xC6): the part index tables. */
-/* lbl_3_data_0 (0xA8 bytes) and the rest of the part index tables. */
-
-
-/* Retail literal pool (lbl_3_rodata_0 onward), primed in first-use order. */
 
 CUSTOMIZE_LOCAL void fn_3_E64(u8 *arg0) {
     GXColor from = {0xA0, 0x50, 0x50, 0x00};
@@ -1591,9 +1351,6 @@ CUSTOMIZE_LOCAL void fn_3_E64(u8 *arg0) {
 #if VERSION != VERSION_JPN
 /* ==== fn_3_10A4 ==== */
 
-
-
-
 CUSTOMIZE_LOCAL void fn_3_10A4(u8 *arg0) {
     GXColor from = {0xA0, 0x50, 0x50, 0x00};
     GXColor to = {0xA0, 0xA0, 0xA0, 0x00};
@@ -1613,7 +1370,7 @@ CUSTOMIZE_LOCAL void fn_3_10A4(u8 *arg0) {
 #endif
     fn_1_496FC(288.0f, 300.0f);
     fn_1_495C8(10);
-    if (((0) == (*arg0))) {
+    if (*arg0 == 0) {
         fn_1_4D494();
         {
             GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
@@ -1634,7 +1391,7 @@ CUSTOMIZE_LOCAL void fn_3_10A4(u8 *arg0) {
     }
     fn_1_496FC(352.0f, 300.0f);
     fn_1_495C8(8);
-    if (((0) == (*arg0))) {
+    if (*arg0 == 0) {
         {
             GXColor c = {0x70, 0x70, 0x70, 0x00};
             fn_1_49514(c);
@@ -1658,25 +1415,20 @@ CUSTOMIZE_LOCAL void fn_3_10A4(u8 *arg0) {
 #endif
 /* ==== fn_3_12D4 ==== */
 
-
 void fn_3_12D4(void) {
     customize_save_panel();
 }
 
 /* ==== fn_3_131C ==== */
 
-
-
 void fn_3_131C(s32 y, const char *text) {
-    f32 v0;
     char scratch[0x400];
 
     fn_1_4AEC0(1);
     fn_1_4AEB4(1.5f);
     fn_1_49410();
-    v0 = 0.75f;
-    fn_1_4955C(v0, v0);
-    fn_1_4954C(0.09000000357627869f);
+    fn_1_4955C(0.75f, 0.75f);
+    fn_1_4954C(0.09f);
     fn_1_495C8(9);
     message_position(y);
     fn_1_4966C(-1.0f, 8.0f);
@@ -1710,9 +1462,6 @@ void fn_3_14C4(u8 *arg0) {
 /* The Japanese release compiles this helper after fn_3_14C4: its retail literal pool follows the one fn_3_E64 shares with its callers. */
 /* ==== fn_3_10A4 ==== */
 
-
-
-
 CUSTOMIZE_LOCAL void fn_3_10A4(u8 *arg0) {
     GXColor from = {0xA0, 0x50, 0x50, 0x00};
     GXColor to = {0xA0, 0xA0, 0xA0, 0x00};
@@ -1732,7 +1481,7 @@ CUSTOMIZE_LOCAL void fn_3_10A4(u8 *arg0) {
 #endif
     fn_1_496FC(288.0f, 300.0f);
     fn_1_495C8(10);
-    if (((0) == (*arg0))) {
+    if (*arg0 == 0) {
         fn_1_4D494();
         {
             GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
@@ -1753,7 +1502,7 @@ CUSTOMIZE_LOCAL void fn_3_10A4(u8 *arg0) {
     }
     fn_1_496FC(352.0f, 300.0f);
     fn_1_495C8(8);
-    if (((0) == (*arg0))) {
+    if (*arg0 == 0) {
         {
             GXColor c = {0x70, 0x70, 0x70, 0x00};
             fn_1_49514(c);
@@ -1793,20 +1542,6 @@ void fn_3_14E4(void) {
 
 /* ==== fn_3_15A0 ==== */
 
-typedef struct {
-    u8 pad_0[6];
-    s16 controller;
-} CustomizeController;
-
-
-
-
-
-
-#define customize_save_move(c, choice) customize_save_move_impl(c, choice)
-
-
-
 static inline void customize_save_text(const char *text, f32 y) {
     char buffer[1024];
     fn_1_4AEC0(1);
@@ -1824,21 +1559,21 @@ static inline void customize_save_text(const char *text, f32 y) {
         fn_1_4966C(-1.0f, 4.0f);
     }
 #endif
-    fn_3_BFC(buffer, (void *)text, "SLOT", lbl_3_data_E80[save_slot][lbl_801A66B4]);
+    fn_3_BFC(buffer, text, "SLOT", lbl_3_data_E80[save_slot][lbl_801A66B4]);
     fn_3_BFC(buffer, buffer, "SLOT", lbl_3_data_E80[save_slot][lbl_801A66B4]);
     fn_3_BFC(buffer, buffer, "SLOT", lbl_3_data_E80[save_slot][lbl_801A66B4]);
     fn_1_4A0D8(buffer);
     fn_1_4AEC0(0);
     fn_1_4AEB4(0.0f);
 }
-static inline void customize_save_move_impl(s32 controller, u8 *choice) {
+static inline void customize_save_move(s32 controller, u8 *choice) {
     if (PAD_BIT(lbl_1_bss_9F8[controller].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 0)) {
         *choice = 0;
-        fn_1_A2D84(0xA9000000 | (0x11300));
+        fn_1_A2D84(0xA9011300);
     }
     if (PAD_BIT(lbl_1_bss_9F8[controller].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 1)) {
         *choice = 1;
-        fn_1_A2D84(0xA9000000 | (0x11300));
+        fn_1_A2D84(0xA9011300);
     }
 }
 static inline void customize_save_result(s32 save_result, int allow_missing) {
@@ -1894,13 +1629,13 @@ void fn_3_15A0(void) {
         break;
     case 1:
         if (fn_1_B7EC4(0) && fn_1_B7EC4(1)) {
-            if (save_frame == 0) fn_1_A2D84(0xA9000000 | (0x10600));
+            if (save_frame == 0) fn_1_A2D84(0xA9010600);
             customize_save_panel();
             customize_save_text(lbl_3_data_8E0[lbl_801A66B4], 220.0f);
             fn_3_10A4(&save_slot);
             customize_save_move(controller, &save_slot);
             if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 8)) {
-                fn_1_A2D84(0xA9000000 | (0x11100));
+                fn_1_A2D84(0xA9011100);
                 save_result = fn_1_B800C(save_slot);
                 fn_1_B80F0(save_slot);
                 customize_save_result(save_result, 1);
@@ -1949,7 +1684,7 @@ void fn_3_15A0(void) {
         break;
     case 27:
         if (!fn_1_B7C00()) {
-            if (save_frame == 0) fn_1_A2D84(0xA9000000 | (0x10600));
+            if (save_frame == 0) fn_1_A2D84(0xA9010600);
             customize_save_panel();
 #if VERSION != VERSION_JPN
             if (save_result == -13 || save_result == -6)
@@ -1962,11 +1697,11 @@ void fn_3_15A0(void) {
             customize_save_move(controller, &save_choice);
             if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 8)) {
                 if (save_choice == 0) {
-                    fn_1_A2D84(0xA9000000 | (0x11100));
+                    fn_1_A2D84(0xA9011100);
                     save_timer = 120;
                     save_state = 17;
                 } else {
-                    fn_1_A2D84(0xA9000000 | (0x11000));
+                    fn_1_A2D84(0xA9011000);
                     save_state = 22;
                 }
             }
@@ -1980,7 +1715,7 @@ void fn_3_15A0(void) {
         break;
     case 29:
         if (!fn_1_B7C00()) {
-            if (save_frame == 0) fn_1_A2D84(0xA9000000 | (0x10600));
+            if (save_frame == 0) fn_1_A2D84(0xA9010600);
             customize_save_panel();
             fn_3_CB4(lbl_3_data_858[lbl_801A66B4]);
 #if VERSION == VERSION_JPN
@@ -1989,22 +1724,22 @@ void fn_3_15A0(void) {
             customize_save_move(controller, &save_choice);
             if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 8)) {
                 if (save_choice == 0) {
-                    fn_1_A2D84(0xA9000000 | (0x11100));
+                    fn_1_A2D84(0xA9011100);
                     save_timer = 120;
                     save_state = 17;
                 } else {
-                    fn_1_A2D84(0xA9000000 | (0x11000));
+                    fn_1_A2D84(0xA9011000);
                     save_state = 22;
                 }
             }
 #else
             customize_save_text(lbl_3_data_924[lbl_801A66B4], 280.0f);
-            if (((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1)) {
-                fn_1_A2D84(0xA9000000 | (0x11100));
+            if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
+                fn_1_A2D84(0xA9011100);
                 save_timer = 120;
                 save_state = 17;
-            } else if (((lbl_1_bss_9F8[0].pressed.buttons >> 11) & 1)) {
-                fn_1_A2D84(0xA9000000 | (0x11000));
+            } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 11)) {
+                fn_1_A2D84(0xA9011000);
                 save_state = 22;
             }
 #endif
@@ -2018,7 +1753,7 @@ void fn_3_15A0(void) {
         break;
     case 7:
         if (!fn_1_B7C00()) {
-            if (save_frame == 0) fn_1_A2D84(0xA9000000 | (0x10600));
+            if (save_frame == 0) fn_1_A2D84(0xA9010600);
             customize_save_panel();
             customize_save_text(lbl_3_data_A60[lbl_801A66B4], 240.0f);
             if (save_timer-- < 0) {
@@ -2077,7 +1812,7 @@ void fn_3_15A0(void) {
                 save_state = 22;
                 break;
             }
-            if (save_frame == 0) fn_1_A2D84(0xA9000000 | (0x10600));
+            if (save_frame == 0) fn_1_A2D84(0xA9010600);
             customize_save_panel();
             sprintf(message, lbl_3_data_3EC[lbl_801A66B4], save_free_blocks);
             fn_3_CB4(message);
@@ -2086,11 +1821,11 @@ void fn_3_15A0(void) {
             customize_save_move(controller, &save_choice);
             if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 8)) {
                 if (save_choice == 0) {
-                    fn_1_A2D84(0xA9000000 | (0x11100));
+                    fn_1_A2D84(0xA9011100);
                     save_timer = 120;
                     save_state = 18;
                 } else {
-                    fn_1_A2D84(0xA9000000 | (0x11000));
+                    fn_1_A2D84(0xA9011000);
                     save_state = 20;
                 }
             }
@@ -2116,7 +1851,7 @@ void fn_3_15A0(void) {
         break;
     case 21:
         if (!fn_1_B7C00()) {
-            if (save_frame == 0) fn_1_A2D84(0xA9000000 | (0x10600));
+            if (save_frame == 0) fn_1_A2D84(0xA9010600);
             customize_save_panel();
             customize_save_text(lbl_3_data_B2C[lbl_801A66B4], 240.0f);
             if (save_timer-- < 0) lbl_1_bss_96A = 0x5F;
@@ -2130,7 +1865,7 @@ void fn_3_15A0(void) {
         break;
     case 16:
         if (!fn_1_B7C00()) {
-            if (save_frame == 0) fn_1_A2D84(0xA9000000 | (0x10600));
+            if (save_frame == 0) fn_1_A2D84(0xA9010600);
             customize_save_panel();
             fn_3_CB4(lbl_3_data_630[lbl_801A66B4]);
             customize_save_text(lbl_3_data_9B8[lbl_801A66B4], 240.0f);
@@ -2138,11 +1873,11 @@ void fn_3_15A0(void) {
             customize_save_move(controller, &save_choice);
             if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 8)) {
                 if (save_choice == 0) {
-                    fn_1_A2D84(0xA9000000 | (0x11100));
+                    fn_1_A2D84(0xA9011100);
                     save_timer = 120;
                     save_state = 17;
                 } else {
-                    fn_1_A2D84(0xA9000000 | (0x11000));
+                    fn_1_A2D84(0xA9011000);
                     save_state = 22;
                 }
             }
@@ -2150,7 +1885,7 @@ void fn_3_15A0(void) {
         break;
     case 17:
         if (!fn_1_B7C00()) {
-            if (save_frame == 0) fn_1_A2D84(0xA9000000 | (0x10600));
+            if (save_frame == 0) fn_1_A2D84(0xA9010600);
             customize_save_panel();
             customize_save_text(lbl_3_data_B2C[lbl_801A66B4], 240.0f);
             if (save_timer-- < 0) {
@@ -2164,34 +1899,34 @@ void fn_3_15A0(void) {
         break;
     case 23:
         if (!fn_1_B7C00()) {
-            if (save_frame == 0) fn_1_A2D84(0xA9000000 | (0x10600));
+            if (save_frame == 0) fn_1_A2D84(0xA9010600);
             customize_save_panel();
             fn_3_CB4(lbl_3_data_7BC[lbl_801A66B4]);
             customize_save_text(lbl_3_data_D38[lbl_801A66B4], 260.0f);
             if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 8)) {
-                fn_1_A2D84(0xA9000000 | (0x11100));
+                fn_1_A2D84(0xA9011100);
                 save_state = 0;
             } else if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 9)) {
                 save_timer = 120;
-                fn_1_A2D84(0xA9000000 | (0x11000));
+                fn_1_A2D84(0xA9011000);
                 save_state = 24;
             }
         }
         break;
     case 24:
-        if (save_frame == 0) fn_1_A2D84(0xA9000000 | (0x10600));
+        if (save_frame == 0) fn_1_A2D84(0xA9010600);
         customize_save_panel();
         customize_save_text(lbl_3_data_DA8[lbl_801A66B4], 240.0f);
         if (save_timer-- < 0) save_state = 25;
         break;
     case 25:
         if (!fn_1_B7C00()) {
-            if (save_frame == 0) fn_1_A2D84(0xA9000000 | (0x10600));
+            if (save_frame == 0) fn_1_A2D84(0xA9010600);
             customize_save_panel();
             customize_save_text(lbl_3_data_AC0[lbl_801A66B4], 210.0f);
             customize_save_text(lbl_3_data_DF8[lbl_801A66B4], 320.0f);
             if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 8)) {
-                fn_1_A2D84(0xA9000000 | (0x11100));
+                fn_1_A2D84(0xA9011100);
                 save_slot = 2;
                 lbl_1_bss_96A = 0x5F;
             }
@@ -2204,15 +1939,14 @@ void fn_3_15A0(void) {
 
 /* ==== fn_3_33A0 ==== */
 
-
 void fn_3_33A0(void) {
     fn_1_131004();
-    if (*(s32 *)lbl_3_data_BC != -1) {
+    if ((s32)lbl_3_data_BC[0] != -1) {
         fn_1_435C(lbl_3_bss_20850);
         fn_1_426C(lbl_3_data_BC[0]);
-        lbl_3_data_BC[0] = (u32)-1;
+        lbl_3_data_BC[0] = -1;
     }
-    if (lbl_3_bss_F0.flags & ((u32)1 << 31)) {
+    if (lbl_3_bss_F0.flags & 0x80000000) {
         fn_1_47F74(0x85);
         fn_1_47F74(0xa1);
     }
@@ -2221,36 +1955,35 @@ void fn_3_33A0(void) {
 
 /* ==== fn_3_3438 ==== */
 
-
 void fn_3_3438(void) {
-    if ((lbl_3_bss_F0.flags & 0x40000000) && ((lbl_1_bss_96A) != 0x6B)) {
+    if ((lbl_3_bss_F0.flags & 0x40000000) && (lbl_1_bss_96A != 0x6B)) {
         fn_3_968C();
         if (lbl_3_data_B8 != -1) {
             fn_1_435C(lbl_3_bss_20850);
             fn_1_426C(lbl_3_data_B8);
             lbl_3_data_B8 = -1;
         }
-    } else if ((lbl_3_bss_F0.flags & 0x20000000) && ((lbl_1_bss_96A) != 0x6C)) {
+    } else if ((lbl_3_bss_F0.flags & 0x20000000) && (lbl_1_bss_96A != 0x6C)) {
         fn_3_AC4C();
         if (lbl_3_data_B8 != -1) {
             fn_1_435C(lbl_3_bss_20850);
             fn_1_426C(lbl_3_data_B8);
             lbl_3_data_B8 = -1;
         }
-    } else if ((lbl_3_bss_F0.flags & 0x10000000) && ((lbl_1_bss_96A) != 0x60)) {
+    } else if ((lbl_3_bss_F0.flags & 0x10000000) && (lbl_1_bss_96A != 0x60)) {
         fn_3_4A84();
         if (lbl_3_data_B8 != -1) {
             fn_1_435C(lbl_3_bss_20850);
             fn_1_426C(lbl_3_data_B8);
             lbl_3_data_B8 = -1;
         }
-    } else if ((lbl_3_bss_F0.flags & 0x08000000) && ((lbl_1_bss_96A) != 0x68)) {
+    } else if ((lbl_3_bss_F0.flags & 0x08000000) && (lbl_1_bss_96A != 0x68)) {
         if (lbl_3_data_B8 != -1) {
             fn_1_435C(lbl_3_bss_20850);
             fn_1_426C(lbl_3_data_B8);
             lbl_3_data_B8 = -1;
         }
-    } else if ((lbl_3_bss_F0.flags & 0x04000000) && ((lbl_1_bss_96A) != 0x5F)) {
+    } else if ((lbl_3_bss_F0.flags & 0x04000000) && (lbl_1_bss_96A != 0x5F)) {
         fn_3_5A50();
         if (lbl_3_data_B8 != -1) {
             fn_1_435C(lbl_3_bss_20850);
@@ -2269,18 +2002,6 @@ void fn_3_3438(void) {
 }
 
 /* ==== fn_3_368C ==== */
-
-struct fn_3_368C_lbl_3_data_0 {
-    u8 pad_0[0xB8];
-    u32 unk_B8;
-};
-struct fn_3_368C_lbl_3_bss_0 {
-    u8 pad_0[0xF0];
-    u32 unk_F0;
-    u8 pad_F4[0x2C];
-    u32 unk_120;
-};
-
 
 void fn_3_368C(void) {
     u32 flags;
@@ -2309,33 +2030,6 @@ void fn_3_368C(void) {
 }
 
 /* ==== fn_3_381C ==== */
-typedef struct {
-    s32 unk_0;
-    s32 unk_4;
-    s32 unk_8;
-    u8 pad_C[0xE4];
-    u32 unk_F0;
-    u8 pad_F4[0x20];
-    u32 unk_114;
-    u8 pad_118[8];
-    s32 unk_120;
-} ObjA;
-
-typedef struct {
-    u8 pad_0[0x850];
-    void *unk_850;
-    u8 pad_854[0x3B28];
-    u8 unk_437C;
-    u8 pad_437D[0x23];
-    u32 unk_43A0;
-    u8 unk_43A4;
-    u8 pad_43A5[3];
-    u32 unk_43A8;
-} ObjB;
-
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-
-
 
 void fn_3_381C(void) {
     if (fn_1_1310E0() != 0) {
@@ -2375,15 +2069,12 @@ void fn_3_381C(void) {
         return;
     }
     lbl_3_bss_120 = 0x5f;
-    {
-        u32 *p = &lbl_3_data_B4;
-        if ((s32)*p != -1) {
-            lbl_3_bss_120 = *p;
-            *p = -1;
-        }
+    if (lbl_3_data_B4 != -1) {
+        lbl_3_bss_120 = lbl_3_data_B4;
+        lbl_3_data_B4 = -1;
     }
     if ((lbl_3_bss_120 == 0x5f && !(lbl_3_bss_F0.flags & 0x04000000)) || (lbl_3_bss_F0.flags & 0x01000000)) {
-        fn_1_4A00(0, 0xf, (void *)lbl_3_bss_20850);
+        fn_1_4A00(0, 0xf, lbl_3_bss_20850);
         lbl_3_bss_243A8 = 0;
     } else if (lbl_3_bss_120 == 0x5f && (lbl_3_bss_F0.flags & 0x04000000)) {
         lbl_3_bss_F0.flags |= 0x02000000;
@@ -2391,21 +2082,6 @@ void fn_3_381C(void) {
 }
 
 /* ==== fn_3_39F0 ==== */
-
-struct Selection {
-    u8 pad_0[8];
-    s16 unk_8;
-};
-struct State {
-    u8 pad_0[0x4374];
-    void (*unk_4374)(u32);
-    u32 unk_4378;
-    u8 pad_437C[0x24];
-    s32 unk_43A0;
-    u8 unk_43A4;
-    u8 pad_43A5[0x1B];
-    u8 unk_43C0[1];
-};
 
 void fn_3_39F0(void) {
     if ((s32)fn_1_B7F08() == 1 && save_unk_28 == 0 || save_unk_24 == 0) {
@@ -2439,30 +2115,17 @@ MenuEntry lbl_3_data_1748[5] = {
 
 /* ==== fn_3_3AE8 ==== */
 
-typedef struct {
-    u8 pad_0[0x4];
-    u8 unk_4;
-} Obj_1_bss_970_np_fn_3_3AE8;
-
-
-
-/* Retail literal pool (lbl_3_rodata_0 .. 0xF8), primed in first-use order. */
-
-/* Wraps a menu cursor into [0, max]. */
-
 void fn_3_3AE8(s16 arg0, MenuEntry *arg1, s16 arg2) {
-    CustomizeState *state;
     s16 idx;
     u16 i;
     f32 x;
     f32 y;
 
-    state = &lbl_3_bss_F0;
-    idx = state->controller;
+    idx = lbl_3_bss_F0.controller;
     i = 0;
-    if (fn_1_4C10() == 0 && ((lbl_1_bss_9F8[idx].held.analog >> 9) & 1) == 0) {
+    if (fn_1_4C10() == 0 && PAD_BIT(lbl_1_bss_9F8[idx].held.analog, 9) == 0) {
         if (arg1 != NULL) {
-            s16 player = state->controller;
+            s16 player = lbl_3_bss_F0.controller;
             s16 d = 0;
             s32 sel;
             s32 max;
@@ -2483,14 +2146,14 @@ void fn_3_3AE8(s16 arg0, MenuEntry *arg1, s16 arg2) {
             }
             lbl_1_bss_970.unk_4 = sel;
         }
-        if ((lbl_1_bss_9F8[idx].pressed.buttons >> 8) & 1) {
+        if (PAD_BIT(lbl_1_bss_9F8[idx].pressed.buttons, 8)) {
             lbl_3_bss_2C580 = arg1[lbl_1_bss_970.unk_4].unk_2;
             fn_1_4A00(0, 15, lbl_3_bss_20850);
             lbl_3_data_A8[0] = 15;
             lbl_1_bss_6EAB4 |= 0x24;
         }
     }
-    if ((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1) {
+    if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 9)) {
         fn_1_4A00(0, 15, lbl_3_bss_20850);
         lbl_3_data_A8[0] = 16;
         lbl_3_bss_2C580 = arg2;
@@ -2531,7 +2194,6 @@ void fn_3_3AE8(s16 arg0, MenuEntry *arg1, s16 arg2) {
 
 /* ==== fn_3_3E58 ==== */
 
-
 void fn_3_3E58(void) {
     fn_1_4A00(1, 15, lbl_3_bss_20850);
     lbl_3_bss_243A8 = 0;
@@ -2548,10 +2210,9 @@ void fn_3_3E58(void) {
 
 /* ==== fn_3_3F20 ==== */
 
-
 extern u32 lbl_801A66A8;
 
-static inline s16 fn_3_3F20_Move(s16 idx) {
+static inline s16 menu_step(s16 idx) {
     s16 d = 0;
 
     if (PAD_BIT(lbl_1_bss_9F8[idx].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[idx].repeat.analog, 0)) {
@@ -2567,19 +2228,17 @@ static inline s16 fn_3_3F20_Move(s16 idx) {
     return d;
 }
 
-static inline void fn_3_3F20_Select(void) {
+static inline void menu_select(void) {
     s16 err;
     s16 d;
     s16 idx;
     s32 val;
-    CustomizeState *pObj;
 
     err = 0;
     idx = lbl_3_bss_F0.controller;
-    d = fn_3_3F20_Move(idx);
-    pObj = &lbl_3_bss_F0;
-    val = pObj->unk_4 + d;
-    pObj->unk_4 = val > 2 ? 0 : val < 0 ? 2 : val;
+    d = menu_step(idx);
+    val = lbl_3_bss_F0.unk_4 + d;
+    lbl_3_bss_F0.unk_4 = val > 2 ? 0 : val < 0 ? 2 : val;
     if (PAD_BIT(lbl_1_bss_9F8[idx].pressed.buttons, 8)) {
         err = 1;
         fn_1_A2D84(0xA9010100);
@@ -2594,7 +2253,7 @@ static inline void fn_3_3F20_Select(void) {
     if (err == -1) {
         lbl_3_bss_120 = 0x5e;
     } else if (err == 1) {
-        switch (pObj->unk_4) {
+        switch (lbl_3_bss_F0.unk_4) {
         case 0:
             lbl_3_bss_120 = 0x5e;
             break;
@@ -2619,7 +2278,7 @@ void fn_3_3F20(void) {
         if (lbl_3_bss_120 != -1) {
             customize_change_scene();
         } else {
-            fn_3_3F20_Select();
+            menu_select();
         }
     }
 }
@@ -2685,7 +2344,6 @@ void fn_3_4218(void) {
 
 /* ==== fn_3_4380 ==== */
 
-
 typedef struct {
     u8 pad_0[0x9E];
     u8 controller;
@@ -2727,11 +2385,7 @@ void fn_3_4380(void) {
 
 /* ==== fn_3_4538 ==== */
 
-
-
-
 s32 fn_3_4538(void) {
-    CustomizeState *state;
     s16 port;
     s32 result;
     s16 dx;
@@ -2742,10 +2396,9 @@ s32 fn_3_4538(void) {
     s16 i;
     s16 lo, hi, x, y;
 
-    state = &lbl_3_bss_F0;
+    port = lbl_3_bss_F0.controller;
+    index = lbl_3_bss_F0.index;
     prev = lbl_3_data_C4;
-    port = state->controller;
-    index = state->index;
     result = 0;
     dx = 0;
     dy = 0;
@@ -2797,7 +2450,7 @@ s32 fn_3_4538(void) {
         lbl_3_bss_140[index].unk_81A0 = lbl_3_bss_243C0.unk_81A0;
         lbl_3_bss_140[index].unk_5 = lbl_3_bss_243C0.unk_81A0;
     }
-    if (fn_1_F7BE4(lbl_3_data_C4) && fn_3_837C(state->index) == 1) {
+    if (fn_1_F7BE4(lbl_3_data_C4) && fn_3_837C(lbl_3_bss_F0.index) == 1) {
         if (PAD_BIT(lbl_1_bss_9F8[port].pressed.buttons, 12) || PAD_BIT(lbl_1_bss_9F8[port].pressed.buttons, 11)) {
             result = 12;
             fn_1_A2D84(0xA9010100);
@@ -2814,21 +2467,6 @@ s32 fn_3_4538(void) {
 }
 
 /* ==== fn_3_48E0 ==== */
-
-typedef struct {
-    s16 index;
-} Sig_fn_3_AF8_Fn3AF8Arg;
-
-typedef struct {
-    u32 flags;   /* 0x00 */
-    u32 unk_4;   /* 0x04 */
-    s16 unk_8;   /* 0x08 */
-    u8 pad_a[0x1A];
-    u32 unk_24;  /* 0x24 */
-    u8 pad_28[0x8];
-} Fn3_48E0_State;
-
-
 
 void fn_3_48E0(void) {
     s16 res;
@@ -2959,7 +2597,7 @@ void fn_3_4C58(void) {
         CustomizeModel *dst = &lbl_3_bss_2C7C0[i];
         CustomizeEntry *entry = &lbl_3_bss_20860[i];
         u8 *src = lbl_3_bss_21960[i];
-        u8 v5 = m->unk_5;
+        u8 machine = m->unk_5;
         dst->unk_C = 0x80000000;
         if (m->unk_7 == 0) continue;
         if ((m->flags & 0x80000000) == 0) continue;
@@ -2987,7 +2625,7 @@ void fn_3_4C58(void) {
             if ((m->flags & 0x40000000) != 0) {
                 entry->unk_390 &= ~0x04000000;
                 entry->unk_3A0 = 0;
-            } else m->unk_5 = v5;
+            } else m->unk_5 = machine;
         }
     }
 }
@@ -3004,12 +2642,6 @@ static inline void load_items(void) {
 
 /* ==== fn_3_4F08 ==== */
 
-
-struct B0 {
-    u8 pad_0[0x18];
-    u16 unk_18;
-};
-
 struct F0 {
     u32 flags;
     u32 pad_4;
@@ -3018,34 +2650,13 @@ struct F0 {
     s16 unk_C;
 };
 
-
-typedef struct lbl_3_bss_18_t {
-    u16 unk_18;
-    u8 pad_2[0x6];
-} lbl_3_bss_18_t;
-
-typedef struct lbl_3_bss_F0_t {
-    u8 byte_F0;
-    u8 pad_1[0x2f];
-} lbl_3_bss_F0_t;
-
-typedef struct lbl_3_bss_120_t {
-    u8 byte_120;
-    u8 pad_1[0x1f];
-} lbl_3_bss_120_t;
-
 void fn_3_4F08(void) {
-    CustomizeState *f;
-    CustomizeItem *q;
     s16 i;
 
     lbl_3_bss_18 = 10;
-    f = &lbl_3_bss_F0;
-    fn_3_0(f->index, 1);
-    q = lbl_3_bss_6D8C0;
+    fn_3_0(lbl_3_bss_F0.index, 1);
     for (i = 0; i < fn_1_14F014(); i++) {
-        fn_1_14E9E4(i, q);
-        q++;
+        fn_1_14E9E4(i, &lbl_3_bss_6D8C0[i]);
     }
     fn_3_6F90();
     if (lbl_1_bss_966 == 0x5d && (lbl_3_bss_F0.flags & 0x2000000)) {
@@ -3056,7 +2667,7 @@ void fn_3_4F08(void) {
         fn_3_4C58();
         fn_1_4A00(1, 0xf, lbl_3_bss_20850);
         lbl_3_bss_243A8 = 0;
-        if ((s32)lbl_3_data_B8 == -1) {
+        if (lbl_3_data_B8 == -1) {
             fn_8006FDEC();
             lbl_3_data_B8 = fn_1_3F8C("CD_SaveNoSel", (TaskCallback)fn_3_29C94, 0, 8);
         }
@@ -3071,17 +2682,6 @@ void fn_3_4F08(void) {
 }
 
 /* ==== fn_3_5070 ==== */
-typedef struct {
-    s16 unk_0;
-    s16 unk_2;
-    s16 unk_4;
-    s16 player;
-    s16 sel;
-    s16 unk_A;
-    s16 state;
-    s16 values[4];
-} CustomizeMenu;
-
 
 /* value + delta clamped to [lo, hi]; the sum is formed inside so the operand
  * temporaries are created in retail's order (value load before the delta). */
@@ -3090,13 +2690,9 @@ static inline s32 stepMenuValue(s32 value, s32 delta, s16 lo, s16 hi) {
     return sum < lo ? lo : (sum > hi ? hi : sum);
 }
 
-/* The value table of the menu record; the helper's local is numbered with the inlined body. */
-static inline s16 *menuValues(void) { s16 *p = &lbl_3_bss_F0.unk_E; return p; }
-
 s16 fn_3_5070(void) {
     s16 v;
     s16 player = lbl_3_bss_F0.controller;
-    s16 *values;
     s16 dir;
     s16 lo;
     s16 hi;
@@ -3114,10 +2710,10 @@ s16 fn_3_5070(void) {
     switch (state) {
     case 0:
         dir = 0;
-        if ((PAD_BIT(lbl_1_bss_9F8[player].repeat.buttons, 0)) || (PAD_BIT(lbl_1_bss_9F8[player].repeat.analog, 0))) {
+        if (PAD_BIT(lbl_1_bss_9F8[player].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[player].repeat.analog, 0)) {
             dir = -1;
         }
-        if ((PAD_BIT(lbl_1_bss_9F8[player].repeat.buttons, 1)) || (PAD_BIT(lbl_1_bss_9F8[player].repeat.analog, 1))) {
+        if (PAD_BIT(lbl_1_bss_9F8[player].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[player].repeat.analog, 1)) {
             dir++;
         }
         if (dir != 0) {
@@ -3162,33 +2758,28 @@ s16 fn_3_5070(void) {
                 lo = 2;
             }
         }
-        values = menuValues();
-        v = values[state];
+        v = lbl_3_bss_F0.choice[state];
         if (v < lo) {
             v = lo;
         } else if (v > hi) {
             v = hi;
         }
-        values[state] = v;
-        old = values[lbl_3_bss_F0.unk_C];
+        lbl_3_bss_F0.choice[state] = v;
+        old = lbl_3_bss_F0.choice[lbl_3_bss_F0.unk_C];
         dir = 0;
-        if ((PAD_BIT(lbl_1_bss_9F8[player].repeat.buttons, 0)) || (PAD_BIT(lbl_1_bss_9F8[player].repeat.analog, 0))) {
+        if (PAD_BIT(lbl_1_bss_9F8[player].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[player].repeat.analog, 0)) {
             dir = -1;
         }
-        if ((PAD_BIT(lbl_1_bss_9F8[player].repeat.buttons, 1)) || (PAD_BIT(lbl_1_bss_9F8[player].repeat.analog, 1))) {
+        if (PAD_BIT(lbl_1_bss_9F8[player].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[player].repeat.analog, 1)) {
             dir++;
         }
-        /* Read the active menu state after polling input. */
-        {
-            s32 state = (s16)lbl_3_bss_F0.unk_C;
-            values[state] = stepMenuValue(values[state], dir, lo, hi);
-        }
-        if (old != values[lbl_3_bss_F0.unk_C]) {
+        lbl_3_bss_F0.choice[lbl_3_bss_F0.unk_C] = stepMenuValue(lbl_3_bss_F0.choice[lbl_3_bss_F0.unk_C], dir, lo, hi);
+        if (old != lbl_3_bss_F0.choice[lbl_3_bss_F0.unk_C]) {
             fn_1_A2D84(0xA9010000);
         }
         if (PAD_BIT(lbl_1_bss_9F8[player].pressed.buttons, 8)) {
             if (!(lbl_3_bss_140[lbl_3_bss_F0.index].flags & 0x80000000)) {
-                switch (values[lbl_3_bss_F0.unk_C]) {
+                switch (lbl_3_bss_F0.choice[lbl_3_bss_F0.unk_C]) {
                 case 0:
                     result = 1;
                     break;
@@ -3197,7 +2788,7 @@ s16 fn_3_5070(void) {
                     break;
                 }
             } else {
-                switch (values[lbl_3_bss_F0.unk_C]) {
+                switch (lbl_3_bss_F0.choice[lbl_3_bss_F0.unk_C]) {
                 case 0:
                     result = 3;
                     break;
@@ -3228,11 +2819,21 @@ s16 fn_3_5070(void) {
 
 /* ==== fn_3_5500 ==== */
 
-/* retail reads and writes +0x0 as a word (lwz/stw), where globals.h types it as bytes */
+/* the confirm dialog's pad: left and right choose, B also chooses no */
+static inline void dialog_input(s16 ctrl) {
+    customize_save_move(ctrl, &lbl_3_bss_6DD74);
+    if (PAD_BIT(lbl_1_bss_9F8[ctrl].pressed.buttons, 9)) {
+        lbl_3_bss_6DD74 = 1;
+    }
+}
 
-
-
-/* the retail TU's .bss objects this function uses, likewise */
+/* draws the confirm dialog: the question with the current save slot name, and the yes and no under it */
+#define DIALOG_DRAW(MSGTBL)                                  \
+    do {                                                     \
+        CUSTOMIZE_CONFIRM_PANEL();                           \
+        customize_save_text((MSGTBL)[lbl_801A66B4], 220.0f); \
+        fn_3_E64(&lbl_3_bss_6DD74);                          \
+    } while (0)
 
 /* the shared exit of results 1 to 5: next mode, then fn_1_FDFF4 and fn_1_4A00 */
 static inline void result_exit(s32 next) {
@@ -3245,7 +2846,6 @@ static inline void result_exit(s32 next) {
 void fn_3_5500(void) {
     s16 port;
     s16 result;
-    u32 buttons;
 
     port = lbl_3_bss_F0.controller;
     if (lbl_3_bss_120 == -1) {
@@ -3270,22 +2870,9 @@ void fn_3_5500(void) {
     }
 
     if (lbl_3_bss_1D != 0) {
-        CUSTOMIZE_CONFIRM_PANEL();
-        customize_save_text(lbl_3_data_F00[lbl_801A66B4], 220.0f);
-        fn_3_E64(&lbl_3_bss_6DD74);
-        if ((PAD_BIT(lbl_1_bss_9F8[port].repeat.buttons, 0)) || (PAD_BIT(lbl_1_bss_9F8[port].repeat.analog, 0))) {
-            lbl_3_bss_6DD74 = 0;
-            fn_1_A2D84(0xA9011300);
-        }
-        if ((PAD_BIT(lbl_1_bss_9F8[port].repeat.buttons, 1)) || (PAD_BIT(lbl_1_bss_9F8[port].repeat.analog, 1))) {
-            lbl_3_bss_6DD74 = 1;
-            fn_1_A2D84(0xA9011300);
-        }
-        if (PAD_BIT(lbl_1_bss_9F8[port].pressed.buttons, 9)) {
-            lbl_3_bss_6DD74 = 1;
-        }
-        buttons = lbl_1_bss_9F8[port].pressed.buttons;
-        if (((buttons >> 8) & 1) || ((buttons >> 9) & 1)) {
+        DIALOG_DRAW(lbl_3_data_F00);
+        dialog_input(port);
+        if (PAD_BIT(lbl_1_bss_9F8[port].pressed.buttons, 8) || PAD_BIT(lbl_1_bss_9F8[port].pressed.buttons, 9)) {
             lbl_3_bss_1D = 0;
             if (lbl_3_bss_6DD74 == 0) {
                 result = 6;
@@ -3344,8 +2931,6 @@ void fn_3_5500(void) {
 
 /* ==== fn_3_5A50 ==== */
 
-
-
 void fn_3_5A50(void) {
     s16 i;
     for (i = 0; i < 4; i++) fn_3_5E88(i);
@@ -3375,7 +2960,6 @@ void fn_3_5A50(void) {
 }
 
 /* ==== fn_3_5B9C ==== */
-
 
 void fn_3_5B9C(void) {
     s16 i;
@@ -3430,9 +3014,6 @@ void fn_3_5CE4(Vec3 *pos, Vec3 *target) {
 
 /* ==== fn_3_5D84 ==== */
 
-
-
-
 void fn_3_5D84(s16 index) {
     lbl_3_bss_20860[index].value = -1;
     if (lbl_3_bss_140[index].flags & 0x80000000) {
@@ -3450,10 +3031,6 @@ void fn_3_5D84(s16 index) {
 }
 
 /* ==== fn_3_5E88 ==== */
-
-
-
-
 
 void fn_3_5E88(s16 index) {
     if (lbl_3_bss_20860[index].value != -1) {
@@ -3539,10 +3116,8 @@ void fn_3_61B8(void) {
 
 /* ==== fn_3_6270 ==== */
 
-
-
 /* the pad part as a helper: its locals take their own registers, as in retail */
-static inline void pad_input(void) {
+static inline void shop_input(void) {
     s16 horiz;
     s16 vert;
     s32 port;
@@ -3551,12 +3126,12 @@ static inline void pad_input(void) {
     horiz = 0;
     vert = 0;
     port = lbl_3_bss_F0.controller;
-    if ((lbl_1_bss_9F8[port].repeat.buttons >> 3) & 1 || (lbl_1_bss_9F8[port].repeat.analog >> 3) & 1) {
+    if (PAD_BIT(lbl_1_bss_9F8[port].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[port].repeat.analog, 3)) {
         vert--;
         fn_1_A2D84(0xA9010000);
         lbl_801A66A8 = 0;
     }
-    if ((lbl_1_bss_9F8[port].repeat.buttons >> 2) & 1 || (lbl_1_bss_9F8[port].repeat.analog >> 2) & 1) {
+    if (PAD_BIT(lbl_1_bss_9F8[port].repeat.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[port].repeat.analog, 2)) {
         vert++;
         fn_1_A2D84(0xA9010000);
         lbl_801A66A8 = 0;
@@ -3564,11 +3139,11 @@ static inline void pad_input(void) {
     next = lbl_3_bss_20844 + vert;
     lbl_3_bss_20844 = next > 2 ? 0 : (next < 0 ? 2 : next);
 
-    if ((lbl_1_bss_9F8[port].pressed.buttons >> 9) & 1) {
+    if (PAD_BIT(lbl_1_bss_9F8[port].pressed.buttons, 9)) {
         horiz = -1;
         fn_1_A2D84(0xA9010200);
     }
-    if ((lbl_1_bss_9F8[port].pressed.buttons >> 8) & 1) {
+    if (PAD_BIT(lbl_1_bss_9F8[port].pressed.buttons, 8)) {
         horiz = 1;
         fn_1_A2D84(0xA9010100);
     }
@@ -3620,7 +3195,7 @@ void fn_3_6270(void) {
         return;
     }
 
-    pad_input();
+    shop_input();
 }
 
 /* ==== fn_3_6540 ==== */
@@ -3650,7 +3225,6 @@ static void customize_layout_rodata_face(volatile f32 *o, const char *volatile *
 }
 
 /* ==== fn_3_65B0 ==== */
-
 
 void fn_3_65B0(u32 value) {
     switch ((u16)value) {
@@ -3728,9 +3302,7 @@ void fn_3_65B0(u32 value) {
     }
 }
 
-
 /* ==== fn_3_679C ==== */
-
 
 void fn_3_679C(void) {
     u32 button = fn_1_15BBC4();
@@ -3748,23 +3320,6 @@ void fn_3_679C(void) {
 }
 
 /* ==== fn_3_680C ==== */
-
-typedef struct {
-    u8 pad_0[0x324];
-    u32 unk_324;
-    u8 pad_328[0x118];
-} Slot_3_bss_20854;
-
-
-typedef struct {
-    u8 pad_0[0xC2];
-    s16 unk_C2;
-    s16 unk_C4;
-    u8 pad_C6[0xA];
-} fn_3_680C_Obj_3_bss_20;
-
-/* the retail TU's .data objects this function uses, at their retail offsets */
-
 
 void fn_3_680C(void) {
     s16 i;
@@ -3808,13 +3363,8 @@ void fn_3_680C(void) {
 
 /* ==== fn_3_6AC4 ==== */
 
-
-
-/* one frame of the 7E084 list (7E23C entries) for the pad in F0's unk_6: the pad's 0x10/0x12 bits 3 and 2 move the
- * cursor (bss_20 +0xC2) up and down, clamped to the list; on a move, sound 0xA9010000 (sound_play), course_unload when
- * the old entry's unk_2 is 1 and course_map_load(unk_6) when the new one's is; scrolls (fn_3_BD00, +0xC4) when the
- * cursor leaves the rows fn_3_7A08 reports. Bit 8 of +0x8 takes the entry's unk_4 from 7F0C0 +0x48F8 when
- * fn_1_F9028(unk_0) is 0 and the amount covers it. Returns -1 when bit 9 of +0x0 is set, else 0 */
+/* one frame of the item shop (the lbl_3_bss_7E084 list): up and down move the cursor, load the course under it and
+ * scroll the rows fn_3_7A08 reports; A buys the entry if it is not owned and there is enough money. -1 when B is held */
 s16 fn_3_6AC4(void) {
     s16 old;
     s16 lo;
@@ -3849,8 +3399,9 @@ s16 fn_3_6AC4(void) {
         lbl_3_bss_20.index = cur;
 
         if (old != (s16)cur && lbl_3_bss_7E23C > 0) {
-            /* byte offset, so retail's addi; lhax form */
-            if (*(s16 *)((u8 *)lbl_3_bss_7E084 + old * 10 + 2) == 1) {
+            CustomizeCourse *course = &lbl_3_bss_7E084[old];
+
+            if (course->unk_2 == 1) {
                 fn_1_7B4C0();
             }
             if (lbl_3_bss_7E084[lbl_3_bss_20.index].unk_2 == 1) {
@@ -3860,7 +3411,7 @@ s16 fn_3_6AC4(void) {
             lbl_801A66A8 = 0;
             fn_3_7A08(&lo, &hi, 5);
             if (lbl_3_bss_20.index < lo || lbl_3_bss_20.index > hi) {
-                fn_3_BD00(delta, 0, (s16)(d * 10), 0x08000001);
+                fn_3_BD00(delta, 0, d * 10, 0x08000001);
                 lbl_3_bss_20.scroll -= delta;
             }
         }
@@ -3891,9 +3442,6 @@ s16 fn_3_6AC4(void) {
 
 /* ==== fn_3_6D2C ==== */
 
-
-
-
 void fn_3_6D2C(void) {
     if (lbl_3_bss_120 == -1) {
         fn_1_4C10();
@@ -3902,7 +3450,7 @@ void fn_3_6D2C(void) {
     if (!customize_input_blocked()) {
         if (lbl_3_bss_120 != -1) {
             customize_change_scene();
-        } else if (fn_3_6AC4() == (s16)-1) {
+        } else if (fn_3_6AC4() == -1) {
             fn_1_4A00(0, 15, lbl_3_bss_20850);
             lbl_3_bss_243A8 = 0;
             lbl_3_bss_120 = 110;
@@ -3912,72 +3460,25 @@ void fn_3_6D2C(void) {
 
 /* ==== fn_3_6E14 ==== */
 
-
-struct Obj3_Idx {
-    u8 pad_0[0xC2];
-    s16 idx;
-};
-
-struct Obj3_Tab {
-    u8 pad_0[0x850];
-    u32 arg;
-    u32 base;
-};
-
-
-
-typedef struct lbl_3_bss_C_t {
-    s32 unk_C;
-    u8 pad_4[0x8];
-} lbl_3_bss_C_t;
-
-typedef struct lbl_3_bss_20_t {
-    u8 byte_20;
-    u8 pad_1[0xcf];
-} lbl_3_bss_20_t;
-
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-
-static inline void fn_3_6E14_each(void) {
+static inline void free_machines(void) {
     s16 i;
-    for (i = 0; i < 0x29; i++) {
-        fn_1_7F934((void *)((u8 *)lbl_3_bss_20854 + i * 0x440));
+    for (i = 0; i < 41; i++) {
+        fn_1_7F934(&lbl_3_bss_20854[i]);
     }
 }
 
 void fn_3_6E14(void) {
-    s16 *arr = (s16 *)lbl_3_bss_7E084;
-
-    if (arr[lbl_3_bss_20.index * 5 + 1] == 1) {
+    if (lbl_3_bss_7E084[lbl_3_bss_20.index].unk_2 == 1) {
         fn_1_7B4C0();
     }
 
-    if (lbl_3_data_11D4 != -1) {
-        fn_1_12A2B8(1);
-        fn_1_12A2D0(lbl_3_data_11D4);
-    } else {
-        fn_1_12A2B8(0);
-    }
-
-    fn_3_6E14_each();
-
-    if (lbl_1_bss_6D82C != 0) {
-        fn_80071718((void *)lbl_1_bss_6D82C);
-        lbl_1_bss_6D82C = 0;
-    }
-
-    if (lbl_3_data_11D4 != -1) {
-        fn_1_12A734(lbl_3_data_11D4);
-    }
-
-    lbl_3_data_11D4 = -1;
-    fn_1_12A2B8(0);
+    fn_3_60C8();
 
     if (lbl_3_bss_8 != 0 && lbl_3_bss_C != 0) {
         fn_1_F9A80();
     }
 
-    if (-1 != lbl_3_data_B8) {
+    if (lbl_3_data_B8 != -1) {
         fn_1_435C(lbl_3_bss_20850);
         fn_1_426C(lbl_3_data_B8);
         lbl_3_data_B8 = -1;
@@ -3987,7 +3488,6 @@ void fn_3_6E14(void) {
 }
 
 /* ==== fn_3_6F90 ==== */
-
 
 void fn_3_6F90(void) {
     s16 counts[3];
@@ -4015,7 +3515,6 @@ static inline void sort_items(s16 *counts) {
 }
 
 /* ==== fn_3_7038 ==== */
-
 
 void fn_3_7038(void) {
     s16 i;
@@ -4076,26 +3575,12 @@ void fn_3_7038(void) {
 
 /* ==== fn_3_7360 ==== */
 
-typedef struct {
-    u8 pad_0[0xC2];
-    s16 unk_C2;
-    s16 unk_C4;
-    u8 pad_C6[0xA];
-} Obj_3_bss_20;
-
-
-
-
-/* one frame of the 7E084 list (7E23C entries) for the pad in F0's unk_6: the pad's 0x10/0x12 bits 3 and 2 move the
- * cursor (bss_20 +0xC2) up and down, clamped to the list; on a move, sound 0xA9010000 (sound_play), course_unload when
- * the old entry's unk_2 is 1 and course_map_load(unk_6) when the new one's is; scrolls (fn_3_BD00, +0xC4) when the
- * cursor leaves the rows fn_3_7A08 reports. Bit 8 of +0x8 takes the entry's unk_4 from 7F0C0 +0x48F8 when
- * fn_1_F9028(unk_0) is 0 and the amount covers it. Returns -1 when bit 9 of +0x0 is set, else 0 */
+/* one frame of the parts shop (the lbl_3_bss_7E6F0 list), like fn_3_6AC4. -1 when B is held */
 s16 fn_3_7360(void) {
     s32 cur;
     s32 max;
     s16 old;
-    CustomizePanel *s;
+    CustomizePanel *panel;
     s16 lo;
     s32 d;
     s16 id;
@@ -4114,8 +3599,8 @@ s16 fn_3_7360(void) {
     }
 
     d = delta;
-    s = &lbl_3_bss_20;
-    old = s->index;
+    panel = &lbl_3_bss_20;
+    old = panel->index;
     cur = old;
     cur += d;
     if (cur < 0) {
@@ -4126,22 +3611,22 @@ s16 fn_3_7360(void) {
             cur = max;
         }
     }
-    s->index = cur;
-        lbl_3_bss_18 = (lbl_3_bss_18 + 1 < 10) ? lbl_3_bss_18 + 1 : 10;
-    if (old != s->index) {
+    panel->index = cur;
+    lbl_3_bss_18 = (lbl_3_bss_18 + 1 < 10) ? lbl_3_bss_18 + 1 : 10;
+    if (old != panel->index) {
         lbl_3_bss_18 = 0;
         fn_1_A2D84(0xA9010000);
         lbl_801A66A8 = 0;
-        if (old != s->index) {
+        if (old != panel->index) {
             fn_3_7A08(&lo, &hi, 6);
-            if (s->index < lo || s->index > hi) {
-                fn_3_BD00(delta, 0, (s16)(d * 10), 0x08000001);
+            if (panel->index < lo || panel->index > hi) {
+                fn_3_BD00(delta, 0, d * 10, 0x08000001);
                 lbl_3_bss_20.scroll -= delta;
             }
         }
     }
     if (PAD_BIT(lbl_1_bss_9F8[port].pressed.buttons, 8)) {
-        CustomizeItem *entry = &lbl_3_bss_7E6F0[s->index];
+        CustomizeItem *entry = &lbl_3_bss_7E6F0[panel->index];
 
         id = entry->unk_0;
         cost = entry->unk_A;
@@ -4165,7 +3650,6 @@ s16 fn_3_7360(void) {
 
 /* ==== fn_3_7594 ==== */
 
-
 void fn_3_7594(void) {
     if (lbl_3_bss_120 == -1) {
         fn_1_4C10();
@@ -4186,7 +3670,6 @@ void fn_3_7594(void) {
 }
 
 /* ==== fn_3_7688 ==== */
-
 
 void fn_3_7688(void) {
     if (lbl_3_bss_8 != 0 && lbl_3_bss_C != 0) {
@@ -4220,14 +3703,13 @@ void fn_3_7688(void) {
 
 void fn_3_7770(void) {
     fn_1_4A00(1, 0xf, lbl_3_bss_20850);
-    lbl_3_data_A8[0] = (u16)-1;
+    lbl_3_data_A8[0] = -1;
 }
 
 /* ==== fn_3_77B0 ==== */
 
-
 void fn_3_77B0(void) {
-    if (((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1) != 0 && fn_1_4C10() == 0) {
+    if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 9) != 0 && fn_1_4C10() == 0) {
         fn_1_4A00(0, 15, lbl_3_bss_20850);
         lbl_3_data_A8[0] = 0x10;
     }
@@ -4240,17 +3722,17 @@ void fn_3_77B0(void) {
 }
 
 /* ==== fn_3_7864 ==== */
-// fn_3_7864: empty in retail (single blr).
+/* empty in retail too */
 void fn_3_7864(void) {
 }
 
 /* ==== fn_3_7868 ==== */
-// fn_3_7868: empty in retail (single blr).
+/* empty in retail too */
 void fn_3_7868(void) {
 }
 
 /* ==== fn_3_786C ==== */
-// fn_3_786C: empty in retail (single blr).
+/* empty in retail too */
 void fn_3_786C(void) {
 }
 
@@ -4388,7 +3870,6 @@ void fn_3_7B94(void) {
 
 /* ==== fn_3_7CF8 ==== */
 
-
 void fn_3_7CF8(void) {
     load_items();
     fn_3_6F90();
@@ -4410,7 +3891,6 @@ static void customize_clear_paint(void) {
 }
 
 /* ==== fn_3_7E5C ==== */
-
 
 /* the position of the selected part in its category's list */
 static inline s16 find_part(void) {
@@ -4519,9 +3999,9 @@ s16 fn_3_83CC(void)
     slot = lbl_3_bss_F0.index;
     step = 0;
 
-    if ((PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 8)))
+    if (PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 8))
         tabStep = -1;
-    if ((PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 9)))
+    if (PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 9))
         tabStep++;
     if (tabStep) {
         s32 category;
@@ -4533,11 +4013,11 @@ s16 fn_3_83CC(void)
     /* Observe the current UI mode separately from the following list scan. */
     if (lbl_3_bss_20.category != 3) {
         s32 next;
-        if (((PAD_BIT(lbl_1_bss_9F8[controller].repeat.buttons, 3))) ||
-            ((PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 3))))
+        if (PAD_BIT(lbl_1_bss_9F8[controller].repeat.buttons, 3) ||
+            PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 3))
             step = -1;
-        if (((PAD_BIT(lbl_1_bss_9F8[controller].repeat.buttons, 2))) ||
-            ((PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 2))))
+        if (PAD_BIT(lbl_1_bss_9F8[controller].repeat.buttons, 2) ||
+            PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 2))
             step++;
         for (oldIndex = 0; oldIndex < lbl_3_bss_20.choices[lbl_3_bss_20.category].count; oldIndex++) {
             if (lbl_3_bss_20.choices[lbl_3_bss_20.category].items[oldIndex] ==
@@ -4570,7 +4050,6 @@ s16 fn_3_83CC(void)
             }
             if (oldIndex != newIndex) {
                 s16 selected;
-                s32 selectedValue;
                 s16 top;
                 s16 bottom;
                 for (selected = 0; selected < lbl_3_bss_20.choices[lbl_3_bss_20.category].count; selected++) {
@@ -4578,11 +4057,9 @@ s16 fn_3_83CC(void)
                         lbl_3_bss_20.parts[lbl_3_bss_20.category].id)
                         break;
                 }
-                selectedValue = selected;
-                top = -lbl_3_bss_20.scroll;
                 lbl_3_bss_20.index = selected;
-                bottom = top + 5;
-                if (selectedValue < top || selectedValue > bottom) {
+                fn_3_7A08(&top, &bottom, 6);
+                if (lbl_3_bss_20.index < top || lbl_3_bss_20.index > bottom) {
                     fn_3_BD00(step, 0, (s32)(s16)(step * 10), 0x08000001);
                     lbl_3_bss_20.scroll -= step;
                 }
@@ -4605,11 +4082,11 @@ s16 fn_3_83CC(void)
             fn_3_BD00(1, 0, 10, 0x01000000);
             return 0;
         }
-        if (((PAD_BIT(lbl_1_bss_9F8[controller].repeat.buttons, 0))) ||
-            ((PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 0))))
+        if (PAD_BIT(lbl_1_bss_9F8[controller].repeat.buttons, 0) ||
+            PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 0))
             step = -1;
-        if (((PAD_BIT(lbl_1_bss_9F8[controller].repeat.buttons, 1))) ||
-            ((PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 1))))
+        if (PAD_BIT(lbl_1_bss_9F8[controller].repeat.buttons, 1) ||
+            PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 1))
             step++;
         if (step) {
             fn_1_A2D84(0xA9010000);
@@ -4636,25 +4113,24 @@ s16 fn_3_83CC(void)
         lbl_3_bss_20.machine = lbl_3_bss_7EBB0[selected];
     }
     {
-        s32 recordOffset = slot * 0x81C0;
-        fn_80008BA8((u8 *)&lbl_3_bss_140 + recordOffset + 0x81A4, &lbl_3_bss_20, 0x18);
-        ((u8 (*)[1])((u8 *)&lbl_3_bss_140 + 0x10000))[recordOffset][-0x7E60] = lbl_3_bss_20.machine;
-        if ((PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 11))) {
+        fn_80008BA8(lbl_3_bss_140[slot].parts, lbl_3_bss_20.parts, sizeof(lbl_3_bss_20.parts));
+        lbl_3_bss_140[slot].unk_81A0 = lbl_3_bss_20.machine;
+        if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 11)) {
             result = 12;
-            if (!!memcmp(&lbl_3_bss_243C0, (u8 *)&lbl_3_bss_140 + recordOffset, 0x81C0) == 1)
+            if (!!memcmp(&lbl_3_bss_243C0, &lbl_3_bss_140[slot], sizeof(CustomizePlayer)) == 1)
                 fn_1_A2D84(0xA9010100);
             lbl_3_bss_18 = 10;
         }
-        if (((PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 12))) ||
-            ((PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 8)))) {
+        if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 12) ||
+            PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 8)) {
             result = 11;
-            if (!!memcmp(&lbl_3_bss_243C0, (u8 *)&lbl_3_bss_140 + recordOffset, 0x81C0) == 1)
+            if (!!memcmp(&lbl_3_bss_243C0, &lbl_3_bss_140[slot], sizeof(CustomizePlayer)) == 1)
                 fn_1_A2D84(0xA9010100);
             else
                 fn_1_A2D84(0xA9010200);
             lbl_3_bss_18 = 10;
         }
-        if ((PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 9))) {
+        if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 9)) {
             result = 13;
             fn_1_A2D84(0xA9010200);
             lbl_3_bss_18 = 10;
@@ -4665,117 +4141,44 @@ s16 fn_3_83CC(void)
 
 /* ==== fn_3_8A90 ==== */
 
+/* nonzero when the edited save entry differs from the stored one */
 static inline s32 customize_save_differs(CustomizePlayer *save) {
     return memcmp(&lbl_3_bss_243C0, save, sizeof(CustomizePlayer)) != 0;
 }
 
-typedef struct {
-    s16 index;
-} Sig_fn_3_B30_Fn3B30Data;
-typedef struct Sig_fn_1_53BD8_Fn153BD8Color {
-    u8 r, g, b, a;
-} Sig_fn_1_53BD8_Fn153BD8Color;
-typedef struct Sig_fn_1_DCED0_fn_1_DCED0_Vec3 {
-    u32 x;
-    u32 y;
-    u32 z;
-} Sig_fn_1_DCED0_fn_1_DCED0_Vec3;
-typedef struct Sig_fn_1_DCED0_BgForObject {
-    Sig_fn_1_DCED0_fn_1_DCED0_Vec3 value00;
-    Sig_fn_1_DCED0_fn_1_DCED0_Vec3 value0c;
-    u8 unk18[0xc];
-    u32 value24;
-    u8 unk28[0x8];
-    f32 value30;
-    f32 value34;
-    f32 value38;
-    f32 value3c;
-    u8 unk40[0x30];
-    u8 unk70[1];
-} Sig_fn_1_DCED0_BgForObject;
-
-
-
-
-
-
-
-/* The TU's .rodata objects, in retail order. */
-
-/* The TU's .bss objects, in retail order (MWCC addresses them off the section base). */
-
-/* Returns to the previous screen through fn_3_B30. */
-#define SET_RETURN_CALLBACK()                                          \
-    do {                                                               \
-        customize_set_confirm(fn_3_B30);                   \
-        lbl_3_bss_F0.flags |= 0x40000000;                              \
-    } while (0)
-
-/* Confirm-dialog cursor: left/right move it between yes (0) and no (1). */
-static inline void dialog_cursor(s16 ctrl, u8 *choice) {
-    if ((lbl_1_bss_9F8[ctrl].repeat.buttons & 1) || (lbl_1_bss_9F8[ctrl].repeat.analog & 1)) {
-        *choice = 0;
-        fn_1_A2D84(0xA9011300);
-    }
-    if (((lbl_1_bss_9F8[ctrl].repeat.buttons >> 1) & 1) || ((lbl_1_bss_9F8[ctrl].repeat.analog >> 1) & 1)) {
-        *choice = 1;
-        fn_1_A2D84(0xA9011300);
-    }
-}
-/* Confirm-dialog input: B also selects no; A or B confirms the current choice. */
-#define DIALOG_INPUT(CONFIRM)                            \
-    do {                                                 \
-        u16 *held;                                       \
-        dialog_cursor(ctrl, &lbl_3_bss_6DD74);           \
-        held = &lbl_1_bss_9F8[ctrl].pressed.buttons;                \
-        if ((*held >> 9) & 1) {                          \
-            lbl_3_bss_6DD74 = 1;                         \
-        }                                                \
-        if (((*held >> 8) & 1) || ((*held >> 9) & 1)) {  \
-            CONFIRM                                      \
-        }                                                \
-    } while (0)
-
-/* Draws the dialog text MSG with the current save slot name. */
-#define DIALOG_DRAW(MSGTBL)                         \
-    do {                                            \
-        CUSTOMIZE_CONFIRM_PANEL();                                \
-        customize_save_text((MSGTBL)[lbl_801A66B4], 220.0f); \
-        fn_3_E64(&lbl_3_bss_6DD74);                 \
-    } while (0)
-
 void fn_3_8A90(void) {
-    CustomizeState *state;
     s16 idx = lbl_3_bss_F0.index;
     s16 ctrl = lbl_3_bss_F0.controller;
     s16 result;
 
-    state = &lbl_3_bss_F0;
-
     lbl_3_bss_7EC04 = 1;
     if (lbl_3_bss_1A != 0) {
-        DIALOG_INPUT({
+        dialog_input(ctrl);
+        if (PAD_BIT(lbl_1_bss_9F8[ctrl].pressed.buttons, 8) || PAD_BIT(lbl_1_bss_9F8[ctrl].pressed.buttons, 9)) {
             if (lbl_3_bss_6DD74 == 0) {
                 fn_1_A2D84(0xA9011100);
                 fn_1_FDFF4();
                 lbl_3_bss_120 = 0x5D;
                 fn_1_1280(1);
                 lbl_3_data_B4 = 0x5F;
-                SET_RETURN_CALLBACK();
+                customize_set_confirm(fn_3_B30);
+                lbl_3_bss_F0.flags |= 0x40000000;
             } else {
                 fn_1_A2D84(0xA9011000);
             }
             lbl_3_bss_1A = 0;
-        });
+        }
         DIALOG_DRAW(lbl_3_data_160);
     } else if (lbl_3_bss_1B != 0) {
-        DIALOG_INPUT({
+        dialog_input(ctrl);
+        if (PAD_BIT(lbl_1_bss_9F8[ctrl].pressed.buttons, 8) || PAD_BIT(lbl_1_bss_9F8[ctrl].pressed.buttons, 9)) {
             if (lbl_3_bss_6DD74 == 0) {
                 lbl_3_bss_0 = 1;
                 lbl_3_bss_120 = 0x5D;
                 fn_1_1280(1);
                 lbl_3_data_B4 = 0x5F;
-                SET_RETURN_CALLBACK();
+                customize_set_confirm(fn_3_B30);
+                lbl_3_bss_F0.flags |= 0x40000000;
                 fn_1_FDFF4();
                 fn_3_B984(&lbl_3_bss_140[idx], &lbl_3_bss_243C0);
                 fn_1_A2D84(0xA9011100);
@@ -4783,16 +4186,18 @@ void fn_3_8A90(void) {
                 fn_1_A2D84(0xA9011000);
             }
             lbl_3_bss_1B = 0;
-        });
+        }
         DIALOG_DRAW(lbl_3_data_228);
     } else if (lbl_3_bss_1C != 0) {
-        DIALOG_INPUT({
+        dialog_input(ctrl);
+        if (PAD_BIT(lbl_1_bss_9F8[ctrl].pressed.buttons, 8) || PAD_BIT(lbl_1_bss_9F8[ctrl].pressed.buttons, 9)) {
             if (lbl_3_bss_6DD74 == 0) {
                 lbl_3_bss_0 = 1;
                 lbl_3_bss_120 = 0x5D;
                 fn_1_1280(1);
                 lbl_3_data_B4 = 0x6B;
-                SET_RETURN_CALLBACK();
+                customize_set_confirm(fn_3_B30);
+                lbl_3_bss_F0.flags |= 0x40000000;
                 fn_1_FDFF4();
                 fn_3_B984(&lbl_3_bss_140[idx], &lbl_3_bss_243C0);
                 fn_1_A2D84(0xA9011100);
@@ -4800,7 +4205,7 @@ void fn_3_8A90(void) {
                 fn_1_A2D84(0xA9011000);
             }
             lbl_3_bss_1C = 0;
-        });
+        }
         DIALOG_DRAW(lbl_3_data_35C);
     } else {
         lbl_3_bss_7EC04 = 0;
@@ -4842,7 +4247,7 @@ void fn_3_8A90(void) {
             return;
         }
         if (lbl_3_bss_20.category < 3) {
-            if ((lbl_1_bss_9F8[state->controller].held.buttons >> 10) & 1) {
+            if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_F0.controller].held.buttons, 10)) {
                 fn_1_FE5C4(lbl_3_bss_20.category, lbl_3_bss_6DE20, &lbl_3_bss_20, 1);
             } else {
                 fn_1_FE5C4(lbl_3_bss_20.category, lbl_3_bss_6DE20, &lbl_3_bss_20, 0);
@@ -4858,7 +4263,8 @@ void fn_3_8A90(void) {
             lbl_3_bss_120 = 0x5D;
             fn_1_1280(1);
             lbl_3_data_B4 = 0x5F;
-            SET_RETURN_CALLBACK();
+            customize_set_confirm(fn_3_B30);
+            lbl_3_bss_F0.flags |= 0x40000000;
         } else {
             switch (result) {
             case 7:
@@ -4868,7 +4274,8 @@ void fn_3_8A90(void) {
                 lbl_3_bss_120 = 0x5D;
                 fn_1_1280(1);
                 lbl_3_data_B4 = 0x6B;
-                SET_RETURN_CALLBACK();
+                customize_set_confirm(fn_3_B30);
+                lbl_3_bss_F0.flags |= 0x40000000;
                 fn_1_FDFF4();
                 break;
             case 9:
@@ -4911,7 +4318,6 @@ void fn_3_968C(void) {
 }
 
 /* ==== fn_3_9710 ==== */
-
 
 void fn_3_9710(void) {
     if ((lbl_3_bss_F0.flags & 0x40000000) == 0) {
@@ -4984,23 +4390,12 @@ void fn_3_990C(void) {
 
 /* ==== fn_3_9CA8 ==== */
 
-
-
 typedef struct {
     f32 unk_0;
     u8 pad_4[0x1C];
 } Entry_BF0;
 
-/* Objects of this TU's .bss, defined here so they share one section base. */
-
 extern Entry_BF0 lbl_1_bss_BF0[];
-
-
-
-/* Nonzero when the edited save entry differs from the stored one. */
-static inline s32 save_changed(CustomizePlayer *save) {
-    return memcmp(&lbl_3_bss_243C0, save, sizeof(CustomizePlayer)) != 0;
-}
 
 #define WRAP(v, lo, hi) ((v) > (hi) ? (lo) : ((v) < (lo) ? (hi) : (v)))
 
@@ -5040,12 +4435,12 @@ s32 fn_3_9CA8(void) {
     if (PAD_BIT(lbl_1_bss_9F8[index].repeat.analog, 9)) {
         lr++;
     }
-    if ((PAD_BIT(lbl_1_bss_9F8[index].repeat.buttons, 3)) || (PAD_BIT(lbl_1_bss_9F8[index].repeat.analog, 3))) {
+    if (PAD_BIT(lbl_1_bss_9F8[index].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[index].repeat.analog, 3)) {
         ud--;
         fn_1_A2D84(0xA9010000);
         lbl_801A66A8 = 0;
     }
-    if ((PAD_BIT(lbl_1_bss_9F8[index].repeat.buttons, 2)) || (PAD_BIT(lbl_1_bss_9F8[index].repeat.analog, 2))) {
+    if (PAD_BIT(lbl_1_bss_9F8[index].repeat.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[index].repeat.analog, 2)) {
         ud++;
         fn_1_A2D84(0xA9010000);
         lbl_801A66A8 = 0;
@@ -5102,13 +4497,13 @@ s32 fn_3_9CA8(void) {
     }
     if (PAD_BIT(lbl_1_bss_9F8[index].pressed.buttons, 11)) {
         result = 12;
-        if (save_changed(save) == 1) {
+        if (customize_save_differs(save) == 1) {
             fn_1_A2D84(0xA9010100);
         }
     }
-    if ((PAD_BIT(lbl_1_bss_9F8[index].pressed.buttons, 12)) || (PAD_BIT(lbl_1_bss_9F8[index].pressed.buttons, 8))) {
+    if (PAD_BIT(lbl_1_bss_9F8[index].pressed.buttons, 12) || PAD_BIT(lbl_1_bss_9F8[index].pressed.buttons, 8)) {
         result = 11;
-        if (save_changed(save) == 1) {
+        if (customize_save_differs(save) == 1) {
             fn_1_A2D84(0xA9010100);
         } else {
             fn_1_A2D84(0xA9010200);
@@ -5119,64 +4514,13 @@ s32 fn_3_9CA8(void) {
 
 /* ==== fn_3_A12C ==== */
 
-
-/* lbl_1_bss_9F8: per-controller button state, 0x14 bytes each.
- * Volatile: retail rereads every button word at each test. */
-
-typedef struct {
-    u8 pad_0[0xB4];
-    u32 unk_B4;
-    u8 pad_B8[0xA8];
-} fn_3_A12C_Data;
-
-
-
-
-
-/* The TU's .rodata objects, in retail order. */
-
-/* The TU's .bss objects, in retail order (MWCC addresses them off the section base). */
-
-#undef SET_RETURN_CALLBACK
-#undef DIALOG_INPUT
 #undef DIALOG_DRAW
-/* Returns to the previous screen through fn_3_B30. */
-#define SET_RETURN_CALLBACK()                              \
-    do {                                                   \
-        customize_set_confirm(fn_3_B30);                   \
-        lbl_3_bss_F0.flags |= 0x20000000;                  \
-    } while (0)
-
-/* Confirm-dialog input: left/right move the cursor, A/start confirm. */
-#define DIALOG_INPUT(CONFIRM)                                                              \
-    do {                                                                                   \
-        u32 held;                                                                          \
-        if ((PAD_BIT(lbl_1_bss_9F8[ctrl].repeat.buttons, 0)) || (PAD_BIT(lbl_1_bss_9F8[ctrl].repeat.analog, 0))) {          \
-            lbl_3_bss_6DD74 = 0;                                                           \
-            fn_1_A2D84(0xA9011300);                                                        \
-        }                                                                                  \
-        if ((PAD_BIT(lbl_1_bss_9F8[ctrl].repeat.buttons, 1)) || (PAD_BIT(lbl_1_bss_9F8[ctrl].repeat.analog, 1))) { \
-            lbl_3_bss_6DD74 = 1;                                                           \
-            fn_1_A2D84(0xA9011300);                                                        \
-        }                                                                                  \
-        if (PAD_BIT(lbl_1_bss_9F8[ctrl].pressed.buttons, 9)) {                                         \
-            lbl_3_bss_6DD74 = 1;                                                           \
-        }                                                                                  \
-        held = lbl_1_bss_9F8[ctrl].pressed.buttons;                                                   \
-        if (((held >> 8) & 1) || ((held >> 9) & 1)) {                                      \
-            CONFIRM                                                                        \
-        }                                                                                  \
-    } while (0)
-
-#define data_unk_160 lbl_3_data_160
-#define data_unk_2E4 lbl_3_data_2E4
-#define data_unk_35C lbl_3_data_35C
 
 /* Draws the dialog text MSG with the current save slot name. */
 #define DIALOG_DRAW(MSGTBL)                             \
     do {                                                \
         CUSTOMIZE_CONFIRM_PANEL();                                    \
-        customize_save_text((data_##MSGTBL)[lbl_801A66B4], 220.0f); \
+        customize_save_text((MSGTBL)[lbl_801A66B4], 220.0f); \
         fn_3_E64(&lbl_3_bss_6DD74);                     \
     } while (0)
 
@@ -5184,59 +4528,64 @@ void fn_3_A12C(void) {
     s16 idx;
     s16 ctrl;
     s32 result;
-    s32 differ;
     idx = lbl_3_bss_F0.index;
     ctrl = lbl_3_bss_F0.controller;
 
     if (lbl_3_bss_1A != 0) {
-        DIALOG_INPUT({
+        dialog_input(ctrl);
+        if (PAD_BIT(lbl_1_bss_9F8[ctrl].pressed.buttons, 8) || PAD_BIT(lbl_1_bss_9F8[ctrl].pressed.buttons, 9)) {
             if (lbl_3_bss_6DD74 == 0) {
                 lbl_3_bss_120 = 0x5D;
                 fn_1_1280(1);
                 fn_1_FDFF4();
                 lbl_3_data_B4 = 0x5F;
-                SET_RETURN_CALLBACK();
+                customize_set_confirm(fn_3_B30);
+                lbl_3_bss_F0.flags |= 0x20000000;
                 fn_1_FDFF4();
                 fn_1_A2D84(0xA9011100);
             } else {
                 fn_1_A2D84(0xA9011000);
             }
             lbl_3_bss_1A = 0;
-        });
-        DIALOG_DRAW(unk_160);
+        }
+        DIALOG_DRAW(lbl_3_data_160);
     } else if (lbl_3_bss_1B != 0) {
-        DIALOG_INPUT({
+        dialog_input(ctrl);
+        if (PAD_BIT(lbl_1_bss_9F8[ctrl].pressed.buttons, 8) || PAD_BIT(lbl_1_bss_9F8[ctrl].pressed.buttons, 9)) {
             if (lbl_3_bss_6DD74 == 0) {
                 lbl_3_bss_0 = 1;
                 lbl_3_bss_120 = 0x5D;
                 fn_1_1280(1);
                 fn_1_FDFF4();
                 lbl_3_data_B4 = 0x5F;
-                SET_RETURN_CALLBACK();
+                customize_set_confirm(fn_3_B30);
+                lbl_3_bss_F0.flags |= 0x20000000;
                 fn_1_FDFF4();
                 fn_1_A2D84(0xA9011100);
             } else {
                 fn_1_A2D84(0xA9011000);
             }
             lbl_3_bss_1B = 0;
-        });
-        DIALOG_DRAW(unk_2E4);
+        }
+        DIALOG_DRAW(lbl_3_data_2E4);
     } else if (lbl_3_bss_1C != 0) {
-        DIALOG_INPUT({
+        dialog_input(ctrl);
+        if (PAD_BIT(lbl_1_bss_9F8[ctrl].pressed.buttons, 8) || PAD_BIT(lbl_1_bss_9F8[ctrl].pressed.buttons, 9)) {
             if (lbl_3_bss_6DD74 == 0) {
                 lbl_3_bss_0 = 1;
                 lbl_3_bss_120 = 0x5D;
                 fn_1_1280(1);
                 fn_1_FDFF4();
                 lbl_3_data_B4 = 0x6C;
-                SET_RETURN_CALLBACK();
+                customize_set_confirm(fn_3_B30);
+                lbl_3_bss_F0.flags |= 0x20000000;
                 fn_1_A2D84(0xA9011100);
             } else {
                 fn_1_A2D84(0xA9011000);
             }
             lbl_3_bss_1C = 0;
-        });
-        DIALOG_DRAW(unk_35C);
+        }
+        DIALOG_DRAW(lbl_3_data_35C);
     } else {
         if (lbl_3_bss_120 == -1) {
             fn_1_4C10();
@@ -5248,8 +4597,7 @@ void fn_3_A12C(void) {
                 fn_1_DCED0(&lbl_3_bss_6DD78);
                 result = fn_3_9CA8();
                 if ((s16)result == 13) {
-                    differ = memcmp(&lbl_3_bss_243C0, &lbl_3_bss_140[idx], sizeof(CustomizePlayer)) != 0;
-                    if (differ == 1) {
+                    if (fn_3_837C(idx) == 1) {
                         lbl_3_bss_6DD74 = 1;
                         lbl_3_bss_1A = 1;
                     } else {
@@ -5257,12 +4605,11 @@ void fn_3_A12C(void) {
                         fn_1_1280(1);
                     }
                 } else if ((s16)result == 12 &&
-                           (differ = memcmp(&lbl_3_bss_243C0, &lbl_3_bss_140[idx], sizeof(CustomizePlayer)) != 0) == 1) {
+                           fn_3_837C(idx) == 1) {
                     lbl_3_bss_6DD74 = 1;
                     lbl_3_bss_1C = 1;
                 } else if ((s16)result == 11) {
-                    differ = memcmp(&lbl_3_bss_243C0, &lbl_3_bss_140[idx], sizeof(CustomizePlayer)) != 0;
-                    if (differ == 1) {
+                    if (fn_3_837C(idx) == 1) {
                         lbl_3_bss_6DD74 = 1;
                         lbl_3_bss_1B = 1;
                     } else {
@@ -5270,27 +4617,27 @@ void fn_3_A12C(void) {
                         fn_1_1280(1);
                     }
                 } else if ((s16)result == -1) {
-                    differ = memcmp(&lbl_3_bss_243C0, &lbl_3_bss_140[idx], sizeof(CustomizePlayer)) != 0;
-                    if (differ == 1) {
+                    if (fn_3_837C(idx) == 1) {
                         lbl_3_bss_0 = 1;
                     }
                     fn_1_FDFF4();
                     lbl_3_bss_120 = 0x5D;
                     fn_1_1280(1);
                     lbl_3_data_B4 = 0x5F;
-                    SET_RETURN_CALLBACK();
+                    customize_set_confirm(fn_3_B30);
+                    lbl_3_bss_F0.flags |= 0x20000000;
                 } else {
                     switch ((s16)result) {
                     case 7:
-                        differ = memcmp(&lbl_3_bss_243C0, &lbl_3_bss_140[idx], sizeof(CustomizePlayer)) != 0;
-                        if (differ == 1) {
+                        if (fn_3_837C(idx) == 1) {
                             lbl_3_bss_0 = 1;
                         }
                         lbl_3_bss_120 = 0x5D;
                         fn_1_1280(1);
                         fn_1_FDFF4();
                         lbl_3_data_B4 = 0x6C;
-                        SET_RETURN_CALLBACK();
+                        customize_set_confirm(fn_3_B30);
+                        lbl_3_bss_F0.flags |= 0x20000000;
                         break;
                     case 9:
                         lbl_3_bss_120 = 0x6B;
@@ -5313,47 +4660,11 @@ void fn_3_A12C(void) {
 
 /* ==== fn_3_AC4C ==== */
 
-typedef struct {
-    u8 pad[0x324];
-    s32 value;
-    u8 tail[0x118];
-} fn_3_AC4C_CustomizeEntry;
-
-
 void fn_3_AC4C(void) {
-    fn_3_AC4C_CustomizeEntry *entries = (fn_3_AC4C_CustomizeEntry *)lbl_3_bss_20860;
-    s16 index = lbl_3_bss_F0.index;
-
-    if ((*((entries) + index)).value != -1) {
-        fn_1_80F1C((s16)(*((entries) + index)).value, &entries[index]);
-        (*((entries) + index)).value = -1;
-    }
-
-    fn_1_14DBCC(lbl_3_bss_21960[index]);
-
-    if (lbl_1_bss_6D82C != 0) {
-        fn_80071718(lbl_1_bss_6D82C);
-        lbl_1_bss_6D82C = 0;
-    }
+    fn_3_5E88(lbl_3_bss_F0.index);
 }
 
 /* ==== customize.c ==== */
-#undef lbl_3_bss_2C584
-typedef struct Sig_fn_1_152CB4_Fn152CB4Cell {
-    s16 id;
-    u8 pad[2];
-    u32 flags;
-} Sig_fn_1_152CB4_Fn152CB4Cell;
-
-
-
-
-typedef struct {
-    u8 pad[0x3a4];
-    u32 field_3a4;
-} CustomizeObject;
-
-
 
 void fn_3_ACF4(void) {
     if ((lbl_3_bss_F0.flags & 0x20000000) == 0) {
@@ -5373,7 +4684,6 @@ void fn_3_ACF4(void) {
     lbl_3_bss_7EBA4 = 0;
     lbl_3_bss_7EBA8 = 0;
 }
-
 
 void fn_3_AE74(void) {
     s16 saved;
@@ -5519,7 +4829,7 @@ s16 fn_3_B270(void) {
         lbl_3_bss_20.scroll -= dx;
     }
 
-    if ((lbl_1_bss_9F8[port].pressed.buttons >> 8) & 1) {
+    if (PAD_BIT(lbl_1_bss_9F8[port].pressed.buttons, 8)) {
         id = lbl_3_data_C4;
         cost = fn_1_8D640(id);
         if (fn_1_F7EDC(id) != 0 && fn_1_F7BE4(id) == 0 &&
@@ -5536,7 +4846,7 @@ s16 fn_3_B270(void) {
         }
     }
 
-    if ((lbl_1_bss_9F8[port].pressed.buttons >> 9) & 1) {
+    if (PAD_BIT(lbl_1_bss_9F8[port].pressed.buttons, 9)) {
         fn_1_A2D84(0xA9010200);
         return -1;
     }
@@ -5551,7 +4861,7 @@ void fn_3_B5FC(void) {
     if (!customize_input_blocked()) {
         if (lbl_3_bss_120 != -1) {
             customize_change_scene();
-        } else if (fn_3_B270() == (s16)-1) {
+        } else if (fn_3_B270() == -1) {
             fn_1_4A00(0, 15, lbl_3_bss_20850);
             lbl_3_bss_243A8 = 0;
             lbl_3_bss_120 = 110;
@@ -5609,7 +4919,6 @@ void fn_3_B6E4(void) {
     fn_1_48140(163);
 }
 
-
 void fn_3_B984(CustomizePlayer *player, CustomizePlayer *saved) {
     u8 i;
     u8 j;
@@ -5626,7 +4935,6 @@ void fn_3_B984(CustomizePlayer *player, CustomizePlayer *saved) {
         }
     }
 }
-
 
 void fn_3_BA74(void) {
     CustomizePlayer *player;
@@ -5675,29 +4983,18 @@ void fn_3_BD00(s16 arg0, s16 arg1, s16 arg2, u32 arg3) {
     lbl_3_bss_F0.status |= 0x80000000;
     lbl_3_bss_F0.status |= arg3;
     lbl_3_bss_F0.unk_28 = arg0;
-    lbl_3_bss_F0.unk_2A = arg1;
-    lbl_3_bss_F0.unk_2C = arg2;
+    lbl_3_bss_F0.timer = arg1;
+    lbl_3_bss_F0.duration = arg2;
 }
 
 void fn_3_BD30(void) {
-    s16 current;
-    s16 value;
-
-    if ((*(u32 *)&(*(u16 (*)[24])&lbl_3_bss_F0)[18] & 0x80000000) == 0) {
+    if (!(lbl_3_bss_F0.status & 0x80000000)) {
         return;
     }
-    value = *(s16 *)&(*(u16 (*)[24])&lbl_3_bss_F0)[20];
-    current = *(s16 *)&(*(u16 (*)[24])&lbl_3_bss_F0)[21];
-    current += value;
-    *(s16 *)&(*(u16 (*)[24])&lbl_3_bss_F0)[21] = current;
-    if (value <= 0 || current < *(s16 *)&(*(u16 (*)[24])&lbl_3_bss_F0)[22]) {
-        if (value >= 0) {
-            return;
-        }
-        if (*(s16 *)&(*(u16 (*)[24])&lbl_3_bss_F0)[21] > *(s16 *)&(*(u16 (*)[24])&lbl_3_bss_F0)[22]) {
-            return;
-        }
+    lbl_3_bss_F0.timer += lbl_3_bss_F0.unk_28;
+    if ((lbl_3_bss_F0.unk_28 > 0 && lbl_3_bss_F0.timer >= lbl_3_bss_F0.duration) ||
+        (lbl_3_bss_F0.unk_28 < 0 && lbl_3_bss_F0.timer <= lbl_3_bss_F0.duration)) {
+        lbl_3_bss_F0.status = 0;
     }
-    *(u32 *)&(*(u16 (*)[24])&lbl_3_bss_F0)[18] = 0;
 }
 

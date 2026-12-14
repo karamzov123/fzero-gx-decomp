@@ -236,7 +236,7 @@ static inline u8 blue_label(void) {
 }
 #endif
 
-void fn_3_17854(void) {
+void fn_3_17854(s16 time) {
     FontDrawPacket pkt;
     u8 step;
     u8 channel;
