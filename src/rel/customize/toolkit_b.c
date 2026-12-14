@@ -167,26 +167,6 @@ typedef struct {
 extern Light1E5C0 lbl_1_data_1E5C0;
 
 typedef struct {
-    u8 unk_0;  // 12 loads, 6 stores
-    u8 pad_1[0x3];
-    u32 unk_4;  // 1 loads, 3 stores
-    u8 unk_8;  // 3 loads, 0 stores
-    u8 pad_9[0x7];
-    u8 unk_10;  // 3 loads, 0 stores
-    u8 pad_11[0x7];
-    s16 unk_18;  // 15 loads, 0 stores
-    s16 unk_1A;  // 12 loads, 7 stores
-    s16 unk_1C;  // 1 loads, 0 stores
-    s16 unk_1E;  // 1 loads, 0 stores
-    s16 unk_20;  // 11 loads, 2 stores
-    s16 unk_22;  // 10 loads, 4 stores
-    s16 unk_24;  // 1 loads, 0 stores
-    u8 pad_26[0x4];
-    s16 unk_2A;  // 2 loads, 0 stores
-    s16 unk_2C;  // 7 loads, 6 stores
-    u8 pad_2E[0xA2];
-} Obj_3_bss_20;
-typedef struct {
     s16 unk_0;  // 2 loads, 7 stores
     s16 unk_2;  // 2 loads, 7 stores
     s16 unk_4;  // 3 loads, 10 stores
@@ -198,13 +178,6 @@ typedef struct {
     Vec3 target;
     u8 pad_1C[0x8];
 } Obj_3_bss_A2468;
-typedef struct {
-    u8 pad_0[0x2];
-    s16 unk_2;  // 2 loads, 0 stores
-    f32 unk_4;  // 2 loads, 0 stores
-    s16 unk_8;  // 2 loads, 0 stores
-    u8 pad_A[0x4A6];
-} Obj_3_bss_6D8C0;
 typedef struct {
     u32 flags;
     u8 pad[0x1c];
@@ -320,14 +293,6 @@ struct fn_3_1D338_a2460 {
     s16 unk4;
     s16 unk6;
 };
-struct fn_3_21300_Entry {
-    s16 unk_0;
-    s16 unk_2;
-    f32 unk_4;
-    s16 unk_8;
-    s16 unk_A;
-    u8 pad_C[4];
-};
 struct fn_3_24BC0_Copy176 { u32 a[44]; };
 typedef union Color {
     u8 bytes[4];
@@ -365,12 +330,7 @@ typedef struct {
     u32 flags;
 } fn_3_2C73C_Obj;
 typedef struct fn_3_1D338_a2460  fn_3_1D338_V_lbl_3_bss_A2460;
-typedef char * (*fn_3_21300_F_fn_1_14EA74)(s32, char *, s16);
-typedef u32 (*fn_3_225F8_F_fn_1_F8DC4)(s16, s16, void *);
-typedef char *fn_3_23A1C_V_lbl_1_data_212A8[];
 extern char *lbl_1_data_21078[];
-typedef char * (*fn_3_23A1C_F_fn_1_14EA74)(s16, char *, s16);
-typedef char * (*fn_3_24138_F_fn_1_14EA74)(s16, void *, s16);
 typedef char * (*fn_3_273F4_F_fn_1_14EA74)(s32, char *, s16);
 typedef s32 (*fn_3_286BC_F_fn_1_F7C48)(s16);
 typedef u32 (*fn_3_286BC_F_fn_3_278F8)(s16, s16, u32, s16, s16, s16, s16, s16, u32, u32, u32);
@@ -451,7 +411,7 @@ extern void fn_1_14E2DC(void *, s16, f32);
 extern void fn_1_50190(void *, f32, f32, f32, f32, f32, f32);
 s32 fn_3_1FF7C(void);
 extern s32 fn_3_837C(s16);
-void fn_3_23A1C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s32 arg4);
+void fn_3_23A1C(s16 x, s16 y, s16 z, s16 step, s32 no_pilot);
 void fn_3_26A34(s16 x, s16 y, s16 z);
 extern void fn_1_133DBC(void *);
 extern void fn_1_8D1EC(void *, void *, void *);
@@ -473,7 +433,7 @@ extern void fn_1_5621C(f32, f32, f32, f32);
 extern void lbl_8006D7DC(void*);
 extern void lbl_8006DFE8(void*);
 s32 fn_3_1EC2C(void);
-void fn_3_23724(s16 arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6);
+void fn_3_23724(s16 x, s16 y, s16 z, f32 width, f32 height, f32 position, f32 length);
 void fn_3_21300(s16 arg0, s16 arg1, s16 arg2);
 extern u32 fn_1_151E20(u32, s16);
 extern void fn_1_A9868(void);
@@ -487,13 +447,13 @@ extern s32 fn_1_F8158(s32);
 extern s32 fn_1_F809C(s32);
 extern s32 fn_1_F965C(s16);
 extern s32 fn_1_F9028(s16);
-extern void fn_1_F8DC4(s16, s16, void *);
+extern char *fn_1_F8DC4(s16, s16, char *);
 extern char * fn_1_F8E30(s16, s16, char *);
 extern u32 strlen(char *);
 extern f32 fn_1_4B040(char *);
 extern s16 fn_1_12C930(s16);
 s32 fn_3_1F958(void);
-void fn_3_24138(u32 arg0, u32 arg1, u32 arg2);
+void fn_3_24138(s16 x, s16 y, s16 z);
 extern s16 fn_1_F7B80(void);
 extern s32 fn_1_F7BE4(s16);
 void fn_3_24BC0(s16 arg0, u32 arg1, u32 arg2, u32 arg3, f32 arg4, f32 arg5, f32 arg6);
@@ -519,65 +479,6 @@ extern s16 fn_1_14EF40(s16, s16, s16);
 /* The two screen-mode words of fn_1_13ABA8; GFZP01 passes 0x2400/0x2408 in place of 0x2800/0x2810. */
 #define TOOLKIT_B_MODE_A VERSION_SELECT(0x28000000, 0x24000000, 0x28000000)
 #define TOOLKIT_B_MODE_B VERSION_SELECT(0x28100000, 0x24080000, 0x28100000)
-extern void fn_1_138120(void *);
-extern void fn_1_49748(f32);
-extern char * fn_1_14EA74(s32, void *, s16);
-extern f32 fn_1_A6FE8(void);
-s32 fn_3_1EFE4(void);
-void fn_3_2A2F8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4);
-extern void fn_3_7A08(s16 *, s16 *, int);
-void fn_3_225F8(s16 arg0, s16 arg1, s16 arg2);
-extern void fn_1_54278(u32, u32);
-extern void fn_1_5428C(f32);
-extern void fn_1_53BD8(void *, f32, f32, f32, f32, f32);
-void fn_3_2B778(s32 x, s32 y, s16 z, s16 idx, s32 selected);
-extern void fn_1_5621C(f32, f32, f32, f32);
-extern void lbl_8006D7DC(void*);
-extern void lbl_8006DFE8(void*);
-s32 fn_3_1EC2C(void);
-void fn_3_23724(s16 arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6);
-void fn_3_21300(s16 arg0, s16 arg1, s16 arg2);
-extern u32 fn_1_151E20(u32, s16);
-extern void fn_1_A9868(void);
-extern void fn_1_AA188(s32, s32, s32, s32, void *, void *, void *, void *);
-extern void fn_1_AA538(void);
-extern void fn_1_4E0F4(void);
-extern int sprintf(char *, const char *, ...);
-extern u8 fn_1_B7C00(void);
-extern void lbl_8006E0A4(void *);
-extern s32 fn_1_F8158(s32);
-extern s32 fn_1_F809C(s32);
-extern s32 fn_1_F965C(s16);
-extern s32 fn_1_F9028(s16);
-extern void fn_1_F8DC4(s16, s16, void *);
-extern char * fn_1_F8E30(s16, s16, char *);
-extern u32 strlen(char *);
-extern f32 fn_1_4B040(char *);
-extern s16 fn_1_12C930(s16);
-s32 fn_3_1F958(void);
-void fn_3_24138(u32 arg0, u32 arg1, u32 arg2);
-extern s16 fn_1_F7B80(void);
-extern s32 fn_1_F7BE4(s16);
-void fn_3_24BC0(s16 arg0, u32 arg1, u32 arg2, u32 arg3, f32 arg4, f32 arg5, f32 arg6);
-extern void fn_1_151E74(u32 *, s16, int);
-void fn_3_268D0(fn_3_268D0_CustomizeObject *self);
-extern s32 fn_1_F7EDC(s16);
-extern u32 fn_1_8D5F0(s16);
-extern s16 fn_1_F7C48(s16);
-extern s16 fn_1_8D640(s16);
-s32 fn_3_20374(Vec3 *);
-extern u32 fn_1_8D3F8(void *, void *, void *, void *);
-void fn_3_278F8(s16 x, s16 y, s16 z, s16 value, s16 id, s16 enabled, s16 level, s16 special, u32 icon, s16 left, s16 right);
-void fn_3_28378(s16 arg0, s16 arg1, s16 arg2, s32 arg3);
-s32 fn_3_20748(Vec3 *);
-void fn_3_28EBC(s16 arg0, s16 arg1, s16 arg2, u32 arg3, s16 arg4, s16 arg5, u32 arg6, s16 arg7, s16 arg8);
-s32 fn_3_20B3C(s16 *);
-void fn_3_1D338(s16 kind);
-extern void fn_3_0(s16);
-extern u32 fn_1_50A90(void *, u32, u32, u32, u32);
-extern void fn_80077B04(f32);
-void fn_3_2C290(fn_3_2C290_Arg *arg0);
-extern s16 fn_1_14EF40(s16, s16, s16);
 
 
 /* GFZJ01 has no "BOOSTER" row (30) in the message table, so its ids from "Pilot" up are one lower. */
@@ -1356,61 +1257,52 @@ void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
         sprite.color.b = 80.0f + 80.0f * TOOLKIT_B_PULSE();                   \
     } while (0)
 
-/* Colours of the unlit slot markers drawn by fn_3_1D338. */
-static const GXColor toolkit_b_dim_color0 = {0, 0, 0, 0};
-static const GXColor toolkit_b_dim_color1 = {0, 0, 0, 0};
-static const GXColor toolkit_b_dim_color2 = {0, 0, 0, 0};
-static const GXColor toolkit_b_dim_color3 = {0, 0, 0, 0};
-static const GXColor toolkit_b_dim_color4 = {0, 0, 0, 0};
-static const GXColor toolkit_b_dim_color5 = {0, 0, 0, 0};
-
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
 void fn_3_1D338(s16 kind) {
     FontDrawPacket sprite;
-    u32 v29;
-    f32 f31;
-    f32 f30;
-    f32 f29;
-    f32 lab_t0;
+    s16 full;
+    f32 scale;
+    f32 width;
+    f32 height;
 
-    v29 = 640;
-    f31 = fn_1_A5DB0() / 480.0f;
-    f30 = 640.0f;
-    f29 = 62.0f;
+    full = 640;
+    scale = fn_1_A5DB0() / 480.0f;
+    width = 640.0f;
+    height = 62.0f;
     if (fn_1_A5DC4()) {
-        s32 w = 640;
-        w *= 1.3411765098571777f; v29 = w; f30 *= 1.3411765098571777f;
+        full *= 1.3411765f;
+        width *= 1.3411765f;
     }
     if ((lbl_3_bss_F0.status & 0x80000000) &&
         (lbl_3_bss_F0.status & 0x20000000)) {
         if (lbl_3_bss_F0.timer < 8.0f) {
-            f29 = 8.0f;
-            f30 = CLAMP((s16)v29 * (f32)lbl_3_bss_F0.timer / 8.0f, 8.0f, (s16)v29);
+            height = 8.0f;
+            width = CLAMP(full * (f32)lbl_3_bss_F0.timer / 8.0f, 8.0f, full);
         } else if (lbl_3_bss_F0.timer < 16) {
-            f29 = CLAMP(62.0f * (lbl_3_bss_F0.timer - 8.0f) / 8.0f, 8.0f, 62.0f);
-            f30 = (s16)v29;
+            height = CLAMP(62.0f * (lbl_3_bss_F0.timer - 8.0f) / 8.0f, 8.0f, 62.0f);
+            width = full;
         } else {
-            f29 = 62.0f;
-            f30 = (s16)v29;
+            height = 62.0f;
+            width = full;
         }
     } else if ((lbl_3_bss_F0.status & 0x80000000) &&
                (lbl_3_bss_F0.status & 0x10000000)) {
         if (lbl_3_bss_F0.timer < 8.0f) {
-            f29 = CLAMP(62.0f * (1.0f - lbl_3_bss_F0.timer / 8.0f), 8.0f, 62.0f);
-            f30 = (s16)v29;
+            height = CLAMP(62.0f * (1.0f - lbl_3_bss_F0.timer / 8.0f), 8.0f, 62.0f);
+            width = full;
         } else if (lbl_3_bss_F0.timer < 16) {
-            f29 = 8.0f;
-            f30 = CLAMP((s16)v29 * (1.0f - (lbl_3_bss_F0.timer - 8.0f) / 8.0f), 8.0f, (s16)v29);
+            height = 8.0f;
+            width = CLAMP(full * (1.0f - (lbl_3_bss_F0.timer - 8.0f) / 8.0f), 8.0f, full);
         } else {
-            f30 = 8.0f;
-            f29 = 8.0f;
+            width = 8.0f;
+            height = 8.0f;
         }
     }
-    (*(fn_3_1D338_V_lbl_3_bss_A2460 *)&lbl_3_bss_A2460).unk0 = (320.0f - (f30 / 2.0f));
-    (*(fn_3_1D338_V_lbl_3_bss_A2460 *)&lbl_3_bss_A2460).unk4 = f30;
-    (*(fn_3_1D338_V_lbl_3_bss_A2460 *)&lbl_3_bss_A2460).unk2 = ((215.0f - (f29 / 2.0f)) * f31);
-    (*(fn_3_1D338_V_lbl_3_bss_A2460 *)&lbl_3_bss_A2460).unk6 = (f29 * f31);
+    lbl_3_bss_A2460.unk_0 = 320.0f - width / 2.0f;
+    (*(fn_3_1D338_V_lbl_3_bss_A2460 *)&lbl_3_bss_A2460).unk4 = width;
+    lbl_3_bss_A2460.unk_2 = (215.0f - (height / 2.0f)) * scale;
+    lbl_3_bss_A2460.unk_6 = height * scale;
 
     sprite = lbl_1_rodata_26F8;
     sprite.image = 0x8929;
@@ -1418,7 +1310,7 @@ void fn_3_1D338(s16 kind) {
     sprite.y = 215.0f;
     sprite.z = 100.0f;
     sprite.flags = 10;
-    fn_1_50164(&sprite, f30, f29, 3.0f, 3.0f);
+    fn_1_50164(&sprite, width, height, 3.0f, 3.0f);
 
     if (fn_1_A5DC4()) {
         if (lbl_3_bss_F0.status & 0x80000000) {
@@ -1429,7 +1321,7 @@ void fn_3_1D338(s16 kind) {
                 return;
             }
         }
-    } else if (f30 != (s16)v29) {
+    } else if (width != full) {
         return;
     }
 
@@ -1443,7 +1335,7 @@ void fn_3_1D338(s16 kind) {
         if (lbl_3_bss_F0.choice[lbl_3_bss_F0.unk_C] == 0) {
             SET_COLOR();
         } else {
-            sprite.color = toolkit_b_dim_color0;
+            sprite.color = (GXColor){0, 0, 0, 0};
         }
         fn_1_50164(&sprite, 240.0f, 44.0f, 7.0f, 7.0f);
 
@@ -1455,13 +1347,13 @@ void fn_3_1D338(s16 kind) {
         if (lbl_3_bss_F0.choice[lbl_3_bss_F0.unk_C] == 1) {
             SET_COLOR();
         } else {
-            sprite.color = toolkit_b_dim_color1;
+            sprite.color = (GXColor){0, 0, 0, 0};
         }
         fn_1_50164(&sprite, 240.0f, 44.0f, 7.0f, 7.0f);
 
         fn_1_49410();
         fn_1_495C8(9);
-        fn_1_4955C(0.6666666865348816f, 0.6666666865348816f);
+        fn_1_4955C(0.6666667f, 0.6666667f);
 #if VERSION == VERSION_JPN
         switch (lbl_3_bss_F0.language) {
         case 5:
@@ -1469,23 +1361,22 @@ void fn_3_1D338(s16 kind) {
         case 0:
         default:
             fn_1_49590(0.5f);
-            fn_1_4955C(0.46666666865348816f, 0.6666666865348816f);
+            fn_1_4955C(0.46666667f, 0.6666667f);
             break;
         }
         fn_1_496FC(180.0f, 215.0f);
         fn_1_4954C(80.0f);
-        fn_1_4955C(0.6078431606292725f, 0.6078431606292725f);
+        fn_1_4955C(0.60784316f, 0.60784316f);
 #else
         switch (lbl_3_bss_F0.language) {
         case 5:
-            fn_1_4955C(0.6078431606292725f, 0.6078431606292725f);
+            fn_1_4955C(0.60784316f, 0.60784316f);
             break;
         case 0:
         default:
             fn_1_4966C(-3.0f, 0.0f);
-            lab_t0 = 0.5f;
-            fn_1_49590(lab_t0);
-            fn_1_4955C(0.6196078658103943f, 0.5058823823928833f);
+            fn_1_49590(0.5f);
+            fn_1_4955C(0.61960787f, 0.5058824f);
             break;
         }
         fn_1_496FC(180.0f, 215.0f);
@@ -1510,37 +1401,37 @@ void fn_3_1D338(s16 kind) {
     case 2:
         SETUP_SPRITE(0x8920, 100.0f, 216.0f, 90.0f);
         if (kind == 2) {
-            sprite.alpha = 0.20000000298023224f;
+            sprite.alpha = 0.2f;
         }
         fn_1_50164(&sprite, 140.0f, 44.0f, 8.0f, 8.0f);
 
         SETUP_SPRITE(0x8913, 100.0f, 216.0f, 89.9f);
         sprite.alpha = 0.5f;
         if (kind == 2) {
-            sprite.alpha = 0.20000000298023224f;
+            sprite.alpha = 0.2f;
         }
         if (lbl_3_bss_F0.choice[lbl_3_bss_F0.unk_C] == 0) {
             SET_COLOR();
         } else {
-            sprite.color = toolkit_b_dim_color2;
+            sprite.color = (GXColor){0, 0, 0, 0};
         }
         fn_1_50164(&sprite, 140.0f, 44.0f, 7.0f, 7.0f);
 
         SETUP_SPRITE(0x8920, 250.0f, 216.0f, 90.0f);
         if (kind == 2) {
-            sprite.alpha = 0.20000000298023224f;
+            sprite.alpha = 0.2f;
         }
         fn_1_50164(&sprite, 140.0f, 44.0f, 8.0f, 8.0f);
 
         SETUP_SPRITE(0x8913, 250.0f, 216.0f, 89.9f);
         sprite.alpha = 0.5f;
         if (kind == 2) {
-            sprite.alpha = 0.20000000298023224f;
+            sprite.alpha = 0.2f;
         }
         if (lbl_3_bss_F0.choice[lbl_3_bss_F0.unk_C] == 1) {
             SET_COLOR();
         } else {
-            sprite.color = toolkit_b_dim_color3;
+            sprite.color = (GXColor){0, 0, 0, 0};
         }
         fn_1_50164(&sprite, 140.0f, 44.0f, 7.0f, 7.0f);
 
@@ -1552,7 +1443,7 @@ void fn_3_1D338(s16 kind) {
         if (lbl_3_bss_F0.choice[lbl_3_bss_F0.unk_C] == 2) {
             SET_COLOR();
         } else {
-            sprite.color = toolkit_b_dim_color4;
+            sprite.color = (GXColor){0, 0, 0, 0};
         }
         fn_1_50164(&sprite, 140.0f, 44.0f, 7.0f, 7.0f);
 
@@ -1564,13 +1455,13 @@ void fn_3_1D338(s16 kind) {
         if (lbl_3_bss_F0.choice[lbl_3_bss_F0.unk_C] == 3) {
             SET_COLOR();
         } else {
-            sprite.color = toolkit_b_dim_color5;
+            sprite.color = (GXColor){0, 0, 0, 0};
         }
         fn_1_50164(&sprite, 140.0f, 44.0f, 7.0f, 7.0f);
 
         fn_1_49410();
         fn_1_495C8(9);
-        fn_1_4955C(0.6666666865348816f, 0.6666666865348816f);
+        fn_1_4955C(0.6666667f, 0.6666667f);
         switch (lbl_3_bss_F0.language) {
         case 5:
             break;
@@ -1585,7 +1476,7 @@ void fn_3_1D338(s16 kind) {
         default:
 #endif
             fn_1_49590(0.5f);
-            fn_1_4955C(0.46666666865348816f, 0.6666666865348816f);
+            fn_1_4955C(0.46666667f, 0.6666667f);
             break;
         }
         fn_1_496FC(100.0f, 216.0f);
@@ -1596,7 +1487,7 @@ void fn_3_1D338(s16 kind) {
             fn_1_49738(fn_1_5233C);
         }
         if (kind == 2) {
-            fn_1_495A0(0.20000000298023224f);
+            fn_1_495A0(0.2f);
         }
         TOOLKIT_B_PRINT(fn_3_2B750(11, lbl_3_bss_F0.language), 133.0f);
         if (!fn_1_A5DC4()) {
@@ -1607,7 +1498,7 @@ void fn_3_1D338(s16 kind) {
         fn_1_496FC(250.0f, 216.0f);
         fn_1_4954C(80.0f);
         if (kind == 2) {
-            fn_1_495A0(0.20000000298023224f);
+            fn_1_495A0(0.2f);
         }
         TOOLKIT_B_PRINT(fn_3_2B750(12, lbl_3_bss_F0.language), 133.0f);
         if (!fn_1_A5DC4()) {
@@ -2147,15 +2038,18 @@ s32 fn_3_20B3C(s16 *selected) {
     return 0;
 }
 
-#define DRAW() fn_1_4F734(&loc_60)
+/* The style every list on these pages is written in. */
+#define TEXT_STYLE() \
+    fn_1_49410(); \
+    fn_1_495B0(0x80000000); \
+    fn_1_4965C(2); \
+    fn_1_4955C(0.5f, 0.5f)
 
-#define RESET() (loc_60 = lbl_1_rodata_26F8)
-
-#define CALLBACK() (loc_60.vertex_callback = fn_3_2406C)
-
-#define STATE() fn_1_49410(); fn_1_495B0(0x80000000); fn_1_4965C(2); fn_1_4955C(0.5f,0.5f)
-
-#define TEXTSTATE() fn_1_4954C(10.0f); fn_1_49738(fn_3_240DC); fn_1_49748(1.0f)
+#define TEXT_COLOR(r, g, b, a) \
+    do { \
+        FontColor color = {r, g, b, a}; \
+        fn_1_49514(&color); \
+    } while (0)
 
 /* Unknown retail object: .rodata 0xA6C..0xA8F holds three camera vectors that no code in this TU reads. */
 const f32 lbl_3_rodata_A6C = 0.0f;
@@ -2168,1071 +2062,905 @@ const f32 lbl_3_rodata_A84 = 0.0f;
 const f32 lbl_3_rodata_A88 = 0.0f;
 const f32 lbl_3_rodata_A8C = 0.0f;
 
-void fn_3_21300(s16 arg0, s16 arg1, s16 arg2) {
-    s16 v40;
-    s32 v59;
-    s32 v60;
-    s16 number;
-    s16 v0;
+void fn_3_21300(s16 x, s16 y, s16 z) {
+    FontDrawPacket pkt;
+    char text[64];
+    s16 first;
+    s16 last;
+    s16 i;
+    s16 language;
+    f32 scale;
+    f32 scroll;
+    f32 row_y;
+    f32 wave;
+    s16 digit;
     s32 id;
     s16 kind;
-    s16 amount;
-    s16 value;
-    s16 flag;
-    f32 v5;
-    u16 t0;
-    f32 v38;
-    s32 v42;
-    s32 v41;
-    s32 v53;
-    s32 v54;
-    s32 v55;
-    s32 v56;
-    s32 v57;
-    s32 v58;
-    FontDrawPacket loc_60;
-    char loc_20[64];
-    union { u32 packed; FontColor rgba; } loc_1C;
-    union { u32 packed; FontColor rgba; } loc_18;
-    union { u32 packed; FontColor rgba; } loc_14;
-    union { u32 packed; FontColor rgba; } loc_10;
-    union { u32 packed; FontColor rgba; } loc_C;
-    s16 loc_A;
-    s16 loc_8;
-    s16 tens;
-    s16 units;
-    f32 rowY;
-    f32 pulse;
-    s32 clamped;
-    s32 xpos0;
-    s32 xpos1;
-    s32 xpos2;
-    s32 xpos3;
-    s32 xpos4;
-    s32 xpos5;
-    s32 xpos6;
-    s32 xpos7;
-    s32 xpos8;
-    s16 flag2;
-    CustomizeState *p_lbl_3_bss_F0;
+    s16 weight;
+    s16 grade;
+    s16 cost;
+    s16 is_new;
+    s16 owned;
 
-    p_lbl_3_bss_F0 = &lbl_3_bss_F0;
-    v0 = p_lbl_3_bss_F0->language;
-    
-    t0 = fn_1_A5DB0();
-    v5 = t0 / 480.0f;
+    language = lbl_3_bss_F0.language;
+    scale = fn_1_A5DB0() / 480.0f;
     lbl_3_bss_A2460.unk_0 = 30;
-    lbl_3_bss_A2460.unk_2 = (266.0f * v5);
+    lbl_3_bss_A2460.unk_2 = 266.0f * scale;
     lbl_3_bss_A2460.unk_4 = 640;
-    lbl_3_bss_A2460.unk_6 = (120.0f * v5);
-    fn_3_7A08(&loc_A, &loc_8, 6);
-    RESET();
-    loc_60.image = 0xA321;
-    loc_60.x = arg0;
-    loc_60.y = arg1;
-    loc_60.z = arg2;
-    loc_60.flags = 10;
-    fn_1_50190(&loc_60, 547.0f, 173.0f, 7.0f, 7.0f, 23.0f, 7.0f);
-    if (loc_A > 0) {
-        RESET();
-        loc_60.image = 0xA317;
-        loc_60.x = 223.0f;
-        loc_60.y = 257.0f;
-        loc_60.z = 10.0f;
-        loc_60.flags = 10;
-        loc_60.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-        if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x08000000)) {
-            s16 dir = lbl_3_bss_F0.duration;
-            if (dir < 0) {
-                pulse = lbl_8006D188(182.04444885253906f * (180.0f * ((f32)lbl_3_bss_F0.timer / dir)));
-                loc_60.scale_x *= 1.0f + 0.5f * pulse;
-                loc_60.scale_y *= 1.0f + 0.5f * pulse;
-                loc_60.alpha = 1.0f - 0.5f * pulse;
-            }
+    lbl_3_bss_A2460.unk_6 = 120.0f * scale;
+    fn_3_7A08(&first, &last, 6);
+
+    pkt = lbl_1_rodata_26F8;
+    pkt.image = 0xA321;
+    pkt.x = x;
+    pkt.y = y;
+    pkt.z = z;
+    pkt.flags = 10;
+    fn_1_50190(&pkt, 547.0f, 173.0f, 7.0f, 7.0f, 23.0f, 7.0f);
+    if (first > 0) {
+        pkt = lbl_1_rodata_26F8;
+        pkt.image = 0xA317;
+        pkt.x = 223.0f;
+        pkt.y = 257.0f;
+        pkt.z = 10.0f;
+        pkt.flags = 10;
+        pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
+        if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x08000000) && lbl_3_bss_F0.duration < 0) {
+            wave = lbl_8006D188(182.04445f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
+            pkt.scale_x *= 1.0f + 0.5f * wave;
+            pkt.scale_y *= 1.0f + 0.5f * wave;
+            pkt.alpha = 1.0f - 0.5f * wave;
         }
-        DRAW();
+        fn_1_4F734(&pkt);
     }
-    if (loc_8 < lbl_3_bss_7EBA0 - 1) {
-        RESET();
-        loc_60.image = 0xA317;
-        loc_60.x = 223.0f;
-        loc_60.y = 395.0f;
-        loc_60.z = 10.0f;
-        loc_60.flags = 0x10000A;
-        loc_60.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-        if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x08000000)) {
-            s16 dir = lbl_3_bss_F0.duration;
-            if (dir > 0) {
-                pulse = lbl_8006D188(182.04444885253906f * (180.0f * ((f32)lbl_3_bss_F0.timer / dir)));
-                loc_60.scale_x *= 1.0f + 0.5f * pulse;
-                loc_60.scale_y *= 1.0f + 0.5f * pulse;
-                loc_60.alpha = 1.0f - 0.5f * pulse;
-            }
+    if (last < lbl_3_bss_7EBA0 - 1) {
+        pkt = lbl_1_rodata_26F8;
+        pkt.image = 0xA317;
+        pkt.x = 223.0f;
+        pkt.y = 395.0f;
+        pkt.z = 10.0f;
+        pkt.flags = 0x10000A;
+        pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
+        if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x08000000) && lbl_3_bss_F0.duration > 0) {
+            wave = lbl_8006D188(182.04445f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
+            pkt.scale_x *= 1.0f + 0.5f * wave;
+            pkt.scale_y *= 1.0f + 0.5f * wave;
+            pkt.alpha = 1.0f - 0.5f * wave;
         }
-        DRAW();
+        fn_1_4F734(&pkt);
     }
-    v38 = 20.0f * (f32)lbl_3_bss_20.scroll;
-    STATE();
-#define v40 arg0
-#define v41 arg1
-#define v42 (v41 - 82)
-    fn_1_496FC((v40 - 137), v42);
+
+    scroll = 20.0f * lbl_3_bss_20.scroll;
+    TEXT_STYLE();
+    fn_1_496FC(x - 137, y - 82);
     fn_1_4954C(10.0f);
     fn_1_49748(1.0f);
-    loc_1C.rgba = (FontColor){0x00, 0xFF, 0x00, 0x00};
-    fn_1_49514(&loc_1C.rgba);
-    fn_1_4AE0C(fn_3_2B750(22, v0));
-    STATE();
+    TEXT_COLOR(0x00, 0xFF, 0x00, 0x00);
+    fn_1_4AE0C(fn_3_2B750(22, language));
+    TEXT_STYLE();
 #if VERSION == VERSION_PAL
-    fn_1_496FC((v40 + 30), v42);
+    fn_1_496FC(x + 30, y - 82);
 #else
-    fn_1_496FC((v40 + 41), v42);
+    fn_1_496FC(x + 41, y - 82);
 #endif
     fn_1_4954C(10.0f);
     fn_1_49748(1.0f);
-    loc_18.rgba = (FontColor){0x00, 0xFF, 0x00, 0x00};
-    fn_1_49514(&loc_18.rgba);
-    fn_1_4AE0C(fn_3_2B750(TOOLKIT_B_MSG(32), v0));
-    STATE();
+    TEXT_COLOR(0x00, 0xFF, 0x00, 0x00);
+    fn_1_4AE0C(fn_3_2B750(TOOLKIT_B_MSG(32), language));
+    TEXT_STYLE();
 #if VERSION == VERSION_JPN
-    fn_1_496FC((v40 + 98), v42);
+    fn_1_496FC(x + 98, y - 82);
+#elif VERSION == VERSION_PAL
+    switch (lbl_3_bss_F0.language) {
+    case 5:
+        fn_1_496FC(x + 98, y - 82);
+        break;
+    case 0:
+        fn_1_496FC(x + 92, y - 82);
+        break;
+    default:
+        fn_1_496FC(x + 87, y - 82);
+        break;
+    }
 #else
     switch (lbl_3_bss_F0.language) {
-#if VERSION == VERSION_PAL
-    case 5:
-        fn_1_496FC((v40 + 98), v42);
-        break;
-    case 0:
-        fn_1_496FC((v40 + 92), v42);
-        break;
-    default:
-        fn_1_496FC((v40 + 87), v42);
-        break;
-#else
     default:
     case 5:
-        fn_1_496FC((v40 + 98), v42);
+        fn_1_496FC(x + 98, y - 82);
         break;
     case 0:
-        fn_1_496FC((v40 + 92), v42);
+        fn_1_496FC(x + 92, y - 82);
         break;
-#endif
     }
 #endif
     fn_1_4954C(10.0f);
     fn_1_49748(1.0f);
-    loc_14.rgba = (FontColor){0x00, 0xFF, 0x00, 0x00};
-    fn_1_49514(&loc_14.rgba);
+    TEXT_COLOR(0x00, 0xFF, 0x00, 0x00);
 #if VERSION == VERSION_PAL
-    {
-        struct fn_3_21300_Entry *entry = (struct fn_3_21300_Entry *)&lbl_3_bss_7E6F0;
-        entry += lbl_3_bss_20.index;
-        switch (entry->unk_2) {
-        case 0: fn_1_4CF3C(111.0f, "%s(%s)", fn_3_2B750(TOOLKIT_B_MSG(33), v0), fn_3_2B750(26, v0 == 5 ? 0 : v0)); break;
-        case 1: fn_1_4CF3C(111.0f, "%s(%s)", fn_3_2B750(TOOLKIT_B_MSG(33), v0), fn_3_2B750(28, v0 == 5 ? 0 : v0)); break;
-        case 2: fn_1_4CF3C(111.0f, "%s(%s)", fn_3_2B750(TOOLKIT_B_MSG(33), v0), fn_3_2B750(TOOLKIT_B_MSG_BOOSTER, v0 == 5 ? 0 : v0)); break;
-        }
+    switch (lbl_3_bss_7E6F0[lbl_3_bss_20.index].kind) {
+    case 0:
+        fn_1_4CF3C(111.0f, "%s(%s)", fn_3_2B750(TOOLKIT_B_MSG(33), language), fn_3_2B750(26, language == 5 ? 0 : language));
+        break;
+    case 1:
+        fn_1_4CF3C(111.0f, "%s(%s)", fn_3_2B750(TOOLKIT_B_MSG(33), language), fn_3_2B750(28, language == 5 ? 0 : language));
+        break;
+    case 2:
+        fn_1_4CF3C(111.0f, "%s(%s)", fn_3_2B750(TOOLKIT_B_MSG(33), language),
+                   fn_3_2B750(TOOLKIT_B_MSG_BOOSTER, language == 5 ? 0 : language));
+        break;
     }
 #else
-    fn_1_4AE0C("%s", fn_3_2B750(TOOLKIT_B_MSG(33), v0));
-    {
-        struct fn_3_21300_Entry *entry = (struct fn_3_21300_Entry *)&lbl_3_bss_7E6F0;
-        entry += lbl_3_bss_20.index;
-        switch (entry->unk_2) {
-        case 0: fn_1_4AE0C("(%s)", fn_3_2B750(26, 0)); break;
-        case 1: fn_1_4AE0C("(%s)", fn_3_2B750(28, 0)); break;
-        case 2: fn_1_4AE0C("(%s)", fn_3_2B750(TOOLKIT_B_MSG_BOOSTER, 0)); break;
-        }
+    fn_1_4AE0C("%s", fn_3_2B750(TOOLKIT_B_MSG(33), language));
+    switch (lbl_3_bss_7E6F0[lbl_3_bss_20.index].kind) {
+    case 0:
+        fn_1_4AE0C("(%s)", fn_3_2B750(26, 0));
+        break;
+    case 1:
+        fn_1_4AE0C("(%s)", fn_3_2B750(28, 0));
+        break;
+    case 2:
+        fn_1_4AE0C("(%s)", fn_3_2B750(TOOLKIT_B_MSG_BOOSTER, 0));
+        break;
     }
 #endif
-    STATE();
+    TEXT_STYLE();
 #if VERSION == VERSION_JPN
-    fn_1_496FC((v40 + 207), v42);
+    fn_1_496FC(x + 207, y - 82);
 #else
-    switch (p_lbl_3_bss_F0->language) {
+    switch (lbl_3_bss_F0.language) {
     default:
     case 5:
-        fn_1_496FC((v40 + 207), v42);
+        fn_1_496FC(x + 207, y - 82);
         break;
     case 0:
-        fn_1_496FC((v40 + 227), v42);
+        fn_1_496FC(x + 227, y - 82);
         break;
     }
 #endif
     fn_1_4954C(10.0f);
     fn_1_49748(1.0f);
-    loc_10.rgba = (FontColor){0x00, 0xFF, 0x00, 0x00};
-    fn_1_49514(&loc_10.rgba);
-    fn_1_4AE0C(fn_3_2B750(TOOLKIT_B_MSG(34), v0));
-    xpos0 = v40 - 271;
-    xpos1 = v40 - 269;
-    xpos2 = v40 - 153;
-    v53 = v41 - 51;
-    v54 = v41 - 45;
-    xpos3 = v40 + 19;
-    v55 = v41 - 40;
-    v56 = v41 - 47;
-    xpos4 = v40 + 105;
-    v57 = v41 - 39;
-    v58 = v41 - 48;
-    xpos5 = v40 + 233;
-#define v59 (v40 - 202)
-    xpos6 = v40 + 204;
-    xpos7 = v40 + 236;
-    xpos8 = v40 + 248;
-    for (v60 = 0; (s16)v60 < lbl_3_bss_7EBA0; v60++) {
-        number = ((struct fn_3_21300_Entry *)&lbl_3_bss_7E6F0)[v60].unk_4;
-        id = ((struct fn_3_21300_Entry *)&lbl_3_bss_7E6F0)[v60].unk_0;
-        kind = ((struct fn_3_21300_Entry *)&lbl_3_bss_7E6F0)[v60].unk_2;
-        amount = ((struct fn_3_21300_Entry *)&lbl_3_bss_7E6F0)[v60].unk_8;
-        value = ((struct fn_3_21300_Entry *)&lbl_3_bss_7E6F0)[v60].unk_A;
-        flag = fn_1_F8158(id);
-        flag2 = fn_1_F809C(id);
-        if ((s16)v60 >= loc_A - 2 && (s16)v60 <= loc_8 + 2) {
-            if ((s16)v60 == lbl_3_bss_20.index) {
-                RESET();
-                loc_60.image = 0xA31E;
-                loc_60.x = xpos0;
-                loc_60.y = v38 + (v53 + v60 * 20);
-                loc_60.z = 12.0f;
-                loc_60.scale_x *= 67.75f;
-                loc_60.scale_y *= 2.5f;
-                loc_60.color.r = (40.0f + (40.0f * lbl_8006D188(16384.0f + ((65536.0f * (lbl_801A66A8 % 60)) / 60.0f))));
-                loc_60.color.g = (80.0f + (80.0f * lbl_8006D188(16384.0f + ((65536.0f * (lbl_801A66A8 % 60)) / 60.0f))));
-                loc_60.color.b = (80.0f + (80.0f * lbl_8006D188(16384.0f + ((65536.0f * (lbl_801A66A8 % 60)) / 60.0f))));
-                loc_60.alpha = 0.35f + (0.15f * lbl_8006D188(16384.0f + ((65536.0f * (lbl_801A66A8 % 60)) / 60.0f)));
-                DRAW();
-            }
-            if (flag != 0) {
-                RESET();
-                loc_60.image = 0xA30B;
-                loc_60.x = xpos1;
-                loc_60.y = v38 + (v54 + v60 * 20);
-                loc_60.z = 10.0f;
-                loc_60.flags = 0x04000000;
-                CALLBACK();
-                DRAW();
-            }
-            fn_1_49410();
-            fn_1_495B0(0x80000000);
-            fn_1_4965C(2);
-            fn_1_495C8(9);
-            fn_1_4955C(0.5f, 0.5f);
-            fn_1_496FC(v59, rowY = v38 + (v55 + v60 * 20));
-            TEXTSTATE();
-            RESET();
-            switch (kind) {
-            case 0:
-                loc_60.image = 0xA316;
-                fn_1_4AE0C(fn_3_2B750(26, v0));
-                break;
-            case 1:
-                loc_60.image = 0xA314;
-                fn_1_4AE0C(fn_3_2B750(28, v0));
-                break;
-            case 2:
-                loc_60.image = 0xA313;
-                fn_1_4AE0C(fn_3_2B750(TOOLKIT_B_MSG_BOOSTER, v0));
-                break;
-            }
-            loc_60.x = v59;
-            loc_60.y = rowY;
-            loc_60.z = 11.0f;
-            loc_60.flags = 0x0400000A;
-            CALLBACK();
-            fn_1_50164(&loc_60, 80.0f, 16.0f, 6.0f, 6.0f);
-            STATE();
-            fn_1_496FC(xpos2, rowY = v38 + (v56 + v60 * 20));
-            TEXTSTATE();
-            fn_1_4AE0C("%s", ((fn_3_21300_F_fn_1_14EA74)fn_1_14EA74)(id, loc_20, v0));
-            STATE();
-            fn_1_496FC(xpos3, rowY);
-            TEXTSTATE();
-            {
-                const char *format = "%4dkg";
-                fn_1_4AE0C(format, number);
-            }
-            STATE();
-            fn_1_496FC(xpos4, rowY);
-            TEXTSTATE();
-            loc_C.rgba = (FontColor){0xFF, 0xFF, 0x00, 0x00};
-            fn_1_49514(&loc_C.rgba);
-            fn_1_4AE0C("%s", fn_1_14EE00(amount, loc_20, v0));
-            if (flag2 != 0) {
-                RESET();
-                loc_60.image = 0xA30F;
-                loc_60.x = xpos5;
-                loc_60.y = v38 + (v57 + v60 * 20);
-                loc_60.z = 10.0f;
-                loc_60.flags = 0x0400000A;
-                CALLBACK();
-                DRAW();
-            } else {
-                RESET();
-                loc_60.image = 0xA302;
-                loc_60.x = xpos6;
-                rowY = v38 + (v58 + v60 * 20);
-                loc_60.y = rowY;
-                loc_60.z = 10.0f;
-                loc_60.flags = 0x04000000;
-                CALLBACK();
-                loc_60.scale_y = 0.8f;
-                loc_60.scale_x = 0.8f;
-                DRAW();
-                clamped = value < 0 ? 0 : (value > 99 ? 99 : value);
-                value = clamped;
-                tens = ((value / 10) % 10);
-                RESET();
-                loc_60.image = 0xA31F;
-                loc_60.x = xpos7;
-                loc_60.y = rowY;
-                loc_60.z = 10.0f;
-                loc_60.flags = 0x04000000;
-                CALLBACK();
-                fn_1_51564(0, 0, 12, 16, 10, 9);
-                fn_1_5158C(&loc_60, loc_60.image, (tens % 10), (tens / 10));
-                DRAW();
-                RESET();
-                loc_60.image = 0xA31F;
-                loc_60.x = xpos8;
-                loc_60.y = rowY;
-                loc_60.z = 10.0f;
-                loc_60.flags = 0x04000000;
-                CALLBACK();
-                fn_1_51564(0, 0, 12, 16, 10, 9);
-                units = (value % 10);
-                fn_1_5158C(&loc_60, loc_60.image, (units % 10), (units / 10));
-                DRAW();
-            }
+    TEXT_COLOR(0x00, 0xFF, 0x00, 0x00);
+    fn_1_4AE0C(fn_3_2B750(TOOLKIT_B_MSG(34), language));
+
+    for (i = 0; i < lbl_3_bss_7EBA0; i++) {
+        id = lbl_3_bss_7E6F0[i].id;
+        kind = lbl_3_bss_7E6F0[i].kind;
+        weight = lbl_3_bss_7E6F0[i].weight;
+        grade = lbl_3_bss_7E6F0[i].grade;
+        cost = lbl_3_bss_7E6F0[i].cost;
+        is_new = fn_1_F8158(id);
+        owned = fn_1_F809C(id);
+        if (i < first - 2 || i > last + 2) {
+            continue;
+        }
+        if (i == lbl_3_bss_20.index) {
+            pkt = lbl_1_rodata_26F8;
+            pkt.image = 0xA31E;
+            pkt.x = x - 271;
+            pkt.y = scroll + (y - 51 + i * 20);
+            pkt.z = 12.0f;
+            pkt.scale_x *= 67.75f;
+            pkt.scale_y *= 2.5f;
+            pkt.color.r = 40.0f + 40.0f * TOOLKIT_B_PULSE();
+            pkt.color.g = 80.0f + 80.0f * TOOLKIT_B_PULSE();
+            pkt.color.b = 80.0f + 80.0f * TOOLKIT_B_PULSE();
+            pkt.alpha = 0.35f + 0.15f * TOOLKIT_B_PULSE();
+            fn_1_4F734(&pkt);
+        }
+        if (is_new) {
+            pkt = lbl_1_rodata_26F8;
+            pkt.image = 0xA30B;
+            pkt.x = x - 269;
+            pkt.y = scroll + (y - 45 + i * 20);
+            pkt.z = 10.0f;
+            pkt.flags = 0x04000000;
+            pkt.vertex_callback = fn_3_2406C;
+            fn_1_4F734(&pkt);
+        }
+
+        fn_1_49410();
+        fn_1_495B0(0x80000000);
+        fn_1_4965C(2);
+        fn_1_495C8(9);
+        fn_1_4955C(0.5f, 0.5f);
+        fn_1_496FC(x - 202, row_y = scroll + (y - 40 + i * 20));
+        fn_1_4954C(10.0f);
+        fn_1_49738(fn_3_240DC);
+        fn_1_49748(1.0f);
+        pkt = lbl_1_rodata_26F8;
+        switch (kind) {
+        case 0:
+            pkt.image = 0xA316;
+            fn_1_4AE0C(fn_3_2B750(26, language));
+            break;
+        case 1:
+            pkt.image = 0xA314;
+            fn_1_4AE0C(fn_3_2B750(28, language));
+            break;
+        case 2:
+            pkt.image = 0xA313;
+            fn_1_4AE0C(fn_3_2B750(TOOLKIT_B_MSG_BOOSTER, language));
+            break;
+        }
+        pkt.x = x - 202;
+        pkt.y = row_y;
+        pkt.z = 11.0f;
+        pkt.flags = 0x0400000A;
+        pkt.vertex_callback = fn_3_2406C;
+        fn_1_50164(&pkt, 80.0f, 16.0f, 6.0f, 6.0f);
+
+        TEXT_STYLE();
+        fn_1_496FC(x - 153, row_y = scroll + (y - 47 + i * 20));
+        fn_1_4954C(10.0f);
+        fn_1_49738(fn_3_240DC);
+        fn_1_49748(1.0f);
+        fn_1_4AE0C("%s", fn_1_14EA74(id, text, language));
+        TEXT_STYLE();
+        fn_1_496FC(x + 19, row_y);
+        fn_1_4954C(10.0f);
+        fn_1_49738(fn_3_240DC);
+        fn_1_49748(1.0f);
+        fn_1_4AE0C("%4dkg", weight);
+        TEXT_STYLE();
+        fn_1_496FC(x + 105, row_y);
+        fn_1_4954C(10.0f);
+        fn_1_49738(fn_3_240DC);
+        fn_1_49748(1.0f);
+        TEXT_COLOR(0xFF, 0xFF, 0x00, 0x00);
+        fn_1_4AE0C("%s", fn_1_14EE00(grade, text, language));
+
+        if (owned) {
+            pkt = lbl_1_rodata_26F8;
+            pkt.image = 0xA30F;
+            pkt.x = x + 233;
+            pkt.y = scroll + (y - 39 + i * 20);
+            pkt.z = 10.0f;
+            pkt.flags = 0x0400000A;
+            pkt.vertex_callback = fn_3_2406C;
+            fn_1_4F734(&pkt);
+        } else {
+            pkt = lbl_1_rodata_26F8;
+            pkt.image = 0xA302;
+            pkt.x = x + 204;
+            pkt.y = row_y = scroll + (y - 48 + i * 20);
+            pkt.z = 10.0f;
+            pkt.flags = 0x04000000;
+            pkt.vertex_callback = fn_3_2406C;
+            pkt.scale_x = pkt.scale_y = 0.8f;
+            fn_1_4F734(&pkt);
+
+            cost = CLAMP(cost, 0, 99);
+            digit = cost / 10 % 10;
+            pkt = lbl_1_rodata_26F8;
+            pkt.image = 0xA31F;
+            pkt.x = x + 236;
+            pkt.y = row_y;
+            pkt.z = 10.0f;
+            pkt.flags = 0x04000000;
+            pkt.vertex_callback = fn_3_2406C;
+            fn_1_51564(0, 0, 12, 16, 10, 9);
+            fn_1_5158C(&pkt, pkt.image, digit % 10, digit / 10);
+            fn_1_4F734(&pkt);
+
+            pkt = lbl_1_rodata_26F8;
+            pkt.image = 0xA31F;
+            pkt.x = x + 248;
+            pkt.y = row_y;
+            pkt.z = 10.0f;
+            pkt.flags = 0x04000000;
+            pkt.vertex_callback = fn_3_2406C;
+            fn_1_51564(0, 0, 12, 16, 10, 9);
+            digit = cost % 10;
+            fn_1_5158C(&pkt, pkt.image, digit % 10, digit / 10);
+            fn_1_4F734(&pkt);
         }
     }
 }
 
-#undef DRAW
-#undef RESET
-#undef CALLBACK
-#undef STATE
-#undef TEXTSTATE
-#undef v40
-#undef v41
-#undef v42
-#undef v59
-
 #define RESET_PACKET() (loc_54 = lbl_1_rodata_26F8)
 
-void fn_3_225F8(s16 arg0, s16 arg1, s16 arg2) {
-    u8 *p_lbl_3_bss_7E084;
-    f32 v1; f32 v2; f32 v3; f32 v4; f32 v5;
-    s32 v6; f64 v7; u32 v8;
-    f32 v9; f32 v10; f32 v11;
-    u32 v12; u32 v13; s16 v14; f64 v15;
-    f32 v16; f32 v17; f32 v18; f32 v19; f32 v20; f32 v21; f32 v22; f32 v23;
-    u32 v24; u32 v25; s16 v26; f64 v27;
-    f32 v28; f32 v29; f32 v30; f32 v31; f32 v32; f32 v33; f32 v34; f32 v35;
-    f64 v36; f32 v37; f32 v38; f32 v39;
-    s16 v40; s16 v41;
-    s32 v42; s32 v43; f64 v44; f32 v45; s32 v46; f64 v47;
-    s32 v48; s32 v49; s32 v50; s32 v51; s32 v52; s32 v53; s32 v54;
-    s32 v55; s16 v0; u32 v56; u32 v57; u32 v58; u32 v59; u32 v60; u8 *v61;
-    FontDrawPacket loc_54;
-    char loc_14[64];
-    union { u32 packed; FontColor rgba; } loc_10;
-    union { u32 packed; FontColor rgba; } loc_C;
-    s16 loc_A;
-    s16 loc_8;
-    u16 t0;
-    f32 t3;
-    f32 t5;
-    const char *t15;
-    const char *t25;
-    s16 id;
-    s16 category;
-    s16 count;
-    s16 available;
-    s16 owned;
-    f32 textY;
-    s16 number;
+void fn_3_225F8(s16 x, s16 y, s16 z) {
+    FontDrawPacket pkt;
+    char text[64];
+    s16 first;
+    s16 last;
+    s16 i;
+    s16 language;
+    f32 scale;
+    f32 scroll;
+    f32 row_y;
+    f32 wave;
     s16 digit;
-    s16 digit2;
-    s32 xHighlight;
-    s32 xAvailable;
-    s32 xOwned;
-    s32 xTens;
-    s32 xOnes;
+    s32 id;
+    s16 kind;
+    s16 cost;
+    s16 is_new;
+    s16 owned;
 
-    v0 = lbl_3_bss_F0.language;
-    t0 = fn_1_A5DB0();
-    v1 = (u32)(t0 & 0xFFFF);
-    v2 = 480.0f;
-    v3 = 100.0f;
-    v4 = 286.0f;
-    v5 = (v1 / v2);
+    language = lbl_3_bss_F0.language;
+    scale = fn_1_A5DB0() / 480.0f;
     lbl_3_bss_A2460.unk_0 = 30;
+    lbl_3_bss_A2460.unk_2 = 286.0f * scale;
     lbl_3_bss_A2460.unk_4 = 640;
-    lbl_3_bss_A2460.unk_2 = v4 * v5;
-    lbl_3_bss_A2460.unk_6 = v3 * v5;
-    fn_3_7A08(&loc_A, &loc_8, 5);
-    RESET_PACKET();
-    v7 = 4503601774854144.0;
-    v8 = (0x10000 - 23775);
-    v9 = 7.0f;
-    v11 = arg1;
-    v10 = arg0;
-    loc_54.image = v8;
-    loc_54.x = v10;
-    loc_54.y = v11;
-    loc_54.z = arg2;
-    loc_54.flags = 10;
-    fn_1_50190(&loc_54, 547.0f, 153.0f, v9, v9, 23.0f, v9);
-    if (loc_A > 0) {
-        RESET_PACKET();
-        v13 = (0x10000 - 23785);
-        loc_54.image = v13;
-        loc_54.x = 223.0f;
-        loc_54.y = 277.0f;
-        loc_54.z = 10.0f;
-        loc_54.flags = 10;
-        loc_54.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-        v12 = lbl_3_bss_F0.status;
-        if ((v12 & ~0x7FFFFFFF) != 0 && (v12 & 0x8000000) != 0) {
-            v14 = lbl_3_bss_F0.duration;
-            if (v14 < 0) {
-                v15 = 4503601774854144.0;
-                v16 = 180.0f;
-                v17 = lbl_3_bss_F0.timer;
-                v18 = 182.04444885253906f;
-                t3 = lbl_8006D188(v18 * (v16 * (v17 / v14)));
-                v19 = 1.0f;
-                v22 = loc_54.scale_x * (v21 = (v19 + (0.5f * t3)));
-                v23 = (loc_54.scale_y * v21);
-                loc_54.alpha = (v19 - (0.5f * t3));
-                loc_54.scale_x = v22;
-                loc_54.scale_y = v23;
-            }
+    lbl_3_bss_A2460.unk_6 = 100.0f * scale;
+    fn_3_7A08(&first, &last, 5);
+
+    pkt = lbl_1_rodata_26F8;
+    pkt.image = 0xA321;
+    pkt.x = x;
+    pkt.y = y;
+    pkt.z = z;
+    pkt.flags = 10;
+    fn_1_50190(&pkt, 547.0f, 153.0f, 7.0f, 7.0f, 23.0f, 7.0f);
+    if (first > 0) {
+        pkt = lbl_1_rodata_26F8;
+        pkt.image = 0xA317;
+        pkt.x = 223.0f;
+        pkt.y = 277.0f;
+        pkt.z = 10.0f;
+        pkt.flags = 10;
+        pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
+        if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x08000000) && lbl_3_bss_F0.duration < 0) {
+            wave = lbl_8006D188(182.04445f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
+            pkt.scale_x *= 1.0f + 0.5f * wave;
+            pkt.scale_y *= 1.0f + 0.5f * wave;
+            pkt.alpha = 1.0f - 0.5f * wave;
         }
-        fn_1_4F734(&loc_54);
+        fn_1_4F734(&pkt);
     }
-    if (loc_8 < (lbl_3_bss_7E23C - 1)) {
-        RESET_PACKET();
-        v25 = (0x10000 - 23785);
-        loc_54.image = v25;
-        loc_54.x = 223.0f;
-        loc_54.y = 395.0f;
-        loc_54.z = 10.0f;
-        loc_54.flags = (0x100000 + 10);
-        loc_54.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-        v24 = lbl_3_bss_F0.status;
-        if ((v24 & ~0x7FFFFFFF) != 0 && (v24 & 0x8000000) != 0) {
-            v26 = lbl_3_bss_F0.duration;
-            if (v26 > 0) {
-                v27 = 4503601774854144.0;
-                v28 = 180.0f;
-                v29 = lbl_3_bss_F0.timer;
-                v30 = 182.04444885253906f;
-                t5 = lbl_8006D188(v30 * (v28 * (v29 / v26)));
-                v31 = 1.0f;
-                v34 = loc_54.scale_x * (v33 = (v31 + (0.5f * t5)));
-                v35 = (loc_54.scale_y * v33);
-                loc_54.alpha = (v31 - (0.5f * t5));
-                loc_54.scale_x = v34;
-                loc_54.scale_y = v35;
-            }
+    if (last < lbl_3_bss_7E23C - 1) {
+        pkt = lbl_1_rodata_26F8;
+        pkt.image = 0xA317;
+        pkt.x = 223.0f;
+        pkt.y = 395.0f;
+        pkt.z = 10.0f;
+        pkt.flags = 0x10000A;
+        pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
+        if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x08000000) && lbl_3_bss_F0.duration > 0) {
+            wave = lbl_8006D188(182.04445f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
+            pkt.scale_x *= 1.0f + 0.5f * wave;
+            pkt.scale_y *= 1.0f + 0.5f * wave;
+            pkt.alpha = 1.0f - 0.5f * wave;
         }
-        fn_1_4F734(&loc_54);
+        fn_1_4F734(&pkt);
     }
-    v36 = 4503601774854144.0;
-    v37 = 20.0f;
-    v38 = (v37 * (s32)*(s16 *)((u8 *)&lbl_3_bss_20 + 0xC4));
-    fn_1_49410();
-    fn_1_495B0(0x80000000);
-    fn_1_4965C(2);
-    v39 = 0.5f;
-    fn_1_4955C(v39, v39);
-    v40 = arg0;
-    v41 = arg1;
-    v42 = (v40 - 153);
-    v43 = (v41 - 72);
-    v44 = 4503601774854144.0;
-    fn_1_496FC(v42, v43);
+
+    scroll = 20.0f * lbl_3_bss_20.scroll;
+    TEXT_STYLE();
+    fn_1_496FC(x - 153, y - 72);
     fn_1_4954C(10.0f);
     fn_1_49748(1.0f);
-    loc_10.rgba = (FontColor){0x00, 0xFF, 0x00, 0x00};
-    fn_1_49514(&loc_10.rgba);
-    t15 = fn_3_2B750(21, v0);
-    fn_1_4AE0C(t15);
-    fn_1_49410();
-    fn_1_495B0(0x80000000);
-    fn_1_4965C(2);
-    v45 = 0.5f;
-    fn_1_4955C(v45, v45);
-    v46 = (v40 + 204);
-    v47 = 4503601774854144.0;
-    fn_1_496FC(v46, v43);
+    TEXT_COLOR(0x00, 0xFF, 0x00, 0x00);
+    fn_1_4AE0C(fn_3_2B750(21, language));
+    TEXT_STYLE();
+    fn_1_496FC(x + 204, y - 72);
     fn_1_4954C(10.0f);
     fn_1_49748(1.0f);
-    loc_C.rgba = (FontColor){0x00, 0xFF, 0x00, 0x00};
-    fn_1_49514(&loc_C.rgba);
-    t25 = fn_3_2B750(TOOLKIT_B_MSG(34), v0);
-    fn_1_4AE0C(t25);
-    v61 = (u8 *)&lbl_3_bss_20;
-    v48 = (v41 - 40);
-    p_lbl_3_bss_7E084 = (u8 *)&lbl_3_bss_7E084;
-    xHighlight = v40 - 271;
-    v49 = (v41 - 35);
-    v50 = (v41 - 30);
-    xAvailable = v40 - 269;
-    v51 = (v41 - 37);
-    v52 = (v41 - 29);
-    xOwned = v40 + 233;
-    v53 = (v41 - 38);
-    v54 = (v40 - 202);
-    xTens = v40 + 236;
-    xOnes = v40 + 248;
-#define xHighlight (v40 - 271)
-#define xAvailable (v40 - 269)
-#define xOwned (v40 + 233)
-#define xTens (v40 + 236)
-#define xOnes (v40 + 248)
-    v55 = 0;
-    for (; (s16)v55 < lbl_3_bss_7E23C; v55++) {
-        id = *(s16 *)(p_lbl_3_bss_7E084 + v55 * 10);
-        category = *(s16 *)(p_lbl_3_bss_7E084 + v55 * 10 + 2);
-        count = *(s16 *)(p_lbl_3_bss_7E084 + v55 * 10 + 4);
-        available = fn_1_F965C(id);
+    TEXT_COLOR(0x00, 0xFF, 0x00, 0x00);
+    fn_1_4AE0C(fn_3_2B750(TOOLKIT_B_MSG(34), language));
+
+    for (i = 0; i < lbl_3_bss_7E23C; i++) {
+        id = lbl_3_bss_7E084[i].id;
+        kind = lbl_3_bss_7E084[i].kind;
+        cost = lbl_3_bss_7E084[i].cost;
+        is_new = fn_1_F965C(id);
         owned = fn_1_F9028(id);
-        if ((s16)v55 >= loc_A - 2 && (s16)v55 <= loc_8 + 2) {
-            if ((s16)v55 == *(s16 *)(v61 + 0xC2)) {
-                RESET_PACKET();
-                loc_54.image = 0xA31E;
-                loc_54.x = xHighlight;
-                loc_54.y = v38 + (v48 + v55 * 20);
-                loc_54.z = 12.0f;
-                loc_54.scale_x *= 67.75f;
-                loc_54.scale_y *= 2.5f;
-                t3 = lbl_8006D188(16384.0f + (65536.0f * (lbl_801A66A8 % 60)) / 60.0f);
-                v56 = lbl_801A66A8 % 60;
-                loc_54.color.r = 40.0f + (40.0f * t3);
-                t3 = lbl_8006D188(16384.0f + (65536.0f * v56) / 60.0f);
-                v56 = lbl_801A66A8 % 60;
-                loc_54.color.g = 80.0f + (80.0f * t3);
-                t3 = lbl_8006D188(16384.0f + (65536.0f * v56) / 60.0f);
-                v56 = lbl_801A66A8 % 60;
-                loc_54.color.b = 80.0f + (80.0f * t3);
-                loc_54.alpha = 0.35f + (0.15f * lbl_8006D188(16384.0f + (65536.0f * v56) / 60.0f));
-                loc_54.alpha = 0.5f;
-                fn_1_4F734(&loc_54);
-            }
-            if (available) {
-                RESET_PACKET();
-                loc_54.image = 0xA30B;
-                loc_54.x = xAvailable;
-                loc_54.y = v38 + (v49 + v55 * 20);
-                loc_54.z = 10.0f;
-                loc_54.flags = 0x04000000;
-                loc_54.vertex_callback = fn_3_2406C;
-                fn_1_4F734(&loc_54);
-            }
-            fn_1_49410();
-            fn_1_495B0(0x80000000);
-            fn_1_4965C(2);
-            fn_1_495C8(9);
-            fn_1_4955C(0.5f, 0.5f);
-            fn_1_496FC((s32)v54, textY = v38 + (v50 + v55 * 20));
-            fn_1_4954C(10.0f);
-            fn_1_49738(fn_3_240DC);
-            fn_1_49748(1.0f);
-            RESET_PACKET();
-            switch (category) {
-                case 0: loc_54.image = 0xA315; break;
-                case 1: loc_54.image = 0xA313; break;
-                case 2: loc_54.image = 0xA312; break;
-                case 3: loc_54.image = 0xA314; break;
-            }
-            TOOLKIT_B_PRINT((const char *)((fn_3_225F8_F_fn_1_F8DC4)fn_1_F8DC4)(category, v0, loc_14), 73.0f);
-            loc_54.x = (s32)v54;
-            loc_54.y = textY;
-            loc_54.z = 11.0f;
-            loc_54.flags = 0x0400000A;
-            loc_54.vertex_callback = fn_3_2406C;
-            fn_1_50164(&loc_54, 80.0f, 16.0f, 6.0f, 6.0f);
-            fn_1_49410();
-            fn_1_495B0(0x80000000);
-            fn_1_4965C(2);
-            fn_1_4955C(0.5f, 0.5f);
-            fn_1_496FC(v42, v38 + (v51 + v55 * 20));
-            fn_1_4954C(10.0f);
-            fn_1_49738(fn_3_240DC);
-            fn_1_49748(1.0f);
-            fn_1_4AE0C(fn_1_F8E30(id, v0, loc_14));
-            if (owned) {
-                RESET_PACKET();
-                loc_54.image = 0xA30F;
-                loc_54.x = xOwned;
-                loc_54.y = v38 + (v52 + v55 * 20);
-                loc_54.z = 10.0f;
-                loc_54.flags = 0x0400000A;
-                loc_54.vertex_callback = fn_3_2406C;
-                fn_1_4F734(&loc_54);
-            } else {
-                RESET_PACKET();
-                loc_54.image = 0xA302;
-                loc_54.x = v46;
-                textY = v38 + (v53 + v55 * 20);
-                loc_54.y = textY;
-                loc_54.z = 10.0f;
-                loc_54.flags = 0x04000000;
-                loc_54.vertex_callback = fn_3_2406C;
-                loc_54.scale_y = 0.8f;
-                loc_54.scale_x = 0.8f;
-                fn_1_4F734(&loc_54);
-                number = count < 0 ? 0 : count > 99 ? 99 : count;
-                digit = number / 10 % 10;
-                RESET_PACKET();
-                loc_54.image = 0xA31F;
-                loc_54.y = textY;
-                loc_54.x = xTens;
-                loc_54.z = 10.0f;
-                loc_54.flags = 0x04000000;
-                loc_54.vertex_callback = fn_3_2406C;
-                fn_1_51564(0, 0, 12, 16, 10, 9);
-                fn_1_5158C(&loc_54, loc_54.image, (digit % 10), (digit / 10));
-                fn_1_4F734(&loc_54);
-                RESET_PACKET();
-                loc_54.image = 0xA31F;
-                loc_54.y = textY;
-                loc_54.x = xOnes;
-                loc_54.z = 10.0f;
-                loc_54.flags = 0x04000000;
-                loc_54.vertex_callback = fn_3_2406C;
-                fn_1_51564(0, 0, 12, 16, 10, 9);
-                digit2 = number % 10;
-                fn_1_5158C(&loc_54, loc_54.image, (digit2 % 10), (digit2 / 10));
-                fn_1_4F734(&loc_54);
-            }
+        if (i < first - 2 || i > last + 2) {
+            continue;
+        }
+        if (i == lbl_3_bss_20.index) {
+            pkt = lbl_1_rodata_26F8;
+            pkt.image = 0xA31E;
+            pkt.x = x - 271;
+            pkt.y = scroll + (y - 40 + i * 20);
+            pkt.z = 12.0f;
+            pkt.scale_x *= 67.75f;
+            pkt.scale_y *= 2.5f;
+            pkt.color.r = 40.0f + 40.0f * TOOLKIT_B_PULSE();
+            pkt.color.g = 80.0f + 80.0f * TOOLKIT_B_PULSE();
+            pkt.color.b = 80.0f + 80.0f * TOOLKIT_B_PULSE();
+            pkt.alpha = 0.35f + 0.15f * TOOLKIT_B_PULSE();
+            pkt.alpha = 0.5f;
+            fn_1_4F734(&pkt);
+        }
+        if (is_new) {
+            pkt = lbl_1_rodata_26F8;
+            pkt.image = 0xA30B;
+            pkt.x = x - 269;
+            pkt.y = scroll + (y - 35 + i * 20);
+            pkt.z = 10.0f;
+            pkt.flags = 0x04000000;
+            pkt.vertex_callback = fn_3_2406C;
+            fn_1_4F734(&pkt);
+        }
+
+        fn_1_49410();
+        fn_1_495B0(0x80000000);
+        fn_1_4965C(2);
+        fn_1_495C8(9);
+        fn_1_4955C(0.5f, 0.5f);
+        fn_1_496FC(x - 202, row_y = scroll + (y - 30 + i * 20));
+        fn_1_4954C(10.0f);
+        fn_1_49738(fn_3_240DC);
+        fn_1_49748(1.0f);
+        pkt = lbl_1_rodata_26F8;
+        switch (kind) {
+        case 0:
+            pkt.image = 0xA315;
+            break;
+        case 1:
+            pkt.image = 0xA313;
+            break;
+        case 2:
+            pkt.image = 0xA312;
+            break;
+        case 3:
+            pkt.image = 0xA314;
+            break;
+        }
+        TOOLKIT_B_PRINT(fn_1_F8DC4(kind, language, text), 73.0f);
+        pkt.x = x - 202;
+        pkt.y = row_y;
+        pkt.z = 11.0f;
+        pkt.flags = 0x0400000A;
+        pkt.vertex_callback = fn_3_2406C;
+        fn_1_50164(&pkt, 80.0f, 16.0f, 6.0f, 6.0f);
+
+        TEXT_STYLE();
+        fn_1_496FC(x - 153, scroll + (y - 37 + i * 20));
+        fn_1_4954C(10.0f);
+        fn_1_49738(fn_3_240DC);
+        fn_1_49748(1.0f);
+        fn_1_4AE0C(fn_1_F8E30(id, language, text));
+
+        if (owned) {
+            pkt = lbl_1_rodata_26F8;
+            pkt.image = 0xA30F;
+            pkt.x = x + 233;
+            pkt.y = scroll + (y - 29 + i * 20);
+            pkt.z = 10.0f;
+            pkt.flags = 0x0400000A;
+            pkt.vertex_callback = fn_3_2406C;
+            fn_1_4F734(&pkt);
+        } else {
+            pkt = lbl_1_rodata_26F8;
+            pkt.image = 0xA302;
+            pkt.x = x + 204;
+            pkt.y = row_y = scroll + (y - 38 + i * 20);
+            pkt.z = 10.0f;
+            pkt.flags = 0x04000000;
+            pkt.vertex_callback = fn_3_2406C;
+            pkt.scale_x = pkt.scale_y = 0.8f;
+            fn_1_4F734(&pkt);
+
+            cost = CLAMP(cost, 0, 99);
+            digit = cost / 10 % 10;
+            pkt = lbl_1_rodata_26F8;
+            pkt.image = 0xA31F;
+            pkt.x = x + 236;
+            pkt.y = row_y;
+            pkt.z = 10.0f;
+            pkt.flags = 0x04000000;
+            pkt.vertex_callback = fn_3_2406C;
+            fn_1_51564(0, 0, 12, 16, 10, 9);
+            fn_1_5158C(&pkt, pkt.image, digit % 10, digit / 10);
+            fn_1_4F734(&pkt);
+
+            pkt = lbl_1_rodata_26F8;
+            pkt.image = 0xA31F;
+            pkt.x = x + 248;
+            pkt.y = row_y;
+            pkt.z = 10.0f;
+            pkt.flags = 0x04000000;
+            pkt.vertex_callback = fn_3_2406C;
+            fn_1_51564(0, 0, 12, 16, 10, 9);
+            digit = cost % 10;
+            fn_1_5158C(&pkt, pkt.image, digit % 10, digit / 10);
+            fn_1_4F734(&pkt);
         }
     }
 }
 
 #undef RESET_PACKET
-#undef xHighlight
-#undef xAvailable
-#undef xOwned
-#undef xTens
-#undef xOnes
-
-#define F(off) ((off)==0x74 ? 6.0f : (off)==0x188 ? 1.0f : (off)==0x18c ? 0.5f : (off)==0x1d0 ? 0.0f : (off)==0x22c ? 10.0f : (off)==0x37c ? 16.0f : (off)==0x39c ? -71.0f : (off)==0x3a0 ? 172.0f : 63.0f)
 
 void fn_3_23524(void) {
-    FontDrawPacket packet;
-    s16 a,b;
-    f32 scale;
-    f32 t;
+    FontDrawPacket pkt;
+    s16 first;
+    s16 last;
+    f32 length;
+
     fn_1_133DBC((void *)1);
     lbl_3_bss_241E0.unk_38 = 0;
     lbl_3_bss_241E0.unk_58 = 0;
-    lbl_3_bss_241E0.unk_0 = F(0x1d0);
-    lbl_3_bss_241E0.unk_4 = F(0x39c);
+    lbl_3_bss_241E0.unk_0 = 0.0f;
+    lbl_3_bss_241E0.unk_4 = -71.0f;
     lbl_3_bss_241E0.unk_8 = lbl_3_bss_241E0.unk_20;
     lbl_3_bss_241E0.unk_C = lbl_3_bss_241E0.unk_24;
-#if VERSION == VERSION_JPN
-    fn_1_8D1EC(&lbl_3_bss_241E0, fn_3_1EC2C, 0);
-    fn_3_2A2F8(0x228,0x19,5,15,lbl_1_bss_7F0C0.unk_48F8);
-#else
+#if VERSION != VERSION_JPN
     lbl_3_bss_241E0.unk_48 = fn_1_A6FE8();
+#endif
     fn_1_8D1EC(&lbl_3_bss_241E0, fn_3_1EC2C, 0);
-    fn_3_2A2F8(0x228,0x19,5,15,lbl_1_bss_7F0C0.unk_48F8);
-#endif
+    fn_3_2A2F8(552, 25, 5, 15, lbl_1_bss_7F0C0.unk_48F8);
 #if VERSION == VERSION_JPN
-    if (lbl_3_bss_7EBA0 > 6) {
-        t = F(0x74)/lbl_3_bss_7EBA0;
-        scale = t < F(0x1d0) ? F(0x1d0) : t > F(0x188) ? F(0x188) : t;
-        fn_3_7A08(&a,&b,6);
-        t = (a+b)/2.0f;
-        fn_3_23724(0x252,0xe6,10,F(0x37c),F(0x3a0),
-            t/(lbl_3_bss_7EBA0-F(0x188)),scale);
-    }
-#else
-    t = F(0x74)/lbl_3_bss_7EBA0;
-    scale = t < F(0x1d0) ? F(0x1d0) : t > F(0x188) ? F(0x188) : t;
-    fn_3_7A08(&a,&b,6);
-    t = (a+b)/2.0f;
-    fn_3_23724(0x252,0xe6,10,F(0x37c),F(0x3a0),
-        t/(lbl_3_bss_7EBA0-F(0x188)),scale);
+    if (lbl_3_bss_7EBA0 > 6)
 #endif
-    fn_3_21300(0x12f,0x13c,0xc8);
+    {
+        length = CLAMP(6.0f / lbl_3_bss_7EBA0, 0.0f, 1.0f);
+        fn_3_7A08(&first, &last, 6);
+        fn_3_23724(594, 230, 10, 16.0f, 172.0f, (first + last) / 2.0f / (lbl_3_bss_7EBA0 - 1.0f), length);
+    }
+    fn_3_21300(303, 316, 200);
     fn_1_134AD4();
     fn_1_13ABA8(TOOLKIT_B_MODE_A);
-    packet = lbl_1_rodata_26F8;
-    packet.image = 0xa310;
-    packet.x = F(0x3a4);
-    packet.y = F(0x37c);
-    packet.z = F(0x22c);
-    fn_1_4F734(&packet);
+    pkt = lbl_1_rodata_26F8;
+    pkt.image = 0xA310;
+    pkt.x = 63.0f;
+    pkt.y = 16.0f;
+    pkt.z = 10.0f;
+    fn_1_4F734(&pkt);
 }
 
-#undef F
+/* A vertical scroll bar: position and length are fractions of the list. */
+void fn_3_23724(s16 x, s16 y, s16 z, f32 width, f32 height, f32 position, f32 length) {
+    FontDrawPacket pkt;
+    f32 bottom;
+    f32 travel;
+    f32 size;
+    f32 offset;
 
-void fn_3_23724(s16 arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
-    FontDrawPacket u;
-    f32 t0;
-    f32 t1;
-    f32 t2;
-    f32 t3;
-    f32 t4;
-    f32 t5;
-    f32 lab_t3;
-    t0 = arg4 - 4.0f;
-    t1 = t0 - 24.0f;
-    u = lbl_1_rodata_26F8;
-    u.image = 0x8921;
-    u.x = arg0;
-    u.y = arg1;
-    u.z = arg2;
-    u.flags = 6;
-    lab_t3 = 7.0f;
-    fn_1_50190(&u, arg3, arg4, lab_t3, 7.0f, 23.0f, 7.0f);
-    t2 = t1 * ((arg6 < 0.0f) ? 0.0f : ((arg6 > 1.0f) ? 1.0f : arg6));
-    u = lbl_1_rodata_26F8;
-    u.image = 0x8902;
-    u.x = arg0;
-    t4 = (24.0f + (t1 * ((arg5 < 0.0f) ? 0.0f : ((arg5 > 1.0f) ? 1.0f : arg5))) < ((((t2 / 2.0f))) + (24.0f)))
-        ? (((t2 / 2.0f) + 24.0f))
-        : ((t3 = 24.0f) + (t1 * ((arg5 < 0.0f) ? 0.0f : ((arg5 > 1.0f) ? 1.0f : arg5))) > t0 - ((t2 / 2.0f)))
-        ? t0 - ((t2 / 2.0f))
-        : t3 + (t1 * ((arg5 < 0.0f) ? 0.0f : ((arg5 > 1.0f) ? 1.0f : arg5)));
-    t5 = (((arg1) + t4));
-    u.y = t5;
-    u.z = (arg2 - 1);
-    u.flags = 10;
-    fn_1_50164(&u, 12.0f, t2, 5.0f, 5.0f);
+    bottom = height - 4.0f;
+    travel = bottom - 24.0f;
+    pkt = lbl_1_rodata_26F8;
+    pkt.image = 0x8921;
+    pkt.x = x;
+    pkt.y = y;
+    pkt.z = z;
+    pkt.flags = 6;
+    fn_1_50190(&pkt, width, height, 7.0f, 7.0f, 23.0f, 7.0f);
+    size = travel * CLAMP(length, 0.0f, 1.0f);
+    pkt = lbl_1_rodata_26F8;
+    pkt.image = 0x8902;
+    pkt.x = x;
+    offset = CLAMP(24.0f + travel * CLAMP(position, 0.0f, 1.0f), 24.0f + size / 2.0f, bottom - size / 2.0f);
+    pkt.y = y + offset;
+    pkt.z = z - 1;
+    pkt.flags = 10;
+    fn_1_50164(&pkt, 12.0f, size, 5.0f, 5.0f);
 }
 
+/* The four tabs of the machine page: three part categories and the pilot. */
+void fn_3_23A1C(s16 x, s16 y, s16 z, s16 step, s32 no_pilot) {
+    FontDrawPacket pkt;
+    char text[64];
+    s16 i;
+    s16 language;
 
-/* 3231711232u is -5.0f, 3245342720u is -15.0f (decimal so they are not read as addresses) */
+    language = lbl_3_bss_F0.language;
+    for (i = 0; i < 4; i++) {
+        s16 labels[4] = {23, 24, 25, TOOLKIT_B_MSG(31)};
 
-void fn_3_23A1C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s32 arg4) {
- CustomizeState *p_lbl_3_bss_F0 = &lbl_3_bss_F0;
- Obj_3_bss_20 *p_lbl_3_bss_20 = (Obj_3_bss_20 *)&lbl_3_bss_20;
- s32 xBase;
- s32 x;
- s32 v3;
- s32 v4=0;
- s32 v1 = p_lbl_3_bss_F0->language;
- f32 v11 = (s16)arg2 - 0.1f;
- f32 v12 = 15.0f;
- f32 v2 = 1.0f;
- f32 v13 = 5.0f;
- s32 v7=0;
- FontDrawPacket loc_58;
- char buffer[64];
- struct fn_3_23A1C_Ids { s16 a[4]; } loc_10;
- union { u32 packed; FontColor rgba; } color1, color2;
- v3=arg3;
- while ((s16)v4 < 4) {
-  loc_10 = (struct fn_3_23A1C_Ids){{0x17, 0x18, 0x19, TOOLKIT_B_MSG(0x1F)}};
-  loc_58=lbl_1_rodata_26F8;
-  xBase=arg0;
-  x=xBase+v4*v3;
-  loc_58.image=0x8904;
-  loc_58.x=x;
-  loc_58.y=(s16)arg1;
-  loc_58.z=(s16)arg2;
-  loc_58.flags=10;
-  if(arg4==1 && (s16)v4==3) loc_58.alpha=0.2f;
-  fn_1_50164(&loc_58, 127.0f, 40.0f, 8.0f, 8.0f);
-  if(p_lbl_3_bss_20->unk_18==(s16)v4) {
-   loc_58=lbl_1_rodata_26F8;
-   loc_58.image=0x8913;
-   loc_58.x=x;
-   loc_58.y=(s16)arg1;
-   loc_58.z=v11;
-   loc_58.flags=10;
-   loc_58.alpha=0.5f;
-   if(arg4==1 && (s16)v4==3) loc_58.alpha=0.2f;
-   loc_58.color.r=(40.0f+(40.0f*lbl_8006D188(16384.0f+(65536.0f*(lbl_801A66A8%60))/60.0f)));
-   loc_58.color.g=(80.0f+(80.0f*lbl_8006D188(16384.0f+(65536.0f*(lbl_801A66A8%60))/60.0f)));
-   loc_58.color.b=(80.0f+(80.0f*lbl_8006D188(16384.0f+(65536.0f*(lbl_801A66A8%60))/60.0f)));
-   fn_1_50164(&loc_58, 127.0f, 40.0f, 7.0f, 7.0f);
-  }
-  fn_1_49410();
-  fn_1_495C8(1);
+        pkt = lbl_1_rodata_26F8;
+        pkt.image = 0x8904;
+        pkt.x = x + i * step;
+        pkt.y = y;
+        pkt.z = z;
+        pkt.flags = 10;
+        if (no_pilot == 1 && i == 3) {
+            pkt.alpha = 0.2f;
+        }
+        fn_1_50164(&pkt, 127.0f, 40.0f, 8.0f, 8.0f);
+        if (lbl_3_bss_20.category == i) {
+            pkt = lbl_1_rodata_26F8;
+            pkt.image = 0x8913;
+            pkt.x = x + i * step;
+            pkt.y = y;
+            pkt.z = z - 0.1f;
+            pkt.flags = 10;
+            pkt.alpha = 0.5f;
+            if (no_pilot == 1 && i == 3) {
+                pkt.alpha = 0.2f;
+            }
+            pkt.color.r = 40.0f + 40.0f * TOOLKIT_B_PULSE();
+            pkt.color.g = 80.0f + 80.0f * TOOLKIT_B_PULSE();
+            pkt.color.b = 80.0f + 80.0f * TOOLKIT_B_PULSE();
+            fn_1_50164(&pkt, 127.0f, 40.0f, 7.0f, 7.0f);
+        }
+
+        fn_1_49410();
+        fn_1_495C8(1);
 #if VERSION == VERSION_JPN
-  fn_1_4955C(0.5416666865348816f,0.5416666865348816f);
+        fn_1_4955C(0.5416667f, 0.5416667f);
+#elif VERSION == VERSION_PAL
+        switch (lbl_3_bss_F0.language) {
+        case 5:
+            fn_1_4955C(0.5416667f, 0.5416667f);
+            break;
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        default:
+            fn_1_4955C(0.45833334f, 0.5416667f);
+            break;
+        }
 #else
-  switch(p_lbl_3_bss_F0->language) {
-#if VERSION == VERSION_PAL
-  case 5: fn_1_4955C(0.5416666865348816f,0.5416666865348816f); break;
-  case 0: case 1: case 2: case 3: case 4: default: fn_1_4955C(0.4583333432674408f,0.5416666865348816f); break;
-#else
-  case 5: default: fn_1_4955C(0.5416666865348816f,0.5416666865348816f); break;
-  case 0: fn_1_4955C(0.4583333432674408f,0.5416666865348816f); break;
+        switch (lbl_3_bss_F0.language) {
+        case 5:
+        default:
+            fn_1_4955C(0.5416667f, 0.5416667f);
+            break;
+        case 0:
+            fn_1_4955C(0.45833334f, 0.5416667f);
+            break;
+        }
 #endif
-  }
-#endif
-  fn_1_4966C(-2.0f,0.0f);
-  color1.rgba=(FontColor){0xFF, 0xFF, 0xFF, 0x00};
-  fn_1_49514(&color1.rgba);
-  fn_1_496FC(loc_58.x,loc_58.y-v12);
-  fn_1_4954C(loc_58.z-v2);
-  fn_1_49738(fn_1_5233C);
-  if(arg4==1 && (s16)v4==3) fn_1_495A0(0.2f);
-  switch(p_lbl_3_bss_F0->language) {
-  case 0: default: fn_1_49590(0.5f); break;
-  case 5: break;
-  }
-  TOOLKIT_B_PRINT(fn_3_2B750(loc_10.a[v4],v1), 99.0f);
-  fn_1_49410();
-  fn_1_495C8(1);
-  fn_1_495B0(0x80000000);
-  fn_1_4965C(2);
-  fn_1_4955C(0.4166666567325592f,0.5f);
-  color2.rgba=(FontColor){0xFF, 0xFF, 0x00, 0x00};
-  fn_1_49514(&color2.rgba);
-  fn_1_496FC(loc_58.x,(v13+loc_58.y)-v2);
-  fn_1_4954C(loc_58.z-v2);
-  fn_1_49738(fn_1_5233C);
-  fn_1_49748(1.0f);
-  if(arg4==1 && (s16)v4==3) fn_1_495A0(0.2f);
-  switch(p_lbl_3_bss_F0->language) {
-  case 0: default: fn_1_49590(0.5f); break;
-  case 5: break;
-  }
-  if((s16)v4==3) {
-   s16 id=*(s16 *)((u8 *)p_lbl_3_bss_20+0xce);
-   switch(p_lbl_3_bss_F0->language) {
-   case 5: fn_1_4AE0C("%s\n",lbl_1_data_21078[fn_1_12C930(id)]); break;
-   default: fn_1_4AE0C("%s\n",(*(fn_3_23A1C_V_lbl_1_data_212A8 *)&lbl_1_data_212A8)[fn_1_12C930(id)]); break;
-   }
-  } else {
-   fn_1_4AE0C("%s",((fn_3_23A1C_F_fn_1_14EA74)fn_1_14EA74)(((s16 (*)[8])&lbl_3_bss_6D8C0)[((u8 *)p_lbl_3_bss_20)[v4*8]][0],buffer,v1));
-  }
-  v7+=v3;
-  v4++;
- }
-}
+        fn_1_4966C(-2.0f, 0.0f);
+        TEXT_COLOR(0xFF, 0xFF, 0xFF, 0x00);
+        fn_1_496FC(pkt.x, pkt.y - 15.0f);
+        fn_1_4954C(pkt.z - 1.0f);
+        fn_1_49738(fn_1_5233C);
+        if (no_pilot == 1 && i == 3) {
+            fn_1_495A0(0.2f);
+        }
+        switch (lbl_3_bss_F0.language) {
+        case 0:
+        default:
+            fn_1_49590(0.5f);
+            break;
+        case 5:
+            break;
+        }
+        TOOLKIT_B_PRINT(fn_3_2B750(labels[i], language), 99.0f);
 
+        fn_1_49410();
+        fn_1_495C8(1);
+        fn_1_495B0(0x80000000);
+        fn_1_4965C(2);
+        fn_1_4955C(0.41666666f, 0.5f);
+        TEXT_COLOR(0xFF, 0xFF, 0x00, 0x00);
+        fn_1_496FC(pkt.x, pkt.y + 5.0f - 1.0f);
+        fn_1_4954C(pkt.z - 1.0f);
+        fn_1_49738(fn_1_5233C);
+        fn_1_49748(1.0f);
+        if (no_pilot == 1 && i == 3) {
+            fn_1_495A0(0.2f);
+        }
+        switch (lbl_3_bss_F0.language) {
+        case 0:
+        default:
+            fn_1_49590(0.5f);
+            break;
+        case 5:
+            break;
+        }
+        if (i == 3) {
+            s16 machine = lbl_3_bss_20.machine;
+
+            switch (lbl_3_bss_F0.language) {
+            case 5:
+                fn_1_4AE0C("%s\n", lbl_1_data_21078[fn_1_12C930(machine)]);
+                break;
+            default:
+                fn_1_4AE0C("%s\n", lbl_1_data_212A8[fn_1_12C930(machine)]);
+                break;
+            }
+        } else {
+            fn_1_4AE0C("%s", fn_1_14EA74(lbl_3_bss_6D8C0[lbl_3_bss_20.parts[i].id].id, text, language));
+        }
+    }
+}
 
 void fn_3_2406C(const struct FontDrawPacket *packet, struct FontVertex *vertices) {
     (void)packet;
     (void)vertices;
-    fn_80074188((*(s16 (*)[4])&lbl_3_bss_A2460)[0], (*(s16 (*)[4])&lbl_3_bss_A2460)[1],
-                (*(s16 (*)[4])&lbl_3_bss_A2460)[2], (*(s16 (*)[4])&lbl_3_bss_A2460)[3]);
+    fn_80074188(lbl_3_bss_A2460.unk_0, lbl_3_bss_A2460.unk_2, lbl_3_bss_A2460.unk_4, lbl_3_bss_A2460.unk_6);
 }
-
 
 void fn_3_240A4(const struct FontDrawPacket *packet, struct FontVertex *vertices) {
     (void)packet;
     (void)vertices;
-    fn_80074188((*(s16 (*)[21])&lbl_3_bss_A248C)[0], (*(s16 (*)[21])&lbl_3_bss_A248C)[1],
-                (*(s16 (*)[21])&lbl_3_bss_A248C)[2], (*(s16 (*)[21])&lbl_3_bss_A248C)[3]);
+    fn_80074188(lbl_3_bss_A248C.unk_0, lbl_3_bss_A248C.unk_2, lbl_3_bss_A248C.unk_4, lbl_3_bss_A248C.unk_6);
 }
 
-
 void fn_3_240DC(const struct FontDrawPacket *packet, struct FontVertex *vertices) {
-    fn_80074188((*(s16 (*)[4])&lbl_3_bss_A2460)[0],
-                (*(s16 (*)[4])&lbl_3_bss_A2460)[1],
-                (*(s16 (*)[4])&lbl_3_bss_A2460)[2],
-                (*(s16 (*)[4])&lbl_3_bss_A2460)[3]);
+    fn_80074188(lbl_3_bss_A2460.unk_0, lbl_3_bss_A2460.unk_2, lbl_3_bss_A2460.unk_4, lbl_3_bss_A2460.unk_6);
     fn_1_5233C(packet, vertices);
 }
 
-static inline void fn_3_24138_print_weight(const char *format, const s32 *value) {
-    union {
-        s32 value;
-        struct { signed int high : 16; signed int low : 16; } halves;
-    } converted;
-    converted.value = *value;
-    fn_1_4AE0C(format, converted.halves.low);
-}
-
-void fn_3_24138(u32 arg0, u32 arg1, u32 arg2) {
-    CustomizeState *p_lbl_3_bss_F0;
-    s16 v0;
-    f32 v5;
-    s16 first, last;
-    struct { char chars[64]; } text;
-    FontDrawPacket packet;
-    Obj_3_bss_20 *category_state;
-    Obj_3_bss_20 *menu;
-    Obj_3_bss_6D8C0 *entries;
-    f32 scroll, row_y;
-    s32 i;
-    s16 item;
-    s32 weight;
-    s16 kind;
+void fn_3_24138(s16 x, s16 y, s16 z) {
+    FontDrawPacket pkt;
+    char text[64];
+    s16 first;
+    s16 last;
+    s16 i;
+    s16 language;
+    f32 scale;
+    f32 scroll;
+    f32 row_y;
     f32 wave;
-    p_lbl_3_bss_F0 = &lbl_3_bss_F0;
-    v0 = p_lbl_3_bss_F0->language;
-    v5 = fn_1_A5DB0() / 480.0f;
+    s32 item;
+    s16 weight;
+    s16 grade;
+
+    language = lbl_3_bss_F0.language;
+    scale = fn_1_A5DB0() / 480.0f;
     lbl_3_bss_A2460.unk_0 = 38;
-    lbl_3_bss_A2460.unk_2 = 161.0f * v5;
+    lbl_3_bss_A2460.unk_2 = 161.0f * scale;
     lbl_3_bss_A2460.unk_4 = 260;
-    lbl_3_bss_A2460.unk_6 = 127.0f * v5;
-    packet = lbl_1_rodata_26F8;
-    packet.image = 0x8921;
-    packet.x = (s16)arg0;
-    packet.y = (s16)arg1;
-    packet.z = (s16)arg2;
-    packet.flags = 10;
-    fn_1_50190(&packet, 278.0f, 184.0f, 7.0f, 7.0f, 23.0f, 7.0f);
-    category_state = (Obj_3_bss_20 *)&lbl_3_bss_20;
-    if (category_state->unk_18 != 4) {
+    lbl_3_bss_A2460.unk_6 = 127.0f * scale;
+
+    pkt = lbl_1_rodata_26F8;
+    pkt.image = 0x8921;
+    pkt.x = x;
+    pkt.y = y;
+    pkt.z = z;
+    pkt.flags = 10;
+    fn_1_50190(&pkt, 278.0f, 184.0f, 7.0f, 7.0f, 23.0f, 7.0f);
+    if (lbl_3_bss_20.category != 4) {
         fn_1_49410();
         fn_1_495B0(0x80000000);
         fn_1_4965C(2);
-        fn_1_4955C(0.4583333432674408f, 0.4583333432674408f);
+        fn_1_4955C(0.45833334f, 0.45833334f);
         fn_1_496FC(47.0f, 127.0f);
         fn_1_4954C(10.0f);
         fn_1_49738(fn_1_5233C);
         fn_1_49748(1.0f);
-        {
-            FontColor color0 = {25, 255, 25, 0};
-            fn_1_49514(&color0);
-        }
-        fn_1_4AE0C("%s", fn_1_14EEC4(category_state->unk_18, text.chars, v0));
+        TEXT_COLOR(0x19, 0xFF, 0x19, 0x00);
+        fn_1_4AE0C("%s", fn_1_14EEC4(lbl_3_bss_20.category, text, language));
+
         fn_1_49410();
         fn_1_495B0(0x80000000);
         fn_1_4965C(2);
-        fn_1_4955C(0.4583333432674408f, 0.4583333432674408f);
+        fn_1_4955C(0.45833334f, 0.45833334f);
 #if VERSION == VERSION_JPN
         fn_1_496FC(216.0f, 127.0f);
-#else
-#if VERSION == VERSION_JPN
-        fn_1_496FC(216.0f, 127.0f);
-#else
-        switch (p_lbl_3_bss_F0->language) {
-#if VERSION == VERSION_PAL
-        case 5: fn_1_496FC(216.0f, 127.0f); break;
-        case 0: default: fn_1_496FC(197.0f, 127.0f); break;
-#else
-        case 5: default: fn_1_496FC(216.0f, 127.0f); break;
-        case 0: fn_1_496FC(197.0f, 127.0f); break;
-#endif
+#elif VERSION == VERSION_PAL
+        switch (lbl_3_bss_F0.language) {
+        case 5:
+            fn_1_496FC(216.0f, 127.0f);
+            break;
+        case 0:
+        default:
+            fn_1_496FC(197.0f, 127.0f);
+            break;
         }
-#endif
+#else
+        switch (lbl_3_bss_F0.language) {
+        case 5:
+        default:
+            fn_1_496FC(216.0f, 127.0f);
+            break;
+        case 0:
+            fn_1_496FC(197.0f, 127.0f);
+            break;
+        }
 #endif
         fn_1_4954C(10.0f);
         fn_1_49738(fn_1_5233C);
         fn_1_49748(1.0f);
-        {
-            FontColor color1 = {25, 255, 25, 0};
-            fn_1_49514(&color1);
-        }
-        fn_1_4AE0C(fn_3_2B750(TOOLKIT_B_MSG(32), v0));
+        TEXT_COLOR(0x19, 0xFF, 0x19, 0x00);
+        fn_1_4AE0C(fn_3_2B750(TOOLKIT_B_MSG(32), language));
+
         fn_1_49410();
         fn_1_495B0(0x80000000);
         fn_1_4965C(2);
-        fn_1_4955C(0.4583333432674408f, 0.4583333432674408f);
+        fn_1_4955C(0.45833334f, 0.45833334f);
 #if VERSION == VERSION_JPN
         fn_1_496FC(269.0f, 127.0f);
+#elif VERSION == VERSION_PAL
+        switch (lbl_3_bss_F0.language) {
+        case 5:
+            fn_1_496FC(269.0f, 127.0f);
+            break;
+        case 0:
+        default:
+            fn_1_496FC(250.0f, 127.0f);
+            break;
+        }
 #else
-        switch (p_lbl_3_bss_F0->language) {
-#if VERSION == VERSION_PAL
-        case 5: fn_1_496FC(269.0f, 127.0f); break;
-        case 0: default: fn_1_496FC(250.0f, 127.0f); break;
-#else
-        case 5: default: fn_1_496FC(269.0f, 127.0f); break;
-        case 0: fn_1_496FC(250.0f, 127.0f); break;
-#endif
+        switch (lbl_3_bss_F0.language) {
+        case 5:
+        default:
+            fn_1_496FC(269.0f, 127.0f);
+            break;
+        case 0:
+            fn_1_496FC(250.0f, 127.0f);
+            break;
         }
 #endif
         fn_1_4954C(10.0f);
         fn_1_49738(fn_1_5233C);
         fn_1_49748(1.0f);
-        {
-            FontColor color2 = {25, 255, 25, 0};
-            fn_1_49514(&color2);
-        }
-        TOOLKIT_B_PRINT(fn_3_2B750(TOOLKIT_B_MSG(33), v0), 50.0f);
+        TEXT_COLOR(0x19, 0xFF, 0x19, 0x00);
+        TOOLKIT_B_PRINT(fn_3_2B750(TOOLKIT_B_MSG(33), language), 50.0f);
     }
+
     fn_3_7A08(&first, &last, 6);
     if (first > 0) {
-        GXColor cyan = {0, 255, 255, 0};
-        packet = lbl_1_rodata_26F8;
-        packet.image = 0x890D;
-        packet.x = 181.0f;
-        packet.y = 152.0f;
-        packet.z = 10.0f;
-        packet.flags = 10;
-        packet.color = cyan;
+        pkt = lbl_1_rodata_26F8;
+        pkt.image = 0x890D;
+        pkt.x = 181.0f;
+        pkt.y = 152.0f;
+        pkt.z = 10.0f;
+        pkt.flags = 10;
+        pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
         if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x08000000) && lbl_3_bss_F0.duration < 0) {
-            wave = lbl_8006D188(182.04444885253906f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
-            packet.scale_x *= 1.0f + 0.5f * wave;
-            packet.scale_y *= 1.0f + 0.5f * wave;
-            packet.alpha = 1.0f - 0.5f * wave;
+            wave = lbl_8006D188(182.04445f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
+            pkt.scale_x *= 1.0f + 0.5f * wave;
+            pkt.scale_y *= 1.0f + 0.5f * wave;
+            pkt.alpha = 1.0f - 0.5f * wave;
         }
-        fn_1_4F734(&packet);
+        fn_1_4F734(&pkt);
     }
-    if (last < lbl_3_bss_20.choices[category_state->unk_18].count - 1) {
-        GXColor cyan = {0, 255, 255, 0};
-        packet = lbl_1_rodata_26F8;
-        packet.image = 0x890D;
-        packet.x = 181.0f;
-        packet.y = 297.0f;
-        packet.z = 10.0f;
-        packet.flags = 0x10000A;
-        packet.color = cyan;
+    if (last < lbl_3_bss_20.choices[lbl_3_bss_20.category].count - 1) {
+        pkt = lbl_1_rodata_26F8;
+        pkt.image = 0x890D;
+        pkt.x = 181.0f;
+        pkt.y = 297.0f;
+        pkt.z = 10.0f;
+        pkt.flags = 0x10000A;
+        pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
         if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x08000000) && lbl_3_bss_F0.duration > 0) {
-            wave = lbl_8006D188(182.04444885253906f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
-            packet.scale_x *= 1.0f + 0.5f * wave;
-            packet.scale_y *= 1.0f + 0.5f * wave;
-            packet.alpha = 1.0f - 0.5f * wave;
+            wave = lbl_8006D188(182.04445f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
+            pkt.scale_x *= 1.0f + 0.5f * wave;
+            pkt.scale_y *= 1.0f + 0.5f * wave;
+            pkt.alpha = 1.0f - 0.5f * wave;
         }
-        fn_1_4F734(&packet);
+        fn_1_4F734(&pkt);
     }
-    menu = (Obj_3_bss_20 *)&lbl_3_bss_20;
-    scroll = 23.0f * (f32)*(s16 *)((u8 *)menu + 0xC4);
-    for (i = 0; (s16)i < ((Obj_3_bss_20 *)((u8 *)menu + category_state->unk_18 * 0x36))->unk_20; i++) {
-        entries = (Obj_3_bss_6D8C0 *)&lbl_3_bss_6D8C0;
-        item = *(&((Obj_3_bss_20 *)((u8 *)menu + category_state->unk_18 * 0x36))->unk_22 + i);
-        kind = ((Obj_3_bss_6D8C0 *)((u8 *)entries + item * 16))->unk_8;
-        weight = ((Obj_3_bss_6D8C0 *)((u8 *)entries + item * 16))->unk_4;
-        if (item == *((u8 *)menu + category_state->unk_18 * 8)) {
-            packet = lbl_1_rodata_26F8;
-            packet.image = 0x891E;
-            packet.x = (s16)arg0 - 137;
-            packet.y = scroll + ((s16)arg1 - 57 + i * 23);
-            packet.z = 11.0f;
-            packet.scale_x *= 34.25f;
-            packet.scale_y *= 2.5f;
-            packet.color.r = (40.0f + (40.0f * lbl_8006D188(16384.0f + (65536.0f * (lbl_801A66A8 % 60) / 60.0f))));
-            packet.color.g = (80.0f + (80.0f * lbl_8006D188(16384.0f + (65536.0f * (lbl_801A66A8 % 60) / 60.0f))));
-            packet.color.b = (80.0f + (80.0f * lbl_8006D188(16384.0f + (65536.0f * (lbl_801A66A8 % 60) / 60.0f))));
-            packet.alpha = 0.35f + (0.15f * lbl_8006D188(16384.0f + (65536.0f * (lbl_801A66A8 % 60) / 60.0f)));
-            fn_1_4F734(&packet);
+
+    scroll = 23.0f * lbl_3_bss_20.scroll;
+    for (i = 0; i < lbl_3_bss_20.choices[lbl_3_bss_20.category].count; i++) {
+        item = lbl_3_bss_20.choices[lbl_3_bss_20.category].items[i];
+        weight = lbl_3_bss_6D8C0[item].weight;
+        grade = lbl_3_bss_6D8C0[item].grade;
+        if (item == lbl_3_bss_20.parts[lbl_3_bss_20.category].id) {
+            pkt = lbl_1_rodata_26F8;
+            pkt.image = 0x891E;
+            pkt.x = x - 137;
+            pkt.y = scroll + (y - 57 + i * 23);
+            pkt.z = 11.0f;
+            pkt.scale_x *= 34.25f;
+            pkt.scale_y *= 2.5f;
+            pkt.color.r = 40.0f + 40.0f * TOOLKIT_B_PULSE();
+            pkt.color.g = 80.0f + 80.0f * TOOLKIT_B_PULSE();
+            pkt.color.b = 80.0f + 80.0f * TOOLKIT_B_PULSE();
+            pkt.alpha = 0.35f + 0.15f * TOOLKIT_B_PULSE();
+            fn_1_4F734(&pkt);
         }
+
         fn_1_49410();
         fn_1_495B0(0x80000000);
         fn_1_4965C(2);
-        fn_1_4955C(0.4583333432674408f, 0.4583333432674408f);
+        fn_1_4955C(0.45833334f, 0.45833334f);
         row_y = scroll + (161 + i * 23);
         fn_1_496FC(38.0f, row_y);
         fn_1_4954C(10.0f);
         fn_1_49738(fn_3_240DC);
         fn_1_49748(1.0f);
-        fn_1_4AE0C("%s", ((fn_3_24138_F_fn_1_14EA74)fn_1_14EA74)(item, &text, v0));
+        fn_1_4AE0C("%s", fn_1_14EA74(item, text, language));
+
         fn_1_49410();
         fn_1_495B0(0x80000000);
         fn_1_4965C(2);
-        fn_1_4955C(0.4583333432674408f, 0.4583333432674408f);
+        fn_1_4955C(0.45833334f, 0.45833334f);
         fn_1_496FC(198.0f, row_y);
         fn_1_4954C(10.0f);
         fn_1_49738(fn_3_240DC);
         fn_1_49748(1.0f);
-        fn_1_4AE0C("%4dkg\n", (s16)(s64)weight);
+        fn_1_4AE0C("%4dkg\n", weight);
+
         fn_1_49410();
         fn_1_495B0(0x80000000);
         fn_1_4965C(2);
-        fn_1_4955C(0.4583333432674408f, 0.4583333432674408f);
+        fn_1_4955C(0.45833334f, 0.45833334f);
         fn_1_496FC(276.0f, row_y);
         fn_1_4954C(10.0f);
         fn_1_49738(fn_3_240DC);
         fn_1_49748(1.0f);
-        {
-            FontColor color3 = {255, 255, 0, 0};
-            fn_1_49514(&color3);
-        }
-        fn_1_4AE0C("%s", fn_1_14EE00(kind, text.chars, v0));
+        TEXT_COLOR(0xFF, 0xFF, 0x00, 0x00);
+        fn_1_4AE0C("%s", fn_1_14EE00(grade, text, language));
     }
 }
 

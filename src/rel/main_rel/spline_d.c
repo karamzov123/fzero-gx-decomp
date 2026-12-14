@@ -737,11 +737,11 @@ void fn_1_F8D5C(s16 index, fn_1_F9028_Element *dst) {
     loc_8 = lbl_1_rodata_6E38;
     fn_80008BA8(dst, &loc_8.elements[index], 10);
 }
-void fn_1_F8DC4(s16 index0, s16 index1, void *arg0) {
+char *fn_1_F8DC4(s16 index0, s16 index1, char *buffer) {
     struct Table table;
 
     table = lbl_1_rodata_6FF0;
-    strcpy(arg0, table.values[index0][index1]);
+    return strcpy(buffer, table.values[index0][index1]);
 }
 extern const char *lbl_1_data_2AB54[22];
 extern const char *lbl_1_data_2AA24[22];
