@@ -315,12 +315,6 @@ struct fn_1_14267C_lbl_1_rodata_92C0 {
 /* fn_1_14267C */
 struct fn_1_14267C_lbl_1_data_1E5C0 { u32 unk_0,unk_4,unk_8; f32 unk_C,unk_10,unk_14; u32 unk_18,unk_1C,unk_20,unk_24,unk_28,unk_2C,unk_30; };
 
-/* fn_1_14267C */
-struct PanelPoolU32 { u32 v; };
-
-/* fn_1_14267C */
-struct PanelPoolF32 { f32 v; };
-
 /* fn_1_142BDC */
 struct fn_1_142BDC_Copy88 { u32 a[22]; };
 
