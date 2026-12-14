@@ -1325,6 +1325,10 @@ if GX's own bytes ask for it.
 - `vec_set_xyz` (`include/psvec_set_xyz.h`) is an original helper: three debug modules have it as a function.
 - `FLAG_BIT` (`include/game/flag_bit.h`) is an original macro: the debug modules test single bits with a one-bit
   rlwinm and compare the result as signed. Its name is ours.
+- A section base that needs a carrier can mean a wrong file boundary. face.c fn_1_D19B8 read its strings from a base owned
+  by two data units. The function before face.c, then in enemy_ctrl_c.c, used the same base, and all its strings in `.data`
+  order: it was face.c's loader. With it and the `.data` in face.c every string is a literal and the base appears unasked.
+  The reverse holds too: fn_1_D2FC0 has a base of its own, so the file ended before it.
 - `FLAG_CLEAR` (same header) is inferred, not an accepted original. `word &= ~MASK` is the normal spelling. The
   macro is for the sites where retail loads the pointer again between the read and the store (the three
   name_entry.c files), or uses rlwinm although the mask constant is in a register (coli.c `fn_1_1D0CC`). Each use

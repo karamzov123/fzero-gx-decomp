@@ -10745,34 +10745,6 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_data_3D670.c",
-    "symbols": [
-      "lbl_1_data_3D670",
-      "lbl_1_data_3D674"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_data_3D870.c",
-    "symbols": [
-      "lbl_1_data_3D870",
-      "lbl_1_data_3D924",
-      "lbl_1_data_3D928",
-      "lbl_1_data_3DA2C",
-      "lbl_1_data_3DB00",
-      "lbl_1_data_3DB2C"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
     "source": "rel/main_rel/data/lbl_1_data_40F58.c",
     "symbols": [
       "lbl_1_data_40F58",
@@ -12116,8 +12088,7 @@
       "fn_1_D0E54",
       "fn_1_D0E64",
       "fn_1_D0E74",
-      "fn_1_D0F60",
-      "fn_1_D123C"
+      "fn_1_D0F60"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -12127,6 +12098,7 @@
     "module": "main_rel",
     "source": "rel/main_rel/face.c",
     "symbols": [
+      "fn_1_D123C",
       "fn_1_D1780",
       "fn_1_D17E8",
       "fn_1_D1848",
@@ -12144,7 +12116,24 @@
       "fn_1_D2E44",
       "fn_1_D2F50",
       "fn_1_D2F84",
-      "fn_1_D2FB0",
+      "fn_1_D2FB0"
+    ],
+    "status": "matching",
+    "matching_for": [
+      "GFZE01",
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/window_loader.c",
+    "symbols": [
       "fn_1_D2FC0",
       "fn_1_D3020",
       "fn_1_D3144",
@@ -12153,12 +12142,13 @@
       "fn_1_D31E0"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
+    "matching_for": [
+      "GFZE01",
+      "GFZJ01",
+      "GFZP01"
     ],
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [],
     "split_next_for": {
       "GFZJ01": {
         ".data": "lbl_1_data_3DBC0"

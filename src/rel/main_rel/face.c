@@ -1,8 +1,8 @@
-#include "version.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/face.h"
+#include "dol/av_model_archive.h"
 
 /* the face windows: entries, the two per-racer texture lists, racer count, window count, split-screen flag */
 Obj_1_bss_7ACD8_Target *lbl_1_bss_7ACD8 = 0;
@@ -15,12 +15,11 @@ u32 lbl_1_bss_7ACEC;
 u32 lbl_1_bss_7ACF0;
 
 extern u32 lbl_801A6410;
-extern u8 lbl_1_data_3D670[];
 extern u32 lbl_1_data_20D1C[];
-extern u32 fn_1_45D0(u32, u32, void*, u32);
+extern void *fn_1_45D0(u32, u32, const char *, u32);
 extern u32 fn_80008F88(void*, u32);
 extern void OSDestroyHeap(u32);
-extern void fn_1_46B4(u32, u32, u8*, int);
+extern void fn_1_46B4(u32, u32, const char *, int);
 extern void fn_1_D2F50(void);
 extern void fn_80071718(u32);
 extern void fn_800711A8(u32);
@@ -31,19 +30,166 @@ extern void OSPanic(char*, ...);
 extern u8 fn_1_86810(u32);
 extern void qsort(void*, u32, u32, void*);
 extern s32 fn_1_D2E18(u8*, u8*);
-extern u32 lbl_1_bss_7AD00;
-extern u32 lbl_1_bss_7AD04;
-extern u32 lbl_1_bss_7AD08[7];
-extern u32 lbl_1_bss_7AD24[9];
-extern u32 lbl_801A6CE0;
-extern u32 lbl_801A6CFC;
-extern void* fn_1_48E8(u32, u32);
-extern void OSLink(void*, void*);
 extern void OSReport(const char*, ...);
 extern u32 OSSetCurrentHeap(u32);
-extern void strcpy(void *, const void *);
-extern void strcat(void *, const void *);
 
+
+/* link state names: a static table of a header that many translation units include (unread here) */
+static char *lbl_1_data_3D870[45] = {
+    "NON", "MASTER RECV", "MASTER SEND", "SLAVE SEND", "SLAVE RECV", "INIT", "TEST", "TESTEND", "SETUP",
+    "SETUP_DONE", "SETUP_COUNTER", "SETUP_CNT_DONE", "UNLINK", "COIN", "ENTRY_WAIT", "CHALLENGER",
+    "CHALLENGER_OK", "ENTRY", "ENTRY_OK", "SINGLECHECK", "SINGLECHECK_OK", "COURSE", "COURSE_OK",
+    "COURSE_DATA", "COURSE_DATA_OK", "MACHINE", "MACHINE_OK", "CONFIG", "CONFIG_OK", "COUNTERADJUST",
+    "LINKWAIT", "LINKWAITOK", "LINKSEL", "LINKDELIVERYSTART", "LINKDELIVERY", "LINKDELIVERYOK", "LINKSELOK",
+    "COURSEVIEW", "COURSEVIEW_OK", "LINKREQ", "LINKSTANDBY", "LINKOK", "LINK", "PAUSE", "ERROR"
+};
+u32 lbl_1_data_3D924 = -1; /* the face heap */
+static u32 lbl_1_data_3D928 = -1; /* the heap that was current before it */
+
+/* fzgx:begin fn_1_D123C */
+typedef struct {
+    u32 flags;
+    s32 unk_4;
+    u32 unk_8;
+    u32 unk_C;
+} LoadEntry;
+
+typedef struct {
+    u32 unk_0;
+    u8 pad_4[0x48];
+    LoadEntry entry;
+} LoadResult;
+
+extern int fn_1_45730(void *arg0, LoadResult *result);
+extern void fn_1_45850(void *);
+extern void fn_1_458A0(void *, void *, void *, u32);
+extern u32 fn_1_45B2C(void *);
+extern void DCInvalidateRange(void *, void *);
+extern s16 fn_1_12C7B8(s16 arg);
+extern s16 fn_1_12C930(s16 arg0);
+extern s8 fn_1_86690(s8 index);
+extern void *fn_1_868C0(s8 index);
+extern void fn_80006E10(const char *path);
+extern int sprintf(char *, const char *, ...);
+extern s32 fn_1_465D0(char *, s32);
+extern u8 lbl_1_bss_9C;
+
+/* Loads the face texture and model of one player. */
+s32 fn_1_D123C(u8 arg0) {
+    char buf[0x78];
+    LoadResult res;
+    s32 sid;
+    void *ptr;
+    s16 f;
+    u32 v4;
+    u8 v1;
+    u8 v5;
+    u32 *entry;
+    u32 *aligned;
+    u32 size;
+    u32 *aligned2;
+    u32 size2;
+    AvModelArchive *entry2;
+
+    fn_80006E10("chara");
+    sid = (s8)arg0;
+    v1 = fn_1_12C7B8(fn_1_86690(sid));
+    ptr = fn_1_868C0(sid);
+    v4 = lbl_1_data_20D1C[(s16)fn_1_12C930(v1)];
+    f = *(s16 *)((u8 *)ptr + 0x3B8);
+    v5 = f;
+    v5 %= 4;
+    if (v5 != 0 && v5 != 4) {
+        sprintf(buf, "%s_face_cv%d.tpl", v4, v5);
+        if (fn_1_45730(buf, &res) == 0) {
+            sprintf(buf, "%s_face.tpl", v4);
+            OSReport("Can't open face color valiation! type:%2d col:%2d\n", v1, v5);
+        }
+        fn_1_45850(&res);
+    } else {
+        sprintf(buf, "%s_face.tpl", v4);
+    }
+    if (lbl_1_bss_960 == 9) {
+        switch ((s8)lbl_1_bss_9C) {
+        case 3:
+            if (v1 == 6) sprintf(buf, "falcon_face_st3.tpl");
+            break;
+        case 5:
+            if (v1 == 6) sprintf(buf, "falcon_face_st5.tpl");
+            break;
+        case 4:
+            if (v1 == 0x17 && v5 != 0) {
+                switch (arg0 % 5) {
+                case 0: sprintf(buf, "michael_face_st4_1.tpl"); break;
+                case 1: sprintf(buf, "michael_face_st4_2.tpl"); break;
+                case 2: sprintf(buf, "michael_face_st4_3.tpl"); break;
+                case 3: sprintf(buf, "michael_face_st4_4.tpl"); break;
+                default: sprintf(buf, "michael_face_st4_5.tpl"); break;
+                }
+            }
+            break;
+        }
+    }
+    if (fn_1_45730(buf, &res) == 0) {
+        fn_80006E10("..");
+        return 0;
+    }
+    size = fn_1_45B2C(&res);
+    if (lbl_1_bss_7ACE0[arg0] != 0) {
+        entry = (u32 *)lbl_1_bss_7ACE0[arg0];
+    } else {
+        entry = fn_1_45D0(lbl_801A6410, ((size + 0x1F) & ~0x1F) + 0x20, "face.c", 0xD2);
+    }
+    aligned = (u32 *)(((u32)entry + 0x3F) & ~0x1F);
+    DCInvalidateRange(aligned, (void *)size);
+    fn_1_458A0(&res, aligned, (void *)size, 0);
+    entry[0] = aligned[0];
+    ((u32 **)entry)[1] = &aligned[1];
+    ((u32 **)entry)[2] = aligned;
+    entry[3] = 0;
+    lbl_1_bss_7ACE0[arg0] = entry;
+    sprintf(buf, "%s_face.gma", v4);
+    if (lbl_1_bss_960 == 9) {
+        switch ((s8)lbl_1_bss_9C) {
+        case 3:
+            if (v1 == 6) sprintf(buf, "falcon_face_st3.gma");
+            break;
+        case 5:
+            if (v1 == 6) sprintf(buf, "falcon_face_st5.gma");
+            break;
+        case 4:
+            if (v1 == 0x17 && v5 != 0) {
+                switch (arg0 % 5) {
+                case 0: sprintf(buf, "michael_face_st4_1.gma"); break;
+                case 1: sprintf(buf, "michael_face_st4_2.gma"); break;
+                case 2: sprintf(buf, "michael_face_st4_3.gma"); break;
+                case 3: sprintf(buf, "michael_face_st4_4.gma"); break;
+                default: sprintf(buf, "michael_face_st4_5.gma"); break;
+                }
+            }
+            break;
+        }
+    }
+    if (fn_1_45730(buf, &res) == 0) {
+        fn_80006E10("..");
+        return 0;
+    }
+    size2 = fn_1_45B2C(&res);
+    if (lbl_1_bss_7ACDC[arg0] != 0) {
+        entry2 = (AvModelArchive *)lbl_1_bss_7ACDC[arg0];
+    } else {
+        entry2 = fn_1_45D0(lbl_801A6410, ((size2 + 0x1F) & ~0x1F) + 0x20, "face.c", 0x121);
+    }
+    aligned2 = (u32 *)((u8 *)entry2 + 0x20);
+    DCInvalidateRange(aligned2, (void *)size2);
+    fn_1_458A0(&res, aligned2, (void *)size2, 0);
+    fn_80071100(aligned2, entry2, lbl_1_bss_7ACE0[arg0]);
+    entry2->flags &= ~AV_MODEL_ARCHIVE_CALLER_STORAGE;
+    lbl_1_bss_7ACDC[arg0] = entry2;
+    fn_80006E10("..");
+    return 1;
+}
+/* fzgx:end fn_1_D123C */
 
 /* fzgx:begin fn_1_D1780 */
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
@@ -51,7 +197,7 @@ void fn_1_D1780(void) {
     u32 result;
 
     lbl_1_bss_7ACEC = 0x40000;
-    result = fn_1_45D0(lbl_801A6410, 0x40000, lbl_1_data_3DA2C, 0x14a);
+    result = (u32)fn_1_45D0(lbl_801A6410, 0x40000, "face.c", 0x14a);
     lbl_1_bss_7ACF0 = result;
     lbl_1_data_3D924 = fn_80008F88((void*)result, result + lbl_1_bss_7ACEC);
 }
@@ -60,13 +206,13 @@ void fn_1_D1780(void) {
 /* fzgx:begin fn_1_D17E8 */
 void fn_1_D17E8(void) {
     OSDestroyHeap(lbl_1_data_3D924);
-    fn_1_46B4(lbl_801A6410, lbl_1_bss_7ACF0, lbl_1_data_3DA2C, 0x152);
+    fn_1_46B4(lbl_801A6410, lbl_1_bss_7ACF0, "face.c", 0x152);
     lbl_1_data_3D924 = -1;
 }
 /* fzgx:end fn_1_D17E8 */
 
 /* fzgx:begin fn_1_D1848 */
-extern u32 fn_1_4630(u32, u32, u8 *, u32);
+extern u32 fn_1_4630(u32, u32, const char *, u32);
 extern u8 fn_1_86624(void);
 extern void *memset(void *, int, u32);
 typedef u8 Sig_GXGetTexBufferSize_GXBool;
@@ -88,12 +234,12 @@ void fn_1_D1848(void) {
 
     
     fn_1_D2F50();
-    lbl_1_bss_7ACD8 = (Obj_1_bss_7ACD8_Target *)fn_1_4630(lbl_801A6410, 6 * sizeof(*obj), lbl_1_data_3DA2C, 0x15F);
+    lbl_1_bss_7ACD8 = (Obj_1_bss_7ACD8_Target *)fn_1_4630(lbl_801A6410, 6 * sizeof(*obj), "face.c", 0x15F);
     lbl_1_bss_7ACE8 = 0;
     idx = fn_1_86624();
     lbl_1_bss_7ACE4 = idx;
-    lbl_1_bss_7ACDC = (void **)fn_1_4630(lbl_801A6410, idx * sizeof(void *), lbl_1_data_3DA2C, 0x173);
-    lbl_1_bss_7ACE0 = (void **)fn_1_4630(lbl_801A6410, lbl_1_bss_7ACE4 * sizeof(void *), lbl_1_data_3DA2C, 0x174);
+    lbl_1_bss_7ACDC = (void **)fn_1_4630(lbl_801A6410, idx * sizeof(void *), "face.c", 0x173);
+    lbl_1_bss_7ACE0 = (void **)fn_1_4630(lbl_801A6410, lbl_1_bss_7ACE4 * sizeof(void *), "face.c", 0x174);
     texsize = GXGetTexBufferSize(0x40, 0x40, 5, 0, 0);
     obj = lbl_1_bss_7ACD8;
     for (i = 0; i < 6; i++) {
@@ -103,7 +249,7 @@ void fn_1_D1848(void) {
         obj->unk_4 = 0xFF;
         obj->unk_0 &= 0x7FFFFFFFu;
         obj->unk_0 &= ~0x40000000;
-        obj->texture = (void *)fn_1_45D0(lbl_801A6410, texsize, lbl_1_data_3DA2C, 0x18A);
+        obj->texture = fn_1_45D0(lbl_801A6410, texsize, "face.c", 0x18A);
         memset(obj->texture, 0, 4);
         obj++;
     }
@@ -146,19 +292,10 @@ extern const f64 lbl_1_rodata_5C00;
 extern const f32 lbl_1_rodata_5CFC;
 extern const f32 lbl_1_rodata_5DC8;
 extern const f32 lbl_1_rodata_5E0C;
-extern int sprintf(char *, const char *, ...);
-extern s16 fn_1_12C7B8(s16);
-extern s32 fn_1_465D0(char *, s32);
-extern s8 fn_1_86690(s8);
-extern u32 fn_1_12C930(u32);
 extern u8 fn_1_86624(void);
-extern u8 lbl_1_bss_9C;
-extern void *fn_1_868C0(s8);
-extern void fn_80006E10(u32);
 
 
 void fn_1_D19B8(u8 *arg0) {
-    u8 *p_lbl_1_data_3D670;
     s32 v2;
     u32 v1;
     u8 v3;
@@ -167,12 +304,10 @@ void fn_1_D19B8(u8 *arg0) {
     char loc_88[0x80];
     char loc_8[0x80];
 
-    /* WARNING: compiler-diff device, not original code. Base-pointer carrier for the retail data section base. */
-    p_lbl_1_data_3D670 = (u8 *)&lbl_1_data_3D670;
-    fn_80006E10((u32)(p_lbl_1_data_3D670 + 0x2bc));
+    fn_80006E10("chara");
 
-    fn_1_465D0((char *)(p_lbl_1_data_3D670 + 0x470), 3);
-    fn_1_465D0((char *)(p_lbl_1_data_3D670 + 0x480), 3);
+    fn_1_465D0("face_gma.arc", 3);
+    fn_1_465D0("face_tpl.arc", 3);
     i = 0;
     while (i < (s8)fn_1_86624()) {
         v1 = lbl_1_data_20D1C[(s16)fn_1_12C930((s8)fn_1_12C7B8(fn_1_86690(i)))];
@@ -181,7 +316,7 @@ void fn_1_D19B8(u8 *arg0) {
         v3 = v2;
         v3 %= 4;
         if (v3 != 0 && v3 != 4) {
-            sprintf(loc_88, (const char *)(p_lbl_1_data_3D670 + 0x2c4), v1, v3);
+            sprintf(loc_88, "%s_face_cv%d.tpl", v1, v3);
             fn_1_465D0(loc_88, 1);
         }
         i++;
@@ -192,49 +327,48 @@ void fn_1_D19B8(u8 *arg0) {
         v6 = lbl_1_bss_9C;
         switch (v6) {
         case 3:
-            sprintf(loc_8, (const char *)(p_lbl_1_data_3D670 + 0x3d0));
+            sprintf(loc_8, "falcon_face_st3.gma");
             fn_1_465D0(loc_8, 1);
-            sprintf(loc_8, (const char *)(p_lbl_1_data_3D670 + 0x318));
+            sprintf(loc_8, "falcon_face_st3.tpl");
             fn_1_465D0(loc_8, 1);
             break;
         case 5:
-            sprintf(loc_8, (const char *)(p_lbl_1_data_3D670 + 0x3e4));
+            sprintf(loc_8, "falcon_face_st5.gma");
             fn_1_465D0(loc_8, 1);
-            sprintf(loc_8, (const char *)(p_lbl_1_data_3D670 + 0x32c));
+            sprintf(loc_8, "falcon_face_st5.tpl");
             fn_1_465D0(loc_8, 1);
             break;
         case 4:
-            sprintf(loc_8, (const char *)(p_lbl_1_data_3D670 + 0x3f8));
+            sprintf(loc_8, "michael_face_st4_1.gma");
             fn_1_465D0(loc_8, 1);
-            sprintf(loc_8, (const char *)(p_lbl_1_data_3D670 + 0x340));
+            sprintf(loc_8, "michael_face_st4_1.tpl");
             fn_1_465D0(loc_8, 1);
-            sprintf(loc_8, (const char *)(((0x410) + p_lbl_1_data_3D670)));
+            sprintf(loc_8, "michael_face_st4_2.gma");
             fn_1_465D0(loc_8, 1);
-            sprintf(loc_8, (const char *)(p_lbl_1_data_3D670 + 0x358));
+            sprintf(loc_8, "michael_face_st4_2.tpl");
             fn_1_465D0(loc_8, 1);
-            sprintf(loc_8, (const char *)(p_lbl_1_data_3D670 + 0x428));
+            sprintf(loc_8, "michael_face_st4_3.gma");
             fn_1_465D0(loc_8, 1);
-            sprintf(loc_8, (const char *)(p_lbl_1_data_3D670 + 0x370));
+            sprintf(loc_8, "michael_face_st4_3.tpl");
             fn_1_465D0(loc_8, 1);
-            sprintf(loc_8, (const char *)(p_lbl_1_data_3D670 + 0x440));
+            sprintf(loc_8, "michael_face_st4_4.gma");
             fn_1_465D0(loc_8, 1);
-            sprintf(loc_8, (const char *)(p_lbl_1_data_3D670 + 0x388));
+            sprintf(loc_8, "michael_face_st4_4.tpl");
             fn_1_465D0(loc_8, 1);
-            sprintf(loc_8, (const char *)(p_lbl_1_data_3D670 + 0x458));
+            sprintf(loc_8, "michael_face_st4_5.gma");
             fn_1_465D0(loc_8, 1);
-            sprintf(loc_8, (const char *)(p_lbl_1_data_3D670 + 0x3a0));
+            sprintf(loc_8, "michael_face_st4_5.tpl");
             fn_1_465D0(loc_8, 1);
             break;
         }
     }
 
-    fn_80006E10((u32)(p_lbl_1_data_3D670 + 0x3b8));
+    fn_80006E10("..");
 }
 /* fzgx:end fn_1_D19B8 */
 
 /* fzgx:begin fn_1_D1C94 */
 
-extern u32 lbl_1_data_3D924;
 
 typedef struct {
     u32 unk_0;
@@ -252,9 +386,6 @@ typedef struct {
 } Ent;
 
 extern u8 fn_1_D2E44(u32);
-extern s8 fn_1_86690(s8);
-extern s16 fn_1_12C7B8(s16);
-extern s32 fn_1_D123C(u8);
 extern u32 fn_1_3F440(u8);
 extern void fn_1_D2F50(void);
 extern void fn_1_D2F84(void);
@@ -392,7 +523,7 @@ void fn_1_D1F88(void) {
         obj = lbl_1_bss_7ACD8;
         for (; i < 6; i++, obj++) {
             if (obj->texture != NULL) {
-                fn_1_46B4(lbl_801A6410, (u32)obj->texture, lbl_1_data_3DA2C, 0x271);
+                fn_1_46B4(lbl_801A6410, (u32)obj->texture, "face.c", 0x271);
                 obj->texture = NULL;
             }
             if (i < lbl_1_bss_7ACE5) {
@@ -408,15 +539,15 @@ void fn_1_D1F88(void) {
             }
         }
         if (lbl_1_bss_7ACDC != 0) {
-            fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_7ACDC, lbl_1_data_3DA2C, 0x277);
+            fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_7ACDC, "face.c", 0x277);
             lbl_1_bss_7ACDC = 0;
         }
         if (lbl_1_bss_7ACE0 != 0) {
-            fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_7ACE0, lbl_1_data_3DA2C, 0x278);
+            fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_7ACE0, "face.c", 0x278);
             lbl_1_bss_7ACE0 = 0;
         }
         if (lbl_1_bss_7ACD8 != 0) {
-            fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_7ACD8, lbl_1_data_3DA2C, 0x27B);
+            fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_7ACD8, "face.c", 0x27B);
             lbl_1_bss_7ACD8 = 0;
         }
         fn_1_D2F84();
@@ -426,10 +557,10 @@ void fn_1_D1F88(void) {
 
 /* fzgx:begin fn_1_D2110 */
 extern u32 lbl_801A6410;
-extern u32 fn_1_45D0(u32, u32, void*, u32);
+extern void *fn_1_45D0(u32, u32, const char *, u32);
 extern u32 fn_80008F88(void*, u32);
 extern void OSDestroyHeap(u32);
-extern void fn_1_46B4(u32, u32, u8*, int);
+extern void fn_1_46B4(u32, u32, const char *, int);
 extern void fn_1_D2F50(void);
 extern void fn_80071718(u32);
 extern void fn_800711A8(u32);
@@ -440,18 +571,8 @@ extern void OSPanic(char*, ...);
 extern u8 fn_1_86810(u32);
 extern void qsort(void*, u32, u32, void*);
 extern s32 fn_1_D2E18(u8*, u8*);
-extern u32 lbl_1_bss_7AD00;
-extern u32 lbl_1_bss_7AD04;
-extern u32 lbl_1_bss_7AD08[7];
-extern u32 lbl_1_bss_7AD24[9];
-extern u32 lbl_801A6CE0;
-extern u32 lbl_801A6CFC;
-extern void* fn_1_48E8(u32, u32);
-extern void OSLink(void*, void*);
 extern void OSReport(const char*, ...);
 extern u32 OSSetCurrentHeap(u32);
-extern void strcpy(void *, const void *);
-extern void strcat(void *, const void *);
 
 typedef struct {
     f32 x;
@@ -545,8 +666,6 @@ typedef struct FaceManager {
 extern u32 fn_1_58C4(void);
 extern void fn_1_D2F50(void);
 extern void fn_1_D2F84(void);
-extern s8 fn_1_86690(s8);
-extern s16 fn_1_12C7B8(s16);
 
 void fn_1_D2404(void) {
     s8 player;
@@ -727,7 +846,6 @@ typedef struct FaceRacer {
     f32 unk478;
 } FaceRacer;
 
-extern u8 lbl_1_data_3DB00[0x2C];
 typedef struct { f32 m[12]; } FaceMtx;
 extern FaceMtx *lbl_801A6D00;
 extern u32 lbl_801A66A0;
@@ -786,7 +904,7 @@ static void face_draw_model(void *model, u32 id) {
 
     fn_80077A18();
     lbl_8006DB74(view);
-    model = fn_80071268(model, lbl_1_data_3DB00);
+    model = fn_80071268(model, "KAO");
     if (model != NULL) {
         lbl_8006DFE8(view);
         mathutil_mtxA_rotate_x(-0x4000);
@@ -911,6 +1029,12 @@ void fn_1_D27B8(void) {
 }
 /* fzgx:end fn_1_D27B8 */
 
+/* Unknown retail objects: three string literals that nothing reads. Probably a stripped function's, which loaded the
+ * face of one story character. */
+static char lbl_1_data_3DB04[] = "goroh";
+static char lbl_1_data_3DB0C[] = "%s_face_cv4.tpl";
+static char lbl_1_data_3DB1C[] = "%s_face_cv5.tpl";
+
 /* fzgx:begin fn_1_D2D24 */
 Obj_1_bss_7ACD8_Target *fn_1_D2D24(s32 index) {
     return &lbl_1_bss_7ACD8[index];
@@ -970,7 +1094,7 @@ u8 fn_1_D2E44(u32 index) {
 
     if ((s32)lbl_1_bss_7ACE8 != 0) {
         if (index >= 4) {
-            OSPanic((char*)lbl_1_data_3DA2C, 0x4f3, lbl_1_data_3DB2C);
+            OSPanic("face.c", 0x4f3, "Not Player CarId!");
         }
         for (i = 0; (u8)i < lbl_1_bss_7ACE5; i++) {
             values[(u8)i] = fn_1_86810((u8)i);
@@ -989,15 +1113,14 @@ u8 fn_1_D2E44(u32 index) {
 
 /* fzgx:begin fn_1_D2F50 */
 // Stores the initialized enemy-control handle for later subsystem updates.
-extern struct { u32 unk_0; } lbl_1_data_3D928;
 void fn_1_D2F50(void) {
-    lbl_1_data_3D928.unk_0 = OSSetCurrentHeap(lbl_1_data_3D924);
+    lbl_1_data_3D928 = OSSetCurrentHeap(lbl_1_data_3D924);
 }
 /* fzgx:end fn_1_D2F50 */
 
 /* fzgx:begin fn_1_D2F84 */
 void fn_1_D2F84(void) {
-    OSSetCurrentHeap(lbl_1_data_3D928.unk_0);
+    OSSetCurrentHeap(lbl_1_data_3D928);
 }
 /* fzgx:end fn_1_D2F84 */
 
@@ -1006,110 +1129,3 @@ u32 fn_1_D2FB0(void) {
     return lbl_1_data_3D924;
 }
 /* fzgx:end fn_1_D2FB0 */
-
-/* fzgx:begin fn_1_D2FC0 */
-typedef struct LocalData {
-    u8 unk_0[0x34];
-    u32 size;
-} LocalData;
-
-typedef struct Allocated {
-    u8 unk_0[0x20];
-    u32 size;
-    u8 unk_24[0x10];
-    void (*init)(void);
-} Allocated;
-
-extern int DVDOpen(void*, LocalData*);
-extern int fn_80006354(LocalData*, void*, u32, u32);
-extern void DVDClose(LocalData*);
-void fn_1_D3020(void* unused, FaceWindowModule* output);
-
-void fn_1_D2FC0(void) {
-    struct {
-        u32 a[16];
-    } loc_8;
-
-    strcpy(&loc_8, VERSION_SELECT("fze.", "fzp.", "fz."));
-    strcat(&loc_8, "window");
-    strcat(&loc_8, ".rel");
-    fn_1_D3020(&loc_8, &lbl_1_bss_7ACF8);
-}
-/* fzgx:end fn_1_D2FC0 */
-
-/* fzgx:begin fn_1_D3020 */
-void fn_1_D3020(void* unused, FaceWindowModule* output) {
-    LocalData local;
-    Allocated* object;
-    s32 size;
-
-    if ((lbl_801A6CE0 & 0x8) == 0) {
-        return;
-    }
-    output->data = 0;
-    output->aux = 0;
-    if (DVDOpen(unused, &local) == 0) {
-        return;
-    }
-    size = (local.size + 0x1f) & ~0x1f;
-    if (lbl_801A6CFC < 0x82000000) {
-        object = fn_1_48E8(size, 0x20);
-        output->data = object;
-    } else {
-        OSReport("Caution : Debug Window can't use. (Arena problem)\n");
-        return;
-    }
-    if (fn_80006354(&local, output->data, size, 0) != 0) {
-        object = output->data;
-        size = 0x20;
-        if (object->size != 0) {
-            size = object->size;
-        }
-        output->aux = fn_1_48E8(size, 0x20);
-        OSLink(output->data, output->aux);
-        object = output->data;
-        object->init();
-    } else {
-        OSReport("Caution : Debug Window can't use. (Cant read DVD)\n");
-        output->data = 0;
-    }
-    DVDClose(&local);
-}
-/* fzgx:end fn_1_D3020 */
-
-/* fzgx:begin fn_1_D3144 */
-// fn_1_D3144: Conditionally call function pointer from BSS
-void fn_1_D3144(void) {
-    u32 fn_ptr = lbl_1_bss_7AD00;
-    if (fn_ptr != 0) {
-        ((void (*)(void))fn_ptr)();
-    }
-}
-/* fzgx:end fn_1_D3144 */
-
-/* fzgx:begin fn_1_D3178 */
-void fn_1_D3178(void) {
-    u32 fn_ptr = lbl_1_bss_7AD04;
-    if (fn_ptr != 0) {
-        ((void (*)(void))fn_ptr)();
-    }
-}
-/* fzgx:end fn_1_D3178 */
-
-/* fzgx:begin fn_1_D31AC */
-void fn_1_D31AC(void) {
-    u32 fn_ptr = lbl_1_bss_7AD08[0];
-    if (fn_ptr != 0) {
-        ((void (*)(void))fn_ptr)();
-    }
-}
-/* fzgx:end fn_1_D31AC */
-
-/* fzgx:begin fn_1_D31E0 */
-void fn_1_D31E0(void) {
-    u32 fn_ptr = lbl_1_bss_7AD24[0];
-    if (fn_ptr != 0) {
-        ((void (*)(void))fn_ptr)();
-    }
-}
-/* fzgx:end fn_1_D31E0 */
