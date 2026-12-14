@@ -1047,7 +1047,7 @@ f32 unk_58;
 u8 pad_5C[0xF74];
 } fn_1_A7B5C_Obj_1_data_345D4;
 
-/* REVIEW NOTE: the vec_set_xyz calls are inferred; AX does not show them. With plain stores 27 rows differ: retail
+/* REVIEW NOTE: the vec_set_xyz calls are inferred; AX's inlined code was not checked for it. With plain stores 27 rows differ: retail
  * keeps 0.0f in one register through all of these stores. */
 static inline void A7B5C_init(A7B5C_Obj *obj, s8 kind, s8 type) {
     obj->unk_e0 = 0.0f;

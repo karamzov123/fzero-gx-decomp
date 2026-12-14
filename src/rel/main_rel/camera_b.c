@@ -651,7 +651,7 @@ static inline f64 rate_clamp90(f64 v) { f32 lo = 0.01f; return CLAMPV90(v, lo, 0
 /* speed-dependent fov blend rate, clamped to [0.01, 0.05] */
 #define FOVRATE90(speed) (0.05 - 4e-5f * (speed))
 static inline void fn_1_90E0_call_lbl_8006E0B4(f32 a0, f32 a1, f32 a2) { lbl_8006E0B4(a0, a1, a2); }
-/* REVIEW NOTE: the four vec_set_xyz calls in the NaN reset block at the end are inferred; AX does not show them.
+/* REVIEW NOTE: the four vec_set_xyz calls in the NaN reset block at the end are inferred; AX's inlined code was not checked for it.
  * With plain stores 30 rows differ there, all register numbers of the constants. */
 void fn_1_90E0(struct fn_1_90E0_Arg0 *arg0) {
 Sig_camera_get_target_orientation_camera_get_target_orientation_CameraObject * obj3;

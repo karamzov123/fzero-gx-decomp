@@ -7439,7 +7439,7 @@ void fn_1_10DDE4(Rope_10DDE4 *rope) {
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
-/* REVIEW NOTE: the vec_set_xyz calls of these helpers are inferred; AX does not show them. With
+/* REVIEW NOTE: the vec_set_xyz calls of these helpers are inferred; AX's inlined code was not checked for it. With
  * plain stores the registers of the constants change. */
 static inline void fn_1_10E3B4_sphere(Work_10E3B4 *arg0, u32 base, f32 cx, f32 cy, f32 cz, f32 radius, f32 strength) {
  Vec3 center;
@@ -7866,7 +7866,7 @@ void fn_1_110008(fn_1_10D2F0_Obj *obj) {
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
-/* REVIEW NOTE: the vec_set_xyz call is inferred; AX does not show it. With plain stores the registers of the
+/* REVIEW NOTE: the vec_set_xyz call is inferred; AX's inlined code was not checked for it. With plain stores the registers of the
  * constants change. */
 static inline void fn_1_110478_sphere(Work_110478 *arg0, u32 base, f32 cx, f32 cy, f32 cz, f32 radius, f32 strength) {
  Vec3 center;
@@ -8270,7 +8270,7 @@ void fn_1_111510(fn_1_10D2F0_Obj *obj) {
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
-/* REVIEW NOTE: the vec_set_xyz call is inferred; AX does not show it. With plain stores the registers of the
+/* REVIEW NOTE: the vec_set_xyz call is inferred; AX's inlined code was not checked for it. With plain stores the registers of the
  * constants change. */
 static inline void fn_1_111980_sphere(Work_111980 *arg0, u32 base, f32 cx, f32 cy, f32 cz, f32 radius, f32 strength) {
  Vec3 center;

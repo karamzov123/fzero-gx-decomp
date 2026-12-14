@@ -469,8 +469,9 @@ void fn_1_571E8(ShadowQuad *quad) {
     GXSetAlphaCompare(7, 0, 0, 7, 0);
 }
 
-/* REVIEW NOTE: the two FLAG_BIT tests are inferred; AX's main executable is optimized and does not show how it
- * writes them. With plain shifts 5 rows differ: the flag word and the literal pool's base change registers. */
+/* The two FLAG_BIT tests: F-Zero AX (disc GFZJ8P Rev C, main.dol, address 800b4a00) tests the same two bits as
+ * one-bit fields compared as signed, next to ordinary mask tests. With plain shifts 5 rows differ: the flag word and
+ * the literal pool's base change registers. */
 void fn_1_5745C(ShadowMap *src, ShadowColor *color) {
     u32 flags;
     void *list;
