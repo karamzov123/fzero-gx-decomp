@@ -471,7 +471,7 @@ void fn_3_18614(void) {
         break;
     }
 
-    /* Accepted shortcut: PAD_BIT (game/pad.h __rlwinm pad accessor). Retail reads the trigger word once as
+    /* PAD_BIT is the pad form of FLAG_BIT (game/flag_bit.h). Retail reads the trigger word once as
      * `addi 8; lhzx` for both tests; a held local, a per-test plain read or the (&pad[0].unk_8)[port * 10] form all
      * fold to `add; lhz 8` (they needed opt_propagation off), per-test PAD_BIT matches. */
     if (PAD_BIT(lbl_1_bss_9F8[((EditorState *)&lbl_3_bss_A2438)->unk_0].unk_8, 8)) {

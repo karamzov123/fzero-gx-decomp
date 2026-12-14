@@ -2,6 +2,7 @@
 #include "types.h"
 #include "mathutil_lc.h"
 #include "mathutil_mtxA_set_translate_at.h"
+#include "psvec_set_xyz.h"
 #include "ppc_intrinsics.h"
 #include "game/vec3.h"
 #include "dol/av_material.h"
@@ -327,21 +328,16 @@ void fn_80075080(AvMaterial *material) {
     fn_800725DC(color);
 }
 
-/* WARNING: compiler-diff device, not original code: opt_dead_assignments off keeps the one/zero/negative locals
- * below, the float view of lbl_8019F140 keeps its base register. With the literals propagated the three
- * constants swap f0 and f2; a Vec3 store folds the base register (6 instructions). */
-#pragma opt_dead_assignments off
+/* REVIEW NOTE: the vec_set_xyz call is inferred; AX does not show it. With plain stores the registers of its three
+ * constants change. */
 void fn_80075240(void) {
     GXStateColor black = {0, 0, 0, 0};
     GXStateColor white = {255, 255, 255, 255};
     Vec3 up;
     s32 tileT, tileS, row, column;
     s32 tile, s, n;
-    /* WARNING: compiler-diff device, not original code: one-field carrier; a plain u32 gives 46 instructions
-     * of register diff in fn_80075240 */
-    struct {
-        u32 value;
-    } image;
+    s32 offset;
+    u8 *texel;
 
     lbl_8019F130[0] = lbl_8019F130[1] = lbl_8019F130[2] = 1.0f;
     lbl_801A6D74 = 1;
@@ -361,25 +357,12 @@ void fn_80075240(void) {
     lbl_8019F14C = up;
     lbl_8006D668(&lbl_8019F14C);
 
-    {
-        f32 one;
-        f32 zero;
-        f32 negative;
-        f32 *direction;
-
-        one = 1.0f;
-        negative = -1.0f;
-        zero = 0.0f;
-        direction = (f32 *)&lbl_8019F140;
-        lbl_801A6D70 = one;
-        lbl_801A6D6C = one;
-        lbl_801A6D68 = one;
-        lbl_801A6D64 = 1;
-        lbl_801A6D48 = 0;
-        direction[0] = zero;
-        direction[1] = zero;
-        direction[2] = negative;
-    }
+    lbl_801A6D70 = 1.0f;
+    lbl_801A6D6C = 1.0f;
+    lbl_801A6D68 = 1.0f;
+    lbl_801A6D64 = 1;
+    lbl_801A6D48 = 0;
+    vec_set_xyz(&lbl_8019F140, 0.0f, 0.0f, -1.0f);
 
     memset(lbl_8019F1C0, 0xFF, 0x20);
     memset(lbl_8019F1C0 + 0x20, 0, 0x20);
@@ -388,7 +371,6 @@ void fn_80075240(void) {
     GXInitTexObjLOD(&lbl_8019F200, 1, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
 
     /* 64x64 RGBA8 in 4x4 texel tiles: an AR block, then a GB block holding the texel's own position. */
-    image.value = (u32)lbl_8019F220;
     for (tileT = 0; tileT < 16; tileT++) {
         for (tileS = 0; tileS < 16; tileS++) {
             tile = tileT * 16 + tileS;
@@ -396,15 +378,12 @@ void fn_80075240(void) {
                 for (column = 0; column < 4; column++) {
                     s = tileS * 4 + column;
                     n = row * 4 + column;
-                    {
-                        s32 texel = tile * 64 + n * 2;
-
-                        texel += image.value;
-                        *(u8 *)(texel + 0) = 0;
-                        *(u8 *)(texel + 1) = 0;
-                        *(u8 *)(texel + 32) = (s & 0x3F) << 2;
-                        *(u8 *)(texel + 33) = (tileT * 4 + row) << 2;
-                    }
+                    offset = tile * 64 + n * 2;
+                    texel = lbl_8019F220 + offset;
+                    texel[0] = 0;
+                    texel[1] = 0;
+                    texel[32] = (s & 0x3F) << 2;
+                    texel[33] = (tileT * 4 + row) << 2;
                 }
             }
         }
@@ -429,7 +408,6 @@ void fn_80075240(void) {
     lbl_801A6D58 = 0;
     lbl_801A6D44 = 0;
 }
-#pragma opt_dead_assignments reset
 
 void fn_800756B0(AvModel *model, AvMaterial *material) {
     s32 i;

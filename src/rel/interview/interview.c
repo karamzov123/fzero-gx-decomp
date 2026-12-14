@@ -22,6 +22,7 @@
 #include "rel/interview/camera_track.h"
 #include "rel/interview/data/lbl_4_data_630C0.h"
 #include "rel/interview/data/lbl_4_data_63150.h"
+#include "psvec_set_xyz.h"
 /* __LINE__ of the USA source; GFZP01 is 20 lines longer, GFZJ01 shorter by a growing amount */
 #define IV_LINE(n, jpn) VERSION_SELECT(n, (n) + 20, jpn)
 /* lbl_17_bss_5C while the result panels are up */
@@ -94494,8 +94495,6 @@ void fn_17_3160(void) {
     }
     fn_17_802C();
 }
-/* WARNING: compiler-diff device, not original code: layout stub (stripped by the link, strip_allow.txt): creates -0.5f and -0.56 at .rodata 0xF8/0x100 for fn_17_3E08 */
-static void interview_layout_rodata_f8(f32 *f, f64 *d) { *f = -0.5f; *d = -0.56; }
 
 typedef struct fn_17_3270_InterviewState {
     u32 first;
@@ -94532,6 +94531,24 @@ void fn_17_3270(void *arg0, void *arg1) {
     fn_1_41A8();
     fn_1_410A0();
     fn_17_602C();
+}
+
+/* Puts a character of side 0 at the origin and one of side 1 opposite it, less the first character's own offset.
+ * F-Zero AX (disc GFZJ8P Rev C, fzD.interview.rel, address 90002c04) has this helper, its two offset locals, its
+ * switch and the calls of vec_set_xyz. GX supports it: every copy in fn_17_3E08 has the same shape, and the literals
+ * -0.5f and -0.56 stand in the pool where this function creates them. */
+static void interview_place(Vec3 *pos, s16 side) {
+    f32 x = ((Vec3 *)lbl_17_data_62A48)[lbl_17_bss_D8[0]->unk_88].x;
+    f32 z = ((Vec3 *)lbl_17_data_62A48)[lbl_17_bss_D8[0]->unk_88].z;
+
+    switch (side) {
+    case 0:
+        vec_set_xyz(pos, 0.0f, 0.0f, 0.0f);
+        break;
+    default:
+        vec_set_xyz(pos, -0.56 - x, 0.0f, -0.5f - z);
+        break;
+    }
 }
 
 
@@ -94842,74 +94859,47 @@ void fn_17_3C5C(void) {
     }
 }
 
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} fn_17_3E08_InterviewVec;
-
 extern s16 fn_1_12C710(s32);
 extern s16 fn_1_12CB04(s16);
 
-
-#define ROWS ((fn_17_3E08_InterviewVec *)lbl_17_data_62A48)
-#define SEAT_NODE(expr, Type) \
-    do { \
-        Type *node = expr; \
-        f32 row_z; \
-        f32 row_x; \
-        f32 flat; \
-        fn_1_8F62C(node); \
-        flag = i; \
-        row_x = ROWS[lbl_17_bss_D8[0]->unk_88].x; \
-        row_z = ROWS[lbl_17_bss_D8[0]->unk_88].z; \
-        switch (flag) { \
-        case 0: \
-            flat = rod[8]; \
-            node->unk_A8.x = flat; \
-            node->unk_A8.y = flat; \
-            node->unk_A8.z = flat; \
-            break; \
-        default: { \
-            f64 seat_x = ((f64 *)rod)[VERSION_SELECT(0x20, 0x20, 0x1D)] - row_x; \
-            f32 seat_ac = rod[8]; \
-            f32 seat_z = rod[VERSION_SELECT(0x3E, 0x3E, 0x39)] - row_z; \
-            node->unk_A8.x = seat_x; \
-            node->unk_A8.y = seat_ac; \
-            node->unk_A8.z = seat_z; \
-        } break; \
-        } \
-    } while (0)
 
 /* Places the two characters of lbl_17_bss_D8[0] and [1], and the rest of each one's crew.
  * F-Zero AX (disc GFZJ8P Rev C, fzD.interview.rel, address 90003c2c) keeps the slots of the second and third
  * racer in two halfword locals, the third computed from the second. GX supports it: retail takes the address of
  * lbl_17_bss_D8 again for the third slot only. */
 void fn_17_3E08(void) {
-    Obj_17_bss_D8_Slot *o;
+    Obj_17_bss_D8_Slot *node;
     s16 i;
-    s16 second, third; /* the slots of the second and third racer of a crew */
-    /* WARNING: compiler-diff device, not original code: pool reads through a pointer colour row_x/row_z f3/f2 as retail; literals swap them (66 words) */
-    const f32 *rod = (const f32 *)&iv_origin;
-    s32 flag;
+
     for (i = 0; i < 2; i++) {
-        o = lbl_17_bss_D8[i];
-        switch ((s16)fn_1_12CB04(fn_1_12C710(o->unk_88))) {
+        s16 side = i;
+        s16 second, third; /* the slots of the second and third racer of a crew */
+
+        node = lbl_17_bss_D8[i];
+        switch (fn_1_12CB04(fn_1_12C710(node->unk_88))) {
         case 2:
             second = 2;
             third = second + 1;
-            SEAT_NODE(o, Obj_17_bss_D8_Slot);
-            SEAT_NODE(lbl_17_bss_D8[second], Obj_17_bss_D8_Slot);
-            SEAT_NODE(lbl_17_bss_D8[third], Obj_17_bss_D8_Slot);
+            fn_1_8F62C(node);
+            interview_place(&node->unk_A8, side);
+            node = lbl_17_bss_D8[second];
+            fn_1_8F62C(node);
+            interview_place(&node->unk_A8, side);
+            node = lbl_17_bss_D8[third];
+            fn_1_8F62C(node);
+            interview_place(&node->unk_A8, side);
             break;
         case 1:
             second = 2;
-            SEAT_NODE(o, Obj_17_bss_D8_Slot);
-            SEAT_NODE(lbl_17_bss_D8[second], Obj_17_bss_D8_Slot);
+            fn_1_8F62C(node);
+            interview_place(&node->unk_A8, side);
+            node = lbl_17_bss_D8[second];
+            fn_1_8F62C(node);
+            interview_place(&node->unk_A8, side);
             break;
         case 0:
-            SEAT_NODE(o, Obj_17_bss_D8_Slot);
+            fn_1_8F62C(node);
+            interview_place(&node->unk_A8, side);
             break;
         }
     }
@@ -96350,8 +96340,6 @@ void fn_17_67C4(void *arg) {
             lbl_17_bss_3 = 0;
     }
 }
-
-
 
 extern s16 fn_1_12C710(s32);
 extern s16 fn_1_12CB04(s16);
