@@ -2,6 +2,7 @@
 #include "version.h"
 #include "font.h"
 #include "dolphin/gx.h"
+#include "dolphin/GXVert.h"
 
 /* main_rel and DOL interfaces used by the movie module */
 typedef struct GXTexObj { u32 dummy[8]; } GXTexObj;
@@ -1699,27 +1700,17 @@ void fn_5_2E00(void) {
             left = sPosX + (f32)((screenW - (sWidth * sScaleX)) / 2.0f);
             top = sPosY + (f32)((screenH - (f32)(h * sScaleX)) / 2.0f);
             right = left + (sWidth * sScaleX);
-            GXWGFifo.f32 = right;
-            GXWGFifo.f32 = top;
-            GXWGFifo.f32 = FIFO_Z;
-            GXWGFifo.u16 = 1;
-            GXWGFifo.u16 = 0;
+            GXPosition3f32(right, top, FIFO_Z);
+            GXTexCoord2u16(1, 0);
             GXWGFifo.f32 = right;
             bottom = top + (f32)(h * sScaleY);
             GXWGFifo.f32 = bottom;
             GXWGFifo.f32 = FIFO_Z;
-            GXWGFifo.u16 = 1;
-            GXWGFifo.u16 = 1;
-            GXWGFifo.f32 = left;
-            GXWGFifo.f32 = bottom;
-            GXWGFifo.f32 = FIFO_Z;
-            GXWGFifo.u16 = 0;
-            GXWGFifo.u16 = 1;
-            GXWGFifo.f32 = left;
-            GXWGFifo.f32 = top;
-            GXWGFifo.f32 = FIFO_Z;
-            GXWGFifo.u16 = 0;
-            GXWGFifo.u16 = 0;
+            GXTexCoord2u16(1, 1);
+            GXPosition3f32(left, bottom, FIFO_Z);
+            GXTexCoord2u16(0, 1);
+            GXPosition3f32(left, top, FIFO_Z);
+            GXTexCoord2u16(0, 0);
             fn_80072808();
         }
         break;

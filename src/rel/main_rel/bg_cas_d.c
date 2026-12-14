@@ -11,6 +11,7 @@
 #include "rel/main_rel/bg_cas.h"
 #include "game/vec3.h"
 #include "dolphin/gx.h"
+#include "dolphin/GXVert.h"
 #include "lc_mtx.h"
 
 
@@ -1352,11 +1353,8 @@ static inline F65Color F65AssignColor(F65Color *dst, F65Color src) {
         F65_DUMMY_VTX(); F65_DUMMY_VTX(); F65_DUMMY_VTX(); F65_DUMMY_VTX(); \
     } while (0)
 #define F65_DUMMY_VTX()                                                     \
-    GXWGFifo.f32 = 0.0f;                                                    \
-    GXWGFifo.f32 = 0.0f;                                                    \
-    GXWGFifo.f32 = -10.0f;                                                  \
-    GXWGFifo.f32 = 0.0f;                                                    \
-    GXWGFifo.f32 = 0.0f
+    GXPosition3f32(0.0f, 0.0f, -10.0f);                                     \
+    GXTexCoord2f32(0.0f, 0.0f)
 
 /* Byte view of the current colour: indexed access keeps &cur.g/&cur.b live. */
 #define CUR(i) (((u8 *)&cur)[i])
@@ -1556,26 +1554,14 @@ void fn_1_10069C(void *obj_raw) {
                         F65_DUMMY_QUADS();
                     }
                     GXBegin(0x80, 0, 4);
-                    GXWGFifo.f32 = quad[0].x;
-                    GXWGFifo.f32 = quad[0].y;
-                    GXWGFifo.f32 = quad[0].z;
-                    GXWGFifo.f32 = 0.0f;
-                    GXWGFifo.f32 = 0.0f;
-                    GXWGFifo.f32 = quad[1].x;
-                    GXWGFifo.f32 = quad[1].y;
-                    GXWGFifo.f32 = quad[1].z;
-                    GXWGFifo.f32 = 1.0f;
-                    GXWGFifo.f32 = 0.0f;
-                    GXWGFifo.f32 = quad[2].x;
-                    GXWGFifo.f32 = quad[2].y;
-                    GXWGFifo.f32 = quad[2].z;
-                    GXWGFifo.f32 = 1.0f;
-                    GXWGFifo.f32 = 1.0f;
-                    GXWGFifo.f32 = quad[3].x;
-                    GXWGFifo.f32 = quad[3].y;
-                    GXWGFifo.f32 = quad[3].z;
-                    GXWGFifo.f32 = 0.0f;
-                    GXWGFifo.f32 = 1.0f;
+                    GXPosition3f32(quad[0].x, quad[0].y, quad[0].z);
+                    GXTexCoord2f32(0.0f, 0.0f);
+                    GXPosition3f32(quad[1].x, quad[1].y, quad[1].z);
+                    GXTexCoord2f32(1.0f, 0.0f);
+                    GXPosition3f32(quad[2].x, quad[2].y, quad[2].z);
+                    GXTexCoord2f32(1.0f, 1.0f);
+                    GXPosition3f32(quad[3].x, quad[3].y, quad[3].z);
+                    GXTexCoord2f32(0.0f, 1.0f);
                 next:
                     node++;
                 } while (--n > 0);

@@ -1,6 +1,7 @@
 #include "types.h"
 #include "version.h"
 #include "dolphin/gx.h"
+#include "dolphin/GXVert.h"
 #include "dolphin/gx/GXStruct.h"
 
 /* the memory card request of the emblem save and load menu, passed to the main_rel card routines */
@@ -147,18 +148,10 @@ void fn_3_BF1C(void) {
         GXSetTevColor(1, color);
     }
     GXBegin(0x80, 7, 4);
-    GXWGFifo.f32 = 0.0f;
-    GXWGFifo.f32 = 0.0f;
-    GXWGFifo.f32 = -1.0f;
-    GXWGFifo.f32 = 640.0f;
-    GXWGFifo.f32 = 0.0f;
-    GXWGFifo.f32 = -1.0f;
-    GXWGFifo.f32 = 640.0f;
-    GXWGFifo.f32 = 480.0f;
-    GXWGFifo.f32 = -1.0f;
-    GXWGFifo.f32 = 0.0f;
-    GXWGFifo.f32 = 480.0f;
-    GXWGFifo.f32 = -1.0f;
+    GXPosition3f32(0.0f, 0.0f, -1.0f);
+    GXPosition3f32(640.0f, 0.0f, -1.0f);
+    GXPosition3f32(640.0f, 480.0f, -1.0f);
+    GXPosition3f32(0.0f, 480.0f, -1.0f);
     if (fn_1_B7C00() != 0) {
         return;
     }

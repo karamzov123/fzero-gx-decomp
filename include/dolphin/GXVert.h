@@ -17,6 +17,11 @@ static inline void GXTexCoord2f32(const f32 s, const f32 t) {
     GXWGFifo.f32 = t;
 }
 
+static inline void GXTexCoord2u16(const u16 s, const u16 t) {
+    GXWGFifo.u16 = s;
+    GXWGFifo.u16 = t;
+}
+
 static inline void GXColor4u8(const u8 r, const u8 g, const u8 b, const u8 a) {
     GXWGFifo.u8 = r;
     GXWGFifo.u8 = g;

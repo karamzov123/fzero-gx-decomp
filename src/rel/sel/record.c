@@ -2,6 +2,7 @@
 #include "types.h"
 #include "version.h"
 #include "dolphin/gx.h"
+#include "dolphin/GXVert.h"
 #include "rel/sel/globals.h"
 #include "rel/sel/name_entry.h"
 #include "font.h"
@@ -437,18 +438,10 @@ void fn_10_266AC(void) {
         color = (Color){0x00, 0x00, 0x00, 0xA0};
         GXSetTevColor(1, &color);
         GXBegin(128, 7, 4);
-        GXWGFifo.f32 = 0.0f;
-        GXWGFifo.f32 = 0.0f;
-        GXWGFifo.f32 = -1.0f;
-        GXWGFifo.f32 = 640.0f;
-        GXWGFifo.f32 = 0.0f;
-        GXWGFifo.f32 = -1.0f;
-        GXWGFifo.f32 = 640.0f;
-        GXWGFifo.f32 = 480.0f;
-        GXWGFifo.f32 = -1.0f;
-        GXWGFifo.f32 = 0.0f;
-        GXWGFifo.f32 = 480.0f;
-        GXWGFifo.f32 = -1.0f;
+        GXPosition3f32(0.0f, 0.0f, -1.0f);
+        GXPosition3f32(640.0f, 0.0f, -1.0f);
+        GXPosition3f32(640.0f, 480.0f, -1.0f);
+        GXPosition3f32(0.0f, 480.0f, -1.0f);
     }
     if (lbl_10_bss_55CE1 != 0) {
         packet = lbl_1_rodata_26F8;

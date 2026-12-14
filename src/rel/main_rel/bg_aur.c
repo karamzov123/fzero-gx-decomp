@@ -5,6 +5,7 @@
 #include "rel/main_rel/globals.h"
 #include "mathutil.h"
 #include "dolphin/gx.h"
+#include "dolphin/GXVert.h"
 
 typedef struct {
     f32 x;
@@ -556,11 +557,8 @@ static inline void bg_aur_motes_flush(void) {
 
     GXBegin(0x90, 0, 8);
     for (i = 0; i < 8; i++) {
-        GXWGFifo.f32 = 0.0f;
-        GXWGFifo.f32 = 0.0f;
-        GXWGFifo.f32 = -10.0f;
-        GXWGFifo.f32 = 0.0f;
-        GXWGFifo.f32 = 0.0f;
+        GXPosition3f32(0.0f, 0.0f, -10.0f);
+        GXTexCoord2f32(0.0f, 0.0f);
     }
 }
 
@@ -573,11 +571,8 @@ static inline f32 bg_aur_mote_snap(f32 value) {
 }
 
 static inline void bg_aur_mote_vertex(BgAurVec *pos, f32 s, f32 t) {
-    GXWGFifo.f32 = pos->x;
-    GXWGFifo.f32 = pos->y;
-    GXWGFifo.f32 = pos->z;
-    GXWGFifo.f32 = s;
-    GXWGFifo.f32 = t;
+    GXPosition3f32(pos->x, pos->y, pos->z);
+    GXTexCoord2f32(s, t);
 }
 
 /* Draws the motes in the 27 cubes around the camera, stretched along the path they took on the screen. */

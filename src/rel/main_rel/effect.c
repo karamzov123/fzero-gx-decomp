@@ -7680,9 +7680,7 @@ y2=center+(middle*sc.s);
 GXWGFifo.f32=y1;
 GXWGFifo.f32=0.0f;
 GXColor4u8(0, 0, 0, inneralpha);
-GXWGFifo.f32=center+(middle*sc.c);
-GXWGFifo.f32=y2;
-GXWGFifo.f32=0.0f;
+GXPosition3f32(center+(middle*sc.c), y2, 0.0f);
 GXColor4u8(0, 0, 0, (alpha & 0xFF));
 }
 GXBegin(0x98,0,42);
@@ -7696,9 +7694,7 @@ y2=center+(outer*sc.s);
 GXWGFifo.f32=y1;
 GXWGFifo.f32=0.0f;
 GXColor4u8(0, 0, 0, (alpha & 0xFF));
-GXWGFifo.f32=center+(outer*sc.c);
-GXWGFifo.f32=y2;
-GXWGFifo.f32=0.0f;
+GXPosition3f32(center+(outer*sc.c), y2, 0.0f);
 GXColor4u8(0, 0, 0, (endalpha & 0xFF));
 }
 fn_80074788(0);
