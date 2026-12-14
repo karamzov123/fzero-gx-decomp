@@ -141,7 +141,7 @@ extern void fn_1_3308(void);
 extern u8 *fn_1_36AD0(void);
 extern void fn_1_3EB78(s32, void *, void *, u32);
 extern void fn_1_3EC88(s32, void *);
-extern void fn_1_3ED8C(u32, u32, u32, u32, u32, u32, u32);
+extern void fn_1_3ED8C(void *, u8, u8, u8, u8, u8, u32);
 extern void fn_1_3EF08(u8);
 extern void fn_1_3EF14(void *);
 extern void fn_1_3EF8C(u8);
@@ -523,7 +523,7 @@ void fn_8_5C54(s32 arg0) {
     }
     if (arg0 != 0) {
         fn_1_3EF8C(6);
-        fn_1_3ED8C(0, 3, 1, (u8)a, 10, (u8)count, 0);
+        fn_1_3ED8C(0, 3, 1, a, 10, count, 0);
         fn_1_3EB78(n, locC, loc8, 0);
         fn_1_3EC88(n, info);
         fn_1_3EFF0(fn_8_6594, 1);
@@ -803,7 +803,7 @@ void fn_8_6A70(void) {
             v6 = 36;
         }
         fn_1_3EF8C(6);
-        fn_1_3ED8C(0, 3, 1, v6 & 0xFF, 10, 15, 0);
+        fn_1_3ED8C(0, 3, 1, v6, 10, 15, 0);
         fn_1_3EB78(0, 0, 0, 0);
         fn_1_3EFF0(fn_8_663C, 1);
         fn_1_3F02C(fn_8_67F8);
