@@ -7,6 +7,7 @@
 #include "psvec.h"
 #include "game/pad.h"
 #include "scene_id.h"
+#include "rel/main_rel/grand_prix_cup.h"
 
 /* Accepted shortcut (for now): the prototypes of functions of other translation units in this file follow the
  * retail call sites of game.c. Some differ from the definition that main has in the other file:
@@ -5529,7 +5530,6 @@ u32 fn_1_3FC48(void);
 u32 fn_1_3FC58(void);
 void fn_1_3FC68(s32 enabled);
 u32 fn_1_3FC8C(void);
-u8 fn_1_3FC9C(void);
 void fn_1_3FCB0(s32 value);
 void fn_1_3FCD4(u32 mask);
 u32 fn_1_3FCF8(void);

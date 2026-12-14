@@ -9,6 +9,7 @@
 #include "font.h"
 #include "game/vec3.h"
 #include "dolphin/gx/GXStruct.h"
+#include "rel/main_rel/grand_prix_cup.h"
 #include "rel/interview/pad_status.h"
 #include "rel/interview/sound_state.h"
 #include "rel/interview/data/lbl_17_data_63D20.h"
@@ -93245,7 +93246,6 @@ extern s16 lbl_1_bss_96A;
 extern void fn_1_3FDA8(void *, void *);
 extern void fn_1_4A00(s32, u8, void *);
 extern void fn_1_3EF14(void *arg0);
-extern u32 fn_1_3FC9C(void);
 extern s32 fn_1_FA088(void);
 extern s32 fn_1_FA0A0(void);
 extern s32 fn_1_FA004(void);
