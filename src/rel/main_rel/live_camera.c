@@ -4166,8 +4166,10 @@ typedef struct {
 u32 fn_1_12FD4(u32 arg0, u32 arg1, u32 arg2) {
     u32 *t0;
     /* Publish the cleared header before updating the request fields. */
-    /* WARNING: compiler-diff device, not original code: volatile request pointer; a plain pointer changes 45 disassembly lines */
-    volatile LiveCameraRequest *obj = (LiveCameraRequest *)&lbl_1_bss_3B30;
+    /* WARNING: compiler-diff device, not original code: volatile request pointer; with a plain pointer MWCC splits the
+     * first store into two instructions and moves it (3 lines). Tried: the name as a char array, and every mix of
+     * const and plain pointer parameter types for fn_1_1304C and field types here (1,701 forms); all 3 lines or more. */
+    volatile LiveCameraRequest *obj = (LiveCameraRequest *)&lbl_1_bss_3B30; /* fzgx-allow: S2 marked device, see above */
     obj->unk_0 = 0;
     obj->unk_80 = arg1;
     obj->unk_84 = 0;

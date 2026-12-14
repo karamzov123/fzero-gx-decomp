@@ -205,26 +205,29 @@ typedef struct LGFFData {
     s32 unk_A8[16];
     s32 unk_E8;
     s32 unk_EC;
-    /* volatile: retail orders this pointer load before the generation load in fn_8006BC84. */
-    /* WARNING: compiler-diff device, not original code: volatile pointer member orders the values load before the generation load in fn_8006BC84; plain u32 * 4 diff lines (the scheduler issues the lbl_801A6C94 load first) */
-    u32 *volatile values;
+    /* WARNING: compiler-diff device, not original code: the volatile member makes fn_8006BC84 load it before the
+     * generation word, as retail does; plain u32 * 4 diff lines (the scheduler issues the lbl_801A6C94 load first).
+     * Tried: qualifiers on the member, its target, the parameter and both state words (216 combinations),
+     * and 840 forms with helpers and locals. A pointer-to-const parameter moves the load too far up (2 lines). */
+    u32 *volatile values; /* fzgx-allow: S2 marked device, see above */
     LGEffect *items[64];
     u8 pad_1F4[0x1000];
     s32 unk_11F4;
 } LGFFData;
 
 Fn8006B048Entry lbl_80199670[4];
-/* volatile: retail reloads the cursor after storing it. */
-/* WARNING: compiler-diff device, not original code: volatile cursor (retail reloads it after the store); non-volatile 2254 dump lines (fn_8006BC84 loop shortens by one instruction and everything after shifts). Could be real shared state; no evidence either way */
-/* volatile: retail reads generation after the cursor stores. */
-/* WARNING: compiler-diff device, not original code: volatile generation counter read after the cursor stores; non-volatile 26 diff lines */
 s32 lbl_801A6C98;
+/* WARNING: compiler-diff device, not original code: volatile generation counter, read after the cursor stores. With
+ * neither this nor the cursor volatile, fn_8006BC84 has 15 diff lines. */
 volatile u32 lbl_801A6C94; /* fzgx-allow: S2 SDK asynchronous state */
+/* WARNING: compiler-diff device, not original code: volatile cursor; retail reads it again right after storing it.
+ * Could be real shared state; no other evidence either way. */
 volatile u32 lbl_801A6C90; /* fzgx-allow: S2 SDK asynchronous state */
 u32 lbl_801A6C8C;
 s32 lbl_801A6C88;
 /* WARNING: compiler-diff device, not original code: volatile scale so the loop reloads it each iteration (the
- * retail scheduler kept literal loads behind stores); a plain 4096.0f literal is hoisted out of the loop */
+ * retail scheduler kept literal loads behind stores); a plain 4096.0f literal is hoisted out of the loop (8 lines).
+ * Tried: const objects, tables and structs, external or not (best 2 instructions), and the loop in a helper. */
 static volatile const f32 lg_4096 = 4096.0f; // fzgx-allow: S2 retail reloads the scale on every iteration
 u8 lbl_8019DF90[132];
 s16 lbl_8019E014[64];
