@@ -4374,3 +4374,17 @@ diagnostics occupy the first two read-only objects, before the floating
 constants. The 663 bytes of .rodata match the extracted data before the
 linker's final alignment byte. The compiler setting and declarations are
 reconstructed from the call sites and layout.
+
+### MWPLY creation and reference buffers
+
+GC/1.3.2 with -inline on,noauto,deferred also preserves the call from
+fn_12_3763C to fn_12_38340. The frame-size and arena helpers expand in
+their callers. The player interface retains the address of mwSfdDestroy
+while the error paths in creation inline its cleanup. The first eight
+diagnostics follow the transport tables in .rodata. Naming these strings
+preserves their order independently of where the helpers expand.
+
+Removing the local dont_inline override and fifteen strip allowances leaves
+one stripped function, mwPlyAttachPicUsrBuf (80 bytes at object offset
+0x1808). Both retained spans match the extracted USA .text, 10,896 bytes
+in total. All three regions passed the 16-target hash check.

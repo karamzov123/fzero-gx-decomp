@@ -151,6 +151,15 @@ static SfdMpvParameters mwsfd_mpvpara = {192, 240, 352, 480, 0, 352, 480, 4, 0};
 static SfdAdxtParameters mwsfd_adxtpara = {0x5DCC, 0x120, 0, 2, 0xBB80, 0xC1C0, 0};
 static long mwsfd_packsize = 0x800;
 
+static const char allocationLimitError[] = "E2053001 MWSFD_Malloc: cnt over.";
+static const char nullHeaderError[] = "E204161: mwPlyGetHdrInf(): NULL pointer";
+static const char headerSizeError[] = "E204162: mwPlyGetHdrInf(): bufsize error";
+static const char destroyError[] = "E20010703E MWSFCRE_DestroySfd: ";
+static const char unreleasedMemoryError[] = "E2053005: forgot free.";
+static const char compositionWorkError[] = "E2053003: not enough work: sfx_wk";
+static const char additionalInfoWorkError[] = "E2053004: not enough work: ainfsj_buf";
+static const char bufferFormatError[] = "E3012102: Buffer format is invalid.";
+
 static u8 *mwsfd_sisjadr;
 static int sjb;
 static long sib;
@@ -164,13 +173,13 @@ static int adxibuf;
 SfdHandle *fn_12_3763C(MwsPlayer *player, MwsCreateParams *params);
 int fn_12_36208(MwsPlayer *player);
 int fn_12_38340(MwsPlayer *player, MwsCreateParams *params, void **buffers);
-static int mwsfcre_IsValidBufFmt(const MwsCreateParams *params);
-static void *mwsfcre_Malloc(MwsPlayer *player, long size);
-static void *mwsfcre_ArenaMalloc(MwsPlayer *player, long size);
-static void mwsfcre_FreeAll(MwsPlayer *player);
-void MWSFCRE_DestroySfd(MwsPlayer *player);
+static inline int mwsfcre_IsValidBufFmt(const MwsCreateParams *params);
+static inline void *mwsfcre_Malloc(MwsPlayer *player, long size);
+static inline void *mwsfcre_ArenaMalloc(MwsPlayer *player, long size);
+static inline void mwsfcre_FreeAll(MwsPlayer *player);
+static inline void MWSFCRE_DestroySfd(MwsPlayer *player);
 
-static int mwsfcre_CalcFrameSize(int source_width, int source_height) {
+static inline int mwsfcre_CalcFrameSize(int source_width, int source_height) {
     int height;
     int width;
     int luma_size;
@@ -183,7 +192,7 @@ static int mwsfcre_CalcFrameSize(int source_width, int source_height) {
     return luma_size + chroma_size * 2 + 0x20;
 }
 
-static int mwsfcre_CnvBufFmt(int format) {
+static inline int mwsfcre_CnvBufFmt(int format) {
     int result;
 
     switch (format) {
@@ -266,7 +275,7 @@ int fn_12_38704(MwsCreateParams *params) {
            work_adxibuf + work_adxwk + 0x4000 + 0x700 + 0x100;
 }
 
-static int mwsfcre_CalcCompoWork(MwsCreateParams *params) {
+static inline int mwsfcre_CalcCompoWork(MwsCreateParams *params) {
     int size = fn_12_35DB4(params->width, params->height);
 
     if (fn_12_35548(params) == 1) {
@@ -324,9 +333,6 @@ void fn_12_3858C(MwsPlayer *player) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code: retail calls this function; without the pragma
- * -inline auto expands it in fn_12_3763C. */
-#pragma dont_inline on
 /* mwsfcre_MallocRfb */
 int fn_12_38340(MwsPlayer *player, MwsCreateParams *params, void **buffers) {
     int result = 0;
@@ -340,9 +346,7 @@ int fn_12_38340(MwsPlayer *player, MwsCreateParams *params, void **buffers) {
     return result;
 }
 
-#pragma dont_inline reset
-
-static int mwsfcre_MallocFrmTbl(MwsPlayer *player, const MwsCreateParams *params, void **frame_buffers) {
+static inline int mwsfcre_MallocFrmTbl(MwsPlayer *player, const MwsCreateParams *params, void **frame_buffers) {
     int result = 0;
     int frame_count = params->frame_count;
     long frame_size;
@@ -365,13 +369,13 @@ static int mwsfcre_MallocFrmTbl(MwsPlayer *player, const MwsCreateParams *params
     return result;
 }
 
-static void *mwsfcre_MallocWk(MwsPlayer *player, long work_size) {
+static inline void *mwsfcre_MallocWk(MwsPlayer *player, long work_size) {
     long size = work_size;
 
     return mwsfcre_Malloc(player, size);
 }
 
-static void *mwsfcre_MallocX(MwsPlayer *player, int size) {
+static inline void *mwsfcre_MallocX(MwsPlayer *player, int size) {
     return mwsfcre_Malloc(player, size);
 }
 
@@ -558,7 +562,6 @@ SfdHandle *fn_12_3763C(MwsPlayer *player, MwsCreateParams *params) {
     return sfd;
 }
 
-
 /* Not in the retail code. */
 void mwPlyAttachPicUsrBuf(MwsPlayer *player, MwsPictureUserConfig *config) {
     if (config->buffer_size < (player->create.frame_count + 3) * config->element_size) {
@@ -568,7 +571,7 @@ void mwPlyAttachPicUsrBuf(MwsPlayer *player, MwsPictureUserConfig *config) {
     player->picture_user = config;
 }
 
-static void mwsfcre_AttachPicUsrBuf(MwsPlayer *player) {
+static inline void mwsfcre_AttachPicUsrBuf(MwsPlayer *player) {
     MwsPictureUserConfig *config = player->picture_user;
     void *buffer;
     int element_size;
@@ -606,7 +609,7 @@ int MWSFCRE_ResetSfdHn(MwsPlayer *player) {
     return 0;
 }
 
-static void mwsfcre_SetSfdCond(MwsPlayer *player, MwsLibraryWork *work) {
+static inline void mwsfcre_SetSfdCond(MwsPlayer *player, MwsLibraryWork *work) {
     double frame_time;
     int frames;
     int pool;
@@ -636,7 +639,7 @@ static void mwsfcre_SetSfdCond(MwsPlayer *player, MwsLibraryWork *work) {
     fn_12_2A5C8(sfd, 5, 0);
 }
 
-static int mwsfcre_ChkMallocFn(const MwsCreateParams *params) {
+static inline int mwsfcre_ChkMallocFn(const MwsCreateParams *params) {
     MwsLibraryWork *work = fn_12_38DBC();
     int result = 0;
 
@@ -651,7 +654,7 @@ static int mwsfcre_ChkMallocFn(const MwsCreateParams *params) {
     return result;
 }
 
-static void mwsfcre_InitCompoWork(MwsPlayer *player, const MwsCreateParams *params) {
+static inline void mwsfcre_InitCompoWork(MwsPlayer *player, const MwsCreateParams *params) {
     long index;
 
     player->arena = params->work;
@@ -795,11 +798,11 @@ MwsPlayer *fn_12_364CC(MwsCreateParams *params) {
     return player;
 }
 
-static int mwsfcre_IsValidBufFmt(const MwsCreateParams *params) {
+static inline int mwsfcre_IsValidBufFmt(const MwsCreateParams *params) {
     int valid = 1;
 
     if (params->buffer_format != 0 && params->buffer_format != 3) {
-        MWSFSVM_Error("E3012102: Buffer format is invalid.");
+        MWSFSVM_Error(bufferFormatError);
         valid = 0;
     }
     return valid;
@@ -815,7 +818,7 @@ int fn_12_36208(MwsPlayer *player) {
     size = fn_12_35DB4(player->create.width, player->create.height);
     memory = mwsfcre_Malloc(player, size);
     if (memory == 0) {
-        MWSFSVM_Error("E2053003: not enough work: sfx_wk");
+        MWSFSVM_Error(compositionWorkError);
         mwsfcre_FreeAll(player);
         return -1;
     }
@@ -824,7 +827,7 @@ int fn_12_36208(MwsPlayer *player) {
     if (fn_12_35548(create) == 1) {
         memory = mwsfcre_Malloc(player, 0x20000);
         if (memory == 0) {
-            MWSFSVM_Error("E2053004: not enough work: ainfsj_buf");
+            MWSFSVM_Error(additionalInfoWorkError);
             mwsfcre_FreeAll(player);
             return -1;
         }
@@ -837,7 +840,7 @@ int fn_12_36208(MwsPlayer *player) {
     return 0;
 }
 
-void mwSfdDestroy(void *handle) {
+inline void mwSfdDestroy(void *handle) {
     MwsPlayer *player = handle;
 
     if (player == 0) {
@@ -853,7 +856,7 @@ void mwSfdDestroy(void *handle) {
 }
 
 /* Not in the retail code. */
-void MWSFCRE_DestroySfd(MwsPlayer *player) {
+static inline void MWSFCRE_DestroySfd(MwsPlayer *player) {
     if (player->loader != 0) {
         LSC_Destroy(player->loader);
     }
@@ -869,13 +872,13 @@ void MWSFCRE_DestroySfd(MwsPlayer *player) {
     if (player->sfd != 0) {
         if (fn_12_2B6B0(player->sfd) != 0) {
             fn_12_38A0C(-0x132);
-            MWSFSVM_Error("E20010703E MWSFCRE_DestroySfd: ");
+            MWSFSVM_Error(destroyError);
         }
     }
     fn_12_3B15C(&player->sound);
     mwsfcre_FreeAll(player);
     if (player->allocation_count != 0) {
-        MWSFSVM_Error("E2053005: forgot free.");
+        MWSFSVM_Error(unreleasedMemoryError);
     }
     memset(player, 0, sizeof(*player));
     player->used = 0;
@@ -890,11 +893,11 @@ void fn_12_35E84(const void *data, int size, MwsHeaderInf *output) {
     int playable;
 
     if (data == 0 || output == 0) {
-        MWSFSVM_Error("E204161: mwPlyGetHdrInf(): NULL pointer");
+        MWSFSVM_Error(nullHeaderError);
         return;
     }
     if (size <= 0) {
-        MWSFSVM_Error("E204162: mwPlyGetHdrInf(): bufsize error");
+        MWSFSVM_Error(headerSizeError);
         return;
     }
     memset(&inf, 0, sizeof(inf));
@@ -936,12 +939,12 @@ void fn_12_35E84(const void *data, int size, MwsHeaderInf *output) {
     *output = inf;
 }
 
-static void *mwsfcre_Malloc(MwsPlayer *player, long size) {
+static inline void *mwsfcre_Malloc(MwsPlayer *player, long size) {
     MwsLibraryWork *work;
     void *memory;
 
     if (player->allocation_count >= 32) {
-        MWSFSVM_Error("E2053001 MWSFD_Malloc: cnt over.");
+        MWSFSVM_Error(allocationLimitError);
         return 0;
     }
     if (size < 0) {
@@ -960,7 +963,7 @@ static void *mwsfcre_Malloc(MwsPlayer *player, long size) {
     return memory;
 }
 
-static void *mwsfcre_ArenaMalloc(MwsPlayer *player, long size) {
+static inline void *mwsfcre_ArenaMalloc(MwsPlayer *player, long size) {
     void *memory;
 
     if (player->arena_used + size > player->arena_size) {
@@ -972,7 +975,7 @@ static void *mwsfcre_ArenaMalloc(MwsPlayer *player, long size) {
     return memory;
 }
 
-static void mwsfcre_FreeAll(MwsPlayer *player) {
+static inline void mwsfcre_FreeAll(MwsPlayer *player) {
     MwsLibraryWork *work;
     int index;
     void *memory;

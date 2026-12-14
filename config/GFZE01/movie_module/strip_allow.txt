@@ -5,7 +5,6 @@
 # Its messages are in the retail .rodata at the place its definition gives them.
 # The weak constants of the sqrtf in msl/math.h go when no function of the module uses it.
 DCT_AcFdctDouble  # dct_ac.c
-MWSFCRE_DestroySfd  # mwsfdcre.c
 MWSFD_CnvFrmHighHalfARGB8888  # mwsfdsfx.c
 MWSFD_CnvFrmLowHalfARGB8888  # mwsfdsfx.c
 MWSFD_MakeTblZ16  # mwsfdsfx.c
@@ -31,20 +30,6 @@ mwPlyStartSub  # mwsfdsl.c
 mwl_convFrmStruct  # mwsfdfrm.c
 mwl_convPtypeFromSFD  # mwsfdfrm.c
 mwl_convPtypeToSFD  # mwsfdfrm.c
-mwsfcre_ArenaMalloc  # mwsfdcre.c
-mwsfcre_AttachPicUsrBuf  # mwsfdcre.c
-mwsfcre_CalcCompoWork  # mwsfdcre.c
-mwsfcre_CalcFrameSize  # mwsfdcre.c
-mwsfcre_ChkMallocFn  # mwsfdcre.c
-mwsfcre_CnvBufFmt  # mwsfdcre.c
-mwsfcre_FreeAll  # mwsfdcre.c
-mwsfcre_InitCompoWork  # mwsfdcre.c
-mwsfcre_IsValidBufFmt  # mwsfdcre.c
-mwsfcre_Malloc  # mwsfdcre.c
-mwsfcre_MallocFrmTbl  # mwsfdcre.c
-mwsfcre_MallocWk  # mwsfdcre.c
-mwsfcre_MallocX  # mwsfdcre.c
-mwsfcre_SetSfdCond  # mwsfdcre.c
 mwsffrm_AnalyMaxFrmNum  # mwsfdfrm.c
 mwsffrm_AnalySofdecHeader  # mwsfdfrm.c
 mwsffrm_DecideFrmType  # mwsfdfrm.c
