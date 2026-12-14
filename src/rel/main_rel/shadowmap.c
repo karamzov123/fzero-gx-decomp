@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/flag_bit.h"
 #include "ppc_intrinsics.h"
 #include "psvec.h"
 #include "dolphin/hw_regs.h"
@@ -468,8 +469,8 @@ void fn_1_571E8(ShadowQuad *quad) {
     GXSetAlphaCompare(7, 0, 0, 7, 0);
 }
 
-/* WARNING: compiler-diff device, not original code. */
-#pragma opt_common_subs off
+/* REVIEW NOTE: the two FLAG_BIT tests are inferred; AX's main executable is optimized and does not show how it
+ * writes them. With plain shifts 5 rows differ: the flag word and the literal pool's base change registers. */
 void fn_1_5745C(ShadowMap *src, ShadowColor *color) {
     u32 flags;
     void *list;
@@ -477,7 +478,7 @@ void fn_1_5745C(ShadowMap *src, ShadowColor *color) {
     f32 size;
     f32 n;
 
-    if (!((src->flags >> 2) & 1)) {
+    if (!FLAG_BIT(src->flags, 2)) {
         return;
     }
     flags = src->flags & src->state;
@@ -510,7 +511,7 @@ void fn_1_5745C(ShadowMap *src, ShadowColor *color) {
         quad->mode = 7;
     }
     size = 3.0f;
-    if ((src->flags >> 1) & 1) {
+    if (FLAG_BIT(src->flags, 1)) {
         n = -size;
         lbl_8006E1D8(&quad->p0, n, n, 0.0f);
         lbl_8006E1D8(&quad->p1, size, n, 0.0f);
@@ -528,4 +529,3 @@ void fn_1_5745C(ShadowMap *src, ShadowColor *color) {
     quad->color.a = quad->color.a * src->alpha;
     fn_1_5489C(list, quad);
 }
-#pragma opt_common_subs reset
