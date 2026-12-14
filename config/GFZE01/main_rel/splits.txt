@@ -35,7 +35,7 @@ rel/main_rel/_prolog_d.c:
 rel/main_rel/alloc.c:
 	.text       start:0x00004404 end:0x00005124 align:4
 	.rodata     start:0x00000160 end:0x00000178 align:8
-	.data       start:0x00002C70 end:0x00002CF8 align:8
+	.data       start:0x00002C70 end:0x000032A8 align:8
 	.bss        start:0x00000DB8 end:0x00000F68 align:8
 
 rel/main_rel/camera.c:
@@ -201,12 +201,9 @@ rel/main_rel/sel_static_disp.c:
 
 rel/main_rel/rep_memcard.c:
 	.text       start:0x00154708 end:0x001554D0 align:4
-	.rodata     start:0x0000D598 end:0x0000D5B8 align:8
+	.rodata     start:0x0000D598 end:0x0000D8C8 align:8
 	.data       start:0x00049A18 end:0x00049B08 align:8
 	.bss        start:0x0008ED90 end:0x0008EF20 align:8
-
-rel/main_rel/data/lbl_1_rodata_D5B8.c:
-	.rodata     start:0x0000D5B8 end:0x0000D8C8 align:8
 
 rel/main_rel/ranking.c:
 	.text       start:0x001554D0 end:0x001577D0 align:4
@@ -531,9 +528,6 @@ rel/main_rel/ptclput.c:
 	.rodata     start:0x000042D8 end:0x000042E0 align:8
 	.data       start:0x0002CD20 end:0x0002CD30 align:8
 	.bss        start:0x0006EA88 end:0x0006EA98 align:8
-
-rel/main_rel/data/lbl_1_data_2CF8.c:
-	.data       start:0x00002CF8 end:0x000032A8 align:8
 
 rel/main_rel/data/lbl_1_data_67F0.c:
 	.data       start:0x000067F0 end:0x00019098 align:8

@@ -1,5 +1,6 @@
 /* GX helpers: fog, projection, vertex descriptors and matrix upload. */
 #include "types.h"
+#include "dol/av_display.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/gx.h"
@@ -43,6 +44,7 @@ AvDispState lbl_8019E250;
 AvDispEntry8 lbl_8019E288[16];
 AvVertexAttrFormat lbl_8019E308[8][26];
 
+AvDisplay *lbl_801A6D30;
 AvDispEntry8 *lbl_801A6D2C;
 f32 lbl_8019F008[7];
 f32 lbl_8019F024[7];
