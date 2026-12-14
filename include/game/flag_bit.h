@@ -15,6 +15,11 @@
  *   keeps no global in a register across it; with a plain shift it does.
  * - One spelling matches whole files: every one-bit test in main_rel/coli.c, all pad tests (PAD_BIT,
  *   game/pad.h) and the state flags in the three name_entry.c files.
+ * - F-Zero AX (disc GFZJ8P Rev C) has barely optimized debug modules, and they test pads and state flags
+ *   with the one-bit rlwinm too (fzD.sel.rel about 200 times; the counterpart of fn_4_D420 at 90015c84 of
+ *   fzD.title.rel), next to plain masks in the same files. They compare the bit as signed, for words as well.
+ *   In a probe at -O0, `(x >> n) & 1` of an unsigned word compares as unsigned and __rlwinm as signed. A signed cast also
+ *   fits there, but at retail's settings it leaves 145 to 512 differing rows in the name_entry.c files.
  * Most flag words in retail use a plain `flags & MASK`. Use this macro only where retail has the
  * one-bit rlwinm. It tests a bit; it does not clear one. */
 #define FLAG_BIT(word, n) PPC_RLWINM((word), (32 - (n)) & 31, 31, 31)

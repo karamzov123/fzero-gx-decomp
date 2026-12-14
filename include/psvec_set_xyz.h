@@ -14,6 +14,12 @@
  * 1256EC 10, 12744C 23 (and .rodata literal order). Related evidence, not proof: SMB1 (same
  * developer) src/mathutil.h stores register floats with inline-asm stfs in its vector kernels
  * (e.g. mathutil_mtxA_set_translate_xyz stores three register floats with stfs). Found by laneAC p2.
+ * Evidence the other way, for whoever revisits it: three debug modules of F-Zero AX (disc GFZJ8P Rev C) have
+ * this helper as a function of its own, emitted after the file that uses it, as an unexpanded inline is:
+ * fzD.interview.rel 90007c44, fzD.winning.rel 900044d4, fzD.pilotpoint.rel 90018948. It takes the vector, then
+ * x, y and z. They cannot show whether its body was C or assembly. The GX counterparts of its callers in
+ * interview and winning (fn_17_3E08, fn_15_3174) match with this assembly body and the plainest C around it;
+ * with three C stores they do not (interview 132 rows, winning 78).
  * Its own header, not psvec.h: a new inline in psvec.h renumbers the @N literals of the units that
  * include psvec.h and breaks their literal-pool maps (7 units failed). */
 static inline void vec_set_xyz(register void *dst, register f32 x, register f32 y, register f32 z) {
