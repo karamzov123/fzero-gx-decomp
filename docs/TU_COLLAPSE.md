@@ -4347,3 +4347,17 @@ signature now names the table type. Its assembly body is unchanged.
 
 All eight CFT functions match the extracted .text before linking. The two
 ARGB converters still need C control flow around their paired-single kernels.
+
+### Movie decoder timecodes
+
+The decoder and playback timer share the seven-int SfdTimeCode passed to
+fn_12_2E374. The decoder snapshots enclose it between a validity flag and
+the value/scale pair. Ten local declarations now use this layout, including
+the output-start path that only reads frame_offset.
+
+fn_12_2814C writes hours through frames at offsets 8 through 20. Its 29.97
+and 59.94 fps tables each contain eight signed counts. The first minute in
+each ten-minute block uses all frame numbers, and the remaining nine skip
+two or four each. The linker supplies the final four bytes before C78 as
+alignment padding. The extracted USA decoder text matches byte for byte.
+Removing pool_data off still shrinks fn_12_2814C from 440 to 436 bytes.

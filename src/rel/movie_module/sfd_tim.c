@@ -1,17 +1,8 @@
+#include "sofdec/sfd_tim.h"
 #include "sofdec/sfd_handle.h"
 
 /* sfd_tim.c (CRI SFD): playback time. The library is compiled with deferred inlining, so this file is in
  * the opposite order of the retail code. */
-
-typedef struct SfdTimeCode {
-    int frame_rate_code;
-    int drop_frame;
-    int hours;
-    int minutes;
-    int seconds;
-    int frames;
-    int frame_offset;
-} SfdTimeCode;
 
 typedef void (*SfdTimeCodeFn)(int rate, SfdTimeCode *timecode, int *value, int *scale);
 

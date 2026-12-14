@@ -1,4 +1,25 @@
 #include "types.h"
+#include "sofdec/sfd_tim.h"
+
+typedef struct SfdMpvTimeCodeSnapshot {
+    int valid;
+    SfdTimeCode timecode;
+    int value;
+    int scale;
+} SfdMpvTimeCodeSnapshot;
+
+/* Each ten-minute block starts with a full minute of frame numbers. */
+typedef struct SfdDropFrameTiming {
+    int frames_per_hour;
+    int frames_per_block;
+    int frames_first_minute;
+    int frames_per_drop_minute;
+    int frames_first_second;
+    int frames_per_second;
+    int minutes_per_block;
+    int dropped_frames;
+} SfdDropFrameTiming;
+
 typedef struct MPVMCContext MPVMCContext;
 typedef struct SfdAudioOutputCallbacks SfdAudioOutputCallbacks;
 typedef struct SfdSeeWork SfdSeeWork;
@@ -140,25 +161,13 @@ typedef struct fn_12_267C0_MovieObject {
     fn_12_267C0_MovieData *movie;
 } fn_12_267C0_MovieObject;
 
-typedef struct fn_12_27478_SfdTimeCode {
-    int fields[6];
-    int frame_offset;
-} fn_12_27478_SfdTimeCode;
-
-typedef struct fn_12_27478_SfdMpvTimeCodeSnapshot {
-    int valid;
-    fn_12_27478_SfdTimeCode timecode;
-    int value;
-    int scale;
-} fn_12_27478_SfdMpvTimeCodeSnapshot;
-
 typedef struct fn_12_27478_SfdMpvDecodeTimer {
     unsigned char reserved_000[0x1C];
-    fn_12_27478_SfdMpvTimeCodeSnapshot initial;
+    SfdMpvTimeCodeSnapshot initial;
     unsigned char reserved_044[0x50];
-    fn_12_27478_SfdMpvTimeCodeSnapshot current;
+    SfdMpvTimeCodeSnapshot current;
     unsigned char reserved_0BC[0x28];
-    fn_12_27478_SfdMpvTimeCodeSnapshot output_start;
+    SfdMpvTimeCodeSnapshot output_start;
     unsigned char reserved_10C[0x14];
     int field_120;
 } fn_12_27478_SfdMpvDecodeTimer;
@@ -255,29 +264,12 @@ typedef struct fn_12_284F8_SfdPlaybackSettings {
     int unk_20;
 } fn_12_284F8_SfdPlaybackSettings;
 
-typedef struct fn_12_284F8_SfdTimeCode {
-    int frame_rate_code;
-    int drop_frame;
-    int hours;
-    int minutes;
-    int seconds;
-    int frames;
-    int frame_offset;
-} fn_12_284F8_SfdTimeCode;
-
-typedef struct fn_12_284F8_SfdMpvTimeCodeSnapshot {
-    int valid;
-    fn_12_284F8_SfdTimeCode timecode;
-    int value;
-    int scale;
-} fn_12_284F8_SfdMpvTimeCodeSnapshot;
-
 typedef struct fn_12_284F8_SfdMpvDecodeTimer {
     u8 unk_000[0x1C];
-    fn_12_284F8_SfdMpvTimeCodeSnapshot initial;
-    fn_12_284F8_SfdMpvTimeCodeSnapshot maximum;
+    SfdMpvTimeCodeSnapshot initial;
+    SfdMpvTimeCodeSnapshot maximum;
     u8 unk_06C[0x28];
-    fn_12_284F8_SfdMpvTimeCodeSnapshot current;
+    SfdMpvTimeCodeSnapshot current;
     u8 unk_0BC[0x58];
 } fn_12_284F8_SfdMpvDecodeTimer;
 
@@ -331,7 +323,7 @@ typedef struct SeekEntry {
     int unk_0;
     int unk_4;
     int unk_8;
-    fn_12_284F8_SfdMpvTimeCodeSnapshot unk_C;
+    SfdMpvTimeCodeSnapshot unk_C;
     SeekBuffer unk_34;
 } SeekEntry;
 
@@ -359,30 +351,13 @@ typedef struct fn_12_28CC4_SfdTransportSetup {
     const void *audio_transport;
 } fn_12_28CC4_SfdTransportSetup;
 
-typedef struct fn_12_28CC4_SfdTimeCode {
-    s32 frame_rate_code;
-    s32 drop_frame;
-    s32 hours;
-    s32 minutes;
-    s32 seconds;
-    s32 frames;
-    s32 frame_offset;
-} fn_12_28CC4_SfdTimeCode;
-
-typedef struct fn_12_28CC4_SfdMpvTimeCodeSnapshot {
-    s32 valid;
-    fn_12_28CC4_SfdTimeCode timecode;
-    s32 value;
-    s32 scale;
-} fn_12_28CC4_SfdMpvTimeCodeSnapshot;
-
 typedef struct fn_12_28CC4_SfdMpvDecodeTimer {
     u8 reserved_000[0x1C];
-    fn_12_28CC4_SfdMpvTimeCodeSnapshot initial;
-    fn_12_28CC4_SfdMpvTimeCodeSnapshot maximum;
-    fn_12_28CC4_SfdMpvTimeCodeSnapshot reserved_snapshot;
-    fn_12_28CC4_SfdMpvTimeCodeSnapshot current;
-    fn_12_28CC4_SfdMpvTimeCodeSnapshot previous;
+    SfdMpvTimeCodeSnapshot initial;
+    SfdMpvTimeCodeSnapshot maximum;
+    SfdMpvTimeCodeSnapshot reserved_snapshot;
+    SfdMpvTimeCodeSnapshot current;
+    SfdMpvTimeCodeSnapshot previous;
     u8 reserved_0E4[0x20];
     s32 reference_time_origin;
     u8 reserved_108[0x18];
@@ -683,27 +658,10 @@ typedef struct SfdTimerTimeUnit {
     int scale;
 } SfdTimerTimeUnit;
 
-typedef struct fn_12_28304_SfdTimeCode {
-    int frame_rate_code;
-    int drop_frame;
-    int hours;
-    int minutes;
-    int seconds;
-    int frames;
-    int frame_offset;
-} fn_12_28304_SfdTimeCode;
-
-typedef struct fn_12_28304_SfdMpvTimeCodeSnapshot {
-    int valid;
-    fn_12_28304_SfdTimeCode timecode;
-    int value;
-    int scale;
-} fn_12_28304_SfdMpvTimeCodeSnapshot;
-
 typedef struct fn_12_28304_SfdMpvDecodeTimer {
     unsigned char reserved_000[0x1C];
-    fn_12_28304_SfdMpvTimeCodeSnapshot initial;
-    fn_12_28304_SfdMpvTimeCodeSnapshot maximum;
+    SfdMpvTimeCodeSnapshot initial;
+    SfdMpvTimeCodeSnapshot maximum;
 } fn_12_28304_SfdMpvDecodeTimer;
 
 typedef struct fn_12_28304_SfdHandle {
@@ -817,25 +775,13 @@ typedef struct fn_12_267C0_2_MovieObject {
     MovieData *movie;
 } fn_12_267C0_2_MovieObject;
 
-typedef struct fn_12_27478_2_SfdTimeCode {
-    int fields[6];
-    int frame_offset;
-} fn_12_27478_2_SfdTimeCode;
-
-typedef struct fn_12_27478_2_SfdMpvTimeCodeSnapshot {
-    int valid;
-    fn_12_27478_2_SfdTimeCode timecode;
-    int value;
-    int scale;
-} fn_12_27478_2_SfdMpvTimeCodeSnapshot;
-
 typedef struct fn_12_27478_2_SfdMpvDecodeTimer {
     unsigned char reserved_000[0x1C];
-    fn_12_27478_2_SfdMpvTimeCodeSnapshot initial;
+    SfdMpvTimeCodeSnapshot initial;
     unsigned char reserved_044[0x50];
-    fn_12_27478_2_SfdMpvTimeCodeSnapshot current;
+    SfdMpvTimeCodeSnapshot current;
     unsigned char reserved_0BC[0x28];
-    fn_12_27478_2_SfdMpvTimeCodeSnapshot output_start;
+    SfdMpvTimeCodeSnapshot output_start;
     unsigned char reserved_10C[0x14];
     int field_120;
 } fn_12_27478_2_SfdMpvDecodeTimer;
@@ -897,29 +843,12 @@ typedef struct SfdPlaybackSettings {
     int unk_20;
 } SfdPlaybackSettings;
 
-typedef struct fn_12_284F8_2_SfdTimeCode {
-    int frame_rate_code;
-    int drop_frame;
-    int hours;
-    int minutes;
-    int seconds;
-    int frames;
-    int frame_offset;
-} fn_12_284F8_2_SfdTimeCode;
-
-typedef struct fn_12_284F8_2_SfdMpvTimeCodeSnapshot {
-    int valid;
-    fn_12_284F8_2_SfdTimeCode timecode;
-    int value;
-    int scale;
-} fn_12_284F8_2_SfdMpvTimeCodeSnapshot;
-
 typedef struct fn_12_284F8_2_SfdMpvDecodeTimer {
     u8 unk_000[0x1C];
-    fn_12_284F8_2_SfdMpvTimeCodeSnapshot initial;
-    fn_12_284F8_2_SfdMpvTimeCodeSnapshot maximum;
+    SfdMpvTimeCodeSnapshot initial;
+    SfdMpvTimeCodeSnapshot maximum;
     u8 unk_06C[0x28];
-    fn_12_284F8_2_SfdMpvTimeCodeSnapshot current;
+    SfdMpvTimeCodeSnapshot current;
     u8 unk_0BC[0x58];
 } fn_12_284F8_2_SfdMpvDecodeTimer;
 
@@ -962,7 +891,7 @@ typedef struct fn_12_284F8_SeekEntry {
     int unk_0;
     int unk_4;
     int unk_8;
-    fn_12_284F8_2_SfdMpvTimeCodeSnapshot unk_C;
+    SfdMpvTimeCodeSnapshot unk_C;
     SeekBuffer unk_34;
 } fn_12_284F8_SeekEntry;
 
@@ -1111,27 +1040,10 @@ typedef struct fn_12_27C58_fn_12_27478_SfdTimerSummary {
     int fn_12_27C58_fields[8];
 } fn_12_27C58_fn_12_27478_SfdTimerSummary;
 
-typedef struct fn_12_28304_2_SfdTimeCode {
-    int frame_rate_code;
-    int drop_frame;
-    int hours;
-    int minutes;
-    int seconds;
-    int frames;
-    int frame_offset;
-} fn_12_28304_2_SfdTimeCode;
-
-typedef struct fn_12_28304_2_SfdMpvTimeCodeSnapshot {
-    int valid;
-    fn_12_28304_2_SfdTimeCode timecode;
-    int value;
-    int scale;
-} fn_12_28304_2_SfdMpvTimeCodeSnapshot;
-
 typedef struct fn_12_28304_2_SfdMpvDecodeTimer {
     unsigned char reserved_000[0x1C];
-    fn_12_28304_2_SfdMpvTimeCodeSnapshot initial;
-    fn_12_28304_2_SfdMpvTimeCodeSnapshot maximum;
+    SfdMpvTimeCodeSnapshot initial;
+    SfdMpvTimeCodeSnapshot maximum;
 } fn_12_28304_2_SfdMpvDecodeTimer;
 
 typedef struct fn_12_28304_2_SfdHandle {
@@ -1174,7 +1086,6 @@ extern int fn_12_CBC8(void *);
 extern int fn_12_CAE4();
 extern void *fn_12_2AB68(void *);
 extern u32 fn_12_2AAD4(void *);
-extern void fn_12_2E374(void *, void *, void *);
 extern s64 fn_12_335B8(void);
 extern u32 SJRBF_GetFlowCnt(void *, s32, s32);
 extern int fn_12_A858(void *, void *, void *);
@@ -1195,7 +1106,6 @@ extern int fn_12_2ABF0(void *);
 extern fn_12_26B18_MovieData *fn_12_2A9DC(void *, int *);
 extern void fn_12_269E4(struct fn_12_269E4_Arg0 *arg0, struct fn_12_269E4_Arg1 *arg1, struct fn_12_269E4_Arg2 *arg2);
 void SFTIM_InitTtu(SfdTimerTimeUnit *unit, int scale);
-extern const int lbl_12_rodata_E10[];
 extern const s32 lbl_12_rodata_C10[9];
 extern s32 fn_12_334FC(s32 a, s32 b, s32 c);
 extern void fn_12_CA84(void *decoder, int size, void *buffer);
@@ -1247,12 +1157,12 @@ extern u32 fn_12_2A85C(u32);
 
 #include "rel/movie_module/data/lbl_12_rodata_BD8.h"
 
-extern const u32 lbl_12_rodata_C34[8];
-extern const u32 lbl_12_rodata_C54[9];
+extern const SfdDropFrameTiming lbl_12_rodata_C34;
+extern const SfdDropFrameTiming lbl_12_rodata_C54;
 
 /* Forward decls for internal functions called from reversed order */
 extern void fn_12_28304();
-extern void fn_12_2814C();
+void fn_12_2814C(s32 value, s32 index, s32 drop, s32 offset, SfdTimeCode *out);
 extern int fn_12_284F8();
 extern int fn_12_28CC4();
 extern int fn_12_27C58();
@@ -1910,30 +1820,13 @@ struct b_fn_12_28CC4_SJ {
 
 /* sfmpv_DecodeOneUnit (CRI Sofdec, sfd_mpv.c), GX version. */
 
-typedef struct b_fn_12_28CC4_SfdTimeCode {
-    s32 frame_rate_code;
-    s32 drop_frame;
-    s32 hours;
-    s32 minutes;
-    s32 seconds;
-    s32 frames;
-    s32 frame_offset;
-} b_fn_12_28CC4_SfdTimeCode;
-
-typedef struct b_fn_12_28CC4_SfdMpvTimeCodeSnapshot {
-    s32 valid;
-    b_fn_12_28CC4_SfdTimeCode timecode;
-    s32 value;
-    s32 scale;
-} b_fn_12_28CC4_SfdMpvTimeCodeSnapshot;
-
 typedef struct b_fn_12_28CC4_SfdMpvDecodeTimer {
     u8 reserved_000[0x1C];
-    b_fn_12_28CC4_SfdMpvTimeCodeSnapshot initial;
-    b_fn_12_28CC4_SfdMpvTimeCodeSnapshot maximum;
-    b_fn_12_28CC4_SfdMpvTimeCodeSnapshot reserved_snapshot;
-    b_fn_12_28CC4_SfdMpvTimeCodeSnapshot current;
-    b_fn_12_28CC4_SfdMpvTimeCodeSnapshot previous;
+    SfdMpvTimeCodeSnapshot initial;
+    SfdMpvTimeCodeSnapshot maximum;
+    SfdMpvTimeCodeSnapshot reserved_snapshot;
+    SfdMpvTimeCodeSnapshot current;
+    SfdMpvTimeCodeSnapshot previous;
     u8 reserved_0E4[0x20];
     s32 reference_time_origin;
     u8 reserved_108[0x18];
@@ -2016,11 +1909,11 @@ static inline s32 sfmpv_GetAudioConcatTime(b_fn_12_28CC4_SfdHandle *handle) {
     return concat_time;
 }
 
-static inline s32 sfmpv_CalcConcatTime(b_fn_12_28CC4_SfdMpvTimeCodeSnapshot *maximum,
-                                       b_fn_12_28CC4_SfdMpvTimeCodeSnapshot *initial) {
-    b_fn_12_28CC4_SfdTimeCode timecode;
-    s32 value;
-    s32 scale;
+static inline s32 sfmpv_CalcConcatTime(SfdMpvTimeCodeSnapshot *maximum,
+                                       SfdMpvTimeCodeSnapshot *initial) {
+    SfdTimeCode timecode;
+    int value;
+    int scale;
 
     if (maximum->valid == 0) {
         return 0;
@@ -2069,8 +1962,8 @@ static inline int sfmpv_SkipFrm(b_fn_12_28CC4_SfdHandle *handle, b_fn_12_28CC4_S
     s32 flow_before;
     s32 consumed;
     int result;
-    b_fn_12_28CC4_SfdMpvTimeCodeSnapshot *current = &timer->current;
-    b_fn_12_28CC4_SfdMpvTimeCodeSnapshot *previous = &timer->previous;
+    SfdMpvTimeCodeSnapshot *current = &timer->current;
+    SfdMpvTimeCodeSnapshot *previous = &timer->previous;
 
     if (current->value < timer->reference_time_origin) {
         *previous = *current;
@@ -2208,7 +2101,7 @@ int fn_12_28CC4(b_fn_12_28CC4_SfdHandle *handle, s32 active_size, s32 delimiter_
         fn_12_2AC80(handle, 1);
     }
     if (delimiter_type == 0x80) {
-        b_fn_12_28CC4_SfdMpvTimeCodeSnapshot *snapshot = &timer->reserved_snapshot;
+        SfdMpvTimeCodeSnapshot *snapshot = &timer->reserved_snapshot;
 
         buffer = handle->video_buffer;
         if (handle->video_total < 0) {
@@ -2304,7 +2197,7 @@ static inline int check_result(fn_12_284F8_2_SfdHandle *handle, int result, int 
     return error;
 }
 
-static inline void get_timecode(fn_12_284F8_2_MPVPictureInfo *picture, fn_12_284F8_2_SfdTimeCode *timecode) {
+static inline void get_timecode(fn_12_284F8_2_MPVPictureInfo *picture, SfdTimeCode *timecode) {
     timecode->frame_rate_code = picture->frame_rate_code;
     timecode->drop_frame = picture->drop_frame_flag;
     timecode->hours = picture->time_code_hours;
@@ -2371,7 +2264,7 @@ static inline int get_pts(fn_12_284F8_2_SfdHandle *handle, fn_12_284F8_2_MPVPict
 }
 
 static inline int is_past_maximum(fn_12_284F8_2_SfdHandle *handle, fn_12_284F8_2_MPVPictureInfo *picture) {
-    fn_12_284F8_2_SfdTimeCode timecode;
+    SfdTimeCode timecode;
     int value;
     int maximum;
     int scale;
@@ -2381,8 +2274,8 @@ static inline int is_past_maximum(fn_12_284F8_2_SfdHandle *handle, fn_12_284F8_2
         return 0;
     }
     get_timecode(picture, &timecode);
-    fn_12_2E374( (fn_12_27478_2_SfdTimeCode *)(fn_12_284F8_2_SfdTimeCode *)(&timecode), &value, &scale);
-    fn_12_2E374( (fn_12_27478_2_SfdTimeCode *)(fn_12_284F8_2_SfdTimeCode *)(&handle->timer_state.maximum.timecode), &maximum, &scale);
+    fn_12_2E374(&timecode, &value, &scale);
+    fn_12_2E374(&handle->timer_state.maximum.timecode, &maximum, &scale);
     count = scale * fn_12_2D73C( (fn_12_270AC_2_MovieObject *)(fn_12_284F8_2_SfdHandle *)(handle), 0x35);
     if (value <= maximum) {
         return 1;
@@ -2478,9 +2371,9 @@ static inline int set_sequence(fn_12_284F8_2_SfdHandle *handle, void *decoder, f
 
 static inline void update_current(fn_12_284F8_2_SfdHandle *handle, fn_12_284F8_2_MPVPictureInfo *picture) {
     fn_12_284F8_2_SfdMpvDecodeTimer *timer;
-    fn_12_284F8_2_SfdMpvTimeCodeSnapshot *maximum;
-    fn_12_284F8_2_SfdMpvTimeCodeSnapshot *current;
-    fn_12_284F8_2_SfdTimeCode timecode;
+    SfdMpvTimeCodeSnapshot *maximum;
+    SfdMpvTimeCodeSnapshot *current;
+    SfdTimeCode timecode;
     int value;
     int scale;
 
@@ -2488,7 +2381,7 @@ static inline void update_current(fn_12_284F8_2_SfdHandle *handle, fn_12_284F8_2
     maximum = &timer->maximum;
     current = &timer->current;
     get_timecode(picture, &timecode);
-    fn_12_2E374( (fn_12_27478_2_SfdTimeCode *)(fn_12_284F8_2_SfdTimeCode *)(&timecode), &value, &scale);
+    fn_12_2E374(&timecode, &value, &scale);
     current->timecode = timecode;
     current->value = value - timer->initial.value;
     current->scale = scale;
@@ -2502,7 +2395,7 @@ int fn_12_284F8(fn_12_284F8_2_SfdHandle *handle, SJCK *chunk, SJ *stream, int fl
     fn_12_284F8_2_SfdMpvFrameWork *work;
     void *decoder;
     fn_12_284F8_2_MPVPictureInfo *picture;
-    fn_12_284F8_2_SfdTimeCode start;
+    SfdTimeCode start;
     int before;
     int consumed;
     int error;
@@ -2540,7 +2433,7 @@ int fn_12_284F8(fn_12_284F8_2_SfdHandle *handle, SJCK *chunk, SJ *stream, int fl
     if (handle->timer_state.initial.valid == 0) {
         get_timecode(picture, &start);
         start.frame_offset = 0;
-        fn_12_2E374( (fn_12_27478_2_SfdTimeCode *)(fn_12_284F8_2_SfdTimeCode *)(&start), &start_value, &start_scale);
+        fn_12_2E374(&start, &start_value, &start_scale);
         handle->timer_state.initial.timecode = start;
         handle->timer_state.initial.value = start_value;
         handle->timer_state.initial.scale = start_scale;
@@ -2553,27 +2446,10 @@ int fn_12_284F8(fn_12_284F8_2_SfdHandle *handle, SJCK *chunk, SJ *stream, int fl
 
 /* sfmpv_DoReformTc (sfd_mpv.c, CRI Sofdec), GX version */
 
-typedef struct b_fn_12_28304_SfdTimeCode {
-    int frame_rate_code;
-    int drop_frame;
-    int hours;
-    int minutes;
-    int seconds;
-    int frames;
-    int frame_offset;
-} b_fn_12_28304_SfdTimeCode;
-
-typedef struct b_fn_12_28304_SfdMpvTimeCodeSnapshot {
-    int valid;
-    b_fn_12_28304_SfdTimeCode timecode;
-    int value;
-    int scale;
-} b_fn_12_28304_SfdMpvTimeCodeSnapshot;
-
 typedef struct b_fn_12_28304_SfdMpvDecodeTimer {
     unsigned char reserved_000[0x1C];
-    b_fn_12_28304_SfdMpvTimeCodeSnapshot initial;
-    b_fn_12_28304_SfdMpvTimeCodeSnapshot maximum;
+    SfdMpvTimeCodeSnapshot initial;
+    SfdMpvTimeCodeSnapshot maximum;
 } b_fn_12_28304_SfdMpvDecodeTimer;
 
 typedef struct b_fn_12_28304_MPVPictureInfo {
@@ -2599,7 +2475,7 @@ typedef struct b_fn_12_28304_SfdHandle {
 } b_fn_12_28304_SfdHandle;
 
 
-static inline void sfmpv_SetPicTc(b_fn_12_28304_MPVPictureInfo *picture, b_fn_12_28304_SfdTimeCode *timecode) {
+static inline void sfmpv_SetPicTc(b_fn_12_28304_MPVPictureInfo *picture, SfdTimeCode *timecode) {
     picture->time_code_hours = timecode->hours;
     picture->time_code_minutes = timecode->minutes;
     picture->time_code_seconds = timecode->seconds;
@@ -2609,7 +2485,7 @@ static inline void sfmpv_SetPicTc(b_fn_12_28304_MPVPictureInfo *picture, b_fn_12
 /* The time code of the next frame.
  * REVIEW NOTE: inferred helper.  This file has one site; later versions of the library have the same
  * code at two, and the CC0 Shadow the Hedgehog source writes it as a helper. */
-static inline void sfmpv_NextTc(b_fn_12_28304_SfdTimeCode *source, int frame_rate, int drop_frame, b_fn_12_28304_SfdTimeCode *timecode) {
+static inline void sfmpv_NextTc(SfdTimeCode *source, int frame_rate, int drop_frame, SfdTimeCode *timecode) {
     int hours;
     int minutes;
     int seconds;
@@ -2638,8 +2514,8 @@ static inline void sfmpv_NextTc(b_fn_12_28304_SfdTimeCode *source, int frame_rat
 
 void fn_12_28304(b_fn_12_28304_SfdHandle *handle, b_fn_12_28304_MPVPictureInfo *picture, int pts, int group_changed) {
     int frame_rate;
-    b_fn_12_28304_SfdTimeCode timecode;
-    b_fn_12_28304_SfdTimeCode *source;
+    SfdTimeCode timecode;
+    SfdTimeCode *source;
     int drop_frame;
     int temporal_reference;
     b_fn_12_28304_SfdMpvDecodeTimer *timer;
@@ -2675,7 +2551,7 @@ void fn_12_28304(b_fn_12_28304_SfdHandle *handle, b_fn_12_28304_MPVPictureInfo *
 /* WARNING: compiler-diff device, not original code: retail addresses the three tables one by one; without
  * the pragma the compiler reaches them through one base (43 diff lines).  */
 #pragma pool_data off
-void fn_12_2814C(s32 value, s32 index, s32 drop, s32 offset, s32 *out) {
+void fn_12_2814C(s32 value, s32 index, s32 drop, s32 offset, SfdTimeCode *out) {
     s32 rate;
     s32 scale;
     s32 frames;
@@ -2685,34 +2561,34 @@ void fn_12_2814C(s32 value, s32 index, s32 drop, s32 offset, s32 *out) {
     s32 minutes;
     s32 hours;
     s32 blocks;
-    rate = ((s32 *)lbl_12_rodata_C10)[index];
-    scale = ((s32 *)(((const s32 *)&lbl_12_rodata_E10)))[index];
+    rate = lbl_12_rodata_C10[index];
+    scale = lbl_12_rodata_E10[index];
     frames = fn_12_334FC(value, scale, 22500000) - offset;
     frames = frames > 0 ? frames : 0;
     if (drop && (scale == 29970 || scale == 59940)) {
-        s32 *table = scale == 29970 ? (s32 *)lbl_12_rodata_C34 : (s32 *)lbl_12_rodata_C54;
-        hours = frames / table[0];
-        rem = frames % table[0];
-        blocks = rem / table[1];
-        rem %= table[1];
-        if (rem < table[2]) {
+        const SfdDropFrameTiming *table = scale == 29970 ? &lbl_12_rodata_C34 : &lbl_12_rodata_C54;
+        hours = frames / table->frames_per_hour;
+        rem = frames % table->frames_per_hour;
+        blocks = rem / table->frames_per_block;
+        rem %= table->frames_per_block;
+        if (rem < table->frames_first_minute) {
             minutes = 0;
-            seconds = rem / table[5];
-            fraction = rem % table[5];
+            seconds = rem / table->frames_per_second;
+            fraction = rem % table->frames_per_second;
         } else {
-            rem -= table[2];
-            minutes = rem / table[3] + 1;
-            rem %= table[3];
-            if (rem < table[4]) {
+            rem -= table->frames_first_minute;
+            minutes = rem / table->frames_per_drop_minute + 1;
+            rem %= table->frames_per_drop_minute;
+            if (rem < table->frames_first_second) {
                 seconds = 0;
-                fraction = rem + table[7];
+                fraction = rem + table->dropped_frames;
             } else {
-                rem -= table[4];
-                seconds = rem / table[5] + 1;
-                fraction = rem % table[5];
+                rem -= table->frames_first_second;
+                seconds = rem / table->frames_per_second + 1;
+                fraction = rem % table->frames_per_second;
             }
         }
-        minutes += table[6] * blocks;
+        minutes += table->minutes_per_block * blocks;
     } else {
         seconds = frames / rate;
         fraction = frames % rate;
@@ -2721,10 +2597,10 @@ void fn_12_2814C(s32 value, s32 index, s32 drop, s32 offset, s32 *out) {
         hours = minutes / 60;
         minutes %= 60;
     }
-    out[2] = hours;
-    out[3] = minutes;
-    out[4] = seconds;
-    out[5] = fraction;
+    out->hours = hours;
+    out->minutes = minutes;
+    out->seconds = seconds;
+    out->frames = fraction;
 }
 #pragma pool_data reset
 
@@ -3679,25 +3555,13 @@ int fn_12_27884(b_fn_12_27884_MovieModule *arg0, int *arg1) {
 typedef struct b_fn_12_27478_SJ b_fn_12_27478_SJ;
 typedef struct b_fn_12_27478_MPVContext b_fn_12_27478_MPVContext;
 
-typedef struct b_fn_12_27478_SfdTimeCode {
-    int fields[6];
-    int frame_offset;
-} b_fn_12_27478_SfdTimeCode;
-
-typedef struct b_fn_12_27478_SfdMpvTimeCodeSnapshot {
-    int valid;
-    b_fn_12_27478_SfdTimeCode timecode;
-    int value;
-    int scale;
-} b_fn_12_27478_SfdMpvTimeCodeSnapshot;
-
 typedef struct b_fn_12_27478_SfdMpvDecodeTimer {
     unsigned char reserved_000[0x1C];
-    b_fn_12_27478_SfdMpvTimeCodeSnapshot initial;
+    SfdMpvTimeCodeSnapshot initial;
     unsigned char reserved_044[0x50];
-    b_fn_12_27478_SfdMpvTimeCodeSnapshot current;
+    SfdMpvTimeCodeSnapshot current;
     unsigned char reserved_0BC[0x28];
-    b_fn_12_27478_SfdMpvTimeCodeSnapshot output_start;
+    SfdMpvTimeCodeSnapshot output_start;
     unsigned char reserved_10C[0x14];
     int field_120;
 } b_fn_12_27478_SfdMpvDecodeTimer;
@@ -3780,13 +3644,13 @@ typedef struct b_fn_12_27478_SfdHandle {
 
 static inline void sfmpv_SetVofst(b_fn_12_27478_SfdHandle *handle) {
     b_fn_12_27478_SfdMpvDecodeTimer *timer = &handle->timer_state;
-    b_fn_12_27478_SfdMpvTimeCodeSnapshot *initial = &timer->initial;
-    b_fn_12_27478_SfdMpvTimeCodeSnapshot *output_start = &timer->output_start;
+    SfdMpvTimeCodeSnapshot *initial = &timer->initial;
+    SfdMpvTimeCodeSnapshot *output_start = &timer->output_start;
     int mode;
-    b_fn_12_27478_SfdMpvTimeCodeSnapshot *current = &timer->current;
+    SfdMpvTimeCodeSnapshot *current = &timer->current;
 
     if (output_start->valid == 0) {
-        b_fn_12_27478_SfdTimeCode timecode = current->timecode;
+        SfdTimeCode timecode = current->timecode;
         b_fn_12_27478_SfdMpvFrameWork *work = handle->video_work;
         int value;
         int scale;
@@ -4559,10 +4423,10 @@ const s32 lbl_12_rodata_C10[9] = {
     0, 24, 24, 25, 30, 30, 50, 60, 60
 };
 
-const u32 lbl_12_rodata_C34[8] = {
-    0x0001A574U, 0x0000463EU, 0x00000708U, 0x00000706U, 0x0000001CU, 0x0000001EU, 0x0000000AU, 0x00000002U
+const SfdDropFrameTiming lbl_12_rodata_C34 = {
+    107892, 17982, 1800, 1798, 28, 30, 10, 2
 };
 
-const u32 lbl_12_rodata_C54[9] = {
-    0x00034AE8U, 0x00008C7CU, 0x00000E10U, 0x00000E0CU, 0x00000038U, 0x0000003CU, 0x0000000AU, 0x00000004U, 0x00000000U
+const SfdDropFrameTiming lbl_12_rodata_C54 = {
+    215784, 35964, 3600, 3596, 56, 60, 10, 4
 };
