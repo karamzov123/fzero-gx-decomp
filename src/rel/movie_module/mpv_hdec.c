@@ -1155,12 +1155,11 @@ int fn_12_B254(MPVContext_u1 *context, const u8 *data, int length) {
 
 
 
-#pragma opt_propagation off
 int fn_12_B3E0(fn_12_B3E0_MPVContext_u0 *context, const u8 *data, int length) {
     int delimiter_result;
     int sequence_result;
     int index;
-    int copy_size;
+    s32 copy_size; /* A long, as the size parameter of get_chunk: retail keeps this copy. */
     fn_12_B3E0_SJ_u0 *user_sj;
     fn_12_B3E0_SJCK first;
     fn_12_B3E0_SJCK second;
@@ -1222,8 +1221,6 @@ int fn_12_B3E0(fn_12_B3E0_MPVContext_u0 *context, const u8 *data, int length) {
     }
     return delimiter_result;
 }
-
-#pragma opt_propagation reset
 
 
 
