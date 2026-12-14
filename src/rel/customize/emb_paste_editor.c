@@ -1782,12 +1782,6 @@ static inline void count_active(void) {
     lbl_3_bss_7EE40.unk_7 = n;
 }
 
-static inline void set_vec(Vec3 *v, f32 x, f32 y, f32 z) {
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
-
 /* REVIEW NOTE: F-Zero AX (disc GFZJ8P Rev C, fzD.customize.rel 0x9001B01C) does not call the vector setter in its version of
  * this function, and its code here differs. The use of vec_set_xyz is inferred from GX's own code: the
  * first call writes the eye z back unchanged, and plain member stores leave 24 diff lines. */
@@ -2087,9 +2081,9 @@ void fn_3_11994(s16 arg0, s16 arg1, PasteEntry *src, PasteEntry *dst) {
 #define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
 
 
-/* WARNING: compiler-diff device, not original code: opt_dead_assignments off (16 diff lines without, all registers of the
- * last two camera positions); see the note at fn_3_E6F8. */
-#pragma opt_dead_assignments off
+/* REVIEW NOTE: F-Zero AX (disc GFZJ8P Rev C, fzD.customize.rel 0x9001BFEC) does not call the vector setter in its version of
+ * this function, and its code here differs. The use of vec_set_xyz is inferred from GX's own code: the
+ * first camera call writes the eye z back unchanged, and plain member stores leave 16 diff lines. */
 void fn_3_11A38(void) {
     Vec3 hi;
     Vec3 lo;
@@ -2180,19 +2174,14 @@ void fn_3_11A38(void) {
     fn_80072558();
     lbl_8006E1B0(&pos, &pos);
     fn_3_12E4C(lbl_3_bss_7EDCC, STATE.unk_1C, &lo, &hi);
-    set_vec(&pos, CLAMP(pos.x, lo.x, hi.x), CLAMP(pos.y, lo.y, hi.y), CLAMP(pos.z, lo.z, hi.z));
+    vec_set_xyz(&pos, CLAMP(pos.x, lo.x, hi.x), CLAMP(pos.y, lo.y, hi.y), CLAMP(pos.z, lo.z, hi.z));
     fn_8006E250(&pos, &pos);
     pos.z = 0.0f;
     fn_80008BA8(&CAM.view.b, &pos, sizeof(Vec3));
     fn_80008BA8(&VIEW.view.b, &pos, sizeof(Vec3));
-    {
-        f32 eye_z = CAM.view.a.z;
-        f32 dist = 5.0f;
-        set_vec(&CAM.view.a, pos.x, pos.y, eye_z);
-        set_vec(&VIEW.view.a, pos.x, pos.y, dist);
-    }
+    vec_set_xyz(&CAM.view.a, pos.x, pos.y, CAM.view.a.z);
+    vec_set_xyz(&VIEW.view.a, pos.x, pos.y, 5.0f);
 }
-#pragma opt_dead_assignments reset
 
 void fn_3_11F60(u32 value0, u32 value1) {
     lbl_3_bss_7EDD8.unk_4 = value1;
