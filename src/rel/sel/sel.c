@@ -2730,7 +2730,8 @@ void _epilog(void) {
         fn_10_D2C();
     }
 }
-/* WARNING: compiler-diff device, not original code. Layout stub for .rodata 0x4..0x30, which no function reads except
+/* LOST CODE (docs/LOST_CODE.md): a helper shared with customize.c and profile.c is gone. Only its numbers are left.
+   WARNING: compiler-diff device, not original code. Layout stub for .rodata 0x4..0x30, which no function reads except
    the u32->f64 bias at 0x28 (fn_10_6518). customize.c and profile.c start with the same run (there with 0.001 and
    0.01), so the three files most likely shared a static helper, whose body the link dropped. No function of any module,
    region or F-Zero AX (GFZJ8P Rev C) has this run. Dead-stripped here too (config/GFZE01/sel/strip_allow.txt). */

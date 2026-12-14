@@ -4372,7 +4372,8 @@ extern void fn_1_47F74(s32);
 extern u32 fn_1_A1964(u32);
 
 
-/* WARNING: compiler-diff device, not original code. Layout stub for .rodata 0x4..0x2C: a zero word, 320/240
+/* LOST CODE (docs/LOST_CODE.md): a helper shared with sel.c and customize.c is gone. Only its numbers are left.
+   WARNING: compiler-diff device, not original code. Layout stub for .rodata 0x4..0x2C: a zero word, 320/240
    (screen centre), 0.001, 0.01, 0.5, 480, 2.0 and the unsigned int-to-float bias. Nothing in retail reads them
    except 0.5 (fn_16_1038). customize.c and sel.c start with the same run (sel with 1e-5 and 1e-4), so the
    original was a static helper copied into each file; no module kept its code. Retail has no copy; the link

@@ -226,7 +226,9 @@ void fn_1_15C5A4(const FontDrawPacket *packet, FontVertex *v) {
     v[1].x += packet->unk_54 - (f32)(index * 1000000);
 }
 
-/* WARNING: compiler-diff device, not original code: layout stub. Retail .rodata 0xDD68..0xDDBC holds a
+/* LOST CODE (docs/LOST_CODE.md): a function that seems to draw on the screen is gone. Only a colour and twenty
+   numbers are left.
+   WARNING: compiler-diff device, not original code: layout stub. Retail .rodata 0xDD68..0xDDBC holds a
    colour and twenty float literals that no function of this TU loads: most likely a stripped static
    helper defined here (it draws: 320x240 screen, 464, 255, 16384/32768 angles). */
 static void bg_win_c_layout_rodata_DD68(FontColor *color, f32 *out, f32 x) {

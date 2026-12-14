@@ -162,7 +162,9 @@ void fn_1_B81C(CamVec *pos, CamVec *at, s16 roll) {
     camera_state.roll = roll;
 }
 
-/* WARNING: compiler-diff device, not original code. Retail .rodata holds 55.0f right after
+/* LOST CODE (docs/LOST_CODE.md): the code that first used 55.0 is gone. Only the position of the number shows that
+ * it existed.
+ * WARNING: compiler-diff device, not original code. Retail .rodata holds 55.0f right after
  * fn_1_B724's literals and ahead of fn_1_B870's zero aggregates, which MWCC creates when it parses
  * fn_1_B870: only a function compiled between the two creates it there. Retail has no such
  * function (the dead-stripping link removed it; strip_allow.txt), F-Zero AX neither. */
@@ -330,7 +332,9 @@ void fn_1_C038(f32 start, f32 end, s32 frames) {
     lbl_1_bss_10C0.remaining = converted;
 }
 
-/* WARNING: compiler-diff device, not original code. Retail .rodata holds 0.5f between fn_1_C038's
+/* LOST CODE (docs/LOST_CODE.md): the code that first used 0.5 is gone. Only the position of the number shows that it
+ * existed.
+ * WARNING: compiler-diff device, not original code. Retail .rodata holds 0.5f between fn_1_C038's
  * 0.0f and fn_1_C268's 55.0, while its first users (fn_1_C3B8, fn_1_CC5C) come later. Stripped
  * like camera_c_stripped_pers.
  * Measured for both: under -inline auto a plain static lens reset before fn_1_B870 and a plain static easing step

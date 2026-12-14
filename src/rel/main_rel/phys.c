@@ -5292,7 +5292,8 @@ fn_80074918(1,1,1);
 return 0;
 }
 
-/* WARNING: compiler-diff device, not original code: retail .data ends with two model names that no
+/* LOST CODE (docs/LOST_CODE.md): a function that named two models is gone. Only the two names are left.
+ * WARNING: compiler-diff device, not original code: retail .data ends with two model names that no
  * remaining function reads (a stripped variant of fn_1_E8938); this stand-in emits them and is stripped. */
 static void phys_stripped_model_names(char *name) {
     strcpy(name, "BIGROCK02");
@@ -5324,7 +5325,9 @@ void fn_1_E95B4(void) {
     fn_1_8D1C8(lbl_1_bss_7AEB8.block.unk_20C, (void (*)(void))fn_1_E8938, 0);
 }
 
-/* WARNING: compiler-diff device, not original code: stripped-function stand-ins. Retail's .rodata ends with a
+/* LOST CODE (docs/LOST_CODE.md): two functions that seem to draw debug lines are gone. Only a vector, colours and a
+ * size are left.
+ * WARNING: compiler-diff device, not original code: stripped-function stand-ins. Retail's .rodata ends with a
  * {0, 0, 1} vector, six green colours, 200.0f and a yellow colour that no function of the TU reads: the locals of
  * functions the linker stripped after fn_1_E95B4. These stand-ins create them in place and are stripped too. */
 static void phys_stripped_axis(Vec3 *axis, PhysColor *colors, f32 *size) {

@@ -1116,7 +1116,8 @@ void fn_1_FE5C4(u8 arg0, u32 arg1, u32 arg2, u8 arg3) {
     lbl_1_bss_850CC = (u8 *)arg1;
 }
 
-/* WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x7660..0x7688 in retail order (strip_allow.txt). */
+/* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.
+ * WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x7660..0x7688 in retail order (strip_allow.txt). */
 static void bg_cas_c_stripped_1(CasVec *v, f32 *f, u32 n) {
     CasVec a = {0.0f, 0.0f, 5.0f};
     CasVec b = {0.0f, 0.0f, 0.0f};
@@ -1128,7 +1129,8 @@ static void bg_cas_c_stripped_1(CasVec *v, f32 *f, u32 n) {
     f[2] = n;
 }
 
-/* WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x7688..0x76A8 in retail order (strip_allow.txt). */
+/* LOST CODE (docs/LOST_CODE.md): the function that used this colour and vector is gone. Nothing shows what it did.
+ * WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x7688..0x76A8 in retail order (strip_allow.txt). */
 static void bg_cas_c_stripped_2(CasColor *c, CasVec *v) {
     CasColor white = {0xFF, 0xFF, 0xFF, 0xFF};
     CasVec a = {0.0f, 0.0f, 0.0f};

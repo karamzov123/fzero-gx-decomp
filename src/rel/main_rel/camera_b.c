@@ -1454,7 +1454,9 @@ typedef struct {
     s16 unk_50;
 } CamPreset;
 
-/* WARNING: compiler-diff device, not original code. Retail .rodata holds 0.02, 64.0f, 135.0 and then 24 zero
+/* LOST CODE (docs/LOST_CODE.md): the code that used these numbers and zero vectors is gone. Nothing shows what it
+ * did.
+ * WARNING: compiler-diff device, not original code. Retail .rodata holds 0.02, 64.0f, 135.0 and then 24 zero
  * bytes (two vector templates) between fn_1_A888's literals and fn_1_AFC8's 1.0, and no function of this file
  * reads them. The functions that used them were dead-stripped from the retail link (strip_allow.txt). These two
  * stubs only put the values back; what the originals did is unknown.

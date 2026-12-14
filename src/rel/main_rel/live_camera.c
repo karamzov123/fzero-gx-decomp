@@ -3478,7 +3478,8 @@ void fn_1_11544(LiveCam *cam) {
     lbl_8006DB30();
 }
 
-/* WARNING: compiler-diff device, not original code: retail .rodata 0x130..0x14F (17.0, -1.0, 0.4f, 0.4) is read by no function of
+/* LOST CODE (docs/LOST_CODE.md): the function that used these four numbers is gone. Nothing shows what it did.
+ * WARNING: compiler-diff device, not original code: retail .rodata 0x130..0x14F (17.0, -1.0, 0.4f, 0.4) is read by no function of
  * the TU: it belongs to code the link removed. This stub (stripped too) puts those literals at their retail offsets. */
 static void live_camera_layout_rodata_130(f64 *d, f32 *f) { d[0] = 17.0; d[1] = -1.0; *f = 0.4f; d[2] = 0.4; }
 
@@ -4182,6 +4183,7 @@ u32 fn_1_13018(void) {
     return OSIsThreadTerminated(lbl_1_bss_1810) == 0;
 }
 
-/* WARNING: compiler-diff device, not original code: retail .rodata 0x1C8 (0.03) is read by no function of the TU (removed code); this
+/* LOST CODE (docs/LOST_CODE.md): the code that used 0.03 is gone. Nothing shows what it did.
+ * WARNING: compiler-diff device, not original code: retail .rodata 0x1C8 (0.03) is read by no function of the TU (removed code); this
  * stripped stub puts it last. */
 static void live_camera_layout_rodata_1c8(f64 *d) { *d = 0.03; }
