@@ -1062,7 +1062,8 @@ typedef struct Link_10DDE4 {
 
 /* fn_1_10DDE4 */
 typedef struct RopeOwner_10DDE4 {
-    u8 pad_0[0x8C];
+    u8 pad_0[0x88];
+    s32 unk_88;
     s32 unk_8C;
 } RopeOwner_10DDE4;
 
@@ -4162,7 +4163,7 @@ void fn_1_1177C4(Rope_1177C4 *rope);
 void fn_1_117D5C(Rope_117D5C *rope);
 void fn_1_1185B4(Obj1185B4 *obj);
 void fn_1_1188CC(Rope_1188CC *rope);
-void fn_1_118D90(u32 arg0, f32 arg1);
+void fn_1_118D90(Rope_10DDE4 *rope);
 void fn_1_1192D0(Work_1192D0 *arg0);
 void fn_1_11A158(fn_1_10D2F0_Obj *obj);
 void fn_1_11A774(Work_11A774 *arg0);
@@ -11232,228 +11233,102 @@ void fn_1_1188CC(Rope_1188CC *rope) {
 
 /* end game/main_rel/accessory_types.h */
 
-void fn_1_118D90(u32 arg0, f32 arg1) {
-    f32 v8;
-    f32 v0;
-    u32 v1;
-    u32 v2;
-    u32 v3;
-    u32 v5;
-    u32 v7;
-    u32 v10;
-    u32 v11;
-    u32 v4;
-    u32 v12;
-    u32 v13;
-    u32 v14;
-    u32 v16;
-    u32 v19;
-    u32 v21;
-    u32 v23;
-    u32 v24;
-    s32 v25;
-    u32 v26;
-    u32 v27;
-    u32 v28;
-    u32 v29;
-    u32 v30;
-    u32 v31;
-    u32 v32;
-    u32 t9;
-    f32 t10;
-    f32 t11;
-    f32 t12;
-    v0 = arg1;
-    v1 = arg0;
-    if (arg0 != 0) {
-        fn_1_10846C((void *)((Obj10846C *)v1));
-        v7 = *(u32 *)(arg0 + 36);
-        v2 = 0;
-        v0 = -1.0f;
-        v5 = 0;
-        v8 = 0.0f;
-        v1 = 1;
-        while (v2 < *(u32 *)(arg0 + 24)) {
-            if ((*(u8 *)(v7) & 0x1) != 0) {
-                *(u8 *)((u8 *)v7 + 0) = v5;
-                *(f32 *)((u8 *)v7 + 64) = v0;
+void fn_1_118D90(Rope_10DDE4 *rope) {
+    u32 k;
+    u32 i;
+    u32 j;
+    RopeNode_10DDE4 *a;
+    RopeNode_10DDE4 *b;
+
+    if (rope != NULL) {
+        fn_1_10846C((void *)rope);
+
+        for (i = 0, a = rope->unk_24; i < rope->unk_18; i++, a++) {
+            if (a->unk_0 & 1) {
+                a->unk_0 = 0;
+                a->unk_40 = -1.0f;
             } else {
-                *(u8 *)((u8 *)v7 + 0) = v1;
-                *(f32 *)((u8 *)v7 + 64) = v8;
+                a->unk_0 = 1;
+                a->unk_40 = 0.0f;
             }
-            v2++;
-            v7 += 68;
         }
-        v2 = 0;
-        v10 = *(u32 *)(arg0 + 36);
-        v11 = v10;
-        while (v2 < *(u32 *)(arg0 + 24)) {
-            v3 = v2 * 68;
-            v4 = v2 + 1;
-            v12 = *(u32 *)(arg0 + 36) + v3 + 68;
-            v13 = v12;
-            while (v4 < *(u32 *)(arg0 + 24)) {
-                if (*(u8 *)v11 != 0 && *(u8 *)v13 == 0) {
-                    fn_1_128884((void *)v11, (void *)v13, 68);
+
+        for (i = 0, a = rope->unk_24; i < rope->unk_18; i++, a++) {
+            for (j = i + 1, b = &rope->unk_24[i] + 1; j < rope->unk_18; j++, b++) {
+                if (a->unk_0 != 0 && b->unk_0 == 0) {
+                    fn_1_128884((void *)a, (void *)b, sizeof(RopeNode_10DDE4));
                 }
-                v4++;
-                v13 += 68;
             }
-            v2++;
-            v11 += 68;
         }
-        v2 = 0;
-        v14 = *(u32 *)(arg0 + 36);
-        v11 = v14;
-        while (v2 < *(u32 *)(arg0 + 24)) {
-            v3 = v2 * 68;
-            v4 = v2 + 1;
-            v16 = *(u32 *)(arg0 + 36) + v3 + 68;
-            v13 = v16;
-            while (v4 < *(u32 *)(arg0 + 24)) {
-                if (*(u8 *)v11 == *(u8 *)v13 &&
-                    *(f32 *)((u8 *)v11 + 16) < *(f32 *)((u8 *)v13 + 16)) {
-                    fn_1_128884((void *)v11, (void *)v13, 68);
+
+        for (i = 0, a = rope->unk_24; i < rope->unk_18; i++, a++) {
+            for (j = i + 1, b = &rope->unk_24[i] + 1; j < rope->unk_18; j++, b++) {
+                if (a->unk_0 == b->unk_0 && a->unk_10.x < b->unk_10.x) {
+                    fn_1_128884((void *)a, (void *)b, sizeof(RopeNode_10DDE4));
                 }
-                v4++;
-                v13 += 68;
             }
-            v2++;
-            v11 += 68;
         }
-        v1 = *(u32 *)(arg0 + 12);
-        if (*(s32 *)(v1 + 136) == 41) {
-            v2 = 0;
-            v11 = *(u32 *)(arg0 + 36);
-            while (v2 < *(u32 *)(arg0 + 24)) {
-                v3 = v2 * 68;
-                v4 = v2 + 1;
-                v19 = *(u32 *)(arg0 + 36) + v3 + 68;
-                v13 = v19;
-                while (v4 < *(u32 *)(arg0 + 24)) {
-                    if (*(u8 *)v11 == 0 && *(u8 *)v13 == 0 &&
-                        *(f32 *)((u8 *)v11 + 20) < *(f32 *)((u8 *)v13 + 20)) {
-                        fn_1_128884((void *)v11, (void *)v13, 68);
-                    } else if (*(u8 *)v11 != 0 && *(u8 *)v13 != 0 &&
-                        *(f32 *)((u8 *)v11 + 16) < 0.025f &&
-                        *(f32 *)((u8 *)v13 + 16) < 0.025f &&
-                        *(f32 *)((u8 *)v11 + 20) < *(f32 *)((u8 *)v13 + 20)) {
-                        fn_1_128884((void *)v11, (void *)v13, 68);
-                    } else if (*(u8 *)v11 != 0 && *(u8 *)v13 != 0 &&
-                        *(f32 *)((u8 *)v11 + 16) > 0.025f &&
-                        *(f32 *)((u8 *)v13 + 16) > 0.025f &&
-                        *(f32 *)((u8 *)v11 + 20) < *(f32 *)((u8 *)v13 + 20)) {
-                        fn_1_128884((void *)v11, (void *)v13, 68);
+
+        if (rope->unk_C->unk_88 == 41) {
+            for (i = 0, a = rope->unk_24; i < rope->unk_18; i++, a++) {
+                for (j = i + 1, b = &rope->unk_24[i] + 1; j < rope->unk_18; j++, b++) {
+                    if (a->unk_0 == 0 && b->unk_0 == 0 && a->unk_10.y < b->unk_10.y) {
+                        fn_1_128884((void *)a, (void *)b, sizeof(RopeNode_10DDE4));
+                    } else if (a->unk_0 != 0 && b->unk_0 != 0 && a->unk_10.x < 0.025f && b->unk_10.x < 0.025f &&
+                               a->unk_10.y < b->unk_10.y) {
+                        fn_1_128884((void *)a, (void *)b, sizeof(RopeNode_10DDE4));
+                    } else if (a->unk_0 != 0 && b->unk_0 != 0 && a->unk_10.x > 0.025f && b->unk_10.x > 0.025f &&
+                               a->unk_10.y < b->unk_10.y) {
+                        fn_1_128884((void *)a, (void *)b, sizeof(RopeNode_10DDE4));
                     }
-                    v4++;
-                    v13 += 68;
                 }
-                v2++;
-                v11 += 68;
             }
         } else {
-            v2 = 0;
-            v11 = *(u32 *)(arg0 + 36);
-            while (v2 < *(u32 *)(arg0 + 24)) {
-                v3 = v2 * 68;
-                v4 = v2 + 1;
-                v21 = *(u32 *)(arg0 + 36) + v3 + 68;
-                v13 = v21;
-                while (v4 < *(u32 *)(arg0 + 24)) {
-                    if (*(u8 *)v11 == 0 && *(u8 *)v13 == 0 &&
-                        *(f32 *)((u8 *)v11 + 20) < *(f32 *)((u8 *)v13 + 20)) {
-                        fn_1_128884((void *)v11, (void *)v13, 68);
-                    } else if (*(u8 *)v11 != 0 && *(u8 *)v13 != 0 &&
-                        *(f32 *)((u8 *)v11 + 16) < 0.08f &&
-                        *(f32 *)((u8 *)v13 + 16) < 0.08f &&
-                        *(f32 *)((u8 *)v11 + 20) < *(f32 *)((u8 *)v13 + 20)) {
-                        fn_1_128884((void *)v11, (void *)v13, 68);
-                    } else if (*(u8 *)v11 != 0 && *(u8 *)v13 != 0 &&
-                        *(f32 *)((u8 *)v11 + 16) > 0.08f &&
-                        *(f32 *)((u8 *)v13 + 16) > 0.08f &&
-                        *(f32 *)((u8 *)v11 + 20) < *(f32 *)((u8 *)v13 + 20)) {
-                        fn_1_128884((void *)v11, (void *)v13, 68);
+            for (i = 0, a = rope->unk_24; i < rope->unk_18; i++, a++) {
+                for (j = i + 1, b = &rope->unk_24[i] + 1; j < rope->unk_18; j++, b++) {
+                    if (a->unk_0 == 0 && b->unk_0 == 0 && a->unk_10.y < b->unk_10.y) {
+                        fn_1_128884((void *)a, (void *)b, sizeof(RopeNode_10DDE4));
+                    } else if (a->unk_0 != 0 && b->unk_0 != 0 && a->unk_10.x < 0.08f && b->unk_10.x < 0.08f &&
+                               a->unk_10.y < b->unk_10.y) {
+                        fn_1_128884((void *)a, (void *)b, sizeof(RopeNode_10DDE4));
+                    } else if (a->unk_0 != 0 && b->unk_0 != 0 && a->unk_10.x > 0.08f && b->unk_10.x > 0.08f &&
+                               a->unk_10.y < b->unk_10.y) {
+                        fn_1_128884((void *)a, (void *)b, sizeof(RopeNode_10DDE4));
                     }
-                    v4++;
-                    v13 += 68;
                 }
-                v2++;
-                v11 += 68;
             }
         }
-        *(u32 *)((u8 *)arg0 + 28) = 20;
-        v1 = lbl_801A6410;
-        t9 = ((u32)fn_1_4630(v1, *(u32 *)(arg0 + 28) * 12, "accessory.c", 0x1c51));
-        *(u32 *)((u8 *)arg0 + 40) = t9;
-        {
-            /* WARNING: compiler-diff device, not original code: the three one-member structs. With
-             * plain locals 20 (val26), 13 (val25) and 9 (val24) rows differ, taken one at a time;
-             * with the loops written as array code 158 differ. */
-            struct { u32 value; } val26;
-            struct { u32 value; } val25;
-            struct { u32 value; } val24;
-#define v26 val26.value
-#define v25 val25.value
-#define v24 val24.value
-            u32 v23;
-            u32 v3;
-        v26 = 0;
-        v25 = 0;
-        v24 = 0;
-        v4 = 0;
-        v25 = v4;
-        v3 = 0;
-        v23 = *(u32 *)(arg0 + 36);
-        v26 = v23;
-        v24 = v23;
-        while (v4 < 4) {
-            v27 = v24 + 272;
-            *(u32 *)((u8 *)*(u32 *)((u8 *)arg0 + 40) + v25) = v26;
-            v28 = *(u32 *)(arg0 + 40);
-            *(u32 *)((u8 *)v28 + v25 + 4) = v27;
-            t10 = fn_1_1289BC((void *)((const Point1024C4 *)v26), (void *)((const Point1024C4 *)v27));
-            v29 = v24 + 340;
-            *(f32 *)((u8 *)*(u32 *)((u8 *)arg0 + 40) + v25 + 8) = t10;
-            v2 = (v3 + 1) * 12;
-            *(u32 *)((u8 *)*(u32 *)((u8 *)arg0 + 40) + v2) = v26;
-            v30 = *(u32 *)(arg0 + 40);
-            *(u32 *)((u8 *)v30 + v2 + 4) = v29;
-            t11 = fn_1_1289BC((void *)((const Point1024C4 *)v26), (void *)((const Point1024C4 *)v29));
-            v31 = v24 + 408;
-            *(f32 *)((u8 *)*(u32 *)((u8 *)arg0 + 40) + v2 + 8) = t11;
-            v2 = (v3 + 2) * 12;
-            *(u32 *)((u8 *)*(u32 *)((u8 *)arg0 + 40) + v2) = v26;
-            v32 = *(u32 *)(arg0 + 40);
-            *(u32 *)((u8 *)v32 + v2 + 4) = v31;
-            t12 = fn_1_1289BC((void *)((const Point1024C4 *)v26), (void *)((const Point1024C4 *)v31));
-            v4++;
-            *(f32 *)((u8 *)*(u32 *)((u8 *)arg0 + 40) + v2 + 8) = t12;
-            v25 += 36;
-            v3 += 3;
-            v26 += 68;
-            v24 += 136;
+
+        rope->unk_1C = 20;
+        rope->unk_28 = fn_1_4630(lbl_801A6410, rope->unk_1C * sizeof(Link_10DDE4), "accessory.c", 0x1C51);
+
+        b = rope->unk_24;
+        for (i = 0, k = 0; i < 4; i++) {
+            a = &b[i];
+            rope->unk_28[k].unk_0 = a;
+            rope->unk_28[k].unk_4 = &b[i * 2] + 4;
+            rope->unk_28[k].unk_8 = fn_1_1289BC((void *)a, (void *)(&b[i * 2] + 4));
+            k++;
+            rope->unk_28[k].unk_0 = a;
+            rope->unk_28[k].unk_4 = &b[i * 2] + 5;
+            rope->unk_28[k].unk_8 = fn_1_1289BC((void *)a, (void *)(&b[i * 2] + 5));
+            k++;
+            rope->unk_28[k].unk_0 = a;
+            rope->unk_28[k].unk_4 = &b[i * 2] + 6;
+            rope->unk_28[k].unk_8 = fn_1_1289BC((void *)a, (void *)(&b[i * 2] + 6));
+            k++;
         }
-        v4 = 4;
-        while (v4 < 12) {
-            v26 = v23 + v4 * 68;
-            v25 = v3 * 12;
-            v27 = v26 + 68;
-            *(u32 *)((u8 *)*(u32 *)((u8 *)arg0 + 40) + v25) = v26;
-            v28 = *(u32 *)(arg0 + 40);
-            *(u32 *)((u8 *)v28 + v25 + 4) = v27;
-            t10 = fn_1_1289BC((void *)((const Point1024C4 *)v26), (void *)((const Point1024C4 *)v27));
-            v4++;
-            *(f32 *)((u8 *)*(u32 *)((u8 *)arg0 + 40) + v25 + 8) = t10;
-            v3++;
-        }
+        for (i = 4; i < 12; i++) {
+            a = &b[i];
+            rope->unk_28[k].unk_0 = a;
+            rope->unk_28[k].unk_4 = a + 1;
+            rope->unk_28[k].unk_8 = fn_1_1289BC((void *)a, (void *)(a + 1));
+            k++;
         }
     }
 }
 #undef GAME_MAIN_REL_ACCESSORY_TYPES_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
-#undef v26
-#undef v25
-#undef v24
 
 /* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
