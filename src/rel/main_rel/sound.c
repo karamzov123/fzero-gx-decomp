@@ -2829,20 +2829,6 @@ void fn_1_A2210(u8 cue)
     lbl_1_bss_6F23C = flags | 0x20;
 }
 
-/* begin game/main_rel/sound_types.h (deltawave784/fzgx, CC0) */
-#ifndef GAME_MAIN_REL_SOUND_TYPES_H
-#define GAME_MAIN_REL_SOUND_TYPES_H
-
-// Types (and the externs that name them) of sound.c, hoisted out of its prologue so that
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-/* sofdec/adxt.h: inlined above */
-
-
-
-#endif  // GAME_MAIN_REL_SOUND_TYPES_H
-
-/* end game/main_rel/sound_types.h */
 
 
 typedef struct {

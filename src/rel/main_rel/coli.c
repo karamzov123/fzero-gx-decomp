@@ -5076,16 +5076,6 @@ f32 fn_1_16E68(Vec3 *pos, s32 idx, s32 sub) {
 /* fzgx:end fn_1_16E68 */
 
 /* fzgx:begin fn_1_17098 */
-/* begin game/main_rel/stcoli_types.h (deltawave784/fzgx, CC0) */
-
-#define GAME_MAIN_REL_STCOLI_TYPES_H
-
-// Types (and the externs that name them) of stcoli.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-
-/* end game/main_rel/stcoli_types.h */
 
 /* FILE-SCOPE */ typedef void (*ColiDispatch)(void *, u32, u32, struct Sig_fn_1_18B40_fn_1_18B40_Obj *, f32, struct Sig_fn_1_18B40_fn_1_18B40_Vec *, ColiContext *, void *, s32);
 
@@ -9566,15 +9556,6 @@ void fn_1_21CFC(void *entity, Vec3 *scale, f32 t) {
 /* fzgx:end fn_1_21CFC */
 
 /* fzgx:begin fn_1_21F18 */
-/* begin game/main_rel/car_test_types.h (deltawave784/fzgx, CC0) */
-
-#define GAME_MAIN_REL_CAR_TEST_TYPES_H
-
-// Types (and the externs that name them) of car_test.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-/* end game/main_rel/car_test_types.h */
 
 #include "dolphin/GXVert.h"
 
@@ -9640,15 +9621,6 @@ void fn_1_21F18(StcoliDrawEntity *entity, f32 *scale, f32 time) {
 /* fzgx:end fn_1_21F18 */
 
 /* fzgx:begin fn_1_2221C */
-/* begin game/main_rel/car_test_types.h (fork-deltawave784/windows-and-types@215f1cd8) */
-
-#define GAME_MAIN_REL_CAR_TEST_TYPES_H
-
-// Types (and the externs that name them) of car_test.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-/* end game/main_rel/car_test_types.h */
 
 #include "dolphin/GXVert.h"
 

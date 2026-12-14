@@ -1505,46 +1505,6 @@ void fn_1_A8528(void *arg0, void *arg1) {
     lbl_8006DB30();
 }
 
-/* begin game/main_rel/driver_types.h (deltawave784/fzgx, CC0) */
-#ifndef GAME_MAIN_REL_DRIVER_TYPES_H
-#define GAME_MAIN_REL_DRIVER_TYPES_H
-
-// Types (and the externs that name them) of driver.c, hoisted out of its prologue so that
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-
-
-
-
-
-
-
-
-/* begin game/main_rel/shared_types.h (deltawave784/fzgx, CC0) */
-#ifndef GAME_MAIN_REL_SHARED_TYPES_H
-#define GAME_MAIN_REL_SHARED_TYPES_H
-
-// Types that two or more main_rel TU type headers defined identically; one definition here so
-// the TU headers can be included together. Hand-owned (librarian).
-
-
-
-
-
-
-
-#endif  // GAME_MAIN_REL_SHARED_TYPES_H
-
-/* end game/main_rel/shared_types.h */
-
-
-
-
-
-
-#endif  // GAME_MAIN_REL_DRIVER_TYPES_H
-
-/* end game/main_rel/driver_types.h */
 
 extern void (*lbl_1_bss_7168C)(void);
 extern void (*lbl_1_bss_7167C)(void);
@@ -1601,46 +1561,6 @@ void fn_1_A861C(FnA861CCamera *cam, FnA861CVehicle *veh)
     lbl_8006DB74(cam->unk_15c);
 }
 
-/* begin game/main_rel/driver_types.h (deltawave784/fzgx, CC0) */
-#ifndef GAME_MAIN_REL_DRIVER_TYPES_H
-#define GAME_MAIN_REL_DRIVER_TYPES_H
-
-// Types (and the externs that name them) of driver.c, hoisted out of its prologue so that
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-
-
-
-
-
-
-
-
-/* begin game/main_rel/shared_types.h (deltawave784/fzgx, CC0) */
-#ifndef GAME_MAIN_REL_SHARED_TYPES_H
-#define GAME_MAIN_REL_SHARED_TYPES_H
-
-// Types that two or more main_rel TU type headers defined identically; one definition here so
-// the TU headers can be included together. Hand-owned (librarian).
-
-
-
-
-
-
-
-#endif  // GAME_MAIN_REL_SHARED_TYPES_H
-
-/* end game/main_rel/shared_types.h */
-
-
-
-
-
-
-#endif  // GAME_MAIN_REL_DRIVER_TYPES_H
-
-/* end game/main_rel/driver_types.h */
 
 extern void (*lbl_1_bss_7168C)(void);
 extern void (*lbl_1_bss_7167C)(void);

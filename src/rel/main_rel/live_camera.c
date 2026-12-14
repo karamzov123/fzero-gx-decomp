@@ -4036,27 +4036,6 @@ u32 *fn_1_1289C(u32 *raw_args) {
     return &size;
 }
 
-/* begin game/main_rel/live_camera_types.h (deltawave784/fzgx, CC0) */
-#ifndef GAME_MAIN_REL_LIVE_CAMERA_TYPES_H
-#define GAME_MAIN_REL_LIVE_CAMERA_TYPES_H
-
-// Types (and the externs that name them) of live_camera.c, hoisted out of its prologue so that
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-/* begin game/main_rel/adxt_stop_types.h (deltawave784/fzgx, CC0) */
-#ifndef GAME_MAIN_REL_ADXT_STOP_TYPES_H
-#define GAME_MAIN_REL_ADXT_STOP_TYPES_H
-
-// The ADXT handle layout recovered from ADXT_Stop's accesses (signature types), shared by game.c and
-// live_camera.c, which carried identical copies. Hand-owned (librarian).
-
-#endif  // GAME_MAIN_REL_ADXT_STOP_TYPES_H
-
-/* end game/main_rel/adxt_stop_types.h */
-
-#endif  // GAME_MAIN_REL_LIVE_CAMERA_TYPES_H
-
-/* end game/main_rel/live_camera_types.h */
 
 // Loads an LZSS-compressed file (Okumura layout: N = 4096 ring window, F = 18,
 // start position N - F): an 8-byte header (compressed size, decompressed size)

@@ -143,19 +143,6 @@ s32 fn_1_9F9A4(u32 arg0) {
 /* fzgx:end fn_1_9F9A4 */
 
 /* fzgx:begin fn_1_9FA18 */
-/* begin game/main_rel/ptclput_types.h (deltawave784/fzgx, CC0) */
-#ifndef GAME_MAIN_REL_PTCLPUT_TYPES_H
-#define GAME_MAIN_REL_PTCLPUT_TYPES_H
-
-// Types (and the externs that name them) of ptclput.c, hoisted out of its prologue so that
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-
-
-
-#endif  // GAME_MAIN_REL_PTCLPUT_TYPES_H
-
-/* end game/main_rel/ptclput_types.h */
 
 typedef struct {
     u32 unk_0;

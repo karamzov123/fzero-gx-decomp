@@ -429,19 +429,6 @@ void fn_1_101AE8(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     }
 }
 
-/* begin game/main_rel/cloth_types.h (fork-deltawave784/windows-and-types@8c8d7cc3) */
-#ifndef GAME_MAIN_REL_CLOTH_TYPES_H
-#define GAME_MAIN_REL_CLOTH_TYPES_H
-
-// Types (and the externs that name them) of cloth.c, hoisted out of its prologue so that
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-
-
-
-#endif  // GAME_MAIN_REL_CLOTH_TYPES_H
-
-/* end game/main_rel/cloth_types.h */
 
 
 

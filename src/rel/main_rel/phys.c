@@ -397,17 +397,6 @@ static void phys_draw_color(u32 first) {
 }
 
 
-/* begin game/main_rel/bg_for_types.h (deltawave784/fzgx, CC0) */
-#ifndef GAME_MAIN_REL_BG_FOR_TYPES_H
-#define GAME_MAIN_REL_BG_FOR_TYPES_H
-
-// Types (and the externs that name them) of bg_for.c, hoisted out of its prologue so that
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-
-#endif  // GAME_MAIN_REL_BG_FOR_TYPES_H
-
-/* end game/main_rel/bg_for_types.h */
 
 
 typedef struct DCFA4Mtx { f32 m[3][4]; } DCFA4Mtx;

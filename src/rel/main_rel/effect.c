@@ -5954,27 +5954,7 @@ void fn_1_5D91C(Fn5D91CObj *obj) {
 /* fzgx:end fn_1_5D91C */
 
 /* fzgx:begin fn_1_5DFA4 */
-/* begin game/main_rel/camera_types.h (deltawave784/fzgx, CC0) */
 
-#define GAME_MAIN_REL_CAMERA_TYPES_H
-
-// Types (and the externs that name them) of camera.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-
-
-/* end game/main_rel/camera_types.h */
-
-/* begin game/main_rel/car_test_types.h (deltawave784/fzgx, CC0) */
-
-#define GAME_MAIN_REL_CAR_TEST_TYPES_H
-
-// Types (and the externs that name them) of car_test.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-/* end game/main_rel/car_test_types.h */
 
 /* game/vec3.h: inlined above */
 
@@ -6423,15 +6403,6 @@ void fn_1_5F5C8(struct fn_1_5F5C8_Arg0 *arg0) {
 /* fzgx:end fn_1_5F5C8 */
 
 /* fzgx:begin fn_1_5F654 */
-/* begin game/main_rel/car_test_types.h (deltawave784/fzgx, CC0) */
-
-#define GAME_MAIN_REL_CAR_TEST_TYPES_H
-
-// Types (and the externs that name them) of car_test.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-/* end game/main_rel/car_test_types.h */
 
 /* Sets the translation column of the locked-cache matrix A. */
 
@@ -7523,15 +7494,6 @@ int fn_1_61E60(Fn1_61E60Object *object) {
 /* fzgx:end fn_1_61E60 */
 
 /* fzgx:begin fn_1_61EF4 */
-/* begin game/main_rel/effect_types.h (deltawave784/fzgx@13b0aeca (CC0)) */
-
-#define GAME_MAIN_REL_EFFECT_TYPES_H
-
-// Types (and the externs that name them) of effect.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-/* end game/main_rel/effect_types.h */
 
 /* begin game/main_rel/car_test_types.h (deltawave784/fzgx@13b0aeca (CC0)) */
 
@@ -8066,21 +8028,6 @@ void fn_1_63518(Effect_63518_63518 *effect) {
 /* fzgx:end fn_1_63518 */
 
 /* fzgx:begin fn_1_635BC */
-/* begin game/main_rel/car_types.h (deltawave784/fzgx, CC0) */
-
-#define GAME_MAIN_REL_CAR_TYPES_H
-
-// Types (and the externs that name them) of car.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-
-
-/* game/vec3.h: inlined above */
-
-/* retail takes (obj, idx, mask, mask2) (fn_1_8F198 passes all four); non-prototype until fn_1_8F45C passes its own four through */
-
-/* end game/main_rel/car_types.h */
 
 /* begin game/main_rel/car_test_types.h (deltawave784/fzgx, CC0) */
 

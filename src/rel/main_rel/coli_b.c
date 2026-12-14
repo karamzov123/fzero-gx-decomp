@@ -4799,17 +4799,6 @@ void fn_1_23640(Sig_fn_1_23640_Fn_1_23640 *self, int value) {
 
 /* fzgx:begin fn_1_236CC */
 #include "mathutil_lc.h"
-/* begin game/main_rel/stcoli_types.h (deltawave784/fzgx, CC0) */
-
-#define GAME_MAIN_REL_STCOLI_TYPES_H
-
-// Types (and the externs that name them) of stcoli.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-
-
-/* end game/main_rel/stcoli_types.h */
 
 /* game/vec3.h: inlined above */
 
@@ -7283,17 +7272,6 @@ void fn_1_290E8(Racer290E8 *p)
 /* fzgx:end fn_1_290E8 */
 
 /* fzgx:begin fn_1_294D0 */
-/* begin game/main_rel/stcoli_types.h (deltawave784/fzgx, CC0) */
-
-#define GAME_MAIN_REL_STCOLI_TYPES_H
-
-// Types (and the externs that name them) of stcoli.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-
-
-/* end game/main_rel/stcoli_types.h */
 
 /* Shared literal pool primer: retail's TU pool (lbl_1_rodata_840) in address order. */
 
@@ -8350,17 +8328,6 @@ void fn_1_2BBD0(Fn_1_2BBD0 *self, Fn_1_2BBD0Arg *other, f32 threshold) {
 /* Unknown retail object: .rodata BAC, 9990.0f and -10.0f, no retail reader */
 const f32 stcoli_unknown_BAC[2] = {9990.0f, -10.0f};
 
-/* begin game/main_rel/camera_types.h (deltawave784/fzgx, CC0) */
-
-#define GAME_MAIN_REL_CAMERA_TYPES_H
-
-// Types (and the externs that name them) of camera.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-
-
-/* end game/main_rel/camera_types.h */
 
 static inline int fn_1_2BD30_nonfinite(f32 x) {
     return (*(u32 *)&x & 0x7F800000) == 0x7F800000;
@@ -8430,17 +8397,6 @@ f32 fn_1_2BD30(StcoliObj2BD30 *obj, StcoliOut2BD30 *out, Vec3 *src) {
 
 /* fzgx:begin fn_1_2BF8C */
 #include "mathutil_lc.h"
-/* begin game/main_rel/camera_types.h (deltawave784/fzgx, CC0) */
-
-#define GAME_MAIN_REL_CAMERA_TYPES_H
-
-// Types (and the externs that name them) of camera.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-
-
-/* end game/main_rel/camera_types.h */
 
 typedef struct Fn_1_2BF8C_Machine {
     u32 flags;
