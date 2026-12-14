@@ -7323,6 +7323,12 @@ void fn_1_10D7D4(Work_10D7D4 *arg0) {
 #undef delta
 
 /* VIEWS */
+/* REVIEW NOTE: this helper is inferred. fn_1_10E3B4 and fn_1_1137E4 make the same choice in place; here
+ * the count takes the register of a returned value. */
+static inline s32 rope_columns(Rope_10DDE4 *rope) {
+    return rope->unk_C->unk_8C == 2 ? 7 : 13;
+}
+
 void fn_1_10DDE4(Rope_10DDE4 *rope) {
     u32 i;
     u32 m;
@@ -7336,17 +7342,12 @@ void fn_1_10DDE4(Rope_10DDE4 *rope) {
     RopeNode_10DDE4 *q;
     u32 k;
     u32 rows;
-    /* WARNING: compiler-diff device, not original code: the one-member struct. With a plain s32
-     * 104 rows differ, or 54 with it declared first (registers). */
-    struct { s32 value; } cols;
+    s32 cols;
 
     if (rope == NULL) {
         return;
     }
-    cols.value = 13;
-    if (rope->unk_C->unk_8C == 2) {
-        cols.value = 7;
-    }
+    cols = rope_columns(rope);
     fn_1_10846C((void *)rope);
 
     for (i = 0, n = rope->unk_24; i < rope->unk_18; i++, n++) {
@@ -7375,8 +7376,8 @@ void fn_1_10DDE4(Rope_10DDE4 *rope) {
         }
     }
 
-    for (i = 0, a = &rope->unk_24[3]; i < cols.value; i++, a++) {
-        for (j = i + 1, b = a + 1; j < cols.value; j++, b++) {
+    for (i = 0, a = &rope->unk_24[3]; i < cols; i++, a++) {
+        for (j = i + 1, b = a + 1; j < cols; j++, b++) {
             if (a->unk_10.z > b->unk_10.z) {
                 fn_1_128884((void *)a, (void *)b, sizeof(RopeNode_10DDE4));
             }
@@ -7392,50 +7393,50 @@ void fn_1_10DDE4(Rope_10DDE4 *rope) {
     }
     p++;
 
-    rows = (rope->unk_18 - (p - rope->unk_24)) / cols.value;
+    rows = (rope->unk_18 - (p - rope->unk_24)) / cols;
     for (j = 0; j < rows; j++) {
-        for (c = 0; c < cols.value; c++) {
+        for (c = 0; c < cols; c++) {
             p[c].unk_40 = -(f32)(j + 1) / (rows + 1);
         }
-        for (c = 0, n = p; c < cols.value; c++, n++) {
-            for (m = c + 1, q = n + 1; m < cols.value; m++, q++) {
+        for (c = 0, n = p; c < cols; c++, n++) {
+            for (m = c + 1, q = n + 1; m < cols; m++, q++) {
                 if (n->unk_10.z > q->unk_10.z) {
                     fn_1_128884((void *)n, (void *)q, sizeof(RopeNode_10DDE4));
                 }
             }
         }
-        p += cols.value;
+        p += cols;
     }
 
-    rows = (rope->unk_18 - 3) / cols.value;
-    rope->unk_1C = rows * (cols.value - 1) + (rows - 1) * cols.value + (cols.value - 1) * 2;
+    rows = (rope->unk_18 - 3) / cols;
+    rope->unk_1C = rows * (cols - 1) + (rows - 1) * cols + (cols - 1) * 2;
     rope->unk_28 = fn_1_4630(lbl_801A6410, rope->unk_1C * sizeof(Link_10DDE4), "accessory.c", 0xF31);
 
-    last = (u32)cols.value - 1;
+    last = (u32)cols - 1;
     for (i = 0, k = 0, a = &rope->unk_24[3]; i < last; i++, a++) {
         rope->unk_28[k].unk_0 = a;
-        rope->unk_28[k].unk_4 = a + cols.value + 1;
+        rope->unk_28[k].unk_4 = a + cols + 1;
         rope->unk_28[k].unk_8 = fn_1_1289BC((void *)rope->unk_28[k].unk_0, (void *)rope->unk_28[k].unk_4);
         k++;
     }
     for (i = 0, a = &rope->unk_24[3]; i < last; i++, a++) {
         rope->unk_28[k].unk_0 = a + 1;
-        rope->unk_28[k].unk_4 = a + cols.value;
+        rope->unk_28[k].unk_4 = a + cols;
         rope->unk_28[k].unk_8 = fn_1_1289BC((void *)rope->unk_28[k].unk_0, (void *)rope->unk_28[k].unk_4);
         k++;
     }
     for (i = 3, a = &rope->unk_24[3]; i < rope->unk_18 - 1; i++, a++) {
-        if ((i - 2) % cols.value != 0) {
+        if ((i - 2) % cols != 0) {
             rope->unk_28[k].unk_0 = a;
             rope->unk_28[k].unk_4 = a + 1;
             rope->unk_28[k].unk_8 = fn_1_1289BC((void *)a, (void *)(a + 1));
             k++;
         }
     }
-    for (i = 3, a = &rope->unk_24[3]; i < rope->unk_18 - cols.value; i++, a++) {
+    for (i = 3, a = &rope->unk_24[3]; i < rope->unk_18 - cols; i++, a++) {
         rope->unk_28[k].unk_0 = a;
-        rope->unk_28[k].unk_4 = a + (u32)cols.value;
-        rope->unk_28[k].unk_8 = fn_1_1289BC((void *)a, (void *)(a + (u32)cols.value));
+        rope->unk_28[k].unk_4 = a + (u32)cols;
+        rope->unk_28[k].unk_8 = fn_1_1289BC((void *)a, (void *)(a + (u32)cols));
         k++;
     }
 }
