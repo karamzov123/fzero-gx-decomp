@@ -461,26 +461,31 @@ void fn_12_847C(void *obj, u32 arg1, s32 *arg2, u8 *arg3, s32 *arg4) {
 }
 
 
-void fn_12_86B8(void *arg0) {
-    u32 temp_r3;
-    s32 sp8;
-    void *temp_r31;
-    void *temp_r30;
-    u32 field_118;
-    void * lab_t2;
-    void * lab_t2_;
+typedef struct fn_12_86B8_MovieModule {
+    u8 _pad0[0x110];
+    MovieDecodeContext decode;
+    u8 _pad120[0x114];
+    struct fn_12_7E58_c_u0 references[2];
+    u32 field_254;
+    u8 _pad258[0x68];
+    s32 forward_vector[9];
+    s32 backward_vector[9];
+    u8 _pad308[0xc];
+    s32 field_314;
+} fn_12_86B8_MovieModule;
 
-    temp_r31 = (void *)((u8 *)(arg0) + 0x234);
-    temp_r30 = (void *)((u8 *)(arg0) + 0x110);
-    lab_t2 = (void *)(&sp8);
-    lab_t2_ = lab_t2;
-    fn_12_847C((void *)(arg0), (u32)(*(u32 *)((u8 *)(arg0) + 280)), (s32 *)(void *)(lab_t2_), (u8 *)((void *)(temp_r31)), (s32 *)((void *)((u8 *)(arg0) + 0x2C0)));
-    lab_t2 = (void *)(&sp8);
-    lab_t2_ = lab_t2;
-    fn_12_847C((void *)(arg0), (u32)(*(u32 *)((u8 *)(temp_r30) + 12)), (s32 *)(void *)(lab_t2_), (u8 *)((void *)((u8 *)(temp_r31) + 0x10)), (s32 *)((void *)((u8 *)(arg0) + 0x2E4)));
-    temp_r3 = *(u32 *)((u8 *)(arg0) + 596);
-    (*(u32 *)((u8 *)(arg0) + 596)) = (u32) (temp_r3 + 0x180);
-    fn_12_80BC( (f64 *)((u32)(temp_r3)), (MovieDecodeContext *)((void *)(temp_r30)), (u32)(*(u32 *)((u8 *)(arg0) + 788)));
+void fn_12_86B8(fn_12_86B8_MovieModule *module) {
+    struct fn_12_7E58_b block;
+    struct fn_12_7E58_c_u0 *references = module->references;
+    MovieDecodeContext *context = &module->decode;
+
+    fn_12_847C(module, (u32)context->data, (s32 *)&block, (u8 *)&references[0], module->forward_vector);
+    fn_12_847C(module, (u32)context->ref, (s32 *)&block, (u8 *)&references[1], module->backward_vector);
+    {
+        u32 value = module->field_254;
+        module->field_254 = value + 0x180;
+        fn_12_80BC((f64 *)value, context, module->field_314);
+    }
 }
 
 /* --- rel/movie_module/fn_12_873C.c --- */
