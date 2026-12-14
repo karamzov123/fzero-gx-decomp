@@ -297,6 +297,7 @@ void fn_1_14A00C(void) {
 /* fzgx:begin fn_1_14A028 noprologue */
 #include "types.h"
 #include "version.h"
+#include "rel/main_rel/globals.h"
 
 extern u8 lbl_1_bss_38200;
 extern u16 lbl_1_bss_50EC[10];
@@ -313,13 +314,6 @@ extern Ent lbl_1_data_42B94[];
 
 typedef struct {
     u32 unk_0;
-    u8 pad_4[4];
-    u8 unk_8;
-} Obj3C30;
-extern Obj3C30 lbl_1_bss_3C30;
-
-typedef struct {
-    u32 unk_0;
 #if VERSION == VERSION_PAL
     void *name_tables[4]; /* full-width and ASCII letters of the language, upper and lower case */
 #endif
@@ -330,14 +324,14 @@ typedef struct {
     u8 pad_D[3];
     u32 unk_10;
     u8 unk_14;
+    f32 unk_18;
+    f32 unk_1c;
+    u32 unk_20;
+    u32 unk_24;
+    u32 unk_28;
+    u32 unk_2c;
 } Obj518;
 extern Obj518 lbl_1_bss_8E518;
-
-typedef struct {
-    u8 pad_0[8];
-    u16 unk_8;
-} Obj9F8;
-extern Obj9F8 lbl_1_bss_9F8;
 
 extern void fn_1_14A1AC(u8);
 
@@ -347,8 +341,8 @@ void fn_1_14A028(void) {
     int flag = 1;
     u8 tmp_ra2;
 
-    if ((lbl_1_bss_3C30.unk_0 & 0x8) == 0 && (((((0x1000 & lbl_1_bss_3C30.unk_0))) != ((0))))) {
-        if ((((lbl_1_bss_38200) != ((0))))) {
+    if ((lbl_1_bss_3C30.unk_0 & 0x8) == 0 && (lbl_1_bss_3C30.unk_0 & 0x1000) != 0) {
+        if (lbl_1_bss_38200 != 0) {
             flag = 0;
         } else {
             int n = lbl_1_bss_3C30.unk_8;
@@ -366,8 +360,8 @@ void fn_1_14A028(void) {
 
         tmp_ra2 = s->unk_C;
 
-        if ((((tmp_ra2) != s->unk_5))) {
-            if ((((tmp_ra2) != ((0xFF))))) {
+        if (tmp_ra2 != s->unk_5) {
+            if (tmp_ra2 != 0xFF) {
                 lbl_1_data_42B94[tmp_ra2].unk_8();
             }
 
@@ -380,9 +374,9 @@ void fn_1_14A028(void) {
 
         fn_1_14A1AC(s->unk_5);
 
-        if ((((flag) != ((0))))) {
+        if (flag) {
             lbl_1_data_42B94[s->unk_5].unk_4();
-            if (((0) != (((lbl_1_bss_9F8.unk_8 >> 4) & 1)))) {
+            if ((lbl_1_bss_9F8[0].pressed.buttons >> 4) & 1) {
                 s->unk_14 ^= 1;
             }
         }
@@ -391,21 +385,7 @@ void fn_1_14A028(void) {
 /* fzgx:end fn_1_14A028 */
 
 /* fzgx:begin fn_1_14A17C noprologue */
-#include "types.h"
-#include "version.h"
-
-typedef struct {
-    u8 pad_0[VERSION_SELECT(0x18, 0x28, 0x18)]; /* PAL: 16 bytes of language tables at 4 */
-    f32 unk_18;
-    f32 unk_1c;
-    u32 unk_20;
-    u32 unk_24;
-    u32 unk_28;
-    u32 unk_2c;
-} fn_1_14A17C_Obj_1_bss_8E518;
-
 extern const f32 lbl_1_rodata_99A4;
-extern fn_1_14A17C_Obj_1_bss_8E518 lbl_1_bss_8E518;
 
 // Reset the static display state to its initial values.
 void fn_1_14A17C(void) {
@@ -418,13 +398,8 @@ void fn_1_14A17C(void) {
 }
 /* fzgx:end fn_1_14A17C */
 
-/* fzgx:begin fn_1_14A1AC */
-typedef struct {
-    u8 pad_0[0x8];
-    u8 unk_8;
-    u8 unk_9;
-} fn_1_14A1AC_Obj_1_bss_3C30;
-
+/* fzgx:begin fn_1_14A1AC noprologue */
+extern u8 lbl_1_bss_8E548;
 
 void fn_1_14A1AC(u8 arg) {
     if (lbl_1_bss_960 == 1) {
@@ -438,41 +413,42 @@ void fn_1_14A1AC(u8 arg) {
         lbl_1_bss_8E548 = 4;
         return;
     case 3:
-        lbl_1_bss_8E548 = ((fn_1_14A1AC_Obj_1_bss_3C30 *)&lbl_1_bss_3C30)->unk_9 < 6 ? ((fn_1_14A1AC_Obj_1_bss_3C30 *)&lbl_1_bss_3C30)->unk_9 : 6;
+        lbl_1_bss_8E548 = lbl_1_bss_3C30.unk_9 < 6 ? lbl_1_bss_3C30.unk_9 : 6;
         return;
     case 4:
-        lbl_1_bss_8E548 = ((fn_1_14A1AC_Obj_1_bss_3C30 *)&lbl_1_bss_3C30)->unk_8 < 6 ? ((fn_1_14A1AC_Obj_1_bss_3C30 *)&lbl_1_bss_3C30)->unk_8 : 6;
+        lbl_1_bss_8E548 = lbl_1_bss_3C30.unk_8 < 6 ? lbl_1_bss_3C30.unk_8 : 6;
         return;
     default:
-        lbl_1_bss_8E548 = ((fn_1_14A1AC_Obj_1_bss_3C30 *)&lbl_1_bss_3C30)->unk_9 < 6 ? ((fn_1_14A1AC_Obj_1_bss_3C30 *)&lbl_1_bss_3C30)->unk_9 : 6;
+        lbl_1_bss_8E548 = lbl_1_bss_3C30.unk_9 < 6 ? lbl_1_bss_3C30.unk_9 : 6;
         return;
     }
 }
 /* fzgx:end fn_1_14A1AC */
 
-/* fzgx:begin fn_1_14A278 */
+/* fzgx:begin fn_1_14A278 noprologue */
 // fn_1_14A278: empty in retail (single blr).
 void fn_1_14A278(void) {
 }
 /* fzgx:end fn_1_14A278 */
 
-/* fzgx:begin fn_1_14A27C */
+/* fzgx:begin fn_1_14A27C noprologue */
 // fn_1_14A27C: empty in retail (single blr).
 void fn_1_14A27C(void) {
 }
 /* fzgx:end fn_1_14A27C */
 
-/* fzgx:begin fn_1_14A280 */
+/* fzgx:begin fn_1_14A280 noprologue */
 // fn_1_14A280: empty in retail (single blr).
 void fn_1_14A280(void) {
 }
 /* fzgx:end fn_1_14A280 */
 
-/* fzgx:begin fn_1_14A284 */
+/* fzgx:begin fn_1_14A284 noprologue */
 extern void *fn_1_5910(void);
 extern s32 fn_1_149FB4(void *obj);
 extern int fn_1_3F864(void);
 extern void fn_1_A52B0(u8 value);
+extern void fn_1_A2D84(u32 arg0);
 
 void fn_1_14A284(void) {
     void *obj;

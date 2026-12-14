@@ -186,9 +186,6 @@ rel/main_rel/sel_static_disp.c:
 rel/main_rel/data/lbl_1_rodata_9828.c:
 	.rodata     start:0x00009828 end:0x000099D8 align:8
 
-rel/main_rel/sel_static_disp_c/fn_1_14A17C.c:
-	.text       start:0x0014A17C end:0x0014A1AC
-
 rel/main_rel/sel_static_disp_c/fn_1_14A9CC.c:
 	.text       start:0x0014A9CC end:0x0014AE94 align:4
 
@@ -267,12 +264,6 @@ rel/main_rel/accessory_b.c:
 	.rodata     start:0x00008068 end:0x00008160 align:8
 	.data       start:0x000405C8 end:0x00040600 align:8
 	.bss        start:0x00089760 end:0x000897A0 align:32
-
-rel/main_rel/sel_static_disp_c/fn_1_14A284.c:
-	.text       start:0x0014A284 end:0x0014A328 align:4
-
-rel/main_rel/sel_static_disp_c/fn_1_14A1AC.c:
-	.text       start:0x0014A1AC end:0x0014A284 align:4
 
 rel/main_rel/shadowmap.c:
 	.text       start:0x0005672C end:0x00057714 align:4
@@ -364,10 +355,7 @@ rel/main_rel/bg_aur.c:
 	.data       start:0x000463C8 end:0x00046408 align:8
 
 rel/main_rel/sel_static_disp_c/fn_1_14A00C.c:
-	.text       start:0x0014A00C end:0x0014A028 align:4
-
-rel/main_rel/sel_static_disp_c/fn_1_14A028.c:
-	.text       start:0x0014A028 end:0x0014A17C align:4
+	.text       start:0x0014A00C end:0x0014A328 align:4
 
 rel/main_rel/bg_win.c:
 	.text       start:0x0015B70C end:0x0015BB34 align:4
