@@ -192,6 +192,7 @@ extern int fn_1_12E468(struct fn_1_12E468_Arg0 *, void *);
 extern u8 fn_1_F8CF0(s32 shift);
 
 /* MWCC lays out these .bss objects in reverse definition order. */
+u8 lbl_1_bss_8CA28[0x18];
 u16 lbl_1_bss_8CA26;
 u8 lbl_1_bss_8CA24;
 u16 lbl_1_bss_8CA22;

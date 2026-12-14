@@ -1897,3 +1897,7 @@ void fn_1_C6F80(u8 value) {
     lbl_1_bss_7AC90 = value;
 }
 
+u8 lbl_1_data_3D288[8] __attribute__((aligned(8))) = {
+    0x09U, 0x0AU, 0x0BU, 0x0CU, 0x0DU, 0x00U, 0x00U, 0x00U
+};
+

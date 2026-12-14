@@ -3484,6 +3484,9 @@ static s32 lbl_1_bss_77344[2][6];
 /* 32-byte aligned (retail leaves 12 bytes after lbl_1_bss_77344): CARD transfers need 32-byte aligned buffers */
 McFile lbl_1_bss_77380[2][128] __attribute__((aligned(32)));
 static void *lbl_1_bss_7A380;
+/* MWCC lays out unreferenced .bss objects in reverse definition order. */
+u32 lbl_1_bss_7AC40 __attribute__((aligned(32)));
+u32 lbl_1_bss_7AC20[8] __attribute__((aligned(32)));
 static u64 lbl_1_bss_7A388[2];
 static u8 lbl_1_bss_7A398;
 static McFileKey lbl_1_bss_7A39C[2][127];

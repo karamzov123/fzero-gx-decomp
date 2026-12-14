@@ -3952,22 +3952,6 @@
   },
   {
     "module": "main",
-    "source": "dol/data/lbl_80095EC0.c",
-    "symbols": [
-      "lbl_80095EC0"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01",
-      "GFZJ01",
-      "GFZP01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
     "source": "dol/data/lbl_8012D9B8.c",
     "symbols": [
       "lbl_8012D9B8",
@@ -8252,7 +8236,10 @@
     "status": "matching",
     "mw_version": "GC/2.5",
     "tu": "rel/main_rel/sel_static.c",
-    "extra_cflags": []
+    "extra_cflags": [],
+    "split_symbols": [
+      "lbl_1_bss_8CA28"
+    ]
   },
   {
     "module": "main_rel",
@@ -10336,17 +10323,6 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_bss_3BC0.c",
-    "symbols": [
-      "lbl_1_bss_3BC0"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
     "source": "rel/main_rel/screen_effect.c",
     "symbols": [
       "fn_1_72648",
@@ -10401,19 +10377,6 @@
         ".bss": "s_bss_6D600"
       }
     }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_bss_6F520.c",
-    "symbols": [
-      "lbl_1_bss_6F520",
-      "lbl_1_bss_6F524",
-      "lbl_1_bss_6F59C"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
   },
   {
     "module": "main_rel",
@@ -10601,58 +10564,24 @@
         ".text": "fn_1_C39FC",
         ".rodata": "lbl_1_rodata_5168",
         ".data": "lbl_1_data_3D138",
-        ".bss": "lbl_1_bss_7AC20"
+        ".bss": "lbl_1_bss_7AC48"
       },
       "GFZJ01": {
         ".text": "fn_1_C39FC",
         ".rodata": "lbl_1_rodata_5168",
         ".data": "lbl_1_data_3D138",
-        ".bss": "lbl_1_bss_7AC20"
+        ".bss": "lbl_1_bss_7AC48"
       }
     },
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ]
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_bss_7AC20.c",
-    "symbols": [
-      "lbl_1_bss_7AC20"
     ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_bss_7AC40.c",
-    "symbols": [
+    "split_symbols": [
+      "lbl_1_bss_7AC20",
       "lbl_1_bss_7AC40"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_bss_8CA28.c",
-    "symbols": [
-      "lbl_1_bss_8CA28"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01",
-      "GFZJ01",
-      "GFZP01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
+    ]
   },
   {
     "module": "main_rel",
@@ -11370,17 +11299,6 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_data_3D288.c",
-    "symbols": [
-      "lbl_1_data_3D288"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
     "source": "rel/main_rel/data/lbl_1_rodata_8558.c",
     "symbols": [
       "lbl_1_rodata_8558",
@@ -12017,6 +11935,9 @@
     "extra_cflags": [
       "-fp_contract",
       "off"
+    ],
+    "split_symbols": [
+      "lbl_1_data_3D288"
     ]
   },
   {
@@ -14160,7 +14081,10 @@
       "GFZP01"
     ],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": []
+    "extra_cflags": [],
+    "split_symbols": [
+      "lbl_1_bss_3BC0"
+    ]
   },
   {
     "module": "main_rel",
@@ -14242,12 +14166,12 @@
     ],
     "split_next_for": {
       "GFZJ01": {
-        ".bss": "lbl_1_bss_6F520"
+        ".bss": "lbl_1_bss_6F5C0"
       },
       "GFZP01": {
         ".text": "fn_1_A5C98",
         ".data": "lbl_1_data_33FF0",
-        ".bss": "lbl_1_bss_6F520"
+        ".bss": "lbl_1_bss_6F5C0"
       }
     },
     "split_start_for": {
@@ -14272,7 +14196,12 @@
       }
     },
     "mw_version": "GC/1.3.2",
-    "extra_cflags": []
+    "extra_cflags": [],
+    "split_symbols": [
+      "lbl_1_bss_6F520",
+      "lbl_1_bss_6F524",
+      "lbl_1_bss_6F59C"
+    ]
   },
   {
     "module": "main_rel",
@@ -14517,7 +14446,8 @@
       "GFZJ01": {
         ".data": "lbl_1_data_5548"
       }
-    }
+    },
+    "split_symbols": []
   },
   {
     "module": "movie",

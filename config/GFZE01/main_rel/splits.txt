@@ -140,18 +140,18 @@ rel/main_rel/sound.c:
 	.text       start:0x0009FE74 end:0x000A5C98 align:4
 	.rodata     start:0x000042E0 end:0x000048C8 align:8
 	.data       start:0x0002CD30 end:0x00033FF0 align:8
-	.bss        start:0x0006EA98 end:0x0006F520 align:8
+	.bss        start:0x0006EA98 end:0x0006F5C0 align:8
 
 rel/main_rel/memcard.c:
 	.text       start:0x000AA590 end:0x000C39FC align:4
 	.rodata     start:0x00004AE0 end:0x00005168 align:8
 	.data       start:0x00035AC8 end:0x0003D138 align:8
-	.bss        start:0x000716C0 end:0x0007AC20 align:8
+	.bss        start:0x000716C0 end:0x0007AC48 align:32
 
 rel/main_rel/enemy_ctrl.c:
 	.text       start:0x000C39FC end:0x000C6F8C align:4
 	.rodata     start:0x00005168 end:0x000059C0 align:8
-	.data       start:0x0003D138 end:0x0003D288 align:8
+	.data       start:0x0003D138 end:0x0003D290 align:8
 	.bss        start:0x0007AC48 end:0x0007ACA0 align:8
 
 rel/main_rel/enemy_ctrl_c.c:
@@ -441,7 +441,7 @@ rel/main_rel/load.c:
 rel/main_rel/som.c:
 	.text       start:0x0001304C end:0x0001384C align:4
 	.data       start:0x00005180 end:0x00005190 align:8
-	.bss        start:0x00001800 end:0x00003BC0 align:32
+	.bss        start:0x00001800 end:0x00003BE0 align:32
 
 rel/main_rel/stcoli.c:
 	.text       start:0x0001384C end:0x00014F04 align:4
@@ -452,21 +452,6 @@ rel/main_rel/stcoli.c:
 rel/main_rel/bg_lig_b.c:
 	.text       start:0x000D6748 end:0x000D720C align:4
 	.rodata     start:0x00006360 end:0x00006490 align:8
-
-rel/main_rel/data/lbl_1_bss_7AC20.c:
-	.bss        start:0x0007AC20 end:0x0007AC40 align:32
-
-rel/main_rel/data/lbl_1_bss_7AC40.c:
-	.bss        start:0x0007AC40 end:0x0007AC48 align:32
-
-rel/main_rel/data/lbl_1_bss_8CA28.c:
-	.bss        start:0x0008CA28 end:0x0008CA40 align:8
-
-rel/main_rel/data/lbl_1_bss_3BC0.c:
-	.bss        start:0x00003BC0 end:0x00003BE0 align:32
-
-rel/main_rel/data/lbl_1_bss_6F520.c:
-	.bss        start:0x0006F520 end:0x0006F5C0 align:32
 
 rel/main_rel/bg_san.c:
 	.text       start:0x000D720C end:0x000DA7B8 align:4
@@ -509,9 +494,6 @@ rel/main_rel/bg_tow.c:
 	.text       start:0x00153988 end:0x00154708 align:4
 	.rodata     start:0x0000D508 end:0x0000D598 align:8
 	.data       start:0x00046408 end:0x00046468 align:8
-
-rel/main_rel/data/lbl_1_data_3D288.c:
-	.data       start:0x0003D288 end:0x0003D290 align:8
 
 rel/main_rel/avline.c:
 	.text       start:0x00057714 end:0x000584AC align:4
@@ -609,7 +591,7 @@ rel/main_rel/sel_static.c:
 	.text       start:0x0012AF7C end:0x0012F4A8 align:4
 	.rodata     start:0x00008160 end:0x000083C0 align:8
 	.data       start:0x00040798 end:0x00040BD8 align:8
-	.bss        start:0x0008B2E0 end:0x0008CA28 align:32
+	.bss        start:0x0008B2E0 end:0x0008CA40 align:32
 
 rel/main_rel/enemy_ctrl_d.c:
 	.text       start:0x0012F4A8 end:0x00130EE8 align:4

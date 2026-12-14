@@ -183,6 +183,7 @@ dol/av/game_main.c:
 
 dol/av/boot_picture.c:
 	.text       start:0x80005A08 end:0x80005EDC align:4
+	.data       start:0x80095EC0 end:0x80121EC0 align:32
 	.bss        start:0x8015B920 end:0x8015B940 align:8
 	.sdata      start:0x801A63D0 end:0x801A63D8 align:8
 	.sbss       start:0x801A66D0 end:0x801A66D8 align:8
@@ -1292,8 +1293,6 @@ dol/gx/GXDisplayList.c:
 	.bss        start:0x801783A0 end:0x801788C0 align:8
 	.sbss       start:0x801A6C28 end:0x801A6C30 align:4
 
-dol/data/lbl_80095EC0.c:
-	.data       start:0x80095EC0 end:0x80121EC0 align:32
 
 
 

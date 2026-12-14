@@ -1610,6 +1610,10 @@ s16 lbl_1_bss_6F32C[30];
 SoundPair lbl_1_bss_6F368[30];
 f32 lbl_1_bss_6F3A4[30];
 u8 lbl_1_bss_6F41C[0x104];
+/* MWCC lays out unreferenced .bss objects in reverse definition order. */
+u8 lbl_1_bss_6F59C[36];
+f32 lbl_1_bss_6F524[30];
+u8 lbl_1_bss_6F520[4];
 
 // Initialize the sound resource and register it with the sound system.
 u32 fn_1_9FE74(void *arg) {
