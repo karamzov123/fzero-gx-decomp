@@ -2513,10 +2513,15 @@ static void effect_car_stripped_2(f32 *f) {
 typedef struct Fn1_6DD68Work {
     u8 pad_00[0xc];
     s16 unk_0c;
-    u8 pad_0e[0xa];
+    u8 pad_0e[0x2];
+    s32 unk_10;
+    u8 pad_14[0x4];
     s16 unk_18;
     s16 unk_1a;
-    u8 pad_1c[0x18];
+    f32 unk_1c;
+    f32 unk_20;
+    f32 unk_24;
+    u8 pad_28[0xc];
     u32 unk_34;
     u8 pad_38[0x4];
     Fn1_6DD68Vec unk_3c;
@@ -2753,11 +2758,80 @@ s16 fn_1_6E320(void *car_arg, void *offset_arg, u8 mode, f32 unused) {
     }
     return fn_1_58F50(&part);
 }
-/* WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x3040..0x3054 in retail order (strip_allow.txt). */
-static void effect_car_stripped_4(f32 *f) {
-    f32 v[5] = {0.0f, -0.5f, 1.3f, -1.2f, 1500.0f};
 
-    f[0] = v[0] + v[1] + v[2] + v[3] + v[4];
+/* Throws spinning debris (effect kind 26) from behind the player's own car at speed, in the way fn_1_6DD68 throws
+ * kind 20.
+ * REVIEW NOTE: inferred. Nothing in GX calls it and the linker strips it. GX keeps two traces: the start position
+ * {0, -0.5, 1.3}, -1.2f and 1500.0f at .rodata 0x3040, in this order, and the handlers of kind 26 in effect.c
+ * (fn_1_62C84, fn_1_62E9C), which no other code starts. They read the life, colour, model, position and velocity
+ * set here. The steps shared with fn_1_6DD68 are that function's.
+ * F-Zero AX (disc GFZJ8P Rev C, sys/main.dol, address 80040374) still has and calls this function in the same place. It
+ * showed the kind, the speed limits, the two sides and which number goes where; all the numbers used are in this
+ * file's own .rodata. Two values that AX has and GX shows no trace of are left out: a small outward turn of the
+ * velocity, and a larger count between the two speed limits (fn_1_6DD68's count is used). */
+static void effect_car_throw_debris(Fn1_6DD68Car *car, void *unused, u32 count) {
+    Fn1_6DD68Work work;
+    Fn1_6DD68Vec pos;
+    f32 speed;
+    f32 side;
+    f32 rise;
+    f32 spread;
+    u8 n;
+
+    speed = fn_1_8652C(car->unk_18);
+    if (speed < 300.0f) {
+        return;
+    }
+    if (fn_1_58C4() >= 2 || car->unk_18 != camera_get_mode()) {
+        return;
+    }
+
+    memset(&work, 0, sizeof(work));
+    work.unk_18 = car->unk_18;
+    work.unk_0c = 26;
+    work.unk_1a = 1;
+    work.unk_34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(160, 64));
+    work.unk_10 = 10.0f + speed / 100.0f * (fn_1_584AC() / 32767.0f);
+    side = fn_1_584AC() % 2 ? -1.2f : 1.2f;
+    side += fn_1_6DD68_jitter(0.5f);
+    {
+        Fn1_6DD68Vec ofs = {0.0f, -0.5f, 1.3f};
+        ofs.x = side;
+        pos = ofs;
+    }
+    lbl_8006DC6C(car->unk_b8);
+    mathutil_mtxA_set_translate((Vec3 *)&car->unk_3c);
+    lbl_8006E1B0(&pos, &pos);
+
+    if (speed < 500.0f) {
+        n = 1;
+    }
+    if (500.0f <= speed && speed < 800.0f) {
+        n = 2;
+    }
+    if (800.0f <= speed) {
+        n = count;
+    }
+
+    while (n != 0) {
+        work.unk_3c = pos;
+        vscale(&car->unk_48, &work.unk_48, 0.8f);
+        fn_8006E2B0(&work.unk_48, &work.unk_48);
+        spread = (speed / 400.0f) < 0.5f ? 0.5f : (speed / 400.0f) > 2.5f ? 2.5f : (speed / 400.0f);
+        work.unk_48.x += fn_1_6DD68_jitter(spread);
+        rise = 0.3 + speed / 1500.0f;
+        work.unk_48.z += fn_1_6DD68_jitter(spread);
+        work.unk_48.y += rise;
+        lbl_8006E1C0(&work.unk_48, &work.unk_48);
+        work.unk_3c.x = work.unk_3c.x - work.unk_48.x;
+        work.unk_3c.y = work.unk_3c.y - work.unk_48.y;
+        work.unk_3c.z = work.unk_3c.z - work.unk_48.z;
+        work.unk_1c = 1.0f;
+        work.unk_20 = 1.0f;
+        work.unk_24 = 1.0f;
+        fn_1_58F50(&work);
+        n--;
+    }
 }
 
 void fn_1_6E62C(arg0, arg1, arg2)

@@ -73,7 +73,7 @@ effect_car_stripped_0  # effect_car.c, WARNING: compiler-diff device. Stub for c
 effect_car_stripped_1  # effect_car.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
 effect_car_stripped_2  # effect_car.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
 effect_car_stripped_3  # effect_car.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
-effect_car_stripped_4  # effect_car.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
+effect_car_throw_debris  # effect_car.c, no GX caller: starts effect kind 26, reconstructed from its .rodata and the kind 26 handlers. Retail has no copy
 effect_car_stripped_5  # effect_car.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
 effect_car_stripped_6  # effect_car.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
 effect_car_stripped_7  # effect_car.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
