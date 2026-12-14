@@ -6907,10 +6907,7 @@ void fn_1_10CC38(Rope *arg0) {
  Particle *group;
  Particle *p;
  u32 i;
- /* WARNING: compiler-diff device, not original code: the one-member struct. With a plain pointer
-  * 65 rows differ. */
- struct { u8 *value; } base_holder;
-#define base base_holder.value
+ u8 *base;
  u16 *link;
  u8 *vertices;
  Vec3 loc_20, loc_14, loc_8;
@@ -6939,10 +6936,10 @@ void fn_1_10CC38(Rope *arg0) {
  p_r2->vel.y-=0.0027222224f;
  }
  }
- { u8 *b2; u32 k;
- b2=BASE(arg0); p_r3=arg0->particles;
+ { u32 k;
+ base=BASE(arg0); p_r3=arg0->particles;
  for(k=0;k<arg0->count;k++,p_r3++) {
- SETMAT(b2); lbl_8006DAEC();
+ SETMAT(base); lbl_8006DAEC();
  if(p_r3->flags&1) { lbl_8006DBE4(); TRANS(&p_r3->local,&p_r3->pos); }
  lbl_8006DC20();
  } }
@@ -7029,7 +7026,6 @@ void fn_1_10CC38(Rope *arg0) {
 #undef BASE
 #undef SETMAT
 #undef TRANS
-#undef base
 
 /* VIEWS */
 void fn_1_10D2F0(Ctx *arg0) {
