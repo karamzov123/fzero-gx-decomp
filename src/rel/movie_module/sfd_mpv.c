@@ -2606,19 +2606,43 @@ static inline void sfmpv_SetPicTc(b_fn_12_28304_MPVPictureInfo *picture, b_fn_12
     picture->time_code_pictures = timecode->frames;
 }
 
+/* The time code of the next frame.
+ * REVIEW NOTE: inferred helper.  This file has one site; later versions of the library have the same
+ * code at two, and the CC0 Shadow the Hedgehog source writes it as a helper. */
+static inline void sfmpv_NextTc(b_fn_12_28304_SfdTimeCode *source, int frame_rate, int drop_frame, b_fn_12_28304_SfdTimeCode *timecode) {
+    int hours;
+    int minutes;
+    int seconds;
+    int frame;
+    int fps_round;
+
+    fps_round = lbl_12_rodata_C10[frame_rate];
+    frame = source->frames + source->frame_offset + 1;
+    seconds = source->seconds;
+    minutes = source->minutes;
+    hours = source->hours;
+    seconds += frame / fps_round;
+    frame %= fps_round;
+    minutes += seconds / 60;
+    seconds %= 60;
+    hours += minutes / 60;
+    minutes %= 60;
+    if (drop_frame != 0 && seconds == 0 && minutes % 10 != 0 && (frame == 0 || frame == 1)) {
+        frame = 2;
+    }
+    timecode->hours = hours;
+    timecode->minutes = minutes;
+    timecode->seconds = seconds;
+    timecode->frames = frame;
+}
+
 void fn_12_28304(b_fn_12_28304_SfdHandle *handle, b_fn_12_28304_MPVPictureInfo *picture, int pts, int group_changed) {
     int frame_rate;
-    int fps_round;
     b_fn_12_28304_SfdTimeCode timecode;
-    int minutes;
-    int frame;
-    struct { int value; } seconds;
     b_fn_12_28304_SfdTimeCode *source;
     int drop_frame;
     int temporal_reference;
     b_fn_12_28304_SfdMpvDecodeTimer *timer;
-    int hours;
-    int lab_t2;
     timer = &handle->timer_state;
     source = &timer->maximum.timecode;
     frame_rate = picture->frame_rate_code;
@@ -2626,8 +2650,7 @@ void fn_12_28304(b_fn_12_28304_SfdHandle *handle, b_fn_12_28304_MPVPictureInfo *
     temporal_reference = picture->temporal_reference;
 
     if (group_changed != 0 && pts >= 0) {
-        lab_t2 = drop_frame;
-        fn_12_2814C(pts, frame_rate, lab_t2, temporal_reference, &timecode);
+        fn_12_2814C(pts, frame_rate, drop_frame, temporal_reference, &timecode);
         sfmpv_SetPicTc(picture, &timecode);
     } else if (timer->maximum.valid == 0) {
         if (handle->seek_work == 0) {
@@ -2640,25 +2663,7 @@ void fn_12_28304(b_fn_12_28304_SfdHandle *handle, b_fn_12_28304_MPVPictureInfo *
             return;
         }
     } else if (group_changed != 0) {
-        fps_round = lbl_12_rodata_C10[frame_rate];
-        lab_t2 = source->frames + source->frame_offset + 1;
-        frame = lab_t2;
-        hours = source->hours;
-        minutes = source->minutes;
-        seconds.value = source->seconds;
-        seconds.value += frame / fps_round;
-        frame %= fps_round;
-        minutes += seconds.value / 60;
-        seconds.value %= 60;
-        hours += minutes / 60;
-        minutes %= 60;
-        if (drop_frame != 0 && seconds.value == 0 && minutes % 10 != 0 && (frame == 0 || frame == 1)) {
-            frame = 2;
-        }
-        timecode.hours = hours;
-        timecode.minutes = minutes;
-        timecode.seconds = seconds.value;
-        timecode.frames = frame;
+        sfmpv_NextTc(source, frame_rate, drop_frame, &timecode);
         sfmpv_SetPicTc(picture, &timecode);
     } else {
         sfmpv_SetPicTc(picture, source);
@@ -2667,6 +2672,8 @@ void fn_12_28304(b_fn_12_28304_SfdHandle *handle, b_fn_12_28304_MPVPictureInfo *
 
 /* --- rel/movie_module/fn_12_2814C.c --- */
 
+/* WARNING: compiler-diff device, not original code: retail addresses the three tables one by one; without
+ * the pragma the compiler reaches them through one base (43 diff lines).  */
 #pragma pool_data off
 void fn_12_2814C(s32 value, s32 index, s32 drop, s32 offset, s32 *out) {
     s32 rate;
