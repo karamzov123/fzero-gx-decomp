@@ -4,6 +4,7 @@
 extern GamePad lbl_1_bss_9F8[4];
 #include "ppc_intrinsics.h"
 #include "lc_mtx.h"
+#include "mathutil_distance_2d.h"
 #include "rel/main_rel/globals.h"
 
 typedef struct EnemyFile EnemyFile;
@@ -967,31 +968,6 @@ static inline s32 cpu_bit(u32 mask, s32 n) {
     return PPC_RLWNM(mask, (n + 1) & 31, 31, 31);
 }
 
-/* the squared length of (x, y) */
-
-static inline f32 cpu_sub(f32 p, f32 q) {
-    p -= q;
-    return p;
-}
-
-/* WARNING: compiler-diff device, not original code. Carried from main: retail fuses this one multiply-add (fmadds)
- * and no other in the TU (1 fused, 68 fmul). The unit has -fp_contract off, so only the intrinsic gives the fused
- * instruction (z * z + sum is 965 words off, -fp_contract on is 20 fusions too many in fn_1_C4ABC). */
-static inline f32 cpu_madd(f32 *a, f32 *b, f32 sum) {
-    f32 z = b[2];
-
-    z = cpu_sub(a[2], z);
-    return __fmadds(z, z, sum);
-}
-
-static inline f32 cpu_dist2(f32 *a, f32 *b) {
-    f32 y = b[1];
-
-    y = cpu_sub(a[1], y);
-    y *= y;
-    return cpu_madd(a, b, y);
-}
-
 static inline s16 cpu_find_slot(u32 zone) {
     s16 found = -1;
     u32 i;
@@ -1569,7 +1545,7 @@ void fn_1_C4ABC(Machine *car) {
         dist = b[0];
         side = SIGN(dist);
         dist = fabs(dist);
-        angle = -lbl_8006D24C(a[0] - b[0], lbl_8006D0B4(cpu_dist2(a, b)));
+        angle = -lbl_8006D24C(a[0] - b[0], mathutil_distance_2d(a[1], a[2], b[1], b[2]));
         dir = angle > 0 ? 1 : (angle < 0 ? -1 : 0);
         abs_angle = abs(angle);
         ai->target = ai->lateral + b[0] * scale;
