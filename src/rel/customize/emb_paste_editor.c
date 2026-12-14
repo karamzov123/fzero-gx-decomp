@@ -197,7 +197,7 @@ extern u32 lbl_801A6410;
 extern u32 lbl_801A66A0;
 extern s32 lbl_801A66B4;
 
-extern s32 fn_1_A5DC4(void);
+extern s8 fn_1_A5DC4(void);
 extern s32 fn_1_4FC50();
 extern u16 fn_1_48690(u32);
 extern f32 lbl_8006D188(u32);
@@ -518,228 +518,162 @@ static PasteStateHandler lbl_3_data_3234[10] = {
     {9, "", fn_3_113AC}
 };
 
-#define DRAW() fn_1_4F734(&pkt)
-#define INIT() (pkt = lbl_1_rodata_26F8)
-/* WARNING: compiler-diff device, not original code: opt_propagation off (360 diff lines without) */
-#pragma opt_propagation off
-void fn_3_C400() {
-    u8 *p_lbl_1_rodata_26F8;
-    s32 v12;
-#define v7 (v6 + 169) /* recomputed expression: retail keeps it as a CSE web above the locals */
-    s32 left;
-    s32 right;
-    s32 offset;
-    s32 v0;
-    s32 clamped;
-    s32 c;
-    s32 clamped2;
-    s32 c2;
-    f32 v35;
-    f32 x;
-    f32 v37;
-    f32 v38;
-    f32 v39;
-    f32 v36;
-    s32 v47;
-    s32 alpha;
-    s16 v6;
-    s32 v40;
-    s16 v1;
-    s16 v50;
-    s16 v51;
+#undef CLAMP
+#define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
+
+/* Statement order, locals and expressions follow the unoptimised build of the same function in F-Zero AX (disc GFZJ8P
+ * Rev C, fzD.customize.rel 0x90015AB0), read as evidence; all values and the language branches are GX's. */
+void fn_3_C400(void) {
+    s16 x;
+    u8 i;
+    s16 fade;
+    s16 left;
+    s16 right;
     FontDrawPacket pkt;
-    v6 = 0;
-    v40 = 0;
-    if ((s8)fn_1_A5DC4() != 0) {
-        v0 = lbl_3_bss_7EDD8.unk_24;
-        c = v0 - 5;
-        if (c < 0) clamped = 0;
-        else { clamped = 10; if (c <= 10) clamped = c; }
-        offset = ((f32)(50.0f * clamped) - 500.0f);
-        c = v0 - 15;
-        if (c < 0) clamped = 0;
-        else { clamped = 10; if (c <= 10) clamped = c; }
-        v1 = clamped;
+
+    if (fn_1_A5DC4()) {
+        x = 50.0f * CLAMP(lbl_3_bss_7EDD8.unk_24 - 5, 0, 10) - 500.0f;
+        fade = CLAMP(lbl_3_bss_7EDD8.unk_24 - 15, 0, 10);
     } else {
-        v0 = lbl_3_bss_7EDD8.unk_24;
-        c2 = v0 - 5;
-        if (c2 < 0) clamped2 = 0;
-        else { clamped2 = 10; if (c2 <= 10) clamped2 = c2; }
-        offset = ((f32)(31.2f * clamped2) - 312.0f);
-        c2 = v0 - 15;
-        if (c2 < 0) clamped2 = 0;
-        else { clamped2 = 10; if (c2 <= 10) clamped2 = c2; }
-        v1 = clamped2;
+        x = 31.2f * CLAMP(lbl_3_bss_7EDD8.unk_24 - 5, 0, 10) - 312.0f;
+        fade = CLAMP(lbl_3_bss_7EDD8.unk_24 - 15, 0, 10);
     }
-    v6 = offset;
-    if (v7 >= 0) {
-        INIT();
-        x = (v6 + 25);
+    if (x + 169 >= 0) {
+        pkt = lbl_1_rodata_26F8;
         pkt.image = 0x8924;
+        pkt.x = x + 25;
         pkt.y = 68.0f;
-        pkt.x = x;
         pkt.z = 20.0f;
         pkt.flags = 5;
         fn_1_51678(&pkt, 0x8924, 0, 0, 144, 28);
-        DRAW();
+        fn_1_4F734(&pkt);
     }
-    v12 = v6 + 313;
-    if (v12 >= 0) {
-        INIT();
-        pkt.flags = 5;
+    if (x + 313 >= 0) {
+        pkt = lbl_1_rodata_26F8;
         pkt.image = 0x8924;
-        pkt.x = v7;
+        pkt.x = x + 169;
         pkt.y = 68.0f;
         pkt.z = 20.0f;
+        pkt.flags = 5;
         pkt.flags = 0x80005;
         fn_1_51678(&pkt, 0x8924, 0, 0, 144, 28);
-        DRAW();
+        fn_1_4F734(&pkt);
     }
-    if (v7 >= 0) {
-        INIT();
-        x = (v6 + 25);
+    if (x + 169 >= 0) {
+        pkt = lbl_1_rodata_26F8;
         pkt.image = 0x8924;
+        pkt.x = x + 25;
         pkt.y = 96.0f;
-        pkt.x = x;
         pkt.z = 20.0f;
         pkt.flags = 5;
         fn_1_51678(&pkt, 0x8924, 0, 29, 144, 2);
         pkt.scale_y = 1.36f;
-        DRAW();
+        fn_1_4F734(&pkt);
     }
-    if (v12 >= 0) {
-        INIT();
-        x = v7;
+    if (x + 313 >= 0) {
+        pkt = lbl_1_rodata_26F8;
         pkt.image = 0x8924;
+        pkt.x = x + 169;
         pkt.y = 96.0f;
-        pkt.x = x;
         pkt.z = 20.0f;
         pkt.flags = 0x80005;
         fn_1_51678(&pkt, 0x8924, 0, 29, 144, 2);
         pkt.scale_y = 1.36f;
-        DRAW();
+        fn_1_4F734(&pkt);
     }
-    if (v7 >= 0) {
-        INIT();
-        x = (v6 + 25);
+    if (x + 169 >= 0) {
+        pkt = lbl_1_rodata_26F8;
         pkt.image = 0x8924;
+        pkt.x = x + 25;
         pkt.y = 161.0f;
-        pkt.x = x;
         pkt.z = 20.0f;
         pkt.flags = 5;
         fn_1_51678(&pkt, 0x8924, 0, 32, 144, 12);
-        DRAW();
+        fn_1_4F734(&pkt);
     }
-    if (v12 >= 0) {
-        INIT();
-        x = v7;
+    if (x + 313 >= 0) {
+        pkt = lbl_1_rodata_26F8;
         pkt.image = 0x8924;
+        pkt.x = x + 169;
         pkt.y = 161.0f;
-        pkt.x = x;
         pkt.z = 20.0f;
         pkt.flags = 0x80005;
         fn_1_51678(&pkt, 0x8924, 0, 32, 144, 12);
-        DRAW();
+        fn_1_4F734(&pkt);
     }
-    alpha = v1 * 65535;
-    v35 = 1.015625f;
-    v37 = v35 * v1;
-    p_lbl_1_rodata_26F8 = (u8 *)&lbl_1_rodata_26F8;
-    v40 = 0;
-    while ((u8)v40 < 4) {
-        pkt = *(FontDrawPacket *)p_lbl_1_rodata_26F8;
-        if ((s8)fn_1_A5DC4() != 0 && (u8)v40 == 0)
-            pkt.x = ((u8)v40 * 69 + 65);
-        else
-            pkt.x = ((u8)v40 * 69 + 66);
+    for (i = 0; i < 4; i++) {
+        pkt = lbl_1_rodata_26F8;
+        if (fn_1_A5DC4() && i == 0) pkt.x = i * 69 + 65;
+        else pkt.x = i * 69 + 66;
         pkt.y = 129.0f;
         pkt.z = 15.0f;
         pkt.flags = 10;
-        if ((s8)fn_1_A5DC4() != 0) {
-            if ((u8)v40 != 0)
-                pkt.scale_x = v1 / 10.0f;
-            else
-                pkt.scale_x = v1 / 10.0f;
+        if (fn_1_A5DC4()) {
+            if (i) pkt.scale_x = fade / 10.0f;
+            else pkt.scale_x = fade / 10.0f;
         } else {
-            pkt.scale_x = v37 / 10.0f;
+            pkt.scale_x = 1.015625f * fade / 10.0f;
         }
-        pkt.scale_y = v37 / 10.0f;
-        pkt.rotation_z = (alpha / 10.0f);
-        v38 = 0.0f;
-        if (v38 != pkt.scale_x && v38 != pkt.scale_y) {
-            if (lbl_3_bss_7EE40.unk_20[(u8)v40].unk_4 & 0x80000000) {
-                fn_1_4FC50(&pkt, 5, 64, 64, (u32)lbl_3_bss_7EE40.unk_20[(u8)v40].unk_60);
+        pkt.scale_y = 1.015625f * fade / 10.0f;
+        pkt.rotation_z = fade * 65535 / 10.0f;
+        if (pkt.scale_x != 0.0f && pkt.scale_y != 0.0f) {
+            if (lbl_3_bss_7EE40.unk_20[i].unk_4 & 0x80000000) {
+                fn_1_4FC50(&pkt, 5, 64, 64, (u32)lbl_3_bss_7EE40.unk_20[i].unk_60);
             } else {
                 pkt.image = 0x8916;
-                pkt.scale_x = v1 / 10.0f;
-                pkt.scale_y = pkt.scale_x;
-                DRAW();
+                pkt.scale_x = fade / 10.0f;
+                pkt.scale_y = fade / 10.0f;
+                fn_1_4F734(&pkt);
             }
         }
-        v40++;
     }
-    v47 = lbl_3_bss_7EDD8.unk_15 * 69;
-    v50 = v47 + 21;
-    v51 = v47 + 77;
-    INIT();
+    left = lbl_3_bss_7EDD8.unk_15 * 69 + 21;
+    right = lbl_3_bss_7EDD8.unk_15 * 69 + 77;
+    pkt = lbl_1_rodata_26F8;
     pkt.image = 0x890B;
-    if ((left = v50 + v6) + fn_1_48690(0x890B) >= 0) {
-        x = left;
+    if (left + x + fn_1_48690(0x890B) >= 0) {
+        pkt.x = left + x;
         pkt.y = 86.0f;
         pkt.z = 10.0f;
-        pkt.x = x;
-        if (!(lbl_3_bss_7EDD8.unk_C & 0x40000000))
-            pkt.alpha = 0.5f;
+        if (!(lbl_3_bss_7EDD8.unk_C & 0x40000000)) pkt.alpha = 0.5f;
         pkt.flags = 5;
-        DRAW();
+        fn_1_4F734(&pkt);
     }
-    if ((right = v51 + v6) + fn_1_48690(0x890B) >= 0) {
-        x = right;
+    if (right + x + fn_1_48690(0x890B) >= 0) {
+        pkt.x = right + x;
         pkt.y = 86.0f;
         pkt.z = 10.0f;
-        pkt.x = x;
-        if (!(lbl_3_bss_7EDD8.unk_C & 0x40000000))
-            pkt.alpha = 0.5f;
+        if (!(lbl_3_bss_7EDD8.unk_C & 0x40000000)) pkt.alpha = 0.5f;
         pkt.flags = 5;
         pkt.flags |= 0x80000;
-        DRAW();
+        fn_1_4F734(&pkt);
     }
-    if (left + fn_1_48690(0x890B) >= 0) {
-        x = left;
+    if (left + x + fn_1_48690(0x890B) >= 0) {
+        pkt.x = left + x;
         pkt.y = 139.0f;
         pkt.z = 10.0f;
-        pkt.x = x;
-        if (!(lbl_3_bss_7EDD8.unk_C & 0x40000000))
-            pkt.alpha = 0.5f;
+        if (!(lbl_3_bss_7EDD8.unk_C & 0x40000000)) pkt.alpha = 0.5f;
         pkt.flags = 0x100005;
-        DRAW();
+        fn_1_4F734(&pkt);
     }
-    if (right + fn_1_48690(0x890B) >= 0) {
-        x = right;
+    if (right + x + fn_1_48690(0x890B) >= 0) {
+        pkt.x = right + x;
         pkt.y = 139.0f;
         pkt.z = 10.0f;
-        pkt.x = x;
-        if (!(lbl_3_bss_7EDD8.unk_C & 0x40000000))
-            pkt.alpha = 0.5f;
+        if (!(lbl_3_bss_7EDD8.unk_C & 0x40000000)) pkt.alpha = 0.5f;
         pkt.flags |= 0x80000;
-        DRAW();
+        fn_1_4F734(&pkt);
     }
-    if (v6 + 38 + fn_1_48690(0x8914) >= 0) {
-        INIT();
-        x = (v6 + 38);
+    if (x + 38 + fn_1_48690(0x8914) >= 0) {
+        pkt = lbl_1_rodata_26F8;
         pkt.image = 0x8914;
+        pkt.x = x + 38;
         pkt.y = 75.0f;
-        pkt.x = x;
         pkt.z = 10.0f;
         pkt.flags = 5;
-        DRAW();
+        fn_1_4F734(&pkt);
     }
 }
-
-#undef v7
-#undef DRAW
-#undef INIT
-#pragma opt_propagation reset
 
 static inline PasteSlot *card_slot(u32 offset) { return (PasteSlot *)((u8 *)lbl_3_bss_7EDC0 + offset); }
 /* WARNING: compiler-diff device, not original code: opt_pointer_analysis on (353 diff lines without) and opt_lifetimes off (16 diff lines without) */
