@@ -8,7 +8,6 @@
 #include "rel/main_rel/background_curve.h"
 #include "rel/main_rel/screen_effect.h"
 #include "rel/main_rel/car.h"
-#include "dolphin/hw_regs.h"
 #include "psvec.h"
 #include "font.h"
 #include "fpscr.h"
@@ -632,20 +631,7 @@ typedef struct {
     u32 z;
 } RawVec3;
 
-/* begin game/vec3.h (deltawave784/fzgx, CC0) */
-#ifndef GAME_VEC3_H
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-// live_camera each carried an identical private copy); Vec3f likewise (car, screen_effect,
-// stcoli). Hand-owned (librarian).
-
-
-
-
-#endif  // GAME_VEC3_H
-
-/* end game/vec3.h */
+#include "game/vec3.h"
 
 typedef struct {
     u8 _pad_000[0x7c];

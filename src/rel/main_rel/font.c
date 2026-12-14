@@ -11,7 +11,6 @@
 #include "runtime/va_list.h"
 #include "font.h"
 #include "game/vec3.h"
-#include "dolphin/hw_regs.h"
 #include "mathutil_mtxA_translate_col.h"
 
 #include "font_color.h"

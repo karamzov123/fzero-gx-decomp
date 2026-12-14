@@ -114,7 +114,6 @@ extern u8 lbl_1_data_3D634[0xF];
 extern u8 jumptable_1_data_3D580[0x30];
 
 #include "font.h"
-#include "dolphin/hw_regs.h"
 #include "lc_mtx.h"
 
 /* _prologue */

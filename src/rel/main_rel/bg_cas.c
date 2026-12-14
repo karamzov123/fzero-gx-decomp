@@ -2,7 +2,6 @@
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/spline.h"
-#include "dolphin/hw_regs.h"
 #include "psvec.h"
 #include "rel/main_rel/bg_cas.h"
 

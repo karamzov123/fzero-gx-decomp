@@ -4,7 +4,6 @@
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
 #include "font.h"
-#include "dolphin/hw_regs.h"
 #include "psvec.h"
 #include "game/pad.h"
 #include "scene_id.h"

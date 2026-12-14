@@ -12,7 +12,6 @@
 #include "runtime/va_list.h"
 #include "font.h"
 #include "game/vec3.h"
-#include "dolphin/hw_regs.h"
 #include "dolphin/GXVert.h"
 #include "rel/main_rel/bitmap_resource.h"
 #include "psvec_fill.h"

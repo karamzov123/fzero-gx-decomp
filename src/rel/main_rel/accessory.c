@@ -15,7 +15,6 @@ extern GamePad lbl_1_bss_9F8[4];
 #include "rel/main_rel/game.h"
 #include "rel/main_rel/archive.h"
 #include "dolphin/types.h"
-#include "dolphin/hw_regs.h"
 #include "game/vec3.h"
 #include "psvec.h"
 #include "psvec_set_xyz.h"

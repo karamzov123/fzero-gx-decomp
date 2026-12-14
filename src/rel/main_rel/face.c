@@ -788,7 +788,6 @@ void fn_1_D2404(void) {
 /* fzgx:end fn_1_D2404 */
 
 /* fzgx:begin fn_1_D27B8 */
-#include "dolphin/hw_regs.h"
 #include "mathutil_mtxA_translate_col.h"
 
 typedef struct FaceVec_2 {

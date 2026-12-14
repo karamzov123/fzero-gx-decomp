@@ -3174,29 +3174,6 @@ s16 lbl_10_bss_5174C = 0;
 /* fzgx:end fn_10_1F28 */
 
 /* fzgx:begin fn_10_1F9C */
-/* begin sofdec/adxt.h (deltawave784/fzgx@7d73e43f (CC0)) */
-
-#ifndef SOFDEC_ADXT_H
-
-#define SOFDEC_ADXT_H
-
-/* CRI ADX talker (ADXT) handle, shared by the ADXT_* / adxt_* units of the DOL. */
-
-/* begin layout_check.h (deltawave784/fzgx@7d73e43f (CC0)) */
-
-#ifndef LAYOUT_CHECK_H
-
-/* Compile-time layout checks for owned types. They declare array typedefs
- * only, so they emit no code or data under MWCC: a wrong size or offset is
- * a negative array bound and fails the compile. */
-
-#endif
-
-/* end layout_check.h */
-
-#endif
-
-/* end sofdec/adxt.h */
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
@@ -4767,29 +4744,6 @@ void fn_10_5780(struct Fn105780 *obj) {
 
 /* fzgx:begin fn_10_578C */
 #include "game/pad.h"
-/* begin sofdec/adxt.h (deltawave784/fzgx, CC0) */
-
-#ifndef SOFDEC_ADXT_H
-
-#define SOFDEC_ADXT_H
-
-/* CRI ADX talker (ADXT) handle, shared by the ADXT_* / adxt_* units of the DOL. */
-
-/* begin layout_check.h (deltawave784/fzgx, CC0) */
-
-#ifndef LAYOUT_CHECK_H
-
-/* Compile-time layout checks for owned types. They declare array typedefs
- * only, so they emit no code or data under MWCC: a wrong size or offset is
- * a negative array bound and fails the compile. */
-
-#endif
-
-/* end layout_check.h */
-
-#endif
-
-/* end sofdec/adxt.h */
 
 /* Same predicate as sel_b.c's SelLastRowVisible. */
 static inline s32 SelLastRowVisible(void) {

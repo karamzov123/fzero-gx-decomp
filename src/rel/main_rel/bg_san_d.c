@@ -272,7 +272,6 @@ void fn_1_DC6FC(void *context) {
     }
 }
 
-#include "dolphin/hw_regs.h"
 
 /* .rodata 0x66D0: the literals fn_1_DC208 and fn_1_DC454 pool before this function's own */
 typedef struct {

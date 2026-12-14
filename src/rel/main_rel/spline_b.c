@@ -162,24 +162,7 @@ extern void fn_8006E294(fn_1_9CCE8_Vec3 *);
 #endif  // GAME_MAIN_REL_BURNER_TYPES_H
 
 /* end game/main_rel/burner_types.h */
-/* begin game/vec3.h (fork-deltawave784/windows-and-types@b1e6f2df) */
-#ifndef GAME_VEC3_H
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-// live_camera each carried an identical private copy); Vec3f likewise (car, screen_effect,
-// stcoli). Hand-owned (librarian).
-
-
-typedef struct Vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
-
-#endif  // GAME_VEC3_H
-
-/* end game/vec3.h */
+#include "game/vec3.h"
 
 extern u32 lbl_801A63C0;
 extern void *lbl_801A6D00;

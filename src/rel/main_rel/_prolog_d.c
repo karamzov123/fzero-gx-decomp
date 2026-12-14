@@ -5,7 +5,6 @@
 #include "dolphin/types.h"
 #include "rel/main_rel/globals.h"
 #include "ppc_intrinsics.h"
-#include "dolphin/hw_regs.h"
 #include "rel/main_rel/task_manager.h"
 #include "rel/main_rel/pad_analog.h"
 #include "rel/main_rel/task.h"

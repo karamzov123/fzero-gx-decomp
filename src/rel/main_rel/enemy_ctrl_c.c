@@ -4,7 +4,6 @@
 
 #include "rel/main_rel/enemy_ctrl.h"
 #include "font.h"
-#include "dolphin/hw_regs.h"
 #include "lc_mtx.h"
 
 /* _prologue */

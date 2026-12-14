@@ -571,7 +571,6 @@ void fn_1_DB53C(void *arg0, f32 arg1) {
 #include "psvec.h"
 #include "rel/main_rel/bg_lig.h"
 #include "dolphin/types.h"
-#include "dolphin/hw_regs.h"
 #include "dolphin/gx.h"
 
 #ifndef GAME_MAIN_REL_BG_SAN_TYPES_H

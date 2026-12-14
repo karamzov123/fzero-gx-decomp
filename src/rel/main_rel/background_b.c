@@ -3,7 +3,6 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/background.h"
 
-#include "dolphin/hw_regs.h"
 
 /* begin game/main_rel/background_types.h (deltawave784/fzgx, CC0) */
 #ifndef GAME_MAIN_REL_BACKGROUND_TYPES_H

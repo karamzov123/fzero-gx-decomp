@@ -613,18 +613,7 @@ void fn_1_DD4DC(PhysObj *obj) {
 }
 
 /* fzgx-tu: fn_1_DD890 */
-/* begin game/vec3.h (deltawave784/fzgx, CC0) */
-#ifndef GAME_VEC3_H
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-// live_camera each carried an identical private copy); Vec3f likewise (car, screen_effect,
-// stcoli). Hand-owned (librarian).
-
-
-#endif  // GAME_VEC3_H
-
-/* end game/vec3.h */
+#include "game/vec3.h"
 
 
 #define FLAGS (*(u64 *)((u8 *)arg0 + 0x138))

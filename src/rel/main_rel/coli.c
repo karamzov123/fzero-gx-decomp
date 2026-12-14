@@ -7,7 +7,6 @@
 #include "rel/main_rel/background_curve.h"
 #include "dolphin/types.h"
 #include "dolphin/hw_regs.h"
-#include "game/vec3.h"
 #include "game/flag_bit.h"
 #include "psvec.h"
 #include "psvec_sub_vec3.h"
@@ -5085,17 +5084,6 @@ f32 fn_1_16E68(Vec3 *pos, s32 idx, s32 sub) {
 
 // a block can compile standalone and under the prologue. Hand-owned (librarian).
 
-/* begin game/vec3.h (deltawave784/fzgx, CC0) */
-
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3 likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-/* end game/vec3.h */
 
 /* end game/main_rel/stcoli_types.h */
 
@@ -6062,17 +6050,6 @@ void fn_1_1902C(StcoliNode *node, StcoliVec *vec, void *arg3, f32 value) {
 /* fzgx:end fn_1_1902C */
 
 /* fzgx:begin fn_1_192E8 */
-/* begin game/vec3.h (fork-deltawave784/windows-and-types@215f1cd8) */
-
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3f likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-/* end game/vec3.h */
 
 /* begin game/main_rel/car_test_types.h (fork-deltawave784/windows-and-types@215f1cd8) */
 
@@ -8783,17 +8760,6 @@ f32 fn_1_20258(Fn_1_20258 *self, f32 *out_ratio) {
 /* fzgx:end fn_1_20258 */
 
 /* fzgx:begin fn_1_203E4 */
-/* begin game/vec3.h (deltawave784/fzgx@7d73e43f (CC0)) */
-
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3f likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-/* end game/vec3.h */
 
 /* The current matrix (mtxA) lives in the locked cache. */
 

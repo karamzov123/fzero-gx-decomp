@@ -4,7 +4,6 @@
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "dolphin/types.h"
-#include "dolphin/hw_regs.h"
 #include "game/vec3.h"
 #include "game/pad.h"
 #include "psvec.h"
@@ -9106,30 +9105,6 @@ void fn_1_9724C(void *rob) {
 
 /* end game/main_rel/motasglist_types.h */
 
-/* begin sofdec/adxt.h (fork-deltawave784/windows-and-types@215f1cd8) */
-
-#define SOFDEC_ADXT_H
-
-/* CRI ADX talker (ADXT) handle, shared by the ADXT_* / adxt_* units of the DOL. */
-
-/* begin layout_check.h (fork-deltawave784/windows-and-types@215f1cd8) */
-
-#define LAYOUT_CHECK_H
-
-/* Compile-time layout checks for owned types. They declare array typedefs
- * only, so they emit no code or data under MWCC: a wrong size or offset is
- * a negative array bound and fails the compile. */
-
-#define LAYOUT_CHECK_JOIN2(a, b) a##b
-
-#define LAYOUT_CHECK_JOIN(a, b) LAYOUT_CHECK_JOIN2(a, b)
-
-#define CHECK_SIZE(T, size) \
-    typedef char LAYOUT_CHECK_JOIN(layout_size_, T)[(sizeof(T) == size) ? 1 : -1]
-
-#define CHECK_OFFSET(T, field, offset) \
-    typedef char LAYOUT_CHECK_JOIN(LAYOUT_CHECK_JOIN(layout_offset_, T), __LINE__) \
-        [((size_t)&((T *)0)->field == offset) ? 1 : -1]
 
 void fn_1_97288(struct fn_1_97288_Arg0 *arg0) {
     char path[64];

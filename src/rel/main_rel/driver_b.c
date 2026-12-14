@@ -1,6 +1,5 @@
 #include "types.h"
 #include "version.h"
-#include "dolphin/hw_regs.h"
 #include "dolphin/GXVert.h"
 
 typedef struct {

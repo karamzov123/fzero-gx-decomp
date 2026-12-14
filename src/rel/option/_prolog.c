@@ -4,7 +4,6 @@
 #include "ppc_intrinsics.h"
 #include "font.h"
 #include "game/pad.h"
-#include "dolphin/hw_regs.h"
 #include "dolphin/GXVert.h"
 #include "mathutil_sum_of_sq_2.h"
 

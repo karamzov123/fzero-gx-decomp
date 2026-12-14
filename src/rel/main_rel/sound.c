@@ -2730,50 +2730,6 @@ end:
     return;
 }
 
-/* begin sofdec/adxt.h (deltawave784/fzgx, CC0) */
-#ifndef SOFDEC_ADXT_H
-#define SOFDEC_ADXT_H
-
-/* CRI ADX talker (ADXT) handle, shared by the ADXT_* / adxt_* units of the DOL. */
-
-/* begin layout_check.h (deltawave784/fzgx, CC0) */
-#ifndef LAYOUT_CHECK_H
-#define LAYOUT_CHECK_H
-
-/* Compile-time layout checks for owned types. They declare array typedefs
- * only, so they emit no code or data under MWCC: a wrong size or offset is
- * a negative array bound and fails the compile. */
-#define LAYOUT_CHECK_JOIN2(a, b) a##b
-#define LAYOUT_CHECK_JOIN(a, b) LAYOUT_CHECK_JOIN2(a, b)
-#define CHECK_SIZE(T, size) \
-    typedef char LAYOUT_CHECK_JOIN(layout_size_, T)[(sizeof(T) == size) ? 1 : -1]
-#define CHECK_OFFSET(T, field, offset) \
-    typedef char LAYOUT_CHECK_JOIN(LAYOUT_CHECK_JOIN(layout_offset_, T), __LINE__) \
-        [((size_t)&((T *)0)->field == offset) ? 1 : -1]
-
-#endif
-
-/* end layout_check.h */
-
-
-
-
-
-
-
-CHECK_OFFSET(ADXTHandle, decoder, 0x4);
-CHECK_OFFSET(ADXTHandle, output_volume, 0x40);
-CHECK_OFFSET(ADXTHandle, error_code, 0x60);
-CHECK_OFFSET(ADXTHandle, stream_loop_enabled, 0x6C);
-CHECK_OFFSET(ADXTHandle, amplifier, 0x74);
-CHECK_OFFSET(ADXTHandle, linked_stream_controller, 0x94);
-CHECK_OFFSET(ADXTHandle, playback_time, 0x9C);
-CHECK_OFFSET(ADXTHandle, pending_file_sectors, 0xBC);
-CHECK_SIZE(ADXTHandle, 0xC0);
-
-#endif
-
-/* end sofdec/adxt.h */
 
 
 
@@ -2873,50 +2829,6 @@ void fn_1_A2210(u8 cue)
     lbl_1_bss_6F23C = flags | 0x20;
 }
 
-/* begin sofdec/adxt.h (deltawave784/fzgx, CC0) */
-#ifndef SOFDEC_ADXT_H
-#define SOFDEC_ADXT_H
-
-/* CRI ADX talker (ADXT) handle, shared by the ADXT_* / adxt_* units of the DOL. */
-
-/* begin layout_check.h (deltawave784/fzgx, CC0) */
-#ifndef LAYOUT_CHECK_H
-#define LAYOUT_CHECK_H
-
-/* Compile-time layout checks for owned types. They declare array typedefs
- * only, so they emit no code or data under MWCC: a wrong size or offset is
- * a negative array bound and fails the compile. */
-#define LAYOUT_CHECK_JOIN2(a, b) a##b
-#define LAYOUT_CHECK_JOIN(a, b) LAYOUT_CHECK_JOIN2(a, b)
-#define CHECK_SIZE(T, size) \
-    typedef char LAYOUT_CHECK_JOIN(layout_size_, T)[(sizeof(T) == size) ? 1 : -1]
-#define CHECK_OFFSET(T, field, offset) \
-    typedef char LAYOUT_CHECK_JOIN(LAYOUT_CHECK_JOIN(layout_offset_, T), __LINE__) \
-        [((size_t)&((T *)0)->field == offset) ? 1 : -1]
-
-#endif
-
-/* end layout_check.h */
-
-
-
-
-
-
-
-CHECK_OFFSET(ADXTHandle, decoder, 0x4);
-CHECK_OFFSET(ADXTHandle, output_volume, 0x40);
-CHECK_OFFSET(ADXTHandle, error_code, 0x60);
-CHECK_OFFSET(ADXTHandle, stream_loop_enabled, 0x6C);
-CHECK_OFFSET(ADXTHandle, amplifier, 0x74);
-CHECK_OFFSET(ADXTHandle, linked_stream_controller, 0x94);
-CHECK_OFFSET(ADXTHandle, playback_time, 0x9C);
-CHECK_OFFSET(ADXTHandle, pending_file_sectors, 0xBC);
-CHECK_SIZE(ADXTHandle, 0xC0);
-
-#endif
-
-/* end sofdec/adxt.h */
 /* begin game/main_rel/sound_types.h (deltawave784/fzgx, CC0) */
 #ifndef GAME_MAIN_REL_SOUND_TYPES_H
 #define GAME_MAIN_REL_SOUND_TYPES_H
@@ -3021,50 +2933,6 @@ void fn_1_A24CC(void) {
     lbl_1_bss_6F1E0 = 0;
 }
 
-/* begin sofdec/adxt.h (deltawave784/fzgx, CC0) */
-#ifndef SOFDEC_ADXT_H
-#define SOFDEC_ADXT_H
-
-/* CRI ADX talker (ADXT) handle, shared by the ADXT_* / adxt_* units of the DOL. */
-
-/* begin layout_check.h (deltawave784/fzgx, CC0) */
-#ifndef LAYOUT_CHECK_H
-#define LAYOUT_CHECK_H
-
-/* Compile-time layout checks for owned types. They declare array typedefs
- * only, so they emit no code or data under MWCC: a wrong size or offset is
- * a negative array bound and fails the compile. */
-#define LAYOUT_CHECK_JOIN2(a, b) a##b
-#define LAYOUT_CHECK_JOIN(a, b) LAYOUT_CHECK_JOIN2(a, b)
-#define CHECK_SIZE(T, size) \
-    typedef char LAYOUT_CHECK_JOIN(layout_size_, T)[(sizeof(T) == size) ? 1 : -1]
-#define CHECK_OFFSET(T, field, offset) \
-    typedef char LAYOUT_CHECK_JOIN(LAYOUT_CHECK_JOIN(layout_offset_, T), __LINE__) \
-        [((size_t)&((T *)0)->field == offset) ? 1 : -1]
-
-#endif
-
-/* end layout_check.h */
-
-
-
-
-
-
-
-CHECK_OFFSET(ADXTHandle, decoder, 0x4);
-CHECK_OFFSET(ADXTHandle, output_volume, 0x40);
-CHECK_OFFSET(ADXTHandle, error_code, 0x60);
-CHECK_OFFSET(ADXTHandle, stream_loop_enabled, 0x6C);
-CHECK_OFFSET(ADXTHandle, amplifier, 0x74);
-CHECK_OFFSET(ADXTHandle, linked_stream_controller, 0x94);
-CHECK_OFFSET(ADXTHandle, playback_time, 0x9C);
-CHECK_OFFSET(ADXTHandle, pending_file_sectors, 0xBC);
-CHECK_SIZE(ADXTHandle, 0xC0);
-
-#endif
-
-/* end sofdec/adxt.h */
 
 typedef struct {
     ADXTHandle *unk_0;

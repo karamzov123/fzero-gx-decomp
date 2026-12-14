@@ -4,7 +4,6 @@
 #include "rel/main_rel/globals.h"
 #include "font.h"
 #include "psvec.h"
-#include "dolphin/hw_regs.h"
 #include "game/vec3.h"
 #include "mathutil.h"
 #include "mathutil_vec_distance_sq.h"

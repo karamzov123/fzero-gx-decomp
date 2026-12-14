@@ -4807,17 +4807,7 @@ void fn_1_23640(Sig_fn_1_23640_Fn_1_23640 *self, int value) {
 
 // a block can compile standalone and under the prologue. Hand-owned (librarian).
 
-/* begin game/vec3.h (deltawave784/fzgx, CC0) */
 
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3 likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-/* end game/vec3.h */
 
 /* end game/main_rel/stcoli_types.h */
 
@@ -7141,17 +7131,7 @@ void fn_1_28F08(ScaleInfo *scale, Vec3 *src, f32 bias)
 /* fzgx:end fn_1_28F08 */
 
 /* fzgx:begin fn_1_29044 */
-/* begin game/vec3.h (deltawave784/windows-and-types@cf9407c75) */
 
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3f likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-/* end game/vec3.h */
 
 void fn_1_29044(Object29044 *self, Vec3 *vec, void *arg2)
 {
@@ -7311,17 +7291,7 @@ void fn_1_290E8(Racer290E8 *p)
 
 // a block can compile standalone and under the prologue. Hand-owned (librarian).
 
-/* begin game/vec3.h (deltawave784/fzgx, CC0) */
 
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3 likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-/* end game/vec3.h */
 
 /* end game/main_rel/stcoli_types.h */
 
@@ -8388,17 +8358,7 @@ const f32 stcoli_unknown_BAC[2] = {9990.0f, -10.0f};
 
 // a block can compile standalone and under the prologue. Hand-owned (librarian).
 
-/* begin game/vec3.h (deltawave784/fzgx, CC0) */
 
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3 likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-/* end game/vec3.h */
 
 /* end game/main_rel/camera_types.h */
 
@@ -8478,17 +8438,7 @@ f32 fn_1_2BD30(StcoliObj2BD30 *obj, StcoliOut2BD30 *out, Vec3 *src) {
 
 // a block can compile standalone and under the prologue. Hand-owned (librarian).
 
-/* begin game/vec3.h (deltawave784/fzgx, CC0) */
 
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3 likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-/* end game/vec3.h */
 
 /* end game/main_rel/camera_types.h */
 

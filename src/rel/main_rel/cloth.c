@@ -9,7 +9,6 @@
 #include "mathutil.h"
 #include "mathutil_vec_distance_sq.h"
 #include "rel/main_rel/globals.h"
-#include "dolphin/hw_regs.h"
 #include "dolphin/gx.h"
 #include "fpscr.h"
 

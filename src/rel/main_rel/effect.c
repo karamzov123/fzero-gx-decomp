@@ -5962,17 +5962,7 @@ void fn_1_5D91C(Fn5D91CObj *obj) {
 
 // a block can compile standalone and under the prologue. Hand-owned (librarian).
 
-/* begin game/vec3.h (deltawave784/fzgx, CC0) */
 
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3f_5DFA4 likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-/* end game/vec3.h */
 
 /* end game/main_rel/camera_types.h */
 
@@ -8084,17 +8074,7 @@ void fn_1_63518(Effect_63518_63518 *effect) {
 
 // a block can compile standalone and under the prologue. Hand-owned (librarian).
 
-/* begin game/vec3.h (deltawave784/fzgx, CC0) */
 
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3f_635BC likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-/* end game/vec3.h */
 
 /* game/vec3.h: inlined above */
 

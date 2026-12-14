@@ -1,7 +1,6 @@
 #include "types.h"
 #include "rel/main_rel/part_display.h"
 #include "ppc_intrinsics.h"
-#include "dolphin/hw_regs.h"
 #include "mathutil_lc.h"
 #include "mathutil_mtxA_translate_col.h"
 

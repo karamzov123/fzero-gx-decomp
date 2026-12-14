@@ -3126,27 +3126,7 @@ void fn_1_ECF68(void) {
 
 #include "dolphin/ar.h"
 
-/* begin game/vec3.h (deltawave784/fzgx@13b0aeca (CC0)) */
-
-#ifndef GAME_VEC3_H
-
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3f likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-#ifndef FZGX_TYPEDEF_Vec3
-
-#define FZGX_TYPEDEF_Vec3
-
-#endif
-
-#endif  // GAME_VEC3_H
-
-/* end game/vec3.h */
+#include "game/vec3.h"
 
 #ifndef FZGX_TYPEDEF_FnObject
 

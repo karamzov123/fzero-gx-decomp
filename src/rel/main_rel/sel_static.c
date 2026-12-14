@@ -6,7 +6,6 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/sel_static.h"
 #include "rel/profile/profile_state.h"
-#include "dolphin/hw_regs.h"
 #include "psvec.h"
 #include "dolphin/os/OSTime.h"
 

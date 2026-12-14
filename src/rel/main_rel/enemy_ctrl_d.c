@@ -1,7 +1,6 @@
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
-#include "dolphin/hw_regs.h"
 #include "game/vec3.h"
 #include "mathutil.h"
 #include "mathutil_vec_cross_prod.h"
