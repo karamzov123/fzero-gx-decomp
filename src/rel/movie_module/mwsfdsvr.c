@@ -30,7 +30,6 @@ extern int fn_12_34FD0(ADXStream *stream);                       /* MWSTM_IsFsSt
 extern void fn_12_3500C(MwsPlayer *player);                      /* MWSFSEE_ChkSupply */
 extern void fn_12_3858C(MwsPlayer *player);                      /* MWSFCRE_SetSupplySj */
 extern void fn_12_39A18(MwsPlayer *player);                      /* mwPlySfdStart */
-extern void mwSfdPause(MwsPlayer *player, int paused);
 
 MwsPlayer *lbl_12_bss_1CC60; /* mwsfd_hn_last */
 int lbl_12_bss_1CC5C; /* mwg_vcnt */

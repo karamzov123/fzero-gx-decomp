@@ -4361,3 +4361,16 @@ each ten-minute block uses all frame numbers, and the remaining nine skip
 two or four each. The linker supplies the final four bytes before C78 as
 alignment padding. The extracted USA decoder text matches byte for byte.
 Removing pool_data off still shrinks fn_12_2814C from 440 to 436 bytes.
+
+### MWPLY start, stop and pause
+
+In mwsfdply.c, fn_12_39930 calls fn_12_39678 while the start paths contain
+the decoder stop and pause operations. The player interface in mwsfdcre.c
+also stores mwSfdPause, and creation calls fn_12_390E4. Shared inline bodies
+with external entry points preserve both uses. GC/1.3.2 with -inline
+on,noauto,deferred reproduces the full extracted USA .text without the
+dont_inline override or four stripped helper bodies. The AFS and filename
+diagnostics occupy the first two read-only objects, before the floating
+constants. The 663 bytes of .rodata match the extracted data before the
+linker's final alignment byte. The compiler setting and declarations are
+reconstructed from the call sites and layout.

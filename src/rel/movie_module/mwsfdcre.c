@@ -106,7 +106,6 @@ extern int fn_12_35DB4(int width, int height);                               /* 
 extern void fn_12_388C4(MwsPlayer *player, int error);                       /* MWSFLIB_SfdErrFunc */
 extern int fn_12_38AE0(void);                                                /* MWSFD_GetUsePicUsr */
 extern void fn_12_38DC8(MwsPlayer *player);                                  /* MWSFPLY_SetFlowLimit */
-extern void fn_12_390E4(MwsPlayer *player);                                  /* mwSfdStopDec */
 extern void fn_12_3A960(MwsPlayer *player, int enabled);                     /* MWSFSVR_SetHnSfdSvrFlg */
 extern void fn_12_3A968(MwsPlayer *player, int enabled);                     /* MWSFSVR_SetHnMwplySvrFlg */
 extern void fn_12_3B15C(MwsStHandle *sound);                                 /* MWSST_Destroy */
@@ -116,7 +115,6 @@ extern void fn_12_39930(MwsPlayer *player, const char *filename);
 extern void fn_12_3901C(MwsPlayer *player);
 extern int fn_12_3A264(MwsPlayer *player);
 extern void fn_12_39F48(MwsPlayer *player, int *value, int *scale);
-extern void mwSfdPause(MwsPlayer *player, int paused);
 extern void fn_12_39EF8(MwsPlayer *player, int volume);
 extern int fn_12_39EA4(MwsPlayer *player);
 extern void fn_12_39E54(MwsPlayer *player, int channel, int pan);

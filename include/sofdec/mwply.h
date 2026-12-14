@@ -237,6 +237,8 @@ int fn_12_38A0C(int error);             /* MWSFLIB_SetErrCode */
 int fn_12_3A36C(MwsPlayer *player);     /* MWSFD_IsEnableHndl */
 void fn_12_3A3CC(MwsPlayer *player, int condition, int value); /* MWSFD_SetCond */
 SfdHandle *fn_12_3A7D8(MwsPlayer *player); /* mwPlyGetSfdHn */
+void fn_12_390E4(MwsPlayer *player); /* mwSfdStopDec */
+void mwSfdPause(MwsPlayer *player, int paused);
 void mwSfdDestroy(void *handle);
 
 #endif
