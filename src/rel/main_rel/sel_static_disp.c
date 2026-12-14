@@ -3767,8 +3767,6 @@ void fn_1_13C1A0(u8 *arg0) {
     fn_1_138144( (s32)(void*)(buf), lbl_1_bss_8B3A0.unk_94 & 0x40000000);
 }
 
-/* WARNING: compiler-diff device, not original code: 59 rows without it */
-#pragma opt_propagation off
 void fn_1_13C5EC(u8 arg0) {
     FontDrawPacket packet;
     GXColor hi;
@@ -3781,7 +3779,7 @@ void fn_1_13C5EC(u8 arg0) {
     s32 selected;
     s32 tick;
     s32 glow;
-    f32 frame;
+    f32 t;
     s32 icon;
     s16 idx;
     f32 alpha;
@@ -3820,8 +3818,10 @@ void fn_1_13C5EC(u8 arg0) {
             }
             if ((((s32)fn_1_40F34()) > 75) ? 0 : (((s32)fn_1_40F34()) >= 60)) {
                 tick = ((s32)fn_1_40F34()) - 60;
-                frame = tick % 30;
-                glow = (255.0f * lbl_8006D188((s32)(65536.0f * frame / 30.0f)));
+                /* the frame number becomes the angle in place, as `t` does in fn_1_13EF64 */
+                t = tick % 30;
+                t = 65536.0f * t / 30.0f;
+                glow = 255.0f * lbl_8006D188((s32)t);
             } else {
                 glow = 0;
             }
@@ -3920,7 +3920,6 @@ void fn_1_13C5EC(u8 arg0) {
         fn_1_141A80(id);
     }
 }
-#pragma opt_propagation reset
 
 static inline void setTimerColor(GXColor color) {
     fn_1_49514(&color);
