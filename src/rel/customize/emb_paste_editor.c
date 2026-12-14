@@ -2014,148 +2014,101 @@ void fn_3_104C4(void) {
  }
 }
 
-/* lbl_3_bss_87040 seen from one entry's slot offset (entry = slot + 0x20) */
-typedef struct {
-    u8 pad_0[0x24];
-    u32 unk_24;
-    S16Vec3 unk_28;
-    u8 pad_2E[0x1A];
-    PasteView unk_48;
-    f32 unk_60;
-    f32 unk_64;
-} PasteSlotAt;
-
-/* Editor setup context: members stay register variables (constants assigned
- * to plain locals would be folded into their uses). */
-typedef struct {
-    PasteSlotAt *slot;
-    u32 state;
-    u8 *slots;
-    u32 zero;
-    PasteView *view;
-    PasteCam *cam;
-} EditSetup;
-
-#define BANK_COUNT(p) (lbl_3_bss_87000[(p)->unk_3C].unk_0)
+#define STATE lbl_3_bss_7EDD8
+#define PAD lbl_1_bss_9F8[STATE.unk_14]
+#define BANK lbl_3_bss_87000[STATE.unk_3C]
+#define ENTRY lbl_3_bss_87040.unk_20[STATE.unk_15]
+#define CAM lbl_3_bss_9F640
+#define VIEW lbl_3_bss_9F690
 #undef CLAMP
 #define CLAMP(x, lo, hi) (((x) < (lo)) ? (lo) : (((x) > (hi)) ? (hi) : (x)))
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off (134 diff lines without) */
-#pragma opt_propagation off
 void fn_3_106FC(void) {
-    u16 *buttons;
-    PasteState *q;
-    u32 index;
-    PasteState *p;
-    s32 next;
-    u8 row;
-    u8 top;
-
-    p = &lbl_3_bss_7EDD8;
-    top = p->unk_1E;
-    next = top + 1;
-    row = p->unk_1F;
-    if (row + next > BANK_COUNT(p)) {
-        p->unk_1E = CLAMP(top - 1, 0, BANK_COUNT(p) - 1);
+    if (STATE.unk_1F + STATE.unk_1E + 1 > BANK.unk_0) {
+        STATE.unk_1E = CLAMP(STATE.unk_1E - 1, 0, BANK.unk_0 - 1);
     }
-
-    buttons = &lbl_1_bss_9F8[0].pressed.buttons;
-    q = &lbl_3_bss_7EDD8;
-    if ((buttons[q->unk_14 * 10] >> 4) & 1) {
-        q->unk_10 = q->unk_C;
-        q->unk_C = 0x1000000;
+    if (PAD_BIT(PAD.pressed.buttons, 4)) {
+        STATE.unk_10 = STATE.unk_C;
+        STATE.unk_C = 0x1000000;
     }
-    if ((lbl_1_bss_9F8[index = q->unk_14].repeat.buttons & 1) || (lbl_1_bss_9F8[index].repeat.analog & 1)) {
-        if (p->unk_1F == 0) {
-            if (p->unk_1E != 0) {
-                lbl_3_bss_7EDD8.unk_21 = 10;
-                lbl_3_bss_7EDD8.unk_20 = 0;
-                p->unk_1E--;
+    if (PAD_BIT(PAD.repeat.buttons, 0) || PAD_BIT(PAD.repeat.analog, 0)) {
+        if (STATE.unk_1F == 0) {
+            if (STATE.unk_1E != 0) {
+                STATE.unk_21 = 10;
+                STATE.unk_20 = 0;
+                STATE.unk_1E--;
                 fn_1_A2D84(0xA9010000);
             }
         } else {
-            p->unk_1F--;
+            STATE.unk_1F--;
             fn_1_A2D84(0xA9010000);
         }
     }
-    index = q->unk_14;
-    if (((lbl_1_bss_9F8[index].repeat.buttons >> 1) & 1) || ((lbl_1_bss_9F8[index].repeat.analog >> 1) & 1)) {
-        if (p->unk_1F > 7) {
-            if (p->unk_1E + 9 < lbl_3_bss_87000[p->unk_3C].unk_0) {
-                lbl_3_bss_7EDD8.unk_20 = 10;
-                lbl_3_bss_7EDD8.unk_21 = 0;
-                p->unk_1E++;
+    if (PAD_BIT(PAD.repeat.buttons, 1) || PAD_BIT(PAD.repeat.analog, 1)) {
+        if (STATE.unk_1F > 7) {
+            if (STATE.unk_1E + 9 < BANK.unk_0) {
+                STATE.unk_20 = 10;
+                STATE.unk_21 = 0;
+                STATE.unk_1E++;
                 fn_1_A2D84(0xA9010000);
             }
         } else {
-            p->unk_1F++;
+            STATE.unk_1F++;
             fn_1_A2D84(0xA9010000);
         }
     }
-    if ((lbl_1_bss_9F8[q->unk_14].repeat.analog >> 8) & 1) {
-        p->unk_3C = (p->unk_3C + 2) % 3;
+    if (PAD_BIT(PAD.repeat.analog, 8)) {
+        STATE.unk_3C = (STATE.unk_3C + 2) % 3;
         fn_1_A2D84(0xA9010000);
     }
-    if ((lbl_1_bss_9F8[q->unk_14].repeat.analog >> 9) & 1) {
-        p->unk_3C = (p->unk_3C + 1) % 3;
+    if (PAD_BIT(PAD.repeat.analog, 9)) {
+        STATE.unk_3C = (STATE.unk_3C + 1) % 3;
         fn_1_A2D84(0xA9010000);
     }
-    if ((lbl_1_bss_9F8[q->unk_14].pressed.buttons >> 8) & 1) {
-        u32 bank = p->unk_3C;
-        if (lbl_3_bss_87000[bank].unk_8 != NULL) {
-            if (lbl_3_bss_87000[bank].unk_8[p->unk_1E + p->unk_1F] != NULL &&
-                ((u8 *)lbl_3_bss_87000[bank].unk_4)[p->unk_1E + p->unk_1F] != 0) {
-                PasteState *r;
-                u8 *recs;
-                EditSetup e;
+    if (PAD_BIT(PAD.pressed.buttons, 8)) {
+        if (BANK.unk_8 != NULL) {
+            if (BANK.unk_8[STATE.unk_1E + STATE.unk_1F] != NULL && BANK.unk_4[STATE.unk_1E + STATE.unk_1F] != 0) {
                 fn_1_A2D84(0xA9010100);
-                r = &lbl_3_bss_7EDD8;
-                e.slots = (u8 *)&lbl_3_bss_87040;
-                recs = e.slots + 0x20;
-                e.slot = (PasteSlotAt *)(e.slots + r->unk_15 * 0x2060);
-                e.state = 0x2000000;
-                e.zero = 0;
-                e.view = &lbl_3_bss_9F640.view;
-                e.cam = &lbl_3_bss_9F690;
-                r->unk_26.x = 0x3FFF;
-                r->unk_26.y = e.zero;
-                e.slot->unk_24 |= 0x80000000;
-                e.slot->unk_28 = r->unk_26;
-                e.view->a.z = 5.0f;
-                e.view->a.x = 0.0f;
-                e.view->a.y = 0.0f;
-                e.view->b.x = 0.0f;
-                e.view->b.y = 0.0f;
-                e.view->b.z = 0.0f;
-                e.slot->unk_60 = e.slot->unk_64 = 0.35f;
-                e.slot->unk_48 = *e.view;
-                r->unk_10 = e.zero;
-                r->unk_C = e.state;
-                e.cam->view.a.x = 0.0f;
-                e.cam->view.a.y = 0.0f;
-                e.cam->view.a.z = 5.0f;
-                e.cam->view.b.x = 0.0f;
-                e.cam->view.b.y = 0.0f;
-                e.cam->view.b.z = 0.0f;
-                *(s16 *)(recs + r->unk_15 * 0x2060) = r->unk_1C;
-                fn_80008BA8((u8 *)e.slot + 0x80,
-                            lbl_3_bss_87000[p->unk_3C].unk_8[p->unk_1E + p->unk_1F], 0x2000);
-                fn_3_11994(r->unk_15, r->unk_1C, (PasteEntry *)((u8 *)&lbl_3_bss_7EE40 + 0x20), (PasteEntry *)recs);
+                STATE.unk_10 = 0;
+                STATE.unk_C = 0x2000000;
+                ENTRY.unk_4 |= 0x80000000;
+                CAM.view.a.z = 5.0f;
+                CAM.view.a.x = 0.0f;
+                CAM.view.a.y = 0.0f;
+                CAM.view.b.x = 0.0f;
+                CAM.view.b.y = 0.0f;
+                CAM.view.b.z = 0.0f;
+                VIEW.view.a.x = 0.0f;
+                VIEW.view.a.y = 0.0f;
+                VIEW.view.a.z = 5.0f;
+                VIEW.view.b.x = 0.0f;
+                VIEW.view.b.y = 0.0f;
+                VIEW.view.b.z = 0.0f;
+                STATE.unk_26.x = 0x3FFF;
+                STATE.unk_26.y = 0;
+                ENTRY.unk_8 = STATE.unk_26;
+                ENTRY.unk_40 = ENTRY.unk_44 = 0.35f;
+                ENTRY.unk_28 = CAM.view;
+                ENTRY.unk_0 = STATE.unk_1C;
+                fn_80008BA8(ENTRY.unk_60, BANK.unk_8[STATE.unk_1E + STATE.unk_1F], 0x2000);
+                fn_3_11994(STATE.unk_15, STATE.unk_1C, lbl_3_bss_7EE40.unk_20, lbl_3_bss_87040.unk_20);
             }
         }
     }
-    if ((lbl_1_bss_9F8[q->unk_14].pressed.buttons >> 9) & 1) {
+    if (PAD_BIT(PAD.pressed.buttons, 9)) {
         fn_1_A2D84(0xA9010200);
         /* Retail tests the flag with a register rotate. */
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (!PPC_RLWNM(lbl_3_bss_7EE40.unk_0, 2, 31, 31)) {
-            lbl_3_bss_7EDD8.unk_C = 0x40000000;
+            STATE.unk_C = 0x40000000;
         } else {
-            lbl_3_bss_7EDD8.unk_C = 0x10000000;
+            STATE.unk_C = 0x10000000;
         }
     }
 }
-#pragma opt_propagation reset
+#undef PAD
+#undef BANK
+#undef ENTRY
 
 void fn_3_10B68(void) {
     if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].repeat.analog, 0)) {
