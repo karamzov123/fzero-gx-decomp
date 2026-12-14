@@ -389,6 +389,7 @@ void fn_1_8B10(fn_1_8B10_CameraObject *camera, CameraOutput *output) {
 #include "mathutil_lc.h"
 #include "mathutil_mtxA_set_translate.h"
 #include "mathutil_mtxA_point_z.h"
+#include "psvec_set_xyz.h"
 /* begin game/main_rel/car_test_types.h (deltawave784/windows-and-types@cf9407c75) */
 #ifndef GAME_MAIN_REL_CAR_TEST_TYPES_H
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
@@ -641,27 +642,6 @@ static u32 lbl_1_data_37C4[0x60] = {
 static inline int bad90(f32 x) {
 return (*(u32 *)&x & 0x7F800000) == 0x7F800000;
 }
-static inline f32 sub_scaled90(f32 v, f32 y, f32 k) { return y - (f32)(v * k); }
-static inline void set90(V90 *v, f32 x, f32 y, f32 z) {
-f32 tz = z;
-f32 ty = y;
-f32 tx = x;
-v->x = tx;
-v->y = ty;
-v->z = tz;
-}
-/* Remaining volatile-store spelling of mathutil_mtxA_set_translate: under opt_propagation off the kernel
- * changes the lis/stfs scheduling at these three sites. The other six sites use the kernel. */
-static inline void trans90(V90 *v) {
-u32 lc;
-f32 x = v->x;
-f32 y = v->y;
-f32 z = v->z;
-lc = LC_BASE;
-((f32 *)lc)[3] = x;
-((volatile f32 *)lc)[7] = y;  /* fzgx-allow: S2 volatile view keeps the verified load order */
-((volatile f32 *)lc)[11] = z;  /* fzgx-allow: S2 volatile view keeps the verified load order */
-}
 #define CLAMPV90(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
 static inline f32 scale_clamp90(f32 v, f32 k, f32 lo, f32 hi) { return CLAMPV90(v * k, lo, hi); }
 static inline f64 rate_clamp90(f64 v) { f32 lo = 0.01f; return CLAMPV90(v, lo, 0.05); }
@@ -671,13 +651,8 @@ static inline f64 rate_clamp90(f64 v) { f32 lo = 0.01f; return CLAMPV90(v, lo, 0
 /* speed-dependent fov blend rate, clamped to [0.01, 0.05] */
 #define FOVRATE90(speed) (0.05 - 4e-5f * (speed))
 static inline void fn_1_90E0_call_lbl_8006E0B4(f32 a0, f32 a1, f32 a2) { lbl_8006E0B4(a0, a1, a2); }
-/* WARNING: compiler-diff device, not original code. Its parts: opt_propagation off; the volatile views in
- * trans90 and of the constant copied after each trans90 call; the tz/ty/tx copies in set90; the inline
- * "side = " assignments. The plain body (no pragma, the kernel mathutil_mtxA_set_translate, plain constant
- * copies, side set once per case) matches except for 30 rows of register numbers in the NaN reset block at
- * the end (0.0f, 2.94f, 1.0f, 7.19 and 5.0f). The pragma fixes that block; the other parts then keep the
- * rest of the function unchanged under it. */
-#pragma opt_propagation off
+/* REVIEW NOTE: the four vec_set_xyz calls in the NaN reset block at the end are inferred; AX does not show them.
+ * With plain stores 30 rows differ there, all register numbers of the constants. */
 void fn_1_90E0(struct fn_1_90E0_Arg0 *arg0) {
 Sig_camera_get_target_orientation_camera_get_target_orientation_CameraObject * obj3;
 Sig_camera_get_target_orientation_camera_get_target_orientation_CameraObject *t3;
@@ -751,11 +726,8 @@ case 0: {
 arg0->unk_1E0 = 0;
 fn_1_ABAC((ABACObject *)arg0);
 fn_1_8B10((fn_1_8B10_CameraObject *)arg0, (CameraOutput *)&loc_110);
-{
-f32 bits;
-fovt = bits = CLAMPV90(t7, 0.0f, 1500.0f);
-if ((*(u32 *)&bits & 0x7F800000) == 0x7F800000) fovt = 0.0f;
-}
+fovt = CLAMPV90(t7, 0.0f, 1500.0f);
+if (bad90(fovt)) fovt = 0.0f;
 fovt /= 1500.0f;
 fovAdd = 53.0f * (f32)(fovt * fovt);
 x = loc_110.x0 + (fovt * (loc_110.x1 - loc_110.x0));
@@ -855,8 +827,8 @@ if (fn_1_8683C(arg0->unk_2) != 0)
 fn_1_869E0(arg0->unk_2, (u32 *)&loc_C8);
 else {
 lbl_8006DC6C(&loc_134);
-trans90((V90 *)&loc_D4);
-{ static const V90 up = {0.0f, 1.0f, 0.0f}; loc_C8 = *(const volatile V90 *)&up; }  /* fzgx-allow: S2 part of the marked device above fn_1_90E0 */
+mathutil_mtxA_set_translate((Vec3 *)&loc_D4);
+{ V90 up = {0.0f, 1.0f, 0.0f}; loc_C8 = up; }
 lbl_8006E1C0(&loc_C8, &loc_C8);
 }
 v2 = t8 & 2;
@@ -885,39 +857,47 @@ if (special) {
 special_camera90:
 switch (arg0->unk_A4) {
 case 4:
-arg0->unk_7C += (-(side = 0.5f) - arg0->unk_7C) * CLAMP90(arg0->unk_7C, 0.2);
-arg0->unk_80 += ((side = 0.5f) - arg0->unk_80) * CLAMP90(arg0->unk_80, 0.2);
+side = 0.5f;
+arg0->unk_7C += (-side - arg0->unk_7C) * CLAMP90(arg0->unk_7C, 0.2);
+arg0->unk_80 += (side - arg0->unk_80) * CLAMP90(arg0->unk_80, 0.2);
 break;
 case 1:
-arg0->unk_7C += (-(side = 1.5f) - arg0->unk_7C) * CLAMP90(arg0->unk_7C, 0.1);
-arg0->unk_80 += ((side = 1.5f) - arg0->unk_80) * CLAMP90(arg0->unk_80, 0.1);
+side = 1.5f;
+arg0->unk_7C += (-side - arg0->unk_7C) * CLAMP90(arg0->unk_7C, 0.1);
+arg0->unk_80 += (side - arg0->unk_80) * CLAMP90(arg0->unk_80, 0.1);
 break;
 case 2:
-arg0->unk_7C += (f32)(0.2f * (-(side = 2.3f) - arg0->unk_7C));
-arg0->unk_80 += (f32)(0.2f * ((side = 2.3f) - arg0->unk_80));
+side = 2.3f;
+arg0->unk_7C += (f32)(0.2f * (-side - arg0->unk_7C));
+arg0->unk_80 += (f32)(0.2f * (side - arg0->unk_80));
 break;
 default:
-arg0->unk_7C += (f32)(0.2f * (-(side = 2.3f) - arg0->unk_7C));
-arg0->unk_80 += (f32)(0.2f * ((side = 2.3f) - arg0->unk_80));
+side = 2.3f;
+arg0->unk_7C += (f32)(0.2f * (-side - arg0->unk_7C));
+arg0->unk_80 += (f32)(0.2f * (side - arg0->unk_80));
 break;
 }
 } else {
 switch (arg0->unk_A4) {
 case 4:
-arg0->unk_7C += ((side = 0.5f) - arg0->unk_7C) * CLAMP90(arg0->unk_7C, 0.2);
-arg0->unk_80 += ((side = 0.5f) - arg0->unk_80) * CLAMP90(arg0->unk_80, 0.2);
+side = 0.5f;
+arg0->unk_7C += (side - arg0->unk_7C) * CLAMP90(arg0->unk_7C, 0.2);
+arg0->unk_80 += (side - arg0->unk_80) * CLAMP90(arg0->unk_80, 0.2);
 break;
 case 1:
-arg0->unk_7C += ((side = 1.5f) - arg0->unk_7C) * CLAMP90(arg0->unk_7C, 0.2);
-arg0->unk_80 += ((side = 1.5f) - arg0->unk_80) * CLAMP90(arg0->unk_80, 0.2);
+side = 1.5f;
+arg0->unk_7C += (side - arg0->unk_7C) * CLAMP90(arg0->unk_7C, 0.2);
+arg0->unk_80 += (side - arg0->unk_80) * CLAMP90(arg0->unk_80, 0.2);
 break;
 case 2:
-arg0->unk_7C += (f32)(0.2f * ((side = 2.3f) - arg0->unk_7C));
-arg0->unk_80 += (f32)(0.2f * ((side = 2.3f) - arg0->unk_80));
+side = 2.3f;
+arg0->unk_7C += (f32)(0.2f * (side - arg0->unk_7C));
+arg0->unk_80 += (f32)(0.2f * (side - arg0->unk_80));
 break;
 default:
-arg0->unk_7C += (f32)(0.2f * ((side = 2.3f) - arg0->unk_7C));
-arg0->unk_80 += (f32)(0.2f * ((side = 2.3f) - arg0->unk_80));
+side = 2.3f;
+arg0->unk_7C += (f32)(0.2f * (side - arg0->unk_7C));
+arg0->unk_80 += (f32)(0.2f * (side - arg0->unk_80));
 break;
 }
 }
@@ -931,7 +911,7 @@ loc_A4 = arg0->unk_8C;
 loc_A4.y -= arg0->unk_7C;
 lbl_8006E1B0(&loc_A4, &arg0->unk_10);
 fn_8006E250((Vec3f *)&arg0->unk_28, (Vec3f *)&loc_A4);
-loc_A4.y = sub_scaled90(arg0->unk_80, loc_A4.y, 0.7f);
+{ f32 k = 0.7f; loc_A4.y -= (f32)(arg0->unk_80 * k); }
 lbl_8006E1B0(&loc_A4, &arg0->unk_28);
 }
 if ((u32)fn_1_58C4() == 1 && fn_1_F2F34() == 0) fn_1_FA450(arg0->unk_A6);
@@ -974,7 +954,7 @@ loc_80 = v;
 }
 lbl_8006DBAC((V90 *)(entry + (size_t)&((Sig_camera_get_target_orientation_camera_get_target_orientation_CameraObject *)0)->unk_594));
 lbl_8006E1B0(&loc_80, &loc_BC);
-{ static const V90 up = {0.0f, 1.0f, 0.0f}; loc_C8 = up; }
+{ V90 up = {0.0f, 1.0f, 0.0f}; loc_C8 = up; }
 lbl_8006E1C0(&loc_C8, &loc_C8);
 lbl_8006DC6C(&loc_134);
 mathutil_mtxA_set_translate((Vec3 *)&loc_D4);
@@ -1010,8 +990,8 @@ arg0->unk_1F8 = 120;
 if (arg0->unk_1F8) arg0->unk_1F8--;
 t3 = fn_1_86254(arg0->unk_2);
 lbl_8006DC6C(&loc_134);
-trans90((V90 *)&loc_D4);
-{ static const V90 up = {0.0f, 1.0f, 0.0f}; loc_C8 = *(const volatile V90 *)&up; }  /* fzgx-allow: S2 part of the marked device above fn_1_90E0 */
+mathutil_mtxA_set_translate((Vec3 *)&loc_D4);
+{ V90 up = {0.0f, 1.0f, 0.0f}; loc_C8 = up; }
 lbl_8006E1C0(&loc_C8, &loc_C8);
 arg0->unk_A4 = 5;
 fn_1_8B10((fn_1_8B10_CameraObject *)arg0, (CameraOutput *)&loc_110);
@@ -1026,8 +1006,8 @@ if (!(t4->unk_7C & 0x1000000))
 fn_1_90E0_call_lbl_8006E0B4(-t4->unk_108, 0.0f , 0.0f );
 lbl_8006E1B0(&loc_68, &loc_BC);
 lbl_8006DC6C(&loc_134);
-trans90((V90 *)&loc_D4);
-{ static const V90 up = {0.0f, 3.0f, 0.0f}; loc_68 = *(const volatile V90 *)&up; }  /* fzgx-allow: S2 part of the marked device above fn_1_90E0 */
+mathutil_mtxA_set_translate((Vec3 *)&loc_D4);
+{ V90 up = {0.0f, 3.0f, 0.0f}; loc_68 = up; }
 lbl_8006E1B0(&loc_68, &loc_74);
 if ((f32)(u32)arg0->unk_1F8 < 60.0f ) arg0->unk_1F4 -= 0.00027777778f;
 else arg0->unk_1F4 += 0.00027777778f;
@@ -1056,10 +1036,10 @@ if (bad) {
 lbl_8006D784(&arg0->unk_DC);
 lbl_8006D784(&arg0->unk_AC);
 lbl_8006D784(&arg0->unk_34);
-set90(&arg0->unk_10, 0.0f , 2.94f , 7.19 + (f32)(5.0f *arg0->unk_2));
-set90(&arg0->unk_1C, 0.0f , 2.94f , 7.19 + (f32)(5.0f *arg0->unk_2));
-set90(&arg0->unk_28, 0.0f , 1.0f , 5.0f *arg0->unk_2);
-set90(&arg0->unk_64, 0.0f, 1.0f, 0.0f);
+vec_set_xyz(&arg0->unk_10, 0.0f , 2.94f , 7.19 + (f32)(5.0f *arg0->unk_2));
+vec_set_xyz(&arg0->unk_1C, 0.0f , 2.94f , 7.19 + (f32)(5.0f *arg0->unk_2));
+vec_set_xyz(&arg0->unk_28, 0.0f , 1.0f , 5.0f *arg0->unk_2);
+vec_set_xyz(&arg0->unk_64, 0.0f, 1.0f, 0.0f);
 arg0->unk_8 = 55.0f;
 arg0->unk_C = fn_1_A6FE8();
 }
@@ -1086,7 +1066,6 @@ fn_1_54DCC((u8 *)arg0 + 0x15C);
 lbl_8006DB30();
 }
 
-#pragma opt_propagation reset
 static u8 lbl_1_data_39D4[0x58] = {
     0x50U, 0x45U, 0x52U, 0x53U, 0x3AU, 0x25U, 0x33U, 0x2EU, 0x31U, 0x66U, 0x0AU, 0x00U, 0x79U, 0x3AU, 0x25U, 0x36U,
     0x2EU, 0x32U, 0x66U, 0x20U, 0x79U, 0x5FU, 0x6FU, 0x66U, 0x73U, 0x3AU, 0x25U, 0x36U, 0x2EU, 0x32U, 0x66U, 0x0AU,
