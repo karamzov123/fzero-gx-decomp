@@ -60,7 +60,7 @@ extern void fn_1_A9868(void);
 extern void fn_1_A9FFC(s16, s16, s16, s16, GXColor);
 extern void fn_1_AA538(void);
 extern void fn_1_4E0F4(void);
-extern void fn_3_14794(u8 *, s16, s16, const GXColor *);
+extern void fn_3_14794(u8 *canvas, s16 x, s16 y, GXColor color);
 void fn_3_1683C(const FontDrawPacket *packet, FontVertex *vertices);
 void fn_3_169B8(void);
 void fn_3_16E14(s16, s16);
@@ -614,19 +614,11 @@ void fn_3_16FD0(u8 *canvas) {
     u32 i;
 
     for (i = 0; i < 64; i++) {
-        GXColor top = clear;
-        GXColor bottom;
-
-        fn_3_14794(canvas, i, 0, &top);
-        bottom = clear;
-        fn_3_14794(canvas, i, 63, &bottom);
+        fn_3_14794(canvas, i, 0, clear);
+        fn_3_14794(canvas, i, 63, clear);
     }
     for (i = 0; i < 64; i++) {
-        GXColor left = clear;
-        GXColor right;
-
-        fn_3_14794(canvas, 0, i, &left);
-        right = clear;
-        fn_3_14794(canvas, 63, i, &right);
+        fn_3_14794(canvas, 0, i, clear);
+        fn_3_14794(canvas, 63, i, clear);
     }
 }

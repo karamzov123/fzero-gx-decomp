@@ -81,7 +81,7 @@ extern void fn_3_BEF0(void);
 extern void fn_3_14008(void);
 extern u8 *fn_3_1401C(void);
 extern u8 *fn_3_1402C(u8 index);
-extern u32 fn_3_14064(void);
+extern u8 fn_3_14064(void);
 extern void fn_3_141A8(u32 flags);
 extern u8 fn_3_1441C(void);
 extern u8 fn_3_1443C(void);
@@ -596,7 +596,7 @@ void fn_3_18960(s16 time) {
                 TOOLKIT.arrow_up++;
             }
         }
-        if (TOOLKIT.sample_top + 20 < (u8)fn_3_14064()) {
+        if (TOOLKIT.sample_top + 20 < fn_3_14064()) {
             pulse = 0.4f * lbl_8006D188(32768.0f * (TOOLKIT.arrow_down / 10.0f));
             p = lbl_1_rodata_26F8;
             p.scale_y = p.scale_x = 1.0f + pulse;
@@ -899,7 +899,7 @@ void fn_3_1A648(EmblemEditor *editor) {
             }
             TOOLKIT.yes = 0;
         } else if (TOOLKIT.sample_col < 4) {
-            if (TOOLKIT.sample_top + TOOLKIT.sample_row * 5 + TOOLKIT.sample_col + 1 < (u8)fn_3_14064()) {
+            if (TOOLKIT.sample_top + TOOLKIT.sample_row * 5 + TOOLKIT.sample_col + 1 < fn_3_14064()) {
                 fn_1_A2D84(0xA9150600);
                 TOOLKIT.sample_col++;
             }
@@ -920,7 +920,7 @@ void fn_3_1A648(EmblemEditor *editor) {
     }
     if (PAD_BIT(PAD.repeat.buttons, 2) || PAD_BIT(PAD.repeat.analog, 2)) {
         if (!SAMPLE_QUESTION()) {
-            if (TOOLKIT.sample_top + 20 < (u8)fn_3_14064()) {
+            if (TOOLKIT.sample_top + 20 < fn_3_14064()) {
                 if (TOOLKIT.sample_row < 3) {
                     fn_1_A2D84(0xA9150600);
                     TOOLKIT.sample_row++;
@@ -929,12 +929,12 @@ void fn_3_1A648(EmblemEditor *editor) {
                     TOOLKIT.arrow_up = 10;
                     TOOLKIT.arrow_down = 0;
                     TOOLKIT.sample_top += 5;
-                    if (TOOLKIT.sample_col + TOOLKIT.sample_row * 5 + TOOLKIT.sample_top >= (u8)fn_3_14064()) {
+                    if (TOOLKIT.sample_col + TOOLKIT.sample_row * 5 + TOOLKIT.sample_top >= fn_3_14064()) {
                         TOOLKIT.sample_row--;
                     }
                 }
             } else if (TOOLKIT.sample_row < 3) {
-                if (TOOLKIT.sample_col + (TOOLKIT.sample_row + 1) * 5 + TOOLKIT.sample_top < (u8)fn_3_14064()) {
+                if (TOOLKIT.sample_col + (TOOLKIT.sample_row + 1) * 5 + TOOLKIT.sample_top < fn_3_14064()) {
                     fn_1_A2D84(0xA9150600);
                     TOOLKIT.sample_row++;
                 }
