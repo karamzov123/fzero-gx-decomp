@@ -182,50 +182,6 @@ typedef struct {
     u32 flags;
     u8 pad[0x1c];
 } fn_3_1F81C_CustomizeEntry;
-typedef struct fn_3_273F4_Pool {
-    u8 pad_0[0x1c];
-    f32 unk_1C;
-    u8 pad_20[0x40];
-    f32 unk_60;
-    u8 pad_64[0x11c];
-    f32 unk_180;
-    u8 pad_184[0x4];
-    f32 unk_188;
-    u8 pad_18C[0x44];
-    f32 unk_1D0;
-    u8 pad_1D4[0x58];
-    f32 unk_22C;
-    u8 pad_230[0x14c];
-    f32 unk_37C;
-    u8 pad_380[0x74];
-    f32 unk_3F4;
-    u8 pad_3F8[0xc];
-    f32 unk_404;
-    u8 pad_408[0x10];
-    f32 unk_418;
-    u8 pad_41C[0xf8];
-    f32 unk_514;
-    u8 pad_518[0x4];
-    f32 unk_51C;
-    u8 pad_520[0x24];
-    f32 unk_544;
-    u8 pad_548[0x1c];
-    f32 unk_564;
-    u8 pad_568[0x34];
-    u32 unk_59C;
-    u32 unk_5A0;
-    u32 unk_5A4;
-    u32 unk_5A8;
-    f32 unk_5AC;
-    f32 unk_5B0;
-    f32 unk_5B4;
-    f32 unk_5B8;
-    f32 unk_5BC;
-    f32 unk_5C0;
-    f32 unk_5C4;
-    f32 unk_5C8;
-    f32 unk_5CC;
-} fn_3_273F4_Pool;
 typedef struct CustomizeObject CustomizeObject;
 struct CustomizeObject {
     u8 pad0[0x18];
@@ -285,39 +241,11 @@ struct fn_3_1D338_a2460 {
     s16 unk6;
 };
 typedef struct {
-u8 unk_0;
-u8 pad_1[0x3];
-u32 unk_4;
-u8 unk_8;
-u8 pad_9[0x7];
-u8 unk_10;
-u8 pad_11[0x7];
-s16 unk_18;
-s16 unk_1A;
-s16 unk_1C;
-s16 unk_1E;
-s16 unk_20;
-s16 unk_22;
-s16 unk_24;
-u8 pad_26[0x4];
-s16 unk_2A;
-s16 unk_2C;
-u8 pad_2E[0xA2];
-} Obj_3_bss_20_273F4;
-typedef struct {
-u8 pad_0[0x2];
-s16 unk_2;
-f32 unk_4;
-s16 unk_8;
-u8 pad_A[0x4A6];
-} Obj_3_bss_6D8C0_273F4;
-typedef struct {
     u8 pad_0[0x390];
     u32 flags;
 } fn_3_2C73C_Obj;
 typedef struct fn_3_1D338_a2460  fn_3_1D338_V_lbl_3_bss_A2460;
 extern char *lbl_1_data_21078[];
-typedef char * (*fn_3_273F4_F_fn_1_14EA74)(s32, char *, s16);
 typedef s32 (*fn_3_286BC_F_fn_1_F7C48)(s16);
 typedef u32 (*fn_3_286BC_F_fn_3_278F8)(s16, s16, u32, s16, s16, s16, s16, s16, u32, u32, u32);
 typedef void (*fn_3_286BC_F_fn_3_28378)(s16, s16, u32, u32);
@@ -405,7 +333,7 @@ extern void fn_1_134AD4(void);
 extern u32 fn_1_13ABA8(u32);
 extern void fn_1_138120(void *);
 extern void fn_1_49748(f32);
-extern char * fn_1_14EA74(s32, void *, s16);
+extern char *fn_1_14EA74(s16, char *, s16);
 extern f32 fn_1_A6FE8(void);
 s32 fn_3_1EFE4(void);
 void fn_3_2A2F8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4);
@@ -452,7 +380,7 @@ extern s16 fn_1_8D640(s16);
 s32 fn_3_20374(Vec3 *);
 extern u32 fn_1_8D3F8(void *, void *, void *, void *);
 void fn_3_278F8(s16 x, s16 y, s16 z, s16 value, s16 id, s16 enabled, s16 level, s16 special, u32 icon, s16 left, s16 right);
-void fn_3_28378(s16 arg0, s16 arg1, s16 arg2, s32 arg3);
+void fn_3_28378(s16 x, s16 y, s16 z, s32 image);
 s32 fn_3_20748(Vec3 *);
 void fn_3_28EBC(s16 arg0, s16 arg1, s16 arg2, u32 arg3, s16 arg4, s16 arg5, u32 arg6, s16 arg7, s16 arg8);
 s32 fn_3_20B3C(s16 *);
@@ -2357,7 +2285,7 @@ void fn_3_225F8(s16 x, s16 y, s16 z) {
     f32 row_y;
     f32 wave;
     s16 digit;
-    s32 id;
+    s16 id;
     s16 kind;
     s16 cost;
     s16 is_new;
@@ -2765,7 +2693,7 @@ void fn_3_24138(s16 x, s16 y, s16 z) {
     f32 scroll;
     f32 row_y;
     f32 wave;
-    s32 item;
+    s16 item;
     s16 weight;
     s16 grade;
 
@@ -3558,155 +3486,171 @@ void fn_3_26A34(s16 x, s16 y, s16 z) {
     }
 }
 
+/* The colour page of the part selection: the chosen part's row over the colour panel. */
 void fn_3_273F4(void) {
-fn_3_273F4_Pool *pool;
-s16 mode;
-Obj_3_bss_20_273F4 *cfg;
-CustomizeState *state;
-u32 slot;
-s16 value;
-Obj_3_bss_6D8C0_273F4 *entry;
-char buf[64];
-FontDrawPacket pkt;
-state = &lbl_3_bss_F0;
-mode = state->language;
-fn_1_133DBC((void *)1);
-lbl_3_bss_241E0.unk_38 = 0;
-lbl_3_bss_241E0.unk_58 = 0;
-lbl_3_bss_241E0.unk_0 = 147.0f;
-lbl_3_bss_241E0.unk_4 = 0.0f;
-lbl_3_bss_241E0.unk_8 = lbl_3_bss_241E0.unk_20;
-lbl_3_bss_241E0.unk_C = lbl_3_bss_241E0.unk_24;
-fn_1_8D1EC(&lbl_3_bss_241E0, fn_3_1FF7C, 0);
-fn_1_134AD4();
-if (fn_3_837C(lbl_3_bss_F0.index) == 1) {
-fn_1_13ABA8(TOOLKIT_B_MODE_B);
-} else {
-fn_1_13ABA8(TOOLKIT_B_MODE_A);
-}
-fn_1_138120(fn_3_2B750(TOOLKIT_B_MSG(45), state->language));
-fn_3_23A1C(90, 90, 10, 151, 1);
-cfg = (Obj_3_bss_20_273F4 *)&lbl_3_bss_20;
-slot = *((u8 *)cfg + cfg->unk_18 * 8);
-entry = (Obj_3_bss_6D8C0_273F4 *)((u8 *)&lbl_3_bss_6D8C0 + (s16)slot * 16);
-{
-s16 id;
-id = entry->unk_8;
-value = entry->unk_4;
-pkt = lbl_1_rodata_26F8;
-pkt.image = 0x8904;
-pkt.x = 27.0f;
-pkt.y = 122.0f;
-pkt.z = 200.0f;
-fn_1_50190(&pkt, 278.0f, 64.0f, 8.0f, 8.0f, 30.0f,
-8.0f);
-fn_1_49410(); fn_1_495B0(0x80000000); fn_1_4965C(2); fn_1_4955C(0.45833334f, 0.45833334f) ;
-fn_1_496FC(38.0f, 128.0f);
-fn_1_4954C(199.0f); fn_1_49738(fn_1_5233C); fn_1_49748(1.0f) ;
-{
-FontColor color = {0x19, 0xFF, 0x19, 0x00};
-fn_1_49514(&color);
-}
-fn_1_4AE0C("%s", fn_1_14EEC4(cfg->unk_18, buf, mode));
-fn_1_49410(); fn_1_495B0(0x80000000); fn_1_4965C(2); fn_1_4955C(0.45833334f, 0.45833334f) ;
+    FontDrawPacket pkt;
+    char text[64];
+    s16 language;
+    s16 item;
+    s16 weight;
+    s16 grade;
+
+    language = lbl_3_bss_F0.language;
+    fn_1_133DBC((void *)1);
+    lbl_3_bss_241E0.unk_38 = 0;
+    lbl_3_bss_241E0.unk_58 = 0;
+    lbl_3_bss_241E0.unk_0 = 147.0f;
+    lbl_3_bss_241E0.unk_4 = 0.0f;
+    lbl_3_bss_241E0.unk_8 = lbl_3_bss_241E0.unk_20;
+    lbl_3_bss_241E0.unk_C = lbl_3_bss_241E0.unk_24;
+    fn_1_8D1EC(&lbl_3_bss_241E0, fn_3_1FF7C, 0);
+    fn_1_134AD4();
+    if (fn_3_837C(lbl_3_bss_F0.index) == 1) {
+        fn_1_13ABA8(TOOLKIT_B_MODE_B);
+    } else {
+        fn_1_13ABA8(TOOLKIT_B_MODE_A);
+    }
+    fn_1_138120(fn_3_2B750(TOOLKIT_B_MSG(45), lbl_3_bss_F0.language));
+    fn_3_23A1C(90, 90, 10, 151, 1);
+
+    item = lbl_3_bss_20.parts[lbl_3_bss_20.category].id;
+    weight = lbl_3_bss_6D8C0[item].weight;
+    grade = lbl_3_bss_6D8C0[item].grade;
+    pkt = lbl_1_rodata_26F8;
+    pkt.image = 0x8904;
+    pkt.x = 27.0f;
+    pkt.y = 122.0f;
+    pkt.z = 200.0f;
+    fn_1_50190(&pkt, 278.0f, 64.0f, 8.0f, 8.0f, 30.0f, 8.0f);
+
+    fn_1_49410();
+    fn_1_495B0(0x80000000);
+    fn_1_4965C(2);
+    fn_1_4955C(0.45833334f, 0.45833334f);
+    fn_1_496FC(38.0f, 128.0f);
+    fn_1_4954C(199.0f);
+    fn_1_49738(fn_1_5233C);
+    fn_1_49748(1.0f);
+    TEXT_COLOR(0x19, 0xFF, 0x19, 0x00);
+    fn_1_4AE0C("%s", fn_1_14EEC4(lbl_3_bss_20.category, text, language));
+
+    fn_1_49410();
+    fn_1_495B0(0x80000000);
+    fn_1_4965C(2);
+    fn_1_4955C(0.45833334f, 0.45833334f);
 #if VERSION == VERSION_JPN
-fn_1_496FC(214.0f, 128.0f);
+    fn_1_496FC(214.0f, 128.0f);
+#elif VERSION == VERSION_PAL
+    switch (lbl_3_bss_F0.language) {
+    case 5:
+        fn_1_496FC(214.0f, 128.0f);
+        break;
+    case 0:
+    default:
+        fn_1_496FC(194.0f, 128.0f);
+        break;
+    }
 #else
-switch (state->language) {
-#if VERSION == VERSION_PAL
-case 5:
-fn_1_496FC(214.0f, 128.0f);
-break;
-case 0:
-default:
-fn_1_496FC(194.0f, 128.0f);
-break;
-#else
-default:
-case 5:
-fn_1_496FC(214.0f, 128.0f);
-break;
-case 0:
-fn_1_496FC(194.0f, 128.0f);
-break;
+    switch (lbl_3_bss_F0.language) {
+    default:
+    case 5:
+        fn_1_496FC(214.0f, 128.0f);
+        break;
+    case 0:
+        fn_1_496FC(194.0f, 128.0f);
+        break;
+    }
 #endif
-}
-#endif
-fn_1_4954C(199.0f); fn_1_49738(fn_1_5233C); fn_1_49748(1.0f) ;
-{
-FontColor color = {0x19, 0xFF, 0x19, 0x00};
-fn_1_49514(&color);
-}
-fn_1_4AE0C(fn_3_2B750(TOOLKIT_B_MSG(0x20), mode));
-fn_1_49410(); fn_1_495B0(0x80000000); fn_1_4965C(2); fn_1_4955C(0.45833334f, 0.45833334f) ;
+    fn_1_4954C(199.0f);
+    fn_1_49738(fn_1_5233C);
+    fn_1_49748(1.0f);
+    TEXT_COLOR(0x19, 0xFF, 0x19, 0x00);
+    fn_1_4AE0C(fn_3_2B750(TOOLKIT_B_MSG(32), language));
+
+    fn_1_49410();
+    fn_1_495B0(0x80000000);
+    fn_1_4965C(2);
+    fn_1_4955C(0.45833334f, 0.45833334f);
 #if VERSION == VERSION_JPN
-fn_1_496FC(269.0f, 128.0f);
+    fn_1_496FC(269.0f, 128.0f);
+#elif VERSION == VERSION_PAL
+    switch (lbl_3_bss_F0.language) {
+    case 5:
+        fn_1_496FC(269.0f, 128.0f);
+        break;
+    case 0:
+    default:
+        fn_1_496FC(249.0f, 128.0f);
+        break;
+    }
 #else
-switch (state->language) {
-#if VERSION == VERSION_PAL
-case 5:
-fn_1_496FC(269.0f, 128.0f);
-break;
-case 0:
-default:
-fn_1_496FC(249.0f, 128.0f);
-break;
-#else
-default:
-case 5:
-fn_1_496FC(269.0f, 128.0f);
-break;
-case 0:
-fn_1_496FC(249.0f, 128.0f);
-break;
+    switch (lbl_3_bss_F0.language) {
+    default:
+    case 5:
+        fn_1_496FC(269.0f, 128.0f);
+        break;
+    case 0:
+        fn_1_496FC(249.0f, 128.0f);
+        break;
+    }
 #endif
-}
-#endif
-fn_1_4954C(199.0f); fn_1_49738(fn_1_5233C); fn_1_49748(1.0f) ;
-{
-FontColor color = {0x19, 0xFF, 0x19, 0x00};
-fn_1_49514(&color);
-}
-TOOLKIT_B_PRINT(fn_3_2B750(TOOLKIT_B_MSG(0x21), mode), 52.0f);
-fn_1_49410(); fn_1_495B0(0x80000000); fn_1_4965C(2); fn_1_4955C(0.45833334f, 0.45833334f) ;
-fn_1_496FC(38.0f, 157.0f);
-fn_1_4954C(199.0f); fn_1_49738(fn_1_5233C); fn_1_49748(1.0f) ;
-fn_1_4AE0C("%s", ((fn_3_273F4_F_fn_1_14EA74)fn_1_14EA74)(slot, buf, mode));
-fn_1_49410(); fn_1_495B0(0x80000000); fn_1_4965C(2); fn_1_4955C(0.45833334f, 0.45833334f) ;
-fn_1_496FC(214.0f, 157.0f);
-fn_1_4954C(199.0f); fn_1_49738(fn_1_5233C); fn_1_49748(1.0f) ;
-fn_1_4AE0C("%4dkg\n", value);
-fn_1_49410(); fn_1_495B0(0x80000000); fn_1_4965C(2); fn_1_4955C(0.45833334f, 0.45833334f) ;
-fn_1_496FC(282.0f, 157.0f);
-fn_1_4954C(199.0f); fn_1_49738(fn_1_5233C); fn_1_49748(1.0f) ;
-{
-FontColor color = {0xFF, 0xFF, 0x00, 0x00};
-fn_1_49514(&color);
-}
-fn_1_4AE0C("%s", fn_1_14EE00(id, buf, mode));
-}
-fn_3_26A34(0xa6, 0xf8, 0xc8);
-pkt = lbl_1_rodata_26F8;
-pkt.image = 0x890c;
-pkt.x = 95.0f;
-pkt.y = 16.0f;
-pkt.z = 10.0f;
-fn_1_4F734(&pkt);
-fn_3_1C278(lbl_3_bss_20.machine, lbl_3_bss_20.parts[0].id, lbl_3_bss_20.parts[1].id,
-lbl_3_bss_20.parts[2].id, 0, 1.0f);
+    fn_1_4954C(199.0f);
+    fn_1_49738(fn_1_5233C);
+    fn_1_49748(1.0f);
+    TEXT_COLOR(0x19, 0xFF, 0x19, 0x00);
+    TOOLKIT_B_PRINT(fn_3_2B750(TOOLKIT_B_MSG(33), language), 52.0f);
+
+    fn_1_49410();
+    fn_1_495B0(0x80000000);
+    fn_1_4965C(2);
+    fn_1_4955C(0.45833334f, 0.45833334f);
+    fn_1_496FC(38.0f, 157.0f);
+    fn_1_4954C(199.0f);
+    fn_1_49738(fn_1_5233C);
+    fn_1_49748(1.0f);
+    fn_1_4AE0C("%s", fn_1_14EA74(item, text, language));
+
+    fn_1_49410();
+    fn_1_495B0(0x80000000);
+    fn_1_4965C(2);
+    fn_1_4955C(0.45833334f, 0.45833334f);
+    fn_1_496FC(214.0f, 157.0f);
+    fn_1_4954C(199.0f);
+    fn_1_49738(fn_1_5233C);
+    fn_1_49748(1.0f);
+    fn_1_4AE0C("%4dkg\n", weight);
+
+    fn_1_49410();
+    fn_1_495B0(0x80000000);
+    fn_1_4965C(2);
+    fn_1_4955C(0.45833334f, 0.45833334f);
+    fn_1_496FC(282.0f, 157.0f);
+    fn_1_4954C(199.0f);
+    fn_1_49738(fn_1_5233C);
+    fn_1_49748(1.0f);
+    TEXT_COLOR(0xFF, 0xFF, 0x00, 0x00);
+    fn_1_4AE0C("%s", fn_1_14EE00(grade, text, language));
+
+    fn_3_26A34(166, 248, 200);
+    pkt = lbl_1_rodata_26F8;
+    pkt.image = 0x890C;
+    pkt.x = 95.0f;
+    pkt.y = 16.0f;
+    pkt.z = 10.0f;
+    fn_1_4F734(&pkt);
+    fn_3_1C278(lbl_3_bss_20.machine, lbl_3_bss_20.parts[0].id, lbl_3_bss_20.parts[1].id, lbl_3_bss_20.parts[2].id, NULL, 1.0f);
 }
 
-void fn_3_278F8(s16 x, s16 y, s16 z, s16 value, s16 id, s16 enabled, s16 level, s16 special,
+void fn_3_278F8(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16 sold_out, s16 is_new, s16 owned,
                 u32 icon, s16 left, s16 right) {
     FontDrawPacket pkt;
     f32 back;
     s16 digit;
-    FontVertexCallback cb;
-    u32 t;
+    FontVertexCallback clip;
     f32 pulse;
 
-    back = (z - 20);
-    cb = fn_3_2406C;
+    back = z - 20;
+    clip = fn_3_2406C;
 
     pkt = lbl_1_rodata_26F8;
     pkt.image = icon;
@@ -3714,87 +3658,86 @@ void fn_3_278F8(s16 x, s16 y, s16 z, s16 value, s16 id, s16 enabled, s16 level, 
     pkt.y = y;
     pkt.z = z;
     pkt.flags = 10;
-    if (cb) {
-        pkt.vertex_callback = cb;
-        pkt.flags |= 0x4000000;
+    if (clip != NULL) {
+        pkt.vertex_callback = clip;
+        pkt.flags |= 0x04000000;
     }
     pkt.alpha = 1.0f;
     fn_1_4F734(&pkt);
 
-    if (enabled) {
+    if (sold_out) {
         pkt = lbl_1_rodata_26F8;
         pkt.image = 0xA324;
         pkt.x = x;
-        pkt.y = (y - 10);
-        pkt.z = (z + 1);
+        pkt.y = y - 10;
+        pkt.z = z + 1;
         pkt.flags = 10;
-        if (cb) {
-            pkt.vertex_callback = cb;
-            pkt.flags |= 0x4000000;
+        if (clip != NULL) {
+            pkt.vertex_callback = clip;
+            pkt.flags |= 0x04000000;
         }
         pkt.alpha = 1.0f;
         fn_1_4F734(&pkt);
     } else {
-        value = value < 0 ? 0 : (value > 99 ? 99 : value);
+        cost = CLAMP(cost, 0, 99);
 
         pkt = lbl_1_rodata_26F8;
         pkt.image = 0xA302;
-        pkt.x = (x - 27);
-        pkt.y = (y + 16);
-        pkt.z = (z + 1);
-        if (cb) {
-            pkt.vertex_callback = cb;
-            pkt.flags |= 0x4000000;
+        pkt.x = x - 27;
+        pkt.y = y + 16;
+        pkt.z = z + 1;
+        if (clip != NULL) {
+            pkt.vertex_callback = clip;
+            pkt.flags |= 0x04000000;
         }
         pkt.scale_x = pkt.scale_y = 0.8f;
         pkt.alpha = 1.0f;
         fn_1_4F734(&pkt);
 
-        digit = value / 10 % 10;
+        digit = cost / 10 % 10;
         pkt = lbl_1_rodata_26F8;
         pkt.image = 0xA31F;
-        pkt.x = (x + 3);
-        pkt.y = (y + 16);
-        pkt.z = (z + 1);
-        if (cb) {
-            pkt.vertex_callback = cb;
-            pkt.flags |= 0x4000000;
+        pkt.x = x + 3;
+        pkt.y = y + 16;
+        pkt.z = z + 1;
+        if (clip != NULL) {
+            pkt.vertex_callback = clip;
+            pkt.flags |= 0x04000000;
         }
         pkt.alpha = 1.0f;
         fn_1_51564(0, 0, 12, 16, 10, 1);
         fn_1_5158C(&pkt, pkt.image, digit % 10, digit / 10);
         fn_1_4F734(&pkt);
 
-        value = value % 10;
+        cost = cost % 10;
         pkt = lbl_1_rodata_26F8;
         pkt.image = 0xA31F;
-        pkt.x = (x + 15);
-        pkt.y = (y + 16);
-        pkt.z = (z + 1);
-        if (cb) {
-            pkt.vertex_callback = cb;
-            pkt.flags |= 0x4000000;
+        pkt.x = x + 15;
+        pkt.y = y + 16;
+        pkt.z = z + 1;
+        if (clip != NULL) {
+            pkt.vertex_callback = clip;
+            pkt.flags |= 0x04000000;
         }
         pkt.alpha = 1.0f;
         fn_1_51564(0, 0, 12, 16, 10, 1);
-        fn_1_5158C(&pkt, pkt.image, value % 10, value / 10);
+        fn_1_5158C(&pkt, pkt.image, cost % 10, cost / 10);
         fn_1_4F734(&pkt);
     }
 
-    if (level) {
+    if (is_new) {
         pkt = lbl_1_rodata_26F8;
-        t = lbl_801A66A0;
         pkt.image = 0xA30C;
         pkt.x = x;
-        pkt.y = (y - 10);
-        pkt.z = (z + 1);
+        pkt.y = y - 10;
+        pkt.z = z + 1;
         pkt.flags = 10;
-        pkt.rotation_z = 182.04444885253906f * (t % 360);
-        pulse = 0.125f * lbl_8006D188(182.04444885253906f * (t * 2 % 360));
+        pkt.rotation_z = 182.04445f * (lbl_801A66A0 % 360);
+        pulse = 0.125f * lbl_8006D188(182.04445f * (lbl_801A66A0 * 2 % 360));
         pkt.scale_x = pkt.scale_y = 1.0f + pulse;
-        if (cb) {
-            pkt.vertex_callback = cb;
-            pkt.flags |= 0x4000000;
+        if (clip != NULL) {
+            pkt.vertex_callback = clip;
+            pkt.flags |= 0x04000000;
         }
         pkt.alpha = 1.0f;
         fn_1_4F734(&pkt);
@@ -3802,27 +3745,27 @@ void fn_3_278F8(s16 x, s16 y, s16 z, s16 value, s16 id, s16 enabled, s16 level, 
         pkt = lbl_1_rodata_26F8;
         pkt.image = 0xA30B;
         pkt.x = x;
-        pkt.y = (y - 10);
+        pkt.y = y - 10;
         pkt.z = back;
         pkt.flags = 10;
-        if (cb) {
-            pkt.vertex_callback = cb;
-            pkt.flags |= 0x4000000;
+        if (clip != NULL) {
+            pkt.vertex_callback = clip;
+            pkt.flags |= 0x04000000;
         }
         pkt.alpha = 1.0f;
         fn_1_4F734(&pkt);
     }
 
-    if (special) {
+    if (owned) {
         pkt = lbl_1_rodata_26F8;
         pkt.image = 0xA30F;
         pkt.x = x;
-        pkt.y = (y - 10);
+        pkt.y = y - 10;
         pkt.z = back;
         pkt.flags = 10;
-        if (cb) {
-            pkt.vertex_callback = cb;
-            pkt.flags |= 0x4000000;
+        if (clip != NULL) {
+            pkt.vertex_callback = clip;
+            pkt.flags |= 0x04000000;
         }
         pkt.alpha = 1.0f;
         fn_1_4F734(&pkt);
@@ -3831,17 +3774,17 @@ void fn_3_278F8(s16 x, s16 y, s16 z, s16 value, s16 id, s16 enabled, s16 level, 
     if (left) {
         pkt = lbl_1_rodata_26F8;
         pkt.image = 0xA323;
-        pkt.x = (x - 26);
+        pkt.x = x - 26;
         if (left > 1) {
             pkt.image = 0xA322;
-            pkt.x = (x - 28);
+            pkt.x = x - 28;
         }
-        pkt.y = (y - 36);
+        pkt.y = y - 36;
         pkt.z = z;
         pkt.flags = 7;
-        if (cb) {
-            pkt.vertex_callback = cb;
-            pkt.flags |= 0x4000000;
+        if (clip != NULL) {
+            pkt.vertex_callback = clip;
+            pkt.flags |= 0x04000000;
         }
         pkt.alpha = 1.0f;
         fn_1_4F734(&pkt);
@@ -3850,80 +3793,81 @@ void fn_3_278F8(s16 x, s16 y, s16 z, s16 value, s16 id, s16 enabled, s16 level, 
     if (right) {
         pkt = lbl_1_rodata_26F8;
         pkt.image = 0xA323;
-        pkt.x = (x + 26);
+        pkt.x = x + 26;
         if (right > 1) {
             pkt.image = 0xA322;
-            pkt.x = (x + 28);
+            pkt.x = x + 28;
         }
-        pkt.y = (y - 36);
+        pkt.y = y - 36;
         pkt.z = z;
         pkt.flags = 0x80005;
-        if (cb) {
-            pkt.vertex_callback = cb;
-            pkt.flags |= 0x4000000;
+        if (clip != NULL) {
+            pkt.vertex_callback = clip;
+            pkt.flags |= 0x04000000;
         }
         pkt.alpha = 1.0f;
         fn_1_4F734(&pkt);
     }
 }
 
-void fn_3_28378(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
-    s16 c = arg2;
-    s32 d = arg3;
-    FontVertexCallback fnptr = fn_3_2406C;
-    FontDrawPacket packet;
+/* An outline: the same sprite drawn in four mirrored corners. */
+void fn_3_28378(s16 x, s16 y, s16 z, s32 image) {
+    FontDrawPacket pkt;
+    FontVertexCallback clip;
 
-    packet = lbl_1_rodata_26F8;
-    packet.image = d;
-    packet.x = (arg0 - 8);
-    packet.y = (arg1 - 1);
-    packet.z = c;
-    packet.flags = 0xf;
-    if (fn_3_2406C) {
-        packet.vertex_callback = fnptr;
-        packet.flags |= 0x4000000;
-    }
-    packet.alpha = 1.0f;
-    fn_1_4F734( &packet);
+    clip = fn_3_2406C;
 
-    packet = lbl_1_rodata_26F8;
-    packet.image = d;
-    packet.x = (arg0 + 8);
-    packet.y = (arg1 - 1);
-    packet.z = c;
-    packet.flags = 0x8000d;
-    if (fnptr) {
-        packet.vertex_callback = fnptr;
-        packet.flags |= 0x4000000;
+    pkt = lbl_1_rodata_26F8;
+    pkt.image = image;
+    pkt.x = x - 8;
+    pkt.y = y - 1;
+    pkt.z = z;
+    pkt.flags = 0xF;
+    if (clip != NULL) {
+        pkt.vertex_callback = clip;
+        pkt.flags |= 0x04000000;
     }
-    packet.alpha = 1.0f;
-    fn_1_4F734( &packet);
+    pkt.alpha = 1.0f;
+    fn_1_4F734(&pkt);
 
-    packet = lbl_1_rodata_26F8;
-    packet.image = d;
-    packet.x = (arg0 - 8);
-    packet.y = (arg1 + 1);
-    packet.z = c;
-    packet.flags = 0x100007;
-    if (fnptr) {
-        packet.vertex_callback = fnptr;
-        packet.flags |= 0x4000000;
+    pkt = lbl_1_rodata_26F8;
+    pkt.image = image;
+    pkt.x = x + 8;
+    pkt.y = y - 1;
+    pkt.z = z;
+    pkt.flags = 0x8000D;
+    if (clip != NULL) {
+        pkt.vertex_callback = clip;
+        pkt.flags |= 0x04000000;
     }
-    packet.alpha = 1.0f;
-    fn_1_4F734( &packet);
+    pkt.alpha = 1.0f;
+    fn_1_4F734(&pkt);
 
-    packet = lbl_1_rodata_26F8;
-    packet.image = d;
-    packet.x = (arg0 + 8);
-    packet.y = (arg1 + 1);
-    packet.z = c;
-    packet.flags = 0x180005;
-    if (fnptr) {
-        packet.vertex_callback = fnptr;
-        packet.flags |= 0x4000000;
+    pkt = lbl_1_rodata_26F8;
+    pkt.image = image;
+    pkt.x = x - 8;
+    pkt.y = y + 1;
+    pkt.z = z;
+    pkt.flags = 0x100007;
+    if (clip != NULL) {
+        pkt.vertex_callback = clip;
+        pkt.flags |= 0x04000000;
     }
-    packet.alpha = 1.0f;
-    fn_1_4F734( &packet);
+    pkt.alpha = 1.0f;
+    fn_1_4F734(&pkt);
+
+    pkt = lbl_1_rodata_26F8;
+    pkt.image = image;
+    pkt.x = x + 8;
+    pkt.y = y + 1;
+    pkt.z = z;
+    pkt.flags = 0x180005;
+    if (clip != NULL) {
+        pkt.vertex_callback = clip;
+        pkt.flags |= 0x04000000;
+    }
+    pkt.alpha = 1.0f;
+    fn_1_4F734(&pkt);
 }
 
 static inline void fn_3_286BC_SetViewport(s16 x, s16 y, s16 w, s16 h) {
