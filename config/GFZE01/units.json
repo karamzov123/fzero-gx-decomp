@@ -15789,7 +15789,9 @@
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-use_lmw_stmw",
-      "on"
+      "on",
+      "-inline",
+      "auto,deferred"
     ]
   },
   {

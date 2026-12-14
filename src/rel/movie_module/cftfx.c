@@ -65,40 +65,17 @@ extern void cnvStaticYcc420plnToA256V(const CFTYcc420Planar *source, const CFTAr
 extern void fn_12_3E09C(const void *, void *, s32, s32);
 void fn_12_339B4(void *buffer, int width, int height, MwsYccPlane *output);
 
-/* --- rel/movie_module/fn_12_3D730.c --- */
-/* --- rel/movie_module/fn_12_3D730.c --- */
-// fn_12_3D730: empty in retail (single blr).
-void fn_12_3D730(void) {
-}
-
-/* --- rel/movie_module/fn_12_3D734.c --- */
-// fn_12_3D734: empty in retail (single blr).
-void fn_12_3D734(void) {
-}
-
-/* --- rel/movie_module/fn_12_3D738.c --- */
-// fn_12_3D738: empty in retail (single blr).
-void fn_12_3D738(void) {
-}
-
-/* --- rel/movie_module/fn_12_3D73C.c --- */
-// fn_12_3D73C: empty in retail (single blr).
-void fn_12_3D73C(void) {
-}
-
-/* --- rel/movie_module/fn_12_3D740.c --- */
-/* CFT_MakeArgb8888ColAdjTbl, from the CC0 MK Deception decomp (cftfx.c) */
-
-
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-CFTMtx3D lbl_12_bss_1E088;
-CFTMtx3D lbl_12_bss_1E0AC;
-float *lbl_12_bss_1E0D0;
-float *lbl_12_bss_1E0D4;
-float *lbl_12_bss_1E0D8;
-CFTConvTable lbl_12_bss_1E0DC;
-CFTConvTable lbl_12_bss_1E1DC;
+/* The functions are in reverse order because the unit is built with -inline auto,deferred, which emits them from the
+ * last one to the first and lays .bss out the same way. With the objects in this order that gives retail's layout, as
+ * in the CC0 MK Deception decomp (cftfx.c), whose order and declarations these are. */
 CFTConvTable lbl_12_bss_1E2DC;
+CFTConvTable lbl_12_bss_1E1DC;
+CFTConvTable lbl_12_bss_1E0DC;
+float *lbl_12_bss_1E0D8;
+float *lbl_12_bss_1E0D4;
+float *lbl_12_bss_1E0D0;
+CFTMtx3D lbl_12_bss_1E0AC;
+CFTMtx3D lbl_12_bss_1E088;
 
 #define cft_rgb_yuv_coeff lbl_12_data_EA0
 #define cft_basic_ccir601 lbl_12_bss_1E088
@@ -110,116 +87,237 @@ CFTConvTable lbl_12_bss_1E2DC;
 #define cft_conv_u_itbl lbl_12_bss_1E1DC
 #define cft_conv_y_itbl lbl_12_bss_1E2DC
 
-/* WARNING: compiler-diff device, not original code: a function that the link drops, which fixes the order of
- * the .bss objects; without it fn_12_3D740 and fn_12_3D968 differ in 22 and 11 words. */
-#pragma section code_type ".fzgxpool"
-static void fzgx_bss_layout(void) {
-    volatile u8 s; /* fzgx-allow: S2 BSS primer ordering */
-    s = *(u8 *)&lbl_12_bss_1E088;
-    s = *(u8 *)&lbl_12_bss_1E0AC;
-    s = *(u8 *)&lbl_12_bss_1E0D0;
-    s = *(u8 *)&lbl_12_bss_1E0D4;
-    s = *(u8 *)&lbl_12_bss_1E0D8;
-    s = *(u8 *)&lbl_12_bss_1E0DC;
-    s = *(u8 *)&lbl_12_bss_1E1DC;
-    s = *(u8 *)&lbl_12_bss_1E2DC;
-}
-#pragma section code_type ".text"
-
-void fn_12_3D740(void* buffer)
-{
-    s32 index;
-
-    cft_ptr_y__rgb = (float*)buffer;
-    cft_ptr_cb_rgb = (float*)((u8*)buffer + 0x1000);
-    cft_ptr_cr_rgb = (float*)((u8*)buffer + 0x2000);
-    fn_12_3E688(cft_conv_y_itbl, cft_conv_u_itbl,
-                               cft_conv_v_itbl);
-    fn_12_3E500(cft_rgb_yuv_coeff, cft_yuv_rgb_coeff);
-    for (index = 0; index < 256; index++) {
-        cft_ptr_y__rgb[(index << 2) + 1] = cft_yuv_rgb_coeff[0][0] * (float)cft_conv_y_itbl[index];
-        cft_ptr_y__rgb[(index << 2) + 2] = cft_yuv_rgb_coeff[1][0] * (float)cft_conv_y_itbl[index];
-        cft_ptr_y__rgb[(index << 2) + 3] = cft_yuv_rgb_coeff[2][0] * (float)cft_conv_y_itbl[index];
-        cft_ptr_y__rgb[(index << 2) + 0] = 255.0f;
-        cft_ptr_cb_rgb[(index << 2) + 1] = cft_yuv_rgb_coeff[0][1] * ((float)cft_conv_u_itbl[index] - 128.0f);
-        cft_ptr_cb_rgb[(index << 2) + 2] = cft_yuv_rgb_coeff[1][1] * ((float)cft_conv_u_itbl[index] - 128.0f);
-        cft_ptr_cb_rgb[(index << 2) + 3] = cft_yuv_rgb_coeff[2][1] * ((float)cft_conv_u_itbl[index] - 128.0f);
-        cft_ptr_cr_rgb[(index << 2) + 1] = cft_yuv_rgb_coeff[0][2] * ((float)cft_conv_v_itbl[index] - 128.0f);
-        cft_ptr_cr_rgb[(index << 2) + 2] = cft_yuv_rgb_coeff[1][2] * ((float)cft_conv_v_itbl[index] - 128.0f);
-        cft_ptr_cr_rgb[(index << 2) + 3] = cft_yuv_rgb_coeff[2][2] * ((float)cft_conv_v_itbl[index] - 128.0f);
-    }
-}
-
-/* --- rel/movie_module/fn_12_3D968.c --- */
-/* CFT_MakeYcc422ColAdjTbl, from the CC0 MK Deception decomp (cftfx.c) */
-
 #define cft_rgb_yuv_ccir601 lbl_12_data_EC4
 
-
-#define CFT_CLIP255(value)    \
-    if ((value) < 0.0f) {     \
-        (value) = 0.0f;       \
-    }                         \
-    if ((value) > 255.0f) {   \
-        (value) = 255.0f;     \
-    }
+/* --- rel/movie_module/fn_12_3E09C.c --- */
 
 
-void fn_12_3D968(void* table)
-{
-    u32* alpha_high = (u32*)table;
-    u32* alpha_low = alpha_high + 0x100;
-    u32* chroma_high = alpha_low + 0x100;
-    u32* chroma_low = chroma_high + 0x100;
-    float value;
-    float u_offset;
-    float v_offset;
-    float y_coefficient;
-    float u_coefficient;
-    float v_coefficient;
-    u32 converted;
-    s32 index;
+static inline u32 cftPackEvenPixels(u32 luma, u16 chroma) {
+    return (luma & 0xFF000000) | ((luma >> 8) & 0x0000FF00) | (((u32)chroma << 8) & 0x00FF0000) |
+           ((u32)chroma >> 8);
+}
 
-    fn_12_3E688(cft_conv_y_itbl, cft_conv_u_itbl,
-                               cft_conv_v_itbl);
-    fn_12_3E500(cft_rgb_yuv_coeff, cft_yuv_rgb_coeff);
-    fn_12_3E394(cft_rgb_yuv_ccir601, cft_yuv_rgb_coeff,
-                  cft_basic_ccir601);
-    y_coefficient = cft_basic_ccir601[0][0];
-    u_coefficient = cft_basic_ccir601[1][1];
-    v_coefficient = cft_basic_ccir601[2][2];
-    u_offset = 128.0f * u_coefficient;
-    v_offset = 128.0f * v_coefficient;
-    for (index = 0; index < 256; index++) {
-        value = y_coefficient * (float)cft_conv_y_itbl[index] + 16.5f;
-        CFT_CLIP255(value);
-        converted = (u32)value;
-        alpha_high[index] = converted << 24;
-        alpha_low[index] = converted << 8;
-        value = 128.5f + (u_coefficient * (float)cft_conv_u_itbl[index] - u_offset);
-        CFT_CLIP255(value);
-        converted = (u32)value;
-        chroma_high[index] = converted << 16;
-        value = 128.5f + (v_coefficient * (float)cft_conv_v_itbl[index] - v_offset);
-        CFT_CLIP255(value);
-        converted = (u32)value;
-        chroma_low[index] = converted;
+static inline u32 cftPackOddPixels(u32 luma, u16 chroma) {
+    return ((luma << 16) & 0xFF000000) | ((luma << 8) & 0x0000FF00) |
+           (((u32)chroma << 16) & 0x00FF0000) | ((u32)chroma & 0xFF);
+}
+
+static inline void cftStorePixelQuad(u32 *first_output, u32 *second_output, u32 first_luma, u32 second_luma, u16 first_chroma, u16 second_chroma) { first_output[1] = cftPackOddPixels(first_luma, first_chroma);
+    second_output[1] = cftPackOddPixels(second_luma, second_chroma);
+    first_output[0] = cftPackEvenPixels(first_luma, first_chroma);
+    second_output[0] = cftPackEvenPixels(second_luma, second_chroma);
+}
+
+void fn_12_3E09C(const void *source, void *destination, s32 width, s32 height) {
+    MwsYccPlane planes;
+    u8 *y0;
+    u8 *y1;
+    u16 *cb;
+    u16 *cr;
+    u32 *output0;
+    u32 *output1;
+    s32 y_step;
+    s32 c_step;
+    s32 y_rewind;
+    s32 block_y;
+    s32 blocks_across;
+    s32 blocks_down;
+    u16 *chroma_base;
+    u16 *cb_next;
+    u16 chroma_u;
+    u16 chroma_v;
+    fn_12_339B4((void *)source, width, height, &planes);
+    blocks_across = width / 4;
+    y0 = planes.y;
+    chroma_base = planes.cb;
+    y1 = (u8 *)planes.y + ((((unsigned long)chroma_base - (unsigned long)planes.y) >> 1) & ~3UL);
+    cb = chroma_base;
+    cr = planes.cr;
+    output0 = destination;
+    blocks_down = height / 4;
+    output1 = output0 + 8;
+    y_step = planes.y_pitch & ~3;
+    c_step = planes.cb_pitch & ~1;
+    y_rewind = y_step * 2;
+    for (block_y = 0; block_y < blocks_down; block_y++) {
+        u16 *cr_next = (u16 *)(c_step + (u32)cr);
+        s32 block_x;
+        cb_next = (u16 *)(c_step + (u32)cb);
+        for (block_x = 0; block_x < blocks_across; block_x++) {
+            if (block_x >= 0 && block_x < blocks_across) {
+                u32 first_luma = *(u32 *)y1;
+                u32 second_luma = *(u32 *)y0;
+                u16 first_chroma = *cb;
+                u16 second_chroma = *cr;
+                cftStorePixelQuad(output0, output1, first_luma, second_luma, first_chroma,
+                                  second_chroma);
+                chroma_u = *cb;
+                chroma_v = *cr;
+                cftStorePixelQuad(output0 + 2, output1 + 2, *(u32 *)y1, *(u32 *)y0, chroma_u,
+                                  chroma_v);
+            } else {
+                output1[0] = output0[0] = 0;
+                output1[1] = output0[1] = 0;
+                output1[2] = output0[2] = 0;
+                output1[3] = output0[3] = 0;
+            }
+            y0 += y_step;
+            y1 += y_step;
+            if (block_x >= 0 && block_x < blocks_across) {
+                cftStorePixelQuad(output0 + 4, output1 + 4, *(u32 *)y1, *(u32 *)y0, *cb_next,
+                                  *cr_next);
+                cftStorePixelQuad(output0 + 6, output1 + 6, *(u32 *)y1, *(u32 *)y0, *cb, *cr);
+            } else {
+                output1[4] = output0[4] = 0;
+                output1[5] = output0[5] = 0;
+                output1[6] = output0[6] = 0;
+                output1[7] = output0[7] = 0;
+            }
+            y0 += y_step;
+            y1 += y_step;
+            y0 += 4;
+            y1 += 4;
+            y0 -= y_rewind;
+            output0 += 16;
+            output1 += 16;
+            cb++;
+            cb_next++;
+            cr++;
+            cr_next++;
+            y1 -= y_rewind;
+        }
+        y0 += y_step;
+        y1 += y_step;
+        cb = (u16 *)((u8 *)cb + c_step);
+        cr = (u16 *)((u8 *)cr + c_step);
     }
 }
 
-/* --- rel/movie_module/fn_12_3DBDC.c --- */
-/* Build setting, not a device: this unit is built with -use_lmw_stmw on, like every other C unit of movie_module
- * (79 units). Retail evidence (2026-12-04, all movie_module objects): all 113 functions that save 5 or more GPRs use
- * stmw/lmw and none saves them with individual stw or _savegpr; functions saving 1-4 GPRs use stw (MWCC's threshold
- * under this flag). In this file: 4 stmw functions (6-11 registers: fn_12_3D968, fn_12_3DBE0, fn_12_3DCF0,
- * fn_12_3E09C) and 2 functions saving 1-2 registers with stw (fn_12_3D740, fn_12_3DF08).
- * So the CRI Sofdec objects were built with lmw/stmw on. */
 
-/* --- rel/movie_module/fn_12_3DBDC.c --- */
-/* --- rel/movie_module/fn_12_3DBDC.c --- */
-// fn_12_3DBDC: empty in retail (single blr).
-void fn_12_3DBDC(void) {
+/* --- rel/movie_module/fn_12_3DF08.c --- */
+/* fn_12_3DF08, from the CC0 MK Deception decomp (cftfx.c) */
+
+
+void fn_12_3DF08(const CFTYcc420Planar *source, const CFTArgb8888Output *destination) {
+    s32 block_y;
+    s32 block_x;
+    s32 width_in_blocks = destination->width / 4;
+    s32 y_step = source->y_stride / sizeof(u32);
+    s32 height_in_blocks = destination->height / 4;
+    s32 output_skip = (u32)(destination->stride - destination->width) / 4 * 16;
+    u32 *output = (u32 *)destination->data;
+    u32 *y = (u32 *)source->y;
+    u32 pixels;
+    u32 low = 0;
+    for (block_y = 0; block_y < height_in_blocks; block_y++) {
+        for (block_x = 0; block_x < width_in_blocks; block_x++) {
+            pixels = *y;
+            y += y_step;
+            (low) = (((pixels) << 16) & 0xFF000000) | (((pixels) & 0xFF) << 8);
+            (output)[0] &= (((pixels) & 0xFF000000) | (((pixels) >> 8) & 0x0000FF00)) | 0x00FF00FF;
+            (output)[1] &= (low) | 0x00FF00FF;
+            pixels = *y;
+            y += y_step;
+            (low) = (((pixels) << 16) & 0xFF000000) | (((pixels) & 0xFF) << 8);
+            (output + 2)[0] &=
+                (((pixels) & 0xFF000000) | (((pixels) >> 8) & 0x0000FF00)) | 0x00FF00FF;
+            (output + 2)[1] &= (low) | 0x00FF00FF;
+            pixels = *y;
+            y += y_step;
+            (low) = (((pixels) << 16) & 0xFF000000) | (((pixels) & 0xFF) << 8);
+            (output + 4)[0] &=
+                (((pixels) & 0xFF000000) | (((pixels) >> 8) & 0x0000FF00)) | 0x00FF00FF;
+            (output + 4)[1] &= (low) | 0x00FF00FF;
+            pixels = *y;
+            y += y_step;
+            (low) = (((pixels) << 16) & 0xFF000000) | (((pixels) & 0xFF) << 8);
+            (output + 6)[0] &=
+                (((pixels) & 0xFF000000) | (((pixels) >> 8) & 0x0000FF00)) | 0x00FF00FF;
+            (output + 6)[1] &= (low) | 0x00FF00FF;
+            y -= y_step * 4;
+            low = (u32)y + 4;
+            y = (u32 *)low;
+            low = (u32)output + 64;
+            output = (u32 *)low;
+        }
+        y += y_step * 3;
+        output += output_skip;
+    }
 }
+
+
+/* --- rel/movie_module/fn_12_3DCF0.c --- */
+/* fn_12_3DCF0, from the CC0 MK Deception decomp (cftfx.c) */
+
+typedef float CFTArgbTable[3][256][4];
+
+u32 fn_12_3DCF0(const CFTYcc420Planar *source, const CFTArgb8888Output *destination, const u8 *table) { s32 rewind;
+    s32 output_skip;
+    const u8 *y = source->y;
+    const u8 *row4;
+    const u8 *row3;
+    s32 block_y;
+    s32 block_x;
+    s32 width_in_blocks = destination->width / 4;
+    s32 height_in_blocks = destination->height / 4;
+    s32 y_stride = source->y_stride;
+    u32 *output = (u32 *)destination->data;
+    const u8 *row2;
+    s32 y_skip;
+    u32 v0;
+    u32 v1;
+    rewind = y_stride * 4;
+    y_skip = y_stride * 3;
+    output_skip = ((destination->stride - destination->width) << 4) & 0xFFFFFFC0;
+    for (block_y = 0; block_y < height_in_blocks; block_y++) {
+        for (block_x = 0; block_x < width_in_blocks; block_x++) {
+            row2 = (u8 *)(y_stride - 4);
+            row3 = row2;
+            row4 = row2;
+            v0 = (((u32)(table)[(y)[0] & 0xFF] & 0xFF) << 24);
+            v0 |= (u32)(table)[(y)[1] & 0xFF] << 8;
+            v1 = (((u32)(table)[(y)[2] & 0xFF] & 0xFF) << 24);
+            v1 |= (u32)(table)[((y) += 4)[-1] & 0xFF] << 8;
+            (output)[0] &= v0 | 0x00FF00FF;
+            (output)[1] &= v1 | 0x00FF00FF;
+            row2 += (u32)(y + 4) - 4;
+            v0 = (((u32)(table)[(row2)[0] & 0xFF] & 0xFF) << 24);
+            v0 |= (u32)(table)[(row2)[1] & 0xFF] << 8;
+            v1 = (((u32)(table)[(row2)[2] & 0xFF] & 0xFF) << 24);
+            v1 |= (u32)(table)[((row2) += 4)[-1] & 0xFF] << 8;
+            (output + 2)[0] &= v0 | 0x00FF00FF;
+            (output + 2)[1] &= v1 | 0x00FF00FF;
+            row3 += (u32)(row2 + 4) - 4;
+            v0 = (((u32)(table)[(row3)[0] & 0xFF] & 0xFF) << 24);
+            v0 |= (u32)(table)[(row3)[1] & 0xFF] << 8;
+            v1 = (((u32)(table)[(row3)[2] & 0xFF] & 0xFF) << 24);
+            v1 |= (u32)(table)[((row3) += 4)[-1] & 0xFF] << 8;
+            (output + 4)[0] &= v0 | 0x00FF00FF;
+            (output + 4)[1] &= v1 | 0x00FF00FF;
+            row4 += (u32)(row3 + 4) - 4;
+            v0 = (((u32)(table)[(row4)[0] & 0xFF] & 0xFF) << 24);
+            v0 |= (u32)(table)[(row4)[1] & 0xFF] << 8;
+            v1 = (((u32)(table)[(row4)[2] & 0xFF] & 0xFF) << 24);
+            v1 |= (u32)(table)[((row4) += 4)[-1] & 0xFF] << 8;
+            (output + 6)[0] &= v0 | 0x00FF00FF;
+            (output + 6)[1] &= v1 | 0x00FF00FF;
+            row3 = (u8 *)(y_stride - 4);
+            row3 += (u32)(row4 + 4) - 4;
+            y = row3 - rewind + 4;
+            output += 16;
+        }
+        y += y_skip;
+        output = (u32 *)((u8 *)output + output_skip);
+    }
+    return (u32)y_skip;
+}
+
+
+/* --- rel/movie_module/fn_12_3DCEC.c --- */
+// fn_12_3DCEC: empty in retail (single blr).
+void fn_12_3DCEC(void) {
+}
+
 
 /* --- rel/movie_module/fn_12_3DBE0.c --- */
 typedef struct MovieSrc {
@@ -329,237 +427,126 @@ void fn_12_3DBE0(MovieSrc *source, MovieDst *dest, u32 *palette) {
     }
 }
 
-/* --- rel/movie_module/fn_12_3DCEC.c --- */
-// fn_12_3DCEC: empty in retail (single blr).
-void fn_12_3DCEC(void) {
+
+/* --- rel/movie_module/fn_12_3DBDC.c --- */
+/* Build setting, not a device: this unit is built with -use_lmw_stmw on, like every other C unit of movie_module
+ * (79 units). Retail evidence (2026-12-04, all movie_module objects): all 113 functions that save 5 or more GPRs use
+ * stmw/lmw and none saves them with individual stw or _savegpr; functions saving 1-4 GPRs use stw (MWCC's threshold
+ * under this flag). In this file: 4 stmw functions (6-11 registers: fn_12_3D968, fn_12_3DBE0, fn_12_3DCF0,
+ * fn_12_3E09C) and 2 functions saving 1-2 registers with stw (fn_12_3D740, fn_12_3DF08).
+ * So the CRI Sofdec objects were built with lmw/stmw on. */
+
+/* --- rel/movie_module/fn_12_3DBDC.c --- */
+// fn_12_3DBDC: empty in retail (single blr).
+void fn_12_3DBDC(void) {
 }
 
-/* --- rel/movie_module/fn_12_3DCF0.c --- */
-/* --- rel/movie_module/fn_12_3DCF0.c --- */
-/* fn_12_3DCF0, from the CC0 MK Deception decomp (cftfx.c) */
 
-typedef float CFTArgbTable[3][256][4];
+/* --- rel/movie_module/fn_12_3D968.c --- */
+/* CFT_MakeYcc422ColAdjTbl, from the CC0 MK Deception decomp (cftfx.c) */
 
-u32 fn_12_3DCF0(const CFTYcc420Planar *source, const CFTArgb8888Output *destination, const u8 *table) { s32 rewind;
-    s32 output_skip;
-    const u8 *y = source->y;
-    const u8 *row4;
-    const u8 *row3;
-    s32 block_y;
-    s32 block_x;
-    s32 width_in_blocks = destination->width / 4;
-    s32 height_in_blocks = destination->height / 4;
-    s32 y_stride = source->y_stride;
-    u32 *output = (u32 *)destination->data;
-    const u8 *row2;
-    s32 y_skip;
-    u32 v0;
-    u32 v1;
-    rewind = y_stride * 4;
-    y_skip = y_stride * 3;
-    output_skip = ((destination->stride - destination->width) << 4) & 0xFFFFFFC0;
-    for (block_y = 0; block_y < height_in_blocks; block_y++) {
-        for (block_x = 0; block_x < width_in_blocks; block_x++) {
-            row2 = (u8 *)(y_stride - 4);
-            row3 = row2;
-            row4 = row2;
-            v0 = (((u32)(table)[(y)[0] & 0xFF] & 0xFF) << 24);
-            v0 |= (u32)(table)[(y)[1] & 0xFF] << 8;
-            v1 = (((u32)(table)[(y)[2] & 0xFF] & 0xFF) << 24);
-            v1 |= (u32)(table)[((y) += 4)[-1] & 0xFF] << 8;
-            (output)[0] &= v0 | 0x00FF00FF;
-            (output)[1] &= v1 | 0x00FF00FF;
-            row2 += (u32)(y + 4) - 4;
-            v0 = (((u32)(table)[(row2)[0] & 0xFF] & 0xFF) << 24);
-            v0 |= (u32)(table)[(row2)[1] & 0xFF] << 8;
-            v1 = (((u32)(table)[(row2)[2] & 0xFF] & 0xFF) << 24);
-            v1 |= (u32)(table)[((row2) += 4)[-1] & 0xFF] << 8;
-            (output + 2)[0] &= v0 | 0x00FF00FF;
-            (output + 2)[1] &= v1 | 0x00FF00FF;
-            row3 += (u32)(row2 + 4) - 4;
-            v0 = (((u32)(table)[(row3)[0] & 0xFF] & 0xFF) << 24);
-            v0 |= (u32)(table)[(row3)[1] & 0xFF] << 8;
-            v1 = (((u32)(table)[(row3)[2] & 0xFF] & 0xFF) << 24);
-            v1 |= (u32)(table)[((row3) += 4)[-1] & 0xFF] << 8;
-            (output + 4)[0] &= v0 | 0x00FF00FF;
-            (output + 4)[1] &= v1 | 0x00FF00FF;
-            row4 += (u32)(row3 + 4) - 4;
-            v0 = (((u32)(table)[(row4)[0] & 0xFF] & 0xFF) << 24);
-            v0 |= (u32)(table)[(row4)[1] & 0xFF] << 8;
-            v1 = (((u32)(table)[(row4)[2] & 0xFF] & 0xFF) << 24);
-            v1 |= (u32)(table)[((row4) += 4)[-1] & 0xFF] << 8;
-            (output + 6)[0] &= v0 | 0x00FF00FF;
-            (output + 6)[1] &= v1 | 0x00FF00FF;
-            row3 = (u8 *)(y_stride - 4);
-            row3 += (u32)(row4 + 4) - 4;
-            y = row3 - rewind + 4;
-            output += 16;
-        }
-        y += y_skip;
-        output = (u32 *)((u8 *)output + output_skip);
+
+#define CFT_CLIP255(value)    \
+    if ((value) < 0.0f) {     \
+        (value) = 0.0f;       \
+    }                         \
+    if ((value) > 255.0f) {   \
+        (value) = 255.0f;     \
     }
-    return (u32)y_skip;
-}
-
-/* --- rel/movie_module/fn_12_3DF08.c --- */
-/* fn_12_3DF08, from the CC0 MK Deception decomp (cftfx.c) */
 
 
-void fn_12_3DF08(const CFTYcc420Planar *source, const CFTArgb8888Output *destination) {
-    s32 block_y;
-    s32 block_x;
-    s32 width_in_blocks = destination->width / 4;
-    s32 y_step = source->y_stride / sizeof(u32);
-    s32 height_in_blocks = destination->height / 4;
-    s32 output_skip = (u32)(destination->stride - destination->width) / 4 * 16;
-    u32 *output = (u32 *)destination->data;
-    u32 *y = (u32 *)source->y;
-    u32 pixels;
-    u32 low = 0;
-    for (block_y = 0; block_y < height_in_blocks; block_y++) {
-        for (block_x = 0; block_x < width_in_blocks; block_x++) {
-            pixels = *y;
-            y += y_step;
-            (low) = (((pixels) << 16) & 0xFF000000) | (((pixels) & 0xFF) << 8);
-            (output)[0] &= (((pixels) & 0xFF000000) | (((pixels) >> 8) & 0x0000FF00)) | 0x00FF00FF;
-            (output)[1] &= (low) | 0x00FF00FF;
-            pixels = *y;
-            y += y_step;
-            (low) = (((pixels) << 16) & 0xFF000000) | (((pixels) & 0xFF) << 8);
-            (output + 2)[0] &=
-                (((pixels) & 0xFF000000) | (((pixels) >> 8) & 0x0000FF00)) | 0x00FF00FF;
-            (output + 2)[1] &= (low) | 0x00FF00FF;
-            pixels = *y;
-            y += y_step;
-            (low) = (((pixels) << 16) & 0xFF000000) | (((pixels) & 0xFF) << 8);
-            (output + 4)[0] &=
-                (((pixels) & 0xFF000000) | (((pixels) >> 8) & 0x0000FF00)) | 0x00FF00FF;
-            (output + 4)[1] &= (low) | 0x00FF00FF;
-            pixels = *y;
-            y += y_step;
-            (low) = (((pixels) << 16) & 0xFF000000) | (((pixels) & 0xFF) << 8);
-            (output + 6)[0] &=
-                (((pixels) & 0xFF000000) | (((pixels) >> 8) & 0x0000FF00)) | 0x00FF00FF;
-            (output + 6)[1] &= (low) | 0x00FF00FF;
-            y -= y_step * 4;
-            low = (u32)y + 4;
-            y = (u32 *)low;
-            low = (u32)output + 64;
-            output = (u32 *)low;
-        }
-        y += y_step * 3;
-        output += output_skip;
+void fn_12_3D968(void* table)
+{
+    u32* alpha_high = (u32*)table;
+    u32* alpha_low = alpha_high + 0x100;
+    u32* chroma_high = alpha_low + 0x100;
+    u32* chroma_low = chroma_high + 0x100;
+    float value;
+    float u_offset;
+    float v_offset;
+    float y_coefficient;
+    float u_coefficient;
+    float v_coefficient;
+    u32 converted;
+    s32 index;
+
+    fn_12_3E688(cft_conv_y_itbl, cft_conv_u_itbl,
+                               cft_conv_v_itbl);
+    fn_12_3E500(cft_rgb_yuv_coeff, cft_yuv_rgb_coeff);
+    fn_12_3E394(cft_rgb_yuv_ccir601, cft_yuv_rgb_coeff,
+                  cft_basic_ccir601);
+    y_coefficient = cft_basic_ccir601[0][0];
+    u_coefficient = cft_basic_ccir601[1][1];
+    v_coefficient = cft_basic_ccir601[2][2];
+    u_offset = 128.0f * u_coefficient;
+    v_offset = 128.0f * v_coefficient;
+    for (index = 0; index < 256; index++) {
+        value = y_coefficient * (float)cft_conv_y_itbl[index] + 16.5f;
+        CFT_CLIP255(value);
+        converted = (u32)value;
+        alpha_high[index] = converted << 24;
+        alpha_low[index] = converted << 8;
+        value = 128.5f + (u_coefficient * (float)cft_conv_u_itbl[index] - u_offset);
+        CFT_CLIP255(value);
+        converted = (u32)value;
+        chroma_high[index] = converted << 16;
+        value = 128.5f + (v_coefficient * (float)cft_conv_v_itbl[index] - v_offset);
+        CFT_CLIP255(value);
+        converted = (u32)value;
+        chroma_low[index] = converted;
     }
 }
 
-/* --- rel/movie_module/fn_12_3E09C.c --- */
+
+/* --- rel/movie_module/fn_12_3D740.c --- */
+/* CFT_MakeArgb8888ColAdjTbl, from the CC0 MK Deception decomp (cftfx.c) */
 
 
-static inline u32 cftPackEvenPixels(u32 luma, u16 chroma) {
-    return (luma & 0xFF000000) | ((luma >> 8) & 0x0000FF00) | (((u32)chroma << 8) & 0x00FF0000) |
-           ((u32)chroma >> 8);
-}
+void fn_12_3D740(void* buffer)
+{
+    s32 index;
 
-static inline u32 cftPackOddPixels(u32 luma, u16 chroma) {
-    return ((luma << 16) & 0xFF000000) | ((luma << 8) & 0x0000FF00) |
-           (((u32)chroma << 16) & 0x00FF0000) | ((u32)chroma & 0xFF);
-}
-
-static inline void cftStorePixelQuad(u32 *first_output, u32 *second_output, u32 first_luma, u32 second_luma, u16 first_chroma, u16 second_chroma) { first_output[1] = cftPackOddPixels(first_luma, first_chroma);
-    second_output[1] = cftPackOddPixels(second_luma, second_chroma);
-    first_output[0] = cftPackEvenPixels(first_luma, first_chroma);
-    second_output[0] = cftPackEvenPixels(second_luma, second_chroma);
-}
-
-void fn_12_3E09C(const void *source, void *destination, s32 width, s32 height) {
-    MwsYccPlane planes;
-    u8 *y0;
-    u8 *y1;
-    u16 *cb;
-    u16 *cr;
-    u32 *output0;
-    u32 *output1;
-    s32 y_step;
-    s32 c_step;
-    s32 y_rewind;
-    s32 block_y;
-    s32 blocks_across;
-    s32 blocks_down;
-    u16 *chroma_base;
-    u16 *cb_next;
-    u16 chroma_u;
-    u16 chroma_v;
-    fn_12_339B4((void *)source, width, height, &planes);
-    blocks_across = width / 4;
-    y0 = planes.y;
-    chroma_base = planes.cb;
-    y1 = (u8 *)planes.y + ((((unsigned long)chroma_base - (unsigned long)planes.y) >> 1) & ~3UL);
-    cb = chroma_base;
-    cr = planes.cr;
-    output0 = destination;
-    blocks_down = height / 4;
-    output1 = output0 + 8;
-    y_step = planes.y_pitch & ~3;
-    c_step = planes.cb_pitch & ~1;
-    y_rewind = y_step * 2;
-    for (block_y = 0; block_y < blocks_down; block_y++) {
-        u16 *cr_next = (u16 *)(c_step + (u32)cr);
-        s32 block_x;
-        cb_next = (u16 *)(c_step + (u32)cb);
-        for (block_x = 0; block_x < blocks_across; block_x++) {
-            if (block_x >= 0 && block_x < blocks_across) {
-                u32 first_luma = *(u32 *)y1;
-                u32 second_luma = *(u32 *)y0;
-                u16 first_chroma = *cb;
-                u16 second_chroma = *cr;
-                cftStorePixelQuad(output0, output1, first_luma, second_luma, first_chroma,
-                                  second_chroma);
-                chroma_u = *cb;
-                chroma_v = *cr;
-                cftStorePixelQuad(output0 + 2, output1 + 2, *(u32 *)y1, *(u32 *)y0, chroma_u,
-                                  chroma_v);
-            } else {
-                output1[0] = output0[0] = 0;
-                output1[1] = output0[1] = 0;
-                output1[2] = output0[2] = 0;
-                output1[3] = output0[3] = 0;
-            }
-            y0 += y_step;
-            y1 += y_step;
-            if (block_x >= 0 && block_x < blocks_across) {
-                cftStorePixelQuad(output0 + 4, output1 + 4, *(u32 *)y1, *(u32 *)y0, *cb_next,
-                                  *cr_next);
-                cftStorePixelQuad(output0 + 6, output1 + 6, *(u32 *)y1, *(u32 *)y0, *cb, *cr);
-            } else {
-                output1[4] = output0[4] = 0;
-                output1[5] = output0[5] = 0;
-                output1[6] = output0[6] = 0;
-                output1[7] = output0[7] = 0;
-            }
-            y0 += y_step;
-            y1 += y_step;
-            y0 += 4;
-            y1 += 4;
-            y0 -= y_rewind;
-            output0 += 16;
-            output1 += 16;
-            cb++;
-            cb_next++;
-            cr++;
-            cr_next++;
-            y1 -= y_rewind;
-        }
-        y0 += y_step;
-        y1 += y_step;
-        cb = (u16 *)((u8 *)cb + c_step);
-        cr = (u16 *)((u8 *)cr + c_step);
+    cft_ptr_y__rgb = (float*)buffer;
+    cft_ptr_cb_rgb = (float*)((u8*)buffer + 0x1000);
+    cft_ptr_cr_rgb = (float*)((u8*)buffer + 0x2000);
+    fn_12_3E688(cft_conv_y_itbl, cft_conv_u_itbl,
+                               cft_conv_v_itbl);
+    fn_12_3E500(cft_rgb_yuv_coeff, cft_yuv_rgb_coeff);
+    for (index = 0; index < 256; index++) {
+        cft_ptr_y__rgb[(index << 2) + 1] = cft_yuv_rgb_coeff[0][0] * (float)cft_conv_y_itbl[index];
+        cft_ptr_y__rgb[(index << 2) + 2] = cft_yuv_rgb_coeff[1][0] * (float)cft_conv_y_itbl[index];
+        cft_ptr_y__rgb[(index << 2) + 3] = cft_yuv_rgb_coeff[2][0] * (float)cft_conv_y_itbl[index];
+        cft_ptr_y__rgb[(index << 2) + 0] = 255.0f;
+        cft_ptr_cb_rgb[(index << 2) + 1] = cft_yuv_rgb_coeff[0][1] * ((float)cft_conv_u_itbl[index] - 128.0f);
+        cft_ptr_cb_rgb[(index << 2) + 2] = cft_yuv_rgb_coeff[1][1] * ((float)cft_conv_u_itbl[index] - 128.0f);
+        cft_ptr_cb_rgb[(index << 2) + 3] = cft_yuv_rgb_coeff[2][1] * ((float)cft_conv_u_itbl[index] - 128.0f);
+        cft_ptr_cr_rgb[(index << 2) + 1] = cft_yuv_rgb_coeff[0][2] * ((float)cft_conv_v_itbl[index] - 128.0f);
+        cft_ptr_cr_rgb[(index << 2) + 2] = cft_yuv_rgb_coeff[1][2] * ((float)cft_conv_v_itbl[index] - 128.0f);
+        cft_ptr_cr_rgb[(index << 2) + 3] = cft_yuv_rgb_coeff[2][2] * ((float)cft_conv_v_itbl[index] - 128.0f);
     }
 }
 
-/* --- rel/movie_module/fn_12_3E394.c --- */
+
+/* --- rel/movie_module/fn_12_3D73C.c --- */
+// fn_12_3D73C: empty in retail (single blr).
+void fn_12_3D73C(void) {
+}
 
 
-/* --- rel/movie_module/fn_12_3E500.c --- */
+/* --- rel/movie_module/fn_12_3D738.c --- */
+// fn_12_3D738: empty in retail (single blr).
+void fn_12_3D738(void) {
+}
 
 
-/* --- rel/movie_module/fn_12_3E688.c --- */
+/* --- rel/movie_module/fn_12_3D734.c --- */
+// fn_12_3D734: empty in retail (single blr).
+void fn_12_3D734(void) {
+}
+
+
+/* --- rel/movie_module/fn_12_3D730.c --- */
+// fn_12_3D730: empty in retail (single blr).
+void fn_12_3D730(void) {
+}
+
