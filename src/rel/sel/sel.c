@@ -2224,7 +2224,6 @@ extern void fn_1_13F81C(void);
 extern void fn_1_13F948(void);
 extern void fn_1_FE004(void);
 extern void fn_10_2324C(void);
-extern u32 fn_1_151BE8(u8, s32);
 extern int lbl_1_bss_7180C;
 extern int fn_1_B7E98(int);
 extern void fn_1_13F848(u8);
@@ -3921,7 +3920,7 @@ void fn_10_3954(void) {
 
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 1; j++) {
-            SEL->e[i].arr[j] = fn_1_151BE8(SEL->e[i].a, j);
+            SEL->e[i].arr[j] = fn_1_151BE8(SEL->e[i].a, PART_COLOR_FIRST + j);
         }
     }
 }
@@ -5589,14 +5588,14 @@ void fn_10_75D4(void) {
         (*(fn_10_75D4_Entry (*)[9])&lbl_10_bss_3C0)[8].unk_5 = 0x31;
         fn_10_75D4_slots();
         for (k = 0; k < 3; k++) {
-            fn_10_75D4_fill(k, 0);
+            fn_10_75D4_fill(k, PART_COLOR_FIRST);
         }
     }
     if (gs->unk_94 & 0x40000000) {
         for (j = 0; j < 3; j++) {
             for (n = 0; n < 1; n++) {
                 (*(fn_10_75D4_Entry (*)[9])&lbl_10_bss_3C0)[8].unk_81A4[j].unk_4[n] =
-                    fn_1_151BE8((*(fn_10_75D4_Entry (*)[9])&lbl_10_bss_3C0)[8].unk_81A4[j].unk_0, (s16)(shift + n));
+                    fn_1_151BE8((*(fn_10_75D4_Entry (*)[9])&lbl_10_bss_3C0)[8].unk_81A4[j].unk_0, shift + n);
             }
         }
         fn_1_12F10C((*(fn_10_75D4_Entry (*)[9])&lbl_10_bss_3C0));

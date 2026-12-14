@@ -270,7 +270,6 @@ extern void fn_1_128B60(u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8
 extern s16 fn_1_14F19C(s16, s16, u32);
 extern s16 fn_1_14D5CC(s16, u32, u32);
 extern u32 fn_1_14D6D8(s16);
-extern u32 fn_1_151BE8(s16, s16);
 extern void fn_1_12B4EC(s16, s16);
 
 /* a machine's catalogue entry, filled by fn_1_14E9E4 */

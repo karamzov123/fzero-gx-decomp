@@ -3,6 +3,7 @@
 #include "ppc_intrinsics.h"
 #include "game/pad.h"
 #include "rel/main_rel/heap.h"
+#include "rel/main_rel/part_display.h"
 #include "rel/main_rel/task.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/vec3.h"
@@ -69,7 +70,6 @@ s16 fn_1_14F118(s16, s16); /* rel/main_rel/sel_static_disp_c.c */
 s32 fn_1_F809C(s16); /* rel/main_rel/spline_d.c */
 s16 fn_1_14F090(s16, s16); /* rel/main_rel/sel_static_disp_c.c */
 s16 fn_1_14F01C(s16); /* rel/main_rel/sel_static_disp_c.c */
-u32 fn_1_151BE8(s16, s32); /* rel/main_rel/bg_aur_b.c (defined with an s16 column) */
 s32 fn_1_8D690(s16); /* rel/main_rel/car.c */
 void fn_80008BEC(void *, int, u32); /* dol/render/render_util.c */
 void * fn_1_435C(void *); /* rel/main_rel/_prolog_b.c */
@@ -912,7 +912,7 @@ static void customize_default_parts(CustomizePanel *bss20) {
             bss20->parts[i].id = fn_1_14F090(i, bss20->variants[i]);
         }
         for (j = 0; j < 1; j++) {
-            bss20->parts[i].object[j] = fn_1_151BE8(bss20->parts[i].id, j);
+            bss20->parts[i].object[j] = fn_1_151BE8(bss20->parts[i].id, PART_COLOR_FIRST + j);
         }
     }
     lbl_3_bss_20.machine = 6;
@@ -3875,7 +3875,7 @@ void fn_3_7E5C(void) {
         if (!(lbl_3_bss_140[lbl_3_bss_F0.index].flags & 0x40000000)) {
             for (i = 0; i < 3; i++) {
                 for (j = 0; j < 1; j++) {
-                    u32 v = fn_1_151BE8(lbl_3_bss_20.parts[i].id, j);
+                    u32 v = fn_1_151BE8(lbl_3_bss_20.parts[i].id, PART_COLOR_FIRST + j);
 
                     lbl_3_bss_20.parts[i].object[j] = v;
                     lbl_3_bss_140[lbl_3_bss_F0.index].parts[i].object[j] = v;
@@ -3994,7 +3994,7 @@ s16 fn_3_83CC(void) {
 
         for (i = 0; i < 3; i++) {
             for (j = 0; j < 1; j++) {
-                lbl_3_bss_20.parts[i].object[j] = fn_1_151BE8(lbl_3_bss_20.parts[i].id, j);
+                lbl_3_bss_20.parts[i].object[j] = fn_1_151BE8(lbl_3_bss_20.parts[i].id, PART_COLOR_FIRST + j);
             }
         }
         if ((lbl_3_bss_243C0.flags & 0x80000000) && (lbl_3_bss_243C0.flags & 0x40000000)) {

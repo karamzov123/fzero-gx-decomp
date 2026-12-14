@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/part_display.h"
 #include "rel/main_rel/task.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -151,7 +152,6 @@ extern void fn_1_12C47C(void *, void *, s32);
 extern void fn_1_12D404(u8 *, u8 *, u32, u32, s32 *, s32 (*)[2], u32, u32, s32, const char **, u32);
 extern void fn_1_12F1E8(s32);
 extern void fn_1_132488(void *);
-extern u32 fn_1_151BE8(s16 row, s16 col);
 extern void fn_1_A2D84(u32 arg0);
 extern int fn_1_8623C(void);
 extern u8 lbl_1_bss_A48[64];

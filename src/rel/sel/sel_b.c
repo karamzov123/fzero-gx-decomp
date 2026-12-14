@@ -2404,7 +2404,6 @@ extern u8 lbl_10_bss_51748[6];
 extern void fn_1_EC910(void);
 extern void fn_1_7B4C0(void);
 extern void fn_10_BEF0();
-extern u32 fn_1_151BE8(s16 arg0, s16 arg1);
 extern void fn_1_152970(s16 *, s16 *, s32, s32, fn_10_3A98_SelSlot *, s16, s16);
 extern int fn_1_B7E98(int index);
 extern void fn_1_13F848(u32 arg0);
