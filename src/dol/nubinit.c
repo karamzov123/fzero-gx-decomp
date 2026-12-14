@@ -1,7 +1,5 @@
 #include "types.h"
 
-#pragma sdata2 off
-
 typedef union {
     u32 word;
     u8 byte[4];
