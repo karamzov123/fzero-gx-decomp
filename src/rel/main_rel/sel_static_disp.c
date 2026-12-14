@@ -833,6 +833,7 @@ void fn_1_133DE0(void* arg0) {
 /* fzgx:end fn_1_133DE0 */
 
 /* fzgx:begin fn_1_133E04 */
+/* WARNING: compiler-diff device, not original code: 284 rows without it. The whole file matches under -pool off. */
 #pragma pool_data off
 void fn_1_133E04(s32 arg0, s32 arg1) {
     u32 *p_lbl_1_bss_38460;
@@ -865,10 +866,10 @@ void fn_1_133E04(s32 arg0, s32 arg1) {
     FontDrawPacket loc_90;
     struct {
         f32 matrix[3][4];
-        f32 matrixPad;
+        f32 matrixPad; /* WARNING: compiler-diff device, not original code: 166 rows without the two pads */
         Sig_fn_8006F038_Vec3 cameraPos;
         Sig_fn_8006F038_Vec3 cameraTarget;
-        u32 cameraPad[2];
+        u32 cameraPad[2]; /* WARNING: compiler-diff device, see matrixPad */
     } scratch;
 #define loc_70 scratch.cameraPos
 #define loc_7C scratch.cameraTarget
@@ -4022,6 +4023,7 @@ void fn_1_13C1A0(u8 *arg0) {
 
 
 
+/* WARNING: compiler-diff device, not original code: 59 rows without it */
 #pragma opt_propagation off
 void fn_1_13C5EC(u8 arg0) {
     FontDrawPacket packet;
@@ -4743,6 +4745,7 @@ void fn_1_13E080(s32 x, s32 y, u32 image, s32 height) {
 /* fzgx:end fn_1_13E080 */
 
 /* fzgx:begin fn_1_13EA9C */
+/* WARNING: compiler-diff device, not original code: 48 rows without it */
 #pragma opt_propagation off
 void fn_1_13EA9C(void) {
     fn_1_13EA9C_Str17 name = lbl_1_rodata_8E38;
@@ -6054,7 +6057,8 @@ static inline s32 fn_1_141C10_elapsed(const u32 *last) {
     s32 elapsed;
     u32 start;
     const u32 *current;
-    start = *(volatile const u32 *)last;  /* fzgx-allow: S2 volatile keeps the verified access order */
+    /* WARNING: compiler-diff device, not original code: 6 rows without the volatile read */
+    start = *(volatile const u32 *)last;  /* fzgx-allow: S2 marked device */
     current = &lbl_801A66A0;
     elapsed = *(const u32 *)current;
     elapsed = elapsed - start;
