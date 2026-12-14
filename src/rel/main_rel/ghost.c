@@ -788,7 +788,6 @@ extern f32 lbl_1_rodata_6780[236];
 extern u32 lbl_801A6410;
 extern u32 lbl_1_bss_6D82C;
 extern f32 lbl_1_rodata_26F8[22];
-extern u8 lbl_1_data_2B0D4[112];
 extern u32 lbl_1_bss_85288[2];
 extern f32 lbl_1_rodata_6808;
 extern f32 lbl_1_rodata_69CC;

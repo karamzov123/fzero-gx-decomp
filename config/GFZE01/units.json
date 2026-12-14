@@ -9185,10 +9185,7 @@
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ],
-    "pool": {
-      "mathutil_mtxA_rotate_x__fzgx_offset_C": "mathutil_mtxA_rotate_x+0xC"
-    }
+    ]
   },
   {
     "module": "main_rel",
@@ -9571,18 +9568,6 @@
       "-fp_contract",
       "off"
     ],
-    "pool": {
-      "@100": "lbl_1_rodata_6C8",
-      "@210": "lbl_1_rodata_6D0"
-    },
-    "own": [
-      "lbl_1_rodata_6C8",
-      "lbl_1_rodata_6D0"
-    ],
-    "export": [
-      "lbl_1_rodata_6C8",
-      "lbl_1_rodata_6D0"
-    ],
     "split_resize_for": {
       "GFZJ01": {
         ".text": [
@@ -9659,15 +9644,6 @@
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ],
-    "pool": {
-      "@94": "lbl_1_rodata_84C"
-    },
-    "own": [
-      "lbl_1_rodata_84C"
-    ],
-    "export": [
-      "lbl_1_rodata_84C"
     ],
     "split_resize_for": {
       "GFZJ01": {
@@ -12051,11 +12027,7 @@
       "fn_1_D2FB0"
     ],
     "status": "matching",
-    "matching_for": [
-      "GFZE01",
-      "GFZJ01",
-      "GFZP01"
-    ],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-fp_contract",
@@ -12074,11 +12046,7 @@
       "fn_1_D31E0"
     ],
     "status": "matching",
-    "matching_for": [
-      "GFZE01",
-      "GFZJ01",
-      "GFZP01"
-    ],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [],
     "split_next_for": {
@@ -15446,58 +15414,6 @@
   },
   {
     "module": "profile",
-    "source": "rel/profile/profile/_epilog.c",
-    "symbols": [
-      "_prolog",
-      "_epilog",
-      "fn_16_910",
-      "fn_16_96C",
-      "fn_16_9EC",
-      "fn_16_A34",
-      "fn_16_A38",
-      "fn_16_AA8",
-      "fn_16_B10",
-      "fn_16_B24",
-      "fn_16_CAC",
-      "fn_16_DC8",
-      "fn_16_E20",
-      "fn_16_1038",
-      "fn_16_14D4",
-      "fn_16_18CC",
-      "fn_16_1A24",
-      "fn_16_1D18",
-      "fn_16_1F1C",
-      "fn_16_2054",
-      "fn_16_20F4",
-      "fn_16_2328",
-      "fn_16_23A8",
-      "fn_16_24A4",
-      "fn_16_24FC",
-      "fn_16_2528"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01", "GFZP01", "GFZJ01"],
-    "mw_version": "GC/1.3.2",
-    "collapsed": true,
-    "tu": "rel/profile/profile.c",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
-    "split_next_for": {
-      "GFZP01": {
-        ".text": "fn_16_2560",
-        ".bss": "0xB1048",
-        ".data": "lbl_16_data_82DB0"
-      },
-      "GFZJ01": {
-        ".text": "fn_16_2560",
-        ".bss": "0x860C8"
-      }
-    }
-  },
-  {
-    "module": "profile",
     "source": "rel/profile/profile_b.c",
     "symbols": [
       "fn_16_2560",
@@ -17638,5 +17554,56 @@
       "on"
     ],
     "collapsed": true
+  },
+  {
+    "module": "profile",
+    "source": "rel/profile/profile.c",
+    "symbols": [
+      "_prolog",
+      "_epilog",
+      "fn_16_910",
+      "fn_16_96C",
+      "fn_16_9EC",
+      "fn_16_A34",
+      "fn_16_A38",
+      "fn_16_AA8",
+      "fn_16_B10",
+      "fn_16_B24",
+      "fn_16_CAC",
+      "fn_16_DC8",
+      "fn_16_E20",
+      "fn_16_1038",
+      "fn_16_14D4",
+      "fn_16_18CC",
+      "fn_16_1A24",
+      "fn_16_1D18",
+      "fn_16_1F1C",
+      "fn_16_2054",
+      "fn_16_20F4",
+      "fn_16_2328",
+      "fn_16_23A8",
+      "fn_16_24A4",
+      "fn_16_24FC",
+      "fn_16_2528"
+    ],
+    "status": "matching",
+    "matching_for": ["GFZE01", "GFZP01", "GFZJ01"],
+    "mw_version": "GC/1.3.2",
+    "collapsed": true,
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "fn_16_2560",
+        ".bss": "0xB1048",
+        ".data": "lbl_16_data_82DB0"
+      },
+      "GFZJ01": {
+        ".text": "fn_16_2560",
+        ".bss": "0x860C8"
+      }
+    }
   }
 ]

@@ -286,7 +286,7 @@ extern void lbl_8006D784(void *);
 extern void fn_8006EDBC(void *,void *,s16 *,s16 *);
 extern void lbl_8006D1BC(s16,f32 *,f32 *);
 extern void lbl_8006D8E4(f32,f32);
-extern void mathutil_mtxA_rotate_x__fzgx_offset_C(f32,f32);
+extern void mathutil_mtxA_rotate_x_s_c(f32,f32);
 extern s16 lbl_8006D24C(f32,f32);
 extern void fn_8006F1F0(void *,void *,void *);
 extern void fn_8006F4E0(s16 *arg0);
@@ -1052,7 +1052,7 @@ fn_8006EDBC(&arg0->unk_10, &arg0->unk_28, &loc_A, &loc_8);
 lbl_8006D1BC(loc_A, &loc_24, &loc_20);
 lbl_8006D1BC(loc_8, &loc_1C, &loc_18);
 lbl_8006D8E4(loc_1C, loc_18);
-mathutil_mtxA_rotate_x__fzgx_offset_C(loc_24, loc_20);
+mathutil_mtxA_rotate_x_s_c(loc_24, loc_20);
 fn_8006E2B0(&loc_50, &loc_5C);
 {
 s16 yaw = -lbl_8006D24C(loc_5C.x, loc_5C.y);

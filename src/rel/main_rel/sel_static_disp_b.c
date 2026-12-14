@@ -1,3 +1,4 @@
+#include "rel/main_rel/course_background.h"
 #include "types.h"
 #include "version.h"
 #include "dolphin/types.h"
@@ -43,7 +44,6 @@ extern f32 lbl_1_bss_8E530;
 extern f32 lbl_1_bss_8E534;
 extern s32 lbl_1_bss_8E538;
 extern s32 lbl_1_bss_8E53C;
-extern u8 lbl_1_bss_8E550;
 extern u32 lbl_1_bss_8E554;
 extern s32 lbl_1_bss_8E570;
 extern u8 lbl_1_bss_8E594;
@@ -1411,7 +1411,6 @@ extern u8 lbl_1_data_42548[];
 extern u8 lbl_1_data_4255C[];
 extern f32 lbl_1_rodata_26F8[22];
 extern fn_1_568F8_Pool lbl_1_rodata_28B0;
-extern u8 lbl_1_rodata_8558[84];
 extern f32 lbl_1_rodata_85E8;
 extern const f32 lbl_1_rodata_85EC;
 extern const f32 lbl_1_rodata_85F0;
@@ -1632,7 +1631,7 @@ void fn_1_14BCBC(u8 *sel, s16 port);
 void fn_1_14BD44(u8 *sel, s16 port);
 void fn_1_14BD74(void);
 void fn_1_14BD94(const u8 *arg0);
-u32 fn_1_14BE30(void);
+void fn_1_14BE30(void);
 void fn_1_14BED0(void);
 void fn_1_14BFB8(void);
 void fn_1_14BFD8(s16 port, u8 *sel, s32 arg2);
@@ -1744,7 +1743,7 @@ void fn_1_1421D8(u32 arg0, u32 arg1, u32 arg2) {
     fn_1_496FC((s32)arg0, (s32)arg1);
     fn_1_4AE0C("[");
     p_lbl_1_bss_3C30 = &lbl_1_bss_3C30;
-    v2 = ((u32 *)lbl_1_data_2AA24)[((u8 *)&lbl_1_data_2B0D4)[p_lbl_1_bss_3C30->unk_6]];
+    v2 = ((u32 *)lbl_1_data_2AA24)[lbl_1_data_2B0D4[p_lbl_1_bss_3C30->unk_6]];
     v3 = arg0;
     v3 += 23.0f;
     fn_1_4966C(2.0f, 0.0f);
@@ -2962,7 +2961,7 @@ void fn_1_145C6C(s32 mode, const Row_145C6C *row) {
                 fn_1_496FC((left + width), 70.0f);
                 fn_1_4AE0C("[");
             }
-            name = (const char *)((u32 *)lbl_1_data_2AA24)[((u8 *)&lbl_1_data_2B0D4)[row->unk_34]];
+            name = (const char *)((u32 *)lbl_1_data_2AA24)[lbl_1_data_2B0D4[row->unk_34]];
             width += 12;
             fn_1_494DC(8);
             fn_1_4955C(0.5f, 0.5f);
@@ -3080,7 +3079,7 @@ void fn_1_1461C8(s32 mode, u32 index) {
     for (pass = 0; pass <= 1; pass++) {
         left = (320.0f - (total / 2));
         width = 0;
-        text = (const char *)((u32 *)lbl_1_data_2AA24)[((u8 *)&lbl_1_data_2B0D4)[idx]];
+        text = (const char *)((u32 *)lbl_1_data_2AA24)[lbl_1_data_2B0D4[idx]];
         fn_1_49410();
         fn_1_494DC(0x1e);
         fn_1_495B0(0x80000000);
@@ -4234,7 +4233,7 @@ void fn_1_1492E0(s32 arg0, void *arg1) {
 void fn_1_1498B8(s32 arg0, f32 arg6, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     struct fn_1_1498B8_Copy88 loc_8;
     if (lbl_801A66A4 - lbl_1_bss_8E528 >= lbl_1_bss_8E554 && arg0 != 5) {
-        if (arg6 < (lbl_1_bss_8E550 - arg1)) {
+        if (arg6 < (lbl_1_bss_8E550.count - arg1)) {
             loc_8 = *(struct fn_1_1498B8_Copy88 *)&lbl_1_rodata_26F8;
             loc_8.a[0] = SEL_IMAGE(0x971C);
             fn_1_51678((FontDrawPacket *)&loc_8, (*((0) + loc_8.a)), 20, 0, 20, 12);

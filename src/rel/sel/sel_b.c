@@ -1,3 +1,4 @@
+#include "rel/main_rel/course_background.h"
 #include "rel/main_rel/machine_display.h"
 #include "version.h"
 
@@ -2657,8 +2658,6 @@ extern char *strcpy(char *dst, const char *src);
 extern void fn_10_2325C(struct fn_8_D630_obj *arg0);
 extern void ADXT_Stop(ADXTHandle *handle);
 extern void fn_1_517EC(FontDrawPacket* packet, s16 x, s16 y, s16 width, s16 height, s16 texture_width, s16 texture_height);
-extern u8 lbl_1_data_2B0D4[];
-extern u8 lbl_1_data_2B144[];
 extern void fn_10_10CA8(void);
 extern void fn_10_10D2C(void);
 extern void fn_10_1615C(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *arg0,s32 arg1);
@@ -2741,7 +2740,6 @@ extern u32 fn_1_8D3F8(void *, void *, void *, void *);
 extern void fn_1_131B90(void);
 extern void fn_10_19290(const FontDrawPacket *packet, FontVertex *vertices);
 extern void fn_1_131C08(void);
-extern const s16 lbl_1_rodata_8558[];
 extern void fn_1_13198C(s16, Vec3 *, Vec3 *, u8 *, u8 *, s32);
 extern s16 fn_1_12C930(s16);
 extern s32 fn_10_1A760(s16 *id);

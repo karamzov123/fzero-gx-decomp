@@ -3750,7 +3750,6 @@ extern void SprBufChg(FontDrawPacket *list, u32 count); /* draws text through th
 extern void SprBufUnChg(void); /* back to the main module's own packet list */
 #endif
 
-/* fzgx:begin _prolog */
 void _prolog(void) {
     s16 i;
 
@@ -3938,9 +3937,7 @@ ProfileMode lbl_16_data_82C1C[6] = {
 char lbl_16_data_82D24[12] = "vehicle/";
 char lbl_16_data_82D30[4] = "..";
 char lbl_16_data_82D34[8] = "RobExec";
-/* fzgx:end _prolog */
 
-/* fzgx:begin _epilog */
 #include "types.h"
 #include "rel/profile/profile_state.h"
 #include "rel/profile/data/task_managers.h"
@@ -4049,9 +4046,7 @@ void _epilog(void) {
     SprBufUnChg();
 #endif
 }
-/* fzgx:end _epilog */
 
-/* fzgx:begin fn_16_910 */
 #include "rel/profile/profile_modes.h"
 /* --- rel/profile/fn_16_910.c --- */
 
@@ -4066,9 +4061,7 @@ void fn_16_910(void) {
     lbl_1_bss_7168C = lbl_16_data_82C1C[index].leave;
     lbl_16_data_82C1C[index].enter();
 }
-/* fzgx:end fn_16_910 */
 
-/* fzgx:begin fn_16_96C */
 /* --- rel/profile/fn_16_96C.c --- */
 
 extern s16 lbl_1_bss_968;
@@ -4085,9 +4078,7 @@ void fn_16_96C(void) {
         }
     }
 }
-/* fzgx:end fn_16_96C */
 
-/* fzgx:begin fn_16_9EC */
 /* --- rel/profile/fn_16_9EC.c --- */
 
 #include "rel/profile/data/task_managers.h"
@@ -4102,17 +4093,13 @@ void fn_16_9EC(void) {
     fn_1_435C(lbl_16_bss_150);
     fn_1_407C();
 }
-/* fzgx:end fn_16_9EC */
 
-/* fzgx:begin fn_16_A34 */
 /* --- rel/profile/fn_16_A34.c --- */
 
 // fn_16_A34: empty in retail (single blr).
 void fn_16_A34(void) {
 }
-/* fzgx:end fn_16_A34 */
 
-/* fzgx:begin fn_16_A38 */
 /* --- rel/profile/fn_16_A38.c --- */
 
 
@@ -4128,9 +4115,7 @@ s32 fn_16_A38(void) {
     }
     return fn_1_4C10() != 0;
 }
-/* fzgx:end fn_16_A38 */
 
-/* fzgx:begin fn_16_AA8 */
 /* --- rel/profile/fn_16_AA8.c --- */
 
 
@@ -4150,9 +4135,7 @@ void fn_16_AA8(void) {
     }
     lbl_1_bss_8B614.unk_4C = 0;
 }
-/* fzgx:end fn_16_AA8 */
 
-/* fzgx:begin fn_16_B10 */
 /* --- rel/profile/fn_16_B10.c --- */
 
 
@@ -4161,9 +4144,7 @@ void * fn_16_B10(void) {
     lbl_1_bss_8B614.busy = 2;
     return &lbl_1_bss_8B614;
 }
-/* fzgx:end fn_16_B10 */
 
-/* fzgx:begin fn_16_B24 */
 /* advances a pending mode change or screen transition; nonzero while one is still running */
 static s32 profile_is_busy(void) {
     if (lbl_16_bss_21C == -1) {
@@ -4245,9 +4226,7 @@ void fn_16_B24(void) {
     lbl_1_bss_8B614.unk_30 = 0;
     fn_1_A1588(*(u32 *)(lbl_1_bss_6EAD0.unk_0), 32);
 }
-/* fzgx:end fn_16_B24 */
 
-/* fzgx:begin fn_16_CAC */
 /* --- rel/profile/fn_16_CAC.c --- */
 extern s16 lbl_1_bss_96A;
 
@@ -4274,9 +4253,7 @@ void fn_16_CAC(void) {
         }
     }
 }
-/* fzgx:end fn_16_CAC */
 
-/* fzgx:begin fn_16_DC8 */
 /* --- rel/profile/fn_16_DC8.c --- */
 
 
@@ -4290,9 +4267,7 @@ void fn_16_DC8(void) {
         lbl_16_data_82B00 = -1;
     }
 }
-/* fzgx:end fn_16_DC8 */
 
-/* fzgx:begin fn_16_E20 */
 /* --- rel/profile/fn_16_E20.c --- */
 #include "game/pad.h"
 
@@ -4353,9 +4328,7 @@ s16 fn_16_E20(void) {
     }
     return 0;
 }
-/* fzgx:end fn_16_E20 */
 
-/* fzgx:begin fn_16_1038 */
 #include "rel/profile/profile_modes.h"
 #include "types.h"
 #include "rel/profile/data/lbl_16_bss_B0B8.h"
@@ -4581,9 +4554,7 @@ void fn_16_1038(void) {
         fn_1_A1964((u8)lbl_1_bss_8B614.unk_C);
     }
 }
-/* fzgx:end fn_16_1038 */
 
-/* fzgx:begin fn_16_14D4 */
 #include "rel/profile/profile_modes.h"
 #include "types.h"
 #include "rel/profile/profile_modes.h"
@@ -4680,9 +4651,7 @@ void fn_16_14D4(void) {
         lbl_1_bss_8B614.unk_4 |= 0x40000000;
     }
 }
-/* fzgx:end fn_16_14D4 */
 
-/* fzgx:begin fn_16_18CC */
 #include "types.h"
 #include "game/pad.h"
 #include "rel/profile/profile_state.h"
@@ -4756,9 +4725,7 @@ void fn_16_18CC(void) {
     e = &lbl_16_bss_220[lbl_1_bss_8B614.unk_C];
     fn_1_80F1C((s16)e->handle, e);
 }
-/* fzgx:end fn_16_18CC */
 
-/* fzgx:begin fn_16_1A24 */
 #include "game/pad.h"
 #include "rel/profile/profile_state.h"
 extern int fn_1_41488(StringTable *, const char *);
@@ -4849,9 +4816,7 @@ s16 fn_16_1A24(void) {
     }
     return 0;
 }
-/* fzgx:end fn_16_1A24 */
 
-/* fzgx:begin fn_16_1D18 */
 #include "rel/profile/profile_modes.h"
 
 /* --- rel/profile/fn_16_1D18.c --- */
@@ -4885,9 +4850,7 @@ void fn_16_1D18(void) {
     lbl_1_bss_8B614.unk_54u = 15;
     lbl_1_bss_8B614.unk_2C = 0;
 }
-/* fzgx:end fn_16_1D18 */
 
-/* fzgx:begin fn_16_1F1C */
 /* --- rel/profile/fn_16_1F1C.c --- */
 
 extern s16 lbl_1_bss_96A;
@@ -4918,9 +4881,7 @@ void fn_16_1F1C(void) {
         }
     }
 }
-/* fzgx:end fn_16_1F1C */
 
-/* fzgx:begin fn_16_2054 */
 /* --- rel/profile/fn_16_2054.c --- */
 
 
@@ -4939,9 +4900,7 @@ void fn_16_2054(void) {
     temp_r4 = &lbl_16_bss_220[lbl_1_bss_8B614.unk_C];
     fn_1_80F1C((s16)temp_r4->handle, temp_r4);
 }
-/* fzgx:end fn_16_2054 */
 
-/* fzgx:begin fn_16_20F4 */
 /* --- rel/profile/fn_16_20F4.c --- */
 #include "game/pad.h"
 struct fn_16_20F4_A48 {
@@ -5007,9 +4966,7 @@ s16 fn_16_20F4(void) {
     }
     return 0;
 }
-/* fzgx:end fn_16_20F4 */
 
-/* fzgx:begin fn_16_2328 */
 /* --- rel/profile/fn_16_2328.c --- */
 
 extern void fn_16_6CD8(void *context);
@@ -5022,9 +4979,7 @@ void fn_16_2328(void) {
     lbl_16_data_82B00 = fn_1_3F8C("MovieProfileDisp", fn_16_6CD8, NULL, 8);
     lbl_16_bss_21C = -1;
 }
-/* fzgx:end fn_16_2328 */
 
-/* fzgx:begin fn_16_23A8 */
 /* --- rel/profile/fn_16_23A8.c --- */
 
 
@@ -5047,9 +5002,7 @@ void fn_16_23A8(void) {
         }
     }
 }
-/* fzgx:end fn_16_23A8 */
 
-/* fzgx:begin fn_16_24A4 */
 /* --- rel/profile/fn_16_24A4.c --- */
 
 
@@ -5062,9 +5015,7 @@ void fn_16_24A4(void) {
         lbl_16_data_82B00 = -1;
     }
 }
-/* fzgx:end fn_16_24A4 */
 
-/* fzgx:begin fn_16_24FC */
 /* --- rel/profile/fn_16_24FC.c --- */
 
 
@@ -5075,9 +5026,7 @@ s16 fn_16_24FC(void) {
     }
     return 0;
 }
-/* fzgx:end fn_16_24FC */
 
-/* fzgx:begin fn_16_2528 */
 /* --- rel/profile/fn_16_2528.c --- */
 
 #include "rel/profile/data/lbl_16_bss_860C0.h"
@@ -5086,4 +5035,3 @@ extern void fn_80074188(u32 left, u32 top, u32 width, u32 height);
 void fn_16_2528(void) {
     fn_80074188(lbl_16_bss_860C0.x, lbl_16_bss_860C0.y, lbl_16_bss_860C0.width, lbl_16_bss_860C0.height);
 }
-/* fzgx:end fn_16_2528 */
