@@ -916,10 +916,9 @@ example a sphere centre loaded z, y, x but stored x, y, z), hoisted out of the l
 FPRs. That is an unpropagated variable. `#pragma opt_propagation off` around the function confirms it
 (use it as a probe only). The accessory.c sphere family (fn_1_11A774, fn_1_11F250, fn_1_123050,
 fn_1_124AD4, fn_1_1256EC, fn_1_12744C) is the worked case: no natural C was found, and the functions
-landed with the marked device kernel `vec_set_xyz` (include/psvec_set_xyz.h), whose operands are not
-propagated. SMB1 writes register floats with inline-asm `stfs` in its mathutil helpers
-(`mathutil_mtxA_set_translate_xyz`), so an original asm store helper is plausible but unproven. The
-owners decide whether it is original. The whole-TU `-opt nopropagation` and the compilers 1.3, 1.3.2r
+landed with the kernel `vec_set_xyz` (include/psvec_set_xyz.h), whose operands are not propagated. It is
+accepted as an original helper (2026-12-13): F-Zero AX's debug modules have it as a function of its own.
+Its assembly body is inferred. The whole-TU `-opt nopropagation` and the compilers 1.3, 1.3.2r
 and 1.2.5n were measured and are wrong for this TU (21/99 match, 57, 49 and 101 failures).
 
 Levers from the same collapse that removed devices without new ones:
@@ -1320,4 +1319,5 @@ if GX's own bytes ask for it.
 - `.bss` order. A definition with a zero initializer takes its place where it stands in the file. One without takes
   it at its first use. A variable out of first-use order needs an initializer, not a stripped function
   (customize.c `lbl_3_bss_20840`).
-- The evidence on FLAG_BIT and `vec_set_xyz` is in `include/game/flag_bit.h` and `include/psvec_set_xyz.h`.
+- `vec_set_xyz` (`include/psvec_set_xyz.h`) is an original helper: three debug modules have it as a function.
+- The evidence on FLAG_BIT is in `include/game/flag_bit.h`.
