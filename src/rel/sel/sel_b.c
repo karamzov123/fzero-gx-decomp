@@ -4227,7 +4227,8 @@ void fn_10_FBEC(fn_10_FBEC_SelSlot *slots, f32 x, f32 y, f32 sx, f32 sy) {
 
 /* WARNING: compiler-diff device, not original code (carried from main: .fzgxpool primer filler).
  * .data 0x5E6C..0x5EBA: debug strings that no retail function reads (a stripped memory card and pad
- * report after fn_10_FBEC). */
+ * report after fn_10_FBEC). F-Zero AX (disc GFZJ8P Rev C, fzD.sel.rel and fz.sel.rel) has neither the function nor
+ * the strings, so nothing shows its body. */
 #pragma section code_type ".fzgxpool"
 __declspec(section ".fzgxpool") static void fzgx_data_prime_5E6C(void) {  /* fzgx-allow: S2 pool primer sink */
     const char *volatile s;
@@ -4257,7 +4258,9 @@ void fn_10_FF08(void) {
 
 /* fzgx:begin fn_10_FF54 */
 /* WARNING: compiler-diff device, not original code (carried from main: .fzgxpool primer filler).
- * Pool 0x26C..0x270: constants of a function the linker stripped. No retail code reads them. */
+ * Pool 0x26C..0x270: constants of a function the linker stripped. No retail code reads them. They stand where the
+ * report with the strings at .data 0x5E6C was, so they may be that function's. F-Zero AX (disc GFZJ8P Rev C,
+ * fzD.sel.rel) has nothing between the counterparts of fn_10_FBEC and fn_10_FF08. */
 #pragma section code_type ".fzgxpool"
 __declspec(section ".fzgxpool") static void fzgx_pool_prime_26C(void) {
     volatile f32 s;  /* fzgx-allow: S2 pool primer sinks */
