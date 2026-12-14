@@ -2201,7 +2201,7 @@ void fn_3_11FB4(u8 value_47, u8 value_46, u32 value_7EDC0) {
 }
 
 char *fn_3_11FD0(s32 index, u32 value) {
-    return ((char **)((u8 *)lbl_3_data_2F78 + (PPC_CNTLZW(value) * 24)))[index];
+    return lbl_3_data_2F78[PPC_CNTLZW(value)][index];
 }
 
 #define CUR (lbl_3_bss_7EDC0[lbl_3_bss_7EDD8.unk_46])
