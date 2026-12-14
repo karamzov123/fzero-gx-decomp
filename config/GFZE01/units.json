@@ -10688,41 +10688,6 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_bss_7ACF8.c",
-    "symbols": [
-      "lbl_1_bss_7ACF8"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_bss_7AD00.c",
-    "symbols": [
-      "lbl_1_bss_7AD00",
-      "lbl_1_bss_7AD04"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_bss_7AD08.c",
-    "symbols": [
-      "lbl_1_bss_7AD08",
-      "lbl_1_bss_7AD24"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
     "source": "rel/main_rel/data/lbl_1_bss_8CA28.c",
     "symbols": [
       "lbl_1_bss_8CA28"
@@ -11480,82 +11445,6 @@
     "source": "rel/main_rel/data/lbl_1_data_3D288.c",
     "symbols": [
       "lbl_1_data_3D288"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_rodata_42E0.c",
-    "symbols": [
-      "lbl_1_rodata_42E0",
-      "lbl_1_rodata_42E4",
-      "lbl_1_rodata_42E8",
-      "lbl_1_rodata_42F0",
-      "lbl_1_rodata_42F8",
-      "lbl_1_rodata_42FC",
-      "lbl_1_rodata_4328",
-      "lbl_1_rodata_437C",
-      "lbl_1_rodata_43AC",
-      "lbl_1_rodata_43B4",
-      "lbl_1_rodata_446C",
-      "lbl_1_rodata_4470",
-      "lbl_1_rodata_4474",
-      "lbl_1_rodata_4478",
-      "lbl_1_rodata_451C",
-      "lbl_1_rodata_4530",
-      "lbl_1_rodata_4534",
-      "lbl_1_rodata_4538",
-      "lbl_1_rodata_453C",
-      "lbl_1_rodata_4540",
-      "lbl_1_rodata_4544",
-      "lbl_1_rodata_4548",
-      "lbl_1_rodata_454C",
-      "lbl_1_rodata_4550",
-      "lbl_1_rodata_4554",
-      "lbl_1_rodata_4558",
-      "lbl_1_rodata_455C",
-      "lbl_1_rodata_4560",
-      "lbl_1_rodata_4564",
-      "lbl_1_rodata_4568",
-      "lbl_1_rodata_456C",
-      "lbl_1_rodata_4570",
-      "lbl_1_rodata_4574",
-      "lbl_1_rodata_4578",
-      "lbl_1_rodata_4580",
-      "lbl_1_rodata_4588",
-      "lbl_1_rodata_458C",
-      "lbl_1_rodata_4590",
-      "lbl_1_rodata_4598",
-      "lbl_1_rodata_45A0",
-      "lbl_1_rodata_45A4",
-      "lbl_1_rodata_45A8",
-      "lbl_1_rodata_45AC",
-      "lbl_1_rodata_45B0",
-      "lbl_1_rodata_45B4",
-      "lbl_1_rodata_45B8",
-      "lbl_1_rodata_45C0",
-      "lbl_1_rodata_45C4",
-      "lbl_1_rodata_45C8",
-      "lbl_1_rodata_45CC",
-      "lbl_1_rodata_45D0",
-      "lbl_1_rodata_4718",
-      "lbl_1_rodata_4730",
-      "lbl_1_rodata_47A8"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_rodata_4820.c",
-    "symbols": [
-      "lbl_1_rodata_4820",
-      "lbl_1_rodata_48C4"
     ],
     "status": "matching",
     "data": true,
@@ -14438,68 +14327,6 @@
         ".data": "lbl_1_data_2D060"
       }
     },
-    "pool_for": {
-      "GFZP01": {
-        "@1649": "lbl_1_rodata_42F0",
-        "@2112": "lbl_1_rodata_4470",
-        "@2113": "lbl_1_rodata_4474",
-        "@2418": "lbl_1_rodata_4540",
-        "@2569": "lbl_1_rodata_4550",
-        "@2570": "lbl_1_rodata_4558",
-        "@2571": "lbl_1_rodata_4554",
-        "@2572": "lbl_1_rodata_455C",
-        "@2573": "lbl_1_rodata_4560",
-        "@2574": "lbl_1_rodata_4564",
-        "@2575": "lbl_1_rodata_4568",
-        "@2576": "lbl_1_rodata_456C",
-        "@2577": "lbl_1_rodata_4570",
-        "@2578": "lbl_1_rodata_4574",
-        "@2579": "lbl_1_rodata_4578",
-        "@2580": "lbl_1_rodata_4580",
-        "@2870": "lbl_1_rodata_4598",
-        "@2871": "lbl_1_rodata_45A0",
-        "@2872": "lbl_1_rodata_45A4",
-        "@2873": "lbl_1_rodata_45A8",
-        "@2874": "lbl_1_rodata_45AC",
-        "@2875": "lbl_1_rodata_45B0",
-        "@2876": "lbl_1_rodata_45B4",
-        "@2877": "lbl_1_rodata_45B8",
-        "@2878": "lbl_1_rodata_45C0",
-        "@2879": "lbl_1_rodata_45C4",
-        "@2880": "lbl_1_rodata_45C8",
-        "@2881": "lbl_1_rodata_45CC"
-      },
-      "GFZJ01": {
-        "@1509": "lbl_1_rodata_42F0",
-        "@1972": "lbl_1_rodata_4470",
-        "@1973": "lbl_1_rodata_4474",
-        "@2278": "lbl_1_rodata_4540",
-        "@2428": "lbl_1_rodata_4550",
-        "@2429": "lbl_1_rodata_4558",
-        "@2430": "lbl_1_rodata_4554",
-        "@2431": "lbl_1_rodata_455C",
-        "@2432": "lbl_1_rodata_4560",
-        "@2433": "lbl_1_rodata_4564",
-        "@2434": "lbl_1_rodata_4568",
-        "@2435": "lbl_1_rodata_456C",
-        "@2436": "lbl_1_rodata_4570",
-        "@2437": "lbl_1_rodata_4574",
-        "@2438": "lbl_1_rodata_4578",
-        "@2439": "lbl_1_rodata_4580",
-        "@2727": "lbl_1_rodata_4598",
-        "@2728": "lbl_1_rodata_45A0",
-        "@2729": "lbl_1_rodata_45A4",
-        "@2730": "lbl_1_rodata_45A8",
-        "@2731": "lbl_1_rodata_45AC",
-        "@2732": "lbl_1_rodata_45B0",
-        "@2733": "lbl_1_rodata_45B4",
-        "@2734": "lbl_1_rodata_45B8",
-        "@2735": "lbl_1_rodata_45C0",
-        "@2736": "lbl_1_rodata_45C4",
-        "@2737": "lbl_1_rodata_45C8",
-        "@2738": "lbl_1_rodata_45CC"
-      }
-    },
     "split_resize_for": {
       "GFZJ01": {
         ".text": [
@@ -14517,37 +14344,7 @@
       }
     },
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "pool": {
-      "@1526": "lbl_1_rodata_42F0",
-      "@1989": "lbl_1_rodata_4470",
-      "@1990": "lbl_1_rodata_4474",
-      "@2295": "lbl_1_rodata_4540",
-      "@2445": "lbl_1_rodata_4550",
-      "@2446": "lbl_1_rodata_4558",
-      "@2447": "lbl_1_rodata_4554",
-      "@2448": "lbl_1_rodata_455C",
-      "@2449": "lbl_1_rodata_4560",
-      "@2450": "lbl_1_rodata_4564",
-      "@2451": "lbl_1_rodata_4568",
-      "@2452": "lbl_1_rodata_456C",
-      "@2453": "lbl_1_rodata_4570",
-      "@2454": "lbl_1_rodata_4574",
-      "@2455": "lbl_1_rodata_4578",
-      "@2456": "lbl_1_rodata_4580",
-      "@2746": "lbl_1_rodata_4598",
-      "@2747": "lbl_1_rodata_45A0",
-      "@2748": "lbl_1_rodata_45A4",
-      "@2749": "lbl_1_rodata_45A8",
-      "@2750": "lbl_1_rodata_45AC",
-      "@2751": "lbl_1_rodata_45B0",
-      "@2752": "lbl_1_rodata_45B4",
-      "@2753": "lbl_1_rodata_45B8",
-      "@2754": "lbl_1_rodata_45C0",
-      "@2755": "lbl_1_rodata_45C4",
-      "@2756": "lbl_1_rodata_45C8",
-      "@2757": "lbl_1_rodata_45CC"
-    }
+    "extra_cflags": []
   },
   {
     "module": "main_rel",

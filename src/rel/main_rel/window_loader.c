@@ -6,10 +6,11 @@
 /* Loads the debug window module (fze.window.rel) and calls its hooks. A translation unit of its own: retail addresses
  * its strings from their own .data base, not from face.c's. No retail name is known for the file. */
 
-extern u32 lbl_1_bss_7AD00;
-extern u32 lbl_1_bss_7AD04;
-extern u32 lbl_1_bss_7AD08[7];
-extern u32 lbl_1_bss_7AD24[9];
+FaceWindowModule lbl_1_bss_7ACF8;
+u32 lbl_1_bss_7AD00;
+u32 lbl_1_bss_7AD04;
+u32 lbl_1_bss_7AD08[7];
+u32 lbl_1_bss_7AD24[9];
 extern u32 lbl_801A6CE0;
 extern u32 lbl_801A6CFC;
 extern void* fn_1_48E8(u32, u32);
