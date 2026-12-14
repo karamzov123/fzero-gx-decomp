@@ -13,18 +13,13 @@ typedef struct {
     u8 pad_15[0x37];
 } RepMemcardReplay;
 
-typedef struct {
-    u8 unk_0;
-    u8 unk_1;
-} RepMemcardChar;
-
 /* message text state, 0x130 bytes (0x12C in Japan) */
 typedef struct {
     u32 unk_0;
     u32 unk_4;
     u32 unk_8;
     u32 unk_C;
-    RepMemcardChar *unk_10;
+    u8 *unk_10;
     u32 unk_14;
     u32 unk_18;
     u32 unk_1C;
@@ -40,7 +35,7 @@ typedef struct {
 
 typedef struct {
     u8 pad_0[0x134];
-    RepMemcardChar *unk_134;
+    u8 *unk_134;
 } RepMemcardSource;
 
 extern void *lbl_801A6410;
@@ -398,73 +393,72 @@ void fn_1_154FD8(void) {
     fn_1_49614();
 }
 
-/* WARNING: compiler-diff device, not original code: without both pragmas MWCC allocates the text pointer loads differently */
-#pragma opt_common_subs off
-#pragma opt_lifetimes off
+/* WARNING: compiler-diff device, not original code: rep_text_char is an invented accessor. Retail loads the cursor
+ * again for a character between brackets, right after the loop test loaded it; MWCC merges the two loads (36 lines)
+ * unless one of them does not go through the function's own pointer. */
+/* the character the message is at */
+static inline u8 rep_text_char(void) {
+    RepMemcardText *state = &lbl_1_bss_8EDF0;
+
+    return *state->unk_10;
+}
+
+/* REVIEW NOTE: put_rep_text is inferred: the code in it is in fn_1_155120 twice, with the same statements in the same
+ * order. F-Zero AX has the same two copies (main.dol 0x8017b360 and 0x8017b44c) and the same statement order in the
+ * rest of the function; nothing is copied from it. */
+/* add a character to the text and move past it; a character with the top bit set is two bytes long */
+static inline void put_rep_text(RepMemcardText *state, u8 ch) {
+    u8 next;
+
+    if (!(ch & 0x80)) {
+        state->unk_10++;
+        state->unk_14++;
+        state->text[state->unk_1C] = ch;
+    } else {
+        next = state->unk_10[1];
+        state->unk_10 += 2;
+        state->unk_14 += 2;
+        state->text[state->unk_1C] = ch;
+        state->text[state->unk_1C + 1] = next;
+    }
+}
+
+/* Type the next character of the message: an escape sequence, a run in brackets (all at once), or one character. */
 void fn_1_155120(void) {
     RepMemcardText *state = &lbl_1_bss_8EDF0;
-    RepMemcardChar *p = state->unk_10;
-    RepMemcardChar *q;
-    u32 ch;
-    s8 next;
+    u8 ch = rep_text_char();
 
-    ch = (u8)(p->unk_0);
     if (ch == 0) {
         return;
     }
     switch (ch) {
     case 0:
         break;
-    case 92:
-        p = (RepMemcardChar *)((u8 *)p + 1);
-        state->unk_10 = (RepMemcardChar *)fn_1_15530C((u8 *)p);
+    case '\\':
+        state->unk_10 = fn_1_15530C(state->unk_10 + 1);
         break;
-    case 91:
+    case '[':
         fn_1_A8EB0(20, 20);
-        while ((ch = (q = state->unk_10)->unk_0) != 93) {
-            ch = state->unk_10->unk_0;
-            if ((ch & 0x80) == 0) {
-                state->unk_10 = (RepMemcardChar *)((u8 *)state->unk_10 + 1);
-                state->unk_14++;
-                state->text[state->unk_1C] = ch;
-            } else {
-                next = q->unk_1;
-                state->unk_10 = (RepMemcardChar *)((u8 *)state->unk_10 + 2);
-                state->unk_14 += 2;
-                state->text[state->unk_1C] = ch;
-                state->text[state->unk_1C + 1] = next;
-            }
+        while ((ch = *state->unk_10) != ']') {
+            put_rep_text(state, rep_text_char());
             state->unk_1C = state->unk_14 + state->unk_18 * 30;
         }
-        state->unk_10 = (RepMemcardChar *)((u8 *)state->unk_10 + 1);
+        state->unk_10++;
         state->unk_14++;
         state->text[state->unk_1C] = ch;
         state->unk_1C = state->unk_14 + state->unk_18 * 30;
         break;
-    case 10:
-        p = (RepMemcardChar *)((u8 *)p + 1);
-        state->unk_10 = p;
+    case '\n':
         state->unk_14++;
-        state->text[state->unk_1C] = 10;
+        state->unk_10++;
+        state->text[state->unk_1C] = '\n';
         break;
     default:
-        if ((ch & 0x80) == 0) {
-            state->unk_10 = (RepMemcardChar *)((u8 *)state->unk_10 + 1);
-            state->unk_14++;
-            state->text[state->unk_1C] = ch;
-        } else {
-            next = state->unk_10->unk_1;
-            state->unk_10 = (RepMemcardChar *)((u8 *)state->unk_10 + 2);
-            state->unk_14 += 2;
-            state->text[state->unk_1C] = ch;
-            state->text[state->unk_1C + 1] = next;
-        }
+        put_rep_text(state, ch);
         break;
     }
     state->unk_1C = state->unk_14 + state->unk_18 * 30;
 }
-#pragma opt_common_subs reset
-#pragma opt_lifetimes reset
 
 u8 *fn_1_15530C(u8 *text) {
     RepMemcardText *obj = &lbl_1_bss_8EDF0;
