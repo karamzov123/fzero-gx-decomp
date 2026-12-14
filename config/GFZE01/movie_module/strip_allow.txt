@@ -59,7 +59,6 @@ mwsfsfx_ConvBufFmt  # mwsfdsfx.c
 mwsfsfx_ConvChromaFmt  # mwsfdsfx.c
 mwsfsfx_ConvChromaPos  # mwsfdsfx.c
 mwsfsfx_ConvPicStruct  # mwsfdsfx.c
-mwsftag_IsMemory  # mwsfdsfx.c
 mwsftag_SetSfxTag  # mwsfdsfx.c
 mwsst_DestroyHn  # mwsfdsst.c
 mwsst_IsValid  # mwsfdsst.c
@@ -115,7 +114,6 @@ sfmps_CopyToSj  # sfd_mps.c
 sfmps_CopyUo  # sfd_mps.c
 sfmps_CopyUoch  # sfd_mps.c
 sfmps_DecodeSystemHeaders  # sfd_mps.c
-sfmps_ExecServerLoop  # sfd_mps.c
 sfmps_GetHeaders  # sfd_mps.c
 sfmps_GetRead  # sfd_mps.c
 sfmps_GetSeekSystem  # sfd_mps.c
@@ -124,8 +122,11 @@ sfmps_IsAudioChange  # sfd_mps.c
 sfmps_IsBufferEnd  # sfd_mps.c
 sfmps_IsVideoChange  # sfd_mps.c
 sfmps_IsVideoHeader  # sfd_mps.c
+sfmps_IsZero  # sfd_mps.c
+sfmps_ReadAll  # sfd_mps.c
 sfmps_SaveSeekSystem  # sfd_mps.c
 sfmps_SaveSystemHeader  # sfd_mps.c
+sfmps_SearchDelim  # sfd_mps.c
 sfmps_SelectVideo  # sfd_mps.c
 sfmps_UpdateBounds  # sfd_mps.c
 sfmpvf_IsEarlier  # sfd_mpvf.c

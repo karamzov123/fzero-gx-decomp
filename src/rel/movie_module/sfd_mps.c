@@ -101,13 +101,10 @@ int fn_12_26734(SfdHandle *handle, int element_id, SJ *stream, SfmpsElementFn ca
     return 0;
 }
 
-/* WARNING: compiler-diff device, not original code: retail keeps the test of a constant size; with
- * propagation on, MWCC removes it (15 words). */
-#pragma opt_propagation off
 /* SFMPS_Init */
 int fn_12_266A8(SfdHandle *handle) {
     int result;
-    int size = sizeof(SfmpsWork);
+    s32 size = sizeof(SfmpsWork); /* A long, not an int: retail keeps the test of this constant. */
 
     if (size > (int)sizeof(handle->mps_work)) {
         result = fn_12_24A88(0, 0xFF000D0C);
@@ -124,7 +121,6 @@ int fn_12_266A8(SfdHandle *handle) {
     lbl_12_bss_7E88 = 0;
     return 0;
 }
-#pragma opt_propagation reset
 
 /* SFMPS_Finish */
 int fn_12_26684(SfdHandle *handle) {
@@ -165,23 +161,24 @@ static int sfmps_AddRead(SfdHandle *handle, int size) {
     return result;
 }
 
-int fn_12_26218(SfdHandle *handle, const u8 *data, u32 length, int *consumed, int readable);
+int fn_12_26218(SfdHandle *handle, const u8 *data, int size, int *consumed, int readable);
 void fn_12_252A0(SfdHandle *handle);
 
-static int sfmps_ExecServerLoop(SfdHandle *object, int limit) {
+/* REVIEW NOTE: the untyped handle is inferred. Retail keeps one more copy of the handle in this loop than
+ * a typed parameter gives (48 words of fn_12_26534 have other registers). The matched CC0 source of the
+ * 2005 version of this function (Shadow the Hedgehog, SfdMpsReadAll) needs the same. */
+static int sfmps_ReadAll(void *object) {
     int result;
     int size;
     const u8 *data;
     int total;
     int readable;
     int consumed;
-    /* WARNING: compiler-diff device, not original code: without the copy of the handle 22 words of
-     * fn_12_26534 have other registers. */
     SfdHandle *handle = object;
 
     result = 0;
     total = 0;
-    while (total < limit) {
+    while (total < 0x7FFFFFFF) {
         result = sfmps_GetRead(handle, &data, &size, &readable);
         if (result != 0) {
             break;
@@ -199,17 +196,15 @@ static int sfmps_ExecServerLoop(SfdHandle *object, int limit) {
         }
         total += consumed;
     }
-    if (handle->playback_state == 2) {
-        fn_12_252A0(handle);
-    }
     return result;
 }
 
 /* WARNING: compiler-diff device, not original code: retail calls this function; without the pragma
- * -inline auto expands it in fn_12_26664. */
+ * -inline auto expands it in fn_12_26664 (76 words). */
 #pragma dont_inline on
 /* sfmps_ExecServerSub */
 int fn_12_26534(SfdHandle *handle) {
+    int result;
     int term1 = fn_12_21D30(handle, handle->transports[1].parameter_18);
     int term2 = fn_12_21D30(handle, handle->transports[1].parameter_14);
     int term3 = fn_12_21D30(handle, handle->transports[1].parameter_1C);
@@ -217,8 +212,13 @@ int fn_12_26534(SfdHandle *handle) {
     if ((term1 & term2 & term3) == 1) {
         return 0;
     }
-    return sfmps_ExecServerLoop(handle, 0x7FFFFFFF);
+    result = sfmps_ReadAll(handle);
+    if (handle->playback_state == 2) {
+        fn_12_252A0(handle);
+    }
+    return result;
 }
+
 #pragma dont_inline reset
 
 static SfdSeeSystem *sfmps_GetSeekSystem(SfdHandle *handle) {
@@ -273,16 +273,45 @@ static void sfmps_SaveSystemHeader(MpsHandle *decoder, SfdSeeSystem *seek, const
 int fn_12_2559C(SfdHandle *handle, const u8 *data, int size, int readable);
 int fn_12_25FA8(SfdHandle *handle, const u8 *data, int available, int *consumed, int *copied);
 
-/* WARNING: compiler-diff device, not original code: the signed copy of the size (2 words), and the test
- * for zeros and the search for a delimiter written out (more than 100 words as helpers). */
-/* sfmps_DecodeOneUnit */
-int fn_12_26218(SfdHandle *handle, const u8 *data, u32 length, int *consumed, int readable) {
-    int size = length;
-    int amount;
-    int unit;
-    int is_zero;
+/* REVIEW NOTE: this helper and the next one are inferred. The matched CC0 source of the 2005 version of
+ * fn_12_26218 (Shadow the Hedgehog, fn_803F2BB8) has the same two (AllZero and SfdMpsFindPack). */
+static int sfmps_IsZero(const s8 *data, int size) {
     int i;
-    const s8 *bytes;
+
+    for (i = 0; i < size; i++) {
+        if (*data++ != 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+/* Skips zeros, or everything before the next delimiter. */
+static void sfmps_SearchDelim(SfdHandle *handle, const u8 *data, int size, int *skip) {
+    int unit;
+    int amount;
+
+    unit = handle->create_config.buffer.ring_alignment;
+    if (size >= unit + 3 && sfmps_IsZero((const s8 *)data, unit)) {
+        *skip = unit;
+        return;
+    }
+    for (amount = 0; size >= 4; amount++, data++, size--) {
+        if ((fn_12_67A4(data) & (MPS_DELIM_END | MPS_DELIM_PKET | MPS_DELIM_PACK)) != 0) {
+            *skip = amount;
+            return;
+        }
+    }
+    if (size > 0 && size < 4) {
+        if (sfmps_IsBufferEnd(handle, data, size)) {
+            amount += size;
+        }
+    }
+    *skip = amount;
+}
+
+/* sfmps_DecodeOneUnit */
+int fn_12_26218(SfdHandle *handle, const u8 *data, int size, int *consumed, int readable) {
     int skip;
     MpsHandle *decoder;
     int result = 0;
@@ -312,39 +341,7 @@ int fn_12_26218(SfdHandle *handle, const u8 *data, u32 length, int *consumed, in
     } else if (header_flags == MPS_DELIM_END && fn_12_231F8(handle) != 0) {
         *consumed = 4;
     } else if (header_flags == 0) {
-        unit = handle->create_config.buffer.ring_alignment;
-        if (size >= unit + 3) {
-            bytes = (const s8 *)data;
-            for (i = 0; i < unit; i++) {
-                if (*bytes++ != 0) {
-                    is_zero = 0;
-                    goto zero_done; /* The test for zeros is written out (device above). */
-                }
-            }
-            is_zero = 1;
-        zero_done:
-            if (is_zero) {
-                skip = unit;
-                goto skip_done; /* The search is written out (device above). */
-            }
-        }
-        amount = 0;
-        while (size >= 4) {
-            if ((fn_12_67A4(data) & (MPS_DELIM_END | MPS_DELIM_PKET | MPS_DELIM_PACK)) != 0) {
-                skip = amount;
-                goto skip_done; /* The search is written out (device above). */
-            }
-            amount++;
-            data++;
-            size--;
-        }
-        if (size > 0 && size < 4) {
-            if (sfmps_IsBufferEnd(handle, data, size)) {
-                amount += size;
-            }
-        }
-        skip = amount;
-    skip_done:
+        sfmps_SearchDelim(handle, data, size, &skip);
         *consumed = skip;
     } else if ((header_flags & MPS_DELIM_PKET) == 0) {
         result = fn_12_24A88(handle, 0xFF000D05);
