@@ -137,16 +137,6 @@ void fn_1_F5B88(Obj_1_data_2A7E0_At3C *arg0) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code: orders 1.5f before 2.0f in fn_1_F5D94's clamp without changing its branch/register layout (strip_allow.txt). */
-static void spline_b_order_F5D94(f32 *f, f64 *d) {
-    d[0] = 4503601774854144.0;
-    f[0] = 0.1f;
-    f[1] = 36.0f;
-    d[1] = 0.5;
-    f[2] = 1.5f;
-}
-
-
 #ifndef GAME_MAIN_REL_BURNER_TYPES_H
 #define GAME_MAIN_REL_BURNER_TYPES_H
 
@@ -207,18 +197,14 @@ static inline f32 spline_vec_sq_len(const void *v) {
     return mathutil_sum_of_sq_3(x, y, z);
 }
 
-static inline f32 fn_1_F5D94_clamp(f32 value, f32 low, f32 high) {
-    if (value < low) return low;
-    if (value > high) return high;
-    return value;
-}
-
 static inline f32 fn_1_F5D94_reciprocal(f32 value) {
     return 1.0f / (1.0f + 2.5f * value);
 }
+/* F-Zero AX (disc GFZJ8P Rev C, sys/main.dol, address 800fb598) has this function too. It showed that the order of the
+ * first constants (0.1f, 36.0f, 0.5, 1.5f) is the function's own; the CLAMP below gives that order. */
 void fn_1_F5D94(void *arg0) {
     f32 v5;
-    f32 v0, v2, v6, v9, v10, v11;
+    f32 v0, v2;
     s32 v12;
     void *v13 = arg0;
     s32 v8;
@@ -234,15 +220,9 @@ void fn_1_F5D94(void *arg0) {
     F(8) = lbl_8006D0B4(mathutil_vec_distance_sq((Vec3 *)&loc_14, (Vec3 *)&loc_8));
     v2 = F(12);
     F(12) = v2 + 0.1f * (1.0f - v2);
-    v5 = F(8);
     v8 = (36.0f * F(12));
-    if (v5 > 0.5) {
-        v9 = 2.0f;
-        v6 = 1.5f;
-        v10 = v5 - v9;
-        v6 = fn_1_F5D94_clamp(v10, v6, v9);
-        v11 = 1.0f / v6;
-        v8 = (v8 * v11);
+    if (F(8) > 0.5) {
+        v8 = v8 * (1.0f / CLAMP(F(8) - 2.0f, 1.5f, 2.0f));
     }
     v13 = (u8 *)v13 + 20;
     for (v12 = 36; v12 > 0; v12--) {
