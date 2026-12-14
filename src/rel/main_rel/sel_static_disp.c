@@ -2247,7 +2247,7 @@ void fn_1_1375C0(u32 arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4) {
     if ((s32)arg0 != 0) {
         fn_1_49410();
         fn_1_494DC(4);
-        fn_1_4966C((*((const f32 *)&lbl_1_rodata_8B40)), lbl_1_rodata_861C);
+        fn_1_4966C(lbl_1_rodata_8B40, lbl_1_rodata_861C);
         fn_1_496FC(arg1 + p->textX, arg2 + p->textY);
         fn_1_4A0D8((char *)lbl_1_data_41AF8);
     }
@@ -2298,7 +2298,7 @@ void fn_1_138144(s32 arg0, s32 arg1) {
 #endif
     fn_1_49768(1);
     fn_1_49778(BAR_LEFT, lbl_1_rodata_88A8, (s16)v0 - BAR_LEFT, BAR_HEIGHT);
-    if ((*((s32 *)&lbl_801A66B4)) != 5) {
+    if ((s32)lbl_801A66B4 != 5) {
         fn_1_49590(lbl_1_rodata_85F0);
         fn_1_495B0(0x80000000);
     }
@@ -2306,7 +2306,7 @@ void fn_1_138144(s32 arg0, s32 arg1) {
 #if VERSION == VERSION_PAL
     f31 = f31 + lbl_1_rodata_85F4;
 #else
-    if ((*((s32 *)&lbl_801A66B4)) != 5 && f31 > lbl_1_rodata_86F8) {
+    if ((s32)lbl_801A66B4 != 5 && f31 > lbl_1_rodata_86F8) {
         fn_1_4955C(lbl_1_rodata_8B64, lbl_1_rodata_8B5C);
         f31 = fn_1_4B068( (const char *)(s32)(arg0));
     }
@@ -3074,7 +3074,7 @@ void fn_1_13A038(Car *car)
         v.unk_14 *= lbl_1_rodata_8BD8;
 
         fn_1_8CED0((fn_1_13A038_Sig_fn_1_8CED0_Fn1_8CED0State *)(car->unk_20 + off), 0x1A0, 0xC0);
-        *(f32 *)(car->unk_20 + off + 0x44) = (*(const f32 *)&lbl_1_rodata_87D0);
+        *(f32 *)(car->unk_20 + off + 0x44) = lbl_1_rodata_87D0;
         fn_1_8D3F8((fn_1_13A038_Sig_fn_1_8D3F8_Fn1_8D3F8Car *)(car->unk_20 + off), &v, fn_1_131C08, car);
 
         x += 201;
@@ -3437,7 +3437,7 @@ void fn_1_13A9B8(s16 arg0, s16 arg1, u8 arg2, s16 arg3, s16 arg4, int arg5, int 
 #define DRAW_CASE(bit,offset,id) \
     case bit: \
         width += HELP_TEXT(width + start, 21, 21, (const char*)(p_lbl_1_data_40F58 + SEL_TEXT(offset))); \
-        width += HELP_TEXT(width + start, textWidth, textHeight, fn_1_13F7F8(id, (*((s32 *)&lbl_801A66B4)))); \
+        width += HELP_TEXT(width + start, textWidth, textHeight, fn_1_13F7F8(id, (s32)lbl_801A66B4)); \
         break;
 
 
@@ -3474,9 +3474,6 @@ void fn_1_13ABA8(u32 arg0) {
     s32 totalWidth;
     u8 nextBit;
     u32 bitMask;
-#if VERSION != VERSION_JPN
-    struct { s32 *ptr; s32 offset; } spacing;
-#endif
     p_lbl_1_data_40F58 = (u8*)&lbl_1_data_40F58;
     totalWidth = 0;
 #if VERSION != VERSION_JPN
@@ -3497,17 +3494,14 @@ void fn_1_13ABA8(u32 arg0) {
     fn_1_495C8(8);
     fn_1_49590(lbl_1_rodata_85F0);
     fn_1_495B0(0x80000000);
-#if VERSION != VERSION_JPN
-    spacing.ptr = (s32*)&loc_20;
-#endif
     for (pass = 0; pass <= 1; pass++) {
 #if VERSION == VERSION_JPN
         textHeight = 15;
 #else
 #if VERSION == VERSION_PAL
-        textWidth = ((s32*)&loc_widths)[(*((s32 *)&lbl_801A66B4))];
+        textWidth = ((s32*)&loc_widths)[(s32)lbl_801A66B4];
 #endif
-        textHeight = ((s32*)&loc_8)[(*((s32 *)&lbl_801A66B4))];
+        textHeight = ((s32*)&loc_8)[(s32)lbl_801A66B4];
 #endif
         start = 320 - totalWidth / 2;
         remaining = arg0;
@@ -3539,8 +3533,7 @@ void fn_1_13ABA8(u32 arg0) {
 #if VERSION == VERSION_JPN
             width += 10;
 #else
-            bitMask = (*((s32 *)&lbl_801A66B4)) * 4;
-            width += *(s32 *)((u8 *)spacing.ptr + bitMask);
+            width += ((s32 *)&loc_20)[(s32)lbl_801A66B4];
 #endif
             bitMask = 0x80000000U >> bit;
             remaining &= ~bitMask;
@@ -3548,7 +3541,7 @@ void fn_1_13ABA8(u32 arg0) {
 #if VERSION == VERSION_JPN
         width -= 10;
 #else
-        width -= spacing.ptr[(*((s32 *)&lbl_801A66B4))];
+        width -= ((s32 *)&loc_20)[(s32)lbl_801A66B4];
 #endif
         if (pass == 0) totalWidth = width;
     }
