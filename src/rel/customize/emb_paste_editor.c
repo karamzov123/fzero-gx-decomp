@@ -1788,19 +1788,9 @@ static inline void set_vec(Vec3 *v, f32 x, f32 y, f32 z) {
     v->z = z;
 }
 
-static inline f32 clamp_blend(f32 *bound, f32 blend) {
-    *bound = 0.0f;
-    if (blend < *bound) {
-        return *bound;
-    }
-    *bound = 1.0f;
-    if (blend > *bound) {
-        return *bound;
-    }
-    *bound = blend;
-    return *bound;
-}
-
+/* REVIEW NOTE: F-Zero AX (disc GFZJ8P Rev C, fzD.customize.rel 0x9001B01C) does not call the vector setter in its version of
+ * this function, and its code here differs. The use of vec_set_xyz is inferred from GX's own code: the
+ * first call writes the eye z back unchanged, and plain member stores leave 24 diff lines. */
 void fn_3_10CB8(void) {
     PasteEntry *cur;
     PasteEntry *bak;
@@ -1818,17 +1808,9 @@ void fn_3_10CB8(void) {
         CAM.view.a.z = CAM.view.a.z + BLEND * (CAM_TARGET.view.a.z - CAM.view.a.z);
         lbl_8006D5A4(&VIEW.view.a, &CAM_TARGET.view.a, &VIEW.view.a, BLEND);
         lbl_8006D5A4(&VIEW.view.b, &CAM_TARGET.view.b, &VIEW.view.b, BLEND);
-        {
-            /* WARNING: compiler-diff device, not original code: volatile loads (24 diff lines without). They keep retail's
-             * load order and registers; see the note at fn_3_E6F8. */
-            volatile PasteCam *snapshot = &VIEW; /* device: keeps the load order */
-            f32 bound, blend;
-            set_vec(&CAM.view.a, snapshot->view.a.x, snapshot->view.a.y,
-                    ((volatile PasteCam *)&CAM)->view.a.z);  /* fzgx-allow: S2 volatile view keeps the verified load order */
-            set_vec(&CAM.view.b, snapshot->view.b.x, snapshot->view.b.y, snapshot->view.b.z);
-            blend = 0.1f + BLEND;
-            BLEND = clamp_blend(&bound, blend);
-        }
+        vec_set_xyz(&CAM.view.a, VIEW.view.a.x, VIEW.view.a.y, CAM.view.a.z);
+        vec_set_xyz(&CAM.view.b, VIEW.view.b.x, VIEW.view.b.y, VIEW.view.b.z);
+        BLEND = CLAMP(BLEND + 0.1f, 0.0f, 1.0f);
         return;
     }
 
@@ -1879,12 +1861,11 @@ void fn_3_10CB8(void) {
         }
     } else {
         s16 dir;
-        PasteState *s = &STATE;
         PasteEntry *e = &lbl_3_bss_87040.unk_20[STATE.unk_15];
         f32 step;
         s16 held;
         step = 0.0f;
-        held = s->unk_50;
+        held = STATE.unk_50;
         dir = 0;
         if (PAD_BIT(lbl_1_bss_9F8[STATE.unk_14].held.buttons, 10)) {
             dir = 1;
@@ -1894,15 +1875,15 @@ void fn_3_10CB8(void) {
         }
         if (dir) {
             n = held + 1;
-            s->unk_50 = CLAMP(n, 0, 255);
+            STATE.unk_50 = CLAMP(n, 0, 255);
         } else {
-            s->unk_50 = 0;
+            STATE.unk_50 = 0;
         }
         step += 0.0005f * dir;
-        if (s->unk_50 >= 15) {
+        if (STATE.unk_50 >= 15) {
             step += 0.002f * dir;
         }
-        if (s->unk_50 >= 30) {
+        if (STATE.unk_50 >= 30) {
             step += 0.005f * dir;
         }
         e->unk_40 = CLAMP(e->unk_40 + step, 0.05f, 0.35f);
