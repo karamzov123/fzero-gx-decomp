@@ -206,7 +206,12 @@ static inline void WriteBPReg(u32 value) {
     WAIT_GATHER_PIPE();
 }
 
-/* WARNING: compiler-diff device, not original code: without opt_lifetimes off fn_80072014 differs by 24 instructions */
+/* WARNING: compiler-diff device, not original code: without opt_lifetimes off fn_80072014 differs by 24 instructions.
+ * Retail keeps `reg` in one register through every field insert (two `mr r10, r0`), as MWCC does for a variable it
+ * does not split into separate lifetimes. GXSetChanAmbColor has the same chain from plain C because a switch joins
+ * its `reg`; nothing joins here. Tried: about 1,150 spellings (best 17 rows), every compiler from 1.0 to 3.0a5.2, and
+ * the pragma over the whole file (fn_800720B0 then breaks). F-Zero AX (GFZJ8P Rev C, main.dol, 801fd02c) has the same
+ * chain and the same order of stores as the source below; it does not show the cause. */
 #pragma opt_lifetimes off
 void fn_80072014(GXStateColor color) {
     u32 reg;
