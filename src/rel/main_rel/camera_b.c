@@ -230,7 +230,7 @@ typedef struct CameraStateLocal {
 } CameraStateLocal;
 extern void *fn_1_868C0(s8 index);
 extern s8 fn_1_A5DC4(void);
-extern const u8 lbl_1_rodata_200[];
+extern const f32 lbl_1_rodata_200[1];
 extern const f32 lbl_1_rodata_204;
 extern void lbl_8006E1B0(void *,void *);
 extern f32 fn_1_A888(void *arg0);
@@ -294,14 +294,13 @@ extern void lbl_8006D784(void *);
 extern void fn_8006EDBC(void *,void *,s16 *,s16 *);
 extern void lbl_8006D1BC(s16,f32 *,f32 *);
 extern void lbl_8006D8E4(f32,f32);
-extern void mathutil_mtxA_rotate_x__fzgx_offset_C(f32,f32);
+extern void mathutil_mtxA_rotate_x_s_c(f32,f32);
 extern s16 lbl_8006D24C(f32,f32);
 extern void fn_8006F1F0(void *,void *,void *);
 extern void fn_8006F4E0(s16 *arg0);
 extern int fn_1_20A5C(void *, void *);
 extern u32 fn_1_15578(void *, void *, void *, void *, u32, void *, u32, u32, u32, u32);
-extern f64 lbl_1_rodata_360;
-extern struct fn_1_AA54_lbl_1_rodata_388 lbl_1_rodata_388;
+extern const u32 lbl_1_rodata_360[2];
 extern s16 camera_get_entry_field_0xa8(u32 index);
 extern void camera_set_entry_field_0xa8(u8 index, s16 value);
 extern s32 camera_get_entry_field_0xa4(u32 index);
@@ -317,7 +316,7 @@ extern CameraStateLocal *lbl_801A66CC;
 extern u32 lbl_1_bss_F5C;
 extern void fn_1_8840(void);
 extern s8 fn_1_86634(s32 index);
-extern f32 lbl_1_rodata_2E0[32];
+extern const u32 lbl_1_rodata_2E0[1];
 extern f32 lbl_8006D6FC(f32 *value, void *target);
 extern s32 fn_1_6514(s32 value);
 
@@ -479,8 +478,9 @@ typedef struct fn_1_8D08_Camera {
 
 
 /* Native shared literal pool, including the preceding camera literals. */
-const f32 fzgx_pool_fzgx_camera_literal_0 = 0.3f;
-const f32 fzgx_pool_fzgx_camera_literal_1 = 1.1f;
+__declspec(section ".rodata") const f32 lbl_1_rodata_200[1] = {0.3f};
+#define fzgx_pool_fzgx_camera_literal_0 (lbl_1_rodata_200[0])
+__declspec(section ".rodata") const f32 lbl_1_rodata_204 = 1.1f;
 const u32 fzgx_pool_fzgx_camera_up_x[1] = {0};
 const u32 fzgx_pool_fzgx_camera_up_y[1] = {0x3F800000};
 const u32 fzgx_pool_fzgx_camera_up_z[1] = {0};
@@ -494,7 +494,8 @@ static void fzgx_pool_fzgx_camera_2C(void) {
     s = 55.0f;
 }
 #pragma section code_type ".text"
-const f32 fzgx_pool_fzgx_camera_zero[1] = {0.0f};
+const f32 lbl_1_rodata_230[1] = {0.0f};
+#define fzgx_pool_fzgx_camera_zero lbl_1_rodata_230
 const f32 fzgx_pool_fzgx_camera_distance[1] = {-10.0f};
 #pragma section code_type ".fzgxpool"
 static void fzgx_pool_fzgx_camera_38(void) {
@@ -761,9 +762,10 @@ static void fzgx_pool_literals_lbl_1_rodata_200_D4(void) {
 static const u32 fzgx_pool_rodata_lbl_1_rodata_200_D8[2] = {  /* fzgx-allow: A1 retail data bytes and bindings */
     0x3FC33333, 0x33333333
 };
-static const u32 fzgx_pool_rodata_lbl_1_rodata_2E0[1] = {  /* fzgx-allow: A1 retail data bytes and bindings */
+const u32 lbl_1_rodata_2E0[1] = {  /* fzgx-allow: A1 retail data bytes and bindings */
     0x3F800000
 };
+#define fzgx_pool_rodata_lbl_1_rodata_2E0 lbl_1_rodata_2E0
 static const u32 fzgx_pool_rodata_lbl_1_rodata_200_E4[1] = {  /* fzgx-allow: A1 retail data bytes and bindings */
     0x43360B61
 };
@@ -819,9 +821,10 @@ static const u32 fzgx_pool_rodata_lbl_1_rodata_200_150[2] = {  /* fzgx-allow: A1
 static const u32 fzgx_pool_rodata_lbl_1_rodata_200_158[2] = {  /* fzgx-allow: A1 retail data bytes and bindings */
     0x404B8000, 0x0
 };
-static const u32 fzgx_pool_rodata_lbl_1_rodata_360[2] = {  /* fzgx-allow: A1 retail data bytes and bindings */
+const u32 lbl_1_rodata_360[2] = {  /* fzgx-allow: A1 retail data bytes and bindings */
     0x4062C000, 0x0
 };
+#define fzgx_pool_rodata_lbl_1_rodata_360 lbl_1_rodata_360
 static const u32 fzgx_pool_rodata_lbl_1_rodata_200_168[1] = {  /* fzgx-allow: A1 retail data bytes and bindings */
     0x42820000
 };
@@ -1309,7 +1312,7 @@ fn_8006EDBC(&arg0->unk_10, &arg0->unk_28, &loc_A, &loc_8);
 lbl_8006D1BC(loc_A, &loc_24, &loc_20);
 lbl_8006D1BC(loc_8, &loc_1C, &loc_18);
 lbl_8006D8E4(loc_1C, loc_18);
-mathutil_mtxA_rotate_x__fzgx_offset_C(loc_24, loc_20);
+mathutil_mtxA_rotate_x_s_c(loc_24, loc_20);
 fn_8006E2B0(&loc_50, &loc_5C);
 {
 s16 yaw = -lbl_8006D24C(loc_5C.x, loc_5C.y);
@@ -1389,7 +1392,7 @@ __declspec(section ".fzgxpool") static void fzgx_pool_prime19(void) {
     volatile f32 s; volatile f64 d;  /* fzgx-allow: S2 pool primer sinks */
     s = 3.513671875f;
 }
-static const u32 fzgx_pool_table20[5] = {0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000};  /* fzgx-allow: A1 retail pool bytes */
+static const u32 fzgx_pool_table20[6] = {0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000};  /* fzgx-allow: A1 retail pool bytes */
 __declspec(section ".fzgxpool") static void fzgx_pool_keep20(void) { const u32 *volatile cp; cp = fzgx_pool_table20; }  /* fzgx-allow: S2 pool primer sink */
 #pragma section code_type ".text"
 #include "mathutil_mtxA_set_translate.h"
@@ -1428,8 +1431,6 @@ typedef struct {
 } CameraPoolA888;
 
 f32 fn_1_A888(void *arg0) {
-    const CameraPoolA888 *ro_pool = (const CameraPoolA888 *)&lbl_1_rodata_200;
-
     f32 *fzgx_value;
     struct Self *self = (struct Self *)arg0;
     struct Ent *ent;
@@ -1451,7 +1452,7 @@ f32 fn_1_A888(void *arg0) {
     lbl_8006DAEC(self);
     ent = fn_1_8627C(self->id);
     if (ent == 0) {
-        return (ro_pool->c_30);
+        return lbl_1_rodata_230[0];
     }
     flag = (((*(u32 *)((u8 *)ent + 0x7C)) >> 24) & 1);
     fn_1_862D4(self->id, &pos);
@@ -1461,12 +1462,12 @@ f32 fn_1_A888(void *arg0) {
     mathutil_mtxA_set_translate(&pos);
 
     fzgx_value = &v3c.x;
-    *fzgx_value = (ro_pool->c_30);
-    v3c.y = ro_pool->c_190;
-    v3c.z = ro_pool->c_194;
+    *fzgx_value = lbl_1_rodata_230[0];
+    v3c.y = -13.0f;
+    v3c.z = -20.0f;
     lbl_8006E1B0(&v3c, &v30);
 
-    v3c.y = ro_pool->c_198;
+    v3c.y = 13.0f;
     lbl_8006E1B0(&v3c, &v24);
 
     w3 = fn_1_20A5C(&v24, &w2);
@@ -1476,20 +1477,20 @@ f32 fn_1_A888(void *arg0) {
     mathutil_mtxA_set_translate(&pos);
     fn_8006E250(&v30, &v30);
 
-    t = (ro_pool->c_100) + v30.y;
-    if (t < ro_pool->c_1a0) {
-        val.value = ro_pool->c_1a0;
-    } else if (t > ro_pool->c_1a8) {
-        val.value = ro_pool->c_1a8;
+    t = P64(fzgx_pool_rodata_lbl_1_rodata_200_100) + v30.y;
+    if (t < 0.0) {
+        val.value = 0.0;
+    } else if (t > 3.0) {
+        val.value = 3.0;
     } else {
         val.value = t;
     }
-    res = (f32)val.value / ro_pool->c_1a8;
+    res = (f32)val.value / 3.0;
     if (flag) {
-        res = ro_pool->c_0;
+        res = lbl_1_rodata_200[0];
     }
     cur = self->fov;
-    scaled = (ro_pool->c_118) * (res - cur);
+    scaled = 0.08 * (res - cur);
     self->fov = (cur + scaled);
     lbl_8006DB30();
     return res;
@@ -1499,8 +1500,7 @@ struct fn_1_AA54_Arg0 {
     u8 pad_0[0x2];
     s16 unk_2;
 };
-extern f64 lbl_1_rodata_360;
-extern struct fn_1_AA54_lbl_1_rodata_388 lbl_1_rodata_388;
+extern const u32 lbl_1_rodata_360[2];
 extern s16 camera_get_entry_field_0xa8(u32);
 extern u32 fn_1_864E8(int);
 extern void camera_set_entry_field_0xa8(u8, s16);
@@ -1550,7 +1550,7 @@ extern s8 fn_1_86634(s32 index);
 
 extern s8 fn_1_86634(s32 index);
 
-extern f32 lbl_1_rodata_2E0[32];
+extern const u32 lbl_1_rodata_2E0[1];
 extern f32 lbl_8006D6FC(f32 *value, void *target);
 
 typedef union {
@@ -1731,8 +1731,8 @@ preset = &((TransitionPreset *)&lbl_1_data_3A2C)[index];
 config = preset->config;
 position = config.position;
 camera->unk_1E4 = position;
-camera->unk_1F0 = 0.0f;
-camera->unk_1F4 = 0.0f;
+camera->unk_1F0 = lbl_1_rodata_230[0];
+camera->unk_1F4 = lbl_1_rodata_230[0];
 camera->unk_78 = CAMERA_B_UNPACK(preset->mode);
 camera->unk_8C = config.position;
 camera->unk_98 = config.target;
@@ -1752,7 +1752,7 @@ extern s8 fn_1_86634(s32 index);
 
 extern s8 fn_1_86634(s32 index);
 
-extern f32 lbl_1_rodata_2E0[32];
+extern const u32 lbl_1_rodata_2E0[1];
 extern f32 lbl_8006D6FC(f32 *value, void *target);
 
 
@@ -1853,10 +1853,10 @@ f32 camera_get_target_orientation(camera_get_target_orientation_CameraObject *ca
     Transform *target = camera->unk_49C;
 
     if (target == 0) {
-        return lbl_1_rodata_2E0[0];
+        return *(const f32 *)lbl_1_rodata_2E0;
     }
     if ((target->unk_7C & 0x01800000) == 0) {
-        return lbl_1_rodata_2E0[0];
+        return *(const f32 *)lbl_1_rodata_2E0;
     }
 
     lbl_801A66CC->unk_D4 = -lbl_801A6D00->unk_08;

@@ -90,6 +90,7 @@ void fn_8006E294(void);
 void lbl_8006E2C0(void);
 void lbl_8006E2D0(void);
 void fn_8006E2D8(void);
+void mathutil_mtxA_rotate_x_s_c(void);
 void mathutil_mtxA_rotate_z_s_c(void);
 
 asm void mathutil_init(void) {
@@ -1520,6 +1521,7 @@ asm void mathutil_mtxA_rotate_x(register s16 p0) {
     mflr r4
     bl lbl_8006D1C4
     mtlr r4
+entry mathutil_mtxA_rotate_x_s_c
     lis r4, 0xe000
     ps_merge00 f0, f2, f1
     psq_l f3, 0x4(r4), 0, 0
