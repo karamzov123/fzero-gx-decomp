@@ -404,7 +404,7 @@ static inline u8 rep_text_char(void) {
 }
 
 /* REVIEW NOTE: put_rep_text is inferred: the code in it is in fn_1_155120 twice, with the same statements in the same
- * order. F-Zero AX has the same two copies (main.dol 0x8017b360 and 0x8017b44c) and the same statement order in the
+ * order. F-Zero AX has the same two copies (main.dol 8017b360 and 8017b44c) and the same statement order in the
  * rest of the function; nothing is copied from it. */
 /* add a character to the text and move past it; a character with the top bit set is two bytes long */
 static inline void put_rep_text(RepMemcardText *state, u8 ch) {
