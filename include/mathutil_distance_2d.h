@@ -3,40 +3,35 @@
 
 #include "types.h"
 
-/* The distance between (a, b) and (c, d), an inline of the engine's math library (Amusement Vision's mathutil, shared
- * with Super Monkey Ball). The name is ours.
+/* The distance between the points (x1, y1) and (x2, y2).
  *
- * Evidence (owner approved sibling kernels 2026-12-12, each noted with its evidence):
- *  - SMB1's src/mathutil.h has this inline with exactly this body, next to mathutil_sum_of_sq_2: two fsubs, fmuls,
- *    fmadds, then the square root call. Its effect.c uses it for a distance in the x-z plane, with the members passed
- *    in the same order.
- *  - Retail site: fn_1_C4ABC (enemy_ctrl.c) has the only fmadds of a unit that fuses nothing else (68 separate
- *    multiplies), directly before its square root call. C spellings either never fuse or fuse 20 more places.
+ * Retail site: fn_1_C4ABC (enemy_ctrl.c). The body is what retail has there: the two differences, the square of the
+ * first, a fused add of the square of the second, then the square root call. It is the only fused multiply-add of a
+ * file that fuses nothing else (68 separate multiplies), so it does not come from a C expression: C spellings either
+ * never fuse here or fuse 20 more places.
+ * REVIEW NOTE: the assembly is written from those instructions and the name is ours. Super Monkey Ball 1, which shares
+ * the engine's math library, shows only that the library has an inline for this.
  * Own header: a landed header never grows (it shifts @N literal numbering in every includer). */
 
-f32 lbl_8006D0B4(f32 x);
+f32 lbl_8006D0B4(f32 x); /* square root */
 
+static inline f32 mathutil_distance_2d(register f32 x1, register f32 y1, register f32 x2, register f32 y2) {
 #ifdef __MWERKS__
+    register f32 dy;
 
-static inline f32 mathutil_distance_2d(register f32 a, register f32 b, register f32 c, register f32 d) {
-    asm {
-        fsubs a, a, c
-        fsubs b, b, d
-        fmuls a, a, a
-        fmadds a, b, b, a
+    asm { /* retail accumulates in the register of the first coordinate; a register of its own for it does not match */
+        fsubs x1, x1, x2
+        fsubs dy, y1, y2
+        fmuls x1, x1, x1
+        fmadds x1, dy, dy, x1
     }
-    return lbl_8006D0B4(a);
+    return lbl_8006D0B4(x1);
+#else /* other compilers (ports) */
+    f32 dx = x2 - x1;
+    f32 dy = y2 - y1;
+
+    return lbl_8006D0B4(dx * dx + dy * dy);
+#endif
 }
-
-#else
-
-/* Other compilers (ports). */
-static inline f32 mathutil_distance_2d(f32 a, f32 b, f32 c, f32 d) {
-    a -= c;
-    b -= d;
-    return lbl_8006D0B4(a * a + b * b);
-}
-
-#endif /* __MWERKS__ */
 
 #endif /* MATHUTIL_DISTANCE_2D_H */
