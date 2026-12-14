@@ -1,35 +1,27 @@
 #include "types.h"
 #include "version.h"
-#include "ppc_intrinsics.h"
 #include "dolphin/gx.h"
-
+#include "dolphin/gx/GXStruct.h"
 
 /* the memory card request of the emblem save and load menu, passed to the main_rel card routines */
 typedef struct MemcardWork {
     u32 flags;
     u8 mode;
     u8 pad_5[3];
-    u32 buffer;
+    u8 *buffer;
     u32 size;
     u32 unk_10;
     s8 status;
     u8 pad_15[0x33];
 } MemcardWork;
 
-typedef struct EmbColor {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} EmbColor;
-
 extern u32 lbl_801A6410;
-extern u32 *lbl_3_bss_A1784;
+extern u8 **lbl_3_bss_A1784; /* the editor's canvas, or the saved emblems */
 extern s32 lbl_3_bss_A1798;
-extern u32 lbl_3_bss_A179C;
+extern s32 lbl_3_bss_A179C;
 
 extern s32 fn_1_4C10(void);
-extern void fn_1_46B4(u32, u32, const char *, s32);
+extern void fn_1_46B4(u32, void *, const char *, int);
 extern void fn_1_4FD64(void);
 extern u8 fn_1_B7C00(void);
 extern s32 fn_1_B7C5C(void);
@@ -43,9 +35,9 @@ extern void fn_1_BC310(MemcardWork *);
 extern void fn_1_C0510(MemcardWork *);
 extern void fn_1_C1394(MemcardWork *);
 extern u32 fn_3_1307C(void);
-extern void fn_80008BA8(u32, u32, u32);
+extern void fn_80008BA8(void *, const void *, u32);
 extern void GXBegin(s32, s32, s32);
-extern void GXSetTevColor(s32, EmbColor);
+extern void GXSetTevColor(s32, GXColor);
 extern void fn_8007245C(s32);
 extern void fn_80072864(s32);
 extern void fn_800728A8(s32, s32, s32, s32);
@@ -71,7 +63,7 @@ void fn_3_C328(void);
 void fn_3_C3B4(void);
 
 MemcardWork lbl_3_bss_7ED58;
-u32 *lbl_3_bss_7EDA0;
+u8 **lbl_3_bss_7EDA0;
 /* Unknown retail object: .bss 0x7EDA4..0x7EDC0, 0x1C bytes after the card work area that no code in this TU reads. */
 u8 lbl_3_bss_7EDA4[0x1C];
 
@@ -130,8 +122,6 @@ void fn_3_BEF0(void) {
 }
 
 void fn_3_BF1C(void) {
-    s32 mode;
-
     if (lbl_3_bss_A1798 == 0) {
         return;
     }
@@ -152,7 +142,7 @@ void fn_3_BF1C(void) {
     fn_80072864(2);
     fn_8007245C(0x200);
     {
-        EmbColor color = {0x00, 0x00, 0x00, 0xA0};
+        GXColor color = {0x00, 0x00, 0x00, 0xA0};
 
         GXSetTevColor(1, color);
     }
@@ -172,8 +162,7 @@ void fn_3_BF1C(void) {
     if (fn_1_B7C00() != 0) {
         return;
     }
-    mode = lbl_3_data_1A14;
-    if (mode == 5 || (u32)(mode - 2) <= 1 || mode == 4) {
+    if (lbl_3_data_1A14 == 5 || lbl_3_data_1A14 == 2 || lbl_3_data_1A14 == 3 || lbl_3_data_1A14 == 4) {
         return;
     }
     fn_1_BC310(&lbl_3_bss_7ED58);
@@ -222,11 +211,7 @@ void fn_3_C28C(void) {
 
     fn_80008BA8(lbl_3_bss_7EDA0[lbl_3_data_1A10], work->buffer, work->size);
     if (work->buffer != 0) {
-#if VERSION == VERSION_JPN
-        fn_1_46B4(lbl_801A6410, work->buffer, "emb_memcard.c", 317);
-#else
-        fn_1_46B4(lbl_801A6410, work->buffer, "emb_memcard.c", 316);
-#endif
+        fn_1_46B4(lbl_801A6410, work->buffer, "emb_memcard.c", VERSION_SELECT(316, 316, 317));
         work->buffer = 0;
         work->size = 0;
     }
@@ -240,11 +225,7 @@ void fn_3_C328(void) {
         work = &lbl_3_bss_7ED58;
         fn_1_C1394(work);
         if (work->buffer != 0) {
-#if VERSION == VERSION_JPN
-            fn_1_46B4(lbl_801A6410, work->buffer, "emb_memcard.c", 341);
-#else
-            fn_1_46B4(lbl_801A6410, work->buffer, "emb_memcard.c", 340);
-#endif
+            fn_1_46B4(lbl_801A6410, work->buffer, "emb_memcard.c", VERSION_SELECT(340, 340, 341));
             work->buffer = 0;
             work->size = 0;
         }
