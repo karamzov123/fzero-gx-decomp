@@ -4912,122 +4912,9 @@ void fn_10_117D0(void) {
 /* fzgx:begin fn_10_12024 */
 #define MIN(a, b) ((a) > (b) ? (b) : (a))
 
-/* RULE-EXCEPTION: the second timer test re-reads the slot through the same pointer; retail
- * reloads it (lhax off the timer address) where an open-coded *timer is CSE'd with the
- * first test and a fresh lvalue recomputes the address. The draw helper's `timer` stays
- * non-const for the same reason (const there lets the reload be CSE'd: 24 rows). */
-
-static inline void sel_clear_flash_if_idle(const s16 *timer, GXColor *color) {
-    if (*timer == 0) {
-        color->r = color->g = color->b = 0;
-    }
-}
-
-
-/* Retail inlines this per-player draw; MWCC needs the raised limit to inline a body this size. */
-
-/* WARNING: compiler-diff device, not original code (carried from main: inline_max_size(4096); measured 2026-11-18 under GC/2.5: without it the helper is not inlined) */
-#pragma inline_max_size(4096)
-
-/* RULE-EXCEPTION: alpha/color/rot are the caller's locals, not this helper's. MWCC numbers
- * inline-helper objects above the CSE temp that the sy copy coalesces into, so helper-local
- * alpha would colour above sy (f27/f26 swapped) and a helper-local rot would have its
- * `rot = 0` forwarded into the colour stores. col/row (fn_10_0's grid cell) come in by
- * const pointer: by-value copies are held in callee-saved GPRs (213 rows, first or last). */
-
-static inline void sel_draw_player_icon(s16 player, const s16 *col, const s16 *row, s16 anim, s16 *timer, u8 slot, const s16 *xtab, f32 *alpha, GXColor *color, s16 *rot) {
-    fn_10_12024_Sig_fn_1_B7F58_Result res;
-    FontDrawPacket packet;
-    f32 sy, sx, z, y, x;
-    if ((((fn_10_12024_SelState *)&lbl_1_bss_8B3A0)->flags & 0x40000000) && lbl_1_bss_8CA26 == 0) {
-        s16 left;
-        s16 step;
-        if (fn_1_B7F58( (Sig_fn_1_B7F58_Result *)(fn_10_12024_Sig_fn_1_B7F58_Result *)(&res)) == 1) {
-            left = 50;
-            step = 30;
-        } else {
-            left = 81;
-            step = 35;
-        }
-        sx = sy = 0.75f;
-        x = (*((struct { f32 x, y; } *)&lbl_10_bss_55698)).x + (*((struct { f32 x, y; } *)&lbl_10_bss_55690)).x * (f32)(left + *col * step);
-        y = (*((struct { f32 x, y; } *)&lbl_10_bss_55698)).y + (*((struct { f32 x, y; } *)&lbl_10_bss_55690)).y * (f32)(277 + *row * 40);
-    } else {
-        sx = (*((struct { f32 x, y; } *)&lbl_10_bss_55690)).x;
-        sy = (*((struct { f32 x, y; } *)&lbl_10_bss_55690)).y;
-        x = (*((struct { f32 x, y; } *)&lbl_10_bss_55698)).x + (*((struct { f32 x, y; } *)&lbl_10_bss_55690)).x * xtab[*col];
-        y = (*((struct { f32 x, y; } *)&lbl_10_bss_55698)).y + (*((struct { f32 x, y; } *)&lbl_10_bss_55690)).y * (98 + *row * 52);
-    }
-    z = 0.5f + 0.01f * (f32)(anim + 1);
-    *rot = 182.04444885253906f * (f32)(360 - (s16)(0.5f * lbl_801A66A0) % 360);
-    if (*timer != 0) {
-        f32 s;
-        f32 scale;
-        s16 ang;
-        ang = MIN((lbl_801A66A0 - ((fn_10_12024_SelState *)&lbl_1_bss_8B3A0)->start[player]) * 8, 180);
-        s = lbl_8006D188(182.04444885253906f * (f32)ang);
-        scale = 1.0f + 0.4f * s;
-        if (ang >= 180) {
-            z += 0.05f;
-        } else {
-            z -= 0.05f;
-        }
-        sx *= scale;
-        sy *= scale;
-        color->r = color->g = color->b = 127.0f * s; /* retail dead store, overwritten below */
-        *alpha = 1.0f - s;
-        *rot = 0;
-        color->r = color->g = color->b = 0;
-    }
-    fn_1_51564(0, 0, 72, 72, 2, 2);
-    packet = (*((FontDrawPacket *)&lbl_1_rodata_26F8));
-    packet.image = 0x9A09;
-    packet.x = x;
-    packet.y = y;
-    packet.z = z;
-    packet.flags = 10;
-    packet.rotation_z = *rot;
-    packet.scale_x = sx;
-    packet.scale_y = sy;
-    packet.alpha = *alpha;
-    packet.color_add = *color;
-    if ((((fn_10_12024_SelState *)&lbl_1_bss_8B3A0)->flags & 0x40000000) && lbl_1_bss_8CA26 == 0) {
-        fn_1_5158C(&packet, packet.image, fn_1_8623C() % 2, fn_1_8623C() / 2);
-    } else {
-        fn_1_5158C(&packet, packet.image, slot % 2, slot / 2);
-    }
-    fn_1_4F734(&packet);
-
-    *rot = 182.04444885253906f * (f32)((s16)(3.427f * lbl_801A66A0) % 360);
-    if (*timer != 0) {
-        *rot = 0;
-    }
-    sel_clear_flash_if_idle(timer, color);
-    fn_1_51564(0, 0, 72, 72, 2, 2);
-    packet = (*((FontDrawPacket *)&lbl_1_rodata_26F8));
-    packet.image = 0x9A0A;
-    packet.x = x;
-    packet.y = y;
-    packet.z = z - 0.001f;
-    if ((((fn_10_12024_SelState *)&lbl_1_bss_8B3A0)->flags & 0x40000000) && lbl_1_bss_8CA26 == 0) {
-        packet.scale_x = packet.scale_y = 0.75f;
-    } else {
-        packet.scale_x = (*((struct { f32 x, y; } *)&lbl_10_bss_55690)).x;
-        packet.scale_y = (*((struct { f32 x, y; } *)&lbl_10_bss_55690)).y;
-    }
-    packet.flags = 10;
-    packet.rotation_z = *rot;
-    packet.alpha = *alpha;
-    packet.color_add = *color;
-    if ((((fn_10_12024_SelState *)&lbl_1_bss_8B3A0)->flags & 0x40000000) && lbl_1_bss_8CA26 == 0) {
-        fn_1_5158C(&packet, packet.image, fn_1_8623C() % 2, fn_1_8623C() / 2);
-    } else {
-        fn_1_5158C(&packet, packet.image, slot % 2, slot / 2);
-    }
-    fn_1_4F734(&packet);
-}
-
-
+/* The per-player icon follows F-Zero AX (disc GFZJ8P Rev C, fzD.sel.rel, 0x9001722c), the little-optimized build of
+ * this loop: it is written out here, not in a helper, with the position and the scale as structs, and the second
+ * timer test is an if/else. The numbers and the surrounding code are GX's. */
 void fn_10_12024(void) {
     SelRow backup[6];
     s16 xtab[19] = {-100, -100, -100, -100, 49, 105, 159, 213, 267, 321, 375, 429, 483, 537, 593, 1000, 1000, 1000, 1000};
@@ -5139,12 +5026,102 @@ void fn_10_12024(void) {
             continue;
         }
         {
-        /* appear-animation state shared by both draws */
-        GXColor color = {0, 0, 0, 0};
-        f32 alpha = 1.0f;
-        s16 rot;
+            fn_10_12024_Sig_fn_1_B7F58_Result res;
+            SelVec pos;
+            struct {
+                f32 x, y;
+            } scale;
+            FontDrawPacket packet;
+            f32 alpha = 1.0f;
+            GXColor color = {0, 0, 0, 0};
+            s16 rot;
 
-        sel_draw_player_icon(i, &col, &row, anim, timer, slot, xtab, &alpha, &color, &rot);
+            if ((((fn_10_12024_SelState *)&lbl_1_bss_8B3A0)->flags & 0x40000000) && lbl_1_bss_8CA26 == 0) {
+                s16 left;
+                s16 step;
+
+                if (fn_1_B7F58((Sig_fn_1_B7F58_Result *)&res) == 1) {
+                    left = 50;
+                    step = 30;
+                } else {
+                    left = 81;
+                    step = 35;
+                }
+                pos.x = lbl_10_bss_55698.unk_0 + lbl_10_bss_55690.unk_0 * (left + col * step);
+                pos.y = lbl_10_bss_55698.unk_4 + lbl_10_bss_55690.unk_4 * (277 + row * 40);
+                scale.x = scale.y = 0.75f;
+            } else {
+                pos.x = lbl_10_bss_55698.unk_0 + lbl_10_bss_55690.unk_0 * xtab[col];
+                pos.y = lbl_10_bss_55698.unk_4 + lbl_10_bss_55690.unk_4 * (98 + row * 52);
+                scale.x = lbl_10_bss_55690.unk_0;
+                scale.y = lbl_10_bss_55690.unk_4;
+            }
+            pos.z = 0.5f + 0.01f * (anim + 1);
+            rot = 182.04444885253906f * (360 - (s16)(0.5f * lbl_801A66A0) % 360);
+            if (*timer != 0) {
+                s16 ang = MIN((lbl_801A66A0 - ((fn_10_12024_SelState *)&lbl_1_bss_8B3A0)->start[i]) * 8, 180);
+                f32 s = lbl_8006D188(182.04444885253906f * ang);
+                f32 size = 1.0f + 0.4f * s;
+
+                if (ang >= 180) {
+                    pos.z += 0.05f;
+                } else {
+                    pos.z -= 0.05f;
+                }
+                scale.x *= size;
+                scale.y *= size;
+                rot = 0;
+                color.r = color.g = color.b = 127.0f * s;
+                alpha = 1.0f - s;
+                color.r = color.g = color.b = 0;
+            }
+            fn_1_51564(0, 0, 72, 72, 2, 2);
+            packet = *(FontDrawPacket *)&lbl_1_rodata_26F8;
+            packet.image = 0x9A09;
+            packet.x = pos.x;
+            packet.y = pos.y;
+            packet.z = pos.z;
+            packet.flags = 10;
+            packet.rotation_z = rot;
+            packet.scale_x = scale.x;
+            packet.scale_y = scale.y;
+            packet.alpha = alpha;
+            packet.color_add = color;
+            if ((((fn_10_12024_SelState *)&lbl_1_bss_8B3A0)->flags & 0x40000000) && lbl_1_bss_8CA26 == 0) {
+                fn_1_5158C(&packet, packet.image, fn_1_8623C() % 2, fn_1_8623C() / 2);
+            } else {
+                fn_1_5158C(&packet, packet.image, slot % 2, slot / 2);
+            }
+            fn_1_4F734(&packet);
+
+            rot = 182.04444885253906f * ((s16)(3.427f * lbl_801A66A0) % 360);
+            if (*timer != 0) {
+                rot = 0;
+            } else {
+                color.r = color.g = color.b = 0;
+            }
+            fn_1_51564(0, 0, 72, 72, 2, 2);
+            packet = *(FontDrawPacket *)&lbl_1_rodata_26F8;
+            packet.image = 0x9A0A;
+            packet.x = pos.x;
+            packet.y = pos.y;
+            packet.z = pos.z - 0.001f;
+            if ((((fn_10_12024_SelState *)&lbl_1_bss_8B3A0)->flags & 0x40000000) && lbl_1_bss_8CA26 == 0) {
+                packet.scale_x = packet.scale_y = 0.75f;
+            } else {
+                packet.scale_x = lbl_10_bss_55690.unk_0;
+                packet.scale_y = lbl_10_bss_55690.unk_4;
+            }
+            packet.flags = 10;
+            packet.rotation_z = rot;
+            packet.alpha = alpha;
+            packet.color_add = color;
+            if ((((fn_10_12024_SelState *)&lbl_1_bss_8B3A0)->flags & 0x40000000) && lbl_1_bss_8CA26 == 0) {
+                fn_1_5158C(&packet, packet.image, fn_1_8623C() % 2, fn_1_8623C() / 2);
+            } else {
+                fn_1_5158C(&packet, packet.image, slot % 2, slot / 2);
+            }
+            fn_1_4F734(&packet);
         }
     }
     fn_80008BA8(&lbl_10_bss_1C, backup, sizeof(backup));
