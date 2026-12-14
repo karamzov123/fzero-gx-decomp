@@ -1049,6 +1049,7 @@ void fn_3_E5D4(PasteCam *cam) {
 #define STATE lbl_3_bss_7EDD8
 #define CAR lbl_3_bss_7EDCC
 #define SLOT lbl_3_bss_7EE40
+/* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
 #define BIT(v,n) PPC_RLWNM(v,n,31,31)
 
 /* Draws the selected part of the machine. Inferred helper: AX (disc GFZJ8P Rev C, fzD.customize.rel 0x90018560) keeps

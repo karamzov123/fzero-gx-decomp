@@ -329,10 +329,10 @@ s32 fn_1_F7BE4(s16 arg0) {
 }
 extern u64 __shl2i(u32, u32, s32);
 
-s16 fn_1_F7C48(s16 arg) {
+s32 fn_1_F7C48(s16 arg) {
     u64 mask = (u64)1 << arg;
     u64 bits = lbl_1_bss_7F0C0.unk_48;
-    s16 ret;
+    s32 ret;
 
     if (bits & mask) {
         ret = 1;
@@ -767,11 +767,11 @@ void fn_1_F8D5C(s16 index, fn_1_F9028_Element *dst) {
     loc_8 = lbl_1_rodata_6E38;
     fn_80008BA8(dst, &loc_8.elements[index], 10);
 }
-void fn_1_F8DC4(s16 index0, s16 index1, void *arg0) {
+char *fn_1_F8DC4(s16 index0, s16 index1, char *buffer) {
     struct Table table;
 
     table = lbl_1_rodata_6FF0;
-    strcpy(arg0, table.values[index0][index1]);
+    return strcpy(buffer, table.values[index0][index1]);
 }
 extern const char *lbl_1_data_2AB54[22];
 extern const char *lbl_1_data_2AA24[22];
