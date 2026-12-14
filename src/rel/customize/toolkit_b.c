@@ -1511,13 +1511,6 @@ void fn_3_1F81C(void) {
     fn_1_55210(shape);
 }
 
-/* Whether the button that shows every part at full strength is held.
-   REVIEW NOTE: inferred helper. AX's debug build (GFZJ8P Rev C, fzD.customize.rel 0x90026710) moves the result of
-   this test through a second register, and GX's registers need the same. */
-static inline s32 toolkit_b_show_all(s16 controller) {
-    return (((lbl_1_bss_9F8[controller].held.buttons >> 10) & 1) && lbl_3_bss_7EC04 == 0) ? 1 : 0;
-}
-
 /* The three chosen parts: the category being picked blinks, the other two are faint unless all are shown. */
 s32 fn_3_1F958(void) {
     s16 i;
@@ -1555,7 +1548,8 @@ s32 fn_3_1F958(void) {
         if (lbl_3_bss_20.variants[0] == i) {
             saved = 0;
             blink = lbl_3_bss_18 / 10.0f;
-            show_all = toolkit_b_show_all(controller);
+            /* PAD_BIT (game/pad.h) stands in here only: plain shifts leave 20 diff lines in this function */
+            show_all = (PAD_BIT(lbl_1_bss_9F8[controller].held.buttons, 10) && lbl_3_bss_7EC04 == 0) ? 1 : 0;
             cockpit = NULL;
             booster = NULL;
             if ((lbl_3_bss_140[index].flags & 0x80000000) | (lbl_3_bss_140[index].flags & 0x40000000)) {
