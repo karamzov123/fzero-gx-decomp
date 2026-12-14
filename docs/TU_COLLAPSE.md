@@ -4267,3 +4267,18 @@ Still failing on layout with every style and split point: `reset.c` 0x7ACF8..0x7
 0x8CA28..0x8CA40, `stcoli.c` 0x3BC0..0x3BE0, `prog.c` 0x6F5C0..0x6F5F0, both neighbours of 0x8E518..0x8ED88.
 `prog.c` 0x6F520 and `stcoli.c` 0x1800..0x3BC0 fail because the donor's header (`camera.h`, the
 `live_camera` types) redeclares objects the TU types differently.
+
+## sel_static_disp_c.c
+
+One GC/2.5 compilation now owns the ten code fragments and twelve data units.
+The USA ranges are `.text` 0x14A00C..0x14D5CC, `.rodata` 0x9828..0x99D8,
+`.data` 0x42878..0x43E78 and `.bss` 0x8E518..0x8E598. The selection state
+follows MWCC first-use order without BSS primers. MWCC inlines the USA
+full-width conversion and all three calls to the scroll limit helper.
+The linker strips their unused out-of-line copies.
+
+Regional symbol sizes come from each region's compiled object. Using each
+object separately accounts for PAL's extra function and localized tables.
+The split ranges stayed fixed during symbol synchronization. Objdiff matches
+all code and data in all three regions, including 47 functions each in USA
+and Japan and 48 in PAL.

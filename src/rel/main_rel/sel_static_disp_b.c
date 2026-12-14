@@ -43,7 +43,6 @@ extern f32 lbl_1_bss_8E530;
 extern f32 lbl_1_bss_8E534;
 extern s32 lbl_1_bss_8E538;
 extern s32 lbl_1_bss_8E53C;
-extern u8 lbl_1_bss_8E550;
 extern u32 lbl_1_bss_8E554;
 extern s32 lbl_1_bss_8E570;
 extern u8 lbl_1_bss_8E594;
@@ -1638,7 +1637,7 @@ void fn_1_14BCBC(u8 *sel, s16 port);
 void fn_1_14BD44(u8 *sel, s16 port);
 void fn_1_14BD74(void);
 void fn_1_14BD94(const u8 *arg0);
-u32 fn_1_14BE30(void);
+void fn_1_14BE30(void);
 void fn_1_14BED0(void);
 void fn_1_14BFB8(void);
 void fn_1_14BFD8(s16 port, u8 *sel, s32 arg2);
@@ -4270,7 +4269,7 @@ void fn_1_1492E0(s32 arg0, void *arg1) {
 void fn_1_1498B8(s32 arg0, f32 arg6, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     struct fn_1_1498B8_Copy88 loc_8;
     if (lbl_801A66A4 - lbl_1_bss_8E528 >= lbl_1_bss_8E554 && arg0 != 5) {
-        if (arg6 < (lbl_1_bss_8E550 - arg1)) {
+        if (arg6 < (lbl_1_bss_8E550.count - arg1)) {
             loc_8 = *(struct fn_1_1498B8_Copy88 *)&lbl_1_rodata_26F8;
             loc_8.a[0] = SEL_IMAGE(0x971C);
             fn_1_51678((FontDrawPacket *)&loc_8, (*((0) + loc_8.a)), 20, 0, 20, 12);
