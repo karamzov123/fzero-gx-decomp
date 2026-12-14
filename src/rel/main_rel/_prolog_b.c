@@ -880,9 +880,6 @@ static inline BOOL button_combo(u16 *state, InputAxes *axes, u16 flags) {
     return FALSE;
 }
 
-/* WARNING: compiler-diff device, not original code: retail .rodata 0xF0 holds 0.1 (f64), which no
-   surviving function loads; the original most likely had a helper here that mwld stripped. */
-
 void fn_1_21E4(InputAxes *axes) {
     u32 i;
     InputPortButtons *buttons;
