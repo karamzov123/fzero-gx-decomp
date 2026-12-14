@@ -52,9 +52,9 @@ without `LOST CODE` is something we may still solve, and one with it needs new e
 | `rel/main_rel/sprite.c` | `sprite_scale_80_60` | 80.0 and 60.0 | No retail code refers to them |
 | `rel/profile/profile.c` | `profile_layout_rodata_4` | 0, 320, 240, 0.001, 0.01, 0.5, 480, 2 | No file kept a copy of its body |
 | `rel/sel/sel.c` | `sel_stripped_rodata_4` | 0, 320, 240, 1e-5, 1e-4, 0.5, 480, 2 | No file kept a copy of its body |
-| `rel/sel/sel_b.c` | `fzgx_pool_prime_1D4` | 0.07 | F-Zero AX has a size-pulse helper here with the same number; one number is too little to write it into GX |
-| `rel/sel/sel_b.c` | `fzgx_data_prime_5E6C` | "MemCard %d", "Pad[%1d]:" and seven more strings | F-Zero AX has neither the function nor the strings |
-| `rel/sel/sel_b.c` | `fzgx_pool_prime_26C` | 0.75 and 250.0 | F-Zero AX has nothing at this place |
+| `rel/sel/sel_b.c` | `sel_b_stripped_pulse` | 0.07 | F-Zero AX has a size-pulse helper here with the same number; one number is too little to write it into GX |
+| `rel/sel/sel_b.c` | `sel_b_stripped_card_report` | "MemCard %d", "Pad[%1d]:" and seven more strings | F-Zero AX has neither the function nor the strings |
+| `rel/sel/sel_b.c` | `sel_b_stripped_report_sizes` | 0.75 and 250.0 | F-Zero AX has nothing at this place |
 | `rel/title/operation.c` | `op_layout_rodata_page` | 15, 320, 640, 1, 150, 0.1, 20, 0.83 | 0.1 is read nowhere, and no page has this order |
 | `rel/winning/winning.c` | `winning_stripped_suffix` | 9.0 and 1.04 | No function reads the two together |
 
