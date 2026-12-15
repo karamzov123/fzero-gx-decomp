@@ -96368,15 +96368,19 @@ static inline f32 fn_17_802C_Clamp(f32 v, f32 lo, f32 hi) {
 
 #define IV_CLAMP(v, lo, hi) (((v) < (lo)) ? (lo) : (((v) > (hi)) ? (hi) : (v)))
 
+/* Fraction of a fade that is still to run: `frames` is the length of the fade, `start` the time it begins at, and the
+ * result is (start + frames - now) / frames. Six fades of fn_17_802C use it (1.0f - ratio fades in, ratio fades out).
+ * WARNING: compiler-diff device, not original code: the inline exists only at GFZP01. As an inline function the int-to-float conversion of every use shares one stack
+ * slot, which is what GFZP01's frame has (written as bare casts its frame is 0x10 bytes larger); GFZE01 and GFZJ01 give
+ * every conversion its own slot, so there it stays a macro (the inline there differs by 106 rows). The helper is not
+ * confirmed by any other function: no second caller, and nothing shows the original differed between regions here.
+ * Measured: fn_17_802C equal to the previous body at all three regions. */
 #if VERSION == VERSION_PAL
-/* WARNING: compiler-diff device, not original code. GFZP01 keeps all conversions of fn_17_802C in one
- * stack slot, as a conversion inside an inline does; with the plain cast that GFZE01 and GFZJ01 match,
- * GFZP01's frame is 0x10 bytes larger (101 rows). With the inline the other two differ (106 rows). */
-static inline f32 iv_i2f(s32 x) {
-    return x;
+static inline f32 iv_ratio(s32 start, s32 frames) {
+    return (f32)(start + frames - lbl_17_bss_20) / frames;
 }
 #else
-#define iv_i2f(x) ((f32)(x))
+#define iv_ratio(start, frames) ((f32)((start) + (frames) - lbl_17_bss_20) / (frames))
 #endif
 
 void fn_17_802C(void) {
@@ -96395,9 +96399,9 @@ void fn_17_802C(void) {
         fn_17_86C4(320.0f, 373.0f, 640.0f, 67.0f);
     }
     if (lbl_17_bss_20 >= IV_UNPACK(lbl_17_data_63058.unk_28)) {
-        v6 = IV_CLAMP(1.0f - (iv_i2f(IV_UNPACK(lbl_17_data_63058.unk_28) + 120 - lbl_17_bss_20) / 120.0f), 0.0f, 1.0f);
+        v6 = IV_CLAMP(1.0f - (iv_ratio(IV_UNPACK(lbl_17_data_63058.unk_28), 120)), 0.0f, 1.0f);
         if (lbl_17_bss_20 >= IV_UNPACK(lbl_17_data_63058.unk_30) && lbl_17_bss_F8 != 3) {
-            v6 = IV_CLAMP(iv_i2f(IV_UNPACK(lbl_17_data_63058.unk_30) + 30 - lbl_17_bss_20) / 30.0f, 0.0f, 1.0f);
+            v6 = IV_CLAMP(iv_ratio(IV_UNPACK(lbl_17_data_63058.unk_30), 30), 0.0f, 1.0f);
         }
         fn_17_87C0(v6);
 #if VERSION == VERSION_JPN
@@ -96405,9 +96409,9 @@ void fn_17_802C(void) {
 #endif
     }
     if (lbl_17_bss_20 >= IV_UNPACK(lbl_17_data_63058.unk_30) && lbl_17_bss_F8 != 3) {
-        v17 = IV_CLAMP(1.0f - (iv_i2f(IV_UNPACK(lbl_17_data_63058.unk_30) + 30 - lbl_17_bss_20) / 30.0f), 0.0f, 1.0f);
+        v17 = IV_CLAMP(1.0f - (iv_ratio(IV_UNPACK(lbl_17_data_63058.unk_30), 30)), 0.0f, 1.0f);
         if (lbl_17_bss_20 >= IV_UNPACK(lbl_17_data_63058.unk_38) && (lbl_17_bss_F9 != 0 || lbl_17_bss_FA != 0)) {
-            v17 = IV_CLAMP(iv_i2f(IV_UNPACK(lbl_17_data_63058.unk_38) + 30 - lbl_17_bss_20) / 30.0f, 0.0f, 1.0f);
+            v17 = IV_CLAMP(iv_ratio(IV_UNPACK(lbl_17_data_63058.unk_38), 30), 0.0f, 1.0f);
         }
         fn_17_849C(v17);
     } else {
@@ -96418,7 +96422,7 @@ void fn_17_802C(void) {
         if (lbl_17_bss_20 >= IV_UNPACK(lbl_17_data_63058.unk_3C)) {
             lbl_17_bss_FB = 0;
         } else {
-            lbl_17_bss_110 = IV_CLAMP(1.0f - (iv_i2f(IV_UNPACK(lbl_17_data_63058.unk_38) + 30 - lbl_17_bss_20) / 30.0f), 0.0f, 1.0f);
+            lbl_17_bss_110 = IV_CLAMP(1.0f - (iv_ratio(IV_UNPACK(lbl_17_data_63058.unk_38), 30)), 0.0f, 1.0f);
         }
         if (ticket != 0) {
             lbl_17_bss_110 = IV_CLAMP(lbl_17_bss_110 - 0.04f, 0.0f, 1.0f);
@@ -96430,7 +96434,7 @@ void fn_17_802C(void) {
         if (lbl_17_bss_20 >= IV_UNPACK(lbl_17_data_63058.unk_3C)) {
             lbl_17_bss_FB = 0;
         } else {
-            lbl_17_bss_114 = IV_CLAMP(1.0f - (iv_i2f(IV_UNPACK(lbl_17_data_63058.unk_38) + 30 - lbl_17_bss_20) / 30.0f), 0.0f, 1.0f);
+            lbl_17_bss_114 = IV_CLAMP(1.0f - (iv_ratio(IV_UNPACK(lbl_17_data_63058.unk_38), 30)), 0.0f, 1.0f);
         }
         if (ticket != 0) {
             lbl_17_bss_114 = IV_CLAMP(lbl_17_bss_114 - 0.04f, 0.0f, 1.0f);

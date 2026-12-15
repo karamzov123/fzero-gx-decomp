@@ -682,7 +682,6 @@ const GXColor lbl_3_rodata_770 = {0xFF, 0xFF, 0x00, 0x00};
 const GXColor lbl_3_rodata_774 = {0xFF, 0x00, 0x00, 0x00};
 const GXColor lbl_3_rodata_778 = {0x00, 0x00, 0xFF, 0x00};
 Obj_3_bss_A2460 lbl_3_bss_A248C;
-s16 lbl_3_bss_A2494;
 Vec3 lbl_3_bss_A2498;
 Vec3 lbl_3_bss_A24A4;
 S16Vec3 lbl_3_bss_A24B0;
@@ -4726,13 +4725,11 @@ void CustomizeTopDisp(void) {
     fn_1_138120(fn_3_2B750(TOOLKIT_B_MSG(49), lbl_3_bss_F0.language));
 }
 
-/* Fade level of the machine view, 0 to 15, from the negated frame counter.
-   WARNING: compiler-diff device, not original code: a function here, ahead of fn_3_2C290, is what puts the counter
-   before the view's two vectors in .bss. With the clamp written in place, as F-Zero AX's debug build has it
-   (GFZJ8P Rev C, fzD.customize.rel 0x90036820), fn_3_2C290 is 4 lines off and fn_3_2C73C 6. */
-static s32 toolkit_b_fade(void) {
-    return CLAMP(-lbl_3_bss_A2494, 0, 15);
-}
+/* Frame counter of the machine view, a file-scope variable defined here with its initialiser (.bss order: MWCC places an
+   initialised definition where it stands, which puts the counter ahead of the view's two vectors as in retail; defined
+   without the initialiser it would come after them). fn_3_2C290 turns -counter into the
+   fade level, clamped to 0..15, written in place as F-Zero AX's debug build does (GFZJ8P Rev C, fzD.customize.rel 0x90036820). */
+s16 lbl_3_bss_A2494 = 0;
 
 /* The machine view of fn_3_2C73C. F-Zero AX's debug build (GFZJ8P Rev C, fzD.customize.rel 0x90036820) calls the
    stand function here, keeps the distance in a local and places the machine from an angle wrapped at run time. */
@@ -4757,7 +4754,7 @@ void fn_3_2C290(CustomizeModel *model) {
     pos.y -= 0.5f;
     lbl_8006E0A4(&pos);
     mathutil_mtxA_rotate_y(182.04445f * (360 - lbl_801A66A0 % 360));
-    fn_80077B04(1.0f - toolkit_b_fade() / 15.0f);
+    fn_80077B04(1.0f - CLAMP(-lbl_3_bss_A2494, 0, 15) / 15.0f);
     if (lbl_3_bss_A2494 >= -1) {
         fn_3_1F81C();
     }

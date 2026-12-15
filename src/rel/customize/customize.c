@@ -436,8 +436,12 @@ extern s16 lbl_3_bss_7EBB0[41];
 extern s16 lbl_3_bss_7EC02;
 extern u32 lbl_3_bss_7EC04;
 extern s16 lbl_3_bss_7EC08;
-/* WARNING: compiler-diff device, not original code: retail .bss 0x14 and 0x7EC0C..0x7ED58 are never accessed.
-   Cost: without the word every later .bss object moves by 4; the tail only gives .bss its size (332 bytes). */
+/* Unknown retail objects, not code steering: the word at .bss 0x14 and the 0x14C bytes at 0x7EC0C..0x7ED58 (the end of
+   the section) are not read or written by any function of this module, and no relocation in the module refers to them.
+   Known: both exist in all three regions at the same offsets and sizes, and the section is 332 bytes shorter without the
+   tail and every later object is 4 bytes lower without the word. MWCC keeps an unused `= 0` definition in place among its
+   neighbours and puts unused uninitialised objects after every used one, so they read like variables the shipped code no
+   longer touches. Not known: their real types, split and names (the names here are invented). */
 extern s32 customize_bss_unused_14;
 extern u8 customize_bss_tail[0x14C];
 
