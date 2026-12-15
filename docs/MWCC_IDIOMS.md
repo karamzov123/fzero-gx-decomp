@@ -1521,6 +1521,46 @@ forwards `v = expr` into its use when v has exactly one use in the block and non
 same assignment (IroPropagate.c), so a plain one-use temporary never survives; motasglist_b.c fn_1_4247C is open on
 exactly this.
 
+### Three objects of one section through a base: evidence for file boundaries
+
+MWCC reaches the data a file defines through one base register as soon as a function uses three objects of one
+section (the rule above). The reverse is evidence: a function that addresses three objects of one section each by
+its own symbol, in a file whose other functions do use a base, shows that at most two of them are defined in that
+file. With deferred code generation the place of the definitions in the file does not matter, and file-level
+statics, function-level statics and external definitions in the same file all count (measured, GC/1.3.2). An array
+of two structures in place of two objects is addressed as one address plus an offset, which retail would show.
+MWCC aligns a file's .rodata, .data and .bss to 8 bytes, so the other file can only start at an object on an 8-byte
+boundary. sfd_mpv.c's time code function gave its three tables away like this: they are a table file of their own
+(sfd_mpv_tables.c), and the `pool_data off` pragma it carried is gone. sasnd's tables were split off earlier on the
+alignment alone.
+
+### What MWCC inlines automatically
+
+With `-inline auto` a function is expanded at its calls when it has at most 30 statements, at most 1024 bytes of
+locals and no variable arguments (CInline.c of the CC0 MWCC decompilation; the limit on locals confirmed with
+GC/1.3.2: an unused 1028-byte local stops the expansion and leaves no other trace, a 1016-byte one does not). With
+deferred inlining the order of caller and callee does not matter. Nothing at the call changes it: an implicit or
+unprototyped declaration, a K&R definition, the call in a `?:` arm, a result variable, `level=`, `all`, `smart`.
+A file whose public functions are expanded in their callers was built with automatic inlining; one small function
+that is still called then had a pragma or was over one of the limits in the original
+(sfd_tim.c SFTIM_IsGetFrmTimeTunit, open).
+
+### Two reads that are not merged were two different expressions
+
+MWCC merges two reads of one expression when nothing is stored between them. Retail code that loads the same
+field twice in a row therefore had two expressions: one read through the function's pointer to the object and one
+through the object's name, or through another function's pointer. With the name used everywhere the function
+loses its base register and is far off, so the pointer is real (rep_memcard.c fn_1_155120: 36 lines with one
+expression, 0 with the object named in that one read, 190 with the name everywhere).
+
+### The address of a local kept in a register
+
+MWCC forms the address of a local where it is used (`addi r3,r1,40` at the call). A pointer variable that holds
+such an address is replaced by it, across any number of calls, by the passes behind `opt_propagation`; pointer
+analysis off alone does not stop that (GC/2.5), and passing the pointer through an inline function's parameter
+does not either. Retail code that works the address out once and keeps it in a saved register has no known plain
+source form (sel_static_disp.c fn_1_13EA9C, open).
+
 ### lg.c was built by a compiler we do not have, and a model of it exists
 
 All six devices of src/dol/lg/lg.c reproduce one thing: the compiler treated small-data globals and float literals
