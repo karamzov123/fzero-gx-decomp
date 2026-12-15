@@ -15813,7 +15813,9 @@
       "-str",
       "reuse,readonly",
       "-inline",
-      "auto,deferred"
+      "auto,deferred",
+      "-opt",
+      "nopropagation"
     ],
     "collapsed": true,
     "source": "rel/movie_module/mwsfdsfx.c",

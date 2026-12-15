@@ -3,7 +3,9 @@
 /* mwsfdsfx.c (CRI MWPLY): frame conversion (SFX) and additional information of the player. The
  * library is compiled with deferred inlining, so this file is in the opposite order of the retail
  * code. The calls that retail does not keep are marked: their messages are in the retail .rodata of
- * this file, the conversion calls that they make are not recoverable. */
+ * this file, the conversion calls that they make are not recoverable.
+ * Build setting: the file is compiled with -opt nopropagation (units.json), as the CC0 MK Deception
+ * decompilation builds its copy of this CRI file (owner decision, 2026-12-14). */
 
 typedef struct SFXPlane {
     void *pixels;
@@ -115,9 +117,6 @@ static inline void mwsfsfx_SetPln(SFXPlane *plane, void *pixels, int width, int 
     plane->height = height;
 }
 
-/* WARNING: compiler-diff device, not original code: keeps the parameter copies and the staged cb plane;
- * without it the literal base takes r31 (44 words; seven spellings of the parameters tried). */
-#pragma opt_propagation off
 void MWSFSFX_CnvFrmInfToSfx(void *object, MwsFrame *frame, void *sfx_frame) {
     SFXFrameInfo *output = sfx_frame;
     MwsPlayer *player = object;
@@ -159,8 +158,6 @@ void MWSFSFX_CnvFrmInfToSfx(void *object, MwsFrame *frame, void *sfx_frame) {
     output->chroma_position_h = mwsfsfx_ConvChromaPos(player->chroma_position_h);
     output->chroma_position_v = mwsfsfx_ConvChromaPos(player->chroma_position_v);
 }
-
-#pragma opt_propagation reset
 
 static int mwsfsfx_ConvBufFmt(int format) {
     int result;
