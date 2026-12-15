@@ -9437,8 +9437,14 @@ static inline void fn_1_8A1B4_add(CarTime *dst, CarTime *a, CarTime *b) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code: with opt_dead_assignments on, the unread `d = 0.0f` below is dropped early and
- * two scheduled instructions (lfs, fsubs) of the first distance swap. */
+/* WARNING: compiler-diff device, not original code: the pragma and the unread `d = 0.0f` of the first distance below.
+ * Without them two instructions of that distance swap (the load of pt.z and the y subtraction); the registers are right.
+ * Measured cause: MWCC schedules a block a second time, after register colouring, only if an instruction of the block
+ * was deleted or inserted since the first schedule. Retail's order is the second schedule's (in the first, both pt.y and
+ * pt.z are loaded before the y subtraction, which is why they have different registers). The unread load of 0.0f is
+ * such an instruction: it survives to the back end only with the pragma and is deleted at colouring. Which statement
+ * of the original left a deleted instruction in this block is not known; the block of the second loop gives the same
+ * code scheduled once or twice, so it says nothing. See docs/MWCC_IDIOMS.md, "A block is scheduled twice only if". */
 #pragma opt_dead_assignments off
 
 void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
