@@ -374,10 +374,13 @@ int ADX_DecodeMono4(const signed char *input, int num_blocks, short *output, sho
     }
     /* WARNING: compiler-diff device, not original code: a dead compare of the stack parameter's address,
      * kept by `#pragma opt_dead_assignments off` and deleted after register allocation, so nothing of it
-     * reaches the object code. A compare of a parameter's address makes MWCC count that stack slot as
-     * escaped (worst-case alias), so the final scheduler orders the random_increment load after the
-     * prologue's stmw, as retail does. CRI built ADX with a compiler build we do not have, whose loads
-     * carry that dependence without help. */
+     * reaches the object code. It makes MWCC count the stack slot as escaped (worst-case alias), so the final
+     * scheduler orders the random_increment load after the prologue's stmw, as retail does.
+     * Measured without the device (natural form, no copy, no pragma): 2 lines on GC/1.3.2, the same on
+     * 1.3, 1.3.2r, 2.0 to 2.7 and with 70+ flag sets (also -inline deferred, -g, -schedule on, -fp_contract,
+     * -opt level variants, per-function optimizer pragmas); no tested compiler or flag closes it, and a
+     * compiler model that treats stack arguments as aliased from entry closes it (not accepted).
+     * REVIEW NOTE: whether CRI's compiler build differed or the original source differed is not known. */
     escaped = (int)&random_increment == num_blocks;
     delay[0] = previous;
     delay[1] = older;
