@@ -2168,7 +2168,11 @@ void fn_1_4A0D8(const char *s) {
              * pass. Retail keeps an empty arm here (bge +8; b); with the arm really empty MWCC emits one branch
              * (blt) and the function is 87 lines off, and the only difference is that missing `b`. A copy that
              * coalesces away keeps it: `x = x;` (the earlier form carried the anchor through two extra locals, lastX and lastY, which
-             * are gone). What the original had in this arm is not known. */
+             * are gone). What the original had in this arm is not known.
+             * Measured with the arm empty (all 87 lines off, GFZE01): swapped arms (`if (image >= 0) {..} else {}`), a nested
+             * empty `if` or an `else if` in the else, `!(image < 0)`, a shared inline predicate used as the test, a predicate
+             * call with unused result in the arm, and a jump over the body. `else if (image >= 0)` after the empty arm gives
+             * `blt; blt` (8 lines), not `bge +8; b`. Only a statement that survives the IR and emits nothing keeps the pair. */
             x = x;
         } else {
             if (pkt.flags & 0x400000) {
