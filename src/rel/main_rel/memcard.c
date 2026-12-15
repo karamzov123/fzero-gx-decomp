@@ -2675,7 +2675,6 @@ static u8 lbl_1_bss_772C8[0x40];
 static u8 lbl_1_bss_77308;
 static u8 lbl_1_bss_77309;
 static s8 lbl_1_bss_7730A;
-u32 lbl_1_bss_7730C;
 s32 lbl_1_bss_77310;
 static u32 lbl_1_bss_77314;
 static s32 lbl_1_bss_77318;
@@ -6446,22 +6445,12 @@ void fn_1_AD264(CardTask *a)
 #undef lbl_1_bss_716C8
 
 /* VIEWS */
-/* Copies the backup buffer back over the card image unless the card is flagged 0x20 (the restore
-   half of fn_1_AEC34's copy). MWCC auto-inlines it into fn_1_AECCC (the retail code there is this body)
-   and the link strips the out-of-line copy. Its out-of-line definition here is the first access to
-   lbl_1_bss_7730C, which is why retail lays 7730C out before 77310 although fn_1_AEC34 stores 77310
-   first. The helper's existence is inferred from that .bss order.
-   F-Zero AX (GFZJ8P Rev C, main.dol) does not show it: the block is open code in 8008048c, fn_1_AECCC's counterpart,
-   and there is no separate function.
-   WARNING: compiler-diff device, not original code (circumstantial: the helper boundary is inferred only from
-   the .bss order; its body is fn_1_AECCC's retail code) */
-static void memcard_restore_backup(MemcardCard *card) {
-    if ((card->unk_8 & 0x20) == 0) {
-        if (lbl_1_bss_7730C != 0) {
-            fn_80008BA8((void *)(card->unk_94 + card->unk_E0), (void *)lbl_1_bss_7730C, card->unk_E4);
-        }
-    }
-}
+/* lbl_1_bss_7730C is defined with an initialiser here, between the two functions that use it. MWCC puts an
+   initialised definition in .bss at the place it stands in the file, which is what lays 7730C out before 77310
+   in retail although fn_1_AEC34 stores 77310 first. (An earlier version of this file had an out-of-line helper
+   that did the restore copy only to be the first user of the word; the retail code of that copy is open code in
+   fn_1_AECCC, as in F-Zero AX.) */
+u32 lbl_1_bss_7730C = 0;
 
 // Finalize the card operation and publish its completion state.
 
@@ -6887,7 +6876,11 @@ void fn_1_AECCC(MemcardObj *arg0) {
                         arg0->unk_3 = 8;
                         lbl_1_bss_77310 = 0;
                     } else {
-                        memcard_restore_backup(card2);
+                        if ((card2->unk_8 & 0x20) == 0) {
+                            if (lbl_1_bss_7730C != 0) {
+                                fn_80008BA8((void *)(card2->unk_94 + card2->unk_E0), (void *)lbl_1_bss_7730C, card2->unk_E4);
+                            }
+                        }
                         arg0->unk_3 = 8;
                     }
                     break;
