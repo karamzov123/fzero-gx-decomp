@@ -3,20 +3,18 @@
 /* sfd_see.c (CRI SFD): the byte rate that a seek uses. The library is compiled with deferred inlining, so
  * this file is in the opposite order of the retail code. */
 
-extern int fn_12_23250(SfdHandle *handle); /* SFCON_IsEndcodeSkip */
+extern int SFCON_IsEndcodeSkip(SfdHandle *handle); /* SFCON_IsEndcodeSkip */
 extern int fn_12_23F34(SfdHandle *handle); /* SFHDS_GetMuxVerNum */
 extern int UTY_MulDiv(int value, int multiplier, int divisor);
 
-/* SFSEE_InitHn */
-void fn_12_2D450(SfdSeekState *state) {
+void SFSEE_InitHn(SfdSeekState *state) {
     state->work = 0;
     state->request.field_00 = 0;
     state->request.position = -3;
     state->request.field_08 = 1;
 }
 
-/* SFSEE_FixAvPlay */
-void fn_12_2D420(SfdHandle *handle, int video_enabled, int audio_enabled) {
+void SFSEE_FixAvPlay(SfdHandle *handle, int video_enabled, int audio_enabled) {
     SfdSeeWork *work = handle->seek_state.work;
 
     if (work == 0) {
@@ -30,7 +28,7 @@ void fn_12_2D420(SfdHandle *handle, int video_enabled, int audio_enabled) {
     }
 }
 
-void fn_12_2D008(SfdHandle *handle);
+void sfsee_ExecHeadAnaly(SfdHandle *handle);
 static void sfsee_UpdateByteRate(SfdHandle *handle);
 
 static int sfsee_GetInputEndPosition(SfdHandle *handle) {
@@ -54,7 +52,7 @@ static void sfsee_ExecEstimate(SfdHandle *handle, SfdSeekState *seek) {
 
     work = seek->work;
     request = &seek->request;
-    if (fn_12_23250(handle) != 0) {
+    if (SFCON_IsEndcodeSkip(handle) != 0) {
         return;
     }
     changed = 0;
@@ -85,19 +83,17 @@ static void sfsee_ExecEstimate(SfdHandle *handle, SfdSeekState *seek) {
     }
 }
 
-/* SFSEE_ExecServer */
-void fn_12_2D288(SfdHandle *handle) {
+void SFSEE_ExecServer(SfdHandle *handle) {
     SfdSeekState *seek = &handle->seek_state;
 
     if (seek->work == 0) {
         return;
     }
-    fn_12_2D008(handle);
+    sfsee_ExecHeadAnaly(handle);
     sfsee_ExecEstimate(handle, seek);
 }
 
-/* sfsee_ExecHeadAnaly */
-void fn_12_2D008(SfdHandle *handle) {
+void sfsee_ExecHeadAnaly(SfdHandle *handle) {
     SfdSeeWork *work = handle->seek_state.work;
     int audio_ready;
     int video_ready;
@@ -111,7 +107,7 @@ void fn_12_2D008(SfdHandle *handle) {
     if (work->analyzed != 0) {
         return;
     }
-    if (fn_12_2F1B4(handle, 3) != 0 && fn_12_2D73C(handle, 6) == 1) {
+    if (SFTRN_IsSetup(handle, 3) != 0 && SFSET_GetCond(handle, 6) == 1) {
         audio_ready = 1;
         if (work->audio.active == 0) {
             pending = 1;
@@ -125,7 +121,7 @@ void fn_12_2D008(SfdHandle *handle) {
     if (pending != 0) {
         return;
     }
-    if (fn_12_2F1B4(handle, 2) != 0 && fn_12_2D73C(handle, 5) == 1) {
+    if (SFTRN_IsSetup(handle, 2) != 0 && SFSET_GetCond(handle, 5) == 1) {
         video_ready = 1;
         if (work->video.active == 0) {
             pending = 1;
@@ -139,7 +135,7 @@ void fn_12_2D008(SfdHandle *handle) {
     if (pending != 0) {
         return;
     }
-    system_ready = fn_12_2F1B4(handle, 1) != 0;
+    system_ready = SFTRN_IsSetup(handle, 1) != 0;
     if (system_ready != 0) {
         work->system.active = 1;
         if (work->header.processed != 0 && work->header.byte_rate > 0) {

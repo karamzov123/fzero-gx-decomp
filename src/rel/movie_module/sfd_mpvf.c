@@ -5,23 +5,19 @@
 
 #define SFMPVF_WORK(handle) ((SfdMpvFrameWork *)(handle)->transports[2].context)
 
-/* SFMPVF_TermDec */
-void fn_12_2AC98(SfdHandle *handle) {
+void SFMPVF_TermDec(SfdHandle *handle) {
     SFMPVF_WORK(handle)->decoder_terminated = 1;
 }
 
-/* SFMPVF_IsTermDec */
-int fn_12_2AC8C(SfdHandle *handle) {
+int SFMPVF_IsTermDec(SfdHandle *handle) {
     return SFMPVF_WORK(handle)->decoder_terminated;
 }
 
-/* SFMPVF_SetGopStat */
-void fn_12_2AC80(SfdHandle *handle, int state) {
+void SFMPVF_SetGopStat(SfdHandle *handle, int state) {
     SFMPVF_WORK(handle)->gop_state = state;
 }
 
-/* SFMPVF_GetNumFrm */
-int fn_12_2ABF0(SfdHandle *handle) {
+int SFMPVF_GetNumFrm(SfdHandle *handle) {
     SfdMpvFrameWork *work;
     SfdMpvFrame *frame;
     int count;
@@ -44,8 +40,7 @@ int fn_12_2ABF0(SfdHandle *handle) {
     return count;
 }
 
-/* SFMPVF_AllocFrm */
-SfdMpvFrame *fn_12_2AB68(SfdHandle *handle) {
+SfdMpvFrame *SFMPVF_AllocFrm(SfdHandle *handle) {
     int i;
     SfdMpvFrameWork *work;
     SfdMpvFrame *frame;
@@ -69,29 +64,25 @@ SfdMpvFrame *fn_12_2AB68(SfdHandle *handle) {
     return frame;
 }
 
-/* SFMPVF_FreeFrm */
-void fn_12_2AB54(SfdMpvFrame *frame) {
+void SFMPVF_FreeFrm(SfdMpvFrame *frame) {
     if (frame != 0) {
         frame->state = 0;
     }
 }
 
-/* SFMPVF_StbyFrm */
-void fn_12_2AB40(SfdMpvFrame *frame) {
+void SFMPVF_StbyFrm(SfdMpvFrame *frame) {
     if (frame != 0) {
         frame->state = 2;
     }
 }
 
-/* SFMPVF_RefStbyFrm */
-void fn_12_2AB2C(SfdMpvFrame *frame) {
+void SFMPVF_RefStbyFrm(SfdMpvFrame *frame) {
     if (frame != 0) {
         frame->state = 4;
     }
 }
 
-/* SFMPVF_EndDrawFrm */
-void fn_12_2AB00(SfdMpvFrame *frame) {
+void SFMPVF_EndDrawFrm(SfdMpvFrame *frame) {
     if (frame != 0) {
         if (frame->state == 4) {
             frame->state = 3;
@@ -101,8 +92,7 @@ void fn_12_2AB00(SfdMpvFrame *frame) {
     }
 }
 
-/* SFMPVF_EndRefFrm */
-void fn_12_2AAD4(SfdMpvFrame *frame) {
+void SFMPVF_EndRefFrm(SfdMpvFrame *frame) {
     if (frame != 0) {
         if (frame->state == 4) {
             frame->state = 2;
@@ -122,8 +112,7 @@ static int sfmpvf_IsEarlier(SfdMpvFrame *frame, SfdMpvFrame *current) {
     return 0;
 }
 
-/* SFMPVF_HoldFrm */
-SfdMpvFrame *fn_12_2A9DC(SfdHandle *handle, int *sole_frame) {
+SfdMpvFrame *SFMPVF_HoldFrm(SfdHandle *handle, int *sole_frame) {
     SfdMpvFrame *selected;
     int ready_count;
     SfdMpvFrame *frame;
@@ -158,10 +147,9 @@ SfdMpvFrame *fn_12_2A9DC(SfdHandle *handle, int *sole_frame) {
     return selected;
 }
 
-int fn_12_2DEB0(SfdHandle *handle, int value, int scale); /* SFTIM_IsGetFrmTimeTunit */
+int SFTIM_IsGetFrmTimeTunit(SfdHandle *handle, int value, int scale); /* SFTIM_IsGetFrmTimeTunit */
 
-/* SFMPVF_IsNextFrmReady */
-int fn_12_2A85C(SfdHandle *handle) {
+int SFMPVF_IsNextFrmReady(SfdHandle *handle) {
     SfdMpvFrame *second;
     int frame_count;
     int ready_count;
@@ -195,9 +183,9 @@ int fn_12_2A85C(SfdHandle *handle) {
         result = 0;
     } else if (ready_count == 2 && work->decoder_terminated == 0) {
         result = 0;
-    } else if (fn_12_2D73C(handle, 15) == 0) {
+    } else if (SFSET_GetCond(handle, 15) == 0) {
         result = 1;
-    } else if (fn_12_2DEB0(handle, second->time_value, second->time_scale) != 0) {
+    } else if (SFTIM_IsGetFrmTimeTunit(handle, second->time_value, second->time_scale) != 0) {
         result = 1;
     } else {
         result = 0;

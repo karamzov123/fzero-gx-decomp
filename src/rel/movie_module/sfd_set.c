@@ -3,10 +3,9 @@
 /* sfd_set.c (CRI SFD): conditions and information. The library is compiled with deferred inlining, so
  * this file is in the opposite order of the retail code. */
 
-void fn_12_2D7DC(SfdHandle *handle, int condition, int value);
+void SFSET_SetCond(SfdHandle *handle, int condition, int value);
 
-/* SFD_GetHnStat */
-int fn_12_2DA6C(SfdHandle *handle) {
+int SFD_GetHnStat(SfdHandle *handle) {
     if (fn_12_24990(handle) != 0) {
         fn_12_24A88(0, 0xFF000111);
     }
@@ -14,10 +13,10 @@ int fn_12_2DA6C(SfdHandle *handle) {
 }
 
 static int sfset_CanSet(SfdHandle *handle, int condition, int value) {
-    if (condition == 6 && value == 1 && fn_12_2F1B4(handle, 3) == 0) {
+    if (condition == 6 && value == 1 && SFTRN_IsSetup(handle, 3) == 0) {
         return 0;
     }
-    if (condition == 5 && value == 1 && fn_12_2F1B4(handle, 2) == 0) {
+    if (condition == 5 && value == 1 && SFTRN_IsSetup(handle, 2) == 0) {
         return 0;
     }
     return 1;
@@ -38,35 +37,32 @@ static void sfset_SetCondAll(int condition, int value) {
     for (i = 0; i < 8; i++, slot++) {
         handle = *slot;
         if (handle != 0) {
-            fn_12_2D7DC(handle, condition, value);
+            SFSET_SetCond(handle, condition, value);
         }
     }
     lbl_12_bss_7C64.default_conditions[condition] = value;
 }
 
-/* SFD_SetCond */
-int fn_12_2D888(SfdHandle *handle, int condition, int value) {
+int SFD_SetCond(SfdHandle *handle, int condition, int value) {
     if (handle == 0) {
         sfset_SetCondAll(condition, value);
     } else {
         if (fn_12_24990(handle) != 0) {
             return fn_12_24A88(0, 0xFF000112);
         }
-        fn_12_2D7DC(handle, condition, value);
+        SFSET_SetCond(handle, condition, value);
         sfset_SetCondDef(handle, condition, value);
     }
     return 0;
 }
 
-/* SFSET_SetCond */
-void fn_12_2D7DC(SfdHandle *handle, int condition, int value) {
+void SFSET_SetCond(SfdHandle *handle, int condition, int value) {
     if (sfset_CanSet(handle, condition, value) != 0) {
         handle->conditions_primary[condition] = value;
     }
 }
 
-/* SFD_GetCond */
-int fn_12_2D74C(SfdHandle *handle, int condition, int *value) {
+int SFD_GetCond(SfdHandle *handle, int condition, int *value) {
     if (handle == 0) {
         *value = lbl_12_bss_7C64.default_conditions[condition];
     } else {
@@ -78,8 +74,7 @@ int fn_12_2D74C(SfdHandle *handle, int condition, int *value) {
     return 0;
 }
 
-/* SFSET_GetCond */
-int fn_12_2D73C(SfdHandle *handle, int condition) {
+int SFSET_GetCond(SfdHandle *handle, int condition) {
     return handle->conditions_primary[condition];
 }
 
@@ -92,8 +87,7 @@ int fn_12_2D664(SfdHandle *handle, SfdPlaybackSettings *output) {
     return 0;
 }
 
-/* SFD_GetPlyInf */
-int fn_12_2D58C(SfdHandle *handle, SfdPlaybackRuntime *output) {
+int SFD_GetPlyInf(SfdHandle *handle, SfdPlaybackRuntime *output) {
     if (fn_12_24990(handle) != 0) {
         return fn_12_24A88(0, 0xFF000119);
     }
@@ -101,8 +95,7 @@ int fn_12_2D58C(SfdHandle *handle, SfdPlaybackRuntime *output) {
     return 0;
 }
 
-/* SFD_GetTrHn */
-int fn_12_2D500(SfdHandle *handle, int transport, void **output) {
+int SFD_GetTrHn(SfdHandle *handle, int transport, void **output) {
     void *context;
 
     if (fn_12_24990(handle) != 0) {

@@ -3,7 +3,7 @@
 /* mwsfdsst.c (CRI MWPLY): the sound stream of a player. The library is compiled with deferred
  * inlining, so this file is in the opposite order of the retail code. */
 
-extern int fn_12_26734(SfdHandle *sfd, int element_id, SJ *stream, int channel, int flags); /* SFD_SetElementOutSj */
+extern int SFD_SetElementOutSj(SfdHandle *sfd, int element_id, SJ *stream, int channel, int flags); /* SFD_SetElementOutSj */
 
 MwsStManager lbl_12_data_E90 = {0, 0}; /* mwsstmng */
 
@@ -37,8 +37,7 @@ static void mwsst_StopBackend(void *backend) {
     }
 }
 
-/* MWSST_Stop */
-void fn_12_3B540(MwsStHandle *handle) {
+void MWSST_Stop(MwsStHandle *handle) {
     if (mwsst_IsValid(handle) == 1) {
         mwsst_StopBackend(handle->backend);
     }
@@ -68,8 +67,7 @@ void MWSST_Pause(MwsStHandle *handle, int paused) {
     }
 }
 
-/* MWSST_Reset */
-void fn_12_3B2EC(MwsPlayer *player) {
+void MWSST_Reset(MwsPlayer *player) {
     MwsStHandle *sound = &player->sound;
     SfdHandle *sfd = player->sfd;
     MwsStHandle *backend = sound->backend;
@@ -80,10 +78,10 @@ void fn_12_3B2EC(MwsPlayer *player) {
         return;
     }
     if (backend != 0) {
-        fn_12_3B540(backend);
+        MWSST_Stop(backend);
     }
     stream->interface->reset(stream);
-    fn_12_26734(sfd, element_id + 0xC0, stream, 0, 0);
+    SFD_SetElementOutSj(sfd, element_id + 0xC0, stream, 0, 0);
 }
 
 static void mwsst_DestroyHn(MwsStHandle *sound) {
@@ -105,8 +103,7 @@ static void mwsst_ReleaseLib(void) {
     }
 }
 
-/* MWSST_Destroy */
-void fn_12_3B15C(MwsStHandle *handle) {
+void MWSST_Destroy(MwsStHandle *handle) {
     MwsStHandle *sound;
     SJ *stream;
 
@@ -118,7 +115,7 @@ void fn_12_3B15C(MwsStHandle *handle) {
     if (sound == 0) {
         return;
     }
-    fn_12_3B540(sound);
+    MWSST_Stop(sound);
     handle->active = 0;
     mwsst_DestroyHn(sound);
     stream->interface->destroy(stream);

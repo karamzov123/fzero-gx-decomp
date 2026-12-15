@@ -5,109 +5,97 @@
 
 typedef struct SfdFrameTime SfdFrameTime;
 
-extern int fn_12_21D70(SfdHandle *handle, int buffer, int amount);            /* SFBUF_VfrmAddRead */
-extern int fn_12_21DD4(SfdHandle *handle, int buffer, SfdFrameTime **frame); /* SFBUF_VfrmGetRead */
-extern int fn_12_2DABC(SfdHandle *handle);                                   /* SFTIM_IsVideoTerm */
-extern int fn_12_2DEF0(SfdHandle *handle, const SfdFrameTime *frame);        /* SFTIM_IsGetFrmTime */
+extern int SFBUF_VfrmAddRead(SfdHandle *handle, int buffer, int amount);            /* SFBUF_VfrmAddRead */
+extern int SFBUF_VfrmGetRead(SfdHandle *handle, int buffer, SfdFrameTime **frame); /* SFBUF_VfrmGetRead */
+extern int SFTIM_IsVideoTerm(SfdHandle *handle);                                   /* SFTIM_IsVideoTerm */
+extern int SFTIM_IsGetFrmTime(SfdHandle *handle, const SfdFrameTime *frame);        /* SFTIM_IsGetFrmTime */
 
-int fn_12_2FD94(SfdHandle *handle);
-int fn_12_2FD8C(SfdHandle *handle);
-int fn_12_2FC98(SfdHandle *handle);
-int fn_12_2FC90(SfdHandle *handle);
-int fn_12_2FC88(SfdHandle *handle);
-int fn_12_2FC80(SfdHandle *handle);
-int fn_12_2FC78(SfdHandle *handle);
-int fn_12_2FC70(SfdHandle *handle);
-int fn_12_2FC68(SfdHandle *handle, int state);
-int fn_12_2FC40(SfdHandle *handle, void *transfer);
-int fn_12_2FC18(SfdHandle *handle, int parameter, int value);
-int fn_12_2FB84(SfdHandle *handle, SfdFrameTime **frame);
-int fn_12_2FB5C(SfdHandle *handle, int parameter, int value);
-int fn_12_2FB54(SfdHandle *handle, int parameter, int value);
+int SFVOM_Init(SfdHandle *handle);
+int SFVOM_Finish(SfdHandle *handle);
+int SFVOM_ExecServer(SfdHandle *handle);
+int SFVOM_Create(SfdHandle *handle);
+int SFVOM_Destroy(SfdHandle *handle);
+int SFVOM_Standby(SfdHandle *handle);
+int SFVOM_Start(SfdHandle *handle);
+int SFVOM_Stop(SfdHandle *handle);
+int SFVOM_Pause(SfdHandle *handle, int state);
+int SFVOM_GetWrite(SfdHandle *handle, void *transfer);
+int SFVOM_AddWrite(SfdHandle *handle, int parameter, int value);
+int SFVOM_GetRead(SfdHandle *handle, SfdFrameTime **frame);
+int SFVOM_AddRead(SfdHandle *handle, int parameter, int value);
+int SFVOM_Seek(SfdHandle *handle, int parameter, int value);
 
 const SfdTransportInterface lbl_12_rodata_EC8 = { /* SFD_tr_vo_manu */
-    fn_12_2FD94, fn_12_2FD8C, fn_12_2FC98, fn_12_2FC90, fn_12_2FC88,
-    fn_12_2FC80, fn_12_2FC78, fn_12_2FC70, fn_12_2FC68, fn_12_2FC40,
-    fn_12_2FC18, (SfdTransportBufferFn)fn_12_2FB84, fn_12_2FB5C, fn_12_2FB54
+    SFVOM_Init, SFVOM_Finish, SFVOM_ExecServer, SFVOM_Create, SFVOM_Destroy,
+    SFVOM_Standby, SFVOM_Start, SFVOM_Stop, SFVOM_Pause, SFVOM_GetWrite,
+    SFVOM_AddWrite, (SfdTransportBufferFn)SFVOM_GetRead, SFVOM_AddRead, SFVOM_Seek
 };
 
-/* SFVOM_Init */
-int fn_12_2FD94(SfdHandle *handle) {
+int SFVOM_Init(SfdHandle *handle) {
     return 0;
 }
 
-/* SFVOM_Finish */
-int fn_12_2FD8C(SfdHandle *handle) {
+int SFVOM_Finish(SfdHandle *handle) {
     return 0;
 }
 
-/* SFVOM_ExecServer */
-int fn_12_2FC98(SfdHandle *handle) {
+int SFVOM_ExecServer(SfdHandle *handle) {
     int terminated;
 
-    if (fn_12_2D73C(handle, 5) == 0) {
+    if (SFSET_GetCond(handle, 5) == 0) {
         return 0;
     }
-    if (fn_12_2F1D0(handle, 6) != 1 && fn_12_21D30(handle, handle->transports[6].parameter_10) == 1) {
-        if (fn_12_2D73C(handle, 15) == 0) {
+    if (SFTRN_GetTermFlg(handle, 6) != 1 && SFBUF_GetTermFlg(handle, handle->transports[6].parameter_10) == 1) {
+        if (SFSET_GetCond(handle, 15) == 0) {
             terminated = 1;
-        } else if (fn_12_2DABC(handle) == 0) {
+        } else if (SFTIM_IsVideoTerm(handle) == 0) {
             terminated = 0;
         } else {
             terminated = 1;
         }
         if (terminated != 0) {
-            fn_12_2F1E0(handle, 6, 1);
+            SFTRN_SetTermFlg(handle, 6, 1);
         }
     }
-    if (fn_12_2F1F0(handle, 6) != 1 && fn_12_21D50(handle, handle->transports[6].parameter_10) == 1) {
-        fn_12_2F200(handle, 6, 1);
+    if (SFTRN_GetPrepFlg(handle, 6) != 1 && SFBUF_GetPrepFlg(handle, handle->transports[6].parameter_10) == 1) {
+        SFTRN_SetPrepFlg(handle, 6, 1);
     }
     return 0;
 }
 
-/* SFVOM_Create */
-int fn_12_2FC90(SfdHandle *handle) {
+int SFVOM_Create(SfdHandle *handle) {
     return 0;
 }
 
-/* SFVOM_Destroy */
-int fn_12_2FC88(SfdHandle *handle) {
+int SFVOM_Destroy(SfdHandle *handle) {
     return 0;
 }
 
-/* SFVOM_Standby */
-int fn_12_2FC80(SfdHandle *handle) {
+int SFVOM_Standby(SfdHandle *handle) {
     return 0;
 }
 
-/* SFVOM_Start */
-int fn_12_2FC78(SfdHandle *handle) {
+int SFVOM_Start(SfdHandle *handle) {
     return 0;
 }
 
-/* SFVOM_Stop */
-int fn_12_2FC70(SfdHandle *handle) {
+int SFVOM_Stop(SfdHandle *handle) {
     return 0;
 }
 
-/* SFVOM_Pause */
-int fn_12_2FC68(SfdHandle *handle, int state) {
+int SFVOM_Pause(SfdHandle *handle, int state) {
     return 0;
 }
 
-/* SFVOM_GetWrite */
-int fn_12_2FC40(SfdHandle *handle, void *transfer) {
+int SFVOM_GetWrite(SfdHandle *handle, void *transfer) {
     return fn_12_24A88(handle, 0xFF000701);
 }
 
-/* SFVOM_AddWrite */
-int fn_12_2FC18(SfdHandle *handle, int parameter, int value) {
+int SFVOM_AddWrite(SfdHandle *handle, int parameter, int value) {
     return fn_12_24A88(handle, 0xFF000701);
 }
 
-/* SFVOM_GetRead */
-int fn_12_2FB84(SfdHandle *handle, SfdFrameTime **frame) {
+int SFVOM_GetRead(SfdHandle *handle, SfdFrameTime **frame) {
     u32 state;
     int result;
 
@@ -116,23 +104,21 @@ int fn_12_2FB84(SfdHandle *handle, SfdFrameTime **frame) {
         *frame = 0;
         return 0;
     }
-    result = fn_12_21DD4(handle, handle->transports[6].parameter_10, frame);
+    result = SFBUF_VfrmGetRead(handle, handle->transports[6].parameter_10, frame);
     if (result != 0) {
         return result;
     }
-    if (fn_12_2DEF0(handle, *frame) == 0) {
+    if (SFTIM_IsGetFrmTime(handle, *frame) == 0) {
         *frame = 0;
         return 0;
     }
     return 0;
 }
 
-/* SFVOM_AddRead */
-int fn_12_2FB5C(SfdHandle *handle, int parameter, int value) {
-    return fn_12_21D70(handle, handle->transports[6].parameter_10, parameter);
+int SFVOM_AddRead(SfdHandle *handle, int parameter, int value) {
+    return SFBUF_VfrmAddRead(handle, handle->transports[6].parameter_10, parameter);
 }
 
-/* SFVOM_Seek */
-int fn_12_2FB54(SfdHandle *handle, int parameter, int value) {
+int SFVOM_Seek(SfdHandle *handle, int parameter, int value) {
     return 0;
 }

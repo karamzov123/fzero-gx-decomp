@@ -84,53 +84,53 @@ int strncmp(const char *a, const char *b, u32 size);
 int memcmp(const void *a, const void *b, u32 size);
 unsigned int UTY_MulDiv(int multiplicand, int multiplier, int divisor);
 
-int fn_12_21E40(SfdHandle *handle, int index, SJ **output);              /* SFBUF_RingGetSj */
-int fn_12_22008(SfdHandle *handle, int index, int amount);               /* SFBUF_RingAddRead */
-int fn_12_22390(SfdHandle *handle, int index, SfdBufferTransfer *transfer); /* SFBUF_RingGetRead */
-int fn_12_23078(SfdHandle *handle, int samples, int sample_rate);        /* SFCON_WriteTotSmplQue */
+int SFBUF_RingGetSj(SfdHandle *handle, int index, SJ **output);              /* SFBUF_RingGetSj */
+int SFBUF_RingAddRead(SfdHandle *handle, int index, int amount);               /* SFBUF_RingAddRead */
+int SFBUF_RingGetRead(SfdHandle *handle, int index, SfdBufferTransfer *transfer); /* SFBUF_RingGetRead */
+int SFCON_WriteTotSmplQue(SfdHandle *handle, int samples, int sample_rate);        /* SFCON_WriteTotSmplQue */
 int fn_12_23F34(SfdHandle *handle);                                      /* SFHDS_GetMuxVerNum */
-int fn_12_2B348(void);                                                   /* SFPLY_GetResetFlg */
+int SFPLY_GetResetFlg(void);                                                   /* SFPLY_GetResetFlg */
 void SFTIM_GetTimeOneFrmVideo(SfdHandle *handle, int *value, int *scale);
-void fn_12_2E41C(SfdHandle *handle, SfdTimeSourceFn callback, int index); /* SFTIM_SetTimeFn */
-int fn_12_2E44C(SfdHandle *handle, int *value, int *scale);              /* SFTIM_ChkRegularTime */
-void fn_12_2E9E4(SfdTimerState *state, int value, int scale);            /* SFTIM_SetStartTime */
-int fn_12_2E9F0(SfdTimerState *state, int sample_rate, int *active);     /* SFTIM_GetVideoStartSample */
-int fn_12_2EA6C(SfdTimerState *state, int sample_rate);                  /* SFTIM_GetAudioStartSample */
-void fn_12_2FE60(SFTST_Work *work, SFTST_Time *master, SFTST_Time *sample, SFTST_Time *output); /* SFTST_Calc */
-void fn_12_30930(SFTST_Work *work, SFTST_Time *elapsed);                 /* SFTST_GoNextFrame */
-void fn_12_309B0(SFTST_Work *work, int value);                           /* SFTST_SetAdjFlg */
-void fn_12_309B8(SFTST_Work *work, int value);                           /* SFTST_Pause */
-void fn_12_309C0(SFTST_Work *work, int value);                           /* SFTST_SetMovaveRange */
-void fn_12_309D0(SFTST_Work *work, SFTST_Time *value);                   /* SFTST_SetAdjPoff */
-void fn_12_309E4(SFTST_Work *work, SFTST_Time *value);                   /* SFTST_SetAdjStart */
-void fn_12_309F8(SFTST_Work *work, SFTST_Time *value);                   /* SFTST_SetExcessErr */
-void fn_12_30A0C(SFTST_Work *work, SFTST_Time *value);                   /* SFTST_SetTolerance */
-void fn_12_30A20(SFTST_Work *work, int value);                           /* SFTST_SetTstFlg */
+void SFTIM_SetTimeFn(SfdHandle *handle, SfdTimeSourceFn callback, int index); /* SFTIM_SetTimeFn */
+int SFTIM_ChkRegularTime(SfdHandle *handle, int *value, int *scale);              /* SFTIM_ChkRegularTime */
+void SFTIM_SetStartTime(SfdTimerState *state, int value, int scale);            /* SFTIM_SetStartTime */
+int SFTIM_GetVideoStartSample(SfdTimerState *state, int sample_rate, int *active);     /* SFTIM_GetVideoStartSample */
+int SFTIM_GetAudioStartSample(SfdTimerState *state, int sample_rate);                  /* SFTIM_GetAudioStartSample */
+void SFTST_Calc(SFTST_Work *work, SFTST_Time *master, SFTST_Time *sample, SFTST_Time *output); /* SFTST_Calc */
+void SFTST_GoNextFrame(SFTST_Work *work, SFTST_Time *elapsed);                 /* SFTST_GoNextFrame */
+void SFTST_SetAdjFlg(SFTST_Work *work, int value);                           /* SFTST_SetAdjFlg */
+void SFTST_Pause(SFTST_Work *work, int value);                           /* SFTST_Pause */
+void SFTST_SetMovaveRange(SFTST_Work *work, int value);                           /* SFTST_SetMovaveRange */
+void SFTST_SetAdjPoff(SFTST_Work *work, SFTST_Time *value);                   /* SFTST_SetAdjPoff */
+void SFTST_SetAdjStart(SFTST_Work *work, SFTST_Time *value);                   /* SFTST_SetAdjStart */
+void SFTST_SetExcessErr(SFTST_Work *work, SFTST_Time *value);                   /* SFTST_SetExcessErr */
+void SFTST_SetTolerance(SFTST_Work *work, SFTST_Time *value);                   /* SFTST_SetTolerance */
+void SFTST_SetTstFlg(SFTST_Work *work, int value);                           /* SFTST_SetTstFlg */
 s64 fn_12_335A4(void);                                                   /* UTY_GetTmrUnit */
 s64 fn_12_335B8(void);                                                   /* UTY_GetTmr */
 void fn_12_33604(int kind);                                              /* UTY_InitTmr */
 void fn_12_33428(u32 *destination, u32 value, u32 count);                /* UTY_MemsetDword */
 void *fn_12_57F0(void *destination, const void *source, u32 size);       /* MEM_Copy */
 
-int fn_12_21420(SfdHandle *handle);
-int fn_12_213F8(SfdHandle *handle);
-int fn_12_213D8(SfdHandle *handle);
-int fn_12_208C4(SfdHandle *handle);
-int fn_12_204DC(SfdHandle *handle);
-int fn_12_204D4(SfdHandle *handle);
-int fn_12_20474(SfdHandle *handle);
-int fn_12_20448(SfdHandle *handle);
-int fn_12_202FC(SfdHandle *handle, int state);
-int fn_12_202D4(SfdHandle *handle, void *transfer);
-int fn_12_202AC(SfdHandle *handle, int parameter, int value);
-int fn_12_20284(SfdHandle *handle, void *transfer);
-int fn_12_2025C(SfdHandle *handle, int parameter, int value);
-int fn_12_2018C(SfdHandle *handle, int parameter, int value);
+int SFADXT_Init(SfdHandle *handle);
+int SFADXT_Finish(SfdHandle *handle);
+int SFADXT_ExecServer(SfdHandle *handle);
+int SFADXT_Create(SfdHandle *handle);
+int SFADXT_Destroy(SfdHandle *handle);
+int SFADXT_Standby(SfdHandle *handle);
+int SFADXT_Start(SfdHandle *handle);
+int SFADXT_Stop(SfdHandle *handle);
+int SFADXT_Pause(SfdHandle *handle, int state);
+int SFADXT_GetWrite(SfdHandle *handle, void *transfer);
+int SFADXT_AddWrite(SfdHandle *handle, int parameter, int value);
+int SFADXT_GetRead(SfdHandle *handle, void *transfer);
+int SFADXT_AddRead(SfdHandle *handle, int parameter, int value);
+int SFADXT_Seek(SfdHandle *handle, int parameter, int value);
 
 /* SFD_tr_ad_adxt */
 const SfdTransportInterface lbl_12_rodata_A18 = {
-    fn_12_21420, fn_12_213F8, fn_12_213D8, fn_12_208C4, fn_12_204DC, fn_12_204D4, fn_12_20474,
-    fn_12_20448, fn_12_202FC, fn_12_202D4, fn_12_202AC, fn_12_20284, fn_12_2025C, fn_12_2018C,
+    SFADXT_Init, SFADXT_Finish, SFADXT_ExecServer, SFADXT_Create, SFADXT_Destroy, SFADXT_Standby, SFADXT_Start,
+    SFADXT_Stop, SFADXT_Pause, SFADXT_GetWrite, SFADXT_AddWrite, SFADXT_GetRead, SFADXT_AddRead, SFADXT_Seek,
 };
 
 /* sfadxt_silence */
@@ -154,28 +154,23 @@ int fn_12_215F4(const u8 *data, int size, int *header_size) {
     return strncmp((const char *)data + 0x11A, "(c)CRI", 6) == 0;
 }
 
-/* SFADXT_SetOutPan */
-void fn_12_215CC(SfdHandle *handle, int channel, int pan, SfdAudioOutput *output) {
+void SFADXT_SetOutPan(SfdHandle *handle, int channel, int pan, SfdAudioOutput *output) {
     ADXT_SetOutPan(SFADXT_WORK(handle)->decoder, channel, pan);
 }
 
-/* SFADXT_GetOutPan */
-int fn_12_215A4(SfdHandle *handle, int channel, SfdAudioOutput *output) {
+int SFADXT_GetOutPan(SfdHandle *handle, int channel, SfdAudioOutput *output) {
     return ADXT_GetOutPan(SFADXT_WORK(handle)->decoder, channel);
 }
 
-/* SFADXT_SetOutVol */
-void fn_12_2157C(SfdHandle *handle, int volume, SfdAudioOutput *output) {
+void SFADXT_SetOutVol(SfdHandle *handle, int volume, SfdAudioOutput *output) {
     ADXT_SetOutVol(SFADXT_WORK(handle)->decoder, volume);
 }
 
-/* SFADXT_GetOutVol */
-int fn_12_21554(SfdHandle *handle, SfdAudioOutput *output) {
+int SFADXT_GetOutVol(SfdHandle *handle, SfdAudioOutput *output) {
     return ADXT_GetOutVol(SFADXT_WORK(handle)->decoder);
 }
 
-/* SFADXT_SetSpeed */
-void fn_12_214B0(SfdHandle *handle, int speed) {
+void SFADXT_SetSpeed(SfdHandle *handle, int speed) {
     float transpose;
     int semitones;
     int cents;
@@ -186,8 +181,7 @@ void fn_12_214B0(SfdHandle *handle, int speed) {
     ADXT_SetTranspose(SFADXT_WORK(handle)->decoder, semitones, cents);
 }
 
-/* SFD_SetAdxtPara */
-void fn_12_2145C(SfdAdxtParameters *parameters) {
+void SFD_SetAdxtPara(SfdAdxtParameters *parameters) {
     lbl_12_bss_6990.stream_buffer_size = parameters->stream_buffer_size;
     lbl_12_bss_6990.stream_buffer_extra_size = parameters->stream_buffer_extra_size;
     lbl_12_bss_6990.stream_buffer = (void *)(((u32)parameters->stream_buffer + 0x1F) & ~0x1F);
@@ -197,26 +191,23 @@ void fn_12_2145C(SfdAdxtParameters *parameters) {
     lbl_12_bss_6990.decoder_buffer = (void *)(((u32)parameters->decoder_buffer + 0x1F) & ~0x1F);
 }
 
-/* SFADXT_Init */
-int fn_12_21420(SfdHandle *handle) {
+int SFADXT_Init(SfdHandle *handle) {
     ADXT_Init();
     SFA_Init();
     fn_12_33428((u32 *)&lbl_12_bss_6990, 0, sizeof(lbl_12_bss_6990) / sizeof(u32));
     return 0;
 }
 
-/* SFADXT_Finish */
-int fn_12_213F8(SfdHandle *handle) {
+int SFADXT_Finish(SfdHandle *handle) {
     SFA_Finish();
     ADXT_Finish();
     return 0;
 }
 
-int fn_12_2105C(SfdHandle *handle);
+int sfadxt_ExecServerSub(SfdHandle *handle);
 
-/* SFADXT_ExecServer */
-int fn_12_213D8(SfdHandle *handle) {
-    return fn_12_2105C(handle);
+int SFADXT_ExecServer(SfdHandle *handle) {
+    return sfadxt_ExecServerSub(handle);
 }
 
 static int sfadxt_Transfer(SfdHandle *handle, int *input_size) {
@@ -229,7 +220,7 @@ static int sfadxt_Transfer(SfdHandle *handle, int *input_size) {
     int error;
 
     *input_size = 0;
-    result = fn_12_22390(handle, handle->transports[3].parameter_10, &transfer);
+    result = SFBUF_RingGetRead(handle, handle->transports[3].parameter_10, &transfer);
     data = transfer.chunks[0].data;
     size = transfer.chunks[0].len;
     if (result != 0) {
@@ -237,7 +228,7 @@ static int sfadxt_Transfer(SfdHandle *handle, int *input_size) {
     }
     *input_size = size;
     work->copy(handle, data, size, &consumed);
-    result = fn_12_22008(handle, handle->transports[3].parameter_10, consumed);
+    result = SFBUF_RingAddRead(handle, handle->transports[3].parameter_10, consumed);
     error = 0;
     if (result != 0) {
         error = result;
@@ -256,11 +247,11 @@ static void sfadxt_PrepOut(SfdHandle *handle) {
     int input = handle->transports[3].parameter_10;
     int output = handle->transports[3].parameter_14;
 
-    if (fn_12_21D50(handle, output) != 1 && fn_12_21D50(handle, input) == 1) {
+    if (SFBUF_GetPrepFlg(handle, output) != 1 && SFBUF_GetPrepFlg(handle, input) == 1) {
         int playing = sfadxt_IsPlaying(handle);
 
         if (playing) {
-            fn_12_21D60(handle, output, 1);
+            SFBUF_SetPrepFlg(handle, output, 1);
         }
     }
 }
@@ -281,7 +272,7 @@ static void sfadxt_CheckStat(SfdHandle *handle, int input_size) {
     if (error != 0) {
         lbl_12_bss_698C = error;
     }
-    if (fn_12_2D73C(handle, 0x1A) == 0) {
+    if (SFSET_GetCond(handle, 0x1A) == 0) {
         error = 0;
     }
     switch (error) {
@@ -298,13 +289,13 @@ static void sfadxt_CheckStat(SfdHandle *handle, int input_size) {
         break;
     }
     if (status == 4 || status == 5) {
-        fn_12_309B0(test, 0);
+        SFTST_SetAdjFlg(test, 0);
     }
     if (status == 5 || error != 0) {
-        fn_12_21D40(handle, handle->transports[3].parameter_14, 1);
+        SFBUF_SetTermFlg(handle, handle->transports[3].parameter_14, 1);
     }
-    if (fn_12_21D30(handle, handle->transports[3].parameter_10) == 1 && input_size == 0 && work->copied_bytes == 0) {
-        fn_12_21D40(handle, handle->transports[3].parameter_14, 1);
+    if (SFBUF_GetTermFlg(handle, handle->transports[3].parameter_10) == 1 && input_size == 0 && work->copied_bytes == 0) {
+        SFBUF_SetTermFlg(handle, handle->transports[3].parameter_14, 1);
     }
 }
 
@@ -350,7 +341,7 @@ static void sfadxt_AnalyAhdr(SfdHandle *handle) {
 static void sfadxt_UpdateSvrFreq(SfdHandle *handle) {
     SfadxtWork *work = SFADXT_WORK(handle);
     ADXTHandle *decoder = work->decoder;
-    int frequency = fn_12_2D73C(handle, 0x1B);
+    int frequency = SFSET_GetCond(handle, 0x1B);
 
     if (work->server_frequency != frequency) {
         work->server_frequency = frequency;
@@ -366,20 +357,19 @@ static void sfadxt_WriteTotSmpl(SfdHandle *handle) {
         int sample_rate = ADXT_GetSfreq(decoder);
 
         if (samples > 0 && sample_rate > 0) {
-            fn_12_23078(handle, samples, sample_rate);
+            SFCON_WriteTotSmplQue(handle, samples, sample_rate);
         }
     }
 }
 
-/* sfadxt_ExecServerSub */
-int fn_12_2105C(SfdHandle *handle) {
+int sfadxt_ExecServerSub(SfdHandle *handle) {
     int result;
     int input_size;
 
-    if (fn_12_2D73C(handle, 6) == 0) {
+    if (SFSET_GetCond(handle, 6) == 0) {
         return 0;
     }
-    if (fn_12_21D30(handle, handle->transports[3].parameter_14) == 1) {
+    if (SFBUF_GetTermFlg(handle, handle->transports[3].parameter_14) == 1) {
         return 0;
     }
     result = sfadxt_Transfer(handle, &input_size);
@@ -391,8 +381,7 @@ int fn_12_2105C(SfdHandle *handle) {
     return result;
 }
 
-/* sfadxt_CopyData */
-void fn_12_20F4C(SfdHandle *handle, const u8 *data, int size, int *consumed) {
+void sfadxt_CopyData(SfdHandle *handle, const u8 *data, int size, int *consumed) {
     SfadxtWork *work = SFADXT_WORK(handle);
     SJ *sj = work->stream_joint;
     SJCK chunk;
@@ -445,8 +434,7 @@ static int sfadxt_SearchEndcode(const u8 *data, int limit, int *found) {
     return scanned;
 }
 
-/* sfadxt_AdjustSync */
-void fn_12_20CE8(SfdHandle *handle, const u8 *data, int size, int *consumed) {
+void sfadxt_AdjustSync(SfdHandle *handle, const u8 *data, int size, int *consumed) {
     int block_size;
     int bytes_per_frame;
     int excluded;
@@ -470,23 +458,23 @@ void fn_12_20CE8(SfdHandle *handle, const u8 *data, int size, int *consumed) {
     timer = &handle->timer_state;
     work = SFADXT_WORK(handle);
     if (sfadxt_GetAudioInf(handle, &channels, &sample_rate) != 0) {
-        work->copy = fn_12_20F4C;
+        work->copy = sfadxt_CopyData;
         return;
     }
-    audio_start = fn_12_2EA6C(timer, sample_rate);
+    audio_start = SFTIM_GetAudioStartSample(timer, sample_rate);
     if (audio_start < 0) {
         return;
     }
-    if (fn_12_2D73C(handle, 5) == 0) {
-        fn_12_2E9E4(timer, audio_start, sample_rate);
-        work->copy = fn_12_20F4C;
+    if (SFSET_GetCond(handle, 5) == 0) {
+        SFTIM_SetStartTime(timer, audio_start, sample_rate);
+        work->copy = sfadxt_CopyData;
         return;
     }
-    video_start = fn_12_2E9F0(timer, sample_rate, &active);
+    video_start = SFTIM_GetVideoStartSample(timer, sample_rate, &active);
     if (video_start < 0) {
         return;
     }
-    fn_12_2E9E4(timer, video_start, sample_rate);
+    SFTIM_SetStartTime(timer, video_start, sample_rate);
     excluded = 0;
     difference = (video_start - audio_start) - work->sample_offset;
     if (difference >= 0) {
@@ -505,11 +493,11 @@ void fn_12_20CE8(SfdHandle *handle, const u8 *data, int size, int *consumed) {
             bytes_remaining -= block_size;
         }
         if (bytes_remaining <= 0 && active != 0) {
-            work->copy = fn_12_20F4C;
+            work->copy = sfadxt_CopyData;
             found = ADXT_IsEndcode(data, size, &end_size);
         }
         if (found != 0) {
-            fn_12_2D7DC(handle, 6, 0);
+            SFSET_SetCond(handle, 6, 0);
         }
     } else {
         if (active != 0) {
@@ -520,7 +508,7 @@ void fn_12_20CE8(SfdHandle *handle, const u8 *data, int size, int *consumed) {
                 work->sample_offset -= inserted;
             }
             if (samples <= 0) {
-                work->copy = fn_12_20F4C;
+                work->copy = sfadxt_CopyData;
             }
         }
     }
@@ -574,8 +562,7 @@ static int sfadxt_SearchFrmTop(SfdHandle *handle, const u8 *data, int size) {
     return offset - data;
 }
 
-/* sfadxt_ExcludeHdr */
-void fn_12_20B90(SfdHandle *handle, const u8 *data, int size, int *consumed) {
+void sfadxt_ExcludeHdr(SfdHandle *handle, const u8 *data, int size, int *consumed) {
     SfadxtWork *work;
     int excluded;
     int header_size;
@@ -592,12 +579,11 @@ void fn_12_20B90(SfdHandle *handle, const u8 *data, int size, int *consumed) {
     } else {
         excluded = sfadxt_SearchFrmTop(handle, data, size);
     }
-    work->copy = fn_12_20CE8;
+    work->copy = sfadxt_AdjustSync;
     *consumed = excluded;
 }
 
-/* sfadxt_ExcludeSilence */
-void fn_12_20A7C(SfdHandle *handle, const u8 *data, int size, int *consumed) {
+void sfadxt_ExcludeSilence(SfdHandle *handle, const u8 *data, int size, int *consumed) {
     SfadxtWork *work;
     int excluded;
     const u8 *position;
@@ -607,14 +593,14 @@ void fn_12_20A7C(SfdHandle *handle, const u8 *data, int size, int *consumed) {
     *consumed = 0;
     work = SFADXT_WORK(handle);
     if (fn_12_23F34(handle) >= 108) {
-        work->copy = fn_12_20B90;
+        work->copy = sfadxt_ExcludeHdr;
         return;
     }
     position = data;
     excluded = 0;
     while (excluded < size - 0x12) {
         if (memcmp(position, lbl_12_rodata_A50, 0x12) != 0) {
-            work->copy = fn_12_20B90;
+            work->copy = sfadxt_ExcludeHdr;
             break;
         }
         position += 0x12;
@@ -633,13 +619,13 @@ static void sfadxt_PauseOn(SfdHandle *handle) {
 
     work->paused = 1;
     ADXT_Pause(decoder, 1);
-    fn_12_309B8(SFADXT_TEST(handle), 1);
+    SFTST_Pause(SFADXT_TEST(handle), 1);
 }
 
 static ADXTHandle *sfadxt_CreateAdxt(SfadxtWork *work) {
     ADXTHandle *decoder;
 
-    if (fn_12_2B348() != 1) {
+    if (SFPLY_GetResetFlg() != 1) {
         decoder = ADXT_Create(work->parameters.maximum_channels, work->parameters.decoder_buffer,
                               work->parameters.decoder_buffer_size);
     } else {
@@ -653,8 +639,8 @@ static ADXTHandle *sfadxt_CreateAdxt(SfadxtWork *work) {
     return decoder;
 }
 
-int fn_12_206B8(SfdHandle *handle, SfadxtWork *work);
-int fn_12_205BC(SfdHandle *handle, int *value, int *scale);
+int sfadxt_InitInf(SfdHandle *handle, SfadxtWork *work);
+int sfadxt_GetTime(SfdHandle *handle, int *value, int *scale);
 
 static int sfadxt_CreateSub(SfdHandle *handle) {
     SfadxtWork *work = (SfadxtWork *)handle->adxt_work;
@@ -664,7 +650,7 @@ static int sfadxt_CreateSub(SfdHandle *handle) {
     int result;
 
     handle->transports[3].context = work;
-    result = fn_12_206B8(handle, work);
+    result = sfadxt_InitInf(handle, work);
     if (result != 0) {
         return result;
     }
@@ -682,28 +668,26 @@ static int sfadxt_CreateSub(SfdHandle *handle) {
     output = &handle->audio_output;
     handle->transports[7].context = output;
     output->context = decoder->rna;
-    output->set_pan = fn_12_215CC;
-    output->get_pan = fn_12_215A4;
-    output->set_volume = fn_12_2157C;
-    output->get_volume = fn_12_21554;
-    output->set_speed = fn_12_214B0;
+    output->set_pan = SFADXT_SetOutPan;
+    output->get_pan = SFADXT_GetOutPan;
+    output->set_volume = SFADXT_SetOutVol;
+    output->get_volume = SFADXT_GetOutVol;
+    output->set_speed = SFADXT_SetSpeed;
     ADXT_StartSj(decoder, sj);
     sfadxt_PauseOn(handle);
-    fn_12_2E41C(handle, fn_12_205BC, 2);
-    fn_12_2D7DC(handle, 15, 2);
+    SFTIM_SetTimeFn(handle, sfadxt_GetTime, 2);
+    SFSET_SetCond(handle, 15, 2);
     return 0;
 }
 
-/* SFADXT_Create */
-int fn_12_208C4(SfdHandle *handle) {
-    if (fn_12_2D73C(handle, 6) == 0) {
+int SFADXT_Create(SfdHandle *handle) {
+    if (SFSET_GetCond(handle, 6) == 0) {
         return 0;
     }
     return sfadxt_CreateSub(handle);
 }
 
-/* sfadxt_InitInf */
-int fn_12_206B8(SfdHandle *handle, SfadxtWork *work) {
+int sfadxt_InitInf(SfdHandle *handle, SfadxtWork *work) {
     SFTST_Work *test;
     SFTST_Time tolerance;
     SFTST_Time excess_error;
@@ -722,27 +706,27 @@ int fn_12_206B8(SfdHandle *handle, SfadxtWork *work) {
     work->discarded_samples = 0;
     work->header_inserted = 0;
     work->sample_offset = 0;
-    work->copy = fn_12_20F4C;
+    work->copy = sfadxt_CopyData;
     work->seek_depth = 0;
     work->server_frequency = -1;
     work->copied_bytes = 0;
     test = SFADXT_TEST(handle);
-    tolerance.value = fn_12_2D73C(handle, 0x3F);
+    tolerance.value = SFSET_GetCond(handle, 0x3F);
     tolerance.scale = 1000000;
-    excess_error.value = fn_12_2D73C(handle, 0x40);
+    excess_error.value = SFSET_GetCond(handle, 0x40);
     excess_error.scale = 1000000;
-    adjustment_start.value = fn_12_2D73C(handle, 0x41);
+    adjustment_start.value = SFSET_GetCond(handle, 0x41);
     adjustment_start.scale = 1000000;
-    adjustment_offset.value = fn_12_2D73C(handle, 0x42);
+    adjustment_offset.value = SFSET_GetCond(handle, 0x42);
     adjustment_offset.scale = 1000000;
     SFTST_Create(test);
-    fn_12_30A20(test, fn_12_2D73C(handle, 0x48));
-    fn_12_30A0C(test, &tolerance);
-    fn_12_309F8(test, &excess_error);
-    fn_12_309E4(test, &adjustment_start);
-    fn_12_309D0(test, &adjustment_offset);
-    fn_12_309C0(test, fn_12_2D73C(handle, 0x3E));
-    fn_12_33604(fn_12_2D73C(handle, 0x3D));
+    SFTST_SetTstFlg(test, SFSET_GetCond(handle, 0x48));
+    SFTST_SetTolerance(test, &tolerance);
+    SFTST_SetExcessErr(test, &excess_error);
+    SFTST_SetAdjStart(test, &adjustment_start);
+    SFTST_SetAdjPoff(test, &adjustment_offset);
+    SFTST_SetMovaveRange(test, SFSET_GetCond(handle, 0x3E));
+    fn_12_33604(SFSET_GetCond(handle, 0x3D));
     return 0;
 }
 
@@ -761,7 +745,7 @@ static void sfadxt_UpdateTime(SfadxtWork *work, ADXTHandle *decoder, SFTST_Work 
     master.scale = scale;
     sample.value = fn_12_335B8();
     sample.scale = fn_12_335A4();
-    fn_12_2FE60(test, &master, &sample, &output);
+    SFTST_Calc(test, &master, &sample, &output);
     count = output.value;
     unit = output.scale;
     if (work->maximum_time_value < count) {
@@ -770,13 +754,12 @@ static void sfadxt_UpdateTime(SfadxtWork *work, ADXTHandle *decoder, SFTST_Work 
     }
 }
 
-/* sfadxt_GetTime */
-int fn_12_205BC(SfdHandle *handle, int *value, int *scale) {
+int sfadxt_GetTime(SfdHandle *handle, int *value, int *scale) {
     SfadxtWork *work = SFADXT_WORK(handle);
     ADXTHandle *decoder = work->decoder;
     SFTST_Work *test = SFADXT_TEST(handle);
 
-    if (fn_12_2E44C(handle, value, scale) == 0) {
+    if (SFTIM_ChkRegularTime(handle, value, scale) == 0) {
         return 0;
     }
     if (handle->playback_state == 4) {
@@ -788,7 +771,7 @@ int fn_12_205BC(SfdHandle *handle, int *value, int *scale) {
 }
 
 static int sfadxt_ReleaseAdxt(SfdHandle *handle, ADXTHandle *decoder) {
-    if (fn_12_2B348() != 1) {
+    if (SFPLY_GetResetFlg() != 1) {
         ADXT_Destroy(decoder);
         return 0;
     }
@@ -797,8 +780,7 @@ static int sfadxt_ReleaseAdxt(SfdHandle *handle, ADXTHandle *decoder) {
     return 0;
 }
 
-/* SFADXT_Destroy */
-int fn_12_204DC(SfdHandle *handle) {
+int SFADXT_Destroy(SfdHandle *handle) {
     SfadxtWork *work = SFADXT_WORK(handle);
     ADXTHandle *decoder = work->decoder;
     SJ *sj = work->stream_joint;
@@ -813,13 +795,11 @@ int fn_12_204DC(SfdHandle *handle) {
     return result;
 }
 
-/* SFADXT_Standby */
-int fn_12_204D4(SfdHandle *handle) {
+int SFADXT_Standby(SfdHandle *handle) {
     return 0;
 }
 
-/* SFADXT_Start */
-int fn_12_20474(SfdHandle *handle) {
+int SFADXT_Start(SfdHandle *handle) {
     ADXTHandle *decoder;
     SfadxtWork *work;
     SFTST_Work *test;
@@ -830,13 +810,12 @@ int fn_12_20474(SfdHandle *handle) {
     work->paused = 0;
     if (handle->paused != 1) {
         ADXT_Pause(decoder, 0);
-        fn_12_309B8(test, 0);
+        SFTST_Pause(test, 0);
     }
     return 0;
 }
 
-/* SFADXT_Stop */
-int fn_12_20448(SfdHandle *handle) {
+int SFADXT_Stop(SfdHandle *handle) {
     ADXT_Stop(SFADXT_WORK(handle)->decoder);
     return 0;
 }
@@ -848,12 +827,11 @@ static void sfadxt_PauseOff(SfdHandle *handle) {
 
     if (work->paused != 1) {
         ADXT_Pause(decoder, 0);
-        fn_12_309B8(test, 0);
+        SFTST_Pause(test, 0);
     }
 }
 
-/* SFADXT_Pause */
-int fn_12_202FC(SfdHandle *handle, int state) {
+int SFADXT_Pause(SfdHandle *handle, int state) {
     SfadxtWork *work = SFADXT_WORK(handle);
     ADXTHandle *decoder = work->decoder;
 
@@ -864,7 +842,7 @@ int fn_12_202FC(SfdHandle *handle, int state) {
         break;
     case 1:
         ADXT_Pause(decoder, 1);
-        fn_12_309B8(SFADXT_TEST(handle), 1);
+        SFTST_Pause(SFADXT_TEST(handle), 1);
         break;
     case 2:
         if (sfadxt_IsDecoded(decoder)) {
@@ -881,35 +859,30 @@ int fn_12_202FC(SfdHandle *handle, int state) {
             work->discarded_samples = requested - ADXT_DiscardSmpl(decoder, requested);
             elapsed.value = samples;
             elapsed.scale = sample_rate;
-            fn_12_30930(SFADXT_TEST(handle), &elapsed);
+            SFTST_GoNextFrame(SFADXT_TEST(handle), &elapsed);
         }
         break;
     }
     return 0;
 }
 
-/* SFADXT_GetWrite */
-int fn_12_202D4(SfdHandle *handle, void *transfer) {
+int SFADXT_GetWrite(SfdHandle *handle, void *transfer) {
     return fn_12_24A88(handle, 0xFF000C03);
 }
 
-/* SFADXT_AddWrite */
-int fn_12_202AC(SfdHandle *handle, int parameter, int value) {
+int SFADXT_AddWrite(SfdHandle *handle, int parameter, int value) {
     return fn_12_24A88(handle, 0xFF000C03);
 }
 
-/* SFADXT_GetRead */
-int fn_12_20284(SfdHandle *handle, void *transfer) {
+int SFADXT_GetRead(SfdHandle *handle, void *transfer) {
     return fn_12_24A88(handle, 0xFF000C03);
 }
 
-/* SFADXT_AddRead */
-int fn_12_2025C(SfdHandle *handle, int parameter, int value) {
+int SFADXT_AddRead(SfdHandle *handle, int parameter, int value) {
     return fn_12_24A88(handle, 0xFF000C03);
 }
 
-/* SFADXT_Seek */
-int fn_12_2018C(SfdHandle *handle, int parameter, int value) {
+int SFADXT_Seek(SfdHandle *handle, int parameter, int value) {
     SfadxtWork *work = SFADXT_WORK(handle);
     SfdSeeAudio *seek = sfadxt_GetSeek(handle, work);
     ADXTHandle *decoder;
@@ -927,6 +900,6 @@ int fn_12_2018C(SfdHandle *handle, int parameter, int value) {
     ADXT_InsertHdrSfa(decoder, seek->channel_count, seek->sample_rate, seek->sample_count);
     ADXT_SetTimeOfst(decoder, 0);
     work->header_inserted = 1;
-    work->copy = fn_12_20A7C;
+    work->copy = sfadxt_ExcludeSilence;
     return 0;
 }

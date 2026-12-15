@@ -3,7 +3,7 @@
 
 /* --- rel/movie_module/_prolog.c --- */
 extern void fn_12_38AF0(void);
-extern void fn_12_38A2C(void);
+extern void mwPlyFinishSfdFx(void);
 extern void fn_12_38680(void);
 extern void fn_12_364CC(void);
 extern void fn_12_33C78(void);
@@ -41,7 +41,7 @@ extern void fn_12_349CC(void);
 extern void fn_12_34634(void);
 extern void fn_12_3496C(void);
 extern void fn_12_3454C(void);
-extern void fn_12_34610(void);
+extern void mwPlyGetNumSlFiles(void);
 extern void fn_12_342E4(void);
 extern void fn_12_38E24(void);
 extern void fn_12_35A5C(void);
@@ -61,7 +61,7 @@ extern void fn_12_339B4(void);
 extern void fn_12_3A784(void);
 extern void fn_12_39CA4(void);
 extern void fn_12_3A7D8(void);
-extern void fn_12_35E34(void);
+extern void mwPlySetMallocFn(void);
 
 extern u32 lbl_1_bss_194;
 extern u32 lbl_1_bss_190;
@@ -126,7 +126,7 @@ extern u32 lbl_1_bss_A8;
 
 void _prolog(void) {
     lbl_1_bss_194 = (u32)fn_12_38AF0;
-    lbl_1_bss_190 = (u32)fn_12_38A2C;
+    lbl_1_bss_190 = (u32)mwPlyFinishSfdFx;
     lbl_1_bss_188 = (u32)fn_12_364CC;
     lbl_1_bss_18C = (u32)fn_12_38680;
     lbl_1_bss_184 = (u32)fn_12_33C78;
@@ -166,7 +166,7 @@ void _prolog(void) {
     lbl_1_bss_104 = (u32)fn_12_34634;
     lbl_1_bss_100 = (u32)fn_12_3496C;
     lbl_1_bss_FC = (u32)fn_12_3454C;
-    lbl_1_bss_F8 = (u32)fn_12_34610;
+    lbl_1_bss_F8 = (u32)mwPlyGetNumSlFiles;
     lbl_1_bss_F4 = (u32)fn_12_342E4;
     lbl_1_bss_F0 = (u32)fn_12_38E24;
     lbl_1_bss_EC = (u32)fn_12_35A5C;
@@ -187,7 +187,7 @@ void _prolog(void) {
     lbl_1_bss_B4 = (u32)fn_12_3A784;
     lbl_1_bss_B0 = (u32)fn_12_39CA4;
     lbl_1_bss_AC = (u32)fn_12_3A7D8;
-    lbl_1_bss_A8 = (u32)fn_12_35E34;
+    lbl_1_bss_A8 = (u32)mwPlySetMallocFn;
 }
 
 /* --- rel/movie_module/_epilog.c --- */

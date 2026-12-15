@@ -27,8 +27,7 @@ static int mwg_idle_fid;
 static int mwg_main_fid;
 static char errstr[0x100];
 
-/* MWSFSVM_Init */
-void fn_12_34E4C(void) {
+void MWSFSVM_Init(void) {
     SVM_Init();
     mwg_vbin_fid = 0;
     mwg_vsync_fid = 0;
@@ -36,39 +35,32 @@ void fn_12_34E4C(void) {
     mwg_main_fid = 0;
 }
 
-/* MWSFSVM_Finish */
-void fn_12_34E2C(void) {
+void MWSFSVM_Finish(void) {
     SVM_Finish();
 }
 
-/* MWSFSVM_EntryIdVfunc */
-void fn_12_34DE4(int id, SvmServerFn function, void *object) {
+void MWSFSVM_EntryIdVfunc(int id, SvmServerFn function, void *object) {
     SVM_SetCbSvrId(2, id, function, object);
     mwg_vsync_fid = id;
 }
 
-/* MWSFSVM_DeleteVfunc */
-void fn_12_34DB4(void) {
+void MWSFSVM_DeleteVfunc(void) {
     SVM_DelCbSvr(2, mwg_vsync_fid);
 }
 
-/* MWSFSVM_EntryIdleFunc */
-void fn_12_34D80(SvmServerFn function, void *object) {
+void MWSFSVM_EntryIdleFunc(SvmServerFn function, void *object) {
     mwg_idle_fid = SVM_SetCbSvr(6, function, object);
 }
 
-/* MWSFSVM_DeleteIdleFunc */
-void fn_12_34D50(void) {
+void MWSFSVM_DeleteIdleFunc(void) {
     SVM_DelCbSvr(6, mwg_idle_fid);
 }
 
-/* MWSFSVM_EntryMainFunc */
-void fn_12_34D1C(SvmServerFn function, void *object) {
+void MWSFSVM_EntryMainFunc(SvmServerFn function, void *object) {
     mwg_main_fid = SVM_SetCbSvr(5, function, object);
 }
 
-/* MWSFSVM_DeleteMainFunc */
-void fn_12_34CEC(void) {
+void MWSFSVM_DeleteMainFunc(void) {
     SVM_DelCbSvr(5, mwg_main_fid);
 }
 
@@ -90,8 +82,7 @@ void fn_12_34C64(int state) {
     fn_800596D4();
 }
 
-/* MWSFSVM_TestAndSet */
-int fn_12_34C44(int *lock) {
+int MWSFSVM_TestAndSet(int *lock) {
     return SVM_TestAndSet(lock);
 }
 
@@ -105,7 +96,6 @@ void MWSFSVM_Error(const char *format, ...) {
     ((void)0);
 }
 
-/* MWSFSVM_GotoIdleBorder */
-void fn_12_34B64(void) {
+void MWSFSVM_GotoIdleBorder(void) {
     SVM_GotoSvrBorder(6);
 }

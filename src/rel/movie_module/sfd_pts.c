@@ -3,8 +3,7 @@
 /* sfd_pts.c (CRI SFD): the queue of picture time stamps of a ring buffer. The library is compiled with
  * deferred inlining, so this file is in the opposite order of the retail code. */
 
-/* SFPTS_InitPtsQue */
-void fn_12_2CFEC(SfdPtsQueue *queue) {
+void SFPTS_InitPtsQue(SfdPtsQueue *queue) {
     queue->entries = 0;
     queue->capacity = 0;
     queue->count = 0;
@@ -31,8 +30,7 @@ static int sfpts_Write(SfdPtsQueue *queue, SfdPtsEntry *entry) {
     return 0;
 }
 
-/* SFPTS_WritePtsQue */
-int fn_12_2CF20(SfdHandle *handle, int buffer, SfdPtsEntry *entry) {
+int SFPTS_WritePtsQue(SfdHandle *handle, int buffer, SfdPtsEntry *entry) {
     if (entry->pts < 0) {
         return 0;
     }
@@ -72,8 +70,7 @@ static inline SfdHandle *sfpts_GetQueue(SfdHandle *handle, int buffer) {
     return base;
 }
 
-/* SFPTS_ReadPtsQue */
-int fn_12_2CDD0(SfdHandle *handle, int buffer, u32 position, SfdPtsEntry *output) {
+int SFPTS_ReadPtsQue(SfdHandle *handle, int buffer, u32 position, SfdPtsEntry *output) {
     u32 end;
     SfdPtsEntry *entries;
     int index;

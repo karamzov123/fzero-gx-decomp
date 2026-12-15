@@ -41,8 +41,7 @@ static double dctac_Cos(double angle, int column) {
     return fn_80087E80(angle * (0.5 + (double)column));
 }
 
-/* DCT_AcIdctDouble */
-void fn_12_4CEC(const double *input, double *output) {
+void DCT_AcIdctDouble(const double *input, double *output) {
     fn_12_4A38(input, output, lbl_12_bss_798);
 }
 
@@ -51,8 +50,7 @@ void DCT_AcFdctDouble(const double *input, double *output) {
     fn_12_4A38(input, output, lbl_12_bss_998);
 }
 
-/* DCT_AcInit */
-void fn_12_4D14(void) {
+void DCT_AcInit(void) {
     double *inverse_element;
     double *forward_element;
     double *inverse_row;

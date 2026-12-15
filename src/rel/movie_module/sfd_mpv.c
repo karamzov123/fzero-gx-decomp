@@ -766,9 +766,9 @@ typedef struct fn_12_28304_2_MPVPictureInfo {
 
 extern s32 fn_12_C218(void *arg0, void *, s32 *result);
 extern int fn_12_24A88(void *, int);
-extern int fn_12_2D73C(void *, int);
+extern int SFSET_GetCond(void *, int);
 extern void fn_12_24970();
-extern void fn_12_2AB00(void *);
+extern void SFMPVF_EndDrawFrm(void *);
 extern void fn_12_24950();
 extern void *memcpy(void *dst, const void *src, u32 size);
 extern void fn_12_33428(u32 *dst, u32 value, u32 count);
@@ -776,26 +776,26 @@ extern void *fn_12_CF2C(void);
 extern int fn_12_A6E8(void *, void *, void *);
 extern int fn_12_CBC8(void *);
 extern int fn_12_CAE4();
-extern void *fn_12_2AB68(void *);
-extern u32 fn_12_2AAD4(void *);
+extern void *SFMPVF_AllocFrm(void *);
+extern u32 SFMPVF_EndRefFrm(void *);
 extern s64 fn_12_335B8(void);
 extern u32 SJRBF_GetFlowCnt(void *, s32, s32);
 extern int fn_12_A858(void *, void *, void *);
 extern void SFTMR_AddTsum(void *, long long elapsed);
-extern void fn_12_21E20(void *, s32 buffer, s32 size);
-extern void fn_12_2AB54(void *);
-extern void fn_12_2AC80(void *, int state);
-extern void fn_12_2AB2C(void *);
-extern void fn_12_2AB40(void *);
+extern void SFBUF_AddRtotSj(void *, s32 buffer, s32 size);
+extern void SFMPVF_FreeFrm(void *);
+extern void SFMPVF_SetGopStat(void *, int state);
+extern void SFMPVF_RefStbyFrm(void *);
+extern void SFMPVF_StbyFrm(void *);
 extern void fn_12_CCB0(void *, void *, void *);
-extern void fn_12_2BA6C(void *, int count, int picture_type);
+extern void SFPLY_AddDecPic(void *, int count, int picture_type);
 extern int fn_12_332DC(int a, int b, int c, int d);
 extern s32 fn_12_A374(s32 arg0, s32 length, s32 count);
-extern void fn_12_2EDAC(void *, int);
-extern int fn_12_2ED74(void *, int);
+extern void SFTIM_UpdateItime(void *, int);
+extern int SFTIM_GetNextItime(void *, int);
 extern int fn_12_A9C4(void *movie, void *out_a, void *out_b);
-extern int fn_12_2ABF0(void *);
-extern fn_12_26B18_MovieData *fn_12_2A9DC(void *, int *);
+extern int SFMPVF_GetNumFrm(void *);
+extern fn_12_26B18_MovieData *SFMPVF_HoldFrm(void *, int *);
 extern void fn_12_269E4(struct fn_12_269E4_Arg0 *arg0, struct fn_12_269E4_Arg1 *arg1, struct fn_12_269E4_Arg2 *arg2);
 void SFTIM_InitTtu(SfdTimerTimeUnit *unit, int scale);
 extern const s32 lbl_12_rodata_C10[9];
@@ -805,47 +805,47 @@ extern void fn_12_CA60(void *decoder, int *a, int *b);
 extern int fn_12_C2C8(void *decoder, void *);
 extern s32 fn_12_AB60(u32 arg0, u32 arg1);
 extern u8 *fn_12_A0D8(u8 *data, s32 size, u32 mask);
-extern int fn_12_2CDD0(void *, int parameter, const unsigned char *delimiter, void *);
+extern int SFPTS_ReadPtsQue(void *, int parameter, const unsigned char *delimiter, void *);
 extern unsigned int UTY_MulDiv(int multiplicand, int multiplier, int divisor);
 extern s32 memcmp(u32 arg0, u32 arg1, u32 arg2);
-extern void fn_12_2D7DC(u8 *base, int index, int value);
+extern void SFSET_SetCond(u8 *base, int index, int value);
 extern int fn_12_AB00(void *obj, int *value);
 extern int fn_12_AA38(void *movie, void *out_a, void *out_b, void *out_c);
-extern int fn_12_21F38(void *, int index);
+extern int SFBUF_GetRingBufSiz(void *, int index);
 extern void *fn_12_57F0(void *dst, const void *src, u32 size);
-extern int fn_12_21E40(void *, int, void *);
-extern s32 fn_12_21F28(void *, s32 buffer);
-extern int fn_12_23250(void *);
-extern int fn_12_22FBC(void *, s32 *samples, s32 *sample_rate);
-extern void fn_12_23120(void *arg0, int arg1);
+extern int SFBUF_RingGetSj(void *, int, void *);
+extern s32 SFBUF_GetRTot(void *, s32 buffer);
+extern int SFCON_IsEndcodeSkip(void *);
+extern int SFCON_ReadTotSmplQue(void *, s32 *samples, s32 *sample_rate);
+extern void SFCON_UpdateConcatTime(void *arg0, int arg1);
 extern void fn_12_2EE48(void *, s32 value);
 extern int fn_12_A2C4(const u8 *data);
-extern int fn_12_231A0(void *);
-extern int fn_12_21D30(void *, s32 buffer);
-extern void fn_12_2AC98(void *);
-extern int fn_12_22390(void *, int, void *);
+extern int SFCON_IsVideoEndcodeSkip(void *);
+extern int SFBUF_GetTermFlg(void *, s32 buffer);
+extern void SFMPVF_TermDec(void *);
+extern int SFBUF_RingGetRead(void *, int, void *);
 extern int fn_12_A7B0(void *, void *);
-extern void fn_12_2B9F8(void *, s32 count, s32 picture_type);
-extern void fn_12_22008(void *, s32 buffer, s32 size);
+extern void SFPLY_AddSkipPic(void *, s32 count, s32 picture_type);
+extern void SFBUF_RingAddRead(void *, s32 buffer, s32 size);
 extern int fn_12_29524(fn_12_29524_SfdBufferTransfer *, int, const unsigned char *);
 extern char *fn_12_A1C4(char *text, s32 length, u32 mask);
-int fn_12_21C00(fn_12_298AC_SfdHandle *handle, int buffer_index);
-extern void fn_12_21F48(u8 *module, int index, void *movie, void *stream);
-void fn_12_21FA4(fn_12_298AC_SfdHandle *handle, int buffer_index, unsigned char **position, unsigned char **end_position);
+int SFBUF_RingGetDataSiz(fn_12_298AC_SfdHandle *handle, int buffer_index);
+extern void SFBUF_RingSetDlm(u8 *module, int index, void *movie, void *stream);
+void SFBUF_RingGetDlm(fn_12_298AC_SfdHandle *handle, int buffer_index, unsigned char **position, unsigned char **end_position);
 extern int fn_12_23F00(void *);
 extern s32 fn_12_24990();
 extern int fn_12_298AC(fn_12_298AC_SfdHandle *handle, int *active_size, int *delimiter_type);
-extern int fn_12_21D50(void *, int value);
-extern int fn_12_2AC8C(void *);
-extern int fn_12_21E94(void *, int value);
-extern int fn_12_2F1B4(void *, int value);
-extern void fn_12_21D60(void *, int value, int flag);
-extern void fn_12_21D40(void *base, int index, int value);
+extern int SFBUF_GetPrepFlg(void *, int value);
+extern int SFMPVF_IsTermDec(void *);
+extern int SFBUF_GetWTot(void *, int value);
+extern int SFTRN_IsSetup(void *, int value);
+extern void SFBUF_SetPrepFlg(void *, int value, int flag);
+extern void SFBUF_SetTermFlg(void *base, int index, int value);
 extern int fn_12_29FF8();
 extern void fn_12_D038(void);
 extern s32 fn_12_D0B8(s32 id, void *buf);
 extern void *memset(void *dst, int c, u32 n);
-extern u32 fn_12_2A85C(u32);
+extern u32 SFMPVF_IsNextFrmReady(u32);
 
 extern void (*const lbl_12_rodata_BD8[14])(void);
 
@@ -1021,7 +1021,7 @@ int fn_12_2A55C(void *arg0, int *arg1) {
     if (fn_12_24990(arg0, arg1)) {
         return fn_12_24A88(0, 0xff000182);
     }
-    *arg1 = fn_12_2ABF0(arg0);
+    *arg1 = SFMPVF_GetNumFrm(arg0);
     return 0;
 }
 
@@ -1037,7 +1037,7 @@ u32 fn_12_2A508(u32 arg0) {
     v0 = 0;
     } else {
     v0 = arg0;
-    t2 = fn_12_2A85C(v0);
+    t2 = SFMPVF_IsNextFrmReady(v0);
     v0 = t2;
     }
     return v0;
@@ -1202,7 +1202,7 @@ static inline int sfmpv_IsEnoughData(fn_12_29FF8_2_MovieModule *handle)
     int bit_rate;
     int ring_size;
 
-    if (fn_12_21D30(handle, handle->field_1b38) == 1) {
+    if (SFBUF_GetTermFlg(handle, handle->field_1b38) == 1) {
         return 1;
     }
     if (handle->field_78 != 0 && handle->field_f4 == 0) {
@@ -1212,12 +1212,12 @@ static inline int sfmpv_IsEnoughData(fn_12_29FF8_2_MovieModule *handle)
     if (bit_rate == 0x3FFFF) {
         return 1;
     }
-    if (fn_12_21E94(handle, 1) >= work->field_e4) {
+    if (SFBUF_GetWTot(handle, 1) >= work->field_e4) {
         return 1;
     }
-    buffer = fn_12_2F1B4(handle, 1) == 0;
-    ring_size = fn_12_21F38(handle, buffer);
-    if (fn_12_21E94(handle, buffer) >= ring_size) {
+    buffer = SFTRN_IsSetup(handle, 1) == 0;
+    ring_size = SFBUF_GetRingBufSiz(handle, buffer);
+    if (SFBUF_GetWTot(handle, buffer) >= ring_size) {
         return 1;
     }
     return 0;
@@ -1228,7 +1228,7 @@ static inline int sfmpv_IsPrepared(fn_12_29FF8_2_MovieModule *handle)
     int frame_limit;
     int configured_limit;
 
-    if (fn_12_2AC8C(handle) != 0) {
+    if (SFMPVF_IsTermDec(handle) != 0) {
         return 1;
     }
     frame_limit = handle->field_9fc;
@@ -1239,7 +1239,7 @@ static inline int sfmpv_IsPrepared(fn_12_29FF8_2_MovieModule *handle)
     if (configured_limit < frame_limit) {
         frame_limit = configured_limit;
     }
-    if (fn_12_2ABF0(handle) >= frame_limit && sfmpv_IsEnoughData(handle) != 0) {
+    if (SFMPVF_GetNumFrm(handle) >= frame_limit && sfmpv_IsEnoughData(handle) != 0) {
         return 1;
     }
     return 0;
@@ -1250,9 +1250,9 @@ static inline void sfmpv_ChkPrep(fn_12_29FF8_2_MovieModule *handle)
     int output_buffer = handle->field_1b3c;
     int input_buffer = handle->field_1b38;
 
-    if (fn_12_21D50(handle, output_buffer) != 1 && fn_12_21D50(handle, input_buffer) == 1) {
+    if (SFBUF_GetPrepFlg(handle, output_buffer) != 1 && SFBUF_GetPrepFlg(handle, input_buffer) == 1) {
         if (sfmpv_IsPrepared(handle) != 0) {
-            fn_12_21D60(handle, output_buffer, 1);
+            SFBUF_SetPrepFlg(handle, output_buffer, 1);
             if (handle->field_dc4 != 0x7FFFFFFF) {
                 handle->field_da4 = 1;
             }
@@ -1268,22 +1268,22 @@ fn_12_29FF8_2_MovieModule *handle;
     int result;
     int frame_count;
 
-    if (fn_12_2D73C(handle, 5) == 0) {
+    if (SFSET_GetCond(handle, 5) == 0) {
         return 0;
     }
-    if (fn_12_21D30(handle, handle->field_1b3c) == 1) {
+    if (SFBUF_GetTermFlg(handle, handle->field_1b3c) == 1) {
         return 0;
     }
-    if (fn_12_2D73C(handle, 0x1c) != 0 && fn_12_23F00(handle) != -1) {
+    if (SFSET_GetCond(handle, 0x1c) != 0 && fn_12_23F00(handle) != -1) {
         sfmpv_SetMpvCondCore(handle, 5, 0);
     }
     result = sfmpv_DecodeSomePic(handle);
     sfmpv_ChkPrep(handle);
-    frame_count = fn_12_2ABF0(handle);
-    if (frame_count == -1 || (fn_12_2AC8C(handle) != 0 && frame_count == 1 && handle->field_960 != 0)) {
-        fn_12_21D40(handle, handle->field_1b3c, 1);
+    frame_count = SFMPVF_GetNumFrm(handle);
+    if (frame_count == -1 || (SFMPVF_IsTermDec(handle) != 0 && frame_count == 1 && handle->field_960 != 0)) {
+        SFBUF_SetTermFlg(handle, handle->field_1b3c, 1);
         if (handle->field_94c == 0) {
-            fn_12_2D7DC((u8 *)handle, 5, 0);
+            SFSET_SetCond((u8 *)handle, 5, 0);
         }
     }
     return result;
@@ -1342,7 +1342,7 @@ static inline const unsigned char *sfmpv_BsearchTransferDelimiter(const fn_12_29
 
 static inline int sfmpv_ChkRingSpace(fn_12_298AC_SfdHandle *handle) {
     int buffer_index = handle->transports[2].parameter_10;
-    if (fn_12_21F38( (fn_12_284F8_SfdHandle *)(fn_12_298AC_SfdHandle *)(handle), buffer_index) - fn_12_21C00(handle, buffer_index) <
+    if (SFBUF_GetRingBufSiz( (fn_12_284F8_SfdHandle *)(fn_12_298AC_SfdHandle *)(handle), buffer_index) - SFBUF_RingGetDataSiz(handle, buffer_index) <
         handle->ring_alignment) {
         return fn_12_24A88((void *)(fn_12_298AC_SfdHandle *)(handle), 0xFF000F1C);
     }
@@ -1361,7 +1361,7 @@ int fn_12_298AC(fn_12_298AC_SfdHandle *handle, int *active_size, int *delimiter_
     int ignored_code;
     *active_size = 0;
     *delimiter_type = 0;
-    result = fn_12_22390( (u8 *)(fn_12_298AC_SfdHandle *)(handle), buffer_index, (u32 *)(fn_12_29524_SfdBufferTransfer *)(&transfer));
+    result = SFBUF_RingGetRead( (u8 *)(fn_12_298AC_SfdHandle *)(handle), buffer_index, (u32 *)(fn_12_29524_SfdBufferTransfer *)(&transfer));
     if (result != 0) {
         return result;
     }
@@ -1384,7 +1384,7 @@ int fn_12_298AC(fn_12_298AC_SfdHandle *handle, int *active_size, int *delimiter_
     if ((type & 0x80) != 0) {
         return 0;
     }
-    fn_12_21FA4(handle, buffer_index, &cached_delimiter, &cached_end);
+    SFBUF_RingGetDlm(handle, buffer_index, &cached_delimiter, &cached_end);
     if (fn_12_29524(&transfer, type, cached_delimiter) != 0) {
         cached_delimiter = 0;
         if (transfer.chunks[1].len == 0) {
@@ -1396,7 +1396,7 @@ int fn_12_298AC(fn_12_298AC_SfdHandle *handle, int *active_size, int *delimiter_
             cached_end = transfer_end;
             cached_delimiter =
                 (unsigned char *)sfmpv_BsearchTransferDelimiter(&transfer, 0xCC, &ignored_code);
-            fn_12_21F48( (u8 *)(fn_12_298AC_SfdHandle *)(handle), buffer_index, (void *)(unsigned char *)(cached_delimiter), (void *)(unsigned char *)(cached_end));
+            SFBUF_RingSetDlm( (u8 *)(fn_12_298AC_SfdHandle *)(handle), buffer_index, (void *)(unsigned char *)(cached_delimiter), (void *)(unsigned char *)(cached_end));
         }
     }
     if (cached_delimiter == 0) {
@@ -1569,7 +1569,7 @@ static inline void sfmpv_SkipEndcode(b_fn_12_28CC4_SfdHandle *handle, b_fn_12_28
         stream->interface->get_chunk(stream, 1, 4, &chunk);
         if (chunk.len == 4 && fn_12_A2C4(chunk.data) == 0x80) {
             stream->interface->put_chunk(stream, 0, &chunk);
-            fn_12_21E20(handle, handle->video_buffer, 4);
+            SFBUF_AddRtotSj(handle, handle->video_buffer, 4);
         } else {
             stream->interface->unget_chunk(stream, 1, &chunk);
             break;
@@ -1586,7 +1586,7 @@ static inline s32 sfmpv_GetAudioConcatTime(b_fn_12_28CC4_SfdHandle *handle) {
     if (handle->transport_setup->audio_transport != &lbl_12_rodata_A18) {
         samples = 0;
         sample_rate = 44100;
-    } else if (fn_12_22FBC(handle, &samples, &sample_rate) == 0) {
+    } else if (SFCON_ReadTotSmplQue(handle, &samples, &sample_rate) == 0) {
         return -1;
     }
     {
@@ -1612,7 +1612,7 @@ static inline s32 sfmpv_CalcConcatTime(SfdMpvTimeCodeSnapshot *maximum,
     }
     timecode = maximum->timecode;
     timecode.frame_offset++;
-    fn_12_2E374(&timecode, &value, &scale);
+    SFTIM_Tc2Time(&timecode, &value, &scale);
     return value - initial->value;
 }
 
@@ -1621,7 +1621,7 @@ static inline int sfmpv_UpdateConcatTime(b_fn_12_28CC4_SfdHandle *handle) {
     b_fn_12_28CC4_SfdMpvDecodeTimer *timer = &handle->timer;
     s32 concat_time;
 
-    if (fn_12_2D73C(handle, 6) == 0) {
+    if (SFSET_GetCond(handle, 6) == 0) {
         concat_time = sfmpv_CalcConcatTime(&timer->maximum, &timer->initial);
     } else {
         concat_time = sfmpv_GetAudioConcatTime(handle);
@@ -1630,7 +1630,7 @@ static inline int sfmpv_UpdateConcatTime(b_fn_12_28CC4_SfdHandle *handle) {
         }
     }
     if (concat_time > 0) {
-        fn_12_23120(handle, concat_time);
+        SFCON_UpdateConcatTime(handle, concat_time);
         work->concat_count++;
     }
     fn_12_2EE48(&timer->initial, 0x7FFFFFFF);
@@ -1685,11 +1685,11 @@ static inline int sfmpv_SkipFrm(b_fn_12_28CC4_SfdHandle *handle, b_fn_12_28CC4_S
         result = fn_12_24A88(handle, 0xFF000F07);
         break;
     }
-    fn_12_21E20(handle, handle->video_buffer, consumed);
+    SFBUF_AddRtotSj(handle, handle->video_buffer, consumed);
     if (result != 0) {
         return result;
     }
-    fn_12_2B9F8(handle, 1, work->picture_type);
+    SFPLY_AddSkipPic(handle, 1, work->picture_type);
     return 0;
 }
 
@@ -1697,7 +1697,7 @@ static inline int sfmpv_IsTermDec(b_fn_12_28CC4_SfdHandle *handle, s32 active_si
     if (delimiter_type == 0x80) {
         return 1;
     }
-    if (active_size <= 4 && fn_12_21D30(handle, handle->video_buffer) == 1) {
+    if (active_size <= 4 && SFBUF_GetTermFlg(handle, handle->video_buffer) == 1) {
         return 1;
     }
     return 0;
@@ -1756,7 +1756,7 @@ static inline void sfmpv_GoDdelim(b_fn_12_28CC4_SfdHandle *handle, int delimiter
     int ignored_code;
     s32 consumed;
 
-    if (fn_12_22390(handle, handle->video_buffer, &transfer) != 0 || transfer.chunks[0].len == 0) {
+    if (SFBUF_RingGetRead(handle, handle->video_buffer, &transfer) != 0 || transfer.chunks[0].len == 0) {
         return;
     }
     delimiter = sfmpv_SearchTransferDelimiter(&transfer, delimiter_mask, &ignored_code);
@@ -1767,7 +1767,7 @@ static inline void sfmpv_GoDdelim(b_fn_12_28CC4_SfdHandle *handle, int delimiter
     } else {
         consumed = sfmpv_DelimiterOffset(&transfer, delimiter);
     }
-    fn_12_22008(handle, handle->video_buffer, consumed);
+    SFBUF_RingAddRead(handle, handle->video_buffer, consumed);
 }
 
 int fn_12_28CC4(b_fn_12_28CC4_SfdHandle *handle, s32 active_size, s32 delimiter_type, int *processed) {
@@ -1785,39 +1785,39 @@ int fn_12_28CC4(b_fn_12_28CC4_SfdHandle *handle, s32 active_size, s32 delimiter_
     if (work->decode_mode != 0xCC) {
         delimiter_type &= 0xCC;
     }
-    result = fn_12_21E40(handle, buffer, &stream);
+    result = SFBUF_RingGetSj(handle, buffer, &stream);
     if (result != 0) {
         return 0;
     }
     if ((delimiter_type & 0xC8) != 0) {
-        fn_12_2AC80(handle, 1);
+        SFMPVF_SetGopStat(handle, 1);
     }
     if (delimiter_type == 0x80) {
         SfdMpvTimeCodeSnapshot *snapshot = &timer->reserved_snapshot;
 
         buffer = handle->video_buffer;
         if (handle->video_total < 0) {
-            handle->video_total = fn_12_21F28(handle, buffer) + 4;
+            handle->video_total = SFBUF_GetRTot(handle, buffer) + 4;
         }
         if (snapshot->value < 0) {
             *snapshot = timer->maximum;
         }
     }
-    if (delimiter_type == 0x80 && fn_12_23250(handle) != 0) {
+    if (delimiter_type == 0x80 && SFCON_IsEndcodeSkip(handle) != 0) {
         if (sfmpv_Concat(handle, stream) == 0) {
             *processed = 1;
         }
-    } else if (delimiter_type == 0x80 && fn_12_231A0(handle) != 0) {
+    } else if (delimiter_type == 0x80 && SFCON_IsVideoEndcodeSkip(handle) != 0) {
         sfmpv_SkipEndcode(handle, stream);
         *processed = 1;
     } else if (sfmpv_IsTermDec(handle, active_size, delimiter_type)) {
-        fn_12_2AC98(handle);
+        SFMPVF_TermDec(handle);
     } else if (active_size <= 4) {
         handle->decode_wait = 1;
     } else if ((delimiter_type & 0x4C) != 0) {
         b_fn_12_28CC4_SfdBufferTransfer transfer;
 
-        if (fn_12_22390(handle, handle->video_buffer, &transfer) != 0) {
+        if (SFBUF_RingGetRead(handle, handle->video_buffer, &transfer) != 0) {
             chunk.data = NULL;
             chunk.len = 0;
         } else {
@@ -1850,7 +1850,7 @@ int fn_12_28CC4(b_fn_12_28CC4_SfdHandle *handle, s32 active_size, s32 delimiter_
     return result;
 }
 
-/* the 12-byte entry fn_12_2CDD0 fills */
+/* the 12-byte entry SFPTS_ReadPtsQue fills */
 
 
 
@@ -1947,7 +1947,7 @@ static inline int get_pts(fn_12_284F8_2_SfdHandle *handle, fn_12_284F8_2_MPVPict
     parameter = handle->video_parameter;
     delimiter = ((const unsigned char *)fn_12_A0D8( (u8 *)(const unsigned char *)(chunk->data), chunk->len, 4));
     if (delimiter != 0) {
-        fn_12_2CDD0( (fn_12_284F8_SfdHandle *)(fn_12_284F8_2_SfdHandle *)(handle), parameter, delimiter, &entry);
+        SFPTS_ReadPtsQue( (fn_12_284F8_SfdHandle *)(fn_12_284F8_2_SfdHandle *)(handle), parameter, delimiter, &entry);
         if (entry.unk_0 >= 0) {
             calc_pts(handle, picture, work, &entry, changed, &pts);
         }
@@ -1966,9 +1966,9 @@ static inline int is_past_maximum(fn_12_284F8_2_SfdHandle *handle, fn_12_284F8_2
         return 0;
     }
     get_timecode(picture, &timecode);
-    fn_12_2E374(&timecode, &value, &scale);
-    fn_12_2E374(&handle->timer_state.maximum.timecode, &maximum, &scale);
-    count = scale * fn_12_2D73C( (fn_12_270AC_2_MovieObject *)(fn_12_284F8_2_SfdHandle *)(handle), 0x35);
+    SFTIM_Tc2Time(&timecode, &value, &scale);
+    SFTIM_Tc2Time(&handle->timer_state.maximum.timecode, &maximum, &scale);
+    count = scale * SFSET_GetCond( (fn_12_270AC_2_MovieObject *)(fn_12_284F8_2_SfdHandle *)(handle), 0x35);
     if (value <= maximum) {
         return 1;
     }
@@ -2019,9 +2019,9 @@ static inline void set_settings(SfdPlaybackSettings *settings, fn_12_284F8_2_MPV
 }
 
 static inline void start_timecode(fn_12_284F8_2_SfdHandle *handle, fn_12_284F8_2_MPVPictureInfo *picture, int pts, int changed) {
-    int ready = fn_12_2D73C( (fn_12_270AC_2_MovieObject *)(fn_12_284F8_2_SfdHandle *)(handle), 0x34);
+    int ready = SFSET_GetCond( (fn_12_270AC_2_MovieObject *)(fn_12_284F8_2_SfdHandle *)(handle), 0x34);
     if (ready == 0 && (pts >= 0 || (changed != 0 && is_past_maximum(handle, picture)))) {
-        fn_12_2D7DC( (u8 *)(fn_12_284F8_2_SfdHandle *)(handle), 0x34, 1);
+        SFSET_SetCond( (u8 *)(fn_12_284F8_2_SfdHandle *)(handle), 0x34, 1);
         ready = 1;
     }
     if (ready == 1) {
@@ -2047,10 +2047,10 @@ static inline int set_sequence(fn_12_284F8_2_SfdHandle *handle, void *decoder, f
         return fn_12_24A88((void *)(fn_12_284F8_2_SfdHandle *)(handle), 0xFF000F16);
     }
     fn_12_AA38(decoder, (void *)(int *)(&value_a), (void *)(int *)(&value_b), (void *)(int *)(&value_c));
-    if (fn_12_2D73C( (fn_12_270AC_2_MovieObject *)(fn_12_284F8_2_SfdHandle *)(handle), 0x3C) == 0) {
+    if (SFSET_GetCond( (fn_12_270AC_2_MovieObject *)(fn_12_284F8_2_SfdHandle *)(handle), 0x3C) == 0) {
         work->unk_E4 = 0;
     } else {
-        limit = fn_12_21F38( (fn_12_284F8_SfdHandle *)(fn_12_284F8_2_SfdHandle *)(handle), 1);
+        limit = SFBUF_GetRingBufSiz( (fn_12_284F8_SfdHandle *)(fn_12_284F8_2_SfdHandle *)(handle), 1);
         if (value_c == -1) {
             value_c = value_a;
         }
@@ -2073,7 +2073,7 @@ static inline void update_current(fn_12_284F8_2_SfdHandle *handle, fn_12_284F8_2
     maximum = &timer->maximum;
     current = &timer->current;
     get_timecode(picture, &timecode);
-    fn_12_2E374(&timecode, &value, &scale);
+    SFTIM_Tc2Time(&timecode, &value, &scale);
     current->timecode = timecode;
     current->value = value - timer->initial.value;
     current->scale = scale;
@@ -2103,7 +2103,7 @@ int fn_12_284F8(fn_12_284F8_2_SfdHandle *handle, SJCK *chunk, SJ *stream, int fl
     error = fn_12_C2C8(decoder, stream);
     consumed = ((int)SJRBF_GetFlowCnt((void *)(SJ *)(stream), 0, 1)) - before;
     error = check_result(handle, error, consumed, 0xFF000F04);
-    fn_12_21E20( (fn_12_28CC4_SfdHandle *)(fn_12_284F8_2_SfdHandle *)(handle), handle->video_parameter, consumed);
+    SFBUF_AddRtotSj( (fn_12_28CC4_SfdHandle *)(fn_12_284F8_2_SfdHandle *)(handle), handle->video_parameter, consumed);
     if (error != 0) {
         return error;
     }
@@ -2125,7 +2125,7 @@ int fn_12_284F8(fn_12_284F8_2_SfdHandle *handle, SJCK *chunk, SJ *stream, int fl
     if (handle->timer_state.initial.valid == 0) {
         get_timecode(picture, &start);
         start.frame_offset = 0;
-        fn_12_2E374(&start, &start_value, &start_scale);
+        SFTIM_Tc2Time(&start, &start_value, &start_scale);
         handle->timer_state.initial.timecode = start;
         handle->timer_state.initial.value = start_value;
         handle->timer_state.initial.scale = start_scale;
@@ -2803,8 +2803,8 @@ int fn_12_27C58(fn_12_27C58_SfdHandle *handle, SfdMpvPlaybackSettings *settings)
         work->fields.view_frame_count.frame_count = decoded_count + 2;
         sfmpv_InitSavedFrames(work, frames);
         sfmpv_InitDecodedFrames(work, frames + 2, decoded_count);
-        work->fields.view_reference_frames.reference_frames[0] = fn_12_2AB68(handle);
-        work->fields.view_reference_frames.reference_frames[1] = fn_12_2AB68(handle);
+        work->fields.view_reference_frames.reference_frames[0] = SFMPVF_AllocFrm(handle);
+        work->fields.view_reference_frames.reference_frames[1] = SFMPVF_AllocFrm(handle);
     } else {
         decoded_count = frame_count < 16 ? frame_count : 16;
         work->fields.view_frame_count.frame_count = decoded_count;
@@ -2862,7 +2862,7 @@ static inline int missing(b_fn_12_27884_MovieModule *movie, int mode) {
 static inline int check_input(b_fn_12_27884_MovieModule *movie, int *input, int mode) {
     int result;
     if (mode != 3) return 0;
-    if ((int)fn_12_2D73C((u8 *)movie, 7) != 0) return 0;
+    if ((int)SFSET_GetCond((u8 *)movie, 7) != 0) return 0;
     result = fn_12_A374(input[0], input[1], I(movie, 0x914) * I(movie, 0x918));
     if (0 != result) I(movie, 0x95c)++;
     return result;
@@ -2903,10 +2903,10 @@ static inline int check_time(b_fn_12_27884_MovieModule *movie, int mode) {
     callback = *(b_fn_12_27884_MovieCallback *)(p + 0x18);
     duration = I(p, 0xb8);
     if (callback != 0) return callback(movie, mode, time, duration);
-    if (mode == 1) fn_12_2EDAC(p, time);
-    if (mode == 1 || mode == 2) time = fn_12_2ED74(p, time);
-    if (fn_12_2DAB4(movie) <= 1000 && I(data, 0x84) >= I(movie, 0xa38)) return 0;
-    fn_12_2E714(movie, &state, &value);
+    if (mode == 1) SFTIM_UpdateItime(p, time);
+    if (mode == 1 || mode == 2) time = SFTIM_GetNextItime(p, time);
+    if (SFTIM_GetSpeed(movie) <= 1000 && I(data, 0x84) >= I(movie, 0xa38)) return 0;
+    SFTIM_GetTime(movie, &state, &value);
     if (state < 0) return 0;
     time -= duration * I(movie, 0xa48) / I(movie, 0xa4c);
     if (fn_12_332DC(state, value, time, duration) != 0) return 0;
@@ -2938,8 +2938,8 @@ int fn_12_27884(b_fn_12_27884_MovieModule *arg0, int *arg1) {
     int v4;
     int v3;
     v0 = (void *)arg0->unk_1B30;
-    if ((int)fn_12_2D73C((u8 *)arg0, 47) == 1) return 1;
-    if ((int)fn_12_2D73C((u8 *)arg0, 39) == 1) return 0;
+    if ((int)SFSET_GetCond((u8 *)arg0, 47) == 1) return 1;
+    if ((int)SFSET_GetCond((u8 *)arg0, 39) == 1) return 0;
     if (U(v0, 0x130) != 0) return 0;
     v3 = I(v0, 0xa4);
     if (ready(arg0)) v4 = 1;
@@ -3077,7 +3077,7 @@ static inline void sfmpv_SetVofst(b_fn_12_27478_SfdHandle *handle) {
         if (mode == 0 && handle->conditions_primary_4 != 0) {
             timecode.frame_offset = 0;
         }
-        fn_12_2E374(&timecode, &value, &scale);
+        SFTIM_Tc2Time(&timecode, &value, &scale);
         output_start->timecode = timecode;
         output_start->value = value - initial->value;
         output_start->scale = scale;
@@ -3157,13 +3157,13 @@ int fn_12_27478(b_fn_12_27478_SfdHandle *handle, b_fn_12_27478_SJ *stream) {
     handle->error_field_0C += buffers.decoded_dct_count;
     handle->error_field_10 += buffers.skipped_dct_count;
     error = sfmpv_ChkDecRet(handle, result, consumed, 0xFF000F06);
-    fn_12_21E20(handle, handle->video_parameter, consumed);
+    SFBUF_AddRtotSj(handle, handle->video_parameter, consumed);
     if (error != 0) {
-        fn_12_2AB54(frame);
+        SFMPVF_FreeFrm(frame);
         return error;
     }
     if (consumed > 0) {
-        fn_12_2AC80(handle, 0);
+        SFMPVF_SetGopStat(handle, 0);
         sfmpv_SetFrmTime(handle, frame);
         frame->picture_order = work->field_088;
         frame->field_40 = buffers.decoded_dct_count;
@@ -3176,16 +3176,16 @@ int fn_12_27478(b_fn_12_27478_SfdHandle *handle, b_fn_12_27478_SJ *stream) {
         if (work->pending_frame == 0) {
             if (handle->video_output_format == 3 &&
                 (picture->picture_type == 1 || picture->picture_type == 2)) {
-                fn_12_2AB2C(frame);
+                SFMPVF_RefStbyFrm(frame);
             } else {
-                fn_12_2AB40(frame);
+                SFMPVF_StbyFrm(frame);
             }
             fn_12_CCB0(decoder, &handle->runtime_field_08, &handle->runtime_field_0C);
-            fn_12_2BA6C(handle, 1, picture->picture_type);
+            SFPLY_AddDecPic(handle, 1, picture->picture_type);
             work->field_084 = 0;
         }
     } else if (work->pending_frame == 0) {
-        fn_12_2AB54(frame);
+        SFMPVF_FreeFrm(frame);
     }
     return 0;
 }
@@ -3265,7 +3265,7 @@ s32 fn_12_27224(MpvDecodeHandle *handle, MpvFramePicture *picture, MpvDecodeTarg
     if (pool->fixed != NULL) {
         *frame = pool->fixed;
     } else {
-        *frame = fn_12_2AB68(handle);
+        *frame = SFMPVF_AllocFrm(handle);
         if (*frame == NULL) {
             handle->no_frame = 1;
             return -1;
@@ -3275,7 +3275,7 @@ s32 fn_12_27224(MpvDecodeHandle *handle, MpvFramePicture *picture, MpvDecodeTarg
     if (handle->output_format == 3) {
         if (picture->picture_type == 1 || picture->picture_type == 2) {
             if (pool->fixed == NULL) {
-                fn_12_2AAD4(pool->forward);
+                SFMPVF_EndRefFrm(pool->forward);
                 pool->forward = pool->backward;
                 pool->backward = *frame;
             }
@@ -3333,7 +3333,7 @@ int fn_12_270AC(b_fn_12_270AC_MovieObject *movie) {
     void *movie_slot;
     int result;
 
-    if (fn_12_2D73C(movie, 5) == 0) {
+    if (SFSET_GetCond(movie, 5) == 0) {
         return 0;
     }
 
@@ -3354,8 +3354,8 @@ int fn_12_270AC(b_fn_12_270AC_MovieObject *movie) {
         return fn_12_24A88(movie, (int)0xff000f0b);
     }
 
-    fn_12_CAE4(movie_slot, 1, fn_12_2D73C(movie, 0));
-    fn_12_CAE4(movie_slot, 2, fn_12_2D73C(movie, 1));
+    fn_12_CAE4(movie_slot, 1, SFSET_GetCond(movie, 0));
+    fn_12_CAE4(movie_slot, 2, SFSET_GetCond(movie, 1));
     fn_12_CAE4(movie_slot, 3, 0);
     fn_12_CAE4(movie_slot, 4, 0);
     fn_12_CAE4(movie_slot, 5, 0);
@@ -3667,12 +3667,12 @@ int fn_12_26B18(fn_12_26B18_MovieObject *movie, fn_12_26B18_MovieData **out) {
     int local;
     fn_12_26B18_MovieData *data;
 
-    if (fn_12_2ABF0(movie) == -1) {
+    if (SFMPVF_GetNumFrm(movie) == -1) {
         *out = 0;
         return 0;
     }
 
-    data = fn_12_2A9DC(movie, &local);
+    data = SFMPVF_HoldFrm(movie, &local);
     if (data == 0) {
         *out = 0;
         return 0;
@@ -3743,14 +3743,14 @@ int fn_12_2692C(void *arg0, void *arg1) {
         result = fn_12_24A88((void *)(fn_12_267C0_2_MovieObject *)(arg0), 0xff000f0f);
     } else {
         *(int *)entry = 0;
-        fn_12_2AB00(*(void **)((u8 *)context + 0x70));
+        SFMPVF_EndDrawFrm(*(void **)((u8 *)context + 0x70));
         result = 0;
     }
     fn_12_24950(local);
     return result;
 }
 
-/* --- rel/movie_module/fn_12_267C0.c --- */
+/* --- rel/movie_module/SFMPV_Seek.c --- */
 
 /* Decodes the sequence header that the seek work keeps. */
 static inline int sfmpv_SeekVhdr(fn_12_267C0_2_MovieObject *self, int *restored) {
@@ -3786,8 +3786,7 @@ static inline int sfmpv_SeekVhdr(fn_12_267C0_2_MovieObject *self, int *restored)
     return 0;
 }
 
-/* SFMPV_Seek */
-int fn_12_267C0(fn_12_267C0_2_MovieObject *self) {
+int SFMPV_Seek(fn_12_267C0_2_MovieObject *self) {
     int restored = 0;
     fn_12_267C0_2_MovieState *state = self->state;
     int result;
@@ -3797,7 +3796,7 @@ int fn_12_267C0(fn_12_267C0_2_MovieObject *self) {
         return result;
     }
     state->field_0074 = 2;
-    if (restored == 0 || fn_12_2D73C((fn_12_270AC_2_MovieObject *)self, 0x30) == 0) {
+    if (restored == 0 || SFSET_GetCond((fn_12_270AC_2_MovieObject *)self, 0x30) == 0) {
         state->field_0078 = 0xc0;
     } else {
         state->field_0078 = 0xc8;
@@ -3819,7 +3818,7 @@ void (*const lbl_12_rodata_BD8[14])(void) = {
     (void (*)(void))fn_12_26BB4,
     (void (*)(void))fn_12_26B18,
     (void (*)(void))fn_12_2692C,
-    (void (*)(void))fn_12_267C0
+    (void (*)(void))SFMPV_Seek
 };
 
 const s32 lbl_12_rodata_C10[9] = {

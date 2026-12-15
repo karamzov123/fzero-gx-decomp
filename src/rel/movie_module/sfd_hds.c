@@ -18,7 +18,7 @@ typedef struct SfdHandle {
     SfdSeekWork *seek_work;
 } SfdHandle;
 
-s32 fn_12_24E94(SfdHandle *handle);
+s32 SFMPS_GetConcatCnt(SfdHandle *handle);
 void *fn_12_57F0(void *destination, const void *source, u32 size);
 
 u8 lbl_12_bss_7A50[0x208];
@@ -288,7 +288,7 @@ static inline SfdHeaderState *sfhds_GetSeekHeader(SfdHandle *handle) {
     if (handle->seek_work == 0) {
         return 0;
     }
-    if (fn_12_24E94(handle) > 0) {
+    if (SFMPS_GetConcatCnt(handle) > 0) {
         return 0;
     }
     return &handle->seek_work->header_state;

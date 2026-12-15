@@ -61,7 +61,7 @@ void fn_12_EFA4(void);
 void fn_12_ED30(void);
 void mpvvlc2_InitDcSizY(void);
 void mpvvlc2_InitDcSizC(void);
-void fn_12_E0F4(void);
+void mpvvlc_InitIntRunLevel(void);
 static inline void mpvvlc_EmitDc(signed char **output, long count, signed char value) {
     int i;
     for (i = 0; i < count; i++) {
@@ -213,7 +213,7 @@ void fn_12_10F3C(u8 *vlc) {
     fn_12_ED30();
     mpvvlc2_InitDcSizY();
     mpvvlc2_InitDcSizC();
-    fn_12_E0F4();
+    mpvvlc_InitIntRunLevel();
 
     lbl_12_bss_6944 = lbl_12_bss_66F0;
     lbl_12_bss_6940 = lbl_12_bss_6670;
@@ -984,8 +984,7 @@ void mpvvlc2_InitDcSizC(void) {
 /* --- rel/movie_module/mpvvlc2_InitDcSizY.c --- */
 #define RL(len, run, level) (((len) << 16) | ((run) << 8) | (level))
 
-/* mpvvlc_InitIntRunLevel */
-void fn_12_E0F4(void) {
+void mpvvlc_InitIntRunLevel(void) {
     u32 *p;
     s32 i;
 

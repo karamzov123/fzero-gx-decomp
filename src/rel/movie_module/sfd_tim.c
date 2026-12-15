@@ -15,23 +15,23 @@ typedef struct SfdFrameTime {
 extern unsigned int UTY_MulDiv(int multiplicand, int multiplier, int divisor);
 extern int fn_12_332DC(int lhs_value, int lhs_scale, int rhs_value, int rhs_scale); /* UTY_CmpTime */
 
-void fn_12_2E0B0(int rate, SfdTimeCode *timecode, int *value, int *scale);
-void fn_12_2E128(int rate, SfdTimeCode *timecode, int *value, int *scale);
-void fn_12_2E1A0(int rate, SfdTimeCode *timecode, int *value, int *scale);
-void fn_12_2E218(int rate, SfdTimeCode *timecode, int *value, int *scale);
-void fn_12_2E284(int rate, SfdTimeCode *timecode, int *value, int *scale);
-void fn_12_2E2DC(int rate, SfdTimeCode *timecode, int *value, int *scale);
-void fn_12_2E334(int rate, SfdTimeCode *timecode, int *value, int *scale);
-int fn_12_2E42C(int lhs_value, int lhs_scale, int rhs_value, int rhs_scale);
-int fn_12_2E44C(SfdHandle *handle, int *value, int *scale);
-int fn_12_2E490(SfdHandle *handle, int *value, int *scale);
-int fn_12_2E5E4(SfdHandle *handle, int *value, int *scale);
-int fn_12_2E63C(SfdHandle *handle, int *value, int *scale);
-int fn_12_2E6AC(SfdHandle *handle, int *value, int *scale);
-int fn_12_2E714(SfdHandle *handle, int *value, int *scale);
-int fn_12_2E7C8(SfdHandle *handle, int *value, int *scale);
-int fn_12_2DEB0(SfdHandle *handle, int value, int scale);
-void fn_12_2DBD4(SfdHandle *handle, int value, int scale, int *ready, int adjustment);
+void sftim_Tc2Time59D(int rate, SfdTimeCode *timecode, int *value, int *scale);
+void sftim_Tc2Time29D(int rate, SfdTimeCode *timecode, int *value, int *scale);
+void sftim_Tc2Time23D(int rate, SfdTimeCode *timecode, int *value, int *scale);
+void sftim_Tc2Time59N(int rate, SfdTimeCode *timecode, int *value, int *scale);
+void sftim_Tc2Time29N(int rate, SfdTimeCode *timecode, int *value, int *scale);
+void sftim_Tc2Time23N(int rate, SfdTimeCode *timecode, int *value, int *scale);
+void sftim_Tc2TimeN(int rate, SfdTimeCode *timecode, int *value, int *scale);
+int SFD_CmpTime(int lhs_value, int lhs_scale, int rhs_value, int rhs_scale);
+int SFTIM_ChkRegularTime(SfdHandle *handle, int *value, int *scale);
+int sftim_GetTimeExtClock(SfdHandle *handle, int *value, int *scale);
+int sftim_GetTimeUfrm(SfdHandle *handle, int *value, int *scale);
+int sftim_GetTimeVsync(SfdHandle *handle, int *value, int *scale);
+int sftim_GetTimeNone(SfdHandle *handle, int *value, int *scale);
+int SFTIM_GetTime(SfdHandle *handle, int *value, int *scale);
+int SFTIM_GetTimeSub(SfdHandle *handle, int *value, int *scale);
+int SFTIM_IsGetFrmTimeTunit(SfdHandle *handle, int value, int scale);
+void sftim_IsGetFrmTime(SfdHandle *handle, int value, int scale, int *ready, int adjustment);
 void fn_12_2EE48(SfdTimeUnit *unit, int value);
 
 const int lbl_12_rodata_E10[9] = { /* SFTIM_prate */
@@ -39,14 +39,14 @@ const int lbl_12_rodata_E10[9] = { /* SFTIM_prate */
 };
 const SfdTimeCodeFn lbl_12_rodata_E34[9][2] = { /* sftim_tc2time */
     {0, 0},
-    {fn_12_2E2DC, fn_12_2E1A0},
-    {fn_12_2E334, fn_12_2E334},
-    {fn_12_2E334, fn_12_2E334},
-    {fn_12_2E284, fn_12_2E128},
-    {fn_12_2E334, fn_12_2E334},
-    {fn_12_2E334, fn_12_2E334},
-    {fn_12_2E218, fn_12_2E0B0},
-    {fn_12_2E334, fn_12_2E334}
+    {sftim_Tc2Time23N, sftim_Tc2Time23D},
+    {sftim_Tc2TimeN, sftim_Tc2TimeN},
+    {sftim_Tc2TimeN, sftim_Tc2TimeN},
+    {sftim_Tc2Time29N, sftim_Tc2Time29D},
+    {sftim_Tc2TimeN, sftim_Tc2TimeN},
+    {sftim_Tc2TimeN, sftim_Tc2TimeN},
+    {sftim_Tc2Time59N, sftim_Tc2Time59D},
+    {sftim_Tc2TimeN, sftim_Tc2TimeN}
 };
 
 int lbl_12_bss_1B73C; /* sftim_as_pts */
@@ -54,27 +54,24 @@ int lbl_12_bss_1B738; /* sftim_a_sample */
 int lbl_12_bss_1B734; /* sftim_v_time */
 int lbl_12_bss_1B730; /* sftim_v_sample */
 
-/* SFTIM_Init */
-void fn_12_2F1A0(SfdTimerLibraryWork *work, int source) {
+void SFTIM_Init(SfdTimerLibraryWork *work, int source) {
     work->vsync_count = 0;
     work->field_04 = 0;
     work->source = source;
 }
 
-/* SFTIM_Finish */
-void fn_12_2F19C(SfdTimerLibraryWork *work) {
+void SFTIM_Finish(SfdTimerLibraryWork *work) {
 }
 
-/* SFTIM_InitHn */
-void fn_12_2EE7C(SfdHandle *handle, SfdTimerState *state) {
+void SFTIM_InitHn(SfdHandle *handle, SfdTimerState *state) {
     long i;
 
-    handle->timer_state.time_sources[0] = fn_12_2E6AC;
-    handle->timer_state.time_sources[1] = fn_12_2E63C;
+    handle->timer_state.time_sources[0] = sftim_GetTimeNone;
+    handle->timer_state.time_sources[1] = sftim_GetTimeVsync;
     handle->timer_state.time_sources[2] = 0;
-    handle->timer_state.time_sources[3] = fn_12_2E5E4;
+    handle->timer_state.time_sources[3] = sftim_GetTimeUfrm;
     handle->timer_state.time_sources[4] = 0;
-    handle->timer_state.time_sources[5] = fn_12_2E490;
+    handle->timer_state.time_sources[5] = sftim_GetTimeExtClock;
     state->is_skip = 0;
     fn_12_2EE48(&state->unit_094, 0);
     fn_12_2EE48(&state->unit_01C, 0x7FFFFFFF);
@@ -141,8 +138,7 @@ void fn_12_2EE48(SfdTimeUnit *unit, int value) {
     unit->scale = 1;
 }
 
-/* SFTIM_UpdateItime */
-void fn_12_2EDAC(SfdTimerState *state, int time) {
+void SFTIM_UpdateItime(SfdTimerState *state, int time) {
     int delta;
     int estimate;
     int step;
@@ -175,8 +171,7 @@ void fn_12_2EDAC(SfdTimerState *state, int time) {
     state->interval_estimate = delta;
 }
 
-/* SFTIM_GetNextItime */
-int fn_12_2ED74(SfdTimerState *state, int time) {
+int SFTIM_GetNextItime(SfdTimerState *state, int time) {
     int last = state->interval_last;
     int minimum = last + state->interval_estimate;
     int maximum = last + state->interval_max;
@@ -221,9 +216,9 @@ static int sftim_CallTimeFn(SfdHandle *handle, int *value, int *scale) {
     int result;
 
     fn_12_24970(&token);
-    get_time = handle->timer_state.time_sources[fn_12_2D73C(handle, 15)];
+    get_time = handle->timer_state.time_sources[SFSET_GetCond(handle, 15)];
     if (get_time == 0) {
-        get_time = fn_12_2E6AC;
+        get_time = sftim_GetTimeNone;
     }
     result = get_time(handle, value, scale);
     fn_12_24950(&token);
@@ -240,10 +235,10 @@ static void sftim_VbInHn(SfdHandle *handle) {
     if (sftim_IsFrameClockOn(handle) != 0) {
         handle->timer_state.frame_clock += handle->timer_state.speed;
     }
-    if (fn_12_2D73C(handle, 0x47) == 1) {
+    if (SFSET_GetCond(handle, 0x47) == 1) {
         sftim_CallTimeFn(handle, &value, &scale);
         if (handle->timer_state.current_time_value != value || handle->timer_state.current_time_scale != scale) {
-            if (fn_12_2D73C(handle, 0x47) == 1) {
+            if (SFSET_GetCond(handle, 0x47) == 1) {
                 handle->timer_state.previous_clock_sample = handle->timer_state.video_clock_sample;
             } else {
                 handle->timer_state.previous_clock_sample = handle->timer_state.current_clock_sample;
@@ -255,8 +250,7 @@ static void sftim_VbInHn(SfdHandle *handle) {
     }
 }
 
-/* SFTIM_VbIn */
-void fn_12_2EBAC(void) {
+void SFTIM_VbIn(void) {
     SfdHandle **handles = lbl_12_bss_7C64.handles;
     int i;
     SfdHandle *handle;
@@ -277,15 +271,15 @@ static int sftim_CheckStagnant(SfdHandle *handle) {
     int elapsed;
     int scale;
 
-    if (fn_12_2D73C(handle, 6) == 0) {
+    if (SFSET_GetCond(handle, 6) == 0) {
         return 0;
     }
-    threshold = fn_12_2D73C(handle, 0x33);
+    threshold = SFSET_GetCond(handle, 0x33);
     if (threshold == 0) {
         return 0;
     }
     library = &lbl_12_bss_7C64.timer_work;
-    if (fn_12_2D73C(handle, 0x47) == 1) {
+    if (SFSET_GetCond(handle, 0x47) == 1) {
         elapsed = timer->video_clock_sample - timer->previous_clock_sample;
         scale = library->source;
     } else {
@@ -298,8 +292,7 @@ static int sftim_CheckStagnant(SfdHandle *handle) {
     return 0;
 }
 
-/* SFTIM_IsStagnant */
-int fn_12_2EAC4(SfdHandle *handle) {
+int SFTIM_IsStagnant(SfdHandle *handle) {
     if (sftim_CheckStagnant(handle) != 0) {
         fn_12_24A88(handle, 0xFF000222);
         return 1;
@@ -307,8 +300,7 @@ int fn_12_2EAC4(SfdHandle *handle) {
     return 0;
 }
 
-/* SFTIM_GetAudioStartSample */
-int fn_12_2EA6C(SfdTimerState *state, int sample_rate) {
+int SFTIM_GetAudioStartSample(SfdTimerState *state, int sample_rate) {
     int sample;
 
     if (state->audio_start_pts < 0) {
@@ -320,8 +312,7 @@ int fn_12_2EA6C(SfdTimerState *state, int sample_rate) {
     return sample;
 }
 
-/* SFTIM_GetVideoStartSample */
-int fn_12_2E9F0(SfdTimerState *state, int sample_rate, int *active) {
+int SFTIM_GetVideoStartSample(SfdTimerState *state, int sample_rate, int *active) {
     int value;
     int scale;
     int sample;
@@ -342,27 +333,24 @@ int fn_12_2E9F0(SfdTimerState *state, int sample_rate, int *active) {
     return sample;
 }
 
-/* SFTIM_SetStartTime */
-void fn_12_2E9E4(SfdTimerState *state, int value, int scale) {
+void SFTIM_SetStartTime(SfdTimerState *state, int value, int scale) {
     state->start_time_value = value;
     state->start_time_scale = scale;
 }
 
-/* SFD_GetTime */
-int fn_12_2E8C8(SfdHandle *handle, int *value, int *scale) {
+int SFD_GetTime(SfdHandle *handle, int *value, int *scale) {
     if (fn_12_24990(handle) != 0) {
         return fn_12_24A88(0, 0xFF000121);
     }
-    return fn_12_2E7C8(handle, value, scale);
+    return SFTIM_GetTimeSub(handle, value, scale);
 }
 
-/* SFTIM_GetTimeSub */
-int fn_12_2E7C8(SfdHandle *handle, int *value, int *scale) {
+int SFTIM_GetTimeSub(SfdHandle *handle, int *value, int *scale) {
     SfdTimerState *timer = &handle->timer_state;
     SfdTimeUnit *elapsed = &timer->elapsed_time;
     int result;
 
-    result = fn_12_2E714(handle, value, scale);
+    result = SFTIM_GetTime(handle, value, scale);
     if (*scale == 1) {
         return result;
     }
@@ -374,8 +362,7 @@ int fn_12_2E7C8(SfdHandle *handle, int *value, int *scale) {
     return result;
 }
 
-/* SFTIM_GetTime */
-int fn_12_2E714(SfdHandle *handle, int *value, int *scale) {
+int SFTIM_GetTime(SfdHandle *handle, int *value, int *scale) {
     if (handle->timer_state.current_time_value == -5) {
         return sftim_CallTimeFn(handle, value, scale);
     }
@@ -384,9 +371,8 @@ int fn_12_2E714(SfdHandle *handle, int *value, int *scale) {
     return 0;
 }
 
-/* sftim_GetTimeNone */
-int fn_12_2E6AC(SfdHandle *handle, int *value, int *scale) {
-    if (fn_12_2E44C(handle, value, scale) == 0) {
+int sftim_GetTimeNone(SfdHandle *handle, int *value, int *scale) {
+    if (SFTIM_ChkRegularTime(handle, value, scale) == 0) {
         return 0;
     }
     *value = -2;
@@ -394,9 +380,8 @@ int fn_12_2E6AC(SfdHandle *handle, int *value, int *scale) {
     return 0;
 }
 
-/* sftim_GetTimeVsync */
-int fn_12_2E63C(SfdHandle *handle, int *value, int *scale) {
-    if (fn_12_2E44C(handle, value, scale) == 0) {
+int sftim_GetTimeVsync(SfdHandle *handle, int *value, int *scale) {
+    if (SFTIM_ChkRegularTime(handle, value, scale) == 0) {
         return 0;
     }
     *value = handle->timer_state.video_clock_sample;
@@ -404,21 +389,19 @@ int fn_12_2E63C(SfdHandle *handle, int *value, int *scale) {
     return 0;
 }
 
-/* sftim_GetTimeUfrm */
-int fn_12_2E5E4(SfdHandle *handle, int *value, int *scale) {
-    if (fn_12_2E44C(handle, value, scale) == 0) {
+int sftim_GetTimeUfrm(SfdHandle *handle, int *value, int *scale) {
+    if (SFTIM_ChkRegularTime(handle, value, scale) == 0) {
         return 0;
     }
     return 0;
 }
 
-/* sftim_GetTimeExtClock */
-int fn_12_2E490(SfdHandle *handle, int *value, int *scale) {
+int sftim_GetTimeExtClock(SfdHandle *handle, int *value, int *scale) {
     int sample;
     int sample_scale;
     int result;
 
-    if (fn_12_2E44C(handle, value, scale) == 0) {
+    if (SFTIM_ChkRegularTime(handle, value, scale) == 0) {
         return 0;
     }
     if (handle->timer_state.external_clock == 0) {
@@ -439,8 +422,7 @@ int fn_12_2E490(SfdHandle *handle, int *value, int *scale) {
     return result;
 }
 
-/* SFTIM_ChkRegularTime */
-int fn_12_2E44C(SfdHandle *handle, int *value, int *scale) {
+int SFTIM_ChkRegularTime(SfdHandle *handle, int *value, int *scale) {
     int state = handle->playback_state;
 
     if (state != 4 && state != -4 && state != 6 && state != -6) {
@@ -451,18 +433,15 @@ int fn_12_2E44C(SfdHandle *handle, int *value, int *scale) {
     return 1;
 }
 
-/* SFD_CmpTime */
-int fn_12_2E42C(int lhs_value, int lhs_scale, int rhs_value, int rhs_scale) {
+int SFD_CmpTime(int lhs_value, int lhs_scale, int rhs_value, int rhs_scale) {
     return fn_12_332DC(lhs_value, lhs_scale, rhs_value, rhs_scale);
 }
 
-/* SFTIM_SetTimeFn */
-void fn_12_2E41C(SfdHandle *handle, SfdTimeSourceFn callback, int index) {
+void SFTIM_SetTimeFn(SfdHandle *handle, SfdTimeSourceFn callback, int index) {
     handle->timer_state.time_sources[index] = callback;
 }
 
-/* SFTIM_Tc2Time */
-void fn_12_2E374(SfdTimeCode *timecode, int *value, int *scale) {
+void SFTIM_Tc2Time(SfdTimeCode *timecode, int *value, int *scale) {
     int code = timecode->frame_rate_code;
     int rate = lbl_12_rodata_E10[code];
     SfdTimeCodeFn convert = lbl_12_rodata_E34[code][timecode->drop_frame];
@@ -476,8 +455,7 @@ void fn_12_2E374(SfdTimeCode *timecode, int *value, int *scale) {
     convert(rate, timecode, value, scale);
 }
 
-/* sftim_Tc2TimeN */
-void fn_12_2E334(int rate, SfdTimeCode *timecode, int *value, int *scale) {
+void sftim_Tc2TimeN(int rate, SfdTimeCode *timecode, int *value, int *scale) {
     int frames = (timecode->frames + timecode->frame_offset) * 1000;
     int seconds = timecode->minutes * 60 + timecode->hours * 3600 + timecode->seconds;
 
@@ -485,8 +463,7 @@ void fn_12_2E334(int rate, SfdTimeCode *timecode, int *value, int *scale) {
     *scale = rate;
 }
 
-/* sftim_Tc2Time23N */
-void fn_12_2E2DC(int rate, SfdTimeCode *timecode, int *value, int *scale) {
+void sftim_Tc2Time23N(int rate, SfdTimeCode *timecode, int *value, int *scale) {
     int minutes = timecode->minutes * 1440000;
     int hours = timecode->hours * 86400000;
     int seconds = timecode->seconds * 24000;
@@ -497,8 +474,7 @@ void fn_12_2E2DC(int rate, SfdTimeCode *timecode, int *value, int *scale) {
     *scale = rate;
 }
 
-/* sftim_Tc2Time29N */
-void fn_12_2E284(int rate, SfdTimeCode *timecode, int *value, int *scale) {
+void sftim_Tc2Time29N(int rate, SfdTimeCode *timecode, int *value, int *scale) {
     int minutes = timecode->minutes * 1800000;
     int hours = timecode->hours * 108000000;
     int seconds = timecode->seconds * 30000;
@@ -509,8 +485,7 @@ void fn_12_2E284(int rate, SfdTimeCode *timecode, int *value, int *scale) {
     *scale = rate;
 }
 
-/* sftim_Tc2Time59N */
-void fn_12_2E218(int rate, SfdTimeCode *timecode, int *value, int *scale) {
+void sftim_Tc2Time59N(int rate, SfdTimeCode *timecode, int *value, int *scale) {
     int minutes = timecode->minutes * 3600000;
     int hours = timecode->hours * 216000000;
     int seconds = timecode->seconds * 60000;
@@ -521,22 +496,19 @@ void fn_12_2E218(int rate, SfdTimeCode *timecode, int *value, int *scale) {
     *scale = rate;
 }
 
-/* sftim_Tc2Time23D */
-void fn_12_2E1A0(int rate, SfdTimeCode *timecode, int *value, int *scale) {
+void sftim_Tc2Time23D(int rate, SfdTimeCode *timecode, int *value, int *scale) {
     *value = (timecode->hours * 86292 + timecode->minutes * 1438 + timecode->minutes / 10 * 2 +
               timecode->seconds * 24 + (timecode->frames + timecode->frame_offset)) * 1000;
     *scale = rate;
 }
 
-/* sftim_Tc2Time29D */
-void fn_12_2E128(int rate, SfdTimeCode *timecode, int *value, int *scale) {
+void sftim_Tc2Time29D(int rate, SfdTimeCode *timecode, int *value, int *scale) {
     *value = (timecode->hours * 107892 + timecode->minutes * 1798 + timecode->minutes / 10 * 2 +
               timecode->seconds * 30 + (timecode->frames + timecode->frame_offset)) * 1000;
     *scale = rate;
 }
 
-/* sftim_Tc2Time59D */
-void fn_12_2E0B0(int rate, SfdTimeCode *timecode, int *value, int *scale) {
+void sftim_Tc2Time59D(int rate, SfdTimeCode *timecode, int *value, int *scale) {
     *value = (timecode->hours * 215892 + timecode->minutes * 3598 + timecode->minutes / 10 * 2 +
               timecode->seconds * 60 + (timecode->frames + timecode->frame_offset)) * 1000;
     *scale = rate;
@@ -544,8 +516,7 @@ void fn_12_2E0B0(int rate, SfdTimeCode *timecode, int *value, int *scale) {
 
 void SFTIM_GetTimeOneFrmVideo(SfdHandle *handle, int *value, int *scale);
 
-/* SFTIM_Pause */
-void fn_12_2DFF0(SfdHandle *handle, int state) {
+void SFTIM_Pause(SfdHandle *handle, int state) {
     int value;
     int scale;
     int increment;
@@ -577,8 +548,7 @@ void SFTIM_GetTimeOneFrmVideo(SfdHandle *handle, int *value, int *scale) {
     }
 }
 
-/* SFD_GetFps */
-int fn_12_2DF28(SfdHandle *handle, int *frame_rate) {
+int SFD_GetFps(SfdHandle *handle, int *frame_rate) {
     int code;
 
     *frame_rate = -1;
@@ -593,25 +563,23 @@ int fn_12_2DF28(SfdHandle *handle, int *frame_rate) {
     return 0;
 }
 
-/* SFTIM_IsGetFrmTime */
-int fn_12_2DEF0(SfdHandle *handle, const SfdFrameTime *frame_time) {
+int SFTIM_IsGetFrmTime(SfdHandle *handle, const SfdFrameTime *frame_time) {
     if (frame_time == 0) {
         return 0;
     }
-    return fn_12_2DEB0(handle, frame_time->value, frame_time->scale);
+    return SFTIM_IsGetFrmTimeTunit(handle, frame_time->value, frame_time->scale);
 }
 
 /* WARNING: compiler-diff device, not original code: retail calls this function; without the pragma
- * -inline auto expands it in fn_12_2DEF0. */
+ * -inline auto expands it in SFTIM_IsGetFrmTime. */
 #pragma dont_inline on
-/* SFTIM_IsGetFrmTimeTunit */
-int fn_12_2DEB0(SfdHandle *handle, int value, int scale) {
+int SFTIM_IsGetFrmTimeTunit(SfdHandle *handle, int value, int scale) {
     int ready;
 
     if (handle->conditions_primary[14] != 0) {
         return 1;
     }
-    fn_12_2DBD4(handle, value, scale, &ready, handle->conditions_primary[44]);
+    sftim_IsGetFrmTime(handle, value, scale, &ready, handle->conditions_primary[44]);
     return ready;
 }
 
@@ -634,11 +602,10 @@ static inline SfdTimeSourceFn sftim_ReadTimeFn(SfdTimeSourceFn *sources, int ind
 }
 
 /* WARNING: compiler-diff device, not original code: with opt_common_subs on, and without the one-field
- * carrier callback and the expanded fn_12_2E714, the library pointer is in r27 and not in r31 (45 words).
- * A plain call of fn_12_2E714 with neither gives retail's instructions with only the registers different. */
+ * carrier callback and the expanded SFTIM_GetTime, the library pointer is in r27 and not in r31 (45 words).
+ * A plain call of SFTIM_GetTime with neither gives retail's instructions with only the registers different. */
 #pragma opt_common_subs off
-/* sftim_IsGetFrmTime */
-void fn_12_2DBD4(SfdHandle *handle, int value, int scale, int *ready, int adjustment) {
+void sftim_IsGetFrmTime(SfdHandle *handle, int value, int scale, int *ready, int adjustment) {
     SfdTimerLibraryWork *library;
     int clock_value;
     int clock_scale;
@@ -654,9 +621,9 @@ void fn_12_2DBD4(SfdHandle *handle, int value, int scale, int *ready, int adjust
     library = &lbl_12_bss_7C64.timer_work;
     if (handle->timer_state.current_time_value == -5) {
         fn_12_24970(&token);
-        callback.value = sftim_ReadTimeFn(handle->timer_state.time_sources, fn_12_2D73C(handle, 15));
+        callback.value = sftim_ReadTimeFn(handle->timer_state.time_sources, SFSET_GetCond(handle, 15));
         if (callback.value == 0) {
-            callback.value = fn_12_2E6AC;
+            callback.value = sftim_GetTimeNone;
         }
         callback.value(handle, &clock_value, &clock_scale);
         fn_12_24950(&token);
@@ -716,8 +683,7 @@ static float sftim_ToFloat(int value) {
     return (float)value;
 }
 
-/* SFTIM_IsVideoTerm */
-int fn_12_2DABC(SfdHandle *handle) {
+int SFTIM_IsVideoTerm(SfdHandle *handle) {
     int end_value = handle->timer_state.video_end_value;
     int end_scale = handle->timer_state.video_end_scale;
     int value;
@@ -729,7 +695,7 @@ int fn_12_2DABC(SfdHandle *handle) {
     if (end_value == -5) {
         return 0;
     }
-    fn_12_2E714(handle, &value, &scale);
+    SFTIM_GetTime(handle, &value, &scale);
     end_value += (end_scale * 2000) / 59940;
     if (fn_12_332DC(end_value, end_scale, value, scale) != 0) {
         return 1;
@@ -737,7 +703,6 @@ int fn_12_2DABC(SfdHandle *handle) {
     return 0;
 }
 
-/* SFTIM_GetSpeed */
-int fn_12_2DAB4(SfdHandle *handle) {
+int SFTIM_GetSpeed(SfdHandle *handle) {
     return handle->timer_state.speed;
 }

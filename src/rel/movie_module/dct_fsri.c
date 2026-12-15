@@ -13,8 +13,8 @@ typedef struct DctFsriParams {
 
 void *memset(void *dst, int value, u32 size);
 const char *fn_12_4E14(void);
-void fn_12_4D14(void);
-void fn_12_4CEC(const double *input, double *output);
+void DCT_AcInit(void);
+void DCT_AcIdctDouble(const double *input, double *output);
 
 const double lbl_12_rodata_610[8] = {
     0.35355339059327379, 0.49039264020161522, 0.46193976625564337, 0.41573480615127262,
@@ -210,7 +210,7 @@ void DCT_FsriInitSparseTbl(void) {
     int coefficient;
 
     memset(lbl_12_bss_DB0, 0, sizeof(lbl_12_bss_DB0));
-    fn_12_4D14();
+    DCT_AcInit();
     for (coefficient = 0; coefficient < 64; coefficient++) {
         int index;
         for (index = 0; index < 64; index++) {
@@ -220,7 +220,7 @@ void DCT_FsriInitSparseTbl(void) {
                 source[index] = 0.0;
             }
         }
-        fn_12_4CEC(source, destination);
+        DCT_AcIdctDouble(source, destination);
         for (index = 0; index < 64; index++) {
             dctFsriStoreSparseCoefficient(coefficient, index, &destination[index]);
         }

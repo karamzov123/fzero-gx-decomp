@@ -1145,8 +1145,7 @@ static inline int mpvhdec_SeekPictureData(C2C8_MPVContext_u0 *context, C2C8_SJ_u
     return error;
 }
 
-/* MPVHDEC_DecPicture */
-int fn_12_AE70(fn_12_AE70_MPVContext *context, C2C8_SJ_u0 *stream) {
+int MPVHDEC_DecPicture(fn_12_AE70_MPVContext *context, C2C8_SJ_u0 *stream) {
     int error;
 
     context->fields.view_field_1324.field_1324 =

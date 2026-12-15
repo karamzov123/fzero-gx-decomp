@@ -748,8 +748,8 @@ void fn_12_1258C(void) {
 }
 /* fzgx:end fn_12_1258C */
 
-/* fzgx:begin fn_12_12590 */
-/* --- rel/movie_module/fn_12_12590.c --- */
+/* fzgx:begin MPVUMC_InitOutRfb */
+/* --- rel/movie_module/MPVUMC_InitOutRfb.c --- */
 typedef struct {
     u8 pad_00[0x1d0];
     s32 field_1d0;
@@ -764,8 +764,7 @@ typedef struct {
     s16 field_272;
 } MovieCtx;
 
-/* MPVUMC_InitOutRfb */
-void fn_12_12590(MovieCtx *m) {
+void MPVUMC_InitOutRfb(MovieCtx *m) {
     s32 width = m->field_1d0;
     s32 height = m->field_1d4;
     s32 macroblocks_wide;
@@ -788,7 +787,7 @@ void fn_12_12590(MovieCtx *m) {
     m->field_264 = m->field_26c + rounded_height * luma_stride;
     m->field_268 = m->field_264 + (rounded_height / 2) * chroma_stride;
 }
-/* fzgx:end fn_12_12590 */
+/* fzgx:end MPVUMC_InitOutRfb */
 
 /* fzgx:begin fn_12_12624 */
 /* --- rel/movie_module/fn_12_12624.c --- */

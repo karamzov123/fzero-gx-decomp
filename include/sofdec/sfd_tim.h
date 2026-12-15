@@ -12,6 +12,6 @@ typedef struct SfdTimeCode {
 } SfdTimeCode;
 
 extern const int lbl_12_rodata_E10[9];
-void fn_12_2E374(SfdTimeCode *timecode, int *value, int *scale);
+void SFTIM_Tc2Time(SfdTimeCode *timecode, int *value, int *scale);
 
 #endif
