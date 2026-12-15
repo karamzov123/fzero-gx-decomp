@@ -38,11 +38,9 @@ extern u32 lbl_1_bss_8F3FC[9];
 char lbl_1_data_49B08[10] __attribute__((aligned(8))) = "ranking.c";
 char lbl_1_data_49B14[9] __attribute__((aligned(4))) = "********";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") u8 lbl_1_data_49B20[8] __attribute__((aligned(4))) = {
+u8 lbl_1_data_49B20[8] __attribute__((aligned(4))) = {
     0x02U, 0x03U, 0x04U, 0x05U, 0x06U, 0x00U, 0x00U, 0x00U
 };
-#pragma explicit_zero_data reset
 
 char lbl_1_data_49B28[] __attribute__((aligned(4))) = "STAFF CREDITS";
 char lbl_1_data_49B38[] __attribute__((aligned(4))) = "PRODUCER";

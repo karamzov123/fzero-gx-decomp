@@ -461,8 +461,7 @@ typedef struct {
 extern DipSwitchDescTable lbl_1_data_3210;
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") u8 *lbl_1_data_2ECC[32] __attribute__((aligned(4))) = {
+u8 *lbl_1_data_2ECC[32] __attribute__((aligned(4))) = {
     (u8 *)"DIP_DEBUG",
     (u8 *)"DIP_DISP",
     (u8 *)"DIP_PERF",
@@ -496,10 +495,8 @@ __declspec(section ".data") u8 *lbl_1_data_2ECC[32] __attribute__((aligned(4))) 
     (u8 *)"DIP_CAM_CTRL",
     (u8 *)"DIP_FOR_PUB"
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") DipSwitchDescTable lbl_1_data_3210 __attribute__((aligned(4))) = {
+DipSwitchDescTable lbl_1_data_3210 __attribute__((aligned(4))) = {
     {
     0x83708375U,
     0x97704449U,
@@ -543,4 +540,3 @@ __declspec(section ".data") DipSwitchDescTable lbl_1_data_3210 __attribute__((al
     },
     0x00000000U
 };
-#pragma explicit_zero_data reset

@@ -325,19 +325,16 @@ void fn_1_1030D4(fn_1_1030D4_Arg *arg) {
 
 
 /* bg_common.c .data 0x3F188..0x3F428 in retail order */
-#pragma explicit_zero_data on
-__declspec(section ".data") u8 lbl_1_data_3F188[0xC] __attribute__((aligned(8))) = {
+u8 lbl_1_data_3F188[0xC] __attribute__((aligned(8))) = {
     0x4FU, 0x56U, 0x45U, 0x52U, 0x54U, 0x41U, 0x4BU, 0x45U, 0x00U, 0x00U, 0x00U, 0x00U
 };
-#pragma explicit_zero_data reset
 char lbl_1_data_3F194[5] __attribute__((aligned(4))) = "JUMP";
 char lbl_1_data_3F19C[9] __attribute__((aligned(4))) = "ENEMYHIT";
 char lbl_1_data_3F1A8[8] __attribute__((aligned(8))) = "WALLHIT";
 char lbl_1_data_3F1B0[11] __attribute__((aligned(8))) = "SIDEBYSIDE";
 char lbl_1_data_3F1BC[6] __attribute__((aligned(4))) = "START";
 char lbl_1_data_3F1C4[5] __attribute__((aligned(4))) = "GOAL";
-#pragma explicit_zero_data on
-__declspec(section ".data") BgCommonEventNames lbl_1_data_3F1CC __attribute__((aligned(4))) = {
+BgCommonEventNames lbl_1_data_3F1CC __attribute__((aligned(4))) = {
     0x4C415000U,
     {
     (u8 *)&lbl_1_data_3F188,
@@ -351,7 +348,6 @@ __declspec(section ".data") BgCommonEventNames lbl_1_data_3F1CC __attribute__((a
     },
     { 0x00000003U, 0x00000000U },
 };
-#pragma explicit_zero_data reset
 char lbl_1_data_3F1F8[7] __attribute__((aligned(8))) = "_NOISE";
 char lbl_1_data_3F200[11] __attribute__((aligned(8))) = "GATEWAKU01";
 char lbl_1_data_3F20C[11] __attribute__((aligned(4))) = "GATEWAKU02";
@@ -359,8 +355,7 @@ char lbl_1_data_3F218[12] __attribute__((aligned(8))) = "GATEPANEL01";
 char lbl_1_data_3F224[12] __attribute__((aligned(4))) = "GATEPANEL02";
 char lbl_1_data_3F230[5] __attribute__((aligned(8))) = "FLAG";
 char lbl_1_data_3F238[12] __attribute__((aligned(8))) = "REPAIRPOINT";
-#pragma explicit_zero_data on
-__declspec(section ".data") ClothPartRule lbl_1_data_3F244[8] __attribute__((aligned(4))) = {
+ClothPartRule lbl_1_data_3F244[8] __attribute__((aligned(4))) = {
     { 2, lbl_1_data_3F1F8 },
     { 0, lbl_1_data_3F200 },
     { 0, lbl_1_data_3F20C },
@@ -370,10 +365,10 @@ __declspec(section ".data") ClothPartRule lbl_1_data_3F244[8] __attribute__((ali
     { 0, lbl_1_data_3F238 },
     { 3, 0 }
 };
-__declspec(section ".data") u32 lbl_1_data_3F284[0x2] __attribute__((aligned(4))) = {
+u32 lbl_1_data_3F284[0x2] __attribute__((aligned(4))) = {
     0x00000000U, 0x00000000U
 };
-__declspec(section ".data") ClothBoxFace lbl_1_data_3F28C[6] __attribute__((aligned(4))) = {
+ClothBoxFace lbl_1_data_3F28C[6] __attribute__((aligned(4))) = {
     { {0x00U, 0x01U, 0x03U, 0x02U}, {1.0f, 0.0f, 0.0f} },
     { {0x00U, 0x04U, 0x05U, 0x01U}, {0.0f, 1.0f, 0.0f} },
     { {0x00U, 0x02U, 0x06U, 0x04U}, {0.0f, 0.0f, 1.0f} },
@@ -381,7 +376,7 @@ __declspec(section ".data") ClothBoxFace lbl_1_data_3F28C[6] __attribute__((alig
     { {0x02U, 0x03U, 0x07U, 0x06U}, {0.0f, -1.0f, 0.0f} },
     { {0x01U, 0x05U, 0x07U, 0x03U}, {0.0f, 0.0f, -1.0f} }
 };
-__declspec(section ".data") ClothBoxVertex lbl_1_data_3F2EC[8] __attribute__((aligned(4))) = {
+ClothBoxVertex lbl_1_data_3F2EC[8] __attribute__((aligned(4))) = {
     { 22.2999992f, 7.80000019f, 14.6000004f },
     { 22.2999992f, 7.80000019f, -6.69999981f },
     { 22.2999992f, -7.0f, 14.6000004f },
@@ -391,7 +386,6 @@ __declspec(section ".data") ClothBoxVertex lbl_1_data_3F2EC[8] __attribute__((al
     { -22.2999992f, -7.0f, 14.6000004f },
     { -22.2999992f, -7.0f, -6.69999981f }
 };
-#pragma explicit_zero_data reset
 char lbl_1_data_3F34C[12] __attribute__((aligned(4))) = "bg_common.c";
 
 #include "mathutil.h"

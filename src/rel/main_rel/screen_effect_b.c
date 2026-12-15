@@ -551,13 +551,11 @@ typedef struct ScreenFadeChannel {
 
 
 
-#pragma push
 static inline int fade_more(u32 channel, s32 *arg) {
     u32 count = fn_1_58C4();
     *arg = channel;
     return channel < count;
 }
-#pragma pop
 
 void StageCalc(void) {
     ScreenFadeChannel *cur;

@@ -1712,17 +1712,11 @@ void fn_1_EB29C(void) {
 
 /* Retail .data after the group's literals: strings that later functions of this TU use. */
 
-#pragma explicit_zero_data on
 
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
 
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
 
-#pragma explicit_zero_data reset
 
 #undef FZGX_TYPEDEF_Vec3
 #undef FZGX_TYPEDEF_FnObject

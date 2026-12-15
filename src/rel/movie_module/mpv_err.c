@@ -38,7 +38,7 @@ extern u32 lbl_12_bss_4E60[6];
 
 
 
-__declspec(section ".data") u32 lbl_12_bss_4E60[6] __attribute__((aligned(32)));
+u32 lbl_12_bss_4E60[6] __attribute__((aligned(32)));
 
 #define SKIP(n) do { bits += (n); if (bits >= 32) { bits -= 32; current = next << bits; next = *p++; } else current <<= (n); } while(0)
 #define PEEK(n, dst) do { dst = current >> (32-(n)); if (bits > 32-(n)) dst |= next >> (64-(n)-bits); } while(0)

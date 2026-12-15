@@ -14,11 +14,11 @@ extern const void *lbl_12_bss_4;
 
 
 
-__declspec(section ".data") const void *lbl_12_bss_4 __attribute__((aligned(4)));
+const void *lbl_12_bss_4 __attribute__((aligned(4)));
 
 
 
-__declspec(section ".data") s32 lbl_12_bss_0 __attribute__((aligned(32)));
+s32 lbl_12_bss_0 __attribute__((aligned(32)));
 
 /* --- rel/movie_module/fn_12_4D4.c --- */
 

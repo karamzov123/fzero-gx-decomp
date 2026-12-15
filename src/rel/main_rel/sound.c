@@ -374,8 +374,7 @@ typedef struct {
 
 #if VERSION == VERSION_PAL
 /* GFZP01 only: link-play state and event names, the first objects of the TU's .data. */
-#pragma explicit_zero_data on
-__declspec(section ".data") const char *lbl_1_data_2D260[45] = {
+const char *lbl_1_data_2D260[45] = {
     "NON",
     "MASTER RECV",
     "MASTER SEND",
@@ -422,7 +421,7 @@ __declspec(section ".data") const char *lbl_1_data_2D260[45] = {
     "PAUSE",
     "ERROR",
 };
-__declspec(section ".data") const char *lbl_1_data_2D35C[8] = {
+const char *lbl_1_data_2D35C[8] = {
     "OVERTAKE",
     "JUMP",
     "ENEMYHIT",
@@ -432,12 +431,10 @@ __declspec(section ".data") const char *lbl_1_data_2D35C[8] = {
     "GOAL",
     "LAP",
 };
-#pragma explicit_zero_data reset
 #endif
 char lbl_1_data_2CD30[24] = "/snd/adx_bgm/adv_ac.adx";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") const char *lbl_1_data_2D7B8[0x61] = {
+const char *lbl_1_data_2D7B8[0x61] = {
     lbl_1_data_2CD30,
     "/snd/adx_bgm/adv_gc.adx",
     "/snd/adx_bgm/bblue.adx",
@@ -536,16 +533,12 @@ __declspec(section ".data") const char *lbl_1_data_2D7B8[0x61] = {
     "/snd/char_bgm/tanaka_t.adx",
     "/snd/char_bgm/zoda_t.adx"
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") s16 lbl_1_data_2D93C[0x62] = {
+s16 lbl_1_data_2D93C[0x62] = {
     -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -75, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -40, -80, -80, -80, -80, -65, -65, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -84, -80, 0, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, 0
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") u8 *lbl_1_data_32FD0[947] = {
+u8 *lbl_1_data_32FD0[947] = {
     (u8 *)"snd/ahx/arrow_1.ahx",
     (u8 *)"snd/ahx/arrow_10.ahx",
     (u8 *)"snd/ahx/arrow_11.ahx",
@@ -1494,7 +1487,6 @@ __declspec(section ".data") u8 *lbl_1_data_32FD0[947] = {
     (u8 *)"snd/ahx/zoda_8.ahx",
     (u8 *)"snd/ahx/zoda_9.ahx"
 };
-#pragma explicit_zero_data reset
 
 char lbl_1_data_33E9C[25] = "/snd/normal_se/PACK0.bin";
 

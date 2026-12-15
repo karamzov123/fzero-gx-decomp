@@ -81,7 +81,6 @@ extern void GXGetProjectionv(f32 *);
 extern void GXGetViewportv(f32 *);
 
 /* Projects camera-space points to clamped screen coordinates. */
-#pragma push
 void fn_1_9E29C(s32 count, Vec3f *src, ScreenPoint *dst) {
     Vec3f p;
     f32 proj[7];
@@ -137,7 +136,6 @@ void fn_1_9E29C(s32 count, Vec3f *src, ScreenPoint *dst) {
         }
     }
 }
-#pragma pop
 
 extern void GXGetProjectionv(f32 *);
 
