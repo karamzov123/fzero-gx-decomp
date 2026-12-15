@@ -430,17 +430,20 @@ void fn_1_155120(void) {
     case '[':
         fn_1_A8EB0(20, 20);
         while ((ch = *state->unk_10) != ']') {
-            /* WARNING: compiler-diff device, not original code: the character is read through the object's name
-             * here and through `state` everywhere else. Retail loads the cursor and the character again at the top
-             * of the loop body, right after the loop test loaded them, and then still uses the test's copy of the
-             * cursor for a second byte. MWCC merges two reads of one expression when nothing is stored between
-             * them: with `*state->unk_10` here, or with `ch`, 36 lines differ. A second way of naming the object
-             * keeps both loads; an accessor function with a pointer of its own, which stood here before, does the
-             * same. With the object named directly everywhere 190 lines differ, so the function did have its
-             * pointer. Naming the object in the loop test and using `state` in the body (put_rep_text(state, *state->unk_10))
-             * leaves 2 lines (a base register in the second-byte load); passing `ch` there leaves 10. No other function
-             * of this file mixes the object's name with a pointer to it. Which second form the original had is not
-             * known. */
+            /* REVIEW NOTE: inferred spelling. The character is read through the object's name here and through
+             * `state` everywhere else. Retail loads the cursor and the character again at the top of the loop
+             * body, right after the loop test loaded them, and then still uses the test's copy of the cursor for
+             * the second byte. MWCC merges two reads of one expression when nothing is stored between them, so
+             * retail's second load means the original named the object in two different ways (through a pointer
+             * and by name). That is the original's habit elsewhere: game.c fn_1_2E268 holds `state =
+             * &lbl_1_bss_3C30` and still writes `lbl_1_bss_3C30.unk_1394[id] = i` beside `state->unk_D4[i]`, and
+             * its retail code materialises the object's address a second time (lis/addi) for the named store
+             * (sel.c fn_10_834 and print.c fn_1_A948C mix the two the same way). Which site used
+             * which spelling is not known; this one is the only assignment found that gives 0 lines (the
+             * inline function's second-byte read goes through `state` and merges with the test's load).
+             * Measured: `*state->unk_10` or `ch` here 36 and 10 lines; the object named in the test and
+             * `state` here 2 (second-byte base register); the object named in the test and `ch` here 10, and in the test and here 10; a macro
+             * pair for the test and the read, or a local holding the character, is the same code as written. */
             put_rep_text(state, *lbl_1_bss_8EDF0.unk_10);
             state->unk_1C = state->unk_14 + state->unk_18 * 30;
         }
