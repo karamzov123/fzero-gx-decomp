@@ -1828,9 +1828,7 @@ void fn_1_4A0D8(const char *s) {
     FontAccent *accent;
     f32 width;
     f32 spacing;
-    f32 lastX;
-    f32 lastY;
-    f32 x;
+    f32 x; /* position of the previous glyph; the ruby anchor stays on it when no glyph is drawn */
     f32 y;
     f32 offset;
     f32 advance;
@@ -1858,9 +1856,7 @@ void fn_1_4A0D8(const char *s) {
     u16 *p;
     f32 width;
     f32 spacing;
-    f32 lastX;
-    f32 lastY;
-    f32 x;
+    f32 x; /* position of the previous glyph; the ruby anchor stays on it when no glyph is drawn */
     f32 y;
 #if VERSION != VERSION_JPN
     f32 offset;
@@ -1992,11 +1988,11 @@ void fn_1_4A0D8(const char *s) {
                         state2->z = saved.z - 0.01f;
                         lbl_1_bss_4B9CC.spacing = 0.0f;
                         lbl_1_bss_4B9CC.line_spacing = 0.0f;
-                        lbl_1_bss_4B9CC.x = lastX;
-                        lbl_1_bss_4B9CC.home_x = lastX;
+                        lbl_1_bss_4B9CC.x = x;
+                        lbl_1_bss_4B9CC.home_x = x;
                         lbl_1_bss_4B9CC.align = 0x11;
                         lbl_1_bss_4B9CC.space_scale = 1.0f;
-                        lbl_1_bss_4B9CC.y = lastY - 1.0f + lbl_1_bss_3E05C;
+                        lbl_1_bss_4B9CC.y = y - 1.0f + lbl_1_bss_3E05C;
                         fn_1_4955C(0.5f * saved.scale_x / fs->scale, 0.5f * saved.scale_y / fs->scale);
                         lbl_1_bss_3E058 = 0;
                         fn_1_4A0D8(buf);
@@ -2105,11 +2101,11 @@ void fn_1_4A0D8(const char *s) {
                         state2->z = saved.z - 0.01f;
                         lbl_1_bss_4B9CC.spacing = 0.0f;
                         lbl_1_bss_4B9CC.line_spacing = 0.0f;
-                        lbl_1_bss_4B9CC.x = lastX;
-                        lbl_1_bss_4B9CC.home_x = lastX;
+                        lbl_1_bss_4B9CC.x = x;
+                        lbl_1_bss_4B9CC.home_x = x;
                         lbl_1_bss_4B9CC.align = 0x11;
                         lbl_1_bss_4B9CC.space_scale = 1.0f;
-                        lbl_1_bss_4B9CC.y = lastY - 1.0f + lbl_1_bss_3E05C;
+                        lbl_1_bss_4B9CC.y = y - 1.0f + lbl_1_bss_3E05C;
                         fn_1_4955C(0.5f * saved.scale_x / fs->scale, 0.5f * saved.scale_y / fs->scale);
                         lbl_1_bss_3E058 = 0;
                         fn_1_4A0D8(buf);
@@ -2167,12 +2163,13 @@ void fn_1_4A0D8(const char *s) {
 #endif
 
         if (pkt.image < 0) {
-            /* WARNING: compiler-diff device, not original code (owner-approved 2026-11-09, carried from main).
-             * No glyph drawn: the ruby anchor stays on the previous glyph.
-             * Retail keeps an empty arm here (bge +8; b); carrying the anchor through x/y
-             * reproduces it. The carry changes no value. */
-            x = lastX;
-            y = lastY;
+            /* WARNING: compiler-diff device, not original code (owner-approved 2026-11-09, narrowed 2026-12-14).
+             * No glyph drawn: x and y keep the previous glyph's position, which the ruby anchor reads on the next
+             * pass. Retail keeps an empty arm here (bge +8; b); with the arm really empty MWCC emits one branch
+             * (blt) and the function is 87 lines off, and the only difference is that missing `b`. A copy that
+             * coalesces away keeps it: `x = x;` (the earlier form carried the anchor through two extra locals, lastX and lastY, which
+             * are gone). What the original had in this arm is not known. */
+            x = x;
         } else {
             if (pkt.flags & 0x400000) {
                 pkt.image &= 0xFFFF;
@@ -2291,8 +2288,6 @@ void fn_1_4A0D8(const char *s) {
             }
 #endif
         }
-        lastX = x;
-        lastY = y;
         state->x += spacing + font_advance(state, adv);
     }
 

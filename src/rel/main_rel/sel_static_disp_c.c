@@ -1106,7 +1106,13 @@ void fn_1_14BFD8(s16 port, u8 *sel, s32 arg2) {
     blocked = PAD_BIT(lbl_1_bss_9F8[port].held.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[port].held.analog, 3) || PAD_BIT(lbl_1_bss_9F8[port].held.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[port].held.analog, 2);
     /* WARNING: compiler-diff device, not original code: 18 rows without it. Read as an array of pads that
      * starts at the first pad's pressed word, the pointer is worked out before the repeat word is read, as in
-     * retail. */
+     * retail. The address is the same as &lbl_1_bss_9F8[port].pressed, but that plain spelling leaves 166 rows
+     * (GC/2.5), a GamePad pointer for all the reads 266, and one pointer each for the repeat and pressed words
+     * 274. What retail does: `blocked` reads the held words through the array index (lhzx), then the base is
+     * materialised again and one add gives the pad's address, which serves the first repeat.buttons read (offset
+     * 16), a pointer to the repeat word (add 16, used for the `right` read of repeat.buttons) and the pressed
+     * pointer (add 8), while both repeat.analog reads go through the index again. So the original mixed pointer
+     * reads of the buttons halves with indexed reads of the analog halves; the form that does that is not known. */
     pressed = &((GamePad *)&lbl_1_bss_9F8[0].pressed)[port].held;
     left = (PAD_BIT(lbl_1_bss_9F8[port].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[port].repeat.analog, 0)) && !blocked;
     right = (PAD_BIT(lbl_1_bss_9F8[port].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[port].repeat.analog, 1)) && !blocked;

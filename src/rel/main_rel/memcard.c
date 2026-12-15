@@ -2675,7 +2675,6 @@ static u8 lbl_1_bss_772C8[0x40];
 static u8 lbl_1_bss_77308;
 static u8 lbl_1_bss_77309;
 static s8 lbl_1_bss_7730A;
-u32 lbl_1_bss_7730C;
 s32 lbl_1_bss_77310;
 static u32 lbl_1_bss_77314;
 static s32 lbl_1_bss_77318;
@@ -6446,22 +6445,12 @@ void fn_1_AD264(CardTask *a)
 #undef lbl_1_bss_716C8
 
 /* VIEWS */
-/* Copies the backup buffer back over the card image unless the card is flagged 0x20 (the restore
-   half of fn_1_AEC34's copy). MWCC auto-inlines it into fn_1_AECCC (the retail code there is this body)
-   and the link strips the out-of-line copy. Its out-of-line definition here is the first access to
-   lbl_1_bss_7730C, which is why retail lays 7730C out before 77310 although fn_1_AEC34 stores 77310
-   first. The helper's existence is inferred from that .bss order.
-   F-Zero AX (GFZJ8P Rev C, main.dol) does not show it: the block is open code in 8008048c, fn_1_AECCC's counterpart,
-   and there is no separate function.
-   WARNING: compiler-diff device, not original code (circumstantial: the helper boundary is inferred only from
-   the .bss order; its body is fn_1_AECCC's retail code) */
-static void memcard_restore_backup(MemcardCard *card) {
-    if ((card->unk_8 & 0x20) == 0) {
-        if (lbl_1_bss_7730C != 0) {
-            fn_80008BA8((void *)(card->unk_94 + card->unk_E0), (void *)lbl_1_bss_7730C, card->unk_E4);
-        }
-    }
-}
+/* lbl_1_bss_7730C is defined with an initialiser here, between the two functions that use it. MWCC puts an
+   initialised definition in .bss at the place it stands in the file, which is what lays 7730C out before 77310
+   in retail although fn_1_AEC34 stores 77310 first. (An earlier version of this file had an out-of-line helper
+   that did the restore copy only to be the first user of the word; the retail code of that copy is open code in
+   fn_1_AECCC, as in F-Zero AX.) */
+u32 lbl_1_bss_7730C = 0;
 
 // Finalize the card operation and publish its completion state.
 
@@ -6887,7 +6876,11 @@ void fn_1_AECCC(MemcardObj *arg0) {
                         arg0->unk_3 = 8;
                         lbl_1_bss_77310 = 0;
                     } else {
-                        memcard_restore_backup(card2);
+                        if ((card2->unk_8 & 0x20) == 0) {
+                            if (lbl_1_bss_7730C != 0) {
+                                fn_80008BA8((void *)(card2->unk_94 + card2->unk_E0), (void *)lbl_1_bss_7730C, card2->unk_E4);
+                            }
+                        }
                         arg0->unk_3 = 8;
                     }
                     break;
@@ -9700,7 +9693,15 @@ typedef void (*MemcardChannelFunc)(fn_1_B4AC0_Channel *);
  * fresh zero that plain masks fold away and that bit-field stores share between the two arms; GXTev.c's register
  * field macro is built on the same intrinsic. No retail name proves it.
  * F-Zero AX (disc GFZJ8P Rev C, main.dol, 8007b5c4) also inserts each field into a fresh zero and narrows the result.
- * Compiled the way AX seems to be, only the intrinsic does that: masks fold, and bit-fields narrow the value instead. */
+ * Compiled the way AX seems to be, only the intrinsic does that: masks fold, and bit-fields narrow the value instead.
+ * Measured on GC/1.3.2 (the last variant, all four insert sites and `stick` as u8): a destination byte declared as
+ * `struct { u8 hi : 4; u8 lo : 4; }` and written as `d.lo = (u32)buttons; d.hi = (u32)buttons >> 8;` and `d.lo = stick;`
+ * gives the retail insert shapes (rlwimi rot 0 mask 28..31, then clrlwi 24 + rlwimi rot 28 mask 24..27, stb after each
+ * field), 50 differing lines instead of the macro's 8 (relocation names only). What is left is register choice: retail
+ * keeps the stored zero (li r0) and the field base (li r4, fresh in each arm) apart, the bit-field form reuses one zero.
+ * It needs the (u32) casts: a u16 source is narrowed with clrlwi/srawi before the insert. A struct local starting from
+ * {0, 0} and copied out per field grows the frame (488 lines). The field layout is a view over the u8 global, so this
+ * is not adopted. */
 #define PAD_FIELD_INSERT(reg, val, rot, mb, me) ((reg) = PPC_RLWIMI((reg), (val), (rot), (mb), (me)))
 #define SET_DIRS_LOW(val) PAD_FIELD_INSERT(lbl_1_bss_77309, (val), 0, 28, 31)
 #define SET_DIRS_HIGH(buttons) PAD_FIELD_INSERT(lbl_1_bss_77309, (buttons), 28, 24, 27)
