@@ -85,14 +85,21 @@ typedef struct {
 extern Obj_1_bss_525C lbl_1_bss_525C;
 
 // lbl_1_bss_3B30: .bss size 0x8C, 2 refs from live_camera.c
+// The file request of the stream decoder in som.c: a file name, then the two fields fn_1_1304C reads.
+// REVIEW NOTE: inferred. The object is volatile because retail keeps the three stores of fn_1_12FD4 in source order,
+// name[0] first (it becomes the stbu). MWCC's scheduler keeps that order only if the byte store has to stay ahead of
+// another instruction, and only two things make that so: the stores are volatile, or they go past the end of the
+// declared object (an object declared smaller than 0x80 bytes also matches, measured). With a plain object the store
+// of arg1 comes first (5 rows). The other state of som.c next to this object (cursor, offset, buffer toggle, ready
+// flag) is volatile in retail too. A pointer to volatile inside fn_1_12FD4 gives the same bytes; they cannot tell
+// which of the two the original had. fn_1_1304C reads through a plain pointer (a volatile one is 2 rows off).
 typedef struct {
-    u32 unk_0;  // 1 loads, 0 stores
-    u8 pad_4[0x7C];
+    char name[0x80];
     u32 unk_80;  // 0 loads, 1 stores
     u32 unk_84;  // 0 loads, 1 stores
     u8 pad_88[0x4];
 } Obj_1_bss_3B30;
-extern Obj_1_bss_3B30 lbl_1_bss_3B30;
+extern volatile Obj_1_bss_3B30 lbl_1_bss_3B30; /* fzgx-allow: S2 see the REVIEW NOTE above */
 
 // lbl_1_bss_3B28: .bss size 0x4, 2 refs from live_camera.c
 extern u32 lbl_1_bss_3B28;

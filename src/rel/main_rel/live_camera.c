@@ -88,14 +88,21 @@ typedef struct {
 extern Obj_1_bss_525C lbl_1_bss_525C;
 
 // lbl_1_bss_3B30: .bss size 0x8C, 2 refs from live_camera.c
+// The file request of the stream decoder in som.c: a file name, then the two fields fn_1_1304C reads.
+// REVIEW NOTE: inferred. The object is volatile because retail keeps the three stores of fn_1_12FD4 in source order,
+// name[0] first (it becomes the stbu). MWCC's scheduler keeps that order only if the byte store has to stay ahead of
+// another instruction, and only two things make that so: the stores are volatile, or they go past the end of the
+// declared object (an object declared smaller than 0x80 bytes also matches, measured). With a plain object the store
+// of arg1 comes first (5 rows). The other state of som.c next to this object (cursor, offset, buffer toggle, ready
+// flag) is volatile in retail too. A pointer to volatile inside fn_1_12FD4 gives the same bytes; they cannot tell
+// which of the two the original had. fn_1_1304C reads through a plain pointer (a volatile one is 2 rows off).
 typedef struct {
-    u32 unk_0;  // 1 loads, 0 stores
-    u8 pad_4[0x7C];
+    char name[0x80];
     u32 unk_80;  // 0 loads, 1 stores
     u32 unk_84;  // 0 loads, 1 stores
     u8 pad_88[0x4];
 } Obj_1_bss_3B30;
-extern Obj_1_bss_3B30 lbl_1_bss_3B30;
+extern volatile Obj_1_bss_3B30 lbl_1_bss_3B30; /* fzgx-allow: S2 see the REVIEW NOTE above */
 
 // lbl_1_bss_3B28: .bss size 0x4, 2 refs from live_camera.c
 extern u32 lbl_1_bss_3B28;
@@ -3805,29 +3812,15 @@ u32 fn_1_12F78(void *arg0, u32 arg1) {
     strcpy((char *)&lbl_1_bss_3B30, (const char *)arg0);
     lbl_1_bss_3B30.unk_80 = arg1;
     lbl_1_bss_3B30.unk_84 = 0;
-    return *fn_1_1304C(&lbl_1_bss_3B30, 0);
+    return *fn_1_1304C((Obj_1_bss_3B30 *)&lbl_1_bss_3B30, 0);
 }
-
-/* lbl_1_bss_3B30 as this function writes it: a byte flag ahead of the request fields. */
-typedef struct {
-    u8 unk_0;
-    u8 pad_1[0x7F];
-    u32 unk_80;
-    u32 unk_84;
-    u8 pad_88[0x4];
-} LiveCameraRequest;
 
 u32 fn_1_12FD4(u32 arg0, u32 arg1, u32 arg2) {
     u32 *t0;
-    /* Publish the cleared header before updating the request fields. */
-    /* WARNING: compiler-diff device, not original code: volatile request pointer; with a plain pointer MWCC splits the
-     * first store into two instructions and moves it (3 lines). Tried: the name as a char array, and every mix of
-     * const and plain pointer parameter types for fn_1_1304C and field types here (1,701 forms); all 3 lines or more. */
-    volatile LiveCameraRequest *obj = (LiveCameraRequest *)&lbl_1_bss_3B30; /* fzgx-allow: S2 marked device, see above */
-    obj->unk_0 = 0;
-    obj->unk_80 = arg1;
-    obj->unk_84 = 0;
-    t0 = fn_1_1304C(&lbl_1_bss_3B30, arg0);
+    lbl_1_bss_3B30.name[0] = 0;
+    lbl_1_bss_3B30.unk_80 = arg1;
+    lbl_1_bss_3B30.unk_84 = 0;
+    t0 = fn_1_1304C((Obj_1_bss_3B30 *)&lbl_1_bss_3B30, arg0);
     return *t0;
 }
 

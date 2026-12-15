@@ -243,7 +243,7 @@ void fn_1_1383C(void) {
 #include "rel/main_rel/live_camera.h"
 u8 lbl_1_bss_3BC0[0x20] __attribute__((aligned(32)));
 u32 lbl_1_bss_3BBC __attribute__((aligned(4)));
-Obj_1_bss_3B30 lbl_1_bss_3B30 __attribute__((aligned(16)));
+volatile Obj_1_bss_3B30 lbl_1_bss_3B30 __attribute__((aligned(16))); /* fzgx-allow: S2 see its declaration */
 u32 lbl_1_bss_3B2C;
 u32 lbl_1_bss_3B28;
 u8 lbl_1_bss_1810[8984] __attribute__((aligned(16)));
