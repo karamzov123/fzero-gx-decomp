@@ -194,7 +194,7 @@ static inline u32 mpvabdec_AlignEscapeLookahead(u32 lookahead)
  * MPVABDEC_IntraBlockDc11 differs too. No -inline flag replaces them, and both are needed. The CC0 MK Deception decomp
  * (mpvabdec.c) has the same helpers and pragmas, which is not evidence for either in the original.
  * Measured 2026-12-14 (GC/1.3.2): writing the helpers out inside MPVABDEC_NintraBlock with the file's own macros
- * (MPV_PEEK_BITS, MPV_CONSUME_BITS, `goto` for the early returns) and no pragma gives retail's prologue and frame
+ * (MPV_PEEK_BITS, MPV_CONSUME_BITS, jumps for the early returns) and no pragma gives retail's prologue and frame
  * but other registers (about 7800 differing lines); merging only DecodeNonIntraAC into the caller, with the
  * pragmas, is 7859. Retail keeps more temporaries alive than a hand-merged body does, which the parameter copies of
  * a separate inline function explain; so the helpers are real functions in the original and only their expansion
