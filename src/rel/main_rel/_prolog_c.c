@@ -32,7 +32,8 @@ void fn_1_3BDC(u32 arg0) {
  * `register` parameter, a K&R definition, optimization levels 0 to 4 and every compiler build from 1.0 to 3.0a5.2
  * all keep it in a register. Three forms give retail: this qualifier, a read of the parameter as another type of
  * the same size (`*(u32 *)&arg0`), and a local union written as s32 and read as u32. Nothing shows which, if any,
- * the original had. */
+ * the original had. Narrow parameter types (u8, s8, s16, char), plain or K&R, give 11 to 14 rows; a read through
+ * `*(u32 *)&arg0` gives 0 rows too, so it is not evidence for the qualifier either. */
 u32 fn_1_3C18(volatile s32 arg0) /* volatile: retail spills the slot index to the frame across OSGetTick */
 {
     return ((OSGetTick() - ((u32 *)(((u8 *)&lbl_1_bss_D7C)))[arg0]) * 8) / (OS_TIMER_CLOCK / 125000);

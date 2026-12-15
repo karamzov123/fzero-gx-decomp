@@ -138,7 +138,8 @@ void fn_1_F5458(void *arg0, u32 count, f32 value, f32 *samples, void *table) {
      * that is already single; MWCC's constant propagation turns it into a copy, and any such change makes the optimizer
      * run copy propagation once more. Only that extra pass forwards `count` from r4 before the first schedule. A (f64)
      * cast on the argument does the same. Which statement of the original caused the extra pass is not known. See
-     * docs/MWCC_IDIOMS.md, "One more copy propagation". */
+     * docs/MWCC_IDIOMS.md, "One more copy propagation". Also without effect (2 rows or worse): an f32 local, reading the
+     * samples through the unused `offset`, a signed index, a second loop variable copied into `index`. */
     f64 lab_t3;
 
     index = 0;

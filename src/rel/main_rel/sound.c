@@ -2970,7 +2970,10 @@ void fn_1_A2A70(u32 arg0, s32 arg1) {
     s32 v0;
     /* WARNING: compiler-diff device, not original code: volatile stack slot; a plain s32 changes 90 disassembly lines.
      * Tried: helpers that take the value or the result by pointer, pointer to const included, and structs, unions and
-     * arrays; MWCC keeps the value in a register in all of them. No other function in GX has this store and reload. */
+     * arrays; MWCC keeps the value in a register in all of them. No other function in GX has this store and reload.
+     * Measured later: a cast pun (`*(s32 *)&t`, or a union written as s32 and read as u32) keeps the store to the slot
+     * but forwards the load, 29 rows instead of 4 (retail loads it back); a pointer to the local, a one-element array
+     * and `(f32)(s32)x` give 112. Only this qualifier gives both the store and the reload. */
     volatile s32 loc_8;  /* fzgx-allow: S2 retail round-trips the float through a stack slot */
     u8 *v11;
     s32 i;
