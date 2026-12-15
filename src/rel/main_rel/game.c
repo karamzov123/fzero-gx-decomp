@@ -3294,7 +3294,11 @@ static inline void fn_1_2CBAC_unlock(void) {
 }
 
 /* WARNING: compiler-diff device, not original code (carried from main): opt_dead_assignments off keeps the two
-   dead stores marked below until allocation (174 words without it). */
+   dead stores marked below until allocation (174 words without it). Measured: without the pragma and both dead
+   stores only two real differences remain (the order and registers of the loop set-up, and retail's second compare of
+   found); an empty `if (found)` or one with a second operand (`found && rank == 0`, a nested test) is removed by the
+   optimizer and does not restore the compare; looping with `i` instead of `count`, a pointer walk over the row and a
+   flat index do not change the set-up. */
 #pragma opt_dead_assignments off
 
 void fn_1_2CBAC(void) {
