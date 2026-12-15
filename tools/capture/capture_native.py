@@ -101,6 +101,13 @@ def simplify_passes(order):
     return passes
 
 
+def degree_at_pass1(v, bnodes, passes):
+    """Degree of v when Pass 1 of Simplify visits it (after removing Pass-1 neighbors < v)."""
+    nb = bnodes[v]['neighbors']
+    removed = sum(1 for u in nb if 32 <= u < v and passes.get(u) == 1)
+    return len(nb) - removed
+
+
 def report(out, index=None, reg_class='gpr'):
     out = pathlib.Path(out)
     op_class = 4 if reg_class == 'gpr' else 3
@@ -129,12 +136,13 @@ def report(out, index=None, reg_class='gpr'):
         bnodes = {n['virtual_register']: n for n in before['nodes']}
         print(f"== {name} allocation {idx} {path.name}: {after['virtual_register_count']} {reg_class.upper()} vregs, "
               f"coalesce ranges {alloc.get('coalesce_ranges')}")
-        print(f"{'vreg':>5} {'color':>5} {'pos':>4} {'pass':>4} {'init':>4} {'deg':>4} {'uses':>4}  name / first definition")
+        print(f"{'vreg':>5} {'color':>5} {'pos':>4} {'pass':>4} {'init':>4} {'p1deg':>5} {'deg':>4} {'uses':>4}  name / first definition")
         for v in before['simplify_order']:
             n = nodes.get(v, bnodes.get(v))
             phys = n['physical_register']
             col = f'{prefix}{phys}' if phys >= 0 else '-'
-            print(f"{v:5d} {col:>5} {pos[v]:4d} {passes[v]:4d} {len(bnodes[v]['neighbors']):4d} {bnodes[v]['degree']:4d} "
+            p1d = degree_at_pass1(v, bnodes, passes)
+            print(f"{v:5d} {col:>5} {pos[v]:4d} {passes[v]:4d} {len(bnodes[v]['neighbors']):4d} {p1d:5d} {bnodes[v]['degree']:4d} "
                   f"{uses.get(v, 0):4d}  {n.get('name') or ''!s:14s} {first_def.get(v, '')}")
 
 
@@ -168,8 +176,9 @@ def diff_captures(dir_a, dir_b, reg_class='gpr'):
             phys = n['physical_register']
             if passes[v] > 1 or phys >= cutoff:
                 col = f'{prefix}{phys}' if phys >= 0 else '-'
+                p1d = degree_at_pass1(v, bnodes, passes)
                 print(f"  pos={pos:2d} pass={passes[v]} v{v:<3d} -> {col:<4s} init={len(bnodes[v]['neighbors']):2d} "
-                      f"res={bnodes[v]['degree']:2d}  {n.get('name') or ''!s:14s} {first_def.get(v, '')}")
+                      f"p1deg={p1d:2d} res={bnodes[v]['degree']:2d}  {n.get('name') or ''!s:14s} {first_def.get(v, '')}")
 
 
 def main():
