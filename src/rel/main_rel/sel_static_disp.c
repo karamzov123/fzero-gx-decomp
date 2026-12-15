@@ -1387,7 +1387,9 @@ const u32 lbl_1_rodata_85AC[15] = {
     0xb900, 0xb000, 0xaf00, 0xb700, 0x0,
 };
 
-/* WARNING: compiler-diff device, not original code. Lost-code stand-in (docs/LOST_CODE.md): retail
+/* LOST CODE (docs/LOST_CODE.md): the code that first used these literals is gone; only their order at the head
+ * of .rodata shows that it existed.
+ * WARNING: compiler-diff device, not original code. Retail
  * creates these literals before any function of the file, in this order; the code that created them is not
  * in .text. The link strips this function (strip_allow.txt). */
 static void sel_static_disp_stripped_head(f32 *out, s32 index, u32 count) {
@@ -3364,7 +3366,9 @@ void fn_1_136CC4(u32 arg0, u32 arg1, s16 arg2, s16 arg3) {
 }
 
 // Selects the display data source and emits either its configured value or the fallback value.
-/* WARNING: compiler-diff device, not original code. Lost-code stand-in (docs/LOST_CODE.md): retail
+/* LOST CODE (docs/LOST_CODE.md): the code that first used these three literals is gone; only their position
+ * between fn_1_136CC4 and fn_1_137288 shows that it existed.
+ * WARNING: compiler-diff device, not original code. Retail
  * creates these three literals here, between fn_1_136CC4 and fn_1_137288, but no code in .text loads
  * them from this position. The link strips this function (strip_allow.txt). */
 static void sel_static_disp_stripped_scales(f32 *out) {

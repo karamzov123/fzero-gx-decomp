@@ -16,7 +16,7 @@ without `LOST CODE` is something we may still solve, and one with it needs new e
 
 ## Where they are
 
-37 comments cover 39 stand-ins.
+39 comments cover 41 stand-ins.
 
 | File | Stand-in | What is left in retail | What we checked |
 |---|---|---|---|
@@ -49,6 +49,8 @@ without `LOST CODE` is something we may still solve, and one with it needs new e
 | `rel/main_rel/phys.c` | `phys_stripped_model_names` | "BIGROCK02" and "C38_ROAD02" | No reader |
 | `rel/main_rel/phys.c` | `phys_stripped_axis`, `phys_stripped_yellow` | An axis vector, six green colours, 200.0 and a yellow colour | No reader |
 | `rel/main_rel/screen_effect_b.c` | `screen_effect_b_data_tail` | "FC" and "ROAD_MDL_NOCOLI" | No reader in any region, and F-Zero AX lacks the strings |
+| `rel/main_rel/sel_static_disp.c` | `sel_static_disp_stripped_head` | 50.0, 0.75, 0.5, 100.0, 12.0 (not in the Japanese build), 24.0 at the head of `.rodata`, before the first function | No retail function reads them from this position; other functions only reuse the pooled words |
+| `rel/main_rel/sel_static_disp.c` | `sel_static_disp_stripped_scales` | 0.87, 9.0 and 0.65 between fn_1_136CC4 and fn_1_137288 | Other functions read the words, but none in .text creates them at this position |
 | `rel/main_rel/sprite.c` | `sprite_scale_80_60` | 80.0 and 60.0 | No retail code refers to them |
 | `rel/profile/profile.c` | `profile_layout_rodata_4` | 0, 320, 240, 0.001, 0.01, 0.5, 480, 2 | No file kept a copy of its body |
 | `rel/sel/sel.c` | `sel_stripped_rodata_4` | 0, 320, 240, 1e-5, 1e-4, 0.5, 480, 2 | No file kept a copy of its body |

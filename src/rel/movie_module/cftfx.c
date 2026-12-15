@@ -347,7 +347,10 @@ void fn_12_3DBE0(const CFTYcc420Planar *source, const MovieDst *destination, con
     u32 *output0;
     u32 *output1;
     /* WARNING: compiler-diff device, not original code: one-field carriers and their dead zero values; as plain s32
-     * 74 diff lines, without the zeros 18. The best body without them has 4 (the shift of output_skip too early) */
+     * 74 diff lines, without the zeros 18. The best body without them has 4 (the shift of output_skip too early)
+     * Measured 2026-12-14: the 4 lines are `subf r3,y_step,y; add y,r3,rewind` (retail, a temporary in r3) against
+     * ours in y's register; the end step as one expression, `y += rewind - y_step`, a store to a later statement or
+     * `y` as u32 give 108 to 120 lines or the same 4. */
     struct { s32 value; } output_skip;
     struct { s32 value; } y_step;
     struct { s32 value; } rewind;
