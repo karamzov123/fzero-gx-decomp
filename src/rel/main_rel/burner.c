@@ -744,10 +744,6 @@ struct EntryTable {
     struct FormatEntry e[44];
 };
 
-struct fn_1_98804_Arg0_98E18 {
-    u32 unk_0;
-    u32 unk_4;
-};
 
 
 extern void *fn_1_5448C(fn_1_98E18_Vec *pos);

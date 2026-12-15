@@ -319,12 +319,6 @@ struct fn_1_F2E50_rec {
     u32 unk_40;
 };
 
-struct fn_1_F2E50_lbl_1_bss_7EFD0 {
-    u8 pad_0[0x4];
-    u8 unk_4;
-    u8 pad_5[0x47];
-    u16 unk_4C;
-};
 
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */

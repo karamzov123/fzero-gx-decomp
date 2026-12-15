@@ -69,11 +69,6 @@ f32 y;
 f32 z;
 } fn_1_90E0_Vec3;
 
-struct fn_1_A888_Vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
 
 typedef struct camera_get_position_delta_Vec3 {
     f32 x;
@@ -170,9 +165,6 @@ typedef struct LiveCamera_fn_1_B4D4 {
     LiveCameraVec velocity2;
 } LiveCamera_fn_1_B4D4;
 
-struct fn_1_AA54_lbl_1_rodata_388 {
-    f64 unk_0;
-};
 
 typedef struct { f32 x, y, z; } Vec;
 
@@ -1169,10 +1161,6 @@ f32 fn_1_A888(void *arg0) {
     return res;
 }
 
-struct fn_1_AA54_Arg0 {
-    u8 pad_0[0x2];
-    s16 unk_2;
-};
 extern s16 camera_get_entry_field_0xa8(u32);
 extern u32 fn_1_864E8(int);
 extern void camera_set_entry_field_0xa8(u8, s16);

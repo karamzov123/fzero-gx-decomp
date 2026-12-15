@@ -213,17 +213,7 @@ typedef struct {
     u32 z;
 } Triple;
 
-struct ModelItem {
-    u32 flags;
-    char pad[0x1c];
-};
 
-struct Model {
-    char pad[0x18];
-    u16 count;
-    char pad2[0x26];
-    struct ModelItem items[1];
-};
 
 typedef struct {
     s32 active;

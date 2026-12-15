@@ -484,36 +484,8 @@ typedef struct ADXTHandle {
 } ADXTHandle;
 
 
-/* fn_10_21EC */
-struct fn_10_21EC_SelState {
-    u8 pad_0[0x8];
-    u16 unk_8;
-    u16 unk_A;
-    u8 pad_C[0x8];
-    s32 unk_14;
-};
 
-/* fn_10_21EC */
-struct SelSub {
-    u8 pad_0[0x1a];
-    u8 unk_1a;
-};
 
-/* fn_10_21EC */
-struct SelObject {
-    s16 unk_0;
-    u8 pad_2[0x8e];
-    s16 unk_90;
-    u8 pad_92[0x2];
-    u32 unk_94;
-    s32 unk_98;
-    u8 pad_9C[0x8];
-    struct SelSub *unk_A4;
-    u8 pad_A8[0x81];
-    u8 unk_129;
-    u8 pad_12A[0x16];
-    u32 unk_140;
-};
 
 /* fn_10_3350 */
 typedef signed short s16;
@@ -688,29 +660,8 @@ struct fn_10_4838_lbl_10_bss_55CE0 {
     u8 unk_0;
 };
 
-/* fn_10_4838 */
-struct fn_10_4838_lbl_10_bss_14 {
-    u32 unk_0;
-};
 
-/* fn_10_4838 */
-struct fn_10_4838_lbl_1_bss_8B3A0 {
-    u8 pad_0[146];
-    u32 unk_94;
-    u8 pad_98[0x6];
-    u8 unk_9E;
-    u8 pad_9F[0x5];
-    u32 unk_A4;
-    u8 pad_A8[0x98];
-    s32 unk_140;
 
-    u8 fzgx_tail_padding[2];
-};
-
-/* fn_10_4838 */
-struct fn_10_4838_lbl_10_bss_4938C {
-    s16 unk_0;
-};
 
 /* fn_10_4AE0 */
 typedef struct fn_10_4AE0_Sig_fn_1_152840_Entry {
@@ -909,23 +860,7 @@ typedef struct {
     u32 unk_98;
 } fn_10_7A10_State;
 
-/* fn_10_804C */
-struct fn_10_804C_lbl_1_bss_8B3A0 {
-    u8 pad_0[0x94];
-    u32 unk_94;
-    u32 unk_98;
-    u8 pad_9C[2];
-    u8 unk_9E;
-    u8 pad_9F[0xA1];
-    u32 unk_140;
-};
 
-/* fn_10_804C */
-struct S9C8 {
-    u8 pad0[10];
-    s8 fA;
-    u8 fB;
-};
 
 
 
@@ -1164,20 +1099,7 @@ typedef struct fn_10_A634_FontDrawPacket fn_10_A634_FontDrawPacket;
 
 /* fn_10_A634 */
 
-/* fn_10_A7DC */
-struct fn_10_A7DC_SelState {
-    s16 value;
-    u8 padding[0x90];
-    u32 flags;
-};
 
-/* fn_10_A90C */
-struct fn_10_A90C_lbl_1_bss_8B3A0 {
-    s16 value;
-    u8 pad_0[0x92];
-    u32 flags;
-    u32 unk_98;
-};
 
 /* fn_10_AB98 */
 typedef signed char fn_10_AB98_s8;
@@ -1395,10 +1317,6 @@ typedef struct {
     u8 pad_1[0xF];
 } Obj_10_bss_49390;
 
-/* fn_10_C5E0 */
-struct Fn10C5E0 {
-    u32 field_0;
-};
 
 /* fn_10_C8E4 */
 typedef struct {

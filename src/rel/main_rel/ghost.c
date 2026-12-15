@@ -157,12 +157,6 @@ typedef struct Ghost7C970 {
     u8 unk_0[5][3];
     u8 unk_F;
 } Ghost7C970;
-struct fn_1_E35F0_lbl_801A6410 {
-    u32 unk_0;
-};
-struct fn_1_E7E00_lbl_801A6410 {
-    u32 unk_0;
-};
 typedef struct {
 	u32 unk_0[9];
 	u8 unk_24;

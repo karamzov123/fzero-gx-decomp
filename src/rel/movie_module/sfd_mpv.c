@@ -425,14 +425,7 @@ typedef struct fn_12_27C58_SfdMpvFrame {
 
 
 
-struct Sig_fn_12_2AAD4_fn_12_2AAD4_Arg0 {
-    u32 unk_0;
-};
 
-struct fn_12_27224_Arg0 {
-    u8 pad_0[0x1B30];
-    u32 list_1b30;
-};
 
 typedef struct fn_12_28CC4_SJCK {
     unsigned char *data;

@@ -139,32 +139,6 @@ typedef struct {
     s16 unk_3BA;
 } Object;
 
-/* fn_1_7EB8C */
-struct fn_1_7ECB8_lbl_1_rodata_3508 {
-    u8 pad_0[0x10];
-    f32 unk_10;
-    u8 pad_14[0x4];
-    f64 unk_18;
-    u8 pad_20[0x8];
-    f32 unk_28;
-    u8 pad_2C[0x4];
-    f64 unk_30;
-    f32 unk_38;
-    f32 unk_3C;
-    f32 unk_40;
-    f32 unk_44;
-    f32 unk_48;
-    f32 unk_4C;
-    f32 unk_50;
-    f32 unk_54;
-    f32 unk_58;
-    u8 pad_5C[0x4];
-    f64 unk_60;
-    f32 unk_68;
-    u8 pad_6C[0x4];
-    f64 unk_70;
-    f64 unk_78;
-};
 
 /* fn_1_7EB8C */
 typedef struct {
@@ -204,15 +178,7 @@ typedef struct {
     void *field_c;
 } EventObject;
 
-/* fn_1_7F3AC */
-struct fn_1_7F954_lbl_801A6410 {
-    u32 unk_0;
-};
 
-/* fn_1_7F3AC */
-struct fn_1_7FA04_lbl_801A6410 {
-    u32 unk_0;
-};
 
 
 /* fn_1_7F3AC */
@@ -243,14 +209,6 @@ struct Fn195158Object {
     u8 unk_88[0x04];
 };
 
-/* fn_1_7F3AC */
-struct TargetObj {
-    char pad[0x60];
-    char field_0x60[0xc];
-    f32 field_0x6c;
-    char pad2[0xc];
-    f32 field_0x7c;
-};
 
 /* fn_1_7F3AC */
 struct ModelItem {
@@ -574,10 +532,6 @@ typedef struct {
     u8 pad_3BC[0x84];
 } CarTestCar;
 
-/* fn_1_7F658 */
-struct fn_1_7F658_lbl_801A6410 {
-    u32 unk_0;
-};
 
 
 /* fn_1_7F658 */
@@ -618,15 +572,7 @@ typedef struct {
     u32 unk_414[5];
 } Sig_fn_1_7F658_Car;
 
-/* fn_1_7F934 */
-struct fn_1_7F954_lbl_1_bss_6D82C {
-    u32 unk_0;
-};
 
-/* fn_1_7F934 */
-struct fn_1_7FA04_lbl_1_bss_6D82C {
-    u32 unk_0;
-};
 
 /* fn_1_7FAA8 */
 typedef struct {
@@ -943,31 +889,8 @@ struct fn_1_83858_Arg0 {
     u8 unk_614;
 };
 
-/* fn_1_83858 */
-struct fn_1_83858_lbl_1_rodata_3508 {
-    u8 pad_0[0x10];
-    f32 unk_10;
-    u8 pad_14[0x54C];
-    f64 unk_560;
-    u8 pad_568[0x18];
-    f64 unk_580;
-    f32 unk_588;
-};
 
-/* fn_1_83858 */
-struct fn_1_83858_lbl_1_bss_6D820 {
-    u8 unk_0;
-    u8 pad_1[0x2F];
-    u32 unk_30;
-    u8 pad_34[0x124];
-    u32 unk_158;
-};
 
-/* fn_1_83858 */
-struct fn_1_83858_lbl_1_bss_9F8 {
-    u8 pad_0[0x1C];
-    u16 unk_1C;
-};
 
 /* fn_1_83858 */
 struct fn_1_83858_lbl_1_bss_CC0 {
@@ -1168,15 +1091,7 @@ Vec3 slots[5];
 
 
 
-/* fn_1_85688 */
-struct fn_1_7F954_lbl_801A6410_fn_1_85688 {
-    u32 unk_0;
-};
 
-/* fn_1_85688 */
-struct fn_1_7FA04_lbl_801A6410_fn_1_85688 {
-    u32 unk_0;
-};
 
 /* fn_1_85688 */
 typedef struct Fn195158Object_fn_1_85688 Fn195158Object_fn_1_85688;
@@ -1191,28 +1106,8 @@ struct Fn195158Object_fn_1_85688 {
     u8 unk_88[0x04];
 };
 
-/* fn_1_85688 */
-struct TargetObj_fn_1_85688 {
-    char pad[0x60];
-    char field_0x60[0xc];
-    f32 field_0x6c;
-    char pad2[0xc];
-    f32 field_0x7c;
-};
 
-/* fn_1_85688 */
-struct ModelItem_fn_1_85688 {
-    u32 flags;
-    char pad[0x1c];
-};
 
-/* fn_1_85688 */
-struct Model_fn_1_85688 {
-    char pad[0x18];
-    u16 count;
-    char pad2[0x26];
-    struct ModelItem_fn_1_85688 items[1];
-};
 
 /* fn_1_85688 */
 typedef struct Fn195158Data_fn_1_85688 Fn195158Data_fn_1_85688;
@@ -1302,18 +1197,7 @@ struct Fn196A68Object_fn_1_85688 {
     void *unk_1F4;
 };
 
-/* fn_1_85688 */
-struct Sig_fn_800713E0_fn_800713E0_Entry_fn_1_85688 {
-    u8 pad_0[0x18];
-    u16 count;
-};
 
-/* fn_1_85688 */
-struct Sig_fn_800713E0_fn_800713E0_Arg0_fn_1_85688 {
-    s32 count;
-    u8 pad_4[0x4];
-    struct Sig_fn_800713E0_fn_800713E0_Entry_fn_1_85688 **entries;
-};
 
 /* fn_1_85688 */
 typedef struct Sig_fn_1_97174_Fn197174Owner_fn_1_85688 Sig_fn_1_97174_Fn197174Owner_fn_1_85688;
@@ -1339,30 +1223,8 @@ struct fn_1_862A8_Arg1 {
 };
 
 
-/* fn_1_866B4 */
-struct fn_1_866B4_entry {
-    u8 pad_0[4];
-    s16 unk_4;
-    u8 pad_6[0x46E];
-    s8 unk_474;
-};
 
-/* fn_1_866B4 */
-struct fn_1_866B4_car {
-    u8 pad_0[0x32C];
-    struct fn_1_866B4_entry *unk_32C;
-    u8 pad_330[0x110];
-};
 
-/* fn_1_866B4 */
-struct fn_1_866B4_state {
-    u8 pad_0[0x1C];
-    struct fn_1_866B4_car *unk_1C;
-    u8 pad_20[0xA];
-    s8 unk_2A;
-    u8 pad_2B[0x1D];
-    u8 unk_48[1];
-};
 
 /* fn_1_8677C */
 struct fn_1_867CC_Arg1 {
@@ -1378,15 +1240,7 @@ typedef struct {
     u8 pad_329[0x117];
 } fn_1_86854_Entry;
 
-/* fn_1_86900 */
-struct fn_1_7F954_lbl_801A6410_fn_1_86900 {
-    u32 unk_0;
-};
 
-/* fn_1_86900 */
-struct fn_1_7FA04_lbl_801A6410_fn_1_86900 {
-    u32 unk_0;
-};
 
 /* fn_1_86900 */
 typedef struct Fn195158Object_fn_1_86900 Fn195158Object_fn_1_86900;
@@ -1401,28 +1255,8 @@ struct Fn195158Object_fn_1_86900 {
     u8 unk_88[0x04];
 };
 
-/* fn_1_86900 */
-struct TargetObj_fn_1_86900 {
-    char pad[0x60];
-    char field_0x60[0xc];
-    f32 field_0x6c;
-    char pad2[0xc];
-    f32 field_0x7c;
-};
 
-/* fn_1_86900 */
-struct ModelItem_fn_1_86900 {
-    u32 flags;
-    char pad[0x1c];
-};
 
-/* fn_1_86900 */
-struct Model_fn_1_86900 {
-    char pad[0x18];
-    u16 count;
-    char pad2[0x26];
-    struct ModelItem_fn_1_86900 items[1];
-};
 
 /* fn_1_86900 */
 typedef struct Fn195158Data_fn_1_86900 Fn195158Data_fn_1_86900;
@@ -1512,18 +1346,7 @@ struct Fn196A68Object_fn_1_86900 {
     void *unk_1F4;
 };
 
-/* fn_1_86900 */
-struct Sig_fn_800713E0_fn_800713E0_Entry_fn_1_86900 {
-    u8 pad_0[0x18];
-    u16 count;
-};
 
-/* fn_1_86900 */
-struct Sig_fn_800713E0_fn_800713E0_Arg0_fn_1_86900 {
-    s32 count;
-    u8 pad_4[0x4];
-    struct Sig_fn_800713E0_fn_800713E0_Entry_fn_1_86900 **entries;
-};
 
 /* fn_1_86900 */
 typedef struct Sig_fn_1_97174_Fn197174Owner_fn_1_86900 Sig_fn_1_97174_Fn197174Owner_fn_1_86900;
@@ -1808,15 +1631,7 @@ typedef struct {
     u32 unk_1474;
 } Racer8A1B4;
 
-/* fn_1_8B880 */
-struct fn_1_7F954_lbl_801A6410_fn_1_8B8A4 {
-    u32 unk_0;
-};
 
-/* fn_1_8B880 */
-struct fn_1_7FA04_lbl_801A6410_fn_1_8B8A4 {
-    u32 unk_0;
-};
 
 /* fn_1_8B880 */
 typedef struct Fn195158Object_fn_1_8B8A4 Fn195158Object_fn_1_8B8A4;
@@ -1831,28 +1646,8 @@ struct Fn195158Object_fn_1_8B8A4 {
     u8 unk_88[0x04];
 };
 
-/* fn_1_8B880 */
-struct TargetObj_fn_1_8B8A4 {
-    char pad[0x60];
-    char field_0x60[0xc];
-    f32 field_0x6c;
-    char pad2[0xc];
-    f32 field_0x7c;
-};
 
-/* fn_1_8B880 */
-struct ModelItem_fn_1_8B8A4 {
-    u32 flags;
-    char pad[0x1c];
-};
 
-/* fn_1_8B880 */
-struct Model_fn_1_8B8A4 {
-    char pad[0x18];
-    u16 count;
-    char pad2[0x26];
-    struct ModelItem_fn_1_8B8A4 items[1];
-};
 
 /* fn_1_8B880 */
 typedef struct Fn195158Data_fn_1_8B8A4 Fn195158Data_fn_1_8B8A4;
@@ -1942,18 +1737,7 @@ struct Fn196A68Object_fn_1_8B8A4 {
     void *unk_1F4;
 };
 
-/* fn_1_8B880 */
-struct Sig_fn_800713E0_fn_800713E0_Entry_fn_1_8B8A4 {
-    u8 pad_0[0x18];
-    u16 count;
-};
 
-/* fn_1_8B880 */
-struct Sig_fn_800713E0_fn_800713E0_Arg0_fn_1_8B8A4 {
-    s32 count;
-    u8 pad_4[0x4];
-    struct Sig_fn_800713E0_fn_800713E0_Entry_fn_1_8B8A4 **entries;
-};
 
 /* fn_1_8B880 */
 typedef struct Sig_fn_1_97174_Fn197174Owner_fn_1_8B8A4 Sig_fn_1_97174_Fn197174Owner_fn_1_8B8A4;
@@ -2042,19 +1826,7 @@ struct CarTable {
 
 
 
-/* fn_1_8C40C */
-struct fn_1_8C884_lbl_1_bss_6D838 {
-    u32 unk_0;
-};
 
-/* fn_1_8CA00 */
-struct rodata_3508 {
-f32 f[4];
-u8 pad_10[0x654];
-f64 unk_668;
-u8 pad_670[0x178];
-f64 unk_7E8;
-};
 
 /* fn_1_8CB78 */
 typedef struct {
@@ -2190,15 +1962,7 @@ u8 pad_4[0xC];
 } Obj_1_data_1FFE0;
 
 
-/* fn_1_8E084 */
-struct fn_1_7F954_lbl_801A6410_np_fn_1_8E084 {
-    u32 unk_0;
-};
 
-/* fn_1_8E084 */
-struct fn_1_7FA04_lbl_801A6410_np_fn_1_8E084 {
-    u32 unk_0;
-};
 
 /* fn_1_8E084 */
 typedef struct Fn195158Object_np_fn_1_8E084 Fn195158Object_np_fn_1_8E084;
@@ -2213,28 +1977,8 @@ struct Fn195158Object_np_fn_1_8E084 {
     u8 unk_88[0x04];
 };
 
-/* fn_1_8E084 */
-struct TargetObj_np_fn_1_8E084 {
-    char pad[0x60];
-    char field_0x60[0xc];
-    f32 field_0x6c;
-    char pad2[0xc];
-    f32 field_0x7c;
-};
 
-/* fn_1_8E084 */
-struct ModelItem_np_fn_1_8E084 {
-    u32 flags;
-    char pad[0x1c];
-};
 
-/* fn_1_8E084 */
-struct Model_np_fn_1_8E084 {
-    char pad[0x18];
-    u16 count;
-    char pad2[0x26];
-    struct ModelItem_np_fn_1_8E084 items[1];
-};
 
 /* fn_1_8E084 */
 typedef struct Fn195158Data_np_fn_1_8E084 Fn195158Data_np_fn_1_8E084;
@@ -2343,15 +2087,7 @@ typedef struct {
     u32 value;
 } GlobalObject;
 
-/* fn_1_8E4A4 */
-struct fn_1_7F954_lbl_801A6410_fn_1_8E4A4 {
-    u32 unk_0;
-};
 
-/* fn_1_8E4A4 */
-struct fn_1_7FA04_lbl_801A6410_fn_1_8E4A4 {
-    u32 unk_0;
-};
 
 /* fn_1_8E4A4 */
 typedef struct Fn195158Object_fn_1_8E4A4 Fn195158Object_fn_1_8E4A4;
@@ -2366,28 +2102,8 @@ struct Fn195158Object_fn_1_8E4A4 {
     u8 unk_88[0x04];
 };
 
-/* fn_1_8E4A4 */
-struct TargetObj_fn_1_8E4A4 {
-    char pad[0x60];
-    char field_0x60[0xc];
-    f32 field_0x6c;
-    char pad2[0xc];
-    f32 field_0x7c;
-};
 
-/* fn_1_8E4A4 */
-struct ModelItem_fn_1_8E4A4 {
-    u32 flags;
-    char pad[0x1c];
-};
 
-/* fn_1_8E4A4 */
-struct Model_fn_1_8E4A4 {
-    char pad[0x18];
-    u16 count;
-    char pad2[0x26];
-    struct ModelItem_fn_1_8E4A4 items[1];
-};
 
 /* fn_1_8E4A4 */
 typedef struct Fn195158Data_fn_1_8E4A4 Fn195158Data_fn_1_8E4A4;
@@ -2477,18 +2193,7 @@ struct Fn196A68Object_fn_1_8E4A4 {
     void *unk_1F4;
 };
 
-/* fn_1_8E4A4 */
-struct Sig_fn_800713E0_fn_800713E0_Entry_fn_1_8E4A4 {
-    u8 pad_0[0x18];
-    u16 count;
-};
 
-/* fn_1_8E4A4 */
-struct Sig_fn_800713E0_fn_800713E0_Arg0_fn_1_8E4A4 {
-    s32 count;
-    u8 pad_4[0x4];
-    struct Sig_fn_800713E0_fn_800713E0_Entry_fn_1_8E4A4 **entries;
-};
 
 /* fn_1_8E4A4 */
 typedef struct Sig_fn_1_97174_Fn197174Owner_fn_1_8E4A4 Sig_fn_1_97174_Fn197174Owner_fn_1_8E4A4;
@@ -2681,23 +2386,7 @@ typedef struct Fn8FE74Obj {
     Fn8FE74Entry unk_208[20];
 } Fn8FE74Obj;
 
-/* fn_1_900C4 */
-struct fn_1_900C4_lbl_1_bss_6E960 {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-    u32 unk_10;
-    u32 unk_14;
-    u32 unk_18;
-    u32 unk_1C;
-    u32 unk_20;
-};
 
-/* fn_1_900C4 */
-struct fn_1_900C4_lbl_1_data_27920 {
-    u32 unk_0;
-};
 
 /* fn_1_9012C, fn_1_913FC */
 typedef struct {
@@ -2941,15 +2630,7 @@ struct Fn1956B8Data {
     f32 limit;
 };
 
-/* fn_1_95158 */
-struct fn_1_7F954_lbl_801A6410_fn_1_956EC {
-    u32 unk_0;
-};
 
-/* fn_1_95158 */
-struct fn_1_7FA04_lbl_801A6410_fn_1_956EC {
-    u32 unk_0;
-};
 
 /* fn_1_95158 */
 typedef struct Fn195158Object_fn_1_956EC Fn195158Object_fn_1_956EC;
@@ -2964,28 +2645,8 @@ struct Fn195158Object_fn_1_956EC {
     u8 unk_88[0x04];
 };
 
-/* fn_1_95158 */
-struct TargetObj_fn_1_956EC {
-    char pad[0x60];
-    char field_0x60[0xc];
-    f32 field_0x6c;
-    char pad2[0xc];
-    f32 field_0x7c;
-};
 
-/* fn_1_95158 */
-struct ModelItem_fn_1_956EC {
-    u32 flags;
-    char pad[0x1c];
-};
 
-/* fn_1_95158 */
-struct Model_fn_1_956EC {
-    char pad[0x18];
-    u16 count;
-    char pad2[0x26];
-    struct ModelItem_fn_1_956EC items[1];
-};
 
 /* fn_1_95158 */
 typedef struct Fn195158Data_fn_1_956EC Fn195158Data_fn_1_956EC;
@@ -3075,18 +2736,7 @@ struct Fn196A68Object_fn_1_956EC {
     void *unk_1F4;
 };
 
-/* fn_1_95158 */
-struct Sig_fn_800713E0_fn_800713E0_Entry_fn_1_956EC {
-    u8 pad_0[0x18];
-    u16 count;
-};
 
-/* fn_1_95158 */
-struct Sig_fn_800713E0_fn_800713E0_Arg0_fn_1_956EC {
-    s32 count;
-    u8 pad_4[0x4];
-    struct Sig_fn_800713E0_fn_800713E0_Entry_fn_1_956EC **entries;
-};
 
 /* fn_1_95158 */
 typedef struct Sig_fn_1_97174_Fn197174Owner_fn_1_956EC Sig_fn_1_97174_Fn197174Owner_fn_1_956EC;
@@ -3107,21 +2757,7 @@ typedef struct Sig_fn_1_426AC_Fn1426ACObject {
     void *value;
 } Sig_fn_1_426AC_Fn1426ACObject;
 
-/* fn_1_95950 */
-struct fn_1_95950_lbl_1_data_209C0 {
-    u8 pad_0[0x35c];
-    u32 unk_35C[1];
-    u8 pad_360[0x5954];
-    u32 unk_5CB4[1];
-    u8 pad_5CB8[0x1174];
-    u32 unk_6E2C;
-};
 
-/* fn_1_95EF0 */
-struct fn_1_95EF0_Arg0 {
-    u8 pad_0[0x14C];
-    u32 unk_14C;
-};
 
 /* fn_1_95EF0 */
 /* fn_1_9617C */
@@ -3406,26 +3042,7 @@ struct fn_1_97288_Arg0 {
     char *name;
 };
 
-/* fn_1_97288 */
-struct fn_1_97288_lbl_1_rodata_3E48 {
-    u8 pad_0[0x124];
-    f32 unk_124;
-    u8 pad_128[0x4];
-    f32 unk_12C;
-    u8 pad_130[0x8];
-    f64 unk_138;
-    u8 pad_140[0x80];
-    f64 unk_1C0;
-    u8 pad_1C8[0x74];
-    f32 unk_23C;
-};
 
-/* fn_1_97288 */
-struct fn_1_97288_lbl_1_data_209C0 {
-    u8 pad_0[0x6400];
-    u32 unk_6400[6];
-    f32 unk_6418;
-};
 
 /* fn_1_977BC */
 typedef struct { u8 pad[0x4C]; f32 frame; } RobMotion;

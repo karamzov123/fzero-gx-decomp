@@ -681,17 +681,6 @@ typedef struct {
 
 
 
-struct fn_1_FD3A8_lbl_1_rodata_7600 {
-    u8 pad_0[0xC];
-    f32 unk_C;
-    u8 pad_10[0x4];
-    f32 unk_14;
-    u8 pad_18[0x4];
-    f32 unk_1C;
-    u8 pad_20[0x28];
-    u32 unk_48;
-    f32 unk_4C;
-};
 
 
 typedef enum Sig_GXInitTexObj__GXTexFmt {
@@ -896,20 +885,6 @@ void fn_1_FFA0C(void *em_raw) {
     }
 }
 
-struct fn_1_FFC60_lbl_1_rodata_76A8 {
-    f32 unk_0;
-    u8 pad_4[0x4];
-    f32 unk_8;
-    u8 pad_C[0xC];
-    f32 unk_18;
-    u8 pad_1C[0x20];
-    f32 unk_3C;
-    u8 pad_40[0x40];
-    f64 unk_80;
-    u8 pad_88[0x70];
-    f32 unk_F8;
-    f32 unk_FC;
-};
 void fn_1_FFC60(void *arg0) {
     s32 v11;
     void *v2;
@@ -978,47 +953,6 @@ void fn_1_FFC60(void *arg0) {
 
 
 
-struct fn_1_FFE7C_lbl_1_rodata_76A8 {
-    f32 unk_0;
-    u8 pad_4[0x4];
-    f32 unk_8;
-    u8 pad_C[0xC];
-    f32 unk_18;
-    u8 pad_1C[0x4];
-    f64 unk_20;
-    u8 pad_28[0x14];
-    f32 unk_3C;
-    u8 pad_40[0x8];
-    f32 unk_48;
-    u8 pad_4C[0x14];
-    f64 unk_60;
-    u8 pad_68[0xC];
-    f32 unk_74;
-    u8 pad_78[0x8];
-    f64 unk_80;
-    u8 pad_88[0x4];
-    f32 unk_8C;
-    u8 pad_90[0x4];
-    f32 unk_94;
-    u8 pad_98[0x8];
-    f32 unk_A0;
-    u8 pad_A4[0x10];
-    f32 unk_B4;
-    u8 pad_B8[0x38];
-    f32 unk_F0;
-    f32 unk_F4;
-    f32 unk_F8;
-    f32 unk_FC;
-    f32 unk_100;
-    f32 unk_104;
-    f32 unk_108;
-    f32 unk_10C;
-    f32 unk_110;
-    f32 unk_114;
-    f32 unk_118;
-    f32 unk_11C;
-    f32 unk_120;
-};
 static inline f32 fn_1_FFE7C_clamp(f32 value, f32 minimum, f32 maximum) {
     if (value < minimum) return minimum;
     if (value > maximum) return maximum;

@@ -47,7 +47,6 @@ struct fn_800589BC_Arg3 {
     u32 unk_0;
     u32 unk_4;
 };
-struct fn_800589BC_Copy8 { u32 a[2]; };
 
 u32 SJ_SplitChunk(u32 arg0, u32 arg1, struct fn_800589BC_Arg2 *arg2, struct fn_800589BC_Arg3 *arg3);
 

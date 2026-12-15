@@ -355,9 +355,6 @@ void fn_1_12B3BC(FnObj *arg0, void *arg1, void *arg2, void *arg3,
 /* fzgx:end fn_1_12B3BC */
 
 /* fzgx:begin fn_1_12B3F8 */
-struct fn_1_12B3F8_Arg5 {
-    u32 unk_0;
-};
 struct fn_1_12B3F8_lbl_1_bss_8B3A0 {
     u8 pad_0[0x94];
     u32 unk_94;
@@ -1457,7 +1454,6 @@ u8 fn_1_12E424(void *arg0, u8 *arg1) {
 
 /* fzgx:begin fn_1_12E468 */
 
-struct fn_1_12E468_Copy160 { u32 a[40]; };
 
 typedef struct CarData { u8 pad0[0x24]; void *unk_24; } CarData;
 typedef struct SelectionCar {

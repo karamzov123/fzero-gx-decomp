@@ -203,12 +203,6 @@ struct fn_1_157950_Copy88 {
     u32 mode;
     u32 tail[9];
 };
-struct fn_1_157950_lbl_1_rodata_D920 {
-    f32 unk_0;
-    f32 unk_4;
-    u8 pad_8[0x28];
-    f64 unk_30;
-};
 extern struct fn_1_157950_Copy88 lbl_1_rodata_26F8;
 extern void fn_1_49410(void);
 extern void fn_1_495B0(u32);

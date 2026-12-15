@@ -89,10 +89,6 @@ typedef s32 (*fn_1_8D210_callback)(u32);
 typedef void (*Sig_DVDOpen_DVDCallback)(s32 result, Sig_DVDOpen_DVDFileInfo *fileInfo);
 typedef void (*CARDCallback)(s32 chan, s32 result);
 
-/* fn_1_AA590 */
-struct fn_1_A7F84_lbl_801A6D00 {
-    u32 unk_0;
-};
 
 /* fn_1_AA590 */
 struct fn_1_A7F84_lbl_1_rodata_4A28 {
@@ -161,25 +157,9 @@ typedef struct {
 
 
 
-/* fn_1_AA590 */
-struct Sig_fn_80077B64_fn_80077B64_Arg0 {
-    u8 pad_0[0x4];
-    u32 unk_4;
-};
 
 
-/* fn_1_AA590 */
-struct fn_1_A9868_lbl_801A6D00 {
-    u32 unk_0;
-};
 
-/* fn_1_AA590 */
-struct Sig_fn_80077B14_fn_80077B14_Arg0 {
-    u8 pad_0[0x4];
-    u32 unk_4;
-    u8 pad_8[0x18];
-    u32 unk_20;
-};
 
 
 /* fn_1_AA590 */
@@ -672,11 +652,6 @@ struct fn_1_AAEB0_Arg0 {
     u32 unk_24;
 };
 
-/* fn_1_AAB98 */
-struct fn_1_AAEB0_lbl_1_data_35AC8 {
-    u8 pad_0[0x6AC4];
-    u32 unk_6AC4[1];
-};
 
 /* fn_1_AAB98 */
 typedef struct AAF1C_Info {
@@ -956,10 +931,6 @@ typedef struct Fn1ABE14Arg {
     u8 pad_3C[0x58];
 } Fn1ABE14Arg;
 
-/* fn_1_ABE88 */
-struct fn_1_ABE88_Arg0 {
-    u8 unk_0;
-};
 
 /* fn_1_ABE88 */
 typedef struct {
@@ -1156,11 +1127,6 @@ typedef struct Fn1AC4C4Target {
     Fn1AC4C4State *state;
 } Fn1AC4C4Target;
 
-/* fn_1_AC188 */
-struct fn_1_AC53C_Arg0 {
-    u8 pad_0[0xC];
-    u32 unk_C;
-};
 
 /* fn_1_AC188 */
 struct fn_1_AC53C_lbl_801A6410 {
@@ -1187,11 +1153,6 @@ typedef struct fn_1_AC6CC_MemCardState {
     u8 flags;
 } fn_1_AC6CC_MemCardState;
 
-/* fn_1_AC188 */
-struct fn_1_AC79C_Arg0 {
-    u8 pad_0[0xC];
-    u32 unk_C;
-};
 
 /* fn_1_AC188 */
 struct fn_1_AC79C_lbl_801A6410 {
@@ -1276,11 +1237,6 @@ typedef struct fn_1_ACA1C_MemCardState {
     u8 slot;
 } fn_1_ACA1C_MemCardState;
 
-/* fn_1_ACA00 */
-struct fn_1_ACA78_Arg0 {
-    u8 pad_0[0xC];
-    u32 unk_C;
-};
 
 /* fn_1_ACA00 */
 struct fn_1_ACA78_lbl_801A6410 {
@@ -1376,11 +1332,6 @@ typedef struct {
     s32 value_40;
 } MemcardObject_ACD04;
 
-/* fn_1_AD0A0 */
-struct fn_1_AD0A0_Arg0 {
-    u8 pad_0[0x2C];
-    u8 unk_2C;
-};
 
 /* fn_1_AD140 */
 typedef struct Fn1AD168Obj {
@@ -2210,18 +2161,8 @@ struct BF198_Arg4 {
 	s32 value;
 };
 
-/* fn_1_BF520 */
-struct fn_1_BF520_Arg4 {
-    u32 unk_0;
-};
 
-/* fn_1_BF520 */
-struct fn_1_BF520_Copy88 { u32 a[22]; };
 
-/* fn_1_BF520 */
-struct fn_1_BF520_lbl_1_rodata_4CB0 {
-    f64 unk_0;
-};
 
 /* fn_1_BF600 */
 struct fn_1_BF600_Copy88 { u32 words[22]; };
@@ -2380,12 +2321,6 @@ typedef struct {
 /* fn_1_C24A4 */
 struct fn_1_C24A4_Copy88 { u32 a[22]; };
 
-/* fn_1_C24A4 */
-struct fn_1_C24A4_Port {
-    u8 pad_0; s8 mode; u8 type; u8 pad_3; u8 busy;
-    u8 pad_5[0x25]; u8 flags; u8 pad_2B[0x25];
-    s32 present; char name[32]; u8 pad_74[0x2C];
-};
 
 /* fn_1_C24A4 */
 struct fn_1_C24A4_Request {

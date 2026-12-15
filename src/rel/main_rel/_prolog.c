@@ -20,24 +20,8 @@ struct ArenaData {
     u32 aligned_lo_size;
 };
 
-struct Bss4 {
-    u32 unk_0;
-    u32 unk_4;
-};
 
-struct BssC {
-    u32 unk_0;
-    CardSlot slot0;
-    CardSlot slot1;
-    u32 unk_44;
-};
 
-struct Bss58 {
-    u8 unk_0[0x20];
-    u32 unk_20;
-    u32 unk_24;
-    u32 unk_28;
-};
 
 extern u8 lbl_1_bss_8B3A0[];
 extern u8 lbl_1_bss_64710[];

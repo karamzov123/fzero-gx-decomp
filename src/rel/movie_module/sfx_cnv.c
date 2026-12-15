@@ -38,11 +38,6 @@ typedef struct Fn12_A5C_2 {
     s32 f14;
 } Fn12_A5C_2;
 
-struct fn_12_1578_lbl_12_rodata_60 {
-    u8 pad_0[0xF4];
-    f32 unk_F4;
-    f64 unk_F8;
-};
 
 typedef struct fn_12_D88_Arg1 {
     s32 unk_0;
@@ -140,15 +135,7 @@ typedef struct Sig_fn_12_740_MovieModule {
 } Sig_fn_12_740_MovieModule;
 
 
-struct Sig_fn_12_49AC_fn_12_49AC_Arg0 {
-    u8 pad_0[0x58];
-    u32 unk_58;
-};
 
-struct Sig_fn_12_738_MovieData {
-    u8 pad[0x64];
-    int value;
-};
 
 struct fn_12_F70_Arg1 {
     u8 pad_0[0x4];

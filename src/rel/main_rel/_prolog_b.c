@@ -1255,13 +1255,6 @@ void fn_1_3308(void) {
 }
 
 
-struct fn_1_3920_lbl_1_bss_978 {
-    u8 pad_0[8];
-    u32 probe[4];
-    u16 merged[4];
-    u8 pad_20[0x3F4 - 0x20];
-    u8 unk_3F4;
-};
 
 struct fn_1_3920_In {
     u16 val;

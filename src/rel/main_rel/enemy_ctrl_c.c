@@ -37,8 +37,6 @@ typedef struct Sprite {
     u32 unk_7C;
 } Sprite;
 
-/* _prologue */
-struct FzgxCopy_88 { u32 words[22]; };
 
 
 /* _prologue */
@@ -123,23 +121,8 @@ typedef struct {
 
 
 
-/* _prologue */
-struct CB6D8Color { u8 r, g, b, a; };
 
-/* _prologue */
-struct CB6D8Packet {
-    s32 glyph;
-    f32 x, y, z, width, height;
-    u32 unk18, unk1C, unk20, unk24, unk28;
-    f32 scale;
-    u32 mode, unk34;
-    struct CB6D8Color color;
-    u32 flags;
-    u32 unk40, unk44, unk48, unk4C, unk50, unk54;
-};
 
-/* _prologue */
-struct fn_1_CBC24_Copy88 { u32 a[1]; f32 x, y, z; u32 rest[18]; };
 
 /* _prologue */
 
@@ -147,13 +130,7 @@ struct fn_1_CBC24_Copy88 { u32 a[1]; f32 x, y, z; u32 rest[18]; };
 
 /* _prologue */
 
-/* _prologue */
-struct fn_1_CFCA4_lbl_1_rodata_5CD4 { f32 unk_0; };
 
-/* _prologue */
-struct fn_1_CC280_lbl_1_rodata_5C00 {
-    f64 unk_0;
-};
 
 /* _prologue */
 typedef struct EnemyCtrlEntry {
@@ -191,45 +168,9 @@ typedef void (*fn_1_C742C_DrawFunc)(s32, s32, s32);
 
 
 
-/* _prologue */
-struct fn_1_C7874_lbl_1_rodata_5C08 {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-    u32 unk_10;
-    u32 unk_14;
-    u32 unk_18;
-    u32 unk_1C;
-    u32 unk_20;
-    u32 unk_24;
-    u32 unk_28;
-    u32 unk_2C;
-};
 
-/* _prologue */
-struct fn_1_CD36C_lbl_1_rodata_5C48 {
-    f32 unk_0;
-};
 
-/* _prologue */
-struct fn_1_C7AA0_lbl_1_rodata_5C4C {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-    u32 unk_10;
-    u32 unk_14;
-    u32 unk_18;
-    u32 unk_1C;
-    u32 unk_20;
-    u32 unk_24;
-    u32 unk_28;
-    u32 unk_2C;
-};
 
-/* _prologue */
-struct fn_1_CFCA4_lbl_1_rodata_5C88 { f32 unk_0; };
 
 /* _prologue */
 typedef struct EnemyCtrlFace {
@@ -244,8 +185,6 @@ typedef struct EnemyCtrlFace {
     u32 unk_60;
 } EnemyCtrlFace;
 
-/* _prologue */
-struct fn_1_CFCA4_Copy88 { u32 a[22]; };
 
 /* _prologue */
 typedef struct EnemyCtrl_CA218 {
@@ -255,33 +194,11 @@ typedef struct EnemyCtrl_CA218 {
     u32 action;
 } EnemyCtrl_CA218;
 
-/* _prologue */
-struct fn_1_CA440_5D70 {
-    u32 a[4];
-};
 
 
-/* _prologue */
-struct fn_1_CB6D8_lbl_1_rodata_5E28 {
-    u32 unk_0; u32 unk_4; u32 unk_8; u32 unk_C;
-    u32 unk_10; u32 unk_14; u32 unk_18; u32 unk_1C;
-    u32 unk_20; u32 unk_24;
-};
 
-/* _prologue */
-struct fn_1_CB6D8_lbl_1_rodata_5E50 {
-    u32 unk_0; u32 unk_4; u32 unk_8; u32 unk_C;
-    u32 unk_10; u32 unk_14; u32 unk_18; u32 unk_1C;
-    u32 unk_20; u32 unk_24; u32 unk_28; u32 unk_2C;
-};
 
-/* _prologue */
-struct fn_1_CBC24_Copy40 { u32 a[10]; };
 
-/* _prologue */
-struct fn_1_CC280_lbl_1_rodata_5EC0 {
-    u32 unk_0[10];
-};
 
 /* _prologue */
 typedef struct fn_1_CD6C0_object {
@@ -295,23 +212,11 @@ typedef struct fn_1_CD6C0_object {
 } fn_1_CD6C0_object;
 
 
-/* _prologue */
-struct fn_1_CFCA4_lbl_1_rodata_5FD8 { f32 unk_0; };
 
-/* _prologue */
-struct fn_1_CFCA4_lbl_1_rodata_602C { u32 unk_0; };
 
-/* _prologue */
-struct fn_1_CFCA4_lbl_1_rodata_6030 { u32 unk_0; };
 
-/* _prologue */
-struct fn_1_CFCA4_lbl_1_rodata_6038 { u32 unk_0; };
 
-/* _prologue */
-struct fn_1_CFCA4_lbl_1_rodata_603C { f32 unk_0; };
 
-/* _prologue */
-struct fn_1_CFCA4_lbl_1_rodata_6050 { f32 unk_0; };
 
 /* _prologue */
 typedef struct {
@@ -322,8 +227,6 @@ typedef struct {
     u16 unk_18;
 } fn_1_D0428_Record;
 
-/* _prologue */
-struct fn_1_D07E0_lbl_1_bss_7ACD0 { s32 unk_0; u32 unk_4; };
 
 /* _prologue */
 typedef struct {
@@ -356,20 +259,7 @@ struct Sig_GXPeekZ_GXPeekZ_Arg2 {
 
 /* _prologue */
 
-/* fn_1_C489C */
-struct fn_1_C489C_p_lbl_1_rodata_5168_40_E12 {
-    u8 unk_0;
-    u8 pad_1[2];
-    u8 unk_3;
-    u8 pad_4[4];
-    u32 unk_8;
-};
 
-/* fn_1_C489C */
-struct fn_1_C489C_lbl_1_rodata_5168 {
-    u8 pad_0[0x40];
-    struct fn_1_C489C_p_lbl_1_rodata_5168_40_E12 unk_40[41];
-};
 
 
 
@@ -406,47 +296,20 @@ typedef struct Fn1C6ED4Enemy {
 /* fn_1_C742C */
 typedef signed char s8;
 
-/* fn_1_C7874 */
-struct fn_1_C7874_Copy88 { u32 a[22]; };
-
-/* fn_1_C7AA0 */
-struct fn_1_C7AA0_Copy88 { u32 a[22]; };
-
-
-
-/* fn_1_CA440 */
-struct fn_1_CA440_lbl_1_data_3D544 {
-    u32 unk_0[1];
-};
-
-
-
-/* fn_1_CADC4 */
-struct fn_1_CADC4_Copy88 { u32 a[22]; };
-
-/* fn_1_CADC4 */
-struct fn_1_CADC4_lbl_1_data_3D544 {
-    u32 unk_0[1];
-};
-
-/* fn_1_CAEBC */
-struct fn_1_CAEBC_Copy88 { u32 a[22]; };
-
-/* fn_1_CAEBC */
-struct fn_1_CAEBC_lbl_1_data_3D544 {
-    u32 unk_0[1];
-};
 
 
 
 
-/* fn_1_CB424 */
-struct Cb424_msg {
-	s32 unk_0;
-	f32 unk_4;
-	f32 unk_8;
-	u32 unk_C[19];
-};
+
+
+
+
+
+
+
+
+
+
 
 /* fn_1_CB424 */
 union Cb424_col {
@@ -459,60 +322,18 @@ union Cb424_col {
 	} c;
 };
 
-/* fn_1_CB424 */
-struct Cb424_out {
-	f32 unk_0;
-	f32 unk_4;
-	f32 unk_8;
-	f32 unk_C;
-	f32 unk_10;
-	u32 unk_14;
-	s32 unk_18;
-	union Cb424_col unk_1C;
-	union Cb424_col unk_20;
-};
-
-/* fn_1_CB6D8 */
-struct CB6D8Input {
-    f32 x, y, width, height, scale;
-    u32 time;
-    s32 rank;
-    u32 flags;
-    struct CB6D8Color color;
-};
-
-/* fn_1_CC280 */
-struct fn_1_CC280_Copy88 { u32 a[22]; };
-
-/* fn_1_CC280 */
-struct fn_1_CC280_lbl_1_data_3D544 {
-    u32 unk_0[1];
-};
-
-/* fn_1_CD36C */
-struct fn_1_CD36C_Copy88 { u32 a[22]; };
 
 
 
 
-/* fn_1_CFA4C */
-struct fn_1_CFA4C_Copy88 { u32 a[22]; };
-
-/* fn_1_CFF94 */
-struct fn_1_CFF94_Copy88 { u32 a[22]; };
 
 
-/* fn_1_D07C4 */
-struct fn_1_D07C4_lbl_1_bss_7ACA0_0_E12 {
-    u8 pad_0[0x4];
-    u32 unk_4;
-    u8 pad_8[0x4];
-};
 
-/* fn_1_D07C4 */
-struct fn_1_D07C4_lbl_1_bss_7ACA0 {
-    struct fn_1_D07C4_lbl_1_bss_7ACA0_0_E12 unk_0[1];
-};
+
+
+
+
+
 
 
 /* fn_1_D0E74 */

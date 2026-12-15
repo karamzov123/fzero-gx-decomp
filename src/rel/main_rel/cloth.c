@@ -52,8 +52,6 @@ typedef struct { u8 pad_0[0x20]; void *unk_20; } Obj_1_bss_38454_Sub;
 typedef struct { u8 pad_0[0x8]; Obj_1_bss_38454_Sub *unk_8; } Obj_1_bss_38454_Cloth;
 
 typedef struct Point1024C4 { u8 pad[0x10]; Vec3 pos; } Point1024C4;
-struct fn_1_10240C_lbl_801A6410 { u32 unk_0; };
-struct fn_1_101AE8_lbl_801A6410 { u32 unk_0; };
 struct fn_1_101BC4_Copy12 { u32 a[3]; };
 struct Obj1024F8 { u8 pad_0[0x4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20; };
 struct fn_1_101BC4_Sig_fn_80077B14_fn_80077B14_Arg0 { u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20; };

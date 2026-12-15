@@ -152,10 +152,6 @@ Out *fn_1_41518(In *p) {
     return out;
 }
 
-struct fn_1_41850_Arg0 {
-    u8 pad_0[0x2];
-    u16 unk_2;
-};
 struct fn_1_41850_Node {
     u8 pad_0[0x28];
     void *unk_28;

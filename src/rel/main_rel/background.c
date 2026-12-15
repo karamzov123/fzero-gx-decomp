@@ -127,10 +127,6 @@ typedef struct {
     s8 unk_1;
 } Obj9C;
 
-struct fn_1_98804_Arg0 {
-    u32 unk_0;
-    u32 unk_4;
-};
 
 typedef struct fn_1_9AF80_Sub {
     u8 pad_0[0x8];
@@ -211,17 +207,8 @@ typedef struct fn_1_9AF80_Obj {
 
 
 
-struct FormatTable {
-    const char *fmt[44][6];
-};
 
-struct FormatEntry {
-    s16 f[5];
-};
 
-struct EntryTable {
-    struct FormatEntry e[44];
-};
 
 typedef s32 (*FilterCallback)(u32, void *);
 

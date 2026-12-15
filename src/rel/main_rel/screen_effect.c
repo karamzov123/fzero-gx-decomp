@@ -539,22 +539,6 @@ void fn_1_72980(Fn_1_72980_Obj *arg0) {
     }
 }
 
-struct fn_1_729F8_Data {
-    u8 pad_0[0x150];
-    u8 unk_150[4];
-    f32 unk_154;
-    f32 unk_158;
-};
-struct fn_1_729F8_RoData {
-    u32 w0;
-    u32 w1;
-    u32 w2;
-    u32 w3;
-    u32 w4;
-    u32 w5;
-    u32 w6;
-    u32 w7;
-};
 struct fn_1_75D84_Rect;
 struct fn_1_75D84_Size;
 struct fn_1_761B8_Arg0;

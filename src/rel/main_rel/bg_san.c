@@ -1628,10 +1628,6 @@ void fn_1_DA3A0(void *arg0) {
 }
 
 extern void fn_1_46B4(u32, u32, const char *, int);
-struct fn_1_DA6A8_Copy12 { u32 a[3]; };
-struct fn_1_DA6A8_lbl_801A6410 {
-    u32 unk_0;
-};
 
 struct FzgxCopy_12 { u32 words[3]; };
 void fn_1_DA6A8(void *arg0, u32 arg1) {

@@ -92,29 +92,6 @@ typedef struct {
     f32 m[12];
 } Mtx;
 
-/* fn_1_4E220 */
-struct Arg0 {
-    u32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    u32 unk_18;
-    u32 unk_1C;
-    u32 unk_20;
-    u32 unk_24;
-    s16 unk_28;
-    u8 pad_2A[0x6];
-    u32 unk_30;
-    u32 unk_34;
-    u32 unk_38;
-    u32 unk_3C;
-    s32 unk_40;
-    u16 unk_44;
-    u16 unk_46;
-    u32 unk_48;
-};
 
 /* fn_1_4EDAC */
 typedef struct DrawFields {

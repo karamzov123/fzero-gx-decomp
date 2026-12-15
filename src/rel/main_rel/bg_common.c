@@ -1361,12 +1361,6 @@ extern s32 fn_1_58C4(void);
 extern void lbl_8006DCA4(void);
 
 
-struct fn_1_1049E0_lbl_801A63C0 { u32 unk_0; };
-struct fn_1_1049E0_sub {
-    u8 pad_0[0xC];
-    s16 unk_C;
-    u8 pad_E[0x2];
-};
 extern u32 lbl_801A63C0;
 extern s16 camera_get_mode(void);
 extern s16 fn_1_3F0C8(void);

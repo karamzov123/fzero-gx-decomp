@@ -23,9 +23,6 @@ struct fn_1_A7F84_lbl_801A6D00 {
     u32 unk_0;
 };
 
-struct fn_1_A7F84_lbl_1_rodata_4A28 {
-    f32 unk_0;
-};
 
 typedef struct FnA8528Config {
     u8 pad_0c[0x0c];
@@ -36,23 +33,7 @@ typedef struct FnA8528Config {
     f32 unk_2c;
 } FnA8528Config;
 
-struct fn_1_A9868_lbl_1_rodata_4AA0 {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-    u32 unk_10;
-    u32 unk_14;
-    u32 unk_18;
-    u32 unk_1C;
-    u32 unk_20;
-    f32 unk_24;
-    f32 unk_28;
-    f32 unk_2C;
-    f32 unk_30;
-};
 
-struct FzgxCopy_88 { u32 words[22]; };
 
 typedef struct FnA861CVehicle {
     u8 pad_0[8];
@@ -68,19 +49,6 @@ typedef struct FnA861CVehicle {
 } FnA861CVehicle;
 
 
-struct Sig_fn_800737E4_fn_800737E4_Arg0 {
-    f32 unk_0;
-    u8 pad_4[0x4];
-    f32 unk_8;
-    f32 unk_C;
-    u8 pad_10[0x4];
-    f32 unk_14;
-    f32 unk_18;
-    f32 unk_1C;
-    u8 pad_20[0x8];
-    f32 unk_28;
-    f32 unk_2C;
-};
 
 typedef struct {
     u8 kind;
@@ -106,10 +74,6 @@ typedef struct FnA8834Camera {
     u8 unk_18c[4];
 } FnA8834Camera;
 
-struct Sig_fn_80077B64_fn_80077B64_Arg0 {
-    u8 pad_0[0x4];
-    u32 unk_4;
-};
 
 typedef struct FnA8834Vehicle {
     u8 pad_0[8];
@@ -124,16 +88,7 @@ typedef struct FnA8834Vehicle {
     f32 unk_1fc;
 } FnA8834Vehicle;
 
-struct fn_1_A9868_lbl_801A6D00 {
-    u32 unk_0;
-};
 
-struct Sig_fn_80077B14_fn_80077B14_Arg0 {
-    u8 pad_0[0x4];
-    u32 unk_4;
-    u8 pad_8[0x18];
-    u32 unk_20;
-};
 
 typedef struct {
     signed char gpr;
@@ -208,16 +163,7 @@ typedef s32 (*fn_1_8D210_callback)(u32);
 
 
 
-struct Sig_fn_800713E0_fn_800713E0_Entry {
-    u8 pad_0[0x18];
-    u16 count;
-};
 
-struct Sig_fn_800713E0_fn_800713E0_Arg0 {
-    s32 count;
-    u8 pad_4[0x4];
-    struct Sig_fn_800713E0_fn_800713E0_Entry **entries;
-};
 
 typedef struct Fn195158Object Fn195158Object;
 
@@ -941,13 +887,7 @@ lbl_8006DB30();
 
 
 
-struct fn_1_7F954_lbl_801A6410 {
-    u32 unk_0;
-};
 
-struct fn_1_7FA04_lbl_801A6410 {
-    u32 unk_0;
-};
 
 
 
@@ -957,25 +897,8 @@ struct fn_1_7FA04_lbl_801A6410 {
 typedef struct Fn195158Object Fn195158Object;
 
 
-struct TargetObj {
-    char pad[0x60];
-    char field_0x60[0xc];
-    f32 field_0x6c;
-    char pad2[0xc];
-    f32 field_0x7c;
-};
 
-struct ModelItem {
-    u32 flags;
-    char pad[0x1c];
-};
 
-struct Model {
-    char pad[0x18];
-    u16 count;
-    char pad2[0x26];
-    struct ModelItem items[1];
-};
 
 
 

@@ -29,12 +29,6 @@ struct fn_1_DA7E4_Sub {
     u32 unk_BD8;
 };
 
-struct fn_1_DA7E4_lbl_1_data_2A7E0 {
-    u8 pad_0[0x2C];
-    u32 unk_2C;
-    u8 pad_30[0xC];
-    struct fn_1_DA7E4_Sub *unk_3C;
-};
 
 extern u32 fn_1_58C4();
 

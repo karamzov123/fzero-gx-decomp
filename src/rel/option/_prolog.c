@@ -7,8 +7,6 @@
 #include "dolphin/GXVert.h"
 #include "mathutil_sum_of_sq_2.h"
 
-/* fn_4_250 */
-struct fn_4_250_Copy88 { u32 a[22]; };
 
 /* fn_4_250 */
 
@@ -148,13 +146,9 @@ typedef signed short s16;
 typedef double f64;
 
 
-/* fn_4_40C4 */
-struct fn_4_40C4_Copy88 { u32 a[22]; };
 
 /* fn_4_40C4 */
 
-/* fn_4_40C4 */
-struct D { u8 pad[0x20]; char *t20[6]; u8 pad38[0x8e0-0x38]; char *t8E0[8]; char *t900[8]; };
 
 /* fn_4_467C */
 

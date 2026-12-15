@@ -9,43 +9,10 @@
  * psq_l/psq_st and paired-single arithmetic, return through shared entry labels and have no
  * compiler frames; the remaining routines are C. */
 
-typedef struct Vec4 {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-} Vec4;
 
-typedef struct {
-    Vec3 pos;
-    Vec3 dir;
-} VecPair;
 
-typedef struct {
-    Vec3 dir;
-    Vec3 up;
-} DirUp;
 
-typedef struct {
-    s16 angle_y;
-    s16 angle_x;
-    s16 angle_z;
-} EulerAngles;
 
-typedef struct {
-    f32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    f32 unk_18;
-    f32 unk_1C;
-    f32 unk_20;
-    f32 unk_24;
-    f32 unk_28;
-    f32 unk_2C;
-} Mat34;
 
 extern f32 (*lbl_801A6D00)[4];
 

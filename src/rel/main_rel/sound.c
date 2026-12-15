@@ -133,7 +133,6 @@ typedef struct {
 } SoundObject;
 
 
-struct fn_1_A0D7C_lbl_801A6410 { u32 unk_0; };
 
 typedef struct Sig_DVDOpen_DVDFileInfo Sig_DVDOpen_DVDFileInfo;
 
@@ -1637,30 +1636,6 @@ void fn_1_9FF9C(void) {
     lbl_1_bss_6EAB0 = 0;
 }
 
-struct fn_1_9FFD8_lbl_1_bss_6EA98 {
-    u32 unk_0;
-    u8 pad_4[0x9];
-    u8 unk_D;
-    u8 unk_E;
-    u8 pad_F[0x9];
-    u8 unk_18;
-    u8 pad_19[0x3];
-    u32 unk_1C;
-    u16 unk_20;
-    u8 pad_22[0x2];
-    f32 unk_24;
-    f32 unk_28;
-    u8 unk_2C;
-    u8 unk_2D;
-    u8 unk_2E;
-    u8 pad_2F[0x1];
-    u32 unk_30;
-    u32 unk_34;
-    u32 unk_38;
-};
-struct fn_1_9FFD8_lbl_801A6410 {
-    u32 unk_0;
-};
 
 
 
@@ -2999,20 +2974,6 @@ void fn_1_A266C(void) {
     }
 }
 
-struct fn_1_A2A70_lbl_1_bss_6EA98 {
-    u8 pad_0[0x1C];
-    u32 unk_1C;
-    u8 pad_20[0x4];
-    f32 unk_24;
-    f32 unk_28;
-    u8 pad_2C[0xC];
-    void **unk_38;
-    u8 pad_3C[0x774];
-    u8 unk_7B0[4];
-    u8 pad_7B4[0xD4];
-    f32 unk_888;
-    f32 unk_88C;
-};
 
 
 

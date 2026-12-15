@@ -88,12 +88,6 @@ void GXEnableTexOffsets(GXTexCoordID coord, u8 line_enable, u8 point_enable) {
     gx->bpSentNot = 0;
 }
 
-typedef struct {
-    u8 pad0[0x204];
-    u32 field204;
-    u8 pad208[0x2ec];
-    u32 field4f4;
-} GxState;
 
 void GXSetCullMode(GXCullMode mode) {
     switch (mode) { /* the hardware numbers the two single-sided modes the other way round */

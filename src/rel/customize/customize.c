@@ -1275,11 +1275,8 @@ static void message_position(s32 y) {
 
 /* ==== fn_3_E64 ==== */
 
-struct fn_3_E64_Entry { u8 pad_390[0x390]; u32 flags; u8 pad_394[0x10]; u32 ready; u8 pad_3a8[0x98]; };
 
-struct fn_3_4C58_Copy160 { u32 a[41]; };
 
-struct fn_3_E64_InitData { u32 words[41]; };
 
 CUSTOMIZE_LOCAL void fn_3_E64(u8 *arg0) {
     GXColor from = {0xA0, 0x50, 0x50, 0x00};
@@ -2631,13 +2628,6 @@ static inline void load_items(void) {
 
 /* ==== fn_3_4F08 ==== */
 
-struct F0 {
-    u32 flags;
-    u32 pad_4;
-    s16 unk_8;
-    s16 unk_A;
-    s16 unk_C;
-};
 
 void fn_3_4F08(void) {
     s16 i;

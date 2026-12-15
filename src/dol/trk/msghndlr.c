@@ -453,9 +453,6 @@ s32 TRKDoWriteMemory(TRKBuffer *buffer) {
     return TRKSendACK(buffer);
 }
 
-struct fn_8008A3C0_Msg {
-    u8 a[2052];
-};
 
 s32 TRKDoReadMemory(TRKBuffer *buffer) {
     MEMORY_BUFFER(data);

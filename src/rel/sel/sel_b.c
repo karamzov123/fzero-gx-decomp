@@ -291,31 +291,6 @@ struct fn_10_D044_lbl_1_bss_8B3A0 {
     s16 unk_148;
 };
 /* fn_10_D044 */
-struct fn_10_D044_lbl_10_rodata_158 {
-    u8 pad_0[0x3C];
-    u32 unk_3C;
-    u32 unk_40;
-    f32 unk_44;
-    f32 unk_48;
-    f32 unk_4C;
-    f32 unk_50;
-    f32 unk_54;
-    f32 unk_58;
-    f32 unk_5C;
-    f32 unk_60;
-    f32 unk_64;
-    f32 unk_68;
-    f32 unk_6C;
-    f32 unk_70;
-    f32 unk_74;
-    f32 unk_78;
-    f32 unk_7C;
-    f32 unk_80;
-    f32 unk_84;
-    f64 unk_88;
-    f64 unk_90;
-};
-/* fn_10_D044 */
 struct fn_10_D044_lbl_801A66A8 {
     u32 unk_0;
 };
@@ -398,16 +373,6 @@ typedef struct Sig_fn_1_152840_Entry {
     u32 flags;
 } Sig_fn_1_152840_Entry;
 /* fn_10_D5D4 */
-struct E9C8 { u8 pad[10]; s8 id; u8 pad2; };
-/* fn_10_D5D4 */
-struct fn_10_9788_lbl_1_bss_962 {
-    s16 unk_0;
-};
-/* fn_10_D5D4 */
-struct fn_4_D420_lbl_801A6410 {
-u32 unk_0;
-};
-/* fn_10_D5D4 */
 typedef struct {
     u8 pad[0x324];
     u32 a;
@@ -437,22 +402,6 @@ typedef struct Fn10BD64 {
     u8 padA[0x8A];
     u32 flags94;
 } Fn10BD64;
-/* fn_10_D5D4 */
-struct fn_10_73AC_S9C8 { u8 pad[10]; s8 status; u8 padB; };
-/* fn_10_D5D4 */
-struct fn_10_8F0C_S9C8 {
-    u8 pad0[0xa];
-    s8 unk_A;
-    u8 pad1[1];
-};
-/* fn_10_D5D4 */
-struct ControllerState { u8 pad_0[10]; s8 unk_A; u8 pad_B; };
-/* fn_10_D5D4 */
-struct fn_10_CB20_S9C8 {
-    u8 pad0[0xa];
-    s8 fa;
-    u8 pad1;
-};
 /* fn_10_D5D4 */
 typedef struct SelContext {
     u8 pad[0xa4];
@@ -513,77 +462,6 @@ typedef struct {
     u32 flags;
 } fn_10_BEF8_SelState;
 /* fn_10_D5D4 */
-struct NavigationTable { s16 entry[12][8]; };
-/* fn_10_D5D4 */
-struct fn_10_13D64_lbl_10_rodata_158 {
-    u8 pad_0[0x58];
-    f32 unk_58;
-    u8 pad_5C[0x134];
-    f32 unk_190;
-    u8 pad_194[0xC4];
-    f32 unk_258;
-    u8 pad_25C[0x34];
-    f32 unk_290;
-    u8 pad_294[0x208];
-    f32 unk_49C;
-};
-/* fn_10_D5D4 */
-struct fn_10_13E18_lbl_10_rodata_158 {
-    u8 pad_0[0x58];
-    f32 unk_58;
-    u8 pad_5C[0x134];
-    f32 unk_190;
-    u8 pad_194[0xC4];
-    f32 unk_258;
-    u8 pad_25C[0x34];
-    f32 unk_290;
-    u8 pad_294[0x208];
-    f32 unk_49C;
-};
-/* fn_10_D5D4 */
-struct fn_10_1BCD0_lbl_10_rodata_158 {
-    u8 pad_0[0x48];
-    f32 unk_48;
-    f32 unk_4C;
-    u8 pad_50[0x8];
-    f32 unk_58;
-    u8 pad_5C[0xF4];
-    f32 unk_150;
-    u8 pad_154[0x23C];
-    f32 unk_390;
-    u8 pad_394[0x10C];
-    f32 unk_4A0;
-    u8 pad_4A4[0x388];
-    f32 unk_82C;
-    u8 pad_830[0x7A8];
-    u32 unk_FD8;
-    u32 unk_FDC;
-    u32 unk_FE0;
-    u32 unk_FE4;
-    f32 unk_FE8;
-    f32 unk_FEC;
-    f32 unk_FF0;
-};
-/* fn_10_D5D4 */
-struct fn_10_1E398_lbl_10_rodata_158 {
-    u8 pad_0[0x174];
-    f32 unk_174;
-    u8 pad_178[0x180];
-    f32 unk_2F8;
-    f32 unk_2FC;
-};
-/* fn_10_D5D4 */
-struct fn_10_1E67C_lbl_10_rodata_158 {
-    u8 pad_0[0x48];
-    f32 unk_48;
-    u8 pad_4C[0xC];
-    f32 unk_58;
-    u8 pad_5C[0xBC];
-    f32 unk_118;
-    u8 pad_11C[0xEE4];
-    f32 unk_1000;
-};
-/* fn_10_D5D4 */
 typedef struct { u8 pad_0[4]; s16 unk_4,unk_6,unk_8; u8 pad_A[0x9A]; u8 *items; } Panel;
 /* fn_10_D5D4 */
 struct fn_10_18A50_Arg0 {
@@ -638,24 +516,6 @@ typedef struct {
     u8 field_1e;
     u8 field_1f;
 } fn_10_2287C_SelObject;
-/* fn_10_D5D4 */
-struct fn_8_D630_rodata {
-u8 pad_0[0x6A8];
-f64 unk_6A8;
-f64 unk_6B0;
-f64 unk_6B8;
-f32 unk_6C0;
-f32 unk_6C4;
-f64 unk_6C8;
-f32 unk_6D0;
-u8 pad_6D4[0x4];
-f64 unk_6D8;
-f64 unk_6E0;
-f32 unk_6E8;
-f32 unk_6EC;
-f64 unk_6F0;
-f64 unk_6F8;
-};
 /* fn_10_D5D4 */
 struct fn_8_D630_obj {
 u8 unk_0;
@@ -727,24 +587,6 @@ typedef struct fn_10_E600_SelState {
     u8 pad_a8[0x38];
     u32 selections[4];
 } fn_10_E600_SelState;
-/* fn_10_F050 */
-struct fn_10_F050_lbl_10_rodata_158 {
-    u8 pad_0[0x44];
-    f32 unk_44;
-    f32 unk_48;
-    u8 pad_4C[0xC];
-    f32 unk_58;
-    u8 pad_5C[0x1C];
-    f32 unk_78;
-    f32 unk_7C;
-    u8 pad_80[0x8];
-    f64 unk_88;
-    f64 unk_90;
-    u8 pad_98[0x130];
-    f32 unk_1C8;
-    f32 unk_1CC;
-    f32 unk_1D0;
-};
 /* sel_debug_course_select */
 typedef struct CourseSelectPanel {
     u8 pad_0[0x8C];
@@ -848,20 +690,11 @@ struct fn_10_10168_lbl_1_bss_8B3A0 {
     u8 unk_9E;
 };
 /* fn_10_10168 */
-struct fn_10_10168_lbl_10_rodata_158 {
-    u8 pad_0[0x280];
-    f32 unk_280;
-};
-/* fn_10_10168 */
 struct fn_10_10168_SelPlayer { u8 pad_0[14]; s16 machine; u8 pad_10[16]; };
 /* fn_10_10168 */
 struct fn_10_10168_SelEntry { s16 unk_0; u8 pad_2[2]; u32 unk_4; };
 /* fn_10_10168 */
 struct fn_10_10168_SelRow { struct fn_10_10168_SelEntry entry[19]; };
-/* fn_10_107D4 */
-struct fn_10_107D4_lbl_10_rodata_158 {
- u8 pad_0[0x2B0]; u32 unk_2B0; u32 unk_2B4;
-};
 /* fn_10_10E34 */
 typedef struct {
     u8 pad_0[0x9E];
@@ -986,42 +819,6 @@ typedef struct {
     SelTblEntry entries[4];
     u8 pad_84[0x10];
 } SelTbl;
-/* fn_10_13B24 */
-struct fn_10_13B24_entry {
-    u8 pad_0[0xE];
-    s16 unk_E;
-    u8 pad_10[0x10];
-};
-/* fn_10_13B24 */
-struct fn_10_13B24_color {
-    u8 c[4];
-};
-/* fn_10_13D64 */
-struct fn_10_13D64_fn_10_13D64_lbl_10_rodata_158 {
-    u8 pad_0[0x58];
-    f32 unk_58;
-    u8 pad_5C[0x134];
-    f32 unk_190;
-    u8 pad_194[0xC4];
-    f32 unk_258;
-    u8 pad_25C[0x34];
-    f32 unk_290;
-    u8 pad_294[0x208];
-    f32 unk_49C;
-};
-/* fn_10_13E18 */
-struct fn_10_13E18_fn_10_13E18_lbl_10_rodata_158 {
-    u8 pad_0[0x58];
-    f32 unk_58;
-    u8 pad_5C[0x134];
-    f32 unk_190;
-    u8 pad_194[0xC4];
-    f32 unk_258;
-    u8 pad_25C[0x34];
-    f32 unk_290;
-    u8 pad_294[0x208];
-    f32 unk_49C;
-};
 /* fn_10_13ECC */
 struct fn_10_13ECC_Copy144 { u32 a[36]; };
 /* fn_10_13ECC */
@@ -1096,12 +893,6 @@ struct fn_10_15B20_lbl_1_bss_8B3A0 {
 /* fn_10_1615C */
 typedef struct { u8 field_0; u8 field_1; u16 field_2; u8 field_4; u8 pad_5[3]; u8 field_8; u8 field_9; u16 field_a; u8 field_c[3]; u8 field_f; u8 field_10; u8 field_11; u8 field_12; u8 pad_13; u16 field_14; u8 pad_16[2]; u16 field_18; u8 pad_1a[6]; } Sig_fn_1_128E8C_FnData;
 /* fn_10_1615C */
-/* fn_10_1615C */
-struct fn_10_1615C_Widths { u16 v[7]; };
-/* fn_10_1615C */
-struct fn_10_1615C_Steps { u16 v[6]; };
-/* fn_10_1615C */
-struct fn_10_1615C_Lengths { s32 v[7]; };
 
 /* fn_10_175F0 */
 typedef struct { u8 pad[0x90]; s16 unk_90; u16 pad92; u32 unk_94; } Panel175F0;
@@ -1133,57 +924,6 @@ struct Sig_fn_1_52250_fn_1_52250_Arg1 {
     f32 unk_0;
     u8 pad_4[0x8];
     f32 unk_C;
-};
-/* fn_10_17E44 */
-struct fn_10_17E44_lbl_10_rodata_158 {
-    u8 pad_0[0x44];
-    f32 unk_44;
-    f32 unk_48;
-    f32 unk_4C;
-    u8 pad_50[0x4];
-    f32 unk_54;
-    u8 pad_58[0x10];
-    f32 unk_68;
-    u8 pad_6C[0x1C];
-    f64 unk_88;
-    u8 pad_90[0x84];
-    f32 unk_114;
-    u8 pad_118[0x48];
-    f32 unk_160;
-    u8 pad_164[0x3C];
-    f32 unk_1A0;
-    u8 pad_1A4[0x1C];
-    f32 unk_1C0;
-    u8 pad_1C4[0xA8];
-    f32 unk_26C;
-    u8 pad_270[0x1C];
-    f32 unk_28C;
-    u8 pad_290[0x50];
-    f32 unk_2E0;
-    u8 pad_2E4[0x20];
-    f32 unk_304;
-    u8 pad_308[0xA0];
-    f32 unk_3A8;
-    u8 pad_3AC[0xE8];
-    f32 unk_494;
-    u8 pad_498[0x254];
-    f32 unk_6EC;
-    f32 unk_6F0;
-    u8 pad_6F4[0x8];
-    f32 unk_6FC;
-    u8 pad_700[0x1C];
-    f32 unk_71C;
-    u8 pad_720[0xB0];
-    u32 unk_7D0;
-    u32 unk_7D4;
-    f32 unk_7D8;
-    f32 unk_7DC;
-    f32 unk_7E0;
-    f32 unk_7E4;
-    f32 unk_7E8;
-    f32 unk_7EC;
-    f32 unk_7F0;
-    f32 unk_7F4;
 };
 /* fn_10_18A50 */
 typedef struct {
@@ -1284,27 +1024,6 @@ typedef struct {
 } fn_10_19C90_Entry;
 /* fn_10_19EC8 */
 typedef struct { s16 x, y, w, h; } SelRect;
-/* fn_10_19F70 */
-struct fn_10_19F70_lbl_10_rodata_158 {
-    u8 pad_0[0x44];
-    f32 unk_44;
-    u8 pad_48[0x4];
-    f32 unk_4C;
-    u8 pad_50[0x18];
-    f32 unk_68;
-    u8 pad_6C[0x1c];
-    f64 unk_88;
-    f64 unk_90;
-    u8 pad_98[0x328];
-    f32 unk_3C0;
-    u8 pad_3C4[0x7AC];
-    f32 unk_B70;
-    f32 unk_B74;
-    f32 unk_B78;
-    f32 unk_B7C;
-    f32 unk_B80;
-    f32 unk_B84;
-};
 /* fn_10_1A8B0 */
 typedef struct Sig_fn_10_C258_SelContext {
     u8 pad[0xa4];
@@ -1341,139 +1060,7 @@ enum Sig_parse_format_argument_options {
     Sig_parse_format_wchar_argument
 };
 /* fn_10_1BFC4 */
-struct fn_10_1BFC4_pool {
-    u8 pad_0[0x48];
-    f32 unk_48;
-    u8 pad_4C[0x24];
-    f32 unk_70;
-    u8 pad_74[0x14];
-    f64 unk_88;
-    u8 pad_90[0x100];
-    f32 unk_190;
-    u8 pad_194[0x108];
-    f32 unk_29C;
-    u8 pad_2A0[0x8];
-    f32 unk_2A8;
-    u8 pad_2AC[0x58];
-    f32 unk_304;
-    u8 pad_308[0x500];
-    f32 unk_808;
-    u8 pad_80C[0x7E8];
-    u32 unk_FF4;
-    f32 unk_FF8;
-    f32 unk_FFC;
-    f32 unk_1000;
-    f32 unk_1004;
-};
-/* fn_10_1BFC4 */
 /* fn_10_1C2D8 */
-/* fn_10_1D314 */
-struct RData {
-    u8 pad_0[0x44];
-    f32 unk_44;
-    f32 unk_48;
-    f32 unk_4C;
-    u8 pad_50[0x14];
-    f32 unk_64;
-    u8 pad_68[0x20];
-    f64 unk_88;
-    u8 pad_90[0x68];
-    f32 unk_F8;
-    u8 pad_FC[0x14];
-    f32 unk_110;
-    u8 pad_114[0x1C];
-    f32 unk_130;
-    u8 pad_134[0x4];
-    f32 unk_138;
-    u8 pad_13C[0x24];
-    f32 unk_160;
-    u8 pad_164[0xF4];
-    f32 unk_258;
-    u8 pad_25C[0x3C];
-    f32 unk_298;
-    u8 pad_29C[0xC];
-    f32 unk_2A8;
-    u8 pad_2AC[0x58];
-    f32 unk_304;
-    u8 pad_308[0x8];
-    f32 unk_310;
-    u8 pad_314[0xAC];
-    f32 unk_3C0;
-    u8 pad_3C4[0x34C];
-    f32 unk_710;
-    u8 pad_714[0x490];
-    f32 unk_BA4;
-    u8 pad_BA8[0x4B0];
-    f64 unk_1058;
-    f64 unk_1060;
-    u8 pad_1068[0x3C];
-    u32 unk_10A4;
-    u32 unk_10A8;
-    u32 unk_10AC;
-    u32 unk_10B0;
-    u32 unk_10B4;
-    u32 unk_10B8;
-    u32 unk_10BC;
-    u32 unk_10C0;
-    u32 unk_10C4;
-    u32 unk_10C8;
-    u32 unk_10CC;
-    u32 unk_10D0;
-    u32 unk_10D4;
-    u32 unk_10D8;
-    u32 unk_10DC;
-    u32 unk_10E0;
-    u32 unk_10E4;
-    u32 unk_10E8;
-    u32 unk_10EC;
-    u32 unk_10F0;
-    u32 unk_10F4;
-    u32 unk_10F8;
-    u32 unk_10FC;
-    u32 unk_1100;
-    u32 unk_1104;
-    u32 unk_1108;
-    u32 unk_110C;
-    f32 unk_1110;
-    f32 unk_1114;
-    f32 unk_1118;
-};
-/* fn_10_1D314 */
-struct DataD00 {
-    u8     pad_0000[0x338];
-    char   str_0338[0x11C0];
-    u32    unk_14F8[0xF0D];
-    char   str_512C[0x8];
-    char   str_5134[0x504];
-    char  *tbl_5638[0x26];
-    u32    tbl_56D0[0x33];
-    u32    tbl_579C[0x9];
-    u32    tbl_57C0[0x3F];
-    char  *tbl_58BC[0xA];
-    char  *tbl_58E4[0x16];
-    char  *tbl_593C[0x14];
-    char  *tbl_598C[0x8];
-    char  *tbl_59AC[0xF];
-    u32    tbl_59E8[0x16];
-    char   str_5A40[0x4];
-    char   str_5A44[0x10];
-    char   str_5A54[0x8];
-    char   str_5A5C[0x8];
-    char   str_5A64[0x20];
-    char   str_5A84[0x4];
-    char   str_5A88[0x8];
-};
-/* fn_10_1E67C */
-struct fn_10_1E67C_fn_10_1E67C_lbl_10_rodata_158 {
-    u8 pad_0[0x48];
-    f32 unk_48;
-    u8 pad_4C[0xC];
-    f32 unk_58;
-    u8 pad_5C[0xBC];
-    f32 unk_118;
-    u8 pad_11C[0xEE4];
-    f32 unk_1000;
-};
 /* fn_10_1E6F4 */
 typedef struct {
     u32 f0;
@@ -1513,99 +1100,8 @@ typedef struct {
     s32 f20;
 } fn_10_1EF04_Arg;
 /* fn_10_1EF04 */
-/* fn_10_1F688 */
-struct fn_10_1F688_lbl_10_rodata_158 {
-    u8 pad_0[0x48];
-    f32 unk_48;
-    u8 pad_4C[0x3C];
-    f64 unk_88;
-    f64 unk_90;
-    u8 pad_98[0x98];
-    f32 unk_130;
-    f32 unk_134;
-    f32 unk_138;
-    u8 pad_13C[0x4];
-    f32 unk_140;
-    u8 pad_144[0x30];
-    f32 unk_174;
-    u8 pad_178[0xE0];
-    f32 unk_258;
-    u8 pad_25C[0x108];
-    f32 unk_364;
-    u8 pad_368[0x1E4];
-    f32 unk_54C;
-    u8 pad_550[0x198];
-    f32 unk_6E8;
-    u8 pad_6EC[0x14];
-    f32 unk_700;
-    u8 pad_704[0xC];
-    f32 unk_710;
-    u8 pad_714[0xAD4];
-    u32 unk_11E8;
-    u32 unk_11EC;
-    s32 unk_11F0[6];
-    f32 unk_1208;
-    f32 unk_120C;
-    f32 unk_1210;
-};
 /* fn_10_200D8 */
 struct fn_10_200D8_Offsets { s32 a[6]; };
-/* fn_10_210F0 */
-struct fn_10_210F0_lbl_10_rodata_158 {
-    u8 pad_0[0x44];
-    f32 unk_44;
-    f32 unk_48;
-    u8 pad_4C[0xC];
-    f32 unk_58;
-    u8 pad_5C[0x2C];
-    f64 unk_88;
-    f64 unk_90;
-    u8 pad_98[0x80];
-    f32 unk_118;
-    u8 pad_11C[0x18];
-    f32 unk_134;
-    u8 pad_138[0x28];
-    f32 unk_160;
-    u8 pad_164[0x2C];
-    f32 unk_190;
-    u8 pad_194[0x14];
-    f32 unk_1A8;
-    f32 unk_1AC;
-    u8 pad_1B0[0xDC];
-    f32 unk_28C;
-    u8 pad_290[0xC];
-    f32 unk_29C;
-    u8 pad_2A0[0x8];
-    f32 unk_2A8;
-    u8 pad_2AC[0x14];
-    f32 unk_2C0;
-    u8 pad_2C4[0x4];
-    f32 unk_2C8;
-    u8 pad_2CC[0xE0];
-    f32 unk_3AC;
-    u8 pad_3B0[0x2A4];
-    f32 unk_654;
-    u8 pad_658[0xB4];
-    f32 unk_70C;
-    u8 pad_710[0x474];
-    f32 unk_B84;
-    u8 pad_B88[0x630];
-    f32 unk_11B8;
-    u8 pad_11BC[0xB4];
-    f32 unk_1270;
-    u8 pad_1274[0x4];
-    f32 unk_1278;
-    f32 unk_127C;
-    f32 unk_1280;
-    f32 unk_1284;
-    f32 unk_1288;
-    f32 unk_128C;
-    f32 unk_1290;
-};
-/* fn_10_210F0 */
-struct fn_10_210F0_lbl_801A66A0 {
-    u32 unk_0;
-};
 /* fn_10_21C44 */
 typedef struct {
     u32 field0;
@@ -1613,22 +1109,6 @@ typedef struct {
     u8 field81A0;
     u8 pad_81A1[0x1f];
 } BigRecord;
-/* fn_10_21E30 */
-struct fn_10_21E30_lbl_10_rodata_158 {
-u8 pad_0[0x58]; f32 unk_58;
-u8 pad_5C[0x1FC]; f32 unk_258;
-u8 pad_25C[0xD00]; f32 unk_F5C;
-u8 pad_F60[0x258]; f32 unk_11B8;
-u8 pad_11BC[0x18C];
-u32 unk_1348; u32 unk_134C; u32 unk_1350; u32 unk_1354; u32 unk_1358;
-u16 unk_135C; u8 pad_135E[2];
-u32 unk_1360; u32 unk_1364; u32 unk_1368; u32 unk_136C;
-u8 pad_1370[0x2C]; f32 unk_139C;
-};
-/* fn_10_21E30 */
-struct fn_10_21E30_lbl_1_bss_8B3A0 {
-u8 pad_0[8]; s16 unk_8; u8 pad_A[0x86]; s16 unk_90;
-};
 /* fn_10_2228C */
 typedef struct {
     u8 pad_00[0x22];
@@ -1638,84 +1118,6 @@ typedef struct {
     u8 pad_00[0xa4];
     SelGlobalsState *state;
 } SelGlobals;
-/* fn_10_22998 */
-struct fn_10_22998_lbl_10_rodata_158 {
-    u8 pad_0[0x44];
-    f32 unk_44;
-    f32 unk_48;
-    f32 unk_4C;
-    u8 pad_50[0x8];
-    f32 unk_58;
-    u8 pad_5C[0x2C];
-    f64 unk_88;
-    u8 pad_90[0x88];
-    f32 unk_118;
-    u8 pad_11C[0x18];
-    f32 unk_134;
-    u8 pad_138[0x70];
-    f32 unk_1A8;
-    u8 pad_1AC[0x14];
-    f32 unk_1C0;
-    u8 pad_1C4[0xC];
-    f32 unk_1D0;
-    u8 pad_1D4[0x8C];
-    f32 unk_260;
-    f32 unk_264;
-    u8 pad_268[0x4];
-    f32 unk_26C;
-    u8 pad_270[0x20];
-    f32 unk_290;
-    u8 pad_294[0x4];
-    f32 unk_298;
-    u8 pad_29C[0x44];
-    f32 unk_2E0;
-    u8 pad_2E4[0x18];
-    f32 unk_2FC;
-    u8 pad_300[0x20];
-    f32 unk_320;
-    u8 pad_324[0x84];
-    f32 unk_3A8;
-    u8 pad_3AC[0x94];
-    f32 unk_440;
-    u8 pad_444[0x58];
-    f32 unk_49C;
-    u8 pad_4A0[0x1B4];
-    f32 unk_654;
-    u8 pad_658[0x4];
-    f32 unk_65C;
-    u8 pad_660[0x96C];
-    f32 unk_FCC;
-    u8 pad_FD0[0x28];
-    f32 unk_FF8;
-    f32 unk_FFC;
-    u8 pad_1000[0x78];
-    f32 unk_1078;
-    u8 pad_107C[0x13C];
-    f32 unk_11B8;
-    u8 pad_11BC[0x24];
-    f32 unk_11E0;
-    u8 pad_11E4[0x94];
-    f32 unk_1278;
-    u8 pad_127C[0x124];
-    f32 unk_13A0;
-    u8 pad_13A4[0xC];
-    u32 unk_13B0;
-    u32 unk_13B4;
-    u32 unk_13B8;
-    u32 unk_13BC;
-    f32 unk_13C0;
-    f32 unk_13C4;
-    f32 unk_13C8;
-    f32 unk_13CC;
-    f32 unk_13D0;
-    f32 unk_13D4;
-    f32 unk_13D8;
-    f32 unk_13DC;
-    f32 unk_13E0;
-    f32 unk_13E4;
-    f32 unk_13E8;
-    f32 unk_13EC;
-};
 /* fn_10_22998 */
 struct fn_10_22998_lbl_10_bss_55CE0 {
     u8 unk_0;

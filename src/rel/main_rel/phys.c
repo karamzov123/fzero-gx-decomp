@@ -38,13 +38,7 @@ typedef unsigned long long u64;
 typedef unsigned short u16;
 
 
-struct fn_1_E35F0_lbl_801A6410 {
-    u32 unk_0;
-};
 
-struct fn_1_E7E00_lbl_801A6410 {
-    u32 unk_0;
-};
 
 typedef unsigned long size_t;
 

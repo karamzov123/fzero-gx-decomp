@@ -715,10 +715,6 @@ struct fn_1_5BF70_Arg0 {
     s32 unk_10;
 };
 
-/* fn_1_5BF70 */
-struct fn_1_5BF70_lbl_1_data_1D628 {
-    u32 unk_0;
-};
 
 /* fn_1_5BFF0 */
 struct fn_1_5BFF0_Arg0 {
@@ -968,10 +964,6 @@ typedef struct Fn5D91CObj {
     u8 unk_b8[4];
 } Fn5D91CObj;
 
-/* fn_1_5DFA4 */
-struct fn_1_6400_lbl_801A6410 {
-    u32 unk_0;
-};
 
 
 
@@ -1150,10 +1142,6 @@ struct fn_1_5F5C8_Arg0 {
     u32 unk_10;
 };
 
-/* fn_1_5F5C8 */
-struct fn_1_5F5C8_lbl_1_data_1D628 {
-    u32 unk_0;
-};
 
 /* fn_1_5F654 */
 typedef struct fn_1_5F654_Effect {
@@ -1603,26 +1591,6 @@ typedef struct {
     void *unk_20;
 } EffectChild;
 
-/* fn_1_61EF4 */
-struct P {
-    u8 pad_0[0xC];
-    f32 unk_C;
-    u8 pad_10[0x18];
-    f32 unk_28;
-    u8 pad_2C[0xC];
-    f64 unk_38;
-    u8 pad_40[0x20];
-    f32 unk_60;
-    f32 unk_64;
-    u8 pad_68[0xC];
-    f32 unk_74;
-    u8 pad_78[0x54];
-    f32 unk_CC;
-    f32 unk_D0;
-    f32 unk_D4;
-    f32 unk_D8;
-    f32 unk_DC;
-};
 
 
 /* fn_1_61EF4 */
@@ -1814,15 +1782,7 @@ typedef struct {
 
 
 
-/* fn_1_635BC */
-struct fn_1_7F954_lbl_801A6410 {
-    u32 unk_0;
-};
 
-/* fn_1_635BC */
-struct fn_1_7FA04_lbl_801A6410 {
-    u32 unk_0;
-};
 
 
 
@@ -1845,28 +1805,8 @@ struct Fn195158Object_635BC {
     u8 unk_88[0x04];
 };
 
-/* fn_1_635BC */
-struct TargetObj {
-    char pad[0x60];
-    char field_0x60[0xc];
-    f32 field_0x6c;
-    char pad2[0xc];
-    f32 field_0x7c;
-};
 
-/* fn_1_635BC */
-struct ModelItem {
-    u32 flags;
-    char pad[0x1c];
-};
 
-/* fn_1_635BC */
-struct Model {
-    char pad[0x18];
-    u16 count;
-    char pad2[0x26];
-    struct ModelItem items[1];
-};
 
 
 
