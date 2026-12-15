@@ -1588,3 +1588,12 @@ same jump-into-loop is written as C at -O3 and -O4.
 
 `T x = 0;` at the point of the file where the owning code stands puts x there in .bss; writing the definition without
 the initialiser places it at its first use, which is why a helper that touched it first was used as a device.
+
+### Lifetime splitting is switched off by an asm statement that names the variable (gxutil.c fn_80072014)
+
+`#pragma opt_lifetimes off` keeps a variable from being split into one web per assignment. The same effect comes
+from the source: with `register u32 reg;` and `asm { mr reg, reg }` anywhere in the function the register-word chain
+(`rlwinm r0; mr r10,r0; rlwimi r10`) of fn_80072014 is retail's, 0 rows in USA, Japan and PAL, with no pragma. An asm
+statement that emits an instruction but does not name reg disables splitting for the whole function too, with a
+different allocation; an empty `asm { }` does nothing. This explains the mechanism only: retail has no asm there, so
+the pragma stays marked as a device.
