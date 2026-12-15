@@ -388,7 +388,13 @@ static inline f32 mot_vec_sq_len(const MotVec3 *v) {
  *   last (add, addi), whatever the grouping in the source. So the original had the sum in a variable of its own
  *   that the optimizer did not forward into `p += ...`; a local with one use is always forwarded, and no form
  *   that stops this without the pragma was found. The 3 and the 1 are also not folded into 4, so they were not
- *   in one expression. */
+ *   in one expression.
+ * - Reader forms were measured too (no second caller exists: nothing else in the file advances a byte cursor, so none
+ *   of them can be justified as a shared helper). `p += 4` as a plain statement folds whatever the form; a macro or an
+ *   inline taking `u8 **` that returns the advanced cursor (`quat = SKIP(p, 4); quat2 = SKIP(p, 0x10);`) closes the
+ *   top of the loop (6 lines left, the same as the plain `quat = p += 4`); a take-and-return-old reader, a call
+ *   argument `from_quat(p += 4)`, a cursor kept in a struct (90 lines) and an integer cursor (50 lines) do not. The
+ *   three-instruction tail does not change under any reader, macro, cast, `-~length` or type form. */
 #pragma opt_propagation off
 static inline void fn_1_4247C_set(MotVec3 *v) {
     v->x = 1.0f;
