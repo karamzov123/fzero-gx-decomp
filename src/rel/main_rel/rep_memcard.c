@@ -430,7 +430,7 @@ void fn_1_155120(void) {
     case '[':
         fn_1_A8EB0(20, 20);
         while ((ch = *state->unk_10) != ']') {
-            /* REVIEW NOTE: inferred spelling. The character is read through the object's name here and through
+            /* WARNING: compiler-diff device, not original code (circumstantial evidence below; owner may downgrade). The character is read through the object's name here and through
              * `state` everywhere else. Retail loads the cursor and the character again at the top of the loop
              * body, right after the loop test loaded them, and then still uses the test's copy of the cursor for
              * the second byte. MWCC merges two reads of one expression when nothing is stored between them, so
