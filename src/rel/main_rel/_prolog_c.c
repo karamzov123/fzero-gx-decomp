@@ -33,7 +33,11 @@ void fn_1_3BDC(u32 arg0) {
  * all keep it in a register. Three forms give retail: this qualifier, a read of the parameter as another type of
  * the same size (`*(u32 *)&arg0`), and a local union written as s32 and read as u32. Nothing shows which, if any,
  * the original had. Narrow parameter types (u8, s8, s16, char), plain or K&R, give 11 to 14 rows; a read through
- * `*(u32 *)&arg0` gives 0 rows too, so it is not evidence for the qualifier either. */
+ * `*(u32 *)&arg0` gives 0 rows too, so it is not evidence for the qualifier either.
+ * Round 4: GFZP01 and GFZJ01 spill identically. F-Zero AX's counterpart (evidence only, nothing copied) also
+ * stores r3 to 8(r1) before OSGetTick and reloads it after, while its start function keeps the index in r31 as
+ * here, so the spill comes from the original source. Also measured with no change (11 rows): a void * parameter,
+ * a local for the tick, passing arg0 to the unprototyped OSGetTick, and 26 file flag combinations. */
 u32 fn_1_3C18(volatile s32 arg0) /* volatile: retail spills the slot index to the frame across OSGetTick */
 {
     return ((OSGetTick() - ((u32 *)(((u8 *)&lbl_1_bss_D7C)))[arg0]) * 8) / (OS_TIMER_CLOCK / 125000);
