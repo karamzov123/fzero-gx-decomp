@@ -246,7 +246,7 @@ static inline f32 clamp01(f32 x) {
     return x;
 }
 
-void fn_7_41FC(StoryContext *context) {
+void Scenario_Main(StoryContext *context) {
     StoryTrigger *t;
     s32 *timer;
     u32 i;
@@ -328,7 +328,7 @@ void fn_7_41FC(StoryContext *context) {
 }
 
 #if VERSION == VERSION_JPN
-void fn_7_44DC(void) {
+void Scenario_Disp(void) {
     FontDrawPacket packet;
 
     if (lbl_7_bss_1978 != 0) {
@@ -348,7 +348,7 @@ void fn_7_44DC(void) {
     }
 }
 #else
-void fn_7_44DC(void) {
+void Scenario_Disp(void) {
     FontDrawPacket packet;
     u8 i;
 

@@ -92,7 +92,7 @@ extern u32 lbl_1_bss_7ADE8[40];
 extern void fn_1_DCE60(void *);
 extern u32 fn_1_435C(u32 value);
 extern s32 fn_1_3F8C(char *name, void *func, void *arg, u32 priority);
-extern void fn_1_DCED0(void);
+extern void FixCameraExec(void);
 extern void fn_1_550A8(void);
 extern void fn_1_550E0(void);
 extern void fn_1_54E00(void *value);
@@ -117,8 +117,8 @@ extern s16 fn_1_6B48(s32 value);
 extern u32 fn_1_6D2C(u32);
 extern s32 fn_1_8708(s32 mode, f32 *value0, f32 *value1);
 extern void fn_1_727C(void);
-extern void fn_1_6394(void);
-extern void fn_1_63D4(void);
+extern void CameraExec(void);
+extern void CameraDisp(void);
 extern void camera_get_extended_state_storage(Obj_1_bss_F68_Target *);
 extern Obj_1_bss_F68_Target *camera_get_state_object(void);
 extern void camera_update_state(Obj_1_bss_F68_Target *);
@@ -181,9 +181,9 @@ void fn_1_5124(u32 arg0, u32 arg1) {
     lbl_1_bss_F68->unk_4C = lbl_1_data_3314;
 
     fn_1_435C(lbl_1_bss_F68->unk_50);
-    lbl_1_bss_F68->unk_24 = fn_1_3F8C("CameraExec", fn_1_6394, 0, 0x15);
+    lbl_1_bss_F68->unk_24 = fn_1_3F8C("CameraExec", CameraExec, 0, 0x15);
     fn_1_435C(lbl_1_bss_F68->unk_54);
-    lbl_1_bss_F68->unk_46 = fn_1_3F8C("CameraDisp", fn_1_63D4, 0, 0x18);
+    lbl_1_bss_F68->unk_46 = fn_1_3F8C("CameraDisp", CameraDisp, 0, 0x18);
     fn_1_DF74();
 }
 
@@ -233,8 +233,8 @@ extern u32 fn_1_434C(void);
 extern void fn_1_8298(s8);
 extern void fn_1_847C(s8);
 extern void fn_1_857C(s8);
-extern void fn_1_90E0(void);
-extern void fn_1_EE44(void);
+extern void GameCameraExec(void);
+extern void LiveCameraExec(void);
 extern u32 fn_1_EBE4(void *, s32, u32, f32);
 
 typedef struct {
@@ -368,7 +368,7 @@ s8 fn_1_5370(s8 arg0, s32 arg1) {
         fn_1_8D08(item, f);
         fn_1_435C(state->unk_0->unk_50);
         state->unk_0->list0[state->unk_0->num0++] =
-            fn_1_3F8C("GameCameraExec", fn_1_90E0, item, 0x14);
+            fn_1_3F8C("GameCameraExec", GameCameraExec, item, 0x14);
     }
 
     if (flag) {
@@ -380,7 +380,7 @@ s8 fn_1_5370(s8 arg0, s32 arg1) {
         }
         fn_1_435C(state->unk_0->unk_50);
         state->unk_0->list0[state->unk_0->num0++] =
-            fn_1_3F8C("LiveCameraExec", fn_1_EE44, state->unk_8, 0x14);
+            fn_1_3F8C("LiveCameraExec", LiveCameraExec, state->unk_8, 0x14);
     }
 
     fn_1_435C(t);
@@ -837,14 +837,14 @@ void fn_1_627C(void) {
     fn_80074188(0, 0, width, height);
 }
 
-void fn_1_6394(void) {
+void CameraExec(void) {
     fn_1_DA6C(live_camera);
     fn_1_DE14(live_camera);
     fn_1_E174();
 }
 
  // Update the camera using the active camera object.
-void fn_1_63D4(void) {
+void CameraDisp(void) {
     fn_1_F3D0(live_camera);
 }
 
@@ -2294,7 +2294,7 @@ extern u32 lbl_1_bss_7ADE8[40];
 
 
 extern void fn_1_DCE60(void *);
-extern void fn_1_DCED0(void);
+extern void FixCameraExec(void);
 
 void fn_1_857C(s8 arg0) {
     s16 index;
@@ -2305,7 +2305,7 @@ void fn_1_857C(s8 arg0) {
     fn_1_A6FE8();
     fn_1_DCE60(lbl_1_data_3310);
     fn_1_435C((*(fn_1_857C_Fn847C_CameraState * *)&lbl_1_bss_F68)->unk_50);
-    result = fn_1_3F8C("FixCameraExec", fn_1_DCED0, lbl_1_data_3310, 0x14);
+    result = fn_1_3F8C("FixCameraExec", FixCameraExec, lbl_1_data_3310, 0x14);
     {
         fn_1_857C_Fn847C_CameraState *camera = (*(fn_1_857C_Fn847C_CameraState * *)&lbl_1_bss_F68);
         index = camera->unk_22;

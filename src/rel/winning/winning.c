@@ -333,16 +333,16 @@ extern void fn_1_584D4(void);
 extern void fn_1_58854(void);
 extern void fn_1_7BA48(u32);
 extern u32 fn_1_7BA08(u32, u32, u32);
-extern void fn_1_7BAF8(void);
+extern void LightMain(void);
 extern void fn_1_7BB80(LightObj *, int);
 extern void fn_1_7BCCC(Vec3 *);
 extern void fn_1_7BD6C(int);
-extern void fn_1_789E8(void);
-extern void fn_1_78EBC(void);
+extern void StageCalc(void);
+extern void StageDisp(void);
 extern u32 fn_1_79100(void);
 extern void fn_1_7ACDC(u32);
-extern void fn_1_7E9C4(void);
-extern void fn_1_7EAE8();
+extern void FogMain(void);
+extern void FogOff();
 extern void fn_1_80058(s8, CarEntry *);
 extern void fn_1_817C0(void);
 extern void fn_1_81834(u8, s8, s8);
@@ -360,17 +360,17 @@ extern void fn_1_8E728(WinRob *, u8);
 extern void fn_1_8F198(WinRob *, s32, u32, u32);
 extern void fn_1_8F45C(WinRob *, s32, u32, u32);
 extern void fn_1_8F494(void *);
-extern void fn_1_8F62C(void *context);
-extern void fn_1_92530(WinRob *);
+extern void RobExec(void *context);
+extern void RobDispClip(WinRob *);
 extern void fn_1_934CC(WinRob *, RobAnim *, const char *);
 extern void fn_1_981C4(void);
 extern void fn_1_982C4(void);
 extern void fn_1_98230(void);
-extern void fn_1_9835C(void);
+extern void BurnerDisp(void);
 extern void fn_1_9A578(void);
-extern void fn_1_9A5CC(void);
+extern void BackGroundCalc(void);
 extern void fn_1_9A770(void);
-extern void fn_1_9A7BC(void);
+extern void BackGroundDisp(void);
 extern void fn_1_A0680(void);
 extern void fn_1_A0AA4(void);
 extern void fn_1_A1588(void *, u32);
@@ -385,7 +385,7 @@ extern u8 fn_1_B7C00(void);
 extern void fn_1_C2454(void);
 extern s32 fn_1_C24A4(void);
 extern void fn_1_C3A0C(void *);
-extern void fn_1_C42F4(void);
+extern void EnemyTotalControlMain(void);
 extern void fn_1_C47B4(void);
 extern void fn_1_C6F80(u32);
 extern void fn_1_CFCA4(f32, f32, const char *, f32);
@@ -408,9 +408,9 @@ extern void fn_1_15B588(void);
 extern void fn_1_15B5CC(void);
 extern void fn_1_15B610(void);
 extern void fn_1_15B654(void);
-extern void fn_1_157820(void);
+extern void StaffRollMain(void);
 extern void fn_1_1577D0(u32, u32, f32);
-extern void fn_1_1578C4(void);
+extern void StaffRollDisp(void);
 extern void fn_1_22E8C(WinCar *, CarParam *);
 extern void fn_80007AB4(GXColor *);
 extern void fn_80008BA8(void *, void *, u32);
@@ -460,19 +460,19 @@ void fn_15_1D7C(void);
 void fn_15_1DF4(void);
 void fn_15_1EE0(void);
 void fn_15_1F28(u32 arg0, u32 arg1);
-void fn_15_2228(void);
-void fn_15_2274(void);
+void WinningCalc(void);
+void WinningDisp(void);
 void fn_15_236C(u32 arg0, u32 arg1);
 void fn_15_2458(s16 id, s16 slot, s16 index, u32 kind);
 void fn_15_2620(WinRob *rob);
-void fn_15_27D4(WinRob *rob);
+void set_winner_rank(WinRob *rob);
 void fn_15_2AE4(void);
 void fn_15_2CEC(void);
 void fn_15_2CF0(void);
 void fn_15_2D74(void);
 void fn_15_2E8C(void);
 void fn_15_30E8(void);
-void fn_15_3174(WinRob *rob);
+void set_other_rob_pos(WinRob *rob);
 void fn_15_3368(s32 racer);
 void fn_15_38FC(void);
 void fn_15_398C(void);
@@ -1027,9 +1027,9 @@ void fn_15_FCC(void) {
     if (lbl_15_bss_14 & 2) {
         fn_1_1577D0(1, 1, 1.0f);
         fn_1_435C(lbl_15_bss_C);
-        fn_1_3F8C("StaffRollMain", fn_1_157820, NULL, 2);
+        fn_1_3F8C("StaffRollMain", StaffRollMain, NULL, 2);
         fn_1_435C(lbl_15_bss_10);
-        fn_1_3F8C("StaffRollDisp", fn_1_1578C4, NULL, 2);
+        fn_1_3F8C("StaffRollDisp", StaffRollDisp, NULL, 2);
     }
     lbl_15_bss_50 = 0;
     lbl_15_bss_54 = 0;
@@ -1385,12 +1385,12 @@ void fn_15_1F28(u32 arg0, u32 arg1) {
     }
     lbl_15_bss_8 = fn_1_45D0(lbl_801A6410, fn_1_7BA08(0x20, 0x20, 0x40), "winning.c", 0x647);
     fn_1_435C(arg0);
-    fn_1_3F8C("WinningCalc", fn_15_2228, NULL, 5);
+    fn_1_3F8C("WinningCalc", WinningCalc, NULL, 5);
     fn_1_435C(arg1);
     fn_1_7BA48(lbl_15_bss_8);
-    fn_1_3F8C("LightMain", fn_1_7BAF8, (void *)lbl_15_bss_8, 3);
+    fn_1_3F8C("LightMain", LightMain, (void *)lbl_15_bss_8, 3);
     fn_1_3F8C("mot_light_calc", fn_15_537C, NULL, 5);
-    fn_1_3F8C("WinningDisp", fn_15_2274, NULL, 10);
+    fn_1_3F8C("WinningDisp", WinningDisp, NULL, 10);
     fn_1_3F8C("mot_light_disp", fn_15_545C, NULL, 11);
     fn_15_3A14();
     {
@@ -1429,8 +1429,8 @@ void fn_15_1F28(u32 arg0, u32 arg1) {
 }
 /* fzgx:end fn_15_1F28 */
 
-/* fzgx:begin fn_15_2228 */
-void fn_15_2228(void) {
+/* fzgx:begin WinningCalc */
+void WinningCalc(void) {
     if (lbl_15_bss_14 & 0x80000000) {
         fn_15_4124();
     }
@@ -1440,10 +1440,10 @@ void fn_15_2228(void) {
         fn_15_401C();
     }
 }
-/* fzgx:end fn_15_2228 */
+/* fzgx:end WinningCalc */
 
-/* fzgx:begin fn_15_2274 */
-void fn_15_2274(void) {
+/* fzgx:begin WinningDisp */
+void WinningDisp(void) {
     if (lbl_15_bss_14 & 0x80000000) {
         fn_15_435C();
     }
@@ -1481,7 +1481,7 @@ void fn_15_2274(void) {
         fn_15_2D74();
     }
 }
-/* fzgx:end fn_15_2274 */
+/* fzgx:end WinningDisp */
 
 /* fzgx:begin fn_15_236C */
 void fn_15_236C(u32 arg0, u32 arg1) {
@@ -1547,10 +1547,10 @@ void fn_15_2458(s16 id, s16 slot, s16 index, u32 kind) {
     rob->flags |= 0xC0000000U;
     rob->unk_4C4 = index;
     fn_1_435C(lbl_15_bss_74);
-    fn_1_3F8C("RobExec", fn_1_8F62C, rob, 10);
-    fn_1_3F8C("set_winner_rank", fn_15_27D4, rob, 11);
+    fn_1_3F8C("RobExec", RobExec, rob, 10);
+    fn_1_3F8C("set_winner_rank", set_winner_rank, rob, 11);
     fn_1_435C(lbl_15_bss_78);
-    fn_1_3F8C("RobDispClip", fn_1_92530, rob, 10);
+    fn_1_3F8C("RobDispClip", RobDispClip, rob, 10);
 }
 /* fzgx:end fn_15_2458 */
 
@@ -1616,8 +1616,8 @@ void fn_15_2620(WinRob *rob) {
 }
 /* fzgx:end fn_15_2620 */
 
-/* fzgx:begin fn_15_27D4 */
-void fn_15_27D4(WinRob *rob) {
+/* fzgx:begin set_winner_rank */
+void set_winner_rank(WinRob *rob) {
     StageInfo *info = lbl_1_data_2A7E0.info;
 
     switch (rob->unk_4C4) {
@@ -1690,7 +1690,7 @@ void fn_15_27D4(WinRob *rob) {
         rob->flags |= 0x20000000;
     }
 }
-/* fzgx:end fn_15_27D4 */
+/* fzgx:end set_winner_rank */
 
 /* fzgx:begin fn_15_2AE4 */
 void fn_15_2AE4(void) {
@@ -1867,11 +1867,11 @@ void fn_15_30E8(void) {
 }
 /* fzgx:end fn_15_30E8 */
 
-/* fzgx:begin fn_15_3174 */
+/* fzgx:begin set_other_rob_pos */
 /* Places a pilot in one of four rows by its number, with two exceptions, then turns the place by the stage's matrix.
  * F-Zero AX (disc GFZJ8P Rev C, fzD.winning.rel, address 90002d00) sets each place with a call of vec_set_xyz, and
  * GX has the same constants. */
-void fn_15_3174(WinRob *rob) {
+void set_other_rob_pos(WinRob *rob) {
     s16 n = rob->unk_4C4;
     StageInfo *info = lbl_1_data_2A7E0.info;
 
@@ -1894,7 +1894,7 @@ void fn_15_3174(WinRob *rob) {
     lbl_8006E1B0(&rob->unk_A8, &rob->unk_A8);
     rob->unk_B8 = 1.0f;
 }
-/* fzgx:end fn_15_3174 */
+/* fzgx:end set_other_rob_pos */
 
 /* fzgx:begin fn_15_3368 */
 static inline void winning_rob_create(s16 id) {
@@ -1907,10 +1907,10 @@ static inline void winning_rob_create(s16 id) {
     rob->flags |= 0xC0000000U;
     rob->unk_4C4 = lbl_15_bss_CE;
     fn_1_435C(lbl_15_bss_74);
-    fn_1_3F8C("RobExec", fn_1_8F62C, rob, 10);
-    fn_1_3F8C("set_other_rob_pos", fn_15_3174, rob, 11);
+    fn_1_3F8C("RobExec", RobExec, rob, 10);
+    fn_1_3F8C("set_other_rob_pos", set_other_rob_pos, rob, 11);
     fn_1_435C(lbl_15_bss_78);
-    fn_1_3F8C("RobDispClip", fn_1_92530, rob, 10);
+    fn_1_3F8C("RobDispClip", RobDispClip, rob, 10);
 }
 
 void fn_15_3368(s32 racer) {
@@ -1985,14 +1985,14 @@ void fn_15_398C(void) {
 /* fzgx:begin fn_15_3A14 */
 void fn_15_3A14(void) {
     fn_1_435C(lbl_15_bss_74);
-    fn_1_3F8C("StageCalc", fn_1_789E8, NULL, 21);
-    fn_1_3F8C("BackGroundCalc", fn_1_9A5CC, NULL, 23);
+    fn_1_3F8C("StageCalc", StageCalc, NULL, 21);
+    fn_1_3F8C("BackGroundCalc", BackGroundCalc, NULL, 23);
     fn_1_435C(lbl_15_bss_78);
-    fn_1_3F8C("FogMain", fn_1_7E9C4, NULL, 4);
-    fn_1_3F8C("FogOff", fn_1_7EAE8, NULL, 29);
-    fn_1_3F8C("StageDisp", fn_1_78EBC, NULL, 7);
-    fn_1_3F8C("BackGroundDisp", fn_1_9A7BC, NULL, 10);
-    fn_1_7EAE8();
+    fn_1_3F8C("FogMain", FogMain, NULL, 4);
+    fn_1_3F8C("FogOff", FogOff, NULL, 29);
+    fn_1_3F8C("StageDisp", StageDisp, NULL, 7);
+    fn_1_3F8C("BackGroundDisp", BackGroundDisp, NULL, 10);
+    FogOff();
     fn_1_7ACDC(50);
 }
 /* fzgx:end fn_15_3A14 */
@@ -2006,7 +2006,7 @@ void fn_15_3AFC(void) {
 /* fzgx:begin fn_15_3B00 */
 void fn_15_3B00(void) {
     fn_1_79100();
-    fn_1_7EAE8();
+    FogOff();
 }
 /* fzgx:end fn_15_3B00 */
 
@@ -2052,7 +2052,7 @@ void fn_15_3B24(void) {
     fn_1_435C(lbl_15_bss_24);
     fn_1_3F8C("Burner", fn_1_98230, NULL, 10);
     fn_1_435C(lbl_15_bss_28);
-    fn_1_3F8C("BurnerDisp", fn_1_9835C, NULL, 21);
+    fn_1_3F8C("BurnerDisp", BurnerDisp, NULL, 21);
     fn_1_584D4();
     lbl_15_bss_150 = fn_1_4630(lbl_801A6410, 0x14B8, "winning.c", 0xA66);
     *lbl_15_bss_150 |= 0x20C040;
@@ -2133,7 +2133,7 @@ void fn_15_3B24(void) {
     }
     fn_1_C3A0C(fn_1_86254(0));
     fn_1_435C(lbl_15_bss_24);
-    fn_1_3F8C("EnemyTotalControlMain", fn_1_C42F4, fn_1_86254(0), 2);
+    fn_1_3F8C("EnemyTotalControlMain", EnemyTotalControlMain, fn_1_86254(0), 2);
     fn_1_4310(0);
     fn_1_861B4();
     if (lbl_15_bss_14 & 0x40000000) {

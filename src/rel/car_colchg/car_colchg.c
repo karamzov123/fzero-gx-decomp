@@ -119,7 +119,7 @@ extern void fn_1_8CED0(void *, u16, u16);
 extern void fn_1_8D0A4(void *);
 extern void fn_1_8D168(void *);
 extern void fn_1_8D3F8(void *, void *, s32 (*)(ColchgCar *), void *);
-extern void fn_1_7BAF8(void);
+extern void LightMain(void);
 extern void fn_8006CE1C(f32);
 extern void fn_80074CF4(f32, f32, f32);
 extern void fn_1_A8EB0(int, int);
@@ -156,7 +156,7 @@ extern void fn_1_1300(void);
 
 void fn_9_298(void);
 void fn_9_2E0(void);
-void fn_9_1AFC(void);
+void light_calc(void);
 void fn_9_1C54(void);
 void colchg_menu_disp(void);
 void colchg_selcar_disp(ColchgCar *cars);
@@ -164,7 +164,7 @@ void colchg_selmate_disp(ColchgCar *cars);
 void colchg_chgcol_disp(ColchgCar *cars);
 void colchg_ezsel_disp(void);
 void colchg_save_disp(void);
-void fn_9_1AC4(void);
+void colchg_load_disp(void);
 void fn_9_1BCC(void);
 s32 fn_9_120C(ColchgCar *car);
 s32 fn_9_1310(ColchgCar *car);
@@ -202,8 +202,8 @@ void _prolog(void) {
     fn_8006CE1C(0.0f);
     fn_80074CF4(0.25f, 0.25f, 0.25f);
     fn_1_435C(lbl_9_bss_10);
-    fn_1_3F8C("LightMain", fn_1_7BAF8, lbl_9_bss_0, 2);
-    fn_1_3F8C("light_calc", fn_9_1AFC, 0, 3);
+    fn_1_3F8C("LightMain", LightMain, lbl_9_bss_0, 2);
+    fn_1_3F8C("light_calc", light_calc, 0, 3);
     for (i = 0; i < 2; i++) {
         fn_1_8CED0(&lbl_9_bss_14[i], 0x200, 0x200);
         fn_1_8D0A4(&lbl_9_bss_14[i]);
@@ -580,7 +580,7 @@ void fn_9_1018(void) {
 void fn_9_1054(void) {
     fn_9_1BCC();
     fn_1_435C(lbl_9_bss_10);
-    lbl_9_bss_DC = fn_1_3F8C("colchg_load_disp", fn_9_1AC4, 0, 8);
+    lbl_9_bss_DC = fn_1_3F8C("colchg_load_disp", colchg_load_disp, 0, 8);
     fn_1_4A00(1, 15, (void *)lbl_9_bss_10);
 }
 /* fzgx:end fn_9_1054 */
@@ -784,15 +784,15 @@ void colchg_save_disp(void) {
 }
 /* fzgx:end colchg_save_disp */
 
-/* fzgx:begin fn_9_1AC4 */
-void fn_9_1AC4(void) {
+/* fzgx:begin colchg_load_disp */
+void colchg_load_disp(void) {
     fn_1_A8EB0(0x14, 0xA);
     fn_1_A8DD4("Select Load Data\n");
 }
-/* fzgx:end fn_9_1AC4 */
+/* fzgx:end colchg_load_disp */
 
-/* fzgx:begin fn_9_1AFC */
-void fn_9_1AFC(void) {
+/* fzgx:begin light_calc */
+void light_calc(void) {
     static const GXColor color = {0xFF, 0xFF, 0xFF, 0xFF};
     LightObj light;
     Vec3 dir;
@@ -809,7 +809,7 @@ void fn_9_1AFC(void) {
     fn_1_7BD6C(1);
     fn_80074CF4(0.6f, 0.6f, 0.6f);
 }
-/* fzgx:end fn_9_1AFC */
+/* fzgx:end light_calc */
 
 /* fzgx:begin fn_9_1BCC */
 void fn_9_1BCC(void) {

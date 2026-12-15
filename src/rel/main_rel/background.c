@@ -1363,7 +1363,7 @@ void fn_1_9A578(void) {
  * step byte; counter 1 holds while fn_1_3F0C8 returns 0x27) that wrap at 6885000 and are mirrored as floats,
  * then runs the background's update handler while its index is positive and fn_1_9D230 is 0 (fewer than three
  * viewports), and fn_1_9AD54 otherwise. */
-void fn_1_9A5CC(void) {
+void BackGroundCalc(void) {
     u32 viewports;
     s32 i;
 
@@ -1422,7 +1422,7 @@ void fn_1_9A7A8(BackgroundColor *color) {
     lbl_1_data_2A7E0.unk_2 = *color;
 }
 
-void fn_1_9A7BC(void) {
+void BackGroundDisp(void) {
     u32 viewports;
     f32 near;
     f32 far;

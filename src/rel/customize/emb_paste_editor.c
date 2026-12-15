@@ -259,7 +259,7 @@ extern s32 fn_1_1310E0(void);
 extern s32 fn_1_B7F08(void);
 extern u32 fn_3_12D4(void);
 extern void fn_1_130EE8(u32, u32);
-extern void fn_1_130F98(void);
+extern void CustomMemcardMain(void);
 extern void fn_1_131004(void);
 extern void fn_1_131050(PasteSlot *, u32);
 extern void fn_3_131C(s32, const char *);
@@ -289,7 +289,7 @@ void fn_3_C400(void);
 void fn_3_CE94(s16 arg3);
 void fn_3_D9A0(void);
 void fn_3_E5D4(PasteCam *cam);
-void fn_3_E6F8(void);
+void emblem_paste_disp(void);
 void fn_3_F044(void);
 void fn_3_F878(void);
 s16 fn_3_F948(PasteEntry *entry);
@@ -1077,7 +1077,7 @@ static inline void draw_part(void) {
 /* REVIEW NOTE: F-Zero AX (disc GFZJ8P Rev C, fzD.customize.rel 0x900188CC) does not call the vector setter in its version of
  * this function, and its code here differs. The use of vec_set_xyz is inferred from GX's own code:
  * plain member stores leave 2 diff lines in the second camera. */
-void fn_3_E6F8(void) {
+void emblem_paste_disp(void) {
     FontDrawPacket packet1;
     Matrix44 projection;
     Matrix34 matrix;
@@ -2005,7 +2005,7 @@ void fn_3_113AC(void) {
             lbl_3_bss_7EDD8.unk_C = lbl_3_bss_9F6C4;
         }
     } else {
-        fn_1_130F98();
+        CustomMemcardMain();
         lbl_3_bss_7EDD5 = 1;
     }
 }
@@ -2267,7 +2267,7 @@ void fn_3_11FF0(void) {
     lbl_3_bss_7EDD8.unk_2C[2] = 0;
     lbl_3_bss_7EDD8.unk_2C[3] = 0;
     fn_1_435C(lbl_3_bss_7EDD8.unk_4);
-    lbl_3_bss_7EDD8.unk_A = fn_1_3F8C("emblem_paste_disp", fn_3_E6F8, 0, 6);
+    lbl_3_bss_7EDD8.unk_A = fn_1_3F8C("emblem_paste_disp", emblem_paste_disp, 0, 6);
     lbl_3_bss_7EDCC = fn_1_45D0(lbl_801A6410, 0x440, "emb_paste_editor.c", VERSION_SELECT(0xA3B, 0xA81, 0xA20));
     fn_80008BEC(lbl_3_bss_7EDCC, 0, 0x440);
     if (!(CUR.unk_0 & 0x40000000)) {

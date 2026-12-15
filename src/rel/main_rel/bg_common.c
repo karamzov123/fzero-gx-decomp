@@ -1381,7 +1381,7 @@ extern void ARQPostRequest(ARQRequest *, u32, u32, u32, u32, u32, u32, ARQCallba
 
 
 
-void fn_1_1049E0(void *arg0, f32 arg1) {
+void Starter(void *arg0, f32 arg1) {
     s32 count;
     fn_1_104730_Entry *rec;
     s32 i;
@@ -1506,7 +1506,7 @@ extern void lbl_8006DB30(void);
 extern void lbl_8006E0B4(f32, f32, f32);
 extern void lbl_8006E15C(f32, f32, f32);
 
-void fn_1_1050D0(void) {
+void StarterDisp(void) {
     Vec *p_lbl_1_data_3F2EC;
     ClothBoxFace *p_lbl_1_data_3F28C;
     BgModelList *p_lbl_1_bss_38460;

@@ -291,7 +291,7 @@ extern void fn_1_47F74(u32);
 extern void fn_1_48140(u32);
 extern s32 fn_1_13018(void);
 extern void fn_1_7BA48(void);
-extern void fn_1_7BAF8(void);
+extern void LightMain(void);
 extern u32 fn_1_7BA08(s32, s32, s32);
 extern void fn_1_7FD7C(void *);
 extern s32 fn_1_8623C(void);
@@ -323,8 +323,8 @@ extern void fn_1_12FC(void);
 extern void fn_1_1300(void);
 
 void fn_7_4108(StoryContext *context, StoryTrigger *triggers, GameTask *task);
-void fn_7_41FC(StoryContext *context);
-void fn_7_44DC(void);
+void Scenario_Main(StoryContext *context);
+void Scenario_Disp(void);
 u32 fn_7_244(void);
 void fn_7_25C(void);
 void fn_7_388(void);
@@ -380,7 +380,7 @@ s32 fn_7_2514(void);
 void fn_7_2538(void);
 void fn_7_31F4(u32 image, const char *text, u8 active, f32 x, f32 y);
 void fn_7_33F0(void);
-void fn_7_3AB0(s32 *timer);
+void disp_pause_menu(s32 *timer);
 void fn_7_3FCC(void);
 void fn_7_4050(void);
 void fn_7_4094(u32 *handle);
@@ -4609,7 +4609,7 @@ void _prolog(void) {
     }
     lbl_7_bss_0 = fn_1_45D0(lbl_801A6410, fn_1_7BA08(0x20, 0x20, 0x40), "story_mode.c", VERSION_SELECT(390, 390, 370));
     fn_1_7BA48();
-    fn_1_3F8C("LightMain", fn_1_7BAF8, (void *)lbl_7_bss_0, 2);
+    fn_1_3F8C("LightMain", LightMain, (void *)lbl_7_bss_0, 2);
     lbl_1_bss_7167C = fn_7_244;
     lbl_1_bss_71680 = fn_7_25C;
     lbl_1_bss_71684 = fn_7_388;
@@ -5174,7 +5174,7 @@ void fn_7_1400(void) {
     lbl_7_bss_24 = 0;
     lbl_7_bss_48.unk_248 = lbl_7_bss_10->difficulty;
     fn_7_4108(&lbl_7_bss_48, lbl_7_bss_14->triggers[0], NULL);
-    fn_7_41FC(&lbl_7_bss_48);
+    Scenario_Main(&lbl_7_bss_48);
     lbl_1_bss_96A = 140;
 }
 /* fzgx:end fn_7_1400 */
@@ -5537,7 +5537,7 @@ void fn_7_2114(GameTask *task) {
 s32 fn_7_2170(GameTask *task) {
     if (lbl_7_bss_14->triggers[1] != NULL) {
         fn_7_4108(&lbl_7_bss_48, lbl_7_bss_14->triggers[1], task);
-        fn_7_41FC(&lbl_7_bss_48);
+        Scenario_Main(&lbl_7_bss_48);
     }
     return 0;
 }
@@ -5559,13 +5559,13 @@ s32 fn_7_21C8(GameTask *task) {
     fn_7_3FCC();
     if (lbl_7_bss_14->triggers[2] != NULL) {
         fn_7_4108(&lbl_7_bss_48, lbl_7_bss_14->triggers[2], task);
-        fn_7_41FC(&lbl_7_bss_48);
+        Scenario_Main(&lbl_7_bss_48);
     }
     fn_7_4108(&lbl_7_bss_48, lbl_7_bss_14->triggers[3], task);
     fn_1_435C(lbl_7_bss_18);
-    lbl_7_data_12E68 = fn_1_3F8C("Scenario_Main", fn_7_41FC, &lbl_7_bss_48, 1);
+    lbl_7_data_12E68 = fn_1_3F8C("Scenario_Main", Scenario_Main, &lbl_7_bss_48, 1);
     fn_1_435C(lbl_7_bss_1C);
-    lbl_7_data_12E6C = fn_1_3F8C("Scenario_Disp", fn_7_44DC, &lbl_7_bss_48, 1);
+    lbl_7_data_12E6C = fn_1_3F8C("Scenario_Disp", Scenario_Disp, &lbl_7_bss_48, 1);
     fn_1_435C(lbl_7_bss_1C);
     lbl_7_bss_4 = 420;
     return 0;
@@ -5620,7 +5620,7 @@ s32 fn_7_23A8(void) {
     switch (state[0]) {
     case 1:
         fn_1_435C(lbl_7_bss_1C);
-        lbl_7_data_12E70 = fn_1_3F8C("disp_pause_menu", fn_7_3AB0, &lbl_7_bss_8, 5);
+        lbl_7_data_12E70 = fn_1_3F8C("disp_pause_menu", disp_pause_menu, &lbl_7_bss_8, 5);
         lbl_7_bss_8 = 10;
         state[0] = 2;
         return 4;
@@ -6108,8 +6108,8 @@ void fn_7_33F0(void) {
 }
 /* fzgx:end fn_7_33F0 */
 
-/* fzgx:begin fn_7_3AB0 */
-void fn_7_3AB0(s32 *timer) {
+/* fzgx:begin disp_pause_menu */
+void disp_pause_menu(s32 *timer) {
     f32 f;
     FontDrawPacket pkt;
     u8 *state;
@@ -6236,7 +6236,7 @@ void fn_7_3AB0(s32 *timer) {
 #endif
     }
 }
-/* fzgx:end fn_7_3AB0 */
+/* fzgx:end disp_pause_menu */
 
 /* fzgx:begin fn_7_3FCC */
 void fn_7_3FCC(void) {

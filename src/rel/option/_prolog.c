@@ -338,7 +338,7 @@ extern void fn_1_B9904(u32, u32, u32, u32);
 extern void fn_1_C34F0(void);
 extern u32 fn_1_C3688(void);
 extern u32 fn_1_F70D0(u32);
-extern void fn_1_F7128(void);
+extern void RumbleMain(void);
 extern u32 fn_1_F7308(void);
 extern void fn_1_F73A8(s32, u32, u32);
 extern void fn_1_F755C(u8);
@@ -2685,7 +2685,7 @@ void fn_4_4784(void) {
     lbl_4_bss_BB = 0;
     t1 = fn_1_435C(lbl_4_bss_4);
     fn_1_F70D0(t1);
-    t3 = fn_1_3F8C((u32)"RumbleMain", (u32)fn_1_F7128, 0, 10);
+    t3 = fn_1_3F8C((u32)"RumbleMain", (u32)RumbleMain, 0, 10);
     lbl_4_bss_C0 = t3;
     fn_1_435C(lbl_4_bss_8);
     t5 = fn_1_3F8C((u32)"option_rumble_disp", (u32)fn_4_467C, 0, 5);

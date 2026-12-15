@@ -721,7 +721,7 @@ void fn_1_14A000(void);
 void fn_1_14A004(void);
 void fn_1_14A008(void);
 void fn_1_14A00C(void);
-void fn_1_14A028(void);
+void GameResultCtrl(void);
 void fn_1_14A17C(void);
 void fn_1_14A1AC(u8 arg);
 void fn_1_14A278(void);

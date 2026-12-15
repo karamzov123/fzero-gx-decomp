@@ -2006,7 +2006,7 @@ typedef struct {
 
 
 
-/* fn_1_12907C */
+/* CheckDisp */
 typedef struct {
     u8 pad_0[0x104];
     u16 angle;   /* 0x104 */
@@ -2016,13 +2016,13 @@ typedef struct {
 
 
 
-/* fn_1_12907C */
+/* CheckDisp */
 struct E30 { u8 pad[0x30]; };
 
 
 
 
-/* fn_1_12907C */
+/* CheckDisp */
 typedef struct {
     u8 unk_00[8];
     u8 unk_08[0x30];
@@ -2179,8 +2179,8 @@ u8 fn_1_128DD8(u8 value);
 u8 fn_1_128E10(u8 value);
 void fn_1_128E8C(u32 unused, FnData *data);
 void fn_1_128F10(void);
-void fn_1_128F54(void);
-void fn_1_12907C(void);
+void Check(void);
+void CheckDisp(void);
 void fn_1_12999C(void);
 void fn_1_129D9C(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4, u8 arg5, u8 arg6, u8 arg7, f32 arg3);
 void fn_1_12A080(void);

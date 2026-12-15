@@ -86,8 +86,8 @@ extern void fn_3_17854(s16);
 extern void fn_3_BF1C(void);
 extern void fn_3_14778(u16, u16, u8, u32);
 
-void fn_3_13508(void);
-void fn_3_137AC(void);
+void emblem_maker_calc(void);
+void emblem_maker_disp(void);
 void fn_3_139F0(void);
 u32 fn_3_13D98(const char *path, u8 **out);
 u32 fn_3_13EA4(const char *path, u8 **out);
@@ -199,9 +199,9 @@ void fn_3_130C8(void) {
 
     fn_8006CE1C(0.0f);
     fn_1_435C(lbl_3_bss_A177C);
-    lbl_3_bss_A1788 = fn_1_3F8C("emblem_maker_calc", fn_3_13508, 0, 5);
+    lbl_3_bss_A1788 = fn_1_3F8C("emblem_maker_calc", emblem_maker_calc, 0, 5);
     fn_1_435C(lbl_3_bss_A1780);
-    lbl_3_bss_A178C[1] = fn_1_3F8C("emblem_maker_disp", fn_3_137AC, 0, 5);
+    lbl_3_bss_A178C[1] = fn_1_3F8C("emblem_maker_disp", emblem_maker_disp, 0, 5);
     lbl_3_bss_A1778 = 0;
     lbl_3_bss_A1798 = 0;
     lbl_3_bss_A179C = 0;
@@ -277,7 +277,7 @@ void fn_3_1349C(void) {
     }
 }
 
-void fn_3_13508(void) {
+void emblem_maker_calc(void) {
     s32 v;
     u8 saved;
 
@@ -343,7 +343,7 @@ void fn_3_13508(void) {
     }
 }
 
-void fn_3_137AC(void) {
+void emblem_maker_disp(void) {
     FontDrawPacket pkt;
     s32 c;
     s32 n;

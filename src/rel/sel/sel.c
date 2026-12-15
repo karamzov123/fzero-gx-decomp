@@ -178,7 +178,7 @@ extern void fn_1_47E54(s32);
 extern void fn_1_46BFC(void);
 extern void OSSetCurrentHeap(u32);
 extern void fn_8006CE1C(f32);
-extern void fn_1_7BAF8(void);
+extern void LightMain(void);
 extern void fn_1_A5330(u8, s16);
 extern s16 fn_1_12EF24(s16, s16);
 extern s16 fn_1_8D7C8(void);
@@ -1455,7 +1455,7 @@ void fn_10_C5E0(void **handle);
 void fn_10_C654(u32 *value);
 u32 fn_10_C684(void);
 u8 fn_10_C694(void);
-void fn_10_C6A4(void);
+void memcard_load_calc(void);
 void fn_10_C8A8(void);
 void fn_10_C8E4(void);
 // fn_10_C954: empty in retail (single blr). void fn_10_C954(void);
@@ -1499,7 +1499,7 @@ extern void fn_1_4A00(s32, u8, u32);
 extern u32 ADXT_Create(u32, void *, u32);
 extern void fn_1_A176C(void *, u32);
 extern void fn_1_12F1E8(s32);
-extern void fn_10_E294(void);
+extern void SelModeDisp(void);
 s32 lbl_10_bss_51740;
 u32 lbl_10_bss_51744;
 extern SelRow lbl_1_bss_9C8[4];
@@ -1539,7 +1539,7 @@ extern void fn_1_151EF8(s16 *, s16, void *, s16, s16);
 extern void fn_1_12F10C(void *);
 extern u16 fn_1_A5D88(void);
 extern void fn_1_12BF7C(void *, s16, u32, u32);
-extern void fn_10_FF08(void);
+extern void SelCarMapDisp(void);
 extern int fn_1_B7F58(s64 *);
 extern void fn_1_13F81C(void);
 extern void fn_1_13F948(void);
@@ -1569,7 +1569,7 @@ extern void fn_10_21E30(void);
 extern void fn_1_34E08(void);
 extern u32 lbl_801A66C0;
 extern s32 fn_1_467F4(void);
-extern void fn_10_2228C(void);
+extern void SelRecordDisp(void);
 extern void fn_10_25E1C(void);
 extern u32 fn_1_15BB34(void *);
 extern struct fn_10_4838_lbl_10_bss_55CE0 lbl_10_bss_55CE0;
@@ -1579,7 +1579,7 @@ extern void fn_1_14BD44(void *, void *);
 extern void fn_10_260D4(void);
 extern s32 lbl_1_bss_980[4];
 extern int fn_1_152840(s16, fn_10_4AE0_Sig_fn_1_152840_Entry *, s16, s16);
-extern void fn_10_13D64(void);
+extern void SelComDisp(void);
 extern u8 *lbl_1_bss_718C0;
 extern u32 lbl_801A63C0;
 extern int fn_1_8623C(void);
@@ -1619,27 +1619,27 @@ extern s16 fn_1_12C930(s16);
 extern void fn_1_8F198(void *, s32, u32, u32);
 extern s16 fn_1_12CCB0(s16, s16);
 extern s32 fn_1_12CB04(s16);
-extern void fn_10_1AD5C(void);
+extern void SelMagCardDataDisp(void);
 u8 lbl_10_bss_51B7C[0x1380];
-extern void fn_1_8F62C(void *);
+extern void RobExec(void *);
 extern u32 fn_1_12F258(void);
 extern void fn_1_8F494(void *);
 extern void fn_80071718(void *);
 extern void fn_10_1B65C(void);
-extern void fn_10_1B664(void);
+extern void SelMagNameInputDisp(void);
 extern u32 fn_10_25610(u32, u32, u32);
 extern void fn_10_25CB0(void);
 extern s32 fn_10_25888(void);
 extern void fn_10_25BC8(void);
-extern void fn_10_1B684(void);
+extern void SelChallengerStandbyDisp(void);
 extern u8 fn_1_D6688(void);
 u8 lbl_10_bss_52EFC[0x2700];
 s32 lbl_10_bss_555FC;
 extern u8 fn_1_D66A8(void);
 extern u8 fn_1_D66A0(int);
-extern void fn_10_1B6A8(void);
-extern u32 fn_10_1B2F4(void);
-extern void fn_10_1E41C(void);
+extern void SelChallengerWaitDisp(void);
+extern u32 SelCautionDisp(void);
+extern void SelCardAllDisp(void);
 extern void fn_1_B7F24(void);
 u8 lbl_10_bss_55600;
 extern void * fn_1_7F518(s16, void *, s32);
@@ -1696,7 +1696,7 @@ extern void fn_1_AA6D8(int, int, void *);
 extern void fn_1_F79C8(void);
 u32 lbl_10_bss_55668;
 extern void fn_10_1B660(void);
-extern void fn_10_13E18(void);
+extern void SelSinglecheckDisp(void);
 extern void (*lbl_1_bss_71688)(void);
 extern void (*lbl_1_bss_7168C)(void);
 u8 lbl_10_bss_5566C;
@@ -1816,7 +1816,7 @@ void _prolog(void) {
     lbl_1_bss_970.unk_4 = 13;
     fn_8006CE1C(0.0f);
     fn_1_435C((void *)(lbl_10_bss_49388));
-    fn_1_3F8C("LightMain", (TaskCallback)fn_1_7BAF8, lbl_10_bss_0, 2);
+    fn_1_3F8C("LightMain", (TaskCallback)LightMain, lbl_10_bss_0, 2);
     lbl_1_bss_8B3A0.unk_129 = 1;
     lbl_1_bss_8B3A0.unk_A4 = lbl_10_bss_4;
     if (!(state->unk_94 & 0x30)) {
@@ -2236,7 +2236,7 @@ void fn_10_12D8(void) {
     s16 previous;
 
     fn_1_435C((void *)(lbl_10_bss_49388));
-    lbl_10_bss_51740 = (fn_1_3F8C("SelModeDisp", (TaskCallback)fn_10_E294, 0, 8));
+    lbl_10_bss_51740 = (fn_1_3F8C("SelModeDisp", (TaskCallback)SelModeDisp, 0, 8));
     fn_1_4A00(1, lbl_10_bss_4938C, lbl_10_bss_49388);
     audio = ((u8 *)lbl_1_bss_6EAD0);
     lbl_10_bss_51744 = 0;
@@ -3152,7 +3152,7 @@ fn_10_948C(lbl_10_bss_493A0, lbl_10_bss_4EEC0);
 }
 fn_1_435C((void *)( (lbl_10_bss_49388)));
 if (lbl_10_bss_51740 == -1) {
-lbl_10_bss_51740 = fn_1_3F8C("SelCarMapDisp", (TaskCallback)fn_10_FF08, 0, 8);
+lbl_10_bss_51740 = fn_1_3F8C("SelCarMapDisp", (TaskCallback)SelCarMapDisp, 0, 8);
 }
 fn_1_4A00(1, lbl_10_bss_4938C, (lbl_10_bss_49388));
 lbl_10_bss_51744 = 0;
@@ -3630,7 +3630,7 @@ void fn_10_472C(void) {
 
 void fn_10_4790(void) {
     fn_1_435C((void *)(lbl_10_bss_49388));
-    lbl_10_bss_51740 = (fn_1_3F8C("SelRecordDisp", (TaskCallback)fn_10_2228C, 0, 8));
+    lbl_10_bss_51740 = (fn_1_3F8C("SelRecordDisp", (TaskCallback)SelRecordDisp, 0, 8));
     fn_1_4A00(1, lbl_10_bss_4938C, lbl_10_bss_49388);
     lbl_10_bss_51744 = 0;
     lbl_10_bss_14 = (-1);
@@ -3887,7 +3887,7 @@ void fn_10_4D78(void) {
 /* fzgx:begin fn_10_5148 */
 void fn_10_5148(void) {
     fn_1_435C((void *)(lbl_10_bss_49388));
-    lbl_10_bss_51740 = fn_1_3F8C("SelComDisp", (TaskCallback)fn_10_13D64, 0, 8);
+    lbl_10_bss_51740 = fn_1_3F8C("SelComDisp", (TaskCallback)SelComDisp, 0, 8);
     fn_1_4A00(1, lbl_10_bss_4938C, lbl_10_bss_49388);
     lbl_10_bss_51744 = 0;
 }
@@ -4920,7 +4920,7 @@ void fn_10_75D4(void) {
                     names, 1);
     }
     fn_1_435C((void *)(lbl_10_bss_49388));
-    lbl_10_bss_51740 = fn_1_3F8C("SelMagCardDataDisp", (TaskCallback)fn_10_1AD5C, 0, 8);
+    lbl_10_bss_51740 = fn_1_3F8C("SelMagCardDataDisp", (TaskCallback)SelMagCardDataDisp, 0, 8);
     if (lbl_10_bss_555FC == 1) {
         fn_1_12F1E8(0x1E0);
     } else {
@@ -4979,10 +4979,10 @@ void fn_10_7A10(void) {
     gs = &lbl_1_bss_8B3A0;
     if (!(gs->unk_94 & (1U << 31))) {
         player = index;
-        fn_1_8F62C((*(u8 (*)[4][0x4E0])&lbl_10_bss_51B7C)[player]);
+        RobExec((*(u8 (*)[4][0x4E0])&lbl_10_bss_51B7C)[player]);
         for (i = 0; i < (s16)fn_1_12CB04(lbl_1_bss_8B3A0.players[player].car);
              i++) {
-            fn_1_8F62C((*(u8 (*)[4][2][0x4E0])&lbl_10_bss_52EFC)[player][i]);
+            RobExec((*(u8 (*)[4][2][0x4E0])&lbl_10_bss_52EFC)[player][i]);
         }
     }
     if (lbl_10_bss_14 == -1) {
@@ -5203,7 +5203,7 @@ void fn_10_82BC(void) {
 /* fzgx:begin fn_10_8314 */
 void fn_10_8314(void) {
     fn_1_435C((void *)(lbl_10_bss_49388));
-    lbl_10_bss_51740 = fn_1_3F8C("SelMagNameInputDisp", (TaskCallback)fn_10_1B664, 0, 8);
+    lbl_10_bss_51740 = fn_1_3F8C("SelMagNameInputDisp", (TaskCallback)SelMagNameInputDisp, 0, 8);
     fn_1_12F1E8(3600);
     fn_1_4A00(1, lbl_10_bss_4938C, lbl_10_bss_49388);
     lbl_10_bss_51744 = 0;
@@ -5267,7 +5267,7 @@ void fn_10_84DC(void) {
 /* fzgx:begin fn_10_8538 */
 void fn_10_8538(void) {
     fn_1_435C((void *)(lbl_10_bss_49388));
-    lbl_10_bss_51740 = fn_1_3F8C("SelChallengerStandbyDisp", (TaskCallback)fn_10_1B684, 0, 8);
+    lbl_10_bss_51740 = fn_1_3F8C("SelChallengerStandbyDisp", (TaskCallback)SelChallengerStandbyDisp, 0, 8);
     fn_1_4A00(1, lbl_10_bss_4938C, lbl_10_bss_49388);
     lbl_10_bss_51744 = 0;
     fn_1_12F1E8(900);
@@ -5382,7 +5382,7 @@ void fn_10_8870(void) {
     s32 lab_t0;
 
     fn_1_435C((void *)(lbl_10_bss_49388));
-    lbl_10_bss_51740 = fn_1_3F8C("SelChallengerWaitDisp", (TaskCallback)fn_10_1B6A8, 0, 8);
+    lbl_10_bss_51740 = fn_1_3F8C("SelChallengerWaitDisp", (TaskCallback)SelChallengerWaitDisp, 0, 8);
     fn_1_4A00(1, lbl_10_bss_4938C, (lbl_10_bss_49388));
     lbl_10_bss_51744 = (0);
     lab_t0 = 0x384;
@@ -5453,7 +5453,7 @@ void fn_10_8AAC(void) {
 
 void fn_10_8B0C(void) {
     fn_1_435C((void *)(lbl_10_bss_49388));
-    lbl_10_bss_51740 = (fn_1_3F8C("SelCautionDisp", (TaskCallback)fn_10_1B2F4, 0, 8));
+    lbl_10_bss_51740 = (fn_1_3F8C("SelCautionDisp", (TaskCallback)SelCautionDisp, 0, 8));
     fn_1_4A00(1, lbl_10_bss_4938C, lbl_10_bss_49388);
     lbl_10_bss_51744 = 0;
     lbl_10_bss_14 = (-1);
@@ -5531,7 +5531,7 @@ s32 lbl_10_data_7B0 = -1;
 
 void fn_10_8DFC(void) {
     fn_1_435C((void *)(lbl_10_bss_49388));
-    lbl_10_bss_51740 = fn_1_3F8C("SelCardAllDisp", (TaskCallback)fn_10_1E41C, NULL, 8);
+    lbl_10_bss_51740 = fn_1_3F8C("SelCardAllDisp", (TaskCallback)SelCardAllDisp, NULL, 8);
     fn_1_4A00(1, lbl_10_bss_4938C, lbl_10_bss_49388);
     lbl_10_bss_51744 = 0;
     lbl_10_bss_14 = -1;
@@ -5541,7 +5541,7 @@ void fn_10_8DFC(void) {
     if (lbl_1_bss_7180C != 0) {
         fn_1_B7F24();
         fn_1_435C((void *)(lbl_10_bss_49384));
-        lbl_10_data_7B0 = fn_1_3F8C("memcard_load_calc", (TaskCallback)fn_10_C6A4, &lbl_10_bss_55604, 8);
+        lbl_10_data_7B0 = fn_1_3F8C("memcard_load_calc", (TaskCallback)memcard_load_calc, &lbl_10_bss_55604, 8);
     }
     fn_1_A176C(lbl_1_bss_6EAD0->a, 3);
     lbl_1_bss_8B3A0.unk_A4->unk_20 = 0x4F;
@@ -7226,8 +7226,8 @@ u8 fn_10_C694(void) {
 }
 /* fzgx:end fn_10_C694 */
 
-/* fzgx:begin fn_10_C6A4 */
-void fn_10_C6A4(void) {
+/* fzgx:begin memcard_load_calc */
+void memcard_load_calc(void) {
     struct { u8 type; u8 pad[3]; u32 code; u32 unk_8; void *data; u8 rest[20]; } loc_8;
     if (fn_1_B7C00() != 0) return;
     if ((lbl_1_bss_7180C) != 0 && fn_1_B7E98(1) != 0) {
@@ -7277,7 +7277,7 @@ void fn_10_C6A4(void) {
         fn_1_B7F24();
     }
 }
-/* fzgx:end fn_10_C6A4 */
+/* fzgx:end memcard_load_calc */
 
 /* fzgx:begin fn_10_C8A8 */
 void fn_10_C8A8(void) {
@@ -7446,7 +7446,7 @@ void fn_10_CD90(void) {
 /* fzgx:begin fn_10_CDE8 */
 void fn_10_CDE8(void) {
     fn_1_435C((void *)(lbl_10_bss_49388));
-    lbl_10_bss_51740 = fn_1_3F8C("SelSinglecheckDisp", (TaskCallback)fn_10_13E18, 0, 8);
+    lbl_10_bss_51740 = fn_1_3F8C("SelSinglecheckDisp", (TaskCallback)SelSinglecheckDisp, 0, 8);
     fn_1_4A00(1, lbl_10_bss_4938C, lbl_10_bss_49388);
     lbl_10_bss_51744 = 0;
 }

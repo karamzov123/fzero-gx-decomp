@@ -559,7 +559,7 @@ typedef struct { s16 values[8]; } Options;
 typedef u32 Color;
 /* fn_10_E034 */
 typedef struct { s16 unk_0; u8 pad_2[0x92]; u32 flags; } State;
-/* fn_10_E294 */
+/* SelModeDisp */
 typedef struct SelState {
     s16 mode;
     u8 pad_02[0x92];
@@ -646,7 +646,7 @@ typedef struct fn_10_FBEC_SelSlot {
     s16 index;
     u8 pad_10[0x10];
 } fn_10_FBEC_SelSlot;
-/* fn_10_FF08 */
+/* SelCarMapDisp */
 typedef struct fn_10_FF08_SelState {
     u8 pad_0[0x94];
     u32 flags;
@@ -1036,9 +1036,9 @@ typedef struct SelInfo {
     u8 pad_9F[0x51];
     u32 startTime[4];
 } SelInfo;
-/* fn_10_1AD5C */
+/* SelMagCardDataDisp */
 typedef struct { u16 id; u16 pad2; void *a,*b; u32 padc; void *c; u8 pad14[0x24]; f32 a38,a3c,a40,a44,a48,a4c; u8 pad50[0x14]; u16 flag; u16 pad66; } Config;
-/* fn_10_1AD5C */
+/* SelMagCardDataDisp */
 struct fn_10_1BFC4_arg2 {
     f32 unk_0;
     const char *unk_4;
@@ -1109,7 +1109,7 @@ typedef struct {
     u8 field81A0;
     u8 pad_81A1[0x1f];
 } BigRecord;
-/* fn_10_2228C */
+/* SelRecordDisp */
 typedef struct {
     u8 pad_00[0x22];
     u8 flag;
@@ -1187,7 +1187,7 @@ typedef struct {
     u8 pad_0[0x24];
     u8 unk_24[0x70];
 } fn_10_19040_SelRow;
-/* fn_10_1AD5C (renamed) */
+/* SelMagCardDataDisp (renamed) */
 typedef struct { u8 pad[0x94]; u32 flags; u8 pad98[6]; u8 id; } fn_10_1AD5C_State;
 /* fn_10_1B6CC (renamed) */
 typedef struct {
@@ -1254,11 +1254,11 @@ extern s32 lbl_801A66B4;
 extern u32 lbl_801A66C0;
 extern void fn_10_1B658(void);
 extern void fn_10_1B65C(void);
-extern void fn_10_1B6A8(void);
+extern void SelChallengerWaitDisp(void);
 extern void fn_10_1B660(void);
 extern void fn_1_7B558(u32, u32, u32, u32, u32, u32, f32);
 extern void fn_80074188(s16, s16, s16, s16);
-extern void fn_10_E294(void);
+extern void SelModeDisp(void);
 extern int fn_1_4C10(void);
 extern s16 fn_10_C258(SelContext *self, s32 index);
 extern s32 fn_1_12F228(void);
@@ -1270,9 +1270,9 @@ extern u8* fn_1_36AD0(void);
 extern int fn_1_B7F58(Sig_fn_1_B7F58_Result *);
 extern void fn_80008BEC(void *dest, int value, u32 size);
 extern void *fn_80008BA8(void *dst, const void *src, u32 size);
-extern u32 fn_10_13D64(u32 arg0, f32 arg1);
+extern u32 SelComDisp(u32 arg0, f32 arg1);
 extern u32 fn_1_F9FEC(void);
-extern void fn_10_1B684(void);
+extern void SelChallengerStandbyDisp(void);
 extern u32 fn_1_FA070(void);
 extern u32 fn_1_FA0BC(s32 mode);
 extern s16 fn_1_12EF24(s16 row, s16 column);
@@ -1280,7 +1280,7 @@ extern s32 fn_1_F89E4(u8);
 extern int fn_1_B7C5C(void);
 extern s32 fn_1_B7CD4(void);
 extern void fn_1_B7F24(void);
-extern u32 fn_10_13E18(u32 arg0, f32 arg1);
+extern u32 SelSinglecheckDisp(u32 arg0, f32 arg1);
 extern u32 fn_1_535A0(void *, f32,f32,f32,f32,f32,f32);
 extern int sprintf(char *s, const char *format, ...);
 extern void fn_1_496FC(f32, f32);
@@ -2298,11 +2298,11 @@ void fn_10_E034(Panel *arg) {
 
 /* fzgx:end fn_10_E034 */
 
-/* fzgx:begin fn_10_E294 */
+/* fzgx:begin SelModeDisp */
 #define SEL ((SelState *)&lbl_1_bss_8B3A0)
 
 
-void fn_10_E294(void) {
+void SelModeDisp(void) {
     s32 active;
     s32 random;
     s16 mode;
@@ -2377,7 +2377,7 @@ void fn_10_E294(void) {
 }
 
 #undef SEL
-/* fzgx:end fn_10_E294 */
+/* fzgx:end SelModeDisp */
 
 /* fzgx:begin fn_10_E45C */
 void fn_10_E45C(void) {
@@ -2960,8 +2960,8 @@ static void sel_b_stripped_card_report(const char **s) {
 }
 /* fzgx:end fn_10_FBEC */
 
-/* fzgx:begin fn_10_FF08 */
-void fn_10_FF08(void) {
+/* fzgx:begin SelCarMapDisp */
+void SelCarMapDisp(void) {
     if ((((fn_10_FF08_SelState *)&lbl_1_bss_8B3A0)->flags & 0x40000000) != 0 &&
         lbl_1_bss_8CA26 == 0) {
         fn_10_FF54();
@@ -2969,7 +2969,7 @@ void fn_10_FF08(void) {
         fn_10_10168();
     }
 }
-/* fzgx:end fn_10_FF08 */
+/* fzgx:end SelCarMapDisp */
 
 /* fzgx:begin fn_10_FF54 */
 /* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone, perhaps the memory card and pad
@@ -2977,7 +2977,7 @@ void fn_10_FF08(void) {
  * WARNING: compiler-diff device, not original code (a stand-in the link strips).
  * Pool 0x26C..0x270: constants of a function the linker stripped. No retail code reads them. They stand where the
  * report with the strings at .data 0x5E6C was, so they may be that function's. F-Zero AX (disc GFZJ8P Rev C,
- * fzD.sel.rel) has nothing between the counterparts of fn_10_FBEC and fn_10_FF08. */
+ * fzD.sel.rel) has nothing between the counterparts of fn_10_FBEC and SelCarMapDisp. */
 static void sel_b_stripped_report_sizes(f32 *f) {
     f[0] = 0.75f;
     f[1] = 250.0f;
@@ -4243,8 +4243,8 @@ void fn_10_13B24(s16 arg0, u8 arg1, s32 arg2) {
 }
 /* fzgx:end fn_10_13B24 */
 
-/* fzgx:begin fn_10_13D64 */
-u32 fn_10_13D64(u32 arg0, f32 arg1) {
+/* fzgx:begin SelComDisp */
+u32 SelComDisp(u32 arg0, f32 arg1) {
     f32 v0;
     u32 v1;
     f32 v2;
@@ -4270,10 +4270,10 @@ u32 fn_10_13D64(u32 arg0, f32 arg1) {
     }
     return v1;
 }
-/* fzgx:end fn_10_13D64 */
+/* fzgx:end SelComDisp */
 
-/* fzgx:begin fn_10_13E18 */
-u32 fn_10_13E18(u32 arg0, f32 arg1) {
+/* fzgx:begin SelSinglecheckDisp */
+u32 SelSinglecheckDisp(u32 arg0, f32 arg1) {
     f32 v0;
     u32 v1;
     f32 v2;
@@ -4299,7 +4299,7 @@ u32 fn_10_13E18(u32 arg0, f32 arg1) {
     }
     return v1;
 }
-/* fzgx:end fn_10_13E18 */
+/* fzgx:end SelSinglecheckDisp */
 
 /* fzgx:begin fn_10_13ECC */
 /* Unknown retail object (.data 0x5F30): seven icon entries that no retail function reads. The entries hold
@@ -6589,8 +6589,8 @@ void fn_10_1A8B0(s16 x, s16 y) {
 #undef CLAMP
 /* fzgx:end fn_10_1A8B0 */
 
-/* fzgx:begin fn_10_1AD5C */
-void fn_10_1AD5C(void) {
+/* fzgx:begin SelMagCardDataDisp */
+void SelMagCardDataDisp(void) {
     Config config;
     FontDrawPacket desc;
     FontDrawPacket last;
@@ -6692,10 +6692,10 @@ void fn_10_1AD5C(void) {
     last.image = 0x9500;
     fn_1_53FE4(&last, 0);
 }
-/* fzgx:end fn_10_1AD5C */
+/* fzgx:end SelMagCardDataDisp */
 
-/* fzgx:begin fn_10_1B2F4 */
-void fn_10_1B2F4(void) {
+/* fzgx:begin SelCautionDisp */
+void SelCautionDisp(void) {
     FontDrawPacket packet;
 
     packet = *(FontDrawPacket *)&lbl_1_rodata_26F8;
@@ -6734,7 +6734,7 @@ void fn_10_1B2F4(void) {
     packet.image = 0x9F04;
     fn_1_4F734(&packet);
 }
-/* fzgx:end fn_10_1B2F4 */
+/* fzgx:end SelCautionDisp */
 
 /* fzgx:begin fn_10_1B658 */
 // fn_10_1B658: empty in retail (single blr).
@@ -6757,25 +6757,25 @@ void fn_10_1B660(void) {
 }
 /* fzgx:end fn_10_1B660 */
 
-/* fzgx:begin fn_10_1B664 */
-void fn_10_1B664(void) {
+/* fzgx:begin SelMagNameInputDisp */
+void SelMagNameInputDisp(void) {
     fn_1_13D02C();
 }
-/* fzgx:end fn_10_1B664 */
+/* fzgx:end SelMagNameInputDisp */
 
-/* fzgx:begin fn_10_1B684 */
-void fn_10_1B684(void) {
+/* fzgx:begin SelChallengerStandbyDisp */
+void SelChallengerStandbyDisp(void) {
     fn_1_13D02C();
     fn_10_1B6CC();
 }
-/* fzgx:end fn_10_1B684 */
+/* fzgx:end SelChallengerStandbyDisp */
 
-/* fzgx:begin fn_10_1B6A8 */
-void fn_10_1B6A8(void) {
+/* fzgx:begin SelChallengerWaitDisp */
+void SelChallengerWaitDisp(void) {
     fn_1_13D02C();
     fn_10_1B6CC();
 }
-/* fzgx:end fn_10_1B6A8 */
+/* fzgx:end SelChallengerWaitDisp */
 
 /* fzgx:begin fn_10_1B6CC */
 char *lbl_10_data_62DC[6] = {"Waiting for a new challenger", "", "", "", "", "\x91\xCE\x90\xED\x8E\xD2\x82\xF0\x91\xD2\x82\xC1\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81" "B"};
@@ -7720,8 +7720,8 @@ void fn_10_1E398(void) {
 }
 /* fzgx:end fn_10_1E398 */
 
-/* fzgx:begin fn_10_1E41C */
-void fn_10_1E41C(void) {
+/* fzgx:begin SelCardAllDisp */
+void SelCardAllDisp(void) {
     
     s32 old_state;
     s32 index;
@@ -7753,7 +7753,7 @@ void fn_10_1E41C(void) {
     fn_10_1FEF4(lbl_10_bss_55B24, lbl_10_bss_55B2C, 0);
     fn_10_210F0();
 }
-/* fzgx:end fn_10_1E41C */
+/* fzgx:end SelCardAllDisp */
 
 /* fzgx:begin fn_10_1E57C */
 int fn_10_1E57C(int arg0, int arg1, int arg2) {
@@ -8785,8 +8785,8 @@ void fn_10_21E30(void) {
 }
 /* fzgx:end fn_10_21E30 */
 
-/* fzgx:begin fn_10_2228C */
-void fn_10_2228C(void) {
+/* fzgx:begin SelRecordDisp */
+void SelRecordDisp(void) {
     SelGlobals *globals;
 
     fn_1_140EE8(lbl_10_bss_55CE0, 1, 0);
@@ -8803,7 +8803,7 @@ void fn_10_2228C(void) {
         fn_10_266AC();
     }
 }
-/* fzgx:end fn_10_2228C */
+/* fzgx:end SelRecordDisp */
 
 /* fzgx:begin fn_10_22330 */
 void fn_10_22330(s32 show) {

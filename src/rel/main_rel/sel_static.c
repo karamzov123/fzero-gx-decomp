@@ -164,7 +164,7 @@ extern const MachineMapping lbl_1_rodata_8180;
 extern void fn_1_12D354(void *, void *, void *);
 extern void fn_1_8F198(void *, s32, u32, u32);
 extern void fn_1_8F45C(Fn1_8F45C_Object *obj, s32 idx, u32 mask, u32 mask2);
-extern void fn_1_8F62C(void *context);
+extern void RobExec(void *context);
 extern void fn_1_12CEA8(s16 arg0, Fn12E0B8_Car *cars, u32 arg2, u32 arg3, s32 arg4);
 extern void fn_1_8F494(void *);
 extern int fn_1_41488(Sig_fn_1_41488_Fn41488Data *, const char *);
@@ -1154,7 +1154,7 @@ static inline void startChildTasks(s16 id, u8 *objects, s32 *handles, u32 priori
     for (j = 0; j < fn_1_12CB04(id); j++) {
         if (fn_1_12CCB0(id, j) != -1) {
             fn_1_435C((void *)manager);
-            handles[j] = fn_1_3F8C(robExec, fn_1_8F62C, objects + j * 0x4E0, priority);
+            handles[j] = fn_1_3F8C(robExec, RobExec, objects + j * 0x4E0, priority);
         }
     }
 }
@@ -1200,7 +1200,7 @@ void fn_1_12D404(u8 *machines, u8 *children, u32 mask, u32 heap,
                 fn_1_8F45C((Fn1_8F45C_Object *)(machine), value, playerMask, mask2);
             }
             fn_1_435C((void *)priority);
-            *handle = fn_1_3F8C(robExec, fn_1_8F62C, machine, taskPriority);
+            *handle = fn_1_3F8C(robExec, RobExec, machine, taskPriority);
             fn_1_12CEA8(id, (Fn12E0B8_Car *)child, playerMask, mask2, tracked);
             startChildTasks(id, child, *childHandle, taskPriority, priority);
             fn_1_12E0B8(player, id, (Fn12E0B8_Car *)(machine), (Fn12E0B8_Car *)(child), 0, names, 1);

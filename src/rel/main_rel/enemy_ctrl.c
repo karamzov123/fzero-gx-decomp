@@ -742,7 +742,7 @@ void fn_1_C40A0(Machine *racer) {
     }
 }
 
-void fn_1_C42F4(Machine *cars) {
+void EnemyTotalControlMain(Machine *cars) {
     Progress *progress;
     u32 i;
     u32 j;

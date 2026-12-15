@@ -465,8 +465,8 @@ void fn_1_14A00C(void) {
 }
 /* fzgx:end fn_1_14A00C */
 
-/* fzgx:begin fn_1_14A028 */
-void fn_1_14A028(void) {
+/* fzgx:begin GameResultCtrl */
+void GameResultCtrl(void) {
     s32 flag = 1;
 
     if ((lbl_1_bss_3C30.unk_0 & 0x8) == 0 && (lbl_1_bss_3C30.unk_0 & 0x1000) != 0) {
@@ -502,7 +502,7 @@ void fn_1_14A028(void) {
         }
     }
 }
-/* fzgx:end fn_1_14A028 */
+/* fzgx:end GameResultCtrl */
 
 /* fzgx:begin fn_1_14A17C */
 // Reset the static display state to its initial values.

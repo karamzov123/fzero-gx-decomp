@@ -102,7 +102,7 @@ extern u32 fn_1_407C(u32);
 extern u32 fn_1_3CC4(u32);
 extern void fn_1_41A8(void);
 extern s32 fn_1_3F8C(const char *, void (*)(void *), void *, u32);
-extern void fn_1_7BAF8(void *);
+extern void LightMain(void *);
 extern void fn_1_411A4(u32);
 extern void fn_1_412A0(u32);
 extern void fn_1_48418(int);
@@ -262,7 +262,7 @@ extern u8 *fn_1_36AD0(void);
 extern void *fn_1_4630(u32, u32, const char *, int);
 extern void fn_1_12BF7C(void *, s16, u32, u32);
 extern void fn_1_8F198(fn_14_2C80_Elem *, s32, u32, u32);
-extern void fn_1_8F62C(void *);
+extern void RobExec(void *);
 extern void fn_1_933D8(fn_14_2C80_Elem *, void *, u16);
 extern void fn_80008BA8(void *, void *, u32);
 extern void fn_80008BEC(void *, int, u32);
@@ -667,7 +667,7 @@ void _prolog(void) {
     fn_1_3CF0(lbl_14_bss_20, 0x80);
 
     fn_1_435C(lbl_14_bss_20);
-    fn_1_3F8C("LightMain", fn_1_7BAF8, (void *)lbl_14_bss_14, 2);
+    fn_1_3F8C("LightMain", LightMain, (void *)lbl_14_bss_14, 2);
 
     fn_1_411A4(1);
     fn_1_48418(2);
@@ -1769,26 +1769,26 @@ void fn_14_2C80(void) {
         n = 0;
         fn_1_8F198(elem, fn_1_12C930(machine), lbl_14_data_2F40, lbl_14_data_2F44);
         fn_1_435C(lbl_14_bss_1C);
-        lbl_14_data_2F4C[n++] = fn_1_3F8C("RobExec", fn_1_8F62C, elem, 8);
+        lbl_14_data_2F4C[n++] = fn_1_3F8C("RobExec", RobExec, elem, 8);
         fn_1_933D8(elem, elem->unk_148, fn_1_41488(elem->unk_150->unk_24, name));
         for (j = 0; j < fn_1_12CB04(machine); j++) {
             elem = &elem[j] + 1;
             fn_1_8F198(elem, fn_1_12CCB0(machine, j), lbl_14_data_2F40, lbl_14_data_2F44);
             fn_1_435C(lbl_14_bss_1C);
-            lbl_14_data_2F4C[n++] = fn_1_3F8C("RobExec", fn_1_8F62C, elem, 8);
+            lbl_14_data_2F4C[n++] = fn_1_3F8C("RobExec", RobExec, elem, 8);
             fn_1_933D8(elem, elem->unk_148, fn_1_41488(elem->unk_150->unk_24, name));
         }
         for (i = 0; i < lbl_14_bss_162; i++) {
             elem = lbl_14_bss_8350[i].unk_0;
             fn_1_8F198(elem, fn_1_12C930(machines[i]), lbl_14_data_2F40, lbl_14_data_2F44);
             fn_1_435C(lbl_14_bss_1C);
-            lbl_14_data_2F4C[n++] = fn_1_3F8C("RobExec", fn_1_8F62C, elem, 8);
+            lbl_14_data_2F4C[n++] = fn_1_3F8C("RobExec", RobExec, elem, 8);
             fn_1_933D8(elem, elem->unk_148, fn_1_41488(elem->unk_150->unk_24, name));
             for (j = 0; j < fn_1_12CB04(machines[i]); j++) {
                 elem = &lbl_14_bss_8350[i].unk_0[j] + 1;
                 fn_1_8F198(elem, fn_1_12CCB0(machines[i], j), lbl_14_data_2F40, lbl_14_data_2F44);
                 fn_1_435C(lbl_14_bss_1C);
-                lbl_14_data_2F4C[n++] = fn_1_3F8C("RobExec", fn_1_8F62C, elem, 8);
+                lbl_14_data_2F4C[n++] = fn_1_3F8C("RobExec", RobExec, elem, 8);
                 fn_1_933D8(elem, elem->unk_148, fn_1_41488(elem->unk_150->unk_24, name));
             }
         }

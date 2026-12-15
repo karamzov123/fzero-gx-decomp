@@ -108,7 +108,7 @@ void fn_1_DCE60(BgForCamera *camera, f32 aspect) {
     camera->far = 90000.0f;
 }
 
-void fn_1_DCED0(BgForCamera *camera) {
+void FixCameraExec(BgForCamera *camera) {
     lbl_8006DAEC();
     camera->prevPos = camera->pos;
     lbl_8006DD14(camera->viewMtx, camera->projMtx);

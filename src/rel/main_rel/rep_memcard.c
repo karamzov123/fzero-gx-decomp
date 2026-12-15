@@ -77,7 +77,7 @@ extern s32 fn_1_FA638(void);
 extern void fn_1_159440(s32 arg0, s32 arg1);
 extern void fn_1_1596DC(s32 arg0);
 
-void fn_1_154798(void);
+void RepMemcardEvent(void);
 void fn_1_1548A8(void);
 void fn_1_154930(void);
 void fn_1_1549B8(void);
@@ -109,7 +109,7 @@ void fn_1_154708(u32 arg0) {
     lbl_1_bss_8ED9C = arg0;
     lbl_1_data_49AA8 = -1;
     fn_1_435C(arg0);
-    lbl_1_data_49AA8 = fn_1_3F8C("RepMemcardEvent", fn_1_154798, 0, 18);
+    lbl_1_data_49AA8 = fn_1_3F8C("RepMemcardEvent", RepMemcardEvent, 0, 18);
     lbl_1_data_49AAC = -1;
     lbl_1_data_49AB0 = -1;
     lbl_1_data_49AB4 = -1;
@@ -120,7 +120,7 @@ void fn_1_154708(u32 arg0) {
     fn_1_B9BE0();
 }
 
-void fn_1_154798(void) {
+void RepMemcardEvent(void) {
     if (lbl_1_data_49AB4 >= 0) {
         lbl_1_data_49AAC = lbl_1_data_49AB0;
         lbl_1_data_49AB0 = lbl_1_data_49AB4;

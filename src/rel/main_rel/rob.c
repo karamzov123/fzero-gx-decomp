@@ -1955,7 +1955,7 @@ typedef struct Fn1_8D3F8Car {
 
 
 
-/* fn_1_8DD54 */
+/* SetAllCarLOD */
 typedef struct {
 f32 unk_0;
 u8 pad_4[0xC];
@@ -2280,7 +2280,7 @@ typedef struct {
     s32 handles[5];
 } Fn1_8F198_Object;
 
-/* fn_1_8F62C */
+/* RobExec */
 typedef struct Fn8F62CModel {
     u8 pad_0[0x28];
     f32 unk_28;
@@ -2294,7 +2294,7 @@ typedef struct Fn8F62CModel {
     f32 unk_50;
 } Fn8F62CModel;
 
-/* fn_1_8F62C */
+/* RobExec */
 typedef struct Fn8F62CResult {
     u16 unk_0;
     u16 unk_2;
@@ -2303,7 +2303,7 @@ typedef struct Fn8F62CResult {
     u16 unk_A;
 } Fn8F62CResult;
 
-/* fn_1_8F62C */
+/* RobExec */
 typedef struct Fn8F62CPart {
     u16 unk_0;
     u8 pad_2[0x6];
@@ -2313,13 +2313,13 @@ typedef struct Fn8F62CPart {
     s32 unk_1C;
 } Fn8F62CPart;
 
-/* fn_1_8F62C */
+/* RobExec */
 typedef struct Fn8F62CMotion {
     u8 pad_0[0x8];
     void *unk_8;
 } Fn8F62CMotion;
 
-/* fn_1_8F62C */
+/* RobExec */
 typedef struct Fn8F62CCar {
     u8 pad_0[0x18];
     u32 unk_18;
@@ -3470,7 +3470,7 @@ void fn_1_8DAB4(void);
 u8 fn_1_8DB94(void);
 void fn_1_8DBA4(u8 value);
 void fn_1_8DBB0(void);
-void fn_1_8DD54(void);
+void SetAllCarLOD(void);
 void fn_1_8E084(SlotCar *car, s32 *value, s32 row);
 void fn_1_8E188(void);
 void fn_1_8E1E8(void);
@@ -3486,7 +3486,7 @@ void fn_1_8F198(Fn1_8F198_Object *obj, s32 idx, u32 mask, u32 mask2);
 void fn_1_8F45C(Fn1_8F45C_Object *obj, s32 idx, u32 mask, u32 mask2);
 void fn_1_8F494(Fn9012CCar *obj);
 void fn_1_8F5A4(Fn1_8F5A4_Object *obj);
-void fn_1_8F62C(void *context);
+void RobExec(void *context);
 void fn_1_8FE74(Fn8FE74Obj *arg0, Fn8FE74Entry *arg1, s32 arg2);
 u32 fn_1_900B4(void);
 void fn_1_900C4(void);
@@ -3494,7 +3494,7 @@ void fn_1_9012C(Fn9012CCar *car);
 void fn_1_913FC(Fn9012CCar *car);
 void fn_1_924CC(void);
 void fn_1_9250C(void *arg0);
-void fn_1_92530(void *arg0);
+void RobDispClip(void *arg0);
 void fn_1_92554(Car92554 *car, s32 arg1);
 void fn_1_933D8(CarObject *arg0, EventObject *arg1, s32 arg2);
 void fn_1_934CC(CarObject *arg0, EventObject *arg1, char *name);
@@ -4920,8 +4920,8 @@ void fn_1_8F5A4(Fn1_8F5A4_Object *obj) {
 }
 /* fzgx:end fn_1_8F5A4 */
 
-/* fzgx:begin fn_1_8F62C */
-/* Static helper. MWCC inlines it into fn_1_8F62C. The retail link removed its out-of-line copy (strip_allow.txt). */
+/* fzgx:begin RobExec */
+/* Static helper. MWCC inlines it into RobExec. The retail link removed its out-of-line copy (strip_allow.txt). */
 static void rob_open_lip(Fn8F62CCar *car) {
     f32 saved = car->unk_1C8.unk_8->unk_28;
 
@@ -4930,7 +4930,7 @@ static void rob_open_lip(Fn8F62CCar *car) {
     car->unk_1C8.unk_8->unk_28 = 1.0f + saved;
 }
 
-/* Static helper. MWCC inlines it into fn_1_8F62C. The retail link removed its out-of-line copy (strip_allow.txt). */
+/* Static helper. MWCC inlines it into RobExec. The retail link removed its out-of-line copy (strip_allow.txt). */
 static void rob_set_blink_wait(Fn8F62CCar *car) {
     lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
     car->unk_4B8 = (s32)(180.0f * ((s32)((lbl_801A63C0 >> 16) & 0x7FFF) / 32767.0f));
@@ -4960,7 +4960,7 @@ static inline void fn_1_8F62C_part(Fn8F62CCar *car, Fn8F62CPart *part, u32 index
     }
 }
 
-void fn_1_8F62C(void *context) {
+void RobExec(void *context) {
     Fn8F62CCar *car = context;
     u8 match[20];
     Vec3 vec;
@@ -5066,7 +5066,7 @@ void fn_1_8F62C(void *context) {
     }
     car->unk_90 = car->unk_8C;
 }
-/* fzgx:end fn_1_8F62C */
+/* fzgx:end RobExec */
 
 /* fzgx:begin fn_1_8FE74 */
 void fn_1_8FE74(Fn8FE74Obj *arg0, Fn8FE74Entry *arg1, s32 arg2) {
@@ -5502,7 +5502,7 @@ void fn_1_9012C(Fn9012CCar *car) {
             }
         }
     }
-    fn_1_8F62C((void *)car);
+    RobExec((void *)car);
     car->unk_A8.x = 0.0f;
     car->unk_A8.y = 0.0f;
     car->unk_A8.z = 0.0f;
@@ -5825,7 +5825,7 @@ void fn_1_913FC(Fn9012CCar *car) {
         lbl_1_data_27920->unk_6C = 0.0f;
         fn_1_A8DD4("TOTAL[-----/-----]");
     }
-    fn_1_8F62C((void *)car);
+    RobExec((void *)car);
     fn_1_956B8((void *)lbl_1_data_27920);
     car->unk_A8.x = 0.0f;
     car->unk_A8.y = 0.0f;
@@ -5851,11 +5851,11 @@ void fn_1_9250C(void *arg0) {
 }
 /* fzgx:end fn_1_9250C */
 
-/* fzgx:begin fn_1_92530 */
-void fn_1_92530(void *arg0) {
+/* fzgx:begin RobDispClip */
+void RobDispClip(void *arg0) {
     fn_1_92554((void *)arg0, 1);
 }
-/* fzgx:end fn_1_92530 */
+/* fzgx:end RobDispClip */
 
 /* fzgx:begin fn_1_92554 */
 #include "mathutil_lc.h"

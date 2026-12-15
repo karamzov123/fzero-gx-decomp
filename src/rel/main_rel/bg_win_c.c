@@ -90,9 +90,9 @@ typedef s32 (*fn_1_15E44C_F_fn_1_3F8C)(const void *, void *, void *, u32);
 extern FontDrawPacket lbl_1_rodata_26F8;
 extern void fn_1_4060(void);
 extern void * fn_1_435C(void *);
-extern void fn_1_15E220(u8 *value);
+extern void ex_time_cnt(u8 *value);
 extern void fn_1_3F8C(void *, void *, void *, s32);
-extern void fn_1_15E1E8(u8 *value);
+extern void count_down_event(u8 *value);
 extern u32 fn_1_5910(void);
 extern void GXGetViewportv(void *);
 extern void fn_1_15EFEC(s32);
@@ -144,7 +144,7 @@ u8 lbl_1_bss_8FE7C;
 s32 lbl_1_bss_8FE80[8];
 u32 lbl_1_bss_8FEA0;
 
-void fn_1_15C36C(void) {
+void GameResultDisp(void) {
     s32 index;
     u8 mask;
     u8 flags;
@@ -708,7 +708,7 @@ f32 fn_1_15E1D0(u32 arg0) {
     return lbl_1_bss_8FDA8[arg0].unk_30;
 }
 
-void fn_1_15E1E8(u8 *value) {
+void count_down_event(u8 *value) {
     u8 state = *value;
 
     if (state == 0) {
@@ -718,7 +718,7 @@ void fn_1_15E1E8(u8 *value) {
     }
 }
 
-void fn_1_15E220(u8 *value) {
+void ex_time_cnt(u8 *value) {
     u8 state = *value;
 
     if (state == 0) {
@@ -760,7 +760,7 @@ void fn_1_15E330(s32 index, u32 value, void *arg) {
         lbl_1_bss_8FDA8[index].unk_0 |= 8;
         lbl_1_bss_8FDA8[index].unk_C = value;
         result = ((void *)fn_1_435C( (void *)((u32)(void *)(arg))));
-        fn_1_3F8C( "count_down_event", fn_1_15E1E8, (void *)(u8 *)(&lbl_1_bss_8FDA8[index].unk_9), 13);
+        fn_1_3F8C( "count_down_event", count_down_event, (void *)(u8 *)(&lbl_1_bss_8FDA8[index].unk_9), 13);
         lbl_1_bss_8FDA8[index].unk_9 = 0x3c;
         fn_1_435C( (void *)((u32)(void *)(result)));
     }
@@ -800,7 +800,7 @@ void fn_1_15E44C(void) {
             BgWinPlayer *entry = (BgWinPlayer *)((u8 *)lbl_1_bss_8FDA8 + offset);
             entry->unk_0 |= 0x10;
             result = (void *)((fn_1_15E44C_F_fn_1_435C)fn_1_435C)(value);
-            ((fn_1_15E44C_F_fn_1_3F8C)fn_1_3F8C)("count_down_event", (void *)fn_1_15E1E8, &entry->unk_9, 13);
+            ((fn_1_15E44C_F_fn_1_3F8C)fn_1_3F8C)("count_down_event", (void *)count_down_event, &entry->unk_9, 13);
             (&lbl_1_bss_8FDA8[0].unk_9)[offset] = 0x3c;
             ((fn_1_15E44C_F_fn_1_435C)fn_1_435C)((u32)result);
         }
@@ -813,7 +813,7 @@ void fn_1_15E540(s32 index, void *arg) {
     if (!(lbl_1_bss_8FDA8[index].unk_0 & 1)) {
         void *value = ((void *)fn_1_435C( (void *)((u32)(void *)(arg))));
 
-        fn_1_3F8C( "ex_time_cnt", fn_1_15E220, (void *)(u8 *)&lbl_1_bss_8FDA8[index].unk_1, 13);
+        fn_1_3F8C( "ex_time_cnt", ex_time_cnt, (void *)(u8 *)&lbl_1_bss_8FDA8[index].unk_1, 13);
         lbl_1_bss_8FDA8[index].unk_1 = 0xff;
         fn_1_435C( (void *)((u32)(void *)(value)));
         lbl_1_bss_8FDA8[index].unk_0 |= 1;
@@ -830,7 +830,7 @@ void fn_1_15E5E4(s32 index, void *arg) {
     if (!(obj->unk_0 & 2)) {
         void *value = fn_1_435C(arg);
 
-        fn_1_3F8C("ex_time_cnt", fn_1_15E220, &obj->unk_2, 13);
+        fn_1_3F8C("ex_time_cnt", ex_time_cnt, &obj->unk_2, 13);
         (&lbl_1_bss_8FDA8[0].unk_2)[offset] = 0xff;
         fn_1_435C(value);
         obj->unk_0 |= 2;
@@ -842,7 +842,7 @@ void fn_1_15E688(s32 index, u32 value, u8 state, void *arg) {
     BgWinPlayer *entry;
 
     obj = ((void *)fn_1_435C( (void *)((u32)(void *)(arg))));
-    fn_1_3F8C("count_down_event", fn_1_15E1E8, &(&lbl_1_bss_8FDA8[0].unk_0)[index * 0x34] + 3, 13);
+    fn_1_3F8C("count_down_event", count_down_event, &(&lbl_1_bss_8FDA8[0].unk_0)[index * 0x34] + 3, 13);
     (&lbl_1_bss_8FDA8[0].unk_0)[index * 0x34 + 3] = 0x5a;
     fn_1_435C( (void *)((u32)(void *)(obj)));
     entry = (BgWinPlayer *)((u8 *)lbl_1_bss_8FDA8 + index * 0x34);
@@ -856,7 +856,7 @@ void fn_1_15E688(s32 index, u32 value, u8 state, void *arg) {
 void fn_1_15E764(s32 index, void *arg) {
     void *value = ((void *)fn_1_435C( (void *)((u32)(void *)(arg))));
 
-    fn_1_3F8C( "ex_time_cnt", fn_1_15E220, (void *)(u8 *)&lbl_1_bss_8FDA8[index].unk_A, 13);
+    fn_1_3F8C( "ex_time_cnt", ex_time_cnt, (void *)(u8 *)&lbl_1_bss_8FDA8[index].unk_A, 13);
     lbl_1_bss_8FDA8[index].unk_A = 0xff;
     fn_1_435C( (void *)((u32)(void *)(value)));
     lbl_1_bss_8FDA8[index].unk_A = 0xff;

@@ -206,7 +206,7 @@ struct BurnerEntry_9835C {
     u8 pad_10[0x4];
 };
 
-void fn_1_9835C(void) {
+void BurnerDisp(void) {
     BurnerNode_9835C *node = (BurnerNode_9835C *)lbl_1_bss_6EA04->next;
 
     while (node != 0) {

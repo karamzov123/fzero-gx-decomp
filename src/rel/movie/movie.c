@@ -184,8 +184,8 @@ extern void fn_1_157940(void);
 extern s32 fn_1_157920(void);
 extern s32 fn_1_157930(void);
 extern f32 fn_1_1577D0(u32, u32, f32);
-extern void fn_1_157820(void);
-extern void fn_1_1578C4(void);
+extern void StaffRollMain(void);
+extern void StaffRollDisp(void);
 extern void fn_1_479F0(s16);
 extern void fn_1_47A60(u32);
 extern void fn_1_47F74(s32);
@@ -297,9 +297,9 @@ void fn_5_7A0(void);
 void fn_5_13B0(void);
 void fn_5_1404(MovieMenuEntry *menu);
 void fn_5_169C(void);
-void fn_5_20FC(void);
+void movie_mpeg_play_main(void);
 s16 fn_5_2C54(u8 *text, s8 start, s8 count);
-void fn_5_2E00(void);
+void movie_mpeg_play_disp(void);
 void fn_5_3BF8(void);
 void fn_5_3C44(void);
 void fn_5_3E54(s8 index);
@@ -1170,9 +1170,9 @@ void fn_5_169C(void) {
         VIWaitForRetrace();
     }
     fn_1_435C(sHeap2);
-    fn_1_3F8C("movie_mpeg_play_main", fn_5_20FC, 0, 1);
+    fn_1_3F8C("movie_mpeg_play_main", movie_mpeg_play_main, 0, 1);
     fn_1_435C(sHeap3);
-    fn_1_3F8C("movie_mpeg_play_disp", fn_5_2E00, 0, 1);
+    fn_1_3F8C("movie_mpeg_play_disp", movie_mpeg_play_disp, 0, 1);
     fn_80070704(sDeflicker);
     sFadeMode = 0;
     sFade = 1.0f;
@@ -1184,8 +1184,8 @@ void fn_5_169C(void) {
 }
 /* fzgx:end fn_5_169C */
 
-/* fzgx:begin fn_5_20FC */
-void fn_5_20FC(void) {
+/* fzgx:begin movie_mpeg_play_main */
+void movie_mpeg_play_main(void) {
     u16 maxDuration;
     MovieCommand *command;
     u32 aram;
@@ -1219,9 +1219,9 @@ void fn_5_20FC(void) {
                 fn_1_1577D0(0, 0, 0.75f);
 #endif
                 fn_1_435C(sHeap0);
-                fn_1_3F8C("StaffRollMain", fn_1_157820, 0, 2);
+                fn_1_3F8C("StaffRollMain", StaffRollMain, 0, 2);
                 fn_1_435C(sHeap1);
-                fn_1_3F8C("StaffRollDisp", fn_1_1578C4, 0, 2);
+                fn_1_3F8C("StaffRollDisp", StaffRollDisp, 0, 2);
                 sStaffRoll = 1;
             }
             break;
@@ -1481,7 +1481,7 @@ void fn_5_20FC(void) {
         break;
     }
 }
-/* fzgx:end fn_5_20FC */
+/* fzgx:end movie_mpeg_play_main */
 
 /* fzgx:begin fn_5_2C54 */
 s16 fn_5_2C54(u8 *text, s8 start, s8 count) {
@@ -1496,11 +1496,11 @@ s16 fn_5_2C54(u8 *text, s8 start, s8 count) {
 }
 /* fzgx:end fn_5_2C54 */
 
-/* fzgx:begin fn_5_2E00 */
+/* fzgx:begin movie_mpeg_play_disp */
 #define TEMPLATE lbl_1_rodata_26F8
 #define FIFO_Z 0.00010000000474974513f
 
-void fn_5_2E00(void) {
+void movie_mpeg_play_disp(void) {
     MovieCommand *entry;
     f32 screenW;
     f32 screenH;
@@ -1731,7 +1731,7 @@ void fn_5_2E00(void) {
     fn_1_520CC();
     fn_8006CD40(savedAspect);
 }
-/* fzgx:end fn_5_2E00 */
+/* fzgx:end movie_mpeg_play_disp */
 
 /* fzgx:begin fn_5_3BF8 */
 void fn_5_3BF8(void) {

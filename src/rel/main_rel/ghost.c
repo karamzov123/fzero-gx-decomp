@@ -442,8 +442,8 @@ extern void fn_1_12EF80(s16, s16 *, s16 *);
 extern void *fn_1_4630(u32, u32, const char *, int);
 extern void *fn_1_435C(void *manager);
 extern s32 fn_1_3F8C(const char *, void (*)(void), u32, u32);
-void fn_1_E9BA8(void);
-void fn_1_E9C68(void);
+void GhostCalc(void);
+void GhostDisp(void);
 extern int sprintf(char *, char *, ...);
 extern s32 DVDConvertPathToEntrynum(const char *pathPtr);
 extern void OSReport(const char *, ...);
@@ -525,7 +525,7 @@ extern s32 fn_1_F2F34(void);
 void fn_1_ECF88(void);
 extern void fn_1_98634(f32);
 extern void fn_1_983CC(void *, void *);
-void fn_1_F23E8(void);
+void StoryGhostStartDisp(void);
 void fn_1_F143C(FnObject *obj, s32 index, const f32 *a, const f32 *b, void *arg5);
 extern f32 lbl_8006D0B4(f32);
 extern s32 fn_1_3F164(void);
@@ -1056,9 +1056,9 @@ void fn_1_E9770(u32 a, u32 b, u8 race_type, u8 course) {
     lbl_1_bss_7C8C4 = a;
     lbl_1_bss_7C8C8 = b;
     fn_1_435C( (void *)(u32)(a));
-    lbl_1_bss_7C8BC = fn_1_3F8C("GhostCalc", fn_1_E9BA8, 0, 0x1D);
+    lbl_1_bss_7C8BC = fn_1_3F8C("GhostCalc", GhostCalc, 0, 0x1D);
     fn_1_435C( (void *)(u32)(b));
-    lbl_1_bss_7C8C0 = fn_1_3F8C("GhostDisp", fn_1_E9C68, 0, 0x1A);
+    lbl_1_bss_7C8C0 = fn_1_3F8C("GhostDisp", GhostDisp, 0, 0x1A);
     lbl_1_bss_7B190 = 0;
     lbl_1_data_3E530 = -1;
     lbl_1_bss_7C8CC = 0;
@@ -1115,9 +1115,9 @@ void fn_1_E9770(u32 a, u32 b, u8 race_type, u8 course) {
     lbl_1_data_3E534 = -1;
 }
 
-/* fzgx-tu: fn_1_E9BA8 */
+/* fzgx-tu: GhostCalc */
 
-void fn_1_E9BA8(void) {
+void GhostCalc(void) {
     
     s32 next;
     if ((s32)lbl_1_bss_7B188 == 0) return;
@@ -1138,11 +1138,11 @@ void fn_1_E9BA8(void) {
     }
 }
 
-/* fzgx-tu: fn_1_E9C68 */
+/* fzgx-tu: GhostDisp */
 
 // Updates the active physics callback and refreshes its associated state.
 
-void fn_1_E9C68(void) {
+void GhostDisp(void) {
     u32 value;
 
     if ((s32)lbl_1_bss_7B188 == 0) {
@@ -2578,7 +2578,7 @@ void fn_1_ECE04(void)
 /* fzgx-tu: fn_1_ECF68 */
 
 void fn_1_ECF68(void) {
-    fn_1_F23E8();
+    StoryGhostStartDisp();
 }
 
 /* fzgx-tu: fn_1_ECF88 */
@@ -2775,7 +2775,7 @@ packed_flag:
 
 #define SIGN_CHAR(t) ((t) > 0 ? ':' : ((t) < 0 ? ';' : ' '))
 
-/* Dead-store elimination off, as fn_1_F23E8 in this file: retail keeps the fade reset
+/* Dead-store elimination off, as StoryGhostStartDisp in this file: retail keeps the fade reset
  * before the ghost loop until register allocation. */
 void fn_1_ED540(void) {
     s32 i;
@@ -2825,7 +2825,7 @@ void fn_1_ED540(void) {
                 lbl_8006D758();
                 lbl_8006DB74(&mtx2);
                 fn_1_F143C((FnObject *)&lbl_1_bss_7CB48[1], 0, (const f32 *)&up, (const f32 *)&up, &mtx2);
-                fn_1_F23E8();
+                StoryGhostStartDisp();
                 fn_1_98634(0.3f);
                 fn_1_983CC(&lbl_1_bss_7CB48[1], lbl_1_bss_7C914[0]);
                 fn_1_98634(0.0f);
@@ -6194,7 +6194,7 @@ void fn_1_F23D8(void) {
     lbl_1_bss_7ED58[0] = 0;
 }
 
-/* fzgx-tu: fn_1_F23E8 */
+/* fzgx-tu: StoryGhostStartDisp */
 
 #ifndef FZGX_TYPEDEF_GhostVec
 
@@ -6219,7 +6219,7 @@ void fn_1_F23D8(void) {
 
 #define ghostTimer lbl_1_bss_7ED58[0]
 
-void fn_1_F23E8(void) {
+void StoryGhostStartDisp(void) {
     GhostMtx mtx;
     GhostQuat quat;
     GhostVec pos;

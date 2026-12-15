@@ -159,10 +159,10 @@ void fn_1_F7870(u32 value) {
     values[1] = 0;
     fn_1_F75D8((LightDesc_F75D8 **)values, 0, 1, 0);
 }
-void fn_1_F78AC(void *arg0) {
+void GameCalcLight(void *arg0) {
     fn_1_F75D8(arg0, 1, 0, 0);
 }
-void fn_1_F78D8(void *arg0) {
+void CarCalcLight(void *arg0) {
     fn_1_F75D8(arg0, 1, 0, 1);
 }
 // Builds the spline workspace and reports whether its serialized data is valid.

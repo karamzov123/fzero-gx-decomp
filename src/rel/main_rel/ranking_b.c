@@ -97,7 +97,7 @@ f32 fn_1_1577D0(u32 arg0, u32 arg1, f32 arg2) {
     return arg2;
 }
 
-void fn_1_157820(void) {
+void StaffRollMain(void) {
     u8 index;
 
     if (lbl_1_bss_8F57C == 0) {
@@ -119,7 +119,7 @@ void fn_1_157820(void) {
     }
 }
 
-void fn_1_1578C4(void) {
+void StaffRollDisp(void) {
     s8 v0;
     u32 t2;
     v0 = lbl_1_bss_8F568;

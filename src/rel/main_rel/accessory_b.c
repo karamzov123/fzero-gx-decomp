@@ -145,8 +145,8 @@ extern void strcpy(void *, void *);
 extern char *strstr(const char *, const char *);
 
 void fn_1_128F10(void);
-void fn_1_128F54(void);
-void fn_1_12907C(void);
+void Check(void);
+void CheckDisp(void);
 void fn_1_12999C(void);
 void fn_1_129D9C(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4, u8 arg5, u8 arg6, u8 arg7, f32 arg3);
 void fn_1_12A080(void);
@@ -169,7 +169,7 @@ void fn_1_128F10(void) {
     lbl_1_bss_89780[0] = 0;
 }
 
-void fn_1_128F54(void) {
+void Check(void) {
     u32 inner_count;
     u32 outer_count;
     struct { s16 value; } item;
@@ -240,7 +240,7 @@ static inline f32 remap(f32 x, f32 base, f32 rate) {
     return base + x * rate;
 }
 
-void fn_1_12907C(void) {
+void CheckDisp(void) {
     s32 player;
     f32 dist;
     u32 target;

@@ -2683,7 +2683,7 @@ static inline void op_draw_band(void *model, f32 x, f32 y, f32 k) {
     fn_1_5621C(1.0f, 1.0f, 1.0f, 1.0f);
 }
 
-void fn_8_C038(void) {
+void OperationCardDisp(void) {
     f32 factor;
     OpView camera;
     f32 ortho[4][4];

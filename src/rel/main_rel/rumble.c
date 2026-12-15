@@ -25,7 +25,7 @@ void fn_1_F70D0(void) {
     lbl_1_bss_7F028 |= 1;
 }
 
-void fn_1_F7128(void) {
+void RumbleMain(void) {
     int i;
     Obj_1_bss_7F03C *dst;
     Obj_1_bss_7F02C *src;

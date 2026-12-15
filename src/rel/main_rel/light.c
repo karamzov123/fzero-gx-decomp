@@ -170,7 +170,7 @@ void fn_1_7BA48(u8 *buf) {
     lbl_1_bss_6D7E0 = 0;
 }
 
-void fn_1_7BAF8(u8 *buf) {
+void LightMain(u8 *buf) {
     int i;
 
     fn_800793D4(buf, 0, lbl_1_bss_6D7B0 + lbl_1_bss_6D7B4 + lbl_1_bss_6D7B8);

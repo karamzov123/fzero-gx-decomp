@@ -42,8 +42,8 @@ typedef struct {
     u8 pad_4[0x40];
 } CustomMemcardAsync;
 
-void fn_1_130F98(void);
-void fn_1_131000(void);
+void CustomMemcardMain(void);
+void CustomMemcardDisp(void);
 void fn_1_1310FC(void);
 void fn_1_131154(void);
 void fn_1_131194(void);
@@ -104,12 +104,12 @@ void fn_1_130EE8(u32 arg0, u32 arg1) {
     s_cm_main_group = arg0;
     s_cm_disp_group = arg1;
     fn_1_435C(arg0);
-    s_cm_main_task = fn_1_3F8C("CustomMemcardMain", (void *)fn_1_130F98, 0, 8);
+    s_cm_main_task = fn_1_3F8C("CustomMemcardMain", (void *)CustomMemcardMain, 0, 8);
     fn_1_435C(arg1);
-    s_cm_disp_task = fn_1_3F8C("CustomMemcardDisp", (void *)fn_1_131000, 0, 8);
+    s_cm_disp_task = fn_1_3F8C("CustomMemcardDisp", (void *)CustomMemcardDisp, 0, 8);
 }
 
-void fn_1_130F98(void) {
+void CustomMemcardMain(void) {
     if (lbl_1_bss_8CA44 >= 0) {
         s32 pending_operation = lbl_1_bss_8CA44;
         lbl_1_bss_8CA44 = -1;
@@ -123,7 +123,7 @@ void fn_1_130F98(void) {
     }
 }
 
-void fn_1_131000(void) {
+void CustomMemcardDisp(void) {
 }
 
 void fn_1_131004(void) {

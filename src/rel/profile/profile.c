@@ -61,8 +61,8 @@ extern void fn_1_411A4(u32);
 extern u16 fn_1_A5D88(void);
 extern void fn_1_8CED0(void *, u16, u16);
 extern void fn_1_8D0A4(void *);
-extern void fn_1_545B8(void);
-extern void fn_1_7BAF8(u8 *buf);
+extern void DrawOrdSys(void);
+extern void LightMain(u8 *buf);
 
 /* wording of a string literal in the USA and the Japanese release */
 #if VERSION == VERSION_JPN
@@ -3865,11 +3865,11 @@ void _prolog(void) {
     fn_1_3CF0(lbl_16_bss_150, 0x20);
     fn_1_435C(lbl_16_bss_14C);
     fn_1_435C(lbl_16_bss_150);
-    fn_1_3F8C("DrawOrdSys", fn_1_545B8, 0, 14);
+    fn_1_3F8C("DrawOrdSys", DrawOrdSys, 0, 14);
     lbl_16_bss_0 = fn_1_45D0(lbl_801A6410, fn_1_7BA08(0x20, 0x20, 0x40), "profile.c", VERSION_SELECT(171, 171, 168));
     fn_1_7BA48(lbl_16_bss_0);
     fn_1_435C(lbl_16_bss_150);
-    fn_1_3F8C("LightMain", fn_1_7BAF8, lbl_16_bss_0, 2);
+    fn_1_3F8C("LightMain", LightMain, lbl_16_bss_0, 2);
     fn_1_A0680();
     fn_1_47F74(0x65);
     fn_1_47F74(0x6D);
@@ -4203,7 +4203,7 @@ struct fn_16_B24_lbl_1_bss_6EAD0 {
 
 #include "rel/main_rel/task.h"
 extern struct fn_16_B24_lbl_1_bss_6EAD0 lbl_1_bss_6EAD0;
-extern void fn_16_4E90(void *context);
+extern void ProfileMenuDisp(void *context);
 extern u32 fn_1_A1588(u32, u32);
 extern u32 lbl_16_bss_B0B4;
 
@@ -4211,7 +4211,7 @@ void fn_16_B24(void) {
     fn_1_435C(lbl_16_bss_150);
     fn_1_4A00(1, 15, lbl_16_bss_150);
     lbl_16_bss_B0B4 = 0;
-    lbl_16_data_82B00 = fn_1_3F8C("ProfileMenuDisp", fn_16_4E90, NULL, 8);
+    lbl_16_data_82B00 = fn_1_3F8C("ProfileMenuDisp", ProfileMenuDisp, NULL, 8);
     lbl_16_bss_21C = -1;
     profile_list_pilots();
     if (lbl_1_bss_8B614.unk_C == -1) {
@@ -4339,7 +4339,7 @@ struct Panel { u8 pad0[0xA8]; f32 depth; };
 
 extern s16 lbl_1_bss_966;
 extern s16 lbl_16_bss_860B8[4];
-extern void fn_16_6508(void *context);
+extern void DriverProfileDisp(void *context);
 extern void fn_1_49410(void);
 extern void fn_1_495B0(u32);
 extern void fn_1_4965C(u8);
@@ -4538,7 +4538,7 @@ void fn_16_1038(void) {
     fn_1_435C(lbl_16_bss_150);
     fn_1_4A00(1, 15, lbl_16_bss_150);
     lbl_16_bss_B0B4 = 0;
-    lbl_16_data_82B00 = fn_1_3F8C("DriverProfileDisp", fn_16_6508, NULL, 8);
+    lbl_16_data_82B00 = fn_1_3F8C("DriverProfileDisp", DriverProfileDisp, NULL, 8);
     lbl_16_bss_21C = -1;
     profileLoadMachine(lbl_1_bss_8B614.unk_C);
     fn_800713E0(lbl_16_bss_220[lbl_1_bss_8B614.unk_C].objects[lbl_1_bss_8B614.unk_5Cs][0], lbl_16_bss_220[lbl_1_bss_8B614.unk_C].items[lbl_1_bss_8B614.unk_30]);
@@ -4577,7 +4577,7 @@ extern int fn_1_41488(StringTable *, const char *);
 extern void fn_1_933D8(void *, Slot *, u16);
 #include "rel/main_rel/task_manager.h"
 #include "rel/main_rel/task.h"
-extern void fn_1_8F62C(void *context);
+extern void RobExec(void *context);
 extern s16 fn_1_12CCB0(s16, s16);
 extern s16 fn_1_12CB04(s16);
 extern s32 fn_1_4C10(void);
@@ -4595,7 +4595,7 @@ static inline void profile_start_cars(s16 index, struct ProfileState *s2, int na
         fn_1_8F198(&lbl_1_bss_8B614.partners[i].car, fn_1_12CCB0(index, i), s2->unk_5C, s2->unk_60);
         fn_1_933D8(&lbl_1_bss_8B614.partners[i].car, &lbl_1_bss_8B614.partners[i].car.slot, name);
         fn_1_435C(lbl_16_bss_14C);
-        lbl_16_data_82B08[i] = fn_1_3F8C(lbl_16_data_82D34, fn_1_8F62C, &lbl_1_bss_8B614.partners[i].car, 8);
+        lbl_16_data_82B08[i] = fn_1_3F8C(lbl_16_data_82D34, RobExec, &lbl_1_bss_8B614.partners[i].car, 8);
     }
 }
 
@@ -4613,7 +4613,7 @@ void fn_16_14D4(void) {
         name = fn_1_41488(lbl_1_bss_8B614.pilot.car.slot.field_8->table, lbl_16_data_82B34[0]);
         fn_1_933D8(car, &lbl_1_bss_8B614.pilot.car.slot, name);
         fn_1_435C(lbl_16_bss_14C);
-        lbl_16_data_82B04 = fn_1_3F8C(lbl_16_data_82D34, fn_1_8F62C, car, 8);
+        lbl_16_data_82B04 = fn_1_3F8C(lbl_16_data_82D34, RobExec, car, 8);
         profile_start_cars(index, &lbl_1_bss_8B614, name);
         lbl_1_bss_8B614.busy = 4;
         lbl_1_bss_8B614.unk_4C = 0;
@@ -4823,7 +4823,7 @@ s16 fn_16_1A24(void) {
 /* --- rel/profile/fn_16_1D18.c --- */
 extern u32 lbl_16_bss_B0B4;
 extern s32 lbl_16_bss_21C;
-extern void fn_16_6B24(void *context);
+extern void MachineProfileDisp(void *context);
 extern s32 fn_1_80CC4(s32,s32,s32,void *);
 extern void fn_80008BEC(void *,int,u32);
 extern void fn_1_12AB38(void *);
@@ -4836,7 +4836,7 @@ void fn_16_1D18(void) {
     fn_1_435C(lbl_16_bss_150);
     fn_1_4A00(1, 15, lbl_16_bss_150);
     lbl_16_bss_B0B4 = 0;
-    lbl_16_data_82B00 = fn_1_3F8C("MachineProfileDisp", fn_16_6B24, NULL, 8);
+    lbl_16_data_82B00 = fn_1_3F8C("MachineProfileDisp", MachineProfileDisp, NULL, 8);
     lbl_16_bss_21C = -1;
     profileSetMachineView();
     profileLoadMachine(lbl_1_bss_8B614.unk_C);
@@ -4970,14 +4970,14 @@ s16 fn_16_20F4(void) {
 
 /* --- rel/profile/fn_16_2328.c --- */
 
-extern void fn_16_6CD8(void *context);
+extern void MovieProfileDisp(void *context);
 
 
 void fn_16_2328(void) {
     fn_1_435C(lbl_16_bss_150);
     fn_1_4A00(1, 15, lbl_16_bss_150);
     lbl_16_bss_B0B4 = 0;
-    lbl_16_data_82B00 = fn_1_3F8C("MovieProfileDisp", fn_16_6CD8, NULL, 8);
+    lbl_16_data_82B00 = fn_1_3F8C("MovieProfileDisp", MovieProfileDisp, NULL, 8);
     lbl_16_bss_21C = -1;
 }
 

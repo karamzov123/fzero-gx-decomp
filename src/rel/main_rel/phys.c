@@ -3069,7 +3069,7 @@ void fn_1_E3778(void) {
     }
 }
 
-/* fzgx-tu: fn_1_E38D4 */
+/* fzgx-tu: PhysObjDisp */
 #include "types.h"
 #include "game/pad.h"
 #include "rel/main_rel/globals.h"
@@ -3088,7 +3088,7 @@ typedef struct {
     u8 pad_140[0x68];
 } PhysEntry;
 
-void fn_1_E38D4(void) {
+void PhysObjDisp(void) {
     PhysEntry *entry;
     s16 group;
     s16 count;
@@ -3113,7 +3113,7 @@ void fn_1_E38D4(void) {
     fn_1_9CC40();
 }
 
-/* fzgx-tu: fn_1_E39F0 */
+/* fzgx-tu: PhysObjPostDisp */
 #include "game/main_rel/phys_types.h"
 
 
@@ -3140,7 +3140,7 @@ typedef struct Obj_1A8 {
 } Obj_1A8;
 
 
-void fn_1_E39F0(void) {
+void PhysObjPostDisp(void) {
 
     if (lbl_1_bss_7AEB8.flags & (1U << 31)) {
         LocalStruct sp8 = lbl_1_rodata_26F8;
@@ -3384,14 +3384,14 @@ void fn_1_E3C38(PhysObj *objs, s16 count) {
     }
 }
 
-/* fzgx-tu: fn_1_E49D4 */
+/* fzgx-tu: PhysObjCalc */
 #include "types.h"
 #include "game/pad.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/phys.h"
 
 
-void fn_1_E49D4(void) {
+void PhysObjCalc(void) {
     s16 i;
 
     for (i = 0; i < 6; i++) {
@@ -5217,8 +5217,8 @@ static void phys_stripped_model_names(char *name) {
     strcpy(name, "C38_ROAD02");
 }
 
-/* fzgx-tu: fn_1_E95B4 */
-void fn_1_E95B4(void) {
+/* fzgx-tu: PhysShadowPreRend */
+void PhysShadowPreRend(void) {
     Camera *camera;
     f32 camera_y;
 
@@ -5246,7 +5246,7 @@ void fn_1_E95B4(void) {
  * size are left.
  * WARNING: compiler-diff device, not original code: stripped-function stand-ins. Retail's .rodata ends with a
  * {0, 0, 1} vector, six green colours, 200.0f and a yellow colour that no function of the TU reads: the locals of
- * functions the linker stripped after fn_1_E95B4. These stand-ins create them in place and are stripped too. */
+ * functions the linker stripped after PhysShadowPreRend. These stand-ins create them in place and are stripped too. */
 static void phys_stripped_axis(Vec3 *axis, PhysColor *colors, f32 *size) {
     Vec3 z = {0.0f, 0.0f, 1.0f};
     PhysColor green[6] = {{0x00, 0xFF, 0x00, 0x00}, {0x00, 0xFF, 0x00, 0x00}, {0x00, 0xFF, 0x00, 0x00},

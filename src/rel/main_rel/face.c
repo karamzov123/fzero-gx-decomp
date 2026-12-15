@@ -599,7 +599,7 @@ void fn_1_D2110(FaceObj *o) {
 }
 /* fzgx:end fn_1_D2110 */
 
-/* fzgx:begin fn_1_D2404 */
+/* fzgx:begin Face */
 
 typedef struct FaceEntry {
     u32 flags;
@@ -623,7 +623,7 @@ extern u32 fn_1_58C4(void);
 extern void fn_1_D2F50(void);
 extern void fn_1_D2F84(void);
 
-void fn_1_D2404(void) {
+void Face(void) {
     s8 player;
     s32 id;
     u8 j;
@@ -743,9 +743,9 @@ void fn_1_D2404(void) {
         fn_1_D2F84();
     }
 }
-/* fzgx:end fn_1_D2404 */
+/* fzgx:end Face */
 
-/* fzgx:begin fn_1_D27B8 */
+/* fzgx:begin FaceDisp */
 #include "mathutil_mtxA_translate_col.h"
 
 typedef struct FaceVec_2 {
@@ -893,7 +893,7 @@ static inline void face_set_color(void) {
     fn_800744F8(c, 0xFFFFFF);
 }
 
-void fn_1_D27B8(void) {
+void FaceDisp(void) {
     f32 saved[3][4];
     f32 viewport[6];
     f32 proj[7];
@@ -975,7 +975,7 @@ void fn_1_D27B8(void) {
         fn_1_D2F84();
     }
 }
-/* fzgx:end fn_1_D27B8 */
+/* fzgx:end FaceDisp */
 
 /* Unknown retail objects: three string literals that nothing reads. Probably a stripped function's, which loaded the
  * face of one story character. */

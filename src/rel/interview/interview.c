@@ -51,17 +51,17 @@ extern void fn_17_2938(void);
 extern void fn_17_2B9C(void);
 extern void fn_17_2D24(void);
 extern void fn_17_2D5C(u32 arg0, u32 arg1);
-extern void fn_17_3090(void);
-extern void fn_17_3160(void);
+extern void InterviewCalc(void);
+extern void InterviewDisp(void);
 extern void fn_17_3270(void *arg0, void *arg1);
 extern void fn_17_334C(void);
 extern void fn_17_3410(void);
-extern void fn_17_38C4(void);
+extern void tv_logo_disp(void);
 extern void fn_17_3A28(s16 a, s16 b, s16 c);
 extern void fn_17_3C5C(void);
 extern void fn_17_3E08(void);
 extern void fn_17_416C(void);
-extern void fn_17_4214();
+extern void sp_winners_set();
 extern void fn_17_424C(void);
 extern void fn_17_4540(void);
 extern void fn_17_456C(void);
@@ -194,16 +194,16 @@ extern void fn_1_55FC4(f32);
 extern void mathutil_mtxA_rotate_z(s16);
 extern void fn_1_55FF0(f32);
 extern void fn_1_A722C(void);
-extern void fn_1_8F62C(void *);
+extern void RobExec(void *);
 extern void fn_1_9818C(s16 value);
 extern void fn_1_8F494(void *arg0);
 extern void fn_1_8F45C(void *, s32, u32, u32);
-extern void fn_1_789E8(void);
-extern void fn_1_9A5CC(void);
-extern void fn_1_7E9C4(void);
-extern void fn_1_7EAE8(void);
-extern void fn_1_78EBC(void);
-extern void fn_1_9A7BC(void);
+extern void StageCalc(void);
+extern void BackGroundCalc(void);
+extern void FogMain(void);
+extern void FogOff(void);
+extern void StageDisp(void);
+extern void BackGroundDisp(void);
 extern void fn_1_7ACDC(int);
 extern void fn_1_79100(void);
 extern void fn_80006E10(const char *);
@@ -94040,7 +94040,7 @@ extern u32 fn_1_A0680(void);
 extern void fn_1_41048(void);
 extern u32 fn_1_7BA08(u32,u32,u32);
 extern u32 fn_1_7BA48(u32);
-extern void fn_1_7BAF8(void);
+extern void LightMain(void);
 extern void lbl_8006D758(void);
 extern void mathutil_mtxA_rotate_y(s16);
 extern u32 mathutil_mtxA_rotate_x(u32);
@@ -94074,14 +94074,14 @@ void fn_17_2D5C(u32 arg0, u32 arg1) {
     fn_17_424C();
     lbl_17_bss_C = (u32)fn_1_45D0(lbl_801A6410, fn_1_7BA08(0x20, 0x20, 0x40), "interview.c", IV_LINE(0x758, 0x72e));
     fn_1_435C((void *)arg0);
-    fn_1_3F8C("InterviewCalc", (TaskCallback)fn_17_3090, 0, 5);
+    fn_1_3F8C("InterviewCalc", (TaskCallback)InterviewCalc, 0, 5);
     fn_1_435C((void *)arg1);
     fn_1_7BA48(lbl_17_bss_C);
-    fn_1_3F8C("LightMain", (TaskCallback)fn_1_7BAF8, (void *)lbl_17_bss_C, 3);
+    fn_1_3F8C("LightMain", (TaskCallback)LightMain, (void *)lbl_17_bss_C, 3);
     fn_1_3F8C("mot_light_calc", (TaskCallback)fn_17_71DC, 0, 5);
-    fn_1_3F8C("InterviewDisp", (TaskCallback)fn_17_3160, 0, 0xB);
+    fn_1_3F8C("InterviewDisp", (TaskCallback)InterviewDisp, 0, 0xB);
     fn_1_3F8C("mot_light_disp", (TaskCallback)fn_17_72BC, 0, 0xC);
-    fn_1_3F8C("tv_logo_disp", (TaskCallback)fn_17_38C4, 0, 0x1C);
+    fn_1_3F8C("tv_logo_disp", (TaskCallback)tv_logo_disp, 0, 0x1C);
     fn_17_334C();
     fn_17_48D0();
     fn_17_49DC();
@@ -94127,7 +94127,7 @@ extern void fn_1_495B0(u32);
 extern void fn_1_49590(f32);
 
 
-void fn_17_3090(void) {
+void InterviewCalc(void) {
     if (lbl_17_bss_58 & (~0x7fffffff)) {
         fn_17_50F0();
     }
@@ -94161,7 +94161,7 @@ void fn_17_3090(void) {
 
 extern void *camera_get_state_object(void);
 
-void fn_17_3160(void) {
+void InterviewDisp(void) {
     camera_get_state_object();
     if (!((lbl_1_bss_D58.unk_2 >> 9) & 1) && (lbl_17_bss_58 & 2147483648U) != 0) {
         fn_17_58E0();
@@ -94337,7 +94337,7 @@ extern void mathutil_mtxA_rotate_y(s16);
 extern void fn_80072558(void);
 extern void fn_1_556B8(void *);
 
-void fn_17_38C4(void) {
+void tv_logo_disp(void) {
     void *object;
     s16 i;
     u8 *base;
@@ -94396,7 +94396,7 @@ extern void fn_1_934CC(void *, void *, const char *);
 extern void fn_1_12A2B8(s32);
 extern s16 fn_1_97F1C(Obj_17_bss_D8_Slot *, s16);
 extern void fn_1_8E728(void *, u8);
-extern void fn_1_92530(void *);
+extern void RobDispClip(void *);
 
 
 void fn_17_3A28(s16 a, s16 b, s16 c) {
@@ -94468,7 +94468,7 @@ void fn_17_3A28(s16 a, s16 b, s16 c) {
     }
 
     fn_1_435C((void *)lbl_17_bss_150);
-    fn_1_3F8C("RobDispClip", (TaskCallback)fn_1_92530, obj, 10);
+    fn_1_3F8C("RobDispClip", (TaskCallback)RobDispClip, obj, 10);
 }
 
 extern s16 fn_1_12CCB0(s16, s16);
@@ -94545,25 +94545,25 @@ void fn_17_3E08(void) {
         case 2:
             second = 2;
             third = second + 1;
-            fn_1_8F62C(node);
+            RobExec(node);
             interview_place(&node->unk_A8, i);
             node = lbl_17_bss_D8[second];
-            fn_1_8F62C(node);
+            RobExec(node);
             interview_place(&node->unk_A8, i);
             node = lbl_17_bss_D8[third];
-            fn_1_8F62C(node);
+            RobExec(node);
             interview_place(&node->unk_A8, i);
             break;
         case 1:
             second = 2;
-            fn_1_8F62C(node);
+            RobExec(node);
             interview_place(&node->unk_A8, i);
             node = lbl_17_bss_D8[second];
-            fn_1_8F62C(node);
+            RobExec(node);
             interview_place(&node->unk_A8, i);
             break;
         case 0:
-            fn_1_8F62C(node);
+            RobExec(node);
             interview_place(&node->unk_A8, i);
             break;
         }
@@ -94603,7 +94603,7 @@ static void fn_17_424C_scatter(Vec3 *pos, u32 *seed) {
     pos->y = 3.0f + fn_17_424C_rand(seed) / 32767.0f;
 }
 
-void fn_17_4214(Obj_17_bss_D8_Slot *robot) {
+void sp_winners_set(Obj_17_bss_D8_Slot *robot) {
     if (robot->unk_88 == 4) {
         Vec3 pos = {0.9f, 0.0f, 0.0f};
 
@@ -94662,15 +94662,15 @@ void fn_17_424C(void) {
         obj->unk_8C = 1;
         fn_1_934CC(obj, &obj->unk_148, lbl_17_data_6309C);
         fn_1_435C((void *)lbl_17_bss_14C);
-        fn_1_3F8C("RobExec", (TaskCallback)fn_1_8F62C, obj, 10);
-        fn_1_3F8C("sp_winners_set", (TaskCallback)fn_17_4214, obj, 11);
+        fn_1_3F8C("RobExec", (TaskCallback)RobExec, obj, 10);
+        fn_1_3F8C("sp_winners_set", (TaskCallback)sp_winners_set, obj, 11);
         break;
     case 8:
         fn_1_8F45C(obj, 8, 0x10000000, mask);
         obj->unk_8C = 3;
         fn_1_934CC(obj, &obj->unk_148, "WIN_WAIT");
         fn_1_435C((void *)lbl_17_bss_14C);
-        fn_1_3F8C("RobExec", (TaskCallback)fn_1_8F62C, obj, 10);
+        fn_1_3F8C("RobExec", (TaskCallback)RobExec, obj, 10);
         break;
     }
     if (obj->unk_98 != level) {
@@ -94711,7 +94711,7 @@ extern void fn_80072558(void);
 extern void *fn_1_5448C(void *);
 extern s32 fn_1_548EC(void *);
 extern void fn_1_556B8(void *);
-extern void fn_1_92530(void *);
+extern void RobDispClip(void *);
 
 void fn_17_456C(void) {
     Vec3 arg;
@@ -94750,15 +94750,15 @@ void fn_17_456C(void) {
                 pos.x = 7.2000003f - (0.8f * (i - row * 18));
                 pos.z = -21.0f - (0.8f * row);
                 obj->unk_A8 = pos;
-                fn_1_92530(obj);
+                RobDispClip(obj);
             }
             {
                 Vec3 end = {0.0f, -0.32f, -24.0f};
                 obj->unk_A8 = end;
             }
-            fn_1_92530(obj);
+            RobDispClip(obj);
         } else if (data->unk_0 > 250) {
-            fn_1_92530(obj);
+            RobDispClip(obj);
         }
     }
 }
@@ -94777,13 +94777,13 @@ void fn_17_4858(void) {
 void fn_17_48D0(void) {
 
     fn_1_435C((void *)lbl_17_bss_14C);
-    fn_1_3F8C("StageCalc", (TaskCallback)fn_1_789E8, 0, 0x15);
-    fn_1_3F8C("BackGroundCalc", (TaskCallback)fn_1_9A5CC, 0, 0x17);
+    fn_1_3F8C("StageCalc", (TaskCallback)StageCalc, 0, 0x15);
+    fn_1_3F8C("BackGroundCalc", (TaskCallback)BackGroundCalc, 0, 0x17);
     fn_1_435C((void *)lbl_17_bss_150);
-    fn_1_3F8C("FogMain", (TaskCallback)fn_1_7E9C4, 0, 4);
-    fn_1_3F8C("FogOff", (TaskCallback)fn_1_7EAE8, 0, 0x1d);
-    fn_1_3F8C("StageDisp", (TaskCallback)fn_1_78EBC, 0, 7);
-    fn_1_3F8C("BackGroundDisp", (TaskCallback)fn_1_9A7BC, 0, 10);
+    fn_1_3F8C("FogMain", (TaskCallback)FogMain, 0, 4);
+    fn_1_3F8C("FogOff", (TaskCallback)FogOff, 0, 0x1d);
+    fn_1_3F8C("StageDisp", (TaskCallback)StageDisp, 0, 7);
+    fn_1_3F8C("BackGroundDisp", (TaskCallback)BackGroundDisp, 0, 10);
     fn_1_7ACDC(0x31);
 }
 /* Unknown retail object: .data 0x640F4, a word 0x10 between the fn_17_48D0 and fn_17_49DC string literals; no reader found. */

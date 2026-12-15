@@ -146,7 +146,7 @@ OrdTblNode *fn_1_5448C(OrdTblVec *pos) {
 }
 
 /* Draws the used range of the table, then resets it (SMB1 ord_tbl_draw_nodes). */
-void fn_1_545B8(void) {
+void DrawOrdSys(void) {
     if (lbl_801A66CC->firstEntry >= lbl_801A66CC->lastEntry) {
         if (lbl_801A66CC->lastEntry > &lbl_801A66CC->entries[0]) {
             lbl_801A66CC->lastEntry[-1].next = NULL;

@@ -574,7 +574,7 @@ f32 x1, y1; s16 a1; u8 pad_16[2];
 f32 x2, y2; s16 a2; u8 pad_22[2];
 } Output90;
 
-/* camera.c .data before fn_1_90E0's jump table, in retail order */
+/* camera.c .data before GameCameraExec's jump table, in retail order */
 static u8 lbl_1_data_3678[0xC] = {
     0x00, 0x01, 0x05, 0x07, 0x08, 0x0C, 0x0D, 0x10, 0x12, 0x17, 0x00, 0x00
 };
@@ -600,7 +600,7 @@ u32 lbl_1_data_36EC[0x36] = {
     0x4089999A, 0x660000, 0x40133333, 0x40E00000, 0x11050000, 0x40C00000, 0x41200000, 0xF4F90000,
     0x40C00000, 0x4124CCCD, 0xFD080000, 0x40923D71, 0x41711EB8, 0x11050000
 };
-/* the table of fn_1_90E0 */
+/* the table of GameCameraExec */
 static u32 lbl_1_data_37C4[0x60] = {
     0x3F000000, 0x3FC00000, 0x40A00000, 0x3F000000, 0x3FC00000, 0x0, 0x20000000, 0x0,
     0xBF000000, 0x3FC00000, 0x40A00000, 0xBF000000, 0x3FC00000, 0x0, LC_BASE, 0x0,
@@ -634,7 +634,7 @@ static inline void fn_1_90E0_call_lbl_8006E0B4(f32 a0, f32 a1, f32 a2) { lbl_800
  * registers before the first store of each vector, as the setter does; where it stores members one by one, earlier in
  * the function, each store follows its own load. With plain stores 30 rows differ here, all register numbers of the
  * constants. */
-void fn_1_90E0(struct fn_1_90E0_Arg0 *arg0) {
+void GameCameraExec(struct fn_1_90E0_Arg0 *arg0) {
 Sig_camera_get_target_orientation_camera_get_target_orientation_CameraObject * obj3;
 Sig_camera_get_target_orientation_camera_get_target_orientation_CameraObject *t3;
 s8 v0;

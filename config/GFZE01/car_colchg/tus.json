@@ -50,8 +50,8 @@
     "colchg_chgcol_disp",
     "colchg_ezsel_disp",
     "colchg_save_disp",
-    "fn_9_1AC4",
-    "fn_9_1AFC",
+    "colchg_load_disp",
+    "light_calc",
     "fn_9_1BCC",
     "fn_9_1C54"
    ],

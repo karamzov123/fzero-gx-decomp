@@ -2114,7 +2114,7 @@ static void update_mode(struct fn_1_EE44_Arg0 *arg0) {
     }
 }
 
-void fn_1_EE44(struct fn_1_EE44_Arg0 *arg0, f32 arg1) {
+void LiveCameraExec(struct fn_1_EE44_Arg0 *arg0, f32 arg1) {
     u16 v1;
     u8 v2;
     u16 v3;

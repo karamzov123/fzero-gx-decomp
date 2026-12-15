@@ -108,7 +108,7 @@ extern void fn_1_B4AC0(void);
 extern void fn_1_4FFC(void);
 extern void fn_1_451E4(void);
 extern void fn_1_ECC(void);
-extern void fn_1_545B8(void);
+extern void DrawOrdSys(void);
 extern u32 fn_8006FFDC(void);
 extern void fn_1_A0214(void);
 extern void fn_1_76218(s32);
@@ -457,7 +457,7 @@ void _prolog(void) {
         fn_1_451E4();
         lbl_801A66BB = 0;
         fn_1_ECC();
-        fn_1_545B8();
+        DrawOrdSys();
         t1 = fn_8006FFDC();
         fn_1_A0214();
         if (lbl_801A66BB == 0) {

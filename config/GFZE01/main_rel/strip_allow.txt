@@ -11,7 +11,7 @@ game_keep_goal_record  # game.c, inlined in fn_1_32A40 and two times in fn_1_3A3
 game_goal_slot  # game.c, inlined in fn_1_32A40
 game_goal_flag  # game.c, inlined in fn_1_32A40
 game_set_rival_machines  # game.c, inlined one time in fn_1_3522C
-game_message_box_reset  # game.c, inlined in fn_1_2DB50 and fn_1_3522C
+game_message_box_reset  # game.c, inlined in ticket_control and fn_1_3522C
 game_start_burner  # game.c, inlined in fn_1_3522C and fn_1_39420
 game_goto_setting  # game.c, inlined in fn_1_33A20, fn_1_3B7D4 and fn_1_3CE94
 game_goto_next_stage  # game.c, inlined in fn_1_33A20, fn_1_3B7D4 and fn_1_3CE94
@@ -42,8 +42,8 @@ fn_1_80294_share  # car.c, auto-inlined in fn_1_80294 (out-of-line copy stripped
 clamp_01  # car.c, auto-inlined two times in fn_1_84860 (out-of-line copy stripped)
 fn_1_8A1B4_clear  # car.c, auto-inlined two times in fn_1_8A1B4 (out-of-line copy stripped)
 sign_of  # car.c, auto-inlined in fn_1_8B9B8 (out-of-line copy stripped)
-rob_open_lip  # rob.c, inlined in fn_1_8F62C
-rob_set_blink_wait  # rob.c, inlined in fn_1_8F62C
+rob_open_lip  # rob.c, inlined in RobExec
+rob_set_blink_wait  # rob.c, inlined in RobExec
 rob_load_coin_models  # rob.c, no retail caller: reconstruction from the unread .gma strings at .data 27C50 only
 pulse_color  # memcard.c, static helper inlined in fn_1_B5310/fn_1_B5654/fn_1_B5A3C (out-of-line copy stripped)
 draw_question  # memcard.c, static helper inlined in fn_1_BC310 via draw_confirm (out-of-line copy stripped)
@@ -89,7 +89,7 @@ custom_memcard_set_loaded  # custom_memcard.c, auto-inlined in fn_1_1317C4 and f
 bg_cas_c_stripped_1  # bg_cas_c.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
 bg_cas_c_stripped_2  # bg_cas_c.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
 spline_print_shop_state  # spline_d.c, USA and PAL, no GX caller: debug print of the shop state, reconstructed from its format strings (.data 0x3E910..0x3E9B0). Retail has no copy
-update_mode  # live_camera.c, inlined two times in fn_1_EE44; its 9350.0f and 1800.0f pool before the 210.0 compare
+update_mode  # live_camera.c, inlined two times in LiveCameraExec; its 9350.0f and 1800.0f pool before the 210.0 compare
 phys_vec_flip  # phys.c, inlined at the -1.0f sites of DDF80..E1A00; defined first because retail pools -1.0f at the TU start
 unit_sign  # phys.c, inlined in fn_1_DEDC4; defined first because retail pools its limits at the TU start
 phys_dir_tiny  # phys.c, inlined at the direction-vector draws of DCFA4 and DD4DC; defined first because retail pools the 2^-23 double there
@@ -103,7 +103,7 @@ input_update_buttons  # _prolog_b.c, inlined into fn_1_3308; MWCC also keeps the
 is_pressed  # _prolog_b.c, inlined through button_combo into fn_1_21E4
 input_update_floats  # _prolog_b.c, inlined into fn_1_3308
 input_update_replay  # _prolog_b.c, inlined into fn_1_3308
-bg_common_start_records  # bg_common.c, inlined one time in fn_1_1049E0
+bg_common_start_records  # bg_common.c, inlined one time in Starter
 bg_win_c_layout_rodata_DD68  # bg_win_c.c, WARNING: compiler-diff device. Layout stub holding the unread .rodata 0xDD68..0xDDBC (a stripped helper). Retail has no copy
 fn_1_9AF80_restart  # background.c, inlined two times in fn_1_9AF80
 ghost_probe_7E9E8  # ghost.c, WARNING: compiler-diff device. Stands in for a stripped function that first used lbl_1_bss_7E9E8 (.bss first-use order); retail has no copy
@@ -126,8 +126,8 @@ open_series_places  # sel_static_disp_c.c, static helper inlined in the series f
 load_emblems  # sel_static_disp_d.c, static helper inlined in fn_1_1502BC (out-of-line copy stripped)
 fn_1_7B2E8_bounds  # screen_effect_b.c, inlined in fn_1_7B2E8
 draw_course  # screen_effect_b.c, inlined in fn_1_7B558
-face_set_projection  # face.c, inlined into fn_1_D27B8; MWCC also keeps the out-of-line copy of a plain static helper
-face_draw_model  # face.c, inlined into fn_1_D27B8
+face_set_projection  # face.c, inlined into FaceDisp; MWCC also keeps the out-of-line copy of a plain static helper
+face_draw_model  # face.c, inlined into FaceDisp
 screen_effect_create_heap  # screen_effect.c, no caller; inferred from its unread string, its size word and the paired free
 bg_win_banner_init  # bg_win_c.c, inlined into fn_1_15EFEC; MWCC also keeps the out-of-line copy of a plain static helper
 bg_win_banner_open  # bg_win_c.c, inlined into fn_1_15EFEC; MWCC also keeps the out-of-line copy of a plain static helper

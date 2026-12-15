@@ -71,7 +71,7 @@ void fn_1_7E8F4(void) {
     }
 }
 
-void fn_1_7E9C4(void) {
+void FogMain(void) {
     if (lbl_1_bss_3BE0 != 0 && (s8)lbl_1_bss_6D7F0 == 0) {
         u32 idx = fn_1_5910();
 
@@ -92,7 +92,7 @@ void fn_1_7E9C4(void) {
     fn_1_7EB0C();
 }
 
-void fn_1_7EAE8(void) {
+void FogOff(void) {
     fn_1_5634C(0);
 }
 

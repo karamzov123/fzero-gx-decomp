@@ -1757,7 +1757,7 @@ typedef struct {
     s32 handles[5];
 } Fn1_8F198_Object;
 
-/* fn_1_8F62C */
+/* RobExec */
 typedef struct Fn8F62CModel {
     u8 pad_0[0x28];
     f32 unk_28;
@@ -1771,7 +1771,7 @@ typedef struct Fn8F62CModel {
     f32 unk_50;
 } Fn8F62CModel;
 
-/* fn_1_8F62C */
+/* RobExec */
 typedef struct Fn8F62CResult {
     u16 unk_0;
     u16 unk_2;
@@ -1780,7 +1780,7 @@ typedef struct Fn8F62CResult {
     u16 unk_A;
 } Fn8F62CResult;
 
-/* fn_1_8F62C */
+/* RobExec */
 typedef struct Fn8F62CPart {
     u16 unk_0;
     u8 pad_2[0x6];
@@ -1790,13 +1790,13 @@ typedef struct Fn8F62CPart {
     s32 unk_1C;
 } Fn8F62CPart;
 
-/* fn_1_8F62C */
+/* RobExec */
 typedef struct Fn8F62CMotion {
     u8 pad_0[0x8];
     void *unk_8;
 } Fn8F62CMotion;
 
-/* fn_1_8F62C */
+/* RobExec */
 typedef struct Fn8F62CCar {
     u8 pad_0[0x18];
     u32 unk_18;
@@ -2642,7 +2642,7 @@ extern s32 fn_1_465D0(char *path, s32 arg1);
 extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
 extern s32 fn_1_46C70();
 extern void fn_1_4FC50(u32, u32, u16, u16, u32);
-extern void fn_1_545B8(void);
+extern void DrawOrdSys(void);
 extern s32 fn_1_54E34(void *, f32);
 extern void fn_1_550A8(void);
 extern void fn_1_550E0(void);
@@ -3022,7 +3022,7 @@ void fn_1_8DAB4(void);
 u8 fn_1_8DB94(void);
 void fn_1_8DBA4(u8 value);
 void fn_1_8DBB0(void);
-void fn_1_8DD54(void);
+void SetAllCarLOD(void);
 void fn_1_8E084(Car *car, s32 *value, s32 row);
 void fn_1_8E188(void);
 void fn_1_8E1E8(void);
@@ -3038,7 +3038,7 @@ void fn_1_8F198(Fn1_8F198_Object *obj, s32 idx, u32 mask, u32 mask2);
 void fn_1_8F45C(Fn1_8F45C_Object *obj);
 void fn_1_8F494(Fn1_8F494_Object *obj);
 void fn_1_8F5A4(Fn1_8F5A4_Object *obj);
-void fn_1_8F62C(void *context);
+void RobExec(void *context);
 void fn_1_8FE74(Fn8FE74Obj *arg0, Fn8FE74Entry *arg1, s32 arg2);
 u32 fn_1_900B4(void);
 void fn_1_900C4(void);
@@ -3046,7 +3046,7 @@ void fn_1_9012C(Fn9012CCar *car);
 void fn_1_913FC(Fn1913FCCar *car);
 void fn_1_924CC(void);
 void fn_1_9250C(void *arg0);
-void fn_1_92530(void *arg0);
+void RobDispClip(void *arg0);
 void fn_1_92554(Car92554 *car, s32 arg1);
 void fn_1_933D8(CarObject *arg0, EventObject *arg1, u32 arg2);
 void fn_1_934CC(CarObject *arg0, EventObject *arg1, u32 arg2);
@@ -3558,7 +3558,7 @@ static f32 depth_fade_far(f32 z, f64 absZ) {
 
 #undef lbl_1_bss_6D7E8
 
-// fn_1_7EAE8: main_rel .text:0x0007EAE8 size 0x24
+// FogOff: main_rel .text:0x0007EAE8 size 0x24
 
 // Wrapper that calls fn_1_5634C with argument 0.
 
@@ -11003,7 +11003,7 @@ s32 fn_1_8D210(fn_1_8D210_car *car, fn_1_8D210_callback callback, u32 arg, s32 e
         fn_80008204(&car->field_5c);
     result = callback(arg);
     if (car->field_54 != 0)
-        fn_1_545B8();
+        DrawOrdSys();
     if (enable != 0) {
         fn_80074300(car->field_28, car->field_2a, car->field_2c, car->field_2e);
         fn_80074438(car->field_30, car->field_32, car->field_34, car->field_39);
@@ -11050,7 +11050,7 @@ u32 fn_1_8D3F8(Fn1_8D3F8Car *car, u32 arg1, u32 (*callback)(u32), u32 arg3) {
     }
     result = callback(arg3);
     if (car->field_54 != 0) {
-        fn_1_545B8();
+        DrawOrdSys();
     }
     fn_80074300(car->field_28, car->field_2a, car->field_2c, car->field_2e);
     fn_80074438(car->field_30, car->field_32, car->field_34, car->field_39);
@@ -11310,7 +11310,7 @@ void fn_1_8DBB0(void) {
 }
 /* fzgx:end fn_1_8DBB0 */
 
-/* fzgx:begin fn_1_8DD54 */
+/* fzgx:begin SetAllCarLOD */
 static inline Car *get_car_8DD54(s32 index) {
 if ((s8)index < lbl_1_bss_6D84A && lbl_1_bss_6D83C != NULL) {
 return &lbl_1_bss_6D83C[(s8)index];
@@ -11318,7 +11318,7 @@ return &lbl_1_bss_6D83C[(s8)index];
 return NULL;
 }
 
-void fn_1_8DD54(void) {
+void SetAllCarLOD(void) {
 s32 i;
 u32 limit;
 Car *car;
@@ -11391,7 +11391,7 @@ fn_1_8E084((void *)car, (void *)&total, i);
 }
 }
 }
-/* fzgx:end fn_1_8DD54 */
+/* fzgx:end SetAllCarLOD */
 
 /* fzgx:begin fn_1_8E084 */
 #define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))

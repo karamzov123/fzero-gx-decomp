@@ -603,7 +603,7 @@ fn_1_F3574(state, i, j, 0, value);
 }
 
 
-void fn_1_F326C(ReplayState_F3574 *state) {
+void ReplayInfoEncode(ReplayState_F3574 *state) {
 ReplayTrack_F326C *track;
 s8 count;
 u32 k;
@@ -860,7 +860,7 @@ typedef struct {
     f32 unk_14;
 } ReplayEntry_F3AB0;
 
-void fn_1_F3AB0(Obj_1_bss_7EFD8 *obj) {
+void ReplayInfoDecode(Obj_1_bss_7EFD8 *obj) {
     f32 values[3];
     // The retail routine reserves this volatile scratch area for replay records.
     u8 data[0xf80];

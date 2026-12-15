@@ -202,7 +202,7 @@ extern void fn_1_54278(s32, s32);
 extern void fn_1_5428C(f32);
 extern u32 fn_1_7BA08(s32, s32, s32);
 extern void fn_1_7BA48(void *);
-extern void fn_1_7BAF8(void);
+extern void LightMain(void);
 extern void fn_1_7B084(s32, s32);
 extern char *fn_1_7F518(s16, char *, s32);
 extern void fn_1_7FFF0(void);
@@ -248,7 +248,7 @@ extern void fn_8_69D8(void);
 extern void fn_8_6A50(void);
 extern void fn_8_6A70(void);
 extern void fn_8_6C50(void);
-extern void fn_8_C038(void);
+extern void OperationCardDisp(void);
 extern void fn_8_D024(void);
 extern void fn_8_D034(void);
 extern void fn_8_D5F4(void);
@@ -6047,7 +6047,7 @@ void fn_8_4E90(void) {
         lbl_8_bss_8 = fn_1_45D0(lbl_801A6410, fn_1_7BA08(32, 32, 64), "title.c", VERSION_SELECT(3362, 3482, 3190));
         fn_1_7BA48(lbl_8_bss_8);
         fn_1_435C(lbl_8_bss_238);
-        lbl_8_bss_288 = fn_1_3F8C("LightMain", fn_1_7BAF8, lbl_8_bss_8, 2);
+        lbl_8_bss_288 = fn_1_3F8C("LightMain", LightMain, lbl_8_bss_8, 2);
     }
 }
 
@@ -6108,8 +6108,8 @@ void fn_8_5218(void) {
         lbl_8_bss_8 = fn_1_45D0(lbl_801A6410, fn_1_7BA08(32, 32, 64), "title.c", VERSION_SELECT(3509, 3629, 3337));
         fn_1_7BA48(lbl_8_bss_8);
         fn_1_435C(lbl_8_bss_238);
-        lbl_8_bss_288 = fn_1_3F8C("LightMain", fn_1_7BAF8, lbl_8_bss_8, 2);
-        lbl_8_bss_28C = fn_1_3F8C("OperationCardDisp", fn_8_C038, 0, 0x1C);
+        lbl_8_bss_288 = fn_1_3F8C("LightMain", LightMain, lbl_8_bss_8, 2);
+        lbl_8_bss_28C = fn_1_3F8C("OperationCardDisp", OperationCardDisp, 0, 0x1C);
     }
 }
 

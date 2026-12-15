@@ -949,7 +949,7 @@ void fn_16_4490(s16 pilot, s32 x, s32 y, s32 z, f32 alpha, f32 scale, f32 portra
 
 #define RATIO() ((f32)lbl_1_bss_8B614.unk_52 / (f32)lbl_1_bss_8B614.unk_54)
 
-void fn_16_4E90(void *context) {
+void ProfileMenuDisp(void *context) {
     struct ProfileState *state;
     f32 scale;
     u32 flags;
@@ -1345,7 +1345,7 @@ void fn_16_61D4(void) {
     fn_1_4F734(&packet);
 }
 
-void fn_16_6508(void *context) {
+void DriverProfileDisp(void *context) {
 #if VERSION != VERSION_JPN
     s16 x;
 #endif
@@ -1510,7 +1510,7 @@ s32 fn_16_69B8(u32 arg0) {
     return 0;
 }
 
-void fn_16_6B24(void *context) {
+void MachineProfileDisp(void *context) {
     FontDrawPacket packet;
 
     packet = lbl_1_rodata_26F8;
@@ -1553,7 +1553,7 @@ void fn_16_6B24(void *context) {
                profile_caption(lbl_16_data_82F28[10], lbl_1_bss_8B614.unk_A));
 }
 
-void fn_16_6CD8(void *context) {
+void MovieProfileDisp(void *context) {
     fn_1_49410();
     fn_1_495B0(0x80000000);
     fn_1_4965C(2);

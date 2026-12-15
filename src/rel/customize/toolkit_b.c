@@ -2377,7 +2377,7 @@ void fn_3_225F8(s16 x, s16 y, s16 z) {
     }
 }
 
-void fn_3_23524(void) {
+void CD_PartsShopDisp(void) {
     FontDrawPacket pkt;
     s16 first;
     s16 last;
@@ -2924,7 +2924,7 @@ void fn_3_24BC0(s16 machine, s16 x, s16 y, s16 z, f32 alpha, f32 scale, f32 icon
     }
 }
 
-void fn_3_255DC(void) {
+void CD_PartsSelDisp(void) {
     s16 mode;
     FontDrawPacket packet;
 
@@ -3387,7 +3387,7 @@ void fn_3_26A34(s16 x, s16 y, s16 z) {
 }
 
 /* The colour page of the part selection: the chosen part's row over the colour panel. */
-void fn_3_273F4(void) {
+void CD_ColChgDisp(void) {
     FontDrawPacket pkt;
     char text[64];
     s16 language;
@@ -3773,7 +3773,7 @@ void fn_3_28378(s16 x, s16 y, s16 z, s32 image) {
 /* The machine shop: the 7x7 grid, three rows at a time. F-Zero AX's debug build (GFZJ8P Rev C, fzD.customize.rel
    0x90032620) gave the order the clip rectangle is set in, the variable shared by the first scan and the row loop,
    and the two cell flags taken as 1 or 0. */
-void fn_3_286BC(void) {
+void CD_CarShopDisp(void) {
     FontDrawPacket pkt;
     FontDrawPacket view;
     s16 first;
@@ -4030,8 +4030,8 @@ void fn_3_28EBC(s16 x, s16 y, s16 z, s16 unused, s16 locked, s16 is_new, u32 ico
     }
 }
 
-/* The garage's machine grid, written as fn_3_286BC is (AX fzD.customize.rel 0x90032620). */
-void fn_3_29508(void) {
+/* The garage's machine grid, written as CD_CarShopDisp is (AX fzD.customize.rel 0x90032620). */
+void CD_FZCarSelDisp(void) {
     FontDrawPacket pkt;
     FontDrawPacket view;
     s16 first;
@@ -4172,7 +4172,7 @@ void fn_3_29508(void) {
 }
 
 /* Shows what garage slot `index` holds. A function of its own in AX's debug build (GFZJ8P Rev C,
-   fzD.customize.rel 0x90021D1C); GX has it inlined in fn_3_29C94. */
+   fzD.customize.rel 0x90021D1C); GX has it inlined in CD_SaveNoSel. */
 static inline void toolkit_b_draw_slot(s16 index, FontVertexCallback clip, f32 alpha) {
     if (!(lbl_3_bss_140[index].flags & 0x80000000)) {
         fn_3_1C278(-1, -1, -1, -1, clip, alpha);
@@ -4184,7 +4184,7 @@ static inline void toolkit_b_draw_slot(s16 index, FontVertexCallback clip, f32 a
     }
 }
 
-void fn_3_29C94(void) {
+void CD_SaveNoSel(void) {
     FontDrawPacket pkt;
     f32 scale;
     f32 turn;
@@ -4350,7 +4350,7 @@ static void fn_3_2AAF4_frame(FontDrawPacket *packet, s32 selected) {
     }
 }
 
-void fn_3_2AAF4(void) {
+void CD_ShopTopDisp(void) {
     FontDrawPacket sprite;
     FontDrawPacket frame;
     s16 i;
@@ -4447,7 +4447,7 @@ void fn_3_2AAF4(void) {
     fn_1_13ABA8(TOOLKIT_B_MODE_A);
 }
 
-void fn_3_2B268(void) {
+void CD_ItemShopDisp(void) {
     FontDrawPacket pkt;
     s16 first;
     s16 last;
@@ -4666,7 +4666,7 @@ void fn_3_2B778(s16 x, s16 y, s16 z, s16 item, s32 selected) {
     fn_1_50164(&pkt, 136.0f, 100.0f, 8.0f, 8.0f);
 }
 
-void fn_3_2BFB4(void) {
+void CustomizeMemcardDisp(void) {
 #if VERSION != VERSION_JPN
     char text[0x108];
 #endif
@@ -4706,7 +4706,7 @@ void fn_3_2BFB4(void) {
 #endif
 }
 
-void fn_3_2C164(void) {
+void CustomizeTopDisp(void) {
     FontDrawPacket pkt;
     s16 i;
 

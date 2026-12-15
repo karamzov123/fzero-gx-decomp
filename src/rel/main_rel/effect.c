@@ -143,14 +143,14 @@ typedef struct AvlineEntry {
 } AvlineEntry;
 
 
-/* fn_1_58694 */
+/* Effect */
 typedef struct AvlineVec3 {
     u32 unk_00;
     u32 unk_04;
     u32 unk_08;
 } AvlineVec3;
 
-/* fn_1_58694 */
+/* Effect */
 typedef struct AvlineEntry_58694 {
     s8 unk_00;
     u8 _pad01[0x0b];
@@ -173,7 +173,7 @@ typedef struct {
     s16 unk_C;
 } AvlineObj;
 
-/* fn_1_58994 */
+/* EffectDisp */
 typedef struct AvlineEntry_58994 {
     s8 unk_00;
     u8 pad01[0x07];
@@ -196,7 +196,7 @@ typedef void (*AvlineHandler_58994)(AvlineEntry_58994 *);
 
 
 
-/* fn_1_58C6C */
+/* EffectDispBefore */
 struct fn_1_58C6C_lbl_1_bss_6C848_T {
     u8 unk_0;
     u8 pad_1[0x7];
@@ -206,7 +206,7 @@ struct fn_1_58C6C_lbl_1_bss_6C848_T {
     u16 unk_1A;
 };
 
-/* fn_1_58C6C */
+/* EffectDispBefore */
 struct fn_1_58C6C_lbl_1_bss_6C84C_T {
     u8 unk_0;
     u8 pad_1[0x7];
@@ -2793,11 +2793,11 @@ extern void *memset(void *, int, u32);
 extern void u_gxutil_upload_some_mtx(u32, u32);
 
 void fn_1_584D4(void);
-void fn_1_58694(void);
+void Effect(void);
 void fn_1_58854(void);
-void fn_1_58994(void);
-void fn_1_58C6C(void);
-void fn_1_58D38(void);
+void EffectDisp(void);
+void EffectDispBefore(void);
+void EffectDispAfter(void);
 s16 fn_1_58E3C(void *source);
 s16 fn_1_58F50(const void *source);
 s16 fn_1_59078(Obj_1_bss_6C84C_Target *arg0);
@@ -3184,8 +3184,8 @@ void fn_1_584D4(void) {
 }
 /* fzgx:end fn_1_584D4 */
 
-/* fzgx:begin fn_1_58694 */
-void fn_1_58694(void) {
+/* fzgx:begin Effect */
+void Effect(void) {
     s32 count;
     AvlineEntry_58694 *entry;
 
@@ -3226,7 +3226,7 @@ void fn_1_58694(void) {
         fn_1_3C18(9);
     }
 }
-/* fzgx:end fn_1_58694 */
+/* fzgx:end Effect */
 
 /* fzgx:begin fn_1_58854 */
 void fn_1_58854(void) {
@@ -3274,8 +3274,8 @@ void fn_1_58854(void) {
 }
 /* fzgx:end fn_1_58854 */
 
-/* fzgx:begin fn_1_58994 */
-void fn_1_58994(void) {
+/* fzgx:begin EffectDisp */
+void EffectDisp(void) {
 
     u32 value;
     AvlineEntry_58994 *entry;
@@ -3381,10 +3381,10 @@ void fn_1_58994(void) {
     }
     lbl_1_bss_6C854 = best;
 }
-/* fzgx:end fn_1_58994 */
+/* fzgx:end EffectDisp */
 
-/* fzgx:begin fn_1_58C6C */
-void fn_1_58C6C(void) {
+/* fzgx:begin EffectDispBefore */
+void EffectDispBefore(void) {
     struct fn_1_58C6C_lbl_1_bss_6C848_T *var_r31;
     s32 var_r30;
     s32 var_r30_2;
@@ -3409,10 +3409,10 @@ void fn_1_58C6C(void) {
         var_r31_2 = (struct fn_1_58C6C_lbl_1_bss_6C84C_T *)((u8 *)(var_r31_2) + 0xE8);
     } while (var_r30_2 > 0);
 }
-/* fzgx:end fn_1_58C6C */
+/* fzgx:end EffectDispBefore */
 
-/* fzgx:begin fn_1_58D38 */
-void fn_1_58D38(void) {
+/* fzgx:begin EffectDispAfter */
+void EffectDispAfter(void) {
 
     s32 count;
     fn_1_58D38_EffectEntry *entry;
@@ -3455,7 +3455,7 @@ void fn_1_58D38(void) {
         lbl_1_bss_6C858 = max_count;
     }
 }
-/* fzgx:end fn_1_58D38 */
+/* fzgx:end EffectDispAfter */
 
 /* fzgx:begin fn_1_58E3C */
 s16 fn_1_58E3C(void *source) {

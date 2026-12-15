@@ -11,7 +11,7 @@
  *
  * REVIEW NOTE: the assembly body is inferred. AX's four instructions fit C stores as well, but in GX only this body
  * matches: three C stores let MWCC propagate constant arguments to the stores, which changes their registers and
- * their order in the literal pool. Retail keeps them as they are, for example in fn_15_3174 (78 rows with C stores),
+ * their order in the literal pool. Retail keeps them as they are, for example in set_other_rob_pos (78 rows with C stores),
  * fn_17_3E08 (132) and the sphere family of accessory.c. Super Monkey Ball, from the same studio and engine, stores
  * register floats with inline-assembly stfs in the same way (mathutil_mtxA_set_translate_xyz).
  *

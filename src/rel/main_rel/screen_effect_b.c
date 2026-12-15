@@ -559,7 +559,7 @@ static inline int fade_more(u32 channel, s32 *arg) {
 }
 #pragma pop
 
-void fn_1_789E8(void) {
+void StageCalc(void) {
     ScreenFadeChannel *cur;
     ScreenFadeChannel *prev;
     ScreenFadeChannel *next;
@@ -667,7 +667,7 @@ void fn_1_789E8(void) {
 
 typedef struct { u32 flags; s32 count; void *nodes; } Sig_fn_1_79C88_EffectManager;
 typedef struct { u8 pad[0xD4]; u32 count; u8 pad2[0x4b0-0xD8]; } Rec_D4;
-void fn_1_78EBC(void) {
+void StageDisp(void) {
     Obj_1_bss_3BE0_Target **v0;
     u8 *v13;
     u32 v4;

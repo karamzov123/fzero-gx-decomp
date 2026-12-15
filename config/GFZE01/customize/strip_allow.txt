@@ -15,10 +15,10 @@ customize_layout_rodata_0      # customize.c, .rodata 0x0..0x27
 customize_layout_rodata_face   # customize.c, face/message literal order
 toolkit_layout_rodata_740      # toolkit.c, 0.0 (f64) at .rodata 0x740
 # toolkit_b.c: static helpers inlined at every call; their out-of-line bodies are stripped.
-fn_3_2AAF4_frame               # toolkit_b.c, inlined into fn_3_2AAF4
+fn_3_2AAF4_frame               # toolkit_b.c, inlined into CD_ShopTopDisp
 toolkit_b_turn_light           # toolkit_b.c, inlined into fn_3_1EC2C and seven other scene setups
 toolkit_b_fade                 # toolkit_b.c, inlined into fn_3_2C290
-# emb_paste_editor.c: emb_paste_draw_confirm is inlined into fn_3_E6F8 (its out-of-line body is stripped),
+# emb_paste_editor.c: emb_paste_draw_confirm is inlined into emblem_paste_disp (its out-of-line body is stripped),
 # and emb_paste_copy_entry into fn_3_F984.
-emb_paste_draw_confirm         # emb_paste_editor.c, inlined into fn_3_E6F8
+emb_paste_draw_confirm         # emb_paste_editor.c, inlined into emblem_paste_disp
 emb_paste_copy_entry           # emb_paste_editor.c, inlined into fn_3_F984
