@@ -324,7 +324,6 @@ u8 lbl_10_bss_55CDD;
 
 /* fzgx:begin fn_10_2325C */
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
-#pragma pack(1)
 struct fn_10_2325C_obj {
 u8 unk_0;
 u8 unk_1;
@@ -336,7 +335,6 @@ u16 unk_A;
 u8 unk_C;
 MenuColor color;
 };
-#pragma pack()
 static inline s32 fn_10_2325C_sign(s32 x) { return x < 0 ? -1 : x > 0; }
 void fn_10_2325C(struct fn_10_2325C_obj *arg0)
 {

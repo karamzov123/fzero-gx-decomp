@@ -324,7 +324,6 @@ u8 lbl_4_bss_5685;
 
 /* fzgx:begin fn_4_ADF4 */
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
-#pragma pack(1)
 struct fn_8_D630_obj {
 u8 unk_0;
 u8 unk_1;
@@ -336,7 +335,6 @@ u16 unk_A;
 u8 unk_C;
 MenuColor color;
 };
-#pragma pack()
 static inline s32 fn_4_ADF4_sign(s32 x) { return x < 0 ? -1 : x > 0; }
 void fn_4_ADF4(struct fn_8_D630_obj *arg0)
 {
