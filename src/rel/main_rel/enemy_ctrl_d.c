@@ -235,7 +235,9 @@ void fn_1_12F4A8(Machine *m) {
         /* WARNING: compiler-diff device, not original code: the look-ahead constant remains in a local
          * to preserve the early-load register order. The identity helper and speed copy are gone;
          * prediction and the progress ratio now use real arithmetic helpers. Passing the literal
-         * directly or moving it into predict_base still changes the retail register allocation. */
+         * directly or moving it into predict_base still changes the retail register allocation. A file-level
+         * `static const f32`, a `#define`, or `1.0f / 43.2f` assigned to the local compile the same as the literal
+         * (4 lines of relocation names); the same three passed straight to predict_base leave 46. */
         lookScale = 0.023148148f;
         predict_base(m, self, lookScale, &scaled, &base);
         selfRatio = progress_ratio(self);
@@ -245,7 +247,10 @@ void fn_1_12F4A8(Machine *m) {
          * Kept alive by `#pragma opt_dead_assignments off`, its mfcr is a scheduling barrier during the first
          * schedule (retail loads the 1.0 for throttle only after the look-ahead point is stored); the compare
          * is deleted after register allocation, which also forces the second schedule retail shows. Nothing of
-         * it reaches the object code. The honest form is `cpu_pedals(ai, 0.0f, 1.0f);`. */
+         * it reaches the object code. The honest form is `cpu_pedals(ai, 0.0f, 1.0f);`, which without the pragma and
+         * the compare leaves 44 lines (retail stores both pedals later, between the loads of the look-ahead
+         * code); a clamp of the throttle or brake argument inside cpu_pedals folds away or breaks the other
+         * callers (about 600 lines). */
         pedalCmp = ai->unk_10 < ai->throttle;
         ai->throttle = 1.0f;
         ai->unk_24 = 0.0f;
