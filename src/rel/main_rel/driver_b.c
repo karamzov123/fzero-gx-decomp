@@ -1,13 +1,8 @@
 #include "types.h"
+#include "dolphin/gx/GXStruct.h"
 #include "version.h"
 #include "dolphin/GXVert.h"
 
-typedef struct {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} GXColor;
 
 typedef f32 Mtx44[4][4];
 

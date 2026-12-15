@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/part_display.h"
 
 extern int fn_8003BE1C(void *arg0, void *arg1);
@@ -6,12 +7,6 @@ extern int fn_8003C1A4(void *arg0, void *arg1, void *arg2, void *arg3, void *arg
 extern void fn_8003CE74(void *arg0, void *arg1, int arg2);
 extern void fn_8003CBB0(void *arg0, void *arg1, void *arg2, void *arg3);
 extern void fn_8003C6D0(void *arg0, void *arg1, void *arg2, void *arg3);
-typedef struct GXColor {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} GXColor;
 
 /* A cell of a selection grid. */
 typedef struct {

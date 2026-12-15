@@ -706,9 +706,6 @@ struct fn_1_984F0_BurnerNode {
     u32 key;
 };
 
-typedef struct {
-    u8 pad[0x60];
-} fn_1_9CD6C_GlobalState;
 
 typedef struct {
     f32 x, y, z;
@@ -756,10 +753,6 @@ struct fn_1_98804_Arg0_98E18 {
     u32 unk_4;
 };
 
-typedef struct {
-    u8 pad[8];
-    u8 *entries;
-} fn_1_9D360_BurnerTable;
 
 extern void *fn_1_5448C(fn_1_98E18_Vec *pos);
 extern void fn_8006E294(fn_1_9CCE8_Vec3 *);

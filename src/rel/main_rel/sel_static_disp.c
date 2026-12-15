@@ -37,9 +37,6 @@ typedef struct {
     u8 pad_78[0x3C];
 } StatRecord;
 
-typedef struct {
-    u32 v[8];
-} Word8;
 
 typedef struct {
     u32 value[22];

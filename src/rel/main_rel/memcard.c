@@ -129,25 +129,7 @@ struct fn_1_A9868_lbl_1_rodata_4AA0 {
 /* fn_1_AA590 */
 struct FzgxCopy_88 { u32 words[22]; };
 
-/* fn_1_AA590 */
-typedef struct FnA861CVehicle {
-    u8 pad_0[8];
-    f32 unk_8;
-    u8 pad_c[0xa4 - 0xc];
-    f32 unk_a4;
-    u8 pad_a8[0xb0 - 0xa8];
-    f32 unk_b0;
-    u8 pad_b4[0xb8 - 0xb4];
-    f32 unk_b8;
-    u8 pad_bc[0xc0 - 0xbc];
-    f32 unk_c0;
-} FnA861CVehicle;
 
-/* fn_1_AA590 */
-typedef struct Sig_fn_1_41488_Fn41488Data {
-    u32 count;
-    char *strings;
-} Sig_fn_1_41488_Fn41488Data;
 
 /* fn_1_AA590 */
 struct Sig_fn_800737E4_fn_800737E4_Arg0 {
@@ -177,23 +159,7 @@ typedef struct {
     void *data;
 } Fn1A9250Entry;
 
-/* fn_1_AA590 */
-typedef struct {
-    u8 pad_0[0x8];
-    u32 unk_8;
-} DriverAsset;
 
-/* fn_1_AA590 */
-typedef struct FnA8834Camera {
-    u8 pad_0[0x90];
-    u8 unk_90[0x48];
-    f32 unk_d8;
-    f32 unk_dc;
-    u8 pad_e0[4];
-    f32 unk_e4;
-    u8 pad_e8[0x18c - 0xe8];
-    u8 unk_18c[4];
-} FnA8834Camera;
 
 /* fn_1_AA590 */
 struct Sig_fn_80077B64_fn_80077B64_Arg0 {
@@ -201,19 +167,6 @@ struct Sig_fn_80077B64_fn_80077B64_Arg0 {
     u32 unk_4;
 };
 
-/* fn_1_AA590 */
-typedef struct FnA8834Vehicle {
-    u8 pad_0[8];
-    f32 unk_8;
-    u8 pad_c[0xa4 - 0xc];
-    f32 unk_a4;
-    u8 pad_a8[0xb0 - 0xa8];
-    f32 unk_b0;
-    u8 pad_b4[0xc0 - 0xb4];
-    f32 unk_c0;
-    u8 pad_c4[0x1fc - 0xc4];
-    f32 unk_1fc;
-} FnA8834Vehicle;
 
 /* fn_1_AA590 */
 struct fn_1_A9868_lbl_801A6D00 {
@@ -228,14 +181,6 @@ struct Sig_fn_80077B14_fn_80077B14_Arg0 {
     u32 unk_20;
 };
 
-/* fn_1_AA590 */
-typedef struct {
-    signed char gpr;
-    signed char fpr;
-    unsigned short reserved;
-    char *input_arg_area;
-    char *reg_save_area;
-} Sig_parse_format_MkVaListState;
 
 /* fn_1_AA590 */
 typedef struct Sig_fn_80015EE8_Fn80015EE8Out {
@@ -257,42 +202,11 @@ typedef struct Sig_fn_80015EE8_Fn80015EE8Out {
     f32 f15;
 } Sig_fn_80015EE8_Fn80015EE8Out;
 
-/* fn_1_AA590 */
-typedef struct FnA861CCamera {
-    u8 pad_0[0xdc];
-    f32 yaw;      /* 0xdc */
-    f32 roll;     /* 0xe0 */
-    f32 pitch;    /* 0xe4 */
-    u8 unk_e8;
-    u8 unk_e9;
-    u8 pad_ea[0x15c - 0xea];
-    u8 unk_15c[4];
-} FnA861CCamera;
 
 /* fn_1_AA590 */
 
-/* fn_1_AA590 */
-typedef struct FnA7E60Object {
-    u8 pad_fc[0xfc];
-    s32 unk_fc;
-    s32 unk_100;
-    s32 unk_104;
-    void *unk_108;
-} FnA7E60Object;
 
-/* fn_1_AA590 */
-typedef struct Resource {
-    u8 pad_0[8];
-    void *unk_8;
-} Resource;
 
-/* fn_1_AA590 */
-typedef struct {
-    u8 pad_0[0x8];
-    void *unk_8;
-    u8 pad_C[0x4];
-    u32 unk_10;
-} Fn1A75dcResult;
 
 /* fn_1_AA590 */
 struct fn_1_A8270_Entry {
@@ -615,24 +529,7 @@ u8 pad[8];
 u8 *data;
 } A7B5C_Src;
 
-/* fn_1_AA590 */
-typedef struct fn_1_A89B0_Obj {
-    Mtx mtx;           /* 0x000 */
-    Vec3 pos[2][4];     /* 0x030, 0x060 */
-    u8 pad_90[0xC0 - 0x90];
-    Vec3 ofs[2];        /* 0x0C0, 0x0CC */
-    u8 pad_d8[0x10C - 0xD8];
-    f32 len1;               /* 0x10C */
-    f32 len2;               /* 0x110 */
-    u8 pad_114[0x12C - 0x114];
-    Mtx joints[7];     /* 0x12C */
-} fn_1_A89B0_Obj;
 
-/* fn_1_AA590 */
-typedef struct fn_1_A89B0_Arg1 {
-    u8 pad_0[0x1FC];
-    f32 unk_1FC;
-} fn_1_A89B0_Arg1;
 
 /* fn_1_AA590 */
 typedef struct {
@@ -2755,83 +2652,7 @@ typedef struct {
     u32 unk_2C;
 } MemcardEntry_C1ACC;
 
-/* fn_1_C24A4 */
-typedef struct {
-    u8 pad_0[0x19];
-    u8 unk_19;  // 1 loads, 0 stores
-} Obj_1_bss_8B3A0_AtA4_L;
 
-/* fn_1_C24A4 */
-typedef struct {
-    s16 unk_0;  // 12 loads, 2 stores
-    u8 pad_2[0x2];
-    s16 unk_4;  // 13 loads, 0 stores
-    u8 pad_6[0x2];
-    s16 unk_8;  // 7 loads, 2 stores
-    u8 pad_A[0x4];
-    s16 unk_E;  // 24 loads, 0 stores
-    u8 pad_10[0x4];
-    u8 unk_14;  // 7 loads, 2 stores
-    u8 pad_15[0x19];
-    s16 unk_2E;  // 1 loads, 0 stores
-    u8 pad_30[0x5C];
-    s16 unk_8C;  // 2 loads, 0 stores
-    u8 pad_8E[0x2];
-    s16 unk_90;  // 15 loads, 0 stores
-    s16 unk_92;  // 1 loads, 0 stores
-    u32 unk_94;  // 60 loads, 3 stores
-    u8 pad_98[0x6];
-    u8 unk_9E;  // 7 loads, 0 stores
-    u8 unk_9F;  // 8 loads, 3 stores
-    u8 pad_A0[0x4];
-    Obj_1_bss_8B3A0_AtA4_L *unk_A4;  // 4 loads, 0 stores
-    u8 pad_A8[0x8];
-    s16 unk_B0;  // 1 loads, 1 stores
-    s16 unk_B2;  // 1 loads, 1 stores
-    u8 pad_B4[0xC];
-    s16 unk_C0;  // 2 loads, 4 stores
-    s16 unk_C2;  // 2 loads, 4 stores
-    u8 pad_C4[0xC];
-    s16 unk_D0;  // 1 loads, 2 stores
-    s16 unk_D2;  // 1 loads, 2 stores
-    u8 pad_D4[0xC];
-    u32 unk_E0;  // 0 loads, 2 stores
-    u32 unk_E4;  // 0 loads, 1 stores
-    u32 unk_E8;  // 0 loads, 1 stores
-    u32 unk_EC;  // 0 loads, 1 stores
-    u32 unk_F0;  // 2 loads, 2 stores
-    u32 unk_F4;  // 0 loads, 1 stores
-    u32 unk_F8;  // 0 loads, 1 stores
-    u32 unk_FC;  // 0 loads, 1 stores
-    u32 unk_100;  // 2 loads, 2 stores
-    u32 unk_104;  // 0 loads, 1 stores
-    u32 unk_108;  // 0 loads, 1 stores
-    u32 unk_10C;  // 0 loads, 1 stores
-    u32 unk_110;  // 2 loads, 2 stores
-    u32 unk_114;  // 0 loads, 1 stores
-    u32 unk_118;  // 0 loads, 1 stores
-    u32 unk_11C;  // 0 loads, 1 stores
-    u32 unk_120;  // 0 loads, 2 stores
-    u32 unk_124;  // 1 loads, 2 stores
-    u8 unk_128;  // 0 loads, 1 stores
-    u8 unk_129;  // 1 loads, 2 stores
-    u8 pad_12A[0x2];
-    s16 unk_12C;  // 4 loads, 0 stores
-    s16 unk_12E;  // 1 loads, 0 stores
-    s16 unk_130;  // 1 loads, 0 stores
-    s16 unk_132;  // 1 loads, 0 stores
-    s16 unk_134;  // 1 loads, 0 stores
-    s16 unk_136;  // 1 loads, 0 stores
-    s16 unk_138;  // 1 loads, 0 stores
-    s16 unk_13A;  // 1 loads, 0 stores
-    s16 unk_13C;  // 1 loads, 0 stores
-    u8 pad_13E[0x2];
-    u32 unk_140;  // 3 loads, 0 stores
-    u8 pad_144[0x2];
-    s16 unk_146;  // 4 loads, 0 stores
-    s16 unk_148;  // 2 loads, 0 stores
-    u8 pad_14A[0x2];
-} Obj_1_bss_8B3A0_L;
 
 /* fn_1_C24A4 */
 typedef struct {

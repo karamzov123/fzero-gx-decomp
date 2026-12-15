@@ -58,11 +58,6 @@ typedef struct FontParams {
     u8 unk_38[0x58 - 0x38];
 } FontParams;
 
-/* fn_1_48C28 */
-typedef struct fn_1_547F8_node {
-    struct fn_1_547F8_node *next;
-    void (*callback)(struct fn_1_547F8_node *);
-} fn_1_547F8_node;
 
 /* fn_1_48D80 */
 typedef struct fn_1_48D80_Sprite {
@@ -253,47 +248,10 @@ typedef struct FontViewer {
     s32 cursor;
 } FontViewer;
 
-/* fn_1_4D10C */
-typedef struct fn_1_547F8_node_fn_1_4D10C {
-    struct fn_1_547F8_node_fn_1_4D10C *next;
-    void (*callback)(struct fn_1_547F8_node_fn_1_4D10C *);
-} fn_1_547F8_node_fn_1_4D10C;
 
-/* fn_1_4EDAC */
-typedef struct DrawFields {
-    u32 id;
-    f32 x, y, depth;
-    f32 scale_x, scale_y;
-    f32 u0, v0, u1, v1;
-    s16 angle_z, angle_y;
-    f32 alpha;
-    u32 flags;
-    f32 pivot;
-    FontColor color, add_color;
-    s32 format;
-    u16 width, height;
-    u32 image;
-    FontDrawPacket *texture;
-    void (*callback)(FontDrawPacket *, Vec3 *);
-} DrawFields;
 
-/* fn_1_519FC */
-typedef struct fn_1_547F8_node_fn_1_51E60 {
-    struct fn_1_547F8_node_fn_1_51E60 *next;
-    void (*callback)(struct fn_1_547F8_node_fn_1_51E60 *);
-} fn_1_547F8_node_fn_1_51E60;
 
-/* fn_1_5233C */
-typedef struct fn_1_547F8_node_fn_1_5233C {
-    struct fn_1_547F8_node_fn_1_5233C *next;
-    void (*callback)(struct fn_1_547F8_node_fn_1_5233C *);
-} fn_1_547F8_node_fn_1_5233C;
 
-/* fn_1_52968 */
-typedef struct fn_1_547F8_node_fn_1_535A0 {
-    struct fn_1_547F8_node_fn_1_535A0 *next;
-    void (*callback)(struct fn_1_547F8_node_fn_1_535A0 *);
-} fn_1_547F8_node_fn_1_535A0;
 
 /* fn_1_549F4 */
 typedef struct {
@@ -306,17 +264,6 @@ typedef struct {
     f64 halfd;
 } K;
 
-/* fn_1_55210 */
-typedef struct {
-    u8 pad_0[4];
-    void (*callback)(void);
-    void *context;
-    u8 pad_c[0x30];
-    u16 unk_3C;
-    u8 pad_3E[2];
-    Obj_1_bss_6C7A4 unk_40;
-    void *entry[4];
-} Fn1_55210_Object;
 
 extern u32 ARGetDMAStatus(void);
 extern void ARQPostRequest(ARQRequest *, u32, u32, u32, void *, u32, u32, ARQCallback);

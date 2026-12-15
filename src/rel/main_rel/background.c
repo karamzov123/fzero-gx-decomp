@@ -111,9 +111,6 @@ typedef struct {
     u8 count;
 } Burner;
 
-typedef struct {
-    u8 pad[0x60];
-} fn_1_9CD6C_GlobalState;
 
 typedef struct {
     f32 x, y, z;
@@ -212,14 +209,7 @@ typedef struct fn_1_9AF80_Obj {
     u32 unk_3C;
 } fn_1_9AF80_Obj;
 
-typedef struct Node {
-    struct Node *prev;
-    struct Node *next;
-} Node;
 
-typedef struct {
-    f32 x, y, z;
-} fn_1_98E18_Vec;
 
 struct FormatTable {
     const char *fmt[44][6];

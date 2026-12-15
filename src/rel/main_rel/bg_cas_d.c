@@ -24,22 +24,6 @@
 #define BG_CAS_D_ASSET_OBJ VERSION_SELECT(0x168, 0x168, 0xa0)
 #define BG_CAS_D_ASSET_PARAMS VERSION_SELECT(160, 160, 0x40)
 
-typedef struct SplineEntry {
-    u8 pad0[0x104];
-    u32 f104;
-    u8 pad1[0xC];
-    u32 f114;
-    u8 pad2[0xC];
-    u32 f124;
-    u8 pad3[0xC];
-    u32 f134;
-    u8 pad4[0xC];
-    u32 f144;
-    u8 pad5[0xC];
-    u32 f154;
-    u8 pad6[0xC];
-    f32 f164;
-} SplineEntry;
 
 typedef struct SplineMain {
     u8 pad0[4];
@@ -66,12 +50,6 @@ typedef struct {
     u8 pad_C[0x34];
 } CasMtx;
 
-typedef struct CameraStateLocal {
-    u8 pad_d4[0xd4];
-    f32 unk_D4;
-    f32 unk_D8;
-    f32 unk_DC;
-} CameraStateLocal;
 
 typedef struct {
     f32 x;
@@ -79,24 +57,9 @@ typedef struct {
     f32 z;
 } fn_1_9CCE8_Vec3;
 
-typedef struct Transform {
-    u8 pad_08[0x8];
-    f32 unk_08;
-    u8 pad_0c[0xc];
-    f32 unk_18;
-    u8 pad_1c[0xc];
-    f32 unk_28;
-    u8 pad_2c[0x24];
-    u8 unk_50[0x2c];
-    u32 unk_7C;
-} Transform;
 
 typedef struct F65Color { u8 r, g, b, a; } F65Color;
 
-typedef struct {
-    u8 pad_0[0x4];
-    u32 unk_4;
-} fn_1_1018BC_Model;
 
 typedef struct {
     u8 pad_0[0x20];
@@ -749,9 +712,6 @@ struct fn_1_FD3A8_lbl_1_rodata_7600 {
     f32 unk_4C;
 };
 
-typedef struct Sig_GXInitTexObj__GXTexObj {
-    u32 dummy[8];
-} Sig_GXInitTexObj_GXTexObj;
 
 typedef enum Sig_GXInitTexObj__GXTexFmt {
     Sig_GXInitTexObj_GX_TF_I4 = 0x0,
@@ -789,18 +749,6 @@ typedef enum Sig_GXInitTexObj__GXTexWrapMode {
     Sig_GXInitTexObj_GX_MAX_TEXWRAPMODE,
 } Sig_GXInitTexObj_GXTexWrapMode;
 
-typedef struct Sig_GXInitTexObjLOD__GXTexObj {
-    u32 texture_filter;
-    u32 texture_lod;
-    u32 texture_size;
-    u32 texture_address;
-    u32 user_data;
-    u32 texture_format;
-    u32 tlut_name;
-    u16 texture_time_count;
-    u8 texture_tile_type;
-    u8 texture_flags;
-} Sig_GXInitTexObjLOD_GXTexObj;
 
 typedef enum Sig_GXInitTexObjLOD__GXTexFilter {
     Sig_GXInitTexObjLOD_GX_NEAR,

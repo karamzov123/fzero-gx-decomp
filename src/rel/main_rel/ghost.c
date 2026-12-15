@@ -212,15 +212,6 @@ struct fn_1_E35F0_lbl_801A6410 {
 struct fn_1_E7E00_lbl_801A6410 {
     u32 unk_0;
 };
-typedef struct Obj_1A8 {
-    u8 pad_0[0xA];
-    s16 unk_A;
-    u8 pad_C[2];
-    s16 unk_E;
-    u8 pad_10[0x128];
-    u64 unk_138;
-    u8 pad_140[0x1A8 - 0x140];
-} Obj_1A8;
 typedef struct {
 	u32 unk_0[9];
 	u8 unk_24;

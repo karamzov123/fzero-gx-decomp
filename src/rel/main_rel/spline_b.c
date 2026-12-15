@@ -294,24 +294,7 @@ extern void fn_8006E294(fn_1_9CCE8_Vec3 *);
 #define GAME_MAIN_REL_CAMERA_TYPES_H
 
 
-typedef struct Transform {
-    u8 pad_08[0x8];
-    f32 unk_08;
-    u8 pad_0c[0xc];
-    f32 unk_18;
-    u8 pad_1c[0xc];
-    f32 unk_28;
-    u8 pad_2c[0x24];
-    u8 unk_50[0x2c];
-    u32 unk_7C;
-} Transform;
 
-typedef struct CameraStateLocal {
-    u8 pad_d4[0xd4];
-    f32 unk_D4;
-    f32 unk_D8;
-    f32 unk_DC;
-} CameraStateLocal;
 
 
 #endif  // GAME_MAIN_REL_CAMERA_TYPES_H

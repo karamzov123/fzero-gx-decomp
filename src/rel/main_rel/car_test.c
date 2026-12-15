@@ -1,13 +1,11 @@
 #include "types.h"
+#include "dolphin/gx/GXStruct.h"
 #include "ppc_intrinsics.h"
 #include "game/pad.h"
 #include "game/main_rel/car_types.h"
 
 /* car_test.c: the machine test scene (main.rel, one translation unit) */
 
-typedef struct GXColor {
-    u8 r, g, b, a;
-} GXColor;
 
 /* one light of the test scene (0xC bytes) */
 typedef struct CarTestLight {

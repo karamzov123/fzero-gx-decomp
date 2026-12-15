@@ -1,15 +1,10 @@
 #include "version.h"
 #include "scene_id.h"
 #include "types.h"
+#include "dolphin/gx/GXStruct.h"
 
 /* replay_mode.c: the replay scene (fze.replay.rel, one translation unit) */
 
-typedef struct GXColor {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} GXColor;
 
 typedef struct Vec3 {
     f32 x;

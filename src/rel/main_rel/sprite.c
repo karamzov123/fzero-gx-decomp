@@ -20,13 +20,6 @@
 /* fn_1_487EC */
 typedef struct { u32 dummy[8]; } GXTexObj;
 
-/* fn_1_48C28 */
-typedef struct FontParams {
-    u8 unk_00[0x30];
-    u32 unk_30;
-    f32 unk_34;
-    u8 unk_38[0x58 - 0x38];
-} FontParams;
 
 /* fn_1_48C28 */
 typedef struct fn_1_4EB74_FontObject {
@@ -35,34 +28,7 @@ typedef struct fn_1_4EB74_FontObject {
     u32 unk_30;
 } fn_1_4EB74_FontObject;
 
-/* fn_1_48C28 */
-typedef struct fn_1_547F8_node {
-    struct fn_1_547F8_node *next;
-    void (*callback)(struct fn_1_547F8_node *);
-} fn_1_547F8_node;
 
-/* fn_1_48D80 */
-typedef struct fn_1_48D80_Sprite {
-    u32 id;
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 scaleX;
-    f32 scaleY;
-    f32 u0;
-    f32 v0;
-    f32 u1;
-    f32 v1;
-    s16 rot;
-    u8 pad_2A[2];
-    f32 alpha;
-    u32 flags;
-    f32 offsetX;
-    GXColor color;
-    GXColor addColor;
-    u8 pad_40[0x10];
-    void (*draw)(struct fn_1_48D80_Sprite *, Vec3 *);
-} fn_1_48D80_Sprite;
 
 /* fn_1_492F0 */
 typedef struct ShapeParams {
@@ -72,11 +38,6 @@ typedef struct ShapeParams {
     f32 height;
 } ShapeParams;
 
-/* fn_1_4D10C */
-typedef struct fn_1_547F8_node_fn_1_4D10C {
-    struct fn_1_547F8_node_fn_1_4D10C *next;
-    void (*callback)(struct fn_1_547F8_node_fn_1_4D10C *);
-} fn_1_547F8_node_fn_1_4D10C;
 
 /* sprite object, .bss 4C688[64] */
 typedef struct Sprite {
@@ -216,11 +177,6 @@ typedef struct {
     f32 w;
 } fn_1_51C74_FontData;
 
-/* fn_1_519FC */
-typedef struct fn_1_547F8_node_fn_1_51E60 {
-    struct fn_1_547F8_node_fn_1_51E60 *next;
-    void (*callback)(struct fn_1_547F8_node_fn_1_51E60 *);
-} fn_1_547F8_node_fn_1_51E60;
 
 /* fn_1_519FC */
 struct fn_1_52250_Arg0 {
@@ -235,11 +191,6 @@ struct fn_1_52250_Arg1 {
     f32 unk_C;
 };
 
-/* fn_1_5233C */
-typedef struct fn_1_547F8_node_fn_1_5233C {
-    struct fn_1_547F8_node_fn_1_5233C *next;
-    void (*callback)(struct fn_1_547F8_node_fn_1_5233C *);
-} fn_1_547F8_node_fn_1_5233C;
 
 /* fn_1_5233C */
 struct ShadowEntry { GXColor color; f32 x, y; };
@@ -256,11 +207,6 @@ typedef struct {
     s16 unk_28;
 } FontState_52718;
 
-/* fn_1_52968 */
-typedef struct fn_1_547F8_node_fn_1_535A0 {
-    struct fn_1_547F8_node_fn_1_535A0 *next;
-    void (*callback)(struct fn_1_547F8_node_fn_1_535A0 *);
-} fn_1_547F8_node_fn_1_535A0;
 
 /* fn_1_53B14 */
 typedef struct {
@@ -323,17 +269,6 @@ typedef struct {
     f32 f10, f14, f18, f1c, f20, f24;
 } Fn53Obj;
 
-/* fn_1_55210 */
-typedef struct {
-    u8 pad_0[4];
-    void (*callback)(void);
-    void *context;
-    u8 pad_c[0x30];
-    u16 unk_3C;
-    u8 pad_3E[2];
-    Obj_1_bss_6C7A4 unk_40;
-    void *entry[4];
-} Fn1_55210_Object;
 
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);

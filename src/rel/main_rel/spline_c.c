@@ -8,31 +8,7 @@ extern void fn_1_F5D94(void *);
 #include "rel/main_rel/spline.h"
 
 struct fn_1_F65A0_Arg0;
-typedef struct SplineTimeEntry {
-    u32 time0;
-    u32 time1;
-    char name[16];
-    s16 unk18;
-    u8 unk1A;
-    u8 unk1B;
-    u8 unk1C;
-    u8 unk1D;
-    u8 unk1E;
-    u8 unk1F;
-} SplineTimeEntry;
 
-typedef struct SplineTimeTable {
-    SplineTimeEntry entries[10];
-    SplineTimeEntry best;
-    s16 unk160;
-    u8 unk162;
-    u8 unk163;
-    u8 unk164;
-    u8 unk165;
-    u8 unk166;
-    u8 unk167;
-    u8 unk168;
-} SplineTimeTable;
 
 extern void fn_1_F8918(u8 *, u8 *);
 extern s32 memcmp(u8 *, Obj_1_bss_7F0C0 *, u32);

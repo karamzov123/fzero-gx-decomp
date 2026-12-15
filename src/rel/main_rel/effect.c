@@ -1105,11 +1105,6 @@ struct fn_1_6400_lbl_801A6410 {
     u32 unk_0;
 };
 
-/* fn_1_5DFA4 */
-typedef struct CameraTarget {
-    u8 pad_000[0x394];
-    void *data;
-} CameraTarget;
 
 /* fn_1_5DFA4 */
 typedef struct Vec3f_5DFA4 {
@@ -1130,35 +1125,11 @@ typedef struct camera_update_transition_Camera {
     s16 unk_A4;
 } camera_update_transition_Camera;
 
-/* fn_1_5DFA4 */
-typedef struct Transform {
-    u8 pad_08[0x8];
-    f32 unk_08;
-    u8 pad_0c[0xc];
-    f32 unk_18;
-    u8 pad_1c[0xc];
-    f32 unk_28;
-    u8 pad_2c[0x24];
-    u8 unk_50[0x2c];
-    u32 unk_7C;
-} Transform;
 
-/* fn_1_5DFA4 */
-typedef struct CameraStateLocal {
-    u8 pad_d4[0xd4];
-    f32 unk_D4;
-    f32 unk_D8;
-    f32 unk_DC;
-} CameraStateLocal;
 
 /* fn_1_5DFA4 */
 typedef struct { u8 pad_0[0x4]; f32 unk_4; u32 unk_8; f32 unk_C; } Bss_104C;
 
-/* fn_1_5DFA4 */
-typedef struct fn_1_ABAC_Target {
-    u8 pad_0[0x214];
-    u16 unk_214;
-} fn_1_ABAC_Target;
 
 /* fn_1_5DFA4 */
 typedef struct { u8 pad_0[0x20]; u32 unk_20; } Inner;
@@ -1219,14 +1190,6 @@ typedef struct {
     Fn183D28Alt *alt;
 } Fn183D28Car;
 
-/* fn_1_5DFA4 */
-typedef struct {
-    u32 flags;
-    u8 pad_4[0x5];
-    u8 count;
-    u8 pad_A[0x14AE];
-    f64 pad_14B8;
-} CarTestInfo;
 
 /* fn_1_5DFA4 */
 typedef struct {
@@ -1479,16 +1442,6 @@ typedef struct {
     f32 alpha;          /* 0xB4 */
 } BeamEffect;
 
-/* fn_1_6028C */
-typedef struct {
-    u8 pad_000[0xF90];
-    u32 seed;               /* 0xF90 */
-    u8 pad_F94[0x1188 - 0xF94];
-    char beamNames[4][0x14]; /* 0x1188 */
-    char missing[0xC];      /* 0x11D8 */
-    char glowAlt[0x14];     /* 0x11E4 */
-    char glow[0x14];        /* 0x11F8 */
-} EffectData;
 
 /* fn_1_6028C */
 typedef struct {
@@ -2105,18 +2058,7 @@ typedef struct {
     u8 field_4c;
 } EventNode;
 
-/* fn_1_635BC */
-typedef struct {
-    u8 pad0[0x24];
-    void *field_24;
-} EventData;
 
-/* fn_1_635BC */
-typedef struct {
-    u8 pad0[0x8];
-    EventData *field_8;
-    void *field_c;
-} EventObject;
 
 /* fn_1_635BC */
 struct fn_1_7F954_lbl_801A6410 {
@@ -2128,31 +2070,13 @@ struct fn_1_7FA04_lbl_801A6410 {
     u32 unk_0;
 };
 
-/* fn_1_635BC */
-typedef struct {
-    u8 pad0[0x40];
-    void *value;
-} ResourceHolder;
 
-/* fn_1_635BC */
-typedef struct {
-    u32 x;
-    u32 y;
-    u32 z;
-} RawVec3;
 
 /* fn_1_635BC */
 typedef struct Vec3f_635BC {
     f32 x, y, z;
 } Vec3f_635BC;
 
-/* fn_1_635BC */
-typedef struct {
-    u8 _pad_000[0x7c];
-    Vec3 field_07c;
-    u8 _pad_088[0xc4];
-    Vec3 field_14c;
-} Fn184644Object;
 
 /* fn_1_635BC */
 typedef struct Fn195158Object_635BC Fn195158Object_635BC;
@@ -2190,20 +2114,7 @@ struct Model {
     struct ModelItem items[1];
 };
 
-/* fn_1_635BC */
-typedef struct {
-    u32 entries[41];
-} FnTable;
 
-/* fn_1_635BC */
-typedef struct {
-    u8 pad_0[0x4];
-    s32 field_4;
-    s32 field_8;
-    s32 field_c;
-    s32 field_10;
-    s32 field_14;
-} Fn1_8F45C_Object;
 
 /* fn_1_635BC */
 typedef struct {
@@ -2272,18 +2183,6 @@ typedef struct Fn935E4Node {
     u8 field_4c;
 } Fn935E4Node;
 
-/* fn_1_635BC */
-typedef struct {
-    u8 pad0[0x12];
-    u16 field_12;
-    u8 pad14[0x12];
-    u8 field_26;
-    void *field_28;
-    u8 pad2c[8];
-    void *field_34;
-    u8 pad38[0x14];
-    u8 field_4c;
-} Node;
 
 /* fn_1_635BC */
 typedef struct Fn935E4Car {
@@ -2291,24 +2190,7 @@ typedef struct Fn935E4Car {
     Fn935E4Node *field_1c;
 } Fn935E4Car;
 
-/* fn_1_635BC */
-typedef struct {
-    u8 pad0[0x24];
-    void *field_24;
-    f32 field_28;
-    f32 field_2c;
-} OutData;
 
-/* fn_1_635BC */
-typedef struct {
-    u8 pad0[0x1c];
-    Node *field_1c;
-    u8 pad20[0x128];
-    u16 field_148;
-    u8 pad14a[6];
-    OutData *field_150;
-    void *field_154;
-} Owner;
 
 /* fn_1_635BC */
 typedef struct Fn1967A8Resource_635BC Fn1967A8Resource_635BC;
@@ -2420,32 +2302,8 @@ typedef struct {
     State *state;
 } fn_1_8E3A4_Object;
 
-/* fn_1_635BC */
-typedef struct {
-    u8 pad_0[0x400];
-    u8 mtx[0x70];
-    u8 mtx2[0x30];
-} CamObj;
 
-/* fn_1_635BC */
-typedef struct {
-    u8 pad_0[0x118];
-    u32 unk_118;
-    u32 unk_11C;
-    u8 pad_120[0x20];
-    s32 unk_140;
-    f32 unk_144;
-    f32 unk_148;
-    f32 unk_14C;
-    f32 unk_150;
-} CarSound;
 
-/* fn_1_635BC */
-typedef struct {
-    u32 flags;
-    u8 pad_4[0x498];
-    CarSound *sound;
-} fn_1_85F90_Car;
 
 /* fn_1_635BC */
 typedef struct {

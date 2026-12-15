@@ -572,74 +572,12 @@ struct fn_1_C489C_lbl_1_rodata_5168 {
     struct fn_1_C489C_p_lbl_1_rodata_5168_40_E12 unk_40[41];
 };
 
-/* fn_1_C4ABC */
-typedef struct {
-    u32 zone;
-    f32 pos[3];
-    u32 mask;
-} CpuSlot;
 
-/* fn_1_C4ABC */
-typedef struct {
-    f32 start;
-    f32 end;
-    f32 left;
-    f32 right;
-    u8 type;
-    u8 group;
-    u8 pad_12[2];
-} CpuZone;
 
-/* fn_1_C4ABC */
-typedef struct {
-    u32 unk_0[30];
-    u32 unk_78[30];
-    u32 unk_F0[30];
-    u32 unk_168[30];
-    u8 unk_1E0[30];
-    u8 unk_1FE[30];
-} CpuPairs;
 
-/* fn_1_C4ABC */
-typedef struct {
-    u8 unk_0;
-    u8 unk_1;
-    u8 unk_2;
-    u8 unk_3;
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    f32 unk_18;
-    f32 unk_1C;
-    f32 unk_20;
-} CpuLevel;
 
-/* fn_1_C4ABC */
-typedef struct {
-    u8 lane;
-    u8 boost;
-    u8 shuffle;
-    u8 unk_3;
-    u8 attack;
-    u8 speed;
-    u8 unk_6;
-    u8 unk_7;
-    u32 flags;
-} CpuParams;
 
-/* fn_1_C4ABC */
-typedef struct {
-    u8 pad_0[0x90];
-    f32 *unk_90;
-} Course;
 
-/* fn_1_C4ABC */
-typedef struct {
-    u32 unk_0;
-    u8 unk_4;
-} GameState;
 
 /* fn_1_C6ED4 */
 typedef struct Fn1C6ED4Data {
@@ -664,18 +602,6 @@ typedef struct Fn1C6ED4Enemy {
     Fn1C6ED4Data *data;
 } Fn1C6ED4Enemy;
 
-/* fn_1_C6F8C */
-typedef struct {
-	u8 pad_0[0x2B4];
-	u32 w[4];
-	f32 unk_2C4;
-	f32 unk_2C8;
-	f32 unk_2CC;
-	f32 unk_2D0;
-	f32 unk_2D4;
-	f32 unk_2D8;
-	f32 unk_2DC;
-} fn_1_C6F8C_Ctrl;
 
 /* fn_1_C7224 */
 typedef struct {
@@ -836,10 +762,6 @@ typedef struct fn_1_CD6C0_target {
     s32 flags;
 } fn_1_CD6C0_target;
 
-/* fn_1_CEB38 */
-typedef struct {
-    u8 r, g, b, a;
-} fn_1_CEB38_Color;
 
 /* fn_1_CFA4C */
 struct fn_1_CFA4C_Copy88 { u32 a[22]; };

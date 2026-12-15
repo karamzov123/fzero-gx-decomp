@@ -3563,10 +3563,7 @@ void fn_1_1189C(LcState *state) {
     lbl_8006DB30();
 }
 
-typedef struct {
-    Vec3 v;              /* 0x00 */
-    u8 pad_C[0x14];
-} CameraData;            /* 32 bytes */
+            /* 32 bytes */
 
 void fn_1_11ABC(fn_1_11ABC_LiveCamera *camera) {
     Vec3 first;

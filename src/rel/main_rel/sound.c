@@ -150,12 +150,6 @@ struct Sig_DVDOpen_DVDFileInfo {
     Sig_DVDOpen_DVDCallback callback;
 };
 
-typedef struct Sig_fn_800174D0_Fn800174D0Object {
-    u8 pad30[0x30];
-    u32 field30;
-    u32 field34;
-    void *field38;
-} Sig_fn_800174D0_Fn800174D0Object;
 
 typedef struct {
     u8 b0 : 4;
@@ -4295,13 +4289,6 @@ void fn_1_A54FC(void) {
 void fn_1_A5590(void) {
 }
 
-typedef struct {
-    u32 flags;
-    u8 pad_4[0x5];
-    u8 count;
-    u8 pad_A[0x14AE];
-    f64 pad_14B8;
-} CarTestInfo;
 
 
 
