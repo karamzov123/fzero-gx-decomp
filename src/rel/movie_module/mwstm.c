@@ -45,8 +45,7 @@ void MWSTM_SetFileRange(ADXStream *stream, const char *filename, int offset, int
     ADXSTM_SetEos(stream, end_position);
 }
 
-/* MWSTM_ReqStart */
-int fn_12_34EE4(ADXStream *stream) {
+int MWSTM_ReqStart(ADXStream *stream) {
     return ADXSTM_Start(stream);
 }
 

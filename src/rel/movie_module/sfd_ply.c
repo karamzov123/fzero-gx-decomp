@@ -730,8 +730,7 @@ int SFD_Start(SfdHandle *handle) {
     return result;
 }
 
-/* SFD_Stop */
-int fn_12_2B358(SfdHandle *handle) {
+int SFD_Stop(SfdHandle *handle) {
     int result;
 
     if (fn_12_24990(handle) != 0) {

@@ -1083,7 +1083,7 @@
     "SFD_Standby",
     "SFPL2_Pause",
     "SFD_Pause",
-    "fn_12_2B138"
+    "SFD_GetPaStat"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/sfd/sfd_pl2.c",
    "how": {
@@ -1093,7 +1093,7 @@
     "error code": 1
    },
    "notes": [
-    "fn_12_2B138: error code: SFD_GetPaStat uses 0x141 (SFD_Pause is 0x142, SFD_Standby 0x143)"
+    "SFD_GetPaStat: error code: SFD_GetPaStat uses 0x141 (SFD_Pause is 0x142, SFD_Standby 0x143)"
    ]
   },
   {
@@ -1108,7 +1108,7 @@
     "SFD_GetFrm",
     "SFD_TermSupply",
     "SFPLY_GetResetFlg",
-    "fn_12_2B358",
+    "SFD_Stop",
     "SFD_Start",
     "SFD_Destroy",
     "SFPLY_AddSkipPic",
@@ -1533,15 +1533,15 @@
    ],
    "functions": [
     "fn_12_3379C",
-    "fn_12_33874",
-    "fn_12_338C4",
-    "fn_12_3391C",
+    "mwPlyGetNumSkipDisp",
+    "mwPlyIsNextFrmReady",
+    "mwPlyRelCurFrm",
     "fn_12_339B4",
     "MWSFFRM_InitSfhInfTable",
     "mwl_convFrmInfFromSFD",
-    "fn_12_33C78",
-    "fn_12_34084",
-    "fn_12_340D4"
+    "mwPlyGetCurFrm",
+    "mwPlyGetFrmSync",
+    "mwPlySetFrmSync"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/mwply/mwsfdfrm.c",
    "how": {
@@ -1595,19 +1595,19 @@
     215908
    ],
    "functions": [
-    "fn_12_341E4",
+    "mwPlyLinkStm",
     "MWSFLSC_SetFlowLimit",
     "MWSFLSC_IsFsStatErr",
-    "fn_12_342E4",
-    "fn_12_34390",
-    "fn_12_3454C",
+    "mwPlyGetSlFname",
+    "mwPlyStartAfsLp",
+    "mwPlyEntryAfs",
     "mwPlyGetNumSlFiles",
-    "fn_12_34634",
-    "fn_12_346BC",
-    "fn_12_34798",
-    "fn_12_3496C",
-    "fn_12_349CC",
-    "fn_12_34AB0"
+    "mwPlyReleaseSeamless",
+    "mwPlyReleaseLp",
+    "mwPlyStartFnameLp",
+    "mwPlySetLpFlg",
+    "mwPlyStartSeamless",
+    "mwPlyEntryFname"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/mwply/mwsfdsl.c",
    "how": {
@@ -1617,7 +1617,7 @@
     "rodata": 3
    },
    "notes": [
-    "fn_12_3496C, fn_12_349CC, fn_12_34AB0: rodata: 0x12E0 is mwsfdsl .rodata (0x12E0..0x130C)"
+    "mwPlySetLpFlg, mwPlyStartSeamless, mwPlyEntryFname: rodata: 0x12E0 is mwsfdsl .rodata (0x12E0..0x130C)"
    ]
   },
   {
@@ -1659,7 +1659,7 @@
    "functions": [
     "MWSTM_GetStat",
     "MWSTM_ReqStop",
-    "fn_12_34EE4",
+    "MWSTM_ReqStart",
     "MWSTM_SetFileRange",
     "MWSTM_Destroy",
     "MWSTM_Create",
@@ -1712,18 +1712,18 @@
     "MWSFTAG_DestroyAinfSj",
     "MWSFTAG_CreateAinfSj",
     "MWSFTAG_IsUseAinfSj",
-    "fn_12_3556C",
-    "fn_12_355DC",
+    "mwPlyFxGetOutBufSize",
+    "mwPlyFxSetOutBufSize",
     "MWSFD_SetColAdj",
     "MWSFSFX_SetColAdj",
-    "fn_12_35694",
+    "mwPlyFxGetCompoMode",
     "MWSFSFX_SetCompoMode",
-    "fn_12_3570C",
-    "fn_12_357BC",
-    "fn_12_35868",
+    "mwPlyFxSetCompoMode",
+    "mwPlyFxCnvFrmZ32",
+    "mwPlyFxCnvFrmZ16",
     "fn_12_35914",
-    "fn_12_359B0",
-    "fn_12_35A5C",
+    "mwPlyFxCnvFrmYUV422",
+    "mwPlyFxCnvFrmARGB8888",
     "MWSFSFX_CnvFrmInfToSfx",
     "MWSFSFX_Destroy",
     "MWSFSFX_Create",
@@ -1751,15 +1751,15 @@
    ],
    "functions": [
     "mwPlySetMallocFn",
-    "fn_12_35E84",
+    "mwPlyGetHdrInf",
     "mwSfdDestroy",
     "mwsfcre_MallocCompoWork",
-    "fn_12_364CC",
+    "mwPlyCreateSofdec",
     "MWSFCRE_ResetSfdHn",
     "mwsfcre_CreateSfd",
     "mwsfcre_MallocRfb",
-    "fn_12_3858C",
-    "fn_12_38680",
+    "MWSFCRE_SetSupplySj",
+    "mwPlyCalcWorkCprmSfd",
     "fn_12_38704"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/mwply/mwsfdcre.c",
@@ -1771,7 +1771,7 @@
     "rodata": 2
    },
    "notes": [
-    "fn_12_38680, fn_12_38704: rodata: 0x2184 inside mwsfdcre .rodata 0x1D88..0x221C; 0x2240 before mwsfdlib 0x2270"
+    "mwPlyCalcWorkCprmSfd, fn_12_38704: rodata: 0x2184 inside mwsfdcre .rodata 0x1D88..0x221C; 0x2240 before mwsfdlib 0x2270"
    ]
   },
   {
@@ -1786,7 +1786,7 @@
     "mwPlyFinishSfdFx",
     "MWSFD_GetPauseBdr",
     "MWSFD_GetUsePicUsr",
-    "fn_12_38AF0",
+    "mwPlyInitSfdFx",
     "mwsflib_LscErrFunc",
     "MWSFLIB_GetLibWorkPtr"
    ],
@@ -1805,16 +1805,16 @@
    ],
    "functions": [
     "MWSFPLY_SetFlowLimit",
-    "fn_12_38E24",
+    "mwPlyStartAfs",
     "mwSfdPause",
-    "fn_12_3901C",
+    "mwSfdStop",
     "mwSfdStopDec",
-    "fn_12_3916C",
-    "fn_12_393F0",
+    "mwSfdStartSj",
+    "mwSfdStartMem",
     "mwSfdStartFnameSub",
     "mwSfdStartFname",
     "fn_12_399B4",
-    "fn_12_39A18"
+    "mwPlySfdStart"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/mwply/mwsfdply.c",
    "how": {
@@ -1831,34 +1831,34 @@
     239752
    ],
    "functions": [
-    "fn_12_39A68",
-    "fn_12_39CA4",
-    "fn_12_39CF8",
-    "fn_12_39DA0",
-    "fn_12_39E00",
-    "fn_12_39E54",
-    "fn_12_39EA4",
-    "fn_12_39EF8",
-    "fn_12_39F48",
-    "fn_12_3A018",
-    "fn_12_3A078",
-    "fn_12_3A0F0",
-    "fn_12_3A1A4",
-    "fn_12_3A264",
-    "fn_12_3A300",
+    "mwPlyGetPlyInf",
+    "mwPlyGetInputSj",
+    "mwPlySetEmptyBpicSkip",
+    "mwPlyGetNumSkipEmptyB",
+    "mwSfdGetOutPan",
+    "mwSfdSetOutPan",
+    "mwSfdGetOutVol",
+    "mwSfdSetOutVol",
+    "mwSfdGetTime",
+    "mwPlyGetNumTotalDec",
+    "mwPlyGetNumDecPool",
+    "mwPlyGetSyncMode",
+    "mwPlySetSyncMode",
+    "mwSfdGetStat",
+    "mwPlySetLimitTime",
     "MWSFD_IsEnableHndl",
     "MWSFD_SetFlowLimit",
     "MWSFD_SetCond",
-    "fn_12_3A400",
-    "fn_12_3A460",
-    "fn_12_3A4CC",
-    "fn_12_3A52C",
-    "fn_12_3A598",
-    "fn_12_3A600",
-    "fn_12_3A69C",
-    "fn_12_3A784",
-    "fn_12_3A7D8",
-    "fn_12_3A82C"
+    "mwPlyGetNumVideoCh",
+    "mwPlySetVideoCh",
+    "mwPlyGetNumAudioCh",
+    "mwPlySetAudioCh",
+    "mwPlySetBpicSkip",
+    "mwPlyGetNumSkipDec",
+    "mwPlyGetNumDropFrm",
+    "mwPlyGetAdxtHn",
+    "mwPlyGetSfdHn",
+    "mwPlySetAudioSw"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/mwply/mwsfdset.c",
    "how": {
@@ -1869,8 +1869,8 @@
     "name": 1
    },
    "notes": [
-    "fn_12_39A68, fn_12_39CA4, fn_12_39CF8, fn_12_39DA0: strings: mwsfdset error strings 0x2718 (mwPlyGetSfdHn, the donor last mwsfdset function), 0x287C, 0x28B0, 0x28E0",
-    "fn_12_3A82C: strings: 0x2CF4 \"mwPlySetAudioSw\" inside mwsfdset .rodata 0x2718..0x2D28"
+    "mwPlyGetPlyInf, mwPlyGetInputSj, mwPlySetEmptyBpicSkip, mwPlyGetNumSkipEmptyB: strings: mwsfdset error strings 0x2718 (mwPlyGetSfdHn, the donor last mwsfdset function), 0x287C, 0x28B0, 0x28E0",
+    "mwPlySetAudioSw: strings: 0x2CF4 \"mwPlySetAudioSw\" inside mwsfdset .rodata 0x2718..0x2D28"
    ]
   },
   {

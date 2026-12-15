@@ -7,8 +7,7 @@ extern void SFTIM_Pause(SfdHandle *handle, int state); /* SFTIM_Pause */
 
 int SFPL2_Pause(SfdHandle *handle, int state);
 
-/* SFD_GetPaStat */
-int fn_12_2B138(SfdHandle *handle) {
+int SFD_GetPaStat(SfdHandle *handle) {
     if (fn_12_24990(handle) != 0) {
         fn_12_24A88(0, 0xFF000141);
         return 0;

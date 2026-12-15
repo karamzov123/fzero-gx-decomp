@@ -91,8 +91,7 @@ void mwsflib_LscErrFunc(void *object, const char *message) {
     MWSFSVM_Error(message);
 }
 
-/* mwPlyInitSfdFx */
-void fn_12_38AF0(MwsInitParam *parameter) {
+void mwPlyInitSfdFx(MwsInitParam *parameter) {
     if (parameter == 0) {
         MWSFSVM_Error("E1122611 mwPlyInitSfdFx: iprm is NULL.");
         return;
@@ -219,7 +218,7 @@ int MWSFLIB_SetErrCode(int error) {
 
 void MWSFLIB_SfdErrFunc(MwsPlayer *player, int error) {
     if (player != 0) {
-        SfdHandle *sfd = fn_12_3A7D8(player);
+        SfdHandle *sfd = mwPlyGetSfdHn(player);
         mwsfd_err_mwsfdhn = player;
         mwsfd_err_sfdhn = sfd;
     } else {

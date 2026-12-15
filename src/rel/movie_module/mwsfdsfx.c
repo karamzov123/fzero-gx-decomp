@@ -240,8 +240,7 @@ static int mwsfsfx_ConvChromaPos(int position) {
     return result;
 }
 
-/* mwPlyFxCnvFrmARGB8888 */
-void fn_12_35A5C(MwsPlayer *player, MwsFrame *frame, void *output) {
+void mwPlyFxCnvFrmARGB8888(MwsPlayer *player, MwsFrame *frame, void *output) {
     SFXFrameInfo info;
     SFXHandle *sfx;
 
@@ -258,8 +257,7 @@ void fn_12_35A5C(MwsPlayer *player, MwsFrame *frame, void *output) {
     fn_12_3054(sfx, &info, output);
 }
 
-/* mwPlyFxCnvFrmYUV422 */
-void fn_12_359B0(MwsPlayer *player, MwsFrame *frame, void *output) {
+void mwPlyFxCnvFrmYUV422(MwsPlayer *player, MwsFrame *frame, void *output) {
     SFXFrameInfo info;
     SFXHandle *sfx;
 
@@ -324,8 +322,7 @@ void mwPlyFxCnvFrmRGB888(MwsPlayer *player, MwsFrame *frame, void *output) {
     MWSFSFX_CnvFrmInfToSfx(player, frame, &info);
 }
 
-/* mwPlyFxCnvFrmZ16 */
-void fn_12_35868(MwsPlayer *player, MwsFrame *frame, void *output) {
+void mwPlyFxCnvFrmZ16(MwsPlayer *player, MwsFrame *frame, void *output) {
     SFXFrameInfo info;
     SFXHandle *sfx;
 
@@ -342,8 +339,7 @@ void fn_12_35868(MwsPlayer *player, MwsFrame *frame, void *output) {
     fn_12_D60(sfx, &info, output);
 }
 
-/* mwPlyFxCnvFrmZ32 */
-void fn_12_357BC(MwsPlayer *player, MwsFrame *frame, void *output) {
+void mwPlyFxCnvFrmZ32(MwsPlayer *player, MwsFrame *frame, void *output) {
     SFXFrameInfo info;
     SFXHandle *sfx;
 
@@ -360,8 +356,7 @@ void fn_12_357BC(MwsPlayer *player, MwsFrame *frame, void *output) {
     fn_12_D38(sfx, &info, output);
 }
 
-/* mwPlyFxSetCompoMode */
-void fn_12_3570C(MwsPlayer *player, int mode) {
+void mwPlyFxSetCompoMode(MwsPlayer *player, int mode) {
     if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E201214: mwPlyFxSetCompoMode: handle is invalid.");
         return;
@@ -381,8 +376,7 @@ void MWSFSFX_SetCompoMode(MwsPlayer *player, int mode) {
     fn_12_8DC(player->sfx, mode);
 }
 
-/* mwPlyFxGetCompoMode */
-int fn_12_35694(MwsPlayer *player) {
+int mwPlyFxGetCompoMode(MwsPlayer *player) {
     if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E2011915: mwPlyFxGetCompoMode: handle is invalid.");
         return 0;
@@ -398,8 +392,7 @@ void MWSFD_SetColAdj(MwsPlayer *player, int adjustment) {
     fn_12_750(player->sfx, adjustment);
 }
 
-/* mwPlyFxSetOutBufSize */
-void fn_12_355DC(MwsPlayer *player, int width, int height) {
+void mwPlyFxSetOutBufSize(MwsPlayer *player, int width, int height) {
     if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E2011916: mwPlyFxSetOutBufSize: handle is invalid.");
         return;
@@ -407,8 +400,7 @@ void fn_12_355DC(MwsPlayer *player, int width, int height) {
     fn_12_8C8(player->sfx, width, height);
 }
 
-/* mwPlyFxGetOutBufSize */
-void fn_12_3556C(MwsPlayer *player, int *width, int *height) {
+void mwPlyFxGetOutBufSize(MwsPlayer *player, int *width, int *height) {
     if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E2011917: mwPlyFxGetOutBufSize: handle is invalid.");
         return;

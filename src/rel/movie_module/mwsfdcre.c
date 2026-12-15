@@ -87,7 +87,7 @@ extern int fn_12_2A434(SfdHandle *sfd, void *buffer, int count, int element_size
 extern int fn_12_2A5C8(SfdHandle *sfd, int condition, int value);            /* SFD_SetMpvCond */
 extern void fn_12_2A6FC(SfdMpvParameters *parameters, void **reference_buffers, void **frame_buffers); /* SFD_SetMpvParaTbl */
 extern int SFD_SetSupplySj(SfdHandle *sfd, SfdBufferSupply *supply);             /* SFD_SetSupplySj */
-extern int fn_12_2B358(SfdHandle *sfd);                                      /* SFD_Stop */
+extern int SFD_Stop(SfdHandle *sfd);                                      /* SFD_Stop */
 extern int SFD_Destroy(SfdHandle *sfd);                                      /* SFD_Destroy */
 extern SfdHandle *SFD_Create(SfdCreateConfig *config, int value);           /* SFD_Create */
 extern int SFD_GetTrHn(SfdHandle *sfd, int transport, void **handle);        /* SFD_GetTrHn */
@@ -112,15 +112,15 @@ extern void MWSST_Destroy(MwsStHandle *sound);                                 /
 extern void mwSfdVsync(void);
 extern int mwSfdExecSvrHndl(MwsPlayer *player);
 extern void mwSfdStartFname(MwsPlayer *player, const char *filename);
-extern void fn_12_3901C(MwsPlayer *player);
-extern int fn_12_3A264(MwsPlayer *player);
-extern void fn_12_39F48(MwsPlayer *player, int *value, int *scale);
-extern void fn_12_39EF8(MwsPlayer *player, int volume);
-extern int fn_12_39EA4(MwsPlayer *player);
-extern void fn_12_39E54(MwsPlayer *player, int channel, int pan);
-extern int fn_12_39E00(MwsPlayer *player, int channel);
-extern void fn_12_3916C(MwsPlayer *player, SJ *sj);
-extern void fn_12_393F0(MwsPlayer *player, void *data, int size);
+extern void mwSfdStop(MwsPlayer *player);
+extern int mwSfdGetStat(MwsPlayer *player);
+extern void mwSfdGetTime(MwsPlayer *player, int *value, int *scale);
+extern void mwSfdSetOutVol(MwsPlayer *player, int volume);
+extern int mwSfdGetOutVol(MwsPlayer *player);
+extern void mwSfdSetOutPan(MwsPlayer *player, int channel, int pan);
+extern int mwSfdGetOutPan(MwsPlayer *player, int channel);
+extern void mwSfdStartSj(MwsPlayer *player, SJ *sj);
+extern void mwSfdStartMem(MwsPlayer *player, void *data, int size);
 
 static const SfdTransportSetup mwsfd_mps_trsetup = {{
     &lbl_12_rodata_B58, &lbl_12_rodata_B90, &lbl_12_rodata_BD8, &lbl_12_rodata_A18,
@@ -135,8 +135,8 @@ static const SfdTransportSetup mwsfd_vonlysfd_trsetup = {{
 }};
 
 MwsPlyInterface lbl_12_data_D38 = { /* mwsfd_if */
-    {0, 0, 0}, mwSfdVsync, mwSfdExecSvrHndl, mwSfdDestroy, mwSfdStartFname, fn_12_3901C, fn_12_3A264, fn_12_39F48,
-    mwSfdPause, fn_12_39EF8, fn_12_39EA4, fn_12_39E54, fn_12_39E00, fn_12_3916C, fn_12_393F0
+    {0, 0, 0}, mwSfdVsync, mwSfdExecSvrHndl, mwSfdDestroy, mwSfdStartFname, mwSfdStop, mwSfdGetStat, mwSfdGetTime,
+    mwSfdPause, mwSfdSetOutVol, mwSfdGetOutVol, mwSfdSetOutPan, mwSfdGetOutPan, mwSfdStartSj, mwSfdStartMem
 };
 static SfdCreateConfig mwsfd_sfdmps_crepara = {
     {&mwsfd_mps_trsetup, 0, {0x10000, 0x50800, 0x12000, 0, 0, 0, 0}, 0, 0x800}, 3, 720, 576, 3, 0, 0
@@ -284,8 +284,7 @@ static inline int mwsfcre_CalcCompoWork(MwsCreateParams *params) {
     return size;
 }
 
-/* mwPlyCalcWorkCprmSfd */
-int fn_12_38680(MwsCreateParams *params) {
+int mwPlyCalcWorkCprmSfd(MwsCreateParams *params) {
     int size;
 
     if (params == 0) {
@@ -296,8 +295,7 @@ int fn_12_38680(MwsCreateParams *params) {
     return size + mwsfcre_CalcCompoWork(params);
 }
 
-/* MWSFCRE_SetSupplySj */
-void fn_12_3858C(MwsPlayer *player) {
+void MWSFCRE_SetSupplySj(MwsPlayer *player) {
     SfdBufferSupply supply;
     SJ *stream = player->supply_sj;
     SfdHandle *sfd = player->sfd;
@@ -594,7 +592,7 @@ static inline void mwsfcre_AttachPicUsrBuf(MwsPlayer *player) {
 int MWSFCRE_ResetSfdHn(MwsPlayer *player) {
     SfdHandle *sfd = player->sfd;
 
-    if (fn_12_2B358(sfd) != 0) {
+    if (SFD_Stop(sfd) != 0) {
         MWSFSVM_Error("E0203261: MWSFCRE_ResetSfdHn: SFD_Stop() failed.");
         return -1;
     }
@@ -665,8 +663,7 @@ static inline void mwsfcre_InitCompoWork(MwsPlayer *player, const MwsCreateParam
     }
 }
 
-/* mwPlyCreateSofdec */
-MwsPlayer *fn_12_364CC(MwsCreateParams *params) {
+MwsPlayer *mwPlyCreateSofdec(MwsCreateParams *params) {
     MwsLibraryWork *work;
     MwsPlayer *player;
     SfdHandle *sfd;
@@ -882,8 +879,7 @@ static inline void MWSFCRE_DestroySfd(MwsPlayer *player) {
     player->interface = &lbl_12_data_D38;
 }
 
-/* mwPlyGetHdrInf */
-void fn_12_35E84(const void *data, int size, MwsHeaderInf *output) {
+void mwPlyGetHdrInf(const void *data, int size, MwsHeaderInf *output) {
     MwsHeaderInf inf;
     SfdHeaderInf header;
     int file_type;

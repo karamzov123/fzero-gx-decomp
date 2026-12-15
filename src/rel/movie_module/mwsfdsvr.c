@@ -24,12 +24,12 @@ extern int fn_12_34C84(void);
 extern void fn_12_34CA8(int state);
 extern int fn_12_34CC8(void);
 extern int MWSTM_GetStat(ADXStream *stream);                       /* MWSTM_GetStat */
-extern int fn_12_34EE4(ADXStream *stream);                       /* MWSTM_ReqStart */
+extern int MWSTM_ReqStart(ADXStream *stream);                       /* MWSTM_ReqStart */
 extern void MWSTM_SetFileRange(ADXStream *stream, const char *filename, int offset, int length, int end_position); /* MWSTM_SetFileRange */
 extern int MWSTM_IsFsStatErr(ADXStream *stream);                       /* MWSTM_IsFsStatErr */
 extern void MWSFSEE_ChkSupply(MwsPlayer *player);                      /* MWSFSEE_ChkSupply */
-extern void fn_12_3858C(MwsPlayer *player);                      /* MWSFCRE_SetSupplySj */
-extern void fn_12_39A18(MwsPlayer *player);                      /* mwPlySfdStart */
+extern void MWSFCRE_SetSupplySj(MwsPlayer *player);                      /* MWSFCRE_SetSupplySj */
+extern void mwPlySfdStart(MwsPlayer *player);                      /* mwPlySfdStart */
 
 MwsPlayer *lbl_12_bss_1CC60; /* mwsfd_hn_last */
 int lbl_12_bss_1CC5C; /* mwg_vcnt */
@@ -49,19 +49,19 @@ static inline int mwsfsvr_StartStream(MwsPlayer *player) {
     }
     MWSTM_SetFileRange(player->stream, player->filename, player->file_offset, player->file_length,
                 player->file_end_position);
-    if (fn_12_34EE4(player->stream) == -1) {
+    if (MWSTM_ReqStart(player->stream) == -1) {
         player->status = 4;
         MWSFLIB_SetErrCode(-0x66);
         MWSFSVM_Error("E211141 MWSTM_ReqStart: can't start '%s'", player->filename);
         player->start_requested = 0;
         return -1;
     }
-    fn_12_3858C(player);
+    MWSFCRE_SetSupplySj(player);
     return 1;
 }
 
 static inline void mwsfsvr_StartPlayback(MwsPlayer *player) {
-    fn_12_39A18(player);
+    mwPlySfdStart(player);
     if (player->paused == 0) {
         mwSfdPause(player, 0);
     }

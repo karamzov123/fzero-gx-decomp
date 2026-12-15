@@ -236,7 +236,7 @@ MwsLibraryWork *MWSFLIB_GetLibWorkPtr(void);      /* MWSFLIB_GetLibWorkPtr */
 int MWSFLIB_SetErrCode(int error);             /* MWSFLIB_SetErrCode */
 int MWSFD_IsEnableHndl(MwsPlayer *player);     /* MWSFD_IsEnableHndl */
 void MWSFD_SetCond(MwsPlayer *player, int condition, int value); /* MWSFD_SetCond */
-SfdHandle *fn_12_3A7D8(MwsPlayer *player); /* mwPlyGetSfdHn */
+SfdHandle *mwPlyGetSfdHn(MwsPlayer *player); /* mwPlyGetSfdHn */
 void mwSfdStopDec(MwsPlayer *player); /* mwSfdStopDec */
 void mwSfdPause(MwsPlayer *player, int paused);
 void mwSfdDestroy(void *handle);

@@ -46,14 +46,13 @@ extern void MWSFD_SetColAdj(MwsPlayer *player, int adjustment);                 
 extern void MWSFSFX_SetColAdj(MwsPlayer *player, int adjustment);                           /* MWSFSFX_SetColAdj */
 extern int MWSFD_GetUsePicUsr(void);                                                         /* MWSFD_GetUsePicUsr */
 
-int fn_12_338C4(MwsPlayer *player);
+int mwPlyIsNextFrmReady(MwsPlayer *player);
 void mwl_convFrmInfFromSFD(MwsPlayer *player, SfdVideoFrameInfo *source, MwsFrame *output);
 static int mwsffrm_DecideFrmType(SfdVideoFrameInfo *frame);
 static int mwl_convFrmStruct(int format);
 static int mwl_convPtypeFromSFD(int type);
 
-/* mwPlySetFrmSync */
-void fn_12_340D4(MwsPlayer *player, int sync) {
+void mwPlySetFrmSync(MwsPlayer *player, int sync) {
     if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E1122629: mwPlySetFrmSync: handle is invalid.");
         return;
@@ -61,8 +60,7 @@ void fn_12_340D4(MwsPlayer *player, int sync) {
     player->frame_sync = sync;
 }
 
-/* mwPlyGetFrmSync */
-int fn_12_34084(MwsPlayer *player) {
+int mwPlyGetFrmSync(MwsPlayer *player) {
     if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E2010801: mwPlyGetFrmSync: handle is invalid.");
         return 0;
@@ -97,8 +95,7 @@ static int mwsffrm_IsPicUsrDat(MwsPlayer *player) {
     return player->picture_user_data != 0 ? 1 : 0;
 }
 
-/* mwPlyGetCurFrm */
-void fn_12_33C78(void *object, void *frame_output) {
+void mwPlyGetCurFrm(void *object, void *frame_output) {
     MwsPlayer *player = object;
     MwsFrame *output = frame_output;
     SfdVideoFrameInfo *frame;
@@ -120,12 +117,12 @@ void fn_12_33C78(void *object, void *frame_output) {
         output->buffer = 0;
         return;
     }
-    sfd = fn_12_3A7D8(player);
+    sfd = mwPlyGetSfdHn(player);
     SFD_GetFrm(sfd, &frame);
     if (frame != 0 && player->frame_sync == 0) {
         skip_limit = player->create.frame_count;
         for (i = 0; i < skip_limit; i++) {
-            if (fn_12_338C4(player) != 1) {
+            if (mwPlyIsNextFrmReady(player) != 1) {
                 break;
             }
             SFD_RelFrm(sfd, frame);
@@ -375,8 +372,7 @@ void fn_12_339B4(void *buffer, int width, int height, MwsYccPlane *output) {
     output->cr_pitch = plane.c_pitch;
 }
 
-/* mwPlyRelCurFrm */
-void fn_12_3391C(MwsPlayer *player) {
+void mwPlyRelCurFrm(MwsPlayer *player) {
     SfdVideoFrameInfo *frame;
     SfdHandle *sfd;
     int obtained;
@@ -389,7 +385,7 @@ void fn_12_3391C(MwsPlayer *player) {
     frame = player->current_frame;
     obtained = player->frames_obtained;
     released = player->frames_released;
-    sfd = fn_12_3A7D8(player);
+    sfd = mwPlyGetSfdHn(player);
     if (obtained > released) {
         SFD_RelFrm(sfd, frame);
         player->frames_released++;
@@ -397,17 +393,15 @@ void fn_12_3391C(MwsPlayer *player) {
     }
 }
 
-/* mwPlyIsNextFrmReady */
-int fn_12_338C4(MwsPlayer *player) {
+int mwPlyIsNextFrmReady(MwsPlayer *player) {
     if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E1122618: mwPlyIsNextFrmReady: handle is invalid.");
         return 0;
     }
-    return fn_12_2A508(fn_12_3A7D8(player));
+    return fn_12_2A508(mwPlyGetSfdHn(player));
 }
 
-/* mwPlyGetNumSkipDisp */
-int fn_12_33874(MwsPlayer *player) {
+int mwPlyGetNumSkipDisp(MwsPlayer *player) {
     if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E202231: mwPlyGetNumSkipDisp: handle is invalid.");
         return 0;
