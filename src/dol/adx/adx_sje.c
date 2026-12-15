@@ -467,7 +467,7 @@ void ADXSJE_Init(void) {
     memset(lbl_8017BF78, 0, 6016);
 }
 
-__declspec(section ".rodata") static const char s_cri_sig[7] __attribute__((aligned(8))) = "(c)CRI";
+static const char s_cri_sig[7] __attribute__((aligned(8))) = "(c)CRI";
 s32 lbl_8012B8F8 = 4096;
 const char *lbl_8012B8FC = s_cri_sig;
 extern size_t strlen(const char *);

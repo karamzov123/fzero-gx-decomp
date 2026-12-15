@@ -54,7 +54,7 @@ extern u8 lbl_1_bss_3E000[32];
 
 
 
-__declspec(section ".data") u8 lbl_1_bss_3E000[32] __attribute__((aligned(32)));
+u8 lbl_1_bss_3E000[32] __attribute__((aligned(32)));
 
 u8 lbl_1_data_1A368[0x9] = "bitmap.c";
 u8 lbl_1_data_1A374[0x19] = "Error! : ctgr is wrong.\n";

@@ -204,11 +204,9 @@ typedef struct memRange {
 u16 TRK_saved_exceptionID = 0;
 TRKState gTRKState;
 ProcessorState_PPC gTRKCPUState;
-#pragma explicit_zero_data on
 u8 gTRKRestoreFlags[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
 TRKExceptionStatus gTRKExceptionStatus = {{0, 0, 0}, TRUE, FALSE};
 TRKStepStatus lbl_8015B884 = {FALSE, 0, 0, 0, 0};
-#pragma explicit_zero_data reset
 u8 lbl_801A5624[20];
 
 const memRange lbl_80095B20[1] = {{NULL, (u8 *)-1, TRUE, TRUE}};

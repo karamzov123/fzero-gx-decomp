@@ -949,16 +949,13 @@ char lbl_1_data_471C[16] = "livecam_1.bin";
 char lbl_1_data_472C[20] = "livecam_ball_%d.bin";
 char lbl_1_data_4740[20] = "livecam_ball_1.bin";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") Obj_1_data_4754 lbl_1_data_4754 __attribute__((aligned(4))) = {
+Obj_1_data_4754 lbl_1_data_4754 __attribute__((aligned(4))) = {
     {0x40U, 0xA0U, 0x00U, 0x00U, 0x41U, 0x20U, 0x00U, 0x00U, 0xC0U, 0xA0U, 0x00U, 0x00U},
     -8192,
     {0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x40U, 0xA0U, 0x00U, 0x00U, 0xC0U, 0xA0U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x41U, 0x20U, 0x00U, 0x00U, 0x40U, 0xA0U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x41U, 0x20U, 0x00U, 0x00U, 0x40U, 0xA0U, 0x00U, 0x00U, 0x41U, 0x20U, 0x00U, 0x00U, 0xE0U, 0x00U, 0xFFU, 0x00U, 0x3FU, 0x00U, 0x00U, 0x00U, 0x3FU, 0x00U, 0x00U, 0x00U, 0xC0U, 0xA0U, 0x00U, 0x00U, 0xE0U, 0x00U, 0x00U, 0x00U, 0xC1U, 0x20U, 0x00U, 0x00U, 0x41U, 0xA0U, 0x00U, 0x00U, 0x40U, 0xA0U, 0x00U, 0x00U, 0x00U, 0x00U, 0xFFU, 0x00U}
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") LiveCameraEntry lbl_1_data_47B4[20] __attribute__((aligned(4))) = {
+LiveCameraEntry lbl_1_data_47B4[20] __attribute__((aligned(4))) = {
     {{0.5f, 1.5f, 5.0f}, {0.5f, 1.5f, 0.0f}, 8192, {0xFFU, 0x00U}, 0},
     {{-0.5f, 1.5f, 5.0f}, {-0.5f, 1.5f, 0.0f}, -8192, {0xFFU, 0x00U}, 0},
     {{1.2f, 1.5f, 0.5f}, {0.7f, 0.9f, -1.3f}, 3640, {0x00U, 0x00U}, 1},
@@ -980,16 +977,12 @@ __declspec(section ".data") LiveCameraEntry lbl_1_data_47B4[20] __attribute__((a
     {{-1.5f, 2.0f, -3.8f}, {0.2f, 1.6f, 0.0f}, 0, {0xFFU, 0x00U}, 0},
     {{1.5f, 2.0f, -3.8f}, {-0.2f, 1.6f, 0.0f}, 0, {0xFFU, 0x00U}, 0}
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") f32 lbl_1_data_4A34[27] __attribute__((aligned(4))) = {
+f32 lbl_1_data_4A34[27] __attribute__((aligned(4))) = {
     1.0f, 0.0f, 0.0f, 1.0f, 1.5f, 0.0f, 0.0f, 1.5f, 0.0f, -1.0f, 1.5f, 0.0f, -1.0f, 0.0f, 0.0f, -1.0f, -1.5f, 0.0f, 0.0f, -1.5f, 0.0f, 1.0f, -1.5f, 0.0f, 0.0f, 0.0f, 0.0f
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") LiveCameraPreset lbl_1_data_4AA0[55] __attribute__((aligned(4))) = {
+LiveCameraPreset lbl_1_data_4AA0[55] __attribute__((aligned(4))) = {
 {
     {1.0f, 1.5f, 50.0f},
     -1.0f,
@@ -1431,7 +1424,6 @@ __declspec(section ".data") LiveCameraPreset lbl_1_data_4AA0[55] __attribute__((
     {0x00U, 0x4FU, 0x00U, 0x00U}
 }
 };
-#pragma explicit_zero_data reset
 
 // Reports the camera source location and message used by this routine.
 void fn_1_DA34(void) {

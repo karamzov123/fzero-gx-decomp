@@ -52,11 +52,9 @@ void fn_80005AD0(u32 arg0);
 void fn_80005B10(void *arg0);
 
 /* Boot picture (640x448x2 CMPR-like texture blocks, extracted from the disc at split time). */
-#pragma explicit_zero_data on
-__declspec(section ".data") u8 lbl_80095EC0[0x8C000] __attribute__((aligned(32))) = {
+u8 lbl_80095EC0[0x8C000] __attribute__((aligned(32))) = {
 #include "assets/lbl_80095EC0.inc"
 };
-#pragma explicit_zero_data reset
 
 u8 *lbl_801A63D0 = lbl_80095EC0;
 u8 lbl_8015B920[0x20]; /* GXTexObj */

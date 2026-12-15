@@ -20,7 +20,7 @@ extern u8 lbl_1_bss_8F588[0x2F0];
 
 
 
-__declspec(section ".data") u8 lbl_1_bss_8F588[0x2F0] __attribute__((aligned(8)));
+u8 lbl_1_bss_8F588[0x2F0] __attribute__((aligned(8)));
 
 // Preserve the current ranking entry before refreshing its state.
 const u16 lbl_1_rodata_DA20[44] = {
@@ -708,4 +708,4 @@ extern Obj_1_bss_8F878 lbl_1_bss_8F878;
 
 
 
-__declspec(section ".data") Obj_1_bss_8F878 lbl_1_bss_8F878 __attribute__((aligned(8)));
+Obj_1_bss_8F878 lbl_1_bss_8F878 __attribute__((aligned(8)));

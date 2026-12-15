@@ -1,5 +1,4 @@
 #include "types.h"
-#pragma use_lmw_stmw on
 
 typedef void (*AdxGetWriteInfo)(void *, s32 *, s32 *, s32 *);
 typedef void (*AdxAddWriteInfo)(void *, s32, s32);

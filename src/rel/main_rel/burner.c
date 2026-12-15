@@ -1347,9 +1347,7 @@ f32 fn_1_9A0A8(fn_1_98F28_Owner *owner)
 /* Unknown retail object: 12 zero bytes after the "burner.c" literal in GFZE01/GFZP01 .data; GFZJ01 has none. */
 extern u8 lbl_1_data_27E14[12];
 
-#pragma explicit_zero_data on
-__declspec(section ".data") u8 lbl_1_data_27E14[12] __attribute__((aligned(4))) = {
+u8 lbl_1_data_27E14[12] __attribute__((aligned(4))) = {
     0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U
 };
-#pragma explicit_zero_data reset
 #endif
