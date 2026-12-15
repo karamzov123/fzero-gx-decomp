@@ -571,7 +571,14 @@ int SFTIM_IsGetFrmTime(SfdHandle *handle, const SfdFrameTime *frame_time) {
 }
 
 /* WARNING: compiler-diff device, not original code: retail calls this function; without the pragma
- * -inline auto expands it in SFTIM_IsGetFrmTime. */
+ * -inline auto expands it in SFTIM_IsGetFrmTime (18 diff lines). The file does need automatic inlining: retail
+ * expands public functions such as SFTIM_GetTime, SFTIM_GetTimeSub and SFTIM_ChkRegularTime in their callers, and
+ * with it off nine functions differ. MWCC expands a function automatically when it has at most 30 statements, at
+ * most 1024 bytes of locals and no variable arguments (CInline.c of the CC0 MWCC decompilation; the limit on locals
+ * confirmed with GC/1.3.2). This function passes all three. Measured, no effect: an implicit or unprototyped
+ * declaration at the caller, a K&R definition, the call in a `?:` arm or through a result variable, `-inline
+ * level=1..8`, `all`, `smart`. So the original had a pragma here too, or a callee over those limits in a way that
+ * left no code; nothing shows which. */
 #pragma dont_inline on
 int SFTIM_IsGetFrmTimeTunit(SfdHandle *handle, int value, int scale) {
     int ready;
