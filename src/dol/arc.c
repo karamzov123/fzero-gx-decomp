@@ -17,10 +17,10 @@ extern void OSPanic(const char *file, int line, const char *format, ...);
 extern void OSReport(const char *, ...);
 extern s32 tolower(s32);
 
-s32 fn_8006A554(ARCHandle *arg0, u8 *p);
-BOOL fn_8006A8CC(ARCHandle *handle, char *path, u32 maxlen);
+s32 ARCConvertPathToEntrynum(ARCHandle *arg0, u8 *p);
+BOOL ARCGetCurrentDir(ARCHandle *handle, char *path, u32 maxlen);
 
-s32 fn_8006A3DC(ARCHeader *src, ARCHandle *dst) {
+s32 ARCInitHandle(ARCHeader *src, ARCHandle *dst) {
     u8 *data;
     if (src->magic != 0x55AA382D) {
         OSPanic("arc.c", 0x3b, "ARCInitHandle: bad archive format");
@@ -37,14 +37,14 @@ s32 fn_8006A3DC(ARCHeader *src, ARCHandle *dst) {
     return 1;
 }
 
-s32 fn_8006A480(ARCHandle *arg0, const char *arg1, ARCFileInfo *arg2) {
+s32 ARCOpen(ARCHandle *arg0, const char *arg1, ARCFileInfo *arg2) {
     ARCEntry *entries;
     s32 idx;
     char buf[0x80];
     entries = (ARCEntry *)arg0->FSTStart;
-    idx = fn_8006A554(arg0, (u8 *)arg1);
+    idx = ARCConvertPathToEntrynum(arg0, (u8 *)arg1);
     if (idx < 0) {
-        fn_8006A8CC(arg0, buf, 0x80);
+        ARCGetCurrentDir(arg0, buf, 0x80);
         OSReport("Warning: ARCOpen(): file '%s' was not found under %s in the archive.\n", arg1, buf);
         return 0;
     }
@@ -57,7 +57,7 @@ s32 fn_8006A480(ARCHandle *arg0, const char *arg1, ARCFileInfo *arg2) {
     return 1;
 }
 
-s32 fn_8006A554(ARCHandle *arg0, u8 *p) {
+s32 ARCConvertPathToEntrynum(ARCHandle *arg0, u8 *p) {
     ARCEntry *ent;
     s32 idx;
     u8 *end;
@@ -157,7 +157,7 @@ static inline u32 myStrncpy(char *dest, char *src, u32 maxlen) {
     return (maxlen - i);
 }
 
-u32 fn_8006A768(ARCHandle *handle, u32 entry, char *path, u32 maxlen) {
+u32 ARCEntryToPath(ARCHandle *handle, u32 entry, char *path, u32 maxlen) {
     char *name;
     u32 loc;
     ARCEntry *FSTEntries;
@@ -169,7 +169,7 @@ u32 fn_8006A768(ARCHandle *handle, u32 entry, char *path, u32 maxlen) {
     }
 
     name = handle->FSTStringStart + stringOff(entry);
-    loc = fn_8006A768(handle, parentDir(entry), path, maxlen);
+    loc = ARCEntryToPath(handle, parentDir(entry), path, maxlen);
 
     if (loc == maxlen) {
         return loc;
@@ -185,7 +185,7 @@ static inline BOOL ARCConvertEntrynumToPath(ARCHandle *handle, s32 entrynum, cha
     ARCEntry *FSTEntries;
 
     FSTEntries = (ARCEntry *)handle->FSTStart;
-    loc = fn_8006A768(handle, entrynum, path, maxlen);
+    loc = ARCEntryToPath(handle, entrynum, path, maxlen);
 
     if (loc == maxlen) {
         path[maxlen - 1] = '\0';
@@ -204,20 +204,20 @@ static inline BOOL ARCConvertEntrynumToPath(ARCHandle *handle, s32 entrynum, cha
     return TRUE;
 }
 
-BOOL fn_8006A8CC(ARCHandle *handle, char *path, u32 maxlen) {
+BOOL ARCGetCurrentDir(ARCHandle *handle, char *path, u32 maxlen) {
     return ARCConvertEntrynumToPath(handle, handle->currDir, path, maxlen);
 }
 
-void *fn_8006A998(ARCFileInfo *arg0) {
+void *ARCGetStartAddrInMem(ARCFileInfo *arg0) {
     return (u8 *)arg0->handle->archiveStartAddr + arg0->startOffset;
 }
 
-u32 fn_8006A9AC(ARCFileInfo *data) {
+u32 ARCGetLength(ARCFileInfo *data) {
     return data->length;
 }
 
-s32 fn_8006A9B4(ARCHandle *data, const char *dirName) {
-    s32 idx = fn_8006A554(data, (u8 *)dirName);
+s32 ARCChangeDir(ARCHandle *data, const char *dirName) {
+    s32 idx = ARCConvertPathToEntrynum(data, (u8 *)dirName);
     ARCEntry *tbl = (ARCEntry *)data->FSTStart;
 
     if (idx < 0 || ((tbl[idx].isDirAndStringOff & 0xFF000000) == 0 ? 0 : 1) == 0) {

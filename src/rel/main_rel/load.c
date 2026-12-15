@@ -67,8 +67,8 @@ typedef struct ArcInfo {
     u32 unk_18;
 } ArcInfo;
 
-extern s32 fn_8006A3DC(void *header, ArcInfo *info);
-extern s32 fn_8006A554(ArcInfo *info, const char *path);
+extern s32 ARCInitHandle(void *header, ArcInfo *info);
+extern s32 ARCConvertPathToEntrynum(ArcInfo *info, const char *path);
 
 extern void fn_1_D3214(void);
 extern void fn_1_3BDC(u32 arg0);
@@ -648,14 +648,14 @@ s32 fn_1_45E98(const char *name, LoadSlot **out) {
             hdr = (ArcHeader *)lbl_1_bss_3DD2C;
             {
                 ArcInfo res;
-                ok = fn_8006A3DC(hdr, &res);
+                ok = ARCInitHandle(hdr, &res);
                 if (!ok) {
                     OSPanic("load.c", 0x370, "not archive file");
                 }
                 fn_80006FE0(buf, 0xff);
                 strcat(buf, "/");
                 strcat(buf, name);
-                result = fn_8006A554(&res, buf);
+                result = ARCConvertPathToEntrynum(&res, buf);
             }
             if (result > 0) {
                 key = e->addr + ((ArcEntry *)(lbl_1_bss_3DD2C + hdr->offset))[result].next;
@@ -717,7 +717,7 @@ int fn_1_46144(LoadSlot *archive, s32 locked, s32 named) {
     while (fn_1_45AD4()) {
         fn_1_D3214();
     }
-    if (fn_8006A3DC(header, &result) == 0) {
+    if (ARCInitHandle(header, &result) == 0) {
         OSReport("Not ARAM Archive File !\n");
         return 0;
     }

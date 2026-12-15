@@ -2681,14 +2681,14 @@
     "module": "main",
     "source": "dol/arc.c",
     "symbols": [
-      "fn_8006A3DC",
-      "fn_8006A480",
-      "fn_8006A554",
-      "fn_8006A768",
-      "fn_8006A8CC",
-      "fn_8006A998",
-      "fn_8006A9AC",
-      "fn_8006A9B4"
+      "ARCInitHandle",
+      "ARCOpen",
+      "ARCConvertPathToEntrynum",
+      "ARCEntryToPath",
+      "ARCGetCurrentDir",
+      "ARCGetStartAddrInMem",
+      "ARCGetLength",
+      "ARCChangeDir"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5",

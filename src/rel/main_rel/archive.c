@@ -120,7 +120,7 @@ found:
         } else {
             flag = 0;
         }
-        if (fn_8006A3DC((ARCHeader *)fn_1_12A4B0(buf, flag, arg1),
+        if (ARCInitHandle((ARCHeader *)fn_1_12A4B0(buf, flag, arg1),
                         &lbl_1_bss_897AC.entries[lbl_1_bss_897A0].handle) == 0) {
             OSPanic(lbl_1_data_40608, 0x94, badFormat);
         }
@@ -194,8 +194,8 @@ u32 fn_1_12A4B0(void *arg0, s32 arg1, s32 arg2) {
 /* fzgx:begin fn_1_12A6D8 */
 s32 fn_1_12A6D8(void *arg0) {
     ARCFileInfo local;
-    if (fn_8006A480(&lbl_1_bss_897AC.entries[lbl_1_bss_897A0].handle, arg0, &local) != 0) {
-        return (s32)fn_8006A998(&local);
+    if (ARCOpen(&lbl_1_bss_897AC.entries[lbl_1_bss_897A0].handle, arg0, &local) != 0) {
+        return (s32)ARCGetStartAddrInMem(&local);
     }
     return 0;
 }
@@ -220,8 +220,8 @@ s32 fn_1_12A7C4(const char *path, void *dst, u32 size) {
 
     if (lbl_1_bss_897A4 != 0) {
         s32 count = lbl_1_bss_897A0;
-        if (fn_8006A480(&lbl_1_bss_897AC.entries[count].handle, path, &work) != 0) {
-            result = fn_8006A998(&work);
+        if (ARCOpen(&lbl_1_bss_897AC.entries[count].handle, path, &work) != 0) {
+            result = ARCGetStartAddrInMem(&work);
         } else {
             result = 0;
         }
@@ -251,9 +251,9 @@ s32 fn_1_12A8A4(u32 arg0, void *arg1) {
 
     if (lbl_1_bss_897A4 != 0) {
         s32 count = lbl_1_bss_897A0;
-        if (fn_8006A480(&lbl_1_bss_897AC.entries[count].handle,
+        if (ARCOpen(&lbl_1_bss_897AC.entries[count].handle,
                         (void *)arg0, &work) != 0) {
-            result = fn_8006A998(&work);
+            result = ARCGetStartAddrInMem(&work);
         } else {
             result = 0;
         }
@@ -287,9 +287,9 @@ s32 fn_1_12A9BC(void *arg0, void *arg1) {
 
     if (lbl_1_bss_897A4 != 0) {
         s32 count = lbl_1_bss_897A0;
-        if (fn_8006A480(&lbl_1_bss_897AC.entries[count].handle,
+        if (ARCOpen(&lbl_1_bss_897AC.entries[count].handle,
                         arg0, &work) != 0) {
-            result = fn_8006A998(&work);
+            result = ARCGetStartAddrInMem(&work);
         } else {
             result = 0;
         }
@@ -322,10 +322,10 @@ void fn_1_12AAC8(void *arg0) {
     ARCHandle *obj;
 
     obj = &lbl_1_bss_897AC.entries[lbl_1_bss_897A0].handle;
-    if (fn_8006A480(obj, arg0, &local_8) == 0) {
+    if (ARCOpen(obj, arg0, &local_8) == 0) {
         OSPanic(lbl_1_data_40608, 0x1BE, lbl_1_data_4076C);
     }
-    fn_8006A9AC(&local_8);
+    ARCGetLength(&local_8);
 }
 /* fzgx:end fn_1_12AAC8 */
 
@@ -333,7 +333,7 @@ void fn_1_12AAC8(void *arg0) {
 void fn_1_12AB38(void *arg0) {
     if (lbl_1_bss_897A4 != 0) {
         s32 index = lbl_1_bss_897A0;
-        fn_8006A9B4(&lbl_1_bss_897AC.entries[index].handle, arg0);
+        ARCChangeDir(&lbl_1_bss_897AC.entries[index].handle, arg0);
         if (lbl_1_bss_897A8 != 0) {
             fn_80006E10(arg0);
         }
@@ -367,18 +367,18 @@ void *fn_1_12AC28(void *arg0, void **arg1, void **arg2) {
     ARCFileInfo info2;
 
     if (lbl_1_bss_897A4 != 0) {
-        if (fn_8006A480(&lbl_1_bss_897AC.entries[lbl_1_bss_897A0].handle, arg0, &info1) != 0) {
-            lookup = fn_8006A998(&info1);
+        if (ARCOpen(&lbl_1_bss_897AC.entries[lbl_1_bss_897A0].handle, arg0, &info1) != 0) {
+            lookup = ARCGetStartAddrInMem(&info1);
         } else {
             lookup = 0;
         }
         archive = lookup;
         if (lookup != 0) {
             if (arg1 != 0 && arg2 != 0) {
-                if (fn_8006A480(&lbl_1_bss_897AC.entries[lbl_1_bss_897A0].handle, arg0, &info2) == 0) {
+                if (ARCOpen(&lbl_1_bss_897AC.entries[lbl_1_bss_897A0].handle, arg0, &info2) == 0) {
                     OSPanic(lbl_1_data_40608, 0x1be, lbl_1_data_4076C);
                 }
-                *arg2 = (void *)fn_8006A9AC(&info2);
+                *arg2 = (void *)ARCGetLength(&info2);
                 if (*arg2 != 0) {
                     *arg1 = (void *)fn_1_4630(lbl_801A6410, *arg2,
                         lbl_1_data_40608, 0x1fc);
@@ -415,18 +415,18 @@ void *fn_1_12ADC8(const char *path, void *texture, u32 *copy, u32 *size) {
     void *v26;
 
     if (lbl_1_bss_897A4 != 0) {
-        if (fn_8006A480(&lbl_1_bss_897AC.entries[lbl_1_bss_897A0].handle, path, &loc_14) != 0) {
-            v0 = fn_8006A998(&loc_14);
+        if (ARCOpen(&lbl_1_bss_897AC.entries[lbl_1_bss_897A0].handle, path, &loc_14) != 0) {
+            v0 = ARCGetStartAddrInMem(&loc_14);
         } else {
             v0 = 0;
         }
         v26 = v0;
         if (v0 != 0) {
             if ((copy != 0) && (size != 0)) {
-                if (fn_8006A480(&lbl_1_bss_897AC.entries[lbl_1_bss_897A0].handle, path, &loc_8) == 0) {
+                if (ARCOpen(&lbl_1_bss_897AC.entries[lbl_1_bss_897A0].handle, path, &loc_8) == 0) {
                     OSPanic(lbl_1_data_40608, 0x1BE, lbl_1_data_4076C);
                 }
-                *size = (u32)fn_8006A9AC(&loc_8);
+                *size = (u32)ARCGetLength(&loc_8);
                 if (*size != 0) {
                     *copy = fn_1_4630(lbl_801A6410, *size, lbl_1_data_40608, 0x22A);
                     fn_80008BA8((void *)*copy, v0, *size);
