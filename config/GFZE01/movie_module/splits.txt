@@ -324,8 +324,11 @@ rel/movie_module/dct_ac.c:
 
 rel/movie_module/sfd_mpv.c:
 	.text       start:0x000267C0 end:0x0002A85C align:4
-	.rodata     start:0x00000BD8 end:0x00000C78 align:8
+	.rodata     start:0x00000BD8 end:0x00000C10 align:8
 	.bss        start:0x000096A0 end:0x0001B730 align:8
+
+rel/movie_module/sfd_mpv_tables.c:
+	.rodata     start:0x00000C10 end:0x00000C78 align:8
 
 rel/movie_module/sfd_mpvf.c:
 	.text       start:0x0002A85C end:0x0002ACA8 align:4

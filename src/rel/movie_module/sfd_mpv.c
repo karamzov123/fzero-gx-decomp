@@ -1,5 +1,6 @@
 #include "types.h"
 #include "sofdec/sfd_tim.h"
+#include "sofdec/sfd_mpv_tables.h"
 
 typedef struct SfdMpvTimeCodeSnapshot {
     int valid;
@@ -7,18 +8,6 @@ typedef struct SfdMpvTimeCodeSnapshot {
     int value;
     int scale;
 } SfdMpvTimeCodeSnapshot;
-
-/* Each ten-minute block starts with a full minute of frame numbers. */
-typedef struct SfdDropFrameTiming {
-    int frames_per_hour;
-    int frames_per_block;
-    int frames_first_minute;
-    int frames_per_drop_minute;
-    int frames_first_second;
-    int frames_per_second;
-    int minutes_per_block;
-    int dropped_frames;
-} SfdDropFrameTiming;
 
 typedef struct MPVMCContext MPVMCContext;
 typedef struct SfdAudioOutputCallbacks SfdAudioOutputCallbacks;
@@ -798,7 +787,6 @@ extern int SFMPVF_GetNumFrm(void *);
 extern fn_12_26B18_MovieData *SFMPVF_HoldFrm(void *, int *);
 extern void fn_12_269E4(struct fn_12_269E4_Arg0 *arg0, struct fn_12_269E4_Arg1 *arg1, struct fn_12_269E4_Arg2 *arg2);
 void SFTIM_InitTtu(SfdTimerTimeUnit *unit, int scale);
-extern const s32 lbl_12_rodata_C10[9];
 extern s32 fn_12_334FC(s32 a, s32 b, s32 c);
 extern void fn_12_CA84(void *decoder, int size, void *buffer);
 extern void fn_12_CA60(void *decoder, int *a, int *b);
@@ -849,8 +837,6 @@ extern u32 SFMPVF_IsNextFrmReady(u32);
 
 extern void (*const lbl_12_rodata_BD8[14])(void);
 
-extern const SfdDropFrameTiming lbl_12_rodata_C34;
-extern const SfdDropFrameTiming lbl_12_rodata_C54;
 
 /* Forward decls for internal functions called from reversed order */
 extern void fn_12_28304();
@@ -2240,9 +2226,6 @@ void fn_12_28304(b_fn_12_28304_SfdHandle *handle, b_fn_12_28304_MPVPictureInfo *
 
 /* --- rel/movie_module/fn_12_2814C.c --- */
 
-/* WARNING: compiler-diff device, not original code: retail addresses the three tables one by one; without
- * the pragma the compiler reaches them through one base (43 diff lines).  */
-#pragma pool_data off
 void fn_12_2814C(s32 value, s32 index, s32 drop, s32 offset, SfdTimeCode *out) {
     s32 rate;
     s32 scale;
@@ -2294,7 +2277,6 @@ void fn_12_2814C(s32 value, s32 index, s32 drop, s32 offset, SfdTimeCode *out) {
     out->seconds = seconds;
     out->frames = fraction;
 }
-#pragma pool_data reset
 
 /* --- rel/movie_module/fn_12_27C58.c --- */
 typedef struct b_fn_12_27C58_fn_12_27C58_SJCK {
@@ -3819,16 +3801,4 @@ void (*const lbl_12_rodata_BD8[14])(void) = {
     (void (*)(void))fn_12_26B18,
     (void (*)(void))fn_12_2692C,
     (void (*)(void))SFMPV_Seek
-};
-
-const s32 lbl_12_rodata_C10[9] = {
-    0, 24, 24, 25, 30, 30, 50, 60, 60
-};
-
-const SfdDropFrameTiming lbl_12_rodata_C34 = {
-    107892, 17982, 1800, 1798, 28, 30, 10, 2
-};
-
-const SfdDropFrameTiming lbl_12_rodata_C54 = {
-    215784, 35964, 3600, 3596, 56, 60, 10, 4
 };

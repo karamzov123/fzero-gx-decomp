@@ -6009,7 +6009,15 @@ void fn_1_13E080(s32 x, s32 y, u32 image, s32 height) {
     fn_1_4F734(&packet);
 }
 
-/* WARNING: compiler-diff device, not original code: 48 rows without it */
+/* WARNING: compiler-diff device, not original code: the pragma and the two pointer locals. Retail works out the
+ * addresses of the two strings on the stack once, at the start, and keeps them in r30 and r29 until their one use
+ * each, twelve and twenty-one calls later. MWCC otherwise forms such an address where it is used (`addi r3,r1,40`
+ * at the call): 94 diff lines. The passes behind this pragma replace a pointer variable that holds the address of
+ * a local by that address; pointer analysis off alone does not stop them. Measured (GC/2.5, the file's compiler):
+ * the same 94 lines with the arrays passed directly, and with the drawing of a label or the whole body as an inline
+ * function that takes the strings; 94 lines also under GC/1.3.2, 2.0, 2.6 and 2.7.
+ * The one-member structs and the two named constants are not needed for the code: `char name[] = "..."` with the
+ * same pointers and pragma gives the same instructions. They stay because the constants would lose their names. */
 #pragma opt_propagation off
 static const fn_1_13EA9C_Str17 lbl_1_rodata_8E38 = {"\202\262\202\335\202\250\202\251\202\275\202\334\202\253\201\232"};
 

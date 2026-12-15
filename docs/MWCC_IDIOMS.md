@@ -1399,3 +1399,178 @@ absorbs custom_memcard_b.c"). Each was checked against retail in the whole TU.
   0.0f; else limit = 20.0f;` gives the limit its own web. Two loops of `fn_1_133E04` matched only with the ternary.
 - A regional value that a data unit used to provide as a named object (`rgn_lbl_1_rodata_8EF0`) is a literal once the
   TU owns its `.rodata`: PAL's `308.0f`, `18.0f` and `0.8333333f` then fall at retail's pool offsets.
+
+## What a dead statement really changes: four laws of the optimizer's pass order (2026-12-14, GC/1.3.2)
+
+Found while looking for the cause of the dead-store devices. Read from the recovered MWCC source and measured with an
+instrumented native build that logs every instruction it deletes or inserts, with the phase. That build is for
+diagnosis only; every result was then checked with the real GC/1.3.2 on the function named.
+
+### A block is scheduled twice only if an instruction left or entered it in between
+
+`-O4` schedules each block before register colouring and once more at the end. The second pass skips a block that
+still carries the first pass's mark. Deleting an instruction or inserting one before or after another clears the mark;
+appending to the end of a block does not; a block of one or two instructions is never scheduled. So the second schedule,
+the one that sees physical registers, runs only where something changed after the first.
+
+- What changes a block on its own: a copy to or from an argument or result register that colouring merges, a copy
+  between two temporaries (`?:`, an inline function's return value), a narrowing `rlwinm/extsb/extsh` before a narrow
+  store, an `addi` folded into a displacement by the last peephole pass (a float literal's `lis/addi/lfs`, when the two
+  registers agree), `cmpwi` folded into a record form, and a load or extension that value numbering removes after
+  colouring.
+- A bare expression statement without effect never reaches the back end. A dead inline-assembly result does.
+- Sign in retail: two instructions in an order that the first schedule cannot give (both values are loaded before
+  either is used, so they have different registers, and the final order still interleaves them), or the reverse.
+  car.c `fn_1_8A1B4` is the first case: retail scheduled the block of the first distance twice. The dead `d = 0.0f`
+  only supplies the deleted instruction. Which statement did that in the original is not known.
+- Forcing the second schedule in the instrumented build shows at once whether this is the cause; it is not a way to
+  find the statement.
+
+### One more copy propagation, if constant propagation changed anything
+
+After the loop transformations MWCC forwards copies once. It cannot forward a parameter copy `mr vreg, rN` while one of
+the vreg's uses is itself a copy, and the counted-loop conversion makes such a use (`mr tmp, count`). A second
+forwarding pass runs only if the constant-propagation pass in between changed something, or if late value numbering
+removed something. What counts as a change: a copy of a register set by `li`; an `rlwinm` mask of a value that `lbz` or
+`lhz` loaded, or that has the same mask already; `extsb/extsh` of a value loaded by `lha` or already extended; **`frsp`
+of a value made by a single-precision instruction**; `addi x, y, 0`; `add/or/subf` with an `li` operand.
+
+- Sign in retail: a parameter is used from its argument register in the entry block, although a loop counter is set
+  from it.
+- spline.c `fn_1_F5458`: with the `f64` carrier, the argument's `frsp` follows an `fmuls`, becomes a copy, and the
+  extra pass forwards `count`. Any other statement of the function that causes one of the changes above would do the
+  same; none was found among 20 forms.
+
+### The same conversion twice is removed in the source-level optimizer, two different ones are not
+
+`s8 -> s32` twice (also through another `s32` variable) is one conversion. `s8 -> s16` and `s8 -> s32` of the same
+value are two; so are `s8 -> s32` and `s8 -> u32`. The second `extsb` keeps the narrow value live until then, across
+calls if there are any, and is deleted after colouring because the target register already holds the value.
+
+- Sign in retail: a narrow value sits in a saved register across calls and nothing visible uses it afterwards.
+- car.c `fn_1_8DBB0`: the helper's `s8` result is kept across three calls. The level it is copied to is `s16` (as
+  `Car.lod` is) and the loop counter is set from the result after the calls. With an `s32` level the result dies
+  before the calls (62 rows).
+
+### No source-level optimization in a function that contains mtfsf
+
+MWCC's source-level optimizer (dead assignments, propagation, common subexpressions, loop unrolling and strength
+reduction, lifetime splitting) is switched off for a whole function when any inline-assembly statement in it, after
+inlining, is one of the instructions the compiler treats as a barrier. Measured with GC/1.3.2 and GC/2.5 (same result):
+`mtfsf`, `mtfsfi`, `mtfsb0`, `mtfsb1`, `mcrfs`, `sync`, `isync`, `eieio`, `mtmsr`, `dcbz`, `dcbf`, `dcbt` and a `bl` written
+in assembly switch it off; `mffs`, `mfcr`, `mtcrf`, `mfmsr`, `mfspr`, `mtspr`, `mftb`, `fctiw`, `fctiwz`, `frsqrte`,
+`fres`, `fsel`, `stfiwx`, `lwbrx`, `lwarx`, `psq_l`, compares and ordinary arithmetic do not. The back end still does its own work.
+
+- Every function that inlines `fpscr_floorf` (`mffs; mtfsb1; mtfsb1; fctiw; mtfsf`) is such a function.
+- In such a function an unread assignment is compiled and lasts until the back end's dead-code pass or until
+  colouring, so it can change the first schedule; an `if` whose body is dead keeps its test; a short loop is unrolled
+  by the back end and not by the source-level unroller. The two unrolled shapes differ: the back end's has
+  `srwi. r0, rN, 3` before the loop and `andi. rN, rN, 7` after it and steps an index by 4 with `lwzx`; the source
+  level's has `addi rM, rN, -8`, displacements 0..28 and one `addi` of 32.
+- coli.c `fn_1_163BC` (inlines `cell_index`, which uses the floor): the unused bounds check is compiled, and so is an
+  unread `m = 1.0f`. No pragma is involved. Whether that statement is original is a separate question; see the note
+  in the source.
+- `#pragma optimizewithasm off` extends this to every assembly statement. It is not what retail used: car.c
+  `fn_1_8A1B4` and enemy_ctrl_d.c `fn_1_12F4A8` are 1684 and 846 rows off with it.
+
+## More laws from the device work (2026-12-14): stores, memory homes, increments, sums, and lg.c's compiler
+
+### Stores to one global keep source order only if they are volatile or reach past the object's end
+
+The scheduler picks among the ready instructions by, in this order: how many instructions the pick makes ready, the
+length of the path behind it, and the opcode's rank. A store makes something ready only through an alias, a volatile
+or a register dependence. Stores to different parts of one declared object do not alias each other, so the scheduler
+is free to reorder them. A store at an offset beyond the end of the declared object has no alias information, counts
+as "may touch anything", and stays behind the stores before it. Measured with GC/1.3.2 on three stores at +0, +0x80
+and +0x84 of one global: declared smaller than 0x80 bytes, source order; declared 0x80 bytes or larger, or as an
+incomplete array, the second store comes first; declared volatile, source order. An update-form store at a symbol
+(`stbu r0, sym@l(r5)`) is the final peephole merging `addi` and the store, which needs the store to be the first user
+of the register. A function that uses fewer than three objects its file defines addresses each by its own symbol;
+with three or more it goes through the section base.
+
+### What keeps a scalar local or parameter in memory
+
+Retail stores a parameter to the frame and loads it back after a call instead of keeping it in a saved register
+(_prolog_c.c fn_1_3C18). Measured with GC/1.3.2:
+
+- Not enough: taking its address with the same type (`*(&x)`, a pointer local, an inline helper with a pointer
+  parameter, `(void)&x`), a one-member struct or one-element array local, a struct or union parameter, `register`, a
+  K&R definition, any optimization level, any compiler build from 1.0 to 3.0a5.2.
+- Enough: `volatile`; a read through a pointer to another type of the same size (`*(u32 *)&x` for an `s32 x`); a
+  local union written through one member and read through another.
+
+So a one-use value that goes through the frame was volatile or was read as another type.
+
+### `x += constant` is folded into what follows unless its value is used
+
+The source-level optimizer folds an increment by a constant (also `++`, `--`) into every use it reaches and deletes
+it (IROUseDef.c, PropagateIncsAndDecs) when: the increment's own value is unused; x is an integer or pointer and not
+volatile; and every use it reaches is reached by it alone and is a plain read of x or another such increment of x.
+Increments merge with each other this way: `p += 4; ... p += 16; ... p += 28;` becomes one `p += 48` and shifted
+displacements. A following `x += n` with a non-constant n stops the chain. To keep increments apart (retail's
+`addi r30,r30,4 ... addi r30,r30,16`) the value of the increment must be used: `q = p += 4;`. Passing the cursor by
+reference to an inline helper does not help (pointer analysis sees through it); advancing through casts makes the
+optimizer split the cursor into several registers; a struct or union cursor is further off still (not examined).
+
+### `g + (x + c)` is always add, then addi
+
+The code generator keeps `x + constant` as a register-plus-offset operand and applies the offset last (Operands.c,
+combine): `p += n + 1` gives `add t,n,p; addi p,t,1` whatever the grouping, and so does `p += (m = n + 1)`. Retail's
+`addi t,n,1; add p,p,t` therefore means n + 1 was a variable of its own when code was generated. The optimizer
+forwards `v = expr` into its use when v has exactly one use in the block and none in another block reached by the
+same assignment (IroPropagate.c), so a plain one-use temporary never survives; motasglist_b.c fn_1_4247C is open on
+exactly this.
+
+### Three objects of one section through a base: evidence for file boundaries
+
+MWCC reaches the data a file defines through one base register as soon as a function uses three objects of one
+section (the rule above). The reverse is evidence: a function that addresses three objects of one section each by
+its own symbol, in a file whose other functions do use a base, shows that at most two of them are defined in that
+file. With deferred code generation the place of the definitions in the file does not matter, and file-level
+statics, function-level statics and external definitions in the same file all count (measured, GC/1.3.2). An array
+of two structures in place of two objects is addressed as one address plus an offset, which retail would show.
+MWCC aligns a file's .rodata, .data and .bss to 8 bytes, so the other file can only start at an object on an 8-byte
+boundary. sfd_mpv.c's time code function gave its three tables away like this: they are a table file of their own
+(sfd_mpv_tables.c), and the `pool_data off` pragma it carried is gone. sasnd's tables were split off earlier on the
+alignment alone.
+
+### What MWCC inlines automatically
+
+With `-inline auto` a function is expanded at its calls when it has at most 30 statements, at most 1024 bytes of
+locals and no variable arguments (CInline.c of the CC0 MWCC decompilation; the limit on locals confirmed with
+GC/1.3.2: an unused 1028-byte local stops the expansion and leaves no other trace, a 1016-byte one does not). With
+deferred inlining the order of caller and callee does not matter. Nothing at the call changes it: an implicit or
+unprototyped declaration, a K&R definition, the call in a `?:` arm, a result variable, `level=`, `all`, `smart`.
+A file whose public functions are expanded in their callers was built with automatic inlining; one small function
+that is still called then had a pragma or was over one of the limits in the original
+(sfd_tim.c SFTIM_IsGetFrmTimeTunit, open).
+
+### Two reads that are not merged were two different expressions
+
+MWCC merges two reads of one expression when nothing is stored between them. Retail code that loads the same
+field twice in a row therefore had two expressions: one read through the function's pointer to the object and one
+through the object's name, or through another function's pointer. With the name used everywhere the function
+loses its base register and is far off, so the pointer is real (rep_memcard.c fn_1_155120: 36 lines with one
+expression, 0 with the object named in that one read, 190 with the name everywhere).
+
+### The address of a local kept in a register
+
+MWCC forms the address of a local where it is used (`addi r3,r1,40` at the call). A pointer variable that holds
+such an address is replaced by it, across any number of calls, by the passes behind `opt_propagation`; pointer
+analysis off alone does not stop that (GC/2.5), and passing the pointer through an inline function's parameter
+does not either. Retail code that works the address out once and keeps it in a saved register has no known plain
+source form (sel_static_disp.c fn_1_13EA9C, open).
+
+### lg.c was built by a compiler we do not have, and a model of it exists
+
+All six devices of src/dol/lg/lg.c reproduce one thing: the compiler treated small-data globals and float literals
+like memory behind a pointer (a literal is reloaded inside a loop, a small-data global is reloaded after a store, and
+the scheduler orders such loads like loads through a pointer). No shipped build does this: 1.3.2, 2.0, 2.5, 2.6 and
+2.7 each leave ten of the file's 37 functions different. GC/2.0p1, which builds the file here, is a binary patch of
+2.0 made for the decompilation of another game whose retail code shows the same behaviour; it has part of it, and the
+devices supply the rest. The CC0 decompilation of MWCC carries a fuller source-level model of that compiler ("2.0p2").
+Built natively for diagnosis, the model gives retail's instructions in all 37 functions and retail's literal pool
+from source without any device (plain member, plain state words, 4096.0f and 1024.0f as literals, the sine in a
+temporary of its own). Whether to build lg.c with that model is the owner's decision; until then the devices stay
+marked. The three other units on GC/2.0p1 (MWTrace.c, e_acos.c, MWCriticalSection_gc.c) match under the plain 2.0
+model too.
