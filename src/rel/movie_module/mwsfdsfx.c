@@ -117,6 +117,10 @@ static inline void mwsfsfx_SetPln(SFXPlane *plane, void *pixels, int width, int 
     plane->height = height;
 }
 
+/* Why this file needs -opt nopropagation (units.json; measured with tools/capture/capture_native.py,
+ * GC/1.3.2): with propagation on, 5 inlined-parameter vregs of MWSFSFX_CnvFrmInfToSfx fold into anonymous temps > v49,
+ * raising @stringBase0's Pass-1 simplify degree from p1deg=23 to p1deg=32 (>= K=29), so it moves to Pass 2 and takes
+ * r31 ahead of sfx_frame/object (45 words; same on GC/1.3..2.5). */
 void MWSFSFX_CnvFrmInfToSfx(void *object, MwsFrame *frame, void *sfx_frame) {
     SFXFrameInfo *output = sfx_frame;
     MwsPlayer *player = object;
