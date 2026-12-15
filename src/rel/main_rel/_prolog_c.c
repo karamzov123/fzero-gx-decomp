@@ -25,9 +25,14 @@ void fn_1_3BDC(u32 arg0) {
     *(u32 *)((u8 *)&lbl_1_bss_D7C + (arg0 << 2)) = t0;
 }
 
-/* Milliseconds elapsed since the tick stored in slot arg0. */
+/* Microseconds elapsed since the tick stored in slot arg0 (the expression is the SDK's OSTicksToMicroseconds). */
 /* WARNING: compiler-diff device, not original code: the volatile parameter. Without it 7 rows
- * differ: the slot index stays in a register. */
+ * differ: the slot index stays in a register. Retail stores it to the frame before the call and loads it back
+ * afterwards. Measured with GC/1.3.2: taking the parameter's address with its own type, a struct, union or
+ * `register` parameter, a K&R definition, optimization levels 0 to 4 and every compiler build from 1.0 to 3.0a5.2
+ * all keep it in a register. Three forms give retail: this qualifier, a read of the parameter as another type of
+ * the same size (`*(u32 *)&arg0`), and a local union written as s32 and read as u32. Nothing shows which, if any,
+ * the original had. */
 u32 fn_1_3C18(volatile s32 arg0) /* volatile: retail spills the slot index to the frame across OSGetTick */
 {
     return ((OSGetTick() - ((u32 *)(((u8 *)&lbl_1_bss_D7C)))[arg0]) * 8) / (OS_TIMER_CLOCK / 125000);

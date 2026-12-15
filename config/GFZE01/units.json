@@ -12134,13 +12134,7 @@
       "fn_1_11E98",
       "fn_1_1212C",
       "fn_1_12620",
-      "fn_1_12850",
-      "fn_1_12860",
-      "fn_1_1289C",
-      "fn_1_12B88",
-      "fn_1_12F78",
-      "fn_1_12FD4",
-      "fn_1_13018"
+      "fn_1_12850"
     ],
     "status": "matching",
     "matching_for": [
@@ -13121,6 +13115,12 @@
     "module": "main_rel",
     "source": "rel/main_rel/som.c",
     "symbols": [
+      "fn_1_12860",
+      "fn_1_1289C",
+      "fn_1_12B88",
+      "fn_1_12F78",
+      "fn_1_12FD4",
+      "fn_1_13018",
       "fn_1_1304C",
       "fn_1_1350C",
       "fn_1_1361C",
@@ -13781,6 +13781,22 @@
       "on",
       "-inline",
       "on,noauto,deferred"
+    ]
+  },
+  {
+    "module": "movie_module",
+    "source": "rel/movie_module/sfd_mpv_tables.c",
+    "symbols": [
+      "lbl_12_rodata_C10",
+      "lbl_12_rodata_C34",
+      "lbl_12_rodata_C54"
+    ],
+    "status": "matching",
+    "data": true,
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
     ]
   },
   {

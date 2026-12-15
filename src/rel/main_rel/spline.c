@@ -133,7 +133,12 @@ void fn_1_F5458(void *arg0, u32 count, f32 value, f32 *samples, void *table) {
     u8 work2[16];
     u8 work1[16];
     u8 work0[16];
-    /* WARNING: compiler-diff device, not original code: f64 argument carrier; the expression as the argument swaps an mr/li pair (4 lines) */
+    /* WARNING: compiler-diff device, not original code: f64 argument carrier; with the expression as the argument the
+     * entry block has `li r8, 0` before `mr r3, r5` (2 lines). Measured cause: narrowing the f64 gives an frsp of a value
+     * that is already single; MWCC's constant propagation turns it into a copy, and any such change makes the optimizer
+     * run copy propagation once more. Only that extra pass forwards `count` from r4 before the first schedule. A (f64)
+     * cast on the argument does the same. Which statement of the original caused the extra pass is not known. See
+     * docs/MWCC_IDIOMS.md, "One more copy propagation". */
     f64 lab_t3;
 
     index = 0;
