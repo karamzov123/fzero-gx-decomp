@@ -393,16 +393,6 @@ void fn_1_154FD8(void) {
     fn_1_49614();
 }
 
-/* WARNING: compiler-diff device, not original code: rep_text_char is an invented accessor. Retail loads the cursor
- * again for a character between brackets, right after the loop test loaded it; MWCC merges the two loads (36 lines)
- * unless one of them does not go through the function's own pointer. */
-/* the character the message is at */
-static inline u8 rep_text_char(void) {
-    RepMemcardText *state = &lbl_1_bss_8EDF0;
-
-    return *state->unk_10;
-}
-
 /* REVIEW NOTE: put_rep_text is inferred: the code in it is in fn_1_155120 twice, with the same statements in the same
  * order. F-Zero AX has the same two copies (main.dol 8017b360 and 8017b44c) and the same statement order in the
  * rest of the function; nothing is copied from it. */
@@ -426,7 +416,7 @@ static inline void put_rep_text(RepMemcardText *state, u8 ch) {
 /* Type the next character of the message: an escape sequence, a run in brackets (all at once), or one character. */
 void fn_1_155120(void) {
     RepMemcardText *state = &lbl_1_bss_8EDF0;
-    u8 ch = rep_text_char();
+    u8 ch = *state->unk_10;
 
     if (ch == 0) {
         return;
@@ -440,7 +430,15 @@ void fn_1_155120(void) {
     case '[':
         fn_1_A8EB0(20, 20);
         while ((ch = *state->unk_10) != ']') {
-            put_rep_text(state, rep_text_char());
+            /* WARNING: compiler-diff device, not original code: the character is read through the object's name
+             * here and through `state` everywhere else. Retail loads the cursor and the character again at the top
+             * of the loop body, right after the loop test loaded them, and then still uses the test's copy of the
+             * cursor for a second byte. MWCC merges two reads of one expression when nothing is stored between
+             * them: with `*state->unk_10` here, or with `ch`, 36 lines differ. A second way of naming the object
+             * keeps both loads; an accessor function with a pointer of its own, which stood here before, does the
+             * same. With the object named directly everywhere 190 lines differ, so the function did have its
+             * pointer. Which second form the original had is not known. */
+            put_rep_text(state, *lbl_1_bss_8EDF0.unk_10);
             state->unk_1C = state->unk_14 + state->unk_18 * 30;
         }
         state->unk_10++;

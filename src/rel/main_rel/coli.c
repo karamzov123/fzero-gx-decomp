@@ -3252,11 +3252,20 @@ s32 fn_1_163BC(Vec3 *arg0, Vec3 *arg1, s32 mask, s32 arg3) {
         start = arg3;
     }
     pos = *arg0;
-    /* WARNING: compiler-diff device, not original code. Dead load that register allocation
-     * deletes; it shifts the pre-RA schedule so the lbl_1_bss_3BE0 reload lands after the
-     * pos stores, as in retail. Honest form (no load) misses by 10 rows in the prologue
-     * (retail stores pos.x from r4 before reusing r4 for the reload; ours takes r5). It also
-     * matches placed before `pos = *arg0`; as the declaration's initializer it is 167 words. */
+    /* REVIEW NOTE: inferred (owner accepted 2026-12-14): an initial value of the scale that is never read; m is set
+     * again in the object loop before each use.
+     * Inferred from: retail's entry block was scheduled with the load of a float constant in it that register
+     * colouring deleted afterwards. The load took a place in the first schedule, so the lbl_1_bss_3BE0 reload lands
+     * after the pos stores (retail stores pos.x from r4 before reusing r4 for the reload; without the load ours
+     * takes r5, 10 rows). No pragma is needed for the unread value to be compiled: cell_index inlines the floor
+     * kernel, and MWCC does no source-level optimization at all in a function that contains an mtfsf or mtfsb
+     * instruction, so every unread assignment of this function reaches the back end (the unused bounds check above
+     * is the same case).
+     * Measured: only the load of a float constant does this (0.0f does not, nor does any integer or pointer local
+     * set to 0), placed between the bounds check and the cell loop (before the bounds check: 239 rows). 1.0f and
+     * 2.5f both fit the bytes; m is the only float scalar of the function and 1.0f the usual neutral scale, so
+     * 1.0f is written here. See docs/MWCC_IDIOMS.md, "No source-level optimization in a function that contains
+     * mtfsf". */
     m = 1.0f;
     cell = ((ColiCourse *)lbl_1_bss_3BE0)->cells;
     for (i = 0; i < ((ColiCourse *)lbl_1_bss_3BE0)->ncells; i++, cell++) {

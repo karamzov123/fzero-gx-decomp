@@ -87,22 +87,6 @@ typedef struct {
 #endif
 extern Obj_1_bss_525C lbl_1_bss_525C;
 
-// lbl_1_bss_3B30: .bss size 0x8C, 2 refs from live_camera.c
-typedef struct {
-    u32 unk_0;  // 1 loads, 0 stores
-    u8 pad_4[0x7C];
-    u32 unk_80;  // 0 loads, 1 stores
-    u32 unk_84;  // 0 loads, 1 stores
-    u8 pad_88[0x4];
-} Obj_1_bss_3B30;
-extern Obj_1_bss_3B30 lbl_1_bss_3B30;
-
-// lbl_1_bss_3B28: .bss size 0x4, 2 refs from live_camera.c
-extern u32 lbl_1_bss_3B28;
-
-// lbl_1_bss_3B2C: .bss size 0x4, 2 refs from live_camera.c
-extern u32 lbl_1_bss_3B2C;
-
 // lbl_1_bss_6F243: .bss size 0x1, 2 refs from live_camera.c
 extern u8 lbl_1_bss_6F243;
 
@@ -124,9 +108,6 @@ typedef struct {
 extern Obj_1_bss_6EAD0 lbl_1_bss_6EAD0;
 
 // lbl_1_bss_115C: .bss size 0x1, 2 refs from live_camera.c
-
-// lbl_1_bss_1800: .bss size 0x10, 2 refs from live_camera.c
-extern u8 lbl_1_bss_1800[0x10];
 
 // lbl_1_data_4440: .data size 0x1C, 2 refs from live_camera.c (own data block)
 
@@ -712,12 +693,6 @@ extern u32 fn_1_F45A4(void);
 extern u32 fn_1_F4594(void);
 extern void fn_1_6DD0(u8 index);
 extern void OSPanic(const char *file, int line, const char *msg, ...);
-extern char *strcpy(char *dst, const char *src);
-extern u32 *fn_1_1304C(Obj_1_bss_3B30 *, u32);
-extern u8 lbl_1_bss_1810[8984];
-extern void fn_8000659C(void);
-extern u32 OSIsThreadTerminated(u8 *);
-extern u32 *fn_1_1289C(u32 *raw_args);
 extern s32 lbl_8006D24C(f32, f32);
 extern f32 lbl_8006D0B4(f32);
 extern void lbl_8006D5F0(Vec3 *, Vec3 *, f32);
@@ -732,7 +707,6 @@ extern void fn_8006ED0C(Vec3 *arg0, Vec3 *arg1, s16 *arg2);
 extern void mathutil_mtxA_rotate_y(s16);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void lbl_8006D7DC(Lc1212CVec *);
-extern u8 fn_1_1350C(void *arg0, u8 *arg1);
 
 /* one livecam_N.bin record (0x28 bytes); fn_1_F6A8 loads them to lbl_1_bss_17C8 */
 typedef struct {
@@ -777,7 +751,6 @@ typedef struct {
 #define LIVECAM_SRC_LINE(n) (n)
 #endif
 
-extern u32 *fn_1_1289C(u32 *);
 extern int sprintf(char *, const char *, ...);
 
 /* .bss of the live camera, in retail order.  The six explicit-zero scalars come first (a zero-initialised
@@ -3610,222 +3583,6 @@ void fn_1_12620(s32 arg0) {
 
 u8 fn_1_12850(void) {
     return lbl_1_bss_17B4;
-}
-
-// Initializes the live-camera state before returning the active camera result.
-u32 fn_1_12860(u32 arg0, u32 arg1) {
-    u32 *state = (u32 *)lbl_1_bss_1800;
-
-    state[0] = arg0;
-    state[1] = arg1;
-    state[2] = 0;
-    return fn_1_1289C(state)[0];
-}
-
-typedef struct LiveCameraLzssArgs {
-    u8 *src;
-    u8 *dst;
-    void (*callback)(u32 size);
-} LiveCameraLzssArgs;
-
-u32 *fn_1_1289C(u32 *raw_args) {
-    u8 c;
-    s32 k;
-    u32 size;
-    s32 r;
-    void (*callback)(u32 size);
-    u8 *p;
-    u8 *dst;
-    u8 *out;
-    s32 j;
-    u8 text_buf[4096 + 18 - 1];
-    s32 i;
-    u32 flags;
-    u32 end;
-    u8 *src;
-    LiveCameraLzssArgs *args = (LiveCameraLzssArgs *)raw_args;
-
-    src = args->src;
-    callback = args->callback;
-    out = args->dst;
-    end = PPC_LWBRX(src, 0) + 8;
-    size = PPC_LWBRX(src, 4);
-    if (end == 0 || size == 0) {
-        return NULL;
-    }
-    p = src + 8;
-    dst = out;
-    for (i = 0; i < 4096 - 18; i++) {
-        text_buf[i] = 0;
-    }
-    r = 4096 - 18;
-    flags = 0;
-    for (;;) {
-        if (((flags >>= 1) & 0x100) == 0) {
-            if (p - src >= end) {
-                break;
-            }
-            flags = *p++ | 0xFF00;
-        }
-        if (flags & 1) {
-            if (p - src >= end) {
-                break;
-            }
-            c = *p++;
-            *dst++ = c;
-            text_buf[r++] = c;
-            r &= 4096 - 1;
-        } else {
-            if (p - src >= end) {
-                break;
-            }
-            i = p[0];
-            if (p + 1 - src >= end) {
-                break;
-            }
-            j = p[1];
-            p += 2;
-            i |= (j & 0xF0) << 4;
-            j = (j & 0x0F) + 2;
-            for (k = 0; k <= j; k++) {
-                c = text_buf[(i + k) & (4096 - 1)];
-                *dst++ = c;
-                text_buf[r++] = c;
-                r &= 4096 - 1;
-            }
-        }
-    }
-    if (callback != NULL) {
-        callback(size);
-    }
-    /* Retail returns this stack-slot address; fn_1_12860 immediately reads it.
-     * Preserve the original lifetime bug rather than inventing static storage. */
-    return &size;
-}
-
-
-// Loads an LZSS-compressed file (Okumura layout: N = 4096 ring window, F = 18,
-// start position N - F): an 8-byte header (compressed size, decompressed size)
-// followed by flag-byte coded literals and 12/4-bit back references.
-// Returns the decompressed size, or 0 on failure.
-u32 fn_1_12B88(char *path, u8 *out, u8 *ctx) {
-    Sig_fn_1_45730_LoadResult file;
-    u32 hdr[2];
-    u8 window[0x1000 + 18 - 1];
-    u32 offset;
-    u32 r;
-    u32 pos;
-    u8 *dst;
-    u32 flags;
-    u32 end;
-    u32 size;
-    int len;
-    int k;
-    s32 i;
-    int n = 0x1000 - 18;
-    u8 c;
-
-    lbl_1_bss_3B28 = 0;
-    lbl_1_bss_3B2C = 0;
-    if (fn_1_45730(path, &file) == 0) {
-        return 0;
-    }
-    // Header words are stored big-endian in the stream and read back little-endian.
-    hdr[0] = fn_1_1350C(&file, ctx) << 24;
-    hdr[0] |= fn_1_1350C(&file, ctx) << 16;
-    hdr[0] |= fn_1_1350C(&file, ctx) << 8;
-    hdr[0] |= fn_1_1350C(&file, ctx);
-    hdr[1] = fn_1_1350C(&file, ctx) << 24;
-    hdr[1] |= fn_1_1350C(&file, ctx) << 16;
-    hdr[1] |= fn_1_1350C(&file, ctx) << 8;
-    hdr[1] |= fn_1_1350C(&file, ctx);
-    end = PPC_LWBRX(hdr, 0) + 8;
-    size = PPC_LWBRX(hdr, 4);
-    if (end == 0 || size == 0) {
-        return 0;
-    }
-    dst = out;
-    pos = 8;
-    for (i = 0; i < n; i++) {
-        window[i] = 0;
-    }
-    r = n;
-    flags = 0;
-    for (;;) {
-        flags >>= 1;
-        if (!(flags & 0x100)) {
-            if (pos >= end) {
-                break;
-            }
-            flags = fn_1_1350C(&file, ctx) | 0xFF00;
-            pos++;
-        }
-        if (flags & 1) {
-            if (pos >= end) {
-                break;
-            }
-            c = fn_1_1350C(&file, ctx);
-            *dst++ = c;
-            pos++;
-            window[r++] = c;
-            r &= 0xFFF;
-        } else {
-            if (pos >= end) {
-                break;
-            }
-            offset = fn_1_1350C(&file, ctx);
-            if (pos + 1 >= end) {
-                break;
-            }
-            c = fn_1_1350C(&file, ctx);
-            offset |= (c & 0xF0) << 4;
-            len = (c & 0x0F) + 2;
-            pos += 2;
-            for (k = 0; k <= len; k++) {
-                c = window[(offset + k) & 0xFFF];
-                *dst++ = c;
-                window[r++] = c;
-                r &= 0xFFF;
-            }
-        }
-    }
-    fn_1_45850(&file);
-    return size;
-}
-
-u32 fn_1_12F78(void *arg0, u32 arg1) {
-    strcpy((char *)&lbl_1_bss_3B30, (const char *)arg0);
-    lbl_1_bss_3B30.unk_80 = arg1;
-    lbl_1_bss_3B30.unk_84 = 0;
-    return *fn_1_1304C(&lbl_1_bss_3B30, 0);
-}
-
-/* lbl_1_bss_3B30 as this function writes it: a byte flag ahead of the request fields. */
-typedef struct {
-    u8 unk_0;
-    u8 pad_1[0x7F];
-    u32 unk_80;
-    u32 unk_84;
-    u8 pad_88[0x4];
-} LiveCameraRequest;
-
-u32 fn_1_12FD4(u32 arg0, u32 arg1, u32 arg2) {
-    u32 *t0;
-    /* Publish the cleared header before updating the request fields. */
-    /* WARNING: compiler-diff device, not original code: volatile request pointer; with a plain pointer MWCC splits the
-     * first store into two instructions and moves it (3 lines). Tried: the name as a char array, and every mix of
-     * const and plain pointer parameter types for fn_1_1304C and field types here (1,701 forms); all 3 lines or more. */
-    volatile LiveCameraRequest *obj = (LiveCameraRequest *)&lbl_1_bss_3B30; /* fzgx-allow: S2 marked device, see above */
-    obj->unk_0 = 0;
-    obj->unk_80 = arg1;
-    obj->unk_84 = 0;
-    t0 = fn_1_1304C(&lbl_1_bss_3B30, arg0);
-    return *t0;
-}
-
-u32 fn_1_13018(void) {
-    fn_8000659C();
-    return OSIsThreadTerminated(lbl_1_bss_1810) == 0;
 }
 
 /* LOST CODE (docs/LOST_CODE.md): the code that used 0.03 is gone. Nothing shows what it did.

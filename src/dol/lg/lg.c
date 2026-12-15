@@ -208,7 +208,19 @@ typedef struct LGFFData {
     /* WARNING: compiler-diff device, not original code: the volatile member makes fn_8006BC84 load it before the
      * generation word, as retail does; plain u32 * 4 diff lines (the scheduler issues the lbl_801A6C94 load first).
      * Tried: qualifiers on the member, its target, the parameter and both state words (216 combinations),
-     * and 840 forms with helpers and locals. A pointer-to-const parameter moves the load too far up (2 lines). */
+     * and 840 forms with helpers and locals. A pointer-to-const parameter moves the load too far up (2 lines).
+     *
+     * Cause, measured 2026-12-14: this device and the five below stand in for the compiler, not for source.
+     * This file was built by a CodeWarrior 2.0 that no release matches. GC/2.0p1, which builds it here, is a
+     * binary patch of 2.0 that has part of that compiler's behaviour; the shipped 1.3.2, 2.0, 2.5, 2.6 and 2.7 each
+     * leave ten functions of this file different, with or without the devices. The recovered compiler source (the CC0
+     * decompilation of MWCC) has a fuller model of the same compiler, called 2.0p2 there and made for another
+     * game: small-data globals and float literals are treated like memory behind a pointer. Built from that
+     * source (diagnosis only, not part of this build), it gives retail's instructions in all 37 functions and
+     * retail's literal pool from the plain source: `u32 *values`, both state words without a qualifier,
+     * `4096.0f` and `1024.0f` as literals, and the sine in a temporary of its own (`f32 s = (f32)sin(...);
+     * lbl_8019E014[j] = 1024.0f * s;`). It also gives retail with the qualifiers on the two state words, so it
+     * does not show whether those had the qualifier; it shows that nothing needs it. */
     u32 *volatile values; /* fzgx-allow: S2 marked device, see above */
     LGEffect *items[64];
     u8 pad_1F4[0x1000];
@@ -218,16 +230,20 @@ typedef struct LGFFData {
 Fn8006B048Entry lbl_80199670[4];
 s32 lbl_801A6C98;
 /* WARNING: compiler-diff device, not original code: volatile generation counter, read after the cursor stores. With
- * neither this nor the cursor volatile, fn_8006BC84 has 15 diff lines. */
+ * neither this nor the cursor volatile, fn_8006BC84 has 15 diff lines. Stands in for the compiler: see the note at
+ * LGFFData.values. */
 volatile u32 lbl_801A6C94; /* fzgx-allow: S2 SDK asynchronous state */
 /* WARNING: compiler-diff device, not original code: volatile cursor; retail reads it again right after storing it.
- * Could be real shared state; no other evidence either way. */
+ * Could be real shared state, but the reload does not prove it: the compiler this file was built with reloads a
+ * small-data global after a store to it (see the note at LGFFData.values). */
 volatile u32 lbl_801A6C90; /* fzgx-allow: S2 SDK asynchronous state */
 u32 lbl_801A6C8C;
 s32 lbl_801A6C88;
 /* WARNING: compiler-diff device, not original code: volatile scale so the loop reloads it each iteration (the
  * retail scheduler kept literal loads behind stores); a plain 4096.0f literal is hoisted out of the loop (8 lines).
- * Tried: const objects, tables and structs, external or not (best 2 instructions), and the loop in a helper. */
+ * Tried: const objects, tables and structs, external or not (best 2 instructions), and the loop in a helper.
+ * Stands in for the compiler, which did not treat a float literal as constant; the original is the literal
+ * (see the note at LGFFData.values). */
 static volatile const f32 lg_4096 = 4096.0f; // fzgx-allow: S2 retail reloads the scale on every iteration
 u8 lbl_8019DF90[132];
 s16 lbl_8019E014[64];
@@ -941,8 +957,9 @@ static inline void ClearAligned(u32 *p, u32 n) {
 
 /* WARNING: compiler-diff device, not original code: the two literals of fn_8006BCF8 as objects. lg_1024 carries
  * the scheduling device below; reading lg_pi through its address enters it in the literal pool ahead of
- * lg_1024, as retail's pool has them, but only with the sine in its own statement (as plain literals they
- * need no object and no temporary). */
+ * lg_1024, as retail's pool has them, but only with the sine in its own statement. Stands in for the compiler
+ * (see the note at LGFFData.values): as plain literals in one statement the pool has 1024 ahead of pi, which is
+ * not retail's order, so the original also had the sine in a statement of its own. */
 static const f32 lg_pi = 3.1415927f;
 static const f32 lg_1024 = 1024.0f;
 
@@ -953,8 +970,10 @@ void fn_8006BCF8(void *arg0) {
     if (lbl_801A6C98 == 0) {
         for (j = 0; j < 64; j++) {
             /* WARNING: compiler-diff device, not original code: the original statements are
-             *     lbl_8019E014[j] = 1024.0f * (f32)sin(3.1415927f * (f32)j / 128.0f);
+             *     f32 s = (f32)sin(3.1415927f * (f32)j / 128.0f);
+             *     lbl_8019E014[j] = 1024.0f * s;
              *     lbl_8019E094[j] = (j * 0x400) / 63;
+             * (measured with the model of the retail compiler, see the note at LGFFData.values).
              * The retail compiler's scheduler treated a float-literal load as possibly aliasing later
              * stores, so the 1024.0f load uncovers the ramp-table store and is issued before `frsp`.
              * The shipped GC/2.0p1 never creates that memory edge for a literal. The two accesses
