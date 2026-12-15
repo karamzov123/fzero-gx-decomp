@@ -9701,7 +9701,15 @@ typedef void (*MemcardChannelFunc)(fn_1_B4AC0_Channel *);
  * keeps the stored zero (li r0) and the field base (li r4, fresh in each arm) apart, the bit-field form reuses one zero.
  * It needs the (u32) casts: a u16 source is narrowed with clrlwi/srawi before the insert. A struct local starting from
  * {0, 0} and copied out per field grows the frame (488 lines). The field layout is a view over the u8 global, so this
- * is not adopted. */
+ * is not adopted.
+ * Round 4 (measured on GC/1.3.2, fn_1_B4AC0 only): no other retail function inserts a pad word into a fresh zero (a scan of every
+ * retail object for `rlwimi` whose base was just set by `li 0` finds only this function and SDK code), so the macro is not
+ * the pad API's sibling of PAD_BIT. The other game rlwimi sites (game.c fn_1_327F8, replay.c, font.c) are compiler output for
+ * shift/or compositions and bit-field stores. Also no closer: a source-side bit-field view of the u16 buttons (181 lines), the
+ * destination as a real union of u8 and bit-field struct instead of a view (177), a named zero local for the first store (50,
+ * unchanged), a second `= 0` per arm (170). A `stick` wider than u8 or u16 adds a `clrlwi` before the last insert, which only
+ * shifts every later branch offset (169 lines). What remains is the allocator: retail's per-arm base `li r4,0` is a copy of the
+ * stored zero that was not coalesced, here it shares the stored zero's register. */
 #define PAD_FIELD_INSERT(reg, val, rot, mb, me) ((reg) = PPC_RLWIMI((reg), (val), (rot), (mb), (me)))
 #define SET_DIRS_LOW(val) PAD_FIELD_INSERT(lbl_1_bss_77309, (val), 0, 28, 31)
 #define SET_DIRS_HIGH(buttons) PAD_FIELD_INSERT(lbl_1_bss_77309, (buttons), 28, 24, 27)
