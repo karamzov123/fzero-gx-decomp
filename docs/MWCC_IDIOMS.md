@@ -1574,3 +1574,17 @@ from source without any device (plain member, plain state words, 4096.0f and 102
 temporary of its own). Whether to build lg.c with that model is the owner's decision; until then the devices stay
 marked. The three other units on GC/2.0p1 (MWTrace.c, e_acos.c, MWCriticalSection_gc.c) match under the plain 2.0
 model too.
+
+### An asm function reads struct fields by name, and one pragma pair disappears with it (THPBits.c)
+
+In a CodeWarrior `asm` function (`nofralloc`) the operands `THPDecoder.bitPos(r3)` give the field offset of a typed
+struct (`decoder->bitPos(r3)` does not parse). A retail leaf whose shape comes from the original having been assembly
+(a jump into the middle of its own loop, cursor steps around fixed load offsets, result copied to r3 at one exit) needs
+no optimizer pragma as an asm function: THPBits.c fn_8003D42C had `opt_propagation off` and `peephole off` over a C
+body and is 0 rows as asm with the unit's own flags. GC/1.2.5n stops with an internal error (LoopDetection.c) when the
+same jump-into-loop is written as C at -O3 and -O4.
+
+### An initialised definition fixes the .bss place, so no helper is needed (toolkit_b.c)
+
+`T x = 0;` at the point of the file where the owning code stands puts x there in .bss; writing the definition without
+the initialiser places it at its first use, which is why a helper that touched it first was used as a device.
