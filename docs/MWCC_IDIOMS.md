@@ -1472,3 +1472,65 @@ in assembly switch it off; `mffs`, `mfcr`, `mtcrf`, `mfmsr`, `mfspr`, `mtspr`, `
   in the source.
 - `#pragma optimizewithasm off` extends this to every assembly statement. It is not what retail used: car.c
   `fn_1_8A1B4` and enemy_ctrl_d.c `fn_1_12F4A8` are 1684 and 846 rows off with it.
+
+## More laws from the device work (2026-12-14): stores, memory homes, increments, sums, and lg.c's compiler
+
+### Stores to one global keep source order only if they are volatile or reach past the object's end
+
+The scheduler picks among the ready instructions by, in this order: how many instructions the pick makes ready, the
+length of the path behind it, and the opcode's rank. A store makes something ready only through an alias, a volatile
+or a register dependence. Stores to different parts of one declared object do not alias each other, so the scheduler
+is free to reorder them. A store at an offset beyond the end of the declared object has no alias information, counts
+as "may touch anything", and stays behind the stores before it. Measured with GC/1.3.2 on three stores at +0, +0x80
+and +0x84 of one global: declared smaller than 0x80 bytes, source order; declared 0x80 bytes or larger, or as an
+incomplete array, the second store comes first; declared volatile, source order. An update-form store at a symbol
+(`stbu r0, sym@l(r5)`) is the final peephole merging `addi` and the store, which needs the store to be the first user
+of the register. A function that uses fewer than three objects its file defines addresses each by its own symbol;
+with three or more it goes through the section base.
+
+### What keeps a scalar local or parameter in memory
+
+Retail stores a parameter to the frame and loads it back after a call instead of keeping it in a saved register
+(_prolog_c.c fn_1_3C18). Measured with GC/1.3.2:
+
+- Not enough: taking its address with the same type (`*(&x)`, a pointer local, an inline helper with a pointer
+  parameter, `(void)&x`), a one-member struct or one-element array local, a struct or union parameter, `register`, a
+  K&R definition, any optimization level, any compiler build from 1.0 to 3.0a5.2.
+- Enough: `volatile`; a read through a pointer to another type of the same size (`*(u32 *)&x` for an `s32 x`); a
+  local union written through one member and read through another.
+
+So a one-use value that goes through the frame was volatile or was read as another type.
+
+### `x += constant` is folded into what follows unless its value is used
+
+The source-level optimizer folds an increment by a constant (also `++`, `--`) into every use it reaches and deletes
+it (IROUseDef.c, PropagateIncsAndDecs) when: the increment's own value is unused; x is an integer or pointer and not
+volatile; and every use it reaches is reached by it alone and is a plain read of x or another such increment of x.
+Increments merge with each other this way: `p += 4; ... p += 16; ... p += 28;` becomes one `p += 48` and shifted
+displacements. A following `x += n` with a non-constant n stops the chain. To keep increments apart (retail's
+`addi r30,r30,4 ... addi r30,r30,16`) the value of the increment must be used: `q = p += 4;`. Passing the cursor by
+reference to an inline helper does not help (pointer analysis sees through it); advancing through casts makes the
+optimizer split the cursor into several registers; a struct or union cursor is further off still (not examined).
+
+### `g + (x + c)` is always add, then addi
+
+The code generator keeps `x + constant` as a register-plus-offset operand and applies the offset last (Operands.c,
+combine): `p += n + 1` gives `add t,n,p; addi p,t,1` whatever the grouping, and so does `p += (m = n + 1)`. Retail's
+`addi t,n,1; add p,p,t` therefore means n + 1 was a variable of its own when code was generated. The optimizer
+forwards `v = expr` into its use when v has exactly one use in the block and none in another block reached by the
+same assignment (IroPropagate.c), so a plain one-use temporary never survives; motasglist_b.c fn_1_4247C is open on
+exactly this.
+
+### lg.c was built by a compiler we do not have, and a model of it exists
+
+All six devices of src/dol/lg/lg.c reproduce one thing: the compiler treated small-data globals and float literals
+like memory behind a pointer (a literal is reloaded inside a loop, a small-data global is reloaded after a store, and
+the scheduler orders such loads like loads through a pointer). No shipped build does this: 1.3.2, 2.0, 2.5, 2.6 and
+2.7 each leave ten of the file's 37 functions different. GC/2.0p1, which builds the file here, is a binary patch of
+2.0 made for the decompilation of another game whose retail code shows the same behaviour; it has part of it, and the
+devices supply the rest. The CC0 decompilation of MWCC carries a fuller source-level model of that compiler ("2.0p2").
+Built natively for diagnosis, the model gives retail's instructions in all 37 functions and retail's literal pool
+from source without any device (plain member, plain state words, 4096.0f and 1024.0f as literals, the sine in a
+temporary of its own). Whether to build lg.c with that model is the owner's decision; until then the devices stay
+marked. The three other units on GC/2.0p1 (MWTrace.c, e_acos.c, MWCriticalSection_gc.c) match under the plain 2.0
+model too.
