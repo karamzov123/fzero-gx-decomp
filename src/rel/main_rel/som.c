@@ -133,8 +133,10 @@ u32 *fn_1_1304C(SomSource *source, void *image) {
     return &size;
 }
 
-#include "rel/main_rel/live_camera.h"
+#include "game/main_rel/som_request.h"
 
+extern u32 lbl_1_bss_3B28;
+extern u32 lbl_1_bss_3B2C;
 extern u8 lbl_1_bss_1810[8984];
 extern void fn_8000659C(void);
 
@@ -240,10 +242,9 @@ void fn_1_1383C(void) {
 }
 
 /* MWCC emits .bss objects defined after code in reverse definition order. */
-#include "rel/main_rel/live_camera.h"
 u8 lbl_1_bss_3BC0[0x20] __attribute__((aligned(32)));
 u32 lbl_1_bss_3BBC __attribute__((aligned(4)));
-volatile Obj_1_bss_3B30 lbl_1_bss_3B30 __attribute__((aligned(16))); /* fzgx-allow: S2 see its declaration */
+volatile SomFileRequest lbl_1_bss_3B30 __attribute__((aligned(16))); /* fzgx-allow: S2 see game/main_rel/som_request.h */
 u32 lbl_1_bss_3B2C;
 u32 lbl_1_bss_3B28;
 u8 lbl_1_bss_1810[8984] __attribute__((aligned(16)));
