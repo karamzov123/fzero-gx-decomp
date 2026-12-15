@@ -213,7 +213,14 @@ static inline void WriteBPReg(u32 value) {
  * does not split into separate lifetimes. GXSetChanAmbColor has the same chain from plain C because a switch joins
  * its `reg`; nothing joins here. Tried: about 1,150 spellings (best 17 rows), every compiler from 1.0 to 3.0a5.2, and
  * the pragma over the whole file (fn_800720B0 then breaks). F-Zero AX (GFZJ8P Rev C, main.dol, 801fd02c) has the same
- * chain and the same order of stores as the source below; it does not show the cause. */
+ * chain and the same order of stores as the source below; it does not show the cause.
+ * Measured later: PAL (GFZP01) and Japan (GFZJ01) retail have the same chain (PAL keeps reg in r31 across its two
+ * PPCMfwpar calls), so no region's SDK macro differs and the pragma is needed in all three. The cause is the
+ * optimizer's lifetime splitting: `register u32 reg;` plus an asm statement that names reg (`asm { mr reg, reg }`)
+ * exempts reg and gives 0 rows in all three regions without the pragma. Any asm statement that emits an instruction
+ * also stops the splitting of the whole function, but moves the allocation (47 rows); an empty `asm { }` has no
+ * effect. An asm FIFO store or asm rlwimi inserts give 42-47 rows. No asm that retail could have contained leaves no
+ * instruction, so the pragma stays. */
 #pragma opt_lifetimes off
 void fn_80072014(GXStateColor color) {
     u32 reg;
