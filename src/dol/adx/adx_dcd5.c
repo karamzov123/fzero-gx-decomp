@@ -178,7 +178,11 @@ int ADX_DecodeSte4AsSte(const signed char *input, int num_samples, short *output
 #pragma opt_dead_assignments reset
 
 /* WARNING: compiler-diff device, not original code: keeps the dead arm in ADX_DecodeSte4AsMono's inner loop and the
- * copies of its stack-passed parameters alive until register allocation (see there). */
+ * copies of its stack-passed parameters alive until register allocation (see there). Measured (round 4, one device
+ * removed from this body at a time): without this pragma the function is 313 rows off, whatever else is natural;
+ * with it, and with the dead arm replaced by the plain prediction, 6 rows. The pragma is what keeps the coefficient
+ * copies c0 and c1 in the argument registers r9 and r10; using coefficient0 and coefficient1 directly under it is
+ * 116 rows off. */
 #pragma opt_propagation off
 /* WARNING: compiler-diff device, not original code: coefficient1 is `register` only so that it can be the
  * operand of a dead register write (see the entry block). The honest declaration is `short coefficient1`. */
@@ -230,8 +234,12 @@ int ADX_DecodeSte4AsMono(const signed char *input, int num_samples, short *outpu
      * the state, multiplier and increment loads before the `srawi` of num_samples / 2 and the four delay
      * loads after it, which is retail's colouring: the `add` temporary of the division is r12 (it no longer
      * overlaps older_left), the 0x66666667 high half is r20 and the table's is r21. The coefficient1 write
-     * keeps that parameter's entry copy until register allocation. Without them the function is 10 rows
-     * off, all in the entry block. */
+     * keeps that parameter's entry copy until register allocation. Without them the function is 14 rows
+     * off, all in the entry block (the `add` temporary of the division takes r18 instead of r12, the
+     * `extsh r9` comes earlier and the two `lis` use swapped registers). Measured and ruled
+     * out: all 720 orders of the six entry statements (the five copies and
+     * `num_blocks`), also without the `num_blocks` local, and 1500 random orders
+     * that also place the four delay loads among them: none is below 14 rows. */
     dead_sum = (int)state + multiplier;
     ADX_COMPILER_DIFF_DEAD_WRITE(dead_sum);
     ADX_COMPILER_DIFF_DEAD_WRITE(num_blocks);
@@ -288,7 +296,12 @@ int ADX_DecodeSte4AsMono(const signed char *input, int num_samples, short *outpu
              * live ranges, which gives retail's colour order in the inner loop. Technique (not code) taken
              * from the RE4 decomp's ADX_DecodeSte4AsMono (adonis-singh/re4, src/lib/adx_dcd5.c). The honest
              * form is `previous_left = low_left * gain_left + ((coefficient0 * older_left + coefficient1 *
-             * previous_left) >> 12); CLAMP_SAMPLE(previous_left);`. */
+             * previous_left) >> 12); CLAMP_SAMPLE(previous_left);`. With the honest form (pragma and the other
+             * devices kept) the body is 6 rows off: retail computes `low_left * gain_left` into r27 and the
+             * shifted sum into r20, the honest form reuses r20 and r26. No split of the prediction (nine statement
+             * orders of product, sum and shifted), inlined or late table loads, `PredictSample` for any of the
+             * four predictions (6 to 276 rows, never below 6), a `ClampSample` inline (311) or one
+             * `sum`/`shifted` temporary used by every prediction closes those rows. */
             product = low_left * gain_left;
             sum = c0 * older_left + c1 * previous_left;
             shifted = sum >> 12;
