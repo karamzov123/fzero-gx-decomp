@@ -252,7 +252,6 @@ u8 lbl_8_bss_555;
 extern void fn_1_495A0(f32);
 extern void fn_1_495B0(u32);
 
-#pragma pack(1)
 struct NameEntryLetter {
 u8 unk_0;
 u8 unk_1;
@@ -264,7 +263,6 @@ u16 unk_A;
 u8 unk_C;
 NameEntryRGBA color;
 };
-#pragma pack()
 static inline s32 fn_4_ADF4_sign(s32 x) { return x < 0 ? -1 : x > 0; }
 void fn_8_D630(struct NameEntryLetter *arg0)
 {
