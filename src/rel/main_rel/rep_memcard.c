@@ -437,7 +437,10 @@ void fn_1_155120(void) {
              * them: with `*state->unk_10` here, or with `ch`, 36 lines differ. A second way of naming the object
              * keeps both loads; an accessor function with a pointer of its own, which stood here before, does the
              * same. With the object named directly everywhere 190 lines differ, so the function did have its
-             * pointer. Which second form the original had is not known. */
+             * pointer. Naming the object in the loop test and using `state` in the body (put_rep_text(state, *state->unk_10))
+             * leaves 2 lines (a base register in the second-byte load); passing `ch` there leaves 10. No other function
+             * of this file mixes the object's name with a pointer to it. Which second form the original had is not
+             * known. */
             put_rep_text(state, *lbl_1_bss_8EDF0.unk_10);
             state->unk_1C = state->unk_14 + state->unk_18 * 30;
         }
