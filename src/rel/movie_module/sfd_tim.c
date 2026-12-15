@@ -610,7 +610,12 @@ static inline SfdTimeSourceFn sftim_ReadTimeFn(SfdTimeSourceFn *sources, int ind
 
 /* WARNING: compiler-diff device, not original code: with opt_common_subs on, and without the one-field
  * carrier callback and the expanded SFTIM_GetTime, the library pointer is in r27 and not in r31 (45 words).
- * A plain call of SFTIM_GetTime with neither gives retail's instructions with only the registers different. */
+ * A plain call of SFTIM_GetTime with neither gives retail's instructions with only the registers different:
+ * one rotation of five registers (retail: library r31, handle, value, scale, ready r27..r30; plain: library r27,
+ * the four parameters r28..r31). The pragma with a plain call, and the carrier and the expansion without the
+ * pragma, each leave the same 45 words.
+ * Measured on the plain form, no effect: the pointer declared last, initialised at its declaration, typed as the
+ * whole work area, read through an inline getter, `register`, -O4,p, `-opt nocse`, GC/1.3.2r and GC/2.0. */
 #pragma opt_common_subs off
 void sftim_IsGetFrmTime(SfdHandle *handle, int value, int scale, int *ready, int adjustment) {
     SfdTimerLibraryWork *library;
