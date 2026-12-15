@@ -39,7 +39,6 @@ extern void fn_1_F9CD0(u8, u8);
 extern s32 fn_1_F9CA0(u8, u8);
 extern void fn_1_F8918(u8 *, u8 *);
 extern void fn_1_F85A0(Obj_1_bss_7F0C0 *, u8 *);
-extern u16 lbl_1_data_414[36];
 extern int fn_1_8D5F0(s16 value);
 extern void fn_1_F7CAC(s16);
 extern s32 fn_1_F7BE4(s16);

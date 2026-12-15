@@ -24,21 +24,16 @@ extern void lbl_8006D7B0(s32);
 extern s32 lbl_8006D24C(f32, f32);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s32);
-extern s32 strlen(const char *);
 extern s32 fn_8006FC5C(const char *, const char *, s32);
 extern s32 fn_8006FC1C(const char *, const char *);
 extern u32 fn_1_9D260(void);
-extern s32 fn_1_3F0C8(void);
 extern u8 lbl_1_bss_8E51D;
 extern u8 fn_1_7B074(void);
-extern void fn_8006FDEC(void);
 extern void fn_80071718(u32);
 extern void fn_800711A8(u32);
 extern void fn_1_55A84(void (*callback)(void), void *arg0, s32 arg1, s32 arg2);
 extern void *fn_1_12F118(void);
-extern void *fn_1_36AD0(void);
 extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, void *arg3);
-extern void fn_80008BA8(void *arg0, const void *arg1, int arg2);
 
 extern Obj_1_data_2A7E0_At3C * lbl_801A66CC;
 extern void *fn_1_4630(void *heap, u32 size, char *file, u32 line);
@@ -59,7 +54,6 @@ extern f32 lbl_1_rodata_26F8[22];
 extern const f32 lbl_1_rodata_8658;
 extern const f32 lbl_1_rodata_8BA8;
 extern const f32 lbl_1_rodata_8A4C;
-extern s8 fn_1_A5DC4(void);
 extern const f32 lbl_1_rodata_91BC;
 extern void fn_1_4E724(void *);
 
@@ -747,10 +741,6 @@ struct EntryTable {
 
 
 extern void *fn_1_5448C(fn_1_98E18_Vec *pos);
-extern void fn_8006E294(fn_1_9CCE8_Vec3 *);
-extern void fn_80077F8C(Burner *);
-extern const struct FormatTable lbl_1_rodata_7050;
-extern const struct EntryTable lbl_1_rodata_6E38;
 
 
 
@@ -773,10 +763,6 @@ extern s32 fn_1_54E34(void *arg0, f32 arg1);
 extern void * fn_1_548AC(u32 amount);
 void fn_1_98F28();
 extern void fn_1_5489C(void **arg0, void **arg1);
-extern int sprintf(char *s, const char *format, ...);
-extern s32 fn_1_46DC4(s32 value);
-extern u32 fn_80077A18();
-extern char *strcpy(char *, const char *);
 extern u8 lbl_1_rodata_EB4[124];
 extern void *lbl_801A6410;
 extern void fn_1_9AF80(u32 arg0, u32 arg1, u32 arg2);
@@ -814,8 +800,6 @@ extern const f32 lbl_1_rodata_8BA8;
 extern const f32 lbl_1_rodata_8A4C;
 extern const f32 lbl_1_rodata_91BC;
 extern void fn_1_4E724(void *);
-extern void fn_1_103054(void);
-extern void fn_1_9D2EC(void);
 
 
 

@@ -300,7 +300,6 @@ extern u32 lbl_1_bss_F5C;
 extern void fn_1_8840(void);
 extern s8 fn_1_86634(s32 index);
 extern f32 lbl_8006D6FC(f32 *value, void *target);
-extern s32 fn_1_6514(s32 value);
 
 
 

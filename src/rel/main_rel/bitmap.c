@@ -12,8 +12,6 @@ u8 lbl_1_bss_3E024[52];
 extern char lbl_1_data_1A364[4];
 extern u8 lbl_1_data_19098[0x2F0];
 extern u8 lbl_1_data_19FC4[0x2F0];
-extern f32 lbl_1_rodata_10C0[5];
-extern f32 lbl_1_bss_3E05C;
 
 extern void OSPanic(const void *, ...);
 extern void fn_1_465D0(char *, s32);

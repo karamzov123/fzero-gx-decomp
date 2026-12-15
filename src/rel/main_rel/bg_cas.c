@@ -158,7 +158,6 @@ void fn_1_FA878(void) {
 void fn_1_FA898(void) {
 }
 
-extern u32 __cvt_fp2unsigned(f64);
 extern void fn_1_A714C(f32 *, f32 *, f32 *, f32 *);
 extern void C_MTXLightPerspective(f32 *, f32, f32, f32, f32, f32, f32);
 extern void GXGetScissor(u32 *, u32 *, u32 *, u32 *);

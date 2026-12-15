@@ -257,39 +257,6 @@ void fn_1_D1848(void) {
 
 /* fzgx:begin fn_1_D19B8 */
 
-extern u32 lbl_1_bss_7AC48[5];
-extern void fn_1_C489C(void);
-extern u32 lbl_1_bss_7AC54[4];
-extern u8 lbl_1_bss_7AC90[12];
-extern u32 lbl_1_rodata_5D40[7];
-extern u32 fn_1_5910(void *);
-extern u32 fn_1_3F7E0(void);
-extern void fn_1_49410(void);
-extern void fn_1_494DC(u32);
-extern const f32 lbl_1_rodata_5C3C;
-extern const f32 lbl_1_rodata_5D18;
-extern void fn_1_496FC(f32, f32);
-extern void fn_1_495C8(u32);
-extern void fn_1_49728(u32);
-extern void fn_1_4AE0C(void *, ...);
-extern const f32 lbl_1_rodata_5D5C;
-extern const f32 lbl_1_rodata_5D60;
-extern f32 lbl_1_rodata_26F8[22];
-extern const f32 lbl_1_rodata_5D64;
-extern const f32 lbl_1_rodata_5D68;
-extern void fn_1_51E60(void *);
-extern const f32 lbl_1_rodata_5D6C;
-extern void fn_1_C8DC0(void);
-extern const f32 lbl_1_rodata_5D88;
-extern const f32 lbl_1_rodata_5D8C;
-extern void fn_1_4955C(f32, f32);
-extern const f32 lbl_1_rodata_5CD4;
-extern const f32 lbl_1_rodata_5D90;
-extern void fn_1_4966C(f32, f32);
-extern const f64 lbl_1_rodata_5C00;
-extern const f32 lbl_1_rodata_5CFC;
-extern const f32 lbl_1_rodata_5DC8;
-extern const f32 lbl_1_rodata_5E0C;
 extern u8 fn_1_86624(void);
 
 

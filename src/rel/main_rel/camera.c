@@ -54,10 +54,6 @@ extern void fn_1_A2DF4(s32, u32, s32);
 extern s8 fn_1_86624();
 extern s8 fn_1_86634(s32 index);
 extern f32 fn_1_A6FE8(void);
-extern f32 lbl_1_bss_1040;
-extern f32 lbl_1_bss_1044;
-extern u8 lbl_1_bss_103C[4];
-extern u8 lbl_1_bss_108C[52];
 extern u8 lbl_1_bss_1014;
 extern f32 lbl_8006D6FC(f32 *value, void *target);
 extern s32 fn_1_6514(s32 value);
@@ -819,11 +815,6 @@ extern void fn_1_DE14(LiveCamera *);
 extern void fn_1_E174(void);
 extern void fn_1_F3D0(LiveCamera *);
 s32 fn_1_3FC28(void);
-extern void fn_8006CE1C(f32);
-extern void fn_1_4BB0(void);
-extern void fn_1_4CD8(void);
-extern void fn_8006CDFC(u32 *);
-extern void fn_1_4060(void);
 
 // Camera mode byte, read as the signed mode number.
 static inline s8 camera_mode(Obj_1_bss_F68_Target *camera) {

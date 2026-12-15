@@ -161,10 +161,6 @@ extern void lbl_8006E0B4(f32, f32, f32);
 extern void fn_8006E2B0(Vec3 *, Vec3 *);
 extern void fn_8006E250(void *, void *);
 extern f32 lbl_8006D0E8(f32);
-extern void OSPanic(const char *file, int line, const char *msg, ...);
-extern void lbl_8006DD14(void *, void *);
-extern void fn_1_A7024(f32 fovy, f32 aspect, f32 near, f32 far);
-extern void lbl_8006DCDC(void);
 extern s32 fn_1_E1408(PhysObj *a, PhysObj *b);
 extern void lbl_8006DC34(void *);
 extern void lbl_8006DFC4(void *);
@@ -189,7 +185,6 @@ extern void fn_1_E5A0C(void *base, void *value);
 extern void fn_1_E5A50(void *base, void *value);
 extern void fn_1_E5A94(void *base, void *value);
 extern void fn_1_E5AD8(void *, f32);
-extern void fn_8006F1F0(Vec3 *arg0, Vec3 *arg1, Vec3 *arg2);
 extern s16 fn_1_E5430(s16);
 extern void * fn_1_E54A8(s16, s16);
 extern void fn_1_E1A00(PhysObj *obj, u8 *str);
@@ -219,16 +214,6 @@ extern void lbl_8006DFFC(void *, void *, void *);
 extern void GXLoadTexMtxImm(void *, u32, s32);
 extern f32 fn_1_A6FE8(void);
 extern s32 fn_1_E8938(u32 arg0, u32 arg1);
-extern u32 fn_1_3F8C0(void);
-extern int OSSetCurrentHeap(int heap);
-extern u32 lbl_1_bss_7C94C[67];
-extern void fn_1_EE530(void);
-extern u8 lbl_1_bss_7ECB4[72];
-extern void fn_1_BC29C(void);
-extern void fn_1_B9C0C(void);
-extern void fn_1_1596DC(int index);
-extern void fn_1_484CC(s32 index);
-extern void fn_1_12EF80(s16 value, s16 *row, s16 *column);
 extern void fn_1_9C724(void);
 extern void fn_1_DD890(PhysObj *);
 extern void fn_1_9CC40(void);
@@ -1221,7 +1206,6 @@ s32 fn_1_DEDC4(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *hit
 
 
 /* fzgx-tu: fn_1_DF2A4 */
-extern struct fn_1_DCE60_lbl_1_rodata_6750 lbl_1_rodata_6750;
 
 typedef struct DF2A4Mtx { f32 m[3][4]; } DF2A4Mtx;
 

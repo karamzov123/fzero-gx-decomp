@@ -8,13 +8,8 @@ extern u32 lbl_801A66A0;
 
 
 extern void OSPanic(const char *file, int line, const char *msg, ...);
-extern u32 lbl_801A63C0;
 extern u32 lbl_801A66C8;
-extern void *memset(void *dst, int value, u32 size);
-extern f32 lbl_8006D0B4(f32);
 extern s32 fn_1_58C4(void);
-extern u32 fn_1_584AC(void);
-extern s16 fn_1_58E3C(void *source);
 
 typedef struct {
     u32 unk0;

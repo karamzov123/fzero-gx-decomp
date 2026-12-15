@@ -1,6 +1,5 @@
 #include "types.h"
 #include "ppc_intrinsics.h"
-extern int sprintf(char *, const char *, ...);
 #include "rel/main_rel/globals.h"
 
 volatile u32 lbl_1_data_5180 = 0x10000;  /* fzgx-allow: S2 retail reloads it at every use, with no call or store between the loads */
@@ -8,10 +7,8 @@ volatile u32 lbl_1_data_5184 = 0x8000;  /* fzgx-allow: S2 retail reloads it at e
 char lbl_1_data_5188[] = "som.c";
 
 extern u32 lbl_1_bss_3BBC;
-extern void fn_1_465D0(char *, int);
 
 extern int fn_1_458A0(void *, void *, u32, u32);
-extern void OSPanic(const void *, int, const void *, ...);
 
 typedef void (*SomCallback)(u32);
 
@@ -138,31 +135,9 @@ u32 *fn_1_1304C(SomSource *source, void *image) {
 
 #include "rel/main_rel/live_camera.h"
 
-extern u32 fn_80008E30(u32);
-extern u8 lbl_1_bss_17B4[12];
-extern void strcpy(Obj_1_bss_3B30 *, void *);
 extern u8 lbl_1_bss_1810[8984];
 extern void fn_8000659C(void);
-extern u32 OSIsThreadTerminated(u8 *);
 
-extern void fn_1_6DD0(void *);
-extern u32 *fn_1_1289C(u32 *);
-extern s32 fn_1_4C10(void);
-extern s32 fn_1_40BB4(void);
-extern s32 fn_1_F2F34(void);
-extern u32 fn_1_F45A4(void);
-extern u32 fn_1_F4594(void);
-extern f32 lbl_1_rodata_4E0[5];
-extern f32 lbl_1_bss_1160[403];
-extern void fn_1_5370(s32, s16);
-extern f32 lbl_1_rodata_4F4[19];
-extern const f64 lbl_1_rodata_548[2];
-extern u32 lbl_801A63C0;
-extern void fn_1_8636C(s16, void *);
-extern void fn_1_862A8(s16, void *);
-extern void lbl_8006DC6C(void *);
-extern void lbl_8006E1B0(void *, void *);
-extern s32 lbl_8006D24C(f32, f32);
 
 extern s32 fn_1_45B2C(void *arg0);
 

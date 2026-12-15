@@ -3,7 +3,6 @@
 #include "types.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
-extern void fn_1_F5D94(void *);
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/spline.h"
 
