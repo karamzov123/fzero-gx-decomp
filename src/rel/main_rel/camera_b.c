@@ -390,17 +390,6 @@ void fn_1_8B10(fn_1_8B10_CameraObject *camera, CameraOutput *output) {
 #include "mathutil_mtxA_set_translate.h"
 #include "mathutil_mtxA_point_z.h"
 #include "psvec_set_xyz.h"
-/* begin game/main_rel/car_test_types.h (deltawave784/windows-and-types@cf9407c75) */
-#ifndef GAME_MAIN_REL_CAR_TEST_TYPES_H
-#define GAME_MAIN_REL_CAR_TEST_TYPES_H
-
-// Types (and the externs that name them) of car_test.c, hoisted out of its prologue so that
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-
-
-
-#endif  // GAME_MAIN_REL_CAR_TEST_TYPES_H
 #ifndef GAME_MAIN_REL_CAR_TYPES_H
 #define GAME_MAIN_REL_CAR_TYPES_H
 
@@ -411,7 +400,6 @@ void fn_1_8B10(fn_1_8B10_CameraObject *camera, CameraOutput *output) {
 
 #endif  // GAME_MAIN_REL_CAR_TYPES_H
 
-/* end game/main_rel/car_types.h */
 
 typedef struct Sig_fn_1_8B10_CameraOutput {
     f32 x0;

@@ -4322,10 +4322,6 @@ void fn_1_5962C(Fn_1_5962C_State *self) {
 /* fzgx:end fn_1_5962C */
 
 /* fzgx:begin fn_1_59770 */
-/* begin game/vec3.h (fork-deltawave784/windows-and-types@215f1cd8) */
-
-#define GAME_VEC3_H
-
 void fn_1_59770(fn_1_59770_Effect *effect)
 {
     f32 s;
@@ -5135,17 +5131,6 @@ fn_1_5B7F8_Wave lbl_1_data_1D6C0[14] = {
     {1.03f, 14.0f}
 };
 
-/* begin game/main_rel/car_test_types.h (fork-deltawave784/windows-and-types@842a08a9) */
-
-#define GAME_MAIN_REL_CAR_TEST_TYPES_H
-
-// Types (and the externs that name them) of car_test.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-#define GAME_MAIN_REL_CAR_TYPES_H
-
-/* end game/main_rel/car_types.h */
 
 /* lbl_1_data_1D6C0 is a table of (y, z) offsets, 8 bytes per point. */
 
@@ -5329,17 +5314,6 @@ f32 lbl_1_data_1D730[15][2] = {
     {8.8f, 12.0f}
 };
 
-/* begin game/main_rel/car_test_types.h (fork-deltawave784/windows-and-types@842a08a9) */
-
-#define GAME_MAIN_REL_CAR_TEST_TYPES_H
-
-// Types (and the externs that name them) of car_test.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-#define GAME_MAIN_REL_CAR_TYPES_H
-
-/* end game/main_rel/car_types.h */
 
 
 static inline void fn5C058TransformVector(Fn183D28Vec3 *out, Fn183D28Vec3 *in) {
@@ -5519,18 +5493,6 @@ void fn_1_5C83C(struct Fn1_5C83CObject *self) {
 /* fzgx:end fn_1_5C83C */
 
 /* fzgx:begin fn_1_5CA00 */
-/* begin game/main_rel/car_test_types.h (fork-deltawave784/windows-and-types@215f1cd8) */
-
-#define GAME_MAIN_REL_CAR_TEST_TYPES_H
-
-// Types (and the externs that name them) of car_test.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-#define GAME_MAIN_REL_CAR_TYPES_H
-
-#define GAME_VEC3_H
-
 #define FIELD(off) (*(f32 *)((u8 *)arg0 + (off)))
 
 static inline void load_car_matrix(struct fn_1_5CA00_Arg0 *car) {
@@ -6090,18 +6052,6 @@ void fn_1_5E3C4(struct fn_1_5E3C4_Arg0 *arg0) {
 /* fzgx:end fn_1_5E3C4 */
 
 /* fzgx:begin fn_1_5E4D8 */
-/* begin game/main_rel/car_test_types.h (deltawave784/windows-and-types@cf9407c75) */
-
-#define GAME_MAIN_REL_CAR_TEST_TYPES_H
-
-// Types (and the externs that name them) of car_test.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-#define GAME_MAIN_REL_CAR_TYPES_H
-
-#define GAME_VEC3_H
-
 #define S(o) (*(s16 *)((u8 *)arg0+(o)))
 
 #define H(o) (*(u16 *)((u8 *)arg0+(o)))
@@ -6225,7 +6175,6 @@ static BackgroundCurveKey lbl_1_data_1D7D0[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2
 static BackgroundCurveKey lbl_1_data_1D7F8[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
 #define GAME_MAIN_REL_CAMERA_TYPES_H
 
-/* end game/main_rel/camera_types.h */
 
 
 static inline f32 Fn5EB98Length(const f32 *v) { return lbl_8006D0B4(effect_len_sq((Vec3 *)v)); }
@@ -6721,7 +6670,6 @@ void fn_1_601B4(EffectState *effect) {
 
 #define GAME_VEC3_H
 
-/* end game/main_rel/camera_types.h */
 
 /* view of lbl_1_data_1C698 (the TU's .data block) */
 
@@ -7495,10 +7443,6 @@ int fn_1_61E60(Fn1_61E60Object *object) {
 
 /* fzgx:begin fn_1_61EF4 */
 
-/* begin game/main_rel/car_test_types.h (deltawave784/fzgx@13b0aeca (CC0)) */
-
-#define GAME_MAIN_REL_CAR_TEST_TYPES_H
-
 int fn_1_61EF4(Obj_61EF4 *self) {
     f32 b[13];
     f32 a[3];
@@ -8029,11 +7973,6 @@ void fn_1_63518(Effect_63518_63518 *effect) {
 
 /* fzgx:begin fn_1_635BC */
 
-/* begin game/main_rel/car_test_types.h (deltawave784/fzgx, CC0) */
-
-#define GAME_MAIN_REL_CAR_TEST_TYPES_H
-
-
 /* Translation column of the current matrix in the locked cache. */
 
 void fn_1_635BC(Fn1635BCEffect *e) {
@@ -8120,10 +8059,6 @@ void fn_1_63858(struct fn_1_63858_Object *object) {
 /* fzgx:end fn_1_63858 */
 
 /* fzgx:begin fn_1_638E8 */
-/* begin game/main_rel/car_test_types.h (fork-deltawave784/windows-and-types@f88123fa) */
-
-#define GAME_MAIN_REL_CAR_TEST_TYPES_H
-
 void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
     u32 v33;
     s16 v2;
@@ -9116,19 +9051,6 @@ void fn_1_65E88(void) {
 /* fzgx:end fn_1_65E88 */
 
 /* fzgx:begin fn_1_65E8C */
-/* begin game/main_rel/car_test_types.h (fork-deltawave784/windows-and-types@4b722344) */
-
-#define GAME_MAIN_REL_CAR_TEST_TYPES_H
-
-// Types (and the externs that name them) of car_test.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-#define GAME_MAIN_REL_CAR_TYPES_H
-
-#define GAME_VEC3_H
-
-
 void fn_1_65E8C(Effect65E8C *eff) {
     s32 moving;
     s32 t;
@@ -9242,17 +9164,6 @@ void fn_1_662D4(void) {
 /* fzgx:end fn_1_662D4 */
 
 /* fzgx:begin fn_1_662D8 */
-/* begin game/main_rel/car_test_types.h (fork-deltawave784/windows-and-types@842a08a9) */
-
-#define GAME_MAIN_REL_CAR_TEST_TYPES_H
-
-// Types (and the externs that name them) of car_test.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-#define GAME_MAIN_REL_CAR_TYPES_H
-
-/* end game/main_rel/car_types.h */
 
 static inline s32 effect_rand2(void) {
     lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 13259;

@@ -659,20 +659,9 @@ void fn_1_D8388(void *obj) {
 #include "rel/main_rel/bg_lig.h"
 #include "rel/main_rel/bg_lig.h"
 
-/* begin game/main_rel/bg_lig_types.h (deltawave784/fzgx, CC0) */
-#ifndef GAME_MAIN_REL_BG_LIG_TYPES_H
-#define GAME_MAIN_REL_BG_LIG_TYPES_H
-
-// Types (and the externs that name them) of bg_lig.c, hoisted out of its prologue so that
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-
-
 extern void fn_1_1030D4(fn_1_D8D58_LigEntry *entry, void *arg);
 
-#endif  // GAME_MAIN_REL_BG_LIG_TYPES_H
 
-/* end game/main_rel/bg_lig_types.h */
 
 typedef Vec3 LigVec;
 

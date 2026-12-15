@@ -14370,10 +14370,6 @@ void fn_1_BE978(s32 x, s32 y, s32 width, s32 height, GXColor *color) {
 }
 #undef lbl_1_rodata_26F8
 
-/* begin game/main_rel/memcard_types.h (deltawave784/fzgx, CC0) */
-
-#define GAME_MAIN_REL_MEMCARD_TYPES_H
-
 /* MWCC may commute a constant to the left of a product; routing the product
  * through a helper keeps retail's operand order. */
 
@@ -15576,14 +15572,6 @@ void fn_1_C2454(void) {
 /* VIEWS */
 /* VIEWS */
 #define lbl_1_rodata_26F8 (*(struct fn_1_C24A4_Copy88 *)&lbl_1_rodata_26F8)
-/* begin rel/main_rel/driver.h (fork-deltawave784/windows-and-types@b1e6f2df) */
-
-#define REL_MAIN_REL_DRIVER_H
-
-/* begin rel/main_rel/globals.h (fork-deltawave784/windows-and-types@b1e6f2df) */
-
-#define REL_MAIN_REL_GLOBALS_H
-
 #define PCB (*(void (**)(void *, void *))((u8 *)&packet + 0x50))
 
 #define PF(off) (*(f32 *)((u8 *)&packet + (off)))

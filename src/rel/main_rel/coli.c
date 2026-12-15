@@ -4135,10 +4135,6 @@ s32 fn_1_14F18(Vec3 *pos, void *arg1, Vec3 *dir, f32 *outT,
 /* fzgx:end fn_1_14F18 */
 
 /* fzgx:begin fn_1_15248 */
-/* begin game/main_rel/car_test_types.h (fork-deltawave784/windows-and-types@b1e6f2df) */
-
-#define GAME_MAIN_REL_CAR_TEST_TYPES_H
-
 s32 fn_1_15248(Vec3 *pos, Vec3 *arg1, fn_1_15248_Poly *poly, s32 n, f32 radius)
 {
     Vec3 local[4];
@@ -4832,7 +4828,6 @@ s32 fn_1_163BC(Vec3 *arg0, Vec3 *arg1, s32 mask, s32 arg3) {
 /* fzgx:begin fn_1_16BA0 */
 #define GAME_VEC3_H
 
-/* end game/vec3.h */
 
 s32 fn_1_16BA0(Vec3 *pos, f32 *ratio, s32 idx, s32 *sub, s32 strict) {
     f32 thr;
@@ -6040,10 +6035,6 @@ void fn_1_1902C(StcoliNode *node, StcoliVec *vec, void *arg3, f32 value) {
 /* fzgx:end fn_1_1902C */
 
 /* fzgx:begin fn_1_192E8 */
-
-/* begin game/main_rel/car_test_types.h (fork-deltawave784/windows-and-types@215f1cd8) */
-
-#define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
 #define fabsf(x) __fabsf(x)
 

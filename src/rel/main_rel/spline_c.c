@@ -49,22 +49,13 @@ extern u16 lbl_1_data_414[36];
 #include "rel/main_rel/light.h"
 #include "psvec.h"
 
-/* begin game/main_rel/light_types.h (deltawave784/fzgx, CC0) */
-#ifndef GAME_MAIN_REL_LIGHT_TYPES_H
-#define GAME_MAIN_REL_LIGHT_TYPES_H
-
-// Types (and the externs that name them) of light.c, hoisted out of its prologue so that
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
 typedef struct {
     u32 unk_0;
     u32 unk_4;
     u32 unk_8;
 } Triple_80074D28;
 
-#endif  // GAME_MAIN_REL_LIGHT_TYPES_H
 
-/* end game/main_rel/light_types.h */
 
 typedef struct {
     u8 r, g, b, a;

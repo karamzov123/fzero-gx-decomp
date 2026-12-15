@@ -691,14 +691,6 @@ void fn_1_988DC(BurnerObj *obj) {
     }
 }
 
-/* begin game/main_rel/burner_types.h (deltawave784/fzgx, CC0) */
-#ifndef GAME_MAIN_REL_BURNER_TYPES_H
-#define GAME_MAIN_REL_BURNER_TYPES_H
-
-// Types (and the externs that name them) of burner.c, hoisted out of its prologue so that
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-
 typedef struct Node_98E18 {
     struct Node_98E18 *prev;
     struct Node_98E18 *next;
@@ -775,9 +767,7 @@ extern void fn_80077F8C(Burner *);
 extern const struct FormatTable lbl_1_rodata_7050;
 extern const struct EntryTable lbl_1_rodata_6E38;
 
-#endif  // GAME_MAIN_REL_BURNER_TYPES_H
 
-/* end game/main_rel/burner_types.h */
 
 extern s16 camera_get_mode(void);
 extern u32 fn_1_58C4(void);

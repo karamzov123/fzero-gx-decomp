@@ -9095,15 +9095,6 @@ void fn_1_9724C(void *rob) {
 /* fzgx:begin fn_1_97288 */
 #define GAME_MAIN_REL_MOTASGLIST_TYPES_H
 
-/* begin game/main_rel/shared_types.h (fork-deltawave784/windows-and-types@215f1cd8) */
-
-#define GAME_MAIN_REL_SHARED_TYPES_H
-
-// Types that two or more main_rel TU type headers defined identically; one definition here so
-
-// the TU headers can be included together. Hand-owned (librarian).
-
-/* end game/main_rel/motasglist_types.h */
 
 
 void fn_1_97288(struct fn_1_97288_Arg0 *arg0) {

@@ -3578,8 +3578,6 @@ void fn_14_82E4(s16 arg0, s16 arg1, s16 arg2) {
 /* fzgx:end fn_14_82E4 */
 
 /* fzgx:begin fn_14_8600 */
-/* begin game/main_rel/adxt_stop_types.h (deltawave784/windows-and-types@cf9407c75) */
-
 static inline u8 fn_14_8600_AddGroup(s16 index, u16 type, s32 kind) {
     PPReward *p;
     u8 count = 0;

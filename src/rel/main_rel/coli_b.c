@@ -4894,10 +4894,6 @@ void fn_1_236CC(Body *b) {
 /* fzgx:end fn_1_236CC */
 
 /* fzgx:begin fn_1_239C4 */
-/* begin game/vec3.h (deltawave784/windows-and-types@cf9407c75) */
-
-#define GAME_VEC3_H
-
 #define F(p,o) (*(f32 *)((u8 *)(p)+(o)))
 
 #define U(p,o) (*(u32 *)((u8 *)(p)+(o)))
@@ -5517,18 +5513,6 @@ f32 fn_1_253A4(ColObj *p) {
 /* fzgx:end fn_1_253A4 */
 
 /* fzgx:begin fn_1_25480 */
-/* begin game/main_rel/stcoli_types.h (deltawave784/fzgx, CC0) */
-
-#define GAME_MAIN_REL_STCOLI_TYPES_H
-
-// Types (and the externs that name them) of stcoli.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-/* begin game/vec3.h (deltawave784/fzgx, CC0) */
-
-#define GAME_VEC3_H
-
 void fn_1_25480(Fn_1_25480_Obj *p, void *vel, f32 rate)
 {
     Vec3 push;
@@ -6411,18 +6395,6 @@ f32 fn_1_26F34(u32 arg0, f32 arg1, f32 arg2, f32 arg3) {
 /* fzgx:end fn_1_26F34 */
 
 /* fzgx:begin fn_1_278B8 */
-/* begin game/main_rel/camera_types.h (deltawave784/fzgx, CC0) */
-
-#define GAME_MAIN_REL_CAMERA_TYPES_H
-
-// Types (and the externs that name them) of camera.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-/* begin game/vec3.h (deltawave784/fzgx, CC0) */
-
-#define GAME_VEC3_H
-
 f32 fn_1_278B8(u8 *arg0, HoverCorner *arg1, f32 arg2) {
     f64 tmp_call4;
     s32 v0;
@@ -6650,10 +6622,6 @@ s32 fn_1_27E34(Object *arg0)
 /* fzgx:end fn_1_27E34 */
 
 /* fzgx:begin fn_1_28184 */
-/* begin game/vec3.h (deltawave784/fzgx@7d73e43f (CC0)) */
-
-#define GAME_VEC3_H
-
 /* The TU's shared literal pool, addressed through one base register. */
 
 void fn_1_28184(Racer28184 *r) {
@@ -6895,18 +6863,6 @@ void fn_1_287E8(Fn_1_287E8 *self) {
 /* fzgx:end fn_1_287E8 */
 
 /* fzgx:begin fn_1_289B4 */
-/* begin game/main_rel/stcoli_types.h (deltawave784/fzgx, CC0) */
-
-#define GAME_MAIN_REL_STCOLI_TYPES_H
-
-// Types (and the externs that name them) of stcoli.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-/* begin game/vec3.h (deltawave784/fzgx, CC0) */
-
-#define GAME_VEC3_H
-
 void fn_1_289B4(Body *p, u32 *out, void *arg2) {
     s32 i;
     s32 pending;

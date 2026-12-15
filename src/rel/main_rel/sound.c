@@ -4295,21 +4295,6 @@ void fn_1_A54FC(void) {
 void fn_1_A5590(void) {
 }
 
-/* begin game/main_rel/car_test_types.h (deltawave784/fzgx@13b0aeca (CC0)) */
-#ifndef GAME_MAIN_REL_CAR_TEST_TYPES_H
-#define GAME_MAIN_REL_CAR_TEST_TYPES_H
-
-// Types (and the externs that name them) of car_test.c, hoisted out of its prologue so that
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-
-
-
-
-
-
-
-
 typedef struct {
     u32 flags;
     u8 pad_4[0x5];
@@ -4320,9 +4305,7 @@ typedef struct {
 
 
 
-#endif  // GAME_MAIN_REL_CAR_TEST_TYPES_H
 
-/* end game/main_rel/car_test_types.h */
 
 
 

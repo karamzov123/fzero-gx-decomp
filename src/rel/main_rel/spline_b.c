@@ -161,7 +161,6 @@ extern void fn_8006E294(fn_1_9CCE8_Vec3 *);
 
 #endif  // GAME_MAIN_REL_BURNER_TYPES_H
 
-/* end game/main_rel/burner_types.h */
 #include "game/vec3.h"
 
 extern u32 lbl_801A63C0;
@@ -317,15 +316,6 @@ typedef struct CameraStateLocal {
 
 #endif  // GAME_MAIN_REL_CAMERA_TYPES_H
 
-/* end game/main_rel/camera_types.h */
-/* begin game/main_rel/car_test_types.h (fork-deltawave784/windows-and-types@f88123fa) */
-#ifndef GAME_MAIN_REL_CAR_TEST_TYPES_H
-#define GAME_MAIN_REL_CAR_TEST_TYPES_H
-
-// Types (and the externs that name them) of car_test.c, hoisted out of its prologue so that
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-
 typedef struct {
     f32 x;
     f32 y;
@@ -334,9 +324,7 @@ typedef struct {
 
 extern void lbl_8006E1B0(Fn183D28Vec3 *, Fn183D28Vec3 *);
 
-#endif  // GAME_MAIN_REL_CAR_TEST_TYPES_H
 
-/* end game/main_rel/car_test_types.h */
 
 typedef struct F65Vec { f32 x, y, z; } F65Vec;
 

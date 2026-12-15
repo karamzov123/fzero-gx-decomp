@@ -9,15 +9,23 @@ for every newly measured blocker.
 
 ## Data ownership (R2): data units
 
-| Module | Unit | Blocker |
-|---|---|---|
-| main | `dol/data/lbl_80095EC0.c` | the boot picture: a disc asset, extracted at split time, never committed |
-| main | `dol/data/lbl_8012D9B8.c` | 18,600 bytes of AHX tables after `ahx_synthobj.c`'s data, interleaving objects `ahx_bits.c`, `ahx_decode.c` and `ahx_synthobj.c` read: a data-only TU whose name is unknown |
-| main | `dol/data/lbl_801A6D30.c` | `.sbss`, read by `avframe.c`/`avsystem.c` but placed between `gxutil.c` and `gxcache.c`, neither of which uses it |
-| movie_module | `rel/movie_module/data/lbl_12_rodata_2E10.c` | CFT banner and float pool shared by `cftyp422_ppc.c` and `fn_12_3D624.c`; the paired-single units `fn_12_3CB74`/`fn_12_3D144` sit between them in `.text`, so one object needs those two as C |
-| main_rel | see `fzgx scope --list` | `rel_define` (direct neighbours, `slot` placement for `.bss`) applied where it passes (TU_COLLAPSE 2026-12-13); `.rodata` runs are literal pools whose order it cannot reproduce, `.data` runs need typed definitions matching the TU headers, Japan has a 0x14 gap before `lbl_1_bss_7AC20` that prevents folding the two memory-card objects into `memcard.c`. The other remaining `.bss` runs fail on layout or need their neighbour TU collapsed first |
+All 7 remaining data units are hand-owned, typed data-only TUs (zero generated `src/**/data/` or `include/**/data/` files remain):
 
-`main`'s fourth data unit, `dol/locale.c`, is a real TU whose functions are all data.
+| Module | Unit | Notes |
+|---|---|---|
+| main | `src/dol/ahx/ahx_table.c` | Typed AHX synthesis tables (`AhxSynthFn[16]`, `f32[544]`) shared across `ahx_bits.c`, `ahx_decode.c`, `ahx_synthobj.c` |
+| main | `src/dol/locale.c` | Real data-only TU |
+| main | `src/dol/sasnd/sasnd_table.c` | Typed sound driver tables |
+| main_rel | `src/rel/main_rel/bitmap_asset_table.c` | Typed bitmap asset table |
+| main_rel | `src/rel/main_rel/bitmap_index_table.c` | Typed bitmap index table |
+| main_rel | `src/rel/main_rel/custom_parts_table.c` | Typed custom parts table |
+| main_rel | `src/rel/main_rel/machine_table.c` | Typed `MachineParameterRecord` table |
+
+## Open R5–R7 items
+
+- **R5 (`unk_views`: 1):** `src/rel/main_rel/memcard.c:10237` (`fn_1_B40C0`); removing the cast shrinks `fn_1_B40C0` by 8 bytes due to MWCC CSE.
+- **R6 (`devices`: 101, `pragma_setters`: 20 — 3 SDK + 17 non-SDK):** all 17 non-SDK pragmas audited on shipped MWCC compilers (6 CRI ADX, 2 CRI Sofdec, 3 DOL AV/THP, 6 `main_rel`); remaining devices are lost-code stand-ins (`docs/LOST_CODE.md`), CRI ADX compiler-diff workarounds, and documented scheduling/regalloc sites.
+- **R7 (naming & interfaces):** 5,527 of 7,384 functions still `fn_` named; pasted `/* begin ... */` header blocks in `src/` are now at 0.
 
 ## Tools for this work
 

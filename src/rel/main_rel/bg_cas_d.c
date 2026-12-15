@@ -709,13 +709,6 @@ void fn_1_FF038(void *owner_raw) {
     }
 }
 
-/* begin game/main_rel/bg_cas_types.h (deltawave784/fzgx, CC0) */
-#ifndef GAME_MAIN_REL_BG_CAS_TYPES_H
-#define GAME_MAIN_REL_BG_CAS_TYPES_H
-
-// Types (and the externs that name them) of bg_cas.c, hoisted out of its prologue so that
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
 typedef struct {
     f32 x, y, z;
 } fn_1_FF6B8_CasVec;
@@ -742,9 +735,7 @@ typedef struct {
     CasParticle particles[20]; /* 0x3C */
 } CasEmitter;
 
-#endif  // GAME_MAIN_REL_BG_CAS_TYPES_H
 
-/* end game/main_rel/bg_cas_types.h */
 
 struct fn_1_FD3A8_lbl_1_rodata_7600 {
     u8 pad_0[0xC];
@@ -1078,20 +1069,12 @@ void fn_1_FFC60(void *arg0) {
 #ifndef GAME_MAIN_REL_CAMERA_TYPES_H
 #define GAME_MAIN_REL_CAMERA_TYPES_H
 
-/* begin game/vec3.h (fork-deltawave784/windows-and-types@215f1cd8) */
-#ifndef GAME_VEC3_H
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-// live_camera each carried an identical private copy); Vec3f likewise (car, screen_effect,
 // stcoli). Hand-owned (librarian).
 
 #endif  // GAME_VEC3_H
 
 
-#endif  // GAME_MAIN_REL_CAMERA_TYPES_H
 
-/* end game/main_rel/camera_types.h */
 
 struct fn_1_FFE7C_lbl_1_rodata_76A8 {
     f32 unk_0;
@@ -1303,22 +1286,12 @@ active:
 
 #endif  // GAME_MAIN_REL_CAMERA_TYPES_H
 
-/* end game/main_rel/camera_types.h */
-/* begin game/main_rel/car_test_types.h (fork-deltawave784/windows-and-types@f88123fa) */
-#ifndef GAME_MAIN_REL_CAR_TEST_TYPES_H
-#define GAME_MAIN_REL_CAR_TEST_TYPES_H
-
-// Types (and the externs that name them) of car_test.c, hoisted out of its prologue so that
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
 typedef struct {
     f32 x;
     f32 y;
     f32 z;
 } Fn183D28Vec3;
-#endif  // GAME_MAIN_REL_CAR_TEST_TYPES_H
 
-/* end game/main_rel/car_test_types.h */
 
 typedef struct F65Vec { f32 x, y, z; } F65Vec;
 
