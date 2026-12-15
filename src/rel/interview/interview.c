@@ -96370,10 +96370,11 @@ static inline f32 fn_17_802C_Clamp(f32 v, f32 lo, f32 hi) {
 
 /* Fraction of a fade that is still to run: `frames` is the length of the fade, `start` the time it begins at, and the
  * result is (start + frames - now) / frames. Six fades of fn_17_802C use it (1.0f - ratio fades in, ratio fades out).
- * REVIEW NOTE (inferred): GFZP01 only. As an inline function the int-to-float conversion of every use shares one stack
+ * WARNING: compiler-diff device, not original code: the inline exists only at GFZP01. As an inline function the int-to-float conversion of every use shares one stack
  * slot, which is what GFZP01's frame has (written as bare casts its frame is 0x10 bytes larger); GFZE01 and GFZJ01 give
  * every conversion its own slot, so there it stays a macro (the inline there differs by 106 rows). The helper is not
- * confirmed by any other function: no second caller. Measured: fn_17_802C equal to the previous body at all three regions. */
+ * confirmed by any other function: no second caller, and nothing shows the original differed between regions here.
+ * Measured: fn_17_802C equal to the previous body at all three regions. */
 #if VERSION == VERSION_PAL
 static inline f32 iv_ratio(s32 start, s32 frames) {
     return (f32)(start + frames - lbl_17_bss_20) / frames;
