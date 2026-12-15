@@ -32,7 +32,8 @@ int ADX_DecodeSte4AsMono(const signed char *input, int num_samples, short *outpu
                 short random_multiplier, short random_increment);
 
 /* WARNING: compiler-diff device, not original code: keeps the dead address compares at the end of
- * ADX_DecodeSte4 alive until register allocation (see there). The body is exact with the pragma on; whether it has other dead assignments that the pragma also keeps was not checked. */
+ * ADX_DecodeSte4 alive until register allocation (see there). The body is exact with the pragma on; whether it has
+ * other dead assignments that the pragma also keeps was not checked. */
 #pragma opt_dead_assignments off
 int ADX_DecodeSte4(const signed char *input, int num_samples, short *output_l, short delay_l[2],
                 short *output_r, short delay_r[2], short coefficient0, short coefficient1,
@@ -61,8 +62,10 @@ int ADX_DecodeSte4(const signed char *input, int num_samples, short *output_l, s
      * addresses, kept by `#pragma opt_dead_assignments off` and deleted after register allocation, so
      * nothing of them reaches the object code. A compare of a parameter's address makes MWCC count that
      * stack slot as escaped (worst-case alias), so the final scheduler orders the parameter loads after
-     * the prologue's `stw r31`, as retail does. CRI built ADX with a compiler build we do not have,
-     * whose loads carry that dependence without help. */
+     * the prologue's `stw r31`, as retail does. Natural form (parameters passed on, plain if/else or
+     * returns, MK Deception's early return): 6 lines off. No shipped compiler or flag set changes it (GC/1.0 to 2.7
+     * and 1.3.2r, and the settings the CC0/MIT decomps use for their CRI ADX files: Shadow, Heroes, SA2B, MK
+     * Deception; measured 2026-12-14). Cause unknown. */
     escaped = (int)&random_state == result;
     escaped = (int)&random_multiplier == result;
     escaped = (int)&random_increment == result;
@@ -156,8 +159,13 @@ int ADX_DecodeSte4AsSte(const signed char *input, int num_samples, short *output
     /* WARNING: compiler-diff device, not original code: dead compares of the three stack-parameter
      * addresses, kept by `#pragma opt_dead_assignments off` and deleted after register allocation, so nothing
      * of them reaches the object code. They make MWCC treat the parameter slots as escaped, so the final
-     * scheduler orders the three parameter loads after the prologue's stmw, as retail does. CRI built ADX
-     * with a compiler build we do not have. */
+     * scheduler orders the three parameter loads after the prologue's stmw, as retail does. Without the
+     * device the function is 227 lines off, because the colouring of the whole function changes: retail
+     * leaves every parameter in a caller-saved register (r3-r10 in place, `extsh r10,r10`, and the three stack
+     * values in r12, r11, r0) and puts the loop temporaries in r20-r26, so it saves r19..r31; the natural
+     * body copies the coefficients to callee-saved registers (`extsh r30,r9`) and needs r18 too. Using
+     * coefficient0/1 directly, declaration orders of the copies, `register`, and the compilers and flags
+     * of the notes above do not change this. Cause unknown. */
     escaped = (int)&random_state == num_samples;
     escaped = (int)&random_multiplier == num_samples;
     escaped = (int)&random_increment == num_samples;
@@ -319,7 +327,8 @@ int ADX_DecodeSte4AsMono(const signed char *input, int num_samples, short *outpu
 #pragma opt_propagation reset
 
 /* WARNING: compiler-diff device, not original code: keeps the dead address compare at the end of
- * ADX_DecodeMono4 alive until register allocation (see there). The body is exact with the pragma on; whether it has other dead assignments that the pragma also keeps was not checked. */
+ * ADX_DecodeMono4 alive until register allocation (see there). The body is exact with the pragma on; whether it
+ * has other dead assignments that the pragma also keeps was not checked. */
 #pragma opt_dead_assignments off
 int ADX_DecodeMono4(const signed char *input, int num_blocks, short *output, short delay[2],
                 short coefficient0, short coefficient1, short *random_state,

@@ -3,8 +3,9 @@
 
 /* WARNING: compiler-diff device, not original code.
  *
- * CRI built the ADX decoders with a compiler build we do not have. Its entry-block instruction order and
- * register colouring are reproduced here by dead register writes: `mr r6, value` emits nothing, because r6
+ * The entry-block instruction order and register colouring of the ADX decoders are not reproduced by any
+ * shipped compiler or flag set we measured (cause unknown). They are reproduced here by dead register
+ * writes: `mr r6, value` emits nothing, because r6
  * (the fourth argument register) is copied into its own register object when the function is entered, so a
  * later write to r6 is dead and MWCC deletes it before register colouring. Until then the write exists,
  * and it has two effects that survive it:
