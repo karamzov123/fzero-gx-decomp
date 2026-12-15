@@ -378,8 +378,17 @@ static inline f32 mot_vec_sq_len(const MotVec3 *v) {
     return mathutil_sum_of_sq_3(x, y, z);
 }
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off (23 rows of fn_1_4247C
- * without it). With the stream read through p++, 3 rows are left: retail adds (p + length) + 1 in that order. */
+/* WARNING: compiler-diff device, not original code: opt_propagation off (about 25 instructions of fn_1_4247C
+ * differ without it). What the pragma stands for, measured with GC/1.3.2:
+ * - The cursor advances at the top of the loop. MWCC folds `p += constant` into the reads that follow it (here
+ *   into one `p += 48`) unless the value of the advance is itself used. With `quat = p += 4; quat2 = p += 0x10;`
+ *   and no pragma, only the last three instructions of the loop still differ.
+ * - The end of the loop. Retail adds 1 to the padded length in a register of its own and then adds that to p
+ *   (addi, add). Inside one expression the code generator keeps `x + 1` as register plus offset and adds the 1
+ *   last (add, addi), whatever the grouping in the source. So the original had the sum in a variable of its own
+ *   that the optimizer did not forward into `p += ...`; a local with one use is always forwarded, and no form
+ *   that stops this without the pragma was found. The 3 and the 1 are also not folded into 4, so they were not
+ *   in one expression. */
 #pragma opt_propagation off
 static inline void fn_1_4247C_set(MotVec3 *v) {
     v->x = 1.0f;
