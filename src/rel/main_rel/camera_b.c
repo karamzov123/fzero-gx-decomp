@@ -1338,30 +1338,6 @@ extern s32 fn_80008E30(u32);
 #endif
 
 
-typedef struct {
-u32 unk_0;
-f32 unk_4;
-u32 unk_8;
-u32 unk_C;
-u32 unk_10;
-u32 unk_14;
-u32 unk_18;
-u32 unk_1C;
-u32 unk_20;
-u32 unk_24;
-u32 unk_28;
-u32 unk_2C;
-u32 unk_30;
-u32 unk_34;
-u32 unk_38;
-u32 unk_3C;
-u32 unk_40;
-u32 unk_44;
-u32 unk_48;
-u32 unk_4C;
-s16 unk_50;
-u8 pad_52[0x152];
-} Obj_1_data_3A2C_fn_1_AEB8;
 
 
 typedef struct {

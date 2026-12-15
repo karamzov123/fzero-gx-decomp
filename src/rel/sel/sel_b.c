@@ -392,11 +392,6 @@ typedef struct ADXTHandle {
     s32 pending_file_sectors;
 } ADXTHandle;
 /* fn_10_D5D4 */
-typedef struct {
-    u8 pad[0x94];
-    u32 flags;
-} GlobalState;
-/* fn_10_D5D4 */
 typedef struct Sig_fn_1_152840_Entry {
     s16 id;
     u8 pad[2];
@@ -405,59 +400,9 @@ typedef struct Sig_fn_1_152840_Entry {
 /* fn_10_D5D4 */
 struct E9C8 { u8 pad[10]; s8 id; u8 pad2; };
 /* fn_10_D5D4 */
-typedef struct {
-    u8 pad_000[0x174];
-    f32 unk_174;
-    u8 pad_178[0x180];
-    f32 unk_2F8;
-    f32 unk_2FC;
-} SelFloatPool;
-/* fn_10_D5D4 */
-typedef struct {
-u32 unk_0; /* 11 loads, 6 stores */
-u32 unk_4; /* 1 loads, 1 stores */
-u32 unk_8; /* 4 loads, 1 stores */
-u8 unk_C; /* 8 loads, 1 stores */
-u8 unk_D; /* 5 loads, 4 stores */
-u8 unk_E; /* 10 loads, 3 stores */
-u8 unk_F; /* 3 loads, 12 stores */
-u8 unk_10; /* 1 loads, 0 stores */
-u8 unk_11; /* 2 loads, 1 stores */
-u16 unk_12; /* 3 loads, 3 stores */
-u8 unk_14; /* 2 loads, 2 stores */
-u8 unk_15; /* 2 loads, 2 stores */
-u8 unk_16; /* 2 loads, 2 stores */
-u8 unk_17; /* 2 loads, 2 stores */
-u32 unk_18; /* 1 loads, 1 stores */
-u32 unk_1C; /* 1 loads, 1 stores */
-u32 unk_20; /* 3 loads, 2 stores */
-u8 pad_24[0x4];
-u8 unk_28; /* 1 loads, 0 stores */
-u8 pad_29[0xD];
-u8 unk_36; /* 2 loads, 1 stores */
-u8 unk_37; /* 0 loads, 1 stores */
-u8 pad_38[0x2];
-u8 unk_3A; /* 2 loads, 2 stores */
-u8 unk_3B; /* 5 loads, 2 stores */
-u32 unk_3C; /* 4 loads, 2 stores */
-} Obj_4_bss_5680_Target;
-/* fn_10_D5D4 */
 struct fn_10_9788_lbl_1_bss_962 {
     s16 unk_0;
 };
-/* fn_10_D5D4 */
-typedef struct {
-    ADXTHandle *unk_0;
-    ADXTHandle *unk_4;
-    u8 pad_8[0x8];
-    u8 unk_10[0x4A248];
-    u8 unk_4A258[1];
-} SelSound;
-/* fn_10_D5D4 */
-typedef struct {
-    ADXTHandle *voice;
-    ADXTHandle *bgm;
-} SelAdxPair;
 /* fn_10_D5D4 */
 struct fn_4_D420_lbl_801A6410 {
 u32 unk_0;
@@ -492,12 +437,6 @@ typedef struct Fn10BD64 {
     u8 padA[0x8A];
     u32 flags94;
 } Fn10BD64;
-/* fn_10_D5D4 */
-typedef struct Entry9C8 {
-    u8 pad_0[0xA];
-    s8 field_A;
-    u8 pad_B[1];
-} Entry9C8;
 /* fn_10_D5D4 */
 struct fn_10_73AC_S9C8 { u8 pad[10]; s8 status; u8 padB; };
 /* fn_10_D5D4 */
@@ -549,28 +488,6 @@ typedef struct {
     u32 flags;
 } fn_10_3A98_SelSlot;
 /* fn_10_D5D4 */
-typedef struct { s16 key; u16 pad; u32 mask; } Sig_fn_1_152970_Fn152970Entry;
-/* fn_10_D5D4 */
-typedef struct fn_10_3DE0_SelObject {
-    u8 pad000[0x390];
-    u32 flags390;               /* 0x390 */
-    u8 pad394[0xc];
-    void *data3a0;              /* 0x3a0 */
-    u32 result3a4;              /* 0x3a4 */
-    u8 pad3a8[0x12];
-    s16 slot3ba;                /* 0x3ba */
-} fn_10_3DE0_SelObject;
-/* fn_10_D5D4 */
-typedef struct fn_10_3DE0_SelResult {
-    fn_10_3DE0_SelObject *object;          /* 0x0 */
-    u8 kind4;                   /* 0x4 */
-    u8 pad05[0x10420 - 0x5];
-    u32 zero10420;              /* 0x10420 */
-    void (*cb10424)(void);      /* 0x10424 */
-    void (*cb10428)(void);      /* 0x10428 */
-    void (*cb1042c)(void);      /* 0x1042c */
-} fn_10_3DE0_SelResult;
-/* fn_10_D5D4 */
 typedef struct fn_10_3DE0_SelEntry {
     u32 flags;                  /* 0x0 */
     u8 pad04;                   /* 0x4 */
@@ -587,11 +504,6 @@ typedef struct {
 } Sig_fn_1_B7F58_Result;
 /* fn_10_D5D4 */
 typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-} fn_10_12C14_SelResult;
-/* fn_10_D5D4 */
-typedef struct {
     s16 unk0;
     u8 pad2[2];
     s16 field4;
@@ -600,11 +512,6 @@ typedef struct {
     u8 padA[0x8A];
     u32 flags;
 } fn_10_BEF8_SelState;
-/* fn_10_D5D4 */
-typedef struct {
-    u32 flags;
-    u8 pad[0x81bc];
-} fn_10_948C_SelEntry;
 /* fn_10_D5D4 */
 struct NavigationTable { s16 entry[12][8]; };
 /* fn_10_D5D4 */
@@ -700,12 +607,6 @@ typedef struct {
     u8 pad_64[0x19C];
 } SelView;
 /* fn_10_D5D4 */
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} SelVec3;
-/* fn_10_D5D4 */
 struct Arg0 {
     u32 unk_0;
     u32 unk_4;
@@ -755,8 +656,6 @@ f32 unk_6EC;
 f64 unk_6F0;
 f64 unk_6F8;
 };
-/* fn_10_D5D4 */
-typedef struct { u32 value; } EntryColor;
 /* fn_10_D5D4 */
 struct fn_8_D630_obj {
 u8 unk_0;
@@ -818,68 +717,6 @@ typedef struct fn_10_E600_AXRNAHandle fn_10_E600_AXRNAHandle;
 typedef struct fn_10_E600_LSCObject fn_10_E600_LSCObject;
 /* fn_10_E600 */
 typedef struct fn_10_E600_ADX_AMP fn_10_E600_ADX_AMP;
-/* fn_10_E600 */
-typedef struct fn_10_E600_ADXTHandle {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    fn_10_E600_AdxSjdHandle *decoder;
-    fn_10_E600_ADXStream *stream;
-    fn_10_E600_AXRNAHandle *rna;
-    SJ *stream_sj;
-    SJ *input_sj;
-    SJ *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    fn_10_E600_ADX_AMP *amplifier;
-    SJ *amplifier_input[2];
-    SJ *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    fn_10_E600_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} fn_10_E600_ADXTHandle;
 /* fn_10_E600 */
 typedef struct fn_10_E600_SelState {
     u8 pad_00[0x94];
@@ -956,17 +793,6 @@ struct Pool {
     f32 f_264;
 };
 /* fn_10_FBEC */
-typedef struct fn_10_FBEC_SelPool {
-    u8 pad_0[0x44];
-    f32 one;
-    u8 pad_48[0x40];
-    f64 two52;
-    u8 pad_90[0x1C4];
-    f32 two;
-    u8 pad_258[0x10];
-    u32 color;
-} fn_10_FBEC_SelPool;
-/* fn_10_FBEC */
 typedef struct fn_10_FBEC_SelCell {
     s16 id;
     u8 pad_2[0x2];
@@ -1010,68 +836,6 @@ typedef struct fn_10_10168_AXRNAHandle fn_10_10168_AXRNAHandle;
 typedef struct fn_10_10168_LSCObject fn_10_10168_LSCObject;
 /* fn_10_10168 */
 typedef struct fn_10_10168_ADX_AMP fn_10_10168_ADX_AMP;
-/* fn_10_10168 */
-typedef struct fn_10_10168_ADXTHandle {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    fn_10_10168_AdxSjdHandle *decoder;
-    fn_10_10168_ADXStream *stream;
-    fn_10_10168_AXRNAHandle *rna;
-    SJ *stream_sj;
-    SJ *input_sj;
-    SJ *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    fn_10_10168_ADX_AMP *amplifier;
-    SJ *amplifier_input[2];
-    SJ *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    fn_10_10168_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} fn_10_10168_ADXTHandle;
 /* fn_10_10168 */
 struct fn_10_10168_lbl_1_bss_8B3A0 {
     u8 pad_0[4];
@@ -1494,21 +1258,11 @@ typedef struct {
     u16 unk_64;
     u8 pad_66[2];
 } SelCarDesc;
-/* fn_10_19040 */
-typedef struct {
-    SelCell cells[19];
-} SelCellRow;
 /* fn_10_1973C */
 typedef struct {
     u8 pad_0[0x9e];
     u8 unk_9e;
 } Obj_8B3A0;
-/* fn_10_1973C */
-typedef struct {
-    u8 pad_0[0x12];
-    u8 unk_12;
-    u8 pad_13[0x3d];
-} Obj_5560C;
 /* fn_10_1973C */
 typedef struct {
     u8 pad_0[0x30];
@@ -1530,15 +1284,6 @@ typedef struct {
 } fn_10_19C90_Entry;
 /* fn_10_19EC8 */
 typedef struct { s16 x, y, w, h; } SelRect;
-typedef struct {
-    u8 pad_00[0x54];
-    f32 value;
-} fn_10_19EC8_Fn10_19EC8Object;
-/* fn_10_19F1C */
-typedef struct {
-u8 pad_00[0x54];
-f32 value;
-} fn_10_19F1C_Fn10_19EC8Object;
 /* fn_10_19F70 */
 struct fn_10_19F70_lbl_10_rodata_158 {
     u8 pad_0[0x44];
@@ -1560,12 +1305,6 @@ struct fn_10_19F70_lbl_10_rodata_158 {
     f32 unk_B80;
     f32 unk_B84;
 };
-/* fn_10_1A458 */
-typedef struct {
-    u8 pad_0[0xe];
-    s16 unk_e;
-    u8 pad_10[0x10];
-} Ent8B3A0;
 /* fn_10_1A8B0 */
 typedef struct Sig_fn_10_C258_SelContext {
     u8 pad[0xa4];
@@ -1587,8 +1326,6 @@ struct fn_10_1BFC4_arg2 {
     const char *unk_8;
 };
 typedef struct fn_10_1BFC4_arg2 Text;
-/* fn_10_1AD5C */
-typedef struct { Text rows[78]; } TextTable;
 /* fn_10_1BFC4 */
 enum Sig_parse_format_justification_options { Sig_parse_format_left_justification, Sig_parse_format_right_justification, Sig_parse_format_zero_fill };
 /* fn_10_1BFC4 */
@@ -1603,17 +1340,6 @@ enum Sig_parse_format_argument_options {
     Sig_parse_format_long_double_argument,
     Sig_parse_format_wchar_argument
 };
-/* fn_10_1BFC4 */
-typedef struct {
-    unsigned char Sig_parse_format_justification_options;
-    unsigned char Sig_parse_format_sign_options;
-    unsigned char precision_specified;
-    unsigned char alternate_form;
-    unsigned char Sig_parse_format_argument_options;
-    unsigned char conversion_char;
-    int field_width;
-    int precision;
-} Sig_parse_format_print_format;
 /* fn_10_1BFC4 */
 struct fn_10_1BFC4_pool {
     u8 pad_0[0x48];
@@ -1737,13 +1463,6 @@ struct DataD00 {
     char   str_5A84[0x4];
     char   str_5A88[0x8];
 };
-/* fn_10_1E41C */
-typedef struct {
-    u8 pad[0x4a4];
-    s32 state;
-    s32 previous_state;
-    s32 timer;
-} fn_10_1E41C_SelState;
 /* fn_10_1E67C */
 struct fn_10_1E67C_fn_10_1E67C_lbl_10_rodata_158 {
     u8 pad_0[0x48];
@@ -1919,89 +1638,6 @@ typedef struct {
     u8 pad_00[0xa4];
     SelGlobalsState *state;
 } SelGlobals;
-/* fn_10_22330 */
-typedef struct {
-    u8 pad_0[0x44];
-    f32 one;            /* 0x44 */
-    f32 half;           /* 0x48 */
-    f32 zero;           /* 0x4C */
-    u8 pad_50[0x18];
-    f32 five;           /* 0x68 */
-    u8 pad_6C[0xC];
-    f32 f65536;         /* 0x78 */
-    u8 pad_7C[0xC];
-    f64 s32_bias;       /* 0x88 */
-    f64 u32_bias;       /* 0x90 */
-    u8 pad_98[0x7C];
-    f32 nine;           /* 0x114 */
-    u8 pad_118[0x1C];
-    f32 forty;          /* 0x134 */
-    u8 pad_138[0x58];
-    f32 twenty;         /* 0x190 */
-    u8 pad_194[0xC];
-    f32 seventy_two;    /* 0x1A0 */
-    u8 pad_1A4[0xA8];
-    f32 hundredth;      /* 0x24C */
-    u8 pad_250[0x48];
-    f32 twenty_four;    /* 0x298 */
-    f32 ten;            /* 0x29C */
-    u8 pad_2A0[0x5C];
-    f32 thirty_eight;   /* 0x2FC */
-    u8 pad_300[0x9C];
-    f32 forty_five;     /* 0x39C */
-    u8 pad_3A0[0x1A0];
-    f32 f255;           /* 0x540 */
-    u8 pad_544[0x2B4];
-    u32 color;          /* 0x7F8 */
-    f32 scale_k;        /* 0x7FC */
-    f32 add_k;          /* 0x800 */
-    u8 pad_804[0x1C];
-    f32 seven;          /* 0x820 */
-    u8 pad_824[0x9A8];
-    f32 y232;           /* 0x11CC */
-    u8 pad_11D0[0x60];
-    f32 x466;           /* 0x1230 */
-    u8 pad_1234[0x174];
-    f32 y453;           /* 0x13A8 */
-    f32 x602;           /* 0x13AC */
-} SelPool;
-/* fn_10_22330 */
-typedef struct {
-    u8 pad_0[0x2E8];
-    char *alt[6];       /* 0x2E8 */
-    char *normal[6];    /* 0x300 */
-    char *format[6];    /* 0x318 */
-} SelStrings;
-/* fn_10_22330 */
-typedef struct {
-    u32 image;
-    f32 x, y, z;
-    f32 scale_x, scale_y;
-    f32 u0, v0, u1, v1;
-    s16 rotation_z, rotation_y;
-    f32 alpha;
-    u32 flags;
-    f32 depth;
-    u32 color;
-    u8 color_add[4];
-    u32 format;
-    u16 width, height;
-    void *pixels;
-    FontDrawPacket *secondary;
-    void (*vertex_callback)(FontDrawPacket *packet, FontVertex *vertices);
-    u32 unk_54;
-} SelArrowPacket;
-/* fn_10_22998 */
-typedef struct {
-    u32 value;
-    u8 pad[0x1a - 4];
-    u8 type;
-    u8 pad1b;
-    u8 field_1c;
-    u8 field_1d;
-    u8 field_1e;
-    u8 field_1f;
-} Sig_fn_10_22998_SelObject;
 /* fn_10_22998 */
 struct fn_10_22998_lbl_10_rodata_158 {
     u8 pad_0[0x44];
@@ -2144,124 +1780,11 @@ typedef struct {
     u16 field_18;
 } fn_10_17E44_Sig_fn_1_128E8C_FnData;
 /* fn_10_17E44 (renamed) */
-/* fn_10_18DD0 (renamed) */
-typedef struct fn_10_18DD0_SelEntry {
-    s16 unk_0;
-    u8 pad_2[0x1E];
-} fn_10_18DD0_SelEntry;
-/* fn_10_18DD0 (renamed) */
-typedef struct fn_10_18DD0_SelSlot {
-    u32 unk_0;
-    u32 unk_4;
-} fn_10_18DD0_SelSlot;
-/* fn_10_18DD0 (renamed) */
-typedef struct fn_10_18DD0_SelRow {
-    fn_10_18DD0_SelSlot slots[19];
-} fn_10_18DD0_SelRow;
 /* fn_10_19040 (renamed) */
 typedef struct {
     u8 pad_0[0x24];
     u8 unk_24[0x70];
 } fn_10_19040_SelRow;
-/* fn_10_19040 (renamed) */
-typedef struct {
-    s16 unk_0;
-    u8 pad_2[2];
-    u32 unk_4;
-} fn_10_19040_SelCell;
-/* fn_10_19308 (renamed) */
-typedef struct {
-    u8 pad_0[0xE];
-    s16 id;
-    u8 pad_10[0x10];
-} fn_10_19308_SelSlot;
-/* fn_10_19308 (renamed) */
-typedef struct {
-    fn_10_19308_SelSlot slots[4];
-    u8 pad_80[0x14];
-    u32 flags;
-    u8 pad_98[0x6];
-    u8 cur;
-    u8 pad_9F[0x41];
-    u32 time[4];
-    u32 active[4];
-    u8 pad_100[0x10];
-    s32 ready[4];
-} fn_10_19308_SelState;
-/* fn_10_19308 (renamed) */
-typedef struct {
-    s16 unk_0;
-    u32 flags;
-} fn_10_19308_SelCell;
-/* fn_10_19308 (renamed) */
-typedef struct {
-    u8 pad_0[0x12];
-    s8 kind;
-    u8 pad_13[0x1];
-} fn_10_19308_SelEntry;
-/* fn_10_19924 (renamed) */
-typedef struct {
-    u8 pad_0[0x12];
-    s8 kind;
-    u8 pad_13[0x1];
-} fn_10_19924_SelEntry;
-/* fn_10_19924 (renamed) */
-typedef struct {
-    u8 pad_0[0xE];
-    s16 unk_E;
-    u8 pad_10[0x10];
-} fn_10_19924_SelSlot;
-/* fn_10_19924 (renamed) */
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-} fn_10_19924_SelCell;
-/* fn_10_19924 (renamed) */
-typedef struct {
-    fn_10_19924_SelCell cells[19];
-} fn_10_19924_SelRow;
-/* fn_10_19C90 (renamed) */
-typedef struct {
-    u8 pad_0[0x12];
-    s8 unk_12;
-    u8 pad_13[0x1];
-} fn_10_19C90_SelEntry;
-/* fn_10_19C90 (renamed) */
-typedef struct {
-    u8 pad_0[0xE];
-    s16 unk_E;
-    u8 pad_10[0x10];
-} fn_10_19C90_SelSlot;
-/* fn_10_19C90 (renamed) */
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-} fn_10_19C90_SelCell;
-/* fn_10_19C90 (renamed) */
-typedef struct {
-    fn_10_19C90_SelCell cells[19];
-} fn_10_19C90_SelRow;
-/* fn_10_1A760 (renamed) */
-typedef struct {
-    u8 pad_0[0x12];
-    s8 unk_12;
-    u8 pad_13[0x1];
-} fn_10_1A760_SelEntry;
-/* fn_10_1A760 (renamed) */
-typedef struct {
-    u8 pad_0[0xE];
-    s16 unk_E;
-    u8 pad_10[0x10];
-} fn_10_1A760_SelSlot;
-/* fn_10_1A760 (renamed) */
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-} fn_10_1A760_SelCell;
-/* fn_10_1A760 (renamed) */
-typedef struct {
-    fn_10_1A760_SelCell cells[19];
-} fn_10_1A760_SelRow;
 /* fn_10_1AD5C (renamed) */
 typedef struct { u8 pad[0x94]; u32 flags; u8 pad98[6]; u8 id; } fn_10_1AD5C_State;
 /* fn_10_1B6CC (renamed) */
@@ -2308,11 +1831,6 @@ struct fn_10_1D314_Arg0 {
     u8 unk_3C[7];
     u8 unk_43[1];
 };
-/* fn_10_2228C (renamed) */
-typedef struct {
-    u8 pad_00[0x22];
-    u8 flag;
-} fn_10_2228C_SelState;
 extern f32 lbl_8006D188(s32);
 extern s16 fn_10_91E8(void);
 extern u16 fn_1_48690(u32);

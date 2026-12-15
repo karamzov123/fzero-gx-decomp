@@ -1,16 +1,12 @@
 #include "version.h"
 #include "scene_id.h"
 #include "types.h"
+#include "game/vec3.h"
 #include "dolphin/gx/GXStruct.h"
 
 /* replay_mode.c: the replay scene (fze.replay.rel, one translation unit) */
 
 
-typedef struct Vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
 
 /* one racer of the replay (12 bytes) */
 typedef struct ReplayRacer {

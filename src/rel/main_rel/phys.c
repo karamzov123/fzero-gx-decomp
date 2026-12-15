@@ -2684,18 +2684,7 @@ typedef struct {
     u8 pad_144[0x64];
 } fn_1_E2AE8_Obj;
 
-typedef struct {
-    s16 a[80];
-} Arr80;
 
-typedef struct {
-    f32 f0;
-    u8 pad_04[0x30];
-    f32 f34;
-    u8 pad_38[0x108];
-    Vec3 pv;
-    Arr80 pa;
-} PoolType;
 
 
 void fn_1_E2AE8(void) {
@@ -3150,21 +3139,6 @@ void fn_1_E38D4(void) {
 #include "game/main_rel/phys_types.h"
 
 
-typedef struct RoData_6780 {
-    u8 pad_0[0x34];
-    f32 unk_34;
-    u8 pad_38[0x8];
-    f64 unk_40;
-    u8 pad_48[0x1CC];
-    f32 unk_214;
-    u8 pad_218[0x4];
-    u32 unk_21C;
-    f32 unk_220;
-    f32 unk_224;
-    f32 unk_228;
-    f32 unk_22C;
-    f32 unk_230;
-} RoData_6780;
 
 typedef struct Node_80077E0C {
     u8 pad[8];
@@ -3614,11 +3588,6 @@ void fn_1_E5164(void *arg0, Cb arg1) {
 #include "rel/main_rel/phys.h"
 
 
-typedef struct {
-    u8 unk_00[0x50];
-    f32 unk_50;
-    u8 unk_54[0x10];
-} Sig_fn_1_E52F8_Arg;
 
 
 void fn_1_E52F8(PhysObj *arg0, void (*fmt)(const char *, ...))
@@ -4355,14 +4324,6 @@ void fn_1_E733C(u8 *obj, s16 count) {
 #endif  // GAME_MAIN_REL_PHYS_TYPES_H
 
 
-typedef struct {
-    u8 pad_0[0x2C4];
-    s16 unk_2C4;
-    u8 pad_2C6[0x1A];
-    f32 unk_2E0;
-    u8 pad_2E4[0xC];
-    s16 unk_2F0;
-} PhysDebugState;
 
 void fn_1_E7524(PhysDebugObj *obj) {
     const char *words[5] = {"e", "m", "u", "mu", "k"};

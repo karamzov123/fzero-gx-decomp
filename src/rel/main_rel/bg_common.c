@@ -1196,19 +1196,6 @@ extern void fn_1_469BC(void);
 extern void fn_1_466B0(s32 arg0, s32 arg1);
 extern u32 lbl_1_bss_85288[2];
 
-typedef struct {
-    u8 pad_0[0x18];
-    f32 zero;
-    u8 pad_1C[0x9C];
-    fn_1_104730_Vec default_pos;
-    fn_1_104730_Basis default_basis;
-    f32 near_dir;
-    f32 mid_up;
-    f32 mid_dir;
-    f32 near_up;
-    f32 far_dir;
-    f32 far_up;
-} fn_1_104730_Consts;
 
 extern s32 lbl_1_bss_85294;
 extern f32 (*lbl_801A6D00)[4];

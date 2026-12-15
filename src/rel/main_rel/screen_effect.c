@@ -2,6 +2,7 @@
 #include "ppc_intrinsics.h"
 #include "version.h"
 #include "types.h"
+#include "game/vec3.h"
 #include "font.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/screen_effect.h"
@@ -11,9 +12,6 @@
 
 
 
-typedef struct {
-    f32 x, y, z;
-} Vec3;
 
 typedef struct fn_1_76650_ScreenEffect {
     u8 pad_00[0xa0];
@@ -1643,10 +1641,6 @@ typedef struct fn_1_76504_Effect {
     s32 unk_DC;
     u8 pad_E0[0x2C];
 } fn_1_76504_Effect;
-typedef struct fn_1_76504_Kind {
-    u8 pad_0[0x5];
-    u8 count;
-} fn_1_76504_Kind;
 struct fn_1_76650_ScreenEffect;
 struct Fn1_76964Obj;
 struct fn_1_76A94_Obj;

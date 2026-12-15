@@ -30,10 +30,6 @@ typedef struct {
     SoundTarget *unk_49C;
 } SoundCar;
 
-typedef struct {
-    u8 pad_0[0x475];
-    s8 active;
-} fn_1_6BC0_CameraObject;
 
 typedef struct {
     f32 x, y, z;
@@ -160,13 +156,6 @@ s32 lbl_1_bss_F78 = 0;
 s8 lbl_1_bss_F7C = 0;
 u8 lbl_1_bss_F7D[136];
 
-typedef struct {
-    Obj_1_bss_F68_Target *unk_0;
-    Obj_1_bss_F68_Target *unk_4;
-    Obj_1_bss_F68_Target *unk_8;
-    u8 pad_C[2];
-    u8 unk_E;
-} InitState;
 
 void fn_1_5124(u32 arg0, u32 arg1) {
     LiveCamera *allocated;
@@ -415,12 +404,6 @@ typedef struct {
     u8 pad_16[0x1E0 - 0x16];
 } fn_1_56B8_Camera;
 
-/* lbl_1_bss_F68 heads a run of three camera pointers */
-typedef struct {
-    Obj_1_bss_F68_Target *target;
-    GameCameraEntry *entries;
-    fn_1_56B8_Camera *live;
-} fn_1_56B8_Cluster;
 
 extern u32 fn_1_EBE4(void *, s32, u32, f32);
 extern void fn_1_EE04(fn_1_56B8_Camera *);
@@ -1238,11 +1221,6 @@ void fn_1_6990(u8 index, u32 *output) {
     }
 }
 
-typedef struct {
-    Obj_1_bss_F68_Target *state;
-    u8 *table;
-    u8 *result;
-} Globals;
 
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
@@ -1322,17 +1300,7 @@ typedef struct {
     s16 value;
 } fn_1_6B48_CameraValue;
 
-typedef struct {
-    u8 pad_0[0x2];
-    s16 value;
-    u8 pad_4[0x1f8];
-} fn_1_6B48_CameraEntry;
 
-typedef struct {
-    fn_1_6B48_CameraState *state;
-    fn_1_6B48_CameraEntry *entries;
-    fn_1_6B48_CameraValue *value;
-} CameraGlobals;
 
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
@@ -1430,11 +1398,6 @@ void camera_forward_status(void) {
 }
 
 
-typedef struct {
-    Obj_1_bss_F68_Target *unk_0;
-    u32 unk_4;
-    u32 unk_8;
-} F68State;
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
@@ -1692,10 +1655,6 @@ void fn_1_727C(void) {
 f32 lbl_1_data_35C8[8] = { 1.0f, 1.0f, 0.8f, 0.7f, 0.4f, 0.3f, 0.2f, 0.1f };
 
 
-typedef struct {
-    u8 pad_0[0x6];
-    s16 unk_6;
-} CameraValue;
 
 typedef struct {
     u8 unk_0;
@@ -2282,32 +2241,9 @@ void fn_1_8298(s8 arg0) {
 }
 
 
-typedef struct {
-    u8 pad_0[0x48];
-    u8 unk_48;
-} CameraObject;
 
-typedef struct {
-    u8 pad_0[0x6];
-    s16 unk_6;
-    u8 pad_8[0x4];
-    u32 unk_C;
-    u8 pad_10[0x8];
-    s32 unk_18;
-} CameraTable;
 
-typedef struct {
-    u8 pad_0[0x2];
-    s16 unk_2;
-} Fn847C_CameraEntry;
 
-typedef struct {
-    CameraObject *unk_0;
-    Fn847C_CameraEntry *unk_4;
-    CameraTable *unk_8;
-    u8 pad_C[0x8];
-    s8 unk_14;
-} Fn847C_CameraState;
 
 
 void fn_1_847C(s8 mode) {

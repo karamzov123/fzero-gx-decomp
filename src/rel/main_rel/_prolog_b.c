@@ -965,11 +965,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 typedef struct {
-u8 pad0[10];
-s8 state;
-u8 padB;
-} Fn1_2F04_Slot;
-typedef struct {
 u16 enable0;
 u16 enable1;
 u16 pad4;

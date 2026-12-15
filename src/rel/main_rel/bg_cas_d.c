@@ -421,25 +421,6 @@ void fn_1_FEC7C(void *object) {
     }
 }
 
-typedef struct {
-    f32 unk_0;
-    u8 pad_4[0x4];
-    f32 unk_8;
-    u8 pad_C[0x8];
-    f32 unk_14;
-    u8 pad_18[0x8];
-    f64 unk_20;
-    u8 pad_28[0xC];
-    f32 unk_34;
-    u8 pad_38[0x50];
-    f32 unk_88;
-    f32 unk_8C;
-    f32 unk_90;
-    f32 unk_94;
-    f32 unk_98;
-    f32 unk_9C;
-    f32 unk_A0;
-} RoData_76A8;
 void fn_1_FED34(void *arg0) {
     u8 sp8[16];
     s32 var_r30;
@@ -768,39 +749,12 @@ typedef enum Sig_GXInitTexObjLOD__GXAnisotropy {
     Sig_GXInitTexObjLOD_GX_MAX_ANISOTROPY,
 } Sig_GXInitTexObjLOD_GXAnisotropy;
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} FD844_Vec;
 
 
 
 
-typedef struct {
-    f32 x, y, z;
-} CasSparkVec;
 
-typedef struct {
-    CasSparkVec pos;
-    CasSparkVec base;
-    f32 unk_18;
-    f32 unk_1C;
-    f32 unk_20;
-    f32 unk_24;
-    f32 unk_28;
-    f32 unk_2C;
-    s32 unk_30;
-} CasSpark;
 
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    f32 unk_C;
-    u32 unk_10;
-    CasSpark sparks[20];
-} CasSparkSet;
 /* Literal pool of the retail TU (lbl_1_rodata_76A8): MWCC pools literals in
  * first-use order across the TU, so the earlier functions' literals come first. */
 

@@ -1263,7 +1263,6 @@ lbl_8_bss_555 = 0;
 
 
 extern s32 fn_1_14CEB8(u32);
-typedef struct { u32 v; } Word;
 
 s32 fn_8_FC5C(void) {
     s32 bit;

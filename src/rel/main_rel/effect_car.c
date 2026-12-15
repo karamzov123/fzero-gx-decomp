@@ -23,9 +23,6 @@
 
 typedef Vec3 Fn183D28Vec3;
 
-typedef struct fn_1_723E0_Vec3f {
-    f32 x, y, z;
-} fn_1_723E0_Vec3f;
 
 struct fn_1_6AF70_lbl_801A66A0 {
     u32 unk_0;

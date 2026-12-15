@@ -2174,24 +2174,7 @@ typedef struct {
 } Group;
 
 
-/* fn_1_27E34 */
-typedef struct {
-    u8 pad_0[0x47c];
-    u32 f_47c;
-} MgrEntry;
 
-/* fn_1_27E34 */
-typedef struct {
-    u8 pad_0[0x24];
-    u32 f_24;
-    u8 pad_28[0xe4];
-    u32 f_10c;
-    u32 f_110;
-    f32 f_114;
-    u32 f_118;
-    u8 pad_11c[0x5e4];
-    u32 f_700;
-} Mgr_27E34;
 
 /* fn_1_27E34 */
 typedef struct {
@@ -2611,11 +2594,7 @@ struct CalcOut {
 /* fn_1_2A694 */
 typedef struct O { u32 flags; s16 id; u8 p[0x46e]; u8 v474; u8 p2[0x23]; u32 field498; Sig_fn_1_2A694_N *field49c; u8 p3[0xec]; u32 field58c; } O;
 
-/* fn_1_2A694 */
-typedef struct R { u8 p[0x160]; u32 flags160; u8 p2[0x1c]; u32 v180; u32 v184; u32 v188; } R;
 
-/* fn_1_2A694 */
-typedef struct P { u32 x; u32 y; } P;
 
 /* fn_1_2A8D0 */
 typedef struct Sig_fn_1_2A694_O_2A8D0 { u32 flags; s16 id; u8 p[0x46e]; s8 v474; u8 p2[0x23]; u32 field498; Sig_fn_1_2A694_N *field49c; u8 p3[0xec]; u32 field58c; } Sig_fn_1_2A694_O_2A8D0;

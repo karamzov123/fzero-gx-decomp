@@ -37,10 +37,6 @@ typedef struct {
     u8 pad_18[0x30];
 } Obj_1_bss_7ECB4;
 typedef struct {
-    u32 unk_0;  // 1 loads, 2 stores
-    u8 pad_4[0x58];
-} Obj_1_bss_7ECFC;
-typedef struct {
     u32 unk_0;  // 13 loads, 13 stores
     u32 unk_4;  // 13 loads, 13 stores
     u32 unk_8;  // 13 loads, 13 stores
@@ -110,30 +106,10 @@ u8 min;
 u8 sec;
 u16 ms;
 } GhostPlayer;
-typedef struct {
-    u16 index;    /* 0x0 */
-    s16 id;       /* 0x2 */
-    u32 kind;     /* 0x4 */
-    u8 pad[0x18];
-} fn_1_F0168_GhostEntry;
 typedef struct Sig_fn_1_8D168_Fn1_8D168State {
     u8 pad[0x60];
     u32 field_60;
 } Sig_fn_1_8D168_Fn1_8D168State;
-typedef struct LocalStruct {
-    u32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    u8 pad_18[0x14];
-    f32 unk_2C;
-    u32 unk_30;
-    u32 unk_34;
-    u32 unk_38;
-    u8 pad_3C[0x1C];
-} LocalStruct;
 typedef struct {
     u8 unk0[0x100];
     s32 value;
@@ -143,26 +119,9 @@ typedef struct {
     f32 unk_8;
     f32 unk_C;
 } Camera;
-typedef struct {
-    u8 unk_00[0x328];
-    s8 unk_328;
-    u8 unk_329[0x0B];
-    void ***unk_334;
-} fn_1_F23E8_GhostEntry;
 typedef Vec3 V3;
-typedef struct fn_1_EEB44_Vec3 {
-f32 x;
-f32 y;
-f32 z;
-} fn_1_EEB44_Vec3;
 typedef V3 GVec;
 typedef struct { u8 r, g, b, a; } GColor;
-typedef struct Sig_fn_1_87610_Fn187610Object {
- u8 pad_000[0x328]; s8 field_328; u8 pad_329[7]; void *field_330; u8 pad_334[0x86]; s16 field_3BA;
-} Sig_fn_1_87610_Fn187610Object;
-typedef struct Sig_fn_1_87610_Fn187610Data {
- u8 pad_000[2]; s8 field_002; u8 pad_003[0x205]; u8 field_208[0x120];
-} Sig_fn_1_87610_Fn187610Data;
 typedef struct {
     f32 x;
     f32 y;
@@ -198,14 +157,6 @@ typedef struct Ghost7C970 {
     u8 unk_0[5][3];
     u8 unk_F;
 } Ghost7C970;
-typedef struct {
-    u8 pad_0[0x8];
-    f32 unk_8;  // 1 loads, 0 stores
-} fn_1_EB0D8_Obj_1_data_3E184;
-typedef struct {
-    u32 unk_0;  // 2 loads, 2 stores
-    u8 pad_4[0x6D];
-} fn_1_EB0D8_Obj_1_bss_7C85C;
 struct fn_1_E35F0_lbl_801A6410 {
     u32 unk_0;
 };
@@ -243,43 +194,6 @@ typedef struct {
     u16 pad_1A;
     u32 w1C[3];       /* 0x1C */
 } GhostRecord;
-typedef struct {
-    u32 w0;
-    u32 w4;
-    u32 w8;
-    u32 wc;
-    u32 w10;
-    u32 w14;
-    u8 pad18[0x16e4 - 0x18];
-    u32 w16e4;
-    u32 w16e8;
-    u8 pad16ec[0x174c - 0x16ec];
-    u8 b174c;
-    u8 b174d;
-    u8 count;
-    u8 pad174f[0x1794 - 0x174f];
-    void *a1794[5];
-    void *a17a8[13];
-    s32 a17dc[8];
-    u8 pad17fc[0x1820 - 0x17fc];
-    u32 w1820;
-    u8 pad1824[0x19c8 - 0x1824];
-    u8 e19c8_row0[0x620]; u8 e19c8_row1[0x620]; u8 e19c8_row2[0x620]; u8 e19c8_row3[0x620];
-    u8 pad_e[0x3894 - 0x19c8 - 4 * 0x620];
-    u32 w3894;
-    void *p3898;
-    f32 f389c;
-    f32 f38a0;
-    u8 b38a4;
-    u8 b38a5;
-    u8 b38a6;
-    u8 pad38a7;
-    u32 w38a8;
-    u32 w38ac;
-    u32 w38b0;
-    u32 w38b4;
-    u32 w38b8;
-} PhysBlk;
 typedef struct { f32 m[3][4]; } GMtx;
 typedef struct {
     void **model;
@@ -316,24 +230,10 @@ u32 packed;
 u32 unused;
 } GhostFrame;
 typedef struct {
-u8 pad0[0x1d8];
-u32 busy;
-u16 course;
-u8 pad1[0x2d4 - 0x1de];
-char file[0x338 - 0x2d4];
-char fmtItem[0x10];
-char fmtObj[0x10];
-} GhostStrings;
-typedef struct {
     u8 unk_0;
     u8 pad_1[0x3];
     u32 pad_4[0x3];
 } Fn1EF0A8Record;
-typedef struct {
-    u8 pad_0[0x16];
-    s16 unk_16;
-    u8 pad_18[0x30];
-} Fn1EF0A8Obj;
 /* GFZJ01's ghost.c has fewer source lines in places (the heap-allocation line arguments are literal
  * __LINE__ values): each J delta below is measured from retail. */
 #if VERSION == VERSION_JPN
@@ -386,247 +286,12 @@ typedef struct {
     u8 pad[0x18];
 } GhostEntry;
 typedef struct {
-    f32 *k[5];
-    f32 *a_row0[5]; f32 * a_row1[5]; f32 * a_row2[5];
-    u8 pad0[0x16ec - 0x1650];
-    f32 *b_row0[5]; f32 * b_row1[5]; f32 * b_row2[5];
-    u8 pad1[0x1758 - 0x1728];
-    V3 v[14];
-    u16 h[18];
-    s32 c[5];
-} S;
-typedef struct {
     u8 b0;
     s8 b1;
     u8 pad2[4];
     u16 h6;
     u8 pad8[8];
 } GhostKey;
-typedef struct {
-u32 unk_0;
-u32 unk_4;
-u32 unk_8;
-u32 unk_C;
-u32 unk_10;
-u32 unk_14;
-u32 unk_18;
-u32 unk_1C;
-u32 unk_20;
-u32 unk_24;
-u8 pad_28[0x4];
-u8 arr_2C[0x1];
-u8 unk_2D;
-u8 unk_2E;
-u8 unk_2F;
-u8 arr_30[0x1];
-u8 unk_31;
-u8 unk_32;
-u8 unk_33;
-u8 arr_34[0x1];
-u8 unk_35;
-u8 unk_36;
-u8 pad_37[0x1];
-u32 unk_38;
-u32 unk_3C;
-u32 unk_40;
-u8 arr_44[0x4];
-u32 unk_48;
-u32 unk_4C;
-u8 arr_50[0x1];
-u8 unk_51;
-u16 unk_52;
-u8 arr_54[0x13B0];
-u32 unk_1404;
-u8 arr_1408[0x1F8];
-u32 unk_1600;
-u8 arr_1604[0x10];
-u32 unk_1614;
-u8 arr_1618[0x10];
-u32 unk_1628;
-u8 arr_162C[0x10];
-u32 unk_163C;
-u8 arr_1640[0x10];
-u32 unk_1650;
-u8 arr_1654[0x10];
-u32 unk_1664;
-u8 arr_1668[0x10];
-u32 unk_1678;
-u8 arr_167C[0x10];
-u32 unk_168C;
-u8 arr_1690[0x10];
-u32 unk_16A0;
-u8 arr_16A4[0x10];
-u32 unk_16B4;
-u8 arr_16B8[0x10];
-u32 unk_16C8;
-u8 unk_16CC;
-u8 pad_16CD[0x3];
-u32 unk_16D0;
-u32 unk_16D4;
-u32 unk_16D8;
-u32 unk_16DC;
-u8 unk_16E0;
-u8 pad_16E1[0x3];
-u32 unk_16E4;
-u32 unk_16E8;
-u32 unk_16EC;
-u32 unk_16F0;
-u32 unk_16F4;
-u32 unk_16F8;
-u32 unk_16FC;
-u32 unk_1700;
-u32 unk_1704;
-u32 unk_1708;
-u32 unk_170C;
-u32 unk_1710;
-u32 unk_1714;
-u32 unk_1718;
-u32 unk_171C;
-u32 unk_1720;
-u32 unk_1724;
-u32 unk_1728;
-u32 unk_172C;
-u32 unk_1730;
-u32 unk_1734;
-u32 unk_1738;
-u32 unk_173C;
-u32 unk_1740;
-u32 unk_1744;
-u32 unk_1748;
-u8 unk_174C;
-u8 unk_174D;
-u8 unk_174E;
-u8 pad_174F[0x1];
-u32 unk_1750;
-u8 unk_1754;
-u8 pad_1755[0x3];
-f32 unk_1758;
-f32 unk_175C;
-f32 unk_1760;
-u8 pad_1764[0x30];
-u32 unk_1794;
-u8 arr_1798[0x10];
-u32 unk_17A8;
-u8 arr_17AC[0x10];
-u32 unk_17BC;
-u32 unk_17C0;
-u32 unk_17C4;
-u32 unk_17C8;
-u32 unk_17CC;
-u16 unk_17D0;
-u16 unk_17D2;
-u16 unk_17D4;
-u16 unk_17D6;
-u16 unk_17D8;
-u8 pad_17DA[0x2];
-u32 unk_17DC;
-u32 unk_17E0;
-u32 unk_17E4;
-u32 unk_17E8;
-u32 unk_17EC;
-u8 unk_17F0;
-u8 unk_17F1;
-u8 unk_17F2;
-u8 unk_17F3;
-u8 unk_17F4;
-u8 unk_17F5;
-u8 unk_17F6;
-u8 unk_17F7;
-u8 unk_17F8;
-u8 unk_17F9;
-u8 unk_17FA;
-u8 unk_17FB;
-u8 unk_17FC;
-u8 unk_17FD;
-u8 unk_17FE;
-u8 pad_17FF[0x1];
-u16 unk_1800;
-u8 arr_1802[0xA];
-u8 arr_180C[0x14];
-u32 unk_1820;
-u32 unk_1824;
-u8 arr_1828[0x10];
-u16 unk_1838;
-s16 unk_183A;
-u32 unk_183C;
-u8 pad_1840[0x18];
-u8 arr_1858[0x80];
-u8 arr_18D8[0x30];
-u8 arr_1908[0xC0];
-u8 arr_19C8[0x620];
-u32 unk_1FE8;
-u16 unk_1FEC;
-u8 pad_1FEE[0x76];
-u32 unk_2064;
-u32 unk_2068;
-u32 unk_206C;
-u8 pad_2070[0x64];
-u8 arr_20D4[0x60];
-u8 arr_2134[0xB4];
-f32 unk_21E8;
-u8 pad_21EC[0x20];
-f32 unk_220C;
-u8 pad_2210[0x24D];
-u8 unk_245D;
-u8 pad_245E[0x141A];
-u32 unk_3878;
-u32 unk_387C;
-u8 unk_3880;
-u8 pad_3881[0x3];
-u32 unk_3884;
-u32 unk_3888;
-u8 unk_388C;
-u8 pad_388D[0x3];
-u32 unk_3890;
-u32 unk_3894;
-u32 unk_3898;
-f32 unk_389C;
-f32 unk_38A0;
-u8 unk_38A4;
-u8 unk_38A5;
-u8 unk_38A6;
-u8 pad_38A7[0x1];
-u32 unk_38A8;
-u32 unk_38AC;
-u32 unk_38B0;
-u32 unk_38B4;
-u32 unk_38B8;
-f32 unk_38BC;
-u32 unk_38C0;
-u8 arr_38C4[0x30];
-u8 arr_38F4[0xC0];
-u32 unk_39B4;
-u32 unk_39B8;
-u32 unk_39BC;
-u8 arr_39C0[0x30];
-u32 unk_39F0;
-u8 arr_39F4[0x10];
-u8 arr_3A04[0x30];
-u8 arr_3A34[0xC0];
-u8 arr_3AF4[0xC];
-u8 arr_3B00[0x30];
-u32 unk_3B30;
-u8 arr_3B34[0x8];
-u32 unk_3B3C;
-u32 unk_3B40;
-u32 unk_3B44;
-u8 pad_3B48[0x2];
-u16 unk_3B4A;
-u8 pad_3B4C[0x30];
-u32 unk_3B7C;
-u8 arr_3B80[0x58];
-u32 unk_3BD8;
-} Obj_1_bss_7B180_fn_1_F1B94;
-typedef struct {
-    u8 pad_0[0x20];
-    s32 unk_20;
-    u8 pad_24[0x16cc - 0x24];
-    u8 unk_16CC;
-    u8 pad_16cd[0x174e - 0x16cd];
-    u8 unk_174E;
-    u8 pad_174f[0x3b80 - 0x174f];
-    u8 unk_3B80[1][0x11];
-} GhostState_F1C54;
 typedef struct {
     u8 unk_00[0x328];
     s8 unk_328;

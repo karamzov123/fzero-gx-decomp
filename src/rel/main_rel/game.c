@@ -203,68 +203,6 @@ typedef struct Sig_ADXT_Stop_ADX_AMP Sig_ADXT_Stop_ADX_AMP;
 /* _prologue */
 typedef struct Sig_ADXT_Stop_LSCObject Sig_ADXT_Stop_LSCObject;
 
-/* _prologue */
-typedef struct Sig_ADXT_Stop_ADXTHandle {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Stop_AdxSjdHandle *decoder;
-    Sig_ADXT_Stop_ADXStream *stream;
-    Sig_ADXT_Stop_AXRNAHandle *rna;
-    Sig_ADXT_Stop_SJ *stream_sj;
-    Sig_ADXT_Stop_SJ *input_sj;
-    Sig_ADXT_Stop_SJ *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Stop_ADX_AMP *amplifier;
-    Sig_ADXT_Stop_SJ *amplifier_input[2];
-    Sig_ADXT_Stop_SJ *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Stop_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} Sig_ADXT_Stop_ADXTHandle;
 
 /* _prologue */
 /* GameEntrant: see GameEntrant */
@@ -272,20 +210,6 @@ typedef struct Sig_ADXT_Stop_ADXTHandle {
 /* _prologue */
 /* GameEntry: see GameEntry */
 
-/* _prologue */
-typedef struct {
-    u8 pad[0x2f8];
-    GXColor value_2f8;
-    GXColor value_2fc;
-    u32 value_300;
-    u32 value_304;
-    u32 value_308;
-    u32 value_30c;
-    u32 value_310;
-    u32 value_314;
-    u32 value_318;
-    u32 value_31c;
-} Fn40710Config;
 
 /* _prologue */
 typedef struct Node {
@@ -370,12 +294,6 @@ struct fn_1_21950_lbl_1_rodata_6C8 {
 
 
 
-/* _prologue */
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} fn_1_21CFC_Vec;
 
 /* _prologue */
 struct fn_1_2D524_Copy200 { char *a[10][5]; };
@@ -416,14 +334,6 @@ extern GamePad lbl_1_bss_9F8[4];
 /* fn_1_2C97C */
 /* Obj3C30: see the unit type after Config */
 
-/* fn_1_2C97C */
-typedef struct {
-    u8 unk_0;
-    u8 unk_1;
-    u8 unk_2;
-    u8 unk_3;
-    u8 pad_4[0x2C];
-} Obj5108;
 
 /* fn_1_2C97C */
 /* Racer: see Racer */
@@ -516,14 +426,6 @@ struct fn_1_2D524_lbl_1_bss_3C30 {
     u8 unk_6;
 };
 
-/* fn_1_2D888 */
-typedef struct Node_fn_1_2D888 {
-    u32 unk_0;
-    u8 pad_4[0x8];
-    s32 count;
-    struct Node_fn_1_2D888 *children;
-    u8 pad_14[0x50 - 0x14];
-} Node_fn_1_2D888;
 
 /* fn_1_2D888 */
 typedef struct StcoliNode_fn_1_2D888 StcoliNode_fn_1_2D888;
@@ -537,77 +439,18 @@ struct StcoliNode_fn_1_2D888 {
     u8 rest[0x3c];
 };
 
-/* fn_1_2D888 */
-typedef struct StcoliVec_fn_1_2D888 {
-    u32 x;
-    u32 y;
-    u32 z;
-} StcoliVec_fn_1_2D888;
 
-/* fn_1_2D888 */
-typedef struct {
-    unsigned char pad0[0x0c];
-    int count;
-    void *entries;
-} Fn118F28Object_fn_1_2D888;
 
-/* fn_1_2D888 */
-typedef struct Fn_1_20258Constants_fn_1_2D888 {
-    unsigned char pad08[8];
-    f32 value08;
-    f32 value0c;
-    unsigned char pad10[0xb0];
-    f64 valuec0;
-    f32 valuec8;
-    unsigned char padcc[4];
-    f64 valued0;
-} Fn_1_20258Constants_fn_1_2D888;
 
-/* fn_1_2D888 */
-typedef struct {
-    u32 f00, f04, f08, f0c, f10, f14, f18, f1c, f20, f24;
-    u32 f28, f2c, f30, f34, f38, f3c, f40, f44;
-} Cfg_fn_1_2D888;
 
-/* fn_1_2D888 */
-typedef struct {
-    u8 pad_0[0x4];
-    Cfg_fn_1_2D888 *cfg;
-    u8 pad_8[0xc];
-    f32 fx;
-    f32 fy;
-    f32 fz;
-    f32 rxv;
-    f32 ryv;
-    f32 rzv;
-    f32 sxv;
-    f32 syv;
-    f32 szv;
-} Entity_fn_1_2D888;
 
-/* fn_1_2D888 */
-typedef struct {
-    u32 count;
-    u32 entries[1];
-} Stack_fn_1_2D888;
 
 /* fn_1_2D888 */
 struct fn_1_2B478_lbl_801A6D00_fn_1_2D888 {
     u32 unk_0;
 };
 
-/* fn_1_2D888 */
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3_fn_1_2D888;
 
-/* fn_1_2D888 */
-typedef struct {
-    f32 m[10];
-    f64 d;
-} Mtx_fn_1_2D888;
 
 /* fn_1_2D888 */
 struct Pool_fn_1_2D888 {
@@ -641,78 +484,10 @@ struct fn_1_21950_lbl_1_rodata_6C8_fn_1_2D888 {
     f32 unk_34;
 };
 
-/* fn_1_2D888 */
-typedef struct {
-    u8 pad_0[0x30];
-    Vec3_fn_1_2D888 pos;
-    f32 ax;
-    f32 ay;
-    Vec3_fn_1_2D888 v0;
-    Vec3_fn_1_2D888 e;
-    Vec3_fn_1_2D888 m;
-    f32 d0;
-    f32 d1;
-    Vec3_fn_1_2D888 o;
-    u32 f7c;
-    u8 pad_80[0x7c];
-    u32 fffc;
-} Rec_fn_1_2D888;
 
-/* fn_1_2D888 */
-typedef struct {
-    u32 f00;
-    u32 f04;
-    u32 f08;
-    u32 f0c;
-    u32 f10;
-    u32 f14;
-    u32 f18;
-    u32 f1c;
-    u32 f20;
-    u32 f24;
-    u32 f28;
-    u32 f2c;
-    u32 f30;
-    u32 f34;
-    u32 f38;
-    u32 f3c;
-    u32 f40;
-    u32 f44;
-} fn_1_18784_Cfg_fn_1_2D888;
 
-/* fn_1_2D888 */
-typedef struct {
-    u32 f00;
-    fn_1_18784_Cfg_fn_1_2D888 *cfg;
-    u32 f08;
-    u32 f0c;
-    u32 f10;
-    u32 f14;
-    f32 f18;
-} Src_fn_1_2D888;
 
-/* fn_1_2D888 */
-typedef struct {
-    u32 f00;
-    fn_1_18784_Cfg_fn_1_2D888 *cfg;
-    u32 f08;
-    s32 f0c;
-    Src_fn_1_2D888 *f10;
-    u32 f14;
-    f32 f18;
-    f32 f1c;
-    f32 f20;
-    f32 f24;
-    f32 f28;
-    f32 f2c;
-} Motion_fn_1_2D888;
 
-/* fn_1_2D888 */
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} fn_1_21CFC_Vec_fn_1_2D888;
 
 /* fn_1_2D888 */
 struct fn_1_2D524_Copy200_fn_1_2D888 { char *a[10][5]; };
@@ -732,29 +507,7 @@ struct fn_1_2D524_lbl_1_rodata_BD8_fn_1_2D888 {
     f32 unk_130;
 };
 
-/* fn_1_2D888 */
-typedef struct {
-    u8 pad_0[0x10];
-    u16 x;      /* 0x10 */
-    u16 y;      /* 0x12 */
-    f32 w;      /* 0x14 */
-    f32 h;      /* 0x18 */
-    f32 t;      /* 0x1C */
-    u8 unk_20[0xC2];
-    u8 active;  /* 0xE2 */
-} fn_1_2D888_Box;
 
-/* fn_1_2D888 */
-typedef struct {
-    s32 mode;       /* 0x00 */
-    f32 x;          /* 0x04 */
-    f32 y;          /* 0x08 */
-    f32 z;          /* 0x0C */
-    u8 pad_10[0x1C];
-    f32 alpha;      /* 0x2C */
-    s32 count;      /* 0x30 */
-    u8 pad_34[0x24];
-} fn_1_2D888_Text;
 
 /* fn_1_2DE00 */
 typedef u32 (*GameStepFn)(struct Obj3C30 *gs);
@@ -825,12 +578,6 @@ typedef struct GameSlotTable {
     u8 unk_194[4];
 } GameSlotTable;
 
-/* fn_1_2DE00 */
-typedef struct {
-    u8 pad_0[3];
-    u8 unk_3;
-    u8 pad_4[0x2C];
-} GameObj5108;
 
 /* fn_1_2DE00 */
 /* Racer: see Racer */
@@ -868,14 +615,6 @@ typedef struct {
     u8 pad_0[0x81C0];
 } GameRaceBuf;
 
-/* fn_1_2DF98 */
-typedef struct Node_fn_1_2DF98 {
-    u32 unk_0;
-    u8 pad_4[0x8];
-    s32 count;
-    struct Node_fn_1_2DF98 *children;
-    u8 pad_14[0x50 - 0x14];
-} Node_fn_1_2DF98;
 
 /* fn_1_2DF98 */
 typedef struct StcoliNode_fn_1_2DF98 StcoliNode_fn_1_2DF98;
@@ -889,77 +628,18 @@ struct StcoliNode_fn_1_2DF98 {
     u8 rest[0x3c];
 };
 
-/* fn_1_2DF98 */
-typedef struct StcoliVec_fn_1_2DF98 {
-    u32 x;
-    u32 y;
-    u32 z;
-} StcoliVec_fn_1_2DF98;
 
-/* fn_1_2DF98 */
-typedef struct {
-    unsigned char pad0[0x0c];
-    int count;
-    void *entries;
-} Fn118F28Object_fn_1_2DF98;
 
-/* fn_1_2DF98 */
-typedef struct Fn_1_20258Constants_fn_1_2DF98 {
-    unsigned char pad08[8];
-    f32 value08;
-    f32 value0c;
-    unsigned char pad10[0xb0];
-    f64 valuec0;
-    f32 valuec8;
-    unsigned char padcc[4];
-    f64 valued0;
-} Fn_1_20258Constants_fn_1_2DF98;
 
-/* fn_1_2DF98 */
-typedef struct {
-    u32 f00, f04, f08, f0c, f10, f14, f18, f1c, f20, f24;
-    u32 f28, f2c, f30, f34, f38, f3c, f40, f44;
-} Cfg_fn_1_2DF98;
 
-/* fn_1_2DF98 */
-typedef struct {
-    u8 pad_0[0x4];
-    Cfg_fn_1_2DF98 *cfg;
-    u8 pad_8[0xc];
-    f32 fx;
-    f32 fy;
-    f32 fz;
-    f32 rxv;
-    f32 ryv;
-    f32 rzv;
-    f32 sxv;
-    f32 syv;
-    f32 szv;
-} Entity_fn_1_2DF98;
 
-/* fn_1_2DF98 */
-typedef struct {
-    u32 count;
-    u32 entries[1];
-} Stack_fn_1_2DF98;
 
 /* fn_1_2DF98 */
 struct fn_1_2B478_lbl_801A6D00_fn_1_2DF98 {
     u32 unk_0;
 };
 
-/* fn_1_2DF98 */
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3_fn_1_2DF98;
 
-/* fn_1_2DF98 */
-typedef struct {
-    f32 m[10];
-    f64 d;
-} Mtx_fn_1_2DF98;
 
 /* fn_1_2DF98 */
 struct Pool_fn_1_2DF98 {
@@ -993,78 +673,10 @@ struct fn_1_21950_lbl_1_rodata_6C8_fn_1_2DF98 {
     f32 unk_34;
 };
 
-/* fn_1_2DF98 */
-typedef struct {
-    u8 pad_0[0x30];
-    Vec3_fn_1_2DF98 pos;
-    f32 ax;
-    f32 ay;
-    Vec3_fn_1_2DF98 v0;
-    Vec3_fn_1_2DF98 e;
-    Vec3_fn_1_2DF98 m;
-    f32 d0;
-    f32 d1;
-    Vec3_fn_1_2DF98 o;
-    u32 f7c;
-    u8 pad_80[0x7c];
-    u32 fffc;
-} Rec_fn_1_2DF98;
 
-/* fn_1_2DF98 */
-typedef struct {
-    u32 f00;
-    u32 f04;
-    u32 f08;
-    u32 f0c;
-    u32 f10;
-    u32 f14;
-    u32 f18;
-    u32 f1c;
-    u32 f20;
-    u32 f24;
-    u32 f28;
-    u32 f2c;
-    u32 f30;
-    u32 f34;
-    u32 f38;
-    u32 f3c;
-    u32 f40;
-    u32 f44;
-} fn_1_18784_Cfg_fn_1_2DF98;
 
-/* fn_1_2DF98 */
-typedef struct {
-    u32 f00;
-    fn_1_18784_Cfg_fn_1_2DF98 *cfg;
-    u32 f08;
-    u32 f0c;
-    u32 f10;
-    u32 f14;
-    f32 f18;
-} Src_fn_1_2DF98;
 
-/* fn_1_2DF98 */
-typedef struct {
-    u32 f00;
-    fn_1_18784_Cfg_fn_1_2DF98 *cfg;
-    u32 f08;
-    s32 f0c;
-    Src_fn_1_2DF98 *f10;
-    u32 f14;
-    f32 f18;
-    f32 f1c;
-    f32 f20;
-    f32 f24;
-    f32 f28;
-    f32 f2c;
-} Motion_fn_1_2DF98;
 
-/* fn_1_2DF98 */
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} fn_1_21CFC_Vec_fn_1_2DF98;
 
 /* fn_1_2DF98 */
 struct fn_1_2D524_Copy200_fn_1_2DF98 { char *a[10][5]; };
@@ -1087,14 +699,6 @@ struct fn_1_2D524_lbl_1_rodata_BD8_fn_1_2DF98 {
 /* fn_1_2DF98 */
 /* Obj3C30: see Obj3C30 */
 
-/* fn_1_2E1B8 */
-typedef struct Node_fn_1_2E1B8 {
-    u32 unk_0;
-    u8 pad_4[0x8];
-    s32 count;
-    struct Node_fn_1_2E1B8 *children;
-    u8 pad_14[0x50 - 0x14];
-} Node_fn_1_2E1B8;
 
 /* fn_1_2E1B8 */
 typedef struct StcoliNode_fn_1_2E1B8 StcoliNode_fn_1_2E1B8;
@@ -1108,77 +712,18 @@ struct StcoliNode_fn_1_2E1B8 {
     u8 rest[0x3c];
 };
 
-/* fn_1_2E1B8 */
-typedef struct StcoliVec_fn_1_2E1B8 {
-    u32 x;
-    u32 y;
-    u32 z;
-} StcoliVec_fn_1_2E1B8;
 
-/* fn_1_2E1B8 */
-typedef struct {
-    unsigned char pad0[0x0c];
-    int count;
-    void *entries;
-} Fn118F28Object_fn_1_2E1B8;
 
-/* fn_1_2E1B8 */
-typedef struct Fn_1_20258Constants_fn_1_2E1B8 {
-    unsigned char pad08[8];
-    f32 value08;
-    f32 value0c;
-    unsigned char pad10[0xb0];
-    f64 valuec0;
-    f32 valuec8;
-    unsigned char padcc[4];
-    f64 valued0;
-} Fn_1_20258Constants_fn_1_2E1B8;
 
-/* fn_1_2E1B8 */
-typedef struct {
-    u32 f00, f04, f08, f0c, f10, f14, f18, f1c, f20, f24;
-    u32 f28, f2c, f30, f34, f38, f3c, f40, f44;
-} Cfg_fn_1_2E1B8;
 
-/* fn_1_2E1B8 */
-typedef struct {
-    u8 pad_0[0x4];
-    Cfg_fn_1_2E1B8 *cfg;
-    u8 pad_8[0xc];
-    f32 fx;
-    f32 fy;
-    f32 fz;
-    f32 rxv;
-    f32 ryv;
-    f32 rzv;
-    f32 sxv;
-    f32 syv;
-    f32 szv;
-} Entity_fn_1_2E1B8;
 
-/* fn_1_2E1B8 */
-typedef struct {
-    u32 count;
-    u32 entries[1];
-} Stack_fn_1_2E1B8;
 
 /* fn_1_2E1B8 */
 struct fn_1_2B478_lbl_801A6D00_fn_1_2E1B8 {
     u32 unk_0;
 };
 
-/* fn_1_2E1B8 */
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3_fn_1_2E1B8;
 
-/* fn_1_2E1B8 */
-typedef struct {
-    f32 m[10];
-    f64 d;
-} Mtx_fn_1_2E1B8;
 
 /* fn_1_2E1B8 */
 struct Pool_fn_1_2E1B8 {
@@ -1212,78 +757,10 @@ struct fn_1_21950_lbl_1_rodata_6C8_fn_1_2E1B8 {
     f32 unk_34;
 };
 
-/* fn_1_2E1B8 */
-typedef struct {
-    u8 pad_0[0x30];
-    Vec3_fn_1_2E1B8 pos;
-    f32 ax;
-    f32 ay;
-    Vec3_fn_1_2E1B8 v0;
-    Vec3_fn_1_2E1B8 e;
-    Vec3_fn_1_2E1B8 m;
-    f32 d0;
-    f32 d1;
-    Vec3_fn_1_2E1B8 o;
-    u32 f7c;
-    u8 pad_80[0x7c];
-    u32 fffc;
-} Rec_fn_1_2E1B8;
 
-/* fn_1_2E1B8 */
-typedef struct {
-    u32 f00;
-    u32 f04;
-    u32 f08;
-    u32 f0c;
-    u32 f10;
-    u32 f14;
-    u32 f18;
-    u32 f1c;
-    u32 f20;
-    u32 f24;
-    u32 f28;
-    u32 f2c;
-    u32 f30;
-    u32 f34;
-    u32 f38;
-    u32 f3c;
-    u32 f40;
-    u32 f44;
-} fn_1_18784_Cfg_fn_1_2E1B8;
 
-/* fn_1_2E1B8 */
-typedef struct {
-    u32 f00;
-    fn_1_18784_Cfg_fn_1_2E1B8 *cfg;
-    u32 f08;
-    u32 f0c;
-    u32 f10;
-    u32 f14;
-    f32 f18;
-} Src_fn_1_2E1B8;
 
-/* fn_1_2E1B8 */
-typedef struct {
-    u32 f00;
-    fn_1_18784_Cfg_fn_1_2E1B8 *cfg;
-    u32 f08;
-    s32 f0c;
-    Src_fn_1_2E1B8 *f10;
-    u32 f14;
-    f32 f18;
-    f32 f1c;
-    f32 f20;
-    f32 f24;
-    f32 f28;
-    f32 f2c;
-} Motion_fn_1_2E1B8;
 
-/* fn_1_2E1B8 */
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} fn_1_21CFC_Vec_fn_1_2E1B8;
 
 /* fn_1_2E1B8 */
 struct fn_1_2D524_Copy200_fn_1_2E1B8 { char *a[10][5]; };
@@ -1319,59 +796,11 @@ struct CallbackState {
     u16 unk_14E8;
 };
 
-/* fn_1_2E3B4 */
-typedef struct {
-    u8 pad_0[0xE];
-    u8 unk_E[1];
-    u8 pad_F[4];
-    u8 unk_13[1];
-    u8 pad_14[0x10];
-    u32 unk_24[1];
-    u8 pad_28[0x5C];
-    u16 unk_84;
-    s16 unk_86;
-    u16 unk_88;
-    u16 unk_8A;
-    s16 unk_8C;
-    s16 unk_8E;
-    u32 unk_90;
-    u32 unk_94;
-    s16 unk_98;
-    u16 unk_9A;
-    s16 unk_9C;
-} Arg0;
 
 /* fn_1_2E3B4 */
 /* Racer: see Racer */
 
-/* fn_1_2E928 */
-typedef struct {
-    u8 pad_0[0x4];
-    u16 unk_4;
-    u8 pad_6[0x3];
-    u8 unk_9[5];
-    u8 unk_E[5];
-    u8 unk_13[5];
-    s16 unk_18[6];
-    u32 unk_24[5];
-    u32 unk_38[5];
-    u16 unk_4C[22];
-    u32 unk_78;
-    u8 pad_7C[0x24];
-} StEntry;
 
-/* fn_1_2E928 */
-typedef struct {
-    u8 pad_0[0x5];
-    u8 unk_5;
-    u8 pad_6[0x3];
-    u8 unk_9;
-    u8 pad_A[0x4];
-    u8 unk_E[0x99];
-    u8 unk_A7;
-    u8 pad_A8[0x2C];
-    StEntry entries[1];
-} StState;
 
 /* fn_1_2E928 */
 /* GameRaceRecord: see GameRaceRecord */
@@ -1379,13 +808,6 @@ typedef struct {
 /* fn_1_2E928 */
 /* Racer: see Racer */
 
-/* fn_1_2F294 */
-typedef struct {
-    u8 pad_0[3];
-    u8 unk_3;
-    u8 pad_4[4];
-    f32 unk_8;
-} fn_1_2F294_Widget;
 
 /* fn_1_2FAA0 */
 typedef struct Sig_ADXT_Pause_SJCK_np_fn_1_2FAA0 {
@@ -1418,68 +840,6 @@ struct Sig_ADXT_Pause_SJInterface_np_fn_1_2FAA0 {
     void (*entry_error_func)(Sig_ADXT_Pause_SJ_np_fn_1_2FAA0 *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
 };
 
-/* fn_1_2FAA0 */
-typedef struct Sig_ADXT_Pause_ADXTHandle_np_fn_1_2FAA0 {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Pause_AdxSjdHandle *decoder;
-    Sig_ADXT_Pause_ADXStream *stream;
-    Sig_ADXT_Pause_AXRNAHandle *rna;
-    Sig_ADXT_Pause_SJ_np_fn_1_2FAA0 *stream_sj;
-    Sig_ADXT_Pause_SJ_np_fn_1_2FAA0 *input_sj;
-    Sig_ADXT_Pause_SJ_np_fn_1_2FAA0 *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Pause_ADX_AMP *amplifier;
-    Sig_ADXT_Pause_SJ_np_fn_1_2FAA0 *amplifier_input[2];
-    Sig_ADXT_Pause_SJ_np_fn_1_2FAA0 *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Pause_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} Sig_ADXT_Pause_ADXTHandle_np_fn_1_2FAA0;
 
 /* fn_1_2FAA0 */
 typedef struct Sig_ADXT_Stop_SJCK_np_fn_1_2FAA0 {
@@ -1512,92 +872,11 @@ struct Sig_ADXT_Stop_SJ_np_fn_1_2FAA0 {
     const Sig_ADXT_Stop_SJInterface_np_fn_1_2FAA0 *interface;
 };
 
-/* fn_1_2FAA0 */
-typedef struct Sig_ADXT_Stop_ADXTHandle_np_fn_1_2FAA0 {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Stop_AdxSjdHandle *decoder;
-    Sig_ADXT_Stop_ADXStream *stream;
-    Sig_ADXT_Stop_AXRNAHandle *rna;
-    Sig_ADXT_Stop_SJ_np_fn_1_2FAA0 *stream_sj;
-    Sig_ADXT_Stop_SJ_np_fn_1_2FAA0 *input_sj;
-    Sig_ADXT_Stop_SJ_np_fn_1_2FAA0 *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Stop_ADX_AMP *amplifier;
-    Sig_ADXT_Stop_SJ_np_fn_1_2FAA0 *amplifier_input[2];
-    Sig_ADXT_Stop_SJ_np_fn_1_2FAA0 *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Stop_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} Sig_ADXT_Stop_ADXTHandle_np_fn_1_2FAA0;
 
-/* fn_1_2FAA0 */
-typedef struct {
-    u8 unk[0xb];
-    u8 value;
-} Entry_np_fn_1_2FAA0;
 
 /* fn_1_2FAA0 */
 /* GameEntry: see GameEntry */
 
-/* fn_1_2FAA0 */
-typedef struct {
-    u8 pad[0x2f8];
-    GXColor value_2f8;
-    GXColor value_2fc;
-    u32 value_300;
-    u32 value_304;
-    u32 value_308;
-    u32 value_30c;
-    u32 value_310;
-    u32 value_314;
-    u32 value_318;
-    u32 value_31c;
-} Fn40710Config_np_fn_1_2FAA0;
 
 /* fn_1_2FDBC */
 struct fn_1_2FDBC_sub {
@@ -1734,13 +1013,6 @@ typedef struct {
     u32 unk_1C;
 } BurnerWork;
 
-/* fn_1_30054 */
-typedef struct {
-    u32 flags;
-    u8 pad_4[2];
-    u8 id;
-    u8 pad_7[0x14B5];
-} BurnerSub;
 
 /* fn_1_30054 */
 /* BurnerSlot: see BurnerSlot */
@@ -1792,42 +1064,9 @@ struct BurnerSlot {
 };
 /* BurnerSlot: see BurnerSlot */
 
-/* fn_1_31C3C */
-typedef struct RaceResult {
-    u8 pad_0[0x18];
-    u16 speed[6];   /* 0x18 */
-    u32 time[5];    /* 0x24 */
-    u32 lap[5];     /* 0x38 */
-    u8 pad_4C[0x30];
-    u8 c7C;
-    u8 c7D;
-    u8 c7E;
-    u8 pad_7F;
-    u8 c80;
-    u8 c81;
-    u8 c82;
-} RaceResult;
 
-/* fn_1_31C3C */
-typedef struct Obj801A66CC {
-    u8 pad_0[0x8B4];
-    u8 b8B4;
-    u8 b8B5;
-    u16 h8B6;
-} Obj801A66CC;
 
-/* fn_1_31C3C */
-typedef struct Obj8B3A0 {
-    u8 pad_0[0x90];
-    s16 unk_90;
-} Obj8B3A0;
 
-/* fn_1_320A4 */
-typedef struct {
-    u8 pad_0[8];
-    u16 unk_8;
-    u8 pad_A[0xA];
-} GameEntry9F8;
 
 /* fn_1_320A4 */
 typedef struct {
@@ -1868,68 +1107,6 @@ struct Sig_ADXT_Pause_SJInterface_np_fn_1_32200 {
     void (*entry_error_func)(Sig_ADXT_Pause_SJ_np_fn_1_32200 *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
 };
 
-/* fn_1_32200 */
-typedef struct Sig_ADXT_Pause_ADXTHandle_np_fn_1_32200 {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Pause_AdxSjdHandle *decoder;
-    Sig_ADXT_Pause_ADXStream *stream;
-    Sig_ADXT_Pause_AXRNAHandle *rna;
-    Sig_ADXT_Pause_SJ_np_fn_1_32200 *stream_sj;
-    Sig_ADXT_Pause_SJ_np_fn_1_32200 *input_sj;
-    Sig_ADXT_Pause_SJ_np_fn_1_32200 *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Pause_ADX_AMP *amplifier;
-    Sig_ADXT_Pause_SJ_np_fn_1_32200 *amplifier_input[2];
-    Sig_ADXT_Pause_SJ_np_fn_1_32200 *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Pause_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} Sig_ADXT_Pause_ADXTHandle_np_fn_1_32200;
 
 /* fn_1_32200 */
 typedef struct Sig_ADXT_Stop_SJCK_np_fn_1_32200 {
@@ -1962,92 +1139,11 @@ struct Sig_ADXT_Stop_SJ_np_fn_1_32200 {
     const Sig_ADXT_Stop_SJInterface_np_fn_1_32200 *interface;
 };
 
-/* fn_1_32200 */
-typedef struct Sig_ADXT_Stop_ADXTHandle_np_fn_1_32200 {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Stop_AdxSjdHandle *decoder;
-    Sig_ADXT_Stop_ADXStream *stream;
-    Sig_ADXT_Stop_AXRNAHandle *rna;
-    Sig_ADXT_Stop_SJ_np_fn_1_32200 *stream_sj;
-    Sig_ADXT_Stop_SJ_np_fn_1_32200 *input_sj;
-    Sig_ADXT_Stop_SJ_np_fn_1_32200 *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Stop_ADX_AMP *amplifier;
-    Sig_ADXT_Stop_SJ_np_fn_1_32200 *amplifier_input[2];
-    Sig_ADXT_Stop_SJ_np_fn_1_32200 *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Stop_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} Sig_ADXT_Stop_ADXTHandle_np_fn_1_32200;
 
-/* fn_1_32200 */
-typedef struct {
-    u8 unk[0xb];
-    u8 value;
-} Entry_np_fn_1_32200;
 
 /* fn_1_32200 */
 /* GameEntry: see GameEntry */
 
-/* fn_1_32200 */
-typedef struct {
-    u8 pad[0x2f8];
-    GXColor value_2f8;
-    GXColor value_2fc;
-    u32 value_300;
-    u32 value_304;
-    u32 value_308;
-    u32 value_30c;
-    u32 value_310;
-    u32 value_314;
-    u32 value_318;
-    u32 value_31c;
-} Fn40710Config_np_fn_1_32200;
 
 /* fn_1_32200 */
 /* Obj3C30: see Obj3C30 */
@@ -2087,25 +1183,10 @@ struct fn_1_327F8_lbl_1_bss_25B88 {
 /* fn_1_32A40 */
 /* GameRaceRecord: see GameRaceRecord */
 
-/* fn_1_32A40 */
-typedef struct {
-    u8 pad_0[0x2A];
-    s16 unk_2A;
-    u8 pad_2C[0x4];
-} GameHead;
 
 /* fn_1_32A40 */
 /* GameRaceRecord: see GameRaceRecord */
 
-/* fn_1_32A40 */
-typedef struct {
-    u8 pad_0[0x4];
-    f32 zero;
-    u8 pad_8[0x4];
-    f32 one;
-    u8 pad_10[0x1E4 - 0x10];
-    f32 hundred;
-} GameRodata;
 
 /* fn_1_32A40 */
 typedef struct {
@@ -2150,68 +1231,6 @@ struct Sig_ADXT_Pause_SJInterface_np_fn_1_331EC {
     void (*entry_error_func)(Sig_ADXT_Pause_SJ_np_fn_1_331EC *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
 };
 
-/* fn_1_331EC */
-typedef struct Sig_ADXT_Pause_ADXTHandle_np_fn_1_331EC {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Pause_AdxSjdHandle *decoder;
-    Sig_ADXT_Pause_ADXStream *stream;
-    Sig_ADXT_Pause_AXRNAHandle *rna;
-    Sig_ADXT_Pause_SJ_np_fn_1_331EC *stream_sj;
-    Sig_ADXT_Pause_SJ_np_fn_1_331EC *input_sj;
-    Sig_ADXT_Pause_SJ_np_fn_1_331EC *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Pause_ADX_AMP *amplifier;
-    Sig_ADXT_Pause_SJ_np_fn_1_331EC *amplifier_input[2];
-    Sig_ADXT_Pause_SJ_np_fn_1_331EC *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Pause_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} Sig_ADXT_Pause_ADXTHandle_np_fn_1_331EC;
 
 /* fn_1_331EC */
 typedef struct Sig_ADXT_Stop_SJCK_np_fn_1_331EC {
@@ -2244,92 +1263,11 @@ struct Sig_ADXT_Stop_SJ_np_fn_1_331EC {
     const Sig_ADXT_Stop_SJInterface_np_fn_1_331EC *interface;
 };
 
-/* fn_1_331EC */
-typedef struct Sig_ADXT_Stop_ADXTHandle_np_fn_1_331EC {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Stop_AdxSjdHandle *decoder;
-    Sig_ADXT_Stop_ADXStream *stream;
-    Sig_ADXT_Stop_AXRNAHandle *rna;
-    Sig_ADXT_Stop_SJ_np_fn_1_331EC *stream_sj;
-    Sig_ADXT_Stop_SJ_np_fn_1_331EC *input_sj;
-    Sig_ADXT_Stop_SJ_np_fn_1_331EC *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Stop_ADX_AMP *amplifier;
-    Sig_ADXT_Stop_SJ_np_fn_1_331EC *amplifier_input[2];
-    Sig_ADXT_Stop_SJ_np_fn_1_331EC *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Stop_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} Sig_ADXT_Stop_ADXTHandle_np_fn_1_331EC;
 
-/* fn_1_331EC */
-typedef struct {
-    u8 unk[0xb];
-    u8 value;
-} Entry_np_fn_1_331EC;
 
 /* fn_1_331EC */
 /* GameEntry: see GameEntry */
 
-/* fn_1_331EC */
-typedef struct {
-    u8 pad[0x2f8];
-    GXColor value_2f8;
-    GXColor value_2fc;
-    u32 value_300;
-    u32 value_304;
-    u32 value_308;
-    u32 value_30c;
-    u32 value_310;
-    u32 value_314;
-    u32 value_318;
-    u32 value_31c;
-} Fn40710Config_np_fn_1_331EC;
 
 /* fn_1_331EC */
 /* GameRaceRecord: see GameRaceRecord */
@@ -2402,16 +1340,6 @@ typedef struct Obj3C30 {
 /* fn_1_331EC */
 typedef struct Input { u32 head; f32 f4,f8,fc,f10,f14; u8 pad18[0x1c]; f32 f34; u8 pad38[0xc]; f32 f44; u8 pad48[0x70]; } Input;
 
-/* fn_1_33890 */
-typedef struct {
-    u8 pad_0[0x5];
-    u8 unk_5;
-    u8 pad_6[0x4];
-    u8 unk_A;
-    u8 pad_B[0x1];
-    u8 unk_C;
-    u8 unk_D;
-} Fn33890Arg;
 
 /* fn_1_34924 */
 /* Obj3C30: see Obj3C30 */
@@ -2511,68 +1439,6 @@ struct Sig_ADXT_Pause_SJInterface_np_fn_1_34AC0 {
     void (*entry_error_func)(Sig_ADXT_Pause_SJ_np_fn_1_34AC0 *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
 };
 
-/* fn_1_34AC0 */
-typedef struct Sig_ADXT_Pause_ADXTHandle_np_fn_1_34AC0 {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Pause_AdxSjdHandle *decoder;
-    Sig_ADXT_Pause_ADXStream *stream;
-    Sig_ADXT_Pause_AXRNAHandle *rna;
-    Sig_ADXT_Pause_SJ_np_fn_1_34AC0 *stream_sj;
-    Sig_ADXT_Pause_SJ_np_fn_1_34AC0 *input_sj;
-    Sig_ADXT_Pause_SJ_np_fn_1_34AC0 *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Pause_ADX_AMP *amplifier;
-    Sig_ADXT_Pause_SJ_np_fn_1_34AC0 *amplifier_input[2];
-    Sig_ADXT_Pause_SJ_np_fn_1_34AC0 *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Pause_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} Sig_ADXT_Pause_ADXTHandle_np_fn_1_34AC0;
 
 /* fn_1_34AC0 */
 typedef struct Sig_ADXT_Stop_SJCK_np_fn_1_34AC0 {
@@ -2605,92 +1471,11 @@ struct Sig_ADXT_Stop_SJ_np_fn_1_34AC0 {
     const Sig_ADXT_Stop_SJInterface_np_fn_1_34AC0 *interface;
 };
 
-/* fn_1_34AC0 */
-typedef struct Sig_ADXT_Stop_ADXTHandle_np_fn_1_34AC0 {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Stop_AdxSjdHandle *decoder;
-    Sig_ADXT_Stop_ADXStream *stream;
-    Sig_ADXT_Stop_AXRNAHandle *rna;
-    Sig_ADXT_Stop_SJ_np_fn_1_34AC0 *stream_sj;
-    Sig_ADXT_Stop_SJ_np_fn_1_34AC0 *input_sj;
-    Sig_ADXT_Stop_SJ_np_fn_1_34AC0 *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Stop_ADX_AMP *amplifier;
-    Sig_ADXT_Stop_SJ_np_fn_1_34AC0 *amplifier_input[2];
-    Sig_ADXT_Stop_SJ_np_fn_1_34AC0 *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Stop_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} Sig_ADXT_Stop_ADXTHandle_np_fn_1_34AC0;
 
-/* fn_1_34AC0 */
-typedef struct {
-    u8 unk[0xb];
-    u8 value;
-} Entry_np_fn_1_34AC0;
 
 /* fn_1_34AC0 */
 /* GameEntry: see GameEntry */
 
-/* fn_1_34AC0 */
-typedef struct {
-    u8 pad[0x2f8];
-    GXColor value_2f8;
-    GXColor value_2fc;
-    u32 value_300;
-    u32 value_304;
-    u32 value_308;
-    u32 value_30c;
-    u32 value_310;
-    u32 value_314;
-    u32 value_318;
-    u32 value_31c;
-} Fn40710Config_np_fn_1_34AC0;
 
 /* fn_1_34E08 */
 struct fn_1_34E08_lbl_1_bss_8B3A0 {
@@ -2707,62 +1492,10 @@ typedef struct {
     u8 unk_4A258[0x4A248];
 } InitObj;
 
-/* fn_1_34F38 */
-typedef struct {
-    u8 pad_0[8];
-    f32 unk_8;
-} Obj_1_86254;
 
-/* fn_1_3522C */
-typedef struct {
-    u32 flags;
-    u8 pad_4;
-    u8 mode;
-    u8 pad_6[2];
-    u8 humans;
-    u8 total;
-    u8 total2;
-    u8 unk_B;
-    u8 unk_C;
-    u8 humans2;
-    u8 order[0x14A8 - 0xE];
-    u8 unk_14A8[0x14D0 - 0x14A8];
-} GameObj30;
 
-/* fn_1_3522C */
-typedef struct {
-    u8 pad_0[3];
-    u8 flags;
-    u8 pad_4[0x30 - 4];
-} GameObj1508;
 
-/* fn_1_3522C */
-typedef struct {
-    u16 unk_0;
-    u8 unk_2;
-    u8 unk_3;
-    u8 pad_4[0xC];
-    u16 unk_10;
-    u16 unk_12;
-    u8 pad_14[8];
-    f32 unk_1C;
-    u8 unk_20;
-    u8 pad_21[0xE0 - 0x21];
-    u8 unk_E0;
-    u8 unk_E1;
-    u8 unk_E2;
-    u8 unk_E3;
-    u8 unk_E4;
-    u8 unk_E5;
-    u8 pad_E6[5];
-    u8 unk_EB;
-    u8 pad_EC[0x104 - 0xEC];
-} GameObj1538;
 
-/* fn_1_3522C */
-typedef struct {
-    u8 b[5];
-} GameEntry5;
 
 /* fn_1_359B8 */
 typedef struct GameEntrant {
@@ -2832,12 +1565,6 @@ struct fn_1_37E98_lbl_1_bss_3C00 {
     u32 unk_1500;
 };
 
-/* fn_1_384E8 */
-typedef struct {
-    u8 pad[6];
-    u8 unk_06;
-    u8 rest[0x14B1];
-} Sub30;
 
 /* fn_1_385A4 */
 typedef struct Sig_ADXT_Pause_SJCK_np_fn_1_385A4 {
@@ -2870,68 +1597,6 @@ struct Sig_ADXT_Pause_SJInterface_np_fn_1_385A4 {
     void (*entry_error_func)(Sig_ADXT_Pause_SJ_np_fn_1_385A4 *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
 };
 
-/* fn_1_385A4 */
-typedef struct Sig_ADXT_Pause_ADXTHandle_np_fn_1_385A4 {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Pause_AdxSjdHandle *decoder;
-    Sig_ADXT_Pause_ADXStream *stream;
-    Sig_ADXT_Pause_AXRNAHandle *rna;
-    Sig_ADXT_Pause_SJ_np_fn_1_385A4 *stream_sj;
-    Sig_ADXT_Pause_SJ_np_fn_1_385A4 *input_sj;
-    Sig_ADXT_Pause_SJ_np_fn_1_385A4 *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Pause_ADX_AMP *amplifier;
-    Sig_ADXT_Pause_SJ_np_fn_1_385A4 *amplifier_input[2];
-    Sig_ADXT_Pause_SJ_np_fn_1_385A4 *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Pause_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} Sig_ADXT_Pause_ADXTHandle_np_fn_1_385A4;
 
 /* fn_1_385A4 */
 typedef struct Sig_ADXT_Stop_SJCK_np_fn_1_385A4 {
@@ -2964,97 +1629,12 @@ struct Sig_ADXT_Stop_SJ_np_fn_1_385A4 {
     const Sig_ADXT_Stop_SJInterface_np_fn_1_385A4 *interface;
 };
 
-/* fn_1_385A4 */
-typedef struct Sig_ADXT_Stop_ADXTHandle_np_fn_1_385A4 {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Stop_AdxSjdHandle *decoder;
-    Sig_ADXT_Stop_ADXStream *stream;
-    Sig_ADXT_Stop_AXRNAHandle *rna;
-    Sig_ADXT_Stop_SJ_np_fn_1_385A4 *stream_sj;
-    Sig_ADXT_Stop_SJ_np_fn_1_385A4 *input_sj;
-    Sig_ADXT_Stop_SJ_np_fn_1_385A4 *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Stop_ADX_AMP *amplifier;
-    Sig_ADXT_Stop_SJ_np_fn_1_385A4 *amplifier_input[2];
-    Sig_ADXT_Stop_SJ_np_fn_1_385A4 *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Stop_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} Sig_ADXT_Stop_ADXTHandle_np_fn_1_385A4;
 
-/* fn_1_385A4 */
-typedef struct {
-    u8 unk[0xb];
-    u8 value;
-} Entry_np_fn_1_385A4;
 
 /* fn_1_385A4 */
 /* GameEntry: see GameEntry */
 
-/* fn_1_385A4 */
-typedef struct {
-    u8 pad[0x2f8];
-    GXColor value_2f8;
-    GXColor value_2fc;
-    u32 value_300;
-    u32 value_304;
-    u32 value_308;
-    u32 value_30c;
-    u32 value_310;
-    u32 value_314;
-    u32 value_318;
-    u32 value_31c;
-} Fn40710Config_np_fn_1_385A4;
 
-/* fn_1_385A4 */
-typedef struct Sig_fn_1_12F30C_Fn1_12F30CState {
-    s32 value;
-} Sig_fn_1_12F30C_Fn1_12F30CState;
 
 /* fn_1_385A4 */
 struct fn_1_385A4_sub {
@@ -3105,11 +1685,6 @@ typedef struct GameRecord {
     u8 pad_9[0x17];
 } GameRecord;
 
-/* fn_1_3867C */
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-} Obj_1_bss_8B5F4;
 
 /* fn_1_3867C */
 typedef enum { GAME_SHIFT_SINGLE = 0, GAME_SHIFT_MULTI = 4 } GameShift;
@@ -3129,12 +1704,6 @@ typedef struct {
 /* fn_1_38CF4 */
 /* GameCar: see GameCar */
 
-/* fn_1_38CF4 */
-typedef struct {
-    u8 pad_0[0x3B8];
-    s16 unk_3B8;
-    u8 pad_3BA[0x440 - 0x3BA];
-} fn_1_38CF4_Slot;
 
 /* fn_1_3908C */
 struct fn_1_3908C_lbl_1_bss_25B88 {
@@ -3171,8 +1740,6 @@ struct Sig_fn_8004BD5C_fn_8004BD5C_Arg0 { u8 pad_0[0x71]; s8 unk_71; };
 /* fn_1_391F0 */
 struct fn_1_391F0_st30 { u8 pad_0[5]; u8 unk_5; u8 unk_6; };
 
-/* fn_1_391F0 */
-typedef struct GameElem9F8 { u8 pad_0[8]; u16 unk_8; u8 pad_A[0xA]; } GameElem9F8;
 
 /* fn_1_39420 */
 typedef struct Sig_ADXT_Pause_SJCK_np_fn_1_39420 {
@@ -3205,68 +1772,6 @@ struct Sig_ADXT_Pause_SJInterface_np_fn_1_39420 {
     void (*entry_error_func)(Sig_ADXT_Pause_SJ_np_fn_1_39420 *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
 };
 
-/* fn_1_39420 */
-typedef struct Sig_ADXT_Pause_ADXTHandle_np_fn_1_39420 {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Pause_AdxSjdHandle *decoder;
-    Sig_ADXT_Pause_ADXStream *stream;
-    Sig_ADXT_Pause_AXRNAHandle *rna;
-    Sig_ADXT_Pause_SJ_np_fn_1_39420 *stream_sj;
-    Sig_ADXT_Pause_SJ_np_fn_1_39420 *input_sj;
-    Sig_ADXT_Pause_SJ_np_fn_1_39420 *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Pause_ADX_AMP *amplifier;
-    Sig_ADXT_Pause_SJ_np_fn_1_39420 *amplifier_input[2];
-    Sig_ADXT_Pause_SJ_np_fn_1_39420 *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Pause_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} Sig_ADXT_Pause_ADXTHandle_np_fn_1_39420;
 
 /* fn_1_39420 */
 typedef struct Sig_ADXT_Stop_SJCK_np_fn_1_39420 {
@@ -3299,105 +1804,13 @@ struct Sig_ADXT_Stop_SJ_np_fn_1_39420 {
     const Sig_ADXT_Stop_SJInterface_np_fn_1_39420 *interface;
 };
 
-/* fn_1_39420 */
-typedef struct Sig_ADXT_Stop_ADXTHandle_np_fn_1_39420 {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Stop_AdxSjdHandle *decoder;
-    Sig_ADXT_Stop_ADXStream *stream;
-    Sig_ADXT_Stop_AXRNAHandle *rna;
-    Sig_ADXT_Stop_SJ_np_fn_1_39420 *stream_sj;
-    Sig_ADXT_Stop_SJ_np_fn_1_39420 *input_sj;
-    Sig_ADXT_Stop_SJ_np_fn_1_39420 *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Stop_ADX_AMP *amplifier;
-    Sig_ADXT_Stop_SJ_np_fn_1_39420 *amplifier_input[2];
-    Sig_ADXT_Stop_SJ_np_fn_1_39420 *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Stop_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} Sig_ADXT_Stop_ADXTHandle_np_fn_1_39420;
 
-/* fn_1_39420 */
-typedef struct {
-    u8 unk[0xb];
-    u8 value;
-} Entry_np_fn_1_39420;
 
 /* fn_1_39420 */
 /* GameEntry: see GameEntry */
 
-/* fn_1_39420 */
-typedef struct {
-    u8 pad[0x2f8];
-    GXColor value_2f8;
-    GXColor value_2fc;
-    u32 value_300;
-    u32 value_304;
-    u32 value_308;
-    u32 value_30c;
-    u32 value_310;
-    u32 value_314;
-    u32 value_318;
-    u32 value_31c;
-} Fn40710Config_np_fn_1_39420;
 
-/* fn_1_39420 */
-typedef struct {
-    u8 pad_0[5];
-    u8 unk_5;
-    u8 pad_1[3];
-    u8 unk_9;
-} St_30;
 
-/* fn_1_3A044 */
-typedef struct GameEntryC {
-    u8 data[0xA0];
-} GameEntryC;
 
 /* fn_1_3A044 */
 /* Obj3C30: see Obj3C30 */
@@ -3433,68 +1846,6 @@ struct Sig_ADXT_Pause_SJInterface_np_fn_1_3AEC4 {
     void (*entry_error_func)(Sig_ADXT_Pause_SJ_np_fn_1_3AEC4 *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
 };
 
-/* fn_1_3AEC4 */
-typedef struct Sig_ADXT_Pause_ADXTHandle_np_fn_1_3AEC4 {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Pause_AdxSjdHandle *decoder;
-    Sig_ADXT_Pause_ADXStream *stream;
-    Sig_ADXT_Pause_AXRNAHandle *rna;
-    Sig_ADXT_Pause_SJ_np_fn_1_3AEC4 *stream_sj;
-    Sig_ADXT_Pause_SJ_np_fn_1_3AEC4 *input_sj;
-    Sig_ADXT_Pause_SJ_np_fn_1_3AEC4 *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Pause_ADX_AMP *amplifier;
-    Sig_ADXT_Pause_SJ_np_fn_1_3AEC4 *amplifier_input[2];
-    Sig_ADXT_Pause_SJ_np_fn_1_3AEC4 *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Pause_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} Sig_ADXT_Pause_ADXTHandle_np_fn_1_3AEC4;
 
 /* fn_1_3AEC4 */
 typedef struct Sig_ADXT_Stop_SJCK_np_fn_1_3AEC4 {
@@ -3527,97 +1878,12 @@ struct Sig_ADXT_Stop_SJ_np_fn_1_3AEC4 {
     const Sig_ADXT_Stop_SJInterface_np_fn_1_3AEC4 *interface;
 };
 
-/* fn_1_3AEC4 */
-typedef struct Sig_ADXT_Stop_ADXTHandle_np_fn_1_3AEC4 {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Stop_AdxSjdHandle *decoder;
-    Sig_ADXT_Stop_ADXStream *stream;
-    Sig_ADXT_Stop_AXRNAHandle *rna;
-    Sig_ADXT_Stop_SJ_np_fn_1_3AEC4 *stream_sj;
-    Sig_ADXT_Stop_SJ_np_fn_1_3AEC4 *input_sj;
-    Sig_ADXT_Stop_SJ_np_fn_1_3AEC4 *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Stop_ADX_AMP *amplifier;
-    Sig_ADXT_Stop_SJ_np_fn_1_3AEC4 *amplifier_input[2];
-    Sig_ADXT_Stop_SJ_np_fn_1_3AEC4 *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Stop_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} Sig_ADXT_Stop_ADXTHandle_np_fn_1_3AEC4;
 
-/* fn_1_3AEC4 */
-typedef struct {
-    u8 unk[0xb];
-    u8 value;
-} Entry_np_fn_1_3AEC4;
 
 /* fn_1_3AEC4 */
 /* GameEntry: see GameEntry */
 
-/* fn_1_3AEC4 */
-typedef struct {
-    u8 pad[0x2f8];
-    GXColor value_2f8;
-    GXColor value_2fc;
-    u32 value_300;
-    u32 value_304;
-    u32 value_308;
-    u32 value_30c;
-    u32 value_310;
-    u32 value_314;
-    u32 value_318;
-    u32 value_31c;
-} Fn40710Config_np_fn_1_3AEC4;
 
-/* fn_1_3CDB0 */
-typedef struct Obj_1_bss_7EFD8_fn_1_3CDB0 {
-    u32 unk_0;
-} Obj_1_bss_7EFD8_fn_1_3CDB0;
 
 /* fn_1_3DB9C */
 typedef struct Sig_ADXT_Pause_SJCK_np_fn_1_3DB9C {
@@ -3650,68 +1916,6 @@ struct Sig_ADXT_Pause_SJInterface_np_fn_1_3DB9C {
     void (*entry_error_func)(Sig_ADXT_Pause_SJ_np_fn_1_3DB9C *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
 };
 
-/* fn_1_3DB9C */
-typedef struct Sig_ADXT_Pause_ADXTHandle_np_fn_1_3DB9C {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Pause_AdxSjdHandle *decoder;
-    Sig_ADXT_Pause_ADXStream *stream;
-    Sig_ADXT_Pause_AXRNAHandle *rna;
-    Sig_ADXT_Pause_SJ_np_fn_1_3DB9C *stream_sj;
-    Sig_ADXT_Pause_SJ_np_fn_1_3DB9C *input_sj;
-    Sig_ADXT_Pause_SJ_np_fn_1_3DB9C *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Pause_ADX_AMP *amplifier;
-    Sig_ADXT_Pause_SJ_np_fn_1_3DB9C *amplifier_input[2];
-    Sig_ADXT_Pause_SJ_np_fn_1_3DB9C *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Pause_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} Sig_ADXT_Pause_ADXTHandle_np_fn_1_3DB9C;
 
 /* fn_1_3DB9C */
 typedef struct Sig_ADXT_Stop_SJCK_np_fn_1_3DB9C {
@@ -3744,92 +1948,11 @@ struct Sig_ADXT_Stop_SJ_np_fn_1_3DB9C {
     const Sig_ADXT_Stop_SJInterface_np_fn_1_3DB9C *interface;
 };
 
-/* fn_1_3DB9C */
-typedef struct Sig_ADXT_Stop_ADXTHandle_np_fn_1_3DB9C {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Stop_AdxSjdHandle *decoder;
-    Sig_ADXT_Stop_ADXStream *stream;
-    Sig_ADXT_Stop_AXRNAHandle *rna;
-    Sig_ADXT_Stop_SJ_np_fn_1_3DB9C *stream_sj;
-    Sig_ADXT_Stop_SJ_np_fn_1_3DB9C *input_sj;
-    Sig_ADXT_Stop_SJ_np_fn_1_3DB9C *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Stop_ADX_AMP *amplifier;
-    Sig_ADXT_Stop_SJ_np_fn_1_3DB9C *amplifier_input[2];
-    Sig_ADXT_Stop_SJ_np_fn_1_3DB9C *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Stop_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} Sig_ADXT_Stop_ADXTHandle_np_fn_1_3DB9C;
 
-/* fn_1_3DB9C */
-typedef struct {
-    u8 unk[0xb];
-    u8 value;
-} Entry_np_fn_1_3DB9C;
 
 /* fn_1_3DB9C */
 /* GameEntry: see GameEntry */
 
-/* fn_1_3DB9C */
-typedef struct {
-    u8 pad[0x2f8];
-    GXColor value_2f8;
-    GXColor value_2fc;
-    u32 value_300;
-    u32 value_304;
-    u32 value_308;
-    u32 value_30c;
-    u32 value_310;
-    u32 value_314;
-    u32 value_318;
-    u32 value_31c;
-} Fn40710Config_np_fn_1_3DB9C;
 
 /* fn_1_3DE80 */
 typedef struct {
@@ -3867,68 +1990,6 @@ struct Sig_ADXT_Pause_SJInterface_np_fn_1_3E62C {
     void (*entry_error_func)(Sig_ADXT_Pause_SJ_np_fn_1_3E62C *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
 };
 
-/* fn_1_3E62C */
-typedef struct Sig_ADXT_Pause_ADXTHandle_np_fn_1_3E62C {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Pause_AdxSjdHandle *decoder;
-    Sig_ADXT_Pause_ADXStream *stream;
-    Sig_ADXT_Pause_AXRNAHandle *rna;
-    Sig_ADXT_Pause_SJ_np_fn_1_3E62C *stream_sj;
-    Sig_ADXT_Pause_SJ_np_fn_1_3E62C *input_sj;
-    Sig_ADXT_Pause_SJ_np_fn_1_3E62C *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Pause_ADX_AMP *amplifier;
-    Sig_ADXT_Pause_SJ_np_fn_1_3E62C *amplifier_input[2];
-    Sig_ADXT_Pause_SJ_np_fn_1_3E62C *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Pause_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} Sig_ADXT_Pause_ADXTHandle_np_fn_1_3E62C;
 
 /* fn_1_3E62C */
 typedef struct Sig_ADXT_Stop_SJCK_np_fn_1_3E62C {
@@ -3961,92 +2022,11 @@ struct Sig_ADXT_Stop_SJ_np_fn_1_3E62C {
     const Sig_ADXT_Stop_SJInterface_np_fn_1_3E62C *interface;
 };
 
-/* fn_1_3E62C */
-typedef struct Sig_ADXT_Stop_ADXTHandle_np_fn_1_3E62C {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Stop_AdxSjdHandle *decoder;
-    Sig_ADXT_Stop_ADXStream *stream;
-    Sig_ADXT_Stop_AXRNAHandle *rna;
-    Sig_ADXT_Stop_SJ_np_fn_1_3E62C *stream_sj;
-    Sig_ADXT_Stop_SJ_np_fn_1_3E62C *input_sj;
-    Sig_ADXT_Stop_SJ_np_fn_1_3E62C *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Stop_ADX_AMP *amplifier;
-    Sig_ADXT_Stop_SJ_np_fn_1_3E62C *amplifier_input[2];
-    Sig_ADXT_Stop_SJ_np_fn_1_3E62C *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Stop_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} Sig_ADXT_Stop_ADXTHandle_np_fn_1_3E62C;
 
-/* fn_1_3E62C */
-typedef struct {
-    u8 unk[0xb];
-    u8 value;
-} Entry_np_fn_1_3E62C;
 
 /* fn_1_3E62C */
 /* GameEntry: see GameEntry */
 
-/* fn_1_3E62C */
-typedef struct {
-    u8 pad[0x2f8];
-    GXColor value_2f8;
-    GXColor value_2fc;
-    u32 value_300;
-    u32 value_304;
-    u32 value_308;
-    u32 value_30c;
-    u32 value_310;
-    u32 value_314;
-    u32 value_318;
-    u32 value_31c;
-} Fn40710Config_np_fn_1_3E62C;
 
 /* fn_1_3EA90 */
 typedef struct Sig_ADXT_Pause_SJCK_np_fn_1_3EA90 {
@@ -4079,68 +2059,6 @@ struct Sig_ADXT_Pause_SJInterface_np_fn_1_3EA90 {
     void (*entry_error_func)(Sig_ADXT_Pause_SJ_np_fn_1_3EA90 *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
 };
 
-/* fn_1_3EA90 */
-typedef struct Sig_ADXT_Pause_ADXTHandle_np_fn_1_3EA90 {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Pause_AdxSjdHandle *decoder;
-    Sig_ADXT_Pause_ADXStream *stream;
-    Sig_ADXT_Pause_AXRNAHandle *rna;
-    Sig_ADXT_Pause_SJ_np_fn_1_3EA90 *stream_sj;
-    Sig_ADXT_Pause_SJ_np_fn_1_3EA90 *input_sj;
-    Sig_ADXT_Pause_SJ_np_fn_1_3EA90 *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Pause_ADX_AMP *amplifier;
-    Sig_ADXT_Pause_SJ_np_fn_1_3EA90 *amplifier_input[2];
-    Sig_ADXT_Pause_SJ_np_fn_1_3EA90 *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Pause_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} Sig_ADXT_Pause_ADXTHandle_np_fn_1_3EA90;
 
 /* fn_1_3EA90 */
 typedef struct Sig_ADXT_Stop_SJCK_np_fn_1_3EA90 {
@@ -4173,92 +2091,11 @@ struct Sig_ADXT_Stop_SJ_np_fn_1_3EA90 {
     const Sig_ADXT_Stop_SJInterface_np_fn_1_3EA90 *interface;
 };
 
-/* fn_1_3EA90 */
-typedef struct Sig_ADXT_Stop_ADXTHandle_np_fn_1_3EA90 {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Stop_AdxSjdHandle *decoder;
-    Sig_ADXT_Stop_ADXStream *stream;
-    Sig_ADXT_Stop_AXRNAHandle *rna;
-    Sig_ADXT_Stop_SJ_np_fn_1_3EA90 *stream_sj;
-    Sig_ADXT_Stop_SJ_np_fn_1_3EA90 *input_sj;
-    Sig_ADXT_Stop_SJ_np_fn_1_3EA90 *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Stop_ADX_AMP *amplifier;
-    Sig_ADXT_Stop_SJ_np_fn_1_3EA90 *amplifier_input[2];
-    Sig_ADXT_Stop_SJ_np_fn_1_3EA90 *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Stop_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} Sig_ADXT_Stop_ADXTHandle_np_fn_1_3EA90;
 
-/* fn_1_3EA90 */
-typedef struct {
-    u8 unk[0xb];
-    u8 value;
-} Entry_np_fn_1_3EA90;
 
 /* fn_1_3EA90 */
 /* GameEntry: see GameEntry */
 
-/* fn_1_3EA90 */
-typedef struct {
-    u8 pad[0x2f8];
-    GXColor value_2f8;
-    GXColor value_2fc;
-    u32 value_300;
-    u32 value_304;
-    u32 value_308;
-    u32 value_30c;
-    u32 value_310;
-    u32 value_314;
-    u32 value_318;
-    u32 value_31c;
-} Fn40710Config_np_fn_1_3EA90;
 
 /* fn_1_3F2A0 */
 typedef struct {
@@ -4307,40 +2144,8 @@ typedef struct {
     Vec3 unk_50;
 } ObjB;
 
-/* fn_1_3F8EC */
-typedef struct {
-    u8 pad_0[0x4];
-    f32 unk_4;
-    u8 pad_8[0x48];
-    f64 unk_50;
-    u8 pad_58[0xE0];
-    f64 unk_138;
-    u8 pad_140[0x10];
-    f32 unk_150;
-    u8 pad_154[0x80];
-    f32 unk_1d4;
-    u8 pad_1D8[0xB8];
-    f32 unk_290;
-    u8 pad_294[0x34];
-    f64 unk_2c8;
-    f32 unk_2d0;
-    f32 unk_2d4;
-    f32 unk_2d8;
-} PoolObj;
 
-/* fn_1_402D4 */
-typedef struct {
-    u8 pad_0[8];
-    u16 unk_8;
-    u8 pad_A[0xA];
-} Elem_1_bss_9F8;
 
-/* fn_1_40354 */
-typedef struct {
-    u8 pad_0[8];
-    u16 unk_8;
-    u8 pad_A[0xa];
-} Entry_1_bss_9F8;
 
 /* fn_1_403D4 */
 typedef struct Sig_ADXT_Pause_SJCK_np_fn_1_403D4 {
@@ -4373,68 +2178,6 @@ struct Sig_ADXT_Pause_SJInterface_np_fn_1_403D4 {
     void (*entry_error_func)(Sig_ADXT_Pause_SJ_np_fn_1_403D4 *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
 };
 
-/* fn_1_403D4 */
-typedef struct Sig_ADXT_Pause_ADXTHandle_np_fn_1_403D4 {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Pause_AdxSjdHandle *decoder;
-    Sig_ADXT_Pause_ADXStream *stream;
-    Sig_ADXT_Pause_AXRNAHandle *rna;
-    Sig_ADXT_Pause_SJ_np_fn_1_403D4 *stream_sj;
-    Sig_ADXT_Pause_SJ_np_fn_1_403D4 *input_sj;
-    Sig_ADXT_Pause_SJ_np_fn_1_403D4 *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Pause_ADX_AMP *amplifier;
-    Sig_ADXT_Pause_SJ_np_fn_1_403D4 *amplifier_input[2];
-    Sig_ADXT_Pause_SJ_np_fn_1_403D4 *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Pause_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} Sig_ADXT_Pause_ADXTHandle_np_fn_1_403D4;
 
 /* fn_1_403D4 */
 typedef struct Sig_ADXT_Stop_SJCK_np_fn_1_403D4 {
@@ -4467,92 +2210,11 @@ struct Sig_ADXT_Stop_SJ_np_fn_1_403D4 {
     const Sig_ADXT_Stop_SJInterface_np_fn_1_403D4 *interface;
 };
 
-/* fn_1_403D4 */
-typedef struct Sig_ADXT_Stop_ADXTHandle_np_fn_1_403D4 {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Stop_AdxSjdHandle *decoder;
-    Sig_ADXT_Stop_ADXStream *stream;
-    Sig_ADXT_Stop_AXRNAHandle *rna;
-    Sig_ADXT_Stop_SJ_np_fn_1_403D4 *stream_sj;
-    Sig_ADXT_Stop_SJ_np_fn_1_403D4 *input_sj;
-    Sig_ADXT_Stop_SJ_np_fn_1_403D4 *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Stop_ADX_AMP *amplifier;
-    Sig_ADXT_Stop_SJ_np_fn_1_403D4 *amplifier_input[2];
-    Sig_ADXT_Stop_SJ_np_fn_1_403D4 *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Stop_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} Sig_ADXT_Stop_ADXTHandle_np_fn_1_403D4;
 
-/* fn_1_403D4 */
-typedef struct {
-    u8 unk[0xb];
-    u8 value;
-} Entry_np_fn_1_403D4;
 
 /* fn_1_403D4 */
 /* GameEntry: see GameEntry */
 
-/* fn_1_403D4 */
-typedef struct {
-    u8 pad[0x2f8];
-    GXColor value_2f8;
-    GXColor value_2fc;
-    u32 value_300;
-    u32 value_304;
-    u32 value_308;
-    u32 value_30c;
-    u32 value_310;
-    u32 value_314;
-    u32 value_318;
-    u32 value_31c;
-} Fn40710Config_np_fn_1_403D4;
 
 /* fn_1_403D4 */
 struct fn_1_408E8_lbl_1_rodata_BD8 {
@@ -4575,52 +2237,10 @@ struct fn_1_408E8_lbl_1_rodata_BD8 {
     f32 unk_340;
 };
 
-/* fn_1_403D4 */
-typedef struct Fn408E8Obj {
-    u8 type;         /* 0x00 */
-    u8 pad_1[2];
-    u8 flags;        /* 0x03 */
-    u32 unk_4;
-    f32 fade;        /* 0x08 */
-    f32 z;           /* 0x0C */
-    f32 x;           /* 0x10 */
-    f32 y;           /* 0x14 */
-    f32 width;       /* 0x18 */
-    f32 height;      /* 0x1C */
-    void *data;      /* 0x20 */
-} Fn408E8Obj;
 
-/* fn_1_403D4 */
-typedef struct {
-    u8 r, g, b, a;
-} Fn403D4Color;
 
-/* fn_1_403D4 */
-typedef struct {
-    Fn408E8Obj base;         /* 0x00 */
-    u32 unk_24;
-    Fn403D4Color colors[2];  /* 0x28 */
-} Fn403D4Obj;
 
-/* fn_1_4068C */
-typedef struct fn_1_4068C_Color {
-    u8 r, g, b, a;
-} fn_1_4068C_Color;
 
-/* fn_1_4068C */
-typedef struct fn_1_4068C_Obj {
-    u8 pad_0[0x3];
-    u8 flags;
-    u8 pad_4[0x8];
-    f32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    f32 unk_18;
-    f32 unk_1C;
-    u8 pad_20[0x8];
-    fn_1_4068C_Color unk_28;
-    fn_1_4068C_Color unk_2C;
-} fn_1_4068C_Obj;
 
 /* fn_1_40710 */
 typedef struct {
@@ -4644,29 +2264,8 @@ typedef struct {
 /* fn_1_408E8 */
 struct fn_1_408E8_Copy88 { u32 a[22]; };
 
-/* fn_1_40BE4 */
-typedef struct {
-    u32 x;
-    u32 y;
-    u32 z;
-    u32 w;
-} Vec4u;
 
-/* fn_1_411D4 */
-typedef struct Fn411D4Cache {
-    u8 pad_00[0x10];
-    u32 flags[7];
-    int cached[7];
-    char *generated[7];
-} Fn411D4Cache;
 
-/* fn_1_412A0 */
-typedef struct BssState {
-    u8 pad_10[0x10];
-    u32 second[7];
-    s32 third[7];
-    u32 first[7];
-} BssState;
 
 /* fn_1_41328 */
 typedef struct RelocData {
@@ -5545,12 +3144,6 @@ typedef struct {
     u8 pad_14[0x4];
 } Obj_1_bss_D58;
 // lbl_1_data_3D544: .data size 0x10, referenced by 26 functions, shape {'object': 9}
-typedef struct {
-    u32 unk_0;  // 4 loads, 2 stores
-    u8 pad_4[0x4];
-    u8 unk_8;  // 1 loads, 0 stores
-    u8 pad_9[0x7];
-} Obj_1_data_3D544;
 extern Obj_1_bss_7EFD8 lbl_1_bss_7EFD8;
 extern u32 lbl_1_bss_7F04C;
 extern Obj_1_bss_D58 lbl_1_bss_D58;
@@ -7114,14 +4707,6 @@ void fn_1_2E928(Racer *racer) {
 
 /* fzgx:begin fn_1_2EBB8 */
 /* fn_1_2EBB8: block-private types (p0b) */
-/* Obj3C30: see Obj3C30 */
-typedef struct {
-    u8 unk_0;
-    u8 unk_1;
-    u8 pad_2[2];
-    char *unk_4;
-    u8 pad_8[0x28];
-} Obj5108_2EBB8;
 
 s32 lbl_1_bss_25BA0 = 0;
 s32 lbl_1_bss_25BA4 = 0;
@@ -8385,12 +5970,6 @@ void fn_1_3181C(void)
 
 /* fzgx:begin fn_1_31C3C */
 /* fn_1_31C3C: block-private types (p0b) */
-/* Obj3C30: see Obj3C30 */
-typedef struct Obj5138_31C3C {
-    u16 mode;
-    u8 pad_2[0xE1];
-    u8 course;   /* 0xE3 */
-} Obj5138_31C3C;
 
 static void game_keep_goal_record(Racer *racer)
 {
@@ -8788,30 +6367,6 @@ void fn_1_327F8(Racer *arg0, u32 arg1) {
 
 /* fzgx:begin fn_1_32A40 */
 /* fn_1_32A40: block-private types (p0b) */
-/* Racer: see Racer */
-typedef struct {
-    u32 flags;
-    u8 unk_4;
-    u8 mode;
-    u8 pad_6[2];
-    u8 unk_8;
-    u8 pad_9[3];
-    u8 unk_C;
-    u8 unk_D;
-    u8 pad_E[0xA4 - 0xE];
-    u16 unk_A4;
-    u8 pad_A6[0x13F6 - 0xA6];
-    u8 unk_13F6;
-    u8 pad_13F7[3];
-    u16 unk_13FA[4];
-    u8 unk_1402;
-    u8 unk_1403;
-    u8 unk_1404;
-    u8 pad_1405[0x1468 - 0x1405];
-    u8 unk_1468[0xB];
-    u8 unk_1473;
-    u8 pad_1474[0x14BC - 0x1474];
-} GameSub_32A40;
 
 static void game_goal_slot(Racer *racer)
 {
@@ -10502,15 +8057,6 @@ void fn_1_36B10(void)
 /* GamePlayer: see GamePlayer */
 /* Obj3C30: see Obj3C30 */
 /* GameSlotEntry: see GameSlotEntry */
-/* GameSlotTable: see GameSlotTable */
-typedef struct {
-    u8 unk_0;
-    u8 unk_1;
-    u8 pad_2;
-    u8 unk_3;
-    u32 unk_4;
-    u8 pad_8[0x28];
-} GameObj5108_37AA8;
 
 void fn_1_37AA8(void)
 {
@@ -10819,12 +8365,6 @@ void fn_1_385A4(void)
 /* fzgx:begin fn_1_3867C */
 /* fn_1_3867C: block-private types (p0b) */
 /* Obj3C30: see Obj3C30 */
-/* GameCar: see GameCar */
-typedef struct GameEntry_3867C {
-    u8 pad_0[0x14];
-    u8 unk_14;
-    u8 pad_15[0xB];
-} GameEntry_3867C;
 /* Racer: see Racer */
 
 void fn_1_3867C(void) {

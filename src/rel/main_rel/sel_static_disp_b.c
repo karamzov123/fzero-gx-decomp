@@ -62,18 +62,6 @@ typedef struct {
     u32 v[8];
 } Word8;
 
-/* fn_1_1420A4 */
-typedef struct {
-    u8 pad0[0x4];
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    u8 pad18[0x18];
-    s32 unk_30;
-    u8 pad34[0x24];
-} Sp8;
 
 
 
@@ -162,22 +150,8 @@ typedef struct fn_1_150F30_StaticDisp {
     s32 unk_272c;
 } fn_1_150F30_StaticDisp;
 
-/* fn_1_1420A4 */
-typedef struct Fn14E09CValue {
-    void *value;
-} Fn14E09CValue;
 
-/* fn_1_1420A4 */
-typedef struct Fn14E09CRef {
-    u8 pad8[8];
-    Fn14E09CValue *value;
-} Fn14E09CRef;
 
-/* fn_1_1420A4 */
-typedef struct Fn14E09CObj {
-    u8 pad344[0x344];
-    Fn14E09CRef *ref;
-} Fn14E09CObj;
 
 /* fn_1_1420A4 */
 typedef struct DispNode {
@@ -585,12 +559,6 @@ typedef struct fn_1_147508_Entry {
     FontDrawPacket packet;
 } fn_1_147508_Entry;
 
-/* fn_1_147A04 */
-typedef struct {
-    f32 value0;
-    u8 pad[8];
-    f32 value_c;
-} Sig_fn_1_149B24_Fn149B24Data;
 
 /* fn_1_147A04 */
 struct fn_1_147A04_Copy96 { u32 a[24]; };
@@ -752,42 +720,10 @@ typedef struct fn_1_149E2C_Sel {
 
 
 
-/* fn_1_14A028 */
-typedef struct {
-    u32 unk_0;
-    u8 unk_4;
-    u8 unk_5;
-    u8 pad_6[6];
-    u8 unk_C;
-    u8 pad_D[3];
-    u32 unk_10;
-    u8 unk_14;
-} Obj518;
-
-/* fn_1_14A17C */
-typedef struct {
-    u8 pad_0[0x18];
-    f32 unk_18;
-    f32 unk_1c;
-    u32 unk_20;
-    u32 unk_24;
-    u32 unk_28;
-    u32 unk_2c;
-} fn_1_14A17C_Obj_1_bss_8E518;
-
-/* fn_1_14A1AC */
-typedef struct {
-    u8 pad_0[0x8];
-    u8 unk_8;
-    u8 unk_9;
-} fn_1_14A1AC_Obj_1_bss_3C30;
 
 
-/* fn_1_14A328 */
-typedef struct {
-    u32 unk_0;  // 11 loads, 4 stores
-    u8 pad_4[0xA4];
-} Obj_1_bss_25BA0_L;
+
+
 
 /* fn_1_14A9D0 */
 struct fn_1_14A9D0_lbl_1_bss_8E518 {
@@ -847,48 +783,10 @@ struct Sig_fn_800711A8_fn_800711A8_Arg0_fn_1_14AED4 {
     void *field_14;
 };
 
-/* fn_1_14B1FC */
-typedef struct {
-    u16 unk_0;  // 5 loads, 0 stores
-    u16 unk_2;  // 1 loads, 0 stores
-    u8 pad_4[0x4];
-    u16 unk_8;  // 24 loads, 0 stores
-    u16 unk_A;  // 3 loads, 0 stores
-    u8 pad_C[0x4];
-    u16 unk_10;  // 18 loads, 0 stores
-    u16 unk_12;  // 4 loads, 0 stores
-    u8 pad_14[0x4];
-} Obj_1_bss_D58_L;
 
 
 
-/* fn_1_14B4FC */
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-    u8 pad_8[0x10];
-    u16 unk_18;
-    u8 unk_1A;
-    u8 unk_1B;
-    u8 unk_1C;
-    u8 pad_1D[0x1B];
-} fn_1_14B500_Entry;
 
-/* fn_1_14B4FC */
-typedef struct {
-    u8 pad_0[0x4];
-    u8 unk_4;
-    u8 unk_5;
-    u8 pad_6[0xA];
-    u32 unk_10;
-    u8 pad_14[0x8];
-    f32 unk_1C;
-    u8 pad_20[0x4];
-    s32 unk_24;
-    u8 pad_28[0x4];
-    s32 unk_2C;
-    u8 unk_30;
-} SelState_8E518;
 
 /* fn_1_14B93C */
 struct fn_1_14B93C_state {
@@ -907,38 +805,12 @@ struct fn_1_14B93C_state {
     u8 unk_30;
 };
 
-/* fn_1_14BC40 */
-typedef struct {
-    u8 pad_0[0x10];
-    u32 unk_10;
-    u8 pad_14[4];
-    f32 unk_18;
-    f32 unk_1c;
-    s32 unk_20;
-    u8 pad_24[0xc];
-    u8 unk_30;
-} fn_1_14BC40_Obj;
 
 /* fn_1_14BCBC */
 struct fn_1_14BCBC_lbl_1_bss_8E52C {
     u8 unk_0;
 };
 
-/* fn_1_14BD94 */
-typedef struct {
-    u32 unk_0;
-    u8 pad_4[0xC];
-    u32 unk_10;
-    u8 pad_14[4];
-    f32 unk_18;
-    u8 pad_1C[4];
-    s32 unk_20;
-    u8 pad_24[0xC];
-    u8 unk_30;
-    u8 pad_31[0xF];
-    u8 unk_40;
-    u8 unk_41;
-} fn_1_14BD94_Obj;
 
 /* fn_1_14BE30 */
 struct fn_1_14BE30_lbl_1_bss_8E518 {
@@ -953,53 +825,9 @@ struct fn_1_14BE30_lbl_1_bss_8E518 {
 
 
 
-/* fn_1_14BFD8 */
-typedef struct {
-    u32 unk_0;
-    u8 pad_4[0xC];
-    u32 unk_10;
-    u8 pad_14[4];
-    f32 unk_18;
-    u8 pad_1C[4];
-    s32 unk_20;
-    u8 pad_24[0xC];
-    u8 unk_30;
-    u8 pad_31[0xF];
-    u8 unk_40;
-    u8 unk_41;
-    u8 pad_42[2];
-    u32 unk_44;
-    u32 unk_48;
-} fn_1_14BFD8_Obj;
 
-/* fn_1_14C35C */
-typedef struct {
-    char *unk_0;
-    s32 unk_4;
-} fn_1_14C35C_Entry;
 
-/* fn_1_14C35C */
-typedef struct {
-    fn_1_14C35C_Entry unk_0[4];
-    s32 unk_20;
-} fn_1_14C35C_Table;
 
-/* fn_1_14C6F8 */
-typedef struct {
-	u32 unk_0;
-	u8 unk_4;
-	u8 unk_5;
-	u8 pad_6[0x12];
-	f32 unk_18;
-	u32 unk_1C;
-	s32 unk_20;
-	u32 unk_24;
-	s32 unk_28;
-	u32 unk_2C;
-	u8 unk_30;
-	u8 pad_31[0x43];
-	s32 unk_74;
-} Obj_1_bss_8E518_L;
 
 extern void C_MTXOrtho(fn_1_568F8_Mtx44 *, f32, f32, f32, f32, f32, f32);
 extern void GXGetProjectionv(f32 *);

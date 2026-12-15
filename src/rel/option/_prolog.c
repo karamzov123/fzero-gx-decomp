@@ -55,8 +55,6 @@ struct OptSoundBank {
 
 /* fn_4_A0C */
 
-/* fn_4_A0C */
-typedef struct RowCounter { u32 value; } RowCounter;
 
 /* fn_4_D10 */
 
@@ -124,8 +122,6 @@ typedef struct {
 /* fn_4_3568 */
 typedef struct { u32 unk_0; u32 unk_4; } Sig_fn_1_B7F58_Result;
 
-/* fn_4_3568 */
-typedef struct { u8 r, g, b, a; } Sig_fn_800081C8_Color;
 
 /* fn_4_3568 */
 
@@ -139,17 +135,11 @@ struct fn_4_9C14_Save { u32 words[0x14D8]; };
 /* fn_4_3568 */
 struct fn_4_9C14_Request { u8 unk_0; u8 pad_1[3]; u32 unk_4; void *unk_8; void *unk_C; u8 pad_10[0x14]; };
 
-/* fn_4_3568 */
-typedef struct { u8 pad_0[8]; u16 unk_8; } CalD58;
 
 /* fn_4_3568 */
 typedef struct { u8 pad_0[0xD4]; CalPair d4; u8 p_d6[2]; CalPair d8; u8 p_da[2]; CalPair dc; u8 p_de[2]; struct { CalPair v; u8 p[2]; } oct[8]; } CalRodata;
 
-/* fn_4_3568 */
-typedef struct { u16 trig; u8 p_2[6]; u16 rep; u16 unk_A; u8 p_c[8]; } CalPadEnt;
 
-/* fn_4_3568 */
-typedef struct { u8 hdr[8]; CalPadEnt e[4]; } CalPads;
 
 /* fn_4_40C4 */
 typedef signed short s16;

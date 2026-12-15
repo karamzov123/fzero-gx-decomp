@@ -139,10 +139,6 @@ typedef struct Sig_fn_12_740_MovieModule {
     int value;
 } Sig_fn_12_740_MovieModule;
 
-typedef struct Sig_fn_12_49D8_MovieState {
-    u8 pad[0x58];
-    s32 value;
-} Sig_fn_12_49D8_MovieState;
 
 struct Sig_fn_12_49AC_fn_12_49AC_Arg0 {
     u8 pad_0[0x58];

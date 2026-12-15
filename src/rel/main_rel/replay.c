@@ -30,12 +30,6 @@ typedef struct State {
     void *object;
 } State;
 
-typedef struct Global {
-    u8 pad0[4];
-    u8 byte4;
-    u8 pad5[3];
-    State state;
-} Global;
 
 typedef struct Object {
     u8 pad0[0xa0];
@@ -45,10 +39,6 @@ typedef struct Object {
 extern u32 lbl_801A6410;
 extern Object *fn_1_4630(u32 arg0, u32 arg1, char *arg2, u32 arg3);
 
-typedef struct lbl_1_bss_7F01C_t {
-    u8 fzgx_byte_4C;
-    u8 pad_1[0x1];
-} lbl_1_bss_7F01C_t;
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 

@@ -603,33 +603,10 @@ typedef struct DriverEntry {
 #endif
 } DriverEntry;
 
-/* fn_1_AA6D8 */
-typedef struct DriverState {
-    u8 unk_0;
-    u8 pad_1[0x7];
-    DriverEntry unk_8[2];
-    u8 pad_148[0x8];
-    DriverEntry unk_150;
-    u8 pad_1F0;
-    u8 unk_1F1;
-    u8 unk_1F2;
-    u8 pad_1F3[0x5];
-    u8 unk_1F8;
-    u8 unk_1F9;
-    u8 pad_1FA[0x5A0E];
-    char unk_5C08[0x20];
-} DriverState;
 
 /* fn_1_AA6D8 */
 typedef void (*DriverFunc)(DriverParam *, DriverEntry *);
 
-/* fn_1_AA6D8 */
-typedef struct DriverData {
-    u8 pad_0[0x6B68];
-    DriverFunc handlers[0x62];
-    char file[0xC];
-    char suffix[0x4];
-} DriverData;
 
 /* fn_1_AAB98 */
 typedef struct {
@@ -707,28 +684,7 @@ u8 pad_0[0x3F];
 u8 unk_3F;
 } AAF1C_Info;
 
-/* fn_1_AAB98 */
-typedef struct {
-u8 pad_0[0x2];
-s16 unk_2;
-s32 unk_4;
-u32 unk_8;
-u8 pad_C[0x80];
-AAF1C_Info *unk_8C;
-} AAF1C_State;
 
-/* fn_1_AAB98 */
-typedef struct {
-u8 pad_0[0x2];
-u8 unk_2;
-u8 pad_3[0x5];
-s16 unk_8;
-s16 unk_A;
-u8 pad_C[0x18];
-AAF1C_State *unk_24;
-u8 pad_28[0x2];
-u8 unk_2A;
-} AAF1C_Obj;
 
 /* fn_1_AAB98 */
 typedef struct Fn1AB438Data {
@@ -1489,15 +1445,6 @@ typedef struct Sig_fn_800174D0_Fn800174D0Object {
     void *field38;
 } Sig_fn_800174D0_Fn800174D0Object;
 
-/* fn_1_AD264 */
-typedef struct CardSlotInfo {
-    u16 unk_0;
-    u16 unk_2;
-    u8 pad_4[4];
-    u16 unk_8;
-    u16 unk_A;
-    u8 pad_C[4];
-} CardSlotInfo;
 
 /* fn_1_AD264 */
 struct CardTask {
@@ -1667,31 +1614,7 @@ typedef struct MemcardObj {
     f32 unk_38;
 } MemcardObj;
 
-/* fn_1_AECCC */
-typedef struct MemcardSlot {
-    u8 pad_0[0xA0];
-} MemcardSlot;
 
-/* fn_1_AECCC */
-typedef struct MemcardWork {
-    u8 unk_0;
-    u8 pad_1[7];
-    MemcardSlot slot[2];
-    u8 pad_148[0xA9];
-    u8 unk_1F1;
-    u8 pad_1F2[0x2];
-    /* polled by the state machine while the async card path writes it */
-    u32 unk_1F4;
-    u8 unk_1F8;
-    u8 pad_1F9[0x5A0F];
-    u8 unk_5C08;
-    u8 pad_5C09[0x40];
-    u8 unk_5C49;
-    u8 unk_5C4A;
-    u8 pad_5C4B;
-    u32 unk_5C4C;
-    s32 unk_5C50;
-} MemcardWork;
 
 /* fn_1_AECCC */
 typedef struct MemcardDvdFileInfo {
@@ -1877,20 +1800,6 @@ typedef struct UnkCtx_1_B277C {
     f32 unk_38;
 } UnkCtx_1_B277C;
 
-/* fn_1_B171C */
-typedef struct Unk716C0_1_B277C {
-    u8 unk_00;
-    u8 pad_01[0x1F0];
-    u8 unk_1F1;
-    u8 pad_1F2[0x02];
-    u32 unk_1F4;
-    u8 unk_1F8;
-    u8 unk_1F9;
-    u8 pad_1FA[0x5A0E];
-    u8 unk_5C08;
-    u8 pad_5C09[0x40];
-    u8 unk_5C49;
-} Unk716C0_1_B277C;
 
 /* fn_1_B171C */
 typedef struct UnkBuf8_1_B277C {
@@ -2033,12 +1942,6 @@ typedef struct {
     u8 r, g, b, a;
 } Color;
 
-/* fn_1_B5310 */
-typedef struct {
-    u8 pad_0[0x2A];
-    u8 unk_2A;          /* 0x2A */
-    u8 pad_2B[0x76];
-} McTaskView;
 
 /* fn_1_B5A3C */
 typedef struct {
@@ -2070,35 +1973,7 @@ typedef struct {
 #endif
 } MemcardSlot_B5F20;
 
-/* fn_1_B6B28 */
-typedef struct {
-u8 unk_0;
-u8 pad_1[7];
-u32 unk_8;
-u32 unk_C;
-s32 unk_10;
-u8 pad_14[0x78];
-AAF1C_Info *unk_8C;
-} CardWork_1_B6B28;
 
-/* fn_1_B6B28 */
-typedef struct {
-u8 unk_0;
-u8 unk_1;
-u8 unk_2;
-u8 unk_3;
-u8 unk_4;
-u8 pad_5[3];
-s16 unk_8;
-s16 unk_A;
-u8 pad_C[0x18];
-CardWork_1_B6B28 *unk_24;
-u8 pad_28[2];
-u8 unk_2A;
-u8 pad_2B[0x11];
-u32 unk_3C;
-u8 pad_40[0x60];
-} CardCtx_1_B6B28;
 
 /* fn_1_B6B28 */
 typedef struct {
@@ -2118,91 +1993,12 @@ typedef struct {
     u8 pad_18[0x10];
 } CalTime_1_B7CE4;
 
-/* fn_1_B7CD4 */
-typedef struct {
-    u8 pad_0[0x750];
-    u32 lang[6];
-} QStruct;
 
-/* fn_1_B8338 */
-typedef struct {
-    u8 pad_0;
-    s8 state;
-    u8 pad_2[0xA];
-    void *work;
-    u8 pad_10[0x2C];
-    s32 freeBytes;
-    s32 freeFiles;
-    u8 pad_44[0x5C];
-} MemcardChan;
 
-/* fn_1_B8338 */
-typedef struct {
-    u8 pad_0[0x1F];
-    u8 type;
-    u8 pad_20[0x20];
-    u32 size;
-    u8 pad_44[8];
-} MemcardFile;
 
-/* fn_1_B8E84 */
-typedef struct CardEntry {
-    u8 pad_00[0x3C];
-    u32 unk_3C;
-    u32 unk_40;
-    u8 pad_44[0x5C];
-} CardEntry;
 
-/* fn_1_B8EDC */
-typedef struct {
-    u8 pad[0x5c7c];
-    u32 flags[2];
-} MemcardFlagView;
 
-/* fn_1_B9904 */
-typedef struct {
-    u8 type;
-    u8 pad_1[3];
-    u32 unk_4;
-    u32 flags;
-    u8 pad_C[4];
-    s32 unk_10;
-    u32 unk_14;
-    u32 unk_18;
-    u32 unk_1C;
-    u8 pad_20[0x6C];
-    void *unk_8C;
-    u8 pad_90[4];
-    void *unk_94;
-    u8 pad_98[0x44];
-    void *unk_DC;
-} MemcardWork_B9904;
 
-/* fn_1_B9904 */
-typedef struct {
-    u8 chan;
-    u8 pad_1;
-    u8 state;
-    u8 unk_3;
-    u8 unk_4;
-    u8 unk_5;
-    u8 unk_6;
-    u8 unk_7;
-    s16 unk_8;
-    s16 unk_A;
-    void *unk_C;
-    u8 pad_10[0x14];
-    MemcardWork_B9904 *work;
-    u8 pad_28[2];
-    u8 unk_2A;
-    u8 pad_2B[5];
-    u32 unk_30;
-    f32 unk_34;
-    f32 unk_38;
-    s32 unk_3C;
-    u32 unk_40;
-    u8 pad_44[0x5C];
-} MemcardSlot_B9904;
 
 /* fn_1_B9BE0 */
 typedef struct {
@@ -2240,13 +2036,6 @@ typedef struct {
     u8 unk_3D;
 } MemcardArg_B9DE8;
 
-/* fn_1_B9DE8 */
-typedef struct {
-    u8 pad_0[0x94];
-    s32 unk_94[16];
-    s32 unk_D4[16];
-    s32 unk_114[16];
-} MemcardData_B9DE8;
 
 /* fn_1_BA144 */
 typedef unsigned long long u64_L;
@@ -2260,58 +2049,9 @@ u8 unk_14;
 u8 pad_15[0x33];
 } fn_1_EF4F8_Obj_1_bss_7ECB4;
 
-/* fn_1_BA144 */
-typedef struct CARDFileInfo_L {
-s32 chan;
-s32 fileNo;
-s32 offset;
-s32 length;
-u16 iBlock;
-u16 __padding;
-} CARDFileInfo_L;
 
-/* fn_1_BA144 */
-typedef struct CARDStat_L {
-char fileName[32];
-u32 length;
-u32 time;
-u8 gameName[4];
-u8 company[2];
-u8 bannerFormat;
-u8 __padding;
-u32 iconAddr;
-u16 iconFormat;
-u16 iconSpeed;
-u32 commentAddr;
-u32 offsetBanner;
-u32 offsetBannerTlut;
-u32 offsetIcon[8];
-u32 offsetIconTlut;
-u32 offsetData;
-} CARDStat_L;
 
-/* fn_1_BA144 */
-typedef struct BAPort {
-u8 unk_0;
-u8 unk_1;
-u8 unk_2;
-u8 pad_3[9];
-void *unk_C;
-u8 pad_10[0x2C];
-s32 unk_3C;
-s32 unk_40;
-u8 pad_44[0x54];
-u64_L unk_98;
-} BAPort;
 
-/* fn_1_BA144 */
-typedef struct fn_1_BA144_file {
-u8 unk_0, unk_1, unk_2;
-u8 pad_3[0x21];
-void *unk_24;
-u32 unk_28;
-void *unk_2C;
-} BAFile;
 
 /* fn_1_BA144 */
 
@@ -2370,15 +2110,6 @@ typedef struct {
     u8 unk_0, unk_1, unk_2, unk_3, unk_4, unk_5, unk_6, unk_7;
 } McFileKey;
 
-/* fn_1_BC29C */
-typedef struct {
-    u8 pad_0;
-    s8 status;          /* 0x01: negative on a card error */
-    u8 busy;            /* 0x02: 0xFF when idle */
-    u8 pad_3[0x39];
-    s32 free_blocks;    /* 0x3C */
-    u8 pad_40[0x60];
-} McSlot;
 
 /* fn_1_BC29C */
 typedef struct {
@@ -2511,15 +2242,6 @@ struct fn_1_BFE20_Copy88 {
     u32 pad_34[9];
 };
 
-/* fn_1_C023C */
-typedef struct {
-    u8 pad0[0x3e4];
-    f32 f_3e4;
-    u8 pad1[0x554 - 0x3e8];
-    f32 f_554;
-    u8 pad2[0x600 - 0x558];
-    u32 u_600;
-} Fn1C023CPool;
 
 /* fn_1_C023C */
 typedef struct {
@@ -2654,11 +2376,6 @@ typedef struct {
 
 
 
-/* fn_1_C24A4 */
-typedef struct {
-    u32 unk_0;  // 4 loads, 0 stores
-    u8 pad_4[0xA94];
-} Obj_1_data_3B74C_L;
 
 /* fn_1_C24A4 */
 struct fn_1_C24A4_Copy88 { u32 a[22]; };

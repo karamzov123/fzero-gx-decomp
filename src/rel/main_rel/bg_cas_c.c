@@ -759,11 +759,6 @@ int fn_1_FD844(CasSrc *src, CasManager *ctx) {
     return 1;
 }
 
-typedef struct {
-    u32 b0 : 5;
-    u32 b5 : 1;
-    u32 rest : 26;
-} FDB40Bits;
 
 
 typedef struct {

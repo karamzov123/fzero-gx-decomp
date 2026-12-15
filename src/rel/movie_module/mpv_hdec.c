@@ -60,9 +60,6 @@ typedef struct MovieState {
     u32 state;
 } MovieState;
 
-typedef struct Sig_fn_12_9744_MovieState {
- u8 _pad10[0x10]; s32 field_10; s32 field_14; s32 field_18; s32 field_1c;
-} Sig_fn_12_9744_MovieState;
 
 typedef struct fn_12_AE70_SJCK {
     union {

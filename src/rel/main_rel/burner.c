@@ -691,10 +691,6 @@ void fn_1_988DC(BurnerObj *obj) {
     }
 }
 
-typedef struct Node_98E18 {
-    struct Node_98E18 *prev;
-    struct Node_98E18 *next;
-} Node_98E18;
 
 typedef struct fn_1_984F0_BurnerNode fn_1_984F0_BurnerNode;
 

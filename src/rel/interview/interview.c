@@ -92744,9 +92744,6 @@ typedef struct {
     u8 pad_4CC[0x14];
 } Obj_17_bss_D8_Slot;
 typedef struct {
-    Obj_17_bss_D8_Slot *unk_0[8];
-} Obj_17_bss_D8;
-typedef struct {
     u8 active;
     u8 pad_1[0x3];
     s32 count;
@@ -92861,7 +92858,6 @@ static s16 iv_question(u8 kind, s16 row, s16 col, s16 i) {
 
 extern f32 lbl_17_rodata_0[];
 extern InterviewEntry lbl_1_bss_525C[51];
-typedef struct { u32 unk_0; } L801A6410;
 extern s32 lbl_801A66B4;
 extern s16 lbl_1_bss_964;
 extern s16 lbl_1_bss_96A;

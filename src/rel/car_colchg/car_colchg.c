@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/vec3.h"
 #include "dolphin/gx/GXStruct.h"
 
 /* car_colchg.c: the machine color-change test scene (fze.car_colchg.rel, one translation unit) */
@@ -67,11 +68,6 @@ typedef struct CarEntry {
     u8 pad_8[0x18];
 } CarEntry;
 
-typedef struct Vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
 
 
 typedef struct LightObj {

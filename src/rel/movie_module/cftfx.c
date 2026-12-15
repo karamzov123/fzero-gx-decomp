@@ -4,9 +4,6 @@ typedef unsigned char CFTConvTable[256];
 
 typedef float CFTMtx3D[3][3];
 
-typedef struct Matrix3 {
-    f32 m[9];
-} Matrix3;
 
 typedef struct MwsYccPlane {
     void *y;

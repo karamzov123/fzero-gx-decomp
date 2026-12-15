@@ -407,28 +407,7 @@ typedef struct {
     Vec3 verts[1];
 } fn_1_15248_Poly;
 
-/* fn_1_15248 */
-typedef struct {
-    u8 pad_0[0xd4];
-    Vec3 delta;
-} fn_1_15248_Work;
 
-/* fn_1_15578 */
-typedef struct {
-    u8 pad_0[0x24];
-    void *polys58;
-    s16 **lists58[11];
-    u8 pad_54[0x60 - 0x54];
-    f32 x0;
-    f32 z0;
-    f32 sx;
-    f32 sz;
-    s32 nx;
-    s32 nz;
-    void *polys70;
-    s16 **lists70[14];
-    u8 pad_b4[0x4B0 - 0xB4];
-} Cell;
 
 /* fn_1_15578 */
 typedef struct {
@@ -438,75 +417,11 @@ typedef struct {
     u8 pad_8c[0xA0 - 0x8C];
 } CellMtx;
 
-/* fn_1_15578 */
-typedef struct {
-    u32 flags;
-    Vec3 center;
-    f32 radius;
-    s32 n58;
-    s32 n70;
-    u8 *polys58;
-    u8 *polys70;
-} Model;
 
-/* fn_1_15578 */
-typedef struct {
-    u8 pad_0[0xC];
-    Model *model;
-} ModelRef;
 
-/* fn_1_15578 */
-typedef struct {
-    u8 pad_0[0x10];
-    Vec3 pos;
-    s16 rx;
-    s16 ry;
-    s16 rz;
-    u16 pad_22;
-    Vec3 scale;
-} Xform2;
 
-/* fn_1_15578 */
-typedef struct {
-    u32 flags;
-    u8 pad_4[4];
-    ModelRef *ref;
-    Vec3 pos;
-    s16 rx;
-    s16 ry;
-    s16 rz;
-    u16 mask;
-    Vec3 scale;
-    u8 pad_2c[8];
-    Xform2 *xf;
-    u8 pad_38[4];
-    void *mtx;
-} Obj;
 
-/* fn_1_15578 */
-typedef struct {
-    u8 pad_0[8];
-    s32 unk8;
-    u8 pad_c[0x18 - 0xC];
-    s32 ncells;
-    Cell *cells;
-    u8 pad_20[0x48 - 0x20];
-    s32 nobj;
-    s32 firstobj;
-    u8 pad_50[4];
-    Obj *objs;
-} Stcoli;
 
-/* fn_1_15578 */
-typedef struct {
-    u8 pad_0[0xC];
-    u32 flags;
-    f32 t;
-    Vec3 pos;
-    Vec3 nrm;
-    Vec3 push;
-    u8 pad_38[0x48 - 0x38];
-} Hit;
 
 
 /* fn_1_15578 */
@@ -516,42 +431,8 @@ typedef struct {
     f32 unk588;
 } Racer;
 
-/* fn_1_163BC */
-typedef struct {
-    u8 pad_0[0x24];
-    void *polys58;
-    s16 **lists58[11];
-    u8 pad_54[0x60 - 0x54];
-    f32 x0;
-    f32 z0;
-    f32 sx;
-    f32 sz;
-    s32 nx;
-    s32 nz;
-    void *polys70;
-    s16 **lists70[11];
-    u8 pad_a8[0x4B0 - 0xA8];
-} Cell_163BC;
 
-/* fn_1_163BC */
-typedef struct {
-    u8 pad_0[8];
-    s32 unk8;
-    u8 pad_c[0x18 - 0xC];
-    s32 ncells;
-    Cell_163BC *cells;
-    u8 pad_20[0x48 - 0x20];
-    s32 nobj;
-    u8 pad_4c[4];
-    s32 firstobj;
-    Obj *objs;
-} Stcoli_163BC;
 
-/* fn_1_163BC */
-typedef struct {
-    u8 pad_0[0xA0];
-    u16 unkA0;
-} Data2A7E0;
 
 
 
@@ -762,61 +643,11 @@ typedef struct ColiContext {
     s32 *other;
 } ColiContext;
 
-/* fn_1_17098 */
-typedef struct ColiRecord {
-    u32 words[3];
-    u32 valid;
-    f32 distance;
-    u8 pad14[0x34];
-} ColiRecord;
-
-/* fn_1_17098 */
-typedef struct ColiManager {
-    u8 pad0[0x1B8];
-    s32 count;
-    s32 index;
-    s32 segment;
-    f32 time;
-    u32 unk1C8;
-    s32 total;
-    u8 pad1D0[8];
-    s32 enabled;
-    u8 pad1DC[0x50];
-    ColiRecord primary[4];
-    ColiRecord candidates[8];
-    s32 candidateIds[8];
-    s32 candidateCount;
-} ColiManager;
 
 
 
-/* fn_1_17920 */
-typedef struct {
-    u8 pad_0[0xC];
-    u32 unk_C;
-    f32 unk_10;
-    u8 pad_14[0x34];
-} fn_1_17920_Result;
 
-/* fn_1_17920 */
-typedef struct {
-    u8 pad_0[0x1B0];
-    f32 unk_1B0;
-    f32 unk_1B4;
-    s32 unk_1B8;
-    u32 unk_1BC;
-    u8 pad_1C0[0x8];
-    u32 unk_1C8;
-    s32 unk_1CC;
-    u32 unk_1D0;
-    u32 unk_1D4;
-    u8 pad_1D8[0xC];
-    fn_1_17920_Result unk_1E4[5];
-    u8 pad_34C[0x260];
-    u32 unk_5AC;
-    u8 pad_5B0[0x7C];
-    u32 unk_62C;
-} fn_1_17920_Work;
+
 
 
 /* fn_1_17A9C */
@@ -836,33 +667,7 @@ struct FnObj {
 
 
 
-/* fn_1_18784 */
-typedef struct {
-    f32 f00;
-    f32 f04;
-    f32 f08;
-    f32 f0c;
-    f32 f10;
-    f32 f14;
-    f32 f18;
-    f32 f1c;
-    f32 f20;
-    f32 f24;
-    f32 f28;
-    f32 f2c;
-} Mat;
 
-/* fn_1_18784 */
-typedef struct {
-    u8 pad_0[0x1bc];
-    s32 f1bc;
-    u8 pad_1c0[8];
-    u32 f1c8;
-    s32 f1cc;
-    u8 pad_1d0[0xc];
-    f32 f1dc;
-    f32 f1e0;
-} Mgr;
 
 /* fn_1_18B40 */
 struct fn_1_18B40_Obj {
@@ -1007,51 +812,8 @@ typedef struct {
     Rec_19AE0 *unk_4;
 } Ctx;
 
-/* fn_1_19AE0 */
-typedef struct {
-    s32 unk_0;
-    s32 unk_4;
-    f32 unk_8;
-    u32 unk_C;
-    f32 unk_10;
-    Vec3 unk_14;
-    Vec3 unk_20;
-    Vec3 unk_2C;
-    Vec3 unk_38;
-    u32 *unk_44;
-} Contact;
 
-/* fn_1_19AE0 */
-typedef struct {
-    u8 unk_0[0x30];
-    Vec3 unk_30;
-    f32 unk_3C;
-} Volume;
 
-/* fn_1_19AE0 */
-typedef struct {
-    u8 pad_0[0xD4];
-    Vec3 unk_D4;
-    u8 pad_E0[0xD4];
-    f32 unk_1B4;
-    s32 unk_1B8;
-    s32 unk_1BC;
-    s32 unk_1C0;
-    f32 unk_1C4;
-    u8 pad_1C8[0x8];
-    s32 unk_1D0;
-    u8 pad_1D4[0x4];
-    s32 unk_1D8;
-    u8 pad_1DC[0x8];
-    Contact unk_1E4;
-    Contact unk_22C;
-    u8 pad_274[0xD8];
-    Contact unk_34C[8];
-    s32 unk_58C[8];
-    s32 unk_5AC;
-    u8 pad_5B0[0x200];
-    Volume unk_7B0[1];
-} Mgr_19AE0;
 
 
 
@@ -1061,15 +823,6 @@ typedef struct {
     f32 unk_40;
 } fn_1_1ACC0_Seg;
 
-/* fn_1_1ACC0 */
-typedef struct {
-    u8 pad_0[0x1BC];
-    s32 unk_1BC;
-    s32 unk_1C0;
-    f32 unk_1C4;
-    u8 pad_1C8[0x304 - 0x1C8];
-    Contact unk_304;
-} fn_1_1ACC0_Mgr;
 
 
 
@@ -1079,11 +832,6 @@ u32 flags;
 u8 *cfg;
 } StcoliEntity;
 
-/* fn_1_1B010 */
-typedef struct {
-u8 pad_0[0x1D4];
-u32 flags;
-} StcoliGlobal;
 
 /* fn_1_1B2A4 */
 typedef struct {
@@ -1112,29 +860,6 @@ typedef struct {
     f32 unk_40;
 } Seg_1B2A4;
 
-/* fn_1_1B2A4 */
-typedef struct {
-    u8 pad_0[0xD4];
-    Vec3 unk_D4;
-    u8 pad_E0[0xD8];
-    s32 unk_1B8;
-    s32 unk_1BC;
-    s32 unk_1C0;
-    f32 unk_1C4;
-    u8 pad_1C8[0x8];
-    s32 unk_1D0;
-    u8 pad_1D4[0x4];
-    s32 unk_1D8;
-    u8 pad_1DC[0x8];
-    Contact unk_1E4;
-    Contact unk_22C;
-    u8 pad_274[0xD8];
-    Contact unk_34C[8];
-    s32 unk_58C[8];
-    s32 unk_5AC;
-    u8 pad_5B0[0x200];
-    Volume unk_7B0[1];
-} Mgr_1B2A4;
 
 /* fn_1_1C0D0 */
 typedef struct {
@@ -1177,21 +902,6 @@ typedef struct {
     fn_1_1C0D0_List *unk_4;
 } fn_1_1C0D0_Ctx;
 
-/* fn_1_1C0D0 */
-typedef struct {
-    u8 pad_0[0x1B8];
-    s32 unk_1B8;
-    s32 unk_1BC;
-    s32 unk_1C0;
-    f32 unk_1C4;
-    u8 pad_1C8[0x10];
-    s32 unk_1D8;
-    u8 pad_1DC[0x8];
-    Contact unk_1E4;
-    Contact unk_22C;
-    u8 pad_274[0x63C];
-    fn_1_1C0D0_Ctx *unk_8B0;
-} fn_1_1C0D0_Mgr;
 
 /* fn_1_1D0CC */
 typedef struct {
@@ -1214,20 +924,6 @@ typedef struct {
     CollNode *unk_4;
 } CollCtx;
 
-/* fn_1_1D0CC */
-typedef struct {
-    u8 pad_0[0xD4];
-    Vec3 unk_D4;
-    u8 pad_E0[0xD8];
-    s32 unk_1B8;
-    s32 unk_1BC;
-    s32 unk_1C0;
-    f32 unk_1C4;
-    u8 pad_1C8[0xC];
-    u32 unk_1D4;
-    u8 pad_1D8[0xC];
-    Contact unk_1E4[2];
-} Manager;
 
 /* fn_1_1DCD8 */
 typedef struct {
@@ -1253,36 +949,8 @@ typedef struct {
     SegSrc *unk_10;
 } Segment_1DCD8;
 
-/* fn_1_1DCD8 */
-typedef struct {
-    u8 pad_0[0xD4];
-    Vec3 unk_D4;
-    u8 pad_E0[0xD4];
-    f32 unk_1B4;
-    s32 unk_1B8;
-    s32 unk_1BC;
-    s32 unk_1C0;
-    f32 unk_1C4;
-    u8 pad_1C8[0x1C];
-    Contact unk_1E4[2];
-} Manager_1DCD8;
 
 
-/* fn_1_1EBD4 */
-typedef struct {
-    u8 pad_0[0x1B8];
-    s32 unk_1B8;
-    s32 unk_1BC;
-    s32 unk_1C0;
-    f32 unk_1C4;
-    u8 pad_1C8[0xC];
-    u32 unk_1D4;
-    u8 pad_1D8[0x4];
-    f32 unk_1DC;
-    f32 unk_1E0;
-    u8 pad_1E4[0x48];
-    Contact unk_22C;
-} Mgr_1EBD4;
 
 
 /* fn_1_1FDB0 */
@@ -1415,50 +1083,10 @@ struct fn_1_207DC_obj {
 };
 
 
-/* fn_1_20A5C */
-typedef struct {
-    u8 pad_0[0x8];
-    f32 d0;
-    Vec3 n0;
-    Vec3 a;
-    f32 d1;
-    Vec3 n1;
-    Vec3 b;
-    u8 pad_40[0x8];
-    f32 w;
-    u8 pad_4c[0x4];
-} fn_1_20A5C_Rec;
-
-/* fn_1_20A5C */
-typedef struct {
-    s32 count;
-    fn_1_20A5C_Rec *recs;
-    void *unk_8;
-} fn_1_20A5C_Seg;
-
-/* fn_1_20A5C */
-typedef struct {
-    u8 pad_0[0x8];
-    s32 count;
-    fn_1_20A5C_Seg *segs;
-    u8 pad_10[0x7D - 0x10];
-    u8 single;
-    u8 pad_7e[0xBC - 0x7E];
-    s16 **grid;
-    f32 x0;
-    f32 z0;
-    f32 sx;
-    f32 sz;
-    s32 nx;
-    s32 nz;
-} fn_1_20A5C_Course;
 
 
-/* fn_1_20A5C */
-typedef struct {
-    u8 pad_0[0xD4];
-    Vec3 delta;
-} fn_1_20A5C_Work;
+
+
 
 
 

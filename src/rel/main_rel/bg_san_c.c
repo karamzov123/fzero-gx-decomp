@@ -418,10 +418,6 @@ typedef struct DB53CRoot {
     DB53CScene *scene;
 } DB53CRoot;
 
-typedef struct DB53CData2A7E0 {
-    u8 pad_0[0x3C];
-    DB53CGroup *group;
-} DB53CData2A7E0;
 
 s32 lbl_1_data_3DC70 = -1;
 extern u32 lbl_801A6D00;

@@ -1,5 +1,6 @@
 #include "rel/main_rel/course_background.h"
 #include "types.h"
+#include "game/vec3.h"
 #include "psvec_set_xyz.h"
 #include "ppc_intrinsics.h"
 #include "font.h"
@@ -9,11 +10,6 @@
 
 /* winning.c: the winning run and the award scene (fze.winning.rel, one translation unit) */
 
-typedef struct Vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
 
 
 /* one pad's button words: held, trigger and repeat */

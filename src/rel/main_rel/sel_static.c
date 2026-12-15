@@ -1762,13 +1762,6 @@ void fn_1_12F194(void) {
 /* fzgx:end fn_1_12F194 */
 
 /* fzgx:begin fn_1_12F1E8 */
-typedef struct {
-    u8 pad_0[0x94];
-    u32 unk_94;
-    u8 pad_98[0x8C];
-    s32 unk_124;
-    u8 unk_128;
-} FnState;
 
 void fn_1_12F1E8(s32 value) {
     if ((lbl_1_bss_8B3A0.unk_94 & 0x40000000) == 0) {

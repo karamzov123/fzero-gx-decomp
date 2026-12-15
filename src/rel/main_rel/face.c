@@ -650,15 +650,6 @@ typedef struct FaceEntry {
     void *texture;
 } FaceEntry;
 
-typedef struct FaceManager {
-    FaceEntry *entries;
-    void **list4;
-    void **list8;
-    u8 countC;
-    u8 countD;
-    u8 padE[2];
-    s32 unk10;
-} FaceManager;
 
 
 extern u32 fn_1_58C4(void);
@@ -820,13 +811,6 @@ typedef struct FaceEntry_2 {
     void *unk60;
 } FaceEntry_2;
 
-typedef struct FaceManager_2 {
-    FaceEntry_2 *entries;
-    void **list4;
-    void **list8;
-    u8 countC;
-    u8 countD;
-} FaceManager_2;
 
 typedef struct FaceRacer {
     u8 pad0[0x94];

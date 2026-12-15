@@ -214,11 +214,6 @@ struct fn_1_7FA04_lbl_801A6410 {
     u32 unk_0;
 };
 
-/* fn_1_7F3AC */
-typedef struct {
-    u8 pad0[0x40];
-    void *value;
-} ResourceHolder;
 
 /* fn_1_7F3AC */
 typedef struct {
@@ -790,23 +785,6 @@ typedef struct {
     u8 pad_10[0x10];
 } Entry818BC;
 
-/* fn_1_818BC */
-typedef struct {
-    u8 pad_0[0x324];
-    s32 unk_324;
-    s8 unk_328;
-    u8 pad_329[0x37C - 0x329];
-    Fn81164Model *unk_37C[4];
-    u32 unk_38C;
-    u32 unk_390;
-    u8 pad_394[0x3A0 - 0x394];
-    u8 *unk_3A0;
-    u8 pad_3A4[0x4];
-    u32 unk_3A8;
-    u8 pad_3AC[0x3B8 - 0x3AC];
-    s16 unk_3B8;
-    u8 pad_3BA[0x440 - 0x3BA];
-} Car818BC;
 
 
 
@@ -832,25 +810,7 @@ typedef struct CarInitInput {
     u8 pad10[0x10];
 } CarInitInput;
 
-/* fn_1_82724 */
-typedef struct CarRuntime {
-    u8 pad0[0x474];
-    s8 driver;
-    u8 pad475[0x1ab];
-} CarRuntime;
 
-/* fn_1_82724 */
-typedef struct CarInitObject {
-    u8 pad0[0x324];
-    s32 sentinel;
-    u8 pad328[4];
-    CarRuntime *runtime;
-    u8 pad330[0x60];
-    u32 flags;
-    u8 pad394[0xc];
-    u8 *special;
-    u8 pad3a4[0x9c];
-} CarInitObject;
 
 
 
@@ -1203,23 +1163,9 @@ u8 pad1406[0x2];
 Vec3 slots[5];
 } Racer850C4;
 
-/* fn_1_850C4 */
-typedef struct Owner850C4 {
-u8 pad1C0[0x390];
-u32 flags;
-} Owner850C4;
 
 
 
-/* fn_1_854D4 */
-typedef struct Car_854D4 {
-    u8 pad0[0x484];
-    u32 p484;
-    u32 p488[4];
-    u32 p498;
-    u32 p49c;
-    u8 pad2[0x620 - 0x4a0];
-} Car_854D4;
 
 
 /* fn_1_85688 */
@@ -1378,30 +1324,12 @@ struct Sig_fn_1_97174_Fn197174Owner_fn_1_85688 {
     u8 *base;
 };
 
-/* fn_1_85688 */
-typedef struct {
-    u8 pad_0[0x324];
-    s32 unk_324;
-    u8 pad_328[0x118];
-} Fn85688Car;
 
 
 
-/* fn_1_85934 */
-typedef struct {
-    u8 pad_0[0x390];
-    u32 unk_390;
-    u8 pad_394[0xAC];
-} Fn85934Record;
 
 
 
-/* fn_1_8623C */
-typedef struct {
-    u8 pad_0[0x49C];
-    u32 value;
-    u8 pad_4A0[0x180];
-} CarEntry_8627C;
 
 /* fn_1_8623C */
 struct fn_1_862A8_Arg1 {
@@ -1410,12 +1338,6 @@ struct fn_1_862A8_Arg1 {
     u32 unk_8;
 };
 
-/* fn_1_864FC */
-typedef struct {
-    u8 pad_0[0x58c];
-    u32 value;
-    u8 pad_590[0x90];
-} Fn864FCEntry;
 
 /* fn_1_866B4 */
 struct fn_1_866B4_entry {
@@ -1613,35 +1535,9 @@ struct Sig_fn_1_97174_Fn197174Owner_fn_1_86900 {
 };
 
 
-/* fn_1_869B0 */
-typedef struct {
-    u8 pad_0[0x50];
-    u32 value_50;
-    u32 value_54;
-    u32 value_58;
-} Data_1_869B0;
 
-/* fn_1_869B0 */
-typedef struct {
-    u8 pad_0[0x49c];
-    Data_1_869B0 *data;
-    u8 pad_4a0[0x180];
-} Entry_1_869B0;
 
-/* fn_1_869E0 */
-typedef struct {
-    u8 pad_0[0x5c];
-    u32 value_5c;
-    u32 value_60;
-    u32 value_64;
-} CarData;
 
-/* fn_1_869E0 */
-typedef struct {
-    u8 pad_0[0x49c];
-    CarData *unk_49c;
-    u8 pad_4a0[0x180];
-} Car_869E0;
 
 
 
@@ -1669,12 +1565,6 @@ typedef struct fn_1_86E08_Car {
     f32 unk_4AC;
 } fn_1_86E08_Car;
 
-/* fn_1_86E08 */
-typedef struct fn_1_86E08_Machine {
-    u8 pad_0[0x390];
-    u32 flags;
-    u8 pad_394[0x440 - 0x394];
-} fn_1_86E08_Machine;
 
 
 
@@ -1711,18 +1601,7 @@ struct fn_1_87238_Car {
     u32 flags;
 };
 
-/* fn_1_87448 */
-typedef struct {
-    u32 unk_00;
-    u8 *unk_04;
-} Fn1_87448_Ent;
 
-/* fn_1_87448 */
-typedef struct {
-    s32 unk_00;
-    u32 pad_04;
-    Fn1_87448_Ent *unk_08;
-} Fn1_87448_Tab;
 
 /* fn_1_875B4 */
 typedef struct Fn187610Object {
@@ -2085,17 +1964,7 @@ struct Sig_fn_1_97174_Fn197174Owner_fn_1_8B8A4 {
     u8 *base;
 };
 
-/* fn_1_8B880 */
-typedef struct CarInfo {
-    u8 pad_0[0x115];
-    u8 unk_115;
-} CarInfo;
 
-/* fn_1_8B880 */
-typedef struct CarObj {
-    u8 pad_0[0x49C];
-    CarInfo *info;
-} CarObj;
 
 /* fn_1_8B9B8 */
 typedef struct {
@@ -2126,18 +1995,6 @@ typedef struct {
     f32 unk_1DC;
 } Progress8B9B8;
 
-/* fn_1_8B9B8 */
-typedef struct {
-    u32 unk_0;
-    u8 pad_4[0x78];
-    f32 unk_7C;
-    f32 unk_80;
-    f32 unk_84;
-    u8 pad_88[0x64];
-    u8 unk_EC[0x3B0];
-    Progress8B9B8 *unk_49C;
-    u8 pad_4A0[0x180];
-} Racer8B9B8;
 
 /* fn_1_8B9B8 */
 typedef struct {
@@ -2182,18 +2039,7 @@ struct CarTable {
     u8 unk_25c;
 };
 
-/* fn_1_8C40C */
-typedef struct Fn1844CValue {
-    char pad_0[0xf8];
-    f32 value;
-} Fn1844CValue;
 
-/* fn_1_8C40C */
-typedef struct Fn1844CEntry {
-    char pad_0[0x49c];
-    Fn1844CValue *value;
-    char pad_end[0x180];
-} Fn1844CEntry;
 
 
 /* fn_1_8C40C */
@@ -2333,25 +2179,8 @@ typedef struct Fn1_8D3F8Car {
 
 
 
-/* fn_1_8DAB4 */
-typedef struct {
-    u8 pad0[0x474];
-    u8 active;
-    u8 pad1[0x0f];
-    ResourceHolder *resource_holder;
-} fn_1_8DAB4_Object;
 
 
-/* fn_1_8DAB4 */
-typedef struct {
-    u8 pad_0[0x32C];
-    u8 *unk_32C;
-    u8 pad_330[0x5C];
-    u8 unk_38C;
-    u8 pad_38D[0x2D];
-    s16 unk_3BA;
-    u8 pad_3BC[0x84];
-} fn_1_8DBB0_Car;
 
 
 /* fn_1_8DD54 */

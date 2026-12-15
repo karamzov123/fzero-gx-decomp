@@ -90,14 +90,6 @@ typedef struct ShapeParams {
     f32 height;
 } ShapeParams;
 
-/* fn_1_49794 */
-typedef struct {
-    u8 pad_0[0x10];
-    u32 unk_10;
-    u32 unk_14;
-    u8 pad_18[0x10];
-    f32 unk_28;
-} UnkArg1;
 
 /* font table entry, .data 1AEA8[44] */
 typedef struct FontInfo {
@@ -203,18 +195,6 @@ typedef struct FontToggle {
     f32 unk_10;
 } FontToggle;
 
-/* fn_1_4AC20 */
-typedef struct {
-    u32 unk_0;
-    f32 x;
-    f32 y;
-    u8 pad_C[4];
-    f32 z;
-    f32 w;
-    u8 pad_20[0x18];
-    u32 flag;
-    u8 tail[0x24];
-} fn_1_4AC20_FontData;
 
 /* fn_1_4B83C */
 typedef struct {

@@ -56,7 +56,6 @@ f32 unk_2C;
 } CameraLike;
 
 
-typedef struct { u8 r, g, b, a; } fzgx_pool_Color;
 
 typedef struct fn_1_8D210_car {
     f32 position[6];
@@ -305,14 +304,6 @@ typedef struct {
 } EffectTable;
 
 
-typedef struct fn_1_7AA50_Fx {
-    u32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-    u8 unk_C;
-    u8 unk_D;
-    u8 unk_E;
-} fn_1_7AA50_Fx;
 
 typedef struct {
     void *a;
@@ -1764,19 +1755,6 @@ void fn_1_7AA50(f32 time) {
 // functions or living in its .data block), layouts recovered from every access in the module.
 
 // lbl_1_bss_6C8EC: .bss size 0x860, 10 refs from screen_effect.c
-typedef struct {
-    u8 pad_0[0xA0];
-    u32 unk_A0;  // 1 loads, 0 stores
-    u8 pad_A4[0x10];
-    u32 unk_B4;  // 1 loads, 0 stores
-    u8 pad_B8[0x24];
-    u32 unk_DC;  // 9 loads, 1 stores
-    u32 unk_E0;  // 3 loads, 1 stores
-    u8 pad_E4[0x20];
-    u32 unk_104;  // 1 loads, 1 stores
-    u8 unk_108;  // 1 loads, 1 stores
-    u8 pad_109[0x757];
-} Obj_1_bss_6C8EC;
 
 // lbl_1_data_1DFA4: .data size 0xC, 10 refs from screen_effect.c (own data block)
 typedef struct {
@@ -1787,18 +1765,8 @@ typedef struct {
 } Obj_1_data_1DFA4;
 
 // lbl_1_data_1D960: .data size 0x58, 9 refs from screen_effect.c
-typedef struct {
-    u8 pad_0[0x4];
-    u32 unk_4;  // 1 loads, 0 stores
-    u8 pad_8[0x50];
-} Obj_1_data_1D960;
 
 // lbl_1_bss_6D600: .bss size 0x20, 6 refs from screen_effect.c
-typedef struct {
-    u8 unk_0;  // 1 loads, 0 stores
-    u8 unk_1;  // 2 loads, 1 stores
-    u8 pad_2[0x1E];
-} Obj_1_bss_6D600;
 /* Non-owning section view; the original member objects keep their definitions. */
 
 // lbl_1_data_1DAC0: .data size 0x44, 6 refs from screen_effect.c (own data block)
@@ -1827,30 +1795,10 @@ typedef struct {
 } Obj_1_bss_3BE4;
 
 // lbl_1_bss_6D7A8: .bss size 0x18, 5 refs from screen_effect.c
-typedef struct {
-    u16 unk_0;  // 1 loads, 1 stores
-    u16 unk_2;  // 1 loads, 1 stores
-    u16 unk_4;  // 1 loads, 1 stores
-    u8 pad_6[0x2];
-    u32 unk_8;  // 3 loads, 1 stores
-    u32 unk_C;  // 3 loads, 1 stores
-    u32 unk_10;  // 2 loads, 1 stores
-    u16 unk_14;  // 4 loads, 3 stores
-    u16 unk_16;  // 5 loads, 4 stores
-} Obj_1_bss_6D7A8;
 
 // lbl_1_data_1D9B8: .data size 0x108, 5 refs from screen_effect.c
-typedef struct {
-    u8 pad_0[0x5];
-    u8 unk_5;  // 3 loads, 0 stores
-    u8 pad_6[0x102];
-} Obj_1_data_1D9B8;
 
 // lbl_1_bss_6D14C: .bss size 0x5C, 5 refs from screen_effect.c
-typedef struct {
-    u8 unk_0;  // 2 loads, 3 stores
-    u8 pad_1[0x5B];
-} Obj_1_bss_6D14C;
 
 // lbl_1_bss_6D774: .bss size 0x4, 4 refs from screen_effect.c
 
@@ -1863,10 +1811,6 @@ typedef struct {
     u8 pad_1A[0xA];
     u32 unk_24;  // 2 loads, 0 stores
 } Obj_1_bss_6D778_At0;
-typedef struct {
-    Obj_1_bss_6D778_At0 *unk_0;  // 4 loads, 2 stores
-    u8 pad_4[0x2C];
-} Obj_1_bss_6D778;
 
 // lbl_1_bss_6C8D8: .bss size 0x4, 3 refs from screen_effect.c
 
@@ -1889,21 +1833,6 @@ typedef struct {
 } Obj_1_data_1DFB0;
 
 // lbl_1_data_1E5C0: .data size 0x34, 1 refs from screen_effect.c (own data block)
-typedef struct {
-    u32 unk_0;  // 1 loads, 0 stores
-    u32 unk_4;  // 1 loads, 0 stores
-    u32 unk_8;  // 1 loads, 0 stores
-    u32 unk_C;  // 1 loads, 0 stores
-    u32 unk_10;  // 1 loads, 0 stores
-    u32 unk_14;  // 1 loads, 0 stores
-    u32 unk_18;  // 1 loads, 0 stores
-    u32 unk_1C;  // 1 loads, 0 stores
-    u32 unk_20;  // 1 loads, 0 stores
-    u32 unk_24;  // 1 loads, 0 stores
-    u32 unk_28;  // 1 loads, 0 stores
-    u32 unk_2C;  // 1 loads, 0 stores
-    u32 unk_30;  // 1 loads, 0 stores
-} Obj_1_data_1E5C0;
 
 // str_grid: .data size 0xA0, 1 refs from screen_effect.c (own data block)
 
@@ -1916,29 +1845,6 @@ typedef struct {
 #endif  // REL_MAIN_REL_SCREEN_EFFECT_H
 
 
-typedef struct {
-    u32 unk_0;
-    u32 busy;
-    s16 course;
-    u8 pad_A[2];
-} CourseState;
-typedef struct D1DCF0 {
-    u8 pad_0[0x2B4];
-    CourseState control;
-    u8 pad_2C0[0x7D0 - 0x2C0];
-    char str_7D0[0x7E0 - 0x7D0];
-    char str_7E0[0x7E8 - 0x7E0];
-    char str_7E8[0x7F0 - 0x7E8];
-} D1DCF0;
-typedef struct {
-    Obj_1_bss_6D600 header;
-    u8 pad20[0x150];
-    void *textures;
-    u32 map;
-    u8 pad17C[0x1C];
-    s32 texture_size;
-    u32 map_size;
-} LoadState;
 
 
 static void fn_1_7B2E8_bounds(void) {
@@ -2052,12 +1958,6 @@ void fn_1_7B184(void *arg) {
     fn_1_46DC4((u32)buf_08);
 }
 
-typedef struct {
-    u8 pad_0[0x7e0];
-    char unk_7e0[0x4c];
-    char unk_82c[0x14];
-    char unk_840[0x20];
-} ScreenEffectData;
 
 
 void fn_1_7B218(s32 enabled) {
@@ -2085,11 +1985,6 @@ void fn_1_7B218(s32 enabled) {
 }
 
 
-typedef struct {
-    f32 unk_0;
-    u32 unk_4;
-    s16 unk_8;
-} fn_1_7B2E8_State;
 
 
 

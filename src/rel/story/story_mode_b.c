@@ -109,7 +109,6 @@ typedef struct { u8 pad[4]; f32 f4,f8,fc,f10,f14; u8 pad18[8]; f32 f20; u8 pad24
 extern CarSpec lbl_1_data_28060[];
 
 typedef struct { f32 x,y,z; } ActionVec;
-typedef struct { u8 r,g,b,a; } ActionColor;
 typedef struct { u32 flags; u8 pad4[0x2e]; u8 mode; } CarControl;
 typedef struct {
     u32 flags; s16 field4; s16 field6; f32 field8,fieldc,field10,field14;

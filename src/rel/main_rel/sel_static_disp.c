@@ -2,6 +2,7 @@
 #include "rel/main_rel/machine_display.h"
 #include "rel/main_rel/car_name.h"
 #include "types.h"
+#include "game/vec3.h"
 #include "version.h"
 #include "rel/main_rel/sprite_color.h"
 #include "ppc_intrinsics.h"
@@ -144,40 +145,6 @@ typedef struct {
     f32 unk_28;
 } Fn1392E0Arg1;
 
-typedef struct {
-    f32 unk_00;
-    f32 unk_04;
-    f32 unk_08;
-    f32 unk_0C;
-    f32 unk_10;
-    f32 unk_14;
-    f32 unk_18;
-    f32 unk_1C;
-    f32 unk_20;
-    f32 unk_24;
-    u16 unk_28;
-    u16 unk_2A;
-    u16 unk_2C;
-    u16 unk_2E;
-    u16 unk_30;
-    u16 unk_32;
-    u32 unk_34;
-    u8 unk_38;
-    u8 unk_39;
-    u8 unk_3A;
-    u8 unk_3B;
-    u32 unk_3C;
-    u8 unk_40;
-    u8 unk_41[3];
-    f32 unk_44;
-    f32 unk_48;
-    f32 unk_4C;
-    f32 unk_50;
-    u16 unk_54;
-    u16 unk_56;
-    u32 unk_58;
-    u8 unk_5C[4];
-} fn_1_13A460_Sig_fn_1_8CED0_Fn1_8CED0State;
 
 typedef struct fn_1_13A460_Sig_fn_1_8D3F8_Fn1_8D3F8Car {
     f32 field_00;
@@ -1389,12 +1356,6 @@ Sig_fn_1_FCFA4_CasObj *lbl_1_bss_8E3E4[8];
 f32 lbl_1_bss_8E3E0;
 s32 lbl_1_bss_8E3D0[4];
 
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
 
 typedef struct {
     u8 pad_0[0x98];

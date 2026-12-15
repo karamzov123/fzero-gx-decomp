@@ -132,10 +132,6 @@ typedef struct {
     void *unk_3A0;
 } SoundObject;
 
-typedef struct {
-    u8 unk_0;
-    u8 unk_1;
-} CounterEntry;
 
 struct fn_1_A0D7C_lbl_801A6410 { u32 unk_0; };
 
@@ -179,12 +175,6 @@ typedef struct {
     f32 z;
 } Fn183D28Vec3;
 
-typedef struct {
-    u8 flags;
-    u8 id;
-    u8 pad2[0xE];
-    f32 pitch;
-} SndSlot;
 
 typedef struct {
     u8 pad_0[0x3ba];
@@ -385,11 +375,6 @@ typedef struct {
     f32 pitch;
 } SndRow;
 
-typedef struct {
-    u8 unk_0;
-    u8 unk_1;
-    u8 pad_2[0x2];
-} Obj_1_bss_6F244;
 
 
 
@@ -1922,20 +1907,7 @@ void fn_1_A04C4(void) {
 #endif
 }
 
-typedef struct {
-    u8 unk_0;
-    u8 unk_1;
-    u8 unk_2;
-    u8 pad_3[0x11];
-} fn_1_A0680_Voice;
 
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-    u8 pad_8[0x8];
-    u8 unk_10[0x4A248];
-    u8 unk_4A258[0x4A248];
-} fn_1_A0680_Players;
 
 
 /* fn_1_A2DF4 passes its second argument, a sound command code, on as a pointer */
@@ -2825,20 +2797,7 @@ void fn_1_A2210(u8 cue)
 
 
 
-typedef struct {
-    ADXTHandle *unk_0;
-    ADXTHandle *unk_4;
-} fn_1_A24CC_AdxPair;
 
-typedef struct {
-    u8 pad_0[0x38];
-    fn_1_A24CC_AdxPair *unk_38;
-    u8 pad_3C[0x748 - 0x3C];
-    u8 unk_748;
-    u8 unk_749;
-    u8 pad_74A[0x7A4 - 0x74A];
-    u32 unk_7A4;
-} fn_1_A24CC_SoundState;
 
 typedef struct {
     u8 pad_0[0x118];
@@ -2914,16 +2873,7 @@ void fn_1_A24CC(void) {
 }
 
 
-typedef struct {
-    ADXTHandle *unk_0;
-    ADXTHandle *unk_4;
-} fn_1_A266C_Streams;
 
-typedef struct {
-    u8 pad_0[0x2];
-    u8 unk_2;
-    u8 pad_3[0x11];
-} fn_1_A266C_FadeEntry;
 
 
 
@@ -3200,10 +3150,6 @@ void fn_1_A2E5C(s32 arg0, s32 arg1) {
     }
 }
 
-typedef struct {
-    s8 unk_0;
-    s8 unk_1;
-} CounterPair;
 
 
 
@@ -3691,13 +3637,6 @@ u8 fn_1_A3D5C(void *obj, s8 *pan, s8 *span, u8 *vol) {
 /* The sound TU's .bss (retail lbl_1_bss_6EA98): retail addresses every
    object below off one section base register, so they are defined here in
    retail order. */
-typedef struct {
-    u8 flags;
-    u8 id;
-    u8 unk2;
-    u8 vol;
-    u8 pad4[0x10];
-} fn_1_A4268_Chan;
 
 
 

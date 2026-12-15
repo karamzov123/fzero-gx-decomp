@@ -169,12 +169,6 @@ typedef struct Resource {
     void *unk_8;
 } Resource;
 
-typedef struct {
-    u8 pad_0[0x8];
-    void *unk_8;
-    u8 pad_C[0x4];
-    u32 unk_10;
-} Fn1A75dcResult;
 
 struct fn_1_A8270_Entry {
 	u32 unk_0;
@@ -199,11 +193,6 @@ struct fn_1_A8270_Arg0 {
 	u32 *unk_12C[12];
 };
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} fn_1_A7E60_Vec3;
 
 
 
@@ -643,25 +632,8 @@ void fn_1_A744C(Entry *entries, u32 count) {
     fn_80006E10("..");
 }
 
-typedef struct {
-    u8 pad_0[0x328];
-    s8 unk_328;
-    u8 pad_329[0x6b];
-    void *unk_394;
-} Fn1A75dcObject;
 
-typedef struct {
-    u8 pad_0[0x108];
-    Fn1A75dcResult *unk_108;
-} Fn1A75dcEntry;
 
-typedef struct {
-    u8 pad_0[0x18];
-    char unk_18[0xc];
-    char unk_24[0x10];
-    char unk_34[0x8];
-    char unk_3c[0x10];
-} Fn1A75dcData;
 
 void fn_1_A75DC(Entry *obj, s32 variant) {
     fn_80006E10("chara/");

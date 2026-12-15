@@ -173,19 +173,7 @@ typedef struct {
     f32 z;
 } fn_1_11544_LiveCamVec;
 
-typedef struct {
-    u8 pad_0[0x13C];
-    u32 unk_13C;
-    u32 unk_140;
-    u32 unk_144;
-    s16 unk_148;
-    s16 unk_14A;
-    s16 unk_14C;
-} Obj_1_data_43B8;
 
-typedef struct {
-    f32 m[3][4];
-} LiveCamMtx;
 
 typedef struct { f32 x, y, z; } V3;
 
@@ -225,67 +213,6 @@ typedef struct Sig_ADXT_Stop_ADX_AMP Sig_ADXT_Stop_ADX_AMP;
 
 typedef struct Sig_ADXT_Stop_LSCObject Sig_ADXT_Stop_LSCObject;
 
-typedef struct fn_1_E174_Sig_ADXT_Stop_ADXTHandle {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Stop_AdxSjdHandle *decoder;
-    Sig_ADXT_Stop_ADXStream *stream;
-    Sig_ADXT_Stop_AXRNAHandle *rna;
-    fn_1_E174_Sig_ADXT_Stop_SJ *stream_sj;
-    fn_1_E174_Sig_ADXT_Stop_SJ *input_sj;
-    fn_1_E174_Sig_ADXT_Stop_SJ *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Stop_ADX_AMP *amplifier;
-    fn_1_E174_Sig_ADXT_Stop_SJ *amplifier_input[2];
-    fn_1_E174_Sig_ADXT_Stop_SJ *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Stop_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} fn_1_E174_Sig_ADXT_Stop_ADXTHandle;
 
 typedef struct fn_1_EBE4_Sig_ADXT_Stop_SJ fn_1_EBE4_Sig_ADXT_Stop_SJ;
 
@@ -313,67 +240,6 @@ struct fn_1_EBE4_Sig_ADXT_Stop_SJ {
     const fn_1_EBE4_Sig_ADXT_Stop_SJInterface *interface;
 };
 
-typedef struct fn_1_EBE4_Sig_ADXT_Stop_ADXTHandle {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Stop_AdxSjdHandle *decoder;
-    Sig_ADXT_Stop_ADXStream *stream;
-    Sig_ADXT_Stop_AXRNAHandle *rna;
-    fn_1_EBE4_Sig_ADXT_Stop_SJ *stream_sj;
-    fn_1_EBE4_Sig_ADXT_Stop_SJ *input_sj;
-    fn_1_EBE4_Sig_ADXT_Stop_SJ *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Stop_ADX_AMP *amplifier;
-    fn_1_EBE4_Sig_ADXT_Stop_SJ *amplifier_input[2];
-    fn_1_EBE4_Sig_ADXT_Stop_SJ *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Stop_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} fn_1_EBE4_Sig_ADXT_Stop_ADXTHandle;
 
 typedef struct fn_1_EE44_Sig_ADXT_Stop_SJ fn_1_EE44_Sig_ADXT_Stop_SJ;
 
@@ -401,67 +267,6 @@ struct fn_1_EE44_Sig_ADXT_Stop_SJ {
     const fn_1_EE44_Sig_ADXT_Stop_SJInterface *interface;
 };
 
-typedef struct fn_1_EE44_Sig_ADXT_Stop_ADXTHandle {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Stop_AdxSjdHandle *decoder;
-    Sig_ADXT_Stop_ADXStream *stream;
-    Sig_ADXT_Stop_AXRNAHandle *rna;
-    fn_1_EE44_Sig_ADXT_Stop_SJ *stream_sj;
-    fn_1_EE44_Sig_ADXT_Stop_SJ *input_sj;
-    fn_1_EE44_Sig_ADXT_Stop_SJ *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Stop_ADX_AMP *amplifier;
-    fn_1_EE44_Sig_ADXT_Stop_SJ *amplifier_input[2];
-    fn_1_EE44_Sig_ADXT_Stop_SJ *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Stop_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} fn_1_EE44_Sig_ADXT_Stop_ADXTHandle;
 
 typedef struct fn_1_103B0_Sig_ADXT_Stop_SJ fn_1_103B0_Sig_ADXT_Stop_SJ;
 
@@ -489,67 +294,6 @@ struct fn_1_103B0_Sig_ADXT_Stop_SJ {
     const fn_1_103B0_Sig_ADXT_Stop_SJInterface *interface;
 };
 
-typedef struct fn_1_103B0_Sig_ADXT_Stop_ADXTHandle {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Stop_AdxSjdHandle *decoder;
-    Sig_ADXT_Stop_ADXStream *stream;
-    Sig_ADXT_Stop_AXRNAHandle *rna;
-    fn_1_103B0_Sig_ADXT_Stop_SJ *stream_sj;
-    fn_1_103B0_Sig_ADXT_Stop_SJ *input_sj;
-    fn_1_103B0_Sig_ADXT_Stop_SJ *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Stop_ADX_AMP *amplifier;
-    fn_1_103B0_Sig_ADXT_Stop_SJ *amplifier_input[2];
-    fn_1_103B0_Sig_ADXT_Stop_SJ *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Stop_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} fn_1_103B0_Sig_ADXT_Stop_ADXTHandle;
 
 typedef struct fn_1_12B88_Sig_ADXT_Stop_SJ fn_1_12B88_Sig_ADXT_Stop_SJ;
 
@@ -577,67 +321,6 @@ struct fn_1_12B88_Sig_ADXT_Stop_SJ {
     const fn_1_12B88_Sig_ADXT_Stop_SJInterface *interface;
 };
 
-typedef struct fn_1_12B88_Sig_ADXT_Stop_ADXTHandle {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Stop_AdxSjdHandle *decoder;
-    Sig_ADXT_Stop_ADXStream *stream;
-    Sig_ADXT_Stop_AXRNAHandle *rna;
-    fn_1_12B88_Sig_ADXT_Stop_SJ *stream_sj;
-    fn_1_12B88_Sig_ADXT_Stop_SJ *input_sj;
-    fn_1_12B88_Sig_ADXT_Stop_SJ *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Stop_ADX_AMP *amplifier;
-    fn_1_12B88_Sig_ADXT_Stop_SJ *amplifier_input[2];
-    fn_1_12B88_Sig_ADXT_Stop_SJ *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Stop_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} fn_1_12B88_Sig_ADXT_Stop_ADXTHandle;
 
 typedef struct {
     u8 unk_0;
@@ -1952,11 +1635,6 @@ void fn_1_DE14(Fn1DE14State *state) {
     fn_1_6DD0(0);
 }
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Fn1DF74Vec;
 
 void fn_1_DF74(void) {
     s16 i;

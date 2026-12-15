@@ -21,12 +21,6 @@
 typedef struct { u32 dummy[8]; } GXTexObj;
 
 
-/* fn_1_48C28 */
-typedef struct fn_1_4EB74_FontObject {
-    u32 unk_0;
-    u8 pad_4[0x2c];
-    u32 unk_30;
-} fn_1_4EB74_FontObject;
 
 
 
@@ -140,10 +134,6 @@ typedef struct DrawFields {
     void (*callback)(FontDrawPacket *, Vec3 *);
 } DrawFields;
 
-/* fn_1_4FC50 */
-typedef struct {
-    u32 unk_0;
-} InputObject;
 
 /* fn_1_50190 */
 struct Pkt88 { u32 words[22]; };
@@ -162,10 +152,6 @@ typedef struct fn_1_508C4_FontObject {
 /* fn_1_508C4 */
 struct fn_1_50A90_Copy88 { u32 a[22]; };
 
-/* fn_1_51914 */
-typedef struct {
-    u32 words[22];
-} fn_1_51914_state;
 
 /* fn_1_519FC */
 typedef struct {

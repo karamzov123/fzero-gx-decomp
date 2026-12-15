@@ -237,9 +237,7 @@ typedef struct {
     void *nodes;
 } EffectManager;
 
-typedef struct { u32 a, b, c; } BurnerResourceData;
 
-typedef struct { u32 a, b; BurnerResourceData *data; u32 d; } BurnerSavedResource;
 
 typedef struct {
     u32 x;
@@ -2648,10 +2646,6 @@ struct NameEntry {
     u8 pad2[0x34];
 };
 
-typedef struct NameRule {
-    s32 type;
-    char *str;
-} NameRule;
 
 void fn_1_9D0EC(NameEntry *arg0, s32 arg1, BackgroundNameRule *arg2, s32 (*arg3)(s32, NameEntry *)) {
     s32 len;
@@ -2795,11 +2789,6 @@ typedef struct {
     u8 pad_3C[0x4];
 } fn_1_9D420_Object;
 
-typedef struct {
-    char *unk_0;
-    u32 unk_4;
-    void *unk_8;
-} fn_1_9D420_Entry;
 
 typedef struct {
     u8 pad_0[0x24];

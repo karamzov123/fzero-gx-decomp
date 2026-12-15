@@ -44,10 +44,6 @@ enum {
 #define EFFECT_MODEL(index) (((EffectModelEntry *)lbl_1_bss_38458->unk_8)[index].model)
 
 typedef struct {
-    s16 unk_0;  // 16 loads, 16 stores
-    u8 pad_2[0xA];
-} Obj_1_bss_6C850;
-typedef struct {
     u8 unk_0;  // 14 loads, 5 stores
     u8 pad_1[0x1];
     u16 unk_2;  // 0 loads, 1 stores
@@ -63,18 +59,6 @@ typedef struct {
     u32 unk_38;  // 1 loads, 0 stores
     u8 pad_3C[0xAC];
 } Obj_1_bss_6C84C_Target;
-typedef struct {
-    u8 pad_0[0x8];
-    f32 unk_8;  // 1 loads, 0 stores
-    f32 unk_C;  // 1 loads, 0 stores
-    u8 pad_10[0x164];
-} Obj_1_data_1D730;
-typedef struct {
-    u8 pad_0[0x8];
-    f32 unk_8;  // 1 loads, 0 stores
-    f32 unk_C;  // 1 loads, 0 stores
-    u8 pad_10[0x60];
-} Obj_1_data_1D6C0;
 typedef struct {
     f32 unk_0;
     f32 unk_4;
@@ -158,15 +142,6 @@ typedef struct AvlineEntry {
     u8 _pad06[0xe2];
 } AvlineEntry;
 
-/* fn_1_584D4 */
-typedef struct AvlineState {
-    AvlineEntry *unk_00;
-    AvlineEntry *unk_04;
-    s16 unk_08;
-    u8 _pad0a[2];
-    s32 unk_0c;
-    s32 unk_10;
-} AvlineState;
 
 /* fn_1_58694 */
 typedef struct AvlineVec3 {
@@ -190,16 +165,6 @@ typedef struct AvlineEntry_58694 {
 } AvlineEntry_58694;
 typedef void (*AvlineHandler)(AvlineEntry_58694 *);
 
-/* fn_1_58694 */
-typedef struct AvlineState_58694 {
-    AvlineEntry_58694 *unk_00;
-    AvlineEntry_58694 *unk_04;
-    u8 _pad08[0x0c];
-    s32 unk_14;
-    s32 unk_18;
-    s32 unk_1c;
-    s32 unk_20;
-} AvlineState_58694;
 
 /* fn_1_58854 */
 typedef struct {
@@ -227,38 +192,9 @@ typedef struct AvlineEntry_58994 {
 } AvlineEntry_58994;
 typedef void (*AvlineHandler_58994)(AvlineEntry_58994 *);
 
-/* fn_1_58994 */
-typedef struct AvlineTables {
-    u8 pad000[0xd68];
-    AvlineHandler_58994 unk_d68[0x45];
-    AvlineHandler_58994 unk_e7c[0x45];
-    u32 unk_f90;
-} AvlineTables;
 
 
-/* fn_1_58994 */
-typedef struct Effect_63518Vec {
-    u32 x;
-    u32 y;
-    u32 z;
-} Effect_63518Vec;
 
-/* fn_1_58994 */
-typedef struct Effect_63518 {
-    u8 unk00[0x14];
-    u32 unk14;
-    u8 unk18[0x20];
-    Effect_63518Vec *unk38;
-    Effect_63518Vec unk3c;
-    u8 unk48[0x10];
-    u16 unk58;
-    u8 unk5a[0x06];
-    Effect_63518Vec unk60;
-    u8 unk6c[0x40];
-    u16 unkac;
-    u16 unkae;
-    u16 unkb0;
-} Effect_63518;
 
 /* fn_1_58C6C */
 struct fn_1_58C6C_lbl_1_bss_6C848_T {
@@ -483,15 +419,6 @@ typedef struct {
     Fn59EE4Color color;
 } Fn59EE4Glow;
 
-/* fn_1_59EE4 */
-typedef struct {
-    u8 pad_0[0xf90];
-    u32 seed;
-    u8 pad_f94[0x1c];
-    BackgroundCurveKey curve_x[2];
-    BackgroundCurveKey curve_y[2];
-    BackgroundCurveKey curve_z[2];
-} Fn59EE4Data;
 
 /* fn_1_59EE4 */
 typedef struct {
@@ -566,71 +493,12 @@ typedef struct {
     s32 unk_10;
 } Fn1_5ABCCOutput;
 
-/* fn_1_5AC48 */
-typedef struct fn_1_58D38_EffectEntry_fn_1_5AC48 {
-    s8 unk_00;
-    u8 pad_01[7];
-    u32 unk_08;
-    s16 unk_0C;
-    u8 pad_0E[0x0C];
-    u16 unk_1A;
-    u8 pad_1C[0xCC];
-} fn_1_58D38_EffectEntry_fn_1_5AC48;
 
-/* fn_1_5AC48 */
-typedef struct {
-    u8 unk00[0x18];
-    s16 value18;
-    u8 unk1A[2];
-    f32 value1C;
-    f32 value20;
-    f32 value24;
-    f32 value28;
-    u8 unk2C[8];
-    void *field34;
-    u8 unk38[0x1c];
-    s16 value54;
-    s16 value56;
-} fn_1_5FEBC_EffectData_fn_1_5AC48;
 
-/* fn_1_5AC48 */
-typedef struct {
-    u8 unk00[8];
-    fn_1_5FEBC_EffectData_fn_1_5AC48 *data;
-} fn_1_5FEBC_EffectObject_fn_1_5AC48;
 
-/* fn_1_5AC48 */
-typedef struct {
-    u8 pad_0[0x10];
-    u32 unk_10;
-    u8 pad_14[0x20];
-    u32 unk_34;
-    void *unk_38;
-    u8 pad_3c[0x18];
-    s16 unk_54;
-    u8 pad_56[0x4];
-    u16 unk_5a;
-    u8 pad_5c[0x58];
-    f32 unk_b4;
-} fn_1_61D08_EffectObject_fn_1_5AC48;
 
-/* fn_1_5AC48 */
-typedef struct {
-    u8 pad_00[0x8];
-    void *unk_08;
-} fn_1_652F4_Effect_fn_1_5AC48;
 
-/* fn_1_5AC48 */
-typedef struct {
-    u8 pad20[0x20];
-    void *unk_20;
-} Fn1_61E60Node_fn_1_5AC48;
 
-/* fn_1_5AC48 */
-typedef struct {
-    u8 pad38[0x38];
-    Fn1_61E60Node_fn_1_5AC48 *unk_38;
-} Fn1_61E60Object_fn_1_5AC48;
 
 /* fn_1_5AC48 */
 typedef struct {
@@ -1106,10 +974,6 @@ struct fn_1_6400_lbl_801A6410 {
 };
 
 
-/* fn_1_5DFA4 */
-typedef struct Vec3f_5DFA4 {
-    f32 x, y, z;
-} Vec3f_5DFA4;
 
 /* fn_1_5DFA4 */
 typedef struct camera_reset_transition_Camera {
@@ -1242,10 +1106,6 @@ struct fn_1_5E3C4_Arg0 {
     u16 unk_B2;
 };
 
-/* fn_1_5E4D8 */
-typedef struct FzgxV3 {
-    f32 x, y, z;
-} FzgxV3;
 
 /* fn_1_5EB08 */
 typedef struct FnObj {
@@ -1443,18 +1303,6 @@ typedef struct {
 } BeamEffect;
 
 
-/* fn_1_6028C */
-typedef struct {
-    u8 pad_00[0x28];
-    f32 one;
-    u8 pad_2C[0x28];
-    f32 half;
-    u8 pad_58[0x70];
-    f32 angleScale;
-    u8 pad_CC[0x17C];
-    f64 percent;
-    f32 width;
-} BeamConstants;
 
 /* fn_1_60734 */
 typedef struct Fn60734 {
@@ -1571,71 +1419,12 @@ typedef struct {
     fn_1_60D54_Color color;
 } fn_1_60D54_Light;
 
-/* fn_1_60F84 */
-typedef struct fn_1_58D38_EffectEntry_fn_1_60F84 {
-    s8 unk_00;
-    u8 pad_01[7];
-    u32 unk_08;
-    s16 unk_0C;
-    u8 pad_0E[0x0C];
-    u16 unk_1A;
-    u8 pad_1C[0xCC];
-} fn_1_58D38_EffectEntry_fn_1_60F84;
 
-/* fn_1_60F84 */
-typedef struct {
-    u8 unk00[0x18];
-    s16 value18;
-    u8 unk1A[2];
-    f32 value1C;
-    f32 value20;
-    f32 value24;
-    f32 value28;
-    u8 unk2C[8];
-    void *field34;
-    u8 unk38[0x1c];
-    s16 value54;
-    s16 value56;
-} fn_1_5FEBC_EffectData_fn_1_60F84;
 
-/* fn_1_60F84 */
-typedef struct {
-    u8 unk00[8];
-    fn_1_5FEBC_EffectData_fn_1_60F84 *data;
-} fn_1_5FEBC_EffectObject_fn_1_60F84;
 
-/* fn_1_60F84 */
-typedef struct {
-    u8 pad_0[0x10];
-    u32 unk_10;
-    u8 pad_14[0x20];
-    u32 unk_34;
-    void *unk_38;
-    u8 pad_3c[0x18];
-    s16 unk_54;
-    u8 pad_56[0x4];
-    u16 unk_5a;
-    u8 pad_5c[0x58];
-    f32 unk_b4;
-} fn_1_61D08_EffectObject_fn_1_60F84;
 
-/* fn_1_60F84 */
-typedef struct {
-    u8 pad_00[0x8];
-    void *unk_08;
-} fn_1_652F4_Effect_fn_1_60F84;
 
-/* fn_1_60F84 */
-typedef struct {
-    u8 pad20[0x20];
-    void *unk_20;
-} Fn1_61E60Node_fn_1_60F84;
 
-/* fn_1_60F84 */
-typedef struct {
-    u8 pad38[0x38];
-    Fn1_61E60Node_fn_1_60F84 *unk_38;
-} Fn1_61E60Object_fn_1_60F84;
 
 /* fn_1_60F84 */
 typedef struct fn_1_60F84_Effect {
@@ -1677,10 +1466,6 @@ typedef struct Vec {
     f32 z;
 } Vec;
 
-/* fn_1_61070 */
-typedef struct Mat44 {
-    f32 m[4][4];
-} Mat44;
 
 /* fn_1_61070 */
 typedef struct EfxData {
@@ -1839,15 +1624,6 @@ struct P {
     f32 unk_DC;
 };
 
-/* fn_1_61EF4 */
-typedef struct Fn620C8Viewport {
-    f32 x;
-    f32 y;
-    f32 w;
-    f32 h;
-    f32 near;
-    f32 far;
-} Fn620C8Viewport;
 
 /* fn_1_61EF4 */
 typedef struct Obj_61EF4 {
@@ -1873,30 +1649,8 @@ typedef struct Obj_61EF4 {
     f32 fb4;
 } Obj_61EF4;
 
-/* fn_1_61EF4 */
-typedef struct Fn620C8Model {
-    u8 pad_0[0x8];
-    u8 data[0xC];
-    f32 scale;
-} Fn620C8Model;
 
-/* fn_1_61EF4 */
-typedef struct Fn620C8TexObj {
-    u32 dummy[8];
-    void *image;
-} Fn620C8TexObj;
 
-/* fn_1_61EF4 */
-typedef struct Fn620C8Obj {
-    u8 pad_0[0x28];
-    f32 time;
-    u8 pad_2C[0x8];
-    Fn620C8Model *model;
-    Fn620C8TexObj *tex;
-    u8 rot[0x78];
-    f32 brightness;
-    Fn183D28Vec3 pos;
-} Fn620C8Obj;
 
 /* fn_1_620C8 */
 typedef struct Sig_GXInitTexObj__GXTexObj {
@@ -2471,8 +2225,6 @@ typedef struct {
     s32 unk_10;
 } Fn_1_64F2C_Object;
 
-/* fn_1_64FB8 */
-typedef struct { u32 x,y,z; } ClosureEffectWords;
 
 /* fn_1_64FB8 */
 typedef struct { f32 x,y,z; } ClosureEffectVec;
@@ -2878,10 +2630,6 @@ typedef struct {
 	f32 x, y, z;
 } Vec3_67D0C;
 
-/* fn_1_67D0C */
-typedef struct {
-	u8 pad_0[0x34];
-} Inner_67D0C;
 
 /* fn_1_67D0C */
 typedef struct {
