@@ -115,8 +115,11 @@ static inline void mwsfsfx_SetPln(SFXPlane *plane, void *pixels, int width, int 
     plane->height = height;
 }
 
-/* WARNING: compiler-diff device, not original code: keeps the parameter copies and the staged cb plane;
- * without it the literal base takes r31 (44 words; seven spellings of the parameters tried). */
+/* WARNING: compiler-diff device, not original code: keeps the inlined-parameter vregs and the staged cb plane.
+ * Measured with tools/capture/capture_native.py (GC/1.3.2): with opt_propagation on, 5 inlined-parameter vregs
+ * fold into anonymous temps > v49, raising @stringBase0's Pass-1 simplify degree from p1deg=23 to p1deg=32
+ * (>= K=29), so it moves to Pass 2 and takes r31 ahead of sfx_frame/object (45 words; same on GC/1.3..2.5).
+ * Staging 4 locals < v52 restores Pass 1 and all 43 register-rotation diffs, leaving 16 load-order diffs. */
 #pragma opt_propagation off
 void MWSFSFX_CnvFrmInfToSfx(void *object, MwsFrame *frame, void *sfx_frame) {
     SFXFrameInfo *output = sfx_frame;

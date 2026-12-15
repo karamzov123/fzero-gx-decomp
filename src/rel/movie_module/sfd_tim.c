@@ -615,7 +615,10 @@ static inline SfdTimeSourceFn sftim_ReadTimeFn(SfdTimeSourceFn *sources, int ind
  * the four parameters r28..r31). The pragma with a plain call, and the carrier and the expansion without the
  * pragma, each leave the same 45 words.
  * Measured on the plain form, no effect: the pointer declared last, initialised at its declaration, typed as the
- * whole work area, read through an inline getter, `register`, -O4,p, `-opt nocse`, GC/1.3.2r and GC/2.0. */
+ * whole work area, read through an inline getter, `register`, -O4,p, `-opt nocse`, GC/1.3.2r and GC/2.0.
+ * Measured with tools/capture/capture_native.py (GC/1.3.2): CSE creates two named temps < v46 (@376 for
+ * current_time_value, @377 for clock_scale), dropping &lbl_12_bss_7C64 from p1deg=29 (Pass 2, r31) to
+ * p1deg=27 (< K=29, Pass 1, r27). */
 #pragma opt_common_subs off
 void sftim_IsGetFrmTime(SfdHandle *handle, int value, int scale, int *ready, int adjustment) {
     SfdTimerLibraryWork *library;
