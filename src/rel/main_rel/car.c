@@ -11279,6 +11279,7 @@ void fn_1_8DBB0(void) {
     Car *car;
     s32 lod;
     s8 got;
+    s16 level;
 
     fn_1_3EF14(&setup);
     fn_80008BEC(lbl_1_bss_6E82C, 0, sizeof(lbl_1_bss_6E82C));
@@ -11295,14 +11296,17 @@ void fn_1_8DBB0(void) {
             if (got == -1) {
                 break;
             }
-            lod = got;
-            car->lod = lod;
+            /* REVIEW NOTE: inferred. Retail keeps the helper's s8 result (r26) and its widened copy (r22) across the
+             * three timing calls, and widens the result again for the loop counter after them. So the level that is
+             * stored and used as the row index is one variable, and the counter is set from the result afterwards.
+             * The level is s16 like Car.lod and like `state` in SetAllCarLOD, which indexes the same table; with an
+             * s32 level MWCC takes the counter from it and the result dies before the calls (62 lines). */
+            level = got;
+            car->lod = level;
             fn_1_3BDC(0);
             fn_1_84860((void *)car);
-            row[lod] = fn_1_3C18(0);
-            /* WARNING: compiler-diff device, not original code (a redundant re-assignment that keeps
-             * got live across the timing calls in r26, replacing #pragma opt_common_subs off) */
-            lod = (u32)got;
+            row[level] = fn_1_3C18(0);
+            lod = got;
         }
         row += 5;
     }
