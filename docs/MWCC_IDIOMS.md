@@ -1399,3 +1399,76 @@ absorbs custom_memcard_b.c"). Each was checked against retail in the whole TU.
   0.0f; else limit = 20.0f;` gives the limit its own web. Two loops of `fn_1_133E04` matched only with the ternary.
 - A regional value that a data unit used to provide as a named object (`rgn_lbl_1_rodata_8EF0`) is a literal once the
   TU owns its `.rodata`: PAL's `308.0f`, `18.0f` and `0.8333333f` then fall at retail's pool offsets.
+
+## What a dead statement really changes: four laws of the optimizer's pass order (2026-12-14, GC/1.3.2)
+
+Found while looking for the cause of the dead-store devices. Read from the recovered MWCC source and measured with an
+instrumented native build that logs every instruction it deletes or inserts, with the phase. That build is for
+diagnosis only; every result was then checked with the real GC/1.3.2 on the function named.
+
+### A block is scheduled twice only if an instruction left or entered it in between
+
+`-O4` schedules each block before register colouring and once more at the end. The second pass skips a block that
+still carries the first pass's mark. Deleting an instruction or inserting one before or after another clears the mark;
+appending to the end of a block does not; a block of one or two instructions is never scheduled. So the second schedule,
+the one that sees physical registers, runs only where something changed after the first.
+
+- What changes a block on its own: a copy to or from an argument or result register that colouring merges, a copy
+  between two temporaries (`?:`, an inline function's return value), a narrowing `rlwinm/extsb/extsh` before a narrow
+  store, an `addi` folded into a displacement by the last peephole pass (a float literal's `lis/addi/lfs`, when the two
+  registers agree), `cmpwi` folded into a record form, and a load or extension that value numbering removes after
+  colouring.
+- A bare expression statement without effect never reaches the back end. A dead inline-assembly result does.
+- Sign in retail: two instructions in an order that the first schedule cannot give (both values are loaded before
+  either is used, so they have different registers, and the final order still interleaves them), or the reverse.
+  car.c `fn_1_8A1B4` is the first case: retail scheduled the block of the first distance twice. The dead `d = 0.0f`
+  only supplies the deleted instruction. Which statement did that in the original is not known.
+- Forcing the second schedule in the instrumented build shows at once whether this is the cause; it is not a way to
+  find the statement.
+
+### One more copy propagation, if constant propagation changed anything
+
+After the loop transformations MWCC forwards copies once. It cannot forward a parameter copy `mr vreg, rN` while one of
+the vreg's uses is itself a copy, and the counted-loop conversion makes such a use (`mr tmp, count`). A second
+forwarding pass runs only if the constant-propagation pass in between changed something, or if late value numbering
+removed something. What counts as a change: a copy of a register set by `li`; an `rlwinm` mask of a value that `lbz` or
+`lhz` loaded, or that has the same mask already; `extsb/extsh` of a value loaded by `lha` or already extended; **`frsp`
+of a value made by a single-precision instruction**; `addi x, y, 0`; `add/or/subf` with an `li` operand.
+
+- Sign in retail: a parameter is used from its argument register in the entry block, although a loop counter is set
+  from it.
+- spline.c `fn_1_F5458`: with the `f64` carrier, the argument's `frsp` follows an `fmuls`, becomes a copy, and the
+  extra pass forwards `count`. Any other statement of the function that causes one of the changes above would do the
+  same; none was found among 20 forms.
+
+### The same conversion twice is removed in the source-level optimizer, two different ones are not
+
+`s8 -> s32` twice (also through another `s32` variable) is one conversion. `s8 -> s16` and `s8 -> s32` of the same
+value are two; so are `s8 -> s32` and `s8 -> u32`. The second `extsb` keeps the narrow value live until then, across
+calls if there are any, and is deleted after colouring because the target register already holds the value.
+
+- Sign in retail: a narrow value sits in a saved register across calls and nothing visible uses it afterwards.
+- car.c `fn_1_8DBB0`: the helper's `s8` result is kept across three calls. The level it is copied to is `s16` (as
+  `Car.lod` is) and the loop counter is set from the result after the calls. With an `s32` level the result dies
+  before the calls (62 rows).
+
+### No source-level optimization in a function that contains mtfsf
+
+MWCC's source-level optimizer (dead assignments, propagation, common subexpressions, loop unrolling and strength
+reduction, lifetime splitting) is switched off for a whole function when any inline-assembly statement in it, after
+inlining, is one of the instructions the compiler treats as a barrier. Measured with GC/1.3.2 and GC/2.5 (same result):
+`mtfsf`, `mtfsfi`, `mtfsb0`, `mtfsb1`, `mcrfs`, `sync`, `isync`, `eieio`, `mtmsr`, `dcbz`, `dcbf`, `dcbt` and a `bl` written
+in assembly switch it off; `mffs`, `mfcr`, `mtcrf`, `mfmsr`, `mfspr`, `mtspr`, `mftb`, `fctiw`, `fctiwz`, `frsqrte`,
+`fres`, `fsel`, `stfiwx`, `lwbrx`, `lwarx`, `psq_l`, compares and ordinary arithmetic do not. The back end still does its own work.
+
+- Every function that inlines `fpscr_floorf` (`mffs; mtfsb1; mtfsb1; fctiw; mtfsf`) is such a function.
+- In such a function an unread assignment is compiled and lasts until the back end's dead-code pass or until
+  colouring, so it can change the first schedule; an `if` whose body is dead keeps its test; a short loop is unrolled
+  by the back end and not by the source-level unroller. The two unrolled shapes differ: the back end's has
+  `srwi. r0, rN, 3` before the loop and `andi. rN, rN, 7` after it and steps an index by 4 with `lwzx`; the source
+  level's has `addi rM, rN, -8`, displacements 0..28 and one `addi` of 32.
+- coli.c `fn_1_163BC` (inlines `cell_index`, which uses the floor): the unused bounds check is compiled, and so is an
+  unread `m = 1.0f`. No pragma is involved. Whether that statement is original is a separate question; see the note
+  in the source.
+- `#pragma optimizewithasm off` extends this to every assembly statement. It is not what retail used: car.c
+  `fn_1_8A1B4` and enemy_ctrl_d.c `fn_1_12F4A8` are 1684 and 846 rows off with it.
