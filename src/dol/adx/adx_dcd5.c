@@ -65,7 +65,9 @@ int ADX_DecodeSte4(const signed char *input, int num_samples, short *output_l, s
      * the prologue's `stw r31`, as retail does. Natural form (parameters passed on, plain if/else or
      * returns, MK Deception's early return): 6 lines off. No shipped compiler or flag set changes it (GC/1.0 to 2.7
      * and 1.3.2r, and the settings the CC0/MIT decomps use for their CRI ADX files: Shadow, Heroes, SA2B, MK
-     * Deception; measured 2026-12-14). Cause unknown. */
+     * Deception; measured 2026-12-14). Cause unknown. Round 5: retail loads the three values in memory order
+     * (`lwz r31,40(r1)` first); a conditional expression, early returns, the branches swapped (12 rows) and
+     * local copies in any order all stay at 6 or 12 rows. */
     escaped = (int)&random_state == result;
     escaped = (int)&random_multiplier == result;
     escaped = (int)&random_increment == result;
@@ -165,7 +167,18 @@ int ADX_DecodeSte4AsSte(const signed char *input, int num_samples, short *output
      * values in r12, r11, r0) and puts the loop temporaries in r20-r26, so it saves r19..r31; the natural
      * body copies the coefficients to callee-saved registers (`extsh r30,r9`) and needs r18 too. Using
      * coefficient0/1 directly, declaration orders of the copies, `register`, and the compilers and flags
-     * of the notes above do not change this. Cause unknown. */
+     * of the notes above do not change this. Cause unknown.
+     * Round 5 (real GC/1.3.2, scratch compiles): all three compares are needed (any one or two: 178 to 196
+     * rows); the compared value does not matter (`== block` is exact, `== 0` is 6 rows) but taking the
+     * addresses without a compare is 233; with the compares the copies are needed too (parameters used
+     * directly: 216) and their types are exact only as declared (`int multiplier; short increment; int c0; int c1`;
+     * other type choices 12 to 106 rows). Without the device, statement order of the inner loop changes the
+     * colouring but never closes it: 24,000 random topological orders and a hill climb over order, local
+     * declaration order and a `num_blocks` local reach 170 rows at best (that body keeps r9/r10 in place, as
+     * retail does, but gives the loop bound r12 and the increment a callee-saved register, where retail keeps
+     * state, multiplier and increment in r12, r11, r0 and the bound in r19). Retail's three stack values
+     * behave as high-numbered webs loaded straight from their stack slots, which is what the address compares
+     * produce; no ordinary source form was found that does. */
     escaped = (int)&random_state == num_samples;
     escaped = (int)&random_multiplier == num_samples;
     escaped = (int)&random_increment == num_samples;
@@ -301,7 +314,10 @@ int ADX_DecodeSte4AsMono(const signed char *input, int num_samples, short *outpu
              * shifted sum into r20, the honest form reuses r20 and r26. No split of the prediction (nine statement
              * orders of product, sum and shifted), inlined or late table loads, `PredictSample` for any of the
              * four predictions (6 to 276 rows, never below 6), a `ClampSample` inline (311) or one
-             * `sum`/`shifted` temporary used by every prediction closes those rows. */
+             * `sum`/`shifted` temporary used by every prediction closes those rows. Round 5: neither does the order
+     * of the statements of the whole inner loop (every single move and swap of the honest body, and every
+     * second move from the nine best of those: none below 6; 4,500 random topological orders: best 72), nor
+     * computing the right channel before the left (62 rows for the decode step, 331 for both channels). */
             product = low_left * gain_left;
             sum = c0 * older_left + c1 * previous_left;
             shifted = sum >> 12;
@@ -402,7 +418,10 @@ int ADX_DecodeMono4(const signed char *input, int num_blocks, short *output, sho
      * 1.3, 1.3.2r, 2.0 to 2.7 and with 70+ flag sets (also -inline deferred, -g, -schedule on, -fp_contract,
      * -opt level variants, per-function optimizer pragmas); no tested compiler or flag closes it, and a
      * compiler model that treats stack arguments as aliased from entry closes it (not accepted).
-     * REVIEW NOTE: whether CRI's compiler build differed or the original source differed is not known. */
+     * REVIEW NOTE: whether CRI's compiler build differed or the original source differed is not known.
+     * Round 5, natural form, still 2 rows: `block = 0` written before the delay loads, initialised at its
+     * declaration or in a `while`; the add written `key * random_multiplier + random_increment`; the increment
+     * read into a local inside the outer loop; a `(short)` cast on the sum. */
     escaped = (int)&random_increment == num_blocks;
     delay[0] = previous;
     delay[1] = older;
