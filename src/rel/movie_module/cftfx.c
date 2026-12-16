@@ -350,7 +350,7 @@ void fn_12_3DBE0(const CFTYcc420Planar *source, const MovieDst *destination, con
      * 74 diff lines, without the zeros 18. Measured 2026-12-15 (the earlier note, "shift of output_skip too early",
      * was wrong for this body): the row end `y = y - y_step + rewind` is retail's form (`subf r3,y_step,y;
      * add y,r3,rewind`, the sum goes through a temporary in r3). With plain s32 or u32 locals that expression flips the
-     * whole allocation (90 to 125 lines: y_step and rewind land in r0 and r3, volatile); the two-statement form
+     * whole allocation (90 to 125 lines: y_step and rewind land in r0 and r3, caller-saved registers); the two-statement form
      * `y -= y_step; y += rewind;` keeps the allocation but writes the difference back into y's register (4 lines).
      * Not changed by: types of the three values, a local for the stride, word steps on a u32 pointer, the sum through
      * a/b/pixels/the four indexes/row/x as the temporary, zeros on plain locals, a parameter copy. One local struct
