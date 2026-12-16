@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "game/pad.h"
@@ -86,7 +87,6 @@ typedef struct StoryPlayerList {
 extern FontDrawPacket lbl_1_rodata_26F8;
 extern GamePad lbl_1_bss_9F8[4];
 
-extern void OSReport(const char *, ...);
 extern u16 fn_1_48690(u32);
 extern s16 fn_1_3F0C8(void);
 extern u8 fn_1_86810(int);

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -23,13 +24,9 @@ extern void fn_800711A8(u32);
 extern void fn_1_D2F84(void);
 extern s16 fn_1_3F0C8();
 extern u32 fn_1_864E8(s32 value);
-extern void OSPanic(char*, ...);
 extern u8 fn_1_86810(u32);
 extern void qsort(void*, u32, u32, void*);
 extern s32 fn_1_D2E18(u8*, u8*);
-extern void OSReport(const char*, ...);
-
-
 /* link state names: a static table of a header that many translation units include (unread here) */
 static char *lbl_1_data_3D870[45] = {
     "NON", "MASTER RECV", "MASTER SEND", "SLAVE SEND", "SLAVE RECV", "INIT", "TEST", "TESTEND", "SETUP",
@@ -216,8 +213,6 @@ typedef union {
     struct { u32 lo : 2; u32 rest : 30; } f;
 } FlagU;
 extern u32 GXGetTexBufferSize(u16, u16, u32, Sig_GXGetTexBufferSize_GXBool, u8);
-
-extern void OSReport(const char *, ...);
 
 void fn_1_D1848(void) {
     u32 texsize;
@@ -523,12 +518,9 @@ extern void fn_800711A8(u32);
 extern void fn_1_D2F84(void);
 extern s16 fn_1_3F0C8();
 extern u32 fn_1_864E8(s32 value);
-extern void OSPanic(char*, ...);
 extern u8 fn_1_86810(u32);
 extern void qsort(void*, u32, u32, void*);
 extern s32 fn_1_D2E18(u8*, u8*);
-extern void OSReport(const char*, ...);
-
 typedef struct {
     f32 x;
     f32 y;

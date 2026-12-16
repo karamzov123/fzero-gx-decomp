@@ -1,4 +1,5 @@
 #include "version.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
@@ -911,7 +912,6 @@ extern u32 lbl_801A63D0;
 extern u32 OSGetTick(void);
 
 extern union ReplayGhost_F3BC0 *fn_1_36AD0(void);
-extern void OSReport(const char *, ...);
 extern void fn_1_154CD0(u32, u32);
 extern void fn_1_3EF14(u32 *);
 extern void fn_1_78950(void);

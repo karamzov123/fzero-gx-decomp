@@ -1,5 +1,6 @@
 /* Game entry: boot, module loading and the variables every module shares. */
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #if VERSION == VERSION_PAL
@@ -109,7 +110,6 @@ extern RenderMode lbl_8019E150;
 
 extern u32 OSGetEuRgb60Mode(void);
 extern void OSSetEuRgb60Mode(u32);
-extern void OSPanic(const char *, int, const char *, ...);
 extern s32 VIGetTvFormat(void);
 extern void VIConfigure(RenderMode *);
 extern void VIFlush(void);

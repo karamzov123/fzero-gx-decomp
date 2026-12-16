@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -139,7 +140,6 @@ typedef struct {
     u8 pad_90[0xE8 - 0x90];
 } BgAurParticle;
 
-extern void OSPanic(const char *file, int line, const char *msg, ...);
 extern void *memset(void *dst, int value, u32 size);
 extern u32 lbl_801A63C0;
 extern u32 lbl_801A66A0;

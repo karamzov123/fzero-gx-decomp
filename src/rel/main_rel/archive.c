@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "rel/main_rel/archive_load.h"
 #include "ppc_intrinsics.h"
@@ -7,7 +8,6 @@
 
 extern s32 lbl_1_bss_897A4;
 extern s32 lbl_1_bss_897A8;
-extern void OSPanic(const char *file, int line, const char *format, ...);
 extern s32 fn_1_45730(const char *path, void *info);
 extern u32 fn_1_12A4B0(void *arg0, s32 arg1, s32 arg2);
 extern size_t strlen(const char *str);

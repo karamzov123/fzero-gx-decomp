@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "ppc_intrinsics.h"
 
 /* A light definition (0x34 bytes): position, direction, two colours and the spot/distance setup. */
@@ -38,7 +39,6 @@ typedef struct {
     u16 lights[8];
 } LightSet;
 
-extern void OSPanic(const char *file, int line, const char *msg, ...);
 extern void fn_800793D4(void *dst, int value, u32 size);
 extern void GXLoadLightObjImm(void *obj, u32 mask);
 extern void fn_80074D28(void *spec);

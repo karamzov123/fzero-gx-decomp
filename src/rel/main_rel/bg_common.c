@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
 #include "fpscr.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include <dolphin/os/OSThread.h>
 #include "types.h"
@@ -437,7 +438,6 @@ extern void lbl_8006DFC4(void *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
-extern void OSPanic(const char *, int, const char *, ...);
 extern void fn_1_557C4(void *);
 extern void fn_1_56000(u8, u8, u8);
 extern void fn_1_5621C(f32, f32, f32, f32);
@@ -2082,8 +2082,6 @@ extern u32 fn_1_45B2C(void *);
 extern u32 fn_1_45B68(void *);
 extern void fn_1_45850(void *);
 extern int sprintf(char *, const char *, ...);
-extern void OSReport(const char *, ...);
-extern void OSPanic(const char *, int, const char *, ...);
 extern u32 GXGetTexBufferSize(u16, u16, u32, u8, u8);
 extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
 

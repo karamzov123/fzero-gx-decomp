@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sum of squares of the math library's inline-asm kernels. */
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "mathutil.h"
 #include "rel/main_rel/globals.h"
 #include "psvec.h"
@@ -55,7 +56,6 @@ typedef struct {
     BgTowSearch search;
 } BgTowWork;
 
-extern void OSPanic(const char *file, int line, const char *msg, ...);
 extern void fn_80008BEC(void *dest, int value, u32 size);
 extern u32 lbl_801A63C0;
 extern f32 *lbl_801A6D00;

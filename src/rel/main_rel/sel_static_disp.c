@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "rel/main_rel/machine_display.h"
 #include "rel/main_rel/car_name.h"
@@ -222,7 +223,6 @@ typedef struct {
     f32 unk_48;
     f32 unk_4C;
 } Car;
-extern void OSPanic(const char *file, int line, const char *msg, ...);
 extern int sprintf(char *s, const char *format, ...);
 extern u32 lbl_1_bss_38460[21];
 extern const f32 lbl_1_rodata_85F0;
@@ -1342,7 +1342,6 @@ char lbl_1_data_41920[3] = "*\n";
 char lbl_1_data_41924[3] = "%d";
 
 
-extern void OSReport(const char* format, ...);
 extern u32 lbl_1_bss_8CA6C[1605];
 extern void fn_1_1324C4(void *arg0);
 extern void fn_1_132774(void *arg0);
@@ -1368,7 +1367,6 @@ typedef struct {
     u8 pad_B4[0x4E0 - 0xB4];
 } EntryObj;
 
-extern void OSReport(const char *, ...);
 extern void lbl_8006D7DC(void *);
 extern u32 lbl_8006DFE8(void *);
 extern void fn_1_8E728(void *, u8);
@@ -1806,11 +1804,7 @@ void fn_1_1324C4(void *arg0) {
 }
 
 
-extern void OSReport(const char* format, ...);
 extern u32 lbl_1_bss_8CA6C[1605];
-
-extern void OSReport(const char* format, ...);
-
 
 typedef struct {
     u8 pad_0[0xE];

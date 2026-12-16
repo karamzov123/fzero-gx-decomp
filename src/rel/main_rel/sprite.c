@@ -3,6 +3,7 @@
  * not have (289 and 80 words off), and no function of the TU needs it on. font.c shows the same in five
  * functions (fn_1_492F0, fn_1_4A0D8, fn_1_4B6D4, fn_1_4B788, fn_1_4C16C). */
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/sprite_color.h"
 #include "version.h"
 #include "dolphin/types.h"
@@ -239,8 +240,6 @@ extern void DCFlushRange(void *, u32);
 extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
 extern void GXInitTexObjLOD(void *, u32, u32, f32, f32, f32, u8, u8, u32);
 extern u32 GXLoadTexMtxImm(const void *, u32, u32);
-extern void OSPanic(const char *, int, const char *, ...);
-extern void OSReport(const char *, ...);
 extern u32 __cvt_fp2unsigned(f32);
 extern int fn_1_159588(int arg);
 extern s32 fn_1_3F164(void);

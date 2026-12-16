@@ -21,6 +21,7 @@
 #define lbl_1_data_3D11C hdr_data_3D11C
 #define lbl_1_data_3D124 hdr_data_3D124
 #include "rel/main_rel/course_background.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "rel/main_rel/machine_display.h"
 #include "types.h"
@@ -2340,8 +2341,6 @@ extern void fn_1_49514(); /* font.c: callers pass a GXColor by value or a u32 po
 extern void CARDFormatAsync(u8 byte, int value);
 extern s32 DVDClose(void *);
 extern BOOL DVDOpen(const char *, Sig_DVDOpen_DVDFileInfo *);
-extern void OSPanic(const char *, int, const char *, ...);
-extern void OSReport(const char *, ...);
 extern void OSTicksToCalendarTime(OSTime, OSCalendarTime *);
 extern u64 __div2i(u64, u32, u32);
 extern void fn_1_14FEAC(u8, u8, u8, u32 *, s16);

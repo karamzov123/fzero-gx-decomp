@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_for.h"
 #include "game/vec3.h"
@@ -39,7 +40,6 @@ typedef struct {
 } BgForCamera;
 
 extern void lbl_8006DB74(void *);
-extern void OSPanic(const char *file, int line, const char *msg, ...);
 extern void lbl_8006DAEC(void);
 extern void lbl_8006DD14(void *, void *);
 extern void fn_1_A7024(f32 fovy, f32 aspect, f32 near, f32 far);

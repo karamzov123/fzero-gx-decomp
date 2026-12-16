@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "rel/main_rel/part_display.h"
 #include "version.h"
@@ -2031,7 +2032,6 @@ typedef struct {
     char unk_3C[1];
 } DisplayData;
 
-extern void OSPanic(const char *, int, const char *, ...);
 extern void fn_1_49738(void (*)(void));
 extern s32 fn_1_54E34(void *, f32);
 extern void fn_1_556B8(void *);

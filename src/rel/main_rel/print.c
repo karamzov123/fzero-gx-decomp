@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/globals.h"
 
 typedef struct {
@@ -30,7 +31,6 @@ extern void fn_1_4A0D8(const char *);
 extern void fn_1_52088(void);
 extern void fn_1_520A0(void);
 extern void fn_1_520CC(void);
-extern void OSReport(const char *, ...);
 extern char *strcpy(char *, const char *);
 extern size_t strlen(const char *);
 extern char *strchr(const char *, int);

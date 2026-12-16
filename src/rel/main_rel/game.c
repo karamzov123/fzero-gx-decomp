@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "types.h"
 #include "version.h"
@@ -1906,8 +1907,6 @@ extern void DCInvalidateRange(void *addr, u32 nBytes);
 extern u32 GXGetTexBufferSize(u32, u32, u32, u32, u32);
 extern u32 OSGetTick(void);
 extern s64 OSGetTime(void);
-extern void OSPanic(const void *, u32, const char *, ...);
-extern void OSReport(const char *format, ...);
 extern void VIWaitForRetrace(void);
 extern s16 camera_get_entry_field_0x2(u32 index);
 extern s32 camera_get_flags(void);

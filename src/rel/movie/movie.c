@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "version.h"
 #include "font.h"
@@ -241,7 +242,6 @@ extern u32 OSGetEuRgb60Mode(void);
 #endif
 extern u32 VIGetNextField(void);
 extern void VIWaitForRetrace(void);
-extern void OSPanic(const char *, int, const char *, ...);
 extern int sprintf(char *, const char *, ...);
 extern int strncmp(const char *, const char *, u32);
 extern char *strchr(const char *, int);

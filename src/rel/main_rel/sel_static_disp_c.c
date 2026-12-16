@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "version.h"
 #include "dolphin/types.h"
 #include "ppc_intrinsics.h"
@@ -22,7 +23,6 @@ extern int strncmp(const char *a, const char *b, size_t n);
 extern size_t strlen(const char *str);
 extern char *strstr(const char *str, const char *needle);
 extern void fn_80008BEC(void *dest, int value, u32 size);
-extern void OSReport(const char *format, ...);
 extern s32 fn_1_5910(void);
 extern void fn_1_320A4(void);
 extern void fn_1_3F2A0(void);

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
@@ -349,8 +350,6 @@ extern void *fn_80006DE8(void *);
 extern u32 fn_80006D1C(void *, u32, s32, u32);
 extern void fn_80006CE4(void *);
 extern long fn_80009CD4(void *ptr, u32 arg1, const char *file, int line);
-extern void OSReport(const char *msg, ...);
-extern void OSPanic(const char *file, int line, const char *msg, ...);
 extern void OSLink(void *, void *);
 extern void OSLinkFixed(void *, void *);
 

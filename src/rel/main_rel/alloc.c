@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "dolphin/os/OSAlloc.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/alloc.h"
@@ -8,7 +9,6 @@
 #undef LiveCamera
 #undef live_camera
 
-extern void OSPanic(const char *file, int line, const char *msg, ...);
 extern void fn_80009AA8(int heap, void *ptr, const char *file, int line);
 extern u32 fn_1_435C(u32 value);
 extern void fn_1_426C(s16 value);
@@ -37,7 +37,6 @@ extern void fn_1_481E8(int arg0);
 extern u32 fn_1_566DC(void);
 extern u32 fn_80077848(void);
 extern u32 fn_8007785C(u32 count, s32 useArena);
-extern u32 OSReport(const void *, ...);
 extern u32 lbl_801A6CF8;
 extern u32 lbl_801A6CFC;
 

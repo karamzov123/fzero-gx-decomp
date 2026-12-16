@@ -1,4 +1,5 @@
 #include "ppc_intrinsics.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "types.h"
 #include "game/pad.h"
@@ -97,8 +98,6 @@ extern void lbl_8006DB30(void);
 
 
 extern u32 lbl_1_bss_7ADE8[];
-extern void OSPanic(const char *file, int line, const char *msg, ...);
-extern void OSReport(const char *msg, ...);
 extern void fn_800793D4(Obj_1_bss_F68_Target *, u32, u32);
 extern void fn_1_DF74(void);
 extern void fn_1_DA6C(LiveCamera *);

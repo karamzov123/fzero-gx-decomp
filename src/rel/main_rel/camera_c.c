@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "game/pad.h"
 #include "dolphin/hw_regs.h"
 #include "game/vec3.h"
@@ -99,8 +100,6 @@ extern void fn_1_4AE0C(const char *, ...);
 extern void fn_1_55210(void *value);
 extern void fn_1_55FC4(f32 scale);
 extern void fn_1_55FF0(f32 scale);
-extern void OSReport(const char *msg, ...);
-
 void fn_1_BD54(void);
 void fn_1_C038(f32 start, f32 end, s32 frames);
 void camera_save_slot(u8 index);

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "dolphin/os/OSTime.h"
 #include "rel/main_rel/globals.h"
@@ -8,8 +9,6 @@ extern void fn_1_426C(u32);
 extern u32 fn_1_435C(u32);
 extern void fn_80008BA8(void *, void *, s32);
 extern void fn_80008BEC(void *, s32, u32);
-extern void OSReport(const char *, ...);
-extern void OSPanic(const char *, s32, const char *, ...);
 extern int sprintf(char *, const char *, ...);
 extern void fn_1_AA6D8(s32, u8, void *);
 extern u8 fn_1_B7C00(void);

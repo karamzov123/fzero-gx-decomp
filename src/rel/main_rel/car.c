@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dolphin/os/OSError.h"
 #include "types.h"
 #include "rel/main_rel/heap.h"
 #include "dolphin/gx/GXStruct.h"
@@ -2571,7 +2572,6 @@ extern void GXGetProjectionv(f32* out);
 extern void GXGetScissor(u32 *left, u32 *top, u32 *width, u32 *height);
 extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 arg2, u32 arg3, u32 arg4);
 extern void GXInvalidateTexAll(void);
-extern void OSReport(const char *, ...);
 extern s32 __cvt_fp2unsigned(f32);
 extern s16 camera_get_entry_field_0xa4(u32);
 extern s32 camera_get_values(f32 *, f32 *);

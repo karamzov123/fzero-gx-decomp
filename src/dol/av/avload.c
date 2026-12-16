@@ -1,4 +1,5 @@
 #include "dol/av_model_archive.h"
+#include "dolphin/os/OSError.h"
 #include "types.h"
 
 typedef struct GXTexObj {
@@ -45,9 +46,7 @@ extern u32 ARGetDMAStatus(void);
 extern void ARStartDMA(u32, void *, u32, u32);
 extern void *strstr(void *arg0, u32 arg1);
 extern void fn_80071C04(void *, u32);
-extern u32 OSPanic(const char *, ...);
 extern u32 sprintf(void *, ...);
-extern void OSReport(const char *, ...);
 extern void GXInitTexObj(GXTexObj *, void *, u16, u16, s32, s32, s32, u8);
 extern void GXInitTexObjLOD(GXTexObj *, s32, s32, f32, f32, f32, u8, u8, s32);
 

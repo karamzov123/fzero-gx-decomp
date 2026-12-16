@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "dolphin/os/OSAlloc.h"
 
 /* A modified Dolphin SDK OSAlloc: the heap state can be switched between eight saved contexts. */
@@ -31,8 +32,6 @@ typedef struct HeapContext {
     void *arenaStart;
     void *arenaEnd;
 } HeapContext;
-
-extern void OSReport(const char *msg, ...);
 
 volatile OSHeapHandle __OSCurrHeap = -1; /* __OSCurrHeap */
 HeapContext lbl_8015BE40[8]; /* saved heap contexts */

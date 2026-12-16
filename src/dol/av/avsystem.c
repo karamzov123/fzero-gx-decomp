@@ -1,5 +1,6 @@
 /* AV system: locked-cache blocks, arenas, video mode and GX start-up. */
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "dol/av_display.h"
 #include "dolphin/os/OSTime.h"
 #include "dol/av_vertex_format.h"
@@ -68,7 +69,6 @@ extern void GXInitFifoBase(void *, u32, u32);
 extern void GXInitFifoPtrs(void *, u32, u32);
 extern void GXSetDispCopyGamma(u32);
 extern void GXCopyDisp(void *, u8);
-extern void OSPanic(const char *, int, const char *, ...);
 extern void *OSGetArenaLo(void);
 extern void *OSGetArenaHi(void);
 extern void OSSetArenaLo(void *);

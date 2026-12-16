@@ -1,5 +1,6 @@
 /* dol/perf is built with the default flags: no per-unit extra_cflags. */
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "dolphin/hw_regs.h"
 
 typedef struct PerfColor {
@@ -122,7 +123,6 @@ extern s32 GXSetDrawSync(u32);
 extern void GXInitXfRasMetric(void);
 extern u32 OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(u32 level);
-extern void OSReport(const char *, ...);
 extern void *memcpy(void *, const void *, u32);
 extern u64 OSGetTime(void);
 extern void OSSetPeriodicAlarm(void *, u64, u32, u32, void (*)(void));

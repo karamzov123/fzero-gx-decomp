@@ -1,5 +1,6 @@
 /* Frame loop: GP sync and time-out, frame-buffer swap and the common vertex formats. */
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "dol/av_display.h"
 #include "dolphin/hw_regs.h"
 #include "dolphin/os/OSTime.h"
@@ -29,7 +30,6 @@ extern void GXCopyDisp(void *, u8);
 extern u32 VIGetRetraceCount(void);
 extern u32 OSGetTick(void);
 extern OSTime OSGetTime(void);
-extern void OSReport(const char *, ...);
 extern s32 GXSetDrawSync(u16);
 extern u32 fn_80072BD0(u32);
 extern u32 fn_80074918(u32, u32, u32);

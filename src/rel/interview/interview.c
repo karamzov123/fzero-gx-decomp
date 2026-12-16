@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "game/main_rel/parts.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
@@ -219,7 +220,6 @@ extern void fn_1_FDC00(void);
 extern void lbl_8006E0B4(f32, f32, f32);
 extern void lbl_8006DB74(void *);
 extern void fn_1_14E5E4(void *, f32, s16);
-extern void OSPanic(void *, s32, void *, ...);
 extern void lbl_8006DAEC(void);
 extern void fn_1_87610(void *, void *);
 extern void fn_1_875B4(void *, f32, void *, s8);

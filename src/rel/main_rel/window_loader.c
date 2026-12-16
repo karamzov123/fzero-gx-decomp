@@ -1,4 +1,5 @@
 #include "version.h"
+#include "dolphin/os/OSError.h"
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/face.h"
@@ -15,7 +16,6 @@ extern u32 lbl_801A6CE0;
 extern u32 lbl_801A6CFC;
 extern void* fn_1_48E8(u32, u32);
 extern void OSLink(void*, void*);
-extern void OSReport(const char*, ...);
 extern void strcpy(void *, const void *);
 extern void strcat(void *, const void *);
 

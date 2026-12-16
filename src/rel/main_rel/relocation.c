@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/relocation.h"
@@ -20,8 +21,6 @@ char lbl_1_data_34194[31] __attribute__((aligned(4))) = "RelDest: illeagal purge
 extern u32 lbl_1_bss_6F5C0;
 extern u8 lbl_1_bss_6F5C4[44];
 extern void OSUnlink(void *);
-extern void OSPanic(void *, ...);
-
 #include "types.h"
 
 typedef struct Fn1A5C98Object {
@@ -40,7 +39,7 @@ void fn_1_A5C98(Fn1A5C98Object *self) {
         v1 = (u32)lbl_1_bss_6F5C4;
         v1 = (v1 + (lbl_1_bss_6F5C0 << 2));
         if (*(u32 *)(v1 - 4) != (u32)self) {
-            OSPanic((*(u8 (*)[84])&lbl_1_data_34140), 0x78, (*(char (*)[31])&lbl_1_data_34194));
+            OSPanic((const char *)&lbl_1_data_34140, 0x78, (const char *)&lbl_1_data_34194);
         }
 
         lbl_1_bss_6F5C0--;

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "rel/main_rel/part_display.h"
 #include "version.h"
@@ -146,7 +147,6 @@ extern void *lbl_1_bss_71684;
 
 extern s32 fn_1_152970(s16 *, s16 *, s16, u32, SelCell *, s16, s16);
 extern s32 fn_1_45730(const char *, SelArcInfo *);
-extern void OSPanic(const char *, int, const char *, ...);
 extern void *fn_1_45B2C(SelArcInfo *);
 extern void fn_1_45850(SelArcInfo *);
 extern void fn_80008BEC(void *, int, u32);

@@ -76,7 +76,6 @@ OSBootInfo *bootInfo;
 DVDDiskID *IDShouldBe;
 DVDCommandBlock *executing;
 extern void __DVDInterruptHandler(__OSInterrupt interrupt, OSContext *context);
-extern void OSPanic(const char *file, int line, const char *msg, ...);
 typedef DVDCommandBlock CommandBlock;
 
 void __DVDFSInit(void);

@@ -2,6 +2,7 @@
    Owns .text 0xF7A20..0xFA6C0, .rodata 0x6E38..0x7480, .data 0x3E910..0x3EED0 and
    .bss 0x7F0A0..0x84428. */
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -74,7 +75,6 @@ SplineHeader_7F0A0 lbl_1_bss_7F0A0;
 Obj_1_bss_7F0C0 lbl_1_bss_7F0C0;
 u32 lbl_1_bss_84420;
 
-extern void OSReport(const char *msg, ...);
 extern s16 fn_1_F7B80(void);
 extern s32 fn_1_F7EDC(s16 value);
 extern s32 fn_1_F809C(s32 value);

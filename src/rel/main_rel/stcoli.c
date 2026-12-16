@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
@@ -293,7 +294,6 @@ typedef struct ColiRuntime {
 } ColiRuntime;
 
 extern int sprintf(char *s, const char *format, ...);
-extern void OSPanic(const char *file, int line, const char *msg, ...);
 extern int strcmp(const u8 *, const u8 *);
 extern void fn_80008BEC(void *dest, int value, u32 size);
 extern void fn_800793D4(void *, int, u32);

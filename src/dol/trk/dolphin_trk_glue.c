@@ -1,4 +1,5 @@
 #include "dol/trk_memory.h"
+#include "dolphin/os/OSError.h"
 
 typedef u32 (*DBCommInitFn)(u32, u32, u32, u32);
 typedef u32 (*DBCommVoidFn)(void);
@@ -29,7 +30,6 @@ const u32 lbl_80095BCC[65] = {
 extern void ICInvalidateRange(void *, u32);
 extern void DCFlushRange(void *, u32);
 extern void PPCHalt(void);
-extern void OSReport(const char *, ...);
 extern u32 OSEnableScheduler(u32, u32);
 void TRKInterruptHandler(void);
 

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "version.h"
 #include "rel/main_rel/credit_line.h"
@@ -26,7 +27,6 @@ extern u32 fn_1_157920(void);
 extern void fn_1_4060(void);
 extern void fn_1_9AD88(void);
 extern void fn_1_1594AC(int index, int flag);
-extern void OSReport(const char *format, ...);
 extern void fn_1_465D0(void *object, int value);
 extern void fn_1_9AD54(void);
 
@@ -165,7 +165,6 @@ extern u32 fn_1_157920(void);
 extern void fn_1_4060(void);
 extern void fn_1_9AD88(void);
 extern void fn_1_1594AC(int index, int flag);
-extern void OSReport(const char *format, ...);
 extern void fn_1_465D0(void *object, int value);
 extern void fn_1_9AD54(void);
 
@@ -376,7 +375,6 @@ extern u32 fn_1_157920(void);
 extern void fn_1_4060(void);
 extern void fn_1_9AD88(void);
 extern void fn_1_1594AC(int index, int flag);
-extern void OSReport(const char *format, ...);
 extern void fn_1_465D0(void *object, int value);
 extern void fn_1_9AD54(void);
 

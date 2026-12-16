@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
@@ -13,7 +14,6 @@ extern char lbl_1_data_1A364[4];
 extern u8 lbl_1_data_19098[0x2F0];
 extern u8 lbl_1_data_19FC4[0x2F0];
 
-extern void OSPanic(const void *, ...);
 extern void fn_1_465D0(char *, s32);
 extern int fn_80008F88(int, int);
 extern void fn_8006FDEC(void);
@@ -173,7 +173,7 @@ void fn_1_47E54(s32 index) {
         valid = index >= 0;
     }
     if (valid == 0) {
-        OSPanic(lbl_1_data_1A368, BITMAP_LINE(0x18c), lbl_1_data_1A374);
+        OSPanic((const char *)lbl_1_data_1A368, BITMAP_LINE(0x18c), (const char *)lbl_1_data_1A374);
     }
     fn_1_465D0(lbl_1_data_FCD4[index].paths[lbl_801A66B4], 1);
 }
@@ -189,7 +189,7 @@ void fn_1_47EE4(s32 index) {
         valid = index >= 0;
     }
     if (valid == 0) {
-        OSPanic(lbl_1_data_1A368, BITMAP_LINE(0x1a8), lbl_1_data_1A374);
+        OSPanic((const char *)lbl_1_data_1A368, BITMAP_LINE(0x1a8), (const char *)lbl_1_data_1A374);
     }
     if (object->loaded == 0) {
         fn_1_47AD4(object, 0, 1, 1);
@@ -207,7 +207,7 @@ void fn_1_47F74(s32 index) {
         valid = index >= 0;
     }
     if (valid == 0) {
-        OSPanic(lbl_1_data_1A368, BITMAP_LINE(0x1b5), lbl_1_data_1A374);
+        OSPanic((const char *)lbl_1_data_1A368, BITMAP_LINE(0x1b5), (const char *)lbl_1_data_1A374);
     }
     if (object->loaded == 0) {
         fn_1_47AD4(object, 0, 0, 1);
@@ -225,7 +225,7 @@ void fn_1_48004(s32 index, s32 image) {
         valid = index >= 0;
     }
     if (valid == 0) {
-        OSPanic(lbl_1_data_1A368, BITMAP_LINE(0x1c5), lbl_1_data_1A374);
+        OSPanic((const char *)lbl_1_data_1A368, BITMAP_LINE(0x1c5), (const char *)lbl_1_data_1A374);
     }
     if (entry->loaded == 0) {
         if (image == 0) {
@@ -235,7 +235,7 @@ void fn_1_48004(s32 index, s32 image) {
                 valid = index >= 0;
             }
             if (valid == 0) {
-                OSPanic(lbl_1_data_1A368, BITMAP_LINE(0x1b5), lbl_1_data_1A374);
+                OSPanic((const char *)lbl_1_data_1A368, BITMAP_LINE(0x1b5), (const char *)lbl_1_data_1A374);
             }
             if (entry->loaded == 0) {
                 fn_1_47AD4(entry, 0, 0, 1);
@@ -371,7 +371,7 @@ void fn_1_48418(int index) {
         valid = index >= 0;
     }
     if (valid == 0) {
-        OSPanic(lbl_1_data_1A368, BITMAP_LINE(0x248), lbl_1_data_1A390);
+        OSPanic((const char *)lbl_1_data_1A368, BITMAP_LINE(0x248), (const char *)lbl_1_data_1A390);
     }
     if (obj->unk_0 == -1) {
         obj->unk_4 = (s32)fn_1_45D0(__OSCurrHeap, obj->unk_8, (const char *)lbl_1_data_1A368, BITMAP_LINE(0x250));

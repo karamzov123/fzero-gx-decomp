@@ -3,6 +3,7 @@
  * line entry and records it, once per position step, in a 512-sample buffer per lap (`il`);
  * fn_1_1071E8 rebuilds a point, its half-width and normal from a recorded sample. */
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "ppc_intrinsics.h"
 #include "fpscr.h"
 #include "dolphin/hw_regs.h"
@@ -42,7 +43,6 @@ typedef struct GetLineObj {
 extern f32 lbl_1_bss_7AC88[2];
 extern f32 lbl_1_bss_7AC9C;
 
-extern void OSPanic(const char *, int, const char *, ...);
 extern f32 fn_1_20258(LineEntry *, f32 *);
 extern u8 *fn_1_C6F70(void);
 extern u8 *fn_1_14F04(void);

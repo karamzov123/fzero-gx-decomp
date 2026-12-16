@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "ppc_intrinsics.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "version.h"
 #include "types.h"
@@ -256,7 +257,6 @@ typedef struct Node {
     u32 count;
     Elem *elems;
 } Node;
-extern void OSPanic(const char *file, int line, const char *msg, ...);
 extern void fn_1_76650(fn_1_76650_ScreenEffect *effect);
 extern void fn_1_4E500(void);
 extern void fn_1_4E638(s32 arg);

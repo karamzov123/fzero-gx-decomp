@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/globals.h"
 #include "ppc_intrinsics.h"
 
@@ -57,8 +58,6 @@ typedef struct {
 } fn_1_15B70C_Entry;
 extern u32 strlen(char *);
 extern s32 fn_8006FC1C(const char *a, const char *b);
-extern void OSPanic(const char *file, int line, const char *msg, ...);
-
 BgWinStrings lbl_1_bss_8F8D0;
 
 s32 fn_1_15B70C(s32 kind, fn_1_15B70C_Entry *entry) {

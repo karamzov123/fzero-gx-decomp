@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
 #include "version.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
@@ -46,7 +47,6 @@ extern void fn_1_D9224();
 extern void fn_1_D9D8C();
 extern void fn_1_DA3A0(void *state);
 extern void fn_1_E87FC(void);
-extern void OSPanic(const char *file, int line, const char *msg, ...);
 extern u32 lbl_801A66A0;
 extern void fn_1_4404(void);
 extern void fn_1_DA6A8(void *, u32);

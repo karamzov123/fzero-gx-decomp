@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "version.h"
 #include "dol/av_display.h"
 #include "game/pad.h"
@@ -45,7 +46,6 @@ extern ProgPad lbl_1_bss_D58;
 
 #include "game/pad.h"
 
-extern void OSPanic(const char *file, int line, const char *msg, ...);
 extern s32 OSGetResetCode(void);
 extern u32 OSGetProgressiveMode(void);
 extern void OSSetProgressiveMode(s32 mode);

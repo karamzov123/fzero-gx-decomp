@@ -1,5 +1,6 @@
 /* Model display: matrix palettes, display-list drawing and model archives. */
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "version.h"
 #include "dolphin/hw_regs.h"
 #include "game/vec3.h"
@@ -83,8 +84,6 @@ extern void GXInvalidateVtxCache(void);
 extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 maxLod);
 extern void GXSetCurrentMtx(u32 id);
 extern u8 *OSGetArenaHi(void);
-extern void OSPanic(const char *, int, const char *, ...);
-extern void OSReport(const char *, ...);
 extern void OSSetArenaHi(void *);
 extern void GXResetWriteGatherPipe(void);
 extern void __GXSetDirtyState(void);

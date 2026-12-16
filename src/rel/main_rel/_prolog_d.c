@@ -1,6 +1,7 @@
 /* Event (task) manager: the level lists behind .bss 0xDAC. A unit of its own: .data starts at 0x2B80 and .bss at 0xDA8,
    both 8-aligned. */
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "version.h"
 #include "dolphin/types.h"
 #include "rel/main_rel/globals.h"
@@ -64,7 +65,6 @@ struct fn_1_4374_Node {
     fn_1_4374_Node *prev;
 };
 
-extern u32 OSReport(const void *, ...);
 extern void fn_1_3BDC(u32 arg0);
 extern u32 fn_1_3C18(s32);
 extern void fn_1_43A4(void);

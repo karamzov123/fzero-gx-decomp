@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSError.h"
 
 typedef u32 (*AvReadCallback)(u32, u32, u32, u32);
 
@@ -16,7 +17,6 @@ extern u32 DVDClose(u32);
 extern u32 DVDReadAsyncPrio(u32, u32, u32, u32, u32, u32);
 extern BOOL DVDChangeDir(char *);
 extern s32 DVDConvertPathToEntrynum(const char *);
-extern void OSPanic(const char *, int, const char *, ...);
 extern char *strcpy(void *, const void *);
 extern size_t strlen(const char *);
 extern s32 strncmp(const char *, const char *, size_t);

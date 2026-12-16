@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/pad.h"
@@ -99,7 +100,6 @@ extern void *memset(void *, int, u32);
 extern int sprintf(char *, const char *, ...);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
-extern void OSReport(const char *, ...);
 extern u32 OSGetTick(void);
 extern void DCFlushRange(void *, u32);
 extern void GXInitTexObj(void *, void *, u16, u16, s32, s32, s32, u8);

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSError.h"
 
 typedef struct PTE {
     u32 valid : 1;
@@ -24,8 +25,6 @@ extern void OSSetArenaHi(u32);
 extern void *memset(void *, int, u32);
 extern u32 fn_80007730(u32);
 extern u32 fn_800077E0(u32);
-extern void OSPanic(const char *, int, const char *, ...);
-
 u16 lbl_801A6726;
 u16 lbl_801A6724;
 u32 lbl_801A6720;

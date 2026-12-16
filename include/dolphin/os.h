@@ -21,7 +21,6 @@ void OSDumpContext(OSContext *context);
 u32 OSGetResetCode(void);
 u16 OSGetWirelessID(s32 channel);
 BOOL OSIsThreadTerminated(OSThread *thread);
-void OSPanic(const char *file, int line, const char *msg, ...);
 void OSSetProgressiveMode(u32 mode);
 void OSSetWirelessID(s32 channel, u16 id);
 void OSTicksToCalendarTime(OSTime ticks, OSCalendarTime *td);

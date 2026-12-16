@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dolphin/os/OSError.h"
 #include "types.h"
 #include "rel/main_rel/part_display.h"
 #include "rel/main_rel/task.h"
@@ -103,7 +104,6 @@ typedef struct { u8 pad0[8]; Sig_fn_1_933D8_Fn933D8Data *field_8; void *field_c;
 
 struct fn_1_12E468_Arg0 { u16 unk_0; };
 
-extern void OSPanic(const char *file, int line, const char *format, ...);
 extern s32 fn_1_12BB18(Fn12E0B8_Car *cars, fn_1_12BB18_Car2 *cars2, MachineMenu *data, MachinePlayerState *states, s32 force);
 extern void fn_1_8D168(void *arg);
 extern void fn_1_14DB48(u32 *state, void *arg1, u32 arg2);

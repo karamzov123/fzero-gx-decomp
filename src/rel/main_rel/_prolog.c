@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "version.h"
 #if VERSION == VERSION_PAL
 #include "game/tv_mode.h"
@@ -50,7 +51,6 @@ extern u32 OSGetArenaHi(void);
 extern void OSSetArenaLo(u32 arena_lo);
 extern void OSSetArenaHi(u32 arena_hi);
 extern u32 OSGetTick(void);
-extern void OSReport(const char *, ...);
 extern void CARDInit(void);
 extern void GXClearGPMetric(void);
 extern void DCFlushRange(void *addr, u32 size);

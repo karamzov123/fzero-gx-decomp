@@ -1,4 +1,5 @@
 #include "dolphin/arc.h"
+#include "dolphin/os/OSError.h"
 
 struct ARCHeader {
     u32 magic;
@@ -13,8 +14,6 @@ typedef struct ARCEntry {
     u32 nextEntryOrLength;
 } ARCEntry;
 
-extern void OSPanic(const char *file, int line, const char *format, ...);
-extern void OSReport(const char *, ...);
 extern s32 tolower(s32);
 
 s32 ARCConvertPathToEntrynum(ARCHandle *arg0, u8 *p);

@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -690,7 +691,6 @@ extern s32 fn_1_4C10(void);
 extern u32 fn_1_F45A4(void);
 extern u32 fn_1_F4594(void);
 extern void fn_1_6DD0(u8 index);
-extern void OSPanic(const char *file, int line, const char *msg, ...);
 extern s32 lbl_8006D24C(f32, f32);
 extern f32 lbl_8006D0B4(f32);
 extern void lbl_8006D5F0(Vec3 *, Vec3 *, f32);

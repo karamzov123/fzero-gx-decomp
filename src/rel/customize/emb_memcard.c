@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "version.h"
 #include "dolphin/gx.h"
@@ -53,8 +54,6 @@ extern void fn_80074660(s32);
 extern void fn_80074788(s32);
 extern void fn_800747D0(s32, s32, s32, s32, s32, s32, s32);
 extern void fn_80074918(s32, s32, s32);
-extern void OSReport(const char *, ...);
-
 void fn_3_C128(void);
 void fn_3_C188(void);
 void fn_3_C234(void);
