@@ -4754,7 +4754,7 @@
       "GFZP01"
     ],
     "collapsed": true,
-    "mw_version": "GC/2.0p1",
+    "mw_version": "GC/2.0",
     "split_next_for": {
       "GFZP01": {
         ".text": "__ieee754_log",
