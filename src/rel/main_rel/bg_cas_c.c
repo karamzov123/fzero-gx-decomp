@@ -472,11 +472,7 @@ allowed:
     }
 }
 
-typedef struct {
-    void *value;
-} CasModelRef;
-
-void fn_1_FD1D4(CasModelRef *arg0, CasView *arg1) {
+void fn_1_FD1D4(CasManager *arg0, CasView *arg1) {
     CasView *persistent;
     void *value;
     void *result;
@@ -484,7 +480,7 @@ void fn_1_FD1D4(CasModelRef *arg0, CasView *arg1) {
     u8 local[0x30];
 
     persistent = arg1;
-    value = arg0->value;
+    value = arg0->obj;
     lbl_8006DB74(local);
     if (persistent->tex != 0 && (persistent->tex->flags & ~0x7fffffffU) != 0) {
         result = fn_1_563B8(fn_1_FCF50);
@@ -499,7 +495,7 @@ void fn_1_FD1D4(CasModelRef *arg0, CasView *arg1) {
     }
 }
 
-void fn_1_FD27C(CasModelRef *arg0, CasView *arg1) {
+void fn_1_FD27C(CasManager *arg0, CasView *arg1) {
     CasView *persistent;
     void *value;
     void *result;
@@ -507,7 +503,7 @@ void fn_1_FD27C(CasModelRef *arg0, CasView *arg1) {
     u8 local[0x30];
 
     persistent = arg1;
-    value = arg0->value;
+    value = arg0->obj;
     lbl_8006DB74(local);
     if (persistent->tex != 0 && (persistent->tex->flags & ~0x7fffffffU) != 0) {
         result = fn_1_563B8(fn_1_FCF50);
@@ -974,14 +970,7 @@ u32 unk_3A4;
 u8 pad_3A8[0x12];
 s16 unk_3BA;
 } CasObject;
-typedef struct {
-CasObject *value;
-} CasObjectRef;
-typedef struct {
-u8 pad_0[0x40F0];
-s16 *view;
-} CasContext;
-static inline void cas_draw_inner(CasObjectRef *ref, CasContext *ctx) {
+static inline void cas_draw_inner(CasManager *ref, CasView *ctx) {
 u8 inner[0x30];
 CasObject *obj;
 void *prev;
@@ -989,10 +978,10 @@ s16 mode;
 s16 saved;
 f32 alpha;
 lbl_8006DB74(inner);
-obj = ref->value; saved = obj->unk_3BA; if (saved == 3) { obj->unk_3BA = 2; } if (ctx->view != ((void *)0)) { mode = *ctx->view; alpha = (obj->unk_32C == 0) ? 0.5f : 1.0f; prev = fn_1_563B8(fn_1_FCF50); fn_1_566EC(1, 0xff); if (mode == 0) { fn_1_7EB8C(obj, alpha); } else if (obj->unk_390 & 0x4000000) { fn_1_7F20C(obj, mode, alpha); } else { fn_1_7F1E8(obj, mode, alpha); } fn_1_566EC(0, 0); fn_1_563B8(prev); obj->unk_3BA = saved; } ;
+obj = ref->obj; saved = obj->unk_3BA; if (saved == 3) { obj->unk_3BA = 2; } if (ctx->tex != ((void *)0)) { mode = ctx->tex->mode; alpha = (obj->unk_32C == 0) ? 0.5f : 1.0f; prev = fn_1_563B8(fn_1_FCF50); fn_1_566EC(1, 0xff); if (mode == 0) { fn_1_7EB8C(obj, alpha); } else if (obj->unk_390 & 0x4000000) { fn_1_7F20C(obj, mode, alpha); } else { fn_1_7F1E8(obj, mode, alpha); } fn_1_566EC(0, 0); fn_1_563B8(prev); obj->unk_3BA = saved; } ;
 lbl_8006DBAC(inner);
 }
-static inline void cas_draw_nested(CasObjectRef *ref, CasContext *ctx) {
+static inline void cas_draw_nested(CasManager *ref, CasView *ctx) {
 u8 outer[0x30];
 lbl_8006DB74(outer);
 fn_80072558();
@@ -1000,21 +989,21 @@ cas_draw_inner(ref, ctx);
 fn_80072558();
 lbl_8006DBAC(outer);
 }
-static inline void cas_draw_multi(CasObjectRef *ref, CasContext *ctx) {
+static inline void cas_draw_multi(CasManager *ref, CasView *ctx) {
 CasObject *obj;
 void *prev;
 s16 mode;
 s16 saved;
 f32 alpha;
-obj = ref->value; saved = obj->unk_3BA; if (saved == 3) { obj->unk_3BA = 2; } if (ctx->view != ((void *)0)) { mode = *ctx->view; alpha = (obj->unk_32C == 0) ? 0.5f : 1.0f; prev = fn_1_563B8(fn_1_FCF50); fn_1_566EC(1, 0xff); if (mode == 0) { fn_1_7EB8C(obj, alpha); } else if (obj->unk_390 & 0x4000000) { fn_1_7F230(obj, mode, alpha); } else { fn_1_7F1E8(obj, mode, alpha); } fn_1_566EC(0, 0); fn_1_563B8(prev); obj->unk_3BA = saved; } ;
+obj = ref->obj; saved = obj->unk_3BA; if (saved == 3) { obj->unk_3BA = 2; } if (ctx->tex != ((void *)0)) { mode = ctx->tex->mode; alpha = (obj->unk_32C == 0) ? 0.5f : 1.0f; prev = fn_1_563B8(fn_1_FCF50); fn_1_566EC(1, 0xff); if (mode == 0) { fn_1_7EB8C(obj, alpha); } else if (obj->unk_390 & 0x4000000) { fn_1_7F230(obj, mode, alpha); } else { fn_1_7F1E8(obj, mode, alpha); } fn_1_566EC(0, 0); fn_1_563B8(prev); obj->unk_3BA = saved; } ;
 }
-static inline void cas_draw_single(CasObjectRef *ref, CasContext *ctx) {
+static inline void cas_draw_single(CasManager *ref, CasView *ctx) {
 u8 buf[0x30];
 void *res;
 s16 kind;
 res = ((void *)0) ;
 lbl_8006DB74(buf);
-kind = *ctx->view;
+kind = ctx->tex->mode;
 if (kind != 0) {
 if (kind == 1) {
 res = fn_1_14DD68(lbl_1_bss_850CC + lbl_1_bss_850C8->unk_0 * 0xa20);
@@ -1027,14 +1016,14 @@ fn_80072558();
 cas_draw_multi(ref, ctx);
 lbl_8006DBAC(buf);
 }
-void fn_1_FE014(CasObjectRef *ref, CasContext *ctx) {
+void fn_1_FE014(CasManager *ref, CasView *ctx) {
 CasObject *obj;
 CasTableEntry *tbl;
 CasSelEntry *sel;
 s16 idx;
 s32 b;
 s32 a;
-obj = ref->value;
+obj = ref->obj;
 if (obj == ((void *)0) || obj->unk_3A4 == 0 || (tbl = obj->unk_3A0) == ((void *)0) || lbl_1_bss_850CC == ((void *)0) ||
 (sel = lbl_1_bss_850C8) == ((void *)0) ) {
 return;
@@ -1042,16 +1031,16 @@ return;
 a = tbl[0].unk_0;
 b = sel[0].unk_0;
 if (a == b && tbl[1].unk_0 == sel[1].unk_0 && tbl[2].unk_0 == sel[2].unk_0 && lbl_1_bss_850C4 == 0) {
-if (lbl_1_bss_850C5 == *ctx->view) {
+if (lbl_1_bss_850C5 == ctx->tex->mode) {
 cas_draw_nested(ref, ctx);
 }
 } else if (lbl_1_bss_850C4 != 0) {
-idx = *ctx->view;
+idx = ctx->tex->mode;
 if (tbl[idx].unk_0 == sel[idx].unk_0) {
 cas_draw_single(ref, ctx);
 }
 } else {
-idx = *ctx->view;
+idx = ctx->tex->mode;
 if (lbl_1_bss_850C5 == idx && tbl[idx].unk_0 == sel[idx].unk_0) {
 if (a != b) {
 cas_draw_single(ref, ctx);
