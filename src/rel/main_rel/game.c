@@ -1,4 +1,6 @@
 #include "rel/main_rel/course_background.h"
+#include "rel/main_rel/load_api.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "rel/main_rel/camera_view.h"
@@ -2006,7 +2008,6 @@ extern void fn_1_43F4(void);
 extern u32 fn_1_44A4(void);
 extern u32 fn_1_451C(void);
 extern void fn_1_451E4(void);
-extern void fn_1_465D0(char *value, u32 flag);
 extern s32 fn_1_467F4(void);
 extern void fn_1_469BC(void);
 extern void fn_1_46A60(void);
@@ -2018,14 +2019,11 @@ extern void fn_1_46EE8(void);
 extern void fn_1_4706C(void);
 extern void fn_1_479F0(s16 index);
 extern void fn_1_47E54(s32);
-extern void fn_1_47F74(s32);
 extern void fn_1_48004(s32 index, s32 image);
 extern void fn_1_4811C(int arg);
-extern void fn_1_48140(int);
 extern void fn_1_48164(int);
 extern void fn_1_484CC(s32);
 extern s32 fn_1_485A8(s32);
-extern u16 fn_1_48690(u32);
 extern u16 fn_1_486C4(u32);
 extern void fn_1_49514(GXColor *color);
 extern void fn_1_49F0(GXColor *color);
@@ -2048,7 +2046,6 @@ extern void EffectDisp(void);
 extern void EffectDispBefore(void);
 extern void EffectDispAfter(void);
 extern void fn_1_59290(void);
-extern void fn_1_5948(u32);
 extern void fn_1_627C(u32);
 extern void fn_1_6400(void);
 extern void fn_1_6BC0(void);

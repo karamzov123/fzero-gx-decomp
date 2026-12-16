@@ -1,5 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "rel/main_rel/load_api.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
@@ -614,17 +616,12 @@ extern u32 fn_1_A1CE8(u32 arg0);
 extern s32 fn_1_F2F34(void);
 extern s32 fn_1_40BB4(void);
 extern void fn_1_49514(u32 *);
-extern u16 fn_1_48690(u32 unused);
 extern u16 fn_1_486C4(u32 value);
 extern void fn_1_50190(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5);
 extern const FontDrawPacket lbl_1_rodata_26F8;
 extern s16 fn_1_7B054(void);
 extern void fn_1_10138();
 extern void fn_1_8840(void);
-extern int fn_1_45730(char *, Sig_fn_1_45730_LoadResult *);
-extern u32 fn_1_45B2C(Sig_fn_1_45730_LoadResult *);
-extern s32 fn_1_458A0(Sig_fn_1_45730_LoadResult *, void *, s32, u32);
-extern void fn_1_45850(Sig_fn_1_45730_LoadResult *);
 extern void fn_1_107B8(fn_1_107B8_Sig_fn_1_101D0_Fn_1_101D0_State *cam);
 extern void fn_1_862D4(int index, void *out);
 extern void fn_1_15578(void *, void *, void *, void *, u32, void *, u32, u32, u32, u32);

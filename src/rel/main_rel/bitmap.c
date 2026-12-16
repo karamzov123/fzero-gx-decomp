@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/load_api.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dolphin/os/OSArena.h"
 #include "dolphin/os/OSCache.h"
@@ -18,17 +19,12 @@ extern char lbl_1_data_1A364[4];
 extern u8 lbl_1_data_19098[0x2F0];
 extern u8 lbl_1_data_19FC4[0x2F0];
 
-extern void fn_1_465D0(char *, s32);
 extern int fn_80008F88(int, int);
 extern void fn_8006FDEC(void);
 extern void fn_1_4DDC0(void);
 extern void fn_1_4F724(void);
-extern s32 fn_1_45730(void *, void *);
 extern u32 OSAllocFromArenaLo(u32, u32);
 extern u32 OSAllocFromArenaHi(u32, u32);
-extern s32 fn_1_45B2C(void *);
-extern s32 fn_1_458A0(void *, void *, u32, u32);
-extern s32 fn_1_45850(void *);
 extern u32 fn_1_12860(u32, u32);
 extern u32 fn_1_12F78(void *, u32);
 typedef enum { GX_TF_I4, GX_TF_I8, GX_TF_IA4, GX_TF_IA8, GX_TF_RGB565, GX_TF_RGB5A3, GX_TF_RGBA8, GX_TF_CMPR=14 } GXTexFmt;

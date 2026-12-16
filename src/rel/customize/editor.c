@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dolphin/os/OSCache.h"
@@ -51,7 +52,6 @@ extern void fn_3_19CCC(void);
 extern void DCStoreRange(void *, u32);
 extern f32 lbl_8006D188(s32);
 extern s32 fn_1_4FC50(const FontDrawPacket *, u32, u16, u16, void *);
-extern u16 fn_1_48690(u32);
 extern void fn_1_52690(const FontDrawPacket *, FontVertex *);
 extern s8 fn_1_A5DC4(void);
 extern void fn_1_A9868(void);

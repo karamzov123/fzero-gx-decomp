@@ -1,4 +1,5 @@
 #include "dol/av_model_archive.h"
+#include "msl/string.h"
 #include "dolphin/os/OSCache.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
@@ -45,7 +46,6 @@ AvloadFreeFn lbl_801A6D08;
 
 extern u32 ARGetDMAStatus(void);
 extern void ARStartDMA(u32, void *, u32, u32);
-extern void *strstr(void *arg0, u32 arg1);
 extern void fn_80071C04(void *, u32);
 extern void GXInitTexObj(GXTexObj *, void *, u16, u16, s32, s32, s32, u8);
 extern void GXInitTexObjLOD(GXTexObj *, s32, s32, f32, f32, f32, u8, u8, s32);
@@ -266,7 +266,7 @@ void *fn_80071268(struct fn_80071268_Arg0 *arg0, u32 arg1) {
     offset = 0;
     while (i < arg0->count) {
         entry = (struct fn_80071268_Entry *)((u8 *)arg0->entries + offset);
-        if (strstr(entry->unk_4, arg1) != 0) {
+        if (strstr((const char *)entry->unk_4, (const char *)arg1) != 0) {
             return entry->unk_0;
         }
         offset += 8;

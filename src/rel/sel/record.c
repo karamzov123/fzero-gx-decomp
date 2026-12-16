@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
@@ -12,7 +13,6 @@
 #include "rel/sel/name_entry.h"
 #include "font.h"
 
-extern void fn_1_48140(int value);
 extern u8 fn_1_B7C00(void);
 extern void fn_1_14BD94(void *);
 #include "game/pad.h"
@@ -26,7 +26,6 @@ extern void fn_1_14A1AC(u8);
 extern void fn_1_14BC40(void);
 extern void fn_1_1554D0(void);
 extern void fn_1_1555B0(u8);
-extern void fn_1_47F74(s32);
 extern void fn_1_15555C(void);
 extern void fn_1_14BD74(void);
 extern s32 lbl_801A66B4;

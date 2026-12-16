@@ -1,6 +1,8 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file. */
 #include "rel/profile/profile_modes.h"
+#include "rel/main_rel/load_api.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "dolphin/vi.h"
 #include "dol/gxutil.h"
@@ -60,7 +62,6 @@ extern s32 fn_1_3F8C(const char *, void (*)(), void *, u32);
 extern u32 fn_1_7BA08(u16, u16, u16);
 extern void fn_1_7BA48(u8 *buf);
 extern void fn_1_A0680(void);
-extern void fn_1_47F74(s32);
 extern void fn_1_411A4(u32);
 extern u16 fn_1_A5D88(void);
 extern void fn_1_8CED0(void *, u16, u16);
@@ -3974,7 +3975,6 @@ extern void fn_1_41A8(void);
 extern void fn_1_451E4(void);
 extern void fn_1_469BC(void);
 #include "rel/main_rel/heap.h"
-extern void fn_1_48140(int);
 extern void fn_1_8D168(ProfileSlot *);
 extern void fn_1_D3214(void);
 void _epilog(void) {
@@ -4347,7 +4347,6 @@ extern s16 fn_1_12CB04(s16);
 extern void fn_1_46838(s16);
 extern s16 fn_1_12C930(s16);
 extern u8 *fn_1_12D254(s32, s32);
-extern s32 fn_1_465D0(u8 *, s32);
 extern s16 fn_1_12CCB0(s16, s16);
 extern s16 fn_1_46B44(u32, u32);
 #include "rel/main_rel/task_manager.h"
@@ -4358,7 +4357,6 @@ extern void fn_1_12AB38(void *);
 extern void fn_1_80270(void *, void *);
 extern void fn_800713E0(void *, u32);
 extern void fn_1_8019C(void *);
-extern void fn_1_47F74(s32);
 extern u32 fn_1_A1964(u32);
 
 
@@ -4671,7 +4669,6 @@ extern void fn_1_4A00(s32 enabled, u8 mode, void *value);
 #include "rel/main_rel/task_manager.h"
 extern void fn_1_8F494(void *);
 extern s16 fn_1_12CB04(s16);
-extern void fn_1_48140(int);
 extern void fn_1_80F1C(s32, void *);
 
 /* frees the car models profile_start_cars loaded and removes their display tasks */
@@ -4812,7 +4809,6 @@ extern void fn_1_12AB38(void *);
 extern void fn_1_80270(void *,void *);
 extern void fn_800713E0(void *,u32);
 extern void fn_1_8019C(void *);
-extern void fn_1_47F74(s32);
 
 void fn_16_1D18(void) {
     fn_1_435C(lbl_16_bss_150);

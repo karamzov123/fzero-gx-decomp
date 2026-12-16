@@ -1,4 +1,6 @@
 #include "types.h"
+#include "rel/main_rel/load_api.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "dolphin/vi.h"
 #include "dol/mem_util.h"
@@ -150,9 +152,6 @@ extern void *lbl_1_bss_71680;
 extern void *lbl_1_bss_71684;
 
 extern s32 fn_1_152970(s16 *, s16 *, s16, u32, SelCell *, s16, s16);
-extern s32 fn_1_45730(const char *, SelArcInfo *);
-extern void *fn_1_45B2C(SelArcInfo *);
-extern void fn_1_45850(SelArcInfo *);
 extern void fn_1_A0680(void);
 extern u32 fn_1_7BA08(u16, u16, u16);
 extern void fn_1_7BA48(void *);
@@ -164,13 +163,11 @@ extern void fn_1_469BC(void);
 extern void fn_1_4706C(void);
 extern void fn_1_46A60(void);
 extern void fn_1_159440(int, int);
-extern void fn_1_47F74(s32);
 extern void fn_1_52070(u32);
 extern u32 fn_1_4404(void);
 extern void fn_1_46BA0(void *, u32);
 extern u32 fn_1_46ED8(void);
 extern void fn_1_46A8C(u32);
-extern void fn_1_465D0(const char *, s32);
 extern void fn_1_46B44(void *, volatile void *);  /* fzgx-allow: S2 the queued callback writes its argument later (the two handle slots below) */
 extern void fn_1_41104(u32);
 extern void fn_1_47E54(s32);
@@ -195,7 +192,6 @@ extern void fn_1_A0AA4(void);
 extern void fn_1_1596DC(int);
 extern void fn_1_47A60(s16);
 extern void fn_1_484CC(s32);
-extern void fn_1_48140(int);
 extern void fn_1_412A0(u32);
 
 /* functions of this file used before their definition */
@@ -1500,7 +1496,6 @@ u32 lbl_10_bss_51744;
 extern SelRow lbl_1_bss_9C8[4];
 extern GamePad lbl_1_bss_9F8[4];
 extern void fn_1_12F150(s16, u32, u32);
-extern u32 fn_1_426C(u32);
 extern u8 lbl_1_bss_8CA24;
 extern u8 lbl_1_bss_8B5F0;
 extern u8 lbl_1_bss_8B5F1;

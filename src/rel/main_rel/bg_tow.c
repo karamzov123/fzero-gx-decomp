@@ -67,8 +67,6 @@ extern void fn_8006F1F0(BgTowVec *a, BgTowVec *b, BgTowVec *out);
 extern void mathutil_mtxA_rotate_z(s16 angle);
 extern void mathutil_mtxA_rotate_y(s16 angle);
 extern void mathutil_mtxA_rotate_x(s16 angle);
-extern s16 camera_get_mode(void);
-extern void fn_1_5948(int index);
 extern void fn_1_627C(int index);
 extern void fn_1_55210(void *model);
 extern void fn_1_560F0(s32 index, void *mtx);

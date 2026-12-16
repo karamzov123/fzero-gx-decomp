@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "rel/main_rel/load_api.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/frustum.h"
 #include "rel/main_rel/camera_view.h"
@@ -2640,10 +2641,6 @@ extern void fn_1_426C(s32 value);
 extern void *fn_1_435C(void *);
 extern void fn_1_43E8(u32);
 extern void fn_1_43F4(void);
-extern int fn_1_45730(void *, Sig_fn_1_45730_LoadResult *);
-extern void fn_1_45850(Sig_fn_1_45730_LoadResult *);
-extern s32 fn_1_45B2C(Sig_fn_1_45730_LoadResult *);
-extern s32 fn_1_465D0(char *path, s32 arg1);
 extern s32 fn_1_46C70();
 extern void fn_1_4FC50(u32, u32, u16, u16, u32);
 extern void DrawOrdSys(void);
@@ -2667,7 +2664,6 @@ extern void fn_1_56D4C(void *);
 extern void fn_1_5745C(void *, GXColor *);
 extern s16 fn_1_58E3C(void *);
 extern void fn_1_591A0(s32 id);
-extern void fn_1_681C(u32, void *);
 extern void fn_1_68B6C(s8, s8);
 extern void fn_1_6914(u32 index, u32 *output);
 extern u32 fn_1_6EC0(u8);
@@ -2726,7 +2722,6 @@ extern u32 fn_80074A7C(u32 arg0);
 extern u32 fn_80077BD4(void *);
 extern u32 fn_80077D40(void *);
 extern u32 fn_800793D4(void *, u32, u32);
-extern void *strstr(void *, void *);
 extern u8 lbl_1_bss_26B80[168];
 extern BgState *lbl_1_bss_38454;
 extern Obj_1_bss_525C lbl_1_bss_525C;

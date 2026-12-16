@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file, though it computes a + b * c throughout. */
 #include "types.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
@@ -48,7 +49,6 @@ extern u32 lbl_801A6D00[];
 
 extern s8 fn_1_A5DC4(void);
 extern u16 fn_1_A5DB0(void);
-extern u16 fn_1_48690(u32);
 /* Old-style declaration: fn_16_2560 calls it without the image argument (r3 still holds the image there). */
 extern u16 fn_1_486C4();
 extern void fn_1_50164(FontDrawPacket *, f32, f32, f32, f32);

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "rel/main_rel/heap.h"
 #include "dolphin/os/OSError.h"
@@ -89,7 +90,6 @@ typedef struct StoryPlayerList {
 extern FontDrawPacket lbl_1_rodata_26F8;
 extern GamePad lbl_1_bss_9F8[4];
 
-extern u16 fn_1_48690(u32);
 extern s16 fn_1_3F0C8(void);
 extern u8 fn_1_86810(int);
 extern StoryVehicle *fn_1_86254(int);

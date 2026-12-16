@@ -465,7 +465,6 @@ void fn_1_9885C(struct fn_1_9885C_Arg0 *arg0) {
 void fn_1_988D8(void) {
 }
 
-extern s16 camera_get_mode(void);
 extern u32 fn_1_8645C(s32 arg0, u32 arg1);
 extern void fn_1_58E3C(void *entry);
 extern void *fn_1_868C0(s8 arg0);
@@ -733,7 +732,6 @@ extern void *fn_1_5448C(fn_1_98E18_Vec *pos);
 
 
 
-extern s16 camera_get_mode(void);
 extern void *fn_1_868C0(s8 index);
 extern void *fn_1_14DDF4(u32 arg0);
 extern u32 fn_1_584AC(void);
@@ -864,7 +862,6 @@ typedef struct {
 extern f32 fn_1_9A0A8(fn_1_98F28_Owner *owner);
 extern f32 fn_1_A71AC(void);
 extern f32 lbl_8006D534(void *, void *);
-extern s16 camera_get_mode(void);
 extern u32 fn_1_584AC(void);
 extern int fn_1_6EC0(u8);
 extern void fn_1_9E608(s32, fn_1_98F28_Sprite *);
@@ -1251,7 +1248,6 @@ void fn_1_9A0A4(void) {
 }
 
 extern int fn_1_6EC0(u8);
-extern void fn_1_681C(u8, void *);
 
 static inline f32 clampz(f32 t)
 {

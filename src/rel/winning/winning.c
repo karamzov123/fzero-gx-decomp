@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "rel/main_rel/camera_view.h"
 #include "dol/mathutil.h"
@@ -294,7 +295,6 @@ extern void fn_1_4310(u32);
 extern void fn_1_4A00(s32, u8, u32);
 extern void fn_1_5124(u32, u32);
 extern void fn_1_5370(s32, s32);
-extern void fn_1_5948(s16);
 extern void fn_1_627C(s16);
 extern void fn_1_6400(void);
 extern void fn_1_3FDA8(u32, u32);
@@ -306,9 +306,6 @@ extern s32 fn_1_467F4(void);
 extern void fn_1_4706C(void);
 extern void fn_1_479F0(u32);
 extern void fn_1_47A60(u32);
-extern void fn_1_47F74(u32);
-extern void fn_1_48140(u32);
-extern u16 fn_1_48690(u32);
 extern void fn_1_49514(GXColor *);
 extern void fn_1_50A90(FontDrawPacket *, s32, s32, s32, s32);
 extern void fn_1_52070(u32);

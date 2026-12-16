@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "msl/math.h"
+#include "rel/main_rel/load_api.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "rel/main_rel/camera_view.h"
@@ -449,10 +450,6 @@ extern s32 fn_1_3F8C(const char *, void (*)(void), u32, u32);
 void GhostCalc(void);
 void GhostDisp(void);
 extern s32 DVDConvertPathToEntrynum(const char *pathPtr);
-extern s32 fn_1_45730(const char *, void *);
-extern s32 fn_1_45B2C(void *);
-extern void fn_1_458A0(void *, void *, u32, u32);
-extern void fn_1_45850(void *);
 void fn_1_F0508(void);
 void fn_1_F1D8C(s32 index);
 void fn_1_F1A24(void);
@@ -529,7 +526,6 @@ extern void fn_8006F5C4(s16 *, s16 *, s16 *);
 void ghost_pack_bits(u32 *out, const u32 *x, const u32 *y, const u32 *z);
 extern void fn_1_56298(f32, f32, f32, f32);
 extern void fn_1_5621C(f32, f32, f32, f32);
-extern void fn_1_681C(u8, void *);
 extern void fn_1_56000(u8, u8, u8);
 extern void fn_1_55FF0(f32);
 extern void fn_1_14E5E4(void *, s16, f32);
@@ -550,7 +546,6 @@ extern u32 ARQGetChunkSize(void);
 extern void ARQSetChunkSize(u32);
 extern u32 ARGetDMAStatus(void);
 extern f64 pow(f64, f64);
-extern s32 fn_1_465D0(char *, s32);
 extern void fn_1_14F46C(GhostDisplayState *, void *);
 extern void fn_1_F4F08(u32, void *, f32 *, void *);
 void fn_1_F1300(u32 count, GhostVec4 *records, const u8 *xbytes, const s16 *values, const u8 *zbytes);

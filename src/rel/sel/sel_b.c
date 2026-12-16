@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/heap.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
@@ -1243,7 +1244,6 @@ struct fn_10_1D314_Arg0 {
 };
 extern f32 lbl_8006D188(s32);
 extern s16 fn_10_91E8(void);
-extern u16 fn_1_48690(u32);
 extern u32 lbl_10_bss_51788[25];
 extern int lbl_1_bss_7180C;
 extern u32 lbl_1_bss_718E0;

@@ -2055,7 +2055,6 @@ extern void mathutil_mtxA_from_quat(void *);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s16);
 extern void mathutil_mtxA_rotate_z(s16);
-extern char *strstr(const char *, const char *);
 
 void fn_1_107900(void);
 void fn_1_107930(fn_1_107930_Object *arg);

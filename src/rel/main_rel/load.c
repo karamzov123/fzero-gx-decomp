@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
@@ -76,7 +77,6 @@ extern u32 lbl_1_bss_958[2];
 extern u32 GXSetTevColor(u32, void *);
 extern void fn_1_47EE4(s32 index);
 extern void fn_1_485C8(u32 arg0);
-extern void fn_1_48140(int index);
 extern void fn_1_48004(s32 index, s32 image);
 extern void fn_1_4DDC0(void);
 extern void fn_1_4F724(void);

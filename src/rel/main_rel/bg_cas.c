@@ -13,7 +13,6 @@
 #include "psvec.h"
 #include "rel/main_rel/bg_cas.h"
 
-extern void fn_1_5948(s32);
 extern void fn_1_627C(s32);
 extern void fn_1_9A508(Obj_1_data_2A7E0 *arg0);
 extern void fn_1_9AD88(void);
@@ -223,7 +222,6 @@ extern Obj_1_data_3EED0 lbl_1_data_3EED0;
 extern Obj_1_data_3EF30 lbl_1_data_3EF30;
 extern u32 lbl_801A6D00;
 extern s16 fn_1_3F0C8(void);
-extern void fn_1_681C(u32, Vec3 *);
 extern void fn_1_76BD0(u8, u8);
 extern void *fn_1_72714(u8, u32);
 extern f32 fn_1_A71AC(void);

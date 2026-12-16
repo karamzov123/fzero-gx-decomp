@@ -1,4 +1,6 @@
 #include "types.h"
+#include "rel/main_rel/load_api.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
@@ -202,7 +204,6 @@ extern s32 lbl_801A66B4;
 
 extern s8 fn_1_A5DC4(void);
 extern s32 fn_1_4FC50();
-extern u16 fn_1_48690(u32);
 extern f32 lbl_8006D188(s32);
 extern void fn_1_50190(void *, f32, f32, f32, f32, f32, f32);
 extern void fn_1_50164(f32, f32, f32, f32, void *);
@@ -261,10 +262,6 @@ extern void fn_1_A176C(void *, u32);
 extern s32 fn_1_3F8C(void *, void (*)(void), u32, u32);
 extern s32 fn_1_80CC4(u32, u32, u32, void *);
 extern void *fn_1_7F254(void *, s32);
-extern int fn_1_45730(void *, LoadResult *);
-extern u32 fn_1_45B2C(LoadResult *);
-extern void fn_1_458A0(LoadResult *, void *, u32, u32);
-extern void fn_1_45850(LoadResult *);
 extern s32 fn_1_F7BE4(s16);
 extern void fn_1_14DC68(void *, s16);
 extern void fn_1_7F3AC(Car *);

@@ -1,5 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "msl/string.h"
+#include "rel/main_rel/load_api.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/camera_view.h"
 #include "dolphin/gx/GXFunc.h"
@@ -326,7 +328,6 @@ extern void fn_800711A8(void *);
 extern void fn_1_14CB4(void);
 extern void fn_1_FA84(void);
 extern s32 fn_1_79C88(EffectManager *manager, u32 *out, s32 reverse, f32 value);
-extern s32 fn_1_465D0(char *path, s32 arg1);
 extern void fn_1_14D5C(char *arg0, int arg1);
 extern void fn_1_46EA8(u32 value);
 extern void fn_1_12620(s32 arg0);
@@ -336,7 +337,6 @@ extern s32 fn_1_6F84(void);
 extern u32 fn_1_1FB80(void *pos, u32 mask);
 extern void fn_1_7A6B4(void);
 extern void fn_1_7AA50(f32 time);
-extern void fn_1_681C(u32 index, u32 *output);
 extern void fn_1_7A9B8(void);
 extern void fn_1_862D4(int index, Vec3 *out);
 extern u32 fn_1_56018(s32 enable);
@@ -377,7 +377,6 @@ extern u16 fn_1_12EF24(s16 value, s16 index);
 extern void fn_1_7B4C0(void);
 extern void *fn_1_D38C4(void *name);
 extern void *fn_1_D35D4(void *name, void *user);
-extern char *strstr(const char *, const char *);
 extern u32 lbl_801A66A0;
 extern s8 fn_1_A5DC4(void);
 extern u32 __cvt_fp2unsigned(f32);

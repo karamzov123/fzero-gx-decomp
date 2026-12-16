@@ -102,7 +102,6 @@ extern void fn_1_55210(void *value);
 extern void fn_1_55FC4(f32 scale);
 extern void fn_1_55FF0(f32 scale);
 extern u32 fn_1_584AC(void);
-extern void fn_1_681C(u32 index, u32 *output);
 extern u32 fn_1_904(void);
 extern u32 fn_1_914(void);
 extern void fn_1_9A7A8(u32 *value);

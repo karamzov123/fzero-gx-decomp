@@ -1,4 +1,6 @@
 #include "types.h"
+#include "rel/main_rel/load_api.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dolphin/vi.h"
 #include "dol/gxutil.h"
@@ -192,8 +194,6 @@ extern void StaffRollMain(void);
 extern void StaffRollDisp(void);
 extern void fn_1_479F0(s16);
 extern void fn_1_47A60(u32);
-extern void fn_1_47F74(s32);
-extern void fn_1_48140(s32);
 extern void fn_1_411A4(u32);
 extern void fn_1_412A0(u32);
 extern void fn_1_A0680(void);
@@ -208,9 +208,6 @@ extern void fn_1_49514(GXColor *);
 /* PAL only: copies a string, turning each \ooo escape into its character */
 extern void decode_octal_escapes(const char *, char *);
 #endif
-extern int fn_1_45730(const char *, MovieLoadResult *);
-extern u32 fn_1_45B2C(MovieLoadResult *);
-extern void fn_1_458A0(MovieLoadResult *, void *, u32, u32);
 extern u32 fn_1_A1588(void *, u32);
 extern void fn_1_A2A70(u32, s32);
 extern u32 fn_1_13ABA8(u32);

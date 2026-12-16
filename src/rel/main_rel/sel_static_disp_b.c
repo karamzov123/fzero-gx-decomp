@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "rel/main_rel/camera_view.h"
 #include "dolphin/gx/GXFunc.h"
@@ -602,7 +603,6 @@ extern s32 fn_1_155F7C(void);
 extern s32 fn_1_155F8C(void);
 extern s32 fn_1_156218(u32, void *, void *, void *);
 extern u8 fn_1_3F114(void);
-extern u16 fn_1_48690(u32);
 extern u16 fn_1_486C4(u32);
 extern void fn_1_49514(u32 *);
 extern void fn_1_49528(u32 *);

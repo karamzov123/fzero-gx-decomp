@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/load_api.h"
 #include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/globals.h"
@@ -6,7 +7,6 @@
 
 extern void fn_1_9AD88(void);
 extern void fn_1_1594AC(int index, int flag);
-extern void fn_1_465D0(void *object, int value);
 extern void fn_1_9AD54(void);
 
 

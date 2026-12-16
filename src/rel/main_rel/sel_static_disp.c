@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/objput_api.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
@@ -236,7 +237,6 @@ extern f32 fn_1_A6FE8(void);
 extern f64 pow(f64, f64);
 extern void fn_1_4E724(void *);
 extern s8 fn_1_A5DC4(void);
-extern u16 fn_1_48690(u32 unused);
 extern u16 fn_1_486C4(u32 value);
 extern void fn_1_A7024(f32 fovy, f32 aspect, f32 near, f32 far);
 extern u32 fn_80074D08(u32 arg0);

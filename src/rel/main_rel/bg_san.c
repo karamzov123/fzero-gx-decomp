@@ -35,7 +35,6 @@ extern void fn_1_103264(void *, void *);
 extern u32 lbl_801A63D0;
 extern u32 fn_1_76504(s32, void *, s32);
 extern void fn_1_7269C(u32, s32, u32);
-extern void fn_1_5948(s32 index);
 extern void fn_1_D8388(void *obj);
 extern void fn_1_627C(s32 index);
 struct LigDrawEntry;
@@ -135,12 +134,10 @@ void fn_1_D7274(void) {
 extern u32 lbl_801A63D0;
 extern u32 fn_1_76504(s32, void *, s32);
 extern void fn_1_7269C(u32, s32, u32);
-extern void fn_1_5948(s32 index);
 extern void fn_1_D8388(void *obj);
 extern void fn_1_627C(s32 index);
 struct LigDrawEntry;
 extern void fn_1_D7B7C(struct LigDrawEntry *base);
-extern void fn_1_5948(s32 index);
 extern void fn_1_D8388();
 extern void fn_1_627C(s32 index);
 
@@ -500,11 +497,9 @@ void fn_1_D7C44(LigEvt *arg0) {
 
 extern u32 lbl_801A63C0;
 extern void *lbl_801A6D00;
-extern void fn_1_681C(u8 index, void *out);
 extern void fn_1_6898(u8, Vec3 *);
 extern void fn_1_6914(u8, Vec3 *);
 extern void fn_1_6990(u8, Vec3 *);
-extern s16 camera_get_mode(void);
 extern f32 fn_1_8652C(s32);
 extern void fn_1_8636C(s32, void *);
 extern void fn_1_A714C(f32 *, f32 *, f32 *, f32 *);
@@ -640,10 +635,8 @@ typedef struct LigLightObj {
     f32 unk_6c0;
 } LigLightObj;
 
-extern void fn_1_681C(u8 index, void *out);
 extern void fn_1_6898(u8, LigVec *);
 extern void fn_1_6914(u8, LigVec *);
-extern s16 camera_get_mode(void);
 extern f32 fn_1_8652C(s32);
 extern u32 fn_1_1FB80(LigVec *, s32);
 extern s32 fn_1_66B8(void *, f32);
@@ -822,7 +815,6 @@ typedef struct {
 } LigObject;
 
 extern void mathutil_mtxA_rotate_z(s16 angle);
-extern void fn_1_681C(u8 index, void *out);
 #define LIG_CLAMP01(x) ((x) < 0.0f ? 0.0f : ((x) > 1.0f ? 1.0f : (x)))
 
 /* src arrives as the owning object; its light source entry sits at +8 */

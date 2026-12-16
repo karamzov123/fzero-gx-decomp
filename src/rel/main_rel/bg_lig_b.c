@@ -45,7 +45,6 @@ extern u32 lbl_801A66A0;
 extern u32 lbl_801A63C0;
 
 extern s32 fn_1_66B8(void *arg0, f32 arg1);
-extern void fn_1_681C(u8 index, void *out);
 extern u32 fn_1_584AC(void);
 extern s16 fn_1_58E3C(void *source);
 /* one step of the executable's random generator, lbl_801A63C0 */

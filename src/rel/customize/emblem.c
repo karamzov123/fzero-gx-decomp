@@ -1,4 +1,6 @@
 #include "types.h"
+#include "rel/main_rel/load_api.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "dol/mem_util.h"
 #include "rel/main_rel/heap.h"
@@ -31,8 +33,6 @@ extern u32 fn_1_3F8C(const char *, void (*)(void), u32, s32);
 extern u32 fn_1_435C(u32);
 extern void fn_1_426C(u32);
 extern void fn_1_4A00(s32, u8, u32);
-extern void fn_1_47F74(s32);
-extern void fn_1_48140(int);
 extern void fn_1_A176C(u32, u32);
 extern void fn_1_4CC0(void);
 extern int fn_1_B7E98(int);
@@ -44,10 +44,6 @@ extern s32 fn_1_1318D4(void);
 extern void fn_1_133DBC(void *);
 extern void fn_1_134AD4(void);
 extern u32 fn_1_13ABA8(u32);
-extern s32 fn_1_45730(void *, void *);
-extern u32 fn_1_45B2C(void *);
-extern void fn_1_458A0(void *, void *, u32, u32);
-extern void fn_1_45850(void *);
 extern s32 fn_1_F7BE4(u32);
 extern u32 fn_1_50A90(void *, u32, u32, u32, u32);
 extern void fn_8006CE1C(f32);

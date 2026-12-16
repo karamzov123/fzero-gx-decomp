@@ -265,7 +265,6 @@ extern void fn_1_A2DF4(s32, void *, s32);
 extern void fn_1_A0680(void);
 extern s32 fn_80067898(u32 value);
 extern void fn_800674FC(u16 arg0, u32 arg1, s16 arg2);
-extern s16 camera_get_mode(void);
 extern s32 fn_80067344(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
 extern void fn_1_A5470(s32 value);
 extern u32 fn_1_3F13C(void);
@@ -336,11 +335,10 @@ extern s32 ADXT_GetOutVol(ADXTHandle *arg0);
 extern u32 fn_1_864FC(u32 index);
 extern u32 lbl_801A66C8[];
 extern void fn_1_862D4(void *, SndVec *);
-extern void fn_1_681C(u32 index, u32 *output);
 extern void fn_8006EF10(void *arg0, s16 *arg1, s16 *arg2);
 extern f32 lbl_8006D188(s32);
 extern void fn_1_8658C(int index, Vec3 *out);
-extern void fn_1_6898(u32 index, u32 *output);
+extern void fn_1_6898(u8 index, u32 *output);
 extern s32 camera_get_state(void);
 extern s32 fn_80006B70(const char *, void *);
 extern void *fn_80006DE8(void *);
@@ -3791,7 +3789,7 @@ static inline f32 fn_1_A47F4_CLAMP(f32 x, f32 lo, f32 hi) {
 }
 
 
-void fn_1_A47F4(s32 index, u8 vol, u32 player, s8 *pitch, s8 *fine) {
+void fn_1_A47F4(s32 index, u8 vol, u8 player, s8 *pitch, s8 *fine) {
     s32 closer;
     s32 faster;
     u8 id;

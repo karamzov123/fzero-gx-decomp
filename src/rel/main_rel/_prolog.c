@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/load_api.h"
 #include "dolphin/os/OSArena.h"
 #include "dolphin/os/OSTime.h"
 #include "dolphin/os/OSCache.h"
@@ -136,10 +137,6 @@ extern s32 fn_1_3F164(void);
 extern void fn_1_14FCE4(void *data, s32 value);
 extern u32 fn_1_15B970(u32);
 extern void fn_80006E10(void *);
-extern s32 fn_1_45730(void *, void *);
-extern u32 fn_1_45850(void *);
-extern void fn_1_458A0(void *, u32, u32, u32);
-extern u32 fn_1_45B2C(void *);
 extern u32 fn_1_48780(void);
 extern u32 fn_1_37E98(void);
 extern u32 fn_1_12B88(char *path, u8 *dest, u8 *work);
@@ -671,7 +668,7 @@ void fn_1_814(void *raw_arg0) {
     w->unk_0 = arg0->unk_0;
     w->unk_1 = arg0->unk_1;
     fn_80006E10(("game"));
-    if (!fn_1_45730(v0, &loc_8)) {
+    if (!fn_1_45730((const char *)v0, &loc_8)) {
         v3 = 0;
     } else {
         v2 = fn_1_45B2C(&loc_8);
@@ -685,12 +682,12 @@ void fn_1_814(void *raw_arg0) {
         } else {
             v3 = s_gmo_buffer;
         }
-        fn_1_458A0(&loc_8, v3, v2, 0);
+        fn_1_458A0(&loc_8, (void *)v3, v2, 0);
         fn_1_45850(&loc_8);
 #else
         t3 = (u32)OSGetArenaHi();
         v3 = t3 - v2;
-        fn_1_458A0(&loc_8, v3, v2, 0);
+        fn_1_458A0(&loc_8, (void *)v3, v2, 0);
         fn_1_45850(&loc_8);
         OSSetArenaHi((void *)v3);
 #endif

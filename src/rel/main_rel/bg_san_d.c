@@ -52,7 +52,6 @@ void fn_1_9AD54(void);
 
 void fn_1_DCB10(void);
 void fn_1_DC454();
-s32 fn_1_5948();
 void fn_1_DC648();
 void fn_1_627C(s32);
 
@@ -230,7 +229,6 @@ void fn_1_DC5E8(Obj_1_data_2A7E0_At3C *container, s32 arg) {
     }
 }
 
-extern void fn_1_681C(u8, void *);
 extern s32 fn_1_1FB80(u8 *, s32);
 
 void fn_1_DC648(void *object) {
@@ -295,11 +293,9 @@ typedef struct {
 } SanProgress;
 
 
-extern s16 camera_get_mode(void);
 extern void fn_1_869B0(s32, SanVec *);
 extern void fn_1_862A8(s32, SanVec *);
 extern SanProgress *fn_1_8627C(s32);
-extern void fn_1_681C(u8, void *);
 extern void fn_1_6914(u8, SanVec *);
 extern f32 lbl_8006D188(s32);
 extern u32 lbl_801A66A0;

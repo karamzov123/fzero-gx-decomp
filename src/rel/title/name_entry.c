@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -405,7 +406,6 @@ typedef struct NameEntryLine {
 
 extern char *lbl_801A63D0;
 extern char *strncat(char *, const char *, size_t);
-extern char *strstr(const char *, const char *);
 extern GXColor fn_800081C8(NameEntryRGBA, NameEntryRGBA, f32);
 static f32 name_entry_glyph_size(s32 index) {
     switch (index) {
@@ -1130,7 +1130,6 @@ static void name_entry_set_default_name(void) {
     }
 }
 extern void fn_1_435C(u32);
-extern void fn_1_47F74(s32);
 extern void fn_1_411A4(u32);
 extern void fn_8_DD64();
 extern void fn_8_E440(void);
@@ -1285,9 +1284,7 @@ s32 fn_8_FC5C(void) {
 /* fzgx:end fn_8_FC5C */
 
 /* fzgx:begin fn_8_FF9C */
-extern void fn_1_426C(u32 value);
 extern void fn_1_A8F78(void);
-extern void fn_1_48140(int value);
 extern void fn_1_412A0(int value);
 void fn_8_FF9C(void) {
     lbl_8_bss_554 = 1;

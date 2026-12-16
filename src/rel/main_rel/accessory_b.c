@@ -120,7 +120,6 @@ extern void lbl_8006D7B0(void);
 extern void mathutil_mtxA_rotate_z_s_c(f32, f32);
 extern s32 lbl_801A66B4;
 extern struct MtxSystem *lbl_801A6D00;
-extern char *strstr(const char *, const char *);
 
 void fn_1_128F10(void);
 void Check(void);

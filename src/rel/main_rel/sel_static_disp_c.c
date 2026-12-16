@@ -21,7 +21,6 @@ extern u32 lbl_1_bss_3C04;
 extern u16 lbl_1_bss_50EC[10];
 extern u8 *lbl_1_bss_25CD0[];
 extern u8 lbl_1_bss_718E0[];
-extern char *strstr(const char *str, const char *needle);
 extern void fn_1_320A4(void);
 extern void fn_1_3F2A0(void);
 extern s32 fn_1_3F864(void);

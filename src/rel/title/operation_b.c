@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "font.h"
 
@@ -37,15 +38,13 @@ extern void fn_1_14BC40(void);
 extern void fn_1_1554D0(void);
 extern void fn_1_14BCBC(void *, u32);
 extern u32 fn_1_144F40(u32, void *);
-extern void fn_1_47F74(s32);
 extern void fn_1_4D0A0(void);
 extern void fn_1_4D0D4(Color8 *, f32);
 extern int fn_1_3F038(void);
 extern void fn_8006CE1C(f32);
 extern void fn_1_3F894(void);
-extern u32 fn_1_48140(u32);
-extern u32 fn_1_15555C(u32);
-extern u32 fn_1_14BD74(u32);
+extern void fn_1_15555C(void);
+extern void fn_1_14BD74(void);
 
 u8 lbl_8_data_A0C0 = 36;
 
@@ -183,10 +182,9 @@ void fn_8_D034(void) {
 }
 
 void fn_8_D5F4(void) {
-    u32 t2, t3;
     fn_1_48140(149);
     fn_1_48140(152);
-    t2 = fn_1_48140(151);
-    t3 = fn_1_15555C(t2);
-    fn_1_14BD74(t3);
+    fn_1_48140(151);
+    fn_1_15555C();
+    fn_1_14BD74();
 }

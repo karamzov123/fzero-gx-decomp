@@ -1,4 +1,6 @@
 #include "types.h"
+#include "rel/main_rel/load_api.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dolphin/vi.h"
@@ -145,15 +147,11 @@ extern s32 fn_1_3FC38(void);
 extern void fn_1_3FC68(s32);
 extern void fn_1_4100C(void);
 extern void fn_1_41104(u32);
-extern s32 fn_1_465D0(char *, s32);
 extern void fn_1_46A60(void);
 extern u32 fn_1_4706C(void);
 extern void fn_1_479F0(s32);
 extern void fn_1_47A60(s16);
 extern u32 fn_1_47E54(u32);
-extern u32 fn_1_47F74(s32);
-extern u32 fn_1_48140(s32);
-extern u16 fn_1_48690(u32);
 extern u16 fn_1_486C4(u32);
 extern void fn_1_49514(GXColor);
 extern void fn_1_49528(GXColor);
@@ -179,7 +177,7 @@ extern void fn_1_8001C(void);
 extern void fn_1_9A958(s32, s32);
 extern void fn_1_A1340(void);
 extern void fn_1_A1360(void);
-extern void fn_1_A1364(u32);
+extern void fn_1_A1364(void);
 extern void fn_1_A1588(void *, u8);
 extern void fn_1_A5EFC(void);
 #if VERSION == VERSION_JPN
@@ -4965,7 +4963,8 @@ void fn_8_1304(void) {
     lbl_8_bss_2 = 0;
     lbl_8_bss_241 = 0;
     fn_1_A8F78();
-    fn_1_A1364(fn_1_48140(0x8E));
+    fn_1_48140(0x8E);
+    fn_1_A1364();
 }
 
 void fn_8_1344(void) {

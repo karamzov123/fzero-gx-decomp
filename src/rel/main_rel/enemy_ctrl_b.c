@@ -1,4 +1,5 @@
 #include "msl/math.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/camera_view.h"
 #include "dol/mathutil.h"
 #include "types.h"
@@ -866,7 +867,6 @@ u8 pad_14AC[0x10];
 
 
 extern s32 camera_get_flags(void);
-extern s16 camera_get_mode(void);
 extern s32 camera_get_state(void);
 extern u32 fn_1_101C0(void);
 extern void fn_1_128E8C(u8, fn_1_D0428_Record *);
@@ -885,7 +885,6 @@ extern u32 fn_1_3F7D0(void);
 extern u32 fn_1_3F7E0(void);
 extern s32 fn_1_40B20(void);
 extern s32 fn_1_485A8(s32 index);
-extern u16 fn_1_48690(u32 unused);
 extern u16 fn_1_486C4(u32 value);
 extern void fn_1_49514(u32 *value);
 extern Sprite *fn_1_4DF60(void);

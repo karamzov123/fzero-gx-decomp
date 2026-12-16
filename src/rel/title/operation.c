@@ -1,6 +1,8 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
 #include "types.h"
+#include "rel/main_rel/load_api.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "dolphin/gx/GXFunc.h"
@@ -149,14 +151,8 @@ extern u32 fn_1_3F8C0(void);
 extern void fn_1_3FBF4(u32);
 extern u32 fn_1_411A4(u32);
 extern u32 fn_1_412A0(u32);
-extern s32 fn_1_45730(const char *, void *);
-extern void fn_1_45850(void *);
-extern void fn_1_458A0(void *, u32, u32, u32);
-extern u32 fn_1_45B2C(void *);
 extern void fn_1_469BC(void);
 extern u32 fn_1_46EE8(void);
-extern void fn_1_47F74(int);
-extern void fn_1_48140(int);
 extern void fn_1_49514(void *);
 extern void fn_1_4BB0(void);
 extern void fn_1_4CF3C(const char *, f32, ...);
@@ -1704,7 +1700,7 @@ void fn_8_988C(void) {
             size[0] = fn_1_45B2C(res);
             data[0] = (u8 *)fn_1_4630(__OSCurrHeap, size[0], "operation.c", 2454);
             DCFlushRange(data[0], size[0] + 32);
-            fn_1_458A0(res, (u32)data[0], (size[0] + 31) & ~31, 0);
+            fn_1_458A0(res, data[0], (size[0] + 31) & ~31, 0);
             fn_1_45850(res);
         }
         sprintf((char *)buf, "operation/op_fzc_%s.bin", replay->name);
@@ -1715,7 +1711,7 @@ void fn_8_988C(void) {
             for (j = 0; j < 4; j++) {
                 part_data[j] = (u8 *)fn_1_4630(__OSCurrHeap, 0xc0, "operation.c", 2476);
             }
-            fn_1_458A0(res, (u32)lbl_8_bss_2B0, (fn_1_45B2C(res) + 31) & ~31, 0);
+            fn_1_458A0(res, lbl_8_bss_2B0, (fn_1_45B2C(res) + 31) & ~31, 0);
             fn_1_45850(res);
             base = (u32)lbl_8_bss_2B0;
             fn_80008BA8(machine_data[0], (void *)base, 0x5a0);

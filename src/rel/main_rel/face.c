@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/load_api.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/camera_view.h"
 #include "dolphin/gx/GXFunc.h"
@@ -61,16 +62,11 @@ typedef struct {
     LoadEntry entry;
 } LoadResult;
 
-extern int fn_1_45730(void *arg0, LoadResult *result);
-extern void fn_1_45850(void *);
-extern void fn_1_458A0(void *, void *, void *, u32);
-extern u32 fn_1_45B2C(void *);
 extern s16 fn_1_12C7B8(s16 arg);
 extern s16 fn_1_12C930(s16 arg0);
 extern s8 fn_1_86690(s8 index);
 extern void *fn_1_868C0(s8 index);
 extern void fn_80006E10(const char *path);
-extern s32 fn_1_465D0(char *, s32);
 extern u8 lbl_1_bss_9C;
 
 /* Loads the face texture and model of one player. */
@@ -141,7 +137,7 @@ s32 fn_1_D123C(u8 arg0) {
     }
     aligned = (u32 *)(((u32)entry + 0x3F) & ~0x1F);
     DCInvalidateRange(aligned, size);
-    fn_1_458A0(&res, aligned, (void *)size, 0);
+    fn_1_458A0(&res, aligned, size, 0);
     entry[0] = aligned[0];
     ((u32 **)entry)[1] = &aligned[1];
     ((u32 **)entry)[2] = aligned;
@@ -181,7 +177,7 @@ s32 fn_1_D123C(u8 arg0) {
     }
     aligned2 = (u32 *)((u8 *)entry2 + 0x20);
     DCInvalidateRange(aligned2, size2);
-    fn_1_458A0(&res, aligned2, (void *)size2, 0);
+    fn_1_458A0(&res, aligned2, size2, 0);
     fn_80071100(aligned2, entry2, lbl_1_bss_7ACE0[arg0]);
     entry2->flags &= ~AV_MODEL_ARCHIVE_CALLER_STORAGE;
     lbl_1_bss_7ACDC[arg0] = entry2;

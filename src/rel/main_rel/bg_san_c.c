@@ -39,7 +39,6 @@ void fn_1_DAD6C(void) {
 
 #include "types.h"
 
-extern s32 fn_1_5948();
 extern void fn_1_627C();
 
 struct fn_1_DADA8_lbl_1_data_2A7E0 {
@@ -62,7 +61,6 @@ void fn_1_DADA8(void) {
     }
 }
 
-extern s32 fn_1_5948();
 
 extern void fn_1_106084(void *target, s32 index, f32 x, f32 y, f32 z);
 extern void fn_1_627C();
@@ -79,7 +77,8 @@ void fn_1_DAE24(void) {
     count = fn_1_58C4();
     value = (f32 *)object;
     for (index = 0; index < count; index++) {
-        if (fn_1_7B054(fn_1_5948(index)) == 42) {
+        fn_1_5948(index);
+        if (fn_1_7B054() == 42) {
             if (fn_1_3F0C8() != 39) {
                 fn_1_106084((void *)(object + 0x142a0), index,
                     0.0f, *value, 30.0f);
@@ -416,7 +415,6 @@ extern u32 lbl_801A6D00;
 
 extern s32 fn_1_6F84(void);
 extern f32 fn_1_DC084();
-extern s16 camera_get_mode(void);
 extern s32 camera_get_flags(void);
 extern u32 camera_forward_status(void);
 extern void fn_1_862D4(s32, DB53CVec *);
@@ -563,8 +561,6 @@ extern f32 lbl_8006D188(s32);
 extern f32 lbl_8006D534(Vec3 *, Vec3 *);
 extern u32 lbl_8006D46C(f32);
 extern void lbl_8006D5F0(Vec3 *, Vec3 *, f32);
-extern void fn_1_681C(u8, void *);
-s32 fn_1_5948();
 
 typedef struct Sig_fn_1_DB9B0_DB53CVec {
     f32 x; f32 y; f32 z;
@@ -698,7 +694,6 @@ void fn_1_DB9B0(void *arg0) {
     }
 }
 
-extern void fn_1_681C(u8, void *);
 static inline f32 distance_squared(Vec3 *a, Vec3 *b) {
     f32 dx = a->x;
     f32 dy = a->y;

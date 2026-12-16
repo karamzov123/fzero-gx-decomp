@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -66,12 +67,9 @@ extern PadStick lbl_1_bss_A48[];
 extern u32 lbl_1_data_418D4[];
 
 extern void fn_1_435C(u32);
-extern u32 fn_1_426C(u32);
 extern u32 fn_1_4060(void);
 extern void fn_1_411A4(u32);
 extern u32 fn_1_412A0(u32);
-extern void fn_1_47F74(s32);
-extern u32 fn_1_48140(u32);
 extern u32 fn_1_A8F78(void);
 extern s32 fn_1_14CEB8(u32);
 extern u32 fn_1_134AD4(void);
@@ -82,7 +80,6 @@ extern int fn_1_4F734(FontDrawPacket *);
 extern void fn_1_49514(MenuColor);
 extern f32 lbl_8006D188(s16);
 extern u32 fn_800793D4(void *, s32, u32);
-extern char *strstr(const char *, const char *);
 extern char *strncat(char *, const char *, size_t);
 const char lbl_4_rodata_410[] = "\211p\220\224";
 const char lbl_4_rodata_418[] =

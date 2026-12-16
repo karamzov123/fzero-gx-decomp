@@ -1,4 +1,5 @@
 #include "rel/main_rel/machine_display.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "dol/gxutil.h"
@@ -319,7 +320,6 @@ struct fn_14_8600_Mgr {
     struct fn_14_8600_Obj *unk_14;
 };
 extern struct fn_14_8600_Mgr lbl_1_bss_38460;
-extern void fn_1_47F74(s32);
 extern s32 fn_1_F8334(s16);
 extern void fn_1_F83F0(s16);
 extern void fn_1_F8B50(void);
@@ -4063,7 +4063,6 @@ void fn_14_8A54(void) {
 /* fzgx:end fn_14_8A54 */
 
 /* fzgx:begin fn_14_A1F4 */
-extern void fn_1_48140(s32);
 extern u8 fn_1_B7C00(void);
 extern s32 fn_1_B7C6C(u32);
 extern void fn_1_F7954(void);
@@ -4415,7 +4414,6 @@ extern u8 fn_1_128DD8(u8);
 extern void fn_1_128E8C(u8, PPRecord *);
 extern void fn_1_159AE0(void);
 void fn_14_DC90(f32);
-extern u16 fn_1_48690(u32);
 extern void fn_1_53B14(u8 *, f32, f32, f32, f32, f32);
 extern u8 *fn_1_15AC00(void);
 /* font.c defines it as void (s32); retail compares its f1 result with 500.0f */

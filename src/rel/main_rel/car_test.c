@@ -68,7 +68,6 @@ extern void fn_1_A8EF8(u16, u16);
 extern void fn_80074D68(f32, f32, f32);
 extern void fn_80074D78(u32);
 extern void mathutil_mtxA_rotate_y(s32 angle);
-extern char *strstr(char *, const char *);
 
 /* one pad's button words */
 extern GamePad lbl_1_bss_9F8[4];

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/load_api.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
@@ -109,10 +110,6 @@ extern void fn_80077BAC(u32 value);
 extern void fn_80071ED4(u8 type, f32 start, f32 end); /* fog parameters (avdisp) */
 extern void fn_80072014(ObjPutColor *color);
 extern void fn_80070D60(void *callbacks);
-extern void fn_1_45730(void);
-extern void fn_1_45B2C(void);
-extern void fn_1_458A0(void);
-extern void fn_1_45850(void);
 
 void fn_1_55210(ObjPutObject *obj);
 void fn_1_556B8(ObjPutObject *obj);
@@ -710,10 +707,10 @@ void fn_1_565F8(void) {
     void (*callbacks[6])(void);
 
     callbacks[0] = (void (*)(void))fn_1_565E8;
-    callbacks[1] = fn_1_45730;
-    callbacks[2] = fn_1_45B2C;
-    callbacks[3] = fn_1_458A0;
-    callbacks[4] = fn_1_45850;
+    callbacks[1] = (void (*)(void))fn_1_45730;
+    callbacks[2] = (void (*)(void))fn_1_45B2C;
+    callbacks[3] = (void (*)(void))fn_1_458A0;
+    callbacks[4] = (void (*)(void))fn_1_45850;
     callbacks[5] = fn_1_565F4;
     fn_80070D60(callbacks);
 }

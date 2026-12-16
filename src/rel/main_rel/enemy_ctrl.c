@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "rel/main_rel/load_api.h"
 #include "dol/mem_util.h"
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
@@ -205,9 +206,6 @@ extern void fn_1_207DC(struct Sig_fn_1_207DC_A *lane, f32 t, f32 *dst);
 extern u32 fn_1_214C4(f32 *out, f32 pos, u32 prev);
 extern s32 fn_1_3F164(void);
 extern u8 fn_1_3F1F8(void);
-extern s32 fn_1_45730(const char *name, Sig_fn_1_45730_LoadResult *res);
-extern void fn_1_45850(Sig_fn_1_45730_LoadResult *res);
-extern void fn_1_458A0(Sig_fn_1_45730_LoadResult *res, void *dst, s32 size, s32 offset);
 extern Machine *fn_1_86254(s32 index);
 extern Progress *fn_1_8627C(s32 index);
 extern f32 fn_1_8652C(s32 index);

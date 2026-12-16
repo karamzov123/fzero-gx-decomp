@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/load_api.h"
 #include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
@@ -26,7 +27,6 @@ extern u32 fn_1_157920(void);
 extern void fn_1_4060(void);
 extern void fn_1_9AD88(void);
 extern void fn_1_1594AC(int index, int flag);
-extern void fn_1_465D0(void *object, int value);
 extern void fn_1_9AD54(void);
 
 extern void fn_1_1568C4(void *entry);
@@ -162,7 +162,6 @@ extern u32 fn_1_157920(void);
 extern void fn_1_4060(void);
 extern void fn_1_9AD88(void);
 extern void fn_1_1594AC(int index, int flag);
-extern void fn_1_465D0(void *object, int value);
 extern void fn_1_9AD54(void);
 
 extern void fn_1_1568C4(void *entry);
@@ -356,7 +355,6 @@ extern u32 fn_1_157920(void);
 extern void fn_1_4060(void);
 extern void fn_1_9AD88(void);
 extern void fn_1_1594AC(int index, int flag);
-extern void fn_1_465D0(void *object, int value);
 extern void fn_1_9AD54(void);
 
 extern void fn_1_1568C4(void *entry);

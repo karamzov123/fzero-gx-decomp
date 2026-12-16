@@ -3,6 +3,7 @@
  * fn_1_4B6D4, fn_1_4B788 and fn_1_4C16C fuse multiply-adds that retail does not have (57, 646, 36, 36 and
  * 709 words off), and no function of the TU needs it on. sprite.c shows the same (fn_1_530C8, fn_1_539CC). */
 #include "types.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dolphin/os/OSArena.h"
 #include "dol/gxutil.h"
@@ -261,8 +262,6 @@ extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
 extern u32 OSAllocFromArenaHi(u32, u32);
 extern u32 OSAllocFromArenaLo(u32, u32);
 extern const FontPacket lbl_1_rodata_26F8;
-extern void fn_1_47F74(s32);
-extern void fn_1_48140(u16);
 void fn_1_4B6D4(const FontPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);
 void fn_1_4B788(const FontPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);
 extern u16 fn_1_A5D88(void);

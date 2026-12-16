@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
 #include "fpscr.h"
+#include "rel/main_rel/load_api.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "rel/main_rel/frustum.h"
@@ -1148,14 +1149,11 @@ extern u32 lbl_1_bss_85288[2];
 extern s32 lbl_1_bss_85294;
 extern f32 (*lbl_801A6D00)[4];
 
-extern void fn_1_5948(int);
 extern void fn_1_627C(int);
-extern s16 camera_get_mode(void);
 extern void fn_1_862D4(s32, fn_1_104730_Vec *);
 extern void fn_1_8636C(s32, void *);
 extern u32 lbl_801A63C0;
 extern s32 fn_1_6514(s32);
-extern void fn_1_5948(int);
 extern void fn_1_627C(int);
 void fn_1_104730(int index, int use_matrix);
 
@@ -1292,14 +1290,12 @@ extern u32 lbl_1_bss_85288[2];
 #endif  // GAME_MAIN_REL_BG_COMMON_TYPES_H
 
 extern u32 lbl_801A63C0;
-extern s16 camera_get_mode(void);
 extern s16 fn_1_3F0C8(void);
 extern s32 fn_1_6514(s32);
 extern u32 fn_1_864E8(s32);
 extern s32 fn_1_F2F34(void);
 extern u8 lbl_1_bss_6F239;
 extern void fn_1_104730(int, int);
-extern void fn_1_5948(int);
 extern void fn_1_627C(int);
 extern void fn_1_106D30(void);
 extern void ARQPostRequest(ARQRequest *, u32, u32, u32, u32, u32, u32, ARQCallback);
@@ -1575,7 +1571,6 @@ extern void fn_1_466B0(s32 arg0, s32 arg1);
 extern u32 lbl_1_bss_85288[2];
 
 struct Table10576C { u32 a[10]; };
-extern s16 camera_get_mode(void);
 extern s16 fn_1_3F0C8(void);
 extern u32 fn_1_86244(void);
 extern u8 fn_1_3F114(void);
@@ -1719,7 +1714,6 @@ void fn_1_105AB8(u8 *base, s32 value) {
 
 #include "game/vec3.h"
 
-extern void fn_1_681C(u8, void *);
 extern void fn_1_6914(u8, void *);
 extern void fn_1_6990(u8, void *);
 extern s32 camera_get_state(void);
@@ -1797,7 +1791,6 @@ void fn_1_105CC8(Fn106084Entry *entry, Fn106084Slot *p, Color col, Color col2, V
 #include "psvec.h"
 
 extern u32 lbl_801A63C0;
-extern void fn_1_681C(u8, void *);
 extern void fn_1_6914(u8, void *);
 extern void fn_1_6990(u8, void *);
 extern void fn_1_6898(u8, void *);
@@ -1973,15 +1966,11 @@ void fn_1_1067A8(void *arg0, f32 arg1, f32 arg2) {
     }
 }
 
-extern s32 fn_1_465D0(char *, s32);
 extern s32 fn_1_467F4(void);
 extern void fn_1_451E4(void);
 extern void fn_1_D3214(void);
 extern u32 fn_1_46C70(char *);
-extern s32 fn_1_45730(char *, void *);
-extern u32 fn_1_45B2C(void *);
 extern u32 fn_1_45B68(void *);
-extern void fn_1_45850(void *);
 extern u32 GXGetTexBufferSize(u16, u16, u32, u8, u8);
 extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
 

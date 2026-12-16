@@ -21,6 +21,8 @@
 #define lbl_1_data_3D11C hdr_data_3D11C
 #define lbl_1_data_3D124 hdr_data_3D124
 #include "rel/main_rel/course_background.h"
+#include "rel/main_rel/load_api.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -2351,15 +2353,10 @@ extern u32 fn_1_154E34(s32 *);
 extern u32 fn_1_1563E8(u32, u32);
 extern void fn_1_1596DC(u32);
 extern void fn_1_3B34(void);
-extern int fn_1_45730(void *, FileInfo *);
-extern int fn_1_45850(FileInfo *);
-extern int fn_1_458A0(FileInfo *, void *, u32, u32);
 
-extern s32 fn_1_465D0(s32, s32);
 
 extern void fn_1_484CC(u32);
 extern s32 fn_1_485A8(s32);
-extern u16 fn_1_48690(u32);
 extern u16 fn_1_486C4(u32);
 extern void fn_1_49528(Color);
 extern void fn_1_4CE48(Obj_1_bss_4B9CC *, f32);
@@ -2409,7 +2406,6 @@ extern u32 lbl_801A66A0;
 extern s32 lbl_801A66B4;
 extern u32 lbl_801A66C8;
 extern char *strncat(char *, const char *, unsigned long);
-extern void *strstr(void *, void *);
 
 void fn_1_AA590(void);
 void fn_1_AA6D8(u8 kind, u8 slot, DriverParam *param);
@@ -8171,7 +8167,7 @@ void fn_1_B171C(void *arg0) {
  game = DVDGetCurrentDiskID();
  prefix = lbl_1_rodata_4AE0[2].name;
  len = strlen(prefix);
- end = ((char *)strstr((void *)p->unk_24->unk_20, (void *)(".dat")));
+ end = strstr((const char *)p->unk_24->unk_20, ".dat");
  if (!strncmp(p->unk_24->unk_48, game, 4) &&
  !strncmp(p->unk_24->unk_4C, lbl_1_data_3CB50, 2) &&
  !strncmp(p->unk_24->unk_20, prefix, len) && end != 0) {
@@ -8193,7 +8189,7 @@ void fn_1_B171C(void *arg0) {
  game = DVDGetCurrentDiskID();
  prefix = lbl_1_rodata_4AE0[4].name;
  len = strlen(prefix);
- end = ((char *)strstr((void *)p->unk_24->unk_20, (void *)(".dat")));
+ end = strstr((const char *)p->unk_24->unk_20, ".dat");
  if (!strncmp(p->unk_24->unk_48, game, 4) &&
  !strncmp(p->unk_24->unk_4C, lbl_1_data_3CB50, 2) &&
  !strncmp(p->unk_24->unk_20, prefix, len) && end != 0) {
@@ -8216,7 +8212,7 @@ void fn_1_B171C(void *arg0) {
  game = DVDGetCurrentDiskID();
  prefix = lbl_1_rodata_4AE0[5].name;
  len = strlen(prefix);
- end = ((char *)strstr((void *)p->unk_24->unk_20, (void *)(".dat")));
+ end = strstr((const char *)p->unk_24->unk_20, ".dat");
  if (!strncmp(p->unk_24->unk_48, game, 4) &&
  !strncmp(p->unk_24->unk_4C, lbl_1_data_3CB50, 2) &&
  !strncmp(p->unk_24->unk_20, prefix, len) && end != 0) {
@@ -8292,8 +8288,8 @@ void fn_1_B22AC(MemcardCtx *ctx, s32 kind) {
     code = DVDGetCurrentDiskID();
     info = &lbl_1_rodata_4AE0[kind];
     len = strlen(info->name);
-    p1 = ((char *)strstr((void *)ctx->unk_24->unk_20, ".dat"));
-    p2 = ((char *)strstr((void *)ctx->unk_24->unk_20, ".000"));
+    p1 = strstr((const char *)ctx->unk_24->unk_20, ".dat");
+    p2 = strstr((const char *)ctx->unk_24->unk_20, ".000");
     if (strncmp(ctx->unk_24->unk_48, code, 4) != 0) {
         return;
     }
@@ -9531,7 +9527,7 @@ void fn_1_B40C0(void *arg0)
             case -4: case -10: s->unk_2C++; break;
             case 0:
                 game = DVDGetCurrentDiskID();
-                end = ((u8 *)strstr((void *)((u8 *)&s->unk_24->unk_20), ".dat"));
+                end = ((u8 *)strstr((const char *)((u8 *)&s->unk_24->unk_20), ".dat"));
                 if (strncmp((char *)s->unk_24->unk_20.gameName, game, 4) == 0 &&
                     strncmp((char *)s->unk_24->unk_20.company, lbl_1_data_3CB50, 2) == 0) {
                     for (i = 0; i < 127; i++) {
@@ -9876,7 +9872,7 @@ void fn_1_B5258(char *destination, void *unused, const char *source, const char 
     unsigned int prefix_length;
 
     strcpy((void *)buffer, (void *)unused);
-    prefix = ((char *)strstr((void *)buffer, (void *)source));
+    prefix = strstr((const char *)buffer, (const char *)source);
     if (prefix == 0) {
         strcpy((void *)destination, (void *)buffer);
     } else {
@@ -11775,9 +11771,9 @@ void fn_1_B9DE8(MemcardArg_B9DE8 *arg0) {
     arg0->unk_1A = -1;
     arg0->unk_1C = -1;
     *flag = 0;
-    fn_1_465D0(((s32 *)lbl_1_data_35B5C)[lbl_801A66B4], 1);
-    fn_1_465D0(((s32 *)lbl_1_data_35B9C)[lbl_801A66B4], 1);
-    fn_1_465D0(((s32 *)lbl_1_data_35BDC)[lbl_801A66B4], 1);
+    fn_1_465D0(((const char **)lbl_1_data_35B5C)[lbl_801A66B4], 1);
+    fn_1_465D0(((const char **)lbl_1_data_35B9C)[lbl_801A66B4], 1);
+    fn_1_465D0(((const char **)lbl_1_data_35BDC)[lbl_801A66B4], 1);
     arg0->unk_3C = 0xFF;
     arg0->unk_3D = 0;
 #if VERSION == VERSION_PAL

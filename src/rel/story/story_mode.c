@@ -1,4 +1,7 @@
 #include "types.h"
+#include "rel/main_rel/camera_view.h"
+#include "rel/main_rel/load_api.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "dolphin/vi.h"
@@ -205,7 +208,6 @@ extern void fn_80074D08(u32);
 extern void fn_1_520A0(void);
 extern void fn_1_52088(void);
 extern void fn_1_520CC(void);
-extern u16 fn_1_48690(u32);
 extern u16 fn_1_486C4(u32);
 extern void fn_1_4E724(FontDrawPacket *);
 extern void fn_1_A71CC(void);
@@ -220,7 +222,6 @@ extern void fn_1_49514(GXColor *);
 extern void fn_1_4CF3C(f32, const char *, ...);
 extern void fn_1_50A90(FontDrawPacket *, u32, u32, u32, u32);
 extern void fn_1_51678(FontDrawPacket *, u32, s16, s16, s16, s16);
-extern char *strstr(const char *, const char *);
 
 extern void fn_80006E10(const char *);
 extern void fn_8006CE1C(f32);
@@ -241,7 +242,6 @@ extern void fn_1_4A00(u32, u32, u32);
 extern void fn_1_4CC0(void);
 extern void fn_1_4E060(void);
 extern void fn_1_5370(s32, s32);
-extern u32 fn_1_5948(u32);
 extern u32 fn_1_627C(u32);
 extern s32 fn_1_3F8C(const char *, void *, void *, s32);
 extern void fn_1_3EF8C(s32);
@@ -255,7 +255,6 @@ extern void fn_1_41104(s32);
 extern void fn_1_411A4(s32);
 extern void fn_1_412A0(s32);
 extern void fn_1_451E4(void);
-extern void fn_1_465D0(const char *, s32);
 extern s32 fn_1_467F4(void);
 extern void fn_1_46A60(void);
 extern void fn_1_46B44(void *, u32 *);
@@ -263,15 +262,13 @@ extern void fn_1_46BA0(u32, s32);
 extern void fn_1_46BFC(void);
 extern void fn_1_4706C(void);
 extern void fn_1_47E54(u32);
-extern void fn_1_47F74(u32);
-extern void fn_1_48140(u32);
 extern s32 fn_1_13018(void);
 extern void fn_1_7BA48(void);
 extern void LightMain(void);
 extern u32 fn_1_7BA08(s32, s32, s32);
 extern void fn_1_7FD7C(void *);
 extern s32 fn_1_8623C(void);
-extern u32 fn_1_9A770(u32);
+extern void fn_1_9A770(void);
 extern void fn_1_A0680(void);
 extern void fn_1_A0AA4(void);
 extern void fn_1_A1588(void *, u32);
@@ -281,7 +278,7 @@ extern s32 fn_1_C24A4(void);
 extern u32 lbl_1_bss_6EAB4;
 extern u8 fn_1_B7C00(void);
 extern u32 fn_1_C6F8C(u32);
-extern u32 fn_1_C7224(u32);
+extern void fn_1_C7224(void);
 extern s32 camera_get_state(void);
 extern void fn_1_D3214(void);
 extern void fn_1_F1B78(s32);
@@ -4614,7 +4611,9 @@ void fn_7_25C(void) {
     if ((s8)camera_get_state() == -1) {
         fn_1_407C();
     } else {
-        fn_1_C7224(fn_1_9A770(fn_1_5948(0)));
+        fn_1_5948(0);
+        fn_1_9A770();
+        fn_1_C7224();
         fn_1_407C();
         fn_1_C6F8C(fn_1_627C(0));
     }

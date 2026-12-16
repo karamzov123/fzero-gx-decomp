@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
 #include "rel/main_rel/course_background.h"
+#include "rel/main_rel/camera_view.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "rel/main_rel/frustum.h"
@@ -188,7 +189,6 @@ extern void fn_1_E87A4(f32, f32);
 extern u8 lbl_1_bss_9C;
 extern void fn_1_8D168(Sig_fn_1_8D168_Fn1_8D168State *);
 extern f32 fn_1_A71AC(void);
-extern u8 *strstr(u8 *str, const u8 *needle);
 extern void fn_1_8CED0(void* object, s32 value0, s32 value1);
 extern void fn_1_8D0A4(void* object);
 extern void C_MTXLightFrustum(f32 *out, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9);
@@ -245,7 +245,6 @@ extern void fn_80077E0C(void *);
 extern void fn_80076134(void);
 extern void fn_1_E7524(PhysDebugObj *obj);
 extern void fn_1_5621C(f32 r, f32 g, f32 b, f32 a);
-extern void fn_1_681C(u32 index, u32 *output);
 extern void GXDrawCylinder(u8 numEdges);
 extern void *game_camera_get(void);
 
@@ -4758,7 +4757,7 @@ u32 fn_1_E86FC(StringValueTable* table, const char* string) {
     while (count > 0) {
         u32 length;
 
-        if (strstr((u8 *)entry->string, (const u8 *)string) != 0) {
+        if (strstr((const char *)entry->string, (const char *)string) != 0) {
             length = strlen(string);
             if (entry->string[length] == 0) {
                 length++;

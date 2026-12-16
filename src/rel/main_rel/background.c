@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "rel/main_rel/load_api.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "rel/main_rel/camera_view.h"
@@ -79,7 +80,6 @@ typedef struct {
     BackgroundFxKey *unk_8;
     u32 unk_C;
 } BackgroundFx;
-extern s32 fn_1_465D0(char *path, s32 mode);
 extern void fn_1_46DC4(char *path);
 extern u32 lbl_1_bss_384B4;
 extern u32 lbl_1_bss_384B8;
@@ -331,7 +331,6 @@ extern void fn_1_55678(void *value);
 extern void fn_80077E0C(void *);
 extern void fn_80076134(void);
 extern void fn_80077E7C(void *);
-extern s16 camera_get_mode(void);
 extern u32 fn_1_8C5DC(u32 index);
 extern s32 fn_1_7000(void);
 extern void *fn_1_86254(int index);
@@ -346,10 +345,6 @@ extern u32 lbl_801A6D00;
 extern u8 * fn_1_14F04(void);
 extern void fn_1_85C58(s32 index, f32 arg1);
 extern void fn_80006E10(const char *path);
-extern s32 fn_1_45730(void *, void *);
-extern s32 fn_1_45B2C(void *);
-extern void fn_1_458A0(void *, void *, u32, u32);
-extern void fn_1_45850(void *);
 extern void fn_1_4247C(void *, void *, void *);
 extern void fn_1_426E4(void *, void *);
 extern s32 fn_1_9D93C(s32 arg0, u32 *arg1);

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/load_api.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/frustum.h"
 #include "dolphin/gx/GXFunc.h"
@@ -3156,7 +3157,6 @@ extern void fn_1_42AD0(void *, const void *, u16, s32, u16);
 extern void fn_1_42E74(void *);
 extern void fn_1_43058(Fn8F62CModel *model, u32 arg1, u32 arg2, f32 value);
 extern void fn_1_43120(void *object, u32 index, Vec3 *vector);
-extern s32 fn_1_465D0(char *path, s32 arg1);
 extern void *fn_1_5448C(void *);
 extern s32 fn_1_548EC(void *arg0);
 extern void fn_1_557C4(Node92554 *);
@@ -3185,7 +3185,6 @@ extern void fn_800725DC(GXColor *);
 extern void fn_80072614(GXColor *);
 extern u32 *fn_80077A18(void);
 extern void fn_80077A20(Node92554 *, s32);
-extern void *strstr(void *, void *);
 extern Fn9012CPad lbl_1_bss_D58;
 extern void lbl_8006D7B0(void);
 extern void lbl_8006E2C0(Vec3 *, f32, f32, f32);

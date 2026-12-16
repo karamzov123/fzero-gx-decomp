@@ -1,4 +1,6 @@
 #include "types.h"
+#include "rel/main_rel/load_api.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "dol/gxutil.h"
@@ -228,7 +230,6 @@ extern void fn_1_14DBCC(void *);
 extern void fn_1_7F934(void *);
 extern void fn_1_FDFF4(void);
 extern void fn_80071718(void *);
-extern u16 fn_1_48690(u32);
 extern u16 fn_1_486C4(s32);
 extern u32 fn_1_56018(s32);
 extern void fn_1_5616C(s32, f32, f32);
@@ -92857,7 +92858,6 @@ extern u32 lbl_1_bss_7167C;
 extern u32 lbl_1_bss_71680;
 extern u32 lbl_1_bss_71684;
 
-extern void fn_1_47F74(s32);
 extern void fn_1_4A00(s32, u8, void *);
 extern u32 fn_1_B724(void *, void *, u32, f32);
 
@@ -92908,7 +92908,6 @@ void _prolog(void) {
 }
 
 extern void fn_8006CE1C(f32 value);
-extern void fn_1_48140(int value);
 extern void fn_1_41A8(void);
 
 void _epilog(void) {
@@ -95968,10 +95967,6 @@ typedef struct {
 } File_72C0;
 
 extern s16 fn_1_12C930(s16);
-extern int fn_1_45730(char *, File_72C0 *);
-extern u32 fn_1_45B2C(File_72C0 *);
-extern void fn_1_458A0(File_72C0 *, u32, u32, u32);
-extern void fn_1_45850(File_72C0 *);
 
 u32 fn_17_72C0(u32 arg0) {
     char buf[128];
@@ -96013,7 +96008,7 @@ u32 fn_17_72C0(u32 arg0) {
     {
         const u32 size = (fn_1_45B2C(&file) + 0x1f) & ~0x1f;
         p = (u32)fn_1_4630(__OSCurrHeap, size, "interview.c", IV_LINE(0x118f, 0x1144));
-        fn_1_458A0(&file, p, size, 0);
+        fn_1_458A0(&file, (void *)p, size, 0);
     }
     fn_1_45850(&file);
     for (i = 0, q = (InterviewScript *)p; i < 16; i++, q++) {

@@ -116,7 +116,6 @@ extern u32 fn_1_95120(void *arg);
 extern u32 lbl_801A66A0;
 extern void fn_1_7B2E8(u32 course);
 extern void fn_1_13C1A0(u8 *arg0);
-extern void fn_1_426C(u32 arg0);
 extern void fn_1_7B4C0(void);
 extern void *fn_1_435C(void *manager);
 extern void fn_1_12DAEC(fn_1_12DAEC_Object *objs, fn_1_12DAEC_Object *subObjs, u32 arg2, void *owner, s32 *handles, s32 *subHandles, s32 tracked);
