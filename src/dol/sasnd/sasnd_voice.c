@@ -1663,10 +1663,8 @@ lbl_801A6C80->voice[index].unk_E = 2;
 }
 {
 SndVoice *entry = &((SndVoice *)lbl_801A6C80->voice)[index];
-struct { u32 value; } count;
-count.value = entry->prio;
-if (count.value >= 2 && !(count.value & 0x80)) {
-entry->prio = count.value - 1;
+if (entry->prio >= 2 && !(entry->prio & 0x80)) {
+entry->prio--;
 AXSetVoicePriority(lbl_801A6C80->voice[index].obj, lbl_801A6C80->voice[index].prio);
 }
 }
