@@ -3500,9 +3500,20 @@ typedef struct {
 } Out;
 
 
+/* Prints the name of every set bit of obj->flags. Retail counts the bit in a saved register claimed before the
+ * strength-reduced table pointer, which an inlined function's counter gets and a local of fn_1_E5164 does not. */
+static inline void phys_print_flags(Obj *obj, Cb print, const char **names) {
+    s16 i;
+
+    for (i = 0; i < 0x40; i++) {
+        if (obj->flags & (1 << i)) {
+            print("%s\n", names[i]);
+        }
+    }
+}
+
 void fn_1_E5164(void *arg0, Cb arg1) {
     Out out;
-    struct { s16 value; } i;
     s16 v1;
     s16 v0;
 
@@ -3520,11 +3531,7 @@ void fn_1_E5164(void *arg0, Cb arg1) {
         } else if (arg1 == fn_1_A8DD4) {
             fn_1_A8EF8(v0, v1);
         }
-        for (i.value = 0; i.value < 0x40; i.value++) {
-            if (((Obj *)arg0)->flags & (1 << i.value)) {
-                arg1("%s\n", tab[i.value]);
-            }
-        }
+        phys_print_flags((Obj *)arg0, arg1, tab);
     }
 }
 
