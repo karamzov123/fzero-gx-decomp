@@ -663,12 +663,6 @@ static inline f32 lig_camera_dist(LigVec *pos, LigVec *cam) {
 }
 
 // out = base + dir * len
-static inline void lig_target_offset(LigVec *out, LigVec *base, LigVec *dir, f32 len) {
-    out->x = base->x + dir->x * len;
-    out->y = base->y + dir->y * len;
-    out->z = base->z + dir->z * len;
-}
-
 // Updates the lighting entries and the light target for the current camera.
 void fn_1_D83E4(LigLightObj *obj, u32 index) {
     LigVec cam;
@@ -735,7 +729,7 @@ void fn_1_D83E4(LigLightObj *obj, u32 index) {
     dir.y = to.y - from.y;
     dir.z = to.z - from.z;
     lbl_8006D668(&dir);
-    lig_target_offset(&obj->target, &from, &dir, 20.0f);
+    lig_offset(&obj->target, &from, &dir, 20.0f);
     obj->unk_6b4 = 70.0f;
     obj->unk_6a8 = 170.0f;
     obj->unk_6ac = 120.0f;

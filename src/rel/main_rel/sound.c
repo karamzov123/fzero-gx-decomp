@@ -1718,7 +1718,7 @@ void fn_1_A0214(void) {
 
 
 /* Waits for the callback to clear the flag; after 100 ms, clears it, sets 0x6EAA5 and calls fn_1_A04C4. */
-static inline void fn_1_A02F0_wait(void) {
+static inline void sound_wait_callback(void) {
     lbl_1_bss_6EAA0 = OSGetTick();
     lbl_1_bss_6EAA4 = 1;
     while (lbl_1_bss_6EAA4 != 0) {
@@ -1736,7 +1736,7 @@ void fn_1_A02F0(void) {
     if (lbl_1_bss_6EAB0 == 0) {
         return;
     }
-    fn_1_A02F0_wait();
+    sound_wait_callback();
     fn_80065D70(0);
     fn_1_4438();
     fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_6EAC8, lbl_1_data_33F1C, SOUND_LINE(0x1BF, 0x1BD, 485));
@@ -1870,20 +1870,6 @@ static inline void fn_1_A0680_send(s32 channel, u32 command, s32 value) {
 
 
 /* Waits for the callback to clear the flag; after 100 ms, clears it, sets 0x6EAA5 and calls fn_1_A04C4. */
-static inline void fn_1_A0680_wait(void) {
-    lbl_1_bss_6EAA0 = OSGetTick();
-    lbl_1_bss_6EAA4 = 1;
-    while (lbl_1_bss_6EAA4 != 0) {
-        if (OSGetTick() - lbl_1_bss_6EAA0 >= OS_TIMER_CLOCK / 1000 * 100) {
-            lbl_1_bss_6EAA4 = 0;
-#if VERSION != VERSION_JPN
-            lbl_1_bss_6EAA5 = 1;
-#endif
-            fn_1_A04C4();
-        }
-    }
-}
-
 /* Unless 0x6EAA5 is set: waits around fn_1_A0D7C, creates the two ADX players if missing, clears the voice
  * tables and sends the sound system its start-up commands. */
 void fn_1_A0680(void) {
@@ -1894,9 +1880,9 @@ void fn_1_A0680(void) {
         return;
     }
 #endif
-    fn_1_A0680_wait();
+    sound_wait_callback();
     fn_1_A0D7C();
-    fn_1_A0680_wait();
+    sound_wait_callback();
 
     if (lbl_1_bss_6EAD0.unk_0 != NULL) {
         if (lbl_1_bss_6EAD0.unk_0->unk_0 == 0) {
@@ -2004,20 +1990,6 @@ static inline void fn_1_A0AA4_send(s32 channel, u32 command, s32 value) {
 
 
 /* Waits for the callback to clear the flag; after 100 ms, clears it, sets 0x6EAA5 and calls fn_1_A04C4. */
-static inline void fn_1_A0AA4_wait(void) {
-    lbl_1_bss_6EAA0 = OSGetTick();
-    lbl_1_bss_6EAA4 = 1;
-    while (lbl_1_bss_6EAA4 != 0) {
-        if (OSGetTick() - lbl_1_bss_6EAA0 >= OS_TIMER_CLOCK / 1000 * 100) {
-            lbl_1_bss_6EAA4 = 0;
-#if VERSION != VERSION_JPN
-            lbl_1_bss_6EAA5 = 1;
-#endif
-            fn_1_A04C4();
-        }
-    }
-}
-
 void fn_1_A0AA4(void) {
 #if VERSION != VERSION_JPN
     if (lbl_1_bss_6EAA5 != 0) {
@@ -2030,7 +2002,7 @@ void fn_1_A0AA4(void) {
         fn_1_A2E24(0x10, 0xA0000300, 0);
         fn_1_A2E24(0x10, 0xA0000400, 0);
         fn_1_A2E24(0x10, 0xA0000100, 0);
-        fn_1_A0AA4_wait();
+        sound_wait_callback();
         fn_1_A116C();
         lbl_1_bss_6EAC6 = 0;
     }
@@ -2337,20 +2309,6 @@ void fn_1_A1360(void) {
 }
 
 /* Waits for the callback to clear the flag; after 100 ms, clears it, sets 0x6EAA5 and calls fn_1_A04C4. */
-static inline void fn_1_A1364_wait(void) {
-    lbl_1_bss_6EAA0 = OSGetTick();
-    lbl_1_bss_6EAA4 = 1;
-    while (lbl_1_bss_6EAA4 != 0) {
-        if (OSGetTick() - lbl_1_bss_6EAA0 >= OS_TIMER_CLOCK / 1000 * 100) {
-            lbl_1_bss_6EAA4 = 0;
-#if VERSION != VERSION_JPN
-            lbl_1_bss_6EAA5 = 1;
-#endif
-            fn_1_A04C4();
-        }
-    }
-}
-
 void fn_1_A1364(void) {
 #if VERSION != VERSION_JPN
     if (lbl_1_bss_6EAA5 != 0) {
@@ -2363,7 +2321,7 @@ void fn_1_A1364(void) {
         fn_1_A2E24(0x10, 0xA0000300, 0);
         fn_1_A2E24(0x10, 0xA0000400, 0);
         fn_1_A2E24(0x10, 0xA0000100, 0);
-        fn_1_A1364_wait();
+        sound_wait_callback();
         fn_1_A116C();
         lbl_1_bss_6EAC6 = 0;
     }

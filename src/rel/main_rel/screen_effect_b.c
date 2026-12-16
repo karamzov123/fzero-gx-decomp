@@ -1154,7 +1154,7 @@ u32 unk_4;
 void *unk_8;
 f32 time;
 } fn_1_79E54_EffectEntry;
-static inline f32 fn_1_79E54_effect_clamp_final(f32 low, f32 high, f32 value)
+static inline f32 effect_clamp_final(f32 low, f32 high, f32 value)
 {
 if (value < low) {
 return low;
@@ -1280,7 +1280,7 @@ p = (fn_1_79E54_EffectEntry *)tbl->entries + count - 1;
 endTime = p->time;
 t = (endTime - result) / (endTime - p[-1].time);
 bounds.low = c->unk_70;
-*outF = fn_1_79E54_effect_clamp_final(bounds.low, bounds.high, t);
+*outF = effect_clamp_final(bounds.low, bounds.high, t);
 }
 }
 if (*outF > c->unk_70) {
@@ -1302,14 +1302,6 @@ u32 unk_4;
 void *unk_8;
 f32 time;
 } fn_1_7A240_EffectEntry;
-static inline f32 fn_1_7A240_effect_clamp_final(f32 low, f32 high, f32 value)
-{
-if (value < low) {
-return low;
-} else {
-return value > high ? high : value;
-}
-}
 void *fn_1_7A240(Sig_fn_1_7A67C_EffectTable *arg0, u32 *outId, f32 *outF, Sig_fn_1_7A67C_EffectTable *arg3, f32 scale) { s32 n31;
 s32 n30;
 const struct fn_1_7A240_lbl_1_rodata_3278 *c;
@@ -1430,7 +1422,7 @@ p = (fn_1_7A240_EffectEntry *)tbl->entries + count - 1;
 endTime = p->time;
 t = (endTime - result) / (endTime - p[-1].time);
 bounds.low = c->unk_70;
-*outF = fn_1_7A240_effect_clamp_final(bounds.low, bounds.high, t);
+*outF = effect_clamp_final(bounds.low, bounds.high, t);
 }
 }
 if (*outF > c->unk_70 && obj != ((void *)0) ) {

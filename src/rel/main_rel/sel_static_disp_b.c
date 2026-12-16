@@ -2664,15 +2664,9 @@ void fn_1_147508(s32 mode, fn_1_147508_Entry *entry) {
 /* fzgx:end fn_1_147508 */
 
 /* fzgx:begin fn_1_147A04 */
-static inline BOOL fn_1_147A04_range49(s32 mode) {
-    BOOL r = TRUE;
-    if (!in_4_5(mode) && mode != 9) r = FALSE;
-    return r;
-}
-
 static inline BOOL fn_1_147A04_range49A(s32 mode) {
     BOOL r = TRUE;
-    if (!fn_1_147A04_range49(mode) && mode != 10) r = FALSE;
+    if (!in_4_5_9(mode) && mode != 10) r = FALSE;
     return r;
 }
 
