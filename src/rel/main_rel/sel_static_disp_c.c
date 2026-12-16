@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
 #include "version.h"
 #include "dolphin/types.h"
@@ -16,7 +17,6 @@ extern u32 lbl_1_bss_3C04;
 extern u16 lbl_1_bss_50EC[10];
 extern u8 *lbl_1_bss_25CD0[];
 extern u8 lbl_1_bss_718E0[];
-extern int sprintf(char *s, const char *format, ...);
 extern char *strcpy(char *dst, const char *src);
 extern char *strncpy(char *dst, const char *src, size_t n);
 extern int strncmp(const char *a, const char *b, size_t n);

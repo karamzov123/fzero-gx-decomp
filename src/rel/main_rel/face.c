@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "ppc_intrinsics.h"
@@ -63,7 +64,6 @@ extern s16 fn_1_12C930(s16 arg0);
 extern s8 fn_1_86690(s8 index);
 extern void *fn_1_868C0(s8 index);
 extern void fn_80006E10(const char *path);
-extern int sprintf(char *, const char *, ...);
 extern s32 fn_1_465D0(char *, s32);
 extern u8 lbl_1_bss_9C;
 

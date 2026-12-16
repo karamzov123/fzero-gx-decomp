@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
 #include "types.h"
 #include "psvec_set_xyz.h"
@@ -72,7 +73,6 @@ typedef struct {
 } BackgroundFx;
 extern s32 fn_1_465D0(char *path, s32 mode);
 extern void fn_1_46DC4(char *path);
-extern int sprintf(char *s, const char *format, ...);
 extern u32 lbl_1_bss_384B4;
 extern u32 lbl_1_bss_384B8;
 extern void fn_1_17920(s32 index, s32 arg1, f32 t);

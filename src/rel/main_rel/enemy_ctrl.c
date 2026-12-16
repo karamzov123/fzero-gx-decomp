@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
 #include "game/pad.h"
 extern GamePad lbl_1_bss_9F8[4];
@@ -226,7 +227,6 @@ extern void fn_80008BEC(void *dst, s32 value, s32 size);
 extern s16 lbl_8006D24C(f32 x, f32 y);
 extern u32 fn_800793D4(void *arg0, u32 arg1, u32 arg2);
 extern u32 fread(void *dst, u32 size, u32 count, s32 fp);
-extern int sprintf(char *s, const char *format, ...);
 extern EnemyFile *fopen(const char *name, const char *mode);
 extern u32 fwrite(const void *data, u32 size, u32 count, void *file);
 extern int fflush(void *file);

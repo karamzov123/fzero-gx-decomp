@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
@@ -428,7 +429,6 @@ extern void lbl_8006D758(void);
 extern void lbl_8006E0B4(f32, f32, f32);
 extern s32 lbl_801A66B4;
 extern void *memcpy(void *, const void *, u32);
-extern int sprintf(char *, const char *, ...);
 extern char *strcat(char *, const char *);
 
 void fn_4_250(void);

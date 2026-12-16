@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
 #include "game/flag_bit.h"
 #include "game/pad.h"
@@ -69,7 +70,6 @@ extern s32 strncmp(const char *, const char *, size_t);
 extern char *strncpy(char *, const char *, size_t);
 extern char *strcat(char *, const char *);
 extern size_t strlen(const char *);
-extern int sprintf(char *, const char *, ...);
 extern void *memset(void *, int, u32);
 extern void fn_1_435C(u32);
 extern void fn_1_A2D84(u32);

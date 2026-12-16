@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "msl/stdio.h"
 #include "version.h"
 #include "font.h"
 #include "ppc_intrinsics.h"
@@ -283,7 +284,6 @@ extern void fn_1_A9868(void);
 extern void fn_1_AA188(s16 x, s16 y, s16 w, s16 h, GXColor c0, GXColor c1, GXColor c2, GXColor c3);
 extern void fn_1_AA538(void);
 extern void fn_1_4E0F4(void);
-extern int sprintf(char *, const char *, ...);
 extern u8 fn_1_B7C00(void);
 extern void lbl_8006E0A4(void *);
 extern s32 fn_1_F8158(s32);

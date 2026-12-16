@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
 #include "version.h"
 #include "game/flag_bit.h"
@@ -98,7 +99,6 @@ extern void *memset(void *, int, u32);
 extern char *strncpy(char *, const char *, size_t);
 extern char *strcat(char *, const char *);
 extern s32 strncmp(const char *, const char *, size_t);
-extern int sprintf(char *, const char *, ...);
 extern size_t strlen(const char *);
 
 const char lbl_4_rodata_410[] = "\211p\220\224";

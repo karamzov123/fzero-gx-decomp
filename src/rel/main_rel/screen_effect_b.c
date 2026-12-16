@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "msl/stdio.h"
 #include "dol/av_material.h"
 #include "game/vec3.h"
 #include "version.h"
@@ -321,7 +322,6 @@ extern void fn_1_FA84(void);
 extern s32 fn_1_79C88(EffectManager *manager, u32 *out, s32 reverse, f32 value);
 extern void lbl_8006DBAC(void *arg0);
 extern void lbl_8006E1B0(void *arg0, void *arg1);
-extern int sprintf(char *s, const char *format, ...);
 extern s32 fn_1_465D0(char *path, s32 arg1);
 extern void fn_1_14D5C(char *arg0, int arg1);
 extern void fn_1_46EA8(u32 value);

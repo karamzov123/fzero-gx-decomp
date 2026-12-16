@@ -1,6 +1,7 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
 #include "types.h"
+#include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
 #include "game/main_rel/parts.h"
 #include "rel/main_rel/part_display.h"
@@ -197,7 +198,6 @@ extern void camera_init(void);
 extern void DCFlushRange(void *, u32);
 extern void GXGetProjectionv(f32 *);
 extern void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
-extern int sprintf(char *, const char *, ...);
 extern void fn_80006E10(u32);
 extern void fn_80008BA8(void *, const void *, u32);
 extern void fn_80008BEC(void *, int, u32);

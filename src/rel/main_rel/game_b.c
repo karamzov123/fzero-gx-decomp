@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/stdio.h"
 #include "rel/main_rel/archive_load.h"
 #include "rel/main_rel/globals.h"
 
@@ -18,7 +19,6 @@ extern void *fn_1_D3884(char *path);
 extern void fn_1_465D0(char *path, u32 flag);
 extern void fn_800711A8(Obj_1_bss_38458_Target *model);
 extern void fn_80071718(void *texture);
-extern int sprintf(char *buffer, const char *format, ...);
 extern s32 DVDConvertPathToEntrynum(char *path);
 extern u32 strlen(const char *s);
 extern int strcmp(const char *a, const char *b);

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
 #include "game/vec3.h"
 #include "dolphin/gx/GXStruct.h"
@@ -128,7 +129,6 @@ extern f32 fn_1_4B040(const char *);
 extern void fn_1_4B83C(char *, const char *, const char *, const char *);
 extern unsigned long strlen(const char *);
 extern char *strcpy(char *, const char *);
-extern int sprintf(char *, const char *, ...);
 extern void fn_1_870BC(ColchgCar *, s8, ColchgCar *, s32, u8, f32);
 extern void lbl_8006D7F4(f32, f32, f32);
 extern void mathutil_mtxA_rotate_y(s32);

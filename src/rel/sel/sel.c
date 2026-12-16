@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "rel/main_rel/part_display.h"
@@ -1638,7 +1639,6 @@ extern void SelCardAllDisp(void);
 extern void fn_1_B7F24(void);
 u8 lbl_10_bss_55600;
 extern void * fn_1_7F518(s16, void *, s32);
-extern int sprintf(char *, const char *, ...);
 extern s32 fn_1_12A32C(void *);
 extern void fn_1_12A2B8(u32);
 extern void fn_1_80270(void *, void *);

@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "msl/stdio.h"
 #include "types.h"
 #include "version.h"
 #include "dolphin/types.h"
@@ -669,7 +670,6 @@ extern void lbl_8006E14C(f32),lbl_8006E15C(f32,f32,f32);
 extern u32 lbl_801A66A4;
 extern u32 lbl_801A66B4;
 extern u32 mathutil_mtxA_rotate_z(u32),mathutil_mtxA_rotate_x(u32);
-extern int sprintf(char *, const char *, ...);
 extern char *strcpy(void *, void *);
 extern size_t strlen(const char *);
 extern s32 strncmp(const char *, const char *, size_t);

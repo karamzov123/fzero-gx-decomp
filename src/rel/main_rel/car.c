@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
 #include "types.h"
 #include "rel/main_rel/heap.h"
@@ -2778,7 +2779,6 @@ extern void mathutil_mtxA_rotate_y(int value);
 extern void mathutil_mtxA_rotate_z(int value);
 extern void *memcpy(void *, void *, u32);
 extern void qsort(void *, u32, u32, void *);
-extern int sprintf(char *, const char *, ...);
 extern char *strncpy(char *, const char *, unsigned long);
 
 void fn_1_7EB8C(Car *arg0);

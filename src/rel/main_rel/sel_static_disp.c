@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "rel/main_rel/machine_display.h"
@@ -223,7 +224,6 @@ typedef struct {
     f32 unk_48;
     f32 unk_4C;
 } Car;
-extern int sprintf(char *s, const char *format, ...);
 extern u32 lbl_1_bss_38460[21];
 extern const f32 lbl_1_rodata_85F0;
 extern u32 lbl_801A66A0;

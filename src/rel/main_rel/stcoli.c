@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "version.h"
@@ -293,7 +294,6 @@ typedef struct ColiRuntime {
     u32 unk_9C;
 } ColiRuntime;
 
-extern int sprintf(char *s, const char *format, ...);
 extern int strcmp(const u8 *, const u8 *);
 extern void fn_80008BEC(void *dest, int value, u32 size);
 extern void fn_800793D4(void *, int, u32);

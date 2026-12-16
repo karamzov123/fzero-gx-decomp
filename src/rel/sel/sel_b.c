@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "msl/stdio.h"
 #include "rel/main_rel/machine_display.h"
 #include "version.h"
 
@@ -1282,7 +1283,6 @@ extern s32 fn_1_B7CD4(void);
 extern void fn_1_B7F24(void);
 extern u32 SelSinglecheckDisp(u32 arg0, f32 arg1);
 extern u32 fn_1_535A0(void *, f32,f32,f32,f32,f32,f32);
-extern int sprintf(char *s, const char *format, ...);
 extern void fn_1_496FC(f32, f32);
 extern void fn_1_4955C(f32, f32);
 extern void fn_1_14083C(s32, s32, f32, f32, s32, s32, s32);

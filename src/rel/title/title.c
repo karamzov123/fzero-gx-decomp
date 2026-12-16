@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "dolphin/gx/GXStruct.h"
@@ -97,7 +98,6 @@ extern u8 lbl_801A66BA;
 extern u32 lbl_801A6D00;
 
 extern void *memset(void *, int, u32);
-extern int sprintf(char *, const char *, ...);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
 extern u32 OSGetTick(void);

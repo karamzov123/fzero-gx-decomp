@@ -1,4 +1,5 @@
 #include "rel/main_rel/machine_display.h"
+#include "msl/stdio.h"
 #include "scene_id.h"
 #include "types.h"
 #include "rel/main_rel/heap.h"
@@ -148,8 +149,6 @@ extern s32 fn_1_B7F58(fn_14_1090_Result *);
 extern s32 fn_1_155F8C(void);
 extern s32 fn_1_F1B94(void);
 extern s32 fn_1_F1B84(void);
-extern int sprintf(char *, const char *, ...);
-
 extern u8 fn_14_DC2C(void);
 extern void fn_14_DC28(void);
 

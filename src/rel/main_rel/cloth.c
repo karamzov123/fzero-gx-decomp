@@ -1,4 +1,5 @@
 #include "dol/av_model_archive.h"
+#include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
@@ -67,7 +68,6 @@ extern Obj_1_bss_38454_Cloth *lbl_1_bss_38454;
 extern f32 lbl_1_bss_BF0[32];
 extern u32 lbl_801A66A0;
 
-extern int sprintf(char *, const char *, ...);
 extern u32 fn_1_435C(u32 value);
 extern void fn_1_3F8C(char *, void *, void *, s32);
 extern void fn_1_41A8(void);

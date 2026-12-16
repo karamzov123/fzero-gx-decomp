@@ -1,4 +1,5 @@
 #include "sasnd/sasnd.h"
+#include "msl/stdio.h"
 #include "dolphin/os/OSAlloc.h"
 #include "dolphin/types.h"
 #include "dolphin/hw_regs.h"
@@ -76,7 +77,6 @@ extern void ARQPostRequest(ARQRequest *, u32, u32, u32, u32, u32, u32, ARQCallba
 extern u32 ARAlloc(u32);
 extern u32 ARFree(u32 *);
 extern void *memcpy(void *dst, const void *src, unsigned long n);
-extern int sprintf(char *, const char *, ...);
 extern double floor(double);
 extern void AXRegisterAuxACallback(u32, u32);
 extern void AXRegisterAuxBCallback(u32, u32);

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
 #include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/archive_load.h"
@@ -3224,7 +3225,6 @@ extern u8 *lbl_801A6D00;
 extern void mathutil_mtxA_rotate_x(int value);
 extern void mathutil_mtxA_rotate_y(int value);
 extern void mathutil_mtxA_rotate_z(int value);
-extern int sprintf(char *, const char *, ...);
 extern char *strcat(char *, const char *);
 extern u32 strlen(const char *);
 extern int strncmp(const char *, const char *, u32);

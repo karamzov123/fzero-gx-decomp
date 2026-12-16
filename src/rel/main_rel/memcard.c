@@ -21,6 +21,7 @@
 #define lbl_1_data_3D11C hdr_data_3D11C
 #define lbl_1_data_3D124 hdr_data_3D124
 #include "rel/main_rel/course_background.h"
+#include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "rel/main_rel/machine_display.h"
@@ -2430,7 +2431,6 @@ extern s32 lbl_801A66B4;
 extern u32 lbl_801A66C8;
 extern void *memcpy(void *dst, const void *src, u32 n);
 extern void *memset(void *, int, u32);
-extern int sprintf(char *, const char *, ...);
 extern void strcat(void *dst, void *src);
 extern s32 strcmp(void *, void *);
 extern void strcpy(void *dst, void *src);

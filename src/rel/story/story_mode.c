@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
 #include "version.h"
 #include "font.h"
@@ -238,7 +239,6 @@ extern void fn_1_50A90(FontDrawPacket *, u32, u32, u32, u32);
 extern void fn_1_51678(FontDrawPacket *, u32, s16, s16, s16, s16);
 extern char *strstr(const char *, const char *);
 
-extern int sprintf(char *, const char *, ...);
 extern void VIWaitForRetrace(void);
 extern void fn_80006E10(const char *);
 extern void strcpy(char *, const char *);

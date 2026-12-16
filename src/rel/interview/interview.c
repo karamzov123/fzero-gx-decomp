@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
 #include "game/main_rel/parts.h"
 #include "version.h"
@@ -92992,8 +92993,6 @@ void fn_17_394(void) {
 }
 
 
-extern int sprintf(char *, const char *, ...);
-
 typedef struct {
     u8 unk_0, unk_1, unk_2, unk_3;
     s16 unk_4, unk_6, unk_8, unk_A;
@@ -94854,7 +94853,6 @@ typedef struct fn_17_49DC_Projector {
 
 extern void fn_80008BEC(void *, int, u32);
 extern void fn_1_80058(s8, fn_17_49DC_Entry *);
-extern int sprintf(char *, const char *, ...);
 extern void fn_1_12A2B8(s32);
 extern void fn_1_80294(fn_17_49DC_Entry *, fn_17_49DC_Model *, s32);
 extern void fn_1_81164(fn_17_49DC_Model *, s32, s16);
@@ -95063,9 +95061,6 @@ extern char *lbl_1_data_20D1C[];
 extern void *camera_get_state_object(void);
 extern s16 fn_1_12C930(s16);
 extern s16 fn_1_12C710(s32);
-extern int sprintf(char *, const char *, ...);
-
-
 extern void camera_enable_flags(void);
 extern s16 fn_1_12CB04(s16);
 extern void fn_1_933D8(fn_17_50F0_IvEntry *, IvSlot *, u16);
@@ -95856,7 +95851,6 @@ void fn_17_6B2C(Obj_17_bss_60 *interview) {
 
 
 extern s16 fn_1_12C930(s16);
-extern int sprintf(char *, const char *, ...);
 extern void fn_1_97204(void *, const char *);
 extern void ADXT_SetOutVol(void *, s32);
 
@@ -95889,7 +95883,6 @@ void fn_17_6C30(Obj_17_bss_60 *entry) {
 extern s16 fn_1_12C930(s16);
 extern s16 fn_1_12C710(s32);
 extern s16 fn_1_12CB04(s16);
-extern int sprintf(char *, const char *, ...);
 extern void fn_1_97204(void *, const char *);
 extern void ADXT_SetOutVol(void *, s32);
 void fn_17_6D60(Obj_17_bss_60 *interview) {
@@ -96047,7 +96040,6 @@ typedef struct {
     u8 pad[0x5C];
 } File_72C0;
 
-extern int sprintf(char *, const char *, ...);
 extern s16 fn_1_12C930(s16);
 extern int fn_1_45730(char *, File_72C0 *);
 extern u32 fn_1_45B2C(File_72C0 *);
@@ -96790,9 +96782,6 @@ extern void fn_1_495FC(void);
 extern void fn_1_49590(f32);
 extern void fn_1_4955C(f32, f32);
 extern void fn_1_496FC(f32, f32);
-extern int sprintf(char *, const char *, ...);
-
-
 void fn_17_8F84(void) {
     FontDrawPacket packet;
     char text[1024];

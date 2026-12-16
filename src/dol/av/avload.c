@@ -1,4 +1,5 @@
 #include "dol/av_model_archive.h"
+#include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
 #include "types.h"
 
@@ -46,7 +47,6 @@ extern u32 ARGetDMAStatus(void);
 extern void ARStartDMA(u32, void *, u32, u32);
 extern void *strstr(void *arg0, u32 arg1);
 extern void fn_80071C04(void *, u32);
-extern u32 sprintf(void *, ...);
 extern void GXInitTexObj(GXTexObj *, void *, u16, u16, s32, s32, s32, u8);
 extern void GXInitTexObjLOD(GXTexObj *, s32, s32, f32, f32, f32, u8, u8, s32);
 
@@ -500,7 +500,7 @@ void fn_80071718(struct AvTextureList *list) {
 
 void fn_8007174C(u32 arg0, u32 arg1) {
     char buf[1024];
-    sprintf(buf, arg0, arg1);
+    sprintf(buf, (const char *)arg0, arg1);
     OSPanic("avload.c", 498, buf);
 }
 

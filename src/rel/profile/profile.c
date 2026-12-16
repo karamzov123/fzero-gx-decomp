@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file. */
 #include "rel/profile/profile_modes.h"
+#include "msl/stdio.h"
 #include "types.h"
 #include "version.h"
 #include "font.h"
@@ -4441,7 +4442,6 @@ static void profileSetMachineView(void) {
  * literals precede "DriverProfileDisp" in retail .data, and fn_16_14D4 inlines it. */
 extern char lbl_1_bss_198[];
 extern char *lbl_1_data_370[];
-extern int sprintf(char *, const char *, ...);
 extern char *strcpy(char *, const char *);
 #define NEXT_INDEX(n) ((n) == 30 ? 0 : ((n) > 30 ? (n) : (n) + 1))
 static void profile_ending_movie(struct ProfileState *state) {
@@ -4580,7 +4580,6 @@ extern s16 fn_1_12CCB0(s16, s16);
 extern s16 fn_1_12CB04(s16);
 extern s32 fn_1_4C10(void);
 extern void fn_1_4A00(s32 enabled, u8 mode, void *value);
-extern int sprintf(char *, const char *, ...);
 extern char *strcpy(char *, const char *);
 
 #define NEXT_INDEX(n) ((n) == 30 ? 0 : ((n) > 30 ? (n) : (n) + 1))

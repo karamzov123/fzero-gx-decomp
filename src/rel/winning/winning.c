@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
 #include "types.h"
 #include "game/vec3.h"
@@ -280,7 +281,6 @@ extern const FontDrawPacket lbl_1_rodata_26F8;
 
 extern void *memset(void *, int, u32);
 extern void *memcpy(void *, const void *, u32);
-extern int sprintf(char *, const char *, ...);
 extern void fn_1_3CF0(u32, u32);
 extern u16 fn_1_3F8C(const char *, void (*)(), void *, s32);
 extern u32 fn_1_435C(u32);
