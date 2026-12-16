@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/heap.h"
 #include "version.h"
 
 /* replay data loaded from or saved to the memory card, 0x4C bytes */
@@ -38,7 +39,6 @@ typedef struct {
     u8 *unk_134;
 } RepMemcardSource;
 
-extern void *__OSCurrHeap;
 extern s16 lbl_1_bss_960;
 
 extern void *memset(void *dest, int value, u32 size);
@@ -51,8 +51,6 @@ extern f64 atof(u8 *text);
 extern s32 fn_1_3F8C(void *name, void (*func)(void), s32 arg2, s32 arg3);
 extern void fn_1_426C(s32 id);
 extern void fn_1_435C(u32 arg0);
-extern void *fn_1_4630(void *heap, u32 size, char *file, s32 line);
-extern void fn_1_46B4(void *heap, void *ptr, char *file, s32 line);
 extern void fn_1_48418(s32 arg0);
 extern void fn_1_484CC(s32 arg0);
 extern void fn_1_4955C(f32 x, f32 y);

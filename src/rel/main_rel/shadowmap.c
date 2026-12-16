@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/heap.h"
 #include "game/flag_bit.h"
 #include "ppc_intrinsics.h"
 #include "psvec.h"
@@ -70,7 +71,6 @@ typedef struct {
 
 typedef f32 ShadowMtx[3][4];
 
-extern void *__OSCurrHeap;
 extern ShadowCam *lbl_801A66CC;
 extern ShadowMtx *lbl_801A6D00;
 
@@ -137,8 +137,6 @@ extern void fn_80074788(u32);
 extern void fn_800747D0(u32, u32, u32, u32, u32, u32, u32);
 extern void fn_80074918(u32, u32, u32);
 extern void fn_80077BAC(void *);
-extern void *fn_1_45D0(void *, int, char *, int);
-extern void fn_1_46B4(void *, void *, char *, int);
 extern void fn_1_5489C(void *, void *);
 extern void *fn_1_548AC(u32 size);
 extern void *fn_1_54384(f32);

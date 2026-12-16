@@ -1,5 +1,5 @@
 #include "types.h"
-#include "dolphin/os/OSAlloc.h"
+#include "rel/main_rel/heap.h"
 #include "dolphin/dvd.h"
 #include "sdk_addresses.h"
 
@@ -73,8 +73,6 @@ extern s32 ARCConvertPathToEntrynum(ArcInfo *info, const char *path);
 
 extern void fn_1_D3214(void);
 extern void fn_1_3BDC(u32 arg0);
-extern u32 fn_1_4630();
-extern void fn_1_46B4(int heap, void *allocation, const char *file, int line);
 extern u32 lbl_1_bss_958[2];
 
 extern void fn_80074918(u8 enable, s32 func, u8 update);

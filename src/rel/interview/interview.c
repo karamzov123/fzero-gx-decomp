@@ -1,5 +1,4 @@
 #include "types.h"
-#include "dolphin/os/OSAlloc.h"
 #include "game/main_rel/parts.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
@@ -94390,7 +94389,6 @@ void tv_logo_disp(void) {
 }
 
 
-extern void *fn_1_4630(u32, u32, const char *, s32);
 extern void fn_1_8F198(void *, s32, u32, u32);
 extern void fn_1_934CC(void *, void *, const char *);
 extern void fn_1_12A2B8(s32);
@@ -94614,7 +94612,6 @@ void sp_winners_set(Obj_17_bss_D8_Slot *robot) {
 
 
 /* local view of the 0x4E0-byte object fn_17_424C allocates */
-extern void *fn_1_4630(u32, u32, const char *, s32);
 extern void fn_1_8F198(void *, s32, u32, u32);
 extern void fn_1_934CC(void *, void *, const char *);
 extern void fn_1_8E728(void *, u8);
@@ -94857,7 +94854,6 @@ typedef struct fn_17_49DC_Projector {
 
 extern void fn_80008BEC(void *, int, u32);
 extern void fn_1_80058(s8, fn_17_49DC_Entry *);
-extern void *fn_1_4630(u32, u32, const char *, s32);
 extern int sprintf(char *, const char *, ...);
 extern void fn_1_12A2B8(s32);
 extern void fn_1_80294(fn_17_49DC_Entry *, fn_17_49DC_Model *, s32);
@@ -96055,7 +96051,6 @@ extern int sprintf(char *, const char *, ...);
 extern s16 fn_1_12C930(s16);
 extern int fn_1_45730(char *, File_72C0 *);
 extern u32 fn_1_45B2C(File_72C0 *);
-extern void *fn_1_4630(u32, u32, const char *, s32);
 extern void fn_1_458A0(File_72C0 *, u32, u32, u32);
 extern void fn_1_45850(File_72C0 *);
 

@@ -1,6 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
-#include "dolphin/os/OSAlloc.h"
+#include "rel/main_rel/heap.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -387,8 +387,6 @@ extern struct fn_1_6AF70_lbl_1_bss_6F3A4 lbl_1_bss_6F3A4;
 extern u8 fn_1_5910(void);
 extern s16 fn_1_72318();
 extern void fn_1_71D0C();
-extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
-extern u32 fn_1_4630();
 extern s16 fn_1_58E3C(void *source);
 extern void fn_1_71024(Fn1_71024Car *car, Fn1_71024Vec *vel, u32 count, f32 scale);
 extern void fn_1_71768(u32 arg0, u32 arg1);
@@ -430,7 +428,7 @@ void fn_1_680F8(Fn1_680F8Arg *arg) {
 {
     u8 *base;
     base = arg->unk_38;
-    arg->unk_34 = fn_1_4630(__OSCurrHeap, 0x300, lbl_1_data_1D8A8, 0xc7);
+    arg->unk_34 = (u32)fn_1_4630(__OSCurrHeap, 0x300, lbl_1_data_1D8A8, 0xc7);
     fn_1_862D4(arg->unk_18, arg->unk_3c);
     memset( &entry, 0, 0xe8);
     entry.unk_18 = arg->unk_18;
@@ -454,7 +452,7 @@ typedef struct Fn1_68248Arg {
 
 // Register the effect resource with the shared effect manager.
 void fn_1_68248(Fn1_68248Arg *arg) {
-    fn_1_46B4(__OSCurrHeap, (u32)(arg->unk_34), lbl_1_data_1D8A8, 0xe2);
+    fn_1_46B4(__OSCurrHeap, (arg->unk_34), lbl_1_data_1D8A8, 0xe2);
 }
 /* Clamp x to [lo, hi]. */
 static inline f32 fn_1_68284_clampf(f32 lo, f32 hi, f32 x) {

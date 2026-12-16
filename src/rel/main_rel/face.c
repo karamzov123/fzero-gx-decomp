@@ -1,5 +1,5 @@
 #include "types.h"
-#include "dolphin/os/OSAlloc.h"
+#include "rel/main_rel/heap.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/face.h"
@@ -16,10 +16,8 @@ u32 lbl_1_bss_7ACEC;
 u32 lbl_1_bss_7ACF0;
 
 extern u32 lbl_1_data_20D1C[];
-extern void *fn_1_45D0(u32, u32, const char *, u32);
 extern u32 fn_80008F88(void*, u32);
 extern void OSDestroyHeap(u32);
-extern void fn_1_46B4(u32, u32, const char *, int);
 extern void fn_1_D2F50(void);
 extern void fn_80071718(u32);
 extern void fn_800711A8(u32);
@@ -206,13 +204,12 @@ void fn_1_D1780(void) {
 /* fzgx:begin fn_1_D17E8 */
 void fn_1_D17E8(void) {
     OSDestroyHeap(lbl_1_data_3D924);
-    fn_1_46B4(__OSCurrHeap, lbl_1_bss_7ACF0, "face.c", 0x152);
+    fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_7ACF0, "face.c", 0x152);
     lbl_1_data_3D924 = -1;
 }
 /* fzgx:end fn_1_D17E8 */
 
 /* fzgx:begin fn_1_D1848 */
-extern u32 fn_1_4630(u32, u32, const char *, u32);
 extern u8 fn_1_86624(void);
 extern void *memset(void *, int, u32);
 typedef u8 Sig_GXGetTexBufferSize_GXBool;
@@ -488,7 +485,7 @@ void fn_1_D1F88(void) {
         obj = lbl_1_bss_7ACD8;
         for (; i < 6; i++, obj++) {
             if (obj->texture != NULL) {
-                fn_1_46B4(__OSCurrHeap, (u32)obj->texture, "face.c", 0x271);
+                fn_1_46B4(__OSCurrHeap, obj->texture, "face.c", 0x271);
                 obj->texture = NULL;
             }
             if (i < lbl_1_bss_7ACE5) {
@@ -504,15 +501,15 @@ void fn_1_D1F88(void) {
             }
         }
         if (lbl_1_bss_7ACDC != 0) {
-            fn_1_46B4(__OSCurrHeap, (u32)lbl_1_bss_7ACDC, "face.c", 0x277);
+            fn_1_46B4(__OSCurrHeap, lbl_1_bss_7ACDC, "face.c", 0x277);
             lbl_1_bss_7ACDC = 0;
         }
         if (lbl_1_bss_7ACE0 != 0) {
-            fn_1_46B4(__OSCurrHeap, (u32)lbl_1_bss_7ACE0, "face.c", 0x278);
+            fn_1_46B4(__OSCurrHeap, lbl_1_bss_7ACE0, "face.c", 0x278);
             lbl_1_bss_7ACE0 = 0;
         }
         if (lbl_1_bss_7ACD8 != 0) {
-            fn_1_46B4(__OSCurrHeap, (u32)lbl_1_bss_7ACD8, "face.c", 0x27B);
+            fn_1_46B4(__OSCurrHeap, lbl_1_bss_7ACD8, "face.c", 0x27B);
             lbl_1_bss_7ACD8 = 0;
         }
         fn_1_D2F84();
@@ -521,10 +518,8 @@ void fn_1_D1F88(void) {
 /* fzgx:end fn_1_D1F88 */
 
 /* fzgx:begin fn_1_D2110 */
-extern void *fn_1_45D0(u32, u32, const char *, u32);
 extern u32 fn_80008F88(void*, u32);
 extern void OSDestroyHeap(u32);
-extern void fn_1_46B4(u32, u32, const char *, int);
 extern void fn_1_D2F50(void);
 extern void fn_80071718(u32);
 extern void fn_800711A8(u32);

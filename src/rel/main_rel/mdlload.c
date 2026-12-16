@@ -1,4 +1,5 @@
 #include "dol/av_model_archive.h"
+#include "rel/main_rel/heap.h"
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the squared distances and the cross product of the math library's inline-asm kernels. */
 #include "types.h"
@@ -25,7 +26,6 @@ typedef struct {
 
 extern u32 lbl_801A63C0;
 extern u32 lbl_801A66A0;
-extern void *__OSCurrHeap;
 extern void *lbl_801A6D00;
 extern u8 lbl_1_bss_3BC0[32];
 extern u8 lbl_1_bss_6D620[0x78];
@@ -54,8 +54,6 @@ extern void fn_800739E0(s32, s32, s32);
 extern void fn_80073E8C(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void fn_800745A4(s32, s32, s32, s32, s32, s32);
 
-extern void *fn_1_45D0(void *heap, u32 size, const char *file, s32 line);
-extern void fn_1_46B4(void *heap, void *ptr, const char *file, s32 line);
 extern int fn_1_45730(void *name, void *file);
 extern int fn_1_458A0(void *file, void *buffer, u32 size, u32 offset);
 extern int fn_1_45850(void *file);

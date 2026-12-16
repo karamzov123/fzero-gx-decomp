@@ -1,7 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
 #include "rel/main_rel/course_background.h"
-#include "dolphin/os/OSAlloc.h"
+#include "rel/main_rel/heap.h"
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/background_curve.h"
@@ -198,7 +198,6 @@ extern Obj_1_bss_84428 *fn_1_FB0A8(void);
 extern void fn_1_E1C10(void);
 extern void fn_1_E87A4(f32, f32);
 extern u8 lbl_1_bss_9C;
-extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
 extern void fn_1_8D168(Sig_fn_1_8D168_Fn1_8D168State *);
 extern f32 fn_1_A71AC(void);
 extern u8 *strstr(u8 *str, const u8 *needle);
@@ -237,7 +236,6 @@ extern void fn_1_49514(void *color);
 extern void fn_1_E733C(u8 *obj, s16 count);
 extern void fn_1_E5CC4(PhysObj *objs, s16 count);
 extern f32 lbl_1_bss_BF0[32];
-extern u32 fn_1_4630();
 extern u32 lbl_1_bss_85288[2];
 extern char *strcpy(char *dst, const char *src);
 extern s32 fn_8006FC5C(void *, void *, u32);
@@ -2985,37 +2983,37 @@ void fn_1_E35F0(void) {
     }
     v0 = lbl_1_bss_7AE88;
     if (v0 != 0) {
-    fn_1_46B4(__OSCurrHeap, v0, "phys.c", 2647);
+    fn_1_46B4(__OSCurrHeap, (void *)v0, "phys.c", 2647);
     lbl_1_bss_7AE88 = 0;
     lbl_1_bss_7AE8C = 0;
     }
     v1 = lbl_1_bss_7AE90;
     if (v1 != 0) {
-    fn_1_46B4(__OSCurrHeap, v1, "phys.c", 2648);
+    fn_1_46B4(__OSCurrHeap, (void *)v1, "phys.c", 2648);
     lbl_1_bss_7AE90 = 0;
     lbl_1_bss_7AE94 = 0;
     }
     v2 = lbl_1_bss_7AE98;
     if (v2 != 0) {
-    fn_1_46B4(__OSCurrHeap, v2, "phys.c", 2649);
+    fn_1_46B4(__OSCurrHeap, (void *)v2, "phys.c", 2649);
     lbl_1_bss_7AE98 = 0;
     lbl_1_bss_7AE9C = 0;
     }
     v3 = lbl_1_bss_7AEA0;
     if (v3 != 0) {
-    fn_1_46B4(__OSCurrHeap, v3, "phys.c", 2650);
+    fn_1_46B4(__OSCurrHeap, (void *)v3, "phys.c", 2650);
     lbl_1_bss_7AEA0 = 0;
     lbl_1_bss_7AEA4 = 0;
     }
     v4 = lbl_1_bss_7AEA8;
     if (v4 != 0) {
-    fn_1_46B4(__OSCurrHeap, v4, "phys.c", 2651);
+    fn_1_46B4(__OSCurrHeap, (void *)v4, "phys.c", 2651);
     lbl_1_bss_7AEA8 = 0;
     lbl_1_bss_7AEAC = 0;
     }
     v5 = lbl_1_bss_7AEB0;
     if (v5 != 0) {
-    fn_1_46B4(__OSCurrHeap, v5, "phys.c", 2652);
+    fn_1_46B4(__OSCurrHeap, (void *)v5, "phys.c", 2652);
     lbl_1_bss_7AEB0 = 0;
     lbl_1_bss_7AEB4 = 0;
     }
@@ -4528,37 +4526,37 @@ void fn_1_E7E00(void) {
     }
     v0 = lbl_1_bss_7AE88;
     if (v0 != 0) {
-    fn_1_46B4(__OSCurrHeap, v0, "phys.c", 2647);
+    fn_1_46B4(__OSCurrHeap, (void *)v0, "phys.c", 2647);
     lbl_1_bss_7AE88 = 0;
     lbl_1_bss_7AE8C = 0;
     }
     v1 = lbl_1_bss_7AE90;
     if (v1 != 0) {
-    fn_1_46B4(__OSCurrHeap, v1, "phys.c", 2648);
+    fn_1_46B4(__OSCurrHeap, (void *)v1, "phys.c", 2648);
     lbl_1_bss_7AE90 = 0;
     lbl_1_bss_7AE94 = 0;
     }
     v2 = lbl_1_bss_7AE98;
     if (v2 != 0) {
-    fn_1_46B4(__OSCurrHeap, v2, "phys.c", 2649);
+    fn_1_46B4(__OSCurrHeap, (void *)v2, "phys.c", 2649);
     lbl_1_bss_7AE98 = 0;
     lbl_1_bss_7AE9C = 0;
     }
     v3 = lbl_1_bss_7AEA0;
     if (v3 != 0) {
-    fn_1_46B4(__OSCurrHeap, v3, "phys.c", 2650);
+    fn_1_46B4(__OSCurrHeap, (void *)v3, "phys.c", 2650);
     lbl_1_bss_7AEA0 = 0;
     lbl_1_bss_7AEA4 = 0;
     }
     v4 = lbl_1_bss_7AEA8;
     if (v4 != 0) {
-    fn_1_46B4(__OSCurrHeap, v4, "phys.c", 2651);
+    fn_1_46B4(__OSCurrHeap, (void *)v4, "phys.c", 2651);
     lbl_1_bss_7AEA8 = 0;
     lbl_1_bss_7AEAC = 0;
     }
     v5 = lbl_1_bss_7AEB0;
     if (v5 != 0) {
-    fn_1_46B4(__OSCurrHeap, v5, "phys.c", 2652);
+    fn_1_46B4(__OSCurrHeap, (void *)v5, "phys.c", 2652);
     lbl_1_bss_7AEB0 = 0;
     lbl_1_bss_7AEB4 = 0;
     }

@@ -1,5 +1,5 @@
 #include "rel/main_rel/course_background.h"
-#include "dolphin/os/OSAlloc.h"
+#include "rel/main_rel/heap.h"
 #include "types.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
@@ -2000,14 +2000,11 @@ extern void fn_1_43F4(void);
 extern u32 fn_1_44A4(void);
 extern u32 fn_1_451C(void);
 extern void fn_1_451E4(void);
-extern u32 fn_1_45D0(u32 heap, u32 size, char *file, s32 line);
-extern u32 fn_1_4630(u32 heap, u32 size, const char *file, s32 line);
 extern void fn_1_465D0(char *value, u32 flag);
 extern s32 fn_1_467F4(void);
 extern void fn_1_469BC(void);
 extern void fn_1_46A60(void);
 extern u32 fn_1_46A8C(u32);
-extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
 extern u32 fn_1_46B44(void *, void *);
 extern u32 fn_1_46C60(void);
 extern void fn_1_46EA8(u32);
@@ -6876,7 +6873,7 @@ void fn_1_3522C(void) {
         game_heap_report(__OSCurrHeap);
     }
     created = fn_1_7BA08(32, 32, 64);
-    lbl_1_bss_3C24 = fn_1_45D0(__OSCurrHeap, created, "game.c", VERSION_SELECT(6063, 6076, 6016));
+    lbl_1_bss_3C24 = (u32)fn_1_45D0(__OSCurrHeap, created, "game.c", VERSION_SELECT(6063, 6076, 6016));
     fn_1_7BA48();
     fn_1_435C(lbl_1_bss_25CA4);
     fn_1_3F8C("LightMain", LightMain, (void *)lbl_1_bss_3C24, 3);
@@ -7133,9 +7130,9 @@ void fn_1_36330(void) {
     heap = lbl_1_bss_26C30;
     game_save_heap_free(heap);
     fn_1_A8F78();
-    lbl_1_bss_25B88 = fn_1_45D0(__OSCurrHeap, 0x215C, "game.c", VERSION_SELECT(6545, 6558, 6498));
-    lbl_1_bss_25CA4 = fn_1_45D0(__OSCurrHeap, 0x161C, "game.c", VERSION_SELECT(6546, 6559, 6499));
-    lbl_1_bss_5100 = fn_1_45D0(__OSCurrHeap, 0x80C, "game.c", VERSION_SELECT(6547, 6560, 6500));
+    lbl_1_bss_25B88 = (u32)fn_1_45D0(__OSCurrHeap, 0x215C, "game.c", VERSION_SELECT(6545, 6558, 6498));
+    lbl_1_bss_25CA4 = (u32)fn_1_45D0(__OSCurrHeap, 0x161C, "game.c", VERSION_SELECT(6546, 6559, 6499));
+    lbl_1_bss_5100 = (u32)fn_1_45D0(__OSCurrHeap, 0x80C, "game.c", VERSION_SELECT(6547, 6560, 6500));
     fn_1_3CF0(lbl_1_bss_5100, 20);
     fn_1_3CF0(lbl_1_bss_25B88, 200);
     fn_1_4310(0x2C0);
@@ -7162,7 +7159,7 @@ void fn_1_36330(void) {
     } else {
         lbl_1_bss_26C3C = 0x630000;
     }
-    lbl_1_bss_26C40 = fn_1_4630(__OSCurrHeap, lbl_1_bss_26C3C, "game.c", VERSION_SELECT(6596, 6609, 6549));
+    lbl_1_bss_26C40 = (u32)fn_1_4630(__OSCurrHeap, lbl_1_bss_26C3C, "game.c", VERSION_SELECT(6596, 6609, 6549));
     heap = lbl_1_bss_25CCC =
         fn_80008F88(lbl_1_bss_26C40, lbl_1_bss_26C40 + lbl_1_bss_26C3C);
     game_heap_report(__OSCurrHeap);
@@ -7180,7 +7177,7 @@ void fn_1_36330(void) {
     } else {
         lbl_1_bss_26C44 = 0x601100;
     }
-    lbl_1_bss_26C18 = fn_1_45D0(__OSCurrHeap, lbl_1_bss_26C44, "game.c", VERSION_SELECT(6626, 6639, 6579));
+    lbl_1_bss_26C18 = (u32)fn_1_45D0(__OSCurrHeap, lbl_1_bss_26C44, "game.c", VERSION_SELECT(6626, 6639, 6579));
     heap = lbl_1_bss_262F8 =
         fn_80008F88(lbl_1_bss_26C18, lbl_1_bss_26C18 + lbl_1_bss_26C44);
     game_heap_report(__OSCurrHeap);
@@ -7698,7 +7695,7 @@ void fn_1_37E98(void) {
             camera_set_state_flag(0);
             fn_1_F7308();
             fn_1_6400();
-            fn_1_46B4(__OSCurrHeap, lbl_1_bss_3C24, "game.c", VERSION_SELECT(6148, 6161, 6101));
+            fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_3C24, "game.c", VERSION_SELECT(6148, 6161, 6101));
             lbl_1_bss_3C24 = 0;
             if (lbl_1_bss_25E88 != 0) {
                 fn_1_435C(lbl_1_bss_25B88);
@@ -7719,7 +7716,7 @@ void fn_1_37E98(void) {
             fn_1_982C4();
             OSSetCurrentHeap(saved);
             OSDestroyHeap(lbl_1_bss_262F8);
-            fn_1_46B4(__OSCurrHeap, lbl_1_bss_26C18, "game.c", VERSION_SELECT(5986, 5999, 5939));
+            fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_26C18, "game.c", VERSION_SELECT(5986, 5999, 5939));
             fn_1_58854();
             if (lbl_1_bss_960 != 10 && lbl_1_bss_960 != 12 && !(lbl_1_bss_3C30.unk_0 & 0x400000)) {
                 fn_80008BEC(lbl_1_bss_5480, 0, 0x20700);
@@ -7749,9 +7746,9 @@ void fn_1_37E98(void) {
         fn_1_41A8();
         fn_1_435C(lbl_1_bss_5100);
         fn_1_41A8();
-        fn_1_46B4(__OSCurrHeap, lbl_1_bss_5100, "game.c", VERSION_SELECT(7345, 7358, 7294));
-        fn_1_46B4(__OSCurrHeap, lbl_1_bss_25B88, "game.c", VERSION_SELECT(7346, 7359, 7295));
-        fn_1_46B4(__OSCurrHeap, lbl_1_bss_25CA4, "game.c", VERSION_SELECT(7347, 7360, 7296));
+        fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_5100, "game.c", VERSION_SELECT(7345, 7358, 7294));
+        fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_25B88, "game.c", VERSION_SELECT(7346, 7359, 7295));
+        fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_25CA4, "game.c", VERSION_SELECT(7347, 7360, 7296));
         if (lbl_1_bss_3C30.unk_0 & 0x800000) {
             fn_1_F2DDC();
             lbl_1_bss_3C30.unk_0 &= ~0x800000;
@@ -7768,12 +7765,12 @@ void fn_1_37E98(void) {
         fn_1_4DE04();
         fn_1_A7024(lbl_1_bss_26C48, lbl_1_bss_26C4C, lbl_1_bss_26C50, lbl_1_bss_26C54);
         if (lbl_1_bss_3C1C != 0) {
-            fn_1_46B4(__OSCurrHeap, (u32)lbl_1_bss_3C1C, "game.c", VERSION_SELECT(7380, 7393, 7329));
+            fn_1_46B4(__OSCurrHeap, lbl_1_bss_3C1C, "game.c", VERSION_SELECT(7380, 7393, 7329));
             lbl_1_bss_3C1C = 0;
         }
         fn_1_410A0();
         OSDestroyHeap(lbl_1_bss_25CCC);
-        fn_1_46B4(__OSCurrHeap, lbl_1_bss_26C40, "game.c", VERSION_SELECT(7392, 7405, 7341));
+        fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_26C40, "game.c", VERSION_SELECT(7392, 7405, 7341));
         fn_1_D17E8();
         if (lbl_1_bss_3C10 == 0) {
             fn_1_2DE00(0);

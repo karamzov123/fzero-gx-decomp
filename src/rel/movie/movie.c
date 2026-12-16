@@ -1,5 +1,5 @@
 #include "types.h"
-#include "dolphin/os/OSAlloc.h"
+#include "rel/main_rel/heap.h"
 #include "version.h"
 #include "font.h"
 #include "dolphin/gx.h"
@@ -168,9 +168,6 @@ extern FontDrawPacket lbl_1_rodata_26F8;
 extern void fn_1_12B4(void);
 extern void fn_1_12FC(void);
 extern void fn_1_1300(void);
-extern void *fn_1_45D0(u32, u32, const char *, s32);
-extern void *fn_1_4630(u32, u32, const char *, s32);
-extern void fn_1_46B4(u32, void *, const char *, s32);
 extern void fn_1_3CF0(u32, u32);
 extern u32 fn_1_3CC4(u32);
 extern u32 fn_1_407C(u32);

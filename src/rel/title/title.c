@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/heap.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/pad.h"
 #include "font.h"
@@ -87,7 +88,6 @@ extern void (*lbl_1_bss_71688)(void);
 extern void (*lbl_1_bss_7168C)(void);
 extern const FontDrawPacket lbl_1_rodata_26F8;
 extern u32 lbl_801A63C0;
-extern void *__OSCurrHeap;
 extern u32 lbl_801A66A0;
 extern s32 lbl_801A66B4;
 extern u8 lbl_801A66B8;
@@ -144,8 +144,6 @@ extern u32 fn_1_407C(u32);
 extern void fn_1_41A8(void);
 extern void fn_1_426C(s32);
 extern u32 fn_1_435C(void *);
-extern void *fn_1_45D0(void *, u32, const char *, s32);
-extern void fn_1_46B4(void *, void *, const char *, s32);
 extern void fn_1_4A00(s32, u8, void *);
 extern s32 fn_1_4C10(void);
 extern s32 fn_1_4CAC(void);

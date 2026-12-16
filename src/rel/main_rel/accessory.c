@@ -1,7 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
 #include "types.h"
-#include "dolphin/os/OSAlloc.h"
+#include "rel/main_rel/heap.h"
 #include "rel/main_rel/part_display.h"
 #include "version.h"
 #include "game/pad.h"
@@ -2032,9 +2032,6 @@ typedef struct {
 } DisplayData;
 
 extern void OSPanic(const char *, int, const char *, ...);
-extern void *fn_1_45D0(void *manager, int type, void *data, int code);
-extern void *fn_1_4630(u32, u32, const char *, s32);
-extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
 extern void fn_1_49738(void (*)(void));
 extern s32 fn_1_54E34(void *, f32);
 extern void fn_1_556B8(void *);
@@ -2808,22 +2805,22 @@ void fn_1_10846C(Obj10846C *obj) {
     obj->groupCount = 0;
     obj->unk_1C = 0;
     if (obj->groups != NULL) {
-        fn_1_46B4((u32)__OSCurrHeap, (u32)obj->groups, "accessory.c", 988);
+        fn_1_46B4(__OSCurrHeap, obj->groups, "accessory.c", 988);
         obj->groups = NULL;
     }
     if (obj->unk_28 != NULL) {
-        fn_1_46B4((u32)__OSCurrHeap, (u32)obj->unk_28, "accessory.c", 989);
+        fn_1_46B4(__OSCurrHeap, obj->unk_28, "accessory.c", 989);
         obj->unk_28 = NULL;
     }
     if (obj->positions != NULL) {
-        fn_1_46B4((u32)__OSCurrHeap, (u32)obj->positions, "accessory.c", 991);
+        fn_1_46B4(__OSCurrHeap, obj->positions, "accessory.c", 991);
         obj->positions = NULL;
     }
 
     count = fn_80077B64((void *)model);
     verts = fn_80077B14(model);
-    obj->groups = (Group10846C *)((u32)fn_1_4630((u32)__OSCurrHeap, (u32)(*count * sizeof(Group10846C)), "accessory.c", (s32)998));
-    obj->positions = (Vec3 *)((u32)fn_1_4630((u32)__OSCurrHeap, (u32)(*count * sizeof(Vec3)), "accessory.c", (s32)999));
+    obj->groups = (Group10846C *)((u32)fn_1_4630(__OSCurrHeap, (u32)(*count * sizeof(Group10846C)), "accessory.c", (s32)998));
+    obj->positions = (Vec3 *)((u32)fn_1_4630(__OSCurrHeap, (u32)(*count * sizeof(Vec3)), "accessory.c", (s32)999));
     for (i = 0; i < *count; i++) {
         obj->positions[i] = verts->pos;
         verts++;
@@ -2924,22 +2921,22 @@ void fn_1_108920(u32 accessory) {
     }
     positions = *(u32 *)(accessory + 100);
     if (positions != 0) {
-        fn_1_46B4(__OSCurrHeap, positions, (void *)"accessory.c", 1154);
+        fn_1_46B4(__OSCurrHeap, (void *)positions, (void *)"accessory.c", 1154);
         *(u32 *)((u8 *)accessory + 100) = 0;
     }
     entries = *(u32 *)(accessory + 36);
     if (entries != 0) {
-        fn_1_46B4(__OSCurrHeap, entries, (void *)"accessory.c", 1157);
+        fn_1_46B4(__OSCurrHeap, (void *)entries, (void *)"accessory.c", 1157);
         *(u32 *)((u8 *)accessory + 36) = 0;
     }
     indices = *(u32 *)(accessory + 40);
     if (indices != 0) {
-        fn_1_46B4(__OSCurrHeap, indices, (void *)"accessory.c", 1158);
+        fn_1_46B4(__OSCurrHeap, (void *)indices, (void *)"accessory.c", 1158);
         *(u32 *)((u8 *)accessory + 40) = 0;
     }
     extra_data = *(u32 *)(accessory + 44);
     if (extra_data != 0) {
-        fn_1_46B4(__OSCurrHeap, extra_data, (void *)"accessory.c", 1159);
+        fn_1_46B4(__OSCurrHeap, (void *)extra_data, (void *)"accessory.c", 1159);
         *(u32 *)((u8 *)accessory + 44) = 0;
     }
     fn_80008BEC((void *)accessory, 0, 104);
@@ -6397,7 +6394,7 @@ void fn_1_112F40(fn_1_10D2F0_Obj *obj) {
 
     n = obj->unk_18 / 2;
     obj->unk_1C = (((n - 1)) << 1) + n;
-    obj->unk_28 = (void *)((u32)fn_1_4630((u32)__OSCurrHeap, (u32)(obj->unk_1C * sizeof(fn_1_10D2F0_Link)), "accessory.c", (s32)0x1330));
+    obj->unk_28 = (void *)((u32)fn_1_4630(__OSCurrHeap, (u32)(obj->unk_1C * sizeof(fn_1_10D2F0_Link)), "accessory.c", (s32)0x1330));
 
     count = 0;
     for (i = 0, a = obj->unk_24; i < obj->unk_18 - 1; i++, a++) {
@@ -6908,8 +6905,8 @@ void fn_1_113C58(AccessoryObjectLocal *arg0) {
             LIMIT(0x18,0x2BC,0x1F4,0x68,0x68);
         }
     }
-    if (sorted) fn_1_46B4(__OSCurrHeap, (u32)sorted, "accessory.c", 0x14F8);
-    if (weights) fn_1_46B4(__OSCurrHeap, (u32)weights, "accessory.c", 0x14F9);
+    if (sorted) fn_1_46B4(__OSCurrHeap, sorted, "accessory.c", 0x14F8);
+    if (weights) fn_1_46B4(__OSCurrHeap, weights, "accessory.c", 0x14F9);
     finalPoint = obj->unk_24;
     {
     f64 damping = D(0x190);
@@ -9421,7 +9418,7 @@ void fn_1_11B4E4(Obj11B4E4 *obj) {
     }
 
     obj->unk_1C = 0x60;
-    obj->unk_28 = fn_1_4630((u32)__OSCurrHeap, obj->unk_1C * sizeof(Link11B4E4), "accessory.c", 0x1E57);
+    obj->unk_28 = fn_1_4630(__OSCurrHeap, obj->unk_1C * sizeof(Link11B4E4), "accessory.c", 0x1E57);
 
     idx = 0;
     ring_2 = obj->unk_24;
@@ -10216,7 +10213,7 @@ void fn_1_11D1FC(Obj_11D1FC *obj) {
     }
 
     obj->nodeCount = 14;
-    obj->nodes = fn_1_4630((u32)__OSCurrHeap, obj->nodeCount * sizeof(Node_11D1FC), "accessory.c", 8538);
+    obj->nodes = fn_1_4630(__OSCurrHeap, obj->nodeCount * sizeof(Node_11D1FC), "accessory.c", 8538);
     nodes = obj->nodes;
     nodes[0].flags = 1;
     nodes[1].flags = 1;
@@ -10325,7 +10322,7 @@ void fn_1_11D1FC(Obj_11D1FC *obj) {
     }
 
     obj->linkCount = 16;
-    obj->links = fn_1_4630((u32)__OSCurrHeap, obj->linkCount * sizeof(Link_11D1FC), "accessory.c", 8641);
+    obj->links = fn_1_4630(__OSCurrHeap, obj->linkCount * sizeof(Link_11D1FC), "accessory.c", 8641);
     nodes = obj->nodes;
     obj->links[0].a = &nodes[0];
     obj->links[0].b = &nodes[2];
@@ -13517,11 +13514,11 @@ void fn_1_128884(void *arg0, void *arg1, int type) {
         break;
     }
     default:
-        object = fn_1_45D0((void *)__OSCurrHeap, type, "accessory.c", 0x308d);
+        object = fn_1_45D0(__OSCurrHeap, type, "accessory.c", 0x308d);
         fn_80008BA8(object, arg0, type);
         fn_80008BA8(arg0, arg1, type);
         fn_80008BA8(arg1, object, type);
-        fn_1_46B4((u32)__OSCurrHeap, (u32)object, (void *)"accessory.c", 0x3091);
+        fn_1_46B4(__OSCurrHeap, object, (void *)"accessory.c", 0x3091);
         break;
     }
 }

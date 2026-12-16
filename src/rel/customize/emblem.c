@@ -1,5 +1,5 @@
 #include "types.h"
-#include "dolphin/os/OSAlloc.h"
+#include "rel/main_rel/heap.h"
 #include "version.h"
 #include "game/pad.h"
 #include "ppc_intrinsics.h"
@@ -25,8 +25,6 @@ extern GamePad lbl_1_bss_9F8[4];
 extern const FontDrawPacket lbl_1_rodata_26F8;
 extern u32 *lbl_1_bss_6EAD0[];
 
-extern void *fn_1_45D0(u32, s32, const char *, int);
-extern void fn_1_46B4(u32, void *, const char *, int);
 extern u32 fn_1_3F8C(const char *, void (*)(void), u32, s32);
 extern u32 fn_1_435C(u32);
 extern void fn_1_426C(u32);

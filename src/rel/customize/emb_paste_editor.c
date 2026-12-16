@@ -1,5 +1,5 @@
 #include "types.h"
-#include "dolphin/os/OSAlloc.h"
+#include "rel/main_rel/heap.h"
 #include "game/main_rel/parts.h"
 #include "rel/main_rel/part_display.h"
 #include "ppc_intrinsics.h"
@@ -280,7 +280,6 @@ extern u32 fn_1_45B2C(LoadResult *);
 extern void fn_1_458A0(LoadResult *, void *, u32, u32);
 extern void fn_1_45850(LoadResult *);
 extern s32 fn_1_F7BE4(s16);
-extern void fn_1_46B4(u32, void *, char *, s32);
 extern void fn_1_14DC68(void *, s16);
 extern void fn_1_7F3AC(Car *);
 extern void fn_1_80F1C(s32, void *);
@@ -1387,7 +1386,6 @@ extern u8 fn_1_B7C00(void);
 extern int fn_1_B7E98(s32);
 extern void fn_1_B9CCC(s32, u32);
 extern int fn_1_B7CD4(void);
-extern void *fn_1_45D0(u32, u32, char *, u32);
 extern void fn_1_B9C0C(void);
 extern void fn_1_FE004(void);
 

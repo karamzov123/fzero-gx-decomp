@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/heap.h"
 #include "dolphin/gx/GXStruct.h"
 #include "ppc_intrinsics.h"
 #include "game/pad.h"
@@ -34,9 +35,7 @@ typedef struct CarTest {
     s8 lod_level[5];
 } CarTest;
 
-extern void *__OSCurrHeap;
 
-extern void *fn_1_4630(void *heap, u32 size, const char *file, u32 line);
 extern void *fn_800793D4(void *dst, int value, u32 size);
 extern void *memset(void *dst, int value, u32 size);
 extern s8 fn_1_816E8(Car *car, s8 lod);
@@ -96,7 +95,6 @@ extern u32 fn_80077BD4(CarModelInfo *);
 
 extern void fn_1_7F954(void *, s32);
 extern void fn_1_49614(void);
-extern void fn_1_46B4(void *heap, void *ptr, const char *file, s32 line);
 void fn_1_7ECB8(void *arg0, u32 arg1, u32 arg2, f32 arg3);
 
 /* degrees to the 0x10000-per-turn angle unit; folds to an int constant (315 gives 0xE000) */

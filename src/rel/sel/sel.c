@@ -1,5 +1,5 @@
 #include "types.h"
-#include "dolphin/os/OSAlloc.h"
+#include "rel/main_rel/heap.h"
 #include "rel/main_rel/part_display.h"
 #include "version.h"
 #include "game/pad.h"
@@ -151,9 +151,6 @@ extern void *fn_1_45B2C(SelArcInfo *);
 extern void fn_1_45850(SelArcInfo *);
 extern void fn_80008BEC(void *, int, u32);
 extern void fn_1_A0680(void);
-extern void *fn_1_4630(u32, u32, const char *, s32);
-extern u32 fn_1_45D0(u32, u32, const char *, u32);
-extern void fn_1_46B4(u32, void *, const char *, int);
 extern u32 fn_1_7BA08(u16, u16, u16);
 extern void fn_1_7BA48(void *);
 extern void fn_1_5124(u32, u32);
@@ -1758,9 +1755,9 @@ void _prolog(void) {
     }
     lbl_10_bss_0 = (void *)fn_1_45D0(__OSCurrHeap, fn_1_7BA08(32, 32, 64), lbl_10_data_57C, 0x2AC);
     fn_1_7BA48(lbl_10_bss_0);
-    lbl_10_bss_49384 = fn_1_45D0(__OSCurrHeap, 0x173C, lbl_10_data_57C, 0x2AD);
+    lbl_10_bss_49384 = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, lbl_10_data_57C, 0x2AD);
     fn_1_3CF0((struct fn_1_3CF0_Mgr *)lbl_10_bss_49384, 0x80);
-    lbl_10_bss_49388 = fn_1_45D0(__OSCurrHeap, 0x173C, lbl_10_data_57C, 0x2AE);
+    lbl_10_bss_49388 = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, lbl_10_data_57C, 0x2AE);
     fn_1_3CF0((struct fn_1_3CF0_Mgr *)lbl_10_bss_49388, 0x80);
     fn_1_5124(lbl_10_bss_49384, lbl_10_bss_49388);
     fn_1_411A4(1);

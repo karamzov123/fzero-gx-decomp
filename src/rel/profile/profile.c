@@ -1,7 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file. */
 #include "rel/profile/profile_modes.h"
-#include "dolphin/os/OSAlloc.h"
 #include "types.h"
 #include "version.h"
 #include "font.h"

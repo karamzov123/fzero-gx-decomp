@@ -1,5 +1,5 @@
 #include "types.h"
-#include "dolphin/os/OSAlloc.h"
+#include "rel/main_rel/heap.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/customize/emblem_editor.h"
@@ -29,8 +29,6 @@ typedef struct StickInput {
     u8 pad[0x18];
 } StickInput;
 
-extern void *fn_1_45D0(u32, s32, const char *, int);
-extern void fn_1_46B4(u32, void *, const char *, int);
 extern void fn_80008BEC(void *, int, u32);
 extern u32 lbl_801A66A0;
 extern GamePad lbl_1_bss_9F8[4];

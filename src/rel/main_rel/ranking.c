@@ -1,5 +1,5 @@
 #include "types.h"
-#include "dolphin/os/OSAlloc.h"
+#include "rel/main_rel/heap.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -7,8 +7,6 @@
 #include "rel/main_rel/rank_entries.h"
 #include "rel/main_rel/credit_line.h"
 
-extern void fn_1_46B4(u32, Obj_1_bss_8EF20_At0 *, char *, u32);
-extern Obj_1_bss_8EF20_At0 *fn_1_4630(u32, u32, char *, u32);
 extern void fn_1_451C(void);
 extern void fn_1_A1340(void);
 extern s16 lbl_1_bss_962;
@@ -25,8 +23,6 @@ extern void fn_8006B870(void);
 
 extern void fn_1_1568C4(void *entry);
 
-extern void fn_1_46B4(u32, Obj_1_bss_8EF20_At0 *, char *, u32);
-extern Obj_1_bss_8EF20_At0 *fn_1_4630(u32, u32, char *, u32);
 extern void fn_1_1569E8(void *entry);
 extern void fn_1_12EF80(s16 value, s16 *out_0, s16 *out_1);
 extern s32 fn_1_156218(u32 arg, void *out0, void *out1, void *out2);

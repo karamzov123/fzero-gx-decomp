@@ -1,5 +1,5 @@
 #include "types.h"
-#include "dolphin/os/OSAlloc.h"
+#include "rel/main_rel/heap.h"
 #include "version.h"
 #include "dolphin/gx.h"
 #include "dolphin/GXVert.h"
@@ -22,7 +22,6 @@ extern s32 lbl_3_bss_A1798;
 extern s32 lbl_3_bss_A179C;
 
 extern s32 fn_1_4C10(void);
-extern void fn_1_46B4(u32, void *, const char *, int);
 extern void fn_1_4FD64(void);
 extern u8 fn_1_B7C00(void);
 extern s32 fn_1_B7C5C(void);

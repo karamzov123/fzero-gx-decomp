@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and dot products of the math library's inline-asm kernels. */
 #include "types.h"
+#include "rel/main_rel/heap.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -2643,9 +2644,6 @@ extern s32 fn_1_3F164(void);
 extern s32 fn_1_3FC58(void);
 extern u32 fn_1_3FC8C(void);
 extern void fn_1_41F58(Fn1967A8Resource_635BC *arg0, s32 arg1, void (*arg2)(void), void *arg3);
-extern void *fn_1_45D0(void *, u32, const char *, u32);
-extern void *fn_1_4630(u32, u32, const char *, u32);
-extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
 extern void fn_1_4730(u32 value, u32 count, u32 size, const char *file, int line);
 extern void *fn_1_5448C(void *);
 extern void fn_1_5489C(void *, void *);
@@ -2781,7 +2779,6 @@ extern void lbl_8006E1C0(void *, void *);
 extern void *lbl_8006E1F0(void *, f32, f32, f32);
 extern u32 lbl_801A63C0;
 extern void *lbl_801A63D0;
-extern void *__OSCurrHeap;
 extern u32 lbl_801A66A0;
 extern struct fn_1_638E8_lbl_801A66CC lbl_801A66CC;
 extern void *lbl_801A6D00;
@@ -3159,8 +3156,8 @@ void fn_1_584D4(void) {
     s32 count;
     AvlineEntry *entry;
 
-    lbl_1_bss_6C848 = fn_1_4630((u32)__OSCurrHeap, sizeof(AvlineEntry) * 0xbe, "effect.c", 0xc1);
-    lbl_1_bss_6C84C = fn_1_4630((u32)__OSCurrHeap, sizeof(AvlineEntry) * 0xc8, "effect.c", 0xc2);
+    lbl_1_bss_6C848 = fn_1_4630(__OSCurrHeap, sizeof(AvlineEntry) * 0xbe, "effect.c", 0xc1);
+    lbl_1_bss_6C84C = fn_1_4630(__OSCurrHeap, sizeof(AvlineEntry) * 0xc8, "effect.c", 0xc2);
     entry = (AvlineEntry *)lbl_1_bss_6C848;
     lbl_1_bss_6C850 = 0;
     id = 0;
@@ -3264,9 +3261,9 @@ void fn_1_58854(void) {
         obj = (AvlineObj *)((u8 *)obj + 0xe8);
     }
 
-    fn_1_46B4((u32)__OSCurrHeap, (u32)lbl_1_bss_6C848,
+    fn_1_46B4(__OSCurrHeap, lbl_1_bss_6C848,
               "effect.c", 0x156);
-    fn_1_46B4((u32)__OSCurrHeap, (u32)lbl_1_bss_6C84C,
+    fn_1_46B4(__OSCurrHeap, lbl_1_bss_6C84C,
               "effect.c", 0x157);
 
     lbl_1_bss_6C848 = 0;
@@ -6155,7 +6152,7 @@ void fn_1_5FFB0(struct fn_1_5FFB0_p *p) {
 
 void fn_1_60170(fn_1_60170_FZeroObject *object) {
     if (object->field38 != 0) {
-        fn_1_46B4((u32)__OSCurrHeap, (u32)(object->field38), "effect.c", 0x1261);
+        fn_1_46B4(__OSCurrHeap, (object->field38), "effect.c", 0x1261);
     }
 }
 /* fzgx:end fn_1_60170 */
@@ -6757,7 +6754,7 @@ void fn_1_61640(struct Fn1_61640Object *object) {
 
 void fn_1_61760(struct Fn1_61760Object *object) {
     if (object->effect_resource != 0) {
-        fn_1_46B4((u32)__OSCurrHeap, (u32)(object->effect_resource), "effect.c", 0x16c1);
+        fn_1_46B4(__OSCurrHeap, (object->effect_resource), "effect.c", 0x16c1);
     }
 }
 /* fzgx:end fn_1_61760 */
@@ -6951,7 +6948,7 @@ int fn_1_61E60(Fn1_61E60Object *object) {
     if (node != 0) {
         fn_1_4730( (u32)(__OSCurrHeap), (u32)(node->unk_20), 1, "effect.c", 0x17D5);
         node->unk_20 = 0;
-        fn_1_46B4((u32)__OSCurrHeap, (u32)(object->unk_38), "effect.c", 0x17D8);
+        fn_1_46B4(__OSCurrHeap, (object->unk_38), "effect.c", 0x17D8);
         object->unk_38 = 0;
     }
 

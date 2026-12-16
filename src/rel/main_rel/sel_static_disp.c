@@ -1,5 +1,5 @@
 #include "rel/main_rel/course_background.h"
-#include "dolphin/os/OSAlloc.h"
+#include "rel/main_rel/heap.h"
 #include "rel/main_rel/machine_display.h"
 #include "rel/main_rel/car_name.h"
 #include "types.h"
@@ -3927,8 +3927,6 @@ void fn_1_1392E0(Fn1392E0Arg0 *arg0, Fn1392E0Arg1 *arg1) {
 }
 
 #if VERSION == VERSION_JPN
-extern void *fn_1_4630(u32 heap, u32 size, const char *file, s32 line);
-extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
 #endif
 
 void fn_1_139440(f32 value, s32 x, s32 y, s32 w, s32 h, s16 machine, s16 index) {
@@ -4049,9 +4047,9 @@ void fn_1_139440(f32 value, s32 x, s32 y, s32 w, s32 h, s16 machine, s16 index) 
     fn_800720B0(0);
     fn_80072864(2);
 #if VERSION == VERSION_JPN
-    fn_1_46B4(__OSCurrHeap, (u32)xs, (const char *)lbl_1_data_419E0, 3201);
-    fn_1_46B4(__OSCurrHeap, (u32)ys, (const char *)lbl_1_data_419E0, 3202);
-    fn_1_46B4(__OSCurrHeap, (u32)colors, (const char *)lbl_1_data_419E0, 3203);
+    fn_1_46B4(__OSCurrHeap, xs, (const char *)lbl_1_data_419E0, 3201);
+    fn_1_46B4(__OSCurrHeap, ys, (const char *)lbl_1_data_419E0, 3202);
+    fn_1_46B4(__OSCurrHeap, colors, (const char *)lbl_1_data_419E0, 3203);
 #endif
 }
 
@@ -6286,8 +6284,6 @@ void fn_1_13EF64(s16 x, s16 y, s16 z, StatRecord *rec, s32 image, GXColor *color
 }
 
 extern char *strcpy(char *dst, const char *src);
-extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
-extern s32 fn_1_45D0();
 extern void fn_1_FC414(void *arg0, void *arg1);
 extern void fn_1_7F3AC(void* object);
 
@@ -6381,7 +6377,7 @@ void fn_1_13F8C4(s32 arg_sp0) {
         temp_r27 = (var_r26 * 4) & 0x3FC;
         temp_r4 = *(void **)((u8 *)lbl_1_bss_8E3E4 + temp_r27);
         if (temp_r4 != NULL) {
-            fn_1_46B4(__OSCurrHeap, (u32)(temp_r4), (const char *)(&lbl_1_data_419E0), VERSION_SELECT(5387, 5430, 5361));
+            fn_1_46B4(__OSCurrHeap, (temp_r4), (const char *)(&lbl_1_data_419E0), VERSION_SELECT(5387, 5430, 5361));
         }
         *(void **)((u8 *)lbl_1_bss_8E3E4 + temp_r27) = NULL;
         var_r26 += 1;
@@ -6406,7 +6402,7 @@ u32 fn_1_13F974(u32 slot_arg) {
     u32* resource_slots = (u32*)lbl_1_bss_8E404;
 
     resource_slots[slot] =
-        fn_1_45D0(__OSCurrHeap, 0x440, lbl_1_data_419E0, VERSION_SELECT(5416, 5459, 5390));
+        (u32)fn_1_45D0(__OSCurrHeap, 0x440, lbl_1_data_419E0, VERSION_SELECT(5416, 5459, 5390));
     return (u32)fn_80008BEC((void *)resource_slots[slot], 0, 0x440);
 }
 
@@ -6429,7 +6425,7 @@ void fn_1_13F9F0(void) {
             if (((FnObject *)((u32 *)lbl_1_bss_8E404)[slot])->unk_3A4 != 0) {
                 fn_1_7F3AC((void *)((u32 *)lbl_1_bss_8E404)[slot]);
             }
-            fn_1_46B4(__OSCurrHeap, (((u32 *)lbl_1_bss_8E404)[slot]), (const char *)(lbl_1_data_419E0), VERSION_SELECT(5438, 5481, 5412));
+            fn_1_46B4(__OSCurrHeap, (void *)((((u32 *)lbl_1_bss_8E404)[slot])), (const char *)(lbl_1_data_419E0), VERSION_SELECT(5438, 5481, 5412));
         }
         ((u32 *)lbl_1_bss_8E404)[slot] = 0;
     }

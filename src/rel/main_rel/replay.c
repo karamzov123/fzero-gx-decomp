@@ -1,5 +1,5 @@
 #include "version.h"
-#include "dolphin/os/OSAlloc.h"
+#include "rel/main_rel/heap.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -37,7 +37,6 @@ typedef struct Object {
     u16 halfa0;
 } Object;
 
-extern Object *fn_1_4630(u32 arg0, u32 arg1, char *arg2, u32 arg3);
 
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
@@ -289,7 +288,6 @@ u8 fn_1_F2D30(void *value_v, void *cursor_v, u8 index_u8) {
 
 extern u32 OSGetTick(void);
 
-extern void fn_1_46B4(u32, u32, u8 *, s32);
 
 typedef struct lbl_1_bss_7EFD8_t {
     u8 pad_0[0x40];
@@ -303,8 +301,7 @@ void fn_1_F2DDC(void) {
     
 
     if ((lbl_1_bss_7EFD4 & 1) != 0) {
-        fn_1_46B4(__OSCurrHeap, ((lbl_1_bss_7EFD8_t *)&lbl_1_bss_7EFD8)->fzgx_u32_48,
-                   (u8 *)"replay.c", VERSION_SELECT(0x19d, 0x19d, 0x19e));
+        fn_1_46B4(__OSCurrHeap, (void *)(((lbl_1_bss_7EFD8_t *)&lbl_1_bss_7EFD8)->fzgx_u32_48), "replay.c", VERSION_SELECT(0x19d, 0x19d, 0x19e));
         ((lbl_1_bss_7EFD8_t *)&lbl_1_bss_7EFD8)->fzgx_u32_48 = 0;
         lbl_1_bss_7F01C = 0;
         lbl_1_bss_7EFD4 = 0;

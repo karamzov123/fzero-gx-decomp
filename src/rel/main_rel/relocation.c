@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/heap.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/relocation.h"
 
@@ -18,10 +19,8 @@ char lbl_1_data_34194[31] __attribute__((aligned(4))) = "RelDest: illeagal purge
 
 extern u32 lbl_1_bss_6F5C0;
 extern u8 lbl_1_bss_6F5C4[44];
-extern u8 *__OSCurrHeap;
 extern void OSUnlink(void *);
 extern void OSPanic(void *, ...);
-extern void fn_1_46B4(void *, void *, void *, int);
 
 #include "types.h"
 
@@ -47,9 +46,9 @@ void fn_1_A5C98(Fn1A5C98Object *self) {
         lbl_1_bss_6F5C0--;
 
         if (self->unk4 != 0) {
-            fn_1_46B4(__OSCurrHeap, self->unk4, (*(u8 (*)[84])&lbl_1_data_34140), 0x7b);
+            fn_1_46B4(__OSCurrHeap, self->unk4, (const char *)((*(u8 (*)[84])&lbl_1_data_34140)), 0x7b);
         }
-        fn_1_46B4(__OSCurrHeap, self->unk0, (*(u8 (*)[84])&lbl_1_data_34140), 0x7c);
+        fn_1_46B4(__OSCurrHeap, self->unk0, (const char *)((*(u8 (*)[84])&lbl_1_data_34140)), 0x7c);
 
         self->unk0 = 0;
         self->unk4 = 0;

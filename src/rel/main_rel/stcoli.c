@@ -1,5 +1,5 @@
 #include "types.h"
-#include "dolphin/os/OSAlloc.h"
+#include "rel/main_rel/heap.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "psvec_set_xyz.h"
@@ -304,9 +304,7 @@ extern void fn_1_12860(void *, void *);
 extern int fn_1_45730(void *, void *);
 extern int fn_1_45850(void *);
 extern int fn_1_458A0(void *, void *, u32, u32);
-extern void *fn_1_45D0(u32 heap, u32 size, char *file, s32 line);
 extern void fn_1_465D0(char *, int);
-extern void fn_1_46B4(u32 heap, void *ptr, const char *file, int line);
 extern void fn_1_9D420(void *, s32);
 extern void fn_1_9D77C(void *, s32);
 extern u8 lbl_1_bss_3BC0[32];

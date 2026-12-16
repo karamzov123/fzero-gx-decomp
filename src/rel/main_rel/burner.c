@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "version.h"
+#include "rel/main_rel/heap.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -13,8 +14,6 @@
 #include "mathutil_mtxA_set_translate.h"
 
 extern u8 lbl_1_rodata_EB4[124];
-extern void *__OSCurrHeap;
-extern void fn_1_46B4(void *, void *, char *, u32);
 extern void fn_800794F0(void *dst, void *src, s32 size);
 extern void fn_1_9AF80(u32 arg0, u32 arg1, u32 arg2);
 extern u32 lbl_1_rodata_4210;
@@ -36,7 +35,6 @@ extern void *fn_1_12F118(void);
 extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, void *arg3);
 
 extern Obj_1_data_2A7E0_At3C * lbl_801A66CC;
-extern void *fn_1_4630(void *heap, u32 size, char *file, u32 line);
 extern void *memset(void *dest, int value, u32 size);
 extern u32 fn_1_584AC(void);
 extern void lbl_8006D7DC(void *);
@@ -764,7 +762,6 @@ extern void * fn_1_548AC(u32 amount);
 void fn_1_98F28();
 extern void fn_1_5489C(void **arg0, void **arg1);
 extern u8 lbl_1_rodata_EB4[124];
-extern void *__OSCurrHeap;
 extern void fn_1_9AF80(u32 arg0, u32 arg1, u32 arg2);
 extern u32 lbl_1_rodata_4210;
 extern void fn_80007AB4(u32 *arg0);
@@ -784,7 +781,6 @@ extern void fn_1_55A84(void (*callback)(void), void *arg0, s32 arg1, s32 arg2);
 extern void * fn_1_12F118(void);
 extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, void *arg3);
 extern Obj_1_data_2A7E0_At3C * lbl_801A66CC;
-extern void *fn_1_4630(void *heap, u32 size, char *file, u32 line);
 extern void lbl_8006D7DC(void *);
 extern void lbl_8006DFC4(void *);
 extern void fn_1_862D4(u32 arg0, void *arg1);

@@ -1,5 +1,5 @@
 #include "types.h"
-#include "dolphin/os/OSAlloc.h"
+#include "rel/main_rel/heap.h"
 #include "game/flag_bit.h"
 #include "game/pad.h"
 #include "version.h"
@@ -71,10 +71,8 @@ extern char *strcat(char *, const char *);
 extern size_t strlen(const char *);
 extern int sprintf(char *, const char *, ...);
 extern void *memset(void *, int, u32);
-extern void *fn_1_45D0(u32, u32, const char *, u32);
 extern void fn_1_435C(u32);
 extern void fn_1_A2D84(u32);
-extern void fn_1_46B4(u32, u32, const char *, int);
 extern u32 fn_1_4060(void);
 extern u32 fn_1_49410(void);
 extern void fn_1_494DC(s16);
@@ -277,7 +275,7 @@ u32 n2;
 s32 e;
 p = arg0;
 if (lbl_8_bss_554 != 0) {
-fn_1_46B4(__OSCurrHeap, (u32)p, "name_entry.c", VERSION_SELECT(251, 351, 251));
+fn_1_46B4(__OSCurrHeap, p, "name_entry.c", VERSION_SELECT(251, 351, 251));
 fn_1_4060();
 return;
 }
@@ -382,7 +380,7 @@ fn_1_4955C(1.6666666f, 1.6666666f);
 break;
 case 4:
 if (p->unk_1 == 0) {
-fn_1_46B4(__OSCurrHeap, (u32)p, "name_entry.c", VERSION_SELECT(361, 461, 361));
+fn_1_46B4(__OSCurrHeap, p, "name_entry.c", VERSION_SELECT(361, 461, 361));
 fn_1_4060();
 return;
 }
@@ -456,7 +454,7 @@ void fn_8_DD64(NameEntryLine *line) {
     fn_800793D4(lbl_801A63D0, 0, 1024);
     text = lbl_801A63D0;
     if (lbl_8_bss_554 != 0) {
-        fn_1_46B4(__OSCurrHeap, (u32)line, "name_entry.c", VERSION_SELECT(465, 566, 465));
+        fn_1_46B4(__OSCurrHeap, line, "name_entry.c", VERSION_SELECT(465, 566, 465));
         fn_1_4060();
         return;
     }
@@ -1149,7 +1147,6 @@ static void name_entry_set_default_name(void) {
         lbl_8_bss_550->unk_E = i;
     }
 }
-extern void *fn_1_45D0(u32, u32, const char *, u32);
 extern void fn_1_435C(u32);
 extern void fn_1_47F74(s32);
 extern void fn_1_411A4(u32);
@@ -1327,7 +1324,7 @@ void fn_8_FF9C(void) {
 
     fn_1_435C(lbl_8_bss_550->unk_8);
     fn_1_426C(lbl_8_bss_550->unk_1C);
-    fn_1_46B4(__OSCurrHeap, (u32)lbl_8_bss_550, "name_entry.c", VERSION_SELECT(0x562, 0x5CA, 0x560));
+    fn_1_46B4(__OSCurrHeap, lbl_8_bss_550, "name_entry.c", VERSION_SELECT(0x562, 0x5CA, 0x560));
     lbl_8_bss_550 = 0;
 }
 /* fzgx:end fn_8_FF9C */

@@ -1,7 +1,6 @@
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/alloc.h"
-#include "rel/main_rel/heap.h"
 #define LiveCamera _cam_LiveCamera
 #define live_camera _cam_live_camera
 #include "rel/main_rel/camera.h"
@@ -107,6 +106,9 @@ s32 fn_1_451C(void) {
     return lbl_1_bss_DC0;
 }
 
+/* The callers' prototypes (rel/main_rel/heap.h) give the size as u32, the type OSAllocFromHeap takes, and their
+   argument code needs it; this file does not include that header and defines it signed, which its `size == 0`
+   test needs (cmpwi, not cmplwi). */
 void *fn_1_45D0(int heap, s32 size, const char *file, int line) {
     void *allocation;
 

@@ -1,5 +1,5 @@
 #include "types.h"
-#include "dolphin/os/OSAlloc.h"
+#include "rel/main_rel/heap.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -15,11 +15,9 @@ extern u8 lbl_1_data_19FC4[0x2F0];
 
 extern void OSPanic(const void *, ...);
 extern void fn_1_465D0(char *, s32);
-extern int fn_1_45D0();
 extern int fn_80008F88(int, int);
 extern void fn_8006FDEC(void);
 extern void OSDestroyHeap(u32 value);
-extern void fn_1_46B4(u32 arg0, u32 arg1, char *arg2, s32 arg3);
 extern void fn_1_4DDC0(void);
 extern void fn_1_4F724(void);
 extern void strcpy(void *arg0, void *arg1);
@@ -114,7 +112,7 @@ s32 fn_1_47AD4(BitmapResource *arg0_bmp,s32 arg1,s32 arg2,s32 arg3) {
     arena=OSGetArenaHi();
     dst=OSAllocFromArenaLo(sizeB+0x10,0x20);
     tmp=OSAllocFromArenaHi(sizeA,0x20);
-   } else dst=fn_1_45D0(handle,sizeB+0x10,(const unsigned char *)lbl_1_data_1A368,VERSION_SELECT(0x12F, 307, 0x12F));
+   } else dst=(u32)fn_1_45D0(handle,sizeB+0x10, (const char *)lbl_1_data_1A368,VERSION_SELECT(0x12F, 307, 0x12F));
   } else dst=arg0->unk_20;
   hdr=(dst+0x2F)&~0x1F;
   if(arg2!=0) {
@@ -129,7 +127,7 @@ s32 fn_1_47AD4(BitmapResource *arg0_bmp,s32 arg1,s32 arg2,s32 arg3) {
   sizeC=(fn_1_45B2C(&info)+0x1F)&~0x1F;
   if(arg3!=0) {
    if(arg2!=0) dst=OSAllocFromArenaLo(sizeC+0x20,0x20);
-   else dst=fn_1_45D0(handle,sizeC+0x20,(const unsigned char *)lbl_1_data_1A368,VERSION_SELECT(0x156, 346, 0x156));
+   else dst=(u32)fn_1_45D0(handle,sizeC+0x20, (const char *)lbl_1_data_1A368,VERSION_SELECT(0x156, 346, 0x156));
   } else dst=arg0->unk_20;
   hdr=(dst+0x2F)&~0x1F;
   fn_1_458A0(&info,(void *)hdr,sizeC,0);
@@ -142,13 +140,13 @@ s32 fn_1_47AD4(BitmapResource *arg0_bmp,s32 arg1,s32 arg2,s32 arg3) {
   *(u32 *)dst=*(u32 *)hdr;
   *(u32 *)(dst+4)=hdr+4;
   if(arg2!=0) *(u32 *)(dst+0xC)=OSAllocFromArenaLo(*(u32 *)dst<<5,0x20);
-  else *(u32 *)(dst+0xC)=fn_1_45D0(handle,*(u32 *)dst<<5,(const unsigned char *)lbl_1_data_1A368,365);
+  else *(u32 *)(dst+0xC)=(u32)fn_1_45D0(handle,*(u32 *)dst<<5, (const char *)lbl_1_data_1A368,365);
  }
 #else
  *(u32 *)dst=*(u32 *)hdr;
  *(u32 *)(dst+4)=hdr+4;
  if(arg2!=0) *(u32 *)(dst+0xC)=OSAllocFromArenaLo(*(u32 *)dst<<5,0x20);
- else *(u32 *)(dst+0xC)=fn_1_45D0(handle,*(u32 *)dst<<5,(const unsigned char *)lbl_1_data_1A368,0x168);
+ else *(u32 *)(dst+0xC)=(u32)fn_1_45D0(handle,*(u32 *)dst<<5, (const char *)lbl_1_data_1A368,0x168);
 #endif
  for(i=0;i<*(u32 *)dst;i++) {
   u32 flags;
@@ -317,9 +315,9 @@ void fn_1_48214(s32 index, s32 enabled) {
     while (i < end) {
         if (record->loaded != 0) {
             if (record->heap == 0) {
-                fn_1_46B4(__OSCurrHeap, (u32)record->images->textures,
+                fn_1_46B4(__OSCurrHeap, record->images->textures,
                           (char *)lbl_1_data_1A368, BITMAP_LINE(0x21e));
-                fn_1_46B4(__OSCurrHeap, (u32)record->images,
+                fn_1_46B4(__OSCurrHeap, record->images,
                           (char *)lbl_1_data_1A368, BITMAP_LINE(0x21f));
                 record->loaded = 0;
             } else {
@@ -327,9 +325,9 @@ void fn_1_48214(s32 index, s32 enabled) {
                     (BitmapEntry *)((u8 *)&lbl_1_data_6CA0 +
                                     record->heap * 12);
 
-                fn_1_46B4(bitmap->unk_0, (u32)record->images->textures,
+                fn_1_46B4(bitmap->unk_0, record->images->textures,
                           (char *)lbl_1_data_1A368, BITMAP_LINE(0x223));
-                fn_1_46B4(bitmap->unk_0, (u32)record->images,
+                fn_1_46B4(bitmap->unk_0, record->images,
                           (char *)lbl_1_data_1A368, BITMAP_LINE(0x224));
                 record->loaded = 0;
                 if (enabled == 0) {
@@ -377,7 +375,7 @@ void fn_1_48418(int index) {
         OSPanic(lbl_1_data_1A368, BITMAP_LINE(0x248), lbl_1_data_1A390);
     }
     if (obj->unk_0 == -1) {
-        obj->unk_4 = fn_1_45D0(__OSCurrHeap, obj->unk_8, lbl_1_data_1A368, BITMAP_LINE(0x250));
+        obj->unk_4 = (s32)fn_1_45D0(__OSCurrHeap, obj->unk_8, (const char *)lbl_1_data_1A368, BITMAP_LINE(0x250));
         obj->unk_0 = fn_80008F88(obj->unk_4, obj->unk_4 + obj->unk_8);
     }
 }
@@ -405,7 +403,7 @@ void fn_1_484CC(s32 index) {
     }
 
     OSDestroyHeap(bitmap_entry[0]);
-    fn_1_46B4(__OSCurrHeap, bitmap_entry[1],
+    fn_1_46B4(__OSCurrHeap, (void *)bitmap_entry[1],
               (char *)lbl_1_data_1A368, BITMAP_LINE(0x265));
     bitmap_entry[0] = (u32)-1;
 }

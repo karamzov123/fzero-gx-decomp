@@ -1,5 +1,5 @@
 #include "types.h"
-#include "dolphin/os/OSAlloc.h"
+#include "rel/main_rel/heap.h"
 #include "version.h"
 #include "game/flag_bit.h"
 #include "game/pad.h"
@@ -62,8 +62,6 @@ typedef struct PadStick {
 extern PadStick lbl_1_bss_A48[];
 extern u32 lbl_1_data_418D4[];
 
-extern void *fn_1_45D0(u32, u32, const char *, u32);
-extern void fn_1_46B4(u32, u32, const char *, int);
 extern void fn_1_435C(u32);
 extern u32 fn_1_426C(u32);
 extern u32 fn_1_4060(void);
@@ -349,7 +347,7 @@ u32 n2;
 s32 e;
 p = arg0;
 if (lbl_10_bss_55CDC != 0) {
-fn_1_46B4(__OSCurrHeap, (u32)p, "name_entry.c", VERSION_SELECT(251, 351, 251));
+fn_1_46B4(__OSCurrHeap, p, "name_entry.c", VERSION_SELECT(251, 351, 251));
 fn_1_4060();
 return;
 }
@@ -455,7 +453,7 @@ fn_1_4955C(1.6666666f, 1.6666666f);
 break;
 case 4:
 if (p->unk_1 == 0) {
-fn_1_46B4(__OSCurrHeap, (u32)p, "name_entry.c", VERSION_SELECT(361, 461, 361));
+fn_1_46B4(__OSCurrHeap, p, "name_entry.c", VERSION_SELECT(361, 461, 361));
 fn_1_4060();
 return;
 }
@@ -527,7 +525,7 @@ void fn_10_23990(NameEntryLine *line) {
     fn_800793D4(lbl_801A63D0, 0, 1024);
     text = lbl_801A63D0;
     if (lbl_10_bss_55CDC != 0) {
-        fn_1_46B4(__OSCurrHeap, (u32)line, "name_entry.c", VERSION_SELECT(465, 566, 465));
+        fn_1_46B4(__OSCurrHeap, line, "name_entry.c", VERSION_SELECT(465, 566, 465));
         fn_1_4060();
         return;
     }
@@ -1358,7 +1356,7 @@ void fn_10_25BC8(void) {
 
     fn_1_435C(lbl_10_bss_55CD8->unk_8);
     fn_1_426C(lbl_10_bss_55CD8->unk_1C);
-    fn_1_46B4(__OSCurrHeap, (u32)lbl_10_bss_55CD8, "name_entry.c", VERSION_SELECT(1378, 1482, 1376));
+    fn_1_46B4(__OSCurrHeap, lbl_10_bss_55CD8, "name_entry.c", VERSION_SELECT(1378, 1482, 1376));
     lbl_10_bss_55CD8 = 0;
 }
 /* fzgx:end fn_10_25BC8 */

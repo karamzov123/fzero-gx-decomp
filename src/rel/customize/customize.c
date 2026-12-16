@@ -1,5 +1,4 @@
 #include "types.h"
-#include "dolphin/os/OSAlloc.h"
 #include "game/main_rel/parts.h"
 #include "ppc_intrinsics.h"
 #include "game/pad.h"

@@ -1,5 +1,5 @@
 #include "types.h"
-#include "dolphin/os/OSAlloc.h"
+#include "rel/main_rel/heap.h"
 #include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/archive_load.h"
 #include "version.h"
@@ -3150,9 +3150,7 @@ extern void fn_1_42AD0(void *, const void *, u16, s32, u16);
 extern void fn_1_42E74(void *);
 extern void fn_1_43058(Fn8F62CModel *model, u32 arg1, u32 arg2, f32 value);
 extern void fn_1_43120(void *object, u32 index, Vec3 *vector);
-extern void *fn_1_4630(u32, u32, void *, u32);
 extern s32 fn_1_465D0(char *path, s32 arg1);
-extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
 extern void *fn_1_5448C(void *);
 extern s32 fn_1_548EC(void *arg0);
 extern s32 fn_1_54E34(void *, f32);
@@ -6983,7 +6981,7 @@ void fn_1_95EF0(void *arg0) {
     }
     temp_r4 = *(u32 *)((u8 *)(arg0) + 336);
     if (temp_r4 != 0) {
-        fn_1_46B4(__OSCurrHeap, temp_r4, (void *)((const char *)("rob.c")), 0xB44);
+        fn_1_46B4(__OSCurrHeap, (void *)temp_r4, (void *)((const char *)("rob.c")), 0xB44);
         (*(u32 *)((u8 *)(arg0) + 336)) = 0U;
     }
     temp_r3_2 = (*(void **)((u8 *)(arg0) + 364));
@@ -6993,7 +6991,7 @@ void fn_1_95EF0(void *arg0) {
     }
     temp_r4_2 = *(u32 *)((u8 *)(arg0) + 368);
     if (temp_r4_2 != 0) {
-        fn_1_46B4(__OSCurrHeap, temp_r4_2, (void *)((const char *)("rob.c")), 0xB49);
+        fn_1_46B4(__OSCurrHeap, (void *)temp_r4_2, (void *)((const char *)("rob.c")), 0xB49);
         (*(u32 *)((u8 *)(arg0) + 368)) = 0U;
     }
     temp_r3_3 = (*(void **)((u8 *)(arg0) + 396));
@@ -7003,7 +7001,7 @@ void fn_1_95EF0(void *arg0) {
     }
     temp_r4_3 = *(u32 *)((u8 *)(arg0) + 400);
     if (temp_r4_3 != 0) {
-        fn_1_46B4(__OSCurrHeap, temp_r4_3, (void *)((const char *)("rob.c")), 0xB4B);
+        fn_1_46B4(__OSCurrHeap, (void *)temp_r4_3, (void *)((const char *)("rob.c")), 0xB4B);
         (*(u32 *)((u8 *)(arg0) + 400)) = 0U;
     }
     temp_r3_4 = (*(void **)((u8 *)(arg0) + 428));
@@ -7013,7 +7011,7 @@ void fn_1_95EF0(void *arg0) {
     }
     temp_r4_4 = *(u32 *)((u8 *)(arg0) + 432);
     if (temp_r4_4 != 0) {
-        fn_1_46B4(__OSCurrHeap, temp_r4_4, (void *)((const char *)("rob.c")), 0xB4D);
+        fn_1_46B4(__OSCurrHeap, (void *)temp_r4_4, (void *)((const char *)("rob.c")), 0xB4D);
         (*(u32 *)((u8 *)(arg0) + 432)) = 0U;
     }
     temp_r3_5 = (*(void **)((u8 *)(arg0) + 460));
@@ -7023,7 +7021,7 @@ void fn_1_95EF0(void *arg0) {
     }
     temp_r4_5 = *(u32 *)((u8 *)(arg0) + 464);
     if (temp_r4_5 != 0) {
-        fn_1_46B4(__OSCurrHeap, temp_r4_5, (void *)((const char *)("rob.c")), 0xB4F);
+        fn_1_46B4(__OSCurrHeap, (void *)temp_r4_5, (void *)((const char *)("rob.c")), 0xB4F);
         (*(u32 *)((u8 *)(arg0) + 464)) = 0U;
     }
     temp_r3_6 = (*(void **)((u8 *)(arg0) + 492));
@@ -7033,7 +7031,7 @@ void fn_1_95EF0(void *arg0) {
     }
     temp_r4_6 = *(u32 *)((u8 *)(arg0) + 496);
     if (temp_r4_6 != 0) {
-        fn_1_46B4(__OSCurrHeap, temp_r4_6, (void *)((const char *)("rob.c")), 0xB51);
+        fn_1_46B4(__OSCurrHeap, (void *)temp_r4_6, (void *)((const char *)("rob.c")), 0xB51);
         (*(u32 *)((u8 *)(arg0) + 496)) = 0U;
     }
     var_r28 = arg0;
@@ -7046,7 +7044,7 @@ void fn_1_95EF0(void *arg0) {
         }
         temp_r4_7 = *(u32 *)((u8 *)(var_r28) + 528);
         if (temp_r4_7 != 0) {
-            fn_1_46B4(__OSCurrHeap, temp_r4_7, (void *)((const char *)("rob.c")), 0xB54);
+            fn_1_46B4(__OSCurrHeap, (void *)temp_r4_7, (void *)((const char *)("rob.c")), 0xB54);
             (*(u32 *)((u8 *)(var_r28) + 528)) = 0U;
         }
         var_r27 += 1;
@@ -7896,7 +7894,7 @@ s16 fn_1_98104(Fn198104Obj *obj) {
 
     saved = ptr->value_1C;
     if (ptr->value_2C != 0) {
-        fn_1_46B4(__OSCurrHeap, ptr->value_2C, (void *)"rob.c", VERSION_SELECT(0xfc0, 0xfc7, 0xfc0));
+        fn_1_46B4(__OSCurrHeap, (void *)ptr->value_2C, (void *)"rob.c", VERSION_SELECT(0xfc0, 0xfc7, 0xfc0));
         ptr->value_2C = 0;
     }
 

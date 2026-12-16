@@ -1,5 +1,5 @@
 #include "rel/main_rel/course_background.h"
-#include "dolphin/os/OSAlloc.h"
+#include "rel/main_rel/heap.h"
 #include "types.h"
 #include "game/vec3.h"
 #include "psvec_set_xyz.h"
@@ -281,9 +281,6 @@ extern const FontDrawPacket lbl_1_rodata_26F8;
 extern void *memset(void *, int, u32);
 extern void *memcpy(void *, const void *, u32);
 extern int sprintf(char *, const char *, ...);
-extern void *fn_1_4630(u32, u32, const char *, s32);
-extern u32 fn_1_45D0(u32, u32, const char *, s32);
-extern void fn_1_46B4(u32, u32, const char *, int);
 extern void fn_1_3CF0(u32, u32);
 extern u16 fn_1_3F8C(const char *, void (*)(), void *, s32);
 extern u32 fn_1_435C(u32);
@@ -558,8 +555,8 @@ LightObj lbl_15_bss_3F8;
 u8 lbl_15_bss_438[0x48];
 
 void _prolog(void) {
-    lbl_15_bss_C = fn_1_45D0(__OSCurrHeap, 0x173C, "winning.c", 0x158);
-    lbl_15_bss_10 = fn_1_45D0(__OSCurrHeap, 0x173C, "winning.c", 0x159);
+    lbl_15_bss_C = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, "winning.c", 0x158);
+    lbl_15_bss_10 = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, "winning.c", 0x159);
     fn_1_3CF0(lbl_15_bss_C, 0x80);
     fn_1_3CF0(lbl_15_bss_10, 0x80);
     fn_1_479F0(0xE);
@@ -593,8 +590,8 @@ void _epilog(void) {
     fn_1_47A60(0xE);
     fn_1_48140(0x8C);
     fn_1_48140(0xBB);
-    fn_1_46B4(__OSCurrHeap, lbl_15_bss_C, "winning.c", 0x192);
-    fn_1_46B4(__OSCurrHeap, lbl_15_bss_10, "winning.c", 0x193);
+    fn_1_46B4(__OSCurrHeap, (void *)lbl_15_bss_C, "winning.c", 0x192);
+    fn_1_46B4(__OSCurrHeap, (void *)lbl_15_bss_10, "winning.c", 0x193);
 }
 /* fzgx:end _epilog */
 
@@ -1383,7 +1380,7 @@ void fn_15_1F28(u32 arg0, u32 arg1) {
     if (!(lbl_15_bss_14 & 0x80)) {
         fn_15_2E8C();
     }
-    lbl_15_bss_8 = fn_1_45D0(__OSCurrHeap, fn_1_7BA08(0x20, 0x20, 0x40), "winning.c", 0x647);
+    lbl_15_bss_8 = (u32)fn_1_45D0(__OSCurrHeap, fn_1_7BA08(0x20, 0x20, 0x40), "winning.c", 0x647);
     fn_1_435C(arg0);
     fn_1_3F8C("WinningCalc", WinningCalc, NULL, 5);
     fn_1_435C(arg1);
@@ -1498,7 +1495,7 @@ void fn_15_236C(u32 arg0, u32 arg1) {
         fn_15_4060();
     }
     if (lbl_15_bss_8 != 0) {
-        fn_1_46B4(__OSCurrHeap, lbl_15_bss_8, "winning.c", 0x6E8);
+        fn_1_46B4(__OSCurrHeap, (void *)lbl_15_bss_8, "winning.c", 0x6E8);
         lbl_15_bss_8 = 0;
     }
     fn_1_435C(arg0);
@@ -1756,7 +1753,7 @@ void fn_15_2CF0(void) {
     for (i = 0; i < 12; i++) {
         if (lbl_15_bss_9C[i] != NULL) {
             fn_1_8F494(lbl_15_bss_9C[i]);
-            fn_1_46B4(__OSCurrHeap, (u32)lbl_15_bss_9C[i], "winning.c", 0x8CF);
+            fn_1_46B4(__OSCurrHeap, lbl_15_bss_9C[i], "winning.c", 0x8CF);
             lbl_15_bss_9C[i] = NULL;
         }
     }
@@ -1949,7 +1946,7 @@ void fn_15_38FC(void) {
     for (i = 0; i < 29; i++) {
         if (lbl_15_bss_D4[i] != NULL) {
             fn_1_8F494(lbl_15_bss_D4[i]);
-            fn_1_46B4(__OSCurrHeap, (u32)lbl_15_bss_D4[i], "winning.c", 0x9DA);
+            fn_1_46B4(__OSCurrHeap, lbl_15_bss_D4[i], "winning.c", 0x9DA);
             lbl_15_bss_D4[i] = NULL;
         }
     }
@@ -2044,8 +2041,8 @@ void fn_15_3B24(void) {
 
     racers = (win = lbl_15_bss_2C)->racers;
     lbl_15_bss_21 = 1;
-    lbl_15_bss_24 = fn_1_45D0(__OSCurrHeap, 0x173C, "winning.c", 0xA4E);
-    lbl_15_bss_28 = fn_1_45D0(__OSCurrHeap, 0x173C, "winning.c", 0xA4F);
+    lbl_15_bss_24 = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, "winning.c", 0xA4E);
+    lbl_15_bss_28 = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, "winning.c", 0xA4F);
     fn_1_3CF0(lbl_15_bss_24, 128);
     fn_1_3CF0(lbl_15_bss_28, 128);
     fn_1_981C4();
@@ -2200,13 +2197,13 @@ void fn_15_4060(void) {
     fn_1_58854();
     fn_1_C47B4();
     fn_1_C6F80(0);
-    fn_1_46B4(__OSCurrHeap, (u32)lbl_15_bss_150, "winning.c", 0xB21);
+    fn_1_46B4(__OSCurrHeap, lbl_15_bss_150, "winning.c", 0xB21);
     fn_1_435C(lbl_15_bss_24);
     fn_1_41A8();
     fn_1_435C(lbl_15_bss_28);
     fn_1_41A8();
-    fn_1_46B4(__OSCurrHeap, lbl_15_bss_24, "winning.c", 0xB26);
-    fn_1_46B4(__OSCurrHeap, lbl_15_bss_28, "winning.c", 0xB27);
+    fn_1_46B4(__OSCurrHeap, (void *)lbl_15_bss_24, "winning.c", 0xB26);
+    fn_1_46B4(__OSCurrHeap, (void *)lbl_15_bss_28, "winning.c", 0xB27);
     lbl_15_bss_21 = 0;
 }
 /* fzgx:end fn_15_4060 */

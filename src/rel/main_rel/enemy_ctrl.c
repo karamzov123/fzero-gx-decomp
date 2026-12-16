@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "rel/main_rel/heap.h"
 #include "game/pad.h"
 extern GamePad lbl_1_bss_9F8[4];
 #include "ppc_intrinsics.h"
@@ -194,10 +195,7 @@ typedef struct Fn1C6ED4Enemy {
     Fn1C6ED4Data *data;
 } Fn1C6ED4Enemy;
 
-extern void *__OSCurrHeap;
 
-extern void *fn_1_45D0(void *heap, s32 size, const char *file, s32 line);
-extern void fn_1_46B4(u32 heap, u32 ptr, const char *file, s32 line);
 extern void fn_1_17920(u32 a, s32 b, f32 c);
 extern void *fn_1_14DC4(void);
 extern void *fn_1_14F04(void);
@@ -856,11 +854,11 @@ void EnemyTotalControlMain(Machine *cars) {
 
 void fn_1_C47B4(void) {
     if (lbl_1_bss_7AC48 != NULL) {
-        fn_1_46B4((u32)__OSCurrHeap, (u32)lbl_1_bss_7AC48, "enemy_ctrl.c", 0x4af);
+        fn_1_46B4(__OSCurrHeap, lbl_1_bss_7AC48, "enemy_ctrl.c", 0x4af);
     }
-    fn_1_46B4((u32)__OSCurrHeap, (u32)lbl_1_bss_7AC58, "enemy_ctrl.c", 0x4b0);
-    fn_1_46B4((u32)__OSCurrHeap, (u32)lbl_1_bss_7AC54, "enemy_ctrl.c", 0x4b1);
-    fn_1_46B4((u32)__OSCurrHeap, (u32)lbl_1_bss_7AC50, "enemy_ctrl.c", 0x4b2);
+    fn_1_46B4(__OSCurrHeap, lbl_1_bss_7AC58, "enemy_ctrl.c", 0x4b0);
+    fn_1_46B4(__OSCurrHeap, lbl_1_bss_7AC54, "enemy_ctrl.c", 0x4b1);
+    fn_1_46B4(__OSCurrHeap, lbl_1_bss_7AC50, "enemy_ctrl.c", 0x4b2);
     lbl_1_bss_7AC48 = NULL;
     lbl_1_bss_7AC58 = NULL;
     lbl_1_bss_7AC54 = NULL;

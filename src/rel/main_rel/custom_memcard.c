@@ -1,13 +1,11 @@
 #include "types.h"
-#include "dolphin/os/OSAlloc.h"
+#include "rel/main_rel/heap.h"
 #include "dolphin/os/OSTime.h"
 #include "rel/main_rel/globals.h"
 
 extern s32 fn_1_3F8C(const char *, void *, u32, u32);
 extern void fn_1_426C(u32);
 extern u32 fn_1_435C(u32);
-extern u32 fn_1_4630(u32, u32, const char *, u32);
-extern void fn_1_46B4(u32, void *, const char *, s32);
 extern void fn_80008BA8(void *, void *, s32);
 extern void fn_80008BEC(void *, s32, u32);
 extern void OSReport(const char *, ...);
@@ -356,7 +354,7 @@ static void custom_memcard_set_loaded(u8 loaded) {
 void fn_1_1317C4(void) {
     MemcardRequest request;
 
-    lbl_1_bss_8E384.unk_0 = fn_1_4630(__OSCurrHeap, 0x20700, "custom_memcard.c", 0x1f3);
+    lbl_1_bss_8E384.unk_0 = (u32)fn_1_4630(__OSCurrHeap, 0x20700, "custom_memcard.c", 0x1f3);
 
     fn_80008BEC(&request, 0, 0x24);
     request.unk_4 = 4;

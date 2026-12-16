@@ -3,7 +3,7 @@
  * fn_1_4B6D4, fn_1_4B788 and fn_1_4C16C fuse multiply-adds that retail does not have (57, 646, 36, 36 and
  * 709 words off), and no function of the TU needs it on. sprite.c shows the same (fn_1_530C8, fn_1_539CC). */
 #include "types.h"
-#include "dolphin/os/OSAlloc.h"
+#include "rel/main_rel/heap.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
 #define lbl_1_bss_4B9CC globals_h_lbl_1_bss_4B9CC
@@ -258,8 +258,6 @@ extern void OSPanic(const char *, int, const char *, ...);
 extern void OSReport(const char *, ...);
 extern void OSSetArenaHi(u32);
 extern const FontPacket lbl_1_rodata_26F8;
-extern u32 fn_1_45D0(void *, void *, char *, int);
-extern void fn_1_46B4(u32, u32, void *, int);
 extern void fn_1_47F74(s32);
 extern void fn_1_48140(u16);
 void fn_1_4B6D4(const FontPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);
@@ -768,7 +766,7 @@ int fn_1_48A0C(int ch, s32 idx, FontInfo *font, int noLoad) {
     if (noLoad) {
         lbl_1_bss_3E060[tex] = OSAllocFromArenaLo(font->tex_size, 0x20);
     } else {
-        lbl_1_bss_3E060[tex] = fn_1_45D0((void *)__OSCurrHeap, (void *)font->tex_size, "font.c", FONT_LINE(0x14E, 0x14D, 409));
+        lbl_1_bss_3E060[tex] = (u32)fn_1_45D0(__OSCurrHeap, font->tex_size, "font.c", FONT_LINE(0x14E, 0x14D, 409));
     }
     if (lbl_1_bss_3E060[tex] == 0) {
         OSPanic("font.c", FONT_LINE(0x150, 0x14F, 411), "cannot OSAlloc at font_test_init\n");
@@ -820,7 +818,7 @@ void fn_1_48C28(int index) {
             if (found != 0) {
                 entry->kana_image[j] = -1;
             } else {
-                fn_1_46B4(__OSCurrHeap, lbl_1_bss_3E060[id], "font.c", FONT_LINE(0x217, 0x216, 610));
+                fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_3E060[id], "font.c", FONT_LINE(0x217, 0x216, 610));
                 id = entry->kana_image[j];
                 lbl_1_bss_3E060[id] = 0;
                 entry->kana_image[j] = -1;

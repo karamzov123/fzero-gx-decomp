@@ -1,7 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "msl/math.h"
-#include "dolphin/os/OSAlloc.h"
+#include "rel/main_rel/heap.h"
 #include "types.h"
 #include "game/main_rel/parts.h"
 #include "game/vec3.h"
@@ -439,7 +439,6 @@ extern void fn_1_B9C0C(void);
 extern void fn_1_1596DC(int);
 extern void fn_1_484CC(s32);
 extern void fn_1_12EF80(s16, s16 *, s16 *);
-extern void *fn_1_4630(u32, u32, const char *, int);
 extern void *fn_1_435C(void *manager);
 extern s32 fn_1_3F8C(const char *, void (*)(void), u32, u32);
 void GhostCalc(void);
@@ -455,7 +454,6 @@ extern void DCFlushRange(void *addr, u32 size);
 void fn_1_F0508(void);
 void fn_1_F1D8C(s32 index);
 void fn_1_F1A24(void);
-extern void fn_1_46B4(int heap, void *allocation, const char *file, int line);
 extern void fn_1_14DBCC(void *);
 extern void fn_1_12A734(s32);
 extern void fn_1_7F934(void *);

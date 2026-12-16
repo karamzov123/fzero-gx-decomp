@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "rel/main_rel/heap.h"
 #include "types.h"
 #include "psvec_set_xyz.h"
 #include "dolphin/gx/GXStruct.h"
@@ -69,10 +70,6 @@ typedef struct {
     BackgroundFxKey *unk_8;
     u32 unk_C;
 } BackgroundFx;
-extern void *__OSCurrHeap;
-extern void *fn_1_4630(void *heap, u32 size, const char *file, int line);
-extern void *fn_1_45D0(void *heap, u32 size, const char *file, int line);
-extern void fn_1_46B4(void *heap, void *ptr, const char *file, int line);
 extern s32 fn_1_465D0(char *path, s32 mode);
 extern void fn_1_46DC4(char *path);
 extern int sprintf(char *s, const char *format, ...);

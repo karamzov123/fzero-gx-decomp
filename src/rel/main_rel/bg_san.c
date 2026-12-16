@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
 #include "version.h"
+#include "rel/main_rel/heap.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "game/vec3.h"
@@ -1190,12 +1191,6 @@ typedef struct {
     u8 pad_36[0xA];
 } fn_1_D9224_Vertex;
 
-struct fn_1_D9224_lbl_801A6410 {
-    u32 unk_0;
-};
-
-extern struct fn_1_D9224_lbl_801A6410 __OSCurrHeap;
-extern void *fn_1_4630(u32, u32, const char *, s32);
 extern void *fn_80077B64(void *);
 extern void *fn_80077B14(void *);
 extern void fn_80008BEC(void *, int, u32);
@@ -1232,8 +1227,8 @@ void fn_1_D9224(fn_1_D9224_State *state, void *model) {
         state->unk_10 = 0;
         count = fn_80077B64(model);
         verts = fn_80077B14(model);
-        state->unk_14 = fn_1_4630(__OSCurrHeap.unk_0, *count * sizeof(fn_1_D9224_Node), "bg_san.c", 0x516);
-        state->unk_1C = fn_1_4630(__OSCurrHeap.unk_0, *count * sizeof(fn_1_D9224_Vec), "bg_san.c", 0x517);
+        state->unk_14 = fn_1_4630(__OSCurrHeap, *count * sizeof(fn_1_D9224_Node), "bg_san.c", 0x516);
+        state->unk_1C = fn_1_4630(__OSCurrHeap, *count * sizeof(fn_1_D9224_Vec), "bg_san.c", 0x517);
         for (i = 0; i < *count; i++) {
             state->unk_1C[i] = verts->unk_0;
             verts++;
@@ -1391,7 +1386,7 @@ void fn_1_D9224(fn_1_D9224_State *state, void *model) {
         }
 
         state->unk_10 = 220;
-        state->unk_18 = fn_1_4630(__OSCurrHeap.unk_0, state->unk_10 * sizeof(fn_1_D9224_Link), "bg_san.c", 0x5C7);
+        state->unk_18 = fn_1_4630(__OSCurrHeap, state->unk_10 * sizeof(fn_1_D9224_Link), "bg_san.c", 0x5C7);
 
         c = 0;
         for (i = 0, a = &state->unk_14[31]; i < state->unk_C - 32; i++, a++) {
@@ -1627,7 +1622,6 @@ void fn_1_DA3A0(void *arg0) {
  }
 }
 
-extern void fn_1_46B4(u32, u32, const char *, int);
 
 struct FzgxCopy_12 { u32 words[3]; };
 void fn_1_DA6A8(void *arg0, u32 arg1) {
@@ -1654,15 +1648,15 @@ void fn_1_DA6A8(void *arg0, u32 arg1) {
                     }
         temp_r4 = *(u32 *)((u8 *)(arg0) + 20);
         if (temp_r4 != 0) {
-            fn_1_46B4(__OSCurrHeap.unk_0, temp_r4, "bg_san.c", 0x6B6);
+            fn_1_46B4(__OSCurrHeap, (void *)temp_r4, "bg_san.c", 0x6B6);
         }
         temp_r4_2 = *(u32 *)((u8 *)(arg0) + 24);
         if (temp_r4_2 != 0) {
-            fn_1_46B4(__OSCurrHeap.unk_0, temp_r4_2, "bg_san.c", 0x6B9);
+            fn_1_46B4(__OSCurrHeap, (void *)temp_r4_2, "bg_san.c", 0x6B9);
         }
         temp_r4_3 = *(u32 *)((u8 *)(arg0) + 28);
         if (temp_r4_3 != 0) {
-            fn_1_46B4(__OSCurrHeap.unk_0, temp_r4_3, "bg_san.c", 0x6BC);
+            fn_1_46B4(__OSCurrHeap, (void *)temp_r4_3, "bg_san.c", 0x6BC);
         }
     }
 }

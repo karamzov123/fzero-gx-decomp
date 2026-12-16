@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/heap.h"
 #include "dolphin/gx.h"
 #include "dolphin/GXVert.h"
 
@@ -52,7 +53,6 @@ typedef struct {
     AvVertex verts[16];
 } AvLine;
 
-extern void *__OSCurrHeap;
 extern f32 (*lbl_801A6D00)[4];
 
 extern void fn_80008BA8(void *dst, const void *src, u32 size);
@@ -73,8 +73,6 @@ extern void fn_80074788(u32);
 extern void fn_800747D0(u32, u32, u32, u32, u32, u32, u32);
 extern void fn_80074918(u8, s32, u8);
 extern void GXLoadPosMtxImm(void *, u32);
-extern void *fn_1_45D0(void *, u32, char *, u32);
-extern void fn_1_46B4(void *, void *, char *, u32);
 extern void *fn_1_5448C(void *);
 extern void fn_1_5489C(void *, void *);
 extern void *fn_1_548AC(u32 size);
