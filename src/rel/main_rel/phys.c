@@ -4355,30 +4355,6 @@ typedef struct {
 } E7764Entry;
 
 
-static inline s16 E7764Count(s16 id) {
-    switch (id) {
-    case 0: return lbl_1_bss_7AE8C;
-    case 1: return lbl_1_bss_7AE94;
-    case 2: return lbl_1_bss_7AE9C;
-    case 3: return lbl_1_bss_7AEA4;
-    case 4: return lbl_1_bss_7AEAC;
-    case 5: return lbl_1_bss_7AEB4;
-    default: return -1;
-    }
-}
-
-static inline E7764Entry *E7764Base(s16 id) {
-    switch (id) {
-    case 0: return (void *)lbl_1_bss_7AE88;
-    case 1: return (void *)lbl_1_bss_7AE90;
-    case 2: return (void *)lbl_1_bss_7AE98;
-    case 3: return (void *)lbl_1_bss_7AEA0;
-    case 4: return (void *)lbl_1_bss_7AEA8;
-    case 5: return (void *)lbl_1_bss_7AEB0;
-    default: return 0;
-    }
-}
-
 static inline void E7764Place(E7764Entry *e, f32 scale) {
     f32 k = 5.0f;
 
@@ -4396,8 +4372,8 @@ static inline void E7764Loop1(void) {
     E7764Entry *e;
 
     for (group = 0; group < 6; group++) {
-        count = E7764Count(group);
-        e = E7764Base(group);
+        count = fn_1_E5430(group);
+        e = (E7764Entry *)fn_1_E54A8(group, 0);
         for (j = 0; j < count; j++, e++) {
             fn_1_E1A00((PhysObj *)e, name);
         }
@@ -4458,7 +4434,7 @@ void fn_1_E7764(void) {
     fn_1_E1C10();
     E7764Loop1();
     for (i = 0; i < 6; i++) {
-        n = E7764Count(i);
+        n = fn_1_E5430(i);
         switch (i) {
         case 0: e = (void *)lbl_1_bss_7AE88; break;
         case 1: e = (void *)lbl_1_bss_7AE90; break;
@@ -4473,8 +4449,8 @@ void fn_1_E7764(void) {
         }
     }
     for (n = 0; n < 6; n++) {
-        j = E7764Count(n);
-        e = E7764Base(n);
+        j = fn_1_E5430(n);
+        e = (E7764Entry *)fn_1_E54A8(n, 0);
         for (i = 0; i < j; i++, e++) {
             e->unk_138 |= 0x8;
             e->unk_138 &= ~0x40ULL;
