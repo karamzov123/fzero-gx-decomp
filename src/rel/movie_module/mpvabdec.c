@@ -189,18 +189,20 @@ static inline u32 mpvabdec_AlignEscapeLookahead(u32 lookahead)
     return lookahead << 1;
 }
 
-/* WARNING: compiler-diff device, not original code: the two limits only make MWCC expand the four helpers below, which
- * this reconstruction needs. Without them MPVABDEC_NintraBlock is 43 instructions instead of 4390 and
- * MPVABDEC_IntraBlockDc11 differs too. No -inline flag replaces them, and both are needed. The CC0 MK Deception decomp
- * (mpvabdec.c) has the same helpers and pragmas, which is not evidence for either in the original.
- * Measured 2026-12-14 (GC/1.3.2): writing the helpers out inside MPVABDEC_NintraBlock with the file's own macros
+/* WARNING: compiler-diff device, not original code: `#pragma always_inline on` only makes MWCC expand the four helpers
+ * below (they exceed its default inline_max_size and inline_max_total_size), which this reconstruction needs. Without it
+ * MPVABDEC_NintraBlock is 43 instructions instead of 4390 and MPVABDEC_IntraBlockDc11 differs too (7870 lines). It
+ * replaces the earlier pair `inline_max_size(100000)` + `inline_max_total_size(100000)` with the same output, measured
+ * 2026-12-15 (GC/1.3.2): it must stay on to the end of the file (Dc11 needs it as well; a reset before Dc11 gives
+ * 7870 lines again). No -inline flag does it (all, on, deferred, noauto, level=8: identical to no pragma). The CC0 MK
+ * Deception decomp (mpvabdec.c) uses the two limit pragmas, which is not evidence for either in the original.
+ * Measured 2026-12-14: writing the helpers out inside MPVABDEC_NintraBlock with the file's own macros
  * (MPV_PEEK_BITS, MPV_CONSUME_BITS, jumps for the early returns) and no pragma gives retail's prologue and frame
  * but other registers (about 7800 differing lines); merging only DecodeNonIntraAC into the caller, with the
  * pragmas, is 7859. Retail keeps more temporaries alive than a hand-merged body does, which the parameter copies of
  * a separate inline function explain; so the helpers are real functions in the original and only their expansion
- * needs a reason. */
-#pragma inline_max_size(100000)
-#pragma inline_max_total_size(100000)
+ * needs a reason. None of the permitted reference decompilations uses always_inline in game or middleware source, so there is no evidence that the original did. */
+#pragma always_inline on
 static inline void mpvabdec_DecodeFirst(MPVABDECContext* ctx,
                                       MPVABDECBlock* block, u32 initial_buffer,
                                       u32 next_buffer, s32 bit_count)
@@ -832,9 +834,6 @@ s32 MPVABDEC_NintraBlock(MPVABDECContext* ctx, MPVABDECBlock* block)
 
     return mpvabdec_DecodeNonIntra(ctx, block);
 }
-
-#pragma inline_max_size reset
-#pragma inline_max_total_size reset
 
 s32 MPVABDEC_IntraBlock(MPVABDECContext* ctx, MPVABDECBlock* block)
 {

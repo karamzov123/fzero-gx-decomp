@@ -1597,3 +1597,17 @@ from the source: with `register u32 reg;` and `asm { mr reg, reg }` anywhere in 
 statement that emits an instruction but does not name reg disables splitting for the whole function too, with a
 different allocation; an empty `asm { }` does nothing. This explains the mechanism only: retail has no asm there, so
 the pragma stays marked as a device.
+
+### `#pragma always_inline on` replaces the two inline limits (mpvabdec.c, GC/1.3.2)
+
+MWCC does not expand a function declared `inline` that exceeds `inline_max_size` / `inline_max_total_size`, whatever the
+`-inline` flag says (`all`, `on`, `deferred`, `noauto`, `level=8` all give the same as no pragma). `#pragma always_inline on`
+lifts both limits for every `inline` function defined after it: mpvabdec.c's single pragma gives the same 4390-instruction
+MPVABDEC_NintraBlock and MPVABDEC_IntraBlockDc11 as the earlier pair of 100000 limits, 0 differing lines. It must stay on to
+the end of the file (a reset before Dc11 gives 7870 lines). It explains the mechanism only: no reference decompilation
+uses it, so it stays a marked device.
+
+### A volatile local is the only forced reload of a converted value (sound.c fn_1_A2A70)
+
+A plain, union-punned or pointer-punned `s32` slot keeps a dead store and forwards the load; no compiler build from 1.1 to
+2.7 and no `-opt` switch changes that. The SDK's own MSL `sqrtf` uses `volatile float y` for the same kind of round trip.
