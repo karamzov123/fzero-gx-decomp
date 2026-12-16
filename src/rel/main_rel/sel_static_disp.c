@@ -6020,6 +6020,9 @@ void fn_1_13E080(s32 x, s32 y, u32 image, s32 height) {
  * a local by that address; pointer analysis off alone does not stop them. Measured (GC/2.5, the file's compiler):
  * the same 94 lines with the arrays passed directly, and with the drawing of a label or the whole body as an inline
  * function that takes the strings; 94 lines also under GC/1.3.2, 2.0, 2.6 and 2.7.
+ * Round 5 also measured, all 94 lines: `register`, const and u8 pointers, casts of `&name`, assigning the pointers after
+ * the first call, an array of the two pointers, init through a pointer, and block boundaries (`if (1)`, `switch (0)`,
+ * `goto`) between assignment and use; `-opt nopropagation` for the whole file changes 28 other functions.
  * The one-member structs and the two named constants are not needed for the code: `char name[] = "..."` with the
  * same pointers and pragma gives the same instructions. They stay because the constants would lose their names. */
 #pragma opt_propagation off
