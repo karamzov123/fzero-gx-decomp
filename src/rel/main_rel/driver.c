@@ -377,7 +377,6 @@ extern void mathutil_mtxA_rotate_z(s32);
 extern void mathutil_mtxA_rotate_x(u32);
 extern void fn_1_12AB38(void *arg0);
 extern CarR29 *fn_80071268(void *, void *);
-extern void lbl_8006E1F0(void *, f32, f32, f32);
 extern void *fn_1_12AC00(void *arg0);
 extern void fn_1_12A2B8(u32 value);
 extern void fn_1_12A2D0(s32 value);
@@ -386,7 +385,6 @@ extern void fn_1_A7B5C(A7B5C_Obj *obj, A7B5C_Src *src, s8 kind, s8 type, fn_1_A7
 extern u32 lbl_8006D91C(u32);
 extern u32 lbl_8006D998(u32);
 extern u32 fn_80077A18(void);
-extern void lbl_8006D9D8(void *);
 extern void fn_80077A20(struct fn_1_A8270_Rec *, void *);
 extern void fn_1_55FC4(f32 scale);
 extern void fn_1_A861C(FnA861CCamera *cam, FnA861CVehicle *veh);

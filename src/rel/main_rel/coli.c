@@ -2335,7 +2335,6 @@ typedef struct StcoliOut2BD30 {
 
 extern s16 fn_1_7B054(void);
 extern u32 fn_1_9D260(void);
-extern void fn_8006E250(void *, void *);
 extern void fn_8006E2B0(void *, Vec3 *);
 extern CellMtx *lbl_1_bss_3BE4;
 extern f32 lbl_1_data_4;
@@ -2346,9 +2345,6 @@ extern s32 lbl_8006D24C(f32, f32);
 extern s16 lbl_8006D2AC(f32);
 extern void *lbl_8006D5A4(void *, const void *, void *, f32);
 extern void lbl_8006D5F0(void *, void *, f32);
-extern f32 lbl_8006D6FC(void *, void *);
-extern void lbl_8006DBE4(void);
-extern void lbl_8006DC6C(void *);
 extern void lbl_8006DD7C(void);
 extern void lbl_8006DF44(void);
 extern void lbl_8006E1D8(Vec3 *, f32, f32, f32);

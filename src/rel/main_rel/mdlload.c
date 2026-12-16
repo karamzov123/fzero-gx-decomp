@@ -38,7 +38,6 @@ extern u8 lbl_1_bss_6D620[0x78];
 
 extern f32 lbl_8006D188(s32 angle);
 /* SMB1 mathutil_vec_normalize_len (DOL mathutil asm) */
-extern f32 lbl_8006D6FC(Vec3 *a, Vec3 *b);
 /* SMB1 mathutil_mtxA_tf_vec (DOL mathutil asm) */
 extern void GXInitTexObj(MdlTexObj *obj, void *image, u16 width, u16 height, int format, int wrapS, int wrapT, u8 mipmap);
 extern void GXInitTexObjLOD(MdlTexObj *obj, int minFilt, int magFilt, f32 minLod, f32 maxLod, f32 lodBias, u8 biasClamp,

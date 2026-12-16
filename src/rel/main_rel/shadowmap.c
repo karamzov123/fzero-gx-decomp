@@ -88,7 +88,6 @@ extern void GXCopyTex(void *, s32);
 extern u32 GXSetTevColor(u32, void *);
 extern void lbl_8006D848(f32);
 extern void lbl_8006D89C(f32, f32);
-extern void lbl_8006DC6C(void *);
 extern void lbl_8006DF44(void);
 extern void lbl_8006DFD8(void *);
 extern void lbl_8006E0D8(f32, f32, f32);

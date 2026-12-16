@@ -121,8 +121,6 @@ typedef struct {
 
 extern void fn_1_57714(u8 zMode);
 extern void fn_1_57810(u32, void *, void *);
-extern void lbl_8006D784(void *);
-extern void lbl_8006DFE8(const void *);
 extern void fn_1_DDF80(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f32 along_scale, f32 side_scale);
 extern void fn_1_56298(f32 r, f32 g, f32 b, f32 a);
 extern void fn_8006EE70(const Vec3 *input, s16 *output);
@@ -151,7 +149,6 @@ extern void mathutil_mtxA_from_quat(void *);
 extern void fn_1_A5594(u32 arg0, Vec3 *pos);
 extern CarBody *fn_1_86254(s32 index);
 extern void fn_8006E2B0(Vec3 *, Vec3 *);
-extern void fn_8006E250(void *, void *);
 extern f32 lbl_8006D0E8(f32);
 extern s32 fn_1_E1408(PhysObj *a, PhysObj *b);
 extern void lbl_8006DC34(void *);

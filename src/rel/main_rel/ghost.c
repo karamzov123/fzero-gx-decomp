@@ -540,7 +540,6 @@ extern void fn_1_875EC(void *, void *, s8, f32);
 extern u32 fn_1_58C4(void);
 extern f32 fn_1_51AC0(f32);
 extern f32 fn_1_519FC(f32);
-extern void lbl_8006DC20(void);
 extern void fn_80074A60(s32, s32);
 extern void fn_80074A6C(void);
 extern u8 fn_1_3F114(void);

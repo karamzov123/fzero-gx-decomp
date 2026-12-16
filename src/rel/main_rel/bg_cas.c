@@ -232,12 +232,8 @@ extern void fn_1_556B8(void *);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32);
-extern void lbl_8006DBE4(void);
 extern void fn_8006F900(Vec3 *, Sig_fn_8006F900_Fn8006F900Data *, f32);
 extern void lbl_8006DFD8(void *);
-extern void lbl_8006DC20(void);
-
-
 #include "mathutil_vec_distance_sq.h"
 
 typedef struct {

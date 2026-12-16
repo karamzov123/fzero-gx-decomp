@@ -61,10 +61,7 @@ typedef struct {
 
 extern u32 lbl_801A63C0;
 extern f32 *lbl_801A6D00;
-extern void lbl_8006D784(void *mtx);
 extern void lbl_8006DD7C(void);
-extern void lbl_8006DFE8(void *mtx);
-extern void lbl_8006E0C8(void *pos);
 extern void fn_8006F1F0(BgTowVec *a, BgTowVec *b, BgTowVec *out);
 extern void mathutil_mtxA_rotate_z(s16 angle);
 extern void mathutil_mtxA_rotate_y(s16 angle);

@@ -424,8 +424,6 @@ typedef struct {
     u8 data[0x10];
 } CamEntry;
 
-extern void lbl_8006D9D8(CamEntry *);
-
 #endif  // GAME_MAIN_REL_CAMERA_TYPES_H
 
 /* end game/main_rel/camera_types.h */
@@ -444,8 +442,6 @@ extern void fn_1_56000(u8, u8, u8);
 extern void fn_1_5621C(f32, f32, f32, f32);
 extern void fn_1_56298(f32, f32, f32, f32);
 extern void fn_1_9E598(Sig_fn_1_9E598_Node *);
-extern void lbl_8006E1F0(void *, f32, f32, f32);
-
 static inline f32 bg_common_vec_sq_len(const void *v)
 {
     f32 x = ((const Vec3 *)v)->x;
@@ -745,8 +741,6 @@ void fn_1_103B00(BgTexObj *obj) {
 
 extern u32 __cvt_fp2unsigned(f32 x);
 extern void lbl_8006D91C(s32 arg0);
-extern void lbl_8006E1F0(void *arg0, f32 arg1, f32 arg2, f32 arg3);
-
 typedef struct Fn1_103D28_Item {
     s32 field0;
     f32 field4;
@@ -1162,7 +1156,6 @@ extern f32 (*lbl_801A6D00)[4];
 extern void fn_1_5948(int);
 extern void fn_1_627C(int);
 extern s16 camera_get_mode(void);
-extern void lbl_8006D784(void *);
 extern void fn_1_862D4(s32, fn_1_104730_Vec *);
 extern void fn_1_8636C(s32, void *);
 extern u32 lbl_801A63C0;
@@ -1424,7 +1417,6 @@ extern f32 (*lbl_801A6D00)[4];
 extern u32 camera_get_status(void);
 extern u32 fn_1_7BEAC(u32);
 extern s32 fn_1_F2F34(void);
-extern void lbl_8006DBE4(void);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void fn_1_556B8(void *);

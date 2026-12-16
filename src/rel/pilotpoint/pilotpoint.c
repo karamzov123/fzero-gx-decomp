@@ -44,8 +44,6 @@ extern u32 lbl_801A66A0;
 extern GamePad lbl_1_bss_9F8[4];
 
 #include "game/pad.h"
-extern void lbl_8006DBE4(void);
-extern void lbl_8006DC20(void);
 extern f32 lbl_8006D188(s16);
 extern s16 fn_1_12C710(u32);
 extern void fn_1_9250C(void *);
@@ -77,7 +75,6 @@ typedef struct PPCamera {
 } PPCamera;
 
 extern void fn_8006F038(PPVec *, PPVec *, s16);
-extern void lbl_8006DCDC(void);
 extern void fn_1_F7870(PPLight *);
 extern void fn_1_151BDC(void *);
 extern void mathutil_mtxA_rotate_x(s16);

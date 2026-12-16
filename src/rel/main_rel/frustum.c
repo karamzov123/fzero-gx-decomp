@@ -34,7 +34,6 @@ typedef struct FrustumWork {
 } FrustumWork;
 
 extern FrustumWork *lbl_801A66CC;
-extern f32 lbl_8006D21C(s32 angle);
 extern s16 lbl_8006D2AC(f32 x);
 extern void mathutil_mtxA_rotate_x(s32 angle);
 extern void mathutil_mtxA_rotate_y(s32 angle);

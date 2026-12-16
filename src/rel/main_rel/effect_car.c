@@ -308,8 +308,6 @@ struct EffectCar {
     u8 pad_1a[0x1a];
     u32 field_34;
 };
-extern void lbl_8006E1F0(void *, f32, f32, f32);
-extern void fn_8006E250(void *, void *);
 extern u32 lbl_801A66A0;
 extern u32 lbl_801A66C8;
 extern f32 fn_1_8652C(int index);
@@ -365,7 +363,6 @@ extern void fn_1_6D7BC(Source_6D7BC *src, void *arg1, f32 strength);
 extern void fn_1_6FFA0(Fn6FFA0Car *car, void *arg1, u32 arg2);
 extern void fn_1_714A8(struct Fn1_714A8Car *car, f32 *axis, u32 arg2, f32 size);
 extern void fn_1_7099C(struct fn_1_7099C_Arg0 *arg0, Fn183D28Vec3 *arg1, u32 arg2, f32 arg3, f32 arg4);
-extern void lbl_8006DC6C();
 extern void *fn_1_E54A8(s16 type, s16 index);
 extern s16 fn_1_E5430(s16 index);
 extern void fn_1_A2FC8(s32, f32);
@@ -2034,7 +2031,7 @@ void fn_1_6BFB8(u32 arg0) {
     loc_20.vel.x = FIELD(f32,arg0,0x48) + (v4 * (RAND() - 0.5f));
     loc_20.vel.y = FIELD(f32,arg0,0x4c) + (v4 * (RAND() - 0.5f));
     loc_20.vel.z = FIELD(f32,arg0,0x50) + (v4 * (RAND() - 0.5f));
-    lbl_8006DC6C(arg0 + 0xb8);
+    lbl_8006DC6C((void *)(arg0 + 0xb8));
     fn_8006E2B0(loc_68, &loc_14);
     loc_14.x *= -0.3;
     loc_14.y *= -0.3;
@@ -4157,7 +4154,7 @@ struct fn_1_72318_EffectCar *arg0;
     data.field_0c = 0x25;
     data.field_38 = arg0->field_38;
     data.field_1a = 0xffff;
-    lbl_8006DC6C(&arg0->field_b8, data.field_38);
+    lbl_8006DC6C(&arg0->field_b8);
 
     mathutil_mtxA_set_translate((Vec3 *)vec);
 

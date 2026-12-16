@@ -221,7 +221,6 @@ extern void fn_1_FDC00(void);
 extern void fn_1_14E5E4(void *, f32, s16);
 extern void fn_1_87610(void *, void *);
 extern void fn_1_875B4(void *, f32, void *, s8);
-extern void lbl_8006DC20(void);
 extern void fn_1_FCFA4(void *);
 extern void fn_1_14DBCC(void *);
 extern void fn_1_7F934(void *);
@@ -94210,7 +94209,6 @@ static void interview_place(Vec3 *pos, s16 side) {
 
 
 extern f32 lbl_17_rodata_0[80];
-extern f32 lbl_8006D21C(s32);
 void fn_17_334C(void) {
     f32 scale;
     f32 value;
@@ -94226,7 +94224,6 @@ void fn_17_334C(void) {
 }
 
 
-extern f32 lbl_8006D21C(s32);
 extern f32 lbl_8006D188(s32);
 extern s8 fn_1_A5DC4(void);
 extern u32 lbl_801A66A0;
@@ -94656,7 +94653,6 @@ void fn_17_4540(void) {
 
 
 extern void *fn_80071268(void *, char *);
-extern void lbl_8006D9D8(Vec3 *);
 extern void *fn_1_5448C(void *);
 extern s32 fn_1_548EC(void *);
 extern void fn_1_556B8(void *);
@@ -95513,7 +95509,6 @@ extern u32 lbl_801A63C0;
 extern s8 fn_1_A5DC4(void);
 extern s32 fn_1_4E724(FontDrawPacket *);
 extern void *fn_80071268(void *, char *);
-extern f32 lbl_8006D21C(s32);
 extern void *fn_80077A20(InterviewModel *, void **);
 extern void fn_1_556B8(void *);
 

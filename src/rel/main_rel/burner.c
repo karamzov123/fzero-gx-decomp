@@ -22,7 +22,7 @@ extern void fn_1_9AF80(u32 arg0, u32 arg1, u32 arg2);
 extern u32 lbl_1_rodata_4210;
 extern void fn_80007AB4(u32 *arg0);
 extern void fn_1_9CC6C(void *arg0, s32 arg1);
-extern void lbl_8006D7B0(s32);
+extern void lbl_8006D7B0(void);
 extern s32 lbl_8006D24C(f32, f32);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s32);
@@ -747,7 +747,7 @@ extern void fn_1_9AF80(u32 arg0, u32 arg1, u32 arg2);
 extern u32 lbl_1_rodata_4210;
 extern void fn_80007AB4(u32 *arg0);
 extern void fn_1_9CC6C(void *arg0, s32 arg1);
-extern void lbl_8006D7B0(s32);
+extern void lbl_8006D7B0(void);
 extern s32 lbl_8006D24C(f32, f32);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s32);
@@ -874,8 +874,7 @@ extern u32 fn_1_58C4(void);
 extern void fn_1_9E608(s32, fn_1_98F28_Sprite *);
 extern void fn_1_9EA94(fn_1_98F28_Sprite *);
 extern void fn_1_6A0C(u8, u32);
-extern s32 lbl_8006D9D8(void *);
-extern void lbl_8006D7B0(s32);
+extern void lbl_8006D7B0(void);
 extern void lbl_8006DF44(void);
 extern u32 lbl_801A6D00;
 
@@ -998,7 +997,8 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
 
     if ((1.0f + fwd.z) * b->speed > 0.0f) {
         emit = *(fn_1_98F28_Emitter **)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(0x70, 0x70, 0x10));
-        lbl_8006D7B0(lbl_8006D9D8(&b->pos));
+        lbl_8006D9D8(&b->pos);
+        lbl_8006D7B0();
         sz = (1.7f * fade) * size;
         if (owner->kind == 4) {
             sz *= 0.6f;
@@ -1033,7 +1033,8 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
         if (speed > 1.2f) {
             f32 ex = speed - 1.2f;
             emit = *(fn_1_98F28_Emitter **)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(0xb8, 0xb8, 0x50));
-            lbl_8006D7B0(lbl_8006D9D8(&b->pos));
+            lbl_8006D9D8(&b->pos);
+        lbl_8006D7B0();
             sz = 0.24f + 0.64f * fwd.z;
             psvec_set(&pos, LC_MTX[11], LC_MTX[7], LC_MTX[3]);
             if (pos.z < 0.0f) {

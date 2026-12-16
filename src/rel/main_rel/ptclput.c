@@ -19,7 +19,6 @@ Obj_1_bss_6EA88 lbl_1_bss_6EA88 __attribute__((aligned(8)));
 extern u32 lbl_801A6D00;
 extern void fn_1_9F164(void *);
 extern void fn_1_9F4B4(void *);
-extern void lbl_8006D9D8(void *);
 extern void lbl_8006D7B0(void);
 extern void lbl_8006D848(f32);
 extern u16 lbl_1_bss_6EA94;

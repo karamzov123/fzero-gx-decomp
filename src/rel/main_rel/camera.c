@@ -49,13 +49,11 @@ typedef struct {
 extern void fn_1_BD54(void);
 extern void fn_1_B870(void);
 extern void fn_8006F038(void *, void *, s16);
-extern void lbl_8006DCDC(void);
 extern void fn_1_A2DF4(s32, u32, s32);
 extern s8 fn_1_86624();
 extern s8 fn_1_86634(s32 index);
 extern f32 fn_1_A6FE8(void);
 extern u8 lbl_1_bss_1014;
-extern f32 lbl_8006D6FC(f32 *value, void *target);
 extern s32 fn_1_6514(s32 value);
 extern f32 lbl_1_bss_10C0[6];
 extern fn_1_6BC0_2_CameraObject *fn_1_86254(s32 index);
@@ -509,7 +507,6 @@ extern void fn_8006F4E0(s16 *);
 extern u32 fn_1_A7024(f32, f32, f32, f32);
 extern s32 fn_1_A5DC4(void);
 extern void fn_1_54E00(void *);
-extern void *lbl_8006D784(void *);
 extern s32 fn_80007CDC(f32 *);
 extern s32 fn_80007D58(f32 *);
 extern void *lbl_801A66CC;
@@ -924,7 +921,6 @@ s32 fn_1_6514(s32 value) {
 extern u8 lbl_1_bss_1014;
 
 
-extern f32 lbl_8006D6FC(f32 *value, void *target);
 extern f32 lbl_1_bss_10C0[6];
 
 u32 camera_get_flags(void) {
@@ -1023,7 +1019,6 @@ s32 fn_1_66B8(void *arg0, f32 arg1) {
 extern u8 lbl_1_bss_1014;
 
 
-extern f32 lbl_8006D6FC(f32 *value, void *target);
 extern f32 lbl_1_bss_10C0[6];
 
 
@@ -2251,7 +2246,6 @@ void fn_1_847C(s8 mode) {
 extern u8 lbl_1_bss_1014;
 
 
-extern f32 lbl_8006D6FC(f32 *value, void *target);
 extern f32 lbl_1_bss_10C0[6];
 
 

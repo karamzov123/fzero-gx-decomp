@@ -199,7 +199,6 @@ extern void fn_1_13ABA8(u32);
 extern void fn_1_1380F0(const char *);
 extern void fn_1_133DBC(void *);
 extern void fn_8006F038(Vec *, Vec *, s16);
-extern void lbl_8006DCDC(void);
 extern void fn_80074D08(u32);
 extern void fn_1_520A0(void);
 extern void fn_1_52088(void);

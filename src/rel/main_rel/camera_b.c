@@ -223,13 +223,11 @@ extern u32 fn_1_5910(void);
 extern s32 fn_1_F2F34(void);
 extern void mathutil_mtxA_rotate_x(s16);
 extern u8 fn_1_FA4C0(void);
-extern void lbl_8006DC6C(void *);
 extern void fn_1_862D4(s32, void *);
 extern void fn_1_8636C(int index, void *arg);
 extern void fn_1_8A0C(s16 index);
 extern void fn_1_8B10(fn_1_8B10_CameraObject *camera, CameraOutput *output);
 extern void fn_8006F038(fn_1_90E0_Vec3 *arg0, fn_1_90E0_Vec3 *arg1, s16 arg2);
-extern u32 fn_8006E250(void *, void *);
 extern u16 fn_1_86678(int index);
 extern u8 fn_1_3BB0(u32 arg0);
 extern void *fn_1_86254(int index);
@@ -267,7 +265,6 @@ extern void fn_80008DB4(void *,void *,void *,f32);
 extern void lbl_8006D5A4(void *,void *,void *,f32);
 extern s32 fn_80007D58(f32 *arg0);
 extern s32 fn_80007CDC(f32 *arg0);
-extern void lbl_8006D784(void *);
 extern void fn_8006EDBC(void *,void *,s16 *,s16 *);
 extern void lbl_8006D1BC(s16,f32 *,f32 *);
 extern void lbl_8006D8E4(f32,f32);
@@ -292,10 +289,6 @@ extern CameraStateLocal *lbl_801A66CC;
 extern u32 lbl_1_bss_F5C;
 extern void fn_1_8840(void);
 extern s8 fn_1_86634(s32 index);
-extern f32 lbl_8006D6FC(f32 *value, void *target);
-
-
-
 typedef struct CameraData {
     u8 pad_000[0x118];
     f32 x;
@@ -1202,8 +1195,6 @@ extern s8 fn_1_86634(s32 index);
 
 extern s8 fn_1_86634(s32 index);
 
-extern f32 lbl_8006D6FC(f32 *value, void *target);
-
 typedef union {
     u16 raw;
     struct {
@@ -1370,9 +1361,6 @@ extern s32 fn_80008E30(u32);
 extern s8 fn_1_86634(s32 index);
 
 extern s8 fn_1_86634(s32 index);
-
-extern f32 lbl_8006D6FC(f32 *value, void *target);
-
 
 #include "dolphin/hw_regs.h"
 

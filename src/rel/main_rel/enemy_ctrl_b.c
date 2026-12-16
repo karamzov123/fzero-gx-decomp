@@ -934,8 +934,6 @@ extern u8 lbl_1_data_2BD54[0xA68];
 extern f32 lbl_1_rodata_26F8[22];
 extern const f64 lbl_1_rodata_5C00;
 extern f32 lbl_8006D188(s32);
-extern f32 lbl_8006D21C(u32);
-extern void lbl_8006DC6C(f32 (*mtx)[4]);
 extern u32 lbl_801A66A0;
 extern u32 lbl_801A66B4;
 

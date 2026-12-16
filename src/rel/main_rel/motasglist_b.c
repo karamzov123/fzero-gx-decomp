@@ -17,13 +17,10 @@
 #include "rel/main_rel/motasglist.h"
 
 extern void fn_1_41328(void *arg0);
-extern void lbl_8006D784(void *);
 extern void lbl_8006D7B0(void);
 extern void lbl_8006D5A4(void *a, void *b, void *out, f32 t);
 extern void lbl_8006DD7C(void);
-extern void lbl_8006E1F0(void *, f32, f32, f32);
 extern f32 lbl_8006D188(s32);
-extern void fn_8006E250(void *src, void *dst);
 extern void fn_8006E5FC(void *);
 extern void fn_8006E8DC(void *);
 extern void fn_8006E978(void *out, void *a, void *b);

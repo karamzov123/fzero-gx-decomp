@@ -2376,7 +2376,6 @@ extern const u16 lbl_1_rodata_DD2C[4];
 extern const u16 lbl_1_rodata_DD34[6][3];
 extern f32 lbl_8006D188(s16 angle);
 extern u32 lbl_8006D24C(f32, f32);
-extern f32 lbl_8006D6FC(void *, void *);
 extern u32 lbl_801A63C0;
 extern void *lbl_801A63D0;
 /* The current heap handle of the DOL's allocator (a locked copy of the SDK's OSAlloc.c: OSInitAlloc = OSInitAlloc sets it

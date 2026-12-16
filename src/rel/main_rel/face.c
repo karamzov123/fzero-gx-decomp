@@ -803,7 +803,6 @@ extern void GXCopyTex(void *, u8);
 extern void fn_80007C2C(void);
 extern void fn_80077A18(void);
 extern void *fn_80071268(void *, void *);
-extern void lbl_8006DFE8(void *);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s16);
 extern void mathutil_mtxA_rotate_z(s16);

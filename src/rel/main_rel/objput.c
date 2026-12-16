@@ -92,7 +92,6 @@ extern void *fn_1_5448C(ObjPutVec *pos);
 extern void *fn_1_54448(s32 index);
 extern void *fn_1_548AC(s32 size);
 extern void fn_1_5489C(void *entry, void *node);
-extern void lbl_8006D784(void *mtx);
 extern u16 fn_1_7BE94(void);
 extern void fn_1_7BEAC(u16 value);
 extern s32 fn_1_54F5C(ObjPutVec *center, f32 radius, f32 scale);

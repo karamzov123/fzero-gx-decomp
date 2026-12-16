@@ -240,7 +240,6 @@ extern u16 fn_1_486C4(u32 value);
 extern void fn_1_A7024(f32 fovy, f32 aspect, f32 near, f32 far);
 extern u32 fn_80074D08(u32 arg0);
 extern f32 lbl_1_rodata_26F8[22];
-extern void lbl_8006E0C8(void *);
 extern void fn_1_52070(u32 value);
 extern void fn_1_52088(void);
 extern void fn_1_556B8(void *value);
@@ -249,7 +248,6 @@ extern void fn_1_56000(u8 compareEnable, u8 compareFunc, u8 updateEnable);
 extern void fn_1_A714C(f32 *fovy, f32 *aspect, f32 *near, f32 *far);
 extern void fn_8006F038(Sig_fn_8006F038_Vec3 *, Sig_fn_8006F038_Vec3 *, s16);
 extern void fn_800749B0(u32 index, void *transform);
-extern void lbl_8006DCDC(void);
 extern void *fn_1_12F118(void);
 extern u8* fn_1_36AD0();
 extern void fn_1_49514(const GXColor *value);
@@ -1326,7 +1324,6 @@ typedef struct {
     u8 pad_B4[0x4E0 - 0xB4];
 } EntryObj;
 
-extern u32 lbl_8006DFE8(void *);
 extern void fn_1_8E728(void *, u8);
 extern void fn_1_9250C(void *);
 extern s32 fn_1_12CB04(s16);

@@ -41,7 +41,6 @@ typedef struct {
 } BgForCamera;
 
 extern void fn_1_A7024(f32 fovy, f32 aspect, f32 near, f32 far);
-extern void lbl_8006DCDC(void);
 extern void fn_8006F1F0(Vec3 *arg0, Vec3 *arg1, Vec3 *arg2);
 
 BgForCamera lbl_1_bss_7ADE8;

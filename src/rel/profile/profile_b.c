@@ -77,8 +77,6 @@ extern void fn_1_F7870(void *);
 extern u32 mathutil_mtxA_rotate_x(u32);
 extern u32 mathutil_mtxA_rotate_y(u32);
 extern void fn_8006F038(void *, void *, s16);
-extern void lbl_8006DCDC(void);
-extern void lbl_8006DFE8(void *);
 extern void fn_16_2528(void);
 
 /* wording of a string literal in the USA and the Japanese release */

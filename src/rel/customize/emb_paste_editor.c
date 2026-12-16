@@ -257,7 +257,6 @@ extern void fn_1_4A00(s32, u8, void *);
 extern void fn_1_FDFF4(void);
 extern u32 fn_1_435C(u32);
 extern void fn_1_426C(u32);
-extern void fn_8006E250(void *, void *);
 extern void fn_1_A176C(void *, u32);
 extern s32 fn_1_3F8C(void *, void (*)(void), u32, u32);
 extern s32 fn_1_80CC4(u32, u32, u32, void *);

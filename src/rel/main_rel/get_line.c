@@ -52,7 +52,6 @@ extern u32 fn_1_214C4(void *, u32, f32);
 extern void fn_1_A8EB0(s32, s32);
 extern void fn_1_A8DD4(const char *, ...);
 extern void fn_1_A8E78(const char *);
-extern void lbl_8006DC6C(void *);
 extern void mathutil_mtxA_rotate_z(s32);
 s16 lbl_1_data_3F428 = -1;
 

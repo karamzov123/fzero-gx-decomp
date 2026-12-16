@@ -118,7 +118,6 @@ extern u32 fn_1_149FB4(s32);
 extern void fn_1_A5244(u8);
 extern void fn_1_51564(u16, u16, u16, u16, u16, u16);
 extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
-extern f32 lbl_8006D21C(s32);
 extern f32 lbl_8006D188(s32);
 extern void fn_1_15DD7C(int);
 extern void fn_1_15C6C0(s32, s32);

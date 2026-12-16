@@ -74,9 +74,7 @@ extern u32 lbl_1_bss_38454;
 
 extern f32 lbl_8006D0E8(f32);
 extern void lbl_8006D5A4(CamVec *a, CamVec *b, CamVec *out, f32 t);
-extern void lbl_8006D9D8(void *);
 extern void lbl_8006DF44(void);
-extern void fn_8006E250(CamVec *, CamVec *);
 extern void fn_8006EDBC(CamVec *, CamVec *, s16 *, s16 *);
 extern void fn_8006F3E4(s16 *, s16 *, s16 *);
 extern void fn_8006FB20(void *, f32);

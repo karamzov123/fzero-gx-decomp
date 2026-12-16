@@ -87,8 +87,6 @@ typedef struct GXColor {
 extern void fn_800744F8(GXColor, u32);
 extern void GXSetPixelFmt(AvSysPixelFmt, AvSysZFmt16);
 extern void GXSetDither(u8);
-extern void lbl_8006DCDC(void);
-
 void fn_80070A58(void);
 void *fn_80070CF8(u32 size);
 

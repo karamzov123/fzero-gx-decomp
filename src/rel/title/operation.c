@@ -198,9 +198,6 @@ extern void fn_80072270(f32 *);
 #endif
 extern void fn_800737E4(f32 (*)[4], s32);
 extern f32 lbl_8006D188(s16);
-extern f32 lbl_8006D21C(s32);
-extern void lbl_8006DBE4(void);
-extern void lbl_8006DC20(void);
 extern void mathutil_mtxA_from_quat(f32 *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);

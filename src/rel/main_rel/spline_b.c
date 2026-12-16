@@ -329,7 +329,6 @@ typedef struct F65Mtx { f32 m[3][4]; } F65Mtx;
 extern s32 fn_1_54E34(void *, f32);
 extern void fn_800736C0(u32, F65Color);
 extern s16 lbl_8006D24C(f32, f32);
-extern u32 lbl_8006E0C8(void *);
 extern u32 mathutil_mtxA_rotate_z(s16);
 static inline F65Color F65AssignColor(F65Color *dst, F65Color src) {
     *dst = src;

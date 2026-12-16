@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mathutil.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 
@@ -362,8 +363,6 @@ extern void fn_1_A9FFC(s16 x, s16 y, s16 w, s16 h, GXColor color);
 extern void fn_1_AA538(void);
 /* The result is signed for its caller: fn_1_C8294 tests it with cmpwi. face.c defines it as u32 (lwz, blr fits both). */
 extern void GXPeekARGB(u16 x, u16 y, u32 *color);
-extern void lbl_8006DC6C(f32 (*mtx)[4]);
-
 void fn_1_C47B4(void);
 void fn_1_C487C(void *arg0);
 void fn_1_C4ABC(Machine *car);

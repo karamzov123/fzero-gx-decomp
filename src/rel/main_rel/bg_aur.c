@@ -168,7 +168,6 @@ extern void fn_1_103264(BgAurLight *light, u32 arg);
 extern void *lbl_801A66CC;
 extern void *lbl_801A6D00;
 extern s16 lbl_8006D24C(f32 y, f32 x);
-extern void lbl_8006E0C8(BgAurVec *offset);
 extern void fn_8006E294(BgAurVec *pos);
 extern void mathutil_mtxA_rotate_z(s16 angle);
 extern void fn_800736C0(u32 reg, BgAurColor color);
