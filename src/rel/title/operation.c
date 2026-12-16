@@ -1,6 +1,8 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
 #include "types.h"
+#include "rel/main_rel/objput_api.h"
+#include "rel/main_rel/sound_se.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
@@ -162,7 +164,6 @@ extern void fn_1_4D0A0(void);
 extern void fn_1_4D0D4(void *, f32);
 extern u32 fn_1_5370(s8, u32);
 extern void fn_1_53B14(void *, f32, f32, f32, f32, f32);
-extern void fn_1_556B8(void *);
 extern void fn_1_55FF0(f32);
 extern void fn_1_56000(s32, s32, s32);
 extern void fn_1_5621C(f32, f32, f32, f32);
@@ -170,7 +171,6 @@ extern void fn_1_56298(f32, f32, f32, f32);
 extern OpMachine *fn_1_86254(u32);
 extern void fn_1_985EC(void *);
 extern u32 fn_1_A1588(void *, u32);
-extern void fn_1_A2D84(u32);
 extern f32 fn_1_A6FE8(void);
 extern void fn_1_A7024(f32, f32, f32, f32);
 extern void fn_1_A71CC(void);

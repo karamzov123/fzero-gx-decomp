@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/camera_view.h"
 #include "dol/mathutil.h"
 #include "game/vec3.h"
 #include "rel/main_rel/globals.h"
@@ -31,8 +32,6 @@ struct fn_1_DA7E4_Sub {
 };
 
 
-extern u32 fn_1_58C4();
-
 void fn_1_DA7E4(void) {
     struct fn_1_DA7E4_Sub *obj;
     u32 tmp[4];
@@ -62,7 +61,6 @@ void fn_1_DA7E4(void) {
 
 #include "rel/main_rel/bg_san.h"
 
-extern u32 fn_1_58C4();
 extern void fn_1_DAB1C();
 
 // Applies the background transition after the scene reports readiness.

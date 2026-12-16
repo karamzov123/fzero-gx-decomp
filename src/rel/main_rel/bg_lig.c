@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/camera_view.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dolphin/os/OSArena.h"
 #include "dol/gxutil.h"
@@ -12,8 +13,6 @@ extern u32 lbl_801A66A0;
 
 
 extern u32 lbl_801A66C8;
-extern s32 fn_1_58C4(void);
-
 typedef struct {
     u32 unk0;
     void *data;
@@ -77,7 +76,7 @@ s32 fn_1_D5C70(u32 arg0, u32 *arg1) {
         *arg1 |= 0x01000000;
         break;
     case 6:
-        if (fn_1_58C4() <= 2) {
+        if ((s32)fn_1_58C4() <= 2) {
             *arg1 |= 0x02000000;
             SB0 = 0x1b;
             SB1 = 0x28;
@@ -88,7 +87,7 @@ s32 fn_1_D5C70(u32 arg0, u32 *arg1) {
     case 7:
     case 8:
     case 9:
-        if (fn_1_58C4() <= 2) {
+        if ((s32)fn_1_58C4() <= 2) {
             *arg1 |= 0x02000000;
             SB0 = 0x18;
             SB1 = 0x18;

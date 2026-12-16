@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/sound_se.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dolphin/vi.h"
 #include "dol/gxutil.h"
@@ -128,7 +129,6 @@ extern void fn_1_41A8(void);
 extern void fn_1_426C(s32);
 extern u32 fn_1_435C(void *);
 extern void fn_1_4A00(s32, u8, void *);
-extern s32 fn_1_4C10(void);
 extern s32 fn_1_4CAC(void);
 extern void fn_1_4FEC(void);
 extern s32 fn_1_509C(void);
@@ -181,7 +181,6 @@ extern void fn_1_A1340(void);
 extern void fn_1_A1360(void);
 extern void fn_1_A1364(u32);
 extern void fn_1_A1588(void *, u8);
-extern void fn_1_A2D84(u32);
 extern void fn_1_A5EFC(void);
 #if VERSION == VERSION_JPN
 extern s32 fn_1_A66FC(void);

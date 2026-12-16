@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "rel/main_rel/sound_se.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "rel/main_rel/heap.h"
@@ -60,7 +61,6 @@ extern s32 lbl_3_bss_A179C;
 extern void fn_1_50A90(FontDrawPacket *packet, u32 arg1, u32 arg2, u32 width, u32 height);
 extern s32 fn_1_4FC50(const FontDrawPacket *packet, u32 format, u16 width, u16 height, void *pixels);
 extern s8 fn_1_A5DC4(void);
-extern void fn_1_A2D84(u32 sound);
 extern f32 lbl_8006D188(s32 angle);
 extern f32 lbl_8006D118(f32 *scale, f32 value);
 extern void fn_3_BD98(void);

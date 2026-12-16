@@ -1,4 +1,6 @@
 #include "rel/main_rel/course_background.h"
+#include "rel/main_rel/sound_se.h"
+#include "rel/main_rel/camera_view.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
@@ -290,10 +292,8 @@ extern void fn_1_3CC4(void);
 extern void fn_1_41A8(void);
 extern void fn_1_4310(u32);
 extern void fn_1_4A00(s32, u8, u32);
-extern int fn_1_4C10(void);
 extern void fn_1_5124(u32, u32);
 extern void fn_1_5370(s32, s32);
-extern u32 fn_1_58C4(void);
 extern void fn_1_5948(s16);
 extern void fn_1_627C(s16);
 extern void fn_1_6400(void);
@@ -361,7 +361,6 @@ extern void fn_1_A0680(void);
 extern void fn_1_A0AA4(void);
 extern void fn_1_A1588(void *, u32);
 extern void fn_1_A2A70(s32, s16);
-extern void fn_1_A2D84(u32);
 extern f32 fn_1_A71AC(void);
 extern void fn_1_A8DD4(const char *, ...);
 extern void fn_1_A8E78(const char *);

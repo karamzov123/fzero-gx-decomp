@@ -1,4 +1,5 @@
 #include "dol/av_model_archive.h"
+#include "rel/main_rel/camera_view.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dolphin/os/OSArena.h"
 #include "dol/gxutil.h"
@@ -50,8 +51,6 @@ extern int fn_1_458A0(void *file, void *buffer, u32 size, u32 offset);
 extern int fn_1_45850(void *file);
 extern void fn_1_12860(void *src, void *dst);
 extern void fn_1_12F78(void *file, void *dst);
-extern s32 fn_1_58C4(void);
-extern u32 fn_1_5910(void);
 extern void fn_1_5948(s32 index);
 extern void fn_1_627C(s32 index);
 extern s32 fn_1_66B8(void *pos, f32 radius);

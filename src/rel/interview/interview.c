@@ -1,4 +1,6 @@
 #include "types.h"
+#include "rel/main_rel/objput_api.h"
+#include "rel/main_rel/sound_se.h"
 #include "dol/gxutil.h"
 #include "dolphin/os/OSTime.h"
 #include "dolphin/os/OSCache.h"
@@ -93136,7 +93138,6 @@ void fn_17_6C8(void) {
 extern s32 fn_1_C24A4(void);
 extern u8 fn_1_B7C00(void);
 extern void fn_1_4A00(s32, u8, void *);
-extern s32 fn_1_4C10(void);
 extern void fn_1_A2A70(s32, s32);
 extern void ADXT_Stop(void *);
 extern void fn_1_3FDA8(void *, void *);
@@ -93522,7 +93523,6 @@ extern void fn_1_97204(void *, const char *);
 extern void fn_1_A2A70(s32, s32);
 extern void fn_1_A1588(void *, u32);
 extern void fn_1_A2E24(u32, u32, s32);
-extern void fn_1_A2D84(u32);
 extern void fn_1_15B654(void);
 extern void ADXT_SetOutVol(void *, s32);
 extern void ADXT_Stop(void *);
@@ -93709,9 +93709,6 @@ extern u8 lbl_1_bss_25E98;
 extern u32 fn_1_FA5E0(s16, u8);
 extern void fn_1_FA5A8(s16, u8);
 extern u8 fn_1_B7C00(void);
-extern void fn_1_A2D84(u32);
-
-
 /* retail computes the colour fades with separate fmul and fadd, never fmadd */
 void fn_17_1DA4(void) {
     s16 dir;
@@ -94284,8 +94281,6 @@ void fn_17_3410(void) {
 }
 
 extern void mathutil_mtxA_rotate_y(s16);
-extern void fn_1_556B8(void *);
-
 void tv_logo_disp(void) {
     void *object;
     s16 i;
@@ -94655,7 +94650,6 @@ void fn_17_4540(void) {
 extern void *fn_80071268(void *, char *);
 extern void *fn_1_5448C(void *);
 extern s32 fn_1_548EC(void *);
-extern void fn_1_556B8(void *);
 extern void RobDispClip(void *);
 
 void fn_17_456C(void) {
@@ -94934,8 +94928,6 @@ typedef struct InterviewValue { void *value_0; } InterviewValue;
 typedef struct fn_17_4E54_InterviewEntry { InterviewValue *value_0; u8 pad_4[8]; } fn_17_4E54_InterviewEntry;
 
 extern void mathutil_mtxA_rotate_y(s16);
-extern void fn_1_556B8(void *);
-
 void fn_17_4E54(void) {
     f32 angle = lbl_17_bss_2C;
     u8 matrix[0x30];
@@ -95510,8 +95502,6 @@ extern s8 fn_1_A5DC4(void);
 extern s32 fn_1_4E724(FontDrawPacket *);
 extern void *fn_80071268(void *, char *);
 extern void *fn_80077A20(InterviewModel *, void **);
-extern void fn_1_556B8(void *);
-
 static inline s32 interview_rand(void) {
     lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
     return (lbl_801A63C0 >> 16) & 0x7FFF;

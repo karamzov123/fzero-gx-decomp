@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "rel/main_rel/sound_se.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
@@ -292,7 +293,6 @@ extern void fn_1_484CC(u32);
 extern void fn_1_49514(GXColor);
 extern void fn_1_49528(GXColor);
 extern u32 fn_1_4A00(u32, u32, u32);
-extern int fn_1_4C10(void);
 extern void fn_1_4D0A0(void);
 extern void fn_1_4D274(GXColor *, f32);
 extern void fn_1_4D2AC(void *, f32, f32);
@@ -308,7 +308,6 @@ void fn_1_517EC(FontDrawPacket* packet, s16 x, s16 y, s16 width, s16 height, s16
 extern void fn_1_53BD8(void *, f32, f32, f32, f32, f32);
 extern void fn_1_53E40(void *, f32, f32, f32, f32, f32, char *);
 s32 fn_1_A176C(u32, s32);
-extern void fn_1_A2D84(u32);
 extern s8 fn_1_A5DC4(void);
 extern void fn_1_A6840(u32);
 extern void fn_1_AA6D8(u32, u32, void *);

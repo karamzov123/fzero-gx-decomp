@@ -1,4 +1,6 @@
 #include "types.h"
+#include "rel/main_rel/objput_api.h"
+#include "rel/main_rel/sound_se.h"
 #include "dolphin/vi.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
@@ -213,7 +215,6 @@ extern void fn_1_56000(u8, u8, u8);
 extern void fn_1_56018(s32);
 extern void fn_1_560F0(s32, void *);
 extern void fn_1_55FF0(f32);
-extern void fn_1_556B8(void *);
 extern void fn_1_A722C(void);
 extern void fn_1_49514(GXColor *);
 extern void fn_1_4CF3C(f32, const char *, ...);
@@ -238,7 +239,6 @@ extern u32 fn_1_435C(u32);
 extern u32 fn_1_4404(void);
 extern void fn_1_4A00(u32, u32, u32);
 extern void fn_1_4CC0(void);
-extern s32 fn_1_4C10(void);
 extern void fn_1_4E060(void);
 extern void fn_1_5370(s32, s32);
 extern u32 fn_1_5948(u32);
@@ -275,7 +275,6 @@ extern u32 fn_1_9A770(u32);
 extern void fn_1_A0680(void);
 extern void fn_1_A0AA4(void);
 extern void fn_1_A1588(void *, u32);
-extern void fn_1_A2D84(u32);
 extern void fn_1_A8F78(void);
 extern void fn_1_C2454(void);
 extern s32 fn_1_C24A4(void);

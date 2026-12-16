@@ -1,6 +1,9 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and dot products of the math library's inline-asm kernels. */
 #include "types.h"
+#include "rel/main_rel/objput_api.h"
+#include "rel/main_rel/frustum.h"
+#include "rel/main_rel/camera_view.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
@@ -2650,11 +2653,9 @@ extern void fn_1_4730(u32 value, u32 count, u32 size, const char *file, int line
 extern void *fn_1_5448C(void *);
 extern void fn_1_5489C(void *, void *);
 extern void *fn_1_548AC(u32 size);
-extern s32 fn_1_54E34(void *, f32);
 extern void fn_1_55210(void *);
 extern void fn_1_5557C(void *object);
 extern void fn_1_555D0(void *object);
-extern void fn_1_556B8(void *);
 extern void fn_1_557C4(void *);
 extern void fn_1_55FC4(f32);
 extern void fn_1_55FF0(f32);
@@ -2670,8 +2671,6 @@ extern void fn_1_58114(void);
 extern void fn_1_58158(void);
 extern void fn_1_5819C(void);
 extern s32 fn_1_581AC(u16, u16, void *);
-extern u32 fn_1_58C4(void);
-extern s32 fn_1_5910(void);
 extern s32 fn_1_66B8(void *, f32);
 extern void fn_1_680F8(void);
 extern void fn_1_681C(u8, EffVec3 *);

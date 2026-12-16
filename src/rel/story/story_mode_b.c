@@ -1,4 +1,6 @@
 #include "types.h"
+#include "rel/main_rel/sound_se.h"
+#include "rel/main_rel/heap.h"
 #include "dolphin/os/OSError.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
@@ -120,7 +122,6 @@ typedef struct {
 } ActionCar;
 typedef struct { u8 pad[0x390]; u32 flags390; } Racer;
 
-extern int fn_1_4C10(void);
 extern int fn_1_4CAC(void);
 extern int fn_1_40F44(void);
 extern u32 fn_1_3ED8C(u32,u32,u32,u32,u32,u32,u32);
@@ -143,7 +144,6 @@ extern void fn_1_8D988(void);
 extern void fn_1_8DAB4(void);
 extern void camera_set_entry_field_0xa8(u8,s16);
 extern s32 fn_1_3F1AC(void);
-extern void fn_1_A2D84(u32);
 extern u32 fn_1_A1588(void *,u32);
 extern void *lbl_1_bss_84[];
 extern u32 lbl_1_bss_6F23C;

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/frustum.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
@@ -104,7 +105,6 @@ extern void fn_80077BAC(void *);
 extern void fn_1_5489C(void *, void *);
 extern void *fn_1_548AC(u32 size);
 extern void *fn_1_54384(f32);
-extern s32 fn_1_54E34(void *, f32);
 extern int fn_1_56724(void);
 extern s32 fn_1_66B8(s32, f32);
 extern void fn_1_870BC(void *, s32, void *, s32, s32, f32);

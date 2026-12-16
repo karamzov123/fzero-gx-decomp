@@ -184,7 +184,6 @@ extern void fn_1_41A8(u32);
 extern void fn_1_3C78(void);
 extern s32 fn_1_3F8C(const char *, void (*)(void), u32, u32);
 extern void fn_1_4A00(s32, u8, u32);
-extern int fn_1_4C10(void);
 extern void fn_1_157940(void);
 extern s32 fn_1_157920(void);
 extern s32 fn_1_157930(void);

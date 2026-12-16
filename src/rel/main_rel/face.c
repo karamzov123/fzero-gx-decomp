@@ -1,4 +1,6 @@
 #include "types.h"
+#include "rel/main_rel/objput_api.h"
+#include "rel/main_rel/camera_view.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
@@ -604,7 +606,6 @@ typedef struct FaceEntry {
 
 
 
-extern u32 fn_1_58C4(void);
 extern void fn_1_D2F50(void);
 extern void fn_1_D2F84(void);
 
@@ -783,7 +784,6 @@ typedef struct { f32 m[12]; } FaceMtx;
 extern FaceMtx *lbl_801A6D00;
 extern u32 lbl_801A66A0;
 
-extern u32 fn_1_58C4(void);
 extern void fn_1_D2F50(void);
 extern void fn_1_D2F84(void);
 extern void fn_1_550A8(void);
@@ -791,7 +791,6 @@ extern void fn_1_550E0(void);
 extern void fn_1_56298(f32, f32, f32, f32);
 extern f32 fn_1_867F8(u32);
 extern FaceRacer *fn_1_86254(u32);
-extern void fn_1_556B8(void *);
 extern void C_MTXPerspective(f32 (*)[4], f32, f32, f32, f32);
 extern void fn_800737E4(f32 (*)[4], s32);
 extern void fn_8006F120(FaceVec_2 *, FaceVec_2 *);

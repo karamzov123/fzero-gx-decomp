@@ -1,10 +1,9 @@
 #include "types.h"
+#include "rel/main_rel/sound_se.h"
 #include "game/pad.h"
 
 
 extern GamePad lbl_1_bss_9F8[4];
-
-extern void fn_1_A2D84(u32);
 
 s32 fn_4_0(u32 out0, u32 a, u32 b, s32 index, u32 select)
 {

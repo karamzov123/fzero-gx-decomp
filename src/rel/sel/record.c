@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "rel/main_rel/sound_se.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mem_util.h"
@@ -17,7 +18,6 @@ extern void fn_1_14BD94(void *);
 #include "game/pad.h"
 extern GamePad lbl_1_bss_9F8[4];
 extern u8 lbl_1_bss_8B3A0[0x9f];
-extern void fn_1_A2D84(void *);
 extern void fn_1_14BCBC(void *, u8);
 extern u8 lbl_1_bss_8E51D;
 extern s16 fn_1_12EF24(s16, s16);
@@ -213,7 +213,7 @@ u8 fn_10_26000(void) {
     flags = lbl_1_bss_9F8[0].pressed.buttons;
     if (((flags >> 11) & 1) != 0) {
         // fzgx-allow: A1 target hardware address
-        fn_1_A2D84((void *)0xA9011100); // fzgx-allow: A2 target hardware address
+        fn_1_A2D84(0xA9011100);
         fn_10_26424();
         lbl_10_bss_55CE1 = 1;
     }
@@ -326,7 +326,7 @@ u8 fn_10_26434(void) {
         (lbl_1_bss_9F8[0].repeat.analog & 1)) {
         if (lbl_10_bss_55CE2 == 1) {
             lbl_10_bss_55CE2 = 0;
-            fn_1_A2D84((void *)0xA9011300); // fzgx-allow: A2 sound ID
+            fn_1_A2D84(0xA9011300);
         }
     }
 
@@ -334,12 +334,12 @@ u8 fn_10_26434(void) {
         (((lbl_1_bss_9F8[0].repeat.analog >> 1) & 1))) {
         if (lbl_10_bss_55CE2 == 0) {
             lbl_10_bss_55CE2 = 1;
-            fn_1_A2D84((void *)0xA9011300); // fzgx-allow: A2 sound ID
+            fn_1_A2D84(0xA9011300);
         }
     }
 
     if (((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1)) {
-        fn_1_A2D84((void *)0xA9011100); // fzgx-allow: A2 sound ID
+        fn_1_A2D84(0xA9011100);
         if (lbl_10_bss_55CE2 == 0) {
             return 1;
         }
@@ -349,7 +349,7 @@ u8 fn_10_26434(void) {
     }
 
     if (((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1)) {
-        fn_1_A2D84((void *)0xA9011000); // fzgx-allow: A2 sound ID
+        fn_1_A2D84(0xA9011000);
         return 2;
     }
 

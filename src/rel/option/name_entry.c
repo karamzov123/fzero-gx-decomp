@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/sound_se.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
@@ -72,7 +73,6 @@ extern u32 fn_1_412A0(u32);
 extern void fn_1_47F74(s32);
 extern u32 fn_1_48140(u32);
 extern u32 fn_1_A8F78(void);
-extern void fn_1_A2D84(u32);
 extern s32 fn_1_14CEB8(u32);
 extern u32 fn_1_134AD4(void);
 extern void fn_1_133DBC(void *);

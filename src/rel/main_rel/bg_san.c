@@ -1,6 +1,8 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
 #include "version.h"
+#include "rel/main_rel/frustum.h"
+#include "rel/main_rel/camera_view.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
@@ -38,7 +40,6 @@ extern void fn_1_D8388(void *obj);
 extern void fn_1_627C(s32 index);
 struct LigDrawEntry;
 extern void fn_1_D7B7C(struct LigDrawEntry *base);
-extern s32 fn_1_54E34(void *obj, f32 value);
 struct LigLightObj;
 extern void fn_1_D83E4(struct LigLightObj *obj, u32 index);
 struct LigSeg;
@@ -64,7 +65,6 @@ void fn_1_D720C(void) {
 
 #include "rel/main_rel/bg_lig.h"
 
-extern s32 fn_1_58C4(void);
 extern void fn_1_D79E4(void *);
 extern u8 fn_1_5300(void);
 extern void fn_1_77B80(u32);
@@ -140,9 +140,6 @@ extern void fn_1_D8388(void *obj);
 extern void fn_1_627C(s32 index);
 struct LigDrawEntry;
 extern void fn_1_D7B7C(struct LigDrawEntry *base);
-extern s32 fn_1_54E34(void *obj, f32 value);
-
-extern s32 fn_1_58C4(void);
 extern void fn_1_5948(s32 index);
 extern void fn_1_D8388();
 extern void fn_1_627C(s32 index);
@@ -401,7 +398,6 @@ typedef struct {
 
 
 
-extern s32 fn_1_54E34(void *obj, f32 value);
 extern void *fn_1_5448C(LigDrawEntry *entry);
 extern void fn_1_D7C44(struct LigEvt *);
 
@@ -605,8 +601,6 @@ void fn_1_D7EF4(LigParticle *e, u32 index) {
     e->count = 15;
 }
 
-extern s32 fn_1_58C4(void);
-
 // Initializes each lighting entry while the lighting system is available.
 void fn_1_D8388(void *obj) {
     u8 *entry = obj;
@@ -650,7 +644,6 @@ extern void fn_1_681C(u8 index, void *out);
 extern void fn_1_6898(u8, LigVec *);
 extern void fn_1_6914(u8, LigVec *);
 extern s16 camera_get_mode(void);
-extern s32 fn_1_58C4(void);
 extern f32 fn_1_8652C(s32);
 extern u32 fn_1_1FB80(LigVec *, s32);
 extern s32 fn_1_66B8(void *, f32);
@@ -772,8 +765,6 @@ typedef struct {
     f32 scale;
 } fn_1_D8784_LigEntry;
 
-extern s32 fn_1_58C4(void);
-
 // Queues callbacks for eligible lig entries.
 void fn_1_D8784(fn_1_D8784_LigObject *obj) {
     void *callback_data;
@@ -831,7 +822,6 @@ typedef struct {
 } LigObject;
 
 extern void mathutil_mtxA_rotate_z(s16 angle);
-extern s32 fn_1_58C4(void);
 extern void fn_1_681C(u8 index, void *out);
 #define LIG_CLAMP01(x) ((x) < 0.0f ? 0.0f : ((x) > 1.0f ? 1.0f : (x)))
 

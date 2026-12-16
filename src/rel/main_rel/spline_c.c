@@ -1,6 +1,7 @@
 /* main_rel spline_c.c (original name unknown): fn_1_F75D8..fn_1_F79C8.
    Owns .text 0xF75D8..0xF7A20, .rodata 0x6E20..0x6E38 and .bss 0x7F050..0x7F0A0. */
 #include "types.h"
+#include "rel/main_rel/camera_view.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
 #include "version.h"
@@ -66,7 +67,6 @@ s32 lbl_1_bss_7F070[4];
 LightColor_F75D8 lbl_1_bss_7F080[4];
 s32 lbl_1_bss_7F090[4];
 
-extern s32 fn_1_5910(void);
 extern void fn_1_7BB80(LightObj_F75D8 *, s32);
 extern void fn_1_7BCCC(Triple_80074D28 *);
 extern void fn_1_7BD6C(s32);

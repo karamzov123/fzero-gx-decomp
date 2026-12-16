@@ -1,4 +1,6 @@
 #include "rel/main_rel/machine_display.h"
+#include "rel/main_rel/objput_api.h"
+#include "rel/main_rel/sound_se.h"
 #include "dol/gxutil.h"
 #include "dolphin/os/OSTime.h"
 #include "dol/mathutil.h"
@@ -115,7 +117,6 @@ extern void fn_1_A0AA4(void);
 extern u32 fn_1_A1588(struct Sig_ADXT_Stop_ADXTHandle *, u32);
 extern void fn_1_3EF14(void *);
 extern u32 fn_1_12F1E8(u32);
-extern u32 fn_1_A2D84(u32);
 extern void fn_1_133DBC(void *);
 extern u32 fn_1_134AD4(void);
 extern u32 fn_1_13DC54(void);
@@ -287,7 +288,6 @@ extern char *fn_1_14FEAC(s16, s16, s16, char *, s16);
 extern void fn_1_1380F0(void *);
 extern void fn_1_13D02C(void);
 extern u32 lbl_801A66C0;
-extern s32 fn_1_4C10(void);
 extern s32 fn_1_12F228(void);
 extern s32 lbl_1_bss_7180C;
 extern u32 lbl_1_bss_6EAB4;
@@ -3646,7 +3646,6 @@ extern void fn_1_A71CC(void);
 extern f32 fn_1_A6FE8(void);
 extern void fn_1_A7024(f32, f32, f32, f32);
 extern void fn_1_56000(u8, u8, u8);
-extern void fn_1_556B8(void *);
 extern void fn_1_A722C(void);
 extern s32 fn_1_F8D10(void);
 extern void fn_1_F8D38(s32);

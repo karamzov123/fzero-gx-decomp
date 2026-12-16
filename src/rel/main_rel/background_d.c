@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/frustum.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
@@ -21,7 +22,6 @@ typedef struct {
 } BgSprite;
 
 extern u32 lbl_801A6D00;
-extern s32 fn_1_54E34(void *arg0, f32 arg1);
 /* The color is passed by value: MWCC copies it to the stack and passes the copy's address. */
 extern void fn_800736C0();
 extern void lbl_8006E1D8(void *, f32, f32, f32);
@@ -262,7 +262,6 @@ void fn_1_9EDE8(BackgroundQuad *quad) {
     GXTexCoord2f32(0.0f, 1.0f);
 }
 
-extern s32 fn_1_54E34(void *, f32);
 extern void fn_800736C0();
 extern void lbl_8006E1D8(void *, f32, f32, f32);
 void fn_1_9F164(BackgroundQuad *quad) {

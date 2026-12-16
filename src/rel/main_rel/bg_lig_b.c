@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "version.h"
+#include "rel/main_rel/camera_view.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
 #include "types.h"
@@ -44,7 +45,6 @@ extern u32 lbl_801A66A0;
 extern u32 lbl_801A63C0;
 
 extern s32 fn_1_66B8(void *arg0, f32 arg1);
-extern s32 fn_1_58C4(void);
 extern void fn_1_681C(u8 index, void *out);
 extern u32 fn_1_584AC(void);
 extern s16 fn_1_58E3C(void *source);

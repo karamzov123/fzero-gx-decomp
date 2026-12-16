@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "rel/main_rel/sound_se.h"
 #include "version.h"
 #include "game/pad.h"
 #include "ppc_intrinsics.h"
@@ -31,7 +32,6 @@ typedef struct StickInput {
 extern StickInput lbl_1_bss_BF0[];
 extern GamePad lbl_1_bss_D58;
 extern GamePad lbl_1_bss_9F8[4];
-extern void fn_1_A2D84(u32);
 extern const FontDrawPacket lbl_1_rodata_26F8;
 extern u32 lbl_801A66A0;
 #if VERSION == VERSION_PAL

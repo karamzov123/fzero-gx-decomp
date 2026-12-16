@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "rel/main_rel/heap.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
@@ -1265,7 +1266,6 @@ extern void SelChallengerWaitDisp(void);
 extern void fn_10_1B660(void);
 extern void fn_1_7B558(u32, u32, u32, u32, u32, u32, f32);
 extern void SelModeDisp(void);
-extern int fn_1_4C10(void);
 extern s16 fn_10_C258(SelContext *self, s32 index);
 extern s32 fn_1_12F228(void);
 extern u8 fn_1_B7C00(void);

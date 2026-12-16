@@ -1,4 +1,6 @@
 #include "types.h"
+#include "rel/main_rel/objput_api.h"
+#include "rel/main_rel/frustum.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
@@ -3157,8 +3159,6 @@ extern void fn_1_43120(void *object, u32 index, Vec3 *vector);
 extern s32 fn_1_465D0(char *path, s32 arg1);
 extern void *fn_1_5448C(void *);
 extern s32 fn_1_548EC(void *arg0);
-extern s32 fn_1_54E34(void *, f32);
-extern void fn_1_556B8(void *);
 extern void fn_1_557C4(Node92554 *);
 extern void fn_1_55924(Node92554 *, s32);
 extern void fn_1_56018(s32);

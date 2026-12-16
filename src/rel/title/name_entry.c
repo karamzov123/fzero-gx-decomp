@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/sound_se.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
@@ -68,7 +69,6 @@ extern void *lbl_1_data_418D4[];
 extern const FontDrawPacket lbl_1_rodata_26F8;
 
 extern void fn_1_435C(u32);
-extern void fn_1_A2D84(u32);
 extern u32 fn_1_4060(void);
 extern void fn_1_49514(NameEntryRGBA);
 extern void *fn_800793D4(void *, s32, u32);

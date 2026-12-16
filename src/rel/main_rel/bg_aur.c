@@ -1,5 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "rel/main_rel/frustum.h"
+#include "rel/main_rel/camera_view.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
@@ -153,10 +155,8 @@ extern void fn_1_9AD54(void);
 extern void fn_1_9AD88(void);
 extern u32 fn_1_9D260(void);
 extern s16 fn_1_3F0C8(Obj_1_data_2A7E0 *state);
-extern s32 fn_1_54E34(BgAurVec *pos, f32 radius);
 extern f32 fn_1_A71AC(void);
 extern s16 fn_1_58E3C(BgAurParticle *particle);
-extern u32 fn_1_58C4(void);
 extern void fn_1_5948(u32 index);
 extern void fn_1_627C();
 extern s16 camera_get_mode(void);

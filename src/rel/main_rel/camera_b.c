@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "rel/main_rel/camera_view.h"
 #include "dol/mathutil.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/camera.h"
@@ -218,8 +219,6 @@ typedef struct CameraStateLocal {
 extern void *fn_1_868C0(s8 index);
 extern s8 fn_1_A5DC4(void);
 extern f32 fn_1_A888(void *arg0);
-extern s32 fn_1_58C4(void);
-extern u32 fn_1_5910(void);
 extern s32 fn_1_F2F34(void);
 extern void mathutil_mtxA_rotate_x(s16);
 extern u8 fn_1_FA4C0(void);

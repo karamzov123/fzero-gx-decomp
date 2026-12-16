@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/heap.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dolphin/vi.h"
 #include "dol/gxutil.h"
@@ -63,7 +64,6 @@ extern void fn_8007423C(u32 x, u32 y, u32 w, u32 h);
 extern void fn_800743C4(s32 w, u32 h);
 extern void fn_1_3308(void);
 extern void fn_1_4A00(s32 arg0, s32 arg1, u32 arg2);
-extern s32 fn_1_4C10(void);
 extern void fn_1_49514(ProgColor *color);
 #if VERSION == VERSION_PAL
 extern u32 OSGetEuRgb60Mode(void);

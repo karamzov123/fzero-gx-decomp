@@ -1,4 +1,5 @@
 #include "msl/math.h"
+#include "rel/main_rel/camera_view.h"
 #include "dol/mathutil.h"
 #include "types.h"
 #include "version.h"
@@ -907,8 +908,6 @@ extern u32 fn_1_52968(u32, u32, const char *, f32, ...);
 extern u8 fn_1_5348(void);
 extern void fn_1_53830(u32, f32, u8, GXColor *, GXColor *);  /* fzgx-allow: S2 prototype matches the definition in font.c */
 extern u32 fn_1_584AC(void);
-extern u32 fn_1_58C4(void);
-extern u32 fn_1_5910();
 extern s16 fn_1_7B054(void);
 extern int fn_1_8623C(void);
 extern Progress *fn_1_8627C(s32 index);
@@ -2066,7 +2065,7 @@ void fn_1_CA2A4(int self) {
     s32 count;
     s32 max;
 
-    if (((((u32 *)&lbl_1_data_3D544)[fn_1_5910(self)] >> 29) & 1) == 0) {
+    if (((((u32 *)&lbl_1_data_3D544)[fn_1_5910()] >> 29) & 1) == 0) {
         return;
     }
     count = fn_1_86810( (int)(void *)(self)) + 1;
@@ -2151,7 +2150,7 @@ void fn_1_CA690(int self, int arg1, int arg2) {
     s32 count;
     s32 max;
 
-    if (((((u32 *)&lbl_1_data_3D544)[fn_1_5910(self)] >> 29) & 1) == 0) {
+    if (((((u32 *)&lbl_1_data_3D544)[fn_1_5910()] >> 29) & 1) == 0) {
         return;
     }
     count = fn_1_86810(self) + 1;
@@ -2871,7 +2870,7 @@ void fn_1_CD51C(int object) {
     Fn1Cd51cObject *state;
     f32 factor;
 
-    index = fn_1_5910(object);
+    index = fn_1_5910();
     if (((((u32 *)&lbl_1_data_3D544)[index] >> 19) & 1) == 0) {
         return;
     }
@@ -3537,7 +3536,7 @@ void fn_1_CF5B0(s32 self) {
     s32 var_r30;
     s32 var_r31;
 
-    if (((((u32 *)&lbl_1_data_3D544)[fn_1_5910(self)]) >> 17) & 1) {
+    if (((((u32 *)&lbl_1_data_3D544)[fn_1_5910()]) >> 17) & 1) {
         fn_1_3EF14(&lbl_1_bss_3C30);
         if (lbl_1_bss_3C30.unk_0 & 0x40000) {
             var_r30 = 0;

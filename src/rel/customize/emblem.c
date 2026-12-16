@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/sound_se.h"
 #include "dol/mem_util.h"
 #include "rel/main_rel/heap.h"
 #include "version.h"
@@ -33,7 +34,6 @@ extern void fn_1_4A00(s32, u8, u32);
 extern void fn_1_47F74(s32);
 extern void fn_1_48140(int);
 extern void fn_1_A176C(u32, u32);
-extern void fn_1_A2D84(u32);
 extern void fn_1_4CC0(void);
 extern int fn_1_B7E98(int);
 extern u8 fn_1_B8338(int);

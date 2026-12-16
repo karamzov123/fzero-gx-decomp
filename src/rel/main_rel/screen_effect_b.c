@@ -1,5 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "rel/main_rel/objput_api.h"
+#include "rel/main_rel/camera_view.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
@@ -330,7 +332,6 @@ extern void fn_1_46EA8(u32 value);
 extern void fn_1_12620(s32 arg0);
 extern s32 fn_1_46DC4(s32 value);
 extern s16 fn_1_6B48(s32 index);
-extern s32 fn_1_58C4(void);
 extern s32 fn_1_6F84(void);
 extern u32 fn_1_1FB80(void *pos, u32 mask);
 extern void fn_1_7A6B4(void);
@@ -386,7 +387,6 @@ extern void fn_1_A7024(f32 fovy, f32 aspect, f32 near, f32 far);
 extern void fn_1_F7870(void *value);
 extern void fn_1_55FF0(f32 scale);
 extern void fn_1_5621C(f32 r, f32 g, f32 b, f32 a);
-extern void fn_1_556B8(void *value);
 extern void fn_1_A722C(void);
 extern f32 fn_1_A71AC(void);
 extern void *fn_1_7A67C(EffectTable *table);

@@ -1,4 +1,6 @@
 #include "types.h"
+#include "rel/main_rel/objput_api.h"
+#include "rel/main_rel/camera_view.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
@@ -14,7 +16,6 @@ extern void fn_1_9AD54(void);
 extern void fn_1_103F58(void *arg);
 extern void fn_1_9AD88(void);
 extern void fn_1_9A508(void);
-extern s32 fn_1_5910();
 extern void *fn_1_9D260();
 extern void fn_1_103D28(void *arg0, u32 arg1, f32 arg2);
 extern void fn_1_72648(void);
@@ -51,7 +52,6 @@ void fn_1_9AD54(void);
 
 void fn_1_DCB10(void);
 void fn_1_DC454();
-s32 fn_1_58C4(void);
 s32 fn_1_5948();
 void fn_1_DC648();
 void fn_1_627C(s32);
@@ -311,7 +311,6 @@ extern void lbl_8006D860(f32, f32, f32);
 extern void fn_80072B7C(s32);
 extern void fn_1_56000(u8, u8, u8);
 extern void fn_1_560F0(s32, f32 (*)[4]);
-extern void fn_1_556B8(void *);
 extern void fn_80074A6C(void);
 extern void fn_80072270(f32 *);
 

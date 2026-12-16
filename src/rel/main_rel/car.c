@@ -1,4 +1,7 @@
 #include "rel/main_rel/course_background.h"
+#include "rel/main_rel/objput_api.h"
+#include "rel/main_rel/frustum.h"
+#include "rel/main_rel/camera_view.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
@@ -2644,12 +2647,10 @@ extern s32 fn_1_465D0(char *path, s32 arg1);
 extern s32 fn_1_46C70();
 extern void fn_1_4FC50(u32, u32, u16, u16, u32);
 extern void DrawOrdSys(void);
-extern s32 fn_1_54E34(void *, f32);
 extern void fn_1_550A8(void);
 extern void fn_1_550E0(void);
 extern void fn_1_55210(void *);
 extern void fn_1_55628(Sig_fn_1_55628_Fn1_55628Object *);
-extern void fn_1_556B8(void *);
 extern void fn_1_55FD0(f32, f32, f32);
 extern void fn_1_55FF0(f32);
 extern void fn_1_56018(s32);
@@ -2664,9 +2665,7 @@ extern void fn_1_568EC(void *, void *, void *);
 extern void fn_1_568F8(void *);
 extern void fn_1_56D4C(void *);
 extern void fn_1_5745C(void *, GXColor *);
-extern s32 fn_1_58C4(void);
 extern s16 fn_1_58E3C(void *);
-extern u32 fn_1_5910(void);
 extern void fn_1_591A0(s32 id);
 extern void fn_1_681C(u32, void *);
 extern void fn_1_68B6C(s8, s8);

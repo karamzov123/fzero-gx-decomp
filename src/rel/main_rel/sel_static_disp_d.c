@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "rel/main_rel/objput_api.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
@@ -27,7 +28,6 @@ extern void fn_800711A8(void *arg0);
 extern void *fn_1_36AD0(s16 arg0, u32 arg1);
 extern s32 fn_1_465D0(char *path, s32 arg1);
 extern void fn_1_55210(void *value);
-extern void fn_1_556B8(void *value);
 extern void fn_1_55FF0(f32 scale);
 extern void fn_1_8019C(void *arg0);
 extern void fn_1_12AB38(const char *arg0);

@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "rel/main_rel/sound_se.h"
 #include "font.h"
 
 typedef struct { u8 r, g, b, a; } Color8;
@@ -37,7 +38,6 @@ extern void fn_1_1554D0(void);
 extern void fn_1_14BCBC(void *, u32);
 extern u32 fn_1_144F40(u32, void *);
 extern void fn_1_47F74(s32);
-extern void fn_1_A2D84(u32);
 extern void fn_1_4D0A0(void);
 extern void fn_1_4D0D4(Color8 *, f32);
 extern int fn_1_3F038(void);

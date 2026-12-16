@@ -1,6 +1,9 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
 #include "rel/main_rel/course_background.h"
+#include "rel/main_rel/objput_api.h"
+#include "rel/main_rel/sound_se.h"
+#include "rel/main_rel/frustum.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "font.h"
@@ -127,7 +130,6 @@ extern void fn_8006EE70(const Vec3 *input, s16 *output);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32);
-extern void fn_1_556B8(void *value);
 extern void fn_1_E57F4(void *base, f32 value);
 extern void fn_1_DCFA4(u32);
 extern void fn_1_55FF0(f32 scale);
@@ -154,7 +156,6 @@ extern s32 fn_1_E1408(PhysObj *a, PhysObj *b);
 extern void lbl_8006DC34(void *);
 extern s32 fn_1_DEDC4(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *hit, Vec3 *out, f32 radius);
 extern void lbl_8006D5A4(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
-extern void fn_1_A2D84(u32 arg0);
 extern void fn_1_A3BD8(s32 index, u32 value);
 extern void fn_1_DF6AC(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *out_b, Vec3 *out_c, f32 scale_b, f32 scale_c, f32 k0, f32 k1, f32 k2, f32 unused);
 extern void fn_1_24F10(CarBody *, f32);
@@ -244,7 +245,6 @@ extern void fn_80077E0C(void *);
 extern void fn_80076134(void);
 extern void fn_1_E7524(PhysDebugObj *obj);
 extern void fn_1_5621C(f32 r, f32 g, f32 b, f32 a);
-extern s32 fn_1_54E34(void *arg0, f32 arg1);
 extern void fn_1_681C(u32 index, u32 *output);
 extern void GXDrawCylinder(u8 numEdges);
 extern void *game_camera_get(void);

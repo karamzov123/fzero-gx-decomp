@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file. */
 #include "rel/profile/profile_modes.h"
+#include "rel/main_rel/sound_se.h"
 #include "dolphin/vi.h"
 #include "dol/gxutil.h"
 #include "dol/mem_util.h"
@@ -3960,7 +3961,6 @@ void fn_16_CAC(void);
 void fn_16_DC8(void);
 s16 fn_16_E20(void);
 extern void fn_1_4A00(s32 enabled, u8 mode, void *value);
-extern s32 fn_1_4C10(void);
 extern s32 fn_1_F7BE4(s16);
 
 /* --- rel/profile/_epilog.c --- */
@@ -4272,8 +4272,6 @@ void fn_16_DC8(void) {
 #include "game/pad.h"
 
 extern GamePad lbl_1_bss_9F8[4];
-extern void fn_1_A2D84(u32);
-
 s16 fn_16_E20(void) {
     s16 idx;
     s16 v;
@@ -4570,7 +4568,6 @@ extern void fn_1_933D8(void *, Slot *, u16);
 extern void RobExec(void *context);
 extern s16 fn_1_12CCB0(s16, s16);
 extern s16 fn_1_12CB04(s16);
-extern s32 fn_1_4C10(void);
 extern void fn_1_4A00(s32 enabled, u8 mode, void *value);
 #define NEXT_INDEX(n) ((n) == 30 ? 0 : ((n) > 30 ? (n) : (n) + 1))
 
@@ -4721,7 +4718,6 @@ extern s16 lbl_16_bss_860B8[4];
 extern s32 fn_1_95120(Slot *);
 extern s32 fn_1_FA1A8(u32);
 extern void fn_1_933D8(void *, Slot *, u16);
-extern void fn_1_A2D84(u32);
 extern GamePad lbl_1_bss_9F8[4];
 extern char *lbl_16_data_82B34[8];
 s16 fn_16_1A24(void) {
@@ -4841,8 +4837,6 @@ void fn_16_1D18(void) {
 /* --- rel/profile/fn_16_1F1C.c --- */
 
 extern s16 lbl_1_bss_96A;
-extern s32 fn_1_4C10(void);
-
 void fn_16_1F1C(void) {
     s16 v;
 

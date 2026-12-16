@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/camera_view.h"
 #include "dol/gxutil.h"
 
 /* car_test_b.c: course fog state update (main.rel, one translation unit) */
@@ -38,7 +39,6 @@ typedef struct FogColor {
 extern u32 lbl_1_bss_3BE0;
 extern FogEntry lbl_1_bss_6D620[13];
 
-extern u32 fn_1_5910(void);
 extern void fn_1_5634C(u32);
 extern void fn_1_5635C(s32, f32, f32);
 extern void fn_1_56374(u8, u8, u8);

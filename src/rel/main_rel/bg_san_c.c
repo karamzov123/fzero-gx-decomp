@@ -1,4 +1,6 @@
 #include "version.h"
+#include "rel/main_rel/frustum.h"
+#include "rel/main_rel/camera_view.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
@@ -12,7 +14,6 @@ extern void fn_1_9AD54(void);
 extern void fn_1_9AD88(void);
 extern void fn_1_9A508(void);
 extern void fn_1_DAF94();
-extern s32 fn_1_5910();
 extern void *fn_1_9D260();
 extern s16 fn_1_7B054();
 extern s16 fn_1_3F0C8(void);
@@ -38,7 +39,6 @@ void fn_1_DAD6C(void) {
 
 #include "types.h"
 
-extern u32 fn_1_58C4();
 extern s32 fn_1_5948();
 extern void fn_1_627C();
 
@@ -62,7 +62,6 @@ void fn_1_DADA8(void) {
     }
 }
 
-extern u32 fn_1_58C4();
 extern s32 fn_1_5948();
 
 extern void fn_1_106084(void *target, s32 index, f32 x, f32 y, f32 z);
@@ -122,8 +121,6 @@ void fn_1_DAEFC(void) {
 void fn_1_DAF90(void) {
 }
 
-extern u32 fn_1_58C4();
-
 typedef struct V3 { f32 x, y, z; } V3;
 typedef struct Elem { V3 pos; f32 w; } Elem;
 typedef struct Src { u8 pad[0xc]; V3 pos; } Src;
@@ -180,7 +177,6 @@ typedef struct {
     s32 unk_10;
 } BgSanContext;
 
-extern u32 fn_1_58C4();
 extern void fn_1_DB268();
 
 // Process each background-san entry when the object is in an eligible state.
@@ -188,7 +184,7 @@ void fn_1_DB138(BgSanContext *context) {
     u8 *entry;
     s32 count;
 
-    if (fn_1_58C4(context) < 2) {
+    if (fn_1_58C4() < 2) {
         count = context->unk_10;
         entry = (u8 *)context + 0x14;
         while (count > 0) {
@@ -221,7 +217,6 @@ typedef struct BgSanAllocation {
     void *unk_08;
 } BgSanAllocation;
 
-extern u32 fn_1_58C4();
 extern void *fn_1_5448C(BgSanPosition *position);
 extern void fn_1_DB53C(void *, f32);
 
@@ -231,7 +226,7 @@ void fn_1_DB198(BgSanObject *object, void *arg1) {
     void *result;
     BgSanAllocation *allocation;
 
-    if (fn_1_58C4((Obj_1_data_2A7E0 *)object) < 2 && object->unk_10 != 0) {
+    if (fn_1_58C4() < 2 && object->unk_10 != 0) {
         position.unk_00 = (((f32 *)object->unk_14)[3] + object->unk_824) * 0.5f;
         position.unk_04 = (((f32 *)object->unk_14)[4] + object->unk_828) * 0.5f;
         position.unk_08 = (((f32 *)object->unk_14)[5] + object->unk_82c) * 0.5f;
@@ -280,7 +275,6 @@ typedef struct {
     Fn1DB268_Trail trail;
 } Fn1DB268_Effect;
 
-extern u32 fn_1_58C4();
 extern u32 lbl_801A66A0;
 extern void mathutil_mtxA_rotate_z(s16);
 extern void mathutil_mtxA_rotate_y(s16);
@@ -420,11 +414,8 @@ typedef struct DB53CRoot {
 s32 lbl_1_data_3DC70 = -1;
 extern u32 lbl_801A6D00;
 
-extern u32 fn_1_58C4();
-
 extern s32 fn_1_6F84(void);
 extern f32 fn_1_DC084();
-extern s32 fn_1_54E34(DB53CVec *, f32);
 extern s16 camera_get_mode(void);
 extern s32 camera_get_flags(void);
 extern u32 camera_forward_status(void);
@@ -565,11 +556,6 @@ void fn_1_DB53C(void *arg0, f32 arg1) {
 
 /* end game/main_rel/bg_san_types.h */
 /* takes the handler (reads handler->unk_08); non-prototype so Handler.unk_04 accepts it */
-
-extern u32 fn_1_58C4();
-
-
-
 
 extern void fn_1_DB9B0();
 
@@ -712,7 +698,6 @@ void fn_1_DB9B0(void *arg0) {
     }
 }
 
-extern u32 fn_1_58C4();
 extern void fn_1_681C(u8, void *);
 static inline f32 distance_squared(Vec3 *a, Vec3 *b) {
     f32 dx = a->x;

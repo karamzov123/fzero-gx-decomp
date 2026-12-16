@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "rel/main_rel/sound_se.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -612,7 +613,6 @@ extern u32 fn_1_A1964(u32 arg);
 extern u32 fn_1_A1CE8(u32 arg0);
 extern s32 fn_1_F2F34(void);
 extern s32 fn_1_40BB4(void);
-extern void fn_1_A2D84(u32 arg0);
 extern void fn_1_49514(u32 *);
 extern u16 fn_1_48690(u32 unused);
 extern u16 fn_1_486C4(u32 value);
@@ -671,7 +671,6 @@ extern void *lbl_8006D5A4(void *a, void *b, void *out, f32 t);
 extern void fn_1_8636C(int index, void *arg);
 extern void fn_1_862A8(int index, void *out);
 extern s32 fn_1_20A5C(void *pos, void *out_t);
-extern s32 fn_1_4C10(void);
 extern u32 fn_1_F45A4(void);
 extern u32 fn_1_F4594(void);
 extern void fn_1_6DD0(u8 index);

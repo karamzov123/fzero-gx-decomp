@@ -1,4 +1,6 @@
 #include "rel/main_rel/course_background.h"
+#include "rel/main_rel/sound_se.h"
+#include "rel/main_rel/heap.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
@@ -137,10 +139,8 @@ extern void fn_1_12C47C(void *, void *, s32);
 extern void fn_1_12D404(u8 *, u8 *, u32, u32, s32 *, s32 (*)[2], u32, u32, s32, const char **, u32);
 extern void fn_1_12F1E8(s32);
 extern void fn_1_132488(void *);
-extern void fn_1_A2D84(u32 arg0);
 extern int fn_1_8623C(void);
 extern u8 lbl_1_bss_A48[64];
-extern int fn_1_4C10(void);
 extern void fn_1_12E0B8(s16, s16, Fn12E0B8_Car *, Fn12E0B8_Car *, s32, const char **, u32);
 extern void fn_1_12F150(s16, u32, u32);
 extern s32 fn_1_467F4(void);

@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "rel/main_rel/objput_api.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
@@ -242,7 +243,6 @@ extern u32 fn_80074D08(u32 arg0);
 extern f32 lbl_1_rodata_26F8[22];
 extern void fn_1_52070(u32 value);
 extern void fn_1_52088(void);
-extern void fn_1_556B8(void *value);
 extern void fn_1_55FF0(f32 scale);
 extern void fn_1_56000(u8 compareEnable, u8 compareFunc, u8 updateEnable);
 extern void fn_1_A714C(f32 *fovy, f32 *aspect, f32 *near, f32 *far);

@@ -1,6 +1,8 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "types.h"
+#include "rel/main_rel/frustum.h"
+#include "rel/main_rel/camera_view.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
@@ -96,12 +98,10 @@ extern void *lbl_801A66CC;
 extern void *lbl_801A6D00;
 extern void fn_1_1011CC(int, int);
 extern u32 fn_1_1FB80(void *pos, u32 mask);
-extern s32 fn_1_54E34(void *arg0, f32 arg1);
 extern void fn_1_55210(void *value);
 extern void fn_1_55FC4(f32 scale);
 extern void fn_1_55FF0(f32 scale);
 extern u32 fn_1_584AC(void);
-extern s32 fn_1_58C4(void);
 extern void fn_1_681C(u32 index, u32 *output);
 extern u32 fn_1_904(void);
 extern u32 fn_1_914(void);

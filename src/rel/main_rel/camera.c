@@ -1,4 +1,6 @@
 #include "ppc_intrinsics.h"
+#include "rel/main_rel/sound_se.h"
+#include "rel/main_rel/frustum.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
@@ -62,7 +64,6 @@ extern void *lbl_801A66CC;
 extern u8 lbl_1_bss_6EAC6;
 extern u8 lbl_1_bss_6F244[128];
 extern s32 fn_1_3F864(void);
-extern int fn_1_4C10(void);
 extern s16 fn_1_3F0C8(void);
 extern void fn_1_739C(Vec *pos, u8 count, u8 max);
 extern void fn_1_862D4(s32, Vec *);
@@ -75,7 +76,6 @@ extern void fn_1_A47F4(s32 index, u8 vol, u8 player, s8 *pitch, s8 *fine);
 extern void fn_1_A358C(s32 arg0);
 extern u32 fn_1_86514(s32 index);
 extern f32 fn_1_8652C(s32 index);
-extern void fn_1_A2D84(u32 arg0);
 extern void fn_1_A4BC8(u32, u8, SoundTarget *);
 extern void fn_1_3EF14(void *arg1);
 extern s32 fn_80067344(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
@@ -92,7 +92,6 @@ extern void FixCameraExec(void);
 extern void fn_1_550A8(void);
 extern void fn_1_550E0(void);
 extern void fn_1_54E00(void *value);
-extern s32 fn_1_54E34(void *arg0, f32 arg1);
 extern u32 lbl_1_bss_7ADE8[];
 extern void fn_800793D4(Obj_1_bss_F68_Target *, u32, u32);
 extern void fn_1_DF74(void);

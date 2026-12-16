@@ -1,5 +1,8 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "rel/main_rel/objput_api.h"
+#include "rel/main_rel/frustum.h"
+#include "rel/main_rel/camera_view.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
@@ -10,7 +13,6 @@
 #include "psvec.h"
 #include "rel/main_rel/bg_cas.h"
 
-extern s32 fn_1_58C4(void);
 extern void fn_1_5948(s32);
 extern void fn_1_627C(s32);
 extern void fn_1_9A508(Obj_1_data_2A7E0 *arg0);
@@ -220,15 +222,12 @@ typedef struct {
 extern Obj_1_data_3EED0 lbl_1_data_3EED0;
 extern Obj_1_data_3EF30 lbl_1_data_3EF30;
 extern u32 lbl_801A6D00;
-extern s32 fn_1_5910(void);
 extern s16 fn_1_3F0C8(void);
 extern void fn_1_681C(u32, Vec3 *);
-extern s32 fn_1_54E34(void *, f32);
 extern void fn_1_76BD0(u8, u8);
 extern void *fn_1_72714(u8, u32);
 extern f32 fn_1_A71AC(void);
 extern void fn_1_55FF0(f32);
-extern void fn_1_556B8(void *);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32);

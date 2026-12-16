@@ -1,5 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "rel/main_rel/sound_se.h"
+#include "rel/main_rel/camera_view.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -20,13 +22,11 @@ extern u16 lbl_1_bss_50EC[10];
 extern u8 *lbl_1_bss_25CD0[];
 extern u8 lbl_1_bss_718E0[];
 extern char *strstr(const char *str, const char *needle);
-extern s32 fn_1_5910(void);
 extern void fn_1_320A4(void);
 extern void fn_1_3F2A0(void);
 extern s32 fn_1_3F864(void);
 extern void fn_1_3FF90(void);
 extern int fn_1_8623C(void);
-extern void fn_1_A2D84(u32 arg0);
 extern void fn_1_A2DC4(u32 arg0);
 extern void fn_1_A52B0(u8 value);
 extern u8 fn_1_B7C00(void);

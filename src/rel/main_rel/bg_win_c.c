@@ -1,5 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "rel/main_rel/sound_se.h"
+#include "rel/main_rel/camera_view.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
@@ -96,7 +98,6 @@ extern void * fn_1_435C(void *);
 extern void ex_time_cnt(u8 *value);
 extern void fn_1_3F8C(void *, void *, void *, s32);
 extern void count_down_event(u8 *value);
-extern u32 fn_1_5910(void);
 extern void fn_1_15EFEC(s32);
 extern void fn_1_15DFD4(int, int);
 extern u32 fn_1_485A8(s32);
@@ -113,7 +114,6 @@ extern void fn_1_15C5A4(const FontDrawPacket *, FontVertex *);
 extern void fn_1_12EF80(s16, s16 *, s16 *);
 extern void fn_1_128E8C(u32, Time *);
 extern s32 fn_1_3F864(void);
-extern void fn_1_A2D84(u32);
 extern u32 fn_1_149FB4(s32);
 extern void fn_1_A5244(u8);
 extern void fn_1_51564(u16, u16, u16, u16, u16, u16);
@@ -122,7 +122,6 @@ extern f32 lbl_8006D188(s32);
 extern void fn_1_15DD7C(int);
 extern void fn_1_15C6C0(s32, s32);
 extern void fn_1_A4C9C(s32, u8);
-extern u32 fn_1_58C4(void);
 extern void fn_1_15E7F4(void *arg0, s32 arg1);
 extern void fn_1_15EC40(struct fn_1_15EC40_Arg0 *arg0);
 

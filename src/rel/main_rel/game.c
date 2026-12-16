@@ -1,4 +1,7 @@
 #include "rel/main_rel/course_background.h"
+#include "rel/main_rel/objput_api.h"
+#include "rel/main_rel/sound_se.h"
+#include "rel/main_rel/camera_view.h"
 #include "dolphin/vi.h"
 #include "dol/gxutil.h"
 #include "dolphin/os/OSTime.h"
@@ -2027,14 +2030,12 @@ extern u16 fn_1_486C4(u32);
 extern void fn_1_49514(GXColor *color);
 extern void fn_1_49F0(GXColor *color);
 extern void fn_1_4A00(s32 enabled, u8 mode, u32 value);
-extern int fn_1_4C10(void);
 extern void fn_1_4CC0(void);
 extern void fn_1_4DE04(void);
 extern void fn_1_50A90(void *, u32, u32, u32, u32);
 extern void fn_1_5124(u32, u32);
 extern void fn_1_5370(u32 arg0, u32 arg1);
 extern void DrawOrdSys(void);
-extern void fn_1_556B8(void *);
 extern void fn_1_55A84(void (*callback)(void), void *arg0, s32 arg1, s32 arg2);
 extern void fn_1_55FF0(f32);
 extern void fn_1_56018(s32);
@@ -2044,10 +2045,8 @@ extern void fn_1_584D4(void);
 extern void Effect(void);
 extern void fn_1_58854(void);
 extern void EffectDisp(void);
-extern u32 fn_1_58C4(void);
 extern void EffectDispBefore(void);
 extern void EffectDispAfter(void);
-extern u32 fn_1_5910(void);
 extern void fn_1_59290(void);
 extern void fn_1_5948(u32);
 extern void fn_1_627C(u32);
@@ -2133,7 +2132,6 @@ extern u32 fn_1_A11EC(void);
 extern void fn_1_A1588(void *h, u8 track);
 extern void fn_1_A1DCC(u8);
 extern void fn_1_A2210(u8);
-extern void fn_1_A2D84(u32 arg0);
 extern void fn_1_A2DC4(u32 arg0);
 extern void fn_1_A2DF4(int arg0, u32 arg1, int arg2);
 extern void fn_1_A2E24(int arg0, u32 arg1, int arg2);

@@ -1,4 +1,6 @@
 #include "rel/main_rel/course_background.h"
+#include "rel/main_rel/sound_se.h"
+#include "rel/main_rel/camera_view.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
@@ -621,15 +623,12 @@ extern f32 fn_1_521B8(s32 value);
 extern u32 fn_1_53830(u32, u32, void *, void *, f32);
 extern u32 fn_1_53B14(void *, f32, f32, f32, f32, f32);
 extern u32 fn_1_53C9C(void *, u32, f32, f32, f32, f32, f32);
-extern u32 fn_1_58C4(void);
-extern int fn_1_5910(void);
 extern void *fn_1_7F49C(s16,void *,void *);
 extern s8 fn_1_8421C(u32,u32);
 extern void *fn_1_8472C(Sig_fn_1_8472C_Fn18472CObject *);
 extern void *fn_1_868C0(s8);
 extern u32 fn_1_86900(u32);
 extern void fn_1_870BC(fn_1_568F8_Data *, s8, fn_1_568F8_Data *, s32, u8, f32);
-extern void fn_1_A2D84(u32);
 extern u32 fn_1_A5D88(void);
 extern u32 fn_1_A5DB0(void);
 extern s16 fn_1_C8294(struct fn_1_144254_Bounds *, u8, s32);

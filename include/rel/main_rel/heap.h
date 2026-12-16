@@ -9,5 +9,6 @@
 void *fn_1_45D0(OSHeapHandle heap, u32 size, const char *file, int line);
 void *fn_1_4630(OSHeapHandle heap, u32 size, const char *file, int line);
 void fn_1_46B4(OSHeapHandle heap, void *allocation, const char *file, int line);
+int fn_1_4C10(void);
 
 #endif

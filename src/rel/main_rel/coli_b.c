@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
 #include "version.h"
+#include "rel/main_rel/sound_se.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
 #include "types.h"
@@ -2208,7 +2209,6 @@ extern void fn_1_8A190(void *, void *);
 extern u32 fn_1_8C66C(u32 index);
 extern s32 fn_1_8C6D4(s16);
 extern s32 fn_1_8C704(s16);
-extern void fn_1_A2D84(u32);
 extern void fn_1_A33F0(s32, f32);
 extern void fn_1_F7338(int arg0, void *arg1, void *arg2);
 extern void fn_80008DB4(void *, f32, void *, void *);

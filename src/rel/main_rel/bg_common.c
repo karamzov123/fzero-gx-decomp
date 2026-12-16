@@ -1,6 +1,10 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
 #include "fpscr.h"
+#include "rel/main_rel/objput_api.h"
+#include "rel/main_rel/sound_se.h"
+#include "rel/main_rel/frustum.h"
+#include "rel/main_rel/camera_view.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
@@ -116,8 +120,6 @@ extern void *fn_1_54448(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
 extern void fn_1_106B68(void);
-extern s32 fn_1_5910(void);
-extern s32 fn_1_58C4(void);
 extern void fn_1_57714(s32 arg0);
 extern void fn_1_57720(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void fn_1_57CD0(s32 arg0, void *arg1);
@@ -430,7 +432,6 @@ typedef struct {
 /* game/vec3.h: inlined above */
 
 
-extern s32 fn_1_54E34(void *, f32);
 extern s32 fn_1_9E514(f32);
 extern u32 fn_1_9E29C(u32, u32, u32);
 extern void lbl_8006D7B0(void);
@@ -665,8 +666,6 @@ extern void *fn_1_54448(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
 extern void fn_1_106B68(void);
-extern s32 fn_1_5910(void);
-extern s32 fn_1_58C4(void);
 extern void fn_1_57714(s32 arg0);
 extern void fn_1_57720(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void fn_1_57CD0(s32 arg0, void *arg1);
@@ -871,14 +870,12 @@ void fn_1_103F58(void *arg0) {
 #include "psvec.h"
 
 
-extern s32 fn_1_5910(void);
 extern s32 fn_1_9E514(f32);
 extern u32 fn_1_9E29C(u32, u32, u32);
 extern void lbl_8006D7B0(void);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
-extern void fn_1_556B8(void *);
 extern void fn_1_56000(u8, u8, u8);
 extern void fn_1_5621C(f32, f32, f32, f32);
 extern void fn_1_56298(f32, f32, f32, f32);
@@ -1134,8 +1131,6 @@ extern void *fn_1_54448(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
 extern void fn_1_106B68(void);
-extern s32 fn_1_5910(void);
-extern s32 fn_1_58C4(void);
 extern void fn_1_57714(s32 arg0);
 extern void fn_1_57720(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void fn_1_57CD0(s32 arg0, void *arg1);
@@ -1159,7 +1154,6 @@ extern s16 camera_get_mode(void);
 extern void fn_1_862D4(s32, fn_1_104730_Vec *);
 extern void fn_1_8636C(s32, void *);
 extern u32 lbl_801A63C0;
-extern s32 fn_1_58C4(void);
 extern s32 fn_1_6514(s32);
 extern void fn_1_5948(int);
 extern void fn_1_627C(int);
@@ -1279,8 +1273,6 @@ extern void *fn_1_54448(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
 extern void fn_1_106B68(void);
-extern s32 fn_1_5910(void);
-extern s32 fn_1_58C4(void);
 extern void fn_1_57714(s32 arg0);
 extern void fn_1_57720(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void fn_1_57CD0(s32 arg0, void *arg1);
@@ -1299,11 +1291,9 @@ extern u32 lbl_1_bss_85288[2];
 
 #endif  // GAME_MAIN_REL_BG_COMMON_TYPES_H
 
-extern s32 fn_1_58C4(void);
 extern u32 lbl_801A63C0;
 extern s16 camera_get_mode(void);
 extern s16 fn_1_3F0C8(void);
-extern s32 fn_1_58C4(void);
 extern s32 fn_1_6514(s32);
 extern u32 fn_1_864E8(s32);
 extern s32 fn_1_F2F34(void);
@@ -1311,8 +1301,6 @@ extern u8 lbl_1_bss_6F239;
 extern void fn_1_104730(int, int);
 extern void fn_1_5948(int);
 extern void fn_1_627C(int);
-extern void fn_1_A2D84(u32);
-extern s32 fn_1_54E34(void *, f32);
 extern void fn_1_106D30(void);
 extern void ARQPostRequest(ARQRequest *, u32, u32, u32, u32, u32, u32, ARQCallback);
 
@@ -1419,7 +1407,6 @@ extern u32 fn_1_7BEAC(u32);
 extern s32 fn_1_F2F34(void);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
-extern void fn_1_556B8(void *);
 extern void fn_1_56000(u8, u8, u8);
 extern void fn_1_560F0(s32, void *);
 extern void fn_80077BBC(s32);
@@ -1574,8 +1561,6 @@ extern void *fn_1_54448(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
 extern void fn_1_106B68(void);
-extern s32 fn_1_5910(void);
-extern s32 fn_1_58C4(void);
 extern void fn_1_57714(s32 arg0);
 extern void fn_1_57720(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void fn_1_57CD0(s32 arg0, void *arg1);
@@ -1592,7 +1577,6 @@ extern u32 lbl_1_bss_85288[2];
 struct Table10576C { u32 a[10]; };
 extern s16 camera_get_mode(void);
 extern s16 fn_1_3F0C8(void);
-extern s32 fn_1_58C4(void);
 extern u32 fn_1_86244(void);
 extern u8 fn_1_3F114(void);
 extern void *fn_1_8627C(s32);
@@ -1757,12 +1741,10 @@ void fn_1_105BD8(u32 id, u32 *a, u32 *b, u32 *c, u32 *d) {
 #include "psvec_madd.h"
 
 extern u32 lbl_801A63C0;
-extern s32 fn_1_58C4(void);
 extern void fn_1_6898(u8, void *);
 extern s32 camera_get_state(void);
 extern void lbl_8006D5F0(void *, void *, f32);
 extern s32 fn_1_6EC0(u8);
-extern s32 fn_1_54E34(void *, f32);
 extern void fn_1_A714C(f32 *, f32 *, f32 *, f32 *);
 extern f32 fn_1_A71AC(void);
 
@@ -1780,7 +1762,7 @@ static inline f32 spread(s32 k) {
 void fn_1_105CC8(Fn106084Entry *entry, Fn106084Slot *p, Color col, Color col2, Vec3 *pos,
                  Vec3 *up, Vec3 *dir, Vec3 *side) {
     f32 b; f32 c; f32 a; f32 d; Vec3 acc; s32 k; f32 dist; f32 scale_up; f32 m; f32 scale_side; f32 r; f32 s;
-    if (fn_1_58C4() <= 2) {
+    if ((s32)fn_1_58C4() <= 2) {
         fn_1_A714C(&a, &b, &c, &d);
         acc = *pos;
         c -= 3.0f;
@@ -1815,7 +1797,6 @@ void fn_1_105CC8(Fn106084Entry *entry, Fn106084Slot *p, Color col, Color col2, V
 #include "psvec.h"
 
 extern u32 lbl_801A63C0;
-extern s32 fn_1_58C4(void);
 extern void fn_1_681C(u8, void *);
 extern void fn_1_6914(u8, void *);
 extern void fn_1_6990(u8, void *);
@@ -1823,7 +1804,6 @@ extern void fn_1_6898(u8, void *);
 extern s32 camera_get_state(void);
 extern void lbl_8006D5F0(void *, void *, f32);
 extern s32 fn_1_6EC0(u8);
-extern s32 fn_1_54E34(void *, f32);
 extern void fn_1_A714C(f32 *, f32 *, f32 *, f32 *);
 extern f32 fn_1_A71AC(void);
 
@@ -1864,7 +1844,7 @@ static inline void fn_1_105CC8_body(Fn106084Entry *entry, Fn106084Slot *p, u8 *c
     f32 r;
     f32 s;
 
-    if (fn_1_58C4() <= 2) {
+    if ((s32)fn_1_58C4() <= 2) {
         fn_1_A714C(&a, &b, &c, &d);
         acc = *pos;
         c -= 3.0f;
@@ -1932,7 +1912,7 @@ void fn_1_106084(u8 *base, s32 index, f32 t, f32 num, f32 den) {
     u32 col;
     u32 col2;
 
-    if (fn_1_58C4() <= 2) {
+    if ((s32)fn_1_58C4() <= 2) {
         *(u32 *)(base + 0xC000) = entries_per_view();
         base[0xC004] = base[0xC005] = base[0xC006] = 32.0f * t + 96.0f * (1.0f - t);
         base[0xC007] = (48.0f * t) + 160.0f * (1.0f - t);

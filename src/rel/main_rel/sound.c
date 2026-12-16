@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/camera_view.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
@@ -335,9 +336,7 @@ extern s32 ADXT_GetOutVol(ADXTHandle *arg0);
 extern u32 fn_1_864FC(u32 index);
 extern u32 lbl_801A66C8[];
 extern void fn_1_862D4(void *, SndVec *);
-extern u32 fn_1_5910(void);
 extern void fn_1_681C(u32 index, u32 *output);
-extern s32 fn_1_58C4(void);
 extern void fn_8006EF10(void *arg0, s16 *arg1, s16 *arg2);
 extern f32 lbl_8006D188(s32);
 extern void fn_1_8658C(int index, Vec3 *out);

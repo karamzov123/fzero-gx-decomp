@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the squared distance of the math library's inline-asm kernels. */
 #include "types.h"
+#include "rel/main_rel/camera_view.h"
 #include "mathutil.h"
 #include "mathutil_vec_distance_sq.h"
 #include "psvec.h"
@@ -54,7 +55,6 @@ extern void fn_1_9AD54(void);
 extern void fn_1_9AD88(void);
 extern f32 lbl_8006D188(u32);
 extern s16 camera_get_mode(void);
-extern s32 fn_1_58C4(void);
 extern u32 fn_1_5948(u32);
 extern u32 fn_1_627C(u32);
 extern void *fn_1_8627C(s32);

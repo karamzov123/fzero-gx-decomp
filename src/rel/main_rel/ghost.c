@@ -1,6 +1,9 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "msl/math.h"
+#include "rel/main_rel/objput_api.h"
+#include "rel/main_rel/sound_se.h"
+#include "rel/main_rel/camera_view.h"
 #include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
@@ -486,7 +489,6 @@ extern void fn_1_53B14(u8 *, f32, f32, f32, f32, f32);
 void fn_1_53C9C(u8 *color, f32 x, f32 y, f32 z, f32 s, f32 t, const char *id);
 extern void fn_1_BFE20(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6);
 s32 ghost_test_flag(s32 index);
-extern void fn_1_A2D84(u32);
 void fn_1_F1E30(s32 index);
 void fn_1_F1ED0(s32 index);
 extern void fn_1_49514(void *);
@@ -525,19 +527,15 @@ s32 fn_1_F0D10(s32 i, void *mtx);
 s32 fn_1_F0E00(s32 idx, s32 *out);
 extern void fn_8006F5C4(s16 *, s16 *, s16 *);
 void ghost_pack_bits(u32 *out, const u32 *x, const u32 *y, const u32 *z);
-extern int fn_1_4C10(void);
 extern void fn_1_56298(f32, f32, f32, f32);
 extern void fn_1_5621C(f32, f32, f32, f32);
-extern s32 fn_1_5910(void);
 extern void fn_1_681C(u8, void *);
 extern void fn_1_56000(u8, u8, u8);
 extern void fn_1_55FF0(f32);
 extern void fn_1_14E5E4(void *, s16, f32);
-extern void fn_1_556B8(void *);
 extern void fn_1_87610(void *, void *);
 extern void fn_1_875B4(void *, void *, s8, f32);
 extern void fn_1_875EC(void *, void *, s8, f32);
-extern u32 fn_1_58C4(void);
 extern f32 fn_1_51AC0(f32);
 extern f32 fn_1_519FC(f32);
 extern void fn_80074A60(s32, s32);

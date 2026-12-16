@@ -1,4 +1,7 @@
 #include "rel/main_rel/course_background.h"
+#include "rel/main_rel/objput_api.h"
+#include "rel/main_rel/sound_se.h"
+#include "rel/main_rel/camera_view.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
@@ -285,7 +288,6 @@ extern void fn_1_9D9E4(void);
 extern void fn_1_102FD0(void);
 extern void fn_1_9AD20(void);
 extern s16 fn_1_7B054(void);
-extern u32 fn_1_58C4(void);
 extern void fn_1_103030(void);
 extern void fn_1_9AD54(void);
 extern void fn_1_103058(void);
@@ -322,7 +324,6 @@ extern u32 fn_1_56018(s32 enable);
 extern void fn_1_56000(u8 compareEnable, u8 compareFunc, u8 updateEnable);
 extern void fn_1_55FC4(f32 scale);
 extern void fn_1_55FF0(f32 scale);
-extern void fn_1_556B8(void *value);
 extern void fn_1_553C4(void *value, void *arg);
 extern void fn_1_55210(void *value);
 extern void fn_1_9D3E8(void *arg0, void *arg1, void *arg2);
@@ -330,7 +331,6 @@ extern void fn_1_55678(void *value);
 extern void fn_80077E0C(void *);
 extern void fn_80076134(void);
 extern void fn_80077E7C(void *);
-extern u32 fn_1_5910(void);
 extern s16 camera_get_mode(void);
 extern u32 fn_1_8C5DC(u32 index);
 extern s32 fn_1_7000(void);
@@ -353,7 +353,6 @@ extern void fn_1_45850(void *);
 extern void fn_1_4247C(void *, void *, void *);
 extern void fn_1_426E4(void *, void *);
 extern s32 fn_1_9D93C(s32 arg0, u32 *arg1);
-extern void fn_1_A2D84(u32 arg0);
 extern void fn_1_555D0(Sig_fn_1_555D0_Object *);
 extern void fn_80077F8C(Burner *);
 extern u32 fn_80077A18();

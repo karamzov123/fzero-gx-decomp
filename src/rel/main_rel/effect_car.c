@@ -1,5 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "rel/main_rel/sound_se.h"
+#include "rel/main_rel/camera_view.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
 #include "rel/main_rel/heap.h"
@@ -311,7 +313,6 @@ struct EffectCar {
 extern u32 lbl_801A66A0;
 extern u32 lbl_801A66C8;
 extern f32 fn_1_8652C(int index);
-extern u32 fn_1_58C4(void);
 extern s32 fn_1_66B8(void *, f32);
 extern void fn_1_6C87C(Fn1_6C87CCar *car, Fn1_6C87CVec *dir, f32 arg2);
 extern void fn_1_6D488();
@@ -327,7 +328,6 @@ extern void fn_1_6F90C(struct fn_1_6F90C_EffectCar *self, void *arg1);
 extern void fn_1_71CA0(void *arg0, void *arg1, u16 arg2);
 extern void fn_1_862D4(int value, void *result);
 extern void fn_1_8636C(int index, void *arg);
-extern void fn_1_A2D84(u32 arg0);
 extern void fn_1_A3C78(s32 arg0, s32 arg1);
 extern void fn_1_6BFB8(u32 arg0);
 extern u32 fn_1_8627C(s32 index);
@@ -375,7 +375,6 @@ extern void fn_8006E2B0(void *, void *);
 extern void fn_8006F1F0(void *arg0, void *arg1, void *arg2);
 extern u32 lbl_801A63C0;
 extern struct fn_1_6AF70_lbl_1_bss_6F3A4 lbl_1_bss_6F3A4;
-extern u8 fn_1_5910(void);
 extern s16 fn_1_72318();
 extern void fn_1_71D0C();
 extern s16 fn_1_58E3C(void *source);

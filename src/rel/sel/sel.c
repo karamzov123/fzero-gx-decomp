@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/sound_se.h"
 #include "dolphin/vi.h"
 #include "dol/mem_util.h"
 #include "msl/stdio.h"
@@ -183,10 +184,8 @@ extern void fn_1_12F17C(void);
 extern void fn_1_36ADC(void);
 extern void fn_1_407C(void);
 extern void fn_1_3CC4(void);
-extern int fn_1_4C10(void);
 extern void fn_1_12C060(void *);
 extern void fn_1_A266C(void);
-extern void fn_1_A2D84(u32);
 extern void fn_1_41A8(void);
 extern void fn_1_6400(void);
 extern void fn_1_46DC4(s32);

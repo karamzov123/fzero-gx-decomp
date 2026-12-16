@@ -1,6 +1,8 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "types.h"
+#include "rel/main_rel/frustum.h"
+#include "rel/main_rel/camera_view.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
@@ -75,7 +77,6 @@ void fn_1_F5B84(void) {
 }
 
 
-extern s32 fn_1_58C4(void);
 extern u32 lbl_801A63C0;
 
 
@@ -326,7 +327,6 @@ struct fn_1_F65A0_Arg0 {
 typedef struct F65Color { u8 r, g, b, a; } F65Color;
 typedef struct F65Mtx { f32 m[3][4]; } F65Mtx;
 
-extern s32 fn_1_54E34(void *, f32);
 extern void fn_800736C0(u32, F65Color);
 extern s16 lbl_8006D24C(f32, f32);
 extern u32 mathutil_mtxA_rotate_z(s16);

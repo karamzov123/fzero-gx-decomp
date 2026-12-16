@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/sound_se.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
@@ -241,7 +242,6 @@ extern void GXInitLightDistAttn(GXLightObj *, f32, f32, int);
 extern void fn_1_7BB80(GXLightObj *, int);
 extern void fn_1_7BD6C(int);
 extern void fn_80074CF4(f32, f32, f32);
-extern void fn_1_A2D84(u32);
 extern void fn_1_FC414(void *, void *);
 extern void lbl_8006D5A4(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
 extern s32 fn_1_1310E0(void);

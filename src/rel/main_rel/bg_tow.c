@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sum of squares of the math library's inline-asm kernels. */
 #include "types.h"
+#include "rel/main_rel/camera_view.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
@@ -67,8 +68,6 @@ extern void mathutil_mtxA_rotate_z(s16 angle);
 extern void mathutil_mtxA_rotate_y(s16 angle);
 extern void mathutil_mtxA_rotate_x(s16 angle);
 extern s16 camera_get_mode(void);
-extern int fn_1_58C4(void);
-extern s32 fn_1_5910(void);
 extern void fn_1_5948(int index);
 extern void fn_1_627C(int index);
 extern void fn_1_55210(void *model);
