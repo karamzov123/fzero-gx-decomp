@@ -628,6 +628,21 @@ def generate_build_ninja(
             },
         )
 
+    # GC/2.0p2 (see tools/download_tool.py): a pinned release asset installed beside the downloaded compilers.
+    mweppc_implicit: Optional[Path] = None
+    if config.compilers_path is None and config.compilers_tag is not None:
+        mweppc_implicit = compilers / "GC" / "2.0p2"
+        n.build(
+            outputs=mweppc_implicit,
+            rule="download_tool",
+            implicit=download_tool,
+            order_only=compilers,
+            variables={
+                "tool": "mweppc-2.0p2",
+                "tag": "initial",
+            },
+        )
+
     binutils_implicit = None
     if config.binutils_path:
         binutils = config.binutils_path
@@ -667,7 +682,7 @@ def generate_build_ninja(
     # MWCC
     mwcc = compiler_path / "mwcceppc.exe"
     mwcc_cmd = f"{wrapper_cmd}{mwcc} $cflags -MMD -c $in -o $basedir"
-    mwcc_implicit: List[Optional[Path]] = [compilers_implicit or mwcc, wrapper_implicit]
+    mwcc_implicit: List[Optional[Path]] = [compilers_implicit or mwcc, mweppc_implicit, wrapper_implicit]
 
     # MWCC with UTF-8 to Shift JIS wrapper
     mwcc_sjis_cmd = f"{wrapper_cmd}{sjiswrap} {mwcc} $cflags -MMD -c $in -o $basedir"
