@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dol/mathutil.h"
 #include "msl/string.h"
 #include "rel/main_rel/heap.h"
 #include "version.h"
@@ -309,12 +310,9 @@ struct EffectCar {
 };
 extern void lbl_8006E1F0(void *, f32, f32, f32);
 extern void fn_8006E250(void *, void *);
-extern void lbl_8006DBAC(void *a);
 extern u32 lbl_801A66A0;
 extern u32 lbl_801A66C8;
 extern f32 fn_1_8652C(int index);
-extern f32 lbl_8006D0B4(f32);
-extern f32 lbl_8006D668(void *);
 extern u32 fn_1_58C4(void);
 extern s32 fn_1_66B8(void *, f32);
 extern void fn_1_6C87C(Fn1_6C87CCar *car, Fn1_6C87CVec *dir, f32 arg2);
@@ -354,7 +352,6 @@ extern void *fn_1_86254(int index);
 extern void fn_1_8658C(int, void *);
 extern void lbl_8006D5F0(f32, void *, void *);
 extern void fn_1_A33F0(s32 arg0, f32 arg1);
-extern void lbl_8006DD14(void *, void *);
 extern void fn_1_6CF3C(struct fn_1_6CF3C_Arg0 *arg0, struct fn_1_6CF3C_Vec *arg1, f32 arg2, f32 arg3);
 extern s16 fn_1_58F50(const void *source);
 extern s16 camera_get_entry_field_0xa4(u32 index);
@@ -372,16 +369,13 @@ extern void lbl_8006DC6C();
 extern void *fn_1_E54A8(s16 type, s16 index);
 extern s16 fn_1_E5430(s16 index);
 extern void fn_1_A2FC8(s32, f32);
-extern void lbl_8006E1B0(void *, void *);
 extern void fn_1_867CC(s16 arg0, void *arg1);
 extern u8 fn_1_86634(int index);
 extern s16 fn_1_59078(void *arg0);
 extern void mathutil_mtxA_rotate_y(s16);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void fn_8006E2B0(void *, void *);
-extern u32 lbl_8006E1C0(void *, void *);
 extern void fn_8006F1F0(void *arg0, void *arg1, void *arg2);
-extern void lbl_8006DB74(void *);
 extern u32 lbl_801A63C0;
 extern struct fn_1_6AF70_lbl_1_bss_6F3A4 lbl_1_bss_6F3A4;
 extern u8 fn_1_5910(void);

@@ -1,4 +1,5 @@
 #include "rel/main_rel/machine_display.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -41,7 +42,6 @@ extern u32 lbl_801A66A0;
 extern GamePad lbl_1_bss_9F8[4];
 
 #include "game/pad.h"
-extern void lbl_8006DAEC(void);
 extern void lbl_8006DBE4(void);
 extern void lbl_8006DC20(void);
 extern f32 lbl_8006D188(s16);
@@ -76,7 +76,6 @@ typedef struct PPCamera {
 
 extern void fn_8006F038(PPVec *, PPVec *, s16);
 extern void lbl_8006DCDC(void);
-extern void lbl_8006DCA4(void);
 extern void fn_1_F7870(PPLight *);
 extern void fn_1_151BDC(void *);
 extern void mathutil_mtxA_rotate_x(s16);
@@ -3666,9 +3665,6 @@ extern void fn_1_A71CC(void);
 extern f32 fn_1_A6FE8(void);
 extern void fn_1_A7024(f32, f32, f32, f32);
 extern void fn_1_56000(u8, u8, u8);
-extern void lbl_8006D758(void);
-extern void lbl_8006E0A4(PPVec *);
-extern void lbl_8006E14C(f32);
 extern void fn_80072558(void);
 extern void fn_1_556B8(void *);
 extern void fn_1_A722C(void);
@@ -4660,8 +4656,6 @@ void fn_14_B484(void) {
 /* fzgx:end fn_14_B484 */
 
 /* fzgx:begin fn_14_BCDC */
-extern f32 lbl_8006D0B4(f32);
-
 void fn_14_BCDC(void) {
     lbl_14_bss_9460.unk_0 = 0;
     lbl_14_bss_0 = 366;

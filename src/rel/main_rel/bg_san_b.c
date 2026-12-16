@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mathutil.h"
 #include "game/vec3.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_san.h"
@@ -162,12 +163,7 @@ typedef struct {
 extern void lbl_8006D91C(s16);
 extern void mathutil_mtxA_rotate_y(s16);
 extern void mathutil_mtxA_rotate_x(s16);
-extern void lbl_8006E1C0(void *, void *);
-extern void lbl_8006D7DC(void *);
 extern void mathutil_mtxA_rotate_z(s16);
-extern void lbl_8006E13C(void *);
-extern void lbl_8006DB74(void *);
-
 typedef struct {
     u32 unk_0;
     f32 unk_4;

@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dol/mathutil.h"
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
 #include "version.h"
@@ -144,8 +145,6 @@ typedef struct {
 extern u32 lbl_801A63C0;
 extern u32 lbl_801A66A0;
 extern f64 lbl_8006D188(s32 angle);
-extern u32 lbl_8006DCA4(void);
-extern void lbl_8006E1B0(BgAurVec *src, BgAurVec *dst);
 extern u32 lbl_8006D5F0(BgAurVec *src, BgAurVec *dst, f32 scale);
 extern void fn_1_9A508(Obj_1_data_2A7E0 *state);
 extern void fn_1_9AD54(void);
@@ -166,16 +165,8 @@ extern void fn_1_1030D4(BgAurLight *light, u32 arg);
 extern void fn_1_103264(BgAurLight *light, u32 arg);
 extern void *lbl_801A66CC;
 extern void *lbl_801A6D00;
-extern f32 lbl_8006D0B4(f32 value);
 extern s16 lbl_8006D24C(f32 y, f32 x);
-extern f32 lbl_8006D668(BgAurVec *vec);
-extern void lbl_8006D758(void);
-extern void lbl_8006D7DC(BgAurVec *pos);
-extern void lbl_8006DB74(void *mtx);
-extern void lbl_8006DBAC(void *mtx);
-extern void lbl_8006E0A4(BgAurVec *offset);
 extern void lbl_8006E0C8(BgAurVec *offset);
-extern void lbl_8006E15C(f32 x, f32 y, f32 z);
 extern void fn_8006E294(BgAurVec *pos);
 extern void mathutil_mtxA_rotate_z(s16 angle);
 extern void GXBegin(u32 primitive, u32 format, u32 count);

@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -228,8 +229,6 @@ extern void fn_1_49590(f32);
 extern void fn_1_4966C(f32, f32);
 extern void fn_8006F038(Vec3 *, Vec3 *, s16);
 extern void lbl_8006DCDC(void);
-extern void lbl_8006DCA4(void);
-extern void lbl_8006E0B4(f32, f32, f32);
 extern void fn_1_F7870(void *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
@@ -244,12 +243,7 @@ extern void fn_1_55210(void *);
 extern void fn_1_553C4(void *value, void *arg);
 extern void fn_1_560F0(s32, void *);
 extern void fn_80072558(void);
-extern void lbl_8006E14C(f32);
-extern void lbl_8006DB74(void *);
 extern void fn_1_151BDC(void *);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
-extern void lbl_8006DBAC(void *);
 extern void fn_1_FCFA4(void *);
 extern void fn_1_14E2DC(void *, s16, f32);
 extern void fn_1_50190(void *, f32, f32, f32, f32, f32, f32);
@@ -274,7 +268,6 @@ extern void fn_1_5428C(f32);
 extern void fn_1_53BD8(void *, f32, f32, f32, f32, f32);
 void fn_3_2B778(s16 x, s16 y, s16 z, s16 item, s32 selected);
 extern void fn_1_5621C(f32, f32, f32, f32);
-extern void lbl_8006D7DC(void*);
 extern void lbl_8006DFE8(void*);
 s32 fn_3_1EC2C(void);
 void fn_3_23724(s16 x, s16 y, s16 z, f32 width, f32 height, f32 position, f32 length);
@@ -285,7 +278,6 @@ extern void fn_1_AA188(s16 x, s16 y, s16 w, s16 h, GXColor c0, GXColor c1, GXCol
 extern void fn_1_AA538(void);
 extern void fn_1_4E0F4(void);
 extern u8 fn_1_B7C00(void);
-extern void lbl_8006E0A4(void *);
 extern s32 fn_1_F8158(s32);
 extern s32 fn_1_F809C(s32);
 extern s32 fn_1_F965C(s16);

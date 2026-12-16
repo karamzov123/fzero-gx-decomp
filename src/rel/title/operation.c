@@ -1,6 +1,7 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
 #include "types.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
@@ -226,18 +227,10 @@ extern void fn_80074660(u32);
 extern void fn_80074788(u32);
 extern void fn_800747D0(u32, u32, u32, u32, u32, u32, u32);
 extern void fn_80074918(u8, s32, u8);
-extern f32 lbl_8006D0B4(f32);
 extern f32 lbl_8006D188(s16);
 extern f32 lbl_8006D21C(s32);
-extern void lbl_8006D668(OpVec *);
-extern void lbl_8006D758(void);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DBAC(void *);
 extern void lbl_8006DBE4(void);
 extern void lbl_8006DC20(void);
-extern void lbl_8006E0B4(f32, f32, f32);
-extern void lbl_8006E14C(f32);
 extern void mathutil_mtxA_from_quat(f32 *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);

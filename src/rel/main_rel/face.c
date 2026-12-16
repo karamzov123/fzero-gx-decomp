@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mathutil.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
@@ -789,7 +790,6 @@ extern void fn_1_56298(f32, f32, f32, f32);
 extern f32 fn_1_867F8(u32);
 extern FaceRacer *fn_1_86254(u32);
 extern void fn_1_556B8(void *);
-extern void lbl_8006DD14(void *, void *);
 extern void GXGetViewportv(f32 *);
 extern void GXGetScissor(u32 *, u32 *, u32 *, u32 *);
 extern void GXGetProjectionv(f32 *);
@@ -799,9 +799,7 @@ extern void fn_800737E4(f32 (*)[4], s32);
 extern void GXSetViewport(f32, f32, f32, f32, f32, f32);
 extern void fn_80074188(u32, u32, u32, u32);
 extern void fn_8006F120(FaceVec_2 *, FaceVec_2 *);
-extern void lbl_8006DB74(void *);
 extern void fn_80074CF4(f32, f32, f32);
-extern void lbl_8006D758(void);
 extern void fn_80074300(u32, u32, u32, u32);
 extern void fn_80074438(s32, s32, s32, s32);
 extern void fn_800744F8(FaceColor, u32);

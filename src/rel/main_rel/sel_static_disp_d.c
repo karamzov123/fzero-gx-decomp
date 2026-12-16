@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -23,10 +24,8 @@ extern void *bsearch(const void *key, const void *base, u32 count, u32 size, voi
 extern void fn_80071718(void *arg0);
 extern void fn_800711A8(void *arg0);
 extern void fn_80072558(void);
-extern void lbl_8006DAEC(void);
 extern void lbl_8006DBE4(void);
 extern void lbl_8006DC20(void);
-extern void lbl_8006E0A4(void *);
 extern void *fn_1_36AD0(s16 arg0, u32 arg1);
 extern s32 fn_1_465D0(char *path, s32 arg1);
 extern void fn_1_55210(void *value);

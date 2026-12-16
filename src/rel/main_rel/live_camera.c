@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dol/mathutil.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
@@ -646,10 +647,8 @@ extern s32 camera_get_state(void);
 extern u32 fn_1_8627C(s32 index);
 extern u32 fn_1_584AC(void);
 extern void fn_1_FB50(fn_1_FB50_LiveCamera *camera);
-extern void lbl_8006DD14(void *, void *);
 extern void fn_8006F1F0(Vec3 *arg0, Vec3 *arg1, Vec3 *arg2);
 extern void fn_8006F038(Vec3 *arg0, Vec3 *arg1, s16 arg2);
-extern void lbl_8006DB74(void *);
 extern void fn_8006F4E0(s16 *arg0);
 extern void fn_1_549F4(void *, void *, f32, f32, f32, f32);
 extern void fn_1_54DCC(u8 *data);
@@ -683,29 +682,22 @@ extern void *lbl_8006D5A4(void *a, void *b, void *out, f32 t);
 extern void fn_1_8636C(int index, void *arg);
 extern void fn_1_862A8(int index, void *out);
 extern void lbl_8006DC6C(void *);
-extern void lbl_8006E1B0(void *, void *);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
 extern s32 fn_1_20A5C(void *pos, void *out_t);
 extern s32 fn_1_4C10(void);
 extern u32 fn_1_F45A4(void);
 extern u32 fn_1_F4594(void);
 extern void fn_1_6DD0(u8 index);
 extern s32 lbl_8006D24C(f32, f32);
-extern f32 lbl_8006D0B4(f32);
 extern void lbl_8006D5F0(Vec3 *, Vec3 *, f32);
 extern void live_camera_set_shake(s32 value, const f32 *delta);
 extern f32 lbl_1_bss_17F0;
 extern f32 lbl_1_bss_17F4;
 extern void fn_1_8645C(int index, void *arg);
-extern void lbl_8006DBAC(void *);
 extern void fn_8006FA24(void *, void *, void *, f32);
 extern void lbl_8006E1F0(f32 *, f32, f32, f32);
 extern void fn_8006ED0C(Vec3 *arg0, Vec3 *arg1, s16 *arg2);
 extern void mathutil_mtxA_rotate_y(s16);
 extern void mathutil_mtxA_rotate_x(s16);
-extern void lbl_8006D7DC(Lc1212CVec *);
-
 /* one livecam_N.bin record (0x28 bytes); fn_1_F6A8 loads them to lbl_1_bss_17C8 */
 typedef struct {
     u32 unk_0;

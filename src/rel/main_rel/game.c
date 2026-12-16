@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -2395,11 +2396,6 @@ extern const u16 lbl_1_rodata_DD34[6][3];
 extern f32 lbl_8006D188(s16 angle);
 extern u32 lbl_8006D24C(f32, f32);
 extern f32 lbl_8006D6FC(void *, void *);
-extern u32 lbl_8006D7F4(f32, f32, f32);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DBAC(void *arg0);
-extern u32 lbl_8006DCA4(void);
-extern void lbl_8006E1B0(void *, void *);
 extern u32 lbl_801A63C0;
 extern void *lbl_801A63D0;
 /* The current heap handle of the DOL's allocator (a locked copy of the SDK's OSAlloc.c: OSInitAlloc = OSInitAlloc sets it

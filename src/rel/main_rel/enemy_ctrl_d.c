@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mathutil.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "game/vec3.h"
@@ -72,8 +73,6 @@ extern s16 fn_1_E5430(s16 index);
 extern u32 fn_1_864E8(int index);
 extern f32 fn_1_8652C(int index);
 extern f32 lbl_8006D534(Vec3 *, Vec3 *);
-extern f32 lbl_8006D0B4(f32);
-
 /* fzgx:begin fn_1_12F4A8 */
 typedef struct {
     f32 lateral;

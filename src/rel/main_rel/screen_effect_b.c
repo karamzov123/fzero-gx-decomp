@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/stdio.h"
 #include "dol/av_material.h"
@@ -321,8 +322,6 @@ extern void fn_800711A8(void *);
 extern void fn_1_14CB4(void);
 extern void fn_1_FA84(void);
 extern s32 fn_1_79C88(EffectManager *manager, u32 *out, s32 reverse, f32 value);
-extern void lbl_8006DBAC(void *arg0);
-extern void lbl_8006E1B0(void *arg0, void *arg1);
 extern s32 fn_1_465D0(char *path, s32 arg1);
 extern void fn_1_14D5C(char *arg0, int arg1);
 extern void fn_1_46EA8(u32 value);
@@ -339,9 +338,7 @@ extern void fn_1_7A9B8(void);
 extern void fn_1_862D4(int index, Vec3 *out);
 extern u32 fn_1_56018(s32 enable);
 extern s32 fn_1_7A648(void *arg0);
-extern u32 lbl_8006DAEC(void);
 extern u32 lbl_8006DBE4(void);
-extern u32 lbl_8006DCA4(void);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s16);
 extern void fn_1_556F8(Sig_fn_1_556F8_Fn1_556F8Object *);
@@ -351,8 +348,6 @@ extern void fn_1_5616C(s32 index, f32 x, f32 y);
 extern void fn_80072558(void);
 extern void lbl_8006DC20(void);
 extern void lbl_8006DFE8(u32);
-extern void lbl_8006E0A4(u32);
-extern void lbl_8006E13C(void *);
 extern void mathutil_mtxA_rotate_z(s16);
 extern FontDrawPacket lbl_1_rodata_26F8;
 extern void fn_1_51914(const FontDrawPacket *src);
@@ -368,16 +363,12 @@ extern u8 fn_1_5348(void);
 extern void fn_1_550A8(void);
 extern void fn_1_7926C(s32 arg0);
 extern void fn_1_550E0(void);
-extern void lbl_8006DD14(void *, void *);
 extern void GXGetViewportv(f32* out);
 extern void GXGetScissor(u32 *left, u32 *top, u32 *width, u32 *height);
 extern void GXGetProjectionv(f32* out);
 extern void fn_80072270(f32 *);
-extern void lbl_8006D758(void);
-extern void lbl_8006DB74(void *);
 extern void lbl_8006E0C8(void *);
 extern void fn_1_7E8F4(void);
-extern void lbl_8006D7DC(void *);
 extern u32 lbl_1_bss_38460[21];
 extern u8 lbl_1_bss_384B4;
 extern void *fn_1_D3A4C(void *name);
@@ -400,10 +391,8 @@ extern void fn_1_A71CC(void);
 extern f32 lbl_8006D188(s16);
 extern void fn_1_A7024(f32 fovy, f32 aspect, f32 near, f32 far);
 extern f32 lbl_8006D21C(s32);
-extern f32 lbl_8006D668(void *);
 extern void lbl_8006DCDC(void);
 extern void fn_1_F7870(void *value);
-extern void lbl_8006E0B4(f32, f32, f32);
 extern void fn_1_55FF0(f32 scale);
 extern void fn_1_5621C(f32 r, f32 g, f32 b, f32 a);
 extern void fn_1_556B8(void *value);
@@ -718,7 +707,7 @@ void StageDisp(void) {
                 v11=0;
                 while(v11 < ((Rec_D4 *)(*v0)->unk_1C)[v4].count) {
                     lbl_8006DBE4();
-                    lbl_8006E0A4((u32)(v18+4));
+                    lbl_8006E0A4(v18 + 4);
                     mathutil_mtxA_rotate_z(*(s16 *)(v18+20));
                     mathutil_mtxA_rotate_y(*(s16 *)(v18+18));
                     mathutil_mtxA_rotate_x(*(s16 *)(v18+16));

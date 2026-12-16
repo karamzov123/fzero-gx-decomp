@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
 #include "version.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
@@ -24,7 +25,6 @@ extern void fn_1_1030A4(void *);
 extern void *fn_1_54448(s32);
 extern void *fn_1_548AC(s32);
 extern void fn_1_5489C(void *, void *);
-extern void lbl_8006DCA4();
 extern void fn_1_103264(void *, void *);
 
 #include "rel/main_rel/bg_lig.h"
@@ -282,8 +282,6 @@ typedef struct {
 
 extern u32 lbl_801A63C0;
 extern void lbl_8006D8D8(s32);
-extern void lbl_8006E1C0(Vec *, Vec *);
-
 /* one step of the executable's random generator, lbl_801A63C0 */
 static inline s32 rand(void) {
     lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
@@ -445,9 +443,6 @@ typedef struct LigEvt {
 	LigSrc *unk_8;
 } LigEvt;
 
-extern void lbl_8006E1B0(void *a, void *b);
-extern void lbl_8006D7DC(void *a);
-extern void lbl_8006DB74(void *a);
 extern void mathutil_mtxA_rotate_z(s16 angle);
 extern void fn_80074788(u32);
 extern void fn_80072864(u32);
@@ -467,8 +462,6 @@ extern void fn_80074660(u32);
 extern void fn_80074918(u8, s32, u8);
 extern void fn_800720B0(s32);
 extern void fn_800728A8(s32, s32, s32, s32);
-extern void lbl_8006D758(void);
-
 /* Retail emits this conversion inline at each of its three call sites: fn_1_D7C44's
    172 instructions contain no call to a scaling helper, and the symbol does not exist in
    symbols.txt. A plain `static` would emit it out of line and add 28 bytes of .text,
@@ -538,9 +531,6 @@ extern void fn_1_8636C(s32, void *);
 extern void fn_1_A714C(f32 *, f32 *, f32 *, f32 *);
 extern f32 fn_1_A71AC(void);
 /* SMB1 mathutil_mtxA_tf_vec / mathutil_vec_normalize_len (DOL mathutil asm) */
-extern void lbl_8006E1C0(Vec3 *src, Vec3 *dst);
-extern f32 lbl_8006D668(void *);
-
 #define LIG_CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
 static inline s32 rand15(void) {
@@ -681,9 +671,6 @@ extern s32 fn_1_58C4(void);
 extern f32 fn_1_8652C(s32);
 extern u32 fn_1_1FB80(LigVec *, s32);
 extern s32 fn_1_66B8(void *, f32);
-extern f32 lbl_8006D0B4(f32);
-extern f32 lbl_8006D668(void *);
-
 #define LIG_MIN(a, b) ((a) < (b) ? (a) : (b))
 
 /* distance between two points */
@@ -860,14 +847,9 @@ typedef struct {
     LigSource *source;
 } LigObject;
 
-extern f32 lbl_8006D0B4(f32);
-extern void lbl_8006E1B0(void *src, void *dst);
-extern void lbl_8006D7DC(void *vec);
 extern void mathutil_mtxA_rotate_z(s16 angle);
 extern s32 fn_1_58C4(void);
 extern void fn_1_681C(u8 index, void *out);
-extern void lbl_8006DB74(void *matrix);
-extern void lbl_8006D758(void);
 extern void fn_80074788(u32);
 extern void fn_80072864(u32);
 extern void fn_80073778(void *, s32);
@@ -1184,8 +1166,6 @@ typedef struct {
 
 extern void *fn_80077B64(void *);
 extern void *fn_80077B14(void *);
-extern f32 lbl_8006D0B4(f32);
-
 #define CLAMP_D9224(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
 void fn_1_D9224(fn_1_D9224_State *state, void *model) {
@@ -1435,7 +1415,6 @@ typedef struct {
 
 
 extern f32 lbl_8006D118(f32, f32 *);
-extern f32 lbl_8006D0B4(f32);
 extern u32 lbl_801A63C0;
 
 /* one step of the executable's random generator, lbl_801A63C0, scaled to [0, 1]; returned as f64 so the
@@ -1544,8 +1523,6 @@ void fn_1_D9D8C(fn_1_D9D8C_State *state, void *model, s32 index) {
 
 #include "psvec.h"
 #include "rel/main_rel/bg_lig.h"
-
-extern f32 lbl_8006D668(void *);
 
 struct VertexLocal { u8 pad[12]; Vec3 normal; u8 rest[40]; };
 void fn_1_DA3A0(void *arg0) {

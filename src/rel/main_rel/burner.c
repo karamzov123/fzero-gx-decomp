@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "version.h"
+#include "dol/mathutil.h"
 #include "msl/string.h"
 #include "rel/main_rel/heap.h"
 #include "types.h"
@@ -37,16 +38,11 @@ extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, void *arg3);
 
 extern Obj_1_data_2A7E0_At3C * lbl_801A66CC;
 extern u32 fn_1_584AC(void);
-extern void lbl_8006D7DC(void *);
-extern void lbl_8006DFC4(void *);
-extern void lbl_8006E1B0(void *, void *);
 extern void fn_1_862D4(u32 arg0, void *arg1);
 extern u32 fn_1_1FB80(void *arg0, s32 arg1);
 extern u32 fn_1_41488(u32 arg0, void *arg1);
 extern void fn_1_4270C(void *arg0, u32 arg1, u32 arg2);
 extern f32 lbl_1_rodata_4260[16];
-extern f32 lbl_8006D0B4(f32);
-extern void lbl_8006DB74(void *);
 extern void lbl_8006D848(f32);
 extern f32 lbl_1_rodata_26F8[22];
 extern const f32 lbl_1_rodata_8658;
@@ -469,17 +465,10 @@ void fn_1_988D8(void) {
 extern s16 camera_get_mode(void);
 extern u32 fn_1_58C4(void);
 extern u32 fn_1_8645C(s32 arg0, u32 arg1);
-extern void lbl_8006E1B0(void *mtx, void *dst);
 extern void fn_1_58E3C(void *entry);
-extern void lbl_8006DBAC(void *arg0);
-extern void lbl_8006E0A4(void *arg0);
 extern void *fn_1_868C0(s8 arg0);
 extern void *fn_1_14DDF4(u32 arg0);
-extern void lbl_8006E1C0(void *mtx, void *dst);
-extern void lbl_8006D668(void *dst);
 extern u32 fn_1_584AC(void);
-extern void lbl_8006DB74(void *arg0);
-extern void lbl_8006DD14(void *arg0, void *arg1);
 extern s16 lbl_1_bss_960;
 extern u32 lbl_801A6D00;
 
@@ -744,18 +733,10 @@ extern void *fn_1_5448C(fn_1_98E18_Vec *pos);
 
 extern s16 camera_get_mode(void);
 extern u32 fn_1_58C4(void);
-extern void lbl_8006E1B0(void *, void *);
-extern void lbl_8006DBAC(void *arg0);
-extern void lbl_8006E0A4(void *arg0);
 extern void *fn_1_868C0(s8 index);
 extern void *fn_1_14DDF4(u32 arg0);
-extern void lbl_8006E1C0(void *mtx, void *dst);
-extern void lbl_8006D668(void *dst);
 extern u32 fn_1_584AC(void);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DD14(void *arg0, void *arg1);
 extern u32 lbl_801A6D00;
-extern void lbl_8006DCA4(void);
 extern s32 fn_1_54E34(void *arg0, f32 arg1);
 extern void * fn_1_548AC(u32 amount);
 void fn_1_98F28();
@@ -780,14 +761,11 @@ extern void fn_1_55A84(void (*callback)(void), void *arg0, s32 arg1, s32 arg2);
 extern void * fn_1_12F118(void);
 extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, void *arg3);
 extern Obj_1_data_2A7E0_At3C * lbl_801A66CC;
-extern void lbl_8006D7DC(void *);
-extern void lbl_8006DFC4(void *);
 extern void fn_1_862D4(u32 arg0, void *arg1);
 extern u32 fn_1_1FB80(void *arg0, s32 arg1);
 extern u32 fn_1_41488(u32 arg0, void *arg1);
 extern void fn_1_4270C(void *arg0, u32 arg1, u32 arg2);
 extern f32 lbl_1_rodata_4260[16];
-extern f32 lbl_8006D0B4(f32);
 extern void lbl_8006D848(f32);
 extern f32 lbl_1_rodata_26F8[22];
 extern const f32 lbl_1_rodata_8658;
@@ -899,7 +877,6 @@ extern void fn_1_6A0C(u8, u32);
 extern u32 fn_800720B0(u32);
 extern s32 lbl_8006D9D8(void *);
 extern void lbl_8006D7B0(s32);
-extern void lbl_8006DCA4(void);
 extern void fn_80072864(u32);
 extern void fn_80072AB0(s32, s32, s32);
 extern void fn_80072C24(s32, s32, s32, s32, s32);
@@ -917,15 +894,7 @@ extern void fn_800745A4(u32, s32, s32, u32, u32, u32);
 extern void fn_80074660(u32);
 extern void fn_80074788(u32);
 extern void fn_80074918(u8, s32, u8);
-extern void lbl_8006D758(void);
-extern void lbl_8006DB74(void *);
 extern void lbl_8006DF44(void);
-extern void lbl_8006DFC4(void *);
-extern void lbl_8006E0A4(void *arg0);
-extern void lbl_8006E14C(f32);
-extern void lbl_8006E15C(f32, f32, f32);
-extern void lbl_8006E1B0(void *, void *);
-extern void lbl_8006E1C0(void *mtx, void *dst);
 extern u32 lbl_801A6D00;
 
 #define LC_MTX ((f32 *)LC_BASE)

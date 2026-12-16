@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dol/mathutil.h"
 #include "msl/string.h"
 #include "version.h"
 #include "dolphin/gx.h"
@@ -100,7 +101,6 @@ extern void fn_80074660(u32);
 extern void fn_80074788(u32);
 extern void fn_800747D0(u32, u32, u32, u32, u32, u32, u32);
 extern void fn_80074918(u8, s32, u8);
-extern void lbl_8006D758(void);
 extern void GXInitTexObj(GXTexObj *, void *, u16, u16, s32, s32, s32, u8);
 extern void GXInvalidateTexAll(void);
 extern void fn_80073778(GXTexObj *, s32);

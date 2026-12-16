@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -297,8 +298,6 @@ typedef struct ColiRuntime {
 } ColiRuntime;
 
 extern void fn_800793D4(void *, int, u32);
-extern void lbl_8006D758(void);
-extern void lbl_8006DB74(void *);
 extern void lbl_8006E0C8(void *);
 extern void fn_1_12860(void *, void *);
 extern int fn_1_45730(void *, void *);

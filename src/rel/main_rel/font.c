@@ -3,6 +3,7 @@
  * fn_1_4B6D4, fn_1_4B788 and fn_1_4C16C fuse multiply-adds that retail does not have (57, 646, 36, 36 and
  * 709 words off), and no function of the TU needs it on. sprite.c shows the same (fn_1_530C8, fn_1_539CC). */
 #include "types.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -282,10 +283,6 @@ extern u32 fn_80074188(u32, u32, u32, u32);
 extern int vsprintf(char *buf, const char *format, __va_list args);
 extern u16 lbl_1_bss_96A;
 extern u16 lbl_1_bss_D58[12];
-extern void lbl_8006D7F4(f32, f32, f32);
-extern void lbl_8006E0B4(f32, f32, f32);
-extern void lbl_8006E15C(f32, f32, f32);
-extern void lbl_8006E1B0(Vec3 *, Vec3 *);
 extern u8 __ctype_map[];
 extern void mathutil_mtxA_rotate_z(s16);
 extern void qsort(void *, size_t, size_t, int (*)(const void *, const void *));

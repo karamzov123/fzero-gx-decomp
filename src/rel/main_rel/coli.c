@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
 #include "version.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
 #include "types.h"
@@ -2338,7 +2339,6 @@ extern void fn_8006E2B0(void *, Vec3 *);
 extern void fn_80072558(void);
 extern CellMtx *lbl_1_bss_3BE4;
 extern f32 lbl_1_data_4;
-extern f32 lbl_8006D0B4(f32);
 extern f32 lbl_8006D0E8(f32);
 extern f32 lbl_8006D188(s16);
 extern void lbl_8006D1BC(s32, f32 *, f32 *);
@@ -2346,24 +2346,11 @@ extern s32 lbl_8006D24C(f32, f32);
 extern s16 lbl_8006D2AC(f32);
 extern void *lbl_8006D5A4(void *, const void *, void *, f32);
 extern void lbl_8006D5F0(void *, void *, f32);
-extern f32 lbl_8006D668(void *);
 extern f32 lbl_8006D6FC(void *, void *);
-extern void lbl_8006D758(void);
-extern void lbl_8006D7DC(void *);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DBAC(void *);
 extern void lbl_8006DBE4(void);
 extern void lbl_8006DC6C(void *);
-extern u32 lbl_8006DCA4(void);
 extern void lbl_8006DD7C(void);
 extern void lbl_8006DF44(void);
-extern void lbl_8006E0B4(f32, f32, f32);
-extern void lbl_8006E13C(void *);
-extern void lbl_8006E15C(f32, f32, f32);
-extern void lbl_8006E1B0(void *, void *);
-extern void lbl_8006E1C0(void *, void *);
 extern void lbl_8006E1D8(Vec3 *, f32, f32, f32);
 /* One collision contact (hit or candidate) of the collision work area, 0x48 bytes. */
 typedef struct {

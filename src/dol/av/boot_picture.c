@@ -1,5 +1,6 @@
 /* Boot picture: drawn for a few frames at start-up. */
 #include "types.h"
+#include "dol/mathutil.h"
 #include "dolphin/gx.h"
 
 typedef struct GXColor {
@@ -41,7 +42,6 @@ extern void GXSetTevColor(s32, GXColor);
 extern void fn_80074918(u8, s32, u8);
 extern void GXSetFog(s32, f32, f32, f32, f32, GXColor);
 extern void fn_80072864(u32);
-extern void lbl_8006D758(void);
 extern void GXLoadPosMtxImm(void *, u32);
 extern void C_MTXOrtho(Mtx44, f32, f32, f32, f32, f32, f32);
 extern void fn_800737E4(Mtx44, s32);

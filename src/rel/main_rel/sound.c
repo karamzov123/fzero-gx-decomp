@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
@@ -337,14 +338,11 @@ extern void fn_1_862D4(void *, SndVec *);
 extern u32 fn_1_5910(void);
 extern void fn_1_681C(u32 index, u32 *output);
 extern s32 fn_1_58C4(void);
-extern u32 lbl_8006DCA4(void);
-extern void lbl_8006E1B0(Fn183D28Vec3 *, Fn183D28Vec3 *);
 extern void fn_8006EF10(void *arg0, s16 *arg1, s16 *arg2);
 extern f32 lbl_8006D188(s32);
 extern void fn_1_8658C(int index, Vec3 *out);
 extern void fn_1_6898(u32 index, u32 *output);
 extern s32 camera_get_state(void);
-extern f32 lbl_8006D0B4(f32);
 extern s32 fn_80006B70(const char *, void *);
 extern void *fn_80006DE8(void *);
 extern u32 fn_80006D1C(void *, u32, s32, u32);

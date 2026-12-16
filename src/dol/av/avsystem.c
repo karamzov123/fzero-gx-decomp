@@ -1,5 +1,6 @@
 /* AV system: locked-cache blocks, arenas, video mode and GX start-up. */
 #include "types.h"
+#include "dol/mathutil.h"
 #include "dolphin/os/OSError.h"
 #include "dol/av_display.h"
 #include "dolphin/os/OSTime.h"
@@ -91,7 +92,6 @@ typedef struct GXColor {
 extern void fn_800744F8(GXColor, u32);
 extern void GXSetPixelFmt(AvSysPixelFmt, AvSysZFmt16);
 extern void GXSetDither(u8);
-extern void lbl_8006D758(void);
 extern void lbl_8006DCDC(void);
 
 void fn_80070A58(void);

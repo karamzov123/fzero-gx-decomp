@@ -1,4 +1,5 @@
 #include "dol/av_model_archive.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
@@ -80,9 +81,6 @@ extern void fn_1_496FC(f32, f32);
 extern void fn_1_4AE0C(const char *, ...);
 extern void fn_1_A8EB0(s32, s32);
 extern void fn_1_A8DD4(const char *, ...);
-extern void lbl_8006DCA4(void);
-extern void lbl_8006E0A4(fn_1_1018BC_Vec *);
-extern void lbl_8006E14C(f32);
 extern void fn_80072558(void);
 extern void fn_1_556B8(void *);
 extern void fn_1_57714(u32);
@@ -91,15 +89,8 @@ extern void fn_1_57BBC(fn_1_1018BC_Vertex *, fn_1_1018BC_Vertex *);
 extern void *camera_get_state_object(void);
 extern f32 lbl_8006D188(u32);
 extern f32 lbl_8006D118(f32, f32 *);
-extern f32 lbl_8006D0B4(f32);
-extern void lbl_8006D758(void);
-extern void lbl_8006E0B4(f32, f32, f32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DFC4(void *);
-extern void lbl_8006E1B0(fn_1_102C08_Vec *, fn_1_102C08_Vec *);
-
 fn_1_1018BC_Entry lbl_1_data_3EFB8[1] __attribute__((aligned(8))) = { { 0x23, "m_fut2" } };
 u32 lbl_1_data_3F0BC = 1;
 char *lbl_1_data_3F110[3] = {

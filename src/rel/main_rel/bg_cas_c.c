@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "rel/main_rel/part_display.h"
 #include "ppc_intrinsics.h"
@@ -147,18 +148,9 @@ extern void fn_80074660(u32 arg0);
 extern void fn_80074788(u32 arg0);
 extern void fn_800747D0(u32 arg0, u32 arg1, s32 arg2, s32 arg3, u32 arg4, s32 arg5, s32 arg6);
 extern void fn_80074918(u8 arg0, s32 arg1, u8 arg2);
-extern void lbl_8006D758(void);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DBAC(void *);
-extern u32 lbl_8006DCA4(void);
 extern void lbl_8006DD7C(void);
-extern void lbl_8006DFC4(void *);
 extern void lbl_8006DFE8(void *);
 extern void lbl_8006DFFC(void *, void *, void *);
-extern void lbl_8006E0A4(void *);
-extern void lbl_8006E14C(f32);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s16);
 extern CasMtx *lbl_801A6D00;

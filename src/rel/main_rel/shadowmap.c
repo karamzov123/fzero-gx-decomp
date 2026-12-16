@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mathutil.h"
 #include "msl/string.h"
 #include "rel/main_rel/heap.h"
 #include "game/flag_bit.h"
@@ -90,21 +91,12 @@ extern void GXCopyTex(void *, s32);
 extern u32 GXSetTevColor(u32, void *);
 extern void GXSetViewport(f32, f32, f32, f32, f32, f32);
 extern void GXGetViewportv(void *);
-extern void lbl_8006D668(void *);
-extern void lbl_8006D758(void);
 extern void lbl_8006D848(f32);
 extern void lbl_8006D89C(f32, f32);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DBAC(void *);
 extern void lbl_8006DC6C(void *);
-extern void lbl_8006DCA4(void);
 extern void lbl_8006DF44(void);
-extern void lbl_8006DFC4(void *);
 extern void lbl_8006DFD8(void *);
 extern void lbl_8006E0D8(f32, f32, f32);
-extern void lbl_8006E15C(f32, f32, f32);
 extern void lbl_8006E1D8(void *, f32, f32, f32);
 extern void fn_8006F1F0(void *, void *, void *);
 extern void fn_800720B0(u32);

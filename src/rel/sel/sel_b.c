@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -1399,7 +1400,6 @@ extern void fn_10_1F688(u32 arg0, u32 arg1, f32 arg2);
 extern f32 fn_1_4B090(s32 value);
 extern void fn_1_53B14(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
 extern u8 fn_10_8780(void);
-extern f32 lbl_8006D0B4(f32);
 extern void * fn_1_12F118(void);
 extern void fn_1_52088(void);
 extern void fn_1_520A0(void);
@@ -1452,8 +1452,6 @@ extern s16 lbl_10_data_458;
 extern void fn_1_14E2DC(u32, s16, f32);
 extern u8 lbl_10_bss_4EEC0[10368];
 extern u32 lbl_1_data_1E5C0;
-extern void lbl_8006D7DC(fn_10_13128_SelVec *);
-extern void lbl_8006DB74(void *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void fn_1_13C134(void);
@@ -1464,7 +1462,6 @@ extern void fn_1_FCFA4(void *);
 extern void fn_8006F038(Sig_fn_8006F038_Vec3 *, Sig_fn_8006F038_Vec3 *, s16);
 extern void fn_80072558(void);
 extern void lbl_8006DCDC(void);
-extern void lbl_8006E14C(f32);
 extern f32 fn_1_4B068(const char *);
 extern s32 fn_1_FA180(u8, u8);
 extern int fn_10_160BC(s16 value);

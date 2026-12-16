@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sum of squares of the math library's inline-asm kernels. */
 #include "types.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
@@ -364,16 +365,8 @@ extern void fn_80071718(void *value);
 extern void fn_1_A8270(struct fn_1_A8270_Arg0 *self, s32 arg1);
 extern void fn_1_A8528(void *arg0, void *arg1);
 extern void fn_1_A7F84(void *arg0, u32 arg1);
-extern void lbl_8006DD14(void *, void *);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DBAC(void *arg0);
 extern void lbl_8006DD7C(void);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DFC4(void *pos);
-extern void lbl_8006DB30(void);
 extern void fn_800711A8(void *value);
-extern void lbl_8006E0A4(void *arg0);
-extern void lbl_8006E0B4(f32, f32, f32);
 extern void fn_1_556B8(void *value);
 extern void fn_80072558(void);
 extern void fn_1_A8DD4(const char *format, ...);
@@ -381,8 +374,6 @@ extern void fn_1_A8F40(u8 arg0);
 extern FnA8528Config *lbl_801A6D00;
 extern u32 mathutil_mtxA_rotate_y(u32);
 extern void mathutil_mtxA_rotate_z(s32);
-extern void lbl_8006D758(void);
-extern void lbl_8006E14C(f32);
 extern void mathutil_mtxA_rotate_x(u32);
 extern void fn_1_12AB38(void *arg0);
 extern CarR29 *fn_80071268(void *, void *);
@@ -409,8 +400,6 @@ extern void fn_1_A943C(u32 arg0, u32 arg1);
 extern void fn_1_A9464(u16 arg0, u16 arg1);
 extern void fn_1_A942C(u8 value);
 extern void fn_1_A96BC(void);
-extern f32 lbl_8006D0B4(f32);
-extern void lbl_8006D668(void *);
 extern void fn_1_44884(Vec3 *dir);
 
 Obj_1_data_34348 lbl_1_data_34348 = {0x00, 0x01, 0x05, 0x07, 0x08, 0x0C, 0x0D, 0x10, 0x12, 0x17};

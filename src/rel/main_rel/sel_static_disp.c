@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -238,9 +239,6 @@ extern u16 fn_1_486C4(u32 value);
 extern void fn_1_A7024(f32 fovy, f32 aspect, f32 near, f32 far);
 extern u32 fn_80074D08(u32 arg0);
 extern f32 lbl_1_rodata_26F8[22];
-extern u32 lbl_8006D7F4(f32, f32, f32);
-extern void lbl_8006DB74(void *);
-extern u32 lbl_8006DCA4(void);
 extern void lbl_8006E0C8(void *);
 extern void fn_1_52070(u32 value);
 extern void fn_1_52088(void);
@@ -252,8 +250,6 @@ extern void fn_8006F038(Sig_fn_8006F038_Vec3 *, Sig_fn_8006F038_Vec3 *, s16);
 extern void fn_80072558(void);
 extern void fn_800749B0(u32 index, void *transform);
 extern void lbl_8006DCDC(void);
-extern void lbl_8006E0A4(void *);
-extern void lbl_8006E13C(void *);
 extern void fn_1_49410(void);
 extern void fn_1_495C8(s32 value);
 extern void fn_1_494DC(s16 index);
@@ -1367,7 +1363,6 @@ typedef struct {
     u8 pad_B4[0x4E0 - 0xB4];
 } EntryObj;
 
-extern void lbl_8006D7DC(void *);
 extern u32 lbl_8006DFE8(void *);
 extern void fn_1_8E728(void *, u8);
 extern void fn_1_9250C(void *);
@@ -1549,10 +1544,8 @@ struct fn_1_131C08_Arg0 {
 
 extern s16 lbl_1_bss_96A;
 extern void *lbl_801A6D00;
-extern void lbl_8006D758(void);
 extern u32 mathutil_mtxA_rotate_x(u32);
 extern u32 mathutil_mtxA_rotate_y(u32);
-extern void lbl_8006E14C(f32);
 extern u8 fn_1_D66B8(u8);
 extern void fn_1_151BDC(void *);
 extern void fn_1_14E2DC(void *, s16, f32);

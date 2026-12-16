@@ -1,5 +1,6 @@
 /* Model display: matrix palettes, display-list drawing and model archives. */
 #include "types.h"
+#include "dol/mathutil.h"
 #include "dolphin/os/OSError.h"
 #include "version.h"
 #include "dolphin/hw_regs.h"
@@ -102,7 +103,6 @@ extern void fn_80074BC4(f32, f32, f32, f32);
 extern void fn_80075240(void);
 extern void fn_800756B0(AvModel *model, AvMaterial *material);
 extern void fn_80075908(AvMaterial *material, AvTexture *textures);
-extern void lbl_8006DD14(void *, void *);
 extern void lbl_8006DFFC(void *, void *, void *);
 extern void u_gxutil_upload_some_mtx(void *matrix, s32 id);
 

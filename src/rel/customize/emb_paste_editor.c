@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "rel/main_rel/heap.h"
 #include "game/main_rel/parts.h"
@@ -231,12 +232,9 @@ extern void fn_1_134AD4(void);
 extern void fn_1_13ABA8(u32);
 extern void fn_1_138120(char *);
 extern u32 camera_update_state(void *);
-extern void lbl_8006DCA4(void);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s16);
 extern void fn_80072558(void);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DBAC(void *);
 extern void fn_1_55210(void *);
 extern void fn_1_FCFA4(void *);
 extern void fn_1_FD388(void *, f32);
@@ -267,8 +265,6 @@ extern void fn_1_4A00(s32, u8, void *);
 extern void fn_1_FDFF4(void);
 extern u32 fn_1_435C(u32);
 extern void fn_1_426C(u32);
-extern void lbl_8006D758(void);
-extern void lbl_8006E1B0(void *, void *);
 extern void fn_8006E250(void *, void *);
 extern void fn_1_A176C(void *, u32);
 extern s32 fn_1_3F8C(void *, void (*)(void), u32, u32);

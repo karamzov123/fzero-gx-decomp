@@ -1,6 +1,7 @@
 /* main_rel spline_c.c (original name unknown): fn_1_F75D8..fn_1_F79C8.
    Owns .text 0xF75D8..0xF7A20, .rodata 0x6E20..0x6E38 and .bss 0x7F050..0x7F0A0. */
 #include "types.h"
+#include "dol/mathutil.h"
 #include "msl/string.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
@@ -69,21 +70,13 @@ extern s32 fn_1_5910(void);
 extern void fn_1_7BB80(LightObj_F75D8 *, s32);
 extern void fn_1_7BCCC(Triple_80074D28 *);
 extern void fn_1_7BD6C(s32);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006D758(void);
-extern void lbl_8006DCA4(void);
-extern f32 lbl_8006D668(LightVec_F75D8 *);
 extern void lbl_8006D5F0(LightVec_F75D8 *, LightVec_F75D8 *, f32);
-extern void lbl_8006E1B0(void *, LightVec_F75D8 *);
-extern void lbl_8006E1C0(LightVec_F75D8 *, LightVec_F75D8 *);
 extern void GXInitLightColor(LightObj_F75D8 *, LightColor_F75D8 *);
 extern void GXInitLightPos(LightObj_F75D8 *, f32, f32, f32);
 extern void GXInitLightDir(LightObj_F75D8 *, f32, f32, f32);
 extern void GXInitLightSpot(LightObj_F75D8 *, f32, s32);
 extern void GXInitLightDistAttn(LightObj_F75D8 *, f32, f32, s32);
 extern void fn_80074CF4(f32, f32, f32);
-extern void lbl_8006DB30(void);
-
 void fn_1_F75D8(LightDesc_F75D8 **lights, s32 useOverride, s32 mode, s32 unused) {
     s32 i;
     LightDesc_F75D8 **p;

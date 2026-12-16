@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dol/mathutil.h"
 #include "rel/main_rel/heap.h"
 #include "msl/math.h"
 
@@ -7,7 +8,6 @@ extern void fn_8006EB4C(void *arg0, void *arg1, void *arg2, f32 arg3);
 extern void mathutil_quat_mult(f32 *, f32 *, f32 *);
 extern f64 acos(f32);
 extern f64 sin(f32);
-extern f32 lbl_8006D0B4(f32);
 extern f64 fn_80087E80(f32);
 extern void fn_8006E8DC(void *);
 

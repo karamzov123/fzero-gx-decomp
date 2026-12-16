@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -424,11 +425,6 @@ extern void GXInitLightColor(LightObj *, GXColor);
 extern void GXInitLightDistAttn(LightObj *, f32, f32, int);
 extern void ADXT_Pause(void *, s32);
 extern void ADXT_Stop(void *);
-extern void lbl_8006D758(void);
-extern void lbl_8006D7DC(void *);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DFC4(void *);
-extern void lbl_8006E1B0(Vec3 *, Vec3 *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern s32 camera_get_flags(void);

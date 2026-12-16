@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way) */
 #include "types.h"
+#include "dol/mathutil.h"
 #include "msl/string.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
@@ -128,16 +129,8 @@ extern struct E30 lbl_1_bss_7CA58[168];
 extern s8 lbl_1_bss_9C[8];
 extern FontDrawPacket lbl_1_rodata_26F8;
 extern s32 lbl_8006D24C(f32, f32);
-extern void lbl_8006D668(void *);
 extern void lbl_8006D7B0(void);
 extern void lbl_8006D9D8(void *);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DBAC(void *);
-extern void lbl_8006DCA4(void);
-extern void lbl_8006DFC4(void *);
-extern void lbl_8006E0B4(f32, f32, f32);
-extern void lbl_8006E14C(f32);
-extern void lbl_8006E1C0(void *, void *);
 extern void mathutil_mtxA_rotate_z_s_c(f32, f32);
 extern s32 lbl_801A66B4;
 extern struct MtxSystem *lbl_801A6D00;

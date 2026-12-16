@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mathutil.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
@@ -208,10 +209,6 @@ extern void fn_1_A71CC(void);
 extern s8 fn_1_A5DC4(void);
 extern void fn_1_A7024(f32, f32, f32, f32);
 extern void fn_1_56000(u8, u8, u8);
-extern void lbl_8006D7F4(f32, f32, f32);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DCA4(void);
-extern void lbl_8006E0A4(Vec *);
 extern void fn_80072558(void);
 extern void fn_1_56018(s32);
 extern void fn_1_560F0(s32, void *);

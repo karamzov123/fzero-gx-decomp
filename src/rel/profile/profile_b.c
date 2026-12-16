@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file, though it computes a + b * c throughout. */
 #include "types.h"
+#include "dol/mathutil.h"
 #include "msl/string.h"
 #include "rel/main_rel/machine_display.h"
 #include "version.h"
@@ -94,13 +95,8 @@ extern u32 mathutil_mtxA_rotate_x(u32);
 extern u32 mathutil_mtxA_rotate_y(u32);
 extern void fn_8006F038(void *, void *, s16);
 extern void fn_80072558(void);
-extern void lbl_8006D758(void);
-extern void lbl_8006D7DC(ProfileVec *);
-extern void lbl_8006DB74(void *);
 extern void lbl_8006DCDC(void);
 extern void lbl_8006DFE8(void *);
-extern void lbl_8006E0A4(ProfileVec *);
-extern void lbl_8006E14C(f32);
 extern void fn_16_2528(void);
 
 /* wording of a string literal in the USA and the Japanese release */

@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -2743,33 +2744,18 @@ extern struct fn_1_83858_lbl_1_bss_CC0 lbl_1_bss_CC0;
 extern Fn9012CPad lbl_1_bss_D58;
 extern struct fn_1_83858_lbl_1_bss_D70 lbl_1_bss_D70;
 extern BurnerColorDef **lbl_1_data_2A8D8[];
-extern f32 lbl_8006D0B4(f32);
 extern f32 lbl_8006D188(s16);
 extern s16 lbl_8006D46C(void);
 extern f32 lbl_8006D534(Vec3 *a, Vec3 *b);
-extern f32 lbl_8006D668(Vec3 *);
 extern void lbl_8006D6FC(void *, void *);
-extern void lbl_8006D758(void);
 extern void lbl_8006D784(void *);
-extern void lbl_8006D7DC(void *);
-extern void lbl_8006D7F4(f32, f32, f32);
 extern void lbl_8006D848(f32);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
-extern void *lbl_8006DB74(void *);
-extern void lbl_8006DBAC(void *);
 extern u32 lbl_8006DBE4(void);
 extern void lbl_8006DC20(void);
 extern void lbl_8006DC6C(void *);
-extern void lbl_8006DCA4(void);
-extern void lbl_8006DD14(void *, void *);
 extern void lbl_8006DD7C(void);
 extern void lbl_8006DF44(void);
-extern void *lbl_8006DFC4(void *);
 extern void lbl_8006DFE8(void *);
-extern void lbl_8006E0A4(void *);
-extern void lbl_8006E0B4(f32, f32, f32);
-extern void lbl_8006E1B0(void *, void *);
 extern void lbl_8006E1D8(Vec3 *, f32, f32, f32);
 extern u32 lbl_801A66A0;
 extern Cam892FC *lbl_801A66CC;

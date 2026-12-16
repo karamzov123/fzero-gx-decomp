@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mathutil.h"
 #include "ppc_intrinsics.h"
 #include "game/vec3.h"
 #include "mathutil_mtxA_translate_col.h"
@@ -304,14 +305,12 @@ extern u32 lbl_801A66A0;
 extern void GXGetProjectionv(f32 *);
 extern void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
 extern void fn_800737E4(f32 (*)[4], s32);
-extern void lbl_8006D7F4(f32, f32, f32);
 extern void fn_80072558(void);
 extern void fn_1_5621C(f32, f32, f32, f32);
 extern void fn_80074A60(s32, s32);
 extern void lbl_8006D860(f32, f32, f32);
 extern void fn_80072B7C(s32);
 extern void fn_1_56000(u8, u8, u8);
-extern void lbl_8006DB74(f32 (*)[4]);
 extern void fn_1_560F0(s32, f32 (*)[4]);
 extern void fn_1_556B8(void *);
 extern void fn_80074A6C(void);

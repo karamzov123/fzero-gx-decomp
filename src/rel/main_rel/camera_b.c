@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dol/mathutil.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/camera.h"
 #include "rel/main_rel/car_test.h"
@@ -216,12 +217,10 @@ typedef struct CameraStateLocal {
 } CameraStateLocal;
 extern void *fn_1_868C0(s8 index);
 extern s8 fn_1_A5DC4(void);
-extern void lbl_8006E1B0(void *,void *);
 extern f32 fn_1_A888(void *arg0);
 extern s32 fn_1_58C4(void);
 extern u32 fn_1_5910(void);
 extern s32 fn_1_F2F34(void);
-extern void lbl_8006E1C0(void *,void *);
 extern void mathutil_mtxA_rotate_x(s16);
 extern u8 fn_1_FA4C0(void);
 extern void lbl_8006DC6C(void *);
@@ -231,7 +230,6 @@ extern void fn_1_8A0C(s16 index);
 extern void fn_1_8B10(fn_1_8B10_CameraObject *camera, CameraOutput *output);
 extern void fn_8006F038(fn_1_90E0_Vec3 *arg0, fn_1_90E0_Vec3 *arg1, s16 arg2);
 extern u32 fn_8006E250(void *, void *);
-extern void lbl_8006DBAC(fn_1_90E0_Vec3 *a);
 extern u16 fn_1_86678(int index);
 extern u8 fn_1_3BB0(u32 arg0);
 extern void *fn_1_86254(int index);
@@ -260,18 +258,13 @@ extern f32 fn_1_A6FE8(void);
 extern void fn_1_862A8(int,void *);
 extern void fn_1_549F4(void *,void *,f32,f32,f32,f32);
 extern void fn_1_54DCC(u8 *data);
-extern void lbl_8006DAEC();
 extern void fn_80008C20(void *,void *,void *);
-extern void lbl_8006DB74(void *);
 extern void fn_8006E2B0(void *,void *);
 extern void fn_8006EE70(void *,void *);
 extern void fn_8006EFB4(void *,void *,f32);
-extern void lbl_8006DB30(void);
-extern void lbl_8006DD14(void *,void *);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void fn_80008DB4(void *,void *,void *,f32);
 extern void lbl_8006D5A4(void *,void *,void *,f32);
-extern void lbl_8006E0B4(f32,f32,f32);
 extern s32 fn_80007D58(f32 *arg0);
 extern s32 fn_80007CDC(f32 *arg0);
 extern void lbl_8006D784(void *);
@@ -1121,7 +1114,7 @@ f32 fn_1_A888(void *arg0) {
     f32 cur;
     f64 scaled;
 
-    lbl_8006DAEC(self);
+    lbl_8006DAEC();
     ent = fn_1_8627C(self->id);
     if (ent == 0) {
         return 0.0f;

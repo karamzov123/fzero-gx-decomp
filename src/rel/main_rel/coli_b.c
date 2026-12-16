@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
 #include "version.h"
+#include "dol/mathutil.h"
 #include "msl/string.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
@@ -2219,29 +2220,15 @@ extern void fn_8006E978(void *, void *, void *);
 extern void fn_8006EB4C(Quat_29A0C *, Quat_29A0C *, Quat_29A0C *, f32);
 extern char lbl_1_bss_9C;
 extern const f32 lbl_1_rodata_3508[4];
-extern f32 lbl_8006D0B4(f32);
 extern f32 lbl_8006D188(s16);
 extern void lbl_8006D1B8(s16, f32 *);
 extern void *lbl_8006D5A4(void *, void *, void *, f32);
 extern void lbl_8006D5F0(void *, void *, f32);
-extern f32 lbl_8006D668(void *);
 extern f32 lbl_8006D6FC(void *, void *);
-extern void lbl_8006D758(void);
 extern void lbl_8006DA50(void);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DBAC(void *);
 extern void * lbl_8006DC34(void *);
-extern u32 lbl_8006DD14(void *, void *);
 extern void * lbl_8006DD48(void *, void *);
 extern void lbl_8006DF44(void);
-extern void lbl_8006DFC4(void *);
-extern void lbl_8006E0A4(Vec3 *);
-extern void lbl_8006E0B4(f32, f32, f32);
-extern void lbl_8006E14C(f32);
-extern void lbl_8006E1B0(void *, void *);
-extern void lbl_8006E1C0(void *, void *);
 extern void lbl_8006E1D8(Vec3 *, f32, f32, f32);
 extern void lbl_8006E1F0(void *, f32, f32, f32);
 extern s32 lbl_801A66A0;

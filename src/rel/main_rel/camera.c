@@ -1,4 +1,5 @@
 #include "ppc_intrinsics.h"
+#include "dol/mathutil.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "types.h"
@@ -45,7 +46,6 @@ typedef struct {
 } fn_1_6BC0_2_CameraObject;
 extern void fn_1_BD54(void);
 extern void fn_1_B870(void);
-extern void lbl_8006DBAC();
 extern void fn_8006F038(void *, void *, s16);
 extern void lbl_8006DCDC(void);
 extern void fn_1_A2DF4(s32, u32, s32);
@@ -93,10 +93,6 @@ extern void fn_1_550A8(void);
 extern void fn_1_550E0(void);
 extern void fn_1_54E00(void *value);
 extern s32 fn_1_54E34(void *arg0, f32 arg1);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
-
-
 extern u32 lbl_1_bss_7ADE8[];
 extern void fn_800793D4(Obj_1_bss_F68_Target *, u32, u32);
 extern void fn_1_DF74(void);
@@ -112,10 +108,9 @@ extern s32 fn_1_8708(s32 mode, f32 *value0, f32 *value1);
 extern void fn_1_727C(void);
 extern void CameraExec(void);
 extern void CameraDisp(void);
-extern void camera_get_extended_state_storage(Obj_1_bss_F68_Target *);
+extern void *camera_get_extended_state_storage(Obj_1_bss_F68_Target *);
 extern Obj_1_bss_F68_Target *camera_get_state_object(void);
 extern void camera_update_state(Obj_1_bss_F68_Target *);
-extern void lbl_8006DD14(void *, void *);
 extern u32 GXSetViewport(f32, f32, f32, f32, f32, f32);
 extern u32 fn_80074188(u32, u32, u32, u32);
 extern u16 fn_1_A5D88(void);
@@ -956,8 +951,7 @@ void camera_update(void) {
 // Updates the camera state through the active or standard camera path.
 void camera_update_state(__typeof__(lbl_1_bss_F68) state) {
     if ((state->unk_0 >> 30) & 1) {
-        camera_get_extended_state_storage(state);
-        lbl_8006DBAC();
+        lbl_8006DBAC(camera_get_extended_state_storage(state));
     } else {
         fn_8006F038(&state->unk_4, &state->unk_4 + 6,
                      *((s16 *)&state->unk_4 + 14));

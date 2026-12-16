@@ -1,4 +1,5 @@
 #include "version.h"
+#include "dol/mathutil.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "game/vec3.h"
@@ -16,7 +17,6 @@ extern s16 fn_1_3F0C8(void);
 extern void fn_1_1067A8(void *arg0, f32 arg1, f32 arg2);
 extern void *fn_1_548AC(s32);
 extern void fn_1_5489C(void *, void *);
-extern void lbl_8006DCA4();
 extern void fn_1_DB53C(void *, f32);
 extern u32 fn_1_105AB8(u32, u32);
 
@@ -233,7 +233,7 @@ void fn_1_DB198(BgSanObject *object, void *arg1) {
         position.unk_00 = (((f32 *)object->unk_14)[3] + object->unk_824) * 0.5f;
         position.unk_04 = (((f32 *)object->unk_14)[4] + object->unk_828) * 0.5f;
         position.unk_08 = (((f32 *)object->unk_14)[5] + object->unk_82c) * 0.5f;
-        lbl_8006DCA4(object->unk_14);
+        lbl_8006DCA4();
         result = fn_1_5448C(&position);
         allocation = (BgSanAllocation *)fn_1_548AC(12);
         if (allocation != 0) {
@@ -280,13 +280,9 @@ typedef struct {
 
 extern u32 fn_1_58C4();
 extern u32 lbl_801A66A0;
-extern f32 lbl_8006D0B4(f32);
-extern void lbl_8006D7DC(void *);
 extern void mathutil_mtxA_rotate_z(s16);
 extern void mathutil_mtxA_rotate_y(s16);
 extern void mathutil_mtxA_rotate_x(s16);
-extern void lbl_8006E1B0(void *, void *);
-
 void fn_1_DB268(Fn1DB268_Effect *effect) {
     Fn1DB268_Trail *slot; /* the trail shifted to the head entry: slot->upper[0] is upper[head] */
     Fn1DB268_Source *source;
@@ -732,8 +728,6 @@ void fn_1_DB9B0(void *arg0) {
 
 extern u32 fn_1_58C4();
 extern void fn_1_681C(u8, void *);
-extern f32 lbl_8006D0B4(f32 value);
-
 static inline f32 distance_squared(Vec3 *a, Vec3 *b) {
     f32 dx = a->x;
     f32 dy = a->y;

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mathutil.h"
 #include "dolphin/types.h"
 
 /* Depth ordering table (retail TU between sprite.c and objput.c; SMB1 calls the same module ord_tbl.c).
@@ -32,8 +33,6 @@ typedef struct OrdTblWork {
 } OrdTblWork;
 
 extern OrdTblWork *lbl_801A66CC;
-extern void lbl_8006E1B0(OrdTblVec *src, OrdTblVec *dst);
-extern f32 lbl_8006D0B4(f32 x);
 extern void fn_1_9FA18(void);
 extern void fn_1_58248(void);
 

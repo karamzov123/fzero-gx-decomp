@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "msl/math.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
@@ -431,7 +432,6 @@ extern f32 lbl_1_rodata_26F8[22];
 extern s32 lbl_801A66B4;
 extern u32 lbl_801A66A0;
 
-extern u32 lbl_8006DCA4(void);
 extern u32 fn_1_3F8C0(void);
 void fn_1_EE530(void);
 extern void fn_1_BC29C(u8 *);
@@ -523,7 +523,6 @@ extern void fn_1_98634(f32);
 extern void fn_1_983CC(void *, void *);
 void StoryGhostStartDisp(void);
 void fn_1_F143C(FnObject *obj, s32 index, const f32 *a, const f32 *b, void *arg5);
-extern f32 lbl_8006D0B4(f32);
 extern s32 fn_1_3F164(void);
 s32 fn_1_F17B4(const void *value);
 u32 fn_1_F1588(void);
@@ -534,7 +533,6 @@ s32 fn_1_F0D10(s32 i, void *mtx);
 s32 fn_1_F0E00(s32 idx, s32 *out);
 extern void fn_8006F5C4(s16 *, s16 *, s16 *);
 void ghost_pack_bits(u32 *out, const u32 *x, const u32 *y, const u32 *z);
-extern void lbl_8006DBAC(void *);
 extern int fn_1_4C10(void);
 extern void fn_1_56298(f32, f32, f32, f32);
 extern void fn_1_5621C(f32, f32, f32, f32);
@@ -554,15 +552,7 @@ extern u32 fn_1_58C4(void);
 extern f32 fn_1_51AC0(f32);
 extern f32 fn_1_519FC(f32);
 extern void fn_1_495A0(f32);
-extern void lbl_8006DD14(void *, void *);
-extern void lbl_8006D758(void);
-extern void lbl_8006DB74(void *);
-extern f32 lbl_8006D668(void *);
-extern void lbl_8006E0A4(void *);
-extern void lbl_8006DFC4(void *);
-extern void lbl_8006E14C(f32);
 extern void fn_80072558(void);
-extern u32 lbl_8006DAEC(void);
 extern void lbl_8006DC20(void);
 extern void fn_80074A60(s32, s32);
 extern void fn_80074A6C(void);
@@ -575,7 +565,6 @@ void fn_1_F1950(void);
 extern u32 ARQGetChunkSize(void);
 extern void ARQSetChunkSize(u32);
 extern u32 ARGetDMAStatus(void);
-extern void lbl_8006D7DC(void *a);
 extern f64 pow(f64, f64);
 extern s32 fn_1_465D0(char *, s32);
 extern void fn_1_14F46C(GhostDisplayState *, void *);
@@ -588,7 +577,6 @@ extern void mathutil_mtxA_rotate_x(s16 value);
 extern void fn_8006E5FC(void *);
 extern void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, u32 source, u32 dest, u32 length, ARQCallback callback);
 extern void fn_1_F5458(void *arg0, u32 count, f32 value, f32 *samples, void *table);
-extern void lbl_8006E0B4(f32, f32, f32);
 extern void mathutil_mtxA_from_quat(void *);
 void fn_1_F190C(s32 slot);
 extern void fn_1_48418(int index);

@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
 #include "rel/main_rel/course_background.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -116,31 +117,20 @@ typedef struct {
 
 
 extern void fn_1_57714(u8 zMode);
-extern void lbl_8006D758(void);
-extern void lbl_8006E1B0(void *, void *);
 extern void fn_80072558(void);
 extern void fn_1_57810(u32, void *, void *);
 extern void lbl_8006D784(void *);
-extern void lbl_8006DBAC(void *);
 extern void lbl_8006DFE8(const void *);
 extern void fn_1_DDF80(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f32 along_scale, f32 side_scale);
 extern void fn_1_56298(f32 r, f32 g, f32 b, f32 a);
-extern f32 lbl_8006D0B4(f32 value);
 extern void fn_8006EE70(const Vec3 *input, s16 *output);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32);
-extern void lbl_8006E15C(f32,f32,f32);
 extern void fn_1_556B8(void *value);
 extern void fn_1_E57F4(void *base, f32 value);
 extern void fn_1_DCFA4(u32);
 extern void fn_1_55FF0(f32 scale);
-extern void lbl_8006E0A4(void *);
-extern void lbl_8006E14C(f32);
-extern void lbl_8006D7DC(void *);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
 extern f32 fn_1_E5734(PhysObj *self);
 extern u32 lbl_801A66A0;
 extern void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Vec3 *arg3);
@@ -152,21 +142,17 @@ extern void fn_1_E5164(void *arg0, Cb arg1);
 extern void fn_1_E52F8(PhysObj *, void (*)(const char *, ...));
 extern f32 lbl_8006D534(Vec3 *a, Vec3 *b);
 extern void lbl_8006D5F0(f32 scale, Vec3 *a, Vec3 *out);
-extern f32 lbl_8006D668(void *);
 extern u32 lbl_801A63C0;
 extern void fn_1_E5840(void *base, const void *value);
-extern void lbl_8006E1C0(void *, void *);
 extern void fn_8006E978(f32 *arg0, Vec3 *arg1, Vec3 *arg2);
 extern void mathutil_mtxA_from_quat(void *);
 extern void fn_1_A5594(u32 arg0, Vec3 *pos);
 extern CarBody *fn_1_86254(s32 index);
-extern void lbl_8006E0B4(f32, f32, f32);
 extern void fn_8006E2B0(Vec3 *, Vec3 *);
 extern void fn_8006E250(void *, void *);
 extern f32 lbl_8006D0E8(f32);
 extern s32 fn_1_E1408(PhysObj *a, PhysObj *b);
 extern void lbl_8006DC34(void *);
-extern void lbl_8006DFC4(void *);
 extern s32 fn_1_DEDC4(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *hit, Vec3 *out, f32 radius);
 extern void lbl_8006D5A4(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
 extern void fn_1_A2D84(u32 arg0);
@@ -226,7 +212,6 @@ extern void fn_1_E1934(PhysObj *obj, PhysObj *base, s16 limit);
 extern s8 fn_1_86624(void);
 extern s32 fn_1_DFBBC(CarBody *car, PhysObj *obj);
 extern s32 fn_1_E07B8(PhysObj *obj);
-extern void lbl_8006E13C(void *);
 extern void fn_1_E3C38(PhysObj *objs, s16 count);
 extern void fn_1_4AE0C(const char* format, ...);
 extern void fn_1_496FC(f32 value1, f32 value2);

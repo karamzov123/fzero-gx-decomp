@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "types.h"
+#include "dol/mathutil.h"
 #include "dolphin/os/OSError.h"
 #include "game/pad.h"
 #include "dolphin/hw_regs.h"
@@ -69,16 +70,10 @@ extern f32 lbl_1_bss_BF0[32];
 extern u32 lbl_801A6CE0;
 extern u32 lbl_1_bss_38454;
 
-extern f32 lbl_8006D0B4(f32);
 extern f32 lbl_8006D0E8(f32);
 extern void lbl_8006D5A4(CamVec *a, CamVec *b, CamVec *out, f32 t);
-extern void lbl_8006D7DC(CamVec *);
 extern void lbl_8006D9D8(void *);
-extern void lbl_8006DB74(void *);
 extern void lbl_8006DF44(void);
-extern void lbl_8006E0B4(f32, f32, f32);
-extern void lbl_8006E14C(f32);
-extern void lbl_8006E1B0(CamVec *, CamVec *);
 extern void fn_8006E250(CamVec *, CamVec *);
 extern void fn_8006EDBC(CamVec *, CamVec *, s16 *, s16 *);
 extern void fn_8006F3E4(s16 *, s16 *, s16 *);

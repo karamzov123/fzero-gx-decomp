@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mathutil.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/background.h"
 
@@ -21,16 +22,12 @@ extern u32 lbl_801A6D00;
 extern s32 fn_1_54E34(void *arg0, f32 arg1);
 extern void fn_800724C8(void);
 extern void fn_8007245C(u32 value);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006D758(void);
 extern u32 GXLoadPosMtxImm(u32, u32);
-extern void lbl_8006DB30(void);
 /* The color is passed by value: MWCC copies it to the stack and passes the copy's address. */
 extern void fn_800736C0();
 extern void GXBegin(u32 arg0, u32 arg1, u32 arg2);
 extern void lbl_8006E1D8(void *, f32, f32, f32);
 extern void mathutil_mtxA_rotate_z(s32);
-extern void lbl_8006E0A4(void *);
 extern u32 lbl_8006D7B0(void);
 
 #include "dolphin/gx.h"
@@ -142,8 +139,6 @@ void fn_1_9E608(s32 count, BgSprite *list) {
     }
 }
 
-extern void lbl_8006E0A4(void *);
-
 void fn_1_9EA94(BgSprite *sprite) {
     f32 v[4][3];
     BgColor col;
@@ -202,8 +197,6 @@ void fn_1_9EA94(BgSprite *sprite) {
     GXPosition3f32(v[3][0], v[3][1], v[3][2]);
     GXTexCoord2f32(0.0f, 1.0f);
 }
-
-extern void lbl_8006DFC4(void *);
 
 void fn_1_9EDE8(BackgroundQuad *quad) {
     f32 pos[3];
@@ -274,11 +267,7 @@ void fn_1_9EDE8(BackgroundQuad *quad) {
 extern s32 fn_1_54E34(void *, f32);
 extern void fn_800736C0();
 extern void GXBegin(u32, u32, u32);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DFC4(void *);
 extern void lbl_8006E1D8(void *, f32, f32, f32);
-extern void lbl_8006DB30(void);
-
 void fn_1_9F164(BackgroundQuad *quad) {
     f32 pos[3];
     f32 radius;

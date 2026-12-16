@@ -3,6 +3,7 @@
  * line entry and records it, once per position step, in a 512-sample buffer per lap (`il`);
  * fn_1_1071E8 rebuilds a point, its half-width and normal from a recorded sample. */
 #include "types.h"
+#include "dol/mathutil.h"
 #include "dolphin/os/OSError.h"
 #include "ppc_intrinsics.h"
 #include "fpscr.h"
@@ -51,13 +52,8 @@ extern u32 fn_1_214C4(void *, u32, f32);
 extern void fn_1_A8EB0(s32, s32);
 extern void fn_1_A8DD4(const char *, ...);
 extern void fn_1_A8E78(const char *);
-extern void lbl_8006DBAC(void *);
 extern void lbl_8006DC6C(void *);
-extern void lbl_8006E15C(f32, f32, f32);
-extern void lbl_8006E0B4(f32, f32, f32);
 extern void mathutil_mtxA_rotate_z(s32);
-extern f32 lbl_8006D668(u32 *);
-
 s16 lbl_1_data_3F428 = -1;
 
 /* `il`, the sample buffer: 512 signed samples per lap row. Initialising the pointer emits it first;

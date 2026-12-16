@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "ppc_intrinsics.h"
+#include "dol/mathutil.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "version.h"
@@ -273,9 +274,7 @@ extern void fn_1_76EB8(void);
 extern void fn_1_77200();
 extern void fn_1_77C5C(const f32 *pos, const fn_1_77C5C_Rect *rect, const fn_1_77C5C_Size *size);
 extern void fn_1_4E220(FontDrawPacket *packet, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
-extern void lbl_8006D758(void);
 extern void lbl_8006D784(void *);
-extern void lbl_8006E1B0(void *, void *);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void GXSetTevColor(u32, void *);
 extern void GXSetTevColorS10(u32, void *);
@@ -348,9 +347,6 @@ extern void *GXGetTexObjData(Sig_GXInitTexObjLOD_GXTexObj *obj);
 extern void fn_1_9E598(Node *node);
 extern u8 fn_1_7879C(u32);
 extern void fn_80072558(void);
-extern u32 lbl_8006DCA4(void);
-extern void lbl_8006E0A4(void *);
-extern void lbl_8006E13C(void *);
 extern void GXDrawSphere(u8 numMajor, u8 numMinor);
 extern void fn_1_727BC(u8 slot, u8 index);
 extern s32 fn_8006FDEC(void);

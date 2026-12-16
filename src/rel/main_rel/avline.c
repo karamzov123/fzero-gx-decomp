@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "rel/main_rel/heap.h"
 #include "dolphin/gx.h"
@@ -57,8 +58,6 @@ typedef struct {
 extern f32 (*lbl_801A6D00)[4];
 
 extern void GXBegin(u32 prim, u32 fmt, u16 count);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DCA4(void);
 extern void fn_800720B0(u32);
 extern void fn_8007245C(u32);
 extern void fn_800728A8(u32, u32, u32, u32);

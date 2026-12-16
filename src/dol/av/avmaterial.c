@@ -1,5 +1,6 @@
 /* Materials: turns model materials and texture layers into TEV, texture-matrix and lighting state. */
 #include "types.h"
+#include "dol/mathutil.h"
 #include "msl/string.h"
 #include "mathutil_lc.h"
 #include "mathutil_mtxA_set_translate_at.h"
@@ -62,17 +63,6 @@ extern void fn_80072614(GXStateColor color);
 extern void fn_8007264C(u32 format, s32 attr, s32 count, s32 type, u8 fractionalBits);
 extern void fn_8006F120(Vec3 *eye, Vec3 *target);
 extern void fn_8006F1F0(Vec3 *eye, Vec3 *target, Vec3 *up);
-extern void lbl_8006D668(Vec3 *);
-extern void lbl_8006D758(void);
-extern void lbl_8006D7F4(f32, f32, f32);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
-extern void lbl_8006DB74(f32 (*)[4]);
-extern void lbl_8006DD14(void *, void *);
-extern void lbl_8006DFC4(f32 (*)[4]);
-extern void lbl_8006E14C(f32);
-extern void lbl_8006E1B0(Vec3 *, Vec3 *);
-
 void fn_80075C78(AvMaterial *material);
 void fn_80076790(void);
 void fn_80077240(AvMaterial *material, AvTevState *tev, AvTevInput *input);

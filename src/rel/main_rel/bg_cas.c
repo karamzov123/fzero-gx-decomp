@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/globals.h"
@@ -29,10 +30,6 @@ extern void fn_1_9AD54(void);
 extern void fn_1_FB18C(void);
 
 extern u32 lbl_801A66A0;
-
-extern void lbl_8006DB74(void *);
-extern void lbl_8006E13C(void *);
-extern void lbl_8006E0A4(void *);
 
 typedef struct SplineEntry {
     u8 pad0[0x104];
@@ -242,13 +239,9 @@ extern void *fn_1_72714(u8, u32);
 extern f32 fn_1_A71AC(void);
 extern void fn_1_55FF0(f32);
 extern void fn_1_556B8(void *);
-extern void lbl_8006DCA4(void);
-extern void lbl_8006E0A4(void *);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32);
-extern void lbl_8006E14C(f32);
-extern void lbl_8006E13C(void *);
 extern void fn_80072558(void);
 extern void fn_800724C8(void);
 extern void fn_80073778(void *, s32);
@@ -256,12 +249,8 @@ extern void fn_80072EDC(s32, s32);
 extern void fn_80073898(u32);
 extern void fn_8007245C(u32);
 extern void fn_800728A8(s32, s32, s32, s32);
-extern void lbl_8006DAEC(void);
 extern void lbl_8006DBE4(void);
 extern void fn_8006F900(Vec3 *, Sig_fn_8006F900_Fn8006F900Data *, f32);
-extern void lbl_8006D7F4(f32, f32, f32);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DB30(void);
 extern void lbl_8006DFD8(void *);
 extern u32 GXLoadTexMtxImm(u32, u32, u32);
 extern void GXBegin(u32, u32, u32);

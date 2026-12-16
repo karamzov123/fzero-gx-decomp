@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mathutil.h"
 #include "dolphin/types.h"
 
 /* View frustum (retail TU between ord_tbl.c and objput.c; SMB1 has the same functions in its frustum.c).
@@ -35,13 +36,10 @@ typedef struct FrustumWork {
 extern FrustumWork *lbl_801A66CC;
 extern f32 lbl_8006D21C(s32 angle);
 extern s16 lbl_8006D2AC(f32 x);
-extern void lbl_8006D7DC(FrustumVec *pos);
 extern void mathutil_mtxA_rotate_x(s32 angle);
 extern void mathutil_mtxA_rotate_y(s32 angle);
 extern void mathutil_mtxA_rotate_z(s32 angle);
 extern void lbl_8006D1B8(s16 angle, f32 *sincos);
-extern void lbl_8006E1C0(FrustumVec *src, FrustumVec *dst);
-extern void lbl_8006E1B0(FrustumVec *src, FrustumVec *dst);
 extern void fn_800794F0(void *dst, void *src, u32 size);
 
 /* The frustum saved by fn_1_550A8. */

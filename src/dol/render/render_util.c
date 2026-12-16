@@ -1,4 +1,5 @@
 #include "version.h"
+#include "dol/mathutil.h"
 #include "msl/string.h"
 #include "types.h"
 #include "dol/mem_util.h"
@@ -41,12 +42,6 @@ extern void *lbl_801A6D00;
 
 extern void GXBegin(u32, u32, u32);
 extern f32 lbl_8006D188(s32);
-extern f32 lbl_8006D668(void *);
-extern void lbl_8006D758(void);
-extern void lbl_8006D7DC(void *);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
-extern void lbl_8006DBAC(void *);
 extern void fn_8006E5FC(RenderQuat *);
 extern void fn_8006EB4C(RenderQuat *, RenderQuat *, RenderQuat *, f32);
 extern void fn_800720B0(u32);

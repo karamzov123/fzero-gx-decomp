@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -666,8 +667,6 @@ extern u8 lbl_1_data_1A2B4[176];
 extern struct fn_1_14267C_lbl_1_data_1E5C0 lbl_1_data_1E5C0;
 extern f32 lbl_1_rodata_26F8[22];
 extern f32 lbl_8006D188(u32);
-extern u32 lbl_8006D7F4(f32,f32,f32);
-extern void lbl_8006E14C(f32),lbl_8006E15C(f32,f32,f32);
 extern u32 lbl_801A66A4;
 extern u32 lbl_801A66B4;
 extern u32 mathutil_mtxA_rotate_z(u32),mathutil_mtxA_rotate_x(u32);

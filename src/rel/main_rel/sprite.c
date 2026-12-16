@@ -3,6 +3,7 @@
  * not have (289 and 80 words off), and no function of the TU needs it on. font.c shows the same in five
  * functions (fn_1_492F0, fn_1_4A0D8, fn_1_4B6D4, fn_1_4B788, fn_1_4C16C). */
 #include "types.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/sprite_color.h"
@@ -282,13 +283,7 @@ extern void fn_80074788(u32);
 extern void fn_80074918(u8, s32, u8);
 extern int vsprintf(char *buf, const char *format, __va_list args);
 extern f32 lbl_8006D188(s16);
-extern void lbl_8006D758(void);
-extern void lbl_8006D7F4(f32, f32, f32);
-extern void lbl_8006DB74(void *);
 extern void lbl_8006DD7C(void);
-extern void lbl_8006E0B4(f32, f32, f32);
-extern void lbl_8006E15C(f32, f32, f32);
-extern void lbl_8006E1B0(Vec3 *, Vec3 *);
 extern u32 lbl_801A66A0;
 extern u32 lbl_801A66B4;
 extern u8 *lbl_801A66CC;

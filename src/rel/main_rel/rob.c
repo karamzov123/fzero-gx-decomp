@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -3201,20 +3202,10 @@ extern void fn_80077A20(Node92554 *, s32);
 extern void *strstr(void *, void *);
 extern Fn9012CPad lbl_1_bss_D58;
 extern f32 lbl_8006D21C(s32);
-extern void lbl_8006D758(void);
 extern void lbl_8006D784(void *);
 extern void lbl_8006D7B0(void);
 extern void lbl_8006D9D8(Vec3 *);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
 extern void lbl_8006DC20(void);
-extern void lbl_8006DCA4(void);
-extern void lbl_8006DFC4(void *);
-extern void lbl_8006E0A4(void *);
-extern void lbl_8006E0B4(f32, f32, f32);
-extern void lbl_8006E14C(f32);
-extern void lbl_8006E15C(f32, f32, f32);
-extern void lbl_8006E1B0(void *, void *);
 extern void lbl_8006E1F0(Vec3 *, f32, f32, f32);
 extern void lbl_8006E2C0(Vec3 *, f32, f32, f32);
 extern u32 lbl_801A63C0;

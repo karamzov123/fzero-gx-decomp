@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mathutil.h"
 #include "dolphin/gx/GXStruct.h"
 #include "version.h"
 #include "dolphin/GXVert.h"
@@ -24,8 +25,6 @@ typedef struct DebugDraw {
 } DebugDraw;
 
 extern u32 *lbl_801A6D00;
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
 extern void fn_1_A714C(f32 *a, f32 *b, f32 *c, f32 *d);
 extern void fn_1_A7024(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
 extern void fn_800737E4(Mtx44 m, s32 type);

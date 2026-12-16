@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -423,8 +424,6 @@ extern PadCfg lbl_1_rodata_108[3];
 extern FontDrawPacket lbl_1_rodata_26F8;
 extern f32 lbl_8006D188(s16);
 extern s32 lbl_8006D24C(f32, f32);
-extern void lbl_8006D758(void);
-extern void lbl_8006E0B4(f32, f32, f32);
 extern s32 lbl_801A66B4;
 void fn_4_250(void);
 static void fn_4_2D4(u32 arg0, char *arg1);

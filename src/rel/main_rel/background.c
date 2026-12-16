@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -82,7 +83,6 @@ extern void fn_1_4270C(void *skeleton, u32 arg1, u32 motion);
 extern void fn_1_D76F0(const f32 *pos, s32 index);
 extern void fn_1_D7758(void *pos, f32 scale);
 extern void fn_80007AB4(GXColor *color);
-extern void lbl_8006DFC4(void *mtx);
 typedef struct NameEntry NameEntry;
 extern void fn_1_9D0EC(NameEntry *objects, s32 count, BackgroundNameRule *rules, s32 (*filter)(s32, NameEntry *));
 extern u32 fn_1_41488(void *table, char *name);
@@ -273,11 +273,8 @@ extern void fn_80071718(u32);
 extern void fn_800711A8(u32);
 extern void fn_1_9D360(Burner *burner, fn_1_9D360_BurnerTable *table, u8 *indices);
 extern Obj_1_data_2A7E0_At3C * lbl_801A66CC;
-extern void lbl_8006E1B0(void *, void *);
 extern void fn_1_862D4(u32 arg0, void *arg1);
 extern u32 fn_1_1FB80(void *pos, u32 mask);
-extern f32 lbl_8006D0B4(f32);
-extern void lbl_8006DB74(void *);
 extern void lbl_8006D848(f32);
 extern u32 lbl_801A63C0;
 extern u32 lbl_801A66A0;
@@ -305,7 +302,6 @@ extern void fn_1_42E74(void *object);
 extern void lbl_8006DFE8(Fn183D28Vec3 *);
 extern s32 fn_1_79C88(EffectManager *manager, u32 *out, s32 reverse, f32 value);
 extern u32 lbl_1_bss_38460[21];
-extern f32 lbl_8006DAEC(void);
 extern s32 fn_1_6F84(void);
 extern u32 fn_1_20A5C(void *, void *);
 extern u32 fn_1_79E54(void *, void *, void *, u32, f32);
@@ -320,11 +316,7 @@ extern void fn_1_9CCE8(s32 arg0);
 extern void fn_1_9CD6C(void *arg0, f32 arg1);
 extern void fn_1_D7724(Sig_fn_1_D7724_Vec3Bits *, s32);
 extern void fn_8006E250(Vec3f *, Vec3f *);
-extern void lbl_8006DCA4(void);
-extern void lbl_8006E0A4(u32);
-extern void lbl_8006E13C(void *);
 extern s32 fn_1_54F5C(void *arg0, f32 arg1, f32 arg2);
-extern void lbl_8006DB30(void);
 extern void fn_80072558(void);
 extern void fn_1_5638C(u32 value);
 extern void fn_1_5631C(const u32 *);
@@ -366,7 +358,6 @@ extern void fn_1_426E4(void *, void *);
 extern s32 fn_1_9D93C(s32 arg0, u32 *arg1);
 extern void fn_1_A2D84(u32 arg0);
 extern void fn_1_555D0(Sig_fn_1_555D0_Object *);
-extern void lbl_8006E0B4(f32, f32, f32);
 extern void fn_80077F8C(Burner *);
 extern u32 fn_80077A18();
 
@@ -2019,7 +2010,7 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
             if (v21 != 0) {
                 lbl_8006DFC4((void *)v21);
             } else {
-                lbl_8006E0A4((u32)((u8 *)v13 + 0xC));
+                lbl_8006E0A4((u8 *)v13 + 0xC);
                 mathutil_mtxA_rotate_z(*(s16 *)((u8 *)v13 + 0x1C));
                 mathutil_mtxA_rotate_y(*(s16 *)((u8 *)v13 + 0x1A));
                 mathutil_mtxA_rotate_x(*(s16 *)((u8 *)v13 + 0x18));

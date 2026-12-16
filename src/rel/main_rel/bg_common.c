@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
 #include "fpscr.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -114,14 +115,11 @@ extern void fn_1_10688C(void);
 extern void fn_1_106B68(void);
 extern s32 fn_1_5910(void);
 extern s32 fn_1_58C4(void);
-extern void lbl_8006DCA4(void);
 extern void fn_1_57714(s32 arg0);
 extern void fn_1_57720(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void fn_1_57CD0(s32 arg0, void *arg1);
 extern u8 lbl_1_bss_86EC4;
 extern void fn_1_1088B8(void *arg);
-extern void lbl_8006DBAC(void *arg);
-extern void lbl_8006E1B0(void *arg0, void *arg1);
 extern void fn_1_107F74(void *arg0, int arg1);
 extern u32 lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
@@ -431,12 +429,10 @@ extern void lbl_8006D9D8(CamEntry *);
 /* game/vec3.h: inlined above */
 
 
-extern f32 lbl_8006D0B4(f32);
 extern s32 fn_1_54E34(void *, f32);
 extern s32 fn_1_9E514(f32);
 extern u32 fn_1_9E29C(u32, u32, u32);
 extern void lbl_8006D7B0(void);
-extern void lbl_8006DFC4(void *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
@@ -446,12 +442,6 @@ extern void fn_1_5621C(f32, f32, f32, f32);
 extern void fn_1_56298(f32, f32, f32, f32);
 extern void fn_1_9E598(Sig_fn_1_9E598_Node *);
 extern void GXGetProjectionv(f32 *);
-extern void lbl_8006D758(void);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006E0B4(f32, f32, f32);
-extern void lbl_8006E14C(f32);
 extern void lbl_8006E1F0(void *, f32, f32, f32);
 
 static inline f32 bg_common_vec_sq_len(const void *v)
@@ -679,14 +669,11 @@ extern void fn_1_10688C(void);
 extern void fn_1_106B68(void);
 extern s32 fn_1_5910(void);
 extern s32 fn_1_58C4(void);
-extern void lbl_8006DCA4(void);
 extern void fn_1_57714(s32 arg0);
 extern void fn_1_57720(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void fn_1_57CD0(s32 arg0, void *arg1);
 extern u8 lbl_1_bss_86EC4;
 extern void fn_1_1088B8(void *arg);
-extern void lbl_8006DBAC(void *arg);
-extern void lbl_8006E1B0(void *arg0, void *arg1);
 extern void fn_1_107F74(void *arg0, int arg1);
 extern u32 lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
@@ -890,13 +877,10 @@ void fn_1_103F58(void *arg0) {
 #include "psvec.h"
 
 
-extern f32 lbl_8006D0B4(f32);
 extern s32 fn_1_5910(void);
 extern s32 fn_1_9E514(f32);
 extern u32 fn_1_9E29C(u32, u32, u32);
 extern void lbl_8006D7B0(void);
-extern void lbl_8006DFC4(void *);
-extern void lbl_8006E0A4(void *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
@@ -909,14 +893,6 @@ extern void fn_1_A714C(f32 *, f32 *, f32 *, f32 *);
 extern void GXGetProjectionv(f32 *);
 extern void fn_80072558(void);
 extern void fn_80072B7C(u32);
-extern void lbl_8006D758(void);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DCA4(void);
-extern void lbl_8006E13C(void *);
-extern void lbl_8006E14C(f32);
-
 typedef struct Fn1_103FCC_Vec {
     f32 x, y, z;
 } Fn1_103FCC_Vec;
@@ -1168,14 +1144,11 @@ extern void fn_1_10688C(void);
 extern void fn_1_106B68(void);
 extern s32 fn_1_5910(void);
 extern s32 fn_1_58C4(void);
-extern void lbl_8006DCA4(void);
 extern void fn_1_57714(s32 arg0);
 extern void fn_1_57720(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void fn_1_57CD0(s32 arg0, void *arg1);
 extern u8 lbl_1_bss_86EC4;
 extern void fn_1_1088B8(void *arg);
-extern void lbl_8006DBAC(void *arg);
-extern void lbl_8006E1B0(void *arg0, void *arg1);
 extern void fn_1_107F74(void *arg0, int arg1);
 extern u32 lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
@@ -1192,12 +1165,8 @@ extern void fn_1_5948(int);
 extern void fn_1_627C(int);
 extern s16 camera_get_mode(void);
 extern void lbl_8006D784(void *);
-extern void lbl_8006DAEC(void);
 extern void fn_1_862D4(s32, fn_1_104730_Vec *);
 extern void fn_1_8636C(s32, void *);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DB30(void);
-
 extern u32 lbl_801A63C0;
 extern s32 fn_1_58C4(void);
 extern s32 fn_1_6514(s32);
@@ -1321,14 +1290,11 @@ extern void fn_1_10688C(void);
 extern void fn_1_106B68(void);
 extern s32 fn_1_5910(void);
 extern s32 fn_1_58C4(void);
-extern void lbl_8006DCA4(void);
 extern void fn_1_57714(s32 arg0);
 extern void fn_1_57720(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void fn_1_57CD0(s32 arg0, void *arg1);
 extern u8 lbl_1_bss_86EC4;
 extern void fn_1_1088B8(void *arg);
-extern void lbl_8006DBAC(void *arg);
-extern void lbl_8006E1B0(void *arg0, void *arg1);
 extern void fn_1_107F74(void *arg0, int arg1);
 extern u32 lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
@@ -1343,9 +1309,6 @@ extern u32 lbl_1_bss_85288[2];
 #endif  // GAME_MAIN_REL_BG_COMMON_TYPES_H
 
 extern s32 fn_1_58C4(void);
-extern void lbl_8006DCA4(void);
-
-
 extern u32 lbl_801A63C0;
 extern s16 camera_get_mode(void);
 extern s16 fn_1_3F0C8(void);
@@ -1359,7 +1322,6 @@ extern void fn_1_5948(int);
 extern void fn_1_627C(int);
 extern void fn_1_A2D84(u32);
 extern s32 fn_1_54E34(void *, f32);
-extern void lbl_8006DCA4(void);
 extern void fn_1_106D30(void);
 extern void DCInvalidateRange(void *, u32);
 extern void ARQPostRequest(ARQRequest *, u32, u32, u32, u32, u32, u32, ARQCallback);
@@ -1465,11 +1427,7 @@ extern f32 (*lbl_801A6D00)[4];
 extern u32 camera_get_status(void);
 extern u32 fn_1_7BEAC(u32);
 extern s32 fn_1_F2F34(void);
-extern void lbl_8006D7F4(f32, f32, f32);
-extern void lbl_8006DAEC(void);
 extern void lbl_8006DBE4(void);
-extern void lbl_8006DFC4(void *);
-extern void lbl_8006E0A4(void *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void fn_1_556B8(void *);
@@ -1486,11 +1444,6 @@ extern void fn_800734A8(u32, s32, s32, s32);
 extern void fn_80073678(u32);
 extern void fn_80074918(u8, s32, u8);
 extern void fn_80077BBC(s32);
-extern void lbl_8006D758(void);
-extern void lbl_8006DB30(void);
-extern void lbl_8006E0B4(f32, f32, f32);
-extern void lbl_8006E15C(f32, f32, f32);
-
 void StarterDisp(void) {
     Vec *p_lbl_1_data_3F2EC;
     ClothBoxFace *p_lbl_1_data_3F28C;
@@ -1644,14 +1597,11 @@ extern void fn_1_10688C(void);
 extern void fn_1_106B68(void);
 extern s32 fn_1_5910(void);
 extern s32 fn_1_58C4(void);
-extern void lbl_8006DCA4(void);
 extern void fn_1_57714(s32 arg0);
 extern void fn_1_57720(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void fn_1_57CD0(s32 arg0, void *arg1);
 extern u8 lbl_1_bss_86EC4;
 extern void fn_1_1088B8(void *arg);
-extern void lbl_8006DBAC(void *arg);
-extern void lbl_8006E1B0(void *arg0, void *arg1);
 extern void fn_1_107F74(void *arg0, int arg1);
 extern u32 lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
@@ -1810,8 +1760,6 @@ extern void fn_1_681C(u8, void *);
 extern void fn_1_6914(u8, void *);
 extern void fn_1_6990(u8, void *);
 extern s32 camera_get_state(void);
-extern f32 lbl_8006D668(void *);
-
 void fn_1_105BD8(u32 id, u32 *a, u32 *b, u32 *c, u32 *d) {
     fn_1_681C(id, a);
     fn_1_6914(id, c);
@@ -1833,7 +1781,6 @@ extern u32 lbl_801A63C0;
 extern s32 fn_1_58C4(void);
 extern void fn_1_6898(u8, void *);
 extern s32 camera_get_state(void);
-extern void lbl_8006DCA4(void);
 extern void lbl_8006D5F0(void *, void *, f32);
 extern s32 fn_1_6EC0(u8);
 extern s32 fn_1_54E34(void *, f32);
@@ -1895,8 +1842,6 @@ extern void fn_1_6914(u8, void *);
 extern void fn_1_6990(u8, void *);
 extern void fn_1_6898(u8, void *);
 extern s32 camera_get_state(void);
-extern f32 lbl_8006D668(void *);
-extern void lbl_8006DCA4(void);
 extern void lbl_8006D5F0(void *, void *, f32);
 extern s32 fn_1_6EC0(u8);
 extern s32 fn_1_54E34(void *, f32);

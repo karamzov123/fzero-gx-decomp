@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -173,10 +174,8 @@ extern void *lbl_801A6D00;
 extern void *lbl_801A66CC;
 extern void fn_1_407C(void);
 extern void fn_1_3CC4(void);
-extern void lbl_8006DD14(void *arg0, void *arg1);
 extern void fn_1_B870(void);
 extern void camera_update_state(void);
-extern void lbl_8006DCA4(void);
 extern void fn_8006F4E0(void *arg0);
 extern f32 fn_1_A6FE8(void);
 extern void fn_1_549F4(void *arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
@@ -190,8 +189,6 @@ extern void fn_80007AB4(void *);
 extern u8 lbl_1_data_2A7E0[];
 extern void fn_1_56000(int, int, int);
 extern void fn_1_A71CC(void);
-extern void lbl_8006E0A4(void *);
-extern void lbl_8006E14C(f32);
 extern void fn_1_55FC4(f32);
 extern void mathutil_mtxA_rotate_z(s16);
 extern void fn_1_55FF0(f32);
@@ -219,14 +216,10 @@ extern u32 fn_1_12A734(u32);
 extern void fn_1_FE004(void);
 extern void fn_1_FDEC8(void);
 extern void fn_1_FDC00(void);
-extern void lbl_8006E0B4(f32, f32, f32);
-extern void lbl_8006DB74(void *);
 extern void fn_1_14E5E4(void *, f32, s16);
-extern void lbl_8006DAEC(void);
 extern void fn_1_87610(void *, void *);
 extern void fn_1_875B4(void *, f32, void *, s8);
 extern void lbl_8006DC20(void);
-extern void lbl_8006DBAC(void *);
 extern void fn_1_FCFA4(void *);
 extern void fn_1_14DBCC(void *);
 extern void fn_1_7F934(void *);
@@ -244,7 +237,6 @@ extern void GXInitLightColor(u8 *value, u32 *data);
 extern void GXInitLightDistAttn(u8 *value, int index, f32 a, f32 b);
 extern void fn_1_7BB80(u8 *value, int index);
 extern void fn_1_7BD6C(int value);
-extern void lbl_8006D7F4(f32, f32, f32);
 extern void camera_save_parameters(f32, f32);
 extern void fn_1_520A0(void);
 extern void fn_1_52070(u32);
@@ -94038,10 +94030,8 @@ extern void fn_1_41048(void);
 extern u32 fn_1_7BA08(u32,u32,u32);
 extern u32 fn_1_7BA48(u32);
 extern void LightMain(void);
-extern void lbl_8006D758(void);
 extern void mathutil_mtxA_rotate_y(s16);
 extern u32 mathutil_mtxA_rotate_x(u32);
-extern void lbl_8006E1B0(void *, void *);
 extern void fn_80074CF4(f32,f32,f32);
 extern void camera_set_state_flag(u8);
 extern u32 ADXT_Create(u32,void *,u32);
@@ -94324,7 +94314,6 @@ void fn_17_3410(void) {
     }
 }
 
-extern void lbl_8006D758(void);
 extern void mathutil_mtxA_rotate_y(s16);
 extern void fn_80072558(void);
 extern void fn_1_556B8(void *);
@@ -95561,7 +95550,6 @@ extern s8 fn_1_A5DC4(void);
 extern s32 fn_1_4E724(FontDrawPacket *);
 extern void *fn_80071268(void *, char *);
 extern f32 lbl_8006D21C(s32);
-extern void lbl_8006D758(void);
 extern void *fn_80077A20(InterviewModel *, void **);
 extern void fn_80072558(void);
 extern void fn_1_556B8(void *);
@@ -96243,7 +96231,6 @@ void fn_17_7728(IvChild *child) {
  * 0.0f (0x20), 0.5f (0x3C), the int-to-float constants (0x60, 0x68) and 1.0 (0x80) in place */
 
 extern void lbl_8006D5A4(f32, Vec3 *, Vec3 *, Vec3 *);
-extern void lbl_8006E1B0(void *, void *);
 extern void *camera_get_state_object(void);
 
 

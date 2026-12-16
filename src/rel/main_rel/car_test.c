@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "rel/main_rel/heap.h"
@@ -68,14 +69,7 @@ extern void fn_1_A8EF8(u16, u16);
 extern void fn_80072558(void);
 extern void fn_80074D68(f32, f32, f32);
 extern void fn_80074D78(u32);
-extern void lbl_8006D7DC(void *);
-extern void lbl_8006DAEC(void);
-extern u32 lbl_8006DB74();
-extern void lbl_8006DB30(void);
 extern void lbl_8006DBE4(void);
-extern void lbl_8006DCA4(void);
-extern u32 lbl_8006DFC4();
-extern void lbl_8006E0A4();
 extern void mathutil_mtxA_rotate_y(s32 angle);
 extern char *strstr(char *, const char *);
 
@@ -115,8 +109,6 @@ typedef struct BgState {
 extern u32 lbl_801A6CE0;
 extern BgState *lbl_1_bss_38454;
 
-extern void lbl_8006D758(void);
-extern void lbl_8006E1B0(Vec3 *src, Vec3 *dst);
 extern void mathutil_mtxA_rotate_z(s32 angle);
 extern void fn_1_57720(s32, s32, s32, s32);
 extern void fn_1_57810(s32 n, Vec3 *pts, GXColor *c);
