@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSCache.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -224,8 +225,6 @@ extern u8 fn_1_40ED4(void);
 extern void ADXT_Stop(void *);
 extern void ADXT_Pause(void *, s32);
 extern void ARQPostRequest(ARQRequest *, u32, u32, u32, u32, void *, u32, void (*)(u32));
-extern void DCInvalidateRange(void *, u32);
-extern void DCFlushRangeNoSync(void *, u32);
 extern void GXInvalidateTexAll(void);
 extern u32 GXGetTexBufferSize(u16, u16, u32, u8, u8);
 extern void GXInitTexObj(GXTexObj *, void *, u16, u16, u32, u32, u32, u8);

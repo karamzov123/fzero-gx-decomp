@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSInterrupt.h"
 #include "msl/string.h"
 
 typedef struct SJ SJ;
@@ -58,9 +59,6 @@ extern void ADXSTM_SetEos(ADXStream *stream, s32 sector_count);
 extern s32 fn_8004A550(ADXStream *stream, s32 minimum_size, s32 buffer_size);
 extern void ADXSTM_Seek(ADXStream *stream, s32 position);
 extern void ADXSTM_Start(ADXStream *stream);
-extern u32 OSRestoreInterrupts(u32);
-extern u32 OSDisableInterrupts(void);
-
 void LSC_Finish(void);
 
 void LSC_Init(void);

@@ -1,5 +1,6 @@
 /* Materials: turns model materials and texture layers into TEV, texture-matrix and lighting state. */
 #include "types.h"
+#include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
 #include "mathutil_lc.h"
@@ -51,7 +52,6 @@ AvMaterialCallback lbl_801A6D40;
 extern f32 (*lbl_801A6D00)[4]; /* mathutil's matrix A */
 extern f32 lbl_8019F008[7];    /* projection parameters */
 
-extern void DCFlushRange(void *, u32);
 extern void GXInitTexObj(GXTexObj *obj, void *image, u16 width, u16 height, int format, int wrapS, int wrapT, u8 mipmap);
 extern void GXInitTexObjLOD(GXTexObj *obj, int minFilter, int magFilter, f32 minLod, f32 maxLod, f32 bias, u8 biasClamp,
                             u8 edgeLod, int anisotropy);

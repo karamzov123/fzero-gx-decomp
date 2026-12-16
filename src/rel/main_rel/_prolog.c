@@ -1,4 +1,6 @@
 #include "types.h"
+#include "dolphin/os/OSTime.h"
+#include "dolphin/os/OSCache.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
@@ -52,10 +54,8 @@ extern u32 OSGetArenaLo(void);
 extern u32 OSGetArenaHi(void);
 extern void OSSetArenaLo(u32 arena_lo);
 extern void OSSetArenaHi(u32 arena_hi);
-extern u32 OSGetTick(void);
 extern void CARDInit(void);
 extern void GXClearGPMetric(void);
-extern void DCFlushRange(void *addr, u32 size);
 extern f32 fn_1_A6FE8(void);
 extern void fn_1_A7024(f32, f32, f32, f32);
 extern void fn_8006F774(f32, f32);

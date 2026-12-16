@@ -1,8 +1,6 @@
 #include "version.h"
+#include "dolphin/os/OSInterrupt.h"
 #include "dolphin/axart.h"
-
-extern BOOL OSDisableInterrupts(void);
-extern BOOL OSRestoreInterrupts(BOOL level);
 
 /* AX voice and MIX channel controls (ax.c, mix.c). */
 extern void AXSetVoiceSrcType(AXVPB *voice, u32 type);

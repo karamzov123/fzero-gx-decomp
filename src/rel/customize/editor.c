@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSCache.h"
 #include "dol/mem_util.h"
 #include "rel/main_rel/heap.h"
 #include "version.h"
@@ -45,7 +46,6 @@ void fn_3_177AC(GXColor color);
 void fn_3_16FD0(u8 *canvas);
 extern void fn_3_19CA4(void);
 extern void fn_3_19CCC(void);
-extern void DCInvalidateRange(void *, u32);
 extern void DCStoreRange(void *, u32);
 extern void fn_1_A2D84(u32);
 extern f32 lbl_8006D188(s32);

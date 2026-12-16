@@ -1,4 +1,7 @@
 #include "sasnd/sasnd.h"
+#include "dolphin/os/OSTime.h"
+#include "dolphin/os/OSInterrupt.h"
+#include "dolphin/os/OSCache.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSAlloc.h"
@@ -67,13 +70,9 @@ typedef struct SndFileChunk {
 } SndFileChunk;
 #endif
 
-extern BOOL OSDisableInterrupts(void);
-extern BOOL OSRestoreInterrupts(BOOL);
-extern u32 OSGetTick(void);
 extern BOOL DVDOpen(char *, DVDFileInfo *);
 extern s32 DVDReadPrio(DVDFileInfo *, void *, s32, s32, s32);
 extern BOOL DVDClose(DVDFileInfo *);
-extern void DCInvalidateRange(void *, u32);
 extern void ARQPostRequest(ARQRequest *, u32, u32, u32, u32, u32, u32, ARQCallback);
 extern u32 ARAlloc(u32);
 extern u32 ARFree(u32 *);

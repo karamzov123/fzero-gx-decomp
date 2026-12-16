@@ -28,8 +28,6 @@ extern void GXSaveCPUFifo(void);
 extern void fn_80072B28(u32);
 extern void GXCopyDisp(void *, u8);
 extern u32 VIGetRetraceCount(void);
-extern u32 OSGetTick(void);
-extern OSTime OSGetTime(void);
 extern s32 GXSetDrawSync(u16);
 extern u32 fn_80072BD0(u32);
 extern u32 fn_80074918(u32, u32, u32);

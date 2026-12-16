@@ -5,6 +5,7 @@
  * loop, a state word is reloaded after a store to it). With it the plain source below gives retail's instructions in
  * all 37 functions. tools/download_tool.py installs it from the pinned mweppc release. */
 #include "types.h"
+#include "dolphin/os/OSTime.h"
 #include "dolphin/types.h"
 #include "dolphin/hw_regs.h"
 #include "sdk_addresses.h"
@@ -238,8 +239,6 @@ extern void SIControlSteering(u32, u32, s32);
 extern u32 PADSetSamplingCallback(u32);
 extern f64 pow(f32, f32);
 extern f64 sin(f64);
-extern s32 OSGetTick(void);
-
 s32 fn_8006B3F0(Fn8006B048Entry *data);
 void fn_8006B92C(LGFFData *arg0);
 void fn_8006B99C(void);

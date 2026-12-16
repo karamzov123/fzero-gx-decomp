@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSCache.h"
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
@@ -30,8 +31,6 @@ extern s32 fn_1_458A0(void *, void *, u32, u32);
 extern s32 fn_1_45850(void *);
 extern u32 fn_1_12860(u32, u32);
 extern u32 fn_1_12F78(void *, u32);
-extern void DCFlushRange(void *, u32);
-
 typedef enum { GX_TF_I4, GX_TF_I8, GX_TF_IA4, GX_TF_IA8, GX_TF_RGB565, GX_TF_RGB5A3, GX_TF_RGBA8, GX_TF_CMPR=14 } GXTexFmt;
 typedef struct { u32 dummy[8]; } GXTexObj;
 typedef enum { GX_CLAMP, GX_REPEAT, GX_MIRROR, GX_MAX_TEXWRAPMODE } GXTexWrapMode;

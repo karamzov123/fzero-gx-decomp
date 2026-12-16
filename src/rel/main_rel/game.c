@@ -1,4 +1,6 @@
 #include "rel/main_rel/course_background.h"
+#include "dolphin/os/OSTime.h"
+#include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
@@ -1907,10 +1909,7 @@ typedef struct Fn41488Data {
 extern void ADXT_Pause(Sig_ADXT_Pause_ADXTHandle *, s32);
 extern void ADXT_Stop(void *);
 extern void ARQPostRequest(u8 *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u32 arg6, u32 arg7);
-extern void DCInvalidateRange(void *addr, u32 nBytes);
 extern u32 GXGetTexBufferSize(u32, u32, u32, u32, u32);
-extern u32 OSGetTick(void);
-extern s64 OSGetTime(void);
 extern void VIWaitForRetrace(void);
 extern s16 camera_get_entry_field_0x2(u32 index);
 extern s32 camera_get_flags(void);

@@ -1,5 +1,6 @@
 /* AV system: locked-cache blocks, arenas, video mode and GX start-up. */
 #include "types.h"
+#include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
 #include "dolphin/os/OSError.h"
 #include "dol/av_display.h"
@@ -75,7 +76,6 @@ extern void *OSGetArenaHi(void);
 extern void OSSetArenaLo(void *);
 extern void OSSetArenaHi(void *);
 extern u32 LCEnable(void);
-extern void DCFlushRange(void *, u32);
 extern u32 OSGetConsoleSimulatedMemSize(void);
 extern u32 OSGetPhysicalMemSize(void);
 extern void GXSetCopyFilter(u8, u8 *, u32, u8 *);

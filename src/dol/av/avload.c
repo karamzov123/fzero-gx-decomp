@@ -1,4 +1,5 @@
 #include "dol/av_model_archive.h"
+#include "dolphin/os/OSCache.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
 #include "types.h"
@@ -42,7 +43,6 @@ u32 lbl_801A6D10;
 u32 lbl_801A6D0C;
 AvloadFreeFn lbl_801A6D08;
 
-extern void DCInvalidateRange(void *, u32);
 extern u32 ARGetDMAStatus(void);
 extern void ARStartDMA(u32, void *, u32, u32);
 extern void *strstr(void *arg0, u32 arg1);

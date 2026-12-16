@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSCache.h"
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
@@ -22,7 +23,6 @@ typedef struct ARQRequest {
 extern void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, u32 source, u32 dest, u32 length,
                            ARQCallback callback);
 extern BOOL DVDCancelAsync(DVDCommandBlock *block, DVDCBCallback callback);
-extern void DCInvalidateRange(void *addr, u32 nBytes);
 /* A file opened through the DOL file layer: kind 0 is a DVD file, kind 1 is resident. */
 typedef struct LoadFile {
     u32 kind;

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSInterrupt.h"
 #include "dolphin/hw_regs.h"
 
 
@@ -9,9 +10,7 @@ u32 DSPCheckInit(void);
 
 /* --- dol/DSPAddTask.c --- */
 /* --- dol/DSPAddTask.c --- */
-extern u32 OSDisableInterrupts(void);
 extern void __DSP_insert_task(void *);
-extern void OSRestoreInterrupts(u32);
 extern u32 lbl_801A6BB8;
 extern void __DSP_boot_task(void *);
 

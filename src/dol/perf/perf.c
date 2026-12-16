@@ -1,5 +1,7 @@
 /* dol/perf is built with the default flags: no per-unit extra_cflags. */
 #include "types.h"
+#include "dolphin/os/OSTime.h"
+#include "dolphin/os/OSInterrupt.h"
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
 #include "dolphin/hw_regs.h"
@@ -122,9 +124,6 @@ extern void OSRegisterVersion(const char *);
 extern void GXSetDrawSyncCallback(void (*func)(u32));
 extern s32 GXSetDrawSync(u32);
 extern void GXInitXfRasMetric(void);
-extern u32 OSDisableInterrupts(void);
-extern void OSRestoreInterrupts(u32 level);
-extern u64 OSGetTime(void);
 extern void OSSetPeriodicAlarm(void *, u64, u32, u32, void (*)(void));
 extern void OSCancelAlarm(void *);
 extern void __PERFDrawInit(u32 arg0);

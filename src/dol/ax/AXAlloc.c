@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSInterrupt.h"
 
 typedef struct AXVPBNode AXVPBNode;
 struct AXVPBNode {
@@ -36,8 +37,6 @@ struct AXAllocBlock {
 static AXVPBNode *__AXStackHead[32];
 static AXVPBNode *__AXStackTail[32];
 u32 lbl_801A6AB8;
-extern BOOL OSDisableInterrupts(void);
-extern BOOL OSRestoreInterrupts(BOOL);
 extern void __AXSetPBDefault(AXVPBNode *);
 
 u32 __AXPopCallbackStack(void);

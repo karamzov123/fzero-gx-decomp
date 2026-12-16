@@ -1,14 +1,12 @@
 /* Block copies and fills, through the locked cache when it is available. */
 #include "types.h"
+#include "dolphin/os/OSCache.h"
 #include "msl/string.h"
 
 s32 lbl_801A6DB8;
 u8 lbl_801A6DB4;
 u8 *lbl_801A6DB0;
 
-extern void DCFlushRange(void *, u32);
-extern void DCFlushRangeNoSync(void *, u32);
-extern void LCLoadBlocks(void *dst, void *src, u32 blocks);
 extern u32 LCQueueWait(u32);
 extern u32 LCStoreBlocks(void *dst, void *src, u32 blocks);
 extern u8 *fn_800702E4(u32 blocks);

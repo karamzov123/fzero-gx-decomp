@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "rel/main_rel/part_display.h"
@@ -106,8 +107,6 @@ extern void GXLoadTexMtxImm(void *, u32, u32);
 extern void GXGetScissor(u32 *left, u32 *top, u32 *width, u32 *height);
 extern void GXGetProjectionv(f32 *out);
 extern void GXInvalidateTexAll(void);
-extern void DCFlushRange(void *, u32);
-extern void DCInvalidateRange(void *, u32);
 extern void PSMTXScale(void *, f32, f32, f32);
 extern void C_MTXFrustum(void *, f32, f32, f32, f32, f32, f32);
 extern void fn_80007C2C(void);

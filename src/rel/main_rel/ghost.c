@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "msl/math.h"
+#include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/stdio.h"
@@ -448,7 +449,6 @@ extern s32 fn_1_45730(const char *, void *);
 extern s32 fn_1_45B2C(void *);
 extern void fn_1_458A0(void *, void *, u32, u32);
 extern void fn_1_45850(void *);
-extern void DCFlushRange(void *addr, u32 size);
 void fn_1_F0508(void);
 void fn_1_F1D8C(s32 index);
 void fn_1_F1A24(void);
@@ -462,7 +462,6 @@ void fn_1_F18C0(const u32 *in, u32 *x, u32 *y, u32 *z);
 f32 fn_1_F1650(const u32 *value);
 extern u8 *fn_1_36AD0(void);
 void fn_1_F0168(void);
-extern void DCInvalidateRange(void *, u32);
 extern void fn_80006E10(char *);
 extern void fn_1_80058(s8, void *);
 extern void fn_1_80130();

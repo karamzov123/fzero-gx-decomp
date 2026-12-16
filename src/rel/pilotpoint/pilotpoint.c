@@ -1,4 +1,5 @@
 #include "rel/main_rel/machine_display.h"
+#include "dolphin/os/OSTime.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
@@ -325,8 +326,6 @@ extern void fn_1_47F74(s32);
 extern s32 fn_1_F8334(s16);
 extern void fn_1_F83F0(s16);
 extern void fn_1_F8B50(void);
-extern u32 OSGetTick(void);
-
 void fn_14_220(void);
 u32 fn_14_268(void);
 void fn_14_2A0(void);

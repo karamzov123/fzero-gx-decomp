@@ -1,4 +1,5 @@
 #include "version.h"
+#include "dolphin/os/OSTime.h"
 #include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
@@ -12,9 +13,6 @@ u8 lbl_1_bss_7EFD4 __attribute__((aligned(4))) = 0;
 Obj_1_bss_7EFD8 lbl_1_bss_7EFD8;
 u16 lbl_1_bss_7F01C;
 u32 lbl_1_bss_7F020;
-
-extern u32 OSGetTick(void);
-
 
 typedef struct State {
     u8 pad0[0x19];
@@ -68,8 +66,6 @@ void fn_1_F2780(void) {
     *(u32 *)((u8 *)state + 0xc) = 0;
     state->byte1b = 0;
 }
-
-extern u32 OSGetTick(void);
 
 /* One recorded input run: a pad sample plus how many frames it repeats. */
 typedef struct ReplayEntry {
@@ -288,9 +284,6 @@ u8 fn_1_F2D30(void *value_v, void *cursor_v, u8 index_u8) {
     return *cursor != (u8 *)entries_end + lbl_1_bss_7EFD8.unk_14 * 7;
 }
 
-extern u32 OSGetTick(void);
-
-
 typedef struct lbl_1_bss_7EFD8_t {
     u8 pad_0[0x40];
     u32 fzgx_u32_48;
@@ -309,8 +302,6 @@ void fn_1_F2DDC(void) {
         lbl_1_bss_7EFD4 = 0;
     }
 }
-
-extern u32 OSGetTick(void);
 
 struct fn_1_F2E50_rec {
     u8 pad_0[0x40];
@@ -789,8 +780,6 @@ void fn_1_F37F4(void) {
     }
 }
 
-extern u32 OSGetTick(void);
-
 extern void *fn_1_86254(int);
 static inline void fn_1_F38C0_finish(Obj_1_bss_7EFD8 *state, u8 z0, u8 z1) {
     s32 i;
@@ -906,8 +895,6 @@ void ReplayInfoDecode(Obj_1_bss_7EFD8 *obj) {
 
 extern s16 fn_1_7B054(void);
 extern u32 lbl_801A63D0;
-extern u32 OSGetTick(void);
-
 extern union ReplayGhost_F3BC0 *fn_1_36AD0(void);
 extern void fn_1_154CD0(u32, u32);
 extern void fn_1_3EF14(u32 *);

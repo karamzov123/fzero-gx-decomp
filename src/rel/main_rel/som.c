@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSCache.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "rel/main_rel/heap.h"
@@ -387,7 +388,6 @@ u8 fn_1_1350C(void *arg0, u8 *arg1) {
 
 extern void fn_1_45964(void *a, void *buf, int n, u32 off, void *cb);
 extern void fn_1_1383C(void);
-extern void DCInvalidateRange(void *addr, u32 len);
 extern void fn_8000659C(void);
 extern void fn_1_3308(void);
 extern void fn_1_D3214(void);

@@ -2,6 +2,7 @@
    Owns .text 0xF7A20..0xFA6C0, .rodata 0x6E38..0x7480, .data 0x3E910..0x3EED0 and
    .bss 0x7F0A0..0x84428. */
 #include "types.h"
+#include "dolphin/os/OSTime.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -554,7 +555,6 @@ void fn_1_F8580(void) {
     lbl_1_bss_7F0C0.unk_58 = 0;
     lbl_1_bss_7F0C0.unk_50 = 0;
 }
-extern u32 OSGetTick(void);
 extern u32 lbl_801A63C0;
 
 static inline s32 next_rand(void) {

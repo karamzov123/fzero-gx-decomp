@@ -1,14 +1,12 @@
 #include "dolphin/hw_regs.h"
+#include "dolphin/os/OSInterrupt.h"
+#include "dolphin/os/OSCache.h"
 #include "types.h"
 #include "version.h"
 #include <dolphin/ax.h>
 
 /* The C follows zeldaret/tp (CC0, state/sdkimports/licenses/tp.txt). */
 
-extern BOOL OSDisableInterrupts(void);
-extern BOOL OSRestoreInterrupts(BOOL);
-extern void DCFlushRange(void *, u32);
-extern void DCInvalidateRange(void *, u32);
 extern AXVPB *__AXGetStackHead(u32 priority);
 extern u32 __AXGetCommandListCycles(void);
 extern void __AXDepopVoice(AXPB *p);

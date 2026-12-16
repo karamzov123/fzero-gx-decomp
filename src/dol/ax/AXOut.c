@@ -1,4 +1,6 @@
 #include "types.h"
+#include "dolphin/os/OSInterrupt.h"
+#include "dolphin/os/OSCache.h"
 #include "version.h"
 #include "dolphin/os/OSTime.h"
 #include "dolphin/os/OSThread.h"
@@ -40,7 +42,6 @@ typedef void (*AXCallback)(void);
 extern u16 axDspSlave[];
 extern u16 axDspSlaveLength;
 
-extern OSTime OSGetTime(void);
 extern u32 DSPCheckMailToDSP(void);
 extern void DSPSendMailToDSP(u32);
 extern s32 DSPCheckInit(void);
@@ -52,12 +53,9 @@ extern void AIInitDMA(u32, u32);
 extern void AIStartDMA(void);
 extern void AIStopDMA(void);
 extern void *AIRegisterDMACallback(void (*callback)(void));
-extern BOOL OSDisableInterrupts(void);
-extern BOOL OSRestoreInterrupts(BOOL);
 extern void OSInitThreadQueue(OSThreadQueue *queue);
 extern void OSSleepThread(OSThreadQueue *queue);
 extern void OSWakeupThread(OSThreadQueue *queue);
-extern void DCFlushRange(void *, u32);
 extern void __AXSyncPBs(u32);
 extern void __AXPrintStudio(void);
 extern u32 __AXGetCommandListAddress(void);

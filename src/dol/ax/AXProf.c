@@ -1,7 +1,5 @@
 #include "types.h"
-
-extern BOOL OSDisableInterrupts(void);
-extern BOOL OSRestoreInterrupts(BOOL level);
+#include "dolphin/os/OSInterrupt.h"
 
 u32 lbl_801A6B7C;
 u32 lbl_801A6B78;

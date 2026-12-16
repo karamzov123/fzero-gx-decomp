@@ -1,5 +1,6 @@
 /* Game entry: boot, module loading and the variables every module shares. */
 #include "types.h"
+#include "dolphin/os/OSTime.h"
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
 #include "version.h"
@@ -67,7 +68,6 @@ extern u32 PADSetAnalogMode(u32);
 extern u32 fn_8006B188(void);
 extern void *OSGetArenaHi(void);
 extern void OSSetArenaHi(void *);
-extern u32 OSGetTick(void);
 extern void OSLink(void *, u32);
 extern s32 OSUnlink(void *);
 extern u32 fn_800793D4(void *, u32, u32);

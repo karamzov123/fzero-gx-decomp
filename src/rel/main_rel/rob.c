@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
@@ -3111,7 +3112,6 @@ typedef struct Fn198104Obj {
 } Fn198104Obj;
 
 extern void ADXT_Stop(u32 arg0);
-extern void DCFlushRange(void *, u32);
 extern void GXInvalidateTexAll(void);
 extern void GXLoadPosMtxImm(const void *, u32);
 extern void *camera_get_state_object(void);

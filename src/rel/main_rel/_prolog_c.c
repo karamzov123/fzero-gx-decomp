@@ -1,6 +1,7 @@
 /* Timers and the three frame flags. A unit of its own: its .bss (0xD78..0xDA7) starts after the pad unit's unread
    tail object, and fn_1_407C calls these small functions where MWCC would inline them from the same file. */
 #include "types.h"
+#include "dolphin/os/OSTime.h"
 #include "version.h"
 #include "dolphin/types.h"
 #include "rel/main_rel/globals.h"
@@ -11,8 +12,6 @@
 #include "rel/main_rel/task.h"
 #include "rel/main_rel/heap.h"
 
-extern u32 OSGetTick();
-
 u8 lbl_1_bss_D78 __attribute__((aligned(8))) = 0;
 u8 lbl_1_bss_D7C[40] __attribute__((aligned(4)));
 u8 lbl_1_bss_DA4 __attribute__((aligned(4)));
@@ -21,7 +20,7 @@ u8 lbl_1_bss_DA6 __attribute__((aligned(2)));
 
 void fn_1_3BDC(u32 arg0) {
     u32 t0;
-    t0 = OSGetTick(arg0);
+    t0 = OSGetTick();
     *(u32 *)((u8 *)&lbl_1_bss_D7C + (arg0 << 2)) = t0;
 }
 

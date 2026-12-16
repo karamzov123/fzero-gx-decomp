@@ -1,4 +1,5 @@
 #include "dol/av_model_archive.h"
+#include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "rel/main_rel/heap.h"
@@ -33,7 +34,6 @@ extern u8 lbl_1_bss_3BC0[32];
 extern u8 lbl_1_bss_6D620[0x78];
 
 extern void *OSGetArenaHi(void);
-extern void DCFlushRange(void *address, u32 length);
 extern f32 lbl_8006D188(s32 angle);
 /* SMB1 mathutil_vec_normalize_len (DOL mathutil asm) */
 extern f32 lbl_8006D6FC(Vec3 *a, Vec3 *b);

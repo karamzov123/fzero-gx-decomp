@@ -1,9 +1,8 @@
 /* Dolphin SDK AX studio parameter block: the depop sums of the nine mix buses. Follows zeldaret/tp
    (CC0, libs/dolphin/src/ax/AXSPB.c, state/sdkimports/licenses/tp.txt). */
 #include "types.h"
+#include "dolphin/os/OSCache.h"
 #include "dolphin/ax.h"
-
-extern void DCFlushRange(void *, u32);
 
 AXSPB lbl_80164D20 __attribute__((aligned(32))); /* __AXStudio */
 

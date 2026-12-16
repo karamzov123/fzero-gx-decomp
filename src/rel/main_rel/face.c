@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -60,7 +61,6 @@ extern int fn_1_45730(void *arg0, LoadResult *result);
 extern void fn_1_45850(void *);
 extern void fn_1_458A0(void *, void *, void *, u32);
 extern u32 fn_1_45B2C(void *);
-extern void DCInvalidateRange(void *, void *);
 extern s16 fn_1_12C7B8(s16 arg);
 extern s16 fn_1_12C930(s16 arg0);
 extern s8 fn_1_86690(s8 index);
@@ -136,7 +136,7 @@ s32 fn_1_D123C(u8 arg0) {
         entry = fn_1_45D0(__OSCurrHeap, ((size + 0x1F) & ~0x1F) + 0x20, "face.c", 0xD2);
     }
     aligned = (u32 *)(((u32)entry + 0x3F) & ~0x1F);
-    DCInvalidateRange(aligned, (void *)size);
+    DCInvalidateRange(aligned, size);
     fn_1_458A0(&res, aligned, (void *)size, 0);
     entry[0] = aligned[0];
     ((u32 **)entry)[1] = &aligned[1];
@@ -176,7 +176,7 @@ s32 fn_1_D123C(u8 arg0) {
         entry2 = fn_1_45D0(__OSCurrHeap, ((size2 + 0x1F) & ~0x1F) + 0x20, "face.c", 0x121);
     }
     aligned2 = (u32 *)((u8 *)entry2 + 0x20);
-    DCInvalidateRange(aligned2, (void *)size2);
+    DCInvalidateRange(aligned2, size2);
     fn_1_458A0(&res, aligned2, (void *)size2, 0);
     fn_80071100(aligned2, entry2, lbl_1_bss_7ACE0[arg0]);
     entry2->flags &= ~AV_MODEL_ARCHIVE_CALLER_STORAGE;

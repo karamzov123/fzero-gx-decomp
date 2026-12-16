@@ -1,4 +1,6 @@
 #include "types.h"
+#include "dolphin/os/OSTime.h"
+#include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -99,8 +101,6 @@ extern u8 lbl_801A66B9;
 extern u8 lbl_801A66BA;
 extern u32 lbl_801A6D00;
 
-extern u32 OSGetTick(void);
-extern void DCFlushRange(void *, u32);
 extern void GXInitTexObj(void *, void *, u16, u16, s32, s32, s32, u8);
 extern void GXLoadTexMtxImm(u32, u32, u32);
 #if VERSION == VERSION_PAL

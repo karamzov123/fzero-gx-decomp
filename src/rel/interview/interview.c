@@ -1,4 +1,6 @@
 #include "types.h"
+#include "dolphin/os/OSTime.h"
+#include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
@@ -206,7 +208,6 @@ extern void BackGroundDisp(void);
 extern void fn_1_7ACDC(int);
 extern void fn_1_79100(void);
 extern void fn_80006E10(const char *);
-extern void DCFlushRange(void *, u32);
 extern void fn_1_7F518(s16, char *, s32);
 extern s32 fn_1_12A350(char *, s32);
 extern void fn_1_12AB38(const char *);
@@ -96651,21 +96652,6 @@ void fn_17_8D28(void) {
     fn_17_8E68(28, 64);
 }
 
-typedef s64 OSTime;
-typedef struct OSCalendarTime {
-    s32 sec;
-    s32 min;
-    s32 hour;
-    s32 mday;
-    s32 mon;
-    s32 year;
-    s32 wday;
-    s32 yday;
-    s32 msec;
-    s32 usec;
-} OSCalendarTime;
-
-extern OSTime OSGetTime(void);
 extern void OSTicksToCalendarTime(OSTime, OSCalendarTime *);
 void fn_17_8E68(s16 arg0, s16 arg1) {
     OSCalendarTime time;

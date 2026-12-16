@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "ppc_intrinsics.h"
+#include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
@@ -311,7 +312,6 @@ extern void GXLoadTexMtxImm(void *, u32, u32);
 extern void GXSetAlphaCompare(s32, s32, s32, s32, s32);
 extern u16 fn_1_A5DB0(void);
 extern void GXBegin(u32 type, u32 vtxfmt, u16 nverts);
-extern void DCInvalidateRange(struct Sig_fn_8004E278_fn_8004E278_Arg0 *, u32);
 extern void fn_1_76448(struct fn_1_76448_Arg0 *, u32);
 extern void fn_1_7880C(void);
 extern void fn_1_788B0();
@@ -339,7 +339,6 @@ extern s32 lbl_8006D2AC(f32);
 extern f32 lbl_8006D188(s32);
 extern s32 lbl_8006D3D0(f32 x);
 extern f32 lbl_8006D21C(s32);
-extern void DCFlushRange(void *, u32);
 extern Sig_GXInitTexObj__GXTexFmt GXGetTexObjFmt(Sig_GXInitTexObjLOD_GXTexObj *obj);
 extern u16 GXGetTexObjHeight(Sig_GXInitTexObjLOD_GXTexObj *obj);
 extern u16 GXGetTexObjWidth(Sig_GXInitTexObjLOD_GXTexObj *obj);
