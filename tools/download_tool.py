@@ -11,6 +11,7 @@
 ###
 
 import argparse
+import hashlib
 import io
 import os
 import platform
@@ -89,7 +90,19 @@ def wibo_url(tag: str) -> str:
     return f"{repo}/releases/download/{tag}/wibo-{arch}"
 
 
+# GC/2.0p2 is not in the compilers package. It is a CodeWarrior 2.0 variant that models the side effects of the patched 2.0
+# bfbb was built with, compiled from the CC0 recovered MWCC source by doldecomp/mweppc and published as a release asset
+# (the Windows zip runs under wibo like the other GC compilers). Only this asset is accepted, by sha256.
+# src/dol/lg/lg.c is built with it.
+MWEPPC_SHA256 = "2dddf8e5a9475c20d23068a69263143ebd8e6f78623dfffd1e404575924a8af3"
+
+
+def mweppc_url(tag: str) -> str:
+    return f"https://github.com/doldecomp/mweppc/releases/download/{tag}/mweppc-release.zip"
+
+
 TOOLS: Dict[str, Callable[[str], str]] = {
+    "mweppc-2.0p2": mweppc_url,
     "binutils": binutils_url,
     "compilers": compilers_url,
     "dtk": dtk_url,
@@ -99,8 +112,24 @@ TOOLS: Dict[str, Callable[[str], str]] = {
 }
 
 
+def install_mweppc(response, output) -> None:
+    data = response.read()
+    if hashlib.sha256(data).hexdigest() != MWEPPC_SHA256:
+        raise SystemExit("mweppc release sha256 mismatch: refusing to install GC/2.0p2")
+    with zipfile.ZipFile(io.BytesIO(data)) as f:
+        for info in f.infolist():
+            if info.filename.startswith("2.0p2/") and not info.is_dir():
+                target = output / info.filename[len("2.0p2/"):]
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(f.read(info))
+                os.chmod(target, 0o755)
+    output.touch(mode=0o755)
+
+
 def download(url, response, output) -> None:
-    if url.endswith(".zip"):
+    if "/doldecomp/mweppc/" in url:
+        install_mweppc(response, output)
+    elif url.endswith(".zip"):
         data = io.BytesIO(response.read())
         with zipfile.ZipFile(data) as f:
             f.extractall(output)
