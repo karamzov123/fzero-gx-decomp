@@ -63,6 +63,7 @@ void fn_1_D720C(void) {
 }
 
 #include "rel/main_rel/bg_lig.h"
+#include "game/rand.h"
 
 extern void fn_1_D79E4(void *);
 extern u8 fn_1_5300(void);
@@ -278,11 +279,6 @@ typedef struct {
 extern u32 lbl_801A63C0;
 extern void lbl_8006D8D8(s32);
 /* one step of the executable's random generator, lbl_801A63C0 */
-static inline s32 rand15(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 void fn_1_D7758(Vec *pos, f32 scale) {
     f32 size = 100.0f * scale;
     f32 speed = 3.0f * scale;

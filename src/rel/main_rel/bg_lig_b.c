@@ -7,6 +7,7 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_lig.h"
 #include "mathutil_vec_distance_sq.h"
+#include "game/rand.h"
 
 /* bg_lig_b.c: stage particle spawners (main.rel, one translation unit) */
 
@@ -48,11 +49,6 @@ extern s32 fn_1_66B8(void *arg0, f32 arg1);
 extern u32 fn_1_584AC(void);
 extern s16 fn_1_58E3C(void *source);
 /* one step of the executable's random generator, lbl_801A63C0 */
-static inline s32 rand15(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 /* a random number in 0..1 */
 #define RAND() ((u16)fn_1_584AC() / 32767.0f)
 

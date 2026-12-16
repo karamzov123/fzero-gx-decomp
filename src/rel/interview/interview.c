@@ -30,6 +30,7 @@
 #include "rel/interview/globals.h"
 #include "rel/interview/camera_track.h"
 #include "psvec_set_xyz.h"
+#include "game/rand.h"
 /* __LINE__ of the USA source; GFZP01 is 20 lines longer, GFZJ01 shorter by a growing amount */
 #define IV_LINE(n, jpn) VERSION_SELECT(n, (n) + 20, jpn)
 /* lbl_17_bss_5C while the result panels are up */
@@ -95501,11 +95502,6 @@ extern s8 fn_1_A5DC4(void);
 extern s32 fn_1_4E724(FontDrawPacket *);
 extern void *fn_80071268(void *, char *);
 extern void *fn_80077A20(InterviewModel *, void **);
-static inline s32 interview_rand(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 void fn_17_613C(void) {
     Obj_17_bss_D8_Slot *work;
     void *base;
@@ -95587,9 +95583,9 @@ void fn_17_613C(void) {
                 }
                 k = first[j].unk_10 >> 8;
                 if (j == 1) {
-                    work->unk_4BC[k & 3] += interview_rand() % 2 + 18;
+                    work->unk_4BC[k & 3] += rand15() % 2 + 18;
                 } else {
-                    work->unk_4BC[k & 3] += interview_rand() % 2 + 30;
+                    work->unk_4BC[k & 3] += rand15() % 2 + 30;
                 }
                 fn_1_5616C(k & 3, 0.0f, 0.5f);
             }
@@ -95929,9 +95925,9 @@ void fn_17_7098(Obj_17_bss_60 *interview) {
     lbl_17_bss_1 = 0;
     lbl_17_bss_2 = 0;
     lbl_17_bss_3 = 0;
-    lbl_17_bss_310 = interview_rand() % 6;
-    lbl_17_bss_311 = interview_rand() % 5;
-    lbl_17_bss_312 = interview_rand() % 5;
+    lbl_17_bss_310 = rand15() % 6;
+    lbl_17_bss_311 = rand15() % 5;
+    lbl_17_bss_312 = rand15() % 5;
 }
 
 void fn_17_71C0(Obj_17_bss_60 *self) {

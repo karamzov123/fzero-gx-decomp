@@ -25,6 +25,7 @@
 #include "mathutil_cross_3.h"
 #include "mathutil_vec_distance_sq.h"
 #include "mathutil.h"
+#include "game/rand.h"
 
 typedef Vec3 Fn183D28Vec3;
 
@@ -4034,11 +4035,6 @@ typedef struct Fn1_71D0CEffect {
 /* Matrix A lives in the locked cache: row-major 3x4, translation in column 3. */
 #define MTXA_ROW(r) ((f32 *)(LC_BASE + 0x10 * (r)))
 
-static inline s32 rand_71D0C(void) {
-    lbl_801A63C0 = (lbl_801A63C0) * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 void fn_1_71D0C(Fn1_71D0CCar *car) {
     Fn1_71D0CEffect work;
     Fn183D28Vec3 pos;
@@ -4087,7 +4083,7 @@ void fn_1_71D0C(Fn1_71D0CCar *car) {
         work.rot_y = fn_1_584AC();
         work.unk_5a = 16.0f + (f32)(4096.0f * (fn_1_584AC() / 32767.0f));
         work.unk_5c = 16.0f + (f32)(4096.0f * (fn_1_584AC() / 32767.0f));
-        work.scale = 2.0f * (0.4f + (f32)(0.6f * (rand_71D0C() / 32767.0f)));
+        work.scale = 2.0f * (0.4f + (f32)(0.6f * (rand15() / 32767.0f)));
         work.unk_2c = 1.5f;
         mathutil_mtxA_rotate_y(work.rot_y);
         mathutil_mtxA_rotate_x(work.rot_x);

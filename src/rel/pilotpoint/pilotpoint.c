@@ -3640,6 +3640,7 @@ void fn_14_8600(void) {
 
 /* fzgx:begin fn_14_8A54 */
 #include "rel/main_rel/car_name.h"
+#include "game/rand.h"
 extern s32 fn_1_B7E98(s32);
 extern void fn_1_50A90(FontDrawPacket *, s32, s32, s32, s32);
 extern void fn_1_A71CC(void);
@@ -4639,11 +4640,6 @@ void fn_14_BCDC(void) {
 /* fzgx:end fn_14_BCDC */
 
 /* fzgx:begin fn_14_BCF8 */
-static inline s32 pp_rand(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 void fn_14_BCF8(void) {
     s32 dx;
     s32 dy;
@@ -4651,8 +4647,8 @@ void fn_14_BCF8(void) {
     f32 y;
     FontDrawPacket pkt;
 
-    dx = -5.0f + 10.0f * (pp_rand() / 32767.0f);
-    dy = -5.0f + 10.0f * (pp_rand() / 32767.0f);
+    dx = -5.0f + 10.0f * (rand15() / 32767.0f);
+    dy = -5.0f + 10.0f * (rand15() / 32767.0f);
     fn_1_133DBC(NULL);
     fn_1_13DC54();
     fn_1_13B328(0, 1);
@@ -4916,7 +4912,7 @@ void fn_14_C850(fn_14_1090_Score *score, f32 t) {
             } else if ((f32)i / total < t2) {
                 fn_1_496FC(score->x - offset, y);
                 fn_1_4955C(score->scale_x, score->scale_y);
-                c = '0' + pp_rand() % 10;
+                c = '0' + rand15() % 10;
                 fn_1_4AE0C("%c", c);
                 buf[0] = c;
                 buf[1] = 0;

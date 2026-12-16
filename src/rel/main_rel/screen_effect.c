@@ -14,7 +14,7 @@
 #include "rel/main_rel/screen_effect.h"
 #include "dolphin/hw_regs.h"
 #include "dolphin/GXVert.h"
-
+#include "game/rand.h"
 
 
 
@@ -1998,10 +1998,6 @@ void fn_1_772E0(void) {
 
 extern u32 lbl_1_bss_6C8D8;
 char lbl_1_data_1DCB4[] = "Error!:noise_update";
-static inline s32 fn_1_77384_rand(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
 #define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 void fn_1_77384(fn_1_77384_Work *work) {
@@ -2029,7 +2025,7 @@ void fn_1_77384(fn_1_77384_Work *work) {
     for (y = 0; y < 64; y++) {
         {
             s32 range = lbl_1_data_1DABC[0];
-            row = fn_1_77384_rand() % (range * 2 + 1) - range;
+            row = rand15() % (range * 2 + 1) - range;
         }
         for (x = 0; x < 64; x++) {
             switch (lbl_1_bss_6C8D8) {
@@ -2043,8 +2039,8 @@ void fn_1_77384(fn_1_77384_Work *work) {
                 break;
             case 2: {
                 s32 range = lbl_1_data_1DABC[0];
-                dx = fn_1_77384_rand() % (range * 2 + 1) - range;
-                dy = fn_1_77384_rand() % (range * 2 + 1) - range;
+                dx = rand15() % (range * 2 + 1) - range;
+                dy = rand15() % (range * 2 + 1) - range;
                 break;
             }
             case 3: {
@@ -2086,14 +2082,14 @@ void fn_1_77384(fn_1_77384_Work *work) {
                     cx = size * ((x - size / 2) / size);
                 }
                 cy = size / 2 + size * (y / size);
-                dx = cx - x + fn_1_77384_rand() % (size * 2) - size;
-                dy = cy - y + fn_1_77384_rand() % (size * 2) - size;
+                dx = cx - x + rand15() % (size * 2) - size;
+                dy = cy - y + rand15() % (size * 2) - size;
                 break;
             }
             case 7: {
                 s16 size = lbl_1_data_1DABC[0];
-                s32 jx = fn_1_77384_rand() % (size / 2);
-                s32 jy = fn_1_77384_rand() % (size / 2);
+                s32 jx = rand15() % (size / 2);
+                s32 jy = rand15() % (size / 2);
                 s32 quarter = size / 4;
                 s16 rx = x + jx - quarter;
                 s16 ry = y + jy - quarter;

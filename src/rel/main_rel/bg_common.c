@@ -1733,6 +1733,7 @@ void fn_1_105BD8(u32 id, u32 *a, u32 *b, u32 *c, u32 *d) {
 }
 
 #include "psvec_madd.h"
+#include "game/rand.h"
 
 extern u32 lbl_801A63C0;
 extern void fn_1_6898(u8, void *);
@@ -1742,11 +1743,6 @@ extern s32 fn_1_6EC0(u8);
 extern void fn_1_A714C(f32 *, f32 *, f32 *, f32 *);
 extern f32 fn_1_A71AC(void);
 
-
-static inline s32 fn_1_105CC8_rand15(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
 
 
 static inline f32 spread(s32 k) {
@@ -1760,13 +1756,13 @@ void fn_1_105CC8(Fn106084Entry *entry, Fn106084Slot *p, Color col, Color col2, V
         fn_1_A714C(&a, &b, &c, &d);
         acc = *pos;
         c -= 3.0f;
-        r = fn_1_105CC8_rand15() / 32767.0f;
+        r = rand15() / 32767.0f;
         dist = c + r * (30.0f - c);
         psvec_madd(&acc, dir, dist);
-        k = fn_1_105CC8_rand15();
+        k = rand15();
         scale_up = (3.0f + dist) * fn_1_A71AC() * spread(k);
         psvec_madd(&acc, up, scale_up);
-        k = fn_1_105CC8_rand15();
+        k = rand15();
         s = (3.0f + dist) * fn_1_A71AC();
         m = b * s;
         scale_side = m * spread(k);
@@ -1800,11 +1796,6 @@ extern s32 fn_1_6EC0(u8);
 extern void fn_1_A714C(f32 *, f32 *, f32 *, f32 *);
 extern f32 fn_1_A71AC(void);
 
-
-static inline s32 fn_1_106084_rand15(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
 
 /* the body of fn_1_105BD8, which retail inlines here */
 static inline void fn_1_105BD8_body(u32 id, Vec3 *pos, Vec3 *up, Vec3 *dir, Vec3 *side) {
@@ -1841,13 +1832,13 @@ static inline void fn_1_105CC8_body(Fn106084Entry *entry, Fn106084Slot *p, u8 *c
         fn_1_A714C(&a, &b, &c, &d);
         acc = *pos;
         c -= 3.0f;
-        r = fn_1_106084_rand15() / 32767.0f;
-        k = fn_1_106084_rand15();
+        r = rand15() / 32767.0f;
+        k = rand15();
         dist = c + r * (30.0f - c);
         psvec_scale_add(&acc, dir, dist, &acc);
         s = (3.0f + dist) * fn_1_A71AC();
         scale_up = s * (2.5f * (k / 32767.0f) - 1.25f);
-        k = fn_1_106084_rand15();
+        k = rand15();
         psvec_scale_add(&acc, up, scale_up, &acc);
         s = (3.0f + dist) * fn_1_A71AC();
         m = b * s;

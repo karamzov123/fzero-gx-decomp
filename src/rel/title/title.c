@@ -16,6 +16,7 @@
 #include "game/pad.h"
 #include "font.h"
 #include "version.h"
+#include "game/rand.h"
 
 /* Controller status, one per port (PADStatus layout). */
 typedef struct {
@@ -746,11 +747,6 @@ void fn_8_BE0(void) {
 }
 
 /* 15-bit random number. */
-static inline s32 title_rand(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 void fn_8_BE4(void) {
     char name[0x20];
 
@@ -764,7 +760,7 @@ void fn_8_BE4(void) {
     } else {
         lbl_8_bss_240 = 1;
     }
-    switch ((title_rand() >> 8) % 14) {
+    switch ((rand15() >> 8) % 14) {
     case 0: lbl_8_bss_224 = 1; break;
     case 1: lbl_8_bss_224 = 16; break;
     case 2: lbl_8_bss_224 = 8; break;

@@ -19,6 +19,7 @@
 #include "mathutil.h"
 #include "mathutil_vec_cross_prod.h"
 #include "mathutil_vec_distance_sq.h"
+#include "game/rand.h"
 
 typedef struct { u32 dummy[8]; } MdlTexObj;
 
@@ -700,11 +701,6 @@ void fn_1_D47F0(void *base, u32 index) {
     }
 }
 
-static inline int random15(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 void fn_1_D4964(u32 arg0) {
     u8 *v0 = (u8 *)(arg0 + 0xC140);
     s32 loc_C8[16] = {0, 0, 14, 14, 0, 0, 14, 14, 12, 12, 9, 9, 12, 12, 9, 9};
@@ -728,8 +724,8 @@ void fn_1_D4964(u32 arg0) {
                     slope=loc_8[v10];
                     if(slope>0) v25+=v15*slope;
                     else v25+=(v15-7)*slope;
-                    if(random15()%100<v25) {
-                        v33=random15()%loc_C8[v10];
+                    if(rand15()%100<v25) {
+                        v33=rand15()%loc_C8[v10];
                         if(v16) ((u8 *)(v0+32))[v10*32+v21]|=v33;
                         else ((u8 *)(v0+32))[v10*32+v21]|=v33<<4;
                     }
@@ -743,8 +739,8 @@ void fn_1_D4964(u32 arg0) {
         *(s16 *)(v0+9768+v35*2)=v35*3+1;
         for(v40=0;v40<8;v40++) {
             for(v47=0;v47<*(s16 *)(v0+9768+v35*2);v47++) {
-                v53=random15()%16;
-                y=random15()%16;
+                v53=rand15()%16;
+                y=rand15()%16;
                 *(u8 *)(v0+544+v35*2304+v40*288+v53+y*16)=16;
                 *(u8 *)(v0+544+v35*2304+((v40+1)%8)*288+v53+y*16)=1;
                 *(u8 *)(v0+544+v35*2304+((v40+2)%8)*288+v53+y*16)=17;
@@ -775,11 +771,6 @@ struct MdlLoadState_D4FFC {
     s16 sel[4];
 };
 
-static inline s32 rand15_D4FFC(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 void fn_1_D4FFC(u8 *base, u32 index) {
     struct MdlLoadState_D4FFC *s = (struct MdlLoadState_D4FFC *)(base + 0xC140);
     Vec3 pos;
@@ -803,8 +794,8 @@ void fn_1_D4FFC(u8 *base, u32 index) {
             }
         }
         if ((lbl_801A66A0 & 7) == 0) {
-            s->rand0 = rand15_D4FFC() / 32767.0f;
-            s->rand1 = rand15_D4FFC() / 32767.0f;
+            s->rand0 = rand15() / 32767.0f;
+            s->rand1 = rand15() / 32767.0f;
         }
     } else {
         s->sel[index] = -1;
@@ -956,13 +947,13 @@ void fn_1_D550C(void *arg) {
     lbl_8006D668(&dir);
     fn_1_A714C(&a, &b, &c, &d);
     pos = eye;
-    t = 1.5f * (random15() / 32767.0f) - 0.5f;
+    t = 1.5f * (rand15() / 32767.0f) - 0.5f;
     base = fn_1_8652C(mode) / 10.0f;
-    r = random15();
+    r = rand15();
     dist = base + (c + t * (100.0f - c));
     spark_offset(&pos, &dir, dist);
     spark_rand_range(&s, (dist / 10.0f) * fn_1_A71AC(), r);
-    r = random15();
+    r = rand15();
     spark_offset(&pos, &up, s);
     mathutil_vec_cross_prod(&dir, &up, &side);
     spark_rand_range(&s, b * (dist * fn_1_A71AC()), r);
@@ -972,9 +963,9 @@ void fn_1_D550C(void *arg) {
     e->scale.x = size;
     e->scale.y = size;
     e->scale.z = size;
-    e->value = (90.0f + base) * (0.6f + 0.4f * (random15() / 32767.0f));
-    e->phase = random15();
-    e->step = 96.0f * (random15() / 32767.0f - 0.5f);
+    e->value = (90.0f + base) * (0.6f + 0.4f * (rand15() / 32767.0f));
+    e->phase = rand15();
+    e->step = 96.0f * (rand15() / 32767.0f - 0.5f);
     e->count = 20;
 }
 

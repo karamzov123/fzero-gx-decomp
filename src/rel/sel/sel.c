@@ -2538,6 +2538,7 @@ void fn_10_1F9C(void) {
 
 /* fzgx:begin fn_10_21EC */
 #include "game/pad.h"
+#include "game/rand.h"
 
 void fn_10_21EC(void) {
     u32 flags;
@@ -3903,11 +3904,6 @@ void fn_10_51CC(void) {
 
 /* the retail TU's .data objects this function uses, at their retail offsets */
 
-static inline s32 fn_10_5230_rand(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 void fn_10_5230(void) {
     SelState *gs;
     SelState *gs2;
@@ -3938,7 +3934,7 @@ void fn_10_5230(void) {
         index = gs->unk_9E;
         entry = (fn_10_5230_Entry *)gs + index;
         if (entry->unk_E == 0x31 || entry->unk_E < 0x29) {
-            shift = fn_10_5230_rand() & 3;
+            shift = rand15() & 3;
             ((fn_10_5230_Entry *)&lbl_1_bss_8B3A0)[index].unk_14 = 1 << shift;
             fn_1_12B4EC(fn_1_8623C(), shift);
         }
@@ -4807,11 +4803,6 @@ void fn_10_757C(void) {
 
 /* the retail TU's .data objects this function uses, at their retail offsets */
 
-static inline s32 fn_10_75D4_rand(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 static inline void fn_10_75D4_slots(void) {
     s16 i;
 
@@ -4843,7 +4834,7 @@ void fn_10_75D4(void) {
     s16 n;
 
     gs = &lbl_1_bss_8B3A0;
-    shift = fn_10_75D4_rand() & 3;
+    shift = rand15() & 3;
     index = gs->unk_9E;
     lbl_10_bss_555FC = 1;
     if (!(gs->unk_94 & 0x40000000)) {

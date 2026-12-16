@@ -7367,6 +7367,7 @@ u16 fn_1_96BC0(void *arg, void *arg1) {
 /* Unknown retail object: .rodata 4014 (-1.0f) between the 935E4 and fn_1_96C40 constants; no retail function reads it. */
 const f32 lbl_1_rodata_4014 = -1.0f;
 #include "dolphin/GXVert.h"
+#include "game/rand.h"
 
 void fn_1_96C40(void *arg0) {
     GXColor colA = {0x40, 0x40, 0x60, 0x80};
@@ -7665,11 +7666,6 @@ static inline char *rob_name(RobAnim *anim) {
     return anim == 0 ? 0 : ((char *)fn_1_41418((void *)anim->names, anim->id));
 }
 
-static inline s32 rob_rand(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 static inline void rob_transform(Rob *rob, RobJoint *joint) {
     lbl_8006DCA4();
     lbl_8006E0B4(rob->pos.x, rob->pos.y + rob->height, rob->pos.z);
@@ -7685,7 +7681,7 @@ static inline void fn_1_977BC_loop4(RobModel *model) {
     f32 offset;
     u32 j;
     f32 matrix[3][4];
-        offset = 0.5f * (rob_rand() / 32767.0f);
+        offset = 0.5f * (rand15() / 32767.0f);
         material = model->materials;
         for (j = 0; j < model->count; material++, j++) {
             if (material->flags & 0x20000) {
@@ -7771,8 +7767,8 @@ void fn_1_977BC(Rob *rob, RobView *arg1) {
             lbl_8006E0A4(p + order[draw_i]);
         }
         lbl_8006D7B0();
-        lbl_8006E15C(scale * (2.5f + (f32)(0.4f * (rob_rand() / 32767.0f))),
-                    scale * (1.4f + (f32)(0.5f * (rob_rand() / 32767.0f))), 1.0f);
+        lbl_8006E15C(scale * (2.5f + (f32)(0.4f * (rand15() / 32767.0f))),
+                    scale * (1.4f + (f32)(0.5f * (rand15() / 32767.0f))), 1.0f);
         fn_80072558();
         if (draw_i == 0) index = fn_1_548EC(fn_1_5448C((u8 *)model + 8));
         if (index + draw_i < 0x1000) fn_1_55924((void *)model, index + draw_i);

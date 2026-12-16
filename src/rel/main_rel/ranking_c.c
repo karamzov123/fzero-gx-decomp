@@ -7,6 +7,7 @@
 #include "psvec.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/ranking.h"
+#include "game/rand.h"
 
 /* ranking_c.c: background floating-object grid update (main.rel, one translation unit) */
 
@@ -59,11 +60,6 @@ extern void *fn_1_8627C(s32);
 extern u32 lbl_801A63C0;
 extern u32 lbl_801A66A0;
 extern RankingScratch *lbl_801A66CC;
-
-static inline s32 random15(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
 
 /* Auto-inlined into fn_1_15906C; -inline auto also emits an out-of-line copy
  * whose literals land at the head of .rodata (0xD958..0xD977) and whose code
@@ -311,8 +307,8 @@ s8 fn_1_15906C(u32 arg0, RankingModel *arg1, f32 arg2) {
         } else {
             record->active = 0;
         }
-        magnitude = (10.0 * (0.8 + (random15() / 32767.0f) * 0.2));
-        axis = random15() % 3;
+        magnitude = (10.0 * (0.8 + (rand15() / 32767.0f) * 0.2));
+        axis = rand15() % 3;
         switch (axis) {
         case 0:
             set_direction_x(record, magnitude);
@@ -324,7 +320,7 @@ s8 fn_1_15906C(u32 arg0, RankingModel *arg1, f32 arg2) {
             set_direction_z(record, magnitude);
             break;
         }
-        if (random15() % 2) {
+        if (rand15() % 2) {
             record->velocity.x *= -1.0f;
             record->velocity.y *= -1.0f;
             record->velocity.z *= -1.0f;

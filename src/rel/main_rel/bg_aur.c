@@ -13,6 +13,7 @@
 #include "mathutil.h"
 #include "dolphin/gx.h"
 #include "dolphin/GXVert.h"
+#include "game/rand.h"
 
 typedef struct {
     f32 x;
@@ -268,13 +269,8 @@ void fn_1_150654(void) {
     }
 }
 
-static inline s32 bg_aur_rand(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 static inline f32 bg_aur_randf(void) {
-    return bg_aur_rand() / 32767.0f;
+    return rand15() / 32767.0f;
 }
 
 static inline f32 bg_aur_random_range(f32 base, f32 range) {

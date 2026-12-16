@@ -3498,6 +3498,7 @@ void disp_fail_record(void) {
 
 /* fzgx:begin fn_1_2D524 */
 #include "rel/main_rel/car_name.h"
+#include "game/rand.h"
 void fn_1_2D524(Obj5138 *arg0) {
     u8 v0;
     u16 v8;
@@ -6490,11 +6491,6 @@ void start_countdown(u16 *timer) {
 /* fzgx:end start_countdown */
 
 /* fzgx:begin fn_1_34AC0 */
-static inline s32 fn_1_34AC0_rand(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 void fn_1_34AC0(s8 *arr, s8 start, s8 total, s32 mode) {
     u64 mask = 0;
     s32 flag = 0;
@@ -6531,8 +6527,8 @@ void fn_1_34AC0(s8 *arr, s8 start, s8 total, s32 mode) {
             }
         }
         for (m = 0; m < 30; m++) {
-            a = fn_1_34AC0_rand() % k;
-            b = fn_1_34AC0_rand() % k;
+            a = rand15() % k;
+            b = rand15() % k;
             if (a >= start && b >= start && a != b) {
                 t = arr[a];
                 arr[a] = arr[b];
@@ -6544,7 +6540,7 @@ void fn_1_34AC0(s8 *arr, s8 start, s8 total, s32 mode) {
 
     for (k = start; k < total; k++) {
         do {
-            r = fn_1_34AC0_rand() % 41;
+            r = rand15() % 41;
         } while ((flag ? 0 : (mask & (1ULL << r))) != 0 || fn_1_8D72C(r) == 0);
         ((u32 *)lbl_1_bss_2627C)[k] = 0;
         arr[k] = r;

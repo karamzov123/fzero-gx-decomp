@@ -287,6 +287,7 @@ extern u8 jumptable_10_data_67FC[0x50];
 #include "runtime/va_list.h"
 #include "game/vec3.h"
 #include "game/pad.h"
+#include "game/rand.h"
 
 
 
@@ -3855,11 +3856,6 @@ void fn_10_12C14(void) {
 /* fzgx:begin fn_10_12E34 */
 /* the retail TU's .bss objects this function uses, at their retail offsets, so MWCC addresses them off one
  * section base; the fzgx_pool_gap_ objects span the retail objects in between, which this function does not touch */
-
-static inline s32 rand15(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
 
 static void sel_update_noise(void) {
     if (lbl_801A66A0 % 3 == 0) {

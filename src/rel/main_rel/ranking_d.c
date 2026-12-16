@@ -122,6 +122,7 @@ int fn_1_159588(int arg) {
 }
 
 #include "rel/main_rel/bitmap_resource.h"
+#include "game/rand.h"
 
 extern int lbl_801A66B4;
 extern s8 fn_1_46DC4(void *object);
@@ -249,11 +250,6 @@ static inline void seed_rng(u32 seed) {
     lbl_801A63C0 = seed ^ 0xCAE87FB5;
 }
 
-static inline s32 next_rng(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 #define DIGIT(field, divisor) lbl_1_bss_8F878.field = (v0_2 / (divisor)) % 10 + '0'
 
 void fn_1_159AE0(void) {
@@ -291,7 +287,7 @@ void fn_1_159AE0(void) {
         }
         v35 += (v66 & 4095) << 37;
         seed_rng(v35 & 255);
-        v84 = next_rng();
+        v84 = rand15();
         v0_2 = v35 + (((u64)v84 * 0x31AFD498DULL) & ~255ULL);
         DIGIT(unk_3F, 100000000000000ULL);
         DIGIT(unk_44, 10000000000000ULL);
@@ -333,7 +329,7 @@ void fn_1_159AE0(void) {
         }
         v35 += (u64)((s32)v66 & 1023) << 26;
         seed_rng(v35 & 255);
-        v84 = next_rng();
+        v84 = rand15();
         v0_2 = v35 + (((u64)v84 * 0xE90EDULL) & ~255ULL);
         DIGIT(unk_3F, 10000000000ULL);
         DIGIT(unk_43, 1000000000ULL);
@@ -371,7 +367,7 @@ void fn_1_159AE0(void) {
         }
         v35 += (u64)((s32)v66 & 2047) << 28;
         seed_rng(v35 & 255);
-        v84 = next_rng();
+        v84 = rand15();
         v0_2 = v35 + (((u64)v84 * 0xD1A94AULL) & ~255ULL);
         DIGIT(unk_3F, 100000000000ULL);
         DIGIT(unk_42, 10000000000ULL);
@@ -403,11 +399,6 @@ extern u8 lbl_1_bss_718E0[23016];
 static inline void set_seed(u32 value) {
     ((u32 *)&lbl_801A63C0)[0] = value;
 }
-static inline s32 next_random(void) {
-    (&lbl_801A63C0)[0] = (&lbl_801A63C0)[0] * 0x676A4B6B + 0x33CB;
-    return ((&lbl_801A63C0)[0] >> 16) & 0x7FFF;
-}
-
 static inline u64 make_value(void) {
     u32 t0 = fn_1_B7FC8();
     u8 v0 = lbl_1_bss_718E0[0x5523];
@@ -432,7 +423,7 @@ u64 fn_1_15AC10(void) {
                       ((v21 & 0x2000ULL) >> 11) +
                       ((v21 & 0x100000ULL) >> 17)) & 0xFF) ^ 0xCAE87FB5;
     set_seed(v13);
-    v16 = next_random();
+    v16 = rand15();
     for (v18 = 0; v18 < 64; v18 += 1) {
         if (v18 != 13 && v18 != 20 && (v18 - 32) > 1) {
             u64 v29 = (v21 >> v18) & 1;
@@ -470,9 +461,9 @@ u64 fn_1_15AC10(void) {
     lbl_1_bss_8F878.unk_2E = 0x30 + (v21 / 1000000000000000000ULL) % 10;
     lbl_1_bss_8F878.unk_2F = 0x30 + (v21 / 10000000000000000000ULL) % 10;
     set_seed((u32)(v21 % 1000) ^ 0xCAE87FB5);
-    v67 = next_random();
-    v69 = next_random();
-    v71 = next_random();
+    v67 = rand15();
+    v69 = rand15();
+    v71 = rand15();
     v76 = (u64)v71 * ((u64)v69 * (u64)v67);
     for (v18 = 5; v18 < 24; v18 += 1) {
         v82 = &lbl_1_bss_8F878.unk_18 + v18;

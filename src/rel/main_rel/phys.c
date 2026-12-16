@@ -3916,13 +3916,9 @@ s16 lbl_1_bss_7B14C = 0;
 /* local view of one physics object (0x1A8 bytes) */
 
 #include "game/pad.h"
+#include "game/rand.h"
 
 
-
-static inline s32 E5CC4_rand(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
 
 static inline void E5CC4_place(PhysObj *e, f32 scale, s32 n) {
     e->unk_54.x = scale * (e->unk_8 % n) - 0.5f * scale * n;
@@ -4050,13 +4046,13 @@ void fn_1_E5CC4(PhysObj *objs, s16 count) {
             if ((lbl_1_bss_9F8[0].held.analog >> 8) & 1) {
                 fn_1_E1A00(e, (u8 *)"Favpwr");
                 E5CC4_place(e, 3.0f * (e->unk_84 * e->unk_F4.x), 5);
-                e->unk_44.z = (E5CC4_rand() % 10) / 50.0f;
-                e->unk_44.y = (E5CC4_rand() % 10) / 50.0f;
-                e->unk_44.x = (E5CC4_rand() % 10) / 50.0f;
+                e->unk_44.z = (rand15() % 10) / 50.0f;
+                e->unk_44.y = (rand15() % 10) / 50.0f;
+                e->unk_44.x = (rand15() % 10) / 50.0f;
                 e->unk_138 &= ~8ULL;
-                e->unk_6C.x = 0.01745329238474369f * (E5CC4_rand() % 20 + 1);
-                e->unk_6C.y = 0.01745329238474369f * (E5CC4_rand() % 20 + 1);
-                e->unk_6C.z = 0.01745329238474369f * (E5CC4_rand() % 20 + 1);
+                e->unk_6C.x = 0.01745329238474369f * (rand15() % 20 + 1);
+                e->unk_6C.y = 0.01745329238474369f * (rand15() % 20 + 1);
+                e->unk_6C.z = 0.01745329238474369f * (rand15() % 20 + 1);
             } else if ((lbl_1_bss_9F8[1].held.buttons >> 11) & 1) {
                 fn_1_E1A00(e, (u8 *)"Favpwr");
                 e->unk_138 |= 8;

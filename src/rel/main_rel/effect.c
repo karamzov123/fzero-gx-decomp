@@ -7803,6 +7803,7 @@ void fn_1_642E8(fn_1_642E8_EffectObject *self) {
 
 /* fzgx:begin fn_1_64388 */
 #include "mathutil_lc.h"
+#include "game/rand.h"
 void fn_1_64388(ArgObj *arg0) {
  SelfObj_64388 *obj;
  NodeObj_64388 *node;
@@ -8627,14 +8628,9 @@ void fn_1_662D4(void) {
 
 /* fzgx:begin fn_1_662D8 */
 
-static inline s32 effect_rand2(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 13259;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 #define effect_random() ((f32)fn_1_584AC() / 32767.0f)
 
-#define effect_random2() ((f32)effect_rand2() / 32767.0f)
+#define effect_random2() ((f32)rand15() / 32767.0f)
 
 
 static inline void effect_aux_jitter(f32 *v) {

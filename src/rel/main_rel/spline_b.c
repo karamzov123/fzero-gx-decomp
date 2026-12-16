@@ -17,6 +17,7 @@
 #include "rel/main_rel/car_test.h"
 #include "dolphin/gx.h"
 #include "dolphin/GXVert.h"
+#include "game/rand.h"
 
 extern void fn_1_9A508(Obj_1_data_2A7E0 *arg0);
 extern void fn_1_9AD54(void);
@@ -102,11 +103,6 @@ typedef struct {
     NodeTarget *unk_A0;
 } NodeContainer;
 
-static inline int rand_next(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 typedef struct {
     u32 unk_0;
     u32 unk_4;
@@ -138,17 +134,17 @@ void fn_1_F5B88(Obj_1_data_2A7E0_At3C *arg0_in) {
     arg0->unk_4 = target->unk_24;
 
     for (i = 0; i < 36; i++, node++) {
-        node->unk_0.x = 6.0f * (rand_next() / 32767.0f);
-        node->unk_0.y = 6.0f * (rand_next() / 32767.0f);
-        node->unk_0.z = 6.0f * (rand_next() / 32767.0f);
+        node->unk_0.x = 6.0f * (rand15() / 32767.0f);
+        node->unk_0.y = 6.0f * (rand15() / 32767.0f);
+        node->unk_0.z = 6.0f * (rand15() / 32767.0f);
         node->unk_C = node->unk_0;
         node->unk_18 = 0.0f;
         node->unk_1C = 0.0f;
         node->unk_20 = 0.0f;
         node->unk_24 = 0.0f;
-        node->unk_2C = 0.019999999552965164f * ((rand_next() / 32767.0f) + 1.0f);
+        node->unk_2C = 0.019999999552965164f * ((rand15() / 32767.0f) + 1.0f);
         node->unk_28 = node->unk_2C;
-        node->unk_30 = (15.0f * (rand_next() / 32767.0f));
+        node->unk_30 = (15.0f * (rand15() / 32767.0f));
     }
 }
 
@@ -174,7 +170,7 @@ extern void *lbl_801A66CC;
 
 #define F(o) (*(f32 *)((u8 *)v13 + (o)))
 #define I(o) (*(s32 *)((u8 *)v13 + (o)))
-#define RND() ((f32)rand_next() / 32767.0f)
+#define RND() ((f32)rand15() / 32767.0f)
 
 /* squared length of a vector */
 static inline f32 spline_vec_sq_len(const void *v) {

@@ -253,6 +253,7 @@ typedef struct {
 } DrawList;
 
 #include "dolphin/GXVert.h"
+#include "game/rand.h"
 
 void fn_1_FAB40(void) {
     s32 view;
@@ -441,11 +442,6 @@ extern void fn_1_E5A94(SplineObj *, SplineVec *);
 extern void fn_1_E57FC(SplineObj *, SplineVec *);
 
 
-static inline s32 spline_rand(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 static inline f32 spline_clamp01(f32 x) {
     return (x < 0.0f) ? 0.0f : ((x > 1.0f) ? 1.0f : x);
 }
@@ -489,9 +485,9 @@ static void spline_set_spawn_pos(SplineObj *obj3, SplineVec *out, SplineVec *tmp
 
     /* position: box center offset by a random point of the box */
     psvec_scale(&lbl_1_bss_84428.unk_1C, -0.5f, tmp);
-    dx = lbl_1_bss_84428.unk_1C.x * (spline_rand() / 32767.0f);
-    dy = lbl_1_bss_84428.unk_1C.y * (spline_rand() / 32767.0f);
-    dz = lbl_1_bss_84428.unk_1C.z * (spline_rand() / 32767.0f);
+    dx = lbl_1_bss_84428.unk_1C.x * (rand15() / 32767.0f);
+    dy = lbl_1_bss_84428.unk_1C.y * (rand15() / 32767.0f);
+    dz = lbl_1_bss_84428.unk_1C.z * (rand15() / 32767.0f);
     tmp->x += dx;
     tmp->y += dy;
     tmp->z += dz;
@@ -500,13 +496,13 @@ static void spline_set_spawn_pos(SplineObj *obj3, SplineVec *out, SplineVec *tmp
 }
 
 static void spline_set_spawn_rot_scale(SplineObj *obj3, SplineVec *scale, SplineVec *rot) {
-    rot->x = 0.05235988f * (spline_rand() % 2 + 2);
-    rot->y = 0.05235988f * (spline_rand() % 2 + 2);
-    rot->z = 0.05235988f * (spline_rand() % 2 + 2);
+    rot->x = 0.05235988f * (rand15() % 2 + 2);
+    rot->y = 0.05235988f * (rand15() % 2 + 2);
+    rot->z = 0.05235988f * (rand15() % 2 + 2);
     fn_1_E5A94(obj3, rot);
 
     fn_80008BEC(scale, 0, sizeof(*scale));
-    scale->z = (spline_rand() % 180 + 30) / 216.0;
+    scale->z = (rand15() % 180 + 30) / 216.0;
     fn_1_E57FC(obj3, scale);
 }
 
