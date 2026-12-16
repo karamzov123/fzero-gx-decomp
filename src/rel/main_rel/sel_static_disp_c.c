@@ -1112,7 +1112,13 @@ void fn_1_14BFD8(s16 port, u8 *sel, s32 arg2) {
      * materialised again and one add gives the pad's address, which serves the first repeat.buttons read (offset
      * 16), a pointer to the repeat word (add 16, used for the `right` read of repeat.buttons) and the pressed
      * pointer (add 8), while both repeat.analog reads go through the index again. So the original mixed pointer
-     * reads of the buttons halves with indexed reads of the analog halves; the form that does that is not known. */
+     * reads of the buttons halves with indexed reads of the analog halves; the form that does that is not known.
+     * Round 5, GC/2.5: with the pointers left unused the `blocked` part already matches (34 rows), so only a live
+     * pointer makes the compiler form the pad address once in the first block. 54 combinations of pad, repeat and
+     * pressed pointers with index, pad-> and pointer read sites, an inline accessor taking the port, pointers declared
+     * or defined at five other places, `(u8 *)lbl + port * 20` (151), `&lbl[0].pressed + port * 5` (153) and a local
+     * `pads = lbl` (142) all fail; a separate `s32 idx = port` for the pointers reaches 22 (two mulli). Only a base of
+     * lbl + 8 folded into the symbol and indexed with the GamePad stride gives retail's tree. */
     pressed = &((GamePad *)&lbl_1_bss_9F8[0].pressed)[port].held;
     left = (PAD_BIT(lbl_1_bss_9F8[port].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[port].repeat.analog, 0)) && !blocked;
     right = (PAD_BIT(lbl_1_bss_9F8[port].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[port].repeat.analog, 1)) && !blocked;
