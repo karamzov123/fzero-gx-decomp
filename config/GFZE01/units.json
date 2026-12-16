@@ -5610,7 +5610,7 @@
       "fn_8006C92C"
     ],
     "status": "matching",
-    "mw_version": "GC/2.0p1",
+    "mw_version": "GC/2.0p2",
     "extra_cflags": [
       "-O4,s",
       "-use_lmw_stmw",
