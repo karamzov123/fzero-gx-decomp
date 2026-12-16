@@ -62,6 +62,9 @@ jobs:
 
     - name: Build
       run: |
+        if [ ! -f /compilers/GC/2.0p2/mwcceppc.exe ]; then
+          python tools/download_tool.py mweppc-2.0p2 /compilers/GC/2.0p2 --tag initial
+        fi
         python configure.py --map --version ${{ matrix.version }} \
             --binutils /binutils --compilers /compilers
         ninja all_source progress build/${{ matrix.version }}/report.json
