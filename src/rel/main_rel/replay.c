@@ -114,7 +114,7 @@ typedef struct ReplayControl {
 
 
 extern u32 fn_1_864E8(int);
-extern u8 fn_1_86624(void);
+extern s8 fn_1_86624(void);
 extern u8 fn_1_86678(int);
 extern u8 fn_1_F2D30(void *, void *, u8);
 extern void fn_1_F2CD8(void *, void *, u8);
@@ -141,7 +141,7 @@ void fn_1_F2820(ReplayInput *inputs, u8 *out, u8 *mask) {
         if ((flags >> 1) & 1) {
             missed = 0;
             for (i = 0; i < 4; i++) {
-                if (i >= (s8)fn_1_86624()) {
+                if (i >= fn_1_86624()) {
                     break;
                 }
                 port = fn_1_86678(i);
@@ -421,7 +421,7 @@ void fn_1_F2F84(void) {
     fn_1_3EF14((u32 *)&loc_8);
     *(u16 *)((u8 *)p_lbl_1_bss_7EFD8->unk_40 + 0xfef0) = 0;
     v3 = 0;
-    while (v3 < (s8)fn_1_86624()) {
+    while (v3 < fn_1_86624()) {
         u32 result;
         *((u8 *)p_lbl_1_bss_7EFD8->unk_40 + v3 * 5 + 4) = loc_8.a[v3 + 14];
         result = fn_1_86810(v3);
@@ -554,7 +554,7 @@ u8 stopped : 1;
 u8 b1 : 1;
 u8 active : 1;
 } ReplayFlags_F326C;
-extern u8 fn_1_86624(void);
+extern s8 fn_1_86624(void);
 extern u8 fn_1_86810(s32);
 extern u32 fn_1_864E8(int);
 extern u8 fn_1_86678(int);
@@ -592,7 +592,7 @@ fn_1_F3574(state, i, j, 0, value);
 
 void ReplayInfoEncode(ReplayState_F3574 *state) {
 ReplayTrack_F326C *track;
-s8 count;
+s32 count;
 u32 k;
 s32 j;
 s32 i;
@@ -804,22 +804,19 @@ static inline void fn_1_F38C0_finish(Obj_1_bss_7EFD8 *state, u8 z0, u8 z1) {
 }
 
 void fn_1_F38C0(void) {
-    Obj_1_bss_7EFD8 * w;
-    #define p (w)
-    struct { u8 *value; } first;
-    #define start (first.value)
+    Obj_1_bss_7EFD8 *p;
+    u8 *start;
     u8 *end;
     u8 *q;
-    struct { s32 value; } count;
-    #define n (count.value)
+    s32 n;
 
     p = (Obj_1_bss_7EFD8 *)&lbl_1_bss_7EFD8;
     start = (u8 *)p->unk_40 + 0xa4;
     p->unk_10 = 9300;
     p->unk_14 = 0x10000 - 9736;
     fn_80008BEC((u8 *)p + 0x28, 0, 16);
-    n = (s8)fn_1_86624();
-    if ((s8)fn_1_86624() > 4) {
+    n = fn_1_86624();
+    if (fn_1_86624() > 4) {
         n = 4;
     }
     end = start + n * 7;
