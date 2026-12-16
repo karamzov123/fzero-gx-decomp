@@ -432,7 +432,6 @@ extern u32 lbl_8006DCA4(void);
 extern void fn_80008BEC(void *, int, u32);
 extern void fn_80008BA8(void *, const void *, u32);
 extern u32 fn_1_3F8C0(void);
-extern int OSSetCurrentHeap(int heap);
 void fn_1_EE530(void);
 extern void fn_1_BC29C(u8 *);
 extern void fn_1_B9C0C(void);

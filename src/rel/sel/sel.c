@@ -164,7 +164,6 @@ extern void fn_1_159440(int, int);
 extern void fn_1_47F74(s32);
 extern void fn_1_52070(u32);
 extern u32 fn_1_4404(void);
-extern u32 OSCheckHeap(u32);
 extern void fn_1_46BA0(void *, u32);
 extern u32 fn_1_46ED8(void);
 extern void fn_1_46A8C(u32);
@@ -173,7 +172,6 @@ extern void fn_1_46B44(void *, volatile void *);  /* fzgx-allow: S2 the queued c
 extern void fn_1_41104(u32);
 extern void fn_1_47E54(s32);
 extern void fn_1_46BFC(void);
-extern void OSSetCurrentHeap(u32);
 extern void fn_8006CE1C(f32);
 extern void LightMain(void);
 extern void fn_1_A5330(u8, s16);

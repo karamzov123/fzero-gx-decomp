@@ -7,11 +7,6 @@ extern void OSReport(const char *, ...);
 extern void *OSGetArenaLo(void);
 extern void *OSGetArenaHi(void);
 extern void OSSetArenaLo(void *);
-extern void *OSInitAlloc(void *, void *, int);
-extern int OSCreateHeap(void *, void *);
-extern int OSSetCurrentHeap(int);
-extern void *OSAllocFromHeap(int, u32);
-extern void OSFreeToHeap(int, void *);
 
 static void InitDefaultHeap(void) {
     void *arenaLo;

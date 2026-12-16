@@ -17,7 +17,6 @@ extern void OSPanic(const void *, ...);
 extern void fn_1_465D0(char *, s32);
 extern int fn_80008F88(int, int);
 extern void fn_8006FDEC(void);
-extern void OSDestroyHeap(u32 value);
 extern void fn_1_4DDC0(void);
 extern void fn_1_4F724(void);
 extern void strcpy(void *arg0, void *arg1);

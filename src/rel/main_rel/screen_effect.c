@@ -328,7 +328,6 @@ extern void fn_1_76A94(struct fn_1_76A94_Obj *, u8);
 extern void fn_1_76DBC(void);
 extern u16 fn_1_A5D9C(void);
 extern u32 GXGetTexBufferSize(u16, u16, u32, Sig_GXGetTexBufferSize_GXBool, u8);
-extern int OSSetCurrentHeap(int heap);
 extern void GXInitTexObj(Sig_GXInitTexObjLOD_GXTexObj *obj, void *image, u16 width, u16 height, Sig_GXInitTexObj__GXTexFmt format, Sig_GXInitTexObj__GXTexWrapMode wrap_s, Sig_GXInitTexObj__GXTexWrapMode wrap_t, u8 mipmap);
 extern void GXInitTexObjLOD(Sig_GXInitTexObjLOD_GXTexObj *obj, Sig_GXInitTexObjLOD_GXTexFilter min_filt, Sig_GXInitTexObjLOD_GXTexFilter mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, Sig_GXInitTexObjLOD_GXBool bias_clamp, Sig_GXInitTexObjLOD_GXBool do_edge_lod, Sig_GXInitTexObjLOD_GXAnisotropy max_aniso);
 extern u32 lbl_801A63C0;

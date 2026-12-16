@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/alloc.h"
 #define LiveCamera _cam_LiveCamera
@@ -30,12 +31,7 @@ extern void fn_1_4060(void);
 extern u16 fn_1_3F8C();
 extern void *OSGetArenaLo(void);
 extern void *OSGetArenaHi(void);
-extern int OSSetCurrentHeap(int heap);
-extern void *OSInitAlloc(void *arenaStart, void *arenaEnd, int maxHeaps);
-extern int OSCreateHeap(void *start, void *end);
-extern u32 OSDestroyHeap(u32);
 extern long fn_80009FA4(int heap);
-extern long OSCheckHeap(int heap);
 extern void *fn_80009830(int heap, s32 size, const char *file, int line);
 extern void fn_1_481E8(int arg0);
 extern u32 fn_1_566DC(void);

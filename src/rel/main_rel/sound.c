@@ -253,7 +253,6 @@ extern void fn_8004BBA4();
 extern void fn_80065890();
 extern u32 fn_8006589C(u32);
 extern u32 fn_800658A8(u32);
-extern int OSSetCurrentHeap(int heap);
 extern void fn_80067974(void);
 extern void AXARTServiceSounds(void);
 extern void MIXUpdateSettings(void);

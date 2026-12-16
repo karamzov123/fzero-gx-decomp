@@ -240,8 +240,6 @@ extern char *strstr(const char *, const char *);
 
 extern int sprintf(char *, const char *, ...);
 extern void VIWaitForRetrace(void);
-extern u32 OSSetCurrentHeap(u32);
-extern s32 OSCheckHeap(u32);
 extern void fn_80006E10(const char *);
 extern void strcpy(char *, const char *);
 extern void fn_8006CE1C(f32);

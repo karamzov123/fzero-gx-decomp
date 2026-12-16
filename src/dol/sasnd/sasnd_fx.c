@@ -22,7 +22,6 @@ extern void AXFXReverbHiCallbackDpl2(void *, void *);
 
 void fn_8006331C(u8 id, u8 index);
 #else
-extern u32 OSCheckHeap(u32);
 
 /* The AXFX library's work areas come from the sound heap; 1.30 no longer checks that they fit. */
 static inline s32 AvailableHeap(void) {

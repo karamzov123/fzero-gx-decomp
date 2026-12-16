@@ -78,8 +78,6 @@ extern u32 ARFree(u32 *);
 extern void *memcpy(void *dst, const void *src, unsigned long n);
 extern int sprintf(char *, const char *, ...);
 extern double floor(double);
-extern void *OSAllocFromHeap(u32, u32);
-extern void OSFreeToHeap(u32, void *);
 extern void AXRegisterAuxACallback(u32, u32);
 extern void AXRegisterAuxBCallback(u32, u32);
 extern u32 AXFXReverbHiShutdown(void *);

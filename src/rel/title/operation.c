@@ -201,7 +201,6 @@ extern int sprintf(char *, const char *, ...);
 extern void fn_80006E10(u32);
 extern void fn_80008BA8(void *, const void *, u32);
 extern void fn_80008BEC(void *, int, u32);
-extern u32 OSSetCurrentHeap(u32);
 extern void GXBegin(u32, u32, u32);
 extern u32 GXSetTevColor(u32, void *);
 extern void fn_8006CE1C(f32);

@@ -17,7 +17,6 @@ u32 lbl_1_bss_7ACF0;
 
 extern u32 lbl_1_data_20D1C[];
 extern u32 fn_80008F88(void*, u32);
-extern void OSDestroyHeap(u32);
 extern void fn_1_D2F50(void);
 extern void fn_80071718(u32);
 extern void fn_800711A8(u32);
@@ -29,7 +28,6 @@ extern u8 fn_1_86810(u32);
 extern void qsort(void*, u32, u32, void*);
 extern s32 fn_1_D2E18(u8*, u8*);
 extern void OSReport(const char*, ...);
-extern u32 OSSetCurrentHeap(u32);
 
 
 /* link state names: a static table of a header that many translation units include (unread here) */
@@ -519,7 +517,6 @@ void fn_1_D1F88(void) {
 
 /* fzgx:begin fn_1_D2110 */
 extern u32 fn_80008F88(void*, u32);
-extern void OSDestroyHeap(u32);
 extern void fn_1_D2F50(void);
 extern void fn_80071718(u32);
 extern void fn_800711A8(u32);
@@ -531,7 +528,6 @@ extern u8 fn_1_86810(u32);
 extern void qsort(void*, u32, u32, void*);
 extern s32 fn_1_D2E18(u8*, u8*);
 extern void OSReport(const char*, ...);
-extern u32 OSSetCurrentHeap(u32);
 
 typedef struct {
     f32 x;
