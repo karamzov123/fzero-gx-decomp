@@ -146,3 +146,23 @@ writing a helper. Removed 10 of 27 carriers:
 Measured and left: `mfCiSetSctLen` (4 words, also with a typed handle and six quotient spellings), THPDec_draw
 `fn_8003C1A4` (retail's frame is 8 bytes larger than with plain locals under GC/1.2.5n, so an aggregate local is
 missing, not an order), accessory_b `Check` (17), sasnd_core `fn_80065F34` (38).
+
+Later the same day: bg_cas_c's `CasModelRef`/`CasObjectRef`/`CasContext` one-field parameter types were the first
+fields of `CasManager` and `CasView`; sasnd_voice `fn_8005FBDC` decrements the voice priority in place. Carriers
+27 -> 14. accessory_b `Check` in plain form (no `fzgx_loop_*` scaffolding, plain `s16 item`) stops at 9 words over
+all 720 declaration orders, the residue being the `item`/`count`/`i` colouring, so the scaffolding stays.
+
+## Duplicate inline copies (2026-12-16)
+
+The same law shows up as duplicates: a static inline that repeats a function already defined in the same TU is often
+that function auto-inlined. `fn_1_E7764` (phys.c) matches with plain calls to `fn_1_E5430`/`fn_1_E54A8` instead of
+its private switch copies, and so do three more phys.c groups; mdlload, motasglist_b, spline_b and sel_static_disp_b
+call their own functions instead of inline copies. Identical inline pairs were merged (sound.c's four wait loops,
+screen_effect_b's clamp, bg_san's offset, sel_static_disp_b's mode test, rand/perp copies).
+
+The game's random generator (`lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB; (seed >> 16) & 0x7FFF`) was copied
+into 26 helpers across 21 files; it is now `rand15()` in `include/game/rand.h`, and ten more files use it for
+open-coded steps, float wrappers and macros. Left open-coded: sites that keep the seed's unsigned value (`u32 % n`
+in live_camera `fn_1_107B8`/`fn_1_10AF0`, winning.c's retry loop, bit tests, stored raw seeds), where the signed
+result would change the code. A file that uses `__LINE__` must keep its line count when the include is added
+(screen_effect.c reuses a blank line).
