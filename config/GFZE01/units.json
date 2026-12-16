@@ -873,7 +873,7 @@
       "on"
     ],
     "collapsed": true,
-    "mw_version": "GC/2.0p1"
+    "mw_version": "GC/2.0"
   },
   {
     "module": "main",
@@ -4754,7 +4754,7 @@
       "GFZP01"
     ],
     "collapsed": true,
-    "mw_version": "GC/2.0p1",
+    "mw_version": "GC/2.0",
     "split_next_for": {
       "GFZP01": {
         ".text": "__ieee754_log",
@@ -4970,7 +4970,7 @@
       "on"
     ],
     "collapsed": true,
-    "mw_version": "GC/2.0p1"
+    "mw_version": "GC/2.0"
   },
   {
     "module": "main",
@@ -5610,7 +5610,7 @@
       "fn_8006C92C"
     ],
     "status": "matching",
-    "mw_version": "GC/2.0p1",
+    "mw_version": "GC/2.0p2",
     "extra_cflags": [
       "-O4,s",
       "-use_lmw_stmw",
@@ -15813,7 +15813,9 @@
       "-str",
       "reuse,readonly",
       "-inline",
-      "auto,deferred"
+      "auto,deferred",
+      "-opt",
+      "nopropagation"
     ],
     "collapsed": true,
     "source": "rel/movie_module/mwsfdsfx.c",

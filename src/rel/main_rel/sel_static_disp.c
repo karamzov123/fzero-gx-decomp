@@ -1387,7 +1387,9 @@ const u32 lbl_1_rodata_85AC[15] = {
     0xb900, 0xb000, 0xaf00, 0xb700, 0x0,
 };
 
-/* WARNING: compiler-diff device, not original code. Lost-code stand-in (docs/LOST_CODE.md): retail
+/* LOST CODE (docs/LOST_CODE.md): the code that first used these literals is gone; only their order at the head
+ * of .rodata shows that it existed.
+ * WARNING: compiler-diff device, not original code. Retail
  * creates these literals before any function of the file, in this order; the code that created them is not
  * in .text. The link strips this function (strip_allow.txt). */
 static void sel_static_disp_stripped_head(f32 *out, s32 index, u32 count) {
@@ -3364,7 +3366,9 @@ void fn_1_136CC4(u32 arg0, u32 arg1, s16 arg2, s16 arg3) {
 }
 
 // Selects the display data source and emits either its configured value or the fallback value.
-/* WARNING: compiler-diff device, not original code. Lost-code stand-in (docs/LOST_CODE.md): retail
+/* LOST CODE (docs/LOST_CODE.md): the code that first used these three literals is gone; only their position
+ * between fn_1_136CC4 and fn_1_137288 shows that it existed.
+ * WARNING: compiler-diff device, not original code. Retail
  * creates these three literals here, between fn_1_136CC4 and fn_1_137288, but no code in .text loads
  * them from this position. The link strips this function (strip_allow.txt). */
 static void sel_static_disp_stripped_scales(f32 *out) {
@@ -6016,6 +6020,9 @@ void fn_1_13E080(s32 x, s32 y, u32 image, s32 height) {
  * a local by that address; pointer analysis off alone does not stop them. Measured (GC/2.5, the file's compiler):
  * the same 94 lines with the arrays passed directly, and with the drawing of a label or the whole body as an inline
  * function that takes the strings; 94 lines also under GC/1.3.2, 2.0, 2.6 and 2.7.
+ * Round 5 also measured, all 94 lines: `register`, const and u8 pointers, casts of `&name`, assigning the pointers after
+ * the first call, an array of the two pointers, init through a pointer, and block boundaries (`if (1)`, `switch (0)`,
+ * a jump label) between assignment and use; `-opt nopropagation` for the whole file changes 28 other functions.
  * The one-member structs and the two named constants are not needed for the code: `char name[] = "..."` with the
  * same pointers and pragma gives the same instructions. They stay because the constants would lose their names. */
 #pragma opt_propagation off

@@ -347,7 +347,16 @@ void fn_12_3DBE0(const CFTYcc420Planar *source, const MovieDst *destination, con
     u32 *output0;
     u32 *output1;
     /* WARNING: compiler-diff device, not original code: one-field carriers and their dead zero values; as plain s32
-     * 74 diff lines, without the zeros 18. The best body without them has 4 (the shift of output_skip too early) */
+     * 74 diff lines, without the zeros 18. Measured 2026-12-15 (the earlier note, "shift of output_skip too early",
+     * was wrong for this body): the row end `y = y - y_step + rewind` is retail's form (`subf r3,y_step,y;
+     * add y,r3,rewind`, the sum goes through a temporary in r3). With plain s32 or u32 locals that expression flips the
+     * whole allocation (90 to 125 lines: y_step and rewind land in r0 and r3, caller-saved registers); the two-statement form
+     * `y -= y_step; y += rewind;` keeps the allocation but writes the difference back into y's register (4 lines).
+     * Not changed by: types of the three values, a local for the stride, word steps on a u32 pointer, the sum through
+     * a/b/pixels/the four indexes/row/x as the temporary, zeros on plain locals, a parameter copy. One local struct
+     * with the three fields behaves exactly like the three one-field carriers (right allocation; 14 to 18 lines without
+     * the zeros, 2 with them), so what the carriers supply is struct-field numbering, and the zeros fix the claim order
+     * of r26..r28. Nothing here says the original had a struct. */
     struct { s32 value; } output_skip;
     struct { s32 value; } y_step;
     struct { s32 value; } rewind;

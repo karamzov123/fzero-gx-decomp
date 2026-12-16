@@ -1574,3 +1574,40 @@ from source without any device (plain member, plain state words, 4096.0f and 102
 temporary of its own). Whether to build lg.c with that model is the owner's decision; until then the devices stay
 marked. The three other units on GC/2.0p1 (MWTrace.c, e_acos.c, MWCriticalSection_gc.c) match under the plain 2.0
 model too.
+
+### An asm function reads struct fields by name, and one pragma pair disappears with it (THPBits.c)
+
+In a CodeWarrior `asm` function (`nofralloc`) the operands `THPDecoder.bitPos(r3)` give the field offset of a typed
+struct (`decoder->bitPos(r3)` does not parse). A retail leaf whose shape comes from the original having been assembly
+(a jump into the middle of its own loop, cursor steps around fixed load offsets, result copied to r3 at one exit) needs
+no optimizer pragma as an asm function: THPBits.c fn_8003D42C had `opt_propagation off` and `peephole off` over a C
+body and is 0 rows as asm with the unit's own flags. GC/1.2.5n stops with an internal error (LoopDetection.c) when the
+same jump-into-loop is written as C at -O3 and -O4.
+
+### An initialised definition fixes the .bss place, so no helper is needed (toolkit_b.c)
+
+`T x = 0;` at the point of the file where the owning code stands puts x there in .bss; writing the definition without
+the initialiser places it at its first use, which is why a helper that touched it first was used as a device.
+
+### Lifetime splitting is switched off by an asm statement that names the variable (gxutil.c fn_80072014)
+
+`#pragma opt_lifetimes off` keeps a variable from being split into one web per assignment. The same effect comes
+from the source: with `register u32 reg;` and `asm { mr reg, reg }` anywhere in the function the register-word chain
+(`rlwinm r0; mr r10,r0; rlwimi r10`) of fn_80072014 is retail's, 0 rows in USA, Japan and PAL, with no pragma. An asm
+statement that emits an instruction but does not name reg disables splitting for the whole function too, with a
+different allocation; an empty `asm { }` does nothing. This explains the mechanism only: retail has no asm there, so
+the pragma stays marked as a device.
+
+### `#pragma always_inline on` replaces the two inline limits (mpvabdec.c, GC/1.3.2)
+
+MWCC does not expand a function declared `inline` that exceeds `inline_max_size` / `inline_max_total_size`, whatever the
+`-inline` flag says (`all`, `on`, `deferred`, `noauto`, `level=8` all give the same as no pragma). `#pragma always_inline on`
+lifts both limits for every `inline` function defined after it: mpvabdec.c's single pragma gives the same 4390-instruction
+MPVABDEC_NintraBlock and MPVABDEC_IntraBlockDc11 as the earlier pair of 100000 limits, 0 differing lines. It must stay on to
+the end of the file (a reset before Dc11 gives 7870 lines). It explains the mechanism only: no reference decompilation
+uses it, so it stays a marked device.
+
+### A volatile local is the only forced reload of a converted value (sound.c fn_1_A2A70)
+
+A plain, union-punned or pointer-punned `s32` slot keeps a dead store and forwards the load; no compiler build from 1.1 to
+2.7 and no `-opt` switch changes that. The SDK's own MSL `sqrtf` uses `volatile float y` for the same kind of round trip.

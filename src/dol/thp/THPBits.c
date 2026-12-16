@@ -1,61 +1,58 @@
 #include "ppc_intrinsics.h"
 #include "thp_decoder.h"
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off, 9 rows without it (MWCC folds the marker
- * loop's cursor steps into the loads and stores). As inline assembly on register variables, the form of the SDK's own
- * THP decoder, the final rlwnm gives 0 rows without this pragma, but nothing shows that this function had it.
- * 1,344 type spellings and all compilers from 1.0 to 2.0 leave 7 rows or more. */
-#pragma opt_propagation off
-/* WARNING: compiler-diff device, not original code: peephole off, 2 rows without it (the compare with 255 moves
- * ahead of the cursor step). */
-#pragma peephole off
-u32 fn_8003D42C(THPDecoder *decoder) {
-    u32 bit;
-    u32 position;
-    u8 *cursor;
-    u8 *next;
-    if (decoder->bitPos == 33) {
-        cursor = decoder->ptr;
-        {
-            u32 state = 26;
-            bit = *cursor;
-            decoder->bitPos = state;
-        }
-        if (bit != 255) {
-            next = cursor + 1;
-            decoder->bitBuffer = bit;
-            bit = (bit >> 7) & 1;
-            decoder->ptr = next;
-        } else {
-            /* Resume marker scanning at its shared test. */
-            goto test;
+/* Reads one bit of the THP entropy-coded stream and, when a fresh byte is needed, steps over 0xFF marker bytes.
+ * Written as an assembly function like the leaf kernels fn_8003BCE4 and fn_8003BD78 and the inline passes of
+ * fn_8003AB08 in THPDec.c. Evidence, from the retail object: the loop is entered by a jump into its middle
+ * (`beq marker` lands between the cursor step and the test), the cursor steps by -1, +3 and +2 around fixed
+ * lbz 1(r4) / lbz 2(r4) offsets that MWCC's copy and constant propagation would fold into the loads and stores, and
+ * the compare with 255 follows the step exactly as written. MWCC 1.2.5n does not compile the same shape from C at
+ * -O3/-O4 (internal compiler error in LoopDetection.c on the jump into the loop), which fits a routine that was
+ * kept apart in its own file at a lower level. This is circumstantial (owner accepted the form, 2026-12-14); no SDK
+ * source for this routine was consulted. Replaces the previous C body with `#pragma opt_propagation off` and
+ * `#pragma peephole off`, which only steered the compiler. */
+asm u32 fn_8003D42C(register THPDecoder *decoder) {
+    nofralloc
+    lwz r4, THPDecoder.bitPos(r3)
+    cmpwi r4, 33
+    bne have_bits
+    lwz r4, THPDecoder.ptr(r3)
+    li r0, 26
+    lbz r5, 0(r4)
+    stw r0, THPDecoder.bitPos(r3)
+    cmplwi r5, 255
+    beq marker
+    addi r0, r4, 1
+    stw r5, THPDecoder.bitBuffer(r3)
+    rlwinm r5, r5, 25, 31, 31
+    stw r0, THPDecoder.ptr(r3)
+    b done
 retry:
-            cursor--;
-test:
-            if (cursor[1] != 0) {
-                bit = cursor[2];
-                cursor += 3;
-                if (bit == 255) {
-                    /* Skip another marker triple. */
-                    goto retry;
-                }
-                decoder->bitBuffer = bit;
-                bit = (bit >> 7) & 1;
-                decoder->ptr = cursor;
-            } else {
-                cursor += 2;
-                decoder->bitBuffer = bit;
-                bit = (bit >> 7) & 1;
-                decoder->ptr = cursor;
-            }
-        }
-    } else {
-        position = decoder->bitPos;
-        bit = decoder->bitBuffer;
-        decoder->bitPos = position + 1;
-        bit = PPC_RLWNM(bit, position, 31, 31);
-    }
-    return bit;
+    addi r4, r4, -1
+marker:
+    lbz r0, 1(r4)
+    cmplwi r0, 0
+    beq stuffed
+    lbz r5, 2(r4)
+    addi r4, r4, 3
+    cmplwi r5, 255
+    beq retry
+    stw r5, THPDecoder.bitBuffer(r3)
+    rlwinm r5, r5, 25, 31, 31
+    stw r4, THPDecoder.ptr(r3)
+    b done
+stuffed:
+    addi r4, r4, 2
+    stw r5, THPDecoder.bitBuffer(r3)
+    rlwinm r5, r5, 25, 31, 31
+    stw r4, THPDecoder.ptr(r3)
+    b done
+have_bits:
+    lwz r5, THPDecoder.bitBuffer(r3)
+    addi r0, r4, 1
+    stw r0, THPDecoder.bitPos(r3)
+    rlwnm r5, r5, r4, 31, 31
+done:
+    mr r3, r5
+    blr
 }
-#pragma peephole reset
-

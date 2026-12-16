@@ -9444,7 +9444,14 @@ static inline void fn_1_8A1B4_add(CarTime *dst, CarTime *a, CarTime *b) {
  * pt.z are loaded before the y subtraction, which is why they have different registers). The unread load of 0.0f is
  * such an instruction: it survives to the back end only with the pragma and is deleted at colouring. Which statement
  * of the original left a deleted instruction in this block is not known; the block of the second loop gives the same
- * code scheduled once or twice, so it says nothing. See docs/MWCC_IDIOMS.md, "A block is scheduled twice only if". */
+ * code scheduled once or twice, so it says nothing. See docs/MWCC_IDIOMS.md, "A block is scheduled twice only if".
+ * Also measured without effect (2 rows, or worse): the distance as an f64 local, with the compare written the other way
+ * round, `d` declared at function scope, a pointer local for &car->pos, a register local, and the compare folded.
+ * Round 4 (all 2 rows, or worse; the only block that matters has no narrow store, so a narrowing conversion cannot be
+ * the deleted instruction): `r`, `i` or `best` as s16/u8; `bestDist` or the compare operand as f64 (no `frsp` appears);
+ * the C helper fn_1_8A1B4_dist2 instead of the asm kernel (same 2 rows); a jump-to-join form of the if/else, the
+ * other arm order (22 rows), a `while` for the `for`, nested ifs for the `||` (467); a local copy of `r` or of pt;
+ * the stores and the distance in another statement order (10 to 30 rows; the current order is the closest). */
 #pragma opt_dead_assignments off
 
 void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {

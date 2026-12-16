@@ -295,7 +295,8 @@ s16 ADXB_DecodeHeaderWav(AdxBasicDecoder *arg0, u8 *arg1, s32 arg2) {
 #define WAV_SWAP32(x) ((((x) >> 24) & 0xFF) | (((x) >> 8) & 0xFF00) | (((x) << 8) & 0xFF0000) | ((x) << 24))
 
 /* WARNING: compiler-diff device, not original code: keeps the dead address compares at the start of
- * ADX_DecodeInfoWav alive until register allocation (see there). The body is exact with the pragma on; whether it has other dead assignments that the pragma also keeps was not checked. */
+ * ADX_DecodeInfoWav alive until register allocation (see there). The body is exact with the pragma on; whether it
+ * has other dead assignments that the pragma also keeps was not checked. */
 #pragma opt_dead_assignments off
 s32 ADX_DecodeInfoWav(u8 *buf, s32 size, s16 *dataOffset, s8 *encoding, s8 *bits, s8 *blockAlign,
                 s8 *channels, s32 *sampleRate, s32 *sampleCount, s32 *samplesPerBlock,
@@ -320,8 +321,10 @@ s32 ADX_DecodeInfoWav(u8 *buf, s32 size, s16 *dataOffset, s8 *encoding, s8 *bits
      * them reaches the object code. A compare of a parameter's address makes MWCC count that stack slot
      * as escaped (worst-case alias), so the final scheduler orders the three parameter loads after the
      * prologue's stmw, as retail does. Comparing two addresses (no other value) leaves the entry
-     * schedule and every register as they are. CRI built ADX with a compiler build we do not have,
-     * whose loads carry that dependence without help. */
+     * schedule and every register as they are. Natural form (no copies, no compares, no pragma): 6 lines
+     * off, the three parameter loads against the prologue's stmw. No shipped compiler or flag set changes it (GC/1.0
+     * to 2.7 and 1.3.2r, and the settings the CC0/MIT decomps use for their CRI ADX files: Shadow, Heroes, SA2B, MK
+     * Deception; measured 2026-12-14). Cause unknown. */
     escaped = &sampleCount == &samplesPerBlock;
     escaped = (void *)&samplesPerBlock == &codec;
     for (i = 0; i < size; i++) {

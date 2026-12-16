@@ -3294,7 +3294,11 @@ static inline void fn_1_2CBAC_unlock(void) {
 }
 
 /* WARNING: compiler-diff device, not original code (carried from main): opt_dead_assignments off keeps the two
-   dead stores marked below until allocation (174 words without it). */
+   dead stores marked below until allocation (174 words without it). Measured: without the pragma and both dead
+   stores only two real differences remain (the order and registers of the loop set-up, and retail's second compare of
+   found); an empty `if (found)` or one with a second operand (`found && rank == 0`, a nested test) is removed by the
+   optimizer and does not restore the compare; looping with `i` instead of `count`, a pointer walk over the row and a
+   flat index do not change the set-up. */
 #pragma opt_dead_assignments off
 
 void fn_1_2CBAC(void) {
@@ -7564,12 +7568,11 @@ void fn_1_36B10(void)
     if (lbl_1_bss_3C30.unk_0 & 4) {
         return;
     }
-    /* WARNING: compiler-diff device, not original code: the second button test below. It is there because it matches;
-     * nothing shows which test, if any, stood there.
-     * The first test is original: a debug button check without its body. Retail tests bit 10 of the held buttons and
-     * then does nothing with the result. F-Zero AX (disc GFZJ8P Rev C, main.dol, address 80061794) has the same dead
-     * test at the same place. An empty body alone loses it; a second one-bit test keeps it and leaves no code itself.
-     * Bit 11 of the pressed buttons comes from camera_c.c, which resets its debug views on this pair. */
+    /* Debug button test whose body was removed from the retail build. Retail tests bit 10 of the held buttons and then
+     * does nothing with the result; F-Zero AX (disc GFZJ8P Rev C, main.dol, address 80061794) has the same dead test at
+     * the same place. The first bit is retail's. The second test (bit 11 of the pressed buttons, the pair camera_c.c
+     * uses for its debug views) is not recoverable: any bit of the pressed word gives the same code, and an empty body
+     * alone is deleted by the compiler, so a second one-bit test is what keeps the first alive. */
     if (PAD_BIT(lbl_1_bss_D58.unk_0, 10) && PAD_BIT(lbl_1_bss_D58.unk_8, 11)) {
     }
     if (lbl_1_bss_50E8 != -1) {

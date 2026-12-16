@@ -2970,7 +2970,16 @@ void fn_1_A2A70(u32 arg0, s32 arg1) {
     s32 v0;
     /* WARNING: compiler-diff device, not original code: volatile stack slot; a plain s32 changes 90 disassembly lines.
      * Tried: helpers that take the value or the result by pointer, pointer to const included, and structs, unions and
-     * arrays; MWCC keeps the value in a register in all of them. No other function in GX has this store and reload. */
+     * arrays; MWCC keeps the value in a register in all of them. No other function in GX has this store and reload.
+     * Measured later: a cast pun (`*(s32 *)&t`, or a union written as s32 and read as u32) keeps the store to the slot
+     * but forwards the load, 29 rows instead of 4 (retail loads it back); a pointer to the local, a one-element array
+     * and `(f32)(s32)x` give 112. Only this qualifier gives both the store and the reload.
+ * Measured 2026-12-15: no shipped compiler build (1.1 to 2.7) and none of -opt nopropagation, nolifetimes, nodeadcode,
+ * nocse, nostrength, nomoves, nodeadstore or -O1 to -O3 gives the reload for the plain cast (1.2.5 and older change
+ * 300+ lines); the cast pun leaves a dead store and forwards the load (3 rows: `lwz r3,28(r1); xoris r0,r3,32768;
+ * stw r3,8(r1)` against retail's `lwz r0; stw r0,8(r1); lwz r0,8(r1); xoris`). Only the qualifier blocks the forwarding.
+ * Precedent for qualified locals that force a memory round trip in original library code: the SDK's MSL sqrtf
+ * (include/msl/math.h) writes its result through such a float local. Not proof for this function. */
     volatile s32 loc_8;  /* fzgx-allow: S2 retail round-trips the float through a stack slot */
     u8 *v11;
     s32 i;

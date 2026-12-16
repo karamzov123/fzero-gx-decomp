@@ -3,7 +3,9 @@
 /* mwsfdsfx.c (CRI MWPLY): frame conversion (SFX) and additional information of the player. The
  * library is compiled with deferred inlining, so this file is in the opposite order of the retail
  * code. The calls that retail does not keep are marked: their messages are in the retail .rodata of
- * this file, the conversion calls that they make are not recoverable. */
+ * this file, the conversion calls that they make are not recoverable.
+ * Build setting: the file is compiled with -opt nopropagation (units.json), as the CC0 MK Deception
+ * decompilation builds its copy of this CRI file (owner decision, 2026-12-14). */
 
 typedef struct SFXPlane {
     void *pixels;
@@ -115,12 +117,10 @@ static inline void mwsfsfx_SetPln(SFXPlane *plane, void *pixels, int width, int 
     plane->height = height;
 }
 
-/* WARNING: compiler-diff device, not original code: keeps the inlined-parameter vregs and the staged cb plane.
- * Measured with tools/capture/capture_native.py (GC/1.3.2): with opt_propagation on, 5 inlined-parameter vregs
- * fold into anonymous temps > v49, raising @stringBase0's Pass-1 simplify degree from p1deg=23 to p1deg=32
- * (>= K=29), so it moves to Pass 2 and takes r31 ahead of sfx_frame/object (45 words; same on GC/1.3..2.5).
- * Staging 4 locals < v52 restores Pass 1 and all 43 register-rotation diffs, leaving 16 load-order diffs. */
-#pragma opt_propagation off
+/* Why this file needs -opt nopropagation (units.json; measured with tools/capture/capture_native.py,
+ * GC/1.3.2): with propagation on, 5 inlined-parameter vregs of MWSFSFX_CnvFrmInfToSfx fold into anonymous temps > v49,
+ * raising @stringBase0's Pass-1 simplify degree from p1deg=23 to p1deg=32 (>= K=29), so it moves to Pass 2 and takes
+ * r31 ahead of sfx_frame/object (45 words; same on GC/1.3..2.5). */
 void MWSFSFX_CnvFrmInfToSfx(void *object, MwsFrame *frame, void *sfx_frame) {
     SFXFrameInfo *output = sfx_frame;
     MwsPlayer *player = object;
@@ -162,8 +162,6 @@ void MWSFSFX_CnvFrmInfToSfx(void *object, MwsFrame *frame, void *sfx_frame) {
     output->chroma_position_h = mwsfsfx_ConvChromaPos(player->chroma_position_h);
     output->chroma_position_v = mwsfsfx_ConvChromaPos(player->chroma_position_v);
 }
-
-#pragma opt_propagation reset
 
 static int mwsfsfx_ConvBufFmt(int format) {
     int result;
