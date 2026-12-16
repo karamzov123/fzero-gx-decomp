@@ -2873,17 +2873,17 @@ static inline void fn_1_E3324_count_flagged_misc_triggers(void) {
 /* course header +0xB4/+0xB8: the story object triggers (0x38 each); counts those whose byte +3 low nibble is the
    story selector (.bss 0x9C+1 in story mode, else 0) */
 static inline s32 fn_1_E3324_count_story_triggers(void) {
-    u8 *trigger;
-    struct { s32 value; } total;
     u8 sel;
+    s16 i;
+    s32 total;
+    u8 *trigger;
     s32 count;
-    struct { s16 value; } i;
 
     trigger = (u8 *)lbl_1_bss_3BE0->unk_B8;
     sel = lbl_1_bss_960 == 9 ? (&lbl_1_bss_9C)[1] : 0;
     count = 0;
-    total.value = lbl_1_bss_3BE0->unk_B4;
-    for (i.value = 0; i.value < total.value; i.value++, trigger += 0x38) {
+    total = lbl_1_bss_3BE0->unk_B4;
+    for (i = 0; i < total; i++, trigger += 0x38) {
         if ((u32)(trigger[3] & 0xF) == sel) {
             count++;
         }
