@@ -134,6 +134,36 @@ typedef struct _AXPB {
     u16 pad[25];
 } AXPB;
 
+typedef struct _AXSPB {
+    u16 dpopLHi;
+    u16 dpopLLo;
+    s16 dpopLDelta;
+    u16 dpopRHi;
+    u16 dpopRLo;
+    s16 dpopRDelta;
+    u16 dpopSHi;
+    u16 dpopSLo;
+    s16 dpopSDelta;
+    u16 dpopALHi;
+    u16 dpopALLo;
+    s16 dpopALDelta;
+    u16 dpopARHi;
+    u16 dpopARLo;
+    s16 dpopARDelta;
+    u16 dpopASHi;
+    u16 dpopASLo;
+    s16 dpopASDelta;
+    u16 dpopBLHi;
+    u16 dpopBLLo;
+    s16 dpopBLDelta;
+    u16 dpopBRHi;
+    u16 dpopBRLo;
+    s16 dpopBRDelta;
+    u16 dpopBSHi;
+    u16 dpopBSLo;
+    s16 dpopBSDelta;
+} AXSPB;
+
 typedef struct _AXVPB {
     void* next;
     void* prev;
