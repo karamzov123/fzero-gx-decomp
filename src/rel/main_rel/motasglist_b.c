@@ -394,7 +394,13 @@ static inline f32 mot_vec_sq_len(const MotVec3 *v) {
  *   inline taking `u8 **` that returns the advanced cursor (`quat = SKIP(p, 4); quat2 = SKIP(p, 0x10);`) closes the
  *   top of the loop (6 lines left, the same as the plain `quat = p += 4`); a take-and-return-old reader, a call
  *   argument `from_quat(p += 4)`, a cursor kept in a struct (90 lines) and an integer cursor (50 lines) do not. The
- *   three-instruction tail does not change under any reader, macro, cast, `-~length` or type form. */
+ *   three-instruction tail does not change under any reader, macro, cast, `-~length` or type form.
+ * - Compiler-log evidence (tools/capture/irolog.py; its GC 2.6 build gives this function's GC/1.3.2 bytes): the
+ *   forward is IRO_ExpressionPropagation (`Found expression propagation`), and the code generator's combine
+ *   (Operands.c) keeps `x + 1` as register plus offset, so the 1 is added last. The pass skips a definition
+ *   whose value is used, a local that is not a register candidate, a second use, or a use in another basic block;
+ *   each of those changes other code here. `-opt nopropagation` for the whole file changes fn_1_4270C,
+ *   fn_1_42AD0, fn_1_42E74 and fn_1_442D8. */
 #pragma opt_propagation off
 static inline void fn_1_4247C_set(MotVec3 *v) {
     v->x = 1.0f;

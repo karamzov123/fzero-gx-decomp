@@ -6024,7 +6024,11 @@ void fn_1_13E080(s32 x, s32 y, u32 image, s32 height) {
  * the first call, an array of the two pointers, init through a pointer, and block boundaries (`if (1)`, `switch (0)`,
  * a jump label) between assignment and use; `-opt nopropagation` for the whole file changes 28 other functions.
  * The one-member structs and the two named constants are not needed for the code: `char name[] = "..."` with the
- * same pointers and pragma gives the same instructions. They stay because the constants would lose their names. */
+ * same pointers and pragma gives the same instructions. They stay because the constants would lose their names.
+ * Compiler log (tools/capture/irolog.py, GC 2.5 build identical to the shipped one, 2026-12-16): the forward is
+ * IRO_ExpressionPropagation (`Found expression propagation at 162 from 16` and `228 from 20`). Copy propagation
+ * treats only integer and float literals as constants; this pass forwards any expression within one basic block,
+ * so only a branch between definition and use keeps the pointer, and retail has none there. */
 #pragma opt_propagation off
 static const fn_1_13EA9C_Str17 lbl_1_rodata_8E38 = {"\202\262\202\335\202\250\202\251\202\275\202\334\202\253\201\232"};
 

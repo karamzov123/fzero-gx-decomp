@@ -4040,14 +4040,14 @@
         "8006AA20"
       ],
       "functions": [
-        "fn_8006A3DC",
-        "fn_8006A480",
-        "fn_8006A554",
-        "fn_8006A768",
-        "fn_8006A8CC",
-        "fn_8006A998",
-        "fn_8006A9AC",
-        "fn_8006A9B4"
+        "ARCInitHandle",
+        "ARCOpen",
+        "ARCConvertPathToEntrynum",
+        "ARCEntryToPath",
+        "ARCGetCurrentDir",
+        "ARCGetStartAddrInMem",
+        "ARCGetLength",
+        "ARCChangeDir"
       ],
       "how": {
         "string": 1,

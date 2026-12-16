@@ -220,7 +220,13 @@ static inline void WriteBPReg(u32 value) {
  * exempts reg and gives 0 rows in all three regions without the pragma. Any asm statement that emits an instruction
  * also stops the splitting of the whole function, but moves the allocation (47 rows); an empty `asm { }` has no
  * effect. An asm FIFO store or asm rlwimi inserts give 42-47 rows. No asm that retail could have contained leaves no
- * instruction, so the pragma stays. */
+ * instruction, so the pragma stays.
+ * From the CC0 MWCC source (IROUseDef.c, IRO_SplitLifetimes): a variable is never split if is_volatile_object()
+ * holds for it, or it is not a register candidate, a bit-field replacement, defined or used by asm, or (C++ only)
+ * live at a call with exception actions. Compound assignments (`reg &= ~m; reg |= v << s;`) tie each definition
+ * to the previous one and keep one range, but the inserts become `or` instead of rlwimi (4 bytes shorter).
+ * `-opt nolifetimes` for every file of av/ changes 13 functions in 6 files, so it is not the library's build flag
+ * (measured 2026-12-16). */
 #pragma opt_lifetimes off
 void fn_80072014(GXStateColor color) {
     u32 reg;

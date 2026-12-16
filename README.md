@@ -34,17 +34,17 @@ The full scope, requirements and measured baseline are in
 
 ## Current State
 
-Measured on **2026-12-14** at `79ad1999e` (USA `GFZE01`; counts from
+Measured on **2026-12-16** at `28feec71a` (USA `GFZE01`; counts from
 [`tools/scope_metrics.py`](tools/scope_metrics.py)):
 
 | Measure | Value |
 |---|---|
 | Executables | **16 / 16** rebuild byte for byte (`16 files OK`); PAL `GFZP01` and NTSC-J `GFZJ01` also build byte for byte |
 | Functions (objdiff) | 7,351 / 7,351 match; 100% of code bytes, 99.87% of data bytes |
-| Translation units | DOL: 274 mapped TUs, 273 build as one unit. RELs: 212 TU files, all build as one unit |
+| Translation units | DOL: 274 mapped TUs, all build as one unit. RELs: 212 TU files, all build as one unit |
 | Data ownership | 7 data ranges still unowned by a TU |
 | Assembly | 3 standalone assembly units; the CodeWarrior `asm` functions are reviewed in `config/original_assembly.json` |
-| Compiler-diff devices | **101** marked, including **20** optimizer-pragma setters |
+| Compiler-diff devices | **84** marked, including **17** optimizer-pragma setters |
 | Platform boundary (REL source) | 3 hardware-address literals, 0 intrinsic calls, 0 address-to-integer casts, 1 pointer view |
 | Naming | 5,001 functions still named `fn_` |
 | Lint | 0 findings |
@@ -59,18 +59,17 @@ natural C, assembly appears only where the original was assembly, and no compile
 remain ([ASM_POLICY.md](docs/ASM_POLICY.md), [RECOMPILATION_SCOPE.md](docs/RECOMPILATION_SCOPE.md)).
 Remaining work:
 
-1. **Remove the 101 compiler-diff devices** (marked `WARNING: compiler-diff device, not original
+1. **Remove the 84 compiler-diff devices** (marked `WARNING: compiler-diff device, not original
    code`). Each needs natural C that still matches, or evidence that the original had it. The
-   hardest are the 20 optimizer pragmas (`opt_propagation`, `opt_dead_assignments`,
+   hardest are the 17 optimizer pragmas (`opt_propagation`, `opt_dead_assignments`,
    `opt_common_subs`, `pool_data`, `inline_max_size`, ...): without them the code differs only in
    register allocation, scheduling or inlining, and each device's comment records what has been
-   tried.
-2. **Finish TU collapse**: the last multi-unit DOL TU.
-3. **Finish data ownership**: move the 7 remaining data ranges into their owning TUs.
-4. **Platform boundary and portable C**: route the remaining hardware literals through SDK
+   tried. [docs/IROLOG.md](docs/IROLOG.md) prints the optimizer's own decisions for a function.
+2. **Finish data ownership**: move the 7 remaining data ranges into their owning TUs.
+3. **Platform boundary and portable C**: route the remaining hardware literals through SDK
    interfaces and replace the last pointer view with a typed field.
-5. **Assembly**: keep assembly only where the original was assembly (evidence per function).
-6. **Naming**: replace the 5,001 `fn_` names with names from retail strings, asserts and the F-Zero
+4. **Assembly**: keep assembly only where the original was assembly (evidence per function).
+5. **Naming**: replace the 5,001 `fn_` names with names from retail strings, asserts and the F-Zero
    AX reference build.
 
 Pull requests are welcome; every change must keep the 16-target hash check, lint and the three

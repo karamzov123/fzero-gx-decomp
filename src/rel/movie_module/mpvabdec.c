@@ -196,6 +196,10 @@ static inline u32 mpvabdec_AlignEscapeLookahead(u32 lookahead)
  * 2026-12-15 (GC/1.3.2): it must stay on to the end of the file (Dc11 needs it as well; a reset before Dc11 gives
  * 7870 lines again). No -inline flag does it (all, on, deferred, noauto, level=8: identical to no pragma). The CC0 MK
  * Deception decomp (mpvabdec.c) uses the two limit pragmas, which is not evidence for either in the original.
+ * Measured 2026-12-16: the undocumented driver option `-inline always` sets the same flag (OptsFrontEndC.opt of the
+ * CC0 MWCC source) and reproduces this file without the pragma; added to the 33 other files with this file's
+ * flags it changes nothing, because none of them has an inline function over the limits. That moves the same
+ * steering into the build without evidence that CRI used it, so the pragma stays where it can be seen.
  * Measured 2026-12-14: writing the helpers out inside MPVABDEC_NintraBlock with the file's own macros
  * (MPV_PEEK_BITS, MPV_CONSUME_BITS, jumps for the early returns) and no pragma gives retail's prologue and frame
  * but other registers (about 7800 differing lines); merging only DecodeNonIntraAC into the caller, with the
