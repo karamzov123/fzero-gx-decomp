@@ -578,7 +578,14 @@ int SFTIM_IsGetFrmTime(SfdHandle *handle, const SfdFrameTime *frame_time) {
  * confirmed with GC/1.3.2). This function passes all three. Measured, no effect: an implicit or unprototyped
  * declaration at the caller, a K&R definition, the call in a `?:` arm or through a result variable, `-inline
  * level=1..8`, `all`, `smart`. So the original had a pragma here too, or a callee over those limits in a way that
- * left no code; nothing shows which. */
+ * left no code; nothing shows which.
+ * Also measured 2026-12-15: putting the callee above its caller, `int ready = 0;` in it (18 and 8 lines) change
+ * nothing useful. A file boundary between this function and SFTIM_IsGetFrmTime is ruled out by .rodata order: the
+ * frame-rate table at E10 (read by SFD_GetFps, after the boundary) lies before the float pool at E80 (read by
+ * sftim_IsGetFrmTime, before it), and one object's pool follows its tables. The CC0 MK Deception sfd_tim.c has no
+ * pragma here, but its structure differs (a static inline helper with three parameters shared by this entry and by
+ * a full second copy in the record entry), so it does not show what this build did. CRI's own ADX source there
+ * (lsc.c) does carry `#pragma auto_inline off`, so CRI code did use inline pragmas. */
 #pragma dont_inline on
 int SFTIM_IsGetFrmTimeTunit(SfdHandle *handle, int value, int scale) {
     int ready;
@@ -618,7 +625,12 @@ static inline SfdTimeSourceFn sftim_ReadTimeFn(SfdTimeSourceFn *sources, int ind
  * whole work area, read through an inline getter, `register`, -O4,p, `-opt nocse`, GC/1.3.2r and GC/2.0.
  * Measured with tools/capture/capture_native.py (GC/1.3.2): CSE creates two named temps < v46 (@376 for
  * current_time_value, @377 for clock_scale), dropping &lbl_12_bss_7C64 from p1deg=29 (Pass 2, r31) to
- * p1deg=27 (< K=29, Pass 1, r27). */
+ * p1deg=27 (< K=29, Pass 1, r27).
+ * Measured 2026-12-15, one change at a time on the hand-expanded form: the callback as a plain local
+ * `SfdTimeSourceFn callback;` instead of the one-field carrier is 158 lines (with and without the pragma); carrier
+ * without the pragma 90; an explicit local for current_time_value 90; the three locals of sftim_CallTimeFn in any
+ * of the six orders, with the plain call, 90; the library assignment after the time read, a `timer` local, or a local
+ * for `library->source`, 90 to 176. Only pragma, carrier and hand expansion together give 0. */
 #pragma opt_common_subs off
 void sftim_IsGetFrmTime(SfdHandle *handle, int value, int scale, int *ready, int adjustment) {
     SfdTimerLibraryWork *library;
