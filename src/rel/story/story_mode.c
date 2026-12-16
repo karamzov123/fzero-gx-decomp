@@ -1,5 +1,5 @@
 #include "types.h"
-#include "dolphin/os/OSAlloc.h"
+#include "rel/main_rel/heap.h"
 #include "version.h"
 #include "font.h"
 #include "game/pad.h"
@@ -250,8 +250,6 @@ extern void fn_1_12F28C(u32, u8 *, s32, const char *);
 extern void fn_1_12F30C(u32, u8 *);
 extern u32 fn_1_12F10C(u32);
 extern char *fn_1_12D254(s16, u32);
-extern u32 fn_1_45D0(u32, s32, const char *, s32);
-extern void fn_1_46B4(u32, u32, const char *, s32);
 extern void fn_1_3CF0(u32, s32);
 extern void fn_1_3CC4(void);
 extern void fn_1_3C78(void);
@@ -4581,8 +4579,8 @@ void _prolog(void) {
     lbl_7_bss_14 = &lbl_7_rodata_0[lbl_7_bss_10->chapter];
     lbl_7_bss_10->unk_4 = 6;
     fn_1_A8F78();
-    lbl_7_bss_18 = fn_1_45D0(__OSCurrHeap, 0x5CC, "story_mode.c", VERSION_SELECT(333, 333, 313));
-    lbl_7_bss_1C = fn_1_45D0(__OSCurrHeap, 0x5CC, "story_mode.c", VERSION_SELECT(334, 334, 314));
+    lbl_7_bss_18 = (u32)fn_1_45D0(__OSCurrHeap, 0x5CC, "story_mode.c", VERSION_SELECT(333, 333, 313));
+    lbl_7_bss_1C = (u32)fn_1_45D0(__OSCurrHeap, 0x5CC, "story_mode.c", VERSION_SELECT(334, 334, 314));
     fn_1_3CF0(lbl_7_bss_18, 4);
     fn_1_3CF0(lbl_7_bss_1C, 4);
     lbl_7_bss_20 = 1;
@@ -4607,7 +4605,7 @@ void _prolog(void) {
         lbl_1_data_414 = lbl_1_bss_7F0C0.unk_64;
         lbl_1_bss_96A = 0x86;
     }
-    lbl_7_bss_0 = fn_1_45D0(__OSCurrHeap, fn_1_7BA08(0x20, 0x20, 0x40), "story_mode.c", VERSION_SELECT(390, 390, 370));
+    lbl_7_bss_0 = (u32)fn_1_45D0(__OSCurrHeap, fn_1_7BA08(0x20, 0x20, 0x40), "story_mode.c", VERSION_SELECT(390, 390, 370));
     fn_1_7BA48();
     fn_1_3F8C("LightMain", LightMain, (void *)lbl_7_bss_0, 2);
     lbl_1_bss_7167C = fn_7_244;
@@ -4650,7 +4648,7 @@ void fn_7_25C(void) {
 void _epilog(void) {
     fn_1_3C78();
     fn_1_A8F78();
-    fn_1_46B4(__OSCurrHeap, lbl_7_bss_0, "story_mode.c", VERSION_SELECT(478, 478, 458));
+    fn_1_46B4(__OSCurrHeap, (void *)lbl_7_bss_0, "story_mode.c", VERSION_SELECT(478, 478, 458));
     fn_1_435C(lbl_7_bss_18);
     fn_1_41A8();
     fn_1_435C(lbl_7_bss_1C);
@@ -4754,11 +4752,11 @@ void fn_7_520(void) {
 
 #if VERSION == VERSION_PAL
             if (size > 0x1E000) {
-                lbl_7_data_12E74 = fn_1_45D0(__OSCurrHeap, size, "story_mode.c", 608);
+                lbl_7_data_12E74 = (u32)fn_1_45D0(__OSCurrHeap, size, "story_mode.c", 608);
                 fn_1_46BA0(lbl_7_data_12E74, size);
             }
 #else
-            lbl_7_data_12E74 = fn_1_45D0(__OSCurrHeap, size, "story_mode.c", VERSION_SELECT(607, 607, 587));
+            lbl_7_data_12E74 = (u32)fn_1_45D0(__OSCurrHeap, size, "story_mode.c", VERSION_SELECT(607, 607, 587));
             fn_1_46BA0(lbl_7_data_12E74, size);
 #endif
         }
@@ -6268,7 +6266,7 @@ void fn_7_4094(u32 *handle) {
     u32 heap = fn_1_4404();
 
     if (*handle != -1) {
-        fn_1_46B4(__OSCurrHeap, *handle, "story_mode.c", VERSION_SELECT(2443, 2483, 2411));
+        fn_1_46B4(__OSCurrHeap, (void *)(*handle), "story_mode.c", VERSION_SELECT(2443, 2483, 2411));
         *handle = -1;
     }
     OSSetCurrentHeap(heap);

@@ -1,4 +1,5 @@
 #include "dol/av_model_archive.h"
+#include "rel/main_rel/heap.h"
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "types.h"
@@ -60,7 +61,6 @@ typedef Vec3 fn_1_102750_Vec;
 typedef struct { u8 pad_0[0x10]; fn_1_102750_Vec unk_10; } fn_1_102750_Camera;
 typedef Vec3 fn_1_102C08_Vec;
 
-extern u32 __OSCurrHeap;
 extern void fn_80008BA8(u32, u32, u32);
 extern Obj_1_bss_D58_Cloth lbl_1_bss_D58;
 extern Obj_1_bss_38454_Cloth *lbl_1_bss_38454;
@@ -70,9 +70,6 @@ extern u32 lbl_801A66A0;
 extern int sprintf(char *, const char *, ...);
 extern u32 fn_1_435C(u32 value);
 extern void fn_1_3F8C(char *, void *, void *, s32);
-extern u32 fn_1_46B4(u32, u32, void *, u32);
-extern u32 fn_1_45D0(u32, u32, void *, u32);
-extern u32 fn_1_4630();
 extern void fn_1_41A8(void);
 extern void fn_800711A8(void *);
 extern void fn_80071718(void *);
@@ -387,12 +384,7 @@ void fn_1_101AE8(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     u32 v0;
     u32 v1;
     u32 v2;
-    u32 v3;
-    u32 v4;
-    u32 v5;
     u32 v6;
-    u32 v7;
-    u32 t6, t7;
     p_lbl_1_bss_85250 = (struct fn_1_101AE8_lbl_1_bss_85250 *)&(*((struct fn_1_101AE8_lbl_1_bss_85250 *)&lbl_1_bss_85250));
     fn_1_435C(arg0);
     fn_1_41A8();
@@ -409,20 +401,13 @@ void fn_1_101AE8(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     p_lbl_1_bss_85250->unk_10 = 0;
     }
     v2 = p_lbl_1_bss_85250->unk_18;
-    v5 = arg3;
     if (v2 != 0) {
-    v4 = __OSCurrHeap;
-    v5 = 257;
-    t6 = fn_1_46B4(v4, v2, "cloth.c", v5);
-    v4 = t6;
+    fn_1_46B4(__OSCurrHeap, (void *)v2, "cloth.c", 257);
     p_lbl_1_bss_85250->unk_18 = 0;
     }
     v6 = p_lbl_1_bss_85250->unk_20;
-    v7 = v4;
     if (v6 != 0) {
-    v7 = __OSCurrHeap;
-    t7 = fn_1_46B4(v7, v6, "cloth.c", 258);
-    v7 = t7;
+    fn_1_46B4(__OSCurrHeap, (void *)v6, "cloth.c", 258);
     p_lbl_1_bss_85250->unk_20 = 0;
     }
 }
@@ -493,12 +478,12 @@ void fn_1_101BC4(u32 arg0) {
     if (arg0 != 0) {
         v7 = (u32)p_lbl_1_bss_85250->unk_18;
         if (v7 != 0) {
-            fn_1_46B4(__OSCurrHeap, v7, "cloth.c", 281);
+            fn_1_46B4(__OSCurrHeap, (void *)v7, "cloth.c", 281);
             p_lbl_1_bss_85250->unk_18 = 0;
         }
         v8 = (u32)p_lbl_1_bss_85250->unk_20;
         if (v8 != 0) {
-            fn_1_46B4(__OSCurrHeap, v8, "cloth.c", 282);
+            fn_1_46B4(__OSCurrHeap, (void *)v8, "cloth.c", 282);
             p_lbl_1_bss_85250->unk_20 = 0;
         }
         count = fn_80077B64((struct Sig_fn_80077B64_fn_80077B64_Arg0 *)arg0);
@@ -726,11 +711,11 @@ void fn_1_101BC4(u32 arg0) {
 
 void fn_1_10240C(u32 arg0, u32 arg1, s32 arg2) {
     u32 t0;
-    t0 = fn_1_45D0((u32)__OSCurrHeap, arg2, "cloth.c", 561);
+    t0 = (u32)fn_1_45D0(__OSCurrHeap, arg2, "cloth.c", 561);
     fn_80008BA8(t0, arg0, arg2);
     fn_80008BA8(arg0, arg1, arg2);
     fn_80008BA8(arg1, t0, arg2);
-    fn_1_46B4(__OSCurrHeap, t0, "cloth.c", 565);
+    fn_1_46B4(__OSCurrHeap, (void *)t0, "cloth.c", 565);
 }
 
 

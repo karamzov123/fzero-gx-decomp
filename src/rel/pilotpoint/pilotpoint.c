@@ -1,6 +1,7 @@
 #include "rel/main_rel/machine_display.h"
 #include "scene_id.h"
 #include "types.h"
+#include "rel/main_rel/heap.h"
 #include "game/main_rel/parts.h"
 #include "rel/main_rel/part_display.h"
 #include "version.h"
@@ -31,9 +32,6 @@ typedef struct Obj_1_bss_8B3A0 {
     u32 unk_124;
 } Obj_1_bss_8B3A0;
 
-extern struct {
-    u32 unk_0;
-} __OSCurrHeap;
 extern s32 lbl_801A66B4;
 extern u32 lbl_801A66A0;
 
@@ -93,8 +91,6 @@ extern struct Sig_ADXT_Stop_ADXTHandle **lbl_1_bss_6EAD0;
 extern const FontDrawPacket lbl_1_rodata_26F8;
 
 extern u32 fn_1_7BA08(u32, u32, u32);
-extern s32 fn_1_45D0(u32, u32, const char *, s32);
-extern void fn_1_46B4(u32, s32, const char *, int);
 extern void fn_1_7BA48(u32);
 extern void fn_1_3CF0(u32, u32);
 extern u32 fn_1_435C(u32);
@@ -259,7 +255,6 @@ extern s16 fn_1_12CCB0(s16, s16);
 extern u16 fn_1_A5D88(void);
 extern u32 fn_1_41488(void *, const char *);
 extern u8 *fn_1_36AD0(void);
-extern void *fn_1_4630(u32, u32, const char *, int);
 extern void fn_1_12BF7C(void *, s16, u32, u32);
 extern void fn_1_8F198(fn_14_2C80_Elem *, s32, u32, u32);
 extern void RobExec(void *);
@@ -657,13 +652,13 @@ void _prolog(void) {
     lbl_1_bss_71680 = fn_14_268;
     lbl_1_bss_71684[0] = fn_14_2A0;
 
-    lbl_14_bss_14 = fn_1_45D0(__OSCurrHeap.unk_0, fn_1_7BA08(0x20, 0x20, 0x40), "pilotpoint.c", 787);
+    lbl_14_bss_14 = (u32)fn_1_45D0(__OSCurrHeap, fn_1_7BA08(0x20, 0x20, 0x40), "pilotpoint.c", 787);
     fn_1_7BA48(lbl_14_bss_14);
 
-    lbl_14_bss_1C = fn_1_45D0(__OSCurrHeap.unk_0, 0x173C, "pilotpoint.c", 788);
+    lbl_14_bss_1C = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, "pilotpoint.c", 788);
     fn_1_3CF0(lbl_14_bss_1C, 0x80);
 
-    lbl_14_bss_20 = fn_1_45D0(__OSCurrHeap.unk_0, 0x173C, "pilotpoint.c", 789);
+    lbl_14_bss_20 = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, "pilotpoint.c", 789);
     fn_1_3CF0(lbl_14_bss_20, 0x80);
 
     fn_1_435C(lbl_14_bss_20);
@@ -699,7 +694,7 @@ void _epilog(void) {
     fn_1_484CC(2);
     fn_1_412A0(1);
     fn_1_A0AA4();
-    fn_1_46B4(__OSCurrHeap.unk_0, lbl_14_bss_14, "pilotpoint.c", 860);
+    fn_1_46B4(__OSCurrHeap, (void *)lbl_14_bss_14, "pilotpoint.c", 860);
     lbl_14_bss_14 = 0;
 }
 /* fzgx:end _epilog */
@@ -1727,11 +1722,11 @@ void fn_14_2C80(void) {
     fn_14_2C80_Elem *elem;
 
     mask = lbl_14_data_2F30;
-    lbl_14_bss_8340 = fn_1_4630(__OSCurrHeap.unk_0, lbl_14_bss_164 * 0xA20, "pilotpoint.c", 0x888);
-    lbl_14_bss_8344 = fn_1_4630(__OSCurrHeap.unk_0, lbl_14_bss_164 * 0xA20, "pilotpoint.c", 0x889);
-    lbl_14_bss_8348 = fn_1_4630(__OSCurrHeap.unk_0, lbl_14_bss_160 * 0x12C, "pilotpoint.c", 0x88A);
-    lbl_14_bss_834C = fn_1_4630(__OSCurrHeap.unk_0, lbl_14_bss_162 * 0x64, "pilotpoint.c", 0x88B);
-    lbl_14_bss_8350 = fn_1_4630(__OSCurrHeap.unk_0, lbl_14_bss_162 * 0xEA0, "pilotpoint.c", 0x88D);
+    lbl_14_bss_8340 = fn_1_4630(__OSCurrHeap, lbl_14_bss_164 * 0xA20, "pilotpoint.c", 0x888);
+    lbl_14_bss_8344 = fn_1_4630(__OSCurrHeap, lbl_14_bss_164 * 0xA20, "pilotpoint.c", 0x889);
+    lbl_14_bss_8348 = fn_1_4630(__OSCurrHeap, lbl_14_bss_160 * 0x12C, "pilotpoint.c", 0x88A);
+    lbl_14_bss_834C = fn_1_4630(__OSCurrHeap, lbl_14_bss_162 * 0x64, "pilotpoint.c", 0x88B);
+    lbl_14_bss_8350 = fn_1_4630(__OSCurrHeap, lbl_14_bss_162 * 0xEA0, "pilotpoint.c", 0x88D);
 
     word = lbl_14_data_2F38;
     for (j = 0; j < 3; j++) {
@@ -3513,11 +3508,11 @@ void fn_14_80B4(void) {
     fn_1_12C000(lbl_14_bss_834C, lbl_14_bss_162);
     fn_1_12C000(lbl_14_bss_91F4, 1);
     fn_1_12C000(lbl_14_bss_9258, 1);
-    fn_1_46B4(__OSCurrHeap.unk_0, (s32)lbl_14_bss_8350, "pilotpoint.c", 0x90C);
-    fn_1_46B4(__OSCurrHeap.unk_0, (s32)lbl_14_bss_834C, "pilotpoint.c", 0x90E);
-    fn_1_46B4(__OSCurrHeap.unk_0, (s32)lbl_14_bss_8348, "pilotpoint.c", 0x90F);
-    fn_1_46B4(__OSCurrHeap.unk_0, (s32)lbl_14_bss_8340, "pilotpoint.c", 0x910);
-    fn_1_46B4(__OSCurrHeap.unk_0, (s32)lbl_14_bss_8344, "pilotpoint.c", 0x911);
+    fn_1_46B4(__OSCurrHeap, lbl_14_bss_8350, "pilotpoint.c", 0x90C);
+    fn_1_46B4(__OSCurrHeap, lbl_14_bss_834C, "pilotpoint.c", 0x90E);
+    fn_1_46B4(__OSCurrHeap, lbl_14_bss_8348, "pilotpoint.c", 0x90F);
+    fn_1_46B4(__OSCurrHeap, lbl_14_bss_8340, "pilotpoint.c", 0x910);
+    fn_1_46B4(__OSCurrHeap, lbl_14_bss_8344, "pilotpoint.c", 0x911);
     fn_14_2AFC();
 }
 /* fzgx:end fn_14_80B4 */

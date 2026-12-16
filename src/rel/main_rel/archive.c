@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/heap.h"
 #include "rel/main_rel/archive_load.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -11,16 +12,12 @@ extern s32 fn_1_45730(const char *path, void *info);
 extern u32 fn_1_12A4B0(void *arg0, s32 arg1, s32 arg2);
 extern size_t strlen(const char *str);
 extern s32 strncmp(const char *s1, const char *s2, size_t n);
-extern void *__OSCurrHeap;
 extern s32 fn_1_458A0(void *arg0, void *arg1, u32 arg2, u32 arg3);
-extern void *fn_1_45D0(u32 arg0, u32 arg1, void *arg2, u32 arg3);
-extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
 extern s32 fn_1_45850(void *arg0);
 extern s32 fn_1_45B2C(void *arg0);
 extern u32 fn_1_12FD4();
 extern void DCFlushRange(void *arg0, u32 arg1);
 extern void fn_80008BA8(void *dst, void *src, u32 size);
-extern u32 fn_1_4630();
 extern void *fn_1_D38A4(void *data, void *base);
 extern void *fn_1_D3884(void *name);
 extern u32 fn_1_12A350(char *name, u32 arg1);
@@ -155,14 +152,14 @@ u32 fn_1_12A4B0(void *arg0, s32 arg1, s32 arg2) {
         size = PPC_LWBRX(hp, 4);
         aligned = (size + 0x1F) & ~0x1F;
         if (arg2 != 0) {
-            tmp = fn_1_45D0((uintptr_t)__OSCurrHeap, aligned, lbl_1_data_40608, 0xC1);
-            tmp2 = fn_1_45D0((uintptr_t)__OSCurrHeap, aligned, lbl_1_data_40608, 0xC2);
+            tmp = fn_1_45D0(__OSCurrHeap, aligned, lbl_1_data_40608, 0xC1);
+            tmp2 = fn_1_45D0(__OSCurrHeap, aligned, lbl_1_data_40608, 0xC2);
             e = lbl_1_bss_897AC.entries;
             e += lbl_1_bss_897A0;
             e->data = tmp2;
-            fn_1_46B4((uintptr_t)__OSCurrHeap, (uintptr_t)tmp, lbl_1_data_40608, 0xC3);
+            fn_1_46B4(__OSCurrHeap, tmp, lbl_1_data_40608, 0xC3);
         } else {
-            tmp = fn_1_45D0((uintptr_t)__OSCurrHeap, aligned, lbl_1_data_40608, 0xC5);
+            tmp = fn_1_45D0(__OSCurrHeap, aligned, lbl_1_data_40608, 0xC5);
             e = lbl_1_bss_897AC.entries;
             e += lbl_1_bss_897A0;
             e->data = tmp;
@@ -177,7 +174,7 @@ u32 fn_1_12A4B0(void *arg0, s32 arg1, s32 arg2) {
         u32 aligned;
 
         aligned = ((u32)fn_1_45B2C(arg0) + 0x1F) & ~0x1F;
-        tmp = fn_1_45D0((uintptr_t)__OSCurrHeap, (aligned + 0x1F) & ~0x1F, lbl_1_data_40608, 0xF2);
+        tmp = fn_1_45D0(__OSCurrHeap, (aligned + 0x1F) & ~0x1F, lbl_1_data_40608, 0xF2);
         e = lbl_1_bss_897AC.entries;
         e += lbl_1_bss_897A0;
         e->data = tmp;
@@ -204,7 +201,7 @@ s32 fn_1_12A6D8(void *arg0) {
 /* fzgx:begin fn_1_12A734 */
 void fn_1_12A734(s32 idx) {
     if (lbl_1_bss_897AC.entries[idx].active == 1) {
-        fn_1_46B4((uintptr_t)__OSCurrHeap, (uintptr_t)lbl_1_bss_897AC.entries[idx].data, lbl_1_data_40608, 0x145);
+        fn_1_46B4(__OSCurrHeap, lbl_1_bss_897AC.entries[idx].data, lbl_1_data_40608, 0x145);
         lbl_1_bss_897AC.entries[idx].active = 0;
     } else {
         OSPanic(lbl_1_data_40608, 0x149, lbl_1_data_40720);
@@ -265,7 +262,7 @@ s32 fn_1_12A8A4(u32 arg0, void *arg1) {
         if (fn_1_45730((void *)arg0, info) != 0) {
             s32 aligned;
             aligned = (fn_1_45B2C(info) + 0x1F) & ~0x1F;
-            *(void **)arg1 = (void *)fn_1_45D0((*(u32 *)&__OSCurrHeap), aligned,
+            *(void **)arg1 = fn_1_45D0(__OSCurrHeap, aligned,
                                        lbl_1_data_40608, 0x188);
             fn_1_458A0(info, *(void **)arg1, aligned, 0);
             fn_1_45850(info);
@@ -302,7 +299,7 @@ s32 fn_1_12A9BC(void *arg0, void *arg1) {
 {
     s32 aligned;
             aligned = (fn_1_45B2C(info) + 0x1F) & ~0x1F;
-            *(void **)arg1 = (void *)fn_1_45D0((*(u32 *)&__OSCurrHeap), aligned,
+            *(void **)arg1 = fn_1_45D0(__OSCurrHeap, aligned,
                                        lbl_1_data_40608, 0x1AC);
             fn_1_458A0(info, *(void **)arg1, aligned, 0);
 }
@@ -347,7 +344,7 @@ void fn_1_12AB38(void *arg0) {
 // Register the archive table only on its first use.
 void fn_1_12ABB4(void *archive) {
     if (lbl_1_bss_897A4 == 0) {
-        fn_1_46B4((u32)__OSCurrHeap, (u32)archive, lbl_1_data_40608, 0x1e0);
+        fn_1_46B4(__OSCurrHeap, archive, lbl_1_data_40608, 0x1e0);
     }
 }
 /* fzgx:end fn_1_12ABB4 */
@@ -380,7 +377,7 @@ void *fn_1_12AC28(void *arg0, void **arg1, void **arg2) {
                 }
                 *arg2 = (void *)ARCGetLength(&info2);
                 if (*arg2 != 0) {
-                    *arg1 = (void *)fn_1_4630(__OSCurrHeap, *arg2,
+                    *arg1 = fn_1_4630(__OSCurrHeap, (u32)*arg2,
                         lbl_1_data_40608, 0x1fc);
                     fn_80008BA8(*arg1, lookup, (u32)*arg2);
                     archive = *arg1;
@@ -428,7 +425,7 @@ void *fn_1_12ADC8(const char *path, void *texture, u32 *copy, u32 *size) {
                 }
                 *size = (u32)ARCGetLength(&loc_8);
                 if (*size != 0) {
-                    *copy = fn_1_4630(__OSCurrHeap, *size, lbl_1_data_40608, 0x22A);
+                    *copy = (u32)fn_1_4630(__OSCurrHeap, *size, lbl_1_data_40608, 0x22A);
                     fn_80008BA8((void *)*copy, v0, *size);
                     v26 = (void *)*copy;
                 }

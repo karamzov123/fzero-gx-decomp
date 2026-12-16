@@ -1,6 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "ppc_intrinsics.h"
-#include "dolphin/os/OSAlloc.h"
+#include "rel/main_rel/heap.h"
 #include "version.h"
 #include "types.h"
 #include "game/vec3.h"
@@ -329,10 +329,8 @@ extern void fn_1_76DBC(void);
 extern u16 fn_1_A5D9C(void);
 extern u32 GXGetTexBufferSize(u16, u16, u32, Sig_GXGetTexBufferSize_GXBool, u8);
 extern int OSSetCurrentHeap(int heap);
-extern s32 fn_1_45D0();
 extern void GXInitTexObj(Sig_GXInitTexObjLOD_GXTexObj *obj, void *image, u16 width, u16 height, Sig_GXInitTexObj__GXTexFmt format, Sig_GXInitTexObj__GXTexWrapMode wrap_s, Sig_GXInitTexObj__GXTexWrapMode wrap_t, u8 mipmap);
 extern void GXInitTexObjLOD(Sig_GXInitTexObjLOD_GXTexObj *obj, Sig_GXInitTexObjLOD_GXTexFilter min_filt, Sig_GXInitTexObjLOD_GXTexFilter mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, Sig_GXInitTexObjLOD_GXBool bias_clamp, Sig_GXInitTexObjLOD_GXBool do_edge_lod, Sig_GXInitTexObjLOD_GXAnisotropy max_aniso);
-extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
 extern u32 lbl_801A63C0;
 extern void GXSetViewport(f32 left, f32 top, f32 width, f32 height, f32 near_z, f32 far_z);
 extern void GXGetViewportv(f32* out);
@@ -397,13 +395,13 @@ void screen_effect_create_heap(u32 size) {
         OSPanic((const char *)lbl_1_data_1DAC0, __LINE__, lbl_1_data_1DAD0);
     }
     lbl_1_bss_6C8E0 = size;
-    lbl_1_bss_6C8DC = fn_1_45D0(__OSCurrHeap, size, (const char *)lbl_1_data_1DAC0, __LINE__);
+    lbl_1_bss_6C8DC = (u32)fn_1_45D0(__OSCurrHeap, size, (const char *)lbl_1_data_1DAC0, __LINE__);
     lbl_1_bss_6C8E4 = fn_80008F88((void *)lbl_1_bss_6C8DC, (void *)(lbl_1_bss_6C8DC + lbl_1_bss_6C8E0));
 }
 
 void fn_1_72648(void) {
     if (lbl_1_bss_6C8DC != 0) {
-        fn_1_46B4(__OSCurrHeap, lbl_1_bss_6C8DC, (const char *)lbl_1_data_1DAC0, 0xf9);
+        fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_6C8DC, (const char *)lbl_1_data_1DAC0, 0xf9);
         lbl_1_bss_6C8DC = 0;
     }
 }
@@ -1780,7 +1778,7 @@ void fn_1_769FC(u32 *arg0, u8 index)
     lbl_1_bss_6C8E8 = OSSetCurrentHeap(lbl_1_bss_6C8E4);
 
     arg0[index + 0x28] =
-        fn_1_45D0(__OSCurrHeap, arg0[index + 0x2D], lbl_1_data_1DAC0, SCREEN_EFFECT_LINE(2329));
+        (u32)fn_1_45D0(__OSCurrHeap, arg0[index + 0x2D], (const char *)lbl_1_data_1DAC0, SCREEN_EFFECT_LINE(2329));
 
     arg0[index + 0x32] = 0;
 
@@ -1855,7 +1853,7 @@ void fn_1_76C60(FnScreenEffect *arg) {
     i = 0;
     while (i < ((u8 *)&lbl_1_data_1D9B8)[arg->unk_dc * 6 + 5]) {
         if (arg->unk_c8[i] == 0) {
-            fn_1_46B4(__OSCurrHeap, arg->unk_a0[i], (const char *)lbl_1_data_1DAC0, SCREEN_EFFECT_LINE(2465));
+            fn_1_46B4(__OSCurrHeap, (void *)arg->unk_a0[i], (const char *)lbl_1_data_1DAC0, SCREEN_EFFECT_LINE(2465));
             arg->unk_a0[i] = 0;
         }
         i++;

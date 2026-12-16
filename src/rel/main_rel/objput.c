@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/heap.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
 
@@ -78,7 +79,6 @@ typedef struct {
 } ObjPutLights;
 
 extern ObjPutWork *lbl_801A66CC;
-extern void *__OSCurrHeap;
 extern void fn_800777D4(void);
 extern void fn_80072808(void);
 extern u32 fn_80070DE0(u32);
@@ -118,8 +118,6 @@ extern void fn_1_45730(void);
 extern void fn_1_45B2C(void);
 extern void fn_1_458A0(void);
 extern void fn_1_45850(void);
-extern void fn_1_45D0(void *heap, void *ptr, char *file, int line);
-extern void fn_1_46B4(void *heap, void *ptr, char *file, int line);
 
 void fn_1_55210(ObjPutObject *obj);
 void fn_1_556B8(ObjPutObject *obj);
@@ -135,11 +133,11 @@ void fn_1_56554(void);
 u8 *fn_1_565E8(void);
 void fn_1_565F4(void);
 void fn_1_565F8(void);
-void fn_1_56664(void *ptr);
+void *fn_1_56664(u32 size);
 void fn_1_566A0(void *ptr);
 void fn_1_566EC(int enable, u8 alpha);
 
-void *lbl_1_bss_6C798;
+OSHeapHandle lbl_1_bss_6C798;
 u32 lbl_1_bss_6C79C;
 f32 lbl_1_bss_6C7A0;
 ObjPutState lbl_1_bss_6C7A4;
@@ -726,8 +724,8 @@ void fn_1_565F8(void) {
 }
 
 /* Allocation callback: allocates from the module heap. */
-void fn_1_56664(void *ptr) {
-    fn_1_45D0(__OSCurrHeap, ptr, "objput.c", 1273);
+void *fn_1_56664(u32 size) {
+    return fn_1_45D0(__OSCurrHeap, size, "objput.c", 1273);
 }
 
 /* Free callback. */

@@ -1,5 +1,5 @@
 #include "types.h"
-#include "dolphin/os/OSAlloc.h"
+#include "rel/main_rel/heap.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
 #include "msl/math.h"
@@ -224,7 +224,7 @@ typedef struct {
     Fn183D28Alt *alt;
 } Fn183D28Car;
 extern u32 OSGetSoundMode(void);
-extern u32 fn_1_44A4(void);
+extern int fn_1_44A4(void);
 extern u32 ARAlloc(u32 value);
 extern u32 AXInit(void);
 extern void MIXInit(void);
@@ -232,10 +232,9 @@ extern u32 ADXT_Create(u32, u32, u32);
 extern u32 ADXM_SetupThrd(u32);
 extern void ADXGC_SetupDvdFs(u32 *p);
 extern s32 fn_80068BFC();
-extern s32 fn_1_45D0();
 extern void AIInit(u8 *stack);
 extern void fn_1_4438(void);
-extern u32 fn_1_9FE74(void *arg);
+extern u32 fn_1_9FE74(u32 size);
 extern void fn_1_9FEE8(void *arg);
 extern void fn_1_9FF50(void);
 extern void fn_1_9FF54(void);
@@ -254,8 +253,7 @@ extern void fn_8004BBA4();
 extern void fn_80065890();
 extern u32 fn_8006589C(u32);
 extern u32 fn_800658A8(u32);
-extern int OSSetCurrentHeap();
-extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
+extern int OSSetCurrentHeap(int heap);
 extern void fn_80067974(void);
 extern void AXARTServiceSounds(void);
 extern void MIXUpdateSettings(void);
@@ -1580,21 +1578,19 @@ f32 lbl_1_bss_6F524[30];
 u8 lbl_1_bss_6F520[4];
 
 // Initialize the sound resource and register it with the sound system.
-u32 fn_1_9FE74(void *arg) {
+u32 fn_1_9FE74(u32 size) {
     u32 result;
 
-    fn_1_44A4();
-    lbl_1_bss_6EA9C = (u32)OSSetCurrentHeap();
-    result = ((u32)fn_1_45D0(__OSCurrHeap, arg, lbl_1_data_33F1C, SOUND_LINE(0x94, 0x92, 185)));
+    lbl_1_bss_6EA9C = OSSetCurrentHeap(fn_1_44A4());
+    result = ((u32)fn_1_45D0(__OSCurrHeap, size, lbl_1_data_33F1C, SOUND_LINE(0x94, 0x92, 185)));
     OSSetCurrentHeap(lbl_1_bss_6EA9C);
     return result;
 }
 
 // Initialize the sound resource and register it with the sound manager.
 void fn_1_9FEE8(void *arg) {
-    fn_1_44A4();
-    lbl_1_bss_6EA9C = (u32)OSSetCurrentHeap();
-    fn_1_46B4(__OSCurrHeap, (u32)(void *)(arg), (const char *)(void *)(lbl_1_data_33F1C), SOUND_LINE(0x9c, 0x9a, 193));
+    lbl_1_bss_6EA9C = OSSetCurrentHeap(fn_1_44A4());
+    fn_1_46B4(__OSCurrHeap, arg, lbl_1_data_33F1C, SOUND_LINE(0x9c, 0x9a, 193));
     OSSetCurrentHeap(lbl_1_bss_6EA9C);
 }
 
@@ -1664,7 +1660,7 @@ void fn_1_9FFD8(void) {
     lbl_1_bss_6EAC5 = 0;
     lbl_1_bss_6EAC6 = 0;
     fn_1_4438();
-    t11 = fn_1_45D0(__OSCurrHeap, 0x28000, lbl_1_data_33F1C, SOUND_LINE(0xf4, 0xf0, 281));
+    t11 = (u32)fn_1_45D0(__OSCurrHeap, 0x28000, lbl_1_data_33F1C, SOUND_LINE(0xf4, 0xf0, 281));
     lbl_1_bss_6EAC8 = t11;
     t12 = ARAlloc(0x6be000);
     lbl_1_bss_6EACC = t12;
@@ -1679,7 +1675,7 @@ void fn_1_9FFD8(void) {
     t17 = fn_1_44A4();
     fn_80065890(t17);
 #endif
-    t19 = fn_1_45D0(__OSCurrHeap, 0x974a0, lbl_1_data_33F1C, SOUND_LINE(0x10b, 0x107, 305));
+    t19 = (u32)fn_1_45D0(__OSCurrHeap, 0x974a0, lbl_1_data_33F1C, SOUND_LINE(0x10b, 0x107, 305));
     lbl_1_bss_6EAD0.unk_0 = (void *)t19;
     fn_80008BEC((void *)t19, 0, 0x974a0);
     t21 = ADXT_Create(2, ((u32)lbl_1_bss_6EAD0.unk_0 + 16), 0x4a248);
@@ -1750,7 +1746,7 @@ void fn_1_A02F0(void) {
     fn_1_A02F0_wait();
     fn_80065D70(0);
     fn_1_4438();
-    fn_1_46B4(__OSCurrHeap, (u32)(void *)(lbl_1_bss_6EAC8), (const char *)(void *)(lbl_1_data_33F1C), SOUND_LINE(0x1BF, 0x1BD, 485));
+    fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_6EAC8, lbl_1_data_33F1C, SOUND_LINE(0x1BF, 0x1BD, 485));
     fn_1_446C();
     fn_80067DE4();
     ARFree(&lbl_1_bss_6EACC);
@@ -1795,7 +1791,7 @@ void fn_1_A02F0(void) {
     ADXT_Finish();
 #endif
     ADXM_ShutdownThrd();
-    fn_1_46B4(__OSCurrHeap, (u32)(void *)(lbl_1_bss_6EAD0.unk_0), (const char *)(void *)(lbl_1_data_33F1C), SOUND_LINE(0x1DA, 0x1D8, 516));
+    fn_1_46B4(__OSCurrHeap, lbl_1_bss_6EAD0.unk_0, lbl_1_data_33F1C, SOUND_LINE(0x1DA, 0x1D8, 516));
     lbl_1_bss_6EAD0.unk_0 = NULL;
     fn_1_446C();
     AXARTQuit();
@@ -2139,8 +2135,8 @@ static inline void fn_1_A0D7C_load(const char *bin_path, const char *tbl_path, u
         DVDClose((DVDCommandBlock *)&info_bin);
         DVDClose((DVDCommandBlock *)&info_tbl);
         fn_800686C4(buf_tbl, buf_bin, slot);
-        fn_1_46B4(__OSCurrHeap, (u32)buf_bin, lbl_1_data_33F1C, SOUND_LINE(791, 782, 849));
-        fn_1_46B4(__OSCurrHeap, (u32)buf_tbl, lbl_1_data_33F1C, SOUND_LINE(791, 782, 850));
+        fn_1_46B4(__OSCurrHeap, buf_bin, lbl_1_data_33F1C, SOUND_LINE(791, 782, 849));
+        fn_1_46B4(__OSCurrHeap, buf_tbl, lbl_1_data_33F1C, SOUND_LINE(791, 782, 850));
     }
     fn_80067EC0(slot);
 }
@@ -2199,7 +2195,7 @@ void fn_1_A0D7C(void) {
             fn_80006354(&loc_134, (u32)buffer_134, length_134, 0);
             DVDClose((DVDCommandBlock *)&loc_134);
             fn_80066C14(buffer_134, 0);
-            fn_1_46B4(__OSCurrHeap, (u32)buffer_134, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
+            fn_1_46B4(__OSCurrHeap, buffer_134, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
         }
         fn_800658B4(0xA4000000, 0);
         break;
@@ -2211,7 +2207,7 @@ void fn_1_A0D7C(void) {
             fn_80006354(&loc_F8, (u32)buffer_F8, length_F8, 0);
             DVDClose((DVDCommandBlock *)&loc_F8);
             fn_80066C14(buffer_F8, 0);
-            fn_1_46B4(__OSCurrHeap, (u32)buffer_F8, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
+            fn_1_46B4(__OSCurrHeap, buffer_F8, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
         }
         fn_800658B4(0xA4000000, 0);
         break;
@@ -2223,7 +2219,7 @@ void fn_1_A0D7C(void) {
             fn_80006354(&loc_BC, (u32)buffer_BC, length_BC, 0);
             DVDClose((DVDCommandBlock *)&loc_BC);
             fn_80066C14(buffer_BC, 1);
-            fn_1_46B4(__OSCurrHeap, (u32)buffer_BC, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
+            fn_1_46B4(__OSCurrHeap, buffer_BC, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
         }
         break;
     case 1: case 5: case 13:
@@ -2234,7 +2230,7 @@ void fn_1_A0D7C(void) {
             fn_80006354(&loc_80, (u32)buffer_80, length_80, 0);
             DVDClose((DVDCommandBlock *)&loc_80);
             fn_80066C14(buffer_80, 2);
-            fn_1_46B4(__OSCurrHeap, (u32)buffer_80, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
+            fn_1_46B4(__OSCurrHeap, buffer_80, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
         }
         break;
     case 4:
@@ -2246,7 +2242,7 @@ void fn_1_A0D7C(void) {
             fn_80006354(&loc_44, (u32)buffer_44, length_44, 0);
             DVDClose((DVDCommandBlock *)&loc_44);
             fn_80066C14(buffer_44, 3);
-            fn_1_46B4(__OSCurrHeap, (u32)buffer_44, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
+            fn_1_46B4(__OSCurrHeap, buffer_44, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
         }
         break;
     case 14: case 16:
@@ -2257,7 +2253,7 @@ void fn_1_A0D7C(void) {
             fn_80006354(&loc_8, (u32)buffer_8, length_8, 0);
             DVDClose((DVDCommandBlock *)&loc_8);
             fn_80066C14(buffer_8, 3);
-            fn_1_46B4(__OSCurrHeap, (u32)buffer_8, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
+            fn_1_46B4(__OSCurrHeap, buffer_8, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
         }
         break;
     }
@@ -4363,7 +4359,7 @@ void fn_1_A5AA0(const char *arg0, Fn1A5AA0Object *arg1) {
     if (fn_80006B70(arg0, buf) != 0) {
         avail = ((u32)fn_80006DE8(buf) + 0x1f) & ~0x1f;
         flag = avail;
-        arg1->unk0 = (void *)fn_1_45D0(((u8 *)__OSCurrHeap), avail, (const char *)(p + 0x150), 0x48);
+        arg1->unk0 = fn_1_45D0(__OSCurrHeap, avail, (const char *)(p + 0x150), 0x48);
         flag = fn_80006D1C(buf, (u32)arg1->unk0, flag, 0);
         fn_80006CE4(buf);
 
@@ -4375,7 +4371,7 @@ void fn_1_A5AA0(const char *arg0, Fn1A5AA0Object *arg1) {
             if (sz > avail) {
                 flag = ((s32)fn_80009CD4(s, sz, (const char *)(p + 0x150), 0x55));
                 if (flag == 0) {
-                    b = (void *)fn_1_45D0(((u8 *)__OSCurrHeap), ((Fn1A5AA0Section *)arg1->unk0)->unk20, (const char *)(p + 0x150), 0x58);
+                    b = fn_1_45D0(__OSCurrHeap, ((Fn1A5AA0Section *)arg1->unk0)->unk20, (const char *)(p + 0x150), 0x58);
                     arg1->unk4 = b;
                     link = (u32)b;
                 }
