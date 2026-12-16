@@ -559,18 +559,16 @@ int fn_1_45CD8(int index) {
 }
 
 int fn_1_45D78(u32 start, u32 size, u32 *out_end, s32 mode) {
-    u32 limit;
     LoadSlot *slot;
     u32 i;
     u32 total;
     u32 end;
 
-    limit = start + size;
     slot = lbl_1_bss_384D8;
     total = -1;
     for (i = 0; i < 0x400; i++, slot++) {
         if (slot->flags != 0) {
-            if (slot->addr < limit) {
+            if (slot->addr < start + size) {
                 end = slot->addr + slot->size;
                 if (end > start) {
                     if (mode == 0 && (slot->flags & 0x10000000) != 0) {
@@ -808,41 +806,16 @@ s32 fn_1_465D0(const char *path, s32 kind) {
 }
 
 u32 fn_1_466B0(u32 arg0, s32 arg1) {
-    struct { u32 value; } result;
-    s32 start;
-    struct { u32 value; } i;
-    struct { LoadSlot *value; } tab;
-    u32 flags;
+    u32 result;
 
     if (fn_1_467F4() != 0) {
         fn_1_469BC();
     }
-    result.value = -1;
-    for (i.value = 0, tab.value = lbl_1_bss_384D8; i.value < 0x400; i.value++, tab.value++) {
-        flags = tab.value->flags;
-        if (flags != 0) {
-            start = tab.value->addr;
-            if (start < arg0 + 1 && start + tab.value->size > arg0) {
-                if (arg1 == 0 && (flags & 0x10000000)) {
-                    result.value = 0;
-                    break;
-                }
-                flags = 0;
-                tab.value->flags = flags;
-                if (result.value == (u32)-1) {
-                    result.value = flags;
-                }
-                result.value += tab.value->size;
-            }
-        }
+    result = fn_1_45D78(arg0, 1, NULL, arg1);
+    if (result == (u32)-1) {
+        result = 0;
     }
-    {
-        u32 out = result.value;
-        if (result.value == (u32)-1) {
-            out = 0;
-        }
-        return out;
-    }
+    return result;
 }
 
 s32 fn_1_467F4(void) {
