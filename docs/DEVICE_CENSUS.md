@@ -124,3 +124,25 @@ One fixed pass applied it to every block holding a volatile view of the pad word
 Not accepted: `PAD_BIT` in `camera:fn_1_B870` (313 -> 353 words) and `memcard:fn_1_ABB4C`, `fn_1_AD264`, `fn_1_B03CC`, `fn_1_B171C`, `fn_1_B40C0` (68.9-98.4%). In those functions retail does keep some pad words in registers, so the remaining views need a per-statement reading, not the accessor. The `GX` FIFO macro's `volatile` in `bg_cas:fn_1_FAB40` also compiles without it, but it is the SDK's hardware write-gather volatile and stays. Two harness matches only edited the word "volatile" inside a WARNING comment and were discarded. The other 26 cohort removals miss by 2-110 words (`state/repairs/collapsed-device-inverse-pad-20261117.json`, `retained_devices`). A second fixed round (`state/repairs/pad-bit-round2-20261117.json`, 26 replayed bodies) took the remaining blocks: `sel:fn_10_578C` (18 reads, `PAD_BIT` over its own address forms), `sel:fn_10_A90C` (4 views, typed `PAD_BIT`; its `opt_common_subs` pair then proved inert and is removed, the other two pragmas still miss by 10-20 words) and `sel:fn_10_18A50` (4 polls and the `v8`/`v9` captures; its `id` volatile read stays, 2 words) are accepted. `camera:fn_1_ABAC` (18 words) and `archive:fn_1_12B664` (15-16 words) are not: their pad words are held across tests in retail.
 
 All 118 compiled bodies replay from `collapsed-device-inverse-pad-20261117.sources.json.gz` through `fzgx fixup --archive` with identical source hashes, compiler profiles, verdicts and word errors; the engine's zero-word rows are exactly the harness matches. Census effect: marked warnings 75 -> 73, optimizer directives 913 -> 907, carriers 382 -> 379, volatile tokens 14,446 -> 14,390 (14,364 and directives 906 after the second round), known-scaffolding union 941 -> 940. These are partial cleanups; no function is credited as fully natural.
+
+## Carriers that stood for inlined code (2026-12-16)
+
+The IR scalarizes a one-field carrier into a compiler temporary (`@N` in `tools/capture/irolog.py`'s dumps): the IR
+decisions are the same as for a plain local, but the back end numbers and colours a temporary like the local of an
+inlined function, above the function's own locals and induction pointers. So a carrier that only fixes register
+order often marks code the original had in another function. Check same-TU functions for the same loop before
+writing a helper. Removed 10 of 27 carriers:
+
+- load.c `fn_1_466B0` is `fn_1_45D78(addr, 1, NULL, mode)`, auto-inlined (`-inline auto`); its odd `start + 1` was
+  `start + size`. `fn_1_45D78` compares against `start + size` in the loop (a hoisted `limit` local does not inline
+  the same way).
+- replay.c `fn_1_F38C0`: `fn_1_86624` returns `s8` (callers sign-extend; its `lbz` body cannot show the sign). With
+  that prototype the carriers, the `#define` aliases and the `(s8)` casts go; `ReplayInfoEncode`'s count is `s32`.
+- phys.c `fn_1_E3324_count_story_triggers`: declaration order. `fn_1_E5164`: the flag-name loop counter must be
+  claimed before the strength-reduced table pointer, which only an inlined function's counter is.
+- ahx_player.c `fn_80053F38`: the second loop counter is plain when declared first; the sample count needs the
+  decoder query through an inlined accessor (all three decoder queries now use one).
+
+Measured and left: `mfCiSetSctLen` (4 words, also with a typed handle and six quotient spellings), THPDec_draw
+`fn_8003C1A4` (retail's frame is 8 bytes larger than with plain locals under GC/1.2.5n, so an aggregate local is
+missing, not an order), accessory_b `Check` (17), sasnd_core `fn_80065F34` (38).
