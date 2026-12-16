@@ -7877,12 +7877,9 @@ void fn_1_645D4(struct A *arg0) {
     fn_1_8636C(arg0->unk_18, mtx);
 {
     V3 rnd = {0.0f, 0.0f, 0.0f};
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    rnd.x = 0.2 * ((s32)((lbl_801A63C0 >> 16) & 0x7FFF) / 32767.0f);
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    rnd.y = 0.2 * ((s32)((lbl_801A63C0 >> 16) & 0x7FFF) / 32767.0f);
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    rnd.z = 0.2 * ((s32)((lbl_801A63C0 >> 16) & 0x7FFF) / 32767.0f);
+    rnd.x = 0.2 * (rand15() / 32767.0f);
+    rnd.y = 0.2 * (rand15() / 32767.0f);
+    rnd.z = 0.2 * (rand15() / 32767.0f);
     rnd2 = rnd;
 }
     lbl_8006D5A4(&arg0->unk_94, &rnd2, &arg0->unk_94, 0.05f);

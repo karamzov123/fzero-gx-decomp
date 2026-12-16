@@ -5373,13 +5373,11 @@ static inline void fn_1_10E3B4_sphere4(Work_10E3B4 *arg0, u32 count, u32 base, f
 }
 
 static inline f32 fn_1_10E3B4_randf(f32 scale) {
- lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
- return scale * ((s32)((lbl_801A63C0 >> 16) & 0x7FFF) / 32767.0f);
+ return scale * (rand15() / 32767.0f);
 }
 
 static inline f32 fn_1_10E3B4_rand(void) {
- lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
- return (s32)((lbl_801A63C0 >> 16) & 0x7FFF) / 32767.0f;
+ return rand15() / 32767.0f;
 }
 
 
@@ -5761,8 +5759,7 @@ static inline void fn_1_110478_constrain(Node *a, Node *b, Link *l, f32 *len, Ve
 #undef delta
 
 static inline f32 fn_1_110478_randf(f32 scale) {
- lbl_801A63C0=lbl_801A63C0*0x676A4B6B+0x33CB;
- return scale*((s32)((lbl_801A63C0>>16)&0x7FFF)/(32767.0f));
+ return scale*(rand15()/(32767.0f));
 }
 
 static inline void fn_1_110478_loop0(Work_110478 *arg0) {
@@ -6128,8 +6125,7 @@ static inline void fn_1_111980_constrain(Node *a, Node *b, Link *l, f32 *len, Ve
 #undef delta
 
 static inline f32 fn_1_111980_randf(f32 scale) {
- lbl_801A63C0=lbl_801A63C0*0x676A4B6B+0x33CB;
- return scale*((s32)((lbl_801A63C0>>16)&0x7FFF)/(32767.0f));
+ return scale*(rand15()/(32767.0f));
 }
 
 static inline void fn_1_111980_loop0(Work_111980 *arg0) {
@@ -11059,8 +11055,7 @@ void fn_1_1201E4(Rope_10DDE4 *rope) {
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
 static inline f32 fn_1_120804_rand(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (s32)((lbl_801A63C0 >> 16) & 0x7FFF) / 32767.0f;
+    return rand15() / 32767.0f;
 }
 
 #define LINKFIX                                                   \
@@ -11304,8 +11299,7 @@ void fn_1_120804(AccWork *arg0) {
         }
         arg0->timer--;
         if (arg0->timer < 0) {
-            lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-            arg0->timer = (s32)((lbl_801A63C0 >> 16) & 0x7FFF) % 10 + 30;
+            arg0->timer = rand15() % 10 + 30;
         }
         for (i = 0, n = arg0->nodes; i < arg0->count; i++, n++) {
             fn_1_1286F4((void *)&random);
@@ -11881,8 +11875,7 @@ void fn_1_123050(SimRope *r) {
     r->timer--;
     if (r->timer < 0) {
         s32 random;
-        lbl_801A63C0 = lbl_801A63C0 * 0x676a4b6b + 0x33cb;
-        random = (lbl_801A63C0 >> 16) & 0x7fff;
+        random = rand15();
         r->timer = random % 20 + 40;
     }
     n = r->nodes;

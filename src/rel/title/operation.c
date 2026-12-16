@@ -19,6 +19,7 @@
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/gx.h"
+#include "game/rand.h"
 
 typedef struct {
     u8 r, g, b, a;
@@ -720,8 +721,7 @@ void fn_8_6A70(void) {
     u32 v6;
 
     if (lbl_8_bss_2C0 == 1) {
-        lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-        switch (((s32)((lbl_801A63C0 >> 16) & 0x7FFF) >> 8) % 6) {
+        switch ((rand15() >> 8) % 6) {
         case 0:
             v6 = 31;
             break;

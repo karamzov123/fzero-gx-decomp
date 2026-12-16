@@ -1351,8 +1351,7 @@ extern u32 lbl_801A63C0;
 /* one step of the executable's random generator, lbl_801A63C0, scaled to [0, 1]; returned as f64 so the
  * callers' scale and offset are applied in double precision, as retail does */
 static inline f64 randf_D9D8C(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (s32)((lbl_801A63C0 >> 16) & 0x7FFF) / 32767.0f;
+    return rand15() / 32767.0f;
 }
 
 /* random push added to a node's velocity */

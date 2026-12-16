@@ -22,6 +22,7 @@
 #include "rel/main_rel/screen_effect.h"
 #include "mathutil_lc.h"
 #include "version.h"
+#include "game/rand.h"
 // lbl_1_bss_84: .bss size 0x18, 2 refs from burner.c
 #ifndef FZGX_TYPEDEF_Obj_1_bss_84_At0
 #define FZGX_TYPEDEF_Obj_1_bss_84_At0
@@ -1227,12 +1228,6 @@ u32 lbl_1_bss_6EA7C;
 
 extern void fn_1_55A84(void (*callback)(void), void *arg0, void *arg1, void *arg2);
 
-static inline s32 rand(void)
-{
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 static inline void srand(u32 seed)
 {
     lbl_801A63C0 = seed ^ 0xCAE87FB5;
@@ -1278,9 +1273,9 @@ void fn_1_9A1E8(void)
         lbl_1_bss_6EA10[i] = vec_zero();
         lbl_1_bss_6EA40[i] = 0;
     }
-    next = rand();
+    next = rand15();
     srand(seed);
-    lbl_1_data_2A7E0.unk_44 = rand();
+    lbl_1_data_2A7E0.unk_44 = rand15();
     fn_1_9D9E4();
     fn_1_102FD0();
     if (lbl_1_data_2A7E0.unk_0 > 0) {
@@ -1288,7 +1283,7 @@ void fn_1_9A1E8(void)
     } else {
         fn_1_9AD20();
     }
-    lbl_1_data_2A7E0.unk_40 = lbl_801A66A0 + rand();
+    lbl_1_data_2A7E0.unk_40 = lbl_801A66A0 + rand15();
     srand(next);
     course = fn_1_7B054();
     if (lbl_1_data_2A7E0.unk_84 != 0) {

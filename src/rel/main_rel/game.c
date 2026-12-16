@@ -4873,12 +4873,6 @@ static inline void *fn_1_30054_name(u8 id)
     return lbl_1_data_2A8D8[lbl_1_data_2B0D4[id]];
 }
 
-static inline u32 fn_1_30054_rand(void)
-{
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7fff;
-}
-
 /* The work block arrives as a void pointer. With a typed `&lbl_1_bss_8B5F4` argument, MWCC keeps the address in r27
    across the call; retail builds it again. */
 static inline void fn_1_30054_prepare(void *arg)
@@ -4955,7 +4949,7 @@ void fn_1_30054(void)
     fn_1_43F4();
 
     game_heap_report(__OSCurrHeap);
-    lbl_1_bss_25E68 = fn_1_30054_rand();
+    lbl_1_bss_25E68 = rand15();
     lbl_1_bss_25E6C = 0;
     lbl_1_bss_25E70 = 0;
     lbl_1_bss_3C30.unk_0 &= ~0x4000;
@@ -6787,13 +6781,11 @@ void fn_1_3522C(void) {
                     lbl_1_bss_2625C[0] = 6;
                     lbl_1_data_644B = 0;
                 } else {
-                    lbl_801A63C0 = lbl_801A63C0 * 0x676a4b6b + 0x33cb;
-                    random = (lbl_801A63C0 >> 16) & 0x7fff;
+                    random = rand15();
                     lbl_1_bss_2625C[0] = random % lbl_1_bss_3C30.unk_9;
                 }
             } else {
-                lbl_801A63C0 = lbl_801A63C0 * 0x676a4b6b + 0x33cb;
-                random = (lbl_801A63C0 >> 16) & 0x7fff;
+                random = rand15();
                 lbl_1_bss_2625C[0] = random % lbl_1_bss_3C30.unk_9;
             }
             lbl_1_bss_523C[0] = 0x10;

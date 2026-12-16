@@ -21,6 +21,7 @@
 #include "psvec.h"
 #include "fpscr_floorf.h"
 #include "sofdec/sj.h"
+#include "game/rand.h"
 
 
 /* fn_1_7EB8C */
@@ -4894,8 +4895,7 @@ static void rob_open_lip(Fn8F62CCar *car) {
 
 /* Static helper. MWCC inlines it into RobExec. The retail link removed its out-of-line copy (strip_allow.txt). */
 static void rob_set_blink_wait(Fn8F62CCar *car) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    car->unk_4B8 = (s32)(180.0f * ((s32)((lbl_801A63C0 >> 16) & 0x7FFF) / 32767.0f));
+    car->unk_4B8 = (s32)(180.0f * (rand15() / 32767.0f));
 }
 
 static inline void fn_1_8F62C_part(Fn8F62CCar *car, Fn8F62CPart *part, u32 index) {
@@ -5854,11 +5854,9 @@ static inline void fn_1_92554_items(Node92554 *node, Car92554 *car) {
 
             t = (car->unk_4BC[m] % 1000) / 1000.0f;
             if (e == 1) {
-                lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-                car->unk_4BC[m] += (s32)((lbl_801A63C0 >> 16) & 0x7FFF) % 2 + 18;
+                car->unk_4BC[m] += rand15() % 2 + 18;
             } else {
-                lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-                car->unk_4BC[m] += (s32)((lbl_801A63C0 >> 16) & 0x7FFF) % 2 + 30;
+                car->unk_4BC[m] += rand15() % 2 + 30;
             }
             fn_1_5616C(m, 0.0f, t);
         }
@@ -7367,7 +7365,6 @@ u16 fn_1_96BC0(void *arg, void *arg1) {
 /* Unknown retail object: .rodata 4014 (-1.0f) between the 935E4 and fn_1_96C40 constants; no retail function reads it. */
 const f32 lbl_1_rodata_4014 = -1.0f;
 #include "dolphin/GXVert.h"
-#include "game/rand.h"
 
 void fn_1_96C40(void *arg0) {
     GXColor colA = {0x40, 0x40, 0x60, 0x80};

@@ -9,6 +9,7 @@
 #include "mathutil.h"
 #include "rel/main_rel/globals.h"
 #include "psvec.h"
+#include "game/rand.h"
 
 typedef struct {
     f32 x;
@@ -88,8 +89,7 @@ void fn_1_1540B0(BgTowWork *work);
 void fn_1_154164(BgTowWork *work, const BgTowVec *offset, void *rotation, s32 all);
 
 static inline f32 bg_tow_randf(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (f32)(s32)((lbl_801A63C0 >> 16) & 0x7FFF) / 32767.0f;
+    return (f32)rand15() / 32767.0f;
 }
 
 // fn_1_153988: empty in retail (single blr).

@@ -2449,10 +2449,8 @@ void fn_1_6D7BC(Source_6D7BC *src, void *arg1, f32 strength) {
         work.unk_56 = fn_1_584AC();
         work.unk_5a = 16.0f + (4096.0f * (fn_1_584AC() / 32767.0f));
         work.unk_5c = 16.0f + (4096.0f * (fn_1_584AC() / 32767.0f));
-        lbl_801A63C0 = (lbl_801A63C0) * 0x676A4B6B + 0x33CB;
-        work.unk_28 = 3.0f * (0.4f + (0.6f * ((s32)((lbl_801A63C0 >> 16) & 0x7FFF) / 32767.0f)));
-        lbl_801A63C0 = (lbl_801A63C0) * 0x676A4B6B + 0x33CB;
-        work.unk_2c = 6.0f * (0.8f + (0.2f * ((s32)((lbl_801A63C0 >> 16) & 0x7FFF) / 32767.0f)));
+        work.unk_28 = 3.0f * (0.4f + (0.6f * (rand15() / 32767.0f)));
+        work.unk_2c = 6.0f * (0.8f + (0.2f * (rand15() / 32767.0f)));
         lbl_8006DC6C(src->unk_B8);
         mathutil_mtxA_set_translate((Vec3 *)&pos);
         mathutil_mtxA_rotate_y(work.unk_56);
@@ -3332,8 +3330,6 @@ void fn_1_6F8D0(void *arg0, void *arg1) {
         fn_1_6F90C( (struct fn_1_6F90C_EffectCar *)(arg0), arg1);
     }
 }
-#define EFFECT_RAND() \
-    (lbl_801A63C0 = (lbl_801A63C0) * 0x676A4B6B + 0x33CB, (s32)((lbl_801A63C0 >> 16) & 0x7FFF))
 
 
 static inline f32 effect_clamp(f32 v, f32 lo, f32 hi) {
@@ -3365,13 +3361,13 @@ void fn_1_6F90C(struct fn_1_6F90C_EffectCar *self, void *arg1) {
     self->field_b2 = 1;
     if (data->field_475 >= 0) {
         fn_1_6F90C_Vec3f dir = {0.0f, 0.0f, 0.0f};
-        dir.x = EFFECT_RAND() / 32767.0f;
-        dir.y = EFFECT_RAND() / 32767.0f;
-        dir.z = EFFECT_RAND() / 32767.0f;
+        dir.x = rand15() / 32767.0f;
+        dir.y = rand15() / 32767.0f;
+        dir.z = rand15() / 32767.0f;
         shake = dir;
         lbl_8006D5F0(3.0f, &shake, &shake);
         game_camera_set_shake(data->field_475, data->field_4,
-                              72.0f * (1.0f + EFFECT_RAND() / 32767.0f), (const f32 *)(const fn_1_6F90C_Vec3f *)(&shake));
+                              72.0f * (1.0f + rand15() / 32767.0f), (const f32 *)(const fn_1_6F90C_Vec3f *)(&shake));
         fn_1_A2D84(0xA9093000);
     } else {
         fn_1_A5594(0xA9092F00, (Fn183D28Vec3 *)(&self->pos));
@@ -3451,9 +3447,6 @@ typedef struct Fn6FFA0Work {
 
 /* Set the translation column of the current matrix (locked cache). */
 
-/* Inline LCG used by the effect code: next 15-bit random value. */
-#define FN6FFA0_RAND() \
-    (lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB, (s32)((lbl_801A63C0 >> 16) & 0x7FFF))
 void fn_1_6FFA0(Fn6FFA0Car *car, void *arg1, u32 arg2) {
     Fn6FFA0Vec pos;
     Fn6FFA0Vec dir;
@@ -3496,7 +3489,7 @@ loop:
         {
             Fn6FFA0Vec tmp = {0.0f, 0.0f, 0.0f};
 
-            tmp.z = 3.0f * -(FN6FFA0_RAND() / 32767.0f);
+            tmp.z = 3.0f * -(rand15() / 32767.0f);
             dir = tmp;
         }
         lbl_8006E1B0(&dir, velocity);
