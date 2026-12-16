@@ -278,7 +278,7 @@ typedef struct {
 extern u32 lbl_801A63C0;
 extern void lbl_8006D8D8(s32);
 /* one step of the executable's random generator, lbl_801A63C0 */
-static inline s32 rand(void) {
+static inline s32 rand15(void) {
     lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
     return (lbl_801A63C0 >> 16) & 0x7FFF;
 }
@@ -300,7 +300,7 @@ void fn_1_D7758(Vec *pos, f32 scale) {
             return;
         }
         if (rec->unk_5C <= 0) {
-            t = 0.7 + 0.3 * (rand() / 32767.0f);
+            t = 0.7 + 0.3 * (rand15() / 32767.0f);
             rec->unk_30 = pos->x;
             rec->unk_34 = pos->y;
             rec->unk_38 = pos->z;
@@ -309,11 +309,11 @@ void fn_1_D7758(Vec *pos, f32 scale) {
             rec->unk_50 = 30.0f * t;
             rec->unk_54 = size;
             rec->unk_58 = 0;
-            rec->unk_5A = 512.0 * ((rand() / 32767.0f) - 0.5);
-            rec->unk_5C = scale * (300.0 * (0.7 + 0.3 * (rand() / 32767.0f)));
+            rec->unk_5A = 512.0 * ((rand15() / 32767.0f) - 0.5);
+            rec->unk_5C = scale * (300.0 * (0.7 + 0.3 * (rand15() / 32767.0f)));
             rec->unk_3C.x = 0.0f;
             rec->unk_3C.z = speed;
-            rec->unk_3C.y = scale * (17.0 * (0.3 + 0.7 * (rand() / 32767.0f)));
+            rec->unk_3C.y = scale * (17.0 * (0.3 + 0.7 * (rand15() / 32767.0f)));
             lbl_8006D8D8(3276.8f * n);
             lbl_8006E1C0(&rec->unk_3C, &rec->unk_3C);
             n++;
@@ -506,11 +506,6 @@ extern void fn_1_A714C(f32 *, f32 *, f32 *, f32 *);
 extern f32 fn_1_A71AC(void);
 /* SMB1 mathutil_mtxA_tf_vec / mathutil_vec_normalize_len (DOL mathutil asm) */
 #define LIG_CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
-
-static inline s32 rand15(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
 
 // A rand15() value as a float in [-0.5, 0.5].
 static inline f32 lig_randf(s32 r) {

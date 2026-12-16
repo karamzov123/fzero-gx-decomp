@@ -95919,11 +95919,6 @@ void fn_17_7020(Obj_17_bss_60 *object) {
 extern u32 lbl_801A63C0;
 extern void fn_1_154ED0(void *);
 
-static inline s32 fn_17_7098_rand(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 void fn_17_7098(Obj_17_bss_60 *interview) {
     interview->unk_0 = 0;
     interview->unk_4 &= ~1;
@@ -95934,9 +95929,9 @@ void fn_17_7098(Obj_17_bss_60 *interview) {
     lbl_17_bss_1 = 0;
     lbl_17_bss_2 = 0;
     lbl_17_bss_3 = 0;
-    lbl_17_bss_310 = fn_17_7098_rand() % 6;
-    lbl_17_bss_311 = fn_17_7098_rand() % 5;
-    lbl_17_bss_312 = fn_17_7098_rand() % 5;
+    lbl_17_bss_310 = interview_rand() % 6;
+    lbl_17_bss_311 = interview_rand() % 5;
+    lbl_17_bss_312 = interview_rand() % 5;
 }
 
 void fn_17_71C0(Obj_17_bss_60 *self) {

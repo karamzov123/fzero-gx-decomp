@@ -1289,8 +1289,8 @@ s16 fn_1_DF2A4(Vec3 *pos, Vec3 *prev, void *mtx, Vec3 *point, Vec3 *normal,
 }
 
 /* fzgx-tu: fn_1_DF6AC */
-/* as fn_1_DE180's fn_1_DF6AC_perp: retail sets up the normalise argument before the test */
-static inline void fn_1_DF6AC_perp(Vec3 *a, Vec3 *b, Vec3 *out) {
+/* retail sets up the normalise argument before the test */
+static inline void perp(Vec3 *a, Vec3 *b, Vec3 *out) {
     Vec3 *n = out;
 
     mathutil_vec_cross_prod(a, b, out);
@@ -1316,7 +1316,7 @@ static inline void fn_1_DF6AC_split(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f
     fn_80008BA8(along, b, sizeof(Vec3));
     lbl_8006D5F0(along_scale * c, (Vec3 *)(along), (Vec3 *)(along));
     fn_80008BA8(&pos, a, sizeof(Vec3));
-    fn_1_DF6AC_perp(&pos, b, side);
+    perp(&pos, b, side);
     if (!(mathutil_vec_dot_prod(&pos, side) > 0.0f)) {
         fn_1_DF6AC_flip(side);
     }
@@ -1367,16 +1367,6 @@ void fn_1_DF6AC(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *out_b, Vec3 *out_c, f32 scale_b
 /* fzgx-tu: fn_1_DFBBC */
 /* local view of one physics object */
 
-
-static inline void perp(Vec3 *a, Vec3 *b, Vec3 *out) {
-    Vec3 *n = out;
-
-    mathutil_vec_cross_prod(a, b, out);
-    mathutil_vec_cross_prod(out, b, out);
-    if (phys_vec_sq_len(out) > 0.0f) {
-        lbl_8006D668( (void *)(Vec3 *)(n));
-    }
-}
 
 static inline void flip(Vec3 *v) {
     psvec_scale(v, -1.0f, v);
