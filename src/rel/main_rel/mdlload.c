@@ -919,11 +919,6 @@ static inline void spark_rand_range(f32 *out, f32 range, s32 r) {
 }
 
 /* one step of the executable's random generator, lbl_801A63C0 */
-static inline s32 spark_rand15(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 void fn_1_D550C(void *arg) {
     MdlSpark *e = arg;
     Vec3 eye;
@@ -961,13 +956,13 @@ void fn_1_D550C(void *arg) {
     lbl_8006D668(&dir);
     fn_1_A714C(&a, &b, &c, &d);
     pos = eye;
-    t = 1.5f * (spark_rand15() / 32767.0f) - 0.5f;
+    t = 1.5f * (random15() / 32767.0f) - 0.5f;
     base = fn_1_8652C(mode) / 10.0f;
-    r = spark_rand15();
+    r = random15();
     dist = base + (c + t * (100.0f - c));
     spark_offset(&pos, &dir, dist);
     spark_rand_range(&s, (dist / 10.0f) * fn_1_A71AC(), r);
-    r = spark_rand15();
+    r = random15();
     spark_offset(&pos, &up, s);
     mathutil_vec_cross_prod(&dir, &up, &side);
     spark_rand_range(&s, b * (dist * fn_1_A71AC()), r);
@@ -977,9 +972,9 @@ void fn_1_D550C(void *arg) {
     e->scale.x = size;
     e->scale.y = size;
     e->scale.z = size;
-    e->value = (90.0f + base) * (0.6f + 0.4f * (spark_rand15() / 32767.0f));
-    e->phase = spark_rand15();
-    e->step = 96.0f * (spark_rand15() / 32767.0f - 0.5f);
+    e->value = (90.0f + base) * (0.6f + 0.4f * (random15() / 32767.0f));
+    e->phase = random15();
+    e->step = 96.0f * (random15() / 32767.0f - 0.5f);
     e->count = 20;
 }
 

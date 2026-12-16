@@ -174,11 +174,7 @@ extern void *lbl_801A66CC;
 
 #define F(o) (*(f32 *)((u8 *)v13 + (o)))
 #define I(o) (*(s32 *)((u8 *)v13 + (o)))
-static inline s32 fn_1_F5D94_rnd(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-#define RND() ((f32)fn_1_F5D94_rnd() / 32767.0f)
+#define RND() ((f32)rand_next() / 32767.0f)
 
 /* squared length of a vector */
 static inline f32 spline_vec_sq_len(const void *v) {

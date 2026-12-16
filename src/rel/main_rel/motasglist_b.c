@@ -1333,28 +1333,6 @@ void fn_1_449A8(void *vector) {
 }
 
 /* fn_1_44884, which MWCC inlines here */
-static inline void fn_1_44884_inlined(MotVec3 *dir) {
-    MotVec3 side;
-    MotVec3 up;
-    MotVec3 *pu = &up;
-
-    pu->x = lbl_801A6D00[2];
-    pu->y = lbl_801A6D00[6];
-    pu->z = lbl_801A6D00[10];
-    mathutil_vec_cross_prod(pu, dir, &side);
-    lbl_8006D668(&side);
-    mathutil_vec_cross_prod(dir, &side, pu);
-    lbl_801A6D00[0] = dir->x;
-    lbl_801A6D00[4] = dir->y;
-    lbl_801A6D00[8] = dir->z;
-    lbl_801A6D00[1] = side.x;
-    lbl_801A6D00[5] = side.y;
-    lbl_801A6D00[9] = side.z;
-    lbl_801A6D00[2] = pu->x;
-    lbl_801A6D00[6] = pu->y;
-    lbl_801A6D00[10] = pu->z;
-}
-
 /* retail translates mtxA in place (each fmadds result in its LC column register) */
 void fn_1_44A74(void *object_, void *entry_) {
     Obj44A74 *object = (Obj44A74 *)object_;
@@ -1399,7 +1377,7 @@ void fn_1_44A74(void *object_, void *entry_) {
     v.z = dz = entry->unk_88[2][3] - lbl_801A6D00[11];
     len = lbl_8006D0B4(mathutil_sum_of_sq_3(dx, dy, dz));
     lbl_8006D668(&v);
-    fn_1_44884_inlined(&v);
+    fn_1_44884(&v);
     if (n > 1) {
         a = chain[0]->unk_14;
         b = entry->unk_14;
@@ -1420,13 +1398,13 @@ void fn_1_44A74(void *object_, void *entry_) {
         pp->y = root->unk_88[1][3] + w.y;
         pp->z = root->unk_88[2][3] + w.z;
         lbl_8006D668(&w);
-        fn_1_44884_inlined(&w);
+        fn_1_44884(&w);
         lbl_8006DB74(root->unk_88);
         w.x = entry->unk_88[0][3] - p.x;
         w.y = entry->unk_88[1][3] - p.y;
         w.z = entry->unk_88[2][3] - p.z;
         lbl_8006D668(&w);
-        fn_1_44884_inlined(&w);
+        fn_1_44884(&w);
         mathutil_mtxA_set_translate(pp);
         lbl_8006DB74(chain[0]->unk_88);
     } else {

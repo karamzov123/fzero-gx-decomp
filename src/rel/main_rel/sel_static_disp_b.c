@@ -2664,15 +2664,9 @@ void fn_1_147508(s32 mode, fn_1_147508_Entry *entry) {
 /* fzgx:end fn_1_147508 */
 
 /* fzgx:begin fn_1_147A04 */
-static inline BOOL fn_1_147A04_range4(s32 mode) {
-    BOOL r = TRUE;
-    if (!((u32)(mode - 4) <= 1)) r = FALSE;
-    return r;
-}
-
 static inline BOOL fn_1_147A04_range49(s32 mode) {
     BOOL r = TRUE;
-    if (!fn_1_147A04_range4(mode) && mode != 9) r = FALSE;
+    if (!in_4_5(mode) && mode != 9) r = FALSE;
     return r;
 }
 
@@ -3027,14 +3021,6 @@ void fn_1_148738(s32 mode, const fn_1_148738_Row *row) {
 /* fzgx:end fn_1_148738 */
 
 /* fzgx:begin fn_1_148950 */
-static inline BOOL fn_1_148950_mode_1_3(s32 mode) {
-    BOOL r = FALSE;
-    if (mode == 1 || mode == 3) {
-        r = TRUE;
-    }
-    return r;
-}
-
 static inline BOOL fn_1_148950_mode_0_2_7_8(s32 mode) {
     BOOL r = FALSE;
     if (mode == 0 || mode == 2 || mode == 8 || mode == 7) {
@@ -3085,7 +3071,7 @@ void fn_1_148950(s32 mode, const fn_1_148950_Row *row) {
     fn_1_4F734(&packet);
     x = mode == 3 ? 445 : 455;
     y = row->unk_64 + 12;
-    if (!fn_1_148950_mode_1_3(mode) && row->unk_5C == 0xFF) {
+    if (!fn_1_146550_isC(mode) && row->unk_5C == 0xFF) {
         fn_1_49410();
         fn_1_494DC(0x15);
         fn_1_495B0(0x80000000);
@@ -3095,7 +3081,7 @@ void fn_1_148950(s32 mode, const fn_1_148950_Row *row) {
         fn_1_4955C(0.8f, 1.0f);
         fn_1_4966C(-1.0f, 0.0f);
         fn_1_4A0D8("RUNNING");
-    } else if (!fn_1_148950_mode_1_3(mode) && row->unk_5C == 0xFE) {
+    } else if (!fn_1_146550_isC(mode) && row->unk_5C == 0xFE) {
         fn_1_49410();
         fn_1_494DC(0x15);
         fn_1_495B0(0x80000000);
