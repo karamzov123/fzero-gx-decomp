@@ -2840,7 +2840,8 @@ void fn_1_E2DCC(void) {
 static const f32 lbl_1_rodata_6970[9] = {-3.0f, 3.0f, -3.0f, 3.0f, 10.0f, 0.5f, 0.5f, 0.5f, 0.5f};
 
 /* fzgx-tu: fn_1_E3324 */
-static inline void fn_1_E3324_loop2(void) {
+/* Calls fn_1_E252C(group, index, object) for every object of the six groups. */
+static inline void phys_init_each_object(void) {
     s16 j;
     s16 n;
     void *p;
@@ -2921,7 +2922,7 @@ void fn_1_E3324(void) {
         }
     }
     fn_1_E2DCC();
-    fn_1_E3324_loop2();
+    phys_init_each_object();
     fn_1_E2AE8();
     switch (lbl_1_data_2B0D4[(s16)fn_1_7B054()]) {
     case 13:
@@ -2996,20 +2997,6 @@ void fn_1_E35F0(void) {
 #include "rel/main_rel/bg_for.h"
 
 
-static inline void fn_1_E3778_loop2(void) {
-    s16 j;
-    s16 n;
-    void *p;
-    s16 i;
-    for (i = 0; i < 6; i++) {
-        n = fn_1_E5430(i);
-        p = fn_1_E54A8(i, 0);
-        for (j = 0; j < n; j++, p = ((u8 *)p + 0x1a8)) {
-            fn_1_E252C(i, j, p);
-        }
-    }
-}
-
 void fn_1_E3778(void) {
     s16 n;
     struct { u8 *value; } name;
@@ -3026,7 +3013,7 @@ void fn_1_E3778(void) {
         }
     }
     fn_1_E2DCC();
-    fn_1_E3778_loop2();
+    phys_init_each_object();
     fn_1_E2AE8();
     switch (lbl_1_data_2B0D4[(s16)fn_1_7B054()]) {
     case 13:
@@ -3625,40 +3612,18 @@ extern void fn_1_8D1C8(void *object, void (*callback)(void), int arg);
 
 
 typedef struct { u8 pad[0x138]; u64 flags; u8 tail[0x68]; } E5568Entry;
-static inline s16 E5568Count(s16 id) {
- switch(id) {
- case 0: return lbl_1_bss_7AE8C;
- case 1: return lbl_1_bss_7AE94;
- case 2: return lbl_1_bss_7AE9C;
- case 3: return lbl_1_bss_7AEA4;
- case 4: return lbl_1_bss_7AEAC;
- case 5: return lbl_1_bss_7AEB4;
- default: return -1;
- }
-}
-static inline E5568Entry *E5568Base(s16 id) {
- switch(id) {
- case 0: return (E5568Entry *)lbl_1_bss_7AE88;
- case 1: return (E5568Entry *)lbl_1_bss_7AE90;
- case 2: return (E5568Entry *)lbl_1_bss_7AE98;
- case 3: return (E5568Entry *)lbl_1_bss_7AEA0;
- case 4: return (E5568Entry *)lbl_1_bss_7AEA8;
- case 5: return (E5568Entry *)lbl_1_bss_7AEB0;
- default: return 0;
- }
-}
 static inline s16 E5568FlagCount(s16 id, u64 mask, u64 zero) {
  s32 i;
  s16 count = 0;
- s16 n = E5568Count(id);
- E5568Entry *base = E5568Base(id);
+ s16 n = fn_1_E5430(id);
+ E5568Entry *base = (E5568Entry *)fn_1_E54A8(id, 0);
  for(i = 0; (s16)i < n; i++, base++) {
   if((base->flags & mask) != zero) count++;
  }
  return count;
 }
 s16 fn_1_E5568(s16 id) {
- s16 total = E5568Count(id);
+ s16 total = fn_1_E5430(id);
  s16 count = E5568FlagCount(id, 0x800000000ULL, 0);
  return count == -1 ? count : (s16)(total - count);
 }
@@ -4526,30 +4491,6 @@ typedef struct {
     u64 unk_138;
     u8 pad_140[0x68];
 } E7F88Entry;
-static inline s16 E7F88Count(s16 id) {
-    switch (id) {
-    case 0: return lbl_1_bss_7AE8C;
-    case 1: return lbl_1_bss_7AE94;
-    case 2: return lbl_1_bss_7AE9C;
-    case 3: return lbl_1_bss_7AEA4;
-    case 4: return lbl_1_bss_7AEAC;
-    case 5: return lbl_1_bss_7AEB4;
-    default: return -1;
-    }
-}
-
-static inline E7F88Entry *E7F88Base(s16 id) {
-    switch (id) {
-    case 0: return (E7F88Entry *)lbl_1_bss_7AE88;
-    case 1: return (E7F88Entry *)lbl_1_bss_7AE90;
-    case 2: return (E7F88Entry *)lbl_1_bss_7AE98;
-    case 3: return (E7F88Entry *)lbl_1_bss_7AEA0;
-    case 4: return (E7F88Entry *)lbl_1_bss_7AEA8;
-    case 5: return (E7F88Entry *)lbl_1_bss_7AEB0;
-    default: return 0;
-    }
-}
-
 static inline void E7F88Objects(void) {
     s16 i;
     s16 group;
@@ -4558,8 +4499,8 @@ static inline void E7F88Objects(void) {
 
     fn_1_9C724();
     for (group = 0; group < 6; group++) {
-        count = E7F88Count(group);
-        entry = E7F88Base(group);
+        count = fn_1_E5430(group);
+        entry = (E7F88Entry *)fn_1_E54A8(group, 0);
         if (entry != 0 && entry->unk_A == 4 && (entry->unk_138 & 0x80000000000ULL) == 0) {
             fn_80077E0C(*(void **)((u8 *)*(void **)((u8 *)*(void **)(lbl_1_bss_3BE0->unk_54 +
                 (entry->unk_E << 6) + 8) + 8) + 8));
@@ -4636,30 +4577,6 @@ typedef struct {
     u16 unk_1C;
     u8 pad_1E[0x32];
 } E828CButtons;
-static inline s16 E828CCount(s16 id) {
-    switch (id) {
-    case 0: return lbl_1_bss_7AE8C;
-    case 1: return lbl_1_bss_7AE94;
-    case 2: return lbl_1_bss_7AE9C;
-    case 3: return lbl_1_bss_7AEA4;
-    case 4: return lbl_1_bss_7AEAC;
-    case 5: return lbl_1_bss_7AEB4;
-    default: return -1;
-    }
-}
-
-static inline u8 *E828CBase(s16 id) {
-    switch (id) {
-    case 0: return (void *)lbl_1_bss_7AE88;
-    case 1: return (void *)lbl_1_bss_7AE90;
-    case 2: return (void *)lbl_1_bss_7AE98;
-    case 3: return (void *)lbl_1_bss_7AEA0;
-    case 4: return (void *)lbl_1_bss_7AEA8;
-    case 5: return (void *)lbl_1_bss_7AEB0;
-    default: return 0;
-    }
-}
-
 #define BUTTONS ((E828CButtons *)&lbl_1_bss_9F8)
 
 void fn_1_E828C(void) {
@@ -4678,7 +4595,7 @@ void fn_1_E828C(void) {
         lbl_1_bss_7B178 = 0;
     }
     for (group = 0; group < 6; group++) {
-        fn_1_E733C(E828CBase(group), E828CCount(group));
+        fn_1_E733C((u8 *)fn_1_E54A8(group, 0), fn_1_E5430(group));
     }
     {
         Vec3 offset = {50.0f, 0.0f, 0.0f};
@@ -4714,7 +4631,7 @@ void fn_1_E828C(void) {
         lbl_1_bss_7B168 -= 0.1f;
     }
     for (group = 0; group < 6; group++) {
-        fn_1_E5CC4((PhysObj *)E828CBase(group), E828CCount(group));
+        fn_1_E5CC4((PhysObj *)(u8 *)fn_1_E54A8(group, 0), fn_1_E5430(group));
     }
 }
 
