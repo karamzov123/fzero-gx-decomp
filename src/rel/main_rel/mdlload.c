@@ -1,4 +1,5 @@
 #include "dol/av_model_archive.h"
+#include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
@@ -43,15 +44,9 @@ extern void GXInitTexObjLOD(MdlTexObj *obj, int minFilt, int magFilt, f32 minLod
                             u8 edgeLod, int maxAniso);
 extern void GXInvalidateTexAll(void);
 extern void GXLoadTexMtxImm(f32 (*mtx)[4], s32 id, s32 type);
-extern void fn_80072AB0(s32, s32, s32);
-extern void fn_80072EDC(s32, s32);
-extern void fn_800734A8(s32, s32, s32, s32);
-extern void fn_80073778(void *, s32);
 extern void fn_800738E0(s32, s32, s32);
 extern void fn_800739E0(s32, s32, s32);
 extern void fn_80073E8C(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void fn_800745A4(s32, s32, s32, s32, s32, s32);
-
 extern int fn_1_45730(void *name, void *file);
 extern int fn_1_458A0(void *file, void *buffer, u32 size, u32 offset);
 extern int fn_1_45850(void *file);

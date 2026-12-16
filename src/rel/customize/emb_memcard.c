@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/gxutil.h"
 #include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
@@ -39,21 +40,6 @@ extern void fn_1_C1394(MemcardWork *);
 extern u32 fn_3_1307C(void);
 extern void GXBegin(s32, s32, s32);
 extern void GXSetTevColor(s32, GXColor);
-extern void fn_8007245C(s32);
-extern void fn_80072864(s32);
-extern void fn_800728A8(s32, s32, s32, s32);
-extern void fn_80072AB0(s32, s32, s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072CC4(s32, s32, s32, s32, s32);
-extern void fn_80072D64(s32, s32, s32, s32, s32, s32);
-extern void fn_80072E20(s32, s32, s32, s32, s32, s32);
-extern void fn_800734A8(s32, s32, s32, s32);
-extern void fn_80073678(s32);
-extern void fn_80073C6C(s32);
-extern void fn_80074660(s32);
-extern void fn_80074788(s32);
-extern void fn_800747D0(s32, s32, s32, s32, s32, s32, s32);
-extern void fn_80074918(s32, s32, s32);
 void fn_3_C128(void);
 void fn_3_C188(void);
 void fn_3_C234(void);

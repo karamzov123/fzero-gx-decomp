@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/gxutil.h"
 #include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/globals.h"
@@ -112,21 +113,6 @@ s32 fn_1_D5C70(u32 arg0, u32 *arg1) {
 extern s32 *fn_8000961C(s32);
 extern void *OSGetArenaLo(void);
 extern u32 OSGetArenaHi(void);
-extern void fn_80074918(u8, s32, u8);
-extern void fn_80074788(u32);
-extern void fn_80074660(u32);
-extern void fn_80073678(u32);
-extern void fn_80073C6C(s32);
-extern void fn_800747D0(u32, u32, s32, s32, u32, s32, s32);
-extern void fn_80072AB0(s32, s32, s32);
-extern void fn_800734A8(u32, s32, s32, s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072D64(s32, s32, s32, s32, u8, s32);
-extern void fn_80072CC4(s32, s32, s32, s32, s32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_800728A8(s32, s32, s32, s32);
-extern void fn_80072864(u32);
-extern void fn_8007245C(u32);
 extern u32 GXSetTevColor(u32, void *);
 extern void GXBegin(u32, u32, u32);
 typedef struct HeapBlock {

@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
@@ -306,7 +307,6 @@ extern s32 fn_1_6F84(void);
 extern u32 fn_1_20A5C(void *, void *);
 extern u32 fn_1_79E54(void *, void *, void *, u32, f32);
 extern u32 fn_1_7A240(void *, void *, void *, void *, f32);
-extern void fn_800720B0(s32 arg0);
 extern void lbl_8006D1BC(s16, f32 *, f32 *);
 extern u32 lbl_8006D9E8(f32, f32, f32);
 extern u32 mathutil_mtxA_rotate_z(u32);
@@ -317,7 +317,6 @@ extern void fn_1_9CD6C(void *arg0, f32 arg1);
 extern void fn_1_D7724(Sig_fn_1_D7724_Vec3Bits *, s32);
 extern void fn_8006E250(Vec3f *, Vec3f *);
 extern s32 fn_1_54F5C(void *arg0, f32 arg1, f32 arg2);
-extern void fn_80072558(void);
 extern void fn_1_5638C(u32 value);
 extern void fn_1_5631C(const u32 *);
 extern void fn_1_5616C(s32 index, f32 x, f32 y);

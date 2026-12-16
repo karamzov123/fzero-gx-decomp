@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dol/gxutil.h"
 #include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
 #include "types.h"
@@ -39,22 +40,6 @@ extern void fn_1_B7CE4(int, void *);
 extern void fn_1_AA6D8(int, int, void *);
 extern void GXBegin(u32, u32, u32);
 extern void GXSetTevColor(s32, void *);
-extern void fn_8007245C(u32);
-extern void fn_80072864(u32);
-extern void fn_800728A8(s32, s32, s32, s32);
-extern void fn_80072AB0(s32, s32, s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072CC4(s32, s32, s32, s32, s32);
-extern void fn_80072D64(s32, s32, s32, s32, u8, s32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_800734A8(u32, s32, s32, s32);
-extern void fn_80073678(u32);
-extern void fn_80073C6C(s32);
-extern void fn_80074660(u32);
-extern void fn_80074788(u32);
-extern void fn_800747D0(u32, u32, s32, s32, u32, s32, s32);
-extern void fn_80074918(u8, s32, u8);
-
 extern u8 lbl_1_bss_7F0C0[];
 extern u32 lbl_1_bss_718C0;
 extern u8 lbl_1_bss_718E0;

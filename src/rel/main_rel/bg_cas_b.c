@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "rel/main_rel/globals.h"
@@ -20,15 +21,10 @@ typedef struct SplineMain {
 } SplineMain;
 extern void GXInitTexObjLOD(void *texObj, int minFilter, int magFilter, f32 minLod, f32 maxLod, f32 lodBias, int biasClamp, int edgeLod, int maxAniso);
 extern void GXLoadTexMtxImm(void *, u32, u32);
-extern void fn_80072EDC(s32 arg0, s32 arg1);
-extern void fn_800734A8(u32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void fn_80073778(void *obj, s32 index);
 extern void fn_800738E0(s32 arg0, s32 arg1, s32 arg2);
 extern void fn_800739E0(s32 index, s32 arg1, s32 arg2);
 extern void fn_80073A58(int index, void *arg, s8 value);
-extern void fn_80073C6C(s32 index);
 extern void fn_80073D60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern void fn_800745A4(u32 arg0, s32 arg1, s32 arg2, u32 arg3, u32 arg4, u32 arg5);
 extern void fn_1_FB9DC(u8);
 extern void fn_1_FBA88(u8);
 extern void fn_1_FBC5C(u8);
@@ -62,16 +58,10 @@ typedef struct {
 extern void GXInitTexObjLOD(void *texObj, int minFilter, int magFilter, f32 minLod,
                             f32 maxLod, f32 lodBias, int biasClamp, int edgeLod, int maxAniso);
 extern void GXLoadTexMtxImm(void *, u32, u32);
-extern void fn_80072EDC(s32, s32);
-extern void fn_800734A8(u32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void fn_80073778(void *, s32);
 extern void fn_800738E0(s32, s32, s32);
 extern void fn_800739E0(s32, s32, s32);
 extern void fn_80073A58(int index, void *arg, s8 value);
-extern void fn_80073C6C(s32);
 extern void fn_80073D60(s32, s32, s32, s32, s32);
-extern void fn_800745A4(u32 arg0, s32 arg1, s32 arg2, u32 arg3, u32 arg4, u32 arg5);
-
 void fn_1_FB9DC(u8 index);
 void fn_1_FBA88(u8 index);
 void fn_1_FBC5C(u8 index);

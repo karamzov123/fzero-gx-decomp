@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
 #include "version.h"
@@ -82,28 +83,10 @@ u8 lbl_801A66D8;
 extern u32 GXLoadPosMtxImm(u32, u32);
 extern u32 GXSetTevColor(u32, GXColor);
 extern void fn_80071ED4(u32, f32, f32);
-extern u32 fn_80072CC4(u32, u32, u32, u32, u32);
-extern u32 fn_80072D64(u32, u32, u32, u32, u32, u32);
-extern u32 fn_80072EDC(u32, u32);
-extern u32 fn_800734A8(u32, u32, u32, u32);
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
-extern void fn_8007245C(u32);
-extern void fn_80072864(u32);
-extern void fn_800728A8(s32, s32, s32, s32);
-extern void fn_80072AB0(s32, s32, s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_80073678(u32);
 extern void fn_800737E4(struct Mtx44Struct *, s32);
-extern void fn_80073C6C(s32);
-extern void fn_800745A4(u32, s32, s32, u32, u32, u32);
-extern void fn_80074660(u32);
-extern void fn_80074788(u32);
-extern void fn_800747D0(u32, u32, u32, u32, u32, u32, u32);
-extern void fn_80074918(u8, s32, u8);
 extern void GXInitTexObj(GXTexObj *, void *, u16, u16, s32, s32, s32, u8);
 extern void GXInvalidateTexAll(void);
-extern void fn_80073778(GXTexObj *, s32);
 extern void GXBegin(s32, s32, u16);
 extern u32 DVDReadAsyncPrio(u32, u32, u32, u32, u32, u32);
 extern u32 OSGetArenaHi(void);

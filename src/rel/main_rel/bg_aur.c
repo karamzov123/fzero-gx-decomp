@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
@@ -171,28 +172,7 @@ extern void fn_8006E294(BgAurVec *pos);
 extern void mathutil_mtxA_rotate_z(s16 angle);
 extern void GXBegin(u32 primitive, u32 format, u32 count);
 extern void GXLoadPosMtxImm(u32 mtx, u32 id);
-extern void fn_800720B0(u32);
-extern void fn_8007245C(u32);
-extern void fn_800724C8(void);
-extern void fn_80072864(u32);
-extern void fn_800728A8(s32, s32, s32, s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072CC4(s32, s32, s32, s32, s32);
-extern void fn_80072D64(s32, s32, s32, s32, u8, s32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_800734A8(u32, s32, s32, s32);
-extern void fn_800735C8(s32, s32);
-extern void fn_80073620(s32, s32);
-extern void fn_80073678(u32);
 extern void fn_800736C0(u32 reg, BgAurColor color);
-extern void fn_80073778(u32 texture, s32 map);
-extern void fn_80073898(u32);
-extern void fn_80073C6C(s32);
-extern void fn_800745A4(u32, s32, s32, u32, u32, u32);
-extern void fn_80074660(u32);
-extern void fn_80074788(u32);
-extern void fn_80074918(u8, s32, u8);
-
 void fn_1_150C8C(BgAurWork *work);
 void fn_1_150CEC(BgAurWork *work);
 void fn_1_150D3C(BgAurWork *work, u32 arg);
@@ -595,7 +575,7 @@ static void bg_aur_motes_draw(BgAurMotes *motes) {
     fade = 1.0f - (motes->camera_speed - 1.0f) * 0.049999997f;
     fade = BG_AUR_CLAMP(fade, 0.8f, 1.0f);
 
-    fn_80073778(motes->texture, 0);
+    fn_80073778((void *)motes->texture, 0);
     fn_800728A8(1, 1, 1, 0);
     fn_80074918(1, 3, 0);
     fn_800720B0(0);

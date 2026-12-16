@@ -1,4 +1,5 @@
 #include "rel/main_rel/machine_display.h"
+#include "dol/gxutil.h"
 #include "dolphin/os/OSTime.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
@@ -277,7 +278,6 @@ extern char *fn_1_14EA74(s16, char *, s16);
 extern s16 fn_1_14F344(s16);
 extern void fn_1_8D3F8(void *, FontDrawPacket *, void *, s16 *);
 extern u16 fn_1_A5DB0(void);
-extern u32 fn_80074188(u32, u32, u32, u32);
 extern char *lbl_1_data_21078[];
 extern char *lbl_1_data_212A8[];
 typedef struct PPDisp {
@@ -3649,7 +3649,6 @@ extern void fn_1_A71CC(void);
 extern f32 fn_1_A6FE8(void);
 extern void fn_1_A7024(f32, f32, f32, f32);
 extern void fn_1_56000(u8, u8, u8);
-extern void fn_80072558(void);
 extern void fn_1_556B8(void *);
 extern void fn_1_A722C(void);
 extern s32 fn_1_F8D10(void);

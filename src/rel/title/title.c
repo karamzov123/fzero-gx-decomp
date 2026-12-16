@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/gxutil.h"
 #include "dolphin/os/OSTime.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
@@ -118,19 +119,6 @@ extern void fn_80007AB4(GXColor *);
 extern GXColor fn_800081C8(GXColor, GXColor, f32);
 extern void fn_8006CE1C(f32);
 extern void fn_800729B0(s32, s32, s32, s32, s32);
-extern void fn_80072AB0(s32, s32, s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072CC4(s32, s32, s32, s32, s32);
-extern void fn_80072D64(s32, s32, s32, s32, u8, s32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_800734A8(u32, s32, s32, s32);
-extern void fn_80073678(u32);
-extern void fn_80073778(void *, s32);
-extern void fn_80073898(u32);
-extern void fn_80073C6C(s32);
-extern void fn_800745A4(u32, s32, s32, u32, u32, u32);
-extern void fn_80074660(u32);
-
 extern u32 fn_1_37E98(void);
 extern void fn_1_3CC4(u32);
 extern void fn_1_3CF0(void *, u32);

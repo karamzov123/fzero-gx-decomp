@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
 #include "rel/main_rel/course_background.h"
+#include "dol/gxutil.h"
 #include "font.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
@@ -118,7 +119,6 @@ typedef struct {
 
 
 extern void fn_1_57714(u8 zMode);
-extern void fn_80072558(void);
 extern void fn_1_57810(u32, void *, void *);
 extern void lbl_8006D784(void *);
 extern void lbl_8006DFE8(const void *);
@@ -192,10 +192,6 @@ extern f32 fn_1_A71AC(void);
 extern u8 *strstr(u8 *str, const u8 *needle);
 extern void fn_1_8CED0(void* object, s32 value0, s32 value1);
 extern void fn_1_8D0A4(void* object);
-extern void fn_800734A8(s32 stage, s32 coord, s32 map, s32 color);
-extern void fn_80072EDC(s32 stage, s32 mode);
-extern void fn_800745A4(u32 coord, s32 func, s32 source, u32 matrix, u8 normalize, u32 postMatrix);
-extern void fn_80073778(void *object, s32 index);
 extern void C_MTXLightFrustum(f32 *out, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9);
 extern void lbl_8006DFFC(void *, void *, void *);
 extern void GXLoadTexMtxImm(void *, u32, s32);
@@ -252,10 +248,7 @@ extern void fn_80076134(void);
 extern void fn_1_E7524(PhysDebugObj *obj);
 extern void fn_1_5621C(f32 r, f32 g, f32 b, f32 a);
 extern s32 fn_1_54E34(void *arg0, f32 arg1);
-extern void fn_80074918(u8 enable, s32 func, u8 update);
 extern void fn_1_681C(u32 index, u32 *output);
-extern void fn_800728A8(s32 type, s32 source, s32 dest, s32 op);
-extern void fn_80072864(s32 mode);
 extern void GXDrawCylinder(u8 numEdges);
 extern void *game_camera_get(void);
 

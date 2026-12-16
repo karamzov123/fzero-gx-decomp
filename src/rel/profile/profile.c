@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file. */
 #include "rel/profile/profile_modes.h"
+#include "dol/gxutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -5017,8 +5018,6 @@ s16 fn_16_24FC(void) {
 /* --- rel/profile/fn_16_2528.c --- */
 
 #include "rel/profile/profile_shared.h"
-extern void fn_80074188(u32 left, u32 top, u32 width, u32 height);
-
 void fn_16_2528(void) {
     fn_80074188(lbl_16_bss_860C0.x, lbl_16_bss_860C0.y, lbl_16_bss_860C0.width, lbl_16_bss_860C0.height);
 }

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "rel/main_rel/heap.h"
@@ -226,7 +227,6 @@ extern void fn_1_138120(char *);
 extern u32 camera_update_state(void *);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s16);
-extern void fn_80072558(void);
 extern void fn_1_55210(void *);
 extern void fn_1_FCFA4(void *);
 extern void fn_1_FD388(void *, f32);

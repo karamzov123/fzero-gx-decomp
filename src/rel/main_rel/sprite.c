@@ -3,6 +3,7 @@
  * not have (289 and 80 words off), and no function of the TU needs it on. font.c shows the same in five
  * functions (fn_1_492F0, fn_1_4A0D8, fn_1_4B6D4, fn_1_4B788, fn_1_4C16C). */
 #include "types.h"
+#include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
@@ -258,29 +259,8 @@ extern void fn_1_A722C(void);
 extern void GXBegin(u32, u32, u32);
 extern void GXSetTevColor(u32, GXColor);
 extern void GXGetViewportv(f32* out);
-extern void fn_800720B0(int);
-extern void fn_8007245C(u32 value);
-extern void fn_800724C8(void);
-extern void fn_80072558(void);
-extern void fn_80072864(u32);
-extern void fn_800728A8(s32, s32, s32, s32);
 extern void fn_800729B0(s32, s32, s32, s32, s32);
-extern void fn_80072AB0(s32, s32, s32);
-extern void fn_80072C24(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern void fn_80072CC4(s32, s32, s32, s32, s32);
-extern void fn_80072D64(s32, s32, s32, s32, u8, s32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_800734A8(u32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void fn_80073678(u32);
-extern void fn_80073778(void *, s32);
 extern void fn_800737E4(void *, s32);
-extern void fn_80073898(u32);
-extern void fn_80073C6C(s32);
-extern u32 fn_80074188(u32, u32, u32, u32);
-extern void fn_800745A4(u32 arg0, s32 arg1, s32 arg2, u32 arg3, u32 arg4, u32 arg5);
-extern void fn_80074660(u32);
-extern void fn_80074788(u32);
-extern void fn_80074918(u8, s32, u8);
 extern int vsprintf(char *buf, const char *format, __va_list args);
 extern f32 lbl_8006D188(s16);
 extern void lbl_8006DD7C(void);

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
 #include "rel/main_rel/heap.h"
@@ -99,36 +100,13 @@ extern void lbl_8006DFD8(void *);
 extern void lbl_8006E0D8(f32, f32, f32);
 extern void lbl_8006E1D8(void *, f32, f32, f32);
 extern void fn_8006F1F0(void *, void *, void *);
-extern void fn_800720B0(u32);
 extern void fn_80072270(void *);
-extern void fn_8007245C(u32);
-extern void fn_800724C8(void);
-extern void fn_80072558(void);
 extern void fn_800725DC(ShadowColor);
 extern void fn_80072614(ShadowColor);
-extern void fn_80072864(u32);
-extern void fn_800728A8(u32, u32, u32, u32);
-extern void fn_80072AB0(s32, s32, s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072CC4(s32, s32, s32, s32, s32);
-extern void fn_80072D64(s32, s32, s32, s32, u8, s32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_80072EDC(u32, u32);
-extern void fn_800734A8(u32, u32, u32, u32);
-extern void fn_80073678(u32);
-extern void fn_80073778(void *, u32);
 extern void fn_800737E4(void *, s32);
-extern void fn_80073898(u32);
-extern void fn_80073C6C(u32);
-extern void fn_80074188(u32, u32, u32, u32);
 extern void fn_80074300(u32, u32, u32, u32);
 extern void fn_80074438(u32, u32, u32, u32);
 extern void fn_800744F8(ShadowColor, u32);
-extern void fn_800745A4(u32, s32, s32, s32, s32, s32);
-extern void fn_80074660(u32);
-extern void fn_80074788(u32);
-extern void fn_800747D0(u32, u32, u32, u32, u32, u32, u32);
-extern void fn_80074918(u32, u32, u32);
 extern void fn_80077BAC(void *);
 extern void fn_1_5489C(void *, void *);
 extern void *fn_1_548AC(u32 size);

@@ -1,5 +1,6 @@
 /* Game entry: boot, module loading and the variables every module shares. */
 #include "types.h"
+#include "dol/gxutil.h"
 #include "dolphin/os/OSTime.h"
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
@@ -50,7 +51,6 @@ extern void fn_8006FF8C(s32);
 extern void fn_8007075C(u32);
 extern void fn_800721FC(f32, f32, f32, f32);
 extern u32 fn_80072BD0(u32);
-extern u32 fn_800728A8(s32, s32, s32, s32);
 extern u32 GXSetAlphaCompare(u32, u32, u32, u32, u32);
 extern u32 GXSetDstAlpha(u32, u32);
 extern void fn_80007A44(void);
@@ -119,7 +119,6 @@ extern u32 GXSetDispCopyYScale(f32);
 extern void GXCopyDisp(void *, u8);
 extern void GXSetViewport(f32, f32, f32, f32, f32, f32);
 extern void GXSetCopyFilter(u8, u8 (*)[2], u8, u8 *);
-extern void fn_80074188(u32, u32, u32, u32);
 extern void fn_8007423C(u32, u32, u32, u32);
 extern void fn_800743C4(s32, u32);
 

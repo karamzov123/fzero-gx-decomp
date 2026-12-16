@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
@@ -71,21 +72,6 @@ extern void fn_1_D3214(void);
 extern void fn_1_3BDC(u32 arg0);
 extern u32 lbl_1_bss_958[2];
 
-extern void fn_80074918(u8 enable, s32 func, u8 update);
-extern void fn_80074788(u8 count);
-extern void fn_80074660(u8 count);
-extern void fn_80073678(u8 count);
-extern void fn_80073C6C(s32 stage);
-extern void fn_800747D0(u32 id, u8 enable, s32 ambient, s32 material, u32 lights, s32 diffuse, s32 attenuation);
-extern void fn_80072AB0(s32 stage, s32 ras, s32 tex);
-extern void fn_800734A8(s32 stage, s32 coord, s32 map, s32 color);
-extern void fn_80072C24(s32 stage, s32 a, s32 b, s32 c, s32 d);
-extern void fn_80072D64(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 out);
-extern void fn_80072CC4(s32 stage, s32 a, s32 b, s32 c, s32 d);
-extern void fn_80072E20(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 out);
-extern void fn_800728A8(s32 type, s32 source, s32 dest, s32 op);
-extern void fn_80072864(s32 mode);
-extern void fn_8007245C(u32 value);
 extern u32 GXSetTevColor(u32, void *);
 extern void GXBegin(u32 type, u32 vtxfmt, u16 nverts);
 

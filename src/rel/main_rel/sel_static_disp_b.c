@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
@@ -638,9 +639,7 @@ extern u8 fn_1_D2D48(void);
 extern void fn_1_F7870(void *);
 extern s32 fn_8006FC1C(void *, const char *);
 extern void fn_80072270(struct Sig_fn_80072270_fn_80072270_Arg0 *);
-extern void fn_80072558(void),fn_80074918(u8,s32,u8);
 extern void fn_800737E4(fn_1_568F8_Mtx44 *, s32);
-extern f64 fn_80074188(u32,u32,u32,u32);
 extern f32 lbl_1_bss_26304[4];
 extern u8 lbl_1_bss_26B04[20];
 extern u8 lbl_1_data_1A2B4[176];

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/gxutil.h"
 #include "font.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
@@ -129,7 +130,6 @@ extern void fn_1_4B83C(char *, const char *, const char *, const char *);
 extern void fn_1_870BC(ColchgCar *, s8, ColchgCar *, s32, u8, f32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32);
-extern void fn_80072558(void);
 extern void lbl_8006E1D8(Vec3 *, f32, f32, f32);
 extern void fn_1_7BCCC(Vec3 *);
 extern void GXInitLightPos(LightObj *, f32, f32, f32);

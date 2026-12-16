@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
@@ -11,15 +12,6 @@
 extern s32 fn_1_58C4(void);
 extern void fn_1_5948(s32);
 extern void fn_1_627C(s32);
-extern void fn_80072864(u32);
-extern void fn_800734A8(u32, s32, s32, s32);
-extern void fn_80073678(u32);
-extern void fn_80073C6C(s32);
-extern void fn_800745A4(u32, s32, s32, u32, u32, u32);
-extern void fn_80074660(u32);
-extern void fn_80074788(u32);
-extern void fn_80074918(u8, s32, u8);
-
 extern void fn_1_9A508(Obj_1_data_2A7E0 *arg0);
 extern void fn_1_9AD88(void);
 extern void fn_1_76BF8(void);
@@ -242,13 +234,6 @@ extern void fn_1_556B8(void *);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32);
-extern void fn_80072558(void);
-extern void fn_800724C8(void);
-extern void fn_80073778(void *, s32);
-extern void fn_80072EDC(s32, s32);
-extern void fn_80073898(u32);
-extern void fn_8007245C(u32);
-extern void fn_800728A8(s32, s32, s32, s32);
 extern void lbl_8006DBE4(void);
 extern void fn_8006F900(Vec3 *, Sig_fn_8006F900_Fn8006F900Data *, f32);
 extern void lbl_8006DFD8(void *);

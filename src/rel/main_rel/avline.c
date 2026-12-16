@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "rel/main_rel/heap.h"
@@ -58,19 +59,7 @@ typedef struct {
 extern f32 (*lbl_801A6D00)[4];
 
 extern void GXBegin(u32 prim, u32 fmt, u16 count);
-extern void fn_800720B0(u32);
-extern void fn_8007245C(u32);
-extern void fn_800728A8(u32, u32, u32, u32);
-extern void fn_80072EDC(u32, u32);
-extern void fn_800734A8(u32, u32, u32, u32);
-extern void fn_80073678(u32);
-extern void fn_80073898(u32);
-extern void fn_80073C6C(u32);
-extern void fn_80074660(u32);
 extern void fn_800746A8(u8, u32);
-extern void fn_80074788(u32);
-extern void fn_800747D0(u32, u32, u32, u32, u32, u32, u32);
-extern void fn_80074918(u8, s32, u8);
 extern void GXLoadPosMtxImm(void *, u32);
 extern void *fn_1_5448C(void *);
 extern void fn_1_5489C(void *, void *);

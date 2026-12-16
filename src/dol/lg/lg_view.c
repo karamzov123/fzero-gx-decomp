@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dolphin/gx.h"
 #include "dolphin/gx/GXPriv.h"
@@ -20,24 +21,7 @@ extern void GXLoadPosMtxImm(void *, u32);
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
 extern void GXBegin(u32, u32, u32);
 extern u32 GXSetTevColor(u32, void *);
-extern void fn_8007245C(u32);
-extern void fn_80072864(u32);
-extern void fn_800728A8(s32, s32, s32, s32);
-extern void fn_80072AB0(s32, s32, s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072CC4(u32, u32, u32, u32, u32);
-extern void fn_80072D64(u32, u32, u32, u32, u32, u32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_800734A8(u32, u32, u32, u32);
-extern void fn_80073678(u32);
 extern void fn_800737E4(void *, s32);
-extern void fn_80073898(u32);
-extern void fn_80073C6C(s32);
-extern void fn_80074660(u32);
-extern void fn_80074788(u32);
-extern void fn_800747D0(u32, u32, u32, u32, u32, u32, u32);
-extern void fn_80074918(u8, s32, u8);
-
 void fn_8006CE44(void);
 
 void fn_8006CCC8(void) {

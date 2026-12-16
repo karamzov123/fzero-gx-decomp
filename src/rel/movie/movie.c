@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
@@ -243,30 +244,10 @@ extern f32 fn_8006CD40(f32);
 extern void fn_8006CD50(void);
 extern void fn_80070704(s32);
 extern void GXInitTexObjData(GXTexObj *, void *);
-extern void fn_80074660(u32);
-extern void fn_800745A4(u32, s32, s32, u32, u32, u32);
-extern void fn_80073678(u32);
-extern void fn_80073C6C(s32);
-extern void fn_800734A8(u32, s32, s32, s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072D64(s32, s32, s32, s32, u8, s32);
-extern void fn_80072CC4(s32, s32, s32, s32, s32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_800735C8(s32, s32);
-extern void fn_80073620(s32, s32);
-extern void fn_80072AB0(s32, s32, s32);
 extern void GXSetTevColorS10(u32, GXColorS10 *);
 extern void fn_800736C0(u32, GXColor *);
 extern void fn_800729B0(s32, s32, s32, s32, s32);
-extern void fn_80074788(u32);
-extern void fn_80073898(u32);
-extern void fn_80074918(u8, s32, u8);
-extern void fn_800728A8(s32, s32, s32, s32);
-extern void fn_80073778(GXTexObj *, s32);
-extern void fn_800724C8(void);
-extern void fn_8007245C(u32);
 extern void fn_8007264C(u32, s32, s32, s32, u8);
-extern void fn_80072864(u32);
 extern void GXBegin(u32, u32, u32);
 extern void fn_80072808(void);
 

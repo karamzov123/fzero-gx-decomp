@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
@@ -247,7 +248,6 @@ extern void fn_1_55FF0(f32 scale);
 extern void fn_1_56000(u8 compareEnable, u8 compareFunc, u8 updateEnable);
 extern void fn_1_A714C(f32 *fovy, f32 *aspect, f32 *near, f32 *far);
 extern void fn_8006F038(Sig_fn_8006F038_Vec3 *, Sig_fn_8006F038_Vec3 *, s16);
-extern void fn_80072558(void);
 extern void fn_800749B0(u32 index, void *transform);
 extern void lbl_8006DCDC(void);
 extern void *fn_1_12F118(void);
@@ -280,28 +280,9 @@ extern void fn_1_13A994(s16, s16, f32, f32, s32, s16, s16, s32);
 extern void fn_1_14FC80(s16, MachineParameterRecord *);
 extern void fn_1_22B10(MachineParameterRecord *, f32);
 extern void fn_1_229EC(MachineParameterRecord *, f32 *, f32 *);
-extern void fn_800728A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void fn_1_A9868(void);
 extern void fn_1_AA350(s16 *x, s16 *y, GXColor *color, u32 n);
 extern void fn_1_AA538(void);
-extern void fn_800724C8(void);
-extern void fn_8007245C(u32 value);
-extern void fn_80074788(u32 arg0);
-extern void fn_80074660(u32 arg0);
-extern void fn_80073678(u32 arg0);
-extern void fn_80073898(u32 arg0);
-extern void fn_80073C6C(s32 index);
-extern void fn_800745A4(u32 arg0, s32 arg1, s32 arg2, u32 arg3, u32 arg4, u32 arg5);
-extern void fn_800734A8(u32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void fn_80072AB0(s32 arg0, s32 arg1, s32 arg2);
-extern void fn_80072C24(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern void fn_80072D64(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5);
-extern void fn_80072CC4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern void fn_80072E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5);
-extern void fn_800747D0(u32 arg0, u32 arg1, s32 arg2, s32 arg3, u32 arg4, s32 arg5, s32 arg6);
-extern void fn_80074918(u8 arg0, s32 arg1, u8 arg2);
-extern void fn_800720B0(s32 arg0);
-extern void fn_80072864(u32 arg0);
 extern u8 fn_1_D6740(u8);
 extern int fn_1_D6698(void);
 extern void fn_1_D66F8(u8 arg0, u8 *arg1, s8 *arg2);

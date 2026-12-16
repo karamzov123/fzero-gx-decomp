@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
@@ -1262,7 +1263,6 @@ extern void fn_10_1B65C(void);
 extern void SelChallengerWaitDisp(void);
 extern void fn_10_1B660(void);
 extern void fn_1_7B558(u32, u32, u32, u32, u32, u32, f32);
-extern void fn_80074188(s16, s16, s16, s16);
 extern void SelModeDisp(void);
 extern int fn_1_4C10(void);
 extern s16 fn_10_C258(SelContext *self, s32 index);
@@ -1356,9 +1356,6 @@ extern void fn_10_1C2D8(struct Arg0 *arg0);
 extern s16 fn_1_12F028(s16 value);
 extern void fn_10_18C54(s32 x, s32 y, f32 t, s32 flag);
 extern void fn_800736C0(int, void *);
-extern void fn_80073620(s32 index, s32 value);
-extern void fn_80072CC4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern void fn_80072E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5);
 extern void fn_10_12E34(const FontDrawPacket *packet, FontVertex *vertices);
 extern s32 fn_10_19924(s16 *id);
 extern s16 fn_1_12C7B8(s16 arg);
@@ -1421,8 +1418,6 @@ extern u32 fn_1_8623C(void);
 extern u32 lbl_801A63C0;
 extern void GXInvalidateTexAll(void);
 extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
-extern void fn_80073778(void *, s32);
-extern void fn_80073898(u32);
 extern void fn_800738E0(s32, s32, s32);
 extern void fn_80073D60(s32, s32, s32, s32, s32);
 extern void fn_80073A58(s32, void *, s32);
@@ -1444,7 +1439,6 @@ extern void fn_1_151BDC(u32);
 extern void fn_1_F7870(void *);
 extern void fn_1_FCFA4(void *);
 extern void fn_8006F038(Sig_fn_8006F038_Vec3 *, Sig_fn_8006F038_Vec3 *, s16);
-extern void fn_80072558(void);
 extern void lbl_8006DCDC(void);
 extern s32 fn_1_FA180(u8, u8);
 extern int fn_10_160BC(s16 value);

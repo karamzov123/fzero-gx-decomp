@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/gxutil.h"
 #include "font.h"
 #include "dolphin/os/OSError.h"
 #include "version.h"
@@ -61,7 +62,6 @@ extern void GXCopyDisp(void *buf, u8 flag);
 extern void GXSetViewport(f32 x, f32 y, f32 w, f32 h, f32 nearZ, f32 farZ);
 extern void fn_8006CE1C(f32 value);
 extern void fn_80070620(s32 value);
-extern void fn_80074188(u32 x, u32 y, u32 w, u32 h);
 extern void fn_8007423C(u32 x, u32 y, u32 w, u32 h);
 extern void fn_800743C4(s32 w, u32 h);
 extern void fn_1_3308(void);

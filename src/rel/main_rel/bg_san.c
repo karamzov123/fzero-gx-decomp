@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
 #include "version.h"
+#include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
@@ -444,24 +445,6 @@ typedef struct LigEvt {
 } LigEvt;
 
 extern void mathutil_mtxA_rotate_z(s16 angle);
-extern void fn_80074788(u32);
-extern void fn_80072864(u32);
-extern void fn_80073778(void *, s32);
-extern void fn_800745A4(u32, s32, s32, u32, u32, u32);
-extern void fn_800734A8(u32, s32, s32, s32);
-extern void fn_80072AB0(s32, s32, s32);
-extern void fn_800735C8(s32, s32);
-extern void fn_80073620(s32, s32);
-extern void fn_80073C6C(s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072D64(s32, s32, s32, s32, u8, s32);
-extern void fn_80072CC4(s32, s32, s32, s32, s32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_80073678(u32);
-extern void fn_80074660(u32);
-extern void fn_80074918(u8, s32, u8);
-extern void fn_800720B0(s32);
-extern void fn_800728A8(s32, s32, s32, s32);
 /* Retail emits this conversion inline at each of its three call sites: fn_1_D7C44's
    172 instructions contain no call to a scaling helper, and the symbol does not exist in
    symbols.txt. A plain `static` would emit it out of line and add 28 bytes of .text,
@@ -850,25 +833,6 @@ typedef struct {
 extern void mathutil_mtxA_rotate_z(s16 angle);
 extern s32 fn_1_58C4(void);
 extern void fn_1_681C(u8 index, void *out);
-extern void fn_80074788(u32);
-extern void fn_80072864(u32);
-extern void fn_80073778(void *, s32);
-extern void fn_800745A4(u32, s32, s32, u32, u32, u32);
-extern void fn_800734A8(u32, s32, s32, s32);
-extern void fn_80072AB0(s32, s32, s32);
-extern void fn_800735C8(s32, s32);
-extern void fn_80073620(s32, s32);
-extern void fn_80073C6C(s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072D64(s32, s32, s32, s32, u8, s32);
-extern void fn_80072CC4(s32, s32, s32, s32, s32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_80073678(u32);
-extern void fn_80074660(u32);
-extern void fn_80074918(u8, s32, u8);
-extern void fn_800720B0(s32);
-extern void fn_800728A8(s32, s32, s32, s32);
-
 #define LIG_CLAMP01(x) ((x) < 0.0f ? 0.0f : ((x) > 1.0f ? 1.0f : (x)))
 
 /* src arrives as the owning object; its light source entry sits at +8 */

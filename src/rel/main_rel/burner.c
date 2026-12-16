@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "version.h"
+#include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
 #include "rel/main_rel/heap.h"
@@ -863,7 +864,6 @@ typedef struct {
 
 extern f32 fn_1_9A0A8(fn_1_98F28_Owner *owner);
 extern f32 fn_1_A71AC(void);
-extern f32 fn_800728A8(s32, s32, s32, s32);
 extern f32 lbl_8006D534(void *, void *);
 extern s16 camera_get_mode(void);
 extern s32 fn_1_54E34(void *arg0, f32 arg1);
@@ -874,26 +874,8 @@ extern u32 fn_1_58C4(void);
 extern void fn_1_9E608(s32, fn_1_98F28_Sprite *);
 extern void fn_1_9EA94(fn_1_98F28_Sprite *);
 extern void fn_1_6A0C(u8, u32);
-extern u32 fn_800720B0(u32);
 extern s32 lbl_8006D9D8(void *);
 extern void lbl_8006D7B0(s32);
-extern void fn_80072864(u32);
-extern void fn_80072AB0(s32, s32, s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072CC4(s32, s32, s32, s32, s32);
-extern void fn_80072D64(s32, s32, s32, s32, u8, s32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_800734A8(u32, s32, s32, s32);
-extern void fn_800735C8(s32, s32);
-extern void fn_80073620(s32, s32);
-extern void fn_80073678(u32);
-extern void fn_80073778(void *, s32);
-extern void fn_80073898(u32);
-extern void fn_80073C6C(s32);
-extern void fn_800745A4(u32, s32, s32, u32, u32, u32);
-extern void fn_80074660(u32);
-extern void fn_80074788(u32);
-extern void fn_80074918(u8, s32, u8);
 extern void lbl_8006DF44(void);
 extern u32 lbl_801A6D00;
 

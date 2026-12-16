@@ -1,5 +1,6 @@
 /* Model display: matrix palettes, display-list drawing and model archives. */
 #include "types.h"
+#include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dolphin/os/OSError.h"
 #include "version.h"
@@ -96,7 +97,6 @@ extern void fn_80071C04(AvTexture *texture, AvTextureList *list);
 extern void fn_800723B8(void *list, u32 size);
 extern u32 fn_800723D8(void);
 extern u32 fn_80072404(u32 attributes, s32 direct);
-extern void fn_8007245C(u32 attributes);
 extern void fn_8007264C(u32 format, s32 attr, s32 count, s32 type, u8 fractionalBits);
 extern void fn_80074A8C(f32, f32, f32, f32);
 extern void fn_80074BC4(f32, f32, f32, f32);

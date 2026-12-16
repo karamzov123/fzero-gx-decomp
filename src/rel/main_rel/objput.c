@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
 #include "rel/main_rel/heap.h"
@@ -95,14 +96,12 @@ extern void lbl_8006D784(void *mtx);
 extern u16 fn_1_7BE94(void);
 extern void fn_1_7BEAC(u16 value);
 extern s32 fn_1_54F5C(ObjPutVec *center, f32 radius, f32 scale);
-extern void fn_80072558(void);
 extern void fn_80077E7C(ObjPutObject *obj);
 extern void fn_80077F8C(ObjPutObject *obj);
 extern void fn_800781B8(ObjPutObject *obj);
 extern void fn_80074CF4();
 extern void fn_80074B40(ObjPutColor *color);
 extern void fn_80074C74(ObjPutColor *color);
-extern void fn_80074918(u8 compareEnable, int compareFunc, u8 updateEnable);
 extern void fn_80077B04(f32 value);
 extern void fn_80077BBC(u8 value);
 extern void GXSetDstAlpha(u8 enable, u8 alpha); /* GXSetDstAlpha */
@@ -110,7 +109,6 @@ extern void fn_80074A7C(u32 value);
 extern void fn_80077BAC(u32 value);
 extern void fn_80071ED4(u8 type, f32 start, f32 end); /* fog parameters (avdisp) */
 extern void fn_80072014(ObjPutColor *color);
-extern void fn_800720B0(int enable);
 extern void fn_80070D60(void *callbacks);
 extern void fn_1_45730(void);
 extern void fn_1_45B2C(void);

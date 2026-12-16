@@ -1,4 +1,5 @@
 #include "version.h"
+#include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
@@ -433,25 +434,11 @@ extern u8 *fn_1_8627C(s32);
 extern void fn_1_DB9B0();
 
 extern void u_gxutil_upload_some_mtx(u32, u32);
-extern void fn_80072864(s32);
-extern void fn_800728A8(s32, s32, s32, s32);
-extern void fn_80073778(void *, s32);
 extern u32 GXGetTexObjFmt(void *);
 extern u16 GXGetTexObjHeight(void *);
 extern u16 GXGetTexObjWidth(void *);
 extern void *GXGetTexObjData(void *);
 extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
-extern void fn_8007245C(u32);
-extern void fn_800747D0(u32, u32, s32, s32, u32, s32, s32);
-extern void fn_80073C6C(s32);
-extern void fn_800745A4(u32, s32, s32, u32, u32, u32);
-extern void fn_800734A8(u32, s32, s32, s32);
-extern void fn_80072EDC(s32, s32);
-extern void fn_80073678(u32);
-extern void fn_80074660(u32);
-extern void fn_80074788(u32);
-extern void fn_80073898(u32);
-
 /* Pool primer: reproduces the TU's shared literal pool layout (0.0f). */
 void fn_1_DB53C(void *arg0, f32 arg1) {
     DB53CVec mid;

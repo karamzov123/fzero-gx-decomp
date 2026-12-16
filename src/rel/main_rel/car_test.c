@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/gxutil.h"
 #include "font.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
@@ -64,7 +65,6 @@ extern void fn_1_A7854(Car *, void *);
 extern void fn_1_A8DD4(const char *, ...);
 extern void fn_1_A8EB0(int, int);
 extern void fn_1_A8EF8(u16, u16);
-extern void fn_80072558(void);
 extern void fn_80074D68(f32, f32, f32);
 extern void fn_80074D78(u32);
 extern void lbl_8006DBE4(void);

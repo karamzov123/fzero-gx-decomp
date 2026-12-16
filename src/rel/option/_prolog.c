@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
@@ -343,23 +344,7 @@ extern void fn_8006CD50(void);
 extern void fn_8006CE1C(f32);
 extern void fn_80072344(void);
 extern void fn_80072378(void);
-extern void fn_8007245C(u32);
-extern void fn_80072558(void);
-extern void fn_80072864(u32);
-extern void fn_800728A8(s32, s32, s32, s32);
-extern void fn_80072AB0(s32, s32, s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072CC4(s32, s32, s32, s32, s32);
-extern void fn_80072D64(s32, s32, s32, s32, u8, s32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_800734A8(u32, s32, s32, s32);
-extern void fn_80073678(u32);
-extern void fn_80073C6C(s32);
-extern void fn_80074660(u32);
 extern void fn_800746A8(u8, s32);
-extern void fn_80074788(u32);
-extern void fn_800747D0(u32, u32, s32, s32, u32, s32, s32);
-extern void fn_80074918(u8, s32, u8);
 extern struct fn_4_D7C_lbl_1_bss_6EAB4 lbl_1_bss_6EAB4;
 extern struct _prolog_lbl_1_bss_6EAD0 lbl_1_bss_6EAD0;
 extern u32 lbl_1_bss_7167C;

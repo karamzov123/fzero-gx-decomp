@@ -1,4 +1,5 @@
 #include "dol/av_model_archive.h"
+#include "dol/gxutil.h"
 #include "font.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
@@ -79,7 +80,6 @@ extern u32 fn_80077B14(void *);
 extern void *fn_80077B64(void *);
 extern void fn_1_A8EB0(s32, s32);
 extern void fn_1_A8DD4(const char *, ...);
-extern void fn_80072558(void);
 extern void fn_1_556B8(void *);
 extern void fn_1_57714(u32);
 extern void fn_1_57720(u32, u32, u32, u32);

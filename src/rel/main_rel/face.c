@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
@@ -793,11 +794,9 @@ extern void fn_1_556B8(void *);
 extern void GXGetViewportv(f32 *);
 extern void GXGetScissor(u32 *, u32 *, u32 *, u32 *);
 extern void GXGetProjectionv(f32 *);
-extern void fn_80074918(u8, s32, u8);
 extern void C_MTXPerspective(f32 (*)[4], f32, f32, f32, f32);
 extern void fn_800737E4(f32 (*)[4], s32);
 extern void GXSetViewport(f32, f32, f32, f32, f32, f32);
-extern void fn_80074188(u32, u32, u32, u32);
 extern void fn_8006F120(FaceVec_2 *, FaceVec_2 *);
 extern void fn_80074CF4(f32, f32, f32);
 extern void fn_80074300(u32, u32, u32, u32);
@@ -811,7 +810,6 @@ extern void lbl_8006DFE8(void *);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s16);
 extern void mathutil_mtxA_rotate_z(s16);
-extern void fn_80072558(void);
 extern void GXInvalidateTexAll(void);
 extern void fn_80072270(f32 *);
 

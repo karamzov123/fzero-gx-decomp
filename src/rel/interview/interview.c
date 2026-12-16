@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/gxutil.h"
 #include "dolphin/os/OSTime.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
@@ -94286,7 +94287,6 @@ void fn_17_3410(void) {
 }
 
 extern void mathutil_mtxA_rotate_y(s16);
-extern void fn_80072558(void);
 extern void fn_1_556B8(void *);
 
 void tv_logo_disp(void) {
@@ -94657,7 +94657,6 @@ void fn_17_4540(void) {
 
 extern void *fn_80071268(void *, char *);
 extern void lbl_8006D9D8(Vec3 *);
-extern void fn_80072558(void);
 extern void *fn_1_5448C(void *);
 extern s32 fn_1_548EC(void *);
 extern void fn_1_556B8(void *);
@@ -94939,7 +94938,6 @@ typedef struct InterviewValue { void *value_0; } InterviewValue;
 typedef struct fn_17_4E54_InterviewEntry { InterviewValue *value_0; u8 pad_4[8]; } fn_17_4E54_InterviewEntry;
 
 extern void mathutil_mtxA_rotate_y(s16);
-extern void fn_80072558(void);
 extern void fn_1_556B8(void *);
 
 void fn_17_4E54(void) {
@@ -95517,7 +95515,6 @@ extern s32 fn_1_4E724(FontDrawPacket *);
 extern void *fn_80071268(void *, char *);
 extern f32 lbl_8006D21C(s32);
 extern void *fn_80077A20(InterviewModel *, void **);
-extern void fn_80072558(void);
 extern void fn_1_556B8(void *);
 
 static inline s32 interview_rand(void) {

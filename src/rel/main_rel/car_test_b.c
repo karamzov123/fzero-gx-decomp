@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/gxutil.h"
 
 /* car_test_b.c: course fog state update (main.rel, one translation unit) */
 
@@ -43,8 +44,6 @@ extern void fn_1_5635C(s32, f32, f32);
 extern void fn_1_56374(u8, u8, u8);
 extern void fn_80071ED4(s32, f32, f32);
 extern void fn_80072014(void *);
-extern void fn_800720B0(s32);
-
 void fn_1_7EB0C(void);
 
 u8 lbl_1_bss_6D7F0;

@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "ppc_intrinsics.h"
+#include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
 #include "dolphin/os/OSError.h"
@@ -265,7 +266,6 @@ extern void fn_1_4E638(s32 arg);
 extern void fn_1_4E6F4(void);
 extern void fn_1_72980(Fn_1_72980_Obj *arg0);
 extern void * fn_1_729F8(struct fn_1_729F8_Arg0 *);
-extern void fn_80073778(void *obj, s32 index);
 extern f32 *lbl_801A6D00;
 extern u32 lbl_801A66A0;
 extern void fn_1_75D84(const f32 *pos, const fn_1_75D84_Rect *rect, fn_1_75D84_Size *size);
@@ -279,35 +279,13 @@ extern void lbl_8006D784(void *);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void GXSetTevColor(u32, void *);
 extern void GXSetTevColorS10(u32, void *);
-extern void fn_800720B0(s32 arg0);
-extern void fn_8007245C(u32 value);
-extern void fn_800724C8(void);
 extern void fn_80072808(void);
-extern void fn_80072864(u32 arg0);
-extern void fn_800728A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void fn_800729B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern void fn_80072AB0(s32 arg0, s32 arg1, s32 arg2);
-extern void fn_80072C24(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern void fn_80072CC4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern void fn_80072D64(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5);
-extern void fn_80072E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5);
-extern void fn_80072EDC(s32 arg0, s32 arg1);
-extern void fn_800734A8(u32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void fn_800735C8(s32 index, s32 value);
-extern void fn_80073620(s32 index, s32 value);
-extern void fn_80073678(u32 arg0);
 extern void fn_800736C0(u32,void *);
-extern void fn_80073898(u32 arg0);
 extern void fn_800738E0(s32 arg0, s32 arg1, s32 arg2);
 extern void fn_800739E0(s32 index, s32 arg1, s32 arg2);
 extern void fn_80073A58(int index, void *arg, s8 value);
-extern void fn_80073C6C(s32 index);
 extern void fn_80073D60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern void fn_800745A4(u32 arg0, s32 arg1, s32 arg2, u32 arg3, u32 arg4, u32 arg5);
-extern void fn_80074660(u32 arg0);
-extern void fn_80074788(u32 arg0);
-extern void fn_800747D0(u32 arg0, u32 arg1, s32 arg2, s32 arg3, u32 arg4, s32 arg5, s32 arg6);
-extern void fn_80074918(u8 arg0, s32 arg1, u8 arg2);
 extern void GXLoadTexMtxImm(void *, u32, u32);
 extern void GXSetAlphaCompare(s32, s32, s32, s32, s32);
 extern u16 fn_1_A5DB0(void);
@@ -345,7 +323,6 @@ extern u16 GXGetTexObjWidth(Sig_GXInitTexObjLOD_GXTexObj *obj);
 extern void *GXGetTexObjData(Sig_GXInitTexObjLOD_GXTexObj *obj);
 extern void fn_1_9E598(Node *node);
 extern u8 fn_1_7879C(u32);
-extern void fn_80072558(void);
 extern void GXDrawSphere(u8 numMajor, u8 numMinor);
 extern void fn_1_727BC(u8 slot, u8 index);
 extern s32 fn_8006FDEC(void);

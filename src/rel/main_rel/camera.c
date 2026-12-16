@@ -1,4 +1,5 @@
 #include "ppc_intrinsics.h"
+#include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
@@ -112,7 +113,6 @@ extern void *camera_get_extended_state_storage(Obj_1_bss_F68_Target *);
 extern Obj_1_bss_F68_Target *camera_get_state_object(void);
 extern void camera_update_state(Obj_1_bss_F68_Target *);
 extern u32 GXSetViewport(f32, f32, f32, f32, f32, f32);
-extern u32 fn_80074188(u32, u32, u32, u32);
 extern u16 fn_1_A5D88(void);
 extern u16 fn_1_A5DB0(void);
 extern u8 fn_1_A3D5C(u32, s8 *, s8 *, u8 *);

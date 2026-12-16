@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "types.h"
+#include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
@@ -326,31 +327,11 @@ typedef struct F65Mtx { f32 m[3][4]; } F65Mtx;
 
 extern s32 fn_1_54E34(void *, f32);
 extern u32 GXLoadPosMtxImm(u32, u32);
-extern u32 fn_800720B0(u32);
 extern void fn_800736C0(u32, F65Color);
 extern s16 lbl_8006D24C(f32, f32);
 extern u32 lbl_8006E0C8(void *);
 extern u32 mathutil_mtxA_rotate_z(s16);
 extern void GXBegin(u32, u32, u32);
-extern void fn_8007245C(u32);
-extern void fn_800724C8(void);
-extern void fn_80072864(u32);
-extern void fn_800728A8(s32, s32, s32, s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072CC4(s32, s32, s32, s32, s32);
-extern void fn_80072D64(s32, s32, s32, s32, u8, s32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_800734A8(u32, s32, s32, s32);
-extern void fn_800735C8(s32, s32);
-extern void fn_80073620(s32, s32);
-extern void fn_80073678(u32);
-extern void fn_80073778(void *, s32);
-extern void fn_80073898(u32);
-extern void fn_80073C6C(s32);
-extern void fn_800745A4(u32, s32, s32, u32, u32, u32);
-extern void fn_80074660(u32);
-extern void fn_80074788(u32);
-extern void fn_80074918(u8, s32, u8);
 static inline F65Color F65AssignColor(F65Color *dst, F65Color src) {
     *dst = src;
     return src;

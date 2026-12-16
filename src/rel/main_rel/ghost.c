@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "msl/math.h"
+#include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
@@ -539,7 +540,6 @@ extern void fn_1_875EC(void *, void *, s8, f32);
 extern u32 fn_1_58C4(void);
 extern f32 fn_1_51AC0(f32);
 extern f32 fn_1_519FC(f32);
-extern void fn_80072558(void);
 extern void lbl_8006DC20(void);
 extern void fn_80074A60(s32, s32);
 extern void fn_80074A6C(void);

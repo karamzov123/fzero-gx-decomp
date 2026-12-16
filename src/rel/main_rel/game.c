@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dol/gxutil.h"
 #include "dolphin/os/OSTime.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
@@ -2245,7 +2246,6 @@ extern void fn_8006CE1C(f32);
 extern void fn_8006E294(void *);
 extern void fn_8006EF10(void *, s16 *, s16 *);
 extern void fn_800713E0(void *, void *);
-extern void fn_80072558(void);
 extern void fn_80074D18(u32);
 extern s32 ghost_test_record_flag0(s32 arg);
 extern u8 lbl_1_bss_17AC;

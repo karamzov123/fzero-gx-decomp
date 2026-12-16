@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
@@ -2723,12 +2724,9 @@ extern void fn_800713E0(u32, u32);
 extern u32 fn_80071470(u32, u32);
 extern u32 fn_80071718(u32);
 extern void fn_80072270(void *);
-extern void fn_80072558(void);
 extern void fn_800737E4(void *, s32);
-extern u32 fn_80074188(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
 extern void fn_80074300();
 extern void fn_80074438(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
-extern void fn_80074918(u8 arg0, s32 arg1, u8 arg2);
 extern u32 fn_80074A7C(u32 arg0);
 extern u32 fn_80077BD4(void *);
 extern u32 fn_80077D40(void *);

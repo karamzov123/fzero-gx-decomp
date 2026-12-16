@@ -1,4 +1,5 @@
 #include "version.h"
+#include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
 #include "types.h"
@@ -44,31 +45,11 @@ extern void GXBegin(u32, u32, u32);
 extern f32 lbl_8006D188(s32);
 extern void fn_8006E5FC(RenderQuat *);
 extern void fn_8006EB4C(RenderQuat *, RenderQuat *, RenderQuat *, f32);
-extern void fn_800720B0(u32);
-extern void fn_8007245C(u32);
-extern void fn_80072558(void);
 extern void fn_800725DC(GXColor);
 extern void fn_80072614(GXColor);
-extern void fn_80072864(u32);
-extern void fn_800728A8(s32, s32, s32, s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072CC4(s32, s32, s32, s32, s32);
-extern void fn_80072D64(s32, s32, s32, s32, u8, s32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_800734A8(s32, s32, s32, s32);
-extern void fn_800735C8(s32, s32);
-extern void fn_80073620(s32, s32);
-extern void fn_80073678(u32);
 extern void fn_800736C0(s32, GXColor);
-extern void fn_80073778(void *, s32);
-extern void fn_80073898(u32);
-extern void fn_80073C6C(s32);
 extern void fn_800744F8(GXColor, u32);
-extern void fn_800745A4(u32, s32, s32, u32, u32, u32);
-extern void fn_80074660(u32);
 extern void fn_800746A8(u32, u32);
-extern void fn_80074788(u32);
-extern void fn_80074918(u8, s32, u8);
 extern void fn_800791E8(void *, void *, u32);
 extern void fn_800793D4(void *, int, u32);
 extern void fn_800794F0(void *, void *, u32);
