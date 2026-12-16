@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/vi.h"
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
 #include "version.h"
@@ -6,8 +7,6 @@
 #include "rel/main_rel/reset.h"
 
 extern s32 fn_1_B7E48(void);
-extern void VIWaitForRetrace(void);
-extern void VISetBlack(int arg0);
 extern void fn_8006B224(void);
 extern void fn_8006FFCC(int arg0);
 extern void fn_8006FDEC(void);

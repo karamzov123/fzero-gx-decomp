@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/vi.h"
 #include "dol/mem_util.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
@@ -1677,7 +1678,6 @@ extern void fn_1_131004(void);
 extern void fn_1_451E4(void);
 extern void fn_1_3308(void);
 extern void fn_1_D3214(void);
-extern void VIWaitForRetrace(void);
 extern s32 fn_1_13018(void);
 extern void fn_8006FDEC(void);
 extern u32 fn_1_46C60(void);

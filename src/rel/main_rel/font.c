@@ -3,6 +3,8 @@
  * fn_1_4B6D4, fn_1_4B788 and fn_1_4C16C fuse multiply-adds that retail does not have (57, 646, 36, 36 and
  * 709 words off), and no function of the TU needs it on. sprite.c shows the same (fn_1_530C8, fn_1_539CC). */
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dolphin/os/OSArena.h"
 #include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
@@ -258,8 +260,6 @@ extern void ARQPostRequest(ARQRequest *, u32, u32, u32, void *, u32, u32, ARQCal
 extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
 extern u32 OSAllocFromArenaHi(u32, u32);
 extern u32 OSAllocFromArenaLo(u32, u32);
-extern u32 OSGetArenaHi(void);
-extern void OSSetArenaHi(u32);
 extern const FontPacket lbl_1_rodata_26F8;
 extern void fn_1_47F74(s32);
 extern void fn_1_48140(u16);
@@ -276,7 +276,6 @@ extern u32 fn_80006D1C(MsgData *, void *, u32, u32);
 extern u32 fn_80006DE8(MsgData *);
 extern u32 ARQSetChunkSize(u32);
 extern u32 ARQGetChunkSize(void);
-extern void GXBegin(u32, u32, u32);
 extern void GXSetTevColor(u32, FontColor);
 extern int vsprintf(char *buf, const char *format, __va_list args);
 extern u16 lbl_1_bss_96A;
@@ -2724,7 +2723,7 @@ void fn_1_4B8DC(void)
     s32 flag;
     s32 tmp_call2;
 
-    arenaHi = OSGetArenaHi();
+    arenaHi = (u32)OSGetArenaHi();
 
     tmp_call2 = fn_80006B70(src, &msg);
     if (tmp_call2 == 0) {
@@ -2751,7 +2750,7 @@ void fn_1_4B8DC(void)
     }
 
     ARQSetChunkSize(q);
-    OSSetArenaHi(arenaHi);
+    OSSetArenaHi((void *)arenaHi);
 }
 
 void fn_1_4BA24(u8 arg0, s32 arg1, void *arg2)

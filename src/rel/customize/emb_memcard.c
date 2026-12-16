@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
@@ -38,7 +39,6 @@ extern void fn_1_BC310(MemcardWork *);
 extern void fn_1_C0510(MemcardWork *);
 extern void fn_1_C1394(MemcardWork *);
 extern u32 fn_3_1307C(void);
-extern void GXBegin(s32, s32, s32);
 extern void GXSetTevColor(s32, GXColor);
 void fn_3_C128(void);
 void fn_3_C188(void);

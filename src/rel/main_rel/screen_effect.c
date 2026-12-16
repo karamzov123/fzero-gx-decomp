@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "ppc_intrinsics.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
@@ -286,14 +287,11 @@ extern void fn_800738E0(s32 arg0, s32 arg1, s32 arg2);
 extern void fn_800739E0(s32 index, s32 arg1, s32 arg2);
 extern void fn_80073A58(int index, void *arg, s8 value);
 extern void fn_80073D60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern void GXLoadTexMtxImm(void *, u32, u32);
 extern void GXSetAlphaCompare(s32, s32, s32, s32, s32);
 extern u16 fn_1_A5DB0(void);
-extern void GXBegin(u32 type, u32 vtxfmt, u16 nverts);
 extern void fn_1_76448(struct fn_1_76448_Arg0 *, u32);
 extern void fn_1_7880C(void);
 extern void fn_1_788B0();
-extern void GXInvalidateTexAll(void);
 extern u32 GXCopyTex(u32, u32);
 extern void fn_80074300();
 extern void fn_80074438(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
@@ -308,8 +306,6 @@ extern u32 GXGetTexBufferSize(u16, u16, u32, Sig_GXGetTexBufferSize_GXBool, u8);
 extern void GXInitTexObj(Sig_GXInitTexObjLOD_GXTexObj *obj, void *image, u16 width, u16 height, Sig_GXInitTexObj__GXTexFmt format, Sig_GXInitTexObj__GXTexWrapMode wrap_s, Sig_GXInitTexObj__GXTexWrapMode wrap_t, u8 mipmap);
 extern void GXInitTexObjLOD(Sig_GXInitTexObjLOD_GXTexObj *obj, Sig_GXInitTexObjLOD_GXTexFilter min_filt, Sig_GXInitTexObjLOD_GXTexFilter mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, Sig_GXInitTexObjLOD_GXBool bias_clamp, Sig_GXInitTexObjLOD_GXBool do_edge_lod, Sig_GXInitTexObjLOD_GXAnisotropy max_aniso);
 extern u32 lbl_801A63C0;
-extern void GXSetViewport(f32 left, f32 top, f32 width, f32 height, f32 near_z, f32 far_z);
-extern void GXGetViewportv(f32* out);
 extern void fn_1_77238(void);
 extern void fn_1_772E0(void);
 extern void fn_1_77384(fn_1_77384_Work *work);

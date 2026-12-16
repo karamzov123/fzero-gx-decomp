@@ -1,12 +1,9 @@
 /* Metrowerks runtime: the C library's system allocator on the Dolphin OS heap. The first call creates the
    default heap from the whole arena. */
 #include "types.h"
+#include "dolphin/os/OSArena.h"
 #include "dolphin/os/OSError.h"
 #include "dolphin/os/OSAlloc.h"
-
-extern void *OSGetArenaLo(void);
-extern void *OSGetArenaHi(void);
-extern void OSSetArenaLo(void *);
 
 static void InitDefaultHeap(void) {
     void *arenaLo;

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
@@ -104,19 +105,12 @@ u8 lbl_1_data_3EFB0[4] = {0};
 extern u32 GXGetTexBufferSize(u16, u16, u32, u8, u8);
 extern void GXInitTexObj(void *, void *, u32, u32, u32, u32, u32, u32);
 extern void GXInitTexObjLOD(void *, u32, u32, f32, f32, f32, u8, u8, u32);
-extern void GXLoadTexMtxImm(void *, u32, u32);
-extern void GXGetScissor(u32 *left, u32 *top, u32 *width, u32 *height);
-extern void GXGetProjectionv(f32 *out);
-extern void GXInvalidateTexAll(void);
 extern void PSMTXScale(void *, f32, f32, f32);
 extern void C_MTXFrustum(void *, f32, f32, f32, f32, f32, f32);
 extern void fn_80007C2C(void);
 extern void C_MTXLightFrustum(f32 *out, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9);
-extern void GXBegin(u32 type, u32 vtxfmt, u16 nverts);
 extern void GXCopyTex(void *, u8);
 extern u32 GXSetTevColor(u32, void *);
-extern void GXSetViewport(f32 left, f32 top, f32 width, f32 height, f32 near_z, f32 far_z);
-extern void GXGetViewportv(f32 *out);
 extern void fn_8006F1F0(CasVec *, CasVec *, CasVec *);
 extern void fn_80072270(void *);
 extern void fn_800736C0(u32, void *);

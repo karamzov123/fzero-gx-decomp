@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
@@ -38,7 +39,6 @@ extern int fn_1_B7E98(int);
 extern void fn_1_F7954(void);
 extern void fn_1_B7CE4(int, void *);
 extern void fn_1_AA6D8(int, int, void *);
-extern void GXBegin(u32, u32, u32);
 extern void GXSetTevColor(s32, void *);
 extern u8 lbl_1_bss_7F0C0[];
 extern u32 lbl_1_bss_718C0;

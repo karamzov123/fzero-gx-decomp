@@ -1,5 +1,7 @@
 /* Model display: matrix palettes, display-list drawing and model archives. */
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dolphin/os/OSArena.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dolphin/os/OSError.h"
@@ -82,11 +84,8 @@ AvDrawCallback lbl_801A6D90;
 
 extern void *lbl_801A6D00; /* mathutil's matrix A */
 
-extern void GXInvalidateVtxCache(void);
 extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 maxLod);
 extern void GXSetCurrentMtx(u32 id);
-extern u8 *OSGetArenaHi(void);
-extern void OSSetArenaHi(void *);
 extern void GXResetWriteGatherPipe(void);
 extern void __GXSetDirtyState(void);
 extern void fn_80070D94(void);

@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
@@ -353,7 +354,6 @@ extern FontDrawPacket lbl_1_rodata_26F8;
 extern void fn_1_51914(const FontDrawPacket *src);
 extern void fn_1_51990(void *obj);
 extern void fn_1_D07E0(f32 arg0, f32 arg1, f32 arg2);
-extern void GXSetViewport(f32 left, f32 top, f32 width, f32 height, f32 near_z, f32 far_z);
 extern void GXGetTexObjAll(const Sig_fn_80036070_Fn80036070Data *, u32 *, u16 *, u16 *, u32 *, u32 *, u32 *, u8 *);
 extern void fn_8006F120(Vec3 *arg0, Vec3 *arg1);
 extern f32 fn_8006F774(f32 arg0, f32 arg1);
@@ -363,9 +363,6 @@ extern u8 fn_1_5348(void);
 extern void fn_1_550A8(void);
 extern void fn_1_7926C(s32 arg0);
 extern void fn_1_550E0(void);
-extern void GXGetViewportv(f32* out);
-extern void GXGetScissor(u32 *left, u32 *top, u32 *width, u32 *height);
-extern void GXGetProjectionv(f32* out);
 extern void fn_80072270(f32 *);
 extern void lbl_8006E0C8(void *);
 extern void fn_1_7E8F4(void);

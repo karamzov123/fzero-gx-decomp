@@ -1,4 +1,6 @@
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dolphin/vi.h"
 #include "dol/gxutil.h"
 #include "font.h"
 #include "dolphin/os/OSError.h"
@@ -51,15 +53,10 @@ extern ProgPad lbl_1_bss_D58;
 extern s32 OSGetResetCode(void);
 extern u32 OSGetProgressiveMode(void);
 extern void OSSetProgressiveMode(s32 mode);
-extern u32 VIGetDTVStatus(void);
-extern u32 VIGetTvFormat(void);
 extern void VIConfigure(GXRenderModeObj *rmode);
-extern void VIWaitForRetrace(void);
-extern void VIFlush(void);
 extern void GXAdjustForOverscan(GXRenderModeObj *rmIn, GXRenderModeObj *rmOut, u16 hor, u16 ver);
 extern void GXSetCopyFilter(u8 aa, u8 *pattern, u8 vf, u8 *filter);
 extern void GXCopyDisp(void *buf, u8 flag);
-extern void GXSetViewport(f32 x, f32 y, f32 w, f32 h, f32 nearZ, f32 farZ);
 extern void fn_8006CE1C(f32 value);
 extern void fn_80070620(s32 value);
 extern void fn_8007423C(u32 x, u32 y, u32 w, u32 h);

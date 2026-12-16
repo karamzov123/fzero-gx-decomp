@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dolphin/gx/GXStruct.h"
@@ -30,14 +31,11 @@ extern void fn_1_A714C(f32 *a, f32 *b, f32 *c, f32 *d);
 extern void fn_1_A7024(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
 extern void fn_800737E4(Mtx44 m, s32 type);
 extern void C_MTXOrtho(Mtx44 m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 f);
-extern void GXLoadPosMtxImm(u32 *m, u32 id);
 extern void GXSetCurrentMtx(u32 value);
 extern void fn_8006F1F0(Vec *pos, Vec *up, Vec *at);
 extern void fn_8007264C(u32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4);
 extern void fn_800746A8(u8 value, s32 arg);
 extern void fn_80074718(u8 value, s32 arg);
-extern void GXBegin(u32 arg0, u32 arg1, u32 arg2);
-
 void fn_1_A9FFC(s16 x, s16 y, s16 w, s16 h, GXColor color);
 
 DebugDraw lbl_1_bss_71690;

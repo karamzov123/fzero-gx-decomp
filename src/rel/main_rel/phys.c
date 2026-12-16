@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
 #include "rel/main_rel/course_background.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "font.h"
 #include "dol/mathutil.h"
@@ -194,7 +195,6 @@ extern void fn_1_8CED0(void* object, s32 value0, s32 value1);
 extern void fn_1_8D0A4(void* object);
 extern void C_MTXLightFrustum(f32 *out, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9);
 extern void lbl_8006DFFC(void *, void *, void *);
-extern void GXLoadTexMtxImm(void *, u32, s32);
 extern f32 fn_1_A6FE8(void);
 extern s32 fn_1_E8938(u32 arg0, u32 arg1);
 extern void fn_1_9C724(void);

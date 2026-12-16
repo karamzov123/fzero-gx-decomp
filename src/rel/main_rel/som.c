@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/vi.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
@@ -391,8 +392,6 @@ extern void fn_1_1383C(void);
 extern void fn_8000659C(void);
 extern void fn_1_3308(void);
 extern void fn_1_D3214(void);
-extern void VIWaitForRetrace(void);
-
 typedef struct {
     u8 _0[0x2328];
     volatile u32 w2328;   // 0x2328  read cursor (active buffer)

@@ -1,5 +1,8 @@
 /* Game entry: boot, module loading and the variables every module shares. */
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dolphin/vi.h"
+#include "dolphin/os/OSArena.h"
 #include "dol/gxutil.h"
 #include "dolphin/os/OSTime.h"
 #include "msl/string.h"
@@ -66,8 +69,6 @@ extern s32 DVDClose(DVDFileInfo *);
 extern u32 PADInit(void);
 extern u32 PADSetAnalogMode(u32);
 extern u32 fn_8006B188(void);
-extern void *OSGetArenaHi(void);
-extern void OSSetArenaHi(void *);
 extern void OSLink(void *, u32);
 extern s32 OSUnlink(void *);
 extern u32 fn_800793D4(void *, u32, u32);
@@ -109,15 +110,11 @@ extern RenderMode lbl_8019E150;
 
 extern u32 OSGetEuRgb60Mode(void);
 extern void OSSetEuRgb60Mode(u32);
-extern s32 VIGetTvFormat(void);
 extern void VIConfigure(RenderMode *);
-extern void VIFlush(void);
-extern void VIWaitForRetrace(void);
 extern void GXAdjustForOverscan(RenderMode *, RenderMode *, u16, u16);
 extern f32 GXGetYScaleFactor(u16, u16);
 extern u32 GXSetDispCopyYScale(f32);
 extern void GXCopyDisp(void *, u8);
-extern void GXSetViewport(f32, f32, f32, f32, f32, f32);
 extern void GXSetCopyFilter(u8, u8 (*)[2], u8, u8 *);
 extern void fn_8007423C(u32, u32, u32, u32);
 extern void fn_800743C4(s32, u32);

@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and dot products of the math library's inline-asm kernels. */
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
@@ -2632,11 +2633,8 @@ typedef struct fn_1_68054_EffectEntry {
     fn_1_68054_EffectObject *owner;
 } fn_1_68054_EffectEntry;
 
-extern void GXGetProjectionv(f32 *);
 extern u32 GXGetTexBufferSize(u16, u16, u32, u32, u8);
 extern void GXInitTexObj(void *, void *, u16, u16, s32, s32, s32, u8);
-extern void GXLoadPosMtxImm(void *,u32);
-extern void GXLoadTexMtxImm(f32 *, u32, u32);
 extern u32 camera_forward_status(void);
 extern s16 camera_get_entry_field_0xa4(u32);
 extern s16 camera_get_mode(void);
@@ -2706,10 +2704,7 @@ extern int fn_1_9F914(const void *, const void *);
 extern s32 fn_1_9F9A4(void *);
 extern f32 fn_1_A71AC(void);
 extern void fn_1_A8E78(const char *);
-extern void GXBegin(u32,u32,u32);
 extern void GXCopyTex(void *, u8);
-extern void GXSetViewport(f32, f32, f32, f32, f32, f32);
-extern void GXGetViewportv(void *);
 extern void fn_8006E250(void *, void *);
 extern void fn_8006E294(void *);
 extern void fn_8006E2B0(Fn5D91CVec *, Fn5D91CVec *);

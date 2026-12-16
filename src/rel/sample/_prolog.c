@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSArena.h"
 #include "dolphin/os/OSTime.h"
 #include "msl/string.h"
 #include "ppc_intrinsics.h"
@@ -15,8 +16,6 @@ extern int DVDClose(struct PrologFile *);
 extern void *OSAllocFromArenaHi(u32,u32);
 extern u32 fn_80006354(struct PrologFile *,void *,u32,u32);
 extern u32 sample_lz_decode(void *,void *);
-extern void *OSGetArenaLo(void);
-extern void OSSetArenaLo(void *);
 extern struct PrologModule *OSAllocFromArenaLo(u32,u32);
 extern u32 OSLinkFixed(struct PrologModule *,void *);
 static inline u32 next_key(u64 state) {

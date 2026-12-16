@@ -11,9 +11,8 @@
 #include <dolphin/os/OSError.h>
 #include <dolphin/os/OSModule.h>
 #include <dolphin/os/OSReset.h>
+#include <dolphin/os/OSArena.h>
 
-
-void* OSGetArenaHi(void);
 
 void OSClearContext(register OSContext *context);
 void OSClearStack(u8 val);

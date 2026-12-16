@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
@@ -2573,10 +2574,7 @@ typedef struct Fn198104Obj {
 } Fn198104Obj;
 
 extern void C_MTXPerspective(f32 *out, f32 a1, f32 a2, f32 a3, f32 a4);
-extern void GXGetProjectionv(f32* out);
-extern void GXGetScissor(u32 *left, u32 *top, u32 *width, u32 *height);
 extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 arg2, u32 arg3, u32 arg4);
-extern void GXInvalidateTexAll(void);
 extern s32 __cvt_fp2unsigned(f32);
 extern s16 camera_get_entry_field_0xa4(u32);
 extern s32 camera_get_values(f32 *, f32 *);
@@ -2713,8 +2711,6 @@ extern void fn_80008204(void *);
 extern u32 fn_800084E8(Sig_fn_80036070_Fn80036070Data *, void *);
 extern void GXCopyTex(u32, u8);
 extern void GXGetTexObjAll(Sig_fn_80036070_Fn80036070Data *, u32 *, u16 *, u16 *, u32 *, u32 *, u32 *, u8 *);
-extern u32 GXSetViewport();
-extern void GXGetViewportv(f32* out);
 extern s16 fn_8006F394(void);
 extern s32 fn_8006FDEC(void);
 extern void fn_8006FEFC(void);

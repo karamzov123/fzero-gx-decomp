@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
@@ -80,18 +81,11 @@ extern ShadowMtx *lbl_801A6D00;
 extern void *GXGetTexBufferSize(int, int, int, int, int);
 extern void GXInitTexObj(void *, void *, int, int, int, int, int, int);
 extern void GXInitTexObjLOD(void *, int, int, f32, f32, f32, int, int, int);
-extern void GXGetScissor(u32 *, u32 *, u32 *, u32 *);
-extern void GXGetProjectionv(void *);
-extern void GXInvalidateTexAll(void);
 extern void GXSetAlphaCompare(u32, u32, u32, u32, u32);
-extern void GXLoadPosMtxImm(void *, int);
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
 extern void fn_80007C2C(void);
-extern void GXBegin(u32 size, u32 heap, u32 alignment);
 extern void GXCopyTex(void *, s32);
 extern u32 GXSetTevColor(u32, void *);
-extern void GXSetViewport(f32, f32, f32, f32, f32, f32);
-extern void GXGetViewportv(void *);
 extern void lbl_8006D848(f32);
 extern void lbl_8006D89C(f32, f32);
 extern void lbl_8006DC6C(void *);

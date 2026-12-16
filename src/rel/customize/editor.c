@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mem_util.h"
 #include "rel/main_rel/heap.h"
@@ -52,7 +53,6 @@ extern f32 lbl_8006D188(s32);
 extern s32 fn_1_4FC50(const FontDrawPacket *, u32, u16, u16, void *);
 extern u16 fn_1_48690(u32);
 extern void fn_1_52690(const FontDrawPacket *, FontVertex *);
-extern void GXInvalidateTexAll(void);
 extern s8 fn_1_A5DC4(void);
 extern void fn_1_A9868(void);
 extern void fn_1_A9FFC(s16, s16, s16, s16, GXColor);

@@ -1,4 +1,6 @@
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dolphin/vi.h"
 #include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mem_util.h"
@@ -226,7 +228,6 @@ extern u8 fn_1_40ED4(void);
 extern void ADXT_Stop(void *);
 extern void ADXT_Pause(void *, s32);
 extern void ARQPostRequest(ARQRequest *, u32, u32, u32, u32, void *, u32, void (*)(u32));
-extern void GXInvalidateTexAll(void);
 extern u32 GXGetTexBufferSize(u16, u16, u32, u8, u8);
 extern void GXInitTexObj(GXTexObj *, void *, u16, u16, u32, u32, u32, u8);
 extern void GXInitTexObjLOD(GXTexObj *, u32, u32, f32, f32, f32, u8, u8, u32);
@@ -234,7 +235,6 @@ extern void GXInitTexObjLOD(GXTexObj *, u32, u32, f32, f32, f32, u8, u8, u32);
 extern u32 OSGetEuRgb60Mode(void);
 #endif
 extern u32 VIGetNextField(void);
-extern void VIWaitForRetrace(void);
 extern char *strchr(const char *, int);
 extern s32 sscanf(const char *, const char *, ...);
 extern u32 fn_800068F4(void (*)(void));
@@ -248,7 +248,6 @@ extern void GXSetTevColorS10(u32, GXColorS10 *);
 extern void fn_800736C0(u32, GXColor *);
 extern void fn_800729B0(s32, s32, s32, s32, s32);
 extern void fn_8007264C(u32, s32, s32, s32, u8);
-extern void GXBegin(u32, u32, u32);
 extern void fn_80072808(void);
 
 void fn_5_200(void);

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
@@ -20,7 +21,6 @@ typedef struct SplineMain {
     f32 unk_168;
 } SplineMain;
 extern void GXInitTexObjLOD(void *texObj, int minFilter, int magFilter, f32 minLod, f32 maxLod, f32 lodBias, int biasClamp, int edgeLod, int maxAniso);
-extern void GXLoadTexMtxImm(void *, u32, u32);
 extern void fn_800738E0(s32 arg0, s32 arg1, s32 arg2);
 extern void fn_800739E0(s32 index, s32 arg1, s32 arg2);
 extern void fn_80073A58(int index, void *arg, s8 value);
@@ -57,7 +57,6 @@ typedef struct {
 
 extern void GXInitTexObjLOD(void *texObj, int minFilter, int magFilter, f32 minLod,
                             f32 maxLod, f32 lodBias, int biasClamp, int edgeLod, int maxAniso);
-extern void GXLoadTexMtxImm(void *, u32, u32);
 extern void fn_800738E0(s32, s32, s32);
 extern void fn_800739E0(s32, s32, s32);
 extern void fn_80073A58(int index, void *arg, s8 value);

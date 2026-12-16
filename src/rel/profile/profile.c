@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file. */
 #include "rel/profile/profile_modes.h"
+#include "dolphin/vi.h"
 #include "dol/gxutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
@@ -3976,8 +3977,6 @@ extern void fn_1_469BC(void);
 extern void fn_1_48140(int);
 extern void fn_1_8D168(ProfileSlot *);
 extern void fn_1_D3214(void);
-extern void VIWaitForRetrace(void);
-
 void _epilog(void) {
     s16 i;
 

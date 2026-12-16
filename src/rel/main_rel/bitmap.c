@@ -1,4 +1,6 @@
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dolphin/os/OSArena.h"
 #include "dolphin/os/OSCache.h"
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
@@ -22,8 +24,6 @@ extern void fn_8006FDEC(void);
 extern void fn_1_4DDC0(void);
 extern void fn_1_4F724(void);
 extern s32 fn_1_45730(void *, void *);
-extern u32 OSGetArenaHi(void);
-extern void OSSetArenaHi(u32);
 extern u32 OSAllocFromArenaLo(u32, u32);
 extern u32 OSAllocFromArenaHi(u32, u32);
 extern s32 fn_1_45B2C(void *);
@@ -35,8 +35,6 @@ typedef enum { GX_TF_I4, GX_TF_I8, GX_TF_IA4, GX_TF_IA8, GX_TF_RGB565, GX_TF_RGB
 typedef struct { u32 dummy[8]; } GXTexObj;
 typedef enum { GX_CLAMP, GX_REPEAT, GX_MIRROR, GX_MAX_TEXWRAPMODE } GXTexWrapMode;
 extern void GXInitTexObj(GXTexObj *, void *, u16, u16, GXTexFmt, GXTexWrapMode, GXTexWrapMode, u8);
-extern void GXInvalidateTexAll(void);
-
 s32 fn_1_47AD4(BitmapResource *arg0, s32 arg1, s32 arg2, s32 arg3);
 void fn_1_48214(s32 index, s32 enabled);
 void fn_1_48418(int index);
@@ -105,7 +103,7 @@ s32 fn_1_47AD4(BitmapResource *arg0_bmp,s32 arg1,s32 arg2,s32 arg3) {
   sizeB=(PPC_LWBRX(lbl_1_bss_3E000,4)+0x1F)&~0x1F;
   if(arg3!=0) {
    if(arg2!=0) {
-    arena=OSGetArenaHi();
+    arena=(u32)OSGetArenaHi();
     dst=OSAllocFromArenaLo(sizeB+0x10,0x20);
     tmp=OSAllocFromArenaHi(sizeA,0x20);
    } else dst=(u32)fn_1_45D0(handle,sizeB+0x10, (const char *)lbl_1_data_1A368,VERSION_SELECT(0x12F, 307, 0x12F));
@@ -118,7 +116,7 @@ s32 fn_1_47AD4(BitmapResource *arg0_bmp,s32 arg1,s32 arg2,s32 arg3) {
    fn_1_12860(tmp,hdr);
   } else if(fn_1_12F78((void *)name,hdr)==0) return 0;
   DCFlushRange((void *)hdr,sizeB);
-  if(arg2!=0) OSSetArenaHi(arena);
+  if(arg2!=0) OSSetArenaHi((void *)arena);
  } else {
   sizeC=(fn_1_45B2C(&info)+0x1F)&~0x1F;
   if(arg3!=0) {

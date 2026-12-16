@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
@@ -3113,8 +3114,6 @@ typedef struct Fn198104Obj {
 } Fn198104Obj;
 
 extern void ADXT_Stop(u32 arg0);
-extern void GXInvalidateTexAll(void);
-extern void GXLoadPosMtxImm(const void *, u32);
 extern void *camera_get_state_object(void);
 extern void camera_update_state(void *);
 extern u8 fn_15_5864(void);
@@ -3177,7 +3176,6 @@ extern void fn_1_B81C(Vec3 *, Vec3 *, s32);
 extern void fn_80007AB4(u8 *arg0);
 extern void fn_80009CAC(void *, u32);
 extern u32 fn_80009FB4(void *);
-extern void GXBegin(u32, u32, u32);
 extern void ADXT_StartFname(ADXTHandle *, u32);
 extern void fn_8006E250(void *, void *);
 extern void fn_800711A8(u32);

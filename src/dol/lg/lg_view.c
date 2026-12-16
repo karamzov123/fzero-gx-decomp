@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dolphin/gx.h"
@@ -17,9 +18,7 @@ GXColor lbl_801A6CA8;
 f32 lbl_801A6CA4;
 f32 lbl_801A6CA0;
 
-extern void GXLoadPosMtxImm(void *, u32);
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
-extern void GXBegin(u32, u32, u32);
 extern u32 GXSetTevColor(u32, void *);
 extern void fn_800737E4(void *, s32);
 void fn_8006CE44(void);

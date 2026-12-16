@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
@@ -170,8 +171,6 @@ extern s16 lbl_8006D24C(f32 y, f32 x);
 extern void lbl_8006E0C8(BgAurVec *offset);
 extern void fn_8006E294(BgAurVec *pos);
 extern void mathutil_mtxA_rotate_z(s16 angle);
-extern void GXBegin(u32 primitive, u32 format, u32 count);
-extern void GXLoadPosMtxImm(u32 mtx, u32 id);
 extern void fn_800736C0(u32 reg, BgAurColor color);
 void fn_1_150C8C(BgAurWork *work);
 void fn_1_150CEC(BgAurWork *work);
@@ -596,7 +595,7 @@ static void bg_aur_motes_draw(BgAurMotes *motes) {
     fn_800724C8();
     fn_8007245C(0x2200);
     lbl_8006D758();
-    GXLoadPosMtxImm((u32)lbl_801A6D00, 0);
+    GXLoadPosMtxImm((const void *)lbl_801A6D00, 0);
 
     color.r = 0;
     color.g = 0;

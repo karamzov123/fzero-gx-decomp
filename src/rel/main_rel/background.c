@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
@@ -310,7 +311,6 @@ extern u32 fn_1_7A240(void *, void *, void *, void *, f32);
 extern void lbl_8006D1BC(s16, f32 *, f32 *);
 extern u32 lbl_8006D9E8(f32, f32, f32);
 extern u32 mathutil_mtxA_rotate_z(u32);
-extern void GXInvalidateTexAll(void);
 extern void fn_1_566EC(int enable, u8 alpha);
 extern void fn_1_9CCE8(s32 arg0);
 extern void fn_1_9CD6C(void *arg0, f32 arg1);

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
@@ -18,7 +19,6 @@ Obj_1_bss_6EA88 lbl_1_bss_6EA88 __attribute__((aligned(8)));
 extern u32 lbl_801A6D00;
 extern void fn_1_9F164(void *);
 extern void fn_1_9F4B4(void *);
-extern void GXLoadPosMtxImm(u32, u32);
 extern void lbl_8006D9D8(void *);
 extern void lbl_8006D7B0(void);
 extern void lbl_8006D848(f32);
@@ -186,7 +186,7 @@ void fn_1_9FA18(void) {
     fn_800720B0(0);
     fn_800728A8(1, 1, 1, 0);
     lbl_8006D758();
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm((const void *)lbl_801A6D00, 0);
     fn_800724C8();
     fn_8007245C(0x2200);
     for (i = 0, off = 0; i < mgr->unk_C; off += 0x40, i++) {

@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
@@ -148,9 +149,6 @@ void fn_1_FA898(void) {
 
 extern void fn_1_A714C(f32 *, f32 *, f32 *, f32 *);
 extern void C_MTXLightPerspective(f32 *, f32, f32, f32, f32, f32, f32);
-extern void GXGetScissor(u32 *, u32 *, u32 *, u32 *);
-
-
 void fn_1_FA89C(SplineMain *arg0) {
     SplineEntry *v4;
     u8 *v3;
@@ -237,8 +235,6 @@ extern void mathutil_mtxA_rotate_x(s32);
 extern void lbl_8006DBE4(void);
 extern void fn_8006F900(Vec3 *, Sig_fn_8006F900_Fn8006F900Data *, f32);
 extern void lbl_8006DFD8(void *);
-extern u32 GXLoadTexMtxImm(u32, u32, u32);
-extern void GXBegin(u32, u32, u32);
 extern void lbl_8006DC20(void);
 
 
@@ -365,7 +361,7 @@ done:
                     lbl_8006DB30();
                     lbl_8006DFD8(matrix);
                     lbl_8006DFD8((list->matrix[i]));
-                    GXLoadTexMtxImm(lbl_801A6D00, 30, 0);
+                    GXLoadTexMtxImm((const void *)lbl_801A6D00, 30, 0);
                     GXBegin(128, 0, 4);
                     GXPosition3f32(vertices[0].x, vertices[0].y, vertices[0].z);
                     GXPosition3f32(vertices[1].x, vertices[1].y, vertices[1].z);

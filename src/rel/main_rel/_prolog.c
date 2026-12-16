@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSArena.h"
 #include "dolphin/os/OSTime.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mem_util.h"
@@ -50,10 +51,6 @@ extern u32 lbl_801A66C0;
 extern u32 lbl_801A66C4;
 extern u32 lbl_801A66C8;
 
-extern u32 OSGetArenaLo(void);
-extern u32 OSGetArenaHi(void);
-extern void OSSetArenaLo(u32 arena_lo);
-extern void OSSetArenaHi(u32 arena_hi);
 extern void CARDInit(void);
 extern void GXClearGPMetric(void);
 extern f32 fn_1_A6FE8(void);
@@ -530,13 +527,13 @@ void fn_1_668(void) {
     u32 arena_lo;
     u32 aligned_lo;
 
-    arena_lo = OSGetArenaLo();
+    arena_lo = (u32)OSGetArenaLo();
     OSGetArenaHi();
     *lbl_1_data_8.arena_lo = arena_lo;
     aligned_lo = (arena_lo + lbl_1_data_8.arena_lo_size + 0x1f) & ~0x1f;
     *lbl_1_data_8.aligned_lo = aligned_lo;
     aligned_lo = (aligned_lo + lbl_1_data_8.aligned_lo_size + 0x1f) & ~0x1f;
-    OSSetArenaLo(aligned_lo);
+    OSSetArenaLo((void *)aligned_lo);
 }
 
 struct fn_1_6D4_Data {
@@ -682,8 +679,8 @@ void fn_1_814(void *raw_arg0) {
         v2 = unk_4 & ~0x1F;
 #if VERSION == VERSION_PAL
         if (s_gmo_buffer == 0) {
-            v3 = OSGetArenaHi() - 0x2800;
-            OSSetArenaHi(v3);
+            v3 = (u32)OSGetArenaHi() - 0x2800;
+            OSSetArenaHi((void *)v3);
             s_gmo_buffer = v3;
         } else {
             v3 = s_gmo_buffer;
@@ -691,11 +688,11 @@ void fn_1_814(void *raw_arg0) {
         fn_1_458A0(&loc_8, v3, v2, 0);
         fn_1_45850(&loc_8);
 #else
-        t3 = OSGetArenaHi();
+        t3 = (u32)OSGetArenaHi();
         v3 = t3 - v2;
         fn_1_458A0(&loc_8, v3, v2, 0);
         fn_1_45850(&loc_8);
-        OSSetArenaHi(v3);
+        OSSetArenaHi((void *)v3);
 #endif
     }
     fn_1_15B970(v3);
@@ -788,9 +785,9 @@ void fn_1_95C(void) {
     path[10] = 0;
 
     size = fn_1_15C35C(60, 400, 0, 576); /* 0x6000 */
-    data = (u8 *)((OSGetArenaHi() - size) & ~0xFFF);
+    data = (u8 *)(((u32)OSGetArenaHi() - size) & ~0xFFF);
     if (fn_1_12B88(path, data, data - 0x2000) != 0) {
-        OSSetArenaHi((u32)data);
+        OSSetArenaHi(data);
         fn_80008BEC(path, 0, 12);
         /* 0x23800000, 0x6000 */
         fn_800074C4(fn_1_15C35C(224, 0x280000, 0xFF953892, 0x153892), data, fn_1_15C35C(60, 400, 0, 576), 0, 0, 3);

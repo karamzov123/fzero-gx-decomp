@@ -1,5 +1,8 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dolphin/vi.h"
+#include "dolphin/os/OSArena.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
@@ -80,23 +83,18 @@ u8 lbl_801A66D9;
 u8 lbl_801A66D8;
 #endif
 
-extern u32 GXLoadPosMtxImm(u32, u32);
 extern u32 GXSetTevColor(u32, GXColor);
 extern void fn_80071ED4(u32, f32, f32);
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
 extern void fn_800737E4(struct Mtx44Struct *, s32);
 extern void GXInitTexObj(GXTexObj *, void *, u16, u16, s32, s32, s32, u8);
-extern void GXInvalidateTexAll(void);
-extern void GXBegin(s32, s32, u16);
 extern u32 DVDReadAsyncPrio(u32, u32, u32, u32, u32, u32);
-extern u32 OSGetArenaHi(void);
 extern u32 OSGetFontEncode(void);
 extern void *OSAllocFromArenaHi(u32, u32);
 extern u32 OSLoadFont(OSFontHeader *, void *);
 extern void *OSAllocFromArenaLo(u32, u32);
 extern void OSGetFontTexel(u8 *, void *, u32, u32, u32 *);
 extern void DCStoreRange(void *, u32);
-extern void OSSetArenaHi(u32);
 extern s32 DVDGetDriveStatus(void);
 extern void fn_80007B68(void);
 extern s32 fn_8006FDEC(void);
@@ -106,10 +104,7 @@ extern s32 OSGetResetSwitchState(void);
 extern void PADRead(void *);
 extern void fn_8006B470(void *);
 extern u32 fn_8006FFCC(u32);
-extern void VIWaitForRetrace(void);
 extern void OSResetSystem(int, u32, int);
-extern void VISetBlack(u32);
-
 s32 fn_80006334(u8 *arg0);
 void fn_8000659C(void);
 void fn_80006914(void (*arg0)(void));
@@ -494,7 +489,7 @@ static void InitFontCache(void) {
     char **strings;
     s32 stringIndex;
 
-    arena = OSGetArenaHi();
+    arena = (u32)OSGetArenaHi();
     font = OSAllocFromArenaHi(0x10120, 32);
     temp = OSAllocFromArenaHi(0x3000, 32);
     OSLoadFont((OSFontHeader *)font, temp);
@@ -529,7 +524,7 @@ static void InitFontCache(void) {
             }
         }
     }
-    OSSetArenaHi(arena);
+    OSSetArenaHi((void *)arena);
 }
 #endif
 
@@ -557,7 +552,7 @@ void fn_80005EDC(void) {
     fn_80071ED4(0, 0.0f, 100.0f);
     fn_80072864(2);
     lbl_8006D758();
-    GXLoadPosMtxImm(lbl_801A6D00[0], 0);
+    GXLoadPosMtxImm((const void *)lbl_801A6D00[0], 0);
     C_MTXOrtho(&mtx, 0.0f, 480.0f, 0.0f, 640.0f, 0.0f, 100.0f);
     fn_800737E4(&mtx, 1);
     color.r = 255;
@@ -792,7 +787,7 @@ static inline void InitFontCache(void) {
         lbl_801A66F4 = lbl_8012205C;
         lbl_801A66F0 = 6;
     }
-    arena = OSGetArenaHi();
+    arena = (u32)OSGetArenaHi();
     if ((OSGetFontEncode() & 0xFFFF) == 1) {
         font = OSAllocFromArenaHi(0x90EE4, 32);
         temp = OSAllocFromArenaHi(0x4D000, 32);
@@ -831,7 +826,7 @@ static inline void InitFontCache(void) {
             lbl_801A66EC = count;
         }
     }
-    OSSetArenaHi(arena);
+    OSSetArenaHi((void *)arena);
     fn_80006914(fn_8000691C);
     fn_80006AEC(0);
 }

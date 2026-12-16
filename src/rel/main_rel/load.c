@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
 #include "msl/string.h"
@@ -73,8 +74,6 @@ extern void fn_1_3BDC(u32 arg0);
 extern u32 lbl_1_bss_958[2];
 
 extern u32 GXSetTevColor(u32, void *);
-extern void GXBegin(u32 type, u32 vtxfmt, u16 nverts);
-
 extern void fn_1_47EE4(s32 index);
 extern void fn_1_485C8(u32 arg0);
 extern void fn_1_48140(int index);

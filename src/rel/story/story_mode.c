@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/vi.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
@@ -221,7 +222,6 @@ extern void fn_1_50A90(FontDrawPacket *, u32, u32, u32, u32);
 extern void fn_1_51678(FontDrawPacket *, u32, s16, s16, s16, s16);
 extern char *strstr(const char *, const char *);
 
-extern void VIWaitForRetrace(void);
 extern void fn_80006E10(const char *);
 extern void fn_8006CE1C(f32);
 extern f32 lbl_8006D188(s32);

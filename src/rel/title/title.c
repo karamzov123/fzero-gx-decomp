@@ -1,4 +1,6 @@
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dolphin/vi.h"
 #include "dol/gxutil.h"
 #include "dolphin/os/OSTime.h"
 #include "dolphin/os/OSCache.h"
@@ -103,10 +105,8 @@ extern u8 lbl_801A66BA;
 extern u32 lbl_801A6D00;
 
 extern void GXInitTexObj(void *, void *, u16, u16, s32, s32, s32, u8);
-extern void GXLoadTexMtxImm(u32, u32, u32);
 #if VERSION == VERSION_PAL
 #include "game/tv_mode.h"
-extern u32 VIGetTvFormat(void);
 extern s32 fn_80008E30(s32); /* 60 Hz frame count to the display's frame rate */
 extern void rgn_fn_1_A721C(void);
 extern s16 rgn_fn_1_A728C(void);
@@ -466,8 +466,8 @@ void fn_8_0(const FontDrawPacket *packet, FontVertex *vertices) {
     lbl_8006DAEC();
     lbl_8006D7F4(0.0f, 0.4f, 0.0f);
     lbl_8006E15C(3.5f, 0.67f, 1.0f);
-    GXLoadTexMtxImm(lbl_801A6D00, 30, 1);
-    GXLoadTexMtxImm(lbl_801A6D00, 64, 0);
+    GXLoadTexMtxImm((const void *)lbl_801A6D00, 30, 1);
+    GXLoadTexMtxImm((const void *)lbl_801A6D00, 64, 0);
     lbl_8006DB30();
     fn_80072AB0(2, 0, 0);
     fn_800745A4(1, 1, 4, 30, 0, 125);

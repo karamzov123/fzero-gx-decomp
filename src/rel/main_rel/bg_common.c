@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
 #include "fpscr.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
@@ -443,7 +444,6 @@ extern void fn_1_56000(u8, u8, u8);
 extern void fn_1_5621C(f32, f32, f32, f32);
 extern void fn_1_56298(f32, f32, f32, f32);
 extern void fn_1_9E598(Sig_fn_1_9E598_Node *);
-extern void GXGetProjectionv(f32 *);
 extern void lbl_8006E1F0(void *, f32, f32, f32);
 
 static inline f32 bg_common_vec_sq_len(const void *v)
@@ -890,7 +890,6 @@ extern void fn_1_5621C(f32, f32, f32, f32);
 extern void fn_1_56298(f32, f32, f32, f32);
 extern void fn_1_9E598(Sig_fn_1_9E598_Node *);
 extern void fn_1_A714C(f32 *, f32 *, f32 *, f32 *);
-extern void GXGetProjectionv(f32 *);
 extern void fn_80072B7C(u32);
 typedef struct Fn1_103FCC_Vec {
     f32 x, y, z;
@@ -1431,7 +1430,6 @@ extern void mathutil_mtxA_rotate_y(s32);
 extern void fn_1_556B8(void *);
 extern void fn_1_56000(u8, u8, u8);
 extern void fn_1_560F0(s32, void *);
-extern void GXBegin(u32, u32, u32);
 extern void fn_80077BBC(s32);
 void StarterDisp(void) {
     Vec *p_lbl_1_data_3F2EC;

@@ -1,5 +1,6 @@
 /* Materials: turns model materials and texture layers into TEV, texture-matrix and lighting state. */
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
@@ -55,7 +56,6 @@ extern f32 lbl_8019F008[7];    /* projection parameters */
 extern void GXInitTexObj(GXTexObj *obj, void *image, u16 width, u16 height, int format, int wrapS, int wrapT, u8 mipmap);
 extern void GXInitTexObjLOD(GXTexObj *obj, int minFilter, int magFilter, f32 minLod, f32 maxLod, f32 bias, u8 biasClamp,
                             u8 edgeLod, int anisotropy);
-extern void GXLoadTexMtxImm(void *matrix, u32 id, s32 type);
 extern void GXSetTevColor(u32 id, GXStateColor color);
 extern void fn_80072168(u32 enable);
 extern void fn_800725DC(GXStateColor color);

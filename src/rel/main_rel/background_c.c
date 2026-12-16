@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/background.h"
 
@@ -77,9 +78,6 @@ typedef struct {
     u32 pad;
 } ScreenPoint;
 
-extern void GXGetProjectionv(f32 *);
-extern void GXGetViewportv(f32 *);
-
 /* Projects camera-space points to clamped screen coordinates. */
 void fn_1_9E29C(s32 count, Vec3f *src, ScreenPoint *dst) {
     Vec3f p;
@@ -136,8 +134,6 @@ void fn_1_9E29C(s32 count, Vec3f *src, ScreenPoint *dst) {
         }
     }
 }
-
-extern void GXGetProjectionv(f32 *);
 
 typedef struct {
     u8 unk_00[0x14];

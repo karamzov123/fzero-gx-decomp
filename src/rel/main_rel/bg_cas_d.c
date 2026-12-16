@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
@@ -93,7 +94,6 @@ typedef struct {
 } fn_1_1018BC_Vertex;
 extern void *lbl_801A66CC;
 extern void *lbl_801A6D00;
-extern u32 GXLoadPosMtxImm(u32, u32);
 extern void fn_1_1011CC(int, int);
 extern u32 fn_1_1FB80(void *pos, u32 mask);
 extern s32 fn_1_54E34(void *arg0, f32 arg1);
@@ -109,7 +109,6 @@ extern void fn_1_9A7A8(u32 *value);
 extern void fn_1_9AD54(void);
 extern void fn_1_9AD88(void);
 extern void fn_1_9EDE8(void *);
-extern void GXBegin(u32 type, u32 vtxfmt, u16 nverts);
 extern void fn_8006E294(void *);
 extern void fn_8006EDBC(Vec3 *arg0, Vec3 *arg1, s16 *arg2, s16 *arg3);
 extern void lbl_8006D1BC(s32, f32 *, f32 *);
@@ -1130,7 +1129,7 @@ void fn_1_10069C(void *obj_raw) {
     fn_800724C8();
     fn_8007245C(0x2200);
     lbl_8006D758();
-    GXLoadPosMtxImm((u32)lbl_801A6D00, 0);
+    GXLoadPosMtxImm((const void *)lbl_801A6D00, 0);
 
     CUR(0) = 216;
     CUR(1) = 122;

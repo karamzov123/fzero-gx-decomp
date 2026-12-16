@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
@@ -1416,15 +1417,12 @@ extern void fn_1_EB8F4(void);
 extern int fn_1_142004(u32);
 extern u32 fn_1_8623C(void);
 extern u32 lbl_801A63C0;
-extern void GXInvalidateTexAll(void);
 extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
 extern void fn_800738E0(s32, s32, s32);
 extern void fn_80073D60(s32, s32, s32, s32, s32);
 extern void fn_80073A58(s32, void *, s32);
 extern void fn_800739E0(s32, s32, s32);
 extern void lbl_8006D784(void *);
-extern void GXLoadPosMtxImm(void *, u32);
-extern void GXLoadTexMtxImm(void *, u32, u32);
 extern void lbl_8006DFE8(Fn183D28Vec3 *);
 extern void fn_1_870BC(fn_1_568F8_Data *, s8, fn_1_568F8_Data *, s32, u8, f32);
 extern s16 lbl_10_data_458;

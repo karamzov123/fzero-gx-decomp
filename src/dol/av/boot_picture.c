@@ -1,5 +1,7 @@
 /* Boot picture: drawn for a few frames at start-up. */
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dolphin/os/OSArena.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dolphin/gx.h"
@@ -12,24 +14,16 @@ typedef f32 Mtx44[4][4];
 
 extern void *lbl_801A6D00;
 
-extern void *OSGetArenaLo(void);
-extern void *OSGetArenaHi(void);
-extern void OSSetArenaLo(u32);
-extern void OSSetArenaHi(void *);
 s32 fn_80005E0C(void);
 extern void fn_8006FD1C(void);
 extern s32 fn_8006FDEC(void);
 extern void fn_8006FEFC(void);
-extern u32 GXInvalidateTexAll(u32);
 extern u32 GXInitTexObj(u32, void *, u32, u32, u32, u32, u32, u32);
 extern void fn_800723F8(void);
 extern void GXSetTevColor(s32, GXColor);
 extern void GXSetFog(s32, f32, f32, f32, f32, GXColor);
-extern void GXLoadPosMtxImm(void *, u32);
 extern void C_MTXOrtho(Mtx44, f32, f32, f32, f32, f32, f32);
 extern void fn_800737E4(Mtx44, s32);
-extern void GXBegin(u32, u32, u32);
-
 void fn_80005AD0(u32 arg0);
 void fn_80005B10(void *arg0);
 
@@ -72,14 +66,14 @@ void fn_80005A08(void) {
         fn_80005E0C();
         var_r31 += 1;
     } while (var_r31 < 0x14);
-    OSSetArenaLo((u32)(temp_r29));
+    OSSetArenaLo(temp_r29);
     OSSetArenaHi(temp_r28);
 }
 
 void fn_80005AD0(u32 arg0) {
     u32 t0;
     t0 = GXInitTexObj(arg0, lbl_801A63D0, 640, 480, 14, 0, 0, 0);
-    GXInvalidateTexAll(t0);
+    GXInvalidateTexAll();
 }
 
 void fn_80005B10(void *arg0) {

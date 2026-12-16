@@ -1,6 +1,7 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
 #include "font.h"
@@ -185,10 +186,8 @@ extern void fn_1_F4794(u16);
 extern void fn_1_F47A0(u32);
 extern void fn_1_F7870(void *);
 extern void camera_init(void);
-extern void GXGetProjectionv(f32 *);
 extern void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
 extern void fn_80006E10(u32);
-extern void GXBegin(u32, u32, u32);
 extern u32 GXSetTevColor(u32, void *);
 extern void fn_8006CE1C(f32);
 extern void fn_8006E978(f32 *, OpVec *, OpVec *);

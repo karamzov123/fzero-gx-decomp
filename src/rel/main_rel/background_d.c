@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "rel/main_rel/globals.h"
@@ -21,10 +22,8 @@ typedef struct {
 
 extern u32 lbl_801A6D00;
 extern s32 fn_1_54E34(void *arg0, f32 arg1);
-extern u32 GXLoadPosMtxImm(u32, u32);
 /* The color is passed by value: MWCC copies it to the stack and passes the copy's address. */
 extern void fn_800736C0();
-extern void GXBegin(u32 arg0, u32 arg1, u32 arg2);
 extern void lbl_8006E1D8(void *, f32, f32, f32);
 extern void mathutil_mtxA_rotate_z(s32);
 extern u32 lbl_8006D7B0(void);
@@ -64,7 +63,7 @@ void fn_1_9E608(s32 count, BgSprite *list) {
     fn_8007245C(0x2200);
     lbl_8006DAEC();
     lbl_8006D758();
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm((const void *)lbl_801A6D00, 0);
     lbl_8006DB30();
 
     sprites = list;
@@ -153,7 +152,7 @@ void fn_1_9EA94(BgSprite *sprite) {
     fn_8007245C(0x2200);
     lbl_8006DAEC();
     lbl_8006D758();
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm((const void *)lbl_801A6D00, 0);
     lbl_8006DB30();
     col = sprite->color;
     fn_800736C0(0, col);
@@ -222,7 +221,7 @@ void fn_1_9EDE8(BackgroundQuad *quad) {
     fn_8007245C(0x2200);
     lbl_8006DAEC();
     lbl_8006D758();
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm((const void *)lbl_801A6D00, 0);
     lbl_8006DB30();
     color = quad->color.word;
     fn_800736C0(0, &color);
@@ -265,7 +264,6 @@ void fn_1_9EDE8(BackgroundQuad *quad) {
 
 extern s32 fn_1_54E34(void *, f32);
 extern void fn_800736C0();
-extern void GXBegin(u32, u32, u32);
 extern void lbl_8006E1D8(void *, f32, f32, f32);
 void fn_1_9F164(BackgroundQuad *quad) {
     f32 pos[3];

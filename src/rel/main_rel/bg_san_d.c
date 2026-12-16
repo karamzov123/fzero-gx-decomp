@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "ppc_intrinsics.h"
@@ -303,7 +304,6 @@ extern void fn_1_6914(u8, SanVec *);
 extern f32 lbl_8006D6FC(SanVec *, SanVec *);
 extern f32 lbl_8006D188(s32);
 extern u32 lbl_801A66A0;
-extern void GXGetProjectionv(f32 *);
 extern void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
 extern void fn_800737E4(f32 (*)[4], s32);
 extern void fn_1_5621C(f32, f32, f32, f32);

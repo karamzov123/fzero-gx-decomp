@@ -1,5 +1,8 @@
 /* AV system: locked-cache blocks, arenas, video mode and GX start-up. */
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dolphin/vi.h"
+#include "dolphin/os/OSArena.h"
 #include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
@@ -61,9 +64,6 @@ extern AvSysRenderMode GXMpal480IntDf;
 extern AvSysRenderMode GXPal528IntDf;
 
 extern void VISetNextFrameBuffer(u32);
-extern void VIFlush(void);
-extern void VIWaitForRetrace(void);
-extern s32 VIGetTvFormat(void);
 extern s32 VIConfigure(void *);
 extern s32 GXAdjustForOverscan(void *, void *, s32, s32);
 extern void *GXInit(u32, u32);
@@ -72,16 +72,11 @@ extern void GXInitFifoBase(void *, u32, u32);
 extern void GXInitFifoPtrs(void *, u32, u32);
 extern void GXSetDispCopyGamma(u32);
 extern void GXCopyDisp(void *, u8);
-extern void *OSGetArenaLo(void);
-extern void *OSGetArenaHi(void);
-extern void OSSetArenaLo(void *);
-extern void OSSetArenaHi(void *);
 extern u32 LCEnable(void);
 extern u32 OSGetConsoleSimulatedMemSize(void);
 extern u32 OSGetPhysicalMemSize(void);
 extern void GXSetCopyFilter(u8, u8 *, u32, u8 *);
 extern u32 GXSetDstAlpha(u32, u32);
-extern u32 GXSetViewport(f32, f32, f32, f32, f32, f32);
 extern void fn_80071D30(void);
 extern void fn_8007423C(u32, u32, u32, u32);
 extern void fn_800743C4(s32, u32);

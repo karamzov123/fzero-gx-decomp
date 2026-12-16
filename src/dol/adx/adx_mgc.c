@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/vi.h"
 #include "dolphin/os/OSInterrupt.h"
 #include "dolphin/os/OSThread.h"
 
@@ -65,7 +66,6 @@ extern s32 SVM_ExecSvrMwIdle(void);
 extern void SVM_ExecSvrFs(void);
 extern void SVM_ExecSvrVsync(void);
 extern void SVM_CallErr1(const char *message);
-extern void VIWaitForRetrace(void);
 extern void OSDisableScheduler(void);
 extern void OSEnableScheduler(void);
 extern u32 SVM_Unlock(void);

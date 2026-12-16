@@ -3,6 +3,7 @@
  * not have (289 and 80 words off), and no function of the TU needs it on. font.c shows the same in five
  * functions (fn_1_492F0, fn_1_4A0D8, fn_1_4B6D4, fn_1_4B788, fn_1_4C16C). */
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
@@ -242,7 +243,6 @@ extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
 extern void GXInitTexObjLOD(void *, u32, u32, f32, f32, f32, u8, u8, u32);
-extern u32 GXLoadTexMtxImm(const void *, u32, u32);
 extern u32 __cvt_fp2unsigned(f32);
 extern int fn_1_159588(int arg);
 extern s32 fn_1_3F164(void);
@@ -256,9 +256,7 @@ extern s32 fn_1_A6F1C(void);
 extern f32 fn_1_A6FE8(void);
 extern void fn_1_A71CC(void);
 extern void fn_1_A722C(void);
-extern void GXBegin(u32, u32, u32);
 extern void GXSetTevColor(u32, GXColor);
-extern void GXGetViewportv(f32* out);
 extern void fn_800729B0(s32, s32, s32, s32, s32);
 extern void fn_800737E4(void *, s32);
 extern int vsprintf(char *buf, const char *format, __va_list args);

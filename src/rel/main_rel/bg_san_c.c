@@ -1,4 +1,5 @@
 #include "version.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "types.h"
@@ -577,8 +578,6 @@ extern f32 lbl_8006D534(Vec3 *, Vec3 *);
 extern u32 lbl_8006D46C(f32);
 extern void lbl_8006D5F0(Vec3 *, Vec3 *, f32);
 extern void fn_1_681C(u8, void *);
-extern void GXBegin(u32 arg0, u32 arg1, u32 arg2);
-
 s32 fn_1_5948();
 
 typedef struct Sig_fn_1_DB9B0_DB53CVec {

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSArena.h"
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
 #include "dolphin/os/OSAlloc.h"
@@ -29,8 +30,6 @@ extern void fn_1_4060(void);
 
 
 extern u16 fn_1_3F8C();
-extern void *OSGetArenaLo(void);
-extern void *OSGetArenaHi(void);
 extern long fn_80009FA4(int heap);
 extern void *fn_80009830(int heap, s32 size, const char *file, int line);
 extern void fn_1_481E8(int arg0);

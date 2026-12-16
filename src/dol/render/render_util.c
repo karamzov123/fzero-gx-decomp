@@ -1,4 +1,5 @@
 #include "version.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
@@ -41,7 +42,6 @@ extern s32 lbl_801A6728;
 extern s32 lbl_801A66A0;
 extern void *lbl_801A6D00;
 
-extern void GXBegin(u32, u32, u32);
 extern f32 lbl_8006D188(s32);
 extern void fn_8006E5FC(RenderQuat *);
 extern void fn_8006EB4C(RenderQuat *, RenderQuat *, RenderQuat *, f32);
@@ -53,8 +53,6 @@ extern void fn_800746A8(u32, u32);
 extern void fn_800791E8(void *, void *, u32);
 extern void fn_800793D4(void *, int, u32);
 extern void fn_800794F0(void *, void *, u32);
-extern void GXGetProjectionv(f32 *);
-extern void GXLoadPosMtxImm(void *, u32);
 extern void PSMTXQuat(void *, RenderQuat *);
 void fn_80008204(GXColor *color);
 void fn_800087F4(void *texture, RenderRect *rect);

@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "rel/main_rel/globals.h"
@@ -96,7 +97,6 @@ extern void ex_time_cnt(u8 *value);
 extern void fn_1_3F8C(void *, void *, void *, s32);
 extern void count_down_event(u8 *value);
 extern u32 fn_1_5910(void);
-extern void GXGetViewportv(void *);
 extern void fn_1_15EFEC(s32);
 extern void fn_1_15DFD4(int, int);
 extern u32 fn_1_485A8(s32);

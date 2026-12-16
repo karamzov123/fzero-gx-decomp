@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
@@ -589,8 +590,6 @@ struct fn_1_13F8C4_lbl_801A6410_fn_1_14AED4 {
 
 
 extern void C_MTXOrtho(fn_1_568F8_Mtx44 *, f32, f32, f32, f32, f32, f32);
-extern void GXGetProjectionv(f32 *);
-extern u32 GXGetScissor(void *,void *,void *,void *);
 extern u32 __cvt_fp2unsigned(f32);
 extern s16 fn_1_12C930(s16);
 extern void fn_1_12EF80(s16, void *, void *);

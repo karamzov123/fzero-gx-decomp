@@ -1,4 +1,6 @@
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dolphin/os/OSArena.h"
 #include "dol/gxutil.h"
 #include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
@@ -111,10 +113,7 @@ s32 fn_1_D5C70(u32 arg0, u32 *arg1) {
 
 #include "dolphin/GXVert.h"
 extern s32 *fn_8000961C(s32);
-extern void *OSGetArenaLo(void);
-extern u32 OSGetArenaHi(void);
 extern u32 GXSetTevColor(u32, void *);
-extern void GXBegin(u32, u32, u32);
 typedef struct HeapBlock {
 struct HeapBlock *prev;
 struct HeapBlock *next;
@@ -135,7 +134,7 @@ f32 start, end;
 f32 depth;
 head = (HeapBlock *)fn_8000961C(heap);
 lo = (u32)OSGetArenaLo();
-hi = OSGetArenaHi();
+hi = (u32)OSGetArenaHi();
 fn_80074918(0, 7, 0);
 fn_80074788(1);
 fn_80074660(0);
