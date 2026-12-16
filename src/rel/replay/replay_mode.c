@@ -1,4 +1,5 @@
 #include "version.h"
+#include "dol/mem_util.h"
 #include "rel/main_rel/heap.h"
 #include "scene_id.h"
 #include "types.h"
@@ -134,8 +135,6 @@ extern u32 fn_1_F453C(u32 stream, u32 *pos, u32 bits);
 extern ReplayGhost *fn_1_36AD0(void);
 extern void fn_1_F47A0(u32);
 extern void fn_1_F4794(u16 count);
-extern void fn_80008BA8(void *dst, void *src, u32 size);
-extern void fn_80008BEC(void *, int, u32);
 extern void fn_1_12F10C(ReplayGhost *);
 extern void fn_1_3EF8C(int);
 extern void fn_1_3ED8C(int, u8, int, u8, int, u8, int);

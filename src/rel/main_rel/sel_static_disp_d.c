@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "version.h"
@@ -19,7 +20,6 @@ extern u8 __lower_map[];
 extern char *strtok(char *string, const char *delimiters);
 extern void qsort(void *arg0, u32 arg1, s32 arg2, void *callback);
 extern void *bsearch(const void *key, const void *base, u32 count, u32 size, void *compare);
-extern void fn_80008BA8(void *dst, void *src, u32 size);
 extern void fn_80071718(void *arg0);
 extern void fn_800711A8(void *arg0);
 extern void fn_80072558(void);

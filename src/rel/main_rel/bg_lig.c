@@ -1,10 +1,10 @@
 #include "types.h"
+#include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_lig.h"
 #include "sdk_addresses.h"
 
-extern void fn_80008BA8(void *arg0, void *arg1, int arg2);
 extern u32 lbl_801A66A0;
 
 

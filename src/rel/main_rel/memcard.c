@@ -21,6 +21,7 @@
 #define lbl_1_data_3D11C hdr_data_3D11C
 #define lbl_1_data_3D124 hdr_data_3D124
 #include "rel/main_rel/course_background.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
@@ -2412,8 +2413,6 @@ extern void fn_1_F79C8(void);
 extern s32 fn_80006354(void *, void *, u32, u32);
 extern Color fn_80007F70(Color, Color, f32, u32);
 extern Color fn_800081C8(Color, Color, f32);
-extern void fn_80008BA8(void *, void *, u32);
-extern void fn_80008BEC(void *dst, s32 value, s32 size);
 extern const char *DVDGetCurrentDiskID(void);
 extern void VISetPreRetraceCallback(void (*func)(void));
 extern void VISetPostRetraceCallback(void (*func)(void));

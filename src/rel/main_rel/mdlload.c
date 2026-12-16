@@ -1,4 +1,5 @@
 #include "dol/av_model_archive.h"
+#include "dol/mem_util.h"
 #include "rel/main_rel/heap.h"
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the squared distances and the cross product of the math library's inline-asm kernels. */
@@ -32,7 +33,6 @@ extern u8 lbl_1_bss_6D620[0x78];
 
 extern void *OSGetArenaHi(void);
 extern void DCFlushRange(void *address, u32 length);
-extern void fn_80008BEC(void *dst, int value, u32 size);
 extern f32 lbl_8006D188(s32 angle);
 extern f32 lbl_8006D0B4(f32 value);
 /* SMB1 mathutil_vec_normalize_len (DOL mathutil asm) */

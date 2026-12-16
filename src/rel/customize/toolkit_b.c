@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "version.h"
@@ -219,14 +220,12 @@ extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
 extern void fn_1_51990(FontDrawPacket *);
 extern u32 fn_1_13EF64(u32, u32, u32, char *, u32, FontColor *, void *, f32);
 extern void fn_80074188(s16, s16, s16, s16);
-extern void fn_80008BA8(void *, void *, u32);
 extern u16 fn_1_A5DB0(void);
 extern s8 fn_1_A5DC4(void);
 extern f32 lbl_8006D188(s16);
 extern void fn_1_50164(void *, f32, f32, f32, f32);
 extern void fn_1_49590(f32);
 extern void fn_1_4966C(f32, f32);
-extern void fn_80008BEC(void *, int, u32);
 extern void fn_8006F038(Vec3 *, Vec3 *, s16);
 extern void lbl_8006DCDC(void);
 extern void lbl_8006DCA4(void);

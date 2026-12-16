@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dol/mem_util.h"
 #include "msl/stdio.h"
 #include "dol/av_material.h"
 #include "game/vec3.h"
@@ -372,7 +373,6 @@ extern void GXGetViewportv(f32* out);
 extern void GXGetScissor(u32 *left, u32 *top, u32 *width, u32 *height);
 extern void GXGetProjectionv(f32* out);
 extern void fn_80072270(f32 *);
-extern void fn_80008BEC(void *dest, int value, u32 size);
 extern void lbl_8006D758(void);
 extern void lbl_8006DB74(void *);
 extern void lbl_8006E0C8(void *);

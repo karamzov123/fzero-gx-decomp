@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
@@ -2708,8 +2709,6 @@ extern u32 fn_80007CDC(f32 *arg0);
 extern u32 fn_80007D58(f32 *arg0);
 extern void fn_80008204(void *);
 extern u32 fn_800084E8(Sig_fn_80036070_Fn80036070Data *, void *);
-extern void fn_80008BA8(void *dst, const void *src, int size);
-extern void fn_80008BEC(void *, int, u32);
 extern void GXCopyTex(u32, u8);
 extern void GXGetTexObjAll(Sig_fn_80036070_Fn80036070Data *, u32 *, u16 *, u16 *, u32 *, u32 *, u32 *, u8 *);
 extern u32 GXSetViewport();

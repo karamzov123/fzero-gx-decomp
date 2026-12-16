@@ -3,6 +3,7 @@
  * fn_1_4B6D4, fn_1_4B788 and fn_1_4C16C fuse multiply-adds that retail does not have (57, 646, 36, 36 and
  * 709 words off), and no function of the TU needs it on. sprite.c shows the same (fn_1_530C8, fn_1_539CC). */
 #include "types.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
@@ -272,8 +273,6 @@ extern void fn_1_A8EB0(int, int);
 extern s32 fn_80006B70(void *, void *);
 extern u32 fn_80006D1C(MsgData *, void *, u32, u32);
 extern u32 fn_80006DE8(MsgData *);
-extern void *fn_80008BA8(void *, const void *, u32);
-extern void fn_80008BEC(void *dst, int value, u32 size);
 extern u32 ARQSetChunkSize(u32);
 extern u32 ARQGetChunkSize(void);
 extern void GXBegin(u32, u32, u32);

@@ -1,10 +1,9 @@
 #include "types.h"
+#include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/ranking.h"
 
-extern void fn_80008BEC(void *dst, int value, int size);
-extern void fn_80008BA8(void *, void *, int);
 extern void fn_1_9AD88(void);
 extern void fn_1_1594AC(int index, int flag);
 extern void fn_1_465D0(void *object, int value);

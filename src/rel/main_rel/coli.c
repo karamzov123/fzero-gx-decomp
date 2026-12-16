@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
 #include "version.h"
+#include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
@@ -2331,7 +2332,6 @@ typedef struct StcoliOut2BD30 {
 
 extern s16 fn_1_7B054(void);
 extern u32 fn_1_9D260(void);
-extern void fn_80008BEC(void *, int, u32);
 extern void GXBegin(u32, u32, u32);
 extern void fn_8006E250(void *, void *);
 extern void fn_8006E2B0(void *, Vec3 *);

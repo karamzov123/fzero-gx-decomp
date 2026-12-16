@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mem_util.h"
 #include "rel/main_rel/heap.h"
 #include "version.h"
 #include "rel/main_rel/globals.h"
@@ -44,7 +45,6 @@ extern void lbl_8006DB74(void *);
 extern void lbl_8006D848(f32);
 extern void lbl_8006DFC4(void *);
 extern u16 lbl_1_bss_6EA94;
-extern void fn_80008BA8(u32 arg0, u32 arg1, u32 arg2);
 extern u32 lbl_1_bss_6EA90;
 
 /* fzgx:begin fn_1_9F7DC */
@@ -96,10 +96,10 @@ int fn_1_9F914(const void *src0, const void *src1) {
     if (*(u16 *)((u8 *)obj + 0xc) == 0x100) {
         return 0;
     }
-    fn_80008BA8( (obj->unk_0 +
-                    ((*(u16 *)((u8 *)obj + 0xc) & 0xffff) << 6)), (u32)(src0), 0x40);
-    fn_80008BA8( (obj->unk_4 +
-                    (*(u16 *)((u8 *)obj + 0xc) << 6)), (u32)(src1), 0x40);
+    fn_80008BA8((void *)(obj->unk_0 +
+                    ((*(u16 *)((u8 *)obj + 0xc) & 0xffff) << 6)), src0, 0x40);
+    fn_80008BA8((void *)(obj->unk_4 +
+                    (*(u16 *)((u8 *)obj + 0xc) << 6)), src1, 0x40);
     *(u16 *)((u8 *)obj + 0xc) = *(u16 *)((u8 *)obj + 0xc) + 1;
     return 1;
 }

@@ -1,4 +1,5 @@
 #include "rel/main_rel/machine_display.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "scene_id.h"
@@ -259,8 +260,6 @@ extern void fn_1_12BF7C(void *, s16, u32, u32);
 extern void fn_1_8F198(fn_14_2C80_Elem *, s32, u32, u32);
 extern void RobExec(void *);
 extern void fn_1_933D8(fn_14_2C80_Elem *, void *, u16);
-extern void fn_80008BA8(void *, void *, u32);
-extern void fn_80008BEC(void *, int, u32);
 extern void fn_1_128B60(u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *);
 extern s16 fn_1_14F19C(s16, s16, u32);
 extern s16 fn_1_14D5CC(s16, u32, u32);

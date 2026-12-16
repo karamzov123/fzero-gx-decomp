@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
@@ -3172,8 +3173,6 @@ extern void fn_1_A8EB0(int, int);
 extern void fn_1_A8F40(u8 arg0);
 extern void fn_1_B81C(Vec3 *, Vec3 *, s32);
 extern void fn_80007AB4(u8 *arg0);
-extern void fn_80008BA8(void *dst, const void *src, int size);
-extern void fn_80008BEC(void *, int, u32);
 extern void fn_80009CAC(void *, u32);
 extern u32 fn_80009FB4(void *);
 extern void GXBegin(u32, u32, u32);

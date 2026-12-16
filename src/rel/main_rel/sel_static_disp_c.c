@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
@@ -19,7 +20,6 @@ extern u16 lbl_1_bss_50EC[10];
 extern u8 *lbl_1_bss_25CD0[];
 extern u8 lbl_1_bss_718E0[];
 extern char *strstr(const char *str, const char *needle);
-extern void fn_80008BEC(void *dest, int value, u32 size);
 extern s32 fn_1_5910(void);
 extern void fn_1_320A4(void);
 extern void fn_1_3F2A0(void);

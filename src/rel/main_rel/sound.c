@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "ppc_intrinsics.h"
@@ -242,7 +243,6 @@ extern void fn_1_9FF54(void);
 extern void fn_1_9FF58(void);
 extern void fn_1_A04AC(void);
 extern void fn_1_A2E24(u32 arg0, u32 arg1, s32 arg2);
-extern void fn_80008BEC(void *dest, int value, u32 size);
 extern void fn_80020724(void);
 extern void AXRegisterCallback(u32 arg0);
 extern void AXInitProfile(u32 buffer, u32 count);

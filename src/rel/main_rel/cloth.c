@@ -1,4 +1,5 @@
 #include "dol/av_model_archive.h"
+#include "dol/mem_util.h"
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
@@ -62,7 +63,6 @@ typedef Vec3 fn_1_102750_Vec;
 typedef struct { u8 pad_0[0x10]; fn_1_102750_Vec unk_10; } fn_1_102750_Camera;
 typedef Vec3 fn_1_102C08_Vec;
 
-extern void fn_80008BA8(u32, u32, u32);
 extern Obj_1_bss_D58_Cloth lbl_1_bss_D58;
 extern Obj_1_bss_38454_Cloth *lbl_1_bss_38454;
 extern f32 lbl_1_bss_BF0[32];
@@ -75,7 +75,6 @@ extern void fn_800711A8(void *);
 extern void fn_80071718(void *);
 extern u32 fn_80077B14(void *);
 extern void *fn_80077B64(void *);
-extern void fn_80008BEC(void *dest, int value, u32 size);
 extern void fn_1_49410(void);
 extern void fn_1_496FC(f32, f32);
 extern void fn_1_4AE0C(const char *, ...);
@@ -712,9 +711,9 @@ void fn_1_101BC4(u32 arg0) {
 void fn_1_10240C(u32 arg0, u32 arg1, s32 arg2) {
     u32 t0;
     t0 = (u32)fn_1_45D0(__OSCurrHeap, arg2, "cloth.c", 561);
-    fn_80008BA8(t0, arg0, arg2);
-    fn_80008BA8(arg0, arg1, arg2);
-    fn_80008BA8(arg1, t0, arg2);
+    fn_80008BA8((void *)t0, (const void *)arg0, arg2);
+    fn_80008BA8((void *)arg0, (const void *)arg1, arg2);
+    fn_80008BA8((void *)arg1, (const void *)t0, arg2);
     fn_1_46B4(__OSCurrHeap, (void *)t0, "cloth.c", 565);
 }
 

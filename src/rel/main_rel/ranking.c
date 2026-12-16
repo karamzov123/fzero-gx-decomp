@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "rel/main_rel/heap.h"
 #include "version.h"
@@ -15,9 +16,7 @@ extern s16 lbl_1_bss_96A;
 extern void fn_1_A1360(void);
 extern void fn_1_A1364(void);
 extern u8 lbl_1_bss_8F420[8];
-extern void fn_80008BEC(void *dst, int value, int size);
 extern void fn_1_1568C4(void *);
-extern void fn_80008BA8(void *, void *, int);
 extern void fn_1_1574E0();
 extern void fn_8006B7B4();
 extern void fn_8006B870(void);
@@ -1190,8 +1189,6 @@ typedef struct {
     f32 unk_84;
     u8 pad_88[0x18];
 } fn_1_15659C_RankingEntry;
-
-extern void fn_80008BEC(void *dst, int value, int size);
 
 // Clears both ranking entries to their default sentinel values.
 void fn_1_15659C(void) {

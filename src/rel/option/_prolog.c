@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
@@ -349,8 +350,6 @@ extern s32 fn_1_F7954(void);
 extern void fn_1_F7A20(void);
 extern u32 fn_80007F70(GXColor *, GXColor *, u8, f32);
 extern GXColor fn_800081C8(GXColor, GXColor, f32);
-extern void fn_80008BA8(void *, void *, u32);
-extern void fn_80008BEC(void *, int, u32);
 extern void GXBegin(u32, u32, u32);
 extern void GXSetTevColor(s32, GXColor);
 extern void ADXT_SetOutVol(u32, s32);

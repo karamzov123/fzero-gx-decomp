@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mem_util.h"
 #include "rel/main_rel/heap.h"
 #include "version.h"
 #include "game/pad.h"
@@ -61,9 +62,6 @@ extern void fn_1_49590(f32);
 extern void fn_1_494DC(s16);
 extern void fn_1_5233C(void);
 extern void fn_8006CE1C(f32);
-extern void fn_80008BEC(void *, int, u32);
-extern void fn_80008BA8(void *, const void *, u32);
-
 extern void fn_3_1857C(void);
 extern void fn_3_18614(void);
 extern void fn_3_18960(s16);

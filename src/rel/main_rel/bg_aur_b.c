@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mem_util.h"
 #include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/part_display.h"
 
@@ -55,7 +56,6 @@ typedef struct {
 
 extern MenuState lbl_1_bss_8B3A0;
 extern void fn_80074A7C(void (*func)(MenuModel *));
-extern void fn_80008BA8(void *dst, const void *src, u32 n);
 extern u32 fn_1_8D5F0(s16 id);
 extern s32 fn_1_8D690(s16 id);
 extern s32 fn_1_8D72C(s16 id);

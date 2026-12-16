@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file. */
 #include "rel/profile/profile_modes.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "types.h"
@@ -47,7 +48,6 @@ extern void fn_16_9EC(void);
 extern void fn_16_910(void);
 extern void *fn_16_B10(void);
 extern void fn_16_A34(void);
-extern void fn_80008BEC(void *, int, u32);
 extern void fn_1_4BB0(void);
 extern void fn_8006CE1C(f32);
 #include "rel/main_rel/heap.h"
@@ -4362,7 +4362,6 @@ extern s16 fn_1_46B44(u32, u32);
 extern void fn_1_4A00(s32 enabled, u8 mode, void *value);
 #include "rel/main_rel/task.h"
 extern s32 fn_1_80CC4(s32, s32, s32, void *);
-extern void fn_80008BEC(void *, int, u32);
 extern void fn_1_12AB38(void *);
 extern void fn_1_80270(void *, void *);
 extern void fn_800713E0(void *, u32);
@@ -4819,7 +4818,6 @@ extern u32 lbl_16_bss_B0B4;
 extern s32 lbl_16_bss_21C;
 extern void MachineProfileDisp(void *context);
 extern s32 fn_1_80CC4(s32,s32,s32,void *);
-extern void fn_80008BEC(void *,int,u32);
 extern void fn_1_12AB38(void *);
 extern void fn_1_80270(void *,void *);
 extern void fn_800713E0(void *,u32);

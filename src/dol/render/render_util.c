@@ -1,6 +1,7 @@
 #include "version.h"
 #include "msl/string.h"
 #include "types.h"
+#include "dol/mem_util.h"
 #include "dolphin/gx.h"
 #include "dolphin/gx/GXPriv.h"
 #include "mathutil_vec_cross_prod.h"
@@ -445,15 +446,15 @@ void fn_80008A4C(RenderRect *rect) {
     fn_8007245C(512);
 }
 
-void fn_80008BA8(void *dst, void *src, u32 size) {
+void fn_80008BA8(void *dst, const void *src, u32 size) {
     u32 bits = (u32)src | (u32)dst;
 
     if (bits & 3) {
         memcpy(dst, src, size);
     } else if (bits & 0x1F) {
-        fn_800794F0(dst, src, size);
+        fn_800794F0(dst, (void *)src, size);
     } else {
-        fn_800791E8(dst, src, size);
+        fn_800791E8(dst, (void *)src, size);
     }
 }
 

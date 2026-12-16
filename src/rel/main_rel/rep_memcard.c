@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "rel/main_rel/heap.h"
 #include "version.h"
@@ -46,7 +47,6 @@ extern s32 atoi(u8 *text);
 #if VERSION == VERSION_PAL
 extern s32 fn_80008E30(u32); /* GFZP01: frame-rate conversion; the USA build has an empty stub */
 #endif
-extern void fn_80008BA8(void *dest, void *src, u32 size);
 extern f64 atof(u8 *text);
 extern s32 fn_1_3F8C(void *name, void (*func)(void), s32 arg2, s32 arg3);
 extern void fn_1_426C(s32 id);

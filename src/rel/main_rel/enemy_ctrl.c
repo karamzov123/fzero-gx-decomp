@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dol/mem_util.h"
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
 #include "game/pad.h"
@@ -223,7 +224,6 @@ extern u32 fn_1_F47AC(void);
 extern void fn_1_12F4A8(Machine *m);
 extern void fn_1_130C84(Machine *car);
 extern void fn_80006E10(u32 arg0);
-extern void fn_80008BEC(void *dst, s32 value, s32 size);
 extern s16 lbl_8006D24C(f32 x, f32 y);
 extern u32 fn_800793D4(void *arg0, u32 arg1, u32 arg2);
 extern u32 fread(void *dst, u32 size, u32 count, s32 fp);

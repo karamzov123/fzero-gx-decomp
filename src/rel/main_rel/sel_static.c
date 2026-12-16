@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
 #include "types.h"
@@ -158,7 +159,6 @@ extern void fn_1_12AB38(void *arg0);
 extern void *fn_1_12AC00(void *arg0);
 extern void *lbl_1_bss_6D82C;
 extern void fn_80071718(void *arg);
-extern void fn_80008BEC(void *dest, int value, u32 size);
 extern const MachineMapping lbl_1_rodata_8180;
 extern void fn_1_12D354(void *, void *, void *);
 extern void fn_1_8F198(void *, s32, u32, u32);

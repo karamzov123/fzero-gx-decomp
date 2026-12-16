@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "rel/main_rel/heap.h"
 #include "dolphin/gx/GXStruct.h"
@@ -64,7 +65,6 @@ extern void fn_1_A7854(Car *, void *);
 extern void fn_1_A8DD4(const char *, ...);
 extern void fn_1_A8EB0(int, int);
 extern void fn_1_A8EF8(u16, u16);
-extern void fn_80008BEC(void *, int, u32);
 extern void fn_80072558(void);
 extern void fn_80074D68(f32, f32, f32);
 extern void fn_80074D78(u32);

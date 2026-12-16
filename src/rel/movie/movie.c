@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
@@ -246,7 +247,6 @@ extern u32 VIGetNextField(void);
 extern void VIWaitForRetrace(void);
 extern char *strchr(const char *, int);
 extern s32 sscanf(const char *, const char *, ...);
-extern void fn_80008BEC(void *, int, u32);
 extern u32 fn_800068F4(void (*)(void));
 extern u32 fn_80006904(void (*)(void));
 extern void fn_8006CE1C(f32);

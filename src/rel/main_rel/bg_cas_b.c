@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mem_util.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/spline.h"
 #include "psvec.h"
@@ -16,7 +17,6 @@ typedef struct SplineMain {
     u8 pad5[0x163];
     f32 unk_168;
 } SplineMain;
-extern void fn_80008BEC(void *dest, int value, u32 size);
 extern void GXInitTexObjLOD(void *texObj, int minFilter, int magFilter, f32 minLod, f32 maxLod, f32 lodBias, int biasClamp, int edgeLod, int maxAniso);
 extern void lbl_8006D758(void);
 extern void lbl_8006E13C(void *);
@@ -62,7 +62,6 @@ typedef struct {
     f32 sy[3];         // 0x264
 } CasEntry;
 
-extern void fn_80008BEC(void *dst, int value, u32 size);
 extern void GXInitTexObjLOD(void *texObj, int minFilter, int magFilter, f32 minLod,
                             f32 maxLod, f32 lodBias, int biasClamp, int edgeLod, int maxAniso);
 extern void lbl_8006D758(void);

@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
@@ -295,7 +296,6 @@ typedef struct {
     u8 image_index;
     u8 pad_81A1[0x1F];
 } MachineEntry;
-extern void fn_80008BA8(void *dst, void *src, u32 size);
 extern void fn_1_136CC4(u32, u32, s16, s16);
 extern void fn_1_13A848(s16, s16, s32, s16, s32, f32, f32);
 extern void fn_1_13A994(s16, s16, f32, f32, s32, s16, s16, s32);
@@ -738,7 +738,6 @@ void fn_1_14083C(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, f32 arg5, f32
 u8 fn_1_141F94(u8 arg0);
 void fn_1_13EA9C(void *arg0);
 Sig_fn_1_FCFA4_CasObj *fn_1_13F8B0(u8 slot);
-extern void *fn_80008BEC(void *dest, int value, u32 size);
 /* Imported data, string literals restored by tools/consolidate/data_strings.py; provenance in state/dataimports/. */
 
 
@@ -6389,13 +6388,13 @@ void fn_1_13F948(void) {
 }
 
 // Allocate and initialize the static-display resource for a byte-sized slot.
-u32 fn_1_13F974(u32 slot_arg) {
+void fn_1_13F974(u32 slot_arg) {
     u32 slot = slot_arg & 0xFF;
     u32* resource_slots = (u32*)lbl_1_bss_8E404;
 
     resource_slots[slot] =
         (u32)fn_1_45D0(__OSCurrHeap, 0x440, lbl_1_data_419E0, VERSION_SELECT(5416, 5459, 5390));
-    return (u32)fn_80008BEC((void *)resource_slots[slot], 0, 0x440);
+    fn_80008BEC((void *)resource_slots[slot], 0, 0x440);
 }
 
 // Look up the static-display object stored in the caller-selected byte slot.

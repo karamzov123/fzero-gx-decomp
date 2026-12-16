@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
 #include "types.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
@@ -2040,8 +2041,6 @@ extern void fn_1_556B8(void *);
 extern const char *fn_1_950E8(void *);
 extern void fn_1_A8EB0(int, int);
 extern void fn_1_F7870(void *);
-extern void fn_80008BA8(void *dst, void *src, int size);
-extern void fn_80008BEC(void *arg0, int arg1, int arg2);
 extern void fn_8006E250(void *, void *);
 extern void fn_8006E978(void *, void *, void *);
 extern void fn_80072558(void);
@@ -13500,17 +13499,15 @@ void fn_1_128884(void *arg0, void *arg1, int type) {
 
     switch (type) {
     case 0x44: {
-        u32 size = type;
-        fn_80008BA8(tmp1, arg0, size);
-        fn_80008BA8(arg0, arg1, size);
-        fn_80008BA8(arg1, tmp1, size);
+        fn_80008BA8(tmp1, arg0, type);
+        fn_80008BA8(arg0, arg1, type);
+        fn_80008BA8(arg1, tmp1, type);
         break;
     }
     case 0x0c: {
-        u32 size = type;
-        fn_80008BA8(tmp2, arg0, size);
-        fn_80008BA8(arg0, arg1, size);
-        fn_80008BA8(arg1, tmp2, size);
+        fn_80008BA8(tmp2, arg0, type);
+        fn_80008BA8(arg0, arg1, type);
+        fn_80008BA8(arg1, tmp2, type);
         break;
     }
     default:

@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
@@ -409,8 +410,6 @@ extern void fn_1_1577D0(u32, u32, f32);
 extern void StaffRollDisp(void);
 extern void fn_1_22E8C(WinCar *, CarParam *);
 extern void fn_80007AB4(GXColor *);
-extern void fn_80008BA8(void *, void *, u32);
-extern void fn_80008BEC(void *, int, u32);
 extern void ADXT_SetOutVol(void *, s32);
 extern void *ADXT_Create(u32, void *, u32);
 extern void fn_80051E64(void *, void *, u32);

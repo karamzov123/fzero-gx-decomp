@@ -2,6 +2,7 @@
    Owns .text 0xF7A20..0xFA6C0, .rodata 0x6E38..0x7480, .data 0x3E910..0x3EED0 and
    .bss 0x7F0A0..0x84428. */
 #include "types.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
@@ -11,7 +12,6 @@
 #include "rel/main_rel/spline.h"
 
 struct fn_1_F65A0_Arg0;
-extern void fn_80008BEC(void *dst, s32 value, u32 size);
 typedef struct SplineTimeEntry {
     u32 time0;
     u32 time1;
@@ -759,8 +759,6 @@ void fn_1_F8D38(u32 value) {
     }
     lbl_1_bss_7F0C0.unk_48F8 = value;
 }
-extern void fn_80008BA8(void *, const void *, u32);
-
 void fn_1_F8D5C(s16 index, fn_1_F9028_Element *dst) {
     fn_1_F9028_Table loc_8;
 

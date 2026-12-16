@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
 #include "types.h"
 #include "version.h"
@@ -46,7 +47,6 @@ extern void fn_1_12EF80(u8, s16 *, s16 *);
 extern void fn_1_FA1D8(s16, s16, void *);
 extern int fn_1_B7E98(int);
 extern void fn_1_F7954(void);
-extern void fn_80008BA8(void *, const void *, u32);
 extern void fn_1_B7CE4(int, void *);
 extern void fn_1_AA6D8(int, int, void *);
 extern void GXBegin(u32, u32, u32);

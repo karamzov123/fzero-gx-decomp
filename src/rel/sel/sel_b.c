@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "rel/main_rel/machine_display.h"
@@ -1270,8 +1271,6 @@ extern int fn_1_B7E98(int index);
 extern u32 fn_1_13F8B0(u8 key);
 extern u8* fn_1_36AD0(void);
 extern int fn_1_B7F58(Sig_fn_1_B7F58_Result *);
-extern void fn_80008BEC(void *dest, int value, u32 size);
-extern void *fn_80008BA8(void *dst, const void *src, u32 size);
 extern u32 SelComDisp(u32 arg0, f32 arg1);
 extern u32 fn_1_F9FEC(void);
 extern void SelChallengerStandbyDisp(void);

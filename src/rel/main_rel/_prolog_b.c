@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way) */
 #include "types.h"
+#include "dol/mem_util.h"
 #include "version.h"
 #include "dolphin/types.h"
 #include "rel/main_rel/globals.h"
@@ -86,12 +87,10 @@ struct fn_1_1FE8_Arg1 {
 extern void fn_1_15665C(u32, s32);
 extern void fn_1_156730(s32 index);
 extern void fn_1_D332C(void *);
-extern void fn_80008BA8(void *dst, void *src, u32 size);
 extern void PADRead(void *);
 extern u32 SIProbe(s32 chan);
 extern s32 fn_8006B294(s32 index, u32 *out);
 extern void fn_8006B470(void *);
-extern u32 fn_80008BEC(void *, u32, u32);
 extern BOOL PADRecalibrate(u32 mask);
 extern int PADReset(u32 mask);
 extern s32 fn_1_3EFA8(void);
@@ -1137,7 +1136,6 @@ bits->out1 |= mask;
 
 void fn_1_3238(void) {
     u8 *p_lbl_1_bss_978;
-    u32 t9;
     p_lbl_1_bss_978 = (u8 *)&lbl_1_bss_978;
     fn_80008BEC((p_lbl_1_bss_978 + 80), 0, 48);
     fn_80008BEC((p_lbl_1_bss_978 + 32), 0, 48);
@@ -1148,8 +1146,8 @@ void fn_1_3238(void) {
     fn_80008BEC((p_lbl_1_bss_978 + 844), 0, 52);
     fn_80008BEC((p_lbl_1_bss_978 + 896), 0, 48);
     fn_80008BEC((p_lbl_1_bss_978 + 944), 0, 48);
-    t9 = fn_80008BEC((p_lbl_1_bss_978 + 24), 0, 8);
-    fn_1_15659C(t9);
+    fn_80008BEC((p_lbl_1_bss_978 + 24), 0, 8);
+    fn_1_15659C();
 }
 
 

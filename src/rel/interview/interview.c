@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
@@ -92866,7 +92867,6 @@ extern u32 lbl_1_bss_71680;
 extern u32 lbl_1_bss_71684;
 
 extern void fn_1_47F74(s32);
-extern void fn_80008BEC(void *, int, u32);
 extern void fn_1_4A00(s32, u8, void *);
 extern u32 fn_1_B724(void *, void *, u32, f32);
 
@@ -94845,7 +94845,6 @@ typedef struct fn_17_49DC_Projector {
 
 
 
-extern void fn_80008BEC(void *, int, u32);
 extern void fn_1_80058(s8, fn_17_49DC_Entry *);
 extern void fn_1_12A2B8(s32);
 extern void fn_1_80294(fn_17_49DC_Entry *, fn_17_49DC_Model *, s32);

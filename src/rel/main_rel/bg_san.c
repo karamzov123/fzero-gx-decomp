@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
 #include "version.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
@@ -28,7 +29,6 @@ extern void fn_1_103264(void *, void *);
 
 #include "rel/main_rel/bg_lig.h"
 
-extern void fn_80008BA8(void *arg0, void *arg1, int arg2);
 extern u32 lbl_801A63D0;
 extern u32 fn_1_76504(s32, void *, s32);
 extern void fn_1_7269C(u32, s32, u32);
@@ -50,7 +50,6 @@ extern void fn_1_E87FC(void);
 extern u32 lbl_801A66A0;
 extern void fn_1_4404(void);
 extern void fn_1_DA6A8(void *, u32);
-extern void fn_80008BEC(void *, int, u32);
 extern void fn_1_446C(void);
 extern void fn_1_76BF8(void);
 
@@ -76,8 +75,6 @@ extern void fn_1_D9224();
 extern void fn_1_446C(void);
 extern void fn_1_D9D8C();
 extern void fn_1_DA3A0(void *state);
-extern void fn_80008BEC(void *, int, u32);
-
 void fn_1_D7274(void) {
     Obj_1_data_2A7E0_At3C *obj;
     s32 i;
@@ -134,7 +131,6 @@ void fn_1_D7274(void) {
     }
 }
 
-extern void fn_80008BA8(void *arg0, void *arg1, int arg2);
 extern u32 lbl_801A63D0;
 extern u32 fn_1_76504(s32, void *, s32);
 extern void fn_1_7269C(u32, s32, u32);
@@ -1188,7 +1184,6 @@ typedef struct {
 
 extern void *fn_80077B64(void *);
 extern void *fn_80077B14(void *);
-extern void fn_80008BEC(void *, int, u32);
 extern f32 lbl_8006D0B4(f32);
 
 #define CLAMP_D9224(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))

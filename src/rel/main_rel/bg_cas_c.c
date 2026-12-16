@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mem_util.h"
 #include "rel/main_rel/part_display.h"
 #include "ppc_intrinsics.h"
 #include "mathutil_lc.h"
@@ -108,8 +109,6 @@ extern void DCFlushRange(void *, u32);
 extern void DCInvalidateRange(void *, u32);
 extern void PSMTXScale(void *, f32, f32, f32);
 extern void C_MTXFrustum(void *, f32, f32, f32, f32, f32, f32);
-extern void fn_80008BA8(void *dst, void *src, u32 size);
-extern void fn_80008BEC(void *dest, int value, u32 size);
 extern void fn_80007C2C(void);
 extern void C_MTXLightFrustum(f32 *out, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9);
 extern void GXBegin(u32 type, u32 vtxfmt, u16 nverts);

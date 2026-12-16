@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
@@ -295,7 +296,6 @@ typedef struct ColiRuntime {
     u32 unk_9C;
 } ColiRuntime;
 
-extern void fn_80008BEC(void *dest, int value, u32 size);
 extern void fn_800793D4(void *, int, u32);
 extern void lbl_8006D758(void);
 extern void lbl_8006DB74(void *);

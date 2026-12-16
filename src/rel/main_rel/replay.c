@@ -1,4 +1,5 @@
 #include "version.h"
+#include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "types.h"
@@ -416,8 +417,6 @@ extern u8 fn_1_3F250(u8);
 extern u8 fn_1_3F264(u8);
 extern u8 fn_1_86810(s32);
 extern void fn_1_3EF14(u32 *);
-extern void fn_80008BEC(u8 *, int, u32);
-
 void fn_1_F2F84(void) {
     Obj_1_bss_7EFD8 *p_lbl_1_bss_7EFD8;
     u8 *v1;
@@ -793,8 +792,6 @@ void fn_1_F37F4(void) {
 extern u32 OSGetTick(void);
 
 extern void *fn_1_86254(int);
-extern void fn_80008BEC(u8 *, int, u32);
-
 static inline void fn_1_F38C0_finish(Obj_1_bss_7EFD8 *state, u8 z0, u8 z1) {
     s32 i;
     u8 *bytes;
@@ -918,8 +915,6 @@ extern void fn_1_78950(void);
 extern void fn_1_7899C(void);
 extern void fn_1_F43F0(u8 *, u32 *, u32, u32, u32);
 extern void fn_1_F444C(u8 *, u32 *, u32, f32);
-extern void fn_80008BEC(u8 *, int, u32);
-
 typedef struct {
     u8 unk_0, unk_1, unk_2, unk_3, unk_4;
 } ReplayDriver_F3BC0;
@@ -1103,8 +1098,6 @@ void fn_1_F43F0(u8 *bits, u32 *position, u32 mask, u32 count, u32 limit) {
     }
 }
 
-extern void fn_80008BA8(u32 *, f32 *, int, f32);
-
 void fn_1_F444C(u8 *out, u32 *pos, u32 limit, f32 value) {
     u32 mask;
     f32 input;
@@ -1115,7 +1108,7 @@ void fn_1_F444C(u8 *out, u32 *pos, u32 limit, f32 value) {
     u32 count;
 
     input = value;
-    fn_80008BA8(&mask, &input, 4, value);
+    fn_80008BA8(&mask, &input, 4);
     m = mask;
     count = 32;
     while (count != 0) {

@@ -1,8 +1,8 @@
 #include "types.h"
+#include "dol/mem_util.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/spline.h"
 
-extern void fn_80008BEC(void *dst, s32 value, u32 size);
 extern void PADControlAllMotors(u32 *);
 extern void PADControlMotor(int index, int value);
 extern u32 lbl_801A66A0;

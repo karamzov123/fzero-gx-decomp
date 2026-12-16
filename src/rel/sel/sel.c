@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mem_util.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
@@ -150,7 +151,6 @@ extern s32 fn_1_152970(s16 *, s16 *, s16, u32, SelCell *, s16, s16);
 extern s32 fn_1_45730(const char *, SelArcInfo *);
 extern void *fn_1_45B2C(SelArcInfo *);
 extern void fn_1_45850(SelArcInfo *);
-extern void fn_80008BEC(void *, int, u32);
 extern void fn_1_A0680(void);
 extern u32 fn_1_7BA08(u16, u16, u16);
 extern void fn_1_7BA48(void *);
@@ -1483,7 +1483,6 @@ extern void fn_1_3ED8C(u32, u32, u32, u32, u32, u32, u32);
 extern void fn_1_52E0(u8);
 extern void fn_1_5328(u8);
 extern u8 * fn_1_36AD0(void);
-extern void fn_80008BA8(void *, void *, u32);
 extern void fn_1_3EC88(u32, TitleSlotInfo *);
 extern void fn_1_3F4B8(s32, s32, s32, s32, s32, u8);
 extern void fn_1_3F800(u32);

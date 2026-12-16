@@ -121,7 +121,7 @@ typedef struct StringValueTable {
 
 /* Callees whose retail definitions live outside phys.c; one declaration for every block. */
 typedef void (*Cb)(const char *, ...);
-extern void fn_80008BEC(void *dest, int value, u32 size);
+#include "dol/mem_util.h"
 /* fn_8006F828 takes (point, out, f32 scale) but phys.c's callers leave f1 alone, and lbl_8006DCA4 (an
  * asm kernel reading the locked cache) takes nothing while its callers still pass r3/r4: both stay
  * unprototyped, as retail calls them. */

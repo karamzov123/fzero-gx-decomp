@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
 #include "version.h"
@@ -85,12 +86,10 @@ extern void fn_1_4502C(void);
 extern void fn_1_9E1B8(void);
 extern void fn_1_40F78(void);
 extern void *CARDGetDiskID(s32);
-extern void fn_80008BA8(void *, void *, u32);
 extern s32 CARDSetDiskID(s32, CardSlot);
 extern void fn_8006FEFC(void);
 extern u32 fn_1_A8DC4(void);
 extern void fn_8006FFC4(s32);
-extern u32 fn_80008BEC(void *, u32, u32);
 extern void fn_1_44B4(void);
 extern void fn_1_9FFD8(void);
 extern void fn_1_3FCF8(void);
@@ -539,8 +538,6 @@ void fn_1_668(void) {
     aligned_lo = (aligned_lo + lbl_1_data_8.aligned_lo_size + 0x1f) & ~0x1f;
     OSSetArenaLo(aligned_lo);
 }
-
-extern u32 fn_80008BEC(void *, u32, u32);
 
 struct fn_1_6D4_Data {
     s16 unk_0;

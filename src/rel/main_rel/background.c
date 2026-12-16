@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
@@ -281,7 +282,6 @@ extern void lbl_8006D848(f32);
 extern u32 lbl_801A63C0;
 extern u32 lbl_801A66A0;
 extern Obj9C lbl_1_bss_9C;
-extern void fn_80008BEC(void *dest, int value, u32 size);
 extern void fn_1_9D9E4(void);
 extern void fn_1_102FD0(void);
 extern void fn_1_9AD20(void);

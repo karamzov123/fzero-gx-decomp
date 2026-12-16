@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "rel/main_rel/heap.h"
 #include "ppc_intrinsics.h"
@@ -35,7 +36,6 @@ extern volatile SomSource lbl_1_bss_3B30; /* fzgx-allow: S2 see the REVIEW NOTE 
 extern int fn_1_45730(void *source, void *file);
 extern int fn_1_45850(void *file);
 extern u8 fn_1_1361C(void *file, void *buffers);
-extern void fn_80008BA8(void *dst, void *src, u32 size);
 extern u8 lbl_1_bss_1800[];
 extern u32 lbl_1_bss_3B28;
 extern u32 lbl_1_bss_3B2C;

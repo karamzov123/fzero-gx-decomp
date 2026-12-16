@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
 #include "rel/main_rel/course_background.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
@@ -114,7 +115,6 @@ typedef struct {
 } HitPoint;
 
 
-extern void fn_80008BA8(void *dst, void *src, u32 size);
 extern void fn_1_57714(u8 zMode);
 extern void lbl_8006D758(void);
 extern void lbl_8006E1B0(void *, void *);

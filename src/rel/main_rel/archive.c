@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
@@ -16,7 +17,6 @@ extern s32 fn_1_45850(void *arg0);
 extern s32 fn_1_45B2C(void *arg0);
 extern u32 fn_1_12FD4();
 extern void DCFlushRange(void *arg0, u32 arg1);
-extern void fn_80008BA8(void *dst, void *src, u32 size);
 extern void *fn_1_D38A4(void *data, void *base);
 extern void *fn_1_D3884(void *name);
 extern u32 fn_1_12A350(char *name, u32 arg1);

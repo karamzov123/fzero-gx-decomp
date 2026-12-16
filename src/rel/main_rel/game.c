@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
@@ -2254,8 +2255,6 @@ extern void fn_1_FA67C(s32);
 extern void fn_1_FCF74(void);
 extern void fn_80006E10(const char *path);
 extern u32 fn_800075AC(u32, u32, u32);
-extern void fn_80008BA8(void *dst, void *src, u32 size);
-extern void fn_80008BEC(void *dest, int value, u32 size);
 extern u32 fn_80008F88(u32 start, u32 end);
 extern s32 ADXT_IsReadyPlayStart(struct Sig_fn_8004BD5C_fn_8004BD5C_Arg0 *);
 extern u32 ADXT_Create(int arg0, void* arg1, u32 size);

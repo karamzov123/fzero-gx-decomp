@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "version.h"
@@ -36,7 +37,6 @@ extern void fn_1_BC310(MemcardWork *);
 extern void fn_1_C0510(MemcardWork *);
 extern void fn_1_C1394(MemcardWork *);
 extern u32 fn_3_1307C(void);
-extern void fn_80008BA8(void *, const void *, u32);
 extern void GXBegin(s32, s32, s32);
 extern void GXSetTevColor(s32, GXColor);
 extern void fn_8007245C(s32);

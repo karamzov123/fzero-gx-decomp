@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mem_util.h"
 #include "rel/main_rel/heap.h"
 #include "game/main_rel/parts.h"
 #include "rel/main_rel/part_display.h"
@@ -217,8 +218,6 @@ extern void fn_1_870BC(u32, u32, u32, u32, u32, f32);
 extern void fn_1_87238(void *, s32, f32);
 extern void fn_1_151BDC(void *);
 extern u32 fn_1_14E2DC(u32, u32, f32);
-extern void fn_80008BEC(void *, int, u32);
-extern void fn_80008BA8(void *, void *, u32);
 extern f32 fn_1_A6FE8(void);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern void fn_800737E4(void *, s32);
