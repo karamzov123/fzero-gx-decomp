@@ -354,7 +354,6 @@ extern void GXPokeAlphaRead(u32 arg0);
 /* The result is an int for its callers: fn_1_CA2A4 and fn_1_CA690 use r3 as it is (no clrlwi), and face.c and
  * accessory.c declare u32 too. Retail's body (lbz, blr) fits both types. game.c still defines it as u8. */
 extern u32 fn_1_3F7E0(void);
-extern void fn_1_49738(void (*)(void));
 extern void fn_1_53830(u32, f32, u8, GXColor *, GXColor *);  /* fzgx-allow: S2 prototype matches the definition in font.c */
 extern u16 fn_1_A5DB0(void);
 extern void fn_1_A9868(void);

@@ -1,6 +1,7 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
 #include "types.h"
+#include "font.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/stdio.h"
@@ -151,26 +152,11 @@ extern void fn_1_469BC(void);
 extern u32 fn_1_46EE8(void);
 extern void fn_1_47F74(int);
 extern void fn_1_48140(int);
-extern void fn_1_49410(void);
-extern void fn_1_494DC(s16);
 extern void fn_1_49514(void *);
-extern void fn_1_4954C(f32);
-extern void fn_1_4955C(f32, f32);
-extern void fn_1_49590(f32);
-extern void fn_1_495A0(f32);
-extern void fn_1_495B0(u32);
-extern void fn_1_495C8(u8);
-extern void fn_1_4965C(u8);
-extern void fn_1_496FC(f32, f32);
-extern void fn_1_49738(void *);
-extern void fn_1_49748(f32);
-extern void fn_1_4AE0C(const char *, ...);
 extern void fn_1_4BB0(void);
 extern void fn_1_4CF3C(const char *, f32, ...);
 extern void fn_1_4D0A0(void);
 extern void fn_1_4D0D4(void *, f32);
-extern int fn_1_4F734(OpFontPacket *);
-extern void fn_1_5233C(void);
 extern u32 fn_1_5370(s8, u32);
 extern void fn_1_53B14(void *, f32, f32, f32, f32, f32);
 extern void fn_1_556B8(void *);
@@ -2150,7 +2136,7 @@ void fn_8_A3A4(void) {
     fn_1_49410();
     fn_1_494DC(5);
     fn_1_495B0(0x80000000);
-    fn_1_49738(fn_8_CC2C);
+    fn_1_49738((FontVertexCallback)fn_8_CC2C);
     fn_1_49748(5.0f);
     fn_1_49590(0.5f);
     fn_1_495C8(9);
@@ -2566,11 +2552,11 @@ void fn_8_BD08(void) {
     pkt.unk_8 = 0.0f;
     pkt.unk_14 = 6.5f;
     pkt.unk_10 = 81.25f;
-    fn_1_4F734(&pkt);
+    fn_1_4F734((FontDrawPacket *)&pkt);
     fn_1_49410();
     fn_1_494DC(5);
     fn_1_495B0(0x80000000);
-    fn_1_49738(fn_8_CC2C);
+    fn_1_49738((FontVertexCallback)fn_8_CC2C);
     fn_1_49748(5.0f);
     fn_1_49590(0.5f);
     fn_1_495C8(1);

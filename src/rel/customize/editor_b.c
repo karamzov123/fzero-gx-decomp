@@ -38,12 +38,6 @@ extern u32 lbl_801A66A0;
 extern s32 lbl_801A66B4; /* the language */
 #endif
 extern f32 lbl_8006D188(s32);
-extern void fn_1_49410(void);
-extern void fn_1_4954C(f32);
-extern void fn_1_496FC(f32, f32);
-extern void fn_1_495C8(u8);
-extern void fn_1_4955C(f32, f32);
-extern void fn_1_495B0(u32);
 void fn_3_17100(void);
 void fn_3_177AC(GXColor color);
 

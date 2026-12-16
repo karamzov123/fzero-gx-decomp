@@ -200,21 +200,11 @@ extern void fn_1_A5C98(void *);
 extern s32 fn_1_A5DC4(void);
 extern u32 fn_1_FA638(void);
 extern void fn_1_FA650(void);
-extern void fn_1_49410(void);
 extern void fn_1_49514(GXColor *);
-extern void fn_1_4955C(f32, f32);
-extern void fn_1_49590(f32);
-extern void fn_1_495B0(u32);
-extern void fn_1_495C8(u8);
-extern void fn_1_495FC(void);
-extern void fn_1_4965C(u8);
-extern void fn_1_496FC(f32, f32);
 #if VERSION == VERSION_PAL
 /* PAL only: copies a string, turning each \ooo escape into its character */
 extern void decode_octal_escapes(const char *, char *);
 #endif
-extern u32 fn_1_4AEC0(u32);
-extern u32 fn_1_4AEE8(u32);
 extern int fn_1_45730(const char *, MovieLoadResult *);
 extern u32 fn_1_45B2C(MovieLoadResult *);
 extern void fn_1_458A0(MovieLoadResult *, void *, u32, u32);

@@ -70,12 +70,7 @@ extern const FontDrawPacket lbl_1_rodata_26F8;
 extern void fn_1_435C(u32);
 extern void fn_1_A2D84(u32);
 extern u32 fn_1_4060(void);
-extern u32 fn_1_49410(void);
-extern void fn_1_494DC(s16);
-extern void fn_1_495C8(u8);
 extern void fn_1_49514(NameEntryRGBA);
-extern void fn_1_496FC(f32, f32);
-extern void fn_1_4955C(f32, f32);
 extern void *fn_800793D4(void *, s32, u32);
 void fn_8_D630();
 /* Character pages of the name entry screen: the page title, then the letters of each case
@@ -242,9 +237,6 @@ u8 lbl_8_bss_555;
 
 /* fzgx:begin fn_8_D630 */
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
-extern void fn_1_495A0(f32);
-extern void fn_1_495B0(u32);
-
 struct NameEntryLetter {
 u8 unk_0;
 u8 unk_1;
@@ -415,9 +407,6 @@ extern char *lbl_801A63D0;
 extern char *strncat(char *, const char *, size_t);
 extern char *strstr(const char *, const char *);
 extern GXColor fn_800081C8(NameEntryRGBA, NameEntryRGBA, f32);
-extern void fn_1_4954C(f32);
-extern void fn_1_4966C(f32, f32);
-
 static f32 name_entry_glyph_size(s32 index) {
     switch (index) {
     case 0:
@@ -846,8 +835,6 @@ extern void fn_1_133DBC(void *);
 extern void fn_1_1380F0(void *);
 extern u32 fn_1_13ABA8(u32);
 extern f32 lbl_8006D188(s16);
-extern void fn_1_49590(f32);
-
 static inline f32 name_entry_pulse_scale(u8 c) {
     if (c > 9) {
         return (0.5 + (f32)(c - 10) / 6.0);

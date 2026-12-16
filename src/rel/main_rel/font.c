@@ -295,13 +295,13 @@ void fn_1_49410(void);
 void fn_1_494CC(u8 value);
 void fn_1_494DC(s16 index);
 void fn_1_49528(const FontColor *value);
-void fn_1_4953C(s16 value);
+void fn_1_4953C(int value);
 void fn_1_4954C(f32 value);
 void fn_1_4955C(f32 value1, f32 value2);
 void fn_1_49590(f32 value);
 void fn_1_495A0(f32 value);
 void fn_1_495B0(u32 value);
-void fn_1_495C8(u8 value);
+void fn_1_495C8(int value);
 void fn_1_495D8(u16 value1, u16 value2, f32 value3);
 void fn_1_495FC(void);
 void fn_1_49614(void);
@@ -1056,7 +1056,7 @@ void fn_1_49528(const FontColor *value) {
     lbl_1_bss_4B9CC.color_add = *value;
 }
 
-void fn_1_4953C(s16 value) {
+void fn_1_4953C(int value) {
     lbl_1_bss_4B9CC.rotation = value;
 }
 
@@ -1084,7 +1084,7 @@ void fn_1_495B0(u32 value) {
     lbl_1_bss_4B9CC.flags |= value;
 }
 
-void fn_1_495C8(u8 value) {
+void fn_1_495C8(int value) {
     // Update the current font state flag.
     lbl_1_bss_4B9CC.align = value;
 }

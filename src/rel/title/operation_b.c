@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "font.h"
 
 typedef struct { u8 r, g, b, a; } Color8;
 
@@ -37,19 +38,7 @@ extern void fn_1_14BCBC(void *, u32);
 extern u32 fn_1_144F40(u32, void *);
 extern void fn_1_47F74(s32);
 extern void fn_1_A2D84(u32);
-extern void fn_1_49410(void);
-extern void fn_1_495B0(u32);
-extern void fn_1_49590(f32);
-extern void fn_1_495C8(u8);
-extern void fn_1_496FC(f64, f32);
-extern void fn_1_4954C(f32);
-extern void fn_1_4955C(f32, f32);
-extern void fn_1_495A0(f32);
 extern void fn_1_4D0A0(void);
-extern void fn_1_5233C(void);
-extern void fn_1_49738(u32);
-extern void fn_1_49748(f32);
-extern void fn_1_4A0D8(const char *);
 extern void fn_1_4D0D4(Color8 *, f32);
 extern int fn_1_3F038(void);
 extern void fn_8006CE1C(f32);
@@ -165,7 +154,7 @@ void fn_8_D034(void) {
         }
         fn_1_495A0(alpha);
         fn_1_4D0A0();
-        fn_1_49738((u32)fn_1_5233C);
+        fn_1_49738(fn_1_5233C);
         fn_1_49748(5.0f);
         fn_1_4A0D8(msgs[lbl_801A66B4]);
         {

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "font.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "rel/main_rel/heap.h"
@@ -53,14 +54,6 @@ extern void fn_1_426C(s32 id);
 extern void fn_1_435C(u32 arg0);
 extern void fn_1_48418(s32 arg0);
 extern void fn_1_484CC(s32 arg0);
-extern void fn_1_4955C(f32 x, f32 y);
-extern void fn_1_495FC(void);
-extern void fn_1_49614(void);
-extern void fn_1_4966C(f32 x, f32 y);
-extern void fn_1_496FC(f32 x, f32 y);
-extern void fn_1_4AF64(void *text, ...);
-extern f32 fn_1_4B090(void *text);
-extern s32 fn_1_4B16C(void *text);
 extern void fn_1_A8EB0(s32 x, s32 y);
 extern u8 fn_1_B7C00(void);
 extern void fn_1_B9BE0(void);
@@ -377,16 +370,16 @@ void fn_1_154FD8(void) {
     fn_1_496FC((s32)obj->unk_20, (s32)obj->unk_24);
     fn_1_4955C(obj->unk_28, obj->unk_28);
     fn_1_495FC();
-    value = fn_1_4B090(obj->text);
-    ratio = value / (fn_1_4B16C(obj->text));
+    value = fn_1_4B090((const char *)obj->text);
+    ratio = value / (fn_1_4B16C((const char *)obj->text));
 #if VERSION != VERSION_JPN
     fn_1_4966C(0.0f, ratio * obj->unk_2C);
     if (fn_1_FA638() != 0) {
-        fn_1_4AF64(obj->text);
+        fn_1_4AF64((const char *)obj->text);
     }
 #else
     fn_1_4966C(0.0f, 0.5f * ratio);
-    fn_1_4AF64(obj->text);
+    fn_1_4AF64((const char *)obj->text);
 #endif
     fn_1_49614();
 }

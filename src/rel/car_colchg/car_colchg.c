@@ -1,4 +1,5 @@
 #include "types.h"
+#include "font.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -124,10 +125,6 @@ extern void fn_8006CE1C(f32);
 extern void fn_80074CF4(f32, f32, f32);
 extern void fn_1_A8EB0(int, int);
 extern void fn_1_A8DD4(const char *, ...);
-extern void fn_1_496FC(f32, f32);
-extern void fn_1_4AE0C(const char *, ...);
-extern void fn_1_4955C(f32, f32);
-extern f32 fn_1_4B040(const char *);
 extern void fn_1_4B83C(char *, const char *, const char *, const char *);
 extern void fn_1_870BC(ColchgCar *, s8, ColchgCar *, s32, u8, f32);
 extern void mathutil_mtxA_rotate_y(s32);

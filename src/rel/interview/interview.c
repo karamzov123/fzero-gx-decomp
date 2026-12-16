@@ -242,12 +242,8 @@ extern void fn_1_520A0(void);
 extern void fn_1_52070(u32);
 extern void fn_1_520CC(void);
 extern void fn_1_141360(u32, s32, s32, s32, f32, f32);
-extern void fn_1_494DC(s32);
 extern char *lbl_1_data_21078[];
 extern char *lbl_1_data_212A8[];
-extern void fn_1_49778(s32, s32, s32, s32);
-extern void fn_1_49768(s32);
-
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 /* interview.c .data in retail order, up to the strings and switch tables of fn_17_50F0 and fn_17_58E0 */
 
@@ -93522,9 +93518,6 @@ extern void fn_1_154F98(s32);
 extern void fn_1_154FD8(void);
 extern void fn_1_154ED0(void *);
 extern void fn_1_97204(void *, const char *);
-extern void fn_1_49410(void);
-extern void fn_1_495B0(u32);
-extern void fn_1_49590(f32);
 extern void fn_1_A2A70(s32, s32);
 extern void fn_1_A1588(void *, u32);
 extern void fn_1_A2E24(u32, u32, s32);
@@ -93797,26 +93790,8 @@ void fn_17_1DA4(void) {
 }
 
 
-extern void fn_1_49410(void);
-extern void fn_1_495FC(void);
-extern void fn_1_4954C(f32);
-extern void fn_1_495C8(u8);
-extern void fn_1_495B0(u32);
-extern void fn_1_495A0(f32);
-extern void fn_1_4955C(f32, f32);
-extern void fn_1_496FC(f32, f32);
-extern f32 fn_1_4B068(const char *);
-extern void fn_1_49738(void (*)(void));
-extern void fn_1_5233C(void);
-extern void fn_1_49748(f32);
-extern void fn_1_4AF10(const char *);
-extern void fn_1_49590(f32);
 extern void fn_1_49514(GXColor);
-extern u32 fn_1_4AEC0(u32);
 extern u32 fn_1_50A90(void *, s32, s32, s32, s32);
-extern void fn_1_49614(void);
-
-
 /* a ternary clamp: retail pools its bounds 0.0 and 1.0 ahead of 10.0 and 0.9, which an inline helper does not */
 #define FN_17_2414_CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : (x) > (hi) ? (hi) : (x))
 
@@ -94107,11 +94082,6 @@ extern void fn_1_154F74(s32, s32);
 extern void fn_1_154F88(f32);
 extern void fn_1_154F98(s32);
 extern void fn_1_154FD8(void);
-extern void fn_1_49410(void);
-extern void fn_1_495B0(u32);
-extern void fn_1_49590(f32);
-
-
 void InterviewCalc(void) {
     if (lbl_17_bss_58 & (~0x7fffffff)) {
         fn_17_50F0();
@@ -95263,12 +95233,7 @@ GXColor c[3];
 } GXColors;
 
 extern int camera_get_state_flag(void);
-extern void fn_1_49410(void);
-extern void fn_1_4954C(f32);
-extern void fn_1_4955C(f32, f32);
-extern void fn_1_496FC(f32, f32);
 extern void fn_1_49514(GXColor);
-extern void fn_1_4AE0C(const char *, ...);
 extern char *fn_1_41418(IvTextList *, fn_17_58E0_u32);
 
 static inline GXColor fn_17_58E0_array_read(GXColor *array, fn_17_58E0_s32 index) { return array[index]; }
@@ -96499,15 +96464,6 @@ void fn_17_87C0(f32 value) {
 }
 
 
-extern void fn_1_49410(void);
-extern void fn_1_4962C(void);
-extern void fn_1_49644(void);
-extern void fn_1_495B0(u32);
-extern void fn_1_495C8(u8);
-extern void fn_1_49590(f32);
-extern void fn_1_4955C(f32, f32);
-extern void fn_1_496FC(f32, f32);
-extern void fn_1_495A0(f32);
 /* retail reads one byte (lbz), though symbols.txt types lbl_17_bss_FA as 0x52 bytes */
 
 
@@ -96605,17 +96561,6 @@ void fn_17_8870(f32 alpha) {
     }
 #endif
 }
-
-
-extern void fn_1_49410(void);
-extern void fn_1_4962C(void);
-extern void fn_1_49644(void);
-extern void fn_1_495B0(u32);
-extern void fn_1_495C8(u8);
-extern void fn_1_49590(f32);
-extern void fn_1_4955C(f32, f32);
-extern void fn_1_496FC(f32, f32);
-extern void fn_1_495A0(f32);
 
 
 void fn_17_8B44(f32 arg0) {
@@ -96722,15 +96667,6 @@ typedef struct OSCalendarTime {
 
 extern OSTime OSGetTime(void);
 extern void OSTicksToCalendarTime(OSTime, OSCalendarTime *);
-extern void fn_1_49410(void);
-extern void fn_1_495B0(u32);
-extern void fn_1_4954C(f32);
-extern void fn_1_4955C(f32, f32);
-extern void fn_1_495FC(void);
-extern void fn_1_496FC(f32, f32);
-extern void fn_1_49590(f32);
-extern void fn_1_4AE0C(const char *, ...);
-
 void fn_17_8E68(s16 arg0, s16 arg1) {
     OSCalendarTime time;
 
@@ -96753,13 +96689,6 @@ void fn_17_8E68(s16 arg0, s16 arg1) {
 }
 
 
-extern void fn_1_49410(void);
-extern void fn_1_495B0(u32);
-extern void fn_1_4954C(f32);
-extern void fn_1_495FC(void);
-extern void fn_1_49590(f32);
-extern void fn_1_4955C(f32, f32);
-extern void fn_1_496FC(f32, f32);
 void fn_17_8F84(void) {
     FontDrawPacket packet;
     char text[1024];
@@ -96869,14 +96798,6 @@ void fn_17_8F84(void) {
 
 
 extern u32 lbl_801A66A0;
-extern void fn_1_49410(void);
-extern void fn_1_4954C(f32);
-extern void fn_1_4955C(f32, f32);
-extern void fn_1_49590(f32);
-extern void fn_1_495B0(u32);
-extern f32 fn_1_4B068(const char *);
-extern void fn_1_496FC(f32, f32);
-extern void fn_1_4A0D8(const char *);
 extern s8 fn_1_A5DC4(void);
 
 void fn_17_9314(const char *text) {

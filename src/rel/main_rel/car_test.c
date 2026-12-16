@@ -1,4 +1,5 @@
 #include "types.h"
+#include "font.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
@@ -41,9 +42,6 @@ typedef struct CarTest {
 
 extern void *fn_800793D4(void *dst, int value, u32 size);
 extern s8 fn_1_816E8(Car *car, s8 lod);
-extern void fn_1_495D8(s32, s32, f32);
-extern void fn_1_495FC(void);
-
 void fn_1_7C13C(Car *cars);
 void fn_1_7C1E8(CarTestLight *lights);
 
@@ -77,18 +75,13 @@ extern char *strstr(char *, const char *);
 extern GamePad lbl_1_bss_9F8[4];
 extern char *lbl_1_data_1F318[];
 
-extern void fn_1_495C8(u8);
-extern void fn_1_4955C(f32, f32);
-extern void fn_1_496FC(f32, f32);
 extern void fn_1_49514(GXColor *);
-extern void fn_1_4AE0C(const char *, ...);
 extern void fn_1_8CB78(CarTexList *);
 extern void fn_1_8CC04(CarModel *, u8, s16, s16, u32, f32);
 extern u32 fn_80077D40(CarTexList *);
 extern u32 fn_80077BD4(CarModelInfo *);
 
 extern void fn_1_7F954(void *, s32);
-extern void fn_1_49614(void);
 void fn_1_7ECB8(void *arg0, u32 arg1, u32 arg2, f32 arg3);
 
 /* degrees to the 0x10000-per-turn angle unit; folds to an int constant (315 gives 0xE000) */

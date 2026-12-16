@@ -250,28 +250,13 @@ extern void fn_8006F038(Sig_fn_8006F038_Vec3 *, Sig_fn_8006F038_Vec3 *, s16);
 extern void fn_80072558(void);
 extern void fn_800749B0(u32 index, void *transform);
 extern void lbl_8006DCDC(void);
-extern void fn_1_49410(void);
-extern void fn_1_495C8(s32 value);
-extern void fn_1_494DC(s16 index);
-extern void fn_1_496FC(f32 value1, f32 value2);
-extern void fn_1_4954C(f32 value);
-extern void fn_1_4955C(f32 value1, f32 value2);
 extern void *fn_1_12F118(void);
 extern u8* fn_1_36AD0();
 extern void fn_1_49514(const GXColor *value);
-extern void fn_1_5233C(const struct FontDrawPacket *, struct FontVertex *);
-extern void fn_1_49738(FontVertexCallback);
 extern s16 fn_1_12C930(s16);
 extern void fn_1_13A9B8(s16, s16, s32, s16, s16, int, int, f32, f32);
 extern void fn_1_4CF3C(f32, const char *, ...);
-extern void fn_1_49748(f32 value);
 extern void fn_1_14E9E4(int arg0, void *arg1);
-extern void fn_1_4966C(f32 value1, f32 value2);
-extern void fn_1_495FC(void);
-extern void fn_1_495B0(u32 value);
-extern void fn_1_4965C(u8 value);
-extern void fn_1_495A0(f32 value);
-extern void fn_1_49590(f32 value);
 extern const f32 lbl_1_rodata_8A30;
 extern s32 lbl_801A66B4;
 extern void fn_1_137288(int index, void* value0, void* value1, void* value2, s16 selector);
@@ -282,9 +267,6 @@ extern u8 fn_1_B7C00(void);
 extern void fn_1_1392E0(Fn1392E0Arg0 *arg0, Fn1392E0Arg1 *arg1);
 extern int fn_1_139A3C(s16);
 extern f32 lbl_8006D188(u32);
-extern void fn_1_49768(u8 value);
-extern void fn_1_49778(s16 value1, s16 value2, s16 value3, s16 value4);
-extern f32 fn_1_4B068(const char *text);
 extern u8 fn_1_141F94(u8);
 typedef struct {
     u32 flags;
@@ -6460,9 +6442,7 @@ int fn_1_13FB24(u32 arg0) {
 }
 
 extern u32 lbl_801A66A8;
-extern void fn_1_495FC(void);
 extern u32 fn_1_4DCB8(u32);
-extern void fn_1_4953C(u16);
 typedef struct {
     char *text[VERSION_SELECT(9, 9, 7)][6];
 } Data_lbl_1_rodata_8F40;

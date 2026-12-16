@@ -189,25 +189,11 @@ struct fn_1_157950_Copy88 {
     u32 tail[9];
 };
 extern struct fn_1_157950_Copy88 lbl_1_rodata_26F8;
-extern void fn_1_49410(void);
-extern void fn_1_495B0(u32);
 enum { FONT_DRAW_FLAGS = 3u << 30 };
-extern void fn_1_5233C(void);
-extern void fn_1_49738(void (*)(void));
-extern void fn_1_49748(f32);
-extern void fn_1_495C8(int);
-extern void fn_1_49590(f32);
-extern void fn_1_4955C(f32,f32);
 extern void fn_1_49514(u32*);
-extern void fn_1_494DC(s16);
-extern void fn_1_4965C(u8);
 extern void fn_1_51678(FontDrawPacket*,u32,s16,s16,s16,s16);
 extern int fn_1_4F734(FontDrawPacket*);
-extern void fn_1_496FC(f32,f32);
-extern void fn_1_495A0(f32);
 extern void fn_1_4CF3C(f32,const char*,...);
-extern void fn_1_4AE0C(const char*,...);
-
 void fn_1_157950(void) {
     f32 v0;
     Obj_1_bss_8F574_At0 *v1;
@@ -386,22 +372,10 @@ extern u32 lbl_1_rodata_DAF8[16];
 extern void fn_1_9A508(void);
 
 
-extern void fn_1_49410(void);
-extern void fn_1_496FC(f32, f32);
-extern void fn_1_495B0(u32);
 #define FONT_DRAW_TEXT_FLAGS ((1U << 31) | (1U << 30))
-extern void fn_1_49748(f32);
-extern void fn_1_49590(f32);
-extern void fn_1_4955C(f32, f32);
 extern void fn_1_49514(u32 *);
-extern void fn_1_494DC(s16);
-extern void fn_1_4965C(u8);
 extern void fn_1_51678(FontDrawPacket *, u32, s16, s16, s16, s16);
 extern int fn_1_4F734(FontDrawPacket *);
-extern void fn_1_495A0(f32);
-extern void fn_1_4A0D8(const char *);
-
-
 void fn_1_157FC8(void) {
     Obj_1_bss_8F574_At0 *v2;
     s32 v3;

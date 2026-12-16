@@ -1,4 +1,5 @@
 #include "types.h"
+#include "font.h"
 #include "dolphin/os/OSError.h"
 #include "version.h"
 #include "dol/av_display.h"
@@ -66,14 +67,7 @@ extern void fn_800743C4(s32 w, u32 h);
 extern void fn_1_3308(void);
 extern void fn_1_4A00(s32 arg0, s32 arg1, u32 arg2);
 extern s32 fn_1_4C10(void);
-extern void fn_1_49410(void);
-extern void fn_1_494DC(s16 size);
 extern void fn_1_49514(ProgColor *color);
-extern void fn_1_4954C(f32 value);
-extern void fn_1_495B0(u32 flags);
-extern void fn_1_495C8(u8 value);
-extern void fn_1_4965C(u8 value);
-extern void fn_1_496FC(f32 x, f32 y);
 #if VERSION == VERSION_PAL
 extern u32 OSGetEuRgb60Mode(void);
 extern void OSSetEuRgb60Mode(u32 mode);
@@ -82,12 +76,7 @@ extern u32 GXSetDispCopyYScale(f32 vscale);
 extern GXRenderModeObj GXPal528IntDf;
 extern GXRenderModeObj GXEurgb60Hz480IntDf;
 extern u32 savedEuRgb60Mode;
-extern void fn_1_4955C(f32 x, f32 y);
-extern void fn_1_49590(f32 value);
-extern void fn_1_4AE0C(const char *format, ...);
 #endif
-extern void fn_1_4A0D8(const char *text);
-extern void fn_1_4AF10(const char *text);
 extern void fn_1_549F4(void *mtx, void *pos, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
 extern void fn_1_54DCC(u8 *buf);
 extern void fn_1_A9868(void);

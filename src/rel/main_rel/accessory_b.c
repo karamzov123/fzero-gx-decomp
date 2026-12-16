@@ -80,18 +80,7 @@ extern s16 fn_1_3F0C8(void);
 extern u32 fn_1_3F7E0(void);
 extern s32 fn_1_40B20(void);
 extern s32 fn_1_485A8(s32);
-extern void fn_1_49410(void);
-extern void fn_1_494DC(s16);
 extern void fn_1_49514(void *);
-extern void fn_1_4954C(f32);
-extern void fn_1_4955C(f32, f32);
-extern void fn_1_495A0(f32);
-extern void fn_1_495C8(u8);
-extern void fn_1_495FC(void);
-extern void fn_1_4966C(f32, f32);
-extern void fn_1_496FC(f32, f32);
-extern void fn_1_49738(void (*)(void));
-extern void fn_1_4A0D8(const char *);
 extern s32 fn_1_4C10(void);
 extern void fn_1_52070(u32);
 extern void fn_1_520A0(void);
@@ -731,7 +720,7 @@ void fn_1_12A0E0(DisplayData *arg0)
     fn_1_4954C(-depth);
     fn_8006F78C(&vec, (void *)&vec, scale);
     fn_1_496FC(vec.value0, vec.value1);
-    fn_1_49738(fn_1_12A080);
+    fn_1_49738((FontVertexCallback)fn_1_12A080);
     fn_1_495FC();
     fn_1_495C8(0x11);
     if (arg0->unk_38 < 0.5f) {

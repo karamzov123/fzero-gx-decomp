@@ -886,21 +886,7 @@ extern s32 fn_1_40B20(void);
 extern s32 fn_1_485A8(s32 index);
 extern u16 fn_1_48690(u32 unused);
 extern u16 fn_1_486C4(u32 value);
-extern void fn_1_49410(void);
-extern void fn_1_494DC(s16 index);
 extern void fn_1_49514(u32 *value);
-extern void fn_1_4954C(f32 value);
-extern void fn_1_4955C(f32 value1, f32 value2);
-extern void fn_1_49590(f32 value);
-extern void fn_1_495A0(f32 value);
-extern void fn_1_495B0(u32 value);
-extern void fn_1_495C8(u8 value);
-extern void fn_1_495FC(void);
-extern void fn_1_4966C(f32 value1, f32 value2);
-extern void fn_1_496FC(f32 value1, f32 value2);
-extern void fn_1_49728(u8 value);
-extern void fn_1_49738(void (*)(void));
-extern void fn_1_49748(f32 value);
 extern Sprite *fn_1_4DF60(void);
 extern int fn_1_4F734(FontDrawPacket *);
 extern s32 fn_1_4FC50(FontDrawPacket *, u32, u16, u16, u32);
@@ -3809,7 +3795,7 @@ void fn_1_CFCA4(f32 arg1, f32 arg2, const char *arg0, f32 arg3) {
     fn_1_495B0(0x80000000);
 #endif
     fn_1_496FC(arg1, arg2);
-    fn_1_49738(fn_1_527B4);
+    fn_1_49738((FontVertexCallback)fn_1_527B4);
     fn_1_4954C(1.0f);
     fn_1_4AE0C(arg0);
 }

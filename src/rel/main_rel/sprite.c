@@ -296,7 +296,6 @@ void fn_1_48D80(FontDrawPacket *packet);
 void fn_1_492F0(ShapeParams *arg, f32 out[4][3]);
 void fn_1_4954C(f32 value);
 void fn_1_4955C(f32 value1, f32 value2);
-void fn_1_495C8(u8 value);
 void fn_1_496FC(f32 value1, f32 value2);
 void fn_1_49738(FontVertexCallback callback);
 f32 fn_1_4B068(const char *text);

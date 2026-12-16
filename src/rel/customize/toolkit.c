@@ -57,13 +57,6 @@ extern s32 lbl_801A66B4;
 extern s32 lbl_3_bss_A1798;
 extern s32 lbl_3_bss_A179C;
 
-extern void fn_1_49410(void);
-extern void fn_1_495B0(u32 value);
-extern void fn_1_495C8(u8 value);
-extern void fn_1_496FC(f32 x, f32 y);
-extern void fn_1_4954C(f32 value);
-extern void fn_1_49590(f32 value);
-extern void fn_1_4955C(f32 x, f32 y);
 extern void fn_1_50A90(FontDrawPacket *packet, u32 arg1, u32 arg2, u32 width, u32 height);
 extern s32 fn_1_4FC50(const FontDrawPacket *packet, u32 format, u16 width, u16 height, void *pixels);
 extern s8 fn_1_A5DC4(void);

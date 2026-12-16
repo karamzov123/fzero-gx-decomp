@@ -4340,17 +4340,11 @@ struct Panel { u8 pad0[0xA8]; f32 depth; };
 extern s16 lbl_1_bss_966;
 extern s16 lbl_16_bss_860B8[4];
 extern void DriverProfileDisp(void *context);
-extern void fn_1_49410(void);
-extern void fn_1_495B0(u32);
-extern void fn_1_4965C(u8);
-extern void fn_1_4955C(f32, f32);
-extern void fn_1_49590(f32);
 #if VERSION == VERSION_JPN
 extern void fn_1_4D784(s32, s32, s32, char *, ...);
 #else
 extern void fn_1_4D784(s32, s32, s32, s32, char *, ...);
 #endif
-extern s32 fn_1_4B16C(s32);
 extern s16 fn_1_12CB04(s16);
 extern void fn_1_46838(s16);
 extern s16 fn_1_12C930(s16);
@@ -4528,7 +4522,7 @@ void fn_16_1038(void) {
 #endif
     strcpy(lbl_16_bss_B0B8.biographies[lbl_1_bss_8B614.unk_C][lbl_1_bss_8B614.unk_A], buf);
     lbl_1_bss_8B614.unk_E = 0;
-    lbl_16_bss_860B8[0] = fn_1_4B16C((s32)lbl_16_bss_B0B8.biographies[lbl_1_bss_8B614.unk_C][lbl_1_bss_8B614.unk_A]);
+    lbl_16_bss_860B8[0] = fn_1_4B16C(lbl_16_bss_B0B8.biographies[lbl_1_bss_8B614.unk_C][lbl_1_bss_8B614.unk_A]);
     profileLoadPictures(lbl_1_bss_8B614.unk_C);
 
     fn_1_435C(lbl_16_bss_150);

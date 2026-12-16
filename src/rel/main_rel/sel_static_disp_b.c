@@ -602,27 +602,8 @@ extern s32 fn_1_156218(u32, void *, void *, void *);
 extern u8 fn_1_3F114(void);
 extern u16 fn_1_48690(u32);
 extern u16 fn_1_486C4(u32);
-extern void fn_1_49410(void);
-extern void fn_1_494DC(s16);
 extern void fn_1_49514(u32 *);
 extern void fn_1_49528(u32 *);
-extern void fn_1_4954C(f32);
-extern void fn_1_4955C(f32, f32);
-extern void fn_1_49590(f32);
-extern void fn_1_495B0(u32);
-extern void fn_1_495C8(void *);
-extern void fn_1_495FC(void);
-extern void fn_1_49614(void);
-extern void fn_1_4962C(void);
-extern void fn_1_4965C(u8);
-extern void fn_1_4966C(f32, f32);
-extern void fn_1_496FC(f32, f32);
-extern void fn_1_49738(void *);
-extern void fn_1_49748(f32);
-extern void fn_1_4A0D8(const char *);
-extern void fn_1_4AE0C(const char *, ...);
-extern f32 fn_1_4B068(const void *);
-extern f32 fn_1_4B090(s32);
 extern void fn_1_4CE48(f32, Obj_1_bss_4B9CC *);
 extern void fn_1_50164(f32, f32, f32, f32, void *);
 extern void fn_1_508C4(FontDrawPacket *packet, f32 dx, f32 dy);
@@ -637,7 +618,6 @@ extern void fn_1_520A0(void);
 extern void fn_1_520CC(void);
 extern f32 fn_1_520F8(s32),fn_1_521B8(s32);
 extern f32 fn_1_521B8(s32 value);
-extern void fn_1_5233C(void* arg0, void* arg1);
 extern u32 fn_1_53830(u32, u32, void *, void *, f32);
 extern u32 fn_1_53B14(void *, f32, f32, f32, f32, f32);
 extern u32 fn_1_53C9C(void *, u32, f32, f32, f32, f32, f32);
@@ -849,7 +829,7 @@ void fn_1_1421D8(u32 arg0, u32 arg1, u32 arg2) {
     fn_1_495B0(0x80000000);
     fn_1_49738(fn_1_5233C);
     fn_1_49748(0.0f);
-    fn_1_495C8((void *)8);
+    fn_1_495C8(8);
     v0 = 0.9583333134651184f;
     fn_1_4955C(v0, v0);
     fn_1_496FC((s32)arg0, (s32)arg1);
@@ -1104,7 +1084,7 @@ void fn_1_142BDC(u32 arg0, u32 arg1, u32 arg2) {
             fn_1_494DC(19);
             fn_1_4966C((-6.0f), (0.0f));
             fn_1_4954C((5.0f));
-            fn_1_495C8((void *)2);
+            fn_1_495C8(2);
             fn_1_496FC((s32)v6, v7);
             sprintf((char *)&loc_8, "%d", (t0 + 1));
             fn_1_4A0D8((const char *)&loc_8);
@@ -1157,7 +1137,7 @@ void fn_1_142BDC(u32 arg0, u32 arg1, u32 arg2) {
             fn_1_496FC((s32)arg0_local, (s32)arg1);
             sprintf((char *)&loc_8, "%d", (t0 + 1));
             fn_1_4A0D8((const char *)&loc_8);
-            t27 = fn_1_4B068(&loc_8);
+            t27 = fn_1_4B068((const char *)&loc_8);
             v9 = t0 + 1;
             v12 = v9 % 100;
             v13 = 0;
@@ -1455,7 +1435,7 @@ void fn_1_143E7C(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, voi
     fn_1_49410();
     fn_1_494DC(0x13);
     fn_1_495B0((u32)0x8000 << 16);
-    fn_1_495C8((void *)2);
+    fn_1_495C8(2);
     local = *(u32*)arg6;
     fn_1_49514((void *)&local);
     fn_1_4966C(-2.0f, 0.0f);
@@ -1514,7 +1494,7 @@ void fn_1_143F5C(s32 x, s32 y, s32 idx) {
     fn_1_49410();
     fn_1_494DC(0x13);
     fn_1_495B0(0x80000000);
-    fn_1_495C8((void *)2);
+    fn_1_495C8(2);
     fn_1_496FC((x + 0x14c - fn_1_48690(0x9904)), (y + 0x10));
     colorCopy = *(u32 *)color;
     fn_1_49514((void *)&colorCopy);
@@ -1596,7 +1576,7 @@ void fn_1_144254(s32 arg0, s32 arg1, u32 arg2) {
             if (loc_28[0] != 0) {
                 fn_1_49410();
                 fn_1_496FC(v26, 15.0f + v24);
-                fn_1_495C8((void *)1);
+                fn_1_495C8(1);
                 fn_1_4955C(0.375f, 0.375f);
                 fn_1_4965C(2);
                 fn_1_495B0(0x40000000);
@@ -1604,7 +1584,7 @@ void fn_1_144254(s32 arg0, s32 arg1, u32 arg2) {
                 fn_1_4CE48(80.0f, (Obj_1_bss_4B9CC *)v10);
                 fn_1_49410();
                 fn_1_496FC(v26, 12.0f + (14.0f + v24));
-                fn_1_495C8((void *)1);
+                fn_1_495C8(1);
                 fn_1_4955C(0.375f, 0.375f);
                 fn_1_4965C(2);
                 fn_1_49590(0.5f);
@@ -1613,7 +1593,7 @@ void fn_1_144254(s32 arg0, s32 arg1, u32 arg2) {
             } else {
                 fn_1_49410();
                 fn_1_496FC(v26, 21.0f + v24);
-                fn_1_495C8((void *)1);
+                fn_1_495C8(1);
                 fn_1_4955C(0.375f, 0.375f);
                 fn_1_4965C(2);
                 fn_1_49590(0.5f);
@@ -2159,7 +2139,7 @@ void fn_1_1461C8(s32 mode, u32 index) {
     fn_1_49410();
     fn_1_494DC(0x1d);
     fn_1_496FC(320.0f, 29.0f);
-    fn_1_495C8((void *)1);
+    fn_1_495C8(1);
     fn_1_495B0(0x80000000);
     fn_1_4954C(40.0f);
     fn_1_49590(0.5f);
@@ -2196,7 +2176,7 @@ void fn_1_1461C8(s32 mode, u32 index) {
         fn_1_494DC(0x1e);
         fn_1_495B0(0x80000000);
         fn_1_4954C(40.0f);
-        fn_1_495C8((void *)8);
+        fn_1_495C8(8);
         fn_1_49590(0.5f);
         fn_1_4966C(-1.0f, 0.0f);
         if (pass) {
@@ -2212,10 +2192,10 @@ void fn_1_1461C8(s32 mode, u32 index) {
         fn_1_4955C(0.5833333134651184f, 0.5833333134651184f);
         fn_1_495B0(0x80000000);
         fn_1_4954C(40.0f);
-        fn_1_495C8((void *)8);
+        fn_1_495C8(8);
         fn_1_49590(0.5f);
         fn_1_4966C(-1.0f, 0.0f);
-        fn_1_49738((void *)fn_1_5233C);
+        fn_1_49738(fn_1_5233C);
         fn_1_49748(1.0f);
         if (pass) {
             fn_1_496FC((left + width), 72.0f);
@@ -2647,7 +2627,7 @@ void fn_1_147508(s32 mode, fn_1_147508_Entry *entry) {
     fn_1_49410();
     fn_1_494DC(22);
     fn_1_495B0(0x80000000);
-    fn_1_49738(fn_1_149C2C);
+    fn_1_49738((FontVertexCallback)fn_1_149C2C);
     fn_1_4954C(47.0f);
     fn_1_4962C();
     fn_1_49590(0.5f);
@@ -2747,9 +2727,9 @@ void fn_1_147A04(s32 arg0, const fn_1_147A04_Obj *arg1) {
 
     if (fn_1_147A04_special(arg0)) {
         fn_1_49410();
-        fn_1_49738(fn_1_149B64);
+        fn_1_49738((FontVertexCallback)fn_1_149B64);
         fn_1_49748(0.0f);
-        fn_1_495C8((void *)8);
+        fn_1_495C8(8);
         fn_1_496FC((arg1->unk_68 + 180 + arg1->unk_74), (arg1->unk_64 + 21));
         fn_1_4955C(0.75f, 0.75f);
         fn_1_4954C(48.0f);
@@ -2849,17 +2829,17 @@ void fn_1_147A04(s32 arg0, const fn_1_147A04_Obj *arg1) {
                     v7 = 0.01f;
                     fn_1_4954C(v7 - 0.0005);
                     fn_1_4955C(0.6666667f, 0.6666667f);
-                    fn_1_495C8((void *)8);
+                    fn_1_495C8(8);
                     fn_1_4A0D8(v16);
 #if VERSION == VERSION_PAL
                     /* the box behind the text is as wide as the text of the language */
                     {
                         f32 width = 13.333334f + fn_1_4B068(v16);
 
-                        fn_1_53B14(0, v23 + width / 2.0f - 10.0f, v24, width, 13.333334f + fn_1_4B090((s32)v16), 0.01f);
+                        fn_1_53B14(0, v23 + width / 2.0f - 10.0f, v24, width, 13.333334f + fn_1_4B090(v16), 0.01f);
                     }
 #else
-                    v7 = 13.333334f + fn_1_4B090((s32)v16);
+                    v7 = 13.333334f + fn_1_4B090(v16);
                     fn_1_53B14(0, 166.0f + v23, v24, 348.33334f, v7, 0.01f);
 #endif
                 }
@@ -2876,7 +2856,7 @@ void fn_1_147A04(s32 arg0, const fn_1_147A04_Obj *arg1) {
         fn_1_49410();
         fn_1_494DC(21);
         fn_1_495B0(0x80000000);
-        fn_1_49738(fn_1_149B24);
+        fn_1_49738((FontVertexCallback)fn_1_149B24);
         if (fn_1_147A04_range89A(arg0) || fn_1_147A04_special(arg0)) {
             fn_1_496FC((arg1->unk_68 + 166 + arg1->unk_74), (arg1->unk_64 + 11));
         } else if (fn_1_147A04_range0(arg0)) {
@@ -2970,10 +2950,10 @@ void fn_1_148444(s32 mode, fn_1_148444_Obj *obj) {
     }
     fn_1_49410();
     fn_1_494DC(0x1B);
-    fn_1_49738(fn_1_149C2C);
+    fn_1_49738((FontVertexCallback)fn_1_149C2C);
     fn_1_496FC(x, y);
     fn_1_4954C(47.0f);
-    fn_1_495C8((void *)2);
+    fn_1_495C8(2);
     if (fn_1_148444_isB(mode)) {
         value = obj->unk_56[lbl_1_bss_3C30.unk_A7];
     } else {
@@ -3112,7 +3092,7 @@ void fn_1_148950(s32 mode, const fn_1_148950_Row *row) {
         fn_1_49410();
         fn_1_494DC(0x15);
         fn_1_495B0(0x80000000);
-        fn_1_49738(fn_1_149B24);
+        fn_1_49738((FontVertexCallback)fn_1_149B24);
         fn_1_496FC((row->unk_74 + 0x1C0), y);
         fn_1_4954C(47.0f);
         fn_1_4955C(0.8f, 1.0f);
@@ -3122,7 +3102,7 @@ void fn_1_148950(s32 mode, const fn_1_148950_Row *row) {
         fn_1_49410();
         fn_1_494DC(0x15);
         fn_1_495B0(0x80000000);
-        fn_1_49738(fn_1_149B24);
+        fn_1_49738((FontVertexCallback)fn_1_149B24);
         fn_1_496FC((row->unk_74 + 0x1C0), y);
         fn_1_4954C(47.0f);
         fn_1_4955C(0.8f, 1.0f);
@@ -3158,14 +3138,14 @@ void fn_1_148950(s32 mode, const fn_1_148950_Row *row) {
         fn_1_494DC(0x12);
         fn_1_495B0(0x80000000);
         fn_1_496FC((row->unk_74 + 0x1C0), y);
-        fn_1_49738(fn_1_149C2C);
+        fn_1_49738((FontVertexCallback)fn_1_149C2C);
         fn_1_4954C(47.0f);
         fn_1_4A0D8(buf);
     } else {
         fn_1_49410();
         fn_1_494DC(0x12);
         fn_1_496FC((x + row->unk_74), y);
-        fn_1_49738(fn_1_149C2C);
+        fn_1_49738((FontVertexCallback)fn_1_149C2C);
         fn_1_4954C(47.0f);
         fn_1_4AE0C("%04d", row->unk_54);
         packet = lbl_1_rodata_9318;
@@ -3192,7 +3172,7 @@ void fn_1_148950(s32 mode, const fn_1_148950_Row *row) {
             fn_1_49410();
             fn_1_494DC(0x1A);
             fn_1_496FC((row->unk_70 + 24), (row->unk_64 + 28));
-            fn_1_49738(fn_1_149BF4);
+            fn_1_49738((FontVertexCallback)fn_1_149BF4);
             fn_1_4954C(47.0f);
             fn_1_4AE0C("%2d", diff);
         }
@@ -3225,10 +3205,10 @@ void fn_1_1490FC(s32 mode, const fn_1_1490FC_Row *row) {
         fn_1_4F734(&packet);
         fn_1_49410();
         fn_1_494DC(0x1F);
-        fn_1_495C8((void *)1);
+        fn_1_495C8(1);
         fn_1_496FC((x + 0x22), (y + 0x18));
         fn_1_4954C(44.0f);
-        fn_1_49738(fn_1_149C2C);
+        fn_1_49738((FontVertexCallback)fn_1_149C2C);
         fn_1_4AE0C("%d", n >= 99 ? 99 : n);
     }
 }
@@ -3467,7 +3447,7 @@ void fn_1_149E2C(void) {
     }
     fn_1_49410();
     fn_1_495FC();
-    fn_1_495C8((void *)9);
+    fn_1_495C8(9);
     best = 0x0633B063;
     most = 0;
     for (i = 0; i < ((fn_1_149E2C_Sel *)&lbl_1_bss_3C30)->count; i++) {

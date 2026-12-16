@@ -132,15 +132,7 @@ typedef struct fn_14_1090_Result {
 extern fn_14_1090_Pad lbl_1_bss_D58;
 extern u32 lbl_1_bss_6EAB4;
 extern s32 lbl_1_bss_7180C;
-extern void fn_1_49410(void);
 extern void fn_1_49514(fn_14_1090_Color *);
-extern void fn_1_4955C(f32, f32);
-extern void fn_1_49590(f32);
-extern void fn_1_495A0(f32);
-extern void fn_1_495B0(u32);
-extern void fn_1_495C8(u8);
-extern void fn_1_4965C(u8);
-extern void fn_1_496FC(f32, f32);
 extern void fn_1_4CF3C(f32, const char *, ...);
 extern void fn_1_51564(u16, u16, u16, u16, u16, u16);
 extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
@@ -282,7 +274,6 @@ typedef struct PPRect {
 extern void fn_1_14E9E4(int, PPMachineInfo *);
 extern char *fn_1_14EA74(s16, char *, s16);
 extern s16 fn_1_14F344(s16);
-extern void fn_1_4962C(void);
 extern void fn_1_8D3F8(void *, FontDrawPacket *, void *, s16 *);
 extern u16 fn_1_A5DB0(void);
 extern u32 fn_80074188(u32, u32, u32, u32);
@@ -295,9 +286,6 @@ extern void fn_1_13EF64(s16, s16, s32, void *, u32, fn_14_1090_Color *, s32, f32
 extern char *fn_1_13F72C(f32, s16, char *);
 extern void *fn_1_14F6F8(s16, s16, s16, PPDisp *);
 extern char *fn_1_14FEAC(s16, s16, s16, char *, s16);
-extern void fn_1_494DC(s32);
-extern void fn_1_49644(void);
-extern void fn_1_4954C(f32);
 extern void fn_1_1380F0(void *);
 extern void fn_1_13D02C(void);
 extern u32 lbl_801A66C0;
@@ -3658,9 +3646,6 @@ void fn_14_8600(void) {
 #include "rel/main_rel/car_name.h"
 extern s32 fn_1_B7E98(s32);
 extern void fn_1_50A90(FontDrawPacket *, s32, s32, s32, s32);
-extern void fn_1_5233C(void);
-extern void fn_1_49738(void (*)(void));
-extern void fn_1_49748(f32);
 extern void fn_1_A71CC(void);
 extern f32 fn_1_A6FE8(void);
 extern void fn_1_A7024(f32, f32, f32, f32);
@@ -4440,7 +4425,6 @@ extern u16 fn_1_48690(u32);
 extern void fn_1_53B14(u8 *, f32, f32, f32, f32, f32);
 extern u8 *fn_1_15AC00(void);
 /* font.c defines it as void (s32); retail compares its f1 result with 500.0f */
-extern f32 fn_1_4B040(const char *);
 extern u8 fn_1_15B3E8(void);
 extern u8 fn_1_15B3F8(void);
 extern u8 fn_1_15B408(void);
@@ -4884,8 +4868,6 @@ void fn_14_C69C(fn_14_1090_Sprite *sprite, f32 t) {
 /* fzgx:end fn_14_C69C */
 
 /* fzgx:begin fn_14_C850 */
-extern f32 fn_1_4B068(const char *);
-
 void fn_14_C850(fn_14_1090_Score *score, f32 t) {
     char buf[2];
     u32 total;

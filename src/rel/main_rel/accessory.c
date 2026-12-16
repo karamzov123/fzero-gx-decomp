@@ -2036,7 +2036,6 @@ typedef struct {
     char unk_3C[1];
 } DisplayData;
 
-extern void fn_1_49738(void (*)(void));
 extern s32 fn_1_54E34(void *, f32);
 extern void fn_1_556B8(void *);
 extern const char *fn_1_950E8(void *);

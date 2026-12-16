@@ -52,27 +52,9 @@ extern u16 fn_1_48690(u32);
 extern u16 fn_1_486C4();
 extern void fn_1_50164(FontDrawPacket *, f32, f32, f32, f32);
 extern void fn_1_50190(FontDrawPacket *, f32, f32, f32, f32, f32, f32);
-extern void fn_1_49410(void);
-extern void fn_1_494DC(s16);
-extern void fn_1_495B0(u32);
-extern void fn_1_49738(void (*)(void));
-extern void fn_1_49748(f32);
-extern void fn_1_4954C(f32);
-extern void fn_1_4955C(f32, f32);
-extern void fn_1_49590(f32);
-extern void fn_1_495A0(f32);
-extern void fn_1_495C8(u8);
-extern void fn_1_495FC(void);
-extern void fn_1_4962C(void);
-extern void fn_1_49644(void);
-extern void fn_1_4965C(u8);
-extern void fn_1_4966C(f32, f32);
 #if VERSION == VERSION_PAL
 extern void fn_1_4CF3C(f32, const char *, ...); /* prints text squeezed into a width */
 #endif
-extern void fn_1_496FC(f32, f32);
-extern f32 fn_1_4B040(const char *);
-extern f32 fn_1_4B068(const char *);
 extern void fn_1_51564(u16, u16, u16, u16, u16, u16);
 extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
 extern void fn_1_52250(void);
@@ -236,7 +218,7 @@ void fn_16_2560(s16 car) {
     fn_1_49410();
     fn_1_494DC(5);
     fn_1_495B0(0x80000000);
-    fn_1_49738(fn_1_52250);
+    fn_1_49738((FontVertexCallback)fn_1_52250);
     fn_1_49748(5.0f);
     fn_1_4955C(1.4444444f, 1.4444444f);
     fn_1_4962C();
@@ -264,7 +246,7 @@ void fn_16_2560(s16 car) {
     fn_1_49410();
     fn_1_494DC(5);
     fn_1_495B0(0x80000000);
-    fn_1_49738(fn_1_52250);
+    fn_1_49738((FontVertexCallback)fn_1_52250);
     fn_1_49748(5.0f);
     fn_1_4955C(1.0f, 1.0f);
     fn_1_4962C();
@@ -355,7 +337,7 @@ void fn_16_2B68(s16 index) {
     fn_1_49410();
     fn_1_494DC(5);
     fn_1_495B0(0x80000000);
-    fn_1_49738(fn_1_52250);
+    fn_1_49738((FontVertexCallback)fn_1_52250);
     fn_1_49748(5.0f);
     fn_1_4955C(0.7777778f, 0.7777778f);
     fn_1_4962C();
@@ -382,7 +364,7 @@ void fn_16_2B68(s16 index) {
     fn_1_49410();
     fn_1_494DC(5);
     fn_1_495B0(0x80000000);
-    fn_1_49738(fn_1_52250);
+    fn_1_49738((FontVertexCallback)fn_1_52250);
     fn_1_49748(5.0f);
     fn_1_4955C(1.4444444f, 1.4444444f);
     fn_1_4962C();
@@ -438,7 +420,7 @@ void fn_16_2EEC(s16 index, s16 x, s16 y) {
     fn_1_49410();
     fn_1_494DC(5);
     fn_1_495B0(0x80000000);
-    fn_1_49738(fn_1_52250);
+    fn_1_49738((FontVertexCallback)fn_1_52250);
     fn_1_49748(5.0f);
     fn_1_4955C(0.7777778f, 0.7777778f);
     fn_1_4962C();
@@ -538,7 +520,7 @@ void fn_16_3340(s16 pilot) {
     fn_1_49410();
     fn_1_494DC(5);
     fn_1_495B0(0x80000000);
-    fn_1_49738(fn_1_52250);
+    fn_1_49738((FontVertexCallback)fn_1_52250);
     fn_1_49748(5.0f);
     fn_1_4955C(0.7777778f, 0.7777778f);
     fn_1_4962C();
@@ -580,7 +562,7 @@ void fn_16_3340(s16 pilot) {
     fn_1_496FC(34 - shift, 141.0f + offset);
     fn_1_495A0(alpha);
     fn_1_4954C(0.5f);
-    fn_1_49738(fn_16_2528);
+    fn_1_49738((FontVertexCallback)fn_16_2528);
     fn_1_4966C(0.0f, 7.0f);
     fn_1_4A0D8(lbl_16_bss_B0B8.biographies[pilot][lbl_1_bss_8B614.unk_A]);
     if (lbl_1_bss_8B614.unk_E != 0) {
@@ -918,7 +900,7 @@ void fn_16_4490(s16 pilot, s32 x, s32 y, s32 z, f32 alpha, f32 scale, f32 portra
         FontColor color = { 0x00, 0xFF, 0xFF, 0x00 };
         fn_1_49514(&color);
     }
-    fn_1_49738(fn_16_2528);
+    fn_1_49738((FontVertexCallback)fn_16_2528);
     for (i = 0; i < strlen(lbl_1_data_212A8[fn_1_12C930(pilot)]); i++) {
         if ((u8)lbl_1_data_212A8[fn_1_12C930(pilot)][i] == '&') {
             buffer[i] = '_';
@@ -1201,7 +1183,7 @@ void ProfileMenuDisp(void *context) {
     fn_1_49410();
     fn_1_494DC(5);
     fn_1_495B0(0x80000000);
-    fn_1_49738(fn_1_52250);
+    fn_1_49738((FontVertexCallback)fn_1_52250);
     fn_1_49748(5.0f);
     fn_1_4955C(0.8888889f, 0.8888889f);
     fn_1_4962C();
