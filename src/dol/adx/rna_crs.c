@@ -1,10 +1,9 @@
 #include "types.h"
+#include "msl/string.h"
 
 typedef void (*fn_8005A5BC_Fn0)(u32, u32);
 
 extern u32 lbl_80190B70[];
-extern void strncpy(void *, void *, int);
-
 void RNAERR_CallErrFunc(u32 arg0);
 
 extern u32 lbl_80190B74[];

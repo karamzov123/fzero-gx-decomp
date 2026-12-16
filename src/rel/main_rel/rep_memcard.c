@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "rel/main_rel/heap.h"
 #include "version.h"
 
@@ -41,7 +42,6 @@ typedef struct {
 
 extern s16 lbl_1_bss_960;
 
-extern void *memset(void *dest, int value, u32 size);
 extern s32 atoi(u8 *text);
 #if VERSION == VERSION_PAL
 extern s32 fn_80008E30(u32); /* GFZP01: frame-rate conversion; the USA build has an empty stub */

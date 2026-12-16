@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/globals.h"
 
@@ -31,8 +32,6 @@ extern void fn_1_4A0D8(const char *);
 extern void fn_1_52088(void);
 extern void fn_1_520A0(void);
 extern void fn_1_520CC(void);
-extern char *strcpy(char *, const char *);
-extern size_t strlen(const char *);
 extern char *strchr(const char *, int);
 extern char *strrchr(const char *, int);
 extern void fn_1_A93C4(u32 arg0);

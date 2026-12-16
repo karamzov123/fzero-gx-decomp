@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "msl/string.h"
 #include "version.h"
 #include "dolphin/gx.h"
 
@@ -114,7 +115,6 @@ extern void OSGetFontTexel(u8 *, void *, u32, u32, u32 *);
 extern void DCStoreRange(void *, u32);
 extern void OSSetArenaHi(u32);
 extern s32 DVDGetDriveStatus(void);
-extern int strcmp(const char *, const char *);
 extern void fn_80007B68(void);
 extern s32 fn_8006FDEC(void);
 extern void fn_8006FEFC(void);

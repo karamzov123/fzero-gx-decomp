@@ -1,8 +1,8 @@
 #include "types.h"
+#include "msl/string.h"
 
 extern u32 SJCRS_Unlock(void);
 extern u32 SJCRS_Lock(void);
-extern void *memset(void *dst, int val, u32 n);
 extern u32 lbl_8018B2A0[];
 extern u32 lbl_8018B2A4[];
 /* read through a volatile lvalue so the access is not optimised away */
@@ -210,8 +210,6 @@ typedef struct SjSpan {
     char *ptr;
     int len;
 } SjSpan;
-
-extern void *memcpy(void *, const void *, u32);
 
 void SJRBF_PutChunk(SjRing* p, int mode, SjSpan* span)
 {

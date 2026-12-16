@@ -21,6 +21,7 @@
 #define lbl_1_data_3D11C hdr_data_3D11C
 #define lbl_1_data_3D124 hdr_data_3D124
 #include "rel/main_rel/course_background.h"
+#include "msl/string.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
@@ -2429,15 +2430,7 @@ extern f32 lbl_8006D188(s16);
 extern u32 lbl_801A66A0;
 extern s32 lbl_801A66B4;
 extern u32 lbl_801A66C8;
-extern void *memcpy(void *dst, const void *src, u32 n);
-extern void *memset(void *, int, u32);
-extern void strcat(void *dst, void *src);
-extern s32 strcmp(void *, void *);
-extern void strcpy(void *dst, void *src);
-extern size_t strlen(const char *);
 extern char *strncat(char *, const char *, unsigned long);
-extern s32 strncmp(const char *, const char *, size_t);
-extern void strncpy(void *arg0, void *arg1, int arg2);
 extern void *strstr(void *, void *);
 
 void fn_1_AA590(void);
@@ -4700,12 +4693,12 @@ void fn_1_AB880(fn_1_AB5CC_ArgStruct *arg) {
 }
 
 void fn_1_AB8D8(fn_1_AB8D8_ArgStruct *arg) {
-    u8 data[0x40];
+    char data[0x40];
 
-    strcpy(data, (u8 *)arg->ptr_0x24 + 0x98);
+    strcpy(data, (const char *)((u8 *)arg->ptr_0x24 + 0x98));
     strcat(data, ".000");
     ((u16 *)arg->ptr_0x24)[1] = 0x12c;
-    CARDDeleteAsync(arg->byte_0, (const char *)data, 0);
+    CARDDeleteAsync(arg->byte_0, data, 0);
 }
 
 // fn_1_AB93C: main_rel .text:0x000AB93C size 0x50
@@ -4760,12 +4753,12 @@ void fn_1_ABA9C(fn_1_AB870_ArgStruct *arg) {
 }
 
 void fn_1_ABAAC(fn_1_ABAAC_ArgStruct *arg) {
-    u8 local[0x40];
+    char local[0x40];
 
-    strcpy(local, (u8 *)arg->ptr_0x24 + 0x98);
+    strcpy(local, (const char *)((u8 *)arg->ptr_0x24 + 0x98));
     strcat(local, ".dat");
     arg->ptr_0x24->field_0x4 =
-        CARDOpen(arg->byte_0, (const char *)local, (CARDFileInfo *)arg->data_0x10);
+        CARDOpen(arg->byte_0, local, (CARDFileInfo *)arg->data_0x10);
     if (arg->ptr_0x24->field_0x4 != -1) {
         arg->ptr_0x24->field_0x2 = 0;
     }
@@ -4835,12 +4828,12 @@ void fn_1_ABC98(fn_1_ABC98_ArgStruct *arg) {
 }
 
 void fn_1_ABCE8(fn_1_ABCE8_ArgStruct *arg) {
-    u8 local[0x40];
+    char local[0x40];
 
-    strcpy(local, (u8 *)arg->ptr_0x24 + 0x98);
+    strcpy(local, (const char *)((u8 *)arg->ptr_0x24 + 0x98));
     strcat(local, ".000");
     arg->ptr_0x24->field_0x2 = 0x12c;
-    CARDCreateAsync(arg->byte_0, (const char *)local, (u32)arg->ptr_0x24->ptr_0xc,
+    CARDCreateAsync(arg->byte_0, local, (u32)arg->ptr_0x24->ptr_0xc,
         (CARDFileInfo *)arg->data_0x10, 0);
 }
 
@@ -4884,15 +4877,15 @@ void fn_1_ABE88(void *arg0) {
 }
 
 void fn_1_ABF44(Fn1ABF44Object *arg) {
-    u8 work[0x40];
+    char work[0x40];
     s32 value;
     s32 size;
     s32 aligned;
 
     arg->state->field_0x2 = 300;
-    strcpy(work, (u8 *)arg->state + 0x98);
+    strcpy(work, (const char *)((u8 *)arg->state + 0x98));
     strcat(work, ".dat");
-    value = CARDOpen(arg->id, (const char *)work, (CARDFileInfo *)arg->data_0x10);
+    value = CARDOpen(arg->id, work, (CARDFileInfo *)arg->data_0x10);
     arg->state->field_0x4 = value;
     arg->value_0x30 = CARDGetXferredBytes(arg->id);
     arg->value_0x38 = 0.0f;
@@ -4964,12 +4957,12 @@ void fn_1_AC2D8(Fn1AC2D8Target *target) {
 }
 
 void fn_1_AC328(Fn1AC328Target *target) {
-    u8 data[0x40];
+    char data[0x40];
 
-    strcpy(data, (u8 *)target->state + 0x98);
+    strcpy(data, (const char *)((u8 *)target->state + 0x98));
     strcat(data, ".dat");
     target->state->value = 300;
-    CARDDeleteAsync(target->id, (const char *)data, 0);
+    CARDDeleteAsync(target->id, data, 0);
 }
 
 void fn_1_AC38C(Fn1AC38Target *target) {
@@ -4980,15 +4973,15 @@ void fn_1_AC38C(Fn1AC38Target *target) {
 }
 
 void fn_1_AC3DC(Fn1AC328Target *target) {
-    u8 data1[0x40];
-    u8 data2[0x40];
+    char data1[0x40];
+    char data2[0x40];
 
-    strcpy(data1, (u8 *)target->state + 0x98);
-    strcpy(data2, (u8 *)target->state + 0x98);
+    strcpy(data1, (const char *)((u8 *)target->state + 0x98));
+    strcpy(data2, (const char *)((u8 *)target->state + 0x98));
     strcat(data1, ".000");
     strcat(data2, ".dat");
     target->state->value = 300;
-    CARDRenameAsync(target->id, (const char *)data1, (const char *)data2, 0);
+    CARDRenameAsync(target->id, data1, data2, 0);
 }
 
 void fn_1_AC464(Fn1AC464Target *target) {
@@ -5530,7 +5523,7 @@ void fn_1_AD1AC(Fn1AD1ACObject *object) {
 void fn_1_AD1E4(Fn1AD1E4State *state, Fn1AD1E4Object *object) {
     if ((object->unk_24->unk_08 & 0x20) == 0) {
         if (state->unk_08 != 0) {
-            strncpy((u8 *)object->unk_24->unk_94 + 0x24,
+            strncpy((char *)((u8 *)object->unk_24->unk_94 + 0x24),
                         state->unk_08, 0x20);
         }
         fn_80008BA8((u8 *)object->unk_24->unk_94 + 0x2060,
@@ -6438,7 +6431,7 @@ u32 lbl_1_bss_7730C = 0;
 void fn_1_AEC34(Fn1AEC34A *request, Fn1AEC34B *operation) {
     if ((operation->card->flags & 0x20) == 0) {
         if (request->payload != 0) {
-            strncpy((u8 *)operation->card->buffer + 0x24,
+            strncpy((char *)((u8 *)operation->card->buffer + 0x24),
                         request->payload, 0x20);
         }
         fn_80008BA8((u8 *)operation->card->buffer + 0x2060,
@@ -11008,7 +11001,7 @@ void fn_1_B7CE4(s32 arg0, char *arg1) {
         sprintf((char *)buf, "%02d/%02d/%02d ",
                 sec, ((CalTime_1_B7CE4 *)&ct)->min + 1,
                 ((CalTime_1_B7CE4 *)&ct)->hour);
-        strncpy(arg1, buf, 8);
+        strncpy(arg1, (const char *)buf, 8);
     }
 }
 
@@ -11178,14 +11171,14 @@ u32 fn_1_B8170(s32 card) {
     table = lbl_1_rodata_4AE0[1].name;
     flags = 0;
 
-    strcpy(work1, (void *)table);
-    strcat(work1, ".dat");
+    strcpy((char *)work1, table);
+    strcat((char *)work1, ".dat");
     if (wait_card(card, work1, entry + 0x10) == 0) {
         wait_write(entry + 0x10);
         flags |= 2;
     } else {
-        strcpy(work2, (void *)table);
-        strcat(work2, ".000");
+        strcpy((char *)work2, table);
+        strcat((char *)work2, ".000");
         if (wait_card(card, work2, entry + 0x10) == 0) {
             wait_write(entry + 0x10);
             flags |= 2;
@@ -11195,14 +11188,14 @@ u32 fn_1_B8170(s32 card) {
     }
 
     table = lbl_1_rodata_4AE0[3].name;
-    strcpy(work1, (void *)table);
-    strcat(work1, ".dat");
+    strcpy((char *)work1, table);
+    strcat((char *)work1, ".dat");
     if (wait_card(card, work1, entry + 0x10) == 0) {
         wait_write(entry + 0x10);
         flags |= 8;
     } else {
-        strcpy(work2, (void *)table);
-        strcat(work2, ".000");
+        strcpy((char *)work2, table);
+        strcat((char *)work2, ".000");
         if (wait_card(card, work2, entry + 0x10) == 0) {
             wait_write(entry + 0x10);
             flags |= 8;
@@ -14562,7 +14555,7 @@ void fn_1_C17D0(void *arg0, MemCardFile *file, MemCardFile *prev) {
 	file->unk_1 = lbl_1_bss_7ABB4;
 	file->unk_24 = lbl_1_bss_7ABB8;
 	file->unk_28 = lbl_1_bss_7AB90;
-	strncpy(file->unk_2, lbl_1_bss_7AB94, 0x20);
+	strncpy((char *)file->unk_2, (const char *)lbl_1_bss_7AB94, 0x20);
 
 	if (file->unk_1 == 2) {
 		val = 0x3EA8;
@@ -15290,7 +15283,7 @@ void fn_1_C37A0(void) {
         return;
     }
 
-    strcpy(sp28, lbl_1_bss_772C8);
+    strcpy(sp28, (const char *)lbl_1_bss_772C8);
     strcat(sp28, ".000");
 
     do {
@@ -15309,7 +15302,7 @@ void fn_1_C37A0(void) {
         return;
     }
 
-    strcpy(sp28, lbl_1_bss_772C8);
+    strcpy(sp28, (const char *)lbl_1_bss_772C8);
     strcat(sp28, ".dat");
 
     do {
@@ -15317,13 +15310,13 @@ void fn_1_C37A0(void) {
     } while (res == -1);
 
     if (res == 0) {
-        strcpy(sp28, lbl_1_bss_772C8);
+        strcpy(sp28, (const char *)lbl_1_bss_772C8);
         strcat(sp28, ".000");
 
         while (CARDDelete(chan, sp28) == -1) {
         }
     } else if (res == -4) {
-        strcpy(sp8, lbl_1_bss_772C8);
+        strcpy(sp8, (const char *)lbl_1_bss_772C8);
         strcat(sp8, ".000");
 
         while (CARDRename(chan, sp8, sp28) == -1) {

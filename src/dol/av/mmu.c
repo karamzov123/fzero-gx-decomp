@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "dolphin/os/OSError.h"
 
 typedef struct PTE {
@@ -22,7 +23,6 @@ void fn_80007664(PTE *pte, u32 ea, u32 pa);
 
 extern u32 OSGetArenaHi(void);
 extern void OSSetArenaHi(u32);
-extern void *memset(void *, int, u32);
 extern u32 fn_80007730(u32);
 extern u32 fn_800077E0(u32);
 u16 lbl_801A6726;

@@ -1,4 +1,5 @@
 #include "sofdec/mwply.h"
+#include "msl/string.h"
 #include "runtime/va_list.h"
 
 /* mwsfdsvm.c (CRI MWPLY): the player's side of the SVM server manager. The library is compiled with
@@ -6,7 +7,6 @@
 
 typedef int (*SvmServerFn)(void *object);
 
-extern void *memset(void *destination, int value, u32 size);
 extern int vsprintf(char *output, const char *format, __va_list arguments); /* vsprintf */
 extern int SVM_TestAndSet(int *lock);                                  /* SVM_TestAndSet */
 extern void SVM_Finish(void);                                      /* SVM_Finish */

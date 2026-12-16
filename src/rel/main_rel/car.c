@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "msl/string.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
 #include "types.h"
@@ -2733,7 +2734,6 @@ extern u32 fn_80077BD4(void *);
 extern u32 fn_80077D40(void *);
 extern u32 fn_800793D4(void *, u32, u32);
 extern void *strstr(void *, void *);
-extern char *strcpy(char *, const char *);
 extern u8 lbl_1_bss_26B80[168];
 extern BgState *lbl_1_bss_38454;
 extern Obj_1_bss_525C lbl_1_bss_525C;
@@ -2777,10 +2777,7 @@ extern Cam892FC *lbl_801A66CC;
 extern u8 *lbl_801A6D00;
 extern void mathutil_mtxA_rotate_y(int value);
 extern void mathutil_mtxA_rotate_z(int value);
-extern void *memcpy(void *, void *, u32);
 extern void qsort(void *, u32, u32, void *);
-extern char *strncpy(char *, const char *, unsigned long);
-
 void fn_1_7EB8C(Car *arg0);
 void fn_1_7ECB8(Car *car, u32 part, u32 flags, f32 arg3);
 void fn_1_7F1E8(void *arg0, u32 arg1, f32 arg2);

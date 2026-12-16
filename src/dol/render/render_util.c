@@ -1,4 +1,5 @@
 #include "version.h"
+#include "msl/string.h"
 #include "types.h"
 #include "dolphin/gx.h"
 #include "dolphin/gx/GXPriv.h"
@@ -78,9 +79,6 @@ extern void fn_800794F0(void *, void *, u32);
 extern void GXGetProjectionv(f32 *);
 extern void GXLoadPosMtxImm(void *, u32);
 extern void PSMTXQuat(void *, RenderQuat *);
-extern void *memcpy(void *, const void *, u32);
-extern void *memset(void *, int, u32);
-
 void fn_80008204(GXColor *color);
 void fn_800087F4(void *texture, RenderRect *rect);
 void fn_80008A4C(RenderRect *rect);

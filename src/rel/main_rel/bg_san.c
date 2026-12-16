@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
 #include "version.h"
+#include "msl/string.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "types.h"
@@ -36,7 +37,6 @@ extern void fn_1_D8388(void *obj);
 extern void fn_1_627C(s32 index);
 struct LigDrawEntry;
 extern void fn_1_D7B7C(struct LigDrawEntry *base);
-extern void *memset(void *dst, int value, u32 size);
 extern s32 fn_1_54E34(void *obj, f32 value);
 struct LigLightObj;
 extern void fn_1_D83E4(struct LigLightObj *obj, u32 index);
@@ -143,9 +143,6 @@ extern void fn_1_D8388(void *obj);
 extern void fn_1_627C(s32 index);
 struct LigDrawEntry;
 extern void fn_1_D7B7C(struct LigDrawEntry *base);
-extern void *memset(void *dst, int value, u32 size);
-
-
 extern s32 fn_1_54E34(void *obj, f32 value);
 
 extern s32 fn_1_58C4(void);
@@ -452,7 +449,6 @@ typedef struct LigEvt {
 	LigSrc *unk_8;
 } LigEvt;
 
-extern void *memset(void *dst, int value, u32 size);
 extern void lbl_8006E1B0(void *a, void *b);
 extern void lbl_8006D7DC(void *a);
 extern void lbl_8006DB74(void *a);
@@ -876,7 +872,6 @@ extern s32 fn_1_58C4(void);
 extern void fn_1_681C(u8 index, void *out);
 extern void lbl_8006DB74(void *matrix);
 extern void lbl_8006D758(void);
-extern void *memset(void *, int, u32);
 extern void fn_80074788(u32);
 extern void fn_80072864(u32);
 extern void fn_80073778(void *, s32);

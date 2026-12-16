@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "msl/string.h"
 #include "msl/stdio.h"
 #include "rel/main_rel/machine_display.h"
 #include "version.h"
@@ -1449,7 +1450,6 @@ extern void GXLoadTexMtxImm(void *, u32, u32);
 extern void lbl_8006DFE8(Fn183D28Vec3 *);
 extern void fn_1_870BC(fn_1_568F8_Data *, s8, fn_1_568F8_Data *, s32, u8, f32);
 extern s16 lbl_10_data_458;
-extern s32 memcmp(void *, void *, u32);
 extern void fn_1_14E2DC(u32, s16, f32);
 extern u8 lbl_10_bss_4EEC0[10368];
 extern u32 lbl_1_data_1E5C0;

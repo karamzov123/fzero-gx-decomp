@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "msl/string.h"
 #include "msl/stdio.h"
 #include "version.h"
 #include "dolphin/types.h"
@@ -15,8 +16,6 @@
 extern u32 lbl_801A63C0;
 extern u32 lbl_1_bss_6D82C;
 extern u8 __lower_map[];
-extern char *strcpy(char *dst, const char *src);
-extern size_t strlen(const char *str);
 extern char *strtok(char *string, const char *delimiters);
 extern void qsort(void *arg0, u32 arg1, s32 arg2, void *callback);
 extern void *bsearch(const void *key, const void *base, u32 count, u32 size, void *compare);

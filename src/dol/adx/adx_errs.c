@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 
 /* --- dol/ADXERR_ItoA2.c --- */
 /* --- dol/ADX_DecodeInfoExLoop.c --- */
@@ -145,7 +146,6 @@ void fn_80046F7C(u32 value);
 /* --- dol/ADXERR_ItoA2.c --- */
 /* ADXERR_ItoA2, from the CC0 MK Deception decomp (adx_errs.c) */
 
-extern unsigned long strlen(const char *string);
 extern char *strncat(char *destination, const char *source, unsigned long size);
 typedef void (*AdxErrCallback)(void *, char *);
 static AdxErrCallback adxerr_func = 0;
@@ -190,10 +190,7 @@ void ADXERR_ItoA2(int value1, int value2, signed char* string, int length)
 /* --- dol/adx/adx_errs.c --- */
 
 extern u32 SVM_CallErr(u32, ...);
-extern void strncpy(void *, void *, int);
 extern u32 SVM_SetCbErr(u32, u32);
-extern u32 memset(u32, u32, u32);
-
 void ADXERR_CallErrFunc2(u32 arg0, u32 arg1) {
     strncpy(adxerr_msg, (void *)arg0, 255);
     strncat(adxerr_msg, (const char *)arg1, 255);
@@ -218,13 +215,13 @@ void fn_80047548(u32 arg0, u32 arg1) {
 }
 
 void ADXERR_Finish(void) {
-    memset((u32)adxerr_msg, 0, 256);
+    memset(adxerr_msg, 0, 256);
     adxerr_func = 0;
     adxerr_obj = 0;
 }
 
 void ADXERR_Init(void) {
-    memset((u32)adxerr_msg, 0, 256);
+    memset(adxerr_msg, 0, 256);
     adxerr_func = 0;
     adxerr_obj = 0;
 }

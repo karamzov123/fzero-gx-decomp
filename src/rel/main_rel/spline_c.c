@@ -1,6 +1,7 @@
 /* main_rel spline_c.c (original name unknown): fn_1_F75D8..fn_1_F79C8.
    Owns .text 0xF75D8..0xF7A20, .rodata 0x6E20..0x6E38 and .bss 0x7F050..0x7F0A0. */
 #include "types.h"
+#include "msl/string.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -10,7 +11,6 @@ struct fn_1_F65A0_Arg0;
 
 
 extern void fn_1_F8918(u8 *, u8 *);
-extern s32 memcmp(u8 *, Obj_1_bss_7F0C0 *, u32);
 extern void fn_1_F85A0(Obj_1_bss_7F0C0 *, u8 *);
 #if VERSION == VERSION_PAL
 /* PAL keeps the menu language in the saved spline state. */

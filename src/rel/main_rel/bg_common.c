@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
 #include "fpscr.h"
+#include "msl/string.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
@@ -756,7 +757,6 @@ void fn_1_103B00(BgTexObj *obj) {
     obj->state = s;
 }
 
-extern void *memset(void *dst, int c, u32 n);
 extern u32 __cvt_fp2unsigned(f32 x);
 extern void lbl_8006D91C(s32 arg0);
 extern void lbl_8006E1F0(void *arg0, f32 arg1, f32 arg2, f32 arg3);

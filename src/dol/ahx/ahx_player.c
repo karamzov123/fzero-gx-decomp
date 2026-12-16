@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "sofdec/sj.h"
 
 typedef struct AhxPlayer {
@@ -30,7 +31,6 @@ extern s32 lbl_801873D8;
 extern u32 lbl_801873DC[4];
 extern AhxPlayer *lbl_801873EC[16];
 
-extern void *memset(void *, int, u32);
 extern s32 fn_80050180(u32);
 extern u32 fn_800501EC(u32);
 extern void fn_800504BC(u32);

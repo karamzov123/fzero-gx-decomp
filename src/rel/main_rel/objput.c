@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "rel/main_rel/heap.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
@@ -83,7 +84,6 @@ extern void fn_800777D4(void);
 extern void fn_80072808(void);
 extern u32 fn_80070DE0(u32);
 extern u32 fn_80070DF0(u32);
-extern void *memset(void *, int, u32);
 extern void fn_800749B0(s32 index, void *mtx);
 extern void fn_800780A4(ObjPutObject *obj);
 extern void *fn_1_5448C(ObjPutVec *pos);

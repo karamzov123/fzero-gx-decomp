@@ -1,10 +1,9 @@
 #include "types.h"
+#include "msl/string.h"
 
 
 /* --- dol/ADXERR_Init.c --- */
 /* --- dol/ADXERR_Init.c --- */
-extern u32 memset(u32, u32, u32);
-
 void ADXERR_Init(void);
 
 /* --- dol/ADXT_ExecFsSvr.c --- */

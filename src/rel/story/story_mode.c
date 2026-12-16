@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
 #include "version.h"
@@ -241,7 +242,6 @@ extern char *strstr(const char *, const char *);
 
 extern void VIWaitForRetrace(void);
 extern void fn_80006E10(const char *);
-extern void strcpy(char *, const char *);
 extern void fn_8006CE1C(f32);
 extern f32 lbl_8006D188(s32);
 extern void fn_1_12F28C(u32, u8 *, s32, const char *);

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
@@ -206,7 +207,6 @@ void fn_1_D17E8(void) {
 
 /* fzgx:begin fn_1_D1848 */
 extern u8 fn_1_86624(void);
-extern void *memset(void *, int, u32);
 typedef u8 Sig_GXGetTexBufferSize_GXBool;
 typedef union {
     u32 w;

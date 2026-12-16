@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 
 typedef struct SJ SJ;
 typedef struct ADXStream ADXStream;
@@ -45,7 +46,6 @@ extern s32 lbl_8018AE14[];
 
 extern void LSC_LockCrs(void *);
 extern void LSC_Destroy(void *);
-extern void *memset(void *, int, u32);
 extern void LSC_EntryErrFunc(int, int);
 extern void LSC_UnlockCrs();
 extern void LSC_CallErrFunc(const char *format, ...);

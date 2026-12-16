@@ -1,8 +1,6 @@
 #include "types.h"
+#include "msl/string.h"
 #include "ppc_intrinsics.h"
-extern s32 memcmp(u32, const char *, s32);
-extern s32 strncmp(const char *s1, const char *s2, size_t n);
-
 const char lbl_12_rodata_0[] __attribute__((aligned(8))) = "\nCRI SUD/GC Ver.0.02 Build:May  9 2003 15:19:52\n";
 const char lbl_12_rodata_34[] __attribute__((aligned(4))) = "D";
 const char lbl_12_rodata_38[] __attribute__((aligned(4))) = "C";
@@ -34,8 +32,8 @@ void fn_12_4D4(u32 movie, s32 count, u32 *result, u32 *duration) {
     }
     i = 0;
     while (i < count) {
-        if (memcmp(p, lbl_12_rodata_3C, 1) == 0 &&
-            memcmp(p, lbl_12_rodata_40, 8) == 0) {
+        if (memcmp((const void *)p, lbl_12_rodata_3C, 1) == 0 &&
+            memcmp((const void *)p, lbl_12_rodata_40, 8) == 0) {
             *result = p;
             *duration = (*result == 0) ? 0 : 20;
         }

@@ -1,5 +1,6 @@
 /* Built with -use_lmw_stmw on (MetroTRK's library setting, on every C unit in src/dol/trk). */
 #include "types.h"
+#include "msl/string.h"
 #include "version.h"
 
 typedef int DSError;
@@ -21,7 +22,6 @@ typedef struct TRKReplyBuffer {
 } TRKReplyBuffer;
 
 extern s32 TRKTargetStop(void);
-extern void *memset(void *, int, u32);
 extern s32 TRKWriteUARTN(void *, u32);
 extern s32 TRKSetBufferPosition(TRKBuffer *, u32);
 extern u32 TRKResetBuffer(TRKBuffer *, u32);

@@ -1,8 +1,8 @@
 #include "types.h"
+#include "msl/string.h"
 
 extern u32 SJCRS_Unlock(void);
 extern u32 SJCRS_Lock(void);
-extern void *memset(void *destination, int value, u32 size);
 extern u32 lbl_8018AE18[];
 extern u8 lbl_8018AE1C[1156];
 

@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "msl/string.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
@@ -601,7 +602,6 @@ extern u32 fn_1_56B8(void);
 extern u32 fn_1_864E8(int index);
 extern void camera_set_selected_value(u8 value);
 extern void camera_set_result(s16 value);
-extern void *memset(void *, int, u32);
 extern s8 fn_1_A5DC4(void);
 extern s32 fn_1_F7BE4(s16 arg0);
 extern u8 fn_1_F8CF0(s32 shift);

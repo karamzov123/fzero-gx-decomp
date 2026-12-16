@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "dolphin/os/OSError.h"
 #include "dolphin/os/OSAlloc.h"
 #include "rel/main_rel/globals.h"
@@ -13,7 +14,6 @@ extern void fn_80009AA8(int heap, void *ptr, const char *file, int line);
 extern u32 fn_1_435C(u32 value);
 extern void fn_1_426C(s16 value);
 u32 lbl_1_bss_F60[2];
-extern s32 memcmp(Obj_1_bss_7AC20 *, u32 *, u32);
 extern u32 fn_800793D4(void *dst, u32 value, u32 size);
 s32 fn_1_3FC28(void);
 void fn_1_3EF14(u32 *);

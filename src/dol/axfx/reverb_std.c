@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "version.h"
 #include <dolphin/os.h>
 
@@ -46,7 +47,6 @@ typedef struct AXFX_BUFFERUPDATE {
 
 extern void *(*__AXFXAlloc)(u32 bytes);
 extern void (*__AXFXFree)(void *p);
-extern void *memset(void *, int, u32);
 extern f32 powf(f32, f32);
 
 static void ReverbSTDFree(AXFX_REVSTD_WORK* rv);

@@ -1,5 +1,6 @@
 /* Game entry: boot, module loading and the variables every module shares. */
 #include "types.h"
+#include "msl/string.h"
 #include "dolphin/os/OSError.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
@@ -57,8 +58,6 @@ extern void fn_8006CE1C(f32);
 extern u8 *fn_800702E4(u32);
 extern u32 fn_800791A4(void);
 extern void OSGetSavedRegion(void *, void *);
-extern void *memset(void *, int, u32);
-extern void *memcpy(void *, const void *, u32);
 extern s32 DVDOpen(char *, DVDFileInfo *);
 extern void *OSAllocFromArenaHi(u32, u32);
 extern void OSSetStringTable(void *);

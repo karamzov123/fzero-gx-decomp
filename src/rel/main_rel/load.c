@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "dolphin/dvd.h"
@@ -22,10 +23,6 @@ extern void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priorit
                            ARQCallback callback);
 extern BOOL DVDCancelAsync(DVDCommandBlock *block, DVDCBCallback callback);
 extern void DCInvalidateRange(void *addr, u32 nBytes);
-extern void *memset(void *dst, int value, u32 size);
-extern char *strcpy(char *dst, const char *src);
-extern char *strcat(char *dst, const char *src);
-
 /* A file opened through the DOL file layer: kind 0 is a DVD file, kind 1 is resident. */
 typedef struct LoadFile {
     u32 kind;

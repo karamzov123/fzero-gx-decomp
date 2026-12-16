@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
 #include "version.h"
@@ -92,15 +93,8 @@ extern void fn_1_495B0(u32);
 extern void fn_1_4A0D8(const char *);
 extern f32 lbl_8006D188(s16);
 extern u32 fn_800793D4(void *, s32, u32);
-extern u32 strcpy(void *, const void *);
 extern char *strstr(const char *, const char *);
 extern char *strncat(char *, const char *, size_t);
-extern void *memset(void *, int, u32);
-extern char *strncpy(char *, const char *, size_t);
-extern char *strcat(char *, const char *);
-extern s32 strncmp(const char *, const char *, size_t);
-extern size_t strlen(const char *);
-
 const char lbl_4_rodata_410[] = "\211p\220\224";
 const char lbl_4_rodata_418[] =
     "\202`\202a\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k\202l\202m\202n\202o\202p\202q\202r"
@@ -1205,9 +1199,9 @@ static void name_entry_set_default_name(void) {
 
     if (lbl_4_bss_5680->name[0] == 0) {
         if (lbl_801A66B4 == 5) {
-            strcpy(lbl_4_bss_5680->name, "\203G\203t\203[\203\215");
+            strcpy((char *)lbl_4_bss_5680->name, "\203G\203t\203[\203\215");
         } else {
-            strcpy(lbl_4_bss_5680->name, "\202e\201|\202y\202d\202q\202n");
+            strcpy((char *)lbl_4_bss_5680->name, "\202e\201|\202y\202d\202q\202n");
         }
         {
             MenuColor color = {0x00, 0xFF, 0xFF, 0x00};
@@ -1364,7 +1358,7 @@ void fn_4_D760(void) {
 /* fzgx:begin fn_4_D848 */
 // Copies the name-entry data into the active name-entry buffer.
 void fn_4_D848(u32 arg0) {
-    strcpy((void *)arg0, lbl_4_bss_5680->name);
+    strcpy((char *)arg0, (const char *)lbl_4_bss_5680->name);
 }
 /* fzgx:end fn_4_D848 */
 

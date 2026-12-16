@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
@@ -243,10 +244,7 @@ extern u32 OSGetEuRgb60Mode(void);
 #endif
 extern u32 VIGetNextField(void);
 extern void VIWaitForRetrace(void);
-extern int strncmp(const char *, const char *, u32);
 extern char *strchr(const char *, int);
-extern char *strcpy(char *, const char *);
-extern int strcmp(const char *, const char *);
 extern s32 sscanf(const char *, const char *, ...);
 extern void fn_80008BEC(void *, int, u32);
 extern u32 fn_800068F4(void (*)(void));

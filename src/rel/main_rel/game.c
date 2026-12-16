@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "msl/string.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
@@ -2417,8 +2418,6 @@ extern u8 *lbl_801A6D00;
 extern u32 mathutil_mtxA_rotate_x(u32);
 extern u32 mathutil_mtxA_rotate_y(u32);
 extern u32 mathutil_mtxA_rotate_z(u32);
-extern size_t strlen(const char *str);
-
 void dummy_count_up(u32 *arg0);
 void fn_1_2C7C4(u8 *value, const u8 *target, int step);
 u32 replay_exit_gap(void);

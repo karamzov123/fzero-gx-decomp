@@ -2,6 +2,7 @@
    Owns .text 0xF7A20..0xFA6C0, .rodata 0x6E38..0x7480, .data 0x3E910..0x3EED0 and
    .bss 0x7F0A0..0x84428. */
 #include "types.h"
+#include "msl/string.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
 #include "version.h"
@@ -59,7 +60,6 @@ extern void fn_1_F8BD4(void);
 extern void fn_1_F8C28(s32 value);
 extern void fn_1_F8CCC(s32 value);
 extern void fn_1_F8CA0(s32 value);
-extern char *strcpy(char *dst, const char *src);
 extern void fn_1_F9D04(u8 index);
 extern void fn_1_F9D90(void);
 extern void fn_1_F9E38(void);
@@ -1235,7 +1235,6 @@ u32 fn_1_FA1A8(u32 arg0) {
 }
 
 extern u32 fn_1_F2740(u32, u32);
-extern char *strncpy(char *, const char *, size_t);
 extern s32 lbl_801A66B4;
 
 /* Japan lists Super Arrow before Mrs. Arrow; the later releases swap them. */

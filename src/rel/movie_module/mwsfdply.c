@@ -1,11 +1,9 @@
 #include "sofdec/mwply.h"
+#include "msl/string.h"
 
 /* mwsfdply.c (CRI MWPLY): start, stop and pause. The library is compiled with deferred inlining,
  * so this file is in the opposite order of the retail code. */
 
-extern u32 strlen(const char *string);
-extern char *strcpy(char *destination, const char *source);
-extern char *strncpy(char *destination, const char *source, u32 size);
 extern int fn_8004F818(int partition, int file, char *filename, int *offset, int *length, int *end_position); /* ADXF_GetFnameRangeEx */
 extern void fn_80056CD0(LSC *loader);                                /* LSC_Stop */
 extern SJ *SJMEM_Create(void *buffer, int size);                      /* SJMEM_Create */

@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "msl/string.h"
 #include "dolphin/os/OSError.h"
 #include "types.h"
 #include "rel/main_rel/part_display.h"
@@ -123,8 +124,6 @@ extern void fn_1_8D0A4(void *arg);
 extern s16 fn_1_12C930(s16 arg0);
 extern u8 lbl_1_data_20D1C[180];
 extern char lbl_1_bss_8B4EC[128];
-extern char *strcpy(char *dst, const char *src);
-extern char *strcat(char *dest, const char *src);
 extern u32 fn_1_F89E4(u8 value);
 extern const u32 lbl_1_rodata_8160[4];
 extern void *fn_1_36AD0(void);

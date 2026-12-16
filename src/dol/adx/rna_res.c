@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 
 u32 RNARES_GetBufSize(u32 arg0) {
     u32 v0;
@@ -20,8 +21,6 @@ typedef struct RNAResource {
 extern u32 ARAlloc(u32 length);
 extern u32 ARFree(u32 *length);
 extern void RNAERR_CallErrFunc(const char *message);
-extern void *memset(void *, int, u32);
-
 /* Zero-initialized, so -sdata 0 keeps them in .bss ahead of the handle table, in this order. */
 u32 lbl_80192BD0 = 0;   /* RNARES_Init reference count */
 u32 lbl_80192BD4 = 0;   /* nonzero: the caller supplied the ARAM area */

@@ -1,11 +1,10 @@
 /* GX state cache: setters that skip GX calls which would not change the state. */
 #include "types.h"
+#include "msl/string.h"
 #include "dol/gx_state_cache.h"
 
 GXStateCache *lbl_801A6D38;
 
-extern void *memset(void *, int, u32);
-extern int memcmp(const void *, const void *, u32);
 extern void fn_800794F0(void *dst, const void *src, s32 size);
 extern void fn_80072270(void *projection);
 

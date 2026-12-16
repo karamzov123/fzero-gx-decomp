@@ -1,5 +1,6 @@
 /* GX helpers: fog, projection, vertex descriptors and matrix upload. */
 #include "types.h"
+#include "msl/string.h"
 #include "dol/av_display.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
@@ -71,7 +72,6 @@ void fn_80072614(GXStateColor color);
 extern void GXSetFog(s32, f32, f32, f32, f32, GXStateColor);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern void GXSetProjectionv();
-extern void *memcpy(void *, const void *, u32);
 extern u32 GXBeginDisplayList(void);
 extern u32 GXEndDisplayList(void);
 extern void GXClearVtxDesc(u32 value);

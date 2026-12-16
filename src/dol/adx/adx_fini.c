@@ -1,9 +1,8 @@
 #include "types.h"
+#include "msl/string.h"
 #include "dol/adx_fs.h"
 
 extern void ADXF_CloseAll(void);
-extern void *memset(void *, int, u32);
-
 /* GC/1.3.2 under -inline deferred lays these out in reverse definition order: the reference count
  * first, the handle table last. */
 ADXFFile lbl_80186B68[16];

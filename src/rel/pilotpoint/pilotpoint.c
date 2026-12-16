@@ -1,4 +1,5 @@
 #include "rel/main_rel/machine_display.h"
+#include "msl/string.h"
 #include "msl/stdio.h"
 #include "scene_id.h"
 #include "types.h"
@@ -4803,8 +4804,6 @@ void fn_14_BCF8(void) {
 /* fzgx:end fn_14_BCF8 */
 
 /* fzgx:begin fn_14_C4F4 */
-extern size_t strlen(const char *);
-extern char *strncpy(char *, const char *, size_t);
 extern s16 lbl_1_bss_968;
 
 // fn_14_C4F4: empty in retail (single blr).

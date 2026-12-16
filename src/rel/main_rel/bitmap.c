@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "version.h"
@@ -19,10 +20,7 @@ extern int fn_80008F88(int, int);
 extern void fn_8006FDEC(void);
 extern void fn_1_4DDC0(void);
 extern void fn_1_4F724(void);
-extern void strcpy(void *arg0, void *arg1);
 extern s32 fn_1_45730(void *, void *);
-extern size_t strlen(const char *);
-extern s32 strncmp(const char *, const char *, size_t);
 extern u32 OSGetArenaHi(void);
 extern void OSSetArenaHi(u32);
 extern u32 OSAllocFromArenaLo(u32, u32);
@@ -421,14 +419,14 @@ void *fn_1_485E8(s32 index, s32 value) {
 
     while (((s16 **)lbl_1_data_19FC4)[index][entry] != -1) {
         if (((s16 **)lbl_1_data_19FC4)[index][entry] == value) {
-            strcpy(lbl_1_bss_3E024,
-                        ((void ***)lbl_1_data_19098)[index][entry]);
+            strcpy((char *)lbl_1_bss_3E024,
+                        ((const char ***)lbl_1_data_19098)[index][entry]);
             return lbl_1_bss_3E024;
         }
         entry++;
     }
 
-    strcpy(lbl_1_bss_3E024, lbl_1_data_1A3AC);
+    strcpy((char *)lbl_1_bss_3E024, (const char *)lbl_1_data_1A3AC);
     return lbl_1_bss_3E024;
 }
 

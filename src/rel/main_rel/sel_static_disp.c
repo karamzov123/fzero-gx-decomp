@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "msl/string.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
@@ -2016,8 +2017,6 @@ extern char lbl_1_data_41990[];
 extern char lbl_1_data_419A4[];
 extern char lbl_1_data_419B8[];
 extern char lbl_1_data_419CC[];
-
-extern char *strncpy(char *, const char *, size_t);
 
 void fn_1_132FB4(void) {
     FontDrawPacket packet;
@@ -6277,7 +6276,6 @@ void fn_1_13EF64(s16 x, s16 y, s16 z, StatRecord *rec, s32 image, GXColor *color
     fn_1_4F734(&packet);
 }
 
-extern char *strcpy(char *dst, const char *src);
 extern void fn_1_FC414(void *arg0, void *arg1);
 extern void fn_1_7F3AC(void* object);
 

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 
 typedef struct SJCK {
     unsigned char *data;
@@ -129,7 +130,6 @@ extern u32 lbl_80178CB8[];
 extern void ADXERR_CallErrFunc1(const char *);
 extern void ADXERR_CallErrFunc2(const char *, char *);
 extern void ADXT_Stop(ADXTHandle *);
-extern void *memset(void *, int, u32);
 extern s32 ADXSJD_GetStat(void *);
 extern s32 ADXSJD_GetNumChan(void *);
 extern s32 ADXSJD_GetBlkSmpl(void *);

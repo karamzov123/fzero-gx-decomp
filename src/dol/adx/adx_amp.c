@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 
 struct fn_80046508_Arg0 {
     u8 pad_0[0x20];
@@ -61,7 +62,6 @@ typedef struct ADX_AMP {
 
 typedef ADX_AMP *ADXAMP;
 
-extern void *memset(void *destination, int value, unsigned long size);
 extern u32 ADXCRS_Unlock(u32);
 extern u32 ADXCRS_Lock(void);
 

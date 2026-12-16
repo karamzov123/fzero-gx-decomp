@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 extern void LSC_LockCrs(void *);
 extern void LSC_UnlockCrs(void *);
 extern void ADXSTM_Stop(void *);
@@ -412,7 +413,6 @@ typedef struct LSCObject_u1 {
 
 void LSC_CallStatFunc(void);
 s32 LSC_EntryFileRange(LSCObject_u1 *lsc, const char *filename, void *directory, s32 offset, s32 sector_count);
-unsigned long strlen(const char *str);
 s32 ADXSTM_GetStat(ADXStream *stream);
 s32 ADXSTM_Tell(ADXStream *stream);
 void ADXSTM_StopNw(ADXStream *stream);
@@ -485,8 +485,6 @@ void LSC_SetStmHndl(Fn8005710CObject *object, int value) {
     object->value = value;
 }
 
-extern u32 memset(u32, u32, u32);
-
 u32 LSC_Destroy(u32 arg0) {
     u32 v0;
     u32 t0, t1, t2, t3;
@@ -521,7 +519,7 @@ u32 LSC_Destroy(u32 arg0) {
     }
     v0 = arg0;
     *(u8 *)((u8 *)arg0 + 0) = 0;
-    t3 = memset(v0, 0, 568);
+    t3 = (u32)memset((void *)v0, 0, 568);
     v0 = t3;
     }
     return v0;

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "ppc_intrinsics.h"
 
 typedef struct SJCK {
@@ -120,8 +121,6 @@ typedef struct AdxSjeHandle {
     u8 reserved_2EF;
 } AdxSjeHandle;
 
-extern void *memset(void *, int, unsigned long);
-extern void *memcpy(void *, const void *, unsigned long);
 static inline void *adxsje_memcpy16(void *d, const void *s, u16 n) { return memcpy(d, s, n); }
 extern u32 ADXCRS_Unlock(void);
 extern u32 ADXCRS_Lock(void);
@@ -470,8 +469,6 @@ void ADXSJE_Init(void) {
 static const char s_cri_sig[7] __attribute__((aligned(8))) = "(c)CRI";
 s32 lbl_8012B8F8 = 4096;
 const char *lbl_8012B8FC = s_cri_sig;
-extern size_t strlen(const char *);
-
 static inline s32 adxsje_write68(void *source, s32 element_size, s32 count, SJ *output) {
     s32 index;
     s32 byte_count;

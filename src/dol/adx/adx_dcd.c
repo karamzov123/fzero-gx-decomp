@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "msl/math.h"
 
 /* --- dol/ADX_CalcHdrInfoLen.c --- */
@@ -19,8 +20,6 @@ extern u32 lbl_8017B020[];
 void ADXCRS_Init(void);
 
 /* --- dol/ADX_CalcHdrInfoLen.c --- */
-extern u32 strlen(char *);
-
 u32 ADX_CalcHdrInfoLen(s32 flag, u32 subtrahend, u32 value, u32 divisor) {
     if (flag == 0) {
         return (0x1b + subtrahend + strlen("(c)CRI") + value + divisor) / divisor * divisor -
@@ -86,8 +85,6 @@ typedef struct AdxHeader {
     u8 flags;
     u8 reserved[2];
 } AdxHeader;
-
-extern void *memcpy(void *destination, const void *source, u32 size);
 
 static inline int decode_info_header(AdxHeader *header, int buffer_len, u32 *version) {
     int result = 0;

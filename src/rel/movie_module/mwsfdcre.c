@@ -1,4 +1,5 @@
 #include "sofdec/mwply.h"
+#include "msl/string.h"
 #include "sofdec/sfd_header_inf.h"
 #include "sofdec/uty_ppc.h"
 
@@ -74,7 +75,6 @@ extern const SfdTransportInterface lbl_12_rodata_A18; /* SFD_tr_ad_adxt */
 extern const SfdTransportInterface lbl_12_rodata_A80; /* SFD_tr_ao_auto_p */
 extern const SfdTransportInterface lbl_12_rodata_E90; /* SFD_tr_uo */
 
-extern void *memset(void *destination, int value, u32 size);
 extern SJ *SJMEM_Create(void *buffer, int size);                              /* SJMEM_Create */
 extern SJ *SJRBF_Create(void *buffer, int size, int extra_size);              /* SJRBF_Create */
 extern void LSC_SetStmHndl(LSC *loader, ADXStream *stream);                     /* LSC_SetStmHndl */

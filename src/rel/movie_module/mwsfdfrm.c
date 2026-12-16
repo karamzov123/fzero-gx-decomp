@@ -1,4 +1,5 @@
 #include "sofdec/mwply.h"
+#include "msl/string.h"
 
 /* mwsfdfrm.c (CRI MWPLY): decoded frames. The library is compiled with deferred inlining, so this
  * file is in the opposite order of the retail code. The call that retail does not keep is marked;
@@ -23,8 +24,6 @@ typedef struct MwsYccPlane {
     int cr_pitch;
 } MwsYccPlane;
 
-extern void *memcpy(void *destination, const void *source, u32 size);
-extern void *memset(void *destination, int value, u32 size);
 extern void fn_12_4D4(const void *data, int size, void **result, int *result_size);   /* SUD_SearchSudDat */
 extern int fn_12_2A508(SfdHandle *sfd);                                               /* SFD_IsNextFrmReady */
 extern void fn_12_2A674(void *buffer, int width, int height, SfdYccPlane *plane);     /* SFD_CalcYccPlane */

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "rel/main_rel/heap.h"
 #include "game/flag_bit.h"
 #include "ppc_intrinsics.h"
@@ -144,8 +145,6 @@ extern s32 fn_1_54E34(void *, f32);
 extern int fn_1_56724(void);
 extern s32 fn_1_66B8(s32, f32);
 extern void fn_1_870BC(void *, s32, void *, s32, s32, f32);
-extern void *memset(void *, int, u32);
-
 void fn_1_571E8(ShadowQuad *quad);
 
 static const ShadowColor lbl_1_rodata_28B0 = {0, 0, 0, 0};

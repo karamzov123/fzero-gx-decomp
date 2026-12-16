@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "version.h"
+#include "msl/string.h"
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_lig.h"
@@ -48,8 +49,6 @@ extern u32 fn_1_584AC(void);
 extern s16 fn_1_58E3C(void *source);
 extern f32 lbl_8006D0B4(f32);
 extern f32 lbl_8006D668(void *);
-extern void *memset(void *dst, int value, u32 size);
-
 /* one step of the executable's random generator, lbl_801A63C0 */
 static inline s32 rand15(void) {
     lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;

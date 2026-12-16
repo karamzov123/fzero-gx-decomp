@@ -2,6 +2,7 @@
  * auto: so it was compiled in a translation unit of its own, after adx_tlk.c (its message is the last string of the
  * adx_tlk .rodata range, and it owns no data). */
 #include "types.h"
+#include "msl/string.h"
 #include "sofdec/sj.h"
 
 typedef struct AdxSjdHandle AdxSjdHandle;
@@ -73,7 +74,6 @@ typedef struct ADXTHandle {
 } ADXTHandle;
 
 extern void ADXERR_CallErrFunc1(const char *message);
-extern void strcpy(void *, void *);
 void ADXT_Stop(ADXTHandle *handle);
 
 void ADXT_StartFname(ADXTHandle *arg0, char *arg1) {
@@ -81,7 +81,7 @@ void ADXT_StartFname(ADXTHandle *arg0, char *arg1) {
         ADXERR_CallErrFunc1("E02080807 ADXT_StartFname: parameter error");
     } else {
         ADXT_Stop(arg0);
-        strcpy(arg0->work_end, arg1);
+        strcpy((char *)arg0->work_end, (const char *)arg1);
         arg0->pending_filename = (const char *)arg0->work_end;
         arg0->pending_directory = 0;
         arg0->pending_file_offset = 0;

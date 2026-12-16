@@ -1,12 +1,10 @@
 /* dol/adx is one library built with one flag set: -sdata 0 -sdata2 0 -str reuse,readonly -use_lmw_stmw on (config/GFZE01/units.json extra_cflags, identical on every adx unit), with the base -inline auto. */
 #include "types.h"
+#include "msl/string.h"
 
 typedef void (*fn_8005A5BC_Fn0)(u32, u32);
 
 extern u32 lbl_80190B70[];
-extern void strncpy(void *, void *, int);
-
-
 extern u32 lbl_80190B74[];
 
 

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "rel/main_rel/heap.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
@@ -682,9 +683,6 @@ s32 fn_1_1555B0(s32 value) {
 
 extern void fn_1_12EF80(s16 value, s16 *out_0, s16 *out_1);
 extern void fn_1_3EF14(void *);
-extern char *strncpy(char *, const char *, size_t);
-extern size_t strlen(const char *);
-
 typedef struct {
     u32 unk_0;
     u32 unk_4;
@@ -953,7 +951,6 @@ typedef unsigned long size_t;
 
 
 extern void fn_1_3EF14(void *);
-extern char *strncpy(char *, const char *, size_t);
 void fn_1_155FB4(char *arg) {
     RankBuf buf;
     RankRecord *r;

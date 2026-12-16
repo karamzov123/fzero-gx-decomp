@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 
 /* --- rel/movie_module/fn_12_6FEC.c --- */
 struct fn_12_6FEC_lbl_12_bss_68F8 {
@@ -25,7 +26,6 @@ extern struct fn_12_6FEC_lbl_12_bss_6908 lbl_12_bss_6908;
 extern u8 lbl_12_bss_4DC0[64];
 extern u32 lbl_12_bss_68F4;
 extern u8 lbl_12_bss_4E00[64];
-extern void * memcpy(void *, const void *, u32);
 extern void DCT_FsriInitScanTbl(const signed char *, signed char *);
 extern void fn_12_33364(u32 *, u32 *, u32);
 

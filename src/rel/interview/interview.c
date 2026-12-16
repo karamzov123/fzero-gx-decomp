@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
 #include "game/main_rel/parts.h"
@@ -182,7 +183,6 @@ extern void fn_1_A7024(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
 extern s16 lbl_1_bss_962;
 extern u32 lbl_1_bss_71688;
 extern u32 lbl_1_bss_7168C;
-extern char *strcpy(char *, const char *);
 extern char lbl_1_bss_198[];
 extern const char *lbl_1_data_370[];
 extern void fn_80007AB4(void *);
@@ -92867,7 +92867,6 @@ extern u32 lbl_1_bss_71684;
 
 extern void fn_1_47F74(s32);
 extern void fn_80008BEC(void *, int, u32);
-extern void *memset(void *, int, u32);
 extern void fn_1_4A00(s32, u8, void *);
 extern u32 fn_1_B724(void *, void *, u32, f32);
 
@@ -94051,8 +94050,6 @@ extern void fn_1_A1588(void *, u32);
 extern void ADXT_SetOutVol(void *, s32);
 extern void fn_1_154E4C(void);
 extern void fn_1_C2454(void);
-extern void *memset(void *,int,u32);
-
 void fn_17_2D5C(u32 arg0, u32 arg1) {
     InterviewEntry *owner;
 
@@ -94252,8 +94249,6 @@ static void interview_place(Vec3 *pos, s16 side) {
 
 extern f32 lbl_17_rodata_0[80];
 extern f32 lbl_8006D21C(s32);
-extern void *memset(void *, int, u32);
-
 void fn_17_334C(void) {
     f32 scale;
     f32 value;
@@ -94269,7 +94264,6 @@ void fn_17_334C(void) {
 }
 
 
-extern void *memset(void *, int, u32);
 extern f32 lbl_8006D21C(s32);
 extern f32 lbl_8006D188(s32);
 extern s8 fn_1_A5DC4(void);
@@ -95567,7 +95561,6 @@ extern u32 lbl_801A63C0;
 extern s8 fn_1_A5DC4(void);
 extern s32 fn_1_4E724(FontDrawPacket *);
 extern void *fn_80071268(void *, char *);
-extern int strcmp(const char *, const char *);
 extern f32 lbl_8006D21C(s32);
 extern void lbl_8006D758(void);
 extern void *fn_80077A20(InterviewModel *, void **);
@@ -95921,7 +95914,6 @@ void fn_17_6D60(Obj_17_bss_60 *interview) {
 
 
 extern void fn_1_97204(void *, const char *);
-extern int strcmp(const char *, const char *);
 extern void ADXT_SetOutVol(void *, s32);
 
 void fn_17_6F30(Obj_17_bss_60 *object) {

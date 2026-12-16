@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 
 char *lbl_8012B6F0 = "fmt ";
 char *lbl_8012B6F4 = "data";
@@ -93,7 +94,6 @@ typedef struct {
     u16 bitsPerSample;
 } WavFormat;
 
-extern s32 memcmp(const void *, const void *, u32);
 extern int ADXPD_GetStat(AdxXpnd *decoder);
 
 void ADXB_ExecOneWav4(AdxBasicDecoder *decoder);

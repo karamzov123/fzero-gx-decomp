@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "msl/string.h"
 #include "dolphin/os/OSError.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
@@ -140,7 +141,6 @@ typedef struct {
     u8 pad_90[0xE8 - 0x90];
 } BgAurParticle;
 
-extern void *memset(void *dst, int value, u32 size);
 extern u32 lbl_801A63C0;
 extern u32 lbl_801A66A0;
 extern f64 lbl_8006D188(s32 angle);

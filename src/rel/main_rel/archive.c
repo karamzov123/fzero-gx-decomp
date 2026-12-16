@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "rel/main_rel/archive_load.h"
@@ -10,8 +11,6 @@ extern s32 lbl_1_bss_897A4;
 extern s32 lbl_1_bss_897A8;
 extern s32 fn_1_45730(const char *path, void *info);
 extern u32 fn_1_12A4B0(void *arg0, s32 arg1, s32 arg2);
-extern size_t strlen(const char *str);
-extern s32 strncmp(const char *s1, const char *s2, size_t n);
 extern s32 fn_1_458A0(void *arg0, void *arg1, u32 arg2, u32 arg3);
 extern s32 fn_1_45850(void *arg0);
 extern s32 fn_1_45B2C(void *arg0);

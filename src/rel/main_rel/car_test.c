@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "rel/main_rel/heap.h"
 #include "dolphin/gx/GXStruct.h"
 #include "ppc_intrinsics.h"
@@ -37,7 +38,6 @@ typedef struct CarTest {
 
 
 extern void *fn_800793D4(void *dst, int value, u32 size);
-extern void *memset(void *dst, int value, u32 size);
 extern s8 fn_1_816E8(Car *car, s8 lod);
 extern void fn_1_495D8(s32, s32, f32);
 extern void fn_1_495FC(void);
@@ -121,7 +121,6 @@ extern void mathutil_mtxA_rotate_z(s32 angle);
 extern void fn_1_57720(s32, s32, s32, s32);
 extern void fn_1_57810(s32 n, Vec3 *pts, GXColor *c);
 extern void fn_80077F8C(void *);
-extern void *memcpy(void *dst, const void *src, u32 n);
 extern void fn_1_7BCCC(Vec3 *v);
 extern void GXInitLightPos(GXLightObj *lt, f32 x, f32 y, f32 z);
 extern void GXInitLightDir(GXLightObj *lt, f32 x, f32 y, f32 z);

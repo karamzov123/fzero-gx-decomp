@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
@@ -294,7 +295,6 @@ typedef struct ColiRuntime {
     u32 unk_9C;
 } ColiRuntime;
 
-extern int strcmp(const u8 *, const u8 *);
 extern void fn_80008BEC(void *dest, int value, u32 size);
 extern void fn_800793D4(void *, int, u32);
 extern void lbl_8006D758(void);
@@ -341,7 +341,7 @@ static inline Fn1_1384C_Found *fn_1_1384C_find(ColiElem *elem, Fn1_1384C_List **
             if (name[0] == 'M' && name[1] == 'V' && name[2] == '_') {
                 isMV = 1;
             }
-            if ((isMV && strcmp(name + 3, str) == 0) || (!isMV && strcmp(name, str) == 0)) {
+            if ((isMV && strcmp((const char *)(name + 3), (const char *)str) == 0) || (!isMV && strcmp((const char *)name, (const char *)str) == 0)) {
                 return tab[0]->unk_0->unk_8[k].unk_0;
             }
         }

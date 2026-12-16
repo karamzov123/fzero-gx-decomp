@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "dolphin/os/OSError.h"
 #include "game/main_rel/parts.h"
 #include "ppc_intrinsics.h"
@@ -613,7 +614,6 @@ extern Obj_1_bss_970 lbl_1_bss_970;
 extern GamePad lbl_1_bss_9F8[4];
 
 extern s32 lbl_801A66B4;
-extern void *memset(void *, int, u32);
 extern u32 lbl_801A66C8[];
 
 s16 lbl_3_data_0[42] = {

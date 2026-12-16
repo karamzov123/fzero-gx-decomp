@@ -1,5 +1,6 @@
 /* Materials: turns model materials and texture layers into TEV, texture-matrix and lighting state. */
 #include "types.h"
+#include "msl/string.h"
 #include "mathutil_lc.h"
 #include "mathutil_mtxA_set_translate_at.h"
 #include "psvec_set_xyz.h"
@@ -49,7 +50,6 @@ AvMaterialCallback lbl_801A6D40;
 extern f32 (*lbl_801A6D00)[4]; /* mathutil's matrix A */
 extern f32 lbl_8019F008[7];    /* projection parameters */
 
-extern void *memset(void *, int, u32);
 extern void DCFlushRange(void *, u32);
 extern void GXInitTexObj(GXTexObj *obj, void *image, u16 width, u16 height, int format, int wrapS, int wrapT, u8 mipmap);
 extern void GXInitTexObjLOD(GXTexObj *obj, int minFilter, int magFilter, f32 minLod, f32 maxLod, f32 bias, u8 biasClamp,

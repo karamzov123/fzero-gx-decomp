@@ -1,4 +1,5 @@
 #include "sofdec/mwply.h"
+#include "msl/string.h"
 
 /* mwsfdsfx.c (CRI MWPLY): frame conversion (SFX) and additional information of the player. The
  * library is compiled with deferred inlining, so this file is in the opposite order of the retail
@@ -46,7 +47,6 @@ typedef struct MwsYccPlane {
     int cr_pitch;
 } MwsYccPlane;
 
-extern void *memcpy(void *destination, const void *source, u32 size);
 extern u8 *SJ_SearchTag(const SJCK *source, const char *tag, const char *terminator, SJCK *result);
 extern SJ *SJRBF_Create(void *buffer, int size, int extra_size);              /* SJRBF_Create */
 extern void fn_12_750(SFXHandle *sfx, int adjustment);                       /* SFX_SetColAdj */

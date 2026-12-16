@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and dot products of the math library's inline-asm kernels. */
 #include "types.h"
+#include "msl/string.h"
 #include "rel/main_rel/heap.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
@@ -2785,8 +2786,6 @@ extern void *lbl_801A6D00;
 extern void mathutil_mtxA_rotate_x(s16 value);
 extern void mathutil_mtxA_rotate_y(s16 value);
 extern void mathutil_mtxA_rotate_z(s16 value);
-extern void *memcpy(void *, const void *, u32);
-extern void *memset(void *, int, u32);
 extern void u_gxutil_upload_some_mtx(u32, u32);
 
 void fn_1_584D4(void);

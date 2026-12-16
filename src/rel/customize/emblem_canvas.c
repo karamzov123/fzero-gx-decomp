@@ -1,9 +1,7 @@
 #include "types.h"
+#include "msl/string.h"
 #include "dolphin/gx/GXStruct.h"
 #include "ppc_intrinsics.h"
-
-extern void *memset(void *, int, u32);
-extern void *memcpy(void *, const void *, u32);
 
 void fn_3_14BBC(u8 *canvas, s16 x, s16 y, s16 n, GXColor color);
 GXColor fn_3_149AC(u8 *canvas, s16 x, s16 y);

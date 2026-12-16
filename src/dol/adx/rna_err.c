@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 
 /* --- dol/RNAERR_CallErrFunc.c --- */
 typedef void (*fn_8005A5BC_Fn0)(u32, u32);
@@ -9,13 +10,11 @@ struct fn_8005A5BC_lbl_80190B70 {
 };
 
 u32 lbl_80190B70[1];
-extern void strncpy(void *, void *, int);
-
 void RNAERR_CallErrFunc(u32 arg0) {
     struct fn_8005A5BC_lbl_80190B70 *p_lbl_80190B70;
 
     p_lbl_80190B70 = (struct fn_8005A5BC_lbl_80190B70 *)&lbl_80190B70;
-    strncpy(((u8 *)p_lbl_80190B70 + 8), (void *)arg0, 255);
+    strncpy((char *)((u8 *)p_lbl_80190B70 + 8), (const char *)arg0, 255);
     if (p_lbl_80190B70->unk_0 != 0) {
         ((fn_8005A5BC_Fn0)p_lbl_80190B70->unk_0)(
             p_lbl_80190B70->unk_4, (u32)((u32)p_lbl_80190B70 + 8));

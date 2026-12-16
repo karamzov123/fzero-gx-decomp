@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "version.h"
+#include "msl/string.h"
 #include "rel/main_rel/heap.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
@@ -35,7 +36,6 @@ extern void *fn_1_12F118(void);
 extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, void *arg3);
 
 extern Obj_1_data_2A7E0_At3C * lbl_801A66CC;
-extern void *memset(void *dest, int value, u32 size);
 extern u32 fn_1_584AC(void);
 extern void lbl_8006D7DC(void *);
 extern void lbl_8006DFC4(void *);
@@ -744,7 +744,6 @@ extern void *fn_1_5448C(fn_1_98E18_Vec *pos);
 
 extern s16 camera_get_mode(void);
 extern u32 fn_1_58C4(void);
-extern void *memset(void *dest, int value, u32 size);
 extern void lbl_8006E1B0(void *, void *);
 extern void lbl_8006DBAC(void *arg0);
 extern void lbl_8006E0A4(void *arg0);
@@ -901,7 +900,6 @@ extern u32 fn_800720B0(u32);
 extern s32 lbl_8006D9D8(void *);
 extern void lbl_8006D7B0(s32);
 extern void lbl_8006DCA4(void);
-extern void *memset(void *dest, int value, u32 size);
 extern void fn_80072864(u32);
 extern void fn_80072AB0(s32, s32, s32);
 extern void fn_80072C24(s32, s32, s32, s32, s32);

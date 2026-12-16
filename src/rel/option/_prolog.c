@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "msl/string.h"
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
 #include "version.h"
@@ -377,8 +378,6 @@ extern void fn_800746A8(u8, s32);
 extern void fn_80074788(u32);
 extern void fn_800747D0(u32, u32, s32, s32, u32, s32, s32);
 extern void fn_80074918(u8, s32, u8);
-extern s32 memcmp(void *, void *, u32);
-extern char *strcpy(char *, const char *);
 extern struct fn_4_D7C_lbl_1_bss_6EAB4 lbl_1_bss_6EAB4;
 extern struct _prolog_lbl_1_bss_6EAD0 lbl_1_bss_6EAD0;
 extern u32 lbl_1_bss_7167C;
@@ -428,9 +427,6 @@ extern s32 lbl_8006D24C(f32, f32);
 extern void lbl_8006D758(void);
 extern void lbl_8006E0B4(f32, f32, f32);
 extern s32 lbl_801A66B4;
-extern void *memcpy(void *, const void *, u32);
-extern char *strcat(char *, const char *);
-
 void fn_4_250(void);
 static void fn_4_2D4(u32 arg0, char *arg1);
 void _prolog(void);

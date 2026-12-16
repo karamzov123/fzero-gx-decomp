@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
 #include "dolphin/gx/GXStruct.h"
@@ -3199,8 +3200,6 @@ extern void fn_800747D0(u32, u32, s32, s32, u32, s32, s32);
 extern u32 *fn_80077A18(void);
 extern void fn_80077A20(Node92554 *, s32);
 extern void *strstr(void *, void *);
-extern int strcmp(const char *, const char *);
-extern char *strcpy(char *, const char *);
 extern Fn9012CPad lbl_1_bss_D58;
 extern f32 lbl_8006D21C(s32);
 extern void lbl_8006D758(void);
@@ -3225,11 +3224,6 @@ extern u8 *lbl_801A6D00;
 extern void mathutil_mtxA_rotate_x(int value);
 extern void mathutil_mtxA_rotate_y(int value);
 extern void mathutil_mtxA_rotate_z(int value);
-extern char *strcat(char *, const char *);
-extern u32 strlen(const char *);
-extern int strncmp(const char *, const char *, u32);
-extern char *strncpy(char *, const char *, unsigned long);
-
 void fn_1_7EB8C(Object *arg0);
 void fn_1_7ECB8(void * arg0, u32 arg1, u32 arg2, f32 arg3);
 void fn_1_7F1E8(void *arg0, u32 arg1, f32 arg2);

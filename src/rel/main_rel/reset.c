@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "dolphin/os/OSError.h"
 #include "version.h"
 #include "rel/main_rel/globals.h"
@@ -17,8 +18,6 @@ extern void fn_1_F7578(void);
 extern void fn_1_A0AA4(void);
 extern void fn_1_A02F0(void);
 extern void OSResetSystem(int reset, u32 reset_code, int force);
-extern void *memset(void *dest, int value, unsigned long size);
-extern void *memcpy(void *dest, const void *src, unsigned long size);
 extern u8 lbl_801A66B0[4];
 extern int OSGetResetSwitchState(void);
 extern int fn_1_A6F2C(void);

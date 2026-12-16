@@ -1,4 +1,5 @@
 #include "sofdec/mwply.h"
+#include "msl/string.h"
 #include "msl/stdio.h"
 
 /* mwsfdlib.c (CRI MWPLY): library start, end and error report. The library is compiled with
@@ -25,7 +26,6 @@ extern const SfdTransportInterface lbl_12_rodata_E90; /* SFD_tr_uo */
 
 extern int lbl_12_bss_1CC5C; /* mwg_vcnt */
 
-extern void *memset(void *destination, int value, u32 size);
 extern void ADXT_Init(void);               /* ADXT_Init */
 extern void ADXT_Finish(void);
 extern void LSC_Init(void);               /* LSC_Init */

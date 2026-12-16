@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way) */
 #include "types.h"
+#include "msl/string.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -140,8 +141,6 @@ extern void lbl_8006E1C0(void *, void *);
 extern void mathutil_mtxA_rotate_z_s_c(f32, f32);
 extern s32 lbl_801A66B4;
 extern struct MtxSystem *lbl_801A6D00;
-extern int strcmp(void *, void *);
-extern void strcpy(void *, void *);
 extern char *strstr(const char *, const char *);
 
 void fn_1_128F10(void);
@@ -691,7 +690,7 @@ void fn_1_129D9C(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4,
             lbl_8006DB74((u8 *)arg4 + 8);
             *(f32 *)((u8 *)arg4 + 56) = 1.0f / v2;
             *(void **)((u8 *)arg4 + 4) = (void *)fn_1_12A0E0;
-            strcpy((u8 *)arg4 + 60, arg2);
+            strcpy((char *)((u8 *)arg4 + 60), (const char *)arg2);
             fn_1_5489C(fn_1_5448C(loc_8), arg4);
 }
         }

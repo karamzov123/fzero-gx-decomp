@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 
 typedef struct AdxXpndParams {
     int channel_count;
@@ -92,7 +93,6 @@ typedef struct SpsdHeader {
     u16 sample_rate;
 } SpsdHeader;
 
-extern int memcmp(const void *a, const void *b, u32 size);
 extern int ADXPD_GetStat(AdxXpnd *expander);
 
 int ADX_DecodeInfoSpsd(SpsdHeader *header, int size, short *data_offset, signed char *encoding, signed char *bits,

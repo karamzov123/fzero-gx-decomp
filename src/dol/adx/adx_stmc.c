@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 
 extern u8 lbl_8017D708[3680];
 extern s32 lbl_8017D6FC;
@@ -12,7 +13,6 @@ extern s32 cvFsTell(void *);
 extern s32 cvFsGetStat(void *);
 extern s32 cvFsReqRd(void *, s32, u8 *);
 extern s32 SVM_TestAndSet(s32 *);
-extern void *memset(void *, int, u32);
 void ADXSTMF_ExecHndl(void *);
 void adxstmf_stat_exec(void *);
 

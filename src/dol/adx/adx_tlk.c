@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "sofdec/sj.h"
 
 typedef struct AdxSjdHandle AdxSjdHandle;
@@ -109,7 +110,6 @@ extern s32 lbl_80178CB8[];
 u32 lbl_8012B910[2] = { 1, 0 };
 
 extern void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
-extern void *memset(void *destination, int value, unsigned long size);
 extern s32 ADX_DecodeInfo(u32 arg0, u32 arg1, s16 *arg2, u8 *arg3, u8 *arg4, u8 *arg5, u8 *arg6, u32 *arg7, u32 *arg8, u32 *arg9);
 extern void ADXCRS_Lock(void);
 extern void ADXCRS_Unlock(void);
@@ -157,9 +157,6 @@ extern void ADXAMP_Stop(ADX_AMP *amplifier);
 extern void ADXAMP_Start(ADX_AMP *amplifier);
 extern u32 ADXAMP_Destroy(ADX_AMP *);
 extern SJ *SJRBF_Create(void *, s32, s32);
-extern void strcpy(void *, void *);
-
-
 void ADXT_GetTime(ADXTHandle *handle, s32 *count, s32 *scale);
 void ADXT_Stop(ADXTHandle *handle);
 s32 ADXT_GetStat(ADXTHandle *handle);

@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
 #include "rel/main_rel/course_background.h"
+#include "msl/string.h"
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
 #include "types.h"
@@ -202,7 +203,6 @@ extern u8 lbl_1_bss_9C;
 extern void fn_1_8D168(Sig_fn_1_8D168_Fn1_8D168State *);
 extern f32 fn_1_A71AC(void);
 extern u8 *strstr(u8 *str, const u8 *needle);
-extern size_t strlen(const char *str);
 extern void fn_1_8CED0(void* object, s32 value0, s32 value1);
 extern void fn_1_8D0A4(void* object);
 extern void fn_800734A8(s32 stage, s32 coord, s32 map, s32 color);
@@ -238,14 +238,12 @@ extern void fn_1_E733C(u8 *obj, s16 count);
 extern void fn_1_E5CC4(PhysObj *objs, s16 count);
 extern f32 lbl_1_bss_BF0[32];
 extern u32 lbl_1_bss_85288[2];
-extern char *strcpy(char *dst, const char *src);
 extern s32 fn_8006FC5C(void *, void *, u32);
 extern struct AvModelArchive *fn_1_7B064(void);
 extern struct fn_1_E252C_lbl_1_bss_384B4 lbl_1_bss_384B4;
 extern u32 fn_1_E86FC(StringValueTable* table, const char* string);
 extern void fn_1_E1E9C(PhysObj *obj);
 extern void fn_1_17920(f32 t, s32 index, void *arg1);
-extern char *strcat(char *dest, const char *src);
 extern s16 fn_1_E5724(void *base);
 extern s16 fn_1_E572C(void *base);
 extern s16 fn_1_E573C(PhysObj *self);

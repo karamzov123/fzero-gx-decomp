@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
 #include "game/flag_bit.h"
@@ -66,11 +67,6 @@ extern u32 lbl_801A66A0;
 extern void *lbl_1_data_418D4[];
 extern const FontDrawPacket lbl_1_rodata_26F8;
 
-extern s32 strncmp(const char *, const char *, size_t);
-extern char *strncpy(char *, const char *, size_t);
-extern char *strcat(char *, const char *);
-extern size_t strlen(const char *);
-extern void *memset(void *, int, u32);
 extern void fn_1_435C(u32);
 extern void fn_1_A2D84(u32);
 extern u32 fn_1_4060(void);
@@ -80,7 +76,6 @@ extern void fn_1_495C8(u8);
 extern void fn_1_49514(NameEntryRGBA);
 extern void fn_1_496FC(f32, f32);
 extern void fn_1_4955C(f32, f32);
-extern char *strcpy(char *, const char *);
 extern void *fn_800793D4(void *, s32, u32);
 void fn_8_D630();
 /* Character pages of the name entry screen: the page title, then the letters of each case

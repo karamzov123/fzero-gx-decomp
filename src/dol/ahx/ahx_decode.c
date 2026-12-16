@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "ppc_intrinsics.h"
 
 typedef struct AhxBits AhxBits;
@@ -92,7 +93,6 @@ extern u32 lbl_80187118[6];
 extern u8 lbl_80187130[512];
 extern AhxDecoder *lbl_80187330[16];
 
-extern void *memset(void *, int, u32);
 extern s32 fn_8004FF68(AhxBits *);
 extern s32 fn_800501F4(AhxBits *, s32);
 extern s32 fn_80050670(s32, AhxEntry **);

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
@@ -97,9 +98,6 @@ extern u8 lbl_801A66B9;
 extern u8 lbl_801A66BA;
 extern u32 lbl_801A6D00;
 
-extern void *memset(void *, int, u32);
-extern char *strcpy(char *, const char *);
-extern char *strcat(char *, const char *);
 extern u32 OSGetTick(void);
 extern void DCFlushRange(void *, u32);
 extern void GXInitTexObj(void *, void *, u16, u16, s32, s32, s32, u8);

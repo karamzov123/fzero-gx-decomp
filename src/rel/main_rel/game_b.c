@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "msl/stdio.h"
 #include "rel/main_rel/archive_load.h"
 #include "rel/main_rel/globals.h"
@@ -20,8 +21,6 @@ extern void fn_1_465D0(char *path, u32 flag);
 extern void fn_800711A8(Obj_1_bss_38458_Target *model);
 extern void fn_80071718(void *texture);
 extern s32 DVDConvertPathToEntrynum(char *path);
-extern u32 strlen(const char *s);
-extern int strcmp(const char *a, const char *b);
 extern u32 lbl_801A6CE0;
 
 u8 lbl_1_bss_384B8[8];

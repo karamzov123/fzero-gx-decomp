@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "dolphin/os/OSError.h"
 
 typedef u32 (*AvReadCallback)(u32, u32, u32, u32);
@@ -17,13 +18,6 @@ extern u32 DVDClose(u32);
 extern u32 DVDReadAsyncPrio(u32, u32, u32, u32, u32, u32);
 extern BOOL DVDChangeDir(char *);
 extern s32 DVDConvertPathToEntrynum(const char *);
-extern char *strcpy(void *, const void *);
-extern size_t strlen(const char *);
-extern s32 strncmp(const char *, const char *, size_t);
-extern char *strcat(char *, const char *);
-extern char *strncpy(void *, const void *, u32);
-extern int strcmp(const char *, const char *);
-
 u8 lbl_8015BD40[256];
 
 AvReadCallback lbl_801A6708;
@@ -38,7 +32,7 @@ void fn_80006BDC(const char *fmt, ...);
 u32 fn_80006C4C(s32 arg0, u32 arg1);
 
 void fn_80006AFC(void) {
-    strcpy(lbl_8015BD40, "/");
+    strcpy((char *)lbl_8015BD40, "/");
     fn_80006B30(0);
 }
 
@@ -167,7 +161,7 @@ void fn_80006E10(const char *path) {
         if (*v0 == '/') {
             for (v2 = 1; v2 < strlen((const char *)v0) + 1; v2++) {
                 if (v0[v2] != '/') {
-                    strcpy(lbl_8015BD40, &v0[v2 - 1]);
+                    strcpy((char *)lbl_8015BD40, (const char *)&v0[v2 - 1]);
                     v0 += v2;
                     break;
                 }
@@ -181,7 +175,7 @@ void fn_80006E10(const char *path) {
                 }
             }
             if (lbl_8015BD40[0] == 0) {
-                strcpy(lbl_8015BD40, "/");
+                strcpy((char *)lbl_8015BD40, "/");
             }
         } else {
             if (lbl_8015BD40[0] != '/' || p_lbl_8015BD40[1] != 0) {
@@ -200,7 +194,7 @@ void fn_80006E10(const char *path) {
 }
 
 void fn_80006FE0(void *arg0, u32 arg1) {
-    strncpy(arg0, lbl_8015BD40, arg1);
+    strncpy((char *)arg0, (const char *)lbl_8015BD40, arg1);
 }
 
 /* The file name and a message of a function the linker removed (FileReadAsync). */

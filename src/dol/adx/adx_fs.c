@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 
 #include "dol/adx_fs.h"
 
@@ -19,8 +20,6 @@ extern s32 ADXSTM_GetStat(ADXStream *stream);
 extern s32 ADXSTM_Tell(ADXStream *stream);
 
 extern void ADXERR_CallErrFunc1(const char *message);
-extern char *strncpy(char *, const char *, size_t);
-
 void ADXF_Ocbi(void *address, s32 size);
 
 void *memset(void *destination, int value, unsigned long size);

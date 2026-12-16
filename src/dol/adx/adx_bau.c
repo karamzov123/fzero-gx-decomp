@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 
 typedef struct AdxXpndParams {
     int channel_count;
@@ -116,8 +117,6 @@ short lbl_8012B6F8[256] = {
     120, 112, 104, 96, 88, 80, 72, 64,
     56, 48, 40, 32, 24, 16, 8, 0,
 };
-extern s32 memcmp(const void *, const void *, u32);
-
 void ADXB_ExecOneAuUlaw(AdxBasicDecoder *d);
 void ADXB_ExecOneAu8(AdxBasicDecoder *d);
 void ADXB_ExecOneAu16(AdxBasicDecoder *d);

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "msl/file_callbacks.h"
 
 typedef u32 AnsiHandle;
@@ -69,7 +70,6 @@ extern void fclose(AnsiFile *);
 extern s32 fflush(AnsiFile *);
 extern void *malloc(u32);
 extern void free(void *);
-extern void *memset(void *, int, u32);
 extern int setvbuf(AnsiFile *, char *, int, size_t);
 
 s32 __flush_line_buffered_output_files(void);

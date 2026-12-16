@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "ppc_intrinsics.h"
 #include "version.h"
 
@@ -7,7 +8,6 @@
 
 extern int fn_18_3FC(int, int, int, int);
 extern u32 OSGetTick(void);
-extern void *memset(void *, int, u32);
 struct PrologFile { u8 pad[0x34]; u32 length; u32 callback; };
 struct PrologModule { u8 pad[0x20]; u32 size; u8 pad24[0x10]; u32 entry; u8 pad38[0x10]; u32 offset; };
 extern int DVDOpen(const char *, struct PrologFile *);

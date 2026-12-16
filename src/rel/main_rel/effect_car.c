@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "msl/string.h"
 #include "rel/main_rel/heap.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
@@ -349,7 +350,6 @@ extern void fn_1_6AF70(u32 arg0, void * arg1);
 extern void fn_1_6B8A4();
 extern void fn_1_6F288(struct EffectCar *arg0);
 extern void fn_1_106EA4(f32 arg0);
-extern void *memset(void *, int, u32);
 extern void *fn_1_86254(int index);
 extern void fn_1_8658C(int, void *);
 extern void lbl_8006D5F0(f32, void *, void *);

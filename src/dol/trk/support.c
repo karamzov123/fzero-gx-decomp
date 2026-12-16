@@ -1,5 +1,6 @@
 /* Built with -use_lmw_stmw on (MetroTRK's library setting, on every C unit in src/dol/trk). */
 #include "types.h"
+#include "msl/string.h"
 
 typedef int DSError;
 typedef int MessageBufferID;
@@ -77,8 +78,6 @@ enum {
 
 extern void OutputData(const u8 *data, u32 length);
 extern void MWTRACE(u32, ...);
-extern void *memset(void *dst, int value, u32 size);
-extern u32 strlen(const char *str);
 extern DSError TRKGetFreeBuffer(MessageBufferID *buffer_id, MessageBuffer **buffer);
 extern MessageBuffer *TRKGetBuffer(MessageBufferID buffer_id);
 extern void TRKReleaseBuffer(MessageBufferID buffer_id);

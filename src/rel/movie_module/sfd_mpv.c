@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "sofdec/sfd_tim.h"
 #include "sofdec/sfd_mpv_tables.h"
 
@@ -759,7 +760,6 @@ extern int SFSET_GetCond(void *, int);
 extern void fn_12_24970();
 extern void SFMPVF_EndDrawFrm(void *);
 extern void fn_12_24950();
-extern void *memcpy(void *dst, const void *src, u32 size);
 extern void fn_12_33428(u32 *dst, u32 value, u32 count);
 extern void *fn_12_CF2C(void);
 extern int fn_12_A6E8(void *, void *, void *);
@@ -795,7 +795,6 @@ extern s32 fn_12_AB60(u32 arg0, u32 arg1);
 extern u8 *fn_12_A0D8(u8 *data, s32 size, u32 mask);
 extern int SFPTS_ReadPtsQue(void *, int parameter, const unsigned char *delimiter, void *);
 extern unsigned int UTY_MulDiv(int multiplicand, int multiplier, int divisor);
-extern s32 memcmp(u32 arg0, u32 arg1, u32 arg2);
 extern void SFSET_SetCond(u8 *base, int index, int value);
 extern int fn_12_AB00(void *obj, int *value);
 extern int fn_12_AA38(void *movie, void *out_a, void *out_b, void *out_c);
@@ -832,7 +831,6 @@ extern void SFBUF_SetTermFlg(void *base, int index, int value);
 extern int fn_12_29FF8();
 extern void fn_12_D038(void);
 extern s32 fn_12_D0B8(s32 id, void *buf);
-extern void *memset(void *dst, int c, u32 n);
 extern u32 SFMPVF_IsNextFrmReady(u32);
 
 extern void (*const lbl_12_rodata_BD8[14])(void);
@@ -1897,7 +1895,7 @@ static inline void calc_pts(fn_12_284F8_2_SfdHandle *handle, fn_12_284F8_2_MPVPi
     }
     span = entry->unk_0 - handle->unk_DD4;
     *pts = span > 0 ? span : 0;
-    if (memcmp( (u32)(const void *)(&work->unk_F4), (u32)(const void *)(entry), 4) != 0) {
+    if (memcmp(&work->unk_F4, entry, 4) != 0) {
         work->unk_F4 = *entry;
         work->unk_EC = 0;
         work->unk_E8 = count;

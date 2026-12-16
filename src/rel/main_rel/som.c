@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "rel/main_rel/heap.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -40,7 +41,6 @@ extern u32 lbl_1_bss_3B28;
 extern u32 lbl_1_bss_3B2C;
 extern u8 lbl_1_bss_1810[8984];
 extern void fn_8000659C(void);
-extern char *strcpy(char *dst, const char *src);
 extern u32 OSIsThreadTerminated(u8 *);
 
 u32 *fn_1_1289C(u32 *raw_args);

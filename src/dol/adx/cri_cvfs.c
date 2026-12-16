@@ -1,4 +1,5 @@
 #include "dol/cri_cvfs.h"
+#include "msl/string.h"
 int sprintf(char* s, const char* format, ...);
 char* strcpy(char* dst, const char* src);
 int strncmp(const char* s1, const char* s2, unsigned long n);
@@ -425,9 +426,6 @@ static inline CvFsInterface* addDevice(char* name,
     return interface;
 }
 
-
-
-extern void *memset(void *, int, unsigned long);
 
 
 void cvFsEntryErrFunc(u32 arg0, u32 arg1) {

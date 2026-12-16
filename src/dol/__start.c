@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 
 extern void __init_registers(void);
 extern void __init_hardware(void);
@@ -187,8 +188,6 @@ typedef struct {
 
 extern RomCopyInfo _rom_copy_info[];
 extern BssInitInfo _bss_init_info[];
-extern void *memcpy(void *, const void *, u32);
-extern void *memset(void *, int, u32);
 extern void __flush_cache(void *, u32);
 
 __declspec(section ".init") void __init_data(void) {

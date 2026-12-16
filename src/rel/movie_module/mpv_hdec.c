@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "sofdec/mpv.h"
 #include "sofdec/sj.h"
 
@@ -663,7 +664,6 @@ extern void fn_12_ABDC();
 typedef void (*MovieFn)();
 
 extern int atoi(const char *str);
-extern s32 strncmp(const char *s1, const char *s2, size_t n);
 extern u8 *lbl_12_bss_6918;
 extern u8 *lbl_12_bss_6914;
 extern u8 *lbl_12_bss_6910;

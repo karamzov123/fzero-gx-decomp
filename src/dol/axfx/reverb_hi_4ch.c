@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include <dolphin/os.h>
 
 /* The Dolby Pro Logic II reverb. Only the newer Dolphin SDK of the PAL disc has this file. The
@@ -45,7 +46,6 @@ typedef struct AXFX_BUFFERUPDATE_DPL2 {
 
 extern void *(*__AXFXAlloc)(u32 bytes);
 extern void (*__AXFXFree)(void *p);
-extern void *memset(void *, int, u32);
 extern f32 powf(f32, f32);
 
 static void ReverbHIDpl2Free(AXFX_REVHI_WORK_DPL2* rv);

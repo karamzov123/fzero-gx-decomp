@@ -1,4 +1,5 @@
 #include "version.h"
+#include "msl/string.h"
 #include "dolphin/os/OSError.h"
 #include "types.h"
 #include "rel/main_rel/globals.h"
@@ -16,9 +17,6 @@ extern u32 lbl_801A6CE0;
 extern u32 lbl_801A6CFC;
 extern void* fn_1_48E8(u32, u32);
 extern void OSLink(void*, void*);
-extern void strcpy(void *, const void *);
-extern void strcat(void *, const void *);
-
 /* fzgx:begin fn_1_D2FC0 */
 typedef struct LocalData {
     u8 unk_0[0x34];
@@ -42,9 +40,9 @@ void fn_1_D2FC0(void) {
         u32 a[16];
     } loc_8;
 
-    strcpy(&loc_8, VERSION_SELECT("fze.", "fzp.", "fz."));
-    strcat(&loc_8, "window");
-    strcat(&loc_8, ".rel");
+    strcpy((char *)&loc_8, VERSION_SELECT("fze.", "fzp.", "fz."));
+    strcat((char *)&loc_8, "window");
+    strcat((char *)&loc_8, ".rel");
     fn_1_D3020(&loc_8, &lbl_1_bss_7ACF8);
 }
 /* fzgx:end fn_1_D2FC0 */
