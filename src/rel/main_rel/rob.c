@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 #include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/archive_load.h"
 #include "version.h"
@@ -3220,7 +3221,6 @@ extern void lbl_8006E1B0(void *, void *);
 extern void lbl_8006E1F0(Vec3 *, f32, f32, f32);
 extern void lbl_8006E2C0(Vec3 *, f32, f32, f32);
 extern u32 lbl_801A63C0;
-extern u32 lbl_801A6410;
 extern u32 lbl_801A66A0;
 extern u8 *lbl_801A6D00;
 extern void mathutil_mtxA_rotate_x(int value);
@@ -6883,7 +6883,7 @@ void fn_1_95950(u32 arg0) {
     fn_1_12AB38("motion");
     sprintf((char *)&loc_8, "%s.skl", v2);
     fn_1_12A8A4(&loc_8, (void *)(arg0 + 0x14c));
-    *(u32 *)((u8 *)arg0 + 0x150) = ((u32)fn_1_4630(lbl_801A6410, *(u16 *)*(u32 *)((u8 *)arg0 + 0x14c) * 0x18c + 0x70, "rob.c", 0xae0));
+    *(u32 *)((u8 *)arg0 + 0x150) = ((u32)fn_1_4630(__OSCurrHeap, *(u16 *)*(u32 *)((u8 *)arg0 + 0x14c) * 0x18c + 0x70, "rob.c", 0xae0));
     v3 = *(u32 *)(arg0 + 0x150);
     fn_1_4247C((void *)v3, v3 + 0x70, (void *)*(u32 *)(arg0 + 0x14c));
     v4 = *(s32 *)(arg0 + 0x88);
@@ -6892,13 +6892,13 @@ void fn_1_95950(u32 arg0) {
     if ((v1 & mask) && (lbl_1_data_26674[*(u32 *)(arg0 + 0x88)] & 0x40000000)) {
         sprintf((char *)&loc_8, "%s_handr.skl", v2);
         if (fn_1_12A8A4(&loc_8, (void *)(arg0 + 0x16c))) {
-            *(u32 *)((u8 *)arg0 + 0x170) = ((u32)fn_1_4630(lbl_801A6410, *(u16 *)*(u32 *)((u8 *)arg0 + 0x16c) * 0x18c + 0x70, "rob.c", 0xaef));
+            *(u32 *)((u8 *)arg0 + 0x170) = ((u32)fn_1_4630(__OSCurrHeap, *(u16 *)*(u32 *)((u8 *)arg0 + 0x16c) * 0x18c + 0x70, "rob.c", 0xaef));
             v3 = *(u32 *)(arg0 + 0x170);
             fn_1_4247C((void *)v3, v3 + 0x70, (void *)*(u32 *)(arg0 + 0x16c));
         }
         sprintf((char *)&loc_8, "%s_handl.skl", v2);
         if (fn_1_12A8A4(&loc_8, (void *)(arg0 + 0x18c))) {
-            *(u32 *)((u8 *)arg0 + 0x190) = ((u32)fn_1_4630(lbl_801A6410, *(u16 *)*(u32 *)((u8 *)arg0 + 0x18c) * 0x18c + 0x70, "rob.c", 0xaf6));
+            *(u32 *)((u8 *)arg0 + 0x190) = ((u32)fn_1_4630(__OSCurrHeap, *(u16 *)*(u32 *)((u8 *)arg0 + 0x18c) * 0x18c + 0x70, "rob.c", 0xaf6));
             v3 = *(u32 *)(arg0 + 0x190);
             fn_1_4247C((void *)v3, v3 + 0x70, (void *)*(u32 *)(arg0 + 0x18c));
             fn_1_426AC((Sig_fn_1_426AC_Fn1426ACObject *)*(u32 *)(arg0 + 0x190), lbl_1_data_26CC8);
@@ -6910,7 +6910,7 @@ void fn_1_95950(u32 arg0) {
     if (v9 && (lbl_1_data_26674[*(u32 *)(arg0 + 0x88)] & 0x20000000)) {
         sprintf((char *)&loc_8, "%s_face.skl", v2);
         if (fn_1_12A8A4(&loc_8, (void *)(arg0 + 0x1ac))) {
-            *(u32 *)((u8 *)arg0 + 0x1b0) = ((u32)fn_1_4630(lbl_801A6410, *(u16 *)*(u32 *)((u8 *)arg0 + 0x1ac) * 0x18c + 0x70, "rob.c", 0xb03));
+            *(u32 *)((u8 *)arg0 + 0x1b0) = ((u32)fn_1_4630(__OSCurrHeap, *(u16 *)*(u32 *)((u8 *)arg0 + 0x1ac) * 0x18c + 0x70, "rob.c", 0xb03));
             v3 = *(u32 *)(arg0 + 0x1b0);
             fn_1_4247C((void *)v3, v3 + 0x70, (void *)*(u32 *)(arg0 + 0x1ac));
         }
@@ -6918,7 +6918,7 @@ void fn_1_95950(u32 arg0) {
     if (v9 && (lbl_1_data_26674[*(u32 *)(arg0 + 0x88)] & 0x10000000)) {
         sprintf((char *)&loc_8, "%s_lip.skl", v2);
         if (fn_1_12A8A4(&loc_8, (void *)(arg0 + 0x1cc))) {
-            *(u32 *)((u8 *)arg0 + 0x1d0) = ((u32)fn_1_4630(lbl_801A6410, *(u16 *)*(u32 *)((u8 *)arg0 + 0x1cc) * 0x18c + 0x70, "rob.c", 0xb0d));
+            *(u32 *)((u8 *)arg0 + 0x1d0) = ((u32)fn_1_4630(__OSCurrHeap, *(u16 *)*(u32 *)((u8 *)arg0 + 0x1cc) * 0x18c + 0x70, "rob.c", 0xb0d));
             v3 = *(u32 *)(arg0 + 0x1d0);
             fn_1_4247C((void *)v3, v3 + 0x70, (void *)*(u32 *)(arg0 + 0x1cc));
         }
@@ -6926,7 +6926,7 @@ void fn_1_95950(u32 arg0) {
     if (v9 && (lbl_1_data_26674[*(u32 *)(arg0 + 0x88)] & 0x8000000)) {
         sprintf((char *)&loc_8, "%s_eye.skl", v2);
         if (fn_1_12A8A4(&loc_8, (void *)(arg0 + 0x1ec))) {
-            *(u32 *)((u8 *)arg0 + 0x1f0) = ((u32)fn_1_4630(lbl_801A6410, *(u16 *)*(u32 *)((u8 *)arg0 + 0x1ec) * 0x18c + 0x70, "rob.c", 0xb17));
+            *(u32 *)((u8 *)arg0 + 0x1f0) = ((u32)fn_1_4630(__OSCurrHeap, *(u16 *)*(u32 *)((u8 *)arg0 + 0x1ec) * 0x18c + 0x70, "rob.c", 0xb17));
             v3 = *(u32 *)(arg0 + 0x1f0);
             fn_1_4247C((void *)v3, v3 + 0x70, (void *)*(u32 *)(arg0 + 0x1ec));
         }
@@ -6946,7 +6946,7 @@ void fn_1_95950(u32 arg0) {
             if (strcmp((char *)&loc_8, "san_board.skl") == 0 || strcmp((char *)&loc_8, "gen_board.skl") == 0 || strcmp((char *)&loc_8, "goma_board.skl") == 0) {
                 *(u32 *)((u8 *)v16 + 0x210) = 0;
             } else if (strcmp((char *)&loc_8, ".skl") != 0 && fn_1_12A9BC(&loc_8, (void *)(v16 + 0x20c))) {
-                *(u32 *)((u8 *)v16 + 0x210) = ((u32)fn_1_4630(lbl_801A6410, *(u16 *)*(u32 *)((u8 *)v16 + 0x20c) * 0x18c + 0x70, "rob.c", 0xb30));
+                *(u32 *)((u8 *)v16 + 0x210) = ((u32)fn_1_4630(__OSCurrHeap, *(u16 *)*(u32 *)((u8 *)v16 + 0x20c) * 0x18c + 0x70, "rob.c", 0xb30));
                 v3 = *(u32 *)(v16 + 0x210);
                 fn_1_4247C((void *)v3, v3 + 0x70, (void *)*(u32 *)(v16 + 0x20c));
             }
@@ -6983,7 +6983,7 @@ void fn_1_95EF0(void *arg0) {
     }
     temp_r4 = *(u32 *)((u8 *)(arg0) + 336);
     if (temp_r4 != 0) {
-        fn_1_46B4(lbl_801A6410, temp_r4, (void *)((const char *)("rob.c")), 0xB44);
+        fn_1_46B4(__OSCurrHeap, temp_r4, (void *)((const char *)("rob.c")), 0xB44);
         (*(u32 *)((u8 *)(arg0) + 336)) = 0U;
     }
     temp_r3_2 = (*(void **)((u8 *)(arg0) + 364));
@@ -6993,7 +6993,7 @@ void fn_1_95EF0(void *arg0) {
     }
     temp_r4_2 = *(u32 *)((u8 *)(arg0) + 368);
     if (temp_r4_2 != 0) {
-        fn_1_46B4(lbl_801A6410, temp_r4_2, (void *)((const char *)("rob.c")), 0xB49);
+        fn_1_46B4(__OSCurrHeap, temp_r4_2, (void *)((const char *)("rob.c")), 0xB49);
         (*(u32 *)((u8 *)(arg0) + 368)) = 0U;
     }
     temp_r3_3 = (*(void **)((u8 *)(arg0) + 396));
@@ -7003,7 +7003,7 @@ void fn_1_95EF0(void *arg0) {
     }
     temp_r4_3 = *(u32 *)((u8 *)(arg0) + 400);
     if (temp_r4_3 != 0) {
-        fn_1_46B4(lbl_801A6410, temp_r4_3, (void *)((const char *)("rob.c")), 0xB4B);
+        fn_1_46B4(__OSCurrHeap, temp_r4_3, (void *)((const char *)("rob.c")), 0xB4B);
         (*(u32 *)((u8 *)(arg0) + 400)) = 0U;
     }
     temp_r3_4 = (*(void **)((u8 *)(arg0) + 428));
@@ -7013,7 +7013,7 @@ void fn_1_95EF0(void *arg0) {
     }
     temp_r4_4 = *(u32 *)((u8 *)(arg0) + 432);
     if (temp_r4_4 != 0) {
-        fn_1_46B4(lbl_801A6410, temp_r4_4, (void *)((const char *)("rob.c")), 0xB4D);
+        fn_1_46B4(__OSCurrHeap, temp_r4_4, (void *)((const char *)("rob.c")), 0xB4D);
         (*(u32 *)((u8 *)(arg0) + 432)) = 0U;
     }
     temp_r3_5 = (*(void **)((u8 *)(arg0) + 460));
@@ -7023,7 +7023,7 @@ void fn_1_95EF0(void *arg0) {
     }
     temp_r4_5 = *(u32 *)((u8 *)(arg0) + 464);
     if (temp_r4_5 != 0) {
-        fn_1_46B4(lbl_801A6410, temp_r4_5, (void *)((const char *)("rob.c")), 0xB4F);
+        fn_1_46B4(__OSCurrHeap, temp_r4_5, (void *)((const char *)("rob.c")), 0xB4F);
         (*(u32 *)((u8 *)(arg0) + 464)) = 0U;
     }
     temp_r3_6 = (*(void **)((u8 *)(arg0) + 492));
@@ -7033,7 +7033,7 @@ void fn_1_95EF0(void *arg0) {
     }
     temp_r4_6 = *(u32 *)((u8 *)(arg0) + 496);
     if (temp_r4_6 != 0) {
-        fn_1_46B4(lbl_801A6410, temp_r4_6, (void *)((const char *)("rob.c")), 0xB51);
+        fn_1_46B4(__OSCurrHeap, temp_r4_6, (void *)((const char *)("rob.c")), 0xB51);
         (*(u32 *)((u8 *)(arg0) + 496)) = 0U;
     }
     var_r28 = arg0;
@@ -7046,7 +7046,7 @@ void fn_1_95EF0(void *arg0) {
         }
         temp_r4_7 = *(u32 *)((u8 *)(var_r28) + 528);
         if (temp_r4_7 != 0) {
-            fn_1_46B4(lbl_801A6410, temp_r4_7, (void *)((const char *)("rob.c")), 0xB54);
+            fn_1_46B4(__OSCurrHeap, temp_r4_7, (void *)((const char *)("rob.c")), 0xB54);
             (*(u32 *)((u8 *)(var_r28) + 528)) = 0U;
         }
         var_r27 += 1;
@@ -7877,7 +7877,7 @@ u8 fn_1_97F80(Fn197F80Object *rob, const char *name) {
     rob->unk_4A8 = resource;
     rob->unk_4AC = *(void **)resource;
     rob->unk_4B0 = (u8 *)resource + 4;
-    rob->unk_4B4 = fn_1_4630(lbl_801A6410,
+    rob->unk_4B4 = fn_1_4630(__OSCurrHeap,
                             (length + 0x20) & ~0x1f,
                             (void *)((const char *)("rob.c")), VERSION_SELECT(0xfa9, 0xfb0, 0xfa9));
     strcpy((void *)rob->unk_4B4, name);
@@ -7896,7 +7896,7 @@ s16 fn_1_98104(Fn198104Obj *obj) {
 
     saved = ptr->value_1C;
     if (ptr->value_2C != 0) {
-        fn_1_46B4(lbl_801A6410, ptr->value_2C, (void *)"rob.c", VERSION_SELECT(0xfc0, 0xfc7, 0xfc0));
+        fn_1_46B4(__OSCurrHeap, ptr->value_2C, (void *)"rob.c", VERSION_SELECT(0xfc0, 0xfc7, 0xfc0));
         ptr->value_2C = 0;
     }
 

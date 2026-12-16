@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 #include "version.h"
 #include "game/pad.h"
 #include "ppc_intrinsics.h"
@@ -18,7 +19,6 @@ typedef struct EmblemEntry {
     u8 *canvas;
 } EmblemEntry;
 
-extern u32 lbl_801A6410;
 extern s32 lbl_801A66B4;
 extern u16 lbl_1_bss_96A;
 extern GamePad lbl_1_bss_9F8[4];
@@ -213,7 +213,7 @@ void fn_3_130C8(void) {
     lbl_3_bss_A1784 = &EDITOR.canvas;
     fn_1_47F74(0x86);
     fn_1_A176C(*lbl_1_bss_6EAD0[0], 8);
-    EDITOR.canvas = fn_1_45D0(lbl_801A6410, 0x2000, "emblem.c", VERSION_SELECT(0x94, 0x94, 0x96));
+    EDITOR.canvas = fn_1_45D0(__OSCurrHeap, 0x2000, "emblem.c", VERSION_SELECT(0x94, 0x94, 0x96));
     fn_80008BEC(EDITOR.canvas, 0, 0x2000);
     EDITOR.start_x = 0;
     EDITOR.start_y = 0;
@@ -227,7 +227,7 @@ void fn_3_130C8(void) {
     EDITOR.unk_14 = 0;
     EDITOR.unk_28 = 0;
     lbl_3_bss_A17CC = 0;
-    lbl_3_bss_A176C = fn_1_45D0(lbl_801A6410, 0x3b8, "emblem.c", VERSION_SELECT(0xa6, 0xa6, 0xa8));
+    lbl_3_bss_A176C = fn_1_45D0(__OSCurrHeap, 0x3b8, "emblem.c", VERSION_SELECT(0xa6, 0xa6, 0xa8));
     n = fn_3_13D98("./emblem/sample.bin", lbl_3_bss_A176C);
     lbl_3_bss_A17CC = n + fn_3_13EA4("./emblem/chara.bin", lbl_3_bss_A176C + n);
     for (i = lbl_3_bss_A17CC; i < 0xee; i++) {
@@ -253,14 +253,14 @@ void fn_3_1338C(void) {
     fn_3_1563C();
     fn_3_19C50();
     fn_3_142C4();
-    fn_1_46B4(lbl_801A6410, EDITOR.canvas, "emblem.c", VERSION_SELECT(0xd1, 0xd1, 0xd3));
+    fn_1_46B4(__OSCurrHeap, EDITOR.canvas, "emblem.c", VERSION_SELECT(0xd1, 0xd1, 0xd3));
     for (i = 0; i < lbl_3_bss_A17CC; i++) {
         v = lbl_3_bss_A176C[i];
         if (v != 0) {
-            fn_1_46B4(lbl_801A6410, v, "emblem.c", VERSION_SELECT(0xd6, 0xd6, 0xd8));
+            fn_1_46B4(__OSCurrHeap, v, "emblem.c", VERSION_SELECT(0xd6, 0xd6, 0xd8));
         }
     }
-    fn_1_46B4(lbl_801A6410, lbl_3_bss_A176C, "emblem.c", VERSION_SELECT(0xd8, 0xd8, 0xda));
+    fn_1_46B4(__OSCurrHeap, lbl_3_bss_A176C, "emblem.c", VERSION_SELECT(0xd8, 0xd8, 0xda));
     fn_1_48140(0x86);
 }
 
@@ -507,7 +507,7 @@ u32 fn_3_13D98(const char *path, u8 **out) {
         }
         if (size != 0) {
             for (i = 0; i < count; i++) {
-                lbl_3_bss_A176C[i] = fn_1_45D0(lbl_801A6410, 0x2000, "emblem.c", VERSION_SELECT(0x236, 0x23b, 0x238));
+                lbl_3_bss_A176C[i] = fn_1_45D0(__OSCurrHeap, 0x2000, "emblem.c", VERSION_SELECT(0x236, 0x23b, 0x238));
                 fn_80008BEC(lbl_3_bss_A176C[i], 0, 0x2000);
                 fn_1_458A0(header, buffer, 0x2000, ((i << 13) + 0x1f) & ~0x1f);
                 fn_80008BA8(lbl_3_bss_A176C[i], buffer, 0x2000);
@@ -539,7 +539,7 @@ u32 fn_3_13EA4(const char *path, u8 **out) {
                     (i == limit - 2 && fn_1_F7BE4(0x21) != 0) ||
                     (i == limit - 1 && fn_1_F7BE4(0x21) != 0) ||
                     (fn_1_F7BE4(i) != 0)) {
-                    out[count] = fn_1_45D0(lbl_801A6410, 0x2000, "emblem.c", VERSION_SELECT(0x27b, 0x280, 0x26a));
+                    out[count] = fn_1_45D0(__OSCurrHeap, 0x2000, "emblem.c", VERSION_SELECT(0x27b, 0x280, 0x26a));
                     fn_80008BEC(out[count], 0, 0x2000);
                     fn_1_458A0(header, buffer, 0x2000, ((i << 13) + 0x1f) & ~0x1f);
                     fn_80008BA8(out[count], buffer, 0x2000);
@@ -578,10 +578,10 @@ EmblemEditor *fn_3_14074(void) {
 void fn_3_14080(void) {
     u8 i = 0;
 
-    lbl_3_bss_A1770 = fn_1_45D0(lbl_801A6410, 0x200, "emblem.c", VERSION_SELECT(0x2d1, 0x2d6, 0x2c0));
-    lbl_3_bss_A1774 = fn_1_45D0(lbl_801A6410, 0x200, "emblem.c", VERSION_SELECT(0x2d2, 0x2d7, 0x2c1));
+    lbl_3_bss_A1770 = fn_1_45D0(__OSCurrHeap, 0x200, "emblem.c", VERSION_SELECT(0x2d1, 0x2d6, 0x2c0));
+    lbl_3_bss_A1774 = fn_1_45D0(__OSCurrHeap, 0x200, "emblem.c", VERSION_SELECT(0x2d2, 0x2d7, 0x2c1));
     for (; i < 128; i++) {
-        lbl_3_bss_A1770[i] = fn_1_45D0(lbl_801A6410, 0x2000, "emblem.c", VERSION_SELECT(0x2d6, 0x2db, 0x2c5));
+        lbl_3_bss_A1770[i] = fn_1_45D0(__OSCurrHeap, 0x2000, "emblem.c", VERSION_SELECT(0x2d6, 0x2db, 0x2c5));
         lbl_3_bss_A1774[i] = 0;
         fn_80008BEC(lbl_3_bss_A1770[i], 0, 0x2000);
         fn_80008BEC(&lbl_3_bss_A17D4[i], 0, sizeof(lbl_3_bss_A17D4[i]));
@@ -627,23 +627,23 @@ void fn_3_142C4(void) {
 
     for (i = 0; i < 0x80; i++) {
         if (lbl_3_bss_A1770[i] != 0) {
-            fn_1_46B4(lbl_801A6410, lbl_3_bss_A1770[i], "emblem.c", VERSION_SELECT(0x321, 0x326, 0x310));
+            fn_1_46B4(__OSCurrHeap, lbl_3_bss_A1770[i], "emblem.c", VERSION_SELECT(0x321, 0x326, 0x310));
             lbl_3_bss_A1770[i] = 0;
         }
 
         if (lbl_3_bss_A1774[i] != 0) {
-            fn_1_46B4(lbl_801A6410, lbl_3_bss_A1774[i], "emblem.c", VERSION_SELECT(0x326, 0x32b, 0x315));
+            fn_1_46B4(__OSCurrHeap, lbl_3_bss_A1774[i], "emblem.c", VERSION_SELECT(0x326, 0x32b, 0x315));
             lbl_3_bss_A1774[i] = 0;
         }
     }
 
     if (lbl_3_bss_A1774 != 0) {
-        fn_1_46B4(lbl_801A6410, lbl_3_bss_A1774, "emblem.c", VERSION_SELECT(0x32e, 0x333, 0x31d));
+        fn_1_46B4(__OSCurrHeap, lbl_3_bss_A1774, "emblem.c", VERSION_SELECT(0x32e, 0x333, 0x31d));
         lbl_3_bss_A1774 = 0;
     }
 
     if (lbl_3_bss_A1770 != 0) {
-        fn_1_46B4(lbl_801A6410, lbl_3_bss_A1770, "emblem.c", VERSION_SELECT(0x334, 0x339, 0x323));
+        fn_1_46B4(__OSCurrHeap, lbl_3_bss_A1770, "emblem.c", VERSION_SELECT(0x334, 0x339, 0x323));
         lbl_3_bss_A1770 = 0;
     }
 }

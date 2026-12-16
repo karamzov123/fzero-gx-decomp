@@ -1,10 +1,10 @@
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bitmap.h"
 
-extern s32 lbl_801A6410;
 extern u32 lbl_801A66B4;
 extern u8 lbl_1_bss_3E000[32];
 u32 lbl_1_bss_3E020;
@@ -102,7 +102,7 @@ s32 fn_1_47AD4(BitmapResource *arg0_bmp,s32 arg1,s32 arg2,s32 arg3) {
 #else
  if(fn_1_45730((void *)name,&info)==0) return 0;
 #endif
- if(arg1==0) *(&lbl_1_data_6CA0.unk_0+arg1*3)=lbl_801A6410;
+ if(arg1==0) *(&lbl_1_data_6CA0.unk_0+arg1*3)=__OSCurrHeap;
  handle=*(&lbl_1_data_6CA0.unk_0+arg1*3);
  len=strlen(name);
  if(len>=3 && strncmp(&name[len-3],lbl_1_data_1A364,3)==0) {
@@ -317,9 +317,9 @@ void fn_1_48214(s32 index, s32 enabled) {
     while (i < end) {
         if (record->loaded != 0) {
             if (record->heap == 0) {
-                fn_1_46B4(lbl_801A6410, (u32)record->images->textures,
+                fn_1_46B4(__OSCurrHeap, (u32)record->images->textures,
                           (char *)lbl_1_data_1A368, BITMAP_LINE(0x21e));
-                fn_1_46B4(lbl_801A6410, (u32)record->images,
+                fn_1_46B4(__OSCurrHeap, (u32)record->images,
                           (char *)lbl_1_data_1A368, BITMAP_LINE(0x21f));
                 record->loaded = 0;
             } else {
@@ -377,7 +377,7 @@ void fn_1_48418(int index) {
         OSPanic(lbl_1_data_1A368, BITMAP_LINE(0x248), lbl_1_data_1A390);
     }
     if (obj->unk_0 == -1) {
-        obj->unk_4 = fn_1_45D0(lbl_801A6410, obj->unk_8, lbl_1_data_1A368, BITMAP_LINE(0x250));
+        obj->unk_4 = fn_1_45D0(__OSCurrHeap, obj->unk_8, lbl_1_data_1A368, BITMAP_LINE(0x250));
         obj->unk_0 = fn_80008F88(obj->unk_4, obj->unk_4 + obj->unk_8);
     }
 }
@@ -405,7 +405,7 @@ void fn_1_484CC(s32 index) {
     }
 
     OSDestroyHeap(bitmap_entry[0]);
-    fn_1_46B4(lbl_801A6410, bitmap_entry[1],
+    fn_1_46B4(__OSCurrHeap, bitmap_entry[1],
               (char *)lbl_1_data_1A368, BITMAP_LINE(0x265));
     bitmap_entry[0] = (u32)-1;
 }

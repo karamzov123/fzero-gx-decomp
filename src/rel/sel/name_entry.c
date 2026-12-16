@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 #include "version.h"
 #include "game/flag_bit.h"
 #include "game/pad.h"
@@ -51,7 +52,6 @@ typedef struct {
 extern s16 lbl_1_bss_960;
 extern s32 lbl_801A66B4;
 extern u32 lbl_801A66A0;
-extern u32 lbl_801A6410;
 extern const FontDrawPacket lbl_1_rodata_26F8;
 extern GamePad lbl_1_bss_9F8[4];
 /* The analog inputs of one port; only the stick is read here. */
@@ -349,7 +349,7 @@ u32 n2;
 s32 e;
 p = arg0;
 if (lbl_10_bss_55CDC != 0) {
-fn_1_46B4(lbl_801A6410, (u32)p, "name_entry.c", VERSION_SELECT(251, 351, 251));
+fn_1_46B4(__OSCurrHeap, (u32)p, "name_entry.c", VERSION_SELECT(251, 351, 251));
 fn_1_4060();
 return;
 }
@@ -455,7 +455,7 @@ fn_1_4955C(1.6666666f, 1.6666666f);
 break;
 case 4:
 if (p->unk_1 == 0) {
-fn_1_46B4(lbl_801A6410, (u32)p, "name_entry.c", VERSION_SELECT(361, 461, 361));
+fn_1_46B4(__OSCurrHeap, (u32)p, "name_entry.c", VERSION_SELECT(361, 461, 361));
 fn_1_4060();
 return;
 }
@@ -527,7 +527,7 @@ void fn_10_23990(NameEntryLine *line) {
     fn_800793D4(lbl_801A63D0, 0, 1024);
     text = lbl_801A63D0;
     if (lbl_10_bss_55CDC != 0) {
-        fn_1_46B4(lbl_801A6410, (u32)line, "name_entry.c", VERSION_SELECT(465, 566, 465));
+        fn_1_46B4(__OSCurrHeap, (u32)line, "name_entry.c", VERSION_SELECT(465, 566, 465));
         fn_1_4060();
         return;
     }
@@ -656,7 +656,7 @@ void fn_10_23990(NameEntryLine *line) {
 /* fzgx:begin fn_10_2406C */
 /* Creates the letter object that flies from the strip to its place in the name. */
 static inline void name_entry_fly_letter(u8 index, const char *letter, MenuColor color) {
-    struct fn_10_2325C_obj *e = fn_1_45D0(lbl_801A6410, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
+    struct fn_10_2325C_obj *e = fn_1_45D0(__OSCurrHeap, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
 
     e->unk_8 = index * 56 + 0x7E;
     e->unk_A = 0x17A;
@@ -1187,7 +1187,7 @@ u32 unk_3c;
 static inline void name_entry_add_letter(u8 index, const u8 *ch, MenuColor color) {
     struct fn_10_2325C_obj *e;
 
-    e = fn_1_45D0(lbl_801A6410, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
+    e = fn_1_45D0(__OSCurrHeap, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
     e->unk_8 = index * 0x38 + 0x7E;
     e->unk_A = 0x17A;
     e->unk_0 = 2;
@@ -1230,7 +1230,7 @@ Node *n;
 u32 i;
 
 u16 *clear;
-lbl_10_bss_55CD8 = (Obj_10_bss_55CD8_Target *)fn_1_45D0(lbl_801A6410, 0x40, "name_entry.c", VERSION_SELECT(1263, 1363, 1261));
+lbl_10_bss_55CD8 = (Obj_10_bss_55CD8_Target *)fn_1_45D0(__OSCurrHeap, 0x40, "name_entry.c", VERSION_SELECT(1263, 1363, 1261));
 fn_800793D4(lbl_10_bss_55CD8, 0, 0x40);
 lbl_10_bss_55CD8->unk_4 = arg0;
 lbl_10_bss_55CD8->unk_8 = arg1;
@@ -1258,7 +1258,7 @@ lbl_10_bss_55CD8->unk_3B = 4;
 #endif
 i = 0;
 while (i < lbl_10_bss_55CD8->unk_3B) {
-n = (Node *)fn_1_45D0(lbl_801A6410, 0xc, "name_entry.c", VERSION_SELECT(421, 522, 421));
+n = (Node *)fn_1_45D0(__OSCurrHeap, 0xc, "name_entry.c", VERSION_SELECT(421, 522, 421));
 fn_800793D4(n, 0, 0xc);
 n->unk_0 = i;
 switch ((u8)i) {
@@ -1358,7 +1358,7 @@ void fn_10_25BC8(void) {
 
     fn_1_435C(lbl_10_bss_55CD8->unk_8);
     fn_1_426C(lbl_10_bss_55CD8->unk_1C);
-    fn_1_46B4(lbl_801A6410, (u32)lbl_10_bss_55CD8, "name_entry.c", VERSION_SELECT(1378, 1482, 1376));
+    fn_1_46B4(__OSCurrHeap, (u32)lbl_10_bss_55CD8, "name_entry.c", VERSION_SELECT(1378, 1482, 1376));
     lbl_10_bss_55CD8 = 0;
 }
 /* fzgx:end fn_10_25BC8 */

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 #include "version.h"
 #include "dolphin/gx.h"
 #include "dolphin/GXVert.h"
@@ -16,7 +17,6 @@ typedef struct MemcardWork {
     u8 pad_15[0x33];
 } MemcardWork;
 
-extern u32 lbl_801A6410;
 extern u8 **lbl_3_bss_A1784; /* the editor's canvas, or the saved emblems */
 extern s32 lbl_3_bss_A1798;
 extern s32 lbl_3_bss_A179C;
@@ -204,7 +204,7 @@ void fn_3_C28C(void) {
 
     fn_80008BA8(lbl_3_bss_7EDA0[lbl_3_data_1A10], work->buffer, work->size);
     if (work->buffer != 0) {
-        fn_1_46B4(lbl_801A6410, work->buffer, "emb_memcard.c", VERSION_SELECT(316, 316, 317));
+        fn_1_46B4(__OSCurrHeap, work->buffer, "emb_memcard.c", VERSION_SELECT(316, 316, 317));
         work->buffer = 0;
         work->size = 0;
     }
@@ -218,7 +218,7 @@ void fn_3_C328(void) {
         work = &lbl_3_bss_7ED58;
         fn_1_C1394(work);
         if (work->buffer != 0) {
-            fn_1_46B4(lbl_801A6410, work->buffer, "emb_memcard.c", VERSION_SELECT(340, 340, 341));
+            fn_1_46B4(__OSCurrHeap, work->buffer, "emb_memcard.c", VERSION_SELECT(340, 340, 341));
             work->buffer = 0;
             work->size = 0;
         }

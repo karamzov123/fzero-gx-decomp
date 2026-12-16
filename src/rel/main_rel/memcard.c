@@ -21,6 +21,7 @@
 #define lbl_1_data_3D11C hdr_data_3D11C
 #define lbl_1_data_3D124 hdr_data_3D124
 #include "rel/main_rel/course_background.h"
+#include "dolphin/os/OSAlloc.h"
 #include "rel/main_rel/machine_display.h"
 #include "types.h"
 #include "version.h"
@@ -1129,11 +1130,6 @@ typedef struct Fn1AC4C4Target {
 
 
 /* fn_1_AC188 */
-struct fn_1_AC53C_lbl_801A6410 {
-    u32 unk_0;
-};
-
-/* fn_1_AC188 */
 struct fn_1_AC53C_lbl_1_bss_716C0 {
     u8 unk_0;
 };
@@ -1153,11 +1149,6 @@ typedef struct fn_1_AC6CC_MemCardState {
     u8 flags;
 } fn_1_AC6CC_MemCardState;
 
-
-/* fn_1_AC188 */
-struct fn_1_AC79C_lbl_801A6410 {
-    u32 unk_0;
-};
 
 /* fn_1_AC188 */
 struct fn_1_AC79C_lbl_1_bss_716C0 {
@@ -1237,11 +1228,6 @@ typedef struct fn_1_ACA1C_MemCardState {
     u8 slot;
 } fn_1_ACA1C_MemCardState;
 
-
-/* fn_1_ACA00 */
-struct fn_1_ACA78_lbl_801A6410 {
-    u32 unk_0;
-};
 
 /* fn_1_ACA00 */
 struct fn_1_ACA78_lbl_1_bss_716C0 {
@@ -2443,7 +2429,6 @@ extern void CARDSetAttributesAsync(u8 value, void *data, int size, int mode);
 extern void *lbl_1_data_2AA24[];
 extern u32 lbl_1_rodata_26F8;
 extern f32 lbl_8006D188(s16);
-extern void *lbl_801A6410;
 extern u32 lbl_801A66A0;
 extern s32 lbl_801A66B4;
 extern u32 lbl_801A66C8;
@@ -3985,7 +3970,7 @@ void fn_1_AA6D8(u8 kind, u8 slot, DriverParam *param) {
         goto use_extra; /* fzgx-allow: S1 case 3 shares case 2's tail; retail jumps into it rather than duplicating the block */
     }
 
-    entry->unk_24 = ((void *)fn_1_4630(lbl_801A6410, 0xF0, (void *)((char *)((u8 *)"memcard.c")), MC_LINE(0x33C)));
+    entry->unk_24 = ((void *)fn_1_4630(__OSCurrHeap, 0xF0, (void *)((char *)((u8 *)"memcard.c")), MC_LINE(0x33C)));
     if (param->unk_0 == 0) {
         param->unk_4 = 4;
     }
@@ -4057,7 +4042,7 @@ void fn_1_AA6D8(u8 kind, u8 slot, DriverParam *param) {
             if (kind == 0) {
                 strcpy((void *)lbl_1_bss_772C8, (void *)entry->unk_24->unk_98);
             }
-            entry->unk_24->unk_94 = fn_1_45D0((u32)lbl_801A6410, entry->unk_24->unk_C, (void *)((char *)((u8 *)"memcard.c")), MC_LINE(0x3A8));
+            entry->unk_24->unk_94 = fn_1_45D0(__OSCurrHeap, entry->unk_24->unk_C, (void *)((char *)((u8 *)"memcard.c")), MC_LINE(0x3A8));
             fn_80008BEC((void *)entry->unk_24->unk_94, 0, entry->unk_24->unk_C);
         }
     }
@@ -4570,7 +4555,7 @@ void fn_1_AB45C(int index) {
 
 /* VIEWS */
 void fn_1_AB478(Fn1AB478Obj *obj) {
-    obj->unk_C = ((int)fn_1_45D0((u32)lbl_801A6410, 0xA000,
+    obj->unk_C = ((int)fn_1_45D0(__OSCurrHeap, 0xA000,
                            (void *)"memcard.c", MC_LINE(0x657)));
     obj->unk_24->unk_2 = 0x12c;
     obj->unk_7 = 0;
@@ -5044,7 +5029,7 @@ void fn_1_AC53C(void *arg0) {
         do {
 
         } while (CARDUnmount((s32)((void *)(((*(u8 *)(arg0)))))) == -1);
-        fn_1_46B4((*(struct fn_1_AC53C_lbl_801A6410 *)&lbl_801A6410).unk_0, *(u32 *)((u8 *)(arg0) + 12), (const char *)("memcard.c"), MC_LINE(0x3C8));
+        fn_1_46B4(__OSCurrHeap, *(u32 *)((u8 *)(arg0) + 12), (const char *)("memcard.c"), MC_LINE(0x3C8));
         (*((u8 *)(arg0) + 7)) = 0;
         (*(u32 *)((u8 *)(arg0) + 12)) = 0U;
         temp_r3 = (*(void **)((u8 *)(arg0) + 36));
@@ -5058,7 +5043,7 @@ void fn_1_AC53C(void *arg0) {
     }
     temp_r5 = (*(void **)((u8 *)(arg0) + 36));
     if (!((*(s32 *)((u8 *)(temp_r5) + 8)) & 0x20)) {
-        fn_1_46B4((*(struct fn_1_AC53C_lbl_801A6410 *)&lbl_801A6410).unk_0, *(u32 *)((u8 *)(temp_r5) + 148), (const char *)("memcard.c"), MC_LINE(0x3D4));
+        fn_1_46B4(__OSCurrHeap, *(u32 *)((u8 *)(temp_r5) + 148), (const char *)("memcard.c"), MC_LINE(0x3D4));
     }
     if ((*((u8 *)(arg0) + 2)) == 4) {
         if ((*(struct fn_1_AC53C_lbl_1_bss_716C0 *)&lbl_1_bss_716C0).unk_0 != 0) {
@@ -5070,7 +5055,7 @@ void fn_1_AC53C(void *arg0) {
         }
         temp_r4 = *(u32 *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 220);
         if (temp_r4 != 0) {
-            fn_1_46B4((*(struct fn_1_AC53C_lbl_801A6410 *)&lbl_801A6410).unk_0, temp_r4, (const char *)("memcard.c"), MC_LINE(0x3DE));
+            fn_1_46B4(__OSCurrHeap, temp_r4, (const char *)("memcard.c"), MC_LINE(0x3DE));
             (*(u32 *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 220)) = 0U;
         }
     }
@@ -5148,7 +5133,7 @@ void fn_1_AC79C(void *arg0) {
         do {
 
         } while (CARDUnmount((s32)((void *)(((*(u8 *)(arg0)))))) == -1);
-        fn_1_46B4((*(struct fn_1_AC79C_lbl_801A6410 *)&lbl_801A6410).unk_0, *(u32 *)((u8 *)(arg0) + 12), (const char *)("memcard.c"), MC_LINE(0x3C8));
+        fn_1_46B4(__OSCurrHeap, *(u32 *)((u8 *)(arg0) + 12), (const char *)("memcard.c"), MC_LINE(0x3C8));
         (*((u8 *)(arg0) + 7)) = 0;
         (*(u32 *)((u8 *)(arg0) + 12)) = 0U;
         temp_r3 = (*(void **)((u8 *)(arg0) + 36));
@@ -5162,7 +5147,7 @@ void fn_1_AC79C(void *arg0) {
     }
     temp_r5 = (*(void **)((u8 *)(arg0) + 36));
     if (!((*(s32 *)((u8 *)(temp_r5) + 8)) & 0x20)) {
-        fn_1_46B4((*(struct fn_1_AC79C_lbl_801A6410 *)&lbl_801A6410).unk_0, *(u32 *)((u8 *)(temp_r5) + 148), (const char *)("memcard.c"), MC_LINE(0x3D4));
+        fn_1_46B4(__OSCurrHeap, *(u32 *)((u8 *)(temp_r5) + 148), (const char *)("memcard.c"), MC_LINE(0x3D4));
     }
     if ((*((u8 *)(arg0) + 2)) == 4) {
         if ((*(struct fn_1_AC79C_lbl_1_bss_716C0 *)&lbl_1_bss_716C0).unk_0 != 0) {
@@ -5174,7 +5159,7 @@ void fn_1_AC79C(void *arg0) {
         }
         temp_r4 = *(u32 *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 220);
         if (temp_r4 != 0) {
-            fn_1_46B4((*(struct fn_1_AC79C_lbl_801A6410 *)&lbl_801A6410).unk_0, temp_r4, (const char *)("memcard.c"), MC_LINE(0x3DE));
+            fn_1_46B4(__OSCurrHeap, temp_r4, (const char *)("memcard.c"), MC_LINE(0x3DE));
             (*(u32 *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 220)) = 0U;
         }
     }
@@ -5256,7 +5241,7 @@ void fn_1_ACA78(void *arg0) {
         do {
 
         } while (CARDUnmount((*(u8 *)(arg0))) == -1);
-        fn_1_46B4((*(struct fn_1_ACA78_lbl_801A6410 *)&lbl_801A6410).unk_0, *(u32 *)((u8 *)(arg0) + 12), (const char *)("memcard.c"), MC_LINE(0x3C8));
+        fn_1_46B4(__OSCurrHeap, *(u32 *)((u8 *)(arg0) + 12), (const char *)("memcard.c"), MC_LINE(0x3C8));
         (*((u8 *)(arg0) + 7)) = 0;
         (*(u32 *)((u8 *)(arg0) + 12)) = 0U;
         temp_r3 = (*(void **)((u8 *)(arg0) + 36));
@@ -5270,7 +5255,7 @@ void fn_1_ACA78(void *arg0) {
     }
     temp_r5 = (*(void **)((u8 *)(arg0) + 36));
     if (!((*(s32 *)((u8 *)(temp_r5) + 8)) & 0x20)) {
-        fn_1_46B4((*(struct fn_1_ACA78_lbl_801A6410 *)&lbl_801A6410).unk_0, *(u32 *)((u8 *)(temp_r5) + 148), (const char *)("memcard.c"), MC_LINE(0x3D4));
+        fn_1_46B4(__OSCurrHeap, *(u32 *)((u8 *)(temp_r5) + 148), (const char *)("memcard.c"), MC_LINE(0x3D4));
     }
     if ((*((u8 *)(arg0) + 2)) == 4) {
         if ((*(struct fn_1_ACA78_lbl_1_bss_716C0 *)&lbl_1_bss_716C0).unk_0 != 0) {
@@ -5282,7 +5267,7 @@ void fn_1_ACA78(void *arg0) {
         }
         temp_r4 = *(u32 *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 220);
         if (temp_r4 != 0) {
-            fn_1_46B4((*(struct fn_1_ACA78_lbl_801A6410 *)&lbl_801A6410).unk_0, temp_r4, (const char *)("memcard.c"), MC_LINE(0x3DE));
+            fn_1_46B4(__OSCurrHeap, temp_r4, (const char *)("memcard.c"), MC_LINE(0x3DE));
             (*(u32 *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 220)) = 0U;
         }
     }
@@ -5372,7 +5357,7 @@ void fn_1_ACD04(Fn1Acd04Obj *obj) {
             result = CARDUnmount(obj->unk_0);
         } while (result == -1);
 
-        fn_1_46B4(lbl_801A6410, obj->unk_c, "memcard.c", MC_LINE(0x3c8));
+        fn_1_46B4(__OSCurrHeap, obj->unk_c, "memcard.c", MC_LINE(0x3c8));
         obj->unk_7 = 0;
         obj->unk_c = 0;
 
@@ -5390,7 +5375,7 @@ void fn_1_ACD04(Fn1Acd04Obj *obj) {
     }
 
     if ((obj->unk_24->unk_8 & 0x20) == 0) {
-        fn_1_46B4(lbl_801A6410, obj->unk_24->unk_94,
+        fn_1_46B4(__OSCurrHeap, obj->unk_24->unk_94,
                   "memcard.c", MC_LINE(0x3d4));
     }
 
@@ -5407,7 +5392,7 @@ void fn_1_ACD04(Fn1Acd04Obj *obj) {
         }
 
         if (obj->unk_24->unk_dc != 0) {
-            fn_1_46B4(lbl_801A6410, obj->unk_24->unk_dc,
+            fn_1_46B4(__OSCurrHeap, obj->unk_24->unk_dc,
                       "memcard.c", MC_LINE(0x3de));
             obj->unk_24->unk_dc = 0;
         }
@@ -5457,7 +5442,7 @@ void fn_1_ACF30(MemcardObject_ACD04* obj) {
     if (obj->card != 0) {
         do {
             if (CARDUnmount(obj->id) != -1) {
-                fn_1_46B4(lbl_801A6410, obj->card, "memcard.c", MC_LINE(0x3C8));
+                fn_1_46B4(__OSCurrHeap, obj->card, "memcard.c", MC_LINE(0x3C8));
                 obj->ready = 0;
                 obj->card = 0;
                 {
@@ -5475,7 +5460,7 @@ void fn_1_ACF30(MemcardObject_ACD04* obj) {
         obj->value_40 = obj->sub->value_14;
     }
     if ((obj->sub->flags_8 & 0x20) == 0) {
-        fn_1_46B4(lbl_801A6410, obj->sub->value_94, "memcard.c", MC_LINE(0x3D4));
+        fn_1_46B4(__OSCurrHeap, obj->sub->value_94, "memcard.c", MC_LINE(0x3D4));
     }
     if (obj->type == 4) {
         if (lbl_1_bss_716C0 != 0) {
@@ -5488,7 +5473,7 @@ void fn_1_ACF30(MemcardObject_ACD04* obj) {
             lbl_1_bss_716C0 = 0;
         }
         if (obj->sub->value_DC != 0) {
-            fn_1_46B4(lbl_801A6410, obj->sub->value_DC, "memcard.c", MC_LINE(0x3DE));
+            fn_1_46B4(__OSCurrHeap, obj->sub->value_DC, "memcard.c", MC_LINE(0x3DE));
             obj->sub->value_DC = 0;
         }
     }
@@ -5607,7 +5592,7 @@ void fn_1_AD264(CardTask *a)
             if (VERSION_SELECT(1, 1, a->unk_05 == 3) && a->unk_0C != 0) {
                 while (CARDUnmount(a->unk_00) == -1) {
                 }
-                fn_1_46B4(lbl_801A6410, (u32)a->unk_0C, ("memcard.c"), MC_LINE(2681));
+                fn_1_46B4(__OSCurrHeap, (u32)a->unk_0C, ("memcard.c"), MC_LINE(2681));
                 a->unk_07 = 0;
                 a->unk_0C = 0;
                 {
@@ -5898,11 +5883,11 @@ void fn_1_AD264(CardTask *a)
                 u8 *pBC;
                 pBC = a->unk_24->unk_BC;
                 p98 = a->unk_24->unk_98;
-                tmp = fn_1_45D0(lbl_801A6410, 0x20, (void *)((u32)("memcard.c")), MC_LINE(499));
+                tmp = fn_1_45D0(__OSCurrHeap, 0x20, (void *)((u32)("memcard.c")), MC_LINE(499));
                 strncpy((void *)tmp, (void *)((const char *)p98), 0x20);
                 strncpy((void *)((char *)p98), (void *)((const char *)pBC), 0x20);
                 strncpy((void *)((char *)pBC), (void *)tmp, 0x20);
-                fn_1_46B4(lbl_801A6410, (u32)tmp, ("memcard.c"), MC_LINE(503));
+                fn_1_46B4(__OSCurrHeap, (u32)tmp, ("memcard.c"), MC_LINE(503));
             }
             a->unk_03 = 10;
             break;
@@ -6283,11 +6268,11 @@ void fn_1_AD264(CardTask *a)
                 a->unk_03 = 17;
                 pBC = a->unk_24->unk_BC;
                 p98 = a->unk_24->unk_98;
-                tmp = fn_1_45D0(lbl_801A6410, 0x20, (void *)((u32)("memcard.c")), MC_LINE(499));
+                tmp = fn_1_45D0(__OSCurrHeap, 0x20, (void *)((u32)("memcard.c")), MC_LINE(499));
                 strncpy((void *)tmp, (void *)((const char *)p98), 0x20);
                 strncpy((void *)((char *)p98), (void *)((const char *)pBC), 0x20);
                 strncpy((void *)((char *)pBC), (void *)tmp, 0x20);
-                fn_1_46B4(lbl_801A6410, (u32)tmp, ("memcard.c"), MC_LINE(503));
+                fn_1_46B4(__OSCurrHeap, (u32)tmp, ("memcard.c"), MC_LINE(503));
             } else {
                 a->unk_03 = 17;
             }
@@ -6319,11 +6304,11 @@ void fn_1_AD264(CardTask *a)
                 u8 *pBC;
                 pBC = a->unk_24->unk_BC;
                 p98 = a->unk_24->unk_98;
-                tmp = fn_1_45D0(lbl_801A6410, 0x20, (void *)((u32)("memcard.c")), MC_LINE(499));
+                tmp = fn_1_45D0(__OSCurrHeap, 0x20, (void *)((u32)("memcard.c")), MC_LINE(499));
                 strncpy((void *)tmp, (void *)((const char *)p98), 0x20);
                 strncpy((void *)((char *)p98), (void *)((const char *)pBC), 0x20);
                 strncpy((void *)((char *)pBC), (void *)tmp, 0x20);
-                fn_1_46B4(lbl_801A6410, (u32)tmp, ("memcard.c"), MC_LINE(503));
+                fn_1_46B4(__OSCurrHeap, (u32)tmp, ("memcard.c"), MC_LINE(503));
                 a->unk_03 = 18;
                 a->unk_24->unk_08 &= ~0x200;
             } else {
@@ -6399,7 +6384,7 @@ void fn_1_AD264(CardTask *a)
                 break;
             }
             lbl_1_bss_718B4 = a->unk_24->unk_04;
-            fn_1_46B4(lbl_801A6410, (u32)(*(CardMgr * *)&a->unk_24), ("memcard.c"), MC_LINE(1004));
+            fn_1_46B4(__OSCurrHeap, (u32)(*(CardMgr * *)&a->unk_24), ("memcard.c"), MC_LINE(1004));
             a->unk_24 = 0;
             a->unk_02 = 0xFF;
             a->unk_03 = 0xFF;
@@ -6417,7 +6402,7 @@ void fn_1_AD264(CardTask *a)
             lbl_1_bss_718B8 = 1;
         } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
             lbl_1_bss_718B4 = a->unk_24->unk_04;
-            fn_1_46B4(lbl_801A6410, (u32)(*(CardMgr * *)&a->unk_24), ("memcard.c"), MC_LINE(1004));
+            fn_1_46B4(__OSCurrHeap, (u32)(*(CardMgr * *)&a->unk_24), ("memcard.c"), MC_LINE(1004));
             a->unk_24 = 0;
             a->unk_02 = 0xFF;
             a->unk_03 = 0xFF;
@@ -6506,7 +6491,7 @@ void fn_1_AECCC(MemcardObj *arg0) {
                             do {
                                 res = CARDUnmount(arg0->unk_0);
                             } while (res == -1);
-                            fn_1_46B4((u32)lbl_801A6410, (u32)((void *)arg0->unk_C), "memcard.c", MC_LINE(3613));
+                            fn_1_46B4(__OSCurrHeap, (u32)((void *)arg0->unk_C), "memcard.c", MC_LINE(3613));
                             arg0->unk_7 = 0;
                             arg0->unk_C = 0;
                             {
@@ -6816,7 +6801,7 @@ void fn_1_AECCC(MemcardObj *arg0) {
                     break;
                 case 0:
                     if (lbl_1_bss_7730C == 0) {
-                        u32 p = (u32)fn_1_45D0((u32)lbl_801A6410, card->unk_E4, "memcard.c", MC_LINE(4000));
+                        u32 p = (u32)fn_1_45D0(__OSCurrHeap, card->unk_E4, "memcard.c", MC_LINE(4000));
                         lbl_1_bss_7730C = p;
                         fn_80008BA8((void *)p, (void *)(arg0->unk_24->unk_94 + 0x2060), arg0->unk_24->unk_E4);
                     }
@@ -6890,7 +6875,7 @@ void fn_1_AECCC(MemcardObj *arg0) {
                     break;
                 }
                 if (arg0->unk_24->unk_4 != -1 && lbl_1_bss_7730C != 0) {
-                    fn_1_46B4((u32)lbl_801A6410, (u32)((void *)lbl_1_bss_7730C), "memcard.c", MC_LINE(4095));
+                    fn_1_46B4(__OSCurrHeap, (u32)((void *)lbl_1_bss_7730C), "memcard.c", MC_LINE(4095));
                     lbl_1_bss_7730C = 0;
                 }
                 break;
@@ -6997,7 +6982,7 @@ void fn_1_AECCC(MemcardObj *arg0) {
                             do {
                                 res = CARDUnmount(arg0->unk_0);
                             } while (res == -1);
-                            fn_1_46B4((u32)lbl_801A6410, (u32)((void *)arg0->unk_C), "memcard.c", MC_LINE(4221));
+                            fn_1_46B4(__OSCurrHeap, (u32)((void *)arg0->unk_C), "memcard.c", MC_LINE(4221));
                             arg0->unk_7 = 0;
                             arg0->unk_C = 0;
                             {
@@ -7302,7 +7287,7 @@ void fn_1_AECCC(MemcardObj *arg0) {
                     if (delayed == 0)
                         break;
                     lbl_1_bss_718B4 = arg0->unk_24->unk_4;
-                    fn_1_46B4((u32)lbl_801A6410, (u32)arg0->unk_24, "memcard.c", MC_LINE(1004));
+                    fn_1_46B4(__OSCurrHeap, (u32)arg0->unk_24, "memcard.c", MC_LINE(1004));
                     arg0->unk_24 = 0;
                     arg0->unk_2 = 0xFF;
                     arg0->unk_3 = 0xFF;
@@ -7320,7 +7305,7 @@ void fn_1_AECCC(MemcardObj *arg0) {
                     lbl_1_bss_718B8 = 1;
                 } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
                     lbl_1_bss_718B4 = arg0->unk_24->unk_4;
-                    fn_1_46B4((u32)lbl_801A6410, (u32)arg0->unk_24, "memcard.c", MC_LINE(1004));
+                    fn_1_46B4(__OSCurrHeap, (u32)arg0->unk_24, "memcard.c", MC_LINE(1004));
                     arg0->unk_24 = 0;
                     arg0->unk_2 = 0xFF;
                     arg0->unk_3 = 0xFF;
@@ -7399,7 +7384,7 @@ void fn_1_B03CC(B03CC_State *arg0) {
                         B03CC_Work *wA;
                         while (CARDUnmount(arg0->unk_0) == -1) {
                         }
-                        fn_1_46B4((u32)lbl_801A6410, (u32)((void *)arg0->unk_C), "memcard.c", MC_LINE(0x121e));
+                        fn_1_46B4(__OSCurrHeap, (u32)((void *)arg0->unk_C), "memcard.c", MC_LINE(0x121e));
                         arg0->unk_7 = 0;
                         arg0->unk_C = 0;
                         wA = arg0->unk_24;
@@ -7450,7 +7435,7 @@ void fn_1_B03CC(B03CC_State *arg0) {
                 B03CC_Work *wB;
                 while (CARDUnmount(arg0->unk_0) == -1) {
                 }
-                fn_1_46B4((u32)lbl_801A6410, (u32)((void *)arg0->unk_C), "memcard.c", MC_LINE(0x1251));
+                fn_1_46B4(__OSCurrHeap, (u32)((void *)arg0->unk_C), "memcard.c", MC_LINE(0x1251));
                 arg0->unk_7 = 0;
                 arg0->unk_C = 0;
                 wB = arg0->unk_24;
@@ -7947,7 +7932,7 @@ void fn_1_B03CC(B03CC_State *arg0) {
                     B03CC_Work *wC;
                     while (CARDUnmount(arg0->unk_0) == -1) {
                     }
-                    fn_1_46B4((u32)lbl_801A6410, (u32)((void *)arg0->unk_C), "memcard.c", MC_LINE(0x3c8));
+                    fn_1_46B4(__OSCurrHeap, (u32)((void *)arg0->unk_C), "memcard.c", MC_LINE(0x3c8));
                     arg0->unk_7 = 0;
                     arg0->unk_C = 0;
                     wC = arg0->unk_24;
@@ -7959,7 +7944,7 @@ void fn_1_B03CC(B03CC_State *arg0) {
                     arg0->unk_40 = arg0->unk_24->unk_14;
                 }
                 if ((arg0->unk_24->unk_8 & 0x20) == 0) {
-                    fn_1_46B4((u32)lbl_801A6410, (u32)arg0->unk_24->unk_94, "memcard.c", MC_LINE(0x3d4));
+                    fn_1_46B4(__OSCurrHeap, (u32)arg0->unk_24->unk_94, "memcard.c", MC_LINE(0x3d4));
                 }
                 if (arg0->unk_2 == 4) {
                     if (lbl_1_bss_716C0 != 0) {
@@ -7972,11 +7957,11 @@ void fn_1_B03CC(B03CC_State *arg0) {
                         lbl_1_bss_716C0 = 0;
                     }
                     if (arg0->unk_24->unk_DC != 0) {
-                        fn_1_46B4((u32)lbl_801A6410, (u32)((void *)arg0->unk_24->unk_DC), "memcard.c", MC_LINE(0x3de));
+                        fn_1_46B4(__OSCurrHeap, (u32)((void *)arg0->unk_24->unk_DC), "memcard.c", MC_LINE(0x3de));
                         arg0->unk_24->unk_DC = 0;
                     }
                 }
-                fn_1_46B4((u32)lbl_801A6410, (u32)arg0->unk_24, "memcard.c", MC_LINE(0x3ec));
+                fn_1_46B4(__OSCurrHeap, (u32)arg0->unk_24, "memcard.c", MC_LINE(0x3ec));
                 arg0->unk_24 = 0;
                 arg0->unk_2 = 0xff;
                 arg0->unk_3 = 0xff;
@@ -8020,7 +8005,7 @@ void fn_1_B03CC(B03CC_State *arg0) {
             }
             if (flag != 0) {
                 lbl_1_bss_718B4 = arg0->unk_24->unk_4;
-                fn_1_46B4((u32)lbl_801A6410, (u32)(arg0->unk_24), "memcard.c", MC_LINE(0x3ec));
+                fn_1_46B4(__OSCurrHeap, (u32)(arg0->unk_24), "memcard.c", MC_LINE(0x3ec));
                 arg0->unk_24 = 0;
                 arg0->unk_2 = 0xff;
                 arg0->unk_3 = 0xff;
@@ -8039,7 +8024,7 @@ void fn_1_B03CC(B03CC_State *arg0) {
             }
         } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
             lbl_1_bss_718B4 = arg0->unk_24->unk_4;
-            fn_1_46B4((u32)lbl_801A6410, (u32)(arg0->unk_24), "memcard.c", MC_LINE(0x3ec));
+            fn_1_46B4(__OSCurrHeap, (u32)(arg0->unk_24), "memcard.c", MC_LINE(0x3ec));
             arg0->unk_24 = 0;
             arg0->unk_2 = 0xff;
             arg0->unk_3 = 0xff;
@@ -8104,7 +8089,7 @@ void fn_1_B171C(void *arg0) {
  else if (((input->pressed.buttons >> 11) & 1) && !(flags & 2)) {
  if (p->unk_5 == 3 && p->unk_C != 0) {
  do {} while (CARDUnmount(p->unk_0) == -1);
- fn_1_46B4(lbl_801A6410, (u32)p->unk_C, "memcard.c", MC_LINE(0x152E));
+ fn_1_46B4(__OSCurrHeap, (u32)p->unk_C, "memcard.c", MC_LINE(0x152E));
  p->unk_7 = 0; p->unk_C = 0;
  { CardState *s = p->unk_24; s->unk_1C = 0; s->unk_18 = 0; }
  }
@@ -8296,12 +8281,12 @@ void fn_1_B171C(void *arg0) {
  else done = 1;
  if (done) {
  lbl_1_bss_718B4 = p->unk_24->unk_4;
- fn_1_46B4(lbl_801A6410, (u32)p->unk_24, "memcard.c", MC_LINE(0x3EC));
+ fn_1_46B4(__OSCurrHeap, (u32)p->unk_24, "memcard.c", MC_LINE(0x3EC));
  reset_context(p);
  }
  } else if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
  lbl_1_bss_718B4 = p->unk_24->unk_4;
- fn_1_46B4(lbl_801A6410, (u32)p->unk_24, "memcard.c", MC_LINE(0x3EC));
+ fn_1_46B4(__OSCurrHeap, (u32)p->unk_24, "memcard.c", MC_LINE(0x3EC));
  reset_context(p);
  }
  break;
@@ -8386,15 +8371,15 @@ void fn_1_B22AC(MemcardCtx *ctx, s32 kind) {
     ctx->unk_24->unk_0C = entry->unk_24;
     sprintf(ctx->unk_24->unk_98, "%s%s", info->name, entry->name);
     if (entry->unk_2C != 0) {
-        fn_1_46B4(lbl_801A6410, entry->unk_2C, "memcard.c", MC_LINE(0x16f4));
+        fn_1_46B4(__OSCurrHeap, entry->unk_2C, "memcard.c", MC_LINE(0x16f4));
         entry->unk_2C = 0;
     }
-    entry->unk_2C = fn_1_4630((void *)lbl_801A6410, ctx->unk_24->unk_B8, "memcard.c", MC_LINE(0x16f7));
+    entry->unk_2C = fn_1_4630(__OSCurrHeap, ctx->unk_24->unk_B8, "memcard.c", MC_LINE(0x16f7));
     if (ctx->unk_24->unk_DC != 0) {
-        fn_1_46B4(lbl_801A6410, ctx->unk_24->unk_DC, "memcard.c", MC_LINE(0x16f9));
+        fn_1_46B4(__OSCurrHeap, ctx->unk_24->unk_DC, "memcard.c", MC_LINE(0x16f9));
         ctx->unk_24->unk_DC = 0;
     }
-    ctx->unk_24->unk_DC = fn_1_4630((void *)lbl_801A6410, ctx->unk_24->unk_0C, "memcard.c", MC_LINE(0x16fc));
+    ctx->unk_24->unk_DC = fn_1_4630(__OSCurrHeap, ctx->unk_24->unk_0C, "memcard.c", MC_LINE(0x16fc));
 }
 
 /* the sprintf format above (base + 0x713C) */
@@ -8435,7 +8420,7 @@ void fn_1_B277C(UnkCtx_1_B277C *ctx) {
                     do {
                         r = CARDUnmount(ctx->unk_00);
                     } while (r == -1);
-                    fn_1_46B4(lbl_801A6410, ctx->unk_0C, "memcard.c", MC_LINE(0x1736));
+                    fn_1_46B4(__OSCurrHeap, ctx->unk_0C, "memcard.c", MC_LINE(0x1736));
                     ctx->unk_07 = 0;
                     ctx->unk_0C = 0;
                     {
@@ -8841,10 +8826,10 @@ void fn_1_B277C(UnkCtx_1_B277C *ctx) {
 rec = ctx->unk_24->unk_DC + ctx->unk_2D * 0x30 - 0x30;
 #if VERSION == VERSION_JPN
                     {
-                        fn_1_46B4(lbl_801A6410, *(u32 *)(rec + 0x2c), "memcard.c", MC_LINE(0x1933));
+                        fn_1_46B4(__OSCurrHeap, *(u32 *)(rec + 0x2c), "memcard.c", MC_LINE(0x1933));
                         *(u32 *)(rec + 0x2c) = 0;
                         if (ctx->unk_24->unk_94 != 0) {
-                            fn_1_46B4(lbl_801A6410, (u32)ctx->unk_24->unk_94, "memcard.c", MC_LINE(0x1936));
+                            fn_1_46B4(__OSCurrHeap, (u32)ctx->unk_24->unk_94, "memcard.c", MC_LINE(0x1936));
                             ctx->unk_24->unk_94 = 0;
                         }
                         fn_80008BEC(rec, 0, 0x30);
@@ -8854,10 +8839,10 @@ rec = ctx->unk_24->unk_DC + ctx->unk_2D * 0x30 - 0x30;
                     if (lbl_1_bss_960 != 1) {
                         rec[0] = 1;
                     } else {
-                        fn_1_46B4(lbl_801A6410, *(u32 *)(rec + 0x2c), "memcard.c", MC_LINE(0x1933));
+                        fn_1_46B4(__OSCurrHeap, *(u32 *)(rec + 0x2c), "memcard.c", MC_LINE(0x1933));
                         *(u32 *)(rec + 0x2c) = 0;
                         if (ctx->unk_24->unk_94 != 0) {
-                            fn_1_46B4(lbl_801A6410, (u32)ctx->unk_24->unk_94, "memcard.c", MC_LINE(0x1936));
+                            fn_1_46B4(__OSCurrHeap, (u32)ctx->unk_24->unk_94, "memcard.c", MC_LINE(0x1936));
                             ctx->unk_24->unk_94 = 0;
                         }
                         fn_80008BEC(rec, 0, 0x30);
@@ -8943,14 +8928,14 @@ rec = ctx->unk_24->unk_DC + ctx->unk_2D * 0x30 - 0x30;
                         hdr10.m7 = dc[0x2066];
                         hdr10.m8 = dc[0x2067];
                         if (dc != 0) {
-                            fn_1_46B4(lbl_801A6410, (u32)dc, "memcard.c", MC_LINE(0x19aa));
+                            fn_1_46B4(__OSCurrHeap, (u32)dc, "memcard.c", MC_LINE(0x19aa));
                             ctx->unk_24->unk_DC = 0;
                         }
                         if (*(u32 *)(rec + 0x2c) != 0) {
-                            fn_1_46B4(lbl_801A6410, *(u32 *)(rec + 0x2c), "memcard.c", MC_LINE(0x19ae));
+                            fn_1_46B4(__OSCurrHeap, *(u32 *)(rec + 0x2c), "memcard.c", MC_LINE(0x19ae));
                             *(u32 *)(rec + 0x2c) = 0;
                         }
-                        *(u32 *)(rec + 0x2c) = fn_1_4630((void *)lbl_801A6410, 0x0a, "memcard.c", MC_LINE(0x19b1));
+                        *(u32 *)(rec + 0x2c) = fn_1_4630(__OSCurrHeap, 0x0a, "memcard.c", MC_LINE(0x19b1));
                         fn_80008BA8((void *)(*(u32 *)(rec + 0x2c)), (void *)&hdr10, 0x0a);
                     } else if (((McFile *)rec)->type == 5) {
                         if (*(u32 *)(rec + 0x2c) != 0) {
@@ -8965,19 +8950,19 @@ rec = ctx->unk_24->unk_DC + ctx->unk_2D * 0x30 - 0x30;
                             buf8.m6 = out.m14;
                             buf8.m7 = out.m15;
                             if (ctx->unk_24->unk_DC != 0) {
-                                fn_1_46B4(lbl_801A6410, (u32)ctx->unk_24->unk_DC, "memcard.c", MC_LINE(0x19cb));
+                                fn_1_46B4(__OSCurrHeap, (u32)ctx->unk_24->unk_DC, "memcard.c", MC_LINE(0x19cb));
                                 ctx->unk_24->unk_DC = 0;
                             }
-                            fn_1_46B4(lbl_801A6410, *(u32 *)(rec + 0x2c), "memcard.c", MC_LINE(0x19ce));
+                            fn_1_46B4(__OSCurrHeap, *(u32 *)(rec + 0x2c), "memcard.c", MC_LINE(0x19ce));
                             *(u32 *)(rec + 0x2c) = 0;
                         }
-                        *(u32 *)(rec + 0x2c) = fn_1_4630((void *)lbl_801A6410, 8, "memcard.c", MC_LINE(0x19d1));
+                        *(u32 *)(rec + 0x2c) = fn_1_4630(__OSCurrHeap, 8, "memcard.c", MC_LINE(0x19d1));
                         fn_80008BA8((void *)(*(u32 *)(rec + 0x2c)), (void *)&buf8, 8);
                     }
                 } else {
                     fn_80008BA8((void *)(*(u32 *)(rec + 0x2c)), (void *)((u32)(dc + 0x2060)), ctx->unk_24->unk_B8);
                     if (ctx->unk_24->unk_DC != 0) {
-                        fn_1_46B4(lbl_801A6410, (u32)ctx->unk_24->unk_DC, "memcard.c", MC_LINE(0x19d9));
+                        fn_1_46B4(__OSCurrHeap, (u32)ctx->unk_24->unk_DC, "memcard.c", MC_LINE(0x19d9));
                         ctx->unk_24->unk_DC = 0;
                     }
                 }
@@ -9031,7 +9016,7 @@ rec = ctx->unk_24->unk_DC + ctx->unk_2D * 0x30 - 0x30;
                 if (flag != 0) {
                     u32 t4 = ctx->unk_24->unk_04;
                     lbl_1_bss_718B4 = t4;
-                    fn_1_46B4(lbl_801A6410, (u32)(*(UnkWork_1_B277C * *)&ctx->unk_24), "memcard.c", MC_LINE(0x3ec));
+                    fn_1_46B4(__OSCurrHeap, (u32)(*(UnkWork_1_B277C * *)&ctx->unk_24), "memcard.c", MC_LINE(0x3ec));
                     ctx->unk_24 = 0;
                     ctx->unk_02 = 0xff;
                     ctx->unk_03 = 0xff;
@@ -9050,7 +9035,7 @@ rec = ctx->unk_24->unk_DC + ctx->unk_2D * 0x30 - 0x30;
                 }
             } else if (((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) != 0) {
                 lbl_1_bss_718B4 = ctx->unk_24->unk_04;
-                fn_1_46B4(lbl_801A6410, (u32)(*(UnkWork_1_B277C * *)&ctx->unk_24), "memcard.c", MC_LINE(0x3ec));
+                fn_1_46B4(__OSCurrHeap, (u32)(*(UnkWork_1_B277C * *)&ctx->unk_24), "memcard.c", MC_LINE(0x3ec));
                 ctx->unk_24 = 0;
                 ctx->unk_02 = 0xff;
                 ctx->unk_03 = 0xff;
@@ -9114,7 +9099,7 @@ void fn_1_B3900(u8 *arg0) {
             if (((arg0)[5]) == 3 && *(u32 *)(arg0 + 0xC) != 0) {
                 while (CARDUnmount(((arg0)[0])) == -1) {
                 }
-                fn_1_46B4(lbl_801A6410, *(u32 *)(arg0 + 0xC), "memcard.c", MC_LINE(0x1A52));
+                fn_1_46B4(__OSCurrHeap, *(u32 *)(arg0 + 0xC), "memcard.c", MC_LINE(0x1A52));
                 arg0[7] = 0;
                 *(u32 *)(arg0 + 0xC) = 0;
                 state = *(u8 **)(arg0 + 0x24);
@@ -9358,7 +9343,7 @@ void fn_1_B3900(u8 *arg0) {
     case 0x1D:
         if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
             lbl_1_bss_718B4 = *(u32 *)(*(u8 **)(arg0 + 0x24) + 4);
-            fn_1_46B4(lbl_801A6410, *(u32 *)(arg0 + 0x24), "memcard.c", MC_LINE(0x3EC));
+            fn_1_46B4(__OSCurrHeap, *(u32 *)(arg0 + 0x24), "memcard.c", MC_LINE(0x3EC));
             *(u32 *)(arg0 + 0x24) = 0;
             arg0[2] = 0xFF;
             arg0[3] = 0xFF;
@@ -9419,7 +9404,7 @@ void fn_1_B40C0(void *arg0)
             } else if (((((B40InputBits *)&lbl_1_bss_9F8[0].pressed.buttons)->b.value >> 11) & 1) && !(done & 2)) {
                 if (s->unk_5 == 3 && s->unk_C != 0) {
                     while (CARDUnmount(s->unk_0) == -1) {}
-                    fn_1_46B4(lbl_801A6410, s->unk_C, "memcard.c", MC_LINE(0x1bd0));
+                    fn_1_46B4(__OSCurrHeap, s->unk_C, "memcard.c", MC_LINE(0x1bd0));
                     s->unk_7 = 0;
                     s->unk_C = 0;
                     { B40Work *w = s->unk_24; w->unk_1C = 0; w->unk_18 = 0; }
@@ -9638,7 +9623,7 @@ void fn_1_B40C0(void *arg0)
                 }
                 if (done) {
                     lbl_1_bss_718B4 = s->unk_24->unk_4;
-                    fn_1_46B4(lbl_801A6410, (u32)s->unk_24, "memcard.c", MC_LINE(0x3ec));
+                    fn_1_46B4(__OSCurrHeap, (u32)s->unk_24, "memcard.c", MC_LINE(0x3ec));
                     s->unk_24 = 0;
                     s->unk_2 = 255;
                     s->unk_3 = 255;
@@ -9657,7 +9642,7 @@ void fn_1_B40C0(void *arg0)
                 }
             } else if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
                 lbl_1_bss_718B4 = s->unk_24->unk_4;
-                fn_1_46B4(lbl_801A6410, (u32)s->unk_24, "memcard.c", MC_LINE(0x3ec));
+                fn_1_46B4(__OSCurrHeap, (u32)s->unk_24, "memcard.c", MC_LINE(0x3ec));
                 s->unk_24 = 0;
                 s->unk_2 = 255;
                 s->unk_3 = 255;
@@ -9721,7 +9706,7 @@ static inline void fn_1_B4AC0_closeChannel(fn_1_B4AC0_Channel *c) {
         do {
             r = CARDUnmount(c->unk_0);
         } while (r == -1);
-        fn_1_46B4(lbl_801A6410, c->unk_C, "memcard.c", MC_LINE(968));
+        fn_1_46B4(__OSCurrHeap, c->unk_C, "memcard.c", MC_LINE(968));
         c->unk_7 = 0;
         c->unk_C = 0;
         d = c->unk_24;
@@ -9733,7 +9718,7 @@ static inline void fn_1_B4AC0_closeChannel(fn_1_B4AC0_Channel *c) {
         c->unk_40 = c->unk_24->unk_14;
     }
     if ((c->unk_24->unk_8 & 0x20) == 0) {
-        fn_1_46B4(lbl_801A6410, c->unk_24->unk_94, "memcard.c", MC_LINE(980));
+        fn_1_46B4(__OSCurrHeap, c->unk_24->unk_94, "memcard.c", MC_LINE(980));
     }
     if (c->unk_2 == 4) {
         if (lbl_1_bss_716C0 != 0) {
@@ -9745,11 +9730,11 @@ static inline void fn_1_B4AC0_closeChannel(fn_1_B4AC0_Channel *c) {
             lbl_1_bss_716C0 = 0;
         }
         if (c->unk_24->unk_DC != 0) {
-            fn_1_46B4(lbl_801A6410, c->unk_24->unk_DC, "memcard.c", MC_LINE(990));
+            fn_1_46B4(__OSCurrHeap, c->unk_24->unk_DC, "memcard.c", MC_LINE(990));
             c->unk_24->unk_DC = 0;
         }
     }
-    fn_1_46B4(lbl_801A6410, c->unk_24, "memcard.c", MC_LINE(1004));
+    fn_1_46B4(__OSCurrHeap, c->unk_24, "memcard.c", MC_LINE(1004));
     c->unk_24 = 0;
     c->unk_2 = 255;
     c->unk_3 = 255;
@@ -9860,7 +9845,7 @@ void fn_1_B4AC0(void) {
                 do {
                     result = CARDUnmount(c->unk_0);
                 } while (result == -1);
-                fn_1_46B4(lbl_801A6410, c->unk_C, "memcard.c", MC_LINE(7643));
+                fn_1_46B4(__OSCurrHeap, c->unk_C, "memcard.c", MC_LINE(7643));
                 c->unk_C = 0;
             }
             c->unk_2A &= ~2;
@@ -9883,7 +9868,7 @@ void fn_1_B4AC0(void) {
                     lbl_1_bss_716C0 = 0;
                 }
                 if (c->unk_24->unk_DC != 0) {
-                    fn_1_46B4(lbl_801A6410, c->unk_24->unk_DC, "memcard.c", MC_LINE(7670));
+                    fn_1_46B4(__OSCurrHeap, c->unk_24->unk_DC, "memcard.c", MC_LINE(7670));
                     c->unk_24->unk_DC = 0;
                 }
                 fn_1_B9C38(slot);
@@ -11132,13 +11117,13 @@ int fn_1_B800C(s32 index) {
     fn_1_AAB98_Entry *card;
 
     card = &lbl_1_bss_716C8[index];
-    card->unk_C = (fn_1_45D0((u32)lbl_801A6410, 0xA000, (void *)"memcard.c", MC_LINE(0x256D)));
+    card->unk_C = (fn_1_45D0(__OSCurrHeap, 0xA000, (void *)"memcard.c", MC_LINE(0x256D)));
     do {
         status = CARDMount(index, card->unk_C, 0);
     } while (status == -1);
     if (status != 0 && status != -6) {
         if (card->unk_C != 0) {
-            fn_1_46B4(lbl_801A6410, card->unk_C, "memcard.c", MC_LINE(0x2573));
+            fn_1_46B4(__OSCurrHeap, card->unk_C, "memcard.c", MC_LINE(0x2573));
             card->unk_C = 0;
         }
         return status;
@@ -11161,7 +11146,7 @@ void fn_1_B80F0(s32 index) {
     }
 
     if (entry->unk_C != 0) {
-        fn_1_46B4(lbl_801A6410, entry->unk_C,
+        fn_1_46B4(__OSCurrHeap, entry->unk_C,
                   "memcard.c", MC_LINE(0x258c));
         entry->unk_C = 0;
     }
@@ -11601,12 +11586,12 @@ return 0;
 void fn_1_B9904(s32 idx, u8 state, s32 type, u32 arg3) {
     fn_1_AAB98_Obj *work;
 
-    lbl_1_bss_716C8[idx].unk_24 = (void *)fn_1_4630(lbl_801A6410, 0xF0, "memcard.c", MC_LINE(0x2744));
+    lbl_1_bss_716C8[idx].unk_24 = (void *)fn_1_4630(__OSCurrHeap, 0xF0, "memcard.c", MC_LINE(0x2744));
     lbl_1_bss_716C8[idx].unk_2 = state;
     lbl_1_bss_716C8[idx].unk_24->unk_4 = arg3;
     lbl_1_bss_716C8[idx].unk_24->unk_0 = type;
     lbl_1_bss_716C8[idx].unk_24->unk_8C = (AAF1C_Info *)&lbl_1_rodata_4AE0[type];
-    lbl_1_bss_716C8[idx].unk_24->unk_94 = (void *)fn_1_4630(lbl_801A6410, 0xF0, "memcard.c", MC_LINE(0x2749));
+    lbl_1_bss_716C8[idx].unk_24->unk_94 = (void *)fn_1_4630(__OSCurrHeap, 0xF0, "memcard.c", MC_LINE(0x2749));
     lbl_1_bss_716C8[idx].unk_24->unk_8 = 4;
     fn_1_AAF1C(&lbl_1_bss_716C8[idx]);
     lbl_1_bss_716C8[idx].unk_A = -1;
@@ -11615,7 +11600,7 @@ void fn_1_B9904(s32 idx, u8 state, s32 type, u32 arg3) {
     if (lbl_1_bss_716C8[idx].unk_C != 0) {
         while (CARDUnmount(lbl_1_bss_716C8[idx].unk_0) == -1) {
         }
-        fn_1_46B4(lbl_801A6410, lbl_1_bss_716C8[idx].unk_C, "memcard.c", MC_LINE(0x3C8));
+        fn_1_46B4(__OSCurrHeap, lbl_1_bss_716C8[idx].unk_C, "memcard.c", MC_LINE(0x3C8));
         lbl_1_bss_716C8[idx].unk_7 = 0;
         lbl_1_bss_716C8[idx].unk_C = 0;
         work = lbl_1_bss_716C8[idx].unk_24;
@@ -11627,7 +11612,7 @@ void fn_1_B9904(s32 idx, u8 state, s32 type, u32 arg3) {
         lbl_1_bss_716C8[idx].unk_40 = lbl_1_bss_716C8[idx].unk_24->unk_14;
     }
     if (!(lbl_1_bss_716C8[idx].unk_24->unk_8 & 0x20)) {
-        fn_1_46B4(lbl_801A6410, lbl_1_bss_716C8[idx].unk_24->unk_94, "memcard.c", MC_LINE(0x3D4));
+        fn_1_46B4(__OSCurrHeap, lbl_1_bss_716C8[idx].unk_24->unk_94, "memcard.c", MC_LINE(0x3D4));
     }
     if (lbl_1_bss_716C8[idx].unk_2 == 4) {
         if (lbl_1_bss_716C0 != 0) {
@@ -11639,11 +11624,11 @@ void fn_1_B9904(s32 idx, u8 state, s32 type, u32 arg3) {
             lbl_1_bss_716C0 = 0;
         }
         if (lbl_1_bss_716C8[idx].unk_24->unk_DC != 0) {
-            fn_1_46B4(lbl_801A6410, lbl_1_bss_716C8[idx].unk_24->unk_DC, "memcard.c", MC_LINE(0x3DE));
+            fn_1_46B4(__OSCurrHeap, lbl_1_bss_716C8[idx].unk_24->unk_DC, "memcard.c", MC_LINE(0x3DE));
             lbl_1_bss_716C8[idx].unk_24->unk_DC = 0;
         }
     }
-    fn_1_46B4(lbl_801A6410, lbl_1_bss_716C8[idx].unk_24, "memcard.c", MC_LINE(0x3EC));
+    fn_1_46B4(__OSCurrHeap, lbl_1_bss_716C8[idx].unk_24, "memcard.c", MC_LINE(0x3EC));
     lbl_1_bss_716C8[idx].unk_24 = 0;
     lbl_1_bss_716C8[idx].unk_2 = 0xFF;
     lbl_1_bss_716C8[idx].unk_3 = 0xFF;
@@ -11660,7 +11645,7 @@ void fn_1_B9904(s32 idx, u8 state, s32 type, u32 arg3) {
     lbl_1_bss_716C8[idx].unk_2A &= ~4;
 
     if (lbl_1_bss_716C8[idx].unk_24 != 0) {
-        fn_1_46B4(lbl_801A6410, lbl_1_bss_716C8[idx].unk_24, "memcard.c", MC_LINE(0x2750));
+        fn_1_46B4(__OSCurrHeap, lbl_1_bss_716C8[idx].unk_24, "memcard.c", MC_LINE(0x2750));
         lbl_1_bss_716C8[idx].unk_24 = 0;
     }
 }
@@ -11685,7 +11670,7 @@ void fn_1_B9C38(s32 index) {
     slot = lbl_1_bss_77380[index];
     for (slot_index = 0; slot_index < 0x7f; slot_index++) {
         if (slot->info != 0) {
-            fn_1_46B4(lbl_801A6410, slot->info, "memcard.c", MC_LINE(0x2776));
+            fn_1_46B4(__OSCurrHeap, slot->info, "memcard.c", MC_LINE(0x2776));
         }
 
         slot->type = 0;
@@ -11769,13 +11754,13 @@ static inline void card_read_serial(s32 chan, u64 *serial) {
 static inline s32 fn_1_B9DE8_mount(void *data, s32 chan) {
     s32 result;
     MemcardSlot_B9DE8 *slot = (MemcardSlot_B9DE8 *)&lbl_1_bss_716C8 + chan;
-    slot->unk_C = fn_1_45D0(lbl_801A6410, 0xA000, FILE_STR, 0x256D);
+    slot->unk_C = fn_1_45D0(__OSCurrHeap, 0xA000, FILE_STR, 0x256D);
     do {
         result = CARDMount(chan, slot->unk_C, 0);
     } while (result == -1);
     if (result != 0 && result != -6) {
         if (slot->unk_C != 0) {
-            fn_1_46B4(lbl_801A6410, (u32)slot->unk_C, FILE_STR, 0x2573);
+            fn_1_46B4(__OSCurrHeap, (u32)slot->unk_C, FILE_STR, 0x2573);
             slot->unk_C = 0;
         }
     } else {
@@ -11793,7 +11778,7 @@ static inline void fn_1_B9DE8_unmount(void *data, s32 chan) {
     do {
     } while (CARDUnmount(chan) == -1);
     if ((slot->unk_C) != 0) {
-        fn_1_46B4(lbl_801A6410, (u32)slot->unk_C, FILE_STR, 0x258C);
+        fn_1_46B4(__OSCurrHeap, (u32)slot->unk_C, FILE_STR, 0x258C);
         slot->unk_C = 0;
     }
 }
@@ -11831,7 +11816,7 @@ void fn_1_B9DE8(MemcardArg_B9DE8 *arg0) {
 #if VERSION == VERSION_PAL
     {
         s32 result;
-        lbl_1_bss_716C8[0].unk_C = fn_1_45D0(lbl_801A6410, 0xA000, FILE_STR, 10251);
+        lbl_1_bss_716C8[0].unk_C = fn_1_45D0(__OSCurrHeap, 0xA000, FILE_STR, 10251);
         do {
             result = CARDMount(0, lbl_1_bss_716C8[0].unk_C, 0);
         } while (result == -1);
@@ -11840,10 +11825,10 @@ void fn_1_B9DE8(MemcardArg_B9DE8 *arg0) {
         do {
             result = CARDUnmount(0);
         } while (result == -1);
-        fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_716C8[0].unk_C, FILE_STR, 10255);
+        fn_1_46B4(__OSCurrHeap, (u32)lbl_1_bss_716C8[0].unk_C, FILE_STR, 10255);
         lbl_1_bss_716C8[0].unk_C = 0;
         ((u64 *)lbl_1_bss_7A388)[0] = *serial;
-        lbl_1_bss_716C8[1].unk_C = fn_1_45D0(lbl_801A6410, 0xA000, FILE_STR, 10268);
+        lbl_1_bss_716C8[1].unk_C = fn_1_45D0(__OSCurrHeap, 0xA000, FILE_STR, 10268);
         do {
             result = CARDMount(1, lbl_1_bss_716C8[1].unk_C, 0);
         } while (result == -1);
@@ -11852,7 +11837,7 @@ void fn_1_B9DE8(MemcardArg_B9DE8 *arg0) {
         do {
             result = CARDUnmount(1);
         } while (result == -1);
-        fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_716C8[1].unk_C, FILE_STR, 10272);
+        fn_1_46B4(__OSCurrHeap, (u32)lbl_1_bss_716C8[1].unk_C, FILE_STR, 10272);
         lbl_1_bss_716C8[1].unk_C = 0;
         ((u64 *)lbl_1_bss_7A388)[1] = *serial;
     }
@@ -11894,7 +11879,7 @@ static inline void BA_clear(s32 chan) {
 s32 i;
 for (i = 0; i < 127; i++) {
 if (lbl_1_bss_77380[chan][i].info)
-fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_77380[chan][i].info, "memcard.c", MC_LINE(0x2776));
+fn_1_46B4(__OSCurrHeap, (u32)lbl_1_bss_77380[chan][i].info, "memcard.c", MC_LINE(0x2776));
 lbl_1_bss_77380[chan][i].type = 0;
 lbl_1_bss_77380[chan][i].name[0] = 0;
 lbl_1_bss_77380[chan][i].size = 0;
@@ -11906,11 +11891,11 @@ lbl_1_bss_77380[chan][i].info = 0;
 static inline s32 BA_start_mount(s32 chan) {
 s32 result;
 fn_1_AAB98_Entry *port = &lbl_1_bss_716C8[chan];
-port->unk_C = fn_1_45D0(lbl_801A6410, 0xA000, "memcard.c", MC_LINE(0x256D));
+port->unk_C = fn_1_45D0(__OSCurrHeap, 0xA000, "memcard.c", MC_LINE(0x256D));
 do { result = CARDMount(chan, port->unk_C, 0); } while (result == -1);
 if (result != 0 && result != -6) {
 if (port->unk_C) {
-fn_1_46B4(lbl_801A6410, (u32)port->unk_C, "memcard.c", MC_LINE(0x2573));
+fn_1_46B4(__OSCurrHeap, (u32)port->unk_C, "memcard.c", MC_LINE(0x2573));
 port->unk_C = 0;
 }
 } else {
@@ -11925,7 +11910,7 @@ static inline void BA_finish_mount(s32 chan) {
 fn_1_AAB98_Entry *port = &lbl_1_bss_716C8[chan];
 while (CARDUnmount(chan) == -1) {}
 if (port->unk_C) {
-fn_1_46B4(lbl_801A6410, (u32)port->unk_C, "memcard.c", MC_LINE(0x258C));
+fn_1_46B4(__OSCurrHeap, (u32)port->unk_C, "memcard.c", MC_LINE(0x258C));
 port->unk_C = 0;
 }
 }
@@ -11934,12 +11919,12 @@ port->unk_C = 0;
 static inline void BA_mount_into(u64_L **serialp, s32 chan, s32 line_a, s32 line_b) {
 s32 result;
 u64_L *s;
-lbl_1_bss_716C8[chan].unk_C = fn_1_45D0(lbl_801A6410, 0xA000, "memcard.c", line_a);
+lbl_1_bss_716C8[chan].unk_C = fn_1_45D0(__OSCurrHeap, 0xA000, "memcard.c", line_a);
 do { result = CARDMount(chan, lbl_1_bss_716C8[chan].unk_C, 0); } while (result == -1);
 s = (u64_L *)((u8 *)lbl_1_bss_716C8 + (0x98 + chan * sizeof(fn_1_AAB98_Entry)));
 card_read_serial(chan, (u64 *)s);
 do { result = CARDUnmount(chan); } while (result == -1);
-fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_716C8[chan].unk_C, "memcard.c", line_b);
+fn_1_46B4(__OSCurrHeap, (u32)lbl_1_bss_716C8[chan].unk_C, "memcard.c", line_b);
 lbl_1_bss_716C8[chan].unk_C = 0;
 lbl_1_bss_7A388[chan] = *s;
 BA_finish_mount(chan);
@@ -12472,7 +12457,7 @@ void fn_1_BB974(void *unused) {
 
 void fn_1_BC29C(void) {
     if (lbl_1_bss_7A380 != 0) {
-        fn_1_46B4(lbl_801A6410, lbl_1_bss_7A380, "memcard.c", MC_LINE(0x2ad4));
+        fn_1_46B4(__OSCurrHeap, lbl_1_bss_7A380, "memcard.c", MC_LINE(0x2ad4));
         lbl_1_bss_7A380 = 0;
     }
     if (lbl_1_bss_960 != 2) {
@@ -14214,10 +14199,10 @@ void fn_1_C062C(SaveReq *req, Slot_C062C *first, Slot_C062C *second) {
     size = (req->unk_C + 0x405F) & ~0x1FFF;
     if (size >= 0x6000) {
         small = 0;
-        lbl_1_bss_7A380 = ((void *)fn_1_4630((void *)lbl_801A6410, size, (void *)((const char *)"memcard.c"), MC_LINE(0x316F)));
+        lbl_1_bss_7A380 = ((void *)fn_1_4630(__OSCurrHeap, size, (void *)((const char *)"memcard.c"), MC_LINE(0x316F)));
     } else {
         small = 1;
-        lbl_1_bss_7A380 = ((void *)fn_1_4630((void *)lbl_801A6410, 0x6000, (void *)((const char *)"memcard.c"), MC_LINE(0x3172)));
+        lbl_1_bss_7A380 = ((void *)fn_1_4630(__OSCurrHeap, 0x6000, (void *)((const char *)"memcard.c"), MC_LINE(0x3172)));
     }
     buf = lbl_1_bss_7A380;
     OSTicksToCalendarTime(OSGetTime(), (void *)&ct);
@@ -14253,7 +14238,7 @@ void fn_1_C062C(SaveReq *req, Slot_C062C *first, Slot_C062C *second) {
         icon = fn_1_C1CFC((void *)req->unk_8, 0x40, 0x40, 0.5f);
         fn_1_C23CC((void *)(buf + 0x60), 0x60, 0x20, (void *)icon, 0x20, 0x20, 0x40, 0);
         fn_80008BA8(buf + 0x1860, icon, 0x800);
-        fn_1_46B4((u32)lbl_801A6410, (u32)icon, (const char *)"memcard.c", MC_LINE(0x31A3));
+        fn_1_46B4(__OSCurrHeap, (u32)icon, (const char *)"memcard.c", MC_LINE(0x31A3));
         break;
     case 5:
         sprintf(date, (const char *)"%02d/%02d/%02d %02d:%02d", ct.year % 100, ct.mon + 1, ct.mday, ct.hour, ct.min);
@@ -14324,11 +14309,11 @@ void fn_1_C0B0C(MemcardRequest_C0B0C *req, void *unused1, void *unused2) {
     }
 
     if (req->unk_8 != 0) {
-        fn_1_46B4(lbl_801A6410, req->unk_8, "memcard.c", MC_LINE(0x31ea));
+        fn_1_46B4(__OSCurrHeap, req->unk_8, "memcard.c", MC_LINE(0x31ea));
         req->unk_8 = 0;
     }
     if (entry->unk_2C != 0) {
-        req->unk_8 = fn_1_4630(lbl_801A6410, req->unk_C, "memcard.c", MC_LINE(0x31ef));
+        req->unk_8 = fn_1_4630(__OSCurrHeap, req->unk_C, "memcard.c", MC_LINE(0x31ef));
         fn_80008BA8((void *)req->unk_8, (void *)entry->unk_2C, req->unk_C);
     } else {
         req->unk_8 = 0;
@@ -14349,7 +14334,7 @@ void fn_1_C0E00(SaveReq *req, Slot_C0E00 *first, Slot_C0E00 *second) {
     CalTime ct;
 
     size = second->unk_24 >= 0x6000 ? second->unk_24 : 0x6000;
-    lbl_1_bss_7A380 = buf = ((void *)fn_1_4630((void *)lbl_801A6410, size, (void *)((const char *)"memcard.c"), MC_LINE(0x320C)));
+    lbl_1_bss_7A380 = buf = ((void *)fn_1_4630(__OSCurrHeap, size, (void *)((const char *)"memcard.c"), MC_LINE(0x320C)));
     OSTicksToCalendarTime(OSGetTime(), (void *)&ct);
 
     if (second->unk_1 == 2) {
@@ -14380,7 +14365,7 @@ void fn_1_C0E00(SaveReq *req, Slot_C0E00 *first, Slot_C0E00 *second) {
         icon = fn_1_C1CFC((void *)second->unk_2C, 0x40, 0x40, 0.5f);
         fn_1_C23CC((void *)(buf + 0x60), 0x60, 0x20, (void *)icon, 0x20, 0x20, 0x40, 0);
         fn_80008BA8(buf + 0x1860, icon, 0x800);
-        fn_1_46B4((u32)lbl_801A6410, (u32)icon, (const char *)"memcard.c", MC_LINE(0x322E));
+        fn_1_46B4(__OSCurrHeap, (u32)icon, (const char *)"memcard.c", MC_LINE(0x322E));
     } else {
         sprintf(date, (const char *)"%02d/%02d/%02d %02d:%02d", ct.year % 100, ct.mon + 1, ct.mday, ct.hour, ct.min);
         strncpy((void *)name, (void *)((char *)second->text), 8);
@@ -14455,7 +14440,7 @@ static inline void ClearEntries(McFile *entries) {
 
     for (i = 0; i < 127; i++) {
         if (entries[i].info != 0) {
-            fn_1_46B4((u32)lbl_801A6410, (u32)entries[i].info, "memcard.c", MC_LINE(0x2776));
+            fn_1_46B4(__OSCurrHeap, (u32)entries[i].info, "memcard.c", MC_LINE(0x2776));
         }
         entries[i].type = 0;
         entries[i].name[0] = 0;
@@ -14487,7 +14472,7 @@ void fn_1_C1394(McState *state) {
     state->unk_22 = 3;
 
     if (lbl_1_bss_7A380 != NULL) {
-        fn_1_46B4((u32)lbl_801A6410, (u32)lbl_1_bss_7A380, "memcard.c", MC_LINE(0x3291));
+        fn_1_46B4(__OSCurrHeap, (u32)lbl_1_bss_7A380, "memcard.c", MC_LINE(0x3291));
         lbl_1_bss_7A380 = NULL;
     }
 
@@ -14592,10 +14577,10 @@ void fn_1_C17D0(void *arg0, MemCardFile *file, MemCardFile *prev) {
 	}
 
 	if ((file->unk_2c) != 0) {
-		fn_1_46B4((u32)lbl_801A6410, (u32)file->unk_2c, "memcard.c", MC_LINE(0x32E5));
+		fn_1_46B4(__OSCurrHeap, (u32)file->unk_2c, "memcard.c", MC_LINE(0x32E5));
 		file->unk_2c = 0;
 	}
-	file->unk_2c = (void *)fn_1_4630((void *)lbl_801A6410, val, "memcard.c", MC_LINE(0x32E8));
+	file->unk_2c = (void *)fn_1_4630(__OSCurrHeap, val, "memcard.c", MC_LINE(0x32E8));
 	if (prev->unk_2c != 0) {
 		fn_80008BA8((void *)((u32)(file->unk_2c)), (void *)((u32)prev->unk_2c), val);
 	}
@@ -14610,7 +14595,7 @@ void fn_1_C1ACC(u32 arg0, MemcardEntry_C1ACC *arg1, void *unused2) {
     MemcardEntry_C1ACC (*tbl)[127];
 
     if (arg1->unk_2C != 0) {
-        fn_1_46B4((u32)lbl_801A6410, arg1->unk_2C, (void *)"memcard.c", MC_LINE(0x32F8));
+        fn_1_46B4(__OSCurrHeap, arg1->unk_2C, (void *)"memcard.c", MC_LINE(0x32F8));
         arg1->unk_2C = 0;
     }
     tbl = (MemcardEntry_C1ACC (*)[127])(&lbl_1_bss_77380);
@@ -14674,12 +14659,12 @@ void *fn_1_C1CFC(void *src, u32 w, u32 h, f32 scale) {
 
     n = w * h;
     size = scale * (scale * n);
-    out = fn_1_45D0((u32)lbl_801A6410, size * 2, (void *)"memcard.c", MC_LINE(0x3328));
-    tmp = fn_1_45D0((u32)lbl_801A6410, size * 2, (void *)"memcard.c", MC_LINE(0x3329));
-    red = fn_1_45D0((u32)lbl_801A6410, n * 4, (void *)"memcard.c", MC_LINE(0x332B));
-    green = fn_1_45D0((u32)lbl_801A6410, n * 4, (void *)"memcard.c", MC_LINE(0x332C));
-    blue = fn_1_45D0((u32)lbl_801A6410, n * 4, (void *)"memcard.c", MC_LINE(0x332D));
-    alpha = fn_1_45D0((u32)lbl_801A6410, n * 4, (void *)"memcard.c", MC_LINE(0x332E));
+    out = fn_1_45D0(__OSCurrHeap, size * 2, (void *)"memcard.c", MC_LINE(0x3328));
+    tmp = fn_1_45D0(__OSCurrHeap, size * 2, (void *)"memcard.c", MC_LINE(0x3329));
+    red = fn_1_45D0(__OSCurrHeap, n * 4, (void *)"memcard.c", MC_LINE(0x332B));
+    green = fn_1_45D0(__OSCurrHeap, n * 4, (void *)"memcard.c", MC_LINE(0x332C));
+    blue = fn_1_45D0(__OSCurrHeap, n * 4, (void *)"memcard.c", MC_LINE(0x332D));
+    alpha = fn_1_45D0(__OSCurrHeap, n * 4, (void *)"memcard.c", MC_LINE(0x332E));
 
     dst = tmp;
     p = src;
@@ -14754,11 +14739,11 @@ void *fn_1_C1CFC(void *src, u32 w, u32 h, f32 scale) {
         }
     }
 
-    fn_1_46B4((u32)lbl_801A6410, (u32)alpha, (void *)"memcard.c", MC_LINE(0x3380));
-    fn_1_46B4((u32)lbl_801A6410, (u32)blue, (void *)"memcard.c", MC_LINE(0x3381));
-    fn_1_46B4((u32)lbl_801A6410, (u32)green, (void *)"memcard.c", MC_LINE(0x3382));
-    fn_1_46B4((u32)lbl_801A6410, (u32)red, (void *)"memcard.c", MC_LINE(0x3383));
-    fn_1_46B4((u32)lbl_801A6410, (u32)tmp, (void *)"memcard.c", MC_LINE(0x3385));
+    fn_1_46B4(__OSCurrHeap, (u32)alpha, (void *)"memcard.c", MC_LINE(0x3380));
+    fn_1_46B4(__OSCurrHeap, (u32)blue, (void *)"memcard.c", MC_LINE(0x3381));
+    fn_1_46B4(__OSCurrHeap, (u32)green, (void *)"memcard.c", MC_LINE(0x3382));
+    fn_1_46B4(__OSCurrHeap, (u32)red, (void *)"memcard.c", MC_LINE(0x3383));
+    fn_1_46B4(__OSCurrHeap, (u32)tmp, (void *)"memcard.c", MC_LINE(0x3385));
     return out;
 }
 
@@ -15287,7 +15272,7 @@ void fn_1_C37A0(void) {
     }
 
     chan = lbl_1_bss_718B1;
-    workArea = fn_1_4630(lbl_801A6410, 0xA000, "memcard.c", MC_LINE(0x3594));
+    workArea = fn_1_4630(__OSCurrHeap, 0xA000, "memcard.c", MC_LINE(0x3594));
 
     do {
         res = ((s32)CARDGetResultCode(chan));
@@ -15303,7 +15288,7 @@ void fn_1_C37A0(void) {
 
     if (res != 0) {
         if (workArea != 0) {
-            fn_1_46B4((u32)lbl_801A6410, workArea, "memcard.c", MC_LINE(0x35ab));
+            fn_1_46B4(__OSCurrHeap, workArea, "memcard.c", MC_LINE(0x35ab));
         }
         lbl_1_bss_772C8[0] = 0;
         return;
@@ -15322,7 +15307,7 @@ void fn_1_C37A0(void) {
         } while (res == -1);
 
         if (workArea != 0) {
-            fn_1_46B4((u32)lbl_801A6410, workArea, "memcard.c", MC_LINE(0x35c2));
+            fn_1_46B4(__OSCurrHeap, workArea, "memcard.c", MC_LINE(0x35c2));
         }
         lbl_1_bss_772C8[0] = 0;
         return;
@@ -15354,7 +15339,7 @@ void fn_1_C37A0(void) {
     } while (res == -1);
 
     if (workArea != 0) {
-        fn_1_46B4((u32)lbl_801A6410, workArea, "memcard.c", MC_LINE(0x35ef));
+        fn_1_46B4(__OSCurrHeap, workArea, "memcard.c", MC_LINE(0x35ef));
     }
     lbl_1_bss_772C8[0] = 0;
 }

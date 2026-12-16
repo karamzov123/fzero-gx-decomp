@@ -60,7 +60,7 @@ typedef Vec3 fn_1_102750_Vec;
 typedef struct { u8 pad_0[0x10]; fn_1_102750_Vec unk_10; } fn_1_102750_Camera;
 typedef Vec3 fn_1_102C08_Vec;
 
-extern u32 lbl_801A6410;
+extern u32 __OSCurrHeap;
 extern void fn_80008BA8(u32, u32, u32);
 extern Obj_1_bss_D58_Cloth lbl_1_bss_D58;
 extern Obj_1_bss_38454_Cloth *lbl_1_bss_38454;
@@ -411,7 +411,7 @@ void fn_1_101AE8(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     v2 = p_lbl_1_bss_85250->unk_18;
     v5 = arg3;
     if (v2 != 0) {
-    v4 = lbl_801A6410;
+    v4 = __OSCurrHeap;
     v5 = 257;
     t6 = fn_1_46B4(v4, v2, "cloth.c", v5);
     v4 = t6;
@@ -420,7 +420,7 @@ void fn_1_101AE8(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     v6 = p_lbl_1_bss_85250->unk_20;
     v7 = v4;
     if (v6 != 0) {
-    v7 = lbl_801A6410;
+    v7 = __OSCurrHeap;
     t7 = fn_1_46B4(v7, v6, "cloth.c", 258);
     v7 = t7;
     p_lbl_1_bss_85250->unk_20 = 0;
@@ -493,18 +493,18 @@ void fn_1_101BC4(u32 arg0) {
     if (arg0 != 0) {
         v7 = (u32)p_lbl_1_bss_85250->unk_18;
         if (v7 != 0) {
-            fn_1_46B4(lbl_801A6410, v7, "cloth.c", 281);
+            fn_1_46B4(__OSCurrHeap, v7, "cloth.c", 281);
             p_lbl_1_bss_85250->unk_18 = 0;
         }
         v8 = (u32)p_lbl_1_bss_85250->unk_20;
         if (v8 != 0) {
-            fn_1_46B4(lbl_801A6410, v8, "cloth.c", 282);
+            fn_1_46B4(__OSCurrHeap, v8, "cloth.c", 282);
             p_lbl_1_bss_85250->unk_20 = 0;
         }
         count = fn_80077B64((struct Sig_fn_80077B64_fn_80077B64_Arg0 *)arg0);
         v2 = fn_80077B14( (struct Obj1024F8 *)((struct fn_1_101BC4_Sig_fn_80077B14_fn_80077B14_Arg0 *)arg0));
         p_lbl_1_bss_85250->unk_18 = (Obj_1_bss_85250_At18 *)
-            fn_1_4630(lbl_801A6410, *count * 68, "cloth.c", 287);
+            fn_1_4630(__OSCurrHeap, *count * 68, "cloth.c", 287);
         v3 = 1e-07;
         v4 = 0;
         p_lbl_1_bss_85250->unk_1C = 0;
@@ -664,7 +664,7 @@ void fn_1_101BC4(u32 arg0) {
         v49 = v47 * (v48 + 1) + v48 * (v47 + 1);
         p_lbl_1_bss_85250->unk_24 = v49;
         p_lbl_1_bss_85250->unk_20 = (Obj_1_bss_85250_At20 *)
-            fn_1_4630(lbl_801A6410, v49 * 24, "cloth.c", 433);
+            fn_1_4630(__OSCurrHeap, v49 * 24, "cloth.c", 433);
         v2 = 0;
         v4 = (u32)p_lbl_1_bss_85250->unk_18;
         v6_2 = 0;
@@ -726,11 +726,11 @@ void fn_1_101BC4(u32 arg0) {
 
 void fn_1_10240C(u32 arg0, u32 arg1, s32 arg2) {
     u32 t0;
-    t0 = fn_1_45D0((u32)lbl_801A6410, arg2, "cloth.c", 561);
+    t0 = fn_1_45D0((u32)__OSCurrHeap, arg2, "cloth.c", 561);
     fn_80008BA8(t0, arg0, arg2);
     fn_80008BA8(arg0, arg1, arg2);
     fn_80008BA8(arg1, t0, arg2);
-    fn_1_46B4(lbl_801A6410, t0, "cloth.c", 565);
+    fn_1_46B4(__OSCurrHeap, t0, "cloth.c", 565);
 }
 
 

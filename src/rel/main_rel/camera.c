@@ -57,7 +57,7 @@ extern f32 fn_1_A6FE8(void);
 extern u8 lbl_1_bss_1014;
 extern f32 lbl_8006D6FC(f32 *value, void *target);
 extern s32 fn_1_6514(s32 value);
-extern struct fn_1_6400_lbl_801A6410 lbl_801A6410;
+extern struct fn_1_6400_lbl_801A6410 __OSCurrHeap;
 extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
 extern f32 lbl_1_bss_10C0[6];
 extern fn_1_6BC0_2_CameraObject *fn_1_86254(s32 index);
@@ -159,19 +159,19 @@ void fn_1_5124(u32 arg0, u32 arg1) {
     if (lbl_1_bss_F68 != 0) {
         OSPanic("camera.c", 0x69, "camera manager has already active. by teramoto\n");
     }
-    lbl_1_bss_F68 = fn_1_45D0(lbl_801A6410.unk_0, 0x78, (u8 *)"camera.c", 0x6b);
+    lbl_1_bss_F68 = fn_1_45D0(__OSCurrHeap.unk_0, 0x78, (u8 *)"camera.c", 0x6b);
     fn_800793D4(lbl_1_bss_F68, 0, 0x78);
 
     if (game_camera_entries != 0) {
         OSPanic("camera.c", 0x70, "game_camera has already active. by teramoto\n");
     }
-    game_camera_entries = (GameCameraEntry *)fn_1_45D0(lbl_801A6410.unk_0, 0x7f0, (u8 *)"camera.c", 0x72);
+    game_camera_entries = (GameCameraEntry *)fn_1_45D0(__OSCurrHeap.unk_0, 0x7f0, (u8 *)"camera.c", 0x72);
     fn_800793D4((Obj_1_bss_F68_Target *)game_camera_entries, 0, 0x7f0);
 
     if (live_camera != 0) {
         OSPanic("camera.c", 0x78, "live_camera has already active. by teramoto\n");
     }
-    allocated = (LiveCamera *)fn_1_45D0(lbl_801A6410.unk_0, 0x1e0, (u8 *)"camera.c", 0x7a);
+    allocated = (LiveCamera *)fn_1_45D0(__OSCurrHeap.unk_0, 0x1e0, (u8 *)"camera.c", 0x7a);
     live_camera = allocated;
     fn_800793D4((Obj_1_bss_F68_Target *)allocated, 0, 0x1e0);
 
@@ -860,9 +860,9 @@ void fn_1_6400(void) {
     fn_1_6400_F68State *state;
 
     state = (fn_1_6400_F68State *)&lbl_1_bss_F68;
-    fn_1_46B4(lbl_801A6410.unk_0, state->unk_8, "camera.c", 0x396);
-    fn_1_46B4(lbl_801A6410.unk_0, state->unk_4, "camera.c", 0x397);
-    fn_1_46B4(lbl_801A6410.unk_0, state->unk_0, "camera.c", 0x398);
+    fn_1_46B4(__OSCurrHeap.unk_0, state->unk_8, "camera.c", 0x396);
+    fn_1_46B4(__OSCurrHeap.unk_0, state->unk_4, "camera.c", 0x397);
+    fn_1_46B4(__OSCurrHeap.unk_0, state->unk_0, "camera.c", 0x398);
     state->unk_8 = 0;
     state->unk_4 = 0;
     state->unk_0 = 0;

@@ -1,4 +1,5 @@
 #include "version.h"
+#include "dolphin/os/OSAlloc.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -36,7 +37,6 @@ typedef struct Object {
     u16 halfa0;
 } Object;
 
-extern u32 lbl_801A6410;
 extern Object *fn_1_4630(u32 arg0, u32 arg1, char *arg2, u32 arg3);
 
 
@@ -48,7 +48,7 @@ void fn_1_F2780(void) {
     State *state;
 
     
-    object = fn_1_4630(lbl_801A6410, (1 << 16) + 0x14c, "replay.c", VERSION_SELECT(0x75, 0x75, 0x76));
+    object = fn_1_4630(__OSCurrHeap, (1 << 16) + 0x14c, "replay.c", VERSION_SELECT(0x75, 0x75, 0x76));
     state = (State *)&lbl_1_bss_7EFD8;
     state->object = object;
     lbl_1_bss_7F01C = 0;
@@ -289,7 +289,6 @@ u8 fn_1_F2D30(void *value_v, void *cursor_v, u8 index_u8) {
 
 extern u32 OSGetTick(void);
 
-extern u32 lbl_801A6410;
 extern void fn_1_46B4(u32, u32, u8 *, s32);
 
 typedef struct lbl_1_bss_7EFD8_t {
@@ -304,7 +303,7 @@ void fn_1_F2DDC(void) {
     
 
     if ((lbl_1_bss_7EFD4 & 1) != 0) {
-        fn_1_46B4(lbl_801A6410, ((lbl_1_bss_7EFD8_t *)&lbl_1_bss_7EFD8)->fzgx_u32_48,
+        fn_1_46B4(__OSCurrHeap, ((lbl_1_bss_7EFD8_t *)&lbl_1_bss_7EFD8)->fzgx_u32_48,
                    (u8 *)"replay.c", VERSION_SELECT(0x19d, 0x19d, 0x19e));
         ((lbl_1_bss_7EFD8_t *)&lbl_1_bss_7EFD8)->fzgx_u32_48 = 0;
         lbl_1_bss_7F01C = 0;

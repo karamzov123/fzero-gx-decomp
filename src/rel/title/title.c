@@ -87,7 +87,7 @@ extern void (*lbl_1_bss_71688)(void);
 extern void (*lbl_1_bss_7168C)(void);
 extern const FontDrawPacket lbl_1_rodata_26F8;
 extern u32 lbl_801A63C0;
-extern void *lbl_801A6410;
+extern void *__OSCurrHeap;
 extern u32 lbl_801A66A0;
 extern s32 lbl_801A66B4;
 extern u8 lbl_801A66B8;
@@ -676,8 +676,8 @@ extern void fn_8_AA8(void);
 extern void fn_8_B7C(void);
 
 void _prolog(void) {
-    lbl_8_bss_234 = fn_1_45D0(lbl_801A6410, 0x173C, "title.c", VERSION_SELECT(753, 764, 751));
-    lbl_8_bss_238 = fn_1_45D0(lbl_801A6410, 0x173C, "title.c", VERSION_SELECT(754, 765, 752));
+    lbl_8_bss_234 = fn_1_45D0(__OSCurrHeap, 0x173C, "title.c", VERSION_SELECT(753, 764, 751));
+    lbl_8_bss_238 = fn_1_45D0(__OSCurrHeap, 0x173C, "title.c", VERSION_SELECT(754, 765, 752));
     fn_1_3CF0(lbl_8_bss_234, 0x80);
     fn_1_3CF0(lbl_8_bss_238, 0x80);
     fn_1_479F0(lbl_1_bss_960);
@@ -6041,10 +6041,10 @@ void fn_8_4E90(void) {
         lbl_8_bss_242 = 0;
         fn_8_68D8();
         if (lbl_8_bss_8 != 0) {
-            fn_1_46B4(lbl_801A6410, lbl_8_bss_8, "title.c", VERSION_SELECT(3359, 3479, 3187));
+            fn_1_46B4(__OSCurrHeap, lbl_8_bss_8, "title.c", VERSION_SELECT(3359, 3479, 3187));
             lbl_8_bss_8 = 0;
         }
-        lbl_8_bss_8 = fn_1_45D0(lbl_801A6410, fn_1_7BA08(32, 32, 64), "title.c", VERSION_SELECT(3362, 3482, 3190));
+        lbl_8_bss_8 = fn_1_45D0(__OSCurrHeap, fn_1_7BA08(32, 32, 64), "title.c", VERSION_SELECT(3362, 3482, 3190));
         fn_1_7BA48(lbl_8_bss_8);
         fn_1_435C(lbl_8_bss_238);
         lbl_8_bss_288 = fn_1_3F8C("LightMain", LightMain, lbl_8_bss_8, 2);
@@ -6079,7 +6079,7 @@ void fn_8_516C(void) {
         lbl_8_bss_288 = 0;
     }
     if (lbl_8_bss_8 != 0) {
-        fn_1_46B4(lbl_801A6410, lbl_8_bss_8, "title.c", VERSION_SELECT(3405, 3525, 3233));
+        fn_1_46B4(__OSCurrHeap, lbl_8_bss_8, "title.c", VERSION_SELECT(3405, 3525, 3233));
         lbl_8_bss_8 = 0;
     }
     lbl_1_bss_7C850[0]++;
@@ -6102,10 +6102,10 @@ void fn_8_5218(void) {
         lbl_8_bss_242 = 0;
         fn_8_6A50();
         if (lbl_8_bss_8 != 0) {
-            fn_1_46B4(lbl_801A6410, lbl_8_bss_8, "title.c", VERSION_SELECT(3506, 3626, 3334));
+            fn_1_46B4(__OSCurrHeap, lbl_8_bss_8, "title.c", VERSION_SELECT(3506, 3626, 3334));
             lbl_8_bss_8 = 0;
         }
-        lbl_8_bss_8 = fn_1_45D0(lbl_801A6410, fn_1_7BA08(32, 32, 64), "title.c", VERSION_SELECT(3509, 3629, 3337));
+        lbl_8_bss_8 = fn_1_45D0(__OSCurrHeap, fn_1_7BA08(32, 32, 64), "title.c", VERSION_SELECT(3509, 3629, 3337));
         fn_1_7BA48(lbl_8_bss_8);
         fn_1_435C(lbl_8_bss_238);
         lbl_8_bss_288 = fn_1_3F8C("LightMain", LightMain, lbl_8_bss_8, 2);
@@ -6145,7 +6145,7 @@ void fn_8_5514(void) {
         lbl_8_bss_288 = 0;
     }
     if (lbl_8_bss_8 != 0) {
-        fn_1_46B4(lbl_801A6410, lbl_8_bss_8, "title.c", VERSION_SELECT(3560, 3680, 3388));
+        fn_1_46B4(__OSCurrHeap, lbl_8_bss_8, "title.c", VERSION_SELECT(3560, 3680, 3388));
         lbl_8_bss_8 = 0;
     }
     lbl_1_bss_7C850[0]++;

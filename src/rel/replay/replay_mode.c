@@ -1,4 +1,5 @@
 #include "version.h"
+#include "dolphin/os/OSAlloc.h"
 #include "scene_id.h"
 #include "types.h"
 #include "game/vec3.h"
@@ -113,7 +114,6 @@ extern ReplayRace lbl_1_bss_8B3A0;
 extern ReplaySlot lbl_1_bss_26B80[];
 extern u32 lbl_801A63C0;
 extern u32 lbl_801A63D0;
-extern u32 lbl_801A6410;
 extern u32 lbl_801A66B4;
 extern void (*lbl_1_bss_7167C)(void);
 extern void (*lbl_1_bss_71680)(void);
@@ -472,7 +472,7 @@ static void menu_panel(void) {
 }
 
 void fn_13_BCC(void) {
-    lbl_13_bss_44 = fn_1_45D0(lbl_801A6410, 0x173C, "replay_mode.c", VERSION_SELECT(0x244, 0x244, 0x23F));
+    lbl_13_bss_44 = fn_1_45D0(__OSCurrHeap, 0x173C, "replay_mode.c", VERSION_SELECT(0x244, 0x244, 0x23F));
     fn_1_3CF0(lbl_13_bss_44, 0x80);
     fn_1_A8F78();
     if (lbl_13_bss_3C != 0) {
@@ -566,7 +566,7 @@ void fn_13_F00(void) {
         if (lbl_13_bss_44 != 0) {
             fn_1_435C(lbl_13_bss_44);
             fn_1_41A8();
-            fn_1_46B4(lbl_801A6410, lbl_13_bss_44, "replay_mode.c", VERSION_SELECT(713, 713, 708));
+            fn_1_46B4(__OSCurrHeap, lbl_13_bss_44, "replay_mode.c", VERSION_SELECT(713, 713, 708));
             lbl_13_bss_44 = 0;
         }
         lbl_1_bss_96A = lbl_13_bss_40;

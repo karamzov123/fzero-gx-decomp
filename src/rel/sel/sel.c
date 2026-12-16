@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 #include "rel/main_rel/part_display.h"
 #include "version.h"
 #include "game/pad.h"
@@ -142,7 +143,6 @@ extern SelADXT *lbl_1_bss_6EAD0;
 extern void *lbl_1_bss_7167C;
 extern void *lbl_1_bss_71680;
 extern void *lbl_1_bss_71684;
-extern u32 lbl_801A6410;
 
 extern s32 fn_1_152970(s16 *, s16 *, s16, u32, SelCell *, s16, s16);
 extern s32 fn_1_45730(const char *, SelArcInfo *);
@@ -1751,16 +1751,16 @@ void _prolog(void) {
     lbl_1_bss_8B5F4[7] = 0;
     fn_80008BEC(lbl_10_bss_3C0, 0, sizeof(lbl_10_bss_3C0));
     fn_1_A0680();
-    lbl_10_bss_4 = fn_1_4630(lbl_801A6410, 0xC24, lbl_10_data_57C, 0x2A9);
-    lbl_10_bss_49380 = fn_1_4630(lbl_801A6410, 41 * sizeof(SelCarEntry), lbl_10_data_57C, 0x2AA);
+    lbl_10_bss_4 = fn_1_4630(__OSCurrHeap, 0xC24, lbl_10_data_57C, 0x2A9);
+    lbl_10_bss_49380 = fn_1_4630(__OSCurrHeap, 41 * sizeof(SelCarEntry), lbl_10_data_57C, 0x2AA);
     for (i = 0; i < 41; i++) {
         lbl_10_bss_49380[i].unk_324 = -1;
     }
-    lbl_10_bss_0 = (void *)fn_1_45D0(lbl_801A6410, fn_1_7BA08(32, 32, 64), lbl_10_data_57C, 0x2AC);
+    lbl_10_bss_0 = (void *)fn_1_45D0(__OSCurrHeap, fn_1_7BA08(32, 32, 64), lbl_10_data_57C, 0x2AC);
     fn_1_7BA48(lbl_10_bss_0);
-    lbl_10_bss_49384 = fn_1_45D0(lbl_801A6410, 0x173C, lbl_10_data_57C, 0x2AD);
+    lbl_10_bss_49384 = fn_1_45D0(__OSCurrHeap, 0x173C, lbl_10_data_57C, 0x2AD);
     fn_1_3CF0((struct fn_1_3CF0_Mgr *)lbl_10_bss_49384, 0x80);
-    lbl_10_bss_49388 = fn_1_45D0(lbl_801A6410, 0x173C, lbl_10_data_57C, 0x2AE);
+    lbl_10_bss_49388 = fn_1_45D0(__OSCurrHeap, 0x173C, lbl_10_data_57C, 0x2AE);
     fn_1_3CF0((struct fn_1_3CF0_Mgr *)lbl_10_bss_49388, 0x80);
     fn_1_5124(lbl_10_bss_49384, lbl_10_bss_49388);
     fn_1_411A4(1);
@@ -1793,8 +1793,8 @@ void _prolog(void) {
     fn_1_52070(0x140);
     if (!(state->unk_94 & 0x02000000) && !(state->unk_94 & 0x80000000)) {
         heap = fn_1_4404();
-        size = OSCheckHeap(lbl_801A6410) - 0x10000;
-        lbl_10_data_578 = (void *)fn_1_45D0(lbl_801A6410, size, lbl_10_data_57C, 0x2ED);
+        size = OSCheckHeap(__OSCurrHeap) - 0x10000;
+        lbl_10_data_578 = (void *)fn_1_45D0(__OSCurrHeap, size, lbl_10_data_57C, 0x2ED);
         fn_1_46BA0(lbl_10_data_578, size);
         fn_1_46A8C((fn_1_46ED8() & ~0x1F) - lbl_10_bss_10);
         fn_1_465D0("vehicle/vehicle_sel.arc.lz", 2);
@@ -2000,9 +2000,9 @@ void _epilog(void) {
         fn_10_96F8(lbl_10_bss_493A0, lbl_10_bss_4EEC0);
     }
 
-    fn_1_46B4(lbl_801A6410, lbl_10_bss_4, lbl_10_data_57C, 0x424);
-    fn_1_46B4(lbl_801A6410, lbl_10_bss_49380, lbl_10_data_57C, 0x425);
-    fn_1_46B4(lbl_801A6410, lbl_10_bss_0, lbl_10_data_57C, 0x426);
+    fn_1_46B4(__OSCurrHeap, lbl_10_bss_4, lbl_10_data_57C, 0x424);
+    fn_1_46B4(__OSCurrHeap, lbl_10_bss_49380, lbl_10_data_57C, 0x425);
+    fn_1_46B4(__OSCurrHeap, lbl_10_bss_0, lbl_10_data_57C, 0x426);
 
     fn_1_435C((void *)(lbl_10_bss_49384));
     fn_1_41A8();
@@ -4008,8 +4008,8 @@ void fn_10_5230(void) {
         fn_1_FE004();
     }
     heap = fn_1_4404();
-    size = OSCheckHeap(lbl_801A6410) - 0x10000;
-    lbl_10_data_578 = (void *)fn_1_45D0(lbl_801A6410, size, lbl_10_data_57C, VERSION_SELECT(0xC60, 0xC60, 0xC59));
+    size = OSCheckHeap(__OSCurrHeap) - 0x10000;
+    lbl_10_data_578 = (void *)fn_1_45D0(__OSCurrHeap, size, lbl_10_data_57C, VERSION_SELECT(0xC60, 0xC60, 0xC59));
     fn_1_46BA0(lbl_10_data_578, size);
     if (gs->unk_94 & 0x02000000) {
         s32 kinds[10] = {0, 0x25, 0x26, 0x27, 0x28, 0x29, 0x2A, 0x2B, 0x2C, 0x2D};
@@ -6802,8 +6802,8 @@ s16 fn_10_B2C8(fn_10_B2C8_Obj_1_bss_8B3A0 *arg0) {
             fn_1_A2D84(0xA9010100);
             if (lbl_10_data_578 == (void *)-1) {
                 heap = fn_1_4404();
-                size = OSCheckHeap(lbl_801A6410) - 0x10000;
-                lbl_10_data_578 = (void *)fn_1_45D0(lbl_801A6410, size, lbl_10_data_57C, SEL_LATE_LINE(0x16AD));
+                size = OSCheckHeap(__OSCurrHeap) - 0x10000;
+                lbl_10_data_578 = (void *)fn_1_45D0(__OSCurrHeap, size, lbl_10_data_57C, SEL_LATE_LINE(0x16AD));
                 if (size > 0x1E000) {
                     fn_1_46BA0(lbl_10_data_578, size);
                     lbl_10_bss_C = 0;
@@ -7077,7 +7077,7 @@ void fn_10_C298(fn_10_C298_SelObject *self, int index) {
 void fn_10_C2BC(void) {
     u32 value;
 
-    value = ((u32)fn_1_4630(lbl_801A6410, 0x20700, lbl_10_data_57C, SEL_LATE_LINE(0x1766)));
+    value = ((u32)fn_1_4630(__OSCurrHeap, 0x20700, lbl_10_data_57C, SEL_LATE_LINE(0x1766)));
     (*(u32 (*)[2])&lbl_10_bss_5565C)[0] = value;
     fn_1_130EE8(lbl_10_bss_49384, lbl_10_bss_49388);
     lbl_10_bss_14 = (-1);
@@ -7169,7 +7169,7 @@ void fn_10_C49C(void) {
         }
     }
     fn_1_131004();
-    fn_1_46B4(lbl_801A6410, (void *)((*(u32 (*)[2])&lbl_10_bss_5565C)[0]), lbl_10_data_57C, SEL_LATE_LINE(0x17a0));
+    fn_1_46B4(__OSCurrHeap, (void *)((*(u32 (*)[2])&lbl_10_bss_5565C)[0]), lbl_10_data_57C, SEL_LATE_LINE(0x17a0));
 }
 /* fzgx:end fn_10_C49C */
 
@@ -7199,7 +7199,7 @@ void fn_10_C5E0(void **handle) {
 
     level = fn_1_4404();
     if (*handle != (void *)-1) {
-        fn_1_46B4(lbl_801A6410, *handle, lbl_10_data_57C, SEL_LATE_LINE(0x181E));
+        fn_1_46B4(__OSCurrHeap, *handle, lbl_10_data_57C, SEL_LATE_LINE(0x181E));
         *handle = (void *)-1;
     }
     OSSetCurrentHeap(level);

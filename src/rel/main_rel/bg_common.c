@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
 #include "fpscr.h"
+#include "dolphin/os/OSAlloc.h"
 #include <dolphin/os/OSThread.h>
 #include "types.h"
 #include "version.h"
@@ -119,7 +120,6 @@ extern void fn_1_1088B8(void *arg);
 extern void lbl_8006DBAC(void *arg);
 extern void lbl_8006E1B0(void *arg0, void *arg1);
 extern void fn_1_107F74(void *arg0, int arg1);
-extern u32 lbl_801A6410;
 extern u32 lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
 extern void OSCancelThread(void *arg0);
@@ -688,7 +688,6 @@ extern void fn_1_1088B8(void *arg);
 extern void lbl_8006DBAC(void *arg);
 extern void lbl_8006E1B0(void *arg0, void *arg1);
 extern void fn_1_107F74(void *arg0, int arg1);
-extern u32 lbl_801A6410;
 extern u32 lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
 extern void OSCancelThread(void *arg0);
@@ -1181,7 +1180,6 @@ extern void fn_1_1088B8(void *arg);
 extern void lbl_8006DBAC(void *arg);
 extern void lbl_8006E1B0(void *arg0, void *arg1);
 extern void fn_1_107F74(void *arg0, int arg1);
-extern u32 lbl_801A6410;
 extern u32 lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
 extern void OSCancelThread(void *arg0);
@@ -1337,7 +1335,6 @@ extern void fn_1_1088B8(void *arg);
 extern void lbl_8006DBAC(void *arg);
 extern void lbl_8006E1B0(void *arg0, void *arg1);
 extern void fn_1_107F74(void *arg0, int arg1);
-extern u32 lbl_801A6410;
 extern u32 lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
 extern void OSCancelThread(void *arg0);
@@ -1663,7 +1660,6 @@ extern void fn_1_1088B8(void *arg);
 extern void lbl_8006DBAC(void *arg);
 extern void lbl_8006E1B0(void *arg0, void *arg1);
 extern void fn_1_107F74(void *arg0, int arg1);
-extern u32 lbl_801A6410;
 extern u32 lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
 extern void OSCancelThread(void *arg0);
@@ -2152,17 +2148,17 @@ void fn_1_10688C(void) {
         OSReport("already allocated jpeg_decode_ram!\n");
     } else {
         lbl_1_bss_85284 =
-            fn_1_45D0(lbl_801A6410, lbl_1_bss_85B80, lbl_1_data_3F34C, BG_COMMON_LINE(0x847));
+            fn_1_45D0(__OSCurrHeap, lbl_1_bss_85B80, lbl_1_data_3F34C, BG_COMMON_LINE(0x847));
     }
     size = GXGetTexBufferSize(0x80, 0x80, 6, 0, 0);
     lbl_1_bss_85B84 = size;
     if (lbl_1_data_3F284[0] != 0 || lbl_1_data_3F284[1] != 0 || lbl_1_bss_85280 != 0) {
         OSReport("already allocated jpeg_buff!\n");
     } else {
-        lbl_1_data_3F284[0] = fn_1_4630(lbl_801A6410, size, lbl_1_data_3F34C, BG_COMMON_LINE(0x84F));
+        lbl_1_data_3F284[0] = fn_1_4630(__OSCurrHeap, size, lbl_1_data_3F34C, BG_COMMON_LINE(0x84F));
         lbl_1_data_3F284[1] =
-            fn_1_4630(lbl_801A6410, lbl_1_bss_85B84, lbl_1_data_3F34C, BG_COMMON_LINE(0x850));
-        lbl_1_bss_85280 = fn_1_4630(lbl_801A6410, 0x4000, lbl_1_data_3F34C, BG_COMMON_LINE(0x851));
+            fn_1_4630(__OSCurrHeap, lbl_1_bss_85B84, lbl_1_data_3F34C, BG_COMMON_LINE(0x850));
+        lbl_1_bss_85280 = fn_1_4630(__OSCurrHeap, 0x4000, lbl_1_data_3F34C, BG_COMMON_LINE(0x851));
     }
     lbl_1_bss_85B88 = 0;
     lbl_1_bss_85B89 = 0;
@@ -2194,15 +2190,15 @@ void fn_1_106B68(void) {
     }
 
     data = lbl_1_data_3F284;
-    fn_1_46B4(lbl_801A6410, data[1], (*(u8 (*)[12])&lbl_1_data_3F34C), BG_COMMON_LINE(0x8a5));
-    fn_1_46B4(lbl_801A6410, data[0], (*(u8 (*)[12])&lbl_1_data_3F34C), BG_COMMON_LINE(0x8a6));
+    fn_1_46B4(__OSCurrHeap, data[1], (*(u8 (*)[12])&lbl_1_data_3F34C), BG_COMMON_LINE(0x8a5));
+    fn_1_46B4(__OSCurrHeap, data[0], (*(u8 (*)[12])&lbl_1_data_3F34C), BG_COMMON_LINE(0x8a6));
 
     data[1] = 0;
     data[0] = 0;
-    fn_1_46B4(lbl_801A6410, lbl_1_bss_85280, (*(u8 (*)[12])&lbl_1_data_3F34C), BG_COMMON_LINE(0x8a9));
+    fn_1_46B4(__OSCurrHeap, lbl_1_bss_85280, (*(u8 (*)[12])&lbl_1_data_3F34C), BG_COMMON_LINE(0x8a9));
 
     lbl_1_bss_85280 = 0;
-    fn_1_46B4(lbl_801A6410, lbl_1_bss_85284, (*(u8 (*)[12])&lbl_1_data_3F34C), BG_COMMON_LINE(0x8ab));
+    fn_1_46B4(__OSCurrHeap, lbl_1_bss_85284, (*(u8 (*)[12])&lbl_1_data_3F34C), BG_COMMON_LINE(0x8ab));
     lbl_1_bss_85284 = 0;
     fn_1_469BC();
 

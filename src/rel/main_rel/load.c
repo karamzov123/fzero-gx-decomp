@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 #include "dolphin/dvd.h"
 #include "sdk_addresses.h"
 
@@ -72,7 +73,6 @@ extern s32 ARCConvertPathToEntrynum(ArcInfo *info, const char *path);
 
 extern void fn_1_D3214(void);
 extern void fn_1_3BDC(u32 arg0);
-extern u32 lbl_801A6410;
 extern u32 fn_1_4630();
 extern void fn_1_46B4(int heap, void *allocation, const char *file, int line);
 extern u32 lbl_1_bss_958[2];
@@ -763,7 +763,7 @@ void fn_1_464BC(ArcInfo *info, u32 index, char *name, u32 size) {
 
     base = info->entries;
     entry = &base[index];
-    path = (char *)fn_1_4630(lbl_801A6410, size, "load.c", 0x3f4);
+    path = (char *)fn_1_4630(__OSCurrHeap, size, "load.c", 0x3f4);
     value = entry->name;
     strcpy(name, info->strings + (value & 0x00ffffff));
 
@@ -781,7 +781,7 @@ void fn_1_464BC(ArcInfo *info, u32 index, char *name, u32 size) {
         }
     }
 
-    fn_1_46B4(lbl_801A6410, path, "load.c", 0x402);
+    fn_1_46B4(__OSCurrHeap, path, "load.c", 0x402);
 }
 
 /* Queues a file load; kinds 1, 3 and 5 become 2, 4 and 6 while lbl_1_bss_3DD28 is set. */

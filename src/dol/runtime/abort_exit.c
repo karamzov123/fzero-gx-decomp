@@ -1,8 +1,8 @@
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 
 
 /* --- dol/__sys_alloc.c --- */
-extern u32 lbl_801A6410;
 extern char lbl_80094E48[54];
 extern void OSReport(const char *, ...);
 extern u32 OSGetArenaLo(void);

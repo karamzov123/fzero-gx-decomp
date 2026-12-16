@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/customize/emblem_editor.h"
@@ -50,7 +51,6 @@ typedef struct Tool {
 
 extern const FontDrawPacket lbl_1_rodata_26F8;
 extern GamePad lbl_1_bss_9F8[4];
-extern u32 lbl_801A6410;
 extern s32 lbl_801A66B4;
 extern s32 lbl_3_bss_A1798;
 extern s32 lbl_3_bss_A179C;
@@ -214,7 +214,7 @@ static inline void toolkit_init(Toolkit *toolkit) {
 void fn_3_1857C(void) {
     toolkit_init(&TOOLKIT);
     TOOLKIT.port = 0;
-    lbl_3_bss_A2454 = fn_1_45D0(lbl_801A6410, 0x2000, "toolkit.c", VERSION_SELECT(0x8C, 0x8D, 0x8C));
+    lbl_3_bss_A2454 = fn_1_45D0(__OSCurrHeap, 0x2000, "toolkit.c", VERSION_SELECT(0x8C, 0x8D, 0x8C));
     lbl_3_bss_A2458[0] = 1;
 }
 
@@ -650,7 +650,7 @@ void fn_3_18960(s16 time) {
 }
 
 void fn_3_19C50(void) {
-    fn_1_46B4(lbl_801A6410, lbl_3_bss_A2454, "toolkit.c", VERSION_SELECT(0x294, 0x297, 0x294));
+    fn_1_46B4(__OSCurrHeap, lbl_3_bss_A2454, "toolkit.c", VERSION_SELECT(0x294, 0x297, 0x294));
 }
 
 u8 fn_3_19C94(void) {

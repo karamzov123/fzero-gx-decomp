@@ -14,7 +14,7 @@ Obj_1_bss_6EA88 lbl_1_bss_6EA88 __attribute__((aligned(8)));
 struct fn_1_9F870_lbl_801A6410 {
     u32 unk_0;
 };
-extern struct fn_1_9F870_lbl_801A6410 lbl_801A6410;
+extern struct fn_1_9F870_lbl_801A6410 __OSCurrHeap;
 extern u32 lbl_801A6D00;
 extern void fn_1_9F164(void *);
 extern void fn_1_9F4B4(void *);
@@ -67,11 +67,11 @@ void fn_1_9F7DC(void) {
     p_lbl_1_bss_6EA88 = (struct fn_1_9F7DC_lbl_1_bss_6EA88 *)&lbl_1_bss_6EA88;
 
     p_lbl_1_bss_6EA88->unk_0 =
-        fn_1_45D0((*(struct fn_1_9F7DC_lbl_801A6410 *)&lbl_801A6410).unk_0, 0x4000, "ptclput.c", 0x4c1);
+        fn_1_45D0((*(struct fn_1_9F7DC_lbl_801A6410 *)&__OSCurrHeap).unk_0, 0x4000, "ptclput.c", 0x4c1);
     p_lbl_1_bss_6EA88->unk_4 =
-        fn_1_45D0((*(struct fn_1_9F7DC_lbl_801A6410 *)&lbl_801A6410).unk_0, 0x4000, "ptclput.c", 0x4c2);
+        fn_1_45D0((*(struct fn_1_9F7DC_lbl_801A6410 *)&__OSCurrHeap).unk_0, 0x4000, "ptclput.c", 0x4c2);
     p_lbl_1_bss_6EA88->unk_8 =
-        fn_1_45D0((*(struct fn_1_9F7DC_lbl_801A6410 *)&lbl_801A6410).unk_0, 0x1800, "ptclput.c", 0x4c3);
+        fn_1_45D0((*(struct fn_1_9F7DC_lbl_801A6410 *)&__OSCurrHeap).unk_0, 0x1800, "ptclput.c", 0x4c3);
 }
 /* fzgx:end fn_1_9F7DC */
 
@@ -85,9 +85,9 @@ struct fn_1_9F870_lbl_1_bss_6EA88 {
 void fn_1_9F870(void) {
     struct fn_1_9F870_lbl_1_bss_6EA88 *p_lbl_1_bss_6EA88;
     p_lbl_1_bss_6EA88 = (struct fn_1_9F870_lbl_1_bss_6EA88 *)&lbl_1_bss_6EA88;
-    fn_1_46B4(lbl_801A6410.unk_0, p_lbl_1_bss_6EA88->unk_0, "ptclput.c", 1226);
-    fn_1_46B4(lbl_801A6410.unk_0, p_lbl_1_bss_6EA88->unk_4, "ptclput.c", 1227);
-    fn_1_46B4(lbl_801A6410.unk_0, p_lbl_1_bss_6EA88->unk_8, "ptclput.c", 1228);
+    fn_1_46B4(__OSCurrHeap.unk_0, p_lbl_1_bss_6EA88->unk_0, "ptclput.c", 1226);
+    fn_1_46B4(__OSCurrHeap.unk_0, p_lbl_1_bss_6EA88->unk_4, "ptclput.c", 1227);
+    fn_1_46B4(__OSCurrHeap.unk_0, p_lbl_1_bss_6EA88->unk_8, "ptclput.c", 1228);
 }
 /* fzgx:end fn_1_9F870 */
 

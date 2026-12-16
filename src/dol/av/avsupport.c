@@ -1,5 +1,6 @@
 /* Small wrappers between the loader and the display code: texture binding, the heap and one DVD file. */
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 
 typedef struct AvDispTexObject {
     u32 flags;
@@ -23,7 +24,6 @@ typedef struct DVDFileInfo {
 
 DVDFileInfo lbl_8019E210;
 
-extern u32 lbl_801A6410;
 
 extern void fn_800718BC(AvDispTexObject *, void *, AvDispTexEntry *);
 extern u32 OSAllocFromHeap(u32, u32);
@@ -43,11 +43,11 @@ void fn_80071C04(AvDispTexObject *obj, AvDispTexEntry *entry) {
 }
 
 void fn_80071C64(u32 arg0) {
-    OSAllocFromHeap(lbl_801A6410, arg0);
+    OSAllocFromHeap(__OSCurrHeap, arg0);
 }
 
 void fn_80071C8C(u32 arg0) {
-    OSFreeToHeap(lbl_801A6410, arg0);
+    OSFreeToHeap(__OSCurrHeap, arg0);
 }
 
 DVDFileInfo *fn_80071CB4(void) {

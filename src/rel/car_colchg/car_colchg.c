@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 #include "game/vec3.h"
 #include "dolphin/gx/GXStruct.h"
 
@@ -93,7 +94,6 @@ extern void (*lbl_1_bss_71680)(void);
 extern void (*lbl_1_bss_71684)(void);
 extern void (*lbl_1_bss_71688)(void);
 extern void (*lbl_1_bss_7168C)(void);
-extern u32 lbl_801A6410;
 extern u32 lbl_801A66A0;
 extern ColorEntry *lbl_1_data_1FB6C[];
 extern const PanelTemplate lbl_1_rodata_26F8;
@@ -184,16 +184,16 @@ u32 lbl_9_bss_E0[2];
 void _prolog(void) {
     s16 i;
 
-    lbl_9_bss_8 = fn_1_4630(lbl_801A6410, 0x10, "car_colchg.c", 0x93);
-    lbl_9_bss_4 = fn_1_4630(lbl_801A6410, 0xAE40, "car_colchg.c", 0x94);
+    lbl_9_bss_8 = fn_1_4630(__OSCurrHeap, 0x10, "car_colchg.c", 0x93);
+    lbl_9_bss_4 = fn_1_4630(__OSCurrHeap, 0xAE40, "car_colchg.c", 0x94);
     for (i = 0; i < 0x29; i++) {
         lbl_9_bss_4[i].unk_324 = -1;
     }
-    lbl_9_bss_0 = fn_1_45D0(lbl_801A6410, fn_1_7BA08(0x20, 0x20, 0x40), "car_colchg.c", 0x96);
+    lbl_9_bss_0 = fn_1_45D0(__OSCurrHeap, fn_1_7BA08(0x20, 0x20, 0x40), "car_colchg.c", 0x96);
     fn_1_7BA48(lbl_9_bss_0);
-    lbl_9_bss_C = fn_1_45D0(lbl_801A6410, 0x173C, "car_colchg.c", 0x97);
+    lbl_9_bss_C = fn_1_45D0(__OSCurrHeap, 0x173C, "car_colchg.c", 0x97);
     fn_1_3CF0(lbl_9_bss_C, 0x80);
-    lbl_9_bss_10 = fn_1_45D0(lbl_801A6410, 0x173C, "car_colchg.c", 0x98);
+    lbl_9_bss_10 = fn_1_45D0(__OSCurrHeap, 0x173C, "car_colchg.c", 0x98);
     fn_1_3CF0(lbl_9_bss_10, 0x80);
     fn_1_5124(lbl_9_bss_C, lbl_9_bss_10);
     lbl_1_bss_970.unk_0 = 0;
@@ -247,9 +247,9 @@ void _epilog(void) {
     fn_1_41A8();
     fn_1_435C(lbl_9_bss_10);
     fn_1_41A8();
-    fn_1_46B4(lbl_801A6410, lbl_9_bss_0, "car_colchg.c", 0xDA);
+    fn_1_46B4(__OSCurrHeap, lbl_9_bss_0, "car_colchg.c", 0xDA);
     fn_1_6400();
-    fn_1_46B4(lbl_801A6410, (u32)lbl_9_bss_8, "car_colchg.c", 0xDC);
+    fn_1_46B4(__OSCurrHeap, (u32)lbl_9_bss_8, "car_colchg.c", 0xDC);
 }
 /* fzgx:end _epilog */
 

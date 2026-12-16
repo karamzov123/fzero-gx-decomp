@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/face.h"
@@ -14,7 +15,6 @@ u32 lbl_1_bss_7ACE8 = 0;
 u32 lbl_1_bss_7ACEC;
 u32 lbl_1_bss_7ACF0;
 
-extern u32 lbl_801A6410;
 extern u32 lbl_1_data_20D1C[];
 extern void *fn_1_45D0(u32, u32, const char *, u32);
 extern u32 fn_80008F88(void*, u32);
@@ -138,7 +138,7 @@ s32 fn_1_D123C(u8 arg0) {
     if (lbl_1_bss_7ACE0[arg0] != 0) {
         entry = (u32 *)lbl_1_bss_7ACE0[arg0];
     } else {
-        entry = fn_1_45D0(lbl_801A6410, ((size + 0x1F) & ~0x1F) + 0x20, "face.c", 0xD2);
+        entry = fn_1_45D0(__OSCurrHeap, ((size + 0x1F) & ~0x1F) + 0x20, "face.c", 0xD2);
     }
     aligned = (u32 *)(((u32)entry + 0x3F) & ~0x1F);
     DCInvalidateRange(aligned, (void *)size);
@@ -178,7 +178,7 @@ s32 fn_1_D123C(u8 arg0) {
     if (lbl_1_bss_7ACDC[arg0] != 0) {
         entry2 = (AvModelArchive *)lbl_1_bss_7ACDC[arg0];
     } else {
-        entry2 = fn_1_45D0(lbl_801A6410, ((size2 + 0x1F) & ~0x1F) + 0x20, "face.c", 0x121);
+        entry2 = fn_1_45D0(__OSCurrHeap, ((size2 + 0x1F) & ~0x1F) + 0x20, "face.c", 0x121);
     }
     aligned2 = (u32 *)((u8 *)entry2 + 0x20);
     DCInvalidateRange(aligned2, (void *)size2);
@@ -197,7 +197,7 @@ void fn_1_D1780(void) {
     u32 result;
 
     lbl_1_bss_7ACEC = 0x40000;
-    result = (u32)fn_1_45D0(lbl_801A6410, 0x40000, "face.c", 0x14a);
+    result = (u32)fn_1_45D0(__OSCurrHeap, 0x40000, "face.c", 0x14a);
     lbl_1_bss_7ACF0 = result;
     lbl_1_data_3D924 = fn_80008F88((void*)result, result + lbl_1_bss_7ACEC);
 }
@@ -206,7 +206,7 @@ void fn_1_D1780(void) {
 /* fzgx:begin fn_1_D17E8 */
 void fn_1_D17E8(void) {
     OSDestroyHeap(lbl_1_data_3D924);
-    fn_1_46B4(lbl_801A6410, lbl_1_bss_7ACF0, "face.c", 0x152);
+    fn_1_46B4(__OSCurrHeap, lbl_1_bss_7ACF0, "face.c", 0x152);
     lbl_1_data_3D924 = -1;
 }
 /* fzgx:end fn_1_D17E8 */
@@ -232,12 +232,12 @@ void fn_1_D1848(void) {
 
     
     fn_1_D2F50();
-    lbl_1_bss_7ACD8 = (Obj_1_bss_7ACD8_Target *)fn_1_4630(lbl_801A6410, 6 * sizeof(*obj), "face.c", 0x15F);
+    lbl_1_bss_7ACD8 = (Obj_1_bss_7ACD8_Target *)fn_1_4630(__OSCurrHeap, 6 * sizeof(*obj), "face.c", 0x15F);
     lbl_1_bss_7ACE8 = 0;
     idx = fn_1_86624();
     lbl_1_bss_7ACE4 = idx;
-    lbl_1_bss_7ACDC = (void **)fn_1_4630(lbl_801A6410, idx * sizeof(void *), "face.c", 0x173);
-    lbl_1_bss_7ACE0 = (void **)fn_1_4630(lbl_801A6410, lbl_1_bss_7ACE4 * sizeof(void *), "face.c", 0x174);
+    lbl_1_bss_7ACDC = (void **)fn_1_4630(__OSCurrHeap, idx * sizeof(void *), "face.c", 0x173);
+    lbl_1_bss_7ACE0 = (void **)fn_1_4630(__OSCurrHeap, lbl_1_bss_7ACE4 * sizeof(void *), "face.c", 0x174);
     texsize = GXGetTexBufferSize(0x40, 0x40, 5, 0, 0);
     obj = lbl_1_bss_7ACD8;
     for (i = 0; i < 6; i++) {
@@ -247,7 +247,7 @@ void fn_1_D1848(void) {
         obj->unk_4 = 0xFF;
         obj->unk_0 &= 0x7FFFFFFFu;
         obj->unk_0 &= ~0x40000000;
-        obj->texture = fn_1_45D0(lbl_801A6410, texsize, "face.c", 0x18A);
+        obj->texture = fn_1_45D0(__OSCurrHeap, texsize, "face.c", 0x18A);
         memset(obj->texture, 0, 4);
         obj++;
     }
@@ -488,7 +488,7 @@ void fn_1_D1F88(void) {
         obj = lbl_1_bss_7ACD8;
         for (; i < 6; i++, obj++) {
             if (obj->texture != NULL) {
-                fn_1_46B4(lbl_801A6410, (u32)obj->texture, "face.c", 0x271);
+                fn_1_46B4(__OSCurrHeap, (u32)obj->texture, "face.c", 0x271);
                 obj->texture = NULL;
             }
             if (i < lbl_1_bss_7ACE5) {
@@ -504,15 +504,15 @@ void fn_1_D1F88(void) {
             }
         }
         if (lbl_1_bss_7ACDC != 0) {
-            fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_7ACDC, "face.c", 0x277);
+            fn_1_46B4(__OSCurrHeap, (u32)lbl_1_bss_7ACDC, "face.c", 0x277);
             lbl_1_bss_7ACDC = 0;
         }
         if (lbl_1_bss_7ACE0 != 0) {
-            fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_7ACE0, "face.c", 0x278);
+            fn_1_46B4(__OSCurrHeap, (u32)lbl_1_bss_7ACE0, "face.c", 0x278);
             lbl_1_bss_7ACE0 = 0;
         }
         if (lbl_1_bss_7ACD8 != 0) {
-            fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_7ACD8, "face.c", 0x27B);
+            fn_1_46B4(__OSCurrHeap, (u32)lbl_1_bss_7ACD8, "face.c", 0x27B);
             lbl_1_bss_7ACD8 = 0;
         }
         fn_1_D2F84();
@@ -521,7 +521,6 @@ void fn_1_D1F88(void) {
 /* fzgx:end fn_1_D1F88 */
 
 /* fzgx:begin fn_1_D2110 */
-extern u32 lbl_801A6410;
 extern void *fn_1_45D0(u32, u32, const char *, u32);
 extern u32 fn_80008F88(void*, u32);
 extern void OSDestroyHeap(u32);

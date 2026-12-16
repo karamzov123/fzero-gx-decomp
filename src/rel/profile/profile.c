@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file. */
 #include "rel/profile/profile_modes.h"
+#include "dolphin/os/OSAlloc.h"
 #include "types.h"
 #include "version.h"
 #include "font.h"
@@ -21,7 +22,6 @@ struct Unk8B3A0 {
 
 extern struct Unk8B3A0 lbl_1_bss_8B3A0;
 extern u32 lbl_801A66B4;
-extern int lbl_801A6410;
 extern s16 lbl_1_bss_96A;
 extern void (*lbl_1_bss_7167C)(void);
 extern void (*lbl_1_bss_71680)(void);
@@ -3859,14 +3859,14 @@ void _prolog(void) {
     lbl_16_bss_A8[40] = &machine40;
     fn_1_4BB0();
     fn_8006CE1C(0.0f);
-    lbl_16_bss_14C = fn_1_45D0(lbl_801A6410, 0x9BC, "profile.c", VERSION_SELECT(162, 162, 159));
-    lbl_16_bss_150 = fn_1_45D0(lbl_801A6410, 0x9BC, "profile.c", VERSION_SELECT(163, 163, 160));
+    lbl_16_bss_14C = fn_1_45D0(__OSCurrHeap, 0x9BC, "profile.c", VERSION_SELECT(162, 162, 159));
+    lbl_16_bss_150 = fn_1_45D0(__OSCurrHeap, 0x9BC, "profile.c", VERSION_SELECT(163, 163, 160));
     fn_1_3CF0(lbl_16_bss_14C, 0x20);
     fn_1_3CF0(lbl_16_bss_150, 0x20);
     fn_1_435C(lbl_16_bss_14C);
     fn_1_435C(lbl_16_bss_150);
     fn_1_3F8C("DrawOrdSys", DrawOrdSys, 0, 14);
-    lbl_16_bss_0 = fn_1_45D0(lbl_801A6410, fn_1_7BA08(0x20, 0x20, 0x40), "profile.c", VERSION_SELECT(171, 171, 168));
+    lbl_16_bss_0 = fn_1_45D0(__OSCurrHeap, fn_1_7BA08(0x20, 0x20, 0x40), "profile.c", VERSION_SELECT(171, 171, 168));
     fn_1_7BA48(lbl_16_bss_0);
     fn_1_435C(lbl_16_bss_150);
     fn_1_3F8C("LightMain", LightMain, lbl_16_bss_0, 2);
@@ -3962,7 +3962,6 @@ extern s32 fn_1_F7BE4(s16);
 
 /* --- rel/profile/_epilog.c --- */
 
-extern int lbl_801A6410;
 extern u32 fn_1_412A0(u32);
 #include "rel/main_rel/task_manager.h"
 extern s32 fn_1_467F4(void);
@@ -4033,7 +4032,7 @@ void _epilog(void) {
     fn_1_41A8();
     fn_1_435C(lbl_16_bss_150);
     fn_1_41A8();
-    fn_1_46B4(lbl_801A6410, lbl_16_bss_0,
+    fn_1_46B4(__OSCurrHeap, lbl_16_bss_0,
               "profile.c", VERSION_SELECT(218, 221, 215));
     fn_1_469BC();
     while (fn_1_467F4() != 0) {

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 
 /* A modified Dolphin SDK OSAlloc: the heap state can be switched between eight saved contexts. */
 
@@ -33,7 +34,7 @@ typedef struct HeapContext {
 
 extern void OSReport(const char *msg, ...);
 
-volatile int lbl_801A6410 = -1;      /* __OSCurrHeap: declared volatile in the SDK source (OSAlloc.c) */
+volatile OSHeapHandle __OSCurrHeap = -1; /* __OSCurrHeap */
 HeapContext lbl_8015BE40[8]; /* saved heap contexts */
 HeapContext lbl_8015BEE0;    /* the state a context switch displaced */
 HeapDesc *lbl_801A6744;
@@ -43,7 +44,7 @@ void *lbl_801A6738;
 int lbl_801A6734;
 int lbl_801A6730;
 
-#define CurrHeap lbl_801A6410
+#define CurrHeap __OSCurrHeap
 #define HeapArray lbl_801A6744
 #define NumHeaps lbl_801A6740
 #define ArenaStart lbl_801A673C
@@ -469,12 +470,12 @@ long fn_80009CD4(void *ptr, u32 arg1, const char *file, int line) {
     if (v31 != 0) *(u32 *)v31 = v8;
     *(u32 *)(v12 + 8) = v8;
     if (lbl_801A6730 != -1) {
-        lbl_8015BE40[lbl_801A6730].currHeap = lbl_801A6410;
+        lbl_8015BE40[lbl_801A6730].currHeap = __OSCurrHeap;
         lbl_8015BE40[lbl_801A6730].heapArray = lbl_801A6744;
         lbl_8015BE40[lbl_801A6730].numHeaps = lbl_801A6740;
         lbl_8015BE40[lbl_801A6730].arenaStart = (void *)lbl_801A673C;
         lbl_8015BE40[lbl_801A6730].arenaEnd = (void *)lbl_801A6738;
-        lbl_801A6410 = lbl_8015BEE0.currHeap;
+        __OSCurrHeap = lbl_8015BEE0.currHeap;
         lbl_801A6744 = lbl_8015BEE0.heapArray;
         lbl_801A6740 = lbl_8015BEE0.numHeaps;
         lbl_801A673C = lbl_8015BEE0.arenaStart;

@@ -2774,7 +2774,7 @@ extern void lbl_8006E0A4(void *);
 extern void lbl_8006E0B4(f32, f32, f32);
 extern void lbl_8006E1B0(void *, void *);
 extern void lbl_8006E1D8(Vec3 *, f32, f32, f32);
-extern u32 lbl_801A6410;
+extern u32 __OSCurrHeap;
 extern u32 lbl_801A66A0;
 extern Cam892FC *lbl_801A66CC;
 extern u8 *lbl_801A6D00;
@@ -3506,7 +3506,7 @@ static f32 depth_fade_far(f32 z, f64 absZ) {
 }
 
 /* VIEWS */
-#define lbl_801A6410 (*(void * *)&lbl_801A6410)
+#define __OSCurrHeap (*(void * *)&__OSCurrHeap)
 #define lbl_801A6D00 (*(void * *)&lbl_801A6D00)
 /* car_test.c: the machine test scene (main.rel, one translation unit) */
 
@@ -3797,7 +3797,7 @@ void *fn_1_7F254(void *arg0, s16 arg1) {
     if (!(record->unk_0 & 0x40000000)) {
         fn_1_12AB38(lbl_1_data_1FFE4);
         size = count * 0x30;
-        result = fn_1_45D0(lbl_801A6410, size, lbl_1_data_1FFF0, 0x1d5);
+        result = fn_1_45D0(__OSCurrHeap, size, lbl_1_data_1FFF0, 0x1d5);
         fn_80008BEC(result, 0, size);
         fn_1_80F80(result, record->unk_81A0, arg1);
         fn_1_12AB38(lbl_1_data_1FFF8);
@@ -3812,13 +3812,13 @@ void *fn_1_7F254(void *arg0, s16 arg1) {
             part++;
         }
         size = 3 * 0x30;
-        result = fn_1_45D0(lbl_801A6410, size, lbl_1_data_1FFF0, 0x1e2);
+        result = fn_1_45D0(__OSCurrHeap, size, lbl_1_data_1FFF0, 0x1e2);
         fn_80008BEC(result, 0, size);
         fn_1_1502BC(result, parts, arg1);
     }
     return result;
 }
-#undef lbl_801A6410
+#undef __OSCurrHeap
 #undef lbl_801A6D00
 #undef DEG_TO_S16
 #undef HW_F32
@@ -3837,7 +3837,7 @@ void fn_1_7F3AC(Car *car, u32 lab_unused0, u32 lab_unused1, u32 lab_unused2) {
         } else {
             fn_1_810E4((u32)car->unk_3A4);
         }
-        fn_1_46B4(lbl_801A6410, (u32)car->unk_3A4, (const char *)(&lbl_1_data_1FFF0), 0x1F7);
+        fn_1_46B4(__OSCurrHeap, (u32)car->unk_3A4, (const char *)(&lbl_1_data_1FFF0), 0x1F7);
         car->unk_3A4 = 0;
     }
 }
@@ -3947,7 +3947,7 @@ void *fn_1_7F58C(s16 car_type, void *car, u8 suffix, s32 initialize) {
 /* fzgx:begin fn_1_7F658 */
 /* VIEWS2 */
 /* VIEWS */
-#define lbl_801A6410 (*(struct fn_1_7F658_lbl_801A6410 *)&lbl_801A6410)
+#define __OSCurrHeap (*(struct fn_1_7F658_lbl_801A6410 *)&__OSCurrHeap)
 static inline s8 fn_1_7F658_busy(Car *car) {
     s32 i;
 
@@ -3994,7 +3994,7 @@ static inline void fn_1_7F658_freeE2(Car *car) {
         }
         v0 = (u32)car->lods[i].models;
         if (v0 != 0) {
-            fn_1_46B4(lbl_801A6410.unk_0, v0, (void *)((const char *)lbl_1_data_1FFF0), 0x290);
+            fn_1_46B4(__OSCurrHeap.unk_0, v0, (void *)((const char *)lbl_1_data_1FFF0), 0x290);
             car->lods[i].models = 0;
         }
         i++;
@@ -4010,7 +4010,7 @@ void fn_1_7F658(Car *arg0) {
     if (arg0 != 0) {
         flag = fn_1_7F658_busy(arg0);
         if (flag) {
-            p_lbl_801A6410 = &lbl_801A6410;
+            p_lbl_801A6410 = &__OSCurrHeap;
             v1 = 0;
             while (v1 < 8) {
                 v0 = arg0->unk_3C0[v1];
@@ -4021,7 +4021,7 @@ void fn_1_7F658(Car *arg0) {
                 }
                 v1++;
             }
-            p_lbl_801A6410 = &lbl_801A6410;
+            p_lbl_801A6410 = &__OSCurrHeap;
             v1 = 0;
             while (v1 < 5) {
                 v0 = arg0->unk_400[v1];
@@ -4036,7 +4036,7 @@ void fn_1_7F658(Car *arg0) {
             fn_1_7F658_freeE2(arg0);
             v0 = (u32)arg0->parts;
             if (v0 != 0) {
-                fn_1_46B4(lbl_801A6410.unk_0, v0, (void *)((const char *)lbl_1_data_1FFF0), 0x292);
+                fn_1_46B4(__OSCurrHeap.unk_0, v0, (void *)((const char *)lbl_1_data_1FFF0), 0x292);
                 arg0->parts = 0;
             }
             if (&arg0->unk_394 != 0) {
@@ -4055,7 +4055,7 @@ void fn_1_7F658(Car *arg0) {
                     } else {
                         fn_1_810E4((u32)arg0->unk_3A4);
                     }
-                    fn_1_46B4(lbl_801A6410.unk_0, (u32)arg0->unk_3A4, (void *)((const char *)lbl_1_data_1FFF0), 0x1F7);
+                    fn_1_46B4(__OSCurrHeap.unk_0, (u32)arg0->unk_3A4, (void *)((const char *)lbl_1_data_1FFF0), 0x1F7);
                     arg0->unk_3A4 = 0;
                 }
             }
@@ -4063,7 +4063,7 @@ void fn_1_7F658(Car *arg0) {
         }
     }
 }
-#undef lbl_801A6410
+#undef __OSCurrHeap
 /* fzgx:end fn_1_7F658 */
 
 /* fzgx:begin fn_1_7F934 */
@@ -4091,7 +4091,7 @@ void fn_1_7F954(Car *arg0, u32 arg1) {
     v1++;
 }
     }
-    fn_1_46B4((*((struct fn_1_7F954_lbl_801A6410 *)&lbl_801A6410)).unk_0, (u32)arg0, (const char *)&lbl_1_data_1FFF0, 691);
+    fn_1_46B4((*((struct fn_1_7F954_lbl_801A6410 *)&__OSCurrHeap)).unk_0, (u32)arg0, (const char *)&lbl_1_data_1FFF0, 691);
     v3 = lbl_1_bss_6D82C;
     v4 = v3;
     if (v3 != 0) {
@@ -4115,7 +4115,7 @@ void fn_1_7FA04(Car *arg0) {
     v1++;
     v0++;
     }
-    fn_1_46B4((*((struct fn_1_7FA04_lbl_801A6410 *)&lbl_801A6410)).unk_0, (u32)arg0, (const char *)&lbl_1_data_1FFF0, 709);
+    fn_1_46B4((*((struct fn_1_7FA04_lbl_801A6410 *)&__OSCurrHeap)).unk_0, (u32)arg0, (const char *)&lbl_1_data_1FFF0, 709);
     v2 = lbl_1_bss_6D82C;
     v3 = v2;
     if (v2 != 0) {
@@ -4558,7 +4558,7 @@ void fn_1_80294(Fn80294Entry *entry, Car *car, s32 arg2) {
         car->unk_3B0 = fn_80077BD4((void *)model);
         car->unk_3B4 = fn_1_80294_share(&car->unk_3B0);
         count = model->count;
-        list = fn_1_45D0((void *)lbl_801A6410, count * 4, (void *)lbl_1_data_1FFF0, 0x49B);
+        list = fn_1_45D0((void *)__OSCurrHeap, count * 4, (void *)lbl_1_data_1FFF0, 0x49B);
         for (m = 0; m < count; m++) {
             list[m] = model->entries[m].unk_0;
         }
@@ -4573,7 +4573,7 @@ void fn_1_80294(Fn80294Entry *entry, Car *car, s32 arg2) {
         fn_1_12A7C4(fmi, car, 0x320);
     }
     if (car->limit != 0 && car->parts == NULL) {
-        car->parts = fn_1_45D0((void *)lbl_801A6410, car->limit * 0x30, (void *)lbl_1_data_1FFF0, 0x4C0);
+        car->parts = fn_1_45D0((void *)__OSCurrHeap, car->limit * 0x30, (void *)lbl_1_data_1FFF0, 0x4C0);
     }
     fn_1_12AB38((void *)lbl_1_data_1FFF8);
     car->unk_390 |= 0x400000;
@@ -5379,7 +5379,7 @@ void fn_1_82724(void *arg0, void *arg1, CarInitInput *input, u32 count, u32 arg4
     if (count > 30)
         count = 30;
     if (lbl_1_bss_6D83C == 0 && lbl_1_bss_6D844 == 0) {
-    u32 *heap = &lbl_801A6410;
+    u32 *heap = &__OSCurrHeap;
     lbl_1_bss_6D834 = 0;
     lbl_1_bss_6D830 = 0;
     lbl_1_bss_6D83C = fn_1_4630(*heap, count * 0x440, data + 0xe18, 0x7a1);
@@ -5391,7 +5391,7 @@ void fn_1_82724(void *arg0, void *arg1, CarInitInput *input, u32 count, u32 arg4
             lbl_1_bss_6D848++;
     }
     if (lbl_1_bss_6D848 != 0) {
-        lbl_1_bss_6D840 = fn_1_4630(lbl_801A6410, lbl_1_bss_6D848 * 0xa20, data + 0xe18, 0x7aa);
+        lbl_1_bss_6D840 = fn_1_4630(__OSCurrHeap, lbl_1_bss_6D848 * 0xa20, data + 0xe18, 0x7aa);
     }
     fn_1_818BC((void *)input, count, arg4);
     qsort(lbl_1_bss_6D83C, count, 0x440, fn_1_818AC);
@@ -5409,7 +5409,7 @@ void fn_1_82724(void *arg0, void *arg1, CarInitInput *input, u32 count, u32 arg4
         event.runtime = runtime;
         fn_1_58E3C(&event);
     }
-    shadow = fn_1_4630(lbl_801A6410, count * 0x4c, data + 0xe18, 0x7cc);
+    shadow = fn_1_4630(__OSCurrHeap, count * 0x4c, data + 0xe18, 0x7cc);
     {
         int shadowMode = lbl_1_bss_6D84A;
         lbl_1_bss_6D844 = shadow;
@@ -5424,13 +5424,13 @@ void fn_1_82724(void *arg0, void *arg1, CarInitInput *input, u32 count, u32 arg4
     }
     if (lbl_1_bss_960 == 2 || lbl_1_bss_960 == 14) {
         if (lbl_1_bss_8B3A0.unk_0 == 1 || lbl_1_bss_8B3A0.unk_0 == 3 || lbl_1_bss_8B3A0.unk_0 == 2) {
-            fn_1_FC414(lbl_1_bss_6D828 = fn_1_45D0((void *)lbl_801A6410, 0x10440, (void *)(data + 0xe18), 0x7e2), 1);
+            fn_1_FC414(lbl_1_bss_6D828 = fn_1_45D0((void *)__OSCurrHeap, 0x10440, (void *)(data + 0xe18), 0x7e2), 1);
         } else {
-            fn_1_FC414(lbl_1_bss_6D828 = fn_1_45D0((void *)lbl_801A6410, 0x41100, (void *)(data + 0xe18), 0x7e7), 4);
+            fn_1_FC414(lbl_1_bss_6D828 = fn_1_45D0((void *)__OSCurrHeap, 0x41100, (void *)(data + 0xe18), 0x7e7), 4);
         }
         fn_1_FCF74();
     } else if (lbl_1_bss_960 == 12) {
-        fn_1_FC414(lbl_1_bss_6D828 = fn_1_45D0((void *)lbl_801A6410, 0x10440, (void *)(data + 0xe18), 0x7ee), 1);
+        fn_1_FC414(lbl_1_bss_6D828 = fn_1_45D0((void *)__OSCurrHeap, 0x10440, (void *)(data + 0xe18), 0x7ee), 1);
         fn_1_FCF74();
     }
     {
@@ -5622,7 +5622,7 @@ CarBody *fn_1_83070(void *arg0, u32 unused, F83070Setup *items, u32 count)
         ((u8 *)lbl_1_bss_6D868)[i] = 0xFF;
     }
     size = count * 0x620;
-    lbl_1_bss_6D838 = fn_1_45D0((void *)lbl_801A6410, size, lbl_1_data_1FFF0, 0x8DC);
+    lbl_1_bss_6D838 = fn_1_45D0((void *)__OSCurrHeap, size, lbl_1_data_1FFF0, 0x8DC);
     fn_800793D4(lbl_1_bss_6D838, 0, size);
     lbl_1_bss_6D84B = lbl_1_bss_6D84A;
     car = lbl_1_bss_6D838;
@@ -5635,10 +5635,10 @@ CarBody *fn_1_83070(void *arg0, u32 unused, F83070Setup *items, u32 count)
     for (i = 0; i < count; i++, car++) {
         lbl_1_bss_6D8F4[car->index] = 0;
         for (j = 0; j < 4; j++) {
-            car->unk_488[j] = fn_1_45D0((void *)lbl_801A6410, 0xC0, lbl_1_data_1FFF0, 0x8EE);
+            car->unk_488[j] = fn_1_45D0((void *)__OSCurrHeap, 0xC0, lbl_1_data_1FFF0, 0x8EE);
         }
-        car->unk_498 = fn_1_45D0((void *)lbl_801A6410, 0x194, lbl_1_data_1FFF0, 0x8EF);
-        car->unk_49C = fn_1_45D0((void *)lbl_801A6410, 0x1FC, lbl_1_data_1FFF0, 0x8F0);
+        car->unk_498 = fn_1_45D0((void *)__OSCurrHeap, 0x194, lbl_1_data_1FFF0, 0x8EF);
+        car->unk_49C = fn_1_45D0((void *)__OSCurrHeap, 0x1FC, lbl_1_data_1FFF0, 0x8F0);
         savedata = fn_1_36AD0();
         playerIndex = 0;
         fn_1_81808(selection);
@@ -5678,8 +5678,8 @@ CarBody *fn_1_83070(void *arg0, u32 unused, F83070Setup *items, u32 count)
         fn_1_43F4();
         if (car->unk_474 == -1) {
             car->unk_0 |= 0x04000200;
-            car->unk_484 = (u32)fn_1_45D0((void *)lbl_801A6410, 0x88, lbl_1_data_1FFF0, 0x919);
-            *(u32 *)(car->unk_484 + 0x40) = lbl_801A6410;
+            car->unk_484 = (u32)fn_1_45D0((void *)__OSCurrHeap, 0x88, lbl_1_data_1FFF0, 0x919);
+            *(u32 *)(car->unk_484 + 0x40) = __OSCurrHeap;
             car->unk_50E = 0;
             fn_1_C487C(car);
             fn_1_43E8(1);
@@ -6719,27 +6719,27 @@ void fn_1_854D4(void) {
     for (i = 0; i < lbl_1_bss_6D84A; i++, car++) {
         if (car->unk_484 != 0) {
             t = OSSetCurrentHeap(*(u32 *)(car->unk_484 + 0x40));
-            fn_1_46B4(lbl_801A6410, car->unk_484, (void *)(((char *)(((u8 *)lbl_1_data_1FFF0)))), 0xdd2);
+            fn_1_46B4(__OSCurrHeap, car->unk_484, (void *)(((char *)(((u8 *)lbl_1_data_1FFF0)))), 0xdd2);
             car->unk_484 = 0;
             OSSetCurrentHeap(t);
         }
         for (j = 0; j < 4; j++) {
             if (car->unk_488[j] != 0) {
-                fn_1_46B4(lbl_801A6410, (u32)car->unk_488[j], (void *)(((char *)(((u8 *)lbl_1_data_1FFF0)))), 0xdd9);
+                fn_1_46B4(__OSCurrHeap, (u32)car->unk_488[j], (void *)(((char *)(((u8 *)lbl_1_data_1FFF0)))), 0xdd9);
                 car->unk_488[j] = 0;
             }
         }
         if (car->unk_498 != 0) {
-            fn_1_46B4(lbl_801A6410, (u32)car->unk_498, (void *)(((char *)(((u8 *)lbl_1_data_1FFF0)))), 0xddf);
+            fn_1_46B4(__OSCurrHeap, (u32)car->unk_498, (void *)(((char *)(((u8 *)lbl_1_data_1FFF0)))), 0xddf);
             car->unk_498 = 0;
         }
         if (car->unk_49C != 0) {
-            fn_1_46B4(lbl_801A6410, (u32)car->unk_49C, (void *)(((char *)(((u8 *)lbl_1_data_1FFF0)))), 0xde4);
+            fn_1_46B4(__OSCurrHeap, (u32)car->unk_49C, (void *)(((char *)(((u8 *)lbl_1_data_1FFF0)))), 0xde4);
             car->unk_49C = 0;
         }
     }
     fn_1_1071C0();
-    fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_6D838, (void *)(((char *)(((u8 *)lbl_1_data_1FFF0)))), 0xdeb);
+    fn_1_46B4(__OSCurrHeap, (u32)lbl_1_bss_6D838, (void *)(((char *)(((u8 *)lbl_1_data_1FFF0)))), 0xdeb);
     lbl_1_bss_6D838 = 0;
     lbl_1_bss_6D84A = 0;
     lbl_1_bss_6D96C = 0;
@@ -6757,7 +6757,7 @@ void fn_1_85688(void) {
     u32 t;
 
     fn_1_56858((void *)lbl_1_bss_6D844, lbl_1_bss_6D84A);
-    fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_6D844, lbl_1_data_1FFF0, 0xdfa);
+    fn_1_46B4(__OSCurrHeap, (u32)lbl_1_bss_6D844, lbl_1_data_1FFF0, 0xdfa);
 
     i = 0;
     goto loop1_test; /* Keep the verified branch to loop1_test. */
@@ -6775,7 +6775,7 @@ loop1_test:
     for (j = 0; j < cnt; j++) {
         fn_1_7F658((void *)(cars + j * 0x440));
     }
-    fn_1_46B4(lbl_801A6410, (u32)cars, lbl_1_data_1FFF0, 0x2b3);
+    fn_1_46B4(__OSCurrHeap, (u32)cars, lbl_1_data_1FFF0, 0x2b3);
 
     t = lbl_1_bss_6D82C;
     if (t) {
@@ -6784,7 +6784,7 @@ loop1_test:
     }
     t = (u32)lbl_1_bss_6D840;
     if (t) {
-        fn_1_46B4(lbl_801A6410, t, lbl_1_data_1FFF0, 0xdff);
+        fn_1_46B4(__OSCurrHeap, t, lbl_1_data_1FFF0, 0xdff);
         lbl_1_bss_6D840 = 0;
     }
     lbl_1_bss_6D848 = 0;
@@ -6805,7 +6805,7 @@ loop1_test:
         fn_1_FDFF4();
         t_2 = (u32)lbl_1_bss_6D828;
         if (t_2) {
-            fn_1_46B4(lbl_801A6410, t_2, lbl_1_data_1FFF0, 0xe1b);
+            fn_1_46B4(__OSCurrHeap, t_2, lbl_1_data_1FFF0, 0xe1b);
             lbl_1_bss_6D828 = 0;
         }
     }
@@ -10949,7 +10949,7 @@ void fn_1_8D0A4(Fn1_8D0A4State *state) {
             state->height = 0x1e0;
         }
         state->result = ((u32)fn_1_4630(
-            (u32)((*((void * *)&lbl_801A6410))),
+            (u32)((*((void * *)&__OSCurrHeap))),
             (u32)(GXGetTexBufferSize(state->width, state->height, state->arg34, 0, 0)),
             (void *)&lbl_1_data_1FFF0,
             (u32)VERSION_SELECT(0x1bfc, 0x1bfc, 0x1bf8)));
@@ -10962,7 +10962,7 @@ void fn_1_8D168(Fn1_8D168State *state) {
     fn_8006FDEC();
     fn_8006FEFC();
     if (state->field_60 != 0) {
-        fn_1_46B4(lbl_801A6410, state->field_60, (const char *)(lbl_1_data_1FFF0), VERSION_SELECT(0x1c04, 0x1c04, 0x1c00));
+        fn_1_46B4(__OSCurrHeap, state->field_60, (const char *)(lbl_1_data_1FFF0), VERSION_SELECT(0x1c04, 0x1c04, 0x1c00));
         state->field_60 = 0;
     }
 }
@@ -11167,14 +11167,14 @@ void fn_1_8D894(CarBody *car) {
     // Initialize the car resource and register it when allocation succeeds.
     value = car->unk_0;
     car->unk_0 = value | 0x04000000;
-    obj = ((s32)fn_1_45D0((void *)lbl_801A6410, (s32)0x88, (void *)lbl_1_data_1FFF0, (s32)VERSION_SELECT(0x1CB0, 0x1CB0, 0x1CAC)));
+    obj = ((s32)fn_1_45D0((void *)__OSCurrHeap, (s32)0x88, (void *)lbl_1_data_1FFF0, (s32)VERSION_SELECT(0x1CB0, 0x1CB0, 0x1CAC)));
     car->unk_484 = obj;
     obj = car->unk_484;
     if (obj == 0) {
         value = car->unk_0;
         car->unk_0 = value & 0xFBFFFFFF;
     } else {
-        *(u32 *)((u8 *)obj + 0x40) = lbl_801A6410;
+        *(u32 *)((u8 *)obj + 0x40) = __OSCurrHeap;
         *((u8 *)car + 0x50E) = 1;
         fn_1_C487C((void *)car);
         fn_1_43E8(1);
@@ -11198,12 +11198,12 @@ void fn_1_8D988(void) {
             continue;
         }
         car->unk_0 |= 0x04000000;
-        car->unk_484 = (u32)fn_1_45D0((void *)lbl_801A6410, 0x88, (char *)lbl_1_data_1FFF0, VERSION_SELECT(0x1cb0, 0x1cb0, 0x1cac));
+        car->unk_484 = (u32)fn_1_45D0((void *)__OSCurrHeap, 0x88, (char *)lbl_1_data_1FFF0, VERSION_SELECT(0x1cb0, 0x1cb0, 0x1cac));
         if (car->unk_484 == 0) {
             car->unk_0 &= ~0x04000000;
             continue;
         }
-        *(u32 *)(car->unk_484 + 0x40) = lbl_801A6410;
+        *(u32 *)(car->unk_484 + 0x40) = __OSCurrHeap;
         car->unk_50E = 1;
         fn_1_C487C(car);
         fn_1_43E8(1);
@@ -11235,7 +11235,7 @@ void fn_1_8DAB4(void) {
             object->unk_474 = i;
             if (object->unk_484 != 0) {
                 value = (void *)OSSetCurrentHeap(*(u32 *)(object->unk_484 + 0x40));
-                fn_1_46B4(lbl_801A6410, object->unk_484, (const char *)lbl_1_data_1FFF0, VERSION_SELECT(0x1ced, 0x1ced, 0x1ce9));
+                fn_1_46B4(__OSCurrHeap, object->unk_484, (const char *)lbl_1_data_1FFF0, VERSION_SELECT(0x1ced, 0x1ced, 0x1ce9));
                 object->unk_484 = 0;
                 OSSetCurrentHeap( (u32)(value));
             }

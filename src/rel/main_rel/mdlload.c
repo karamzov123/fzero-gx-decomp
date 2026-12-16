@@ -25,7 +25,7 @@ typedef struct {
 
 extern u32 lbl_801A63C0;
 extern u32 lbl_801A66A0;
-extern void *lbl_801A6410;
+extern void *__OSCurrHeap;
 extern void *lbl_801A6D00;
 extern u8 lbl_1_bss_3BC0[32];
 extern u8 lbl_1_bss_6D620[0x78];
@@ -150,12 +150,12 @@ void *fn_1_D35D4(void *name, void *user) {
     size0 = (PPC_LWBRX(lbl_1_bss_3BC0, 0) + 39) & ~31;
     size1 = (PPC_LWBRX(lbl_1_bss_3BC0, 4) + 31) & ~31;
 
-    buffer0 = fn_1_45D0(lbl_801A6410, ((size1 + 31) & ~31) + 32, "mdlload.c", 0x7a);
+    buffer0 = fn_1_45D0(__OSCurrHeap, ((size1 + 31) & ~31) + 32, "mdlload.c", 0x7a);
     data = (u8 *)buffer0 + 32;
     if (data == 0) {
         return 0;
     }
-    buffer1 = fn_1_45D0(lbl_801A6410, size0, "mdlload.c", 0x80);
+    buffer1 = fn_1_45D0(__OSCurrHeap, size0, "mdlload.c", 0x80);
     if (buffer1 == 0) {
         return 0;
     }
@@ -166,7 +166,7 @@ void *fn_1_D35D4(void *name, void *user) {
         return 0;
     }
     fn_1_12860(buffer1, data);
-    fn_1_46B4(lbl_801A6410, buffer1, "mdlload.c", 0x8e);
+    fn_1_46B4(__OSCurrHeap, buffer1, "mdlload.c", 0x8e);
     DCFlushRange(data, size1);
     object = fn_80071100(data, buffer0, user);
     object->flags &= ~AV_MODEL_ARCHIVE_CALLER_STORAGE;
@@ -191,7 +191,7 @@ void *fn_1_D3768(void *name, void *user) {
     (void)PPC_LWBRX(lbl_1_bss_3BC0, 0);
     data_size = PPC_LWBRX(lbl_1_bss_3BC0, 4);
     aligned_size = (data_size + 0x1f) & ~0x1f;
-    data = fn_1_45D0(lbl_801A6410, ((aligned_size + 0x1f) & ~0x1f) + 0x20, "mdlload.c", 0x7a);
+    data = fn_1_45D0(__OSCurrHeap, ((aligned_size + 0x1f) & ~0x1f) + 0x20, "mdlload.c", 0x7a);
     result = (AvModelArchive *)((u8 *)data + 0x20);
     if (result == 0) {
         return 0;
@@ -234,12 +234,12 @@ void *fn_1_D38C4(void *name) {
     size = (PPC_LWBRX(lbl_1_bss_3BC0, 0) + 0x27) & ~0x1f;
     size2 = (PPC_LWBRX(lbl_1_bss_3BC0, 4) + 0x1f) & ~0x1f;
 
-    data = fn_1_45D0(lbl_801A6410, ((size2 + 0x1f) & ~0x1f) + 0x20, "mdlload.c", 0x1d6);
+    data = fn_1_45D0(__OSCurrHeap, ((size2 + 0x1f) & ~0x1f) + 0x20, "mdlload.c", 0x1d6);
     aligned = (void *)(((u32)data + 0x3f) & ~0x1f);
     if (aligned == 0) {
         return 0;
     }
-    data2 = fn_1_45D0(lbl_801A6410, size, "mdlload.c", 0x1dc);
+    data2 = fn_1_45D0(__OSCurrHeap, size, "mdlload.c", 0x1dc);
     if (data2 == 0) {
         return 0;
     }
@@ -251,7 +251,7 @@ void *fn_1_D38C4(void *name) {
     }
 
     fn_1_12860(data2, aligned);
-    fn_1_46B4(lbl_801A6410, data2, "mdlload.c", 0x1ea);
+    fn_1_46B4(__OSCurrHeap, data2, "mdlload.c", 0x1ea);
     DCFlushRange(aligned, size2);
 
     result = fn_80071678(aligned, data);
@@ -277,7 +277,7 @@ void *fn_1_D3A4C(void *name) {
     value0 = PPC_LWBRX(lbl_1_bss_3BC0, 0);
     value1 = PPC_LWBRX(lbl_1_bss_3BC0, 4);
     size = (value1 + 31) & ~31;
-    ptr = (u32)fn_1_45D0(lbl_801A6410, (((size + 31) & ~31) + 32), "mdlload.c", 470);
+    ptr = (u32)fn_1_45D0(__OSCurrHeap, (((size + 31) & ~31) + 32), "mdlload.c", 470);
     result = (ptr + 63) & ~31;
     if (result == 0) {
         return 0;

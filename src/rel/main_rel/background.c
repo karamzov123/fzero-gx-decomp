@@ -69,7 +69,7 @@ typedef struct {
     BackgroundFxKey *unk_8;
     u32 unk_C;
 } BackgroundFx;
-extern void *lbl_801A6410;
+extern void *__OSCurrHeap;
 extern void *fn_1_4630(void *heap, u32 size, const char *file, int line);
 extern void *fn_1_45D0(void *heap, u32 size, const char *file, int line);
 extern void fn_1_46B4(void *heap, void *ptr, const char *file, int line);
@@ -1447,7 +1447,7 @@ void BackGroundDisp(void) {
 
 void fn_1_9A864(void) {
     if (lbl_1_data_2A7E0.unk_78 != 0) {
-        fn_1_46B4(lbl_801A6410, (void *)lbl_1_data_2A7E0.unk_78, "background.c", 0x281);
+        fn_1_46B4(__OSCurrHeap, (void *)lbl_1_data_2A7E0.unk_78, "background.c", 0x281);
         lbl_1_data_2A7E0.unk_78 = 0;
     }
     fn_1_103054();
@@ -1455,7 +1455,7 @@ void fn_1_9A864(void) {
         lbl_1_data_2ABAC[lbl_1_data_2A7E0.unk_0].unk_10();
     }
     if (lbl_1_data_2A7E0.unk_3C != NULL) {
-        fn_1_46B4(lbl_801A6410, lbl_1_data_2A7E0.unk_3C, "background.c", 0x28F);
+        fn_1_46B4(__OSCurrHeap, lbl_1_data_2A7E0.unk_3C, "background.c", 0x28F);
         lbl_1_data_2A7E0.unk_3C = NULL;
     }
     if (lbl_1_bss_384B8 != 0 || lbl_1_bss_384B4 != 0) {
@@ -1522,12 +1522,12 @@ void fn_1_9AABC(int mode) {
     }
     if (index > 0) {
         if (lbl_1_data_2AFCC[index] != 0) {
-            lbl_1_data_2A7E0.unk_3C = fn_1_4630(lbl_801A6410, lbl_1_data_2AFCC[index], "background.c", 0x26E);
+            lbl_1_data_2A7E0.unk_3C = fn_1_4630(__OSCurrHeap, lbl_1_data_2AFCC[index], "background.c", 0x26E);
             fn_1_9CF78(lbl_1_data_2B024[index], lbl_1_data_2ABAC[index].unk_1C);
         }
         lbl_1_data_2ABAC[index].unk_0();
     }
-    lbl_1_data_2A7E0.unk_78 = (u32)fn_1_45D0(lbl_801A6410, 0x5A0, "background.c", 0x278);
+    lbl_1_data_2A7E0.unk_78 = (u32)fn_1_45D0(__OSCurrHeap, 0x5A0, "background.c", 0x278);
     fn_1_9D994(mode);
     lbl_1_data_2A7E0.unk_0 = index;
 }
@@ -2818,8 +2818,8 @@ void fn_1_9D420(fn_1_9D420_Object *obj, s32 count) {
     void **mta;
 
     fn_80006E10("motion");
-    lbl_1_bss_6EA78 = (u32)fn_1_4630(lbl_801A6410, 0x14, "background.c", 0x8D3);
-    lbl_1_bss_6EA7C = (u32)fn_1_4630(lbl_801A6410, 0x14, "background.c", 0x8D4);
+    lbl_1_bss_6EA78 = (u32)fn_1_4630(__OSCurrHeap, 0x14, "background.c", 0x8D3);
+    lbl_1_bss_6EA7C = (u32)fn_1_4630(__OSCurrHeap, 0x14, "background.c", 0x8D4);
     for (i = 0; i < count; i++, obj++) {
         if ((obj->unk_0 & 0x1000) && obj->unk_38 != NULL) {
             for (j = 0; j < 5; j++) {
@@ -2837,7 +2837,7 @@ void fn_1_9D420(fn_1_9D420_Object *obj, s32 count) {
                         if (fn_1_45730(path, info) != 0) {
                             skl_size = fn_1_45B2C(info);
                             skl_size = (skl_size + 0x1F) & ~0x1F;
-                            skl[j] = fn_1_45D0(lbl_801A6410, skl_size, "background.c", 0x8F5);
+                            skl[j] = fn_1_45D0(__OSCurrHeap, skl_size, "background.c", 0x8F5);
                             fn_1_458A0(info, skl[j], skl_size, 0);
                             fn_1_45850(info);
                         }
@@ -2845,7 +2845,7 @@ void fn_1_9D420(fn_1_9D420_Object *obj, s32 count) {
                     if (skl[j] != NULL) {
                         obj->unk_38->unk_0 = j;
                         obj->unk_38->unk_4 =
-                            fn_1_45D0(lbl_801A6410, *(u16 *)skl[j] * 0x18C + 0x70, "background.c", 0x8FC);
+                            fn_1_45D0(__OSCurrHeap, *(u16 *)skl[j] * 0x18C + 0x70, "background.c", 0x8FC);
                         fn_1_4247C(obj->unk_38->unk_4, (u8 *)obj->unk_38->unk_4 + 0x70, skl[j]);
                     }
                     mta = (void **)lbl_1_bss_6EA78;
@@ -2854,7 +2854,7 @@ void fn_1_9D420(fn_1_9D420_Object *obj, s32 count) {
                         if (fn_1_45730(path, info) != 0) {
                             mta_size = fn_1_45B2C(info);
                             mta_size = (mta_size + 0x1F) & ~0x1F;
-                            mta[j] = fn_1_45D0(lbl_801A6410, mta_size, "background.c", 0x907);
+                            mta[j] = fn_1_45D0(__OSCurrHeap, mta_size, "background.c", 0x907);
                             fn_1_458A0(info, mta[j], mta_size, 0);
                             fn_1_45850(info);
                         }
@@ -2893,11 +2893,11 @@ void fn_1_9D77C(Fn1_9D77C_Item *items, s32 count) {
 
     for (i = 0; i < 5; i++) {
         if (lbl_1_bss_6EA78 != 0 && first != 0 && *first != 0) {
-            fn_1_46B4(lbl_801A6410, (void *)*first, "background.c", 0x922);
+            fn_1_46B4(__OSCurrHeap, (void *)*first, "background.c", 0x922);
             *first = 0;
         }
         if (lbl_1_bss_6EA7C != 0 && second != 0 && *second != 0) {
-            fn_1_46B4(lbl_801A6410, (void *)*second, "background.c", 0x923);
+            fn_1_46B4(__OSCurrHeap, (void *)*second, "background.c", 0x923);
             *second = 0;
         }
         first++;
@@ -2909,7 +2909,7 @@ void fn_1_9D77C(Fn1_9D77C_Item *items, s32 count) {
         if ((items->flags & 0x1000) != 0 &&
             items->link != 0 &&
             ((Fn1_9D77C_Link *)items->link)->value != 0) {
-            fn_1_46B4(lbl_801A6410, (void *)((Fn1_9D77C_Link *)items->link)->value, "background.c", 0x92b);
+            fn_1_46B4(__OSCurrHeap, (void *)((Fn1_9D77C_Link *)items->link)->value, "background.c", 0x92b);
             ((Fn1_9D77C_Link *)items->link)->value = 0;
         }
         i++;
@@ -2917,11 +2917,11 @@ void fn_1_9D77C(Fn1_9D77C_Item *items, s32 count) {
     }
 
     if (lbl_1_bss_6EA78 != 0) {
-        fn_1_46B4(lbl_801A6410, (void *)lbl_1_bss_6EA78, "background.c", 0x92e);
+        fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_6EA78, "background.c", 0x92e);
         lbl_1_bss_6EA78 = 0;
     }
     if (lbl_1_bss_6EA7C != 0) {
-        fn_1_46B4(lbl_801A6410, (void *)lbl_1_bss_6EA7C, "background.c", 0x92f);
+        fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_6EA7C, "background.c", 0x92f);
         lbl_1_bss_6EA7C = 0;
     }
 }

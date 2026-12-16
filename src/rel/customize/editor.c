@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/customize/emblem_editor.h"
@@ -31,7 +32,6 @@ typedef struct StickInput {
 extern void *fn_1_45D0(u32, s32, const char *, int);
 extern void fn_1_46B4(u32, void *, const char *, int);
 extern void fn_80008BEC(void *, int, u32);
-extern u32 lbl_801A6410;
 extern u32 lbl_801A66A0;
 extern GamePad lbl_1_bss_9F8[4];
 extern StickInput lbl_1_bss_BF0[];
@@ -91,8 +91,8 @@ void fn_3_1552C(void) {
     WINDOW.zoom = 1;
     WINDOW.hold = 0;
     WINDOW.page = 0;
-    WINDOW.preview[0] = fn_1_45D0(lbl_801A6410, 0x2000, "editor.c", VERSION_SELECT(0x4A, 0x4A, 0x49));
-    WINDOW.preview[1] = fn_1_45D0(lbl_801A6410, 0x2000, "editor.c", VERSION_SELECT(0x4B, 0x4B, 0x4A));
+    WINDOW.preview[0] = fn_1_45D0(__OSCurrHeap, 0x2000, "editor.c", VERSION_SELECT(0x4A, 0x4A, 0x49));
+    WINDOW.preview[1] = fn_1_45D0(__OSCurrHeap, 0x2000, "editor.c", VERSION_SELECT(0x4B, 0x4B, 0x4A));
 #if VERSION != VERSION_JPN
     fn_80008BEC(WINDOW.preview[0], 0, 0x2000);
     fn_80008BEC(WINDOW.preview[1], 0, 0x2000);
@@ -110,8 +110,8 @@ void fn_3_15620(void) {
 }
 
 void fn_3_1563C(void) {
-    fn_1_46B4(lbl_801A6410, WINDOW.preview[0], "editor.c", VERSION_SELECT(0x71, 0x71, 0x6D));
-    fn_1_46B4(lbl_801A6410, WINDOW.preview[1], "editor.c", VERSION_SELECT(0x72, 0x72, 0x6E));
+    fn_1_46B4(__OSCurrHeap, WINDOW.preview[0], "editor.c", VERSION_SELECT(0x71, 0x71, 0x6D));
+    fn_1_46B4(__OSCurrHeap, WINDOW.preview[1], "editor.c", VERSION_SELECT(0x72, 0x72, 0x6E));
 }
 
 void fn_3_156A8(void) {

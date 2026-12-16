@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "font.h"
@@ -674,7 +675,6 @@ extern void fn_1_103B0(fn_1_103B0_LiveCamState *cam);
 extern u8 fn_1_3F1F8(void);
 extern u32 fn_1_4630();
 extern void fn_80006E10(const char *path);
-extern u32 lbl_801A6410;
 extern u32 fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
 extern u32 lbl_1_bss_F5C;
 extern s32 fn_80008E30(u32);
@@ -2350,7 +2350,7 @@ void fn_1_F6A8(void) {
     lbl_1_data_44F4 = fn_1_45B2C(&file) / 84;
     n = ALIGN32(fn_1_45B2C(&file));
     size = n;
-    lbl_1_bss_17C4 = (Obj_1_bss_17C4_At0 *)fn_1_4630(lbl_801A6410, size, (const char *)lbl_1_data_4420, LIVECAM_SRC_LINE(0x58D));
+    lbl_1_bss_17C4 = (Obj_1_bss_17C4_At0 *)fn_1_4630(__OSCurrHeap, size, (const char *)lbl_1_data_4420, LIVECAM_SRC_LINE(0x58D));
     fn_1_458A0(&file, (void *)lbl_1_bss_17C4, size, 0);
     fn_1_45850(&file);
 
@@ -2367,7 +2367,7 @@ void fn_1_F6A8(void) {
     lbl_1_data_44F8 = fn_1_45B2C(&file) / 40;
     n = ALIGN32(fn_1_45B2C(&file));
     size = n;
-    lbl_1_bss_17C8 = (LiveCamRecord *)fn_1_4630(lbl_801A6410, size, (const char *)lbl_1_data_4420, LIVECAM_SRC_LINE(0x5A5));
+    lbl_1_bss_17C8 = (LiveCamRecord *)fn_1_4630(__OSCurrHeap, size, (const char *)lbl_1_data_4420, LIVECAM_SRC_LINE(0x5A5));
     fn_1_458A0(&file, (void *)lbl_1_bss_17C8, size, 0);
     fn_1_45850(&file);
 
@@ -2379,7 +2379,7 @@ void fn_1_F6A8(void) {
     lbl_1_data_44FC = fn_1_45B2C(&file) / 12;
     n = ALIGN32(fn_1_45B2C(&file));
     size = n;
-    lbl_1_bss_17CC = (Vec3 *)fn_1_4630(lbl_801A6410, size, (const char *)lbl_1_data_4420, LIVECAM_SRC_LINE(0x5B6));
+    lbl_1_bss_17CC = (Vec3 *)fn_1_4630(__OSCurrHeap, size, (const char *)lbl_1_data_4420, LIVECAM_SRC_LINE(0x5B6));
     fn_1_458A0(&file, (void *)lbl_1_bss_17CC, size, 0);
     fn_1_45850(&file);
 
@@ -2389,15 +2389,15 @@ void fn_1_F6A8(void) {
 void fn_1_FA84(void) {
     if (lbl_1_data_44F4 > 0) {
         lbl_1_data_44F4 = -1;
-        fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_17C4, (const char *)lbl_1_data_4420, LIVECAM_SRC_LINE(1472));
+        fn_1_46B4(__OSCurrHeap, (u32)lbl_1_bss_17C4, (const char *)lbl_1_data_4420, LIVECAM_SRC_LINE(1472));
     }
     if (lbl_1_data_44F8 > 0) {
         lbl_1_data_44F8 = -1;
-        fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_17C8, (const char *)lbl_1_data_4420, LIVECAM_SRC_LINE(1473));
+        fn_1_46B4(__OSCurrHeap, (u32)lbl_1_bss_17C8, (const char *)lbl_1_data_4420, LIVECAM_SRC_LINE(1473));
     }
     if (lbl_1_data_44FC > 0) {
         lbl_1_data_44FC = -1;
-        fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_17CC, (const char *)lbl_1_data_4420, LIVECAM_SRC_LINE(1474));
+        fn_1_46B4(__OSCurrHeap, (u32)lbl_1_bss_17CC, (const char *)lbl_1_data_4420, LIVECAM_SRC_LINE(1474));
     }
 }
 

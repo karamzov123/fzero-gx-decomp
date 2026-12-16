@@ -194,7 +194,7 @@ typedef struct Fn1C6ED4Enemy {
     Fn1C6ED4Data *data;
 } Fn1C6ED4Enemy;
 
-extern void *lbl_801A6410;
+extern void *__OSCurrHeap;
 
 extern void *fn_1_45D0(void *heap, s32 size, const char *file, s32 line);
 extern void fn_1_46B4(u32 heap, u32 ptr, const char *file, s32 line);
@@ -615,9 +615,9 @@ void fn_1_C3A0C(Machine *arg0, f32 arg1) {
     f32 tmp;
 
     loaded = 0;
-    lbl_1_bss_7AC50 = (CpuPairs *)fn_1_45D0(lbl_801A6410, 540, "enemy_ctrl.c", 0x297);
-    lbl_1_bss_7AC54 = (s8 *)fn_1_45D0(lbl_801A6410, 0x800, "enemy_ctrl.c", 0x298);
-    lbl_1_bss_7AC58 = (f32 (*)[3])fn_1_45D0(lbl_801A6410, 0x6000, "enemy_ctrl.c", 0x299);
+    lbl_1_bss_7AC50 = (CpuPairs *)fn_1_45D0(__OSCurrHeap, 540, "enemy_ctrl.c", 0x297);
+    lbl_1_bss_7AC54 = (s8 *)fn_1_45D0(__OSCurrHeap, 0x800, "enemy_ctrl.c", 0x298);
+    lbl_1_bss_7AC58 = (f32 (*)[3])fn_1_45D0(__OSCurrHeap, 0x6000, "enemy_ctrl.c", 0x299);
     sprintf(name, "line%02d.bin", fn_1_3F1F8());
     fp = fopen(name, "rb");
     if (fp != NULL) {
@@ -691,7 +691,7 @@ void fn_1_C3A0C(Machine *arg0, f32 arg1) {
     }
     lbl_1_bss_7AC4C = count;
     if (count != 0) {
-        CpuSlot *newLines = (CpuSlot *)fn_1_45D0(lbl_801A6410, count * sizeof(CpuSlot), "enemy_ctrl.c", 0x369);
+        CpuSlot *newLines = (CpuSlot *)fn_1_45D0(__OSCurrHeap, count * sizeof(CpuSlot), "enemy_ctrl.c", 0x369);
         lbl_1_bss_7AC48 = newLines;
         GenerateLines(0);
     }
@@ -856,11 +856,11 @@ void EnemyTotalControlMain(Machine *cars) {
 
 void fn_1_C47B4(void) {
     if (lbl_1_bss_7AC48 != NULL) {
-        fn_1_46B4((u32)lbl_801A6410, (u32)lbl_1_bss_7AC48, "enemy_ctrl.c", 0x4af);
+        fn_1_46B4((u32)__OSCurrHeap, (u32)lbl_1_bss_7AC48, "enemy_ctrl.c", 0x4af);
     }
-    fn_1_46B4((u32)lbl_801A6410, (u32)lbl_1_bss_7AC58, "enemy_ctrl.c", 0x4b0);
-    fn_1_46B4((u32)lbl_801A6410, (u32)lbl_1_bss_7AC54, "enemy_ctrl.c", 0x4b1);
-    fn_1_46B4((u32)lbl_801A6410, (u32)lbl_1_bss_7AC50, "enemy_ctrl.c", 0x4b2);
+    fn_1_46B4((u32)__OSCurrHeap, (u32)lbl_1_bss_7AC58, "enemy_ctrl.c", 0x4b0);
+    fn_1_46B4((u32)__OSCurrHeap, (u32)lbl_1_bss_7AC54, "enemy_ctrl.c", 0x4b1);
+    fn_1_46B4((u32)__OSCurrHeap, (u32)lbl_1_bss_7AC50, "enemy_ctrl.c", 0x4b2);
     lbl_1_bss_7AC48 = NULL;
     lbl_1_bss_7AC58 = NULL;
     lbl_1_bss_7AC54 = NULL;

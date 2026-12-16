@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -6,7 +7,6 @@
 #include "rel/main_rel/rank_entries.h"
 #include "rel/main_rel/credit_line.h"
 
-extern u32 lbl_801A6410[];
 extern void fn_1_46B4(u32, Obj_1_bss_8EF20_At0 *, char *, u32);
 extern Obj_1_bss_8EF20_At0 *fn_1_4630(u32, u32, char *, u32);
 extern void fn_1_451C(void);
@@ -25,7 +25,6 @@ extern void fn_8006B870(void);
 
 extern void fn_1_1568C4(void *entry);
 
-extern u32 lbl_801A6410[];
 extern void fn_1_46B4(u32, Obj_1_bss_8EF20_At0 *, char *, u32);
 extern Obj_1_bss_8EF20_At0 *fn_1_4630(u32, u32, char *, u32);
 extern void fn_1_1569E8(void *entry);
@@ -636,20 +635,20 @@ void fn_1_1554D0(void) {
     Obj_1_bss_8EF20_At0 *obj = (Obj_1_bss_8EF20_At0 *)lbl_1_bss_8EF20[0];
 
     if (obj != 0) {
-        fn_1_46B4(lbl_801A6410[0], obj, lbl_1_data_49B08, 0xD50);
+        fn_1_46B4(__OSCurrHeap, obj, lbl_1_data_49B08, 0xD50);
         lbl_1_bss_8EF20[0] = 0;
     }
 
     if (lbl_1_bss_8EF20[0] == 0) {
         lbl_1_bss_8EF20[0] =
-            (RankEntry *)fn_1_4630(lbl_801A6410[0], 0x230, lbl_1_data_49B08, 0xD55);
+            (RankEntry *)fn_1_4630(__OSCurrHeap, 0x230, lbl_1_data_49B08, 0xD55);
     }
 }
 
 void fn_1_15555C(void) {
     Obj_1_bss_8EF20_At0 *obj = (Obj_1_bss_8EF20_At0 *)lbl_1_bss_8EF20[0];
     if (obj != 0) {
-        fn_1_46B4(lbl_801A6410[0], obj, lbl_1_data_49B08, 0xD63);
+        fn_1_46B4(__OSCurrHeap, obj, lbl_1_data_49B08, 0xD63);
         lbl_1_bss_8EF20[0] = 0;
     }
 }

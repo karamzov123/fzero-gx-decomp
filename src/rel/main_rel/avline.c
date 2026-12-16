@@ -52,7 +52,7 @@ typedef struct {
     AvVertex verts[16];
 } AvLine;
 
-extern void *lbl_801A6410;
+extern void *__OSCurrHeap;
 extern f32 (*lbl_801A6D00)[4];
 
 extern void fn_80008BA8(void *dst, const void *src, u32 size);
@@ -252,12 +252,12 @@ void fn_1_57E84(AvLineDraw *draw) {
 }
 
 void fn_1_58114(void) {
-    lbl_1_bss_6C840 = fn_1_45D0(lbl_801A6410, 100 * sizeof(AvLine), "avline.c", 0x39F);
+    lbl_1_bss_6C840 = fn_1_45D0(__OSCurrHeap, 100 * sizeof(AvLine), "avline.c", 0x39F);
 }
 
 // fn_1_58158: loads global values and calls fn_1_46B4.
 void fn_1_58158(void) {
-    fn_1_46B4(lbl_801A6410, lbl_1_bss_6C840, "avline.c", 0x3A6);
+    fn_1_46B4(__OSCurrHeap, lbl_1_bss_6C840, "avline.c", 0x3A6);
 }
 
 void fn_1_5819C(void) {

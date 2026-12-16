@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 #include "rel/main_rel/part_display.h"
 #include "version.h"
 #include "game/pad.h"
@@ -2068,7 +2069,6 @@ extern void lbl_8006E0B4(f32, f32, f32);
 extern void lbl_8006E14C(f32);
 extern void lbl_8006E1B0(void *, void *);
 extern u32 lbl_801A63C0;
-extern u32 lbl_801A6410;
 extern u32 lbl_801A66A0;
 extern void mathutil_mtxA_from_quat(void *);
 extern void mathutil_mtxA_rotate_x(s16);
@@ -2808,22 +2808,22 @@ void fn_1_10846C(Obj10846C *obj) {
     obj->groupCount = 0;
     obj->unk_1C = 0;
     if (obj->groups != NULL) {
-        fn_1_46B4((u32)lbl_801A6410, (u32)obj->groups, "accessory.c", 988);
+        fn_1_46B4((u32)__OSCurrHeap, (u32)obj->groups, "accessory.c", 988);
         obj->groups = NULL;
     }
     if (obj->unk_28 != NULL) {
-        fn_1_46B4((u32)lbl_801A6410, (u32)obj->unk_28, "accessory.c", 989);
+        fn_1_46B4((u32)__OSCurrHeap, (u32)obj->unk_28, "accessory.c", 989);
         obj->unk_28 = NULL;
     }
     if (obj->positions != NULL) {
-        fn_1_46B4((u32)lbl_801A6410, (u32)obj->positions, "accessory.c", 991);
+        fn_1_46B4((u32)__OSCurrHeap, (u32)obj->positions, "accessory.c", 991);
         obj->positions = NULL;
     }
 
     count = fn_80077B64((void *)model);
     verts = fn_80077B14(model);
-    obj->groups = (Group10846C *)((u32)fn_1_4630((u32)lbl_801A6410, (u32)(*count * sizeof(Group10846C)), "accessory.c", (s32)998));
-    obj->positions = (Vec3 *)((u32)fn_1_4630((u32)lbl_801A6410, (u32)(*count * sizeof(Vec3)), "accessory.c", (s32)999));
+    obj->groups = (Group10846C *)((u32)fn_1_4630((u32)__OSCurrHeap, (u32)(*count * sizeof(Group10846C)), "accessory.c", (s32)998));
+    obj->positions = (Vec3 *)((u32)fn_1_4630((u32)__OSCurrHeap, (u32)(*count * sizeof(Vec3)), "accessory.c", (s32)999));
     for (i = 0; i < *count; i++) {
         obj->positions[i] = verts->pos;
         verts++;
@@ -2924,22 +2924,22 @@ void fn_1_108920(u32 accessory) {
     }
     positions = *(u32 *)(accessory + 100);
     if (positions != 0) {
-        fn_1_46B4(lbl_801A6410, positions, (void *)"accessory.c", 1154);
+        fn_1_46B4(__OSCurrHeap, positions, (void *)"accessory.c", 1154);
         *(u32 *)((u8 *)accessory + 100) = 0;
     }
     entries = *(u32 *)(accessory + 36);
     if (entries != 0) {
-        fn_1_46B4(lbl_801A6410, entries, (void *)"accessory.c", 1157);
+        fn_1_46B4(__OSCurrHeap, entries, (void *)"accessory.c", 1157);
         *(u32 *)((u8 *)accessory + 36) = 0;
     }
     indices = *(u32 *)(accessory + 40);
     if (indices != 0) {
-        fn_1_46B4(lbl_801A6410, indices, (void *)"accessory.c", 1158);
+        fn_1_46B4(__OSCurrHeap, indices, (void *)"accessory.c", 1158);
         *(u32 *)((u8 *)accessory + 40) = 0;
     }
     extra_data = *(u32 *)(accessory + 44);
     if (extra_data != 0) {
-        fn_1_46B4(lbl_801A6410, extra_data, (void *)"accessory.c", 1159);
+        fn_1_46B4(__OSCurrHeap, extra_data, (void *)"accessory.c", 1159);
         *(u32 *)((u8 *)accessory + 44) = 0;
     }
     fn_80008BEC((void *)accessory, 0, 104);
@@ -3233,7 +3233,7 @@ void fn_1_1091D4(u32 arg0) {
     v34 = ((*(u32 *)(arg0 + 24) - 2) >> 1);
     t5 = ((v34 - 1) << 1) + 4;
     *(u32 *)((u8 *)arg0 + 28) = v34 + t5;
-    v1 = lbl_801A6410;
+    v1 = __OSCurrHeap;
     t5 = ((u32)fn_1_4630(v1, (*(u32 *)(arg0 + 28) * 12), "accessory.c", 0x666));
     v1 = t5;
     *(u32 *)((u8 *)arg0 + 40) = v1;
@@ -3861,7 +3861,7 @@ void fn_1_10A8D0(Graph_10A8D0 *g) {
     half = g->nodeCount / 2;
     k = (half - 1) * 2;
     g->edgeCount = k + half;
-    g->edges = fn_1_4630(lbl_801A6410, g->edgeCount * sizeof(Edge_10A8D0), "accessory.c", 0x8e1);
+    g->edges = fn_1_4630(__OSCurrHeap, g->edgeCount * sizeof(Edge_10A8D0), "accessory.c", 0x8e1);
 
     for (i = 0, k = 0, a = g->nodes; i < g->nodeCount - 1; i++, a++) {
         if (a->flag == a[1].flag) {
@@ -4346,7 +4346,7 @@ void fn_1_10BA00(Obj10BA00 *obj) {
 
         n = obj->groupCount >> 2;
         obj->edgeCount = (n - 1) * 4 + n * 3;
-        obj->edges = fn_1_4630(lbl_801A6410, obj->edgeCount * sizeof(Edge10BA00), "accessory.c", 0xB4F);
+        obj->edges = fn_1_4630(__OSCurrHeap, obj->edgeCount * sizeof(Edge10BA00), "accessory.c", 0xB4F);
 
         for (i = 0, e = 0, g = obj->groups; i < obj->groupCount; i += 4, g += 4) {
             LINK(e, g, g + 1);
@@ -5031,7 +5031,7 @@ void fn_1_10D2F0(Ctx *arg0) {
 
     q = arg0->unk_18 >> 2;
     arg0->unk_1C = q * 3 + (q - 1) * 4;
-    arg0->unk_28 = (Link_10D2F0 *)((u32)fn_1_4630(lbl_801A6410, arg0->unk_1C * 12, "accessory.c", 0xDF0));
+    arg0->unk_28 = (Link_10D2F0 *)((u32)fn_1_4630(__OSCurrHeap, arg0->unk_1C * 12, "accessory.c", 0xDF0));
 
     pairs = 0;
     for (i = 0, p = arg0->unk_24; i < arg0->unk_18 - 1; i++, p++) {
@@ -5286,7 +5286,7 @@ void fn_1_10DDE4(Rope_10DDE4 *rope) {
 
     rows = (rope->unk_18 - 3) / cols;
     rope->unk_1C = rows * (cols - 1) + (rows - 1) * cols + (cols - 1) * 2;
-    rope->unk_28 = fn_1_4630(lbl_801A6410, rope->unk_1C * sizeof(Link_10DDE4), "accessory.c", 0xF31);
+    rope->unk_28 = fn_1_4630(__OSCurrHeap, rope->unk_1C * sizeof(Link_10DDE4), "accessory.c", 0xF31);
 
     last = cols - 1;
     for (i = 0, k = 0, a = &rope->unk_24[3]; i < last; i++, a++) {
@@ -5673,7 +5673,7 @@ void fn_1_110008(fn_1_10D2F0_Obj *obj) {
         }
 
         obj->unk_1C = (obj->unk_18 / 9) * 8 + (obj->unk_18 / 9 - 1) * 9;
-        obj->unk_28 = fn_1_4630(lbl_801A6410, obj->unk_1C * sizeof(fn_1_10D2F0_Link), "accessory.c", 4277);
+        obj->unk_28 = fn_1_4630(__OSCurrHeap, obj->unk_1C * sizeof(fn_1_10D2F0_Link), "accessory.c", 4277);
 
         c = 0;
         a = obj->unk_24;
@@ -6040,7 +6040,7 @@ void fn_1_111510(fn_1_10D2F0_Obj *obj) {
         }
 
         obj->unk_1C = (obj->unk_18 / 9) * 8 + (obj->unk_18 / 9 - 1) * 9;
-        obj->unk_28 = fn_1_4630(lbl_801A6410, obj->unk_1C * sizeof(fn_1_10D2F0_Link), "accessory.c", 4596);
+        obj->unk_28 = fn_1_4630(__OSCurrHeap, obj->unk_1C * sizeof(fn_1_10D2F0_Link), "accessory.c", 4596);
 
         c = 0;
         a = obj->unk_24;
@@ -6397,7 +6397,7 @@ void fn_1_112F40(fn_1_10D2F0_Obj *obj) {
 
     n = obj->unk_18 / 2;
     obj->unk_1C = (((n - 1)) << 1) + n;
-    obj->unk_28 = (void *)((u32)fn_1_4630((u32)lbl_801A6410, (u32)(obj->unk_1C * sizeof(fn_1_10D2F0_Link)), "accessory.c", (s32)0x1330));
+    obj->unk_28 = (void *)((u32)fn_1_4630((u32)__OSCurrHeap, (u32)(obj->unk_1C * sizeof(fn_1_10D2F0_Link)), "accessory.c", (s32)0x1330));
 
     count = 0;
     for (i = 0, a = obj->unk_24; i < obj->unk_18 - 1; i++, a++) {
@@ -6653,7 +6653,7 @@ void fn_1_1137E4(Rope_1137E4 *rope) {
 
     rows = rope->count / cols;
     rope->linkCount = rows * (cols - 1) + (rows - 1) * cols;
-    rope->links = fn_1_4630(lbl_801A6410, rope->linkCount * sizeof(Link_1137E4), "accessory.c", 0x143E);
+    rope->links = fn_1_4630(__OSCurrHeap, rope->linkCount * sizeof(Link_1137E4), "accessory.c", 0x143E);
 
     for (i = 0, k = 0, a = rope->nodes; i < rope->count - 1; i++, a++) {
         if ((i + 1) % cols != 0) {
@@ -6813,8 +6813,8 @@ void fn_1_113C58(AccessoryObjectLocal *arg0) {
         }
         lbl_8006DC20();
     }
-    sorted = fn_1_4630(lbl_801A6410, obj->unk_1C * 4, "accessory.c", 0x147C);
-    weights = fn_1_4630(lbl_801A6410, obj->unk_1C * 4, "accessory.c", 0x147D);
+    sorted = fn_1_4630(__OSCurrHeap, obj->unk_1C * 4, "accessory.c", 0x147C);
+    weights = fn_1_4630(__OSCurrHeap, obj->unk_1C * 4, "accessory.c", 0x147D);
     {
         f32 *weightcur;
         AccessoryLink **sortcur;
@@ -6908,8 +6908,8 @@ void fn_1_113C58(AccessoryObjectLocal *arg0) {
             LIMIT(0x18,0x2BC,0x1F4,0x68,0x68);
         }
     }
-    if (sorted) fn_1_46B4(lbl_801A6410, (u32)sorted, "accessory.c", 0x14F8);
-    if (weights) fn_1_46B4(lbl_801A6410, (u32)weights, "accessory.c", 0x14F9);
+    if (sorted) fn_1_46B4(__OSCurrHeap, (u32)sorted, "accessory.c", 0x14F8);
+    if (weights) fn_1_46B4(__OSCurrHeap, (u32)weights, "accessory.c", 0x14F9);
     finalPoint = obj->unk_24;
     {
     f64 damping = D(0x190);
@@ -7037,7 +7037,7 @@ void fn_1_1145C8(Accessory1145C8 *obj) {
         }
 
         obj->edgeCount = (obj->count / 5) * 4 + (obj->count / 5 - 1) * 5;
-        obj->edges = fn_1_4630(lbl_801A6410, obj->edgeCount * sizeof(Accessory1145C8Edge), "accessory.c", 0x1563);
+        obj->edges = fn_1_4630(__OSCurrHeap, obj->edgeCount * sizeof(Accessory1145C8Edge), "accessory.c", 0x1563);
 
         k = 0;
         for (i = 0, e = obj->nodes; i < obj->count - 1; i++, e++) {
@@ -8197,7 +8197,7 @@ void fn_1_1177C4(Rope_1177C4 *rope) {
         }
 
         rope->count2 = 15;
-        rope->nodes2 = fn_1_4630(lbl_801A6410, rope->count2 * sizeof(RopeNode_1137E4), "accessory.c", 0x1A0C);
+        rope->nodes2 = fn_1_4630(__OSCurrHeap, rope->count2 * sizeof(RopeNode_1137E4), "accessory.c", 0x1A0C);
         {
             u32 seg;
             RopeNode_1137E4 *src;
@@ -8232,7 +8232,7 @@ void fn_1_1177C4(Rope_1177C4 *rope) {
         }
 
         rope->linkCount = 14;
-        rope->links = fn_1_4630(lbl_801A6410, rope->linkCount * sizeof(Link_1137E4), "accessory.c", 0x1A37);
+        rope->links = fn_1_4630(__OSCurrHeap, rope->linkCount * sizeof(Link_1137E4), "accessory.c", 0x1A37);
         for (i = 0; i < 14; i++) {
             rope->links[i].a = &rope->nodes2[i];
             rope->links[i].b = &rope->nodes2[i + 1];
@@ -8755,7 +8755,7 @@ void fn_1_118D90(Rope_10DDE4 *rope) {
         }
 
         rope->unk_1C = 20;
-        rope->unk_28 = fn_1_4630(lbl_801A6410, rope->unk_1C * sizeof(Link_10DDE4), "accessory.c", 0x1C51);
+        rope->unk_28 = fn_1_4630(__OSCurrHeap, rope->unk_1C * sizeof(Link_10DDE4), "accessory.c", 0x1C51);
 
         b = rope->unk_24;
         for (i = 0, k = 0; i < 4; i++) {
@@ -9109,7 +9109,7 @@ void fn_1_11A158(fn_1_10D2F0_Obj *obj) {
 
         q = obj->unk_18 / 13;
         obj->unk_1C = q * 12 + (q - 1) * 13;
-        obj->unk_28 = (fn_1_10D2F0_Link *)((u32)fn_1_4630(lbl_801A6410, obj->unk_1C * sizeof(fn_1_10D2F0_Link), "accessory.c", 0x1D66));
+        obj->unk_28 = (fn_1_10D2F0_Link *)((u32)fn_1_4630(__OSCurrHeap, obj->unk_1C * sizeof(fn_1_10D2F0_Link), "accessory.c", 0x1D66));
 
         n = 0;
         p = obj->unk_24;
@@ -9421,7 +9421,7 @@ void fn_1_11B4E4(Obj11B4E4 *obj) {
     }
 
     obj->unk_1C = 0x60;
-    obj->unk_28 = fn_1_4630((u32)lbl_801A6410, obj->unk_1C * sizeof(Link11B4E4), "accessory.c", 0x1E57);
+    obj->unk_28 = fn_1_4630((u32)__OSCurrHeap, obj->unk_1C * sizeof(Link11B4E4), "accessory.c", 0x1E57);
 
     idx = 0;
     ring_2 = obj->unk_24;
@@ -9720,7 +9720,7 @@ void fn_1_11BFCC(Obj11BFCC *obj) {
     }
 
     obj->edgeCount = 80;
-    obj->edges = fn_1_4630(lbl_801A6410, obj->edgeCount * sizeof(Edge11BFCC), "accessory.c", 0x1f83);
+    obj->edges = fn_1_4630(__OSCurrHeap, obj->edgeCount * sizeof(Edge11BFCC), "accessory.c", 0x1f83);
 
     e = 0;
     row = obj->nodes;
@@ -10216,7 +10216,7 @@ void fn_1_11D1FC(Obj_11D1FC *obj) {
     }
 
     obj->nodeCount = 14;
-    obj->nodes = fn_1_4630((u32)lbl_801A6410, obj->nodeCount * sizeof(Node_11D1FC), "accessory.c", 8538);
+    obj->nodes = fn_1_4630((u32)__OSCurrHeap, obj->nodeCount * sizeof(Node_11D1FC), "accessory.c", 8538);
     nodes = obj->nodes;
     nodes[0].flags = 1;
     nodes[1].flags = 1;
@@ -10325,7 +10325,7 @@ void fn_1_11D1FC(Obj_11D1FC *obj) {
     }
 
     obj->linkCount = 16;
-    obj->links = fn_1_4630((u32)lbl_801A6410, obj->linkCount * sizeof(Link_11D1FC), "accessory.c", 8641);
+    obj->links = fn_1_4630((u32)__OSCurrHeap, obj->linkCount * sizeof(Link_11D1FC), "accessory.c", 8641);
     nodes = obj->nodes;
     obj->links[0].a = &nodes[0];
     obj->links[0].b = &nodes[2];
@@ -10685,7 +10685,7 @@ void fn_1_11ED0C(fn_1_10D2F0_Obj *obj) {
         }
 
         obj->unk_1C = (obj->unk_18 / 11) * 10 + (obj->unk_18 / 11 - 1) * 11 + 20;
-        obj->unk_28 = fn_1_4630(lbl_801A6410, obj->unk_1C * sizeof(fn_1_10D2F0_Link), "accessory.c", 9033);
+        obj->unk_28 = fn_1_4630(__OSCurrHeap, obj->unk_1C * sizeof(fn_1_10D2F0_Link), "accessory.c", 9033);
 
         c = 0;
         a = obj->unk_24;
@@ -11051,7 +11051,7 @@ void fn_1_1201E4(Rope_10DDE4 *rope) {
 
     rows = rope->unk_18 / cols;
     rope->unk_1C = rows * ((u32)cols - 1) + (rows - 1) * cols + (cols - 1) * 2;
-    rope->unk_28 = fn_1_4630(lbl_801A6410, rope->unk_1C * sizeof(Link_10DDE4), "accessory.c", 0x248F);
+    rope->unk_28 = fn_1_4630(__OSCurrHeap, rope->unk_1C * sizeof(Link_10DDE4), "accessory.c", 0x248F);
 
     last = cols - 1;
     for (i = 0, k = 0, a = rope->unk_24; i < last; i++, a++) {
@@ -11624,7 +11624,7 @@ void fn_1_12295C(Rope_10DDE4 *rope) {
 
     rows = rope->unk_18 / cols;
     rope->unk_1C = rows * ((u32)cols - 1) + (rows - 1) * cols + (cols - 1) * 4;
-    rope->unk_28 = fn_1_4630(lbl_801A6410, rope->unk_1C * sizeof(Link_10DDE4), "accessory.c", 0x279A);
+    rope->unk_28 = fn_1_4630(__OSCurrHeap, rope->unk_1C * sizeof(Link_10DDE4), "accessory.c", 0x279A);
 
     last = cols - 1;
     for (i = 0, k = 0, a = rope->unk_24; i < last; i++, a++) {
@@ -12058,7 +12058,7 @@ void fn_1_1244F0(Obj1244F0 *obj) {
         }
 
         obj->linkCount = (obj->groupCount / 9) * 8 + (obj->groupCount / 9 - 1) * 9;
-        obj->links = fn_1_4630(lbl_801A6410, obj->linkCount * sizeof(Link1244F0), "accessory.c", 0x2904);
+        obj->links = fn_1_4630(__OSCurrHeap, obj->linkCount * sizeof(Link1244F0), "accessory.c", 0x2904);
 
         n = 0;
         p = obj->groups;
@@ -12343,7 +12343,7 @@ void fn_1_1250D0(fn_1_10D2F0_Obj *obj) {
 
         q = obj->unk_18 / 13;
         obj->unk_1C = q * 12 + (q - 1) * 13;
-        obj->unk_28 = (fn_1_10D2F0_Link *)((u32)fn_1_4630(lbl_801A6410, obj->unk_1C * sizeof(fn_1_10D2F0_Link), "accessory.c", 0x29F7));
+        obj->unk_28 = (fn_1_10D2F0_Link *)((u32)fn_1_4630(__OSCurrHeap, obj->unk_1C * sizeof(fn_1_10D2F0_Link), "accessory.c", 0x29F7));
 
         n = 0;
         p = obj->unk_24;
@@ -12804,7 +12804,7 @@ void fn_1_1262A4(ClothObj1262A4 *obj) {
     }
 
     obj->linkCount = 0x40;
-    obj->links = fn_1_4630(lbl_801A6410, obj->linkCount * sizeof(ClothLink1262A4), "accessory.c", 0x2DF1);
+    obj->links = fn_1_4630(__OSCurrHeap, obj->linkCount * sizeof(ClothLink1262A4), "accessory.c", 0x2DF1);
 
     idx = 0;
     ring_2 = obj->nodes;
@@ -13102,7 +13102,7 @@ void fn_1_126DE8(Sig_fn_1_10846C_Obj10846C_126DE8 *obj) {
  }
  nn[0]=obj->groupCount/width;
  obj->unk_1C=nn[0]*(width-1)+(nn[0]-1)*width;
- obj->unk_28=(void *)((u32)fn_1_4630(lbl_801A6410,obj->unk_1C*12,"accessory.c",0x2f44));
+ obj->unk_28=(void *)((u32)fn_1_4630(__OSCurrHeap,obj->unk_1C*12,"accessory.c",0x2f44));
  edgeCount=0;
  for(i=0,p=obj->groups;i<obj->groupCount-1;i++,p++) {
   if((i+1)%width) {
@@ -13517,11 +13517,11 @@ void fn_1_128884(void *arg0, void *arg1, int type) {
         break;
     }
     default:
-        object = fn_1_45D0((void *)lbl_801A6410, type, "accessory.c", 0x308d);
+        object = fn_1_45D0((void *)__OSCurrHeap, type, "accessory.c", 0x308d);
         fn_80008BA8(object, arg0, type);
         fn_80008BA8(arg0, arg1, type);
         fn_80008BA8(arg1, object, type);
-        fn_1_46B4((u32)lbl_801A6410, (u32)object, (void *)"accessory.c", 0x3091);
+        fn_1_46B4((u32)__OSCurrHeap, (u32)object, (void *)"accessory.c", 0x3091);
         break;
     }
 }

@@ -2781,7 +2781,7 @@ extern void lbl_8006E1C0(void *, void *);
 extern void *lbl_8006E1F0(void *, f32, f32, f32);
 extern u32 lbl_801A63C0;
 extern void *lbl_801A63D0;
-extern void *lbl_801A6410;
+extern void *__OSCurrHeap;
 extern u32 lbl_801A66A0;
 extern struct fn_1_638E8_lbl_801A66CC lbl_801A66CC;
 extern void *lbl_801A6D00;
@@ -3159,8 +3159,8 @@ void fn_1_584D4(void) {
     s32 count;
     AvlineEntry *entry;
 
-    lbl_1_bss_6C848 = fn_1_4630((u32)lbl_801A6410, sizeof(AvlineEntry) * 0xbe, "effect.c", 0xc1);
-    lbl_1_bss_6C84C = fn_1_4630((u32)lbl_801A6410, sizeof(AvlineEntry) * 0xc8, "effect.c", 0xc2);
+    lbl_1_bss_6C848 = fn_1_4630((u32)__OSCurrHeap, sizeof(AvlineEntry) * 0xbe, "effect.c", 0xc1);
+    lbl_1_bss_6C84C = fn_1_4630((u32)__OSCurrHeap, sizeof(AvlineEntry) * 0xc8, "effect.c", 0xc2);
     entry = (AvlineEntry *)lbl_1_bss_6C848;
     lbl_1_bss_6C850 = 0;
     id = 0;
@@ -3264,9 +3264,9 @@ void fn_1_58854(void) {
         obj = (AvlineObj *)((u8 *)obj + 0xe8);
     }
 
-    fn_1_46B4((u32)lbl_801A6410, (u32)lbl_1_bss_6C848,
+    fn_1_46B4((u32)__OSCurrHeap, (u32)lbl_1_bss_6C848,
               "effect.c", 0x156);
-    fn_1_46B4((u32)lbl_801A6410, (u32)lbl_1_bss_6C84C,
+    fn_1_46B4((u32)__OSCurrHeap, (u32)lbl_1_bss_6C84C,
               "effect.c", 0x157);
 
     lbl_1_bss_6C848 = 0;
@@ -6144,7 +6144,7 @@ void fn_1_5FFB0(struct fn_1_5FFB0_p *p) {
     n = lbl_1_bss_6C870 = 8;
     p->unk_14 = (n * (0.8f + (0.5f * (effect_rand_step() / 32767.0f))));
     p->unk_10 = p->unk_14 + (lbl_1_bss_6C86C * (0.8f + (0.2f * (effect_rand_step() / 32767.0f))));
-    p->unk_38 = fn_1_45D0(lbl_801A6410, 0xA0, "effect.c", 0x1254);
+    p->unk_38 = fn_1_45D0(__OSCurrHeap, 0xA0, "effect.c", 0x1254);
     p->unk_54 = effect_rand_step() % 4;
 }
 
@@ -6155,7 +6155,7 @@ void fn_1_5FFB0(struct fn_1_5FFB0_p *p) {
 
 void fn_1_60170(fn_1_60170_FZeroObject *object) {
     if (object->field38 != 0) {
-        fn_1_46B4((u32)lbl_801A6410, (u32)(object->field38), "effect.c", 0x1261);
+        fn_1_46B4((u32)__OSCurrHeap, (u32)(object->field38), "effect.c", 0x1261);
     }
 }
 /* fzgx:end fn_1_60170 */
@@ -6651,7 +6651,7 @@ void fn_1_611EC(struct FxParam *p, u32 unused1, u32 unused2, u32 unused3)
 	p->unk_56 = fn_1_584AC();
 	p->unk_58 = fn_1_584AC();
 
-	p->unk_38 = fn_1_45D0(lbl_801A6410, 0xF0, "effect.c", 0x1573);
+	p->unk_38 = fn_1_45D0(__OSCurrHeap, 0xF0, "effect.c", 0x1573);
 }
 /* fzgx:end fn_1_611EC */
 
@@ -6757,7 +6757,7 @@ void fn_1_61640(struct Fn1_61640Object *object) {
 
 void fn_1_61760(struct Fn1_61760Object *object) {
     if (object->effect_resource != 0) {
-        fn_1_46B4((u32)lbl_801A6410, (u32)(object->effect_resource), "effect.c", 0x16c1);
+        fn_1_46B4((u32)__OSCurrHeap, (u32)(object->effect_resource), "effect.c", 0x16c1);
     }
 }
 /* fzgx:end fn_1_61760 */
@@ -6918,10 +6918,10 @@ int fn_1_61D08(fn_1_61D08_EffectObject *obj) {
     f32 initial;
     f32 value;
 
-    obj->unk_38 = fn_1_45D0(lbl_801A6410, 0x24, "effect.c", 0x17a6);
+    obj->unk_38 = fn_1_45D0(__OSCurrHeap, 0x24, "effect.c", 0x17a6);
     child = (EffectChild *)obj->unk_38;
     size = GXGetTexBufferSize(0x14, 0xe, 0, 0, 0);
-    child->unk_20 = fn_1_45D0(lbl_801A6410, size, "effect.c", 0x17ab);
+    child->unk_20 = fn_1_45D0(__OSCurrHeap, size, "effect.c", 0x17ab);
 
     initial = 30.0f;
     lbl_1_data_1D8A4 = initial;
@@ -6949,9 +6949,9 @@ int fn_1_61E60(Fn1_61E60Object *object) {
     Fn1_61E60Node *node = object->unk_38;
 
     if (node != 0) {
-        fn_1_4730( (u32)(lbl_801A6410), (u32)(node->unk_20), 1, "effect.c", 0x17D5);
+        fn_1_4730( (u32)(__OSCurrHeap), (u32)(node->unk_20), 1, "effect.c", 0x17D5);
         node->unk_20 = 0;
-        fn_1_46B4((u32)lbl_801A6410, (u32)(object->unk_38), "effect.c", 0x17D8);
+        fn_1_46B4((u32)__OSCurrHeap, (u32)(object->unk_38), "effect.c", 0x17D8);
         object->unk_38 = 0;
     }
 

@@ -78,7 +78,7 @@ typedef struct {
 } ObjPutLights;
 
 extern ObjPutWork *lbl_801A66CC;
-extern void *lbl_801A6410;
+extern void *__OSCurrHeap;
 extern void fn_800777D4(void);
 extern void fn_80072808(void);
 extern u32 fn_80070DE0(u32);
@@ -167,7 +167,7 @@ static inline void init_state(ObjPutState *state) {
 
 /* Initialises the module (called by _prolog). */
 void fn_1_55118(void) {
-    lbl_1_bss_6C798 = lbl_801A6410;
+    lbl_1_bss_6C798 = __OSCurrHeap;
     fn_800777D4();
     fn_1_565F8();
     fn_80072808();
@@ -727,12 +727,12 @@ void fn_1_565F8(void) {
 
 /* Allocation callback: allocates from the module heap. */
 void fn_1_56664(void *ptr) {
-    fn_1_45D0(lbl_801A6410, ptr, "objput.c", 1273);
+    fn_1_45D0(__OSCurrHeap, ptr, "objput.c", 1273);
 }
 
 /* Free callback. */
 void fn_1_566A0(void *ptr) {
-    fn_1_46B4(lbl_801A6410, ptr, "objput.c", 1281);
+    fn_1_46B4(__OSCurrHeap, ptr, "objput.c", 1281);
 }
 
 u32 fn_1_566DC(void) {

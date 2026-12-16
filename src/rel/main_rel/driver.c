@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sum of squares of the math library's inline-asm kernels. */
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 #include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/archive_load.h"
 #include "dolphin/types.h"
@@ -355,7 +356,6 @@ extern s16 fn_1_12CCB0(s16 arg0, s16 arg1);
 extern void *fn_1_14DD68(void *arg0);
 extern u32 fn_1_4630();
 extern void fn_1_A7E60(s8 arg0, s8 arg1, FnA7E60Object *object, s32 arg3, void *arg4);
-extern void *lbl_801A6410;
 extern void *fn_1_D3884(void *name);
 extern void fn_80006E10(const char *path);
 extern u32 fn_80077D40();
@@ -482,7 +482,7 @@ void fn_1_A7294(A7294Elem *arg0, u32 count) {
                     psvec_add(vec, fn_1_14DD68((void *)e->unk_3a0), &tmp);
                     vec = &tmp;
                 }
-                e->unk_394[j] = (void *)fn_1_4630(lbl_801A6410, 0x30c, "driver.c", 0x9e);
+                e->unk_394[j] = (void *)fn_1_4630(__OSCurrHeap, 0x30c, "driver.c", 0x9e);
                 if (e->unk_394[j] != 0) {
                     fn_1_A7E60(c, v, e->unk_394[j], e->unk_324, vec);
                 }
@@ -593,7 +593,7 @@ void fn_1_A7728(FnA7728Object *objects) {
                 fn_800711A8(((FnA7728Object *)object)->field_394->field_104);
                 ((FnA7728Object *)object)->field_394->field_104 = 0;
             }
-            fn_1_46B4( (u32)(lbl_801A6410), (u32)(((FnA7728Object *)object)->field_394), "driver.c", 0x115);
+            fn_1_46B4( (u32)(__OSCurrHeap), (u32)(((FnA7728Object *)object)->field_394), "driver.c", 0x115);
             ((FnA7728Object *)object)->field_394 = 0;
         }
         index++;
@@ -654,13 +654,13 @@ void fn_1_A78CC(void) {
     s32 offset;
     s32 index;
 
-    lbl_1_bss_6F638 = fn_1_4630(lbl_801A6410, 0xb0, "driver.c", 0x145);
+    lbl_1_bss_6F638 = fn_1_4630(__OSCurrHeap, 0xb0, "driver.c", 0x145);
     table = (u32 **)&lbl_1_bss_6F638;
     index = 0;
     offset = 0;
     do {
         *(u32 *)((u8 *)*table + offset) =
-            fn_1_4630(lbl_801A6410, 0x30c, "driver.c", 0x147);
+            fn_1_4630(__OSCurrHeap, 0x30c, "driver.c", 0x147);
         index++;
         offset += 4;
     } while (index < 0x2c);
@@ -711,14 +711,14 @@ void fn_1_A7A70(void) {
     for (index = 0; index < 0x2c; index++) {
         entries = (u32 *)lbl_1_bss_6F638;
         if (entries[index] != 0) {
-            fn_1_46B4( (u32)(lbl_801A6410), (entries[index]), "driver.c", 0x168);
+            fn_1_46B4( (u32)(__OSCurrHeap), (entries[index]), "driver.c", 0x168);
             entries = (u32 *)lbl_1_bss_6F638;
             entries[index] = 0;
         }
     }
 
     if (lbl_1_bss_6F638 != 0) {
-        fn_1_46B4( (u32)(lbl_801A6410), (lbl_1_bss_6F638), "driver.c", 0x169);
+        fn_1_46B4( (u32)(__OSCurrHeap), (lbl_1_bss_6F638), "driver.c", 0x169);
         lbl_1_bss_6F638 = 0;
     }
 }

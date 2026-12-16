@@ -34,7 +34,7 @@ typedef struct CarTest {
     s8 lod_level[5];
 } CarTest;
 
-extern void *lbl_801A6410;
+extern void *__OSCurrHeap;
 
 extern void *fn_1_4630(void *heap, u32 size, const char *file, u32 line);
 extern void *fn_800793D4(void *dst, int value, u32 size);
@@ -146,10 +146,10 @@ void fn_1_7BF9C(Car *cars, s8 flag) {
     CarTestLight *lights;
     u32 *masks;
 
-    lbl_1_bss_6D7E8 = fn_1_4630(lbl_801A6410, sizeof(CarTest), "car_test.c", 51);
-    bg_color = fn_1_4630(lbl_801A6410, 4, "car_test.c", 52);
-    lights = fn_1_4630(lbl_801A6410, 2 * sizeof(CarTestLight), "car_test.c", 53);
-    masks = fn_1_4630(lbl_801A6410, 41 * sizeof(u32), "car_test.c", 54);
+    lbl_1_bss_6D7E8 = fn_1_4630(__OSCurrHeap, sizeof(CarTest), "car_test.c", 51);
+    bg_color = fn_1_4630(__OSCurrHeap, 4, "car_test.c", 52);
+    lights = fn_1_4630(__OSCurrHeap, 2 * sizeof(CarTestLight), "car_test.c", 53);
+    masks = fn_1_4630(__OSCurrHeap, 41 * sizeof(u32), "car_test.c", 54);
     fn_800793D4(masks, 0xFF, 41 * sizeof(u32));
     fn_1_7C13C(cars);
     fn_1_7C1E8(lights);
@@ -180,7 +180,7 @@ void fn_1_7C13C(Car *cars) {
     unk_184 = 100.0f;
     car = cars;
     for (i = 0; i < 41; i++) {
-        car->body = fn_1_4630(lbl_801A6410, sizeof(CarBody), "car_test.c", 88);
+        car->body = fn_1_4630(__OSCurrHeap, sizeof(CarBody), "car_test.c", 88);
         car->body->unk_6 = i;
         car->body->index = i;
         car->body->unk_184 = unk_184;
@@ -196,7 +196,7 @@ void fn_1_7C1E8(CarTestLight *lights) {
 
     light = lights;
     for (i = 0; i < 2; i++) {
-        light->color = fn_1_4630(lbl_801A6410, 4, "car_test.c", 104);
+        light->color = fn_1_4630(__OSCurrHeap, 4, "car_test.c", 104);
         memset(light->color, 0xFF, 4);
         light->distance = 17.320507f;
         light->rot_x = DEG_TO_S16(315);
@@ -1013,15 +1013,15 @@ void fn_1_7E7A4(CarTest *test) {
     s8 i;
 
     for (i = 0; i < 41; i++) {
-        fn_1_46B4(lbl_801A6410, test->cars[i].body, "car_test.c", 787);
+        fn_1_46B4(__OSCurrHeap, test->cars[i].body, "car_test.c", 787);
     }
     fn_1_7F954(test->cars, 41);
     for (i = 0; i < 2; i++) {
-        fn_1_46B4(lbl_801A6410, test->lights[i].color, "car_test.c", 801);
+        fn_1_46B4(__OSCurrHeap, test->lights[i].color, "car_test.c", 801);
     }
-    fn_1_46B4(lbl_801A6410, test->bg_color, "car_test.c", 804);
-    fn_1_46B4(lbl_801A6410, test->disp_masks, "car_test.c", 805);
-    fn_1_46B4(lbl_801A6410, test, "car_test.c", 806);
+    fn_1_46B4(__OSCurrHeap, test->bg_color, "car_test.c", 804);
+    fn_1_46B4(__OSCurrHeap, test->disp_masks, "car_test.c", 805);
+    fn_1_46B4(__OSCurrHeap, test, "car_test.c", 806);
     fn_1_49614();
     fn_80074D68(1.0f, 1.0f, 1.0f);
     fn_80074D78(1);

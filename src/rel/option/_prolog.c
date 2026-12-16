@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "font.h"
@@ -426,7 +427,6 @@ extern f32 lbl_8006D188(s16);
 extern s32 lbl_8006D24C(f32, f32);
 extern void lbl_8006D758(void);
 extern void lbl_8006E0B4(f32, f32, f32);
-extern u32 lbl_801A6410;
 extern s32 lbl_801A66B4;
 extern void *memcpy(void *, const void *, u32);
 extern int sprintf(char *, const char *, ...);
@@ -1245,8 +1245,8 @@ static void fn_4_2D4(u32 arg0, char *arg1) {
 }
 
 void _prolog(void) {
-    lbl_4_bss_4 = fn_1_45D0(lbl_801A6410, 0xE3C, (u32)"option.c", VERSION_SELECT(0x320, 0x3B9, 0x2E4));
-    lbl_4_bss_8 = fn_1_45D0(lbl_801A6410, 0xE3C, (u32)"option.c", VERSION_SELECT(0x321, 0x3BA, 0x2E5));
+    lbl_4_bss_4 = fn_1_45D0(__OSCurrHeap, 0xE3C, (u32)"option.c", VERSION_SELECT(0x320, 0x3B9, 0x2E4));
+    lbl_4_bss_8 = fn_1_45D0(__OSCurrHeap, 0xE3C, (u32)"option.c", VERSION_SELECT(0x321, 0x3BA, 0x2E5));
     fn_1_3CF0(lbl_4_bss_4, 0x40);
     fn_1_3CF0(lbl_4_bss_8, 0x40);
     fn_1_435C(lbl_4_bss_4);

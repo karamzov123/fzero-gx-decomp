@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 #include "game/main_rel/parts.h"
 #include "rel/main_rel/part_display.h"
 #include "ppc_intrinsics.h"
@@ -192,7 +193,6 @@ extern GamePad lbl_1_bss_9F8[4];
 extern AnalogPad lbl_1_bss_BF0[];
 extern s16 lbl_1_bss_96A;
 extern const FontDrawPacket lbl_1_rodata_26F8;
-extern u32 lbl_801A6410;
 extern u32 lbl_801A66A0;
 extern s32 lbl_801A66B4;
 
@@ -1396,7 +1396,7 @@ extern void fn_1_FE004(void);
 /* REVIEW NOTE: inferred helper. Retail .data has the file name literal ahead of the row states defined below, so a
  * function that names the file was compiled before them; only its copies inlined through copy_row are left. */
 static void emb_paste_copy_entry(s32 row, u8 i) {
-    lbl_3_bss_87000[row].unk_8[i] = fn_1_45D0(lbl_801A6410, 0x2000, "emb_paste_editor.c", VERSION_SELECT(0x61B, 0x661, 0x601));
+    lbl_3_bss_87000[row].unk_8[i] = fn_1_45D0(__OSCurrHeap, 0x2000, "emb_paste_editor.c", VERSION_SELECT(0x61B, 0x661, 0x601));
     fn_80008BA8(lbl_3_bss_87000[row].unk_8[i], lbl_1_bss_77380[row][i].unk_2C, 0x2000);
     lbl_3_bss_87000[row].unk_4[i] = 1;
 }
@@ -2268,7 +2268,7 @@ void fn_3_11FF0(void) {
     lbl_3_bss_7EDD8.unk_2C[3] = 0;
     fn_1_435C(lbl_3_bss_7EDD8.unk_4);
     lbl_3_bss_7EDD8.unk_A = fn_1_3F8C("emblem_paste_disp", emblem_paste_disp, 0, 6);
-    lbl_3_bss_7EDCC = fn_1_45D0(lbl_801A6410, 0x440, "emb_paste_editor.c", VERSION_SELECT(0xA3B, 0xA81, 0xA20));
+    lbl_3_bss_7EDCC = fn_1_45D0(__OSCurrHeap, 0x440, "emb_paste_editor.c", VERSION_SELECT(0xA3B, 0xA81, 0xA20));
     fn_80008BEC(lbl_3_bss_7EDCC, 0, 0x440);
     if (!(CUR.unk_0 & 0x40000000)) {
         lbl_3_bss_7EDD8.unk_44 = fn_1_80CC4(CUR.unk_5, 0, 0, lbl_3_bss_7EDCC);
@@ -2291,7 +2291,7 @@ void fn_3_11FF0(void) {
             lbl_3_bss_87040.unk_20[i].unk_14 = CUR.unk_20[i].unk_14;
         }
     } else {
-        lbl_3_bss_7EDC8 = fn_1_45D0(lbl_801A6410, 0xA20, "emb_paste_editor.c", VERSION_SELECT(0xA5F, 0xAA5, 0xA44));
+        lbl_3_bss_7EDC8 = fn_1_45D0(__OSCurrHeap, 0xA20, "emb_paste_editor.c", VERSION_SELECT(0xA5F, 0xAA5, 0xA44));
         fn_80008BEC(lbl_3_bss_7EDC8, 0, 0xA20);
         fn_80008BEC(&parts, 0, sizeof(parts));
         {
@@ -2318,8 +2318,8 @@ void fn_3_11FF0(void) {
     lbl_3_bss_8F200.unk_10420 = 0;
     lbl_3_bss_8F200.unk_C = 0x20000000;
     for (i = 0; i < 2; i++) {
-        lbl_3_bss_87000[i].unk_8 = fn_1_45D0(lbl_801A6410, 0x200, "emb_paste_editor.c", VERSION_SELECT(0xA87, 0xACD, 0xA6C));
-        lbl_3_bss_87000[i].unk_4 = fn_1_45D0(lbl_801A6410, 0x80, "emb_paste_editor.c", VERSION_SELECT(0xA88, 0xACE, 0xA6D));
+        lbl_3_bss_87000[i].unk_8 = fn_1_45D0(__OSCurrHeap, 0x200, "emb_paste_editor.c", VERSION_SELECT(0xA87, 0xACD, 0xA6C));
+        lbl_3_bss_87000[i].unk_4 = fn_1_45D0(__OSCurrHeap, 0x80, "emb_paste_editor.c", VERSION_SELECT(0xA88, 0xACE, 0xA6D));
         for (j = 0; j < 0x80; j++) {
             lbl_3_bss_87000[i].unk_8[j] = 0;
         }
@@ -2329,13 +2329,13 @@ void fn_3_11FF0(void) {
         packed = fn_1_45B2C(&file1);
         lbl_3_bss_87000[2].unk_0 = packed >> 13;
         if (packed != 0) {
-            lbl_3_bss_87000[2].unk_4 = fn_1_45D0(lbl_801A6410, 0x100, "emb_paste_editor.c", VERSION_SELECT(0xAA3, 0xAE9, 0xA88));
+            lbl_3_bss_87000[2].unk_4 = fn_1_45D0(__OSCurrHeap, 0x100, "emb_paste_editor.c", VERSION_SELECT(0xAA3, 0xAE9, 0xA88));
             fn_80008BEC(lbl_3_bss_87000[2].unk_4, 0, 0xEE);
-            lbl_3_bss_87000[2].unk_8 = fn_1_45D0(lbl_801A6410, 0x3C0, "emb_paste_editor.c", VERSION_SELECT(0xAA5, 0xAEB, 0xA8A));
+            lbl_3_bss_87000[2].unk_8 = fn_1_45D0(__OSCurrHeap, 0x3C0, "emb_paste_editor.c", VERSION_SELECT(0xAA5, 0xAEB, 0xA8A));
             for (i = 0; i < lbl_3_bss_87000[2].unk_0; i++) {
                 if (lbl_3_bss_87000[2].unk_0 > i) {
                     lbl_3_bss_87000[2].unk_4[i] = 1;
-                    lbl_3_bss_87000[2].unk_8[i] = fn_1_45D0(lbl_801A6410, 0x2000, "emb_paste_editor.c", VERSION_SELECT(0xAAB, 0xAF1, 0xA90));
+                    lbl_3_bss_87000[2].unk_8[i] = fn_1_45D0(__OSCurrHeap, 0x2000, "emb_paste_editor.c", VERSION_SELECT(0xAAB, 0xAF1, 0xA90));
                     fn_80008BEC(lbl_3_bss_87000[2].unk_8[i], 0, 0x2000);
                     fn_1_458A0(&file1, buffer1, 0x2000, ((i << 13) + 31) & ~31);
                     fn_80008BA8(lbl_3_bss_87000[2].unk_8[i], buffer1, 0x2000);
@@ -2358,7 +2358,7 @@ void fn_3_11FF0(void) {
                     (i == oldCount + (packed >> 13) - 1 && fn_1_F7BE4(0x21)) ||
                     fn_1_F7BE4((i - oldCount))) {
                     lbl_3_bss_87000[2].unk_4[count] = 1;
-                    lbl_3_bss_87000[2].unk_8[count] = fn_1_45D0(lbl_801A6410, 0x2000, "emb_paste_editor.c", VERSION_SELECT(0xAE3, 0xB29, 0xAC8));
+                    lbl_3_bss_87000[2].unk_8[count] = fn_1_45D0(__OSCurrHeap, 0x2000, "emb_paste_editor.c", VERSION_SELECT(0xAE3, 0xB29, 0xAC8));
                     fn_80008BEC(lbl_3_bss_87000[2].unk_8[count], 0, 0x2000);
                     fn_1_458A0(&file2, buffer2, 0x2000, (((i - oldCount) << 13) + 31) & ~31);
                     fn_80008BA8(lbl_3_bss_87000[2].unk_8[count], buffer2, 0x2000);
@@ -2436,12 +2436,12 @@ void fn_3_12B14(void) {
     if (lbl_3_bss_7EDCC->unk_390 & 0x04000000) {
         fn_1_14DC68(lbl_3_bss_7EDCC->unk_3A0, 1);
         fn_1_7F3AC(lbl_3_bss_7EDCC);
-        fn_1_46B4(lbl_801A6410, lbl_3_bss_7EDCC->unk_3A0, "emb_paste_editor.c", VERSION_SELECT(0xB46, 0xB8C, 0xB2B));
-        fn_1_46B4(lbl_801A6410, lbl_3_bss_7EDCC, "emb_paste_editor.c", VERSION_SELECT(0xB47, 0xB8D, 0xB2C));
+        fn_1_46B4(__OSCurrHeap, lbl_3_bss_7EDCC->unk_3A0, "emb_paste_editor.c", VERSION_SELECT(0xB46, 0xB8C, 0xB2B));
+        fn_1_46B4(__OSCurrHeap, lbl_3_bss_7EDCC, "emb_paste_editor.c", VERSION_SELECT(0xB47, 0xB8D, 0xB2C));
     } else {
         fn_1_7F3AC(lbl_3_bss_7EDCC);
         fn_1_80F1C(lbl_3_bss_7EDD8.unk_44, lbl_3_bss_7EDCC);
-        fn_1_46B4(lbl_801A6410, lbl_3_bss_7EDCC, "emb_paste_editor.c", VERSION_SELECT(0xB4D, 0xB93, 0xB32));
+        fn_1_46B4(__OSCurrHeap, lbl_3_bss_7EDCC, "emb_paste_editor.c", VERSION_SELECT(0xB4D, 0xB93, 0xB32));
     }
 
     if (lbl_3_bss_7EDD8.unk_A != -1) {
@@ -2451,26 +2451,26 @@ void fn_3_12B14(void) {
     }
 
     for (i = 0; i < 2; i++) {
-        fn_1_46B4(lbl_801A6410, lbl_3_bss_87000[i].unk_4, "emb_paste_editor.c", VERSION_SELECT(0xB5A, 0xBA0, 0xB3F));
+        fn_1_46B4(__OSCurrHeap, lbl_3_bss_87000[i].unk_4, "emb_paste_editor.c", VERSION_SELECT(0xB5A, 0xBA0, 0xB3F));
         for (j = 0; j < lbl_3_bss_87000[i].unk_0; j++) {
             if (lbl_3_bss_87000[i].unk_8[j] != NULL) {
-                fn_1_46B4(lbl_801A6410, lbl_3_bss_87000[i].unk_8[j], "emb_paste_editor.c", VERSION_SELECT(0xB5F, 0xBA5, 0xB44));
+                fn_1_46B4(__OSCurrHeap, lbl_3_bss_87000[i].unk_8[j], "emb_paste_editor.c", VERSION_SELECT(0xB5F, 0xBA5, 0xB44));
                 lbl_3_bss_87000[i].unk_8[j] = NULL;
             }
         }
-        fn_1_46B4(lbl_801A6410, lbl_3_bss_87000[i].unk_8, "emb_paste_editor.c", VERSION_SELECT(0xB63, 0xBA9, 0xB48));
+        fn_1_46B4(__OSCurrHeap, lbl_3_bss_87000[i].unk_8, "emb_paste_editor.c", VERSION_SELECT(0xB63, 0xBA9, 0xB48));
         lbl_3_bss_87000[i].unk_4 = NULL;
         lbl_3_bss_87000[i].unk_8 = NULL;
     }
 
     for (i = 0; i < 0xEE; i++) {
         if (lbl_3_bss_87000[2].unk_8[i] != NULL && lbl_3_bss_87000[2].unk_4[i] != 0) {
-            fn_1_46B4(lbl_801A6410, lbl_3_bss_87000[2].unk_8[i], "emb_paste_editor.c", VERSION_SELECT(0xB6C, 0xBB2, 0xB51));
+            fn_1_46B4(__OSCurrHeap, lbl_3_bss_87000[2].unk_8[i], "emb_paste_editor.c", VERSION_SELECT(0xB6C, 0xBB2, 0xB51));
         }
         lbl_3_bss_87000[2].unk_8[i] = NULL;
     }
-    fn_1_46B4(lbl_801A6410, lbl_3_bss_87000[2].unk_8, "emb_paste_editor.c", VERSION_SELECT(0xB71, 0xBB7, 0xB56));
-    fn_1_46B4(lbl_801A6410, lbl_3_bss_87000[2].unk_4, "emb_paste_editor.c", VERSION_SELECT(0xB72, 0xBB8, 0xB57));
+    fn_1_46B4(__OSCurrHeap, lbl_3_bss_87000[2].unk_8, "emb_paste_editor.c", VERSION_SELECT(0xB71, 0xBB7, 0xB56));
+    fn_1_46B4(__OSCurrHeap, lbl_3_bss_87000[2].unk_4, "emb_paste_editor.c", VERSION_SELECT(0xB72, 0xBB8, 0xB57));
     lbl_3_bss_87000[2].unk_4 = NULL;
     lbl_3_bss_87000[2].unk_8 = NULL;
     lbl_3_bss_7EDCC = NULL;

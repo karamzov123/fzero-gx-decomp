@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 #include "game/main_rel/parts.h"
 #include "ppc_intrinsics.h"
 #include "game/pad.h"
@@ -611,7 +612,6 @@ typedef struct {
 extern Obj_1_bss_970 lbl_1_bss_970;
 extern GamePad lbl_1_bss_9F8[4];
 
-extern u32 lbl_801A6410;
 extern s32 lbl_801A66B4;
 extern void OSReport(const char *format, ...);
 extern void *memset(void *, int, u32);
@@ -1008,8 +1008,8 @@ void _prolog(void) {
     fn_80008BEC(&lbl_3_bss_20844, 0, 2);
     lbl_3_bss_20848 = 1;
     fn_1_A0680();
-    lbl_3_bss_2084C = fn_1_45D0(lbl_801A6410, 0x9BC, "customize.c", VERSION_SELECT(0x3BA, 0x3E1, 0x3A1));
-    lbl_3_bss_20850 = fn_1_45D0(lbl_801A6410, 0x9BC, "customize.c", VERSION_SELECT(0x3BB, 0x3E2, 0x3A2));
+    lbl_3_bss_2084C = fn_1_45D0(__OSCurrHeap, 0x9BC, "customize.c", VERSION_SELECT(0x3BA, 0x3E1, 0x3A1));
+    lbl_3_bss_20850 = fn_1_45D0(__OSCurrHeap, 0x9BC, "customize.c", VERSION_SELECT(0x3BB, 0x3E2, 0x3A2));
     fn_1_3CF0(lbl_3_bss_2084C, 0x20);
     fn_1_3CF0(lbl_3_bss_20850, 0x20);
     lbl_1_bss_970.unk_0 = 0;
@@ -1025,7 +1025,7 @@ void _prolog(void) {
     lbl_1_bss_7167C = fn_3_844;
     lbl_1_bss_71680 = fn_3_8F8;
     lbl_1_bss_71684 = fn_3_BA0;
-    lbl_3_bss_20854 = fn_1_45D0(lbl_801A6410, 0xAE40, "customize.c", VERSION_SELECT(0x3ED, 0x414, 0x3D4));
+    lbl_3_bss_20854 = fn_1_45D0(__OSCurrHeap, 0xAE40, "customize.c", VERSION_SELECT(0x3ED, 0x414, 0x3D4));
     for (i = 0; i < 0x29; i++) {
         memset(&lbl_3_bss_20854[i], 0, sizeof(CustomizeEntry));
         lbl_3_bss_20854[i].value = -1;
@@ -1047,7 +1047,7 @@ void _prolog(void) {
     fn_1_47F74(0x89);
     fn_1_411A4(1);
     fn_1_411A4(3);
-    lbl_3_bss_10 = fn_1_45D0(lbl_801A6410, fn_1_7BA08(0x20, 0x20, 0x40), "customize.c", VERSION_SELECT(0x40F, 0x436, 0x3F6));
+    lbl_3_bss_10 = fn_1_45D0(__OSCurrHeap, fn_1_7BA08(0x20, 0x20, 0x40), "customize.c", VERSION_SELECT(0x40F, 0x436, 0x3F6));
     fn_1_7BA48(lbl_3_bss_10);
     fn_1_435C(lbl_3_bss_20850);
     fn_1_3F8C("LightMain", (TaskCallback)LightMain, lbl_3_bss_10, 2);
@@ -1115,12 +1115,12 @@ void _epilog(void) {
     fn_1_435C(lbl_3_bss_20850);
     fn_1_41A8();
     fn_1_6400();
-    fn_1_46B4(lbl_801A6410, lbl_3_bss_10, "customize.c", VERSION_SELECT(0x45E, 0x483, 0x442));
+    fn_1_46B4(__OSCurrHeap, lbl_3_bss_10, "customize.c", VERSION_SELECT(0x45E, 0x483, 0x442));
     lbl_3_bss_10 = 0;
-    fn_1_46B4(lbl_801A6410, lbl_3_bss_2084C, "customize.c", VERSION_SELECT(0x461, 0x486, 0x445));
-    fn_1_46B4(lbl_801A6410, lbl_3_bss_20850, "customize.c", VERSION_SELECT(0x462, 0x487, 0x446));
+    fn_1_46B4(__OSCurrHeap, lbl_3_bss_2084C, "customize.c", VERSION_SELECT(0x461, 0x486, 0x445));
+    fn_1_46B4(__OSCurrHeap, lbl_3_bss_20850, "customize.c", VERSION_SELECT(0x462, 0x487, 0x446));
     OSReport("End   Customize : %d\n", lbl_801A66C8[0]);
-    fn_1_46B4(lbl_801A6410, lbl_3_bss_20854, "customize.c", VERSION_SELECT(0x465, 0x48A, 0x449));
+    fn_1_46B4(__OSCurrHeap, lbl_3_bss_20854, "customize.c", VERSION_SELECT(0x465, 0x48A, 0x449));
     lbl_3_bss_20854 = 0;
     for (i = 0; i < 4; i++) {
         fn_1_8D168(&lbl_3_bss_241E0[i]);
@@ -4291,8 +4291,8 @@ void fn_3_990C(void) {
     fn_1_151BDC(&lbl_3_bss_140[lbl_3_bss_F0.index]);
     lbl_3_bss_120 = -1;
     i = lbl_3_bss_F0.index;
-    lbl_3_bss_7EBA4 = fn_1_45D0(lbl_801A6410, 0x440, "customize.c", VERSION_SELECT(0x108F, 0x10B4, 0x1045));
-    lbl_3_bss_7EBA8 = fn_1_45D0(lbl_801A6410, 0xA20, "customize.c", VERSION_SELECT(0x1090, 0x10B5, 0x1046));
+    lbl_3_bss_7EBA4 = fn_1_45D0(__OSCurrHeap, 0x440, "customize.c", VERSION_SELECT(0x108F, 0x10B4, 0x1045));
+    lbl_3_bss_7EBA8 = fn_1_45D0(__OSCurrHeap, 0xA20, "customize.c", VERSION_SELECT(0x1090, 0x10B5, 0x1046));
     customize_clear_paint();
     fn_80008BA8(lbl_3_bss_7EBA4->unk_3A0, lbl_3_bss_21960[i], 0xA20);
     lbl_3_bss_7EBA4->unk_390 = 0x04000000;
@@ -4590,10 +4590,10 @@ void fn_3_ACF4(void) {
         fn_1_7F3AC(lbl_3_bss_7EBA4);
     }
     if (lbl_3_bss_7EBA4 != 0) {
-        fn_1_46B4(lbl_801A6410, lbl_3_bss_7EBA4, "customize.c", VERSION_SELECT(0x11b3, 0x11D8, 0x1169));
+        fn_1_46B4(__OSCurrHeap, lbl_3_bss_7EBA4, "customize.c", VERSION_SELECT(0x11b3, 0x11D8, 0x1169));
     }
     if (lbl_3_bss_7EBA8 != 0) {
-        fn_1_46B4(lbl_801A6410, lbl_3_bss_7EBA8, "customize.c", VERSION_SELECT(0x11b5, 0x11DA, 0x116B));
+        fn_1_46B4(__OSCurrHeap, lbl_3_bss_7EBA8, "customize.c", VERSION_SELECT(0x11b5, 0x11DA, 0x116B));
     }
     lbl_3_bss_7EBA4 = 0;
     lbl_3_bss_7EBA8 = 0;
@@ -4856,8 +4856,8 @@ void fn_3_BA74(void) {
     u8 i;
 
     idx = lbl_3_bss_F0.index;
-    lbl_3_bss_7EBA4 = fn_1_45D0(lbl_801A6410, sizeof(CustomizeEntry), "customize.c", VERSION_SELECT(0x1281, 0x12A6, 0x1237));
-    lbl_3_bss_7EBA8 = fn_1_45D0(lbl_801A6410, 0xA20, "customize.c", VERSION_SELECT(0x1282, 0x12A7, 0x1238));
+    lbl_3_bss_7EBA4 = fn_1_45D0(__OSCurrHeap, sizeof(CustomizeEntry), "customize.c", VERSION_SELECT(0x1281, 0x12A6, 0x1237));
+    lbl_3_bss_7EBA8 = fn_1_45D0(__OSCurrHeap, 0xA20, "customize.c", VERSION_SELECT(0x1282, 0x12A7, 0x1238));
     customize_clear_paint();
     player = &lbl_3_bss_140[idx];
     for (i = 0; i < 3; i++) {
@@ -4883,10 +4883,10 @@ void fn_3_BC60(void) {
         fn_1_7F3AC(lbl_3_bss_7EBA4);
     }
     if (lbl_3_bss_7EBA8 != 0) {
-        fn_1_46B4(lbl_801A6410, lbl_3_bss_7EBA8, "customize.c", VERSION_SELECT(0x12ad, 0x12D2, 0x1263));
+        fn_1_46B4(__OSCurrHeap, lbl_3_bss_7EBA8, "customize.c", VERSION_SELECT(0x12ad, 0x12D2, 0x1263));
     }
     if (lbl_3_bss_7EBA4 != 0) {
-        fn_1_46B4(lbl_801A6410, lbl_3_bss_7EBA4, "customize.c", VERSION_SELECT(0x12af, 0x12D4, 0x1265));
+        fn_1_46B4(__OSCurrHeap, lbl_3_bss_7EBA4, "customize.c", VERSION_SELECT(0x12af, 0x12D4, 0x1265));
     }
     lbl_3_bss_7EBA4 = 0;
     lbl_3_bss_7EBA8 = 0;

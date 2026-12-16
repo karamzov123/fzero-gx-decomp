@@ -1,8 +1,8 @@
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 #include "dolphin/os/OSTime.h"
 #include "rel/main_rel/globals.h"
 
-extern u32 lbl_801A6410;
 extern s32 fn_1_3F8C(const char *, void *, u32, u32);
 extern void fn_1_426C(u32);
 extern u32 fn_1_435C(u32);
@@ -208,7 +208,7 @@ void fn_1_131194(void) {
     } else if (s_cm_slot == -1) {
         lbl_1_bss_8CA40 = -1;
     } else {
-        buf = (void *)fn_1_4630(lbl_801A6410, 0x20700, "custom_memcard.c", 0xFF);
+        buf = (void *)fn_1_4630(__OSCurrHeap, 0x20700, "custom_memcard.c", 0xFF);
         s_cm_work_buf = buf;
         fn_80008BA8(buf, s_cm_save_ptr, 0x20700);
         OSTicksToCalendarTime(OSGetTime(), &cal);
@@ -236,7 +236,7 @@ void fn_1_1312F0(void) {
         s_cm_slot = -1;
         s_cm_save_ptr = 0;
         if (memcard != 0) {
-            fn_1_46B4(lbl_801A6410, memcard, "custom_memcard.c", 0x136);
+            fn_1_46B4(__OSCurrHeap, memcard, "custom_memcard.c", 0x136);
             s_cm_work_buf = 0;
         }
     }
@@ -255,7 +255,7 @@ void fn_1_131390(void) {
     } else if (s_cm_slot == -1) {
         lbl_1_bss_8CA40 = -1;
     } else {
-        buf = (u8 *)fn_1_4630(lbl_801A6410, 0x20700, "custom_memcard.c", 0x154);
+        buf = (u8 *)fn_1_4630(__OSCurrHeap, 0x20700, "custom_memcard.c", 0x154);
         s_cm_work_buf = buf;
         fn_80008BEC(buf, 0, 0x20700);
         OSTicksToCalendarTime(OSGetTime(), &cal);
@@ -285,7 +285,7 @@ void fn_1_1314A4(void) {
         s_cm_load_ptr = 0;
 
         if (card != 0) {
-            fn_1_46B4(lbl_801A6410, card, "custom_memcard.c", 0x188);
+            fn_1_46B4(__OSCurrHeap, card, "custom_memcard.c", 0x188);
             s_cm_work_buf = 0;
         }
     }
@@ -323,7 +323,7 @@ void fn_1_131620(void) {
             card = s_cm_entries;
             for (i = 0; i < 128; i++, card++) {
                 if (card->unk_24 != 0) {
-                    fn_1_46B4(lbl_801A6410, card->unk_2C, "custom_memcard.c", 0x1c9);
+                    fn_1_46B4(__OSCurrHeap, card->unk_2C, "custom_memcard.c", 0x1c9);
                 }
             }
             lbl_1_bss_8CA40 = -1;
@@ -356,7 +356,7 @@ static void custom_memcard_set_loaded(u8 loaded) {
 void fn_1_1317C4(void) {
     MemcardRequest request;
 
-    lbl_1_bss_8E384.unk_0 = fn_1_4630(lbl_801A6410, 0x20700, "custom_memcard.c", 0x1f3);
+    lbl_1_bss_8E384.unk_0 = fn_1_4630(__OSCurrHeap, 0x20700, "custom_memcard.c", 0x1f3);
 
     fn_80008BEC(&request, 0, 0x24);
     request.unk_4 = 4;
@@ -398,7 +398,7 @@ s32 fn_1_1318D4(void) {
     }
 
     if (lbl_1_bss_8E384.unk_0 != 0) {
-        fn_1_46B4(lbl_801A6410, (void *)lbl_1_bss_8E384.unk_0, "custom_memcard.c", 0x22b);
+        fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_8E384.unk_0, "custom_memcard.c", 0x22b);
         lbl_1_bss_8E384.unk_0 = 0;
     }
 

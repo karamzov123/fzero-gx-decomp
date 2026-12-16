@@ -1,15 +1,15 @@
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 
 extern u32 OSAllocFromHeap(u32, u32);
 extern void OSFreeToHeap(u32, u32);
-extern u32 lbl_801A6410;
 
 static u32 __AXFXAllocFunction(u32 arg0) {
-    return OSAllocFromHeap(lbl_801A6410, arg0);
+    return OSAllocFromHeap(__OSCurrHeap, arg0);
 }
 
 static void __AXFXFreeFunction(u32 arg) {
-    OSFreeToHeap(lbl_801A6410, arg);
+    OSFreeToHeap(__OSCurrHeap, arg);
 }
 
 u32 (*__AXFXAlloc)(u32) = __AXFXAllocFunction;

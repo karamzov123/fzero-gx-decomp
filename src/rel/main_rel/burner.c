@@ -13,7 +13,7 @@
 #include "mathutil_mtxA_set_translate.h"
 
 extern u8 lbl_1_rodata_EB4[124];
-extern void *lbl_801A6410;
+extern void *__OSCurrHeap;
 extern void fn_1_46B4(void *, void *, char *, u32);
 extern void fn_800794F0(void *dst, void *src, s32 size);
 extern void fn_1_9AF80(u32 arg0, u32 arg1, u32 arg2);
@@ -117,7 +117,7 @@ u32 lbl_1_bss_6EA08;
 s32 lbl_1_bss_6EA0C;
 
 void fn_1_981C4(void) {
-    lbl_1_bss_6EA04 = fn_1_4630(lbl_801A6410, sizeof(BurnerPool), "burner.c", 378);
+    lbl_1_bss_6EA04 = fn_1_4630(__OSCurrHeap, sizeof(BurnerPool), "burner.c", 378);
     lbl_1_bss_6EA04->next = NULL;
     lbl_1_bss_6EA04->prev = NULL;
     lbl_1_bss_6EA08 = 0;
@@ -186,7 +186,7 @@ void fn_1_982C4(void) {
         node = next;
     }
 
-    fn_1_46B4(lbl_801A6410, lbl_1_bss_6EA04, "burner.c", 0x1d0);
+    fn_1_46B4(__OSCurrHeap, lbl_1_bss_6EA04, "burner.c", 0x1d0);
 }
 
 typedef struct BurnerNode_9835C BurnerNode_9835C;
@@ -764,7 +764,7 @@ extern void * fn_1_548AC(u32 amount);
 void fn_1_98F28();
 extern void fn_1_5489C(void **arg0, void **arg1);
 extern u8 lbl_1_rodata_EB4[124];
-extern void *lbl_801A6410;
+extern void *__OSCurrHeap;
 extern void fn_1_9AF80(u32 arg0, u32 arg1, u32 arg2);
 extern u32 lbl_1_rodata_4210;
 extern void fn_80007AB4(u32 *arg0);

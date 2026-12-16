@@ -1,6 +1,7 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 #include "game/main_rel/parts.h"
 #include "rel/main_rel/part_display.h"
 #include "rel/main_rel/background_curve.h"
@@ -106,7 +107,6 @@ typedef struct {
 
 extern s32 lbl_801A66B4;  /* language */
 extern s32 lbl_801A66A0;
-extern u32 lbl_801A6410;  /* heap */
 extern u32 lbl_801A63C0;  /* random seed */
 extern u32 lbl_801A66C8;
 extern u32 lbl_1_data_3D544;
@@ -675,8 +675,8 @@ void fn_8_663C(void *arg0) {
     lbl_8_bss_2B4 = 0;
     fn_1_5370(1, 0);
     t2 = OSSetCurrentHeap(fn_1_3F8C0());
-    lbl_8_bss_2B8 = (void *)fn_1_4630(lbl_801A6410, 2592, "operation.c", 985);
-    lbl_8_bss_2BC = (void *)fn_1_4630(lbl_801A6410, 2592, "operation.c", 986);
+    lbl_8_bss_2B8 = (void *)fn_1_4630(__OSCurrHeap, 2592, "operation.c", 985);
+    lbl_8_bss_2BC = (void *)fn_1_4630(__OSCurrHeap, 2592, "operation.c", 986);
     parts1.lod_mask = 2;
     parts1.indices[0] = 7;
     parts1.indices[1] = 31;
@@ -709,12 +709,12 @@ void fn_8_67F8(void) {
     fn_1_48140(148);
     if (lbl_8_bss_2B8 != 0) {
         fn_1_14DBCC(lbl_8_bss_2B8);
-        fn_1_46B4(lbl_801A6410, (u32)lbl_8_bss_2B8, "operation.c", 1035);
+        fn_1_46B4(__OSCurrHeap, (u32)lbl_8_bss_2B8, "operation.c", 1035);
         lbl_8_bss_2B8 = 0;
     }
     if (lbl_8_bss_2BC != 0) {
         fn_1_14DBCC(lbl_8_bss_2BC);
-        fn_1_46B4(lbl_801A6410, (u32)lbl_8_bss_2BC, "operation.c", 1040);
+        fn_1_46B4(__OSCurrHeap, (u32)lbl_8_bss_2BC, "operation.c", 1040);
         lbl_8_bss_2BC = 0;
     }
     OSSetCurrentHeap(t1);
@@ -729,9 +729,9 @@ void fn_8_68D8(void) {
 void fn_8_68F4(void) {
     if (lbl_8_bss_2C0 == 1) {
         if (lbl_8_bss_2B0 != 0) {
-            fn_1_46B4(lbl_801A6410, (u32)lbl_8_bss_2B0, "operation.c", 1152);
+            fn_1_46B4(__OSCurrHeap, (u32)lbl_8_bss_2B0, "operation.c", 1152);
         }
-        lbl_8_bss_2B0 = (u8 *)fn_1_4630(lbl_801A6410, 0x90000 - 0x4000, "operation.c", 1154);
+        lbl_8_bss_2B0 = (u8 *)fn_1_4630(__OSCurrHeap, 0x90000 - 0x4000, "operation.c", 1154);
         if (lbl_801A66B4 == 5) {
             fn_1_411A4(4);
         } else {
@@ -753,7 +753,7 @@ void fn_8_69D8(void) {
         fn_1_412A0(5);
     }
     if (lbl_8_bss_2B0 != 0) {
-        fn_1_46B4(lbl_801A6410, (u32)lbl_8_bss_2B0, "operation.c", 1199);
+        fn_1_46B4(__OSCurrHeap, (u32)lbl_8_bss_2B0, "operation.c", 1199);
         lbl_8_bss_2B0 = 0;
     }
 }
@@ -1419,24 +1419,24 @@ void fn_8_8C80(void) {
     fn_1_46EE8();
     for (i = 0; i < 9; i++) {
         if (lbl_8_bss_3E4[i] != 0) {
-            fn_1_46B4(lbl_801A6410, (u32)lbl_8_bss_3E4[i], "operation.c", 1975);
+            fn_1_46B4(__OSCurrHeap, (u32)lbl_8_bss_3E4[i], "operation.c", 1975);
             lbl_8_bss_3E4[i] = 0;
         }
         if (lbl_8_bss_408[i] != 0) {
-            fn_1_46B4(lbl_801A6410, (u32)lbl_8_bss_408[i], "operation.c", 1979);
+            fn_1_46B4(__OSCurrHeap, (u32)lbl_8_bss_408[i], "operation.c", 1979);
             lbl_8_bss_408[i] = 0;
         }
         if (lbl_8_bss_42C[i] != 0) {
-            fn_1_46B4(lbl_801A6410, (u32)lbl_8_bss_42C[i], "operation.c", 1983);
+            fn_1_46B4(__OSCurrHeap, (u32)lbl_8_bss_42C[i], "operation.c", 1983);
             lbl_8_bss_42C[i] = 0;
         }
         if (lbl_8_bss_450[i] != 0) {
-            fn_1_46B4(lbl_801A6410, (u32)lbl_8_bss_450[i], "operation.c", 1987);
+            fn_1_46B4(__OSCurrHeap, (u32)lbl_8_bss_450[i], "operation.c", 1987);
             lbl_8_bss_450[i] = 0;
         }
         for (j = 0; j < 4; j++) {
             if (lbl_8_bss_474[i][j] != 0) {
-                fn_1_46B4(lbl_801A6410, (u32)lbl_8_bss_474[i][j], "operation.c", 1992);
+                fn_1_46B4(__OSCurrHeap, (u32)lbl_8_bss_474[i][j], "operation.c", 1992);
                 lbl_8_bss_474[i][j] = 0;
             }
         }
@@ -1746,18 +1746,18 @@ void fn_8_988C(void) {
         sprintf((char *)buf, "operation/op_rep_%s.bin", replay->name);
         if (fn_1_45730((const char *)buf, res) != 0) {
             size[0] = fn_1_45B2C(res);
-            data[0] = (u8 *)fn_1_4630(lbl_801A6410, size[0], "operation.c", 2454);
+            data[0] = (u8 *)fn_1_4630(__OSCurrHeap, size[0], "operation.c", 2454);
             DCFlushRange(data[0], size[0] + 32);
             fn_1_458A0(res, (u32)data[0], (size[0] + 31) & ~31, 0);
             fn_1_45850(res);
         }
         sprintf((char *)buf, "operation/op_fzc_%s.bin", replay->name);
         if (fn_1_45730((const char *)buf, res) != 0) {
-            machine_data[0] = (u8 *)fn_1_4630(lbl_801A6410, 0x620, "operation.c", 2472);
-            data_42C[0] = (u8 *)fn_1_4630(lbl_801A6410, 0x1fc, "operation.c", 2473);
-            data_450[0] = (u8 *)fn_1_4630(lbl_801A6410, 0x194, "operation.c", 2474);
+            machine_data[0] = (u8 *)fn_1_4630(__OSCurrHeap, 0x620, "operation.c", 2472);
+            data_42C[0] = (u8 *)fn_1_4630(__OSCurrHeap, 0x1fc, "operation.c", 2473);
+            data_450[0] = (u8 *)fn_1_4630(__OSCurrHeap, 0x194, "operation.c", 2474);
             for (j = 0; j < 4; j++) {
-                part_data[j] = (u8 *)fn_1_4630(lbl_801A6410, 0xc0, "operation.c", 2476);
+                part_data[j] = (u8 *)fn_1_4630(__OSCurrHeap, 0xc0, "operation.c", 2476);
             }
             fn_1_458A0(res, (u32)lbl_8_bss_2B0, (fn_1_45B2C(res) + 31) & ~31, 0);
             fn_1_45850(res);

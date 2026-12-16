@@ -1,8 +1,7 @@
 /* Metrowerks runtime: the C library's system allocator on the Dolphin OS heap. The first call creates the
    default heap from the whole arena. */
 #include "types.h"
-
-extern volatile int lbl_801A6410; /* __OSCurrHeap, defined volatile in dol/os/heap.c */
+#include "dolphin/os/OSAlloc.h"
 
 extern void OSReport(const char *, ...);
 extern void *OSGetArenaLo(void);
@@ -31,15 +30,15 @@ static void InitDefaultHeap(void) {
 }
 
 void *__sys_alloc(u32 size) {
-    if (lbl_801A6410 == -1) {
+    if (__OSCurrHeap == -1) {
         InitDefaultHeap();
     }
-    return OSAllocFromHeap(lbl_801A6410, size);
+    return OSAllocFromHeap(__OSCurrHeap, size);
 }
 
 void __sys_free(void *block) {
-    if (lbl_801A6410 == -1) {
+    if (__OSCurrHeap == -1) {
         InitDefaultHeap();
     }
-    OSFreeToHeap(lbl_801A6410, block);
+    OSFreeToHeap(__OSCurrHeap, block);
 }

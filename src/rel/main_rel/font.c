@@ -3,6 +3,7 @@
  * fn_1_4B6D4, fn_1_4B788 and fn_1_4C16C fuse multiply-adds that retail does not have (57, 646, 36, 36 and
  * 709 words off), and no function of the TU needs it on. sprite.c shows the same (fn_1_530C8, fn_1_539CC). */
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
 #define lbl_1_bss_4B9CC globals_h_lbl_1_bss_4B9CC
@@ -288,7 +289,6 @@ extern void lbl_8006E0B4(f32, f32, f32);
 extern void lbl_8006E15C(f32, f32, f32);
 extern void lbl_8006E1B0(Vec3 *, Vec3 *);
 extern u8 __ctype_map[];
-extern s32 lbl_801A6410;
 extern void mathutil_mtxA_rotate_z(s16);
 extern void qsort(void *, size_t, size_t, int (*)(const void *, const void *));
 extern int sprintf(char *s, const char *format, ...);
@@ -768,7 +768,7 @@ int fn_1_48A0C(int ch, s32 idx, FontInfo *font, int noLoad) {
     if (noLoad) {
         lbl_1_bss_3E060[tex] = OSAllocFromArenaLo(font->tex_size, 0x20);
     } else {
-        lbl_1_bss_3E060[tex] = fn_1_45D0((void *)lbl_801A6410, (void *)font->tex_size, "font.c", FONT_LINE(0x14E, 0x14D, 409));
+        lbl_1_bss_3E060[tex] = fn_1_45D0((void *)__OSCurrHeap, (void *)font->tex_size, "font.c", FONT_LINE(0x14E, 0x14D, 409));
     }
     if (lbl_1_bss_3E060[tex] == 0) {
         OSPanic("font.c", FONT_LINE(0x150, 0x14F, 411), "cannot OSAlloc at font_test_init\n");
@@ -785,7 +785,7 @@ int fn_1_48A0C(int ch, s32 idx, FontInfo *font, int noLoad) {
     if (noLoad) {
         lbl_1_bss_3F60C[tex] = -1;
     } else {
-        lbl_1_bss_3F60C[tex] = lbl_801A6410;
+        lbl_1_bss_3F60C[tex] = __OSCurrHeap;
     }
     return 1;
 }
@@ -820,7 +820,7 @@ void fn_1_48C28(int index) {
             if (found != 0) {
                 entry->kana_image[j] = -1;
             } else {
-                fn_1_46B4(lbl_801A6410, lbl_1_bss_3E060[id], "font.c", FONT_LINE(0x217, 0x216, 610));
+                fn_1_46B4(__OSCurrHeap, lbl_1_bss_3E060[id], "font.c", FONT_LINE(0x217, 0x216, 610));
                 id = entry->kana_image[j];
                 lbl_1_bss_3E060[id] = 0;
                 entry->kana_image[j] = -1;

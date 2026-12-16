@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 #include "version.h"
 #include "font.h"
 #include "dolphin/gx.h"
@@ -134,7 +135,6 @@ typedef struct AdxHandleHolder {
     void **unk_0;
 } AdxHandleHolder;
 
-extern u32 lbl_801A6410;
 extern u32 lbl_801A66B4;
 extern s16 lbl_1_bss_962;
 extern s16 lbl_1_bss_964;
@@ -377,12 +377,12 @@ u16 lbl_5_data_0[10] = { 0x2E4, 0x19A, 0x1F4, 0x1FE, 0x2DA, 0x140, 0x280, 0x3CA,
 void _prolog(void) {
     u32 heap;
 
-    sHeap0 = (u32)fn_1_45D0(lbl_801A6410, 0x584, "movie.c", VERSION_SELECT(244, 254, 243));
-    sHeap1 = (u32)fn_1_45D0(lbl_801A6410, 0x584, "movie.c", VERSION_SELECT(245, 255, 244));
+    sHeap0 = (u32)fn_1_45D0(__OSCurrHeap, 0x584, "movie.c", VERSION_SELECT(244, 254, 243));
+    sHeap1 = (u32)fn_1_45D0(__OSCurrHeap, 0x584, "movie.c", VERSION_SELECT(245, 255, 244));
     fn_1_3CF0(sHeap0, 2);
     fn_1_3CF0(sHeap1, 2);
-    sHeap2 = (u32)fn_1_45D0(lbl_801A6410, 0x584, "movie.c", VERSION_SELECT(248, 258, 247));
-    heap = (u32)fn_1_45D0(lbl_801A6410, 0x584, "movie.c", VERSION_SELECT(249, 259, 248));
+    sHeap2 = (u32)fn_1_45D0(__OSCurrHeap, 0x584, "movie.c", VERSION_SELECT(248, 258, 247));
+    heap = (u32)fn_1_45D0(__OSCurrHeap, 0x584, "movie.c", VERSION_SELECT(249, 259, 248));
     sHeap3 = heap;
     fn_1_3CF0(sHeap2, 2);
     fn_1_3CF0(sHeap3, 2);
@@ -1033,8 +1033,8 @@ void fn_5_169C(void) {
     sTexSizeY = (GXGetTexBufferSize(sWidth, sHeight, 1, 0, 0) + 31) & ~31;
     sTexSizeUV = (GXGetTexBufferSize(sWidth / 2, sHeight / 2, 3, 0, 0) + 31) & ~31;
     for (i = 0; i < 2; i++) {
-        sPlaneY[i] = fn_1_45D0(lbl_801A6410, sTexSizeY, "movie.c", VERSION_SELECT(1074, 1103, 1052));
-        sPlaneUV[i] = fn_1_45D0(lbl_801A6410, sTexSizeUV, "movie.c", VERSION_SELECT(1075, 1104, 1053));
+        sPlaneY[i] = fn_1_45D0(__OSCurrHeap, sTexSizeY, "movie.c", VERSION_SELECT(1074, 1103, 1052));
+        sPlaneUV[i] = fn_1_45D0(__OSCurrHeap, sTexSizeUV, "movie.c", VERSION_SELECT(1075, 1104, 1053));
         DCInvalidateRange(sPlaneY[i], sTexSizeY);
         DCInvalidateRange(sPlaneUV[i], sTexSizeUV);
         fn_80008BEC(sPlaneY[i], 0, sTexSizeY);
@@ -1046,7 +1046,7 @@ void fn_5_169C(void) {
     GXInitTexObjLOD(&sTexUV, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     if (lbl_1_bss_964 != 15) {
         sCaptureSize = (GXGetTexBufferSize(320, 224, 1, 0, 0) + 31) & ~31;
-        sCapture = fn_1_45D0(lbl_801A6410, sCaptureSize, "movie.c", VERSION_SELECT(1089, 1118, 1067));
+        sCapture = fn_1_45D0(__OSCurrHeap, sCaptureSize, "movie.c", VERSION_SELECT(1089, 1118, 1067));
         DCInvalidateRange(sCapture, sCaptureSize);
     } else {
         sCapture = 0;
@@ -1070,7 +1070,7 @@ void fn_5_169C(void) {
     config.unk_10 = 3;
     config.unk_14 = 4;
     config.unk_1C = lbl_1_bss_18C(&config);
-    config.unk_18 = fn_1_45D0(lbl_801A6410, config.unk_1C, "movie.c", VERSION_SELECT(1113, 1146, 1091));
+    config.unk_18 = fn_1_45D0(__OSCurrHeap, config.unk_1C, "movie.c", VERSION_SELECT(1113, 1146, 1091));
     sPlayer = lbl_1_bss_188(&config);
     sWork = config.unk_18;
     fn_80008BEC(&sFrame, 0, 0x4C);
@@ -1155,7 +1155,7 @@ void fn_5_169C(void) {
                     if (sSubtitleFiles[sLineCount] != NULL) {
                         OSPanic("movie.c", VERSION_SELECT(1223, 1257, 1201), "QA");
                     }
-                    sSubtitleFiles[sLineCount] = fn_1_4630(lbl_801A6410, size, "movie.c", VERSION_SELECT(1224, 1258, 1202));
+                    sSubtitleFiles[sLineCount] = fn_1_4630(__OSCurrHeap, size, "movie.c", VERSION_SELECT(1224, 1258, 1202));
                     fn_1_458A0(&result, sSubtitleFiles[sLineCount], size, 0);
                 }
             }
@@ -1757,13 +1757,13 @@ void fn_5_3C44(void) {
     player->vtbl->stop(player);
     lbl_1_bss_190();
     sPlayer = 0;
-    fn_1_46B4(lbl_801A6410, sWork, "movie.c", VERSION_SELECT(1945, 2001, 1911));
+    fn_1_46B4(__OSCurrHeap, sWork, "movie.c", VERSION_SELECT(1945, 2001, 1911));
     sWork = 0;
     sSubtitleText = 0;
 
     while ((n = sLineCount) >= 0) {
         if (sSubtitleFiles[n] != 0) {
-            fn_1_46B4(lbl_801A6410, sSubtitleFiles[n], "movie.c", VERSION_SELECT(1951, 2007, 1917));
+            fn_1_46B4(__OSCurrHeap, sSubtitleFiles[n], "movie.c", VERSION_SELECT(1951, 2007, 1917));
         }
         sSubtitleFiles[sLineCount] = 0;
         sLineCount--;
@@ -1771,16 +1771,16 @@ void fn_5_3C44(void) {
 
     for (i = 0; i < 2; i++) {
         if (sPlaneY[i] != 0) {
-            fn_1_46B4(lbl_801A6410, sPlaneY[i], "movie.c", VERSION_SELECT(1957, 2013, 1923));
+            fn_1_46B4(__OSCurrHeap, sPlaneY[i], "movie.c", VERSION_SELECT(1957, 2013, 1923));
             sPlaneY[i] = 0;
         }
         if (sPlaneUV[i] != 0) {
-            fn_1_46B4(lbl_801A6410, sPlaneUV[i], "movie.c", VERSION_SELECT(1958, 2014, 1924));
+            fn_1_46B4(__OSCurrHeap, sPlaneUV[i], "movie.c", VERSION_SELECT(1958, 2014, 1924));
             sPlaneUV[i] = 0;
         }
     }
     if (sCapture != 0) {
-        fn_1_46B4(lbl_801A6410, sCapture, "movie.c", VERSION_SELECT(1960, 2016, 1926));
+        fn_1_46B4(__OSCurrHeap, sCapture, "movie.c", VERSION_SELECT(1960, 2016, 1926));
         sCapture = 0;
     }
     fn_1_157940();

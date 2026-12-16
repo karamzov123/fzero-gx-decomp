@@ -1,8 +1,8 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 #include "msl/math.h"
 
-extern u32 lbl_801A6410[];
 extern u32 fn_1_4630(u32, u32, const char *, u32);
 extern void fn_1_46B4(u32, u32, const char *, u32);
 extern void fn_8006EB4C(void *arg0, void *arg1, void *arg2, f32 arg3);
@@ -93,8 +93,8 @@ void fn_1_F4F08(u32 count, f32 *x, f32 *z, f32 *y) {
 
     tmp_cse1 = count * 4;
 
-    diff = (f32 *)fn_1_4630(lbl_801A6410[0], tmp_cse1, "spline.c", 0x37);
-    slope = (f32 *)fn_1_4630(lbl_801A6410[0], tmp_cse1, "spline.c", 0x38);
+    diff = (f32 *)fn_1_4630(__OSCurrHeap, tmp_cse1, "spline.c", 0x37);
+    slope = (f32 *)fn_1_4630(__OSCurrHeap, tmp_cse1, "spline.c", 0x38);
 
     y[count - 1] = 0.0f;
     y[0] = 0.0f;
@@ -119,8 +119,8 @@ void fn_1_F4F08(u32 count, f32 *x, f32 *z, f32 *y) {
         y[i] = (y[i] - (f32)(diff[i] * y[i + 1])) / slope[i];
     }
 
-    fn_1_46B4(lbl_801A6410[0], (u32)diff, "spline.c", 0x4c);
-    fn_1_46B4(lbl_801A6410[0], (u32)slope, "spline.c", 0x4d);
+    fn_1_46B4(__OSCurrHeap, (u32)diff, "spline.c", 0x4c);
+    fn_1_46B4(__OSCurrHeap, (u32)slope, "spline.c", 0x4d);
 }
 
 void fn_1_F5458(void *arg0, u32 count, f32 value, f32 *samples, void *table) {

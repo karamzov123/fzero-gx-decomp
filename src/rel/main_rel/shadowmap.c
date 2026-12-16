@@ -70,7 +70,7 @@ typedef struct {
 
 typedef f32 ShadowMtx[3][4];
 
-extern void *lbl_801A6410;
+extern void *__OSCurrHeap;
 extern ShadowCam *lbl_801A66CC;
 extern ShadowMtx *lbl_801A6D00;
 
@@ -164,8 +164,8 @@ void fn_1_5672C(ShadowMap *maps, int count) {
         map->flags = 0;
         map->state = 0;
         map->alpha = 0.0f;
-        map->texObj = fn_1_45D0(lbl_801A6410, 0x20, "shadowmap.c", 0x67);
-        map->texBuf = fn_1_45D0(lbl_801A6410, (int)size, "shadowmap.c", 0x68);
+        map->texObj = fn_1_45D0(__OSCurrHeap, 0x20, "shadowmap.c", 0x67);
+        map->texBuf = fn_1_45D0(__OSCurrHeap, (int)size, "shadowmap.c", 0x68);
         map->model = NULL;
         map->target = NULL;
         GXInitTexObj(map->texObj, map->texBuf, 0x40, 0x40, 0, 0, 0, 0);
@@ -181,8 +181,8 @@ void fn_1_56858(ShadowMap *maps, u32 count) {
     ShadowMap *map;
 
     for (i = 0, map = maps; i < count; i++, map++) {
-        fn_1_46B4(lbl_801A6410, map->texObj, "shadowmap.c", 0x87);
-        fn_1_46B4(lbl_801A6410, map->texBuf, "shadowmap.c", 0x88);
+        fn_1_46B4(__OSCurrHeap, map->texObj, "shadowmap.c", 0x87);
+        fn_1_46B4(__OSCurrHeap, map->texBuf, "shadowmap.c", 0x88);
         memset(map, 0, sizeof(ShadowMap));
     }
 }

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSAlloc.h"
 #include "game/main_rel/parts.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
@@ -164,7 +165,6 @@ typedef struct {
 extern InterviewPadInput lbl_1_bss_9F8[4];
 extern char * lbl_1_data_20D1C[];
 extern const struct FontDrawPacket lbl_1_rodata_26F8;
-extern u32 lbl_801A6410;
 extern s32 lbl_801A66B4;
 extern void *lbl_801A6D00;
 extern void *lbl_801A66CC;
@@ -92880,8 +92880,8 @@ void _prolog(void) {
 
     state = lbl_1_bss_525C;
     lbl_17_bss_10 = state;
-    lbl_17_bss_14 = (u32)fn_1_45D0(lbl_801A6410, 0x173C, "interview.c", IV_LINE(0x240, 0x239));
-    lbl_17_bss_18 = (u32)fn_1_45D0(lbl_801A6410, 0x173C, "interview.c", IV_LINE(0x241, 0x23a));
+    lbl_17_bss_14 = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, "interview.c", IV_LINE(0x240, 0x239));
+    lbl_17_bss_18 = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, "interview.c", IV_LINE(0x241, 0x23a));
     fn_1_3CF0((void *)lbl_17_bss_14, 0x80);
     fn_1_3CF0((void *)lbl_17_bss_18, 0x80);
     fn_1_47F74(0x8C);
@@ -93966,7 +93966,7 @@ static void fn_17_2938_start(void) {
 #endif
     fn_1_154F1C();
     if (lbl_17_bss_60.unk_10 != 0) {
-        fn_1_46B4(lbl_801A6410, (void *)lbl_17_bss_60.unk_10, "interview.c", IV_LINE(1337, 1314));
+        fn_1_46B4(__OSCurrHeap, (void *)lbl_17_bss_60.unk_10, "interview.c", IV_LINE(1337, 1314));
     }
     lbl_17_bss_60.unk_8 = mode->unk_4;
     lbl_17_bss_60.unk_14 = (InterviewScript *)(lbl_17_bss_60.unk_10 = fn_17_72C0(lbl_17_bss_60.unk_8));
@@ -94072,7 +94072,7 @@ void fn_17_2D5C(u32 arg0, u32 arg1) {
     lbl_17_bss_150 = arg1;
     fn_17_3C5C();
     fn_17_424C();
-    lbl_17_bss_C = (u32)fn_1_45D0(lbl_801A6410, fn_1_7BA08(0x20, 0x20, 0x40), "interview.c", IV_LINE(0x758, 0x72e));
+    lbl_17_bss_C = (u32)fn_1_45D0(__OSCurrHeap, fn_1_7BA08(0x20, 0x20, 0x40), "interview.c", IV_LINE(0x758, 0x72e));
     fn_1_435C((void *)arg0);
     fn_1_3F8C("InterviewCalc", (TaskCallback)InterviewCalc, 0, 5);
     fn_1_435C((void *)arg1);
@@ -94221,7 +94221,7 @@ void fn_17_3270(void *arg0, void *arg1) {
     fn_17_4FE0();
 
     if (lbl_17_bss_C != 0) {
-        fn_1_46B4(lbl_801A6410, (void *)lbl_17_bss_C, "interview.c", IV_LINE(0x81d, 0x7e6));
+        fn_1_46B4(__OSCurrHeap, (void *)lbl_17_bss_C, "interview.c", IV_LINE(0x81d, 0x7e6));
         lbl_17_bss_C = 0;
     }
 
@@ -94422,7 +94422,7 @@ void fn_17_3A28(s16 a, s16 b, s16 c) {
         break;
     }
 
-    lbl_17_bss_D8[b] = fn_1_4630(lbl_801A6410, 0x4E0, "interview.c", IV_LINE(0x927, 0x8f0));
+    lbl_17_bss_D8[b] = fn_1_4630(__OSCurrHeap, 0x4E0, "interview.c", IV_LINE(0x927, 0x8f0));
     obj = lbl_17_bss_D8[b];
     fn_1_8F198(obj, a, 0x80000000, mask);
 
@@ -94579,7 +94579,7 @@ void fn_17_416C(void) {
         lbl_17_bss_34[i] = -1;
         if (lbl_17_bss_D8[i] != 0) {
             fn_1_8F494(lbl_17_bss_D8[i]);
-            fn_1_46B4(lbl_801A6410, lbl_17_bss_D8[i], "interview.c", IV_LINE(0x9e8, 0x9b1));
+            fn_1_46B4(__OSCurrHeap, lbl_17_bss_D8[i], "interview.c", IV_LINE(0x9e8, 0x9b1));
             lbl_17_bss_D8[i] = 0;
         }
     }
@@ -94633,7 +94633,7 @@ void fn_17_424C(void) {
     if (!(lbl_17_bss_58 & 0x400000)) {
         return;
     }
-    obj = (lbl_17_bss_198 = fn_1_4630(lbl_801A6410, 0x4E0, "interview.c", IV_LINE(2592, 2537)));
+    obj = (lbl_17_bss_198 = fn_1_4630(__OSCurrHeap, 0x4E0, "interview.c", IV_LINE(2592, 2537)));
     switch ((31 - PPC_CNTLZW(lbl_17_bss_10->flags)) & 3) {
     case 0:
         mask = 0x80000000;
@@ -94768,7 +94768,7 @@ void fn_17_4858(void) {
     if ((lbl_17_bss_58 & 0x00400000) != 0 &&
         lbl_17_bss_198 != 0) {
         fn_1_8F494(lbl_17_bss_198);
-        fn_1_46B4(lbl_801A6410, lbl_17_bss_198, "interview.c", IV_LINE(0xae9, 0xab2));
+        fn_1_46B4(__OSCurrHeap, lbl_17_bss_198, "interview.c", IV_LINE(0xae9, 0xab2));
         lbl_17_bss_198 = 0;
     }
 }
@@ -94913,17 +94913,17 @@ void fn_17_49DC(void) {
     fn_80008BEC(&lbl_17_bss_308, 0, 4);
     fn_80008BEC(&lbl_17_bss_30C, 0, 4);
     if (entry.unk_C & 0x04000000) {
-        lbl_17_bss_30C = fn_1_4630(lbl_801A6410, 0xA20, "interview.c", IV_LINE(2936, 2881));
+        lbl_17_bss_30C = fn_1_4630(__OSCurrHeap, 0xA20, "interview.c", IV_LINE(2936, 2881));
         fn_80006E10("vehicle_parts/");
         fn_1_14D728(&entry.parts, lbl_17_bss_30C);
         fn_80006E10("..");
-        lbl_17_bss_308 = fn_1_4630(lbl_801A6410, 0x440, "interview.c", IV_LINE(2942, 2887));
+        lbl_17_bss_308 = fn_1_4630(__OSCurrHeap, 0x440, "interview.c", IV_LINE(2942, 2887));
         lbl_17_bss_308->unk_3BA = 0;
         lbl_17_bss_308->unk_3A0 = lbl_17_bss_30C;
         lbl_17_bss_308->unk_390 = 0x04000000;
         lbl_17_bss_308->unk_324 = -1;
     } else {
-        lbl_17_bss_308 = fn_1_4630(lbl_801A6410, 0x440, "interview.c", IV_LINE(2951, 2896));
+        lbl_17_bss_308 = fn_1_4630(__OSCurrHeap, 0x440, "interview.c", IV_LINE(2951, 2896));
         lbl_17_bss_308->unk_3BA = 0;
         DCFlushRange(lbl_17_bss_308, 0x460);
         fn_1_7F518(entry.unk_2, name, 0);
@@ -94966,7 +94966,7 @@ void fn_17_49DC(void) {
         return;
     }
     /* retail stores a word at 0x8 (stw), though symbols.txt types lbl_17_bss_3 as byte data */
-    lbl_17_bss_8 = fn_1_45D0(lbl_801A6410, 0x10440, "interview.c", IV_LINE(3043, 2988));
+    lbl_17_bss_8 = fn_1_45D0(__OSCurrHeap, 0x10440, "interview.c", IV_LINE(3043, 2988));
     machine->unk_5 = machine->unk_81A0;
     lbl_17_bss_8->unk_10424 = 0;
     lbl_17_bss_8->unk_10428 = fn_1_FDC00;
@@ -95039,12 +95039,12 @@ void fn_17_4FE0(void) {
             lbl_17_bss_308->unk_324 = -1;
         }
         fn_1_7F934(lbl_17_bss_308);
-        fn_1_46B4(lbl_801A6410, lbl_17_bss_308, "interview.c", IV_LINE(3134, 3079));
+        fn_1_46B4(__OSCurrHeap, lbl_17_bss_308, "interview.c", IV_LINE(3134, 3079));
         lbl_17_bss_308 = NULL;
     }
     if (lbl_17_bss_30C != NULL) {
         fn_1_14DBCC(lbl_17_bss_30C);
-        fn_1_46B4(lbl_801A6410, lbl_17_bss_30C, "interview.c", IV_LINE(3139, 3084));
+        fn_1_46B4(__OSCurrHeap, lbl_17_bss_30C, "interview.c", IV_LINE(3139, 3084));
         lbl_17_bss_30C = NULL;
     }
     if (lbl_1_bss_6D82C != 0) {
@@ -95053,7 +95053,7 @@ void fn_17_4FE0(void) {
     }
     if (lbl_17_bss_8 != NULL) {
         fn_1_FDFF4();
-        fn_1_46B4(lbl_801A6410, lbl_17_bss_8, "interview.c", IV_LINE(3152, 3097));
+        fn_1_46B4(__OSCurrHeap, lbl_17_bss_8, "interview.c", IV_LINE(3152, 3097));
     }
 }
 
@@ -95528,7 +95528,7 @@ void fn_17_5FA8(void) {
 
 void fn_17_602C(void) {
     if (lbl_17_bss_60.unk_10 != 0) {
-        fn_1_46B4(lbl_801A6410, (void *)lbl_17_bss_60.unk_10, "interview.c", IV_LINE(0xed7, 0xea0));
+        fn_1_46B4(__OSCurrHeap, (void *)lbl_17_bss_60.unk_10, "interview.c", IV_LINE(0xed7, 0xea0));
     }
 }
 
@@ -96098,7 +96098,7 @@ u32 fn_17_72C0(u32 arg0) {
     }
     {
         const u32 size = (fn_1_45B2C(&file) + 0x1f) & ~0x1f;
-        p = (u32)fn_1_4630(lbl_801A6410, size, "interview.c", IV_LINE(0x118f, 0x1144));
+        p = (u32)fn_1_4630(__OSCurrHeap, size, "interview.c", IV_LINE(0x118f, 0x1144));
         fn_1_458A0(&file, p, size, 0);
     }
     fn_1_45850(&file);
