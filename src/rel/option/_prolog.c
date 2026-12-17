@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "game/game_progress.h"
 #include "game/save_data.h"
 #include "game/rel_module.h"
 #include "game/race_select.h"
@@ -111,7 +112,6 @@ typedef struct { u32 unk_0; u32 unk_4; } Sig_fn_1_B7F58_Result;
 /* fn_4_3568 */
 
 /* fn_4_3568 */
-struct fn_4_9C14_Save { u32 words[0x14D8]; };
 
 /* fn_4_3568 */
 
@@ -310,7 +310,6 @@ extern u32 lbl_1_bss_71680;
 extern u32 lbl_1_bss_71688;
 extern u32 lbl_1_bss_7168C;
 extern u32 *lbl_1_bss_718C0;
-extern u32 lbl_1_bss_7F0C0[0x14D8];
 extern s16 lbl_1_bss_962;
 extern u16 lbl_1_bss_968;
 extern u16 lbl_1_bss_96A;
@@ -385,7 +384,6 @@ void option_language_init(void);
 void option_language_main(void);
 void option_language_exit(void);
 void rgn_fn_1_A08(s32 language);
-extern u32 lbl_1_bss_84420;
 #endif
 
 /* name_entry.c (the next translation unit of the module) */
@@ -460,7 +458,7 @@ s32 lbl_4_bss_28C;
 u8 lbl_4_bss_290;
 u8 lbl_4_bss_291;
 u8 lbl_4_bss_294[0x21];
-u32 lbl_4_bss_2B8[0x14D8];
+GameProgress lbl_4_bss_2B8;
 u8 lbl_4_bss_5618;
 u8 lbl_4_bss_5619;
 u8 lbl_4_bss_561A;
@@ -4893,7 +4891,7 @@ void fn_4_8E38(void) {
         }
         break;
     case 4:
-        *(struct fn_4_9C14_Save *)lbl_4_bss_2B8 = *(struct fn_4_9C14_Save *)lbl_1_bss_7F0C0;
+        lbl_4_bss_2B8 = lbl_1_bss_7F0C0;
         fn_1_F7954();
         fn_80008BEC(&request, 0, 0x24);
         fn_80008BEC(comment, 0, 0x20);
@@ -4927,7 +4925,7 @@ void fn_4_8E38(void) {
             lbl_4_bss_285 = 0x63;
         } else {
             lbl_4_bss_285 = 0;
-            *(struct fn_4_9C14_Save *)lbl_1_bss_7F0C0 = *(struct fn_4_9C14_Save *)lbl_4_bss_2B8;
+            lbl_1_bss_7F0C0 = lbl_4_bss_2B8;
         }
         break;
     case 0x5F:
@@ -5130,7 +5128,7 @@ void fn_4_9C14(void) {
         return;
     }
     if (lbl_4_bss_5620 != 0) {
-        *(struct fn_4_9C14_Save *)lbl_4_bss_2B8 = *(struct fn_4_9C14_Save *)lbl_1_bss_7F0C0;
+        lbl_4_bss_2B8 = lbl_1_bss_7F0C0;
         fn_1_F7954();
         fn_80008BEC(&request, 0, 0x24);
         fn_80008BEC(comment, 0, 0x20);
@@ -5162,7 +5160,7 @@ void fn_4_9C14(void) {
     }
     if (fn_1_B7C00() == 0) {
         if (lbl_4_bss_5621 != 0 && fn_1_B7CD4() == 0) {
-            *(struct fn_4_9C14_Save *)lbl_1_bss_7F0C0 = *(struct fn_4_9C14_Save *)lbl_4_bss_2B8;
+            lbl_1_bss_7F0C0 = lbl_4_bss_2B8;
         }
         lbl_4_bss_E = 0;
         lbl_4_bss_10 = lbl_4_bss_B8;
@@ -5390,7 +5388,7 @@ void option_language_main(void) {
             sound_se_play(0xA9010100);
             if (option_language_confirm_index == 0) {
                 lbl_4_bss_E = 1;
-                ((u8 *)lbl_1_bss_84420)[0x86] = lbl_801A66B4;
+                lbl_1_bss_84420->language = lbl_801A66B4;
             } else {
                 rgn_fn_1_A08(option_language_index);
             }

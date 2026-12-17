@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "game/game_progress.h"
 #include "game/save_data.h"
 #include "game/scene_models.h"
 #include "game/name_tables.h"
@@ -36,7 +37,6 @@
  * fn_1_3F8C, fn_1_45D0, fn_1_12F28C, fn_1_12F30C, fn_800713E0 and ADXT_Create. */
 typedef struct GameCar GameCar;
 typedef struct RaceBuf RaceBuf;
-typedef struct BurnerSlot BurnerSlot;
 typedef struct Racer Racer;
 
 
@@ -567,53 +567,6 @@ struct fn_1_2FDBC_loc {
 };
 
 /* fn_1_30054 */
-typedef struct {
-    u32 unk_0;  // 4 loads, 1 stores
-    u32 unk_4;  // 4 loads, 1 stores
-    u32 unk_8;  // 2 loads, 1 stores
-    u32 unk_C;  // 2 loads, 1 stores
-    u32 unk_10;  // 2 loads, 1 stores
-    u32 unk_14;  // 2 loads, 1 stores
-    u32 unk_18;  // 3 loads, 1 stores
-    u32 unk_1C;  // 3 loads, 1 stores
-    u32 unk_20;  // 3 loads, 1 stores
-    u32 unk_24;  // 3 loads, 1 stores
-    u32 unk_28;  // 3 loads, 1 stores
-    u32 unk_2C;  // 3 loads, 1 stores
-    u8 pad_30[0x18];
-    u32 unk_48;  // 3 loads, 3 stores
-    u32 unk_4C;  // 3 loads, 3 stores
-    u32 unk_50;  // 3 loads, 3 stores
-    u32 unk_54;  // 3 loads, 3 stores
-    u32 unk_58;  // 3 loads, 3 stores
-    u32 unk_5C;  // 3 loads, 3 stores
-    u8 pad_60[0x4];
-    u16 unk_64;  // 2 loads, 2 stores
-    u16 unk_66;  // 2 loads, 2 stores
-    u16 unk_68;  // 2 loads, 2 stores
-    u16 unk_6A;  // 3 loads, 3 stores
-    u8 pad_6C[0x8C];
-    u32 unk_F8;  // 4 loads, 2 stores
-    u32 unk_FC;  // 2 loads, 0 stores
-    u32 unk_100;  // 12 loads, 12 stores
-    u32 unk_104;  // 5 loads, 2 stores
-    u32 unk_108;  // 2 loads, 0 stores
-    u32 unk_10C;  // 2 loads, 0 stores
-    u32 unk_110;  // 12 loads, 9 stores
-    u32 unk_114;  // 6 loads, 3 stores
-    u8 pad_118[0x120];
-    u32 unk_238;  // 2 loads, 0 stores
-    u32 unk_23C;  // 2 loads, 0 stores
-    u32 unk_240;  // 2 loads, 0 stores
-    u32 unk_244;  // 2 loads, 0 stores
-    u32 unk_248;  // 2 loads, 0 stores
-    u32 unk_24C;  // 2 loads, 0 stores
-    u32 unk_250;  // 2 loads, 0 stores
-    u32 unk_254;  // 2 loads, 0 stores
-    u16 unk_258;  // 2 loads, 0 stores
-    u8 pad_25A[0x5106];
-} Obj_1_bss_7F0C0;
-
 /* fn_1_30054 */
 typedef struct {
     u32 unk_0;
@@ -628,7 +581,6 @@ typedef struct {
 
 
 /* fn_1_30054 */
-/* BurnerSlot: see struct BurnerSlot */
 
 /* fn_1_3181C */
 /* Racer: see struct Racer */
@@ -648,34 +600,7 @@ typedef struct GameEntry {
 } GameEntry;
 
 /* fn_1_31C3C */
-typedef struct Record {
-    u32 time;      /* 0x00 */
-    u32 lap;       /* 0x04 */
-    u8 pad_8[0x10];
-    u16 speed;     /* 0x18 */
-    u8 c1A;
-    u8 c1B;
-    u8 c1C;
-    u8 c1D;
-    u8 c1E;
-    u8 c1F;
-} Record;
-
 /* fn_1_31C3C */
-struct BurnerSlot {
-    Record ranking[10];
-    Record bestLap;
-    u16 maxSpeed;
-    u8 s162;
-    u8 unk_163;
-    u8 s164;
-    u8 s165;
-    u8 s166;
-    u8 s167;
-    u8 s168;
-    u8 pad_169[0x17];
-};
-/* BurnerSlot: see struct BurnerSlot */
 
 
 
@@ -930,7 +855,7 @@ typedef struct Obj3C30 {
     u8 unk_1404;
     u8 unk_1405;
     u8 pad_1406[0x3E];
-    Record unk_1444;
+    TimeRecord unk_1444;
     u32 unk_1464;
     u8 unk_1468[4];
     u8 unk_146C;
@@ -2146,7 +2071,6 @@ extern u8 lbl_1_bss_6F316;
 extern u8 lbl_1_bss_6F317;
 extern u8 lbl_1_bss_6F31A;
 extern u8 *lbl_1_bss_718C0;
-extern Obj_1_bss_7F0C0 lbl_1_bss_7F0C0;
 extern u8 lbl_1_bss_8B5F0;
 extern u8 lbl_1_bss_8B5F1;
 extern BurnerWork lbl_1_bss_8B5F4;
@@ -2647,8 +2571,8 @@ s32 lbl_1_bss_25CC0;
 s32 lbl_1_bss_25CC4;
 s32 lbl_1_bss_25CC8;
 u32 lbl_1_bss_25CCC;
-struct BurnerSlot *lbl_1_bss_25CD0;
-BurnerSlot lbl_1_bss_25CD4;
+CourseRecords *lbl_1_bss_25CD0;
+CourseRecords lbl_1_bss_25CD4;
 s32 lbl_1_bss_25E54;
 s32 lbl_1_bss_25E58;
 s32 lbl_1_bss_25E5C;
@@ -4715,7 +4639,7 @@ void fn_1_30054(void)
 
     fn_1_12EF80(lbl_1_bss_3C30.unk_6, &a, &b);
     if (a != -1) {
-        lbl_1_bss_25CD0 = (struct BurnerSlot *)((u8 *)&lbl_1_bss_7F0C0 + a * 0x900 + b * 0x180 + 0xf8);
+        lbl_1_bss_25CD0 = &lbl_1_bss_7F0C0.courses[a][b];
     } else {
         lbl_1_bss_25CD0 = &lbl_1_bss_25CD4;
         lbl_1_bss_25CD0->unk_163 = 0;
@@ -5305,50 +5229,50 @@ void fn_1_31C3C(u32 player) {
         lbl_1_bss_25CD0->ranking[lbl_1_bss_26B08].time = time;
         lbl_1_bss_25CD0->ranking[lbl_1_bss_26B08].lap = lap;
         lbl_1_bss_25CD0->ranking[lbl_1_bss_26B08].speed = res->unk_18[player];
-        lbl_1_bss_25CD0->ranking[lbl_1_bss_26B08].c1A = res->unk_82;
-        lbl_1_bss_25CD0->ranking[lbl_1_bss_26B08].c1B = res->unk_80;
-        lbl_1_bss_25CD0->ranking[lbl_1_bss_26B08].c1C = res->unk_81;
-        lbl_1_bss_25CD0->ranking[lbl_1_bss_26B08].c1D = res->unk_7C;
-        lbl_1_bss_25CD0->ranking[lbl_1_bss_26B08].c1E = res->unk_7D;
-        lbl_1_bss_25CD0->ranking[lbl_1_bss_26B08].c1F = res->unk_7E;
+        lbl_1_bss_25CD0->ranking[lbl_1_bss_26B08].unk_1A = res->unk_82;
+        lbl_1_bss_25CD0->ranking[lbl_1_bss_26B08].unk_1B = res->unk_80;
+        lbl_1_bss_25CD0->ranking[lbl_1_bss_26B08].unk_1C = res->unk_81;
+        lbl_1_bss_25CD0->ranking[lbl_1_bss_26B08].unk_1D = res->unk_7C;
+        lbl_1_bss_25CD0->ranking[lbl_1_bss_26B08].unk_1E = res->unk_7D;
+        lbl_1_bss_25CD0->ranking[lbl_1_bss_26B08].unk_1F = res->unk_7E;
     }
 
-    if (lap < lbl_1_bss_25CD0->bestLap.time) {
+    if (lap < lbl_1_bss_25CD0->best_lap.time) {
         lbl_1_bss_26B0C = 1;
-        lbl_1_bss_25CD0->bestLap.time = lap;
-        lbl_1_bss_25CD0->bestLap.lap = lap;
-        lbl_1_bss_25CD0->bestLap.speed = res->unk_18[player];
-        lbl_1_bss_25CD0->bestLap.c1A = res->unk_82;
-        lbl_1_bss_25CD0->bestLap.c1B = res->unk_80;
-        lbl_1_bss_25CD0->bestLap.c1C = res->unk_81;
-        lbl_1_bss_25CD0->bestLap.c1D = res->unk_7C;
-        lbl_1_bss_25CD0->bestLap.c1E = res->unk_7D;
-        lbl_1_bss_25CD0->bestLap.c1F = res->unk_7E;
+        lbl_1_bss_25CD0->best_lap.time = lap;
+        lbl_1_bss_25CD0->best_lap.lap = lap;
+        lbl_1_bss_25CD0->best_lap.speed = res->unk_18[player];
+        lbl_1_bss_25CD0->best_lap.unk_1A = res->unk_82;
+        lbl_1_bss_25CD0->best_lap.unk_1B = res->unk_80;
+        lbl_1_bss_25CD0->best_lap.unk_1C = res->unk_81;
+        lbl_1_bss_25CD0->best_lap.unk_1D = res->unk_7C;
+        lbl_1_bss_25CD0->best_lap.unk_1E = res->unk_7D;
+        lbl_1_bss_25CD0->best_lap.unk_1F = res->unk_7E;
     } else {
         lbl_1_bss_26B0C = 0;
     }
 
-    if (lbl_1_bss_25CD0->maxSpeed < res->unk_18[player]) {
+    if (lbl_1_bss_25CD0->max_speed < res->unk_18[player]) {
         lbl_1_bss_26B10 = 1;
-        lbl_1_bss_25CD0->maxSpeed = res->unk_18[player];
-        lbl_1_bss_25CD0->s162 = res->unk_82;
-        lbl_1_bss_25CD0->s164 = res->unk_80;
-        lbl_1_bss_25CD0->s165 = res->unk_81;
-        lbl_1_bss_25CD0->s166 = res->unk_7C;
-        lbl_1_bss_25CD0->s167 = res->unk_7D;
-        lbl_1_bss_25CD0->s168 = res->unk_7E;
+        lbl_1_bss_25CD0->max_speed = res->unk_18[player];
+        lbl_1_bss_25CD0->unk_162 = res->unk_82;
+        lbl_1_bss_25CD0->unk_164 = res->unk_80;
+        lbl_1_bss_25CD0->unk_165 = res->unk_81;
+        lbl_1_bss_25CD0->unk_166 = res->unk_7C;
+        lbl_1_bss_25CD0->unk_167 = res->unk_7D;
+        lbl_1_bss_25CD0->unk_168 = res->unk_7E;
     } else {
         lbl_1_bss_26B10 = 0;
     }
 
     lbl_1_bss_3C30.unk_1444.lap = lap;
     lbl_1_bss_3C30.unk_1444.speed = res->unk_18[player];
-    lbl_1_bss_3C30.unk_1444.c1A = res->unk_82;
-    lbl_1_bss_3C30.unk_1444.c1B = res->unk_80;
-    lbl_1_bss_3C30.unk_1444.c1C = res->unk_81;
-    lbl_1_bss_3C30.unk_1444.c1D = res->unk_7C;
-    lbl_1_bss_3C30.unk_1444.c1E = res->unk_7D;
-    lbl_1_bss_3C30.unk_1444.c1F = res->unk_7E;
+    lbl_1_bss_3C30.unk_1444.unk_1A = res->unk_82;
+    lbl_1_bss_3C30.unk_1444.unk_1B = res->unk_80;
+    lbl_1_bss_3C30.unk_1444.unk_1C = res->unk_81;
+    lbl_1_bss_3C30.unk_1444.unk_1D = res->unk_7C;
+    lbl_1_bss_3C30.unk_1444.unk_1E = res->unk_7D;
+    lbl_1_bss_3C30.unk_1444.unk_1F = res->unk_7E;
     lbl_1_bss_3C30.unk_1444.time = ((lbl_801A66CC->unk_8B4 << 20) & 0xFF00000) | (lbl_801A66CC->unk_8B5 << 12) | lbl_801A66CC->unk_8B6;
 
     fn_1_1554D0();

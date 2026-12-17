@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "msl/math.h"
+#include "game/game_progress.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/sound_se.h"
@@ -5962,12 +5963,10 @@ void fn_1_F2008(s32 arg) {
     s16 a;
     s16 b;
     s32 index;
-    u8 *ghost_data;
 
     fn_1_12EF80(arg, &a, &b);
     index = (a - 1) * 6 + b;
-    ghost_data = (u8 *)&lbl_1_bss_7F0C0;
-    ghost_data[0x4938 + index] |= 1;
+    lbl_1_bss_7F0C0.ghost_flags[index] |= 1;
 }
 
 /* fzgx-tu: ghost_test_record_flag0 */
@@ -5978,12 +5977,10 @@ u32 ghost_test_record_flag0(s32 arg) {
     s16 a;
     s16 b;
     s32 index;
-    u8 *record_flags;
 
     fn_1_12EF80(arg, &a, &b);
     index = (a - 1) * 6 + b;
-    record_flags = (u8 *)&lbl_1_bss_7F0C0;
-    return record_flags[0x4938 + index] & 1;
+    return lbl_1_bss_7F0C0.ghost_flags[index] & 1;
 }
 
 /* fzgx-tu: ghost_set_record_flag1 */
@@ -5994,12 +5991,10 @@ void ghost_set_record_flag1(s32 arg) {
     s16 a;
     s16 b;
     s32 index;
-    u8 *record_flags;
 
     fn_1_12EF80(arg, &a, &b);
     index = (a - 1) * 6 + b;
-    record_flags = (u8 *)&lbl_1_bss_7F0C0;
-    record_flags[0x4938 + index] |= 2;
+    lbl_1_bss_7F0C0.ghost_flags[index] |= 2;
 }
 
 /* fzgx-tu: fn_1_F210C */
@@ -6008,12 +6003,10 @@ u32 fn_1_F210C(s32 arg) {
     s16 out_a;
     s16 out_b;
     s32 index;
-    u8 *flags;
 
     fn_1_12EF80(arg, &out_a, &out_b);
     index = (out_a - 1) * 6 + out_b;
-    flags = (u8 *)&lbl_1_bss_7F0C0;
-    return flags[0x4938 + index] & 2;
+    return lbl_1_bss_7F0C0.ghost_flags[index] & 2;
 }
 
 /* fzgx-tu: ghost_set_record_flag2 */
@@ -6024,12 +6017,10 @@ void ghost_set_record_flag2(s32 arg) {
     s16 record_group;
     s16 record_index;
     s32 flag_index;
-    u8 *flags;
 
     fn_1_12EF80(arg, &record_group, &record_index);
     flag_index = (record_group - 1) * 6 + record_index;
-    flags = (u8 *)&lbl_1_bss_7F0C0;
-    flags[0x4938 + flag_index] |= 4;
+    lbl_1_bss_7F0C0.ghost_flags[flag_index] |= 4;
 }
 
 /* fzgx-tu: fn_1_F21B8 */
@@ -6040,12 +6031,10 @@ s32 fn_1_F21B8(s32 arg) {
     s16 a;
     s16 b;
     s32 index;
-    u8 *flags;
 
     fn_1_12EF80(arg, &a, &b);
     index = (a - 1) * 6 + b;
-    flags = (u8 *)&lbl_1_bss_7F0C0;
-    return flags[0x4938 + index] & 4;
+    return lbl_1_bss_7F0C0.ghost_flags[index] & 4;
 }
 
 /* fzgx-tu: fn_1_F220C */
@@ -6060,7 +6049,7 @@ void fn_1_F220C(s32 arg) {
     fn_1_12EF80(arg, &a, &b);
     index = (a - 1) * 6 + b;
     OSReport((const char *)"cid: %d  rid: %d  array_num: %d\n", a, b, index);
-    ((u8 *)&lbl_1_bss_7F0C0)[0x4938 + index] |= 8;
+    lbl_1_bss_7F0C0.ghost_flags[index] |= 8;
 }
 
 /* fzgx-tu: fn_1_F2280 */
@@ -6071,12 +6060,10 @@ s32 fn_1_F2280(s32 arg) {
     s16 group;
     s16 entry;
     s32 index;
-    u8 *state_flags;
 
     fn_1_12EF80(arg, &group, &entry);
     index = (group - 1) * 6 + entry;
-    state_flags = (u8 *)&lbl_1_bss_7F0C0;
-    return state_flags[0x4938 + index] & 8;
+    return lbl_1_bss_7F0C0.ghost_flags[index] & 8;
 }
 
 /* fzgx-tu: fn_1_F22D4 */

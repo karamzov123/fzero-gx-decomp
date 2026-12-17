@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_GLOBALS_H
 
 #include "types.h"
+#include "game/game_progress.h"
 #include "dol/av_model_archive.h"
 #include "game/race_select.h"
 #include "game/pad.h"
@@ -428,53 +429,7 @@ extern Obj_1_bss_3BE0_Target *lbl_1_bss_3BE0;
 extern GamePad lbl_1_bss_9F8[4];
 
 // lbl_1_bss_7F0C0: .bss size 0x5360, referenced by 66 functions, shape {'object': 191}
-typedef struct {
-    u64 unk_0;  // 4 loads, 1 stores
-    u64 unk_8;  // 2 loads, 1 stores
-    u64 unk_10;  // 2 loads, 1 stores
-    u64 unk_18;  // 3 loads, 1 stores
-    u64 unk_20;  // 3 loads, 1 stores
-    u64 unk_28;  // 3 loads, 1 stores
-    u8 pad_30[0x18];
-    u64 unk_48;  // 3 loads, 3 stores
-    u64 unk_50;  // 3 loads, 3 stores
-    u64 unk_58;  // 3 loads, 3 stores
-    u8 pad_60[0x4];
-    u16 unk_64;  // 2 loads, 2 stores
-    u16 unk_66;  // 2 loads, 2 stores
-    u16 unk_68;  // 2 loads, 2 stores
-    u16 unk_6A;  // 3 loads, 3 stores
-    u8 pad_6C[0x8C];
-    u32 unk_F8;  // 4 loads, 2 stores
-    u32 unk_FC;  // 2 loads, 0 stores
-    u32 unk_100;  // 12 loads, 12 stores
-    u32 unk_104;  // 5 loads, 2 stores
-    u32 unk_108;  // 2 loads, 0 stores
-    u32 unk_10C;  // 2 loads, 0 stores
-    u32 unk_110;  // 12 loads, 9 stores
-    u32 unk_114;  // 6 loads, 3 stores
-    u8 pad_118[0x120];
-    u32 unk_238;  // 2 loads, 0 stores
-    u32 unk_23C;  // 2 loads, 0 stores
-    u32 unk_240;  // 2 loads, 0 stores
-    u32 unk_244;  // 2 loads, 0 stores
-    u32 unk_248;  // 2 loads, 0 stores
-    u32 unk_24C;  // 2 loads, 0 stores
-    u32 unk_250;  // 2 loads, 0 stores
-    u32 unk_254;  // 2 loads, 0 stores
-    u16 unk_258;  // 2 loads, 0 stores
-    u8 pad_25A[0x469E];
-    u32 unk_48F8;  // 0 loads, 0 stores
-    u32 unk_48FC;  // 0 loads, 0 stores
-    u32 unk_4900;  // 0 loads, 0 stores
-    u32 unk_4904;  // 0 loads, 0 stores
-    u32 unk_4908;  // 0 loads, 0 stores
-    u32 unk_490C;  // 0 loads, 0 stores
-    u32 unk_4910;  // 0 loads, 0 stores
-    u32 unk_4914;  // 0 loads, 0 stores
-    u8 pad_4918[0xA48];
-} Obj_1_bss_7F0C0;
-extern Obj_1_bss_7F0C0 lbl_1_bss_7F0C0;
+extern GameProgress lbl_1_bss_7F0C0;
 
 // lbl_1_bss_6D838: .bss size 0x4, referenced by 66 functions, shape {'object': 72, 'pointer': 33}
 typedef struct {
@@ -746,6 +701,6 @@ typedef struct {
 extern Obj_1_data_3C7B8 lbl_1_data_3C7B8;
 
 // lbl_1_bss_84420: .bss size 0x8, referenced by 21 functions, shape {'object': 32, 'pointer': 10}
-extern u32 lbl_1_bss_84420;
+extern ProgressExtra *lbl_1_bss_84420;
 
 #endif  // REL_MAIN_REL_GLOBALS_H

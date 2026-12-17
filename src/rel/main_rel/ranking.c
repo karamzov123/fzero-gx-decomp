@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/game_progress.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "rel/main_rel/heap.h"
@@ -653,7 +654,7 @@ s32 fn_1_1555B0(s32 value) {
     u8 *state = (u8 *)&lbl_1_bss_8EF20;
     s16 index_0;
     s16 index_1;
-    u8 *table;
+    s32 index;
     u32 i;
     s32 j;
     u8 *dst;
@@ -664,10 +665,10 @@ s32 fn_1_1555B0(s32 value) {
 
     *(u32 *)(state + 0x40) = value;
     fn_1_12EF80(value, &index_0, &index_1);
-    table = (u8 *)&lbl_1_bss_7F0C0 + (index_1 + index_0 * 6) * 0x180;
+    index = index_1 + index_0 * 6;
 
     for (i = 0; i < 10; i++) {
-        fn_80008BA8((void *)(*(u32 *)state + i * 0x38), table + i * 0x20 + 0xf8, 0x20);
+        fn_80008BA8((void *)(*(u32 *)state + i * 0x38), &lbl_1_bss_7F0C0.courses[0][index].ranking[i], sizeof(TimeRecord));
     }
 
     fn_80008BEC(state + 0x48, 0, 0x230);
@@ -711,7 +712,7 @@ typedef struct {
 static inline s32 fn_1_1555B0_local(s32 value) {
     s16 index_0;
     s16 index_1;
-    u8 *table;
+    s32 index;
     u32 i;
     s32 j;
 
@@ -721,10 +722,10 @@ static inline s32 fn_1_1555B0_local(s32 value) {
 
     s_ranking_course_id = value;
     fn_1_12EF80(value, &index_0, &index_1);
-    table = (u8 *)&lbl_1_bss_7F0C0 + (index_1 + index_0 * 6) * 0x180;
+    index = index_1 + index_0 * 6;
 
     for (i = 0; i < 10; i++) {
-        fn_80008BA8((void *)((u32)lbl_1_bss_8EF20[0] + i * 0x38), table + i * 0x20 + 0xf8, 0x20);
+        fn_80008BA8((void *)((u32)lbl_1_bss_8EF20[0] + i * 0x38), &lbl_1_bss_7F0C0.courses[0][index].ranking[i], sizeof(TimeRecord));
     }
 
     fn_80008BEC(lbl_1_bss_8EF68.entries, 0, 0x230);
@@ -1019,20 +1020,11 @@ u32 *fn_1_156198(u32 arg0) {
     return v0;
 }
 
-typedef struct {
-    u32 words[8];
-} fn_1_156218_RankingRecord;
-
-typedef struct {
-    u8 pad[0x18];
-    u16 value;
-} fn_1_156218_RankingValue;
-
 s32 fn_1_156218(u32 id, void *out0, void *out1, void *out2)
 {
-    fn_1_156218_RankingRecord *record = (fn_1_156218_RankingRecord *)out0;
-    fn_1_156218_RankingValue *value = (fn_1_156218_RankingValue *)out1;
-    fn_1_156218_RankingRecord *extra = (fn_1_156218_RankingRecord *)out2;
+    TimeRecord *record = (TimeRecord *)out0;
+    TimeRecord *value = (TimeRecord *)out1;
+    TimeRecord *extra = (TimeRecord *)out2;
     s16 row;
     s16 column;
     s32 index;
@@ -1041,16 +1033,16 @@ s32 fn_1_156218(u32 id, void *out0, void *out1, void *out2)
     fn_1_12EF80(id, &row, &column);
     index = column + row * 6;
     for (i = 0; i < 10; i++) {
-        if (((fn_1_156218_RankingValue *)((u8 *)&lbl_1_bss_7F0C0 + index * 0x180 + i * 0x20 + 0xF8))->value != 0) {
-            *record = *(fn_1_156218_RankingRecord *)((u8 *)&lbl_1_bss_7F0C0.unk_F8 + index * 0x180 + i * 0x20);
-            *extra = *(fn_1_156218_RankingRecord *)((u8 *)&lbl_1_bss_7F0C0.unk_238 + index * 0x180);
-            value->value = *(u16 *)((u8 *)&lbl_1_bss_7F0C0.unk_258 + index * 0x180);
+        if (lbl_1_bss_7F0C0.courses[0][index].ranking[i].speed != 0) {
+            *record = lbl_1_bss_7F0C0.courses[0][index].ranking[i];
+            *extra = lbl_1_bss_7F0C0.courses[0][index].best_lap;
+            value->speed = lbl_1_bss_7F0C0.courses[0][index].max_speed;
             return 1;
         }
     }
-    *record = *(fn_1_156218_RankingRecord *)((u8 *)&lbl_1_bss_7F0C0.unk_F8 + index * 0x180);
-    *extra = *(fn_1_156218_RankingRecord *)((u8 *)&lbl_1_bss_7F0C0.unk_238 + index * 0x180);
-    value->value = *(u16 *)((u8 *)&lbl_1_bss_7F0C0.unk_258 + index * 0x180);
+    *record = lbl_1_bss_7F0C0.courses[0][index].ranking[0];
+    *extra = lbl_1_bss_7F0C0.courses[0][index].best_lap;
+    value->speed = lbl_1_bss_7F0C0.courses[0][index].max_speed;
     return 0;
 }
 

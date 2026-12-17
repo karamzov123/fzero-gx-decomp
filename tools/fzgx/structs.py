@@ -376,7 +376,8 @@ CTYPE_WIDTH = {"u8": 1, "s8": 1, "char": 1, "u16": 2, "s16": 2, "u32": 4, "s32":
 OWNED_HEADERS = {"GamePad": "game/pad.h", "SoundStreams": "game/sound_streams.h", "RaceSelect": "game/race_select.h",
                  "PadPortAxes": "game/pad_state.h", "PadControl": "game/pad_state.h", "LightDef": "game/light.h",
                  "SaveData": "game/save_data.h", "StickPoint": "game/save_data.h", "StickRange": "game/save_data.h",
-                 "PadConfig": "game/save_data.h",
+                 "PadConfig": "game/save_data.h", "GameProgress": "game/game_progress.h",
+                 "ProgressExtra": "game/game_progress.h",
                  "AvModelArchive": "dol/av_model_archive.h"}
 
 

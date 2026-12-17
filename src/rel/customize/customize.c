@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/game_progress.h"
 #include "game/pad_state.h"
 #include "game/rel_module.h"
 #include "game/race_select.h"
@@ -986,11 +987,6 @@ u32 *lbl_3_bss_20840 = NULL;
 
 /* ==== _prolog ==== */
 
-typedef struct {
-    u8 pad_0[0x48F8];
-    u32 unk_48F8;
-} Obj_1_bss_7F0C0;
-extern Obj_1_bss_7F0C0 lbl_1_bss_7F0C0;
 
 extern void (*lbl_1_bss_7167C)(void);
 extern void (*lbl_1_bss_71680)(void);
@@ -1060,7 +1056,7 @@ void _prolog(void) {
     lbl_3_bss_F0.controller = 0;
     lbl_3_bss_F0.index = 0;
     lbl_3_bss_F0.language = lbl_801A66B4;
-    count = lbl_1_bss_7F0C0.unk_48F8;
+    count = lbl_1_bss_7F0C0.tickets;
     lbl_3_bss_24370 = (count > 99999) ? 99999 : count;
     preload_archives();
 }
@@ -3363,8 +3359,8 @@ s16 fn_3_6AC4(void) {
 
         cost = entry->unk_4;
         id = entry->unk_0;
-        if (fn_1_F9028(id) == 0 && lbl_1_bss_7F0C0.unk_48F8 >= cost) {
-            lbl_1_bss_7F0C0.unk_48F8 -= cost;
+        if (fn_1_F9028(id) == 0 && lbl_1_bss_7F0C0.tickets >= cost) {
+            lbl_1_bss_7F0C0.tickets -= cost;
             fn_1_F946C(id);
             fn_1_F9888(id);
             lbl_3_bss_8 = 1;
@@ -3556,8 +3552,8 @@ s16 fn_3_7360(void) {
 
         id = entry->unk_0;
         cost = entry->unk_A;
-        if (fn_1_F809C(id) == 0 && lbl_1_bss_7F0C0.unk_48F8 >= cost) {
-            lbl_1_bss_7F0C0.unk_48F8 -= cost;
+        if (fn_1_F809C(id) == 0 && lbl_1_bss_7F0C0.tickets >= cost) {
+            lbl_1_bss_7F0C0.tickets -= cost;
             fn_1_F8214(id);
             lbl_3_bss_8 = 1;
             sound_se_play(0xA9010100);
@@ -4734,8 +4730,8 @@ s16 fn_3_B270(void) {
         id = lbl_3_data_C4;
         cost = fn_1_8D640(id);
         if (fn_1_F7EDC(id) != 0 && fn_1_F7BE4(id) == 0 &&
-            (money = lbl_1_bss_7F0C0.unk_48F8) >= cost) {
-            lbl_1_bss_7F0C0.unk_48F8 = money - cost;
+            (money = lbl_1_bss_7F0C0.tickets) >= cost) {
+            lbl_1_bss_7F0C0.tickets = money - cost;
             fn_1_F7CAC(id);
             lbl_3_bss_8 = 1;
             fn_1_152970(&row2, &col2, id, 0, lbl_3_bss_2C584, 7, 7);

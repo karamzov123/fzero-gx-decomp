@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "game/game_progress.h"
 #include "game/light.h"
 #include "game/scene_models.h"
 #include "dol/gxutil.h"
@@ -2347,7 +2348,7 @@ void CD_PartsShopDisp(void) {
     lbl_3_bss_241E0.unk_48 = fn_1_A6FE8();
 #endif
     fn_1_8D1EC(&lbl_3_bss_241E0, fn_3_1EC2C, 0);
-    fn_3_2A2F8(552, 25, 5, 15, lbl_1_bss_7F0C0.unk_48F8);
+    fn_3_2A2F8(552, 25, 5, 15, lbl_1_bss_7F0C0.tickets);
 #if VERSION == VERSION_JPN
     if (lbl_3_bss_7EBA0 > 6)
 #endif
@@ -3839,7 +3840,7 @@ void CD_CarShopDisp(void) {
         }
         fn_1_4F734(&pkt);
     }
-    fn_3_2A2F8(552, 25, 5, 15, lbl_1_bss_7F0C0.unk_48F8);
+    fn_3_2A2F8(552, 25, 5, 15, lbl_1_bss_7F0C0.tickets);
 
     for (i = 0; i < 7; i++) {
         for (col = 0; col < 7; col++) {
@@ -4316,7 +4317,7 @@ void CD_ShopTopDisp(void) {
     sprite.y = 17.0f;
     sprite.z = 10.0f;
     fn_1_4F734(&sprite);
-    fn_3_2A2F8(552, 25, 5, 15, lbl_1_bss_7F0C0.unk_48F8);
+    fn_3_2A2F8(552, 25, 5, 15, lbl_1_bss_7F0C0.tickets);
     for (i = 0; i < 3; i++) {
         s32 selected = lbl_3_bss_20844 == i ? 1 : 0;
         u32 icons[3] = {0xA309, 0xA307, 0xA308};
@@ -4420,7 +4421,7 @@ void CD_ItemShopDisp(void) {
     lbl_3_bss_241E0.unk_48 = fn_1_A6FE8();
 #endif
     fn_1_8D1EC(&lbl_3_bss_241E0, fn_3_1EFE4, 0);
-    fn_3_2A2F8(552, 25, 5, 15, lbl_1_bss_7F0C0.unk_48F8);
+    fn_3_2A2F8(552, 25, 5, 15, lbl_1_bss_7F0C0.tickets);
 #if VERSION == VERSION_JPN
     if (lbl_3_bss_7E23C > 5)
 #endif

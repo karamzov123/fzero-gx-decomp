@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "game/game_progress.h"
 #include "game/save_data.h"
 #include "game/race_select.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -40,7 +41,6 @@ extern void fn_1_F7954(void);
 extern void fn_1_B7CE4(int, void *);
 extern void fn_1_AA6D8(int, int, void *);
 extern void GXSetTevColor(s32, void *);
-extern u8 lbl_1_bss_7F0C0[];
 extern u32 lbl_1_bss_718C0;
 
 
@@ -357,7 +357,7 @@ void fn_10_26554(void) {
     u8 *p;
 
     fn_1_12EF80(lbl_10_bss_55CE0, &b, &a);
-    fn_1_FA1D8(b, a, lbl_1_bss_7F0C0 + (b * 6 + a) * 0x180 + 0xf8);
+    fn_1_FA1D8(b, a, &lbl_1_bss_7F0C0.courses[0][b * 6 + a]);
     if (fn_1_B7E98(0) != 0) {
         fn_1_F7954();
         p = (u8 *)lbl_1_bss_718C0 + 4;

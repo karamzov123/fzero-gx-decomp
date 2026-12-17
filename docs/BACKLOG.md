@@ -24,7 +24,7 @@ All 7 remaining data units are hand-owned, typed data-only TUs (zero generated `
 ## Open R5–R7 items
 
 - **R5 (`unk_views`: 1):** `src/rel/main_rel/memcard.c:10237` (`fn_1_B40C0`); removing the cast shrinks `fn_1_B40C0` by 8 bytes due to MWCC CSE.
-- **R5 (`offset_views`: 2,416, `ptr_to_int`: 143, REL game code; measured 2026-12-17, first count 2,719):** `unk_views`/`addr_to_int` only
+- **R5 (`offset_views`: 2,395, `ptr_to_int`: 143, REL game code; measured 2026-12-17, first count 2,719):** `unk_views`/`addr_to_int` only
   caught two spellings. Dereferences of a cast at a constant offset (`*(u32 *)(sound + 0x38)`, `*(f32 *)((u8 *)obj + 8)`)
   are layouts not typed yet, and many hold pointers in `u32`, which a port to another pointer size cannot keep. Largest:
   memcard.c, coli_b.c, effect.c, accessory.c, rob.c, bg_cas_d.c, effect_car.c, sel_static_disp.c. Some sites are
@@ -80,8 +80,10 @@ All 7 remaining data units are hand-owned, typed data-only TUs (zero generated `
   record) and their new-request bits `lbl_1_bss_CC0`; camera_b.c tests those with `FLAG_BIT`, a plain shift or mask is
   one instruction short. Then the save block `lbl_1_bss_718E0` (`SaveData`
   in `save_data.h`, 13 files) with the live controller settings it keeps (`lbl_1_data_2AC0..2B60`, `lbl_1_bss_AA0`).
-  Next: `lbl_1_bss_7F0C0` (0x5360 bytes, stored scrambled in `SaveData`) and the block `lbl_1_bss_718C0` points to
-  (`SaveData.unk_55C2`, at an odd halfword: a u32 date, then the `lbl_1_bss_8B3A0` standings as bytes).
+  Then `lbl_1_bss_7F0C0` (`GameProgress` in `game_progress.h`, 11 files), its tail `lbl_1_bss_84420` and the course
+  records `lbl_1_bss_25CD0`; game.c's `BurnerSlot` and spline_d.c's `SplineTimeTable` were the same 0x180-byte record.
+  Next: the block `lbl_1_bss_718C0` points to (`SaveData.unk_55C2`, at an odd halfword: a u32 date, then the
+  `lbl_1_bss_8B3A0` standings as bytes), and the 36 private FontDrawPacket clones.
 - **R6 (`devices`: 45, `lost_code`: 39 stripped-function stand-ins that are not devices (docs/ASM_POLICY.md 3a, owner 2026-12-17), `pragma_setters`: 17 non-SDK):** all 17 non-SDK pragmas audited on shipped MWCC compilers (6 CRI ADX, 2 CRI Sofdec, 3 DOL AV/THP, 6 `main_rel`); remaining devices are CRI ADX compiler-diff workarounds, and documented scheduling/regalloc sites.
 - **R7 (naming & interfaces):** 4,977 of 7,384 functions still `fn_` named (`fn_named` in `tools/scope_metrics.py`); name a collapsed file with `tools/consolidate/name_bundle.py FILE`, apply with `fzgx rename --map MAP` then `tools/consolidate/rename_regions.py MAP`; pasted `/* begin ... */` header blocks in `src/` are now at 0.
 

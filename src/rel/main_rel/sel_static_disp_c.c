@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "game/game_progress.h"
 #include "game/save_data.h"
 #include "rel/main_rel/sound_se.h"
 #include "rel/main_rel/camera_view.h"
@@ -20,7 +21,6 @@
 
 extern u32 lbl_1_bss_3C04;
 extern u16 lbl_1_bss_50EC[10];
-extern u8 *lbl_1_bss_25CD0[];
 extern void fn_1_320A4(void);
 extern void fn_1_3F2A0(void);
 extern s32 fn_1_3F864(void);
@@ -1508,7 +1508,7 @@ void fn_1_14CAC8(void) {
             }
             fn_1_14CEB8((u8 *)lbl_1_bss_8E578);
             OSReport("name_entry_name DEC: %s\n", lbl_1_bss_8E578);
-            strncpy((char *)(lbl_1_bss_25CD0[0] + lbl_1_bss_8E590 * 32 + 8), lbl_1_bss_8E578, 16);
+            strncpy(lbl_1_bss_25CD0->ranking[lbl_1_bss_8E590].name, lbl_1_bss_8E578, 16);
             fn_1_155FB4(lbl_1_bss_8E578);
             return;
         }
@@ -1589,7 +1589,7 @@ void fn_1_14CAC8(void) {
         lbl_1_bss_8E594 = 0;
     }
     strncpy(&lbl_1_bss_8E578[lbl_1_bss_8E564 * 2], &lbl_1_bss_8E568[lbl_1_bss_8E574 * 2], 2);
-    strncpy((char *)(lbl_1_bss_25CD0[0] + lbl_1_bss_8E590 * 32 + 8), lbl_1_bss_8E578, 16);
+    strncpy(lbl_1_bss_25CD0->ranking[lbl_1_bss_8E590].name, lbl_1_bss_8E578, 16);
     fn_1_155FB4(lbl_1_bss_8E578);
 }
 /* fzgx:end fn_1_14CAC8 */

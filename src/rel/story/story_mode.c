@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/game_progress.h"
 #include "game/pad_state.h"
 #include "game/movie_display.h"
 #include "game/scene_models.h"
@@ -85,18 +86,6 @@ typedef struct Vec {
 
 
 
-typedef struct StoryTime {
-    u8 min;
-    u8 sec;
-    u16 ms;
-} StoryTime;
-
-typedef struct SaveData {
-    u8 pad_0[0x64];
-    u16 unk_64;
-    u8 pad_66[6];
-    StoryTime times[8][12];
-} SaveData;
 
 typedef struct StoryClock {
     u8 pad_0[0x1e0];
@@ -143,7 +132,6 @@ typedef struct GameTask {
 
 
 #include "game/story_progress.h"
-extern SaveData lbl_1_bss_7F0C0;
 extern CourseResult lbl_1_bss_5138;
 #include "game/system_cursor.h"
 extern char lbl_1_bss_198[][0x40];
@@ -4539,7 +4527,7 @@ void _prolog(void) {
         lbl_1_bss_96A = lbl_7_bss_10->mode;
     }
     if (lbl_1_data_414 == 0xFFFF) {
-        lbl_1_data_414 = lbl_1_bss_7F0C0.unk_64;
+        lbl_1_data_414 = lbl_1_bss_7F0C0.story[0].chapters;
         lbl_1_bss_96A = 0x86;
     }
     lbl_7_bss_0 = (u32)fn_1_45D0(__OSCurrHeap, fn_1_7BA08(0x20, 0x20, 0x40), "story_mode.c", VERSION_SELECT(390, 390, 370));
@@ -4799,7 +4787,7 @@ void fn_7_72C(void) {
                 delta = 0;
                 lbl_7_bss_34[1] = 0;
             }
-            if (!(lbl_1_bss_7F0C0.unk_64 & (0x8000 >> (lbl_7_bss_10->chapter + delta)))) {
+            if (!(lbl_1_bss_7F0C0.story[0].chapters & (0x8000 >> (lbl_7_bss_10->chapter + delta)))) {
                 lbl_7_bss_34[0] = 0;
                 delta = 0;
                 lbl_7_bss_34[1] = 0;
@@ -5167,7 +5155,7 @@ void fn_7_15BC(void) {
 
     clock = fn_1_3F0D8(fn_1_8623C(), name, &scale);
     course = lbl_7_bss_10->chapter;
-#define REC lbl_1_bss_7F0C0.times[lbl_7_bss_10->difficulty][course]
+#define REC lbl_1_bss_7F0C0.story[lbl_7_bss_10->difficulty].times[course]
     if (REC.min || REC.sec || REC.ms) {
         if (clock->sec * 1000 + clock->min * 60000 + clock->ms >= REC.sec * 1000 + REC.min * 60000 + REC.ms) {
             return;
@@ -5876,12 +5864,12 @@ void fn_7_2538(void) {
                     fn_1_494DC(5);
                     fn_1_496FC(320.0f, 365.0f);
                     if (fn_1_F9E80(lbl_7_bss_10->difficulty, chapter)) {
-                        if (lbl_1_bss_7F0C0.times[lbl_7_bss_10->difficulty][chapter].min != 0 ||
-                            lbl_1_bss_7F0C0.times[lbl_7_bss_10->difficulty][chapter].sec != 0 ||
-                            lbl_1_bss_7F0C0.times[lbl_7_bss_10->difficulty][chapter].ms != 0) {
-                            fn_1_4AE0C("%2d'%02d\"%03d\n", lbl_1_bss_7F0C0.times[lbl_7_bss_10->difficulty][chapter].min,
-                                       lbl_1_bss_7F0C0.times[lbl_7_bss_10->difficulty][chapter].sec,
-                                       lbl_1_bss_7F0C0.times[lbl_7_bss_10->difficulty][chapter].ms);
+                        if (lbl_1_bss_7F0C0.story[lbl_7_bss_10->difficulty].times[chapter].min != 0 ||
+                            lbl_1_bss_7F0C0.story[lbl_7_bss_10->difficulty].times[chapter].sec != 0 ||
+                            lbl_1_bss_7F0C0.story[lbl_7_bss_10->difficulty].times[chapter].ms != 0) {
+                            fn_1_4AE0C("%2d'%02d\"%03d\n", lbl_1_bss_7F0C0.story[lbl_7_bss_10->difficulty].times[chapter].min,
+                                       lbl_1_bss_7F0C0.story[lbl_7_bss_10->difficulty].times[chapter].sec,
+                                       lbl_1_bss_7F0C0.story[lbl_7_bss_10->difficulty].times[chapter].ms);
                             return;
                         }
                     }
