@@ -33,9 +33,9 @@ extern void fn_1_103264(void *, void *);
 
 #include "rel/main_rel/bg_lig.h"
 
-extern u32 lbl_801A63D0;
+#include "dol/boot_picture.h"
 extern u32 fn_1_76504(s32, void *, s32);
-extern void fn_1_7269C(u32, s32, u32);
+extern void fn_1_7269C(u32, s32, void *);
 extern void fn_1_D8388(void *obj);
 extern void fn_1_627C(s32 index);
 struct LigDrawEntry;
@@ -133,9 +133,9 @@ void fn_1_D7274(void) {
     }
 }
 
-extern u32 lbl_801A63D0;
+#include "dol/boot_picture.h"
 extern u32 fn_1_76504(s32, void *, s32);
-extern void fn_1_7269C(u32, s32, u32);
+extern void fn_1_7269C(u32, s32, void *);
 extern void fn_1_D8388(void *obj);
 extern void fn_1_627C(s32 index);
 struct LigDrawEntry;

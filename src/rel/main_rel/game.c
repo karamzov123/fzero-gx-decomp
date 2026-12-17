@@ -2098,8 +2098,8 @@ extern const u16 lbl_1_rodata_DD2C[4];
 extern const u16 lbl_1_rodata_DD34[6][3];
 extern f32 lbl_8006D188(s16 angle);
 extern u32 lbl_8006D24C(f32, f32);
+#include "dol/boot_picture.h"
 extern u32 lbl_801A63C0;
-extern void *lbl_801A63D0;
 /* The current heap handle of the DOL's allocator (a locked copy of the SDK's OSAlloc.c: OSInitAlloc = OSInitAlloc sets it
    to -1, OSSetCurrentHeap = OSSetCurrentHeap). The SDK declares its __OSCurrHeap with the same qualifier. Every real use is
    the load `lis; addi; lwz 0(rX)`. */
