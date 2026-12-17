@@ -134,7 +134,6 @@ typedef struct GameTask {
 #include "game/story_progress.h"
 extern CourseResult lbl_1_bss_5138;
 #include "game/system_cursor.h"
-extern char lbl_1_bss_198[][0x40];
 extern u8 lbl_1_bss_8B5F0;
 extern u8 lbl_1_bss_8B5F1;
 #include "game/sound_streams.h"
