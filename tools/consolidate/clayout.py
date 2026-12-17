@@ -8,7 +8,23 @@ does not define come from KNOWN (SDK vectors, matrices); anything else unknown i
 skipped. Used to merge private views of one object into a shared header (R5); check the result with an MWCC
 size assertion, which is what decides.
 """
-import re, sys, json, pathlib
+import ast, operator, re, sys, json, pathlib
+
+_OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.FloorDiv: operator.floordiv,
+        ast.Div: operator.floordiv, ast.LShift: operator.lshift, ast.RShift: operator.rshift}
+
+
+def intexpr(s):
+    """Value of an integer constant expression (an array dimension); anything but integer literals and
+    + - * / << >> and unary minus raises ValueError. Never eval file text."""
+    s = re.sub(r'(?<=[0-9A-Fa-fxX])[uUlL]+\b', '', s.strip())
+
+    def ev(n):
+        if isinstance(n, ast.Constant) and type(n.value) is int: return n.value
+        if isinstance(n, ast.BinOp) and type(n.op) in _OPS: return _OPS[type(n.op)](ev(n.left), ev(n.right))
+        if isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.USub): return -ev(n.operand)
+        raise ValueError(f'not an integer constant: {s}')
+    return ev(ast.parse(s, mode='eval').body)
 
 KNOWN = {  # name: (size, align)
     'u8': (1, 1), 's8': (1, 1), 'char': (1, 1), 'unsigned char': (1, 1), 'signed char': (1, 1), 'BOOL': (4, 4),
@@ -75,7 +91,7 @@ def parse_decl(decl):
             out.append((base, fp.group(1), 1, [])); continue
         mm = re.match(r'(\**)\s*(\w+)\s*((?:\[[^\]]*\]\s*)*)(?::\s*\d+)?$', part)
         if not mm: return None
-        dims = [int(eval(d, {}, {})) for d in re.findall(r'\[([^\]]*)\]', mm.group(3))]
+        dims = [intexpr(d) for d in re.findall(r'\[([^\]]*)\]', mm.group(3))]
         out.append((base, mm.group(2), len(mm.group(1)), dims))
     return out
 
@@ -98,7 +114,7 @@ class Layout:
             base, ptr, dims = self.aliases[ty]
             if ptr: return (4, 4)
             s, a = self.size_of(base)
-            for d in re.findall(r'\[([^\]]*)\]', dims): s *= int(eval(d, {}, {}))
+            for d in re.findall(r'\[([^\]]*)\]', dims): s *= intexpr(d)
             return (s, a)
         if re.search(r'\benum\b', ty) or ty.endswith('Enum'): return (4, 4)
         raise KeyError(ty)

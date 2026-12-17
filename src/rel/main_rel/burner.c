@@ -17,7 +17,7 @@
 #include "mathutil.h"
 #include "mathutil_vec_distance_sq.h"
 #include "mathutil_mtxA_set_translate.h"
-
+#include "game/main_rel/car_types.h"
 extern u8 lbl_1_rodata_EB4[124];
 extern void fn_800794F0(void *dst, void *src, s32 size);
 extern void fn_1_9AF80(u32 arg0, u32 arg1, u32 arg2);
@@ -494,7 +494,7 @@ void fn_1_988DC(BurnerObj *obj) {
     Vec3 prevPos;
     Vec3 mtx;
     Vec3 tgt;
-    u8 *p;
+    CarBody *p;
     f64 scale;
     f64 var_f0;
     f32 ratio;
@@ -512,9 +512,9 @@ void fn_1_988DC(BurnerObj *obj) {
     f32 old;
     f32 v;
 
-    p = obj->owner;
+    p = (CarBody *)obj->owner;
     i = 0;
-    flags = *(u32 *)p;
+    flags = p->unk_0;
     c8 = flags & 0x80000;
     prevPos = obj->worldPos;
     c20 = flags & 0x20;
@@ -568,7 +568,7 @@ void fn_1_988DC(BurnerObj *obj) {
         if ((c8 | c100) == 0) {
             break;
         }
-        if (*(s16 *)(p + 4) != camera_get_mode()) {
+        if (p->index != camera_get_mode()) {
             break;
         }
         if (fn_1_58C4() != 1) {
@@ -576,7 +576,7 @@ void fn_1_988DC(BurnerObj *obj) {
         }
         memset(&entry, 0, 0xe8);
         entry.unk_0c = 6;
-        id = *(s16 *)(p + 4);
+        id = p->index;
         entry.unk_18 = id;
         fn_1_8645C(id, lbl_801A6D00->mtxA);
         lbl_8006E1B0(&obj->pos, (u8 *)&entry + 0x3c);
@@ -597,9 +597,9 @@ void fn_1_988DC(BurnerObj *obj) {
         }
         break;
     }
-    lbl_8006DBAC(p + 0x14c);
-    if (*(s16 *)(p + 6) > 0x28) {
-        obj1 = fn_1_868C0((s8)*(s16 *)(p + 4));
+    lbl_8006DBAC((u8 *)p->mtx);
+    if (p->unk_6 > 0x28) {
+        obj1 = fn_1_868C0((s8)p->index);
         if (obj1 != NULL) {
             if (*(u32 *)((u8 *)obj1 + 928) != 0) {
                 lbl_8006E0A4(fn_1_14DDF4(*(u32 *)((u8 *)obj1 + 928)));
@@ -614,13 +614,13 @@ void fn_1_988DC(BurnerObj *obj) {
     lbl_8006D668(&mtx);
 {
     f32 var_f4;
-    var_f4 = *(f32 *)(p + 548);
+    var_f4 = p->unk_224;
     if (lbl_1_bss_960 != 0xe) {
-        v = *(f32 *)(p + 512);
+        v = p->unk_200;
         var_f0 = v < 0.0 ? 0.0 : (v > 1.0 ? 1.0 : v);
         var_f4 = (var_f4 * var_f0);
     }
-    if (*(u16 *)(p + 532) != 0) {
+    if (p->unk_214 != 0) {
         var_f4 *= 0.0f;
     }
     if (c20 != 0) {
@@ -661,15 +661,15 @@ void fn_1_988DC(BurnerObj *obj) {
     obj->worldPos = newPos;
     obj->vel = delta;
     obj->worldDir = mtx;
-    if (*(s16 *)(p + 6) > 0x28) {
-        obj2 = fn_1_868C0((s8)*(s16 *)(p + 4));
+    if (p->unk_6 > 0x28) {
+        obj2 = fn_1_868C0((s8)p->index);
         if ((obj2 != NULL) && (*(u32 *)((u8 *)obj2 + 928) != 0)) {
-            lbl_8006DBAC(p + 0x14c);
+            lbl_8006DBAC((u8 *)p->mtx);
             lbl_8006E0A4(fn_1_14DDF4(*(u32 *)((u8 *)obj2 + 928)));
             lbl_8006DB74(obj->mtx);
         }
     } else {
-        lbl_8006DD14(p + 0x14c, obj->mtx);
+        lbl_8006DD14((u8 *)p->mtx, obj->mtx);
     }
 }
 

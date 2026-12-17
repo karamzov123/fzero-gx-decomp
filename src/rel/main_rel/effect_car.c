@@ -26,7 +26,7 @@
 #include "mathutil_vec_distance_sq.h"
 #include "mathutil.h"
 #include "game/rand.h"
-
+#include "game/main_rel/car_types.h"
 typedef Vec3 Fn183D28Vec3;
 
 
@@ -1259,7 +1259,7 @@ typedef struct EffectA7 {
 } EffectA7;
 #define CARF(o) (*(f32 *)((u8 *)arg0 + (o)))
 void fn_1_6A7A4(u32 arg0, void *arg1) {
-    u32 v0;
+    CarBody *v0;
     s32 v1;
     u8 *v2;
     s32 v5;
@@ -1274,13 +1274,13 @@ void fn_1_6A7A4(u32 arg0, void *arg1) {
     f32 dot;
     f32 tz, ty, tx;
     lbl_8006DD14((void *)(arg0 + 184), &loc_8);
-    v0 = *(u32 *)(arg0 + 56);
+    v0 = (CarBody *)*(u32 *)(arg0 + 56);
     fn_1_868C0((s8)*(s16 *)((u8 *)arg0 + 24));
     t2 = fn_1_58C4();
     v1 = t2;
     switch (t2) {
     case 1:
-        if ((s8)*(u8 *)(v0 + 1141) == -1) {
+        if ((s8)v0->unk_475 == -1) {
             if (lbl_801A66A0 % 3 != 0) return;
         } else {
             if (lbl_801A66A0 % 3 == 0) return;
@@ -1311,7 +1311,7 @@ void fn_1_6A7A4(u32 arg0, void *arg1) {
         }
         break;
     default:
-        if ((s8)*(u8 *)(v0 + 1141) == -1) {
+        if ((s8)v0->unk_475 == -1) {
             if (lbl_801A66A0 % 3 != 0) return;
         } else {
             if (lbl_801A66A0 % 3 == 0) return;
@@ -1343,9 +1343,9 @@ void fn_1_6A7A4(u32 arg0, void *arg1) {
             effect.offset = *(VecA7 *)(v2 + 0x20);
             fn_8006E250(&effect.offset, &effect.offset);
             effect.offset.x *= 2.0;
-            if ((s8)*(u8 *)((u8 *)v0 + 0x475) != -1 &&
-                fn_1_6EC0(*(u8 *)((u8 *)v0 + 0x475)) &&
-                camera_get_entry_field_0xa4(*(u8 *)(v0 + 0x475)) == 0) {
+            if ((s8)v0->unk_475 != -1 &&
+                fn_1_6EC0(v0->unk_475) &&
+                camera_get_entry_field_0xa4(v0->unk_475) == 0) {
                 effect.offset.x *= 1.5f;
                 effect.offset.z -= 1.0f;
             }
@@ -1363,7 +1363,7 @@ void fn_1_6A7A4(u32 arg0, void *arg1) {
             effect.tangent.z += (dot * normal->z);
             if (fn_1_584AC() % 3 == 0) {
                 factor = 0.4f + (0.3f * (fn_1_584AC() / 32767.0f));
-                speed = *(f32 *)((u8 *)v0 + 0x17c) / 500.0f - 0.2f;
+                speed = v0->unk_17C / 500.0f - 0.2f;
                 clamp = speed < 0.0f ? 0.0f : speed > 1.0f ? 1.0f : speed;
                 factor *= clamp;
                 effect.tangent.x += (factor * normal->x);

@@ -42,6 +42,7 @@ def cellmap(L, name):
     cells = collections.defaultdict(list)
 
     def elems(base_off, t, s, path, dims):
+        if dims: cells[base_off].append((norm(t) + '[]', s, path))
         n = 1
         for d in dims: n *= d
         es = s // n if n else s
@@ -98,7 +99,7 @@ def find_decl(fntext, var):
     m = re.search(r'[(,]\s*((?:const\s+)?(?:struct\s+)?[A-Za-z_]\w*(?:\s+\w+)?\s*\**)\s*\b' + re.escape(var) + r'\s*(?=[,)])', head)
     if m: return m.start(1), m.end(0), norm(m.group(1)), True
     m = re.search(r'^[ \t]*((?:struct\s+)?[A-Za-z_]\w*\s*\**)\s*\b' + re.escape(var) + r'\s*;', fntext, re.M)
-    if m: return m.start(1), m.start(1) + len(m.group(0)) - (len(m.group(0)) - m.group(0).rindex(var) - len(var)) - (m.start(1) - m.start(0)), norm(m.group(1)), False
+    if m: return m.start(1), m.start(0) + m.group(0).rindex(var) + len(var), norm(m.group(1)), False
     return None
 
 
@@ -109,6 +110,7 @@ def rewrite_fn(fntext, var, struct, cells, report, missing):
     if old not in ('u8*', 's8*', 'char*', 'void*', 'u32', 's32', 'int') and not old.endswith('*'):
         report.append(f'{var}: old type {old} not handled'); return fntext, None, None
     oldc = old.replace('*', ' *')
+    fntext = fntext[:ds] + f'{struct} *\0{var}' + fntext[de:]
     # rewritten accesses carry a \0 marker so the old-type pass below leaves them alone
     out = []
     pos = 0
@@ -140,12 +142,21 @@ def rewrite_fn(fntext, var, struct, cells, report, missing):
     rest = t[body_from:]
     rest = re.sub(r'(?<![\w\0>.])(\(\s*[A-Za-z_][\w ]*\**\s*\)\s*)?\b' + re.escape(var) + r'\b(?!\s*->)',
                   lambda m: m.group(0) if m.group(1) else f'({oldc}){var}', rest)
+    # addresses of members: `(OLD)VAR + N` written twice is CSE'd where `VAR + N` on a byte pointer was not, so
+    # name the member that starts at N (an array decays, anything else takes &)
+    def addr(m):
+        off = int(m.group(1), 0)
+        whole = [c for c in cells.get(off, []) if c[1] > 4 or c[0] in ('Vec3', 'Vec', 'Quat', 'Quaternion')]
+        if not whole: return m.group(0)
+        path = whole[0][2]
+        arr = whole[0][0].endswith('[]')
+        return f'({oldc}){"" if arr else "&"}\0{var}->{path}'
+    rest = re.sub(r'\(' + re.escape(oldc) + r'\)' + re.escape(var) + r'\s*\+\s*(0x[0-9A-Fa-f]+|\d+)\b(?!\s*[\[*/])', addr, rest)
     t = (t2 + rest).replace('\0', '')
     # assignments to VAR
     if re.search(r'\(' + re.escape(oldc) + r'\)' + re.escape(var) + r'\s*=[^=]', t):
         t = re.sub(r'\(' + re.escape(oldc) + r'\)' + re.escape(var) + r'(\s*)=(?!=)\s*', f'{var}\\1= ({struct} *)', t)
         report.append(f'{var}: assigned in body (cast to {struct} *)')
-    t = t[:ds] + f'{struct} *{var}' + t[de:]
     return t, old, is_param
 
 

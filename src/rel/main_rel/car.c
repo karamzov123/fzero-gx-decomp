@@ -2793,7 +2793,7 @@ void *fn_1_82EDC(s16 arg0, s16 arg1, void *arg2);
 CarBody *fn_1_83070(void *arg0, u32 unused, F83070Setup *items, u32 count);
 void fn_1_835E0(void *car_context, void *initial_state, void *callback_context);
 void fn_1_8365C(s32 enabled);
-void fn_1_83694(u8 *car);
+void fn_1_83694(CarBody *car);
 void fn_1_83858(CarBody *arg0);
 void fn_1_83CB0(CarBody *obj);
 s8 fn_1_83D28(Car *car, f32 scale);
@@ -5691,27 +5691,27 @@ void fn_1_8365C(s32 enabled) {
 /* fzgx:end fn_1_8365C */
 
 /* fzgx:begin fn_1_83694 */
-static inline void fn_1_83694_add(u8 *car, f32 a, f32 b, f32 limit)
+static inline void fn_1_83694_add(CarBody *car, f32 a, f32 b, f32 limit)
 {
     b = a + b;
-    *(f32 *)(car + 0x1f8) = b;
-    b = *(f32 *)(car + 0x1f8);
+    car->unk_1F8 = b;
+    b = car->unk_1F8;
     if (b > limit) {
-        *(f32 *)(car + 0x1f8) = limit;
+        car->unk_1F8 = limit;
     }
 }
 
-static inline void fn_1_83694_sub(u8 *car, f32 a, f32 b, f32 limit)
+static inline void fn_1_83694_sub(CarBody *car, f32 a, f32 b, f32 limit)
 {
     b = a - b;
-    *(f32 *)(car + 0x1f8) = b;
-    b = *(f32 *)(car + 0x1f8);
+    car->unk_1F8 = b;
+    b = car->unk_1F8;
     if (b < limit) {
-        *(f32 *)(car + 0x1f8) = limit;
+        car->unk_1F8 = limit;
     }
 }
 
-void fn_1_83694(u8 *car)
+void fn_1_83694(CarBody *car)
 {
     f32 a;
     s32 idx;
@@ -5719,21 +5719,21 @@ void fn_1_83694(u8 *car)
     u8 b;
     u32 flags;
 
-    idx = *(s8 *)(car + 0x474);
+    idx = car->unk_474;
     f3 = lbl_1_bss_C70[idx].brake;
 
     if ((((u8 *)&lbl_1_bss_A88)[idx * 6] >> 4) & 1) {
-        a = *(f32 *)(car + 0x1fc);
-        if (PPC_FABS(a) > 0.5 && PPC_FABS(a - *(f32 *)(car + 0x20c)) > 0.20000000298023224) {
-            *(u32 *)car |= 8;
+        a = car->unk_1FC;
+        if (PPC_FABS(a) > 0.5 && PPC_FABS(a - car->unk_20C) > 0.20000000298023224) {
+            car->unk_0|= 8;
         }
     }
     if (f3 > 0.1f) {
-        fn_1_83694_add(car, *(f32 *)(car + 0x1f8), 0.12f, 1.0f);
+        fn_1_83694_add((CarBody *)car, car->unk_1F8, 0.12f, 1.0f);
     } else if (f3 < -0.1f) {
-        fn_1_83694_sub(car, *(f32 *)(car + 0x1f8), 0.12f, -1.0f);
+        fn_1_83694_sub((CarBody *)car, car->unk_1F8, 0.12f, -1.0f);
     } else {
-        *(f32 *)(car + 0x1f8) *= 0.9f;
+        car->unk_1F8 *= 0.9f;
     }
     flags = 0;
     if (f3 < -0.1f) {
@@ -5743,27 +5743,27 @@ void fn_1_83694(u8 *car)
         flags |= 0x20;
     }
     if (flags == 0x10 || flags == 0x20) {
-        b = *(car + 0x4c3);
+        b = *((u8 *)car + 0x4c3);
         if ((b & 0xf0) == flags) {
             if ((b & 0xf) < 9) {
-                *(u32 *)car |= 0x20000;
+                car->unk_0|= 0x20000;
                 if (f3 > 0.0f) {
-                    *(s8 *)(car + 0x614) = 1;
+                    car->unk_614 = 1;
                 } else {
-                    *(s8 *)(car + 0x614) = -1;
+                    car->unk_614 = -1;
                 }
-                *(f32 *)(car + 0x610) = 0.49f * f3;
+                car->unk_610 = 0.49f * f3;
             } else {
-                *(car + 0x4c3) = flags | 0xa;
+                *((u8 *)car + 0x4c3) = flags | 0xa;
             }
         } else {
-            *(car + 0x4c3) = flags | 0xa;
+            *((u8 *)car + 0x4c3) = flags | 0xa;
         }
     }
-    if (*(f32 *)(car + 0x204) > 0.1f && *(car + 0x197) < 0x1e) {
-        *(u32 *)car |= 0x1000;
+    if (car->unk_204 > 0.1f && *((u8 *)car + 0x197) < 0x1e) {
+        car->unk_0|= 0x1000;
     }
-    *(u32 *)(car + 0x58c) |= 4;
+    car->unk_58C |= 4;
 }
 /* fzgx:end fn_1_83694 */
 
@@ -5842,20 +5842,20 @@ void fn_1_83858(CarBody *car) {
                 break;
             case 2:
                 if (lbl_1_bss_D70.unk_0[car->unk_474] != 0) {
-                    fn_1_83694((u8 *)car);
+                    fn_1_83694((CarBody *)car);
                 } else {
                     fn_1_83858_human(car);
                 }
                 break;
             case 3:
                 if (lbl_1_bss_D70.unk_0[car->unk_474] != 0) {
-                    fn_1_83694((u8 *)car);
+                    fn_1_83694((CarBody *)car);
                 } else {
                     fn_1_83858_human(car);
                 }
                 break;
             case 4:
-                fn_1_83694((u8 *)car);
+                fn_1_83694((CarBody *)car);
                 break;
             default:
                 fn_1_83858_clear(car);
