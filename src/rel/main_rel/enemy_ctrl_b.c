@@ -4,6 +4,7 @@
 #include "rel/main_rel/camera_view.h"
 #include "dol/mathutil.h"
 #include "types.h"
+#include "game/hud_source.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -73,19 +74,6 @@ extern u32 lbl_1_data_3D670;
 // lbl_1_data_3D290: .data size 0x4, 2 refs from enemy_ctrl.c (own data block)
 extern u32 lbl_1_data_3D290;
 
-// lbl_1_bss_84: .bss size 0x18, 2 refs from enemy_ctrl.c
-typedef struct {
-    u32 unk_0;  // 5 loads, 0 stores
-} Obj_1_bss_84_At0;
-typedef struct {
-    Obj_1_bss_84_At0 *unk_0;  // 6 loads, 0 stores
-    u32 unk_4;  // 1 loads, 0 stores
-    u32 unk_8;  // 1 loads, 0 stores
-    u32 unk_C;  // 1 loads, 0 stores
-    u32 unk_10;  // 2 loads, 0 stores
-    u32 unk_14;  // 2 loads, 2 stores
-} Obj_1_bss_84;
-extern Obj_1_bss_84 lbl_1_bss_84;
 
 // lbl_1_data_3D574: .data size 0x5, 2 refs from enemy_ctrl.c (own data block)
 extern u32 lbl_1_data_3D574;
@@ -164,14 +152,6 @@ typedef struct Sprite {
 } Sprite;
 
 /* _prologue */
-typedef struct {
-    s32 *unk_0;
-    f32 *unk_4;
-    u8 *unk_8;
-    u8 *unk_C;
-    u32 unk_10;
-    u32 unk_14;
-} HudSource;
 
 /* _prologue */
 typedef struct {
@@ -2983,8 +2963,8 @@ void fn_1_CDC8C(void) {
     f32 t;
 
     n = 0;
-    if (((HudSource *)&lbl_1_bss_84)->unk_0 != NULL) {
-        n = *((HudSource *)&lbl_1_bss_84)->unk_0;
+    if (lbl_1_bss_84.unk_0 != NULL) {
+        n = *lbl_1_bss_84.unk_0;
     }
     fn_1_CF5B0(n);
 
@@ -3002,8 +2982,8 @@ void fn_1_CDC8C(void) {
         d = a - fn_1_E5568(1);
         scale = 1.0f;
         d2 = d;
-        if (((HudSource *)&lbl_1_bss_84)->unk_0 != NULL) {
-            n = *((HudSource *)&lbl_1_bss_84)->unk_0;
+        if (lbl_1_bss_84.unk_0 != NULL) {
+            n = *lbl_1_bss_84.unk_0;
             if (n > 0) {
                 d2 = d - 1;
                 scale = blink_scale_b(n, scale);
@@ -3068,11 +3048,11 @@ void fn_1_CDC8C(void) {
         if (fn_1_58C4() == 1) {
             fn_1_52070(0);
         }
-        if (((HudSource *)&lbl_1_bss_84)->unk_4 != NULL) {
-            n = *((HudSource *)&lbl_1_bss_84)->unk_4;
+        if (lbl_1_bss_84.unk_4 != NULL) {
+            n = *lbl_1_bss_84.unk_4;
         }
-        if (((HudSource *)&lbl_1_bss_84)->unk_10 != 0) {
-            m = ((HudSource *)&lbl_1_bss_84)->unk_10;
+        if (lbl_1_bss_84.unk_10 != 0) {
+            m = lbl_1_bss_84.unk_10;
         }
 
         p2 = lbl_1_rodata_26F8;
@@ -3173,9 +3153,9 @@ void fn_1_CDC8C(void) {
         if (fn_1_58C4() == 1) {
             fn_1_52070(0xA0);
         }
-        if (((HudSource *)&lbl_1_bss_84)->unk_C != NULL && ((HudSource *)&lbl_1_bss_84)->unk_8 != NULL) {
-            v = *(f32 *)(((HudSource *)&lbl_1_bss_84)->unk_8 + 0xFC) * ((HudSource *)&lbl_1_bss_84)->unk_C[4]
-                - *(f32 *)(((HudSource *)&lbl_1_bss_84)->unk_8 + 0xF8);
+        if (lbl_1_bss_84.unk_C != NULL && lbl_1_bss_84.unk_8 != NULL) {
+            v = *(f32 *)(lbl_1_bss_84.unk_8 + 0xFC) * lbl_1_bss_84.unk_C[4]
+                - *(f32 *)(lbl_1_bss_84.unk_8 + 0xF8);
         }
         x0 = 105.0f;
         y0 = 24.0f;
@@ -3250,12 +3230,12 @@ void fn_1_CEB38(void) {
         f32 x0;
         f32 y0;
         s32 *p;
-        p = ((HudSource *)&lbl_1_bss_84)->unk_0;
+        p = lbl_1_bss_84.unk_0;
         if (p != NULL) {
             time = *p;
         }
-        if (((HudSource *)&lbl_1_bss_84)->unk_10 != 0) {
-            slot = ((HudSource *)&lbl_1_bss_84)->unk_10;
+        if (lbl_1_bss_84.unk_10 != 0) {
+            slot = lbl_1_bss_84.unk_10;
         }
         if (time > 15.0f) {
             t = 1.0f;
@@ -3311,8 +3291,8 @@ void fn_1_CEB38(void) {
 
     if ((lbl_1_data_3D544[fn_1_5910()] >> 3) & 1) {
         n = 0;
-        if (((HudSource *)&lbl_1_bss_84)->unk_0 != NULL) {
-            n = *((HudSource *)&lbl_1_bss_84)->unk_0;
+        if (lbl_1_bss_84.unk_0 != NULL) {
+            n = *lbl_1_bss_84.unk_0;
         }
         m = n % 60;
         packet = lbl_1_rodata_26F8;
@@ -3333,8 +3313,8 @@ void fn_1_CEB38(void) {
     if ((lbl_1_data_3D544[fn_1_5910()] >> 9) & 1) {
         packet2 = lbl_1_rodata_26F8;
         n = 0;
-        if (((HudSource *)&lbl_1_bss_84)->unk_0 != NULL) {
-            n = *((HudSource *)&lbl_1_bss_84)->unk_0;
+        if (lbl_1_bss_84.unk_0 != NULL) {
+            n = *lbl_1_bss_84.unk_0;
         }
         packet2.image = 0xBA09;
         if (n > 105.0) {
@@ -3368,8 +3348,8 @@ void fn_1_CEB38(void) {
     if ((lbl_1_data_3D544[fn_1_5910()] >> 8) & 1) {
         packet3 = lbl_1_rodata_26F8;
         n = 0;
-        if (((HudSource *)&lbl_1_bss_84)->unk_0 != NULL) {
-            n = *((HudSource *)&lbl_1_bss_84)->unk_0;
+        if (lbl_1_bss_84.unk_0 != NULL) {
+            n = *lbl_1_bss_84.unk_0;
         }
         packet3.image = 0xBA0C;
         if (n > 105.0) {

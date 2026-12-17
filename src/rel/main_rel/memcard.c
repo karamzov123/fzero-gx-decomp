@@ -7,7 +7,6 @@
 #define lbl_1_bss_718B1 hdr_bss_718B1
 #define lbl_1_bss_718B4 hdr_bss_718B4
 #define lbl_1_bss_7730A hdr_bss_7730A
-#define lbl_1_bss_77380 hdr_bss_77380
 #define lbl_1_bss_7A380 hdr_bss_7A380
 #define lbl_1_data_35AC8 hdr_data_35AC8
 #define lbl_1_data_3B74C hdr_data_3B74C
@@ -30,6 +29,7 @@
 #include "rel/main_rel/heap.h"
 #include "rel/main_rel/machine_display.h"
 #include "types.h"
+#include "game/card_file.h"
 #include "version.h"
 /* __LINE__ arguments of OSPanic/OSAlloc calls: the PAL release has extra source lines ahead of each call. */
 #define MC_LINE_PAL(n) ((n) < 1100 ? (n) : (n) < 2000 ? (n) + 73 : (n) < 10000 ? (n) + 76 : (n) < 10500 ? (n) + 79 : (n) < 12000 ? (n) + 123 : (n) + 158)
@@ -62,7 +62,6 @@
 #undef lbl_1_bss_718B1
 #undef lbl_1_bss_718B4
 #undef lbl_1_bss_7730A
-#undef lbl_1_bss_77380
 #undef lbl_1_bss_7A380
 #undef lbl_1_data_35AC8
 #undef lbl_1_data_3B74C
@@ -1591,7 +1590,7 @@ typedef struct {
 typedef struct {
     u8 unk_0;
     u8 pad_1[0x0B];
-    Obj_1_bss_77380 *unk_0C;
+    McFile *unk_0C;
     u8 pad_10[0x10];
     u32 unk_20;
 } MemcardRequest;
@@ -1671,19 +1670,6 @@ u32 unk_20;
 #else
 #define MC_USED(f) ((f).used)
 #endif
-typedef struct McFile {
-#if VERSION == VERSION_JPN
-    u8 type;            /* 0x00 */
-    char name[0x23];    /* 0x01 */
-#else
-    u8 used;            /* 0x00 */
-    u8 type;            /* 0x01 */
-    char name[0x22];    /* 0x02 */
-#endif
-    u32 size;           /* 0x24 */
-    u32 time;           /* 0x28: seconds */
-    void *info;         /* 0x2C */
-} McFile;
 
 /* fn_1_BB974 */
 typedef struct {
@@ -11259,7 +11245,7 @@ void fn_1_B9CCC(s32 index, u32 flags) {
         fn_80008BEC(&request, 0, 0x24);
         table = (u8 *)&lbl_1_bss_77380 + index * 0x1800;
         fn_80008BEC(table, 0, 0x30);
-        request.unk_0C = (Obj_1_bss_77380 *)table;
+        request.unk_0C = (McFile *)table;
         request.unk_20 = flags;
 #if VERSION != VERSION_JPN
         if (count == 1) {

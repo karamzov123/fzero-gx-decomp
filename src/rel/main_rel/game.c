@@ -1,3 +1,4 @@
+#include "game/light.h"
 #include "game/machine_parameters.h"
 #include "rel/main_rel/course_background.h"
 #include "game/game_progress.h"
@@ -460,16 +461,6 @@ struct fn_1_2FDBC_arg {
 
 /* fn_1_30054 */
 /* fn_1_30054 */
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-    u32 unk_10;
-    u32 unk_14;
-    u32 unk_18;
-    u32 unk_1C;
-} BurnerWork;
 
 
 /* fn_1_30054 */
@@ -1953,7 +1944,7 @@ extern u8 lbl_1_bss_6F317;
 extern u8 lbl_1_bss_6F31A;
 extern u8 lbl_1_bss_8B5F0;
 extern u8 lbl_1_bss_8B5F1;
-extern BurnerWork lbl_1_bss_8B5F4;
+extern u32 lbl_1_bss_8B5F4[8];
 extern u8 lbl_1_bss_8E51D;
 #include "game/mode.h"
 
@@ -1961,9 +1952,7 @@ extern u8 lbl_1_bss_8E51D;
 
 #include "game/story_progress.h"
 extern u32 lbl_1_data_1A2B4[44];
-extern u8 lbl_1_data_1EA28[12];
-extern void *lbl_1_data_2A8D8[21];
-extern void *lbl_1_data_2A92C[21];
+extern LightPair lbl_1_data_1EA28;
 extern const u32 lbl_1_rodata_0[];
 
 extern const u32 lbl_1_rodata_28[];
@@ -4410,7 +4399,7 @@ static inline void *fn_1_30054_name(u8 id)
         special = TRUE;
     }
     if (special) {
-        return lbl_1_data_1EA28;
+        return &lbl_1_data_1EA28;
     }
     return lbl_1_data_2A8D8[lbl_1_data_2B0D4[id]];
 }
@@ -4419,8 +4408,8 @@ static inline void *fn_1_30054_name(u8 id)
    across the call; retail builds it again. */
 static inline void fn_1_30054_prepare(void *arg)
 {
-    BurnerWork *work = arg;
-    fn_1_46A8C(work->unk_4);
+    u32 *work = arg;
+    fn_1_46A8C(work[1]);
 }
 
 void fn_1_30054(void)
@@ -4446,13 +4435,13 @@ void fn_1_30054(void)
     lbl_1_bss_25CC4 = fn_1_3F8C("BackGroundDisp", BackGroundDisp, NULL, 0xa);
 
     if (lbl_1_bss_960 != 10 && lbl_1_bss_960 != 12) {
-        fn_1_30054_prepare(&lbl_1_bss_8B5F4);
-        lbl_1_bss_8B5F4.unk_10 = lbl_1_bss_8B5F4.unk_4;
+        fn_1_30054_prepare(lbl_1_bss_8B5F4);
+        lbl_1_bss_8B5F4[4] = lbl_1_bss_8B5F4[1];
         fn_1_3F75C();
         if (lbl_1_bss_25CC8 != 0 && lbl_1_data_5B7C != 2) {
             fn_1_D19B8(lbl_1_bss_523C);
         }
-        fn_1_46B44(fn_1_3F7A0, &lbl_1_bss_8B5F4.unk_14);
+        fn_1_46B44(fn_1_3F7A0, &lbl_1_bss_8B5F4[5]);
     }
 
     fn_1_411A4(2);
@@ -6450,7 +6439,7 @@ void fn_1_35BC4(void)
 
     fn_1_3F75C();
     if (lbl_1_bss_960 != 10 && lbl_1_bss_960 != 12) {
-        fn_1_46A8C(lbl_1_bss_8B5F4.unk_14);
+        fn_1_46A8C(lbl_1_bss_8B5F4[5]);
     }
     lbl_801A63C0 = lbl_1_bss_25E68 ^ 0xCAE87FB5;
     if (lbl_1_bss_25CC8 != 0) {
@@ -7472,11 +7461,11 @@ void fn_1_3867C(void) {
     fn_1_159478(2, 0, 1);
     fn_1_3F75C();
     if (lbl_1_bss_26C6A != 0) {
-        fn_1_46B44(fn_1_3F7A0, &lbl_1_bss_8B5F4.unk_0);
+        fn_1_46B44(fn_1_3F7A0, &lbl_1_bss_8B5F4[0]);
         fn_1_46EA8(1);
         fn_1_7B084(lbl_1_bss_3C30.unk_6, 1);
         fn_1_9A958(lbl_1_bss_3C30.unk_6, 1);
-        fn_1_46B44(fn_1_3F7A0, &lbl_1_bss_8B5F4.unk_4);
+        fn_1_46B44(fn_1_3F7A0, &lbl_1_bss_8B5F4[1]);
         fn_1_46EA8(0);
         lbl_1_bss_26C6A = 0;
     }

@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
+#include "game/card_file.h"
 #include "game/machine_record.h"
 #include "msl/math.h"
 #include "game/game_progress.h"
@@ -49,21 +50,6 @@ typedef struct {
     s16 unk_16;
     u8 pad_18[0x30];
 } Obj_1_bss_7ECB4;
-typedef struct {
-    u32 unk_0;  // 13 loads, 13 stores
-    u32 unk_4;  // 13 loads, 13 stores
-    u32 unk_8;  // 13 loads, 13 stores
-    u32 unk_C;  // 13 loads, 13 stores
-    u32 unk_10;  // 13 loads, 13 stores
-    u32 unk_14;  // 13 loads, 13 stores
-    u32 unk_18;  // 13 loads, 13 stores
-    u32 unk_1C;  // 13 loads, 13 stores
-    u32 unk_20;  // 13 loads, 13 stores
-    void *unk_24;  // 15 loads, 14 stores
-    u32 unk_28;  // 19 loads, 14 stores
-    void *unk_2C;  // 18 loads, 15 stores
-} Obj_1_bss_77380;
-extern Obj_1_bss_77380 lbl_1_bss_77380[256];
 
 typedef float f32;
 typedef unsigned char u8;
@@ -1766,8 +1752,8 @@ s32 fn_1_EB4BC(void) {
 	}
 
 	for (i = 0; i < 127; i++) {
-		if ((*((i) + lbl_1_bss_77380)).unk_24 != 0 && lbl_1_bss_77380[i].unk_2C != 0) {
-			void* src = (*((i) + lbl_1_bss_77380)).unk_2C;
+		if (lbl_1_bss_77380[0][i].size != 0 && lbl_1_bss_77380[0][i].info != 0) {
+			void* src = lbl_1_bss_77380[0][i].info;
 			void* buf;
 
 			fn_80008BA8(&lbl_1_bss_7B1AC[i], src, 0x28);
@@ -1778,8 +1764,8 @@ s32 fn_1_EB4BC(void) {
 
 			buf = fn_1_4630(__OSCurrHeap, 0x3e80, (const char *)((u8 *)"ghost.c"), GHOST_LINE(0x67e));
 			fn_80008BA8(buf, (u8*)src + 0x28, 0x3e80);
-			fn_1_46B4(__OSCurrHeap, (void *)((*((i) + lbl_1_bss_77380)).unk_2C), (const char *)((u8 *)"ghost.c"), GHOST_LINE(0x682));
-			(*((i) + lbl_1_bss_77380)).unk_2C = 0;
+			fn_1_46B4(__OSCurrHeap, (void *)(lbl_1_bss_77380[0][i].info), (const char *)((u8 *)"ghost.c"), GHOST_LINE(0x682));
+			lbl_1_bss_77380[0][i].info = 0;
 
 			lbl_1_bss_7C584[i] = fn_1_4630(__OSCurrHeap, 0x3e80, (const char *)((u8 *)"ghost.c"), GHOST_LINE(0x685));
 			fn_80008BA8(lbl_1_bss_7C584[i], buf, 0x3e80);

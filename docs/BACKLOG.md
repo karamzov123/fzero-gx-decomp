@@ -24,7 +24,7 @@ All 7 remaining data units are hand-owned, typed data-only TUs (zero generated `
 ## Open R5–R7 items
 
 - **R5 (`unk_views`: 1):** `src/rel/main_rel/memcard.c:10237` (`fn_1_B40C0`); removing the cast shrinks `fn_1_B40C0` by 8 bytes due to MWCC CSE.
-- **R5 (`offset_views`: 2,185, `ptr_to_int`: 140, REL game code; measured 2026-12-17, first count 2,719):** `unk_views`/`addr_to_int` only
+- **R5 (`offset_views`: 2,184, `ptr_to_int`: 140, REL game code; measured 2026-12-17, first count 2,719):** `unk_views`/`addr_to_int` only
   caught two spellings. Dereferences of a cast at a constant offset (`*(u32 *)(sound + 0x38)`, `*(f32 *)((u8 *)obj + 8)`)
   are layouts not typed yet, and many hold pointers in `u32`, which a port to another pointer size cannot keep. Largest:
   memcard.c, coli_b.c, effect.c, accessory.c, rob.c, bg_cas_d.c, effect_car.c, sel_static_disp.c. Some sites are
@@ -107,8 +107,11 @@ All 7 remaining data units are hand-owned, typed data-only TUs (zero generated `
   `lbl_1_data_28060`, the three custom part tables and 17 private copies; car.c's `fn_1_82EDC` still copies the
   record as words from the table's fixed address.
   Then the globals whose declarations differed only in spelling (`lbl_1_data_3D544` is a `u32[4]`, the rep_memcard.c
-  tables are in `rep_memcard_tables.h`); `decl_census.py` still lists 22 objects.
-  Next: `lbl_1_bss_84`, `lbl_1_data_2A8D8` and `lbl_1_data_2A7E0`, whose views disagree on the contents.
+  tables are in `rep_memcard_tables.h`); and those whose views disagreed on the contents: the HUD's
+  mission values `lbl_1_bss_84` (`hud_source.h`), the fog channels `lbl_1_bss_6D620` (`fog_channel.h`), the card file
+  table `lbl_1_bss_77380` (`card_file.h`), the fixed camera `lbl_1_bss_7ADE8` (`bg_for_camera.h`) and the course light
+  tables `lbl_1_data_2A8D8`/`2A92C` (`LightPair` in `light.h`). sel.c's `lbl_1_bss_8B5F4` stays volatile: without it
+  `_prolog` and `fn_10_5230` differ. Next: the 16 objects `decl_census.py` still lists, mostly in the mode modules.
 - **R6 (`devices`: 45, `lost_code`: 39 stripped-function stand-ins that are not devices (docs/ASM_POLICY.md 3a, owner 2026-12-17), `pragma_setters`: 17 non-SDK):** all 17 non-SDK pragmas audited on shipped MWCC compilers (6 CRI ADX, 2 CRI Sofdec, 3 DOL AV/THP, 6 `main_rel`); remaining devices are CRI ADX compiler-diff workarounds, and documented scheduling/regalloc sites.
 - **R7 (naming & interfaces):** 4,977 of 7,384 functions still `fn_` named (`fn_named` in `tools/scope_metrics.py`); name a collapsed file with `tools/consolidate/name_bundle.py FILE`, apply with `fzgx rename --map MAP` then `tools/consolidate/rename_regions.py MAP`; pasted `/* begin ... */` header blocks in `src/` are now at 0.
 

@@ -1,3 +1,4 @@
+#include "rel/main_rel/globals.h"
 #include "types.h"
 #include "game/movie_display.h"
 #include "game/name_tables.h"
@@ -175,7 +176,6 @@ extern void fn_1_549F4(void *arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4, f32
 extern void fn_1_A7024(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
 
 extern void fn_80007AB4(void *);
-extern u8 lbl_1_data_2A7E0[];
 extern void fn_1_56000(int, int, int);
 extern void fn_1_A71CC(void);
 extern void fn_1_55FC4(f32);
@@ -94240,7 +94240,7 @@ void tv_logo_disp(void) {
     if (!lbl_17_bss_170.active)
         return;
 
-    base = *(u8 **)(lbl_1_data_2A7E0 + 0x3c);
+    base = (u8 *)lbl_1_data_2A7E0.unk_3C;
 
     fn_1_56000(1, 7, 1);
     fn_1_A71CC();

@@ -1,3 +1,4 @@
+#include "rel/main_rel/globals.h"
 #include "game/machine_parameters.h"
 #include "rel/main_rel/course_background.h"
 #include "game/scene_models.h"
@@ -141,11 +142,6 @@ typedef struct StageInfo {
     StageDst *unk_54;
 } StageInfo;
 
-typedef struct StageData {
-    u8 pad_0[0x3C];
-    StageInfo *info;
-} StageData;
-
 typedef struct WinningScene {
     char *name;
     void (*init)(void);
@@ -189,7 +185,6 @@ extern u8 lbl_1_bss_25E98;
 
 
 extern u32 lbl_1_data_20B14[];
-extern StageData lbl_1_data_2A7E0;
 
 
 extern void fn_1_3CF0(u32, u32);
@@ -1500,7 +1495,7 @@ void fn_15_2620(WinRob *rob) {
 
 /* fzgx:begin set_winner_rank */
 void set_winner_rank(WinRob *rob) {
-    StageInfo *info = lbl_1_data_2A7E0.info;
+    StageInfo *info = (StageInfo *)lbl_1_data_2A7E0.unk_3C;
 
     switch (rob->unk_4C4) {
     case 0:
@@ -1755,7 +1750,7 @@ void fn_15_30E8(void) {
  * GX has the same constants. */
 void set_other_rob_pos(WinRob *rob) {
     s16 n = rob->unk_4C4;
-    StageInfo *info = lbl_1_data_2A7E0.info;
+    StageInfo *info = (StageInfo *)lbl_1_data_2A7E0.unk_3C;
 
     if (n < 8) {
         vec_set_xyz(&rob->unk_A8, -1.5f + 0.5f * n, 0.0f, 0.0f);

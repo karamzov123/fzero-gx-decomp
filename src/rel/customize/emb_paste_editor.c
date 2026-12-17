@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/card_file.h"
 #include "game/machine_record.h"
 #include "game/pad_state.h"
 #include "rel/main_rel/load_api.h"
@@ -1299,15 +1300,6 @@ s16 fn_3_F948(MachineEmblem *entry) {
     return count;
 }
 
-/* lbl_1_bss_77380: two rows of 128 0x30-byte memory card file entries */
-typedef struct {
-    u8 pad_0[0x24];
-    u32 unk_24;
-    u8 pad_28[0x4];
-    void *unk_2C;
-} Entry_1_bss_77380;
-
-extern Entry_1_bss_77380 lbl_1_bss_77380[2][128];
 extern void fn_1_B9BE0(void);
 extern u8 fn_1_B7C00(void);
 extern int fn_1_B7E98(s32);
@@ -1322,7 +1314,7 @@ extern void fn_1_FE004(void);
  * function that names the file was compiled before them; only its copies inlined through copy_row are left. */
 static void emb_paste_copy_entry(s32 row, u8 i) {
     lbl_3_bss_87000[row].unk_8[i] = fn_1_45D0(__OSCurrHeap, 0x2000, "emb_paste_editor.c", VERSION_SELECT(0x61B, 0x661, 0x601));
-    fn_80008BA8(lbl_3_bss_87000[row].unk_8[i], lbl_1_bss_77380[row][i].unk_2C, 0x2000);
+    fn_80008BA8(lbl_3_bss_87000[row].unk_8[i], lbl_1_bss_77380[row][i].info, 0x2000);
     lbl_3_bss_87000[row].unk_4[i] = 1;
 }
 
@@ -1342,7 +1334,7 @@ static inline u8 copy_row(s32 row, u8 *state) {
         } else if (fn_1_B7CD4() != 0 && *state == 1) {
             count = 0;
             for (i = 0; i < 128; i++) {
-                if (lbl_1_bss_77380[row][i].unk_24 == 0 || lbl_1_bss_77380[row][i].unk_2C == NULL) {
+                if (lbl_1_bss_77380[row][i].size == 0 || lbl_1_bss_77380[row][i].info == NULL) {
                     lbl_3_bss_87000[row].unk_8[i] = NULL;
                 } else {
                     emb_paste_copy_entry(row, i);

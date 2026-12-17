@@ -4,13 +4,6 @@
 #include "ppc_intrinsics.h"
 
 
-/* A light definition with the definition it is used with. */
-typedef struct {
-    LightDef *light;
-    LightDef *base;
-    u32 unk_8;
-} LightPair;
-
 /* A loaded hardware light object (GXLightObj, 0x40 bytes). */
 typedef struct {
     u32 data[16];

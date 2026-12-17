@@ -571,12 +571,6 @@ typedef struct {
 } fn_10_5230_Desc;
 
 /* fn_10_5230 */
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-} fn_10_5230_lbl_1_bss_8B5F4;
 
 /* fn_10_578C */
 typedef struct fn_10_578C_AdxSjdHandle fn_10_578C_AdxSjdHandle;
@@ -3555,12 +3549,12 @@ void fn_10_5230(void) {
         s32 kinds[10] = {0, 0x25, 0x26, 0x27, 0x28, 0x29, 0x2A, 0x2B, 0x2C, 0x2D};
 
         fn_1_46A60();
-        fn_1_46B44(fn_10_C654, (&((fn_10_5230_lbl_1_bss_8B5F4 *)&lbl_1_bss_8B5F4)->unk_0));
+        fn_1_46B44(fn_10_C654, &lbl_1_bss_8B5F4[0]);
         fn_1_7B084((void *)kinds[lbl_1_bss_9C.chapter], 1);
         fn_1_9A958(kinds[lbl_1_bss_9C.chapter], 1);
-        fn_1_46B44(fn_10_C654, (&((fn_10_5230_lbl_1_bss_8B5F4 *)&lbl_1_bss_8B5F4)->unk_4));
+        fn_1_46B44(fn_10_C654, &lbl_1_bss_8B5F4[1]);
         /* fzgx-allow: S2 retail reads unk_4 again off a fresh base after the call */
-        ((fn_10_5230_lbl_1_bss_8B5F4 *)&lbl_1_bss_8B5F4)->unk_8 = ((fn_10_5230_lbl_1_bss_8B5F4 *)&(*((fn_10_5230_lbl_1_bss_8B5F4 *)&lbl_1_bss_8B5F4)))->unk_4;
+        lbl_1_bss_8B5F4[2] = lbl_1_bss_8B5F4[1];
         fn_1_46EA8(1);
         fn_1_4100C();
         fn_1_41104(2);
@@ -3569,19 +3563,19 @@ void fn_10_5230(void) {
         fn_1_8001C();
         fn_1_47E54(0x94);
         fn_1_46EA8(0);
-        fn_1_46B44(fn_10_C654, (&((fn_10_5230_lbl_1_bss_8B5F4 *)&lbl_1_bss_8B5F4)->unk_C));
+        fn_1_46B44(fn_10_C654, &lbl_1_bss_8B5F4[3]);
     } else {
-        fn_1_46A8C(((fn_10_5230_lbl_1_bss_8B5F4 *)&lbl_1_bss_8B5F4)->unk_0);
+        fn_1_46A8C(lbl_1_bss_8B5F4[0]);
         gs = &lbl_1_bss_8B3A0;
         fn_1_7B084((void *)gs->unk_90, 1);
         fn_1_9A958(gs->unk_90, 1);
-        fn_1_46B44(fn_10_C654, (&((fn_10_5230_lbl_1_bss_8B5F4 *)&lbl_1_bss_8B5F4)->unk_4));
+        fn_1_46B44(fn_10_C654, &lbl_1_bss_8B5F4[1]);
         /* fzgx-allow: S2 retail reads unk_4 again off a fresh base after the call */
-        ((fn_10_5230_lbl_1_bss_8B5F4 *)&lbl_1_bss_8B5F4)->unk_8 = ((fn_10_5230_lbl_1_bss_8B5F4 *)&(*((fn_10_5230_lbl_1_bss_8B5F4 *)&lbl_1_bss_8B5F4)))->unk_4;
+        lbl_1_bss_8B5F4[2] = lbl_1_bss_8B5F4[1];
         fn_1_4100C();
         fn_1_41104(2);
         fn_1_47E54(0xBB);
-        fn_1_46B44(fn_10_C654, (&((fn_10_5230_lbl_1_bss_8B5F4 *)&lbl_1_bss_8B5F4)->unk_C));
+        fn_1_46B44(fn_10_C654, &lbl_1_bss_8B5F4[3]);
     }
     fn_1_46BFC();
     lbl_10_bss_C = (1);

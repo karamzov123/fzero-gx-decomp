@@ -1,5 +1,6 @@
 #include "game/machine_parameters.h"
 #include "types.h"
+#include "game/hud_source.h"
 #include "game/pad_state.h"
 #include "game/race_select.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -145,7 +146,6 @@ extern void fn_1_8DAB4(void);
 extern void camera_set_entry_field_0xa8(u8,s16);
 extern s32 fn_1_3F1AC(void);
 extern u32 sound_bgm_play(void *,u32);
-extern void *lbl_1_bss_84[];
 extern u32 lbl_1_bss_6F23C;
 #include "game/story_progress.h"
 // lbl_1_bss_6EAD0: .bss size 0x708, 6 refs from game.c (its first word is used here)
@@ -1092,14 +1092,14 @@ for(i=first;i<=end;i++) {
         op=arg1->unk_4; index=arg1->unk_8;
         switch(op) {
         case 0:
-            if(index<8) lbl_1_bss_84[0]=&arg0->timers[index];
+            if(index<8) lbl_1_bss_84.unk_0=(s32 *)&arg0->timers[index];
             else OSReport("Action Error\n");
             break;
-        case 1: lbl_1_bss_84[1]=&((ActionCar *)fn_1_86254(index))->field17c;break;
-        case 2: lbl_1_bss_84[2]=((ActionCar *)fn_1_86254(index))->field49c;break;
-        case 3: lbl_1_bss_84[3]=lbl_7_bss_1964;break;
-        case 4: lbl_1_bss_84[4]=(void *)index;break;
-        case 5: lbl_1_bss_84[5]=(void *)index;break;
+        case 1: lbl_1_bss_84.unk_4=&((ActionCar *)fn_1_86254(index))->field17c;break;
+        case 2: lbl_1_bss_84.unk_8=((ActionCar *)fn_1_86254(index))->field49c;break;
+        case 3: lbl_1_bss_84.unk_C=(u8 *)lbl_7_bss_1964;break;
+        case 4: lbl_1_bss_84.unk_10=index;break;
+        case 5: lbl_1_bss_84.unk_14=(f32 *)index;break;
         default: OSReport("Action Error\n");break;
         }
         break;

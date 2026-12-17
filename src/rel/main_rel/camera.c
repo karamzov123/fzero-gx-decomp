@@ -1,3 +1,4 @@
+#include "game/bg_for_camera.h"
 #include "ppc_intrinsics.h"
 #include "game/pad_state.h"
 #include "game/game_main.h"
@@ -84,7 +85,6 @@ extern s8 lbl_1_bss_6F2C4;
 extern u32 lbl_1_bss_6F2C8[4];
 extern u8 lbl_1_bss_6F520[4];
 extern u8 lbl_1_bss_6F59C[];
-extern u32 lbl_1_bss_7ADE8[40];
 extern void fn_1_DCE60(void *);
 extern u32 fn_1_435C(u32 value);
 extern s32 fn_1_3F8C(char *name, void *func, void *arg, u32 priority);
@@ -92,7 +92,6 @@ extern void FixCameraExec(void);
 extern void fn_1_550A8(void);
 extern void fn_1_550E0(void);
 extern void fn_1_54E00(void *value);
-extern u32 lbl_1_bss_7ADE8[];
 extern void fn_800793D4(Obj_1_bss_F68_Target *, u32, u32);
 extern void fn_1_DF74(void);
 extern void fn_1_DA6C(LiveCamera *);
@@ -123,7 +122,7 @@ const char *lbl_1_data_32F0[8] = {
     "OVERTAKE", "JUMP", "ENEMYHIT", "WALLHIT",
     "SIDEBYSIDE", "START", "GOAL", "LAP"
 };
-void *lbl_1_data_3310 = lbl_1_bss_7ADE8;
+void *lbl_1_data_3310 = &lbl_1_bss_7ADE8;
 u8 lbl_1_data_3314 = 3;
 
 /* Native .bss (0xF68..0x1008) */
@@ -2265,7 +2264,6 @@ typedef struct {
     u32 unk_50;
 } fn_1_857C_Fn847C_CameraState;
 
-extern u32 lbl_1_bss_7ADE8[40];
 
 
 
@@ -2279,7 +2277,7 @@ void fn_1_857C(s8 arg0) {
     s16 result;
 
     (*(fn_1_857C_Fn847C_CameraState * *)&lbl_1_bss_F68)->unk_48 = 0xb;
-    lbl_1_data_3310 = lbl_1_bss_7ADE8;
+    lbl_1_data_3310 = &lbl_1_bss_7ADE8;
     fn_1_A6FE8();
     fn_1_DCE60(lbl_1_data_3310);
     fn_1_435C((*(fn_1_857C_Fn847C_CameraState * *)&lbl_1_bss_F68)->unk_50);

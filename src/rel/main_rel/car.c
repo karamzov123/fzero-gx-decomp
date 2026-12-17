@@ -1,3 +1,4 @@
+#include "game/light.h"
 #include "game/machine_parameters.h"
 #include "rel/main_rel/course_background.h"
 #include "game/race_result.h"
@@ -584,12 +585,6 @@ typedef struct {
     u8 _pad[0x6];
     s16 field_6;
 } Fn18472CObject;
-
-/* fn_1_84860 */
-typedef struct {
-    u8 pad_0[0x18];
-    GXColor color;
-} BurnerColorDef;
 
 /* fn_1_84860 */
 typedef struct {
@@ -2347,7 +2342,6 @@ extern u32 fn_800793D4(void *, u32, u32);
 extern u8 lbl_1_bss_8CA28;
 #include "game/story_progress.h"
 #include "game/pad_state.h"
-extern BurnerColorDef **lbl_1_data_2A8D8[];
 extern f32 lbl_8006D188(s16);
 extern s16 lbl_8006D46C(void);
 extern f32 lbl_8006D534(Vec3 *a, Vec3 *b);
@@ -6039,7 +6033,7 @@ void fn_1_84860(Car *car) {
     lbl_1_bss_6D9C0[body->index] = enable;
     if (lbl_1_bss_6D9C0[body->index] != 0) {
         mode = fn_1_7B054();
-        color = (*lbl_1_data_2A8D8[lbl_1_data_2B0D4[mode]])->color;
+        color = *(GXColor *)lbl_1_data_2A8D8[lbl_1_data_2B0D4[mode]]->light->color;
         if (mode == 40) {
             if (lbl_1_bss_6D87C[body->index] < 15) {
                 lbl_1_bss_6D87C[body->index]++;
@@ -6062,7 +6056,7 @@ void fn_1_84860(Car *car) {
             lbl_1_bss_6D87C[body->index]--;
             t = lbl_1_bss_6D87C[body->index];
             t = clamp_01(t / 15.0f);
-            color = (*lbl_1_data_2A8D8[lbl_1_data_2B0D4[mode]])->color;
+            color = *(GXColor *)lbl_1_data_2A8D8[lbl_1_data_2B0D4[mode]]->light->color;
             color.r *= 1.0f - t;
             color.g *= 1.0f - t;
             color.b *= 1.0f - t;
@@ -6123,7 +6117,7 @@ void fn_1_84860(Car *car) {
     }
 
     if (lbl_1_bss_6D9C0[body->index] != 0) {
-        color = (*lbl_1_data_2A8D8[lbl_1_data_2B0D4[mode]])->color;
+        color = *(GXColor *)lbl_1_data_2A8D8[lbl_1_data_2B0D4[mode]]->light->color;
         fn_1_55FD0(color.r / 255.0f, color.g / 255.0f, color.b / 255.0f);
     }
 }
