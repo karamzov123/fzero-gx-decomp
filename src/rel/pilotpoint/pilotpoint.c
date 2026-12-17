@@ -113,9 +113,9 @@ extern void fn_1_159440(int, int);
 extern void fn_1_1596DC(int);
 extern void fn_8006CE1C(f32);
 extern void fn_1_A8F78(void);
-extern u32 fn_1_A0680(void);
-extern void fn_1_A0AA4(void);
-extern u32 fn_1_A1588(struct Sig_ADXT_Stop_ADXTHandle *, u32);
+extern u32 sound_scene_begin(void);
+extern void sound_scene_end(void);
+extern u32 sound_bgm_play(struct Sig_ADXT_Stop_ADXTHandle *, u32);
 extern void fn_1_3EF14(void *);
 extern u32 fn_1_12F1E8(u32);
 extern void fn_1_133DBC(void *);
@@ -656,9 +656,9 @@ void _prolog(void) {
     fn_8006CE1C(0.0f);
 
     fn_1_A8F78();
-    fn_1_A0680();
+    sound_scene_begin();
 
-    fn_1_A1588(*lbl_1_bss_6EAD0, 0x1F);
+    sound_bgm_play(*lbl_1_bss_6EAD0, 0x1F);
     fn_14_DC2C();
     fn_1_3EF14(buffer);
 }
@@ -675,7 +675,7 @@ void _epilog(void) {
     fn_1_47A60(13);
     fn_1_484CC(2);
     fn_1_412A0(1);
-    fn_1_A0AA4();
+    sound_scene_end();
     fn_1_46B4(__OSCurrHeap, (void *)lbl_14_bss_14, "pilotpoint.c", 860);
     lbl_14_bss_14 = 0;
 }
@@ -729,7 +729,7 @@ void fn_14_2FC(void) {
     lbl_1_bss_8B3A0.unk_94 = v0 | 0x40000000;
     fn_1_12F1E8(539);
     lbl_1_bss_8B3A0.unk_94 = v0;
-    fn_1_A2D84(0xA9110000);
+    sound_se_play(0xA9110000);
 }
 /* fzgx:end fn_14_2FC */
 
@@ -1269,7 +1269,7 @@ void fn_14_1090(void) {
             }
             if (t > 0.0f && sprite->x != -1 && sprite->y != -1) {
                 if (t < 1.0f) {
-                    fn_1_A2D84(0xA9010900);
+                    sound_se_play(0xA9010900);
                 }
                 if (row->index == 13 && scores[13].cur <= 0) {
                     {
@@ -1314,7 +1314,7 @@ void fn_14_1090(void) {
                             score->cur += score->prev;
                             scores[11].cur += score->prev;
                             if (score->step != 0 || score->prev != 0) {
-                                fn_1_A2D84(0xA9010B00);
+                                sound_se_play(0xA9010B00);
                             }
                             score->prev = 0;
                             score->step = 0;
@@ -1322,14 +1322,14 @@ void fn_14_1090(void) {
                             score->cur += score->step;
                             scores[11].cur += score->step;
                             score->prev -= score->step;
-                            fn_1_A2D84(0xA9010A00);
+                            sound_se_play(0xA9010A00);
                         }
                     } else {
                         if (score->prev >= score->step) {
                             score->cur += score->prev;
                             scores[11].cur += score->prev;
                             if (score->step != 0 || score->prev != 0) {
-                                fn_1_A2D84(0xA9010B00);
+                                sound_se_play(0xA9010B00);
                             }
                             score->prev = 0;
                             score->step = 0;
@@ -1337,7 +1337,7 @@ void fn_14_1090(void) {
                             score->cur += score->step;
                             scores[11].cur += score->step;
                             score->prev -= score->step;
-                            fn_1_A2D84(0xA9010A00);
+                            sound_se_play(0xA9010A00);
                         }
                     }
                 }
@@ -1363,7 +1363,7 @@ void fn_14_1090(void) {
                 bank[12].cur += scores[11].cur;
                 lbl_14_bss_48 += scores[11].cur;
                 if (scores[11].step != 0 || scores[11].cur != 0) {
-                    fn_1_A2D84(0xA9010800);
+                    sound_se_play(0xA9010800);
                 }
                 scores[11].step = 0;
                 scores[11].cur = 0;
@@ -1371,14 +1371,14 @@ void fn_14_1090(void) {
                 bank[12].cur += scores[11].step;
                 scores[11].cur -= scores[11].step;
                 lbl_14_bss_48 += scores[11].step;
-                fn_1_A2D84(0xA9010700);
+                sound_se_play(0xA9010700);
             }
         } else {
             if (scores[11].cur >= scores[11].step) {
                 bank[12].cur += scores[11].cur;
                 lbl_14_bss_48 += scores[11].cur;
                 if (scores[11].step != 0 || scores[11].cur != 0) {
-                    fn_1_A2D84(0xA9010800);
+                    sound_se_play(0xA9010800);
                 }
                 scores[11].step = 0;
                 scores[11].cur = 0;
@@ -1386,7 +1386,7 @@ void fn_14_1090(void) {
                 bank[12].cur += scores[11].step;
                 scores[11].cur -= scores[11].step;
                 lbl_14_bss_48 += scores[11].step;
-                fn_1_A2D84(0xA9010700);
+                sound_se_play(0xA9010700);
             }
         }
     }
@@ -1397,7 +1397,7 @@ void fn_14_1090(void) {
 
     if (lbl_14_bss_8 >= 90.0 + lbl_14_bss_40 && lbl_14_bss_F0 > 0) {
         if (lbl_14_bss_F0 == 240) {
-            fn_1_A2D84(0xA9150300);
+            sound_se_play(0xA9150300);
         }
         lbl_14_bss_F0--;
         lbl_14_bss_8--;
@@ -2011,7 +2011,7 @@ u32 fn_14_34FC(void) {
     old = sel->unk_4;
     if (lbl_14_bss_92C0 == 1) {
         if (((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) || lbl_14_bss_92BC > 300) {
-            fn_1_A2D84(0xA9010100);
+            sound_se_play(0xA9010100);
             lbl_14_bss_92C0 = 0;
             lbl_14_bss_92BC = 0;
         }
@@ -2045,12 +2045,12 @@ u32 fn_14_34FC(void) {
         sel->unk_4 = 0;
     }
     lbl_14_bss_110.unk_0 = (lbl_14_bss_110.unk_8[sel->unk_4].unk_4 & 4) ? (lbl_14_bss_110.unk_0 | 0x80000000) : (lbl_14_bss_110.unk_0 & 0x7FFFFFFF);
-    if (sel->unk_4 != old) fn_1_A2D84(0xA9010000);
+    if (sel->unk_4 != old) sound_se_play(0xA9010000);
     if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
         parent = sel->unk_4;
         if (lbl_14_bss_110.unk_8[parent].unk_4 & 4) {
             result = 1;
-            fn_1_A2D84(0xA9010200);
+            sound_se_play(0xA9010200);
         } else if (available34(lbl_14_bss_110.unk_8[parent].unk_4) == 1) {
             lbl_14_bss_110.unk_8[parent].unk_4 |= 0x40;
             while (lbl_14_bss_110.unk_8[parent].unk_4 & 2) parent--;
@@ -2059,7 +2059,7 @@ u32 fn_14_34FC(void) {
             lbl_14_bss_110.unk_0 &= ~0x60000000;
             if (lbl_14_bss_110.unk_8[sel->unk_4].unk_4 & 8) {
                 lbl_14_bss_110.unk_0 |= 0x40000000;
-                fn_1_A2D84(0xA9110400);
+                sound_se_play(0xA9110400);
             }
             if (lbl_14_bss_110.unk_8[sel->unk_4].unk_4 & 16) {
                 lbl_14_bss_110.unk_0 |= 0x20000000;
@@ -3375,10 +3375,10 @@ void fn_14_7E04(void) {
     fn_1_435C(lbl_14_bss_20);
     lbl_14_data_2F48 = fn_1_3F8C("pilotpoint_garage_disp", (void (*)(void *))fn_14_7584, 0, 8);
     lbl_14_bss_92F8 = -1;
-    fn_1_A1588(*lbl_1_bss_6EAD0, 15);
+    sound_bgm_play(*lbl_1_bss_6EAD0, 15);
     lbl_14_bss_92C0 = 1;
     lbl_14_bss_92BC = 0;
-    fn_1_A2D84(0xA9072A00);
+    sound_se_play(0xA9072A00);
 }
 /* fzgx:end fn_14_7E04 */
 
@@ -3622,7 +3622,7 @@ void fn_14_8600(void) {
     lbl_14_bss_92FC[(s16)n + 1].id = 0xFF;
     lbl_14_bss_92FC[(s16)n + 1].image = 0xFFFF;
 
-    fn_1_A1588(*lbl_1_bss_6EAD0, 29);
+    sound_bgm_play(*lbl_1_bss_6EAD0, 29);
 
     if (lbl_801A66B4 == 5) {
         fn_1_411A4(4);
@@ -3854,7 +3854,7 @@ void fn_14_8A54(void) {
             draw_box(10);
         }
         if (pp_frame == 10 && KIND != -1) {
-            fn_1_A2D84(0xA9150200);
+            sound_se_play(0xA9150200);
         }
         if (KIND != -1) {
             fn_1_496FC(383.0f, 321.0f);
@@ -3875,7 +3875,7 @@ void fn_14_8A54(void) {
                 if (pp_frame >= 105 && pp_frame < 125) {
                     fn_1_F8D38(fn_1_F8D10() + 1);
                     fn_1_4AE0C("\x81\x40%9u\n", fn_1_F8D10());
-                    fn_1_A2D84(0xA9010700);
+                    sound_se_play(0xA9010700);
                 } else if (pp_frame >= 125) {
                     fn_1_4AE0C("\x81\x40%9u\n", fn_1_F8D10());
                 } else {
@@ -3994,7 +3994,7 @@ void fn_14_8A54(void) {
                 pkt.color_add.r = c;
             }
             if (pp_frame == 51) {
-                fn_1_A2D84(0xA9000800);
+                sound_se_play(0xA9000800);
             }
             fn_1_4F734(&pkt);
         }
@@ -4434,7 +4434,7 @@ void fn_14_B398(void) {
     lbl_14_bss_0 = 480;
     fn_1_128E8C(fn_1_128DD8(lbl_1_bss_8B3A0.unk_90), &lbl_14_bss_9464);
     fn_1_159AE0();
-    fn_1_A2D84(0xA9122800);
+    sound_se_play(0xA9122800);
 }
 /* fzgx:end fn_14_B398 */
 
@@ -4653,12 +4653,12 @@ void fn_14_BCF8(void) {
     fn_1_13DC54();
     fn_1_13B328(0, 1);
     if (lbl_14_bss_0 == 336.0) {
-        fn_1_A2D84(0xA9150100);
+        sound_se_play(0xA9150100);
     } else if (lbl_14_bss_0 == 318.0) {
-        fn_1_A2D84(0xA9150100);
+        sound_se_play(0xA9150100);
     } else if (lbl_14_bss_0 == 306.0) {
-        fn_1_A2D84(0xA9150000);
-        fn_1_A2D84(0xA9110600);
+        sound_se_play(0xA9150000);
+        sound_se_play(0xA9110600);
     }
     if (lbl_14_bss_0 > 336.0) {
         t = (f32)(366.0 - lbl_14_bss_0) / 29.0;
@@ -4724,7 +4724,7 @@ void fn_14_BCF8(void) {
         fn_1_4F734(&pkt);
     }
     if (lbl_801A66C0 == 66.0) {
-        fn_1_A1588(*lbl_1_bss_6EAD0, 39);
+        sound_bgm_play(*lbl_1_bss_6EAD0, 39);
     }
     fn_1_49410();
     fn_1_495FC();
@@ -4945,7 +4945,7 @@ void fn_14_CC70(s32 frame) {
         fn_1_50164(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
     } else if (frame > 18.0) {
         if (222.0 == frame) {
-            fn_1_A2D84(0xA9110100);
+            sound_se_play(0xA9110100);
         }
         pkt.x = 320.0f;
         pkt.y = 224.0f;
@@ -5069,7 +5069,7 @@ void fn_14_D2EC(s32 frame) {
         fn_1_50164(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
     } else if (frame > 18.0) {
         if (222.0 == frame) {
-            fn_1_A2D84(0xA9110300);
+            sound_se_play(0xA9110300);
         }
         pkt.x = 320.0f;
         pkt.y = 224.0f;
@@ -5138,7 +5138,7 @@ void fn_14_D600(s32 frame) {
         fn_1_50164(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
     } else if (frame > 18.0) {
         if (222.0 == frame) {
-            fn_1_A2D84(0xA9110200);
+            sound_se_play(0xA9110200);
         }
         pkt.x = 320.0f;
         pkt.y = 224.0f;
@@ -5207,7 +5207,7 @@ void fn_14_D914(s32 frame) {
         fn_1_50164(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
     } else if (frame > 18.0) {
         if (222.0 == frame) {
-            fn_1_A2D84(0xA9110200);
+            sound_se_play(0xA9110200);
         }
         pkt.x = 320.0f;
         pkt.y = 224.0f;

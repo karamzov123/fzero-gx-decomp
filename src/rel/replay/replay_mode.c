@@ -154,8 +154,8 @@ extern void fn_1_154708(u32);
 extern void fn_1_154CC4(u32);
 extern void fn_1_411A4(u32);
 extern void fn_1_479F0(s16);
-extern void fn_1_A0680(void);
-extern void fn_1_A1588(u32, u32);
+extern void sound_scene_begin(void);
+extern void sound_bgm_play(u32, u32);
 extern void fn_1_48418(u32);
 extern void fn_1_159440(u32, u32);
 extern void fn_1_133DBC(void *);
@@ -170,7 +170,7 @@ extern u8 fn_1_154E24(void);
 extern void fn_1_3CC4(void);
 extern void fn_1_1596DC(u32);
 extern u32 fn_1_484CC(u32);
-extern void fn_1_A0AA4(u32);
+extern void sound_scene_end(u32);
 extern void fn_1_47A60(s16);
 extern void fn_1_412A0(u32);
 extern u32 fn_1_154D84(u32);
@@ -482,8 +482,8 @@ void fn_13_BCC(void) {
     fn_1_154CC4(0);
     fn_1_411A4(1);
     fn_1_479F0(lbl_1_bss_960);
-    fn_1_A0680();
-    fn_1_A1588(*lbl_1_bss_6EAD0, 0x2E);
+    sound_scene_begin();
+    sound_bgm_play(*lbl_1_bss_6EAD0, 0x2E);
     lbl_13_bss_48 = 0xF;
     fn_1_48418(2);
     fn_1_159440(2, 0);
@@ -539,7 +539,7 @@ void fn_13_CDC(void) {
 /* fzgx:begin fn_13_E8C */
 void fn_13_E8C(void) {
     fn_1_1596DC(2);
-    fn_1_A0AA4(fn_1_484CC(2));
+    sound_scene_end(fn_1_484CC(2));
     fn_1_47A60(lbl_1_bss_960);
     fn_1_412A0(1);
     lbl_13_bss_4C = fn_1_154D84(lbl_801A63D0);

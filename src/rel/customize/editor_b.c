@@ -83,7 +83,7 @@ void fn_3_17100(void) {
                 EDITOR.cur.g = EDITOR.unk_10[1];
                 EDITOR.cur.b = EDITOR.unk_10[2];
                 EDITOR.prev = PALETTE[EDITOR.unk_C];
-                fn_1_A2D84(0xA9150600);
+                sound_se_play(0xA9150600);
                 EDITOR.unk_E = EDITOR.unk_C;
                 EDITOR.unk_C = 2;
                 EDITOR.unk_8 = 0x80000000;
@@ -91,7 +91,7 @@ void fn_3_17100(void) {
             } else {
                 EDITOR.unk_8 = 0x40000000;
                 EDITOR.prev = PALETTE[EDITOR.unk_C];
-                fn_1_A2D84(0xA9150600);
+                sound_se_play(0xA9150600);
                 EDITOR.unk_C -= 4;
                 EDITOR.unk_1C = 0.0f;
                 fn_3_177AC(PALETTE[EDITOR.unk_C]);
@@ -101,7 +101,7 @@ void fn_3_17100(void) {
             if (EDITOR.unk_C + 4 < 16) {
                 EDITOR.unk_8 = 0x40000000;
                 EDITOR.prev = PALETTE[EDITOR.unk_C];
-                fn_1_A2D84(0xA9150600);
+                sound_se_play(0xA9150600);
                 EDITOR.unk_C += 4;
                 EDITOR.unk_1C = 0.0f;
             }
@@ -111,7 +111,7 @@ void fn_3_17100(void) {
             if (EDITOR.unk_C % 4 != 0) {
                 EDITOR.unk_8 = 0x40000000;
                 EDITOR.prev = PALETTE[EDITOR.unk_C];
-                fn_1_A2D84(0xA9150600);
+                sound_se_play(0xA9150600);
                 EDITOR.unk_1C = 0.0f;
                 EDITOR.unk_C--;
             }
@@ -121,7 +121,7 @@ void fn_3_17100(void) {
             if (EDITOR.unk_C % 4 != 3) {
                 EDITOR.unk_8 = 0x40000000;
                 EDITOR.prev = PALETTE[EDITOR.unk_C];
-                fn_1_A2D84(0xA9150600);
+                sound_se_play(0xA9150600);
                 EDITOR.unk_1C = 0.0f;
                 EDITOR.unk_C++;
             }
@@ -132,7 +132,7 @@ void fn_3_17100(void) {
             EDITOR.unk_20 = 0;
             if (EDITOR.unk_C - 1 >= 0) {
                 EDITOR.unk_8 = 0x80000000;
-                fn_1_A2D84(0xA9150600);
+                sound_se_play(0xA9150600);
                 EDITOR.unk_C--;
             }
             fn_3_177AC((GXColor){EDITOR.unk_10[0], EDITOR.unk_10[1], EDITOR.unk_10[2], 255});
@@ -140,7 +140,7 @@ void fn_3_17100(void) {
         if (((PAD.repeat.analog >> 6) & 1)) {
             EDITOR.unk_20 = 0;
             EDITOR.unk_C++;
-            fn_1_A2D84(0xA9150600);
+            sound_se_play(0xA9150600);
             if (EDITOR.unk_C >= 3) {
                 EDITOR.unk_C = EDITOR.unk_E;
                 EDITOR.unk_8 = 0x40000000;
@@ -176,7 +176,7 @@ void fn_3_17100(void) {
                 EDITOR.unk_20 = 0;
             }
             if (EDITOR.unk_10[EDITOR.unk_C] != 0 && EDITOR.unk_10[EDITOR.unk_C] != 255 && old != EDITOR.unk_10[EDITOR.unk_C]) {
-                fn_1_A2D84(0xA9150700);
+                sound_se_play(0xA9150700);
             }
         }
     }

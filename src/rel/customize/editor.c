@@ -270,7 +270,7 @@ void fn_3_156D0(void) {
         break;
     }
     if ((PAD_BIT(PAD.pressed.buttons, 9))) {
-        fn_1_A2D84(0xA9150500);
+        sound_se_play(0xA9150500);
         switch (editor->tool) {
         case 3:
         case 4:

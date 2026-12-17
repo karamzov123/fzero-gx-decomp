@@ -144,7 +144,7 @@ extern void fn_1_8D988(void);
 extern void fn_1_8DAB4(void);
 extern void camera_set_entry_field_0xa8(u8,s16);
 extern s32 fn_1_3F1AC(void);
-extern u32 fn_1_A1588(void *,u32);
+extern u32 sound_bgm_play(void *,u32);
 extern void *lbl_1_bss_84[];
 extern u32 lbl_1_bss_6F23C;
 extern s8 lbl_1_bss_9C[];
@@ -1148,13 +1148,13 @@ for(i=first;i<=end;i++) {
 #if VERSION != VERSION_JPN
             if(!lbl_7_bss_198C && !fn_1_3F1AC())
 #endif
-                fn_1_A2D84(value);
+                sound_se_play(value);
             break;
         case 1:
 #if VERSION != VERSION_JPN
             if(!lbl_7_bss_198C && !fn_1_3F1AC())
 #endif
-                fn_1_A1588((void *)handle,(u8)value);
+                sound_bgm_play((void *)handle,(u8)value);
             break;
         case 2: lbl_1_bss_6EAB4.unk_0|=value;break;
         }

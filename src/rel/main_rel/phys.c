@@ -1577,7 +1577,7 @@ s32 fn_1_DFBBC(CarBody *car, PhysObj *obj) {
     }
     switch (obj->unk_A) {
     case 0:
-        fn_1_A2D84(0xA9093200);
+        sound_se_play(0xA9093200);
         break;
     case 3:
         if (car->unk_0 & 0x200) {

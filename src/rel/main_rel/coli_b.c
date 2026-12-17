@@ -3206,11 +3206,11 @@ s32 fn_1_239C4(struct fn_1_239C4_Arg0 *arg0, struct fn_1_239C4_Arg0 *arg1) {
         if (v99 && !B(arg1,0x4c5) && fn_1_24F10((void *)((Sig_fn_1_24F10_Fn_1_24F10 *)arg1),v1)) v95 = 1;
         if (v94) {
             fn_1_2A318((void *)((Sig_fn_1_2A318_Fn_1_2A318 *)arg1));
-            if (S(arg1,0x475) != -1 && !(U(arg1,0)&0x4000200)) fn_1_A2D84(0xa9092100);
+            if (S(arg1,0x475) != -1 && !(U(arg1,0)&0x4000200)) sound_se_play(0xa9092100);
         }
         if (v95) {
             fn_1_2A318((void *)((Sig_fn_1_2A318_Fn_1_2A318 *)arg0));
-            if (S(arg0,0x475) != -1 && !(U(arg0,0)&0x4000200)) fn_1_A2D84(0xa9092100);
+            if (S(arg0,0x475) != -1 && !(U(arg0,0)&0x4000200)) sound_se_play(0xa9092100);
         }
         fn_1_F7338(S(arg1,0x474),(void *)4,(void *)12);
         v1 = damage0+v1;
@@ -3256,7 +3256,7 @@ int fn_1_248C0(Fn_1_248C0 *self, int arg) {
             } else
 #endif
             if (self->unk_475 != -1 && !(self->unk_00 & 0x04000200)) {
-                fn_1_A2D84(0xA9072100);
+                sound_se_play(0xA9072100);
             }
             self->unk_4b3 = 1;
         }
@@ -3264,7 +3264,7 @@ int fn_1_248C0(Fn_1_248C0 *self, int arg) {
         test = self->unk_00 & 0x80;
         if (test && self->unk_4b3 == 0 && !(self->unk_00 & 0x10000)) {
             if (self->unk_475 != -1 && !(self->unk_00 & 0x04000200)) {
-                fn_1_A2D84(0xA9072200);
+                sound_se_play(0xA9072200);
             }
             self->unk_4b3 = 1;
         }
@@ -3416,9 +3416,9 @@ void fn_1_24A4C(fn_1_24A4C_Car *car) {
                 }
                 car->flags58c = car->flags58c | 0x80;
                 if (lbl_801A66C8[0] + car->id == 0) {
-                    fn_1_A2D84(0xA9092E00);
+                    sound_se_play(0xA9092E00);
                     if (car->s475 != -1 && !(car->flags & 0x04000200)) {
-                        fn_1_A2D84(0xA9091200);
+                        sound_se_play(0xA9091200);
                     }
                 }
             } else if (speed < 100.0f) {
@@ -6364,9 +6364,9 @@ void fn_1_2BA48(St *p) {
 				}
 			}
 			if (*lbl_801A66C8 + p->unk_4 == 0) {
-				fn_1_A2D84(0xa9092e00);
+				sound_se_play(0xa9092e00);
 				if ((s8)p->unk_475 != -1 && !(p->unk_0 & 0x4000200)) {
-					fn_1_A2D84(0xa9091200);
+					sound_se_play(0xa9091200);
 				}
 			}
 		}
@@ -6525,33 +6525,33 @@ s32 fn_1_2BF8C(Fn_1_2BF8C_Machine *m) {
         m->timer--;
         if (m->timer == 179 && m->unk_475 != -1) {
             if ((m->flags & 0x4000200) == 0) {
-                fn_1_A2D84(0xA9092200);
+                sound_se_play(0xA9092200);
             }
         }
         if (m->timer == 170 && m->unk_475 != -1) {
             if ((m->flags & 0x4000200) == 0) {
-                fn_1_A2D84(0xA9092300);
+                sound_se_play(0xA9092300);
             }
         }
         if (m->timer == 20 && m->unk_475 != -1) {
             if ((m->flags & 0x4000200) == 0) {
-                fn_1_A2D84(0xA9092500);
+                sound_se_play(0xA9092500);
             }
         }
         if (m->timer == 0) {
             if (m->unk_475 != -1) {
                 if ((m->flags & 0x4000200) == 0) {
-                    fn_1_A2D84(0xA9092600);
+                    sound_se_play(0xA9092600);
                 }
             }
             if (m->unk_475 != -1) {
                 if ((m->flags & 0x4000200) == 0) {
-                    fn_1_A2D84(0xA9092400);
+                    sound_se_play(0xA9092400);
                 }
             }
             if (m->unk_475 != -1) {
                 if ((m->flags & 0x4000200) == 0) {
-                    fn_1_A2D84(0xA9061C00);
+                    sound_se_play(0xA9061C00);
                 }
             }
         }
@@ -6567,7 +6567,7 @@ s32 fn_1_2BF8C(Fn_1_2BF8C_Machine *m) {
             lbl_8006DB30();
             if (m->unk_475 != -1) {
                 if ((m->flags & 0x4000200) == 0) {
-                    fn_1_A2D84(0xA9092400);
+                    sound_se_play(0xA9092400);
                 }
             }
         }
@@ -6583,7 +6583,7 @@ s32 fn_1_2BF8C(Fn_1_2BF8C_Machine *m) {
                 if (timer < 150.0) {
                     if (timer == 149.0 && m->unk_475 != -1) {
                         if ((m->flags & 0x4000200) == 0) {
-                            fn_1_A2D84(0xA9091200);
+                            sound_se_play(0xA9091200);
                         }
                     }
                     timer = m->timer;

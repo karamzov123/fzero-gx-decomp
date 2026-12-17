@@ -539,7 +539,7 @@ void fn_1_68284(u32 arg0) {
 #if VERSION == VERSION_JPN
         fn_1_A5594(0xa9092e00, (Fn183D28Vec3 *)(arg0 + 0x3c));
 #else
-        if (!(lbl_801A66C8 & 0xf)) fn_1_A2D84(0xa9092e00);
+        if (!(lbl_801A66C8 & 0xf)) sound_se_play(0xa9092e00);
 #endif
         fn_1_71CA0((void *)arg0,&loc_38,U16_AT(data,0x214));
         if (U16_AT(data,0x214) < 180) return;
@@ -3368,7 +3368,7 @@ void fn_1_6F90C(struct fn_1_6F90C_EffectCar *self, void *arg1) {
         lbl_8006D5F0(3.0f, &shake, &shake);
         game_camera_set_shake(data->field_475, data->field_4,
                               72.0f * (1.0f + rand15() / 32767.0f), (const f32 *)(const fn_1_6F90C_Vec3f *)(&shake));
-        fn_1_A2D84(0xA9093000);
+        sound_se_play(0xA9093000);
     } else {
         fn_1_A5594(0xA9092F00, (Fn183D28Vec3 *)(&self->pos));
     }

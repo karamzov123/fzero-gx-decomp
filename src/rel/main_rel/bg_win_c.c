@@ -416,14 +416,14 @@ void fn_1_15C6C0(s32 arg0, s32 arg1) {
             work = 1;
             id = 0x941D;
             if (fn_1_3F864()) {
-                if (arg0 == 420) fn_1_A2D84(0xA9064900);
-                if (arg0 == 360) fn_1_A2D84(0xA9064A00);
+                if (arg0 == 420) sound_se_play(0xA9064900);
+                if (arg0 == 360) sound_se_play(0xA9064A00);
             }
         } else if (bad && record2 < lbl_1_bss_3C30.unk_1464) {
             work = 0;
         } else if (current > record2) {
             work = 0;
-            if (fn_1_3F864() && arg0 == 420) fn_1_A2D84(0xA9072A00);
+            if (fn_1_3F864() && arg0 == 420) sound_se_play(0xA9072A00);
         } else {
             work = 0;
         }
@@ -900,7 +900,7 @@ void fn_1_15E7F4(void *arg0, s32 arg1) {
     f32 offset;
     struct fn_1_15E7F4_Copy88 loc_58;
     if (*((u8 *)arg0 + 2) == 255) {
-        if (fn_1_3F864() != 0) fn_1_A2D84(0xA9061700);
+        if (fn_1_3F864() != 0) sound_se_play(0xA9061700);
         *(u8 *)((u8 *)arg0 + 2) = 120;
     }
     loc_58 = *(struct fn_1_15E7F4_Copy88 *)&(*((u32 *)&lbl_1_rodata_26F8));
@@ -1120,7 +1120,7 @@ void fn_1_15EFEC(s32 arg0) {
  if (p_lbl_1_data_3D544[v2] & 4) {
  if (player->unk_A != 0) {
  if (player->unk_A == 255) {
- if (fn_1_3F864()) { fn_1_A2D84(0xA9061A00); fn_1_A2D84(0xA9092800); }
+ if (fn_1_3F864()) { sound_se_play(0xA9061A00); sound_se_play(0xA9092800); }
  player->unk_A = 120;
  }
  bg_win_banner_init(&loc_60, index, BG_WIN_IMAGE(0x9431), 0.01f);
@@ -1146,7 +1146,7 @@ void fn_1_15EFEC(s32 arg0) {
  if (player->unk_2) { fn_1_15E7F4(player,index); }
  else if (player->unk_1) {
  if (player->unk_1==255) {
- if (fn_1_3F864()) fn_1_A2D84(0xA9061600);
+ if (fn_1_3F864()) sound_se_play(0xA9061600);
  player->unk_1=120;
  }
  bg_win_banner_init(&loc_8, index, 0x940B, 0.001f);

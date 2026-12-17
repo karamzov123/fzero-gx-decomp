@@ -41,6 +41,6 @@ s32 fn_4_0(u32 out0, u32 a, u32 b, s32 index, u32 select)
         else if (mid > b) res = a;
         else res = mid;
     }
-    if (out0 != res) fn_1_A2D84(0xA9010000);
+    if (out0 != res) sound_se_play(0xA9010000);
     return res;
 }

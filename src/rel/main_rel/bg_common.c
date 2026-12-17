@@ -1352,7 +1352,7 @@ void Starter(void *arg0, f32 arg1) {
                 rec->pos[2] = rec->mid.z;
                 rec->unk_78 = (-20.0f * elapsed + 15.0f * rest) / span;
                 if (lbl_1_bss_6F239 == 0) {
-                    fn_1_A2D84(0xA9091800);
+                    sound_se_play(0xA9091800);
                     lbl_1_bss_6F239 = 1;
                 }
                 break;
@@ -1366,7 +1366,7 @@ void Starter(void *arg0, f32 arg1) {
                 rec->pos[1] = (rec->mid.y * elapsed + rec->far_.y * rest) / span;
                 rec->pos[2] = (rec->mid.z * elapsed + rec->far_.z * rest) / span;
                 rec->unk_80 = rec->unk_82 * rest + (rest * (rec->unk_84 * rest)) / 2 + (rest * (rest * (rec->unk_86 * rest))) / 6;
-                fn_1_A2D84(0xA9091900);
+                sound_se_play(0xA9091900);
                 break;
             }
             now = *(u16 *)arg0;

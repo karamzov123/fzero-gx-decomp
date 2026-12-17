@@ -1884,7 +1884,7 @@ void fn_1_144F40(s32 mode, u8 *arg1) {
     row->unk_68 = in_any(mode) ? 0 : 10;
     row->unk_78 = lbl_801A66A4 - lbl_1_bss_8E528;
     if (row->unk_78 == 16) {
-        fn_1_A2D84(0xA9010600);
+        sound_se_play(0xA9010600);
     }
 
     for (i = -row->unk_8; i < lbl_1_bss_8E548 + row->unk_C; i++) {

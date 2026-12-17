@@ -143,7 +143,7 @@ extern u8 lbl_1_bss_A48[64];
 extern void fn_1_12E0B8(s16, s16, Fn12E0B8_Car *, Fn12E0B8_Car *, s32, const char **, u32);
 extern void fn_1_12F150(s16, u32, u32);
 extern s32 fn_1_467F4(void);
-extern void fn_1_A5344(u8 value, s16 index);
+extern void sound_counter_tick(u8 value, s16 index);
 extern void fn_1_12B664(s16 idx, MachineMenu *obj, MachinePlayerState *slots);
 extern s32 fn_1_12F228(void);
 extern void fn_1_12ECA8(s16, s16, void *, void *, void *);
@@ -447,11 +447,11 @@ void fn_1_12B664(s16 idx, MachineMenu *obj, MachinePlayerState *slots)
         if (PAD_BIT(lbl_1_bss_9F8[idx].pressed.analog, 4)) {
             t = sel + 1;
             sel = WRAP(t);
-            fn_1_A2D84(0xA9010000);
+            sound_se_play(0xA9010000);
         } else if (PAD_BIT(lbl_1_bss_9F8[idx].pressed.analog, 5)) {
             t = sel - 1;
             sel = WRAP(t);
-            fn_1_A2D84(0xA9010000);
+            sound_se_play(0xA9010000);
         }
     } else {
         for (i = 0; (t = i) <= 3; i++) {
@@ -470,7 +470,7 @@ void fn_1_12B664(s16 idx, MachineMenu *obj, MachinePlayerState *slots)
             sel = WRAP(t);
         }
         if (sel != old) {
-            fn_1_A2D84(0xA9010000);
+            sound_se_play(0xA9010000);
         }
     }
 
@@ -623,7 +623,7 @@ s32 fn_1_12BB18(Fn12E0B8_Car *cars, fn_1_12BB18_Car2 *cars2, MachineMenu *data,
                 PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 9) &&
                 (!(lbl_1_bss_8B3A0.unk_94 & 0x40000000) || (lbl_1_bss_8B3A0.unk_94 & 0x4000))) {
                 if (lbl_1_bss_960 == 1) {
-                    fn_1_A2D84(0xA9010200);
+                    sound_se_play(0xA9010200);
                 }
                 return -1;
             }
@@ -634,7 +634,7 @@ s32 fn_1_12BB18(Fn12E0B8_Car *cars, fn_1_12BB18_Car2 *cars2, MachineMenu *data,
                 (!(lbl_1_bss_8B3A0.unk_94 & 0x40000000) || (lbl_1_bss_8B3A0.unk_94 & 0x4000))) {
                 fn_1_12E0B8(i, id, car, (Fn12E0B8_Car *)car2, 0, lbl_1_data_407BC, 3);
                 fn_1_12C0EC((fn_1_12C0EC_FnData *)st);
-                fn_1_A2D84(0xA9010200);
+                sound_se_play(0xA9010200);
                 fn_1_12F150(i, 8, 0);
             } else if (st->state == 2) {
                 if (force != 0 || fn_1_467F4() == 0) {
@@ -681,7 +681,7 @@ s32 fn_1_12BB18(Fn12E0B8_Car *cars, fn_1_12BB18_Car2 *cars2, MachineMenu *data,
             level = (&lbl_1_bss_8B3A0.unk_9F)[i] + 1;
             (&lbl_1_bss_8B3A0.unk_9F)[i] = (level < 0) ? 0 : ((level > 100) ? 100 : level);
         }
-        fn_1_A5344((&lbl_1_bss_8B3A0.unk_9F)[i], i);
+        sound_counter_tick((&lbl_1_bss_8B3A0.unk_9F)[i], i);
         fn_1_12B664(i, data, st);
         if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 8) || fn_1_12F228() != 0) {
             if (st->state == 0) {
@@ -690,7 +690,7 @@ s32 fn_1_12BB18(Fn12E0B8_Car *cars, fn_1_12BB18_Car2 *cars2, MachineMenu *data,
                 fn_1_12ECA8(i, id, car, car2, st);
                 fn_1_12F150(i, 7, 1);
                 if (fn_1_D6698() || !fn_1_D6690()) {
-                    fn_1_A2D84(0xA9010100);
+                    sound_se_play(0xA9010100);
                 }
             }
         }
@@ -1822,10 +1822,10 @@ void fn_1_12F358(u16 arg0) {
         if (fn_1_12F358_flags(&lbl_1_bss_8B3A0)) {
             if ((lbl_1_bss_8B5F0 = (lbl_1_bss_8B5F0 != 1))) {
                 lab_t0 = 0xA9010100;
-                fn_1_A2D84(lab_t0);
+                sound_se_play(lab_t0);
             } else {
                 lab_t0 = 0xA9010000;
-                fn_1_A2D84(lab_t0);
+                sound_se_play(lab_t0);
             }
         }
     } else {
@@ -1835,10 +1835,10 @@ void fn_1_12F358(u16 arg0) {
         if (fn_1_12F358_flags(&lbl_1_bss_8B3A0)) {
             if ((lbl_1_bss_8B5F1 = (lbl_1_bss_8B5F1 != 1))) {
                 lab_t0 = 0xA9010100;
-                fn_1_A2D84(lab_t0);
+                sound_se_play(lab_t0);
             } else {
                 lab_t0 = 0xA9010000;
-                fn_1_A2D84(lab_t0);
+                sound_se_play(lab_t0);
             }
         }
     } else {

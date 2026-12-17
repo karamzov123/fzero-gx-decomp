@@ -128,7 +128,7 @@ void fn_8_D034(void) {
         return;
     }
     if (lbl_8_bss_54C == 0 && lbl_8_bss_548 == 989.0) {
-        fn_1_A2D84(0xA9121C00);
+        sound_se_play(0xA9121C00);
     }
     if (lbl_8_bss_54C == 0) {
         curve = lbl_8_bss_548 < 795.0 ? (f32)(lbl_8_bss_548 - 795.0) / 15.0

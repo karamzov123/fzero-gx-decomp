@@ -196,8 +196,8 @@ extern void fn_1_479F0(s16);
 extern void fn_1_47A60(u32);
 extern void fn_1_411A4(u32);
 extern void fn_1_412A0(u32);
-extern void fn_1_A0680(void);
-extern void fn_1_A0AA4(void);
+extern void sound_scene_begin(void);
+extern void sound_scene_end(void);
 extern void fn_1_A5AA0(const char *, void *);
 extern void fn_1_A5C98(void *);
 extern s32 fn_1_A5DC4(void);
@@ -208,8 +208,8 @@ extern void fn_1_49514(GXColor *);
 /* PAL only: copies a string, turning each \ooo escape into its character */
 extern void decode_octal_escapes(const char *, char *);
 #endif
-extern u32 fn_1_A1588(void *, u32);
-extern void fn_1_A2A70(u32, s32);
+extern u32 sound_bgm_play(void *, u32);
+extern void sound_stream_fade(u32, s32);
 extern u32 fn_1_13ABA8(u32);
 extern void fn_1_133DBC(void *);
 extern void fn_1_134AD4(void);
@@ -366,7 +366,7 @@ void _prolog(void) {
     sPlayer = 0;
     sPrevMain = (void (*)(void))fn_800068F4(fn_5_3F94);
     sPrevDisp = (void (*)(void))fn_80006904(fn_5_3FF0);
-    fn_1_A0680();
+    sound_scene_begin();
 }
 /* fzgx:end _prolog */
 
@@ -396,7 +396,7 @@ void _epilog(void) {
     fn_1_41A8(fn_1_435C(sHeap1));
     fn_1_41A8(fn_1_435C(sHeap2));
     fn_1_41A8(fn_1_435C(sHeap3));
-    fn_1_A0AA4();
+    sound_scene_end();
     fn_1_47A60(8);
     fn_800068F4(sPrevMain);
     fn_80006904(sPrevDisp);
@@ -1237,7 +1237,7 @@ void movie_mpeg_play_main(void) {
             sBgmId = 49;
             sBgmSync = 1;
             sBgmMode = 4;
-            fn_1_A1588(*lbl_1_bss_6EAD0.unk_0, 49);
+            sound_bgm_play(*lbl_1_bss_6EAD0.unk_0, 49);
             ADXT_Pause(*lbl_1_bss_6EAD0.unk_0, 1);
             sBgmWait = 0;
             break;
@@ -1382,8 +1382,8 @@ void movie_mpeg_play_main(void) {
         if (sBgmMode == 2) {
             if (sFrame.frame >= lbl_1_bss_170(sPlayer) - sBgmWait / 2) {
                 lbl_1_bss_6EAB4 |= 1;
-                fn_1_A2A70(1, sBgmFade);
-                fn_1_A1588(*lbl_1_bss_6EAD0.unk_0, (u8)sBgmId);
+                sound_stream_fade(1, sBgmFade);
+                sound_bgm_play(*lbl_1_bss_6EAD0.unk_0, (u8)sBgmId);
                 sBgmMode = 0;
             }
         } else if (sBgmWait > 0) {
@@ -1392,12 +1392,12 @@ void movie_mpeg_play_main(void) {
             switch (sBgmMode) {
             case 1:
                 lbl_1_bss_6EAB4 |= 1;
-                fn_1_A2A70(1, sBgmFade);
-                fn_1_A1588(*lbl_1_bss_6EAD0.unk_0, (u8)sBgmId);
+                sound_stream_fade(1, sBgmFade);
+                sound_bgm_play(*lbl_1_bss_6EAD0.unk_0, (u8)sBgmId);
                 break;
             case 3:
                 lbl_1_bss_6EAB4 |= 4;
-                fn_1_A2A70(4, sBgmFade);
+                sound_stream_fade(4, sBgmFade);
                 break;
             case 4:
                 ADXT_Pause(*lbl_1_bss_6EAD0.unk_0, 0);

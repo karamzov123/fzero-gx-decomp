@@ -232,7 +232,7 @@ void fn_3_18614(void) {
     }
 
     if (PAD_BIT(PAD.pressed.buttons, 8)) {
-        fn_1_A2D84(0xA9150400);
+        sound_se_play(0xA9150400);
         id = TOOLS[TOOLKIT.cursor].id;
         TOOLKIT.tool = id;
         if (id == 6) {
@@ -250,7 +250,7 @@ void fn_3_18614(void) {
             fn_3_1560C();
         }
     } else if (PAD_BIT(PAD.pressed.buttons, 9)) {
-        fn_1_A2D84(0xA9150500);
+        sound_se_play(0xA9150500);
         fn_3_19CCC();
         TOOLKIT.flags |= 0x40000000;
         editor->flags |= 0x10000000;
@@ -262,24 +262,24 @@ void fn_3_18614(void) {
     if (PAD_BIT(PAD.repeat.buttons, 0) || PAD_BIT(PAD.repeat.analog, 0)) {
         if (TOOLKIT.cursor % 3 != 0) {
             TOOLKIT.cursor--;
-            fn_1_A2D84(0xA9150600);
+            sound_se_play(0xA9150600);
         }
     }
     if (PAD_BIT(PAD.repeat.buttons, 1) || PAD_BIT(PAD.repeat.analog, 1)) {
         if (TOOLKIT.cursor % 3 < 2) {
-            fn_1_A2D84(0xA9150600);
+            sound_se_play(0xA9150600);
             TOOLKIT.cursor++;
         }
     }
     if (PAD_BIT(PAD.repeat.buttons, 3) || PAD_BIT(PAD.repeat.analog, 3)) {
         if (TOOLKIT.cursor - 3 >= 0) {
-            fn_1_A2D84(0xA9150600);
+            sound_se_play(0xA9150600);
             TOOLKIT.cursor -= 3;
         }
     }
     if (PAD_BIT(PAD.repeat.buttons, 2) || PAD_BIT(PAD.repeat.analog, 2)) {
         if (TOOLKIT.cursor + 3 < 18) {
-            fn_1_A2D84(0xA9150600);
+            sound_se_play(0xA9150600);
             TOOLKIT.cursor += 3;
         }
     }
@@ -805,25 +805,25 @@ void fn_3_1A264(EmblemEditor *editor) {
 void fn_3_1A2EC(EmblemEditor *editor) {
     if (PAD_BIT(PAD.repeat.buttons, 0) || PAD_BIT(PAD.repeat.analog, 0)) {
         if (!TOOLKIT.yes) {
-            fn_1_A2D84(0xA9010000);
+            sound_se_play(0xA9010000);
         }
         TOOLKIT.yes = 1;
     }
     if (PAD_BIT(PAD.repeat.buttons, 1) || PAD_BIT(PAD.repeat.analog, 1)) {
         if (TOOLKIT.yes) {
-            fn_1_A2D84(0xA9010000);
+            sound_se_play(0xA9010000);
         }
         TOOLKIT.yes = 0;
     }
     if (PAD_BIT(PAD.pressed.buttons, 8) && TOOLKIT.yes) {
-        fn_1_A2D84(0xA9150400);
+        sound_se_play(0xA9150400);
         TOOLKIT.mode = 0x40000000;
         TOOLKIT.tool = 0;
         fn_3_14008();
         TOOLKIT.yes = 0;
     }
     if (PAD_BIT(PAD.pressed.buttons, 9) || (!TOOLKIT.yes && PAD_BIT(PAD.pressed.buttons, 8))) {
-        fn_1_A2D84(0xA9150500);
+        sound_se_play(0xA9150500);
         TOOLKIT.mode = 0x40000000;
         TOOLKIT.tool = 0;
         TOOLKIT.flags &= ~0x40000000;
@@ -834,20 +834,20 @@ void fn_3_1A2EC(EmblemEditor *editor) {
 void fn_3_1A488(EmblemEditor *editor) {
     if (PAD_BIT(PAD.repeat.buttons, 0) || PAD_BIT(PAD.repeat.analog, 0)) {
         if (!TOOLKIT.yes) {
-            fn_1_A2D84(0xA9010000);
+            sound_se_play(0xA9010000);
         }
         TOOLKIT.yes = 1;
     }
     if (PAD_BIT(PAD.repeat.buttons, 1) || PAD_BIT(PAD.repeat.analog, 1)) {
         if (TOOLKIT.yes) {
-            fn_1_A2D84(0xA9010000);
+            sound_se_play(0xA9010000);
         }
         TOOLKIT.yes = 0;
     }
     if (PAD_BIT(PAD.pressed.buttons, 8) && TOOLKIT.yes) {
         GXColor clear = {0, 0, 0, 0};
 
-        fn_1_A2D84(0xA9150400);
+        sound_se_play(0xA9150400);
         TOOLKIT.mode = 0x40000000;
         TOOLKIT.tool = 0;
         fn_3_152BC(fn_3_1401C(), 0, 0, 64, 64, clear);
@@ -855,7 +855,7 @@ void fn_3_1A488(EmblemEditor *editor) {
         fn_3_1445C();
     }
     if (PAD_BIT(PAD.pressed.buttons, 9) || (!TOOLKIT.yes && PAD_BIT(PAD.pressed.buttons, 8))) {
-        fn_1_A2D84(0xA9150500);
+        sound_se_play(0xA9150500);
         TOOLKIT.mode = 0x40000000;
         TOOLKIT.tool = 0;
     }
@@ -873,23 +873,23 @@ void fn_3_1A648(EmblemEditor *editor) {
     if (PAD_BIT(PAD.repeat.buttons, 0) || PAD_BIT(PAD.repeat.analog, 0)) {
         if (SAMPLE_QUESTION()) {
             if (!TOOLKIT.yes) {
-                fn_1_A2D84(0xA9010000);
+                sound_se_play(0xA9010000);
             }
             TOOLKIT.yes = 1;
         } else if (TOOLKIT.sample_col != 0) {
-            fn_1_A2D84(0xA9150600);
+            sound_se_play(0xA9150600);
             TOOLKIT.sample_col--;
         }
     }
     if (PAD_BIT(PAD.repeat.buttons, 1) || PAD_BIT(PAD.repeat.analog, 1)) {
         if (SAMPLE_QUESTION()) {
             if (TOOLKIT.yes) {
-                fn_1_A2D84(0xA9010000);
+                sound_se_play(0xA9010000);
             }
             TOOLKIT.yes = 0;
         } else if (TOOLKIT.sample_col < 4) {
             if (TOOLKIT.sample_top + TOOLKIT.sample_row * 5 + TOOLKIT.sample_col + 1 < fn_3_14064()) {
-                fn_1_A2D84(0xA9150600);
+                sound_se_play(0xA9150600);
                 TOOLKIT.sample_col++;
             }
         }
@@ -897,10 +897,10 @@ void fn_3_1A648(EmblemEditor *editor) {
     if (PAD_BIT(PAD.repeat.buttons, 3) || PAD_BIT(PAD.repeat.analog, 3)) {
         if (!SAMPLE_QUESTION()) {
             if (TOOLKIT.sample_row != 0) {
-                fn_1_A2D84(0xA9150600);
+                sound_se_play(0xA9150600);
                 TOOLKIT.sample_row--;
             } else if (TOOLKIT.sample_top - 5 >= 0) {
-                fn_1_A2D84(0xA9150600);
+                sound_se_play(0xA9150600);
                 TOOLKIT.arrow_down = 10;
                 TOOLKIT.arrow_up = 0;
                 TOOLKIT.sample_top -= 5;
@@ -911,10 +911,10 @@ void fn_3_1A648(EmblemEditor *editor) {
         if (!SAMPLE_QUESTION()) {
             if (TOOLKIT.sample_top + 20 < fn_3_14064()) {
                 if (TOOLKIT.sample_row < 3) {
-                    fn_1_A2D84(0xA9150600);
+                    sound_se_play(0xA9150600);
                     TOOLKIT.sample_row++;
                 } else {
-                    fn_1_A2D84(0xA9150600);
+                    sound_se_play(0xA9150600);
                     TOOLKIT.arrow_up = 10;
                     TOOLKIT.arrow_down = 0;
                     TOOLKIT.sample_top += 5;
@@ -924,7 +924,7 @@ void fn_3_1A648(EmblemEditor *editor) {
                 }
             } else if (TOOLKIT.sample_row < 3) {
                 if (TOOLKIT.sample_col + (TOOLKIT.sample_row + 1) * 5 + TOOLKIT.sample_top < fn_3_14064()) {
-                    fn_1_A2D84(0xA9150600);
+                    sound_se_play(0xA9150600);
                     TOOLKIT.sample_row++;
                 }
             }
@@ -946,7 +946,7 @@ void fn_3_1A648(EmblemEditor *editor) {
             TOOLKIT.tool = 0;
             TOOLKIT.yes = 0;
             fn_3_1445C();
-            fn_1_A2D84(0xA9150400);
+            sound_se_play(0xA9150400);
         } else {
             TOOLKIT.flags &= ~0x40000000;
             TOOLKIT.yes = 0;
@@ -958,7 +958,7 @@ void fn_3_1A648(EmblemEditor *editor) {
             TOOLKIT.yes = 0;
         } else {
             TOOLKIT.yes = 0;
-            fn_1_A2D84(0xA9150500);
+            sound_se_play(0xA9150500);
             TOOLKIT.mode = 0x40000000;
             TOOLKIT.tool = 0;
         }

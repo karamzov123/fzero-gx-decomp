@@ -65,7 +65,7 @@ typedef struct {
     f32 m[3][4];
 } LiveCamMtx;
 
-extern u32 fn_1_A1588(Sig_ADXT_Stop_ADXTHandle *, u32);
+extern u32 sound_bgm_play(Sig_ADXT_Stop_ADXTHandle *, u32);
 extern int fn_1_45730(char *, Sig_fn_1_45730_LoadResult *);
 extern u32 fn_1_45B2C(Sig_fn_1_45730_LoadResult *);
 extern void fn_1_458A0(Sig_fn_1_45730_LoadResult *, void *, u32, u32);

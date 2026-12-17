@@ -212,7 +212,7 @@ u8 fn_10_26000(void) {
     flags = lbl_1_bss_9F8[0].pressed.buttons;
     if (((flags >> 11) & 1) != 0) {
         // fzgx-allow: A1 target hardware address
-        fn_1_A2D84(0xA9011100);
+        sound_se_play(0xA9011100);
         fn_10_26424();
         lbl_10_bss_55CE1 = 1;
     }
@@ -325,7 +325,7 @@ u8 fn_10_26434(void) {
         (lbl_1_bss_9F8[0].repeat.analog & 1)) {
         if (lbl_10_bss_55CE2 == 1) {
             lbl_10_bss_55CE2 = 0;
-            fn_1_A2D84(0xA9011300);
+            sound_se_play(0xA9011300);
         }
     }
 
@@ -333,12 +333,12 @@ u8 fn_10_26434(void) {
         (((lbl_1_bss_9F8[0].repeat.analog >> 1) & 1))) {
         if (lbl_10_bss_55CE2 == 0) {
             lbl_10_bss_55CE2 = 1;
-            fn_1_A2D84(0xA9011300);
+            sound_se_play(0xA9011300);
         }
     }
 
     if (((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1)) {
-        fn_1_A2D84(0xA9011100);
+        sound_se_play(0xA9011100);
         if (lbl_10_bss_55CE2 == 0) {
             return 1;
         }
@@ -348,7 +348,7 @@ u8 fn_10_26434(void) {
     }
 
     if (((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1)) {
-        fn_1_A2D84(0xA9011000);
+        sound_se_play(0xA9011000);
         return 2;
     }
 

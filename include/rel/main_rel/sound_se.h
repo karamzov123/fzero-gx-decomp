@@ -4,6 +4,6 @@
 /* Sound-effect trigger defined in rel/main_rel/sound.c. */
 #include "types.h"
 
-void fn_1_A2D84(u32 se_id);
+void sound_se_play(u32 se_id);
 
 #endif

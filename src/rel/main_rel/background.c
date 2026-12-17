@@ -3011,11 +3011,11 @@ void fn_1_9DB04(void) {
 #if VERSION == VERSION_JPN
         /* GFZJ01 has no fn_1_3FC48 gate on this trigger. */
         if (3.0 == x && (s16)fn_1_3F0C8() == 0x28) {
-            fn_1_A2D84(0xa9091700);
+            sound_se_play(0xa9091700);
         }
 #else
         if (3.0 == x && (s16)fn_1_3F0C8() == 0x28 && fn_1_3FC48() == 0) {
-            fn_1_A2D84(0xa9091700);
+            sound_se_play(0xa9091700);
         }
 #endif
     } else {

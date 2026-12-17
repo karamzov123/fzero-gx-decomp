@@ -238,11 +238,11 @@ extern void ADXGC_SetupDvdFs(u32 *p);
 extern s32 fn_80068BFC();
 extern void AIInit(u8 *stack);
 extern void fn_1_4438(void);
-extern u32 fn_1_9FE74(u32 size);
-extern void fn_1_9FEE8(void *arg);
+extern u32 sound_axfx_alloc(u32 size);
+extern void sound_axfx_free(void *arg);
 extern void fn_1_9FF50(void);
 extern void fn_1_9FF54(void);
-extern void fn_1_9FF58(void);
+extern void sound_ax_frame_callback(void);
 extern void fn_1_A04AC(void);
 extern void fn_1_A2E24(u32 arg0, u32 arg1, s32 arg2);
 extern void fn_80020724(void);
@@ -262,7 +262,7 @@ extern void MIXUpdateSettings(void);
 extern u32 ARInit(u32 *stack_index_addr, u32 num_entries);
 extern void ARQInit(void);
 extern void fn_1_A2DF4(s32, void *, s32);
-extern void fn_1_A0680(void);
+extern void sound_scene_begin(void);
 extern s32 fn_80067898(u32 value);
 extern void fn_800674FC(u16 arg0, u32 arg1, s16 arg2);
 extern s32 fn_80067344(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
@@ -277,11 +277,11 @@ extern void ADXT_Pause(ADXTHandle *handle, s32 paused);
 extern int fn_1_3FC38(void);
 extern s32 fn_80063094(s32 arg0, s32 arg1, s32 arg2);
 extern s32 fn_80065D70(u32 arg0);
-extern void fn_1_A266C(void);
+extern void sound_stream_fade_update(void);
 extern u32 fn_1_3F1AC(void);
 extern void ADXM_ExecMain(void);
 extern u32 AXGetProfile(void);
-extern void fn_1_A04C4(void);
+extern void sound_system_restart(void);
 extern void fn_1_446C(void);
 extern u32 fn_80067DE4(void);
 #if VERSION == VERSION_PAL
@@ -301,7 +301,7 @@ extern void ADXM_ShutdownThrd(void);
 extern void AXARTQuit(void);
 extern void MIXQuit(void);
 extern void AXQuit(void);
-extern void fn_1_A0D7C(void);
+extern void sound_load_mode_bank(void);
 extern u32 lbl_1_bss_6F5C0;
 extern u8 lbl_1_bss_6F5C4[44];
 extern s32 fn_1_3F864();
@@ -311,7 +311,7 @@ extern u32 fn_1_864E8(s32 arg0);
 extern void fn_1_A54FC(void);
 extern void fn_1_A5590(void);
 extern void fn_1_A24CC(void);
-extern void fn_1_A116C(void);
+extern void sound_unload_mode_bank(void);
 extern BOOL DVDOpen(const char *fileName, DVDFileInfo *fileInfo);
 extern s32 DVDClose();
 extern s32 fn_800658B4(s32 arg0, u32 arg1);
@@ -1510,9 +1510,9 @@ char lbl_1_data_33F1C[8] = "sound.c";
 /* sound.c .bss 6EA98..6F520 in retail order */
 u32 lbl_1_bss_6EA98 = 0;
 u32 lbl_1_bss_6EA9C = 0;
-/* volatile: the wait loop's start tick and flag; the flag is cleared by the fn_1_9FF58 callback (fn_1_A04C4 registers it) */
+/* volatile: the wait loop's start tick and flag; the flag is cleared by the sound_ax_frame_callback callback (sound_system_restart registers it) */
 volatile OSTick lbl_1_bss_6EAA0 = 0;
-volatile u8 lbl_1_bss_6EAA4 = 0; /* fzgx-allow: S2 cleared by the fn_1_9FF58 callback */
+volatile u8 lbl_1_bss_6EAA4 = 0; /* fzgx-allow: S2 cleared by the sound_ax_frame_callback callback */
 #if VERSION != VERSION_JPN
 u8 lbl_1_bss_6EAA5 = 0; /* sound-disable flag; the Japanese release has none */
 #endif
@@ -1571,7 +1571,7 @@ f32 lbl_1_bss_6F524[30];
 u8 lbl_1_bss_6F520[4];
 
 // Initialize the sound resource and register it with the sound system.
-u32 fn_1_9FE74(u32 size) {
+u32 sound_axfx_alloc(u32 size) {
     u32 result;
 
     lbl_1_bss_6EA9C = OSSetCurrentHeap(fn_1_44A4());
@@ -1581,7 +1581,7 @@ u32 fn_1_9FE74(u32 size) {
 }
 
 // Initialize the sound resource and register it with the sound manager.
-void fn_1_9FEE8(void *arg) {
+void sound_axfx_free(void *arg) {
     lbl_1_bss_6EA9C = OSSetCurrentHeap(fn_1_44A4());
     fn_1_46B4(__OSCurrHeap, arg, lbl_1_data_33F1C, SOUND_LINE(0x9c, 0x9a, 193));
     OSSetCurrentHeap(lbl_1_bss_6EA9C);
@@ -1597,7 +1597,7 @@ void fn_1_9FF54(void) {
 }
 #endif
 
-void fn_1_9FF58(void) {
+void sound_ax_frame_callback(void) {
     if (lbl_1_bss_6EAA6) {
         fn_80067974();
         AXARTServiceSounds();
@@ -1606,7 +1606,7 @@ void fn_1_9FF58(void) {
     lbl_1_bss_6EAA4 = 0;
 }
 
-void fn_1_9FF9C(void) {
+void sound_aram_init(void) {
     ARInit( (u32 *)(u8 *)(lbl_1_bss_6EAA8), 2);
     ARQInit();
     lbl_1_bss_6EAB0 = 0;
@@ -1616,7 +1616,7 @@ void fn_1_9FF9C(void) {
 
 
 
-void fn_1_9FFD8(void) {
+void sound_system_init(void) {
     f32 f0;
     u32 v0;
     u32 v1;
@@ -1633,11 +1633,11 @@ void fn_1_9FFD8(void) {
     lbl_1_bss_6EAA5 = 0;
 #endif
     lbl_1_bss_6EAA6 = 0;
-    AXFXSetHooks((u32)fn_1_9FE74, (u32)fn_1_9FEE8);
+    AXFXSetHooks((u32)sound_axfx_alloc, (u32)sound_axfx_free);
     AXInit();
     AXARTInit();
     MIXInit();
-    AXRegisterCallback((u32)fn_1_9FF58);
+    AXRegisterCallback((u32)sound_ax_frame_callback);
     ADXGC_SetupDvdFs(0);
     ADXM_SetupThrd(0);
     ADXT_Init();
@@ -1692,18 +1692,18 @@ void fn_1_9FFD8(void) {
     lbl_1_bss_6EAB0 = 1;
 }
 
-void fn_1_A0214(void) {
+void sound_system_update(void) {
     u32 i;
     u32 count;
 
 #if VERSION == VERSION_JPN
-    AXRegisterCallback((u32)fn_1_9FF58);
+    AXRegisterCallback((u32)sound_ax_frame_callback);
 #else
     if (lbl_1_bss_6EAA5 != 0) {
         return;
     }
 #endif
-    fn_1_A266C();
+    sound_stream_fade_update();
     lbl_1_bss_6F1D8 = fn_1_3F1AC() != 0;
     if (lbl_1_bss_6EAD0.unk_0 != NULL) {
         ADXM_ExecMain();
@@ -1714,10 +1714,10 @@ void fn_1_A0214(void) {
     }
 }
 
-/* volatile: the wait loop's start tick and flag; the flag is cleared by the fn_1_9FF58 callback (fn_1_A04C4 registers it) */
+/* volatile: the wait loop's start tick and flag; the flag is cleared by the sound_ax_frame_callback callback (sound_system_restart registers it) */
 
 
-/* Waits for the callback to clear the flag; after 100 ms, clears it, sets 0x6EAA5 and calls fn_1_A04C4. */
+/* Waits for the callback to clear the flag; after 100 ms, clears it, sets 0x6EAA5 and calls sound_system_restart. */
 static inline void sound_wait_callback(void) {
     lbl_1_bss_6EAA0 = OSGetTick();
     lbl_1_bss_6EAA4 = 1;
@@ -1727,12 +1727,12 @@ static inline void sound_wait_callback(void) {
 #if VERSION != VERSION_JPN
             lbl_1_bss_6EAA5 = 1;
 #endif
-            fn_1_A04C4();
+            sound_system_restart();
         }
     }
 }
 
-void fn_1_A02F0(void) {
+void sound_system_shutdown(void) {
     if (lbl_1_bss_6EAB0 == 0) {
         return;
     }
@@ -1797,15 +1797,15 @@ void fn_1_A04AC(void) {
     lbl_1_bss_6F1E1 = 1;
 }
 
-void fn_1_A04C4(void) {
+void sound_system_restart(void) {
     u32 v1;
     u32 v2;
     u32 v3;
     u32 v4;
     u32 t1, t2, t15, t16, t17, t18, t19, t20;
     lbl_1_bss_6EAA6 = 0;
-    AXFXSetHooks((u32)fn_1_9FE74, (u32)fn_1_9FEE8);
-    AXRegisterCallback((u32)fn_1_9FF58);
+    AXFXSetHooks((u32)sound_axfx_alloc, (u32)sound_axfx_free);
+    AXRegisterCallback((u32)sound_ax_frame_callback);
     ADXGC_SetupDvdFs(0);
     ADXM_SetupThrd(0);
     fn_8004BBA4((u32)fn_1_9FF50, 0);
@@ -1862,17 +1862,17 @@ void fn_1_A04C4(void) {
 
 
 /* fn_1_A2DF4 passes its second argument, a sound command code, on as a pointer */
-static inline void fn_1_A0680_send(s32 channel, u32 command, s32 value) {
+static inline void sound_send_command(s32 channel, u32 command, s32 value) {
     fn_1_A2DF4(channel, (void *)command, value);
 }
 
-/* volatile: the wait loop's start tick and flag; the flag is cleared by the fn_1_9FF58 callback (fn_1_A04C4 registers it) */
+/* volatile: the wait loop's start tick and flag; the flag is cleared by the sound_ax_frame_callback callback (sound_system_restart registers it) */
 
 
-/* Waits for the callback to clear the flag; after 100 ms, clears it, sets 0x6EAA5 and calls fn_1_A04C4. */
-/* Unless 0x6EAA5 is set: waits around fn_1_A0D7C, creates the two ADX players if missing, clears the voice
+/* Waits for the callback to clear the flag; after 100 ms, clears it, sets 0x6EAA5 and calls sound_system_restart. */
+/* Unless 0x6EAA5 is set: waits around sound_load_mode_bank, creates the two ADX players if missing, clears the voice
  * tables and sends the sound system its start-up commands. */
-void fn_1_A0680(void) {
+void sound_scene_begin(void) {
     s32 i;
 
 #if VERSION != VERSION_JPN
@@ -1881,7 +1881,7 @@ void fn_1_A0680(void) {
     }
 #endif
     sound_wait_callback();
-    fn_1_A0D7C();
+    sound_load_mode_bank();
     sound_wait_callback();
 
     if (lbl_1_bss_6EAD0.unk_0 != NULL) {
@@ -1920,15 +1920,15 @@ void fn_1_A0680(void) {
         fn_1_A2E24(0x10, 0xA0010000, 0x7F);
     }
     fn_1_A2E24(0x10, 0xA0100000, 0x7F);
-    fn_1_A0680_send(0x10, 0xA5100000, 0);
-    fn_1_A0680_send(0, 0xA6000000, 0);
-    fn_1_A0680_send(1, 0xA6000000, 0);
-    fn_1_A0680_send(2, 0xA6000000, 0);
-    fn_1_A0680_send(3, 0xA6000000, 0);
-    fn_1_A0680_send(6, 0xA6000000, 0);
-    fn_1_A0680_send(7, 0xA6000000, 0);
-    fn_1_A0680_send(5, 0xA6000000, 0);
-    fn_1_A0680_send(4, 0xA6000000, 0);
+    sound_send_command(0x10, 0xA5100000, 0);
+    sound_send_command(0, 0xA6000000, 0);
+    sound_send_command(1, 0xA6000000, 0);
+    sound_send_command(2, 0xA6000000, 0);
+    sound_send_command(3, 0xA6000000, 0);
+    sound_send_command(6, 0xA6000000, 0);
+    sound_send_command(7, 0xA6000000, 0);
+    sound_send_command(5, 0xA6000000, 0);
+    sound_send_command(4, 0xA6000000, 0);
     for (i = 0; i < SOUND_SLOTS; i++) {
         lbl_1_bss_6F248[i] = 9;
     }
@@ -1982,28 +1982,25 @@ void fn_1_A0978(void) {
 }
 
 /* fn_1_A2DF4 passes its second argument, a sound command code, on as a pointer */
-static inline void fn_1_A0AA4_send(s32 channel, u32 command, s32 value) {
-    fn_1_A2DF4(channel, (void *)command, value);
-}
 
-/* volatile: the wait loop's start tick and flag; the flag is cleared by the fn_1_9FF58 callback (fn_1_A04C4 registers it) */
+/* volatile: the wait loop's start tick and flag; the flag is cleared by the sound_ax_frame_callback callback (sound_system_restart registers it) */
 
 
-/* Waits for the callback to clear the flag; after 100 ms, clears it, sets 0x6EAA5 and calls fn_1_A04C4. */
-void fn_1_A0AA4(void) {
+/* Waits for the callback to clear the flag; after 100 ms, clears it, sets 0x6EAA5 and calls sound_system_restart. */
+void sound_scene_end(void) {
 #if VERSION != VERSION_JPN
     if (lbl_1_bss_6EAA5 != 0) {
         return;
     }
 #endif
     if (lbl_1_bss_6EAC6 != 0) {
-        fn_1_A0AA4_send(0x10, 0xA6000000, 0);
-        fn_1_A0AA4_send(0x10, 0xA5100000, 0);
+        sound_send_command(0x10, 0xA6000000, 0);
+        sound_send_command(0x10, 0xA5100000, 0);
         fn_1_A2E24(0x10, 0xA0000300, 0);
         fn_1_A2E24(0x10, 0xA0000400, 0);
         fn_1_A2E24(0x10, 0xA0000100, 0);
         sound_wait_callback();
-        fn_1_A116C();
+        sound_unload_mode_bank();
         lbl_1_bss_6EAC6 = 0;
     }
     if (lbl_1_bss_6EAD0.unk_0 == NULL) {
@@ -2080,7 +2077,7 @@ void fn_1_A0D20(void) {
 /* Loads one sound-effect pack (its .bin and .tbl files) for player slot `slot` and passes both buffers to fn_800686C4.
  * The rounded .bin length is spelled out at both uses: that common subexpression, not a declared local,
  * is what retail keeps in r27 (a CSE value is numbered below every inline local and coloured last). */
-static inline void fn_1_A0D7C_load(const char *bin_path, const char *tbl_path, u32 slot) {
+static inline void sound_load_bank_files(const char *bin_path, const char *tbl_path, u32 slot) {
     DVDFileInfo info_bin;
     DVDFileInfo info_tbl;
     void *buf_bin;
@@ -2106,33 +2103,33 @@ static inline void fn_1_A0D7C_load(const char *bin_path, const char *tbl_path, u
     fn_80067EC0(slot);
 }
 
-void fn_1_A0D7C(void) {
+void sound_load_mode_bank(void) {
     switch (lbl_1_bss_960) {
     case 7:
-        fn_1_A0D7C_load((const char *)lbl_1_data_33F0C.unk_0, (const char *)lbl_1_data_345D8.unk_0, 0);
+        sound_load_bank_files((const char *)lbl_1_data_33F0C.unk_0, (const char *)lbl_1_data_345D8.unk_0, 0);
         fn_800658B4(0xA4000000, 0);
         break;
     case 10:
-        fn_1_A0D7C_load((const char *)lbl_1_data_33F0C.unk_0, (const char *)lbl_1_data_345D8.unk_0, 0);
+        sound_load_bank_files((const char *)lbl_1_data_33F0C.unk_0, (const char *)lbl_1_data_345D8.unk_0, 0);
         fn_800658B4(0xA4000000, 0);
         break;
     case 2: case 8: case 9: case 12:
-        fn_1_A0D7C_load((const char *)lbl_1_data_33F0C.unk_4, (const char *)lbl_1_data_345D8.unk_4, 1);
+        sound_load_bank_files((const char *)lbl_1_data_33F0C.unk_4, (const char *)lbl_1_data_345D8.unk_4, 1);
         break;
     case 1: case 5: case 13:
-        fn_1_A0D7C_load((const char *)lbl_1_data_33F0C.unk_8, (const char *)lbl_1_data_345D8.unk_8, 1);
+        sound_load_bank_files((const char *)lbl_1_data_33F0C.unk_8, (const char *)lbl_1_data_345D8.unk_8, 1);
         break;
     case 4:
         if (lbl_1_bss_962 == 61) break;
-        fn_1_A0D7C_load((const char *)lbl_1_data_33F0C.unk_C, (const char *)lbl_1_data_345D8.unk_C, 1);
+        sound_load_bank_files((const char *)lbl_1_data_33F0C.unk_C, (const char *)lbl_1_data_345D8.unk_C, 1);
         break;
     case 14: case 16:
-        fn_1_A0D7C_load((const char *)lbl_1_data_33F0C.unk_C, (const char *)lbl_1_data_345D8.unk_C, 1);
+        sound_load_bank_files((const char *)lbl_1_data_33F0C.unk_C, (const char *)lbl_1_data_345D8.unk_C, 1);
         break;
     }
 }
 #else
-void fn_1_A0D7C(void) {
+void sound_load_mode_bank(void) {
     DVDFileInfo loc_134;
     DVDFileInfo loc_F8;
     DVDFileInfo loc_BC;
@@ -2225,7 +2222,7 @@ void fn_1_A0D7C(void) {
 }
 #endif
 
-void fn_1_A116C(void) {
+void sound_unload_mode_bank(void) {
     switch (lbl_1_bss_960) {
     case 2:
     case 8:
@@ -2250,14 +2247,10 @@ void fn_1_A116C(void) {
     }
 }
 
-/* volatile: the wait loop of fn_1_A1364 polls these; the fn_1_9FF58 callback clears the flag */
+/* volatile: the wait loop of fn_1_A1364 polls these; the sound_ax_frame_callback callback clears the flag */
 
 
 
-/* fn_1_A2DF4 passes its second argument, a sound command code, on as a pointer */
-static inline void sound_send_command(s32 channel, u32 command, s32 value) {
-    fn_1_A2DF4(channel, (void *)command, value);
-}
 
 void fn_1_A11EC(void) {
     s32 i;
@@ -2301,14 +2294,14 @@ void fn_1_A11EC(void) {
 }
 
 void fn_1_A1340(void) {
-    fn_1_A0680();
+    sound_scene_begin();
 }
 
 // fn_1_A1360: empty in retail (single blr).
 void fn_1_A1360(void) {
 }
 
-/* Waits for the callback to clear the flag; after 100 ms, clears it, sets 0x6EAA5 and calls fn_1_A04C4. */
+/* Waits for the callback to clear the flag; after 100 ms, clears it, sets 0x6EAA5 and calls sound_system_restart. */
 void fn_1_A1364(void) {
 #if VERSION != VERSION_JPN
     if (lbl_1_bss_6EAA5 != 0) {
@@ -2322,7 +2315,7 @@ void fn_1_A1364(void) {
         fn_1_A2E24(0x10, 0xA0000400, 0);
         fn_1_A2E24(0x10, 0xA0000100, 0);
         sound_wait_callback();
-        fn_1_A116C();
+        sound_unload_mode_bank();
         lbl_1_bss_6EAC6 = 0;
     }
     if (lbl_1_bss_6EAD0.unk_0 == NULL) {
@@ -2366,7 +2359,7 @@ void fn_1_A1364(void) {
 #define S_TARGET1 lbl_1_bss_6F324
 #define S_CYCLE lbl_1_bss_6F328
 
-void fn_1_A1588(void *h, u8 track) {
+void sound_bgm_play(void *h, u8 track) {
     void **handles;
     u32 index;
     u32 flags;
@@ -2415,7 +2408,7 @@ void fn_1_A1588(void *h, u8 track) {
 #define S_TARGET1 lbl_1_bss_6F324
 #define S_CYCLE lbl_1_bss_6F328
 
-void fn_1_A176C(void *h, s32 track) {
+void sound_bgm_play_new(void *h, s32 track) {
     void **handles;
     u32 index;
     u32 flags;
@@ -2787,7 +2780,7 @@ void fn_1_A24CC(void) {
 
 
 
-void fn_1_A266C(void) {
+void sound_stream_fade_update(void) {
     s32 vol;
     u8 fadedOut;
     u32 i;
@@ -2911,7 +2904,7 @@ void fn_1_A266C(void) {
 
 
 
-void fn_1_A2A70(u32 arg0, s32 arg1) {
+void sound_stream_fade(u32 arg0, s32 arg1) {
     s32 v0_2;
     f32 v1;
     s32 v0;
@@ -2975,13 +2968,13 @@ void fn_1_A2A70(u32 arg0, s32 arg1) {
     }
 }
 
-void fn_1_A2D84(u32 arg0) {
+void sound_se_play(u32 arg0) {
     if (lbl_1_bss_6F1D8 == 0 && lbl_1_bss_6F1DC <= 0x2D) {
         fn_80067898(arg0);
     }
 }
 
-void fn_1_A2DC4(u32 arg0) {
+void sound_se_play_always(u32 arg0) {
     if (lbl_1_bss_6F1DC <= 0x2D) {
         fn_80067898(arg0);
     }
@@ -3936,7 +3929,7 @@ void fn_1_A4DF4(void) {
     }
 }
 
-void fn_1_A4F18(s32 value) {
+void sound_countdown_play(s32 value) {
     if (lbl_1_bss_6F238 != (u8)value) {
         fn_80067344(1, 0x10, 0xB0270000, 0x7F);
 
@@ -4061,11 +4054,11 @@ void fn_1_A52B0(s32 index) {
     }
 }
 
-void fn_1_A5330(u8 value, s16 index) {
+void sound_counter_set(u8 value, s16 index) {
     lbl_1_bss_6F41C[index] = value;
 }
 
-void fn_1_A5344(u8 value, s16 index) {
+void sound_counter_tick(u8 value, s16 index) {
     s32 i;
 
     if (lbl_1_bss_6F41C[index] > value) {
@@ -4216,7 +4209,7 @@ void fn_1_A5858(u8 value) {
     lbl_1_bss_6F1E0 = value;
 }
 
-void fn_1_A5864(void) {
+void sound_streams_pause(void) {
     if (lbl_1_bss_6EAD0.unk_0 != 0) {
         if (lbl_1_bss_6EAD0.unk_0->unk_0 != 0 &&
             ADXT_GetStat( (ADXTHandle *)(u32)(lbl_1_bss_6EAD0.unk_0->unk_0)) == 3) {
@@ -4247,7 +4240,7 @@ void fn_1_A5864(void) {
 }
 
 // Updates active sound handles and emits the sound-system notification when enabled.
-void fn_1_A59AC(void) {
+void sound_streams_resume(void) {
     u8 *sound = (u8 *)&lbl_1_bss_6EA98;
 
     if (*(u32 *)(sound + 0x38) != 0) {

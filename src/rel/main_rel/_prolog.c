@@ -65,7 +65,7 @@ extern void fn_80006904(void (*)(void));
 extern void fn_1_D3214(void);
 extern void fn_1_B7E48(void);
 extern void fn_1_AA590(void);
-extern void fn_1_9FF9C(void);
+extern void sound_aram_init(void);
 extern void fn_1_3238(void);
 extern void fn_1_4B8DC(void);
 extern void fn_1_487EC(void);
@@ -89,7 +89,7 @@ extern void fn_8006FEFC(void);
 extern u32 fn_1_A8DC4(void);
 extern void fn_8006FFC4(s32);
 extern void fn_1_44B4(void);
-extern void fn_1_9FFD8(void);
+extern void sound_system_init(void);
 extern void fn_1_3FCF8(void);
 extern void fn_1_E9680(void);
 extern void fn_1_107900(void);
@@ -106,7 +106,7 @@ extern void fn_1_451E4(void);
 extern void fn_1_ECC(void);
 extern void DrawOrdSys(void);
 extern u32 fn_8006FFDC(void);
-extern void fn_1_A0214(void);
+extern void sound_system_update(void);
 extern void fn_1_76218(s32);
 extern void fn_1_728B0(void);
 extern void fn_1_B6B28(void);
@@ -143,7 +143,7 @@ extern u32 fn_1_12B88(char *path, u8 *dest, u8 *work);
 extern void fn_800074C4(u32 mapped, u8 *data, u32 size, u32 arg3, u32 arg4, u32 arg5);
 extern void fn_800075AC(u8 *data, u32 size, u32 arg2);
 extern s32 fn_1_15C35C(s32 a, s32 b, s32 c, s32 d);
-extern u32 fn_1_A5864(void);
+extern u32 sound_streams_pause(void);
 extern u32 fn_1_F7578(void);
 extern u32 fn_1_156754(u32);
 
@@ -359,7 +359,7 @@ void _prolog(void) {
     lbl_801A66A0 = 0;
     lbl_801A66A4 = 0;
     lbl_801A63C0 = OSGetTick() ^ 0xCAE87FB5;
-    fn_1_9FF9C();
+    sound_aram_init();
     fn_1_3238();
     fn_1_4B8DC();
     fn_1_487EC();
@@ -428,7 +428,7 @@ void _prolog(void) {
 #endif
     fn_80008BEC(lbl_1_bss_58, 0, 0x20);
     fn_1_44B4();
-    fn_1_9FFD8();
+    sound_system_init();
     fn_1_3FCF8();
     fn_1_E9680();
     fn_1_107900();
@@ -451,7 +451,7 @@ void _prolog(void) {
         fn_1_ECC();
         DrawOrdSys();
         t1 = fn_8006FFDC();
-        fn_1_A0214();
+        sound_system_update();
         if (lbl_801A66BB == 0) {
             fn_1_76218(0);
             fn_1_728B0();
@@ -827,7 +827,7 @@ void fn_1_95C(void) {
 
 void fn_1_E34(void) {
     s32 v0;
-    fn_1_A5864();
+    sound_streams_pause();
     fn_1_F7578();
     v0 = 0;
     do {
@@ -838,11 +838,11 @@ void fn_1_E34(void) {
 
 
 extern u32 fn_1_3BC0(u32);
-extern u32 fn_1_A59AC(void);
+extern u32 sound_streams_resume(void);
 
 void fn_1_E78(void) {
     u32 t0;
-    t0 = fn_1_A59AC();
+    t0 = sound_streams_resume();
     fn_1_3BC0(t0);
 }
 

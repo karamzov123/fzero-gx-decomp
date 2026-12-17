@@ -1953,7 +1953,7 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
                 }
                 if (((fn_1_86514(id) >> 26) & 1) && fn_1_8652C(id) > 850.0f &&
                     !(((SoundSlot *)&lbl_1_bss_6F1E4)[me].unk_0 & 4)) {
-                    fn_1_A2D84(0xa90a0700);
+                    sound_se_play(0xa90a0700);
                     ((SoundSlot *)&lbl_1_bss_6F1E4)[me].unk_0 |= 4;
                 } else {
                     ((SoundSlot *)&lbl_1_bss_6F1E4)[me].unk_0 &= ~4;
@@ -2103,7 +2103,7 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
             }
             if (((fn_1_86514(lbl_1_bss_6F59C[n]) >> 26) & 1) && fn_1_8652C(lbl_1_bss_6F59C[n]) > 850.0f &&
                 !(((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_0 & 4)) {
-                fn_1_A2D84(0xa90a0700);
+                sound_se_play(0xa90a0700);
                 ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_0 |= 4;
             } else {
                 ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_0 &= ~4;

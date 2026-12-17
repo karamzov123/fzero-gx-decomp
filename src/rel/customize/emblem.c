@@ -33,7 +33,7 @@ extern u32 fn_1_3F8C(const char *, void (*)(void), u32, s32);
 extern u32 fn_1_435C(u32);
 extern void fn_1_426C(u32);
 extern void fn_1_4A00(s32, u8, u32);
-extern void fn_1_A176C(u32, u32);
+extern void sound_bgm_play_new(u32, u32);
 extern void fn_1_4CC0(void);
 extern int fn_1_B7E98(int);
 extern u8 fn_1_B8338(int);
@@ -193,7 +193,7 @@ void fn_3_130C8(void) {
     fn_3_14080();
     lbl_3_bss_A1784 = &EDITOR.canvas;
     fn_1_47F74(0x86);
-    fn_1_A176C(*lbl_1_bss_6EAD0[0], 8);
+    sound_bgm_play_new(*lbl_1_bss_6EAD0[0], 8);
     EDITOR.canvas = fn_1_45D0(__OSCurrHeap, 0x2000, "emblem.c", VERSION_SELECT(0x94, 0x94, 0x96));
     fn_80008BEC(EDITOR.canvas, 0, 0x2000);
     EDITOR.start_x = 0;
@@ -285,7 +285,7 @@ void emblem_maker_calc(void) {
                 }
             }
             if ((lbl_1_bss_9F8[EDITOR.unk_28].pressed.buttons >> 4) & 1) {
-                fn_1_A2D84(0xA9150600);
+                sound_se_play(0xA9150600);
                 fn_3_19D50();
             }
         }
