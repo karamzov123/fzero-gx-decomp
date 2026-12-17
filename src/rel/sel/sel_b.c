@@ -787,7 +787,7 @@ extern u8 fn_1_B7C00(void);
 extern void fn_1_12EF80(u32, void *, void *);
 extern int fn_1_B7E98(int index);
 extern u32 fn_1_13F8B0(u8 key);
-extern u8* fn_1_36AD0(void);
+extern MachineRecord *fn_1_36AD0(void);
 extern int fn_1_B7F58(Sig_fn_1_B7F58_Result *);
 extern u32 SelComDisp(u32 arg0, f32 arg1);
 extern u32 fn_1_F9FEC(void);
@@ -945,7 +945,7 @@ extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void fn_1_13C134(void);
 extern void fn_1_13C16C(void);
-extern void fn_1_151BDC(u32);
+extern void fn_1_151BDC(MachineRecord *);
 extern void fn_1_F7870(void *);
 extern void fn_1_FCFA4(void *);
 extern void fn_8006F038(Sig_fn_8006F038_Vec3 *, Sig_fn_8006F038_Vec3 *, s16);
@@ -2965,13 +2965,13 @@ void fn_10_111E8(void) {
             }
             id = cell->unk_0;
             if (id > 40 && !(cell->unk_4 & 0x10000000)) {
-                u32 base;
+                MachineRecord *table;
                 if (lbl_1_bss_962 == 20) {
                     continue;
                 }
-                base = ((u32)fn_1_12F118());
+                table = fn_1_12F118();
                 packet.image = 0x9A08;
-                if (!(*(u32 *)(base + id * 0x81C0 - 41 * 0x81C0) & 0x80000000)) {
+                if (!((table + id - 41)->flags & 0x80000000)) {
                     fn_1_49410();
                     fn_1_495B0(0x80000000);
                     fn_1_495C8((u8)(9));
@@ -3446,12 +3446,12 @@ s32 fn_10_13128(fn_10_13128_SelVec *arg0, f32 arg1) {
     s32 count;
     s16 n;
     fn_10_13128_SelRow *rows;
-    u8 *obj;
+    MachineRecord *obj;
     u8 sel9E;
     u8 *model;
     u8 colorIdx;
     u8 *e;
-    u8 *other;
+    MachineRecord *other;
     s16 idx;
     u8 saved[0x390];
     f32 mtx[3][4];
@@ -3580,28 +3580,28 @@ s32 fn_10_13128(fn_10_13128_SelVec *arg0, f32 arg1) {
                 }
                 if (id <= 49) {
                     idx = id - 41;
-                    obj = (u8 *)fn_1_12F118() + idx * 0x81C0;
+                    obj = &fn_1_12F118()[idx];
                 }
                 if (id >= 54) {
                     idx = id - 54;
-                    obj = fn_1_36AD0() + idx * 0x81C0;
+                    obj = &fn_1_36AD0()[idx];
                 }
-                if (!(*(u32 *)obj & 0x80000000)) {
+                if (!(obj->flags & 0x80000000)) {
                     continue;
                 }
                 if (flag == 1) {
                     fn_1_13C134();
                 }
-                if (*(u32 *)obj & 0x40000000) {
-                    fn_1_151BDC((u32)obj);
+                if (obj->flags & 0x40000000) {
+                    fn_1_151BDC(obj);
                     if (id >= 54) {
                         e = lbl_10_bss_4EEC0 + idx * 0xA20;
-                        if (*(u32 *)(e + 0x348) == 0 && (*(u32 *)obj & 0x80000000) &&
-                            (*(u32 *)obj & 0x40000000)) {
+                        if (*(u32 *)(e + 0x348) == 0 && (obj->flags & 0x80000000) &&
+                            (obj->flags & 0x40000000)) {
                             s16 k;
                             for (k = 0; k < 9; k++) {
-                                other = (u8 *)fn_1_12F118();
-                                if (memcmp( (void *)((u32)(fn_1_36AD0() + idx * 0x81C0)), (void *)((u32)(other + k * 0x81C0)), 0x81C0) == 0) {
+                                other = fn_1_12F118();
+                                if (memcmp(&fn_1_36AD0()[idx], &other[k], sizeof(MachineRecord)) == 0) {
                                     fn_1_14E2DC((u32)(lbl_10_bss_493A0 + k * 0xA20),
                                                 lbl_10_data_456, scale);
                                     break;
@@ -3613,7 +3613,7 @@ s32 fn_10_13128(fn_10_13128_SelVec *arg0, f32 arg1) {
                     } else {
                         fn_1_14E2DC((u32)(lbl_10_bss_493A0 + idx * 0xA20), lbl_10_data_456, scale);
                     }
-                    if (idx >= 8 || obj[7] == 0 || id >= 54) {
+                    if (idx >= 8 || obj->entrant.emblem_count == 0 || id >= 54) {
                         continue;
                     }
                     lbl_8006DFE8((Fn183D28Vec3 *)mtx);
@@ -3622,10 +3622,10 @@ s32 fn_10_13128(fn_10_13128_SelVec *arg0, f32 arg1) {
                         fn_1_FCFA4(((void *)fn_1_13F8B0(idx)));
                     }
                 } else {
-                    model = (u8 *)(lbl_10_bss_49380 + obj[0x81A0] * 0x440);
+                    model = (u8 *)(lbl_10_bss_49380 + obj->car * 0x440);
                     fn_1_870BC((fn_1_568F8_Data *)model, (s8)lbl_10_data_458,
                                (fn_1_568F8_Data *)model, 0, (u8)lbl_10_data_45A, scale);
-                    if (idx >= 8 || obj[7] == 0 || id >= 54) {
+                    if (idx >= 8 || obj->entrant.emblem_count == 0 || id >= 54) {
                         continue;
                     }
                     lbl_8006DFE8((Fn183D28Vec3 *)mtx);
@@ -3701,8 +3701,8 @@ void fn_10_13B24(s16 arg0, u8 arg1, s32 arg2) {
 
     if (id >= 0x36) {
         for (i = 0; i < 9; i++) {
-            u8 *saved = (u8 *)fn_1_12F118();
-            if (memcmp(fn_1_36AD0() + id * 0x81C0 - 0x1B5E80, saved + i * 0x81C0, 0x81C0) == 0) {
+            MachineRecord *saved = fn_1_12F118();
+            if (memcmp(fn_1_36AD0() + id - 54, &saved[i], sizeof(MachineRecord)) == 0) {
                 id = i + 0x29;
                 break;
             }
@@ -5878,7 +5878,7 @@ void fn_10_1A458(void) {
             r = fn_1_141F94(i);
             if (id != -1) {
                 if (id >= 0x36) {
-                    v = fn_1_36AD0()[id * 0x81C0 - 0x1B0000 + 0x2320];
+                    v = (fn_1_36AD0() + id - 54)->car;
                 }
                 fn_10_0(&a, &b, id, 0);
                 if (!(lbl_10_bss_1C[b][a].unk_4 & 0x80000000)) {

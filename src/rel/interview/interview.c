@@ -91597,11 +91597,11 @@ extern char lbl_17_data_5F184[4];
 extern char lbl_17_data_5F188[4];
 extern char lbl_17_data_5F18C[4];
 extern char lbl_17_data_628A4[8];
-extern char lbl_17_data_628AC[];
-extern char lbl_17_data_628B8[];
-extern char lbl_17_data_628C8[];
-extern char lbl_17_data_628D4[];
-extern char lbl_17_data_628E0[];
+extern char lbl_17_data_628AC[9];
+extern char lbl_17_data_628B8[13];
+extern char lbl_17_data_628C8[12];
+extern char lbl_17_data_628D4[12];
+extern char lbl_17_data_628E0[7];
 #if VERSION == VERSION_PAL
 char lbl_17_data_P64B08[12] = "ALL CUP GER";
 char lbl_17_data_P64B14[10] = "Rubin-Cup";
@@ -91698,10 +91698,10 @@ extern char lbl_17_data_5F180[4];
 extern char lbl_17_data_5F184[4];
 extern char lbl_17_data_5F188[4];
 extern char lbl_17_data_5F18C[4];
-extern char lbl_17_data_62978[];
-extern char lbl_17_data_62988[];
-extern char lbl_17_data_62998[];
-extern char lbl_17_data_629A8[];
+extern char lbl_17_data_62978[13];
+extern char lbl_17_data_62988[15];
+extern char lbl_17_data_62998[13];
+extern char lbl_17_data_629A8[13];
 #if VERSION != VERSION_PAL
 char *lbl_4_data_629B8[6][4] = {
     {lbl_17_data_62978, lbl_17_data_62988, lbl_17_data_62998, lbl_17_data_629A8},
@@ -91816,10 +91816,10 @@ char lbl_17_data_630B0[8] = "WIN_3RD";
 
 char lbl_17_data_630B8[8] = "WIN_4TH";
 
-extern char lbl_17_data_6309C[];
-extern char lbl_17_data_630A8[];
-extern char lbl_17_data_630B0[];
-extern char lbl_17_data_630B8[];
+extern char lbl_17_data_6309C[9];
+extern char lbl_17_data_630A8[8];
+extern char lbl_17_data_630B0[8];
+extern char lbl_17_data_630B8[8];
 u8 *lbl_4_data_630C0[4] = {
     (u8 *)&lbl_17_data_6309C,
     (u8 *)&lbl_17_data_630A8,
@@ -91876,22 +91876,22 @@ char lbl_17_data_63140[7] = "INT_15";
 
 char lbl_17_data_63148[7] = "INT_16";
 
-extern char lbl_17_data_630D0[];
-extern char lbl_17_data_630D8[];
-extern char lbl_17_data_630E0[];
-extern char lbl_17_data_630E8[];
-extern char lbl_17_data_630F0[];
-extern char lbl_17_data_630F8[];
-extern char lbl_17_data_63100[];
-extern char lbl_17_data_63108[];
-extern char lbl_17_data_63110[];
-extern char lbl_17_data_63118[];
-extern char lbl_17_data_63120[];
-extern char lbl_17_data_63128[];
-extern char lbl_17_data_63130[];
-extern char lbl_17_data_63138[];
-extern char lbl_17_data_63140[];
-extern char lbl_17_data_63148[];
+extern char lbl_17_data_630D0[7];
+extern char lbl_17_data_630D8[7];
+extern char lbl_17_data_630E0[7];
+extern char lbl_17_data_630E8[7];
+extern char lbl_17_data_630F0[7];
+extern char lbl_17_data_630F8[7];
+extern char lbl_17_data_63100[7];
+extern char lbl_17_data_63108[7];
+extern char lbl_17_data_63110[7];
+extern char lbl_17_data_63118[7];
+extern char lbl_17_data_63120[7];
+extern char lbl_17_data_63128[7];
+extern char lbl_17_data_63130[7];
+extern char lbl_17_data_63138[7];
+extern char lbl_17_data_63140[7];
+extern char lbl_17_data_63148[7];
 u8 *lbl_4_data_63150[16] = {
     (u8 *)&lbl_17_data_630D0,
     (u8 *)&lbl_17_data_630D8,
@@ -92638,8 +92638,8 @@ char lbl_17_data_63E1C[5] = "menu";
 char lbl_17_data_63E24[10] = "interview";
 
 
-extern char lbl_17_data_63E1C[];
-extern char lbl_17_data_63E24[];
+extern char lbl_17_data_63E1C[5];
+extern char lbl_17_data_63E24[10];
 extern void fn_17_1794(void);
 extern void fn_17_2938(void);
 extern void fn_17_2B9C(void);

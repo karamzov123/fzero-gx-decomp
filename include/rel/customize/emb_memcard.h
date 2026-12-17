@@ -2,6 +2,7 @@
 #define REL_CUSTOMIZE_EMB_MEMCARD_H
 
 #include "types.h"
+#include "game/machine_record.h"
 #include "game/vec3.h"
 #include "rel/customize/globals.h"
 
@@ -9,43 +10,7 @@
 // functions or living in its .data block), layouts recovered from every access in the module.
 
 // lbl_3_bss_7EE40: .bss size 0x81C0, 0 refs from emb_memcard.c
-#ifndef FZGX_TYPEDEF_Obj_3_bss_7EE40_Elem20
-#define FZGX_TYPEDEF_Obj_3_bss_7EE40_Elem20
-typedef struct {
-    s16 unk_0;  // 1 loads, 0 stores
-    u8 pad_2[0x2];
-    u32 unk_4;  // 14 loads, 2 stores
-    S16Vec3 unk_8;  // 1 loads, 0 stores
-    u8 pad_E[0x2];
-    f32 unk_10;  // 0 loads, 1 stores
-    f32 unk_14;  // 0 loads, 1 stores
-    u8 pad_18[0xD];
-    u8 unk_25;  // 0 loads, 0 stores
-    u8 pad_26[0x2];
-    Vec3 unk_28;  // 0 loads, 0 stores
-    Vec3 unk_34;  // 0 loads, 0 stores
-    f32 unk_40;  // 0 loads, 1 stores
-    f32 unk_44;  // 0 loads, 1 stores
-    u8 pad_48[0x18];
-    u8 unk_60[8192];  // 0 loads, 0 stores
-} Obj_3_bss_7EE40_Elem20;
-#endif
-#ifndef FZGX_TYPEDEF_Obj_3_bss_7EE40
-#define FZGX_TYPEDEF_Obj_3_bss_7EE40
-typedef struct {
-    u32 unk_0;  // 1 loads, 0 stores
-    u8 pad_4[0x3];
-    u8 unk_7;  // 0 loads, 5 stores
-    u8 unk_8;  // 4 loads, 3 stores
-    u8 pad_9[0x17];
-    Obj_3_bss_7EE40_Elem20 unk_20[4];
-    u8 unk_81A0;  // 0 loads, 0 stores
-    u8 pad_81A1[0x3];
-    u8 unk_81A4[24];  // 0 loads, 0 stores
-    u8 pad_81BC[0x4];
-} Obj_3_bss_7EE40;
-#endif
-extern Obj_3_bss_7EE40 lbl_3_bss_7EE40;
+extern MachineRecord lbl_3_bss_7EE40;
 
 // lbl_3_bss_7EDD8: .bss size 0x68, 0 refs from emb_memcard.c
 #ifndef FZGX_TYPEDEF_Obj_3_bss_7EDD8

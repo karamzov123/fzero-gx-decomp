@@ -24,7 +24,7 @@ All 7 remaining data units are hand-owned, typed data-only TUs (zero generated `
 ## Open R5–R7 items
 
 - **R5 (`unk_views`: 1):** `src/rel/main_rel/memcard.c:10237` (`fn_1_B40C0`); removing the cast shrinks `fn_1_B40C0` by 8 bytes due to MWCC CSE.
-- **R5 (`offset_views`: 2,185, `ptr_to_int`: 142, REL game code; measured 2026-12-17, first count 2,719):** `unk_views`/`addr_to_int` only
+- **R5 (`offset_views`: 2,185, `ptr_to_int`: 140, REL game code; measured 2026-12-17, first count 2,719):** `unk_views`/`addr_to_int` only
   caught two spellings. Dereferences of a cast at a constant offset (`*(u32 *)(sound + 0x38)`, `*(f32 *)((u8 *)obj + 8)`)
   are layouts not typed yet, and many hold pointers in `u32`, which a port to another pointer size cannot keep. Largest:
   memcard.c, coli_b.c, effect.c, accessory.c, rob.c, bg_cas_d.c, effect_car.c, sel_static_disp.c. Some sites are
@@ -96,8 +96,9 @@ All 7 remaining data units are hand-owned, typed data-only TUs (zero generated `
   Then the 0x81C0-byte garage machine, `MachineRecord` in `machine_record.h` (with its `MachineEntrant`, the 12 bytes
   replays store, its emblems and its parts): about 20 private copies in 15 files, sel.c's garage `lbl_10_bss_3C0[9]`
   and game.c's `lbl_1_bss_5480[4]`. sel_static_disp.c's `fn_1_131C08` keeps one byte-offset index: every typed spelling
-  adds a register copy. Not converted: emb_paste_editor.c (`PasteSlot`/`PasteEntry` and the generated customize
-  headers), bg_cas_c.c (`CasSrc`) and sel_b.c's `u8 *` garage reads.
+  adds a register copy.
+  emb_paste_editor.c, bg_cas_c.c, sel_b.c and the generated customize headers use it too; `id` relative to the first
+  garage machine matches as `table + id - 41`, not `table[id - 41]`.
   Then the replay state `lbl_1_bss_7EFD8` and its 0x1014C-byte buffer (`ReplayState`, `ReplayBuffer` in `replay_state.h`;
   9300 inputs and four events close the allocated size exactly) in six files, and one `GXRenderModeObj`
   (`dolphin/gx/GXRenderMode.h`) for the render mode `lbl_801A6CF4`. replay.c's `fn_1_F38C0_finish` still steps two
@@ -106,8 +107,8 @@ All 7 remaining data units are hand-owned, typed data-only TUs (zero generated `
   `lbl_1_data_28060`, the three custom part tables and 17 private copies; car.c's `fn_1_82EDC` still copies the
   record as words from the table's fixed address.
   Then the globals whose declarations differed only in spelling (`lbl_1_data_3D544` is a `u32[4]`, the rep_memcard.c
-  tables are in `rep_memcard_tables.h`); `decl_census.py` still lists 53 objects.
-  Next: those three, then `lbl_1_bss_84`, `lbl_1_data_2A8D8` and `lbl_1_data_2A7E0`, whose views disagree on the contents.
+  tables are in `rep_memcard_tables.h`); `decl_census.py` still lists 22 objects.
+  Next: `lbl_1_bss_84`, `lbl_1_data_2A8D8` and `lbl_1_data_2A7E0`, whose views disagree on the contents.
 - **R6 (`devices`: 45, `lost_code`: 39 stripped-function stand-ins that are not devices (docs/ASM_POLICY.md 3a, owner 2026-12-17), `pragma_setters`: 17 non-SDK):** all 17 non-SDK pragmas audited on shipped MWCC compilers (6 CRI ADX, 2 CRI Sofdec, 3 DOL AV/THP, 6 `main_rel`); remaining devices are CRI ADX compiler-diff workarounds, and documented scheduling/regalloc sites.
 - **R7 (naming & interfaces):** 4,977 of 7,384 functions still `fn_` named (`fn_named` in `tools/scope_metrics.py`); name a collapsed file with `tools/consolidate/name_bundle.py FILE`, apply with `fzgx rename --map MAP` then `tools/consolidate/rename_regions.py MAP`; pasted `/* begin ... */` header blocks in `src/` are now at 0.
 

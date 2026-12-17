@@ -16,19 +16,24 @@ typedef struct MachineEntrant {
     u8 level;         /* 0xB */
 } MachineEntrant;     /* 0xC */
 
+/* A viewpoint, used both for a camera and for the direction an emblem is projected from. */
+typedef struct EmblemView {
+    Vec3 eye;
+    Vec3 target;
+} EmblemView;
+
 typedef struct MachineEmblem {
     s16 part;
     u8 pad_2[2];
     u32 flags;            /* 0x04: bit 31 = used */
-    S16Vec3 unk_8;
+    S16Vec3 rot;          /* 0x08 */
     u8 pad_E[2];
     f32 unk_10;
     f32 unk_14;
     u8 pad_18[0xD];
     u8 unk_25;
     u8 pad_26[2];
-    Vec3 unk_28;
-    Vec3 unk_34;
+    EmblemView view;      /* 0x28 */
     f32 unk_40;
     f32 unk_44;
     u8 pad_48[0x18];
