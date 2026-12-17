@@ -1,4 +1,7 @@
 #include "types.h"
+#include "game/pad_state.h"
+#include "game/movie_display.h"
+#include "game/rel_module.h"
 #include "game/race_select.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -19,13 +22,6 @@
 #include "version.h"
 #include "game/rand.h"
 
-/* Controller status, one per port (PADStatus layout). */
-typedef struct {
-    u8 pad_0[0xA];
-    s8 err;
-    u8 pad_B;
-} TitlePadStatus;
-
 /* The demo object whose handlers fn_8_784 installs. */
 typedef struct {
     u32 flags;
@@ -37,28 +33,6 @@ typedef struct {
     u8 pad_C8[4];
     int (*idle)(void);
 } TitleDemoObj;
-
-/* Movie player request (lbl_1_bss_58); opening counts the attract loop. */
-typedef struct {
-    u8 language;
-    u8 unk_1;
-    u8 unk_2;
-    u8 unk_3;
-    u16 width;
-    u16 height;
-    u16 unk_8;
-    u16 unk_A;
-    f32 scale_x;
-    f32 scale_y;
-    u8 unk_14;
-    s8 opening;
-    u8 unk_16;
-    s8 unk_17;
-    s16 unk_18;
-    u8 pad_1A[2];
-    s32 unk_1C;
-    u8 pad_20[0xC];
-} TitleMovieState;
 
 /* Memory card request (fn_1_AA6D8). */
 typedef struct {
@@ -76,9 +50,6 @@ extern s16 lbl_1_bss_966;
 extern s16 lbl_1_bss_968;
 extern s16 lbl_1_bss_96A;
 #include "game/system_cursor.h"
-extern TitlePadStatus lbl_1_bss_9C8[4];
-extern GamePad lbl_1_bss_9F8[4];
-extern TitleMovieState lbl_1_bss_58;
 extern char lbl_1_bss_198[][0x40];
 extern u32 *lbl_1_bss_718C0;
 extern u8 lbl_1_bss_718E0[];
@@ -88,7 +59,6 @@ extern u32 lbl_1_bss_7C850[3];
 #include "game/sound_streams.h"
 extern void (*lbl_1_bss_7167C)(void);
 extern void (*lbl_1_bss_71680)(void);
-extern void (*lbl_1_bss_71684)(void);
 extern void (*lbl_1_bss_71688)(void);
 extern void (*lbl_1_bss_7168C)(void);
 
@@ -538,7 +508,7 @@ static void start_demo(void) {
 }
 
 /* Look for Start on the first `count` connected pads and make that port the active player. */
-static s32 check_start(GamePad *pad, TitlePadStatus *status, s32 count) {
+static s32 check_start(GamePad *pad, PADStatus *status, s32 count) {
     s32 port;
     for (port = 0; port < count; port++, status++, pad++) {
         if (status->err == 0 && (pad->pressed.buttons & 0x1000)) {
@@ -644,7 +614,7 @@ void _prolog(void) {
     lbl_1_bss_71680 = fn_8_AA8;
     lbl_1_bss_71684 = fn_8_B7C;
     lbl_8_bss_23C = 0;
-    if (lbl_1_bss_964 == 8 && lbl_1_bss_58.unk_1C != 0) {
+    if (lbl_1_bss_964 == 8 && lbl_1_bss_58.skipped != 0) {
         lbl_1_bss_8B3A0.port = 0;
         lbl_1_bss_968 = 1;
     } else {
@@ -6260,20 +6230,20 @@ u8 *fn_8_5840(u8 *key) {
 
 void fn_8_5B44(void) {
     lbl_1_bss_58.language = lbl_801A66B4;
-    lbl_1_bss_58.unk_1 = 1;
-    lbl_1_bss_58.unk_2 = 0;
-    lbl_1_bss_58.unk_3 = 0;
+    lbl_1_bss_58.furigana = 1;
+    lbl_1_bss_58.background = 0;
+    lbl_1_bss_58.kind = 0;
     lbl_1_bss_58.width = 640;
     lbl_1_bss_58.height = 336;
-    lbl_1_bss_58.unk_8 = 0;
-    lbl_1_bss_58.unk_A = 0;
+    lbl_1_bss_58.x = 0;
+    lbl_1_bss_58.y = 0;
     lbl_1_bss_58.scale_x = 1.0f;
     lbl_1_bss_58.scale_y = 1.0f;
-    lbl_1_bss_58.unk_14 = 7;
-    lbl_1_bss_58.unk_16 = 0;
-    lbl_1_bss_58.unk_17 = -1;
-    lbl_1_bss_58.unk_18 = -1;
-    lbl_1_bss_58.unk_1C = 0;
+    lbl_1_bss_58.skip_mask = 7;
+    lbl_1_bss_58.logo = 0;
+    lbl_1_bss_58.pad_port = -1;
+    lbl_1_bss_58.volume = -1;
+    lbl_1_bss_58.skipped = 0;
 
     if (lbl_1_bss_58.opening == 2) {
         strcpy(lbl_1_bss_198[0], "movie/story00");
@@ -6282,9 +6252,9 @@ void fn_8_5B44(void) {
     }
     strcpy(lbl_1_bss_198[1], "end");
 
-    lbl_1_bss_58.unk_14 = 4;
-    lbl_1_bss_58.unk_16 = 1;
-    lbl_1_bss_58.unk_17 = 0;
+    lbl_1_bss_58.skip_mask = 4;
+    lbl_1_bss_58.logo = 1;
+    lbl_1_bss_58.pad_port = 0;
     lbl_1_bss_968 = 8;
 }
 

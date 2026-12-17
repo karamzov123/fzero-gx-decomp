@@ -64,7 +64,7 @@ extern Obj_1_data_3599C lbl_1_data_3599C;
 extern u8 lbl_1_data_35990[0xC];
 
 // lbl_1_data_20D1C: .data size 0xB4, 2 refs from driver.c
-extern u8 lbl_1_data_20D1C[0xB4];
+extern char *lbl_1_data_20D1C[45];
 
 // lbl_1_data_343C4: .data size 0x210, 1 refs from driver.c (own data block)
 typedef struct {

@@ -2229,7 +2229,6 @@ extern void * lbl_8006DD48(void *, void *);
 extern void lbl_8006DF44(void);
 extern void lbl_8006E1D8(Vec3 *, f32, f32, f32);
 #include "game/game_main.h"
-extern s32 lbl_801A66C8[];
 /* One collision contact (hit or candidate) of the collision work area, 0x48 bytes. */
 
 
@@ -3415,7 +3414,7 @@ void fn_1_24A4C(fn_1_24A4C_Car *car) {
                     other->flags390 = other->flags390 | 0x200000;
                 }
                 car->flags58c = car->flags58c | 0x80;
-                if (lbl_801A66C8[0] + car->id == 0) {
+                if (lbl_801A66C8 + car->id == 0) {
                     sound_se_play(0xA9092E00);
                     if (car->s475 != -1 && !(car->flags & 0x04000200)) {
                         sound_se_play(0xA9091200);
@@ -6363,7 +6362,7 @@ void fn_1_2BA48(St *p) {
 					fn_1_F7338((s8)p->unk_474, (void *)(2), (void *)(0x1e));
 				}
 			}
-			if (*lbl_801A66C8 + p->unk_4 == 0) {
+			if (lbl_801A66C8 + p->unk_4 == 0) {
 				sound_se_play(0xa9092e00);
 				if ((s8)p->unk_475 != -1 && !(p->unk_0 & 0x4000200)) {
 					sound_se_play(0xa9091200);

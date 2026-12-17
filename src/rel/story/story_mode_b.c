@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/pad_state.h"
 #include "game/race_select.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
@@ -89,7 +90,6 @@ typedef struct StoryPlayerList {
 } StoryPlayerList;
 
 
-extern GamePad lbl_1_bss_9F8[4];
 
 extern s16 fn_1_3F0C8(void);
 extern u8 fn_1_86810(int);
@@ -151,8 +151,6 @@ extern u32 lbl_1_bss_6F23C;
 #include "game/story_progress.h"
 // lbl_1_bss_6EAD0: .bss size 0x708, 6 refs from game.c (its first word is used here)
 #include "game/sound_streams.h"
-typedef struct { u32 unk_0; u8 pad_4[0xE]; } SoundFlags;
-extern SoundFlags lbl_1_bss_6EAB4;
 
 #if VERSION != VERSION_JPN
 const GXColor black = {0, 0, 0, 0};
@@ -1155,7 +1153,7 @@ for(i=first;i<=end;i++) {
 #endif
                 sound_bgm_play(handle,(u8)value);
             break;
-        case 2: lbl_1_bss_6EAB4.unk_0|=value;break;
+        case 2: lbl_1_bss_6EAB4|=value;break;
         }
         break;
     }

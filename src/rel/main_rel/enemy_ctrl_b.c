@@ -1,4 +1,5 @@
 #include "msl/math.h"
+#include "game/name_tables.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/camera_view.h"
 #include "dol/mathutil.h"
@@ -65,7 +66,6 @@ extern Obj_1_data_3D928 lbl_1_data_3D928;
 extern u32 lbl_1_data_3D670;
 
 // lbl_1_data_20D1C: .data size 0xB4, 2 refs from enemy_ctrl.c
-extern u8 lbl_1_data_20D1C[0xB4];
 
 // lbl_1_bss_9C: .bss size 0x1, 2 refs from enemy_ctrl.c
 #include "game/story_progress.h"
@@ -897,7 +897,6 @@ extern void *fn_1_EB0D8(u32 i);
 extern void fn_8006F78C(Fn183D28Vec3 *, Sig_fn_8006F78C_Fn8006F78CData *, f32);
 extern f64 pow(f64, f64);
 
-extern u8 lbl_1_data_2BD54[0xA68];
 
 extern const f64 lbl_1_rodata_5C00;
 extern f32 lbl_8006D188(s32);
@@ -3678,7 +3677,7 @@ static void fn_1_D0428_course_name(f32 alpha) {
     d = (232.0f - lbl_1_data_3D558) * 0.04;
     lbl_1_data_3D558 = lbl_1_data_3D558 + d;
     course = CLAMP(fn_1_7B054(), 0, 110); /* 111 courses x 6 languages of name pointers */
-    fn_1_CFCA4(lbl_1_data_3D558, 210.0f, ((const char **)(lbl_1_data_2BD54 + course * 0x18))[lbl_801A66B4], alpha);
+    fn_1_CFCA4(lbl_1_data_3D558, 210.0f, lbl_1_data_2BD54[course][lbl_801A66B4], alpha);
 }
 /* fzgx:end fn_1_CFB28 */
 

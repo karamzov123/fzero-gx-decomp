@@ -24,7 +24,7 @@ All 7 remaining data units are hand-owned, typed data-only TUs (zero generated `
 ## Open R5–R7 items
 
 - **R5 (`unk_views`: 1):** `src/rel/main_rel/memcard.c:10237` (`fn_1_B40C0`); removing the cast shrinks `fn_1_B40C0` by 8 bytes due to MWCC CSE.
-- **R5 (`offset_views`: 2,447, `ptr_to_int`: 139, REL game code; measured 2026-12-17, first count 2,719):** `unk_views`/`addr_to_int` only
+- **R5 (`offset_views`: 2,421, `ptr_to_int`: 139, REL game code; measured 2026-12-17, first count 2,719):** `unk_views`/`addr_to_int` only
   caught two spellings. Dereferences of a cast at a constant offset (`*(u32 *)(sound + 0x38)`, `*(f32 *)((u8 *)obj + 8)`)
   are layouts not typed yet, and many hold pointers in `u32`, which a port to another pointer size cannot keep. Largest:
   memcard.c, coli_b.c, effect.c, accessory.c, rob.c, bg_cas_d.c, effect_car.c, sel_static_disp.c. Some sites are
@@ -64,6 +64,14 @@ All 7 remaining data units are hand-owned, typed data-only TUs (zero generated `
   fn_10_E034 and fn_10_13ECC, which keep the byte form; `player = &players[port]; player->car = 6` gives the
   `add; sth 0xE` that `players[port].car = 6` (`sthx`) does not. Left there: `SelTbl`/`item` byte walks of one
   `RaceSelectCourse` and `MachineMenuSlot` strides in sel_static.c.
+  Then twelve smaller shared objects, 50 files: the per-port pad arrays (`PADStatus`, `PadPortAxes`, `PadAxisValues` in
+  `pad_state.h`), `light.h` (`LightDef`), `movie_display.h` (`MovieDisplay`), `scene_models.h` (the `init/*.gma`
+  archives are `AvModelArchive *[7]`, so every `+ 8`/`+ n * 8` walk is `->entries[n].model`), `name_tables.h`
+  (character file names `char *[45]`, course names `char *[111][6]`), `rel_module.h` and two scalars. Retail fixes
+  two signs in `MovieDisplay`: movie.c reads `skip_mask` with `extsb`, title.c compares `skipped` with `cmpwi`.
+  `fn_1_1461C8` needs `table[(s32)idx][lang]` with its u8 index. `structs.py` takes owned types from one table,
+  `OWNED_HEADERS`. Next of the same kind: `lbl_1_bss_38458` (efcmdl.gma) and `lbl_1_bss_38454` (common.gma) are also
+  `AvModelArchive *`, read through `unk_8 + n` in some 16 files; `lbl_1_bss_A88`/`lbl_1_bss_CC0` (control records).
 - **R6 (`devices`: 45, `lost_code`: 39 stripped-function stand-ins that are not devices (docs/ASM_POLICY.md 3a, owner 2026-12-17), `pragma_setters`: 17 non-SDK):** all 17 non-SDK pragmas audited on shipped MWCC compilers (6 CRI ADX, 2 CRI Sofdec, 3 DOL AV/THP, 6 `main_rel`); remaining devices are CRI ADX compiler-diff workarounds, and documented scheduling/regalloc sites.
 - **R7 (naming & interfaces):** 4,977 of 7,384 functions still `fn_` named (`fn_named` in `tools/scope_metrics.py`); name a collapsed file with `tools/consolidate/name_bundle.py FILE`, apply with `fzgx rename --map MAP` then `tools/consolidate/rename_regions.py MAP`; pasted `/* begin ... */` header blocks in `src/` are now at 0.
 

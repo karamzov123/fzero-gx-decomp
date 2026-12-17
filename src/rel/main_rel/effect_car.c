@@ -312,7 +312,6 @@ struct EffectCar {
     u32 field_34;
 };
 #include "game/game_main.h"
-extern u32 lbl_801A66C8;
 extern f32 fn_1_8652C(int index);
 extern s32 fn_1_66B8(void *, f32);
 extern void fn_1_6C87C(Fn1_6C87CCar *car, Fn1_6C87CVec *dir, f32 arg2);

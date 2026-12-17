@@ -163,7 +163,7 @@ extern u32 lbl_1_bss_71808;
 extern u8 lbl_1_bss_718B1;
 
 // lbl_1_data_2BD54: .data size 0xA68, 2 refs from memcard.c
-extern u8 lbl_1_data_2BD54[0xA68];
+extern char *lbl_1_data_2BD54[111][6];
 
 // lbl_1_bss_7A380: .bss size 0x8, 2 refs from memcard.c
 extern u32 lbl_1_bss_7A380;

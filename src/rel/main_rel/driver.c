@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sum of squares of the math library's inline-asm kernels. */
 #include "types.h"
+#include "game/rel_module.h"
 #include "rel/main_rel/objput_api.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
@@ -514,9 +515,9 @@ static inline void driver_copy_textures(Entry *entry, s32 variant) {
             }
             if (index >= 0) {
                 if (variant == 0) {
-                    sprintf(buffer, driver_texture_format, ((char **)lbl_1_data_20D1C)[index]);
+                    sprintf(buffer, driver_texture_format, lbl_1_data_20D1C[index]);
                 } else {
-                    sprintf(buffer, driver_texture_variant_format, ((char **)lbl_1_data_20D1C)[index], variant);
+                    sprintf(buffer, driver_texture_variant_format, lbl_1_data_20D1C[index], variant);
                 }
                 resource = fn_1_D3884(buffer);
                 fn_80008BA8((void *)fn_80071470((u32)slot->unk_108->unk_8, 0),
@@ -937,7 +938,7 @@ void fn_1_A7E60(s8 arg0, s8 arg1, FnA7E60Object *object, s32 arg3, void *arg4) {
     }
 
     fn_1_12AB38("chara");
-    format_value = ((s32 *)lbl_1_data_20D1C)[index];
+    format_value = (s32)lbl_1_data_20D1C[index];
     sprintf(buffer, driver_texture_format, format_value);
     object->unk_108 = fn_1_12AC00(buffer);
     sprintf(buffer, "%s_100.gma", format_value);
@@ -1144,7 +1145,6 @@ void fn_1_A8528(void *arg0, void *arg1) {
 extern void (*lbl_1_bss_7168C)(void);
 extern void (*lbl_1_bss_7167C)(void);
 extern void (*lbl_1_bss_71680)(void);
-extern void (*lbl_1_bss_71684)(void);
 extern void (*lbl_1_bss_71688)(void);
 
 
@@ -1200,7 +1200,6 @@ void fn_1_A861C(FnA861CCamera *cam, FnA861CVehicle *veh)
 extern void (*lbl_1_bss_7168C)(void);
 extern void (*lbl_1_bss_7167C)(void);
 extern void (*lbl_1_bss_71680)(void);
-extern void (*lbl_1_bss_71684)(void);
 extern void (*lbl_1_bss_71688)(void);
 
 /* The TU's shared literal pool (lbl_1_rodata_4A28 .. +0x58) in retail order, so the

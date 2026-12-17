@@ -1,19 +1,8 @@
 #include "types.h"
+#include "game/light.h"
 #include "dolphin/os/OSError.h"
 #include "ppc_intrinsics.h"
 
-/* A light definition (0x34 bytes): position, direction, two colours and the spot/distance setup. */
-typedef struct {
-    f32 pos[3];
-    f32 dir[3];
-    u8 color[4];
-    u8 ambient[4];
-    u8 kind;
-    f32 distance;
-    f32 brightness;
-    f32 unk_2C;
-    f32 cutoff;
-} LightDef;
 
 /* A light definition with the definition it is used with. */
 typedef struct {

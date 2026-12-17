@@ -1,5 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "game/light.h"
+#include "game/scene_models.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
@@ -150,26 +152,6 @@ typedef struct {
     u8 pad_1A[0x26];
     CustomizeTexture textures[1];
 } CustomizeShape;
-typedef struct {
-    CustomizeShape *shape;
-    char *name;
-} CustomizeShapeEntry;
-typedef struct {
-    u8 pad_0[8];
-    CustomizeShapeEntry *entries;
-} CustomizeShapeFile;
-extern struct {
-    u8 pad_0[0xC];
-    CustomizeShapeFile *file;
-    u8 pad_10[0x44];
-} lbl_1_bss_38460;
-/* the scene light */
-typedef struct {
-    u32 unk_0[3];
-    Vec3 direction;
-    u32 unk_18[7];
-} Light1E5C0;
-extern Light1E5C0 lbl_1_data_1E5C0;
 
 typedef struct {
     s16 unk_0;  // 2 loads, 7 stores
@@ -631,20 +613,20 @@ Obj_3_bss_A2468 lbl_3_bss_A2468;
 
 /* Loads the scene light turned 45 degrees about the vertical axis. */
 static void toolkit_b_turn_light(void) {
-    Light1E5C0 *src;
-    Light1E5C0 light;
+    LightDef *src;
+    LightDef light;
     f32 k;
     f32 a;
     f32 b;
 
     src = &lbl_1_data_1E5C0;
     k = 0.7f;
-    a = src->direction.x * k;
-    b = src->direction.y * k;
+    a = src->dir[0] * k;
+    b = src->dir[1] * k;
     light = *src;
-    light.direction.x = a - b;
-    light.direction.y = a + b;
-    light.direction.z = src->direction.z;
+    light.dir[0] = a - b;
+    light.dir[1] = a + b;
+    light.dir[2] = src->dir[2];
     fn_1_F7870(&light);
 }
 
@@ -1394,7 +1376,7 @@ s32 fn_3_1EFE4(void) {
     if (lbl_3_bss_7E23C > 0) {
         switch (item->kind) {
         case 0:
-            shape = lbl_1_bss_38460.file->entries[4].shape;
+            shape = (CustomizeShape *)lbl_1_bss_38460[SCENE_MODELS_CUSTOM]->entries[4].model;
             fn_1_56018(1);
             lbl_8006D784(lbl_801A6D00->unk_60);
             lbl_801A6D00->unk_60[0][3] = (60.0f - lbl_801A66A0 % 120) / 60.0f;
@@ -1448,14 +1430,14 @@ s32 fn_3_1EFE4(void) {
             lbl_8006E14C(0.5f);
             lbl_8006E0B4(0.0f, 0.2f * lbl_8006D188(182.04445f * (lbl_801A66A0 * 4 % 360)), 0.0f);
             fn_80072558();
-            fn_1_55210(lbl_1_bss_38460.file->entries[2].shape);
+            fn_1_55210(lbl_1_bss_38460[SCENE_MODELS_CUSTOM]->entries[2].model);
 
             lbl_8006DCA4();
             mathutil_mtxA_rotate_x(0x2000);
             mathutil_mtxA_rotate_y(182.04445f * (lbl_801A66A0 * 3 % 360));
             lbl_8006E14C(0.5f);
             fn_80072558();
-            fn_1_553C4(lbl_1_bss_38460.file->entries[3].shape, (void *)1);
+            fn_1_553C4(lbl_1_bss_38460[SCENE_MODELS_CUSTOM]->entries[3].model, (void *)1);
             break;
         }
     }
@@ -1468,7 +1450,7 @@ void fn_3_1F81C(void) {
     CustomizeShape *shape;
     CustomizeTexture *texture;
 
-    shape = lbl_1_bss_38460.file->entries[0].shape;
+    shape = (CustomizeShape *)lbl_1_bss_38460[SCENE_MODELS_CUSTOM]->entries[0].model;
     texture = shape->textures;
     for (i = 0; i < shape->texture_count; i++, texture++) {
         if (texture->flags & 0x20000) {
@@ -1793,7 +1775,7 @@ s32 fn_3_20B3C(s16 *selected) {
             lbl_8006E14C(0.5f);
             lbl_8006E0B4(0.0f, 0.2f * lbl_8006D188(182.04445f * (lbl_801A66A0 * 4 % 360)), 0.0f);
             fn_80072558();
-            fn_1_55210(lbl_1_bss_38460.file->entries[1].shape);
+            fn_1_55210(lbl_1_bss_38460[SCENE_MODELS_CUSTOM]->entries[1].model);
         } else if (player->flags & 0x40000000) {
             fn_1_151BDC(player);
             mathutil_mtxA_rotate_y(182.04445f * (lbl_801A66A0 % 360));

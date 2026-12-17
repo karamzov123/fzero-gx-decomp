@@ -1,4 +1,7 @@
 #include "rel/main_rel/course_background.h"
+#include "game/pad_state.h"
+#include "game/light.h"
+#include "game/name_tables.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/heap.h"
 #include "dolphin/gx/GXFunc.h"
@@ -490,14 +493,6 @@ typedef struct {
 } SelCell;
 /* fn_10_13128 */
 typedef struct {
-    u8 pad_0[0x4];
-    s16 unk_4;
-    u8 pad_6[0x8];
-    s16 unk_E;
-    u8 pad_10[0x10];
-} SelSlot;
-/* fn_10_13128 */
-typedef struct {
     u8 pad_0[0x10];
     s16 state;
     u8 pad_12[0xA];
@@ -795,9 +790,7 @@ extern int lbl_1_bss_7180C;
 extern u32 lbl_1_bss_718E0;
 extern s16 lbl_1_bss_8CA26;
 extern s16 lbl_1_bss_962;
-extern u8 lbl_1_bss_9C8[];
 extern const char * lbl_1_data_2AA24[];
-extern const char * lbl_1_data_2BD54[][6];
 extern char * lbl_1_data_418D4[];
 
 extern const u8 lbl_1_rodata_D5B8[];
@@ -972,7 +965,6 @@ extern void fn_1_870BC(fn_1_568F8_Data *, s8, fn_1_568F8_Data *, s32, u8, f32);
 extern s16 lbl_10_data_458;
 extern void fn_1_14E2DC(u32, s16, f32);
 extern u8 lbl_10_bss_4EEC0[10368];
-extern u32 lbl_1_data_1E5C0;
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void fn_1_13C134(void);
@@ -1910,7 +1902,7 @@ void fn_10_E45C(void) {
     if ((lbl_1_bss_8B3A0.flags & 0x200) == 0) {
         found = 0;
         for (i = 0; i < 4; i++) {
-            if ((s8)lbl_1_bss_9C8[i * 12 + 10] != -1 &&
+            if (lbl_1_bss_9C8[i].err != -1 &&
                 PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (i + 1) & 31, 31, 31) &&
                 (((fn_10_18A50_Pad *)&lbl_1_bss_9F8)[i].unk_0 >> 8) & 1) {
                 found = 1;
@@ -2301,7 +2293,7 @@ void fn_10_F57C(void) {
             fn_1_4955C((0.666666687f), (0.666666687f));
             fn_1_496FC((320.0f), (278.0f));
             fn_1_4954C((9.99999975e-05f));
-            fn_1_4A0D8((const char *)(*(u8 * (*)[][6])&lbl_1_data_2BD54)[state2->unk_90][lbl_801A66B4]);
+            fn_1_4A0D8(lbl_1_data_2BD54[state2->unk_90][lbl_801A66B4]);
             fn_1_49410();
             fn_1_494DC(0x2a);
             fn_1_49738(fn_1_5233C);
@@ -5359,7 +5351,7 @@ void fn_10_18A50(const RaceSelect *arg0, s32 y) {
     if (fn_1_12F028(id) >= 2) {
         v10 = arg0->unk_E0[arg0->port];
         for (v6 = 0; v6 < 4; v6++) {
-            if ((s8)lbl_1_bss_9C8[v6 * 12 + 10] != -1 &&
+            if (lbl_1_bss_9C8[v6].err != -1 &&
                 (PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (v6 + 1) & 31, 31, 31))) {
                 if (PAD_BIT(fn_10_18A50_pads[v6].unk_10, 1) || PAD_BIT(fn_10_18A50_pads[v6].unk_12, 1) ||
                     PAD_BIT(fn_10_18A50_pads[v6].unk_10, 0) || PAD_BIT(fn_10_18A50_pads[v6].unk_12, 0)) {

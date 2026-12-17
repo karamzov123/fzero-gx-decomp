@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
 #include "fpscr.h"
+#include "game/scene_models.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/sound_se.h"
@@ -163,20 +164,6 @@ typedef struct {
     s16 unk_C;
 } BgCommonModels;
 
-/* the common model list (lbl_1_bss_38460): bg_common reads the second entry's model */
-typedef struct {
-    u8 pad_0[0x8];
-    u32 unk_8;
-} BgModelListEntry;
-
-typedef struct {
-    u32 unk_0;
-    BgModelListEntry *unk_4;
-    BgModelListEntry *unk_8;
-    u8 pad_C[0x10];
-} BgModelList;
-
-extern BgModelList lbl_1_bss_38460;
 
 extern void fn_1_10576C(void);
 
@@ -1409,7 +1396,7 @@ extern void fn_80077BBC(s32);
 void StarterDisp(void) {
     Vec *p_lbl_1_data_3F2EC;
     ClothBoxFace *p_lbl_1_data_3F28C;
-    BgModelList *p_lbl_1_bss_38460;
+    AvModelArchive **p_lbl_1_bss_38460;
     u8 *state;
     s32 v3;
     s32 v19;
@@ -1452,7 +1439,7 @@ void StarterDisp(void) {
     }
     fn_80072864(0);
     fn_1_56000(1, 1, 1);
-    p_lbl_1_bss_38460 = &lbl_1_bss_38460;
+    p_lbl_1_bss_38460 = lbl_1_bss_38460;
     v19 = 0;
     goto loop_test; /* Test the pass limit before the first iteration. */
     do {
@@ -1471,27 +1458,27 @@ void StarterDisp(void) {
                 mathutil_mtxA_rotate_x((s16)(((lbl_801A66A0 % 300) << 16) / 300));
                 if (v3) lbl_8006E0B4(2.3f, 0.0f, 0.0f);
                 fn_80072558();
-                fn_1_556B8((void *)*(u32 *)(p_lbl_1_bss_38460->unk_8->unk_8 + 8));
+                fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[1].model);
             }
             lbl_8006DBE4();
             mathutil_mtxA_rotate_x((s16)(-((lbl_801A66A0 % 300) << 16) / 300));
             if (v3) lbl_8006E0B4(2.3f, 0.0f, 0.0f);
             fn_80072558();
-            fn_1_556B8((void *)*(u32 *)(p_lbl_1_bss_38460->unk_8->unk_8 + 16));
+            fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[2].model);
             lbl_8006DBE4();
             mathutil_mtxA_rotate_x((s16)(-((lbl_801A66A0 % 100) << 16) / 100));
             if (v3) lbl_8006E0B4(2.3f, 0.0f, 0.0f);
             fn_80072558();
-            fn_1_556B8((void *)*(u32 *)(p_lbl_1_bss_38460->unk_8->unk_8 + 24));
+            fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[3].model);
             lbl_8006DBE4();
             mathutil_mtxA_rotate_x((s16)(((lbl_801A66A0 % 60) << 16) / 60));
             if (v3) lbl_8006E0B4(2.3f, 0.0f, 0.0f);
             fn_80072558();
-            fn_1_556B8((void *)*(u32 *)(p_lbl_1_bss_38460->unk_8->unk_8 + 32));
+            fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[4].model);
             lbl_8006DBE4();
             if (v3) lbl_8006E0B4(2.3f, 0.0f, 0.0f);
             fn_80072558();
-            fn_1_556B8((void *)*(u32 *)(p_lbl_1_bss_38460->unk_8->unk_8 + 40));
+            fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[5].model);
         }
         if (v19 == 0) {
             lbl_8006D758();
@@ -1500,18 +1487,18 @@ void StarterDisp(void) {
             mathutil_mtxA_rotate_x((182.04445f * *(f32 *)(state + 120)));
             if (v3) lbl_8006E0B4(2.3f, 0.0f, 0.0f);
             fn_80072558();
-            fn_1_556B8((void *)*(u32 *)(p_lbl_1_bss_38460->unk_8->unk_8 + 48));
+            fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[6].model);
         } else if (v19 == 2) {
             lbl_8006D758();
             fn_1_560F0(0, lbl_801A6D00->mtxA);
             lbl_8006DBE4();
             mathutil_mtxA_rotate_x((182.04445f * *(f32 *)(state + 120)));
             fn_80072558();
-            fn_1_556B8((void *)*(u32 *)(p_lbl_1_bss_38460->unk_8->unk_8 + 144));
+            fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[18].model);
             lbl_8006DBE4();
             mathutil_mtxA_rotate_x((182.04445f * *(f32 *)(state + 120)));
             fn_80072558();
-            fn_1_556B8((void *)*(u32 *)(p_lbl_1_bss_38460->unk_8->unk_8 + 56));
+            fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[7].model);
         } else if (v19 == 1) {
             lbl_8006D7F4(1.0f, 0.0f, 0.0f);
             lbl_8006E15C(-1.0f, 1.0f, 1.0f);
@@ -1520,7 +1507,7 @@ void StarterDisp(void) {
             mathutil_mtxA_rotate_x((182.04445f * *(f32 *)(state + 120)));
             if (v3) lbl_8006E0B4(2.3f, 0.0f, 0.0f);
             fn_80072558();
-            fn_1_556B8((void *)*(u32 *)(p_lbl_1_bss_38460->unk_8->unk_8 + 48));
+            fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[6].model);
         }
         lbl_8006DB30();
         if (v19 == 1) fn_80077BBC(0);
@@ -1624,9 +1611,9 @@ void fn_1_10576C(void) {
         v8 = *(u32 *)((u8 *)*(u32 *)(v1->unk_8 + 8) + 8);
         v9 = v8 + 64;
         if (fn_1_3F114() - 1 <= *(s32 *)((u8 *)v7 + 284) && fn_1_3F114() != 0)
-            v10 = *(u32 *)((u8 *)lbl_1_bss_38460.unk_8->unk_8 + 96);
+            v10 = (u32)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[12].model;
         else
-            v10 = *(u32 *)((u8 *)lbl_1_bss_38460.unk_8->unk_8 + 88);
+            v10 = (u32)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[11].model;
         v4 = *(u32 *)(v10 + 36);
         i = 0;
         while (i < *(u16 *)(v8 + 24)) {
@@ -1649,7 +1636,7 @@ void fn_1_10576C(void) {
             else v21 = fn_1_3F114() - *(s32 *)((u8 *)v7 + 284) - 1;
             v21 = loc_8.a[v21];
         } else v21 = loc_8.a[9];
-        v10 = *(u32 *)((u8 *)lbl_1_bss_38460.unk_8->unk_8 + (v21 << 3));
+        v10 = (u32)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[v21].model;
         v10 = *(u32 *)(v10 + 36);
         v11 = 0;
         while (v11 < *(u16 *)(v12 + 24)) {
@@ -1988,7 +1975,7 @@ void fn_1_10688C(void) {
     u8 info[0x5C];
     fn_1_10688C_Model *models[2];
     s32 j;
-    u32 *set;
+    AvModelEntry *set;
     fn_1_10688C_Model *model;
     s16 k;
     s16 i;
@@ -2034,9 +2021,9 @@ void fn_1_10688C(void) {
     lbl_1_bss_85B88 = 0;
     lbl_1_bss_85B89 = 0;
     lbl_1_bss_854C8 = 1;
-    set = (u32 *)lbl_1_bss_38460.unk_8->unk_8;
-    models[0] = (fn_1_10688C_Model *)set[0x30 / 4];
-    models[1] = (fn_1_10688C_Model *)set[0x38 / 4];
+    set = lbl_1_bss_38460[SCENE_MODELS_RACE]->entries;
+    models[0] = (fn_1_10688C_Model *)set[6].model;
+    models[1] = (fn_1_10688C_Model *)set[7].model;
     for (j = 0; j < 2; j++) {
         model = models[j];
         tex = model->unk_40;

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/name_tables.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/camera_view.h"
@@ -25,7 +26,6 @@ u32 lbl_1_bss_7ACE8 = 0;
 u32 lbl_1_bss_7ACEC;
 u32 lbl_1_bss_7ACF0;
 
-extern u32 lbl_1_data_20D1C[];
 extern u32 fn_80008F88(void*, u32);
 extern void fn_1_D2F50(void);
 extern void fn_80071718(u32);
@@ -90,7 +90,7 @@ s32 fn_1_D123C(u8 arg0) {
     sid = (s8)arg0;
     v1 = fn_1_12C7B8(fn_1_86690(sid));
     ptr = fn_1_868C0(sid);
-    v4 = lbl_1_data_20D1C[(s16)fn_1_12C930(v1)];
+    v4 = (u32)lbl_1_data_20D1C[(s16)fn_1_12C930(v1)];
     f = *(s16 *)((u8 *)ptr + 0x3B8);
     v5 = f;
     v5 %= 4;
@@ -266,7 +266,7 @@ void fn_1_D19B8(u8 *arg0) {
     fn_1_465D0("face_tpl.arc", 3);
     i = 0;
     while (i < (s8)fn_1_86624()) {
-        v1 = lbl_1_data_20D1C[(s16)fn_1_12C930((s8)fn_1_12C7B8(fn_1_86690(i)))];
+        v1 = (u32)lbl_1_data_20D1C[(s16)fn_1_12C930((s8)fn_1_12C7B8(fn_1_86690(i)))];
         fn_1_868C0(i);
         v2 = 31 - PPC_CNTLZW((s8)*arg0);
         v3 = v2;

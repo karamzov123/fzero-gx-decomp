@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/name_tables.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/frustum.h"
@@ -4535,7 +4536,7 @@ void fn_1_8F198(Fn1_8F198_Object *obj, s32 idx, u32 mask, u32 mask2) {
     u32 orig;
     u32 total;
 
-    name = ((char **)(((u8 *)lbl_1_data_20D1C)))[idx];
+    name = lbl_1_data_20D1C[idx];
     if (mask == 0) {
         mask = 0x80000000;
     }

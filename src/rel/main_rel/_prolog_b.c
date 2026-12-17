@@ -16,34 +16,8 @@ typedef struct {
     s8 y;
 } StickPoint;
 
-typedef struct InputAxes {
-    s8 stickX;
-    s8 stickY;
-    s8 substickX;
-    s8 substickY;
-    u8 triggerLeft;
-    u8 triggerRight;
-    u8 analogA;
-    u8 analogB;
-} InputAxes;
 
-typedef struct InputPortAxes {
-    InputAxes unk_0;
-    InputAxes unk_8;
-} InputPortAxes;
 
-typedef struct InputPad {
-    u16 button;
-    s8 stickX;
-    s8 stickY;
-    s8 substickX;
-    s8 substickY;
-    u8 triggerLeft;
-    u8 triggerRight;
-    u8 analogA;
-    u8 analogB;
-    s8 err;
-} InputPad;
 
 typedef struct InputControl {
     u8 unk_0;
@@ -87,10 +61,10 @@ extern u32 fn_1_1DF0(u16 *state, s8 *values, u32 flags);
 extern s8 fn_1_1FE8(u16 *arg0, struct fn_1_1FE8_Arg1 *arg1, u32 arg2, s8 arg3);
 extern void fn_1_15659C();
 extern void fn_1_1304(Sig_fn_8001CF80_PADStatus *pads);
-extern void PADClamp(InputPad *pads);
+extern void PADClamp(PADStatus *pads);
 extern void fn_1_1C00(const u8 *values, u32 flags, u16 *result);
 extern s32 fn_1_3FC28(void);
-extern void fn_1_21E4(InputAxes *axes);
+extern void fn_1_21E4(PadAxes *axes);
 extern void fn_1_F2820(InputControl *controls, u8 *newly, u8 *previous);
 extern void fn_1_2F04(void);
 extern s32 fn_1_D357C(void);
@@ -170,13 +144,13 @@ u32 lbl_1_bss_978 __attribute__((aligned(8))) = 0;
 u32 lbl_1_bss_97C = 0;
 u32 lbl_1_bss_980[4] __attribute__((aligned(8)));
 u16 lbl_1_bss_990[4] __attribute__((aligned(8)));
-InputPad lbl_1_bss_998[4];
-InputPad lbl_1_bss_9C8[4] __attribute__((aligned(8)));
+PADStatus lbl_1_bss_998[4];
+PADStatus lbl_1_bss_9C8[4] __attribute__((aligned(8)));
 GamePad lbl_1_bss_9F8[4];
-InputPortAxes lbl_1_bss_A48[4];
+PadPortAxes lbl_1_bss_A48[4];
 InputControl lbl_1_bss_A88[4];
 u8 lbl_1_bss_AA0[0x150] __attribute__((aligned(8)));
-f32 lbl_1_bss_BF0[32];
+PadAxisValues lbl_1_bss_BF0[4];
 PadAnalog lbl_1_bss_C70[4];
 u8 lbl_1_bss_CC0[4] __attribute__((aligned(8)));
 static u8 lbl_1_bss_CC4[4][13];
@@ -644,9 +618,9 @@ static const u8 lbl_1_rodata_CC[10][3] = {
 
 /* per port: the button words and the stick bytes */
 static void input_update_buttons(void) {
-    InputPad *pad;
+    PADStatus *pad;
     GamePad *buttons;
-    InputPortAxes *stick;
+    PadPortAxes *stick;
     u32 port;
 
     fn_1_1304((Sig_fn_8001CF80_PADStatus *)lbl_1_bss_998);
@@ -655,24 +629,24 @@ static void input_update_buttons(void) {
 
     pad = lbl_1_bss_998;
     buttons = lbl_1_bss_9F8;
-    stick = ((InputPortAxes *)&lbl_1_bss_A48);
+    stick = lbl_1_bss_A48;
     for (port = 0; port < 4; port++) {
         buttons->prev = buttons->held;
         buttons->held.buttons = pad->button;
         buttons->pressed.buttons = buttons->held.buttons & ~buttons->prev.buttons;
         buttons->released.buttons = buttons->prev.buttons & ~buttons->held.buttons;
         fn_1_1C00((const u8 *)pad, buttons->prev.analog, &buttons->held.analog);
-        stick->unk_8 = stick->unk_0;
+        stick->prev = stick->held;
         buttons->pressed.analog = buttons->held.analog & ~buttons->prev.analog;
         buttons->released.analog = buttons->prev.analog & ~buttons->held.analog;
-        stick->unk_0.stickX = pad->stickX;
-        stick->unk_0.stickY = pad->stickY;
-        stick->unk_0.substickX = pad->substickX;
-        stick->unk_0.substickY = pad->substickY;
-        stick->unk_0.triggerLeft = pad->triggerLeft;
-        stick->unk_0.triggerRight = pad->triggerRight;
-        stick->unk_0.analogA = pad->analogA;
-        stick->unk_0.analogB = pad->analogB;
+        stick->held.stickX = pad->stickX;
+        stick->held.stickY = pad->stickY;
+        stick->held.substickX = pad->substickX;
+        stick->held.substickY = pad->substickY;
+        stick->held.triggerLeft = pad->triggerLeft;
+        stick->held.triggerRight = pad->triggerRight;
+        stick->held.analogA = pad->analogA;
+        stick->held.analogB = pad->analogB;
         pad++;
         buttons++;
         stick++;
@@ -822,7 +796,7 @@ static BOOL is_pressed(u8 a) {
     return a > 0.1;
 }
 
-static inline BOOL button_combo(u16 *state, InputAxes *axes, u16 flags) {
+static inline BOOL button_combo(u16 *state, PadAxes *axes, u16 flags) {
     u16 v;
     u32 bits;
     u32 n;
@@ -864,12 +838,12 @@ static inline BOOL button_combo(u16 *state, InputAxes *axes, u16 flags) {
     return FALSE;
 }
 
-void fn_1_21E4(InputAxes *axes) {
+void fn_1_21E4(PadAxes *axes) {
     u32 i;
     GamePad *buttons;
-    InputAxes *out;
+    PadAxes *out;
     InputControl *control;
-    InputPad *pad;
+    PADStatus *pad;
     const InputConfig *cfg;
     s32 dir;
 
@@ -883,7 +857,7 @@ void fn_1_21E4(InputAxes *axes) {
     for (i = 0; i < 4; i++, pad++, buttons++, control++, out++) {
         if (pad->err == -1) {
             fn_80008BEC(control, 0, sizeof(InputControl));
-            fn_80008BEC(out, 0, sizeof(InputAxes));
+            fn_80008BEC(out, 0, sizeof(PadAxes));
             continue;
         }
         out->triggerLeft = CLAMP(pad->triggerLeft - 16, 0, 184) * 0.54347825f;
@@ -963,19 +937,16 @@ u16 padE;
 u16 out0;
 u16 out1;
 } Fn1_2F04_Bits;
-typedef struct InputAxisFloats {
-    f32 value[8];
-} InputAxisFloats;
 
 /* per port: the record bytes and the stick values as floats */
-static void input_update_floats(InputAxes *src, InputPad *pad) {
+static void input_update_floats(PadAxes *src, PADStatus *pad) {
     InputControl *control;
-    InputAxisFloats *axis;
+    PadAxisValues *axis;
     PadAnalog *value;
     u32 port;
 
     control = ((InputControl *)&lbl_1_bss_A88);
-    axis = (InputAxisFloats *)lbl_1_bss_BF0;
+    axis = lbl_1_bss_BF0;
     value = lbl_1_bss_C70;
     for (port = 0; port < 4; port++) {
         value->steer = control->unk_1 / 100.0f;
@@ -984,16 +955,16 @@ static void input_update_floats(InputAxes *src, InputPad *pad) {
         value->pitch = control->unk_4 / 100.0f;
         value->side = control->unk_5 / 100.0f;
         if (pad->err == -1) {
-            fn_80008BEC(axis, 0, sizeof(InputAxisFloats));
+            fn_80008BEC(axis, 0, sizeof(PadAxisValues));
         } else {
-            axis->value[0] = src->stickX / 100.0f;
-            axis->value[1] = src->stickY / 100.0f;
-            axis->value[2] = src->substickX / 100.0f;
-            axis->value[3] = src->substickY / 100.0f;
-            axis->value[4] = src->triggerLeft / 100.0f;
-            axis->value[5] = src->triggerRight / 100.0f;
-            axis->value[6] = src->analogA / 100.0f;
-            axis->value[7] = src->analogB / 100.0f;
+            axis->stickX = src->stickX / 100.0f;
+            axis->stickY = src->stickY / 100.0f;
+            axis->substickX = src->substickX / 100.0f;
+            axis->substickY = src->substickY / 100.0f;
+            axis->triggerLeft = src->triggerLeft / 100.0f;
+            axis->triggerRight = src->triggerRight / 100.0f;
+            axis->analogA = src->analogA / 100.0f;
+            axis->analogB = src->analogB / 100.0f;
         }
         pad++;
         src++;
@@ -1159,9 +1130,9 @@ void fn_1_3238(void) {
 
 void fn_1_3308(void) {
     u8 previous[4];
-    InputAxes axes[4];
+    PadAxes axes[4];
     u8 *prev;
-    InputPad *raw;
+    PADStatus *raw;
 
     input_update_buttons();
 

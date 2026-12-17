@@ -1,4 +1,8 @@
 #include "rel/main_rel/machine_display.h"
+#include "game/light.h"
+#include "game/scene_models.h"
+#include "game/name_tables.h"
+#include "game/rel_module.h"
 #include "game/race_select.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/objput_api.h"
@@ -32,7 +36,6 @@ typedef struct PPScene {
 #include "game/game_main.h"
 
 
-extern GamePad lbl_1_bss_9F8[4];
 
 #include "game/pad.h"
 extern f32 lbl_8006D188(s16);
@@ -47,16 +50,6 @@ typedef struct PPVec {
     f32 z;
 } PPVec;
 
-/* the light state the camera setup copies and scales */
-typedef struct PPLight {
-    u32 unk_0[3];
-    f32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    u32 unk_18[7];
-} PPLight;
-extern PPLight lbl_1_data_1E5C0;
-
 /* camera eye and target */
 typedef struct PPCamera {
     u32 unk_0;
@@ -66,7 +59,7 @@ typedef struct PPCamera {
 } PPCamera;
 
 extern void fn_8006F038(PPVec *, PPVec *, s16);
-extern void fn_1_F7870(PPLight *);
+extern void fn_1_F7870(LightDef *);
 extern void fn_1_151BDC(void *);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s16);
@@ -75,7 +68,6 @@ extern s16 lbl_1_bss_962;
 extern s16 lbl_1_bss_96A;
 extern void *lbl_1_bss_7167C[];
 extern void *lbl_1_bss_71680;
-extern void *lbl_1_bss_71684[];
 extern void *lbl_1_bss_71688;
 extern void *lbl_1_bss_7168C;
 #include "game/sound_streams.h"
@@ -117,7 +109,6 @@ typedef struct fn_14_1090_Result {
     u32 unk_4;
 } fn_14_1090_Result;
 #include "game/pad_state.h"
-extern u32 lbl_1_bss_6EAB4;
 extern s32 lbl_1_bss_7180C;
 extern void fn_1_49514(fn_14_1090_Color *);
 extern void fn_1_4CF3C(f32, const char *, ...);
@@ -277,7 +268,6 @@ extern void fn_1_13D02C(void);
 
 extern s32 fn_1_12F228(void);
 extern s32 lbl_1_bss_7180C;
-extern u32 lbl_1_bss_6EAB4;
 extern void fn_1_8F494(fn_14_2C80_Elem *);
 extern s16 fn_1_12CB04(s16);
 extern void fn_1_426C(s32);
@@ -292,20 +282,6 @@ typedef struct PPReward {
     u16 image;
 } PPReward;
 
-struct fn_14_8600_Obj {
-    u8 pad_0[0x8];
-    struct fn_14_8600_Inner *unk_8;
-};
-struct fn_14_8600_Inner {
-    u8 pad_0[0x50];
-    u32 unk_50;
-};
-struct fn_14_8600_Mgr {
-    u8 pad_0[0x10];
-    struct fn_14_8600_Obj *unk_10;
-    struct fn_14_8600_Obj *unk_14;
-};
-extern struct fn_14_8600_Mgr lbl_1_bss_38460;
 extern s32 fn_1_F8334(s16);
 extern void fn_1_F83F0(s16);
 extern void fn_1_F8B50(void);
@@ -618,7 +594,7 @@ void _prolog(void) {
 
     lbl_1_bss_7167C[0] = fn_14_220;
     lbl_1_bss_71680 = fn_14_268;
-    lbl_1_bss_71684[0] = fn_14_2A0;
+    lbl_1_bss_71684 = fn_14_2A0;
 
     lbl_14_bss_14 = (u32)fn_1_45D0(__OSCurrHeap, fn_1_7BA08(0x20, 0x20, 0x40), "pilotpoint.c", 787);
     fn_1_7BA48(lbl_14_bss_14);
@@ -2070,7 +2046,7 @@ s32 fn_14_3AE8(s16 *arg0) {
     s16 slot;
     s16 kind;
     PPVec *at;
-    PPLight light;
+    LightDef light;
     PPVec rot;
     s32 v;
     s32 q;
@@ -2105,11 +2081,11 @@ s32 fn_14_3AE8(s16 *arg0) {
 
     sc = 0.7f;
     light = lbl_1_data_1E5C0;
-    m0 = lbl_1_data_1E5C0.unk_C * sc;
-    m1 = lbl_1_data_1E5C0.unk_10 * sc;
-    light.unk_C = m0 - m1;
-    light.unk_10 = m0 + m1;
-    light.unk_14 = lbl_1_data_1E5C0.unk_14;
+    m0 = lbl_1_data_1E5C0.dir[0] * sc;
+    m1 = lbl_1_data_1E5C0.dir[1] * sc;
+    light.dir[0] = m0 - m1;
+    light.dir[1] = m0 + m1;
+    light.dir[2] = lbl_1_data_1E5C0.dir[2];
     fn_1_F7870(&light);
     fn_1_151BDC(&lbl_14_bss_180);
     lbl_8006DCA4();
@@ -2145,7 +2121,7 @@ s32 fn_14_3DF0(s16 *arg0) {
     s16 id;
     s32 off;
     s16 i;
-    PPLight light;
+    LightDef light;
     f32 sc;
     f32 m0;
     f32 m1;
@@ -2166,11 +2142,11 @@ s32 fn_14_3DF0(s16 *arg0) {
 
     sc = 0.7f;
     light = lbl_1_data_1E5C0;
-    m0 = lbl_1_data_1E5C0.unk_C * sc;
-    m1 = lbl_1_data_1E5C0.unk_10 * sc;
-    light.unk_C = m0 - m1;
-    light.unk_10 = m0 + m1;
-    light.unk_14 = lbl_1_data_1E5C0.unk_14;
+    m0 = lbl_1_data_1E5C0.dir[0] * sc;
+    m1 = lbl_1_data_1E5C0.dir[1] * sc;
+    light.dir[0] = m0 - m1;
+    light.dir[1] = m0 + m1;
+    light.dir[2] = lbl_1_data_1E5C0.dir[2];
     fn_1_F7870(&light);
     lbl_8006DCA4();
 
@@ -2192,8 +2168,8 @@ s32 fn_14_3DF0(s16 *arg0) {
 
 /* fzgx:begin fn_14_4008 */
 s32 fn_14_4008(void) {
-    PPLight *camera;
-    PPLight light;
+    LightDef *camera;
+    LightDef light;
     f32 y;
     f32 x;
     f32 scale;
@@ -2218,12 +2194,12 @@ s32 fn_14_4008(void) {
 
     camera = &lbl_1_data_1E5C0;
     scale = 0.7f;
-    x = camera->unk_C * scale;
-    y = camera->unk_10 * scale;
+    x = camera->dir[0] * scale;
+    y = camera->dir[1] * scale;
     light = *camera;
-    light.unk_C = x - y;
-    light.unk_10 = x + y;
-    light.unk_14 = camera->unk_14;
+    light.dir[0] = x - y;
+    light.dir[1] = x + y;
+    light.dir[2] = camera->dir[2];
     fn_1_F7870(&light);
 
     lbl_8006DCA4();
@@ -2287,7 +2263,7 @@ s32 fn_14_4460(void) {
     s16 id;
     s32 off;
     s16 i;
-    PPLight light;
+    LightDef light;
     f32 sc;
     f32 m0;
     f32 m1;
@@ -2308,11 +2284,11 @@ s32 fn_14_4460(void) {
 
     sc = 0.7f;
     light = lbl_1_data_1E5C0;
-    m0 = lbl_1_data_1E5C0.unk_C * sc;
-    m1 = lbl_1_data_1E5C0.unk_10 * sc;
-    light.unk_C = m0 - m1;
-    light.unk_10 = m0 + m1;
-    light.unk_14 = lbl_1_data_1E5C0.unk_14;
+    m0 = lbl_1_data_1E5C0.dir[0] * sc;
+    m1 = lbl_1_data_1E5C0.dir[1] * sc;
+    light.dir[0] = m0 - m1;
+    light.dir[1] = m0 + m1;
+    light.dir[2] = lbl_1_data_1E5C0.dir[2];
     fn_1_F7870(&light);
     lbl_8006DCA4();
 
@@ -3612,13 +3588,13 @@ void fn_14_8600(void) {
 
     if (lbl_801A66B4 == 5) {
         fn_1_411A4(4);
-        if (lbl_1_bss_38460.unk_10 != NULL) {
-            lbl_14_bss_18 = lbl_1_bss_38460.unk_10->unk_8->unk_50;
+        if (lbl_1_bss_38460[SCENE_MODELS_OPERATION] != NULL) {
+            lbl_14_bss_18 = (u32)lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[10].model;
         }
     } else {
         fn_1_411A4(5);
-        if (lbl_1_bss_38460.unk_14 != NULL) {
-            lbl_14_bss_18 = lbl_1_bss_38460.unk_14->unk_8->unk_50;
+        if (lbl_1_bss_38460[SCENE_MODELS_OPERATION_US] != NULL) {
+            lbl_14_bss_18 = (u32)lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[10].model;
         }
     }
 }
@@ -3638,7 +3614,6 @@ extern s32 fn_1_F8D10(void);
 extern void fn_1_F8D38(s32);
 extern void fn_1_56298(f32, f32, f32, f32);
 extern void fn_1_55FF0(f32);
-extern char *lbl_1_data_2BD54[][6];
 
 static f32 pp_fade = 1.0f;
 static s16 pp_timer = 3720;
@@ -3808,7 +3783,7 @@ void fn_14_8A54(void) {
         }
     }
     if (pp_closed != 0) {
-        PPLight light;
+        LightDef light;
         PPVec eye;
 
         pkt = lbl_1_rodata_26F8;
@@ -3819,9 +3794,9 @@ void fn_14_8A54(void) {
         lbl_8006DCDC();
         {
             f32 k = 0.7f;
-            light.unk_C = lbl_1_data_1E5C0.unk_C * k - lbl_1_data_1E5C0.unk_10 * k;
-            light.unk_10 = lbl_1_data_1E5C0.unk_C * k + lbl_1_data_1E5C0.unk_10 * k;
-            light.unk_14 = lbl_1_data_1E5C0.unk_14;
+            light.dir[0] = lbl_1_data_1E5C0.dir[0] * k - lbl_1_data_1E5C0.dir[1] * k;
+            light.dir[1] = lbl_1_data_1E5C0.dir[0] * k + lbl_1_data_1E5C0.dir[1] * k;
+            light.dir[2] = lbl_1_data_1E5C0.dir[2];
         }
         fn_1_F7870(&light);
         if (pp_frame < 10 && pp_first != 0) {

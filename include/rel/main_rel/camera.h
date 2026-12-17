@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_CAMERA_H
 
 #include "types.h"
+#include "game/pad_state.h"
 #include "game/pad.h"
 #include "rel/main_rel/globals.h"
 
@@ -196,15 +197,7 @@ typedef struct {
 extern Obj_1_data_35B0 lbl_1_data_35B0;
 
 // lbl_1_bss_A48: .bss size 0x40, 2 refs from camera.c
-typedef struct {
-    u8 unk_0;  // 2 loads, 0 stores
-    u8 unk_1;  // 2 loads, 0 stores
-    u8 unk_2;  // 2 loads, 0 stores
-    u8 unk_3;  // 3 loads, 0 stores
-    u8 unk_4;  // 1 loads, 0 stores
-    u8 pad_5[0x3B];
-} Obj_1_bss_A48;
-extern Obj_1_bss_A48 lbl_1_bss_A48;
+extern PadPortAxes lbl_1_bss_A48[4];
 
 // lbl_1_data_35C8: .data size 0x20, 1 refs from camera.c (own data block)
 typedef struct {

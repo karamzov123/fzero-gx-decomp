@@ -1827,11 +1827,6 @@ struct BF198_Arg4 {
 /* fn_1_BF600 */
 struct fn_1_BF600_Copy88 { u32 words[22]; };
 
-/* fn_1_BF9C4 */
-typedef struct {
-    void *unk[6];
-} Fn1BF9C4_Data;
-
 /* fn_1_BFE20 */
 struct fn_1_BFE20_Copy88 {
     u32 unk_0;
@@ -2072,7 +2067,6 @@ extern void *lbl_1_data_2AA24[];
 extern f32 lbl_8006D188(s16);
 #include "game/game_main.h"
 
-extern u32 lbl_801A66C8;
 extern char *strncat(char *, const char *, unsigned long);
 
 void fn_1_AA590(void);
@@ -13551,7 +13545,7 @@ void fn_1_BF9C4(s32 arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4) {
     size = C_5E0 * arg3;
     fn_1_496FC(arg1, arg2 + size);
     fn_1_4954C(arg4);
-    fn_1_4A0D8(((Fn1BF9C4_Data *)lbl_1_data_2BD54)[arg0].unk[lbl_801A66B4]);
+    fn_1_4A0D8(lbl_1_data_2BD54[arg0][lbl_801A66B4]);
 }
 
 /* VIEWS */
@@ -13570,8 +13564,7 @@ void fn_1_BFBF4(s32 arg0, s32 arg3, s32 arg4, f32 arg1, f32 arg2)
 
     fn_1_4954C(arg2);
 
-    fn_1_4CE48(*(Obj_1_bss_4B9CC **)(lbl_1_data_2BD54 + arg0 * 0x18
-                                    + ((4) * lbl_801A66B4)),
+    fn_1_4CE48((Obj_1_bss_4B9CC *)lbl_1_data_2BD54[arg0][lbl_801A66B4],
                VERSION_SELECT(100.0f, 70.0f, 100.0f));
 }
 

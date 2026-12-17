@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/pad_state.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "dolphin/gx/GXFunc.h"
@@ -28,15 +29,7 @@ typedef struct EditWindow {
     u8 pad_19[3];
 } EditWindow;
 
-typedef struct StickInput {
-    f32 x;
-    f32 y;
-    u8 pad[0x18];
-} StickInput;
-
 #include "game/game_main.h"
-extern GamePad lbl_1_bss_9F8[4];
-extern StickInput lbl_1_bss_BF0[];
 
 extern void (*lbl_3_data_3738[18])(EmblemEditor *);
 extern u8 fn_3_19C94(void);
@@ -515,8 +508,8 @@ void fn_3_169B8(void) {
     moved = 0;
     editor = fn_3_14074();
     lbl_3_bss_A2408++;
-    x = lbl_1_bss_BF0[WINDOW.port].x;
-    y = lbl_1_bss_BF0[WINDOW.port].y;
+    x = lbl_1_bss_BF0[WINDOW.port].stickX;
+    y = lbl_1_bss_BF0[WINDOW.port].stickY;
 
     if ((x < -0.25f && lbl_3_bss_A2408 % (WINDOW.zoom + 6) == 0) ||
         (x < -0.6f && lbl_3_bss_A2408 % (WINDOW.zoom + 4) == 0) ||

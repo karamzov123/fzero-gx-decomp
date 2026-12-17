@@ -140,7 +140,7 @@ extern u8 lbl_1_data_26B60[0xB4];
 extern u8 lbl_1_data_26C14[0x13C];
 
 // lbl_1_data_20D1C: .data size 0xB4, 1 refs from car.c (own data block)
-extern u8 lbl_1_data_20D1C[0xB4];
+extern char *lbl_1_data_20D1C[45];
 
 // lbl_1_data_2057C: .data size 0x16, 1 refs from car.c (own data block)
 extern u8 lbl_1_data_2057C[0x16];

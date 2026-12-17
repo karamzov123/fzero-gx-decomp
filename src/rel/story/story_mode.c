@@ -1,4 +1,8 @@
 #include "types.h"
+#include "game/pad_state.h"
+#include "game/movie_display.h"
+#include "game/scene_models.h"
+#include "game/rel_module.h"
 #include "game/race_select.h"
 #include "rel/main_rel/camera_view.h"
 #include "rel/main_rel/load_api.h"
@@ -79,42 +83,6 @@ typedef struct Vec {
     f32 x, y, z;
 } Vec;
 
-typedef struct ModelEntry {
-    void *model;
-    u32 unk_4;
-} ModelEntry;
-
-typedef struct ModelSet {
-    u8 pad_0[8];
-    ModelEntry *entries;
-} ModelSet;
-
-typedef struct Struct38460 {
-    u8 pad_0[0x18];
-    ModelSet *unk_18;
-} Struct38460;
-
-
-/* movie playback parameters in main_rel (lbl_1_bss_58) */
-typedef struct MovieParams {
-    s8 unk_0;
-    u8 unk_1;
-    u8 unk_2;
-    u8 unk_3;
-    u16 unk_4;
-    u16 unk_6;
-    u16 unk_8;
-    u16 unk_A;
-    f32 unk_C;
-    f32 unk_10;
-    u8 unk_14;
-    u8 pad_15;
-    u8 unk_16;
-    s8 unk_17;
-    s16 unk_18;
-    u8 pad_1A[2];
-    u32 unk_1C;
-} MovieParams;
 
 
 typedef struct StoryTime {
@@ -175,8 +143,6 @@ typedef struct GameTask {
 
 
 #include "game/story_progress.h"
-extern MovieParams lbl_1_bss_58;
-extern GamePad lbl_1_bss_9F8[4];
 extern SaveData lbl_1_bss_7F0C0;
 extern CourseResult lbl_1_bss_5138;
 #include "game/system_cursor.h"
@@ -196,9 +162,7 @@ extern u32 lbl_1_bss_71688;
 extern u32 lbl_1_bss_7168C;
 extern void *lbl_1_bss_7167C;
 extern void *lbl_1_bss_71680;
-extern void *lbl_1_bss_71684;
 
-extern Struct38460 lbl_1_bss_38460;
 extern void fn_1_134AD4(void);
 extern void fn_1_13ABA8(u32);
 extern void fn_1_1380F0(const char *);
@@ -275,7 +239,6 @@ extern void sound_bgm_play(void *, u32);
 extern void fn_1_A8F78(void);
 extern void fn_1_C2454(void);
 extern s32 fn_1_C24A4(void);
-extern u32 lbl_1_bss_6EAB4;
 extern u8 fn_1_B7C00(void);
 extern u32 fn_1_C6F8C(u32);
 extern void fn_1_C7224(void);
@@ -4567,7 +4530,7 @@ void _prolog(void) {
         fn_1_F9EB0(0, 0);
     }
     if (lbl_1_bss_964 == 8 && lbl_7_bss_10->mode == 0x89) {
-        if (lbl_1_bss_58.unk_1C & 2) {
+        if (lbl_1_bss_58.skipped & 2) {
             lbl_1_bss_96A = 0x87;
         } else {
             lbl_1_bss_96A = 0x89;
@@ -4945,21 +4908,21 @@ void fn_7_E50(void) {
 
 /* fzgx:begin fn_7_E84 */
 static inline void movie_params_init(void) {
-    lbl_1_bss_58.unk_0 = lbl_801A66B4;
-    lbl_1_bss_58.unk_14 = 7;
-    lbl_1_bss_58.unk_1 = 1;
-    lbl_1_bss_58.unk_2 = 0;
-    lbl_1_bss_58.unk_3 = 0;
-    lbl_1_bss_58.unk_4 = 640;
-    lbl_1_bss_58.unk_6 = 336;
-    lbl_1_bss_58.unk_8 = 0;
-    lbl_1_bss_58.unk_A = 0;
-    lbl_1_bss_58.unk_C = 1.0f;
-    lbl_1_bss_58.unk_10 = 1.0f;
-    lbl_1_bss_58.unk_16 = 0;
-    lbl_1_bss_58.unk_17 = -1;
-    lbl_1_bss_58.unk_18 = -1;
-    lbl_1_bss_58.unk_1C = 0;
+    lbl_1_bss_58.language = lbl_801A66B4;
+    lbl_1_bss_58.skip_mask = 7;
+    lbl_1_bss_58.furigana = 1;
+    lbl_1_bss_58.background = 0;
+    lbl_1_bss_58.kind = 0;
+    lbl_1_bss_58.width = 640;
+    lbl_1_bss_58.height = 336;
+    lbl_1_bss_58.x = 0;
+    lbl_1_bss_58.y = 0;
+    lbl_1_bss_58.scale_x = 1.0f;
+    lbl_1_bss_58.scale_y = 1.0f;
+    lbl_1_bss_58.logo = 0;
+    lbl_1_bss_58.pad_port = -1;
+    lbl_1_bss_58.volume = -1;
+    lbl_1_bss_58.skipped = 0;
 }
 
 void fn_7_E84(void) {
@@ -4967,9 +4930,9 @@ void fn_7_E84(void) {
         strcpy(lbl_1_bss_198[0], lbl_7_bss_14->movie[0]);
         strcpy(lbl_1_bss_198[1], "end");
         movie_params_init();
-        lbl_1_bss_58.unk_14 = 6;
+        lbl_1_bss_58.skip_mask = 6;
         if (lbl_1_data_414 & (0x8000 >> lbl_7_bss_10->chapter)) {
-            lbl_1_bss_58.unk_14 |= 1;
+            lbl_1_bss_58.skip_mask |= 1;
         }
         lbl_1_bss_968 = 8;
         lbl_7_bss_10->mode = 137;
@@ -5362,9 +5325,9 @@ void fn_7_1C30(void) {
         }
         cleared = lbl_1_bss_9C.cleared;
         movie_params_init();
-        lbl_1_bss_58.unk_14 = 4;
+        lbl_1_bss_58.skip_mask = 4;
         if (cleared != 1 || lbl_7_bss_10->difficulty > 0) {
-            lbl_1_bss_58.unk_14 |= 1;
+            lbl_1_bss_58.skip_mask |= 1;
         }
         lbl_1_bss_968 = 8;
     } else {
@@ -5412,32 +5375,32 @@ void fn_7_1DBC(void) {
     strcpy(lbl_1_bss_198[22], "BGMOU_0500_0500");
     strcpy(lbl_1_bss_198[23], "WAIT_1200");
     strcpy(lbl_1_bss_198[24], "end");
-    lbl_1_bss_58.unk_0 = lbl_801A66B4;
-    lbl_1_bss_58.unk_1 = 1;
-    lbl_1_bss_58.unk_2 = 0;
-    lbl_1_bss_58.unk_3 = 0;
-    lbl_1_bss_58.unk_4 = 640;
-    lbl_1_bss_58.unk_6 = 336;
-    lbl_1_bss_58.unk_8 = 0;
-    lbl_1_bss_58.unk_A = 0;
-    lbl_1_bss_58.unk_C = 1.0f;
-    lbl_1_bss_58.unk_10 = 1.0f;
-    lbl_1_bss_58.unk_14 = 7;
-    lbl_1_bss_58.unk_16 = 0;
-    lbl_1_bss_58.unk_17 = -1;
-    lbl_1_bss_58.unk_18 = -1;
-    lbl_1_bss_58.unk_1C = 0;
-    lbl_1_bss_58.unk_C = 0.5f;
-    lbl_1_bss_58.unk_10 = 0.5f;
-    lbl_1_bss_58.unk_8 = 136;
-    lbl_1_bss_58.unk_A = 0;
-    lbl_1_bss_58.unk_0 = -1;
-    lbl_1_bss_58.unk_1 = 0;
-    lbl_1_bss_58.unk_3 = 2;
-    lbl_1_bss_58.unk_18 = 0;
-    lbl_1_bss_58.unk_14 = 4;
+    lbl_1_bss_58.language = lbl_801A66B4;
+    lbl_1_bss_58.furigana = 1;
+    lbl_1_bss_58.background = 0;
+    lbl_1_bss_58.kind = 0;
+    lbl_1_bss_58.width = 640;
+    lbl_1_bss_58.height = 336;
+    lbl_1_bss_58.x = 0;
+    lbl_1_bss_58.y = 0;
+    lbl_1_bss_58.scale_x = 1.0f;
+    lbl_1_bss_58.scale_y = 1.0f;
+    lbl_1_bss_58.skip_mask = 7;
+    lbl_1_bss_58.logo = 0;
+    lbl_1_bss_58.pad_port = -1;
+    lbl_1_bss_58.volume = -1;
+    lbl_1_bss_58.skipped = 0;
+    lbl_1_bss_58.scale_x = 0.5f;
+    lbl_1_bss_58.scale_y = 0.5f;
+    lbl_1_bss_58.x = 136;
+    lbl_1_bss_58.y = 0;
+    lbl_1_bss_58.language = -1;
+    lbl_1_bss_58.furigana = 0;
+    lbl_1_bss_58.kind = 2;
+    lbl_1_bss_58.volume = 0;
+    lbl_1_bss_58.skip_mask = 4;
     if (lbl_1_bss_9C.cleared != 1 || lbl_7_bss_10->difficulty > 0) {
-        lbl_1_bss_58.unk_14 |= 1;
+        lbl_1_bss_58.skip_mask |= 1;
     }
     lbl_1_bss_968 = 8;
     lbl_7_bss_10->mode = 135;
@@ -5762,7 +5725,7 @@ void fn_7_2538(void) {
         fn_1_56018(1);
         fn_1_560F0(0, mtx);
         fn_1_55FF0(0.5f);
-        fn_1_556B8(lbl_1_bss_38460.unk_18->entries[(s8)courses[chapter]].model);
+        fn_1_556B8(lbl_1_bss_38460[SCENE_MODELS_STORY]->entries[(s8)courses[chapter]].model);
         fn_1_56018(0);
         fn_1_56000(1, 3, 1);
         fn_1_A722C();

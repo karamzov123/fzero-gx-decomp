@@ -1,4 +1,6 @@
 #include "types.h"
+#include "game/pad_state.h"
+#include "game/rel_module.h"
 #include "game/race_select.h"
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
@@ -612,10 +614,8 @@ extern s16 lbl_1_bss_96A;
 
 
 #include "game/system_cursor.h"
-extern GamePad lbl_1_bss_9F8[4];
 
 #include "game/game_main.h"
-extern u32 lbl_801A66C8[];
 
 s16 lbl_3_data_0[42] = {
     1, 0, 3, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
@@ -994,7 +994,6 @@ extern Obj_1_bss_7F0C0 lbl_1_bss_7F0C0;
 
 extern void (*lbl_1_bss_7167C)(void);
 extern void (*lbl_1_bss_71680)(void);
-extern void (*lbl_1_bss_71684)(void);
 
 /* the garage camera's starting position and target */
 static const Vec3 camera_start_pos = {0.0f, 10.0f, 10.0f};
@@ -1019,7 +1018,7 @@ void _prolog(void) {
     fn_1_3F8C("DrawOrdSys", (TaskCallback)DrawOrdSys, 0, 0xE);
     fn_1_5124(lbl_3_bss_2084C, lbl_3_bss_20850);
     fn_80074CF4(0.25f, 0.25f, 0.25f);
-    OSReport("Start Customize : %d\n", lbl_801A66C8[0]);
+    OSReport("Start Customize : %d\n", lbl_801A66C8);
     lbl_1_bss_96A = 0x5C;
     lbl_3_bss_F0.flags |= 0x80000000;
     lbl_1_bss_7167C = fn_3_844;
@@ -1070,7 +1069,6 @@ void _prolog(void) {
 
 extern s16 lbl_1_bss_962;
 extern s16 lbl_1_bss_968;
-extern u32 lbl_1_bss_6EAB4;
 
 void fn_3_844(void) {
     fn_3_2B774();
@@ -1119,7 +1117,7 @@ void _epilog(void) {
     lbl_3_bss_10 = 0;
     fn_1_46B4(__OSCurrHeap, lbl_3_bss_2084C, "customize.c", VERSION_SELECT(0x461, 0x486, 0x445));
     fn_1_46B4(__OSCurrHeap, lbl_3_bss_20850, "customize.c", VERSION_SELECT(0x462, 0x487, 0x446));
-    OSReport("End   Customize : %d\n", lbl_801A66C8[0]);
+    OSReport("End   Customize : %d\n", lbl_801A66C8);
     fn_1_46B4(__OSCurrHeap, lbl_3_bss_20854, "customize.c", VERSION_SELECT(0x465, 0x48A, 0x449));
     lbl_3_bss_20854 = 0;
     for (i = 0; i < 4; i++) {
@@ -4307,12 +4305,6 @@ void fn_3_990C(void) {
 
 /* ==== fn_3_9CA8 ==== */
 
-typedef struct {
-    f32 unk_0;
-    u8 pad_4[0x1C];
-} Entry_BF0;
-
-extern Entry_BF0 lbl_1_bss_BF0[];
 
 /* one frame of the colour page: the analog shoulders change the part, up and down the channel, the stick and left and
  * right its value. F-Zero AX (GFZJ8P Rev C, customize module, 0x900074B4) has the same function; there too `part`, the
@@ -4357,7 +4349,7 @@ s32 fn_3_9CA8(void) {
         sound_se_play(0xA9010000);
         lbl_801A66A8 = 0;
     }
-    value = 3.375 * lbl_1_bss_BF0[index].unk_0;
+    value = 3.375 * lbl_1_bss_BF0[index].stickX;
     if (PAD_BIT(lbl_1_bss_9F8[index].repeat.buttons, 0)) {
         fine = -1;
     }

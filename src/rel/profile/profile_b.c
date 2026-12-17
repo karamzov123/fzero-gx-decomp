@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file, though it computes a + b * c throughout. */
 #include "types.h"
+#include "game/light.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
@@ -43,7 +44,6 @@ extern char *lbl_1_data_212A8[];
 extern char *lbl_1_data_21078[];
 extern MachineParameterRecord lbl_1_data_28060[];
 extern s32 lbl_1_data_416B8[][3];
-extern u32 lbl_1_data_1E5C0;
 #include "game/game_main.h"
 #include "mathutil_data.h"
 

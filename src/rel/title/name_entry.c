@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/pad_state.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "msl/string.h"
@@ -57,13 +58,6 @@ typedef struct NameEntryRGBA {
 } NameEntryRGBA;
 
 extern s16 lbl_1_bss_960;
-extern GamePad lbl_1_bss_9F8[4];
-/* The analog inputs of one port; only the stick is read here. */
-typedef struct PadStick {
-    s8 stickX;
-    u8 pad_1[0xF];
-} PadStick;
-extern PadStick lbl_1_bss_A48[];
 #include "game/game_main.h"
 
 extern void *lbl_1_data_418D4[];
@@ -730,11 +724,11 @@ void fn_8_E440(void) {
     {
         s32 previous = lbl_8_bss_550->unk_10;
 
-        lbl_8_bss_550->unk_10 = lbl_1_bss_A48[lbl_8_bss_550->unk_C].stickX >> 2;
+        lbl_8_bss_550->unk_10 = lbl_1_bss_A48[lbl_8_bss_550->unk_C].held.stickX >> 2;
         if (lbl_8_bss_550->unk_10 == 0) {
-            if (lbl_1_bss_A48[lbl_8_bss_550->unk_C].stickX > 0) {
+            if (lbl_1_bss_A48[lbl_8_bss_550->unk_C].held.stickX > 0) {
                 lbl_8_bss_550->unk_10 = 1;
-            } else if (lbl_1_bss_A48[lbl_8_bss_550->unk_C].stickX < 0) {
+            } else if (lbl_1_bss_A48[lbl_8_bss_550->unk_C].held.stickX < 0) {
                 lbl_8_bss_550->unk_10 = -1;
             } else {
                 lbl_8_bss_550->unk_10 = previous < 0 ? -1 : 1;

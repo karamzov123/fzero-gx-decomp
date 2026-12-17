@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "game/scene_models.h"
 #include "msl/string.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/objput_api.h"
@@ -260,7 +261,6 @@ extern void fn_1_7926C(s32 arg0);
 extern void fn_1_550E0(void);
 extern void fn_80072270(f32 *);
 extern void fn_1_7E8F4(void);
-extern u32 lbl_1_bss_38460[21];
 extern u8 lbl_1_bss_384B4;
 extern void *fn_1_D3A4C(void *name);
 extern void *fn_1_D3768(void *name, void *user);
@@ -1704,7 +1704,7 @@ void fn_1_7ACDC(u32 course) {
         fn_1_9AABC(course);
     }
     args.a = &lbl_1_bss_6D774;
-    args.b = &lbl_1_bss_38460[2];
+    args.b = &lbl_1_bss_38460[SCENE_MODELS_RACE];
     if (!s_bss_6D601) {
         args.c = &lbl_1_bss_384B4;
     }

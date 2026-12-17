@@ -1,6 +1,9 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file. */
 #include "rel/profile/profile_modes.h"
+#include "game/pad_state.h"
+#include "game/movie_display.h"
+#include "game/rel_module.h"
 #include "game/race_select.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -27,7 +30,6 @@ typedef struct {
 extern s16 lbl_1_bss_96A;
 extern void (*lbl_1_bss_7167C)(void);
 extern void (*lbl_1_bss_71680)(void);
-extern void (*lbl_1_bss_71684)(void);
 
 extern void fn_1_12B4(void);
 extern void fn_1_12FC(void);
@@ -4263,7 +4265,6 @@ void fn_16_DC8(void) {
 /* --- rel/profile/fn_16_E20.c --- */
 #include "game/pad.h"
 
-extern GamePad lbl_1_bss_9F8[4];
 s16 fn_16_E20(void) {
     s16 idx;
     s16 v;
@@ -4371,22 +4372,7 @@ static void profile_layout_rodata_4(f32 *o, u32 *w, u32 u) {
     o[7] = u;
 }
 
-struct Screen {
-    u8 a, b, c, d;
-    s16 w, h;
-    s16 x, y;
-    f32 sx, sy;
-    u8 e;
-    u8 pad15;
-    u8 f;
-    s8 g;
-    s16 i;
-    u8 pad1A[2];
-    u32 j;
-};
 
-
-extern struct Screen lbl_1_bss_58;
 
 /* camera of the pilot page */
 static void profileSetPilotView(void) {
@@ -4428,25 +4414,25 @@ static void profile_ending_movie(struct ProfileState *state) {
     sprintf(lbl_1_bss_198, "BMP%02d_0300", NEXT_INDEX(state->unk_C));
     sprintf(lbl_1_bss_198 + 0x40, "movie/ending/%s", lbl_1_data_370[NEXT_INDEX(state->unk_C)]);
     strcpy(lbl_1_bss_198 + 0x80, "end");
-    lbl_1_bss_58.a = lbl_801A66B4;
-    lbl_1_bss_58.b = 1;
-    lbl_1_bss_58.c = 0;
-    lbl_1_bss_58.w = 640;
-    lbl_1_bss_58.h = 336;
-    lbl_1_bss_58.e = 7;
-    lbl_1_bss_58.d = 0;
+    lbl_1_bss_58.language = lbl_801A66B4;
+    lbl_1_bss_58.furigana = 1;
+    lbl_1_bss_58.background = 0;
+    lbl_1_bss_58.width = 640;
+    lbl_1_bss_58.height = 336;
+    lbl_1_bss_58.skip_mask = 7;
+    lbl_1_bss_58.kind = 0;
     lbl_1_bss_58.x = 0;
     lbl_1_bss_58.y = 0;
-    lbl_1_bss_58.sx = 1.0f;
-    lbl_1_bss_58.sy = 1.0f;
-    lbl_1_bss_58.f = 0;
-    lbl_1_bss_58.g = 0xFF;
-    lbl_1_bss_58.i = -1;
-    lbl_1_bss_58.j = 0;
-    lbl_1_bss_58.w = 320;
-    lbl_1_bss_58.h = 240;
-    lbl_1_bss_58.e = 2;
-    lbl_1_bss_58.c = 1;
+    lbl_1_bss_58.scale_x = 1.0f;
+    lbl_1_bss_58.scale_y = 1.0f;
+    lbl_1_bss_58.logo = 0;
+    lbl_1_bss_58.pad_port = -1;
+    lbl_1_bss_58.volume = -1;
+    lbl_1_bss_58.skipped = 0;
+    lbl_1_bss_58.width = 320;
+    lbl_1_bss_58.height = 240;
+    lbl_1_bss_58.skip_mask = 2;
+    lbl_1_bss_58.background = 1;
 }
 
 /* frees the last pilot's portrait and machine pictures and starts loading those of pilot index */
@@ -4546,7 +4532,6 @@ void fn_16_1038(void) {
 extern s16 lbl_1_bss_96A;
 extern char lbl_1_bss_198[];
 extern char *lbl_1_data_370[];
-extern struct Screen lbl_1_bss_58;
 
 extern s16 fn_16_1A24(void);
 extern s16 fn_1_12C930(s16);
@@ -4631,7 +4616,6 @@ void fn_16_14D4(void) {
 #include "game/pad.h"
 #include "rel/profile/profile_state.h"
 
-extern GamePad lbl_1_bss_9F8[4];
 #include "rel/profile/profile_shared.h"
 #include "rel/profile/profile_modes.h"
 void fn_16_18CC(void);
@@ -4707,7 +4691,6 @@ extern s16 lbl_16_bss_860B8[4];
 extern s32 fn_1_95120(Slot *);
 extern s32 fn_1_FA1A8(u32);
 extern void fn_1_933D8(void *, Slot *, u16);
-extern GamePad lbl_1_bss_9F8[4];
 extern char *lbl_16_data_82B34[8];
 s16 fn_16_1A24(void) {
     s16 idx;
@@ -4872,18 +4855,6 @@ void fn_16_2054(void) {
 
 /* --- rel/profile/fn_16_20F4.c --- */
 #include "game/pad.h"
-struct fn_16_20F4_A48 {
-    s8 unk_0;
-    s8 unk_1;
-    u8 pad_2[0xE];
-};
-struct fn_16_20F4_BF0 {
-    u8 pad_0[0xC];
-    f32 unk_C;
-    u8 pad_10[0x10];
-};
-extern struct fn_16_20F4_A48 lbl_1_bss_A48[];
-extern struct fn_16_20F4_BF0 lbl_1_bss_BF0[];
 /* keeps v in 0..max, jumping to the other end when it leaves the range */
 static inline s32 wrapIndex(s32 v, s32 max) {
     s32 r;
@@ -4912,9 +4883,9 @@ static inline f32 clampRange(f32 v, f32 lo, f32 hi) {
 s16 fn_16_20F4(void) {
     s32 idx = lbl_1_bss_8B614.unk_8;
     s16 flag = 0;
-    lbl_1_bss_8B614.unk_2A = wrapIndex(lbl_1_bss_8B614.unk_2A + lbl_1_bss_A48[idx].unk_0 / 20, 0x168);
-    lbl_1_bss_8B614.unk_28 = wrapIndex(lbl_1_bss_8B614.unk_28 + lbl_1_bss_A48[idx].unk_1 / 20, 0x168);
-    lbl_1_bss_8B614.unk_18 = clampRange(lbl_1_bss_8B614.unk_18 + lbl_1_bss_BF0[idx].unk_C / 2.0f, -30.0f, -6.0f);
+    lbl_1_bss_8B614.unk_2A = wrapIndex(lbl_1_bss_8B614.unk_2A + lbl_1_bss_A48[idx].held.stickX / 20, 0x168);
+    lbl_1_bss_8B614.unk_28 = wrapIndex(lbl_1_bss_8B614.unk_28 + lbl_1_bss_A48[idx].held.stickY / 20, 0x168);
+    lbl_1_bss_8B614.unk_18 = clampRange(lbl_1_bss_8B614.unk_18 + lbl_1_bss_BF0[idx].substickY / 2.0f, -30.0f, -6.0f);
     if (PAD_BIT(lbl_1_bss_9F8[idx].pressed.buttons, 4)) {
         sound_se_play(0xA9010000);
         lbl_1_bss_8B614.unk_2C = lbl_1_bss_8B614.unk_2C != 1;

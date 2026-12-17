@@ -1,4 +1,6 @@
 #include "rel/main_rel/course_background.h"
+#include "game/scene_models.h"
+#include "game/name_tables.h"
 #include "game/race_select.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -176,7 +178,6 @@ struct StcoliNode {
 
 
 /* fn_1_2C97C */
-extern GamePad lbl_1_bss_9F8[4];
 
 /* fn_1_2C97C */
 /* Obj3C30: see the unit type after Config */
@@ -1252,12 +1253,6 @@ typedef struct GameRecord {
 /* fn_1_3867C */
 typedef enum { GAME_SHIFT_SINGLE = 0, GAME_SHIFT_MULTI = 4 } GameShift;
 
-/* fn_1_38BBC */
-typedef struct {
-    u32 unk_0;
-    u8 pad_4[0xE];
-} Obj_1_bss_6EAB4;
-
 /* fn_1_38CF4 */
 typedef struct {
     u8 pad_0[0x8];
@@ -2128,8 +2123,6 @@ extern void fn_800713E0(void *, void *);
 extern void fn_80074D18(u32);
 extern s32 ghost_test_record_flag0(s32 arg);
 extern u8 lbl_1_bss_17AC;
-extern u32 lbl_1_bss_38460[21];
-extern Obj_1_bss_6EAB4 lbl_1_bss_6EAB4;
 #include "game/sound_streams.h"
 typedef struct {
     u8 unk_0;
@@ -2168,7 +2161,6 @@ extern u8 lbl_1_data_1EA28[12];
 extern void *lbl_1_data_2A8D8[21];
 extern void *lbl_1_data_2A92C[21];
 extern u8 lbl_1_data_2B60[4],lbl_1_bss_D70[8];
-extern char *lbl_1_data_2BD54[][6];
 extern const u32 lbl_1_rodata_0[];
 
 extern const u32 lbl_1_rodata_28[];
@@ -4029,7 +4021,7 @@ static void game_start_gameover_event(void) {
     old = fn_1_435C(lbl_1_bss_5100);
     fn_1_3F8C("to_gameover_event", to_gameover_event, 0, 13);
     fn_1_4A00(0, 30, lbl_1_bss_5100);
-    lbl_1_bss_6EAB4.unk_0 |= 0x2C;
+    lbl_1_bss_6EAB4 |= 0x2C;
     fn_1_435C(old);
 }
 
@@ -4783,7 +4775,7 @@ void fn_1_304A8(void)
             }
         }
         fn_1_4A00(0, 0x1E, lbl_1_bss_5100);
-        lbl_1_bss_6EAB4.unk_0 |= 0x2C;
+        lbl_1_bss_6EAB4 |= 0x2C;
         lbl_1_bss_25BA0 = 1;
         if (lbl_1_bss_3C30.unk_5 == 0) {
             lbl_1_data_5B84 = 1;
@@ -4919,7 +4911,7 @@ static void game_goto_setting(void)
     lbl_1_bss_25BA0 = 1;
     fn_1_4A00(0, 0x1E, lbl_1_bss_5100);
     lbl_1_bss_25E78 = 0;
-    lbl_1_bss_6EAB4.unk_0 |= 0x2C;
+    lbl_1_bss_6EAB4 |= 0x2C;
     fn_1_4DE04();
     if (lbl_1_bss_960 != 10 && lbl_1_bss_960 != 12) {
         car = fn_1_86900(fn_1_8623C());
@@ -5018,7 +5010,7 @@ static void game_goto_next_stage(void)
     lbl_1_bss_25BA0 = 1;
     fn_1_4A00(0, 0x1E, lbl_1_bss_5100);
     lbl_1_bss_25E78 = 0;
-    lbl_1_bss_6EAB4.unk_0 |= 0x2C;
+    lbl_1_bss_6EAB4 |= 0x2C;
     fn_1_4DE04();
     if (lbl_1_bss_960 != 10 && lbl_1_bss_960 != 12) {
         car = fn_1_86900(fn_1_8623C());
@@ -5121,7 +5113,7 @@ static void game_restart(s32 mode)
     lbl_1_bss_25BA0 = 1;
     fn_1_4A00(0, 0x1E, lbl_1_bss_5100);
     lbl_1_bss_25E78 = mode;
-    lbl_1_bss_6EAB4.unk_0 |= 0x2C;
+    lbl_1_bss_6EAB4 |= 0x2C;
     fn_1_4DE04();
     if (lbl_1_bss_960 != 10 && lbl_1_bss_960 != 12) {
         car = fn_1_86900(fn_1_8623C());
@@ -6151,7 +6143,7 @@ void fn_1_33A20(void)
         lbl_1_bss_53F4 = 1;
         lbl_1_bss_8B3A0.flags |= 0x20;
         fn_1_4A00(0, 0x1E, lbl_1_bss_5100);
-        lbl_1_bss_6EAB4.unk_0 |= 0x2C;
+        lbl_1_bss_6EAB4 |= 0x2C;
         lbl_1_bss_25BA0 = 1;
         if (lbl_1_bss_3C30.unk_5 == 0) {
             lbl_1_data_5B84 = 0;
@@ -7823,7 +7815,7 @@ void fn_1_38BBC(void) {
     if (result == 1 && lbl_1_bss_26C28 == 0) {
         lbl_1_bss_26C28 = 1;
         fn_1_4A00(0, 30, lbl_1_bss_5100);
-        lbl_1_bss_6EAB4.unk_0 |= 0x2C;
+        lbl_1_bss_6EAB4 |= 0x2C;
         fn_1_47E54(0x94);
     }
 }
@@ -8054,7 +8046,7 @@ void fn_1_391F0(void)
     }
     if (lbl_1_bss_26C28 == 30) {
         fn_1_4A00(0, 30, lbl_1_bss_5100);
-        lbl_1_bss_6EAB4.unk_0 |= 12;
+        lbl_1_bss_6EAB4 |= 12;
     }
     if (lbl_1_bss_26C28 == 0) {
         lbl_1_bss_50E8 = 40;
@@ -8749,7 +8741,7 @@ void fn_1_3B7D4(void)
         lbl_1_bss_53F4 = 1;
         lbl_1_bss_8B3A0.flags |= 0x20;
         fn_1_4A00(0, 0x1E, lbl_1_bss_5100);
-        lbl_1_bss_6EAB4.unk_0 |= 0x2C;
+        lbl_1_bss_6EAB4 |= 0x2C;
         lbl_1_bss_25BA0 = 1;
         if (lbl_1_bss_3C30.unk_5 == 0) {
             lbl_1_data_5B84 = 0;
@@ -9016,7 +9008,7 @@ void fn_1_3CE94(void)
         lbl_1_bss_53F4 = 1;
         lbl_1_bss_8B3A0.flags |= 0x20;
         fn_1_4A00(0, 0x1E, lbl_1_bss_5100);
-        lbl_1_bss_6EAB4.unk_0 |= 0x2C;
+        lbl_1_bss_6EAB4 |= 0x2C;
         lbl_1_bss_25BA0 = 1;
         if (lbl_1_bss_3C30.unk_5 == 0) {
             lbl_1_data_5B84 = 0;
@@ -9108,7 +9100,7 @@ void fn_1_3DDAC(void) {
     fn_1_D0790();
 
     lbl_1_bss_3C30.unk_0 |= 0x8;
-    lbl_1_bss_6EAB4.unk_0 |= 0x2c;
+    lbl_1_bss_6EAB4 |= 0x2c;
     fn_1_4811C(0x94);
 
     fn_1_48004(0x8a, 1);
@@ -9246,7 +9238,7 @@ void fn_1_3E628(void) {
 void fn_1_3E62C(void) {
     if (lbl_1_bss_25BA0 == 0) {
         lbl_1_bss_53F4 = 0xD;
-        lbl_1_bss_6EAB4.unk_0 |= 0x2C;
+        lbl_1_bss_6EAB4 |= 0x2C;
         lbl_1_bss_25BA0 = 1;
     }
 }
@@ -9265,7 +9257,7 @@ void fn_1_3E670(void) {
     lbl_1_bss_26C28 = 0;
     fn_1_D0790();
     lbl_1_bss_3C30.unk_0 |= 8;
-    lbl_1_bss_6EAB4.unk_0 |= 0x2c;
+    lbl_1_bss_6EAB4 |= 0x2c;
 }
 /* fzgx:end fn_1_3E670 */
 
@@ -9974,7 +9966,7 @@ void yajirushi_disp(f32 arg0) {
                         }
                         fn_1_56018(1);
                         fn_1_560F0(0, lbl_801A6D00->unk_60);
-                        fn_1_556B8(*(void **)((u8 *)(*(u32 **)((*(u32 *)((u8 *)lbl_1_bss_38460 + 8)) + 8)) + 0x108));
+                        fn_1_556B8(lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[33].model);
                         fn_1_56018(0);
                     }
                 }

@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "game/rel_module.h"
 #include "game/race_select.h"
 #include "rel/main_rel/sound_se.h"
 #include "dolphin/gx/GXFunc.h"
@@ -32,11 +33,6 @@
 /* _prolog */
 
 /* _prolog */
-struct _prolog_lbl_1_bss_71684 {
-    u32 unk_0;
-};
-
-/* _prolog */
 
 /* _epilog */
 struct OptHandle {
@@ -65,11 +61,6 @@ struct OptHandle {
 
 
 /* fn_4_D7C */
-struct fn_4_D7C_lbl_1_bss_6EAB4 {
-    u32 unk_0;
-};
-
-/* fn_4_D7C */
 
 /* fn_4_D7C */
 
@@ -78,9 +69,6 @@ typedef struct { s8 x, y; } StickPoint;
 
 /* fn_4_EF8 */
 typedef struct { u8 x, y; } CalPair;
-
-/* fn_4_EF8 */
-typedef struct { u16 button; s8 stickX; s8 stickY; u8 rest[8]; } CalPad;
 
 
 
@@ -326,11 +314,9 @@ extern void fn_8006CE1C(f32);
 extern void fn_80072344(void);
 extern void fn_80072378(void);
 extern void fn_800746A8(u8, s32);
-extern struct fn_4_D7C_lbl_1_bss_6EAB4 lbl_1_bss_6EAB4;
 #include "game/sound_streams.h"
 extern u32 lbl_1_bss_7167C;
 extern u32 lbl_1_bss_71680;
-extern struct _prolog_lbl_1_bss_71684 lbl_1_bss_71684;
 extern u32 lbl_1_bss_71688;
 extern u32 lbl_1_bss_7168C;
 extern u32 *lbl_1_bss_718C0;
@@ -358,8 +344,6 @@ extern u16 lbl_1_bss_968;
 extern u16 lbl_1_bss_96A;
 #include "game/system_cursor.h"
 extern u32 lbl_1_bss_980[4];
-extern CalPad lbl_1_bss_9C8[4];
-extern GamePad lbl_1_bss_9F8[4];
 extern PadCfg lbl_1_bss_AA0[4][3];
 #include "game/pad_state.h"
 extern StickPoint lbl_1_data_2AC0[4][8];
@@ -1202,7 +1186,7 @@ void _prolog(void) {
     lbl_4_bss_E = 0;
     lbl_1_bss_7167C = (u32)fn_4_800;
     lbl_1_bss_71680 = (u32)fn_4_894;
-    lbl_1_bss_71684.unk_0 = (u32)fn_4_9B0;
+    lbl_1_bss_71684 = fn_4_9B0;
     fn_1_411A4(1);
     fn_1_479F0(3);
     fn_1_48418(2);
@@ -1361,7 +1345,7 @@ void fn_4_D7C(void) {
             lbl_1_bss_970.unk_4 = fn_4_0(lbl_1_bss_970.unk_4, 0, VERSION_SELECT(2, 3, 2), -1, 0);
             if ((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1) {
                 sound_se_play(0xA9010200);
-                lbl_1_bss_6EAB4.unk_0 |= 0x2C;
+                lbl_1_bss_6EAB4 |= 0x2C;
                 lbl_1_bss_970.unk_0 = 1;
             } else if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
                 sound_se_play(0xA9010100);

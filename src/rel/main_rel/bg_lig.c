@@ -12,7 +12,6 @@
 #include "game/game_main.h"
 
 
-extern u32 lbl_801A66C8;
 typedef struct {
     u32 unk0;
     void *data;

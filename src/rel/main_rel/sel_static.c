@@ -1,4 +1,6 @@
 #include "rel/main_rel/course_background.h"
+#include "game/pad_state.h"
+#include "game/name_tables.h"
 #include "rel/main_rel/sound_se.h"
 #include "rel/main_rel/heap.h"
 #include "dol/mem_util.h"
@@ -124,7 +126,6 @@ extern void fn_1_12C000(void *arg, s16 count);
 extern void fn_1_8CED0(void *arg, u16 a, u16 b);
 extern void fn_1_8D0A4(void *arg);
 extern s16 fn_1_12C930(s16 arg0);
-extern u8 lbl_1_data_20D1C[180];
 extern char lbl_1_bss_8B4EC[128];
 extern u32 fn_1_F89E4(u8 value);
 extern const u32 lbl_1_rodata_8160[4];
@@ -139,7 +140,6 @@ extern void fn_1_12D404(u8 *, u8 *, u32, u32, s32 *, s32 (*)[2], u32, u32, s32, 
 extern void fn_1_12F1E8(s32);
 extern void fn_1_132488(void *);
 extern int fn_1_8623C(void);
-extern u8 lbl_1_bss_A48[64];
 extern void fn_1_12E0B8(s16, s16, Fn12E0B8_Car *, Fn12E0B8_Car *, s32, const char **, u32);
 extern void fn_1_12F150(s16, u32, u32);
 extern s32 fn_1_467F4(void);
@@ -576,12 +576,6 @@ char lbl_1_data_40BC0[] = "SelS_MiniStageDisp";
 
 #include "game/pad.h"
 
-typedef struct {
-    s8 x;
-    u8 pad_1[0xF];
-} fn_1_12BB18_Stick;
-
-#define FN_1_12BB18_STICK ((fn_1_12BB18_Stick *)lbl_1_bss_A48)
 
 s32 fn_1_12BB18(Fn12E0B8_Car *cars, fn_1_12BB18_Car2 *cars2, RaceSelect *data,
                 MachinePlayerState *states, s32 force) {
@@ -646,7 +640,7 @@ s32 fn_1_12BB18(Fn12E0B8_Car *cars, fn_1_12BB18_Car2 *cars2, RaceSelect *data,
             }
         }
 
-        x = FN_1_12BB18_STICK[i].x;
+        x = lbl_1_bss_A48[i].held.stickX;
         if (PPC_ABS(x) == 72) {
             delta = (x < 0) ? -3 : 3;
         } else if (PPC_ABS(x) > 60) {
@@ -1087,7 +1081,7 @@ void fn_1_12CEA8(s16 id, Fn12E0B8_Car *cars, u32 mask, u32 mask2, s32 tracked) {
 char *fn_1_12D254(s32 machine, s32 mode) {
     const char *value;
 
-    value = ((const char **)lbl_1_data_20D1C)[machine];
+    value = lbl_1_data_20D1C[machine];
     strcpy(lbl_1_bss_8B4EC, characterDir);
     strcat(lbl_1_bss_8B4EC, value);
     strcat(lbl_1_bss_8B4EC, selectionSuffix);

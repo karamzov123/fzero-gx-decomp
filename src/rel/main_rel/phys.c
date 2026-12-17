@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
 #include "rel/main_rel/course_background.h"
+#include "game/pad_state.h"
 #include "rel/main_rel/camera_view.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/sound_se.h"
@@ -213,7 +214,6 @@ extern f32 __fabsf(f32);
 extern void fn_1_49514(void *color);
 extern void fn_1_E733C(u8 *obj, s16 count);
 extern void fn_1_E5CC4(PhysObj *objs, s16 count);
-extern f32 lbl_1_bss_BF0[32];
 extern u32 lbl_1_bss_85288[2];
 extern s32 fn_8006FC5C(void *, void *, u32);
 extern struct AvModelArchive *fn_1_7B064(void);
@@ -4570,7 +4570,7 @@ void fn_1_E828C(void) {
     f32 mtx[3][4];
     s16 group;
 
-    lbl_1_bss_7B178 += 5.0f * lbl_1_bss_BF0[8];
+    lbl_1_bss_7B178 += 5.0f * lbl_1_bss_BF0[1].stickX;
     lbl_1_bss_7B178 = (lbl_1_bss_7B178 + 360) % 360;
     lbl_8006D7DC(&lbl_1_data_3E184);
     mathutil_mtxA_rotate_z(182.04444885253906f * lbl_1_bss_7B178);

@@ -1,4 +1,5 @@
 #include "version.h"
+#include "game/rel_module.h"
 #include "msl/stdio.h"
 #include "types.h"
 #include "rel/main_rel/globals.h"

@@ -19,5 +19,6 @@ typedef struct SoundStreams {
 } SoundStreams;
 
 extern SoundStreams *lbl_1_bss_6EAD0;
+extern u32 lbl_1_bss_6EAB4; /* sound.c: stop and fade request bits, cleared as they are handled */
 
 #endif

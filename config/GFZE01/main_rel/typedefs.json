@@ -284,5 +284,17 @@
  "lbl_1_bss_7B14C": {
   "type": "u16[26]",
   "omit": true
+ },
+ "lbl_1_bss_A48": {
+  "type": "PadPortAxes[4]"
+ },
+ "lbl_1_data_1E5C0": {
+  "type": "LightDef"
+ },
+ "lbl_1_data_20D1C": {
+  "type": "char *[45]"
+ },
+ "lbl_1_data_2BD54": {
+  "type": "char *[111][6]"
  }
 }

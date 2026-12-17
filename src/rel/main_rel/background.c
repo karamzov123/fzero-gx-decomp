@@ -1,4 +1,6 @@
 #include "rel/main_rel/course_background.h"
+#include "game/scene_models.h"
+#include "game/name_tables.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/sound_se.h"
@@ -305,7 +307,6 @@ extern s8 fn_1_86624(void);
 extern void fn_1_9ADCC(Obj_1_data_2A7E0_At3C *, s32);
 extern void fn_1_42E74(void *object);
 extern s32 fn_1_79C88(EffectManager *manager, u32 *out, s32 reverse, f32 value);
-extern u32 lbl_1_bss_38460[21];
 extern s32 fn_1_6F84(void);
 extern u32 fn_1_20A5C(void *, void *);
 extern u32 fn_1_79E54(void *, void *, void *, u32, f32);
@@ -2037,7 +2038,7 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
         }
         v31 = v28;
         if ((*(u32 *)v13 & 0x40000000) != 0)
-            v31 = *(u32 *)(*(u32 *)(lbl_1_bss_38460[2] + 8) + 0x100);
+            v31 = (u32)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[32].model;
         if (v31 == 0) goto next; /* Keep the verified branch to next. */
         loc_2C = (f32)(loc_2C * (1.0 - *(f32 *)((u8 *)v13 + 0x2C)));
         if ((*(u32 *)v13 & 0x400) != 0)

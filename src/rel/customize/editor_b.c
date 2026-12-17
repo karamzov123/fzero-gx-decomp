@@ -23,15 +23,7 @@ typedef struct {
     u8 pad_22[0x6];
 } Obj_3_bss_A2410;
 
-typedef struct StickInput {
-    u8 pad_0[0x8];
-    f32 unk_8;
-    u8 pad_C[0x14];
-} StickInput;
-
-extern StickInput lbl_1_bss_BF0[];
 #include "game/pad_state.h"
-extern GamePad lbl_1_bss_9F8[4];
 
 #include "game/game_main.h"
 #if VERSION == VERSION_PAL
@@ -159,18 +151,18 @@ void fn_3_17100(void) {
             old = EDITOR.unk_10[EDITOR.unk_C];
             fn_3_177AC((GXColor){EDITOR.unk_10[0], EDITOR.unk_10[1], EDITOR.unk_10[2], 255});
             if (EDITOR.unk_20 > 40) {
-                step = STICK.unk_8 < 0.0f ? -8 : 8;
+                step = STICK.substickX < 0.0f ? -8 : 8;
             } else if (EDITOR.unk_20 > 20) {
-                step = STICK.unk_8 < 0.0f ? -4 : 4;
+                step = STICK.substickX < 0.0f ? -4 : 4;
             } else {
-                step = STICK.unk_8 < 0.0f ? -1 : 1;
+                step = STICK.substickX < 0.0f ? -1 : 1;
             }
             if (EDITOR.unk_20 >= 20) {
                 EDITOR.unk_10[EDITOR.unk_C] = CLAMP(EDITOR.unk_10[EDITOR.unk_C] + step, 0, 255);
             } else if (((lbl_1_bss_D58.repeat.analog >> 5) & 1) || ((lbl_1_bss_D58.repeat.analog >> 4) & 1)) {
                 EDITOR.unk_10[EDITOR.unk_C] = CLAMP(EDITOR.unk_10[EDITOR.unk_C] + step, 0, 255);
             }
-            if (PPC_FABS(STICK.unk_8) >= 0.8f) {
+            if (PPC_FABS(STICK.substickX) >= 0.8f) {
                 EDITOR.unk_20++;
             } else {
                 EDITOR.unk_20 = 0;

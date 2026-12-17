@@ -1,4 +1,6 @@
 #include "rel/main_rel/course_background.h"
+#include "game/pad_state.h"
+#include "game/scene_models.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/objput_api.h"
 #include "dol/gxutil.h"
@@ -230,7 +232,6 @@ typedef struct {
     f32 unk_48;
     f32 unk_4C;
 } Car;
-extern u32 lbl_1_bss_38460[21];
 extern const f32 lbl_1_rodata_85F0;
 #include "game/game_main.h"
 extern f32 fn_1_A6FE8(void);
@@ -2309,7 +2310,7 @@ static const GXColor lbl_1_rodata_879C = {0x16, 0x18, 0x46, 0xFF};
 static const GXColor lbl_1_rodata_87A0 = {0x16, 0x18, 0x46, 0xFF};
 
 void fn_1_133E04(s32 arg0, s32 arg1) {
-    u32 *p_lbl_1_bss_38460;
+    AvModelArchive **p_lbl_1_bss_38460;
     u32 v4;
     u32 v6;
     u32 v12;
@@ -2371,7 +2372,7 @@ void fn_1_133E04(s32 arg0, s32 arg1) {
     loc_30[1] = 0.3f;
     loc_30[2] = 8.0e1f;
     loc_24[0] = loc_24[1] = loc_24[2] = 0.2f;
-    v4 = *(u32 *)((u8 *)*(u32 *)(p_lbl_1_bss_38460[1] + 8) + 8);
+    v4 = (u32)p_lbl_1_bss_38460[SCENE_MODELS_SEL]->entries[1].model;
     *(Sig_fn_8006F038_Vec3 *)loc_18 = *(Sig_fn_8006F038_Vec3 *)((u8 *)v4 + 8);
     lbl_8006DCA4();
     lbl_8006E0A4(loc_30);
@@ -2383,12 +2384,12 @@ void fn_1_133E04(s32 arg0, s32 arg1) {
     lbl_8006D7F4((v6 % -3000) / -3.0e3f, (v6 % 4000) / 4.0e3f, 0.0f);
     lbl_8006DB74(loc_3C);
     fn_800749B0(0, loc_3C);
-    fn_1_556B8((void *)*(u32 *)((u8 *)*(u32 *)(p_lbl_1_bss_38460[1] + 8) + 8));
+    fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_SEL]->entries[1].model);
     loc_30[0] = 0.0f;
     loc_30[1] = 0.3f;
     loc_30[2] = 8.0e1f;
     loc_24[0] = loc_24[1] = loc_24[2] = 0.18f;
-    v12 = *(u32 *)((u8 *)*(u32 *)(p_lbl_1_bss_38460[1] + 8) + 16);
+    v12 = (u32)p_lbl_1_bss_38460[SCENE_MODELS_SEL]->entries[2].model;
     *(Sig_fn_8006F038_Vec3 *)loc_18 = *(Sig_fn_8006F038_Vec3 *)((u8 *)v12 + 8);
     lbl_8006DCA4();
     lbl_8006E0A4(loc_30);
@@ -2396,7 +2397,7 @@ void fn_1_133E04(s32 arg0, s32 arg1) {
     lbl_8006E0C8(loc_18);
     fn_80072558();
     fn_1_55FF0(1.0f);
-    fn_1_556B8((void *)*(u32 *)((u8 *)*(u32 *)(p_lbl_1_bss_38460[1] + 8) + 16));
+    fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_SEL]->entries[2].model);
     v14 = 0.2f;
     v15 = -25.0f;
     loc_70.y = v14;
@@ -2410,7 +2411,7 @@ void fn_1_133E04(s32 arg0, s32 arg1) {
     loc_30[1] = 0.06f;
     loc_24[1] = loc_24[0] = 0.16f;
     loc_24[2] = 0.1f;
-    v16 = *(u32 *)((u8 *)*(u32 *)(p_lbl_1_bss_38460[1] + 8));
+    v16 = (u32)p_lbl_1_bss_38460[SCENE_MODELS_SEL]->entries[0].model;
     *(Sig_fn_8006F038_Vec3 *)loc_18 = *(Sig_fn_8006F038_Vec3 *)((u8 *)v16 + 8);
     if (arg1 != 0) {
     v18 = 6.0f;
@@ -2436,14 +2437,14 @@ void fn_1_133E04(s32 arg0, s32 arg1) {
     lbl_8006E0C8(loc_18);
     fn_80072558();
     fn_1_55FF0(0.25f);
-    fn_1_556B8((void *)*(u32 *)((u8 *)*(u32 *)(p_lbl_1_bss_38460[1] + 8)));
+    fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_SEL]->entries[0].model);
     v23++;
     }
     {
     loc_30[0] = 4.2f;
     loc_30[1] = 1.8f;
     loc_24[2] = loc_24[1] = loc_24[0] = 0.2f;
-    v27 = *(u32 *)((u8 *)*(u32 *)(p_lbl_1_bss_38460[1] + 8) + 24);
+    v27 = (u32)p_lbl_1_bss_38460[SCENE_MODELS_SEL]->entries[3].model;
     *(Sig_fn_8006F038_Vec3 *)loc_18 = *(Sig_fn_8006F038_Vec3 *)((u8 *)v27 + 8);
     v18 = arg1 ? 8.0f : 25.0f;
     period2 = 64.0f;
@@ -2460,7 +2461,7 @@ void fn_1_133E04(s32 arg0, s32 arg1) {
     lbl_8006E0C8(loc_18);
     fn_80072558();
     fn_1_55FF0(0.25f);
-    fn_1_556B8((void *)*(u32 *)((u8 *)*(u32 *)(p_lbl_1_bss_38460[1] + 8) + 24));
+    fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_SEL]->entries[3].model);
     loc_30[0] = -loc_30[0];
     lbl_8006DCA4();
     lbl_8006E0A4(loc_30);
@@ -2468,7 +2469,7 @@ void fn_1_133E04(s32 arg0, s32 arg1) {
     lbl_8006E0C8(loc_18);
     fn_80072558();
     fn_1_55FF0(0.25f);
-    fn_1_556B8((void *)*(u32 *)((u8 *)*(u32 *)(p_lbl_1_bss_38460[1] + 8) + 24));
+    fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_SEL]->entries[3].model);
     loc_30[1] = -loc_30[1];
     lbl_8006DCA4();
     lbl_8006E0A4(loc_30);
@@ -2476,7 +2477,7 @@ void fn_1_133E04(s32 arg0, s32 arg1) {
     lbl_8006E0C8(loc_18);
     fn_80072558();
     fn_1_55FF0(0.25f);
-    fn_1_556B8((void *)*(u32 *)((u8 *)*(u32 *)(p_lbl_1_bss_38460[1] + 8) + 24));
+    fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_SEL]->entries[3].model);
     loc_30[0] = -loc_30[0];
     lbl_8006DCA4();
     lbl_8006E0A4(loc_30);
@@ -2484,14 +2485,14 @@ void fn_1_133E04(s32 arg0, s32 arg1) {
     lbl_8006E0C8(loc_18);
     fn_80072558();
     fn_1_55FF0(0.25f);
-    fn_1_556B8((void *)*(u32 *)((u8 *)*(u32 *)(p_lbl_1_bss_38460[1] + 8) + 24));
+    fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_SEL]->entries[3].model);
     }
     loc_30[0] = 0.0f;
     loc_30[1] = -0.14f;
     loc_24[0] = 0.56f;
     loc_24[1] = 0.4f;
     loc_24[2] = 0.5f;
-    v37 = *(u32 *)((u8 *)*(u32 *)(p_lbl_1_bss_38460[1] + 8) + 32);
+    v37 = (u32)p_lbl_1_bss_38460[SCENE_MODELS_SEL]->entries[4].model;
     *(Sig_fn_8006F038_Vec3 *)loc_18 = *(Sig_fn_8006F038_Vec3 *)((u8 *)v37 + 8);
     limit3 = arg1 ? 0.0f : 2.0e1f;
     period3 = 160.0f;
@@ -2506,7 +2507,7 @@ void fn_1_133E04(s32 arg0, s32 arg1) {
     lbl_8006E0C8(loc_18);
     fn_80072558();
     fn_1_55FF0(0.25f);
-    fn_1_556B8((void *)*(u32 *)((u8 *)*(u32 *)(p_lbl_1_bss_38460[1] + 8) + 32));
+    fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_SEL]->entries[4].model);
     v23++;
     }
     }
@@ -5125,11 +5126,11 @@ void fn_1_13C1A0(u8 *arg0) {
     fn_1_7B558(1, 1, (0.1f * fn_1_A5D88()), 0, (0.8f * fn_1_A5D88()),
                (0.8f * fn_1_A5DB0()), 1.3f);
 #if VERSION == VERSION_JPN
-    sprintf(buf, rgn_lbl_1_data_409B4, *(u32 *)(lbl_1_data_2BD54 + arg0[0] * 0x18 + lbl_801A66B4 * 4));
+    sprintf(buf, rgn_lbl_1_data_409B4, lbl_1_data_2BD54[arg0[0]][lbl_801A66B4]);
 #else
     idx = lbl_801A66B4;
     sprintf(buf, fn_1_13F7F8(0x13, idx),
-            *(u32 *)(lbl_1_data_2BD54 + arg0[0] * 0x18 + idx * 4));
+            lbl_1_data_2BD54[arg0[0]][idx]);
 #endif
     fn_1_138144( (s32)(void*)(buf), lbl_1_bss_8B3A0.flags & 0x40000000);
 }
@@ -7047,7 +7048,7 @@ void fn_1_141614(s16 arg0) {
     fn_1_4966C(2.0f, 0.0f);
     fn_1_4955C(0.75f, 0.75f);
     fn_1_496FC(3.2e2f, 105.0f);
-    fn_1_4A0D8( (((void**)(lbl_1_data_2BD54 + (s16)arg0 * 24))[lbl_801A66B4]));
+    fn_1_4A0D8(lbl_1_data_2BD54[(s16)arg0][lbl_801A66B4]);
 }
 
 typedef struct {
@@ -7211,7 +7212,6 @@ void fn_1_141A80(s16 arg0) {
     }
 }
 
-extern GamePad lbl_1_bss_9F8[4];
 extern u8 lbl_1_bss_8B5F0;
 extern u8 lbl_1_bss_8B5F1;
 extern u8 fn_1_F8CF0(s32);

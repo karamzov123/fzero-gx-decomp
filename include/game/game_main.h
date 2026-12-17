@@ -6,6 +6,7 @@
    lbl_801A66B4: the text language / font page index (0 outside Japan; 5 with a Japanese font encoding). */
 #include "types.h"
 
+extern u32 lbl_801A66C8; /* frames since the program started: _prolog.c advances it, nothing resets it later */
 extern u32 lbl_801A66C4;
 extern u32 lbl_801A66C0;
 extern u32 lbl_801A66BC;

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/rel_module.h"
 #include "dol/gxutil.h"
 #include "font.h"
 #include "dol/mathutil.h"
@@ -86,7 +87,6 @@ extern u16 lbl_1_bss_968;
 extern s16 lbl_1_bss_962;
 extern void (*lbl_1_bss_7167C)(void);
 extern void (*lbl_1_bss_71680)(void);
-extern void (*lbl_1_bss_71684)(void);
 extern void (*lbl_1_bss_71688)(void);
 extern void (*lbl_1_bss_7168C)(void);
 #include "game/game_main.h"

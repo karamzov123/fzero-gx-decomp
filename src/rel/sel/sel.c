@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/rel_module.h"
 #include "game/race_select.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -145,7 +146,6 @@ extern u8 lbl_1_bss_8CA28;
 #include "game/sound_streams.h"
 extern void *lbl_1_bss_7167C;
 extern void *lbl_1_bss_71680;
-extern void *lbl_1_bss_71684;
 
 extern s32 fn_1_152970(s16 *, s16 *, s16, u32, SelCell *, s16, s16);
 extern void sound_scene_begin(void);
@@ -350,13 +350,6 @@ typedef struct {
     u8 unk_6[5];
     u8 unk_B;
 } TitleSlotInfo;
-
-/* fn_10_1544 */
-typedef struct {
-    u8 pad_0[0xA];
-    s8 unk_a;
-    u8 pad_b[1];
-} SelRow;
 
 
 /* fn_10_1F9C */
@@ -686,11 +679,6 @@ typedef struct fn_10_5E94_FontDrawPacket fn_10_5E94_FontDrawPacket;
 /* fn_10_6518 */
 typedef struct {
     u32 unk_0;
-} Obj_1_bss_6EAB4;
-
-/* fn_10_6518 */
-typedef struct {
-    u32 unk_0;
     u8 *unk_4;
     u8 *unk_8;
     u32 unk_C;
@@ -735,13 +723,6 @@ typedef struct {
     u8 pad_81BC[0x4];
 } fn_10_75D4_Entry;
 
-/* fn_10_7A10 */
-typedef struct {
-    u8 pad_0[0xA];
-    s8 unk_a;
-    u8 pad_b[1];
-} fn_10_7A10_Pad;
-
 
 
 
@@ -770,13 +751,6 @@ typedef struct {
     u8 pad_18[8];
     u16 unk_20;
 } fn_10_8F0C_SelSub;
-
-/* fn_10_8F0C */
-typedef struct {
-    u8 pad_0[0xA];
-    s8 unk_A;
-    u8 pad_B;
-} SelSlot;
 
 
 
@@ -819,13 +793,6 @@ typedef struct {
 /* fn_10_9788 */
 struct NavigationTable { s16 entry[12][8]; };
 
-/* fn_10_A0E8 */
-typedef struct {
-    u8 pad_0[0xa];
-    s8 unk_a;
-    u8 pad_1[1];
-} SelSlot9C8;
-
 /* fn_10_A25C */
 typedef struct {
     s16 unk_0;
@@ -860,9 +827,6 @@ typedef float fn_10_A480_f32;
 /* fn_10_A480 */
 typedef struct fn_10_A480_FontDrawPacket fn_10_A480_FontDrawPacket;
 
-
-/* fn_10_A480 */
-struct fn_10_A480_E9C8 { fn_10_A480_u8 pad[10]; fn_10_A480_s8 id; fn_10_A480_u8 pad2; };
 
 /* fn_10_A480 */
 struct fn_10_A480_Arg0 {
@@ -1185,8 +1149,6 @@ extern void fn_1_12F1E8(s32);
 extern void SelModeDisp(void);
 s32 lbl_10_bss_51740;
 u32 lbl_10_bss_51744;
-extern SelRow lbl_1_bss_9C8[4];
-extern GamePad lbl_1_bss_9F8[4];
 extern void fn_1_12F150(s16, u32, u32);
 extern u8 lbl_1_bss_8CA24;
 extern u8 lbl_1_bss_8B5F0;
@@ -1238,7 +1200,6 @@ extern void fn_1_FD324(void);
 extern void fn_1_FDC00(void);
 extern void fn_1_FD27C(void);
 extern u32 fn_1_FD844(fn_10_3DE0_SelEntry *, void *);
-extern u32 lbl_1_bss_6EAB4;
 extern void fn_10_2323C(void);
 extern void fn_1_1280(u32);
 extern void fn_1_FDFF4(void);
@@ -1971,7 +1932,7 @@ void fn_10_12D8(void) {
 
 #define SCAN_PLAYERS(i, sound)                                                         \
     for (i = 0; i < 4; i++) {                                                       \
-        if (lbl_1_bss_9C8[i].unk_a == -1) {                                         \
+        if (lbl_1_bss_9C8[i].err == -1) {                                         \
             continue;                                                               \
         }                                                                           \
         if (PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (i + 1) & 31, 31, 31) == 0) {           \
@@ -2293,7 +2254,7 @@ void fn_10_21EC(void) {
                     fn_10_A90C( &lbl_1_bss_8B3A0);
                 }
                 for (i = 0; i < 4; i++) {
-                    if (((-1) != lbl_1_bss_9C8[i].unk_a) &&
+                    if (((-1) != lbl_1_bss_9C8[i].err) &&
                         (PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (i + 1) & 31, 31, 31)) != 0) {
                         if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 9) != 0) {
                             count--;
@@ -2361,7 +2322,7 @@ void fn_10_21EC(void) {
                         fn_10_AE14( &lbl_1_bss_8B3A0);
                     }
                     for (i = 0; i < 4; i++) {
-                        if (((-1) != lbl_1_bss_9C8[i].unk_a) &&
+                        if (((-1) != lbl_1_bss_9C8[i].err) &&
                             (PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (i + 1) & 31, 31, 31)) != 0) {
                             if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 9) != 0) {
                                 count--;
@@ -2452,7 +2413,7 @@ void fn_10_21EC(void) {
                     fn_10_AE14( &lbl_1_bss_8B3A0);
                 }
                 for (i = 0; i < 4; i++) {
-                    if (((-1) != lbl_1_bss_9C8[i].unk_a) &&
+                    if (((-1) != lbl_1_bss_9C8[i].err) &&
                         (PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (i + 1) & 31, 31, 31)) != 0) {
                         if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 9) != 0) {
                             count--;
@@ -2516,7 +2477,7 @@ void fn_10_21EC(void) {
                 case 0:
                     fn_10_A90C( &lbl_1_bss_8B3A0);
                     for (i = 0; i < 4; i++) {
-                        if (((-1) != lbl_1_bss_9C8[i].unk_a) &&
+                        if (((-1) != lbl_1_bss_9C8[i].err) &&
                             (PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (i + 1) & 31, 31, 31)) != 0) {
                             if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 9) != 0) {
                                 count--;
@@ -2573,7 +2534,7 @@ void fn_10_21EC(void) {
                 case 0:
                     fn_10_A90C( &lbl_1_bss_8B3A0);
                     for (i = 0; i < 4; i++) {
-                        if (((-1) != lbl_1_bss_9C8[i].unk_a) &&
+                        if (((-1) != lbl_1_bss_9C8[i].err) &&
                             (PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (i + 1) & 31, 31, 31)) != 0) {
                             if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 9) != 0) {
                                 count--;
@@ -2639,7 +2600,7 @@ void fn_10_21EC(void) {
                     } else {
                         fn_10_AE14( &lbl_1_bss_8B3A0);
                         for (i = 0; i < 4; i++) {
-                            if (((-1) != lbl_1_bss_9C8[i].unk_a) &&
+                            if (((-1) != lbl_1_bss_9C8[i].err) &&
                                 (PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (i + 1) & 31, 31, 31)) != 0) {
                                 if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 9) != 0) {
                                     count--;
@@ -3097,7 +3058,7 @@ fn_1_46B44(fn_10_C5E0, &lbl_10_data_578);
 } else if (status == 0) {
 count = 0;
 for (i = 0; i < 4; i++) {
-if (lbl_1_bss_9C8[i].unk_a != -1 &&
+if (lbl_1_bss_9C8[i].err != -1 &&
 PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (i + 1) & 31, 31, 31)) {
 if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 11)) {
 count++;
@@ -3766,7 +3727,7 @@ s16 fn_10_578C(RaceSelect *state) {
     /* Controller state is sampled separately for each test. */
     last_row_visible = SelLastRowVisible();
     for (v1 = 0; v1 < 4; v1++) {
-        if (lbl_1_bss_9C8[v1].unk_a != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (v1 + 1) & 31, 31, 31)) {
+        if (lbl_1_bss_9C8[v1].err != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (v1 + 1) & 31, 31, 31)) {
             if (PAD_BIT(lbl_1_bss_9F8[v1].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[v1].repeat.analog, 3)) v2--;
             if (PAD_BIT(lbl_1_bss_9F8[v1].repeat.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[v1].repeat.analog, 2)) v2++;
             v5 = lbl_1_bss_9F8[v1].repeat.buttons;
@@ -3789,7 +3750,7 @@ s16 fn_10_578C(RaceSelect *state) {
     v13 = 0;
     if (state->unk_92 == 8) {
         for (v12 = 0; v12 < 4; v12++) {
-            if (lbl_1_bss_9C8[v12].unk_a != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (v12 + 1) & 31, 31, 31)) {
+            if (lbl_1_bss_9C8[v12].err != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (v12 + 1) & 31, 31, 31)) {
                 if (PAD_BIT(lbl_1_bss_9F8[v12].pressed.buttons, 9)) v13--;
                 if (PAD_BIT(lbl_1_bss_9F8[v12].pressed.buttons, 8)) v13 = (v13 + 1);
                 v5 = lbl_1_bss_9F8[v12].pressed.buttons;
@@ -3801,7 +3762,7 @@ s16 fn_10_578C(RaceSelect *state) {
         v11 = v13;
     } else {
         for (v17 = 0; v17 < 4; v17++) {
-            if (lbl_1_bss_9C8[v17].unk_a != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (v17 + 1) & 31, 31, 31)) {
+            if (lbl_1_bss_9C8[v17].err != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (v17 + 1) & 31, 31, 31)) {
                 if (PAD_BIT(lbl_1_bss_9F8[v17].pressed.buttons, 9)) v13--;
                 if (PAD_BIT(lbl_1_bss_9F8[v17].pressed.buttons, 8)) v13 = (v13 + 1);
                 v5 = lbl_1_bss_9F8[v17].pressed.buttons;
@@ -3818,7 +3779,7 @@ s16 fn_10_578C(RaceSelect *state) {
         }
         v26 = 0;
         for (v23 = 0; v23 < 4; v23++) {
-            if (lbl_1_bss_9C8[v23].unk_a != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (v23 + 1) & 31, 31, 31)) {
+            if (lbl_1_bss_9C8[v23].err != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (v23 + 1) & 31, 31, 31)) {
                 if (PAD_BIT(lbl_1_bss_9F8[v23].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[v23].repeat.analog, 0)) v26--;
                 if (PAD_BIT(lbl_1_bss_9F8[v23].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[v23].repeat.analog, 1)) v26++;
                 v27 = lbl_1_bss_9F8[v23].repeat.buttons;
@@ -3940,7 +3901,7 @@ s16 fn_10_5E94(RaceSelect *state) {
     u32 v27;
 
     for (v1 = 0; v1 < 4; v1++) {
-        if (lbl_1_bss_9C8[v1].unk_a != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (v1 + 1) & 31, 31, 31)) {
+        if (lbl_1_bss_9C8[v1].err != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (v1 + 1) & 31, 31, 31)) {
             if (PAD_BIT(lbl_1_bss_9F8[v1].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[v1].repeat.analog, 3)) v2--;
             if (PAD_BIT(lbl_1_bss_9F8[v1].repeat.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[v1].repeat.analog, 2)) v2++;
             v5 = lbl_1_bss_9F8[v1].repeat.buttons;
@@ -3963,7 +3924,7 @@ s16 fn_10_5E94(RaceSelect *state) {
     v13 = 0;
     if (state->unk_92 == 8) {
         for (v12 = 0; v12 < 4; v12++) {
-            if (lbl_1_bss_9C8[v12].unk_a != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (v12 + 1) & 31, 31, 31)) {
+            if (lbl_1_bss_9C8[v12].err != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (v12 + 1) & 31, 31, 31)) {
                 if (PAD_BIT(lbl_1_bss_9F8[v12].pressed.buttons, 9)) v13--;
                 if (PAD_BIT(lbl_1_bss_9F8[v12].pressed.buttons, 8)) v13 = (v13 + 1);
                 v5 = lbl_1_bss_9F8[v12].pressed.buttons;
@@ -3975,7 +3936,7 @@ s16 fn_10_5E94(RaceSelect *state) {
         v11 = v13;
     } else {
         for (v17 = 0; v17 < 4; v17++) {
-            if (lbl_1_bss_9C8[v17].unk_a != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (v17 + 1) & 31, 31, 31)) {
+            if (lbl_1_bss_9C8[v17].err != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (v17 + 1) & 31, 31, 31)) {
                 if (PAD_BIT(lbl_1_bss_9F8[v17].pressed.buttons, 9)) v13--;
                 if (PAD_BIT(lbl_1_bss_9F8[v17].pressed.buttons, 8)) v13 = (v13 + 1);
                 v5 = lbl_1_bss_9F8[v17].pressed.buttons;
@@ -3992,7 +3953,7 @@ s16 fn_10_5E94(RaceSelect *state) {
         }
         v26 = 0;
         for (v23 = 0; v23 < 4; v23++) {
-            if (lbl_1_bss_9C8[v23].unk_a != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (v23 + 1) & 31, 31, 31)) {
+            if (lbl_1_bss_9C8[v23].err != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (v23 + 1) & 31, 31, 31)) {
                 if (PAD_BIT(lbl_1_bss_9F8[v23].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[v23].repeat.analog, 0)) v26--;
                 if (PAD_BIT(lbl_1_bss_9F8[v23].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[v23].repeat.analog, 1)) v26++;
                 v27 = lbl_1_bss_9F8[v23].repeat.buttons;
@@ -4210,7 +4171,7 @@ void fn_10_6518(void) {
                 } else {
                     gs->flags = flags | 0x08000000;
                 }
-                ((Obj_1_bss_6EAB4 *)&lbl_1_bss_6EAB4)->unk_0 |= 0x24;
+                lbl_1_bss_6EAB4 |= 0x24;
                 fn_1_4A00(0, lbl_10_bss_4938C, (lbl_10_bss_49388));
                 lbl_10_bss_51744 = 0;
                 fn_1_12F17C();
@@ -4285,7 +4246,7 @@ void fn_10_6518(void) {
                 } else {
                     gs->flags = flags | 0x08000000;
                 }
-                ((Obj_1_bss_6EAB4 *)&lbl_1_bss_6EAB4)->unk_0 |= 0x24;
+                lbl_1_bss_6EAB4 |= 0x24;
                 fn_1_4A00(0, lbl_10_bss_4938C, (lbl_10_bss_49388));
                 lbl_10_bss_51744 = 0;
                 fn_1_12F17C();
@@ -4322,7 +4283,7 @@ void fn_10_6518(void) {
             } else {
                 gs->flags = flags | 0x08000000;
             }
-            ((Obj_1_bss_6EAB4 *)&lbl_1_bss_6EAB4)->unk_0 |= 0x24;
+            lbl_1_bss_6EAB4 |= 0x24;
             fn_1_4A00(0, lbl_10_bss_4938C, (lbl_10_bss_49388));
             lbl_10_bss_51744 = 0;
             fn_1_12F17C();
@@ -4450,7 +4411,7 @@ void fn_10_73AC(void) {
     }
 
     for (i = 0; i < 4; i++) {
-        if (lbl_1_bss_9C8[i].unk_a == -1) {
+        if (lbl_1_bss_9C8[i].err == -1) {
             continue;
         }
 
@@ -4673,7 +4634,7 @@ void fn_10_7A10(void) {
         switch (row) {
         case 0:
             for (j = 0; j < 4; j++) {
-                if ((*(fn_10_7A10_Pad (*)[4])&lbl_1_bss_9C8)[j].unk_a == -1) {
+                if (lbl_1_bss_9C8[j].err == -1) {
                     continue;
                 }
                 if (PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (j + 1) & 31, 31, 31) == 0) {
@@ -4693,7 +4654,7 @@ void fn_10_7A10(void) {
             break;
         case 1:
             for (k = 0; k < 4; k++) {
-                if ((*(fn_10_7A10_Pad (*)[4])&lbl_1_bss_9C8)[k].unk_a == -1) {
+                if (lbl_1_bss_9C8[k].err == -1) {
                     continue;
                 }
                 if (PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (k + 1) & 31, 31, 31) == 0) {
@@ -4715,7 +4676,7 @@ void fn_10_7A10(void) {
         }
     } else {
         for (n = 0; n < 4; n++) {
-            if ((*(fn_10_7A10_Pad (*)[4])&lbl_1_bss_9C8)[n].unk_a == -1) {
+            if (lbl_1_bss_9C8[n].err == -1) {
                 continue;
             }
             if (PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (n + 1) & 31, 31, 31) == 0) {
@@ -4833,7 +4794,7 @@ void fn_10_804C(void) {
         return;
     }
     for (i = 0; i < 4; i++) {
-        if (lbl_1_bss_9C8[i].unk_a != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (i + 1) & 31, 31, 31) &&
+        if (lbl_1_bss_9C8[i].err != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (i + 1) & 31, 31, 31) &&
             PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_8B3A0.port].pressed.buttons, 8)) {
             fn_1_12F150(i, 2, 1);
         }
@@ -4842,7 +4803,7 @@ void fn_10_804C(void) {
         fn_1_12F1E8(0);
     }
     for (j = 0; j < 4; j++) {
-        if (lbl_1_bss_9C8[j].unk_a != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (j + 1) & 31, 31, 31) &&
+        if (lbl_1_bss_9C8[j].err != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (j + 1) & 31, 31, 31) &&
             PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_8B3A0.port].pressed.buttons, 12)) {
             fn_1_12F150(j, 2, 1);
         }
@@ -5164,7 +5125,7 @@ void fn_10_8BB8(void) {
     s16 fzgx_loop_v3_1334;
     fzgx_loop_v3_1334 = 0;
     while (fzgx_loop_v3_1334 < 4) {
-        if ((s8)((u8 *)&lbl_1_bss_9C8)[fzgx_loop_v3_1334 * 12 + 10] != -1 &&
+        if (lbl_1_bss_9C8[fzgx_loop_v3_1334].err != -1 &&
             PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (fzgx_loop_v3_1334 + 1) & 31, 31, 31) != 0) {
             if (PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_8B3A0.port].pressed.buttons, 8) != 0)
                 v4 = (v4 + 1);
@@ -5256,7 +5217,7 @@ void fn_10_8F0C(void) {
             lbl_1_bss_96A = value;
         } else {
             for (i = 0; i < 4; i++) {
-                if ((*(SelSlot (*)[])&lbl_1_bss_9C8)[i].unk_A != -1) {
+                if (lbl_1_bss_9C8[i].err != -1) {
                     if (PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, ((i + 1) & 31), 31, 31) != 0) {
                         if (PAD_BIT((lbl_1_bss_9F8[(lbl_1_bss_8B3A0.port)]).pressed.buttons, 12) != 0) {
                             count++;
@@ -5559,7 +5520,7 @@ void fn_10_9788(RaceSelect *menu) {
     }
     movement = 0;
     for (j = 0; j < 4; j++) {
-        if (lbl_1_bss_9C8[j].unk_a != -1 &&
+        if (lbl_1_bss_9C8[j].err != -1 &&
             PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (j + 1) & 31, 31, 31)) {
             if (PAD_BIT(lbl_1_bss_9F8[j].pressed.buttons, 9)) movement--;
             if ((PAD_BIT(lbl_1_bss_9F8[j].pressed.buttons, 8)) || fn_1_12F228()) movement++;
@@ -5696,7 +5657,7 @@ s16 fn_10_A0E8(RaceSelect *state) {
     old = lbl_10_bss_55608;
     counter = 0;
     for (i = 0; i < 4; i++) {
-        if ((*(SelSlot9C8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9C8))[i].unk_a == -1) {
+        if (lbl_1_bss_9C8[i].err == -1) {
             continue;
         }
         if (PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, ((i + 1) & 31), 31, 31) != 0) {
@@ -5747,7 +5708,7 @@ void fn_10_A25C(SelObjA25C *obj) {
     count = countControllers();
 
     for (j = 0; j < 4; j++) {
-        if (lbl_1_bss_9C8[j].unk_a == -1) {
+        if (lbl_1_bss_9C8[j].err == -1) {
             continue;
         }
 
@@ -5831,7 +5792,7 @@ v2++;
 loop_test:
 if (v2 < 4) goto loop_body; /* Keep the verified branch to loop_body. */
 for (v3 = 0; v3 < 4; v3++) {
-if (((struct fn_10_A480_E9C8 *)&lbl_1_bss_9C8)[v3].id != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (v3 + 1) & 31, 31, 31)) {
+if (lbl_1_bss_9C8[v3].err != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (v3 + 1) & 31, 31, 31)) {
 if (PAD_BIT(lbl_1_bss_9F8[v3].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[v3].repeat.analog, 3)) {
 v4--;
 }
@@ -5883,7 +5844,7 @@ fn_10_A634_s32 v9;
 v0 = SelLastRowVisible();
 v2 = 0;
 for (v1 = 0; v1 < 4; v1++) {
-if (lbl_1_bss_9C8[v1].unk_a != -1 &&
+if (lbl_1_bss_9C8[v1].err != -1 &&
 PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (v1 + 1) & 31, 31, 31)) {
 if (PAD_BIT(lbl_1_bss_9F8[v1].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[v1].repeat.analog, 3)) {
 v2--;
@@ -5973,7 +5934,7 @@ void fn_10_A90C(RaceSelect *state) {
     s16 i;
 
     for (i = 0; i < 4; i++) {
-        if (lbl_1_bss_9C8[i].unk_a != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (i + 1) & 31, 31, 31)) {
+        if (lbl_1_bss_9C8[i].err != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (i + 1) & 31, 31, 31)) {
             if (PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 0)) {
                 delta--;
             }
@@ -6159,7 +6120,7 @@ void fn_10_AE14(RaceSelect *cursor) {
     s32 dir;
     dir = 0;
     for (i.value = 0; i.value < 4; i.value++) {
-        if ((s8)(*(u8 (*)[])&lbl_1_bss_9C8)[i.value * 12 + 10] != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (i.value + 1) & 31, 31, 31)) {
+        if (lbl_1_bss_9C8[i.value].err != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (i.value + 1) & 31, 31, 31)) {
             if (PAD_BIT(lbl_1_bss_9F8[i.value].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[i.value].repeat.analog, 0)) dir--;
             if (PAD_BIT(lbl_1_bss_9F8[i.value].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[i.value].repeat.analog, 1)) dir++;
             if (PAD_BIT(lbl_1_bss_9F8[i.value].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[i.value].repeat.analog, 1)) fn_1_12F128(i.value);
@@ -6175,7 +6136,7 @@ void fn_10_AE14(RaceSelect *cursor) {
         s16 vdir = 0;
         s16 j;
         for (j = 0; j < 4; j++) {
-            if ((s8)(*(u8 (*)[])&lbl_1_bss_9C8)[j * 12 + 10] != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (j + 1) & 31, 31, 31)) {
+            if (lbl_1_bss_9C8[j].err != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (j + 1) & 31, 31, 31)) {
                 if (PAD_BIT(lbl_1_bss_9F8[j].repeat.analog, 8)) vdir--;
                 if (PAD_BIT(lbl_1_bss_9F8[j].repeat.analog, 9)) vdir++;
                 if (PAD_BIT(lbl_1_bss_9F8[j].repeat.analog, 9)) fn_1_12F128(j);
@@ -7076,7 +7037,7 @@ void fn_10_CB20(void) {
         return;
     }
     for (i = 0; i < 4; i++) {
-        if (lbl_1_bss_9C8[i].unk_a != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (i + 1) & 31, 31, 31) &&
+        if (lbl_1_bss_9C8[i].err != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (i + 1) & 31, 31, 31) &&
             ((lbl_1_bss_9F8[lbl_1_bss_8B3A0.port].pressed.buttons >> 8) & 1)) {
             fn_1_12F150(i, 2, 1);
         }
@@ -7085,7 +7046,7 @@ void fn_10_CB20(void) {
         fn_1_12F1E8(0);
     }
     for (i = 0; i < 4; i++) {
-        if (lbl_1_bss_9C8[i].unk_a != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (i + 1) & 31, 31, 31) &&
+        if (lbl_1_bss_9C8[i].err != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (i + 1) & 31, 31, 31) &&
             ((lbl_1_bss_9F8[lbl_1_bss_8B3A0.port].pressed.buttons >> 12) & 1)) {
             fn_1_12F150(i, 2, 1);
         }

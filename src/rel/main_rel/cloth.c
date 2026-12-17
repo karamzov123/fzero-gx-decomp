@@ -68,7 +68,6 @@ typedef Vec3 fn_1_102C08_Vec;
 
 #include "game/pad_state.h"
 extern Obj_1_bss_38454_Cloth *lbl_1_bss_38454;
-extern f32 lbl_1_bss_BF0[32];
 #include "game/game_main.h"
 
 extern u32 fn_1_435C(u32 value);
@@ -995,7 +994,7 @@ struct Sig_fn_80077B14_fn_80077B14_Arg0;
  * function reuses the literals 0.0f (0x784C) and 1.0f (0x7888) and fn_1_102750's constants (0x78A0-0x78B4) */
 
 /* Cloth test mode 2 ("guruguru (spinning) mode (PAD1)" in the mode-name table), run by fn_1_10161C's switch on
- * unk_14: builds a matrix that turns by port 1's axis values (lbl_1_bss_BF0 port 1, values 2 and 3) between the
+ * unk_14: builds a matrix that turns by port 1's C-stick (lbl_1_bss_BF0[1].substickX and substickY) between the
  * calls with (16.4, 0.75, 0) and (-16.4, -0.75, 0), steps the nodes of kind 1 with bit 0 clear as mode 1 does,
  * places every other node at its unk_28 point through that matrix, applies the edges, stores each node's
  * displacement this step in unk_34 and copies all positions into the model's vertices */
@@ -1011,8 +1010,8 @@ void fn_1_102C08(void) {
 
     lbl_8006D758();
     lbl_8006E0B4(16.4f, 0.75f, 0.0f);
-    mathutil_mtxA_rotate_y(32768.0f * lbl_1_bss_BF0[10]);
-    mathutil_mtxA_rotate_z(32768.0f * lbl_1_bss_BF0[11]);
+    mathutil_mtxA_rotate_y(32768.0f * lbl_1_bss_BF0[1].substickX);
+    mathutil_mtxA_rotate_z(32768.0f * lbl_1_bss_BF0[1].substickY);
     lbl_8006E0B4(-16.4f, -0.75f, 0.0f);
     lbl_8006DB74(mtx);
     model = st->unk_10->unk_8[st->unk_4 * 2];

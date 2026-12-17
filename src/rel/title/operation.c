@@ -1,6 +1,8 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
 #include "types.h"
+#include "game/light.h"
+#include "game/scene_models.h"
 #include "game/race_select.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -60,10 +62,6 @@ typedef struct {
 } OpReplay;
 
 typedef struct {
-    f32 v[13];
-} OpView;
-
-typedef struct {
     f32 m[3][4];
 } OpMtx;
 
@@ -76,30 +74,6 @@ typedef struct {
     u32 a;
     void *b, *c, *d, *e, *f, *g;
 } OpMachine;
-
-typedef struct {
-    void *model;
-    u32 unk_4;
-} OpModelEntry;
-
-typedef struct {
-    OpModelEntry e[13];
-} OpModels;
-
-typedef struct {
-    u32 a, b;
-    OpModels *models;
-} OpResource;
-
-typedef struct {
-    u8 pad[0x10];
-    OpResource *jp;
-    OpResource *en;
-} OpResources;
-
-typedef struct {
-    f32 a, b, c, d, e;
-} OpMotion;
 
 typedef struct {
     s32 unk_0;
@@ -121,13 +95,10 @@ typedef struct {
 #include "game/game_main.h"
 
 extern u32 lbl_801A63C0;  /* random seed */
-extern u32 lbl_801A66C8;
 extern u32 lbl_1_data_3D544;
 #include "game/sound_streams.h"
-extern OpView lbl_1_data_1E5C0;
-extern OpMotion lbl_1_bss_C70;
+#include "rel/main_rel/pad_analog.h"
 extern u8 lbl_1_bss_CC0;
-extern OpResources lbl_1_bss_38460;
 
 extern s16 lbl_1_bss_96A;
 #include "game/system_cursor.h"
@@ -1448,7 +1419,7 @@ void fn_8_8E00(void) {
     s32 count;
     OpWork work;
     OpMtx m1, m0;
-    OpView view;
+    LightDef view;
     OpVec up, eye;
     f32 quat[4];
     void *save_b, *save_c, *save_d, *save_e;
@@ -1468,7 +1439,7 @@ void fn_8_8E00(void) {
     void *model0, *model1, *model2, *model3, *model4, *model5, *model6, *model7;
     f32 a, b, c, d, e;
     f32 scale;
-    OpView *src;
+    LightDef *src;
 
     fn_1_3EF14(&work);
     if (lbl_8_bss_3CC <= 0) fn_1_3FBF4(0);
@@ -1552,31 +1523,31 @@ void fn_8_8E00(void) {
     }
     src = &lbl_1_data_1E5C0;
     lbl_8_bss_3D4++;
-    a = lbl_1_bss_C70.a;
-    b = lbl_1_bss_C70.b;
-    c = lbl_1_bss_C70.c;
-    d = lbl_1_bss_C70.d;
-    e = lbl_1_bss_C70.e;
+    a = lbl_1_bss_C70[0].steer;
+    b = lbl_1_bss_C70[0].accel;
+    c = lbl_1_bss_C70[0].brake;
+    d = lbl_1_bss_C70[0].pitch;
+    e = lbl_1_bss_C70[0].side;
     view = *src;
-    if (lbl_801A66B4 == 5 && !lbl_1_bss_38460.jp) return;
-    if (lbl_801A66B4 != 5 && !lbl_1_bss_38460.en) return;
+    if (lbl_801A66B4 == 5 && !lbl_1_bss_38460[SCENE_MODELS_OPERATION]) return;
+    if (lbl_801A66B4 != 5 && !lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]) return;
     if (lbl_801A66B4 == 5) {
-        model0 = lbl_1_bss_38460.jp->models->e[0].model; model1 = lbl_1_bss_38460.jp->models->e[2].model;
-        model2 = lbl_1_bss_38460.jp->models->e[3].model; model3 = lbl_1_bss_38460.jp->models->e[4].model;
-        model4 = lbl_1_bss_38460.jp->models->e[5].model; model5 = lbl_1_bss_38460.jp->models->e[6].model;
-        model6 = lbl_1_bss_38460.jp->models->e[12].model; model7 = lbl_1_bss_38460.jp->models->e[11].model;
+        model0 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[0].model; model1 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[2].model;
+        model2 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[3].model; model3 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[4].model;
+        model4 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[5].model; model5 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[6].model;
+        model6 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[12].model; model7 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[11].model;
     } else {
-        model0 = lbl_1_bss_38460.en->models->e[0].model; model1 = lbl_1_bss_38460.en->models->e[2].model;
-        model2 = lbl_1_bss_38460.en->models->e[3].model; model3 = lbl_1_bss_38460.en->models->e[4].model;
-        model4 = lbl_1_bss_38460.en->models->e[5].model; model5 = lbl_1_bss_38460.en->models->e[6].model;
-        model6 = lbl_1_bss_38460.en->models->e[12].model; model7 = lbl_1_bss_38460.en->models->e[11].model;
+        model0 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[0].model; model1 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[2].model;
+        model2 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[3].model; model3 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[4].model;
+        model4 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[5].model; model5 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[6].model;
+        model6 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[12].model; model7 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[11].model;
     }
     {
         f32 factor = 0.7f;
-        view.v[3] = (src->v[3] * factor) - (src->v[4] * factor);
-        view.v[4] = (src->v[3] * factor) + (src->v[4] * factor);
+        view.dir[0] = (src->dir[0] * factor) - (src->dir[1] * factor);
+        view.dir[1] = (src->dir[0] * factor) + (src->dir[1] * factor);
     }
-    view.v[5] = src->v[5];
+    view.dir[2] = src->dir[2];
     fn_1_F7870(&view);
     scale = 0.01f / (240.0f / lbl_8006D21C(0x1000));
     fn_1_A71CC();
@@ -2637,7 +2608,7 @@ static inline void op_draw_band(void *model, f32 x, f32 y, f32 k) {
 
 void OperationCardDisp(void) {
     f32 factor;
-    OpView camera;
+    LightDef camera;
     f32 ortho[4][4];
     f32 projection[7];
     void *shadow;
@@ -2655,29 +2626,29 @@ void OperationCardDisp(void) {
     shadow = 0;
     glow = 0;
     factor = 0.7f;
-    a = lbl_1_data_1E5C0.v[3] * factor;
-    b = lbl_1_data_1E5C0.v[4] * factor;
+    a = lbl_1_data_1E5C0.dir[0] * factor;
+    b = lbl_1_data_1E5C0.dir[1] * factor;
     camera = lbl_1_data_1E5C0;
-    camera.v[3] = a - b;
-    camera.v[4] = a + b;
-    camera.v[5] = lbl_1_data_1E5C0.v[5];
+    camera.dir[0] = a - b;
+    camera.dir[1] = a + b;
+    camera.dir[2] = lbl_1_data_1E5C0.dir[2];
     fn_1_F7870(&camera);
-    if (lbl_801A66B4 == 5 && lbl_1_bss_38460.jp == 0) {
+    if (lbl_801A66B4 == 5 && lbl_1_bss_38460[SCENE_MODELS_OPERATION] == 0) {
         return;
     }
-    if (lbl_801A66B4 != 5 && lbl_1_bss_38460.en == 0) {
+    if (lbl_801A66B4 != 5 && lbl_1_bss_38460[SCENE_MODELS_OPERATION_US] == 0) {
         return;
     }
     if (lbl_801A66B4 == 5) {
-        ring0 = lbl_1_bss_38460.jp->models->e[8].model;
-        ring1 = lbl_1_bss_38460.jp->models->e[10].model;
-        logo = lbl_1_bss_38460.jp->models->e[7].model;
-        band = lbl_1_bss_38460.jp->models->e[9].model;
+        ring0 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[8].model;
+        ring1 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[10].model;
+        logo = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[7].model;
+        band = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[9].model;
     } else {
-        ring0 = lbl_1_bss_38460.en->models->e[8].model;
-        ring1 = lbl_1_bss_38460.en->models->e[10].model;
-        logo = lbl_1_bss_38460.en->models->e[7].model;
-        band = lbl_1_bss_38460.en->models->e[9].model;
+        ring0 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[8].model;
+        ring1 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[10].model;
+        logo = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[7].model;
+        band = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[9].model;
     }
     GXGetProjectionv(projection);
     C_MTXOrtho(ortho, 0.0f, 448.0f, 0.0f, 640.0f, 0.0f, 100.0f);
@@ -2835,11 +2806,11 @@ void fn_8_CC4C(s32 x, s32 y) {
     f32 scale;
     f32 t;
 
-    if ((lbl_801A66B4 != 5 || lbl_1_bss_38460.jp != 0) && (lbl_801A66B4 == 5 || lbl_1_bss_38460.en != 0)) {
+    if ((lbl_801A66B4 != 5 || lbl_1_bss_38460[SCENE_MODELS_OPERATION] != 0) && (lbl_801A66B4 == 5 || lbl_1_bss_38460[SCENE_MODELS_OPERATION_US] != 0)) {
         if (lbl_801A66B4 == 5) {
-            model = lbl_1_bss_38460.jp->models->e[1].model;
+            model = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[1].model;
         } else {
-            model = lbl_1_bss_38460.en->models->e[1].model;
+            model = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[1].model;
         }
         fn_1_56000(1, 7, 1);
         scale = 0.03f / (240.0f / lbl_8006D21C(0x1000));

@@ -1,4 +1,6 @@
 #include "rel/main_rel/course_background.h"
+#include "game/name_tables.h"
+#include "game/rel_module.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "rel/main_rel/camera_view.h"
@@ -243,14 +245,12 @@ typedef struct ResultRow {
 extern u32 lbl_801A63C0;
 #include "game/game_main.h"
 #include "game/pad_state.h"
-extern GamePad lbl_1_bss_9F8[4];
 #include "game/pad.h"
 extern u8 lbl_1_bss_25E98;
 extern InputStatus lbl_1_bss_5138;
 extern WinEntry lbl_1_bss_525C;
 #include "game/sound_streams.h"
 extern StageModelList *lbl_1_bss_38458;
-extern u32 lbl_1_bss_6EAB4;
 extern s16 lbl_1_bss_960;
 extern s16 lbl_1_bss_962;
 extern s16 lbl_1_bss_964;
@@ -258,13 +258,11 @@ extern u16 lbl_1_bss_968;
 extern u16 lbl_1_bss_96A;
 extern void (*lbl_1_bss_7167C)(void);
 extern void (*lbl_1_bss_71680)(void);
-extern void (*lbl_1_bss_71684)(void);
 extern void (*lbl_1_bss_71688)(void);
 extern void (*lbl_1_bss_7168C)(void);
 extern u32 lbl_1_data_20B14[];
 extern u8 lbl_1_data_28060[];
 extern StageData lbl_1_data_2A7E0;
-extern char *lbl_1_data_2BD54[][6];
 
 
 extern void fn_1_3CF0(u32, u32);

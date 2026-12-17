@@ -1,0 +1,29 @@
+#ifndef GAME_MOVIE_DISPLAY_H
+#define GAME_MOVIE_DISPLAY_H
+
+/* How the movie module shows the next movie (defined and cleared in main_rel's _prolog.c). The module that asks for
+   a movie fills it; movie.c copies it when the movie starts. Hand-owned. */
+#include "types.h"
+
+typedef struct MovieDisplay {
+    /* +0x00 */ s8 language;   /* subtitle language, -1 for none */
+    /* +0x01 */ s8 furigana;
+    /* +0x02 */ s8 background;
+    /* +0x03 */ s8 kind;
+    /* +0x04 */ s16 width;
+    /* +0x06 */ s16 height;
+    /* +0x08 */ s16 x;
+    /* +0x0A */ s16 y;
+    /* +0x0C */ f32 scale_x;
+    /* +0x10 */ f32 scale_y;
+    /* +0x14 */ s8 skip_mask;  /* which buttons end the movie: 1 A, 2 B, 4 Start */
+    /* +0x15 */ s8 opening;    /* title.c: position in the attract loop, kept between movies */
+    /* +0x16 */ s8 logo;
+    /* +0x17 */ s8 pad_port;   /* -1: any port */
+    /* +0x18 */ s16 volume;    /* -1: the default */
+    /* +0x1C */ s32 skipped;   /* written by movie.c: the skip_mask bit that ended the movie, 0 if it played out */
+} MovieDisplay;
+
+extern MovieDisplay lbl_1_bss_58;
+
+#endif

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/pad_state.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
@@ -180,23 +181,11 @@ typedef struct {
 
 typedef struct { u8 bytes[0x5C]; } LoadResult;
 
-typedef struct {
-    f32 stick_x;
-    f32 stick_y;
-    f32 substick_x;
-    f32 substick_y;
-    f32 trigger_l;
-    f32 trigger_r;
-    u8 pad_18[0x8];
-} AnalogPad;
-
 
 typedef struct GXLightObj {
     u32 dummy[16];
 } GXLightObj;
 
-extern GamePad lbl_1_bss_9F8[4];
-extern AnalogPad lbl_1_bss_BF0[];
 extern s16 lbl_1_bss_96A;
 
 #include "game/game_main.h"
@@ -2079,8 +2068,8 @@ void fn_3_11A38(void) {
     f32 rate;
     f32 speed;
 
-    stick_x = lbl_1_bss_BF0[STATE.unk_14].stick_x;
-    stick_y = lbl_1_bss_BF0[STATE.unk_14].stick_y;
+    stick_x = lbl_1_bss_BF0[STATE.unk_14].stickX;
+    stick_y = lbl_1_bss_BF0[STATE.unk_14].stickY;
     yaw = 0.0f;
     pitch = 0.0f;
 
@@ -2109,7 +2098,7 @@ void fn_3_11A38(void) {
     STATE.unk_26.x = CLAMP(STATE.unk_26.x + pitch, 2048.0f, 16383.0f);
     STATE.unk_26.y = STATE.unk_26.y + yaw;
 
-    trigger = lbl_1_bss_BF0[STATE.unk_14].trigger_l - lbl_1_bss_BF0[STATE.unk_14].trigger_r;
+    trigger = lbl_1_bss_BF0[STATE.unk_14].triggerLeft - lbl_1_bss_BF0[STATE.unk_14].triggerRight;
     rate = 0.0f;
     if (trigger != 0.0f) {
         s32 n = STATE.unk_51 + 1;
@@ -2127,8 +2116,8 @@ void fn_3_11A38(void) {
     }
 
     move.z = move.y = move.x = speed = 0.0f;
-    if (PPC_FABS(lbl_1_bss_BF0[STATE.unk_14].substick_x) <= 0.1f &&
-        PPC_FABS(lbl_1_bss_BF0[STATE.unk_14].substick_y) <= 0.1f) {
+    if (PPC_FABS(lbl_1_bss_BF0[STATE.unk_14].substickX) <= 0.1f &&
+        PPC_FABS(lbl_1_bss_BF0[STATE.unk_14].substickY) <= 0.1f) {
         STATE.unk_48 = 0;
     } else {
         STATE.unk_48++;
@@ -2142,11 +2131,11 @@ void fn_3_11A38(void) {
             speed = 0.01f;
         }
     }
-    if (PPC_FABS(lbl_1_bss_BF0[STATE.unk_14].substick_x) >= 0.5) {
-        move.x = lbl_1_bss_BF0[STATE.unk_14].substick_x;
+    if (PPC_FABS(lbl_1_bss_BF0[STATE.unk_14].substickX) >= 0.5) {
+        move.x = lbl_1_bss_BF0[STATE.unk_14].substickX;
     }
-    if (PPC_FABS(lbl_1_bss_BF0[STATE.unk_14].substick_y) >= 0.5) {
-        move.y = lbl_1_bss_BF0[STATE.unk_14].substick_y;
+    if (PPC_FABS(lbl_1_bss_BF0[STATE.unk_14].substickY) >= 0.5) {
+        move.y = lbl_1_bss_BF0[STATE.unk_14].substickY;
     }
     psvec_scale_add(&VIEW.view.b, &move, speed, &pos);
 

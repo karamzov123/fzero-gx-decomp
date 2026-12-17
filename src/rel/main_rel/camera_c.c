@@ -47,18 +47,9 @@ typedef struct {
 } CamEase;
 
 
-typedef struct {
-    s8 stick[4];
-    u8 unk_4;
-    u8 pad_5[0xB];
-} CamStick;
-
 typedef struct { u8 r, g, b, a; } CamColor;
 
-extern GamePad lbl_1_bss_9F8[4];
 #include "game/pad_state.h"
-extern CamStick lbl_1_bss_A48[4];
-extern f32 lbl_1_bss_BF0[32];
 extern u32 lbl_801A6CE0;
 extern u32 lbl_1_bss_38454;
 
@@ -171,7 +162,7 @@ void fn_1_B870(void) {
     fn_8006EDBC(&camera_state.pos, &camera_state.at, &rotX, &rotY);
     speed = lbl_1_bss_103C;
     speed = 0.040000000000000008 * speed;
-    speed *= (1.0 + 4.0 * lbl_1_bss_A48[0].unk_4 / 140.0);
+    speed *= (1.0 + 4.0 * lbl_1_bss_A48[0].held.triggerLeft / 140.0);
     clamped = (speed > 50.0) ? 50.0 : speed;
     {
         CamVec offsetA = {0.0f, 0.0f, 0.0f};
@@ -180,17 +171,17 @@ void fn_1_B870(void) {
         f32 dist;
 
         if (camera_flag_1 != 0 && !PAD_BIT(lbl_1_bss_9F8[0].held.buttons, 6)) {
-            offsetA.x = speed * lbl_1_bss_A48[0].stick[0] / 60.0;
+            offsetA.x = speed * lbl_1_bss_A48[0].held.stickX / 60.0;
             if (PAD_BIT(lbl_1_bss_9F8[0].held.analog, 9)) {
-                offsetA.y = clamped * lbl_1_bss_A48[0].stick[1] / 60.0;
+                offsetA.y = clamped * lbl_1_bss_A48[0].held.stickY / 60.0;
             } else {
-                offsetA.z = -clamped * lbl_1_bss_A48[0].stick[1] / 60.0;
+                offsetA.z = -clamped * lbl_1_bss_A48[0].held.stickY / 60.0;
             }
-            offsetB.x = speed * lbl_1_bss_A48[0].stick[2] / 60.0;
+            offsetB.x = speed * lbl_1_bss_A48[0].held.substickX / 60.0;
             if (PAD_BIT(lbl_1_bss_9F8[0].held.analog, 9)) {
-                offsetB.y = clamped * lbl_1_bss_A48[0].stick[3] / 60.0;
+                offsetB.y = clamped * lbl_1_bss_A48[0].held.substickY / 60.0;
             } else {
-                offsetB.z = -clamped * lbl_1_bss_A48[0].stick[3] / 60.0;
+                offsetB.z = -clamped * lbl_1_bss_A48[0].held.substickY / 60.0;
             }
         }
         lbl_8006D7DC(&camera_state.pos);
@@ -258,8 +249,8 @@ void fn_1_BD54(void) {
     f32 value;
     u32 flags;
 
-    lbl_1_data_4068 += lbl_1_bss_A48[0].stick[3] * 2;
-    lbl_1_bss_1010 += 0.02 * lbl_1_bss_A48[0].stick[2];
+    lbl_1_data_4068 += lbl_1_bss_A48[0].held.substickY * 2;
+    lbl_1_bss_1010 += 0.02 * lbl_1_bss_A48[0].held.substickX;
     flags = fn_1_10780C(&a, &b, &c, &value);
     fn_80008C20(&a, &b, &c);
     if ((flags & 0x1400000) && !(flags & 1)) {
@@ -459,8 +450,8 @@ void fn_1_C770(void) {
     } else if ((pad->repeat.buttons >> 9) & 1) {
         dir = -1;
     }
-    if (lbl_1_bss_BF0[5]) {
-        step = 10.0f * lbl_1_bss_BF0[5];
+    if (lbl_1_bss_BF0[0].triggerRight) {
+        step = 10.0f * lbl_1_bss_BF0[0].triggerRight;
     }
     item = lbl_1_data_406B;
     if (item == 1) {

@@ -1,4 +1,5 @@
 #include "version.h"
+#include "game/rel_module.h"
 #include "game/race_select.h"
 #include "dol/mem_util.h"
 #include "rel/main_rel/heap.h"
@@ -113,7 +114,6 @@ extern u32 lbl_801A63D0;
 #include "game/game_main.h"
 extern void (*lbl_1_bss_7167C)(void);
 extern void (*lbl_1_bss_71680)(void);
-extern void (*lbl_1_bss_71684)(void);
 extern void (*lbl_1_bss_71688)(void);
 extern void (*lbl_1_bss_7168C)(void);
 extern void (*lbl_1_bss_26C60)(void);
@@ -123,7 +123,6 @@ extern s16 lbl_1_bss_962;
 extern s16 lbl_1_bss_960;
 #include "game/system_cursor.h"
 #include "game/sound_streams.h"
-extern u32 lbl_1_bss_6EAB4;
 #include "font.h"
 
 extern u32 fn_1_F453C(u32 stream, u32 *pos, u32 bits);

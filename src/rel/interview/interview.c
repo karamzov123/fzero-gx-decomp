@@ -1,4 +1,8 @@
 #include "types.h"
+#include "game/movie_display.h"
+#include "game/name_tables.h"
+#include "game/sound_streams.h"
+#include "game/rel_module.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/objput_api.h"
@@ -161,11 +165,9 @@ static inline s32 interview_ticket_shown(void) {
     return lbl_1_bss_5138.unk_E2;
 }
 extern u32 lbl_1_bss_6D82C;
-extern u32 lbl_1_bss_6EAB4;
 extern s16 lbl_1_bss_968;
 extern s16 lbl_1_bss_96A;
 #include "game/pad_state.h"
-extern char * lbl_1_data_20D1C[];
 
 #include "game/game_main.h"
 #include "mathutil_data.h"
@@ -92847,7 +92849,6 @@ extern s16 lbl_1_bss_964;
 extern s16 lbl_1_bss_96A;
 extern u32 lbl_1_bss_7167C;
 extern u32 lbl_1_bss_71680;
-extern u32 lbl_1_bss_71684;
 
 extern void fn_1_4A00(s32, u8, void *);
 extern u32 fn_1_B724(void *, void *, u32, f32);
@@ -92887,7 +92888,7 @@ void _prolog(void) {
     fn_1_4A00(1, 0x1E, (void *)lbl_17_bss_18);
     lbl_1_bss_7167C = (u32)fn_17_23C;
     lbl_1_bss_71680 = (u32)fn_17_2B4;
-    lbl_1_bss_71684 = (u32)fn_17_394;
+    lbl_1_bss_71684 = fn_17_394;
     {
         static const Vec3 dir = {0.0f, 0.0f, -10.0f};
         Vec3 sB;
@@ -92973,20 +92974,9 @@ void fn_17_394(void) {
 }
 
 
-typedef struct {
-    u8 unk_0, unk_1, unk_2, unk_3;
-    s16 unk_4, unk_6, unk_8, unk_A;
-    f32 unk_C, unk_10;
-    u8 unk_14, pad_15, unk_16;
-    s8 unk_17;
-    s16 unk_18;
-    u16 pad_1A;
-    u32 unk_1C;
-} InterviewCfg;
-extern InterviewCfg lbl_1_bss_58;
 void fn_17_3F0(void) {
     InterviewEntry *info;
-    InterviewCfg *cfg;
+    MovieDisplay *cfg;
     u32 n;
     u32 t;
     info = lbl_17_bss_10;
@@ -93016,27 +93006,27 @@ void fn_17_3F0(void) {
     strcpy(lbl_1_bss_198 + 0x4c0, "WAIT_0600");
     strcpy(lbl_1_bss_198 + 0x500, "end");
     cfg = &lbl_1_bss_58;
-    cfg->unk_0 = lbl_801A66B4;
-    cfg->unk_1 = 1;
-    cfg->unk_2 = 0;
-    cfg->unk_3 = 0;
-    cfg->unk_4 = 0x280;
-    cfg->unk_6 = 0x150;
-    cfg->unk_8 = 0;
-    cfg->unk_14 = 7;
-    cfg->unk_A = 0;
-    cfg->unk_C = 1.0f;
-    cfg->unk_10 = 1.0f;
-    cfg->unk_16 = 0;
-    cfg->unk_17 = -1;
-    cfg->unk_18 = -1;
-    cfg->unk_1C = 0;
-    cfg->unk_4 = 0x140;
-    cfg->unk_6 = 0xf0;
-    cfg->unk_8 = 0x88;
-    cfg->unk_14 = 4;
-    cfg->unk_2 = 0;
-    cfg->unk_3 = 1;
+    cfg->language = lbl_801A66B4;
+    cfg->furigana = 1;
+    cfg->background = 0;
+    cfg->kind = 0;
+    cfg->width = 0x280;
+    cfg->height = 0x150;
+    cfg->x = 0;
+    cfg->skip_mask = 7;
+    cfg->y = 0;
+    cfg->scale_x = 1.0f;
+    cfg->scale_y = 1.0f;
+    cfg->logo = 0;
+    cfg->pad_port = -1;
+    cfg->volume = -1;
+    cfg->skipped = 0;
+    cfg->width = 0x140;
+    cfg->height = 0xf0;
+    cfg->x = 0x88;
+    cfg->skip_mask = 4;
+    cfg->background = 0;
+    cfg->kind = 1;
     lbl_1_bss_968 = 8;
 }
 
@@ -94986,7 +94976,6 @@ void fn_17_4FE0(void) {
 /* The interview objects and .bss that fn_17_50F0 (the debug menu input) and fn_17_58E0 (its display) share */
 typedef Obj_17_bss_D8_Slot fn_17_50F0_IvEntry;
 /* interview.c file-scope objects, in retail order: MWCC addresses them off one section base. */
-extern char *lbl_1_data_20D1C[];
 extern void *camera_get_state_object(void);
 extern s16 fn_1_12C930(s16);
 extern s16 fn_1_12C710(s32);

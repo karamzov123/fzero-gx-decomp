@@ -1,4 +1,6 @@
 #include "types.h"
+#include "game/movie_display.h"
+#include "game/rel_module.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "dolphin/gx/GXFunc.h"
@@ -104,26 +106,6 @@ typedef struct ARQRequest {
     void (*callback)(u32);
 } ARQRequest;
 
-typedef struct MovieDisplay {
-    s8 unk_0;
-    s8 unk_1;
-    s8 unk_2;
-    s8 unk_3;
-    s16 width;
-    s16 height;
-    s16 x;
-    s16 y;
-    f32 scaleX;
-    f32 scaleY;
-    s8 unk_14;
-    u8 pad_15[1];
-    s8 unk_16;
-    s8 unk_17;
-    s16 unk_18;
-    u8 pad_1A[2];
-    u32 unk_1C;
-} MovieDisplay;
-
 /* one pad's button words: held, trigger and repeat */
 
 
@@ -139,15 +121,11 @@ extern s16 lbl_1_bss_968;
 extern s16 lbl_1_bss_96A;
 #include "game/system_cursor.h"
 extern char lbl_1_bss_198[][64];
-extern MovieDisplay lbl_1_bss_58;
 #include "game/pad.h"
-extern GamePad lbl_1_bss_9F8[4];
 #include "game/pad_state.h"
 #include "game/sound_streams.h"
-extern u32 lbl_1_bss_6EAB4;
 extern u32 lbl_1_bss_7167C;
 extern u32 lbl_1_bss_71680;
-extern u32 lbl_1_bss_71684;
 extern u32 lbl_1_bss_71688;
 extern u32 lbl_1_bss_7168C;
 extern u32 lbl_1_bss_8B614[2];
@@ -342,7 +320,7 @@ void _prolog(void) {
     if (strcmp(lbl_1_bss_198[0], "TESTMODE") != 0) { lbl_1_bss_96A = 0x83; } else { lbl_1_bss_96A = 0x82; }
     lbl_1_bss_7167C = (u32)fn_5_200;
     lbl_1_bss_71680 = (u32)fn_5_220;
-    lbl_1_bss_71684 = (u32)fn_5_320;
+    lbl_1_bss_71684 = fn_5_320;
     fn_1_A5AA0(VERSION_SELECT("fze.movie_module.rel", "fzp.movie_module.rel", "fz.movie_module.rel"), sRelInfo);
     if (lbl_1_bss_964 != 0xF) {
         fn_8006CE1C(0.0f);
@@ -489,16 +467,16 @@ void fn_5_37C(void) {
     sHeight = lbl_1_bss_58.height;
     sPosX = lbl_1_bss_58.x;
     sPosY = lbl_1_bss_58.y;
-    sScaleX = lbl_1_bss_58.scaleX;
-    sScaleY = lbl_1_bss_58.scaleY;
-    sKind = lbl_1_bss_58.unk_3;
-    sLanguage = lbl_1_bss_58.unk_0;
-    sFurigana = lbl_1_bss_58.unk_1;
-    sBackground = lbl_1_bss_58.unk_2;
-    sSkipMask = lbl_1_bss_58.unk_14;
-    sLogo = lbl_1_bss_58.unk_16;
-    sPadPort = lbl_1_bss_58.unk_17;
-    sVolume = lbl_1_bss_58.unk_18;
+    sScaleX = lbl_1_bss_58.scale_x;
+    sScaleY = lbl_1_bss_58.scale_y;
+    sKind = lbl_1_bss_58.kind;
+    sLanguage = lbl_1_bss_58.language;
+    sFurigana = lbl_1_bss_58.furigana;
+    sBackground = lbl_1_bss_58.background;
+    sSkipMask = lbl_1_bss_58.skip_mask;
+    sLogo = lbl_1_bss_58.logo;
+    sPadPort = lbl_1_bss_58.pad_port;
+    sVolume = lbl_1_bss_58.volume;
 #if VERSION == VERSION_PAL
     sPal50 = OSGetEuRgb60Mode() != 1;
 #endif
@@ -514,7 +492,7 @@ void fn_5_37C(void) {
 #if VERSION != VERSION_JPN
     sSubtitles = sLanguage == 0 ? (s8)fn_1_FA638() : 1;
 #endif
-    lbl_1_bss_58.unk_1C = 0;
+    lbl_1_bss_58.skipped = 0;
     if (sKind == 2) {
         lbl_1_bss_970.unk_0 = 1;
     }
@@ -582,7 +560,7 @@ void fn_5_4C8(void) {
 #endif
         if (flags != 0) {
             fn_5_3C44();
-            lbl_1_bss_58.unk_1C = flags;
+            lbl_1_bss_58.skipped = flags;
         }
     } else if (sMode == -1) {
         if (lbl_1_bss_964 == 15) {
@@ -803,9 +781,9 @@ void fn_5_7A0(void) {
             sHeight = 0x150;
             lbl_1_bss_58.height = 0x150;
             sScaleX = 0.5f;
-            lbl_1_bss_58.scaleX = 0.5f;
+            lbl_1_bss_58.scale_x = 0.5f;
             sScaleY = 0.5f;
-            lbl_1_bss_58.scaleY = 0.5f;
+            lbl_1_bss_58.scale_y = 0.5f;
             sPosX = 0x88;
             lbl_1_bss_58.x = 0x88;
             sPosY = 0;
@@ -1185,8 +1163,8 @@ void movie_mpeg_play_main(void) {
                 sHeight = lbl_1_bss_58.height;
                 sPosX = lbl_1_bss_58.x;
                 sPosY = lbl_1_bss_58.y;
-                sScaleX = lbl_1_bss_58.scaleX;
-                sScaleY = lbl_1_bss_58.scaleY;
+                sScaleX = lbl_1_bss_58.scale_x;
+                sScaleY = lbl_1_bss_58.scale_y;
             }
             break;
         case 1:

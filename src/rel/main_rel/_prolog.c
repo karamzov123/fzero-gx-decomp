@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/movie_display.h"
 #include "game/race_select.h"
 #include "rel/main_rel/load_api.h"
 #include "dolphin/os/OSArena.h"
@@ -50,7 +51,6 @@ extern u32 lbl_801A63C0;
 
 
 
-extern u32 lbl_801A66C8;
 
 extern void CARDInit(void);
 extern void GXClearGPMetric(void);
@@ -181,7 +181,7 @@ static CardSlot s_card_slot0;
 static CardSlot s_card_slot1;
 static u32 s_prev_tick;
 u32 lbl_1_bss_54;
-u8 lbl_1_bss_58[0x20];
+MovieDisplay lbl_1_bss_58;
 /* These objects take reverse definition order. 0xA8..0x198 is the movie function table that
    movie_module's prolog fills. */
 u32 lbl_1_bss_958[2];
@@ -426,7 +426,7 @@ void _prolog(void) {
         break;
     }
 #endif
-    fn_80008BEC(lbl_1_bss_58, 0, 0x20);
+    fn_80008BEC(&lbl_1_bss_58, 0, sizeof(lbl_1_bss_58));
     fn_1_44B4();
     sound_system_init();
     fn_1_3FCF8();

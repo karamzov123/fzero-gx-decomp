@@ -372,21 +372,21 @@ CTYPE_WIDTH = {"u8": 1, "s8": 1, "char": 1, "u16": 2, "s16": 2, "u32": 4, "s32":
                "Vec3": 12, "S16Vec3": 6, "GXColor": 4}  # Vec3: game/vec3.h, GXColor: dolphin/gx/GXStruct.h, included by a header that declares one
 
 
+# hand-owned types a typedefs.json `"type"` may name -> the header that defines them
+OWNED_HEADERS = {"GamePad": "game/pad.h", "SoundStreams": "game/sound_streams.h", "RaceSelect": "game/race_select.h",
+                 "PadPortAxes": "game/pad_state.h", "LightDef": "game/light.h"}
+
+
 def _include_shared_types(out: List[str]) -> List[str]:
     """A header whose declared field types name Vec3 includes game/vec3.h after its globals include;
     one that declares a GXColor field or symbol includes dolphin/gx/GXStruct.h."""
     if any(re.search(r"^\s*(?:Vec3|S16Vec3) unk_", text, re.M) for text in out) and '#include "game/vec3.h"' not in out:
         at = next(i for i, line in enumerate(out) if line.startswith('#include "types.h"'))
         out.insert(at + 1, '#include "game/vec3.h"')
-    if any(re.search(r"^\s*extern GamePad \w", text, re.M) for text in out) and '#include "game/pad.h"' not in out:
-        at = next(i for i, line in enumerate(out) if line.startswith('#include "types.h"'))
-        out.insert(at + 1, '#include "game/pad.h"')
-    if any(re.search(r"^\s*extern SoundStreams \*\w", text, re.M) for text in out) and '#include "game/sound_streams.h"' not in out:
-        at = next(i for i, line in enumerate(out) if line.startswith('#include "types.h"'))
-        out.insert(at + 1, '#include "game/sound_streams.h"')
-    if any(re.search(r"^\s*extern RaceSelect \w", text, re.M) for text in out) and '#include "game/race_select.h"' not in out:
-        at = next(i for i, line in enumerate(out) if line.startswith('#include "types.h"'))
-        out.insert(at + 1, '#include "game/race_select.h"')
+    for ctype, header in OWNED_HEADERS.items():
+        if any(re.search(r"^\s*extern " + ctype + r" \*?\w", text, re.M) for text in out) and f'#include "{header}"' not in out:
+            at = next(i for i, line in enumerate(out) if line.startswith('#include "types.h"'))
+            out.insert(at + 1, f'#include "{header}"')
     if any(re.search(r"^\s*(?:extern )?GXColor \w", text, re.M) for text in out) and '#include "dolphin/gx/GXStruct.h"' not in out:
         at = next(i for i, line in enumerate(out) if line.startswith('#include "types.h"'))
         out.insert(at + 1, '#include "dolphin/gx/GXStruct.h"')

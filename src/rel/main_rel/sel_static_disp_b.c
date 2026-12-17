@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "game/light.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "rel/main_rel/camera_view.h"
@@ -220,9 +221,6 @@ typedef struct Sig_fn_80015EE8_Fn80015EE8Out { f32 f[16]; } Sig_fn_80015EE8_Fn80
 struct Sig_fn_80072270_fn_80072270_Arg0 { f32 unk_0,unk_4,unk_8,unk_c,unk_10,unk_14,unk_18; };
 
 
-
-/* fn_1_14267C */
-struct fn_1_14267C_lbl_1_data_1E5C0 { u32 unk_0,unk_4,unk_8; f32 unk_C,unk_10,unk_14; u32 unk_18,unk_1C,unk_20,unk_24,unk_28,unk_2C,unk_30; };
 
 
 /* fn_1_142BDC */
@@ -641,7 +639,6 @@ extern void fn_800737E4(fn_1_568F8_Mtx44 *, s32);
 extern f32 lbl_1_bss_26304[4];
 extern u8 lbl_1_bss_26B04[20];
 extern u8 lbl_1_data_1A2B4[176];
-extern struct fn_1_14267C_lbl_1_data_1E5C0 lbl_1_data_1E5C0;
 
 extern f32 lbl_8006D188(u32);
 #include "game/game_main.h"
@@ -846,7 +843,7 @@ void fn_1_1421D8(u32 arg0, u32 arg1, u32 arg2) {
     v3 += t15;
     v3 += 14;
     v7 = p_lbl_1_bss_3C30->unk_6 * 24;
-    v8 = ((u32 (*)[6])lbl_1_data_2BD54)[p_lbl_1_bss_3C30->unk_6][lbl_801A66B4];
+    v8 = (u32)lbl_1_data_2BD54[p_lbl_1_bss_3C30->unk_6][lbl_801A66B4];
     fn_1_494DC(42);
     v10 = 0.0f;
     fn_1_4966C(v10, v10);
@@ -927,11 +924,11 @@ void fn_1_14267C(u32 arg0, u32 arg1, u32 arg2) {
  u32 v8;
  s8 t24;
  u8 *t19;
- struct fn_1_14267C_lbl_1_data_1E5C0 *q;
+ LightDef *q;
  FontDrawPacket packet;
  Sig_fn_1_144A5C_fn_1_143F5C_Args loc_114;
  Sig_fn_80015EE8_Fn80015EE8Out loc_D4;
- struct fn_1_14267C_lbl_1_data_1E5C0 loc_A0;
+ LightDef loc_A0;
  u32 loc_1C[4] = {26, 35, 156, 165};
  u32 loc_88[6] = {24, 33, 133, 142, 242, 251};
  char loc_68[32],loc_48[32];
@@ -979,9 +976,9 @@ void fn_1_14267C(u32 arg0, u32 arg1, u32 arg2) {
   fn_800737E4((void *)&loc_D4,1);
   q=&lbl_1_data_1E5C0;
   loc_A0=*q;
-  loc_A0.unk_C=0.3f;
-  loc_A0.unk_10=0.7f;
-  loc_A0.unk_14=-1.0f;
+  loc_A0.dir[0]=0.3f;
+  loc_A0.dir[1]=0.7f;
+  loc_A0.dir[2]=-1.0f;
   fn_1_F7870(&loc_A0);
   fn_1_149CA4(48,69,180,270);
   lbl_8006D7F4(fn_1_520F8(138),208.0f,-1000.0f);
@@ -2065,7 +2062,7 @@ void fn_1_145C6C(s32 mode, const Row_145C6C *row) {
                 fn_1_496FC((left + width), 70.0f);
                 fn_1_4AE0C("]");
             }
-            text = (const char *)((u32 *)(lbl_1_data_2BD54 + row->unk_34 * 0x18))[lbl_801A66B4];
+            text = lbl_1_data_2BD54[row->unk_34][lbl_801A66B4];
             width += 18;
             fn_1_494DC(0x2a);
             fn_1_4955C(0.5f, 0.5f);
@@ -2183,7 +2180,7 @@ void fn_1_1461C8(s32 mode, u32 index) {
         width += fn_1_4B068(text);
         width += 10;
 
-        text = (const char *)((u32 *)(lbl_1_data_2BD54 + idx * 0x18))[lbl_801A66B4];
+        text = lbl_1_data_2BD54[(s32)idx][lbl_801A66B4];
         fn_1_49410();
         fn_1_494DC(0x2a);
         fn_1_4955C(0.5833333134651184f, 0.5833333134651184f);

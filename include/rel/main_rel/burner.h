@@ -101,6 +101,6 @@ extern u8 lbl_1_data_2AB54[0x58];
 extern u8 lbl_1_data_2AA24[0x58];
 
 // lbl_1_data_2BD54: .data size 0xA68, 1 refs from burner.c (own data block)
-extern u8 lbl_1_data_2BD54[0xA68];
+extern char *lbl_1_data_2BD54[111][6];
 
 #endif  // REL_MAIN_REL_BURNER_H

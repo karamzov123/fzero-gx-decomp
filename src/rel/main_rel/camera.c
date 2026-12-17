@@ -1,4 +1,6 @@
 #include "ppc_intrinsics.h"
+#include "game/pad_state.h"
+#include "game/game_main.h"
 #include "rel/main_rel/sound_se.h"
 #include "rel/main_rel/frustum.h"
 #include "dolphin/gx/GXFunc.h"
@@ -8,7 +10,6 @@
 #include "rel/main_rel/heap.h"
 #include "types.h"
 #include "game/pad.h"
-extern GamePad lbl_1_bss_9F8[4];
 #include "msl/math.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/camera.h"
@@ -79,7 +80,6 @@ extern f32 fn_1_8652C(s32 index);
 extern void fn_1_A4BC8(u32, u8, SoundTarget *);
 extern void fn_1_3EF14(void *arg1);
 extern s32 fn_80067344(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
-extern u32 lbl_801A66C8[2];
 extern s8 lbl_1_bss_6F2C4;
 extern u32 lbl_1_bss_6F2C8[4];
 extern u8 lbl_1_bss_6F520[4];
@@ -1648,7 +1648,6 @@ extern void qsort(void *, size_t, size_t, int (*)(const void *, const void *));
 extern f32 fn_1_86544(s32);
 extern void fn_1_A358C(s32);
 
-extern u32 lbl_801A66C8[2];
 extern s8 lbl_1_bss_6F2C4;
 extern u32 lbl_1_bss_6F2C8[4];
 extern u8 lbl_1_bss_6F520[4];
@@ -1932,9 +1931,9 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
                         fn_1_A2DF4(4, 0xa5100000, level);
                         fn_1_A2DF4(4, 0xa6000000, vol);
 #if VERSION == VERSION_JPN
-                    } else if ((lbl_801A66C8[0] & 1) == 0) {
+                    } else if ((lbl_801A66C8 & 1) == 0) {
 #else
-                    } else if (((lbl_801A66C8[0] + 1) & 7) == 0) {
+                    } else if (((lbl_801A66C8 + 1) & 7) == 0) {
 #endif
                         fn_1_A2DF4(4, 0xa6000000, 0);
                     }
@@ -1944,9 +1943,9 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
                         fn_1_A2DF4(5, 0xa5100000, level);
                         fn_1_A2DF4(5, 0xa6000000, vol);
 #if VERSION == VERSION_JPN
-                    } else if (lbl_801A66C8[0] & 1) {
+                    } else if (lbl_801A66C8 & 1) {
 #else
-                    } else if (((lbl_801A66C8[0] + 2) & 7) == 0) {
+                    } else if (((lbl_801A66C8 + 2) & 7) == 0) {
 #endif
                         fn_1_A2DF4(5, 0xa6000000, 0);
                     }
@@ -1965,15 +1964,15 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
                     break;
                 default:
 #if VERSION == VERSION_JPN
-                    if ((lbl_801A66C8[0] & 7) == 0) {
+                    if ((lbl_801A66C8 & 7) == 0) {
                         fn_1_A2DF4(me, 0xa7000000, 0);
                         fn_1_A2DF4(me, 0xa7100000, 0);
                     }
 #else
-                    if (((lbl_801A66C8[0] + 3) & 7) == 0) {
+                    if (((lbl_801A66C8 + 3) & 7) == 0) {
                         fn_1_A2DF4(me, 0xa7000000, 0);
                     }
-                    if (((lbl_801A66C8[0] + 4) & 7) == 0) {
+                    if (((lbl_801A66C8 + 4) & 7) == 0) {
                         fn_1_A2DF4(me, 0xa7100000, 0);
                     }
 #endif
@@ -2002,15 +2001,15 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
                         fn_1_A2DF4(0, 0xa5400000, pitch);
                     } else {
 #if VERSION == VERSION_JPN
-                        if ((lbl_801A66C8[0] & 1) == 0) {
+                        if ((lbl_801A66C8 & 1) == 0) {
                             fn_80067344(1, 0x10, 0xb02d0000, 0);
                             fn_1_A2DF4(0, 0xa5400000, 0);
                         }
 #else
-                        if (((lbl_801A66C8[0] + 5) & 7) == 0) {
+                        if (((lbl_801A66C8 + 5) & 7) == 0) {
                             fn_80067344(1, 0x10, 0xb02d0000, 0);
                         }
-                        if (((lbl_801A66C8[0] + 6) & 7) == 0) {
+                        if (((lbl_801A66C8 + 6) & 7) == 0) {
                             fn_1_A2DF4(0, 0xa5400000, 0);
                         }
 #endif
@@ -2055,7 +2054,7 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
             ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_1 = lbl_1_bss_6F59C[n];
             if (!found) {
                 ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_0 |= 3;
-                ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_8 = lbl_801A66C8[0] % 3 + 1;
+                ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_8 = lbl_801A66C8 % 3 + 1;
                 fn_1_A2DF4(first, 0xa5000000, ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_8);
             } else {
                 ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_0 &= ~1;
@@ -2092,7 +2091,7 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
         flags = fn_1_864E8(lbl_1_bss_6F59C[n]);
         if (gain != 0 && !(flags & 0x880)) {
 #if VERSION != VERSION_JPN
-            if (((lbl_801A66C8[0] + m) & 3) == 0)
+            if (((lbl_801A66C8 + m) & 3) == 0)
 #endif
             {
                 fn_1_A2DF4(first, 0xa5100000, gain);

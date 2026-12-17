@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_SCREEN_EFFECT_H
 
 #include "types.h"
+#include "game/light.h"
 #include "dol/av_model_archive.h"
 #include "rel/main_rel/globals.h"
 
@@ -158,25 +159,7 @@ typedef struct {
 extern Obj_1_data_1DFB0 lbl_1_data_1DFB0;
 
 // lbl_1_data_1E5C0: .data size 0x34, 1 refs from screen_effect.c (own data block)
-#ifndef FZGX_TYPEDEF_Obj_1_data_1E5C0
-#define FZGX_TYPEDEF_Obj_1_data_1E5C0
-typedef struct {
-    u32 unk_0;  // 1 loads, 0 stores
-    u32 unk_4;  // 1 loads, 0 stores
-    u32 unk_8;  // 1 loads, 0 stores
-    u32 unk_C;  // 1 loads, 0 stores
-    u32 unk_10;  // 1 loads, 0 stores
-    u32 unk_14;  // 1 loads, 0 stores
-    u32 unk_18;  // 1 loads, 0 stores
-    u32 unk_1C;  // 1 loads, 0 stores
-    u32 unk_20;  // 1 loads, 0 stores
-    u32 unk_24;  // 1 loads, 0 stores
-    u32 unk_28;  // 1 loads, 0 stores
-    u32 unk_2C;  // 1 loads, 0 stores
-    u32 unk_30;  // 1 loads, 0 stores
-} Obj_1_data_1E5C0;
-#endif
-extern Obj_1_data_1E5C0 lbl_1_data_1E5C0;
+extern LightDef lbl_1_data_1E5C0;
 
 // lbl_1_data_1E4B8: .data size 0xA0, 1 refs from screen_effect.c (own data block)
 extern u8 lbl_1_data_1E4B8[0xA0];
