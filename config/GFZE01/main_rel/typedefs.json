@@ -332,5 +332,14 @@
  },
  "lbl_1_data_418D4": {
   "type": "const char *[6]"
+ },
+ "lbl_1_bss_525C": {
+  "type": "RaceResult"
+ },
+ "lbl_1_bss_5138": {
+  "type": "TicketMessage"
+ },
+ "lbl_1_bss_26B80": {
+  "type": "GridSlot [30]"
  }
 }

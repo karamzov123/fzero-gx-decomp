@@ -77,24 +77,7 @@ typedef struct {
 } Obj_1_data_4754;
 extern Obj_1_data_4754 lbl_1_data_4754;
 
-// lbl_1_bss_525C: .bss size 0x198, 2 refs from live_camera.c
-#ifndef FZGX_TYPEDEF_Obj_1_bss_525C
-#define FZGX_TYPEDEF_Obj_1_bss_525C
-typedef struct {
-    u32 unk_0;  // 1 loads, 0 stores
-    u8 pad_4[0x1];
-    u8 unk_5;  // 1 loads, 0 stores
-    u8 pad_6[0x1];
-    u8 unk_7;  // 1 loads, 0 stores
-    u8 pad_8[0xF0];
-    u8 unk_F8;  // 2 loads, 0 stores
-    u8 pad_F9[0x98];
-    u8 unk_191;  // 2 loads, 0 stores
-    u8 unk_192;  // 2 loads, 0 stores
-    u8 pad_193[0x5];
-} Obj_1_bss_525C;
-#endif
-extern Obj_1_bss_525C lbl_1_bss_525C;
+#include "game/race_result.h"
 
 // lbl_1_bss_6F243: .bss size 0x1, 2 refs from live_camera.c
 extern u8 lbl_1_bss_6F243;
@@ -2283,8 +2266,8 @@ void fn_1_F6A8(void) {
             fn_1_45730(path, &file);
         }
     } else if (mode == 14) {
-        if (lbl_1_bss_525C.unk_191 & 2) {
-            switch (lbl_1_bss_525C.unk_192) {
+        if (lbl_1_bss_525C.flags & 2) {
+            switch (lbl_1_bss_525C.player_count) {
             case 4:
                 sprintf(path, lbl_1_data_4674);
                 break;
@@ -3499,8 +3482,8 @@ void fn_1_12620(s32 arg0) {
             fn_1_465D0(buf, 1);
         }
     } else if (lbl_1_bss_960 == 0xE) {
-        if (lbl_1_bss_525C.unk_191 & 2) {
-            switch (lbl_1_bss_525C.unk_192) {
+        if (lbl_1_bss_525C.flags & 2) {
+            switch (lbl_1_bss_525C.player_count) {
             case 4:
                 sprintf(buf, lbl_1_data_4674);
                 break;

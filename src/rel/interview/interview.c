@@ -150,19 +150,12 @@ extern void fn_17_8E68(s16 arg0, s16 arg1);
 extern void fn_17_8F84(void);
 extern void fn_17_9314(const char *text);
 extern f32 lbl_17_rodata_0[];
-typedef struct {
-    u8 pad0[0xE0];
-    u8 unk_E0;
-    u8 unk_E1;
-    u8 unk_E2;
-    u8 pad_E3[0x21];
-} InterviewTimer;
-extern InterviewTimer lbl_1_bss_5138;
+#include "game/race_result.h"
 /* 1 while the ticket message is on the screen (main.rel sets it when it starts disp_ticket_message).
  * REVIEW NOTE: the function is inferred. Six tests of this byte in four functions here are signed (cmpwi), as a test
  * of an int result is; the tests that read the byte themselves are unsigned (cmplwi). */
 static inline s32 interview_ticket_shown(void) {
-    return lbl_1_bss_5138.unk_E2;
+    return lbl_1_bss_5138.active;
 }
 #include "game/scene_models.h"
 #include "game/mode.h"
@@ -92747,15 +92740,7 @@ u8 lbl_17_bss_3 = 0;
 u8 lbl_17_bss_4 = 0;
 struct fn_17_49DC_Projector *lbl_17_bss_8 = 0;
 u32 lbl_17_bss_C = 0;
-/* one 8-byte entry of the 0x198-byte record lbl_17_bss_10 points to (main_rel's lbl_1_bss_525C) */
-typedef struct InterviewEntry {
-    struct fn_17_49DC_Machine *unk_0;
-    u8 unk_4;
-    u8 unk_5;
-    u8 flags;
-    u8 pad_7;
-} InterviewEntry;
-InterviewEntry *lbl_17_bss_10;
+RaceResult *lbl_17_bss_10;
 u32 lbl_17_bss_14;
 u32 lbl_17_bss_18;
 s32 lbl_17_bss_1C;
@@ -92839,7 +92824,6 @@ static s16 iv_question(u8 kind, s16 row, s16 col, s16 i) {
 #endif
 
 extern f32 lbl_17_rodata_0[];
-extern InterviewEntry lbl_1_bss_525C[51];
 
 
 
@@ -92851,10 +92835,9 @@ extern u32 fn_1_B724(void *, void *, u32, f32);
 static const Vec3 iv_origin = {0.0f, 0.0f, 0.0f};
 
 void _prolog(void) {
-    InterviewEntry *state;
+    RaceResult *state;
 
-
-    state = lbl_1_bss_525C;
+    state = &lbl_1_bss_525C;
     lbl_17_bss_10 = state;
     lbl_17_bss_14 = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, "interview.c", IV_LINE(0x240, 0x239));
     lbl_17_bss_18 = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, "interview.c", IV_LINE(0x241, 0x23a));
@@ -92874,10 +92857,10 @@ void _prolog(void) {
     lbl_17_bss_54 = lbl_801A66B4;
 #endif
     if (lbl_1_bss_964 == 10) {
-        memset(lbl_17_bss_10, 0, 0x198);
-        state->unk_4 = 6;
-        state->unk_5 = 6;
-        state->flags = 1;
+        memset(lbl_17_bss_10, 0, sizeof(RaceResult));
+        state->entries[0].type = 6;
+        state->entries[0].car = 6;
+        state->entries[0].color = 1;
     }
     fn_1_4A00(1, 0x1E, (void *)lbl_17_bss_18);
     lbl_1_bss_7167C = fn_17_23C;
@@ -92969,18 +92952,18 @@ void fn_17_394(void) {
 
 
 void fn_17_3F0(void) {
-    InterviewEntry *info;
+    RaceResultEntry *info;
     MovieDisplay *cfg;
     u32 n;
     u32 t;
-    info = lbl_17_bss_10;
+    info = lbl_17_bss_10->entries;
     strcpy(lbl_1_bss_198[0], "STRL");
     strcpy(lbl_1_bss_198[1], "WAIT_0200");
-    n = info->unk_5;
+    n = info->car;
     if (n == 30) { t = 0; } else { t = n + 1; if (n > 30) t = n; }
     sprintf(lbl_1_bss_198[2], "BMP%02d_0300", t);
     strcpy(lbl_1_bss_198[3], "BGMINM0120_0240");
-    n = info->unk_5;
+    n = info->car;
     if (n == 30) { t = 0; } else { t = n + 1; if (n > 30) t = n; }
     sprintf(lbl_1_bss_198[4], "movie/ending/%s", lbl_1_data_370[t]);
     strcpy(lbl_1_bss_198[5], "WAIT_0200");
@@ -93024,11 +93007,6 @@ void fn_17_3F0(void) {
     lbl_1_bss_968 = 8;
 }
 
-
-typedef struct IvInfo {
-    u8 pad_0[0x190];
-    u8 unk_190;
-} IvInfo;
 
 
 
@@ -93101,7 +93079,7 @@ void fn_17_6C8(void) {
         if (lbl_17_bss_F8 == 3) {
             fn_17_3F0();
         } else if (!interview_ticket_shown()) {
-            lbl_1_bss_968 = ((IvInfo *)lbl_17_bss_10)->unk_190;
+            lbl_1_bss_968 = lbl_17_bss_10->unk_190;
         }
     } else {
         lbl_1_bss_96A = IV_SLOT(0xC5);
@@ -93254,7 +93232,6 @@ void fn_17_C9C(void) {
 }
 
 
-/* local view of the record lbl_17_bss_10 points to */
 extern u8 lbl_1_bss_25E98;
 extern char *lbl_1_data_20B14[];
 
@@ -93273,7 +93250,7 @@ extern u8 fn_1_B7C00(void);
 
 void fn_17_DB4(void) {
     char buf[0x20];
-    InterviewEntry *mode;
+    RaceResultEntry *mode;
     s16 i;
     s16 dir;
     char *name;
@@ -93282,9 +93259,9 @@ void fn_17_DB4(void) {
     if (lbl_17_bss_58 & 0x00200000) {
         if (interview_ticket_shown()) {
             s32 pressed = PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_25E98].pressed.buttons, 8);
-            if (lbl_1_bss_5138.unk_E2 != 0 && pressed != 0 &&
-                lbl_1_bss_5138.unk_E0 >= 15 && lbl_1_bss_5138.unk_E0 <= 120) {
-                lbl_1_bss_5138.unk_E0 = 120;
+            if (lbl_1_bss_5138.active != 0 && pressed != 0 &&
+                lbl_1_bss_5138.timer >= 15 && lbl_1_bss_5138.timer <= 120) {
+                lbl_1_bss_5138.timer = 120;
             }
         } else {
             fn_17_9F8();
@@ -93297,7 +93274,7 @@ void fn_17_DB4(void) {
     fn_1_A8EB0(10, 10);
     fn_1_A8E78("Push A    :Interview\n");
     fn_1_A8E78("Push MENU :Title\n\n");
-    mode = lbl_17_bss_10;
+    mode = lbl_17_bss_10->entries;
     if (PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_25E98].repeat.buttons, 3) ||
         PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_25E98].repeat.analog, 3)) {
         dir = -1;
@@ -93320,8 +93297,8 @@ void fn_17_DB4(void) {
     }
     if (dir != 0) {
         if (lbl_17_bss_FC == 0) {
-            mode->unk_4 = (mode->unk_4 + dir + 41) % 41;
-            mode->unk_5 = mode->unk_4;
+            mode->type = (mode->type + dir + 41) % 41;
+            mode->car = mode->type;
         } else {
             switch (lbl_17_bss_FC - 1) {
             case 0:
@@ -93329,16 +93306,16 @@ void fn_17_DB4(void) {
                 lbl_17_bss_FE = (lbl_17_bss_FE + dir + 4) % 4;
                 switch (lbl_17_bss_FE) {
                 case 0:
-                    mode->flags = 1;
+                    mode->color = 1;
                     break;
                 case 1:
-                    mode->flags = 2;
+                    mode->color = 2;
                     break;
                 case 2:
-                    mode->flags = 4;
+                    mode->color = 4;
                     break;
                 default:
-                    mode->flags = 8;
+                    mode->color = 8;
                     break;
                 }
                 break;
@@ -93349,16 +93326,16 @@ void fn_17_DB4(void) {
                 lbl_17_bss_F8 = (lbl_17_bss_F8 + dir + 4) % 4;
                 switch (lbl_17_bss_F8) {
                 case 0:
-                    mode[1].flags = 1;
+                    mode[1].color = 1;
                     break;
                 case 1:
-                    mode[1].flags = 2;
+                    mode[1].color = 2;
                     break;
                 case 2:
-                    mode[1].flags = 4;
+                    mode[1].color = 4;
                     break;
                 default:
-                    mode[1].flags = 8;
+                    mode[1].color = 8;
                     break;
                 }
                 break;
@@ -93370,19 +93347,19 @@ void fn_17_DB4(void) {
             }
         }
     }
-    mode = lbl_17_bss_10;
+    mode = lbl_17_bss_10->entries;
     if (lbl_17_bss_FC == 0) {
         fn_1_A8F40(0x33);
     } else {
         fn_1_A8F40(0xFF);
     }
-    kind = mode->unk_4;
+    kind = mode->type;
     fn_1_A8DD4("WINNER TYPE:%2d", (s16)kind);
     name = lbl_1_data_20B14[fn_1_12C930(kind)];
     fn_1_7F49C(fn_1_12C710((s16)kind), 0, buf);
     fn_1_A8DD4("  %s(%s) \n", name, buf);
     for (i = 1; i < IV_ROWS; i++) {
-        kind = mode->unk_4;
+        kind = mode->type;
         if (i == lbl_17_bss_FC) {
             fn_1_A8F40(0x33);
         } else {
@@ -93412,8 +93389,8 @@ void fn_17_DB4(void) {
         }
     }
     fn_1_A8F40(0xFF);
-    if ((mode->unk_4 == 35 && lbl_17_bss_F8 == 2) ||
-        (mode->unk_4 == 8 && lbl_17_bss_F8 == 3)) {
+    if ((mode->type == 35 && lbl_17_bss_F8 == 2) ||
+        (mode->type == 8 && lbl_17_bss_F8 == 3)) {
         lbl_17_bss_58 |= 0x00400000;
     } else {
         lbl_17_bss_58 &= ~0x00400000;
@@ -93463,7 +93440,7 @@ static void fn_17_2938_reset(void) {
     lbl_17_bss_110 = 0.0f;
     lbl_17_bss_114 = 0.0f;
 #if VERSION != VERSION_JPN
-    kind = lbl_17_bss_10->unk_4;
+    kind = lbl_17_bss_10->entries[0].type;
 #endif
     for (i = 0; i < 4; i++) {
         lbl_17_bss_118[i] = lbl_17_rodata_38;
@@ -93691,7 +93668,7 @@ void fn_17_1DA4(void) {
     GXColor *color;
     u8 kind;
 
-    kind = lbl_17_bss_10->unk_4;
+    kind = lbl_17_bss_10->entries[0].type;
     /* retail stores a float at 0x10C (stfs) and a halfword at 0x5C (sth), though symbols.txt types
      * the slice lbl_17_bss_FA (now lbl_17_bss_D8+0x22) as byte data and lbl_17_bss_58 as 4-byte data */
     if (lbl_17_bss_10C < 1.0f && lbl_17_bss_5C == 4) {
@@ -93814,7 +93791,7 @@ void fn_17_2414(void) {
     fn_1_49738(0);
     width = title_width;
     for (i = 0; i < lbl_17_bss_104; i++) {
-        n = iv_question(lbl_17_bss_10->unk_4, lbl_17_bss_100, lbl_17_bss_F8, i);
+        n = iv_question(lbl_17_bss_10->entries[0].type, lbl_17_bss_100, lbl_17_bss_F8, i);
         record = &((InterviewScript *)lbl_17_bss_60.unk_10)[n - 1];
 #if VERSION == VERSION_JPN
         fn_1_4AEC0(1);
@@ -93891,20 +93868,20 @@ extern void camera_disable_flags(void);
 
 /* shows the question screen */
 static void fn_17_2938_start(void) {
-    InterviewEntry *mode;
+    RaceResultEntry *mode;
 
 #if VERSION == VERSION_JPN
     fn_17_2938_reset();
-    mode = lbl_17_bss_10;
+    mode = lbl_17_bss_10->entries;
 #else
-    mode = lbl_17_bss_10;
+    mode = lbl_17_bss_10->entries;
     fn_17_2938_reset();
 #endif
     fn_1_154F1C();
     if (lbl_17_bss_60.unk_10 != 0) {
         fn_1_46B4(__OSCurrHeap, (void *)lbl_17_bss_60.unk_10, "interview.c", IV_LINE(1337, 1314));
     }
-    lbl_17_bss_60.unk_8 = mode->unk_4;
+    lbl_17_bss_60.unk_8 = mode->type;
     lbl_17_bss_60.unk_14 = (InterviewScript *)(lbl_17_bss_60.unk_10 = fn_17_72C0(lbl_17_bss_60.unk_8));
 #if VERSION != VERSION_JPN
     if (lbl_17_bss_54 == 0) {
@@ -93959,9 +93936,9 @@ void fn_17_2B9C(void) {
 #endif
     if (interview_ticket_shown()) {
         s32 pressed = (lbl_1_bss_9F8[lbl_1_bss_25E98].pressed.buttons >> 8) & 1;
-        if (lbl_1_bss_5138.unk_E2 != 0 && pressed != 0 &&
-            lbl_1_bss_5138.unk_E0 >= 15 && lbl_1_bss_5138.unk_E0 <= 120) {
-            lbl_1_bss_5138.unk_E0 = 120;
+        if (lbl_1_bss_5138.active != 0 && pressed != 0 &&
+            lbl_1_bss_5138.timer >= 15 && lbl_1_bss_5138.timer <= 120) {
+            lbl_1_bss_5138.timer = 120;
         }
     }
 }
@@ -93988,7 +93965,7 @@ extern void ADXT_SetOutVol(void *, s32);
 extern void fn_1_154E4C(void);
 extern void fn_1_C2454(void);
 void fn_17_2D5C(u32 arg0, u32 arg1) {
-    InterviewEntry *owner;
+    RaceResultEntry *owner;
 
     lbl_17_bss_12C = 0;
     lbl_17_bss_130 = 0;
@@ -93997,7 +93974,7 @@ void fn_17_2D5C(u32 arg0, u32 arg1) {
     lbl_17_bss_13C = 0;
     lbl_17_bss_140 = 0;
     lbl_17_bss_144 = lbl_17_bss_148 = 0;
-    owner = lbl_17_bss_10;
+    owner = lbl_17_bss_10->entries;
     sound_scene_begin();
     fn_1_41048();
     lbl_17_bss_14C = arg0;
@@ -94042,7 +94019,7 @@ void fn_17_2D5C(u32 arg0, u32 arg1) {
     ADXT_SetOutVol(lbl_1_bss_6EAD0->voice, lbl_17_bss_D6);
     memset(&lbl_17_bss_60, 0, 0x74);
     fn_17_71C0(&lbl_17_bss_60);
-    lbl_17_bss_60.unk_8 = owner->unk_5;
+    lbl_17_bss_60.unk_8 = owner->car;
     lbl_17_bss_60.unk_C = 0;
     lbl_17_bss_60.unk_14 = (InterviewScript *)(lbl_17_bss_60.unk_10 = fn_17_72C0(lbl_17_bss_60.unk_8));
     fn_1_154E4C();
@@ -94321,7 +94298,7 @@ void fn_17_3A28(s16 a, s16 b, s16 c) {
     Obj_17_bss_D8_Slot *obj;
     u32 level;
 
-    switch ((31 - PPC_CNTLZW(lbl_17_bss_10[c].flags)) & 3) {
+    switch ((31 - PPC_CNTLZW(lbl_17_bss_10->entries[c].color)) & 3) {
     case 0:
         mask = 0x80000000;
         break;
@@ -94361,7 +94338,7 @@ void fn_17_3A28(s16 a, s16 b, s16 c) {
     lbl_17_bss_34[b] = fn_1_97F1C(lbl_17_bss_D8[b], a);
     fn_1_12A2B8(0);
 
-    switch ((31 - PPC_CNTLZW(lbl_17_bss_10[c].flags)) & 3) {
+    switch ((31 - PPC_CNTLZW(lbl_17_bss_10->entries[c].color)) & 3) {
     case 0:
         level = 0;
         break;
@@ -94396,30 +94373,30 @@ extern s16 fn_1_12CB04(s16);
  * the loop over the two speakers uses. */
 void fn_17_3C5C(void) {
     s16 i;
-    InterviewEntry *obj;
+    RaceResultEntry *obj;
     s16 id;
 
-    obj = lbl_17_bss_10;
+    obj = lbl_17_bss_10->entries;
     for (i = 0; i < 8; i++) {
         lbl_17_bss_D8[i] = NULL;
     }
 
     for (i = 0; i < 2; i++) {
         if (i == 0) {
-            id = obj->unk_5;
+            id = obj->car;
         } else {
             switch (lbl_17_bss_F8) {
             case 0:
-                obj[1].flags = 1;
+                obj[1].color = 1;
                 break;
             case 1:
-                obj[1].flags = 2;
+                obj[1].color = 2;
                 break;
             case 2:
-                obj[1].flags = 4;
+                obj[1].color = 4;
                 break;
             default:
-                obj[1].flags = 8;
+                obj[1].color = 8;
                 break;
             }
             fn_17_3A28(0x2c, 1, 1);
@@ -94550,7 +94527,7 @@ void fn_17_424C(void) {
         return;
     }
     obj = (lbl_17_bss_198 = fn_1_4630(__OSCurrHeap, 0x4E0, "interview.c", IV_LINE(2592, 2537)));
-    switch ((31 - PPC_CNTLZW(lbl_17_bss_10->flags)) & 3) {
+    switch ((31 - PPC_CNTLZW(lbl_17_bss_10->entries[0].color)) & 3) {
     case 0:
         mask = 0x80000000;
         level = 0;
@@ -94721,23 +94698,6 @@ typedef struct {
     PartSelection parts;
 } fn_17_49DC_Entry;
 
-/* local view of the record lbl_17_bss_10 points to's +0x0 pointer */
-typedef struct fn_17_49DC_Machine {
-    u32 unk_0;
-    u8 pad_4;
-    u8 unk_5;
-    u8 pad_6;
-    u8 unk_7;
-    u8 pad_8[0x81A0 - 0x8];
-    u8 unk_81A0;
-    u8 pad_81A1[0x3];
-    u8 unk_81A4;
-    u8 pad_81A5[0x7];
-    u8 unk_81AC;
-    u8 pad_81AD[0x7];
-    u8 unk_81B4;
-} fn_17_49DC_Machine;
-
 /* local view of the 0x440-byte object fn_17_49DC allocates */
 typedef struct fn_17_49DC_Model {
     u8 pad_0[0x324];
@@ -94772,8 +94732,8 @@ extern void fn_1_80058(s8, fn_17_49DC_Entry *);
 extern void fn_1_12A2B8(s32);
 extern void fn_1_80294(fn_17_49DC_Entry *, fn_17_49DC_Model *, s32);
 extern void fn_1_81164(fn_17_49DC_Model *, s32, s16);
-extern u32 fn_1_7F254(fn_17_49DC_Machine *, s32);
-extern void fn_1_FD844(fn_17_49DC_Machine *, fn_17_49DC_Projector *);
+extern u32 fn_1_7F254(MachineRecord *, s32);
+extern void fn_1_FD844(MachineRecord *, fn_17_49DC_Projector *);
 
 static inline s32 fn_17_49DC_lod(u8 flags) {
     switch ((31 - PPC_CNTLZW(flags)) & 3) {
@@ -94793,29 +94753,29 @@ void fn_17_49DC(void) {
     fn_17_49DC_Entry entry;
     char path[32];
     char name[32];
-    InterviewEntry *mode;
-    fn_17_49DC_Machine *machine;
+    RaceResultEntry *mode;
+    MachineRecord *machine;
 
     /* retail stores a halfword at 0x304 (sth), though symbols.txt types lbl_17_bss_198 as 4-byte data */
     lbl_17_bss_304 = 0;
-    mode = lbl_17_bss_10;
+    mode = lbl_17_bss_10->entries;
     fn_80008BEC(&entry, 0, sizeof(entry));
-    fn_1_80058(mode->unk_5, &entry);
+    fn_1_80058(mode->car, &entry);
     entry.unk_0 = 0;
-    entry.unk_2 = mode->unk_5;
+    entry.unk_2 = mode->car;
     entry.unk_4 = 1;
     entry.unk_8 = 1;
     if (entry.unk_2 >= 41) {
-        machine = mode->unk_0;
-        if (machine != NULL && (machine->unk_0 & 0x80000000)) {
+        machine = mode->machine;
+        if (machine != NULL && (machine->flags & 0x80000000)) {
             fn_80008BEC(&entry.parts, 0, sizeof(entry.parts));
-            if (machine->unk_0 & 0x40000000) {
+            if (machine->flags & 0x40000000) {
                 entry.unk_C |= 0x04000000;
-                entry.parts.indices[0] = machine->unk_81A4;
-                entry.parts.indices[1] = machine->unk_81AC;
-                entry.parts.indices[2] = machine->unk_81B4;
+                entry.parts.indices[0] = machine->parts[0].id;
+                entry.parts.indices[1] = machine->parts[1].id;
+                entry.parts.indices[2] = machine->parts[2].id;
             } else {
-                entry.unk_2 = machine->unk_81A0;
+                entry.unk_2 = machine->car;
             }
             entry.parts.lod_mask = entry.unk_4;
         }
@@ -94860,24 +94820,24 @@ void fn_17_49DC(void) {
         }
         lbl_17_bss_308->unk_3A0 = 0;
         lbl_17_bss_308->unk_390 = 0;
-        fn_1_81164(lbl_17_bss_308, 0, fn_17_49DC_lod(mode->flags));
+        fn_1_81164(lbl_17_bss_308, 0, fn_17_49DC_lod(mode->color));
     }
-    machine = mode->unk_0;
+    machine = mode->machine;
     if (machine == NULL || lbl_17_bss_308 == NULL) {
         return;
     }
     if (machine->unk_7 == 0) {
         return;
     }
-    if (!(machine->unk_0 & 0x80000000)) {
+    if (!(machine->flags & 0x80000000)) {
         return;
     }
-    if (machine->unk_0 & 0x40000000) {
+    if (machine->flags & 0x40000000) {
         return;
     }
     /* retail stores a word at 0x8 (stw), though symbols.txt types lbl_17_bss_3 as byte data */
     lbl_17_bss_8 = fn_1_45D0(__OSCurrHeap, 0x10440, "interview.c", IV_LINE(3043, 2988));
-    machine->unk_5 = machine->unk_81A0;
+    machine->unk_5 = machine->car;
     lbl_17_bss_8->unk_10424 = 0;
     lbl_17_bss_8->unk_10428 = fn_1_FDC00;
     lbl_17_bss_8->unk_10420 = 0;

@@ -1418,14 +1418,14 @@ void fn_1_14C968(void) {
 
 /* fzgx:begin fn_1_14C9A0 */
 void fn_1_14C9A0(void) {
-    int state = lbl_1_bss_5138.unk_E2;
+    int state = lbl_1_bss_5138.active;
 
     if (state != 0) {
         s32 bit = (lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1;
-        if (lbl_1_bss_5138.unk_E2 != 0 && bit != 0) {
-            if (lbl_1_bss_5138.unk_E0 >= 0xf &&
-                lbl_1_bss_5138.unk_E0 <= 0x78) {
-                lbl_1_bss_5138.unk_E0 = 0x78;
+        if (lbl_1_bss_5138.active != 0 && bit != 0) {
+            if (lbl_1_bss_5138.timer >= 0xf &&
+                lbl_1_bss_5138.timer <= 0x78) {
+                lbl_1_bss_5138.timer = 0x78;
             }
         }
     }

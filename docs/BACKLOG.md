@@ -90,7 +90,12 @@ All 7 remaining data units are hand-owned, typed data-only TUs (zero generated `
   `Obj_1_bss_718C0_Entry`.
   Then the pilot and venue name tables (`lbl_1_data_21078`, `212A8`, `2AA24`, `2AB54`) and the "Please wait" strings
   (`lbl_1_data_418D4`), 13 files, in `name_tables.h`.
-  Next: the remaining shared globals in `decl_census.py`.
+  Then what game.c keeps of a finished race, in `race_result.h`: `lbl_1_bss_525C` (`RaceResult`: 30 racers, the
+  player's `GamePlayer` and the VS order; car.c's byte at +0xF8 is `player.rank`), the shop arrival box `lbl_1_bss_5138`
+  (`TicketMessage`, members named from its message strings) and the replay grid `lbl_1_bss_26B80` (`GridSlot`). Its
+  `MachineRecord` (0x81C0-byte garage machine) replaced the private copies in car.c, winning.c, interview.c and game.c;
+  other files still declare `fn_1_36AD0`, which returns the garage, with their own record types.
+  Next: `MachineRecord` in the remaining `fn_1_36AD0` users, then the shared globals in `decl_census.py`.
 - **R6 (`devices`: 45, `lost_code`: 39 stripped-function stand-ins that are not devices (docs/ASM_POLICY.md 3a, owner 2026-12-17), `pragma_setters`: 17 non-SDK):** all 17 non-SDK pragmas audited on shipped MWCC compilers (6 CRI ADX, 2 CRI Sofdec, 3 DOL AV/THP, 6 `main_rel`); remaining devices are CRI ADX compiler-diff workarounds, and documented scheduling/regalloc sites.
 - **R7 (naming & interfaces):** 4,977 of 7,384 functions still `fn_` named (`fn_named` in `tools/scope_metrics.py`); name a collapsed file with `tools/consolidate/name_bundle.py FILE`, apply with `fzgx rename --map MAP` then `tools/consolidate/rename_regions.py MAP`; pasted `/* begin ... */` header blocks in `src/` are now at 0.
 

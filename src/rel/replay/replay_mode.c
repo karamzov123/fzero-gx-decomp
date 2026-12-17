@@ -24,14 +24,7 @@ typedef struct ReplayRacer {
     u8 unk_B;
 } ReplayRacer;
 
-/* one machine slot of lbl_1_bss_26B80 (5 bytes) */
-typedef struct ReplaySlot {
-    u8 unk_0;
-    u8 unk_1;
-    u8 unk_2;
-    u8 unk_3;
-    u8 unk_4;
-} ReplaySlot;
+#include "game/race_result.h"
 
 /* one ghost buffer (0x81C0 bytes) */
 typedef struct ReplayGhost {
@@ -97,7 +90,6 @@ typedef struct ReplayCallbacks {
 } ReplayCallbacks;
 
 extern ReplayState lbl_1_bss_7EFD8;
-extern ReplaySlot lbl_1_bss_26B80[];
 #include "dol/boot_picture.h"
 extern u32 lbl_801A63C0;
 #include "game/game_main.h"
@@ -212,21 +204,21 @@ void fn_13_0(void) {
     unk22 = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 7);
     n = 0;
     for (i = 0; i < count; i++) {
-        lbl_1_bss_26B80[i].unk_0 = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 1);
-        lbl_1_bss_26B80[i].unk_1 = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 6);
+        lbl_1_bss_26B80[i].is_player = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 1);
+        lbl_1_bss_26B80[i].car = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 6);
         if (ver >= 3) {
             lbl_1_bss_26B80[i].unk_4 = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 5);
         }
         if (ver >= 2) {
             lbl_1_bss_26B80[i].unk_3 = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 7);
         }
-        if (lbl_1_bss_26B80[i].unk_0 != 0) {
-            lbl_1_bss_26B80[i].unk_2 = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 2);
+        if (lbl_1_bss_26B80[i].is_player != 0) {
+            lbl_1_bss_26B80[i].color = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 2);
             if (ver < 2) {
                 lbl_1_bss_26B80[i].unk_3 = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 7);
             }
-            locC[idx = n] = lbl_1_bss_26B80[i].unk_1;
-            loc8[idx] = lbl_1_bss_26B80[i].unk_2;
+            locC[idx = n] = lbl_1_bss_26B80[i].car;
+            loc8[idx] = lbl_1_bss_26B80[i].color;
             if ((u8)fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 1) != 0) {
                 for (j = 0; j < 0x81C0; j++) {
                     ((u8 *)&fn_1_36AD0()[i])[j] = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 8);
@@ -237,9 +229,9 @@ void fn_13_0(void) {
                 fn_1_12F10C(fn_1_36AD0());
 #endif
             } else {
-                lbl_13_bss_8[idx].unk_1 = lbl_1_bss_26B80[i].unk_1;
+                lbl_13_bss_8[idx].unk_1 = lbl_1_bss_26B80[i].car;
                 e = &lbl_13_bss_8[idx];
-                e->unk_2 = 1 << lbl_1_bss_26B80[i].unk_2;
+                e->unk_2 = 1 << lbl_1_bss_26B80[i].color;
                 e->unk_B = lbl_1_bss_26B80[i].unk_3;
                 e->unk_4 = 0;
                 e->unk_3 = 0;
@@ -249,7 +241,7 @@ void fn_13_0(void) {
             }
             n++;
         } else {
-            lbl_1_bss_26B80[i].unk_2 = 0;
+            lbl_1_bss_26B80[i].color = 0;
             lbl_1_bss_26B80[i].unk_3 = 0;
         }
     }

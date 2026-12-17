@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "game/race_result.h"
 #include "game/save_data.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/objput_api.h"
@@ -514,21 +515,6 @@ typedef struct {
 } Entry818BC;
 
 /* fn_1_82724 */
-typedef struct {
-    u32 unk_0;  // 1 loads, 0 stores
-    u8 pad_4[0x1];
-    u8 unk_5;  // 1 loads, 0 stores
-    u8 pad_6[0x1];
-    u8 unk_7;  // 1 loads, 0 stores
-    u8 pad_8[0xF0];
-    u8 unk_F8;  // 2 loads, 0 stores
-    u8 pad_F9[0x98];
-    u8 unk_191;  // 2 loads, 0 stores
-    u8 unk_192;  // 2 loads, 0 stores
-    u8 pad_193[0x5];
-} Obj_1_bss_525C;
-
-/* fn_1_82724 */
 typedef struct CarInitInput {
     u8 pad0[0xc];
     u32 flags;
@@ -551,26 +537,6 @@ typedef struct CarInitEvent {
     u8 pad3c[0xac];
 } CarInitEvent;
 
-/* one part of a custom machine (body, cockpit, booster) */
-typedef struct {
-    u8 unk_0;
-    u8 unk_1[0x7];
-} Fn1_82C70_Part;
-
-/* fn_1_82C70 */
-typedef struct {
-    u32 unk_0;
-    u8 pad_4[0x1];
-    u8 unk_5;
-    u8 pad_6[0x1];
-    u8 unk_7;
-    u8 pad_8[0x8198];
-    u8 unk_81A0;
-    u8 pad_81A1[0x3];
-    Fn1_82C70_Part unk_81A4[3];
-    u8 pad_81BC[0x4];
-} Fn1_82C70_Record;
-
 /* fn_1_82C70 */
 typedef struct {
     Car *unk_0;
@@ -585,19 +551,6 @@ typedef struct {
     void (*unk_1042C)(void *, void *);
     u8 pad_10430[0x10];
 } Fn1_82C70_Work;
-
-/* fn_1_82C70 */
-typedef struct {
-    Fn1_82C70_Record *unk_0;
-    u8 pad_4[0x4];
-} Fn1_82C70_RecordSlot;
-
-/* fn_1_82C70 */
-typedef struct {
-    Fn1_82C70_RecordSlot unk_0[0x1F];
-    u8 unk_F8;
-    u8 pad_F9[0x9F];
-} Fn1_82C70_Obj_525C;
 
 /* fn_1_83070 */
 typedef struct F83070Desc {
@@ -2305,7 +2258,7 @@ extern void fn_1_24A4C(CarBody *);
 extern void fn_1_25004(void *);
 extern void fn_1_250F8(CarBody *);
 extern void fn_1_266A8(CarBody *);
-extern Fn1_82C70_Record *fn_1_36AD0(void);
+extern MachineRecord *fn_1_36AD0(void);
 extern void fn_1_3BDC(s32);
 extern s16 fn_1_3C18(s32);
 extern void fn_1_3EF14(void *);
@@ -2371,7 +2324,7 @@ extern int fn_1_F7BE4(s16 arg0);
 extern void fn_1_FC414(void *, u32);
 extern void fn_1_FCF74(void);
 extern void fn_1_FCFA4(void *);
-extern u8 fn_1_FD844(Fn1_82C70_Record *record, Fn1_82C70_Work *work);
+extern u8 fn_1_FD844(MachineRecord *record, Fn1_82C70_Work *work);
 extern s32 fn_1_FDB40(void **);
 extern void fn_1_FDC00(void *, void *, f32);
 extern void fn_1_FDD7C(void *, void *);
@@ -2400,8 +2353,6 @@ extern u32 fn_80074A7C(u32 arg0);
 extern u32 fn_80077BD4(void *);
 extern u32 fn_80077D40(void *);
 extern u32 fn_800793D4(void *, u32, u32);
-extern u8 lbl_1_bss_26B80[168];
-extern Obj_1_bss_525C lbl_1_bss_525C;
 extern u8 lbl_1_bss_8CA28;
 #include "game/story_progress.h"
 #include "game/pad_state.h"
@@ -3397,7 +3348,7 @@ extern GamePad lbl_1_bss_9F8[4];
 #undef lbl_1_bss_6D7E8
 
 void *fn_1_7F254(void *arg0, s16 arg1) {
-    Fn1_82C70_Record *record = arg0;
+    MachineRecord *record = arg0;
     u8 kind = record->unk_5;
     s16 count;
     s32 size;
@@ -3411,21 +3362,21 @@ void *fn_1_7F254(void *arg0, s16 arg1) {
         count = 1;
     }
 
-    if (!(record->unk_0 & 0x40000000)) {
+    if (!(record->flags & 0x40000000)) {
         fn_1_12AB38(lbl_1_data_1FFE4);
         size = count * 0x30;
         result = fn_1_45D0(__OSCurrHeap, size, lbl_1_data_1FFF0, 0x1d5);
         fn_80008BEC(result, 0, size);
-        fn_1_80F80(result, record->unk_81A0, arg1);
+        fn_1_80F80(result, record->car, arg1);
         fn_1_12AB38(lbl_1_data_1FFF8);
     } else {
         s16 parts[3] = {0, 0, 0};
         s32 i;
-        Fn1_82C70_Part *part;
+        MachinePart *part;
 
-        part = record->unk_81A4;
+        part = record->parts;
         for (i = 0; i < 3; i++) {
-            parts[i] = part->unk_0;
+            parts[i] = part->id;
             part++;
         }
         size = 3 * 0x30;
@@ -4962,9 +4913,6 @@ void fn_1_818BC(Entry818BC *entries, u32 count, s32 mode) {
 
 // lbl_1_data_1F1D8: .data size 0x8, 15 refs from car.c
 
-// lbl_1_bss_525C: .bss size 0x198, 2 refs from car.c
-
-#define FZGX_TYPES_LBL_1_BSS_525C
 
 void fn_1_82724(void *arg0, void *arg1, CarInitInput *input, u32 count, u32 arg4)
 {
@@ -5062,9 +5010,9 @@ void fn_1_82724(void *arg0, void *arg1, CarInitInput *input, u32 count, u32 arg4
         if (lbl_1_bss_960 == 2 || lbl_1_bss_960 == 14 || lbl_1_bss_960 == 12) {
             if (lbl_1_bss_960 == 14) {
                 /* The selected car and the single-car fallback share setup. */
-                if (i == lbl_1_bss_525C.unk_F8)
+                if (i == lbl_1_bss_525C.player.rank)
                     goto setupEffects; /* fzgx-allow: S1 shared setup tail; retail keeps this exact branch chain */
-                if (lbl_1_bss_525C.unk_F8 < 3)
+                if (lbl_1_bss_525C.player.rank < 3)
                     continue;
                 if (count == 1)
                     goto setupEffects; /* fzgx-allow: S1 single-car fallback joins the shared setup tail */
@@ -5082,26 +5030,20 @@ setupEffects:
 
 #undef REL_MAIN_REL_CAR_H
 #undef REL_MAIN_REL_GLOBALS_H
-#undef FZGX_TYPES_LBL_1_BSS_525C
 /* fzgx:end fn_1_82724 */
 
 /* fzgx:begin fn_1_82C70 */
 /* VIEWS2 */
 /* VIEWS */
-#define lbl_1_bss_525C (*(Fn1_82C70_Obj_525C *)&lbl_1_bss_525C)
 /* the racer block (0x620 bytes); +0x474 is the controller port, -1 when none */
 
 /* the car object (0x440 bytes a machine) */
 
-/* a garage record (0x81C0 bytes) */
-
 /* the emblem projection work area (0x10440 bytes a machine) */
-
-/* lbl_1_bss_525C as this function reads it: a table of 8-byte entries led by a record pointer, and a byte at +0xF8 */
 
 void fn_1_82C70(void *manager, u8 index, Car *car, Fn1_82C70_Work *work_base, u8 flag) {
     u8 port;
-    Fn1_82C70_Record *record;
+    MachineRecord *record;
     Fn1_82C70_Work *work;
     s16 levels;
     u8 ok;
@@ -5119,12 +5061,12 @@ void fn_1_82C70(void *manager, u8 index, Car *car, Fn1_82C70_Work *work_base, u8
         if (port == 0xFF) {
             return;
         }
-        record = (Fn1_82C70_Record *)((u8 *)fn_1_36AD0() + port * 0x81C0);
+        record = &fn_1_36AD0()[port];
     } else if (lbl_1_bss_960 == 14) {
-        if (lbl_1_bss_525C.unk_F8 >= 3) {
-            record = lbl_1_bss_525C.unk_0[lbl_1_bss_525C.unk_F8].unk_0;
+        if (lbl_1_bss_525C.player.rank >= 3) {
+            record = lbl_1_bss_525C.entries[lbl_1_bss_525C.player.rank].machine;
         } else {
-            record = lbl_1_bss_525C.unk_0[index].unk_0;
+            record = lbl_1_bss_525C.entries[index].machine;
         }
         if (record == NULL) {
             return;
@@ -5134,12 +5076,12 @@ void fn_1_82C70(void *manager, u8 index, Car *car, Fn1_82C70_Work *work_base, u8
         port = 0;
         flag = 1;
         record = fn_1_36AD0();
-        if (record->unk_0 & 0x80000000) {
-            if (record->unk_0 & 0x40000000) {
+        if (record->flags & 0x80000000) {
+            if (record->flags & 0x40000000) {
                 if (car->kind != record->unk_5) {
                     return;
                 }
-            } else if (car->kind != record->unk_81A0) {
+            } else if (car->kind != record->car) {
                 return;
             }
         }
@@ -5180,12 +5122,11 @@ void fn_1_82C70(void *manager, u8 index, Car *car, Fn1_82C70_Work *work_base, u8
     }
     lbl_1_bss_6D854 = ok;
 }
-#undef lbl_1_bss_525C
 /* fzgx:end fn_1_82C70 */
 
 /* fzgx:begin fn_1_82EDC */
 void *fn_1_82EDC(s16 arg0, s16 arg1, void *arg2) {
-    u8 *data;
+    MachineRecord *record;
     u32 i;
     u32 *dst;
     u32 *src;
@@ -5200,8 +5141,8 @@ void *fn_1_82EDC(s16 arg0, s16 arg1, void *arg2) {
         if (arg0 == -1) {
             return 0;
         }
-        data = ((u8 *)fn_1_36AD0()) + arg0 * 0x81C0;
-        fn_1_14F6F8(data[0x81A4], data[0x81AC], data[0x81B4], arg2);
+        record = &fn_1_36AD0()[arg0];
+        fn_1_14F6F8(record->parts[0].id, record->parts[1].id, record->parts[2].id, arg2);
     }
     return arg2;
 }
@@ -5212,9 +5153,9 @@ void *fn_1_82EDC(s16 arg0, s16 arg1, void *arg2) {
 
 /* REVIEW NOTE: inferred helper. No symbol or string names it; retail's registers in fn_1_83070 need the extra copy
  * that inlining a call like this leaves. */
-static inline char *machine_name(Fn1_82C70_Record *record, char *name)
+static inline char *machine_name(MachineRecord *record, char *name)
 {
-    return fn_1_14FEAC(record->unk_81A4[0].unk_0, record->unk_81A4[1].unk_0, record->unk_81A4[2].unk_0, name, 0);
+    return fn_1_14FEAC(record->parts[0].id, record->parts[1].id, record->parts[2].id, name, 0);
 }
 
 CarBody *fn_1_83070(void *arg0, u32 unused, F83070Setup *items, u32 count)
@@ -5226,7 +5167,7 @@ CarBody *fn_1_83070(void *arg0, u32 unused, F83070Setup *items, u32 count)
     CarBody *car;
     u32 j;
     s16 playerIndex;
-    Fn1_82C70_Record *savedata;
+    MachineRecord *savedata;
     u32 size;
 
     lbl_1_bss_6D864 = 0;
@@ -6473,7 +6414,7 @@ void fn_1_85934(f32 arg) {
     value = 0.0f;
     if (lbl_1_bss_960 == 12) {
         for (i = 0; i < lbl_1_bss_6D84A; i++) {
-            order[i] = lbl_1_bss_26B80[i * 5 + 4];
+            order[i] = lbl_1_bss_26B80[i].unk_4;
         }
     } else {
         for (i = 0; i < lbl_1_bss_6D84A; i++) {

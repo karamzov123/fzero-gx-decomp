@@ -94,22 +94,7 @@ typedef struct StoryClock {
     u16 ms;
 } StoryClock;
 
-/* the course result screen in main_rel (lbl_1_bss_5138) */
-typedef struct CourseResult {
-    u16 unk_0;
-    u8 count2;
-    u8 count3;
-    u8 list[4];
-    u16 arr[4];
-    u16 unk_10;
-    u16 unk_12;
-    u8 pad_14[0xCC];
-    u8 unk_E0;
-    u8 pad_E1;
-    u8 unk_E2;
-    u8 pad_E3[2];
-    u8 unk_E5;
-} CourseResult;
+#include "game/race_result.h"
 
 typedef struct GameTask {
     u32 flags;
@@ -132,7 +117,6 @@ typedef struct GameTask {
 
 
 #include "game/story_progress.h"
-extern CourseResult lbl_1_bss_5138;
 #include "game/system_cursor.h"
 extern u8 lbl_1_bss_8B5F0;
 extern u8 lbl_1_bss_8B5F1;
@@ -5193,7 +5177,7 @@ void fn_7_1710(void) {
         {27, 5, 51}, {40, 15, 68}, {43, 4, 56},
     };
     s16 tblC[9] = {40, 36, 39, 31, 32, 35, 33, 37, 38};
-    CourseResult *st;
+    TicketMessage *st;
     s16 i;
     s32 ok;
     int done;
@@ -5211,15 +5195,15 @@ void fn_7_1710(void) {
         return;
     }
     done = fn_1_F9E80(pos->difficulty, pos->chapter) == 0;
-    lbl_1_bss_5138.unk_10 = 320;
-    lbl_1_bss_5138.unk_12 = 200;
+    lbl_1_bss_5138.x = 320;
+    lbl_1_bss_5138.y = 200;
     st = &lbl_1_bss_5138;
     if (!done) {
         return;
     }
-    st->count3 = 0;
-    st->count2 = 0;
-    st->unk_0 += tblA[lbl_7_bss_10->chapter - 1][lbl_7_bss_10->difficulty];
+    st->car_count = 0;
+    st->part_count = 0;
+    st->tickets += tblA[lbl_7_bss_10->chapter - 1][lbl_7_bss_10->difficulty];
     fn_1_F9EB0(lbl_7_bss_10->difficulty, lbl_7_bss_10->chapter);
     if (lbl_7_bss_10->difficulty < 2) {
         fn_1_F9CD0(lbl_7_bss_10->difficulty + 1, lbl_7_bss_10->chapter);
@@ -5227,21 +5211,21 @@ void fn_7_1710(void) {
     switch (lbl_7_bss_10->difficulty) {
     case 0:
         if (lbl_7_bss_10->chapter < 9) {
-            lbl_1_bss_5138.unk_E5 = lbl_7_bss_10->chapter + 1;
+            lbl_1_bss_5138.chapter = lbl_7_bss_10->chapter + 1;
         } else if (lbl_7_bss_10->chapter == 9 && VERSION_SELECT(fn_1_F7EDC(30), fn_1_F7EDC(30), fn_1_F7BE4(30)) == 0) {
-            lbl_1_bss_5138.list[st->count3] = 30;
-            st->count3++;
+            lbl_1_bss_5138.cars[st->car_count] = 30;
+            st->car_count++;
         }
         break;
     case 1:
         for (i = 0; i < 3; i++) {
             if (VERSION_SELECT(fn_1_F8334, fn_1_F8334, fn_1_F809C)(tblB[lbl_7_bss_10->chapter - 1][i]) == 0) {
-                lbl_1_bss_5138.arr[st->count2] = tblB[lbl_7_bss_10->chapter - 1][i];
-                st->count2++;
+                lbl_1_bss_5138.parts[st->part_count] = tblB[lbl_7_bss_10->chapter - 1][i];
+                st->part_count++;
             }
         }
-        if (st->count2 == 0) {
-            lbl_1_bss_5138.unk_0 += 10;
+        if (st->part_count == 0) {
+            lbl_1_bss_5138.tickets += 10;
         }
         ok = 1;
         for (i = 1; i < 10; i++) {
@@ -5255,16 +5239,16 @@ void fn_7_1710(void) {
         if ((u8)ok)
 #endif
         {
-            lbl_1_bss_5138.list[st->count3] = 34;
-            st->count3++;
+            lbl_1_bss_5138.cars[st->car_count] = 34;
+            st->car_count++;
         }
         break;
     case 2:
         if (fn_1_F7EDC(tblC[lbl_7_bss_10->chapter - 1]) == 0) {
-            lbl_1_bss_5138.list[st->count3] = tblC[lbl_7_bss_10->chapter - 1];
-            st->count3++;
+            lbl_1_bss_5138.cars[st->car_count] = tblC[lbl_7_bss_10->chapter - 1];
+            st->car_count++;
         } else {
-            lbl_1_bss_5138.unk_0 += 20;
+            lbl_1_bss_5138.tickets += 20;
         }
         break;
     }
@@ -5277,10 +5261,10 @@ void fn_7_1710(void) {
 void fn_7_1BA8(void) {
     s32 bit = (lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1;
 
-    if (lbl_1_bss_5138.unk_E2 != 0 && bit != 0 && lbl_1_bss_5138.unk_E0 >= 15 && lbl_1_bss_5138.unk_E0 <= 120) {
-        lbl_1_bss_5138.unk_E0 = 120;
+    if (lbl_1_bss_5138.active != 0 && bit != 0 && lbl_1_bss_5138.timer >= 15 && lbl_1_bss_5138.timer <= 120) {
+        lbl_1_bss_5138.timer = 120;
     }
-    if (lbl_1_bss_5138.unk_E2 == 0) {
+    if (lbl_1_bss_5138.active == 0) {
         lbl_1_bss_96A = 146;
     }
 }

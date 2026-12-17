@@ -318,14 +318,7 @@ static char *lbl_8_data_89F8[6] = {"JUMP\n", "", "", "", "", "\203W\203\203\203\
 static char *lbl_8_data_8A58[6] = {"Pull or press the steering wheel to\n", "", "", "", "", "\203X\203e\203A\203\212\203\223\203O\202\314\217\343\211\272\202\305\224\362\213\227\227\243\202\342\n"};
 static char *lbl_8_data_8ABC[6] = {"adjust your leap and landing point.\n", "", "", "", "", "\222\205\222n\222n\223_\202\360\203R\203\223\203g\203\215\201[\203\213\202\305\202\253\202\334\202\267\201B"};
 
-/* Replay stream records: the entry list of a recorded race. */
-typedef struct {
-    u8 unk_0;
-    u8 unk_1;
-    u8 unk_2;
-    u8 unk_3;
-    u8 unk_4;
-} OpEntry;
+#include "game/race_result.h"
 
 typedef struct {
     u8 unk_0;
@@ -343,7 +336,6 @@ typedef struct {
     u8 unk_4[0x81BC];
 } OpEntryMachine;
 
-extern OpEntry lbl_1_bss_26B80[];
 
 #define OP_READ(n) fn_1_F453C(lbl_8_bss_2B0, &lbl_8_bss_2AC, (n))
 
@@ -377,17 +369,17 @@ void fn_8_5C54(s32 arg0) {
     n = 0;
     for (i = 0; i < count; i++) {
         tmp = OP_READ(1);
-        lbl_1_bss_26B80[i].unk_0 = tmp;
+        lbl_1_bss_26B80[i].is_player = tmp;
         tmp = OP_READ(6);
-        lbl_1_bss_26B80[i].unk_1 = tmp;
-        if (lbl_1_bss_26B80[i].unk_0 != 0) {
+        lbl_1_bss_26B80[i].car = tmp;
+        if (lbl_1_bss_26B80[i].is_player != 0) {
             tmp = OP_READ(2);
-            lbl_1_bss_26B80[i].unk_2 = tmp;
+            lbl_1_bss_26B80[i].color = tmp;
             tmp = OP_READ(7);
             lbl_1_bss_26B80[i].unk_3 = tmp;
             k = n & 0xFF;
-            locC[k] = lbl_1_bss_26B80[i].unk_1;
-            loc8[k] = lbl_1_bss_26B80[i].unk_2;
+            locC[k] = lbl_1_bss_26B80[i].car;
+            loc8[k] = lbl_1_bss_26B80[i].color;
             tmp = OP_READ(1);
             if ((u8)tmp) {
                 for (j = 0; j < 0x81C0; j++) {
@@ -397,8 +389,8 @@ void fn_8_5C54(s32 arg0) {
                 src = ((OpEntryMachine *)fn_1_36AD0())[i].unk_4;
                 fn_80008BA8(&info[k], src, 12);
             } else {
-                info[k].unk_1 = lbl_1_bss_26B80[i].unk_1;
-                info[k].unk_2 = 1 << lbl_1_bss_26B80[i].unk_2;
+                info[k].unk_1 = lbl_1_bss_26B80[i].car;
+                info[k].unk_2 = 1 << lbl_1_bss_26B80[i].color;
                 info[k].unk_B = lbl_1_bss_26B80[i].unk_3;
                 info[k].unk_4 = 0;
                 info[k].unk_3 = 0;
@@ -408,7 +400,7 @@ void fn_8_5C54(s32 arg0) {
             }
             n++;
         } else {
-            lbl_1_bss_26B80[i].unk_2 = 0;
+            lbl_1_bss_26B80[i].color = 0;
             lbl_1_bss_26B80[i].unk_3 = 0;
         }
     }

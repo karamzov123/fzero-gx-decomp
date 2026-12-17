@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_GAME_H
 
 #include "types.h"
+#include "game/race_result.h"
 #include "game/sound_streams.h"
 #include "game/pad.h"
 #include "rel/main_rel/globals.h"
@@ -178,34 +179,7 @@ extern u16 lbl_1_bss_53F4;
 extern s16 lbl_1_bss_962;
 
 // lbl_1_bss_5138: .bss size 0x104, 2 refs from game.c
-#ifndef FZGX_TYPEDEF_Obj_1_bss_5138
-#define FZGX_TYPEDEF_Obj_1_bss_5138
-typedef struct {
-    u16 unk_0;  // 1 loads, 2 stores
-    u8 unk_2;  // 4 loads, 3 stores
-    u8 unk_3;  // 3 loads, 2 stores
-    u8 pad_4[0x4];
-    u16 unk_8;  // 0 loads, 2 stores
-    u8 pad_A[0x6];
-    u16 unk_10;  // 0 loads, 1 stores
-    u16 unk_12;  // 0 loads, 1 stores
-    u8 pad_14[0x8];
-    f32 unk_1C;  // 0 loads, 1 stores
-    u8 unk_20;  // 0 loads, 1 stores
-    u8 pad_21[0xBF];
-    u8 unk_E0;  // 1 loads, 2 stores
-    u8 unk_E1;  // 0 loads, 10 stores
-    u8 unk_E2;  // 1 loads, 3 stores
-    u8 unk_E3;  // 1 loads, 1 stores
-    u8 unk_E4;  // 5 loads, 3 stores
-    u8 unk_E5;  // 2 loads, 1 stores
-    u8 unk_E6;  // 0 loads, 1 stores
-    u8 pad_E7[0x4];
-    u8 unk_EB;  // 2 loads, 2 stores
-    u8 pad_EC[0x18];
-} Obj_1_bss_5138;
-#endif
-extern Obj_1_bss_5138 lbl_1_bss_5138;
+extern TicketMessage lbl_1_bss_5138;
 
 // lbl_1_data_6608: .data size 0xF, 2 refs from game.c (own data block)
 extern u8 lbl_1_data_6608[0xF];
