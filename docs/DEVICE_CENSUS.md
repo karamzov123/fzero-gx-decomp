@@ -180,3 +180,18 @@ object each, `void` SJCRS_Lock/Unlock with the volatile nesting level from CRI's
 `if (channel == 0) {} else if (channel == 1) {}` arms (they compile to one `cmplwi 1`), and PutChunk's block-scoped
 mirror address arithmetic. cftfx.c fn_12_3DBE0's carriers are the byte steps of a `u32 *` luma pointer; that form is
 9 words (a rotation of r26..r28) and the carriers stay, measured in the source comment.
+
+## Why the ADX escape devices work (2026-12-17, read from the CC0 MWCC source)
+
+The ADX decoders' devices (dead `(int)&param == x` compares, `ADX_COMPILER_DIFF_DEAD_WRITE`) put stack parameters
+into MWCC's `worst_case` alias set. The prologue's register saves have no alias of their own, so they get
+`worst_case` (`gather_instruction_alias`), and the final scheduler then keeps every load that may alias them,
+the escaped parameters' loads included, after the saves (`serialize_load`/`may_alias`). Below 2.5 a local's
+address escapes in `add_escaping_locals` (`.fzgx/mweppc/src/compiler/optimizer/Alias.c`) when the register
+holding it is stored as a value, or used by a non-memory instruction whose first operand is a physical volatile
+register: `mr r6, addr` (the dead write) and a compare (its first operand is CR0, register number 0) both
+qualify, and both are deleted later. So the devices stand for **some use of the parameters' addresses** in the
+original. Other routes into `worst_case`: one register holding the address of either of two objects
+(`create_alias_union`), and an indexed access (`lhax rD, rA, rB`) to the object. Measured not to do it for
+`ADX_DecodeSte4` (still 5 words, all regions): a K&R definition, the mono flag `volatile`, `(void)&param` and a
+pointer local to a parameter. Probe with `tools/consolidate/tryfile.py FILE CANDIDATE --show FN`.

@@ -24,8 +24,14 @@ All 7 remaining data units are hand-owned, typed data-only TUs (zero generated `
 ## Open R5–R7 items
 
 - **R5 (`unk_views`: 1):** `src/rel/main_rel/memcard.c:10237` (`fn_1_B40C0`); removing the cast shrinks `fn_1_B40C0` by 8 bytes due to MWCC CSE.
+- **R5 (`offset_views`: 2,719, `ptr_to_int`: 147, REL game code; measured 2026-12-17):** `unk_views`/`addr_to_int` only
+  caught two spellings. Dereferences of a cast at a constant offset (`*(u32 *)(sound + 0x38)`, `*(f32 *)((u8 *)obj + 8)`)
+  are layouts not typed yet, and many hold pointers in `u32`, which a port to another pointer size cannot keep. Largest:
+  memcard.c, coli_b.c, effect.c, accessory.c, rob.c, bg_cas_d.c, effect_car.c, sel_static_disp.c. Some sites are
+  legitimate byte buffers or file formats; the counts are review queues. Typing them (shared struct headers, then
+  member access) is now the largest open recompilation item; every rewrite must keep all three regions byte-identical.
 - **R6 (`devices`: 101, `pragma_setters`: 20 — 3 SDK + 17 non-SDK):** all 17 non-SDK pragmas audited on shipped MWCC compilers (6 CRI ADX, 2 CRI Sofdec, 3 DOL AV/THP, 6 `main_rel`); remaining devices are lost-code stand-ins (`docs/LOST_CODE.md`), CRI ADX compiler-diff workarounds, and documented scheduling/regalloc sites.
-- **R7 (naming & interfaces):** 5,527 of 7,384 functions still `fn_` named; pasted `/* begin ... */` header blocks in `src/` are now at 0.
+- **R7 (naming & interfaces):** 4,977 of 7,384 functions still `fn_` named (`fn_named` in `tools/scope_metrics.py`); name a collapsed file with `tools/consolidate/name_bundle.py FILE`, apply with `fzgx rename --map MAP` then `tools/consolidate/rename_regions.py MAP`; pasted `/* begin ... */` header blocks in `src/` are now at 0.
 
 ## Tools for this work
 
