@@ -2623,7 +2623,7 @@ void fn_10_F050(s32 arg0, s32 arg1) {
 
 /* fzgx:begin fn_10_F57C */
 /* LOST CODE (docs/LOST_CODE.md): the function that used 0.07 is gone. Only that number is left.
- * WARNING: compiler-diff device, not original code (a stand-in the link strips).
+ * STRIPPED-FUNCTION STAND-IN, not original code (a stand-in the link strips).
  * Pool 0x1D4: 0.07f, the only trace of a function the linker stripped here. F-Zero AX (disc GFZJ8P Rev C,
  * fzD.sel.rel, 0x90012958) still has a small size-pulse helper in this place that uses the same number, but
  * GX shows nothing else of it, so its body is not written here. */
@@ -2911,7 +2911,7 @@ void fn_10_FBEC(fn_10_FBEC_SelSlot *slots, f32 x, f32 y, f32 sx, f32 sy) {
 
 
 /* LOST CODE (docs/LOST_CODE.md): a debug report about memory cards and pads is gone. Only its strings are left.
- * WARNING: compiler-diff device, not original code (a stand-in the link strips).
+ * STRIPPED-FUNCTION STAND-IN, not original code (a stand-in the link strips).
  * .data 0x5E6C..0x5EBA: debug strings that no retail function reads (a stripped memory card and pad
  * report after fn_10_FBEC). F-Zero AX (disc GFZJ8P Rev C, fzD.sel.rel and fz.sel.rel) has neither the function nor
  * the strings, so nothing shows its body. */
@@ -2942,7 +2942,7 @@ void SelCarMapDisp(void) {
 /* fzgx:begin fn_10_FF54 */
 /* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone, perhaps the memory card and pad
  * report.
- * WARNING: compiler-diff device, not original code (a stand-in the link strips).
+ * STRIPPED-FUNCTION STAND-IN, not original code (a stand-in the link strips).
  * Pool 0x26C..0x270: constants of a function the linker stripped. No retail code reads them. They stand where the
  * report with the strings at .data 0x5E6C was, so they may be that function's. F-Zero AX (disc GFZJ8P Rev C,
  * fzD.sel.rel) has nothing between the counterparts of fn_10_FBEC and SelCarMapDisp. */

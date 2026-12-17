@@ -815,7 +815,7 @@ s32 lbl_3_data_11D4 = -1;
 s32 lbl_3_data_11D8 = -1;
 
 /* LOST CODE (docs/LOST_CODE.md): a helper shared with sel.c and profile.c is gone. Only its numbers are left.
-   WARNING: compiler-diff device, not original code: literal-pool primer. Retail .rodata 0x0..0x27 holds
+   STRIPPED-FUNCTION STAND-IN, not original code: literal-pool primer. Retail .rodata 0x0..0x27 holds
    literals nothing in this TU loads in that order (profile.c's pool starts with the same run): the original
    most likely defined a shared static helper here that mwld stripped. Cost: .rodata is 24 bytes short without it
    and 22 functions address their literals elsewhere. */
@@ -3173,7 +3173,7 @@ void fn_3_6540(void) {
 
 /* LOST CODE (docs/LOST_CODE.md): a function that seems to load pilot faces is gone. Only its strings and numbers are
    left.
-   WARNING: compiler-diff device, not original code: literal primer. Retail keeps the strings
+   STRIPPED-FUNCTION STAND-IN, not original code: literal primer. Retail keeps the strings
    (.data 0x18C4..0x18E3) and literals (.rodata 0x254..0x25F) of a function mwld stripped here,
    apparently a pilot-face loader; its body is unknown. Cost: .data is 32 and .rodata 16 bytes short without it. */
 static void customize_layout_rodata_face(volatile f32 *o, const char *volatile *s, volatile GXColor *c) { /* fzgx-allow: S2 layout stub sink */

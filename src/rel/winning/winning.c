@@ -1987,7 +1987,7 @@ void fn_15_3B00(void) {
 
 /* fzgx:begin fn_15_3B24 */
 /* LOST CODE (docs/LOST_CODE.md): the function that used 9.0 and 1.04 is gone. Nothing shows what it did.
-   WARNING: compiler-diff device, not original code (replaces the earlier layout primer
+   STRIPPED-FUNCTION STAND-IN, not original code (replaces the earlier layout primer
    fzgx_pool_prime_suffix). Retail has 9.0f at .rodata 0xFC and 1.04f at 0x100 here, before the
    literals of fn_15_3B24. No retail code reads 9.0f, and fn_15_4578 reads 1.04f again (a
    deduplicated literal). No function with a retail inlined copy makes these two words.

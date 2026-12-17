@@ -1706,7 +1706,7 @@ void fn_1_EB29C(void) {
 
 /* LOST CODE (docs/LOST_CODE.md): the first function that used lbl_1_bss_7E9E8 is gone. Only the position of the
  * variable is left.
- * WARNING: compiler-diff device, not original code. MWCC emits uninitialised .bss objects in first-use order;
+ * STRIPPED-FUNCTION STAND-IN, not original code. MWCC emits uninitialised .bss objects in first-use order;
  * retail places the record-flag words lbl_1_bss_7E9E8 before every object fn_1_EB330 touches, although the first
  * retail function that uses them is fn_1_F1D60. A function the linker stripped (it is compiled where it is
  * defined) must have touched them here; this stub stands in for it and is stripped too (strip_allow.txt). */
@@ -5731,7 +5731,7 @@ return lbl_1_bss_7C8CC;
 
 
 /* LOST CODE (docs/LOST_CODE.md): the functions that printed these strings are gone. Only the strings are left.
- * WARNING: compiler-diff device, not original code. The retail linker removed the functions that printed these
+ * STRIPPED-FUNCTION STAND-IN, not original code. The retail linker removed the functions that printed these
  * .data strings (the four ghost battle names and the time formats), so their bodies are not known. Retail keeps
  * the strings between the literals of fn_1_ED540 and fn_1_F1C54; only real uses keep them. The stub is stripped
  * at link (strip_allow.txt).

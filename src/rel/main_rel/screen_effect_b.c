@@ -2076,7 +2076,7 @@ void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale) {
 
 
 /* LOST CODE (docs/LOST_CODE.md): the function that used these two strings is gone. Only the strings are left.
- * WARNING: compiler-diff device, not original code: keeps two .data strings that no function in any region
+ * STRIPPED-FUNCTION STAND-IN, not original code: keeps two .data strings that no function in any region
  * reads, most likely of a function the link stripped. */
 static void screen_effect_b_data_tail(const char **s) {
     s[0] = "FC";

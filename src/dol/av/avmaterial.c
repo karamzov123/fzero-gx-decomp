@@ -75,7 +75,7 @@ s32 fn_80076CD4(AvMaterial *material, AvTevState *tev, AvTexture *textures, AvTe
 
 /* LOST CODE (docs/LOST_CODE.md): a function that cleared this file's state is gone. Only the order it gave .bss and
  * the pool is left.
- * WARNING: compiler-diff device, not original code: MWCC lays .bss out in first-access order and the literal
+ * STRIPPED-FUNCTION STAND-IN, not original code: MWCC lays .bss out in first-access order and the literal
  * pool in first-use order. Retail's .bss starts with lbl_8019F040 and puts lbl_8019F140 before lbl_8019F14C, and
  * its pool starts with 0.0f and 255.0f, although no function left in the TU touches them in that order: the
  * linker stripped the code that did. This uncalled stub stands in for it and is stripped the same way.

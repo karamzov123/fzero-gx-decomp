@@ -5064,7 +5064,7 @@ return 0;
 }
 
 /* LOST CODE (docs/LOST_CODE.md): a function that named two models is gone. Only the two names are left.
- * WARNING: compiler-diff device, not original code: retail .data ends with two model names that no
+ * STRIPPED-FUNCTION STAND-IN, not original code: retail .data ends with two model names that no
  * remaining function reads (a stripped variant of fn_1_E8938); this stand-in emits them and is stripped. */
 static void phys_stripped_model_names(char *name) {
     strcpy(name, "BIGROCK02");
@@ -5098,7 +5098,7 @@ void PhysShadowPreRend(void) {
 
 /* LOST CODE (docs/LOST_CODE.md): two functions that seem to draw debug lines are gone. Only a vector, colours and a
  * size are left.
- * WARNING: compiler-diff device, not original code: stripped-function stand-ins. Retail's .rodata ends with a
+ * STRIPPED-FUNCTION STAND-IN, not original code: stripped-function stand-ins. Retail's .rodata ends with a
  * {0, 0, 1} vector, six green colours, 200.0f and a yellow colour that no function of the TU reads: the locals of
  * functions the linker stripped after PhysShadowPreRend. These stand-ins create them in place and are stripped too. */
 static void phys_stripped_axis(Vec3 *axis, PhysColor *colors, f32 *size) {

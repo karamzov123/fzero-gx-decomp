@@ -10,9 +10,12 @@ stand-in too, as the original linker dropped the real function (see `strip_allow
 
 **A stand-in shows what is left, not what the original did.** Its name and body are ours.
 
-In the source each one has a comment that starts with `LOST CODE`. It also keeps the line
-`WARNING: compiler-diff device, not original code`, because the stand-in is not original. Count the two apart: a device
-without `LOST CODE` is something we may still solve, and one with it needs new evidence.
+In the source each one has a comment that starts with `LOST CODE` and the marker
+`STRIPPED-FUNCTION STAND-IN, not original code`. By the owner's decision of 2026-12-17 (docs/ASM_POLICY.md, 3a) a
+stand-in is **not** a compiler-diff device: other matching decompilations keep the same kind of stand-in (TWW's
+`static void dummy()` functions and `DEAD_STRING`, Super Mario Sunshine, Mario Kart: Double Dash, Sonic Heroes, MK
+Deception) and count it as finished source. It is counted on its own (`lost_code` in `tools/scope_metrics.py`),
+neither as a device nor as natural C, and it is replaced by a real body when evidence for the original turns up.
 
 ## Where they are
 

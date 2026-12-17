@@ -2592,7 +2592,7 @@ void fn_1_229EC(fn_1_229EC_ctrl *ctrl, f32 *out_pos, f32 *out_mag)
    Its literals are .rodata 8A0..8BC (0.25f, 0.07f, 0.2f, 0.84, 2.0f; 0.07f and 0.84 have no retail reader).
    The retail body is not known: this placeholder only recreates the literals 8A0..8BC in retail order.
    LOST CODE (docs/LOST_CODE.md): the function that used these five numbers is gone. Nothing shows what it did.
-   WARNING: compiler-diff device, not original code (the body is a placeholder that only rebuilds the literals) */
+   STRIPPED-FUNCTION STAND-IN, not original code (the body is a placeholder that only rebuilds the literals) */
 static f32 stcoli_param_unknown(f32 x)
 {
     f32 y;

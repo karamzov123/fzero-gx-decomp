@@ -778,7 +778,7 @@ void fn_8_6C50(void) {
 
 /* LOST CODE (docs/LOST_CODE.md): the helper that used these numbers is gone. Retail keeps the numbers but no copy of
  * the helper.
- * WARNING: compiler-diff device, not original code. Retail's literal pool starts with
+ * STRIPPED-FUNCTION STAND-IN, not original code. Retail's literal pool starts with
  * 15.0, 320.0f, 640.0f, 1.0, 150.0f, 0.1f, 20.0f, 0.8333333f and the int-to-double constant in this
  * order; 0.1f is read by no retail function, so the helper that used them was inlined and its
  * out-of-line copy stripped (strip_allow.txt). This stub reproduces that run. */

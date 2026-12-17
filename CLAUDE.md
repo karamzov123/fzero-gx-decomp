@@ -14,7 +14,9 @@ are governed by `docs/ASM_POLICY.md`: asm needs evidence the original was asm (i
 cannot emit, `nofralloc` shape, known SDK/middleware source); whole functions are asm units, small
 kernels live in `include/` headers; anything that only steers MWCC is a marked device
 (`WARNING: compiler-diff device, not original code`), asm-only steering is the worst kind. Report
-three metrics: matched, natural C, devices remaining.
+three metrics: matched, natural C, devices remaining. Stand-ins for functions the original linker stripped
+(`LOST CODE`, docs/LOST_CODE.md) are not devices (owner, 2026-12-17; the practice of TWW, SMS, MKDD and others):
+they are counted apart and replaced when evidence for the original appears.
 
 **The active goal is a recompilable USA (GFZE01) reconstruction (owner, 2026-11-20):** source from
 which anyone could create a recompilation/port of the game for any platform (as a third party

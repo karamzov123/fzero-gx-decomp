@@ -2318,7 +2318,7 @@ void fn_1_53830(u32 period, f32 x, u8 val, GXColor *a, GXColor *b) {
 /* fzgx:begin fn_1_539CC */
 /* LOST CODE (docs/LOST_CODE.md): the function that used 80 and 60 is gone. Two uses are plausible and nothing
    decides between them.
-   WARNING: compiler-diff device, not original code. A bulk explicit-data replacement failed the retail hash.
+   STRIPPED-FUNCTION STAND-IN, not original code. A bulk explicit-data replacement failed the retail hash.
    This stripped placeholder preserves literals (.rodata 283C 80.0f and 2840
    60.0f, first used after fn_1_53830 and referenced by no retail code). Body unknown. */
 static f32 sprite_scale_80_60(f32 x) {

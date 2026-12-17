@@ -94917,7 +94917,7 @@ void fn_17_49DC(void) {
     fn_1_FD844(machine, lbl_17_bss_8);
 }
 /* LOST CODE (docs/LOST_CODE.md): the function that used these three numbers is gone. Nothing shows what it did.
- * WARNING: compiler-diff device, not original code: layout stub (stripped by the link, strip_allow.txt): creates 9.0f, 0.04f and 1.04f at .rodata 0x200 */
+ * STRIPPED-FUNCTION STAND-IN, not original code: layout stub (stripped by the link, strip_allow.txt): creates 9.0f, 0.04f and 1.04f at .rodata 0x200 */
 static void interview_layout_rodata_200(f32 *f) { f[0] = 9.0f; f[1] = 0.04f; f[2] = 1.04f; }
 
 // fn_17_4E50: empty in retail (single blr).

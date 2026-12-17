@@ -2104,7 +2104,7 @@ void fn_1_6BFB8(u32 arg0) {
 #undef RAND
 
 /* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.
- * WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x2EBC..0x2EE4 in retail order (strip_allow.txt). */
+ * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x2EBC..0x2EE4 in retail order (strip_allow.txt). */
 static void effect_car_stripped_0(f32 *f, f64 *d) {
     f[0] = 182.04445f;
     f[1] = 0.5647059f;
@@ -2309,7 +2309,7 @@ void fn_1_6CF3C(struct fn_1_6CF3C_Arg0 *arg0, struct fn_1_6CF3C_Vec *arg1, f32 a
     }
 }
 /* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.
- * WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x2FA4..0x2FBC in retail order (strip_allow.txt). */
+ * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x2FA4..0x2FBC in retail order (strip_allow.txt). */
 static void effect_car_stripped_1(f32 *f, f64 *d) {
     f32 v[4] = {0.0f, 1.0f, 0.5f, 34.0f};
 
@@ -2489,7 +2489,7 @@ void fn_1_6D7BC(Source_6D7BC *src, void *arg1, f32 strength) {
     }
 }
 /* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.
- * WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x2FE8..0x2FF4 in retail order (strip_allow.txt). */
+ * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x2FE8..0x2FF4 in retail order (strip_allow.txt). */
 static void effect_car_stripped_2(f32 *f) {
     f[0] = 1820.4445f;
     f[1] = 119.0f;
@@ -2655,7 +2655,7 @@ void fn_1_6E140(Vec3_T *arg0, Vec3_T *arg1, f32 arg2) {
 }
 }
 /* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.
- * WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x3010..0x301C in retail order (strip_allow.txt).
+ * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x3010..0x301C in retail order (strip_allow.txt).
  * Measured: an unused initialised vector in fn_1_6E320 leaves the same image, but no sibling function has one, so nothing
  * shows that the vector was there. */
 static void effect_car_stripped_3(f32 *f) {
@@ -3502,7 +3502,7 @@ setup:
 }
 #undef FN6FFA0_RAND
 /* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.
- * WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x30CC..0x30D8 in retail order (strip_allow.txt).
+ * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x30CC..0x30D8 in retail order (strip_allow.txt).
  * Measured: an unused initialised vector in fn_1_702A0 leaves the same image; see effect_car_stripped_3. */
 static void effect_car_stripped_5(f32 *f) {
     f32 v[3] = {0.0f, 0.0f, 0.0f};
@@ -3620,7 +3620,7 @@ void fn_1_702A0(void *arg0, void *arg1, u8 count_arg, u8 arg3) {
 #undef u702
 #undef s702
 /* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.
- * WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x30EC..0x30FC in retail order (strip_allow.txt). */
+ * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x30EC..0x30FC in retail order (strip_allow.txt). */
 static void effect_car_stripped_6(f32 *f) {
     f32 v[4] = {0.0f, 0.1f, 0.0f, 9.0f};
 
@@ -3987,7 +3987,7 @@ void fn_1_71CA0(void *arg0, void *arg1, u16 arg2) {
     }
 }
 /* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.
- * WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x310C..0x311C in retail order (strip_allow.txt). */
+ * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x310C..0x311C in retail order (strip_allow.txt). */
 static void effect_car_stripped_7(f32 *f) {
     f32 v[4] = {200.0f, 220.0f, 215.0f, 240.0f};
 

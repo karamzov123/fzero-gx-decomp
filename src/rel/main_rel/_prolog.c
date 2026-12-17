@@ -310,7 +310,7 @@ const char *lbl_1_data_370[41] = {
 u16 lbl_1_data_414 = 0xFFFFU;
 /* LOST CODE (docs/LOST_CODE.md): the code that used the string "main.c" is gone, perhaps a debug print. Retail keeps
  * only the string.
- * WARNING: compiler-diff device, not original code */
+ * STRIPPED-FUNCTION STAND-IN, not original code */
 static void prolog_stripped_file_name(void) {
     OSReport("main.c");
 }

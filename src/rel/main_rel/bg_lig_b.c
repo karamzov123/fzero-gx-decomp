@@ -107,7 +107,7 @@ void fn_1_D6748(Vec3 *a, Vec3 *b, s16 kind) {
 
 /* LOST CODE (docs/LOST_CODE.md): a function that seems to spawn particles is gone. Only its vectors and numbers are
  * left.
- * WARNING: compiler-diff device, not original code.
+ * STRIPPED-FUNCTION STAND-IN, not original code.
  * Retail .rodata 0x63C8..0x643B holds pooled aggregates and literals from dead-stripped
  * particle spawner(s) between fn_1_D6748 and fn_1_D6C10 (800.0f, 60.0f and 182.04444885253906
  * are reused by fn_1_D6C10). The linker strips these functions (strip_allow.txt). */
@@ -132,7 +132,7 @@ void bg_lig_b_stripped_spawner_a(Vec3 *out_up, Vec3 *out_zero, f64 *out_d, f32 *
 }
 
 /* LOST CODE (docs/LOST_CODE.md): a second function of the same kind is gone. Only one vector is left.
- * WARNING: compiler-diff device, not original code (see bg_lig_b_stripped_spawner_a).
+ * STRIPPED-FUNCTION STAND-IN, not original code (see bg_lig_b_stripped_spawner_a).
  * Measured: an unused initialised vector in fn_1_D6C10 leaves the same image. With fn_1_D6C10's zero vector it would
  * repeat the up and zero pair of bg_lig_b_stripped_spawner_a, but no function in retail shows such an unused vector. */
 void bg_lig_b_stripped_spawner_b(Vec3 *out_up) {

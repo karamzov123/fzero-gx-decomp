@@ -2959,7 +2959,7 @@ u8 lbl_1_bss_38218[0x238];
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 /* LOST CODE (docs/LOST_CODE.md): a debug print function is gone. Only its four strings and its place at the top of
  * the file are left.
- * WARNING: compiler-diff device, not original code (NEW, not on main, owner accepted 2026-11-23).
+ * STRIPPED-FUNCTION STAND-IN, not original code (NEW, not on main, owner accepted 2026-11-23).
  * A function that no retail code calls. It holds four debug strings and it must be the first function of the file.
  * Retail evidence: (1) .data 0x5F0C..0x5F5B holds these four strings before the first string of fn_1_2C97C, and no
  * retail code reads them. (2) MWCC numbers the pool base registers of a function by the order in which the file first
