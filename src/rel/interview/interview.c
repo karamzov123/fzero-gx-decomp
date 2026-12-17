@@ -164,7 +164,7 @@ extern InterviewTimer lbl_1_bss_5138;
 static inline s32 interview_ticket_shown(void) {
     return lbl_1_bss_5138.unk_E2;
 }
-extern u32 lbl_1_bss_6D82C;
+#include "game/scene_models.h"
 extern s16 lbl_1_bss_968;
 extern s16 lbl_1_bss_96A;
 #include "game/pad_state.h"
@@ -209,7 +209,7 @@ extern void fn_80006E10(const char *);
 extern void fn_1_7F518(s16, char *, s32);
 extern s32 fn_1_12A350(char *, s32);
 extern void fn_1_12AB38(const char *);
-extern u32 fn_1_12AC00(const char *);
+extern void *fn_1_12AC00(const char *);
 extern void fn_1_12A2D0(s32);
 extern u32 fn_1_12A734(u32);
 extern void fn_1_FE004(void);
@@ -94961,7 +94961,7 @@ void fn_17_4FE0(void) {
         lbl_17_bss_30C = NULL;
     }
     if (lbl_1_bss_6D82C != 0) {
-        fn_80071718((void *)lbl_1_bss_6D82C);
+        fn_80071718(lbl_1_bss_6D82C);
         lbl_1_bss_6D82C = 0;
     }
     if (lbl_17_bss_8 != NULL) {

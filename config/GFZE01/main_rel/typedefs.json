@@ -311,5 +311,8 @@
  },
  "lbl_1_bss_84420": {
   "type": "ProgressExtra *"
+ },
+ "lbl_1_bss_6D82C": {
+  "type": "void *"
  }
 }
