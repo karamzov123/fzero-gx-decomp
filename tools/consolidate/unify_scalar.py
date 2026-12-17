@@ -1,13 +1,13 @@
 """Give scalar globals one declaration in a header and drop every file's private extern (R5).
 
-  unify_scalar.py HEADER OUTDIR SYMBOL:TYPE [SYMBOL:TYPE ...] [--cast FILE ...] [--files FILE ...]
+  unify_scalar.py HEADER [--apply | OUTDIR] SYMBOL:TYPE [SYMBOL:TYPE ...] [--cast FILE ...] [--files FILE ...]
 
 Every file under src/ that declares SYMBOL with `extern` (or --files) gets `#include "HEADER"` in place of its
 first private extern line (others blanked; line numbers do not move). Files whose old type differs from TYPE keep
 their old reading: with --cast FILE, every rvalue use of SYMBOL in FILE becomes `(OLDTYPE)SYMBOL` (stores,
 increments and address-of stay bare). Without --cast the use is left as it is; check with tryfile.py and pass
 --cast for the files whose code changed. Array spellings (`T X[]`) and pointer types are reported and skipped.
-Candidates go to OUTDIR/<path with / as _>.
+With --apply, writes modified files in place; otherwise candidates go to OUTDIR/<path with / as _>.
 """
 import re, sys, pathlib
 
@@ -16,9 +16,18 @@ ADDR = re.compile(r'(?:^|[(,=!?:;{}\[]|\*\s*\)|\breturn)\s*&\s*$')
 
 
 def main(argv):
-    hdr, outdir = argv[0], argv[1]
+    hdr = argv[0]
+    apply_in_place = False
+    if argv[1] == '--apply':
+        apply_in_place = True
+        outdir = None
+        rest = argv[2:]
+    else:
+        outdir = argv[1]
+        rest = argv[2:]
     syms, cast, files, mode = {}, set(), [], None
-    for a in argv[2:]:
+    for a in rest:
+        if a == '--apply': apply_in_place = True; continue
         if a in ('--cast', '--files'): mode = a; continue
         if mode == '--cast': cast.add(a)
         elif mode == '--files': files.append(a)
@@ -89,8 +98,11 @@ def main(argv):
         t = t.replace(inc + '\0', inc)
         if t == t0: continue
         assert t.count('\n') == t0.count('\n'), path
-        out = pathlib.Path(outdir) / path.replace('/', '_')
-        out.write_text(t)
+        if apply_in_place:
+            pathlib.Path(path).write_text(t)
+        else:
+            out = pathlib.Path(outdir) / path.replace('/', '_')
+            out.write_text(t)
         print(path + ('  ' + '; '.join(report) if report else ''))
 
 
