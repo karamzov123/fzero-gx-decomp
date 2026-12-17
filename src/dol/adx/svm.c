@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 
 typedef struct MkVaListState {
     signed char gpr;
@@ -54,13 +55,6 @@ static const char lbl_80092384[] = "2103102:SVM:svm_unlock:lock type miss match.
 static const char lbl_800923CC[] = "1071301:SVM_ExecSvrFuncId:illegal id";
 static const char lbl_800923F4[] = "1071302:SVM_ExecSvrFuncId:illegal svtype";
 extern void SVM_CallErr(const char *message, ...);
-extern void *memset(void *destination, int value, unsigned long size);
-extern char *strncpy(char *destination, const char *source, unsigned long size);
-extern unsigned long strlen(const char *string);
-
-
-
-
 /* svm_itoa, SVM_SetCbWaitVsync and SVM_SetCbTestAndSet as in CRI's svm.c (MK Deception decomp, CC0). Nothing in
  * this build calls them, so the link strips them; with the plain static helpers below (inlined at their callers, their
  * out-of-line copies stripped too) they are the first references that give .bss its retail order. */

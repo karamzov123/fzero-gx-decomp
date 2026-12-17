@@ -13,18 +13,6 @@
 
 typedef unsigned int uint;
 
-typedef struct PADClampRegion {
-    u8 minTrigger;
-    u8 maxTrigger;
-    s8 minStick;
-    s8 maxStick;
-    s8 xyStick;
-    s8 minSubstick;
-    s8 maxSubstick;
-    s8 xySubstick;
-    s8 radStick;
-    s8 radSubstick;
-} PADClampRegion;
 
 typedef void (*SPECCallback)(s32, PADStatus *, u32 *);
 typedef void (*PADSamplingCallback)(void);

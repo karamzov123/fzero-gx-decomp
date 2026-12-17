@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 
 typedef struct SJCK {
     unsigned char *data;
@@ -123,7 +124,6 @@ extern void SJRBF_Init(void);
 extern void SVM_Init(void);
 extern int SVM_SetCbSvr(int server_type, SVMServerFunction function, void *object);
 extern void SVM_SetCbSvrId(int server_type, int id, SVMServerFunction function, void *object);
-extern void *memset(void *destination, int value, unsigned long size);
 extern void ADXCRS_Init(void);
 extern void SJUNI_Init(void);
 extern void SJMEM_Init(void);

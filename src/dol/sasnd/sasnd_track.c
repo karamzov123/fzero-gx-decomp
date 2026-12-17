@@ -77,38 +77,63 @@ extern void MIXSetAuxA(void *, s32);
 extern void MIXSetAuxB(void *, s32);
 
 
-void fn_8006060C(u32 arg0) {
-    SndTrack *entries = lbl_80192D68;
-    u32 i;
-    u32 key;
-    struct { volatile u8 *value; } cursor; /* Preserve observable record reads. */
-    struct { u32 value; } counter;
-    key = arg0;
-    for (i = 0; i < 16; i++) {
-        if (key == entries[i].bank) {
-            if (entries[i].active) {
-                cursor.value = (u8 *)entries[i].regions;
-                for (counter.value = 0; (u8)counter.value <= entries[i].count; counter.value++) {
-                    if (lbl_80192D68[(u8)i].voices[(u8)counter.value][SND_STEP_STATE] == 1) {
-                        if (lbl_80192D68[(u8)i].voices[(u8)counter.value][SND_STEP_VOICE] != 0xff) {
-                            fn_8005FBDC(lbl_80192D68[(u8)i].voices[(u8)counter.value][SND_STEP_VOICE]);
-                        }
-                        if (lbl_80192D68[(u8)i].voices[(u8)counter.value][SND_STEP_VOICE2] != 0xff) {
-                            fn_8005FBDC(lbl_80192D68[(u8)i].voices[(u8)counter.value][SND_STEP_VOICE2]);
-                        }
-                        lbl_80192D68[(u8)i].voices[(u8)counter.value][SND_STEP_STATE] = 0;
-                    }
-                    cursor.value += *cursor.value;
-                }
-                entries[i].program = 0;
+/* The library reports a request it cannot serve to the game; 1.30 dropped the reports. */
+static inline void ReportError(s32 error) {
+#if VERSION != VERSION_PAL
+    void (*callback)(s32, u32) = lbl_801A6C80->callback;
+
+    if (callback) {
+        callback(error, lbl_801A6C80->command);
+    }
+#endif
+}
+
+/* Releases the voices held by one step of a track. */
+static inline void StopStep(u8 track, u8 step) {
+    if (lbl_80192D68[track].voices[step][SND_STEP_STATE] == 1) {
+        if (lbl_80192D68[track].voices[step][SND_STEP_VOICE] != 0xff) {
+            fn_8005FBDC(lbl_80192D68[track].voices[step][SND_STEP_VOICE]);
+        }
+        if (lbl_80192D68[track].voices[step][SND_STEP_VOICE2] != 0xff) {
+            fn_8005FBDC(lbl_80192D68[track].voices[step][SND_STEP_VOICE2]);
+        }
+        lbl_80192D68[track].voices[step][SND_STEP_STATE] = 0;
+    }
+}
+
+/* Plays a key on every step of a track whose key range holds it and stops the others; key 0
+ * stops the track. */
+static inline void PlayTrack(u32 track, u32 key) {
+    u8 step;
+    u8 *data;
+    SndRegion *region;
+
+    if (lbl_80192D68[track].active) {
+        data = (u8 *)lbl_80192D68[track].regions;
+        for (step = 0; step <= lbl_80192D68[track].count; step++) {
+            region = (SndRegion *)data;
+            if (region->lo <= key && region->hi >= key && key != 0) {
+                fn_80060C54(key, region, track, step);
             } else {
-                void (*callback)(s32, u32) = lbl_801A6C80->callback;
-                if (callback) {
-                    callback(-5, lbl_801A6C80->command);
-                }
+                StopStep(track, step);
             }
-            entries[i].bank = 0xff;
-            entries[i].active = 0;
+            data += region->size;
+        }
+        lbl_80192D68[track].program = key;
+    } else {
+        ReportError(-5);
+    }
+}
+
+/* Stops the tracks that play a bank. */
+void fn_8006060C(u32 bank) {
+    u32 i;
+
+    for (i = 0; i < 16; i++) {
+        if (bank == lbl_80192D68[i].bank) {
+            PlayTrack(i, 0);
+            lbl_80192D68[i].bank = 0xff;
+            lbl_80192D68[i].active = 0;
         }
     }
 }
@@ -120,12 +145,21 @@ void fn_8006060C(u32 arg0) {
         dst = -904;                                                      \
     }
 
+/* 1.30 works out zone values in single precision. */
+#if VERSION == VERSION_PAL
+typedef f32 ZoneFloat;
+#define ZONE_FLOAT(x) x##f
+#else
+typedef f64 ZoneFloat;
+#define ZONE_FLOAT(x) x
+#endif
+
 static s16 GetZoneLevel(SndRegion *region, s32 k, u8 key) {
     SndZoneList *list = region->zone;
     SndZone *z = (SndZone *)((u8 *)list + list[k].offset);
     u8 i;
     u8 low = region->lo;
-    f64 t;
+    ZoneFloat t;
 
     for (i = 0; i < list[k].count; z++, i++) {
         if (key <= z->key) {
@@ -133,7 +167,7 @@ static s16 GetZoneLevel(SndRegion *region, s32 k, u8 key) {
         }
         low = z->key + 1;
     }
-    t = z->slope * (key - low) / 256.0;
+    t = z->slope * (key - low) / ZONE_FLOAT(256.0);
     return z->val + t;
 }
 
@@ -257,6 +291,13 @@ void fn_80060BDC(u32 arg0) {
     }
 }
 
+/* 1.30 lets a region choose its voice's resampling filter. */
+#if VERSION == VERSION_PAL
+#define SRC_TYPE(region) ((region)->srcType)
+#else
+#define SRC_TYPE(region) 1
+#endif
+
 static inline SndWave *GetBankWave(u8 track, u16 sample) {
     SndBank *bank = lbl_801A6C80->chan[lbl_80192D68[track].bank].bank;
     SndWave *w = (SndWave *)(bank->waveOffset + (u32)bank + 4);
@@ -268,8 +309,12 @@ static inline SndWave *GetBankWave(u8 track, u16 sample) {
     return w;
 }
 
-static inline s16 GetPan(s16 v, u8 offset) {
+static inline s16 GetPan(s16 v, s16 offset) {
+#if VERSION == VERSION_PAL
+    v += (offset - 64) << 1;
+#else
     v += offset - 64;
+#endif
 
     if (v < 0) {
         v = 0;
@@ -280,12 +325,12 @@ static inline s16 GetPan(s16 v, u8 offset) {
     return v;
 }
 
-static f64 GetZonePitch(SndRegion *region, u8 key) {
+static ZoneFloat GetZonePitch(SndRegion *region, u8 key) {
     SndZoneList *list = region->zone;
     SndPitchZone *z = (SndPitchZone *)((u8 *)list + list[3].offset);
     u8 i;
     u8 low = region->lo;
-    f64 t;
+    ZoneFloat t;
 
     for (i = 0; i < list[3].count; z++, i++) {
         if (key <= z->key) {
@@ -293,21 +338,21 @@ static f64 GetZonePitch(SndRegion *region, u8 key) {
         }
         low = z->key + 1;
     }
-    t = z->slope * (key - low) / 256.0;
-    return 3.125 * ((z->val - 0xC00) + t);
+    t = z->slope * (key - low) / ZONE_FLOAT(256.0);
+    return ZONE_FLOAT(3.125) * ((z->val - 0xC00) + t);
 }
 
-static f64 GetPitchRatio(SndRegion *region, u8 key, u8 track) {
-    f64 cents = GetZonePitch(region, key);
+static ZoneFloat GetPitchRatio(SndRegion *region, u8 key, u8 track) {
+    ZoneFloat cents = GetZonePitch(region, key);
 
-    cents += 100.0 * (lbl_80192D68[track].coarse - 64) + 1.5625 * (lbl_80192D68[track].fine - 64);
+    cents += ZONE_FLOAT(100.0) * (lbl_80192D68[track].coarse - 64) + ZONE_FLOAT(1.5625) * (lbl_80192D68[track].fine - 64);
     if (cents) {
-        cents /= 1200.0;
+        cents /= ZONE_FLOAT(1200.0);
     }
     return pow(2.0, cents);
 }
 
-static f64 GetRatioFrac(f64 ratio, u16 whole) {
+static f64 GetRatioFrac(ZoneFloat ratio, u16 whole) {
     return (ratio - whole) * pow(2.0, 16.0);
 }
 
@@ -342,7 +387,8 @@ void fn_80060C54(u8 key, SndRegion *region, u8 track, u8 index) {
     u32 base;
     u32 start;
     s16 fader;
-    f64 ratio;
+    s16 center;
+    ZoneFloat ratio;
     u16 hi;
     u16 lo;
     s32 voice2;
@@ -362,15 +408,15 @@ void fn_80060C54(u8 key, SndRegion *region, u8 track, u8 index) {
         local_wave.loop_start = 0;
         if (n <= 42) {
             local_wave.offset2 = 200;
-            local_wave.loop_end = 99;
+            local_wave.loop_end = VERSION_SELECT(99, 100, 99);
             local_wave.offset = (n - 1) * 200;
         } else if (n <= 84) {
             local_wave.offset2 = 400;
-            local_wave.loop_end = 199;
+            local_wave.loop_end = VERSION_SELECT(199, 200, 199);
             local_wave.offset = (n - 43) * 200;
         } else {
             local_wave.offset2 = 100;
-            local_wave.loop_end = 49;
+            local_wave.loop_end = VERSION_SELECT(49, 50, 49);
             local_wave.offset = (n - 85) * 100;
         }
         wave = &local_wave;
@@ -417,7 +463,15 @@ void fn_80060C54(u8 key, SndRegion *region, u8 track, u8 index) {
         lbl_801A6C80->voice[voice].unk_4 = 0;
         lbl_801A6C80->voice[voice].prio = 30;
         lbl_801A6C80->voice[voice].unk_5 = 0;
-        lbl_801A6C80->voice[voice].unk_E = region->unk_7;
+#if VERSION == VERSION_PAL
+        if (region->release != 0) {
+            lbl_801A6C80->voice[voice].unk_E = region->release;
+        } else {
+            lbl_801A6C80->voice[voice].unk_E = 1;
+        }
+#else
+        lbl_801A6C80->voice[voice].unk_E = region->release;
+#endif
         lbl_801A6C80->voice[voice].step = 0;
         lbl_801A6C80->voice[voice].track = track;
         lbl_801A6C80->voice[voice].index = index;
@@ -474,7 +528,7 @@ void fn_80060C54(u8 key, SndRegion *region, u8 track, u8 index) {
             params.loop = 1;
             if (bps != 4) {
                 loop_start = start + wave->loop_start;
-                loop_end = start + wave->loop_end;
+                loop_end = LOOP_END(start, wave);
                 loop_ps[0] = 0;
                 loop_ps[1] = 0;
                 loop_ps[2] = 0;
@@ -490,7 +544,7 @@ void fn_80060C54(u8 key, SndRegion *region, u8 track, u8 index) {
             params.loop = 0;
             if (bps != 4) {
                 loop_start = lbl_801A6C80->unk_1A4 / bps;
-                loop_end = start + wave->loop_end;
+                loop_end = LOOP_END(start, wave);
             } else {
                 loop_start = lbl_801A6C80->unk_1A4 * 2 + 2;
                 loop_end = start + wave->loop_end;
@@ -520,7 +574,7 @@ void fn_80060C54(u8 key, SndRegion *region, u8 track, u8 index) {
         AXSetVoiceSrc(lbl_801A6C80->voice[voice].obj, &src);
         AXSetVoiceAddr(lbl_801A6C80->voice[voice].obj, &params);
         AXSetVoiceAdpcm(lbl_801A6C80->voice[voice].obj, &adpcm);
-        AXSetVoiceSrcType(lbl_801A6C80->voice[voice].obj, 1);
+        AXSetVoiceSrcType(lbl_801A6C80->voice[voice].obj, SRC_TYPE(region));
 
         if (wave->stereo == 1) {
             voice2 = fn_8006496C(lbl_80192D68[track].prio);
@@ -533,7 +587,11 @@ void fn_80060C54(u8 key, SndRegion *region, u8 track, u8 index) {
                 lbl_801A6C80->voice[voice2].unk_4 = 0;
                 lbl_801A6C80->voice[voice2].prio = 30;
                 lbl_801A6C80->voice[voice2].unk_5 = 0;
-                lbl_801A6C80->voice[voice2].unk_E = region->unk_7;
+#if VERSION == VERSION_PAL
+                lbl_801A6C80->voice[voice2].unk_E = lbl_801A6C80->voice[voice].unk_E;
+#else
+                lbl_801A6C80->voice[voice2].unk_E = region->release;
+#endif
                 lbl_801A6C80->voice[voice2].step = 0;
                 lbl_801A6C80->voice[voice2].track = track;
                 lbl_801A6C80->voice[voice2].index = index;
@@ -559,20 +617,20 @@ void fn_80060C54(u8 key, SndRegion *region, u8 track, u8 index) {
                     params2.loop = 1;
                     if (bps != 4) {
                         loop_start = start + wave->loop_start;
-                        loop_end = start + wave->loop_end;
+                        loop_end = LOOP_END(start, wave);
                     } else {
                         loop_start = start + wave->loop_start;
-                        loop_end = start + wave->loop_end;
+                        loop_end = LOOP_END(start, wave);
                     }
                     AXSetVoiceAdpcmLoop(lbl_801A6C80->voice[voice2].obj, loop_ps);
                 } else {
                     params2.loop = 0;
                     if (bps != 4) {
                         loop_start = lbl_801A6C80->unk_1A4 / bps;
-                        loop_end = start + wave->loop_end;
+                        loop_end = LOOP_END(start, wave);
                     } else {
                         loop_start = lbl_801A6C80->unk_1A4 * 2;
-                        loop_end = start + wave->loop_end;
+                        loop_end = LOOP_END(start, wave);
                     }
                 }
                 params2.loop_hi = loop_start >> 16;
@@ -590,7 +648,7 @@ void fn_80060C54(u8 key, SndRegion *region, u8 track, u8 index) {
                 src2.last[3] = 0;
                 AXSetVoiceAddr(lbl_801A6C80->voice[voice2].obj, &params2);
                 AXSetVoiceAdpcm(lbl_801A6C80->voice[voice2].obj, &adpcm);
-                AXSetVoiceSrcType(lbl_801A6C80->voice[voice2].obj, 1);
+                AXSetVoiceSrcType(lbl_801A6C80->voice[voice2].obj, SRC_TYPE(region));
                 AXSetVoiceSrc(lbl_801A6C80->voice[voice2].obj, &src2);
                 AXSetVoiceState(lbl_801A6C80->voice[voice2].obj, 1);
                 lbl_801A6C80->voice[voice2].active = 1;
@@ -627,7 +685,18 @@ void fn_80060C54(u8 key, SndRegion *region, u8 track, u8 index) {
             MIXSetPan(lbl_801A6C80->voice[voice].obj, pan);
             MIXSetSPan(lbl_801A6C80->voice[voice].obj, span);
         } else {
-            fn_8005DB68(GetPan(GetZoneLevel(region, 1, key), lbl_80192D68[track].pan), db, level, &left, &right);
+            center = GetPan(GetZoneLevel(region, 1, key), lbl_80192D68[track].pan);
+            fn_8005DB68(center, db, level, &left, &right);
+#if VERSION == VERSION_PAL
+            if (lbl_801A6C80->unk_462 == 0) {
+                if (wave->stereo != 1) {
+                    x = (127 - center) / 127;
+                    left = -20.0 * log10(sqrt(x));
+                    x = center / 127;
+                    right = 20.0 * log10(sqrt(x));
+                }
+            }
+#endif
             MIXSetInput(lbl_801A6C80->voice[voice].obj, left);
             MIXSetSPan(lbl_801A6C80->voice[voice].obj, span);
             voice2 = lbl_80192D68[track].voices[index][SND_STEP_VOICE2];
@@ -661,167 +730,61 @@ void fn_800622B0(void) {
     }
 }
 
-/* Release the voices held by every step of the slot's current record. */
-static inline void fn_80062360_release(u32 slot) {
-    u8 j;
-    volatile u8 *script = (u8 *)lbl_80192D68[slot].regions; /* retail keeps the record walk (lbz/add) although nothing reads it */
-
-    for (j = 0; j <= lbl_80192D68[slot].count; j++) {
-        if (lbl_80192D68[(u8)slot].voices[j][SND_STEP_STATE] == 1) {
-            if (lbl_80192D68[(u8)slot].voices[j][SND_STEP_VOICE] != 0xff) {
-                fn_8005FBDC(lbl_80192D68[(u8)slot].voices[j][SND_STEP_VOICE]);
-            }
-            if (lbl_80192D68[(u8)slot].voices[j][SND_STEP_VOICE2] != 0xff) {
-                fn_8005FBDC(lbl_80192D68[(u8)slot].voices[j][SND_STEP_VOICE2]);
-            }
-            lbl_80192D68[(u8)slot].voices[j][SND_STEP_STATE] = 0;
-        }
-        script += *script;
-    }
-}
-
-#pragma opt_propagation off
-static inline u8 *fn_80062360_table(SndState *obj, s32 found) {
-    SndChan *row = &obj->chan[found];
-    return (u8 *)row->bank;
-}
-
-/* Step past the first sel+1 record offsets of the table. */
-static inline u32 *fn_80062360_skip(u32 *p, u32 sel) {
-    s8 k;
-    for (k = 0; k <= sel; k++) {
-        p++;
-    }
-    return p;
-}
-
-static inline void fn_80062360_apply(u32 slot, u32 level) {
-    u8 j;
-    u8 *script;
-                script = (u8 *)lbl_80192D68[slot].regions;
-                for (j = 0; j <= lbl_80192D68[slot].count; j++) {
-                    if (script[4] <= level && script[5] >= level && level != 0) {
-                        fn_80060C54(level, (SndRegion *)script, slot, j);
-                    } else if (lbl_80192D68[(u8)slot].voices[j][SND_STEP_STATE] == 1) {
-                        if (lbl_80192D68[(u8)slot].voices[j][SND_STEP_VOICE] != 0xff) {
-                            fn_8005FBDC(lbl_80192D68[(u8)slot].voices[j][SND_STEP_VOICE]);
-                        }
-                        if (lbl_80192D68[(u8)slot].voices[j][SND_STEP_VOICE2] != 0xff) {
-                            fn_8005FBDC(lbl_80192D68[(u8)slot].voices[j][SND_STEP_VOICE2]);
-                        }
-                        lbl_80192D68[(u8)slot].voices[j][SND_STEP_STATE] = 0;
-                    }
-                    script += *script;
-                }
-}
-
-void fn_80062360(u32 slot, u32 sel) {
-    u8 *script;
-    u32 j;
+/* Gives a track program `sel` of its bank. */
+void fn_80062360(u32 track, u32 sel) {
     s8 found = -1;
-    u8 level;
-    struct { u8 key; SndChan *value; } row_cursor;
     s8 i;
-    u32 *pointer;
-    s8 counter;
-    u8 *base;
-    u8 *table;
+    s8 k;
+    u8 key;
+    SndBank *bank;
+    u32 *cursor;
+    u32 *table;
     u8 *rec;
-    SndState *obj;
 
-    row_cursor.key = 0;
-    row_cursor.value = lbl_801A6C80->chan;
-    for (i = 0; i < 16; row_cursor.value++, i++) {
-        row_cursor.key = lbl_80192D68[slot].id;
-        if (row_cursor.key == row_cursor.value->id) {
+    for (i = 0; i < 16; i++) {
+        if (lbl_80192D68[track].id == lbl_801A6C80->chan[i].id) {
             found = i;
             break;
         }
     }
     if (found != -1) {
-        level = lbl_80192D68[slot].program;
-        if (level != 0) {
-            if (lbl_80192D68[slot].active) {
-                fn_80062360_release(slot);
-                lbl_80192D68[slot].program = 0;
-            } else {
-                void (*callback)(s32, u32) = lbl_801A6C80->callback;
-                if (callback) {
-                    callback(-5, lbl_801A6C80->command);
-                }
-            }
+        key = lbl_80192D68[track].program;
+        if (key != 0) {
+            PlayTrack(track, 0);
         }
-
-        obj = lbl_801A6C80;
-        lbl_80192D68[slot].active = 1;
-        base = fn_80062360_table(obj, found);
-        table = base + *(s32 *)(base + 0x2c);
-        rec = table + *fn_80062360_skip((u32 *)table, sel);
-        lbl_80192D68[slot].count = rec[0];
-        lbl_80192D68[slot].unk_D = rec[1];
-        lbl_80192D68[slot].fader = rec[2];
-        lbl_80192D68[slot].prio = rec[3] + 0x15;
-        lbl_80192D68[slot].regions = (SndRegion *)(rec + 8);
-        lbl_80192D68[slot].bank = found;
-
-        if (level != 0) {
-            if (lbl_80192D68[slot].active) {
-                fn_80062360_apply(slot, level);
-                lbl_80192D68[slot].program = level;
-            } else {
-                void (*callback)(s32, u32) = obj->callback;
-                if (callback) {
-                    callback(-5, obj->command);
-                }
-            }
+        lbl_80192D68[track].active = 1;
+        bank = lbl_801A6C80->chan[found].bank;
+        table = (u32 *)((u8 *)bank + bank->trackOffset);
+        cursor = table;
+        for (k = 0; k <= sel; k++) {
+            cursor++;
+        }
+        rec = (u8 *)table + *cursor;
+        lbl_80192D68[track].count = rec[0];
+        lbl_80192D68[track].unk_D = rec[1];
+        lbl_80192D68[track].fader = rec[2];
+        lbl_80192D68[track].prio = rec[3] + 0x15;
+        lbl_80192D68[track].regions = (SndRegion *)(rec + 8);
+        lbl_80192D68[track].bank = found;
+        if (key != 0) {
+            PlayTrack(track, key);
         }
     } else {
-        void (*callback)(s32, u32) = lbl_801A6C80->callback;
-        if (callback) {
-            callback(-4, lbl_801A6C80->command);
-        }
-    }
-}
-#pragma opt_propagation reset
-
-static inline void set_program(u32 track, u32 program) {
-    u8 i;
-    SndRegion *r;
-
-    if (lbl_80192D68[track].active != 0) {
-        r = lbl_80192D68[track].regions;
-        for (i = 0; i <= lbl_80192D68[track].count; i++) {
-            if (r->lo <= program && r->hi >= program && program != 0) {
-                fn_80060C54(program, r, track, i);
-            } else if (lbl_80192D68[track].voices[i][SND_STEP_STATE] == 1) {
-                if (lbl_80192D68[track].voices[i][SND_STEP_VOICE] != 0xFF) {
-                    fn_8005FBDC(lbl_80192D68[track].voices[i][SND_STEP_VOICE]);
-                }
-                if (lbl_80192D68[track].voices[i][SND_STEP_VOICE2] != 0xFF) {
-                    fn_8005FBDC(lbl_80192D68[track].voices[i][SND_STEP_VOICE2]);
-                }
-                lbl_80192D68[track].voices[i][SND_STEP_STATE] = 0;
-            }
-            r = (SndRegion *)((u8 *)r + r->size);
-        }
-        lbl_80192D68[track].program = program;
-    } else if (lbl_801A6C80->callback != NULL) {
-        lbl_801A6C80->callback(-5, lbl_801A6C80->command);
+        ReportError(-4);
     }
 }
 
 static inline void refresh(u32 track) {
     if (lbl_80192D68[track].active != 0 && lbl_80192D68[track].program != 0) {
-        set_program(track, lbl_80192D68[track].program);
+        PlayTrack(track, lbl_80192D68[track].program);
     }
 }
 
 void fn_80062654(void) {
-    u32 command = lbl_801A6C80->command;
-    u32 track = (command >> 16) & 0xF;
-    u32 value = (command >> 8) & 0x7F;
+    u32 track = (lbl_801A6C80->command >> 16) & 0xF;
+    u32 value = (lbl_801A6C80->command >> 8) & 0x7F;
 
-    switch (command & 0xFF700000) {
+    switch (lbl_801A6C80->command & 0xFF700000) {
     case 0xA5000000:
         fn_80062360(track, value);
         break;
@@ -859,7 +822,7 @@ void fn_80062654(void) {
     case 0xA6100000:
         value += 0x80;
     case 0xA6000000:
-        set_program(track, value);
+        PlayTrack(track, value);
         break;
     case 0xA7200000:
         lbl_801A6C80->trackLevel[track] = lbl_801A6C80->trackLevelInit[track];

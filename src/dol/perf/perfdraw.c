@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
 #include "sdk_addresses.h"
 
 typedef struct PerfColor {
@@ -138,7 +139,6 @@ u32 lbl_801A6C60;
 extern void PSMTXIdentity(void *);
 extern u32 GXSetProjection(void *, u32);
 extern void GXClearVtxDesc(void);
-extern void GXInvalidateVtxCache(void);
 extern void GXSetTevOrder(u32, u32, u32, u32);
 extern void GXSetTevOp(u32, u32);
 extern void GXSetVtxDesc(u32, u32);
@@ -150,10 +150,7 @@ extern void GXSetNumTevStages(u32);
 extern void GXSetBlendMode(s32, s32, s32, s32);
 extern void GXSetZMode(u8, s32, u8);
 extern void GXSetZCompLoc(u32);
-extern void GXGetProjectionv(f32 *);
-extern void GXLoadPosMtxImm(void *, u32);
 extern void GXSetChanMatColor();
-extern void GXBegin(u32, u32, u32);
 extern void GXSetLineWidth(u8, u32);
 
 /* fzgx-allow: A1 SDK absolute-addressed OS clock globals */

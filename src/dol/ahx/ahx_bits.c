@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "sofdec/sj.h"
 
 /* A bit reader over an SJ stream. The buffer holds up to 32 bits and refills from the current chunk. */
@@ -21,7 +22,6 @@ AhxBits lbl_80186FAC[8];
 extern u32 lbl_8012D9B8[];
 extern u8 lbl_8012D9BC[];
 
-extern void *memset(void *, int, u32);
 extern void SJ_SplitChunk(SJCK *, s32, SJCK *, SJCK *);
 
 void fn_800502A0(AhxBits *bits);

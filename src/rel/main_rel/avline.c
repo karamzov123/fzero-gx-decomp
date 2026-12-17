@@ -1,4 +1,9 @@
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dol/gxutil.h"
+#include "dol/mathutil.h"
+#include "dol/mem_util.h"
+#include "rel/main_rel/heap.h"
 #include "dolphin/gx.h"
 #include "dolphin/GXVert.h"
 
@@ -52,29 +57,9 @@ typedef struct {
     AvVertex verts[16];
 } AvLine;
 
-extern void *lbl_801A6410;
-extern f32 (*lbl_801A6D00)[4];
+#include "mathutil_data.h"
 
-extern void fn_80008BA8(void *dst, const void *src, u32 size);
-extern void GXBegin(u32 prim, u32 fmt, u16 count);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DCA4(void);
-extern void fn_800720B0(u32);
-extern void fn_8007245C(u32);
-extern void fn_800728A8(u32, u32, u32, u32);
-extern void fn_80072EDC(u32, u32);
-extern void fn_800734A8(u32, u32, u32, u32);
-extern void fn_80073678(u32);
-extern void fn_80073898(u32);
-extern void fn_80073C6C(u32);
-extern void fn_80074660(u32);
 extern void fn_800746A8(u8, u32);
-extern void fn_80074788(u32);
-extern void fn_800747D0(u32, u32, u32, u32, u32, u32, u32);
-extern void fn_80074918(u8, s32, u8);
-extern void GXLoadPosMtxImm(void *, u32);
-extern void *fn_1_45D0(void *, u32, char *, u32);
-extern void fn_1_46B4(void *, void *, char *, u32);
 extern void *fn_1_5448C(void *);
 extern void fn_1_5489C(void *, void *);
 extern void *fn_1_548AC(u32 size);
@@ -103,7 +88,7 @@ void fn_1_5773C(AvVec *a, AvVec *b, AvColor *color) {
 
     fn_1_57DC0();
     c = *color;
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     GXBegin(0xA8, 0, 2);
     GXPosition3f32(a->x, a->y, a->z);
     GXColor4u8(c.r, c.g, c.b, c.a);
@@ -121,7 +106,7 @@ void fn_1_57810(u16 n, AvVec *verts, AvColor *color) {
     }
     fn_1_57DC0();
     c = *color;
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     GXBegin(0xB0, 0, n);
     p = verts;
     for (i = n; i > 0; i--) {
@@ -133,7 +118,7 @@ void fn_1_57810(u16 n, AvVec *verts, AvColor *color) {
 
 void fn_1_579A0(AvVertex *a, AvVertex *b) {
     fn_1_57DC0();
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     GXBegin(0xA8, 0, 2);
     GXPosition3f32(a->x, a->y, a->z);
     GXColor4u8(a->color.r, a->color.g, a->color.b, a->color.a);
@@ -149,7 +134,7 @@ void fn_1_57A70(u16 n, AvVertex *verts) {
         return;
     }
     fn_1_57DC0();
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     GXBegin(0xB0, 0, n);
     p = verts;
     for (i = n; i > 0; i--) {
@@ -252,12 +237,12 @@ void fn_1_57E84(AvLineDraw *draw) {
 }
 
 void fn_1_58114(void) {
-    lbl_1_bss_6C840 = fn_1_45D0(lbl_801A6410, 100 * sizeof(AvLine), "avline.c", 0x39F);
+    lbl_1_bss_6C840 = fn_1_45D0(__OSCurrHeap, 100 * sizeof(AvLine), "avline.c", 0x39F);
 }
 
 // fn_1_58158: loads global values and calls fn_1_46B4.
 void fn_1_58158(void) {
-    fn_1_46B4(lbl_801A6410, lbl_1_bss_6C840, "avline.c", 0x3A6);
+    fn_1_46B4(__OSCurrHeap, lbl_1_bss_6C840, "avline.c", 0x3A6);
 }
 
 void fn_1_5819C(void) {
@@ -299,7 +284,7 @@ void fn_1_58248(void) {
     lbl_8006DCA4();
     fn_80074918(1, 3, 1);
     fn_1_57DC0();
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     for (i = 0; i < lbl_1_bss_6C844; i++) {
         line = &lbl_1_bss_6C840[i];
         lbl_1_data_1C670.zMode = line->zMode;

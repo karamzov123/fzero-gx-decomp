@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/mathutil.h"
 
 /* The perspective of the 3D view. */
 typedef struct {
@@ -11,7 +12,6 @@ typedef struct {
 } Perspective;
 
 extern s8 fn_1_A5DC4(void);
-extern f32 lbl_8006D21C(s32 angle);
 extern void fn_800721FC(f32 fovy, f32 aspect, f32 near, f32 far);
 extern void fn_80072344(void);
 extern void fn_80072378(void);

@@ -1,4 +1,11 @@
 #include "types.h"
+#include "rel/main_rel/frustum.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dol/gxutil.h"
+#include "dol/mathutil.h"
+#include "msl/string.h"
+#include "rel/main_rel/heap.h"
+#include "game/flag_bit.h"
 #include "ppc_intrinsics.h"
 #include "psvec.h"
 #include "dolphin/hw_regs.h"
@@ -62,91 +69,45 @@ typedef struct ShadowQuad {
     u32 mode; /* 0x40 */
 } ShadowQuad;
 
-typedef struct {
-    u8 pad_0[0xD4];
-    ShadowVec pos;
-} ShadowCam;
+
+
+
+
 
 typedef f32 ShadowMtx[3][4];
 
-extern void *lbl_801A6410;
-extern ShadowCam *lbl_801A66CC;
-extern ShadowMtx *lbl_801A6D00;
+#include "game/scene_work.h"
+#include "mathutil_data.h"
 
 extern void *GXGetTexBufferSize(int, int, int, int, int);
 extern void GXInitTexObj(void *, void *, int, int, int, int, int, int);
 extern void GXInitTexObjLOD(void *, int, int, f32, f32, f32, int, int, int);
-extern void GXGetScissor(u32 *, u32 *, u32 *, u32 *);
-extern void GXGetProjectionv(void *);
-extern void GXInvalidateTexAll(void);
 extern void GXSetAlphaCompare(u32, u32, u32, u32, u32);
-extern void GXLoadPosMtxImm(void *, int);
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
 extern void fn_80007C2C(void);
-extern void GXBegin(u32 size, u32 heap, u32 alignment);
 extern void GXCopyTex(void *, s32);
 extern u32 GXSetTevColor(u32, void *);
-extern void GXSetViewport(f32, f32, f32, f32, f32, f32);
-extern void GXGetViewportv(void *);
-extern void lbl_8006D668(void *);
-extern void lbl_8006D758(void);
 extern void lbl_8006D848(f32);
 extern void lbl_8006D89C(f32, f32);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DBAC(void *);
-extern void lbl_8006DC6C(void *);
-extern void lbl_8006DCA4(void);
 extern void lbl_8006DF44(void);
-extern void lbl_8006DFC4(void *);
 extern void lbl_8006DFD8(void *);
 extern void lbl_8006E0D8(f32, f32, f32);
-extern void lbl_8006E15C(f32, f32, f32);
 extern void lbl_8006E1D8(void *, f32, f32, f32);
 extern void fn_8006F1F0(void *, void *, void *);
-extern void fn_800720B0(u32);
 extern void fn_80072270(void *);
-extern void fn_8007245C(u32);
-extern void fn_800724C8(void);
-extern void fn_80072558(void);
 extern void fn_800725DC(ShadowColor);
 extern void fn_80072614(ShadowColor);
-extern void fn_80072864(u32);
-extern void fn_800728A8(u32, u32, u32, u32);
-extern void fn_80072AB0(s32, s32, s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072CC4(s32, s32, s32, s32, s32);
-extern void fn_80072D64(s32, s32, s32, s32, u8, s32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_80072EDC(u32, u32);
-extern void fn_800734A8(u32, u32, u32, u32);
-extern void fn_80073678(u32);
-extern void fn_80073778(void *, u32);
 extern void fn_800737E4(void *, s32);
-extern void fn_80073898(u32);
-extern void fn_80073C6C(u32);
-extern void fn_80074188(u32, u32, u32, u32);
 extern void fn_80074300(u32, u32, u32, u32);
 extern void fn_80074438(u32, u32, u32, u32);
 extern void fn_800744F8(ShadowColor, u32);
-extern void fn_800745A4(u32, s32, s32, s32, s32, s32);
-extern void fn_80074660(u32);
-extern void fn_80074788(u32);
-extern void fn_800747D0(u32, u32, u32, u32, u32, u32, u32);
-extern void fn_80074918(u32, u32, u32);
 extern void fn_80077BAC(void *);
-extern void *fn_1_45D0(void *, int, char *, int);
-extern void fn_1_46B4(void *, void *, char *, int);
 extern void fn_1_5489C(void *, void *);
 extern void *fn_1_548AC(u32 size);
 extern void *fn_1_54384(f32);
-extern s32 fn_1_54E34(void *, f32);
 extern int fn_1_56724(void);
 extern s32 fn_1_66B8(s32, f32);
 extern void fn_1_870BC(void *, s32, void *, s32, s32, f32);
-extern void *memset(void *, int, u32);
-
 void fn_1_571E8(ShadowQuad *quad);
 
 static const ShadowColor lbl_1_rodata_28B0 = {0, 0, 0, 0};
@@ -163,8 +124,8 @@ void fn_1_5672C(ShadowMap *maps, int count) {
         map->flags = 0;
         map->state = 0;
         map->alpha = 0.0f;
-        map->texObj = fn_1_45D0(lbl_801A6410, 0x20, "shadowmap.c", 0x67);
-        map->texBuf = fn_1_45D0(lbl_801A6410, (int)size, "shadowmap.c", 0x68);
+        map->texObj = fn_1_45D0(__OSCurrHeap, 0x20, "shadowmap.c", 0x67);
+        map->texBuf = fn_1_45D0(__OSCurrHeap, (int)size, "shadowmap.c", 0x68);
         map->model = NULL;
         map->target = NULL;
         GXInitTexObj(map->texObj, map->texBuf, 0x40, 0x40, 0, 0, 0, 0);
@@ -180,8 +141,8 @@ void fn_1_56858(ShadowMap *maps, u32 count) {
     ShadowMap *map;
 
     for (i = 0, map = maps; i < count; i++, map++) {
-        fn_1_46B4(lbl_801A6410, map->texObj, "shadowmap.c", 0x87);
-        fn_1_46B4(lbl_801A6410, map->texBuf, "shadowmap.c", 0x88);
+        fn_1_46B4(__OSCurrHeap, map->texObj, "shadowmap.c", 0x87);
+        fn_1_46B4(__OSCurrHeap, map->texBuf, "shadowmap.c", 0x88);
         memset(map, 0, sizeof(ShadowMap));
     }
 }
@@ -389,7 +350,7 @@ void fn_1_56D4C(ShadowMap *entry) {
         lbl_8006D668(&f);
         {
             ShadowVec trans = {0.0f, 0.0f, 0.0f};
-            m = *lbl_801A6D00;
+            m = lbl_801A6D00->mtxA;
             m[0][0] = e.x;
             m[0][1] = f.x;
             m[0][2] = d.x;
@@ -405,10 +366,10 @@ void fn_1_56D4C(ShadowMap *entry) {
         }
         lbl_8006DAEC();
         lbl_8006DF44();
-        lbl_8006DB74(lbl_801A6D00[2]);
+        lbl_8006DB74(lbl_801A6D00->unk_60);
         lbl_8006DB30();
         lbl_8006E15C(1.0f, 1.0f, 0.0f);
-        lbl_8006DFC4(lbl_801A6D00[2]);
+        lbl_8006DFC4(lbl_801A6D00->unk_60);
         lbl_8006DFC4(target->mtx);
         mathutil_mtxA_set_translate(&target->pos);
         lbl_8006DB74(entry->mtx);
@@ -452,7 +413,7 @@ void fn_1_571E8(ShadowQuad *quad) {
     fn_800728A8(1, 7, 6, 0);
     fn_80074918(1, quad->mode, 0);
     lbl_8006D758();
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     GXBegin(0x80, 0, 4);
 
     GXPosition3f32(quad->p0.x, quad->p0.y, quad->p0.z);
@@ -468,8 +429,9 @@ void fn_1_571E8(ShadowQuad *quad) {
     GXSetAlphaCompare(7, 0, 0, 7, 0);
 }
 
-/* WARNING: compiler-diff device, not original code. */
-#pragma opt_common_subs off
+/* The two FLAG_BIT tests: F-Zero AX (disc GFZJ8P Rev C, main.dol, address 800b4a00) tests the same two bits as
+ * one-bit fields compared as signed, next to ordinary mask tests. With plain shifts 5 rows differ: the flag word and
+ * the literal pool's base change registers. */
 void fn_1_5745C(ShadowMap *src, ShadowColor *color) {
     u32 flags;
     void *list;
@@ -477,7 +439,7 @@ void fn_1_5745C(ShadowMap *src, ShadowColor *color) {
     f32 size;
     f32 n;
 
-    if (!((src->flags >> 2) & 1)) {
+    if (!FLAG_BIT(src->flags, 2)) {
         return;
     }
     flags = src->flags & src->state;
@@ -489,28 +451,28 @@ void fn_1_5745C(ShadowMap *src, ShadowColor *color) {
         return;
     }
     lbl_8006DCA4();
-    lbl_801A66CC->pos.x = src->mtx[0][3];
-    lbl_801A66CC->pos.y = src->mtx[1][3];
-    lbl_801A66CC->pos.z = src->mtx[2][3];
-    if (fn_1_54E34(&lbl_801A66CC->pos, 3.0f) == 0) {
+    lbl_801A66CC->scratchVec.x = src->mtx[0][3];
+    lbl_801A66CC->scratchVec.y = src->mtx[1][3];
+    lbl_801A66CC->scratchVec.z = src->mtx[2][3];
+    if (fn_1_54E34(&lbl_801A66CC->scratchVec, 3.0f) == 0) {
         return;
     }
     lbl_8006DFC4(src->mtx);
-    list = fn_1_54384(lbl_801A6D00[0][2][3]);
+    list = fn_1_54384(lbl_801A6D00->mtxA[2][3]);
     quad->draw = fn_1_571E8;
     /* The camera position is the locked-cache matrix's translation. */
-    mathutil_mtxA_get_translate_vec((f32 *)LC_BASE, &lbl_801A66CC->pos);
-    lbl_801A66CC->pos.z = -lbl_801A66CC->pos.z;
-    if (lbl_801A66CC->pos.z > 6.1) {
-        lbl_8006DB74(lbl_801A6D00[2]);
-        lbl_8006D848((lbl_801A66CC->pos.z - 3.0f) / lbl_801A66CC->pos.z);
-        lbl_8006DFC4(lbl_801A6D00[2]);
+    mathutil_mtxA_get_translate_vec((f32 *)LC_BASE, &lbl_801A66CC->scratchVec);
+    lbl_801A66CC->scratchVec.z = -lbl_801A66CC->scratchVec.z;
+    if (lbl_801A66CC->scratchVec.z > 6.1) {
+        lbl_8006DB74(lbl_801A6D00->unk_60);
+        lbl_8006D848((lbl_801A66CC->scratchVec.z - 3.0f) / lbl_801A66CC->scratchVec.z);
+        lbl_8006DFC4(lbl_801A6D00->unk_60);
         quad->mode = 3;
     } else {
         quad->mode = 7;
     }
     size = 3.0f;
-    if ((src->flags >> 1) & 1) {
+    if (FLAG_BIT(src->flags, 1)) {
         n = -size;
         lbl_8006E1D8(&quad->p0, n, n, 0.0f);
         lbl_8006E1D8(&quad->p1, size, n, 0.0f);
@@ -528,4 +490,3 @@ void fn_1_5745C(ShadowMap *src, ShadowColor *color) {
     quad->color.a = quad->color.a * src->alpha;
     fn_1_5489C(list, quad);
 }
-#pragma opt_common_subs reset

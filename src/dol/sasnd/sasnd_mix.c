@@ -1,8 +1,7 @@
 #include "sasnd/sasnd.h"
+#include "dolphin/os/OSInterrupt.h"
 #pragma use_lmw_stmw on
 
-extern s32 OSDisableInterrupts(void);
-extern void OSRestoreInterrupts(s32);
 extern void AXFreeVoice(void *);
 extern u32 MIXReleaseChannel(void *);
 extern void AXSetVoiceState(void *, u16);

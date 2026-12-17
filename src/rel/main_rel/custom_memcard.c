@@ -1,18 +1,14 @@
 #include "types.h"
+#include "dol/mem_util.h"
+#include "msl/stdio.h"
+#include "dolphin/os/OSError.h"
+#include "rel/main_rel/heap.h"
 #include "dolphin/os/OSTime.h"
 #include "rel/main_rel/globals.h"
 
-extern u32 lbl_801A6410;
 extern s32 fn_1_3F8C(const char *, void *, u32, u32);
 extern void fn_1_426C(u32);
 extern u32 fn_1_435C(u32);
-extern u32 fn_1_4630(u32, u32, const char *, u32);
-extern void fn_1_46B4(u32, void *, const char *, s32);
-extern void fn_80008BA8(void *, void *, s32);
-extern void fn_80008BEC(void *, s32, u32);
-extern void OSReport(const char *, ...);
-extern void OSPanic(const char *, s32, const char *, ...);
-extern int sprintf(char *, const char *, ...);
 extern void fn_1_AA6D8(s32, u8, void *);
 extern u8 fn_1_B7C00(void);
 extern s32 fn_1_B7C5C(void);
@@ -42,8 +38,8 @@ typedef struct {
     u8 pad_4[0x40];
 } CustomMemcardAsync;
 
-void fn_1_130F98(void);
-void fn_1_131000(void);
+void CustomMemcardMain(void);
+void CustomMemcardDisp(void);
 void fn_1_1310FC(void);
 void fn_1_131154(void);
 void fn_1_131194(void);
@@ -104,12 +100,12 @@ void fn_1_130EE8(u32 arg0, u32 arg1) {
     s_cm_main_group = arg0;
     s_cm_disp_group = arg1;
     fn_1_435C(arg0);
-    s_cm_main_task = fn_1_3F8C("CustomMemcardMain", (void *)fn_1_130F98, 0, 8);
+    s_cm_main_task = fn_1_3F8C("CustomMemcardMain", (void *)CustomMemcardMain, 0, 8);
     fn_1_435C(arg1);
-    s_cm_disp_task = fn_1_3F8C("CustomMemcardDisp", (void *)fn_1_131000, 0, 8);
+    s_cm_disp_task = fn_1_3F8C("CustomMemcardDisp", (void *)CustomMemcardDisp, 0, 8);
 }
 
-void fn_1_130F98(void) {
+void CustomMemcardMain(void) {
     if (lbl_1_bss_8CA44 >= 0) {
         s32 pending_operation = lbl_1_bss_8CA44;
         lbl_1_bss_8CA44 = -1;
@@ -123,7 +119,7 @@ void fn_1_130F98(void) {
     }
 }
 
-void fn_1_131000(void) {
+void CustomMemcardDisp(void) {
 }
 
 void fn_1_131004(void) {
@@ -208,7 +204,7 @@ void fn_1_131194(void) {
     } else if (s_cm_slot == -1) {
         lbl_1_bss_8CA40 = -1;
     } else {
-        buf = (void *)fn_1_4630(lbl_801A6410, 0x20700, "custom_memcard.c", 0xFF);
+        buf = (void *)fn_1_4630(__OSCurrHeap, 0x20700, "custom_memcard.c", 0xFF);
         s_cm_work_buf = buf;
         fn_80008BA8(buf, s_cm_save_ptr, 0x20700);
         OSTicksToCalendarTime(OSGetTime(), &cal);
@@ -236,7 +232,7 @@ void fn_1_1312F0(void) {
         s_cm_slot = -1;
         s_cm_save_ptr = 0;
         if (memcard != 0) {
-            fn_1_46B4(lbl_801A6410, memcard, "custom_memcard.c", 0x136);
+            fn_1_46B4(__OSCurrHeap, memcard, "custom_memcard.c", 0x136);
             s_cm_work_buf = 0;
         }
     }
@@ -255,7 +251,7 @@ void fn_1_131390(void) {
     } else if (s_cm_slot == -1) {
         lbl_1_bss_8CA40 = -1;
     } else {
-        buf = (u8 *)fn_1_4630(lbl_801A6410, 0x20700, "custom_memcard.c", 0x154);
+        buf = (u8 *)fn_1_4630(__OSCurrHeap, 0x20700, "custom_memcard.c", 0x154);
         s_cm_work_buf = buf;
         fn_80008BEC(buf, 0, 0x20700);
         OSTicksToCalendarTime(OSGetTime(), &cal);
@@ -285,7 +281,7 @@ void fn_1_1314A4(void) {
         s_cm_load_ptr = 0;
 
         if (card != 0) {
-            fn_1_46B4(lbl_801A6410, card, "custom_memcard.c", 0x188);
+            fn_1_46B4(__OSCurrHeap, card, "custom_memcard.c", 0x188);
             s_cm_work_buf = 0;
         }
     }
@@ -323,7 +319,7 @@ void fn_1_131620(void) {
             card = s_cm_entries;
             for (i = 0; i < 128; i++, card++) {
                 if (card->unk_24 != 0) {
-                    fn_1_46B4(lbl_801A6410, card->unk_2C, "custom_memcard.c", 0x1c9);
+                    fn_1_46B4(__OSCurrHeap, card->unk_2C, "custom_memcard.c", 0x1c9);
                 }
             }
             lbl_1_bss_8CA40 = -1;
@@ -346,15 +342,17 @@ u32 fn_1_1317B4(void) {
     return lbl_1_bss_8CA6C;
 }
 
-/* WARNING: compiler-diff device, not original code: places lbl_1_bss_8E380 at .bss 0x8E380 before lbl_1_bss_8E384 (0x8E384) without altering fn_1_1317C4 (strip_allow.txt). */
-static void custom_memcard_bss_order(void) {
-    lbl_1_bss_8E380 = 0;
+/* Marks whether the custom-machine list has been loaded.
+ * REVIEW NOTE: inferred helper. Both writes of the flag go through it, it is inlined at both, and its stripped copy
+ * (strip_allow.txt) gives the flag its .bss place before the buffer that fn_1_1317C4 touches first. */
+static void custom_memcard_set_loaded(u8 loaded) {
+    lbl_1_bss_8E380 = loaded;
 }
 
 void fn_1_1317C4(void) {
     MemcardRequest request;
 
-    lbl_1_bss_8E384.unk_0 = fn_1_4630(lbl_801A6410, 0x20700, "custom_memcard.c", 0x1f3);
+    lbl_1_bss_8E384.unk_0 = (u32)fn_1_4630(__OSCurrHeap, 0x20700, "custom_memcard.c", 0x1f3);
 
     fn_80008BEC(&request, 0, 0x24);
     request.unk_4 = 4;
@@ -372,7 +370,7 @@ void fn_1_1317C4(void) {
         fn_1_AA6D8(2, 0, &request);
     }
 
-    lbl_1_bss_8E380 = 1;
+    custom_memcard_set_loaded(1);
 }
 
 u8 fn_1_1318B8(void) {
@@ -396,10 +394,10 @@ s32 fn_1_1318D4(void) {
     }
 
     if (lbl_1_bss_8E384.unk_0 != 0) {
-        fn_1_46B4(lbl_801A6410, (void *)lbl_1_bss_8E384.unk_0, "custom_memcard.c", 0x22b);
+        fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_8E384.unk_0, "custom_memcard.c", 0x22b);
         lbl_1_bss_8E384.unk_0 = 0;
     }
 
-    lbl_1_bss_8E380 = 0;
+    custom_memcard_set_loaded(0);
     return 1;
 }

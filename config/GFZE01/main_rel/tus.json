@@ -147,8 +147,8 @@
         "fn_1_5910",
         "fn_1_5948",
         "fn_1_627C",
-        "fn_1_6394",
-        "fn_1_63D4",
+        "CameraExec",
+        "CameraDisp",
         "fn_1_6400",
         "camera_get_state",
         "camera_get_status",
@@ -219,7 +219,7 @@
       "functions": [
         "fn_1_8B10",
         "fn_1_8D08",
-        "fn_1_90E0",
+        "GameCameraExec",
         "fn_1_A888",
         "fn_1_AA54",
         "fn_1_ABAC",
@@ -291,7 +291,7 @@
       "file": "live_camera.c",
       "text": [
         55860,
-        77900
+        75872
       ],
       "data_sec": 5,
       "data": [
@@ -310,7 +310,7 @@
         "fn_1_E688",
         "fn_1_EBE4",
         "fn_1_EE04",
-        "fn_1_EE44",
+        "LiveCameraExec",
         "fn_1_F3D0",
         "fn_1_F6A8",
         "fn_1_FA84",
@@ -332,13 +332,7 @@
         "fn_1_11E98",
         "fn_1_1212C",
         "fn_1_12620",
-        "fn_1_12850",
-        "fn_1_12860",
-        "fn_1_1289C",
-        "fn_1_12B88",
-        "fn_1_12F78",
-        "fn_1_12FD4",
-        "fn_1_13018"
+        "fn_1_12850"
       ],
       "confidence": {
         "text+data": 12,
@@ -349,7 +343,7 @@
     {
       "file": "som.c",
       "text": [
-        77900,
+        75872,
         79948
       ],
       "data_sec": 5,
@@ -361,6 +355,12 @@
         77900
       ],
       "functions": [
+        "fn_1_12860",
+        "fn_1_1289C",
+        "fn_1_12B88",
+        "fn_1_12F78",
+        "fn_1_12FD4",
+        "fn_1_13018",
         "fn_1_1304C",
         "fn_1_1350C",
         "fn_1_1361C",
@@ -569,31 +569,31 @@
         259136
       ],
       "functions": [
-        "fn_1_2C768",
+        "dummy_count_up",
         "fn_1_2C7C4",
-        "fn_1_2C908",
+        "replay_exit_gap",
         "fn_1_2C97C",
         "fn_1_2CBAC",
-        "fn_1_2D038",
+        "disp_fail_record",
         "fn_1_2D524",
-        "fn_1_2D888",
-        "fn_1_2DB50",
+        "disp_ticket_message",
+        "ticket_control",
         "fn_1_2DE00",
         "fn_1_2DF98",
-        "fn_1_2E1B8",
+        "to_gameover_event",
         "fn_1_2E268",
         "fn_1_2E3B4",
         "fn_1_2E928",
         "fn_1_2EBB8",
         "fn_1_2EE3C",
-        "fn_1_2F294",
+        "game_menu_disp",
         "fn_1_2FAA0",
-        "fn_1_2FDBC",
+        "car_status_check",
         "fn_1_30054",
         "fn_1_304A8",
-        "fn_1_30824",
-        "fn_1_30D84",
-        "fn_1_3129C",
+        "setting_gap",
+        "next_stage_gap",
+        "GameRestart_gap",
         "fn_1_3181C",
         "fn_1_31C3C",
         "fn_1_320A4",
@@ -604,14 +604,14 @@
         "fn_1_331EC",
         "fn_1_33890",
         "fn_1_33A20",
-        "fn_1_34924",
+        "start_countdown",
         "fn_1_34AC0",
         "fn_1_34E08",
-        "fn_1_34F38",
+        "sound_init",
         "fn_1_35124",
         "fn_1_3514C",
         "fn_1_35174",
-        "fn_1_35178",
+        "time_count_dec",
         "fn_1_3522C",
         "fn_1_359B8",
         "fn_1_35BC4",
@@ -692,7 +692,7 @@
         "fn_1_3F894",
         "fn_1_3F8C0",
         "fn_1_3F8D0",
-        "fn_1_3F8EC",
+        "yajirushi_disp",
         "fn_1_3FBF4",
         "fn_1_3FC18",
         "fn_1_3FC28",
@@ -715,12 +715,12 @@
         "fn_1_403D4",
         "fn_1_4068C",
         "fn_1_40710",
-        "fn_1_408E8",
+        "GameMenuWidgetDisp",
         "fn_1_40B14",
         "fn_1_40B20",
         "fn_1_40BB4",
         "fn_1_40BD4",
-        "fn_1_40BE4",
+        "game_capture",
         "fn_1_40D44",
         "fn_1_40E08",
         "fn_1_40ED4",
@@ -1186,7 +1186,7 @@
         "fn_1_54384",
         "fn_1_54448",
         "fn_1_5448C",
-        "fn_1_545B8",
+        "DrawOrdSys",
         "fn_1_54668",
         "fn_1_547F8",
         "fn_1_54848",
@@ -1385,11 +1385,11 @@
       "functions": [
         "fn_1_584AC",
         "fn_1_584D4",
-        "fn_1_58694",
+        "Effect",
         "fn_1_58854",
-        "fn_1_58994",
-        "fn_1_58C6C",
-        "fn_1_58D38",
+        "EffectDisp",
+        "EffectDispBefore",
+        "EffectDispAfter",
         "fn_1_58E3C",
         "fn_1_58F50",
         "fn_1_59078",
@@ -1723,8 +1723,8 @@
       ],
       "anchor_refs": [],
       "functions": [
-        "fn_1_789E8",
-        "fn_1_78EBC",
+        "StageCalc",
+        "StageDisp",
         "fn_1_79100",
         "fn_1_791B0",
         "fn_1_7926C",
@@ -1773,7 +1773,7 @@
       "functions": [
         "fn_1_7BA08",
         "fn_1_7BA48",
-        "fn_1_7BAF8",
+        "LightMain",
         "fn_1_7BB80",
         "fn_1_7BCCC",
         "fn_1_7BD6C",
@@ -1833,8 +1833,8 @@
       "anchor_refs": [],
       "functions": [
         "fn_1_7E8F4",
-        "fn_1_7E9C4",
-        "fn_1_7EAE8",
+        "FogMain",
+        "FogOff",
         "fn_1_7EB0C"
       ],
       "confidence": {
@@ -2104,7 +2104,7 @@
         "fn_1_8DB94",
         "fn_1_8DBA4",
         "fn_1_8DBB0",
-        "fn_1_8DD54",
+        "SetAllCarLOD",
         "fn_1_8E084",
         "fn_1_8E188",
         "fn_1_8E1E8",
@@ -2143,7 +2143,7 @@
         "fn_1_8F45C",
         "fn_1_8F494",
         "fn_1_8F5A4",
-        "fn_1_8F62C",
+        "RobExec",
         "fn_1_8FE74",
         "fn_1_900B4",
         "fn_1_900C4",
@@ -2151,7 +2151,7 @@
         "fn_1_913FC",
         "fn_1_924CC",
         "fn_1_9250C",
-        "fn_1_92530",
+        "RobDispClip",
         "fn_1_92554",
         "fn_1_933D8",
         "fn_1_934CC",
@@ -2220,7 +2220,7 @@
         "fn_1_981C4",
         "fn_1_98230",
         "fn_1_982C4",
-        "fn_1_9835C",
+        "BurnerDisp",
         "fn_1_983CC",
         "fn_1_984F0",
         "fn_1_98590",
@@ -2263,10 +2263,10 @@
         "fn_1_9A1E8",
         "fn_1_9A508",
         "fn_1_9A578",
-        "fn_1_9A5CC",
+        "BackGroundCalc",
         "fn_1_9A770",
         "fn_1_9A7A8",
-        "fn_1_9A7BC",
+        "BackGroundDisp",
         "fn_1_9A864",
         "fn_1_9A958",
         "fn_1_9AA2C",
@@ -2407,39 +2407,39 @@
         658812
       ],
       "functions": [
-        "fn_1_9FE74",
-        "fn_1_9FEE8",
+        "sound_axfx_alloc",
+        "sound_axfx_free",
         "fn_1_9FF50",
         "fn_1_9FF54",
-        "fn_1_9FF58",
-        "fn_1_9FF9C",
-        "fn_1_9FFD8",
-        "fn_1_A0214",
-        "fn_1_A02F0",
+        "sound_ax_frame_callback",
+        "sound_aram_init",
+        "sound_system_init",
+        "sound_system_update",
+        "sound_system_shutdown",
         "fn_1_A04AC",
-        "fn_1_A04C4",
-        "fn_1_A0680",
+        "sound_system_restart",
+        "sound_scene_begin",
         "fn_1_A0978",
-        "fn_1_A0AA4",
+        "sound_scene_end",
         "fn_1_A0C68",
         "fn_1_A0D20",
-        "fn_1_A0D7C",
-        "fn_1_A116C",
+        "sound_load_mode_bank",
+        "sound_unload_mode_bank",
         "fn_1_A11EC",
         "fn_1_A1340",
         "fn_1_A1360",
         "fn_1_A1364",
-        "fn_1_A1588",
-        "fn_1_A176C",
+        "sound_bgm_play",
+        "sound_bgm_play_new",
         "fn_1_A1964",
         "fn_1_A1CE8",
         "fn_1_A1DCC",
         "fn_1_A2210",
         "fn_1_A24CC",
-        "fn_1_A266C",
-        "fn_1_A2A70",
-        "fn_1_A2D84",
-        "fn_1_A2DC4",
+        "sound_stream_fade_update",
+        "sound_stream_fade",
+        "sound_se_play",
+        "sound_se_play_always",
         "fn_1_A2DF4",
         "fn_1_A2E24",
         "fn_1_A2E5C",
@@ -2457,22 +2457,22 @@
         "fn_1_A4BC8",
         "fn_1_A4C9C",
         "fn_1_A4DF4",
-        "fn_1_A4F18",
+        "sound_countdown_play",
         "fn_1_A50C8",
         "fn_1_A514C",
         "fn_1_A51C8",
         "fn_1_A5244",
         "fn_1_A52B0",
-        "fn_1_A5330",
-        "fn_1_A5344",
+        "sound_counter_set",
+        "sound_counter_tick",
         "fn_1_A5470",
         "fn_1_A54FC",
         "fn_1_A5590",
         "fn_1_A5594",
         "fn_1_A5848",
         "fn_1_A5858",
-        "fn_1_A5864",
-        "fn_1_A59AC",
+        "sound_streams_pause",
+        "sound_streams_resume",
         "fn_1_A5AA0"
       ],
       "confidence": {
@@ -2943,7 +2943,7 @@
         "fn_1_C39FC",
         "fn_1_C3A0C",
         "fn_1_C40A0",
-        "fn_1_C42F4",
+        "EnemyTotalControlMain",
         "fn_1_C47B4",
         "fn_1_C487C",
         "fn_1_C489C",
@@ -3089,8 +3089,8 @@
         "fn_1_D1C94",
         "fn_1_D1F88",
         "fn_1_D2110",
-        "fn_1_D2404",
-        "fn_1_D27B8",
+        "Face",
+        "FaceDisp",
         "fn_1_D2D24",
         "fn_1_D2D38",
         "fn_1_D2D48",
@@ -3433,7 +3433,7 @@
       "functions": [
         "fn_1_DCBF4",
         "fn_1_DCE60",
-        "fn_1_DCED0",
+        "FixCameraExec",
         "fn_1_DCF54"
       ],
       "confidence": {
@@ -3482,10 +3482,10 @@
         "fn_1_E3324",
         "fn_1_E35F0",
         "fn_1_E3778",
-        "fn_1_E38D4",
-        "fn_1_E39F0",
+        "PhysObjDisp",
+        "PhysObjPostDisp",
         "fn_1_E3C38",
-        "fn_1_E49D4",
+        "PhysObjCalc",
         "fn_1_E4A38",
         "fn_1_E50F0",
         "fn_1_E5164",
@@ -3540,7 +3540,7 @@
         "fn_1_E87A4",
         "fn_1_E87FC",
         "fn_1_E8938",
-        "fn_1_E95B4"
+        "PhysShadowPreRend"
       ],
       "confidence": {
         "text+data": 11,
@@ -3569,8 +3569,8 @@
       "functions": [
         "fn_1_E9680",
         "fn_1_E9770",
-        "fn_1_E9BA8",
-        "fn_1_E9C68",
+        "GhostCalc",
+        "GhostDisp",
         "fn_1_E9CFC",
         "fn_1_EA314",
         "fn_1_EB074",
@@ -3657,7 +3657,7 @@
         "fn_1_F22E4",
         "fn_1_F2338",
         "fn_1_F23D8",
-        "fn_1_F23E8",
+        "StoryGhostStartDisp",
         "fn_1_F2740"
       ],
       "confidence": {
@@ -3694,11 +3694,11 @@
         "fn_1_F2F34",
         "fn_1_F2F58",
         "fn_1_F2F84",
-        "fn_1_F326C",
+        "ReplayInfoEncode",
         "fn_1_F3574",
         "fn_1_F37F4",
         "fn_1_F38C0",
-        "fn_1_F3AB0",
+        "ReplayInfoDecode",
         "fn_1_F3BC0",
         "fn_1_F43F0",
         "fn_1_F444C",
@@ -3794,7 +3794,7 @@
       "anchor_refs": [],
       "functions": [
         "fn_1_F70D0",
-        "fn_1_F7128",
+        "RumbleMain",
         "fn_1_F7308",
         "fn_1_F7338",
         "fn_1_F73A8",
@@ -3823,8 +3823,8 @@
       "functions": [
         "fn_1_F75D8",
         "fn_1_F7870",
-        "fn_1_F78AC",
-        "fn_1_F78D8",
+        "GameCalcLight",
+        "CarCalcLight",
         "fn_1_F7904",
         "fn_1_F7954",
         "fn_1_F79C8"
@@ -4182,8 +4182,8 @@
         "fn_1_103FCC",
         "fn_1_104710",
         "fn_1_104730",
-        "fn_1_1049E0",
-        "fn_1_1050D0",
+        "Starter",
+        "StarterDisp",
         "fn_1_105724",
         "fn_1_105744",
         "fn_1_105768",
@@ -4393,8 +4393,8 @@
       "anchor_refs": [],
       "functions": [
         "fn_1_128F10",
-        "fn_1_128F54",
-        "fn_1_12907C",
+        "Check",
+        "CheckDisp",
         "fn_1_12999C",
         "fn_1_129D9C",
         "fn_1_12A080",
@@ -4577,8 +4577,8 @@
       ],
       "functions": [
         "fn_1_130EE8",
-        "fn_1_130F98",
-        "fn_1_131000",
+        "CustomMemcardMain",
+        "CustomMemcardDisp",
         "fn_1_131004",
         "fn_1_131050",
         "fn_1_131084",
@@ -4604,41 +4604,14 @@
       }
     },
     {
-      "file": "custom_memcard_b.c",
-      "text": [
-        1251724,
-        1258236
-      ],
-      "data_sec": 5,
-      "data": [
-        268584,
-        268608
-      ],
-      "anchor_refs": [],
-      "functions": [
-        "fn_1_13198C",
-        "fn_1_131B90",
-        "fn_1_131C08",
-        "fn_1_132488",
-        "fn_1_1324C4",
-        "fn_1_132774",
-        "fn_1_132FB4"
-      ],
-      "confidence": {
-        "text+data": 7,
-        "text-range": 0,
-        "data-vote": 0
-      }
-    },
-    {
       "file": "sel_static_disp.c",
       "text": [
-        1258236,
+        1251724,
         1319136
       ],
       "data_sec": 5,
       "data": [
-        268768,
+        266072,
         270744
       ],
       "anchor_refs": [
@@ -4650,6 +4623,13 @@
         1309168
       ],
       "functions": [
+        "fn_1_13198C",
+        "fn_1_131B90",
+        "fn_1_131C08",
+        "fn_1_132488",
+        "fn_1_1324C4",
+        "fn_1_132774",
+        "fn_1_132FB4",
         "fn_1_1332FC",
         "fn_1_13354C",
         "fn_1_133748",
@@ -4744,7 +4724,7 @@
         "fn_1_1420A4"
       ],
       "confidence": {
-        "text+data": 42,
+        "text+data": 49,
         "text-range": 210,
         "data-vote": 0
       }
@@ -4753,7 +4733,7 @@
       "file": "sel_static_disp_b.c",
       "text": [
         1319136,
-        1351720
+        1351692
       ],
       "data_sec": 5,
       "data": [
@@ -4805,11 +4785,10 @@
         "fn_1_149FB4",
         "fn_1_14A000",
         "fn_1_14A004",
-        "fn_1_14A008",
-        "fn_1_14A00C"
+        "fn_1_14A008"
       ],
       "confidence": {
-        "text+data": 45,
+        "text+data": 44,
         "text-range": 0,
         "data-vote": 0
       }
@@ -4817,17 +4796,18 @@
     {
       "file": "sel_static_disp_c.c",
       "text": [
-        1351720,
-        1377536
+        1351692,
+        1365452
       ],
       "data_sec": 5,
       "data": [
         272504,
-        287688
+        278136
       ],
       "anchor_refs": [],
       "functions": [
-        "fn_1_14A028",
+        "fn_1_14A00C",
+        "GameResultCtrl",
         "fn_1_14A17C",
         "fn_1_14A1AC",
         "fn_1_14A278",
@@ -4872,7 +4852,28 @@
         "fn_1_14CA48",
         "fn_1_14CA4C",
         "fn_1_14CAC8",
-        "fn_1_14CEB8",
+        "fn_1_14CEB8"
+      ],
+      "confidence": {
+        "text+data": 47,
+        "text-range": 0,
+        "data-vote": 0
+      },
+      "notes": "Name unknown. Standings, replay and name entry displays: .rodata 0x9828..0x99D8, .data 0x42878..0x43E78, .bss 0x8E518..0x8E6B0. Compiles as one unit in the three versions with every literal, string and table in retail order; fn_1_14D5CC, the next function, opens a file with its own literals and s32 conversion constant (0xB8D0, against 0x99B0 here)."
+    },
+    {
+      "file": "sel_static_disp_d.c",
+      "text": [
+        1365452,
+        1377536
+      ],
+      "data_sec": 5,
+      "data": [
+        278136,
+        287688
+      ],
+      "anchor_refs": [],
+      "functions": [
         "fn_1_14D5CC",
         "fn_1_14D670",
         "fn_1_14D6D8",
@@ -4931,10 +4932,11 @@
         "fn_1_150464"
       ],
       "confidence": {
-        "text+data": 102,
+        "text+data": 56,
         "text-range": 0,
         "data-vote": 0
-      }
+      },
+      "notes": "Name unknown. Custom machine parts: .rodata 0x99D8..0xCF40, .data 0x43E78..0x463C8, .bss 0x8E6B0..0x8ED88. Compiles as one unit in the three versions with every literal, string and table in retail order."
     },
     {
       "file": "bg_aur.c",
@@ -4976,7 +4978,7 @@
         "text-range": 0,
         "data-vote": 0
       },
-      "notes": "Retail background handler table lbl_1_data_2A9B8 lists fn_1_150500, 150518, 150570, 1505B4, 150574, 150608, 150650, 151764 and 15176C (.data 0x2ADEC..0x2AE0C); 150654-151668 are called only from them, 15176C names \"bg_aur.c\" (.data 0x463C8). The file compiles as one unit and reproduces .rodata 0xCF40..0xD048 (literal pool, including 22 literals of stripped code) and .data 0x463C8..0x46408. fn_1_150464 (called from fn_1_7F3AC/7F658) stays in sel_static_disp_c.c."
+      "notes": "Retail background handler table lbl_1_data_2A9B8 lists fn_1_150500, 150518, 150570, 1505B4, 150574, 150608, 150650, 151764 and 15176C (.data 0x2ADEC..0x2AE0C); 150654-151668 are called only from them, 15176C names \"bg_aur.c\" (.data 0x463C8). The file compiles as one unit and reproduces .rodata 0xCF40..0xD048 (literal pool, including 22 literals of stripped code) and .data 0x463C8..0x46408. fn_1_150464 (called from fn_1_7F3AC/7F658) belongs to sel_static_disp_d.c."
     },
     {
       "file": "bg_aur_b.c",
@@ -5072,7 +5074,7 @@
       ],
       "functions": [
         "fn_1_154708",
-        "fn_1_154798",
+        "RepMemcardEvent",
         "fn_1_1547FC",
         "fn_1_1548A8",
         "fn_1_154930",
@@ -5191,8 +5193,8 @@
       "anchor_refs": [],
       "functions": [
         "fn_1_1577D0",
-        "fn_1_157820",
-        "fn_1_1578C4",
+        "StaffRollMain",
+        "StaffRollDisp",
         "fn_1_157920",
         "fn_1_157930",
         "fn_1_157940",
@@ -5346,15 +5348,15 @@
       ],
       "anchor_refs": [],
       "functions": [
-        "fn_1_15C36C",
+        "GameResultDisp",
         "fn_1_15C4EC",
         "fn_1_15C5A4",
         "fn_1_15C6C0",
         "fn_1_15DD7C",
         "fn_1_15DFD4",
         "fn_1_15E1D0",
-        "fn_1_15E1E8",
-        "fn_1_15E220",
+        "count_down_event",
+        "ex_time_cnt",
         "fn_1_15E260",
         "fn_1_15E27C",
         "fn_1_15E330",

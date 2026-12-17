@@ -1,7 +1,23 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
+#include "rel/main_rel/course_background.h"
+#include "game/scene_models.h"
+#include "game/pad_state.h"
+#include "rel/main_rel/camera_view.h"
+#include "rel/main_rel/objput_api.h"
+#include "rel/main_rel/sound_se.h"
+#include "rel/main_rel/frustum.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dol/gxutil.h"
+#include "font.h"
+#include "dol/mathutil.h"
+#include "dol/mem_util.h"
+#include "msl/string.h"
+#include "msl/stdio.h"
+#include "rel/main_rel/heap.h"
 #include "types.h"
 #include "rel/main_rel/globals.h"
+#include "rel/main_rel/background_curve.h"
 #include "game/pad.h"
 #include "rel/main_rel/phys.h"
 #include "psvec.h"
@@ -36,13 +52,7 @@ typedef unsigned long long u64;
 typedef unsigned short u16;
 
 
-struct fn_1_E35F0_lbl_801A6410 {
-    u32 unk_0;
-};
 
-struct fn_1_E7E00_lbl_801A6410 {
-    u32 unk_0;
-};
 
 typedef unsigned long size_t;
 
@@ -115,35 +125,19 @@ typedef struct {
 } HitPoint;
 
 
-extern void fn_80008BA8(void *dst, void *src, u32 size);
 extern void fn_1_57714(u8 zMode);
-extern void lbl_8006D758(void);
-extern void lbl_8006E1B0(void *, void *);
-extern void fn_80072558(void);
 extern void fn_1_57810(u32, void *, void *);
-extern void lbl_8006D784(void *);
-extern void lbl_8006DBAC(void *);
-extern void lbl_8006DFE8(const void *);
 extern void fn_1_DDF80(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f32 along_scale, f32 side_scale);
 extern void fn_1_56298(f32 r, f32 g, f32 b, f32 a);
-extern f32 lbl_8006D0B4(f32 value);
 extern void fn_8006EE70(const Vec3 *input, s16 *output);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32);
-extern void lbl_8006E15C(f32,f32,f32);
-extern void fn_1_556B8(void *value);
 extern void fn_1_E57F4(void *base, f32 value);
 extern void fn_1_DCFA4(u32);
 extern void fn_1_55FF0(f32 scale);
-extern void lbl_8006E0A4(void *);
-extern void lbl_8006E14C(f32);
-extern void lbl_8006D7DC(void *);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
 extern f32 fn_1_E5734(PhysObj *self);
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 extern void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Vec3 *arg3);
 extern s32 fn_1_54F5C(void *arg0, f32 arg1, f32 arg2);
 extern void fn_1_553C4(void *value, void *arg);
@@ -152,31 +146,19 @@ extern void fn_1_E50F0(void *base, Cb arg);
 extern void fn_1_E5164(void *arg0, Cb arg1);
 extern void fn_1_E52F8(PhysObj *, void (*)(const char *, ...));
 extern f32 lbl_8006D534(Vec3 *a, Vec3 *b);
-extern void lbl_8006D5F0(Vec3 *a, Vec3 *out, f32 scale);
-extern f32 lbl_8006D668(void *);
+extern void lbl_8006D5F0(f32 scale, Vec3 *a, Vec3 *out);
 extern u32 lbl_801A63C0;
 extern void fn_1_E5840(void *base, const void *value);
-extern void lbl_8006E1C0(void *, void *);
 extern void fn_8006E978(f32 *arg0, Vec3 *arg1, Vec3 *arg2);
 extern void mathutil_mtxA_from_quat(void *);
-extern f32 fn_1_9E14C(f32, u32, u32);
-extern f32 fn_1_9E194(u32, void *, f32);
 extern void fn_1_A5594(u32 arg0, Vec3 *pos);
 extern CarBody *fn_1_86254(s32 index);
-extern void lbl_8006E0B4(f32, f32, f32);
 extern void fn_8006E2B0(Vec3 *, Vec3 *);
-extern void fn_8006E250(void *, void *);
 extern f32 lbl_8006D0E8(f32);
-extern void OSPanic(const char *file, int line, const char *msg, ...);
-extern void lbl_8006DD14(void *, void *);
-extern void fn_1_A7024(f32 fovy, f32 aspect, f32 near, f32 far);
-extern void lbl_8006DCDC(void);
 extern s32 fn_1_E1408(PhysObj *a, PhysObj *b);
 extern void lbl_8006DC34(void *);
-extern void lbl_8006DFC4(void *);
 extern s32 fn_1_DEDC4(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *hit, Vec3 *out, f32 radius);
 extern void lbl_8006D5A4(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
-extern void fn_1_A2D84(u32 arg0);
 extern void fn_1_A3BD8(s32 index, u32 value);
 extern void fn_1_DF6AC(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *out_b, Vec3 *out_c, f32 scale_b, f32 scale_c, f32 k0, f32 k1, f32 k2, f32 unused);
 extern void fn_1_24F10(CarBody *, f32);
@@ -195,7 +177,6 @@ extern void fn_1_E5A0C(void *base, void *value);
 extern void fn_1_E5A50(void *base, void *value);
 extern void fn_1_E5A94(void *base, void *value);
 extern void fn_1_E5AD8(void *, f32);
-extern void fn_8006F1F0(Vec3 *arg0, Vec3 *arg1, Vec3 *arg2);
 extern s16 fn_1_E5430(s16);
 extern void * fn_1_E54A8(s16, s16);
 extern void fn_1_E1A00(PhysObj *obj, u8 *str);
@@ -207,38 +188,19 @@ extern void fn_1_E5930(void *base, u64 mask);
 extern Obj_1_bss_84428 *fn_1_FB0A8(void);
 extern void fn_1_E1C10(void);
 extern void fn_1_E87A4(f32, f32);
-extern u8 lbl_1_bss_9C;
-extern u32 lbl_801A6410;
-extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
+#include "game/story_progress.h"
 extern void fn_1_8D168(Sig_fn_1_8D168_Fn1_8D168State *);
 extern f32 fn_1_A71AC(void);
-extern u8 *strstr(u8 *str, const u8 *needle);
-extern size_t strlen(const char *str);
 extern void fn_1_8CED0(void* object, s32 value0, s32 value1);
 extern void fn_1_8D0A4(void* object);
-extern void fn_800734A8(s32 stage, s32 coord, s32 map, s32 color);
-extern void fn_80072EDC(s32 stage, s32 mode);
-extern void fn_800745A4(u32 coord, s32 func, s32 source, u32 matrix, u8 normalize, u32 postMatrix);
-extern void fn_80073778(void *object, s32 index);
 extern void C_MTXLightFrustum(f32 *out, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9);
 extern void lbl_8006DFFC(void *, void *, void *);
-extern void GXLoadTexMtxImm(void *, u32, s32);
 extern f32 fn_1_A6FE8(void);
 extern s32 fn_1_E8938(u32 arg0, u32 arg1);
-extern u32 fn_1_3F8C0(void);
-extern int OSSetCurrentHeap(int heap);
-extern u32 lbl_1_bss_7C94C[67];
-extern void fn_1_EE530(void);
-extern u8 lbl_1_bss_7ECB4[72];
-extern void fn_1_BC29C(void);
-extern void fn_1_B9C0C(void);
-extern void fn_1_1596DC(int index);
-extern void fn_1_484CC(s32 index);
-extern void fn_1_12EF80(s16 value, s16 *row, s16 *column);
 extern void fn_1_9C724(void);
 extern void fn_1_DD890(PhysObj *);
 extern void fn_1_9CC40(void);
-extern const LocalStruct lbl_1_rodata_26F8;
+
 extern s8 fn_1_A5DC4(void);
 extern void fn_1_4E92C(LocalStruct *, u32, u16, u16, u32);
 extern void fn_1_DE9C4(PhysObj *arg0);
@@ -247,27 +209,19 @@ extern void fn_1_E1934(PhysObj *obj, PhysObj *base, s16 limit);
 extern s8 fn_1_86624(void);
 extern s32 fn_1_DFBBC(CarBody *car, PhysObj *obj);
 extern s32 fn_1_E07B8(PhysObj *obj);
-extern void lbl_8006E13C(void *);
 extern void fn_1_E3C38(PhysObj *objs, s16 count);
-extern void fn_1_4AE0C(const char* format, ...);
-extern void fn_1_496FC(f32 value1, f32 value2);
-extern void fn_1_4955C(f32 value1, f32 value2);
 extern void fn_1_A8EF8(s16, s16);
 extern f32 __fabsf(f32);
 extern void fn_1_49514(void *color);
 extern void fn_1_E733C(u8 *obj, s16 count);
 extern void fn_1_E5CC4(PhysObj *objs, s16 count);
-extern f32 lbl_1_bss_BF0[32];
-extern u32 fn_1_4630();
 extern u32 lbl_1_bss_85288[2];
-extern char *strcpy(char *dst, const char *src);
 extern s32 fn_8006FC5C(void *, void *, u32);
-extern u32 fn_1_7B064(void);
+extern struct AvModelArchive *fn_1_7B064(void);
 extern struct fn_1_E252C_lbl_1_bss_384B4 lbl_1_bss_384B4;
 extern u32 fn_1_E86FC(StringValueTable* table, const char* string);
 extern void fn_1_E1E9C(PhysObj *obj);
 extern void fn_1_17920(f32 t, s32 index, void *arg1);
-extern char *strcat(char *dest, const char *src);
 extern s16 fn_1_E5724(void *base);
 extern s16 fn_1_E572C(void *base);
 extern s16 fn_1_E573C(PhysObj *self);
@@ -292,12 +246,6 @@ extern void fn_80077E0C(void *);
 extern void fn_80076134(void);
 extern void fn_1_E7524(PhysDebugObj *obj);
 extern void fn_1_5621C(f32 r, f32 g, f32 b, f32 a);
-extern s32 fn_1_54E34(void *arg0, f32 arg1);
-extern int sprintf(char *s, const char *format, ...);
-extern void fn_80074918(u8 enable, s32 func, u8 update);
-extern void fn_1_681C(u32 index, u32 *output);
-extern void fn_800728A8(s32 type, s32 source, s32 dest, s32 op);
-extern void fn_80072864(s32 mode);
 extern void GXDrawCylinder(u8 numEdges);
 extern void *game_camera_get(void);
 
@@ -323,7 +271,6 @@ u32 lbl_1_bss_7AEA8 = 0;
 s16 lbl_1_bss_7AEAC = 0;
 u32 lbl_1_bss_7AEB0 = 0;
 s16 lbl_1_bss_7AEB4 = 0;
-s16 lbl_1_bss_7B14C;
 s16 lbl_1_bss_7B14E;
 Vec3 lbl_1_bss_7B150;
 Vec3 lbl_1_bss_7B15C;
@@ -398,17 +345,6 @@ static void phys_draw_color(u32 first) {
 }
 
 
-/* begin game/main_rel/bg_for_types.h (deltawave784/fzgx, CC0) */
-#ifndef GAME_MAIN_REL_BG_FOR_TYPES_H
-#define GAME_MAIN_REL_BG_FOR_TYPES_H
-
-// Types (and the externs that name them) of bg_for.c, hoisted out of its prologue so that
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-
-#endif  // GAME_MAIN_REL_BG_FOR_TYPES_H
-
-/* end game/main_rel/bg_for_types.h */
 
 
 typedef struct DCFA4Mtx { f32 m[3][4]; } DCFA4Mtx;
@@ -434,7 +370,7 @@ static inline void draw_vec(Vec3 *v, s16 *angles) {
         scale = phys_dir_scale(len);
         lbl_8006E15C(1.0f, 1.0f, scale);
         fn_80072558();
-        fn_1_556B8(*(void **)(lbl_1_bss_38454->unk_8 + 0x38));
+        fn_1_556B8(lbl_1_bss_38454->entries[7].model);
     }
 }
 
@@ -509,16 +445,6 @@ void fn_1_DCFA4(u32 arg0) {
     }
 }
 
-/* fzgx-tu: fn_1_DD4DC */
-typedef struct {
-    u8 pad0[0x20];
-    void *p20;
-    u8 pad24[4];
-    void *p28;
-    u8 pad2C[0xC];
-    void *p38;
-} DDModels;
-
 void fn_1_DD4DC(PhysObj *obj) {
     DDMtx matrix;
     s16 angle1[3];
@@ -541,7 +467,7 @@ void fn_1_DD4DC(PhysObj *obj) {
         limit = phys_dir_scale(magnitude);
         lbl_8006E15C(1.0f, 1.0f, limit);
         fn_80072558();
-        fn_1_556B8(((DDModels *)lbl_1_bss_38454->unk_8)->p38);
+        fn_1_556B8(lbl_1_bss_38454->entries[7].model);
     }
     fn_1_56298(1.0f, 1.0f, 0.0f, 1.0f);
     lbl_8006DFE8(&matrix);
@@ -564,7 +490,7 @@ void fn_1_DD4DC(PhysObj *obj) {
         limit = phys_dir_scale(magnitude);
         lbl_8006E15C(1.0f, 1.0f, limit);
         fn_80072558();
-        fn_1_556B8(((DDModels *)lbl_1_bss_38454->unk_8)->p38);
+        fn_1_556B8(lbl_1_bss_38454->entries[7].model);
     }
     fn_1_56298(0.0f, 0.0f, 0.0f, 0.0f);
     fn_1_DCFA4((u32)obj);
@@ -592,7 +518,7 @@ void fn_1_DD4DC(PhysObj *obj) {
         limit = phys_dir_scale(magnitude);
         lbl_8006E15C(1.0f, 1.0f, limit);
         fn_80072558();
-        fn_1_556B8(((DDModels *)lbl_1_bss_38454->unk_8)->p38);
+        fn_1_556B8(lbl_1_bss_38454->entries[7].model);
     }
     fn_1_56298(0.0f, 0.0f, 0.0f, 0.0f);
     lbl_8006DFE8(&obj->unk_C4);
@@ -601,7 +527,7 @@ void fn_1_DD4DC(PhysObj *obj) {
     fn_80072558();
     fn_1_55FF0(0.5f);
     fn_1_56298(1.0f, 0.0f, 0.0f, 0.0f);
-    fn_1_556B8(((DDModels *)lbl_1_bss_38454->unk_8)->p20);
+    fn_1_556B8(lbl_1_bss_38454->entries[4].model);
     fn_1_56298(0.0f, 0.0f, 0.0f, 0.0f);
     lbl_8006D784(&matrix);
     lbl_8006D7DC(&obj->unk_110);
@@ -610,22 +536,11 @@ void fn_1_DD4DC(PhysObj *obj) {
     mathutil_mtxA_rotate_x(0xC000);
     lbl_8006E14C(10.0f);
     fn_80072558();
-    fn_1_556B8(((DDModels *)lbl_1_bss_38454->unk_8)->p28);
+    fn_1_556B8(lbl_1_bss_38454->entries[5].model);
 }
 
 /* fzgx-tu: fn_1_DD890 */
-/* begin game/vec3.h (deltawave784/fzgx, CC0) */
-#ifndef GAME_VEC3_H
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-// live_camera each carried an identical private copy); Vec3f likewise (car, screen_effect,
-// stcoli). Hand-owned (librarian).
-
-
-#endif  // GAME_VEC3_H
-
-/* end game/vec3.h */
+#include "game/vec3.h"
 
 
 #define FLAGS (*(u64 *)((u8 *)arg0 + 0x138))
@@ -739,14 +654,14 @@ void fn_1_DD890(PhysObj *arg0) {
             lbl_8006E15C(v1, F(0x1a4), v1);
             fn_80072558();
             fn_1_55FF0(0.5f);
-            fn_1_556B8(*(void **)(lbl_1_bss_38454->unk_8 + 0x18));
+            fn_1_556B8(lbl_1_bss_38454->entries[3].model);
             break;
         case 0:
         default:
             lbl_8006E14C(F(0x84));
             fn_80072558();
             fn_1_55FF0(0.5f);
-            fn_1_556B8(*(void **)(lbl_1_bss_38454->unk_8 + 0x20));
+            fn_1_556B8(lbl_1_bss_38454->entries[4].model);
             break;
         }
     }
@@ -768,7 +683,7 @@ void fn_1_DD890(PhysObj *arg0) {
             v1 = 1.0f;
             lbl_8006E15C(v1, v1, v14);
             fn_80072558();
-            fn_1_556B8(*(void **)(lbl_1_bss_38454->unk_8 + 0x38));
+            fn_1_556B8(lbl_1_bss_38454->entries[7].model);
         }
         v1 = 0.0f;
         fn_1_56298(v1, v1, v1, v1);
@@ -788,11 +703,84 @@ void fn_1_DD890(PhysObj *arg0) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code: stripped-function stand-in. Retail's pool word after
- * fn_1_DD890's int-to-float constant is -0.98f / 360 (-0.0027222224f), read by no function of the TU: the
- * literal of a function the linker stripped. This stand-in creates it at that position and is stripped too. */
-static f32 phys_stripped_DD890(f32 x) {
-    return x * -0.0027222223579883575f;
+static inline f32 phys_min1(f32 x) {
+    if (x < 1.0f) {
+        return x;
+    }
+    return 1.0f;
+}
+/* out = (a x b) x b, normalised */
+static inline void phys_perp(Vec3 *a, Vec3 *b, Vec3 *out) {
+    Vec3 *n = out;
+
+    mathutil_vec_cross_prod(a, b, out);
+    mathutil_vec_cross_prod(out, b, out);
+    if (phys_vec_sq_len(out) > 0.0f) {
+        lbl_8006D668(n);
+    }
+}
+
+/* c = the part of src along the surface, pointing the way src goes, scaled to len */
+static inline void phys_deflect(Vec3 *src, Vec3 *up, Vec3 *c, f32 len, f32 side) {
+    Vec3 v;
+
+    fn_80008BA8(&v, src, 12);
+    phys_perp(&v, up, c);
+    if (!(mathutil_vec_dot_prod(&v, c) > 0.0f)) {
+        phys_vec_flip(c);
+    }
+    psvec_scale(c, len * side, c);
+}
+
+/* The movement step of fn_1_E3C38 and fn_1_E5CC4, for an object on a surface with normal up. It is a plain static
+ * function at this place: retail pools the gravity constant here (0x67C8), long before the two callers, which
+ * hold inlined copies. The out-of-line copy is stripped (strip_allow.txt). */
+static void phys_move(PhysObj *e, Vec3 *up) {
+    f32 len;
+    f32 dot;
+    f32 push;
+    f32 side;
+    f32 k;
+    Vec3 tmp;
+    Vec3 c;
+    Vec3 f;
+    Vec3 s;
+    Vec3 g;
+
+    if ((e->unk_138 & 8) == 0) {
+        psvec_scale(&e->unk_128, -0.98f / 360.0f * e->unk_1C, &g);
+        psvec_add(&e->unk_2C, &g, &e->unk_2C);
+    }
+    if (0.0f != e->unk_28 && (e->unk_138 & 0x100) == 0) {
+        psvec_scale(&e->unk_44, -e->unk_28, &f);
+        psvec_add(&e->unk_2C, &f, &e->unk_2C);
+        psvec_scale(&e->unk_6C, -phys_min1(e->unk_28 / e->unk_1C), &s);
+        psvec_add(&e->unk_6C, &s, &e->unk_6C);
+    }
+    fn_1_DE4B0(e, up);
+    if ((e->unk_138 & 0x8000) != 0) {
+        len = lbl_8006D0B4(phys_vec_sq_len(&e->unk_2C));
+        if ((e->unk_138 & 0x10000000) == 0 || 0.0f != len) {
+            dot = lbl_8006D534(&e->unk_2C, up);
+            if (!(dot > 0.0f)) {
+                k = -(((e->unk_138 & 0x10000000) != 0) ? e->unk_20 : e->unk_24);
+                push = dot * (k * len);
+                side = lbl_8006D0B4(1.0f - dot * dot);
+                phys_deflect(&e->unk_2C, up, &c, len, side);
+                fn_80008BA8(&e->unk_2C, &c, 12);
+                if ((e->unk_138 & 0x10000000) != 0) {
+                    lbl_8006D5F0(-push, &e->unk_2C, &tmp);
+                } else {
+                    lbl_8006D5F0(-push, &e->unk_44, &tmp);
+                }
+                psvec_add(&tmp, &e->unk_2C, &e->unk_2C);
+            }
+        }
+    }
+    if ((e->unk_138 & 0x2000) == 0) {
+        psvec_scale(&e->unk_2C, 1.0f / e->unk_1C, &e->unk_38);
+        psvec_add(&e->unk_44, &e->unk_38, &e->unk_44);
+    }
 }
 
 /* fzgx-tu: fn_1_DDF80 */
@@ -809,7 +797,7 @@ void fn_1_DDF80(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f32 along_scale, f32 
     c = lbl_8006D534( (Vec3 *)(a), (Vec3 *)(b));
     s = lbl_8006D0B4(1.0f - c * c);
     fn_80008BA8(along, b, sizeof(Vec3));
-    lbl_8006D5F0( (Vec3 *)(along), (Vec3 *)(along), along_scale * c);
+    lbl_8006D5F0(along_scale * c, (Vec3 *)(along), (Vec3 *)(along));
     fn_80008BA8(&pos, a, sizeof(Vec3));
     mathutil_vec_cross_prod(&pos, b, side);
     mathutil_vec_cross_prod(side, b, side);
@@ -893,7 +881,7 @@ void fn_1_DE180(fn_1_DE180_Obj *obj, Vec3 *dir, f32 radius) {
     k = obj->unk_50;
     scale = k * -obj->unk_18;
     fn_80008BA8(&push, dir, sizeof(Vec3));
-    lbl_8006D5F0( ((Vec3 *)(&push)), ((Vec3 *)(&push)), scale * dist);
+    lbl_8006D5F0(scale * dist, ((Vec3 *)(&push)), ((Vec3 *)(&push)));
     fn_80008BA8(&pos, &obj->pos, sizeof(Vec3));
 
     fn_1_DE180_side(&pos, dir, &side, k, s);
@@ -1020,7 +1008,7 @@ static inline f32 phys_vec_distance_sq(Vec3 *a, Vec3 *b) {
 }
 
 void fn_1_DE9C4(PhysObj *arg0) {
-    s32 *v2 = arg0->unk_160;
+    BackgroundCurve *v2 = arg0->unk_160;
     f32 v12;
     f32 v16;
     f32 v17;
@@ -1035,10 +1023,10 @@ void fn_1_DE9C4(PhysObj *arg0) {
     mathutil_mtxA_rotate_z((182.04444885253906f * arg0->unk_168->z));
     mathutil_mtxA_rotate_y((182.04444885253906f * arg0->unk_168->y));
     mathutil_mtxA_rotate_x((182.04444885253906f * arg0->unk_168->x));
-    lbl_8006E0B4(fn_1_9E14C(v4, v2[6], v2[7]), fn_1_9E14C(v4, v2[8], v2[9]), fn_1_9E14C(v4, v2[10], v2[11]));
-    mathutil_mtxA_rotate_z((182.04444885253906f * fn_1_9E14C(v4, v2[4], v2[5])));
-    mathutil_mtxA_rotate_y((182.04444885253906f * fn_1_9E14C(v4, v2[2], v2[3])));
-    mathutil_mtxA_rotate_x((182.04444885253906f * fn_1_9E14C(v4, v2[0], v2[1])));
+    lbl_8006E0B4(fn_1_9E14C(v4, v2[3].count, v2[3].keys), fn_1_9E14C(v4, v2[4].count, v2[4].keys), fn_1_9E14C(v4, v2[5].count, v2[5].keys));
+    mathutil_mtxA_rotate_z((182.04444885253906f * fn_1_9E14C(v4, v2[2].count, v2[2].keys)));
+    mathutil_mtxA_rotate_y((182.04444885253906f * fn_1_9E14C(v4, v2[1].count, v2[1].keys)));
+    mathutil_mtxA_rotate_x((182.04444885253906f * fn_1_9E14C(v4, v2[0].count, v2[0].keys)));
     psvec_set(&arg0->unk_54, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     fn_8006F6A8(&loc_8);
     arg0->unk_78.x = 9.58738019107841e-05f * loc_8.angle_y;
@@ -1048,8 +1036,8 @@ void fn_1_DE9C4(PhysObj *arg0) {
     if ((arg0->unk_138 & 8192) == 0) arg0->unk_15C++;
     if (lbl_1_bss_960 == 9 && arg0->unk_A == 2) {
         next = arg0->unk_15C / 60.0f;
-        v16 = fn_1_9E194(v2[8], (void *)v2[9], v4);
-        v17 = fn_1_9E194(v2[8], (void *)v2[9], next);
+        v16 = fn_1_9E194(v4, v2[4].count, v2[4].keys);
+        v17 = fn_1_9E194(next, v2[4].count, v2[4].keys);
         if (v16 < v17) {
             t19 = fn_1_86254(0);
             v19 = phys_vec_distance_sq(&((CarBody *)t19)->pos, &arg0->unk_54);
@@ -1067,13 +1055,6 @@ void fn_1_DE9C4(PhysObj *arg0) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code: stripped-function stand-in. Retail's pool holds a
- * {0, 1, 0} vector initializer ahead of fn_1_DEDC4's own up vector that no function of the TU reads: the
- * initializer image of a function the linker stripped. This stand-in creates it and is stripped too. */
-static void phys_stripped_DE9C4(Vec3 *out) {
-    Vec3 up = {0.0f, 1.0f, 0.0f};
-    *out = up;
-}
 
 /* fzgx-tu: fn_1_DEDC4 */
 /* signed distance of p from the plane through point */
@@ -1088,6 +1069,7 @@ static inline f32 xz_sq(Vec3 *v) {
 }
 
 s32 fn_1_DEDC4(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *hit, Vec3 *out, f32 radius) {
+    Vec3 axis = {0.0f, 1.0f, 0.0f}; /* unused; retail keeps its image. REVIEW NOTE: the name is inferred */
     Vec3 up = {0.0f, 1.0f, 0.0f};
     Vec3 nrm;
     Vec3 npt;
@@ -1140,7 +1122,7 @@ s32 fn_1_DEDC4(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *hit
         if (sign > 0) {
             return 0;
         }
-        lbl_8006D5F0( ((Vec3 *)(normal)), ((Vec3 *)(hit)), -1.01f * dist);
+        lbl_8006D5F0(-1.01f * dist, ((Vec3 *)(normal)), ((Vec3 *)(hit)));
         return 1;
     }
     fn_8006E250( (void *)((Vec3 *)(point)), (void *)((Vec3 *)(&npt)));
@@ -1183,7 +1165,6 @@ s32 fn_1_DEDC4(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *hit
 
 
 /* fzgx-tu: fn_1_DF2A4 */
-extern struct fn_1_DCE60_lbl_1_rodata_6750 lbl_1_rodata_6750;
 
 typedef struct DF2A4Mtx { f32 m[3][4]; } DF2A4Mtx;
 
@@ -1192,7 +1173,7 @@ static inline void plane_distance_second(Vec3 *a, Vec3 *b, Vec3 *normal, Vec3 *h
     Vec3 d;
     psvec_sub(a, b, &d);
     dist = mathutil_vec_dot_prod(&d, normal);
-    lbl_8006D5F0(normal, hit, scale * dist);
+    lbl_8006D5F0(scale * dist, normal, hit);
 }
 
 
@@ -1228,7 +1209,7 @@ s16 fn_1_DF2A4(Vec3 *pos, Vec3 *prev, void *mtx, Vec3 *point, Vec3 *normal,
     cosv = lbl_8006D534(&up, &nrm);
     if (PPC_FABS(cosv) < 1.1920928955078125e-07) {
         fn_80008BEC(out, 0, 12);
-        lbl_8006D5F0(normal, &off, -radius);
+        lbl_8006D5F0(-radius, normal, &off);
         psvec_add(pos, &off, &p5c);
         psvec_add(prev, &off, &p68);
         {
@@ -1299,8 +1280,8 @@ s16 fn_1_DF2A4(Vec3 *pos, Vec3 *prev, void *mtx, Vec3 *point, Vec3 *normal,
 }
 
 /* fzgx-tu: fn_1_DF6AC */
-/* as fn_1_DE180's fn_1_DF6AC_perp: retail sets up the normalise argument before the test */
-static inline void fn_1_DF6AC_perp(Vec3 *a, Vec3 *b, Vec3 *out) {
+/* retail sets up the normalise argument before the test */
+static inline void perp(Vec3 *a, Vec3 *b, Vec3 *out) {
     Vec3 *n = out;
 
     mathutil_vec_cross_prod(a, b, out);
@@ -1324,9 +1305,9 @@ static inline void fn_1_DF6AC_split(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f
     c = lbl_8006D534( (Vec3 *)(a), (Vec3 *)(b));
     s = lbl_8006D0B4(1.0f - c * c);
     fn_80008BA8(along, b, sizeof(Vec3));
-    lbl_8006D5F0( (Vec3 *)(along), (Vec3 *)(along), along_scale * c);
+    lbl_8006D5F0(along_scale * c, (Vec3 *)(along), (Vec3 *)(along));
     fn_80008BA8(&pos, a, sizeof(Vec3));
-    fn_1_DF6AC_perp(&pos, b, side);
+    perp(&pos, b, side);
     if (!(mathutil_vec_dot_prod(&pos, side) > 0.0f)) {
         fn_1_DF6AC_flip(side);
     }
@@ -1378,16 +1359,6 @@ void fn_1_DF6AC(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *out_b, Vec3 *out_c, f32 scale_b
 /* local view of one physics object */
 
 
-static inline void perp(Vec3 *a, Vec3 *b, Vec3 *out) {
-    Vec3 *n = out;
-
-    mathutil_vec_cross_prod(a, b, out);
-    mathutil_vec_cross_prod(out, b, out);
-    if (phys_vec_sq_len(out) > 0.0f) {
-        lbl_8006D668( (void *)(Vec3 *)(n));
-    }
-}
-
 static inline void flip(Vec3 *v) {
     psvec_scale(v, -1.0f, v);
 }
@@ -1400,7 +1371,7 @@ static inline void split(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f32 along_sc
     c = lbl_8006D534( (Vec3 *)(a), (Vec3 *)(b));
     s = lbl_8006D0B4(1.0f - c * c);
     fn_80008BA8(along, b, sizeof(Vec3));
-    lbl_8006D5F0( (Vec3 *)(along), (Vec3 *)(along), along_scale * c);
+    lbl_8006D5F0(along_scale * c, (Vec3 *)(along), (Vec3 *)(along));
     fn_80008BA8(&pos, a, sizeof(Vec3));
     perp(&pos, b, side);
     if (!(mathutil_vec_dot_prod(&pos, side) > 0.0f)) {
@@ -1454,14 +1425,14 @@ static inline BOOL sweep(Vec3 *start, Vec3 *move, f32 radius, f32 *t) {
 /* to = from + dir * dist */
 static inline void place(Vec3 *dir, Vec3 *from, Vec3 *to, f32 dist) {
     Vec3 ofs;
-    lbl_8006D5F0( (Vec3 *)(dir), (Vec3 *)(&ofs), dist);
+    lbl_8006D5F0(dist, (Vec3 *)(dir), (Vec3 *)(&ofs));
     psvec_add(from, &ofs, to);
 }
 
 /* moves a by dir * dist and b the opposite way */
 static inline void separate(Vec3 *dir, Vec3 *a, Vec3 *b, f32 dist, f32 *back) {
     Vec3 ofs;
-    lbl_8006D5F0( (Vec3 *)(dir), (Vec3 *)(&ofs), dist);
+    lbl_8006D5F0(dist, (Vec3 *)(dir), (Vec3 *)(&ofs));
     psvec_add(a, &ofs, a);
     *back = -1.0f;
     psvec_scale(&ofs, *back, &ofs);
@@ -1597,7 +1568,7 @@ s32 fn_1_DFBBC(CarBody *car, PhysObj *obj) {
     }
     switch (obj->unk_A) {
     case 0:
-        fn_1_A2D84(0xA9093200);
+        sound_se_play(0xA9093200);
         break;
     case 3:
         if (car->unk_0 & 0x200) {
@@ -1686,7 +1657,7 @@ static inline void fn_1_E07B8_split(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f
     Vec3 pos;
 
     fn_80008BA8(along, b, sizeof(Vec3));
-    lbl_8006D5F0( (Vec3 *)(along), (Vec3 *)(along), along_scale * c);
+    lbl_8006D5F0(along_scale * c, (Vec3 *)(along), (Vec3 *)(along));
     fn_80008BA8(&pos, a, sizeof(Vec3));
     fn_1_E07B8_perp(&pos, b, side);
     if (!(mathutil_vec_dot_prod(&pos, side) > 0.0f)) {
@@ -1852,13 +1823,13 @@ static inline void E1408_push_apart(PhysObj *a, PhysObj *b, Vec3 *n, f32 r) {
     pushB = fa;
 
     if (pushB == 1) {
-        lbl_8006D5F0( ((Vec3 *)(n)), ((Vec3 *)(&t20)), 1.5f * r);
+        lbl_8006D5F0(1.5f * r, ((Vec3 *)(n)), ((Vec3 *)(&t20)));
         psvec_add(&a->unk_54, &t20, &b->unk_54);
     } else if (pushA == 1) {
-        lbl_8006D5F0( ((Vec3 *)(n)), ((Vec3 *)(&t14)), -(1.5f * r));
+        lbl_8006D5F0(-(1.5f * r), ((Vec3 *)(n)), ((Vec3 *)(&t14)));
         psvec_add(&b->unk_54, &t14, &a->unk_54);
     } else {
-        lbl_8006D5F0( ((Vec3 *)(n)), ((Vec3 *)(&t8)), -(0.01f * r));
+        lbl_8006D5F0(-(0.01f * r), ((Vec3 *)(n)), ((Vec3 *)(&t8)));
         E1408_separate(&a->unk_54, &b->unk_54, &t8, -1.0f);
     }
 }
@@ -2007,7 +1978,7 @@ static inline Elem1A8 *phys_new_table(s16 count, s16 kind) {
     s16 i;
     Elem1A8 *cursor;
 
-    objs = (Elem1A8 *)fn_1_4630(lbl_801A6410, count * 0x1A8, "phys.c", 0x7b7);
+    objs = (Elem1A8 *)fn_1_4630(__OSCurrHeap, count * 0x1A8, "phys.c", 0x7b7);
     for (cursor = objs, i = 0; i < count; i++, cursor++) {
         cursor->unk_A = kind;
         cursor->unk_8 = i;
@@ -2329,7 +2300,7 @@ fn_1_E1E9C_PhysEntry *entry;
 s16 j;
 state = ((fn_1_E1E9C_Obj_1_data_2A7E0 *)&lbl_1_data_2A7E0)->unk_3C;
 if ((obj->unk_138 & 0x2000000ULL) != 0) {
-switch ((((u8 *)&lbl_1_data_2B0D4))[fn_1_7B054()]) {
+switch (lbl_1_data_2B0D4[fn_1_7B054()]) {
 case 1:
 switch (obj->unk_A) {
 case 1:
@@ -2511,7 +2482,7 @@ void fn_1_E252C(s16 arg0, s16 arg1, PhysObj * arg2) {
     v25 = 0.0016666667f;
     arg2->unk_24 = v24;
     arg2->unk_28 = v25;
-    t0 = (Sig_fn_1_E86FC_StringValueTable *)(((Sig_fn_1_E86FC_StringValueTable *)fn_1_7B064()));
+    t0 = (Sig_fn_1_E86FC_StringValueTable *)fn_1_7B064();
     t1 = fn_1_E86FC( (StringValueTable*)((Sig_fn_1_E86FC_StringValueTable *)t0), "IWA");
     arg2->unk_0 = t1;
     if (t1 == 0) {
@@ -2547,7 +2518,7 @@ void fn_1_E252C(s16 arg0, s16 arg1, PhysObj * arg2) {
     v33 = 0.0016666667f;
     arg2->unk_24 = v32;
     arg2->unk_28 = v33;
-    t3 = (Sig_fn_1_E86FC_StringValueTable *)(((Sig_fn_1_E86FC_StringValueTable *)fn_1_7B064()));
+    t3 = (Sig_fn_1_E86FC_StringValueTable *)fn_1_7B064();
     t4 = fn_1_E86FC( (StringValueTable*)((Sig_fn_1_E86FC_StringValueTable *)t3), "IWA");
     arg2->unk_0 = t4;
     if (t4 == 0) {
@@ -2640,18 +2611,7 @@ typedef struct {
     u8 pad_144[0x64];
 } fn_1_E2AE8_Obj;
 
-typedef struct {
-    s16 a[80];
-} Arr80;
 
-typedef struct {
-    f32 f0;
-    u8 pad_04[0x30];
-    f32 f34;
-    u8 pad_38[0x108];
-    Vec3 pv;
-    Arr80 pa;
-} PoolType;
 
 
 void fn_1_E2AE8(void) {
@@ -2758,7 +2718,7 @@ typedef struct {
     u8 unk_2;
     u8 unk_3;
     Vec3 unk_4;
-    s32 *unk_10;
+    BackgroundCurve *unk_10;
     Vec3 unk_14;
     Vec3 unk_20;
     Vec3 unk_2C;
@@ -2775,7 +2735,7 @@ void fn_1_E2DCC(void) {
     Record24 *rec;
     Record38 *story;
     PhysObj *obj;
-    s32 *curves;
+    BackgroundCurve *curves;
     s16 n;
     s16 counts[6];
 
@@ -2806,7 +2766,7 @@ void fn_1_E2DCC(void) {
     if ((s32)lbl_1_bss_3BE0->unk_B4 > 0) {
         story = (Record38 *)lbl_1_bss_3BE0->unk_B8;
         if (fn_1_7B054() == 37) {
-            group = (lbl_1_bss_960 == 9) ? (&lbl_1_bss_9C)[1] : 0;
+            group = (lbl_1_bss_960 == 9) ? (u8)lbl_1_bss_9C.difficulty : 0;
             for (j = 0; j < (s32)lbl_1_bss_3BE0->unk_B4; j++, story++) {
                 if ((story->unk_3 & 0xFU) == group) {
                     obj = ((PhysObj *)fn_1_E54A8(1, counts[1]));
@@ -2835,11 +2795,11 @@ void fn_1_E2DCC(void) {
                 mathutil_mtxA_rotate_z(182.04444885253906f * story->unk_20.z);
                 mathutil_mtxA_rotate_y(182.04444885253906f * story->unk_20.y);
                 mathutil_mtxA_rotate_x(182.04444885253906f * story->unk_20.x);
-                lbl_8006E0B4(fn_1_9E14C(0.0f, curves[6], curves[7]), fn_1_9E14C(0.0f, curves[8], curves[9]),
-                             fn_1_9E14C(0.0f, curves[10], curves[11]));
-                mathutil_mtxA_rotate_z(182.04444885253906f * fn_1_9E14C(0.0f, curves[4], curves[5]));
-                mathutil_mtxA_rotate_y(182.04444885253906f * fn_1_9E14C(0.0f, curves[2], curves[3]));
-                mathutil_mtxA_rotate_x(182.04444885253906f * fn_1_9E14C(0.0f, curves[0], curves[1]));
+                lbl_8006E0B4(fn_1_9E14C(0.0f, curves[3].count, curves[3].keys), fn_1_9E14C(0.0f, curves[4].count, curves[4].keys),
+                             fn_1_9E14C(0.0f, curves[5].count, curves[5].keys));
+                mathutil_mtxA_rotate_z(182.04444885253906f * fn_1_9E14C(0.0f, curves[2].count, curves[2].keys));
+                mathutil_mtxA_rotate_y(182.04444885253906f * fn_1_9E14C(0.0f, curves[1].count, curves[1].keys));
+                mathutil_mtxA_rotate_x(182.04444885253906f * fn_1_9E14C(0.0f, curves[0].count, curves[0].keys));
                 obj->unk_F4.x = story->unk_14.x * story->unk_4.x;
                 obj->unk_F4.y = story->unk_14.y * story->unk_4.y;
                 obj->unk_F4.z = story->unk_14.z * story->unk_4.z;
@@ -2856,17 +2816,13 @@ void fn_1_E2DCC(void) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code: stripped-function stand-in. Retail's .rodata holds a
- * nine-float table {-3, 3, -3, 3, 10, 0.5, 0.5, 0.5, 0.5} ahead of fn_1_E3324's literals that no function of the
- * TU reads (a later -3.0f literal is not merged with it, so it is an object): the table of a function the linker
- * stripped. This stand-in creates it in place and is stripped too. */
-static f32 phys_stripped_table(s32 i, f32 x) {
-    static const f32 table[9] = {-3.0f, 3.0f, -3.0f, 3.0f, 10.0f, 0.5f, 0.5f, 0.5f, 0.5f};
-    return table[i] * x;
-}
+/* REVIEW NOTE: retail holds these nine floats here (0x6970) as one object: -3.0f is not shared with fn_1_E8938's later
+ * -3.0f literal. No code in any region reads them, so what they are for is not known. */
+static const f32 lbl_1_rodata_6970[9] = {-3.0f, 3.0f, -3.0f, 3.0f, 10.0f, 0.5f, 0.5f, 0.5f, 0.5f};
 
 /* fzgx-tu: fn_1_E3324 */
-static inline void fn_1_E3324_loop2(void) {
+/* Calls fn_1_E252C(group, index, object) for every object of the six groups. */
+static inline void phys_init_each_object(void) {
     s16 j;
     s16 n;
     void *p;
@@ -2899,17 +2855,17 @@ static inline void fn_1_E3324_count_flagged_misc_triggers(void) {
 /* course header +0xB4/+0xB8: the story object triggers (0x38 each); counts those whose byte +3 low nibble is the
    story selector (.bss 0x9C+1 in story mode, else 0) */
 static inline s32 fn_1_E3324_count_story_triggers(void) {
-    u8 *trigger;
-    struct { s32 value; } total;
     u8 sel;
+    s16 i;
+    s32 total;
+    u8 *trigger;
     s32 count;
-    struct { s16 value; } i;
 
     trigger = (u8 *)lbl_1_bss_3BE0->unk_B8;
-    sel = lbl_1_bss_960 == 9 ? (&lbl_1_bss_9C)[1] : 0;
+    sel = lbl_1_bss_960 == 9 ? (u8)lbl_1_bss_9C.difficulty : 0;
     count = 0;
-    total.value = lbl_1_bss_3BE0->unk_B4;
-    for (i.value = 0; i.value < total.value; i.value++, trigger += 0x38) {
+    total = lbl_1_bss_3BE0->unk_B4;
+    for (i = 0; i < total; i++, trigger += 0x38) {
         if ((u32)(trigger[3] & 0xF) == sel) {
             count++;
         }
@@ -2924,7 +2880,7 @@ void fn_1_E3324(void) {
     struct { u8 *value; } name;
     s16 j;
 
-    switch (lbl_1_data_2B0D4.pad_0[(s16)fn_1_7B054()]) {
+    switch (lbl_1_data_2B0D4[(s16)fn_1_7B054()]) {
     case 13:
         lbl_1_bss_7AEAC = fn_1_FB0A8()->unk_A;
         break;
@@ -2947,9 +2903,9 @@ void fn_1_E3324(void) {
         }
     }
     fn_1_E2DCC();
-    fn_1_E3324_loop2();
+    phys_init_each_object();
     fn_1_E2AE8();
-    switch (lbl_1_data_2B0D4.pad_0[(s16)fn_1_7B054()]) {
+    switch (lbl_1_data_2B0D4[(s16)fn_1_7B054()]) {
     case 13:
         for (i = 0; i < fn_1_E5430(4); i++) {
             fn_1_E5930(fn_1_E54A8(4, i), 3);
@@ -2979,37 +2935,37 @@ void fn_1_E35F0(void) {
     }
     v0 = lbl_1_bss_7AE88;
     if (v0 != 0) {
-    fn_1_46B4(lbl_801A6410, v0, "phys.c", 2647);
+    fn_1_46B4(__OSCurrHeap, (void *)v0, "phys.c", 2647);
     lbl_1_bss_7AE88 = 0;
     lbl_1_bss_7AE8C = 0;
     }
     v1 = lbl_1_bss_7AE90;
     if (v1 != 0) {
-    fn_1_46B4(lbl_801A6410, v1, "phys.c", 2648);
+    fn_1_46B4(__OSCurrHeap, (void *)v1, "phys.c", 2648);
     lbl_1_bss_7AE90 = 0;
     lbl_1_bss_7AE94 = 0;
     }
     v2 = lbl_1_bss_7AE98;
     if (v2 != 0) {
-    fn_1_46B4(lbl_801A6410, v2, "phys.c", 2649);
+    fn_1_46B4(__OSCurrHeap, (void *)v2, "phys.c", 2649);
     lbl_1_bss_7AE98 = 0;
     lbl_1_bss_7AE9C = 0;
     }
     v3 = lbl_1_bss_7AEA0;
     if (v3 != 0) {
-    fn_1_46B4(lbl_801A6410, v3, "phys.c", 2650);
+    fn_1_46B4(__OSCurrHeap, (void *)v3, "phys.c", 2650);
     lbl_1_bss_7AEA0 = 0;
     lbl_1_bss_7AEA4 = 0;
     }
     v4 = lbl_1_bss_7AEA8;
     if (v4 != 0) {
-    fn_1_46B4(lbl_801A6410, v4, "phys.c", 2651);
+    fn_1_46B4(__OSCurrHeap, (void *)v4, "phys.c", 2651);
     lbl_1_bss_7AEA8 = 0;
     lbl_1_bss_7AEAC = 0;
     }
     v5 = lbl_1_bss_7AEB0;
     if (v5 != 0) {
-    fn_1_46B4(lbl_801A6410, v5, "phys.c", 2652);
+    fn_1_46B4(__OSCurrHeap, (void *)v5, "phys.c", 2652);
     lbl_1_bss_7AEB0 = 0;
     lbl_1_bss_7AEB4 = 0;
     }
@@ -3021,20 +2977,6 @@ void fn_1_E35F0(void) {
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_for.h"
 
-
-static inline void fn_1_E3778_loop2(void) {
-    s16 j;
-    s16 n;
-    void *p;
-    s16 i;
-    for (i = 0; i < 6; i++) {
-        n = fn_1_E5430(i);
-        p = fn_1_E54A8(i, 0);
-        for (j = 0; j < n; j++, p = ((u8 *)p + 0x1a8)) {
-            fn_1_E252C(i, j, p);
-        }
-    }
-}
 
 void fn_1_E3778(void) {
     s16 n;
@@ -3052,9 +2994,9 @@ void fn_1_E3778(void) {
         }
     }
     fn_1_E2DCC();
-    fn_1_E3778_loop2();
+    phys_init_each_object();
     fn_1_E2AE8();
-    switch (lbl_1_data_2B0D4.pad_0[(s16)fn_1_7B054()]) {
+    switch (lbl_1_data_2B0D4[(s16)fn_1_7B054()]) {
     case 13:
         for (j = 0; j < fn_1_E5430(4); j++) {
             fn_1_E5930(fn_1_E54A8(4, j), 3);
@@ -3063,7 +3005,7 @@ void fn_1_E3778(void) {
     }
 }
 
-/* fzgx-tu: fn_1_E38D4 */
+/* fzgx-tu: PhysObjDisp */
 #include "types.h"
 #include "game/pad.h"
 #include "rel/main_rel/globals.h"
@@ -3082,7 +3024,7 @@ typedef struct {
     u8 pad_140[0x68];
 } PhysEntry;
 
-void fn_1_E38D4(void) {
+void PhysObjDisp(void) {
     PhysEntry *entry;
     s16 group;
     s16 count;
@@ -3107,25 +3049,10 @@ void fn_1_E38D4(void) {
     fn_1_9CC40();
 }
 
-/* fzgx-tu: fn_1_E39F0 */
+/* fzgx-tu: PhysObjPostDisp */
 #include "game/main_rel/phys_types.h"
 
 
-typedef struct RoData_6780 {
-    u8 pad_0[0x34];
-    f32 unk_34;
-    u8 pad_38[0x8];
-    f64 unk_40;
-    u8 pad_48[0x1CC];
-    f32 unk_214;
-    u8 pad_218[0x4];
-    u32 unk_21C;
-    f32 unk_220;
-    f32 unk_224;
-    f32 unk_228;
-    f32 unk_22C;
-    f32 unk_230;
-} RoData_6780;
 
 typedef struct Node_80077E0C {
     u8 pad[8];
@@ -3149,10 +3076,10 @@ typedef struct Obj_1A8 {
 } Obj_1A8;
 
 
-void fn_1_E39F0(void) {
+void PhysObjPostDisp(void) {
 
     if (lbl_1_bss_7AEB8.flags & (1U << 31)) {
-        LocalStruct sp8 = lbl_1_rodata_26F8;
+        LocalStruct sp8 = (*(const LocalStruct *)&lbl_1_rodata_26F8);
         sp8.unk_4 = (320.0f);
         sp8.unk_8 = (240.0f);
         sp8.unk_C = (255.0f);
@@ -3162,7 +3089,7 @@ void fn_1_E39F0(void) {
             sp8.unk_10 *= (1.27058828f);
             sp8.unk_14 *= (1.27058828f);
         }
-        *(GXColor *)&sp8.unk_38 = (GXColor){0, 0, 0, 0};
+        sp8.color = (GXColor){0, 0, 0, 0};
         sp8.unk_2C = (0.5f);
         sp8.unk_30 = 10;
         fn_1_4E92C(&sp8, lbl_1_bss_7AEB8.block.unk_240,
@@ -3215,19 +3142,6 @@ void fn_1_E39F0(void) {
 /* local view of a machine */
 
 
-/* acc += v * s, through tmp */
-static inline void fn_1_E3C38_scale_add(Vec3 *acc, Vec3 *v, f32 s, Vec3 *tmp) {
-    psvec_scale(v, s, tmp);
-    psvec_add(acc, tmp, acc);
-}
-
-static inline f32 fn_1_E3C38_min1(f32 x) {
-    if (x < 1.0f) {
-        return x;
-    }
-    return 1.0f;
-}
-
 static inline f32 fn_1_E3C38_max0(f32 x) {
     if (x > 0.0f) {
         return x;
@@ -3254,82 +3168,6 @@ static inline void fn_1_E3C38_hit_cars(PhysObj *obj) {
     }
 }
 
-/* out = (a x b) x b, normalised; the same steps as fn_1_DE180_perp (bg_for.c) */
-static inline void fn_1_E3C38_perp(Vec3 *a, Vec3 *b, Vec3 *out) {
-    Vec3 *n = out;
-
-    mathutil_vec_cross_prod(a, b, out);
-    mathutil_vec_cross_prod(out, b, out);
-    if (phys_vec_sq_len(out) > 0.0f) {
-        lbl_8006D668(n);
-    }
-}
-
-static inline void fn_1_E3C38_flip(Vec3 *v) {
-    psvec_scale(v, -1.0f, v);
-}
-
-static inline void fn_1_E3C38_bounce(PhysObj *obj, Vec3 *v, Vec3 *c, f32 len, f32 side) {
-    fn_80008BA8(v, &obj->unk_2C, 12);
-    fn_1_E3C38_perp(v, &obj->unk_11C, c);
-    if (!(mathutil_vec_dot_prod(v, c) > 0.0f)) {
-        fn_1_E3C38_flip(c);
-    }
-    psvec_scale(c, len * side, c);
-    fn_80008BA8(&obj->unk_2C, c, 12);
-}
-
-/* the second pass's per-object step; inlined (under the TU's inline size limit), as retail inlines it (its scale
- * factors expand after the respawn scale, which gives retail's saved-FPR order) */
-static inline void fn_1_E3C38_move(PhysObj *obj) {
-    f32 len;
-    f32 dot;
-    f32 push;
-    f32 side;
-    f32 k;
-    Vec3 v;
-    Vec3 tmp;
-    Vec3 c;
-    Vec3 f;
-    Vec3 s;
-    Vec3 g;
-
-    if ((obj->unk_138 & 0x1000000000ULL) != 0) {
-        fn_1_DE9C4(obj);
-    } else if (obj->unk_54.y < -10000.0f) {
-        obj->unk_138 |= 3;
-    } else {
-        if ((obj->unk_138 & 8) == 0) {
-            fn_1_E3C38_scale_add(&obj->unk_2C, &obj->unk_128, -0.0027222223579883575f * obj->unk_1C, &g);
-        }
-        if (0.0f != obj->unk_28 && (obj->unk_138 & 0x100) == 0) {
-            fn_1_E3C38_scale_add(&obj->unk_2C, &obj->unk_44, -obj->unk_28, &f);
-            fn_1_E3C38_scale_add(&obj->unk_6C, &obj->unk_6C, -fn_1_E3C38_min1(obj->unk_28 / obj->unk_1C), &s);
-        }
-        fn_1_DE4B0(obj, &obj->unk_11C);
-        if ((obj->unk_138 & 0x8000) != 0) {
-            len = lbl_8006D0B4(phys_vec_sq_len(&obj->unk_2C));
-            if ((obj->unk_138 & 0x10000000) == 0 || 0.0f != len) {
-                dot = lbl_8006D534(&obj->unk_2C, &obj->unk_11C);
-                if (!(dot > 0.0f)) {
-                    k = -(((obj->unk_138 & 0x10000000) != 0) ? obj->unk_20 : obj->unk_24);
-                    push = dot * (k * len);
-                    side = lbl_8006D0B4(1.0f - dot * dot);
-                    fn_1_E3C38_bounce(obj, &v, &c, len, side);
-                    if ((obj->unk_138 & 0x10000000) != 0) {
-                        lbl_8006D5F0(&obj->unk_2C, &tmp, -push);
-                    } else {
-                        lbl_8006D5F0(&obj->unk_44, &tmp, -push);
-                    }
-                    psvec_add(&tmp, &obj->unk_2C, &obj->unk_2C);
-                }
-            }
-        }
-        if ((obj->unk_138 & 0x2000) == 0) {
-            fn_1_E3C38_scale_add(&obj->unk_44, &obj->unk_2C, 1.0f / obj->unk_1C, &obj->unk_38);
-        }
-    }
-}
 
 void fn_1_E3C38(PhysObj *objs, s16 count) {
     PhysObj *cur;
@@ -3382,7 +3220,13 @@ void fn_1_E3C38(PhysObj *objs, s16 count) {
         if ((cur->unk_138 & 2) != 0) {
             continue;
         }
-        fn_1_E3C38_move(cur);
+        if ((cur->unk_138 & 0x1000000000ULL) != 0) {
+            fn_1_DE9C4(cur);
+        } else if (cur->unk_54.y < -10000.0f) {
+            cur->unk_138 |= 3;
+        } else {
+            phys_move(cur, &cur->unk_11C);
+        }
     }
 
     for (cur = objs, i = 0; i < count; cur++, i++) {
@@ -3461,7 +3305,7 @@ void fn_1_E3C38(PhysObj *objs, s16 count) {
                     }
                 }
             } else {
-                obj->unk_4 = fn_1_E3C38_min1(0.05000000074505806f + obj->unk_4);
+                obj->unk_4 = phys_min1(0.05000000074505806f + obj->unk_4);
                 if (obj->unk_4 >= 1.0f && (obj->unk_138 & 0x10) != 0) {
                     obj->unk_138 &= ~0x10ULL;
                 }
@@ -3476,14 +3320,14 @@ void fn_1_E3C38(PhysObj *objs, s16 count) {
     }
 }
 
-/* fzgx-tu: fn_1_E49D4 */
+/* fzgx-tu: PhysObjCalc */
 #include "types.h"
 #include "game/pad.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/phys.h"
 
 
-void fn_1_E49D4(void) {
+void PhysObjCalc(void) {
     s16 i;
 
     for (i = 0; i < 6; i++) {
@@ -3624,9 +3468,20 @@ typedef struct {
 } Out;
 
 
+/* Prints the name of every set bit of obj->flags. Retail counts the bit in a saved register claimed before the
+ * strength-reduced table pointer, which an inlined function's counter gets and a local of fn_1_E5164 does not. */
+static inline void phys_print_flags(Obj *obj, Cb print, const char **names) {
+    s16 i;
+
+    for (i = 0; i < 0x40; i++) {
+        if (obj->flags & (1 << i)) {
+            print("%s\n", names[i]);
+        }
+    }
+}
+
 void fn_1_E5164(void *arg0, Cb arg1) {
     Out out;
-    struct { s16 value; } i;
     s16 v1;
     s16 v0;
 
@@ -3644,11 +3499,7 @@ void fn_1_E5164(void *arg0, Cb arg1) {
         } else if (arg1 == fn_1_A8DD4) {
             fn_1_A8EF8(v0, v1);
         }
-        for (i.value = 0; i.value < 0x40; i.value++) {
-            if (((Obj *)arg0)->flags & (1 << i.value)) {
-                arg1("%s\n", tab[i.value]);
-            }
-        }
+        phys_print_flags((Obj *)arg0, arg1, tab);
     }
 }
 
@@ -3658,11 +3509,6 @@ void fn_1_E5164(void *arg0, Cb arg1) {
 #include "rel/main_rel/phys.h"
 
 
-typedef struct {
-    u8 unk_00[0x50];
-    f32 unk_50;
-    u8 unk_54[0x10];
-} Sig_fn_1_E52F8_Arg;
 
 
 void fn_1_E52F8(PhysObj *arg0, void (*fmt)(const char *, ...))
@@ -3689,13 +3535,14 @@ void fn_1_E52F8(PhysObj *arg0, void (*fmt)(const char *, ...))
     fmt("%2.2f m/f\n", arg0->unk_50);
 }
 
-/* WARNING: compiler-diff device, not original code: retail .data keeps the strings of a vector printer the
- * linker stripped between fn_1_E52F8's and fn_1_E5CC4's; this stand-in emits them in place and is stripped. */
-static void phys_stripped_print_vec(const char *name, f32 *v, void (*fmt)(const char *, ...)) {
+/* REVIEW NOTE: inferred. Nothing calls it and the linker strips it (strip_allow.txt). Retail keeps its three format strings
+ * here in .data (a name, a number, and a number with the line end), between those of fn_1_E52F8 and fn_1_E5CC4: they
+ * print one labelled vector on a line. The print parameter is that of fn_1_E52F8 and fn_1_E5164. */
+static void phys_print_vec(const char *name, Vec3 *v, void (*fmt)(const char *, ...)) {
     fmt("%s : ", name);
-    fmt("%2.2f ", v[0]);
-    fmt("%2.2f ", v[1]);
-    fmt("%2.2f\n", v[2]);
+    fmt("%2.2f ", v->x);
+    fmt("%2.2f ", v->y);
+    fmt("%2.2f\n", v->z);
 }
 
 /* fzgx-tu: fn_1_E5430 */
@@ -3746,40 +3593,18 @@ extern void fn_1_8D1C8(void *object, void (*callback)(void), int arg);
 
 
 typedef struct { u8 pad[0x138]; u64 flags; u8 tail[0x68]; } E5568Entry;
-static inline s16 E5568Count(s16 id) {
- switch(id) {
- case 0: return lbl_1_bss_7AE8C;
- case 1: return lbl_1_bss_7AE94;
- case 2: return lbl_1_bss_7AE9C;
- case 3: return lbl_1_bss_7AEA4;
- case 4: return lbl_1_bss_7AEAC;
- case 5: return lbl_1_bss_7AEB4;
- default: return -1;
- }
-}
-static inline E5568Entry *E5568Base(s16 id) {
- switch(id) {
- case 0: return (E5568Entry *)lbl_1_bss_7AE88;
- case 1: return (E5568Entry *)lbl_1_bss_7AE90;
- case 2: return (E5568Entry *)lbl_1_bss_7AE98;
- case 3: return (E5568Entry *)lbl_1_bss_7AEA0;
- case 4: return (E5568Entry *)lbl_1_bss_7AEA8;
- case 5: return (E5568Entry *)lbl_1_bss_7AEB0;
- default: return 0;
- }
-}
 static inline s16 E5568FlagCount(s16 id, u64 mask, u64 zero) {
  s32 i;
  s16 count = 0;
- s16 n = E5568Count(id);
- E5568Entry *base = E5568Base(id);
+ s16 n = fn_1_E5430(id);
+ E5568Entry *base = (E5568Entry *)fn_1_E54A8(id, 0);
  for(i = 0; (s16)i < n; i++, base++) {
   if((base->flags & mask) != zero) count++;
  }
  return count;
 }
 s16 fn_1_E5568(s16 id) {
- s16 total = E5568Count(id);
+ s16 total = fn_1_E5430(id);
  s16 count = E5568FlagCount(id, 0x800000000ULL, 0);
  return count == -1 ? count : (s16)(total - count);
 }
@@ -4067,22 +3892,9 @@ void fn_1_E5AE0(s16 a, s16 b, f32 w, f32 h) {
 
 Obj_1_data_3E184 lbl_1_data_3E184 = {{0, 0, 0, 0, 0xC1, 0xA0, 0, 0}, 0.0f};
 
-/* WARNING: compiler-diff device, not original code: stripped-function stand-in. MWCC lays out uninitialised
- * .bss in first-use order; retail has the test-mode state 7B14C..7B17E in address order although fn_1_E5CC4 uses
- * 7B14E first and fn_1_E733C (later) is the first to use 7B14C. A function the linker stripped (a reset of this
- * state) must have touched them in this order first; this stand-in does so and is stripped too. */
-static void phys_stripped_test_reset(void) {
-    lbl_1_bss_7B14C = 0;
-    lbl_1_bss_7B14E = 0;
-    lbl_1_bss_7B150.x = 0.0f;
-    lbl_1_bss_7B15C.x = 0.0f;
-    lbl_1_bss_7B168 = 0.0f;
-    lbl_1_bss_7B16C.x = 0.0f;
-    lbl_1_bss_7B178 = 0;
-    lbl_1_bss_7B17A = 0;
-    lbl_1_bss_7B17C = 0;
-    lbl_1_bss_7B17E = 0;
-}
+/* The line of fn_1_E7524's menu that the cursor is on. The explicit zero keeps it here in .bss, ahead of the test state
+ * that fn_1_E5CC4 uses first. */
+s16 lbl_1_bss_7B14C = 0;
 
 /* fzgx-tu: fn_1_E5CC4 */
 #include "game/main_rel/phys_types.h"
@@ -4095,13 +3907,9 @@ static void phys_stripped_test_reset(void) {
 /* local view of one physics object (0x1A8 bytes) */
 
 #include "game/pad.h"
+#include "game/rand.h"
 
 
-
-static inline s32 E5CC4_rand(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
 
 static inline void E5CC4_place(PhysObj *e, f32 scale, s32 n) {
     e->unk_54.x = scale * (e->unk_8 % n) - 0.5f * scale * n;
@@ -4110,39 +3918,6 @@ static inline void E5CC4_place(PhysObj *e, f32 scale, s32 n) {
     fn_80008BA8(&e->unk_60, &e->unk_54, 0xC);
 }
 
-static inline f32 E5CC4_min1(f32 x) {
-    if (x < 1.0f) {
-        return x;
-    }
-    return 1.0f;
-}
-
-/* out = (a x b) x b, normalised */
-static inline void E5CC4_perp(Vec3 *a, Vec3 *b, Vec3 *out) {
-    Vec3 *n = out;
-
-    mathutil_vec_cross_prod(a, b, out);
-    mathutil_vec_cross_prod(out, b, out);
-    if (phys_vec_sq_len(out) > 0.0f) {
-        lbl_8006D668(n);
-    }
-}
-
-/* c = the part of src along the surface, pointing the way src goes, scaled to len */
-static inline void E5CC4_flip(Vec3 *v) {
-    psvec_scale(v, -1.0f, v);
-}
-
-static inline void E5CC4_deflect(Vec3 *src, Vec3 *up, Vec3 *c, f32 len, f32 side) {
-    Vec3 v;
-
-    fn_80008BA8(&v, src, 12);
-    E5CC4_perp(&v, up, c);
-    if (!(mathutil_vec_dot_prod(&v, c) > 0.0f)) {
-        E5CC4_flip(c);
-    }
-    psvec_scale(c, len * side, c);
-}
 
 static inline s32 E5CC4_stop(Vec3 *v, f32 lim) {
     Vec3 *p;
@@ -4189,8 +3964,8 @@ static inline void E5CC4_land(PhysObj *e, Vec3 *up, Vec3 *push) {
             len = e->unk_50;
             k = len * -e->unk_18;
             fn_80008BA8(&n, up, 12);
-            lbl_8006D5F0(&n, &n, k * dot);
-            E5CC4_deflect(&e->unk_44, up, &c, len, side);
+            lbl_8006D5F0(k * dot, &n, &n);
+            phys_deflect(&e->unk_44, up, &c, len, side);
             if (E5CC4_stop(&n, lim) == 1) {
                 e->unk_138 |= 0x8000;
                 if ((e->unk_138 & 0x8000000) == 0) {
@@ -4203,53 +3978,6 @@ static inline void E5CC4_land(PhysObj *e, Vec3 *up, Vec3 *push) {
     }
 }
 
-static inline void E5CC4_move(PhysObj *e) {
-    f32 len;
-    f32 dot;
-    f32 push;
-    f32 side;
-    f32 k;
-    Vec3 tmp;
-    Vec3 c;
-    Vec3 f;
-    Vec3 s;
-    Vec3 g;
-
-    if ((e->unk_138 & 8) == 0) {
-        psvec_scale(&e->unk_128, -0.0027222223579883575f * e->unk_1C, &g);
-        psvec_add(&e->unk_2C, &g, &e->unk_2C);
-    }
-    if (0.0f != e->unk_28 && (e->unk_138 & 0x100) == 0) {
-        psvec_scale(&e->unk_44, -e->unk_28, &f);
-        psvec_add(&e->unk_2C, &f, &e->unk_2C);
-        psvec_scale(&e->unk_6C, -E5CC4_min1(e->unk_28 / e->unk_1C), &s);
-        psvec_add(&e->unk_6C, &s, &e->unk_6C);
-    }
-    fn_1_DE4B0(e, &lbl_1_bss_7B150);
-    if ((e->unk_138 & 0x8000) != 0) {
-        len = lbl_8006D0B4(phys_vec_sq_len(&e->unk_2C));
-        if ((e->unk_138 & 0x10000000) == 0 || 0.0f != len) {
-            dot = lbl_8006D534(&e->unk_2C, &lbl_1_bss_7B150);
-            if (!(dot > 0.0f)) {
-                k = -(((e->unk_138 & 0x10000000) != 0) ? e->unk_20 : e->unk_24);
-                push = dot * (k * len);
-                side = lbl_8006D0B4(1.0f - dot * dot);
-                E5CC4_deflect(&e->unk_2C, &lbl_1_bss_7B150, &c, len, side);
-                fn_80008BA8(&e->unk_2C, &c, 12);
-                if ((e->unk_138 & 0x10000000) != 0) {
-                    lbl_8006D5F0(&e->unk_2C, &tmp, -push);
-                } else {
-                    lbl_8006D5F0(&e->unk_44, &tmp, -push);
-                }
-                psvec_add(&tmp, &e->unk_2C, &e->unk_2C);
-            }
-        }
-    }
-    if ((e->unk_138 & 0x2000) == 0) {
-        psvec_scale(&e->unk_2C, 1.0f / e->unk_1C, &e->unk_38);
-        psvec_add(&e->unk_44, &e->unk_38, &e->unk_44);
-    }
-}
 
 void fn_1_E5CC4(PhysObj *objs, s16 count) {
     Vec3 up = {0.0f, 1.0f, 0.0f}; /* unused; retail keeps its image */
@@ -4309,13 +4037,13 @@ void fn_1_E5CC4(PhysObj *objs, s16 count) {
             if ((lbl_1_bss_9F8[0].held.analog >> 8) & 1) {
                 fn_1_E1A00(e, (u8 *)"Favpwr");
                 E5CC4_place(e, 3.0f * (e->unk_84 * e->unk_F4.x), 5);
-                e->unk_44.z = (E5CC4_rand() % 10) / 50.0f;
-                e->unk_44.y = (E5CC4_rand() % 10) / 50.0f;
-                e->unk_44.x = (E5CC4_rand() % 10) / 50.0f;
+                e->unk_44.z = (rand15() % 10) / 50.0f;
+                e->unk_44.y = (rand15() % 10) / 50.0f;
+                e->unk_44.x = (rand15() % 10) / 50.0f;
                 e->unk_138 &= ~8ULL;
-                e->unk_6C.x = 0.01745329238474369f * (E5CC4_rand() % 20 + 1);
-                e->unk_6C.y = 0.01745329238474369f * (E5CC4_rand() % 20 + 1);
-                e->unk_6C.z = 0.01745329238474369f * (E5CC4_rand() % 20 + 1);
+                e->unk_6C.x = 0.01745329238474369f * (rand15() % 20 + 1);
+                e->unk_6C.y = 0.01745329238474369f * (rand15() % 20 + 1);
+                e->unk_6C.z = 0.01745329238474369f * (rand15() % 20 + 1);
             } else if ((lbl_1_bss_9F8[1].held.buttons >> 11) & 1) {
                 fn_1_E1A00(e, (u8 *)"Favpwr");
                 e->unk_138 |= 8;
@@ -4331,15 +4059,14 @@ void fn_1_E5CC4(PhysObj *objs, s16 count) {
         if ((mover->unk_138 & 2) != 0) {
             continue;
         }
-        E5CC4_move(mover);
+        phys_move(mover, &lbl_1_bss_7B150);
     }
 
     if (lbl_1_bss_7B14E == 0) {
         fn_1_E57FC(objs, 0);
         fn_1_E5988(objs, &lbl_1_bss_7B15C);
     } else if (lbl_1_bss_7B14E == 1) {
-        lbl_8006D5F0(&lbl_1_bss_7B15C, &lbl_1_bss_7B16C,
-                     -lbl_1_bss_7B168);
+        lbl_8006D5F0(-lbl_1_bss_7B168, &lbl_1_bss_7B15C, &lbl_1_bss_7B16C);
         fn_1_E57FC(objs, &lbl_1_bss_7B16C);
         lbl_1_bss_7B14E = 2;
     }
@@ -4492,14 +4219,6 @@ void fn_1_E733C(u8 *obj, s16 count) {
 #endif  // GAME_MAIN_REL_PHYS_TYPES_H
 
 
-typedef struct {
-    u8 pad_0[0x2C4];
-    s16 unk_2C4;
-    u8 pad_2C6[0x1A];
-    f32 unk_2E0;
-    u8 pad_2E4[0xC];
-    s16 unk_2F0;
-} PhysDebugState;
 
 void fn_1_E7524(PhysDebugObj *obj) {
     const char *words[5] = {"e", "m", "u", "mu", "k"};
@@ -4578,30 +4297,6 @@ typedef struct {
 } E7764Entry;
 
 
-static inline s16 E7764Count(s16 id) {
-    switch (id) {
-    case 0: return lbl_1_bss_7AE8C;
-    case 1: return lbl_1_bss_7AE94;
-    case 2: return lbl_1_bss_7AE9C;
-    case 3: return lbl_1_bss_7AEA4;
-    case 4: return lbl_1_bss_7AEAC;
-    case 5: return lbl_1_bss_7AEB4;
-    default: return -1;
-    }
-}
-
-static inline E7764Entry *E7764Base(s16 id) {
-    switch (id) {
-    case 0: return (void *)lbl_1_bss_7AE88;
-    case 1: return (void *)lbl_1_bss_7AE90;
-    case 2: return (void *)lbl_1_bss_7AE98;
-    case 3: return (void *)lbl_1_bss_7AEA0;
-    case 4: return (void *)lbl_1_bss_7AEA8;
-    case 5: return (void *)lbl_1_bss_7AEB0;
-    default: return 0;
-    }
-}
-
 static inline void E7764Place(E7764Entry *e, f32 scale) {
     f32 k = 5.0f;
 
@@ -4619,8 +4314,8 @@ static inline void E7764Loop1(void) {
     E7764Entry *e;
 
     for (group = 0; group < 6; group++) {
-        count = E7764Count(group);
-        e = E7764Base(group);
+        count = fn_1_E5430(group);
+        e = (E7764Entry *)fn_1_E54A8(group, 0);
         for (j = 0; j < count; j++, e++) {
             fn_1_E1A00((PhysObj *)e, name);
         }
@@ -4681,7 +4376,7 @@ void fn_1_E7764(void) {
     fn_1_E1C10();
     E7764Loop1();
     for (i = 0; i < 6; i++) {
-        n = E7764Count(i);
+        n = fn_1_E5430(i);
         switch (i) {
         case 0: e = (void *)lbl_1_bss_7AE88; break;
         case 1: e = (void *)lbl_1_bss_7AE90; break;
@@ -4696,8 +4391,8 @@ void fn_1_E7764(void) {
         }
     }
     for (n = 0; n < 6; n++) {
-        j = E7764Count(n);
-        e = E7764Base(n);
+        j = fn_1_E5430(n);
+        e = (E7764Entry *)fn_1_E54A8(n, 0);
         for (i = 0; i < j; i++, e++) {
             e->unk_138 |= 0x8;
             e->unk_138 &= ~0x40ULL;
@@ -4726,37 +4421,37 @@ void fn_1_E7E00(void) {
     }
     v0 = lbl_1_bss_7AE88;
     if (v0 != 0) {
-    fn_1_46B4(lbl_801A6410, v0, "phys.c", 2647);
+    fn_1_46B4(__OSCurrHeap, (void *)v0, "phys.c", 2647);
     lbl_1_bss_7AE88 = 0;
     lbl_1_bss_7AE8C = 0;
     }
     v1 = lbl_1_bss_7AE90;
     if (v1 != 0) {
-    fn_1_46B4(lbl_801A6410, v1, "phys.c", 2648);
+    fn_1_46B4(__OSCurrHeap, (void *)v1, "phys.c", 2648);
     lbl_1_bss_7AE90 = 0;
     lbl_1_bss_7AE94 = 0;
     }
     v2 = lbl_1_bss_7AE98;
     if (v2 != 0) {
-    fn_1_46B4(lbl_801A6410, v2, "phys.c", 2649);
+    fn_1_46B4(__OSCurrHeap, (void *)v2, "phys.c", 2649);
     lbl_1_bss_7AE98 = 0;
     lbl_1_bss_7AE9C = 0;
     }
     v3 = lbl_1_bss_7AEA0;
     if (v3 != 0) {
-    fn_1_46B4(lbl_801A6410, v3, "phys.c", 2650);
+    fn_1_46B4(__OSCurrHeap, (void *)v3, "phys.c", 2650);
     lbl_1_bss_7AEA0 = 0;
     lbl_1_bss_7AEA4 = 0;
     }
     v4 = lbl_1_bss_7AEA8;
     if (v4 != 0) {
-    fn_1_46B4(lbl_801A6410, v4, "phys.c", 2651);
+    fn_1_46B4(__OSCurrHeap, (void *)v4, "phys.c", 2651);
     lbl_1_bss_7AEA8 = 0;
     lbl_1_bss_7AEAC = 0;
     }
     v5 = lbl_1_bss_7AEB0;
     if (v5 != 0) {
-    fn_1_46B4(lbl_801A6410, v5, "phys.c", 2652);
+    fn_1_46B4(__OSCurrHeap, (void *)v5, "phys.c", 2652);
     lbl_1_bss_7AEB0 = 0;
     lbl_1_bss_7AEB4 = 0;
     }
@@ -4773,30 +4468,6 @@ typedef struct {
     u64 unk_138;
     u8 pad_140[0x68];
 } E7F88Entry;
-static inline s16 E7F88Count(s16 id) {
-    switch (id) {
-    case 0: return lbl_1_bss_7AE8C;
-    case 1: return lbl_1_bss_7AE94;
-    case 2: return lbl_1_bss_7AE9C;
-    case 3: return lbl_1_bss_7AEA4;
-    case 4: return lbl_1_bss_7AEAC;
-    case 5: return lbl_1_bss_7AEB4;
-    default: return -1;
-    }
-}
-
-static inline E7F88Entry *E7F88Base(s16 id) {
-    switch (id) {
-    case 0: return (E7F88Entry *)lbl_1_bss_7AE88;
-    case 1: return (E7F88Entry *)lbl_1_bss_7AE90;
-    case 2: return (E7F88Entry *)lbl_1_bss_7AE98;
-    case 3: return (E7F88Entry *)lbl_1_bss_7AEA0;
-    case 4: return (E7F88Entry *)lbl_1_bss_7AEA8;
-    case 5: return (E7F88Entry *)lbl_1_bss_7AEB0;
-    default: return 0;
-    }
-}
-
 static inline void E7F88Objects(void) {
     s16 i;
     s16 group;
@@ -4805,8 +4476,8 @@ static inline void E7F88Objects(void) {
 
     fn_1_9C724();
     for (group = 0; group < 6; group++) {
-        count = E7F88Count(group);
-        entry = E7F88Base(group);
+        count = fn_1_E5430(group);
+        entry = (E7F88Entry *)fn_1_E54A8(group, 0);
         if (entry != 0 && entry->unk_A == 4 && (entry->unk_138 & 0x80000000000ULL) == 0) {
             fn_80077E0C(*(void **)((u8 *)*(void **)((u8 *)*(void **)(lbl_1_bss_3BE0->unk_54 +
                 (entry->unk_E << 6) + 8) + 8) + 8));
@@ -4883,30 +4554,6 @@ typedef struct {
     u16 unk_1C;
     u8 pad_1E[0x32];
 } E828CButtons;
-static inline s16 E828CCount(s16 id) {
-    switch (id) {
-    case 0: return lbl_1_bss_7AE8C;
-    case 1: return lbl_1_bss_7AE94;
-    case 2: return lbl_1_bss_7AE9C;
-    case 3: return lbl_1_bss_7AEA4;
-    case 4: return lbl_1_bss_7AEAC;
-    case 5: return lbl_1_bss_7AEB4;
-    default: return -1;
-    }
-}
-
-static inline u8 *E828CBase(s16 id) {
-    switch (id) {
-    case 0: return (void *)lbl_1_bss_7AE88;
-    case 1: return (void *)lbl_1_bss_7AE90;
-    case 2: return (void *)lbl_1_bss_7AE98;
-    case 3: return (void *)lbl_1_bss_7AEA0;
-    case 4: return (void *)lbl_1_bss_7AEA8;
-    case 5: return (void *)lbl_1_bss_7AEB0;
-    default: return 0;
-    }
-}
-
 #define BUTTONS ((E828CButtons *)&lbl_1_bss_9F8)
 
 void fn_1_E828C(void) {
@@ -4914,7 +4561,7 @@ void fn_1_E828C(void) {
     f32 mtx[3][4];
     s16 group;
 
-    lbl_1_bss_7B178 += 5.0f * lbl_1_bss_BF0[8];
+    lbl_1_bss_7B178 += 5.0f * lbl_1_bss_BF0[1].stickX;
     lbl_1_bss_7B178 = (lbl_1_bss_7B178 + 360) % 360;
     lbl_8006D7DC(&lbl_1_data_3E184);
     mathutil_mtxA_rotate_z(182.04444885253906f * lbl_1_bss_7B178);
@@ -4925,7 +4572,7 @@ void fn_1_E828C(void) {
         lbl_1_bss_7B178 = 0;
     }
     for (group = 0; group < 6; group++) {
-        fn_1_E733C(E828CBase(group), E828CCount(group));
+        fn_1_E733C((u8 *)fn_1_E54A8(group, 0), fn_1_E5430(group));
     }
     {
         Vec3 offset = {50.0f, 0.0f, 0.0f};
@@ -4961,7 +4608,7 @@ void fn_1_E828C(void) {
         lbl_1_bss_7B168 -= 0.1f;
     }
     for (group = 0; group < 6; group++) {
-        fn_1_E5CC4((PhysObj *)E828CBase(group), E828CCount(group));
+        fn_1_E5CC4((PhysObj *)(u8 *)fn_1_E54A8(group, 0), fn_1_E5430(group));
     }
 }
 
@@ -4987,7 +4634,7 @@ u32 fn_1_E86FC(StringValueTable* table, const char* string) {
     while (count > 0) {
         u32 length;
 
-        if (strstr((u8 *)entry->string, (const u8 *)string) != 0) {
+        if (strstr((const char *)entry->string, (const char *)string) != 0) {
             length = strlen(string);
             if (entry->string[length] == 0) {
                 length++;
@@ -5054,82 +4701,10 @@ void fn_1_E87FC(E87FCObj *obj) {
 /* fzgx-tu: fn_1_E8938 */
 #include "game/main_rel/phys_types.h"
 extern PhysScreenState lbl_1_bss_7AEB8;
-/* (*((fn_1_E8938_Obj_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)): .bss size 0x14C, referenced by 87 functions, shape {'object': 253} */
-/* object reached through ((fn_1_E8938_Obj_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)->unk_A4 */
 typedef struct {
 u8 pad_0[0x19];
 u8 unk_19; /* 1 loads, 0 stores */
 } fn_1_E8938_Obj_1_bss_8B3A0_AtA4;
-typedef struct {
-s16 unk_0; /* 12 loads, 2 stores */
-u8 pad_2[0x2];
-s16 unk_4; /* 13 loads, 0 stores */
-u8 pad_6[0x2];
-s16 unk_8; /* 7 loads, 2 stores */
-u8 pad_A[0x4];
-s16 unk_E; /* 24 loads, 0 stores */
-u8 pad_10[0x4];
-u8 unk_14; /* 7 loads, 2 stores */
-u8 pad_15[0x19];
-s16 unk_2E; /* 1 loads, 0 stores */
-u8 pad_30[0x5C];
-s16 unk_8C; /* 2 loads, 0 stores */
-u8 pad_8E[0x2];
-s16 unk_90; /* 15 loads, 0 stores */
-s16 unk_92; /* 1 loads, 0 stores */
-u32 unk_94; /* 60 loads, 3 stores */
-u8 pad_98[0x6];
-u8 unk_9E; /* 7 loads, 0 stores */
-u8 unk_9F; /* 8 loads, 3 stores */
-u8 pad_A0[0x4];
-fn_1_E8938_Obj_1_bss_8B3A0_AtA4 *unk_A4; /* 4 loads, 0 stores */
-u8 pad_A8[0x8];
-s16 unk_B0; /* 1 loads, 1 stores */
-s16 unk_B2; /* 1 loads, 1 stores */
-u8 pad_B4[0xC];
-s16 unk_C0; /* 2 loads, 4 stores */
-s16 unk_C2; /* 2 loads, 4 stores */
-u8 pad_C4[0xC];
-s16 unk_D0; /* 1 loads, 2 stores */
-s16 unk_D2; /* 1 loads, 2 stores */
-u8 pad_D4[0xC];
-u32 unk_E0; /* 0 loads, 2 stores */
-u32 unk_E4; /* 0 loads, 1 stores */
-u32 unk_E8; /* 0 loads, 1 stores */
-u32 unk_EC; /* 0 loads, 1 stores */
-u32 unk_F0; /* 2 loads, 2 stores */
-u32 unk_F4; /* 0 loads, 1 stores */
-u32 unk_F8; /* 0 loads, 1 stores */
-u32 unk_FC; /* 0 loads, 1 stores */
-u32 unk_100; /* 2 loads, 2 stores */
-u32 unk_104; /* 0 loads, 1 stores */
-u32 unk_108; /* 0 loads, 1 stores */
-u32 unk_10C; /* 0 loads, 1 stores */
-u32 unk_110; /* 2 loads, 2 stores */
-u32 unk_114; /* 0 loads, 1 stores */
-u32 unk_118; /* 0 loads, 1 stores */
-u32 unk_11C; /* 0 loads, 1 stores */
-u32 unk_120; /* 0 loads, 2 stores */
-u32 unk_124; /* 1 loads, 2 stores */
-u8 unk_128; /* 0 loads, 1 stores */
-u8 unk_129; /* 1 loads, 2 stores */
-u8 pad_12A[0x2];
-s16 unk_12C; /* 4 loads, 0 stores */
-s16 unk_12E; /* 1 loads, 0 stores */
-s16 unk_130; /* 1 loads, 0 stores */
-s16 unk_132; /* 1 loads, 0 stores */
-s16 unk_134; /* 1 loads, 0 stores */
-s16 unk_136; /* 1 loads, 0 stores */
-s16 unk_138; /* 1 loads, 0 stores */
-s16 unk_13A; /* 1 loads, 0 stores */
-s16 unk_13C; /* 1 loads, 0 stores */
-u8 pad_13E[0x2];
-u32 unk_140; /* 3 loads, 0 stores */
-u8 pad_144[0x2];
-s16 unk_146; /* 4 loads, 0 stores */
-s16 unk_148; /* 2 loads, 0 stores */
-u8 pad_14A[0x2];
-} fn_1_E8938_Obj_1_bss_8B3A0;
 /* ((fn_1_E8938_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0): .bss size 0x4, referenced by 77 functions, shape {'object': 259, 'pointer': 61} */
 typedef struct {
 u32 unk_0; /* 7 loads, 0 stores */
@@ -5303,7 +4878,7 @@ f32 depth;
 f32 f;
 p_lbl_1_bss_7AE88=(PhysTables *)&lbl_1_bss_7AE88;
 
-t0=((Sig_fn_1_24F10_Fn_1_24F10 *)fn_1_86254(((fn_1_E8938_Obj_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)->unk_9E));
+t0=((Sig_fn_1_24F10_Fn_1_24F10 *)fn_1_86254(lbl_1_bss_8B3A0.port));
 v0=0;
 v1=0;
 v2=t0;
@@ -5407,15 +4982,16 @@ fn_80074918(1,1,1);
 return 0;
 }
 
-/* WARNING: compiler-diff device, not original code: retail .data ends with two model names that no
+/* LOST CODE (docs/LOST_CODE.md): a function that named two models is gone. Only the two names are left.
+ * STRIPPED-FUNCTION STAND-IN, not original code: retail .data ends with two model names that no
  * remaining function reads (a stripped variant of fn_1_E8938); this stand-in emits them and is stripped. */
 static void phys_stripped_model_names(char *name) {
     strcpy(name, "BIGROCK02");
     strcpy(name, "C38_ROAD02");
 }
 
-/* fzgx-tu: fn_1_E95B4 */
-void fn_1_E95B4(void) {
+/* fzgx-tu: PhysShadowPreRend */
+void PhysShadowPreRend(void) {
     Camera *camera;
     f32 camera_y;
 
@@ -5439,9 +5015,11 @@ void fn_1_E95B4(void) {
     fn_1_8D1C8(lbl_1_bss_7AEB8.block.unk_20C, (void (*)(void))fn_1_E8938, 0);
 }
 
-/* WARNING: compiler-diff device, not original code: stripped-function stand-ins. Retail's .rodata ends with a
+/* LOST CODE (docs/LOST_CODE.md): two functions that seem to draw debug lines are gone. Only a vector, colours and a
+ * size are left.
+ * STRIPPED-FUNCTION STAND-IN, not original code: stripped-function stand-ins. Retail's .rodata ends with a
  * {0, 0, 1} vector, six green colours, 200.0f and a yellow colour that no function of the TU reads: the locals of
- * functions the linker stripped after fn_1_E95B4. These stand-ins create them in place and are stripped too. */
+ * functions the linker stripped after PhysShadowPreRend. These stand-ins create them in place and are stripped too. */
 static void phys_stripped_axis(Vec3 *axis, PhysColor *colors, f32 *size) {
     Vec3 z = {0.0f, 0.0f, 1.0f};
     PhysColor green[6] = {{0x00, 0xFF, 0x00, 0x00}, {0x00, 0xFF, 0x00, 0x00}, {0x00, 0xFF, 0x00, 0x00},

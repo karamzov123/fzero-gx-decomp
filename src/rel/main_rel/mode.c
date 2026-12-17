@@ -1,6 +1,7 @@
 #include "types.h"
+#include "dolphin/os/OSError.h"
 #include "version.h"
-
+#include "game/system_cursor.h"
 typedef void (*Fn)(void);
 typedef struct { u32 name[8]; Fn f20; Fn f24; Fn f28; } T28;
 typedef struct { u32 name[8]; Fn f20; Fn f24; Fn f28; Fn f2c; } T30;
@@ -10,8 +11,7 @@ extern void fn_1_3C98(void);
 extern void fn_1_3CC4(void);
 extern u32 camera_set_state_flag(u32);
 extern u32 fn_1_D31E0(u32);
-extern u32 OSReport(const char *, ...);
-extern u32 lbl_801A66C0;
+#include "game/game_main.h"
 
 extern void fn_1_A96FC(void);
 extern void fn_1_A9764(void);
@@ -323,7 +323,7 @@ T28 lbl_1_data_7C0[VERSION_SELECT(200, 201, 200)] = {
     { { 0x534D445FU, 0x494E545FU, 0x424F5454U, 0x4F4D0000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U }, fn_1_12B4, fn_1_12FC, fn_1_1300 },
 };
 
-u8 lbl_1_bss_970[8];
+SystemCursor lbl_1_bss_970;
 
 void fn_1_E9C(void) {
     lbl_1_bss_960 = -1;

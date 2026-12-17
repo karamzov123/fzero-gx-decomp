@@ -1,4 +1,9 @@
 #include "types.h"
+#include "rel/main_rel/load_api.h"
+#include "dol/gxutil.h"
+#include "dol/mathutil.h"
+#include "msl/string.h"
+#include "rel/main_rel/heap.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
 
@@ -12,10 +17,10 @@ typedef struct {
 typedef f32 ObjPutMtx[3][4];
 
 /* The game's shared work block; only the fields this TU uses are named. */
-typedef struct {
-    u8 unk_0[0xE0];
-    ObjPutMtx lights[4];
-} ObjPutWork;
+
+
+
+
 
 typedef struct {
     u8 r, g, b, a;
@@ -77,34 +82,26 @@ typedef struct {
     u8 unk_4[0xC];
 } ObjPutLights;
 
-extern ObjPutWork *lbl_801A66CC;
-extern void *lbl_801A6410;
+#include "game/scene_work.h"
 extern void fn_800777D4(void);
 extern void fn_80072808(void);
 extern u32 fn_80070DE0(u32);
 extern u32 fn_80070DF0(u32);
-extern void *memset(void *, int, u32);
 extern void fn_800749B0(s32 index, void *mtx);
 extern void fn_800780A4(ObjPutObject *obj);
 extern void *fn_1_5448C(ObjPutVec *pos);
 extern void *fn_1_54448(s32 index);
 extern void *fn_1_548AC(s32 size);
 extern void fn_1_5489C(void *entry, void *node);
-extern void lbl_8006DB74(ObjPutMtx mtx);
-extern void lbl_8006DBAC(ObjPutMtx mtx);
-extern void lbl_8006DD14(void *src, void *dst);
-extern void lbl_8006D784(void *mtx);
 extern u16 fn_1_7BE94(void);
 extern void fn_1_7BEAC(u16 value);
 extern s32 fn_1_54F5C(ObjPutVec *center, f32 radius, f32 scale);
-extern void fn_80072558(void);
 extern void fn_80077E7C(ObjPutObject *obj);
 extern void fn_80077F8C(ObjPutObject *obj);
 extern void fn_800781B8(ObjPutObject *obj);
 extern void fn_80074CF4();
 extern void fn_80074B40(ObjPutColor *color);
 extern void fn_80074C74(ObjPutColor *color);
-extern void fn_80074918(u8 compareEnable, int compareFunc, u8 updateEnable);
 extern void fn_80077B04(f32 value);
 extern void fn_80077BBC(u8 value);
 extern void GXSetDstAlpha(u8 enable, u8 alpha); /* GXSetDstAlpha */
@@ -112,14 +109,7 @@ extern void fn_80074A7C(u32 value);
 extern void fn_80077BAC(u32 value);
 extern void fn_80071ED4(u8 type, f32 start, f32 end); /* fog parameters (avdisp) */
 extern void fn_80072014(ObjPutColor *color);
-extern void fn_800720B0(int enable);
 extern void fn_80070D60(void *callbacks);
-extern void fn_1_45730(void);
-extern void fn_1_45B2C(void);
-extern void fn_1_458A0(void);
-extern void fn_1_45850(void);
-extern void fn_1_45D0(void *heap, void *ptr, char *file, int line);
-extern void fn_1_46B4(void *heap, void *ptr, char *file, int line);
 
 void fn_1_55210(ObjPutObject *obj);
 void fn_1_556B8(ObjPutObject *obj);
@@ -135,11 +125,11 @@ void fn_1_56554(void);
 u8 *fn_1_565E8(void);
 void fn_1_565F4(void);
 void fn_1_565F8(void);
-void fn_1_56664(void *ptr);
+void *fn_1_56664(u32 size);
 void fn_1_566A0(void *ptr);
 void fn_1_566EC(int enable, u8 alpha);
 
-void *lbl_1_bss_6C798;
+OSHeapHandle lbl_1_bss_6C798;
 u32 lbl_1_bss_6C79C;
 f32 lbl_1_bss_6C7A0;
 ObjPutState lbl_1_bss_6C7A4;
@@ -167,7 +157,7 @@ static inline void init_state(ObjPutState *state) {
 
 /* Initialises the module (called by _prolog). */
 void fn_1_55118(void) {
-    lbl_1_bss_6C798 = lbl_801A6410;
+    lbl_1_bss_6C798 = __OSCurrHeap;
     fn_800777D4();
     fn_1_565F8();
     fn_80072808();
@@ -717,22 +707,22 @@ void fn_1_565F8(void) {
     void (*callbacks[6])(void);
 
     callbacks[0] = (void (*)(void))fn_1_565E8;
-    callbacks[1] = fn_1_45730;
-    callbacks[2] = fn_1_45B2C;
-    callbacks[3] = fn_1_458A0;
-    callbacks[4] = fn_1_45850;
+    callbacks[1] = (void (*)(void))fn_1_45730;
+    callbacks[2] = (void (*)(void))fn_1_45B2C;
+    callbacks[3] = (void (*)(void))fn_1_458A0;
+    callbacks[4] = (void (*)(void))fn_1_45850;
     callbacks[5] = fn_1_565F4;
     fn_80070D60(callbacks);
 }
 
 /* Allocation callback: allocates from the module heap. */
-void fn_1_56664(void *ptr) {
-    fn_1_45D0(lbl_801A6410, ptr, "objput.c", 1273);
+void *fn_1_56664(u32 size) {
+    return fn_1_45D0(__OSCurrHeap, size, "objput.c", 1273);
 }
 
 /* Free callback. */
 void fn_1_566A0(void *ptr) {
-    fn_1_46B4(lbl_801A6410, ptr, "objput.c", 1281);
+    fn_1_46B4(__OSCurrHeap, ptr, "objput.c", 1281);
 }
 
 u32 fn_1_566DC(void) {

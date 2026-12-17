@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 
 u32 RNARES_GetBufSize(u32 arg0) {
     u32 v0;
@@ -20,8 +21,6 @@ typedef struct RNAResource {
 extern u32 ARAlloc(u32 length);
 extern u32 ARFree(u32 *length);
 extern void RNAERR_CallErrFunc(const char *message);
-extern void *memset(void *, int, u32);
-
 /* Zero-initialized, so -sdata 0 keeps them in .bss ahead of the handle table, in this order. */
 u32 lbl_80192BD0 = 0;   /* RNARES_Init reference count */
 u32 lbl_80192BD4 = 0;   /* nonzero: the caller supplied the ARAM area */
@@ -84,38 +83,22 @@ void RNARES_Finish(void) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off and the fzgx_value
- * carrier keep the 0x1000 store in its own register. */
-#pragma opt_propagation off
 void RNARES_Init(void) {
-    u32 off;
-    u32 fzgx_value;
-    u32 addr;
+    int i;
+    RNAResource *resource;
+
     if (lbl_80192BD0 == 0) {
-        u32 i;
-        u32 n;
-        u32 base;
-        RNAResource *e;
         if (lbl_80192BD4 == 0) {
             lbl_80192BD8 = 32;
             lbl_80192BDC = 0x40000;
             lbl_80192BE0 = ARAlloc(0x40000);
         }
         memset(lbl_80192BE4, 0, sizeof(lbl_80192BE4));
-        n = lbl_80192BD8;
-        base = lbl_80192BE0;
-        off = 0;
-        e = lbl_80192BE4;
-        i = 0;
-        for (; n > i; n--) {
-            addr = base + off;
-            e->buffer = addr >> 1;
-            fzgx_value = 0x1000;
-            e->size = fzgx_value;
-            off += 0x2000;
-            e++;
+        for (i = 0; i < lbl_80192BD8; i++) {
+            resource = &lbl_80192BE4[i];
+            resource->buffer = (lbl_80192BE0 + i * 0x2000U) >> 1;
+            resource->size = 0x1000;
         }
     }
     lbl_80192BD0++;
 }
-#pragma opt_propagation reset

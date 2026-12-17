@@ -1,14 +1,22 @@
 #include "dol/av_model_archive.h"
+#include "game/scene_models.h"
+#include "rel/main_rel/objput_api.h"
+#include "dol/gxutil.h"
+#include "font.h"
+#include "dol/mathutil.h"
+#include "dol/mem_util.h"
+#include "msl/stdio.h"
+#include "rel/main_rel/heap.h"
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
+#include "game/pad.h"
 #include "game/vec3.h"
 #include "mathutil.h"
 #include "mathutil_vec_distance_sq.h"
 #include "rel/main_rel/globals.h"
-#include "dolphin/hw_regs.h"
 #include "dolphin/gx.h"
 #include "fpscr.h"
 
@@ -47,13 +55,7 @@ typedef struct {
     u32 unk_28; u32 unk_2C;
 } Obj_1_bss_85250;
 
-typedef struct { u8 pad_0[0x8]; u16 unk_8; u8 pad_A[0xE]; } Obj_1_bss_D58_Cloth;
-typedef struct { u8 pad_0[0x20]; void *unk_20; } Obj_1_bss_38454_Sub;
-typedef struct { u8 pad_0[0x8]; Obj_1_bss_38454_Sub *unk_8; } Obj_1_bss_38454_Cloth;
-
 typedef struct Point1024C4 { u8 pad[0x10]; Vec3 pos; } Point1024C4;
-struct fn_1_10240C_lbl_801A6410 { u32 unk_0; };
-struct fn_1_101AE8_lbl_801A6410 { u32 unk_0; };
 struct fn_1_101BC4_Copy12 { u32 a[3]; };
 struct Obj1024F8 { u8 pad_0[0x4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20; };
 struct fn_1_101BC4_Sig_fn_80077B14_fn_80077B14_Arg0 { u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20; };
@@ -62,50 +64,26 @@ typedef Vec3 fn_1_102750_Vec;
 typedef struct { u8 pad_0[0x10]; fn_1_102750_Vec unk_10; } fn_1_102750_Camera;
 typedef Vec3 fn_1_102C08_Vec;
 
-extern u32 lbl_801A6410;
-extern void fn_80008BA8(u32, u32, u32);
-extern Obj_1_bss_D58_Cloth lbl_1_bss_D58;
-extern Obj_1_bss_38454_Cloth *lbl_1_bss_38454;
-extern f32 lbl_1_bss_BF0[32];
-extern u32 lbl_801A66A0;
+#include "game/pad_state.h"
+#include "game/game_main.h"
 
-extern int sprintf(char *, const char *, ...);
 extern u32 fn_1_435C(u32 value);
 extern void fn_1_3F8C(char *, void *, void *, s32);
-extern u32 fn_1_46B4(u32, u32, void *, u32);
-extern u32 fn_1_45D0(u32, u32, void *, u32);
-extern u32 fn_1_4630();
 extern void fn_1_41A8(void);
 extern void fn_800711A8(void *);
 extern void fn_80071718(void *);
 extern u32 fn_80077B14(void *);
 extern void *fn_80077B64(void *);
-extern void fn_80008BEC(void *dest, int value, u32 size);
-extern void fn_1_49410(void);
-extern void fn_1_496FC(f32, f32);
-extern void fn_1_4AE0C(const char *, ...);
 extern void fn_1_A8EB0(s32, s32);
 extern void fn_1_A8DD4(const char *, ...);
-extern void lbl_8006DCA4(void);
-extern void lbl_8006E0A4(fn_1_1018BC_Vec *);
-extern void lbl_8006E14C(f32);
-extern void fn_80072558(void);
-extern void fn_1_556B8(void *);
 extern void fn_1_57714(u32);
 extern void fn_1_57720(u32, u32, u32, u32);
 extern void fn_1_57BBC(fn_1_1018BC_Vertex *, fn_1_1018BC_Vertex *);
 extern void *camera_get_state_object(void);
 extern f32 lbl_8006D188(u32);
 extern f32 lbl_8006D118(f32, f32 *);
-extern f32 lbl_8006D0B4(f32);
-extern void lbl_8006D758(void);
-extern void lbl_8006E0B4(f32, f32, f32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DFC4(void *);
-extern void lbl_8006E1B0(fn_1_102C08_Vec *, fn_1_102C08_Vec *);
-
 fn_1_1018BC_Entry lbl_1_data_3EFB8[1] __attribute__((aligned(8))) = { { 0x23, "m_fut2" } };
 u32 lbl_1_data_3F0BC = 1;
 char *lbl_1_data_3F110[3] = {
@@ -209,17 +187,6 @@ u32 unk_2C;
 } fn_1_10161C_Obj_1_bss_85250;
 
 
-typedef struct {
-u16 unk_0;
-u16 unk_2;
-u8 pad_4[0x4];
-u16 unk_8;
-u16 unk_A;
-u8 pad_C[0x4];
-u16 unk_10;
-u16 unk_12;
-u8 pad_14[0x4];
-} fn_1_10161C_Obj_1_bss_D58;
 
 
 
@@ -252,10 +219,6 @@ s32 unk_14;
 fn_1_10161C_CasEntry *unk_18;
 u32 unk_1C;
 } CasState;
-typedef struct {
-u8 pad_0[0x8];
-u16 unk_8;
-} CasInput;
 void fn_1_10161C(void) {
 CasState *st = &(*((CasState *)&(*((fn_1_10161C_Obj_1_bss_85250 *)&lbl_1_bss_85250))));
 CasObj *obj;
@@ -265,10 +228,10 @@ if (obj == ((void *)0) ) {
 return;
 }
 mtx = (CasMtx *)fn_80077B14(obj);
-if (((*((CasInput *)&(*((fn_1_10161C_Obj_1_bss_D58 *)&lbl_1_bss_D58)))).unk_8 >> 4) & 1) {
+if ((lbl_1_bss_D58.pressed.buttons >> 4) & 1) {
 st->unk_0 ^= 1;
 }
-if (((*((CasInput *)&(*((fn_1_10161C_Obj_1_bss_D58 *)&lbl_1_bss_D58)))).unk_8 >> 3) & 1) {
+if ((lbl_1_bss_D58.pressed.buttons >> 3) & 1) {
 st->unk_14 = ((u32)st->unk_14 + 4) % 3;
 if (obj->unk_4 & 0x10) {
 u32 i;
@@ -281,7 +244,7 @@ mtx[st->unk_18[i].unk_4[j]].v = st->unk_18[i].unk_10;
 { CasVec z = { 0.0f, 0.0f, 0.0f }; st->unk_18[i].unk_34 = z; }
 }
 }
-} else if (((*((CasInput *)&(*((fn_1_10161C_Obj_1_bss_D58 *)&lbl_1_bss_D58)))).unk_8 >> 2) & 1) {
+} else if ((lbl_1_bss_D58.pressed.buttons >> 2) & 1) {
 st->unk_14 = ((u32)st->unk_14 + 2) % 3;
 if (obj->unk_4 & 0x10) {
 u32 i;
@@ -311,7 +274,6 @@ break;
 }
 }
 
-#pragma opt_common_subs off
 void fn_1_1018BC(void) {
     fn_1_1018BC_State *st = (fn_1_1018BC_State *)&lbl_1_bss_85250;
     fn_1_1018BC_Camera *cam;
@@ -325,7 +287,7 @@ void fn_1_1018BC(void) {
     if (table == NULL) {
         return;
     }
-    if ((lbl_1_bss_D58.unk_8 & 1) || ((lbl_1_bss_D58.unk_8 >> 1) & 1)) {
+    if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 0) || PAD_BIT(lbl_1_bss_D58.pressed.buttons, 1)) {
         return;
     }
     model = table->unk_8[st->unk_4 * 2];
@@ -342,7 +304,7 @@ void fn_1_1018BC(void) {
     lbl_8006E0A4(&cam->unk_10);
     lbl_8006E14C(0.5f);
     fn_80072558();
-    fn_1_556B8(lbl_1_bss_38454->unk_8->unk_20);
+    fn_1_556B8(lbl_1_bss_38454->entries[4].model);
     lbl_8006DCA4();
     fn_80072558();
     fn_1_556B8(model);
@@ -373,7 +335,6 @@ void fn_1_1018BC(void) {
         fn_1_57BBC(&v[0], &v[1]);
     }
 }
-#pragma opt_common_subs reset
 
 struct fn_1_101AE8_lbl_1_bss_85250 {
     u8 pad_0[0xC];
@@ -391,12 +352,7 @@ void fn_1_101AE8(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     u32 v0;
     u32 v1;
     u32 v2;
-    u32 v3;
-    u32 v4;
-    u32 v5;
     u32 v6;
-    u32 v7;
-    u32 t6, t7;
     p_lbl_1_bss_85250 = (struct fn_1_101AE8_lbl_1_bss_85250 *)&(*((struct fn_1_101AE8_lbl_1_bss_85250 *)&lbl_1_bss_85250));
     fn_1_435C(arg0);
     fn_1_41A8();
@@ -413,37 +369,17 @@ void fn_1_101AE8(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     p_lbl_1_bss_85250->unk_10 = 0;
     }
     v2 = p_lbl_1_bss_85250->unk_18;
-    v5 = arg3;
     if (v2 != 0) {
-    v4 = lbl_801A6410;
-    v5 = 257;
-    t6 = fn_1_46B4(v4, v2, "cloth.c", v5);
-    v4 = t6;
+    fn_1_46B4(__OSCurrHeap, (void *)v2, "cloth.c", 257);
     p_lbl_1_bss_85250->unk_18 = 0;
     }
     v6 = p_lbl_1_bss_85250->unk_20;
-    v7 = v4;
     if (v6 != 0) {
-    v7 = lbl_801A6410;
-    t7 = fn_1_46B4(v7, v6, "cloth.c", 258);
-    v7 = t7;
+    fn_1_46B4(__OSCurrHeap, (void *)v6, "cloth.c", 258);
     p_lbl_1_bss_85250->unk_20 = 0;
     }
 }
 
-/* begin game/main_rel/cloth_types.h (fork-deltawave784/windows-and-types@8c8d7cc3) */
-#ifndef GAME_MAIN_REL_CLOTH_TYPES_H
-#define GAME_MAIN_REL_CLOTH_TYPES_H
-
-// Types (and the externs that name them) of cloth.c, hoisted out of its prologue so that
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-
-
-
-#endif  // GAME_MAIN_REL_CLOTH_TYPES_H
-
-/* end game/main_rel/cloth_types.h */
 
 
 
@@ -469,9 +405,9 @@ void fn_1_101BC4(u32 arg0) {
     f64 v3;
     f64 v5;
     u32 v6;
-    struct { u32 value; } v1;
+    u32 *count;
+    u32 v1;
     u32 v6_2;
-#define v1 v1.value
     u32 v7;
     u32 v8;
     u32 v11;
@@ -510,22 +446,22 @@ void fn_1_101BC4(u32 arg0) {
     if (arg0 != 0) {
         v7 = (u32)p_lbl_1_bss_85250->unk_18;
         if (v7 != 0) {
-            fn_1_46B4(lbl_801A6410, v7, "cloth.c", 281);
+            fn_1_46B4(__OSCurrHeap, (void *)v7, "cloth.c", 281);
             p_lbl_1_bss_85250->unk_18 = 0;
         }
         v8 = (u32)p_lbl_1_bss_85250->unk_20;
         if (v8 != 0) {
-            fn_1_46B4(lbl_801A6410, v8, "cloth.c", 282);
+            fn_1_46B4(__OSCurrHeap, (void *)v8, "cloth.c", 282);
             p_lbl_1_bss_85250->unk_20 = 0;
         }
-        v1 = (u32)fn_80077B64((struct Sig_fn_80077B64_fn_80077B64_Arg0 *)arg0);
+        count = fn_80077B64((struct Sig_fn_80077B64_fn_80077B64_Arg0 *)arg0);
         v2 = fn_80077B14( (struct Obj1024F8 *)((struct fn_1_101BC4_Sig_fn_80077B14_fn_80077B14_Arg0 *)arg0));
         p_lbl_1_bss_85250->unk_18 = (Obj_1_bss_85250_At18 *)
-            fn_1_4630(lbl_801A6410, *(u32 *)v1 * 68, "cloth.c", 287);
+            fn_1_4630(__OSCurrHeap, *count * 68, "cloth.c", 287);
         v3 = 1e-07;
         v4 = 0;
         p_lbl_1_bss_85250->unk_1C = 0;
-        while (v4 < *(u32 *)v1) {
+        while (v4 < *count) {
             v10 = (u32)p_lbl_1_bss_85250->unk_18;
             v0 = p_lbl_1_bss_85250->unk_1C;
             v14 = -1;
@@ -681,7 +617,7 @@ void fn_1_101BC4(u32 arg0) {
         v49 = v47 * (v48 + 1) + v48 * (v47 + 1);
         p_lbl_1_bss_85250->unk_24 = v49;
         p_lbl_1_bss_85250->unk_20 = (Obj_1_bss_85250_At20 *)
-            fn_1_4630(lbl_801A6410, v49 * 24, "cloth.c", 433);
+            fn_1_4630(__OSCurrHeap, v49 * 24, "cloth.c", 433);
         v2 = 0;
         v4 = (u32)p_lbl_1_bss_85250->unk_18;
         v6_2 = 0;
@@ -743,11 +679,11 @@ void fn_1_101BC4(u32 arg0) {
 
 void fn_1_10240C(u32 arg0, u32 arg1, s32 arg2) {
     u32 t0;
-    t0 = fn_1_45D0((u32)lbl_801A6410, arg2, "cloth.c", 561);
-    fn_80008BA8(t0, arg0, arg2);
-    fn_80008BA8(arg0, arg1, arg2);
-    fn_80008BA8(arg1, t0, arg2);
-    fn_1_46B4(lbl_801A6410, t0, "cloth.c", 565);
+    t0 = (u32)fn_1_45D0(__OSCurrHeap, arg2, "cloth.c", 561);
+    fn_80008BA8((void *)t0, (const void *)arg0, arg2);
+    fn_80008BA8((void *)arg0, (const void *)arg1, arg2);
+    fn_80008BA8((void *)arg1, (const void *)t0, arg2);
+    fn_1_46B4(__OSCurrHeap, (void *)t0, "cloth.c", 565);
 }
 
 
@@ -1055,7 +991,7 @@ struct Sig_fn_80077B14_fn_80077B14_Arg0;
  * function reuses the literals 0.0f (0x784C) and 1.0f (0x7888) and fn_1_102750's constants (0x78A0-0x78B4) */
 
 /* Cloth test mode 2 ("guruguru (spinning) mode (PAD1)" in the mode-name table), run by fn_1_10161C's switch on
- * unk_14: builds a matrix that turns by port 1's axis values (lbl_1_bss_BF0 port 1, values 2 and 3) between the
+ * unk_14: builds a matrix that turns by port 1's C-stick (lbl_1_bss_BF0[1].substickX and substickY) between the
  * calls with (16.4, 0.75, 0) and (-16.4, -0.75, 0), steps the nodes of kind 1 with bit 0 clear as mode 1 does,
  * places every other node at its unk_28 point through that matrix, applies the edges, stores each node's
  * displacement this step in unk_34 and copies all positions into the model's vertices */
@@ -1071,8 +1007,8 @@ void fn_1_102C08(void) {
 
     lbl_8006D758();
     lbl_8006E0B4(16.4f, 0.75f, 0.0f);
-    mathutil_mtxA_rotate_y(32768.0f * lbl_1_bss_BF0[10]);
-    mathutil_mtxA_rotate_z(32768.0f * lbl_1_bss_BF0[11]);
+    mathutil_mtxA_rotate_y(32768.0f * lbl_1_bss_BF0[1].substickX);
+    mathutil_mtxA_rotate_z(32768.0f * lbl_1_bss_BF0[1].substickY);
     lbl_8006E0B4(-16.4f, -0.75f, 0.0f);
     lbl_8006DB74(mtx);
     model = st->unk_10->unk_8[st->unk_4 * 2];

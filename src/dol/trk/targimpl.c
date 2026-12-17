@@ -1,5 +1,6 @@
 /* Built with -use_lmw_stmw on (MetroTRK's library setting, on every C unit in src/dol/trk). */
 #include "types.h"
+#include "msl/string.h"
 #include "version.h"
 
 typedef enum {
@@ -204,11 +205,9 @@ typedef struct memRange {
 u16 TRK_saved_exceptionID = 0;
 TRKState gTRKState;
 ProcessorState_PPC gTRKCPUState;
-#pragma explicit_zero_data on
 u8 gTRKRestoreFlags[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
 TRKExceptionStatus gTRKExceptionStatus = {{0, 0, 0}, TRUE, FALSE};
 TRKStepStatus lbl_8015B884 = {FALSE, 0, 0, 0, 0};
-#pragma explicit_zero_data reset
 u8 lbl_801A5624[20];
 
 const memRange lbl_80095B20[1] = {{NULL, (u8 *)-1, TRUE, TRUE}};
@@ -224,7 +223,6 @@ extern u32 HandlePositionFileSupportRequest(u32, s32 *, u32, s32 *);
 extern u32 TRKSuppAccessFile(u32, u32, u32 *, s32 *, u32, u32);
 extern void TRK_flush_cache(u32, u32);
 extern u32 MWTRACE(u32, ...);
-extern void *memset(void *, s32, u32);
 extern void TRKAppendBuffer_ui8(u32, void *, u32);
 extern s32 TRKDoNotifyStopped(s32);
 extern int TRKAppendBuffer1_ui64(TRKBuffer *, u64);

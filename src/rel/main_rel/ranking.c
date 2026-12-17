@@ -1,13 +1,15 @@
 #include "types.h"
+#include "game/game_progress.h"
+#include "dol/mem_util.h"
+#include "msl/string.h"
+#include "rel/main_rel/heap.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/ranking.h"
 #include "rel/main_rel/rank_entries.h"
+#include "rel/main_rel/credit_line.h"
 
-extern u32 lbl_801A6410[];
-extern void fn_1_46B4(u32, Obj_1_bss_8EF20_At0 *, u8 *, u32);
-extern Obj_1_bss_8EF20_At0 *fn_1_4630(u32, u32, u8 *, u32);
 extern void fn_1_451C(void);
 extern void fn_1_A1340(void);
 extern s16 lbl_1_bss_962;
@@ -15,43 +17,636 @@ extern s16 lbl_1_bss_96A;
 extern void fn_1_A1360(void);
 extern void fn_1_A1364(void);
 extern u8 lbl_1_bss_8F420[8];
-extern void fn_80008BEC(void *dst, int value, int size);
 extern void fn_1_1568C4(void *);
-extern void fn_80008BA8(void *, void *, int);
 extern void fn_1_1574E0();
 extern void fn_8006B7B4();
 extern void fn_8006B870(void);
 
 extern void fn_1_1568C4(void *entry);
 
-extern u32 lbl_801A6410[];
-extern void fn_1_46B4(u32, Obj_1_bss_8EF20_At0 *, u8 *, u32);
-extern Obj_1_bss_8EF20_At0 *fn_1_4630(u32, u32, u8 *, u32);
 extern void fn_1_1569E8(void *entry);
 extern void fn_1_12EF80(s16 value, s16 *out_0, s16 *out_1);
 extern s32 fn_1_156218(u32 arg, void *out0, void *out1, void *out2);
 extern u32 lbl_1_bss_8F3FC[9];
 
+
+/* --- Owned .data --- */
+char lbl_1_data_49B08[10] __attribute__((aligned(8))) = "ranking.c";
+char lbl_1_data_49B14[9] __attribute__((aligned(4))) = "********";
+
+u8 lbl_1_data_49B20[8] __attribute__((aligned(4))) = {
+    0x02U, 0x03U, 0x04U, 0x05U, 0x06U, 0x00U, 0x00U, 0x00U
+};
+
+char lbl_1_data_49B28[] __attribute__((aligned(4))) = "STAFF CREDITS";
+char lbl_1_data_49B38[] __attribute__((aligned(4))) = "PRODUCER";
+char lbl_1_data_49B44[] __attribute__((aligned(4))) = "TOSHIHIRO NAGOSHI";
+char lbl_1_data_49B58[] __attribute__((aligned(4))) = "DIRECTOR";
+char lbl_1_data_49B64[] __attribute__((aligned(4))) = "HIROYUKI SAKAMOTO";
+char lbl_1_data_49B78[] __attribute__((aligned(4))) = "PROGRAM DIRECTOR";
+char lbl_1_data_49B8C[] __attribute__((aligned(4))) = "TETSUYA KAKU";
+char lbl_1_data_49B9C[] __attribute__((aligned(4))) = "COURSE DESIGN DIRECTOR";
+char lbl_1_data_49BB4[] __attribute__((aligned(4))) = "JUNICHI YAMADA";
+char lbl_1_data_49BC4[] __attribute__((aligned(4))) = "STAGE DESIGN DIRECTOR";
+char lbl_1_data_49BDC[] __attribute__((aligned(4))) = "DAISUKE SATO";
+char lbl_1_data_49BEC[] __attribute__((aligned(4))) = "MOTION DESIGN DIRECTOR";
+char lbl_1_data_49C04[] __attribute__((aligned(4))) = "MANABU TSUKAMOTO";
+char lbl_1_data_49C18[] __attribute__((aligned(4))) = "CHARACTER DESIGN DIRECTOR";
+char lbl_1_data_49C34[] __attribute__((aligned(4))) = "SANAE TAKEDA";
+char lbl_1_data_49C44[] __attribute__((aligned(4))) = "PROGRAMMERS";
+char lbl_1_data_49C50[] __attribute__((aligned(4))) = "YOSHINORI SUZUKI";
+char lbl_1_data_49C64[] __attribute__((aligned(4))) = "NAOHIRO HIRAO";
+char lbl_1_data_49C74[] __attribute__((aligned(4))) = "YUTAKA ITO";
+char lbl_1_data_49C80[] __attribute__((aligned(4))) = "KAZUNORI OYAMA";
+char lbl_1_data_49C90[] __attribute__((aligned(4))) = "NORIO HAGA";
+char lbl_1_data_49C9C[] __attribute__((aligned(4))) = "HIROHITO HORINO";
+char lbl_1_data_49CAC[] __attribute__((aligned(4))) = "KOUJI TOKIEDA";
+char lbl_1_data_49CBC[] __attribute__((aligned(4))) = "NOBUYUKI MIURA";
+char lbl_1_data_49CCC[] __attribute__((aligned(4))) = "SHOJI KATSURAGAWA";
+char lbl_1_data_49CE0[] __attribute__((aligned(4))) = "TOYO TERAMOTO";
+char lbl_1_data_49CF0[] __attribute__((aligned(4))) = "CHARACTER & MACHINE DESIGNERS";
+char lbl_1_data_49D10[] __attribute__((aligned(4))) = "TOSHIHIRO FUJIMAKI";
+char lbl_1_data_49D24[] __attribute__((aligned(4))) = "JUN YUKAWA";
+char lbl_1_data_49D30[] __attribute__((aligned(4))) = "NAOKI SOMEYA";
+char lbl_1_data_49D40[] __attribute__((aligned(4))) = "MICHIHIKO HATOYAMA";
+char lbl_1_data_49D54[] __attribute__((aligned(4))) = "STAGE DESIGNERS";
+char lbl_1_data_49D64[] __attribute__((aligned(4))) = "YUKIO ODA";
+char lbl_1_data_49D70[] __attribute__((aligned(4))) = "KEN-ICHIRO YASUTOMI";
+char lbl_1_data_49D84[] __attribute__((aligned(4))) = "NOBUAKI MITAKE";
+char lbl_1_data_49D94[] __attribute__((aligned(4))) = "MARI SASAKI";
+char lbl_1_data_49DA0[] __attribute__((aligned(4))) = "MIHO NAKAMURA";
+char lbl_1_data_49DB0[] __attribute__((aligned(4))) = "HIROKI KOIKE";
+char lbl_1_data_49DC0[] __attribute__((aligned(4))) = "    (AVANT Inc.)";
+char lbl_1_data_49DD4[] __attribute__((aligned(4))) = "EIKO TAKAHASHI";
+char lbl_1_data_49DE4[] __attribute__((aligned(4))) = "MOTION DESIGNERS";
+char lbl_1_data_49DF8[] __attribute__((aligned(4))) = "MICHIO SHIRAKO";
+char lbl_1_data_49E08[] __attribute__((aligned(4))) = "KENTARO NINA";
+char lbl_1_data_49E18[] __attribute__((aligned(4))) = "TAKAYUKI SORIMACHI";
+char lbl_1_data_49E2C[] __attribute__((aligned(4))) = "2D GRAPHICS DESIGNERS";
+char lbl_1_data_49E44[] __attribute__((aligned(4))) = "CHIGAKU FUKUHARA";
+char lbl_1_data_49E58[] __attribute__((aligned(4))) = "SAIZO NAGAI";
+char lbl_1_data_49E64[] __attribute__((aligned(4))) = "PLANNERS";
+char lbl_1_data_49E70[] __attribute__((aligned(4))) = "EIGO KASAHARA";
+char lbl_1_data_49E80[] __attribute__((aligned(4))) = "TAKESHI OGUCHI";
+char lbl_1_data_49E90[] __attribute__((aligned(4))) = "MUSIC";
+char lbl_1_data_49E98[] __attribute__((aligned(4))) = "HIDENORI SHOJI";
+char lbl_1_data_49EA8[] __attribute__((aligned(4))) = "MUSIC ENGINEER";
+char lbl_1_data_49EB8[] __attribute__((aligned(4))) = "MIXED BY";
+char lbl_1_data_49EC4[] __attribute__((aligned(4))) = " LEFTBROWN";
+char lbl_1_data_49ED0[] __attribute__((aligned(4))) = "MIXED AT";
+char lbl_1_data_49EDC[] __attribute__((aligned(4))) = " MUSICA TECHNOLOGY LTD.";
+char lbl_1_data_49EF4[] __attribute__((aligned(4))) = "THEME SONGS FOR THE CHARACTERS";
+char lbl_1_data_49F14[] __attribute__((aligned(4))) = "COMPOSED BY";
+char lbl_1_data_49F20[] __attribute__((aligned(4))) = " DAIKI KASHO";
+char lbl_1_data_49F30[] __attribute__((aligned(4))) = "LYRICS BY";
+char lbl_1_data_49F3C[] __attribute__((aligned(4))) = " ALAN BRAY";
+#if VERSION != VERSION_JPN
+char lbl_1_data_49F48[] __attribute__((aligned(4))) = "SOUND EFFECTS";
+#else
+char lbl_1_data_49F48[] __attribute__((aligned(4))) = "SOUND EFFECT";
+#endif
+char lbl_1_data_49F58[] __attribute__((aligned(4))) = "HARUYOSHI TOMITA";
+char lbl_1_data_49F6C[] __attribute__((aligned(4))) = "PUBLICITY";
+char lbl_1_data_49F78[] __attribute__((aligned(4))) = "KOJI UEDA";
+char lbl_1_data_49F84[] __attribute__((aligned(4))) = "MASAE OHTOSHI";
+char lbl_1_data_49F94[] __attribute__((aligned(4))) = "PUBLICITY DESIGNERS";
+char lbl_1_data_49FA8[] __attribute__((aligned(4))) = "AKIRA YAMANAKA";
+char lbl_1_data_49FB8[] __attribute__((aligned(4))) = "AKIKO YOSHIZAWA";
+char lbl_1_data_49FC8[] __attribute__((aligned(4))) = "MOVIE PRODUCER";
+char lbl_1_data_49FD8[] __attribute__((aligned(4))) = "YOSHIMI FUJII";
+char lbl_1_data_49FE8[] __attribute__((aligned(4))) = "MOVIE DIRECTORS";
+char lbl_1_data_49FF8[] __attribute__((aligned(4))) = "TOSHIHIKO KAWAI";
+char lbl_1_data_4A008[] __attribute__((aligned(4))) = "ATSUSHI ABE";
+char lbl_1_data_4A014[] __attribute__((aligned(4))) = "SHIMMEI KAWAHARA";
+char lbl_1_data_4A028[] __attribute__((aligned(4))) = "MOVIE PRODUCTION";
+char lbl_1_data_4A03C[] __attribute__((aligned(4))) = "AVANT Inc.";
+char lbl_1_data_4A048[] __attribute__((aligned(4))) = "DIGITAL MEDIA LAB.,Inc.";
+char lbl_1_data_4A060[] __attribute__((aligned(4))) = "WILCO DREAM STUDIO Inc.";
+char lbl_1_data_4A078[] __attribute__((aligned(4))) = "NICE+DAY Inc.";
+char lbl_1_data_4A088[] __attribute__((aligned(4))) = "NOVA Inc.";
+char lbl_1_data_4A094[] __attribute__((aligned(4))) = "THANKS TO";
+char lbl_1_data_4A0A0[] __attribute__((aligned(4))) = "KAZUHIRO IZAKI";
+char lbl_1_data_4A0B0[] __attribute__((aligned(4))) = "YUKINOBU ARIKAWA";
+char lbl_1_data_4A0C4[] __attribute__((aligned(4))) = "SAKAE OSUMI";
+char lbl_1_data_4A0D0[] __attribute__((aligned(4))) = "NINTENDO";
+char lbl_1_data_4A0DC[] __attribute__((aligned(4))) = "SHIGERU MIYAMOTO";
+char lbl_1_data_4A0F0[] __attribute__((aligned(4))) = "SUPERVISOR";
+char lbl_1_data_4A0FC[] __attribute__((aligned(4))) = "TAKAYA IMAMURA";
+#if VERSION != VERSION_PAL
+char lbl_1_data_4A10C[] __attribute__((aligned(4))) = "COORDINATOR";
+#else
+char lbl_1_data_4A10C[] __attribute__((aligned(4))) = "COORDINATION";
+#endif
+char lbl_1_data_4A118[] __attribute__((aligned(4))) = "KENSHIRO UEDA";
+char lbl_1_data_4A128[] __attribute__((aligned(4))) = "TAKESHI FURUTA";
+char lbl_1_data_4A138[] __attribute__((aligned(4))) = "PROJECT MANAGEMENT";
+char lbl_1_data_4A14C[] __attribute__((aligned(4))) = "KENJI MIKI";
+char lbl_1_data_4A158[] __attribute__((aligned(4))) = "TECHNICAL SUPPORT";
+char lbl_1_data_4A16C[] __attribute__((aligned(4))) = "HIRONOBU KAKUI";
+#if VERSION != VERSION_PAL
+char lbl_1_data_4A17C[] __attribute__((aligned(4))) = "YOSHIHITO IKEBATA";
+#endif
+#if VERSION == VERSION_USA
+char lbl_1_data_4A190[] __attribute__((aligned(4))) = "NORTH AMERICAN LOCALIZATION";
+#endif
+#if VERSION == VERSION_PAL
+char credit_toru_inage[] __attribute__((aligned(4))) = "TORU INAGE";
+char credit_european_localization[] __attribute__((aligned(4))) = "EUROPEAN LOCALIZATION";
+char credit_product_localization_team[] __attribute__((aligned(4))) = "PRODUCT LOCALIZATION TEAM";
+char credit_andy_fey[] __attribute__((aligned(4))) = "ANDY FEY";
+char credit_english_text[] __attribute__((aligned(4))) = "ENGLISH TEXT";
+#endif
+#if VERSION != VERSION_JPN
+char lbl_1_data_4A1AC[] __attribute__((aligned(4))) = "WILLIAM BARNES";
+char lbl_1_data_4A1BC[] __attribute__((aligned(4))) = "NATE BIHLDORFF";
+#endif
+#if VERSION == VERSION_USA
+char lbl_1_data_4A1CC[] __attribute__((aligned(4))) = "LOCALIZATION MANAGEMENT";
+char lbl_1_data_4A1E4[] __attribute__((aligned(4))) = "JEFF MILLER";
+char lbl_1_data_4A1F0[] __attribute__((aligned(4))) = "LESLIE SWAN";
+#endif
+#if VERSION == VERSION_PAL
+char credit_translation[] __attribute__((aligned(4))) = "TRANSLATION";
+char credit_german[] __attribute__((aligned(4))) = "GERMAN";
+char credit_daniel_schaefers[] __attribute__((aligned(4))) = "DANIEL SCHAEFERS";
+char credit_martina_deimel[] __attribute__((aligned(4))) = "MARTINA DEIMEL";
+char credit_helge_friedrich[] __attribute__((aligned(4))) = "HELGE FRIEDRICH";
+char credit_french[] __attribute__((aligned(4))) = "FRENCH";
+char credit_pierre_sanchez[] __attribute__((aligned(4))) = "PIERRE SANCHEZ";
+char credit_angelique_blanchemaison[] __attribute__((aligned(4))) = "ANGELIQUE BLANCHEMAISON";
+char credit_zadia_messerli[] __attribute__((aligned(4))) = "ZADIA MESSERLI";
+char credit_spanish[] __attribute__((aligned(4))) = "SPANISH";
+char credit_palma_sanchez_de_moya_rodriguez[] __attribute__((aligned(4))) = "PALMA SANCHEZ DE MOYA RODRIGUEZ";
+char credit_miguel_lopez_genicio[] __attribute__((aligned(4))) = "MIGUEL LOPEZ GENICIO";
+char credit_ivan_garrido_gonzalez[] __attribute__((aligned(4))) = "IVAN GARRIDO GONZALEZ";
+char credit_italian[] __attribute__((aligned(4))) = "ITALIAN";
+char credit_christian_massi[] __attribute__((aligned(4))) = "CHRISTIAN MASSI";
+char credit_andrea_salvi[] __attribute__((aligned(4))) = "ANDREA SALVI";
+char credit_marina_paris[] __attribute__((aligned(4))) = "MARINA PARIS";
+char credit_validation_and_testing_team[] __attribute__((aligned(4))) = "VALIDATION AND TESTING TEAM";
+#endif
+char lbl_1_data_4A1FC[] __attribute__((aligned(4))) = "SPECIAL THANKS";
+char lbl_1_data_4A20C[] __attribute__((aligned(4))) = "NARUHISA KAWANO";
+char lbl_1_data_4A21C[] __attribute__((aligned(4))) = "TADASHI SUGIYAMA";
+char lbl_1_data_4A230[] __attribute__((aligned(4))) = "KEIZOH OHTA";
+#if VERSION == VERSION_USA
+char lbl_1_data_4A23C[] __attribute__((aligned(4))) = "TATSUMI KIMISHIMA";
+char lbl_1_data_4A250[] __attribute__((aligned(4))) = "MIKE FUKUDA";
+#endif
+#if VERSION == VERSION_PAL
+char credit_hitomi_naitoh[] __attribute__((aligned(4))) = "HITOMI NAITOH";
+#endif
+#if VERSION != VERSION_JPN
+char lbl_1_data_4A25C[] __attribute__((aligned(4))) = "NOA PRODUCT TESTING";
+char lbl_1_data_4A270[] __attribute__((aligned(4))) = "SUPER MARIO CLUB";
+#else
+char lbl_1_data_4A270[] __attribute__((aligned(4))) = "SUPERMARIO CLUB";
+#endif
+char lbl_1_data_4A284[] __attribute__((aligned(4))) = "EXECUTIVE PRODUCER";
+char lbl_1_data_4A298[] __attribute__((aligned(4))) = "SATORU IWATA";
+char lbl_1_data_4A2A8[] __attribute__((aligned(4))) = "All Rights of Original \"F-ZERO\" games, including the copyrights of";
+char lbl_1_data_4A2EC[] __attribute__((aligned(4))) = "Game, Scenario, Music and Program, reserved by Nintendo.";
+char lbl_1_data_4A328[] __attribute__((aligned(4))) = "Excluding the foregoing, Copyright of Program newly developed";
+char lbl_1_data_4A368[] __attribute__((aligned(4))) = "by SEGA reserved by SEGA. Copyright of Music composed by daiki kasho,";
+char lbl_1_data_4A3B0[] __attribute__((aligned(4))) = "reserved by daiki kasho. \"F-ZERO GX\" copyrights of Game, Scenario";
+char lbl_1_data_4A3F4[] __attribute__((aligned(4))) = "and Music except the above, reserved by Nintendo and SEGA.";
+
+CreditLine lbl_1_data_4A430[] __attribute__((aligned(4))) = {
+    {80, 0, 16, 0, 0, 20, 20, 1, 0xFFFFFFFF, lbl_1_data_49B28},
+#if VERSION != VERSION_JPN
+    {160, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49B38},
+#else
+    {320, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49B38},
+#endif
+    {32, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49B44},
+#if VERSION != VERSION_JPN
+    {120, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49B58},
+#else
+    {160, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49B58},
+#endif
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49B64},
+    {120, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49B78},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49B8C},
+    {90, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49B9C},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49BB4},
+    {90, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49BC4},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49BDC},
+    {90, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49BEC},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49C04},
+    {90, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49C18},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49C34},
+    {120, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49C44},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49C50},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49C64},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49C74},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49C80},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49C90},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49C9C},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49CAC},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49CBC},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49CCC},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49CE0},
+    {120, 0, 16, 0, 0, 14, 16, 0, 0x00FFFFFF, lbl_1_data_49CF0},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49D10},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49D24},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49D30},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49D40},
+    {90, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49D54},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49D64},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49D70},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49D84},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49D94},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49DA0},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49DB0},
+    {22, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49DC0},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49DD4},
+    {22, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49DC0},
+    {90, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49DE4},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49DF8},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49E08},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49E18},
+    {90, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49E2C},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49E44},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49E58},
+    {120, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49E64},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49E70},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49E80},
+    {120, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49E90},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49E98},
+    {60, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49EA8},
+    {24, 0, 32, 0, 0, 14, 14, 1, 0xFFFFFFFF, lbl_1_data_49EB8},
+    {18, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49EC4},
+    {24, 0, 32, 0, 0, 14, 14, 1, 0xFFFFFFFF, lbl_1_data_49ED0},
+    {18, 0, 32, 0, 0, 14, 18, 1, 0xFFFFFFFF, lbl_1_data_49EDC},
+    {60, 0, 16, 0, 0, 14, 16, 0, 0x00FFFFFF, lbl_1_data_49EF4},
+    {24, 0, 32, 0, 0, 14, 14, 1, 0xFFFFFFFF, lbl_1_data_49F14},
+    {18, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49F20},
+    {24, 0, 32, 0, 0, 14, 14, 1, 0xFFFFFFFF, lbl_1_data_49F30},
+    {18, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49F3C},
+    {60, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49F48},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49F58},
+    {120, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49F6C},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49F78},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49F84},
+    {60, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49F94},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49FA8},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49FB8},
+    {120, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49FC8},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49FD8},
+    {40, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49FE8},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49FF8},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A008},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A014},
+    {40, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_4A028},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A03C},
+    {24, 0, 32, 0, 0, 15, 18, 1, 0xFFFFFFFF, lbl_1_data_4A048},
+    {24, 0, 32, 0, 0, 15, 18, 1, 0xFFFFFFFF, lbl_1_data_4A060},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A078},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A088},
+    {120, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_4A094},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A0A0},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A0B0},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A0C4},
+#if VERSION != VERSION_JPN
+    {160, 0, 16, 0, 0, 24, 20, 2, 0xFF0000FF, lbl_1_data_4A0D0},
+#else
+    {240, 0, 16, 0, 0, 24, 20, 2, 0xFF0000FF, lbl_1_data_4A0D0},
+#endif
+    {48, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49B38},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A0DC},
+    {48, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_4A0F0},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A0FC},
+    {48, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_4A10C},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A118},
+    {48, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49F6C},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A128},
+    {48, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_4A138},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A14C},
+    {48, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_4A158},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A16C},
+#if VERSION != VERSION_PAL
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A17C},
+#endif
+#if VERSION == VERSION_USA
+    {48, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_4A190},
+#endif
+#if VERSION == VERSION_PAL
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, credit_toru_inage},
+    {118, 0, 16, 0, 0, 16, 16, 7, 0x80FF80FF, credit_european_localization},  /* fzgx-allow: A1 RGBA colour */
+    {32, 0, 24, 0, 0, 18, 18, 1, 0xFFFFFFFF, credit_product_localization_team},
+    {32, 0, 24, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_4A10C},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, credit_andy_fey},
+    {32, 0, 24, 0, 0, 16, 16, 0, 0x00FFFFFF, credit_english_text},
+#endif
+#if VERSION != VERSION_JPN
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A1AC},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A1BC},
+#endif
+#if VERSION == VERSION_USA
+    {48, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_4A1CC},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A1E4},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A1F0},
+#endif
+#if VERSION != VERSION_PAL
+    {48, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_4A1FC},
+#else
+    {32, 0, 24, 0, 0, 16, 16, 0, 0x00FFFFFF, credit_translation},
+    {28, 0, 24, 0, 0, 16, 14, 8, 0xFFFF80FF, credit_german},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, credit_daniel_schaefers},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, credit_martina_deimel},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, credit_helge_friedrich},
+    {28, 0, 24, 0, 0, 16, 14, 8, 0xFFFF80FF, credit_french},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, credit_pierre_sanchez},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, credit_angelique_blanchemaison},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, credit_zadia_messerli},
+    {28, 0, 24, 0, 0, 16, 14, 8, 0xFFFF80FF, credit_spanish},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, credit_palma_sanchez_de_moya_rodriguez},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, credit_miguel_lopez_genicio},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, credit_ivan_garrido_gonzalez},
+    {32, 0, 24, 0, 0, 16, 14, 8, 0xFFFF80FF, credit_italian},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, credit_christian_massi},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, credit_andrea_salvi},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, credit_marina_paris},
+    {32, 0, 24, 0, 0, 18, 18, 1, 0xFFFFFFFF, credit_validation_and_testing_team},
+    {118, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_4A1FC},
+#endif
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A20C},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A21C},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A230},
+#if VERSION == VERSION_USA
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A23C},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A250},
+#endif
+#if VERSION == VERSION_PAL
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, credit_hitomi_naitoh},
+#endif
+#if VERSION != VERSION_JPN
+    {32, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A25C},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A270},
+#else
+    {32, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A270},
+#endif
+    {120, 0, 16, 0, 0, 16, 16, 0, 0x00FFFFFF, lbl_1_data_4A284},
+    {24, 0, 32, 0, 0, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A298},
+    {480, 0, 320, 0, 1, 14, 16, 6, 0xFFFFFFFF, lbl_1_data_4A2A8},
+    {18, 0, 320, 0, 1, 14, 16, 6, 0xFFFFFFFF, lbl_1_data_4A2EC},
+    {18, 0, 320, 0, 1, 14, 16, 6, 0xFFFFFFFF, lbl_1_data_4A328},
+    {18, 0, 320, 0, 1, 14, 16, 6, 0xFFFFFFFF, lbl_1_data_4A368},
+    {18, 0, 320, 0, 1, 14, 16, 6, 0xFFFFFFFF, lbl_1_data_4A3B0},
+    {18, 0, 320, 0, 1, 14, 16, 6, 0xFFFFFFFF, lbl_1_data_4A3F4},
+#if VERSION != VERSION_PAL
+    {-2, 7590, 0, 0, 0, 0, 0, 0, 0x00FFFFFF, 0},
+#else
+    {-2, 8398, 0, 0, 0, 0, 0, 0, 0x00FFFFFF, 0},
+#endif
+};
+
+#if VERSION != VERSION_PAL
+char lbl_1_data_4B1C0[] __attribute__((aligned(4))) = "HIROKI KOIKE              ";
+char lbl_1_data_4B1DC[] __attribute__((aligned(4))) = "                     (AVANT Inc.)";
+char lbl_1_data_4B200[4] __attribute__((aligned(4))) = "";
+char lbl_1_data_4B204[] __attribute__((aligned(4))) = "EIKO TAKAHASHI          ";
+char lbl_1_data_4B220[] __attribute__((aligned(4))) = "                                  (AVANT Inc.)";
+char lbl_1_data_4B250[] __attribute__((aligned(4))) = "MUSIC COMPOSER";
+char lbl_1_data_4B260[] __attribute__((aligned(4))) = "PRODUCT MANAGER";
+char lbl_1_data_4B270[] __attribute__((aligned(4))) = "KENTARO NEMOTO";
+char lbl_1_data_4B280[] __attribute__((aligned(4))) = "MECHANICAL ENGINEERS";
+char lbl_1_data_4B298[] __attribute__((aligned(4))) = "MOTOHIKO HIGASHIGUCHI";
+char lbl_1_data_4B2B0[] __attribute__((aligned(4))) = "OTOH YASHIMA";
+char lbl_1_data_4B2C0[] __attribute__((aligned(4))) = "KENJI MATSUO";
+char lbl_1_data_4B2D0[] __attribute__((aligned(4))) = "TOSHIYA YAMAGUCHI";
+char lbl_1_data_4B2E4[] __attribute__((aligned(4))) = "CABINET DESIGNERS";
+char lbl_1_data_4B2F8[] __attribute__((aligned(4))) = "SATOSHI DOI";
+char lbl_1_data_4B304[] __attribute__((aligned(4))) = "YASUHIRO WADA";
+char lbl_1_data_4B314[] __attribute__((aligned(4))) = "YASUKI HARUTA";
+char lbl_1_data_4B324[] __attribute__((aligned(4))) = "reserved by daiki kasho. \"F-ZERO AX\" copyrights of Game, Scenario";
+#endif
+
+CreditLine lbl_1_data_4B368[] __attribute__((aligned(4))) = {
+#if VERSION != VERSION_PAL
+    {355, 320, 320, 192, 1, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49B38},
+    {-1, 0, 0, 32, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49B44},
+    {700, 320, 320, 32, 1, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49B58},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49B64},
+    {-1, 0, 0, 48, 1, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49B78},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49B8C},
+    {-1, 0, 0, 48, 1, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49B9C},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49BB4},
+    {-1, 0, 0, 48, 1, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49BC4},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49BDC},
+    {-1, 0, 0, 48, 1, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49BEC},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49C04},
+    {-1, 0, 0, 48, 1, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49C18},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49C34},
+    {1045, 320, 320, 96, 1, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49C44},
+    {1045, 320, 180, 128, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49C50},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49C74},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49C90},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49CAC},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49CCC},
+    {1045, 320, 460, 128, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49C64},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49C80},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49C9C},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49CBC},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49CE0},
+    {1045, 320, 320, 288, 1, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49E64},
+    {1045, 320, 180, 320, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49E70},
+    {1045, 320, 460, 320, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49E80},
+    {1390, 320, 320, 72, 1, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49CF0},
+    {1390, 320, 180, 96, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49D10},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49D30},
+    {1390, 320, 460, 96, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49D24},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49D40},
+    {1390, 320, 320, 152, 1, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49D54},
+    {1390, 320, 180, 176, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49D64},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49D84},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49DA0},
+    {-1, 0, 0, 24, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_4B1C0},
+    {-1, 0, 0, 0, 1, 12, 20, 1, 0xFFFFFFFF, lbl_1_data_4B1DC},
+    {1390, 320, 460, 176, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49D70},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49D94},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4B200},
+    {-1, 0, 0, 24, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_4B204},
+    {-1, 0, 0, 0, 1, 12, 20, 1, 0xFFFFFFFF, lbl_1_data_4B220},
+    {1390, 320, 320, 288, 1, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49DE4},
+    {1390, 320, 180, 312, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49DF8},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49E18},
+    {1390, 320, 460, 312, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49E08},
+    {1390, 320, 320, 368, 1, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49E2C},
+    {1390, 320, 180, 392, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49E44},
+    {1390, 320, 460, 392, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49E58},
+    {1735, 320, 320, 72, 1, 16, 16, 0, 0x00FFFFFF, lbl_1_data_4B250},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49E98},
+    {1735, 320, 320, 144, 1, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49F48},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49F58},
+    {1735, 320, 320, 224, 1, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49F6C},
+    {1735, 320, 180, 248, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49F78},
+    {1735, 320, 460, 248, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49F84},
+    {1735, 320, 320, 296, 1, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49F94},
+    {1735, 320, 180, 320, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49FA8},
+    {1735, 320, 460, 320, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_49FB8},
+    {1735, 320, 320, 372, 1, 16, 16, 0, 0x00FFFFFF, lbl_1_data_4B260},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4B270},
+    {2080, 320, 320, 72, 1, 16, 16, 0, 0x00FFFFFF, lbl_1_data_4B280},
+    {2080, 320, 180, 96, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4B298},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4B2B0},
+    {2080, 320, 460, 96, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4B2C0},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4B2D0},
+    {2080, 320, 320, 168, 1, 16, 16, 0, 0x00FFFFFF, lbl_1_data_4B2E4},
+    {2080, 320, 180, 192, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4B2F8},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4B304},
+    {2080, 320, 460, 192, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4B314},
+    {2080, 320, 320, 288, 1, 16, 16, 0, 0x00FFFFFF, lbl_1_data_4A094},
+    {2080, 320, 180, 312, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A0A0},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A0C4},
+    {2080, 320, 460, 312, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A0B0},
+    {2080, 320, 320, 380, 1, 18, 18, 5, 0x00FFFFFF, lbl_1_data_4B200},
+    {2435, 320, 320, 48, 1, 24, 20, 2, 0xFF0000FF, lbl_1_data_4A0D0},
+    {-1, 0, 0, 48, 1, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49B38},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A0DC},
+    {-1, 0, 0, 48, 1, 16, 16, 0, 0x00FFFFFF, lbl_1_data_4A0F0},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A0FC},
+    {-1, 0, 0, 48, 1, 16, 16, 0, 0x00FFFFFF, lbl_1_data_4A10C},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A118},
+    {-1, 0, 0, 48, 1, 16, 16, 0, 0x00FFFFFF, lbl_1_data_49F6C},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A128},
+    {-1, 0, 0, 48, 1, 16, 16, 0, 0x00FFFFFF, lbl_1_data_4A138},
+    {-1, 0, 0, 24, 1, 18, 18, 1, 0xFFFFFFFF, lbl_1_data_4A14C},
+    {4700, 500, 320, 170, 1, 14, 16, 6, 0xFFFFFFFF, lbl_1_data_4A2A8},
+    {-1, 0, 0, 24, 1, 14, 16, 6, 0xFFFFFFFF, lbl_1_data_4A2EC},
+    {-1, 0, 0, 24, 1, 14, 16, 6, 0xFFFFFFFF, lbl_1_data_4A328},
+    {-1, 0, 0, 24, 1, 14, 16, 6, 0xFFFFFFFF, lbl_1_data_4A368},
+    {-1, 0, 0, 24, 1, 14, 16, 6, 0xFFFFFFFF, lbl_1_data_4B324},
+    {-1, 0, 0, 24, 1, 14, 16, 6, 0xFFFFFFFF, lbl_1_data_4A3F4},
+#endif
+    {-2, 5100, 0, 0, 0, 0, 0, 0, 0x00FFFFFF, 0},
+};
+
+#if VERSION != VERSION_PAL /* ranking_b.c defines it for PAL */
+CreditLine lbl_1_data_4BDCC[] __attribute__((aligned(4))) = {
+    {420, 160, 320, 192, 1, 16, 18, 0, 0x00FFFFFF, lbl_1_data_49B38},
+    {-1, 0, 0, 30, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49B44},
+    {580, 160, 320, 30, 1, 16, 18, 0, 0x00FFFFFF, lbl_1_data_49B58},
+    {-1, 0, 0, 20, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49B64},
+    {-1, 0, 0, 40, 1, 16, 18, 0, 0x00FFFFFF, lbl_1_data_49B78},
+    {-1, 0, 0, 20, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49B8C},
+    {-1, 0, 0, 40, 1, 16, 18, 0, 0x00FFFFFF, lbl_1_data_49B9C},
+    {-1, 0, 0, 20, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49BB4},
+    {-1, 0, 0, 40, 1, 16, 18, 0, 0x00FFFFFF, lbl_1_data_49BC4},
+    {-1, 0, 0, 20, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49BDC},
+    {-1, 0, 0, 40, 1, 16, 18, 0, 0x00FFFFFF, lbl_1_data_49BEC},
+    {-1, 0, 0, 20, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49C04},
+    {-1, 0, 0, 40, 1, 16, 18, 0, 0x00FFFFFF, lbl_1_data_49C18},
+    {-1, 0, 0, 20, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49C34},
+    {740, 160, 320, 96, 1, 16, 18, 0, 0x00FFFFFF, lbl_1_data_49C44},
+    {740, 160, 180, 118, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49C50},
+    {-1, 0, 0, 22, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49C74},
+    {-1, 0, 0, 22, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49C90},
+    {-1, 0, 0, 22, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49CAC},
+    {-1, 0, 0, 22, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49CCC},
+    {740, 160, 460, 118, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49C64},
+    {-1, 0, 0, 22, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49C80},
+    {-1, 0, 0, 22, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49C9C},
+    {-1, 0, 0, 22, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49CBC},
+    {-1, 0, 0, 22, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49CE0},
+    {740, 160, 320, 264, 1, 16, 18, 0, 0x00FFFFFF, lbl_1_data_49E64},
+    {740, 160, 180, 286, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49E70},
+    {740, 160, 460, 286, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49E80},
+    {900, 160, 320, 42, 1, 16, 18, 0, 0x00FFFFFF, lbl_1_data_49CF0},
+    {900, 160, 180, 64, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49D10},
+    {-1, 0, 0, 22, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49D30},
+    {900, 160, 460, 64, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49D24},
+    {-1, 0, 0, 22, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49D40},
+    {900, 160, 320, 120, 1, 16, 18, 0, 0x00FFFFFF, lbl_1_data_49D54},
+    {900, 160, 180, 142, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49D64},
+    {-1, 0, 0, 22, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49D84},
+    {-1, 0, 0, 22, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49DA0},
+    {-1, 0, 0, 22, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_4B1C0},
+    {-1, 0, 0, 0, 1, 12, 20, 1, 0xFFFFFFFF, lbl_1_data_4B1DC},
+    {900, 160, 460, 142, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49D70},
+    {-1, 0, 0, 22, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49D94},
+    {-1, 0, 0, 22, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_4B200},
+    {-1, 0, 0, 22, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_4B204},
+    {-1, 0, 0, 0, 1, 12, 20, 1, 0xFFFFFFFF, lbl_1_data_4B220},
+    {900, 160, 320, 242, 1, 16, 18, 0, 0x00FFFFFF, lbl_1_data_49DE4},
+    {900, 160, 180, 264, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49DF8},
+    {-1, 0, 0, 22, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49E18},
+    {900, 160, 460, 264, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49E08},
+    {900, 160, 320, 320, 1, 16, 18, 0, 0x00FFFFFF, lbl_1_data_49E2C},
+    {900, 160, 180, 342, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49E44},
+    {900, 160, 460, 342, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49E58},
+    {1060, 160, 320, 72, 1, 16, 18, 0, 0x00FFFFFF, lbl_1_data_4B250},
+    {-1, 0, 0, 22, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49E98},
+    {1060, 160, 320, 128, 1, 16, 18, 0, 0x00FFFFFF, lbl_1_data_49F48},
+    {-1, 0, 0, 22, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49F58},
+    {1060, 160, 320, 200, 1, 16, 18, 0, 0x00FFFFFF, lbl_1_data_49F6C},
+    {1060, 160, 180, 222, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49F78},
+    {1060, 160, 460, 222, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49F84},
+    {1060, 160, 320, 260, 1, 16, 18, 0, 0x00FFFFFF, lbl_1_data_49F94},
+    {1060, 160, 180, 282, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49FA8},
+    {1060, 160, 460, 282, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_49FB8},
+    {1060, 160, 320, 336, 1, 16, 18, 0, 0x00FFFFFF, lbl_1_data_4B260},
+    {-1, 0, 0, 22, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_4B270},
+    {1220, 160, 320, 42, 1, 16, 18, 0, 0x00FFFFFF, lbl_1_data_4B280},
+    {1220, 160, 180, 64, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_4B298},
+    {-1, 0, 0, 22, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_4B2B0},
+    {1220, 160, 460, 64, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_4B2C0},
+    {-1, 0, 0, 22, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_4B2D0},
+    {1220, 160, 320, 132, 1, 16, 18, 0, 0x00FFFFFF, lbl_1_data_4B2E4},
+    {1220, 160, 180, 154, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_4B2F8},
+    {-1, 0, 0, 22, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_4B304},
+    {1220, 160, 460, 154, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_4B314},
+    {1220, 160, 320, 240, 1, 16, 18, 0, 0x00FFFFFF, lbl_1_data_4A094},
+    {1220, 160, 180, 264, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_4A0A0},
+    {-1, 0, 0, 22, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_4A0C4},
+    {1220, 160, 460, 264, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_4A0B0},
+    {1220, 160, 320, 340, 1, 18, 20, 5, 0x00FFFFFF, lbl_1_data_4B200},
+    {1380, 160, 320, 42, 1, 24, 20, 2, 0xFF0000FF, lbl_1_data_4A0D0},
+    {-1, 0, 0, 42, 1, 16, 18, 0, 0x00FFFFFF, lbl_1_data_49B38},
+    {-1, 0, 0, 20, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_4A0DC},
+    {-1, 0, 0, 40, 1, 16, 18, 0, 0x00FFFFFF, lbl_1_data_4A0F0},
+    {-1, 0, 0, 20, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_4A0FC},
+    {-1, 0, 0, 40, 1, 16, 18, 0, 0x00FFFFFF, lbl_1_data_4A10C},
+    {-1, 0, 0, 20, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_4A118},
+    {-1, 0, 0, 40, 1, 16, 18, 0, 0x00FFFFFF, lbl_1_data_49F6C},
+    {-1, 0, 0, 20, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_4A128},
+    {-1, 0, 0, 40, 1, 16, 18, 0, 0x00FFFFFF, lbl_1_data_4A138},
+    {-1, 0, 0, 20, 1, 18, 20, 1, 0xFFFFFFFF, lbl_1_data_4A14C},
+    {-2, 1820, 0, 0, 0, 0, 0, 0, 0x00FFFFFF, 0},
+};
+#endif
+
+/* --- Owned .bss --- */
+RankEntry *lbl_1_bss_8EF20[16] __attribute__((aligned(32)));
+u32 s_ranking_course_id;
+Obj_1_bss_8EF68 lbl_1_bss_8EF68 __attribute__((aligned(8)));
+u32 lbl_1_bss_8F3E0 __attribute__((aligned(32)));
+s32 lbl_1_bss_8F3E4;
+char s_ranking_player_name[0x11];
+u32 lbl_1_bss_8F3FC[9];
+u8 lbl_1_bss_8F420[8] __attribute__((aligned(32)));
+Obj_1_bss_8F428 lbl_1_bss_8F428;
+
 // Rebuild the ranking object when the previous one has been consumed.
 void fn_1_1554D0(void) {
-    Obj_1_bss_8EF20_At0 *obj = lbl_1_bss_8EF20.unk_0;
+    Obj_1_bss_8EF20_At0 *obj = (Obj_1_bss_8EF20_At0 *)lbl_1_bss_8EF20[0];
 
     if (obj != 0) {
-        fn_1_46B4(lbl_801A6410[0], obj, lbl_1_data_49B08, 0xD50);
-        lbl_1_bss_8EF20.unk_0 = 0;
+        fn_1_46B4(__OSCurrHeap, obj, lbl_1_data_49B08, 0xD50);
+        lbl_1_bss_8EF20[0] = 0;
     }
 
-    if (lbl_1_bss_8EF20.unk_0 == 0) {
-        lbl_1_bss_8EF20.unk_0 =
-            fn_1_4630(lbl_801A6410[0], 0x230, lbl_1_data_49B08, 0xD55);
+    if (lbl_1_bss_8EF20[0] == 0) {
+        lbl_1_bss_8EF20[0] =
+            (RankEntry *)fn_1_4630(__OSCurrHeap, 0x230, lbl_1_data_49B08, 0xD55);
     }
 }
 
 void fn_1_15555C(void) {
-    Obj_1_bss_8EF20_At0 *obj = lbl_1_bss_8EF20.unk_0;
+    Obj_1_bss_8EF20_At0 *obj = (Obj_1_bss_8EF20_At0 *)lbl_1_bss_8EF20[0];
     if (obj != 0) {
-        fn_1_46B4(lbl_801A6410[0], obj, lbl_1_data_49B08, 0xD63);
-        lbl_1_bss_8EF20.unk_0 = 0;
+        fn_1_46B4(__OSCurrHeap, obj, lbl_1_data_49B08, 0xD63);
+        lbl_1_bss_8EF20[0] = 0;
     }
 }
 
@@ -59,7 +654,7 @@ s32 fn_1_1555B0(s32 value) {
     u8 *state = (u8 *)&lbl_1_bss_8EF20;
     s16 index_0;
     s16 index_1;
-    u8 *table;
+    s32 index;
     u32 i;
     s32 j;
     u8 *dst;
@@ -70,10 +665,10 @@ s32 fn_1_1555B0(s32 value) {
 
     *(u32 *)(state + 0x40) = value;
     fn_1_12EF80(value, &index_0, &index_1);
-    table = (u8 *)&lbl_1_bss_7F0C0 + (index_1 + index_0 * 6) * 0x180;
+    index = index_1 + index_0 * 6;
 
     for (i = 0; i < 10; i++) {
-        fn_80008BA8((void *)(*(u32 *)state + i * 0x38), table + i * 0x20 + 0xf8, 0x20);
+        fn_80008BA8((void *)(*(u32 *)state + i * 0x38), &lbl_1_bss_7F0C0.courses[0][index].ranking[i], sizeof(TimeRecord));
     }
 
     fn_80008BEC(state + 0x48, 0, 0x230);
@@ -88,9 +683,6 @@ s32 fn_1_1555B0(s32 value) {
 
 extern void fn_1_12EF80(s16 value, s16 *out_0, s16 *out_1);
 extern void fn_1_3EF14(void *);
-extern char *strncpy(char *, const char *, size_t);
-extern size_t strlen(const char *);
-
 typedef struct {
     u32 unk_0;
     u32 unk_4;
@@ -114,61 +706,31 @@ typedef struct {
 } RankBuf;
 
 
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-RankEntry *fzgx_obj_lbl_1_bss_8EF20;
-u32 lbl_1_bss_8EF20__fzgx_offset_4[15];
-u32 lbl_1_bss_8EF20__fzgx_offset_40;
-u32 lbl_1_bss_8EF20__fzgx_offset_44;
-Obj_1_bss_8EF68 fzgx_rank_entries;
-u32 fzgx_obj_lbl_1_bss_8F3E0;
-s32 lbl_1_bss_8F3E4__fzgx_offset_0;
-char lbl_1_bss_8F3E4__fzgx_offset_4[0x11];
-u8 lbl_1_bss_8F3E4__fzgx_offset_15;
-u16 lbl_1_bss_8F3E4__fzgx_offset_16;
-u32 lbl_1_bss_8F3FC[9];
-u8 lbl_1_bss_8F420[8];
 
-#pragma section code_type ".fzgxpool"
-static void fzgx_bss_layout(void) {
-    volatile u8 s;  /* fzgx-allow: S2 layout primer sink: MWCC emits .bss objects in first-access order */
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_8EF20;
-    s = *(u8 *)&lbl_1_bss_8EF20__fzgx_offset_4;
-    s = *(u8 *)&lbl_1_bss_8EF20__fzgx_offset_40;
-    s = *(u8 *)&lbl_1_bss_8EF20__fzgx_offset_44;
-    s = *(u8 *)&fzgx_rank_entries.entries;
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_8F3E0;
-    s = *(u8 *)&lbl_1_bss_8F3E4__fzgx_offset_0;
-    s = *(u8 *)&lbl_1_bss_8F3E4__fzgx_offset_4;
-    s = lbl_1_bss_8F3E4__fzgx_offset_15;
-    s = *(u8 *)&lbl_1_bss_8F3E4__fzgx_offset_16;
-    s = *(u8 *)&lbl_1_bss_8F3FC;
-    s = *(u8 *)&lbl_1_bss_8F420;
-}
-#pragma section code_type ".text"
 
 /* fn_1_1555B0, inlined into its caller */
 static inline s32 fn_1_1555B0_local(s32 value) {
     s16 index_0;
     s16 index_1;
-    u8 *table;
+    s32 index;
     u32 i;
     s32 j;
 
-    if (fzgx_obj_lbl_1_bss_8EF20 == 0) {
+    if (lbl_1_bss_8EF20[0] == 0) {
         return 0;
     }
 
-    lbl_1_bss_8EF20__fzgx_offset_40 = value;
+    s_ranking_course_id = value;
     fn_1_12EF80(value, &index_0, &index_1);
-    table = (u8 *)&lbl_1_bss_7F0C0 + (index_1 + index_0 * 6) * 0x180;
+    index = index_1 + index_0 * 6;
 
     for (i = 0; i < 10; i++) {
-        fn_80008BA8((void *)((u32)fzgx_obj_lbl_1_bss_8EF20 + i * 0x38), table + i * 0x20 + 0xf8, 0x20);
+        fn_80008BA8((void *)((u32)lbl_1_bss_8EF20[0] + i * 0x38), &lbl_1_bss_7F0C0.courses[0][index].ranking[i], sizeof(TimeRecord));
     }
 
-    fn_80008BEC(fzgx_rank_entries.entries, 0, 0x230);
+    fn_80008BEC(lbl_1_bss_8EF68.entries, 0, 0x230);
     for (j = 0; j < 10; j++) {
-        fn_80008BA8(&fzgx_rank_entries.entries[j], (void *)((u32)fzgx_obj_lbl_1_bss_8EF20 + j * 0x38), 0x38);
+        fn_80008BA8(&lbl_1_bss_8EF68.entries[j], (void *)((u32)lbl_1_bss_8EF20[0] + j * 0x38), 0x38);
     }
 
     return 112;
@@ -217,13 +779,13 @@ void fn_1_1556B4(u8 arg0, u8 arg1) {
     s32 j;
     RankRecord *r;
 
-    if (fzgx_obj_lbl_1_bss_8EF20 == 0) {
+    if (lbl_1_bss_8EF20[0] == 0) {
         return;
     }
 
-    fn_1_1555B0_local(lbl_1_bss_8EF20__fzgx_offset_40);
+    fn_1_1555B0_local(s_ranking_course_id);
 
-    e = fzgx_obj_lbl_1_bss_8EF20;
+    e = lbl_1_bss_8EF20[0];
     count = 0;
     for (i = 0; i < 10; i++, e++) {
         if (arg0_local == 0x2A && e->unk_0 != 0) {
@@ -235,7 +797,7 @@ void fn_1_1556B4(u8 arg0, u8 arg1) {
     }
 
     if (arg0_local != 0x2A) {
-        e = fzgx_obj_lbl_1_bss_8EF20;
+        e = lbl_1_bss_8EF20[0];
         count = 0;
         for (i = 0; i < 10; i++, e++) {
             if (arg0_local == 0x29) {
@@ -250,7 +812,7 @@ void fn_1_1556B4(u8 arg0, u8 arg1) {
         }
     }
 
-    e = fzgx_obj_lbl_1_bss_8EF20;
+    e = lbl_1_bss_8EF20[0];
     front = 0;
     back = 9;
     for (i = 0; i < 10; i++, e++) {
@@ -262,9 +824,9 @@ void fn_1_1556B4(u8 arg0, u8 arg1) {
             back--;
         }
     }
-    fn_80008BA8(fzgx_obj_lbl_1_bss_8EF20, tmp, 0x230);
+    fn_80008BA8(lbl_1_bss_8EF20[0], tmp, 0x230);
 
-    list = fzgx_obj_lbl_1_bss_8EF20;
+    list = lbl_1_bss_8EF20[0];
     switch (arg1) {
     case 0:
     default:
@@ -323,39 +885,39 @@ void fn_1_1556B4(u8 arg0, u8 arg1) {
         break;
     }
 
-    fn_80008BEC(fzgx_rank_entries.entries, 0, 0x230);
+    fn_80008BEC(lbl_1_bss_8EF68.entries, 0, 0x230);
     {
         RankEntry *list;
         for (i = 0; i < clamp10(count); i++) {
-            list = fzgx_obj_lbl_1_bss_8EF20;
-            fzgx_rank_entries.entries[i].unk_0 = list[i].unk_0;
-            fzgx_rank_entries.entries[i].unk_4 = list[i].unk_4;
-            fzgx_rank_entries.entries[i].unk_18 = list[i].unk_18;
-            fzgx_rank_entries.entries[i].unk_1A = list[i].unk_1A;
-            fzgx_rank_entries.entries[i].unk_1B = list[i].unk_1B;
-            fzgx_rank_entries.entries[i].unk_1C = list[i].unk_1C;
-            fzgx_rank_entries.entries[i].unk_1D = list[i].unk_1D;
-            fzgx_rank_entries.entries[i].unk_1E = list[i].unk_1E;
-            fzgx_rank_entries.entries[i].unk_1F = list[i].unk_1F;
-            fzgx_rank_entries.entries[i].unk_20 = list[i].unk_20;
-            strncpy(fzgx_rank_entries.entries[i].name, list[i].name, 0x10);
+            list = lbl_1_bss_8EF20[0];
+            lbl_1_bss_8EF68.entries[i].unk_0 = list[i].unk_0;
+            lbl_1_bss_8EF68.entries[i].unk_4 = list[i].unk_4;
+            lbl_1_bss_8EF68.entries[i].unk_18 = list[i].unk_18;
+            lbl_1_bss_8EF68.entries[i].unk_1A = list[i].unk_1A;
+            lbl_1_bss_8EF68.entries[i].unk_1B = list[i].unk_1B;
+            lbl_1_bss_8EF68.entries[i].unk_1C = list[i].unk_1C;
+            lbl_1_bss_8EF68.entries[i].unk_1D = list[i].unk_1D;
+            lbl_1_bss_8EF68.entries[i].unk_1E = list[i].unk_1E;
+            lbl_1_bss_8EF68.entries[i].unk_1F = list[i].unk_1F;
+            lbl_1_bss_8EF68.entries[i].unk_20 = list[i].unk_20;
+            strncpy(lbl_1_bss_8EF68.entries[i].name, list[i].name, 0x10);
         }
 
-        fn_1_1556B4_loop10(count, arg0_local, fzgx_rank_entries.entries);
+        fn_1_1556B4_loop10(count, arg0_local, lbl_1_bss_8EF68.entries);
     }
 
-    fzgx_obj_lbl_1_bss_8F3E0 = 0;
-    lbl_1_bss_8F3E4__fzgx_offset_0 = -1;
+    lbl_1_bss_8F3E0 = 0;
+    lbl_1_bss_8F3E4 = -1;
     fn_1_3EF14(&buf);
     if (buf.flags & 0x1000) {
         r = &buf.e;
-        e = fzgx_obj_lbl_1_bss_8EF20;
+        e = lbl_1_bss_8EF20[0];
         for (i = 9; i >= 0; i--) {
             if (r->unk_0 == e[i].unk_0 && r->unk_18 == e[i].unk_18 && r->unk_1A == e[i].unk_1A
                 && r->unk_1B == e[i].unk_1B && r->unk_1C == e[i].unk_1C && r->unk_1D == e[i].unk_1D
                 && r->unk_1E == e[i].unk_1E && r->unk_1F == e[i].unk_1F) {
-                lbl_1_bss_8F3E4__fzgx_offset_0 = i;
-                fzgx_obj_lbl_1_bss_8F3E0 = 1;
+                lbl_1_bss_8F3E4 = i;
+                lbl_1_bss_8F3E0 = 1;
                 break;
             }
         }
@@ -367,7 +929,7 @@ u32 fn_1_155F7C(void) {
 }
 
 u32 fn_1_155F8C(void) {
-    return lbl_1_bss_8F3E4.unk_0;
+    return lbl_1_bss_8F3E4;
 }
 
 void fn_1_155F9C(u32 value) {
@@ -375,7 +937,7 @@ void fn_1_155F9C(u32 value) {
 }
 
 void fn_1_155FA8(u32 value) {
-    lbl_1_bss_8F3E4.unk_0 = value;
+    lbl_1_bss_8F3E4 = value;
 }
 
 
@@ -387,57 +949,20 @@ typedef double f64;
 
 typedef unsigned long size_t;
 
-/* lbl_1_bss_8EF20: .bss size 0x48, 5 refs from ranking.c */
-typedef struct {
-f32 unk_0; /* 12 loads, 6 stores */
-u32 unk_4; /* 2 loads, 0 stores */
-f64 unk_8; /* 8 loads, 6 stores */
-f64 unk_10; /* 8 loads, 6 stores */
-u16 unk_18; /* 10 loads, 6 stores */
-u8 unk_1A; /* 2 loads, 0 stores */
-u8 pad_1B[0x5];
-f64 unk_20; /* 8 loads, 6 stores */
-f64 unk_28; /* 8 loads, 6 stores */
-f64 unk_30; /* 9 loads, 10 stores */
-u32 unk_38; /* 2 loads, 0 stores */
-u8 pad_3C[0x16];
-u8 unk_52; /* 2 loads, 0 stores */
-u8 pad_53[0x15];
-u8 unk_68; /* 0 loads, 4 stores */
-u8 pad_69[0x7];
-u32 unk_70; /* 1 loads, 0 stores */
-u8 pad_74[0x2C];
-u8 unk_A0; /* 0 loads, 2 stores */
-u8 pad_A1[0x7];
-u32 unk_A8; /* 1 loads, 0 stores */
-u8 pad_AC[0x2C];
-u8 unk_D8; /* 0 loads, 2 stores */
-u8 pad_D9[0x7];
-u32 unk_E0; /* 1 loads, 0 stores */
-u8 pad_E4[0x2C];
-u8 unk_110; /* 0 loads, 2 stores */
-} Obj_1_bss_8EF20_At0_np_fn_1_155FB4;
-typedef struct {
-Obj_1_bss_8EF20_At0_np_fn_1_155FB4 *unk_0; /* 17 loads, 3 stores */
-u8 pad_4[0x3C];
-u32 unk_40; /* 1 loads, 2 stores */
-u8 pad_44[0x4];
-} Obj_1_bss_8EF20_np_fn_1_155FB4;
 
 extern void fn_1_3EF14(void *);
-extern char *strncpy(char *, const char *, size_t);
 void fn_1_155FB4(char *arg) {
     RankBuf buf;
     RankRecord *r;
     RankEntry *list;
     s32 i;
 
-    strncpy(lbl_1_bss_8F3E4__fzgx_offset_4, arg, 0x10);
-    lbl_1_bss_8F3E4__fzgx_offset_4[0x10] = 0;
+    strncpy(s_ranking_player_name, arg, 0x10);
+    s_ranking_player_name[0x10] = 0;
     fn_1_3EF14(&buf);
     if (buf.flags & 0x1000) {
         r = &buf.e;
-        list = fzgx_obj_lbl_1_bss_8EF20;
+        list = lbl_1_bss_8EF20[0];
         for (i = 9; i >= 0; i--) {
             if (list[i].unk_0 == r->unk_0 && list[i].unk_18 == r->unk_18 && list[i].unk_1A == r->unk_1A
                 && list[i].unk_1B == r->unk_1B && list[i].unk_1C == r->unk_1C && list[i].unk_1D == r->unk_1D
@@ -447,12 +972,12 @@ void fn_1_155FB4(char *arg) {
             }
         }
         for (i = 9; i >= 0; i--) {
-            if (fzgx_rank_entries.entries[i].unk_0 == r->unk_0 && fzgx_rank_entries.entries[i].unk_18 == r->unk_18
-                && fzgx_rank_entries.entries[i].unk_1A == r->unk_1A
-                && fzgx_rank_entries.entries[i].unk_1B == r->unk_1B && fzgx_rank_entries.entries[i].unk_1C == r->unk_1C
-                && fzgx_rank_entries.entries[i].unk_1D == r->unk_1D
-                && fzgx_rank_entries.entries[i].unk_1E == r->unk_1E && fzgx_rank_entries.entries[i].unk_1F == r->unk_1F) {
-                strncpy(fzgx_rank_entries.entries[i].name, arg, 0x10);
+            if (lbl_1_bss_8EF68.entries[i].unk_0 == r->unk_0 && lbl_1_bss_8EF68.entries[i].unk_18 == r->unk_18
+                && lbl_1_bss_8EF68.entries[i].unk_1A == r->unk_1A
+                && lbl_1_bss_8EF68.entries[i].unk_1B == r->unk_1B && lbl_1_bss_8EF68.entries[i].unk_1C == r->unk_1C
+                && lbl_1_bss_8EF68.entries[i].unk_1D == r->unk_1D
+                && lbl_1_bss_8EF68.entries[i].unk_1E == r->unk_1E && lbl_1_bss_8EF68.entries[i].unk_1F == r->unk_1F) {
+                strncpy(lbl_1_bss_8EF68.entries[i].name, arg, 0x10);
                 break;
             }
         }
@@ -495,20 +1020,11 @@ u32 *fn_1_156198(u32 arg0) {
     return v0;
 }
 
-typedef struct {
-    u32 words[8];
-} fn_1_156218_RankingRecord;
-
-typedef struct {
-    u8 pad[0x18];
-    u16 value;
-} fn_1_156218_RankingValue;
-
 s32 fn_1_156218(u32 id, void *out0, void *out1, void *out2)
 {
-    fn_1_156218_RankingRecord *record = (fn_1_156218_RankingRecord *)out0;
-    fn_1_156218_RankingValue *value = (fn_1_156218_RankingValue *)out1;
-    fn_1_156218_RankingRecord *extra = (fn_1_156218_RankingRecord *)out2;
+    TimeRecord *record = (TimeRecord *)out0;
+    TimeRecord *value = (TimeRecord *)out1;
+    TimeRecord *extra = (TimeRecord *)out2;
     s16 row;
     s16 column;
     s32 index;
@@ -517,16 +1033,16 @@ s32 fn_1_156218(u32 id, void *out0, void *out1, void *out2)
     fn_1_12EF80(id, &row, &column);
     index = column + row * 6;
     for (i = 0; i < 10; i++) {
-        if (*(u16 *)&((Obj_1_bss_7F0C0 *)((u8 *)&lbl_1_bss_7F0C0 + index * 0x180 + i * 0x20))->unk_110 != 0) {
-            *record = *(fn_1_156218_RankingRecord *)((u8 *)&lbl_1_bss_7F0C0.unk_F8 + index * 0x180 + i * 0x20);
-            *extra = *(fn_1_156218_RankingRecord *)((u8 *)&lbl_1_bss_7F0C0.unk_238 + index * 0x180);
-            value->value = *(u16 *)((u8 *)&lbl_1_bss_7F0C0.unk_258 + index * 0x180);
+        if (lbl_1_bss_7F0C0.courses[0][index].ranking[i].speed != 0) {
+            *record = lbl_1_bss_7F0C0.courses[0][index].ranking[i];
+            *extra = lbl_1_bss_7F0C0.courses[0][index].best_lap;
+            value->speed = lbl_1_bss_7F0C0.courses[0][index].max_speed;
             return 1;
         }
     }
-    *record = *(fn_1_156218_RankingRecord *)((u8 *)&lbl_1_bss_7F0C0.unk_F8 + index * 0x180);
-    *extra = *(fn_1_156218_RankingRecord *)((u8 *)&lbl_1_bss_7F0C0.unk_238 + index * 0x180);
-    value->value = *(u16 *)((u8 *)&lbl_1_bss_7F0C0.unk_258 + index * 0x180);
+    *record = lbl_1_bss_7F0C0.courses[0][index].ranking[0];
+    *extra = lbl_1_bss_7F0C0.courses[0][index].best_lap;
+    value->speed = lbl_1_bss_7F0C0.courses[0][index].max_speed;
     return 0;
 }
 
@@ -666,8 +1182,6 @@ typedef struct {
     u8 pad_88[0x18];
 } fn_1_15659C_RankingEntry;
 
-extern void fn_80008BEC(void *dst, int value, int size);
-
 // Clears both ranking entries to their default sentinel values.
 void fn_1_15659C(void) {
     fn_1_15659C_RankingEntry *obj;
@@ -676,7 +1190,7 @@ void fn_1_15659C(void) {
 
     fn_80008BEC(&lbl_1_bss_8F428, 0, 0x140);
     obj = (fn_1_15659C_RankingEntry *)&lbl_1_bss_8F428;
-    value = lbl_1_rodata_D8C8[0];
+    value = 0.0f;
     for (i = 0; i < 2; i++) {
         obj->unk_4 = -1;
         obj->unk_C = -1;
@@ -728,7 +1242,7 @@ void fn_1_15665C(void *owner, s32 index) {
     entry->unk_24 = -1;
     entry->unk_28 = -1;
     entry->unk_2C = -1;
-    entry->unk_34 = lbl_1_rodata_D8C8[0];
+    entry->unk_34 = 0.0f;
     fn_1_1568C4(entry);
 }
 
@@ -1027,7 +1541,6 @@ typedef struct {
 void fn_1_156C08(void *arg0_p) {
     Sig_fn_1_156C08_Entry *arg0 = (Sig_fn_1_156C08_Entry *)arg0_p;
     f32 v1; f32 v3; s32 v13_2; f32 v7; s32 negative;
-    const f32 *pool = lbl_1_rodata_D8C8;
     Request_6C08 loc_8;
     v1 = -1.899999976158142f;
     (void)v1; (void)v1;

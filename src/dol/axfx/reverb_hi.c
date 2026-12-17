@@ -1,8 +1,11 @@
 #include "types.h"
+#include "msl/string.h"
 #include "version.h"
 #include <dolphin/os.h>
 
-/* The C follows zeldaret/tp (CC0, state/sdkimports/licenses/tp.txt). */
+/* The C follows zeldaret/tp (CC0, state/sdkimports/licenses/tp.txt).
+ * Built with -fp_contract off, a build setting of the whole library: reverb_std.c
+ * needs it too, and chorus.c, delay.c and axfx.c compile to the same code under it. */
 
 typedef struct AXFX_REVHI_DELAYLINE {
     /* 0x00 */ s32 inPoint;
@@ -45,7 +48,6 @@ typedef struct AXFX_BUFFERUPDATE {
 
 extern void *(*__AXFXAlloc)(u32 bytes);
 extern void (*__AXFXFree)(void *p);
-extern void *memset(void *, int, u32);
 extern f32 powf(f32, f32);
 
 static void ReverbHIFree(AXFX_REVHI_WORK* rv);
@@ -150,7 +152,7 @@ static int ReverbHICreate(AXFX_REVHI_WORK* rv, f32 coloration, f32 time, f32 mix
     if (rv->damping < 0.05f) {
         rv->damping = 0.05f;
     }
-    rv->damping = (1.0f - (0.05f + (f32)(0.8f * rv->damping)));
+    rv->damping = (1.0f - (0.05f + (0.8f * rv->damping)));
 
     if (0.0f != preDelay) {
         rv->preDelayTime = (32000.0f * preDelay);

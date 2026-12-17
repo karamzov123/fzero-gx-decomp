@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 
 typedef struct AdxXpndParams {
     int channel_count;
@@ -92,7 +93,6 @@ typedef struct SpsdHeader {
     u16 sample_rate;
 } SpsdHeader;
 
-extern int memcmp(const void *a, const void *b, u32 size);
 extern int ADXPD_GetStat(AdxXpnd *expander);
 
 int ADX_DecodeInfoSpsd(SpsdHeader *header, int size, short *data_offset, signed char *encoding, signed char *bits,
@@ -172,7 +172,11 @@ int ADXB_DecodeHeaderSpsd(AdxBasicDecoder *decoder, SpsdHeader *input, u32 input
 }
 
 /* WARNING: compiler-diff device, not original code: the 7450 scheduling model orders the stack
-   argument loads before the data offset store as retail does; no source order found reproduces it. */
+ * argument loads before the data offset store as retail does. Without the pragma the function is 4 lines
+ * off (`slwi` and the store through data_offset come before the load of the third stack argument).
+ * No shipped compiler or flag set changes it (GC/1.0 to 2.7 and 1.3.2r, and the settings the CC0/MIT decomps use
+ * for their CRI ADX files: Shadow, Heroes, SA2B, MK Deception; measured 2026-12-14).
+ * No source order reproduces it either. Cause unknown. */
 #pragma scheduling 7450
 int ADX_DecodeInfoSpsd(SpsdHeader *header, int size, short *data_offset, signed char *encoding, signed char *bits,
                 signed char *block_align, signed char *channels, int *sample_rate, int *sample_count,

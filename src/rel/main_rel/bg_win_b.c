@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dol/mem_util.h"
 #include "rel/main_rel/globals.h"
 #include "game/pad.h"
 
@@ -20,7 +21,6 @@ typedef struct {
 } WinEntry;
 
 
-extern void fn_80008BEC(void *, int, u32);
 extern void fn_1_15C0AC(void);
 extern void fn_1_15BEBC(u16 mask, WinEntry *state);
 extern u32 fn_1_15BE38(void);

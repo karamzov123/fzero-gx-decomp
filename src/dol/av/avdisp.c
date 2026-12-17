@@ -1,5 +1,10 @@
 /* Model display: matrix palettes, display-list drawing and model archives. */
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dolphin/os/OSArena.h"
+#include "dol/gxutil.h"
+#include "dol/mathutil.h"
+#include "dolphin/os/OSError.h"
 #include "version.h"
 #include "dolphin/hw_regs.h"
 #include "game/vec3.h"
@@ -77,15 +82,10 @@ u32 lbl_801A6D98;
 s32 lbl_801A6D94;
 AvDrawCallback lbl_801A6D90;
 
-extern void *lbl_801A6D00; /* mathutil's matrix A */
+#include "mathutil_data.h"
 
-extern void GXInvalidateVtxCache(void);
 extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 maxLod);
 extern void GXSetCurrentMtx(u32 id);
-extern u8 *OSGetArenaHi(void);
-extern void OSPanic(const char *, int, const char *, ...);
-extern void OSReport(const char *, ...);
-extern void OSSetArenaHi(void *);
 extern void GXResetWriteGatherPipe(void);
 extern void __GXSetDirtyState(void);
 extern void fn_80070D94(void);
@@ -96,14 +96,12 @@ extern void fn_80071C04(AvTexture *texture, AvTextureList *list);
 extern void fn_800723B8(void *list, u32 size);
 extern u32 fn_800723D8(void);
 extern u32 fn_80072404(u32 attributes, s32 direct);
-extern void fn_8007245C(u32 attributes);
 extern void fn_8007264C(u32 format, s32 attr, s32 count, s32 type, u8 fractionalBits);
 extern void fn_80074A8C(f32, f32, f32, f32);
 extern void fn_80074BC4(f32, f32, f32, f32);
 extern void fn_80075240(void);
 extern void fn_800756B0(AvModel *model, AvMaterial *material);
 extern void fn_80075908(AvMaterial *material, AvTexture *textures);
-extern void lbl_8006DD14(void *, void *);
 extern void lbl_8006DFFC(void *, void *, void *);
 extern void u_gxutil_upload_some_mtx(void *matrix, s32 id);
 
@@ -835,7 +833,7 @@ void fn_80078C28(AvModel *model) {
     u32 i;
 
     for (i = 0; i < model->matrixCount; i++) {
-        lbl_8006DFFC(lbl_801A6D00, lbl_801A6DA4[i], &lbl_801A6DA8[i]);
+        lbl_8006DFFC(lbl_801A6D00->mtxA, lbl_801A6DA4[i], &lbl_801A6DA8[i]);
     }
     UploadMatrices(model->matrices);
 }

@@ -1,7 +1,15 @@
 #include "ppc_intrinsics.h"
+#include "game/pad_state.h"
+#include "game/game_main.h"
+#include "rel/main_rel/sound_se.h"
+#include "rel/main_rel/frustum.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dol/gxutil.h"
+#include "dol/mathutil.h"
+#include "dolphin/os/OSError.h"
+#include "rel/main_rel/heap.h"
 #include "types.h"
 #include "game/pad.h"
-extern GamePad lbl_1_bss_9F8[4];
 #include "msl/math.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/camera.h"
@@ -11,10 +19,6 @@ extern GamePad lbl_1_bss_9F8[4];
 #include "mathutil_lc.h"
 #include "version.h"
 
-
-struct fn_1_6400_lbl_801A6410 {
-    u32 unk_0;
-};
 
 typedef struct {
     u8 pad_0[0x68];
@@ -30,10 +34,6 @@ typedef struct {
     SoundTarget *unk_49C;
 } SoundCar;
 
-typedef struct {
-    u8 pad_0[0x475];
-    s8 active;
-} fn_1_6BC0_CameraObject;
 
 typedef struct {
     f32 x, y, z;
@@ -51,30 +51,20 @@ typedef struct {
 } fn_1_6BC0_2_CameraObject;
 extern void fn_1_BD54(void);
 extern void fn_1_B870(void);
-extern void lbl_8006DBAC();
 extern void fn_8006F038(void *, void *, s16);
-extern void lbl_8006DCDC(void);
 extern void fn_1_A2DF4(s32, u32, s32);
 extern s8 fn_1_86624();
 extern s8 fn_1_86634(s32 index);
 extern f32 fn_1_A6FE8(void);
-extern f32 lbl_1_bss_1040;
-extern f32 lbl_1_bss_1044;
-extern u8 lbl_1_bss_103C[4];
-extern u8 lbl_1_bss_108C[52];
 extern u8 lbl_1_bss_1014;
-extern f32 lbl_8006D6FC(f32 *value, void *target);
 extern s32 fn_1_6514(s32 value);
-extern struct fn_1_6400_lbl_801A6410 lbl_801A6410;
-extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
 extern f32 lbl_1_bss_10C0[6];
 extern fn_1_6BC0_2_CameraObject *fn_1_86254(s32 index);
-extern u32 *lbl_801A6D00;
-extern void *lbl_801A66CC;
+#include "mathutil_data.h"
+#include "game/scene_work.h"
 extern u8 lbl_1_bss_6EAC6;
 extern u8 lbl_1_bss_6F244[128];
 extern s32 fn_1_3F864(void);
-extern int fn_1_4C10(void);
 extern s16 fn_1_3F0C8(void);
 extern void fn_1_739C(Vec *pos, u8 count, u8 max);
 extern void fn_1_862D4(s32, Vec *);
@@ -87,11 +77,9 @@ extern void fn_1_A47F4(s32 index, u8 vol, u8 player, s8 *pitch, s8 *fine);
 extern void fn_1_A358C(s32 arg0);
 extern u32 fn_1_86514(s32 index);
 extern f32 fn_1_8652C(s32 index);
-extern void fn_1_A2D84(u32 arg0);
 extern void fn_1_A4BC8(u32, u8, SoundTarget *);
 extern void fn_1_3EF14(void *arg1);
 extern s32 fn_80067344(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
-extern u32 lbl_801A66C8[2];
 extern s8 lbl_1_bss_6F2C4;
 extern u32 lbl_1_bss_6F2C8[4];
 extern u8 lbl_1_bss_6F520[4];
@@ -100,19 +88,11 @@ extern u32 lbl_1_bss_7ADE8[40];
 extern void fn_1_DCE60(void *);
 extern u32 fn_1_435C(u32 value);
 extern s32 fn_1_3F8C(char *name, void *func, void *arg, u32 priority);
-extern void fn_1_DCED0(void);
+extern void FixCameraExec(void);
 extern void fn_1_550A8(void);
 extern void fn_1_550E0(void);
 extern void fn_1_54E00(void *value);
-extern s32 fn_1_54E34(void *arg0, f32 arg1);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
-
-
 extern u32 lbl_1_bss_7ADE8[];
-extern void OSPanic(const char *file, int line, const char *msg, ...);
-extern void OSReport(const char *msg, ...);
-extern Obj_1_bss_F68_Target *fn_1_45D0(u32, u32, u8 *, u32);
 extern void fn_800793D4(Obj_1_bss_F68_Target *, u32, u32);
 extern void fn_1_DF74(void);
 extern void fn_1_DA6C(LiveCamera *);
@@ -125,14 +105,11 @@ extern s16 fn_1_6B48(s32 value);
 extern u32 fn_1_6D2C(u32);
 extern s32 fn_1_8708(s32 mode, f32 *value0, f32 *value1);
 extern void fn_1_727C(void);
-extern void fn_1_6394(void);
-extern void fn_1_63D4(void);
-extern void camera_get_extended_state_storage(Obj_1_bss_F68_Target *);
+extern void CameraExec(void);
+extern void CameraDisp(void);
+extern void *camera_get_extended_state_storage(Obj_1_bss_F68_Target *);
 extern Obj_1_bss_F68_Target *camera_get_state_object(void);
 extern void camera_update_state(Obj_1_bss_F68_Target *);
-extern void lbl_8006DD14(void *, void *);
-extern u32 GXSetViewport(f32, f32, f32, f32, f32, f32);
-extern u32 fn_80074188(u32, u32, u32, u32);
 extern u16 fn_1_A5D88(void);
 extern u16 fn_1_A5DB0(void);
 extern u8 fn_1_A3D5C(u32, s8 *, s8 *, u8 *);
@@ -160,13 +137,6 @@ s32 lbl_1_bss_F78 = 0;
 s8 lbl_1_bss_F7C = 0;
 u8 lbl_1_bss_F7D[136];
 
-typedef struct {
-    Obj_1_bss_F68_Target *unk_0;
-    Obj_1_bss_F68_Target *unk_4;
-    Obj_1_bss_F68_Target *unk_8;
-    u8 pad_C[2];
-    u8 unk_E;
-} InitState;
 
 void fn_1_5124(u32 arg0, u32 arg1) {
     LiveCamera *allocated;
@@ -174,19 +144,19 @@ void fn_1_5124(u32 arg0, u32 arg1) {
     if (lbl_1_bss_F68 != 0) {
         OSPanic("camera.c", 0x69, "camera manager has already active. by teramoto\n");
     }
-    lbl_1_bss_F68 = fn_1_45D0(lbl_801A6410.unk_0, 0x78, (u8 *)"camera.c", 0x6b);
+    lbl_1_bss_F68 = fn_1_45D0(__OSCurrHeap, 0x78, "camera.c", 0x6b);
     fn_800793D4(lbl_1_bss_F68, 0, 0x78);
 
     if (game_camera_entries != 0) {
         OSPanic("camera.c", 0x70, "game_camera has already active. by teramoto\n");
     }
-    game_camera_entries = (GameCameraEntry *)fn_1_45D0(lbl_801A6410.unk_0, 0x7f0, (u8 *)"camera.c", 0x72);
+    game_camera_entries = (GameCameraEntry *)fn_1_45D0(__OSCurrHeap, 0x7f0, "camera.c", 0x72);
     fn_800793D4((Obj_1_bss_F68_Target *)game_camera_entries, 0, 0x7f0);
 
     if (live_camera != 0) {
         OSPanic("camera.c", 0x78, "live_camera has already active. by teramoto\n");
     }
-    allocated = (LiveCamera *)fn_1_45D0(lbl_801A6410.unk_0, 0x1e0, (u8 *)"camera.c", 0x7a);
+    allocated = (LiveCamera *)fn_1_45D0(__OSCurrHeap, 0x1e0, "camera.c", 0x7a);
     live_camera = allocated;
     fn_800793D4((Obj_1_bss_F68_Target *)allocated, 0, 0x1e0);
 
@@ -196,9 +166,9 @@ void fn_1_5124(u32 arg0, u32 arg1) {
     lbl_1_bss_F68->unk_4C = lbl_1_data_3314;
 
     fn_1_435C(lbl_1_bss_F68->unk_50);
-    lbl_1_bss_F68->unk_24 = fn_1_3F8C("CameraExec", fn_1_6394, 0, 0x15);
+    lbl_1_bss_F68->unk_24 = fn_1_3F8C("CameraExec", CameraExec, 0, 0x15);
     fn_1_435C(lbl_1_bss_F68->unk_54);
-    lbl_1_bss_F68->unk_46 = fn_1_3F8C("CameraDisp", fn_1_63D4, 0, 0x18);
+    lbl_1_bss_F68->unk_46 = fn_1_3F8C("CameraDisp", CameraDisp, 0, 0x18);
     fn_1_DF74();
 }
 
@@ -248,8 +218,8 @@ extern u32 fn_1_434C(void);
 extern void fn_1_8298(s8);
 extern void fn_1_847C(s8);
 extern void fn_1_857C(s8);
-extern void fn_1_90E0(void);
-extern void fn_1_EE44(void);
+extern void GameCameraExec(void);
+extern void LiveCameraExec(void);
 extern u32 fn_1_EBE4(void *, s32, u32, f32);
 
 typedef struct {
@@ -383,7 +353,7 @@ s8 fn_1_5370(s8 arg0, s32 arg1) {
         fn_1_8D08(item, f);
         fn_1_435C(state->unk_0->unk_50);
         state->unk_0->list0[state->unk_0->num0++] =
-            fn_1_3F8C("GameCameraExec", fn_1_90E0, item, 0x14);
+            fn_1_3F8C("GameCameraExec", GameCameraExec, item, 0x14);
     }
 
     if (flag) {
@@ -395,7 +365,7 @@ s8 fn_1_5370(s8 arg0, s32 arg1) {
         }
         fn_1_435C(state->unk_0->unk_50);
         state->unk_0->list0[state->unk_0->num0++] =
-            fn_1_3F8C("LiveCameraExec", fn_1_EE44, state->unk_8, 0x14);
+            fn_1_3F8C("LiveCameraExec", LiveCameraExec, state->unk_8, 0x14);
     }
 
     fn_1_435C(t);
@@ -415,12 +385,6 @@ typedef struct {
     u8 pad_16[0x1E0 - 0x16];
 } fn_1_56B8_Camera;
 
-/* lbl_1_bss_F68 heads a run of three camera pointers */
-typedef struct {
-    Obj_1_bss_F68_Target *target;
-    GameCameraEntry *entries;
-    fn_1_56B8_Camera *live;
-} fn_1_56B8_Cluster;
 
 extern u32 fn_1_EBE4(void *, s32, u32, f32);
 extern void fn_1_EE04(fn_1_56B8_Camera *);
@@ -542,20 +506,39 @@ extern void fn_8006F4E0(s16 *);
 extern u32 fn_1_A7024(f32, f32, f32, f32);
 extern s32 fn_1_A5DC4(void);
 extern void fn_1_54E00(void *);
-extern void *lbl_8006D784(void *);
 extern s32 fn_80007CDC(f32 *);
 extern s32 fn_80007D58(f32 *);
-extern void *lbl_801A66CC;
+
+
+typedef struct {
+    u8 pad_0[0x48];
+    s8 mode;
+} CameraModeView;
 
 /* camera mode byte; retail reads it as a signed char */
-#define CAM_MODE (*(s8 *)&lbl_1_bss_F68->unk_48)
+#define CAM_MODE (((CameraModeView *)lbl_1_bss_F68)->mode)
+
+typedef struct {
+    f32 x;
+    f32 y;
+} CamViewportScale;
 
 typedef struct {
     u8 pad_0[0x58];
-    struct { f32 x; f32 y; } vp[4];
+    CamViewportScale scale[4];
 } CamViewport;
 
-#pragma opt_propagation off
+/* REVIEW NOTE: the two setters are inferred. fn_1_5948 reads the camera work pointer again for each
+ * component and addresses the scale off the passed pointer, which plain stores through the global
+ * do not give. fn_1_8708 reads the same two values back. */
+static inline void camera_set_viewport_scale_x(CamViewport *camera, u32 slot, f32 x) {
+    camera->scale[slot].x = x;
+}
+
+static inline void camera_set_viewport_scale_y(CamViewport *camera, u32 slot, f32 y) {
+    camera->scale[slot].y = y;
+}
+
 void fn_1_5948(u32 arg0) {
     f32 v6;
     f32 v7;
@@ -573,7 +556,7 @@ void fn_1_5948(u32 arg0) {
     if (CAM_MODE == 11) return;
     lbl_1_bss_F68->unk_4A = arg0;
     if ((lbl_1_bss_F68->unk_0 & 0x80000000) != 0) {
-        lbl_8006DD14((u8 *)lbl_801A6D00 + 0x30, lbl_801A66CC);
+        lbl_8006DD14(lbl_801A6D00->mtxB, lbl_801A66CC->unk_0);
         v4 = camera_get_state_object();
         camera_update_state(v4);
         fn_8006F4E0((s16 *)&loc_10);
@@ -730,24 +713,16 @@ void fn_1_5948(u32 arg0) {
         break;
     }
     if (CAM_MODE == 0 || CAM_MODE == 9) {
-        Obj_1_bss_F68_Target *viewport;
-        viewport = (Obj_1_bss_F68_Target *)((u8 *)lbl_1_bss_F68 + arg0 * 8);
-        viewport->unk_58 = 1.0f;
-        viewport = (Obj_1_bss_F68_Target *)((u8 *)lbl_1_bss_F68 + arg0 * 8);
-        viewport->unk_5C = 1.0f;
+        camera_set_viewport_scale_x((CamViewport *)lbl_1_bss_F68, arg0, 1.0f);
+        camera_set_viewport_scale_y((CamViewport *)lbl_1_bss_F68, arg0, 1.0f);
         GXSetViewport(0.0f, 0.0f, v9, v10, 0.0f, 1.0f);
         fn_80074188(0, 0, v9, v10);
     } else {
-        Obj_1_bss_F68_Target *viewport;
-        u32 viewportOffset;
-        viewportOffset = arg0 * 8;
         v14 *= v9;
         v11 *= v10;
-        viewport = (Obj_1_bss_F68_Target *)((u8 *)lbl_1_bss_F68 + viewportOffset);
-        viewport->unk_58 = v12;
+        camera_set_viewport_scale_x((CamViewport *)lbl_1_bss_F68, arg0, v12);
         v12 *= v9;
-        viewport = (Obj_1_bss_F68_Target *)((u8 *)lbl_1_bss_F68 + viewportOffset);
-        viewport->unk_5C = v13;
+        camera_set_viewport_scale_y((CamViewport *)lbl_1_bss_F68, arg0, v13);
         v13 *= v10;
         GXSetViewport(v14, v11, v12, v13, v15, v16);
         fn_80074188(v14, v11, v12, v13);
@@ -796,8 +771,8 @@ void fn_1_5948(u32 arg0) {
         v38 = 55.0f;
         v40 = fn_1_A6FE8();
     }
-    lbl_8006DD14(v39, lbl_801A66CC);
-    lbl_8006DD14(v41, (u8 *)lbl_801A6D00 + 0x30);
+    lbl_8006DD14(v39, lbl_801A66CC->unk_0);
+    lbl_8006DD14(v41, lbl_801A6D00->mtxB);
     fn_1_54E00(v43);
     v47 = 0.1f;
     if (v38 < 5.0f) v47 *= 100.0;
@@ -813,11 +788,9 @@ void fn_1_5948(u32 arg0) {
     fn_1_A7024(v38, v40, v47, 90000.0f);
     fn_1_727C();
 }
-#pragma opt_propagation reset
 
 extern u32 fn_1_435C(u32 value);
 extern void fn_1_426C(s16 value);
-extern Obj_1_bss_F68_Target *fn_1_45D0(u32, u32, u8 *, u32);
 extern void fn_800793D4(Obj_1_bss_F68_Target *, u32, u32);
 extern void fn_1_DF74(void);
 extern void fn_1_DA6C(LiveCamera *);
@@ -825,11 +798,6 @@ extern void fn_1_DE14(LiveCamera *);
 extern void fn_1_E174(void);
 extern void fn_1_F3D0(LiveCamera *);
 s32 fn_1_3FC28(void);
-extern void fn_8006CE1C(f32);
-extern void fn_1_4BB0(void);
-extern void fn_1_4CD8(void);
-extern void fn_8006CDFC(u32 *);
-extern void fn_1_4060(void);
 
 // Camera mode byte, read as the signed mode number.
 static inline s8 camera_mode(Obj_1_bss_F68_Target *camera) {
@@ -852,14 +820,14 @@ void fn_1_627C(void) {
     fn_80074188(0, 0, width, height);
 }
 
-void fn_1_6394(void) {
+void CameraExec(void) {
     fn_1_DA6C(live_camera);
     fn_1_DE14(live_camera);
     fn_1_E174();
 }
 
  // Update the camera using the active camera object.
-void fn_1_63D4(void) {
+void CameraDisp(void) {
     fn_1_F3D0(live_camera);
 }
 
@@ -875,9 +843,9 @@ void fn_1_6400(void) {
     fn_1_6400_F68State *state;
 
     state = (fn_1_6400_F68State *)&lbl_1_bss_F68;
-    fn_1_46B4(lbl_801A6410.unk_0, state->unk_8, "camera.c", 0x396);
-    fn_1_46B4(lbl_801A6410.unk_0, state->unk_4, "camera.c", 0x397);
-    fn_1_46B4(lbl_801A6410.unk_0, state->unk_0, "camera.c", 0x398);
+    fn_1_46B4(__OSCurrHeap, (void *)state->unk_8, "camera.c", 0x396);
+    fn_1_46B4(__OSCurrHeap, (void *)state->unk_4, "camera.c", 0x397);
+    fn_1_46B4(__OSCurrHeap, (void *)state->unk_0, "camera.c", 0x398);
     state->unk_8 = 0;
     state->unk_4 = 0;
     state->unk_0 = 0;
@@ -952,7 +920,6 @@ s32 fn_1_6514(s32 value) {
 extern u8 lbl_1_bss_1014;
 
 
-extern f32 lbl_8006D6FC(f32 *value, void *target);
 extern f32 lbl_1_bss_10C0[6];
 
 u32 camera_get_flags(void) {
@@ -979,8 +946,7 @@ void camera_update(void) {
 // Updates the camera state through the active or standard camera path.
 void camera_update_state(__typeof__(lbl_1_bss_F68) state) {
     if ((state->unk_0 >> 30) & 1) {
-        camera_get_extended_state_storage(state);
-        lbl_8006DBAC();
+        lbl_8006DBAC(camera_get_extended_state_storage(state));
     } else {
         fn_8006F038(&state->unk_4, &state->unk_4 + 6,
                      *((s16 *)&state->unk_4 + 14));
@@ -1052,7 +1018,6 @@ s32 fn_1_66B8(void *arg0, f32 arg1) {
 extern u8 lbl_1_bss_1014;
 
 
-extern f32 lbl_8006D6FC(f32 *value, void *target);
 extern f32 lbl_1_bss_10C0[6];
 
 
@@ -1227,11 +1192,6 @@ void fn_1_6990(u8 index, u32 *output) {
     }
 }
 
-typedef struct {
-    Obj_1_bss_F68_Target *state;
-    u8 *table;
-    u8 *result;
-} Globals;
 
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
@@ -1311,17 +1271,7 @@ typedef struct {
     s16 value;
 } fn_1_6B48_CameraValue;
 
-typedef struct {
-    u8 pad_0[0x2];
-    s16 value;
-    u8 pad_4[0x1f8];
-} fn_1_6B48_CameraEntry;
 
-typedef struct {
-    fn_1_6B48_CameraState *state;
-    fn_1_6B48_CameraEntry *entries;
-    fn_1_6B48_CameraValue *value;
-} CameraGlobals;
 
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
@@ -1419,11 +1369,6 @@ void camera_forward_status(void) {
 }
 
 
-typedef struct {
-    Obj_1_bss_F68_Target *unk_0;
-    u32 unk_4;
-    u32 unk_8;
-} F68State;
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
@@ -1480,7 +1425,7 @@ void fn_1_6DD0(u8 index) {
     
     s8 mode;
 
-    lbl_8006DD14((u8 *)lbl_801A6D00 + 0x30, lbl_801A66CC);
+    lbl_8006DD14(lbl_801A6D00->mtxB, lbl_801A66CC->unk_0);
     if (lbl_1_bss_F68 == 0) {
         OSPanic("camera.c", 0x564, "CMN is NULL in camera.c");
     }
@@ -1578,62 +1523,31 @@ s32 fn_1_7000(void) {
     return 0;
 }
 
-typedef struct {
-    u8 pad_0[2];
-    s16 unk_2;
-    u8 pad_4[0x1F8];
-} fn_1_707C_Entry;
-
-typedef struct {
-    u8 pad_0[0x6];
-    s16 unk_6;
-} fn_1_707C_Flag;
-
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 
-static inline fn_1_707C_Flag * fn_1_707C_read_pointer(void) { return (fn_1_707C_Flag *)live_camera; }
 s32 fn_1_707C(u8 arg0) {
-    u32 i;
-    s32 value;
-    fn_1_707C_Entry *cur;
-    u32 count;
-    u32 id;
-    fn_1_707C_Entry *entries;
-    fn_1_707C_Flag *flags;
     Obj_1_bss_F68_Target *obj;
-    fn_1_707C_Entry * fzgx_live;
+    u32 i;
+    u32 value;
 
-    if ((obj = (Obj_1_bss_F68_Target *)lbl_1_bss_F68) == 0) {
+    obj = lbl_1_bss_F68;
+    if (obj == 0) {
         return 0;
     }
 
-    fzgx_live = (fn_1_707C_Entry *)game_camera_entries;
-    entries = fzgx_live;
-    i = 0;
-    id = arg0;
-    count = obj->unk_49;
-    flags = fn_1_707C_read_pointer();
-    cur = entries;
-
-    {
-    u32 fzgx_loop_i_1063;
-for (fzgx_loop_i_1063 = 0; fzgx_loop_i_1063 < count; fzgx_loop_i_1063++) {
-        if ((fzgx_loop_i_1063 == 0 && ((s8)obj->unk_48 == 9 || (s8)obj->unk_48 == 10)) ||
-            (fzgx_loop_i_1063 == 3 && (s8)obj->unk_48 == 6)) {
-            value = flags->unk_6;
-        } else if (fzgx_loop_i_1063 == 1 && (s8)obj->unk_48 == 10) {
-            value = entries->unk_2;
+    for (i = 0; i < obj->unk_49; i++) {
+        if ((i == 0 && ((s8)obj->unk_48 == 9 || (s8)obj->unk_48 == 10)) || (i == 3 && (s8)obj->unk_48 == 6)) {
+            value = live_camera->unk_6;
+        } else if (i == 1 && (s8)obj->unk_48 == 10) {
+            value = game_camera_entries[0].unk_2;
         } else {
-            value = cur->unk_2;
+            value = game_camera_entries[i].unk_2;
         }
-        if (value == id) {
+        if (value == arg0) {
             return 1;
         }
-        cur = (fn_1_707C_Entry *)((u8 *)cur + 0x1FC);
     }
-    i = fzgx_loop_i_1063;
-}
     return 0;
 }
 
@@ -1712,10 +1626,6 @@ void fn_1_727C(void) {
 f32 lbl_1_data_35C8[8] = { 1.0f, 1.0f, 0.8f, 0.7f, 0.4f, 0.3f, 0.2f, 0.1f };
 
 
-typedef struct {
-    u8 pad_0[0x6];
-    s16 unk_6;
-} CameraValue;
 
 typedef struct {
     u8 unk_0;
@@ -1738,7 +1648,6 @@ extern void qsort(void *, size_t, size_t, int (*)(const void *, const void *));
 extern f32 fn_1_86544(s32);
 extern void fn_1_A358C(s32);
 
-extern u32 lbl_801A66C8[2];
 extern s8 lbl_1_bss_6F2C4;
 extern u32 lbl_1_bss_6F2C8[4];
 extern u8 lbl_1_bss_6F520[4];
@@ -2022,9 +1931,9 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
                         fn_1_A2DF4(4, 0xa5100000, level);
                         fn_1_A2DF4(4, 0xa6000000, vol);
 #if VERSION == VERSION_JPN
-                    } else if ((lbl_801A66C8[0] & 1) == 0) {
+                    } else if ((lbl_801A66C8 & 1) == 0) {
 #else
-                    } else if (((lbl_801A66C8[0] + 1) & 7) == 0) {
+                    } else if (((lbl_801A66C8 + 1) & 7) == 0) {
 #endif
                         fn_1_A2DF4(4, 0xa6000000, 0);
                     }
@@ -2034,16 +1943,16 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
                         fn_1_A2DF4(5, 0xa5100000, level);
                         fn_1_A2DF4(5, 0xa6000000, vol);
 #if VERSION == VERSION_JPN
-                    } else if (lbl_801A66C8[0] & 1) {
+                    } else if (lbl_801A66C8 & 1) {
 #else
-                    } else if (((lbl_801A66C8[0] + 2) & 7) == 0) {
+                    } else if (((lbl_801A66C8 + 2) & 7) == 0) {
 #endif
                         fn_1_A2DF4(5, 0xa6000000, 0);
                     }
                 }
                 if (((fn_1_86514(id) >> 26) & 1) && fn_1_8652C(id) > 850.0f &&
                     !(((SoundSlot *)&lbl_1_bss_6F1E4)[me].unk_0 & 4)) {
-                    fn_1_A2D84(0xa90a0700);
+                    sound_se_play(0xa90a0700);
                     ((SoundSlot *)&lbl_1_bss_6F1E4)[me].unk_0 |= 4;
                 } else {
                     ((SoundSlot *)&lbl_1_bss_6F1E4)[me].unk_0 &= ~4;
@@ -2055,15 +1964,15 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
                     break;
                 default:
 #if VERSION == VERSION_JPN
-                    if ((lbl_801A66C8[0] & 7) == 0) {
+                    if ((lbl_801A66C8 & 7) == 0) {
                         fn_1_A2DF4(me, 0xa7000000, 0);
                         fn_1_A2DF4(me, 0xa7100000, 0);
                     }
 #else
-                    if (((lbl_801A66C8[0] + 3) & 7) == 0) {
+                    if (((lbl_801A66C8 + 3) & 7) == 0) {
                         fn_1_A2DF4(me, 0xa7000000, 0);
                     }
-                    if (((lbl_801A66C8[0] + 4) & 7) == 0) {
+                    if (((lbl_801A66C8 + 4) & 7) == 0) {
                         fn_1_A2DF4(me, 0xa7100000, 0);
                     }
 #endif
@@ -2092,15 +2001,15 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
                         fn_1_A2DF4(0, 0xa5400000, pitch);
                     } else {
 #if VERSION == VERSION_JPN
-                        if ((lbl_801A66C8[0] & 1) == 0) {
+                        if ((lbl_801A66C8 & 1) == 0) {
                             fn_80067344(1, 0x10, 0xb02d0000, 0);
                             fn_1_A2DF4(0, 0xa5400000, 0);
                         }
 #else
-                        if (((lbl_801A66C8[0] + 5) & 7) == 0) {
+                        if (((lbl_801A66C8 + 5) & 7) == 0) {
                             fn_80067344(1, 0x10, 0xb02d0000, 0);
                         }
-                        if (((lbl_801A66C8[0] + 6) & 7) == 0) {
+                        if (((lbl_801A66C8 + 6) & 7) == 0) {
                             fn_1_A2DF4(0, 0xa5400000, 0);
                         }
 #endif
@@ -2145,7 +2054,7 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
             ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_1 = lbl_1_bss_6F59C[n];
             if (!found) {
                 ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_0 |= 3;
-                ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_8 = lbl_801A66C8[0] % 3 + 1;
+                ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_8 = lbl_801A66C8 % 3 + 1;
                 fn_1_A2DF4(first, 0xa5000000, ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_8);
             } else {
                 ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_0 &= ~1;
@@ -2182,7 +2091,7 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
         flags = fn_1_864E8(lbl_1_bss_6F59C[n]);
         if (gain != 0 && !(flags & 0x880)) {
 #if VERSION != VERSION_JPN
-            if (((lbl_801A66C8[0] + m) & 3) == 0)
+            if (((lbl_801A66C8 + m) & 3) == 0)
 #endif
             {
                 fn_1_A2DF4(first, 0xa5100000, gain);
@@ -2193,7 +2102,7 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
             }
             if (((fn_1_86514(lbl_1_bss_6F59C[n]) >> 26) & 1) && fn_1_8652C(lbl_1_bss_6F59C[n]) > 850.0f &&
                 !(((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_0 & 4)) {
-                fn_1_A2D84(0xa90a0700);
+                sound_se_play(0xa90a0700);
                 ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_0 |= 4;
             } else {
                 ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_0 &= ~4;
@@ -2302,32 +2211,9 @@ void fn_1_8298(s8 arg0) {
 }
 
 
-typedef struct {
-    u8 pad_0[0x48];
-    u8 unk_48;
-} CameraObject;
 
-typedef struct {
-    u8 pad_0[0x6];
-    s16 unk_6;
-    u8 pad_8[0x4];
-    u32 unk_C;
-    u8 pad_10[0x8];
-    s32 unk_18;
-} CameraTable;
 
-typedef struct {
-    u8 pad_0[0x2];
-    s16 unk_2;
-} Fn847C_CameraEntry;
 
-typedef struct {
-    CameraObject *unk_0;
-    Fn847C_CameraEntry *unk_4;
-    CameraTable *unk_8;
-    u8 pad_C[0x8];
-    s8 unk_14;
-} Fn847C_CameraState;
 
 
 void fn_1_847C(s8 mode) {
@@ -2358,7 +2244,6 @@ void fn_1_847C(s8 mode) {
 extern u8 lbl_1_bss_1014;
 
 
-extern f32 lbl_8006D6FC(f32 *value, void *target);
 extern f32 lbl_1_bss_10C0[6];
 
 
@@ -2387,7 +2272,7 @@ extern u32 lbl_1_bss_7ADE8[40];
 
 
 extern void fn_1_DCE60(void *);
-extern void fn_1_DCED0(void);
+extern void FixCameraExec(void);
 
 void fn_1_857C(s8 arg0) {
     s16 index;
@@ -2398,7 +2283,7 @@ void fn_1_857C(s8 arg0) {
     fn_1_A6FE8();
     fn_1_DCE60(lbl_1_data_3310);
     fn_1_435C((*(fn_1_857C_Fn847C_CameraState * *)&lbl_1_bss_F68)->unk_50);
-    result = fn_1_3F8C("FixCameraExec", fn_1_DCED0, lbl_1_data_3310, 0x14);
+    result = fn_1_3F8C("FixCameraExec", FixCameraExec, lbl_1_data_3310, 0x14);
     {
         fn_1_857C_Fn847C_CameraState *camera = (*(fn_1_857C_Fn847C_CameraState * *)&lbl_1_bss_F68);
         index = camera->unk_22;

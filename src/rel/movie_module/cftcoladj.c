@@ -66,18 +66,6 @@ typedef float CFTMtx3D[3][3];
 typedef unsigned char CFTConvTable[256];
 extern void CFT_MakeInvConvTableCustom(CFTConvTable luma, CFTConvTable chroma_u,
                                        CFTConvTable chroma_v);
-extern void CFT_MakeInverseMtx3D(CFTMtx3D matrix, CFTMtx3D inverse);
-extern void CFT_MakeMtx3D(CFTMtx3D left, CFTMtx3D right, CFTMtx3D product);
-extern CFTMtx3D cft_rgb_yuv_coeff;
-extern CFTMtx3D cft_rgb_yuv_ccir601;
-extern CFTConvTable cft_conv_y_itbl;
-extern CFTConvTable cft_conv_u_itbl;
-extern CFTConvTable cft_conv_v_itbl;
-extern float *cft_ptr_y__rgb;
-extern float *cft_ptr_cb_rgb;
-extern float *cft_ptr_cr_rgb;
-extern CFTMtx3D cft_yuv_rgb_coeff;
-extern CFTMtx3D cft_basic_ccir601;
 extern void cnvStaticYcc420plnToA256V(const CFTYcc420Planar *source,
                                       const CFTArgb8888Output *destination);
 

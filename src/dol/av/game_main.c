@@ -1,11 +1,19 @@
 /* Game entry: boot, module loading and the variables every module shares. */
+#include "game/game_main.h"
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dolphin/vi.h"
+#include "dolphin/os/OSArena.h"
+#include "dol/gxutil.h"
+#include "dolphin/os/OSTime.h"
+#include "msl/string.h"
+#include "dolphin/os/OSError.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #if VERSION == VERSION_PAL
 #include "dol/av_display.h"
 #endif
-
+#include "game/scene_work.h"
 typedef struct {
     u8 pad[0x34];
     u32 length;
@@ -47,7 +55,6 @@ extern void fn_8006FF8C(s32);
 extern void fn_8007075C(u32);
 extern void fn_800721FC(f32, f32, f32, f32);
 extern u32 fn_80072BD0(u32);
-extern u32 fn_800728A8(s32, s32, s32, s32);
 extern u32 GXSetAlphaCompare(u32, u32, u32, u32, u32);
 extern u32 GXSetDstAlpha(u32, u32);
 extern void fn_80007A44(void);
@@ -56,8 +63,6 @@ extern void fn_8006CE1C(f32);
 extern u8 *fn_800702E4(u32);
 extern u32 fn_800791A4(void);
 extern void OSGetSavedRegion(void *, void *);
-extern void *memset(void *, int, u32);
-extern void *memcpy(void *, const void *, u32);
 extern s32 DVDOpen(char *, DVDFileInfo *);
 extern void *OSAllocFromArenaHi(u32, u32);
 extern void OSSetStringTable(void *);
@@ -65,9 +70,6 @@ extern s32 DVDClose(DVDFileInfo *);
 extern u32 PADInit(void);
 extern u32 PADSetAnalogMode(u32);
 extern u32 fn_8006B188(void);
-extern void *OSGetArenaHi(void);
-extern void OSSetArenaHi(void *);
-extern u32 OSGetTick(void);
 extern void OSLink(void *, u32);
 extern s32 OSUnlink(void *);
 extern u32 fn_800793D4(void *, u32, u32);
@@ -109,18 +111,12 @@ extern RenderMode lbl_8019E150;
 
 extern u32 OSGetEuRgb60Mode(void);
 extern void OSSetEuRgb60Mode(u32);
-extern void OSPanic(const char *, int, const char *, ...);
-extern s32 VIGetTvFormat(void);
 extern void VIConfigure(RenderMode *);
-extern void VIFlush(void);
-extern void VIWaitForRetrace(void);
 extern void GXAdjustForOverscan(RenderMode *, RenderMode *, u16, u16);
 extern f32 GXGetYScaleFactor(u16, u16);
 extern u32 GXSetDispCopyYScale(f32);
 extern void GXCopyDisp(void *, u8);
-extern void GXSetViewport(f32, f32, f32, f32, f32, f32);
 extern void GXSetCopyFilter(u8, u8 (*)[2], u8, u8 *);
-extern void fn_80074188(u32, u32, u32, u32);
 extern void fn_8007423C(u32, u32, u32, u32);
 extern void fn_800743C4(s32, u32);
 
@@ -131,7 +127,7 @@ void adjustFor50Hz(void);
 
 u32 lbl_801A63C0 = 1;
 
-u8 *lbl_801A66CC;
+SceneWork *lbl_801A66CC;
 u32 lbl_801A66C8;
 u32 lbl_801A66C4;
 u32 lbl_801A66C0;
@@ -140,7 +136,7 @@ u8 lbl_801A66BB;
 u8 lbl_801A66BA;
 u8 lbl_801A66B9;
 u8 lbl_801A66B8;
-u32 lbl_801A66B4;
+s32 lbl_801A66B4;
 #if VERSION == VERSION_PAL
 u32 savedEuRgb60Mode; /* the console's setting, read before the game turns it off */
 #endif
@@ -244,7 +240,7 @@ void fn_80005738(void) {
 }
 
 void fn_800057CC(void) {
-    lbl_801A66CC = fn_800702E4(3);
+    lbl_801A66CC = (SceneWork *)fn_800702E4(3);
     fn_800791A4();
 }
 

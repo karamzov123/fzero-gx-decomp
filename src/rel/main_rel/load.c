@@ -1,4 +1,11 @@
 #include "types.h"
+#include "rel/main_rel/bitmap_api.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dol/gxutil.h"
+#include "dolphin/os/OSCache.h"
+#include "msl/string.h"
+#include "dolphin/os/OSError.h"
+#include "rel/main_rel/heap.h"
 #include "dolphin/dvd.h"
 #include "sdk_addresses.h"
 
@@ -19,13 +26,6 @@ typedef struct ARQRequest {
 extern void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, u32 source, u32 dest, u32 length,
                            ARQCallback callback);
 extern BOOL DVDCancelAsync(DVDCommandBlock *block, DVDCBCallback callback);
-extern void DCInvalidateRange(void *addr, u32 nBytes);
-extern void OSPanic(const char *file, int line, const char *msg, ...);
-extern void OSReport(const char *msg, ...);
-extern void *memset(void *dst, int value, u32 size);
-extern char *strcpy(char *dst, const char *src);
-extern char *strcat(char *dst, const char *src);
-
 /* A file opened through the DOL file layer: kind 0 is a DVD file, kind 1 is resident. */
 typedef struct LoadFile {
     u32 kind;
@@ -67,37 +67,16 @@ typedef struct ArcInfo {
     u32 unk_18;
 } ArcInfo;
 
-extern s32 fn_8006A3DC(void *header, ArcInfo *info);
-extern s32 fn_8006A554(ArcInfo *info, const char *path);
+extern s32 ARCInitHandle(void *header, ArcInfo *info);
+extern s32 ARCConvertPathToEntrynum(ArcInfo *info, const char *path);
 
 extern void fn_1_D3214(void);
 extern void fn_1_3BDC(u32 arg0);
-extern u32 lbl_801A6410;
-extern u32 fn_1_4630();
-extern void fn_1_46B4(int heap, void *allocation, const char *file, int line);
 extern u32 lbl_1_bss_958[2];
 
-extern void fn_80074918(u8 enable, s32 func, u8 update);
-extern void fn_80074788(u8 count);
-extern void fn_80074660(u8 count);
-extern void fn_80073678(u8 count);
-extern void fn_80073C6C(s32 stage);
-extern void fn_800747D0(u32 id, u8 enable, s32 ambient, s32 material, u32 lights, s32 diffuse, s32 attenuation);
-extern void fn_80072AB0(s32 stage, s32 ras, s32 tex);
-extern void fn_800734A8(s32 stage, s32 coord, s32 map, s32 color);
-extern void fn_80072C24(s32 stage, s32 a, s32 b, s32 c, s32 d);
-extern void fn_80072D64(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 out);
-extern void fn_80072CC4(s32 stage, s32 a, s32 b, s32 c, s32 d);
-extern void fn_80072E20(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 out);
-extern void fn_800728A8(s32 type, s32 source, s32 dest, s32 op);
-extern void fn_80072864(s32 mode);
-extern void fn_8007245C(u32 value);
 extern u32 GXSetTevColor(u32, void *);
-extern void GXBegin(u32 type, u32 vtxfmt, u16 nverts);
-
 extern void fn_1_47EE4(s32 index);
 extern void fn_1_485C8(u32 arg0);
-extern void fn_1_48140(int index);
 extern void fn_1_48004(s32 index, s32 image);
 extern void fn_1_4DDC0(void);
 extern void fn_1_4F724(void);
@@ -183,7 +162,7 @@ s32 fn_1_45E84(s32 index);
 s32 fn_1_45E98(const char *name, LoadSlot **out);
 int fn_1_46144(LoadSlot *archive, s32 locked, s32 named);
 void fn_1_464BC(ArcInfo *info, u32 index, char *name, u32 size);
-u32 fn_1_467F4(void);
+s32 fn_1_467F4(void);
 void fn_1_469BC(void);
 u32 fn_1_46A8C(u32 value);
 void fn_1_46EB4(u32 start, u32 end);
@@ -580,18 +559,16 @@ int fn_1_45CD8(int index) {
 }
 
 int fn_1_45D78(u32 start, u32 size, u32 *out_end, s32 mode) {
-    u32 limit;
     LoadSlot *slot;
     u32 i;
     u32 total;
     u32 end;
 
-    limit = start + size;
     slot = lbl_1_bss_384D8;
     total = -1;
     for (i = 0; i < 0x400; i++, slot++) {
         if (slot->flags != 0) {
-            if (slot->addr < limit) {
+            if (slot->addr < start + size) {
                 end = slot->addr + slot->size;
                 if (end > start) {
                     if (mode == 0 && (slot->flags & 0x10000000) != 0) {
@@ -648,14 +625,14 @@ s32 fn_1_45E98(const char *name, LoadSlot **out) {
             hdr = (ArcHeader *)lbl_1_bss_3DD2C;
             {
                 ArcInfo res;
-                ok = fn_8006A3DC(hdr, &res);
+                ok = ARCInitHandle(hdr, &res);
                 if (!ok) {
                     OSPanic("load.c", 0x370, "not archive file");
                 }
                 fn_80006FE0(buf, 0xff);
                 strcat(buf, "/");
                 strcat(buf, name);
-                result = fn_8006A554(&res, buf);
+                result = ARCConvertPathToEntrynum(&res, buf);
             }
             if (result > 0) {
                 key = e->addr + ((ArcEntry *)(lbl_1_bss_3DD2C + hdr->offset))[result].next;
@@ -717,7 +694,7 @@ int fn_1_46144(LoadSlot *archive, s32 locked, s32 named) {
     while (fn_1_45AD4()) {
         fn_1_D3214();
     }
-    if (fn_8006A3DC(header, &result) == 0) {
+    if (ARCInitHandle(header, &result) == 0) {
         OSReport("Not ARAM Archive File !\n");
         return 0;
     }
@@ -763,7 +740,7 @@ void fn_1_464BC(ArcInfo *info, u32 index, char *name, u32 size) {
 
     base = info->entries;
     entry = &base[index];
-    path = (char *)fn_1_4630(lbl_801A6410, size, "load.c", 0x3f4);
+    path = (char *)fn_1_4630(__OSCurrHeap, size, "load.c", 0x3f4);
     value = entry->name;
     strcpy(name, info->strings + (value & 0x00ffffff));
 
@@ -781,7 +758,7 @@ void fn_1_464BC(ArcInfo *info, u32 index, char *name, u32 size) {
         }
     }
 
-    fn_1_46B4(lbl_801A6410, path, "load.c", 0x402);
+    fn_1_46B4(__OSCurrHeap, path, "load.c", 0x402);
 }
 
 /* Queues a file load; kinds 1, 3 and 5 become 2, 4 and 6 while lbl_1_bss_3DD28 is set. */
@@ -829,44 +806,19 @@ s32 fn_1_465D0(const char *path, s32 kind) {
 }
 
 u32 fn_1_466B0(u32 arg0, s32 arg1) {
-    struct { u32 value; } result;
-    s32 start;
-    struct { u32 value; } i;
-    struct { LoadSlot *value; } tab;
-    u32 flags;
+    u32 result;
 
-    if ((s32)fn_1_467F4() != 0) {
+    if (fn_1_467F4() != 0) {
         fn_1_469BC();
     }
-    result.value = -1;
-    for (i.value = 0, tab.value = lbl_1_bss_384D8; i.value < 0x400; i.value++, tab.value++) {
-        flags = tab.value->flags;
-        if (flags != 0) {
-            start = tab.value->addr;
-            if (start < arg0 + 1 && start + tab.value->size > arg0) {
-                if (arg1 == 0 && (flags & 0x10000000)) {
-                    result.value = 0;
-                    break;
-                }
-                flags = 0;
-                tab.value->flags = flags;
-                if (result.value == (u32)-1) {
-                    result.value = flags;
-                }
-                result.value += tab.value->size;
-            }
-        }
+    result = fn_1_45D78(arg0, 1, NULL, arg1);
+    if (result == (u32)-1) {
+        result = 0;
     }
-    {
-        u32 out = result.value;
-        if (result.value == (u32)-1) {
-            out = 0;
-        }
-        return out;
-    }
+    return result;
 }
 
-u32 fn_1_467F4(void) {
+s32 fn_1_467F4(void) {
     s32 value;
 
     fn_8000659C();
@@ -1158,19 +1110,7 @@ u32 fn_1_47268(void) {
     return total;
 }
 
-typedef union PPCWGPipe {
-    u8 u8;
-    u16 u16;
-    u32 u32;
-    s8 s8;
-    s16 s16;
-    s32 s32;
-    f32 f32;
-    f64 f64;
-} PPCWGPipe;
-
-/* GX write-gather FIFO: hardware register, every store must reach it. */
-volatile PPCWGPipe GXWGFifo : FZGX_ADDR_GXFIFO;
+#include "dolphin/GXVert.h"
 
 typedef struct Pos {
     f32 x, y, z;
@@ -1181,9 +1121,7 @@ typedef struct Color {
 } Color;
 
 static inline void VERT(f32 x, f32 y, f32 z) {
-    GXWGFifo.f32 = x;
-    GXWGFifo.f32 = y;
-    GXWGFifo.f32 = z;
+    GXPosition3f32(x, y, z);
 }
 
 /* Draws the ARAM map: the whole range, the free range and one bar per slot coloured by its flags. */

@@ -17,7 +17,7 @@
  * translates needed opt_lifetimes off. Same asm body as translate_x / translate_z with the
  * column offsets 0x04 / 0x14 / 0x24. Retail sites validated (0 diff): main_rel coli.c
  * fn_1_1B2A4, fn_1_203E4, fn_1_1C0D0, fn_1_1EBD4; coli_b.c fn_1_29A0C; accessory_b.c
- * fn_1_12907C. */
+ * CheckDisp. */
 
 #ifdef __MWERKS__
 
@@ -43,7 +43,7 @@ static inline void mathutil_mtxA_translate_y(register f32 d) {
 }
 
 /* As mathutil_mtxA_translate_y, but the locked-cache base is a parameter: retail
- * accessory_b fn_1_12907C materializes `lis r3, 0xE000` once and the C reads of mtxA
+ * accessory_b CheckDisp materializes `lis r3, 0xE000` once and the C reads of mtxA
  * that follow the translate (psvec_set of mtxA[2][3], [1][3], [0][3]) reuse r3, so the
  * base belongs to the caller there. Body is identical to the kernel above. */
 static inline void mathutil_mtxA_translate_y_at(register f32 *mtxA, register f32 d) {

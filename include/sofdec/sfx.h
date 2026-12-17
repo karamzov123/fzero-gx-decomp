@@ -2,6 +2,7 @@
 #define SOFDEC_SFX_H
 
 #include "types.h"
+#include "sofdec/cft_argb.h"
 
 /* CRI SFX/GC Ver.1.24: frame conversion and composition (sfx_*.c). */
 
@@ -35,7 +36,7 @@ typedef struct SFXAObject {
 typedef struct SFXHandle {
     s32 active;
     s32 composition_mode;
-    s32 effect_type;
+    s32 output_pitch;
     s32 output_width;
     u8 reserved_10[0x10];
     SFXZObject *depth;
@@ -66,5 +67,9 @@ typedef struct SFXLibraryWork {
     SFXHandle handles[8];
     u8 reserved_498[0x10];
 } SFXLibraryWork;
+
+s32 fn_12_34DC(SFXAObject *object);
+void fn_12_34E4(SFXAObject *object, s32 adjustment, CFTArgbTable *table);
+void fn_12_3508(SFXAObject *object, s32 adjustment, CFTArgbTable *table);
 
 #endif

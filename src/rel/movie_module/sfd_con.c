@@ -406,38 +406,33 @@ int fn_12_232DC(u8 *data, int size, SfdHeaderInf *inf) {
     return 1;
 }
 
-/* SFD_SetConcatPlay */
-int fn_12_23280(SfdHandle *handle) {
+int SFD_SetConcatPlay(SfdHandle *handle) {
     if (fn_12_24990(handle) != 0) {
         return fn_12_24A88(0, 0xFF000161);
     }
-    fn_12_2D7DC(handle, 49, 1);
+    SFSET_SetCond(handle, 49, 1);
     return 0;
 }
 
-/* SFCON_IsEndcodeSkip */
-int fn_12_23250(SfdHandle *handle) {
-    return fn_12_2D73C(handle, 49) != 0;
+int SFCON_IsEndcodeSkip(SfdHandle *handle) {
+    return SFSET_GetCond(handle, 49) != 0;
 }
 
-/* SFCON_IsSystemEndcodeSkip */
-int fn_12_231F8(SfdHandle *handle) {
-    if (fn_12_2D73C(handle, 49) != 0 || fn_12_2D73C(handle, 56) != 0) {
+int SFCON_IsSystemEndcodeSkip(SfdHandle *handle) {
+    if (SFSET_GetCond(handle, 49) != 0 || SFSET_GetCond(handle, 56) != 0) {
         return 1;
     }
     return 0;
 }
 
-/* SFCON_IsVideoEndcodeSkip */
-int fn_12_231A0(SfdHandle *handle) {
-    if (fn_12_2D73C(handle, 49) != 0 || fn_12_2D73C(handle, 57) != 0) {
+int SFCON_IsVideoEndcodeSkip(SfdHandle *handle) {
+    if (SFSET_GetCond(handle, 49) != 0 || SFSET_GetCond(handle, 57) != 0) {
         return 1;
     }
     return 0;
 }
 
-/* SFCON_UpdateConcatTime */
-void fn_12_23120(SfdHandle *handle, int concat_time) {
+void SFCON_UpdateConcatTime(SfdHandle *handle, int concat_time) {
     SfdTimerState *timer = &handle->timer_state;
     int token;
     int write_index;
@@ -451,8 +446,7 @@ void fn_12_23120(SfdHandle *handle, int concat_time) {
     fn_12_24950(&token);
 }
 
-/* SFCON_WriteTotSmplQue */
-int fn_12_23078(SfdHandle *handle, int samples, int sample_rate) {
+int SFCON_WriteTotSmplQue(SfdHandle *handle, int samples, int sample_rate) {
     SfdTimerState *timer = &handle->timer_state;
     int token;
     int result;
@@ -470,8 +464,7 @@ int fn_12_23078(SfdHandle *handle, int samples, int sample_rate) {
     return result;
 }
 
-/* SFCON_ReadTotSmplQue */
-int fn_12_22FBC(SfdHandle *handle, int *samples, int *sample_rate) {
+int SFCON_ReadTotSmplQue(SfdHandle *handle, int *samples, int *sample_rate) {
     SfdTimerState *timer = &handle->timer_state;
     int token;
     int result;

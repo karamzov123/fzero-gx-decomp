@@ -1,7 +1,6 @@
 #include "types.h"
+#include "msl/string.h"
 #include "gqr.h"
-
-extern void *memset(void *, int, u32);
 
 typedef struct JpegInfo {
     u16 height;

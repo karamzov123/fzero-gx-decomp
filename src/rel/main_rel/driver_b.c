@@ -1,14 +1,11 @@
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dol/gxutil.h"
+#include "dol/mathutil.h"
+#include "dolphin/gx/GXStruct.h"
 #include "version.h"
-#include "dolphin/hw_regs.h"
 #include "dolphin/GXVert.h"
 
-typedef struct {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} GXColor;
 
 typedef f32 Mtx44[4][4];
 
@@ -29,32 +26,16 @@ typedef struct DebugDraw {
     u8 pad_14[VERSION_SELECT(0x1C, 0xC, 4)];
 } DebugDraw;
 
-extern u32 *lbl_801A6D00;
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
+#include "mathutil_data.h"
 extern void fn_1_A714C(f32 *a, f32 *b, f32 *c, f32 *d);
 extern void fn_1_A7024(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
 extern void fn_800737E4(Mtx44 m, s32 type);
-extern void fn_80074918(u8 arg0, s32 arg1, u8 arg2);
 extern void C_MTXOrtho(Mtx44 m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 f);
-extern void GXLoadPosMtxImm(u32 *m, u32 id);
-extern void fn_800720B0(s32 arg0);
-extern void fn_80072EDC(s32 arg0, s32 arg1);
 extern void GXSetCurrentMtx(u32 value);
 extern void fn_8006F1F0(Vec *pos, Vec *up, Vec *at);
-extern void fn_8007245C(u32 value);
 extern void fn_8007264C(u32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4);
-extern void fn_800734A8(u32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void fn_80073678(u32 arg0);
-extern void fn_80073898(u32 arg0);
-extern void fn_80073C6C(s32 index);
-extern void fn_80074660(u32 arg0);
 extern void fn_800746A8(u8 value, s32 arg);
 extern void fn_80074718(u8 value, s32 arg);
-extern void fn_80074788(u32 arg0);
-extern void fn_800747D0(u32 arg0, u32 arg1, s32 arg2, s32 arg3, u32 arg4, s32 arg5, s32 arg6);
-extern void GXBegin(u32 arg0, u32 arg1, u32 arg2);
-
 void fn_1_A9FFC(s16 x, s16 y, s16 w, s16 h, GXColor color);
 
 DebugDraw lbl_1_bss_71690;
@@ -86,7 +67,7 @@ void fn_1_A9868(void) {
         fn_8006F1F0(&pos, &up, &at);
     }
     GXSetCurrentMtx(0);
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     lbl_8006DB30();
     C_MTXOrtho(proj, 0.0f, 480.0f, 0.0f, 640.0f, 0.0f, 90000.0f);
     fn_800737E4(proj, 1);

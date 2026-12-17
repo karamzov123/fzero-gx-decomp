@@ -1,4 +1,7 @@
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dol/gxutil.h"
+#include "dol/mathutil.h"
 #include "dolphin/gx.h"
 #include "dolphin/gx/GXPriv.h"
 
@@ -9,35 +12,15 @@ typedef struct LgRenderMode {
 } LgRenderMode;
 
 extern LgRenderMode *lbl_801A6CF4;
-extern void *lbl_801A6D00;
+#include "mathutil_data.h"
 void (*lbl_801A6CAC)(void);
 GXColor lbl_801A6CA8;
 f32 lbl_801A6CA4;
 f32 lbl_801A6CA0;
 
-extern void GXLoadPosMtxImm(void *, u32);
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
-extern void GXBegin(u32, u32, u32);
 extern u32 GXSetTevColor(u32, void *);
-extern void lbl_8006D758(void);
-extern void fn_8007245C(u32);
-extern void fn_80072864(u32);
-extern void fn_800728A8(s32, s32, s32, s32);
-extern void fn_80072AB0(s32, s32, s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072CC4(u32, u32, u32, u32, u32);
-extern void fn_80072D64(u32, u32, u32, u32, u32, u32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_800734A8(u32, u32, u32, u32);
-extern void fn_80073678(u32);
 extern void fn_800737E4(void *, s32);
-extern void fn_80073898(u32);
-extern void fn_80073C6C(s32);
-extern void fn_80074660(u32);
-extern void fn_80074788(u32);
-extern void fn_800747D0(u32, u32, u32, u32, u32, u32, u32);
-extern void fn_80074918(u8, s32, u8);
-
 void fn_8006CE44(void);
 
 void fn_8006CCC8(void) {
@@ -77,35 +60,25 @@ void fn_8006CD50(void) {
     C_MTXOrtho(&projection, 0.0f, lbl_801A6CA0, 0.0f, lbl_801A6CA4, 0.0f, 1000.0f);
     fn_800737E4(&projection, 1);
     lbl_8006D758();
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
 }
 
 void fn_8006CDA8(void) {
     lbl_8006D758();
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     if (lbl_801A6CAC != 0) {
         lbl_801A6CAC();
     }
     lbl_8006D758();
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     fn_8006CE44();
 }
 
-/* WARNING: compiler-diff device, not original code. Retail loads all three bytes before the first store. */
-#pragma opt_propagation off
-void fn_8006CDFC(GXColor *color) {
-    u8 b;
-    u8 g;
-    u8 r;
-
-    r = color->r;
-    g = color->g;
-    b = color->b;
-    lbl_801A6CA8.r = r;
-    lbl_801A6CA8.g = g;
-    lbl_801A6CA8.b = b;
+void fn_8006CDFC(GXColor color) {
+    lbl_801A6CA8.r = color.r;
+    lbl_801A6CA8.g = color.g;
+    lbl_801A6CA8.b = color.b;
 }
-#pragma opt_propagation reset
 
 void fn_8006CE1C(f32 alpha) {
     lbl_801A6CA8.a = 255.0f * alpha;

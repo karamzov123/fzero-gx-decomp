@@ -26,6 +26,6 @@ extern Obj_1_data_341B8_Target *lbl_1_data_341B8;
 extern u8 lbl_1_data_34140[0x54];
 
 // lbl_1_data_34194: .data size 0x1F, 1 refs from relocation.c (own data block)
-extern u8 lbl_1_data_34194[0x1F];
+extern char lbl_1_data_34194[0x1F];
 
 #endif  // REL_MAIN_REL_RELOCATION_H

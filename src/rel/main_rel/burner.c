@@ -1,6 +1,13 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "version.h"
+#include "game/scene_models.h"
+#include "rel/main_rel/frustum.h"
+#include "rel/main_rel/camera_view.h"
+#include "dol/gxutil.h"
+#include "dol/mathutil.h"
+#include "msl/string.h"
+#include "rel/main_rel/heap.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -11,57 +18,40 @@
 #include "mathutil.h"
 #include "mathutil_vec_distance_sq.h"
 #include "mathutil_mtxA_set_translate.h"
-
+#include "game/main_rel/car_types.h"
 extern u8 lbl_1_rodata_EB4[124];
-extern void *lbl_801A6410;
-extern void fn_1_46B4(void *, void *, char *, u32);
 extern void fn_800794F0(void *dst, void *src, s32 size);
 extern void fn_1_9AF80(u32 arg0, u32 arg1, u32 arg2);
 extern u32 lbl_1_rodata_4210;
 extern void fn_80007AB4(u32 *arg0);
 extern void fn_1_9CC6C(void *arg0, s32 arg1);
-extern void lbl_8006D7B0(s32);
+extern void lbl_8006D7B0(void);
 extern s32 lbl_8006D24C(f32, f32);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s32);
-extern s32 strlen(const char *);
 extern s32 fn_8006FC5C(const char *, const char *, s32);
 extern s32 fn_8006FC1C(const char *, const char *);
 extern u32 fn_1_9D260(void);
-extern s32 fn_1_3F0C8(void);
 extern u8 lbl_1_bss_8E51D;
 extern u8 fn_1_7B074(void);
-extern void fn_8006FDEC(void);
 extern void fn_80071718(u32);
 extern void fn_800711A8(u32);
 extern void fn_1_55A84(void (*callback)(void), void *arg0, s32 arg1, s32 arg2);
 extern void *fn_1_12F118(void);
-extern void *fn_1_36AD0(void);
 extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, void *arg3);
-extern void fn_80008BA8(void *arg0, const void *arg1, int arg2);
 
-extern Obj_1_data_2A7E0_At3C * lbl_801A66CC;
-extern void *fn_1_4630(void *heap, u32 size, char *file, u32 line);
-extern void *memset(void *dest, int value, u32 size);
+#include "game/scene_work.h"
 extern u32 fn_1_584AC(void);
-extern void lbl_8006D7DC(void *);
-extern void lbl_8006DFC4(void *);
-extern void lbl_8006E1B0(void *, void *);
 extern void fn_1_862D4(u32 arg0, void *arg1);
 extern u32 fn_1_1FB80(void *arg0, s32 arg1);
 extern u32 fn_1_41488(u32 arg0, void *arg1);
 extern void fn_1_4270C(void *arg0, u32 arg1, u32 arg2);
 extern f32 lbl_1_rodata_4260[16];
-extern f32 lbl_8006D0B4(f32);
-extern void lbl_8006DB74(void *);
 extern void lbl_8006D848(f32);
-extern f32 lbl_1_rodata_26F8[22];
-extern u32 lbl_1_rodata_9194[10];
-extern u8 lbl_1_rodata_85AC[60];
+#include "font.h"
 extern const f32 lbl_1_rodata_8658;
 extern const f32 lbl_1_rodata_8BA8;
 extern const f32 lbl_1_rodata_8A4C;
-extern s8 fn_1_A5DC4(void);
 extern const f32 lbl_1_rodata_91BC;
 extern void fn_1_4E724(void *);
 
@@ -125,7 +115,7 @@ u32 lbl_1_bss_6EA08;
 s32 lbl_1_bss_6EA0C;
 
 void fn_1_981C4(void) {
-    lbl_1_bss_6EA04 = fn_1_4630(lbl_801A6410, sizeof(BurnerPool), "burner.c", 378);
+    lbl_1_bss_6EA04 = fn_1_4630(__OSCurrHeap, sizeof(BurnerPool), "burner.c", 378);
     lbl_1_bss_6EA04->next = NULL;
     lbl_1_bss_6EA04->prev = NULL;
     lbl_1_bss_6EA08 = 0;
@@ -194,7 +184,7 @@ void fn_1_982C4(void) {
         node = next;
     }
 
-    fn_1_46B4(lbl_801A6410, lbl_1_bss_6EA04, "burner.c", 0x1d0);
+    fn_1_46B4(__OSCurrHeap, lbl_1_bss_6EA04, "burner.c", 0x1d0);
 }
 
 typedef struct BurnerNode_9835C BurnerNode_9835C;
@@ -214,7 +204,7 @@ struct BurnerEntry_9835C {
     u8 pad_10[0x4];
 };
 
-void fn_1_9835C(void) {
+void BurnerDisp(void) {
     BurnerNode_9835C *node = (BurnerNode_9835C *)lbl_1_bss_6EA04->next;
 
     while (node != 0) {
@@ -476,22 +466,13 @@ void fn_1_9885C(struct fn_1_9885C_Arg0 *arg0) {
 void fn_1_988D8(void) {
 }
 
-extern s16 camera_get_mode(void);
-extern u32 fn_1_58C4(void);
-extern u32 fn_1_8645C(s32 arg0, u32 arg1);
-extern void lbl_8006E1B0(void *mtx, void *dst);
+extern void fn_1_8645C(int index, void *arg);
 extern void fn_1_58E3C(void *entry);
-extern void lbl_8006DBAC(void *arg0);
-extern void lbl_8006E0A4(void *arg0);
 extern void *fn_1_868C0(s8 arg0);
 extern void *fn_1_14DDF4(u32 arg0);
-extern void lbl_8006E1C0(void *mtx, void *dst);
-extern void lbl_8006D668(void *dst);
 extern u32 fn_1_584AC(void);
-extern void lbl_8006DB74(void *arg0);
-extern void lbl_8006DD14(void *arg0, void *arg1);
 extern s16 lbl_1_bss_960;
-extern u32 lbl_801A6D00;
+#include "mathutil_data.h"
 
 
 typedef struct BurnerFxEntry {
@@ -514,7 +495,7 @@ void fn_1_988DC(BurnerObj *obj) {
     Vec3 prevPos;
     Vec3 mtx;
     Vec3 tgt;
-    u8 *p;
+    CarBody *p;
     f64 scale;
     f64 var_f0;
     f32 ratio;
@@ -532,9 +513,9 @@ void fn_1_988DC(BurnerObj *obj) {
     f32 old;
     f32 v;
 
-    p = obj->owner;
+    p = (CarBody *)obj->owner;
     i = 0;
-    flags = *(u32 *)p;
+    flags = p->unk_0;
     c8 = flags & 0x80000;
     prevPos = obj->worldPos;
     c20 = flags & 0x20;
@@ -588,7 +569,7 @@ void fn_1_988DC(BurnerObj *obj) {
         if ((c8 | c100) == 0) {
             break;
         }
-        if (*(s16 *)(p + 4) != camera_get_mode()) {
+        if (p->index != camera_get_mode()) {
             break;
         }
         if (fn_1_58C4() != 1) {
@@ -596,9 +577,9 @@ void fn_1_988DC(BurnerObj *obj) {
         }
         memset(&entry, 0, 0xe8);
         entry.unk_0c = 6;
-        id = *(s16 *)(p + 4);
+        id = p->index;
         entry.unk_18 = id;
-        fn_1_8645C(id, lbl_801A6D00);
+        fn_1_8645C(id, lbl_801A6D00->mtxA);
         lbl_8006E1B0(&obj->pos, (u8 *)&entry + 0x3c);
         entry.unk_94 = obj->pos;
         entry.unk_1c = 0.003921568859368563f * obj->color.x;
@@ -617,9 +598,9 @@ void fn_1_988DC(BurnerObj *obj) {
         }
         break;
     }
-    lbl_8006DBAC(p + 0x14c);
-    if (*(s16 *)(p + 6) > 0x28) {
-        obj1 = fn_1_868C0((s8)*(s16 *)(p + 4));
+    lbl_8006DBAC((u8 *)p->mtx);
+    if (p->unk_6 > 0x28) {
+        obj1 = fn_1_868C0((s8)p->index);
         if (obj1 != NULL) {
             if (*(u32 *)((u8 *)obj1 + 928) != 0) {
                 lbl_8006E0A4(fn_1_14DDF4(*(u32 *)((u8 *)obj1 + 928)));
@@ -634,13 +615,13 @@ void fn_1_988DC(BurnerObj *obj) {
     lbl_8006D668(&mtx);
 {
     f32 var_f4;
-    var_f4 = *(f32 *)(p + 548);
+    var_f4 = p->unk_224;
     if (lbl_1_bss_960 != 0xe) {
-        v = *(f32 *)(p + 512);
+        v = p->unk_200;
         var_f0 = v < 0.0 ? 0.0 : (v > 1.0 ? 1.0 : v);
         var_f4 = (var_f4 * var_f0);
     }
-    if (*(u16 *)(p + 532) != 0) {
+    if (p->unk_214 != 0) {
         var_f4 *= 0.0f;
     }
     if (c20 != 0) {
@@ -681,30 +662,18 @@ void fn_1_988DC(BurnerObj *obj) {
     obj->worldPos = newPos;
     obj->vel = delta;
     obj->worldDir = mtx;
-    if (*(s16 *)(p + 6) > 0x28) {
-        obj2 = fn_1_868C0((s8)*(s16 *)(p + 4));
+    if (p->unk_6 > 0x28) {
+        obj2 = fn_1_868C0((s8)p->index);
         if ((obj2 != NULL) && (*(u32 *)((u8 *)obj2 + 928) != 0)) {
-            lbl_8006DBAC(p + 0x14c);
+            lbl_8006DBAC((u8 *)p->mtx);
             lbl_8006E0A4(fn_1_14DDF4(*(u32 *)((u8 *)obj2 + 928)));
             lbl_8006DB74(obj->mtx);
         }
     } else {
-        lbl_8006DD14(p + 0x14c, obj->mtx);
+        lbl_8006DD14((u8 *)p->mtx, obj->mtx);
     }
 }
 
-/* begin game/main_rel/burner_types.h (deltawave784/fzgx, CC0) */
-#ifndef GAME_MAIN_REL_BURNER_TYPES_H
-#define GAME_MAIN_REL_BURNER_TYPES_H
-
-// Types (and the externs that name them) of burner.c, hoisted out of its prologue so that
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-
-typedef struct Node_98E18 {
-    struct Node_98E18 *prev;
-    struct Node_98E18 *next;
-} Node_98E18;
 
 typedef struct fn_1_984F0_BurnerNode fn_1_984F0_BurnerNode;
 
@@ -716,9 +685,6 @@ struct fn_1_984F0_BurnerNode {
     u32 key;
 };
 
-typedef struct {
-    u8 pad[0x60];
-} fn_1_9CD6C_GlobalState;
 
 typedef struct {
     f32 x, y, z;
@@ -761,56 +727,25 @@ struct EntryTable {
     struct FormatEntry e[44];
 };
 
-struct fn_1_98804_Arg0_98E18 {
-    u32 unk_0;
-    u32 unk_4;
-};
 
-typedef struct {
-    u8 pad[8];
-    u8 *entries;
-} fn_1_9D360_BurnerTable;
 
 extern void *fn_1_5448C(fn_1_98E18_Vec *pos);
-extern void fn_8006E294(fn_1_9CCE8_Vec3 *);
-extern void fn_80077F8C(Burner *);
-extern const struct FormatTable lbl_1_rodata_7050;
-extern const struct EntryTable lbl_1_rodata_6E38;
 
-#endif  // GAME_MAIN_REL_BURNER_TYPES_H
 
-/* end game/main_rel/burner_types.h */
 
-extern s16 camera_get_mode(void);
-extern u32 fn_1_58C4(void);
-extern void *memset(void *dest, int value, u32 size);
-extern void lbl_8006E1B0(void *, void *);
-extern void lbl_8006DBAC(void *arg0);
-extern void lbl_8006E0A4(void *arg0);
 extern void *fn_1_868C0(s8 index);
 extern void *fn_1_14DDF4(u32 arg0);
-extern void lbl_8006E1C0(void *mtx, void *dst);
-extern void lbl_8006D668(void *dst);
 extern u32 fn_1_584AC(void);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DD14(void *arg0, void *arg1);
-extern u32 lbl_801A6D00;
-extern void lbl_8006DCA4(void);
-extern s32 fn_1_54E34(void *arg0, f32 arg1);
+
 extern void * fn_1_548AC(u32 amount);
 void fn_1_98F28();
 extern void fn_1_5489C(void **arg0, void **arg1);
-extern int sprintf(char *s, const char *format, ...);
-extern s32 fn_1_46DC4(s32 value);
-extern u32 fn_80077A18();
-extern char *strcpy(char *, const char *);
 extern u8 lbl_1_rodata_EB4[124];
-extern void *lbl_801A6410;
 extern void fn_1_9AF80(u32 arg0, u32 arg1, u32 arg2);
 extern u32 lbl_1_rodata_4210;
 extern void fn_80007AB4(u32 *arg0);
 extern void fn_1_9CC6C(void *arg0, s32 arg1);
-extern void lbl_8006D7B0(s32);
+extern void lbl_8006D7B0(void);
 extern s32 lbl_8006D24C(f32, f32);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s32);
@@ -824,27 +759,19 @@ extern void fn_800711A8(u32);
 extern void fn_1_55A84(void (*callback)(void), void *arg0, s32 arg1, s32 arg2);
 extern void * fn_1_12F118(void);
 extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, void *arg3);
-extern Obj_1_data_2A7E0_At3C * lbl_801A66CC;
-extern void *fn_1_4630(void *heap, u32 size, char *file, u32 line);
-extern void lbl_8006D7DC(void *);
-extern void lbl_8006DFC4(void *);
+
 extern void fn_1_862D4(u32 arg0, void *arg1);
 extern u32 fn_1_1FB80(void *arg0, s32 arg1);
 extern u32 fn_1_41488(u32 arg0, void *arg1);
 extern void fn_1_4270C(void *arg0, u32 arg1, u32 arg2);
 extern f32 lbl_1_rodata_4260[16];
-extern f32 lbl_8006D0B4(f32);
 extern void lbl_8006D848(f32);
-extern f32 lbl_1_rodata_26F8[22];
-extern u32 lbl_1_rodata_9194[10];
-extern u8 lbl_1_rodata_85AC[60];
+
 extern const f32 lbl_1_rodata_8658;
 extern const f32 lbl_1_rodata_8BA8;
 extern const f32 lbl_1_rodata_8A4C;
 extern const f32 lbl_1_rodata_91BC;
 extern void fn_1_4E724(void *);
-extern void fn_1_103054(void);
-extern void fn_1_9D2EC(void);
 
 
 
@@ -935,58 +862,24 @@ typedef struct {
 
 extern f32 fn_1_9A0A8(fn_1_98F28_Owner *owner);
 extern f32 fn_1_A71AC(void);
-extern f32 fn_800728A8(s32, s32, s32, s32);
 extern f32 lbl_8006D534(void *, void *);
-extern s16 camera_get_mode(void);
-extern s32 fn_1_54E34(void *arg0, f32 arg1);
 extern u32 fn_1_584AC(void);
 extern int fn_1_6EC0(u8);
-extern u32 fn_1_5910(void);
-extern u32 fn_1_58C4(void);
 extern void fn_1_9E608(s32, fn_1_98F28_Sprite *);
 extern void fn_1_9EA94(fn_1_98F28_Sprite *);
-extern void fn_1_6A0C(u8, u32);
-extern u32 fn_800720B0(u32);
-extern s32 lbl_8006D9D8(void *);
-extern void lbl_8006D7B0(s32);
-extern void lbl_8006DCA4(void);
-extern void *memset(void *dest, int value, u32 size);
-extern void fn_80072864(u32);
-extern void fn_80072AB0(s32, s32, s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072CC4(s32, s32, s32, s32, s32);
-extern void fn_80072D64(s32, s32, s32, s32, u8, s32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_800734A8(u32, s32, s32, s32);
-extern void fn_800735C8(s32, s32);
-extern void fn_80073620(s32, s32);
-extern void fn_80073678(u32);
-extern void fn_80073778(void *, s32);
-extern void fn_80073898(u32);
-extern void fn_80073C6C(s32);
-extern void fn_800745A4(u32, s32, s32, u32, u32, u32);
-extern void fn_80074660(u32);
-extern void fn_80074788(u32);
-extern void fn_80074918(u8, s32, u8);
-extern void lbl_8006D758(void);
-extern void lbl_8006DB74(void *);
+extern void fn_1_6A0C(u8, void *);
+extern void lbl_8006D7B0(void);
 extern void lbl_8006DF44(void);
-extern void lbl_8006DFC4(void *);
-extern void lbl_8006E0A4(void *arg0);
-extern void lbl_8006E14C(f32);
-extern void lbl_8006E15C(f32, f32, f32);
-extern void lbl_8006E1B0(void *, void *);
-extern void lbl_8006E1C0(void *mtx, void *dst);
-extern u32 lbl_801A6D00;
+
 
 #define LC_MTX ((f32 *)LC_BASE)
 
 static inline void fn_1_98F28_near_clip(f32 z, f32 depth) {
     if (z < -(depth + 0.1f)) {
-        lbl_8006DB74((void *)(lbl_801A6D00 + 0x60));
+        lbl_8006DB74(lbl_801A6D00->unk_60);
         lbl_8006D758();
         lbl_8006E14C((depth + z) / z);
-        lbl_8006DFC4((void *)(lbl_801A6D00 + 0x60));
+        lbl_8006DFC4(lbl_801A6D00->unk_60);
     }
 }
 
@@ -1066,7 +959,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
         }
     }
 
-    emit = *(fn_1_98F28_Emitter **)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(0x88, 0x88, 0x28));
+    emit = (fn_1_98F28_Emitter *)lbl_1_bss_38458->entries[EFFECT_MODEL_17].model;
     if (b->speed > 1.0f) {
         lbl_8006DCA4();
         lbl_8006DFC4(b->mtx);
@@ -1097,8 +990,9 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
     }
 
     if ((1.0f + fwd.z) * b->speed > 0.0f) {
-        emit = *(fn_1_98F28_Emitter **)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(0x70, 0x70, 0x10));
-        lbl_8006D7B0(lbl_8006D9D8(&b->pos));
+        emit = (fn_1_98F28_Emitter *)lbl_1_bss_38458->entries[EFFECT_MODEL_14].model;
+        lbl_8006D9D8(&b->pos);
+        lbl_8006D7B0();
         sz = (1.7f * fade) * size;
         if (owner->kind == 4) {
             sz *= 0.6f;
@@ -1132,8 +1026,9 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
         speed = b->speed;
         if (speed > 1.2f) {
             f32 ex = speed - 1.2f;
-            emit = *(fn_1_98F28_Emitter **)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(0xb8, 0xb8, 0x50));
-            lbl_8006D7B0(lbl_8006D9D8(&b->pos));
+            emit = (fn_1_98F28_Emitter *)lbl_1_bss_38458->entries[EFFECT_MODEL_23].model;
+            lbl_8006D9D8(&b->pos);
+        lbl_8006D7B0();
             sz = 0.24f + 0.64f * fwd.z;
             psvec_set(&pos, LC_MTX[11], LC_MTX[7], LC_MTX[3]);
             if (pos.z < 0.0f) {
@@ -1202,7 +1097,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
             cz = color.z;
             sz = 0.11313709f * (1.0f + 0.9f * rem);
             sz *= size;
-            em = *(fn_1_98F28_Emitter **)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(0x168, 0x168, 0xA0));
+            em = (fn_1_98F28_Emitter *)lbl_1_bss_38458->entries[EFFECT_MODEL_45].model;
             c.x = bright * (color.x * g);
             c.y = bright * (cy * g);
             c.z = bright * (cz * g);
@@ -1214,7 +1109,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
             pp = buf;
             n = 0;
             pos = b->pos;
-            fn_1_6A0C(fn_1_5910(), lbl_801A6D00);
+            fn_1_6A0C(fn_1_5910(), lbl_801A6D00->mtxA);
             mathutil_mtxA_set_translate(&b->pos);
             lbl_8006DF44();
             while (rem > 0.0f) {
@@ -1280,7 +1175,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
                         lbl_8006E1B0(&b->pos, &pos);
                         rem = b->speed;
                         g = 1.0f;
-                        em = *(fn_1_98F28_Emitter **)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(0x168, 0x168, 0xA0));
+                        em = (fn_1_98F28_Emitter *)lbl_1_bss_38458->entries[EFFECT_MODEL_45].model;
                         sz = 0.11313709f * (1.0f + 0.9f * rem);
             sz *= size;
                         if (i < (s32)lbl_1_bss_6EA08) {
@@ -1301,7 +1196,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
                         pp = buf2;
                         n = 0;
                         pos = b->pos;
-                        fn_1_6A0C(fn_1_5910(), lbl_801A6D00);
+                        fn_1_6A0C(fn_1_5910(), lbl_801A6D00->mtxA);
                         mathutil_mtxA_set_translate(&b->pos);
                         for (j = 0; rem > 0.0f; rem -= 0.5f, j++) {
                             fn_1_98F28_Vec *prev = &b->trail[lbl_1_bss_6EA08][j];
@@ -1354,8 +1249,6 @@ void fn_1_9A0A4(void) {
 }
 
 extern int fn_1_6EC0(u8);
-extern u32 fn_1_5910(void);
-extern void fn_1_681C(u8, void *);
 
 static inline f32 clampz(f32 t)
 {
@@ -1392,9 +1285,7 @@ f32 fn_1_9A0A8(fn_1_98F28_Owner *owner)
 /* Unknown retail object: 12 zero bytes after the "burner.c" literal in GFZE01/GFZP01 .data; GFZJ01 has none. */
 extern u8 lbl_1_data_27E14[12];
 
-#pragma explicit_zero_data on
-__declspec(section ".data") u8 lbl_1_data_27E14[12] __attribute__((aligned(4))) = {
+u8 lbl_1_data_27E14[12] __attribute__((aligned(4))) = {
     0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U
 };
-#pragma explicit_zero_data reset
 #endif

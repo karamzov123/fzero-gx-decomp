@@ -1,7 +1,10 @@
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dol/gxutil.h"
+#include "dol/mathutil.h"
+#include "dol/mem_util.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/spline.h"
-#include "dolphin/hw_regs.h"
 #include "psvec.h"
 #include "game/vec3.h"
 
@@ -10,22 +13,6 @@
 
 
 
-typedef struct SplineEntry {
-    u8 pad0[0x104];
-    u32 f104;
-    u8 pad1[0xC];
-    u32 f114;
-    u8 pad2[0xC];
-    u32 f124;
-    u8 pad3[0xC];
-    u32 f134;
-    u8 pad4[0xC];
-    u32 f144;
-    u8 pad5[0xC];
-    u32 f154;
-    u8 pad6[0xC];
-    f32 f164;
-} SplineEntry;
 
 typedef struct SplineMain {
     u8 pad0[4];
@@ -33,63 +20,14 @@ typedef struct SplineMain {
     u8 pad5[0x163];
     f32 unk_168;
 } SplineMain;
-extern void fn_80008BEC(void *dest, int value, u32 size);
 extern void GXInitTexObjLOD(void *texObj, int minFilter, int magFilter, f32 minLod, f32 maxLod, f32 lodBias, int biasClamp, int edgeLod, int maxAniso);
-extern void lbl_8006D758(void);
-extern void lbl_8006E13C(void *);
-extern void lbl_8006E0A4(void *);
-extern void lbl_8006DB74(void *);
-extern void GXLoadTexMtxImm(void *, u32, u32);
-extern void fn_80072EDC(s32 arg0, s32 arg1);
-extern void fn_800734A8(u32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void fn_80073778(void *obj, s32 index);
 extern void fn_800738E0(s32 arg0, s32 arg1, s32 arg2);
 extern void fn_800739E0(s32 index, s32 arg1, s32 arg2);
 extern void fn_80073A58(int index, void *arg, s8 value);
-extern void fn_80073C6C(s32 index);
 extern void fn_80073D60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern void fn_800745A4(u32 arg0, s32 arg1, s32 arg2, u32 arg3, u32 arg4, u32 arg5);
 extern void fn_1_FB9DC(u8);
 extern void fn_1_FBA88(u8);
 extern void fn_1_FBC5C(u8);
-extern void fn_1_FCA10(void);
-extern int fn_1_FCF50(void);
-extern void fn_1_563B8(u32 value);
-extern f32 lbl_1_rodata_761C[13];
-extern void fn_1_7EB8C(void *, f32);
-extern void fn_1_7F20C(void *arg0, u32 arg1, f32 arg2);
-extern void lbl_8006DBAC(void *);
-extern void fn_1_FD3A8(void *arg0, f32 arg1);
-extern void *memset(void *, int, u32);
-extern void fn_1_FE7D8(u8 *arg0, s32 arg1);
-extern void fn_1_FF420(void *em_raw);
-extern void fn_80074788(u32 arg0);
-extern void fn_80072864(u32 arg0);
-extern void fn_80072AB0(s32 arg0, s32 arg1, s32 arg2);
-extern void fn_800735C8(s32 index, s32 value);
-extern void fn_80073620(s32 index, s32 value);
-extern void fn_80072C24(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern void fn_80072D64(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5);
-extern void fn_80072CC4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern void fn_80072E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5);
-extern void fn_80073678(u32 arg0);
-extern void fn_80074660(u32 arg0);
-extern void fn_80074918(u8 arg0, s32 arg1, u8 arg2);
-extern void fn_800720B0(s32 arg0);
-extern void fn_1_9A508(void);
-extern void fn_1_9AD54(void);
-extern void fn_1_9AD88(void);
-extern void fn_1_10069C(void *obj_raw);
-extern void fn_1_FF038(void *owner_raw);
-extern const f64 lbl_1_rodata_760C;
-extern void OSPanic(const char *file, int line, const char *msg, ...);
-extern void fn_80008BA8(void *dst, void *src, u32 size);
-extern u8 lbl_1_bss_851E0[36];
-extern void fn_1_7F230(void *arg0, u32 arg1, f32 arg2);
-extern void fn_1_FFC60(void *arg0);
-extern void fn_1_FEC7C(void *object);
-extern const f32 lbl_1_rodata_76A8;
-extern void fn_1_FA89C(SplineMain *arg0);
 
 #include "types.h"
 #include "game/vec3.h"
@@ -117,24 +55,12 @@ typedef struct {
     f32 sy[3];         // 0x264
 } CasEntry;
 
-extern void fn_80008BEC(void *dst, int value, u32 size);
 extern void GXInitTexObjLOD(void *texObj, int minFilter, int magFilter, f32 minLod,
                             f32 maxLod, f32 lodBias, int biasClamp, int edgeLod, int maxAniso);
-extern void lbl_8006D758(void);
-extern void lbl_8006E13C(void *);
-extern void lbl_8006E0A4(void *);
-extern void lbl_8006DB74(void *);
-extern void GXLoadTexMtxImm(void *, u32, u32);
-extern void fn_80072EDC(s32, s32);
-extern void fn_800734A8(u32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void fn_80073778(void *, s32);
 extern void fn_800738E0(s32, s32, s32);
 extern void fn_800739E0(s32, s32, s32);
 extern void fn_80073A58(int index, void *arg, s8 value);
-extern void fn_80073C6C(s32);
 extern void fn_80073D60(s32, s32, s32, s32, s32);
-extern void fn_800745A4(u32 arg0, s32 arg1, s32 arg2, u32 arg3, u32 arg4, u32 arg5);
-
 void fn_1_FB9DC(u8 index);
 void fn_1_FBA88(u8 index);
 void fn_1_FBC5C(u8 index);
@@ -384,8 +310,7 @@ void fn_1_FBEA8(void) {
 
 
 typedef struct {
-    /* WARNING: compiler-diff device, not original code */
-    volatile s32 count;  // 0x0: snapshot count must be read before configuring layers
+    s32 count;  // 0x0
     s32 x;      // 0x4
     s32 tex;    // 0x8
     s32 y;      // 0xc
@@ -418,8 +343,7 @@ void fn_1_FBFE4(CasState *state) {
     u8 i;
     CasOwner *owner;
     s32 j;
-    /* WARNING: compiler-diff device, not original code */
-    struct { s32 value; } count;
+    int count;
     CasEntry *entry;
     s32 k;
     CasLayer *layer;
@@ -437,9 +361,9 @@ void fn_1_FBFE4(CasState *state) {
         if (owner->id != entry->id) {
             continue;
         }
-        count.value = base.count;
+        count = base.count;
         for (j = 0; j < 3; j++) {
-            k = count.value - j - 1;
+            k = count - j - 1;
             if (k < 0) {
                 continue;
             }

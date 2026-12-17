@@ -1,30 +1,13 @@
 #include "types.h"
+#include "rel/main_rel/frustum.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dol/gxutil.h"
+#include "dol/mathutil.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/background.h"
 
-#include "dolphin/hw_regs.h"
-#include "dolphin/hw_regs.h"
 
-/* begin game/main_rel/background_types.h (deltawave784/fzgx, CC0) */
-#ifndef GAME_MAIN_REL_BACKGROUND_TYPES_H
-#define GAME_MAIN_REL_BACKGROUND_TYPES_H
-
-// Types (and the externs that name them) of background.c, hoisted out of its prologue so that
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-
-typedef struct {
-    s32 type;     /* 0: constant, 1: linear, else: hermite */
-    f32 time;
-    f32 value;
-    f32 tanIn;
-    f32 tanOut;
-} CurveKey;
-
-
-#endif  // GAME_MAIN_REL_BACKGROUND_TYPES_H
-
-/* end game/main_rel/background_types.h */
+#include "game/main_rel/background_types.h"
 
 typedef struct {
     u8 r, g, b, a;
@@ -38,20 +21,11 @@ typedef struct {
     BgColor color;
 } BgSprite;
 
-extern u32 lbl_801A6D00;
-extern s32 fn_1_54E34(void *arg0, f32 arg1);
-extern void fn_800724C8(void);
-extern void fn_8007245C(u32 value);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006D758(void);
-extern u32 GXLoadPosMtxImm(u32, u32);
-extern void lbl_8006DB30(void);
+#include "mathutil_data.h"
 /* The color is passed by value: MWCC copies it to the stack and passes the copy's address. */
 extern void fn_800736C0();
-extern void GXBegin(u32 arg0, u32 arg1, u32 arg2);
 extern void lbl_8006E1D8(void *, f32, f32, f32);
 extern void mathutil_mtxA_rotate_z(s32);
-extern void lbl_8006E0A4(void *);
 extern u32 lbl_8006D7B0(void);
 
 #include "dolphin/gx.h"
@@ -89,7 +63,7 @@ void fn_1_9E608(s32 count, BgSprite *list) {
     fn_8007245C(0x2200);
     lbl_8006DAEC();
     lbl_8006D758();
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     lbl_8006DB30();
 
     sprites = list;
@@ -163,8 +137,6 @@ void fn_1_9E608(s32 count, BgSprite *list) {
     }
 }
 
-extern void lbl_8006E0A4(void *);
-
 void fn_1_9EA94(BgSprite *sprite) {
     f32 v[4][3];
     BgColor col;
@@ -180,7 +152,7 @@ void fn_1_9EA94(BgSprite *sprite) {
     fn_8007245C(0x2200);
     lbl_8006DAEC();
     lbl_8006D758();
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     lbl_8006DB30();
     col = sprite->color;
     fn_800736C0(0, col);
@@ -224,8 +196,6 @@ void fn_1_9EA94(BgSprite *sprite) {
     GXTexCoord2f32(0.0f, 1.0f);
 }
 
-extern void lbl_8006DFC4(void *);
-
 void fn_1_9EDE8(BackgroundQuad *quad) {
     f32 pos[3];
     u32 color;
@@ -251,7 +221,7 @@ void fn_1_9EDE8(BackgroundQuad *quad) {
     fn_8007245C(0x2200);
     lbl_8006DAEC();
     lbl_8006D758();
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     lbl_8006DB30();
     color = quad->color.word;
     fn_800736C0(0, &color);
@@ -292,14 +262,8 @@ void fn_1_9EDE8(BackgroundQuad *quad) {
     GXTexCoord2f32(0.0f, 1.0f);
 }
 
-extern s32 fn_1_54E34(void *, f32);
 extern void fn_800736C0();
-extern void GXBegin(u32, u32, u32);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DFC4(void *);
 extern void lbl_8006E1D8(void *, f32, f32, f32);
-extern void lbl_8006DB30(void);
-
 void fn_1_9F164(BackgroundQuad *quad) {
     f32 pos[3];
     f32 radius;

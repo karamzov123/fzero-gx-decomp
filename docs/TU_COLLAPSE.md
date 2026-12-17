@@ -4267,3 +4267,161 @@ Still failing on layout with every style and split point: `reset.c` 0x7ACF8..0x7
 0x8CA28..0x8CA40, `stcoli.c` 0x3BC0..0x3BE0, `prog.c` 0x6F5C0..0x6F5F0, both neighbours of 0x8E518..0x8ED88.
 `prog.c` 0x6F520 and `stcoli.c` 0x1800..0x3BC0 fail because the donor's header (`camera.h`, the
 `live_camera` types) redeclares objects the TU types differently.
+
+## sel_static_disp_c.c
+
+One GC/2.5 compilation now owns the ten code fragments and twelve data units.
+The USA ranges are `.text` 0x14A00C..0x14D5CC, `.rodata` 0x9828..0x99D8,
+`.data` 0x42878..0x43E78 and `.bss` 0x8E518..0x8E6B0. The selection state
+follows MWCC first-use order without BSS primers. MWCC inlines the USA
+full-width conversion and all three calls to the scroll limit helper.
+The linker strips their unused out-of-line copies.
+
+Regional symbol sizes come from each region's compiled object. Using each
+object separately accounts for PAL's extra function and localized tables.
+The split ranges stayed fixed during symbol synchronization. Objdiff matches
+all code and data in all three regions, including 47 functions each in USA
+and Japan and 48 in PAL.
+
+### GFZE01 movie_module matches its Sofdec map (2026-12-14)
+
+The 78 mapped files own all 789 mapped functions in order. The two REL
+entry points remain in _prolog.c. There are no standalone data or assembly
+units and no mwcc_pool rewrites in this module. The map still records
+uncertain historical boundaries where multiple arrangements match.
+
+- mps_del.c owns both start-code classifiers. GC/1.3.2 emits two 28-byte
+  jump tables at .data 0x30 and 0x4C. Splitting at 0x67A4 gives the second
+  object 8-byte alignment, moving its table to 0x50 and failing the REL hash.
+  The paired tables outweigh the earlier inference from callers.
+- mpv_bdec.c owns the four constant tables through .rodata 0x760 and the two
+  scan buffers. The double at 0x760 belongs to fn_12_72F4 in mpv_cdec.c.
+- mpv_lib.c includes the locked-cache initializer through .text 0xD42C.
+  cftyp422_ppc.c includes both paired-single converters and the final table
+  initializer. Its banner, literal pool, version pointer and five tables
+  now come from one object. The shared alpha load uses the retail relocation
+  at banner + 0x58. The initializer retains deferred code generation locally.
+  Deferring the entire file places both assembly routines before fn_12_3B65C.
+  Removing the separate initializer also removes its literal-pool primer.
+- The three former assembly files retain their instruction streams as
+  CodeWarrior assembly functions. Their hardware kernels are evidenced in
+  docs/findings/gfze01-assembly-origin-audit.md. Their C frames and control
+  flow still need recovery and remain classified as mixed-review.
+
+The map generator includes the earlier SFD and MWSFD boundary decisions.
+Two consecutive runs reproduce the same map. All three regional builds
+pass their 16 retail hashes.
+
+### MPV initialization in C (2026-12-14)
+
+Recovered fn_12_D0B8 from the local agy initialization probe and the GX
+object. Its 884 bytes match in mpv_lib.c. The HID2 read and store surround
+a compiler-scheduled load at 0xD194. The 91 cache lines compile into 13
+groups of seven with ppc_dcbi and ppc_dcbz_l. The VLC initializer receives
+one pointer in r3 and never consumes r4.
+
+The 12 mismatching bytes of the isolated probe were all BSS displacements.
+The flag is at 0x4E78, the 1024-byte clipping table at 0x4E7C, its biased
+pointer at 0x527C, the 92-byte manager at 0x528C and the version pointer
+at 0x52E8. The deferred initializer sees all definitions in the same
+section. The 0x2000 handle stride is shared by creation and callback setup.
+
+### sfd_mps.c uses explicit inline helpers (2026-12-14)
+
+With GC/1.3.2 -inline on,noauto,deferred, the 22 internal helpers that
+formerly appeared only in the strip list expand at their call sites.
+The public fn_12_26664 calls fn_12_26534 directly without dont_inline.
+The entire 0x192C-byte .text matches the extracted USA object before
+linking, and all three regions pass 16 hashes. This resolves the inlining
+warning. The inferred sfmps_ReadAll handle type remains under review.
+
+### ARGB lookup table and shared SFX interface (2026-12-14)
+
+fn_12_3CB74 advances its two chroma bases by 0x1000 and 0x2000 and scales
+each sample index by 16. The alpha builders fn_12_3B65C and fn_12_3BEF0
+write three sets of 256 four-float entries. CFTArgbTable gives the first
+builder its component arrays and the second its 768-entry view. The shared
+SFXHandle field at +8 supplies the output pitch when nonzero, otherwise
+the ARGB paths use four times the source width. The registered converter
+signature now names the table type. Its assembly body is unchanged.
+
+All eight CFT functions match the extracted .text before linking. The two
+ARGB converters still need C control flow around their paired-single kernels.
+
+### Movie decoder timecodes
+
+The decoder and playback timer share the seven-int SfdTimeCode passed to
+fn_12_2E374. The decoder snapshots enclose it between a validity flag and
+the value/scale pair. Ten local declarations now use this layout, including
+the output-start path that only reads frame_offset.
+
+fn_12_2814C writes hours through frames at offsets 8 through 20. Its 29.97
+and 59.94 fps tables each contain eight signed counts. The first minute in
+each ten-minute block uses all frame numbers, and the remaining nine skip
+two or four each. The linker supplies the final four bytes before C78 as
+alignment padding. The extracted USA decoder text matches byte for byte.
+Removing pool_data off still shrinks fn_12_2814C from 440 to 436 bytes.
+
+### MWPLY start, stop and pause
+
+In mwsfdply.c, fn_12_39930 calls fn_12_39678 while the start paths contain
+the decoder stop and pause operations. The player interface in mwsfdcre.c
+also stores mwSfdPause, and creation calls fn_12_390E4. Shared inline bodies
+with external entry points preserve both uses. GC/1.3.2 with -inline
+on,noauto,deferred reproduces the full extracted USA .text without the
+dont_inline override or four stripped helper bodies. The AFS and filename
+diagnostics occupy the first two read-only objects, before the floating
+constants. The 663 bytes of .rodata match the extracted data before the
+linker's final alignment byte. The compiler setting and declarations are
+reconstructed from the call sites and layout.
+
+### MWPLY creation and reference buffers
+
+GC/1.3.2 with -inline on,noauto,deferred also preserves the call from
+fn_12_3763C to fn_12_38340. The frame-size and arena helpers expand in
+their callers. The player interface retains the address of mwSfdDestroy
+while the error paths in creation inline its cleanup. The first eight
+diagnostics follow the transport tables in .rodata. Naming these strings
+preserves their order independently of where the helpers expand.
+
+Removing the local dont_inline override and fifteen strip allowances leaves
+one stripped function, mwPlyAttachPicUsrBuf (80 bytes at object offset
+0x1808). Both retained spans match the extracted USA .text, 10,896 bytes
+in total. All three regions passed the 16-target hash check.
+
+### `sel_static_disp.c` absorbs `custom_memcard_b.c` and owns its data (2026-12-14)
+
+The seven functions of `custom_memcard_b.c` (`fn_1_13198C`..`fn_1_132FB4`) and the 92 of `sel_static_disp.c` are one
+retail translation unit. The two parts read one literal pool, and their section bases start at the TU's first object.
+The `"sel_static_disp.c"` assert string at `.data 0x419E0` names the file. One GC/2.5 compilation (`-fp_contract off`) now
+builds all 99 functions in all three regions. It owns these USA ranges:
+
+| Section | Range |
+|---|---|
+| `.text` | 0x13198C..0x1420E0 |
+| `.rodata` | 0x8558..0x92C0 |
+| `.data` | 0x40F58..0x42198 |
+| `.bss` | 0x8E3C8..0x8E428 |
+
+- **Retired**: the two code units and their pool maps (USA plus the Japan and PAL `pool_for` maps). Also retired are
+  the data units `lbl_1_rodata_8558`, `lbl_1_data_40F58`, `lbl_1_data_414D8`, `lbl_1_data_416B8` and `lbl_1_data_41940`
+  (397 import records), and 22 data headers left without an includer. Data units: 14 -> 9 (`main_rel` 11 -> 6).
+- **Data in C**: the 79 named `.rodata` objects are typed definitions placed before their first user, and 535 pool
+  reads are literals. `.data` strings are plain `char` arrays, with no section `__declspec`, alignment attribute or
+  `explicit_zero_data` pragma.
+- **Exported tables**: `lbl_1_rodata_8558`, `85AC` and `9194` stay global, because `sel` and `profile` read the first.
+- **Region differences in source**: Japan's `lbl_1_rodata_8F40` has 7 rows (`VERSION_SELECT(9, 9, 7)`). PAL's bar sizes
+  are literals. The help table `lbl_1_data_414D8` has one `char *` type in every region.
+- **Byte-identical sections**: `.rodata`, `.data` and `.bss` match retail in each region. The one exception is the
+  16-byte weak `sqrtf` constant head of `<msl/math.h>`, which the link strips.
+- **Devices**: two lost-code stand-ins (`strip_allow.txt`). `sel_static_disp_stripped_head` creates the literals
+  retail has before `fn_1_13198C`; one of them, 12.0f, is absent in Japan. `sel_static_disp_stripped_scales` creates
+  0.87f, 9.0f and 0.65f after `fn_1_136CC4`, words that no code loads in any region. The `opt_propagation` device in
+  `fn_1_13EA9C` remains.
+- **Source shapes**: the merge needed callee prototypes in caller-visible register order. `fn_1_13A994` and
+  `fn_1_136174` take the two float scales third and fourth. `fn_1_13FB8C` takes `s32` sizes and casts them to `s16` in
+  its body. The literal and aggregate shapes are in `docs/MWCC_IDIOMS.md` ("Literal and aggregate shapes from the merged
+  selection display").
+- **Verification**: all three regions pass 16/16 `dtk shasum` and lint reports no findings.
+- **Superseded open items**: the original filename of `custom_memcard_b.c` and its `.rodata` ownership (listed open
+  above) are resolved by this merge.

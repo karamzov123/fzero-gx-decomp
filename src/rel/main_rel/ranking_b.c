@@ -1,13 +1,15 @@
 #include "types.h"
+#include "rel/main_rel/load_api.h"
+#include "dol/mem_util.h"
+#include "dolphin/os/OSError.h"
+#include "rel/main_rel/heap.h"
 #include "version.h"
+#include "rel/main_rel/credit_line.h"
 #include "game/pad.h"
 extern GamePad lbl_1_bss_9F8[4];
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/ranking.h"
 
-extern u32 lbl_801A6410[];
-extern void fn_1_46B4(u32, Obj_1_bss_8EF20_At0 *, u8 *, u32);
-extern Obj_1_bss_8EF20_At0 *fn_1_4630(u32, u32, u8 *, u32);
 extern void fn_1_451C(void);
 extern void fn_1_A1340(void);
 extern s16 lbl_1_bss_962;
@@ -15,9 +17,7 @@ extern s16 lbl_1_bss_96A;
 extern void fn_1_A1360(void);
 extern void fn_1_A1364(void);
 extern u8 lbl_1_bss_8F420[8];
-extern void fn_80008BEC(void *dst, int value, int size);
 extern void fn_1_1568C4(void *);
-extern void fn_80008BA8(void *, void *, int);
 extern void fn_1_1574E0();
 extern void fn_8006B7B4();
 extern void fn_8006B870(void);
@@ -27,15 +27,10 @@ extern u32 fn_1_157920(void);
 extern void fn_1_4060(void);
 extern void fn_1_9AD88(void);
 extern void fn_1_1594AC(int index, int flag);
-extern void OSReport(const char *format, ...);
-extern void fn_1_465D0(void *object, int value);
 extern void fn_1_9AD54(void);
 
 extern void fn_1_1568C4(void *entry);
 
-extern u32 lbl_801A6410[];
-extern void fn_1_46B4(u32, Obj_1_bss_8EF20_At0 *, u8 *, u32);
-extern Obj_1_bss_8EF20_At0 *fn_1_4630(u32, u32, u8 *, u32);
 extern void fn_1_1569E8(void *entry);
 extern void fn_1_12EF80(s16 value, s16 *out_0, s16 *out_1);
 extern s32 fn_1_156218(u32 arg, void *out0, void *out1, void *out2);
@@ -46,9 +41,11 @@ extern void fn_1_48004(s16 value, u32 arg);
 extern u32 lbl_1_rodata_DAF8[16];
 extern void fn_1_9A508(void);
 
-extern u8 lbl_1_data_4A430[];
-extern u8 lbl_1_data_4B368[];
-extern u8 lbl_1_data_4BDCC[];
+extern CreditLine lbl_1_data_4A430[];
+extern CreditLine lbl_1_data_4B368[];
+#if VERSION != VERSION_PAL
+extern CreditLine lbl_1_data_4BDCC[];
+#endif
 
 typedef struct {
     u8 pad_0[0x2];
@@ -76,8 +73,10 @@ s32 lbl_1_bss_8F57C;
 s32 lbl_1_bss_8F580;
 
 #if VERSION == VERSION_PAL
-/* Unknown retail object: four zero bytes that open this unit's .data in the PAL build, no reader found. */
-u32 lbl_1_data_557C0[1] = {0};
+/* The third roll holds only its end line in PAL. */
+CreditLine lbl_1_data_4BDCC[] = {
+    {-2, 1820, 0, 0, 0, 0, 0, 0, 0x00FFFFFF, 0},
+};
 #endif
 u32 lbl_1_data_4C788[3] = {(u32)lbl_1_data_4A430, (u32)lbl_1_data_4B368, (u32)lbl_1_data_4BDCC};
 
@@ -92,7 +91,7 @@ f32 fn_1_1577D0(u32 arg0, u32 arg1, f32 arg2) {
     return arg2;
 }
 
-void fn_1_157820(void) {
+void StaffRollMain(void) {
     u8 index;
 
     if (lbl_1_bss_8F57C == 0) {
@@ -102,7 +101,7 @@ void fn_1_157820(void) {
             lbl_1_bss_8F580 -= 1;
         }
 
-        index = lbl_1_bss_8B3A0.unk_9E;
+        index = lbl_1_bss_8B3A0.port;
         if (((*(&lbl_1_bss_9F8[0].pressed.buttons + index * 10) >> 8) & 1) ||
             lbl_1_bss_8F580 == 0) {
             lbl_1_bss_8F578 = 0;
@@ -114,7 +113,7 @@ void fn_1_157820(void) {
     }
 }
 
-void fn_1_1578C4(void) {
+void StaffRollDisp(void) {
     s8 v0;
     u32 t2;
     v0 = lbl_1_bss_8F568;
@@ -146,9 +145,6 @@ void fn_1_157940(void) {
 
 #include "font.h"
 
-extern u32 lbl_801A6410[];
-extern void fn_1_46B4(u32, Obj_1_bss_8EF20_At0 *, u8 *, u32);
-extern Obj_1_bss_8EF20_At0 *fn_1_4630(u32, u32, u8 *, u32);
 extern void fn_1_451C(void);
 extern void fn_1_A1340(void);
 extern s16 lbl_1_bss_962;
@@ -156,9 +152,7 @@ extern s16 lbl_1_bss_96A;
 extern void fn_1_A1360(void);
 extern void fn_1_A1364(void);
 extern u8 lbl_1_bss_8F420[8];
-extern void fn_80008BEC(void *dst, int value, int size);
 extern void fn_1_1568C4(void *);
-extern void fn_80008BA8(void *, void *, int);
 extern void fn_1_1574E0();
 extern void fn_8006B7B4();
 extern void fn_8006B870(void);
@@ -168,15 +162,10 @@ extern u32 fn_1_157920(void);
 extern void fn_1_4060(void);
 extern void fn_1_9AD88(void);
 extern void fn_1_1594AC(int index, int flag);
-extern void OSReport(const char *format, ...);
-extern void fn_1_465D0(void *object, int value);
 extern void fn_1_9AD54(void);
 
 extern void fn_1_1568C4(void *entry);
 
-extern u32 lbl_801A6410[];
-extern void fn_1_46B4(u32, Obj_1_bss_8EF20_At0 *, u8 *, u32);
-extern Obj_1_bss_8EF20_At0 *fn_1_4630(u32, u32, u8 *, u32);
 extern void fn_1_1569E8(void *entry);
 extern void fn_1_12EF80(s16 value, s16 *out_0, s16 *out_1);
 extern s32 fn_1_156218(u32 arg, void *out0, void *out1, void *out2);
@@ -198,32 +187,12 @@ struct fn_1_157950_Copy88 {
     u32 mode;
     u32 tail[9];
 };
-struct fn_1_157950_lbl_1_rodata_D920 {
-    f32 unk_0;
-    f32 unk_4;
-    u8 pad_8[0x28];
-    f64 unk_30;
-};
-extern struct fn_1_157950_Copy88 lbl_1_rodata_26F8;
-extern void fn_1_49410(void);
-extern void fn_1_495B0(u32);
+
 enum { FONT_DRAW_FLAGS = 3u << 30 };
-extern void fn_1_5233C(void);
-extern void fn_1_49738(void (*)(void));
-extern void fn_1_49748(f32);
-extern void fn_1_495C8(int);
-extern void fn_1_49590(f32);
-extern void fn_1_4955C(f32,f32);
 extern void fn_1_49514(u32*);
-extern void fn_1_494DC(s16);
-extern void fn_1_4965C(u8);
 extern void fn_1_51678(FontDrawPacket*,u32,s16,s16,s16,s16);
 extern int fn_1_4F734(FontDrawPacket*);
-extern void fn_1_496FC(f32,f32);
-extern void fn_1_495A0(f32);
 extern void fn_1_4CF3C(f32,const char*,...);
-extern void fn_1_4AE0C(const char*,...);
-
 void fn_1_157950(void) {
     f32 v0;
     Obj_1_bss_8F574_At0 *v1;
@@ -317,7 +286,7 @@ void fn_1_157950(void) {
                 break;
             }
             case 3: {
-                struct fn_1_157950_Copy88 packet = lbl_1_rodata_26F8;
+                struct fn_1_157950_Copy88 packet = (*(const struct fn_1_157950_Copy88 *)&lbl_1_rodata_26F8);
                 packet.x = v4->unk_4;
                 packet.y = pos;
                 packet.z = 0.1f;
@@ -329,7 +298,7 @@ void fn_1_157950(void) {
                 break;
             }
             case 4: {
-                struct fn_1_157950_Copy88 packet = lbl_1_rodata_26F8;
+                struct fn_1_157950_Copy88 packet = (*(const struct fn_1_157950_Copy88 *)&lbl_1_rodata_26F8);
                 packet.x = v4->unk_4;
                 packet.y = pos;
                 packet.z = 0.1f;
@@ -341,7 +310,7 @@ void fn_1_157950(void) {
                 break;
             }
             case 5: {
-                struct fn_1_157950_Copy88 packet = lbl_1_rodata_26F8;
+                struct fn_1_157950_Copy88 packet = (*(const struct fn_1_157950_Copy88 *)&lbl_1_rodata_26F8);
                 packet.x = v4->unk_4;
                 packet.y = pos;
                 packet.z = 0.1f;
@@ -369,9 +338,6 @@ void fn_1_157950(void) {
 
 #include "font.h"
 
-extern u32 lbl_801A6410[];
-extern void fn_1_46B4(u32, Obj_1_bss_8EF20_At0 *, u8 *, u32);
-extern Obj_1_bss_8EF20_At0 *fn_1_4630(u32, u32, u8 *, u32);
 extern void fn_1_451C(void);
 extern void fn_1_A1340(void);
 extern s16 lbl_1_bss_962;
@@ -379,9 +345,7 @@ extern s16 lbl_1_bss_96A;
 extern void fn_1_A1360(void);
 extern void fn_1_A1364(void);
 extern u8 lbl_1_bss_8F420[8];
-extern void fn_80008BEC(void *dst, int value, int size);
 extern void fn_1_1568C4(void *);
-extern void fn_80008BA8(void *, void *, int);
 extern void fn_1_1574E0();
 extern void fn_8006B7B4();
 extern void fn_8006B870(void);
@@ -391,15 +355,10 @@ extern u32 fn_1_157920(void);
 extern void fn_1_4060(void);
 extern void fn_1_9AD88(void);
 extern void fn_1_1594AC(int index, int flag);
-extern void OSReport(const char *format, ...);
-extern void fn_1_465D0(void *object, int value);
 extern void fn_1_9AD54(void);
 
 extern void fn_1_1568C4(void *entry);
 
-extern u32 lbl_801A6410[];
-extern void fn_1_46B4(u32, Obj_1_bss_8EF20_At0 *, u8 *, u32);
-extern Obj_1_bss_8EF20_At0 *fn_1_4630(u32, u32, u8 *, u32);
 extern void fn_1_1569E8(void *entry);
 extern void fn_1_12EF80(s16 value, s16 *out_0, s16 *out_1);
 extern s32 fn_1_156218(u32 arg, void *out0, void *out1, void *out2);
@@ -411,22 +370,10 @@ extern u32 lbl_1_rodata_DAF8[16];
 extern void fn_1_9A508(void);
 
 
-extern void fn_1_49410(void);
-extern void fn_1_496FC(f32, f32);
-extern void fn_1_495B0(u32);
 #define FONT_DRAW_TEXT_FLAGS ((1U << 31) | (1U << 30))
-extern void fn_1_49748(f32);
-extern void fn_1_49590(f32);
-extern void fn_1_4955C(f32, f32);
 extern void fn_1_49514(u32 *);
-extern void fn_1_494DC(s16);
-extern void fn_1_4965C(u8);
 extern void fn_1_51678(FontDrawPacket *, u32, s16, s16, s16, s16);
 extern int fn_1_4F734(FontDrawPacket *);
-extern void fn_1_495A0(f32);
-extern void fn_1_4A0D8(const char *);
-
-
 void fn_1_157FC8(void) {
     Obj_1_bss_8F574_At0 *v2;
     s32 v3;
@@ -508,7 +455,7 @@ void fn_1_157FC8(void) {
                     break;
                 }
                 case 3: {
-                    struct fn_1_157950_Copy88 packet = lbl_1_rodata_26F8;
+                    struct fn_1_157950_Copy88 packet = (*(const struct fn_1_157950_Copy88 *)&lbl_1_rodata_26F8);
                     packet.x = (f32)x;
                     packet.y = (f32)y;
                     packet.z = 0.1f;
@@ -520,7 +467,7 @@ void fn_1_157FC8(void) {
                     break;
                 }
                 case 4: {
-                    struct fn_1_157950_Copy88 packet = lbl_1_rodata_26F8;
+                    struct fn_1_157950_Copy88 packet = (*(const struct fn_1_157950_Copy88 *)&lbl_1_rodata_26F8);
                     packet.x = (f32)x;
                     packet.y = (f32)y;
                     packet.z = 0.1f;
@@ -532,7 +479,7 @@ void fn_1_157FC8(void) {
                     break;
                 }
                 case 5: {
-                    struct fn_1_157950_Copy88 packet = lbl_1_rodata_26F8;
+                    struct fn_1_157950_Copy88 packet = (*(const struct fn_1_157950_Copy88 *)&lbl_1_rodata_26F8);
                     packet.x = (f32)x;
                     packet.y = (f32)y;
                     packet.z = 0.1f;

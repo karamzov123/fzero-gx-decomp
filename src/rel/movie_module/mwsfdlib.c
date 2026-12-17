@@ -1,4 +1,6 @@
 #include "sofdec/mwply.h"
+#include "msl/string.h"
+#include "msl/stdio.h"
 
 /* mwsfdlib.c (CRI MWPLY): library start, end and error report. The library is compiled with
  * deferred inlining, so this file is in the opposite order of the retail code. */
@@ -24,8 +26,6 @@ extern const SfdTransportInterface lbl_12_rodata_E90; /* SFD_tr_uo */
 
 extern int lbl_12_bss_1CC5C; /* mwg_vcnt */
 
-extern void *memset(void *destination, int value, u32 size);
-extern int sprintf(char *buffer, const char *format, ...);
 extern void ADXT_Init(void);               /* ADXT_Init */
 extern void ADXT_Finish(void);
 extern void LSC_Init(void);               /* LSC_Init */
@@ -41,22 +41,22 @@ extern int fn_12_24D68(const char *version, int handle_size);                   
 extern int fn_12_24C48(SfdLibraryConfig *config);                               /* SFD_Init */
 extern int fn_12_24B80(void);                                                   /* SFD_Finish */
 extern int fn_12_249BC(SfdHandle *handle, void (*callback)(MwsPlayer *object, int error), MwsPlayer *object); /* SFD_SetErrFn */
-extern void fn_12_34E4C(void);               /* MWSFSVM_Init */
-extern void fn_12_34E2C(void);               /* MWSFSVM_Finish */
-extern void fn_12_34DE4(int id, int (*function)(void *object), void *object); /* MWSFSVM_EntryIdVfunc */
-extern void fn_12_34DB4(void);               /* MWSFSVM_DeleteVfunc */
-extern void fn_12_34D1C(int (*function)(void *object), void *object);         /* MWSFSVM_EntryMainFunc */
-extern void fn_12_34CEC(void);               /* MWSFSVM_DeleteMainFunc */
-extern void fn_12_34D80(int (*function)(void *object), void *object);         /* MWSFSVM_EntryIdleFunc */
-extern void fn_12_34D50(void);               /* MWSFSVM_DeleteIdleFunc */
-extern int fn_12_35004(void);                /* MWSTM_InitStatic */
-extern int fn_12_34FFC(void);                /* MWSTM_FinishStatic */
+extern void MWSFSVM_Init(void);               /* MWSFSVM_Init */
+extern void MWSFSVM_Finish(void);               /* MWSFSVM_Finish */
+extern void MWSFSVM_EntryIdVfunc(int id, int (*function)(void *object), void *object); /* MWSFSVM_EntryIdVfunc */
+extern void MWSFSVM_DeleteVfunc(void);               /* MWSFSVM_DeleteVfunc */
+extern void MWSFSVM_EntryMainFunc(int (*function)(void *object), void *object);         /* MWSFSVM_EntryMainFunc */
+extern void MWSFSVM_DeleteMainFunc(void);               /* MWSFSVM_DeleteMainFunc */
+extern void MWSFSVM_EntryIdleFunc(int (*function)(void *object), void *object);         /* MWSFSVM_EntryIdleFunc */
+extern void MWSFSVM_DeleteIdleFunc(void);               /* MWSFSVM_DeleteIdleFunc */
+extern int MWSTM_InitStatic(void);                /* MWSTM_InitStatic */
+extern int MWSTM_FinishStatic(void);                /* MWSTM_FinishStatic */
 extern void fn_12_35E04(void);               /* MWSFSFX_Init */
-extern void fn_12_35DBC(void);               /* MWSFSFX_Finish */
-extern void fn_12_3A970(int enabled);        /* MWSFSVR_SetMwsfdSvrFlg */
-extern int fn_12_3ADC4(void *object);        /* MWSFSVR_VsyncThrdProc */
-extern int fn_12_3ACD0(void *object);        /* MWSFSVR_MainThrdProc */
-extern int fn_12_3AC70(void *object);        /* MWSFSVR_IdleThrdProc */
+extern void MWSFSFX_Finish(void);               /* MWSFSFX_Finish */
+extern void MWSFSVR_SetMwsfdSvrFlg(int enabled);        /* MWSFSVR_SetMwsfdSvrFlg */
+extern int MWSFSVR_VsyncThrdProc(void *object);        /* MWSFSVR_VsyncThrdProc */
+extern int MWSFSVR_MainThrdProc(void *object);        /* MWSFSVR_MainThrdProc */
+extern int MWSFSVR_IdleThrdProc(void *object);        /* MWSFSVR_IdleThrdProc */
 
 const char lbl_12_rodata_2270[0x54] = /* mwsfd_ver_str */
     "\nMWSFD/GC Ver.2.73 Build:May  9 2003 15:17:37\n\0"
@@ -79,28 +79,25 @@ SfdHandle *mwsfd_err_sfdhn;
 int lbl_12_bss_1B9DC; /* mwsfd_init_flag */
 int lbl_12_bss_1B9D8; /* mwsfd_init_cnt */
 
-void fn_12_388C4(MwsPlayer *player, int error);
+void MWSFLIB_SfdErrFunc(MwsPlayer *player, int error);
 static void mwsflib_InitLibWork(MwsInitParam *parameter);
 static int mwPlySfdInit(int timer_source);
 
-/* MWSFLIB_GetLibWorkPtr */
-MwsLibraryWork *fn_12_38DBC(void) {
+MwsLibraryWork *MWSFLIB_GetLibWorkPtr(void) {
     return &lbl_12_bss_1BAAC;
 }
 
-/* mwsflib_LscErrFunc */
-void fn_12_38D94(void *object, const char *message) {
+void mwsflib_LscErrFunc(void *object, const char *message) {
     MWSFSVM_Error(message);
 }
 
-/* mwPlyInitSfdFx */
-void fn_12_38AF0(MwsInitParam *parameter) {
+void mwPlyInitSfdFx(MwsInitParam *parameter) {
     if (parameter == 0) {
         MWSFSVM_Error("E1122611 mwPlyInitSfdFx: iprm is NULL.");
         return;
     }
     cri_verstr_ptr = lbl_12_rodata_2270;
-    fn_12_34E4C();
+    MWSFSVM_Init();
     parameter->frame_pool -= 2;
     if (parameter->frame_pool < 0) {
         parameter->frame_pool = 0;
@@ -110,8 +107,8 @@ void fn_12_38AF0(MwsInitParam *parameter) {
         SJRBF_Init();
         SJMEM_Init();
         SJUNI_Init();
-        if (fn_12_35004() != 0) {
-            fn_12_38A0C(-0x65);
+        if (MWSTM_InitStatic() != 0) {
+            MWSFLIB_SetErrCode(-0x65);
             MWSFSVM_Error("E2005 mwPlyInitSfdFx: can't init GSC");
         }
         mwsflib_InitLibWork(parameter);
@@ -120,14 +117,14 @@ void fn_12_38AF0(MwsInitParam *parameter) {
             MWSFSVM_Error("ERR20010421A : mwPlyInitSfdFx");
         }
         lbl_12_bss_1B9DC = 1;
-        fn_12_3A3CC(0, 0x1B, parameter->frame_rate);
-        fn_12_3A3CC(0, 7, 1);
+        MWSFD_SetCond(0, 0x1B, parameter->frame_rate);
+        MWSFD_SetCond(0, 7, 1);
         LSC_Init();
-        LSC_EntryErrFunc(fn_12_38D94, 0);
+        LSC_EntryErrFunc(mwsflib_LscErrFunc, 0);
         fn_12_35E04();
-        fn_12_34DE4(2, fn_12_3ADC4, 0);
-        fn_12_34D1C(fn_12_3ACD0, 0);
-        fn_12_34D80(fn_12_3AC70, 0);
+        MWSFSVM_EntryIdVfunc(2, MWSFSVR_VsyncThrdProc, 0);
+        MWSFSVM_EntryMainFunc(MWSFSVR_MainThrdProc, 0);
+        MWSFSVM_EntryIdleFunc(MWSFSVR_IdleThrdProc, 0);
     }
     lbl_12_bss_1B9D8++;
 }
@@ -152,7 +149,7 @@ static void mwsflib_InitLibWork(MwsInitParam *parameter) {
     MwsLibraryWork *work = &lbl_12_bss_1BAAC;
 
     memset(work, 0, sizeof(lbl_12_bss_1BAAC));
-    fn_12_3A970(0);
+    MWSFSVR_SetMwsfdSvrFlg(0);
     work->vsync_lock = 0;
     mwsflib_SetLibPrm(work, parameter);
     work->use_picture_user_data = 1;
@@ -169,26 +166,23 @@ static int mwPlySfdInit(int timer_source) {
         return -1;
     }
     if (fn_12_24C48(&config) != 0) {
-        return fn_12_38A0C(-0x12D);
+        return MWSFLIB_SetErrCode(-0x12D);
     }
-    if (fn_12_249BC(0, fn_12_388C4, 0) != 0) {
-        return fn_12_38A0C(-0x12F);
+    if (fn_12_249BC(0, MWSFLIB_SfdErrFunc, 0) != 0) {
+        return MWSFLIB_SetErrCode(-0x12F);
     }
     return 0;
 }
 
-/* MWSFD_GetUsePicUsr */
-int fn_12_38AE0(void) {
+int MWSFD_GetUsePicUsr(void) {
     return lbl_12_bss_1BAAC.use_picture_user_data;
 }
 
-/* MWSFD_GetPauseBdr */
-int fn_12_38AD0(void) {
+int MWSFD_GetPauseBdr(void) {
     return lbl_12_bss_1BAAC.pause_border;
 }
 
-/* mwPlyFinishSfdFx */
-void fn_12_38A2C(void) {
+void mwPlyFinishSfdFx(void) {
     MwsLibraryWork *work = &lbl_12_bss_1BAAC;
     int i;
 
@@ -199,23 +193,22 @@ void fn_12_38A2C(void) {
                 mwSfdDestroy(player);
             }
         }
-        fn_12_34DB4();
-        fn_12_34CEC();
-        fn_12_34D50();
-        fn_12_35DBC();
+        MWSFSVM_DeleteVfunc();
+        MWSFSVM_DeleteMainFunc();
+        MWSFSVM_DeleteIdleFunc();
+        MWSFSFX_Finish();
         LSC_Finish();
         fn_12_24B80();
         ADXT_Finish();
-        fn_12_34FFC();
+        MWSTM_FinishStatic();
         SJUNI_Finish();
         SJMEM_Finish();
         SJRBF_Finish();
-        fn_12_34E2C();
+        MWSFSVM_Finish();
     }
 }
 
-/* MWSFLIB_SetErrCode */
-int fn_12_38A0C(int error) {
+int MWSFLIB_SetErrCode(int error) {
     lbl_12_bss_1BAAC.error_code = error;
     if (error == 0) {
         return 0;
@@ -223,10 +216,9 @@ int fn_12_38A0C(int error) {
     return error;
 }
 
-/* MWSFLIB_SfdErrFunc */
-void fn_12_388C4(MwsPlayer *player, int error) {
+void MWSFLIB_SfdErrFunc(MwsPlayer *player, int error) {
     if (player != 0) {
-        SfdHandle *sfd = fn_12_3A7D8(player);
+        SfdHandle *sfd = mwPlyGetSfdHn(player);
         mwsfd_err_mwsfdhn = player;
         mwsfd_err_sfdhn = sfd;
     } else {

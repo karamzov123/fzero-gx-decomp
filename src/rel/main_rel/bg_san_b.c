@@ -1,4 +1,6 @@
 #include "types.h"
+#include "rel/main_rel/camera_view.h"
+#include "dol/mathutil.h"
 #include "game/vec3.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_san.h"
@@ -29,14 +31,6 @@ struct fn_1_DA7E4_Sub {
     u32 unk_BD8;
 };
 
-struct fn_1_DA7E4_lbl_1_data_2A7E0 {
-    u8 pad_0[0x2C];
-    u32 unk_2C;
-    u8 pad_30[0xC];
-    struct fn_1_DA7E4_Sub *unk_3C;
-};
-
-extern u32 fn_1_58C4();
 
 void fn_1_DA7E4(void) {
     struct fn_1_DA7E4_Sub *obj;
@@ -67,7 +61,6 @@ void fn_1_DA7E4(void) {
 
 #include "rel/main_rel/bg_san.h"
 
-extern u32 fn_1_58C4();
 extern void fn_1_DAB1C();
 
 // Applies the background transition after the scene reports readiness.
@@ -168,12 +161,7 @@ typedef struct {
 extern void lbl_8006D91C(s16);
 extern void mathutil_mtxA_rotate_y(s16);
 extern void mathutil_mtxA_rotate_x(s16);
-extern void lbl_8006E1C0(void *, void *);
-extern void lbl_8006D7DC(void *);
 extern void mathutil_mtxA_rotate_z(s16);
-extern void lbl_8006E13C(void *);
-extern void lbl_8006DB74(void *);
-
 typedef struct {
     u32 unk_0;
     f32 unk_4;

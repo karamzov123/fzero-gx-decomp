@@ -1,29 +1,62 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
 #include "fpscr.h"
+#include "game/scene_models.h"
+#include "rel/main_rel/load_api.h"
+#include "rel/main_rel/objput_api.h"
+#include "rel/main_rel/sound_se.h"
+#include "rel/main_rel/frustum.h"
+#include "rel/main_rel/camera_view.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dol/gxutil.h"
+#include "dolphin/os/OSCache.h"
+#include "dol/mathutil.h"
+#include "dol/mem_util.h"
+#include "msl/string.h"
+#include "msl/stdio.h"
+#include "dolphin/os/OSError.h"
+#include "rel/main_rel/heap.h"
 #include <dolphin/os/OSThread.h>
 #include "types.h"
 #include "version.h"
 #include "game/vec3.h"
 #include "rel/main_rel/globals.h"
-#include "rel/main_rel/data/lbl_1_data_3F1CC.h"
-#include "rel/main_rel/data/lbl_1_data_3F244.h"
-#include "rel/main_rel/data/lbl_1_data_3F28C.h"
-#include "rel/main_rel/data/lbl_1_data_3F2EC.h"
+#include "rel/main_rel/background_curve.h"
+#include "dolphin/ar.h"
+
+typedef struct {
+    u32 head;
+    u8 *names[8];
+    u32 tail[2];
+} BgCommonEventNames;
+
+typedef struct {
+    s32 type;
+    char *str;
+} ClothPartRule;
+
+typedef struct {
+    u8 vtx[4];
+    f32 normal[3];
+} ClothBoxFace;
+
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} ClothBoxVertex;
+
+extern BgCommonEventNames lbl_1_data_3F1CC;
+extern ClothPartRule lbl_1_data_3F244[8];
+extern ClothBoxFace lbl_1_data_3F28C[6];
+extern ClothBoxVertex lbl_1_data_3F2EC[8];
 
 /* GFZJ01 ships its own build of this file: the source is nine lines shorter before the
-   debug calls below (their __LINE__ arguments), and the asset table behind
-   lbl_1_bss_38458->unk_8 lists other entries at the offsets used here. */
+   debug calls below (their __LINE__ arguments). */
 #if VERSION == VERSION_JPN
 #define BG_COMMON_LINE(usa) ((usa) - 9)
-#define BG_ASSET_A 64
-#define BG_ASSET_B 80
-#define BG_ASSET_C 0xe0
 #else
 #define BG_COMMON_LINE(usa) (usa)
-#define BG_ASSET_A 160
-#define BG_ASSET_B 184
-#define BG_ASSET_C 0xd8
 #endif
 
 typedef struct Sig_fn_1_9E598_Node Sig_fn_1_9E598_Node;
@@ -82,28 +115,19 @@ extern void *fn_1_54448(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
 extern void fn_1_106B68(void);
-extern s32 fn_1_5910(void);
-extern s32 fn_1_58C4(void);
-extern void lbl_8006DCA4(void);
 extern void fn_1_57714(s32 arg0);
 extern void fn_1_57720(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void fn_1_57CD0(s32 arg0, void *arg1);
 extern u8 lbl_1_bss_86EC4;
-extern void fn_80008BEC(void *arg0, int arg1, int arg2);
 extern void fn_1_1088B8(void *arg);
-extern void lbl_8006DBAC(void *arg);
-extern void lbl_8006E1B0(void *arg0, void *arg1);
 extern void fn_1_107F74(void *arg0, int arg1);
-extern u32 lbl_801A6410;
 extern u32 lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
 extern void OSCancelThread(void *arg0);
-extern void fn_1_46B4(s32 arg0, s32 arg1, u8 *arg2, s32 arg3);
 extern void fn_1_469BC(void);
 extern void fn_1_466B0(s32 arg0, s32 arg1);
 
 
-extern f32 fn_1_9E14C(u32, u32, f32);
 extern void fn_1_105744(void);
 extern s32 fn_1_106DB4(u32 arg0, u32 arg1);
 extern void fn_1_9D0EC(u32, u32, void *, void *);
@@ -111,51 +135,6 @@ extern void fn_1_103AA8(void);
 extern void fn_1_103AD4(void);
 extern void fn_1_105768(void);
 extern void fn_1_9E5B8(void *);
-
-/* begin dolphin/ar.h (deltawave784/windows-and-types@cf9407c75) */
-#ifndef DOLPHIN_AR_H
-#define DOLPHIN_AR_H
-
-/* ARAM DMA request queue (ARQ), Dolphin SDK names. */
-
-/* begin layout_check.h (deltawave784/windows-and-types@cf9407c75) */
-#ifndef LAYOUT_CHECK_H
-#define LAYOUT_CHECK_H
-
-/* Compile-time layout checks for owned types. They declare array typedefs
- * only, so they emit no code or data under MWCC: a wrong size or offset is
- * a negative array bound and fails the compile. */
-#define LAYOUT_CHECK_JOIN2(a, b) a##b
-#define LAYOUT_CHECK_JOIN(a, b) LAYOUT_CHECK_JOIN2(a, b)
-#define CHECK_SIZE(T, size) \
-    typedef char LAYOUT_CHECK_JOIN(layout_size_, T)[(sizeof(T) == size) ? 1 : -1]
-#define CHECK_OFFSET(T, field, offset) \
-    typedef char LAYOUT_CHECK_JOIN(LAYOUT_CHECK_JOIN(layout_offset_, T), __LINE__) \
-        [((size_t)&((T *)0)->field == offset) ? 1 : -1]
-
-#endif
-
-/* end layout_check.h */
-
-typedef void (*ARQCallback)(u32 pointerToARQRequest);
-
-typedef struct ARQRequest {
-    struct ARQRequest *next;
-    u32 owner;
-    u32 type;
-    u32 priority;
-    u32 source;
-    u32 dest;
-    u32 length;
-    ARQCallback callback;
-} ARQRequest;
-
-CHECK_OFFSET(ARQRequest, dest, 0x14);
-CHECK_SIZE(ARQRequest, 0x20);
-
-#endif
-
-/* end dolphin/ar.h */
 
 /* the two models registered through fn_1_106DB4 (cases 3 and 4) */
 typedef struct {
@@ -178,20 +157,6 @@ typedef struct {
     s16 unk_C;
 } BgCommonModels;
 
-/* the common model list (lbl_1_bss_38460): bg_common reads the second entry's model */
-typedef struct {
-    u8 pad_0[0x8];
-    u32 unk_8;
-} BgModelListEntry;
-
-typedef struct {
-    u32 unk_0;
-    BgModelListEntry *unk_4;
-    BgModelListEntry *unk_8;
-    u8 pad_C[0x10];
-} BgModelList;
-
-extern BgModelList lbl_1_bss_38460;
 
 extern void fn_1_10576C(void);
 
@@ -281,14 +246,11 @@ typedef struct fn_1_1030D4_Anim {
     f32 start;
     f32 end;
     u8 pad_8[0x6C];
-    u32 keys_x;
-    u32 count_x;
+    BackgroundCurve rot_x;
     u8 pad_7C[0x10];
-    u32 keys_y;
-    u32 count_y;
+    BackgroundCurve rot_y;
     u8 pad_94[0x10];
-    u32 keys_z;
-    u32 count_z;
+    BackgroundCurve rot_z;
 } fn_1_1030D4_Anim;
 
 typedef struct fn_1_1030D4_Obj {
@@ -336,33 +298,31 @@ void fn_1_1030D4(fn_1_1030D4_Arg *arg) {
     }
     t += anim->start;
     t /= 6.0e1f;
-    if (anim->count_x != 0) {
-        obj->rot_x = 182.04445f * fn_1_9E14C(anim->keys_x, anim->count_x, t);
+    if (anim->rot_x.keys != 0) {
+        obj->rot_x = 182.04445f * fn_1_9E14C(t, anim->rot_x.count, anim->rot_x.keys);
     }
-    if (anim->count_y != 0) {
-        obj->rot_y = 182.04445f * fn_1_9E14C(anim->keys_y, anim->count_y, t);
+    if (anim->rot_y.keys != 0) {
+        obj->rot_y = 182.04445f * fn_1_9E14C(t, anim->rot_y.count, anim->rot_y.keys);
     }
-    if (anim->count_z != 0) {
-        obj->rot_z = 182.04445f * fn_1_9E14C(anim->keys_z, anim->count_z, t);
+    if (anim->rot_z.keys != 0) {
+        obj->rot_z = 182.04445f * fn_1_9E14C(t, anim->rot_z.count, anim->rot_z.keys);
     }
 }
 
 
 /* bg_common.c .data 0x3F188..0x3F428 in retail order */
-#pragma explicit_zero_data on
-__declspec(section ".data") u8 lbl_1_data_3F188[0xC] __attribute__((aligned(8))) = {
+u8 lbl_1_data_3F188[0xC] __attribute__((aligned(8))) = {
     0x4FU, 0x56U, 0x45U, 0x52U, 0x54U, 0x41U, 0x4BU, 0x45U, 0x00U, 0x00U, 0x00U, 0x00U
 };
-#pragma explicit_zero_data reset
 char lbl_1_data_3F194[5] __attribute__((aligned(4))) = "JUMP";
 char lbl_1_data_3F19C[9] __attribute__((aligned(4))) = "ENEMYHIT";
 char lbl_1_data_3F1A8[8] __attribute__((aligned(8))) = "WALLHIT";
 char lbl_1_data_3F1B0[11] __attribute__((aligned(8))) = "SIDEBYSIDE";
 char lbl_1_data_3F1BC[6] __attribute__((aligned(4))) = "START";
 char lbl_1_data_3F1C4[5] __attribute__((aligned(4))) = "GOAL";
-#pragma explicit_zero_data on
-__declspec(section ".data") Data_lbl_1_data_3F1CC lbl_1_data_3F1CC __attribute__((aligned(4))) = {
+BgCommonEventNames lbl_1_data_3F1CC __attribute__((aligned(4))) = {
     0x4C415000U,
+    {
     (u8 *)&lbl_1_data_3F188,
     (u8 *)&lbl_1_data_3F194,
     (u8 *)&lbl_1_data_3F19C,
@@ -371,10 +331,9 @@ __declspec(section ".data") Data_lbl_1_data_3F1CC lbl_1_data_3F1CC __attribute__
     (u8 *)&lbl_1_data_3F1BC,
     (u8 *)&lbl_1_data_3F1C4,
     (u8 *)&lbl_1_data_3F1CC,
-    0x00000003U,
-    0x00000000U
+    },
+    { 0x00000003U, 0x00000000U },
 };
-#pragma explicit_zero_data reset
 char lbl_1_data_3F1F8[7] __attribute__((aligned(8))) = "_NOISE";
 char lbl_1_data_3F200[11] __attribute__((aligned(8))) = "GATEWAKU01";
 char lbl_1_data_3F20C[11] __attribute__((aligned(4))) = "GATEWAKU02";
@@ -382,8 +341,7 @@ char lbl_1_data_3F218[12] __attribute__((aligned(8))) = "GATEPANEL01";
 char lbl_1_data_3F224[12] __attribute__((aligned(4))) = "GATEPANEL02";
 char lbl_1_data_3F230[5] __attribute__((aligned(8))) = "FLAG";
 char lbl_1_data_3F238[12] __attribute__((aligned(8))) = "REPAIRPOINT";
-#pragma explicit_zero_data on
-__declspec(section ".data") ClothPartRule lbl_1_data_3F244[8] __attribute__((aligned(4))) = {
+ClothPartRule lbl_1_data_3F244[8] __attribute__((aligned(4))) = {
     { 2, lbl_1_data_3F1F8 },
     { 0, lbl_1_data_3F200 },
     { 0, lbl_1_data_3F20C },
@@ -393,10 +351,10 @@ __declspec(section ".data") ClothPartRule lbl_1_data_3F244[8] __attribute__((ali
     { 0, lbl_1_data_3F238 },
     { 3, 0 }
 };
-__declspec(section ".data") u32 lbl_1_data_3F284[0x2] __attribute__((aligned(4))) = {
+u32 lbl_1_data_3F284[0x2] __attribute__((aligned(4))) = {
     0x00000000U, 0x00000000U
 };
-__declspec(section ".data") ClothBoxFace lbl_1_data_3F28C[6] __attribute__((aligned(4))) = {
+ClothBoxFace lbl_1_data_3F28C[6] __attribute__((aligned(4))) = {
     { {0x00U, 0x01U, 0x03U, 0x02U}, {1.0f, 0.0f, 0.0f} },
     { {0x00U, 0x04U, 0x05U, 0x01U}, {0.0f, 1.0f, 0.0f} },
     { {0x00U, 0x02U, 0x06U, 0x04U}, {0.0f, 0.0f, 1.0f} },
@@ -404,7 +362,7 @@ __declspec(section ".data") ClothBoxFace lbl_1_data_3F28C[6] __attribute__((alig
     { {0x02U, 0x03U, 0x07U, 0x06U}, {0.0f, -1.0f, 0.0f} },
     { {0x01U, 0x05U, 0x07U, 0x03U}, {0.0f, 0.0f, -1.0f} }
 };
-__declspec(section ".data") ClothBoxVertex lbl_1_data_3F2EC[8] __attribute__((aligned(4))) = {
+ClothBoxVertex lbl_1_data_3F2EC[8] __attribute__((aligned(4))) = {
     { 22.2999992f, 7.80000019f, 14.6000004f },
     { 22.2999992f, 7.80000019f, -6.69999981f },
     { 22.2999992f, -7.0f, 14.6000004f },
@@ -414,7 +372,6 @@ __declspec(section ".data") ClothBoxVertex lbl_1_data_3F2EC[8] __attribute__((al
     { -22.2999992f, -7.0f, 14.6000004f },
     { -22.2999992f, -7.0f, -6.69999981f }
 };
-#pragma explicit_zero_data reset
 char lbl_1_data_3F34C[12] __attribute__((aligned(4))) = "bg_common.c";
 
 #include "mathutil.h"
@@ -450,38 +407,23 @@ typedef struct {
     u8 data[0x10];
 } CamEntry;
 
-extern void lbl_8006D9D8(CamEntry *);
-
 #endif  // GAME_MAIN_REL_CAMERA_TYPES_H
 
 /* end game/main_rel/camera_types.h */
 /* game/vec3.h: inlined above */
 
 
-extern f32 lbl_8006D0B4(f32);
-extern s32 fn_1_54E34(void *, f32);
 extern s32 fn_1_9E514(f32);
 extern u32 fn_1_9E29C(u32, u32, u32);
 extern void lbl_8006D7B0(void);
-extern void lbl_8006DFC4(void *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
-extern void OSPanic(const char *, int, const char *, ...);
 extern void fn_1_557C4(void *);
 extern void fn_1_56000(u8, u8, u8);
 extern void fn_1_5621C(f32, f32, f32, f32);
 extern void fn_1_56298(f32, f32, f32, f32);
 extern void fn_1_9E598(Sig_fn_1_9E598_Node *);
-extern void GXGetProjectionv(f32 *);
-extern void lbl_8006D758(void);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006E0B4(f32, f32, f32);
-extern void lbl_8006E14C(f32);
-extern void lbl_8006E1F0(void *, f32, f32, f32);
-
 static inline f32 bg_common_vec_sq_len(const void *v)
 {
     f32 x = ((const Vec3 *)v)->x;
@@ -492,7 +434,8 @@ static inline f32 bg_common_vec_sq_len(const void *v)
 }
 
 void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
-    u32 v0, v1, v2, v3;
+    u32 v0, v1, v2;
+    u8 *v3;
     f32 v27, v25, v22, v21, v73, v4, v23, v28, v6, v29, v30, v20, v7, v5;
     f32 v11, v10, v12, v31, v14, v16;
     s32 v17;
@@ -511,7 +454,7 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
     Vec3f loc_8;
     s32 i;
     v2 = *(u32 *)(arg0);
-    v3 = *(u32 *)(lbl_1_bss_38458->unk_8 + BG_ASSET_A);
+    v3 = (u8 *)lbl_1_bss_38458->entries[EFFECT_MODEL_20].model;
     loc_14 = *(Vec3f *)((u8 *)arg0 + 44);
     if (((*(u32 *)((u8 *)arg0 + 8) >> 30) & 1) != 0) {
         v4 = *(f32 *)(v2 + 32);
@@ -636,7 +579,7 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
                 v63 = loc_20.z - 0.6f;
                 v5 = v62 * v63;
                 v65 = 0.4f;
-                v2 = *(u32 *)(lbl_1_bss_38458->unk_8 + BG_ASSET_B);
+                v2 = (u32)lbl_1_bss_38458->entries[EFFECT_MODEL_23].model;
                 v28 = v65 * (v6 * (1.0f + 2.0e1f * v5));
                 if (fn_1_54E34((void *)(v2 + 8), v28) != 0) {
                     lbl_8006DAEC();
@@ -653,7 +596,7 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
                     lbl_8006DB30();
                 }
             }
-            v2 = *(u32 *)(lbl_1_bss_38458->unk_8 + BG_ASSET_A);
+            v2 = (u32)lbl_1_bss_38458->entries[EFFECT_MODEL_20].model;
             if (loc_20.z > 0.85f) {
                 v71 = loc_20.z - 0.85f;
                 v72 = 1.0f;
@@ -705,32 +648,22 @@ extern void *fn_1_54448(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
 extern void fn_1_106B68(void);
-extern s32 fn_1_5910(void);
-extern s32 fn_1_58C4(void);
-extern void lbl_8006DCA4(void);
 extern void fn_1_57714(s32 arg0);
 extern void fn_1_57720(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void fn_1_57CD0(s32 arg0, void *arg1);
 extern u8 lbl_1_bss_86EC4;
-extern void fn_80008BEC(void *arg0, int arg1, int arg2);
 extern void fn_1_1088B8(void *arg);
-extern void lbl_8006DBAC(void *arg);
-extern void lbl_8006E1B0(void *arg0, void *arg1);
 extern void fn_1_107F74(void *arg0, int arg1);
-extern u32 lbl_801A6410;
 extern u32 lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
 extern void OSCancelThread(void *arg0);
-extern void fn_1_46B4(s32 arg0, s32 arg1, u8 *arg2, s32 arg3);
 extern void fn_1_469BC(void);
 extern void fn_1_466B0(s32 arg0, s32 arg1);
 extern u32 lbl_1_bss_85288[2];
 
 
 extern u32 fn_1_584AC(void);
-extern void fn_80073778(void *, s32);
 extern void fn_80073A58(int, void *, s8);
-extern void fn_800745A4(u32, s32, s32, u32, u32, u32);
 extern void fn_800738E0(s32, s32, s32);
 extern void fn_800739E0(s32, s32, s32);
 extern void fn_80073D60(s32, s32, s32, s32, s32);
@@ -764,7 +697,7 @@ void fn_1_103B00(BgTexObj *obj) {
     f32 v;
 
     s = obj->state;
-    fn_80073778(*(void **)(*(u8 **)(lbl_1_bss_38458->unk_8 + BG_ASSET_C) + 0x24), s.unk_C);
+    fn_80073778(*(void **)((u8 *)lbl_1_bss_38458->entries[EFFECT_MODEL_27].model + 0x24), s.unk_C);
 
     scale = 2.0f * lbl_1_bss_85290;
     v = (((u16)fn_1_584AC() / 32767.0f - 0.5) * CLAMP(scale, 0.0, 3.0));
@@ -787,11 +720,8 @@ void fn_1_103B00(BgTexObj *obj) {
     obj->state = s;
 }
 
-extern void *memset(void *dst, int c, u32 n);
 extern u32 __cvt_fp2unsigned(f32 x);
 extern void lbl_8006D91C(s32 arg0);
-extern void lbl_8006E1F0(void *arg0, f32 arg1, f32 arg2, f32 arg3);
-
 typedef struct Fn1_103D28_Item {
     s32 field0;
     f32 field4;
@@ -922,33 +852,18 @@ void fn_1_103F58(void *arg0) {
 #include "psvec.h"
 
 
-extern f32 lbl_8006D0B4(f32);
-extern s32 fn_1_5910(void);
 extern s32 fn_1_9E514(f32);
 extern u32 fn_1_9E29C(u32, u32, u32);
 extern void lbl_8006D7B0(void);
-extern void lbl_8006DFC4(void *);
-extern void lbl_8006E0A4(void *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
-extern void fn_1_556B8(void *);
 extern void fn_1_56000(u8, u8, u8);
 extern void fn_1_5621C(f32, f32, f32, f32);
 extern void fn_1_56298(f32, f32, f32, f32);
 extern void fn_1_9E598(Sig_fn_1_9E598_Node *);
 extern void fn_1_A714C(f32 *, f32 *, f32 *, f32 *);
-extern void GXGetProjectionv(f32 *);
-extern void fn_80072558(void);
 extern void fn_80072B7C(u32);
-extern void lbl_8006D758(void);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DCA4(void);
-extern void lbl_8006E13C(void *);
-extern void lbl_8006E14C(f32);
-
 typedef struct Fn1_103FCC_Vec {
     f32 x, y, z;
 } Fn1_103FCC_Vec;
@@ -1198,58 +1113,28 @@ extern void *fn_1_54448(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
 extern void fn_1_106B68(void);
-extern s32 fn_1_5910(void);
-extern s32 fn_1_58C4(void);
-extern void lbl_8006DCA4(void);
 extern void fn_1_57714(s32 arg0);
 extern void fn_1_57720(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void fn_1_57CD0(s32 arg0, void *arg1);
 extern u8 lbl_1_bss_86EC4;
-extern void fn_80008BEC(void *arg0, int arg1, int arg2);
 extern void fn_1_1088B8(void *arg);
-extern void lbl_8006DBAC(void *arg);
-extern void lbl_8006E1B0(void *arg0, void *arg1);
 extern void fn_1_107F74(void *arg0, int arg1);
-extern u32 lbl_801A6410;
 extern u32 lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
 extern void OSCancelThread(void *arg0);
-extern void fn_1_46B4(s32 arg0, s32 arg1, u8 *arg2, s32 arg3);
 extern void fn_1_469BC(void);
 extern void fn_1_466B0(s32 arg0, s32 arg1);
 extern u32 lbl_1_bss_85288[2];
 
-typedef struct {
-    u8 pad_0[0x18];
-    f32 zero;
-    u8 pad_1C[0x9C];
-    fn_1_104730_Vec default_pos;
-    fn_1_104730_Basis default_basis;
-    f32 near_dir;
-    f32 mid_up;
-    f32 mid_dir;
-    f32 near_up;
-    f32 far_dir;
-    f32 far_up;
-} fn_1_104730_Consts;
 
 extern s32 lbl_1_bss_85294;
-extern f32 (*lbl_801A6D00)[4];
+#include "mathutil_data.h"
 
-extern void fn_1_5948(int);
 extern void fn_1_627C(int);
-extern s16 camera_get_mode(void);
-extern void lbl_8006D784(void *);
-extern void lbl_8006DAEC(void);
 extern void fn_1_862D4(s32, fn_1_104730_Vec *);
 extern void fn_1_8636C(s32, void *);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DB30(void);
-
 extern u32 lbl_801A63C0;
-extern s32 fn_1_58C4(void);
 extern s32 fn_1_6514(s32);
-extern void fn_1_5948(int);
 extern void fn_1_627C(int);
 void fn_1_104730(int index, int use_matrix);
 
@@ -1319,17 +1204,17 @@ void fn_1_104730(int index, int use_matrix) {
         fn_1_862D4(mode, &pos);
         if (use_matrix != 0) {
             f32 zero;
-            fn_1_8636C(mode, lbl_801A6D00);
+            fn_1_8636C(mode, lbl_801A6D00->mtxA);
             zero = 0.0f;
             mathutilData->mtxA[0][3] = zero;
             mathutilData->mtxA[1][3] = zero;
             mathutilData->mtxA[2][3] = zero;
-            entry->basis.dir.x = -lbl_801A6D00[0][2];
-            entry->basis.dir.y = -lbl_801A6D00[1][2];
-            entry->basis.dir.z = -lbl_801A6D00[2][2];
-            entry->basis.up.x = lbl_801A6D00[0][1];
-            entry->basis.up.y = lbl_801A6D00[1][1];
-            entry->basis.up.z = lbl_801A6D00[2][1];
+            entry->basis.dir.x = -lbl_801A6D00->mtxA[0][2];
+            entry->basis.dir.y = -lbl_801A6D00->mtxA[1][2];
+            entry->basis.dir.z = -lbl_801A6D00->mtxA[2][2];
+            entry->basis.up.x = lbl_801A6D00->mtxA[0][1];
+            entry->basis.up.y = lbl_801A6D00->mtxA[1][1];
+            entry->basis.up.z = lbl_801A6D00->mtxA[2][1];
             lbl_8006DB74(entry->unk_48);
         }
         lbl_8006DB30();
@@ -1367,23 +1252,15 @@ extern void *fn_1_54448(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
 extern void fn_1_106B68(void);
-extern s32 fn_1_5910(void);
-extern s32 fn_1_58C4(void);
-extern void lbl_8006DCA4(void);
 extern void fn_1_57714(s32 arg0);
 extern void fn_1_57720(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void fn_1_57CD0(s32 arg0, void *arg1);
 extern u8 lbl_1_bss_86EC4;
-extern void fn_80008BEC(void *arg0, int arg1, int arg2);
 extern void fn_1_1088B8(void *arg);
-extern void lbl_8006DBAC(void *arg);
-extern void lbl_8006E1B0(void *arg0, void *arg1);
 extern void fn_1_107F74(void *arg0, int arg1);
-extern u32 lbl_801A6410;
 extern u32 lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
 extern void OSCancelThread(void *arg0);
-extern void fn_1_46B4(s32 arg0, s32 arg1, u8 *arg2, s32 arg3);
 extern void fn_1_469BC(void);
 extern void fn_1_466B0(s32 arg0, s32 arg1);
 extern u32 lbl_1_bss_85288[2];
@@ -1393,37 +1270,20 @@ extern u32 lbl_1_bss_85288[2];
 
 #endif  // GAME_MAIN_REL_BG_COMMON_TYPES_H
 
-extern s32 fn_1_58C4(void);
-extern void lbl_8006DCA4(void);
-
-
-struct fn_1_1049E0_lbl_801A63C0 { u32 unk_0; };
-struct fn_1_1049E0_sub {
-    u8 pad_0[0xC];
-    s16 unk_C;
-    u8 pad_E[0x2];
-};
 extern u32 lbl_801A63C0;
-extern s16 camera_get_mode(void);
 extern s16 fn_1_3F0C8(void);
-extern s32 fn_1_58C4(void);
 extern s32 fn_1_6514(s32);
 extern u32 fn_1_864E8(s32);
 extern s32 fn_1_F2F34(void);
 extern u8 lbl_1_bss_6F239;
 extern void fn_1_104730(int, int);
-extern void fn_1_5948(int);
 extern void fn_1_627C(int);
-extern void fn_1_A2D84(u32);
-extern s32 fn_1_54E34(void *, f32);
-extern void lbl_8006DCA4(void);
 extern void fn_1_106D30(void);
-extern void DCInvalidateRange(void *, u32);
 extern void ARQPostRequest(ARQRequest *, u32, u32, u32, u32, u32, u32, ARQCallback);
 
 
 
-void fn_1_1049E0(void *arg0, f32 arg1) {
+void Starter(void *arg0, f32 arg1) {
     s32 count;
     fn_1_104730_Entry *rec;
     s32 i;
@@ -1473,7 +1333,7 @@ void fn_1_1049E0(void *arg0, f32 arg1) {
                 rec->pos[2] = rec->mid.z;
                 rec->unk_78 = (-20.0f * elapsed + 15.0f * rest) / span;
                 if (lbl_1_bss_6F239 == 0) {
-                    fn_1_A2D84(0xA9091800);
+                    sound_se_play(0xA9091800);
                     lbl_1_bss_6F239 = 1;
                 }
                 break;
@@ -1487,7 +1347,7 @@ void fn_1_1049E0(void *arg0, f32 arg1) {
                 rec->pos[1] = (rec->mid.y * elapsed + rec->far_.y * rest) / span;
                 rec->pos[2] = (rec->mid.z * elapsed + rec->far_.z * rest) / span;
                 rec->unk_80 = rec->unk_82 * rest + (rest * (rec->unk_84 * rest)) / 2 + (rest * (rest * (rec->unk_86 * rest))) / 6;
-                fn_1_A2D84(0xA9091900);
+                sound_se_play(0xA9091900);
                 break;
             }
             now = *(u16 *)arg0;
@@ -1513,93 +1373,24 @@ void fn_1_1049E0(void *arg0, f32 arg1) {
 }
 
 #include "dolphin/types.h"
-#include "dolphin/hw_regs.h"
-
-/* begin dolphin/gx.h (deltawave784/fzgx, CC0) */
-#ifndef DOLPHIN_GX_H
-#define DOLPHIN_GX_H
-
-
-/* The GX write-gather pipe: one memory-mapped port at GX_FIFO_BASE (dolphin/hw_regs.h), written through
-   the member whose width the command needs. Declared as an MWCC absolute object: every store is
-   emitted in order, addressed by literal (`lis rX, 0xCC01; stb rY, -0x8000(rX)`) with no
-   relocation, and the named object cannot alias the `gx` context, which keeps retail's schedule.
-   Proven by GXSetViewportJitter (GXSetViewportJitter) and GXSetFog (GXSetFog). */
-typedef union PPCWGPipe {
-    u8 u8;
-    u16 u16;
-    u32 u32;
-    s8 s8;
-    s16 s16;
-    s32 s32;
-    f32 f32;
-    f64 f64;
-} PPCWGPipe;
-typedef PPCWGPipe WGPipe;
-
-volatile PPCWGPipe GXWGFifo : GX_FIFO_BASE; /* volatile: hardware port */
-
-#define GX_WRITE_U8(v) (GXWGFifo.u8 = (u8)(v))
-#define GX_WRITE_U16(v) (GXWGFifo.u16 = (u16)(v))
-#define GX_WRITE_U32(v) (GXWGFifo.u32 = (u32)(v))
-#define GX_WRITE_F32(v) (GXWGFifo.f32 = (f32)(v))
-
-/* BP (raster) register write: command byte 0x61 followed by the register word. */
-#define GX_WRITE_RAS_REG(value)  \
-    do {                         \
-        GXWGFifo.u8 = 0x61;      \
-        GXWGFifo.u32 = (value);  \
-    } while (0)
-
-/* XF register write: command byte 0x10, then (count - 1) << 16 | address, then the data words. */
-#define GX_WRITE_XF_REG_HDR(addr, count) \
-    do {                                  \
-        GXWGFifo.u8 = 0x10;               \
-        GXWGFifo.u32 = (((count) - 1) << 16) | (addr); \
-    } while (0)
-
-#endif
-
-/* end dolphin/gx.h */
+#include "dolphin/GXVert.h"
 
 typedef struct { f32 x, y, z; } Vec;
 
-extern u32 lbl_801A66A0;
-extern f32 (*lbl_801A6D00)[4];
+#include "game/game_main.h"
+
 extern u32 camera_get_status(void);
 extern u32 fn_1_7BEAC(u32);
 extern s32 fn_1_F2F34(void);
-extern void lbl_8006D7F4(f32, f32, f32);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DBE4(void);
-extern void lbl_8006DFC4(void *);
-extern void lbl_8006E0A4(void *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
-extern void fn_1_556B8(void *);
 extern void fn_1_56000(u8, u8, u8);
 extern void fn_1_560F0(s32, void *);
-extern void GXBegin(u32, u32, u32);
-extern void fn_8007245C(u32);
-extern void fn_800724C8(void);
-extern void fn_80072558(void);
-extern void fn_80072864(u32);
-extern void fn_800728A8(s32, s32, s32, s32);
-extern void fn_80072EDC(s32, s32);
-extern void fn_800734A8(u32, s32, s32, s32);
-extern void fn_80073678(u32);
-extern void fn_80074918(u8, s32, u8);
 extern void fn_80077BBC(s32);
-extern void lbl_8006D758(void);
-extern void lbl_8006DB30(void);
-extern void lbl_8006E0B4(f32, f32, f32);
-extern void lbl_8006E15C(f32, f32, f32);
-#define __WGPIPE GXWGFifo.f32
-
-void fn_1_1050D0(void) {
+void StarterDisp(void) {
     Vec *p_lbl_1_data_3F2EC;
     ClothBoxFace *p_lbl_1_data_3F28C;
-    BgModelList *p_lbl_1_bss_38460;
+    AvModelArchive **p_lbl_1_bss_38460;
     u8 *state;
     s32 v3;
     s32 v19;
@@ -1635,22 +1426,14 @@ void fn_1_1050D0(void) {
         loc[2] = p_lbl_1_data_3F2EC[p_lbl_1_data_3F28C->vtx[2]];
         loc[3] = p_lbl_1_data_3F2EC[p_lbl_1_data_3F28C->vtx[3]];
         GXBegin(128, 0, 4);
-        __WGPIPE = loc[0].x;
-        __WGPIPE = loc[0].y;
-        __WGPIPE = loc[0].z;
-        __WGPIPE = loc[1].x;
-        __WGPIPE = loc[1].y;
-        __WGPIPE = loc[1].z;
-        __WGPIPE = loc[2].x;
-        __WGPIPE = loc[2].y;
-        __WGPIPE = loc[2].z;
-        __WGPIPE = loc[3].x;
-        __WGPIPE = loc[3].y;
-        __WGPIPE = loc[3].z;
+        GXPosition3f32(loc[0].x, loc[0].y, loc[0].z);
+        GXPosition3f32(loc[1].x, loc[1].y, loc[1].z);
+        GXPosition3f32(loc[2].x, loc[2].y, loc[2].z);
+        GXPosition3f32(loc[3].x, loc[3].y, loc[3].z);
     }
     fn_80072864(0);
     fn_1_56000(1, 1, 1);
-    p_lbl_1_bss_38460 = &lbl_1_bss_38460;
+    p_lbl_1_bss_38460 = lbl_1_bss_38460;
     v19 = 0;
     goto loop_test; /* Test the pass limit before the first iteration. */
     do {
@@ -1669,56 +1452,56 @@ void fn_1_1050D0(void) {
                 mathutil_mtxA_rotate_x((s16)(((lbl_801A66A0 % 300) << 16) / 300));
                 if (v3) lbl_8006E0B4(2.3f, 0.0f, 0.0f);
                 fn_80072558();
-                fn_1_556B8((void *)*(u32 *)(p_lbl_1_bss_38460->unk_8->unk_8 + 8));
+                fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[1].model);
             }
             lbl_8006DBE4();
             mathutil_mtxA_rotate_x((s16)(-((lbl_801A66A0 % 300) << 16) / 300));
             if (v3) lbl_8006E0B4(2.3f, 0.0f, 0.0f);
             fn_80072558();
-            fn_1_556B8((void *)*(u32 *)(p_lbl_1_bss_38460->unk_8->unk_8 + 16));
+            fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[2].model);
             lbl_8006DBE4();
             mathutil_mtxA_rotate_x((s16)(-((lbl_801A66A0 % 100) << 16) / 100));
             if (v3) lbl_8006E0B4(2.3f, 0.0f, 0.0f);
             fn_80072558();
-            fn_1_556B8((void *)*(u32 *)(p_lbl_1_bss_38460->unk_8->unk_8 + 24));
+            fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[3].model);
             lbl_8006DBE4();
             mathutil_mtxA_rotate_x((s16)(((lbl_801A66A0 % 60) << 16) / 60));
             if (v3) lbl_8006E0B4(2.3f, 0.0f, 0.0f);
             fn_80072558();
-            fn_1_556B8((void *)*(u32 *)(p_lbl_1_bss_38460->unk_8->unk_8 + 32));
+            fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[4].model);
             lbl_8006DBE4();
             if (v3) lbl_8006E0B4(2.3f, 0.0f, 0.0f);
             fn_80072558();
-            fn_1_556B8((void *)*(u32 *)(p_lbl_1_bss_38460->unk_8->unk_8 + 40));
+            fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[5].model);
         }
         if (v19 == 0) {
             lbl_8006D758();
-            fn_1_560F0(0, lbl_801A6D00);
+            fn_1_560F0(0, lbl_801A6D00->mtxA);
             lbl_8006DBE4();
             mathutil_mtxA_rotate_x((182.04445f * *(f32 *)(state + 120)));
             if (v3) lbl_8006E0B4(2.3f, 0.0f, 0.0f);
             fn_80072558();
-            fn_1_556B8((void *)*(u32 *)(p_lbl_1_bss_38460->unk_8->unk_8 + 48));
+            fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[6].model);
         } else if (v19 == 2) {
             lbl_8006D758();
-            fn_1_560F0(0, lbl_801A6D00);
+            fn_1_560F0(0, lbl_801A6D00->mtxA);
             lbl_8006DBE4();
             mathutil_mtxA_rotate_x((182.04445f * *(f32 *)(state + 120)));
             fn_80072558();
-            fn_1_556B8((void *)*(u32 *)(p_lbl_1_bss_38460->unk_8->unk_8 + 144));
+            fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[18].model);
             lbl_8006DBE4();
             mathutil_mtxA_rotate_x((182.04445f * *(f32 *)(state + 120)));
             fn_80072558();
-            fn_1_556B8((void *)*(u32 *)(p_lbl_1_bss_38460->unk_8->unk_8 + 56));
+            fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[7].model);
         } else if (v19 == 1) {
             lbl_8006D7F4(1.0f, 0.0f, 0.0f);
             lbl_8006E15C(-1.0f, 1.0f, 1.0f);
-            fn_1_560F0(0, lbl_801A6D00);
+            fn_1_560F0(0, lbl_801A6D00->mtxA);
             lbl_8006DBE4();
             mathutil_mtxA_rotate_x((182.04445f * *(f32 *)(state + 120)));
             if (v3) lbl_8006E0B4(2.3f, 0.0f, 0.0f);
             fn_80072558();
-            fn_1_556B8((void *)*(u32 *)(p_lbl_1_bss_38460->unk_8->unk_8 + 48));
+            fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[6].model);
         }
         lbl_8006DB30();
         if (v19 == 1) fn_80077BBC(0);
@@ -1755,31 +1538,21 @@ extern void *fn_1_54448(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
 extern void fn_1_106B68(void);
-extern s32 fn_1_5910(void);
-extern s32 fn_1_58C4(void);
-extern void lbl_8006DCA4(void);
 extern void fn_1_57714(s32 arg0);
 extern void fn_1_57720(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void fn_1_57CD0(s32 arg0, void *arg1);
 extern u8 lbl_1_bss_86EC4;
-extern void fn_80008BEC(void *arg0, int arg1, int arg2);
 extern void fn_1_1088B8(void *arg);
-extern void lbl_8006DBAC(void *arg);
-extern void lbl_8006E1B0(void *arg0, void *arg1);
 extern void fn_1_107F74(void *arg0, int arg1);
-extern u32 lbl_801A6410;
 extern u32 lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
 extern void OSCancelThread(void *arg0);
-extern void fn_1_46B4(s32 arg0, s32 arg1, u8 *arg2, s32 arg3);
 extern void fn_1_469BC(void);
 extern void fn_1_466B0(s32 arg0, s32 arg1);
 extern u32 lbl_1_bss_85288[2];
 
 struct Table10576C { u32 a[10]; };
-extern s16 camera_get_mode(void);
 extern s16 fn_1_3F0C8(void);
-extern s32 fn_1_58C4(void);
 extern u32 fn_1_86244(void);
 extern u8 fn_1_3F114(void);
 extern void *fn_1_8627C(s32);
@@ -1832,9 +1605,9 @@ void fn_1_10576C(void) {
         v8 = *(u32 *)((u8 *)*(u32 *)(v1->unk_8 + 8) + 8);
         v9 = v8 + 64;
         if (fn_1_3F114() - 1 <= *(s32 *)((u8 *)v7 + 284) && fn_1_3F114() != 0)
-            v10 = *(u32 *)((u8 *)lbl_1_bss_38460.unk_8->unk_8 + 96);
+            v10 = (u32)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[12].model;
         else
-            v10 = *(u32 *)((u8 *)lbl_1_bss_38460.unk_8->unk_8 + 88);
+            v10 = (u32)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[11].model;
         v4 = *(u32 *)(v10 + 36);
         i = 0;
         while (i < *(u16 *)(v8 + 24)) {
@@ -1857,7 +1630,7 @@ void fn_1_10576C(void) {
             else v21 = fn_1_3F114() - *(s32 *)((u8 *)v7 + 284) - 1;
             v21 = loc_8.a[v21];
         } else v21 = loc_8.a[9];
-        v10 = *(u32 *)((u8 *)lbl_1_bss_38460.unk_8->unk_8 + (v21 << 3));
+        v10 = (u32)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[v21].model;
         v10 = *(u32 *)(v10 + 36);
         v11 = 0;
         while (v11 < *(u16 *)(v12 + 24)) {
@@ -1922,12 +1695,9 @@ void fn_1_105AB8(u8 *base, s32 value) {
 
 #include "game/vec3.h"
 
-extern void fn_1_681C(u8, void *);
 extern void fn_1_6914(u8, void *);
 extern void fn_1_6990(u8, void *);
 extern s32 camera_get_state(void);
-extern f32 lbl_8006D668(void *);
-
 void fn_1_105BD8(u32 id, u32 *a, u32 *b, u32 *c, u32 *d) {
     fn_1_681C(id, a);
     fn_1_6914(id, c);
@@ -1944,23 +1714,16 @@ void fn_1_105BD8(u32 id, u32 *a, u32 *b, u32 *c, u32 *d) {
 }
 
 #include "psvec_madd.h"
+#include "game/rand.h"
 
 extern u32 lbl_801A63C0;
-extern s32 fn_1_58C4(void);
 extern void fn_1_6898(u8, void *);
 extern s32 camera_get_state(void);
-extern void lbl_8006DCA4(void);
 extern void lbl_8006D5F0(void *, void *, f32);
 extern s32 fn_1_6EC0(u8);
-extern s32 fn_1_54E34(void *, f32);
 extern void fn_1_A714C(f32 *, f32 *, f32 *, f32 *);
 extern f32 fn_1_A71AC(void);
 
-
-static inline s32 fn_1_105CC8_rand15(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
 
 
 static inline f32 spread(s32 k) {
@@ -1970,17 +1733,17 @@ static inline f32 spread(s32 k) {
 void fn_1_105CC8(Fn106084Entry *entry, Fn106084Slot *p, Color col, Color col2, Vec3 *pos,
                  Vec3 *up, Vec3 *dir, Vec3 *side) {
     f32 b; f32 c; f32 a; f32 d; Vec3 acc; s32 k; f32 dist; f32 scale_up; f32 m; f32 scale_side; f32 r; f32 s;
-    if (fn_1_58C4() <= 2) {
+    if ((s32)fn_1_58C4() <= 2) {
         fn_1_A714C(&a, &b, &c, &d);
         acc = *pos;
         c -= 3.0f;
-        r = fn_1_105CC8_rand15() / 32767.0f;
+        r = rand15() / 32767.0f;
         dist = c + r * (30.0f - c);
         psvec_madd(&acc, dir, dist);
-        k = fn_1_105CC8_rand15();
+        k = rand15();
         scale_up = (3.0f + dist) * fn_1_A71AC() * spread(k);
         psvec_madd(&acc, up, scale_up);
-        k = fn_1_105CC8_rand15();
+        k = rand15();
         s = (3.0f + dist) * fn_1_A71AC();
         m = b * s;
         scale_side = m * spread(k);
@@ -2005,25 +1768,15 @@ void fn_1_105CC8(Fn106084Entry *entry, Fn106084Slot *p, Color col, Color col2, V
 #include "psvec.h"
 
 extern u32 lbl_801A63C0;
-extern s32 fn_1_58C4(void);
-extern void fn_1_681C(u8, void *);
 extern void fn_1_6914(u8, void *);
 extern void fn_1_6990(u8, void *);
 extern void fn_1_6898(u8, void *);
 extern s32 camera_get_state(void);
-extern f32 lbl_8006D668(void *);
-extern void lbl_8006DCA4(void);
 extern void lbl_8006D5F0(void *, void *, f32);
 extern s32 fn_1_6EC0(u8);
-extern s32 fn_1_54E34(void *, f32);
 extern void fn_1_A714C(f32 *, f32 *, f32 *, f32 *);
 extern f32 fn_1_A71AC(void);
 
-
-static inline s32 fn_1_106084_rand15(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
 
 /* the body of fn_1_105BD8, which retail inlines here */
 static inline void fn_1_105BD8_body(u32 id, Vec3 *pos, Vec3 *up, Vec3 *dir, Vec3 *side) {
@@ -2056,17 +1809,17 @@ static inline void fn_1_105CC8_body(Fn106084Entry *entry, Fn106084Slot *p, u8 *c
     f32 r;
     f32 s;
 
-    if (fn_1_58C4() <= 2) {
+    if ((s32)fn_1_58C4() <= 2) {
         fn_1_A714C(&a, &b, &c, &d);
         acc = *pos;
         c -= 3.0f;
-        r = fn_1_106084_rand15() / 32767.0f;
-        k = fn_1_106084_rand15();
+        r = rand15() / 32767.0f;
+        k = rand15();
         dist = c + r * (30.0f - c);
         psvec_scale_add(&acc, dir, dist, &acc);
         s = (3.0f + dist) * fn_1_A71AC();
         scale_up = s * (2.5f * (k / 32767.0f) - 1.25f);
-        k = fn_1_106084_rand15();
+        k = rand15();
         psvec_scale_add(&acc, up, scale_up, &acc);
         s = (3.0f + dist) * fn_1_A71AC();
         m = b * s;
@@ -2124,7 +1877,7 @@ void fn_1_106084(u8 *base, s32 index, f32 t, f32 num, f32 den) {
     u32 col;
     u32 col2;
 
-    if (fn_1_58C4() <= 2) {
+    if ((s32)fn_1_58C4() <= 2) {
         *(u32 *)(base + 0xC000) = entries_per_view();
         base[0xC004] = base[0xC005] = base[0xC006] = 32.0f * t + 96.0f * (1.0f - t);
         base[0xC007] = (48.0f * t) + 160.0f * (1.0f - t);
@@ -2185,20 +1938,11 @@ void fn_1_1067A8(void *arg0, f32 arg1, f32 arg2) {
     }
 }
 
-extern s32 fn_1_465D0(char *, s32);
 extern s32 fn_1_467F4(void);
 extern void fn_1_451E4(void);
 extern void fn_1_D3214(void);
 extern u32 fn_1_46C70(char *);
-extern s32 fn_1_45730(char *, void *);
-extern u32 fn_1_45B2C(void *);
 extern u32 fn_1_45B68(void *);
-extern void fn_1_45850(void *);
-extern u32 fn_1_45D0(u32, u32, char *, s32);
-extern u32 fn_1_4630(u32, u32, char *, s32);
-extern int sprintf(char *, const char *, ...);
-extern void OSReport(const char *, ...);
-extern void OSPanic(const char *, int, const char *, ...);
 extern u32 GXGetTexBufferSize(u16, u16, u32, u8, u8);
 extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
 
@@ -2225,7 +1969,7 @@ void fn_1_10688C(void) {
     u8 info[0x5C];
     fn_1_10688C_Model *models[2];
     s32 j;
-    u32 *set;
+    AvModelEntry *set;
     fn_1_10688C_Model *model;
     s16 k;
     s16 i;
@@ -2256,24 +2000,24 @@ void fn_1_10688C(void) {
         OSReport("already allocated jpeg_decode_ram!\n");
     } else {
         lbl_1_bss_85284 =
-            fn_1_45D0(lbl_801A6410, lbl_1_bss_85B80, lbl_1_data_3F34C, BG_COMMON_LINE(0x847));
+            (u32)fn_1_45D0(__OSCurrHeap, lbl_1_bss_85B80, lbl_1_data_3F34C, BG_COMMON_LINE(0x847));
     }
     size = GXGetTexBufferSize(0x80, 0x80, 6, 0, 0);
     lbl_1_bss_85B84 = size;
     if (lbl_1_data_3F284[0] != 0 || lbl_1_data_3F284[1] != 0 || lbl_1_bss_85280 != 0) {
         OSReport("already allocated jpeg_buff!\n");
     } else {
-        lbl_1_data_3F284[0] = fn_1_4630(lbl_801A6410, size, lbl_1_data_3F34C, BG_COMMON_LINE(0x84F));
+        lbl_1_data_3F284[0] = (u32)fn_1_4630(__OSCurrHeap, size, lbl_1_data_3F34C, BG_COMMON_LINE(0x84F));
         lbl_1_data_3F284[1] =
-            fn_1_4630(lbl_801A6410, lbl_1_bss_85B84, lbl_1_data_3F34C, BG_COMMON_LINE(0x850));
-        lbl_1_bss_85280 = fn_1_4630(lbl_801A6410, 0x4000, lbl_1_data_3F34C, BG_COMMON_LINE(0x851));
+            (u32)fn_1_4630(__OSCurrHeap, lbl_1_bss_85B84, lbl_1_data_3F34C, BG_COMMON_LINE(0x850));
+        lbl_1_bss_85280 = (u32)fn_1_4630(__OSCurrHeap, 0x4000, lbl_1_data_3F34C, BG_COMMON_LINE(0x851));
     }
     lbl_1_bss_85B88 = 0;
     lbl_1_bss_85B89 = 0;
     lbl_1_bss_854C8 = 1;
-    set = (u32 *)lbl_1_bss_38460.unk_8->unk_8;
-    models[0] = (fn_1_10688C_Model *)set[0x30 / 4];
-    models[1] = (fn_1_10688C_Model *)set[0x38 / 4];
+    set = lbl_1_bss_38460[SCENE_MODELS_RACE]->entries;
+    models[0] = (fn_1_10688C_Model *)set[6].model;
+    models[1] = (fn_1_10688C_Model *)set[7].model;
     for (j = 0; j < 2; j++) {
         model = models[j];
         tex = model->unk_40;
@@ -2298,15 +2042,15 @@ void fn_1_106B68(void) {
     }
 
     data = lbl_1_data_3F284;
-    fn_1_46B4(lbl_801A6410, data[1], (*(u8 (*)[12])&lbl_1_data_3F34C), BG_COMMON_LINE(0x8a5));
-    fn_1_46B4(lbl_801A6410, data[0], (*(u8 (*)[12])&lbl_1_data_3F34C), BG_COMMON_LINE(0x8a6));
+    fn_1_46B4(__OSCurrHeap, (void *)data[1], (const char *)((*(u8 (*)[12])&lbl_1_data_3F34C)), BG_COMMON_LINE(0x8a5));
+    fn_1_46B4(__OSCurrHeap, (void *)data[0], (const char *)((*(u8 (*)[12])&lbl_1_data_3F34C)), BG_COMMON_LINE(0x8a6));
 
     data[1] = 0;
     data[0] = 0;
-    fn_1_46B4(lbl_801A6410, lbl_1_bss_85280, (*(u8 (*)[12])&lbl_1_data_3F34C), BG_COMMON_LINE(0x8a9));
+    fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_85280, (const char *)((*(u8 (*)[12])&lbl_1_data_3F34C)), BG_COMMON_LINE(0x8a9));
 
     lbl_1_bss_85280 = 0;
-    fn_1_46B4(lbl_801A6410, lbl_1_bss_85284, (*(u8 (*)[12])&lbl_1_data_3F34C), BG_COMMON_LINE(0x8ab));
+    fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_85284, (const char *)((*(u8 (*)[12])&lbl_1_data_3F34C)), BG_COMMON_LINE(0x8ab));
     lbl_1_bss_85284 = 0;
     fn_1_469BC();
 

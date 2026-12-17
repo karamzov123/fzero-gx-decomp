@@ -1,4 +1,8 @@
 #include "types.h"
+#include "game/scene_models.h"
+#include "rel/main_rel/load_api.h"
+#include "msl/string.h"
+#include "msl/stdio.h"
 #include "rel/main_rel/archive_load.h"
 #include "rel/main_rel/globals.h"
 
@@ -15,13 +19,9 @@ typedef struct StringTable {
 extern void fn_1_48B0(u32 size, u32 align);
 extern u32 fn_80070DE0(u32 callback);
 extern void *fn_1_D3884(char *path);
-extern void fn_1_465D0(char *path, u32 flag);
-extern void fn_800711A8(Obj_1_bss_38458_Target *model);
+extern void fn_800711A8(void *model);
 extern void fn_80071718(void *texture);
-extern int sprintf(char *buffer, const char *format, ...);
 extern s32 DVDConvertPathToEntrynum(char *path);
-extern u32 strlen(const char *s);
-extern int strcmp(const char *a, const char *b);
 extern u32 lbl_801A6CE0;
 
 u8 lbl_1_bss_384B8[8];
@@ -37,10 +37,10 @@ char *lbl_1_data_66A0[8] = {
 };
 
 u32 lbl_1_bss_38450;
-u32 lbl_1_bss_38454;
-Obj_1_bss_38458_Target *lbl_1_bss_38458;
+AvModelArchive *lbl_1_bss_38454;
+AvModelArchive *lbl_1_bss_38458;
 u32 lbl_1_bss_3845C;
-u32 lbl_1_bss_38460[7];
+AvModelArchive *lbl_1_bss_38460[SCENE_MODELS_COUNT];
 s32 lbl_1_bss_3847C[7];
 void *lbl_1_bss_38498[7];
 u32 lbl_1_bss_384B4;
@@ -66,7 +66,7 @@ void fn_1_40F78(void) {
     previous = fn_80070DE0((u32)fn_1_40F54);
     decoded_data = fn_1_D3884("init/common.tpl");
     lbl_1_bss_38450 = (u32)decoded_data;
-    lbl_1_bss_38454 = (u32)fn_1_D358C("init/common.gma", decoded_data);
+    lbl_1_bss_38454 = fn_1_D358C("init/common.gma", decoded_data);
     fn_80070DE0(previous);
 }
 
@@ -81,7 +81,7 @@ void fn_1_41048(void) {
     if (lbl_1_bss_38458 == 0) {
         value = fn_1_D3884("init/efcmdl.tpl");
         lbl_1_bss_3845C = (u32)value;
-        lbl_1_bss_38458 = (Obj_1_bss_38458_Target *)fn_1_D358C("init/efcmdl.gma", value);
+        lbl_1_bss_38458 = fn_1_D358C("init/efcmdl.gma", value);
     }
 }
 
@@ -126,7 +126,7 @@ void fn_1_411D4(u32 index, char *name) {
         lbl_1_bss_3847C[index] = entry;
         sprintf(tpl_path, "%s.tpl", name);
         lbl_1_bss_38498[index] = fn_1_D3884(tpl_path);
-        lbl_1_bss_38460[index] = (u32)fn_1_D358C(gma_path, lbl_1_bss_38498[index]);
+        lbl_1_bss_38460[index] = fn_1_D358C(gma_path, lbl_1_bss_38498[index]);
     }
 }
 
@@ -135,7 +135,7 @@ void fn_1_412A0(u32 index) {
         fn_80071718(lbl_1_bss_38498[index]);
     }
     if (lbl_1_bss_38460[index] != 0) {
-        fn_800711A8((Obj_1_bss_38458_Target *)lbl_1_bss_38460[index]);
+        fn_800711A8(lbl_1_bss_38460[index]);
     }
     lbl_1_bss_38498[index] = 0;
     lbl_1_bss_38460[index] = 0;

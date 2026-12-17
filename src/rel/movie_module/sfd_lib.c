@@ -51,16 +51,16 @@ void fn_8004EBB4(void);
 void fn_8004EBD4(void);
 void SJRBF_Finish(void);
 void SJRBF_Init(void);
-void fn_12_22FB4(s32 *work);
-void fn_12_22FB8(s32 *work);
+void SFBUF_Finish(s32 *work);
+void SFBUF_Init(s32 *work);
 void fn_12_24904(void);
 void fn_12_24924(void);
-s32 fn_12_2B6B0(SfdHandle *handle);
-void fn_12_2CD8C(void);
-void fn_12_2F19C(SfdTimerLibraryWork *work);
-void fn_12_2F1A0(SfdTimerLibraryWork *work, s32 source);
-s32 fn_12_2F730(SfdTransportRegistry *registry);
-s32 fn_12_2F7AC(SfdTransportRegistry *registry, const SfdTransportRegistry *source);
+s32 SFD_Destroy(SfdHandle *handle);
+void SFPLY_Init(void);
+void SFTIM_Finish(SfdTimerLibraryWork *work);
+void SFTIM_Init(SfdTimerLibraryWork *work, s32 source);
+s32 SFTRN_Finish(SfdTransportRegistry *registry);
+s32 SFTRN_Init(SfdTransportRegistry *registry, const SfdTransportRegistry *source);
 void fn_12_33428(void *destination, u32 value, u32 count);
 void *fn_12_57F0(void *destination, const void *source, u32 size);
 
@@ -165,14 +165,14 @@ s32 fn_12_24B80(void) {
     i = 0;
     do {
         if (*slot != 0) {
-            destroy_error = fn_12_2B6B0(*slot);
+            destroy_error = SFD_Destroy(*slot);
         }
         i++;
         slot++;
     } while (i < 8);
-    fn_12_2F19C(&lbl_12_bss_7C64.timer_work);
-    fn_12_22FB4(&lbl_12_bss_7C64.buffer_work);
-    transport_error = fn_12_2F730(&lbl_12_bss_7C64.transport_registry);
+    SFTIM_Finish(&lbl_12_bss_7C64.timer_work);
+    SFBUF_Finish(&lbl_12_bss_7C64.buffer_work);
+    transport_error = SFTRN_Finish(&lbl_12_bss_7C64.transport_registry);
     fn_12_24904();
     SJRBF_Finish();
     if (transport_error != 0) {
@@ -202,18 +202,18 @@ s32 fn_12_24C48(SfdLibraryConfig *config) {
     lbl_12_bss_7C64.timer_source = timer_source;
     lbl_12_bss_7C64.field_0198 = 0;
     fn_12_24B64(&lbl_12_bss_7C64.error_info);
-    fn_12_2F1A0(&lbl_12_bss_7C64.timer_work, timer_source);
-    fn_12_22FB8(&lbl_12_bss_7C64.buffer_work);
+    SFTIM_Init(&lbl_12_bss_7C64.timer_work, timer_source);
+    SFBUF_Init(&lbl_12_bss_7C64.buffer_work);
     lbl_12_bss_7C64.reset_in_progress = 0;
     lbl_12_bss_7C64.retained_adxt = 0;
     for (i = 0; i < 8; i++) {
         lbl_12_bss_7C64.handles[i] = 0;
     }
-    error = sflib_CheckResult(fn_12_2F7AC(&lbl_12_bss_7C64.transport_registry, config->transport_registry));
+    error = sflib_CheckResult(SFTRN_Init(&lbl_12_bss_7C64.transport_registry, config->transport_registry));
     if (error != 0) {
         return error;
     }
-    fn_12_2CD8C();
+    SFPLY_Init();
     fn_12_24924();
     return 0;
 }

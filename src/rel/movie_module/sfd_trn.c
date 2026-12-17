@@ -22,8 +22,7 @@ static int sftrn_CallInit(const SfdTransportInterface **entry) {
     return result;
 }
 
-/* SFTRN_Init */
-int fn_12_2F7AC(SfdTransportRegistry *registry, SfdTransportRegistry *source) {
+int SFTRN_Init(SfdTransportRegistry *registry, SfdTransportRegistry *source) {
     *registry = *source;
     return sftrn_CallInit(source->entries);
 }
@@ -44,15 +43,13 @@ static int sftrn_CallFinish(const SfdTransportInterface **entry) {
     return result;
 }
 
-/* SFTRN_Finish */
-int fn_12_2F730(SfdTransportRegistry *registry) {
+int SFTRN_Finish(SfdTransportRegistry *registry) {
     return sftrn_CallFinish(registry->entries);
 }
 
-int fn_12_2F474(SfdHandle *handle, const SfdTransportSetup *setup);
+int sftrn_BuildAll(SfdHandle *handle, const SfdTransportSetup *setup);
 
-/* SFTRN_InitHn */
-int fn_12_2F63C(SfdHandle *handle, SfdTransportState *transports, SfdBufferCreateConfig *create, void *buffer_setup) {
+int SFTRN_InitHn(SfdHandle *handle, SfdTransportState *transports, SfdBufferCreateConfig *create, void *buffer_setup) {
     const SfdTransportInterface *const *entry;
     const SfdTransportSetup *setup;
     SfdTransportState *state;
@@ -74,20 +71,19 @@ int fn_12_2F63C(SfdHandle *handle, SfdTransportState *transports, SfdBufferCreat
         state->parameter_1C = 8;
         state->state = -1;
     }
-    if (fn_12_2F474(handle, setup) != 0) {
+    if (sftrn_BuildAll(handle, setup) != 0) {
         return fn_12_24A88(handle, 0xFF000302);
     }
     return 0;
 }
 
-void fn_12_2F2F4(SfdHandle *handle, const SfdTransportSetup *setup);
+void sftrn_BuildSystem(SfdHandle *handle, const SfdTransportSetup *setup);
 
-/* sftrn_BuildAll */
-int fn_12_2F474(SfdHandle *handle, const SfdTransportSetup *setup) {
+int sftrn_BuildAll(SfdHandle *handle, const SfdTransportSetup *setup) {
     if (setup->entries[1] != 0) {
         handle->transports[0].parameter_14 = 0;
         handle->buffers[0].input_transport = 0;
-        fn_12_2F2F4(handle, setup);
+        sftrn_BuildSystem(handle, setup);
     } else if (setup->entries[2] != 0) {
         handle->transports[0].parameter_14 = 1;
         handle->buffers[1].input_transport = 0;
@@ -106,7 +102,7 @@ int fn_12_2F474(SfdHandle *handle, const SfdTransportSetup *setup) {
             handle->buffers[3].output_transport = 6;
             handle->transports[6].parameter_10 = 3;
         }
-        fn_12_2D7DC(handle, 6, 0);
+        SFSET_SetCond(handle, 6, 0);
         handle->conditions_secondary[6] = 0;
     } else if (setup->entries[3] != 0) {
         handle->transports[0].parameter_14 = 2;
@@ -126,15 +122,15 @@ int fn_12_2F474(SfdHandle *handle, const SfdTransportSetup *setup) {
             handle->buffers[4].output_transport = 7;
             handle->transports[7].parameter_10 = 4;
         }
-        fn_12_2D7DC(handle, 5, 0);
+        SFSET_SetCond(handle, 5, 0);
         handle->conditions_secondary[5] = 0;
     } else if (setup->entries[8] != 0) {
         handle->transports[0].parameter_14 = 7;
         handle->buffers[7].input_transport = 0;
         handle->buffers[7].output_transport = 8;
         handle->transports[8].parameter_10 = 7;
-        fn_12_2D7DC(handle, 6, 0);
-        fn_12_2D7DC(handle, 5, 0);
+        SFSET_SetCond(handle, 6, 0);
+        SFSET_SetCond(handle, 5, 0);
         handle->conditions_secondary[6] = 0;
         handle->conditions_secondary[5] = 0;
     } else {
@@ -143,8 +139,7 @@ int fn_12_2F474(SfdHandle *handle, const SfdTransportSetup *setup) {
     return 0;
 }
 
-/* sftrn_BuildSystem */
-void fn_12_2F2F4(SfdHandle *handle, const SfdTransportSetup *setup) {
+void sftrn_BuildSystem(SfdHandle *handle, const SfdTransportSetup *setup) {
     handle->buffers[0].output_transport = 1;
     handle->transports[1].parameter_10 = 0;
     if (setup->entries[2] != 0) {
@@ -166,7 +161,7 @@ void fn_12_2F2F4(SfdHandle *handle, const SfdTransportSetup *setup) {
             handle->transports[6].parameter_10 = 3;
         }
     } else {
-        fn_12_2D7DC(handle, 5, 0);
+        SFSET_SetCond(handle, 5, 0);
         handle->conditions_secondary[5] = 0;
     }
     if (setup->entries[3] != 0) {
@@ -188,7 +183,7 @@ void fn_12_2F2F4(SfdHandle *handle, const SfdTransportSetup *setup) {
             handle->transports[7].parameter_10 = 4;
         }
     } else {
-        fn_12_2D7DC(handle, 6, 0);
+        SFSET_SetCond(handle, 6, 0);
         handle->conditions_secondary[6] = 0;
     }
     if (setup->entries[8] != 0) {
@@ -199,8 +194,7 @@ void fn_12_2F2F4(SfdHandle *handle, const SfdTransportSetup *setup) {
     }
 }
 
-/* SFTRN_CallTrSetup */
-int fn_12_2F264(SfdHandle *handle, int callback) {
+int SFTRN_CallTrSetup(SfdHandle *handle, int callback) {
     int i;
     SfdTransportState *state;
     int result = 0;
@@ -217,8 +211,7 @@ int fn_12_2F264(SfdHandle *handle, int callback) {
     return result;
 }
 
-/* SFTRN_CallTrtTrif */
-int fn_12_2F210(SfdHandle *handle, int transport, int callback, int parameter, int value) {
+int SFTRN_CallTrtTrif(SfdHandle *handle, int transport, int callback, int parameter, int value) {
     SfdTransportCallback *callbacks = (SfdTransportCallback *)handle->transports[transport].interface;
 
     if (callbacks == 0) {
@@ -227,27 +220,22 @@ int fn_12_2F210(SfdHandle *handle, int transport, int callback, int parameter, i
     return callbacks[callback](handle, parameter, value, 0);
 }
 
-/* SFTRN_SetPrepFlg */
-void fn_12_2F200(SfdHandle *handle, int transport, int prepared) {
+void SFTRN_SetPrepFlg(SfdHandle *handle, int transport, int prepared) {
     handle->transports[transport].prepared = prepared;
 }
 
-/* SFTRN_GetPrepFlg */
-int fn_12_2F1F0(SfdHandle *handle, int transport) {
+int SFTRN_GetPrepFlg(SfdHandle *handle, int transport) {
     return handle->transports[transport].prepared;
 }
 
-/* SFTRN_SetTermFlg */
-void fn_12_2F1E0(SfdHandle *handle, int transport, int terminated) {
+void SFTRN_SetTermFlg(SfdHandle *handle, int transport, int terminated) {
     handle->transports[transport].terminated = terminated;
 }
 
-/* SFTRN_GetTermFlg */
-int fn_12_2F1D0(SfdHandle *handle, int transport) {
+int SFTRN_GetTermFlg(SfdHandle *handle, int transport) {
     return handle->transports[transport].terminated;
 }
 
-/* SFTRN_IsSetup */
-int fn_12_2F1B4(SfdHandle *handle, int transport) {
+int SFTRN_IsSetup(SfdHandle *handle, int transport) {
     return handle->transports[transport].interface != 0;
 }

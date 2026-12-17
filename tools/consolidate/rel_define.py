@@ -87,7 +87,7 @@ def code(sg, syms, pool, bases):
 
 def region_syms(ver, mod):
     p = pathlib.Path('config', ver, mod, 'symbols.txt')
-    return {m[1]: (m[2], int(m[3], 16)) for m in re.finditer(r'^(\S+) = (\.\w+):0x(\w+);', p.read_text(), re.M)} if p.exists() else {}
+    return {m[1]: (m[2], int(m[3], 16), int(m[4] or '0', 16)) for m in re.finditer(r'^(\S+) = (\.\w+):0x(\w+);(?:.*?size:0x(\w+))?', p.read_text(), re.M)} if p.exists() else {}
 
 
 def regional(mod, target, sec, lo, hi, old, syms):
@@ -104,15 +104,17 @@ def regional(mod, target, sec, lo, hi, old, syms):
             return f'{ver}: the run does not move together ({", ".join(sorted(f"{x:+#x}" for x in deltas))})'
         if not old or not deltas:
             continue
-        if old[1] == lo and sec in target.get('split_next_for', {}).get(ver, {}):
-            # The region's source differs in length here; its split ends at the hint, not at a shifted
-            # USA end, so the neighbour's delta says nothing about the run.
-            print(f'note: {ver} {sec} ends at a split_next_for hint; only the run\'s own shift is checked')
-            continue
         mine = sorted((syms[n][1], n) for n in syms if syms[n][0] == sec and old[0] <= syms[n][1] < old[1] and shift(n) is not None)
         if not mine:
             continue
         near = mine[-1][1] if old[1] == lo else mine[0][1]
+        if old[1] == lo and sec in target.get('split_next_for', {}).get(ver, {}):
+            # A hint may reflect a resized object. A known, unchanged final object
+            # still exposes a regional gap (e.g. Japan's memcard.c before 7AC20).
+            size = syms[near][2]
+            if not size or syms[near][1] + size != lo or rs[near][2] != size:
+                print(f'note: {ver} {sec} ends at a hint without a fixed-size neighbour; only the run is checked')
+                continue
         if shift(near) != next(iter(deltas)):
             return (f'{ver}: the run moves by {next(iter(deltas)):+#x}, the TU\'s {near} by {shift(near):+#x}; '
                     'a TU boundary, or that object resizes in the region')

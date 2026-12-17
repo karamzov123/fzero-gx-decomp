@@ -1,14 +1,13 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dol/mathutil.h"
+#include "rel/main_rel/heap.h"
+#include "msl/math.h"
 
-extern u32 lbl_801A6410[];
-extern u32 fn_1_4630(u32, u32, const char *, u32);
-extern void fn_1_46B4(u32, u32, const char *, u32);
 extern void fn_8006EB4C(void *arg0, void *arg1, void *arg2, f32 arg3);
 extern void mathutil_quat_mult(f32 *, f32 *, f32 *);
 extern f64 acos(f32);
 extern f64 sin(f32);
-extern f32 lbl_8006D0B4(f32);
 extern f64 fn_80087E80(f32);
 extern void fn_8006E8DC(void *);
 
@@ -92,8 +91,8 @@ void fn_1_F4F08(u32 count, f32 *x, f32 *z, f32 *y) {
 
     tmp_cse1 = count * 4;
 
-    diff = (f32 *)fn_1_4630(lbl_801A6410[0], tmp_cse1, "spline.c", 0x37);
-    slope = (f32 *)fn_1_4630(lbl_801A6410[0], tmp_cse1, "spline.c", 0x38);
+    diff = (f32 *)fn_1_4630(__OSCurrHeap, tmp_cse1, "spline.c", 0x37);
+    slope = (f32 *)fn_1_4630(__OSCurrHeap, tmp_cse1, "spline.c", 0x38);
 
     y[count - 1] = 0.0f;
     y[0] = 0.0f;
@@ -118,8 +117,8 @@ void fn_1_F4F08(u32 count, f32 *x, f32 *z, f32 *y) {
         y[i] = (y[i] - (f32)(diff[i] * y[i + 1])) / slope[i];
     }
 
-    fn_1_46B4(lbl_801A6410[0], (u32)diff, "spline.c", 0x4c);
-    fn_1_46B4(lbl_801A6410[0], (u32)slope, "spline.c", 0x4d);
+    fn_1_46B4(__OSCurrHeap, diff, "spline.c", 0x4c);
+    fn_1_46B4(__OSCurrHeap, slope, "spline.c", 0x4d);
 }
 
 void fn_1_F5458(void *arg0, u32 count, f32 value, f32 *samples, void *table) {
@@ -132,7 +131,17 @@ void fn_1_F5458(void *arg0, u32 count, f32 value, f32 *samples, void *table) {
     u8 work2[16];
     u8 work1[16];
     u8 work0[16];
-    /* WARNING: compiler-diff device, not original code: f64 argument carrier; the expression as the argument swaps an mr/li pair (4 lines) */
+    /* WARNING: compiler-diff device, not original code: f64 argument carrier; with the expression as the argument the
+     * entry block has `li r8, 0` before `mr r3, r5` (2 lines). Measured cause: narrowing the f64 gives an frsp of a value
+     * that is already single; MWCC's constant propagation turns it into a copy, and any such change makes the optimizer
+     * run copy propagation once more. Only that extra pass forwards `count` from r4 before the first schedule. A (f64)
+     * cast on the argument does the same. Which statement of the original caused the extra pass is not known. See
+     * docs/MWCC_IDIOMS.md, "One more copy propagation". Also without effect (2 rows or worse): an f32 local, reading the
+     * samples through the unused `offset`, a signed index, a second loop variable copied into `index`.
+     * Measured 2026-12-15: f64 `ratio` 25 rows, f64 `lower`/`upper`/`value` 27-29 rows (they change the arithmetic to
+     * double); `ratio = (f64)(...)` into the f32 local closes it like the carrier does (another redundant widening,
+     * not more natural); a typed 16-byte table (`table[index + 1]`, `p[1]`) changes the register allocation (82-91
+     * rows). */
     f64 lab_t3;
 
     index = 0;

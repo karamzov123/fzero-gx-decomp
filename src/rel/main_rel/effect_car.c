@@ -1,5 +1,11 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "game/scene_models.h"
+#include "rel/main_rel/sound_se.h"
+#include "rel/main_rel/camera_view.h"
+#include "dol/mathutil.h"
+#include "msl/string.h"
+#include "rel/main_rel/heap.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -20,12 +26,10 @@
 #include "mathutil_cross_3.h"
 #include "mathutil_vec_distance_sq.h"
 #include "mathutil.h"
-
+#include "game/rand.h"
+#include "game/main_rel/car_types.h"
 typedef Vec3 Fn183D28Vec3;
 
-typedef struct fn_1_723E0_Vec3f {
-    f32 x, y, z;
-} fn_1_723E0_Vec3f;
 
 struct fn_1_6AF70_lbl_801A66A0 {
     u32 unk_0;
@@ -308,15 +312,8 @@ struct EffectCar {
     u8 pad_1a[0x1a];
     u32 field_34;
 };
-extern void lbl_8006E1F0(void *, f32, f32, f32);
-extern void fn_8006E250(void *, void *);
-extern void lbl_8006DBAC(void *a);
-extern u32 lbl_801A66A0;
-extern u32 lbl_801A66C8;
+#include "game/game_main.h"
 extern f32 fn_1_8652C(int index);
-extern f32 lbl_8006D0B4(f32);
-extern f32 lbl_8006D668(void *);
-extern u32 fn_1_58C4(void);
 extern s32 fn_1_66B8(void *, f32);
 extern void fn_1_6C87C(Fn1_6C87CCar *car, Fn1_6C87CVec *dir, f32 arg2);
 extern void fn_1_6D488();
@@ -324,7 +321,6 @@ extern void fn_1_862A8(int, void *);
 extern u32 fn_1_864E8(int index);
 extern u32 fn_1_86514(int index);
 extern void *fn_1_868C0(s8 index);
-extern void fn_1_681C(u8 index, void *output);
 extern void fn_1_6D6A8();
 extern void fn_1_6F404(void *arg0, void *arg1);
 extern void fn_1_6F8D0(void *arg0, void *arg1);
@@ -332,14 +328,12 @@ extern void fn_1_6F90C(struct fn_1_6F90C_EffectCar *self, void *arg1);
 extern void fn_1_71CA0(void *arg0, void *arg1, u16 arg2);
 extern void fn_1_862D4(int value, void *result);
 extern void fn_1_8636C(int index, void *arg);
-extern void fn_1_A2D84(u32 arg0);
 extern void fn_1_A3C78(s32 arg0, s32 arg1);
 extern void fn_1_6BFB8(u32 arg0);
 extern u32 fn_1_8627C(s32 index);
 extern u32 fn_1_1FB80(void *pos, u32 mask);
 extern void fn_1_6DD68(Fn1_6DD68Car *car, void *unused, u32 count);
 extern void fn_1_6E62C();
-extern s16 camera_get_mode(void);
 extern void fn_1_6ED40(struct fn_1_6ED40_Arg0 *arg0, void *arg1);
 extern void fn_1_723E0(fn_1_723E0_EffectCar *car);
 extern u16 fn_1_584AC(void);
@@ -351,47 +345,35 @@ extern void fn_1_6AF70(u32 arg0, void * arg1);
 extern void fn_1_6B8A4();
 extern void fn_1_6F288(struct EffectCar *arg0);
 extern void fn_1_106EA4(f32 arg0);
-extern void *memset(void *, int, u32);
 extern void *fn_1_86254(int index);
 extern void fn_1_8658C(int, void *);
 extern void lbl_8006D5F0(f32, void *, void *);
 extern void fn_1_A33F0(s32 arg0, f32 arg1);
-extern void lbl_8006DD14(void *, void *);
 extern void fn_1_6CF3C(struct fn_1_6CF3C_Arg0 *arg0, struct fn_1_6CF3C_Vec *arg1, f32 arg2, f32 arg3);
 extern s16 fn_1_58F50(const void *source);
 extern s16 camera_get_entry_field_0xa4(u32 index);
 extern void fn_1_6E140(Vec3_T *arg0, Vec3_T *arg1, f32 arg2);
 extern void fn_1_A5594(u32 arg0, void *pos);
-extern u8 lbl_1_bss_9C[0xC];
+#include "game/story_progress.h"
 
-/* Offsets into the loaded-model table (lbl_1_bss_38458->unk_8). The table's field order differs in the Japanese build. */
-#define EFFECT_MODEL(usa, jpn) VERSION_SELECT(usa, usa, jpn)
 extern void fn_1_6D7BC(Source_6D7BC *src, void *arg1, f32 strength);
 extern void fn_1_6FFA0(Fn6FFA0Car *car, void *arg1, u32 arg2);
 extern void fn_1_714A8(struct Fn1_714A8Car *car, f32 *axis, u32 arg2, f32 size);
 extern void fn_1_7099C(struct fn_1_7099C_Arg0 *arg0, Fn183D28Vec3 *arg1, u32 arg2, f32 arg3, f32 arg4);
-extern void lbl_8006DC6C();
 extern void *fn_1_E54A8(s16 type, s16 index);
 extern s16 fn_1_E5430(s16 index);
 extern void fn_1_A2FC8(s32, f32);
-extern void lbl_8006E1B0(void *, void *);
 extern void fn_1_867CC(s16 arg0, void *arg1);
 extern u8 fn_1_86634(int index);
 extern s16 fn_1_59078(void *arg0);
 extern void mathutil_mtxA_rotate_y(s16);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void fn_8006E2B0(void *, void *);
-extern u32 lbl_8006E1C0(void *, void *);
 extern void fn_8006F1F0(void *arg0, void *arg1, void *arg2);
-extern void lbl_8006DB74(void *);
 extern u32 lbl_801A63C0;
-extern void *lbl_801A6410;
 extern struct fn_1_6AF70_lbl_1_bss_6F3A4 lbl_1_bss_6F3A4;
-extern u8 fn_1_5910(void);
 extern s16 fn_1_72318();
 extern void fn_1_71D0C();
-extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
-extern u32 fn_1_4630();
 extern s16 fn_1_58E3C(void *source);
 extern void fn_1_71024(Fn1_71024Car *car, Fn1_71024Vec *vel, u32 count, f32 scale);
 extern void fn_1_71768(u32 arg0, u32 arg1);
@@ -433,7 +415,7 @@ void fn_1_680F8(Fn1_680F8Arg *arg) {
 {
     u8 *base;
     base = arg->unk_38;
-    arg->unk_34 = fn_1_4630(lbl_801A6410, 0x300, lbl_1_data_1D8A8, 0xc7);
+    arg->unk_34 = (u32)fn_1_4630(__OSCurrHeap, 0x300, lbl_1_data_1D8A8, 0xc7);
     fn_1_862D4(arg->unk_18, arg->unk_3c);
     memset( &entry, 0, 0xe8);
     entry.unk_18 = arg->unk_18;
@@ -457,7 +439,7 @@ typedef struct Fn1_68248Arg {
 
 // Register the effect resource with the shared effect manager.
 void fn_1_68248(Fn1_68248Arg *arg) {
-    fn_1_46B4((u32)lbl_801A6410, (u32)(arg->unk_34), lbl_1_data_1D8A8, 0xe2);
+    fn_1_46B4(__OSCurrHeap, (arg->unk_34), lbl_1_data_1D8A8, 0xe2);
 }
 /* Clamp x to [lo, hi]. */
 static inline f32 fn_1_68284_clampf(f32 lo, f32 hi, f32 x) {
@@ -555,7 +537,7 @@ void fn_1_68284(u32 arg0) {
 #if VERSION == VERSION_JPN
         fn_1_A5594(0xa9092e00, (Fn183D28Vec3 *)(arg0 + 0x3c));
 #else
-        if (!(lbl_801A66C8 & 0xf)) fn_1_A2D84(0xa9092e00);
+        if (!(lbl_801A66C8 & 0xf)) sound_se_play(0xa9092e00);
 #endif
         fn_1_71CA0((void *)arg0,&loc_38,U16_AT(data,0x214));
         if (U16_AT(data,0x214) < 180) return;
@@ -1275,7 +1257,7 @@ typedef struct EffectA7 {
 } EffectA7;
 #define CARF(o) (*(f32 *)((u8 *)arg0 + (o)))
 void fn_1_6A7A4(u32 arg0, void *arg1) {
-    u32 v0;
+    CarBody *v0;
     s32 v1;
     u8 *v2;
     s32 v5;
@@ -1290,13 +1272,13 @@ void fn_1_6A7A4(u32 arg0, void *arg1) {
     f32 dot;
     f32 tz, ty, tx;
     lbl_8006DD14((void *)(arg0 + 184), &loc_8);
-    v0 = *(u32 *)(arg0 + 56);
+    v0 = (CarBody *)*(u32 *)(arg0 + 56);
     fn_1_868C0((s8)*(s16 *)((u8 *)arg0 + 24));
     t2 = fn_1_58C4();
     v1 = t2;
     switch (t2) {
     case 1:
-        if ((s8)*(u8 *)(v0 + 1141) == -1) {
+        if ((s8)v0->unk_475 == -1) {
             if (lbl_801A66A0 % 3 != 0) return;
         } else {
             if (lbl_801A66A0 % 3 == 0) return;
@@ -1327,7 +1309,7 @@ void fn_1_6A7A4(u32 arg0, void *arg1) {
         }
         break;
     default:
-        if ((s8)*(u8 *)(v0 + 1141) == -1) {
+        if ((s8)v0->unk_475 == -1) {
             if (lbl_801A66A0 % 3 != 0) return;
         } else {
             if (lbl_801A66A0 % 3 == 0) return;
@@ -1359,9 +1341,9 @@ void fn_1_6A7A4(u32 arg0, void *arg1) {
             effect.offset = *(VecA7 *)(v2 + 0x20);
             fn_8006E250(&effect.offset, &effect.offset);
             effect.offset.x *= 2.0;
-            if ((s8)*(u8 *)((u8 *)v0 + 0x475) != -1 &&
-                fn_1_6EC0(*(u8 *)((u8 *)v0 + 0x475)) &&
-                camera_get_entry_field_0xa4(*(u8 *)(v0 + 0x475)) == 0) {
+            if ((s8)v0->unk_475 != -1 &&
+                fn_1_6EC0(v0->unk_475) &&
+                camera_get_entry_field_0xa4(v0->unk_475) == 0) {
                 effect.offset.x *= 1.5f;
                 effect.offset.z -= 1.0f;
             }
@@ -1379,7 +1361,7 @@ void fn_1_6A7A4(u32 arg0, void *arg1) {
             effect.tangent.z += (dot * normal->z);
             if (fn_1_584AC() % 3 == 0) {
                 factor = 0.4f + (0.3f * (fn_1_584AC() / 32767.0f));
-                speed = *(f32 *)((u8 *)v0 + 0x17c) / 500.0f - 0.2f;
+                speed = v0->unk_17C / 500.0f - 0.2f;
                 clamp = speed < 0.0f ? 0.0f : speed > 1.0f ? 1.0f : speed;
                 factor *= clamp;
                 effect.tangent.x += (factor * normal->x);
@@ -1600,8 +1582,7 @@ outer_loop:
         *(u16 *)((u8 *)&loc_5C + 24) = v33;
         *(u16 *)((u8 *)&loc_5C + 12) = 2;
         *(u16 *)((u8 *)&loc_5C + 26) = 3;
-        v34 = lbl_1_bss_38458->unk_8;
-        *(u32 *)((u8 *)&loc_5C + 52) = *(u32 *)((u8 *)v34 + EFFECT_MODEL(232, 328));
+        *(u32 *)((u8 *)&loc_5C + 52) = (u32)lbl_1_bss_38458->entries[EFFECT_MODEL_29].model;
     }
     fn_1_6AF70_slide((fn_1_6AF70_Vec *)&loc_5C[18], (const fn_1_6AF70_Vec *)&delta, (const fn_1_6AF70_Vec *)(v1 + 56));
     t3 = fn_1_584AC();
@@ -1831,8 +1812,7 @@ f32 arg2;
     loc_50.id = v26;
     loc_50.kind = 24;
     loc_50.owner = 1;
-    v1 = lbl_1_bss_38458->unk_8;
-    loc_50.model = *(u32 *)((u8 *)v1 + EFFECT_MODEL(160, 64));
+    loc_50.model = lbl_1_bss_38458->entries[EFFECT_MODEL_20].model;
     }
     v4 = 0.8f;
     loc_50.vel.x = (*(f32 *)((u8 *)arg0 + 72) * v4);
@@ -2039,13 +2019,13 @@ void fn_1_6BFB8(u32 arg0) {
     loc_20.id = FIELD(s16,arg0,0x18);
     loc_20.kind = 12;
     loc_20.owner = 0xffff;
-    loc_20.model = FIELD(u32,lbl_1_bss_38458->unk_8,EFFECT_MODEL(0xd0, 272));
+    loc_20.model = lbl_1_bss_38458->entries[EFFECT_MODEL_26].model;
     v4 = 0.1f * fn_1_6BFB8_mag(&loc_20.vel);
     loc_68 = &loc_20.vel;
     loc_20.vel.x = FIELD(f32,arg0,0x48) + (v4 * (RAND() - 0.5f));
     loc_20.vel.y = FIELD(f32,arg0,0x4c) + (v4 * (RAND() - 0.5f));
     loc_20.vel.z = FIELD(f32,arg0,0x50) + (v4 * (RAND() - 0.5f));
-    lbl_8006DC6C(arg0 + 0xb8);
+    lbl_8006DC6C((void *)(arg0 + 0xb8));
     fn_8006E2B0(loc_68, &loc_14);
     loc_14.x *= -0.3;
     loc_14.y *= -0.3;
@@ -2094,7 +2074,7 @@ void fn_1_6BFB8(u32 arg0) {
     loc_20.unk_B2 = 1;
     while ((u8)v2) {
         loc_20.timer = 10.0f + (10.0f * RAND());
-        loc_20.model = FIELD(u32,lbl_1_bss_38458->unk_8,EFFECT_MODEL(0x70, 16));
+        loc_20.model = lbl_1_bss_38458->entries[EFFECT_MODEL_14].model;
         loc_20.unk_94.x = 1.9f * (RAND() - 0.5f);
         loc_20.unk_94.y = 0.8f + (0.4f * RAND());
         loc_20.unk_94.z = 0.3f * (RAND() - 0.5f);
@@ -2119,7 +2099,8 @@ void fn_1_6BFB8(u32 arg0) {
 #undef FIELD
 #undef RAND
 
-/* WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x2EBC..0x2EE4 in retail order (strip_allow.txt). */
+/* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.
+ * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x2EBC..0x2EE4 in retail order (strip_allow.txt). */
 static void effect_car_stripped_0(f32 *f, f64 *d) {
     f[0] = 182.04445f;
     f[1] = 0.5647059f;
@@ -2143,7 +2124,7 @@ typedef struct Fn1_6C87CWork {
     f32 unk_28;
     f32 unk_2c;
     u8 pad_30[0x4];
-    u32 unk_34;
+    void *unk_34;
     u8 pad_38[0x4];
     Fn1_6C87CVec unk_3c;
     Fn1_6C87CVec unk_48;
@@ -2192,7 +2173,7 @@ void fn_1_6C87C(Fn1_6C87CCar *car, Fn1_6C87CVec *dir, f32 arg2) {
     work.unk_18 = car->unk_18;
     work.unk_0c = 13;
     work.unk_1a = 0xffff;
-    work.unk_34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(0x168, 160));
+    work.unk_34 = lbl_1_bss_38458->entries[EFFECT_MODEL_45].model;
     {
         Fn1_6C87CVec dir = {0.0f, 0.1f, 1.5f};
 
@@ -2323,7 +2304,8 @@ void fn_1_6CF3C(struct fn_1_6CF3C_Arg0 *arg0, struct fn_1_6CF3C_Vec *arg1, f32 a
         v15--;
     }
 }
-/* WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x2FA4..0x2FBC in retail order (strip_allow.txt). */
+/* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.
+ * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x2FA4..0x2FBC in retail order (strip_allow.txt). */
 static void effect_car_stripped_1(f32 *f, f64 *d) {
     f32 v[4] = {0.0f, 1.0f, 0.5f, 34.0f};
 
@@ -2375,7 +2357,7 @@ struct Fn1_6D6A8Work {
     f32 field_24;
     f32 field_28;
     u8 pad_2c[0x8];
-    u32 field_34;
+    void *field_34;
     u8 pad_38[0x4];
     f32 field_3c[3];
     u8 pad_48[0x68];
@@ -2393,7 +2375,7 @@ void fn_1_6D6A8(struct Fn1_6D6A8Car *car) {
     work.field_18 = car->field_18;
     work.field_0c = 0xe;
     work.field_1a = 0xffff;
-    work.field_34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(0x88, 40));
+    work.field_34 = lbl_1_bss_38458->entries[EFFECT_MODEL_17].model;
     work.field_08 |= 0x40000;
     fn_1_867CC(car->field_18, work.field_3c);
     work.field_28 = 4.0f;
@@ -2463,10 +2445,8 @@ void fn_1_6D7BC(Source_6D7BC *src, void *arg1, f32 strength) {
         work.unk_56 = fn_1_584AC();
         work.unk_5a = 16.0f + (4096.0f * (fn_1_584AC() / 32767.0f));
         work.unk_5c = 16.0f + (4096.0f * (fn_1_584AC() / 32767.0f));
-        lbl_801A63C0 = (lbl_801A63C0) * 0x676A4B6B + 0x33CB;
-        work.unk_28 = 3.0f * (0.4f + (0.6f * ((s32)((lbl_801A63C0 >> 16) & 0x7FFF) / 32767.0f)));
-        lbl_801A63C0 = (lbl_801A63C0) * 0x676A4B6B + 0x33CB;
-        work.unk_2c = 6.0f * (0.8f + (0.2f * ((s32)((lbl_801A63C0 >> 16) & 0x7FFF) / 32767.0f)));
+        work.unk_28 = 3.0f * (0.4f + (0.6f * (rand15() / 32767.0f)));
+        work.unk_2c = 6.0f * (0.8f + (0.2f * (rand15() / 32767.0f)));
         lbl_8006DC6C(src->unk_B8);
         mathutil_mtxA_set_translate((Vec3 *)&pos);
         mathutil_mtxA_rotate_y(work.unk_56);
@@ -2504,7 +2484,8 @@ void fn_1_6D7BC(Source_6D7BC *src, void *arg1, f32 strength) {
         }
     }
 }
-/* WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x2FE8..0x2FF4 in retail order (strip_allow.txt). */
+/* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.
+ * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x2FE8..0x2FF4 in retail order (strip_allow.txt). */
 static void effect_car_stripped_2(f32 *f) {
     f[0] = 1820.4445f;
     f[1] = 119.0f;
@@ -2513,11 +2494,16 @@ static void effect_car_stripped_2(f32 *f) {
 typedef struct Fn1_6DD68Work {
     u8 pad_00[0xc];
     s16 unk_0c;
-    u8 pad_0e[0xa];
+    u8 pad_0e[0x2];
+    s32 unk_10;
+    u8 pad_14[0x4];
     s16 unk_18;
     s16 unk_1a;
-    u8 pad_1c[0x18];
-    u32 unk_34;
+    f32 unk_1c;
+    f32 unk_20;
+    f32 unk_24;
+    u8 pad_28[0xc];
+    void *unk_34;
     u8 pad_38[0x4];
     Fn1_6DD68Vec unk_3c;
     Fn1_6DD68Vec unk_48;
@@ -2565,7 +2551,7 @@ void fn_1_6DD68(Fn1_6DD68Car *car, void *unused, u32 count) {
     work.unk_18 = car->unk_18;
     work.unk_0c = 20;
     work.unk_1a = 3;
-    work.unk_34 = obj->unk_1584;
+    work.unk_34 = (void *)obj->unk_1584;
     ratio = fn_1_584AC() / 32767.0f;
     {
         Fn1_6DD68Vec ofs = {0.0f, 0.1f, 0.0f};
@@ -2616,7 +2602,7 @@ typedef struct {
     f32 unk_28;
     f32 unk_2C;
     u32 unk_30;
-    u32 unk_34;
+    void *unk_34;
     u8 pad_38[4];
     Vec3_T unk_3C;
     Vec3_T unk_48;
@@ -2624,11 +2610,6 @@ typedef struct {
     s16 unk_58;
     u8 pad_5A[0x8A];
 } Loc_T;
-
-typedef struct {
-    u8 pad_0[EFFECT_MODEL(0xE8, 328)];
-    u32 unk_E8;
-} Tgt_T;
 
 void fn_1_6E140(Vec3_T *arg0, Vec3_T *arg1, f32 arg2) {
     f32 u;
@@ -2643,7 +2624,7 @@ void fn_1_6E140(Vec3_T *arg0, Vec3_T *arg1, f32 arg2) {
     memset( &x, 0, 0xE8);
     x.unk_1A = 3;
     x.unk_0C = 22;
-    x.unk_34 = ((Tgt_T *)lbl_1_bss_38458->unk_8)->unk_E8;
+    x.unk_34 = lbl_1_bss_38458->entries[EFFECT_MODEL_29].model;
     x.unk_3C = *arg0;
     x.unk_48 = *arg1;
     x.unk_3C.x = x.unk_3C.x - x.unk_48.x;
@@ -2664,7 +2645,10 @@ void fn_1_6E140(Vec3_T *arg0, Vec3_T *arg1, f32 arg2) {
     fn_1_58F50(&x);
 }
 }
-/* WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x3010..0x301C in retail order (strip_allow.txt). */
+/* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.
+ * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x3010..0x301C in retail order (strip_allow.txt).
+ * Measured: an unused initialised vector in fn_1_6E320 leaves the same image, but no sibling function has one, so nothing
+ * shows that the vector was there. */
 static void effect_car_stripped_3(f32 *f) {
     f32 v[3] = {0.0f, 0.1f, 2.0f};
 
@@ -2753,11 +2737,80 @@ s16 fn_1_6E320(void *car_arg, void *offset_arg, u8 mode, f32 unused) {
     }
     return fn_1_58F50(&part);
 }
-/* WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x3040..0x3054 in retail order (strip_allow.txt). */
-static void effect_car_stripped_4(f32 *f) {
-    f32 v[5] = {0.0f, -0.5f, 1.3f, -1.2f, 1500.0f};
 
-    f[0] = v[0] + v[1] + v[2] + v[3] + v[4];
+/* Throws spinning debris (effect kind 26) from behind the player's own car at speed, in the way fn_1_6DD68 throws
+ * kind 20.
+ * REVIEW NOTE: inferred. Nothing in GX calls it and the linker strips it. GX keeps two traces: the start position
+ * {0, -0.5, 1.3}, -1.2f and 1500.0f at .rodata 0x3040, in this order, and the handlers of kind 26 in effect.c
+ * (fn_1_62C84, fn_1_62E9C), which no other code starts. They read the life, colour, model, position and velocity
+ * set here. The steps shared with fn_1_6DD68 are that function's.
+ * F-Zero AX (disc GFZJ8P Rev C, sys/main.dol, address 80040374) still has and calls this function in the same place. It
+ * showed the kind, the speed limits, the two sides and which number goes where; all the numbers used are in this
+ * file's own .rodata. Two values that AX has and GX shows no trace of are left out: a small outward turn of the
+ * velocity, and a larger count between the two speed limits (fn_1_6DD68's count is used). */
+static void effect_car_throw_debris(Fn1_6DD68Car *car, void *unused, u32 count) {
+    Fn1_6DD68Work work;
+    Fn1_6DD68Vec pos;
+    f32 speed;
+    f32 side;
+    f32 rise;
+    f32 spread;
+    u8 n;
+
+    speed = fn_1_8652C(car->unk_18);
+    if (speed < 300.0f) {
+        return;
+    }
+    if (fn_1_58C4() >= 2 || car->unk_18 != camera_get_mode()) {
+        return;
+    }
+
+    memset(&work, 0, sizeof(work));
+    work.unk_18 = car->unk_18;
+    work.unk_0c = 26;
+    work.unk_1a = 1;
+    work.unk_34 = lbl_1_bss_38458->entries[EFFECT_MODEL_20].model;
+    work.unk_10 = 10.0f + speed / 100.0f * (fn_1_584AC() / 32767.0f);
+    side = fn_1_584AC() % 2 ? -1.2f : 1.2f;
+    side += fn_1_6DD68_jitter(0.5f);
+    {
+        Fn1_6DD68Vec ofs = {0.0f, -0.5f, 1.3f};
+        ofs.x = side;
+        pos = ofs;
+    }
+    lbl_8006DC6C(car->unk_b8);
+    mathutil_mtxA_set_translate((Vec3 *)&car->unk_3c);
+    lbl_8006E1B0(&pos, &pos);
+
+    if (speed < 500.0f) {
+        n = 1;
+    }
+    if (500.0f <= speed && speed < 800.0f) {
+        n = 2;
+    }
+    if (800.0f <= speed) {
+        n = count;
+    }
+
+    while (n != 0) {
+        work.unk_3c = pos;
+        vscale(&car->unk_48, &work.unk_48, 0.8f);
+        fn_8006E2B0(&work.unk_48, &work.unk_48);
+        spread = (speed / 400.0f) < 0.5f ? 0.5f : (speed / 400.0f) > 2.5f ? 2.5f : (speed / 400.0f);
+        work.unk_48.x += fn_1_6DD68_jitter(spread);
+        rise = 0.3 + speed / 1500.0f;
+        work.unk_48.z += fn_1_6DD68_jitter(spread);
+        work.unk_48.y += rise;
+        lbl_8006E1C0(&work.unk_48, &work.unk_48);
+        work.unk_3c.x = work.unk_3c.x - work.unk_48.x;
+        work.unk_3c.y = work.unk_3c.y - work.unk_48.y;
+        work.unk_3c.z = work.unk_3c.z - work.unk_48.z;
+        work.unk_1c = 1.0f;
+        work.unk_20 = 1.0f;
+        work.unk_24 = 1.0f;
+        fn_1_58F50(&work);
+        n--;
+    }
 }
 
 void fn_1_6E62C(arg0, arg1, arg2)
@@ -2867,8 +2920,7 @@ f32 arg2;
     loc_50.id = v26;
     loc_50.kind = 24;
     loc_50.owner = 1;
-    v1 = lbl_1_bss_38458->unk_8;
-    loc_50.model = *(u32 *)((u8 *)v1 + EFFECT_MODEL(160, 64));
+    loc_50.model = lbl_1_bss_38458->entries[EFFECT_MODEL_20].model;
     }
     v4 = 0.9f;
     loc_50.vel.x = (*(f32 *)((u8 *)arg0 + 72) * v4);
@@ -3040,7 +3092,7 @@ f32 arg2;
  
 struct EffectPacket6ED40 {
  u8 pad_0[0xc]; s16 kind; u8 pad_E[2]; s32 life;
- u8 pad_14[4]; s16 id, flag; f32 r,g,b,size,speed; u8 pad_30[4]; u32 owner;
+ u8 pad_14[4]; s16 id, flag; f32 r,g,b,size,speed; u8 pad_30[4]; void *owner;
  u8 pad_38[4]; Fn183D28Vec3 pos; Fn183D28Vec3 vel;
  u8 pad_54[0x34]; f32 angle, rate; u8 pad_90[0x1c]; s16 texture;
  u8 pad_AE[0x3a];
@@ -3065,7 +3117,7 @@ void fn_1_6ED40(struct fn_1_6ED40_Arg0 *arg0, void *arg1) {
  packet.id=arg0->unk_18;
  packet.kind=27;
  packet.flag=1;
- packet.owner=*(u32 *)(lbl_1_bss_38458->unk_8+EFFECT_MODEL(0xb0, 352));
+ packet.owner=lbl_1_bss_38458->entries[EFFECT_MODEL_22].model;
  {
   static const Fn183D28Vec3 init = {0.0f, 0.1f, 1.5f};
   pos = init;
@@ -3262,14 +3314,12 @@ void fn_1_6F8D0(void *arg0, void *arg1) {
 
     if (
 #if VERSION == VERSION_JPN
-        (s32)lbl_1_bss_9C[0] == 6 &&
+        (s32)(u8)lbl_1_bss_9C.chapter == 6 &&
 #endif
         (data->field_58c & 0x10) != 0 && self->field_b2 == 0) {
         fn_1_6F90C( (struct fn_1_6F90C_EffectCar *)(arg0), arg1);
     }
 }
-#define EFFECT_RAND() \
-    (lbl_801A63C0 = (lbl_801A63C0) * 0x676A4B6B + 0x33CB, (s32)((lbl_801A63C0 >> 16) & 0x7FFF))
 
 
 static inline f32 effect_clamp(f32 v, f32 lo, f32 hi) {
@@ -3301,14 +3351,14 @@ void fn_1_6F90C(struct fn_1_6F90C_EffectCar *self, void *arg1) {
     self->field_b2 = 1;
     if (data->field_475 >= 0) {
         fn_1_6F90C_Vec3f dir = {0.0f, 0.0f, 0.0f};
-        dir.x = EFFECT_RAND() / 32767.0f;
-        dir.y = EFFECT_RAND() / 32767.0f;
-        dir.z = EFFECT_RAND() / 32767.0f;
+        dir.x = rand15() / 32767.0f;
+        dir.y = rand15() / 32767.0f;
+        dir.z = rand15() / 32767.0f;
         shake = dir;
         lbl_8006D5F0(3.0f, &shake, &shake);
         game_camera_set_shake(data->field_475, data->field_4,
-                              72.0f * (1.0f + EFFECT_RAND() / 32767.0f), (const f32 *)(const fn_1_6F90C_Vec3f *)(&shake));
-        fn_1_A2D84(0xA9093000);
+                              72.0f * (1.0f + rand15() / 32767.0f), (const f32 *)(const fn_1_6F90C_Vec3f *)(&shake));
+        sound_se_play(0xA9093000);
     } else {
         fn_1_A5594(0xA9092F00, (Fn183D28Vec3 *)(&self->pos));
     }
@@ -3387,9 +3437,6 @@ typedef struct Fn6FFA0Work {
 
 /* Set the translation column of the current matrix (locked cache). */
 
-/* Inline LCG used by the effect code: next 15-bit random value. */
-#define FN6FFA0_RAND() \
-    (lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB, (s32)((lbl_801A63C0 >> 16) & 0x7FFF))
 void fn_1_6FFA0(Fn6FFA0Car *car, void *arg1, u32 arg2) {
     Fn6FFA0Vec pos;
     Fn6FFA0Vec dir;
@@ -3432,7 +3479,7 @@ loop:
         {
             Fn6FFA0Vec tmp = {0.0f, 0.0f, 0.0f};
 
-            tmp.z = 3.0f * -(FN6FFA0_RAND() / 32767.0f);
+            tmp.z = 3.0f * -(rand15() / 32767.0f);
             dir = tmp;
         }
         lbl_8006E1B0(&dir, velocity);
@@ -3444,7 +3491,9 @@ setup:
     goto loop; /* fzgx-allow: S1 return from shared loop-entry setup */
 }
 #undef FN6FFA0_RAND
-/* WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x30CC..0x30D8 in retail order (strip_allow.txt). */
+/* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.
+ * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x30CC..0x30D8 in retail order (strip_allow.txt).
+ * Measured: an unused initialised vector in fn_1_702A0 leaves the same image; see effect_car_stripped_3. */
 static void effect_car_stripped_5(f32 *f) {
     f32 v[3] = {0.0f, 0.0f, 0.0f};
 
@@ -3461,7 +3510,7 @@ struct Car702A0 {
 struct Effect702A0 {
     u8 pad0[0xc]; s16 unkc; u8 pade[2]; s32 unk10;
     u8 pad14[4]; s16 unk18; u16 unk1a;
-    f32 unk1c, unk20, unk24, unk28; u32 unk2c, unk30, unk34, unk38;
+    f32 unk1c, unk20, unk24, unk28; u32 unk2c, unk30; void *unk34; u32 unk38;
     struct Vec702A0 unk3c, unk48;
     u8 pad54[6]; s16 unk5a, unk5c, unk5e;
     u8 pad60[0x28]; f32 unk88, unk8c;
@@ -3504,11 +3553,11 @@ void fn_1_702A0(void *arg0, void *arg1, u8 count_arg, u8 arg3) {
         loc_8.unkc = 31;
         loc_8.unk1a = 0xffff;
         switch (rand702A0(&lbl_801A63C0) % 5) {
-        case 0: loc_8.unk34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(456, 288)); break;
-        case 1: loc_8.unk34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(464, 296)); break;
-        case 2: loc_8.unk34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(472, 480)); break;
-        case 3: loc_8.unk34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(480, 488)); break;
-        case 4: loc_8.unk34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(488, 496)); break;
+        case 0: loc_8.unk34 = lbl_1_bss_38458->entries[EFFECT_MODEL_57].model; break;
+        case 1: loc_8.unk34 = lbl_1_bss_38458->entries[EFFECT_MODEL_58].model; break;
+        case 2: loc_8.unk34 = lbl_1_bss_38458->entries[EFFECT_MODEL_59].model; break;
+        case 3: loc_8.unk34 = lbl_1_bss_38458->entries[EFFECT_MODEL_60].model; break;
+        case 4: loc_8.unk34 = lbl_1_bss_38458->entries[EFFECT_MODEL_61].model; break;
         }
         arg2 = (u8)arg2;
         v4 = 32767.0f;
@@ -3560,13 +3609,13 @@ void fn_1_702A0(void *arg0, void *arg1, u8 count_arg, u8 arg3) {
 }
 #undef u702
 #undef s702
-/* WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x30EC..0x30FC in retail order (strip_allow.txt). */
+/* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.
+ * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x30EC..0x30FC in retail order (strip_allow.txt). */
 static void effect_car_stripped_6(f32 *f) {
     f32 v[4] = {0.0f, 0.1f, 0.0f, 9.0f};
 
     f[0] = v[0] + v[1] + v[2] + v[3];
 }
-extern Obj_1_bss_38458_Target *lbl_1_bss_38458;
 void fn_1_7099C(struct fn_1_7099C_Arg0 *arg0, Fn183D28Vec3 *arg1, u32 arg2, f32 arg3, f32 arg4) {
  u8 count;
  u32 v0;
@@ -3575,7 +3624,7 @@ void fn_1_7099C(struct fn_1_7099C_Arg0 *arg0, Fn183D28Vec3 *arg1, u32 arg2, f32 
  Fn183D28Vec3 loc_8;
  f32 z,y,x, r, c;
  f64 clamp;
- Obj_1_bss_38458_Target **slot;
+ AvModelArchive **slot;
  v0=arg0->unk_38;
  speed=fn_1_8652C(arg0->unk_18);
  if ((s32)arg2 != 0) {
@@ -3591,7 +3640,7 @@ void fn_1_7099C(struct fn_1_7099C_Arg0 *arg0, Fn183D28Vec3 *arg1, u32 arg2, f32 
  loc_14.kind=29;
  loc_14.owner=0xffff;
  /* Read the resource manager pointer once for this effect. */
- loc_14.model=*(u32 *)((*slot)->unk_8+EFFECT_MODEL(0x148, 320));
+ loc_14.model=(*slot)->entries[EFFECT_MODEL_41].model;
  {
   Fn183D28Vec3 init = {0.0f, 0.1f, 1.5f};
   loc_8 = init;
@@ -3674,7 +3723,7 @@ typedef struct Fn1_71024Work {
     f32 unk_28;
     f32 unk_2c;
     u8 pad_30[0x4];
-    u32 unk_34;
+    void *unk_34;
     u8 pad_38[0x4];
     Fn1_71024Vec pos;
     Fn1_71024Vec vel;
@@ -3708,9 +3757,9 @@ void fn_1_71024(Fn1_71024Car *car, Fn1_71024Vec *vel, u32 count, f32 scale) {
     work.unk_18 = car->unk_18;
     work.unk_0c = 0x22;
     if (fn_1_584AC() % 2) {
-        work.unk_34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(0x50, 456));
+        work.unk_34 = lbl_1_bss_38458->entries[EFFECT_MODEL_10].model;
     } else {
-        work.unk_34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(0x58, 504));
+        work.unk_34 = lbl_1_bss_38458->entries[EFFECT_MODEL_11].model;
     }
     work.pos.x = car->pos.x + fn_1_71024_jitter();
     work.pos.y = car->pos.y + fn_1_71024_jitter();
@@ -3772,7 +3821,7 @@ struct Fn1_714A8Work {
     f32 field_28;
     f32 field_2c;
     u8 pad_30[0x4];
-    u32 field_34;
+    void *field_34;
     u8 pad_38[0x4];
     f32 field_3c;
     f32 field_40;
@@ -3795,7 +3844,7 @@ void fn_1_714A8(struct Fn1_714A8Car *car, f32 *axis, u32 arg2, f32 size) {
     memset(&work, 0, sizeof(work));
     work.field_1a = 0xffff;
     work.field_0c = 0x16;
-    work.field_34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(0x168, 160));
+    work.field_34 = lbl_1_bss_38458->entries[EFFECT_MODEL_45].model;
 
     work.field_3c = car->field_3c + (f64)(2.0 * ((fn_1_584AC() / 32767.0f) - 0.5));
     work.field_40 = car->field_40 + (f64)(2.0 * ((fn_1_584AC() / 32767.0f) - 0.5));
@@ -3926,7 +3975,8 @@ void fn_1_71CA0(void *arg0, void *arg1, u16 arg2) {
         fn_1_71D0C(arg0, arg1);
     }
 }
-/* WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x310C..0x311C in retail order (strip_allow.txt). */
+/* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.
+ * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x310C..0x311C in retail order (strip_allow.txt). */
 static void effect_car_stripped_7(f32 *f) {
     f32 v[4] = {200.0f, 220.0f, 215.0f, 240.0f};
 
@@ -3966,11 +4016,6 @@ typedef struct Fn1_71D0CEffect {
 
 /* Matrix A lives in the locked cache: row-major 3x4, translation in column 3. */
 #define MTXA_ROW(r) ((f32 *)(LC_BASE + 0x10 * (r)))
-
-static inline s32 rand_71D0C(void) {
-    lbl_801A63C0 = (lbl_801A63C0) * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
 
 void fn_1_71D0C(Fn1_71D0CCar *car) {
     Fn1_71D0CEffect work;
@@ -4020,7 +4065,7 @@ void fn_1_71D0C(Fn1_71D0CCar *car) {
         work.rot_y = fn_1_584AC();
         work.unk_5a = 16.0f + (f32)(4096.0f * (fn_1_584AC() / 32767.0f));
         work.unk_5c = 16.0f + (f32)(4096.0f * (fn_1_584AC() / 32767.0f));
-        work.scale = 2.0f * (0.4f + (f32)(0.6f * (rand_71D0C() / 32767.0f)));
+        work.scale = 2.0f * (0.4f + (f32)(0.6f * (rand15() / 32767.0f)));
         work.unk_2c = 1.5f;
         mathutil_mtxA_rotate_y(work.rot_y);
         mathutil_mtxA_rotate_x(work.rot_x);
@@ -4084,7 +4129,7 @@ struct fn_1_72318_EffectCar *arg0;
     data.field_0c = 0x25;
     data.field_38 = arg0->field_38;
     data.field_1a = 0xffff;
-    lbl_8006DC6C(&arg0->field_b8, data.field_38);
+    lbl_8006DC6C(&arg0->field_b8);
 
     mathutil_mtxA_set_translate((Vec3 *)vec);
 

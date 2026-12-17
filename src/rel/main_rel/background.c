@@ -1,6 +1,22 @@
+#include "rel/main_rel/course_background.h"
+#include "game/scene_models.h"
+#include "game/name_tables.h"
+#include "rel/main_rel/load_api.h"
+#include "rel/main_rel/objput_api.h"
+#include "rel/main_rel/sound_se.h"
+#include "rel/main_rel/camera_view.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dol/gxutil.h"
+#include "dol/mathutil.h"
+#include "dol/mem_util.h"
+#include "msl/string.h"
+#include "msl/stdio.h"
+#include "rel/main_rel/heap.h"
 #include "types.h"
+#include "psvec_set_xyz.h"
 #include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/globals.h"
+#include "rel/main_rel/background_curve.h"
 #include "fpscr.h"
 #include "psvec.h"
 #include "ppc_intrinsics.h"
@@ -8,6 +24,7 @@
 #include "rel/main_rel/screen_effect.h"
 #include "mathutil_lc.h"
 #include "version.h"
+#include "game/rand.h"
 // lbl_1_bss_84: .bss size 0x18, 2 refs from burner.c
 #ifndef FZGX_TYPEDEF_Obj_1_bss_84_At0
 #define FZGX_TYPEDEF_Obj_1_bss_84_At0
@@ -28,13 +45,6 @@ typedef struct {
 #endif
 extern Obj_1_bss_84 lbl_1_bss_84;
 
-typedef struct {
-    s32 type; /* 0: constant, 1: linear, otherwise Hermite */
-    f32 time;
-    f32 value;
-    f32 tanIn;
-    f32 tanOut;
-} BackgroundCurveKey;
 /* the background module's per-background name-match rule: type 0 prefix, 1 exact, 2 suffix; a NULL name ends a list */
 typedef struct {
     s32 type;
@@ -73,13 +83,7 @@ typedef struct {
     BackgroundFxKey *unk_8;
     u32 unk_C;
 } BackgroundFx;
-extern void *lbl_801A6410;
-extern void *fn_1_4630(void *heap, u32 size, const char *file, int line);
-extern void *fn_1_45D0(void *heap, u32 size, const char *file, int line);
-extern void fn_1_46B4(void *heap, void *ptr, const char *file, int line);
-extern s32 fn_1_465D0(char *path, s32 mode);
 extern void fn_1_46DC4(char *path);
-extern int sprintf(char *s, const char *format, ...);
 extern u32 lbl_1_bss_384B4;
 extern u32 lbl_1_bss_384B8;
 extern void fn_1_17920(s32 index, s32 arg1, f32 t);
@@ -87,7 +91,6 @@ extern void fn_1_4270C(void *skeleton, u32 arg1, u32 motion);
 extern void fn_1_D76F0(const f32 *pos, s32 index);
 extern void fn_1_D7758(void *pos, f32 scale);
 extern void fn_80007AB4(GXColor *color);
-extern void lbl_8006DFC4(void *mtx);
 typedef struct NameEntry NameEntry;
 extern void fn_1_9D0EC(NameEntry *objects, s32 count, BackgroundNameRule *rules, s32 (*filter)(s32, NameEntry *));
 extern u32 fn_1_41488(void *table, char *name);
@@ -115,9 +118,6 @@ typedef struct {
     u8 count;
 } Burner;
 
-typedef struct {
-    u8 pad[0x60];
-} fn_1_9CD6C_GlobalState;
 
 typedef struct {
     f32 x, y, z;
@@ -129,15 +129,11 @@ typedef struct {
     f32 z;
 } fn_1_9C724_Vec;
 
-typedef struct {
-    u8 unk_0;
-    s8 unk_1;
-} Obj9C;
 
-struct fn_1_98804_Arg0 {
-    u32 unk_0;
-    u32 unk_4;
-};
+
+
+
+
 
 typedef struct fn_1_9AF80_Sub {
     u8 pad_0[0x8];
@@ -216,26 +212,10 @@ typedef struct fn_1_9AF80_Obj {
     u32 unk_3C;
 } fn_1_9AF80_Obj;
 
-typedef struct Node {
-    struct Node *prev;
-    struct Node *next;
-} Node;
 
-typedef struct {
-    f32 x, y, z;
-} fn_1_98E18_Vec;
 
-struct FormatTable {
-    const char *fmt[44][6];
-};
 
-struct FormatEntry {
-    s16 f[5];
-};
 
-struct EntryTable {
-    struct FormatEntry e[44];
-};
 
 typedef s32 (*FilterCallback)(u32, void *);
 
@@ -251,9 +231,7 @@ typedef struct {
     void *nodes;
 } EffectManager;
 
-typedef struct { u32 a, b, c; } BurnerResourceData;
 
-typedef struct { u32 a, b; BurnerResourceData *data; u32 d; } BurnerSavedResource;
 
 typedef struct {
     u32 x;
@@ -261,9 +239,9 @@ typedef struct {
     u32 z;
 } Sig_fn_1_D7724_Vec3Bits;
 
-typedef struct Vec3f {
-    f32 x, y, z;
-} Vec3f;
+
+
+
 
 typedef struct {
     u8 pad_0[0x214];
@@ -292,7 +270,6 @@ extern void lbl_8006D7B0(s32);
 extern s32 lbl_8006D24C(f32, f32);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s32);
-extern size_t strlen(const char *str);
 extern s32 fn_8006FC5C(const char *, const char *, s32);
 extern s32 fn_8006FC1C(const char *, const char *);
 extern u32 fn_1_9D260();
@@ -303,22 +280,17 @@ extern s32 fn_8006FDEC(void);
 extern void fn_80071718(u32);
 extern void fn_800711A8(u32);
 extern void fn_1_9D360(Burner *burner, fn_1_9D360_BurnerTable *table, u8 *indices);
-extern Obj_1_data_2A7E0_At3C * lbl_801A66CC;
-extern void lbl_8006E1B0(void *, void *);
+#include "game/scene_work.h"
 extern void fn_1_862D4(u32 arg0, void *arg1);
 extern u32 fn_1_1FB80(void *pos, u32 mask);
-extern f32 lbl_8006D0B4(f32);
-extern void lbl_8006DB74(void *);
 extern void lbl_8006D848(f32);
 extern u32 lbl_801A63C0;
-extern u32 lbl_801A66A0;
-extern Obj9C lbl_1_bss_9C;
-extern void fn_80008BEC(void *dest, int value, u32 size);
+#include "game/game_main.h"
+#include "game/story_progress.h"
 extern void fn_1_9D9E4(void);
 extern void fn_1_102FD0(void);
 extern void fn_1_9AD20(void);
 extern s16 fn_1_7B054(void);
-extern u32 fn_1_58C4(void);
 extern void fn_1_103030(void);
 extern void fn_1_9AD54(void);
 extern void fn_1_103058(void);
@@ -334,31 +306,19 @@ extern void fn_1_9D994(int);
 extern s8 fn_1_86624(void);
 extern void fn_1_9ADCC(Obj_1_data_2A7E0_At3C *, s32);
 extern void fn_1_42E74(void *object);
-extern f32 fn_1_9E170(s32 count, const BackgroundCurveKey *keys, s32 *cursor, f32 t);
-extern void lbl_8006DFE8(Fn183D28Vec3 *);
 extern s32 fn_1_79C88(EffectManager *manager, u32 *out, s32 reverse, f32 value);
-extern u32 lbl_1_bss_38460[21];
-extern f32 lbl_8006DAEC(void);
 extern s32 fn_1_6F84(void);
 extern u32 fn_1_20A5C(void *, void *);
 extern u32 fn_1_79E54(void *, void *, void *, u32, f32);
 extern u32 fn_1_7A240(void *, void *, void *, void *, f32);
-extern void fn_800720B0(s32 arg0);
 extern void lbl_8006D1BC(s16, f32 *, f32 *);
 extern u32 lbl_8006D9E8(f32, f32, f32);
 extern u32 mathutil_mtxA_rotate_z(u32);
-extern void GXInvalidateTexAll(void);
 extern void fn_1_566EC(int enable, u8 alpha);
 extern void fn_1_9CCE8(s32 arg0);
 extern void fn_1_9CD6C(void *arg0, f32 arg1);
 extern void fn_1_D7724(Sig_fn_1_D7724_Vec3Bits *, s32);
-extern void fn_8006E250(Vec3f *, Vec3f *);
-extern void lbl_8006DCA4(void);
-extern void lbl_8006E0A4(u32);
-extern void lbl_8006E13C(void *);
 extern s32 fn_1_54F5C(void *arg0, f32 arg1, f32 arg2);
-extern void lbl_8006DB30(void);
-extern void fn_80072558(void);
 extern void fn_1_5638C(u32 value);
 extern void fn_1_5631C(const u32 *);
 extern void fn_1_5616C(s32 index, f32 x, f32 y);
@@ -366,7 +326,6 @@ extern u32 fn_1_56018(s32 enable);
 extern void fn_1_56000(u8 compareEnable, u8 compareFunc, u8 updateEnable);
 extern void fn_1_55FC4(f32 scale);
 extern void fn_1_55FF0(f32 scale);
-extern void fn_1_556B8(void *value);
 extern void fn_1_553C4(void *value, void *arg);
 extern void fn_1_55210(void *value);
 extern void fn_1_9D3E8(void *arg0, void *arg1, void *arg2);
@@ -374,8 +333,6 @@ extern void fn_1_55678(void *value);
 extern void fn_80077E0C(void *);
 extern void fn_80076134(void);
 extern void fn_80077E7C(void *);
-extern u32 fn_1_5910(void);
-extern s16 camera_get_mode(void);
 extern u32 fn_1_8C5DC(u32 index);
 extern s32 fn_1_7000(void);
 extern void *fn_1_86254(int index);
@@ -386,21 +343,14 @@ extern u8 fn_1_12850(void);
 extern u32 fn_1_1FC98(void *pos, u32 mask);
 extern u32 camera_is_mode_0x0b(void);
 extern void fn_8006E294(fn_1_9CCE8_Vec3 *);
-extern u32 lbl_801A6D00;
+#include "mathutil_data.h"
 extern u8 * fn_1_14F04(void);
 extern void fn_1_85C58(s32 index, f32 arg1);
 extern void fn_80006E10(const char *path);
-extern s32 fn_1_45730(void *, void *);
-extern s32 fn_1_45B2C(void *);
-extern void fn_1_458A0(void *, void *, u32, u32);
-extern void fn_1_45850(void *);
 extern void fn_1_4247C(void *, void *, void *);
 extern void fn_1_426E4(void *, void *);
 extern s32 fn_1_9D93C(s32 arg0, u32 *arg1);
-extern f32 fn_1_9E14C(s32 count, BackgroundCurveKey *keys, f32 t);
-extern void fn_1_A2D84(u32 arg0);
 extern void fn_1_555D0(Sig_fn_1_555D0_Object *);
-extern void lbl_8006E0B4(f32, f32, f32);
 extern void fn_80077F8C(Burner *);
 extern u32 fn_80077A18();
 
@@ -1279,12 +1229,6 @@ u32 lbl_1_bss_6EA7C;
 
 extern void fn_1_55A84(void (*callback)(void), void *arg0, void *arg1, void *arg2);
 
-static inline s32 rand(void)
-{
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 static inline void srand(u32 seed)
 {
     lbl_801A63C0 = seed ^ 0xCAE87FB5;
@@ -1330,9 +1274,9 @@ void fn_1_9A1E8(void)
         lbl_1_bss_6EA10[i] = vec_zero();
         lbl_1_bss_6EA40[i] = 0;
     }
-    next = rand();
+    next = rand15();
     srand(seed);
-    lbl_1_data_2A7E0.unk_44 = rand();
+    lbl_1_data_2A7E0.unk_44 = rand15();
     fn_1_9D9E4();
     fn_1_102FD0();
     if (lbl_1_data_2A7E0.unk_0 > 0) {
@@ -1340,7 +1284,7 @@ void fn_1_9A1E8(void)
     } else {
         fn_1_9AD20();
     }
-    lbl_1_data_2A7E0.unk_40 = lbl_801A66A0 + rand();
+    lbl_1_data_2A7E0.unk_40 = lbl_801A66A0 + rand15();
     srand(next);
     course = fn_1_7B054();
     if (lbl_1_data_2A7E0.unk_84 != 0) {
@@ -1362,7 +1306,7 @@ void fn_1_9A1E8(void)
     }
     lbl_1_data_2A7E0.unk_A0 = 0xF00;
     if (mode == 9) {
-        switch (lbl_1_bss_9C.unk_1) {
+        switch (lbl_1_bss_9C.difficulty) {
         case 0:
             lbl_1_data_2A7E0.unk_A0 = 0x100;
             break;
@@ -1394,7 +1338,7 @@ void fn_1_9A578(void) {
  * step byte; counter 1 holds while fn_1_3F0C8 returns 0x27) that wrap at 6885000 and are mirrored as floats,
  * then runs the background's update handler while its index is positive and fn_1_9D230 is 0 (fewer than three
  * viewports), and fn_1_9AD54 otherwise. */
-void fn_1_9A5CC(void) {
+void BackGroundCalc(void) {
     u32 viewports;
     s32 i;
 
@@ -1453,7 +1397,7 @@ void fn_1_9A7A8(BackgroundColor *color) {
     lbl_1_data_2A7E0.unk_2 = *color;
 }
 
-void fn_1_9A7BC(void) {
+void BackGroundDisp(void) {
     u32 viewports;
     f32 near;
     f32 far;
@@ -1478,7 +1422,7 @@ void fn_1_9A7BC(void) {
 
 void fn_1_9A864(void) {
     if (lbl_1_data_2A7E0.unk_78 != 0) {
-        fn_1_46B4(lbl_801A6410, (void *)lbl_1_data_2A7E0.unk_78, "background.c", 0x281);
+        fn_1_46B4(__OSCurrHeap, (void *)lbl_1_data_2A7E0.unk_78, "background.c", 0x281);
         lbl_1_data_2A7E0.unk_78 = 0;
     }
     fn_1_103054();
@@ -1486,7 +1430,7 @@ void fn_1_9A864(void) {
         lbl_1_data_2ABAC[lbl_1_data_2A7E0.unk_0].unk_10();
     }
     if (lbl_1_data_2A7E0.unk_3C != NULL) {
-        fn_1_46B4(lbl_801A6410, lbl_1_data_2A7E0.unk_3C, "background.c", 0x28F);
+        fn_1_46B4(__OSCurrHeap, lbl_1_data_2A7E0.unk_3C, "background.c", 0x28F);
         lbl_1_data_2A7E0.unk_3C = NULL;
     }
     if (lbl_1_bss_384B8 != 0 || lbl_1_bss_384B4 != 0) {
@@ -1553,12 +1497,12 @@ void fn_1_9AABC(int mode) {
     }
     if (index > 0) {
         if (lbl_1_data_2AFCC[index] != 0) {
-            lbl_1_data_2A7E0.unk_3C = fn_1_4630(lbl_801A6410, lbl_1_data_2AFCC[index], "background.c", 0x26E);
+            lbl_1_data_2A7E0.unk_3C = fn_1_4630(__OSCurrHeap, lbl_1_data_2AFCC[index], "background.c", 0x26E);
             fn_1_9CF78(lbl_1_data_2B024[index], lbl_1_data_2ABAC[index].unk_1C);
         }
         lbl_1_data_2ABAC[index].unk_0();
     }
-    lbl_1_data_2A7E0.unk_78 = (u32)fn_1_45D0(lbl_801A6410, 0x5A0, "background.c", 0x278);
+    lbl_1_data_2A7E0.unk_78 = (u32)fn_1_45D0(__OSCurrHeap, 0x5A0, "background.c", 0x278);
     fn_1_9D994(mode);
     lbl_1_data_2A7E0.unk_0 = index;
 }
@@ -2053,7 +1997,7 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
             if (v21 != 0) {
                 lbl_8006DFC4((void *)v21);
             } else {
-                lbl_8006E0A4((u32)((u8 *)v13 + 0xC));
+                lbl_8006E0A4((u8 *)v13 + 0xC);
                 mathutil_mtxA_rotate_z(*(s16 *)((u8 *)v13 + 0x1C));
                 mathutil_mtxA_rotate_y(*(s16 *)((u8 *)v13 + 0x1A));
                 mathutil_mtxA_rotate_x(*(s16 *)((u8 *)v13 + 0x18));
@@ -2094,7 +2038,7 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
         }
         v31 = v28;
         if ((*(u32 *)v13 & 0x40000000) != 0)
-            v31 = *(u32 *)(*(u32 *)(lbl_1_bss_38460[2] + 8) + 0x100);
+            v31 = (u32)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[32].model;
         if (v31 == 0) goto next; /* Keep the verified branch to next. */
         loc_2C = (f32)(loc_2C * (1.0 - *(f32 *)((u8 *)v13 + 0x2C)));
         if ((*(u32 *)v13 & 0x400) != 0)
@@ -2199,14 +2143,14 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
             if (STATE.unk_64 != 0)
                 fn_1_553C4((void *)v31, (void *)STATE.unk_58);
             else {
-                *(f32 *)((u8 *)lbl_801A66CC + 0x38) = 0.0f;
+                lbl_801A66CC->depthOffset = 0.0f;
                 fn_1_55210((void *)v31);
             }
             previous = 0;
         } else if ((v17 & 0x80010) != 0) {
             fn_1_566EC(1, 128);
             if (STATE.unk_64 != 0)
-                *(f32 *)((u8 *)lbl_801A66CC + 0x38) = -90000.0f;
+                lbl_801A66CC->depthOffset = -90000.0f;
             if (v33 != 0) {
                 v35 = *(u32 *)((u8 *)v13 + 0x38);
                 fn_1_9D3E8((void *)v31, *(void **)(v35 + 4), (void *)lbl_1_data_2C830[*(u32 *)v35].indices);
@@ -2215,7 +2159,7 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
             previous = 0;
         } else {
             if (STATE.unk_64 != 0)
-                *(f32 *)((u8 *)lbl_801A66CC + 0x38) = 0.0f;
+                lbl_801A66CC->depthOffset = 0.0f;
             if (*(u16 *)(v31 + 0x1C) == 0 && (loc_28 & 0x18) != 0 && 1.0f == loc_2C) {
                 if (previous != v31) fn_80077E0C((void *)v31);
                 if ((loc_28 & 0x10) != 0) fn_80076134();
@@ -2252,7 +2196,7 @@ next:
     }
     if (texture_active != 0) fn_1_56018(0);
     if (STATE.unk_64 != 0)
-        *(f32 *)((u8 *)lbl_801A66CC + 0x38) = 0.0f;
+        lbl_801A66CC->depthOffset = 0.0f;
     fn_1_566EC(0, 0);
     if (loc_54 != 0) {
         ((BurnerResourceObject *)lbl_1_bss_3BE0->unk_68)->a = lbl_1_bss_6EA58;
@@ -2280,11 +2224,10 @@ typedef struct {
     fn_1_9C724_Part *unk_8;
 } fn_1_9C724_Entry;
 
-/* WARNING: compiler-diff device, not original code: 130 diff lines without it */
-#pragma opt_propagation off
-
 /* Builds the draw-group mask placed objects are tested against (Big Blue swaps its above- and under-water
- * groups by camera height) and records the followed machine and viewport slot for this frame. */
+ * groups by camera height) and records the followed machine and viewport slot for this frame.
+ * REVIEW NOTE: the vec_set_xyz call is inferred. The counterpart in F-Zero AX (disc GFZJ8P Rev C, main.dol, 80008f78)
+ * has no branch for this camera mode, so it shows nothing about the call. With plain stores 5 rows differ. */
 
 void fn_1_9C724(void) {
     static s32 lbl_1_data_2CC2C = -1;
@@ -2309,8 +2252,6 @@ void fn_1_9C724(void) {
     fn_1_9C724_Part *part;
     s32 t;
     u32 off;
-    u32 root_group;
-    f32 z;
 
     viewports = fn_1_58C4();
     slot = ((s32)fn_1_5910());
@@ -2374,13 +2315,8 @@ void fn_1_9C724(void) {
                 stored = lbl_1_bss_6EA40[slot];
             }
         } else if (((s32)camera_is_mode_0x0b()) != 0) {
-            z = -0.1f;
-            pos.y = 1.0f;
-            pos.x = 0.0f;
-            pos.z = z;
-            part = ((fn_1_9C724_Entry *)lbl_1_bss_3BE0->unk_C)->unk_8;
-            root_group = part != NULL ? part->unk_38 : 0;
-            group = root_group;
+            vec_set_xyz(&pos, 0.0f, 1.0f, -0.1f);
+            group = ((fn_1_9C724_Entry *)lbl_1_bss_3BE0->unk_C)->unk_8 != NULL ? ((fn_1_9C724_Entry *)lbl_1_bss_3BE0->unk_C)->unk_8->unk_38 : 0;
         } else if (car_flag == 0 && (flags & 0x800)) {
             pos = (((fn_1_9C724_Vec *)&lbl_1_bss_6EA10))[slot];
             group = lbl_1_bss_6EA40[slot];
@@ -2414,28 +2350,27 @@ void fn_1_9C724(void) {
     data->unk_60 = slot;
     off = fn_1_6F84() == 0;
     lbl_1_data_2A7E0.unk_64 = off;
-    lbl_1_data_2A7E0.unk_68 = ((Obj_1_data_2A7E0_At3C *)lbl_801A66CC)->unk_30;
-    lbl_1_data_2A7E0.unk_6C = ((Obj_1_data_2A7E0_At3C *)lbl_801A66CC)->unk_34;
+    lbl_1_data_2A7E0.unk_68 = (u32)lbl_801A66CC->entries;
+    lbl_1_data_2A7E0.unk_6C = lbl_801A66CC->maxEntries;
     if (off) {
-        ((Obj_1_data_2A7E0_At3C *)lbl_801A66CC)->unk_34 = (s32)((Obj_1_data_2A7E0_At3C *)lbl_801A66CC)->unk_34 >> 1;
-        ((Obj_1_data_2A7E0_At3C *)lbl_801A66CC)->unk_30 += ((Obj_1_data_2A7E0_At3C *)lbl_801A66CC)->unk_34 * 8;
+        lbl_801A66CC->maxEntries = lbl_801A66CC->maxEntries >> 1;
+        lbl_801A66CC->entries += lbl_801A66CC->maxEntries;
     }
     if (viewports == 1 && fn_1_3F0C8() == 42) {
         data->unk_54 = 1;
     }
 }
 
-#pragma opt_propagation reset
 
-typedef struct {
-    u8 pad[0x30];
-    u32 unk_30;
-    u32 unk_34;
-} fn_1_9CC40_GlobalState;
+
+
+
+
+
 
 void fn_1_9CC40(void) {
-    (*(fn_1_9CC40_GlobalState * *)&lbl_801A66CC)->unk_30 = lbl_1_data_2A7E0.unk_68;
-    (*(fn_1_9CC40_GlobalState * *)&lbl_801A66CC)->unk_34 = lbl_1_data_2A7E0.unk_6C;
+    lbl_801A66CC->entries = (OrdTblNode *)lbl_1_data_2A7E0.unk_68;
+    lbl_801A66CC->maxEntries = lbl_1_data_2A7E0.unk_6C;
 }
 
 // Initializes the burner state and copies the current burner position into the global state.
@@ -2444,8 +2379,8 @@ void fn_1_9CC6C(void *arg0, s32 arg1) {
         fn_1_9DB04();
         fn_1_9C724();
         fn_1_9BBE4(arg0, 0, arg1 - 1, 0);
-        lbl_801A66CC->unk_30 = lbl_1_data_2A7E0.unk_68;
-        lbl_801A66CC->unk_34 = lbl_1_data_2A7E0.unk_6C;
+        lbl_801A66CC->entries = (OrdTblNode *)lbl_1_data_2A7E0.unk_68;
+        lbl_801A66CC->maxEntries = lbl_1_data_2A7E0.unk_6C;
     }
 }
 
@@ -2496,9 +2431,9 @@ void fn_1_9CD6C(void *arg0, f32 arg1) {
     length = lbl_8006D0B4(squared);
 
     if (length > 0.01f + arg1) {
-        lbl_8006DB74((u8 *)lbl_801A6D00 + 0x60);
+        lbl_8006DB74(lbl_801A6D00->unk_60);
         lbl_8006D848((length - arg1) / length);
-        lbl_8006DFC4((u8 *)lbl_801A6D00 + 0x60);
+        lbl_8006DFC4(lbl_801A6D00->unk_60);
     }
 }
 
@@ -2673,10 +2608,6 @@ struct NameEntry {
     u8 pad2[0x34];
 };
 
-typedef struct NameRule {
-    s32 type;
-    char *str;
-} NameRule;
 
 void fn_1_9D0EC(NameEntry *arg0, s32 arg1, BackgroundNameRule *arg2, s32 (*arg3)(s32, NameEntry *)) {
     s32 len;
@@ -2820,11 +2751,6 @@ typedef struct {
     u8 pad_3C[0x4];
 } fn_1_9D420_Object;
 
-typedef struct {
-    char *unk_0;
-    u32 unk_4;
-    void *unk_8;
-} fn_1_9D420_Entry;
 
 typedef struct {
     u8 pad_0[0x24];
@@ -2867,8 +2793,8 @@ void fn_1_9D420(fn_1_9D420_Object *obj, s32 count) {
     void **mta;
 
     fn_80006E10("motion");
-    lbl_1_bss_6EA78 = (u32)fn_1_4630(lbl_801A6410, 0x14, "background.c", 0x8D3);
-    lbl_1_bss_6EA7C = (u32)fn_1_4630(lbl_801A6410, 0x14, "background.c", 0x8D4);
+    lbl_1_bss_6EA78 = (u32)fn_1_4630(__OSCurrHeap, 0x14, "background.c", 0x8D3);
+    lbl_1_bss_6EA7C = (u32)fn_1_4630(__OSCurrHeap, 0x14, "background.c", 0x8D4);
     for (i = 0; i < count; i++, obj++) {
         if ((obj->unk_0 & 0x1000) && obj->unk_38 != NULL) {
             for (j = 0; j < 5; j++) {
@@ -2886,7 +2812,7 @@ void fn_1_9D420(fn_1_9D420_Object *obj, s32 count) {
                         if (fn_1_45730(path, info) != 0) {
                             skl_size = fn_1_45B2C(info);
                             skl_size = (skl_size + 0x1F) & ~0x1F;
-                            skl[j] = fn_1_45D0(lbl_801A6410, skl_size, "background.c", 0x8F5);
+                            skl[j] = fn_1_45D0(__OSCurrHeap, skl_size, "background.c", 0x8F5);
                             fn_1_458A0(info, skl[j], skl_size, 0);
                             fn_1_45850(info);
                         }
@@ -2894,7 +2820,7 @@ void fn_1_9D420(fn_1_9D420_Object *obj, s32 count) {
                     if (skl[j] != NULL) {
                         obj->unk_38->unk_0 = j;
                         obj->unk_38->unk_4 =
-                            fn_1_45D0(lbl_801A6410, *(u16 *)skl[j] * 0x18C + 0x70, "background.c", 0x8FC);
+                            fn_1_45D0(__OSCurrHeap, *(u16 *)skl[j] * 0x18C + 0x70, "background.c", 0x8FC);
                         fn_1_4247C(obj->unk_38->unk_4, (u8 *)obj->unk_38->unk_4 + 0x70, skl[j]);
                     }
                     mta = (void **)lbl_1_bss_6EA78;
@@ -2903,7 +2829,7 @@ void fn_1_9D420(fn_1_9D420_Object *obj, s32 count) {
                         if (fn_1_45730(path, info) != 0) {
                             mta_size = fn_1_45B2C(info);
                             mta_size = (mta_size + 0x1F) & ~0x1F;
-                            mta[j] = fn_1_45D0(lbl_801A6410, mta_size, "background.c", 0x907);
+                            mta[j] = fn_1_45D0(__OSCurrHeap, mta_size, "background.c", 0x907);
                             fn_1_458A0(info, mta[j], mta_size, 0);
                             fn_1_45850(info);
                         }
@@ -2942,11 +2868,11 @@ void fn_1_9D77C(Fn1_9D77C_Item *items, s32 count) {
 
     for (i = 0; i < 5; i++) {
         if (lbl_1_bss_6EA78 != 0 && first != 0 && *first != 0) {
-            fn_1_46B4(lbl_801A6410, (void *)*first, "background.c", 0x922);
+            fn_1_46B4(__OSCurrHeap, (void *)*first, "background.c", 0x922);
             *first = 0;
         }
         if (lbl_1_bss_6EA7C != 0 && second != 0 && *second != 0) {
-            fn_1_46B4(lbl_801A6410, (void *)*second, "background.c", 0x923);
+            fn_1_46B4(__OSCurrHeap, (void *)*second, "background.c", 0x923);
             *second = 0;
         }
         first++;
@@ -2958,7 +2884,7 @@ void fn_1_9D77C(Fn1_9D77C_Item *items, s32 count) {
         if ((items->flags & 0x1000) != 0 &&
             items->link != 0 &&
             ((Fn1_9D77C_Link *)items->link)->value != 0) {
-            fn_1_46B4(lbl_801A6410, (void *)((Fn1_9D77C_Link *)items->link)->value, "background.c", 0x92b);
+            fn_1_46B4(__OSCurrHeap, (void *)((Fn1_9D77C_Link *)items->link)->value, "background.c", 0x92b);
             ((Fn1_9D77C_Link *)items->link)->value = 0;
         }
         i++;
@@ -2966,11 +2892,11 @@ void fn_1_9D77C(Fn1_9D77C_Item *items, s32 count) {
     }
 
     if (lbl_1_bss_6EA78 != 0) {
-        fn_1_46B4(lbl_801A6410, (void *)lbl_1_bss_6EA78, "background.c", 0x92e);
+        fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_6EA78, "background.c", 0x92e);
         lbl_1_bss_6EA78 = 0;
     }
     if (lbl_1_bss_6EA7C != 0) {
-        fn_1_46B4(lbl_801A6410, (void *)lbl_1_bss_6EA7C, "background.c", 0x92f);
+        fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_6EA7C, "background.c", 0x92f);
         lbl_1_bss_6EA7C = 0;
     }
 }
@@ -3058,13 +2984,6 @@ void fn_1_9D9E4(void) {
         i++;
     }
 }
-/* WARNING: compiler-diff device, not original code. Layout stub for .rodata 0x4264..0x4280: aggregate
- * templates of a function the link stripped (no retail code reads them); it sits ahead of fn_1_9DB04's own literals. */
-static void background_layout_rodata_4264(volatile u32 *o) { /* volatile keeps the copy and its template */
-    u32 t[7] = {0x00FF00FF, 0, 0, 0, 0, 0, 0};
-    o[0] = t[0];
-    o[1] = t[6];
-}
 
 void fn_1_9DB04(void) {
     static BackgroundCurveKey keys[5] = {
@@ -3074,12 +2993,14 @@ void fn_1_9DB04(void) {
         {1, 6.0f, -60.0f, 54.54546f, 54.54546f},
         {1, 6.1f, 0.0f, 0.0f, 0.0f},
     };
+    /* REVIEW NOTE: these three locals are inferred from the unread initialisers at .rodata 0x4264 (a green, two zero points). */
+    GXColor color = {0, 255, 0, 255};
+    Vec start = {0.0f, 0.0f, 0.0f};
+    Vec end = {0.0f, 0.0f, 0.0f};
     f32 v[3];
     f32 arr[30];
     s16 angle;
     s32 i;
-    struct { s32 value; } j;
-    f32 zero;
     f32 x;
 
     if ((s32)lbl_1_data_2A7E0.unk_74 != 0) {
@@ -3087,15 +3008,15 @@ void fn_1_9DB04(void) {
         if (x > keys[4].time) {
             lbl_1_data_2A7E0.unk_74 = 0;
         }
-        angle = (s16)(fn_1_9E14C(5, keys, x) * 182.04445f);
+        angle = (s16)(fn_1_9E14C(x, 5, keys) * 182.04445f);
 #if VERSION == VERSION_JPN
         /* GFZJ01 has no fn_1_3FC48 gate on this trigger. */
         if (3.0 == x && (s16)fn_1_3F0C8() == 0x28) {
-            fn_1_A2D84(0xa9091700);
+            sound_se_play(0xa9091700);
         }
 #else
         if (3.0 == x && (s16)fn_1_3F0C8() == 0x28 && fn_1_3FC48() == 0) {
-            fn_1_A2D84(0xa9091700);
+            sound_se_play(0xa9091700);
         }
 #endif
     } else {
@@ -3132,16 +3053,15 @@ void fn_1_9DB04(void) {
         }
     }
 
-    zero = 0.0f;
     if (lbl_1_data_2A7E0.unk_80 != 0 && (s32)lbl_1_data_2A7E0.unk_74 != 0) {
-        for (j.value = 0; j.value < (s8)lbl_1_data_2A7E0.unk_70; j.value++) {
-            if (arr[j.value] <= zero) {
+        for (i = 0; i < (s8)lbl_1_data_2A7E0.unk_70; i++) {
+            if (arr[i] <= 0.0f) {
                 continue;
             }
-            lbl_8006DFE8((Fn183D28Vec3 *)(lbl_1_data_2A7E0.unk_78 + ((0x30) * j.value)));
+            lbl_8006DFE8((Fn183D28Vec3 *)(lbl_1_data_2A7E0.unk_78 + ((0x30) * i)));
             lbl_8006E0B4(0.0f, 0.05f, 2.75f);
             mathutil_mtxA_rotate_x(angle);
-            fn_1_55FF0(arr[j.value]);
+            fn_1_55FF0(arr[i]);
             fn_1_555D0((Sig_fn_1_555D0_Object *)lbl_1_data_2A7E0.unk_80);
         }
     }

@@ -75,9 +75,9 @@ class Reader132(base.SnapshotReader):
         count = struct.unpack_from("<h", header, 0x18)[0]
         if count < 0 or count > 32767:
             raise base.SnapshotError(f"invalid neighbor count {count} at 0x{address:08x}")
-        nd = self._read(address + 0x1A, count * 2)
+        nd = self._read(address + 0x1A, count * 2) if count else b""
         return {"address": f"0x{address:08x}", "next": struct.unpack_from("<I", header, 0)[0],
-                "object": f"0x{struct.unpack_from('<I', header, 4)[0]:08x}", "spill_cost": struct.unpack_from("<i", header, 8)[0],
+                "object": f"0x{struct.unpack_from('<I', header, 4)[0]:08x}", "word_08": f"0x{struct.unpack_from('<I', header, 8)[0]:08x}",
                 "virtual_register": struct.unpack_from("<h", header, 0x10)[0], "degree": struct.unpack_from("<h", header, 0x12)[0],
                 "physical_register": struct.unpack_from("<h", header, 0x14)[0], "flags": struct.unpack_from("<H", header, 0x16)[0],
                 "neighbors": [struct.unpack_from("<h", nd, i * 2)[0] for i in range(count)]}
@@ -86,17 +86,14 @@ class Reader132(base.SnapshotReader):
         return None
 
     def object_name(self, address):
-        """The C name of a compiler object (named local or parameter), or '' for a temp."""
+        """The C name of a compiler object: object+0x0A points at its hash entry, name at +0x0A."""
         if not address:
             return ""
         try:
-            data = self.u32(address + 0x0A)
-            raw = self._read(data, 64) if data else b""
+            entry = struct.unpack("<I", self._read(address + 0x0A, 4))[0]
+            return self.c_string(entry + 0x0A, 128) if entry else ""
         except Exception:
             return ""
-        import re as _re
-        m = _re.search(rb"[ -~]{2,}", raw[10:])
-        return m.group(0).decode() if m else ""
 
     def coloring_snapshot(self, reg_class, simplify_stack, program_counter=0):
         snap = super().coloring_snapshot(reg_class, simplify_stack, program_counter)
@@ -114,15 +111,24 @@ def _write(path, data):
 
 
 class Session:
-    def __init__(self, output):
+    CLASS_MAP = {CLASS_GPR: (0, "gpr"), CLASS_FPR: (1, "fpr")}
+
+    def __init__(self, output, function=""):
         self.output = Path(output); self.output.mkdir(parents=True, exist_ok=True)
-        self.index = 0; self.attempt = 0; self.stack = 0
+        self.index = 0; self.attempts = {}; self.stack = 0
+        self.function = function; self.active = False; self.pending = None
         inf = gdb.selected_inferior()
         self.reader = Reader132(lambda a, n: bytes(inf.read_memory(a, n)))
 
     def allocate(self):
-        self.index += 1; self.attempt = 0
+        esp = int(gdb.parse_and_eval("$esp")) & 0xFFFFFFFF
+        name = self.reader.object_name(self.reader.u32(esp + 4))
+        self.active = not self.function or name == self.function
+        if not self.active:
+            return
+        self.index += 1; self.attempts = {}; self.pending = None
         pc = int(gdb.parse_and_eval("$pc"))
+        (self.output / f"function-{self.index:04d}.txt").write_text(name + "\n")
         snap = self.reader.snapshot(0, pc)
         _write(self.output / f"allocator-{self.index:04d}.json", snap)
         _write(self.output / f"pcode-{self.index:04d}-scheduled.json", self.reader.pcode_stage("scheduled", pc))
@@ -130,31 +136,32 @@ class Session:
 
     def select(self):
         cls = self.reader.u8(0x5E931F)
-        if cls != CLASS_GPR:
+        if not self.active or cls not in self.CLASS_MAP:
             return
-        self.attempt += 1
-        esp = int(gdb.parse_and_eval("$esp"))
+        reg_class, key = self.CLASS_MAP[cls]
+        attempt = self.attempts.get(key, 0) + 1
+        self.attempts[key] = attempt
+        esp = int(gdb.parse_and_eval("$esp")) & 0xFFFFFFFF
         self.stack = self.reader.u32(esp + 4)
-        snap = self.reader.coloring_snapshot(0, self.stack, int(gdb.parse_and_eval("$pc")))
-        _write(self.output / f"coloring-{self.index:04d}-gpr-{self.attempt:02d}-before.json", snap)
-        ret = self.reader.u32(esp)
-        ReturnBreakpoint(ret, self)
-        print(f"captured coloring {self.index} attempt {self.attempt} before: {len(snap['nodes'])} nodes, {len(snap['simplify_order'])} in simplify order")
+        snap = self.reader.coloring_snapshot(reg_class, self.stack, int(gdb.parse_and_eval("$pc")))
+        _write(self.output / f"coloring-{self.index:04d}-{key}-{attempt:02d}-before.json", snap)
+        self.pending = (reg_class, key, attempt)
+        print(f"captured coloring {self.index} {key} attempt {attempt} before: {len(snap['nodes'])} nodes, {len(snap['simplify_order'])} in simplify order")
 
     def select_done(self):
-        snap = self.reader.coloring_snapshot(0, self.stack, int(gdb.parse_and_eval("$pc")))
-        _write(self.output / f"coloring-{self.index:04d}-gpr-{self.attempt:02d}-after.json", snap)
+        if not (self.active and self.pending):
+            return
+        reg_class, key, attempt = self.pending
+        self.pending = None
+        snap = self.reader.coloring_snapshot(reg_class, self.stack, int(gdb.parse_and_eval("$pc")))
+        _write(self.output / f"coloring-{self.index:04d}-{key}-{attempt:02d}-after.json", snap)
 
     def final(self):
+        if not self.active:
+            return
+        self.active = False
         _write(self.output / f"pcode-{self.index:04d}-final.json", self.reader.pcode_stage("final", int(gdb.parse_and_eval("$pc"))))
         print(f"captured final PCode {self.index}")
-
-
-class ReturnBreakpoint(gdb.Breakpoint):
-    def __init__(self, address, session):
-        super().__init__(f"*{address:#x}", temporary=True, internal=True); self.session = session
-    def stop(self):
-        self.session.select_done(); return False
 
 
 class HookBreakpoint(gdb.Breakpoint):
@@ -169,13 +176,15 @@ class HookBreakpoint(gdb.Breakpoint):
 
 
 class Mwcc132Capture(gdb.Command):
-    """mwcc132-capture OUTPUT_DIR"""
+    """mwcc132-capture OUTPUT_DIR [FUNCTION]"""
     def __init__(self):
         super().__init__("mwcc132-capture", gdb.COMMAND_USER)
     def invoke(self, argument, from_tty):
-        s = Session(argument.strip())
+        args = argument.split()
+        s = Session(args[0], args[1] if len(args) > 1 else "")
         HookBreakpoint(0x5077B0, s, "allocate")
         HookBreakpoint(0x507A30, s, "select")
+        HookBreakpoint(0x507896, s, "select_done")  # the coordinator's only SelectColors call returns here
         HookBreakpoint(0x433FC8, s, "final")  # reconvergence after the FINAL CODE dump block
         print("mwcc132 capture armed")
 

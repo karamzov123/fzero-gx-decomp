@@ -3,12 +3,11 @@
 /* sfd_pl2.c (CRI SFD): standby, pause and channels. The library is compiled with deferred inlining, so
  * this file is in the opposite order of the retail code. */
 
-extern void fn_12_2DFF0(SfdHandle *handle, int state); /* SFTIM_Pause */
+extern void SFTIM_Pause(SfdHandle *handle, int state); /* SFTIM_Pause */
 
-int fn_12_2ADDC(SfdHandle *handle, int state);
+int SFPL2_Pause(SfdHandle *handle, int state);
 
-/* SFD_GetPaStat */
-int fn_12_2B138(SfdHandle *handle) {
+int SFD_GetPaStat(SfdHandle *handle) {
     if (fn_12_24990(handle) != 0) {
         fn_12_24A88(0, 0xFF000141);
         return 0;
@@ -16,8 +15,7 @@ int fn_12_2B138(SfdHandle *handle) {
     return handle->paused;
 }
 
-/* SFD_Pause */
-int fn_12_2AF5C(SfdHandle *handle, int pause) {
+int SFD_Pause(SfdHandle *handle, int pause) {
     int paused;
     int transition;
     int result;
@@ -39,7 +37,7 @@ int fn_12_2AF5C(SfdHandle *handle, int pause) {
         }
     }
     handle->paused = pause;
-    result = fn_12_2ADDC(handle, transition);
+    result = SFPL2_Pause(handle, transition);
     handle->server_request = 1;
     return result;
 }
@@ -51,8 +49,8 @@ static int sfpl2_PauseSub(SfdHandle *handle, int state) {
     if (handle->requested_state != 3 && handle->requested_state != 4) {
         result = 0;
     } else {
-        fn_12_2DFF0(handle, state);
-        error = fn_12_2F210(handle, 7, 8, state, 0);
+        SFTIM_Pause(handle, state);
+        error = SFTRN_CallTrtTrif(handle, 7, 8, state, 0);
         result = 0;
         if (error != 0) {
             result = error;
@@ -61,8 +59,7 @@ static int sfpl2_PauseSub(SfdHandle *handle, int state) {
     return result;
 }
 
-/* SFPL2_Pause */
-int fn_12_2ADDC(SfdHandle *handle, int state) {
+int SFPL2_Pause(SfdHandle *handle, int state) {
     int result = 0;
 
     switch (state) {
@@ -85,8 +82,7 @@ int fn_12_2ADDC(SfdHandle *handle, int state) {
     return result;
 }
 
-/* SFD_Standby */
-int fn_12_2AD88(SfdHandle *handle) {
+int SFD_Standby(SfdHandle *handle) {
     if (fn_12_24990(handle) != 0) {
         return fn_12_24A88(0, 0xFF000143);
     }
@@ -94,26 +90,23 @@ int fn_12_2AD88(SfdHandle *handle) {
     return 0;
 }
 
-/* SFPL2_Standby */
-int fn_12_2AD78(SfdHandle *handle) {
+int SFPL2_Standby(SfdHandle *handle) {
     handle->requested_state = 3;
     return 0;
 }
 
-/* SFD_SetAudioCh */
-int fn_12_2AD10(SfdHandle *handle, int channel) {
+int SFD_SetAudioCh(SfdHandle *handle, int channel) {
     if (fn_12_24990(handle) != 0) {
         return fn_12_24A88(0, 0xFF000145);
     }
-    fn_12_2D7DC(handle, 0x1E, channel);
+    SFSET_SetCond(handle, 0x1E, channel);
     return 0;
 }
 
-/* SFD_SetVideoCh */
-int fn_12_2ACA8(SfdHandle *handle, int channel) {
+int SFD_SetVideoCh(SfdHandle *handle, int channel) {
     if (fn_12_24990(handle) != 0) {
         return fn_12_24A88(0, 0xFF000146);
     }
-    fn_12_2D7DC(handle, 0x1D, channel);
+    SFSET_SetCond(handle, 0x1D, channel);
     return 0;
 }

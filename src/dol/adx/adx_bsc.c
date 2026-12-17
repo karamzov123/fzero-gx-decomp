@@ -1,5 +1,6 @@
 #include "types.h"
-#pragma use_lmw_stmw on
+#include "msl/string.h"
+#include "msl/stdio.h"
 
 typedef void (*AdxGetWriteInfo)(void *, s32 *, s32 *, s32 *);
 typedef void (*AdxAddWriteInfo)(void *, s32, s32);
@@ -241,8 +242,6 @@ extern void ADXPD_SetCoef(void *expander, s32 sample_rate, s32 coefficient);
 extern void ADXPD_Destroy(void *expander);
 extern void *ADXPD_Create(void);
 extern void ADXPD_Init(void);
-extern void *memset(void *destination, int value, unsigned long size);
-extern int sprintf(char *buffer, const char *format, ...);
 extern s32 ADXB_CheckSpsd(void *arg0);
 struct fn_800462F8_Arg0;
 struct SpsdHeader;

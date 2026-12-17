@@ -18,12 +18,21 @@ PATTERNS = {
     'addr_to_int': re.compile(r'\(\s*(?:u32|s32|int|unsigned int|unsigned long|long)\s*\)\s*&'),
     'unk_views': re.compile(r'\*\s*\(\s*[A-Za-z_]\w*\s*\*+\s*\)\s*&[^;]*?\bunk_'),
     'devices': re.compile(r'WARNING: compiler-diff device'),
+    'lost_code': re.compile(r'STRIPPED-FUNCTION STAND-IN'),  # docs/LOST_CODE.md: not devices (owner, 2026-12-17)
     'pragma_setters': re.compile(r'^\s*#pragma\s+(?:opt_\w+|optimization_level|scheduling|peephole|'
                                  r'global_optimizer|optimize_for_size|fp_contract|inline_depth|auto_inline)'
                                  r'\s+(?:on|off|\d+)\b', re.M),
     'scaffolding': re.compile(r'\b(?:fzgx_obj_\w+|\w+__fzgx_offset_\w+)'),
     'primer': re.compile(r'\.fzgxpool'),
     'noprologue': re.compile(r'/\* fzgx:begin \S+ noprologue'),
+    # R5 review queues (REL game code), wider than unk_views/addr_to_int: a dereference of a cast at a
+    # constant offset (`*(u32 *)(p + 0x38)`, `*(f32 *)((u8 *)obj + 8)`) is a byte-offset view of a layout
+    # that is not typed yet; a cast of an address or a pointer-typed expression to an integer type
+    # holds a pointer in an integer. Both break a port to another pointer size or byte order. Some
+    # sites are legitimate (byte buffers, file formats); these are queues, not certified defects.
+    'offset_views': re.compile(r'\*\s*\(\s*(?:const\s+|volatile\s+)*[A-Za-z_]\w*\s*\*+\s*\)\s*'
+                               r'\([^;]{0,120}?[+-]\s*(?:0x[0-9A-Fa-f]+|\d+)\s*\)'),
+    'ptr_to_int': re.compile(r'\(\s*(?:u32|s32|int)\s*\)\s*(?:\(\s*void\s*\*\s*\)|&|lbl_\w+\s*[.\-])'),
 }
 
 
@@ -96,7 +105,7 @@ def measure(tree):
         text = tree.read(path) or ''
         rel = path.startswith('src/rel/')
         for k, pat in PATTERNS.items():
-            if k in ('hw_literals', 'intrinsics', 'addr_to_int', 'unk_views') and not rel:
+            if k in ('hw_literals', 'intrinsics', 'addr_to_int', 'unk_views', 'offset_views', 'ptr_to_int') and not rel:
                 continue
             if k == 'scaffolding':
                 continue

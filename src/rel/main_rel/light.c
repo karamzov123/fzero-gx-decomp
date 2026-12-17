@@ -1,18 +1,8 @@
 #include "types.h"
+#include "game/light.h"
+#include "dolphin/os/OSError.h"
 #include "ppc_intrinsics.h"
 
-/* A light definition (0x34 bytes): position, direction, two colours and the spot/distance setup. */
-typedef struct {
-    f32 pos[3];
-    f32 dir[3];
-    u8 color[4];
-    u8 ambient[4];
-    u8 kind;
-    f32 distance;
-    f32 brightness;
-    f32 unk_2C;
-    f32 cutoff;
-} LightDef;
 
 /* A light definition with the definition it is used with. */
 typedef struct {
@@ -38,7 +28,6 @@ typedef struct {
     u16 lights[8];
 } LightSet;
 
-extern void OSPanic(const char *file, int line, const char *msg, ...);
 extern void fn_800793D4(void *dst, int value, u32 size);
 extern void GXLoadLightObjImm(void *obj, u32 mask);
 extern void fn_80074D28(void *spec);
@@ -170,7 +159,7 @@ void fn_1_7BA48(u8 *buf) {
     lbl_1_bss_6D7E0 = 0;
 }
 
-void fn_1_7BAF8(u8 *buf) {
+void LightMain(u8 *buf) {
     int i;
 
     fn_800793D4(buf, 0, lbl_1_bss_6D7B0 + lbl_1_bss_6D7B4 + lbl_1_bss_6D7B8);

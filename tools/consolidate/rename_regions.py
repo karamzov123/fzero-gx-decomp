@@ -9,7 +9,7 @@ units.json from git HEAD with only the renames (names and the moved `dol/<old>.c
 requires the result to hold the same units as the rename produced (keeping HEAD's
 `matching_for`, which the rename narrows to GFZE01 on units it re-saves, and HEAD's pool keys,
 which it leaves under their old names), renames `main:<old>` data-import provenance keys, and renames the
-symbols in config/GFZJ01|GFZP01/**/symbols.txt and state/tumap/*.json.
+symbols in config/GFZJ01|GFZP01/**/symbols.txt, their tus.json and state/tumap/*.json.
 """
 import json, pathlib, re, subprocess, sys
 
@@ -23,7 +23,10 @@ def main():
     text = word.sub(lambda m: names[m[1]], head)
     # the rename re-saves some units with "matching_for": ["GFZE01"]; HEAD's versions stand
     # and renames pool values but not pool keys (the unit's own definitions, renamed in its source)
-    key = lambda u: json.dumps({k: v for k, v in u.items() if k not in ('matching_for', 'pool')}, sort_keys=True)
+    # and leaves the region symbol lists of split_resize_for/split_next_for under their old names, which the
+    # word substitution here renames with the region symbol files below
+    key = lambda u: json.dumps({k: v for k, v in u.items()
+                                if k not in ('matching_for', 'pool', 'split_resize_for', 'split_next_for')}, sort_keys=True)
     now = json.load(open('config/GFZE01/units.json'))
     if sorted(map(key, json.loads(text))) != sorted(map(key, now)):
         raise SystemExit('units.json: the rename changed more than names; inspect it by hand')
@@ -48,7 +51,8 @@ def main():
     if moved:
         imports.write_text(json.dumps(prov, indent=2, sort_keys=True) + '\n')
         print('renamed', moved, 'provenance keys')
-    for path in pathlib.Path('state/tumap').glob('*.json'):
+    for path in [*pathlib.Path('state/tumap').glob('*.json'),
+                 *(q for v in VERSIONS for q in pathlib.Path('config', v).rglob('tus.json'))]:
         old = path.read_text()
         new = re.sub(r'"(\w+)"', lambda m: '"' + names.get(m[1], m[1]) + '"', old)
         if new != old:

@@ -232,11 +232,13 @@ typedef struct MwsInitParam {
 extern int lbl_12_bss_1B9DC; /* mwsfd_init_flag */
 
 void MWSFSVM_Error(const char *format, ...);
-MwsLibraryWork *fn_12_38DBC(void);      /* MWSFLIB_GetLibWorkPtr */
-int fn_12_38A0C(int error);             /* MWSFLIB_SetErrCode */
-int fn_12_3A36C(MwsPlayer *player);     /* MWSFD_IsEnableHndl */
-void fn_12_3A3CC(MwsPlayer *player, int condition, int value); /* MWSFD_SetCond */
-SfdHandle *fn_12_3A7D8(MwsPlayer *player); /* mwPlyGetSfdHn */
+MwsLibraryWork *MWSFLIB_GetLibWorkPtr(void);      /* MWSFLIB_GetLibWorkPtr */
+int MWSFLIB_SetErrCode(int error);             /* MWSFLIB_SetErrCode */
+int MWSFD_IsEnableHndl(MwsPlayer *player);     /* MWSFD_IsEnableHndl */
+void MWSFD_SetCond(MwsPlayer *player, int condition, int value); /* MWSFD_SetCond */
+SfdHandle *mwPlyGetSfdHn(MwsPlayer *player); /* mwPlyGetSfdHn */
+void mwSfdStopDec(MwsPlayer *player); /* mwSfdStopDec */
+void mwSfdPause(MwsPlayer *player, int paused);
 void mwSfdDestroy(void *handle);
 
 #endif

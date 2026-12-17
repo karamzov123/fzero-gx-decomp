@@ -1,11 +1,12 @@
 #include "types.h"
+#include "dolphin/vi.h"
+#include "msl/string.h"
+#include "dolphin/os/OSError.h"
 #include "version.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/reset.h"
 
 extern s32 fn_1_B7E48(void);
-extern void VIWaitForRetrace(void);
-extern void VISetBlack(int arg0);
 extern void fn_8006B224(void);
 extern void fn_8006FFCC(int arg0);
 extern void fn_8006FDEC(void);
@@ -13,15 +14,10 @@ extern void fn_8006FEFC(void);
 extern void OSSetSaveRegion(void *arg0, void *arg1);
 extern void fn_1_C37A0(void);
 extern void fn_1_F7578(void);
-extern void fn_1_A0AA4(void);
-extern void fn_1_A02F0(void);
+extern void sound_scene_end(void);
+extern void sound_system_shutdown(void);
 extern void OSResetSystem(int reset, u32 reset_code, int force);
-extern int OSPanic(void *arg0, int arg1, ...);
-extern void *memset(void *dest, int value, unsigned long size);
-extern void *memcpy(void *dest, const void *src, unsigned long size);
 extern u8 lbl_801A66B0[4];
-extern const f64 lbl_1_rodata_6160;
-extern const f64 lbl_1_rodata_6158;
 extern int OSGetResetSwitchState(void);
 extern int fn_1_A6F2C(void);
 extern int fn_80006AF4(void);
@@ -57,8 +53,8 @@ void fn_1_D3214(void) {
             fn_1_C37A0();
             fn_1_F7578();
             fn_8006B224();
-            fn_1_A0AA4();
-            fn_1_A02F0();
+            sound_scene_end();
+            sound_system_shutdown();
             fn_8006FFCC(0);
             fn_8006FDEC();
             fn_8006FEFC();
@@ -90,7 +86,7 @@ void fn_1_D332C(u16 *data) {
         state->unk_9 = 1;
     }
 
-    if (state->unk_A > lbl_1_rodata_6158) {
+    if (state->unk_A > 30.0) {
         state->unk_0 = 1;
     }
 
@@ -146,8 +142,8 @@ void fn_1_D3474(void) {
         fn_1_C37A0();
         fn_1_F7578();
         fn_8006B224();
-        fn_1_A0AA4();
-        fn_1_A02F0();
+        sound_scene_end();
+        sound_system_shutdown();
         fn_8006FFCC(0);
         fn_8006FDEC();
         fn_8006FEFC();

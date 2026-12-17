@@ -5,7 +5,7 @@
 #include "dolphin/arc.h"
 #include "rel/main_rel/globals.h"
 
-// Each 0x6C-byte slot embeds the handle initialized by fn_8006A3DC.
+// Each 0x6C-byte slot embeds the handle initialized by ARCInitHandle.
 typedef struct ArchiveEntry {
     s32 active;
     u8 pad_4[0x48];

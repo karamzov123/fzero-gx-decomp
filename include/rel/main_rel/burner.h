@@ -31,17 +31,6 @@ extern Obj_1_data_27DE0 lbl_1_data_27DE0;
 // lbl_1_bss_384B4: .bss size 0x4, 4 refs from burner.c
 extern u32 lbl_1_bss_384B4;
 
-// lbl_1_data_2B0D4: .data size 0x70, 4 refs from burner.c (own data block)
-#ifndef FZGX_TYPEDEF_Obj_1_data_2B0D4
-#define FZGX_TYPEDEF_Obj_1_data_2B0D4
-typedef struct {
-    u8 pad_0[0xA];
-    s16 unk_A;  // 1 loads, 0 stores
-    u8 pad_C[0x64];
-} Obj_1_data_2B0D4;
-#endif
-extern Obj_1_data_2B0D4 lbl_1_data_2B0D4;
-
 // lbl_1_bss_6EA08: .bss size 0x4, 3 refs from burner.c
 extern u32 lbl_1_bss_6EA08;
 
@@ -74,15 +63,14 @@ typedef struct {
 #endif
 extern Obj_1_bss_84 lbl_1_bss_84;
 
-// lbl_1_data_2B144: .data size 0x18, 2 refs from burner.c (own data block)
-extern u8 lbl_1_data_2B144[0x18];
-
 // fn_1_13EE60 copies 0xB4-byte records for the 41 built-in machine indices.
 // Each name field is independently bound by a retail ADDR32 relocation.
 typedef struct {
     const char *name;
-    f32 unk_4;  // 2 loads, 0 stores
-    u8 fields_8[0xAC];  // Remaining field types are not yet recovered.
+    f32 unk_4;  // weight (kg)
+    f32 stats_8[16];
+    u8 grades_48[4];
+    f32 stats_4C[26];
 } MachineParameterRecord;
 
 // lbl_1_data_28060: .data size 0x2060, 2 refs from burner.c (own data block)
@@ -113,6 +101,6 @@ extern u8 lbl_1_data_2AB54[0x58];
 extern u8 lbl_1_data_2AA24[0x58];
 
 // lbl_1_data_2BD54: .data size 0xA68, 1 refs from burner.c (own data block)
-extern u8 lbl_1_data_2BD54[0xA68];
+extern char *lbl_1_data_2BD54[111][6];
 
 #endif  // REL_MAIN_REL_BURNER_H

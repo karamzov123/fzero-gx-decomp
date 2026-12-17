@@ -1,19 +1,23 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "ppc_intrinsics.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dol/gxutil.h"
+#include "dolphin/os/OSCache.h"
+#include "dol/mathutil.h"
+#include "dolphin/os/OSError.h"
+#include "rel/main_rel/heap.h"
 #include "version.h"
 #include "types.h"
+#include "game/vec3.h"
 #include "font.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/screen_effect.h"
 #include "dolphin/hw_regs.h"
 #include "dolphin/GXVert.h"
+#include "game/rand.h"
 
 
 
-
-typedef struct {
-    f32 x, y, z;
-} Vec3;
 
 typedef struct fn_1_76650_ScreenEffect {
     u8 pad_00[0xa0];
@@ -257,16 +261,14 @@ typedef struct Node {
     u32 count;
     Elem *elems;
 } Node;
-extern void OSPanic(const char *file, int line, const char *msg, ...);
 extern void fn_1_76650(fn_1_76650_ScreenEffect *effect);
 extern void fn_1_4E500(void);
 extern void fn_1_4E638(s32 arg);
 extern void fn_1_4E6F4(void);
 extern void fn_1_72980(Fn_1_72980_Obj *arg0);
 extern void * fn_1_729F8(struct fn_1_729F8_Arg0 *);
-extern void fn_80073778(void *obj, s32 index);
-extern f32 *lbl_801A6D00;
-extern u32 lbl_801A66A0;
+#include "mathutil_data.h"
+#include "game/game_main.h"
 extern void fn_1_75D84(const f32 *pos, const fn_1_75D84_Rect *rect, fn_1_75D84_Size *size);
 extern void fn_1_761B8(struct fn_1_761B8_Arg0 *, u32);
 extern void fn_1_76C60();
@@ -274,50 +276,21 @@ extern void fn_1_76EB8(void);
 extern void fn_1_77200();
 extern void fn_1_77C5C(const f32 *pos, const fn_1_77C5C_Rect *rect, const fn_1_77C5C_Size *size);
 extern void fn_1_4E220(FontDrawPacket *packet, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
-extern void lbl_8006D758(void);
-extern void lbl_8006D784(void *);
-extern void lbl_8006E1B0(void *, void *);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void GXSetTevColor(u32, void *);
 extern void GXSetTevColorS10(u32, void *);
-extern void fn_800720B0(s32 arg0);
-extern void fn_8007245C(u32 value);
-extern void fn_800724C8(void);
 extern void fn_80072808(void);
-extern void fn_80072864(u32 arg0);
-extern void fn_800728A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void fn_800729B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern void fn_80072AB0(s32 arg0, s32 arg1, s32 arg2);
-extern void fn_80072C24(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern void fn_80072CC4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern void fn_80072D64(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5);
-extern void fn_80072E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5);
-extern void fn_80072EDC(s32 arg0, s32 arg1);
-extern void fn_800734A8(u32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void fn_800735C8(s32 index, s32 value);
-extern void fn_80073620(s32 index, s32 value);
-extern void fn_80073678(u32 arg0);
 extern void fn_800736C0(u32,void *);
-extern void fn_80073898(u32 arg0);
 extern void fn_800738E0(s32 arg0, s32 arg1, s32 arg2);
 extern void fn_800739E0(s32 index, s32 arg1, s32 arg2);
 extern void fn_80073A58(int index, void *arg, s8 value);
-extern void fn_80073C6C(s32 index);
 extern void fn_80073D60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern void fn_800745A4(u32 arg0, s32 arg1, s32 arg2, u32 arg3, u32 arg4, u32 arg5);
-extern void fn_80074660(u32 arg0);
-extern void fn_80074788(u32 arg0);
-extern void fn_800747D0(u32 arg0, u32 arg1, s32 arg2, s32 arg3, u32 arg4, s32 arg5, s32 arg6);
-extern void fn_80074918(u8 arg0, s32 arg1, u8 arg2);
-extern void GXLoadTexMtxImm(void *, u32, u32);
 extern void GXSetAlphaCompare(s32, s32, s32, s32, s32);
 extern u16 fn_1_A5DB0(void);
-extern void GXBegin(u32 type, u32 vtxfmt, u16 nverts);
-extern void DCInvalidateRange(struct Sig_fn_8004E278_fn_8004E278_Arg0 *, u32);
 extern void fn_1_76448(struct fn_1_76448_Arg0 *, u32);
 extern void fn_1_7880C(void);
 extern void fn_1_788B0();
-extern void GXInvalidateTexAll(void);
 extern u32 GXCopyTex(u32, u32);
 extern void fn_80074300();
 extern void fn_80074438(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
@@ -329,33 +302,21 @@ extern void fn_1_76A94(struct fn_1_76A94_Obj *, u8);
 extern void fn_1_76DBC(void);
 extern u16 fn_1_A5D9C(void);
 extern u32 GXGetTexBufferSize(u16, u16, u32, Sig_GXGetTexBufferSize_GXBool, u8);
-extern u32 lbl_801A6410;
-extern int OSSetCurrentHeap(int heap);
-extern s32 fn_1_45D0();
 extern void GXInitTexObj(Sig_GXInitTexObjLOD_GXTexObj *obj, void *image, u16 width, u16 height, Sig_GXInitTexObj__GXTexFmt format, Sig_GXInitTexObj__GXTexWrapMode wrap_s, Sig_GXInitTexObj__GXTexWrapMode wrap_t, u8 mipmap);
 extern void GXInitTexObjLOD(Sig_GXInitTexObjLOD_GXTexObj *obj, Sig_GXInitTexObjLOD_GXTexFilter min_filt, Sig_GXInitTexObjLOD_GXTexFilter mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, Sig_GXInitTexObjLOD_GXBool bias_clamp, Sig_GXInitTexObjLOD_GXBool do_edge_lod, Sig_GXInitTexObjLOD_GXAnisotropy max_aniso);
-extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
 extern u32 lbl_801A63C0;
-extern void GXSetViewport(f32 left, f32 top, f32 width, f32 height, f32 near_z, f32 far_z);
-extern void GXGetViewportv(f32* out);
 extern void fn_1_77238(void);
 extern void fn_1_772E0(void);
 extern void fn_1_77384(fn_1_77384_Work *work);
 extern s32 lbl_8006D2AC(f32);
 extern f32 lbl_8006D188(s32);
 extern s32 lbl_8006D3D0(f32 x);
-extern f32 lbl_8006D21C(s32);
-extern void DCFlushRange(void *, u32);
 extern Sig_GXInitTexObj__GXTexFmt GXGetTexObjFmt(Sig_GXInitTexObjLOD_GXTexObj *obj);
 extern u16 GXGetTexObjHeight(Sig_GXInitTexObjLOD_GXTexObj *obj);
 extern u16 GXGetTexObjWidth(Sig_GXInitTexObjLOD_GXTexObj *obj);
 extern void *GXGetTexObjData(Sig_GXInitTexObjLOD_GXTexObj *obj);
 extern void fn_1_9E598(Node *node);
 extern u8 fn_1_7879C(u32);
-extern void fn_80072558(void);
-extern u32 lbl_8006DCA4(void);
-extern void lbl_8006E0A4(void *);
-extern void lbl_8006E13C(void *);
 extern void GXDrawSphere(u8 numMajor, u8 numMinor);
 extern void fn_1_727BC(u8 slot, u8 index);
 extern s32 fn_8006FDEC(void);
@@ -389,24 +350,23 @@ static Elem sGridElems[66];
 static u32 sGridAlpha[66];
 
 
-/* WARNING: compiler-diff device, not original code. A function that touches three objects of one section makes
-   MWCC create that section's base object, and section bases take virtual registers in creation order. Retail
-   fn_1_729F8 and fn_1_77C5C need the .bss base created before the .data base (fn_1_727BC) and the .rodata pool
-   base (fn_1_729F8): r31 over r30, the lis temporary in r6, and r6 over r7. No retained function touches three
-   .bss objects before then; the unread word 0x6C8E0 suggests code the link stripped. The three leading `= 0`
-   words keep their definition-order layout, and the link drops .fzgxpool. */
-#pragma section code_type ".fzgxpool"
-static void screen_effect_fzgx_bss_base(void) {
-    volatile u32 s;  /* fzgx-allow: S2 section-base primer sink */
-    s = lbl_1_bss_6C8D8;
-    s = lbl_1_bss_6C8DC;
-    s = lbl_1_bss_6C8E0;
+extern char lbl_1_data_1DAD0[];
+
+/* REVIEW NOTE: inferred. Every region strips this function, but its message ("Can't Double Create Heap") and its size word
+   (0x6C8E0) have no other user, fn_1_72648 frees the block it allocates, and fn_1_769FC and fn_1_76C60 run in the heap it
+   creates. fn_1_D1780 in face.c is its twin for the face windows. The original line numbers are not known. */
+void screen_effect_create_heap(u32 size) {
+    if (lbl_1_bss_6C8DC != 0) {
+        OSPanic((const char *)lbl_1_data_1DAC0, __LINE__, lbl_1_data_1DAD0);
+    }
+    lbl_1_bss_6C8E0 = size;
+    lbl_1_bss_6C8DC = (u32)fn_1_45D0(__OSCurrHeap, size, (const char *)lbl_1_data_1DAC0, __LINE__);
+    lbl_1_bss_6C8E4 = fn_80008F88((void *)lbl_1_bss_6C8DC, (void *)(lbl_1_bss_6C8DC + lbl_1_bss_6C8E0));
 }
-#pragma section code_type ".text"
 
 void fn_1_72648(void) {
     if (lbl_1_bss_6C8DC != 0) {
-        fn_1_46B4(lbl_801A6410, lbl_1_bss_6C8DC, (const char *)lbl_1_data_1DAC0, 0xf9);
+        fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_6C8DC, (const char *)lbl_1_data_1DAC0, 0xf9);
         lbl_1_bss_6C8DC = 0;
     }
 }
@@ -542,22 +502,6 @@ void fn_1_72980(Fn_1_72980_Obj *arg0) {
     }
 }
 
-struct fn_1_729F8_Data {
-    u8 pad_0[0x150];
-    u8 unk_150[4];
-    f32 unk_154;
-    f32 unk_158;
-};
-struct fn_1_729F8_RoData {
-    u32 w0;
-    u32 w1;
-    u32 w2;
-    u32 w3;
-    u32 w4;
-    u32 w5;
-    u32 w6;
-    u32 w7;
-};
 struct fn_1_75D84_Rect;
 struct fn_1_75D84_Size;
 struct fn_1_761B8_Arg0;
@@ -866,18 +810,18 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
         s44 = color84.word;
         GXSetTevColor(1, &s44);
         lbl_8006D758();
-        lbl_801A6D00[3] = 2.0f / arg0->unk_EC;
-        lbl_801A6D00[7] = 2.0f / arg0->unk_EE;
-        GXLoadTexMtxImm(lbl_801A6D00, 30, 1);
-        lbl_801A6D00[3] = 2.0f / arg0->unk_EC;
-        lbl_801A6D00[7] = -2.0f / arg0->unk_EE;
-        GXLoadTexMtxImm(lbl_801A6D00, 33, 1);
-        lbl_801A6D00[3] = -2.0f / arg0->unk_EC;
-        lbl_801A6D00[7] = -2.0f / arg0->unk_EE;
-        GXLoadTexMtxImm(lbl_801A6D00, 36, 1);
-        lbl_801A6D00[3] = -2.0f / arg0->unk_EC;
-        lbl_801A6D00[7] = 2.0f / arg0->unk_EE;
-        GXLoadTexMtxImm(lbl_801A6D00, 39, 1);
+        lbl_801A6D00->mtxA[0][3] = 2.0f / arg0->unk_EC;
+        lbl_801A6D00->mtxA[1][3] = 2.0f / arg0->unk_EE;
+        GXLoadTexMtxImm(lbl_801A6D00->mtxA, 30, 1);
+        lbl_801A6D00->mtxA[0][3] = 2.0f / arg0->unk_EC;
+        lbl_801A6D00->mtxA[1][3] = -2.0f / arg0->unk_EE;
+        GXLoadTexMtxImm(lbl_801A6D00->mtxA, 33, 1);
+        lbl_801A6D00->mtxA[0][3] = -2.0f / arg0->unk_EC;
+        lbl_801A6D00->mtxA[1][3] = -2.0f / arg0->unk_EE;
+        GXLoadTexMtxImm(lbl_801A6D00->mtxA, 36, 1);
+        lbl_801A6D00->mtxA[0][3] = -2.0f / arg0->unk_EC;
+        lbl_801A6D00->mtxA[1][3] = 2.0f / arg0->unk_EE;
+        GXLoadTexMtxImm(lbl_801A6D00->mtxA, 39, 1);
         fn_800724C8();
         fn_8007245C(0x2200);
         fn_80074788(0);
@@ -1108,19 +1052,19 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
         v168[1] = v174[1] = 0.0f;
         v180[1] = v18C[1] = arg0->unk_EE;
         lbl_8006D758();
-        GXLoadTexMtxImm(lbl_801A6D00, 30, 1);
-        lbl_801A6D00[3] = 2.0f / arg0->unk_EC;
-        lbl_801A6D00[7] = 2.0f / arg0->unk_EE;
-        GXLoadTexMtxImm(lbl_801A6D00, 33, 1);
-        lbl_801A6D00[3] = 2.0f / arg0->unk_EC;
-        lbl_801A6D00[7] = -2.0f / arg0->unk_EE;
-        GXLoadTexMtxImm(lbl_801A6D00, 36, 1);
-        lbl_801A6D00[3] = -2.0f / arg0->unk_EC;
-        lbl_801A6D00[7] = -2.0f / arg0->unk_EE;
-        GXLoadTexMtxImm(lbl_801A6D00, 39, 1);
-        lbl_801A6D00[3] = -2.0f / arg0->unk_EC;
-        lbl_801A6D00[7] = 2.0f / arg0->unk_EE;
-        GXLoadTexMtxImm(lbl_801A6D00, 42, 1);
+        GXLoadTexMtxImm(lbl_801A6D00->mtxA, 30, 1);
+        lbl_801A6D00->mtxA[0][3] = 2.0f / arg0->unk_EC;
+        lbl_801A6D00->mtxA[1][3] = 2.0f / arg0->unk_EE;
+        GXLoadTexMtxImm(lbl_801A6D00->mtxA, 33, 1);
+        lbl_801A6D00->mtxA[0][3] = 2.0f / arg0->unk_EC;
+        lbl_801A6D00->mtxA[1][3] = -2.0f / arg0->unk_EE;
+        GXLoadTexMtxImm(lbl_801A6D00->mtxA, 36, 1);
+        lbl_801A6D00->mtxA[0][3] = -2.0f / arg0->unk_EC;
+        lbl_801A6D00->mtxA[1][3] = -2.0f / arg0->unk_EE;
+        GXLoadTexMtxImm(lbl_801A6D00->mtxA, 39, 1);
+        lbl_801A6D00->mtxA[0][3] = -2.0f / arg0->unk_EC;
+        lbl_801A6D00->mtxA[1][3] = 2.0f / arg0->unk_EE;
+        GXLoadTexMtxImm(lbl_801A6D00->mtxA, 42, 1);
         fn_800724C8();
         fn_8007245C(0x2200);
         fn_80074660(2);
@@ -1190,7 +1134,7 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
         fn_80074918(1, 7, 0);
         fn_800745A4(0, 1, 4, 30, 0, 125);
         lbl_8006D758();
-        GXLoadTexMtxImm(lbl_801A6D00, 30, 1);
+        GXLoadTexMtxImm(lbl_801A6D00->mtxA, 30, 1);
         fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->unk_E8, (struct fn_1_75D84_Size *)&arg0->unk_F8);
         break;
 
@@ -1644,10 +1588,6 @@ typedef struct fn_1_76504_Effect {
     s32 unk_DC;
     u8 pad_E0[0x2C];
 } fn_1_76504_Effect;
-typedef struct fn_1_76504_Kind {
-    u8 pad_0[0x5];
-    u8 count;
-} fn_1_76504_Kind;
 struct fn_1_76650_ScreenEffect;
 struct Fn1_76964Obj;
 struct fn_1_76A94_Obj;
@@ -1803,7 +1743,7 @@ void fn_1_769FC(u32 *arg0, u8 index)
     lbl_1_bss_6C8E8 = OSSetCurrentHeap(lbl_1_bss_6C8E4);
 
     arg0[index + 0x28] =
-        fn_1_45D0(lbl_801A6410, arg0[index + 0x2D], lbl_1_data_1DAC0, SCREEN_EFFECT_LINE(2329));
+        (u32)fn_1_45D0(__OSCurrHeap, arg0[index + 0x2D], (const char *)lbl_1_data_1DAC0, SCREEN_EFFECT_LINE(2329));
 
     arg0[index + 0x32] = 0;
 
@@ -1878,7 +1818,7 @@ void fn_1_76C60(FnScreenEffect *arg) {
     i = 0;
     while (i < ((u8 *)&lbl_1_data_1D9B8)[arg->unk_dc * 6 + 5]) {
         if (arg->unk_c8[i] == 0) {
-            fn_1_46B4(lbl_801A6410, arg->unk_a0[i], (const char *)lbl_1_data_1DAC0, SCREEN_EFFECT_LINE(2465));
+            fn_1_46B4(__OSCurrHeap, (void *)arg->unk_a0[i], (const char *)lbl_1_data_1DAC0, SCREEN_EFFECT_LINE(2465));
             arg->unk_a0[i] = 0;
         }
         i++;
@@ -2058,10 +1998,6 @@ void fn_1_772E0(void) {
 
 extern u32 lbl_1_bss_6C8D8;
 char lbl_1_data_1DCB4[] = "Error!:noise_update";
-static inline s32 fn_1_77384_rand(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
 #define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 void fn_1_77384(fn_1_77384_Work *work) {
@@ -2089,7 +2025,7 @@ void fn_1_77384(fn_1_77384_Work *work) {
     for (y = 0; y < 64; y++) {
         {
             s32 range = lbl_1_data_1DABC[0];
-            row = fn_1_77384_rand() % (range * 2 + 1) - range;
+            row = rand15() % (range * 2 + 1) - range;
         }
         for (x = 0; x < 64; x++) {
             switch (lbl_1_bss_6C8D8) {
@@ -2103,8 +2039,8 @@ void fn_1_77384(fn_1_77384_Work *work) {
                 break;
             case 2: {
                 s32 range = lbl_1_data_1DABC[0];
-                dx = fn_1_77384_rand() % (range * 2 + 1) - range;
-                dy = fn_1_77384_rand() % (range * 2 + 1) - range;
+                dx = rand15() % (range * 2 + 1) - range;
+                dy = rand15() % (range * 2 + 1) - range;
                 break;
             }
             case 3: {
@@ -2146,14 +2082,14 @@ void fn_1_77384(fn_1_77384_Work *work) {
                     cx = size * ((x - size / 2) / size);
                 }
                 cy = size / 2 + size * (y / size);
-                dx = cx - x + fn_1_77384_rand() % (size * 2) - size;
-                dy = cy - y + fn_1_77384_rand() % (size * 2) - size;
+                dx = cx - x + rand15() % (size * 2) - size;
+                dy = cy - y + rand15() % (size * 2) - size;
                 break;
             }
             case 7: {
                 s16 size = lbl_1_data_1DABC[0];
-                s32 jx = fn_1_77384_rand() % (size / 2);
-                s32 jy = fn_1_77384_rand() % (size / 2);
+                s32 jx = rand15() % (size / 2);
+                s32 jy = rand15() % (size / 2);
                 s32 quarter = size / 4;
                 s16 rx = x + jx - quarter;
                 s16 ry = y + jy - quarter;

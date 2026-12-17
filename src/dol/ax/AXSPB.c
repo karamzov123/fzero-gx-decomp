@@ -1,111 +1,77 @@
+/* Dolphin SDK AX studio parameter block: the depop sums of the nine mix buses. Follows zeldaret/tp
+   (CC0, libs/dolphin/src/ax/AXSPB.c, state/sdkimports/licenses/tp.txt). */
 #include "types.h"
-#pragma pack(1)
-struct Entry { s32 unk_0; s16 unk_4; };
-#pragma pack()
-union {
-    struct Entry entries[9];
-    u8 raw[0x40];
-} lbl_80164D20 __attribute__((aligned(32)));
-s32 lbl_801A6B58;
-s32 lbl_801A6B54;
-s32 lbl_801A6B50;
-s32 lbl_801A6B4C;
-s32 lbl_801A6B48;
-s32 lbl_801A6B44;
-s32 lbl_801A6B40;
-s32 lbl_801A6B3C;
-s32 lbl_801A6B38;
-/* --- dol/__AXGetStudio.c --- */
+#include "dolphin/os/OSCache.h"
+#include "dolphin/ax.h"
+
+AXSPB lbl_80164D20 __attribute__((aligned(32))); /* __AXStudio */
+
+s32 lbl_801A6B58; /* __AXSpbABS */
+s32 lbl_801A6B54; /* __AXSpbABR */
+s32 lbl_801A6B50; /* __AXSpbABL */
+s32 lbl_801A6B4C; /* __AXSpbAAS */
+s32 lbl_801A6B48; /* __AXSpbAAR */
+s32 lbl_801A6B44; /* __AXSpbAAL */
+s32 lbl_801A6B40; /* __AXSpbAS */
+s32 lbl_801A6B3C; /* __AXSpbAR */
+s32 lbl_801A6B38; /* __AXSpbAL */
 
 u32 __AXGetStudio(void) {
     return (u32)&lbl_80164D20;
 }
 
+void __AXDepopFade(s32 *hostSum, s32 *dspVolume, s16 *dspDelta) {
+    int frames;
+    s32 delta;
 
-
-extern void DCFlushRange(void *, u32);
-
-static inline void update(struct Entry *e, s32 *src) {
-    s32 v;
-    v = *src / 160;
-    if (v != 0) {
-        s16 nv;
-        if (v > 20) {
-            v = 20;
+    frames = *hostSum / 160;
+    if (frames) {
+        delta = *hostSum / 160;
+        if (delta > 20) {
+            delta = 20;
         }
-        if (v < -20) {
-            v = -20;
+        if (delta < -20) {
+            delta = -20;
         }
-        e->unk_0 = *src;
-        nv = (-v);
-        *src = *src - v * 160;
-        e->unk_4 = nv;
-    } else {
-        *src = 0;
-        e->unk_0 = 0;
-        e->unk_4 = 0;
+        *dspVolume = *hostSum;
+        *hostSum -= delta * 160;
+        *dspDelta = delta * -1;
+        return;
     }
+    *hostSum = 0;
+    *dspVolume = 0;
+    *dspDelta = 0;
 }
 
 void __AXPrintStudio(void) {
-    struct { struct Entry *value; } p;
-    p.value = lbl_80164D20.entries;
-    update(p.value + 0, &lbl_801A6B38);
-    update(p.value + 1, &lbl_801A6B3C);
-    update(p.value + 2, &lbl_801A6B40);
-    update(p.value + 3, &lbl_801A6B44);
-    update(p.value + 4, &lbl_801A6B48);
-    update(p.value + 5, &lbl_801A6B4C);
-    update(p.value + 6, &lbl_801A6B50);
-    update(p.value + 7, &lbl_801A6B54);
-    update(p.value + 8, &lbl_801A6B58);
-    DCFlushRange(p.value, 54);
+    __AXDepopFade(&lbl_801A6B38, (void *)&lbl_80164D20.dpopLHi, &lbl_80164D20.dpopLDelta);
+    __AXDepopFade(&lbl_801A6B3C, (void *)&lbl_80164D20.dpopRHi, &lbl_80164D20.dpopRDelta);
+    __AXDepopFade(&lbl_801A6B40, (void *)&lbl_80164D20.dpopSHi, &lbl_80164D20.dpopSDelta);
+    __AXDepopFade(&lbl_801A6B44, (void *)&lbl_80164D20.dpopALHi, &lbl_80164D20.dpopALDelta);
+    __AXDepopFade(&lbl_801A6B48, (void *)&lbl_80164D20.dpopARHi, &lbl_80164D20.dpopARDelta);
+    __AXDepopFade(&lbl_801A6B4C, (void *)&lbl_80164D20.dpopASHi, &lbl_80164D20.dpopASDelta);
+    __AXDepopFade(&lbl_801A6B50, (void *)&lbl_80164D20.dpopBLHi, &lbl_80164D20.dpopBLDelta);
+    __AXDepopFade(&lbl_801A6B54, (void *)&lbl_80164D20.dpopBRHi, &lbl_80164D20.dpopBRDelta);
+    __AXDepopFade(&lbl_801A6B58, (void *)&lbl_80164D20.dpopBSHi, &lbl_80164D20.dpopBSDelta);
+    DCFlushRange(&lbl_80164D20, sizeof(lbl_80164D20));
 }
-
-
-
-/* --- dol/__AXSPBInit.c --- */
-/* --- dol/__AXSPBInit.c --- */
 
 void __AXSPBInit(void) {
-    lbl_801A6B58 = 0;
-    lbl_801A6B54 = 0;
-    lbl_801A6B50 = 0;
-    lbl_801A6B4C = 0;
-    lbl_801A6B48 = 0;
-    lbl_801A6B44 = 0;
-    lbl_801A6B40 = 0;
-    lbl_801A6B3C = 0;
-    lbl_801A6B38 = 0;
+    lbl_801A6B38 = lbl_801A6B3C = lbl_801A6B40 = lbl_801A6B44 = lbl_801A6B48 = lbl_801A6B4C = lbl_801A6B50 =
+        lbl_801A6B54 = lbl_801A6B58 = 0;
 }
 
-/* --- dol/__AXSPBQuit.c --- */
-// __AXSPBQuit: empty in retail (single blr).
 void __AXSPBQuit(void) {
 }
 
-/* --- dol/__AXDepopVoice.c --- */
-struct fn_80022450_Arg0 {
-    u8 pad_0[0x52];
-    s16 unk_52;
-    s16 unk_54;
-    s16 unk_56;
-    s16 unk_58;
-    s16 unk_5A;
-    s16 unk_5C;
-    s16 unk_5E;
-    s16 unk_60;
-    s16 unk_62;
-};
-
-void __AXDepopVoice(struct fn_80022450_Arg0 *arg0) {
-    lbl_801A6B38 = (lbl_801A6B38 + arg0->unk_52);
-    lbl_801A6B44 = (lbl_801A6B44 + arg0->unk_54);
-    lbl_801A6B50 = (lbl_801A6B50 + arg0->unk_56);
-    lbl_801A6B3C = (lbl_801A6B3C + arg0->unk_58);
-    lbl_801A6B48 = (lbl_801A6B48 + arg0->unk_5A);
-    lbl_801A6B54 = (lbl_801A6B54 + arg0->unk_5C);
-    lbl_801A6B40 = (lbl_801A6B40 + arg0->unk_5E);
-    lbl_801A6B4C = (lbl_801A6B4C + arg0->unk_60);
-    lbl_801A6B58 = (lbl_801A6B58 + arg0->unk_62);
+void __AXDepopVoice(AXPB *p) {
+    lbl_801A6B38 += p->dpop.aL;
+    lbl_801A6B44 += p->dpop.aAuxAL;
+    lbl_801A6B50 += p->dpop.aAuxBL;
+    lbl_801A6B3C += p->dpop.aR;
+    lbl_801A6B48 += p->dpop.aAuxAR;
+    lbl_801A6B54 += p->dpop.aAuxBR;
+    lbl_801A6B40 += p->dpop.aS;
+    lbl_801A6B4C += p->dpop.aAuxAS;
+    lbl_801A6B58 += p->dpop.aAuxBS;
 }

@@ -1,6 +1,12 @@
 /* Materials: turns model materials and texture layers into TEV, texture-matrix and lighting state. */
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dolphin/os/OSCache.h"
+#include "dol/mathutil.h"
+#include "msl/string.h"
 #include "mathutil_lc.h"
+#include "mathutil_mtxA_set_translate_at.h"
+#include "psvec_set_xyz.h"
 #include "ppc_intrinsics.h"
 #include "game/vec3.h"
 #include "dol/av_material.h"
@@ -44,15 +50,12 @@ s32 lbl_801A6D48;
 s32 lbl_801A6D44;
 AvMaterialCallback lbl_801A6D40;
 
-extern f32 (*lbl_801A6D00)[4]; /* mathutil's matrix A */
+#include "mathutil_data.h"
 extern f32 lbl_8019F008[7];    /* projection parameters */
 
-extern void *memset(void *, int, u32);
-extern void DCFlushRange(void *, u32);
 extern void GXInitTexObj(GXTexObj *obj, void *image, u16 width, u16 height, int format, int wrapS, int wrapT, u8 mipmap);
 extern void GXInitTexObjLOD(GXTexObj *obj, int minFilter, int magFilter, f32 minLod, f32 maxLod, f32 bias, u8 biasClamp,
                             u8 edgeLod, int anisotropy);
-extern void GXLoadTexMtxImm(void *matrix, u32 id, s32 type);
 extern void GXSetTevColor(u32 id, GXStateColor color);
 extern void fn_80072168(u32 enable);
 extern void fn_800725DC(GXStateColor color);
@@ -60,17 +63,6 @@ extern void fn_80072614(GXStateColor color);
 extern void fn_8007264C(u32 format, s32 attr, s32 count, s32 type, u8 fractionalBits);
 extern void fn_8006F120(Vec3 *eye, Vec3 *target);
 extern void fn_8006F1F0(Vec3 *eye, Vec3 *target, Vec3 *up);
-extern void lbl_8006D668(Vec3 *);
-extern void lbl_8006D758(void);
-extern void lbl_8006D7F4(f32, f32, f32);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
-extern void lbl_8006DB74(f32 (*)[4]);
-extern void lbl_8006DD14(void *, void *);
-extern void lbl_8006DFC4(f32 (*)[4]);
-extern void lbl_8006E14C(f32);
-extern void lbl_8006E1B0(Vec3 *, Vec3 *);
-
 void fn_80075C78(AvMaterial *material);
 void fn_80076790(void);
 void fn_80077240(AvMaterial *material, AvTevState *tev, AvTevInput *input);
@@ -81,11 +73,17 @@ void fn_80077654(s32 stage);
 void fn_80077714(s32 stage);
 s32 fn_80076CD4(AvMaterial *material, AvTevState *tev, AvTexture *textures, AvTevInput *input);
 
-/* WARNING: compiler-diff device, not original code: MWCC lays .bss out in first-access order and the literal
+/* LOST CODE (docs/LOST_CODE.md): a function that cleared this file's state is gone. Only the order it gave .bss and
+ * the pool is left.
+ * STRIPPED-FUNCTION STAND-IN, not original code: MWCC lays .bss out in first-access order and the literal
  * pool in first-use order. Retail's .bss starts with lbl_8019F040 and puts lbl_8019F140 before lbl_8019F14C, and
  * its pool starts with 0.0f and 255.0f, although no function left in the TU touches them in that order: the
  * linker stripped the code that did. This uncalled stub stands in for it and is stripped the same way.
- * lbl_801A6D54, lbl_801A6D50, lbl_801A6D4C and lbl_801A6D48 are read but never set: the linker removed setters. */
+ * lbl_801A6D54, lbl_801A6D50, lbl_801A6D4C and lbl_801A6D48 are read but never set apart from their defaults in
+ * fn_80075240: the linker removed setters. F-Zero AX (GFZJ8P Rev C, main.dol) has the same functions in this file,
+ * the same pool order and no setter either.
+ * Tried: -inline deferred with the file reversed gives every function and the .bss order without the stub, but not
+ * the pool, which then starts with the white colour of fn_80075240 and 1.0f (retail: 0.0f, 255.0f, 1.0f). */
 static void avmaterial_stripped_layout(void) {
     memset(&lbl_8019F040, 0, 0);
     memset(lbl_8019F060, 0, 0);
@@ -228,39 +226,30 @@ void fn_80074D78(s32 disabled) {
     lbl_801A6D58 = disabled == 0;
 }
 
-/* WARNING: compiler-diff device, not original code: without opt_propagation off and the one/matrix locals
- * fn_80074D88 differs by 7 instructions (the constants and the locked-cache base swap registers). */
-#pragma opt_propagation off
 void fn_80074D88(AvMaterial *material, AvTevState *tev, AvTevInput *input) {
-    f32 one;
-    f32 *matrix;
     f32 scale;
     f32 indirect[2][3];
 
     if (lbl_801A6D54 != 0) {
         lbl_8006DAEC();
-        GXLoadTexMtxImm(lbl_801A6D00, 30, 0);
-        one = 1.0f;
-        lbl_801A6D00[2][0] = 0.0f;
-        lbl_801A6D00[2][1] = 0.0f;
-        lbl_801A6D00[2][2] = 0.0f;
-        matrix = mathutilData->mtxA[0];
-        matrix[3] = 0.0f;
-        matrix[7] = 0.0f;
-        matrix[11] = one;
-        GXLoadTexMtxImm(lbl_801A6D00, 45, 0);
+        GXLoadTexMtxImm(lbl_801A6D00->mtxA, 30, 0);
+        lbl_801A6D00->mtxA[2][0] = 0.0f;
+        lbl_801A6D00->mtxA[2][1] = 0.0f;
+        lbl_801A6D00->mtxA[2][2] = 0.0f;
+        mathutil_mtxA_set_translate_at(mathutilData->mtxA[0], 1.0f, 0.0f, 0.0f);
+        GXLoadTexMtxImm(lbl_801A6D00->mtxA, 45, 0);
         lbl_8006D758();
-        lbl_801A6D00[0][0] = 0.5f * -lbl_8019F008[1];
-        lbl_801A6D00[1][1] = 0.5f * lbl_8019F008[3];
-        lbl_801A6D00[0][2] = 0.5f;
-        lbl_801A6D00[1][2] = 0.5f;
-        GXLoadTexMtxImm(lbl_801A6D00, 76, 0);
+        lbl_801A6D00->mtxA[0][0] = 0.5f * -lbl_8019F008[1];
+        lbl_801A6D00->mtxA[1][1] = 0.5f * lbl_8019F008[3];
+        lbl_801A6D00->mtxA[0][2] = 0.5f;
+        lbl_801A6D00->mtxA[1][2] = 0.5f;
+        GXLoadTexMtxImm(lbl_801A6D00->mtxA, 76, 0);
         lbl_8006D758();
-        lbl_801A6D00[0][0] = 0.5f;
-        lbl_801A6D00[1][1] = 0.5f;
-        lbl_801A6D00[0][2] = 0.5f;
-        lbl_801A6D00[1][2] = 0.5f;
-        GXLoadTexMtxImm(lbl_801A6D00, 73, 0);
+        lbl_801A6D00->mtxA[0][0] = 0.5f;
+        lbl_801A6D00->mtxA[1][1] = 0.5f;
+        lbl_801A6D00->mtxA[0][2] = 0.5f;
+        lbl_801A6D00->mtxA[1][2] = 0.5f;
+        GXLoadTexMtxImm(lbl_801A6D00->mtxA, 73, 0);
         lbl_8006DB30();
         fn_80073778(&lbl_8019F158, tev->map);
         fn_800738E0(tev->indStage, tev->coord, tev->map);
@@ -292,7 +281,6 @@ void fn_80074D88(AvMaterial *material, AvTevState *tev, AvTevInput *input) {
         tev->map++;
     }
 }
-#pragma opt_propagation reset
 
 void fn_80075080(AvMaterial *material) {
     GXStateColor color;
@@ -336,21 +324,16 @@ void fn_80075080(AvMaterial *material) {
     fn_800725DC(color);
 }
 
-/* WARNING: compiler-diff device, not original code: opt_dead_assignments off keeps the one/zero/negative locals
- * below, the float view of lbl_8019F140 keeps its base register. With the literals propagated the three
- * constants swap f0 and f2; a Vec3 store folds the base register (6 instructions). */
-#pragma opt_dead_assignments off
+/* REVIEW NOTE: the vec_set_xyz call is inferred; AX does not show it. With plain stores the registers of its three
+ * constants change. */
 void fn_80075240(void) {
     GXStateColor black = {0, 0, 0, 0};
     GXStateColor white = {255, 255, 255, 255};
     Vec3 up;
     s32 tileT, tileS, row, column;
     s32 tile, s, n;
-    /* WARNING: compiler-diff device, not original code: one-field carrier; a plain u32 gives 46 instructions
-     * of register diff in fn_80075240 */
-    struct {
-        u32 value;
-    } image;
+    s32 offset;
+    u8 *texel;
 
     lbl_8019F130[0] = lbl_8019F130[1] = lbl_8019F130[2] = 1.0f;
     lbl_801A6D74 = 1;
@@ -370,25 +353,12 @@ void fn_80075240(void) {
     lbl_8019F14C = up;
     lbl_8006D668(&lbl_8019F14C);
 
-    {
-        f32 one;
-        f32 zero;
-        f32 negative;
-        f32 *direction;
-
-        one = 1.0f;
-        negative = -1.0f;
-        zero = 0.0f;
-        direction = (f32 *)&lbl_8019F140;
-        lbl_801A6D70 = one;
-        lbl_801A6D6C = one;
-        lbl_801A6D68 = one;
-        lbl_801A6D64 = 1;
-        lbl_801A6D48 = 0;
-        direction[0] = zero;
-        direction[1] = zero;
-        direction[2] = negative;
-    }
+    lbl_801A6D70 = 1.0f;
+    lbl_801A6D6C = 1.0f;
+    lbl_801A6D68 = 1.0f;
+    lbl_801A6D64 = 1;
+    lbl_801A6D48 = 0;
+    vec_set_xyz(&lbl_8019F140, 0.0f, 0.0f, -1.0f);
 
     memset(lbl_8019F1C0, 0xFF, 0x20);
     memset(lbl_8019F1C0 + 0x20, 0, 0x20);
@@ -397,7 +367,6 @@ void fn_80075240(void) {
     GXInitTexObjLOD(&lbl_8019F200, 1, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
 
     /* 64x64 RGBA8 in 4x4 texel tiles: an AR block, then a GB block holding the texel's own position. */
-    image.value = (u32)lbl_8019F220;
     for (tileT = 0; tileT < 16; tileT++) {
         for (tileS = 0; tileS < 16; tileS++) {
             tile = tileT * 16 + tileS;
@@ -405,15 +374,12 @@ void fn_80075240(void) {
                 for (column = 0; column < 4; column++) {
                     s = tileS * 4 + column;
                     n = row * 4 + column;
-                    {
-                        s32 texel = tile * 64 + n * 2;
-
-                        texel += image.value;
-                        *(u8 *)(texel + 0) = 0;
-                        *(u8 *)(texel + 1) = 0;
-                        *(u8 *)(texel + 32) = (s & 0x3F) << 2;
-                        *(u8 *)(texel + 33) = (tileT * 4 + row) << 2;
-                    }
+                    offset = tile * 64 + n * 2;
+                    texel = lbl_8019F220 + offset;
+                    texel[0] = 0;
+                    texel[1] = 0;
+                    texel[32] = (s & 0x3F) << 2;
+                    texel[33] = (tileT * 4 + row) << 2;
                 }
             }
         }
@@ -438,7 +404,6 @@ void fn_80075240(void) {
     lbl_801A6D58 = 0;
     lbl_801A6D44 = 0;
 }
-#pragma opt_dead_assignments reset
 
 void fn_800756B0(AvModel *model, AvMaterial *material) {
     s32 i;
@@ -686,31 +651,31 @@ void fn_80075D48(AvTevState *tev, AvTevInput *input) {
 
 static inline void LoadNormalMatrix(void) {
     lbl_8006DAEC();
-    lbl_801A6D00[0][3] = 0.0f;
-    lbl_801A6D00[1][3] = 0.0f;
-    lbl_801A6D00[2][3] = 0.0f;
-    GXLoadTexMtxImm(lbl_801A6D00, 30, 0);
+    lbl_801A6D00->mtxA[0][3] = 0.0f;
+    lbl_801A6D00->mtxA[1][3] = 0.0f;
+    lbl_801A6D00->mtxA[2][3] = 0.0f;
+    GXLoadTexMtxImm(lbl_801A6D00->mtxA, 30, 0);
     lbl_8006DB30();
     lbl_801A3220.normalMatrixLoaded = 1;
 }
 
 /* Maps a view direction in matrix A to sphere-map coordinates. */
 static inline void SetSphereRows(void) {
-    lbl_801A6D00[0][3] = 0.5f;
-    lbl_801A6D00[1][0] *= -1.0f;
-    lbl_801A6D00[1][1] *= -1.0f;
-    lbl_801A6D00[1][2] *= -1.0f;
-    lbl_801A6D00[1][3] = 0.5f;
-    lbl_801A6D00[2][0] = 0.0f;
-    lbl_801A6D00[2][1] = 0.0f;
-    lbl_801A6D00[2][2] = 0.0f;
-    lbl_801A6D00[2][3] = 1.0f;
+    lbl_801A6D00->mtxA[0][3] = 0.5f;
+    lbl_801A6D00->mtxA[1][0] *= -1.0f;
+    lbl_801A6D00->mtxA[1][1] *= -1.0f;
+    lbl_801A6D00->mtxA[1][2] *= -1.0f;
+    lbl_801A6D00->mtxA[1][3] = 0.5f;
+    lbl_801A6D00->mtxA[2][0] = 0.0f;
+    lbl_801A6D00->mtxA[2][1] = 0.0f;
+    lbl_801A6D00->mtxA[2][2] = 0.0f;
+    lbl_801A6D00->mtxA[2][3] = 1.0f;
     lbl_8006E14C(0.5f);
 }
 
 static inline void SetSphereMatrix(void) {
     SetSphereRows();
-    GXLoadTexMtxImm(lbl_801A6D00, 64, 0);
+    GXLoadTexMtxImm(lbl_801A6D00->mtxA, 64, 0);
     lbl_8006DB30();
 }
 
@@ -878,16 +843,16 @@ void fn_80076790(void) {
     fn_8006F1F0(&origin, &up, &half);
     lbl_8006DB74(inverse);
     SetSphereRows();
-    GXLoadTexMtxImm(lbl_801A6D00, 67, 0);
+    GXLoadTexMtxImm(lbl_801A6D00->mtxA, 67, 0);
     lbl_8006D758();
-    lbl_801A6D00[0][0] = 0.0f;
-    lbl_801A6D00[0][2] = 0.5f;
-    lbl_801A6D00[0][3] = 0.5f;
-    lbl_801A6D00[1][1] = 0.0f;
-    lbl_801A6D00[2][2] = 0.0f;
-    lbl_801A6D00[2][3] = 1.0f;
+    lbl_801A6D00->mtxA[0][0] = 0.0f;
+    lbl_801A6D00->mtxA[0][2] = 0.5f;
+    lbl_801A6D00->mtxA[0][3] = 0.5f;
+    lbl_801A6D00->mtxA[1][1] = 0.0f;
+    lbl_801A6D00->mtxA[2][2] = 0.0f;
+    lbl_801A6D00->mtxA[2][3] = 1.0f;
     lbl_8006DFC4(inverse);
-    GXLoadTexMtxImm(lbl_801A6D00, 70, 0);
+    GXLoadTexMtxImm(lbl_801A6D00->mtxA, 70, 0);
     lbl_8006DB30();
     lbl_801A3220.highlightLoaded = 1;
 }

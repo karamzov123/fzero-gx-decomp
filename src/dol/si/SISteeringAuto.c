@@ -1,9 +1,8 @@
 #include "types.h"
+#include "dolphin/os/OSInterrupt.h"
 
 /* --- dol/SIReadSteering.c --- */
 extern u8 lbl_8015CC10[160];
-extern u32 OSDisableInterrupts(void);
-extern u32 OSRestoreInterrupts(u32);
 extern s32 SIIsChanBusy(u32);
 extern u32 SIGetStatus(u32);
 extern s32 SIGetResponse(u32, void *);
@@ -76,14 +75,13 @@ u32 SIReadSteering(u32 channel, struct SIOutput *response) {
 /* --- dol/SamplingHandler.c --- */
 /* --- dol/SamplingHandler.c --- */
 extern void OSClearContext(void *);
-extern void OSSetCurrentContext(void *);
 
 void SamplingHandler(u32 unused, void *context) {
     u8 local_context[0x2c8];
 
     if (lbl_801A6830 != 0) {
         OSClearContext(local_context);
-        OSSetCurrentContext(local_context);
+        OSSetCurrentContext((OSContext *)local_context);
         ((void (*)(void))lbl_801A6830)();
         OSClearContext(local_context);
         OSSetCurrentContext(context);

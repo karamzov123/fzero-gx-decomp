@@ -1,5 +1,7 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
 #include "game/vec3.h"
+#include "mathutil_vec_dot_prod.h"
 
 /* Quaternion routines of the engine math library. A separate retail file from mathutil.c: its literal
  * pool (the second of three in .sdata2) repeats mathutil.c's FLT_EPSILON and 1.0f. */
@@ -11,7 +13,7 @@ typedef struct Vec4 {
     f32 w;
 } Vec4;
 
-extern f32 (*lbl_801A6D00)[4];
+#include "mathutil_data.h"
 extern f64 sin(f64);
 extern f64 acos(f64);
 
@@ -31,33 +33,33 @@ void fn_8006E5FC(f32 *arg0) {
     s32 k;
     f32 f;
 
-    t = lbl_801A6D00[0][0] + lbl_801A6D00[1][1] + lbl_801A6D00[2][2];
+    t = lbl_801A6D00->mtxA[0][0] + lbl_801A6D00->mtxA[1][1] + lbl_801A6D00->mtxA[2][2];
 
     if (t > 0.0f) {
         s = lbl_8006D0B4(1.0f + t);
         f = 0.5f / s;
         arg0[3] = 0.5f * s;
-        arg0[0] = f * (lbl_801A6D00[2][1] - lbl_801A6D00[1][2]);
-        arg0[1] = f * (lbl_801A6D00[0][2] - lbl_801A6D00[2][0]);
-        arg0[2] = f * (lbl_801A6D00[1][0] - lbl_801A6D00[0][1]);
+        arg0[0] = f * (lbl_801A6D00->mtxA[2][1] - lbl_801A6D00->mtxA[1][2]);
+        arg0[1] = f * (lbl_801A6D00->mtxA[0][2] - lbl_801A6D00->mtxA[2][0]);
+        arg0[2] = f * (lbl_801A6D00->mtxA[1][0] - lbl_801A6D00->mtxA[0][1]);
     } else {
         i = 0;
-        if (lbl_801A6D00[1][1] > lbl_801A6D00[0][0]) {
+        if (lbl_801A6D00->mtxA[1][1] > lbl_801A6D00->mtxA[0][0]) {
             i = 1;
         }
-        if (lbl_801A6D00[2][2] > lbl_801A6D00[i][i]) {
+        if (lbl_801A6D00->mtxA[2][2] > lbl_801A6D00->mtxA[i][i]) {
             i = 2;
         }
         j = order[i];
         k = order[j];
-        s = lbl_8006D0B4(1.0f + (lbl_801A6D00[i][i] - (lbl_801A6D00[j][j] + lbl_801A6D00[k][k])));
+        s = lbl_8006D0B4(1.0f + (lbl_801A6D00->mtxA[i][i] - (lbl_801A6D00->mtxA[j][j] + lbl_801A6D00->mtxA[k][k])));
         q[i] = 0.5f * s;
         if (0.0f != s) {
             s = 0.5f / s;
         }
-        q[3] = s * (lbl_801A6D00[k][j] - lbl_801A6D00[j][k]);
-        q[j] = s * (lbl_801A6D00[j][i] + lbl_801A6D00[i][j]);
-        q[k] = s * (lbl_801A6D00[k][i] + lbl_801A6D00[i][k]);
+        q[3] = s * (lbl_801A6D00->mtxA[k][j] - lbl_801A6D00->mtxA[j][k]);
+        q[j] = s * (lbl_801A6D00->mtxA[j][i] + lbl_801A6D00->mtxA[i][j]);
+        q[k] = s * (lbl_801A6D00->mtxA[k][i] + lbl_801A6D00->mtxA[i][k]);
         arg0[0] = q[0];
         arg0[1] = q[1];
         arg0[2] = q[2];
@@ -65,35 +67,29 @@ void fn_8006E5FC(f32 *arg0) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code: without opt_common_subs off fn_8006E7E4 differs by 14 instructions; x/y/z locals for the squared length give 8 */
-#pragma opt_common_subs off
-void fn_8006E7E4(Vec4 *arg0, Vec3 *arg1, s32 arg2) {
-    f32 length_squared = arg1->x * arg1->x;
-    f32 scale;
+static inline f32 mathutil_cos(s16 angle) { return lbl_8006D188(angle + 0x4000); }
 
-    length_squared += arg1->y * arg1->y;
-    length_squared += arg1->z * arg1->z;
+/* Rotation by angle about axis (SMB1: mathutil_quat_from_axis_angle). The squared length is the mathutil kernel. */
+void fn_8006E7E4(Vec4 *quat, Vec3 *axis, s32 angle) {
+    f32 scale = mathutil_vec_dot_prod(axis, axis);
 
-    if (vec_is_zero(length_squared)) {
-        arg0->x = 0.0f;
-        arg0->y = 0.0f;
-        arg0->z = 0.0f;
-        arg0->w = 1.0f;
+    if (vec_is_zero(scale)) {
+        quat->x = 0.0f;
+        quat->y = 0.0f;
+        quat->z = 0.0f;
+        quat->w = 1.0f;
     } else {
-        s16 a = arg2;
-        f32 s = lbl_8006D188(a >> 1);
-        scale = lbl_8006D0E8(length_squared);
-        scale *= s;
-        arg0->x = arg1->x * scale;
-        arg0->y = arg1->y * scale;
-        arg0->z = arg1->z * scale;
-        arg0->w = lbl_8006D188((s16)(a >> 1) + 0x4000);
+        s32 half = (s16)angle;
+
+        scale = lbl_8006D0E8(scale) * lbl_8006D188(half >> 1);
+        half >>= 1;
+        quat->x = axis->x * scale;
+        quat->y = axis->y * scale;
+        quat->z = axis->z * scale;
+        quat->w = mathutil_cos(half);
     }
 }
-#pragma opt_common_subs reset
 
-/* WARNING: compiler-diff device, not original code: without fp_contract off fn_8006E978 / fn_8006EB4C differ by 48 / 39 instructions (products fuse to fmadds) */
-#pragma fp_contract off
 void fn_8006E8DC(Vec4 *arg0) {
     f32 scale = 0.0f;
     f32 length_squared = (arg0->x * arg0->x) + (arg0->y * arg0->y) + (arg0->z * arg0->z) + (arg0->w * arg0->w);
@@ -198,5 +194,4 @@ void fn_8006EB4C(Vec4 *arg0, const Vec4 *arg1, const Vec4 *arg2, f32 arg3) {
     arg0->z = w0 * arg1->z + w1 * bz;
     arg0->w = w0 * arg1->w + w1 * bw;
 }
-#pragma fp_contract reset
 

@@ -1,4 +1,9 @@
 #include "types.h"
+#include "rel/main_rel/objput_api.h"
+#include "rel/main_rel/camera_view.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dol/gxutil.h"
+#include "dol/mathutil.h"
 #include "ppc_intrinsics.h"
 #include "game/vec3.h"
 #include "mathutil_mtxA_translate_col.h"
@@ -11,7 +16,6 @@ extern void fn_1_9AD54(void);
 extern void fn_1_103F58(void *arg);
 extern void fn_1_9AD88(void);
 extern void fn_1_9A508(void);
-extern s32 fn_1_5910();
 extern void *fn_1_9D260();
 extern void fn_1_103D28(void *arg0, u32 arg1, f32 arg2);
 extern void fn_1_72648(void);
@@ -48,8 +52,6 @@ void fn_1_9AD54(void);
 
 void fn_1_DCB10(void);
 void fn_1_DC454();
-s32 fn_1_58C4(void);
-s32 fn_1_5948();
 void fn_1_DC648();
 void fn_1_627C(s32);
 
@@ -152,7 +154,7 @@ void fn_1_DC404(fn_1_DC404_Container *container) {
     }
 }
 
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 extern f32 lbl_8006D188(s32);
 extern void fn_1_1030D4(void *entry, void *arg);
 
@@ -227,7 +229,6 @@ void fn_1_DC5E8(Obj_1_data_2A7E0_At3C *container, s32 arg) {
     }
 }
 
-extern void fn_1_681C(u8, void *);
 extern s32 fn_1_1FB80(u8 *, s32);
 
 void fn_1_DC648(void *object) {
@@ -272,7 +273,6 @@ void fn_1_DC6FC(void *context) {
     }
 }
 
-#include "dolphin/hw_regs.h"
 
 /* .rodata 0x66D0: the literals fn_1_DC208 and fn_1_DC454 pool before this function's own */
 typedef struct {
@@ -293,28 +293,20 @@ typedef struct {
 } SanProgress;
 
 
-extern s16 camera_get_mode(void);
 extern void fn_1_869B0(s32, SanVec *);
 extern void fn_1_862A8(s32, SanVec *);
 extern SanProgress *fn_1_8627C(s32);
-extern void fn_1_681C(u8, void *);
 extern void fn_1_6914(u8, SanVec *);
-extern f32 lbl_8006D6FC(SanVec *, SanVec *);
 extern f32 lbl_8006D188(s32);
-extern u32 lbl_801A66A0;
-extern void GXGetProjectionv(f32 *);
+
 extern void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
 extern void fn_800737E4(f32 (*)[4], s32);
-extern void lbl_8006D7F4(f32, f32, f32);
-extern void fn_80072558(void);
 extern void fn_1_5621C(f32, f32, f32, f32);
 extern void fn_80074A60(s32, s32);
 extern void lbl_8006D860(f32, f32, f32);
 extern void fn_80072B7C(s32);
 extern void fn_1_56000(u8, u8, u8);
-extern void lbl_8006DB74(f32 (*)[4]);
 extern void fn_1_560F0(s32, f32 (*)[4]);
-extern void fn_1_556B8(void *);
 extern void fn_80074A6C(void);
 extern void fn_80072270(f32 *);
 

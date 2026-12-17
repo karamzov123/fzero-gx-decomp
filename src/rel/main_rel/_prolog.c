@@ -1,11 +1,20 @@
 #include "types.h"
+#include "game/movie_display.h"
+#include "game/race_select.h"
+#include "rel/main_rel/load_api.h"
+#include "dolphin/os/OSArena.h"
+#include "dolphin/os/OSTime.h"
+#include "dolphin/os/OSCache.h"
+#include "dol/mem_util.h"
+#include "msl/string.h"
+#include "dolphin/os/OSError.h"
 #include "version.h"
 #if VERSION == VERSION_PAL
 #include "game/tv_mode.h"
 #endif
 #include "ppc_intrinsics.h"
 #include "dolphin/hw_regs.h"
-
+#include "game/story_progress.h"
 typedef struct CardSlot {
     u8 unk_0[4];
     u8 unk_4;
@@ -20,26 +29,9 @@ struct ArenaData {
     u32 aligned_lo_size;
 };
 
-struct Bss4 {
-    u32 unk_0;
-    u32 unk_4;
-};
 
-struct BssC {
-    u32 unk_0;
-    CardSlot slot0;
-    CardSlot slot1;
-    u32 unk_44;
-};
 
-struct Bss58 {
-    u8 unk_0[0x20];
-    u32 unk_20;
-    u32 unk_24;
-    u32 unk_28;
-};
 
-extern u8 lbl_1_bss_8B3A0[];
 extern u8 lbl_1_bss_64710[];
 extern s32 lbl_1_bss_7180C;
 extern s32 lbl_1_bss_6F600;
@@ -48,30 +40,20 @@ extern s16 lbl_1_bss_96A;
 extern u8 lbl_1_bss_8E6B0[308];
 extern struct fn_1_798_slot lbl_1_bss_8E7E4[];
 extern u32 lbl_801A63C0;
-extern u32 lbl_801A66A0;
-extern u32 lbl_801A66A4;
-extern u32 lbl_801A66A8;
-extern u32 lbl_801A66B4;
-extern u8 lbl_801A66B8;
-extern u8 lbl_801A66B9;
-extern u8 lbl_801A66BA;
-extern u8 lbl_801A66BB;
-extern u32 lbl_801A66BC;
-extern u32 lbl_801A66C0;
-extern u32 lbl_801A66C4;
-extern u32 lbl_801A66C8;
+#include "game/game_main.h"
 
-extern u32 OSGetArenaLo(void);
-extern u32 OSGetArenaHi(void);
-extern void OSSetArenaLo(u32 arena_lo);
-extern void OSSetArenaHi(u32 arena_hi);
-extern u32 OSGetTick(void);
-extern void OSReport(const char *, ...);
+
+
+
+
+
+
+
+
+
+
 extern void CARDInit(void);
 extern void GXClearGPMetric(void);
-extern void DCFlushRange(void *addr, u32 size);
-extern size_t strlen(const char *s);
-
 extern f32 fn_1_A6FE8(void);
 extern void fn_1_A7024(f32, f32, f32, f32);
 extern void fn_8006F774(f32, f32);
@@ -83,7 +65,7 @@ extern void fn_80006904(void (*)(void));
 extern void fn_1_D3214(void);
 extern void fn_1_B7E48(void);
 extern void fn_1_AA590(void);
-extern void fn_1_9FF9C(void);
+extern void sound_aram_init(void);
 extern void fn_1_3238(void);
 extern void fn_1_4B8DC(void);
 extern void fn_1_487EC(void);
@@ -102,14 +84,12 @@ extern void fn_1_4502C(void);
 extern void fn_1_9E1B8(void);
 extern void fn_1_40F78(void);
 extern void *CARDGetDiskID(s32);
-extern void fn_80008BA8(void *, void *, u32);
 extern s32 CARDSetDiskID(s32, CardSlot);
 extern void fn_8006FEFC(void);
 extern u32 fn_1_A8DC4(void);
 extern void fn_8006FFC4(s32);
-extern u32 fn_80008BEC(void *, u32, u32);
 extern void fn_1_44B4(void);
-extern void fn_1_9FFD8(void);
+extern void sound_system_init(void);
 extern void fn_1_3FCF8(void);
 extern void fn_1_E9680(void);
 extern void fn_1_107900(void);
@@ -124,9 +104,9 @@ extern void fn_1_B4AC0(void);
 extern void fn_1_4FFC(void);
 extern void fn_1_451E4(void);
 extern void fn_1_ECC(void);
-extern void fn_1_545B8(void);
+extern void DrawOrdSys(void);
 extern u32 fn_8006FFDC(void);
-extern void fn_1_A0214(void);
+extern void sound_system_update(void);
 extern void fn_1_76218(s32);
 extern void fn_1_728B0(void);
 extern void fn_1_B6B28(void);
@@ -157,17 +137,13 @@ extern s32 fn_1_3F164(void);
 extern void fn_1_14FCE4(void *data, s32 value);
 extern u32 fn_1_15B970(u32);
 extern void fn_80006E10(void *);
-extern s32 fn_1_45730(void *, void *);
-extern u32 fn_1_45850(void *);
-extern void fn_1_458A0(void *, u32, u32, u32);
-extern u32 fn_1_45B2C(void *);
 extern u32 fn_1_48780(void);
 extern u32 fn_1_37E98(void);
 extern u32 fn_1_12B88(char *path, u8 *dest, u8 *work);
 extern void fn_800074C4(u32 mapped, u8 *data, u32 size, u32 arg3, u32 arg4, u32 arg5);
 extern void fn_800075AC(u8 *data, u32 size, u32 arg2);
 extern s32 fn_1_15C35C(s32 a, s32 b, s32 c, s32 d);
-extern u32 fn_1_A5864(void);
+extern u32 sound_streams_pause(void);
 extern u32 fn_1_F7578(void);
 extern u32 fn_1_156754(u32);
 
@@ -205,7 +181,7 @@ static CardSlot s_card_slot0;
 static CardSlot s_card_slot1;
 static u32 s_prev_tick;
 u32 lbl_1_bss_54;
-u8 lbl_1_bss_58[0x20];
+MovieDisplay lbl_1_bss_58;
 /* These objects take reverse definition order. 0xA8..0x198 is the movie function table that
    movie_module's prolog fills. */
 u32 lbl_1_bss_958[2];
@@ -222,7 +198,7 @@ u32 lbl_1_bss_D4, lbl_1_bss_D0, lbl_1_bss_CC, lbl_1_bss_C8, lbl_1_bss_C4, lbl_1_
 u32 lbl_1_bss_BC, lbl_1_bss_B8, lbl_1_bss_B4, lbl_1_bss_B0, lbl_1_bss_AC, lbl_1_bss_A8;
 static u32 s_bss_78;
 static u32 s_bss_7C;
-u8 lbl_1_bss_9C[0xC];
+StoryProgress lbl_1_bss_9C;
 u8 lbl_1_bss_84[0x18];
 #if VERSION == VERSION_PAL
 static u32 s_pal_bss_88; /* Unknown retail object: only PAL has it and nothing reads it */
@@ -332,7 +308,9 @@ const char *lbl_1_data_370[41] = {
 };
 
 u16 lbl_1_data_414 = 0xFFFFU;
-/* WARNING: compiler-diff device, not original code */
+/* LOST CODE (docs/LOST_CODE.md): the code that used the string "main.c" is gone, perhaps a debug print. Retail keeps
+ * only the string.
+ * STRIPPED-FUNCTION STAND-IN, not original code */
 static void prolog_stripped_file_name(void) {
     OSReport("main.c");
 }
@@ -381,7 +359,7 @@ void _prolog(void) {
     lbl_801A66A0 = 0;
     lbl_801A66A4 = 0;
     lbl_801A63C0 = OSGetTick() ^ 0xCAE87FB5;
-    fn_1_9FF9C();
+    sound_aram_init();
     fn_1_3238();
     fn_1_4B8DC();
     fn_1_487EC();
@@ -399,7 +377,7 @@ void _prolog(void) {
     lbl_801A66C8 = 0;
     fn_1_E9C();
     lbl_1_bss_968 = 10;
-    fn_1_6D4(lbl_1_bss_8B3A0);
+    fn_1_6D4(&lbl_1_bss_8B3A0);
     fn_1_798();
     fn_1_54868(lbl_1_bss_C, 0x18000);
     fn_1_542C4(lbl_1_bss_64710, 0x1000, 0.0f, 0.0f, 400.0f);
@@ -448,9 +426,9 @@ void _prolog(void) {
         break;
     }
 #endif
-    fn_80008BEC(lbl_1_bss_58, 0, 0x20);
+    fn_80008BEC(&lbl_1_bss_58, 0, sizeof(lbl_1_bss_58));
     fn_1_44B4();
-    fn_1_9FFD8();
+    sound_system_init();
     fn_1_3FCF8();
     fn_1_E9680();
     fn_1_107900();
@@ -471,9 +449,9 @@ void _prolog(void) {
         fn_1_451E4();
         lbl_801A66BB = 0;
         fn_1_ECC();
-        fn_1_545B8();
+        DrawOrdSys();
         t1 = fn_8006FFDC();
-        fn_1_A0214();
+        sound_system_update();
         if (lbl_801A66BB == 0) {
             fn_1_76218(0);
             fn_1_728B0();
@@ -546,16 +524,14 @@ void fn_1_668(void) {
     u32 arena_lo;
     u32 aligned_lo;
 
-    arena_lo = OSGetArenaLo();
+    arena_lo = (u32)OSGetArenaLo();
     OSGetArenaHi();
     *lbl_1_data_8.arena_lo = arena_lo;
     aligned_lo = (arena_lo + lbl_1_data_8.arena_lo_size + 0x1f) & ~0x1f;
     *lbl_1_data_8.aligned_lo = aligned_lo;
     aligned_lo = (aligned_lo + lbl_1_data_8.aligned_lo_size + 0x1f) & ~0x1f;
-    OSSetArenaLo(aligned_lo);
+    OSSetArenaLo((void *)aligned_lo);
 }
-
-extern u32 fn_80008BEC(void *, u32, u32);
 
 struct fn_1_6D4_Data {
     s16 unk_0;
@@ -692,7 +668,7 @@ void fn_1_814(void *raw_arg0) {
     w->unk_0 = arg0->unk_0;
     w->unk_1 = arg0->unk_1;
     fn_80006E10(("game"));
-    if (!fn_1_45730(v0, &loc_8)) {
+    if (!fn_1_45730((const char *)v0, &loc_8)) {
         v3 = 0;
     } else {
         v2 = fn_1_45B2C(&loc_8);
@@ -700,20 +676,20 @@ void fn_1_814(void *raw_arg0) {
         v2 = unk_4 & ~0x1F;
 #if VERSION == VERSION_PAL
         if (s_gmo_buffer == 0) {
-            v3 = OSGetArenaHi() - 0x2800;
-            OSSetArenaHi(v3);
+            v3 = (u32)OSGetArenaHi() - 0x2800;
+            OSSetArenaHi((void *)v3);
             s_gmo_buffer = v3;
         } else {
             v3 = s_gmo_buffer;
         }
-        fn_1_458A0(&loc_8, v3, v2, 0);
+        fn_1_458A0(&loc_8, (void *)v3, v2, 0);
         fn_1_45850(&loc_8);
 #else
-        t3 = OSGetArenaHi();
+        t3 = (u32)OSGetArenaHi();
         v3 = t3 - v2;
-        fn_1_458A0(&loc_8, v3, v2, 0);
+        fn_1_458A0(&loc_8, (void *)v3, v2, 0);
         fn_1_45850(&loc_8);
-        OSSetArenaHi(v3);
+        OSSetArenaHi((void *)v3);
 #endif
     }
     fn_1_15B970(v3);
@@ -806,9 +782,9 @@ void fn_1_95C(void) {
     path[10] = 0;
 
     size = fn_1_15C35C(60, 400, 0, 576); /* 0x6000 */
-    data = (u8 *)((OSGetArenaHi() - size) & ~0xFFF);
+    data = (u8 *)(((u32)OSGetArenaHi() - size) & ~0xFFF);
     if (fn_1_12B88(path, data, data - 0x2000) != 0) {
-        OSSetArenaHi((u32)data);
+        OSSetArenaHi(data);
         fn_80008BEC(path, 0, 12);
         /* 0x23800000, 0x6000 */
         fn_800074C4(fn_1_15C35C(224, 0x280000, 0xFF953892, 0x153892), data, fn_1_15C35C(60, 400, 0, 576), 0, 0, 3);
@@ -851,7 +827,7 @@ void fn_1_95C(void) {
 
 void fn_1_E34(void) {
     s32 v0;
-    fn_1_A5864();
+    sound_streams_pause();
     fn_1_F7578();
     v0 = 0;
     do {
@@ -862,11 +838,17 @@ void fn_1_E34(void) {
 
 
 extern u32 fn_1_3BC0(u32);
-extern u32 fn_1_A59AC(void);
+extern u32 sound_streams_resume(void);
 
 void fn_1_E78(void) {
     u32 t0;
-    t0 = fn_1_A59AC();
+    t0 = sound_streams_resume();
     fn_1_3BC0(t0);
 }
 
+
+#if VERSION == VERSION_PAL
+/* Unknown retail objects: the names of the PAL disc's languages and a format string; nothing reads them. */
+char *language_names[6] = {"ENGLISH", "GERMAN", "FRENCH", "SPANISH", "ITALIAN", "JAPANESE"};
+char language_name_format[] = "%s";
+#endif

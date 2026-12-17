@@ -1,4 +1,5 @@
 #include <dolphin/gx.h>
+#include "msl/string.h"
 #include <dolphin/gx/GXPriv.h>
 #include <dolphin/os/OSInterrupt.h>
 
@@ -13,7 +14,6 @@ struct __GXFifoObj *lbl_801A6C28;
 
 extern struct __GXFifoObj *GXGetCPUFifo(void);
 extern void __GXSetDirtyState(void);
-extern void *memcpy(void *dest, const void *src, u32 n);
 extern void GXSaveCPUFifo(struct __GXFifoObj *);
 extern void __GXSaveCPUFifoAux(struct __GXFifoObj *);
 extern void GXSetCPUFifo(struct __GXFifoObj *);

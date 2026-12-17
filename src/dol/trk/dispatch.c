@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSError.h"
 
 enum {
     DS_NoError = 0x0,
@@ -71,7 +72,6 @@ extern s32 TRKReadUARTN(void *dst, u32 size);
 extern s32 TRKAppendBuffer_ui8(void *buffer, const void *data, u32 length);
 extern void TRKReleaseBuffer(void *value);
 extern u32 GetTRKConnected(void);
-extern void OSReport(const char *);
 extern void SetTRKConnected(u32);
 extern s32 TRKDoConnect(TRKBuffer *);
 extern s32 TRKDoDisconnect(TRKBuffer *);

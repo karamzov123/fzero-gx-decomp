@@ -370,7 +370,7 @@ typedef struct MPVPictureCopy {
     u32 a[20];
 } MPVPictureCopy;
 
-extern int fn_12_AE70(MPVContext_u1 *context, SJ_u1 *stream);
+extern int MPVHDEC_DecPicture(MPVContext_u1 *context, SJ_u1 *stream);
 
 extern int fn_12_20168(MPVContext_u1 *context, SJ_u1 *stream, MPVFrameBuffers *buffers);
 
@@ -378,7 +378,7 @@ extern void fn_12_12564(void);
 
 extern void fn_12_52E8(void);
 
-extern void fn_12_12590(MPVContext_u1 *context);
+extern void MPVUMC_InitOutRfb(MPVContext_u1 *context);
 
 extern void fn_12_8B0C(MPVContext_u1 *context);
 
@@ -405,11 +405,11 @@ int fn_12_A858(void *movie, SJ_u1 *stream, MPVFrameBuffers *buffers) {
     initial_decoded = *(s32 *)((u8 *)context + 0x22c);
     initial_skipped = *(s32 *)((u8 *)context + 0x230);
     *(MPVFrameCopy *)((u8 *)context + 0x234) = *(MPVFrameCopy *)buffers;
-    fn_12_12590(context);
+    MPVUMC_InitOutRfb(context);
     fn_12_8B0C(context);
     fn_12_8AEC(context);
 
-    result = fn_12_AE70(context, stream);
+    result = MPVHDEC_DecPicture(context, stream);
     fn_12_1258C(context);
     *(MPVPictureCopy *)buffers->picture_info =
         *(MPVPictureCopy *)((u8 *)context + 0x1d0);

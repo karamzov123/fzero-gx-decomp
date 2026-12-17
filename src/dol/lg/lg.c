@@ -1,4 +1,11 @@
+/* Compiler: GC/2.0p2, not a shipped release. Retail's lg code was built by a CodeWarrior 2.0 that no release matches
+ * (the shipped 1.3.2, 2.0, 2.5, 2.6 and 2.7 and the 2.0p1 binary patch each leave functions of this file different).
+ * GC/2.0p2 is built by doldecomp/mweppc from the CC0 recovered MWCC source and treats small-data globals and float
+ * literals like memory behind a pointer, which is the behaviour this file shows (a literal load is not hoisted out of a
+ * loop, a state word is reloaded after a store to it). With it the plain source below gives retail's instructions in
+ * all 37 functions. tools/download_tool.py installs it from the pinned mweppc release. */
 #include "types.h"
+#include "dolphin/os/OSTime.h"
 #include "dolphin/types.h"
 #include "dolphin/hw_regs.h"
 #include "sdk_addresses.h"
@@ -205,27 +212,18 @@ typedef struct LGFFData {
     s32 unk_A8[16];
     s32 unk_E8;
     s32 unk_EC;
-    /* volatile: retail orders this pointer load before the generation load in fn_8006BC84. */
-    /* WARNING: compiler-diff device, not original code: volatile pointer member orders the values load before the generation load in fn_8006BC84; plain u32 * 4 diff lines (the scheduler issues the lbl_801A6C94 load first) */
-    u32 *volatile values;
+    u32 *values;
     LGEffect *items[64];
     u8 pad_1F4[0x1000];
     s32 unk_11F4;
 } LGFFData;
 
 Fn8006B048Entry lbl_80199670[4];
-/* volatile: retail reloads the cursor after storing it. */
-/* WARNING: compiler-diff device, not original code: volatile cursor (retail reloads it after the store); non-volatile 2254 dump lines (fn_8006BC84 loop shortens by one instruction and everything after shifts). Could be real shared state; no evidence either way */
-/* volatile: retail reads generation after the cursor stores. */
-/* WARNING: compiler-diff device, not original code: volatile generation counter read after the cursor stores; non-volatile 26 diff lines */
 s32 lbl_801A6C98;
-volatile u32 lbl_801A6C94; /* fzgx-allow: S2 SDK asynchronous state */
-volatile u32 lbl_801A6C90; /* fzgx-allow: S2 SDK asynchronous state */
+u32 lbl_801A6C94;
+u32 lbl_801A6C90;
 u32 lbl_801A6C8C;
 s32 lbl_801A6C88;
-/* WARNING: compiler-diff device, not original code: volatile scale so the loop reloads it each iteration (the
- * retail scheduler kept literal loads behind stores); a plain 4096.0f literal is hoisted out of the loop */
-static volatile const f32 lg_4096 = 4096.0f; // fzgx-allow: S2 retail reloads the scale on every iteration
 u8 lbl_8019DF90[132];
 s16 lbl_8019E014[64];
 s16 lbl_8019E094[64];
@@ -241,8 +239,6 @@ extern void SIControlSteering(u32, u32, s32);
 extern u32 PADSetSamplingCallback(u32);
 extern f64 pow(f32, f32);
 extern f64 sin(f64);
-extern s32 OSGetTick(void);
-
 s32 fn_8006B3F0(Fn8006B048Entry *data);
 void fn_8006B92C(LGFFData *arg0);
 void fn_8006B99C(void);
@@ -890,7 +886,6 @@ s32 fn_8006BC50(LGFFData *data) {
     return 0;
 }
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off around fn_8006BC84; without it 10 diff lines */
 u32 fn_8006BC84(LGFFData *data) {
     u32 count;
     u32 result;
@@ -937,33 +932,15 @@ static inline void ClearAligned(u32 *p, u32 n) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code: the two literals of fn_8006BCF8 as objects. lg_1024 carries
- * the scheduling device below; reading lg_pi through its address enters it in the literal pool ahead of
- * lg_1024, as retail's pool has them, but only with the sine in its own statement (as plain literals they
- * need no object and no temporary). */
-static const f32 lg_pi = 3.1415927f;
-static const f32 lg_1024 = 1024.0f;
-
 void fn_8006BCF8(void *arg0) {
     s32 j;
 
     ClearAligned(arg0, 0x40);
     if (lbl_801A6C98 == 0) {
         for (j = 0; j < 64; j++) {
-            /* WARNING: compiler-diff device, not original code: the original statements are
-             *     lbl_8019E014[j] = 1024.0f * (f32)sin(3.1415927f * (f32)j / 128.0f);
-             *     lbl_8019E094[j] = (j * 0x400) / 63;
-             * The retail compiler's scheduler treated a float-literal load as possibly aliasing later
-             * stores, so the 1024.0f load uncovers the ramp-table store and is issued before `frsp`.
-             * The shipped GC/2.0p1 never creates that memory edge for a literal. The two accesses
-             * marked below (the 1024.0f read and the ramp-table store) carry a qualifier that neither
-             * object really has; the scheduler serialises such accesses against each other, which
-             * rebuilds exactly that one edge. They add no instruction and change no operand. */
-            {
-                f32 s = (f32)sin(*(const f32 *)&lg_pi * (f32)j / 128.0f); /* WARNING: device, see above */
-                lbl_8019E014[j] = *(const volatile f32 *)&lg_1024 * s; /* WARNING: device, see above */
-            }
-            *(volatile s16 *)&lbl_8019E094[j] = (j * 0x400) / 63; /* WARNING: device, see above */
+            f32 s = (f32)sin(3.1415927f * (f32)j / 128.0f);
+            lbl_8019E014[j] = 1024.0f * s;
+            lbl_8019E094[j] = (j * 0x400) / 63;
         }
         lbl_801A6C98 = 1;
     }
@@ -1328,7 +1305,7 @@ void fn_8006C7E8(LGFFData *arg0, void *arg1) {
     {
         s32 j;
         for (j = 0; j < 10; j++) {
-            lbl_8019E114[j] = lbl_801327F8[j] * lg_4096;
+            lbl_8019E114[j] = lbl_801327F8[j] * 4096.0f;
         }
     }
 

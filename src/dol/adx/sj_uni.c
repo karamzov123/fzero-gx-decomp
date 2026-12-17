@@ -1,28 +1,19 @@
 #include "types.h"
+#include "msl/string.h"
 
-struct SjUniCounter {
-    u32 unk_0;
-};
-
-struct SjUniCounter lbl_8018F2A8[1];
-u32 lbl_8018F2AC[769];
-extern void *memset(void *, int, u32);
+/* The unified stream joint's object table (CRI SJ 6.14 keeps it without locking here). */
+s32 lbl_8018F2A8;
+u8 lbl_8018F2AC[0xC00];
 
 void SJUNI_Finish(void) {
-    struct SjUniCounter *p;
-
-    p = (struct SjUniCounter *)&lbl_8018F2A8;
-    if (--p->unk_0 == 0) {
-        memset(lbl_8018F2AC, 0, 3072);
+    if (--lbl_8018F2A8 == 0) {
+        memset(lbl_8018F2AC, 0, sizeof(lbl_8018F2AC));
     }
 }
 
-u32 SJUNI_Init(u32 arg0, u32 arg1) {
-    u32 v0;
-    if ((s32)lbl_8018F2A8[0].unk_0 == 0) {
-        memset(lbl_8018F2AC, 0, 3072);
+void SJUNI_Init(void) {
+    if (lbl_8018F2A8 == 0) {
+        memset(lbl_8018F2AC, 0, sizeof(lbl_8018F2AC));
     }
-    v0 = lbl_8018F2A8[0].unk_0;
-    lbl_8018F2A8[0].unk_0 = v0 + 1;
-    return v0;
+    lbl_8018F2A8++;
 }

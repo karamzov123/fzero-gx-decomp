@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 
 typedef struct AdxXpndParams {
     int channel_count;
@@ -24,7 +25,6 @@ typedef struct AdxXpnd {
 } AdxXpnd;
 
 extern void ADX_GetCoefficient(int cutoff, int sample_rate, short *coefficient0, short *coefficient1);
-extern void *memset(void *destination, int value, unsigned long size);
 extern int ADX_DecodeMono4(const signed char *input, int num_blocks, short *output, short delay[2],
                        short coefficient0, short coefficient1, short *random_state,
                        short random_multiplier, short random_increment);

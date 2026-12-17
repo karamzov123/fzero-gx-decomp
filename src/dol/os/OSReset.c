@@ -1,4 +1,5 @@
 #include "version.h"
+#include "msl/string.h"
 #include "types.h"
 #include <dolphin/os.h>
 #include "dolphin/os/OSReset.h"
@@ -113,7 +114,6 @@ extern int OSEnableScheduler(void);
 extern u32 LCDisable(void);
 extern u32 OSDisableScheduler(void);
 extern BOOL __OSSyncSram(void);
-extern void *memset(void *, int, u32);
 extern void OSCancelThread(OSThread *);
 extern void __OSReboot(u32, u32);
 extern void __OSStopAudioSystem(void);

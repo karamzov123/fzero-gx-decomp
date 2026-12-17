@@ -1,23 +1,22 @@
 #include "types.h"
+#include "game/rel_module.h"
+#include "dol/gxutil.h"
+#include "font.h"
+#include "dol/mathutil.h"
+#include "msl/string.h"
+#include "msl/stdio.h"
+#include "rel/main_rel/heap.h"
+#include "game/vec3.h"
+#include "dolphin/gx/GXStruct.h"
 
 /* car_colchg.c: the machine color-change test scene (fze.car_colchg.rel, one translation unit) */
 
 /* one pad's button words: held, trigger and repeat */
-typedef struct PadInput {
-    u16 unk_0;
-    u16 unk_2;
-    u8 pad_4[4];
-    u16 unk_8;
-    u16 unk_A;
-    u8 pad_C[4];
-    u16 unk_10;
-    u16 unk_12;
-} PadInput;
 
-typedef struct SystemCursor {
-    u32 unk_0;
-    u8 unk_4;
-} SystemCursor;
+
+
+
+
 
 /* one machine of the car table (0x440 bytes) */
 typedef struct ColchgCar {
@@ -66,18 +65,7 @@ typedef struct CarEntry {
     u8 pad_8[0x18];
 } CarEntry;
 
-typedef struct Vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
 
-typedef struct GXColor {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} GXColor;
 
 typedef struct LightObj {
     u8 data[0x40];
@@ -90,26 +78,21 @@ typedef struct ColchgScene {
     void (*disp)(void);
 } ColchgScene;
 
-extern PadInput lbl_1_bss_D58;
+#include "game/pad_state.h"
 
 #include "game/pad.h"
-extern SystemCursor lbl_1_bss_970;
+#include "game/system_cursor.h"
 extern u16 lbl_1_bss_96A;
 extern u16 lbl_1_bss_968;
 extern s16 lbl_1_bss_962;
 extern void (*lbl_1_bss_7167C)(void);
 extern void (*lbl_1_bss_71680)(void);
-extern void (*lbl_1_bss_71684)(void);
 extern void (*lbl_1_bss_71688)(void);
 extern void (*lbl_1_bss_7168C)(void);
-extern u32 lbl_801A6410;
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 extern ColorEntry *lbl_1_data_1FB6C[];
-extern const PanelTemplate lbl_1_rodata_26F8;
 
-extern void *fn_1_4630(u32, u32, const char *, s32);
-extern u32 fn_1_45D0(u32, u32, const char *, s32);
-extern void fn_1_46B4(u32, u32, const char *, int);
+
 extern u32 fn_1_7BA08(u32, u32, u32);
 extern void fn_1_7BA48(u32);
 extern void fn_1_3CF0(u32, u32);
@@ -118,7 +101,6 @@ extern u16 fn_1_3F8C(const char *, void (*)(void), u32, s32);
 extern u32 fn_1_435C(u32);
 extern void fn_1_426C(s16);
 extern void fn_1_4A00(s32, u8, void *);
-extern int fn_1_4C10(void);
 extern void fn_1_407C(void);
 extern void fn_1_3CC4(void);
 extern void fn_1_41A8(void);
@@ -128,26 +110,15 @@ extern void fn_1_8CED0(void *, u16, u16);
 extern void fn_1_8D0A4(void *);
 extern void fn_1_8D168(void *);
 extern void fn_1_8D3F8(void *, void *, s32 (*)(ColchgCar *), void *);
-extern void fn_1_7BAF8(void);
+extern void LightMain(void);
 extern void fn_8006CE1C(f32);
 extern void fn_80074CF4(f32, f32, f32);
 extern void fn_1_A8EB0(int, int);
 extern void fn_1_A8DD4(const char *, ...);
-extern void fn_1_496FC(f32, f32);
-extern void fn_1_4AE0C(const char *, ...);
-extern void fn_1_4955C(f32, f32);
-extern f32 fn_1_4B040(const char *);
 extern void fn_1_4B83C(char *, const char *, const char *, const char *);
-extern unsigned long strlen(const char *);
-extern char *strcpy(char *, const char *);
-extern int sprintf(char *, const char *, ...);
 extern void fn_1_870BC(ColchgCar *, s8, ColchgCar *, s32, u8, f32);
-extern void lbl_8006D7F4(f32, f32, f32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32);
-extern void lbl_8006E14C(f32);
-extern void fn_80072558(void);
-extern void lbl_8006DCA4(void);
 extern void lbl_8006E1D8(Vec3 *, f32, f32, f32);
 extern void fn_1_7BCCC(Vec3 *);
 extern void GXInitLightPos(LightObj *, f32, f32, f32);
@@ -165,7 +136,7 @@ extern void fn_1_1300(void);
 
 void fn_9_298(void);
 void fn_9_2E0(void);
-void fn_9_1AFC(void);
+void light_calc(void);
 void fn_9_1C54(void);
 void colchg_menu_disp(void);
 void colchg_selcar_disp(ColchgCar *cars);
@@ -173,7 +144,7 @@ void colchg_selmate_disp(ColchgCar *cars);
 void colchg_chgcol_disp(ColchgCar *cars);
 void colchg_ezsel_disp(void);
 void colchg_save_disp(void);
-void fn_9_1AC4(void);
+void colchg_load_disp(void);
 void fn_9_1BCC(void);
 s32 fn_9_120C(ColchgCar *car);
 s32 fn_9_1310(ColchgCar *car);
@@ -193,16 +164,16 @@ u32 lbl_9_bss_E0[2];
 void _prolog(void) {
     s16 i;
 
-    lbl_9_bss_8 = fn_1_4630(lbl_801A6410, 0x10, "car_colchg.c", 0x93);
-    lbl_9_bss_4 = fn_1_4630(lbl_801A6410, 0xAE40, "car_colchg.c", 0x94);
+    lbl_9_bss_8 = fn_1_4630(__OSCurrHeap, 0x10, "car_colchg.c", 0x93);
+    lbl_9_bss_4 = fn_1_4630(__OSCurrHeap, 0xAE40, "car_colchg.c", 0x94);
     for (i = 0; i < 0x29; i++) {
         lbl_9_bss_4[i].unk_324 = -1;
     }
-    lbl_9_bss_0 = fn_1_45D0(lbl_801A6410, fn_1_7BA08(0x20, 0x20, 0x40), "car_colchg.c", 0x96);
+    lbl_9_bss_0 = (u32)fn_1_45D0(__OSCurrHeap, fn_1_7BA08(0x20, 0x20, 0x40), "car_colchg.c", 0x96);
     fn_1_7BA48(lbl_9_bss_0);
-    lbl_9_bss_C = fn_1_45D0(lbl_801A6410, 0x173C, "car_colchg.c", 0x97);
+    lbl_9_bss_C = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, "car_colchg.c", 0x97);
     fn_1_3CF0(lbl_9_bss_C, 0x80);
-    lbl_9_bss_10 = fn_1_45D0(lbl_801A6410, 0x173C, "car_colchg.c", 0x98);
+    lbl_9_bss_10 = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, "car_colchg.c", 0x98);
     fn_1_3CF0(lbl_9_bss_10, 0x80);
     fn_1_5124(lbl_9_bss_C, lbl_9_bss_10);
     lbl_1_bss_970.unk_0 = 0;
@@ -211,8 +182,8 @@ void _prolog(void) {
     fn_8006CE1C(0.0f);
     fn_80074CF4(0.25f, 0.25f, 0.25f);
     fn_1_435C(lbl_9_bss_10);
-    fn_1_3F8C("LightMain", fn_1_7BAF8, lbl_9_bss_0, 2);
-    fn_1_3F8C("light_calc", fn_9_1AFC, 0, 3);
+    fn_1_3F8C("LightMain", LightMain, lbl_9_bss_0, 2);
+    fn_1_3F8C("light_calc", light_calc, 0, 3);
     for (i = 0; i < 2; i++) {
         fn_1_8CED0(&lbl_9_bss_14[i], 0x200, 0x200);
         fn_1_8D0A4(&lbl_9_bss_14[i]);
@@ -226,7 +197,7 @@ void _prolog(void) {
 /* fzgx:begin fn_9_298 */
 void fn_9_298(void) {
     if (fn_1_4C10() == 0) {
-        if (PAD_BIT(lbl_1_bss_D58.unk_8, 12)) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 12)) {
             lbl_1_bss_96A = 0x75;
         }
     }
@@ -256,9 +227,9 @@ void _epilog(void) {
     fn_1_41A8();
     fn_1_435C(lbl_9_bss_10);
     fn_1_41A8();
-    fn_1_46B4(lbl_801A6410, lbl_9_bss_0, "car_colchg.c", 0xDA);
+    fn_1_46B4(__OSCurrHeap, (void *)lbl_9_bss_0, "car_colchg.c", 0xDA);
     fn_1_6400();
-    fn_1_46B4(lbl_801A6410, (u32)lbl_9_bss_8, "car_colchg.c", 0xDC);
+    fn_1_46B4(__OSCurrHeap, lbl_9_bss_8, "car_colchg.c", 0xDC);
 }
 /* fzgx:end _epilog */
 
@@ -278,18 +249,18 @@ void fn_9_454(void) {
 
     if (fn_1_4C10() == 0) {
         delta = 0;
-        if (PAD_BIT(lbl_1_bss_D58.unk_10, 3) || PAD_BIT(lbl_1_bss_D58.unk_12, 3)) {
+        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 3) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 3)) {
             delta = -1;
         }
-        if (PAD_BIT(lbl_1_bss_D58.unk_10, 2) || PAD_BIT(lbl_1_bss_D58.unk_12, 2)) {
+        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 2) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 2)) {
             delta++;
         }
         value = lbl_1_bss_970.unk_4 + delta;
         value = (lbl_1_bss_970.unk_4 = (value > 0x73) ? 0x73 : ((value < 0x73) ? 0x73 : value));
-        if (PAD_BIT(lbl_1_bss_D58.unk_8, 8)) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 8)) {
             lbl_1_bss_96A = value;
         }
-        if (PAD_BIT(lbl_1_bss_D58.unk_8, 9)) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 9)) {
             lbl_1_bss_96A = 0x75;
         }
     }
@@ -320,14 +291,14 @@ void fn_9_5D8(void) {
     s8 delta;
 
     if (fn_1_4C10() == 0) {
-        if (PAD_BIT(lbl_1_bss_D58.unk_8, 9)) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 9)) {
             lbl_1_bss_96A = 0x72;
         }
         delta = 0;
-        if (PAD_BIT(lbl_1_bss_D58.unk_10, 0) || PAD_BIT(lbl_1_bss_D58.unk_12, 0)) {
+        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 0) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 0)) {
             delta = -1;
         }
-        if (PAD_BIT(lbl_1_bss_D58.unk_10, 1) || PAD_BIT(lbl_1_bss_D58.unk_12, 1)) {
+        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 1) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 1)) {
             delta++;
         }
         if (delta != 0) {
@@ -335,7 +306,7 @@ void fn_9_5D8(void) {
             lbl_9_bss_8->car = value > 40 ? 0 : value < 0 ? 40 : value;
         }
         entries = lbl_1_data_1FB6C[lbl_9_bss_8->car];
-        if (PAD_BIT(lbl_1_bss_D58.unk_8, 8) && entries->id != -1) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 8) && entries->id != -1) {
             lbl_1_bss_96A = 0x76;
         }
     }
@@ -371,19 +342,19 @@ void fn_9_7DC(void) {
 
     entries = lbl_1_data_1FB6C[lbl_9_bss_8->car];
     if (fn_1_4C10() == 0) {
-        if (PAD_BIT(lbl_1_bss_D58.unk_8, 8)) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 8)) {
             lbl_1_bss_96A = 0x77;
         }
-        if (PAD_BIT(lbl_1_bss_D58.unk_8, 9)) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 9)) {
             lbl_1_bss_96A = 0x73;
         }
         change = 0;
         // Direct polling of the button-edge reads and the second button-edge source.
-        if (PAD_BIT(lbl_1_bss_D58.unk_10, 0) || PAD_BIT(lbl_1_bss_D58.unk_12, 0)) {
+        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 0) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 0)) {
             change = -1;
         }
         // Direct polling of the button-edge reads and the second button-edge source.
-        if (PAD_BIT(lbl_1_bss_D58.unk_10, 1) || PAD_BIT(lbl_1_bss_D58.unk_12, 1)) {
+        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 1) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 1)) {
             change++;
         }
         if (change != 0) {
@@ -439,6 +410,16 @@ void colchg_chgcol_init(void) {
 /* fzgx:end colchg_chgcol_init */
 
 /* fzgx:begin fn_9_AF0 */
+/* Splits an RGBA word into its R, G and B channels; returns the array.
+ * REVIEW NOTE: inferred helper, inlined at its only call. Retail forms the array's address before the three stores and
+ * keeps it for the print loop; assigning the array to the pointer directly gives 5 other rows. */
+static inline s16 *colchg_unpack_color(s16 *rgb, u32 color) {
+    rgb[0] = color >> 24;
+    rgb[1] = (color >> 16) & 0xFF;
+    rgb[2] = (color >> 8) & 0xFF;
+    return rgb;
+}
+
 // Channel editor: pick R/G/B with left/right, change it with up/down, write it back into the entry.
 void fn_9_AF0(void) {
     s16 rgb[3];
@@ -452,16 +433,16 @@ void fn_9_AF0(void) {
     u8 shift;
 
     if (fn_1_4C10() == 0) {
-        if (PAD_BIT(lbl_1_bss_D58.unk_8, 9)) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 9)) {
             lbl_1_bss_96A = 0x76;
         }
         delta = 0;
         step = 0;
         entries = lbl_1_data_1FB6C[lbl_9_bss_8->car];
-        if (PAD_BIT(lbl_1_bss_D58.unk_10, 3) || PAD_BIT(lbl_1_bss_D58.unk_12, 3)) {
+        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 3) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 3)) {
             delta = -1;
         }
-        if (PAD_BIT(lbl_1_bss_D58.unk_10, 2) || PAD_BIT(lbl_1_bss_D58.unk_12, 2)) {
+        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 2) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 2)) {
             delta++;
         }
         if (delta != 0) {
@@ -469,16 +450,11 @@ void fn_9_AF0(void) {
             lbl_9_bss_8->channel = value > 2 ? 0 : value < 0 ? 2 : value;
         }
         color = entries[lbl_9_bss_8->color].color;
-        /* WARNING: compiler-diff device, not original code (comma expression keeps chan a separate pointer) */
-        chan = (0, rgb); // the comma keeps chan its own pointer; `chan = rgb` is folded into rgb
-
-        rgb[0] = color >> 24;
-        rgb[1] = (color >> 16) & 0xFF;
-        rgb[2] = (color >> 8) & 0xFF;
-        if (PAD_BIT(lbl_1_bss_D58.unk_10, 0) || PAD_BIT(lbl_1_bss_D58.unk_12, 0)) {
+        chan = colchg_unpack_color(rgb, color);
+        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 0) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 0)) {
             step = -1;
         }
-        if (PAD_BIT(lbl_1_bss_D58.unk_10, 1) || PAD_BIT(lbl_1_bss_D58.unk_12, 1)) {
+        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 1) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 1)) {
             step++;
         }
         if (step != 0) {
@@ -523,21 +499,21 @@ void fn_9_E4C(void) {
     s32 value;
 
     if (fn_1_4C10() == 0) {
-        if (PAD_BIT(lbl_1_bss_D58.unk_8, 9)) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 9)) {
             lbl_1_bss_96A = 0x72;
         }
         change = 0;
-        if (PAD_BIT(lbl_1_bss_D58.unk_10, 0) || PAD_BIT(lbl_1_bss_D58.unk_12, 0)) {
+        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 0) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 0)) {
             change = -1;
         }
-        if (PAD_BIT(lbl_1_bss_D58.unk_10, 1) || PAD_BIT(lbl_1_bss_D58.unk_12, 1)) {
+        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 1) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 1)) {
             change++;
         }
         if (change != 0) {
             value = lbl_9_bss_8->car + change;
             lbl_9_bss_8->car = value > 40 ? 0 : value < 0 ? 40 : value;
         }
-        if (PAD_BIT(lbl_1_bss_D58.unk_8, 8)) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 8)) {
             lbl_1_bss_96A = 0x76;
         }
     }
@@ -564,7 +540,7 @@ void colchg_save_init(void) {
 /* fzgx:begin fn_9_FD0 */
 void fn_9_FD0(void) {
     if (fn_1_4C10() == 0) {
-        if (PAD_BIT(lbl_1_bss_D58.unk_8, 9)) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 9)) {
             lbl_1_bss_968 = 10;
         }
     }
@@ -584,7 +560,7 @@ void fn_9_1018(void) {
 void fn_9_1054(void) {
     fn_9_1BCC();
     fn_1_435C(lbl_9_bss_10);
-    lbl_9_bss_DC = fn_1_3F8C("colchg_load_disp", fn_9_1AC4, 0, 8);
+    lbl_9_bss_DC = fn_1_3F8C("colchg_load_disp", colchg_load_disp, 0, 8);
     fn_1_4A00(1, 15, (void *)lbl_9_bss_10);
 }
 /* fzgx:end fn_9_1054 */
@@ -593,10 +569,10 @@ void fn_9_1054(void) {
 void fn_9_10BC(void) {
     if (fn_1_4C10() == 0) {
         lbl_1_bss_96A = 0x73;
-        if (PAD_BIT(lbl_1_bss_D58.unk_8, 9)) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 9)) {
             lbl_1_bss_96A = 0x72;
         }
-        if (PAD_BIT(lbl_1_bss_D58.unk_8, 8)) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 8)) {
             lbl_1_bss_96A = 0x76;
         }
     }
@@ -689,12 +665,12 @@ void colchg_selcar_disp(ColchgCar *cars) {
     fn_1_4955C(1.0f, 1.0f);
     fn_1_4955C(1.0f, 1.0f);
     fn_1_4AE0C("(%2d)\n", lbl_9_bss_8->car);
-    if (PAD_BIT(lbl_1_bss_D58.unk_0, 8) && entries->id == -1) {
+    if (PAD_BIT(lbl_1_bss_D58.held.buttons, 8) && entries->id == -1) {
         /* "this machine cannot change color" */
         fn_1_4AE0C("\x82\xB1\x82\xCC\x82\xAD\x82\xE9\x82\xDC\x82\xCD\x83J\x83\x89\x81[\x83`\x83" "F\x83\x93\x83W\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\n");
     }
     for (i = 0; i < 2; i++) {
-        panel = lbl_1_rodata_26F8;
+        panel = (*(const PanelTemplate *)&lbl_1_rodata_26F8);
         panel.y = 255.0f;
         panel.x = 0.5f * (480.0f * (i % 2));
         switch (i) {
@@ -732,7 +708,7 @@ void colchg_selmate_disp(ColchgCar *cars) {
     fn_1_4AE0C("[ \x83}\x83" "e\x83\x8A\x83" "A\x83\x8B\x83Z\x83\x8C\x83N\x83g ]\n\n%2d(ID%d/%d))\n",
                lbl_9_bss_8->color_id, lbl_9_bss_8->color, colchg_count_colors(entry) - 1);
     for (i = 0; i < 2; i++) {
-        panel = lbl_1_rodata_26F8;
+        panel = (*(const PanelTemplate *)&lbl_1_rodata_26F8);
         panel.y = 255.0f;
         panel.x = 480.0f * (i % 2) * 0.5f;
         switch (i) {
@@ -756,7 +732,7 @@ void colchg_chgcol_disp(ColchgCar *cars) {
     fn_1_496FC(160.0f, 50.0f);
     fn_1_4AE0C("[ \x83J\x83\x89\x81[\x83`\x83" "F\x83\x93\x83W ]\n");  /* "[ color change ]" */
     for (i = 0; i < 2; i++) {
-        panel = lbl_1_rodata_26F8;
+        panel = (*(const PanelTemplate *)&lbl_1_rodata_26F8);
         panel.y = 255.0f;
         panel.x = 480.0f * (i % 2) * 0.5f;
         switch (i) {
@@ -788,15 +764,15 @@ void colchg_save_disp(void) {
 }
 /* fzgx:end colchg_save_disp */
 
-/* fzgx:begin fn_9_1AC4 */
-void fn_9_1AC4(void) {
+/* fzgx:begin colchg_load_disp */
+void colchg_load_disp(void) {
     fn_1_A8EB0(0x14, 0xA);
     fn_1_A8DD4("Select Load Data\n");
 }
-/* fzgx:end fn_9_1AC4 */
+/* fzgx:end colchg_load_disp */
 
-/* fzgx:begin fn_9_1AFC */
-void fn_9_1AFC(void) {
+/* fzgx:begin light_calc */
+void light_calc(void) {
     static const GXColor color = {0xFF, 0xFF, 0xFF, 0xFF};
     LightObj light;
     Vec3 dir;
@@ -813,7 +789,7 @@ void fn_9_1AFC(void) {
     fn_1_7BD6C(1);
     fn_80074CF4(0.6f, 0.6f, 0.6f);
 }
-/* fzgx:end fn_9_1AFC */
+/* fzgx:end light_calc */
 
 /* fzgx:begin fn_9_1BCC */
 void fn_9_1BCC(void) {

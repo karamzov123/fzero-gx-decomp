@@ -1,4 +1,6 @@
 #include "types.h"
+#include "rel/main_rel/camera_view.h"
+#include "dol/gxutil.h"
 
 /* car_test_b.c: course fog state update (main.rel, one translation unit) */
 
@@ -37,14 +39,11 @@ typedef struct FogColor {
 extern u32 lbl_1_bss_3BE0;
 extern FogEntry lbl_1_bss_6D620[13];
 
-extern u32 fn_1_5910(void);
 extern void fn_1_5634C(u32);
 extern void fn_1_5635C(s32, f32, f32);
 extern void fn_1_56374(u8, u8, u8);
 extern void fn_80071ED4(s32, f32, f32);
 extern void fn_80072014(void *);
-extern void fn_800720B0(s32);
-
 void fn_1_7EB0C(void);
 
 u8 lbl_1_bss_6D7F0;
@@ -71,7 +70,7 @@ void fn_1_7E8F4(void) {
     }
 }
 
-void fn_1_7E9C4(void) {
+void FogMain(void) {
     if (lbl_1_bss_3BE0 != 0 && (s8)lbl_1_bss_6D7F0 == 0) {
         u32 idx = fn_1_5910();
 
@@ -92,7 +91,7 @@ void fn_1_7E9C4(void) {
     fn_1_7EB0C();
 }
 
-void fn_1_7EAE8(void) {
+void FogOff(void) {
     fn_1_5634C(0);
 }
 

@@ -19,20 +19,13 @@ u8 fn_8003A680(ThpDec *arg0, u8 arg1);
 s32 fn_8003A760(ThpDec *arg0, u8 arg1);
 s32 fn_8003A91C(ThpDec *d);
 
-static inline s32 divUp(s32 a, s32 b) {
-    a = b + a;
-    return (a - 1) / b;
-}
+/* Rounds a / b up, as a signed division. */
+#define THPROUNDUP(a, b) (((s32)(a) + ((s32)(b) - 1)) / (s32)(b))
 
 s32 fn_80039C40(ThpDec *d) {
     u8 i;
     u32 b;
     ThpComp *c;
-    /* WARNING: compiler-diff device, not original code: lab_t0/lab_t1 carriers for divUp arguments; d->height and d->maxV * 8 written directly 16 diff lines, lab_t1 alone dropped 8 (divUp operand order a+b vs (a-1)+b) */
-    u32 lab_t0;
-    u32 lab_t1;
-    /* WARNING: compiler-diff device, not original code: lab_t1_ divisor carrier; d->maxH / d->maxV passed directly 34 diff lines */
-    u32 lab_t1_;
     u8 bb;
 
     d->ptr += 2;
@@ -61,17 +54,13 @@ s32 fn_80039C40(ThpDec *d) {
         d->maxH = (d->maxH > c->h) ? d->maxH : c->h;
         d->maxV = (d->maxV > c->v) ? d->maxV : c->v;
     }
-    lab_t0 = d->height;
-    lab_t1 = d->maxV * 8;
-    b = divUp(lab_t0, lab_t1);
-    d->unk_7A8 = divUp(lab_t0, b);
+    b = THPROUNDUP(d->height, d->maxV * 8);
+    d->unk_7A8 = THPROUNDUP(d->height, b);
     {
         u8 k;
         for (k = 0; k < d->numComp; k++) {
-            lab_t1_ = d->maxH;
-            (d->comps)[k].w8 = divUp(d->width * (d->comps)[k].h, lab_t1_);
-            lab_t1_ = d->maxV;
-            (d->comps)[k].hC = divUp(d->height * (d->comps)[k].v, lab_t1_);
+            (d->comps)[k].w8 = THPROUNDUP(d->width * (d->comps)[k].h, d->maxH);
+            (d->comps)[k].hC = THPROUNDUP(d->height * (d->comps)[k].v, d->maxV);
         }
     }
     return 0;

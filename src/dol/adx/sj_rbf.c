@@ -1,10 +1,9 @@
 #include "types.h"
+#include "msl/string.h"
 
-extern u32 SJCRS_Unlock(void);
-extern u32 SJCRS_Lock(void);
-extern void *memset(void *dst, int val, u32 n);
-extern u32 lbl_8018B2A0[];
-extern u32 lbl_8018B2A4[];
+extern void SJCRS_Unlock(void);
+extern void SJCRS_Lock(void);
+extern void SJERR_CallErr(const char *message);
 /* read through a volatile lvalue so the access is not optimised away */
 const char *const volatile sj_build = "\nSJ/GC Ver.6.14 Build:May  9 2003 17:10:13\n";
 
@@ -41,476 +40,312 @@ const u8 lbl_80092330[16] __attribute__((aligned(16))) = {
     0xA6U, 0xBFU, 0x44U, 0x45U, 0x53U, 0x54U, 0x00U, 0x00U
 };
 
+/* A ring buffer stream joint (CRI SJ, version 6.14): the buffer plus `extra_size` bytes past its end that mirror its
+ * start, so a chunk that wraps can be read in one piece. Channel 0 is the free space, channel 1 the data. */
+typedef struct SJRingBuffer {
+    const SJInterface *interface;
+    s32 used;
+    const u8 *uuid;
+    s32 data_size;
+    s32 free_size;
+    s32 write_position;
+    s32 read_position;
+    u8 *buffer;
+    s32 buffer_size;
+    s32 extra_size;
+    s32 flow_count[2][2];
+    SJErrorCallback error_callback;
+    void *error_object;
+} SJRingBuffer;
 
-u32 SJRBF_GetFlowCnt(u32 arg0, u32 arg1, u32 arg2) {
-    u8 *ptr = (u8 *)arg0 + (arg1 << 3);
-    ptr += arg2 << 2;
-    return *(u32 *)(ptr + 0x28);
+typedef char SJRingBufferSizeCheck[sizeof(SJRingBuffer) == 0x40 ? 1 : -1];
+
+extern SJRingBuffer lbl_8018B2A4[256];
+extern s32 lbl_8018B2A0;
+
+void SJRBF_Error(void *object, int error);
+
+int SJRBF_GetFlowCnt(SJ *sj, int channel, int counter) {
+    SJRingBuffer *ring = (SJRingBuffer *)sj;
+    int flow_count;
+
+    flow_count = ring->flow_count[channel][counter];
+    return flow_count;
 }
 
-struct fn_80057DA0_Arg0 {
-    u8 pad_0[0x24];
-    u32 unk_24;
-};
-
-u32 SJRBF_GetXtrSize(struct fn_80057DA0_Arg0 *arg0) {
-    return arg0->unk_24;
+int SJRBF_GetXtrSize(SJ *sj) {
+    return ((SJRingBuffer *)sj)->extra_size;
 }
 
-struct fn_80057DA8_Arg0 {
-    u8 pad_0[0x20];
-    u32 unk_20;
-};
-
-u32 SJRBF_GetBufSize(struct fn_80057DA8_Arg0 *arg0) {
-    return arg0->unk_20;
+int SJRBF_GetBufSize(SJ *sj) {
+    return ((SJRingBuffer *)sj)->buffer_size;
 }
 
-struct fn_80057DB0_Arg0 {
-    u8 pad_0[0x1C];
-    u32 unk_1C;
-};
-
-u32 SJRBF_GetBufPtr(struct fn_80057DB0_Arg0 *arg0) {
-    return arg0->unk_1C;
+u8 *SJRBF_GetBufPtr(SJ *sj) {
+    return ((SJRingBuffer *)sj)->buffer;
 }
 
-typedef struct Fn80057DB8Object Fn80057DB8Object;
-typedef void (*Fn80057DB8Callback)(void *, int);
-
-struct Fn80057DB8Object {
-    u8 pad_0x00[0x0c];
-    int value_0c;
-    int value_10;
-    int value_14;
-    int value_18;
-    u8 pad_0x1c[0x04];
-    int value_20;
-    int value_24;
-    u8 pad_0x28[0x10];
-    Fn80057DB8Callback callback_38;
-    void *callback_arg_3c;
-};
-
-
-int SJRBF_IsGetChunk(Fn80057DB8Object *object, int mode, int limit, int *result) {
-    int value;
-    int clamped;
+int SJRBF_IsGetChunk(SJ *sj, int channel, int size, int *available) {
+    SJRingBuffer *ring = (SJRingBuffer *)sj;
+    s32 chunk_size;
 
     SJCRS_Lock();
-    if (mode == 0) {
-        value = object->value_24;
-        value += object->value_20 - object->value_14;
-        if (object->value_10 < value) {
-            value = object->value_10;
+    if (channel == 0) {
+        chunk_size = ring->buffer_size - ring->write_position + ring->extra_size;
+        if (ring->free_size < chunk_size) {
+            chunk_size = ring->free_size;
         }
-        clamped = limit;
-        if (value < limit) {
-            clamped = value;
+        channel = chunk_size < size ? chunk_size : size;
+    } else if (channel == 1) {
+        chunk_size = ring->buffer_size - ring->read_position + ring->extra_size;
+        if (ring->data_size < chunk_size) {
+            chunk_size = ring->data_size;
         }
-        mode = clamped;
-    } else if (mode == 1) {
-        value = object->value_24;
-        value += object->value_20 - object->value_18;
-        if (object->value_0c < value) {
-            value = object->value_0c;
-        }
-        clamped = limit;
-        if (value < limit) {
-            clamped = value;
-        }
-        mode = clamped;
+        channel = chunk_size < size ? chunk_size : size;
     } else {
-        mode = 0;
-        if (object->callback_38 != 0) {
-            object->callback_38(object->callback_arg_3c, -3);
+        channel = 0;
+        if (ring->error_callback != 0) {
+            ring->error_callback(ring->error_object, -3);
         }
     }
-    *result = mode;
+    *available = channel;
     SJCRS_Unlock();
-    return !(limit - mode);
+    return !(size - channel);
 }
 
-struct fn_80057EC4_Arg2 {
-    u8 pad_0[0x4];
-    u32 unk_4;
-};
+void SJRBF_UngetChunk(SJ *sj, int channel, SJCK *chunk) {
+    SJRingBuffer *ring = (SJRingBuffer *)sj;
+    int position;
+    int chunk_position;
 
-
-u32 SJRBF_UngetChunk(u8 *arg0, s32 arg1, struct fn_80057EC4_Arg2 *arg2) {
-    s32 (*temp_r12)(s32, s32);
-    s32 t;
-    s32 a;
-    s32 b;
-
-    if ((s32)arg2->unk_4 > 0) {
-        if (*(u32 *)(arg2) == 0) {
-            return (u32)arg0;
-        }
-        SJCRS_Lock();
-        if (arg1 == 0) {
-            t = *(s32 *)(arg0 + 0x20);
-            a = *(s32 *)(arg0 + 0x14) + t - arg2->unk_4;
-            b = (s32)*(u32 *)(arg2) - *(s32 *)(arg0 + 0x1c);
-            if (a % t == b % t) {
-                *(s32 *)(arg0 + 0x14) = a % t;
-                *(u32 *)(arg0 + 0x10) += arg2->unk_4;
-            } else {
-                temp_r12 = (s32 (*)(s32, s32))(*(s32 (**)(s32, s32))(arg0 + 0x38));
-                if (temp_r12 != NULL) {
-                    temp_r12(*(s32 *)(arg0 + 0x3c), -3);
-                }
-            }
-            *(u32 *)(arg0 + 0x28) -= arg2->unk_4;
-        } else if (arg1 == 1) {
-            t = *(s32 *)(arg0 + 0x20);
-            a = *(s32 *)(arg0 + 0x18) + t - arg2->unk_4;
-            b = (s32)*(u32 *)(arg2) - *(s32 *)(arg0 + 0x1c);
-            if (a % t == b % t) {
-                *(s32 *)(arg0 + 0x18) = a % t;
-                *(u32 *)(arg0 + 0xc) += arg2->unk_4;
-            } else {
-                temp_r12 = (s32 (*)(s32, s32))(*(s32 (**)(s32, s32))(arg0 + 0x38));
-                if (temp_r12 != NULL) {
-                    temp_r12(*(s32 *)(arg0 + 0x3c), -3);
-                }
-            }
-            *(u32 *)(arg0 + 0x30) -= arg2->unk_4;
-        } else {
-            arg2->unk_4 = 0;
-            *(u32 *)((u8 *)arg2 + 0) = 0;
-            temp_r12 = (s32 (*)(s32, s32))(*(s32 (**)(s32, s32))(arg0 + 0x38));
-            if (temp_r12 != NULL) {
-                temp_r12(*(s32 *)(arg0 + 0x3c), -3);
-            }
-        }
-        return SJCRS_Unlock();
-    }
-    return (u32)arg0;
-}
-
-typedef struct SjRing {
-    u8 pad_0[0xC];
-    int unkC;
-    int unk10;
-    int unk14;
-    int unk18;
-    char *unk1C;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2C;
-    int unk30;
-    int unk34;
-    void (*unk38)(int, int);
-    int unk3C;
-} SjRing;
-
-typedef struct SjSpan {
-    char *ptr;
-    int len;
-} SjSpan;
-
-extern void *memcpy(void *, const void *, u32);
-
-void SJRBF_PutChunk(SjRing* p, int mode, SjSpan* span)
-{
-    if (span->len <= 0 || span->ptr == 0) {
+    if (chunk->len <= 0 || chunk->data == 0) {
         return;
     }
-
     SJCRS_Lock();
-
-    if (mode == 1) {
-        p->unkC += span->len;
-
-        {
-            int offset = (int)span->ptr - (int)p->unk1C;
-            if (offset < p->unk24) {
-                int n = p->unk24 - offset;
-                if (span->len < n) {
-                    n = span->len;
-                }
-                {
-                    char* d = (char*)offset + (int)p->unk1C;
-                    d = (char*)p->unk20 + (int)d;
-                    memcpy(d, span->ptr, n);
-                }
-            }
+    if (channel == 0) {
+        position = (ring->write_position + ring->buffer_size - chunk->len) % ring->buffer_size;
+        chunk_position = (chunk->data - ring->buffer) % ring->buffer_size;
+        if (position == chunk_position) {
+            ring->write_position = position;
+            ring->free_size += chunk->len;
+        } else if (ring->error_callback != 0) {
+            ring->error_callback(ring->error_object, -3);
         }
-
-        {
-            int end_offset = span->ptr - p->unk1C + span->len;
-            if (end_offset > p->unk20) {
-                int n = end_offset - p->unk20;
-                if (span->len < n) {
-                    n = span->len;
-                }
-                memcpy(p->unk1C, p->unk1C + (end_offset - n), n);
-            }
+        ring->flow_count[0][0] -= chunk->len;
+    } else if (channel == 1) {
+        position = (ring->read_position + ring->buffer_size - chunk->len) % ring->buffer_size;
+        chunk_position = (chunk->data - ring->buffer) % ring->buffer_size;
+        if (position == chunk_position) {
+            ring->read_position = position;
+            ring->data_size += chunk->len;
+        } else if (ring->error_callback != 0) {
+            ring->error_callback(ring->error_object, -3);
         }
-
-        p->unk34 += span->len;
-    } else if (mode == 0) {
-        p->unk10 += span->len;
-        p->unk2C += span->len;
-    } else {
-        span->len = 0;
-        span->ptr = 0;
-        if (p->unk38 != 0) {
-            p->unk38(p->unk3C, -3);
-        }
-    }
-
-    SJCRS_Unlock();
-}
-
-typedef struct Fn800581CC_Ring {
-    u8 pad_0[0xC];
-    s32 write_avail;
-    s32 read_avail;
-    s32 read_pos;
-    s32 write_pos;
-    u8 *base;
-    s32 size;
-    s32 mirror;
-    s32 read_total;
-    u8 pad_2C[0x4];
-    s32 write_total;
-    u8 pad_34[0x4];
-    void (*callback)(s32, s32);
-    s32 callback_arg;
-} Fn800581CC_Ring;
-
-typedef struct Fn800581CC_Chunk {
-    u8 *ptr;
-    s32 len;
-} Fn800581CC_Chunk;
-
-
-void SJRBF_GetChunk(Fn800581CC_Ring *ring, s32 mode, s32 max, Fn800581CC_Chunk *chunk) {
-    s32 space;
-
-    SJCRS_Lock();
-    if (mode == 0) {
-        space = ring->mirror + (ring->size - ring->read_pos);
-        chunk->len = ring->read_avail < space ? ring->read_avail : space;
-        chunk->len = chunk->len < max ? chunk->len : max;
-        chunk->ptr = ring->base + ring->read_pos;
-        ring->read_pos = (ring->read_pos + chunk->len) % ring->size;
-        ring->read_avail -= chunk->len;
-        ring->read_total += chunk->len;
-    } else if (mode == 1) {
-        space = ring->mirror + (ring->size - ring->write_pos);
-        chunk->len = ring->write_avail < space ? ring->write_avail : space;
-        chunk->len = chunk->len < max ? chunk->len : max;
-        chunk->ptr = ring->base + ring->write_pos;
-        ring->write_pos = (ring->write_pos + chunk->len) % ring->size;
-        ring->write_avail -= chunk->len;
-        ring->write_total += chunk->len;
+        ring->flow_count[1][0] -= chunk->len;
     } else {
         chunk->len = 0;
-        chunk->ptr = NULL;
-        if (ring->callback != NULL) {
-            ring->callback(ring->callback_arg, -3);
+        chunk->data = 0;
+        if (ring->error_callback != 0) {
+            ring->error_callback(ring->error_object, -3);
         }
     }
     SJCRS_Unlock();
 }
 
-typedef struct Fn80058380Object Fn80058380Object;
-typedef void (*Fn80058380Callback)(void *, int);
+void SJRBF_PutChunk(SJ *sj, int channel, SJCK *chunk) {
+    SJRingBuffer *ring = (SJRingBuffer *)sj;
 
-struct Fn80058380Object {
-    u8 pad_0x00[0x0C];
-    int value_0x0C;
-    int value_0x10;
-    u8 pad_0x14[0x24];
-    Fn80058380Callback callback;
-    void *callback_context;
-};
+    if (chunk->len <= 0 || chunk->data == 0) {
+        return;
+    }
+    SJCRS_Lock();
+    if (channel == 1) {
+        ring->data_size += chunk->len;
+        {
+            int offset = chunk->data - ring->buffer;
+            if (offset < ring->extra_size) {
+                int length = ring->extra_size - offset;
+                if (chunk->len < length) {
+                    length = chunk->len;
+                }
+                {
+                    u8 *mirror = (u8 *)offset + (int)ring->buffer;
+                    mirror = (u8 *)ring->buffer_size + (int)mirror;
+                    memcpy(mirror, chunk->data, length);
+                }
+            }
+        }
+        {
+            int end = chunk->data - ring->buffer + chunk->len;
+            if (end > ring->buffer_size) {
+                int length = end - ring->buffer_size;
+                if (chunk->len < length) {
+                    length = chunk->len;
+                }
+                memcpy(ring->buffer, ring->buffer + (end - length), length);
+            }
+        }
+        ring->flow_count[1][1] += chunk->len;
+    } else if (channel == 0) {
+        ring->free_size += chunk->len;
+        ring->flow_count[0][1] += chunk->len;
+    } else {
+        chunk->len = 0;
+        chunk->data = 0;
+        if (ring->error_callback != 0) {
+            ring->error_callback(ring->error_object, -3);
+        }
+    }
+    SJCRS_Unlock();
+}
 
-int SJRBF_GetNumData(Fn80058380Object *object, int mode) {
-    if (mode == 1) {
-        return object->value_0x0C;
+void SJRBF_GetChunk(SJ *sj, int channel, int max_size, SJCK *chunk) {
+    SJRingBuffer *ring = (SJRingBuffer *)sj;
+    s32 chunk_size;
+
+    SJCRS_Lock();
+    if (channel == 0) {
+        chunk_size = ring->buffer_size - ring->write_position + ring->extra_size;
+        chunk->len = ring->free_size < chunk_size ? ring->free_size : chunk_size;
+        chunk->len = chunk->len < max_size ? chunk->len : max_size;
+        chunk->data = ring->buffer + ring->write_position;
+        ring->write_position = (ring->write_position + chunk->len) % ring->buffer_size;
+        ring->free_size -= chunk->len;
+        ring->flow_count[0][0] += chunk->len;
+    } else if (channel == 1) {
+        chunk_size = ring->buffer_size - ring->read_position + ring->extra_size;
+        chunk->len = ring->data_size < chunk_size ? ring->data_size : chunk_size;
+        chunk->len = chunk->len < max_size ? chunk->len : max_size;
+        chunk->data = ring->buffer + ring->read_position;
+        ring->read_position = (ring->read_position + chunk->len) % ring->buffer_size;
+        ring->data_size -= chunk->len;
+        ring->flow_count[1][0] += chunk->len;
+    } else {
+        chunk->len = 0;
+        chunk->data = 0;
+        if (ring->error_callback != 0) {
+            ring->error_callback(ring->error_object, -3);
+        }
     }
-    if (mode == 0) {
-        return object->value_0x10;
+    SJCRS_Unlock();
+}
+
+int SJRBF_GetNumData(SJ *sj, int channel) {
+    SJRingBuffer *ring = (SJRingBuffer *)sj;
+
+    if (channel == 1) {
+        return ring->data_size;
     }
-    if (object->callback) {
-        object->callback(object->callback_context, -3);
+    if (channel == 0) {
+        return ring->free_size;
+    }
+    if (ring->error_callback != 0) {
+        ring->error_callback(ring->error_object, -3);
     }
     return 0;
 }
 
-void SJRBF_Reset(u32 arg0) {
+void SJRBF_Reset(SJ *sj) {
+    SJRingBuffer *ring = (SJRingBuffer *)sj;
+
     SJCRS_Lock();
-    *(u32 *)((u8 *)arg0 + 12) = 0;
-    *(u32 *)((u8 *)arg0 + 16) = *(u32 *)((u8 *)arg0 + 32);
-    *(u32 *)((u8 *)arg0 + 20) = 0;
-    *(u32 *)((u8 *)arg0 + 24) = 0;
-    *(u32 *)((u8 *)arg0 + 40) = 0;
-    *(u32 *)((u8 *)arg0 + 44) = 0;
-    *(u32 *)((u8 *)arg0 + 48) = 0;
-    *(u32 *)((u8 *)arg0 + 52) = 0;
+    ring->data_size = 0;
+    ring->free_size = ring->buffer_size;
+    ring->write_position = 0;
+    ring->read_position = 0;
+    ring->flow_count[0][0] = 0;
+    ring->flow_count[0][1] = 0;
+    ring->flow_count[1][0] = 0;
+    ring->flow_count[1][1] = 0;
     SJCRS_Unlock();
 }
 
-struct fn_80058434_Arg0 {
-    u8 pad_0[0x38];
-    u32 unk_38;
-    u32 unk_3C;
-};
+void SJRBF_EntryErrFunc(SJ *sj, SJErrorCallback callback, void *object) {
+    SJRingBuffer *ring = (SJRingBuffer *)sj;
 
-void SJRBF_EntryErrFunc(struct fn_80058434_Arg0 *arg0, u32 arg1, u32 arg2) {
-    arg0->unk_38 = arg1;
-    arg0->unk_3C = arg2;
+    ring->error_callback = callback;
+    ring->error_object = object;
 }
 
-struct fn_80058440_Arg0 {
-    u8 pad_0[0x8];
-    u32 unk_8;
-};
-
-u32 SJRBF_GetUuid(struct fn_80058440_Arg0 *arg0) {
-    return arg0->unk_8;
+const void *SJRBF_GetUuid(SJ *sj) {
+    return ((SJRingBuffer *)sj)->uuid;
 }
 
-u32 SJRBF_Destroy(u32 arg0, u32 arg1, u32 arg2) {
-    u32 v0;
-    u32 v1;
-    u32 v2;
-    u32 t0, t1, t2;
-    t0 = SJCRS_Lock();
-    v0 = t0;
-    v1 = arg1;
-    v2 = arg2;
-    if (arg0 != 0) {
-    v0 = arg0;
-    v1 = 0;
-    v2 = 64;
-    t1 = (u32)memset((void *)v0, v1, v2);
-    v0 = t1;
-    *(u32 *)((u8 *)arg0 + 4) = 0;
-    }
-    t2 = SJCRS_Unlock();
-    v0 = t2;
-    return v0;
-}
-
-struct SjRingObj {
-    u32 unk0;
-    s32 used;
-    u32 unk8;
-    u32 unkC;
-    u32 unk10;
-    u32 unk14;
-    u32 unk18;
-    u32 unk1C;
-    u32 unk20;
-    u32 unk24;
-    u32 unk28;
-    u32 unk2C;
-    u32 unk30;
-    u32 unk34;
-    u32 unk38;
-    u32 unk3C;
-};
-
-void SJRBF_Error(void);
-static SJInterface sjrbf_vtbl = {
-    {0, 0, 0},
-    (void (*)(SJ *))SJRBF_Destroy,
-    (const void *(*)(SJ *))SJRBF_GetUuid,
-    (void (*)(SJ *))SJRBF_Reset,
-    (void (*)(SJ *, int, int, SJCK *))SJRBF_GetChunk,
-    (void (*)(SJ *, int, SJCK *))SJRBF_UngetChunk,
-    (void (*)(SJ *, int, SJCK *))SJRBF_PutChunk,
-    (int (*)(SJ *, int))SJRBF_GetNumData,
-    (int (*)(SJ *, int, int, int *))SJRBF_IsGetChunk,
-    (void (*)(SJ *, SJErrorCallback, void *))SJRBF_EntryErrFunc,
-};
-
-struct SjRingObj *SJRBF_Create(void *a0, u32 a1, u32 a2) {
-    s32 i;
-    struct SjRingObj *entry;
+void SJRBF_Destroy(SJ *sj) {
+    SJRingBuffer *ring = (SJRingBuffer *)sj;
 
     SJCRS_Lock();
+    if (ring != 0) {
+        memset(ring, 0, sizeof(*ring));
+        ring->used = 0;
+    }
+    SJCRS_Unlock();
+}
 
-    for (i = 0; i < 0x100; i++) {
-        if (((struct SjRingObj *)lbl_8018B2A4)[i].used == 0) {
+static SJInterface sjrbf_vtbl = {
+    {0, 0, 0},
+    SJRBF_Destroy,
+    SJRBF_GetUuid,
+    SJRBF_Reset,
+    SJRBF_GetChunk,
+    SJRBF_UngetChunk,
+    SJRBF_PutChunk,
+    SJRBF_GetNumData,
+    SJRBF_IsGetChunk,
+    SJRBF_EntryErrFunc,
+};
+
+SJ *SJRBF_Create(void *buffer, int buffer_size, int extra_size) {
+    SJRingBuffer *ring;
+    int index;
+
+    SJCRS_Lock();
+    for (index = 0; index < 256; index++) {
+        if (lbl_8018B2A4[index].used == 0) {
             break;
         }
     }
-
-    if (i == 0x100) {
-        entry = 0;
+    if (index == 256) {
+        ring = 0;
     } else {
-        entry = &((struct SjRingObj *)lbl_8018B2A4)[i];
-        entry->used = 1;
-        entry->unk0 = (u32)&sjrbf_vtbl;
-        entry->unk1C = (u32)a0;
-        entry->unk20 = a1;
-        entry->unk24 = a2;
-        entry->unk8 = (u32)lbl_80092330;
-        entry->unk38 = (u32)SJRBF_Error;
-        entry->unk3C = (u32)entry;
-
-        SJCRS_Lock();
-        entry->unkC = 0;
-        entry->unk10 = entry->unk20;
-        entry->unk14 = 0;
-        entry->unk18 = 0;
-        entry->unk28 = 0;
-        entry->unk2C = 0;
-        entry->unk30 = 0;
-        entry->unk34 = 0;
-        SJCRS_Unlock();
+        ring = &lbl_8018B2A4[index];
+        ring->used = 1;
+        ring->interface = &sjrbf_vtbl;
+        ring->buffer = buffer;
+        ring->buffer_size = buffer_size;
+        ring->extra_size = extra_size;
+        ring->uuid = lbl_80092330;
+        ring->error_callback = SJRBF_Error;
+        ring->error_object = ring;
+        SJRBF_Reset((SJ *)ring);
     }
-
     SJCRS_Unlock();
-    return entry;
+    return (SJ *)ring;
 }
 
-struct Counter {
-    u32 value;
-};
-
 void SJRBF_Finish(void) {
-    struct Counter *counter;
     SJCRS_Lock();
-    counter = (struct Counter *)&lbl_8018B2A0;
-    if (--counter->value == 0) {
-        memset((void *)&lbl_8018B2A4, 0, 0x4000);
+    if (--lbl_8018B2A0 == 0) {
+        memset(lbl_8018B2A4, 0, sizeof(lbl_8018B2A4));
     }
     SJCRS_Unlock();
 }
 
 void SJRBF_Init(void) {
-    u32 v0;
-    u32 v1;
-    u32 v2;
-    u32 v3;
-    u32 t1;
-    /* Preserve the retail literal-pool read before initialization. */
     (void)sj_build;
     SJCRS_Lock();
-    v1 = 0;
-    v2 = 0;
-    if ((s32)lbl_8018B2A0[0] == 0) {
-        memset(lbl_8018B2A4, 0, 16384);
+    if (lbl_8018B2A0 == 0) {
+        memset(lbl_8018B2A4, 0, sizeof(lbl_8018B2A4));
     }
-    v3 = lbl_8018B2A0[0];
-    lbl_8018B2A0[0] = (v3 + 1);
+    lbl_8018B2A0++;
     SJCRS_Unlock();
 }
 
-extern u32 SJERR_CallErr(const void *);
 static const char lbl_80092340[] = "SJRBF Error";
 
-void SJRBF_Error(void) {
+void SJRBF_Error(void *object, int error) {
     SJERR_CallErr(lbl_80092340);
 }
 
-u32 lbl_8018B2A4[0x1001];
-u32 lbl_8018B2A0[1];
+SJRingBuffer lbl_8018B2A4[256];
+s32 lbl_8018B2A0;

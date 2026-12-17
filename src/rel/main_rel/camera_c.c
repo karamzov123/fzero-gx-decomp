@@ -1,6 +1,11 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "types.h"
+#include "game/scene_models.h"
+#include "dol/gxutil.h"
+#include "font.h"
+#include "dol/mathutil.h"
+#include "dolphin/os/OSError.h"
 #include "game/pad.h"
 #include "dolphin/hw_regs.h"
 #include "game/vec3.h"
@@ -42,65 +47,27 @@ typedef struct {
     f32 accel;
 } CamEase;
 
-typedef struct {
-    u16 unk_0;
-    u16 unk_2;
-    u8 pad_4[0x4];
-    u16 unk_8;
-    u16 unk_A;
-    u8 pad_C[0x4];
-    u16 unk_10;
-    u16 unk_12;
-} CamPad;
-
-typedef struct {
-    s8 stick[4];
-    u8 unk_4;
-    u8 pad_5[0xB];
-} CamStick;
 
 typedef struct { u8 r, g, b, a; } CamColor;
 
-extern GamePad lbl_1_bss_9F8[4];
-extern CamPad lbl_1_bss_D58[4];
-extern CamStick lbl_1_bss_A48[4];
-extern f32 lbl_1_bss_BF0[32];
+#include "game/pad_state.h"
 extern u32 lbl_801A6CE0;
-extern u32 lbl_1_bss_38454;
 
-extern f32 lbl_8006D0B4(f32);
 extern f32 lbl_8006D0E8(f32);
 extern void lbl_8006D5A4(CamVec *a, CamVec *b, CamVec *out, f32 t);
-extern void lbl_8006D7DC(CamVec *);
-extern void lbl_8006D9D8(void *);
-extern void lbl_8006DB74(void *);
 extern void lbl_8006DF44(void);
-extern void lbl_8006E0B4(f32, f32, f32);
-extern void lbl_8006E14C(f32);
-extern void lbl_8006E1B0(CamVec *, CamVec *);
-extern void fn_8006E250(CamVec *, CamVec *);
 extern void fn_8006EDBC(CamVec *, CamVec *, s16 *, s16 *);
 extern void fn_8006F3E4(s16 *, s16 *, s16 *);
 extern void fn_8006FB20(void *, f32);
-extern void fn_80072558(void);
 extern u32 fn_80008C20(void *, void *, void *);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s16);
 extern void mathutil_mtxA_rotate_z(s16);
 extern u32 fn_1_10780C(CamVec *, CamVec *, CamVec *, f32 *);
-extern void fn_1_49410(void);
 extern void fn_1_49514(CamColor);
-extern void fn_1_4954C(f32);
-extern void fn_1_4955C(f32, f32);
-extern void fn_1_495FC(void);
-extern void fn_1_496FC(f32, f32);
-extern void fn_1_4A0D8(const char *);
-extern void fn_1_4AE0C(const char *, ...);
 extern void fn_1_55210(void *value);
 extern void fn_1_55FC4(f32 scale);
 extern void fn_1_55FF0(f32 scale);
-extern void OSReport(const char *msg, ...);
-
 void fn_1_BD54(void);
 void fn_1_C038(f32 start, f32 end, s32 frames);
 void camera_save_slot(u8 index);
@@ -162,7 +129,9 @@ void fn_1_B81C(CamVec *pos, CamVec *at, s16 roll) {
     camera_state.roll = roll;
 }
 
-/* WARNING: compiler-diff device, not original code. Retail .rodata holds 55.0f right after
+/* LOST CODE (docs/LOST_CODE.md): the code that first used 55.0 is gone. Only the position of the number shows that
+ * it existed.
+ * STRIPPED-FUNCTION STAND-IN, not original code. Retail .rodata holds 55.0f right after
  * fn_1_B724's literals and ahead of fn_1_B870's zero aggregates, which MWCC creates when it parses
  * fn_1_B870: only a function compiled between the two creates it there. Retail has no such
  * function (the dead-stripping link removed it; strip_allow.txt), F-Zero AX neither. */
@@ -175,22 +144,15 @@ void camera_save_parameters(f32 first_parameter, f32 second_parameter) {
     lbl_1_bss_1044 = second_parameter;
 }
 
-/* WARNING: compiler-diff device, not original code. Through the cast MWCC reads the pad as an
- * indirect access: it re-reads the held buttons after the stores to the stick offsets and keeps
- * the pad's address in a register, as retail fn_1_B870 does. A plain `lbl_1_bss_9F8[0].held.analog`
- * (or a const pointer, a qualified array, an incomplete array) keeps one read and differs. */
-#define PAD0 ((CamPad *)lbl_1_bss_9F8)
 void fn_1_B870(void) {
     f32 speed;
     f32 clamped;
     f32 scale;
-    s32 rot;
-    s32 zoom;
     u32 buttons;
     s16 rotX;
     s16 rotY;
 
-    if ((lbl_1_bss_D58[0].unk_8 >> 10) & 1) {
+    if ((lbl_1_bss_D58.pressed.buttons >> 10) & 1) {
         camera_flag_0 ^= 1;
     }
     if (lbl_1_bss_1014 != 0) {
@@ -200,7 +162,7 @@ void fn_1_B870(void) {
     fn_8006EDBC(&camera_state.pos, &camera_state.at, &rotX, &rotY);
     speed = lbl_1_bss_103C;
     speed = 0.040000000000000008 * speed;
-    speed *= (1.0 + 4.0 * lbl_1_bss_A48[0].unk_4 / 140.0);
+    speed *= (1.0 + 4.0 * lbl_1_bss_A48[0].held.triggerLeft / 140.0);
     clamped = (speed > 50.0) ? 50.0 : speed;
     {
         CamVec offsetA = {0.0f, 0.0f, 0.0f};
@@ -208,18 +170,18 @@ void fn_1_B870(void) {
         CamVec tmp;
         f32 dist;
 
-        if (camera_flag_1 != 0 && !((PAD0->unk_0 >> 6) & 1)) {
-            offsetA.x = speed * lbl_1_bss_A48[0].stick[0] / 60.0;
-            if ((PAD0->unk_2 >> 9) & 1) {
-                offsetA.y = clamped * lbl_1_bss_A48[0].stick[1] / 60.0;
+        if (camera_flag_1 != 0 && !PAD_BIT(lbl_1_bss_9F8[0].held.buttons, 6)) {
+            offsetA.x = speed * lbl_1_bss_A48[0].held.stickX / 60.0;
+            if (PAD_BIT(lbl_1_bss_9F8[0].held.analog, 9)) {
+                offsetA.y = clamped * lbl_1_bss_A48[0].held.stickY / 60.0;
             } else {
-                offsetA.z = -clamped * lbl_1_bss_A48[0].stick[1] / 60.0;
+                offsetA.z = -clamped * lbl_1_bss_A48[0].held.stickY / 60.0;
             }
-            offsetB.x = speed * lbl_1_bss_A48[0].stick[2] / 60.0;
-            if ((PAD0->unk_2 >> 9) & 1) {
-                offsetB.y = clamped * lbl_1_bss_A48[0].stick[3] / 60.0;
+            offsetB.x = speed * lbl_1_bss_A48[0].held.substickX / 60.0;
+            if (PAD_BIT(lbl_1_bss_9F8[0].held.analog, 9)) {
+                offsetB.y = clamped * lbl_1_bss_A48[0].held.substickY / 60.0;
             } else {
-                offsetB.z = -clamped * lbl_1_bss_A48[0].stick[3] / 60.0;
+                offsetB.z = -clamped * lbl_1_bss_A48[0].held.substickY / 60.0;
             }
         }
         lbl_8006D7DC(&camera_state.pos);
@@ -244,27 +206,12 @@ void fn_1_B870(void) {
         }
     }
     lbl_1_bss_103C = lbl_8006D0B4(mathutil_vec_distance_sq(&camera_state.pos, &camera_state.at));
-    if (((PAD0->unk_2 >> 9) & 1) && camera_flag_1 != 0) {
-        buttons = PAD0->unk_0;
-        if (buttons & 1) {
-            rot = 0x800;
-        } else {
-            rot = ((buttons >> 1) & 1) ? -0x800 : 0;
-        }
-        {
-            CamKey *cam = &camera_state;
-            cam->roll += rot;
-        }
-        buttons = PAD0->unk_0;
-        if ((buttons >> 2) & 1) {
-            zoom = 1;
-        } else {
-            zoom = ((buttons >> 3) & 1) ? -1 : 0;
-        }
-        camera_state.pers += zoom;
+    if (PAD_BIT(lbl_1_bss_9F8[0].held.analog, 9) && camera_flag_1 != 0) {
+        camera_state.roll += PAD_BIT(lbl_1_bss_9F8[0].held.buttons, 0) ? 0x800 : PAD_BIT(lbl_1_bss_9F8[0].held.buttons, 1) ? -0x800 : 0;
+        camera_state.pers += PAD_BIT(lbl_1_bss_9F8[0].held.buttons, 2) ? 1 : PAD_BIT(lbl_1_bss_9F8[0].held.buttons, 3) ? -1 : 0;
         camera_state.pers = (camera_state.pers < 0.1) ? 0.1
                           : (camera_state.pers > 90000.0) ? 90000.0 : camera_state.pers;
-        if ((PAD0->unk_8 >> 9) & 1) {
+        if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 9)) {
             camera_state.roll = 0;
             camera_state.pers = 55.0f;
         }
@@ -302,8 +249,8 @@ void fn_1_BD54(void) {
     f32 value;
     u32 flags;
 
-    lbl_1_data_4068 += lbl_1_bss_A48[0].stick[3] * 2;
-    lbl_1_bss_1010 += 0.02 * lbl_1_bss_A48[0].stick[2];
+    lbl_1_data_4068 += lbl_1_bss_A48[0].held.substickY * 2;
+    lbl_1_bss_1010 += 0.02 * lbl_1_bss_A48[0].held.substickX;
     flags = fn_1_10780C(&a, &b, &c, &value);
     fn_80008C20(&a, &b, &c);
     if ((flags & 0x1400000) && !(flags & 1)) {
@@ -331,7 +278,7 @@ void fn_1_BFA0(void) {
         fn_80072558();
         fn_1_55FF0(lbl_1_bss_1040);
         if (lbl_801A6CE0 & 1) {
-            fn_1_55210((void *)(*(u32 *)(*(u32 *)(lbl_1_bss_38454 + 8) + 0x20)));
+            fn_1_55210(lbl_1_bss_38454->entries[4].model);
         }
     }
 }
@@ -352,9 +299,14 @@ void fn_1_C038(f32 start, f32 end, s32 frames) {
     lbl_1_bss_10C0.remaining = converted;
 }
 
-/* WARNING: compiler-diff device, not original code. Retail .rodata holds 0.5f between fn_1_C038's
+/* LOST CODE (docs/LOST_CODE.md): the code that first used 0.5 is gone. Only the position of the number shows that it
+ * existed.
+ * STRIPPED-FUNCTION STAND-IN, not original code. Retail .rodata holds 0.5f between fn_1_C038's
  * 0.0f and fn_1_C268's 55.0, while its first users (fn_1_C3B8, fn_1_CC5C) come later. Stripped
- * like camera_c_stripped_pers. */
+ * like camera_c_stripped_pers.
+ * Measured for both: under -inline auto a plain static lens reset before fn_1_B870 and a plain static easing step
+ * before camera_save_slot create these two words and fn_1_B870 and fn_1_C3B8 still match, but fn_1_C770 then
+ * inlines four functions that retail calls, so the file keeps -inline on,noauto and the helpers stay calls. */
 static f32 camera_c_stripped_half(f32 value) {
     return value * 0.5f;
 }
@@ -483,7 +435,7 @@ static inline s32 menu_next(s32 item) {
 
 /* The camera editor's input: up/down picks an item, left/right edits or runs it. */
 void fn_1_C770(void) {
-    CamPad *pad = &lbl_1_bss_D58[0];
+    GamePad *pad = &lbl_1_bss_D58;
     s32 item;
     s32 dir;
     s32 step;
@@ -493,13 +445,13 @@ void fn_1_C770(void) {
 
     dir = 0;
     step = 1;
-    if ((pad->unk_10 >> 8) & 1) {
+    if ((pad->repeat.buttons >> 8) & 1) {
         dir = 1;
-    } else if ((pad->unk_10 >> 9) & 1) {
+    } else if ((pad->repeat.buttons >> 9) & 1) {
         dir = -1;
     }
-    if (lbl_1_bss_BF0[5]) {
-        step = 10.0f * lbl_1_bss_BF0[5];
+    if (lbl_1_bss_BF0[0].triggerRight) {
+        step = 10.0f * lbl_1_bss_BF0[0].triggerRight;
     }
     item = lbl_1_data_406B;
     if (item == 1) {
@@ -575,15 +527,15 @@ void fn_1_C770(void) {
     if ((s32)lbl_1_data_406B == 18 && dir != 0) {
         fn_1_C304("STATIC_FIX");
     }
-    if ((pad->unk_10 >> 3) & 1) {
+    if ((pad->repeat.buttons >> 3) & 1) {
         lbl_1_data_406B = menu_prev(lbl_1_data_406B);
-    } else if ((pad->unk_10 >> 2) & 1) {
+    } else if ((pad->repeat.buttons >> 2) & 1) {
         lbl_1_data_406B = menu_next(lbl_1_data_406B);
     }
     if (lbl_1_bss_1015 != 0) {
         fn_1_C3B8();
     }
-    if (((lbl_1_bss_D58[0].unk_0 >> 10) & 1) && ((lbl_1_bss_D58[0].unk_8 >> 11) & 1)) {
+    if (((lbl_1_bss_D58.held.buttons >> 10) & 1) && ((lbl_1_bss_D58.pressed.buttons >> 11) & 1)) {
         lbl_1_bss_1015 = 0;
         lbl_1_bss_1014 = 0;
     }
@@ -619,7 +571,7 @@ void fn_1_CC5C(void) {
     idx = lbl_1_data_406A;
     x = (idx % 4) * 150;
     y = ((idx >> 2) & 0x3F) * 60;
-    if (((lbl_1_bss_D58[0].unk_2 >> 8) & 1) == 0) {
+    if (((lbl_1_bss_D58.held.analog >> 8) & 1) == 0) {
         fn_1_49410();
         fn_1_4954C(2.0f);
         fn_1_4955C(0.5f, 0.5f);

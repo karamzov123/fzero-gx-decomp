@@ -124,3 +124,74 @@ One fixed pass applied it to every block holding a volatile view of the pad word
 Not accepted: `PAD_BIT` in `camera:fn_1_B870` (313 -> 353 words) and `memcard:fn_1_ABB4C`, `fn_1_AD264`, `fn_1_B03CC`, `fn_1_B171C`, `fn_1_B40C0` (68.9-98.4%). In those functions retail does keep some pad words in registers, so the remaining views need a per-statement reading, not the accessor. The `GX` FIFO macro's `volatile` in `bg_cas:fn_1_FAB40` also compiles without it, but it is the SDK's hardware write-gather volatile and stays. Two harness matches only edited the word "volatile" inside a WARNING comment and were discarded. The other 26 cohort removals miss by 2-110 words (`state/repairs/collapsed-device-inverse-pad-20261117.json`, `retained_devices`). A second fixed round (`state/repairs/pad-bit-round2-20261117.json`, 26 replayed bodies) took the remaining blocks: `sel:fn_10_578C` (18 reads, `PAD_BIT` over its own address forms), `sel:fn_10_A90C` (4 views, typed `PAD_BIT`; its `opt_common_subs` pair then proved inert and is removed, the other two pragmas still miss by 10-20 words) and `sel:fn_10_18A50` (4 polls and the `v8`/`v9` captures; its `id` volatile read stays, 2 words) are accepted. `camera:fn_1_ABAC` (18 words) and `archive:fn_1_12B664` (15-16 words) are not: their pad words are held across tests in retail.
 
 All 118 compiled bodies replay from `collapsed-device-inverse-pad-20261117.sources.json.gz` through `fzgx fixup --archive` with identical source hashes, compiler profiles, verdicts and word errors; the engine's zero-word rows are exactly the harness matches. Census effect: marked warnings 75 -> 73, optimizer directives 913 -> 907, carriers 382 -> 379, volatile tokens 14,446 -> 14,390 (14,364 and directives 906 after the second round), known-scaffolding union 941 -> 940. These are partial cleanups; no function is credited as fully natural.
+
+## Carriers that stood for inlined code (2026-12-16)
+
+The IR scalarizes a one-field carrier into a compiler temporary (`@N` in `tools/capture/irolog.py`'s dumps): the IR
+decisions are the same as for a plain local, but the back end numbers and colours a temporary like the local of an
+inlined function, above the function's own locals and induction pointers. So a carrier that only fixes register
+order often marks code the original had in another function. Check same-TU functions for the same loop before
+writing a helper. Removed 10 of 27 carriers:
+
+- load.c `fn_1_466B0` is `fn_1_45D78(addr, 1, NULL, mode)`, auto-inlined (`-inline auto`); its odd `start + 1` was
+  `start + size`. `fn_1_45D78` compares against `start + size` in the loop (a hoisted `limit` local does not inline
+  the same way).
+- replay.c `fn_1_F38C0`: `fn_1_86624` returns `s8` (callers sign-extend; its `lbz` body cannot show the sign). With
+  that prototype the carriers, the `#define` aliases and the `(s8)` casts go; `ReplayInfoEncode`'s count is `s32`.
+- phys.c `fn_1_E3324_count_story_triggers`: declaration order. `fn_1_E5164`: the flag-name loop counter must be
+  claimed before the strength-reduced table pointer, which only an inlined function's counter is.
+- ahx_player.c `fn_80053F38`: the second loop counter is plain when declared first; the sample count needs the
+  decoder query through an inlined accessor (all three decoder queries now use one).
+
+Measured and left: `mfCiSetSctLen` (4 words, also with a typed handle and six quotient spellings), THPDec_draw
+`fn_8003C1A4` (retail's frame is 8 bytes larger than with plain locals under GC/1.2.5n, so an aggregate local is
+missing, not an order), accessory_b `Check` (17), sasnd_core `fn_80065F34` (38).
+
+Later the same day: bg_cas_c's `CasModelRef`/`CasObjectRef`/`CasContext` one-field parameter types were the first
+fields of `CasManager` and `CasView`; sasnd_voice `fn_8005FBDC` decrements the voice priority in place. Carriers
+27 -> 14. accessory_b `Check` in plain form (no `fzgx_loop_*` scaffolding, plain `s16 item`) stops at 9 words over
+all 720 declaration orders, the residue being the `item`/`count`/`i` colouring, so the scaffolding stays.
+
+## Duplicate inline copies (2026-12-16)
+
+The same law shows up as duplicates: a static inline that repeats a function already defined in the same TU is often
+that function auto-inlined. `fn_1_E7764` (phys.c) matches with plain calls to `fn_1_E5430`/`fn_1_E54A8` instead of
+its private switch copies, and so do three more phys.c groups; mdlload, motasglist_b, spline_b and sel_static_disp_b
+call their own functions instead of inline copies. Identical inline pairs were merged (sound.c's four wait loops,
+screen_effect_b's clamp, bg_san's offset, sel_static_disp_b's mode test, rand/perp copies).
+
+The game's random generator (`lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB; (seed >> 16) & 0x7FFF`) was copied
+into 26 helpers across 21 files; it is now `rand15()` in `include/game/rand.h`, and ten more files use it for
+open-coded steps, float wrappers and macros. Left open-coded: sites that keep the seed's unsigned value (`u32 % n`
+in live_camera `fn_1_107B8`/`fn_1_10AF0`, winning.c's retry loop, bit tests, stored raw seeds), where the signed
+result would change the code. A file that uses `__LINE__` must keep its line count when the include is added
+(screen_effect.c reuses a blank line).
+
+## Volatile views and the CRI SJ files (2026-12-16)
+
+A `*(volatile T *)&global` cast reproduces what declaring the object volatile does, so where every access is meant
+volatile the declaration is the natural form: som.c's stream index and position (`lbl_1_bss_3B28`/`3B2C`) and
+ghost.c's ARAM completion flag (`lbl_1_bss_7ECFC`, a `volatile s32`: retail compares it signed) now read plainly.
+Try the declaration before keeping a view; test the plain object too, since an `addi; lwz 0(r)` access shape alone
+does not prove volatility (the SJ init counters match as plain `s32`). sj_rbf.c and sj_mem.c (CRI SJ 6.14) were
+rewritten from lifter output after the CC0 MK Deception 6.25 sources, minus the handle checks 6.14 lacks: one typed
+object each, `void` SJCRS_Lock/Unlock with the volatile nesting level from CRI's sj_crs.c, and Create calling Reset
+(auto-inlined, hence its nested lock). Shapes retail needs: `return !(size - n)` with a ternary clamp, empty
+`if (channel == 0) {} else if (channel == 1) {}` arms (they compile to one `cmplwi 1`), and PutChunk's block-scoped
+mirror address arithmetic. cftfx.c fn_12_3DBE0's carriers are the byte steps of a `u32 *` luma pointer; that form is
+9 words (a rotation of r26..r28) and the carriers stay, measured in the source comment.
+
+## Why the ADX escape devices work (2026-12-17, read from the CC0 MWCC source)
+
+The ADX decoders' devices (dead `(int)&param == x` compares, `ADX_COMPILER_DIFF_DEAD_WRITE`) put stack parameters
+into MWCC's `worst_case` alias set. The prologue's register saves have no alias of their own, so they get
+`worst_case` (`gather_instruction_alias`), and the final scheduler then keeps every load that may alias them,
+the escaped parameters' loads included, after the saves (`serialize_load`/`may_alias`). Below 2.5 a local's
+address escapes in `add_escaping_locals` (`.fzgx/mweppc/src/compiler/optimizer/Alias.c`) when the register
+holding it is stored as a value, or used by a non-memory instruction whose first operand is a physical volatile
+register: `mr r6, addr` (the dead write) and a compare (its first operand is CR0, register number 0) both
+qualify, and both are deleted later. So the devices stand for **some use of the parameters' addresses** in the
+original. Other routes into `worst_case`: one register holding the address of either of two objects
+(`create_alias_union`), and an indexed access (`lhax rD, rA, rB`) to the object. Measured not to do it for
+`ADX_DecodeSte4` (still 5 words, all regions): a K&R definition, the mono flag `volatile`, `(void)&param` and a
+pointer local to a parameter. Probe with `tools/consolidate/tryfile.py FILE CANDIDATE --show FN`.

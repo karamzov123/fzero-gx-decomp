@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/background.h"
 
@@ -10,7 +11,7 @@ extern void GXPeekARGB(u32, u32, u32 *);
 Obj_1_bss_6EA80_Target *lbl_1_bss_6EA80;
 void *lbl_1_bss_6EA84;
 
-f32 fn_1_9E14C(s32 count, BackgroundCurveKey *keys, f32 t) {
+f32 fn_1_9E14C(f32 t, s32 count, BackgroundCurveKey *keys) {
     return fn_1_9DDA8(count, keys, 0, t);
 }
 
@@ -18,7 +19,7 @@ f32 fn_1_9E170(s32 count, const BackgroundCurveKey *keys, s32 *cursor, f32 t) {
     return fn_1_9DFB8(count, keys, cursor, 0, t);
 }
 
-f32 fn_1_9E194(s32 count, BackgroundCurveKey *keys, f32 t) {
+f32 fn_1_9E194(f32 t, s32 count, BackgroundCurveKey *keys) {
     return fn_1_9DDA8(count, keys, 1, t);
 }
 
@@ -77,11 +78,7 @@ typedef struct {
     u32 pad;
 } ScreenPoint;
 
-extern void GXGetProjectionv(f32 *);
-extern void GXGetViewportv(f32 *);
-
 /* Projects camera-space points to clamped screen coordinates. */
-#pragma push
 void fn_1_9E29C(s32 count, Vec3f *src, ScreenPoint *dst) {
     Vec3f p;
     f32 proj[7];
@@ -137,9 +134,6 @@ void fn_1_9E29C(s32 count, Vec3f *src, ScreenPoint *dst) {
         }
     }
 }
-#pragma pop
-
-extern void GXGetProjectionv(f32 *);
 
 typedef struct {
     u8 unk_00[0x14];

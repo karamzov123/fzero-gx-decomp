@@ -5,8 +5,10 @@
 // see the file prologue, so each used to carry an identical private copy). Hand-owned (librarian).
 
 #include "types.h"
+#include "dolphin/gx/GXStruct.h"
 #include "game/vec3.h"
 #include "game/main_rel/car_types.h"
+#include "rel/main_rel/background_curve.h"
 
 /* One 0x1A8-byte entry of the six physics tables at lbl_1_bss_7AE88. Every phys.c view of it (the
  * collision, landing, hit and debug blocks) is this record; fields are named by offset. */
@@ -54,7 +56,7 @@ typedef struct PhysObj {
     u32 unk_154;
     u32 unk_158;
     s32 unk_15C;
-    s32 *unk_160;
+    BackgroundCurve *unk_160;
     Vec3 *unk_164;
     Vec3 *unk_168;
     Vec3 *unk_16C;
@@ -75,7 +77,7 @@ typedef struct LocalStruct {
     f32 unk_2C;
     u32 unk_30;
     u32 unk_34;
-    u32 unk_38;
+    GXColor color;
     u8 pad_3C[0x1C];
 } LocalStruct;
 
@@ -119,7 +121,7 @@ typedef struct StringValueTable {
 
 /* Callees whose retail definitions live outside phys.c; one declaration for every block. */
 typedef void (*Cb)(const char *, ...);
-extern void fn_80008BEC(void *dest, int value, u32 size);
+#include "dol/mem_util.h"
 /* fn_8006F828 takes (point, out, f32 scale) but phys.c's callers leave f1 alone, and lbl_8006DCA4 (an
  * asm kernel reading the locked cache) takes nothing while its callers still pass r3/r4: both stay
  * unprototyped, as retail calls them. */

@@ -1,11 +1,11 @@
 #include "types.h"
+#include "dol/mem_util.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/spline.h"
 
-extern void fn_80008BEC(void *dst, s32 value, u32 size);
 extern void PADControlAllMotors(u32 *);
 extern void PADControlMotor(int index, int value);
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 extern int fn_1_866B4(s8);
 extern int fn_1_864FC(s8);
 
@@ -25,7 +25,7 @@ void fn_1_F70D0(void) {
     lbl_1_bss_7F028 |= 1;
 }
 
-void fn_1_F7128(void) {
+void RumbleMain(void) {
     int i;
     Obj_1_bss_7F03C *dst;
     Obj_1_bss_7F02C *src;

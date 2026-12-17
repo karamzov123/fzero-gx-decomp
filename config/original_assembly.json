@@ -517,6 +517,12 @@
       "evidence": "Dolphin SDK mtx/mtx.c writes PSMTXIdentity, PSMTXScale and PSMTXQuat as CodeWarrior asm functions (nofralloc): retail 0x80015B24..0x80015C1C stores and computes matrix rows with psq_l/psq_st, ps_merge, ps_madd/ps_nmsub/ps_sum and fres, paired-single code MWCC does not generate from C, with no compiler frames; the light projection matrices (C_MTXLightFrustum/C_MTXLightPerspective) are compiled C in the same TU. Rewritten as C functions with asm blocks (register f32 constants), the three bodies still match but MWCC GC/1.2.5n then schedules the following C_MTXLightFrustum/C_MTXLightPerspective differently (30+ differing words), so whole asm functions precede them in the original. The asm loads its constants as float literal operands (lfs f0, 0.0f), which share the TU pool with the C literals."
     },
     {
+      "symbol": "__PSMTXRotAxisRadInternal",
+      "form": "inline-block",
+      "sha256": "eafedb4eb1c2bf4a318555aa6c3bee6ae18d80cf7f2ec6cab32564a01d597ddb",
+      "evidence": "SDK mtx.c (zeldaret/tp, CC0, dcb97bed) writes this static helper as C with one paired-single asm block. It is not in retail: nothing calls it and the linker strips it, so there are no instructions to compare. Its presence in this build is inferred from the retail .sdata2 order 1.0f, 0.0f, 0.5f, 2.0f (0x801A6F48), where 0.5f comes before its first use in surviving code. Accepted by the owner on 2026-12-13."
+    },
+    {
       "symbol": "PSMTXScale",
       "form": "asm-function",
       "sha256": "491f58781750180875604699599c041f6646bca2f85ca02fe8dcf02709bb657a",
@@ -563,6 +569,14 @@
       "form": "asm-function",
       "sha256": "2d284a51ff2cf5095e5b3392a0f704cabb9cca32a2715e413c2762164c2f7db0",
       "evidence": "Dolphin SDK axfx/reverb_hi.c writes the cross-talk and reverb kernels (DoCrossTalk/HandleReverb) as CodeWarrior asm functions: retail 0x80023B70..0x8002420C builds their own frames with stwu/stmw and stfd, converts samples through the 0x43300000 bias by hand and schedules the FPR arithmetic manually, with lis/@ha loads of their constants that MWCC never emits for small data; the create, free, settings, shutdown and callback functions are compiled C in the same TU."
+    }
+  ],
+  "src/dol/axfx/reverb_hi_4ch.c": [
+    {
+      "symbol": "HandleReverbDpl2",
+      "form": "asm-function",
+      "sha256": "1cb5070ad92a66c0564163f590357a810fd825a067ef4d0e3a7a575bb3940367",
+      "evidence": "Dolphin SDK axfx/reverb_hi_4ch.c writes the four-channel reverb kernel (HandleReverb) as a CodeWarrior asm function, as CC0 zeldaret/tp reconstructs it: PAL retail 0x8002727C..0x80027788 builds its own frame with stwu/stmw r14 and stfd f14-f25, stores arguments at fixed frame offsets, converts samples through the 0x43300000 bias by hand and schedules the FPR arithmetic manually, with lis/@ha loads of its constants that MWCC never emits for small data; the other functions of the TU are compiled C."
     }
   ],
   "src/dol/trk/mpc_7xx_603e.c": [
@@ -1045,7 +1059,7 @@
     {
       "symbol": "mathutil_mtxA_rotate_x",
       "form": "asm-function",
-      "sha256": "9cde2295bccb641156d4320ac5c5fe72f7ddcfecad1e02d567cf8e0987d5e83f",
+      "sha256": "09a188e8f2c37c716229e4b5421654dc38de45e5ba4983e6090c42adc5769010",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
@@ -1105,14 +1119,14 @@
     {
       "symbol": "u_gxutil_upload_some_mtx",
       "form": "asm-function",
-      "sha256": "e3100e85541b62533dcae2997258ecd77e73648027b086839b988e9310c3f824",
-      "evidence": "Retail 0x800724CC..0x80072558: frameless leaf that loads a 3x4 matrix with psq_l and streams it to the write-gather FIFO twice with psq_st (position matrix, then the 3x3 normal part with single-lane stores), lis/ori FIFO base in r6; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#av-gxutil)."
+      "sha256": "96a73b8cba98a694da5128b628416176b12915d922dceadd055e835477e6c028",
+      "evidence": "Retail 0x800724CC..0x80072558: frameless leaf that loads a 3x4 matrix with psq_l and streams it to the write-gather FIFO twice with psq_st (position matrix, then the 3x3 normal part with single-lane stores), lis/ori FIFO base in r6; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#av-gxutil). GFZP01 0x80073BB0..0x80073C6C adds three inline write-gather waits (sync; mfspr r8,WPAR; clrlwi. r9,r8,31; bne) under VERSION_PAL."
     },
     {
       "symbol": "fn_80072558",
       "form": "asm-function",
-      "sha256": "a52eb0a983a85af1b6f91d2b5600ab178b32d283f49a90836d56618a073b32fa",
-      "evidence": "Retail 0x80072558..0x800725DC: the same psq_l/psq_st FIFO burst from the locked cache at 0xE0000000 for matrix 0, with xor r3,r3,r3 to clear the index; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#av-gxutil)."
+      "sha256": "3f4f6425e7fc419cdfeb7f5c821ca482d2b369277bf429eaf63941b215358c2f",
+      "evidence": "Retail 0x80072558..0x800725DC: the same psq_l/psq_st FIFO burst from the locked cache at 0xE0000000 for matrix 0, with xor r3,r3,r3 to clear the index; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#av-gxutil). GFZP01 0x80073C6C..0x80073D20 adds three inline write-gather waits (sync; mfspr r8,WPAR; clrlwi. r9,r8,31; bne) under VERSION_PAL."
     }
   ],
   "src/dol/av/avdisp.c": [
@@ -1185,6 +1199,14 @@
       "evidence": "Evidenced original assembly (docs/findings/gfze01-assembly-origin-audit.md#movie-gqr): frameless li/oris/mtspr GQR4/GQR3/GQR5 leaf; MWCC has no mtspr intrinsic and materializes constants lis/ori, not li/oris. It was a standalone .s unit that split mpv_umc.c between fn_12_124A0 and fn_12_1258C; the 40 bytes are unchanged."
     }
   ],
+  "src/dol/thp/THPBits.c": [
+    {
+      "symbol": "fn_8003D42C",
+      "form": "asm-function",
+      "sha256": "892d27a1a76ebfe01a801f41d86b7531cd132944328f5cc2daa56698fbfb8d67",
+      "evidence": "Retail 0x8003D42C, THP bit reader: no MWCC frame, result built in r5 and copied to r3 at the single exit, a jump into the middle of the marker-skipping loop, and cursor steps (-1, +3, +2) around fixed lbz 1(r4)/lbz 2(r4) offsets that MWCC's propagation and peephole fold or reorder when the same shape is written in C (9 and 2 differing rows, previously hidden by two optimizer pragmas). GC/1.2.5n stops with an internal compiler error (LoopDetection.c) on the C shape at -O3 and -O4, which fits a routine kept apart at a lower level. Same family as the asm leaves and blocks of THPDec.c. Circumstantial; owner accepted the asm form on 2026-12-14."
+    }
+  ],
   "src/dol/thp/THPDec.c": [
     {
       "symbol": "fn_8003AB08",
@@ -1229,6 +1251,36 @@
       "form": "asm-function",
       "sha256": "97ce2a2b651763f91f08ba53a35251a8866d260c6452445f22f9da4ace8e765c",
       "evidence": "MetroTRK flush_cache.c writes TRK_flush_cache as a CodeWarrior asm function (nofralloc): retail 0x8008AFF0..0x8008B028 aligns the range down to 8 bytes and runs dcbst/dcbf/sync/icbi per line, then isync, with no compiler frame (cache-control instructions MWCC never emits from C). It was a standalone .s unit; the TU holds only this function."
+    }
+  ],
+  "src/dol/gx/GXInit.c": [
+    {
+      "symbol": "IsWriteGatherBufferEmpty",
+      "form": "asm-function",
+      "sha256": "a6a4697a6d13dcea6718d1f32aa03b8d452fcabaf806ed208e4a5ff58483097d",
+      "evidence": "Dolphin SDK gx/GXInit.c defines IsWriteGatherBufferEmpty as an unguarded CodeWarrior asm function ahead of the region callbacks (CC0 zeldaret/tp, libs/dolphin/src/gx/GXInit.c): sync, a read of the supervisor register WPAR and andi., instructions MWCC does not emit from C. No retail DOL keeps or calls it, so the linker stripped it. Indirect retail evidence: GC/1.2.5n compiles the rest of a file without the peephole pass after an asm function, and __GXShutdown, GXInit and __GXInitGX of all three discs do not match with the pass on."
+    }
+  ],
+  "src/rel/movie_module/cftyp422_ppc.c": [
+    {
+      "symbol": "fn_12_3CB74",
+      "form": "asm-function",
+      "sha256": "050b54af9cf98048ff0b5a4b712b75ea3f0f819549b8f3539b56909a5efc777d",
+      "evidence": "Retail 0x3CB74..0x3D144, caller-provided conversion table. GQR4 programming, dcbz, paired merges and quantized psq_st tile writes. Retained mixed routine from the verified standalone object. The frame and outer C control flow remain mixed-review, see docs/findings/gfze01-assembly-origin-audit.md#movie-middleware."
+    },
+    {
+      "symbol": "fn_12_3D144",
+      "form": "asm-function",
+      "sha256": "9bf1f66056fe70d41ec0a0bad5e42ae09c817d1c7e4f07fa293e4e09c816af18",
+      "evidence": "Retail 0x3D144..0x3D624, static conversion tables. GQR4 programming, dcbz and quantized paired stores. Alpha relocates to the native 255.0f literal at .rodata+0x58. Retained mixed routine from the verified standalone object. The frame and outer C control flow remain mixed-review, see docs/findings/gfze01-assembly-origin-audit.md#movie-middleware."
+    }
+  ],
+  "src/rel/movie_module/mpv_lib.c": [
+    {
+      "symbol": "fn_12_D0B8",
+      "form": "inline-block",
+      "sha256": "c205dd9986d13b9e18a7e9481a184c177cb0d2c4c1ce13d52e4397b8f47ed136",
+      "evidence": "GFZE01 movie_module 0xD190 and 0xD198 read Gekko HID2 (SPR 920) and store it in the local tested for locked-cache enable. MWCC schedules the flag load between them. The cache clear uses ppc_dcbi and ppc_dcbz_l. The remaining initializer is C."
     }
   ]
 }

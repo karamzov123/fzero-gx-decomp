@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 
 typedef struct AdxXpndParams {
     int channel_count;
@@ -82,8 +83,6 @@ typedef struct AdxBasicDecoder {
 } AdxBasicDecoder;
 
 extern int ADXPD_GetStat(AdxXpnd *decoder);
-extern s32 memcmp(const void *, const void *, u32);
-
 void ADXB_ExecOneAiff8(AdxBasicDecoder *d);
 void ADXB_ExecOneAiff16(AdxBasicDecoder *d);
 unsigned char *AIFF_GetInfo(unsigned char *header, int *rate, int *channels, int *bits,

@@ -1,9 +1,14 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "rel/main_rel/load_api.h"
+#include "dol/mem_util.h"
+#include "msl/stdio.h"
+#include "rel/main_rel/heap.h"
 #include "game/pad.h"
 extern GamePad lbl_1_bss_9F8[4];
 #include "ppc_intrinsics.h"
 #include "lc_mtx.h"
+#include "mathutil_distance_2d.h"
 #include "rel/main_rel/globals.h"
 
 typedef struct EnemyFile EnemyFile;
@@ -193,33 +198,19 @@ typedef struct Fn1C6ED4Enemy {
     Fn1C6ED4Data *data;
 } Fn1C6ED4Enemy;
 
-extern void *lbl_801A6410;
 
-extern void *fn_1_45D0(void *heap, s32 size, const char *file, s32 line);
-extern void fn_1_46B4(u32 heap, u32 ptr, const char *file, s32 line);
 extern void fn_1_17920(u32 a, s32 b, f32 c);
 extern void *fn_1_14DC4(void);
 extern void *fn_1_14F04(void);
-extern void fn_1_207DC(struct Sig_fn_1_207DC_A *lane, f32 *dst, f32 t);
+extern void fn_1_207DC(struct Sig_fn_1_207DC_A *lane, f32 t, f32 *dst);
 extern u32 fn_1_214C4(f32 *out, f32 pos, u32 prev);
 extern s32 fn_1_3F164(void);
 extern u8 fn_1_3F1F8(void);
-extern s32 fn_1_45730(const char *name, Sig_fn_1_45730_LoadResult *res);
-extern void fn_1_45850(Sig_fn_1_45730_LoadResult *res);
-extern void fn_1_458A0(Sig_fn_1_45730_LoadResult *res, void *dst, s32 size, s32 offset);
-extern s32 fn_1_8623C(void);
 extern Machine *fn_1_86254(s32 index);
 extern Progress *fn_1_8627C(s32 index);
-extern u32 fn_1_864E8(s32 index);
 extern f32 fn_1_8652C(s32 index);
 extern u8 fn_1_86624(void);
-extern u16 fn_1_8664C(s32 index);
-extern s8 fn_1_86690(s8 index);
 extern u32 fn_1_8677C(u32 arg0);
-extern f32 fn_1_867F8(s32 index);
-extern u8 fn_1_86810(s32 index);
-extern void *fn_1_868C0(s8 index);
-extern u8 fn_1_86A10(u32 arg0);
 extern u8 fn_1_8C3EC(void);
 extern u8 fn_1_8C3FC(void);
 extern f32 fn_1_8C40C(void);
@@ -231,14 +222,9 @@ extern u32 fn_1_F47AC(void);
 extern void fn_1_12F4A8(Machine *m);
 extern void fn_1_130C84(Machine *car);
 extern void fn_80006E10(u32 arg0);
-extern void fn_80008BEC(void *dst, s32 value, s32 size);
-extern f32 lbl_8006D0B4(f32);
-extern f32 lbl_8006D188(s32);
-extern f32 lbl_8006D21C(u32);
 extern s16 lbl_8006D24C(f32 x, f32 y);
 extern u32 fn_800793D4(void *arg0, u32 arg1, u32 arg2);
 extern u32 fread(void *dst, u32 size, u32 count, s32 fp);
-extern int sprintf(char *s, const char *format, ...);
 extern EnemyFile *fopen(const char *name, const char *mode);
 extern u32 fwrite(const void *data, u32 size, u32 count, void *file);
 extern int fflush(void *file);
@@ -571,28 +557,11 @@ static inline void SetCourse(CpuLevel *p, u32 course) {
     SetFlags(&lbl_1_bss_7AC64, v);
 }
 
-static inline f32 LineMidpoint(f32 start, f32 end) {
-    f32 mid;
-    if (start > end) {
-        end = 1.0 + end;
-        mid = 0.5 * (start + end);
-        if (mid > 0.5) {
-            mid -= 1.0;
-        }
-    } else {
-        mid = 0.5 * (start + end);
-    }
-    return mid;
-}
-
-static inline void MakePoint(EnemyTrack *track, s32 lane, u32 index, s8 offset) {
-    fn_1_207DC(&track->lanes[lane], lbl_1_bss_7AC58[index], offset / 256.0);
-}
-
-#pragma opt_dead_assignments off
 static inline void GenerateLines(s32 index) {
     CpuZone *e;
     s32 k;
+    f32 start;
+    f32 end;
     f32 mid;
     f32 *dest;
     u32 sublane;
@@ -603,10 +572,16 @@ static inline void GenerateLines(s32 index) {
         if (e->type == 1) {
             continue;
         }
-        {
-            f32 start = e->left;
-            f32 end = e->right;
-            mid = LineMidpoint(start, end);
+        start = e->left;
+        end = e->right;
+        if (start > end) {
+            end = 1.0 + end;
+            mid = 0.5 * (start + end);
+            if (mid > 0.5) {
+                mid -= 1.0;
+            }
+        } else {
+            mid = 0.5 * (start + end);
         }
         dest = ((CpuSlot *)((u8 *)lbl_1_bss_7AC48 + k))->pos;
         sublane = e->group;
@@ -615,7 +590,7 @@ static inline void GenerateLines(s32 index) {
         if (sublane == 0 && t->laneCount > 1) {
             sublane = 1;
         }
-        fn_1_207DC(&t->lanes[sublane], dest, mid);
+        fn_1_207DC(&t->lanes[sublane], mid, dest);
         ((CpuSlot *)((u8 *)lbl_1_bss_7AC48 + k))->zone = index;
         ((CpuSlot *)((u8 *)lbl_1_bss_7AC48 + k))->mask = 0;
         k += sizeof(CpuSlot);
@@ -636,9 +611,9 @@ void fn_1_C3A0C(Machine *arg0, f32 arg1) {
     f32 tmp;
 
     loaded = 0;
-    lbl_1_bss_7AC50 = (CpuPairs *)fn_1_45D0(lbl_801A6410, 540, "enemy_ctrl.c", 0x297);
-    lbl_1_bss_7AC54 = (s8 *)fn_1_45D0(lbl_801A6410, 0x800, "enemy_ctrl.c", 0x298);
-    lbl_1_bss_7AC58 = (f32 (*)[3])fn_1_45D0(lbl_801A6410, 0x6000, "enemy_ctrl.c", 0x299);
+    lbl_1_bss_7AC50 = (CpuPairs *)fn_1_45D0(__OSCurrHeap, 540, "enemy_ctrl.c", 0x297);
+    lbl_1_bss_7AC54 = (s8 *)fn_1_45D0(__OSCurrHeap, 0x800, "enemy_ctrl.c", 0x298);
+    lbl_1_bss_7AC58 = (f32 (*)[3])fn_1_45D0(__OSCurrHeap, 0x6000, "enemy_ctrl.c", 0x299);
     sprintf(name, "line%02d.bin", fn_1_3F1F8());
     fp = fopen(name, "rb");
     if (fp != NULL) {
@@ -676,11 +651,7 @@ void fn_1_C3A0C(Machine *arg0, f32 arg1) {
             } else {
                 lane = j % (track->laneCount - 1) + 1;
             }
-            {
-                u32 point = j * 512 + i;
-                s8 offset = (lbl_1_bss_7AC54 + j * 512)[i];
-                MakePoint(track, lane, point, offset);
-            }
+            fn_1_207DC(&track->lanes[lane], lbl_1_bss_7AC54[j * 512 + i] / 256.0, lbl_1_bss_7AC58[j * 512 + i]);
         }
     }
 
@@ -716,13 +687,12 @@ void fn_1_C3A0C(Machine *arg0, f32 arg1) {
     }
     lbl_1_bss_7AC4C = count;
     if (count != 0) {
-        CpuSlot *newLines = (CpuSlot *)fn_1_45D0(lbl_801A6410, count * sizeof(CpuSlot), "enemy_ctrl.c", 0x369);
+        CpuSlot *newLines = (CpuSlot *)fn_1_45D0(__OSCurrHeap, count * sizeof(CpuSlot), "enemy_ctrl.c", 0x369);
         lbl_1_bss_7AC48 = newLines;
         GenerateLines(0);
     }
     fn_1_C40A0(arg0);
 }
-#pragma opt_dead_assignments reset
 
 void fn_1_C40A0(Machine *racer) {
     CpuBlock *sub;
@@ -768,7 +738,7 @@ void fn_1_C40A0(Machine *racer) {
     }
 }
 
-void fn_1_C42F4(Machine *cars) {
+void EnemyTotalControlMain(Machine *cars) {
     Progress *progress;
     u32 i;
     u32 j;
@@ -882,11 +852,11 @@ void fn_1_C42F4(Machine *cars) {
 
 void fn_1_C47B4(void) {
     if (lbl_1_bss_7AC48 != NULL) {
-        fn_1_46B4((u32)lbl_801A6410, (u32)lbl_1_bss_7AC48, "enemy_ctrl.c", 0x4af);
+        fn_1_46B4(__OSCurrHeap, lbl_1_bss_7AC48, "enemy_ctrl.c", 0x4af);
     }
-    fn_1_46B4((u32)lbl_801A6410, (u32)lbl_1_bss_7AC58, "enemy_ctrl.c", 0x4b0);
-    fn_1_46B4((u32)lbl_801A6410, (u32)lbl_1_bss_7AC54, "enemy_ctrl.c", 0x4b1);
-    fn_1_46B4((u32)lbl_801A6410, (u32)lbl_1_bss_7AC50, "enemy_ctrl.c", 0x4b2);
+    fn_1_46B4(__OSCurrHeap, lbl_1_bss_7AC58, "enemy_ctrl.c", 0x4b0);
+    fn_1_46B4(__OSCurrHeap, lbl_1_bss_7AC54, "enemy_ctrl.c", 0x4b1);
+    fn_1_46B4(__OSCurrHeap, lbl_1_bss_7AC50, "enemy_ctrl.c", 0x4b2);
     lbl_1_bss_7AC48 = NULL;
     lbl_1_bss_7AC58 = NULL;
     lbl_1_bss_7AC54 = NULL;
@@ -981,31 +951,6 @@ void fn_1_C489C(void *arg0) {
 
 static inline s32 cpu_bit(u32 mask, s32 n) {
     return PPC_RLWNM(mask, (n + 1) & 31, 31, 31);
-}
-
-/* the squared length of (x, y) */
-
-static inline f32 cpu_sub(f32 p, f32 q) {
-    p -= q;
-    return p;
-}
-
-/* WARNING: compiler-diff device, not original code. Carried from main: retail fuses this one multiply-add (fmadds)
- * and no other in the TU (1 fused, 68 fmul). The unit has -fp_contract off, so only the intrinsic gives the fused
- * instruction (z * z + sum is 965 words off, -fp_contract on is 20 fusions too many in fn_1_C4ABC). */
-static inline f32 cpu_madd(f32 *a, f32 *b, f32 sum) {
-    f32 z = b[2];
-
-    z = cpu_sub(a[2], z);
-    return __fmadds(z, z, sum);
-}
-
-static inline f32 cpu_dist2(f32 *a, f32 *b) {
-    f32 y = b[1];
-
-    y = cpu_sub(a[1], y);
-    y *= y;
-    return cpu_madd(a, b, y);
 }
 
 static inline s16 cpu_find_slot(u32 zone) {
@@ -1585,7 +1530,7 @@ void fn_1_C4ABC(Machine *car) {
         dist = b[0];
         side = SIGN(dist);
         dist = fabs(dist);
-        angle = -lbl_8006D24C(a[0] - b[0], lbl_8006D0B4(cpu_dist2(a, b)));
+        angle = -lbl_8006D24C(a[0] - b[0], mathutil_distance_2d(a[1], a[2], b[1], b[2]));
         dir = angle > 0 ? 1 : (angle < 0 ? -1 : 0);
         abs_angle = abs(angle);
         ai->target = ai->lateral + b[0] * scale;
@@ -1936,4 +1881,8 @@ u32 fn_1_C6F70(void) {
 void fn_1_C6F80(u8 value) {
     lbl_1_bss_7AC90 = value;
 }
+
+u8 lbl_1_data_3D288[8] __attribute__((aligned(8))) = {
+    0x09U, 0x0AU, 0x0BU, 0x0CU, 0x0DU, 0x00U, 0x00U, 0x00U
+};
 

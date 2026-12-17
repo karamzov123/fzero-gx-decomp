@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 
 typedef struct CircleBuffer {
     u32 read_ptr;
@@ -10,7 +11,6 @@ typedef struct CircleBuffer {
     u32 cs;
 } CircleBuffer;
 
-extern void *memcpy(void *, const void *, u32);
 extern void MWEnterCriticalSection(void *);
 extern void MWExitCriticalSection(void *);
 extern u32 MWInitializeCriticalSection(void *, u32, u32);

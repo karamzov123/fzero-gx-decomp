@@ -1,5 +1,9 @@
 /* Boot picture: drawn for a few frames at start-up. */
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dolphin/os/OSArena.h"
+#include "dol/gxutil.h"
+#include "dol/mathutil.h"
 #include "dolphin/gx.h"
 
 typedef struct GXColor {
@@ -8,50 +12,25 @@ typedef struct GXColor {
 
 typedef f32 Mtx44[4][4];
 
-extern void *lbl_801A6D00;
+#include "mathutil_data.h"
 
-extern u32 fn_800728A8(s32, s32, s32, s32);
-extern void *OSGetArenaLo(void);
-extern void *OSGetArenaHi(void);
-extern void OSSetArenaLo(u32);
-extern void OSSetArenaHi(void *);
 s32 fn_80005E0C(void);
 extern void fn_8006FD1C(void);
 extern s32 fn_8006FDEC(void);
 extern void fn_8006FEFC(void);
-extern u32 GXInvalidateTexAll(u32);
 extern u32 GXInitTexObj(u32, void *, u32, u32, u32, u32, u32, u32);
 extern void fn_800723F8(void);
-extern void fn_8007245C(u32);
-extern void fn_80074788(u32);
-extern void fn_80074660(u32);
-extern void fn_80073678(u32);
-extern void fn_80073898(u32);
-extern void fn_80073C6C(s32);
-extern void fn_80072EDC(s32, s32);
-extern void fn_800745A4(u32, s32, s32, u32, u32, u32);
-extern void fn_800734A8(u32, s32, s32, s32);
-extern void fn_80072AB0(s32, s32, s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072D64(s32, s32, s32, s32, u8, s32);
-extern void fn_80072CC4(s32, s32, s32, s32, s32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_800747D0(u32, u32, s32, s32, u32, s32, s32);
 extern void GXSetTevColor(s32, GXColor);
-extern void fn_80074918(u8, s32, u8);
 extern void GXSetFog(s32, f32, f32, f32, f32, GXColor);
-extern void fn_80072864(u32);
-extern void lbl_8006D758(void);
-extern void GXLoadPosMtxImm(void *, u32);
 extern void C_MTXOrtho(Mtx44, f32, f32, f32, f32, f32, f32);
 extern void fn_800737E4(Mtx44, s32);
-extern void fn_80073778(void *, s32);
-extern void GXBegin(u32, u32, u32);
-
 void fn_80005AD0(u32 arg0);
 void fn_80005B10(void *arg0);
 
-extern u8 lbl_80095EC0[]; /* boot picture, extracted from the disc */
+/* Boot picture (640x448x2 CMPR-like texture blocks, extracted from the disc at split time). */
+u8 lbl_80095EC0[0x8C000] __attribute__((aligned(32))) = {
+#include "assets/lbl_80095EC0.inc"
+};
 
 u8 *lbl_801A63D0 = lbl_80095EC0;
 u8 lbl_8015B920[0x20]; /* GXTexObj */
@@ -87,14 +66,14 @@ void fn_80005A08(void) {
         fn_80005E0C();
         var_r31 += 1;
     } while (var_r31 < 0x14);
-    OSSetArenaLo((u32)(temp_r29));
+    OSSetArenaLo(temp_r29);
     OSSetArenaHi(temp_r28);
 }
 
 void fn_80005AD0(u32 arg0) {
     u32 t0;
     t0 = GXInitTexObj(arg0, lbl_801A63D0, 640, 480, 14, 0, 0, 0);
-    GXInvalidateTexAll(t0);
+    GXInvalidateTexAll();
 }
 
 void fn_80005B10(void *arg0) {
@@ -131,7 +110,7 @@ void fn_80005B10(void *arg0) {
     }
     fn_80072864(2);
     lbl_8006D758();
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     C_MTXOrtho(mtx, 0.0f, 480.0f, 0.0f, 640.0f, 0.0f, 20000.0f);
     fn_800737E4(mtx, 1);
     color.r = 255;

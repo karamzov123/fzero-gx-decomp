@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSInterrupt.h"
 #include "version.h"
 
 /* Bodies follow zeldaret/tp (CC0, state/sdkimports/licenses/tp.txt). */
@@ -24,9 +25,6 @@ typedef struct AXFX_DELAY {
 
 extern void *(*__AXFXAlloc)(u32 bytes);
 extern void (*__AXFXFree)(void *p);
-extern BOOL OSDisableInterrupts(void);
-extern BOOL OSRestoreInterrupts(BOOL level);
-
 int AXFXDelayShutdown(AXFX_DELAY* delay);
 
 void AXFXDelayCallback(AXFX_BUFFERUPDATE* bufferUpdate, AXFX_DELAY* delay) {

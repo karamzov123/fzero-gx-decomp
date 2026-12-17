@@ -106,6 +106,24 @@ Inventory both `WARNING: compiler-diff device` and `WARNING: device` in `src/` a
 `include/`. Marker counts are not a count of distinct devices or affected functions;
 unmarked constructs still need review.
 
+## 3a. Stripped-function stand-ins (owner decision, 2026-12-17)
+
+The original linker removed functions that nothing called, but their literals, strings and data order stayed in
+retail. A stand-in that only reproduces those leftovers is **not** a compiler-diff device; it is how other
+matching decompilations handle the same loss (TWW's `static void dummy()` and `DEAD_STRING`, SMS, MKDD, Sonic
+Heroes, MK Deception) and it counts as finished source. It is reported as its own number, never as natural C
+and never as a device. A stand-in must:
+
+- be `static` (or file-local) and unreferenced, so the link strips it as the original was stripped
+  (`strip_allow.txt` where our linker needs to be told);
+- contain only what retail leaves (the literals, strings, objects and their order), with no claim about what
+  the original did; its name says it is a stand-in (`<file>_stripped_*`, `*_layout_*`);
+- carry a comment starting `LOST CODE (docs/LOST_CODE.md)` with the marker
+  `STRIPPED-FUNCTION STAND-IN, not original code` and the evidence searched (other modules, regions, F-Zero AX);
+- be replaced by a real body as soon as evidence for the original appears.
+
+This does not cover anything that steers the code of a function that retail keeps: that stays a device under 3.
+
 ## 4. What "done" means
 
 The active target is USA GFZE01. Completion requires:
@@ -113,7 +131,8 @@ The active target is USA GFZE01. Completion requires:
 1. all functions and data in its sixteen executables match;
 2. natural C/C++ wherever the original used C/C++;
 3. original assembly only with evidence and an appropriate reconstruction form;
-4. zero compiler-diff devices, with readable shared types and reproducible ownership.
+4. zero compiler-diff devices, with readable shared types and reproducible ownership (stripped-function
+   stand-ins under 3a are not devices).
 
 Other regions require their own legally obtained inputs and separate verification.
 Executable parity alone does not prove source-owned data or reconstructed assets.
@@ -131,7 +150,8 @@ Report binary matching, source form and device debt separately:
 - **Assembly/mixed source:** the current configured function inventory, ledger
   `asm` status and per-function `source_form`. Mixed C/assembly is distinguished
   from whole-function and standalone assembly, regardless of file suffix.
-- **Device debt:** marked spots and files, plus any audited unmarked debt. A
+- **Device debt:** marked spots and files, plus any audited unmarked debt. Stripped-function stand-ins
+  (3a) are counted separately (`lost_code` in `tools/scope_metrics.py`). A
   device-free total needs a separate audit; do not infer it from C file counts.
 
 Historical ledger rows include retired symbols. Use the current retail-function

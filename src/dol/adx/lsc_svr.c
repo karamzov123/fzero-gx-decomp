@@ -1,4 +1,6 @@
 #include "types.h"
+#include "dolphin/os/OSInterrupt.h"
+#include "msl/string.h"
 
 typedef struct SJ SJ;
 typedef struct ADXStream ADXStream;
@@ -38,12 +40,10 @@ typedef struct LSCObject {
 
 /* read through a volatile lvalue so the access is not optimised away */
 extern volatile u32 lbl_800922C0[];
-extern s32 lbl_8018AE10[];
 extern s32 lbl_8018AE14[];
 
 extern void LSC_LockCrs(void *);
 extern void LSC_Destroy(void *);
-extern void *memset(void *, int, u32);
 extern void LSC_EntryErrFunc(int, int);
 extern void LSC_UnlockCrs();
 extern void LSC_CallErrFunc(const char *format, ...);
@@ -55,12 +55,9 @@ extern void ADXSTM_StopNw(ADXStream *stream);
 extern void ADXSTM_ReleaseFileNw(ADXStream *stream);
 extern void ADXSTM_BindFileNw(ADXStream *stream, const char *filename, void *directory, s32 offset, s32 sector_count);
 extern void ADXSTM_SetEos(ADXStream *stream, s32 sector_count);
-extern s32 fn_8004A550(ADXStream *stream, s32 minimum_size, s32 buffer_size);
+extern s32 ADXSTM_SetBufSize(ADXStream *stream, s32 minimum_size, s32 buffer_size);
 extern void ADXSTM_Seek(ADXStream *stream, s32 position);
 extern void ADXSTM_Start(ADXStream *stream);
-extern u32 OSRestoreInterrupts(u32);
-extern u32 OSDisableInterrupts(void);
-
 void LSC_Finish(void);
 #pragma use_lmw_stmw on
 
@@ -134,7 +131,7 @@ static inline void lsc_StatWait(LSCObject *lsc) {
     lsc->reading = 0;
 
     if (lsc->reading == 0) {
-        fn_8004A550(lsc->stream, lsc->minimum_buffer_size, lsc->buffer_size);
+        ADXSTM_SetBufSize(lsc->stream, lsc->minimum_buffer_size, lsc->buffer_size);
         ADXSTM_Seek(lsc->stream, 0);
         ADXSTM_Start(lsc->stream);
         lsc->reading = 1;

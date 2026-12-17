@@ -1,21 +1,16 @@
 #include "version.h"
+#include "game/rel_module.h"
+#include "game/race_select.h"
+#include "dol/mem_util.h"
+#include "rel/main_rel/heap.h"
 #include "scene_id.h"
 #include "types.h"
+#include "game/vec3.h"
+#include "dolphin/gx/GXStruct.h"
 
 /* replay_mode.c: the replay scene (fze.replay.rel, one translation unit) */
 
-typedef struct GXColor {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} GXColor;
 
-typedef struct Vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
 
 /* one racer of the replay (12 bytes) */
 typedef struct ReplayRacer {
@@ -82,15 +77,10 @@ typedef struct ReplayState {
     ReplayData *unk_40;
 } ReplayState;
 
-typedef struct ReplayRace {
-    u8 pad_0[0x8];
-    u16 unk_8;
-} ReplayRace;
 
-typedef struct SystemCursor {
-    u32 unk_0;
-    u8 unk_4;
-} SystemCursor;
+
+
+
 
 /* the menu panel template of lbl_1_rodata_26F8 (0x58 bytes) */
 typedef struct PanelTemplate {
@@ -118,15 +108,12 @@ typedef struct ReplayCallbacks {
 } ReplayCallbacks;
 
 extern ReplayState lbl_1_bss_7EFD8;
-extern ReplayRace lbl_1_bss_8B3A0;
 extern ReplaySlot lbl_1_bss_26B80[];
 extern u32 lbl_801A63C0;
 extern u32 lbl_801A63D0;
-extern u32 lbl_801A6410;
-extern u32 lbl_801A66B4;
+#include "game/game_main.h"
 extern void (*lbl_1_bss_7167C)(void);
 extern void (*lbl_1_bss_71680)(void);
-extern void (*lbl_1_bss_71684)(void);
 extern void (*lbl_1_bss_71688)(void);
 extern void (*lbl_1_bss_7168C)(void);
 extern void (*lbl_1_bss_26C60)(void);
@@ -134,17 +121,14 @@ extern u16 lbl_1_bss_96A;
 extern s16 lbl_1_bss_968;
 extern s16 lbl_1_bss_962;
 extern s16 lbl_1_bss_960;
-extern SystemCursor lbl_1_bss_970;
-extern u32 *lbl_1_bss_6EAD0;
-extern u32 lbl_1_bss_6EAB4;
-extern const PanelTemplate lbl_1_rodata_26F8;
+#include "game/system_cursor.h"
+#include "game/sound_streams.h"
+#include "font.h"
 
 extern u32 fn_1_F453C(u32 stream, u32 *pos, u32 bits);
 extern ReplayGhost *fn_1_36AD0(void);
 extern void fn_1_F47A0(u32);
 extern void fn_1_F4794(u16 count);
-extern void fn_80008BA8(void *dst, void *src, u32 size);
-extern void fn_80008BEC(void *, int, u32);
 extern void fn_1_12F10C(ReplayGhost *);
 extern void fn_1_3EF8C(int);
 extern void fn_1_3ED8C(int, u8, int, u8, int, u8, int);
@@ -157,7 +141,6 @@ extern void fn_1_3EF14(void *header);
 extern u32 fn_1_D0790(void);
 extern void fn_1_A8F78(void);
 extern u32 fn_1_3F038(void);
-extern u32 fn_1_45D0(u32, u32, const char *, s32);
 extern void fn_1_3CF0(u32, u32);
 extern void fn_1_49F0(GXColor color);
 extern void fn_1_4A00(s32, u8, u32);
@@ -165,30 +148,28 @@ extern void fn_1_154708(u32);
 extern void fn_1_154CC4(u32);
 extern void fn_1_411A4(u32);
 extern void fn_1_479F0(s16);
-extern void fn_1_A0680(void);
-extern void fn_1_A1588(u32, u32);
+extern void sound_scene_begin(void);
+extern void sound_bgm_play(void *, u32);
 extern void fn_1_48418(u32);
 extern void fn_1_159440(u32, u32);
 extern void fn_1_133DBC(void *);
 extern u32 fn_1_134AD4(void);
-extern void fn_1_4F734(void *);
+
 extern void fn_1_1380F0(char *);
 extern void fn_1_13ABA8(u32);
 extern u32 fn_1_435C(u32);
 extern void fn_1_407C(void);
 extern s32 fn_1_154C84(void);
 extern u8 fn_1_154E24(void);
-extern int fn_1_4C10(void);
 extern void fn_1_3CC4(void);
 extern void fn_1_1596DC(u32);
 extern u32 fn_1_484CC(u32);
-extern void fn_1_A0AA4(u32);
+extern void sound_scene_end(u32);
 extern void fn_1_47A60(s16);
 extern void fn_1_412A0(u32);
 extern u32 fn_1_154D84(u32);
 extern void fn_1_1547FC(u32);
 extern void fn_1_41A8(void);
-extern void fn_1_46B4(u32, u32, const char *, int);
 
 void fn_13_A6C(ReplayCallbacks *callbacks);
 void fn_13_AFC(void);
@@ -471,17 +452,17 @@ void fn_13_B7C(void) {
 static void menu_panel(void) {
     PanelTemplate panel;
 
-    panel = lbl_1_rodata_26F8;
+    panel = (*(const PanelTemplate *)&lbl_1_rodata_26F8);
     panel.unk_0 = VERSION_SELECT(0x9604, 0x9604, 0x9602);
     panel.unk_4 = 167.0f;
     panel.unk_8 = 38.0f;
     panel.unk_C = 90.0f;
     panel.unk_30 = 10;
-    fn_1_4F734(&panel);
+    fn_1_4F734((FontDrawPacket *)&panel);
 }
 
 void fn_13_BCC(void) {
-    lbl_13_bss_44 = fn_1_45D0(lbl_801A6410, 0x173C, "replay_mode.c", VERSION_SELECT(0x244, 0x244, 0x23F));
+    lbl_13_bss_44 = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, "replay_mode.c", VERSION_SELECT(0x244, 0x244, 0x23F));
     fn_1_3CF0(lbl_13_bss_44, 0x80);
     fn_1_A8F78();
     if (lbl_13_bss_3C != 0) {
@@ -495,8 +476,8 @@ void fn_13_BCC(void) {
     fn_1_154CC4(0);
     fn_1_411A4(1);
     fn_1_479F0(lbl_1_bss_960);
-    fn_1_A0680();
-    fn_1_A1588(*lbl_1_bss_6EAD0, 0x2E);
+    sound_scene_begin();
+    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 0x2E);
     lbl_13_bss_48 = 0xF;
     fn_1_48418(2);
     fn_1_159440(2, 0);
@@ -552,7 +533,7 @@ void fn_13_CDC(void) {
 /* fzgx:begin fn_13_E8C */
 void fn_13_E8C(void) {
     fn_1_1596DC(2);
-    fn_1_A0AA4(fn_1_484CC(2));
+    sound_scene_end(fn_1_484CC(2));
     fn_1_47A60(lbl_1_bss_960);
     fn_1_412A0(1);
     lbl_13_bss_4C = fn_1_154D84(lbl_801A63D0);
@@ -575,7 +556,7 @@ void fn_13_F00(void) {
         if (lbl_13_bss_44 != 0) {
             fn_1_435C(lbl_13_bss_44);
             fn_1_41A8();
-            fn_1_46B4(lbl_801A6410, lbl_13_bss_44, "replay_mode.c", VERSION_SELECT(713, 713, 708));
+            fn_1_46B4(__OSCurrHeap, (void *)lbl_13_bss_44, "replay_mode.c", VERSION_SELECT(713, 713, 708));
             lbl_13_bss_44 = 0;
         }
         lbl_1_bss_96A = lbl_13_bss_40;

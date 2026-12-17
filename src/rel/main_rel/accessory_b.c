@@ -1,5 +1,11 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way) */
 #include "types.h"
+#include "game/scene_models.h"
+#include "rel/main_rel/camera_view.h"
+#include "rel/main_rel/heap.h"
+#include "dol/gxutil.h"
+#include "dol/mathutil.h"
+#include "msl/string.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -15,10 +21,10 @@ typedef struct {
     f32 m[16];
 } Mtx44;
 
-struct MtxSystem {
-    u8 pad_0[0x2C];
-    f32 unk_2C;
-};
+
+
+
+
 
 
 typedef struct {
@@ -42,24 +48,6 @@ struct E30 {
     u8 pad[0x30];
 };
 
-/* The Japanese object lays these two fields out in the opposite order (0x1C0 and 0x1D8);
-   the names keep the USA offsets they are read at. */
-#if VERSION == VERSION_JPN
-struct fn_1_129D9C_chain {
-    u8 pad_0[0x1C0];
-    u32 unk_48;
-    u8 pad_1C4[0x14];
-    u32 unk_38;
-};
-#else
-struct fn_1_129D9C_chain {
-    u8 pad_0[0x38];
-    u32 unk_38;
-    u8 pad_3C[0xC];
-    u32 unk_48;
-};
-#endif
-
 typedef struct {
     f32 value0, value1, value2;
 } Sig_fn_8006F78C_Fn8006F78CData_12907C;
@@ -78,19 +66,7 @@ extern s16 fn_1_3F0C8(void);
 extern u32 fn_1_3F7E0(void);
 extern s32 fn_1_40B20(void);
 extern s32 fn_1_485A8(s32);
-extern void fn_1_49410(void);
-extern void fn_1_494DC(s16);
 extern void fn_1_49514(void *);
-extern void fn_1_4954C(f32);
-extern void fn_1_4955C(f32, f32);
-extern void fn_1_495A0(f32);
-extern void fn_1_495C8(u8);
-extern void fn_1_495FC(void);
-extern void fn_1_4966C(f32, f32);
-extern void fn_1_496FC(f32, f32);
-extern void fn_1_49738(void (*)(void));
-extern void fn_1_4A0D8(const char *);
-extern s32 fn_1_4C10(void);
 extern void fn_1_52070(u32);
 extern void fn_1_520A0(void);
 extern void fn_1_520CC(void);
@@ -98,8 +74,6 @@ extern void *fn_1_5448C(void *);
 extern void fn_1_5489C(void *, void *);
 extern void *fn_1_548AC(u32);
 extern void *fn_1_55210(void *);
-extern u32 fn_1_58C4(void);
-extern u32 fn_1_5910(void);
 extern s32 fn_1_6B48(u32 index);
 extern s32 fn_1_6EC0(u8);
 extern void *fn_1_86254(s32);
@@ -120,33 +94,19 @@ extern u8 *fn_1_F1C54(u32);
 extern s32 fn_1_F1D60(void);
 extern s32 fn_1_F2F34(void);
 extern void fn_8006F78C(void *, void *, f32);
-extern void fn_80072558(void);
 extern void fn_800737E4(void *, s32);
-extern void fn_80074918(u8, s32, u8);
 extern struct E30 lbl_1_bss_7CA58[168];
-extern s8 lbl_1_bss_9C[8];
-extern FontDrawPacket lbl_1_rodata_26F8;
+#include "game/story_progress.h"
+
 extern s32 lbl_8006D24C(f32, f32);
-extern void lbl_8006D668(void *);
 extern void lbl_8006D7B0(void);
-extern void lbl_8006D9D8(void *);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DBAC(void *);
-extern void lbl_8006DCA4(void);
-extern void lbl_8006DFC4(void *);
-extern void lbl_8006E0B4(f32, f32, f32);
-extern void lbl_8006E14C(f32);
-extern void lbl_8006E1C0(void *, void *);
 extern void mathutil_mtxA_rotate_z_s_c(f32, f32);
-extern s32 lbl_801A66B4;
-extern struct MtxSystem *lbl_801A6D00;
-extern int strcmp(void *, void *);
-extern void strcpy(void *, void *);
-extern char *strstr(const char *, const char *);
+#include "game/game_main.h"
+#include "mathutil_data.h"
 
 void fn_1_128F10(void);
-void fn_1_128F54(void);
-void fn_1_12907C(void);
+void Check(void);
+void CheckDisp(void);
 void fn_1_12999C(void);
 void fn_1_129D9C(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4, u8 arg5, u8 arg6, u8 arg7, f32 arg3);
 void fn_1_12A080(void);
@@ -169,7 +129,7 @@ void fn_1_128F10(void) {
     lbl_1_bss_89780[0] = 0;
 }
 
-void fn_1_128F54(void) {
+void Check(void) {
     u32 inner_count;
     u32 outer_count;
     struct { s16 value; } item;
@@ -240,7 +200,7 @@ static inline f32 remap(f32 x, f32 base, f32 rate) {
     return base + x * rate;
 }
 
-void fn_1_12907C(void) {
+void CheckDisp(void) {
     s32 player;
     f32 dist;
     u32 target;
@@ -560,7 +520,7 @@ void fn_1_12999C(void) {
  fn_1_3EF14(buf);
  val=fn_1_A71AC();
  n=fn_1_40B20();
- if (lbl_1_bss_960 == 9) mode=lbl_1_bss_9C[7];
+ if (lbl_1_bss_960 == 9) mode=lbl_1_bss_9C.unk_7;
  for(i=0;i<buf[9];i++) {
  o=(struct Obj_t *)fn_1_86254(i);
  if(o->unk_0 & 0x8000880) continue;
@@ -580,13 +540,13 @@ void fn_1_12999C(void) {
  continue;
  }
  }
- fn_1_129D9C((void *)o->unk_14C,(void *)&v20,(void *)0,(void *)(*(void **)(lbl_1_bss_38458->unk_8+t2C[idx]*8)),0,self,0,val);
+ fn_1_129D9C((void *)o->unk_14C,(void *)&v20,(void *)0,lbl_1_bss_38458->entries[t2C[idx]].model,0,self,0,val);
  continue;
  }
  if(mode!=0) {
  u8 lvl=sub[0x115];
  if(lvl<3) {
- fn_1_129D9C((void *)o->unk_14C,(void *)&v20,(void *)0,(void *)(*(void **)(lbl_1_bss_38458->unk_8+t3C[lvl]*8)),0,self,0,val);
+ fn_1_129D9C((void *)o->unk_14C,(void *)&v20,(void *)0,lbl_1_bss_38458->entries[t3C[lvl]].model,0,self,0,val);
  continue;
  }
  }
@@ -594,7 +554,7 @@ void fn_1_12999C(void) {
  fn_1_129D9C((void *)o->unk_14C,(void *)&v20,(void *)0,(void *)0,0,self,0,val);
  }
  if(fn_1_F1D60()!=0) {
- if(lbl_1_bss_960==9 && lbl_1_bss_9C[6]==-2) {
+ if(lbl_1_bss_960==9 && lbl_1_bss_9C.unk_6==-2) {
  v14.x=0.0f; v14.y=1.0f; v14.z=0.0f;
  fn_1_129D9C((void *)lbl_1_bss_7CA58,(void *)&v14,(void *)0,(void *)0,1,1,0,val);
  return;
@@ -647,7 +607,7 @@ void fn_1_129D9C(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4,
     }
     lbl_8006E0B4(0.0f, 1.5f, 0.0f);
     lbl_8006E14C(v1);
-    d = -lbl_801A6D00->unk_2C;
+    d = -lbl_801A6D00->mtxA[2][3];
     d *= arg3;
     {
         f32 q = 240.0f / d;
@@ -665,14 +625,14 @@ void fn_1_129D9C(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4,
     }
     lbl_8006E0B4(0.0f, 1.0f, 0.0f);
     fn_80072558();
-    fn_1_55210((void *)((struct fn_1_129D9C_chain *)lbl_1_bss_38458->unk_8)->unk_38);
+    fn_1_55210(lbl_1_bss_38458->entries[EFFECT_MODEL_7].model);
     if (arg6) {
         lbl_8006E0B4(0.0f, 1.0f, 0.0f);
         lbl_8006D7B0();
         lbl_8006E14C(v1);
         lbl_8006E14C(v2);
         fn_80072558();
-        fn_1_55210((void *)((struct fn_1_129D9C_chain *)lbl_1_bss_38458->unk_8)->unk_48);
+        fn_1_55210(lbl_1_bss_38458->entries[EFFECT_MODEL_9].model);
         lbl_8006E0B4(0.0f, 0.4f, 0.0f);
         if (arg4 == 0) {
             return;
@@ -691,7 +651,7 @@ void fn_1_129D9C(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4,
             lbl_8006DB74((u8 *)arg4 + 8);
             *(f32 *)((u8 *)arg4 + 56) = 1.0f / v2;
             *(void **)((u8 *)arg4 + 4) = (void *)fn_1_12A0E0;
-            strcpy((u8 *)arg4 + 60, arg2);
+            strcpy((char *)((u8 *)arg4 + 60), (const char *)arg2);
             fn_1_5489C(fn_1_5448C(loc_8), arg4);
 }
         }
@@ -739,7 +699,7 @@ void fn_1_12A0E0(DisplayData *arg0)
     fn_1_4954C(-depth);
     fn_8006F78C(&vec, (void *)&vec, scale);
     fn_1_496FC(vec.value0, vec.value1);
-    fn_1_49738(fn_1_12A080);
+    fn_1_49738((FontVertexCallback)fn_1_12A080);
     fn_1_495FC();
     fn_1_495C8(0x11);
     if (arg0->unk_38 < 0.5f) {

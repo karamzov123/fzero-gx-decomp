@@ -639,22 +639,18 @@ struct MovieModule_u0 {
 
 void fn_12_12270(MovieModule_u0 *module) {
     u32 local[2];
-    u32 lab_t1;
-    u8 *base;
+    u8 *base = (u8 *)module + 0x110;
+    McDst *dst;
 
-    base = (u8 *)module + 0x110;
-    lab_t1 = (u32)((McSrc *)base)->pred;
-    fn_12_11F5C( (MPVContext *)(MovieModule_u0 *)(module), (u8 *)(u32)(lab_t1), (MPVBlockOffsets *)(u32 *)(local), (const MPVPlaneSet *)(void *)((u8 *)module + 0x234), (const MPVMotionInfo *)(void *)((u8 *)module + 0x2c0));
-    {
-        McDst *dst = (McDst *)((u8 *)module + 0x120);
-        dst->blocks[0].dst = (u8 *)(module->unk_264 + local[0]);
-        dst->blocks[1].dst = (u8 *)(module->unk_268 + local[0]);
-        dst->blocks[2].dst = (u8 *)(module->unk_26c + local[1]);
-        dst->blocks[3].dst = dst->blocks[2].dst + 8;
-        dst->blocks[4].dst = dst->blocks[2].dst + ((s32)module->unk_272 << 3);
-        dst->blocks[5].dst = dst->blocks[4].dst + 8;
-        fn_12_11CE0( (McSrc *)(void *)(base), dst, module->unk_314);
-    }
+    fn_12_11F5C((MPVContext *)module, ((McSrc *)base)->pred, (MPVBlockOffsets *)local, (const MPVPlaneSet *)((u8 *)module + 0x234), (const MPVMotionInfo *)((u8 *)module + 0x2c0));
+    dst = (McDst *)((u8 *)module + 0x120);
+    dst->blocks[0].dst = (u8 *)(module->unk_264 + local[0]);
+    dst->blocks[1].dst = (u8 *)(module->unk_268 + local[0]);
+    dst->blocks[2].dst = (u8 *)(module->unk_26c + local[1]);
+    dst->blocks[3].dst = dst->blocks[2].dst + 8;
+    dst->blocks[4].dst = dst->blocks[2].dst + ((s32)module->unk_272 << 3);
+    dst->blocks[5].dst = dst->blocks[4].dst + 8;
+    fn_12_11CE0((McSrc *)base, dst, module->unk_314);
 }
 /* fzgx:end fn_12_12270 */
 
@@ -752,8 +748,8 @@ void fn_12_1258C(void) {
 }
 /* fzgx:end fn_12_1258C */
 
-/* fzgx:begin fn_12_12590 */
-/* --- rel/movie_module/fn_12_12590.c --- */
+/* fzgx:begin MPVUMC_InitOutRfb */
+/* --- rel/movie_module/MPVUMC_InitOutRfb.c --- */
 typedef struct {
     u8 pad_00[0x1d0];
     s32 field_1d0;
@@ -768,48 +764,30 @@ typedef struct {
     s16 field_272;
 } MovieCtx;
 
-void fn_12_12590(MovieCtx *m, u32 lab_unused0) {
-    s16 *fzgx_value;
-    s32 w0;
-    s32 rows;
-    s32 rows16;
-    s32 rbit;
-    s32 half;
-    s32 wide;
-    s32 h32;
-    s32 w32;
-    s32 h0;
-    s32 cols;
-    u32 c16;
-    s32 base;
-    w0 = m->field_1d0;
-    rows = (w0 + 15) / 16;
-    rows16 = rows << 4;
-    rbit = (s32)((u32)rows >> 27 & 1u);
-    half = (rows16 + 31) / 32;
-    wide = (((rbit + rows16) >> 1) + 31) / 32;
-    h32 = half << 5;
-    w32 = wide << 5;
-    h0 = m->field_1d4;
-    cols = (h0 + 15) / 16;
-    h0 = cols << 4;
-    rbit = h0;
-    wide = rbit;
-    c16 = wide;
-    base = m->field_254;
+void MPVUMC_InitOutRfb(MovieCtx *m) {
+    s32 width = m->field_1d0;
+    s32 height = m->field_1d4;
+    s32 macroblocks_wide;
+    s32 macroblocks_high;
+    s32 rounded_width;
+    s32 luma_stride;
+    s32 chroma_stride;
+    s32 rounded_height;
+    s32 output_rfb = m->field_254;
 
-    m->field_272 = (s16)h32;
-    fzgx_value = &(m->field_270);
-    *fzgx_value = (s16)w32;
-    m->field_26c = base;
-    m->field_264 = m->field_26c + (((((c16)) * ((h32)))));
-    {
-        s32 cbit = (s32)((u32)cols >> 27 & 1u);
-        s32 csum = (cbit + (s32)c16) >> 1;
-        m->field_268 = m->field_264 + (((csum) * (w32)));
-    }
+    macroblocks_wide = (width + 15) / 16;
+    rounded_width = macroblocks_wide * 16;
+    luma_stride = (rounded_width + 31) / 32 * 32;
+    chroma_stride = (rounded_width / 2 + 31) / 32 * 32;
+    m->field_272 = luma_stride;
+    m->field_270 = chroma_stride;
+    macroblocks_high = (height + 15) / 16;
+    rounded_height = macroblocks_high * 16;
+    m->field_26c = output_rfb;
+    m->field_264 = m->field_26c + rounded_height * luma_stride;
+    m->field_268 = m->field_264 + (rounded_height / 2) * chroma_stride;
 }
-/* fzgx:end fn_12_12590 */
+/* fzgx:end MPVUMC_InitOutRfb */
 
 /* fzgx:begin fn_12_12624 */
 /* --- rel/movie_module/fn_12_12624.c --- */

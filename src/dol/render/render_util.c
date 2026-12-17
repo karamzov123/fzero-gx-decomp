@@ -1,5 +1,10 @@
 #include "version.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dol/gxutil.h"
+#include "dol/mathutil.h"
+#include "msl/string.h"
 #include "types.h"
+#include "dol/mem_util.h"
 #include "dolphin/gx.h"
 #include "dolphin/gx/GXPriv.h"
 #include "mathutil_vec_cross_prod.h"
@@ -34,53 +39,21 @@ typedef struct RenderRect {
 
 extern GXColor lbl_801A6408;
 extern s32 lbl_801A6728;
-extern s32 lbl_801A66A0;
-extern void *lbl_801A6D00;
+#include "game/game_main.h"
+#include "mathutil_data.h"
 
-extern void GXBegin(u32, u32, u32);
 extern f32 lbl_8006D188(s32);
-extern f32 lbl_8006D668(void *);
-extern void lbl_8006D758(void);
-extern void lbl_8006D7DC(void *);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
-extern void lbl_8006DBAC(void *);
 extern void fn_8006E5FC(RenderQuat *);
 extern void fn_8006EB4C(RenderQuat *, RenderQuat *, RenderQuat *, f32);
-extern void fn_800720B0(u32);
-extern void fn_8007245C(u32);
-extern void fn_80072558(void);
 extern void fn_800725DC(GXColor);
 extern void fn_80072614(GXColor);
-extern void fn_80072864(u32);
-extern void fn_800728A8(s32, s32, s32, s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072CC4(s32, s32, s32, s32, s32);
-extern void fn_80072D64(s32, s32, s32, s32, u8, s32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_800734A8(s32, s32, s32, s32);
-extern void fn_800735C8(s32, s32);
-extern void fn_80073620(s32, s32);
-extern void fn_80073678(u32);
 extern void fn_800736C0(s32, GXColor);
-extern void fn_80073778(void *, s32);
-extern void fn_80073898(u32);
-extern void fn_80073C6C(s32);
 extern void fn_800744F8(GXColor, u32);
-extern void fn_800745A4(u32, s32, s32, u32, u32, u32);
-extern void fn_80074660(u32);
 extern void fn_800746A8(u32, u32);
-extern void fn_80074788(u32);
-extern void fn_80074918(u8, s32, u8);
 extern void fn_800791E8(void *, void *, u32);
 extern void fn_800793D4(void *, int, u32);
 extern void fn_800794F0(void *, void *, u32);
-extern void GXGetProjectionv(f32 *);
-extern void GXLoadPosMtxImm(void *, u32);
 extern void PSMTXQuat(void *, RenderQuat *);
-extern void *memcpy(void *, const void *, u32);
-extern void *memset(void *, int, u32);
-
 void fn_80008204(GXColor *color);
 void fn_800087F4(void *texture, RenderRect *rect);
 void fn_80008A4C(RenderRect *rect);
@@ -306,7 +279,7 @@ void fn_80008204(GXColor *color) {
 
     lbl_8006DAEC();
     lbl_8006D758();
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     lbl_8006DB30();
     GXBegin(0x80, 0, 4);
     GX_WRITE_F32(x1);
@@ -447,15 +420,15 @@ void fn_80008A4C(RenderRect *rect) {
     fn_8007245C(512);
 }
 
-void fn_80008BA8(void *dst, void *src, u32 size) {
+void fn_80008BA8(void *dst, const void *src, u32 size) {
     u32 bits = (u32)src | (u32)dst;
 
     if (bits & 3) {
         memcpy(dst, src, size);
     } else if (bits & 0x1F) {
-        fn_800794F0(dst, src, size);
+        fn_800794F0(dst, (void *)src, size);
     } else {
-        fn_800791E8(dst, src, size);
+        fn_800791E8(dst, (void *)src, size);
     }
 }
 
@@ -490,7 +463,7 @@ void fn_80008C20(RenderVec *arg0, RenderVec *arg1, RenderVec *arg2) {
         lbl_8006D7DC(arg0);
         return;
     }
-    p = (f32 *)lbl_801A6D00;
+    p = (f32 *)lbl_801A6D00->mtxA;
     p[0] = t.x;
     p[1] = t2.x;
     p[2] = v.x;

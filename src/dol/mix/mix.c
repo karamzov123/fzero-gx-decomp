@@ -372,23 +372,7 @@ void __MIXSetPan(struct MIXChannel *channel) {
     }
 }
 
-typedef struct {
-    s16 v;
-    s16 pad;
-} Fn80025E18Pair;
 
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
-    s32 unkC;
-    s32 unk10;
-    u32 x;
-    u32 y;
-    u32 unk1C;
-    u32 unk20[6];
-    Fn80025E18Pair pairs[10];
-} Fn80025E18Entry;
 
 
 

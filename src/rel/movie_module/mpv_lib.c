@@ -4,16 +4,7 @@
 #include "ppc_lc.h"
 #include "rel/movie_module/mpv_state.h"
 
-struct fn_12_CCC4_lbl_12_bss_527C {
-    u32 unk_0;
-};
-
-extern struct fn_12_CCC4_lbl_12_bss_527C lbl_12_bss_527C;
-
-struct fn_12_CCC4_lbl_12_bss_528C {
-    u8 pad_0[0x50];
-    u32 unk_50;
-};
+extern u8 *lbl_12_bss_527C;
 
 struct fn_12_CCC4_lbl_12_bss_6900 {
     u32 unk_0;
@@ -33,7 +24,8 @@ typedef struct MovieObject {
     u8 pad_0000[0x188];
     s32 state;
     u8 pad_018c[4];
-    MovieCallback callbacks[1];
+    MovieCallback callbacks[16];
+    u8 pad_01D0[0x2000 - 0x1D0];
 } MovieObject;
 extern void fn_12_CBC4(void);
 extern s32 fn_12_A660(s32, s32);
@@ -95,12 +87,17 @@ s32 fn_12_CAB4(u32 arg0) {
 /* --- rel/movie_module/fn_12_CAE4.c --- */
 
 typedef struct MovieManager {
-    u8 pad_0000[0x54];
+    MovieCallback callbacks[16];
+    u32 unk_40;
+    s32 use_alias;
+    u32 hid2;
+    u8 *work;
+    u8 *cache;
     s32 count;
     MovieObject *objects;
 } MovieManager;
 
-
+extern MovieManager lbl_12_bss_528C;
 s32 fn_12_CAE4(MovieObject *movie, s32 index, MovieCallback callback) {
     MovieCallback *callbacks = 0;
     MovieManager *manager;
@@ -115,16 +112,16 @@ s32 fn_12_CAE4(MovieObject *movie, s32 index, MovieCallback callback) {
         value = (s32)fn_12_CBC4;
     }
     if (movie == 0) {
-        manager = (MovieManager *)lbl_12_bss_528C;
+        manager = &lbl_12_bss_528C;
         count = manager->count;
         object = manager->objects;
         for (i = 0; i < count; i++) {
             if (object->state == 2) {
                 object->callbacks[index] = value;
             }
-            object = (MovieObject *)((u8 *)object + 0x2000);
+            object++;
         }
-        callbacks = (MovieCallback *)lbl_12_bss_528C;
+        callbacks = lbl_12_bss_528C.callbacks;
     } else {
         lbl_12_bss_5280.movie = (u32)movie;
         if (movie == 0) {
@@ -169,7 +166,7 @@ s32 fn_12_CBC8(u32 arg0) {
         return fn_12_A660(0, 0xFF030201);
     }
     fn_12_20178(movie);
-    if ((lbl_12_bss_528C[18] & 0x10000000) != 0) {
+    if ((lbl_12_bss_528C.hid2 & 0x10000000) != 0) {
         v1 = 0;
         for (v0 = 256; v0 != 0; v0--) {
             ppc_dcbi((void *)movie, v1);
@@ -199,16 +196,14 @@ u32 fn_12_CCC4(u32 arg0) {
     struct fn_12_CCC4_lbl_12_bss_6900 *p_lbl_12_bss_6900;
     struct fn_12_CCC4_lbl_12_bss_6904 *p_lbl_12_bss_6904;
     struct fn_12_CCC4_lbl_12_bss_6908 *p_lbl_12_bss_6908;
-    struct fn_12_CCC4_lbl_12_bss_527C *p_lbl_12_bss_527C;
     u32 v3;
     u32 v6;
     u32 v7;
     s32 v8;
-    v3 = (*((struct fn_12_CCC4_lbl_12_bss_528C *)&lbl_12_bss_528C)).unk_50;
+    v3 = (u32)lbl_12_bss_528C.cache;
     p_lbl_12_bss_6900 = (struct fn_12_CCC4_lbl_12_bss_6900 *)&lbl_12_bss_6900;
     p_lbl_12_bss_6904 = (struct fn_12_CCC4_lbl_12_bss_6904 *)&lbl_12_bss_6904;
     p_lbl_12_bss_6908 = (struct fn_12_CCC4_lbl_12_bss_6908 *)&lbl_12_bss_6908;
-    p_lbl_12_bss_527C = (struct fn_12_CCC4_lbl_12_bss_527C *)&lbl_12_bss_527C;
     *(u32 *)((u8 *)arg0 + 16) = lbl_12_bss_68F0;
     *(u32 *)((u8 *)arg0 + 20) = (lbl_12_bss_68F4 - 16);
     *(u32 *)((u8 *)arg0 + 24) = (lbl_12_bss_68F8 - 32);
@@ -221,7 +216,7 @@ u32 fn_12_CCC4(u32 arg0) {
     *(u32 *)((u8 *)arg0 + 44) = (v3 + 32);
     *(u32 *)((u8 *)arg0 + 48) = v3;
     *(u32 *)((u8 *)arg0 + 52) = (v3 + 96);
-    *(u32 *)((u8 *)arg0 + 64) = p_lbl_12_bss_527C->unk_0;
+    *(u32 *)((u8 *)arg0 + 64) = (u32)lbl_12_bss_527C;
     *(u32 *)((u8 *)arg0 + 272) = *(u32 *)((u8 *)arg0 + 64);
     *(u32 *)((u8 *)arg0 + 276) = (arg0 + 832);
     *(u32 *)((u8 *)arg0 + 280) = (arg0 + 3264);
@@ -235,7 +230,7 @@ u32 fn_12_CCC4(u32 arg0) {
     *(u32 *)((u8 *)arg0 + 824) = (arg0 + 960);
     *(u32 *)((u8 *)arg0 + 696) = 0;
     *(u32 *)((u8 *)arg0 + 396) = 0;
-    fn_12_33364( (u32 *)(u32)((arg0 + 400)), (u32 *)(&(*((struct fn_12_CCC4_lbl_12_bss_528C *)&lbl_12_bss_528C))), 16);
+    fn_12_33364( (u32 *)(u32)((arg0 + 400)), (u32 *)lbl_12_bss_528C.callbacks, 16);
     fn_12_A774((arg0 + 544));
     fn_12_8B4C(arg0);
     v7 = (arg0 + 120);
@@ -298,8 +293,8 @@ static inline MovieSlot *movie_find_slot(void) {
     MovieSlot *slot;
     s32 n;
 
-    slot = (MovieSlot *)lbl_12_bss_528C[22];
-    for (n = lbl_12_bss_528C[21]; n > 0; n--) {
+    slot = (MovieSlot *)lbl_12_bss_528C.objects;
+    for (n = lbl_12_bss_528C.count; n > 0; n--) {
         if (slot->active == 1) {
             return slot;
         }
@@ -314,7 +309,7 @@ static inline void movie_lc_clear(void *slot) {
     u32 i;
     p = slot;
 
-    if ((lbl_12_bss_528C[18] & 0x10000000) != 0) {
+    if ((lbl_12_bss_528C.hid2 & 0x10000000) != 0) {
         off = 0;
         for (i = 256; i != 0; i--) {
             ppc_dcbi(p, off);
@@ -345,8 +340,8 @@ void fn_12_D038(void) {
     void *buffer;
 
     fn_12_20184();
-    buffer = (void *)lbl_12_bss_528C[20];
-    if ((lbl_12_bss_528C[18] & 0x10000000) != 0) {
+    buffer = (void *)lbl_12_bss_528C.cache;
+    if ((lbl_12_bss_528C.hid2 & 0x10000000) != 0) {
         v1 = 0;
         for (v0 = 91; v0 != 0; v0--) {
             ppc_dcbi(buffer, v1);
@@ -355,8 +350,136 @@ void fn_12_D038(void) {
     }
 }
 
-/* MWCC lays out .bss objects defined after the code in reverse definition order. */
-u32 lbl_12_bss_528C[25];
+extern s32 fn_12_11168(void);
+extern void fn_12_33428(u32 *dst, u32 value, u32 count);
+extern void fn_12_A790(void);
+extern void fn_12_A9C0(void);
+extern void fn_12_10F3C(u8 *vlc);
+extern void fn_12_6FEC(u8 *data);
+extern void fn_12_12624(void);
+extern void DCT_FsriInit(void);
+extern void DCT_FsriInitScaleTbl(float scale_table[64]);
+extern void fn_12_20188(void);
+
+/* Emit the work area in reverse declaration order as a single section
+ * shared by initialization and the handle management functions above. */
+#pragma defer_codegen on
+static const char *mpv_version;
+MovieManager lbl_12_bss_528C;
 MovieSelection lbl_12_bss_5280;
-struct fn_12_CCC4_lbl_12_bss_527C lbl_12_bss_527C;
-u8 lbl_12_bss_4E78[0x404];
+u8 *lbl_12_bss_527C;
+static u8 mpv_clip[1024];
+static s32 mpv_use_locked_cache;
+
+static inline s32 mpv_chk_env(void) {
+    u32 block_size = 0x340;
+    u32 handle_size = sizeof(MovieObject);
+    if ((block_size & 0x1F) != 0) {
+        return fn_12_A660(0, (s32)0xFF03FF01);
+    }
+    if (fn_12_11168() != 0) {
+        return fn_12_A660(0, (s32)0xFF03FF03);
+    }
+    if (handle_size > 0x2000) {
+        return fn_12_A660(0, (s32)0xFF03FF01);
+    }
+    if (lbl_12_rodata_8E4.magic != 0x5A5A5A5A) {
+        return fn_12_A660(0, (s32)0xFF03FF02);
+    }
+    return 0;
+}
+
+static inline void mpv_init_clip(u8 *lc_clip) {
+    s32 i;
+    u8 *p = mpv_clip;
+    for (i = 0; i < 384; i++) {
+        *p++ = 0;
+    }
+    for (i = 0; i < 256; i++) {
+        *p++ = (u8)i;
+    }
+    for (i = 0; i < 384; i++) {
+        *p++ = 0xFF;
+    }
+    lbl_12_bss_527C = &mpv_clip[384];
+    if (lc_clip != 0) {
+        fn_12_33364((u32 *)lc_clip, (u32 *)mpv_clip, 0x100);
+        lbl_12_bss_527C = lc_clip + 384;
+    }
+}
+
+s32 fn_12_D0B8(s32 max_handles, void *work_buf) {
+    s32 err;
+    u32 hid2;
+    u32 buf;
+    u8 *work_end;
+    u32 aligned;
+    u8 *lc_buf;
+    s32 i;
+    MovieObject *obj;
+    s32 n;
+
+    mpv_version = lbl_12_rodata_890;
+    err = mpv_chk_env();
+    if (err != 0) {
+        if (err == (s32)0xFF03FF05) {
+            return err;
+        }
+        while (1) {
+        }
+    }
+
+    /* Read Gekko HID2 before testing the locked-cache enable bit. */
+    asm {
+        mfspr r0, 920
+        stw r0, hid2
+    }
+    if (mpv_use_locked_cache == 0) {
+        hid2 &= ~0x10000000;
+    }
+    lbl_12_bss_528C.hid2 = hid2;
+
+    buf = (u32)work_buf;
+    if ((s32)lbl_12_bss_528C.use_alias != 0) {
+        buf |= 0x02000000;
+    }
+    aligned = (buf + 0x1F) & ~0x1F;
+    fn_12_33428((u32 *)aligned, 0, (u32)(max_handles * 0x2000 + 0x2000) >> 2);
+
+    work_end = (u8 *)aligned + max_handles * 0x2000;
+    lc_buf = work_end + 0x14A0;
+    if ((lbl_12_bss_528C.hid2 & 0x10000000) != 0) {
+        s32 off = 0;
+        for (i = 91; i != 0; i--) {
+            ppc_dcbi(lc_buf, off);
+            ppc_dcbz_l(lc_buf, off);
+            off += 32;
+        }
+    }
+
+    fn_12_33364((u32 *)lbl_12_bss_528C.callbacks, (u32 *)&lbl_12_rodata_8E4, 0x10);
+    lbl_12_bss_528C.work = work_end;
+    lbl_12_bss_528C.cache = lc_buf;
+    lbl_12_bss_528C.count = max_handles;
+    lbl_12_bss_528C.objects = (MovieObject *)aligned;
+
+    fn_12_A790();
+    fn_12_A9C0();
+    fn_12_10F3C(lc_buf + 0x1B0);
+    fn_12_6FEC(lc_buf);
+    fn_12_12624();
+
+    mpv_init_clip(lc_buf + 0x760);
+
+    n = (s32)lbl_12_bss_528C.count;
+    obj = lbl_12_bss_528C.objects;
+    for (i = 0; i < n; i++) {
+        obj->state = 1;
+        obj++;
+    }
+
+    DCT_FsriInit();
+    DCT_FsriInitScaleTbl((float *)(lc_buf + 0x60));
+    fn_12_20188();
+    return 0;
+}

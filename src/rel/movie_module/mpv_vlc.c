@@ -45,7 +45,7 @@ unsigned char lbl_12_bss_5D70[0x80];      /* mpvvlt_y_dcsiz */
 unsigned char lbl_12_bss_5CF0[0x80];      /* mpvvlt_c_dcsiz */
 unsigned char lbl_12_bss_58F0[0x400];     /* mpvvlt2_y_dcsiz */
 unsigned char lbl_12_bss_54F0[0x400];     /* mpvvlt2_c_dcsiz */
-unsigned int lbl_12_bss_52F0[0x80];       /* mpvvlt_run_level_8 */
+u32 lbl_12_bss_52F0[0x80];       /* mpvvlt_run_level_8 */
 
 extern void fn_12_33364(unsigned int *destination, unsigned int *source, unsigned int count);
 extern DivResult div(s32 numer, s32 denom);
@@ -61,15 +61,7 @@ void fn_12_EFA4(void);
 void fn_12_ED30(void);
 void mpvvlc2_InitDcSizY(void);
 void mpvvlc2_InitDcSizC(void);
-void fn_12_E0F4(void);
-static inline void mpvvlc_fill_u32(unsigned int **output, long count, unsigned int value) {
-    int i;
-    for (i = 0; i < count; i++) {
-        *(*output)++ = value;
-    }
-}
-
-
+void mpvvlc_InitIntRunLevel(void);
 static inline void mpvvlc_EmitDc(signed char **output, long count, signed char value) {
     int i;
     for (i = 0; i < count; i++) {
@@ -127,27 +119,35 @@ struct fn_12_7870_Arg3 {
     s16 unk_E;
 };
 
-#pragma opt_propagation off
-#pragma opt_lifetimes off
-void fn_12_11204(u32 arg0, u32 arg1, struct fn_12_7870_Arg2 *arg2, struct fn_12_7870_Arg3 *arg3) {
-    u8 *entry;
-    s16 y;
-    s8 a;
-    s8 b;
-    s32 a8;
+/* The block position of a macroblock. */
+typedef struct MacroblockPos {
+    s8 row;
+    s8 column;
+} MacroblockPos;
 
-    y = arg3->unk_E;
-    arg1 <<= 1;
-    entry = (u8 *)arg1 + 0x1344;
-    entry = (u8 *)arg0 + (u32)entry;
-    a = (s8)entry[0];
-    b = (s8)entry[1];
-    a8 = a << 3;
-    arg2->unk_0 = (a8 * arg3->unk_C) + (b << 3);
-    arg2->unk_4 = (a << 4) * y + (b << 4);
+typedef struct MacroblockTable {
+    u8 unk_0000[0x1344];
+    MacroblockPos positions[1];
+} MacroblockTable;
+
+/* Gives the offset of a macroblock in a chroma plane (8 lines) and in the luma plane (16 lines). */
+void fn_12_11204(MacroblockTable *movie, s32 index, struct fn_12_7870_Arg2 *offset, struct fn_12_7870_Arg3 *stride) {
+    MacroblockPos *position;
+    s16 column;
+    s32 chroma_line;
+    s16 luma_stride;
+    s16 chroma_stride;
+    s32 luma_line;
+
+    position = &movie->positions[index];
+    column = position->column;
+    chroma_stride = stride->unk_C;
+    luma_stride = stride->unk_E;
+    chroma_line = position->row * 8;
+    luma_line = chroma_line * 2;
+    offset->unk_0 = chroma_line * chroma_stride + column * 8;
+    offset->unk_4 = luma_line * luma_stride + column * 16;
 }
-#pragma opt_lifetimes reset
-#pragma opt_propagation reset
 typedef struct MovieContext {
     u8 unk_000[0x1d8];
     u32 unk_1d8;
@@ -167,16 +167,15 @@ void fn_12_11188(MovieContext *movie, u32 value, u32 *out, const MovieDimensions
     out[0] = (d.quot << 3) * width + (d.rem << 3);
     out[1] = (d.quot << 4) * height + (d.rem << 4);
 }
-#pragma opt_propagation off
-s32 fn_12_11168(void) {
-    s32 second = 0x5b0;
-{
-    s32 first = 0x5b0;
-    return first < second;
-}
-}
-#pragma opt_propagation reset
 #define MPVVLC_VLC_AREA_SIZE 0x5B0
+
+/* MPVVLC_IsVlcSizErr: tests the size of the tables that fn_12_10D68 copies to the work area. */
+s32 fn_12_11168(void) {
+    s32 size = MPVVLC_VLC_AREA_SIZE;
+
+    return size > MPVVLC_VLC_AREA_SIZE;
+}
+
 
 static const u32 mpvvlt_run_level_0c[8] = {
     0x12011101, 0x10010F01, 0x03060210, 0x020F020E, 0x020D020C, 0x020B011F, 0x011E011D, 0x011C011B,
@@ -202,7 +201,7 @@ static inline void mpvvlc_InitCbp(void) {
     mpvvlc_InitCbpSub2(p);
 }
 
-void fn_12_10F3C(u8 *vlc, void *ixa) {
+void fn_12_10F3C(u8 *vlc) {
     fn_12_10980();
     fn_12_105BC();
     fn_12_10200();
@@ -214,7 +213,7 @@ void fn_12_10F3C(u8 *vlc, void *ixa) {
     fn_12_ED30();
     mpvvlc2_InitDcSizY();
     mpvvlc2_InitDcSizC();
-    fn_12_E0F4();
+    mpvvlc_InitIntRunLevel();
 
     lbl_12_bss_6944 = lbl_12_bss_66F0;
     lbl_12_bss_6940 = lbl_12_bss_6670;
@@ -237,7 +236,7 @@ void fn_12_10F3C(u8 *vlc, void *ixa) {
     lbl_12_bss_68FC = (u32 *)mpvvlt_run_level_1;
     lbl_12_bss_68F8 = (u32 *)mpvvlt_run_level_2;
     lbl_12_bss_68F4 = (u32 *)mpvvlt_run_level_4;
-    lbl_12_bss_68F0 = (u32 *)lbl_12_bss_52F0;
+    lbl_12_bss_68F0 = lbl_12_bss_52F0;
 
     if (vlc != 0) {
         u8 *p;
@@ -983,35 +982,35 @@ void mpvvlc2_InitDcSizC(void) {
 }
 
 /* --- rel/movie_module/mpvvlc2_InitDcSizY.c --- */
-#pragma opt_propagation off
-void fn_12_E0F4(void) {
-    unsigned int *output = lbl_12_bss_52F0;
-    int i = 0;
-    mpvvlc_fill_u32(&output, 4, 0x00000000);
-    mpvvlc_fill_u32(&output, 4, 0x00064040);
-    mpvvlc_fill_u32(&output, 2, 0x00080202);
-    mpvvlc_fill_u32(&output, 2, 0x00080109);
-    mpvvlc_fill_u32(&output, 2, 0x00080400);
-    mpvvlc_fill_u32(&output, 2, 0x00080108);
-    mpvvlc_fill_u32(&output, 4, 0x00070107);
-    mpvvlc_fill_u32(&output, 4, 0x00070106);
-    mpvvlc_fill_u32(&output, 4, 0x00070201);
-    mpvvlc_fill_u32(&output, 4, 0x00070105);
-    mpvvlc_fill_u32(&output, 1, 0x0009010D);
-    mpvvlc_fill_u32(&output, 1, 0x00090600);
-    mpvvlc_fill_u32(&output, 1, 0x0009010C);
-    mpvvlc_fill_u32(&output, 1, 0x0009010B);
-    mpvvlc_fill_u32(&output, 1, 0x00090203);
-    mpvvlc_fill_u32(&output, 1, 0x00090301);
-    mpvvlc_fill_u32(&output, 1, 0x00090500);
-    mpvvlc_fill_u32(&output, 1, 0x0009010A);
-    mpvvlc_fill_u32(&output, 8, 0x00060300);
-    mpvvlc_fill_u32(&output, 8, 0x00060104);
-    mpvvlc_fill_u32(&output, 8, 0x00060103);
-    for (i = 0; i < 16; i++)
-        *output++ = 0x00050200;
-    mpvvlc_fill_u32(&output, 16, 0x00050102);
-    mpvvlc_fill_u32(&output, 32, 0x00040101);
-}
+#define RL(len, run, level) (((len) << 16) | ((run) << 8) | (level))
 
-#pragma opt_propagation reset
+void mpvvlc_InitIntRunLevel(void) {
+    u32 *p;
+    s32 i;
+
+    p = lbl_12_bss_52F0;
+    for (i = 0; i < 4; i++) *p++ = RL(0, 0, 0);
+    for (i = 0; i < 4; i++) *p++ = RL(6, 0x40, 0x40);
+    for (i = 0; i < 2; i++) *p++ = RL(8, 2, 2);
+    for (i = 0; i < 2; i++) *p++ = RL(8, 1, 9);
+    for (i = 0; i < 2; i++) *p++ = RL(8, 4, 0);
+    for (i = 0; i < 2; i++) *p++ = RL(8, 1, 8);
+    for (i = 0; i < 4; i++) *p++ = RL(7, 1, 7);
+    for (i = 0; i < 4; i++) *p++ = RL(7, 1, 6);
+    for (i = 0; i < 4; i++) *p++ = RL(7, 2, 1);
+    for (i = 0; i < 4; i++) *p++ = RL(7, 1, 5);
+    *p++ = RL(9, 1, 13);
+    *p++ = RL(9, 6, 0);
+    *p++ = RL(9, 1, 12);
+    *p++ = RL(9, 1, 11);
+    *p++ = RL(9, 2, 3);
+    *p++ = RL(9, 3, 1);
+    *p++ = RL(9, 5, 0);
+    *p++ = RL(9, 1, 10);
+    for (i = 0; i < 8; i++) *p++ = RL(6, 3, 0);
+    for (i = 0; i < 8; i++) *p++ = RL(6, 1, 4);
+    for (i = 0; i < 8; i++) *p++ = RL(6, 1, 3);
+    for (i = 0; i < 16; i++) *p++ = RL(5, 2, 0);
+    for (i = 0; i < 16; i++) *p++ = RL(5, 1, 2);
+    for (i = 0; i < 32; i++) *p++ = RL(4, 1, 1);
+}

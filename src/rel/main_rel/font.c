@@ -3,6 +3,17 @@
  * fn_1_4B6D4, fn_1_4B788 and fn_1_4C16C fuse multiply-adds that retail does not have (57, 646, 36, 36 and
  * 709 words off), and no function of the TU needs it on. sprite.c shows the same (fn_1_530C8, fn_1_539CC). */
 #include "types.h"
+#include "rel/main_rel/bitmap_api.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dolphin/os/OSArena.h"
+#include "dol/gxutil.h"
+#include "dolphin/os/OSCache.h"
+#include "dol/mathutil.h"
+#include "dol/mem_util.h"
+#include "msl/string.h"
+#include "msl/stdio.h"
+#include "dolphin/os/OSError.h"
+#include "rel/main_rel/heap.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
 #define lbl_1_bss_4B9CC globals_h_lbl_1_bss_4B9CC
@@ -11,7 +22,6 @@
 #include "runtime/va_list.h"
 #include "font.h"
 #include "game/vec3.h"
-#include "dolphin/hw_regs.h"
 #include "mathutil_mtxA_translate_col.h"
 
 #include "font_color.h"
@@ -59,11 +69,6 @@ typedef struct FontParams {
     u8 unk_38[0x58 - 0x38];
 } FontParams;
 
-/* fn_1_48C28 */
-typedef struct fn_1_547F8_node {
-    struct fn_1_547F8_node *next;
-    void (*callback)(struct fn_1_547F8_node *);
-} fn_1_547F8_node;
 
 /* fn_1_48D80 */
 typedef struct fn_1_48D80_Sprite {
@@ -85,7 +90,7 @@ typedef struct fn_1_48D80_Sprite {
     FontColor color;
     FontColor addColor;
     u8 pad_40[0x10];
-    void (*draw)(struct fn_1_48D80_Sprite *, Vec3 *);
+    void (*draw)(const struct fn_1_48D80_Sprite *, Vec3 *);
 } fn_1_48D80_Sprite;
 
 /* fn_1_492F0 */
@@ -96,14 +101,6 @@ typedef struct ShapeParams {
     f32 height;
 } ShapeParams;
 
-/* fn_1_49794 */
-typedef struct {
-    u8 pad_0[0x10];
-    u32 unk_10;
-    u32 unk_14;
-    u8 pad_18[0x10];
-    f32 unk_28;
-} UnkArg1;
 
 /* font table entry, .data 1AEA8[44] */
 typedef struct FontInfo {
@@ -209,18 +206,6 @@ typedef struct FontToggle {
     f32 unk_10;
 } FontToggle;
 
-/* fn_1_4AC20 */
-typedef struct {
-    u32 unk_0;
-    f32 x;
-    f32 y;
-    u8 pad_C[4];
-    f32 z;
-    f32 w;
-    u8 pad_20[0x18];
-    u32 flag;
-    u8 tail[0x24];
-} fn_1_4AC20_FontData;
 
 /* fn_1_4B83C */
 typedef struct {
@@ -254,47 +239,10 @@ typedef struct FontViewer {
     s32 cursor;
 } FontViewer;
 
-/* fn_1_4D10C */
-typedef struct fn_1_547F8_node_fn_1_4D10C {
-    struct fn_1_547F8_node_fn_1_4D10C *next;
-    void (*callback)(struct fn_1_547F8_node_fn_1_4D10C *);
-} fn_1_547F8_node_fn_1_4D10C;
 
-/* fn_1_4EDAC */
-typedef struct DrawFields {
-    u32 id;
-    f32 x, y, depth;
-    f32 scale_x, scale_y;
-    f32 u0, v0, u1, v1;
-    s16 angle_z, angle_y;
-    f32 alpha;
-    u32 flags;
-    f32 pivot;
-    FontColor color, add_color;
-    s32 format;
-    u16 width, height;
-    u32 image;
-    FontDrawPacket *texture;
-    void (*callback)(FontDrawPacket *, Vec3 *);
-} DrawFields;
 
-/* fn_1_519FC */
-typedef struct fn_1_547F8_node_fn_1_51E60 {
-    struct fn_1_547F8_node_fn_1_51E60 *next;
-    void (*callback)(struct fn_1_547F8_node_fn_1_51E60 *);
-} fn_1_547F8_node_fn_1_51E60;
 
-/* fn_1_5233C */
-typedef struct fn_1_547F8_node_fn_1_5233C {
-    struct fn_1_547F8_node_fn_1_5233C *next;
-    void (*callback)(struct fn_1_547F8_node_fn_1_5233C *);
-} fn_1_547F8_node_fn_1_5233C;
 
-/* fn_1_52968 */
-typedef struct fn_1_547F8_node_fn_1_535A0 {
-    struct fn_1_547F8_node_fn_1_535A0 *next;
-    void (*callback)(struct fn_1_547F8_node_fn_1_535A0 *);
-} fn_1_547F8_node_fn_1_535A0;
 
 /* fn_1_549F4 */
 typedef struct {
@@ -307,34 +255,13 @@ typedef struct {
     f64 halfd;
 } K;
 
-/* fn_1_55210 */
-typedef struct {
-    u8 pad_0[4];
-    void (*callback)(void);
-    void *context;
-    u8 pad_c[0x30];
-    u16 unk_3C;
-    u8 pad_3E[2];
-    Obj_1_bss_6C7A4 unk_40;
-    void *entry[4];
-} Fn1_55210_Object;
 
 extern u32 ARGetDMAStatus(void);
 extern void ARQPostRequest(ARQRequest *, u32, u32, u32, void *, u32, u32, ARQCallback);
-extern void DCFlushRange(void *, u32);
-extern void DCInvalidateRange(void *, u32);
 extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
 extern u32 OSAllocFromArenaHi(u32, u32);
 extern u32 OSAllocFromArenaLo(u32, u32);
-extern u32 OSGetArenaHi(void);
-extern void OSPanic(const char *, int, const char *, ...);
-extern void OSReport(const char *, ...);
-extern void OSSetArenaHi(u32);
-extern const FontPacket lbl_1_rodata_26F8;
-extern u32 fn_1_45D0(void *, void *, char *, int);
-extern void fn_1_46B4(u32, u32, void *, int);
-extern void fn_1_47F74(s32);
-extern void fn_1_48140(u16);
+
 void fn_1_4B6D4(const FontPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);
 void fn_1_4B788(const FontPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);
 extern u16 fn_1_A5D88(void);
@@ -346,46 +273,31 @@ extern void fn_1_A8EB0(int, int);
 extern s32 fn_80006B70(void *, void *);
 extern u32 fn_80006D1C(MsgData *, void *, u32, u32);
 extern u32 fn_80006DE8(MsgData *);
-extern void *fn_80008BA8(void *, const void *, u32);
-extern void fn_80008BEC(void *dst, int value, u32 size);
 extern u32 ARQSetChunkSize(u32);
 extern u32 ARQGetChunkSize(void);
-extern void GXBegin(u32, u32, u32);
 extern void GXSetTevColor(u32, FontColor);
-extern void fn_80073778(void *, s32);
-extern u32 fn_80074188(u32, u32, u32, u32);
 extern int vsprintf(char *buf, const char *format, __va_list args);
 extern u16 lbl_1_bss_96A;
-extern u16 lbl_1_bss_D58[12];
-extern void lbl_8006D7F4(f32, f32, f32);
-extern void lbl_8006E0B4(f32, f32, f32);
-extern void lbl_8006E15C(f32, f32, f32);
-extern void lbl_8006E1B0(Vec3 *, Vec3 *);
+#include "game/pad_state.h"
 extern u8 __ctype_map[];
-extern s32 lbl_801A6410;
 extern void mathutil_mtxA_rotate_z(s16);
 extern void qsort(void *, size_t, size_t, int (*)(const void *, const void *));
-extern int sprintf(char *s, const char *format, ...);
-extern char *strcpy(char *, const char *);
-extern size_t strlen(const char *str);
-extern int strncmp(const char *, const char *, size_t);
-
 void fn_1_487EC(void);
 int fn_1_48A0C(int ch, s32 idx, FontInfo *font, int noLoad);
 void fn_1_48C28(int index);
-void fn_1_48D80(fn_1_48D80_Sprite *sprite);
+void fn_1_48D80(const fn_1_48D80_Sprite *sprite);
 void fn_1_492F0(ShapeParams *arg, f32 out[4][3]);
 void fn_1_49410(void);
 void fn_1_494CC(u8 value);
 void fn_1_494DC(s16 index);
 void fn_1_49528(const FontColor *value);
-void fn_1_4953C(s16 value);
+void fn_1_4953C(int value);
 void fn_1_4954C(f32 value);
 void fn_1_4955C(f32 value1, f32 value2);
 void fn_1_49590(f32 value);
 void fn_1_495A0(f32 value);
 void fn_1_495B0(u32 value);
-void fn_1_495C8(u8 value);
+void fn_1_495C8(int value);
 void fn_1_495D8(u16 value1, u16 value2, f32 value3);
 void fn_1_495FC(void);
 void fn_1_49614(void);
@@ -842,7 +754,7 @@ int fn_1_48A0C(int ch, s32 idx, FontInfo *font, int noLoad) {
     if (noLoad) {
         lbl_1_bss_3E060[tex] = OSAllocFromArenaLo(font->tex_size, 0x20);
     } else {
-        lbl_1_bss_3E060[tex] = fn_1_45D0((void *)lbl_801A6410, (void *)font->tex_size, "font.c", FONT_LINE(0x14E, 0x14D, 409));
+        lbl_1_bss_3E060[tex] = (u32)fn_1_45D0(__OSCurrHeap, font->tex_size, "font.c", FONT_LINE(0x14E, 0x14D, 409));
     }
     if (lbl_1_bss_3E060[tex] == 0) {
         OSPanic("font.c", FONT_LINE(0x150, 0x14F, 411), "cannot OSAlloc at font_test_init\n");
@@ -859,7 +771,7 @@ int fn_1_48A0C(int ch, s32 idx, FontInfo *font, int noLoad) {
     if (noLoad) {
         lbl_1_bss_3F60C[tex] = -1;
     } else {
-        lbl_1_bss_3F60C[tex] = lbl_801A6410;
+        lbl_1_bss_3F60C[tex] = __OSCurrHeap;
     }
     return 1;
 }
@@ -894,7 +806,7 @@ void fn_1_48C28(int index) {
             if (found != 0) {
                 entry->kana_image[j] = -1;
             } else {
-                fn_1_46B4(lbl_801A6410, lbl_1_bss_3E060[id], "font.c", FONT_LINE(0x217, 0x216, 610));
+                fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_3E060[id], "font.c", FONT_LINE(0x217, 0x216, 610));
                 id = entry->kana_image[j];
                 lbl_1_bss_3E060[id] = 0;
                 entry->kana_image[j] = -1;
@@ -909,11 +821,12 @@ void fn_1_48C28(int index) {
 char lbl_1_data_1BCF4[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~";
 
 
-/* GX write-gather pipe: every store is a FIFO write */
-#define GX_FIFO_F32 (*(volatile f32 *)GX_FIFO_BASE)
+#include "dolphin/GXVert.h"
 
 
-void fn_1_48D80(fn_1_48D80_Sprite *sprite) {
+/* F-Zero AX (GFZJ8P Rev C, main.dol, 80051cc8) reads the flags again after the last vertex. Retail reads them during
+ * the vertices because `sprite` points to const: the scheduler moves a load from a const object past volatile stores. */
+void fn_1_48D80(const fn_1_48D80_Sprite *sprite) {
     /* the font data block also holds the texture table and the assert strings */
     Vec3 *p2;
     Vec3 *p3;
@@ -931,7 +844,6 @@ void fn_1_48D80(fn_1_48D80_Sprite *sprite) {
     FontColor addColor;
     FontColor color;
     u32 id;
-    u32 flags;
     f32 x;
     f32 y;
     f32 z;
@@ -1055,39 +967,20 @@ void fn_1_48D80(fn_1_48D80_Sprite *sprite) {
     }
 
     GXBegin(0x80, 7, 4);
-    /* WARNING: compiler-diff device, not original code (carried from main): the two volatile reads
-     * order the first coordinate and the flag snapshot with the FIFO submission. */
-    {
-        f32 firstX = *(volatile f32 *)&v0.x; /* ordered submission snapshot */
-        flags = *(volatile u32 *)&sprite->flags; /* ordered submission snapshot */
-        GX_FIFO_F32 = firstX;
-    }
-    GX_FIFO_F32 = v0.y;
-    GX_FIFO_F32 = z;
-    GX_FIFO_F32 = u0;
-    GX_FIFO_F32 = t0;
-    GX_FIFO_F32 = v1.x;
-    GX_FIFO_F32 = v1.y;
-    GX_FIFO_F32 = z;
-    GX_FIFO_F32 = u1;
-    GX_FIFO_F32 = t0;
-    GX_FIFO_F32 = v3.x;
-    GX_FIFO_F32 = v3.y;
-    GX_FIFO_F32 = z;
-    GX_FIFO_F32 = u1;
-    GX_FIFO_F32 = t1;
-    GX_FIFO_F32 = v2.x;
-    GX_FIFO_F32 = v2.y;
-    GX_FIFO_F32 = z;
-    GX_FIFO_F32 = u0;
-    GX_FIFO_F32 = t1;
+    GXPosition3f32(v0.x, v0.y, z);
+    GXTexCoord2f32(u0, t0);
+    GXPosition3f32(v1.x, v1.y, z);
+    GXTexCoord2f32(u1, t0);
+    GXPosition3f32(v3.x, v3.y, z);
+    GXTexCoord2f32(u1, t1);
+    GXPosition3f32(v2.x, v2.y, z);
+    GXTexCoord2f32(u0, t1);
 
-    if (flags & 0x4000000) {
+    if (sprite->flags & 0x4000000) {
         fn_1_4E0F4();
         fn_80074188(0, 0, fn_1_A5D88(), fn_1_A5DB0());
     }
 }
-#undef GX_FIFO_F32
 
 void fn_1_492F0(ShapeParams *arg, f32 out[4][3])
 {
@@ -1159,7 +1052,7 @@ void fn_1_49528(const FontColor *value) {
     lbl_1_bss_4B9CC.color_add = *value;
 }
 
-void fn_1_4953C(s16 value) {
+void fn_1_4953C(int value) {
     lbl_1_bss_4B9CC.rotation = value;
 }
 
@@ -1187,7 +1080,7 @@ void fn_1_495B0(u32 value) {
     lbl_1_bss_4B9CC.flags |= value;
 }
 
-void fn_1_495C8(u8 value) {
+void fn_1_495C8(int value) {
     // Update the current font state flag.
     lbl_1_bss_4B9CC.align = value;
 }
@@ -1578,10 +1471,9 @@ s32 fn_1_49B70(u8 *arg0, FontState *arg1) {
     return ret;
 }
 
-/* WARNING: compiler-diff device, not original code. Stripped placeholder for literal order; a bulk explicit-data replacement failed the retail hash. */
-/* Its only trace is the signed int-to-float constant .rodata 10F8, emitted before fn_1_49F08's tables. */
-static f32 font_int_to_float(s32 value) {
-    return value;
+/* The x advance of one character: the letter spacing plus its scaled width. adv is the result of fn_1_49F08. */
+static f32 font_advance(const FontState *state, u32 adv) {
+    return state->spacing + (s32)(adv & 0xFFFF) * state->scale_x;
 }
 
 /* The advance of character c: the font width, scaled for a space; with flag bit 31 the entry of c in the
@@ -1889,8 +1781,9 @@ u32 fn_1_49F08(u32 c, FontState *state, const FontInfo *font) {
     return adv;
 }
 
-/* WARNING: compiler-diff device, not original code. Stripped placeholder for literal order; a bulk explicit-data replacement failed the retail hash. */
-/* Named by its error string (.data 1C39C); the search is the glyph lookup fn_1_4A0D8 open-codes. */
+/* REVIEW NOTE: this function is reconstructed. Nothing calls it and the linker strips it (strip_allow.txt).
+ * Evidence: its error string (.data 1C39C) names it and prints the character that was not found.
+ * Inferred: the body, which is the glyph lookup that fn_1_4A0D8 open-codes. */
 static s32 get_tex_id(FontInfo *font, u16 ch) {
     s32 i;
     u16 *code;
@@ -1921,9 +1814,7 @@ void fn_1_4A0D8(const char *s) {
     FontAccent *accent;
     f32 width;
     f32 spacing;
-    f32 lastX;
-    f32 lastY;
-    f32 x;
+    f32 x; /* position of the previous glyph; the ruby anchor stays on it when no glyph is drawn */
     f32 y;
     f32 offset;
     f32 advance;
@@ -1951,9 +1842,7 @@ void fn_1_4A0D8(const char *s) {
     u16 *p;
     f32 width;
     f32 spacing;
-    f32 lastX;
-    f32 lastY;
-    f32 x;
+    f32 x; /* position of the previous glyph; the ruby anchor stays on it when no glyph is drawn */
     f32 y;
 #if VERSION != VERSION_JPN
     f32 offset;
@@ -2062,7 +1951,7 @@ void fn_1_4A0D8(const char *s) {
                     continue;
                 }
                 if (c == ' ') {
-                    state->x += state->spacing + (s32)(adv & 0xFFFF) * state->scale_x;
+                    state->x += font_advance(state, adv);
                     continue;
                 }
                 if (lbl_1_bss_3E058 != 0 && c == '[') {
@@ -2085,11 +1974,11 @@ void fn_1_4A0D8(const char *s) {
                         state2->z = saved.z - 0.01f;
                         lbl_1_bss_4B9CC.spacing = 0.0f;
                         lbl_1_bss_4B9CC.line_spacing = 0.0f;
-                        lbl_1_bss_4B9CC.x = lastX;
-                        lbl_1_bss_4B9CC.home_x = lastX;
+                        lbl_1_bss_4B9CC.x = x;
+                        lbl_1_bss_4B9CC.home_x = x;
                         lbl_1_bss_4B9CC.align = 0x11;
                         lbl_1_bss_4B9CC.space_scale = 1.0f;
-                        lbl_1_bss_4B9CC.y = lastY - 1.0f + lbl_1_bss_3E05C;
+                        lbl_1_bss_4B9CC.y = y - 1.0f + lbl_1_bss_3E05C;
                         fn_1_4955C(0.5f * saved.scale_x / fs->scale, 0.5f * saved.scale_y / fs->scale);
                         lbl_1_bss_3E058 = 0;
                         fn_1_4A0D8(buf);
@@ -2100,7 +1989,7 @@ void fn_1_4A0D8(const char *s) {
                 }
                 if (c < font->first || c > font->last) {
                     adv = fn_1_49F08(' ', state, font);
-                    state->x += state->spacing + (s32)(adv & 0xFFFF) * state->scale_x;
+                    state->x += font_advance(state, adv);
                     continue;
                 }
             } else {
@@ -2110,7 +1999,7 @@ void fn_1_4A0D8(const char *s) {
             base = fn_1_4E440((const u8 *)s, state->font);
             if (!(pkt.flags & 0x400000) && (base == ' ' || base < font->first || base > font->last)) {
                 adv = fn_1_49F08(' ', state, font);
-                state->x += state->spacing + (s32)(adv & 0xFFFF) * state->scale_x;
+                state->x += font_advance(state, adv);
                 continue;
             }
             c = base;
@@ -2131,7 +2020,7 @@ void fn_1_4A0D8(const char *s) {
             c = (c << 8) | *(const u8 *)++s;
             adv = fn_1_49F08(c, state, font);
             if (c == 0x8140) {
-                state->x += state->spacing + (s32)(adv & 0xFFFF) * state->scale_x;
+                state->x += font_advance(state, adv);
                 continue;
             }
             if (pkt.flags & 0x400000) {
@@ -2175,7 +2064,7 @@ void fn_1_4A0D8(const char *s) {
                     continue;
                 }
                 if ((u16)c == ' ') {
-                    state->x += state->spacing + (s32)(adv & 0xFFFF) * state->scale_x;
+                    state->x += font_advance(state, adv);
                     continue;
                 }
                 if (lbl_1_bss_3E058 != 0 && (u16)c == '[') {
@@ -2198,11 +2087,11 @@ void fn_1_4A0D8(const char *s) {
                         state2->z = saved.z - 0.01f;
                         lbl_1_bss_4B9CC.spacing = 0.0f;
                         lbl_1_bss_4B9CC.line_spacing = 0.0f;
-                        lbl_1_bss_4B9CC.x = lastX;
-                        lbl_1_bss_4B9CC.home_x = lastX;
+                        lbl_1_bss_4B9CC.x = x;
+                        lbl_1_bss_4B9CC.home_x = x;
                         lbl_1_bss_4B9CC.align = 0x11;
                         lbl_1_bss_4B9CC.space_scale = 1.0f;
-                        lbl_1_bss_4B9CC.y = lastY - 1.0f + lbl_1_bss_3E05C;
+                        lbl_1_bss_4B9CC.y = y - 1.0f + lbl_1_bss_3E05C;
                         fn_1_4955C(0.5f * saved.scale_x / fs->scale, 0.5f * saved.scale_y / fs->scale);
                         lbl_1_bss_3E058 = 0;
                         fn_1_4A0D8(buf);
@@ -2212,7 +2101,7 @@ void fn_1_4A0D8(const char *s) {
                     continue;
                 }
                 if ((u16)c < font->first || (u16)c > font->last) {
-                    state->x += state->spacing + (s32)(adv & 0xFFFF) * state->scale_x;
+                    state->x += font_advance(state, adv);
                     continue;
                 }
             } else {
@@ -2240,7 +2129,7 @@ void fn_1_4A0D8(const char *s) {
             c = (((u16)c << 8) | *(const u8 *)++s) & 0xFFFF;
             if (c == 0x8140) {
                 adv = fn_1_49F08(c, state, font);
-                state->x += state->spacing + (s32)(adv & 0xFFFF) * state->scale_x;
+                state->x += font_advance(state, adv);
                 continue;
             }
             pkt.image = -2;
@@ -2260,12 +2149,17 @@ void fn_1_4A0D8(const char *s) {
 #endif
 
         if (pkt.image < 0) {
-            /* WARNING: compiler-diff device, not original code (owner-approved 2026-11-09, carried from main).
-             * No glyph drawn: the ruby anchor stays on the previous glyph.
-             * Retail keeps an empty arm here (bge +8; b); carrying the anchor through x/y
-             * reproduces it. The carry changes no value. */
-            x = lastX;
-            y = lastY;
+            /* WARNING: compiler-diff device, not original code (owner-approved 2026-11-09, narrowed 2026-12-14).
+             * No glyph drawn: x and y keep the previous glyph's position, which the ruby anchor reads on the next
+             * pass. Retail keeps an empty arm here (bge +8; b); with the arm really empty MWCC emits one branch
+             * (blt) and the function is 87 lines off, and the only difference is that missing `b`. A copy that
+             * coalesces away keeps it: `x = x;` (the earlier form carried the anchor through two extra locals, lastX and lastY, which
+             * are gone). What the original had in this arm is not known.
+             * Measured with the arm empty (all 87 lines off, GFZE01): swapped arms (`if (image >= 0) {..} else {}`), a nested
+             * empty `if` or an `else if` in the else, `!(image < 0)`, a shared inline predicate used as the test, a predicate
+             * call with unused result in the arm, and a jump over the body. `else if (image >= 0)` after the empty arm gives
+             * `blt; blt` (8 lines), not `bge +8; b`. Only a statement that survives the IR and emits nothing keeps the pair. */
+            x = x;
         } else {
             if (pkt.flags & 0x400000) {
                 pkt.image &= 0xFFFF;
@@ -2384,9 +2278,7 @@ void fn_1_4A0D8(const char *s) {
             }
 #endif
         }
-        lastX = x;
-        lastY = y;
-        state->x += spacing + (state->spacing + (s32)(adv & 0xFFFF) * state->scale_x);
+        state->x += spacing + font_advance(state, adv);
     }
 
     switch (state->align & 0x18) {
@@ -2830,7 +2722,7 @@ void fn_1_4B8DC(void)
     s32 flag;
     s32 tmp_call2;
 
-    arenaHi = OSGetArenaHi();
+    arenaHi = (u32)OSGetArenaHi();
 
     tmp_call2 = fn_80006B70(src, &msg);
     if (tmp_call2 == 0) {
@@ -2857,7 +2749,7 @@ void fn_1_4B8DC(void)
     }
 
     ARQSetChunkSize(q);
-    OSSetArenaHi(arenaHi);
+    OSSetArenaHi((void *)arenaHi);
 }
 
 void fn_1_4BA24(u8 arg0, s32 arg1, void *arg2)
@@ -2960,7 +2852,7 @@ void fn_1_4BD48(void) {
 }
 
 void fn_1_4BD4C(u32 unused0, u32 unused1, u32 unused2) {
-    u16 *p_d58;
+    GamePad *p_d58;
     s32 page_size;
     FontInfo *elem;
     s32 cols;
@@ -2983,14 +2875,14 @@ void fn_1_4BD4C(u32 unused0, u32 unused1, u32 unused2) {
     }
 
     prev_unk_0 = sp30->font;
-    p_d58 = lbl_1_bss_D58;
+    p_d58 = &lbl_1_bss_D58;
 
-    if (((p_d58[8] >> 1) & 1) != 0) {
+    if (((p_d58->repeat.buttons >> 1) & 1) != 0) {
         if ((s8)++sp30->font > 43) {
             sp30->font = 0;
         }
     }
-    if ((p_d58[8] & 1) != 0) {
+    if ((p_d58->repeat.buttons & 1) != 0) {
         if ((s8)--sp30->font < 0) {
             sp30->font = 43;
         }
@@ -3013,12 +2905,12 @@ void fn_1_4BD4C(u32 unused0, u32 unused1, u32 unused2) {
         page_size = cols * rows;
         prev_unk_4 = sp30->page;
         max_page = ((s32 *)&lbl_1_bss_40BBC)[sp30->font] / page_size;
-        if (((p_d58[8] >> 2) & 1) != 0) {
+        if (((p_d58->repeat.buttons >> 2) & 1) != 0) {
             if ((s8)++sp30->page > max_page) {
                 sp30->page = 0;
             }
         }
-        if (((p_d58[8] >> 3) & 1) != 0) {
+        if (((p_d58->repeat.buttons >> 3) & 1) != 0) {
             if ((s8)--sp30->page < 0) {
                 sp30->page = max_page;
             }
@@ -3037,23 +2929,23 @@ void fn_1_4BD4C(u32 unused0, u32 unused1, u32 unused2) {
         count = elem->last + 1;
     }
 
-    if (((lbl_1_bss_D58[9] >> 5) & 1) != 0) {
+    if (((lbl_1_bss_D58.repeat.analog >> 5) & 1) != 0) {
         if (++sp30->cursor > count - 1) {
             sp30->cursor = 0;
         }
     }
-    if (((lbl_1_bss_D58[9] >> 4) & 1) != 0) {
+    if (((lbl_1_bss_D58.repeat.analog >> 4) & 1) != 0) {
         if (--sp30->cursor < 0) {
             sp30->cursor = count - 1;
         }
     }
-    if (((lbl_1_bss_D58[9] >> 6) & 1) != 0) {
+    if (((lbl_1_bss_D58.repeat.analog >> 6) & 1) != 0) {
         sp30->cursor += cols;
         if (sp30->cursor > count - 1) {
             sp30->cursor %= cols;
         }
     }
-    if (((lbl_1_bss_D58[9] >> 7) & 1) != 0) {
+    if (((lbl_1_bss_D58.repeat.analog >> 7) & 1) != 0) {
         sp30->cursor -= cols;
         if (sp30->cursor < 0) {
             sp30->cursor = (sp30->cursor % cols) + ((count - 1) / cols + 1) * cols;
@@ -3070,17 +2962,17 @@ void fn_1_4BD4C(u32 unused0, u32 unused1, u32 unused2) {
     }
 
     if (elem->image == -1) {
-        if (((lbl_1_bss_D58[4] >> 10) & 1) != 0) {
+        if (((lbl_1_bss_D58.pressed.buttons >> 10) & 1) != 0) {
             sp30->bold ^= 1;
         }
-        if (((lbl_1_bss_D58[4] >> 11) & 1) != 0) {
+        if (((lbl_1_bss_D58.pressed.buttons >> 11) & 1) != 0) {
             if ((s8)++sp30->style == 6) {
                 sp30->style = 0;
             }
         }
     }
 
-    if (((lbl_1_bss_D58[4] >> 12) & 1) != 0) {
+    if (((lbl_1_bss_D58.pressed.buttons >> 12) & 1) != 0) {
         lbl_1_bss_96A = 52;
     }
 
@@ -3400,7 +3292,7 @@ void fn_1_4D2AC(FontColor arg0, f32 arg1, f32 arg2) {
         if (left > right) return;
         width = PPC_ABS((right-left));
         height = PPC_ABS((top-bottom));
-        draw = lbl_1_rodata_26F8;
+        draw = (*(const FontPacket *)&lbl_1_rodata_26F8);
         x = ((left+right)/2.0f);
         y = ((top+bottom)/2.0f);
         a = arg0.a;
@@ -3453,7 +3345,7 @@ void fn_1_4D4C8(FontColor *color, f32 z, f32 ofs) {
     c = *color;
     w = PPC_ABS((right - left));
     h = PPC_ABS((top - bottom));
-    s = lbl_1_rodata_26F8;
+    s = (*(const FontPacket *)&lbl_1_rodata_26F8);
     s.z = z;
     s.image = 18;
     s.alpha = 0.1882353f;
@@ -3785,8 +3677,10 @@ u32 fn_1_4DCB8(u32 value) {
 }
 
 #if VERSION != VERSION_JPN /* GFZJ01 has no font_test traces in .rodata/.data */
-/* WARNING: compiler-diff device, not original code. Stripped placeholder for literal order; a bulk explicit-data replacement failed the retail hash. */
-/* Its traces: .rodata 26E8 (a magenta FontColor) 240.0f 0.09f 0.095f and .data "%s" "It's Font\nTest." */
+/* REVIEW NOTE: this function is reconstructed. Nothing calls it and the linker strips it (strip_allow.txt).
+ * Evidence: retail keeps a magenta FontColor, 240.0f, 0.09f and 0.095f (.rodata 26E8) and the test text (.data "%s",
+ * "It's Font\nTest."; PAL has the accented letters, plain and after a 0x86 byte, instead).
+ * Inferred: the name, and which font call takes which number. */
 #if VERSION == VERSION_PAL
 static void font_test(void) {
     static const FontColor color = {0xFF, 0x00, 0xFF, 0xFF};

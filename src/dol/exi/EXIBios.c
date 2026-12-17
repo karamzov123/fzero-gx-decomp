@@ -8,6 +8,8 @@
 #include <dolphin/os/OSTime.h>
 #include <dolphin/os/OSContext.h>
 #include <dolphin/os.h>
+/* The SDK source has this pragma: the CC0 Mario Kart: Double Dash!! decomp (0c3baef) turns scheduling off for the
+ * whole of its matching EXIBios.c, from SetExiInterruptMask to the end of the file. */
 #pragma scheduling off
 
 /* --- dol/SetExiInterruptMask.c --- */

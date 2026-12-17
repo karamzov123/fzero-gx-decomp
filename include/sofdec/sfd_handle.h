@@ -412,18 +412,18 @@ int fn_12_24A88(SfdHandle *handle, int error);   /* SFLIB_SetErr */
 void fn_12_24B64(SfdErrorInfo *info);            /* SFLIB_InitErrInf */
 void fn_12_24950(int *token);                    /* SFLIB_UnlockCs */
 void fn_12_24970(int *token);                    /* SFLIB_LockCs */
-int fn_12_21D30(SfdHandle *handle, int buffer);                /* SFBUF_GetTermFlg */
-void fn_12_21D40(SfdHandle *handle, int buffer, int terminated); /* SFBUF_SetTermFlg */
-int fn_12_21D50(SfdHandle *handle, int buffer);                /* SFBUF_GetPrepFlg */
-void fn_12_21D60(SfdHandle *handle, int buffer, int prepared); /* SFBUF_SetPrepFlg */
-int fn_12_2D73C(SfdHandle *handle, int condition);             /* SFSET_GetCond */
-void fn_12_2D7DC(SfdHandle *handle, int condition, int value); /* SFSET_SetCond */
-int fn_12_2F1B4(SfdHandle *handle, int transport);             /* SFTRN_IsSetup */
-int fn_12_2F1D0(SfdHandle *handle, int transport);             /* SFTRN_GetTermFlg */
-void fn_12_2F1E0(SfdHandle *handle, int transport, int terminated); /* SFTRN_SetTermFlg */
-int fn_12_2F1F0(SfdHandle *handle, int transport);             /* SFTRN_GetPrepFlg */
-void fn_12_2F200(SfdHandle *handle, int transport, int prepared); /* SFTRN_SetPrepFlg */
-int fn_12_2F210(SfdHandle *handle, int transport, int callback, int parameter, int value); /* SFTRN_CallTrtTrif */
-int fn_12_2F264(SfdHandle *handle, int callback);              /* SFTRN_CallTrSetup */
+int SFBUF_GetTermFlg(SfdHandle *handle, int buffer);                /* SFBUF_GetTermFlg */
+void SFBUF_SetTermFlg(SfdHandle *handle, int buffer, int terminated); /* SFBUF_SetTermFlg */
+int SFBUF_GetPrepFlg(SfdHandle *handle, int buffer);                /* SFBUF_GetPrepFlg */
+void SFBUF_SetPrepFlg(SfdHandle *handle, int buffer, int prepared); /* SFBUF_SetPrepFlg */
+int SFSET_GetCond(SfdHandle *handle, int condition);             /* SFSET_GetCond */
+void SFSET_SetCond(SfdHandle *handle, int condition, int value); /* SFSET_SetCond */
+int SFTRN_IsSetup(SfdHandle *handle, int transport);             /* SFTRN_IsSetup */
+int SFTRN_GetTermFlg(SfdHandle *handle, int transport);             /* SFTRN_GetTermFlg */
+void SFTRN_SetTermFlg(SfdHandle *handle, int transport, int terminated); /* SFTRN_SetTermFlg */
+int SFTRN_GetPrepFlg(SfdHandle *handle, int transport);             /* SFTRN_GetPrepFlg */
+void SFTRN_SetPrepFlg(SfdHandle *handle, int transport, int prepared); /* SFTRN_SetPrepFlg */
+int SFTRN_CallTrtTrif(SfdHandle *handle, int transport, int callback, int parameter, int value); /* SFTRN_CallTrtTrif */
+int SFTRN_CallTrSetup(SfdHandle *handle, int callback);              /* SFTRN_CallTrSetup */
 
 #endif

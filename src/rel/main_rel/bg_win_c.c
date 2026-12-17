@@ -1,5 +1,10 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "rel/main_rel/sound_se.h"
+#include "rel/main_rel/camera_view.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dol/gxutil.h"
+#include "dol/mathutil.h"
 #include "rel/main_rel/globals.h"
 #include "font.h"
 #include "font_color.h"
@@ -77,7 +82,6 @@ typedef void (*fn_1_15C36C_F_fn_80038F10)(f32 *values);
 typedef void (*fn_1_15C36C_F_fn_1_15DFD4)(s32 index, u32 mask);
 typedef s32 (*fn_1_15C36C_F_fn_1_485A8)(s32 value);
 typedef void (*fn_1_15C36C_F_fn_1_49728)(s32 value);
-typedef void * (*fn_1_15C6C0_F_fn_1_86254)(s32);
 typedef s32 (*fn_1_15C6C0_F_fn_1_156218)(s16, void *, void *, void *);
 typedef s32 (*fn_1_15C6C0_F_fn_1_F1B94)(void);
 typedef s8 (*fn_1_15C6C0_F_fn_1_149FB4)(s32);
@@ -88,21 +92,16 @@ typedef void (*fn_1_15DFD4_F_fn_1_15DD7C)(u16);
 typedef void (*fn_1_15DFD4_F_fn_1_A4C9C)(int, u8);
 typedef u32 (*fn_1_15E44C_F_fn_1_435C)(u32 value);
 typedef s32 (*fn_1_15E44C_F_fn_1_3F8C)(const void *, void *, void *, u32);
-extern FontDrawPacket lbl_1_rodata_26F8;
+
 extern void fn_1_4060(void);
 extern void * fn_1_435C(void *);
-extern void fn_1_15E220(u8 *value);
+extern void ex_time_cnt(u8 *value);
 extern void fn_1_3F8C(void *, void *, void *, s32);
-extern void fn_1_15E1E8(u8 *value);
-extern u32 fn_1_5910(void);
-extern void GXGetViewportv(void *);
+extern void count_down_event(u8 *value);
 extern void fn_1_15EFEC(s32);
 extern void fn_1_15DFD4(int, int);
 extern u32 fn_1_485A8(s32);
-extern void fn_1_49410(void);
-extern void fn_1_49728(u8);
 extern void fn_1_1420A4(void);
-extern void fn_80074188(u32 left, u32 top, u32 width, u32 height);
 extern void * fn_1_86254(int);
 extern u16 fn_1_486C4(u32);
 extern s32 fn_1_156218(u32, void *, void *, void *);
@@ -115,26 +114,14 @@ extern void fn_1_15C5A4(const FontDrawPacket *, FontVertex *);
 extern void fn_1_12EF80(s16, s16 *, s16 *);
 extern void fn_1_128E8C(u32, Time *);
 extern s32 fn_1_3F864(void);
-extern void fn_1_A2D84(u32);
 extern u32 fn_1_149FB4(s32);
 extern void fn_1_A5244(u8);
 extern void fn_1_51564(u16, u16, u16, u16, u16, u16);
 extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
-extern f32 lbl_8006D21C(s32);
 extern f32 lbl_8006D188(s32);
-extern void fn_1_496FC(f32, f32);
-extern void fn_1_495FC(void);
-extern void fn_1_495C8(u8);
 extern void fn_1_15DD7C(int);
 extern void fn_1_15C6C0(s32, s32);
-extern void fn_1_49614(void);
 extern void fn_1_A4C9C(s32, u8);
-extern u32 fn_1_58C4(void);
-extern void fn_1_494DC(s16 index);
-extern void fn_1_4955C(f32 value1, f32 value2);
-extern void fn_1_495A0(f32 value);
-extern void fn_1_495B0(u32 value);
-extern f32 lbl_8006D0B4(f32);
 extern void fn_1_15E7F4(void *arg0, s32 arg1);
 extern void fn_1_15EC40(struct fn_1_15EC40_Arg0 *arg0);
 
@@ -145,7 +132,7 @@ u8 lbl_1_bss_8FE7C;
 s32 lbl_1_bss_8FE80[8];
 u32 lbl_1_bss_8FEA0;
 
-void fn_1_15C36C(void) {
+void GameResultDisp(void) {
     s32 index;
     u8 mask;
     u8 flags;
@@ -227,7 +214,9 @@ void fn_1_15C5A4(const FontDrawPacket *packet, FontVertex *v) {
     v[1].x += packet->unk_54 - (f32)(index * 1000000);
 }
 
-/* WARNING: compiler-diff device, not original code: layout stub. Retail .rodata 0xDD68..0xDDBC holds a
+/* LOST CODE (docs/LOST_CODE.md): a function that seems to draw on the screen is gone. Only a colour and twenty
+   numbers are left.
+   STRIPPED-FUNCTION STAND-IN, not original code: layout stub. Retail .rodata 0xDD68..0xDDBC holds a
    colour and twenty float literals that no function of this TU loads: most likely a stripped static
    helper defined here (it draws: 320x240 screen, 464, 255, 16384/32768 angles). */
 static void bg_win_c_layout_rodata_DD68(FontColor *color, f32 *out, f32 x) {
@@ -278,8 +267,6 @@ static inline s32 fn_1_15C6C0_ordinal(s32 n) {
     return teen ? 3 : last - 1;
 }
 
-#pragma opt_lifetimes off
-
 void fn_1_15C6C0(s32 arg0, s32 arg1) {
     FontDrawPacket p;
     Strips strips = {{{0, 0, 75, 100}, {76, 0, 35, 100}, {152, 0, 75, 100}, {76, 0, 35, 100}, {228, 0, 75, 100}, {304, 0, 75, 100}}};
@@ -318,7 +305,7 @@ void fn_1_15C6C0(s32 arg0, s32 arg1) {
     else if (lbl_1_bss_3C30.unk_0 & 0x4000000) start = 0;
     else start = 300;
 
-    entry = (PlayerRecord *)((u8 *)&lbl_1_bss_3C30 + ((Player *)((fn_1_15C6C0_F_fn_1_86254)fn_1_86254)(arg1))->index * 0xA0 + 0xD4);
+    entry = (PlayerRecord *)((u8 *)&lbl_1_bss_3C30 + ((Player *)fn_1_86254(arg1))->index * 0xA0 + 0xD4);
     height = (fn_1_486C4(0x941D) >> 1) & 0x7FFF;
     width = fn_1_486C4(0x941D);
     ((fn_1_15C6C0_F_fn_1_156218)fn_1_156218)(lbl_1_bss_3C30.unk_6, &rank1, &rank2, &rank3);
@@ -338,10 +325,11 @@ void fn_1_15C6C0(s32 arg0, s32 arg1) {
     }
 
     if (lbl_1_bss_3C30.unk_5 == 2 && ((fn_1_15C6C0_F_fn_1_F1B94)fn_1_F1B94)()) {
-        work = 480 - arg0;
-        fade = CLAMP(work / 120.0f, 0.0f, 1.0f);
+        s32 elapsed = 480 - arg0;
+
+        fade = CLAMP(elapsed / 120.0f, 0.0f, 1.0f);
         if (((fn_1_15C6C0_F_fn_1_F1B94)fn_1_F1B94)() == 1) {
-            f32 amount = CLAMP(work / 10.0f, 0.0f, 1.0f);
+            f32 amount = CLAMP(elapsed / 10.0f, 0.0f, 1.0f);
             f32 growth;
             p = lbl_1_rodata_26F8;
             growth = 20.0f * (1.0f - amount);
@@ -415,7 +403,7 @@ void fn_1_15C6C0(s32 arg0, s32 arg1) {
     }
 
     if (lbl_1_bss_3C30.unk_5 == 2) {
-        entry2 = (PlayerRecord *)((u8 *)&lbl_1_bss_3C30 + ((Player *)((fn_1_15C6C0_F_fn_1_86254)fn_1_86254)(arg1))->index * 0xA0 + 0xD4);
+        entry2 = (PlayerRecord *)((u8 *)&lbl_1_bss_3C30 + ((Player *)fn_1_86254(arg1))->index * 0xA0 + 0xD4);
         bad = 0;
         fn_1_12EF80(lbl_1_bss_3C30.unk_6, &a, &b);
         best = lbl_1_bss_3C30.unk_1464;
@@ -428,14 +416,14 @@ void fn_1_15C6C0(s32 arg0, s32 arg1) {
             work = 1;
             id = 0x941D;
             if (fn_1_3F864()) {
-                if (arg0 == 420) fn_1_A2D84(0xA9064900);
-                if (arg0 == 360) fn_1_A2D84(0xA9064A00);
+                if (arg0 == 420) sound_se_play(0xA9064900);
+                if (arg0 == 360) sound_se_play(0xA9064A00);
             }
         } else if (bad && record2 < lbl_1_bss_3C30.unk_1464) {
             work = 0;
         } else if (current > record2) {
             work = 0;
-            if (fn_1_3F864() && arg0 == 420) fn_1_A2D84(0xA9072A00);
+            if (fn_1_3F864() && arg0 == 420) sound_se_play(0xA9072A00);
         } else {
             work = 0;
         }
@@ -591,8 +579,6 @@ void fn_1_15C6C0(s32 arg0, s32 arg1) {
     }
 }
 
-#pragma opt_lifetimes reset
-
 #undef CLAMP
 #undef CONVERT
 #undef SET_COLOR
@@ -710,7 +696,7 @@ f32 fn_1_15E1D0(u32 arg0) {
     return lbl_1_bss_8FDA8[arg0].unk_30;
 }
 
-void fn_1_15E1E8(u8 *value) {
+void count_down_event(u8 *value) {
     u8 state = *value;
 
     if (state == 0) {
@@ -720,7 +706,7 @@ void fn_1_15E1E8(u8 *value) {
     }
 }
 
-void fn_1_15E220(u8 *value) {
+void ex_time_cnt(u8 *value) {
     u8 state = *value;
 
     if (state == 0) {
@@ -735,9 +721,6 @@ void fn_1_15E220(u8 *value) {
 void fn_1_15E260(s32 index) {
     lbl_1_bss_8FDA8[index].unk_0 |= 4;
 }
-
-
-
 
 
 void fn_1_15E27C(void) {
@@ -765,7 +748,7 @@ void fn_1_15E330(s32 index, u32 value, void *arg) {
         lbl_1_bss_8FDA8[index].unk_0 |= 8;
         lbl_1_bss_8FDA8[index].unk_C = value;
         result = ((void *)fn_1_435C( (void *)((u32)(void *)(arg))));
-        fn_1_3F8C( "count_down_event", fn_1_15E1E8, (void *)(u8 *)(&lbl_1_bss_8FDA8[index].unk_9), 13);
+        fn_1_3F8C( "count_down_event", count_down_event, (void *)(u8 *)(&lbl_1_bss_8FDA8[index].unk_9), 13);
         lbl_1_bss_8FDA8[index].unk_9 = 0x3c;
         fn_1_435C( (void *)((u32)(void *)(result)));
     }
@@ -790,13 +773,6 @@ void fn_1_15E434(u32 value) {
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 
-
-
-
-
-
-
-
 void fn_1_15E44C(void) {
     
     u8 state = lbl_1_bss_3C30.unk_13F5;
@@ -812,7 +788,7 @@ void fn_1_15E44C(void) {
             BgWinPlayer *entry = (BgWinPlayer *)((u8 *)lbl_1_bss_8FDA8 + offset);
             entry->unk_0 |= 0x10;
             result = (void *)((fn_1_15E44C_F_fn_1_435C)fn_1_435C)(value);
-            ((fn_1_15E44C_F_fn_1_3F8C)fn_1_3F8C)("count_down_event", (void *)fn_1_15E1E8, &entry->unk_9, 13);
+            ((fn_1_15E44C_F_fn_1_3F8C)fn_1_3F8C)("count_down_event", (void *)count_down_event, &entry->unk_9, 13);
             (&lbl_1_bss_8FDA8[0].unk_9)[offset] = 0x3c;
             ((fn_1_15E44C_F_fn_1_435C)fn_1_435C)((u32)result);
         }
@@ -825,7 +801,7 @@ void fn_1_15E540(s32 index, void *arg) {
     if (!(lbl_1_bss_8FDA8[index].unk_0 & 1)) {
         void *value = ((void *)fn_1_435C( (void *)((u32)(void *)(arg))));
 
-        fn_1_3F8C( "ex_time_cnt", fn_1_15E220, (void *)(u8 *)&lbl_1_bss_8FDA8[index].unk_1, 13);
+        fn_1_3F8C( "ex_time_cnt", ex_time_cnt, (void *)(u8 *)&lbl_1_bss_8FDA8[index].unk_1, 13);
         lbl_1_bss_8FDA8[index].unk_1 = 0xff;
         fn_1_435C( (void *)((u32)(void *)(value)));
         lbl_1_bss_8FDA8[index].unk_0 |= 1;
@@ -842,7 +818,7 @@ void fn_1_15E5E4(s32 index, void *arg) {
     if (!(obj->unk_0 & 2)) {
         void *value = fn_1_435C(arg);
 
-        fn_1_3F8C("ex_time_cnt", fn_1_15E220, &obj->unk_2, 13);
+        fn_1_3F8C("ex_time_cnt", ex_time_cnt, &obj->unk_2, 13);
         (&lbl_1_bss_8FDA8[0].unk_2)[offset] = 0xff;
         fn_1_435C(value);
         obj->unk_0 |= 2;
@@ -854,7 +830,7 @@ void fn_1_15E688(s32 index, u32 value, u8 state, void *arg) {
     BgWinPlayer *entry;
 
     obj = ((void *)fn_1_435C( (void *)((u32)(void *)(arg))));
-    fn_1_3F8C("count_down_event", fn_1_15E1E8, &(&lbl_1_bss_8FDA8[0].unk_0)[index * 0x34] + 3, 13);
+    fn_1_3F8C("count_down_event", count_down_event, &(&lbl_1_bss_8FDA8[0].unk_0)[index * 0x34] + 3, 13);
     (&lbl_1_bss_8FDA8[0].unk_0)[index * 0x34 + 3] = 0x5a;
     fn_1_435C( (void *)((u32)(void *)(obj)));
     entry = (BgWinPlayer *)((u8 *)lbl_1_bss_8FDA8 + index * 0x34);
@@ -868,17 +844,32 @@ void fn_1_15E688(s32 index, u32 value, u8 state, void *arg) {
 void fn_1_15E764(s32 index, void *arg) {
     void *value = ((void *)fn_1_435C( (void *)((u32)(void *)(arg))));
 
-    fn_1_3F8C( "ex_time_cnt", fn_1_15E220, (void *)(u8 *)&lbl_1_bss_8FDA8[index].unk_A, 13);
+    fn_1_3F8C( "ex_time_cnt", ex_time_cnt, (void *)(u8 *)&lbl_1_bss_8FDA8[index].unk_A, 13);
     lbl_1_bss_8FDA8[index].unk_A = 0xff;
     fn_1_435C( (void *)((u32)(void *)(value)));
     lbl_1_bss_8FDA8[index].unk_A = 0xff;
 }
 
-/* WARNING: compiler-diff device, not original code: layout stub. Retail .rodata 0xDE54..0xDE64 (150.0f,
-   0.125f, the unsigned int-to-float bias) precedes fn_1_15E7F4's templates though only fn_1_15EFEC's second
-   banner uses them: most likely a stripped static helper (the banner fade) defined here. */
-static void bg_win_c_layout_rodata_DE54(u8 t, f32 *out) {
-    out[0] = 150.0f + 0.125f * t;
+
+/* REVIEW NOTE: bg_win_banner_init, bg_win_banner_open and bg_win_draw_split_time are inferred. Retail inlines them into
+   fn_1_15EFEC; their literals stay where their bodies are, ahead of fn_1_15E7F4's and fn_1_15EC40's. */
+static void bg_win_banner_init(FontDrawPacket *packet, s32 index, u32 image, f32 z) {
+    *packet = lbl_1_rodata_26F8;
+    packet->x = fn_1_519FC(320.0f);
+    packet->y = fn_1_51AC0(150.0f);
+    packet->z = z;
+    packet->image = image;
+    packet->flags = 0x400000A;
+    packet->vertex_callback = (void (*)(const FontDrawPacket *, FontVertex *))fn_1_15C4EC;
+    *(f32 *)((u8 *)packet + 84) = (f32)index;
+}
+
+static void bg_win_banner_open(FontDrawPacket *packet, u8 time) {
+    f32 rate = time / 8.0f;
+
+    packet->alpha = rate;
+    packet->scale_y *= rate;
+    packet->scale_x *= 3.0f - 1.5f * rate;
 }
 
 void fn_1_15E7F4(void *arg0, s32 arg1) {
@@ -909,10 +900,10 @@ void fn_1_15E7F4(void *arg0, s32 arg1) {
     f32 offset;
     struct fn_1_15E7F4_Copy88 loc_58;
     if (*((u8 *)arg0 + 2) == 255) {
-        if (fn_1_3F864() != 0) fn_1_A2D84(0xA9061700);
+        if (fn_1_3F864() != 0) sound_se_play(0xA9061700);
         *(u8 *)((u8 *)arg0 + 2) = 120;
     }
-    loc_58 = *(struct fn_1_15E7F4_Copy88 *)&(*((u32 *)&lbl_1_rodata_26F8));
+    loc_58 = *(struct fn_1_15E7F4_Copy88 *)&lbl_1_rodata_26F8;
     (loc_58.a)[0] = 0x941A;
     *(f32 *)((u8 *)&loc_58 + 4) = fn_1_519FC((320.0f));
     *(f32 *)((u8 *)&loc_58 + 8) = fn_1_51AC0((150.0f));
@@ -988,32 +979,29 @@ void fn_1_15E7F4(void *arg0, s32 arg1) {
 }
 
 
+static void bg_win_draw_split_time(BgWinPlayer *player) {
+    f32 fade;
+    f32 alpha;
+    u8 time = player->unk_3;
+    u32 value;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* WARNING: compiler-diff device, not original code: layout stub. Retail .rodata 0xDEC8 (15.0f), 0xDECC
-   (300.0f) and .data 0x4C9A0 ("%02d<%02d=%03d") precede fn_1_15EC40's literals though only fn_1_15EFEC's
-   time display uses them: most likely a stripped static helper (the time display) defined here. */
-static void bg_win_c_layout_rodata_DEC8(f32 *out, f32 x) {
-    out[0] = x / 15.0f;
-    out[1] = x + 300.0f;
-    fn_1_4AE0C("%02d<%02d=%03d");
+    if (time > 75) {
+        fade = (90 - time) / 15.0f;
+        alpha = 0.5f * fade;
+    } else if (time < 15) {
+        fade = time / 15.0f;
+        alpha = 0.5f * fade;
+    } else {
+        alpha = 0.5f;
+        fade = 1.0f;
+    }
+    fn_1_494DC(10);
+    fn_1_495B0(0x80000000);
+    fn_1_4955C(fade * (fn_1_58C4() == 1 ? 1.0f : 0.8f), fn_1_58C4() == 1 ? 1.0f : 0.8f);
+    fn_1_495A0(alpha);
+    fn_1_496FC(fn_1_519FC(320.0f), fn_1_51AC0(300.0f));
+    value = player->unk_4;
+    fn_1_4AE0C("%02d<%02d=%03d", (value >> 20) & 255, (value >> 12) & 255, value & 4095);
 }
 
 static inline u32 time_difference(u32 a, u32 b) {
@@ -1115,14 +1103,11 @@ void fn_1_15EFEC(s32 arg0) {
  BgWinPlayer *player;
  s32 index;
  u32 v2;
- f32 v9,v10,v12,v14,v15,v16,v17,v23,v24,v25,v26,v29,v30,v31,v32,v39,v46;
- f32 v35;
+ f32 v9,v10,v12,v23,v24,v25,v26;
  f32 v34;
- f32 sy;
  u8 v11,v27,v33;
  s32 v13,v28;
- f32 t10,t11,t21,t30;
- u32 v40;
+ f32 t10,t11,t21;
  FontDrawPacket loc_60;
  FontDrawPacket loc_8;
  index = arg0;
@@ -1135,17 +1120,10 @@ void fn_1_15EFEC(s32 arg0) {
  if (p_lbl_1_data_3D544[v2] & 4) {
  if (player->unk_A != 0) {
  if (player->unk_A == 255) {
- if (fn_1_3F864()) { fn_1_A2D84(0xA9061A00); fn_1_A2D84(0xA9092800); }
+ if (fn_1_3F864()) { sound_se_play(0xA9061A00); sound_se_play(0xA9092800); }
  player->unk_A = 120;
  }
- loc_60 = lbl_1_rodata_26F8;
- loc_60.x = fn_1_519FC(320.0f);
- loc_60.y = fn_1_51AC0(150.0f);
- loc_60.z = 0.01f;
- loc_60.image = BG_WIN_IMAGE(0x9431);
- loc_60.flags = 0x400000A;
- loc_60.vertex_callback = (void (*)(const FontDrawPacket*,FontVertex*))fn_1_15C4EC;
- *(f32*)((u8*)&loc_60+84) = (f32)index;
+ bg_win_banner_init(&loc_60, index, BG_WIN_IMAGE(0x9431), 0.01f);
  v9 = fn_1_58C4() == 1 ? 1.0f : 0.8f;
  loc_60.scale_x *= v9;
  v10 = fn_1_58C4() == 1 ? 1.0f : 0.8f;
@@ -1159,13 +1137,7 @@ void fn_1_15EFEC(s32 arg0) {
  v13 = (255.0f * t10);
  loc_60.color_add.b = v13; loc_60.color_add.g = v13; loc_60.color_add.r = v13;
  } else if (v11 < 8) {
- v14 = 0.125f;
- v15 = 3.0f;
- v16 = v11*v14;
- loc_60.alpha = v16;
- v17 = v12*v16;
- loc_60.scale_y = v17;
- loc_60.scale_x *= v15 - (f32)(1.5f*v16);
+ bg_win_banner_open(&loc_60, v11);
  }
  fn_1_4F734(&loc_60);
  v4=0;
@@ -1174,17 +1146,10 @@ void fn_1_15EFEC(s32 arg0) {
  if (player->unk_2) { fn_1_15E7F4(player,index); }
  else if (player->unk_1) {
  if (player->unk_1==255) {
- if (fn_1_3F864()) fn_1_A2D84(0xA9061600);
+ if (fn_1_3F864()) sound_se_play(0xA9061600);
  player->unk_1=120;
  }
- loc_8 = lbl_1_rodata_26F8;
- loc_8.x = fn_1_519FC(320.0f);
- loc_8.y = fn_1_51AC0(150.0f);
- loc_8.z = 0.001f;
- loc_8.image = 0x940B;
- loc_8.flags = 0x400000A;
- loc_8.vertex_callback = (void (*)(const FontDrawPacket*,FontVertex*))fn_1_15C4EC;
- *(f32*)((u8*)&loc_8+84) = (f32)index;
+ bg_win_banner_init(&loc_8, index, 0x940B, 0.001f);
  v23 = fn_1_58C4()==1 ? 1.0f : 0.8f;
  loc_8.scale_x *= (0.9f*v23);
  v24 = fn_1_58C4()==1 ? 1.0f : 0.8f;
@@ -1201,13 +1166,7 @@ void fn_1_15EFEC(s32 arg0) {
  v28 = (255.0f*t21);
  loc_8.color_add.b=v28; loc_8.color_add.g=v28; loc_8.color_add.r=v28;
  } else if (v27<8) {
- v29=0.125f;
- v30=3.0f;
- v31=v27*v29;
- loc_8.alpha=v31;
- v32=loc_8.scale_y*v31;
- loc_8.scale_y=v32;
- loc_8.scale_x *= v30-(f32)(1.5f*v31);
+ bg_win_banner_open(&loc_8, v27);
  }
  fn_1_4F734(&loc_8);
  }
@@ -1215,24 +1174,7 @@ void fn_1_15EFEC(s32 arg0) {
  }
  v33=player->unk_3;
  if (v33 && (p_lbl_1_data_3D544[v2]&0x1000000)) {
- if (v33>75) {
- v34=(90-v33)/15.0f;
- v35=0.5f*v34;
- } else if (v33<15) {
- v34=v33/15.0f;
- v35=0.5f*v34;
- } else { v35=0.5f; v34=1.0f; }
- fn_1_494DC(10);
- fn_1_495B0(0x80000000);
- /* if/else (not ?:) keeps the y scale a declared web below v35/v34 (f29). */
- if (fn_1_58C4()==1) { sy = 1.0f; } else { sy = 0.8f; }
- fn_1_4955C(v34*(fn_1_58C4()==1 ? 1.0f : 0.8f),sy);
- fn_1_495A0(v35);
- v35=fn_1_51AC0(300.0f);
- t30=fn_1_519FC(320.0f);
- fn_1_496FC(t30,v35);
- v40=player->unk_4;
- fn_1_4AE0C("%02d<%02d=%03d",(v40>>20)&255,(v40>>12)&255,v40&4095);
+ bg_win_draw_split_time(player);
  }
  if (player->unk_9 && (p_lbl_1_data_3D544[v2]&0x400000)) fn_1_15EC40( (struct fn_1_15EC40_Arg0 *)(void*)(player));
  else player->unk_0 &= ~0x18;

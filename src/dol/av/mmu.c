@@ -1,4 +1,7 @@
 #include "types.h"
+#include "dolphin/os/OSArena.h"
+#include "msl/string.h"
+#include "dolphin/os/OSError.h"
 
 typedef struct PTE {
     u32 valid : 1;
@@ -19,13 +22,8 @@ typedef struct PTE {
 
 void fn_80007664(PTE *pte, u32 ea, u32 pa);
 
-extern u32 OSGetArenaHi(void);
-extern void OSSetArenaHi(u32);
-extern void *memset(void *, int, u32);
 extern u32 fn_80007730(u32);
 extern u32 fn_800077E0(u32);
-extern void OSPanic(const char *, int, const char *, ...);
-
 u16 lbl_801A6726;
 u16 lbl_801A6724;
 u32 lbl_801A6720;
@@ -64,10 +62,10 @@ void fn_800071B8(void) {
     u32 i;
 
     lbl_801A6714 = 1;
-    arena = OSGetArenaHi();
+    arena = (u32)OSGetArenaHi();
     arena -= 0x40000;
     arena &= ~0x3FFFF;
-    OSSetArenaHi(arena);
+    OSSetArenaHi((void *)arena);
     lbl_801A671C = 0x1000;
     if (lbl_801A6CE0 & 8) {
         arena = lbl_801A6CF8;

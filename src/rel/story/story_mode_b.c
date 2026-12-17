@@ -1,4 +1,10 @@
 #include "types.h"
+#include "game/pad_state.h"
+#include "game/race_select.h"
+#include "rel/main_rel/bitmap_api.h"
+#include "rel/main_rel/sound_se.h"
+#include "rel/main_rel/heap.h"
+#include "dolphin/os/OSError.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "game/pad.h"
@@ -83,14 +89,11 @@ typedef struct StoryPlayerList {
     StoryPlayer *unk_2C[4];
 } StoryPlayerList;
 
-extern FontDrawPacket lbl_1_rodata_26F8;
-extern GamePad lbl_1_bss_9F8[4];
 
-extern void OSReport(const char *, ...);
-extern u16 fn_1_48690(u32);
+
 extern s16 fn_1_3F0C8(void);
 extern u8 fn_1_86810(int);
-extern StoryVehicle *fn_1_86254(s32);
+extern StoryVehicle *fn_1_86254(int);
 extern StoryTime *fn_1_8627C(s32);
 extern s16 fn_1_E5568(s16);
 extern StoryEventObject *fn_1_E54A8(s16, s16);
@@ -109,7 +112,6 @@ typedef struct { u8 pad[4]; f32 f4,f8,fc,f10,f14; u8 pad18[8]; f32 f20; u8 pad24
 extern CarSpec lbl_1_data_28060[];
 
 typedef struct { f32 x,y,z; } ActionVec;
-typedef struct { u8 r,g,b,a; } ActionColor;
 typedef struct { u32 flags; u8 pad4[0x2e]; u8 mode; } CarControl;
 typedef struct {
     u32 flags; s16 field4; s16 field6; f32 field8,fieldc,field10,field14;
@@ -121,7 +123,6 @@ typedef struct {
 } ActionCar;
 typedef struct { u8 pad[0x390]; u32 flags390; } Racer;
 
-extern int fn_1_4C10(void);
 extern int fn_1_4CAC(void);
 extern int fn_1_40F44(void);
 extern u32 fn_1_3ED8C(u32,u32,u32,u32,u32,u32,u32);
@@ -132,29 +133,24 @@ extern void fn_1_86194(f32);
 extern int fn_1_24F10(void *,f32);
 extern void *fn_1_868C0(s8);
 extern void fn_1_8E448(void *,u32);
-extern u32 fn_1_864E8(s32);
+extern u32 fn_1_864E8(int);
 extern void fn_1_85F90(void *,void *,f32,f32,f32,f32);
 extern void fn_1_8B880(void);
 extern void *fn_1_214C4(void *,u32,f32);
 extern u32 fn_1_17920(void *,u32,f32);
 extern u8 *fn_1_14F04(void);
-extern void fn_1_207DC(void *,void *,f32);
+extern void fn_1_207DC(void *,f32,void *);
 extern void fn_1_25004(void *);
 extern void fn_1_8D988(void);
 extern void fn_1_8DAB4(void);
 extern void camera_set_entry_field_0xa8(u8,s16);
 extern s32 fn_1_3F1AC(void);
-extern void fn_1_A2D84(u32);
-extern u32 fn_1_A1588(void *,u32);
+extern u32 sound_bgm_play(void *,u32);
 extern void *lbl_1_bss_84[];
 extern u32 lbl_1_bss_6F23C;
-extern s8 lbl_1_bss_9C[];
-extern u8 lbl_1_bss_8B3A0[];
+#include "game/story_progress.h"
 // lbl_1_bss_6EAD0: .bss size 0x708, 6 refs from game.c (its first word is used here)
-typedef struct { u32 unk_0; u32 unk_4; } SoundHandles;
-extern SoundHandles *lbl_1_bss_6EAD0;
-typedef struct { u32 unk_0; u8 pad_4[0xE]; } SoundFlags;
-extern SoundFlags lbl_1_bss_6EAB4;
+#include "game/sound_streams.h"
 
 #if VERSION != VERSION_JPN
 const GXColor black = {0, 0, 0, 0};
@@ -247,7 +243,7 @@ static inline f32 clamp01(f32 x) {
     return x;
 }
 
-void fn_7_41FC(StoryContext *context) {
+void Scenario_Main(StoryContext *context) {
     StoryTrigger *t;
     s32 *timer;
     u32 i;
@@ -329,7 +325,7 @@ void fn_7_41FC(StoryContext *context) {
 }
 
 #if VERSION == VERSION_JPN
-void fn_7_44DC(void) {
+void Scenario_Disp(void) {
     FontDrawPacket packet;
 
     if (lbl_7_bss_1978 != 0) {
@@ -349,7 +345,7 @@ void fn_7_44DC(void) {
     }
 }
 #else
-void fn_7_44DC(void) {
+void Scenario_Disp(void) {
     FontDrawPacket packet;
     u8 i;
 
@@ -732,8 +728,6 @@ static inline void set_slot(u8 *a,u8 *b,u32 *c,s32 slot,u32 x,u32 y,u32 flags) {
 static inline void clear_object_flags(StoryEventObject *obj,u32 high,u32 low) {
     *(u64 *)&obj->flags138 &= ~(((u64)high << 32) | low);
 }
-/* WARNING: compiler-diff device, not original code (opt_dead_assignments off) */
-#pragma opt_dead_assignments off
 void fn_7_4FD0(StoryContext *arg0,StoryTrigger *arg1) {
     s32 i;
     s32 j;
@@ -1027,7 +1021,6 @@ for(i=first;i<=end;i++) {
         f32 y=arg1->unk_C;
         ActionCar *car;
         u32 flags;
-        u32 index;
         index=arg1->unk_4;
         car=(ActionCar *)fn_1_86254(index);
         fn_1_8627C(index);
@@ -1046,14 +1039,13 @@ for(i=first;i<=end;i++) {
         f32 result;
         ActionVec pos;
         void *entry;
-        u32 index;
         index=arg1->unk_4;
         car=(ActionCar *)fn_1_86254(index);
         fn_1_8627C(index);
         flags=fn_1_864E8(index);
         entry=fn_1_214C4(&result,0,x);
         fn_1_17920(entry,0,result);
-        fn_1_207DC((fn_1_14F04()+0x400),&pos,z);
+        fn_1_207DC((fn_1_14F04()+0x400),z,&pos);
         fn_1_85F90(car,entry,y,pos.x,pos.y,pos.z);
         fn_1_8B880();
         car->flags=flags|(car->flags&0x400);
@@ -1081,8 +1073,8 @@ for(i=first;i<=end;i++) {
     case 15:
         op=arg1->unk_4; index=arg1->unk_8;
         switch(op) {
-        case 0: lbl_1_bss_9C[6]=index;break;
-        case 1: lbl_1_bss_9C[7]=index;break;
+        case 0: lbl_1_bss_9C.unk_6=index;break;
+        case 1: lbl_1_bss_9C.unk_7=index;break;
         default: OSReport("Action Error\n");break;
         }
         break;
@@ -1143,25 +1135,25 @@ for(i=first;i<=end;i++) {
         break;
     }
     case 22: {
-        u32 handle;
+        void *handle;
         s32 op, extra, value;
         extra=arg1->unk_C;op=arg1->unk_4;value=arg1->unk_8;
-        if(extra==0) handle=lbl_1_bss_6EAD0->unk_0;
-        else handle=lbl_1_bss_6EAD0->unk_4;
+        if(extra==0) handle=lbl_1_bss_6EAD0->bgm;
+        else handle=lbl_1_bss_6EAD0->voice;
         switch(op) {
         case 0:
 #if VERSION != VERSION_JPN
             if(!lbl_7_bss_198C && !fn_1_3F1AC())
 #endif
-                fn_1_A2D84(value);
+                sound_se_play(value);
             break;
         case 1:
 #if VERSION != VERSION_JPN
             if(!lbl_7_bss_198C && !fn_1_3F1AC())
 #endif
-                fn_1_A1588((void *)handle,(u8)value);
+                sound_bgm_play(handle,(u8)value);
             break;
-        case 2: lbl_1_bss_6EAB4.unk_0|=value;break;
+        case 2: lbl_1_bss_6EAB4|=value;break;
         }
         break;
     }
@@ -1239,10 +1231,9 @@ for(i=first;i<=end;i++) {
 #endif
         break;
     }
-    case 24: *(s16 *)(lbl_1_bss_8B3A0 + 8)=arg1->unk_4;break;
+    case 24: lbl_1_bss_8B3A0.unk_8=arg1->unk_4;break;
     }
 #if VERSION != VERSION_JPN
     if(lbl_7_bss_198C) lbl_1_bss_6F23C&=~1;
 #endif
 }
-#pragma opt_dead_assignments reset

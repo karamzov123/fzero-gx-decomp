@@ -13,8 +13,8 @@ typedef struct DctFsriParams {
 
 void *memset(void *dst, int value, u32 size);
 const char *fn_12_4E14(void);
-void fn_12_4D14(void);
-void fn_12_4CEC(const double *input, double *output);
+void DCT_AcInit(void);
+void DCT_AcIdctDouble(const double *input, double *output);
 
 const double lbl_12_rodata_610[8] = {
     0.35355339059327379, 0.49039264020161522, 0.46193976625564337, 0.41573480615127262,
@@ -31,10 +31,9 @@ double lbl_12_bss_BB0[64];
 float lbl_12_bss_DB0[64][64];
 
 /* fzgx:begin DCT_FsriInitScanTbl */
-static inline int dctFsriScanIndex(int index) {
+static inline int dctFsriScanIndex(s32 index) {
     int row = index / 8;
     int offset = index % 8;
-    int result;
 
     if ((row % 2) == 0) {
         offset *= 2;
@@ -42,12 +41,12 @@ static inline int dctFsriScanIndex(int index) {
         row--;
         offset = offset * 2 + 1;
     }
-    result = offset + row * 8;
-    if ((result < 0) || (result >= 256)) {
+    index = offset + row * 8;
+    if ((index < 0) || (index >= 256)) {
         while (1) {
         }
     }
-    return result;
+    return index;
 }
 
 static inline void dctFsriStoreSparseCoefficient(int coefficient, int index, const double *value) {
@@ -205,15 +204,13 @@ static void dctFsriInitTbl(void) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code: retail recomputes the scan index in the inner loop. */
-#pragma opt_loop_invariants off
 void DCT_FsriInitSparseTbl(void) {
     double source[64];
     double destination[64];
     int coefficient;
 
     memset(lbl_12_bss_DB0, 0, sizeof(lbl_12_bss_DB0));
-    fn_12_4D14();
+    DCT_AcInit();
     for (coefficient = 0; coefficient < 64; coefficient++) {
         int index;
         for (index = 0; index < 64; index++) {
@@ -223,13 +220,12 @@ void DCT_FsriInitSparseTbl(void) {
                 source[index] = 0.0;
             }
         }
-        fn_12_4CEC(source, destination);
+        DCT_AcIdctDouble(source, destination);
         for (index = 0; index < 64; index++) {
             dctFsriStoreSparseCoefficient(coefficient, index, &destination[index]);
         }
     }
 }
-#pragma opt_loop_invariants reset
 /* fzgx:end DCT_FsriInitSparseTbl */
 
 /* fzgx:begin fn_12_5548 */

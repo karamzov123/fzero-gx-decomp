@@ -1,6 +1,15 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
 #include "version.h"
+#include "game/scene_models.h"
+#include "rel/main_rel/frustum.h"
+#include "rel/main_rel/camera_view.h"
+#include "dol/gxutil.h"
+#include "dol/mathutil.h"
+#include "dol/mem_util.h"
+#include "msl/string.h"
+#include "dolphin/os/OSError.h"
+#include "rel/main_rel/heap.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "game/vec3.h"
@@ -20,22 +29,17 @@ extern void fn_1_1030A4(void *);
 extern void *fn_1_54448(s32);
 extern void *fn_1_548AC(s32);
 extern void fn_1_5489C(void *, void *);
-extern void lbl_8006DCA4();
 extern void fn_1_103264(void *, void *);
 
 #include "rel/main_rel/bg_lig.h"
 
-extern void fn_80008BA8(void *arg0, void *arg1, int arg2);
 extern u32 lbl_801A63D0;
 extern u32 fn_1_76504(s32, void *, s32);
 extern void fn_1_7269C(u32, s32, u32);
-extern void fn_1_5948(s32 index);
 extern void fn_1_D8388(void *obj);
 extern void fn_1_627C(s32 index);
 struct LigDrawEntry;
 extern void fn_1_D7B7C(struct LigDrawEntry *base);
-extern void *memset(void *dst, int value, u32 size);
-extern s32 fn_1_54E34(void *obj, f32 value);
 struct LigLightObj;
 extern void fn_1_D83E4(struct LigLightObj *obj, u32 index);
 struct LigSeg;
@@ -45,11 +49,9 @@ extern void fn_1_D9224();
 extern void fn_1_D9D8C();
 extern void fn_1_DA3A0(void *state);
 extern void fn_1_E87FC(void);
-extern void OSPanic(const char *file, int line, const char *msg, ...);
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 extern void fn_1_4404(void);
 extern void fn_1_DA6A8(void *, u32);
-extern void fn_80008BEC(void *, int, u32);
 extern void fn_1_446C(void);
 extern void fn_1_76BF8(void);
 
@@ -62,8 +64,8 @@ void fn_1_D720C(void) {
 }
 
 #include "rel/main_rel/bg_lig.h"
+#include "game/rand.h"
 
-extern s32 fn_1_58C4(void);
 extern void fn_1_D79E4(void *);
 extern u8 fn_1_5300(void);
 extern void fn_1_77B80(u32);
@@ -75,8 +77,6 @@ extern void fn_1_D9224();
 extern void fn_1_446C(void);
 extern void fn_1_D9D8C();
 extern void fn_1_DA3A0(void *state);
-extern void fn_80008BEC(void *, int, u32);
-
 void fn_1_D7274(void) {
     Obj_1_data_2A7E0_At3C *obj;
     s32 i;
@@ -133,22 +133,13 @@ void fn_1_D7274(void) {
     }
 }
 
-extern void fn_80008BA8(void *arg0, void *arg1, int arg2);
 extern u32 lbl_801A63D0;
 extern u32 fn_1_76504(s32, void *, s32);
 extern void fn_1_7269C(u32, s32, u32);
-extern void fn_1_5948(s32 index);
 extern void fn_1_D8388(void *obj);
 extern void fn_1_627C(s32 index);
 struct LigDrawEntry;
 extern void fn_1_D7B7C(struct LigDrawEntry *base);
-extern void *memset(void *dst, int value, u32 size);
-
-
-extern s32 fn_1_54E34(void *obj, f32 value);
-
-extern s32 fn_1_58C4(void);
-extern void fn_1_5948(s32 index);
 extern void fn_1_D8388();
 extern void fn_1_627C(s32 index);
 
@@ -288,14 +279,7 @@ typedef struct {
 
 extern u32 lbl_801A63C0;
 extern void lbl_8006D8D8(s32);
-extern void lbl_8006E1C0(Vec *, Vec *);
-
 /* one step of the executable's random generator, lbl_801A63C0 */
-static inline s32 rand(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 void fn_1_D7758(Vec *pos, f32 scale) {
     f32 size = 100.0f * scale;
     f32 speed = 3.0f * scale;
@@ -313,7 +297,7 @@ void fn_1_D7758(Vec *pos, f32 scale) {
             return;
         }
         if (rec->unk_5C <= 0) {
-            t = 0.7 + 0.3 * (rand() / 32767.0f);
+            t = 0.7 + 0.3 * (rand15() / 32767.0f);
             rec->unk_30 = pos->x;
             rec->unk_34 = pos->y;
             rec->unk_38 = pos->z;
@@ -322,11 +306,11 @@ void fn_1_D7758(Vec *pos, f32 scale) {
             rec->unk_50 = 30.0f * t;
             rec->unk_54 = size;
             rec->unk_58 = 0;
-            rec->unk_5A = 512.0 * ((rand() / 32767.0f) - 0.5);
-            rec->unk_5C = scale * (300.0 * (0.7 + 0.3 * (rand() / 32767.0f)));
+            rec->unk_5A = 512.0 * ((rand15() / 32767.0f) - 0.5);
+            rec->unk_5C = scale * (300.0 * (0.7 + 0.3 * (rand15() / 32767.0f)));
             rec->unk_3C.x = 0.0f;
             rec->unk_3C.z = speed;
-            rec->unk_3C.y = scale * (17.0 * (0.3 + 0.7 * (rand() / 32767.0f)));
+            rec->unk_3C.y = scale * (17.0 * (0.3 + 0.7 * (rand15() / 32767.0f)));
             lbl_8006D8D8(3276.8f * n);
             lbl_8006E1C0(&rec->unk_3C, &rec->unk_3C);
             n++;
@@ -408,7 +392,6 @@ typedef struct {
 
 
 
-extern s32 fn_1_54E34(void *obj, f32 value);
 extern void *fn_1_5448C(LigDrawEntry *entry);
 extern void fn_1_D7C44(struct LigEvt *);
 
@@ -451,31 +434,7 @@ typedef struct LigEvt {
 	LigSrc *unk_8;
 } LigEvt;
 
-extern void *memset(void *dst, int value, u32 size);
-extern void lbl_8006E1B0(void *a, void *b);
-extern void lbl_8006D7DC(void *a);
-extern void lbl_8006DB74(void *a);
 extern void mathutil_mtxA_rotate_z(s16 angle);
-extern void fn_80074788(u32);
-extern void fn_80072864(u32);
-extern void fn_80073778(void *, s32);
-extern void fn_800745A4(u32, s32, s32, u32, u32, u32);
-extern void fn_800734A8(u32, s32, s32, s32);
-extern void fn_80072AB0(s32, s32, s32);
-extern void fn_800735C8(s32, s32);
-extern void fn_80073620(s32, s32);
-extern void fn_80073C6C(s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072D64(s32, s32, s32, s32, u8, s32);
-extern void fn_80072CC4(s32, s32, s32, s32, s32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_80073678(u32);
-extern void fn_80074660(u32);
-extern void fn_80074918(u8, s32, u8);
-extern void fn_800720B0(s32);
-extern void fn_800728A8(s32, s32, s32, s32);
-extern void lbl_8006D758(void);
-
 /* Retail emits this conversion inline at each of its three call sites: fn_1_D7C44's
    172 instructions contain no call to a scaling helper, and the symbol does not exist in
    symbols.txt. A plain `static` would emit it out of line and add 28 bytes of .text,
@@ -493,7 +452,7 @@ void fn_1_D7C44(LigEvt *arg0) {
 	u32 handle;
 
 	src = arg0->unk_8;
-	unk = *(u32 **)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(0x170, 0x170, 0xC8));
+	unk = (u32 *)lbl_1_bss_38458->entries[EFFECT_MODEL_46].model;
 	lbl_8006DCA4();
 	lbl_8006E1B0(src, stackbuf);
 	lbl_8006D7DC(stackbuf);
@@ -534,26 +493,16 @@ void fn_1_D7C44(LigEvt *arg0) {
 #include "rel/main_rel/bg_lig.h"
 
 extern u32 lbl_801A63C0;
-extern void *lbl_801A6D00;
-extern void fn_1_681C(u8 index, void *out);
+#include "mathutil_data.h"
 extern void fn_1_6898(u8, Vec3 *);
 extern void fn_1_6914(u8, Vec3 *);
 extern void fn_1_6990(u8, Vec3 *);
-extern s16 camera_get_mode(void);
 extern f32 fn_1_8652C(s32);
 extern void fn_1_8636C(s32, void *);
 extern void fn_1_A714C(f32 *, f32 *, f32 *, f32 *);
 extern f32 fn_1_A71AC(void);
 /* SMB1 mathutil_mtxA_tf_vec / mathutil_vec_normalize_len (DOL mathutil asm) */
-extern void lbl_8006E1C0(Vec3 *src, Vec3 *dst);
-extern f32 lbl_8006D668(void *);
-
 #define LIG_CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
-
-static inline s32 rand15(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
 
 // A rand15() value as a float in [-0.5, 0.5].
 static inline f32 lig_randf(s32 r) {
@@ -611,7 +560,7 @@ void fn_1_D7EF4(LigParticle *e, u32 index) {
         Vec3 down = {0.0f, 0.0f, -1.0f};
         dir = down;
     }
-    fn_1_8636C(mode, lbl_801A6D00);
+    fn_1_8636C(mode, lbl_801A6D00->mtxA);
     lbl_8006E1C0(&dir, &dir);
     lbl_8006D668(&dir);
     fn_1_A714C(&a, &b, &c, &d);
@@ -639,8 +588,6 @@ void fn_1_D7EF4(LigParticle *e, u32 index) {
     e->count = 15;
 }
 
-extern s32 fn_1_58C4(void);
-
 // Initializes each lighting entry while the lighting system is available.
 void fn_1_D8388(void *obj) {
     u8 *entry = obj;
@@ -659,20 +606,9 @@ void fn_1_D8388(void *obj) {
 #include "rel/main_rel/bg_lig.h"
 #include "rel/main_rel/bg_lig.h"
 
-/* begin game/main_rel/bg_lig_types.h (deltawave784/fzgx, CC0) */
-#ifndef GAME_MAIN_REL_BG_LIG_TYPES_H
-#define GAME_MAIN_REL_BG_LIG_TYPES_H
-
-// Types (and the externs that name them) of bg_lig.c, hoisted out of its prologue so that
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-
-
 extern void fn_1_1030D4(fn_1_D8D58_LigEntry *entry, void *arg);
 
-#endif  // GAME_MAIN_REL_BG_LIG_TYPES_H
 
-/* end game/main_rel/bg_lig_types.h */
 
 typedef Vec3 LigVec;
 
@@ -691,17 +627,11 @@ typedef struct LigLightObj {
     f32 unk_6c0;
 } LigLightObj;
 
-extern void fn_1_681C(u8 index, void *out);
 extern void fn_1_6898(u8, LigVec *);
 extern void fn_1_6914(u8, LigVec *);
-extern s16 camera_get_mode(void);
-extern s32 fn_1_58C4(void);
 extern f32 fn_1_8652C(s32);
 extern u32 fn_1_1FB80(LigVec *, s32);
 extern s32 fn_1_66B8(void *, f32);
-extern f32 lbl_8006D0B4(f32);
-extern f32 lbl_8006D668(void *);
-
 #define LIG_MIN(a, b) ((a) < (b) ? (a) : (b))
 
 /* distance between two points */
@@ -725,12 +655,6 @@ static inline f32 lig_camera_dist(LigVec *pos, LigVec *cam) {
 }
 
 // out = base + dir * len
-static inline void lig_target_offset(LigVec *out, LigVec *base, LigVec *dir, f32 len) {
-    out->x = base->x + dir->x * len;
-    out->y = base->y + dir->y * len;
-    out->z = base->z + dir->z * len;
-}
-
 // Updates the lighting entries and the light target for the current camera.
 void fn_1_D83E4(LigLightObj *obj, u32 index) {
     LigVec cam;
@@ -797,7 +721,7 @@ void fn_1_D83E4(LigLightObj *obj, u32 index) {
     dir.y = to.y - from.y;
     dir.z = to.z - from.z;
     lbl_8006D668(&dir);
-    lig_target_offset(&obj->target, &from, &dir, 20.0f);
+    lig_offset(&obj->target, &from, &dir, 20.0f);
     obj->unk_6b4 = 70.0f;
     obj->unk_6a8 = 170.0f;
     obj->unk_6ac = 120.0f;
@@ -819,8 +743,6 @@ typedef struct {
     u8 callback_data[0x24];
     f32 scale;
 } fn_1_D8784_LigEntry;
-
-extern s32 fn_1_58C4(void);
 
 // Queues callbacks for eligible lig entries.
 void fn_1_D8784(fn_1_D8784_LigObject *obj) {
@@ -878,34 +800,7 @@ typedef struct {
     LigSource *source;
 } LigObject;
 
-extern f32 lbl_8006D0B4(f32);
-extern void lbl_8006E1B0(void *src, void *dst);
-extern void lbl_8006D7DC(void *vec);
 extern void mathutil_mtxA_rotate_z(s16 angle);
-extern s32 fn_1_58C4(void);
-extern void fn_1_681C(u8 index, void *out);
-extern void lbl_8006DB74(void *matrix);
-extern void lbl_8006D758(void);
-extern void *memset(void *, int, u32);
-extern void fn_80074788(u32);
-extern void fn_80072864(u32);
-extern void fn_80073778(void *, s32);
-extern void fn_800745A4(u32, s32, s32, u32, u32, u32);
-extern void fn_800734A8(u32, s32, s32, s32);
-extern void fn_80072AB0(s32, s32, s32);
-extern void fn_800735C8(s32, s32);
-extern void fn_80073620(s32, s32);
-extern void fn_80073C6C(s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072D64(s32, s32, s32, s32, u8, s32);
-extern void fn_80072CC4(s32, s32, s32, s32, s32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_80073678(u32);
-extern void fn_80074660(u32);
-extern void fn_80074918(u8, s32, u8);
-extern void fn_800720B0(s32);
-extern void fn_800728A8(s32, s32, s32, s32);
-
 #define LIG_CLAMP01(x) ((x) < 0.0f ? 0.0f : ((x) > 1.0f ? 1.0f : (x)))
 
 /* src arrives as the owning object; its light source entry sits at +8 */
@@ -923,7 +818,7 @@ void fn_1_D8878(LigSource *src) {
     s16 fade;
 
     env = lbl_1_data_2A7E0.unk_3C;
-    scene = *(void **)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(0x170, 0x170, 0xC8));
+    scene = lbl_1_bss_38458->entries[EFFECT_MODEL_46].model;
     src = ((LigObject *)src)->source;
 
     lbl_8006DCA4();
@@ -1010,7 +905,7 @@ void fn_1_D8D08(LigContainer *container) {
 
 #include "rel/main_rel/bg_lig.h"
 
-extern u32 lbl_801A66A0;
+
 extern f32 lbl_8006D188(s32 value);
 extern void fn_1_1030D4(fn_1_D8D58_LigEntry *entry, void *arg);
 
@@ -1201,17 +1096,8 @@ typedef struct {
     u8 pad_36[0xA];
 } fn_1_D9224_Vertex;
 
-struct fn_1_D9224_lbl_801A6410 {
-    u32 unk_0;
-};
-
-extern struct fn_1_D9224_lbl_801A6410 lbl_801A6410;
-extern void *fn_1_4630(u32, u32, const char *, s32);
 extern void *fn_80077B64(void *);
 extern void *fn_80077B14(void *);
-extern void fn_80008BEC(void *, int, u32);
-extern f32 lbl_8006D0B4(f32);
-
 #define CLAMP_D9224(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
 void fn_1_D9224(fn_1_D9224_State *state, void *model) {
@@ -1243,8 +1129,8 @@ void fn_1_D9224(fn_1_D9224_State *state, void *model) {
         state->unk_10 = 0;
         count = fn_80077B64(model);
         verts = fn_80077B14(model);
-        state->unk_14 = fn_1_4630(lbl_801A6410.unk_0, *count * sizeof(fn_1_D9224_Node), "bg_san.c", 0x516);
-        state->unk_1C = fn_1_4630(lbl_801A6410.unk_0, *count * sizeof(fn_1_D9224_Vec), "bg_san.c", 0x517);
+        state->unk_14 = fn_1_4630(__OSCurrHeap, *count * sizeof(fn_1_D9224_Node), "bg_san.c", 0x516);
+        state->unk_1C = fn_1_4630(__OSCurrHeap, *count * sizeof(fn_1_D9224_Vec), "bg_san.c", 0x517);
         for (i = 0; i < *count; i++) {
             state->unk_1C[i] = verts->unk_0;
             verts++;
@@ -1402,7 +1288,7 @@ void fn_1_D9224(fn_1_D9224_State *state, void *model) {
         }
 
         state->unk_10 = 220;
-        state->unk_18 = fn_1_4630(lbl_801A6410.unk_0, state->unk_10 * sizeof(fn_1_D9224_Link), "bg_san.c", 0x5C7);
+        state->unk_18 = fn_1_4630(__OSCurrHeap, state->unk_10 * sizeof(fn_1_D9224_Link), "bg_san.c", 0x5C7);
 
         c = 0;
         for (i = 0, a = &state->unk_14[31]; i < state->unk_C - 32; i++, a++) {
@@ -1461,14 +1347,12 @@ typedef struct {
 
 
 extern f32 lbl_8006D118(f32, f32 *);
-extern f32 lbl_8006D0B4(f32);
 extern u32 lbl_801A63C0;
 
 /* one step of the executable's random generator, lbl_801A63C0, scaled to [0, 1]; returned as f64 so the
  * callers' scale and offset are applied in double precision, as retail does */
 static inline f64 randf_D9D8C(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (s32)((lbl_801A63C0 >> 16) & 0x7FFF) / 32767.0f;
+    return rand15() / 32767.0f;
 }
 
 /* random push added to a node's velocity */
@@ -1571,8 +1455,6 @@ void fn_1_D9D8C(fn_1_D9D8C_State *state, void *model, s32 index) {
 #include "psvec.h"
 #include "rel/main_rel/bg_lig.h"
 
-extern f32 lbl_8006D668(void *);
-
 struct VertexLocal { u8 pad[12]; Vec3 normal; u8 rest[40]; };
 void fn_1_DA3A0(void *arg0) {
  u32 v0;
@@ -1638,11 +1520,6 @@ void fn_1_DA3A0(void *arg0) {
  }
 }
 
-extern void fn_1_46B4(u32, u32, const char *, int);
-struct fn_1_DA6A8_Copy12 { u32 a[3]; };
-struct fn_1_DA6A8_lbl_801A6410 {
-    u32 unk_0;
-};
 
 struct FzgxCopy_12 { u32 words[3]; };
 void fn_1_DA6A8(void *arg0, u32 arg1) {
@@ -1669,15 +1546,15 @@ void fn_1_DA6A8(void *arg0, u32 arg1) {
                     }
         temp_r4 = *(u32 *)((u8 *)(arg0) + 20);
         if (temp_r4 != 0) {
-            fn_1_46B4(lbl_801A6410.unk_0, temp_r4, "bg_san.c", 0x6B6);
+            fn_1_46B4(__OSCurrHeap, (void *)temp_r4, "bg_san.c", 0x6B6);
         }
         temp_r4_2 = *(u32 *)((u8 *)(arg0) + 24);
         if (temp_r4_2 != 0) {
-            fn_1_46B4(lbl_801A6410.unk_0, temp_r4_2, "bg_san.c", 0x6B9);
+            fn_1_46B4(__OSCurrHeap, (void *)temp_r4_2, "bg_san.c", 0x6B9);
         }
         temp_r4_3 = *(u32 *)((u8 *)(arg0) + 28);
         if (temp_r4_3 != 0) {
-            fn_1_46B4(lbl_801A6410.unk_0, temp_r4_3, "bg_san.c", 0x6BC);
+            fn_1_46B4(__OSCurrHeap, (void *)temp_r4_3, "bg_san.c", 0x6BC);
         }
     }
 }

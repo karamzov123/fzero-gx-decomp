@@ -1,4 +1,10 @@
 #include "types.h"
+#include "rel/main_rel/heap.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dolphin/vi.h"
+#include "dol/gxutil.h"
+#include "font.h"
+#include "dolphin/os/OSError.h"
 #include "version.h"
 #include "dol/av_display.h"
 #include "game/pad.h"
@@ -19,14 +25,6 @@ typedef struct {
 } ProgScan;
 
 /* A controller state (0x14 bytes). */
-typedef struct {
-    u16 button;
-    u16 unk_2;
-    u8 pad_4[0x4];
-    u16 down;
-    u16 unk_A;
-    u8 pad_C[0x8];
-} ProgPad;
 
 typedef struct {
     u8 r;
@@ -38,42 +36,27 @@ typedef struct {
 extern GXRenderModeObj *lbl_801A6CF4;
 extern GXRenderModeObj lbl_8019E150;
 extern u8 lbl_801A66B0[];
-extern s32 lbl_801A66B4;
+#include "game/game_main.h"
 extern GamePad lbl_1_bss_9F8[4];
 extern s16 lbl_1_bss_962;
-extern ProgPad lbl_1_bss_D58;
+#include "game/pad_state.h"
 
 #include "game/pad.h"
 
-extern void OSPanic(const char *file, int line, const char *msg, ...);
 extern s32 OSGetResetCode(void);
 extern u32 OSGetProgressiveMode(void);
 extern void OSSetProgressiveMode(s32 mode);
-extern u32 VIGetDTVStatus(void);
-extern u32 VIGetTvFormat(void);
 extern void VIConfigure(GXRenderModeObj *rmode);
-extern void VIWaitForRetrace(void);
-extern void VIFlush(void);
 extern void GXAdjustForOverscan(GXRenderModeObj *rmIn, GXRenderModeObj *rmOut, u16 hor, u16 ver);
 extern void GXSetCopyFilter(u8 aa, u8 *pattern, u8 vf, u8 *filter);
 extern void GXCopyDisp(void *buf, u8 flag);
-extern void GXSetViewport(f32 x, f32 y, f32 w, f32 h, f32 nearZ, f32 farZ);
 extern void fn_8006CE1C(f32 value);
 extern void fn_80070620(s32 value);
-extern void fn_80074188(u32 x, u32 y, u32 w, u32 h);
 extern void fn_8007423C(u32 x, u32 y, u32 w, u32 h);
 extern void fn_800743C4(s32 w, u32 h);
 extern void fn_1_3308(void);
 extern void fn_1_4A00(s32 arg0, s32 arg1, u32 arg2);
-extern s32 fn_1_4C10(void);
-extern void fn_1_49410(void);
-extern void fn_1_494DC(s16 size);
 extern void fn_1_49514(ProgColor *color);
-extern void fn_1_4954C(f32 value);
-extern void fn_1_495B0(u32 flags);
-extern void fn_1_495C8(u8 value);
-extern void fn_1_4965C(u8 value);
-extern void fn_1_496FC(f32 x, f32 y);
 #if VERSION == VERSION_PAL
 extern u32 OSGetEuRgb60Mode(void);
 extern void OSSetEuRgb60Mode(u32 mode);
@@ -82,12 +65,7 @@ extern u32 GXSetDispCopyYScale(f32 vscale);
 extern GXRenderModeObj GXPal528IntDf;
 extern GXRenderModeObj GXEurgb60Hz480IntDf;
 extern u32 savedEuRgb60Mode;
-extern void fn_1_4955C(f32 x, f32 y);
-extern void fn_1_49590(f32 value);
-extern void fn_1_4AE0C(const char *format, ...);
 #endif
-extern void fn_1_4A0D8(const char *text);
-extern void fn_1_4AF10(const char *text);
 extern void fn_1_549F4(void *mtx, void *pos, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
 extern void fn_1_54DCC(u8 *buf);
 extern void fn_1_A9868(void);
@@ -464,14 +442,14 @@ s32 fn_1_A6480(void) {
 #endif
 
     buttonA = 1;
-    if (!PAD_BIT(lbl_1_bss_D58.down, 0) && !PAD_BIT(lbl_1_bss_D58.unk_A, 0)) {
+    if (!PAD_BIT(lbl_1_bss_D58.pressed.buttons, 0) && !PAD_BIT(lbl_1_bss_D58.pressed.analog, 0)) {
         buttonA = 0;
     }
     buttonB = 1;
-    if (!PAD_BIT(lbl_1_bss_D58.down, 1) && !PAD_BIT(lbl_1_bss_D58.unk_A, 1)) {
+    if (!PAD_BIT(lbl_1_bss_D58.pressed.buttons, 1) && !PAD_BIT(lbl_1_bss_D58.pressed.analog, 1)) {
         buttonB = 0;
     }
-    start = PAD_BIT(lbl_1_bss_D58.down, 8);
+    start = PAD_BIT(lbl_1_bss_D58.pressed.buttons, 8);
     switch (lbl_1_data_341B8->state) {
     case 0:
 #if VERSION != VERSION_JPN
@@ -866,15 +844,15 @@ s16 rgn_fn_1_A728C(void) {
         }
         fn_1_496FC(480.0f, 360.0f);
         fn_1_4AE0C("%s", tv_mode_text(2, tv_mode_language));
-        if (PAD_BIT(lbl_1_bss_D58.down, 0) || PAD_BIT(lbl_1_bss_D58.unk_A, 0)) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 0) || PAD_BIT(lbl_1_bss_D58.pressed.analog, 0)) {
             move = 1;
         }
-        if (PAD_BIT(lbl_1_bss_D58.down, 1) || PAD_BIT(lbl_1_bss_D58.unk_A, 1)) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 1) || PAD_BIT(lbl_1_bss_D58.pressed.analog, 1)) {
             move--;
         }
         answer = rgn_lbl_1_bss_7031C.use60 + move;
         rgn_lbl_1_bss_7031C.use60 = answer < 0 ? 0 : answer > 1 ? 1 : answer;
-        if (rgn_lbl_1_bss_7031C.timer > 600 || (rgn_lbl_1_bss_7031C.timer > 60 && PAD_BIT(lbl_1_bss_D58.down, 8))) {
+        if (rgn_lbl_1_bss_7031C.timer > 600 || (rgn_lbl_1_bss_7031C.timer > 60 && PAD_BIT(lbl_1_bss_D58.pressed.buttons, 8))) {
             rgn_lbl_1_bss_7031C.state = 1;
             rgn_lbl_1_bss_7031C.timer = 0;
         }
@@ -884,7 +862,7 @@ s16 rgn_fn_1_A728C(void) {
         fn_1_4955C(0.75f, 0.75f);
         rate = rgn_lbl_1_bss_7031C.use60 ? 60 : 50;
         fn_1_4AE0C(tv_mode_text(3, tv_mode_language), rate);
-        if (rgn_lbl_1_bss_7031C.timer > 180 || (rgn_lbl_1_bss_7031C.timer > 60 && PAD_BIT(lbl_1_bss_D58.down, 8))) {
+        if (rgn_lbl_1_bss_7031C.timer > 180 || (rgn_lbl_1_bss_7031C.timer > 60 && PAD_BIT(lbl_1_bss_D58.pressed.buttons, 8))) {
             rgn_lbl_1_bss_7031C.state = 2;
             if (rgn_lbl_1_bss_7031C.use60) {
                 OSSetEuRgb60Mode(1);

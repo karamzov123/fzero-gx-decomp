@@ -1,39 +1,38 @@
 #include "types.h"
+#include "dol/mathutil.h"
 #include "dolphin/types.h"
 
 /* Depth ordering table (retail TU between sprite.c and objput.c; SMB1 calls the same module ord_tbl.c).
  * The entries form a linked list ordered by view depth; drawing nodes are inserted after an entry. */
 
-typedef struct OrdTblNode {
-    struct OrdTblNode *next;
-    void (*drawFunc)(struct OrdTblNode *);
-} OrdTblNode;
+
+
+
+
 
 typedef struct {
     f32 x, y, z;
 } OrdTblVec;
 
 /* The game's shared work block; only the fields this TU uses are named. */
-typedef struct OrdTblWork {
-    u8 unk_0[0x30];
-    OrdTblNode *entries;
-    s32 maxEntries;
-    f32 depthOffset;
-    f32 minDepth;
-    f32 maxDepth;
-    OrdTblNode *lastEntry;
-    OrdTblNode *firstEntry;
-    f32 depthRange;
-    u8 unk_50[0x1A0 - 0x50];
-    u8 *currPtr;
-    u8 *initPtr;
-    u32 initSize;
-    u32 currSize;
-} OrdTblWork;
 
-extern OrdTblWork *lbl_801A66CC;
-extern void lbl_8006E1B0(OrdTblVec *src, OrdTblVec *dst);
-extern f32 lbl_8006D0B4(f32 x);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include "game/scene_work.h"
 extern void fn_1_9FA18(void);
 extern void fn_1_58248(void);
 
@@ -146,7 +145,7 @@ OrdTblNode *fn_1_5448C(OrdTblVec *pos) {
 }
 
 /* Draws the used range of the table, then resets it (SMB1 ord_tbl_draw_nodes). */
-void fn_1_545B8(void) {
+void DrawOrdSys(void) {
     if (lbl_801A66CC->firstEntry >= lbl_801A66CC->lastEntry) {
         if (lbl_801A66CC->lastEntry > &lbl_801A66CC->entries[0]) {
             lbl_801A66CC->lastEntry[-1].next = NULL;

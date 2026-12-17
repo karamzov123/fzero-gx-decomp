@@ -3,97 +3,83 @@
 /* sfd_mem.c (CRI SFD): the transport of input in memory. The library is compiled with deferred
  * inlining, so this file is in the opposite order of the retail code. */
 
-extern int fn_12_22254(SfdHandle *handle, int buffer, int parameter, int value); /* SFBUF_RingAddWrite */
-extern int fn_12_224FC(SfdHandle *handle, int buffer, SfdBufferTransfer *transfer); /* SFBUF_RingGetWrite */
+extern int SFBUF_RingAddWrite(SfdHandle *handle, int buffer, int parameter, int value); /* SFBUF_RingAddWrite */
+extern int SFBUF_RingGetWrite(SfdHandle *handle, int buffer, SfdBufferTransfer *transfer); /* SFBUF_RingGetWrite */
 
-int fn_12_24E8C(SfdHandle *handle);
-int fn_12_24E84(SfdHandle *handle);
-int fn_12_24E58(SfdHandle *handle);
-int fn_12_24E50(SfdHandle *handle);
-int fn_12_24E48(SfdHandle *handle);
-int fn_12_24E40(SfdHandle *handle);
-int fn_12_24E38(SfdHandle *handle);
-int fn_12_24E30(SfdHandle *handle);
-int fn_12_24E28(SfdHandle *handle, int state);
-int fn_12_24E00(SfdHandle *handle, void *transfer);
-int fn_12_24DD0(SfdHandle *handle, int parameter, int value);
-int fn_12_24DA8(SfdHandle *handle, void *transfer);
-int fn_12_24D80(SfdHandle *handle, int parameter, int value);
-int fn_12_24D78(SfdHandle *handle, int parameter, int value);
+int SFMEM_Init(SfdHandle *handle);
+int SFMEM_Finish(SfdHandle *handle);
+int SFMEM_ExecServer(SfdHandle *handle);
+int SFMEM_Create(SfdHandle *handle);
+int SFMEM_Destroy(SfdHandle *handle);
+int SFMEM_Standby(SfdHandle *handle);
+int SFMEM_Start(SfdHandle *handle);
+int SFMEM_Stop(SfdHandle *handle);
+int SFMEM_Pause(SfdHandle *handle, int state);
+int SFMEM_GetWrite(SfdHandle *handle, void *transfer);
+int SFMEM_AddWrite(SfdHandle *handle, int parameter, int value);
+int SFMEM_GetRead(SfdHandle *handle, void *transfer);
+int SFMEM_AddRead(SfdHandle *handle, int parameter, int value);
+int SFMEM_Seek(SfdHandle *handle, int parameter, int value);
 
 const SfdTransportInterface lbl_12_rodata_B58 = { /* SFD_tr_in_mem */
-    fn_12_24E8C, fn_12_24E84, fn_12_24E58, fn_12_24E50, fn_12_24E48,
-    fn_12_24E40, fn_12_24E38, fn_12_24E30, fn_12_24E28, fn_12_24E00,
-    fn_12_24DD0, fn_12_24DA8, fn_12_24D80, fn_12_24D78
+    SFMEM_Init, SFMEM_Finish, SFMEM_ExecServer, SFMEM_Create, SFMEM_Destroy,
+    SFMEM_Standby, SFMEM_Start, SFMEM_Stop, SFMEM_Pause, SFMEM_GetWrite,
+    SFMEM_AddWrite, SFMEM_GetRead, SFMEM_AddRead, SFMEM_Seek
 };
 
-/* SFMEM_Init */
-int fn_12_24E8C(SfdHandle *handle) {
+int SFMEM_Init(SfdHandle *handle) {
     return 0;
 }
 
-/* SFMEM_Finish */
-int fn_12_24E84(SfdHandle *handle) {
+int SFMEM_Finish(SfdHandle *handle) {
     return 0;
 }
 
-/* SFMEM_ExecServer */
-int fn_12_24E58(SfdHandle *handle) {
-    fn_12_21D60(handle, handle->transports[0].parameter_14, 1);
+int SFMEM_ExecServer(SfdHandle *handle) {
+    SFBUF_SetPrepFlg(handle, handle->transports[0].parameter_14, 1);
     return 0;
 }
 
-/* SFMEM_Create */
-int fn_12_24E50(SfdHandle *handle) {
+int SFMEM_Create(SfdHandle *handle) {
     return 0;
 }
 
-/* SFMEM_Destroy */
-int fn_12_24E48(SfdHandle *handle) {
+int SFMEM_Destroy(SfdHandle *handle) {
     return 0;
 }
 
-/* SFMEM_Standby */
-int fn_12_24E40(SfdHandle *handle) {
+int SFMEM_Standby(SfdHandle *handle) {
     return 0;
 }
 
-/* SFMEM_Start */
-int fn_12_24E38(SfdHandle *handle) {
+int SFMEM_Start(SfdHandle *handle) {
     return 0;
 }
 
-/* SFMEM_Stop */
-int fn_12_24E30(SfdHandle *handle) {
+int SFMEM_Stop(SfdHandle *handle) {
     return 0;
 }
 
-/* SFMEM_Pause */
-int fn_12_24E28(SfdHandle *handle, int state) {
+int SFMEM_Pause(SfdHandle *handle, int state) {
     return 0;
 }
 
-/* SFMEM_GetWrite */
-int fn_12_24E00(SfdHandle *handle, void *transfer) {
-    return fn_12_224FC(handle, handle->transports[0].parameter_14, transfer);
+int SFMEM_GetWrite(SfdHandle *handle, void *transfer) {
+    return SFBUF_RingGetWrite(handle, handle->transports[0].parameter_14, transfer);
 }
 
-/* SFMEM_AddWrite */
-int fn_12_24DD0(SfdHandle *handle, int parameter, int value) {
-    return fn_12_22254(handle, handle->transports[0].parameter_14, parameter, value);
+int SFMEM_AddWrite(SfdHandle *handle, int parameter, int value) {
+    return SFBUF_RingAddWrite(handle, handle->transports[0].parameter_14, parameter, value);
 }
 
-/* SFMEM_GetRead */
-int fn_12_24DA8(SfdHandle *handle, void *transfer) {
+int SFMEM_GetRead(SfdHandle *handle, void *transfer) {
     return fn_12_24A88(handle, 0xFF000501);
 }
 
-/* SFMEM_AddRead */
-int fn_12_24D80(SfdHandle *handle, int parameter, int value) {
+int SFMEM_AddRead(SfdHandle *handle, int parameter, int value) {
     return fn_12_24A88(handle, 0xFF000501);
 }
 
-/* SFMEM_Seek */
-int fn_12_24D78(SfdHandle *handle, int parameter, int value) {
+int SFMEM_Seek(SfdHandle *handle, int parameter, int value) {
     return 0;
 }

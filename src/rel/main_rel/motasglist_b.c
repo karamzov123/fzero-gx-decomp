@@ -1,6 +1,8 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "types.h"
+#include "dol/mathutil.h"
+#include "msl/string.h"
 #include "msl/math.h"
 #include "dolphin/hw_regs.h"
 #include "mathutil.h"
@@ -10,27 +12,15 @@
 #include "mathutil_mtxA_translate_col.h"
 #include "mathutil_vec_cross_prod.h"
 #include "psvec.h"
+#include "psvec_set_xyz.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/motasglist.h"
 
 extern void fn_1_41328(void *arg0);
-extern void lbl_8006D758(void);
-extern void lbl_8006D784(void *);
 extern void lbl_8006D7B0(void);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
 extern void lbl_8006D5A4(void *a, void *b, void *out, f32 t);
-extern void lbl_8006D668(void *vector);
-extern void lbl_8006DBAC(void *value);
-extern void lbl_8006DB74(void *value);
 extern void lbl_8006DD7C(void);
-extern void lbl_8006DFC4(void *mtx);
-extern void lbl_8006E15C(f32, f32, f32);
-extern void lbl_8006E1B0(void *src, void *dst);
-extern void lbl_8006E1F0(void *, f32, f32, f32);
-extern f32 lbl_8006D0B4(f32);
 extern f32 lbl_8006D188(s32);
-extern void fn_8006E250(void *src, void *dst);
 extern void fn_8006E5FC(void *);
 extern void fn_8006E8DC(void *);
 extern void fn_8006E978(void *out, void *a, void *b);
@@ -39,8 +29,7 @@ extern void mathutil_mtxA_from_quat(void *q);
 extern void mathutil_mtxA_rotate_x(s32 angle);
 extern void mathutil_mtxA_rotate_y(s32 angle);
 extern void mathutil_mtxA_rotate_z(s32 angle);
-extern u32 strlen(const char *);
-extern f32 *lbl_801A6D00;
+#include "mathutil_data.h"
 
 typedef Vec3 MotVec3;
 
@@ -377,6 +366,29 @@ static inline f32 mot_vec_sq_len(const MotVec3 *v) {
     return mathutil_sum_of_sq_3(x, y, z);
 }
 
+/* WARNING: compiler-diff device, not original code: opt_propagation off (about 25 instructions of fn_1_4247C
+ * differ without it). What the pragma stands for, measured with GC/1.3.2:
+ * - The cursor advances at the top of the loop. MWCC folds `p += constant` into the reads that follow it (here
+ *   into one `p += 48`) unless the value of the advance is itself used. With `quat = p += 4; quat2 = p += 0x10;`
+ *   and no pragma, only the last three instructions of the loop still differ.
+ * - The end of the loop. Retail adds 1 to the padded length in a register of its own and then adds that to p
+ *   (addi, add). Inside one expression the code generator keeps `x + 1` as register plus offset and adds the 1
+ *   last (add, addi), whatever the grouping in the source. So the original had the sum in a variable of its own
+ *   that the optimizer did not forward into `p += ...`; a local with one use is always forwarded, and no form
+ *   that stops this without the pragma was found. The 3 and the 1 are also not folded into 4, so they were not
+ *   in one expression.
+ * - Reader forms were measured too (no second caller exists: nothing else in the file advances a byte cursor, so none
+ *   of them can be justified as a shared helper). `p += 4` as a plain statement folds whatever the form; a macro or an
+ *   inline taking `u8 **` that returns the advanced cursor (`quat = SKIP(p, 4); quat2 = SKIP(p, 0x10);`) closes the
+ *   top of the loop (6 lines left, the same as the plain `quat = p += 4`); a take-and-return-old reader, a call
+ *   argument `from_quat(p += 4)`, a cursor kept in a struct (90 lines) and an integer cursor (50 lines) do not. The
+ *   three-instruction tail does not change under any reader, macro, cast, `-~length` or type form.
+ * - Compiler-log evidence (tools/capture/irolog.py; its GC 2.6 build gives this function's GC/1.3.2 bytes): the
+ *   forward is IRO_ExpressionPropagation (`Found expression propagation`), and the code generator's combine
+ *   (Operands.c) keeps `x + 1` as register plus offset, so the 1 is added last. The pass skips a definition
+ *   whose value is used, a local that is not a register candidate, a second use, or a use in another basic block;
+ *   each of those changes other code here. `-opt nopropagation` for the whole file changes fn_1_4270C,
+ *   fn_1_42AD0, fn_1_42E74 and fn_1_442D8. */
 #pragma opt_propagation off
 static inline void fn_1_4247C_set(MotVec3 *v) {
     v->x = 1.0f;
@@ -1027,16 +1039,9 @@ void fn_1_433E0(void *arg) {
     }
 }
 
-#pragma opt_propagation off
-static inline void fn_1_438AC_set_translate(MotVec3 *v) {
-    f32 x = v->x;
-    f32 y = v->y;
-    f32 z = v->z;
-    mathutilData->mtxA[0][3] = x;
-    mathutilData->mtxA[1][3] = y;
-    mathutilData->mtxA[2][3] = z;
-}
-
+/* REVIEW NOTE: the vec_set_xyz call is inferred. F-Zero AX (disc GFZJ8P Rev C, main.dol, 80088dc4) sets this vector too, but x, y and z
+ * share one constant, so its code fits plain stores as well. With plain stores 13 rows differ here: the register of
+ * the zero. */
 void fn_1_438AC(Fn142E74Object *arg0, Fn142E74Entry *arg1, s32 arg2) {
     u32 v1;
     u16 v2;
@@ -1095,15 +1100,9 @@ void fn_1_438AC(Fn142E74Object *arg0, Fn142E74Entry *arg1, s32 arg2) {
             }
             lbl_8006E1B0(&loc_8, &loc_8);
         }
-        {
-            f32 zero = 0.0f;
-            fn_1_438AC_set_translate(&loc_8);
-            psvec_set(&((struct { u8 pad[196]; MotVec3 v; } *)arg1)->v,
-                mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
-            rot.x = zero;
-            rot.y = zero;
-            rot.z = zero;
-        }
+        mathutil_mtxA_set_translate_at(MTXA, loc_8.z, loc_8.y, loc_8.x);
+        psvec_set(&((struct { u8 pad[196]; MotVec3 v; } *)arg1)->v, MTXA[11], MTXA[7], MTXA[3]);
+        vec_set_xyz(&rot, 0.0f, 0.0f, 0.0f);
         lbl_8006DFC4((u8 *)arg1 + 40);
         if ((arg0->flags & 2) != 0) {
             mathutil_mtxA_rotate_z((182.044449f * ((s8)(*(u8 **)((u8 *)arg1 + 208))[3] * 45)));
@@ -1144,8 +1143,10 @@ void fn_1_438AC(Fn142E74Object *arg0, Fn142E74Entry *arg1, s32 arg2) {
     }
 }
 
+/* REVIEW NOTE: the vec_set_xyz calls are inferred. F-Zero AX (disc GFZJ8P Rev C, main.dol, 80088934) sets these vectors too, but x, y
+ * and z share one constant, so its code fits plain stores as well. With the members stored directly 8 rows differ; a
+ * setter written in C fits here as well. */
 void fn_1_43E08(Fn143E08Obj *object, Fn143E08Entry *entry, u16 frameA, u16 frameB, f32 value) {
-    f32 *fzgx_value;
     MotVec3 scale;
     MotVec3 rot;
     MotVec3 unit;
@@ -1156,14 +1157,10 @@ void fn_1_43E08(Fn143E08Obj *object, Fn143E08Entry *entry, u16 frameA, u16 frame
     parent = entry->parent;
     if (parent == 0xFFFF) {
         lbl_8006D758();
-        scale.x = 1.0f;
-        scale.y = 1.0f;
-        scale.z = 1.0f;
+        vec_set_xyz(&scale, 1.0f, 1.0f, 1.0f);
     } else if (entry->flags & 4) {
         lbl_8006D7B0();
-        scale.x = 1.0f;
-        scale.y = 1.0f;
-        scale.z = 1.0f;
+        vec_set_xyz(&scale, 1.0f, 1.0f, 1.0f);
     } else {
         Fn143E08Entry *parentEntry = (Fn143E08Entry *)(object->entries + parent * 0x18C);
         lbl_8006DBAC(parentEntry->mtx);
@@ -1185,15 +1182,7 @@ void fn_1_43E08(Fn143E08Obj *object, Fn143E08Entry *entry, u16 frameA, u16 frame
         lbl_8006E1B0(&pos, &pos);
     }
 
-    {
-        f32 z, y, x;
-        x = pos.x;
-        y = pos.y;
-        z = pos.z;
-        MTXA[3] = x;
-        MTXA[7] = y;
-        MTXA[11] = z;
-    }
+    mathutil_mtxA_set_translate_at(MTXA, pos.z, pos.y, pos.x);
     psvec_set(&entry->offsetC4, MTXA[11], MTXA[7], MTXA[3]);
 
     lbl_8006DFC4(entry->rot28);
@@ -1211,13 +1200,8 @@ void fn_1_43E08(Fn143E08Obj *object, Fn143E08Entry *entry, u16 frameA, u16 frame
         lbl_8006DFC4(entry->rot58);
     }
 
-    fzgx_value = &unit.x;
-    *fzgx_value = 1.0f;
-    unit.y = 1.0f;
-    unit.z = 1.0f;
-    entry->scale.x = 1.0f;
-    entry->scale.y = 1.0f;
-    entry->scale.z = 1.0f;
+    vec_set_xyz(&unit, 1.0f, 1.0f, 1.0f);
+    vec_set_xyz(&entry->scale, 1.0f, 1.0f, 1.0f);
     fn_1_442D8(&unit, entry, 0, frameA, 0);
     fn_1_442D8(&entry->scale, entry, 0, frameB, 0);
     lbl_8006D5A4(&unit, &entry->scale, &entry->scale, value);
@@ -1235,7 +1219,6 @@ void fn_1_43E08(Fn143E08Obj *object, Fn143E08Entry *entry, u16 frameA, u16 frame
         }
     }
 }
-#pragma opt_propagation reset
 
 /* Evaluate a keyframe track: linear (mode 1) or Hermite (mode 0) between the bracketing keys. */
 #define EVAL_TRACK(idx, dst)                                                                        \
@@ -1306,21 +1289,21 @@ void fn_1_44884(MotVec3 *dir) {
     MotVec3 up;
     MotVec3 *pu = &up;
 
-    pu->x = lbl_801A6D00[2];
-    pu->y = lbl_801A6D00[6];
-    pu->z = lbl_801A6D00[10];
+    pu->x = lbl_801A6D00->mtxA[0][2];
+    pu->y = lbl_801A6D00->mtxA[1][2];
+    pu->z = lbl_801A6D00->mtxA[2][2];
     mathutil_vec_cross_prod(pu, dir, &side);
     lbl_8006D668(&side);
     mathutil_vec_cross_prod(dir, &side, pu);
-    lbl_801A6D00[0] = dir->x;
-    lbl_801A6D00[4] = dir->y;
-    lbl_801A6D00[8] = dir->z;
-    lbl_801A6D00[1] = side.x;
-    lbl_801A6D00[5] = side.y;
-    lbl_801A6D00[9] = side.z;
-    lbl_801A6D00[2] = pu->x;
-    lbl_801A6D00[6] = pu->y;
-    lbl_801A6D00[10] = pu->z;
+    lbl_801A6D00->mtxA[0][0] = dir->x;
+    lbl_801A6D00->mtxA[1][0] = dir->y;
+    lbl_801A6D00->mtxA[2][0] = dir->z;
+    lbl_801A6D00->mtxA[0][1] = side.x;
+    lbl_801A6D00->mtxA[1][1] = side.y;
+    lbl_801A6D00->mtxA[2][1] = side.z;
+    lbl_801A6D00->mtxA[0][2] = pu->x;
+    lbl_801A6D00->mtxA[1][2] = pu->y;
+    lbl_801A6D00->mtxA[2][2] = pu->z;
 }
 
 void fn_1_449A8(void *vector) {
@@ -1350,28 +1333,6 @@ void fn_1_449A8(void *vector) {
 }
 
 /* fn_1_44884, which MWCC inlines here */
-static inline void fn_1_44884_inlined(MotVec3 *dir) {
-    MotVec3 side;
-    MotVec3 up;
-    MotVec3 *pu = &up;
-
-    pu->x = lbl_801A6D00[2];
-    pu->y = lbl_801A6D00[6];
-    pu->z = lbl_801A6D00[10];
-    mathutil_vec_cross_prod(pu, dir, &side);
-    lbl_8006D668(&side);
-    mathutil_vec_cross_prod(dir, &side, pu);
-    lbl_801A6D00[0] = dir->x;
-    lbl_801A6D00[4] = dir->y;
-    lbl_801A6D00[8] = dir->z;
-    lbl_801A6D00[1] = side.x;
-    lbl_801A6D00[5] = side.y;
-    lbl_801A6D00[9] = side.z;
-    lbl_801A6D00[2] = pu->x;
-    lbl_801A6D00[6] = pu->y;
-    lbl_801A6D00[10] = pu->z;
-}
-
 /* retail translates mtxA in place (each fmadds result in its LC column register) */
 void fn_1_44A74(void *object_, void *entry_) {
     Obj44A74 *object = (Obj44A74 *)object_;
@@ -1411,12 +1372,12 @@ void fn_1_44A74(void *object_, void *entry_) {
         chain[n++] = node;
     }
     lbl_8006DBAC(node->unk_88);
-    v.x = dx = entry->unk_88[0][3] - lbl_801A6D00[3];
-    v.y = dy = entry->unk_88[1][3] - lbl_801A6D00[7];
-    v.z = dz = entry->unk_88[2][3] - lbl_801A6D00[11];
+    v.x = dx = entry->unk_88[0][3] - lbl_801A6D00->mtxA[0][3];
+    v.y = dy = entry->unk_88[1][3] - lbl_801A6D00->mtxA[1][3];
+    v.z = dz = entry->unk_88[2][3] - lbl_801A6D00->mtxA[2][3];
     len = lbl_8006D0B4(mathutil_sum_of_sq_3(dx, dy, dz));
     lbl_8006D668(&v);
-    fn_1_44884_inlined(&v);
+    fn_1_44884(&v);
     if (n > 1) {
         a = chain[0]->unk_14;
         b = entry->unk_14;
@@ -1437,13 +1398,13 @@ void fn_1_44A74(void *object_, void *entry_) {
         pp->y = root->unk_88[1][3] + w.y;
         pp->z = root->unk_88[2][3] + w.z;
         lbl_8006D668(&w);
-        fn_1_44884_inlined(&w);
+        fn_1_44884(&w);
         lbl_8006DB74(root->unk_88);
         w.x = entry->unk_88[0][3] - p.x;
         w.y = entry->unk_88[1][3] - p.y;
         w.z = entry->unk_88[2][3] - p.z;
         lbl_8006D668(&w);
-        fn_1_44884_inlined(&w);
+        fn_1_44884(&w);
         mathutil_mtxA_set_translate(pp);
         lbl_8006DB74(chain[0]->unk_88);
     } else {

@@ -1,10 +1,9 @@
 #include "types.h"
+#include "msl/string.h"
 
 
 /* --- dol/ADXERR_Init.c --- */
 /* --- dol/ADXERR_Init.c --- */
-extern u32 memset(u32, u32, u32);
-
 void ADXERR_Init(void);
 
 /* --- dol/ADXT_ExecFsSvr.c --- */
@@ -12,7 +11,7 @@ struct fn_80047608_lbl_8017B158 {
     u32 unk_0;
 };
 extern struct fn_80047608_lbl_8017B158 lbl_8017B158[];
-extern u32 ADXCRS_Lock(void);
+extern void ADXCRS_Lock(void);
 extern void ADXCRS_Unlock(void);
 extern u32 ADXSTM_ExecServer(void);
 extern u32 cvFsExecServer(void);

@@ -1,270 +1,108 @@
 #include "types.h"
+#include "sofdec/cft_argb.h"
 #include "sofdec/cft_y84c44_ppc.h"
 #include "sofdec/cft_yuyv_ppc.h"
-#pragma section RX ".fzgxpool"
-/* --- rel/movie_module/fn_12_3B65C.c --- */
-struct fn_12_3B65C_Arg0 {
-    f32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    f32 unk_18;
-    f32 unk_1C;
-    f32 unk_20;
-    f32 unk_24;
-    f32 unk_28;
-    f32 unk_2C;
-    f32 unk_30;
-    f32 unk_34;
-    f32 unk_38;
-    f32 unk_3C;
-    f32 unk_40;
-    f32 unk_44;
-    f32 unk_48;
-    f32 unk_4C;
-    f32 unk_50;
-    f32 unk_54;
-    f32 unk_58;
-    f32 unk_5C;
-    f32 unk_60;
-    f32 unk_64;
-    f32 unk_68;
-    f32 unk_6C;
-    f32 unk_70;
-    f32 unk_74;
-    f32 unk_78;
-    f32 unk_7C;
-    f32 unk_80;
-    f32 unk_84;
-    f32 unk_88;
-    f32 unk_8C;
-    f32 unk_90;
-    f32 unk_94;
-    f32 unk_98;
-    f32 unk_9C;
-    f32 unk_A0;
-    f32 unk_A4;
-    f32 unk_A8;
-    f32 unk_AC;
-    f32 unk_B0;
-    f32 unk_B4;
-    f32 unk_B8;
-    f32 unk_BC;
-    f32 unk_C0;
-    f32 unk_C4;
-    f32 unk_C8;
-    f32 unk_CC;
-    f32 unk_D0;
-    f32 unk_D4;
-    f32 unk_D8;
-    f32 unk_DC;
-    f32 unk_E0;
-    f32 unk_E4;
-    f32 unk_E8;
-    f32 unk_EC;
-    f32 unk_F0;
-    f32 unk_F4;
-    f32 unk_F8;
-    f32 unk_FC;
-    u8 pad_100[0x700];
-    f32 unk_800;
-    f32 unk_804;
-    f32 unk_808;
-    f32 unk_80C;
-    f32 unk_810;
-    f32 unk_814;
-    f32 unk_818;
-    f32 unk_81C;
-    f32 unk_820;
-    f32 unk_824;
-    f32 unk_828;
-    f32 unk_82C;
-    f32 unk_830;
-    f32 unk_834;
-    f32 unk_838;
-    f32 unk_83C;
-    f32 unk_840;
-    f32 unk_844;
-    f32 unk_848;
-    f32 unk_84C;
-    f32 unk_850;
-    f32 unk_854;
-    f32 unk_858;
-    f32 unk_85C;
-    f32 unk_860;
-    f32 unk_864;
-    f32 unk_868;
-    f32 unk_86C;
-    f32 unk_870;
-    f32 unk_874;
-    f32 unk_878;
-    f32 unk_87C;
-    f32 unk_880;
-    f32 unk_884;
-    f32 unk_888;
-    f32 unk_88C;
-    f32 unk_890;
-    f32 unk_894;
-    f32 unk_898;
-    f32 unk_89C;
-    f32 unk_8A0;
-    f32 unk_8A4;
-    f32 unk_8A8;
-    f32 unk_8AC;
-    f32 unk_8B0;
-    f32 unk_8B4;
-    f32 unk_8B8;
-    f32 unk_8BC;
-    f32 unk_8C0;
-    f32 unk_8C4;
-    f32 unk_8C8;
-    f32 unk_8CC;
-    f32 unk_8D0;
-    f32 unk_8D4;
-    f32 unk_8D8;
-    f32 unk_8DC;
-    f32 unk_8E0;
-    f32 unk_8E4;
-    f32 unk_8E8;
-    f32 unk_8EC;
-    f32 unk_8F0;
-    f32 unk_8F4;
-    f32 unk_8F8;
-    f32 unk_8FC;
-};
 
 const char lbl_12_rodata_2E10[] = "\nCRI CFT/GC Ver.1.29 Build:May  9 2003 15:17:25\n";
 
-void fn_12_3B65C(struct fn_12_3B65C_Arg0 *arg0) {
-    s32 v12;
-    s32 v24;
-    s32 v55;
-    f32 *v10 = (f32 *)((u8 *)arg0 + 4096);
-    f32 *v11 = (f32 *)((u8 *)arg0 + 8192);
-    f32 *v18 = (f32 *)arg0;
-    f32 v23;
-    s32 v15;
+/* Split the luma range into two ramps with half and full opacity. */
+void fn_12_3B65C(CFTArgbTable *table) {
+    s32 chroma;
+    s32 lower;
+    s32 upper;
+    f32 *cb = (f32 *)&table->planes.cb;
+    f32 *cr = (f32 *)&table->planes.cr;
+    f32 *y = (f32 *)&table->planes.y;
+    f32 luma;
+    s32 level;
 
-    for (v12 = 0; v12 < 256; v12++) {
-        v10[v12 * 4 + 3] = 0.5f + 2.017f * (f32)(v12 - 128);
-        v10[v12 * 4 + 2] = 0.5f + -0.392f * (f32)(v12 - 128);
-        v10[v12 * 4 + 1] = 0.0f;
-        v10[v12 * 4 + 0] = 0.0f;
-        v11[v12 * 4 + 3] = 0.0f;
-        v11[v12 * 4 + 2] = 0.5f + -0.813f * (f32)(v12 - 128);
-        v11[v12 * 4 + 1] = 0.5f + 1.596f * (f32)(v12 - 128);
-        v11[v12 * 4 + 0] = 0.0f;
+    for (chroma = 0; chroma < 256; chroma++) {
+        cb[chroma * CFT_CHANNELS + CFT_BLUE] = 0.5f + 2.017f * (f32)(chroma - 128);
+        cb[chroma * CFT_CHANNELS + CFT_GREEN] = 0.5f + -0.392f * (f32)(chroma - 128);
+        cb[chroma * CFT_CHANNELS + CFT_RED] = 0.0f;
+        cb[chroma * CFT_CHANNELS + CFT_ALPHA] = 0.0f;
+        cr[chroma * CFT_CHANNELS + CFT_BLUE] = 0.0f;
+        cr[chroma * CFT_CHANNELS + CFT_GREEN] = 0.5f + -0.813f * (f32)(chroma - 128);
+        cr[chroma * CFT_CHANNELS + CFT_RED] = 0.5f + 1.596f * (f32)(chroma - 128);
+        cr[chroma * CFT_CHANNELS + CFT_ALPHA] = 0.0f;
     }
-    for (v24 = 0; v24 < 16; v24++) {
-        v18[v24 * 4 + 3] = 0.0f;
-        v18[v24 * 4 + 2] = 0.0f;
-        v18[v24 * 4 + 1] = 0.0f;
-        v18[v24 * 4 + 0] = 0.0f;
+    for (lower = 0; lower < 16; lower++) {
+        y[lower * CFT_CHANNELS + CFT_BLUE] = 0.0f;
+        y[lower * CFT_CHANNELS + CFT_GREEN] = 0.0f;
+        y[lower * CFT_CHANNELS + CFT_RED] = 0.0f;
+        y[lower * CFT_CHANNELS + CFT_ALPHA] = 0.0f;
     }
-    for (v24 = 16; v24 < 128; v24++) {
-        v15 = ((v24 - 16) << 8) / 112;
-        v23 = 0.5f + 1.164f * (f32)(v15 - 16);
-        v18[v24 * 4 + 3] = v23;
-        v18[v24 * 4 + 2] = v23;
-        v18[v24 * 4 + 1] = v23;
-        v18[v24 * 4 + 0] = 127.0f;
+    for (lower = 16; lower < 128; lower++) {
+        level = ((lower - 16) << 8) / 112;
+        luma = 0.5f + 1.164f * (f32)(level - 16);
+        y[lower * CFT_CHANNELS + CFT_BLUE] = luma;
+        y[lower * CFT_CHANNELS + CFT_GREEN] = luma;
+        y[lower * CFT_CHANNELS + CFT_RED] = luma;
+        y[lower * CFT_CHANNELS + CFT_ALPHA] = 127.0f;
     }
-    for (v55 = 128; v55 < 144; v55++) {
-        v18[v55 * 4 + 3] = 278.696f;
-        v18[v55 * 4 + 2] = 278.696f;
-        v18[v55 * 4 + 1] = 278.696f;
-        v18[v55 * 4 + 0] = 255.0f;
+    for (upper = 128; upper < 144; upper++) {
+        y[upper * CFT_CHANNELS + CFT_BLUE] = 278.696f;
+        y[upper * CFT_CHANNELS + CFT_GREEN] = 278.696f;
+        y[upper * CFT_CHANNELS + CFT_RED] = 278.696f;
+        y[upper * CFT_CHANNELS + CFT_ALPHA] = 255.0f;
     }
-    for (v55 = 144; v55 < 256; v55++) {
-        v15 = 255 - (((v55 - 144) << 8) / 112);
-        v23 = 0.5f + 1.164f * (f32)(v15 - 16);
-        v18[v55 * 4 + 3] = v23;
-        v18[v55 * 4 + 2] = v23;
-        v18[v55 * 4 + 1] = v23;
-        v18[v55 * 4 + 0] = 255.0f;
+    for (upper = 144; upper < 256; upper++) {
+        level = 255 - (((upper - 144) << 8) / 112);
+        luma = 0.5f + 1.164f * (f32)(level - 16);
+        y[upper * CFT_CHANNELS + CFT_BLUE] = luma;
+        y[upper * CFT_CHANNELS + CFT_GREEN] = luma;
+        y[upper * CFT_CHANNELS + CFT_RED] = luma;
+        y[upper * CFT_CHANNELS + CFT_ALPHA] = 255.0f;
     }
-}
-
-/* --- rel/movie_module/fn_12_3BEF0.c --- */
-const char fzgx_pool_head[0x34] = "\nCRI CFT/GC Ver.1.29 Build:May  9 2003 15:17:25\n";
-
-/* Literal-pool primer: fixes retail's first-use order of the TU's pooled constants.
- * Volatile stores preserve every literal in the pool rather than eliminating overwritten values. */
-__declspec(section ".fzgxpool") void fzgx_pool_primer(volatile f32 *p, s32 n) { /* volatile: retain literal-pool primer stores. */
-    p[0] = 0.5f;
-    p[0] = 2.017f;
-    p[0] = -0.392f;
-    p[0] = 0.0f;
-    p[0] = -0.813f;
-    p[0] = 1.596f;
-    p[0] = 1.164f;
-    p[0] = 127.0f;
-    p[0] = 278.696f;
-    p[0] = 255.0f;
-    p[0] = (f32)n;
 }
 
 /* YCbCr -> RGB conversion tables (Y, Cb, Cr) plus an alpha ramp in column 0. */
-void fn_12_3BEF0(s32 mode, s32 lo, s32 hi, f32 *tbl) {
+void fn_12_3BEF0(s32 reverse, s32 lo, s32 hi, CFTArgbTable *table) {
     s32 i;
     s32 j;
     f32 scale;
-    f32 (*t)[4] = (f32 (*)[4])tbl;
+    CFTArgbEntry *t = (CFTArgbEntry *)table;
     s32 k;
     s32 m;
 
     for (i = 0, k = 256, m = 512; i < 256; i++, k++, m++) {
         f32 y = 1.164f * (f32)(i - 16) + 0.5f;
-        t[i][3] = y;
-        t[i][2] = y;
-        t[i][1] = y;
-        t[k][3] = 2.017f * (f32)(i - 128) + 0.5f;
-        t[k][2] = -0.392f * (f32)(i - 128) + 0.5f;
-        t[k][1] = 0.0f;
-        t[k][0] = 0.0f;
-        t[m][3] = 0.0f;
-        t[m][2] = -0.813f * (f32)(i - 128) + 0.5f;
-        t[m][1] = 1.596f * (f32)(i - 128) + 0.5f;
-        t[m][0] = 0.0f;
+        t[i][CFT_BLUE] = y;
+        t[i][CFT_GREEN] = y;
+        t[i][CFT_RED] = y;
+        t[k][CFT_BLUE] = 2.017f * (f32)(i - 128) + 0.5f;
+        t[k][CFT_GREEN] = -0.392f * (f32)(i - 128) + 0.5f;
+        t[k][CFT_RED] = 0.0f;
+        t[k][CFT_ALPHA] = 0.0f;
+        t[m][CFT_BLUE] = 0.0f;
+        t[m][CFT_GREEN] = -0.813f * (f32)(i - 128) + 0.5f;
+        t[m][CFT_RED] = 1.596f * (f32)(i - 128) + 0.5f;
+        t[m][CFT_ALPHA] = 0.0f;
     }
 
     scale = 255.0f / (f32)(hi - lo);
-    if (mode == 1) {
+    if (reverse == 1) {
         for (i = 0, j = 255; i < 256; i++, j--) {
             if (i < lo) {
-                tbl[i * 4] = 255.0f;
+                t[i][CFT_ALPHA] = 255.0f;
             } else if (i > hi) {
-                tbl[i * 4] = 0.0f;
+                t[i][CFT_ALPHA] = 0.0f;
             } else {
-                tbl[i * 4] = scale * (f32)(hi - j);
+                t[i][CFT_ALPHA] = scale * (f32)(hi - j);
             }
         }
     } else {
         for (i = 0; i < 256; i++) {
             if (i < lo) {
-                tbl[i * 4] = 0.0f;
+                t[i][CFT_ALPHA] = 0.0f;
             } else if (i > hi) {
-                tbl[i * 4] = 255.0f;
+                t[i][CFT_ALPHA] = 255.0f;
             } else {
-                tbl[i * 4] = scale * (f32)(i - lo);
+                t[i][CFT_ALPHA] = scale * (f32)(i - lo);
             }
         }
     }
 }
-
-/* --- rel/movie_module/fn_12_3C17C.c --- */
-/* --- rel/movie_module/fn_12_3C17C.c --- */
-/* --- rel/movie_module/fn_12_3C17C.c --- */
-typedef struct CFTYcc420Planar {
-    const u8 *y;
-    const u8 *cb;
-    const u8 *cr;
-    s32 y_stride;
-    s32 cb_stride;
-    s32 cr_stride;
-} CFTYcc420Planar;
 
 /* CRI CFT/GC: Ycc420 planar -> Y8 + C44 tiles (CFT_Ycc420plnToY84C44 in CRI's library). The luma plane
  * becomes 8x4 tiles (four 8-byte rows per tile), the two chroma planes become tiles of four rows of two
@@ -356,7 +194,6 @@ void fn_12_3C17C(const CFTYcc420Planar *src, u8 *dst_y, register u32 *c_output, 
     }
 }
 
-/* --- rel/movie_module/fn_12_3C4A8.c --- */
 typedef struct CFTYcc422Output {
     u8 *data;
     u32 width;
@@ -632,7 +469,6 @@ void fn_12_3C4A8(const CFTYcc420Planar *src, CFTYcc422Output *dst, const u32 *y_
     }
 }
 
-/* --- rel/movie_module/fn_12_3C8CC.c --- */
 /* CRI CFT/GC: Ycc420 planar -> Ycc422 (YUYV) packed. Each pass of the outer loop converts two luma rows,
  * which share one chroma row, into two output rows; the inner loop consumes two words of Cb and Cr and
  * four words of each luma row (16 pixels) per iteration. The packing itself is the inline-assembly kernel
@@ -737,5 +573,762 @@ void fn_12_3C8CC(const CFTYcc420Planar *src, CFTYcc422Output *dst) {
         y1 += y_skip;
         cb += c_skip;
         cr += c_skip;
+    }
+}
+
+/* CRI YCC420 to ARGB8888. Both converters program GQR4 for quantized
+ * paired stores and clear destination cache lines with dcbz. Retain the
+ * verified instruction streams, including the still-unrecovered C loops.
+ * This variant uses the caller's conversion table. */
+asm void fn_12_3CB74(const CFTYcc420Planar *src, CFTArgb8888Output *dst, const CFTArgbTable *table) {
+    nofralloc
+    stwu r1, -0x150(r1)
+    stfd f31, 0x140(r1)
+    psq_st f31, 0x148(r1), 0, 0
+    stfd f30, 0x130(r1)
+    psq_st f30, 0x138(r1), 0, 0
+    stfd f29, 0x120(r1)
+    psq_st f29, 0x128(r1), 0, 0
+    stfd f28, 0x110(r1)
+    psq_st f28, 0x118(r1), 0, 0
+    stfd f27, 0x100(r1)
+    psq_st f27, 0x108(r1), 0, 0
+    stfd f26, 0xf0(r1)
+    psq_st f26, 0xf8(r1), 0, 0
+    stfd f25, 0xe0(r1)
+    psq_st f25, 0xe8(r1), 0, 0
+    stfd f24, 0xd0(r1)
+    psq_st f24, 0xd8(r1), 0, 0
+    stfd f23, 0xc0(r1)
+    psq_st f23, 0xc8(r1), 0, 0
+    stfd f22, 0xb0(r1)
+    psq_st f22, 0xb8(r1), 0, 0
+    stfd f21, 0xa0(r1)
+    psq_st f21, 0xa8(r1), 0, 0
+    stfd f20, 0x90(r1)
+    psq_st f20, 0x98(r1), 0, 0
+    stfd f19, 0x80(r1)
+    psq_st f19, 0x88(r1), 0, 0
+    stfd f18, 0x70(r1)
+    psq_st f18, 0x78(r1), 0, 0
+    stmw r15, 0x2c(r1)
+    li r0, 0x4
+    addi r7, r5, 0x1000
+    oris r0, r0, 0x4
+    addi r8, r5, 0x2000
+    mtspr 916, r0
+    lwz r12, 0xc(r3)
+    lwz r18, 0x0(r4)
+    li r17, 0x0
+    srawi r0, r12, 2
+    lwz r6, 0x4(r3)
+    lwz r9, 0xc(r4)
+    addze r0, r0
+    lwz r10, 0x8(r4)
+    mr r19, r18
+    stw r0, 0xc(r1)
+    mr r0, r6
+    srawi r6, r10, 2
+    lwz r11, 0x10(r3)
+    lwz r4, 0x8(r3)
+    subf r9, r12, r9
+    lwz r16, 0x0(r3)
+    srwi r10, r12, 2
+    mr r3, r4
+    addze r4, r6
+    stw r4, 0x8(r1)
+    li r4, 0x0
+    srwi r15, r11, 1
+    addi r18, r18, 0x20
+    stw r4, 0x10(r1)
+    extlwi r6, r9, 28, 2
+    mulli r4, r10, 0xc
+    slwi r12, r10, 2
+    slwi r11, r10, 3
+    stw r4, 0x18(r1)
+    slwi r4, r15, 1
+    stw r4, 0x14(r1)
+    slwi r4, r15, 2
+    stw r4, 0x1c(r1)
+    slwi r4, r6, 2
+    stw r4, 0x20(r1)
+    b table_check_row
+table_row:
+    lwz r9, 0x14(r1)
+    mr r6, r0
+    lwz r15, 0xc(r1)
+    mr r4, r3
+    add r10, r9, r3
+    add r9, r9, r0
+    mtctr r15
+    cmpwi r15, 0x0
+    ble table_next_row
+table_tile:
+    lwz r25, 0x0(r16)
+    lhz r15, 0x0(r6)
+    lhz r27, 0x0(r4)
+    dcbz r19, r17
+    dcbz r18, r17
+    rlwinm r20, r25, 12, 20, 27
+    clrlslwi r30, r25, 24, 4
+    rlwinm r22, r27, 28, 20, 27
+    add r22, r8, r22
+    rlwinm r24, r25, 20, 20, 27
+    rlwinm r26, r25, 28, 20, 27
+    add r21, r5, r20
+    add r25, r5, r24
+    clrlslwi r27, r27, 24, 4
+    add r28, r8, r27
+    rlwinm r23, r15, 28, 20, 27
+    add r23, r7, r23
+    clrlslwi r27, r15, 24, 4
+    add r29, r7, r27
+    add r31, r5, r30
+    add r27, r5, r26
+    lfs f6, 0x4(r21)
+    lfs f7, 0x4(r25)
+    lfs f12, 0x4(r22)
+    ps_merge11 f1, f6, f7
+    lfs f10, 0xc(r23)
+    lfs f31, 0x8(r22)
+    lfs f30, 0x8(r23)
+    lfs f8, 0x4(r27)
+    ps_add f27, f1, f12
+    lfs f9, 0x4(r31)
+    ps_add f31, f31, f30
+    lfsx f0, r5, r20
+    ps_add f23, f1, f10
+    lfs f29, 0x8(r28)
+    lfs f28, 0x8(r29)
+    ps_add f25, f1, f31
+    ps_merge11 f2, f8, f9
+    lfs f13, 0x4(r28)
+    ps_add f29, f29, f28
+    lfs f11, 0xc(r29)
+    ps_merge00 f19, f25, f23
+    lfsx f3, r5, r24
+    ps_merge10 f21, f0, f27
+    lfsx f4, r5, r26
+    ps_add f26, f2, f13
+    lfsx f5, r5, r30
+    ps_add f22, f2, f11
+    ps_add f24, f2, f29
+    ps_merge10 f20, f4, f26
+    ps_merge11 f27, f3, f27
+    ps_merge00 f18, f24, f22
+    ps_merge11 f26, f5, f26
+    ps_merge11 f23, f25, f23
+    ps_merge11 f22, f24, f22
+    psq_st f21, 0x0(r19), 0, 4
+    psq_st f27, 0x2(r19), 0, 4
+    psq_st f20, 0x4(r19), 0, 4
+    psq_st f26, 0x6(r19), 0, 4
+    psq_st f19, 0x0(r18), 0, 4
+    psq_st f23, 0x2(r18), 0, 4
+    psq_st f18, 0x4(r18), 0, 4
+    psq_st f22, 0x6(r18), 0, 4
+    extrwi r24, r15, 8, 16
+    lwzx r25, r16, r12
+    lfs f12, 0x4(r22)
+    rlwinm r20, r25, 12, 20, 27
+    lfs f10, 0xc(r23)
+    add r15, r5, r20
+    lfsx f0, r5, r20
+    lfs f6, 0x4(r15)
+    extrwi r15, r25, 8, 8
+    lfs f31, 0x8(r22)
+    slwi r23, r15, 4
+    slwi r21, r24, 4
+    add r15, r5, r23
+    rlwinm r22, r25, 28, 20, 27
+    lfs f7, 0x4(r15)
+    clrlslwi r20, r25, 24, 4
+    add r24, r7, r21
+    add r21, r5, r22
+    ps_merge11 f1, f6, f7
+    add r15, r5, r20
+    lfs f30, 0x8(r24)
+    lfs f8, 0x4(r21)
+    lfs f9, 0x4(r15)
+    ps_add f31, f31, f30
+    ps_add f27, f1, f12
+    lfs f29, 0x8(r28)
+    lfs f28, 0x8(r29)
+    ps_merge11 f2, f8, f9
+    lfs f13, 0x4(r28)
+    ps_add f29, f29, f28
+    lfs f11, 0xc(r29)
+    ps_merge10 f21, f0, f27
+    lfsx f3, r5, r23
+    ps_add f26, f2, f13
+    lfsx f4, r5, r22
+    ps_add f25, f1, f31
+    lfsx f5, r5, r20
+    ps_add f23, f1, f10
+    ps_merge10 f20, f4, f26
+    ps_add f24, f2, f29
+    ps_add f22, f2, f11
+    ps_merge00 f19, f25, f23
+    ps_merge11 f27, f3, f27
+    ps_merge00 f18, f24, f22
+    ps_merge11 f26, f5, f26
+    ps_merge11 f23, f25, f23
+    ps_merge11 f22, f24, f22
+    psq_st f21, 0x8(r19), 0, 4
+    psq_st f27, 0xa(r19), 0, 4
+    psq_st f20, 0xc(r19), 0, 4
+    psq_st f26, 0xe(r19), 0, 4
+    psq_st f19, 0x8(r18), 0, 4
+    psq_st f23, 0xa(r18), 0, 4
+    psq_st f18, 0xc(r18), 0, 4
+    psq_st f22, 0xe(r18), 0, 4
+    add r16, r16, r11
+    lwz r25, 0x0(r16)
+    lhz r15, 0x0(r9)
+    rlwinm r29, r25, 12, 20, 27
+    rlwinm r28, r25, 20, 20, 27
+    rlwinm r23, r25, 28, 20, 27
+    lhz r27, 0x0(r10)
+    rlwinm r20, r15, 28, 20, 27
+    add r24, r5, r29
+    add r20, r7, r20
+    rlwinm r21, r27, 28, 20, 27
+    add r21, r8, r21
+    add r26, r5, r28
+    add r22, r5, r23
+    lfs f6, 0x4(r24)
+    lfsx f0, r5, r29
+    clrlwi r24, r15, 24
+    lfs f12, 0x4(r21)
+    clrlwi r29, r27, 24
+    lfs f10, 0xc(r20)
+    lfs f31, 0x8(r21)
+    lfs f30, 0x8(r20)
+    lfs f7, 0x4(r26)
+    lfsx f3, r5, r28
+    lfs f8, 0x4(r22)
+    lfsx f4, r5, r23
+    clrlslwi r23, r25, 24, 4
+    slwi r22, r29, 4
+    add r25, r8, r22
+    ps_merge11 f1, f6, f7
+    slwi r24, r24, 4
+    add r22, r5, r23
+    add r24, r7, r24
+    lfs f9, 0x4(r22)
+    ps_add f27, f1, f12
+    ps_add f31, f31, f30
+    lfs f29, 0x8(r25)
+    lfs f28, 0x8(r24)
+    ps_merge11 f2, f8, f9
+    lfs f13, 0x4(r25)
+    ps_add f29, f29, f28
+    lfs f11, 0xc(r24)
+    ps_add f26, f2, f13
+    ps_merge10 f21, f0, f27
+    lfsx f5, r5, r23
+    ps_add f25, f1, f31
+    ps_add f23, f1, f10
+    ps_merge10 f20, f4, f26
+    ps_add f24, f2, f29
+    ps_add f22, f2, f11
+    ps_merge00 f19, f25, f23
+    ps_merge11 f27, f3, f27
+    ps_merge00 f18, f24, f22
+    ps_merge11 f26, f5, f26
+    ps_merge11 f23, f25, f23
+    ps_merge11 f22, f24, f22
+    psq_st f21, 0x10(r19), 0, 4
+    psq_st f27, 0x12(r19), 0, 4
+    psq_st f20, 0x14(r19), 0, 4
+    psq_st f26, 0x16(r19), 0, 4
+    psq_st f19, 0x10(r18), 0, 4
+    psq_st f23, 0x12(r18), 0, 4
+    psq_st f18, 0x14(r18), 0, 4
+    psq_st f22, 0x16(r18), 0, 4
+    clrlslwi r22, r27, 24, 4
+    add r24, r8, r22
+    clrlslwi r15, r15, 24, 4
+    lwzx r25, r16, r12
+    add r23, r7, r15
+    lfs f12, 0x4(r21)
+    rlwinm r30, r25, 12, 20, 27
+    rlwinm r28, r25, 20, 20, 27
+    clrlslwi r22, r25, 24, 4
+    rlwinm r26, r25, 28, 20, 27
+    add r29, r5, r30
+    add r27, r5, r28
+    add r25, r5, r26
+    add r15, r5, r22
+    lfs f6, 0x4(r29)
+    lfs f7, 0x4(r27)
+    lfs f31, 0x8(r21)
+    ps_merge11 f1, f6, f7
+    lfs f30, 0x8(r20)
+    lfs f10, 0xc(r20)
+    ps_add f31, f31, f30
+    lfs f8, 0x4(r25)
+    lfs f9, 0x4(r15)
+    lfs f29, 0x8(r24)
+    ps_add f27, f1, f12
+    lfs f28, 0x8(r23)
+    lfsx f0, r5, r30
+    ps_merge11 f2, f8, f9
+    ps_add f29, f29, f28
+    lfs f13, 0x4(r24)
+    lfs f11, 0xc(r23)
+    ps_add f25, f1, f31
+    ps_add f23, f1, f10
+    lfsx f3, r5, r28
+    ps_merge10 f21, f0, f27
+    lfsx f4, r5, r26
+    ps_add f26, f2, f13
+    lfsx f5, r5, r22
+    ps_merge00 f19, f25, f23
+    ps_add f24, f2, f29
+    ps_add f22, f2, f11
+    ps_merge10 f20, f4, f26
+    ps_merge11 f27, f3, f27
+    ps_merge00 f18, f24, f22
+    ps_merge11 f26, f5, f26
+    ps_merge11 f23, f25, f23
+    ps_merge11 f22, f24, f22
+    psq_st f21, 0x18(r19), 0, 4
+    psq_st f27, 0x1a(r19), 0, 4
+    psq_st f20, 0x1c(r19), 0, 4
+    psq_st f26, 0x1e(r19), 0, 4
+    psq_st f19, 0x18(r18), 0, 4
+    psq_st f23, 0x1a(r18), 0, 4
+    psq_st f18, 0x1c(r18), 0, 4
+    psq_st f22, 0x1e(r18), 0, 4
+    addi r16, r16, 0x4
+    addi r18, r18, 0x40
+    subf r16, r11, r16
+    addi r6, r6, 0x2
+    addi r9, r9, 0x2
+    addi r4, r4, 0x2
+    addi r10, r10, 0x2
+    addi r19, r19, 0x40
+    bdnz table_tile
+table_next_row:
+    lwz r4, 0x18(r1)
+    add r16, r16, r4
+    lwz r4, 0x1c(r1)
+    add r0, r0, r4
+    add r3, r3, r4
+    lwz r4, 0x20(r1)
+    add r19, r19, r4
+    add r18, r18, r4
+    lwz r4, 0x10(r1)
+    addi r4, r4, 0x1
+    stw r4, 0x10(r1)
+table_check_row:
+    lwz r6, 0x10(r1)
+    lwz r4, 0x8(r1)
+    cmpw r6, r4
+    blt table_row
+    psq_l f31, 0x148(r1), 0, 0
+    lfd f31, 0x140(r1)
+    psq_l f30, 0x138(r1), 0, 0
+    lfd f30, 0x130(r1)
+    psq_l f29, 0x128(r1), 0, 0
+    lfd f29, 0x120(r1)
+    psq_l f28, 0x118(r1), 0, 0
+    lfd f28, 0x110(r1)
+    psq_l f27, 0x108(r1), 0, 0
+    lfd f27, 0x100(r1)
+    psq_l f26, 0xf8(r1), 0, 0
+    lfd f26, 0xf0(r1)
+    psq_l f25, 0xe8(r1), 0, 0
+    lfd f25, 0xe0(r1)
+    psq_l f24, 0xd8(r1), 0, 0
+    lfd f24, 0xd0(r1)
+    psq_l f23, 0xc8(r1), 0, 0
+    lfd f23, 0xc0(r1)
+    psq_l f22, 0xb8(r1), 0, 0
+    lfd f22, 0xb0(r1)
+    psq_l f21, 0xa8(r1), 0, 0
+    lfd f21, 0xa0(r1)
+    psq_l f20, 0x98(r1), 0, 0
+    lfd f20, 0x90(r1)
+    psq_l f19, 0x88(r1), 0, 0
+    lfd f19, 0x80(r1)
+    psq_l f18, 0x78(r1), 0, 0
+    lfd f18, 0x70(r1)
+    lmw r15, 0x2c(r1)
+    addi r1, r1, 0x150
+    blr
+}
+
+extern f32 lbl_12_bss_1CC80[256];
+
+/* The second converter uses the five static tables initialized below.
+ * Its alpha load relocates to the shared 255.0f literal, 0x58 bytes
+ * from the CFT banner in this object's read-only section. */
+#define CFT_ALPHA_OFFSET 0x58
+asm void fn_12_3D144(const CFTYcc420Planar *src, CFTArgb8888Output *dst) {
+    nofralloc
+    stwu r1, -0x120(r1)
+    stfd f31, 0x110(r1)
+    psq_st f31, 0x118(r1), 0, 0
+    stfd f30, 0x100(r1)
+    psq_st f30, 0x108(r1), 0, 0
+    stfd f29, 0xf0(r1)
+    psq_st f29, 0xf8(r1), 0, 0
+    stfd f28, 0xe0(r1)
+    psq_st f28, 0xe8(r1), 0, 0
+    stfd f27, 0xd0(r1)
+    psq_st f27, 0xd8(r1), 0, 0
+    stfd f26, 0xc0(r1)
+    psq_st f26, 0xc8(r1), 0, 0
+    stfd f25, 0xb0(r1)
+    psq_st f25, 0xb8(r1), 0, 0
+    stfd f24, 0xa0(r1)
+    psq_st f24, 0xa8(r1), 0, 0
+    stfd f23, 0x90(r1)
+    psq_st f23, 0x98(r1), 0, 0
+    stfd f22, 0x80(r1)
+    psq_st f22, 0x88(r1), 0, 0
+    stfd f21, 0x70(r1)
+    psq_st f21, 0x78(r1), 0, 0
+    stmw r15, 0x2c(r1)
+    li r0, 0x4
+    lis r5, lbl_12_rodata_2E10+CFT_ALPHA_OFFSET@ha
+    lis r6, lbl_12_bss_1CC80@ha
+    lfs f21, lbl_12_rodata_2E10+CFT_ALPHA_OFFSET@l(r5)
+    oris r0, r0, 0x4
+    addi r8, r6, lbl_12_bss_1CC80@l
+    mtspr 916, r0
+    lwz r6, 0xc(r3)
+    li r29, 0x0
+    lwz r7, 0x0(r4)
+    li r22, 0x0
+    srawi r0, r6, 2
+    lwz r5, 0xc(r4)
+    addze r0, r0
+    lwz r21, 0x4(r3)
+    stw r0, 0xc(r1)
+    subf r5, r6, r5
+    lwz r0, 0x8(r4)
+    mr r31, r7
+    lwz r4, 0x10(r3)
+    addi r30, r7, 0x20
+    srawi r0, r0, 2
+    lwz r20, 0x8(r3)
+    addze r0, r0
+    lwz r28, 0x0(r3)
+    stw r0, 0x8(r1)
+    srwi r3, r6, 2
+    srwi r10, r4, 1
+    extlwi r12, r5, 28, 2
+    mulli r0, r3, 0xc
+    slwi r4, r3, 2
+    addi r11, r8, 0x1000
+    addi r9, r8, 0x0
+    stw r0, 0x10(r1)
+    addi r7, r8, 0x800
+    addi r6, r8, 0x400
+    addi r5, r8, 0xc00
+    slwi r8, r10, 2
+    slwi r3, r3, 3
+    stw r8, 0x14(r1)
+    slwi r8, r12, 2
+    slwi r0, r10, 1
+    stw r8, 0x18(r1)
+    b static_check_row
+static_row:
+    lwz r8, 0xc(r1)
+    mr r27, r21
+    mr r26, r20
+    add r18, r0, r20
+    add r19, r0, r21
+    mtctr r8
+    cmpwi r8, 0x0
+    ble static_next_row
+static_tile:
+    lwz r25, 0x0(r28)
+    lhz r24, 0x0(r27)
+    lhz r23, 0x0(r26)
+    dcbz r31, r29
+    dcbz r30, r29
+    rlwinm r12, r25, 10, 22, 29
+    rlwinm r10, r23, 26, 22, 29
+    rlwinm r8, r24, 26, 22, 29
+    clrlslwi r23, r23, 24, 2
+    clrlslwi r17, r24, 24, 2
+    rlwinm r15, r25, 18, 22, 29
+    rlwinm r16, r25, 26, 22, 29
+    clrlslwi r25, r25, 24, 2
+    lfsx f0, r11, r12
+    lfsx f3, r11, r15
+    lfsx f8, r9, r10
+    ps_merge11 f1, f0, f3
+    lfsx f6, r7, r8
+    lfsx f10, r6, r10
+    lfsx f11, r5, r8
+    ps_add f31, f1, f8
+    lfsx f4, r11, r16
+    lfsx f5, r11, r25
+    ps_add f10, f10, f11
+    lfsx f12, r6, r23
+    ps_add f27, f1, f6
+    lfsx f13, r5, r17
+    ps_add f29, f1, f10
+    ps_merge10 f25, f21, f31
+    lfsx f9, r9, r23
+    ps_merge11 f2, f4, f5
+    lfsx f7, r7, r17
+    ps_add f12, f12, f13
+    ps_merge00 f23, f29, f27
+    ps_add f30, f2, f9
+    ps_add f28, f2, f12
+    ps_add f26, f2, f7
+    ps_merge10 f24, f21, f30
+    ps_merge11 f31, f21, f31
+    ps_merge00 f22, f28, f26
+    ps_merge11 f30, f21, f30
+    ps_merge11 f27, f29, f27
+    ps_merge11 f26, f28, f26
+    psq_st f25, 0x0(r31), 0, 4
+    psq_st f31, 0x2(r31), 0, 4
+    psq_st f24, 0x4(r31), 0, 4
+    psq_st f30, 0x6(r31), 0, 4
+    psq_st f23, 0x0(r30), 0, 4
+    psq_st f27, 0x2(r30), 0, 4
+    psq_st f22, 0x4(r30), 0, 4
+    psq_st f26, 0x6(r30), 0, 4
+    clrlwi r16, r24, 24
+    lwzx r25, r28, r4
+    lfsx f8, r9, r10
+    rlwinm r15, r25, 10, 22, 29
+    rlwinm r12, r25, 18, 22, 29
+    lfsx f10, r6, r10
+    extrwi r10, r25, 8, 16
+    lfsx f0, r11, r15
+    lfsx f6, r7, r8
+    lfsx f11, r5, r8
+    lfsx f3, r11, r12
+    ps_merge11 f1, f0, f3
+    slwi r12, r10, 2
+    slwi r10, r16, 2
+    clrlslwi r8, r25, 24, 2
+    lfsx f4, r11, r12
+    ps_add f10, f10, f11
+    lfsx f5, r11, r8
+    ps_add f31, f1, f8
+    lfsx f12, r6, r23
+    ps_add f29, f1, f10
+    lfsx f13, r5, r10
+    ps_add f27, f1, f6
+    ps_merge10 f25, f21, f31
+    ps_merge11 f2, f4, f5
+    lfsx f9, r9, r23
+    ps_add f12, f12, f13
+    lfsx f7, r7, r10
+    ps_merge00 f23, f29, f27
+    ps_add f30, f2, f9
+    ps_add f28, f2, f12
+    ps_add f26, f2, f7
+    ps_merge10 f24, f21, f30
+    ps_merge11 f31, f21, f31
+    ps_merge00 f22, f28, f26
+    ps_merge11 f30, f21, f30
+    ps_merge11 f27, f29, f27
+    ps_merge11 f26, f28, f26
+    psq_st f25, 0x8(r31), 0, 4
+    psq_st f31, 0xa(r31), 0, 4
+    psq_st f24, 0xc(r31), 0, 4
+    psq_st f30, 0xe(r31), 0, 4
+    psq_st f23, 0x8(r30), 0, 4
+    psq_st f27, 0xa(r30), 0, 4
+    psq_st f22, 0xc(r30), 0, 4
+    psq_st f26, 0xe(r30), 0, 4
+    add r28, r28, r3
+    lwz r25, 0x0(r28)
+    lhz r24, 0x0(r19)
+    lhz r23, 0x0(r18)
+    rlwinm r17, r25, 10, 22, 29
+    rlwinm r12, r24, 26, 22, 29
+    clrlslwi r8, r24, 24, 2
+    rlwinm r24, r23, 26, 22, 29
+    clrlslwi r10, r23, 24, 2
+    rlwinm r23, r25, 18, 22, 29
+    rlwinm r16, r25, 26, 22, 29
+    clrlslwi r15, r25, 24, 2
+    lfsx f0, r11, r17
+    lfsx f3, r11, r23
+    lfsx f8, r9, r24
+    ps_merge11 f1, f0, f3
+    lfsx f6, r7, r12
+    lfsx f10, r6, r24
+    lfsx f11, r5, r12
+    ps_add f31, f1, f8
+    lfsx f4, r11, r16
+    lfsx f5, r11, r15
+    ps_add f10, f10, f11
+    lfsx f12, r6, r10
+    ps_add f27, f1, f6
+    lfsx f13, r5, r8
+    ps_add f29, f1, f10
+    ps_merge10 f25, f21, f31
+    lfsx f9, r9, r10
+    ps_merge11 f2, f4, f5
+    lfsx f7, r7, r8
+    ps_add f12, f12, f13
+    ps_merge00 f23, f29, f27
+    ps_add f30, f2, f9
+    ps_add f28, f2, f12
+    ps_add f26, f2, f7
+    ps_merge10 f24, f21, f30
+    ps_merge11 f31, f21, f31
+    ps_merge00 f22, f28, f26
+    ps_merge11 f30, f21, f30
+    ps_merge11 f27, f29, f27
+    ps_merge11 f26, f28, f26
+    psq_st f25, 0x10(r31), 0, 4
+    psq_st f31, 0x12(r31), 0, 4
+    psq_st f24, 0x14(r31), 0, 4
+    psq_st f30, 0x16(r31), 0, 4
+    psq_st f23, 0x10(r30), 0, 4
+    psq_st f27, 0x12(r30), 0, 4
+    psq_st f22, 0x14(r30), 0, 4
+    psq_st f26, 0x16(r30), 0, 4
+    lwzx r25, r28, r4
+    lfsx f8, r9, r24
+    rlwinm r16, r25, 10, 22, 29
+    rlwinm r15, r25, 18, 22, 29
+    lfsx f0, r11, r16
+    rlwinm r16, r25, 26, 22, 29
+    lfsx f3, r11, r15
+    clrlslwi r15, r25, 24, 2
+    lfsx f10, r6, r24
+    ps_merge11 f1, f0, f3
+    lfsx f11, r5, r12
+    lfsx f4, r11, r16
+    lfsx f5, r11, r15
+    ps_add f10, f10, f11
+    ps_add f31, f1, f8
+    lfsx f6, r7, r12
+    ps_merge11 f2, f4, f5
+    lfsx f9, r9, r10
+    ps_add f29, f1, f10
+    lfsx f7, r7, r8
+    ps_add f27, f1, f6
+    lfsx f12, r6, r10
+    lfsx f13, r5, r8
+    ps_add f30, f2, f9
+    ps_merge10 f25, f21, f31
+    ps_add f12, f12, f13
+    ps_merge10 f24, f21, f30
+    ps_merge00 f23, f29, f27
+    ps_add f28, f2, f12
+    ps_add f26, f2, f7
+    ps_merge11 f31, f21, f31
+    ps_merge11 f30, f21, f30
+    ps_merge00 f22, f28, f26
+    ps_merge11 f27, f29, f27
+    ps_merge11 f26, f28, f26
+    psq_st f25, 0x18(r31), 0, 4
+    psq_st f31, 0x1a(r31), 0, 4
+    psq_st f24, 0x1c(r31), 0, 4
+    psq_st f30, 0x1e(r31), 0, 4
+    psq_st f23, 0x18(r30), 0, 4
+    psq_st f27, 0x1a(r30), 0, 4
+    psq_st f22, 0x1c(r30), 0, 4
+    psq_st f26, 0x1e(r30), 0, 4
+    addi r28, r28, 0x4
+    subf r28, r3, r28
+    addi r31, r31, 0x40
+    addi r30, r30, 0x40
+    addi r27, r27, 0x2
+    addi r19, r19, 0x2
+    addi r26, r26, 0x2
+    addi r18, r18, 0x2
+    bdnz static_tile
+static_next_row:
+    lwz r8, 0x10(r1)
+    addi r22, r22, 0x1
+    add r28, r28, r8
+    lwz r8, 0x14(r1)
+    add r21, r21, r8
+    add r20, r20, r8
+    lwz r8, 0x18(r1)
+    add r31, r31, r8
+    add r30, r30, r8
+static_check_row:
+    lwz r8, 0x8(r1)
+    cmpw r22, r8
+    blt static_row
+    psq_l f31, 0x118(r1), 0, 0
+    lfd f31, 0x110(r1)
+    psq_l f30, 0x108(r1), 0, 0
+    lfd f30, 0x100(r1)
+    psq_l f29, 0xf8(r1), 0, 0
+    lfd f29, 0xf0(r1)
+    psq_l f28, 0xe8(r1), 0, 0
+    lfd f28, 0xe0(r1)
+    psq_l f27, 0xd8(r1), 0, 0
+    lfd f27, 0xd0(r1)
+    psq_l f26, 0xc8(r1), 0, 0
+    lfd f26, 0xc0(r1)
+    psq_l f25, 0xb8(r1), 0, 0
+    lfd f25, 0xb0(r1)
+    psq_l f24, 0xa8(r1), 0, 0
+    lfd f24, 0xa0(r1)
+    psq_l f23, 0x98(r1), 0, 0
+    lfd f23, 0x90(r1)
+    psq_l f22, 0x88(r1), 0, 0
+    lfd f22, 0x80(r1)
+    psq_l f21, 0x78(r1), 0, 0
+    lfd f21, 0x70(r1)
+    lmw r15, 0x2c(r1)
+    addi r1, r1, 0x120
+    blr
+}
+
+#undef CFT_ALPHA_OFFSET
+
+/* Keep the initializer's existing deferred compilation setting local.
+ * Deferring the entire file emits the assembly routines before the C
+ * converters. The table definitions follow CRI CFT_version/CFT_dummy
+ * and the CC0 MK Deception layout, with reverse BSS emission. */
+#pragma defer_codegen on
+const char *lbl_12_bss_1E080;                             /* CFT_dummy */
+f32 lbl_12_bss_1DC80[256] __attribute__((aligned(32))); /* y__r */
+f32 lbl_12_bss_1D880[256];                                /* cb_g */
+f32 lbl_12_bss_1D480[256];                                /* cb_b */
+f32 lbl_12_bss_1D080[256];                                /* cr_g */
+f32 lbl_12_bss_1CC80[256];  /* cr_r */
+
+const char *lbl_12_data_E98[2] = { lbl_12_rodata_2E10, 0 };
+
+/* CFT_Ycc420plnToArgb8888Init. Loop based on the CC0 Shadow the Hedgehog
+ * reconstruction (src/CRI/cftcnv.c, fn_80409D20).
+ * Builds the five tables of the static YCbCr to RGB conversion, one entry per byte value. */
+void fn_12_3D624(void) {
+    s32 i;
+    f32 *y;
+    f32 *cb_g;
+    f32 *cb_b;
+    f32 *cr_r;
+    f32 *cr_g;
+    s32 level;
+    f32 luma;
+
+    lbl_12_bss_1E080 = lbl_12_data_E98[0];
+    y = lbl_12_bss_1DC80;
+    cb_g = lbl_12_bss_1D880;
+    cb_b = lbl_12_bss_1D480;
+    cr_r = lbl_12_bss_1CC80;
+    cr_g = lbl_12_bss_1D080;
+    for (i = 0; i < 256; i++, y++, cb_g++, cb_b++, cr_r++, cr_g++) {
+        level = i - 16;
+        luma = 1.164f * (f32)level;
+        level = i - 128;
+        *y = luma;
+        *cb_g = -0.392f * (f32)level;
+        *cb_b = 2.017f * (f32)level;
+        *cr_r = 1.596f * (f32)level;
+        *cr_g = -0.813f * (f32)level;
     }
 }

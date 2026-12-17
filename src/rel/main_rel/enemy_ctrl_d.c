@@ -1,20 +1,18 @@
 #include "types.h"
+#include "dol/mathutil.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
-#include "dolphin/hw_regs.h"
+#include "game/vec3.h"
+#include "mathutil.h"
+#include "mathutil_vec_cross_prod.h"
+#include "mathutil_vec_distance_sq.h"
 #include "psvec.h"
 #include "dolphin/os/OSTime.h"
 
 typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec;
-
-typedef struct {
     u8 pad_0[0x50];
-    Vec front;
-    Vec up;
+    Vec3 front;
+    Vec3 up;
     f32 unk_68;
     u8 pad_6C[0x18];
     f32 scale;
@@ -50,7 +48,7 @@ typedef struct {
     s16 id;
     s16 unk_6;
     u8 pad_8[0x74];
-    Vec pos;
+    Vec3 pos;
     u8 pad_88[0x54];
     f32 unk_DC;
     u8 pad_E0[0x9C];
@@ -60,7 +58,7 @@ typedef struct {
     u8 pad_188[0x2FC];
     CpuBlock *ai;
 } Machine;
-extern s8 lbl_1_bss_9C[8];
+#include "game/story_progress.h"
 extern u32 lbl_801A63C0;
 extern Progress *fn_1_8627C(s32 index);
 extern void *fn_1_86254(int index);
@@ -74,9 +72,7 @@ extern f32 fn_1_E57E4(void *base);
 extern s16 fn_1_E5430(s16 index);
 extern u32 fn_1_864E8(int index);
 extern f32 fn_1_8652C(int index);
-extern f32 lbl_8006D534(Vec *, Vec *);
-extern f32 lbl_8006D0B4(f32);
-
+extern f32 lbl_8006D534(Vec3 *, Vec3 *);
 /* fzgx:begin fn_1_12F4A8 */
 typedef struct {
     f32 lateral;
@@ -116,59 +112,12 @@ LaneEntry lbl_1_data_40BD8[30] = {
     { 5.0f, 730.0f },
 };
 
-static inline void vec_cross(Vec *a, Vec *b, Vec *out) {
-    f32 ax, ay, az, bx, by, bz;
-    f32 x, y, z;
-
-    ay = a->y;
-    bz = b->z;
-    az = a->z;
-    bx = b->x;
-    by = b->y;
-    ax = a->x;
-    x = ay * bz;
-    y = az * bx;
-    z = ax * by;
-    x -= az * by;
-    y -= ax * bz;
-    z -= ay * bx;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
-
-static inline f32 vec_dist2(Vec *a, Vec *b) {
-    f32 dx;
-    f32 dy;
-    f32 dz;
-    f32 d;
-    f32 bx;
-    f32 by;
-    f32 bz;
-    dx = a->x;
-    dy = a->y;
-    dz = a->z;
-    bx = b->x;
-    by = b->y;
-    bz = b->z;
-    dx -= bx;
-    dy -= by;
-    dz -= bz;
-    d = dx * dx;
-    d += dy * dy;
-    d += dz * dz;
-    return d;
-}
-
-static inline f32 vec_len2(Vec *v) {
-    f32 d;
+static inline f32 vec_sq_len(const Vec3 *v) {
     f32 x = v->x;
     f32 y = v->y;
     f32 z = v->z;
-    d = x * x;
-    d += y * y;
-    d += z * z;
-    return d;
+
+    return mathutil_sum_of_sq_3(x, y, z);
 }
 
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
@@ -184,7 +133,7 @@ static inline void cpu_pedals(CpuBlock *ai, f32 brake, f32 accel) {
     ai->throttle = accel;
 }
 
-static inline void predict_base(Machine *m, Progress *self, f32 factor, Vec *scaled, Vec *out) {
+static inline void predict_base(Machine *m, Progress *self, f32 factor, Vec3 *scaled, Vec3 *out) {
     psvec_scale(&self->front, factor * m->unk_17C, scaled);
     psvec_add(&m->pos, scaled, out);
 }
@@ -230,16 +179,16 @@ void fn_1_12F4A8(Machine *m) {
     s32 ahead30;
     s16 savedId30;
     f64 d;
-    Vec base;
-    Vec scaled;
-    Vec ofs;
-    Vec pt;
-    Vec diff;
-    Vec cross;
+    Vec3 base;
+    Vec3 scaled;
+    Vec3 ofs;
+    Vec3 pt;
+    Vec3 diff;
+    Vec3 cross;
     f32 lookScale; /* compiler-diff device locals, see the case 5-8 header */
     s32 pedalCmp;
 
-    level = lbl_1_bss_9C[1];
+    level = lbl_1_bss_9C.difficulty;
     self = fn_1_8627C(m->id);
     ai = m->ai;
     pad = ((Pad *)fn_1_86254(0));
@@ -285,7 +234,9 @@ void fn_1_12F4A8(Machine *m) {
         /* WARNING: compiler-diff device, not original code: the look-ahead constant remains in a local
          * to preserve the early-load register order. The identity helper and speed copy are gone;
          * prediction and the progress ratio now use real arithmetic helpers. Passing the literal
-         * directly or moving it into predict_base still changes the retail register allocation. */
+         * directly or moving it into predict_base still changes the retail register allocation. A file-level
+         * `static const f32`, a `#define`, or `1.0f / 43.2f` assigned to the local compile the same as the literal
+         * (4 lines of relocation names); the same three passed straight to predict_base leave 46. */
         lookScale = 0.023148148f;
         predict_base(m, self, lookScale, &scaled, &base);
         selfRatio = progress_ratio(self);
@@ -295,23 +246,26 @@ void fn_1_12F4A8(Machine *m) {
          * Kept alive by `#pragma opt_dead_assignments off`, its mfcr is a scheduling barrier during the first
          * schedule (retail loads the 1.0 for throttle only after the look-ahead point is stored); the compare
          * is deleted after register allocation, which also forces the second schedule retail shows. Nothing of
-         * it reaches the object code. The honest form is `cpu_pedals(ai, 0.0f, 1.0f);`. */
+         * it reaches the object code. The honest form is `cpu_pedals(ai, 0.0f, 1.0f);`, which without the pragma and
+         * the compare leaves 44 lines (retail stores both pedals later, between the loads of the look-ahead
+         * code); a clamp of the throttle or brake argument inside cpu_pedals folds away or breaks the other
+         * callers (about 600 lines). */
         pedalCmp = ai->unk_10 < ai->throttle;
         ai->throttle = 1.0f;
         ai->unk_24 = 0.0f;
         ai->lateral = -0.1f;
         for (i = 0; i < fn_1_E5430(2); i++) {
             obj = fn_1_E54A8(2, i);
-            psvec_scale(((Vec *)fn_1_E5750( (u8 *)(void *)(obj))), 2.0f, &ofs);
-            psvec_add(((Vec *)fn_1_E5748( (u8 *)(void *)(obj))), &ofs, &pt);
+            psvec_scale(((Vec3 *)fn_1_E5750( (u8 *)(void *)(obj))), 2.0f, &ofs);
+            psvec_add(((Vec3 *)fn_1_E5748( (u8 *)(void *)(obj))), &ofs, &pt);
             pt.y = 0.00001f + base.y;
-            lensq = vec_dist2(&pt, &base);
+            lensq = mathutil_vec_distance_sq(&pt, &base);
             r = 10.0f + (f32)(fn_1_E57E4(obj) * *fn_1_E5768(obj));
             if (lensq < r * r) {
                 psvec_sub(&pt, &base, &diff);
-                vec_cross(&self->up, &self->front, &cross);
+                mathutil_vec_cross_prod(&self->up, &self->front, &cross);
                 dot = lbl_8006D534(&cross, &diff);
-                len2 = vec_len2(&diff);
+                len2 = vec_sq_len(&diff);
                 r -= lbl_8006D0B4(len2 * (1.0f - dot * dot / len2));
                 pos = self->lateralPosition / self->unk_68;
                 if (dot < 0.0f) {
@@ -711,19 +665,10 @@ void fn_1_12F4A8(Machine *m) {
 /* fzgx:begin fn_1_130B8C */
 void fn_1_130B8C(CpuBlock *ai, Progress *progress) {
     f32 v;
-    struct { f32 value; } clamped;
     u16 t;
 
-    ai->lateralInput = 10.0f * (ai->lateral - progress->lateralPosition / progress->unk_68);
-    v = ai->lateralInput;
-    if (v < -1.0f) {
-        clamped.value = -1.0f;
-    } else if (v > 1.0f) {
-        clamped.value = 1.0f;
-    } else {
-        clamped.value = v;
-    }
-    ai->lateralInput = clamped.value;
+    ai->lateralInput = 10.0f * (ai->lateral - progress_ratio(progress));
+    ai->lateralInput = CLAMP(ai->lateralInput, -1.0f, 1.0f);
     t = progress->angle;
     if (t <= 0x8000) {
         v = t / 2048.0f;
@@ -747,7 +692,6 @@ void fn_1_130C84(Machine *machine) {
     CpuBlock *ai;
     f32 offset;
     f32 spacing = 4.0f;
-    f32 gap;
 
     racer = fn_1_8627C(machine->id);
     player = fn_1_8627C(0);
@@ -764,11 +708,7 @@ void fn_1_130C84(Machine *machine) {
     switch (ai->mode) {
     case 0x23:
     case 0x24:
-        gap = player->distance - 3.0f - racer->distance;
-        {
-            f32 gain = 0.25f;
-            ai->throttle = gap * gain;
-        }
+        ai->throttle = (player->distance - 3.0f - racer->distance) / 4.0f;
         if (ai->throttle > 0.52f) ai->throttle = 0.52f;
         if (ai->throttle < 0.45f) ai->throttle = 0.45f;
         break;

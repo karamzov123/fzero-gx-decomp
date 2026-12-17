@@ -1,43 +1,36 @@
+#include "rel/main_rel/course_background.h"
+#include "game/game_progress.h"
+#include "game/save_data.h"
+#include "game/race_select.h"
+#include "rel/main_rel/bitmap_api.h"
+#include "rel/main_rel/sound_se.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dol/gxutil.h"
+#include "dol/mem_util.h"
+#include "dolphin/os/OSError.h"
 #include "types.h"
 #include "version.h"
 #include "dolphin/gx.h"
+#include "dolphin/GXVert.h"
 #include "rel/sel/globals.h"
 #include "rel/sel/name_entry.h"
 #include "font.h"
 
-extern void fn_1_48140(int value);
 extern u8 fn_1_B7C00(void);
 extern void fn_1_14BD94(void *);
 #include "game/pad.h"
 extern GamePad lbl_1_bss_9F8[4];
-extern u8 lbl_1_bss_8B3A0[0x9f];
-extern void fn_1_A2D84(void *);
 extern void fn_1_14BCBC(void *, u8);
 extern u8 lbl_1_bss_8E51D;
-extern u8 lbl_1_data_2B0D4[];
-extern u8 lbl_1_data_2B144[];
 extern s16 fn_1_12EF24(s16, s16);
 extern s32 fn_1_F89E4(u8);
 extern void fn_1_14A1AC(u8);
 extern void fn_1_14BC40(void);
 extern void fn_1_1554D0(void);
 extern void fn_1_1555B0(u8);
-extern void fn_1_47F74(s32);
 extern void fn_1_15555C(void);
 extern void fn_1_14BD74(void);
-extern s32 lbl_801A66B4;
-extern void fn_1_49410(void);
-extern void fn_1_4955C(f32, f32);
-extern void fn_1_4954C(f32);
-extern void fn_1_495C8(u8);
-extern void fn_1_495B0(u32);
-extern void fn_1_49590(f32);
-extern void fn_1_4966C(f32, f32);
-extern void fn_1_496FC(f32, f32);
-extern void fn_1_4A0D8(const char *);
-extern void fn_1_4AE0C(const char *, ...);
-extern void fn_1_4AEB4(f32);
-extern u32 fn_1_4AEC0(u32);
+#include "game/game_main.h"
 extern void fn_1_4D494(void);
 extern void fn_1_4FD64(void);
 extern void fn_1_50164(void *, f32, f32, f32, f32);
@@ -45,32 +38,11 @@ extern void fn_1_12EF80(u8, s16 *, s16 *);
 extern void fn_1_FA1D8(s16, s16, void *);
 extern int fn_1_B7E98(int);
 extern void fn_1_F7954(void);
-extern void fn_80008BA8(void *, const void *, u32);
-extern void OSPanic(const char *, int, const char *, ...);
 extern void fn_1_B7CE4(int, void *);
 extern void fn_1_AA6D8(int, int, void *);
-extern void GXBegin(u32, u32, u32);
 extern void GXSetTevColor(s32, void *);
-extern void fn_8007245C(u32);
-extern void fn_80072864(u32);
-extern void fn_800728A8(s32, s32, s32, s32);
-extern void fn_80072AB0(s32, s32, s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072CC4(s32, s32, s32, s32, s32);
-extern void fn_80072D64(s32, s32, s32, s32, u8, s32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_800734A8(u32, s32, s32, s32);
-extern void fn_80073678(u32);
-extern void fn_80073C6C(s32);
-extern void fn_80074660(u32);
-extern void fn_80074788(u32);
-extern void fn_800747D0(u32, u32, s32, s32, u32, s32, s32);
-extern void fn_80074918(u8, s32, u8);
-
-extern u8 lbl_1_bss_7F0C0[];
 extern u32 lbl_1_bss_718C0;
-extern u8 lbl_1_bss_718E0;
-extern FontDrawPacket lbl_1_rodata_26F8;
+
 
 typedef struct { u8 r, g, b, a; } Color;
 extern Color fn_800081C8(Color, Color, f32);
@@ -85,11 +57,6 @@ void fn_10_261E4(s32 arg0, u8 arg1);
 void fn_10_26424(void);
 u8 fn_10_26434(void);
 void fn_10_26554(void);
-
-typedef struct {
-    u8 pad[0x8c];
-    s16 value;
-} NameEntryState;
 
 typedef struct {
     s16 v[14];
@@ -161,13 +128,13 @@ u8 lbl_10_bss_55CE1;
 u8 lbl_10_bss_55CE2 __attribute__((aligned(2)));
 
 void fn_10_25E1C(void) {
-    NameEntryState *state = (NameEntryState *)&lbl_1_bss_8B3A0;
+    RaceSelect *state = &lbl_1_bss_8B3A0;
     s32 i;
     s16 result;
 
     for (i = 0; i < 6; i++) {
-        result = fn_1_12EF24(state->value, i);
-        if (state->value == 5) {
+        result = fn_1_12EF24(state->group, i);
+        if (state->group == 5) {
             if (i == 5) {
                 if (fn_1_F89E4(0) == 0) {
                     goto set_neg; // shared tail: retail merges both -1 arms
@@ -191,7 +158,7 @@ void fn_10_25E1C(void) {
     if (result != -1) {
         lbl_10_bss_55CE0 = result;
     } else {
-        lbl_10_bss_55CE0 = fn_1_12EF24(state->value, 0);
+        lbl_10_bss_55CE0 = fn_1_12EF24(state->group, 0);
     }
 
     fn_1_14A1AC(lbl_1_bss_8E51D);
@@ -203,7 +170,7 @@ void fn_10_25E1C(void) {
     fn_1_47F74(0x99);
 
     for (i = 0; i < 6; i++) {
-        result = fn_1_12EF24(state->value, i);
+        result = fn_1_12EF24(state->group, i);
         if (result != -1) {
             u8 key = lbl_1_data_2B0D4[result];
             SndTable table = {{0xB5, 0xB6, 0xAD, 0xB3, 0xB8, 0xB2, 0xB1, 0xAE, 0xB4, 0xB9, 0xB0, 0xAF, 0xB7, -1}};
@@ -240,20 +207,20 @@ u8 fn_10_26000(void) {
     flags = lbl_1_bss_9F8[0].pressed.buttons;
     if (((flags >> 11) & 1) != 0) {
         // fzgx-allow: A1 target hardware address
-        fn_1_A2D84((void *)0xA9011100); // fzgx-allow: A2 target hardware address
+        sound_se_play(0xA9011100);
         fn_10_26424();
         lbl_10_bss_55CE1 = 1;
     }
-    fn_1_14BCBC(&lbl_10_bss_55CE0, lbl_1_bss_8B3A0[0x9e]);
+    fn_1_14BCBC(&lbl_10_bss_55CE0, lbl_1_bss_8B3A0.port);
     return 0;
 }
 
 void fn_10_260D4(void) {
-    NameEntryState *state = (NameEntryState *)&lbl_1_bss_8B3A0;
+    RaceSelect *state = &lbl_1_bss_8B3A0;
     s32 i;
 
     for (i = 5; i >= 0; i--) {
-        s16 result = fn_1_12EF24(state->value, i);
+        s16 result = fn_1_12EF24(state->group, i);
         if (result != -1) {
             u8 key = lbl_1_data_2B0D4[result];
             SndTable table = {{0xB5, 0xB6, 0xAD, 0xB3, 0xB8, 0xB2, 0xB1, 0xAE, 0xB4, 0xB9, 0xB0, 0xAF, 0xB7, -1}};
@@ -353,7 +320,7 @@ u8 fn_10_26434(void) {
         (lbl_1_bss_9F8[0].repeat.analog & 1)) {
         if (lbl_10_bss_55CE2 == 1) {
             lbl_10_bss_55CE2 = 0;
-            fn_1_A2D84((void *)0xA9011300); // fzgx-allow: A2 sound ID
+            sound_se_play(0xA9011300);
         }
     }
 
@@ -361,12 +328,12 @@ u8 fn_10_26434(void) {
         (((lbl_1_bss_9F8[0].repeat.analog >> 1) & 1))) {
         if (lbl_10_bss_55CE2 == 0) {
             lbl_10_bss_55CE2 = 1;
-            fn_1_A2D84((void *)0xA9011300); // fzgx-allow: A2 sound ID
+            sound_se_play(0xA9011300);
         }
     }
 
     if (((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1)) {
-        fn_1_A2D84((void *)0xA9011100); // fzgx-allow: A2 sound ID
+        sound_se_play(0xA9011100);
         if (lbl_10_bss_55CE2 == 0) {
             return 1;
         }
@@ -376,7 +343,7 @@ u8 fn_10_26434(void) {
     }
 
     if (((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1)) {
-        fn_1_A2D84((void *)0xA9011000); // fzgx-allow: A2 sound ID
+        sound_se_play(0xA9011000);
         return 2;
     }
 
@@ -390,13 +357,13 @@ void fn_10_26554(void) {
     u8 *p;
 
     fn_1_12EF80(lbl_10_bss_55CE0, &b, &a);
-    fn_1_FA1D8(b, a, lbl_1_bss_7F0C0 + (b * 6 + a) * 0x180 + 0xf8);
+    fn_1_FA1D8(b, a, &lbl_1_bss_7F0C0.courses[0][b * 6 + a]);
     if (fn_1_B7E98(0) != 0) {
         fn_1_F7954();
         p = (u8 *)lbl_1_bss_718C0 + 4;
-        fn_80008BA8(p, lbl_1_bss_8B3A0 + 0x9f, 4);
-        fn_80008BA8(p + 4, lbl_1_bss_8B3A0 + 0x8c, 6);
-        fn_80008BA8(p + 0xa, lbl_1_bss_8B3A0 + 0xc, 0x80);
+        fn_80008BA8(p, lbl_1_bss_8B3A0.level, 4);
+        fn_80008BA8(p + 4, &lbl_1_bss_8B3A0.group, 6);
+        fn_80008BA8(p + 0xa, lbl_1_bss_8B3A0.players, 0x80);
         if ((u32)((p + 0x8a) - (lbl_1_bss_718C0 + 4)) != 0x8a) {
             OSPanic("record.c", VERSION_SELECT(0x184, 0x184, 0x180), "OKASII by tokieda\n");
         }
@@ -438,18 +405,10 @@ void fn_10_266AC(void) {
         color = (Color){0x00, 0x00, 0x00, 0xA0};
         GXSetTevColor(1, &color);
         GXBegin(128, 7, 4);
-        GXWGFifo.f32 = 0.0f;
-        GXWGFifo.f32 = 0.0f;
-        GXWGFifo.f32 = -1.0f;
-        GXWGFifo.f32 = 640.0f;
-        GXWGFifo.f32 = 0.0f;
-        GXWGFifo.f32 = -1.0f;
-        GXWGFifo.f32 = 640.0f;
-        GXWGFifo.f32 = 480.0f;
-        GXWGFifo.f32 = -1.0f;
-        GXWGFifo.f32 = 0.0f;
-        GXWGFifo.f32 = 480.0f;
-        GXWGFifo.f32 = -1.0f;
+        GXPosition3f32(0.0f, 0.0f, -1.0f);
+        GXPosition3f32(640.0f, 0.0f, -1.0f);
+        GXPosition3f32(640.0f, 480.0f, -1.0f);
+        GXPosition3f32(0.0f, 480.0f, -1.0f);
     }
     if (lbl_10_bss_55CE1 != 0) {
         packet = lbl_1_rodata_26F8;

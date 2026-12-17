@@ -1,4 +1,6 @@
 #include "types.h"
+#include "dolphin/os/OSInterrupt.h"
+#include "msl/string.h"
 
 typedef struct SJ SJ;
 typedef struct ADXStream ADXStream;
@@ -38,12 +40,13 @@ typedef struct LSCObject {
 
 /* read through a volatile lvalue so the access is not optimised away */
 extern volatile u32 lbl_800922C0[];
-s32 lbl_8018AE10[1];
+/* The lock nesting level; volatile as in CRI's sj_crs.c (MK Deception decomp), so the test after the decrement
+ * re-reads it. */
+volatile s32 lbl_8018AE10; /* fzgx-allow: S2 CRI declares the nesting level volatile */
 s32 lbl_8018AE14;
 
 extern void LSC_LockCrs(void *);
 extern void LSC_Destroy(void *);
-extern void *memset(void *, int, u32);
 extern void LSC_EntryErrFunc(int, int);
 extern void LSC_UnlockCrs();
 extern void LSC_CallErrFunc(const char *format, ...);
@@ -55,12 +58,9 @@ extern void ADXSTM_StopNw(ADXStream *stream);
 extern void ADXSTM_ReleaseFileNw(ADXStream *stream);
 extern void ADXSTM_BindFileNw(ADXStream *stream, const char *filename, void *directory, s32 offset, s32 sector_count);
 extern void ADXSTM_SetEos(ADXStream *stream, s32 sector_count);
-extern s32 fn_8004A550(ADXStream *stream, s32 minimum_size, s32 buffer_size);
+extern s32 ADXSTM_SetBufSize(ADXStream *stream, s32 minimum_size, s32 buffer_size);
 extern void ADXSTM_Seek(ADXStream *stream, s32 position);
 extern void ADXSTM_Start(ADXStream *stream);
-extern u32 OSRestoreInterrupts(u32);
-extern u32 OSDisableInterrupts(void);
-
 void LSC_Finish(void);
 
 void LSC_Init(void);
@@ -133,7 +133,7 @@ static inline void lsc_StatWait(LSCObject *lsc) {
     lsc->reading = 0;
 
     if (lsc->reading == 0) {
-        fn_8004A550(lsc->stream, lsc->minimum_buffer_size, lsc->buffer_size);
+        ADXSTM_SetBufSize(lsc->stream, lsc->minimum_buffer_size, lsc->buffer_size);
         ADXSTM_Seek(lsc->stream, 0);
         ADXSTM_Start(lsc->stream);
         lsc->reading = 1;
@@ -145,22 +145,15 @@ static inline void lsc_StatWait(LSCObject *lsc) {
 void lsc_ExecHndl(LSCObject *lsc);
 
 void SJCRS_Unlock(void) {
-    /* refcount is decremented from interrupt context; the test must re-read it */
-    volatile s32 *counter = (volatile s32 *)&lbl_8018AE10;
-    *counter = *counter - 1;
-    if (*counter == 0) {
+    lbl_8018AE10--;
+    if (lbl_8018AE10 == 0) {
         OSRestoreInterrupts(lbl_8018AE14);
     }
 }
 
-u32 SJCRS_Lock(void) {
-    u32 v1;
-    u32 t0;
-    if ((s32)lbl_8018AE10[0] == 0) {
-        t0 = OSDisableInterrupts();
-        lbl_8018AE14 = t0;
+void SJCRS_Lock(void) {
+    if (lbl_8018AE10 == 0) {
+        lbl_8018AE14 = OSDisableInterrupts();
     }
-    v1 = lbl_8018AE10[0];
-    lbl_8018AE10[0] = v1 + 1;
-    return v1;
+    lbl_8018AE10++;
 }

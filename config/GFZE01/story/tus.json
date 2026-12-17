@@ -76,7 +76,7 @@
     "fn_7_2538",
     "fn_7_31F4",
     "fn_7_33F0",
-    "fn_7_3AB0",
+    "disp_pause_menu",
     "fn_7_3FCC",
     "fn_7_4050",
     "fn_7_4094"
@@ -101,8 +101,8 @@
    "anchor_refs": [],
    "functions": [
     "fn_7_4108",
-    "fn_7_41FC",
-    "fn_7_44DC",
+    "Scenario_Main",
+    "Scenario_Disp",
     "fn_7_4648",
     "fn_7_4E28",
     "fn_7_4EF8",

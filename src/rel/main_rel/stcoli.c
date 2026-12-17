@@ -1,4 +1,11 @@
 #include "types.h"
+#include "rel/main_rel/load_api.h"
+#include "dol/mathutil.h"
+#include "dol/mem_util.h"
+#include "msl/string.h"
+#include "msl/stdio.h"
+#include "dolphin/os/OSError.h"
+#include "rel/main_rel/heap.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "psvec_set_xyz.h"
@@ -291,24 +298,10 @@ typedef struct ColiRuntime {
     u32 unk_9C;
 } ColiRuntime;
 
-extern int sprintf(char *s, const char *format, ...);
-extern void OSPanic(const char *file, int line, const char *msg, ...);
-extern int strcmp(const u8 *, const u8 *);
-extern void fn_80008BEC(void *dest, int value, u32 size);
 extern void fn_800793D4(void *, int, u32);
-extern void lbl_8006D758(void);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006E0C8(void *);
 extern void fn_1_12860(void *, void *);
-extern int fn_1_45730(void *, void *);
-extern int fn_1_45850(void *);
-extern int fn_1_458A0(void *, void *, u32, u32);
-extern void *fn_1_45D0(u32 heap, u32 size, char *file, s32 line);
-extern void fn_1_465D0(char *, int);
-extern void fn_1_46B4(u32 heap, void *ptr, const char *file, int line);
 extern void fn_1_9D420(void *, s32);
 extern void fn_1_9D77C(void *, s32);
-extern u32 lbl_801A6410;
 extern u8 lbl_1_bss_3BC0[32];
 extern f32 lbl_1_bss_7AC88;
 extern f32 lbl_1_bss_7AC9C;
@@ -343,7 +336,7 @@ static inline Fn1_1384C_Found *fn_1_1384C_find(ColiElem *elem, Fn1_1384C_List **
             if (name[0] == 'M' && name[1] == 'V' && name[2] == '_') {
                 isMV = 1;
             }
-            if ((isMV && strcmp(name + 3, str) == 0) || (!isMV && strcmp(name, str) == 0)) {
+            if ((isMV && strcmp((const char *)(name + 3), (const char *)str) == 0) || (!isMV && strcmp((const char *)name, (const char *)str) == 0)) {
                 return tab[0]->unk_0->unk_8[k].unk_0;
             }
         }
@@ -537,8 +530,8 @@ void fn_1_13B98(s32 course, s32 initModels) {
     fn_1_458A0(file, lbl_1_bss_3BC0, 0x20, 0);
     compSize = (PPC_LWBRX(lbl_1_bss_3BC0, 0) + 0x27) & ~0x1F;
     uncompSize = (PPC_LWBRX(lbl_1_bss_3BC0, 4) + 0x1F) & ~0x1F;
-    uncompData = fn_1_45D0(lbl_801A6410, uncompSize, "stcoli.c", 0x181);
-    compData = fn_1_45D0(lbl_801A6410, compSize, "stcoli.c", 0x182);
+    uncompData = fn_1_45D0(__OSCurrHeap, uncompSize, "stcoli.c", 0x181);
+    compData = fn_1_45D0(__OSCurrHeap, compSize, "stcoli.c", 0x182);
     if (fn_1_458A0(file, compData, compSize, 0) < 0) {
         OSPanic((void *)("stcoli.c"), 0x184, (void *)("cannot Read"));
     }
@@ -546,7 +539,7 @@ void fn_1_13B98(s32 course, s32 initModels) {
         OSPanic((void *)("stcoli.c"), 0x185, (void *)("cannot Close"));
     }
     fn_1_12860(compData, uncompData);
-    fn_1_46B4(lbl_801A6410, compData, "stcoli.c", 0x189);
+    fn_1_46B4(__OSCurrHeap, compData, "stcoli.c", 0x189);
 
     lbl_1_bss_3BE0 = uncompData;
     if (lbl_1_bss_3BE0->models != NULL) {
@@ -730,7 +723,7 @@ void fn_1_13B98(s32 course, s32 initModels) {
         }
     }
 
-    lbl_1_bss_3BE4 = fn_1_45D0(lbl_801A6410, lbl_1_bss_3BE0->objectCount * sizeof(ColiRuntime), "stcoli.c", 0x2A7);
+    lbl_1_bss_3BE4 = fn_1_45D0(__OSCurrHeap, lbl_1_bss_3BE0->objectCount * sizeof(ColiRuntime), "stcoli.c", 0x2A7);
     fn_800793D4(lbl_1_bss_3BE4, 0, lbl_1_bss_3BE0->objectCount * sizeof(ColiRuntime));
     init_runtimes();
     if (initModels != 0 && lbl_1_bss_3BE0->sub54 != NULL) {
@@ -751,9 +744,9 @@ void fn_1_14CB4(void) {
             fn_1_9D77C(lbl_1_bss_3BE0->sub54, lbl_1_bss_3BE0->sub54Count);
         }
 
-        fn_1_46B4(lbl_801A6410, lbl_1_bss_3BE4, "stcoli.c", 0x2c9);
+        fn_1_46B4(__OSCurrHeap, lbl_1_bss_3BE4, "stcoli.c", 0x2c9);
         lbl_1_bss_3BE4 = NULL;
-        fn_1_46B4(lbl_801A6410, lbl_1_bss_3BE0, "stcoli.c", 0x2cb);
+        fn_1_46B4(__OSCurrHeap, lbl_1_bss_3BE0, "stcoli.c", 0x2cb);
         lbl_1_bss_3BE0 = NULL;
     }
 }

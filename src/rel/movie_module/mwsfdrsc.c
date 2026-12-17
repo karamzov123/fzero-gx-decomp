@@ -8,10 +8,8 @@ void fn_12_341C4(void) {
     ADXM_WaitVsync();
 }
 
-/* mwPlySaveRsc */
-void fn_12_341C0(void) {
+void mwPlySaveRsc(void) {
 }
 
-/* mwPlyRestoreRsc */
-void fn_12_341BC(void) {
+void mwPlyRestoreRsc(void) {
 }

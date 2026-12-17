@@ -1,6 +1,12 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "types.h"
+#include "game/scene_models.h"
+#include "rel/main_rel/frustum.h"
+#include "rel/main_rel/camera_view.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dol/gxutil.h"
+#include "dol/mathutil.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -11,6 +17,8 @@
 #include "mathutil_vec_distance_sq.h"
 #include "rel/main_rel/car_test.h"
 #include "dolphin/gx.h"
+#include "dolphin/GXVert.h"
+#include "game/rand.h"
 
 extern void fn_1_9A508(Obj_1_data_2A7E0 *arg0);
 extern void fn_1_9AD54(void);
@@ -71,7 +79,6 @@ void fn_1_F5B84(void) {
 }
 
 
-extern s32 fn_1_58C4(void);
 extern u32 lbl_801A63C0;
 
 
@@ -93,19 +100,18 @@ typedef struct {
 } NodeTarget;
 
 typedef struct {
-    u8 pad[VERSION_SELECT(0xA0, 0xA0, 0x40)];
-    NodeTarget *unk_A0;
-} NodeContainer;
+    u32 unk_0;
+    u32 unk_4;
+    u32 unk_8;
+    f32 unk_C;
+    u32 unk_10;
+    SplineNode nodes[36];
+} SplineBState;
 
-static inline int rand_next(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
-void fn_1_F5B88(Obj_1_data_2A7E0_At3C *arg0) {
+void fn_1_F5B88(Obj_1_data_2A7E0_At3C *arg0_in) {
+    SplineBState *arg0 = (SplineBState *)arg0_in;
     s32 i;
     SplineNode *node;
-    NodeContainer *c;
     NodeTarget *target;
 
     if ((u32)fn_1_58C4() < 2) {
@@ -115,37 +121,26 @@ void fn_1_F5B88(Obj_1_data_2A7E0_At3C *arg0) {
         return;
     }
 
-    *(f32 *)&arg0->unk_C = 0.0f;
-    node = (SplineNode *)&arg0->unk_14;
-    c = (NodeContainer *)lbl_1_bss_38458->unk_8;
-    target = c->unk_A0;
+    arg0->unk_C = 0.0f;
+    node = arg0->nodes;
+    target = (NodeTarget *)lbl_1_bss_38458->entries[EFFECT_MODEL_20].model;
     arg0->unk_0 = target->unk_24;
     arg0->unk_4 = target->unk_24;
 
     for (i = 0; i < 36; i++, node++) {
-        node->unk_0.x = 6.0f * (rand_next() / 32767.0f);
-        node->unk_0.y = 6.0f * (rand_next() / 32767.0f);
-        node->unk_0.z = 6.0f * (rand_next() / 32767.0f);
+        node->unk_0.x = 6.0f * (rand15() / 32767.0f);
+        node->unk_0.y = 6.0f * (rand15() / 32767.0f);
+        node->unk_0.z = 6.0f * (rand15() / 32767.0f);
         node->unk_C = node->unk_0;
         node->unk_18 = 0.0f;
         node->unk_1C = 0.0f;
         node->unk_20 = 0.0f;
         node->unk_24 = 0.0f;
-        node->unk_2C = 0.019999999552965164f * ((rand_next() / 32767.0f) + 1.0f);
+        node->unk_2C = 0.019999999552965164f * ((rand15() / 32767.0f) + 1.0f);
         node->unk_28 = node->unk_2C;
-        node->unk_30 = (15.0f * (rand_next() / 32767.0f));
+        node->unk_30 = (15.0f * (rand15() / 32767.0f));
     }
 }
-
-/* WARNING: compiler-diff device, not original code: orders 1.5f before 2.0f in fn_1_F5D94's clamp without changing its branch/register layout (strip_allow.txt). */
-static void spline_b_order_F5D94(f32 *f, f64 *d) {
-    d[0] = 4503601774854144.0;
-    f[0] = 0.1f;
-    f[1] = 36.0f;
-    d[1] = 0.5;
-    f[2] = 1.5f;
-}
-
 
 #ifndef GAME_MAIN_REL_BURNER_TYPES_H
 #define GAME_MAIN_REL_BURNER_TYPES_H
@@ -160,43 +155,16 @@ extern void fn_8006E294(fn_1_9CCE8_Vec3 *);
 
 #endif  // GAME_MAIN_REL_BURNER_TYPES_H
 
-/* end game/main_rel/burner_types.h */
-/* begin game/vec3.h (fork-deltawave784/windows-and-types@b1e6f2df) */
-#ifndef GAME_VEC3_H
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-// live_camera each carried an identical private copy); Vec3f likewise (car, screen_effect,
-// stcoli). Hand-owned (librarian).
-
-
-typedef struct Vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
-
-#endif  // GAME_VEC3_H
-
-/* end game/vec3.h */
+#include "game/vec3.h"
 
 extern u32 lbl_801A63C0;
-extern void *lbl_801A6D00;
-extern void *lbl_801A66CC;
-extern void lbl_8006DBAC(Vec3 *);
-extern f32 lbl_8006D0B4(f32);
-
-
-
+#include "mathutil_data.h"
+#include "game/scene_work.h"
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : (x) > (hi) ? (hi) : (x))
 
 #define F(o) (*(f32 *)((u8 *)v13 + (o)))
 #define I(o) (*(s32 *)((u8 *)v13 + (o)))
-static inline s32 fn_1_F5D94_rnd(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-#define RND() ((f32)fn_1_F5D94_rnd() / 32767.0f)
+#define RND() ((f32)rand15() / 32767.0f)
 
 /* squared length of a vector */
 static inline f32 spline_vec_sq_len(const void *v) {
@@ -207,18 +175,14 @@ static inline f32 spline_vec_sq_len(const void *v) {
     return mathutil_sum_of_sq_3(x, y, z);
 }
 
-static inline f32 fn_1_F5D94_clamp(f32 value, f32 low, f32 high) {
-    if (value < low) return low;
-    if (value > high) return high;
-    return value;
-}
-
 static inline f32 fn_1_F5D94_reciprocal(f32 value) {
     return 1.0f / (1.0f + 2.5f * value);
 }
+/* F-Zero AX (disc GFZJ8P Rev C, sys/main.dol, address 800fb598) has this function too. It showed that the order of the
+ * first constants (0.1f, 36.0f, 0.5, 1.5f) is the function's own; the CLAMP below gives that order. */
 void fn_1_F5D94(void *arg0) {
     f32 v5;
-    f32 v0, v2, v6, v9, v10, v11;
+    f32 v0, v2;
     s32 v12;
     void *v13 = arg0;
     s32 v8;
@@ -227,22 +191,16 @@ void fn_1_F5D94(void *arg0) {
     fn_1_9CCE8_Vec3 loc_14;
     fn_1_9CCE8_Vec3 loc_8;
 
-    lbl_8006DBAC((Vec3 *)lbl_801A66CC);
+    lbl_8006DBAC((Vec3 *)lbl_801A66CC->unk_0);
     fn_8006E294(&loc_8);
-    lbl_8006DBAC((Vec3 *)((u8 *)lbl_801A6D00 + 48));
+    lbl_8006DBAC((Vec3 *)(lbl_801A6D00->mtxB));
     fn_8006E294(&loc_14);
     F(8) = lbl_8006D0B4(mathutil_vec_distance_sq((Vec3 *)&loc_14, (Vec3 *)&loc_8));
     v2 = F(12);
     F(12) = v2 + 0.1f * (1.0f - v2);
-    v5 = F(8);
     v8 = (36.0f * F(12));
-    if (v5 > 0.5) {
-        v9 = 2.0f;
-        v6 = 1.5f;
-        v10 = v5 - v9;
-        v6 = fn_1_F5D94_clamp(v10, v6, v9);
-        v11 = 1.0f / v6;
-        v8 = (v8 * v11);
+    if (F(8) > 0.5) {
+        v8 = v8 * (1.0f / CLAMP(F(8) - 2.0f, 1.5f, 2.0f));
     }
     v13 = (u8 *)v13 + 20;
     for (v12 = 36; v12 > 0; v12--) {
@@ -321,48 +279,16 @@ extern void fn_8006E294(fn_1_9CCE8_Vec3 *);
 #define GAME_MAIN_REL_CAMERA_TYPES_H
 
 
-typedef struct Transform {
-    u8 pad_08[0x8];
-    f32 unk_08;
-    u8 pad_0c[0xc];
-    f32 unk_18;
-    u8 pad_1c[0xc];
-    f32 unk_28;
-    u8 pad_2c[0x24];
-    u8 unk_50[0x2c];
-    u32 unk_7C;
-} Transform;
 
-typedef struct CameraStateLocal {
-    u8 pad_d4[0xd4];
-    f32 unk_D4;
-    f32 unk_D8;
-    f32 unk_DC;
-} CameraStateLocal;
 
 
 #endif  // GAME_MAIN_REL_CAMERA_TYPES_H
-
-/* end game/main_rel/camera_types.h */
-/* begin game/main_rel/car_test_types.h (fork-deltawave784/windows-and-types@f88123fa) */
-#ifndef GAME_MAIN_REL_CAR_TEST_TYPES_H
-#define GAME_MAIN_REL_CAR_TEST_TYPES_H
-
-// Types (and the externs that name them) of car_test.c, hoisted out of its prologue so that
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
 
 typedef struct {
     f32 x;
     f32 y;
     f32 z;
 } Fn183D28Vec3;
-
-extern void lbl_8006E1B0(Fn183D28Vec3 *, Fn183D28Vec3 *);
-
-#endif  // GAME_MAIN_REL_CAR_TEST_TYPES_H
-
-/* end game/main_rel/car_test_types.h */
 
 typedef struct F65Vec { f32 x, y, z; } F65Vec;
 
@@ -387,41 +313,9 @@ struct fn_1_F65A0_Arg0 {
 typedef struct F65Color { u8 r, g, b, a; } F65Color;
 typedef struct F65Mtx { f32 m[3][4]; } F65Mtx;
 
-extern f32 lbl_8006D668(void *);
-extern s32 fn_1_54E34(void *, f32);
-extern u32 GXLoadPosMtxImm(u32, u32);
-extern u32 fn_800720B0(u32);
 extern void fn_800736C0(u32, F65Color);
 extern s16 lbl_8006D24C(f32, f32);
-extern u32 lbl_8006D7DC(void *);
-extern u32 lbl_8006DB74(void *);
-extern u32 lbl_8006E0C8(void *);
 extern u32 mathutil_mtxA_rotate_z(s16);
-extern void GXBegin(u32, u32, u32);
-extern void fn_8007245C(u32);
-extern void fn_800724C8(void);
-extern void fn_80072864(u32);
-extern void fn_800728A8(s32, s32, s32, s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072CC4(s32, s32, s32, s32, s32);
-extern void fn_80072D64(s32, s32, s32, s32, u8, s32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_800734A8(u32, s32, s32, s32);
-extern void fn_800735C8(s32, s32);
-extern void fn_80073620(s32, s32);
-extern void fn_80073678(u32);
-extern void fn_80073778(void *, s32);
-extern void fn_80073898(u32);
-extern void fn_80073C6C(s32);
-extern void fn_800745A4(u32, s32, s32, u32, u32, u32);
-extern void fn_80074660(u32);
-extern void fn_80074788(u32);
-extern void fn_80074918(u8, s32, u8);
-extern void lbl_8006D758(void);
-extern void lbl_8006DBAC(Vec3 *);
-extern void lbl_8006E0A4(void *);
-extern void lbl_8006E15C(f32, f32, f32);
-
 static inline F65Color F65AssignColor(F65Color *dst, F65Color src) {
     *dst = src;
     return src;
@@ -436,11 +330,8 @@ static inline F65Color F65AssignColor(F65Color *dst, F65Color src) {
         F65_DUMMY_VTX(); F65_DUMMY_VTX(); F65_DUMMY_VTX(); F65_DUMMY_VTX(); \
     } while (0)
 #define F65_DUMMY_VTX()                                                     \
-    GXWGFifo.f32 = 0.0f;                                                    \
-    GXWGFifo.f32 = 0.0f;                                                    \
-    GXWGFifo.f32 = -10.0f;                                                  \
-    GXWGFifo.f32 = 0.0f;                                                    \
-    GXWGFifo.f32 = 0.0f
+    GXPosition3f32(0.0f, 0.0f, -10.0f);                                     \
+    GXTexCoord2f32(0.0f, 0.0f)
 
 /* Byte view of the current colour: indexed access keeps &cur.g/&cur.b live. */
 #define CUR(i) (((u8 *)&cur)[i])
@@ -507,7 +398,7 @@ void fn_1_F65A0(struct fn_1_F65A0_Arg0 *obj) {
     fn_800724C8();
     fn_8007245C(0x2200);
     lbl_8006D758();
-    GXLoadPosMtxImm((u32)lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
 
     CUR(0) = 216;
     CUR(1) = 122;
@@ -517,7 +408,7 @@ void fn_1_F65A0(struct fn_1_F65A0_Arg0 *obj) {
     GXBegin(0x90, 0, 8);
     F65_DUMMY_QUADS();
 
-    lbl_8006DBAC((Vec3 *)((u8 *)lbl_801A6D00 + 0x30));
+    lbl_8006DBAC((Vec3 *)(lbl_801A6D00->mtxB));
     fn_8006E294((fn_1_9CCE8_Vec3 *)snap);
     if (snap[0] < 0.0f) {
         snap[0] -= 6.0f;
@@ -533,7 +424,7 @@ void fn_1_F65A0(struct fn_1_F65A0_Arg0 *obj) {
     snap[2] = 6.0f * (s32)(0.16666667f * snap[2]);
     lbl_8006E0A4(snap);
     lbl_8006DB74(&mtxA);
-    lbl_8006DBAC((Vec3 *)lbl_801A66CC);
+    lbl_8006DBAC((Vec3 *)lbl_801A66CC->unk_0);
     lbl_8006E0A4(snap);
     lbl_8006DB74(&mtxB);
 
@@ -641,26 +532,14 @@ void fn_1_F65A0(struct fn_1_F65A0_Arg0 *obj) {
                         F65_DUMMY_QUADS();
                     }
                     GXBegin(0x80, 0, 4);
-                    GXWGFifo.f32 = quad[0].x;
-                    GXWGFifo.f32 = quad[0].y;
-                    GXWGFifo.f32 = quad[0].z;
-                    GXWGFifo.f32 = 0.0f;
-                    GXWGFifo.f32 = 0.0f;
-                    GXWGFifo.f32 = quad[1].x;
-                    GXWGFifo.f32 = quad[1].y;
-                    GXWGFifo.f32 = quad[1].z;
-                    GXWGFifo.f32 = 1.0f;
-                    GXWGFifo.f32 = 0.0f;
-                    GXWGFifo.f32 = quad[2].x;
-                    GXWGFifo.f32 = quad[2].y;
-                    GXWGFifo.f32 = quad[2].z;
-                    GXWGFifo.f32 = 1.0f;
-                    GXWGFifo.f32 = 1.0f;
-                    GXWGFifo.f32 = quad[3].x;
-                    GXWGFifo.f32 = quad[3].y;
-                    GXWGFifo.f32 = quad[3].z;
-                    GXWGFifo.f32 = 0.0f;
-                    GXWGFifo.f32 = 1.0f;
+                    GXPosition3f32(quad[0].x, quad[0].y, quad[0].z);
+                    GXTexCoord2f32(0.0f, 0.0f);
+                    GXPosition3f32(quad[1].x, quad[1].y, quad[1].z);
+                    GXTexCoord2f32(1.0f, 0.0f);
+                    GXPosition3f32(quad[2].x, quad[2].y, quad[2].z);
+                    GXTexCoord2f32(1.0f, 1.0f);
+                    GXPosition3f32(quad[3].x, quad[3].y, quad[3].z);
+                    GXTexCoord2f32(0.0f, 1.0f);
                 next:
                     node++;
                 } while (--n > 0);

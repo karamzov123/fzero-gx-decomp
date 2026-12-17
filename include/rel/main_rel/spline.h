@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_SPLINE_H
 
 #include "types.h"
+#include "game/save_data.h"
 #include "game/vec3.h"
 #include "rel/main_rel/globals.h"
 
@@ -23,24 +24,7 @@ typedef struct {
 extern Obj_1_bss_84428 lbl_1_bss_84428;
 
 // lbl_1_bss_718E0: .bss size 0x59E8, 3 refs from spline.c
-#ifndef FZGX_TYPEDEF_Obj_1_bss_718E0
-#define FZGX_TYPEDEF_Obj_1_bss_718E0
-typedef struct {
-    u16 unk_0;  // 0 loads, 1 stores
-    u8 unk_2;  // 2 loads, 1 stores
-    u8 unk_3;  // 1 loads, 1 stores
-    u8 pad_4[0x2];
-    u16 unk_6;  // 0 loads, 1 stores
-    u8 pad_8[0x198];
-    u16 unk_1A0;  // 0 loads, 1 stores
-    u8 pad_1A2[0x537E];
-    u16 unk_5520;  // 0 loads, 1 stores
-    u8 pad_5522[0x1];
-    u8 unk_5523;  // 1 loads, 0 stores
-    u8 pad_5524[0x4C4];
-} Obj_1_bss_718E0;
-#endif
-extern Obj_1_bss_718E0 lbl_1_bss_718E0;
+extern SaveData lbl_1_bss_718E0;
 
 // lbl_1_bss_7F028: .bss size 0x1, 3 refs from spline.c
 extern u8 lbl_1_bss_7F028;

@@ -1,7 +1,17 @@
 #include "dol/av_model_archive.h"
+#include "rel/main_rel/load_api.h"
+#include "rel/main_rel/camera_view.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dolphin/os/OSArena.h"
+#include "dol/gxutil.h"
+#include "dolphin/os/OSCache.h"
+#include "dol/mathutil.h"
+#include "dol/mem_util.h"
+#include "rel/main_rel/heap.h"
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the squared distances and the cross product of the math library's inline-asm kernels. */
 #include "types.h"
+#include "rel/main_rel/sprite_color.h"
 #include "rel/main_rel/archive_load.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -9,6 +19,7 @@
 #include "mathutil.h"
 #include "mathutil_vec_cross_prod.h"
 #include "mathutil_vec_distance_sq.h"
+#include "game/rand.h"
 
 typedef struct { u32 dummy[8]; } MdlTexObj;
 
@@ -23,49 +34,24 @@ typedef struct {
 } MdlSpark;
 
 extern u32 lbl_801A63C0;
-extern u32 lbl_801A66A0;
-extern void *lbl_801A6410;
-extern void *lbl_801A6D00;
+#include "game/game_main.h"
+#include "mathutil_data.h"
 extern u8 lbl_1_bss_3BC0[32];
 extern u8 lbl_1_bss_6D620[0x78];
 
-extern void *OSGetArenaHi(void);
-extern void DCFlushRange(void *address, u32 length);
-extern void fn_80008BEC(void *dst, int value, u32 size);
 extern f32 lbl_8006D188(s32 angle);
-extern f32 lbl_8006D0B4(f32 value);
 /* SMB1 mathutil_vec_normalize_len (DOL mathutil asm) */
-extern f32 lbl_8006D668(void *v);
-extern f32 lbl_8006D6FC(Vec3 *a, Vec3 *b);
 /* SMB1 mathutil_mtxA_tf_vec (DOL mathutil asm) */
-extern void lbl_8006E1C0(Vec3 *src, Vec3 *dst);
 extern void GXInitTexObj(MdlTexObj *obj, void *image, u16 width, u16 height, int format, int wrapS, int wrapT, u8 mipmap);
 extern void GXInitTexObjLOD(MdlTexObj *obj, int minFilt, int magFilt, f32 minLod, f32 maxLod, f32 lodBias, u8 biasClamp,
                             u8 edgeLod, int maxAniso);
-extern void GXInvalidateTexAll(void);
-extern void GXLoadTexMtxImm(f32 (*mtx)[4], s32 id, s32 type);
-extern void fn_80072AB0(s32, s32, s32);
-extern void fn_80072EDC(s32, s32);
-extern void fn_800734A8(s32, s32, s32, s32);
-extern void fn_80073778(void *, s32);
 extern void fn_800738E0(s32, s32, s32);
 extern void fn_800739E0(s32, s32, s32);
 extern void fn_80073E8C(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void fn_800745A4(s32, s32, s32, s32, s32, s32);
-
-extern void *fn_1_45D0(void *heap, u32 size, const char *file, s32 line);
-extern void fn_1_46B4(void *heap, void *ptr, const char *file, s32 line);
-extern int fn_1_45730(void *name, void *file);
-extern int fn_1_458A0(void *file, void *buffer, u32 size, u32 offset);
-extern int fn_1_45850(void *file);
 extern void fn_1_12860(void *src, void *dst);
 extern void fn_1_12F78(void *file, void *dst);
-extern s32 fn_1_58C4(void);
-extern u32 fn_1_5910(void);
-extern void fn_1_5948(s32 index);
 extern void fn_1_627C(s32 index);
 extern s32 fn_1_66B8(void *pos, f32 radius);
-extern void fn_1_681C(u8 index, void *out);
 extern void fn_1_6898(u8 index, void *out);
 extern void fn_1_6914(u8 index, void *out);
 extern void fn_1_6990(u8 index, void *out);
@@ -73,13 +59,12 @@ extern s32 fn_1_6EC0(u8 index);
 extern s32 fn_1_7000(void);
 extern s32 fn_1_1FB80(void *data, s32 mode);
 extern s16 fn_1_3F0C8(void);
-extern u32 fn_1_539CC(void *a, void *b, f32 t);
 extern void fn_1_862A8(s32 mode, Vec3 *out);
 extern void fn_1_8636C(s32 mode, void *out);
 extern u32 fn_1_864E8(s32 mode);
 extern f32 fn_1_8652C(s32 mode);
 extern void fn_1_9A508(void);
-extern void fn_1_9A7A8(u32 *color);
+extern void fn_1_9A7A8(GXColor *color);
 extern void fn_1_9AD54(void);
 extern void fn_1_9AD88(Obj_1_data_2A7E0 *obj);
 extern void *fn_1_9D260(void);
@@ -92,7 +77,6 @@ extern void fn_1_103264(void *ptr, void *arg);
 extern void fn_1_105AB8(void *base, s32 index);
 extern void fn_1_106084(u32, int, f32, f32, f32);
 extern void fn_1_1067A8(void *obj, f32 value, f32 limit);
-extern s16 camera_get_mode(void);
 extern void fn_1_D6748(void *obj, u32 *arg1, s16 arg2);
 
 void *fn_1_D3B6C(AvModelArchive *model);
@@ -150,12 +134,12 @@ void *fn_1_D35D4(void *name, void *user) {
     size0 = (PPC_LWBRX(lbl_1_bss_3BC0, 0) + 39) & ~31;
     size1 = (PPC_LWBRX(lbl_1_bss_3BC0, 4) + 31) & ~31;
 
-    buffer0 = fn_1_45D0(lbl_801A6410, ((size1 + 31) & ~31) + 32, "mdlload.c", 0x7a);
+    buffer0 = fn_1_45D0(__OSCurrHeap, ((size1 + 31) & ~31) + 32, "mdlload.c", 0x7a);
     data = (u8 *)buffer0 + 32;
     if (data == 0) {
         return 0;
     }
-    buffer1 = fn_1_45D0(lbl_801A6410, size0, "mdlload.c", 0x80);
+    buffer1 = fn_1_45D0(__OSCurrHeap, size0, "mdlload.c", 0x80);
     if (buffer1 == 0) {
         return 0;
     }
@@ -166,7 +150,7 @@ void *fn_1_D35D4(void *name, void *user) {
         return 0;
     }
     fn_1_12860(buffer1, data);
-    fn_1_46B4(lbl_801A6410, buffer1, "mdlload.c", 0x8e);
+    fn_1_46B4(__OSCurrHeap, buffer1, "mdlload.c", 0x8e);
     DCFlushRange(data, size1);
     object = fn_80071100(data, buffer0, user);
     object->flags &= ~AV_MODEL_ARCHIVE_CALLER_STORAGE;
@@ -191,7 +175,7 @@ void *fn_1_D3768(void *name, void *user) {
     (void)PPC_LWBRX(lbl_1_bss_3BC0, 0);
     data_size = PPC_LWBRX(lbl_1_bss_3BC0, 4);
     aligned_size = (data_size + 0x1f) & ~0x1f;
-    data = fn_1_45D0(lbl_801A6410, ((aligned_size + 0x1f) & ~0x1f) + 0x20, "mdlload.c", 0x7a);
+    data = fn_1_45D0(__OSCurrHeap, ((aligned_size + 0x1f) & ~0x1f) + 0x20, "mdlload.c", 0x7a);
     result = (AvModelArchive *)((u8 *)data + 0x20);
     if (result == 0) {
         return 0;
@@ -234,12 +218,12 @@ void *fn_1_D38C4(void *name) {
     size = (PPC_LWBRX(lbl_1_bss_3BC0, 0) + 0x27) & ~0x1f;
     size2 = (PPC_LWBRX(lbl_1_bss_3BC0, 4) + 0x1f) & ~0x1f;
 
-    data = fn_1_45D0(lbl_801A6410, ((size2 + 0x1f) & ~0x1f) + 0x20, "mdlload.c", 0x1d6);
+    data = fn_1_45D0(__OSCurrHeap, ((size2 + 0x1f) & ~0x1f) + 0x20, "mdlload.c", 0x1d6);
     aligned = (void *)(((u32)data + 0x3f) & ~0x1f);
     if (aligned == 0) {
         return 0;
     }
-    data2 = fn_1_45D0(lbl_801A6410, size, "mdlload.c", 0x1dc);
+    data2 = fn_1_45D0(__OSCurrHeap, size, "mdlload.c", 0x1dc);
     if (data2 == 0) {
         return 0;
     }
@@ -251,7 +235,7 @@ void *fn_1_D38C4(void *name) {
     }
 
     fn_1_12860(data2, aligned);
-    fn_1_46B4(lbl_801A6410, data2, "mdlload.c", 0x1ea);
+    fn_1_46B4(__OSCurrHeap, data2, "mdlload.c", 0x1ea);
     DCFlushRange(aligned, size2);
 
     result = fn_80071678(aligned, data);
@@ -277,7 +261,7 @@ void *fn_1_D3A4C(void *name) {
     value0 = PPC_LWBRX(lbl_1_bss_3BC0, 0);
     value1 = PPC_LWBRX(lbl_1_bss_3BC0, 4);
     size = (value1 + 31) & ~31;
-    ptr = (u32)fn_1_45D0(lbl_801A6410, (((size + 31) & ~31) + 32), "mdlload.c", 470);
+    ptr = (u32)fn_1_45D0(__OSCurrHeap, (((size + 31) & ~31) + 32), "mdlload.c", 470);
     result = (ptr + 63) & ~31;
     if (result == 0) {
         return 0;
@@ -560,15 +544,11 @@ struct D4370State {
     s32 unk_38;
 };
 
-struct FzgxCopy_4 { u32 words[1]; };
-
 void fn_1_D4370(void *arg0) {
-    struct FzgxCopy_4 loc_1C;
-    struct FzgxCopy_4 loc_18;
-    struct FzgxCopy_4 loc_14;
-    u32 sp10;
-    u32 spC;
-    u32 sp8;
+    GXColor color;
+    GXColor white;
+    GXColor pink;
+    GXColor from, to, sp8;
     f32 temp_f4;
     f32 temp_f4_2;
     f32 var_f0;
@@ -634,31 +614,31 @@ void fn_1_D4370(void *arg0) {
         }
     }
     temp_f4 = *(f32 *)((u8 *)(arg0) + 49216);
-    (*(u8 *)(&loc_18)) = 0xFF;
-    (*((u8 *)(&loc_18) + 1)) = 0xFF;
-    (*((u8 *)(&loc_18) + 2)) = 0xFF;
-    (*((u8 *)(&loc_18) + 3)) = 0x80;
-    (*(u8 *)(&loc_14)) = 0xEB;
-    (*((u8 *)(&loc_14) + 1)) = 0xB4;
-    (*((u8 *)(&loc_14) + 2)) = 0xD2;
-    (*((u8 *)(&loc_14) + 3)) = 0x80;
+    white.r = 0xFF;
+    white.g = 0xFF;
+    white.b = 0xFF;
+    white.a = 0x80;
+    pink.r = 0xEB;
+    pink.g = 0xB4;
+    pink.b = 0xD2;
+    pink.a = 0x80;
     if (temp_f4 > (0.99000001f)) {
-        loc_1C.words[0] = loc_18.words[0];
-        (*(u8 *)(&loc_1C)) = ((*(u8 *)(&loc_1C)) * temp_f4);
-        (*((u8 *)(&loc_1C) + 1)) = ((*((u8 *)(&loc_1C) + 1)) * temp_f4);
-        (*((u8 *)(&loc_1C) + 2)) = ((*((u8 *)(&loc_1C) + 2)) * temp_f4);
-        (*((u8 *)(&loc_1C) + 3)) = ((*((u8 *)(&loc_1C) + 3)) * temp_f4);
+        color = white;
+        color.r = (color.r * temp_f4);
+        color.g = (color.g * temp_f4);
+        color.b = (color.b * temp_f4);
+        color.a = (color.a * temp_f4);
     } else {
-        spC = loc_14.words[0];
-        sp10 = loc_18.words[0];
-        loc_1C.words[0] = fn_1_539CC(&sp10, &spC, ((0.5f) * (*(f32 *)((u8 *)(arg0) + 49216))));
+        to = pink;
+        from = white;
+        color = fn_1_539CC(&from, &to, ((0.5f) * (*(f32 *)((u8 *)(arg0) + 49216))));
         temp_f4_2 = (*(f32 *)((u8 *)(arg0) + 49216)) / (1.64999998f);
-        (*(u8 *)(&loc_1C)) = ((*(u8 *)(&loc_1C)) * temp_f4_2);
-        (*((u8 *)(&loc_1C) + 1)) = ((*((u8 *)(&loc_1C) + 1)) * temp_f4_2);
-        (*((u8 *)(&loc_1C) + 2)) = ((*((u8 *)(&loc_1C) + 2)) * temp_f4_2);
-        (*((u8 *)(&loc_1C) + 3)) = ((*((u8 *)(&loc_1C) + 3)) * temp_f4_2);
+        color.r = (color.r * temp_f4_2);
+        color.g = (color.g * temp_f4_2);
+        color.b = (color.b * temp_f4_2);
+        color.a = (color.a * temp_f4_2);
     }
-    sp8 = loc_1C.words[0];
+    sp8 = color;
     fn_1_9A7A8(&sp8);
 }
 
@@ -721,11 +701,6 @@ void fn_1_D47F0(void *base, u32 index) {
     }
 }
 
-static inline int random15(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 void fn_1_D4964(u32 arg0) {
     u8 *v0 = (u8 *)(arg0 + 0xC140);
     s32 loc_C8[16] = {0, 0, 14, 14, 0, 0, 14, 14, 12, 12, 9, 9, 12, 12, 9, 9};
@@ -749,8 +724,8 @@ void fn_1_D4964(u32 arg0) {
                     slope=loc_8[v10];
                     if(slope>0) v25+=v15*slope;
                     else v25+=(v15-7)*slope;
-                    if(random15()%100<v25) {
-                        v33=random15()%loc_C8[v10];
+                    if(rand15()%100<v25) {
+                        v33=rand15()%loc_C8[v10];
                         if(v16) ((u8 *)(v0+32))[v10*32+v21]|=v33;
                         else ((u8 *)(v0+32))[v10*32+v21]|=v33<<4;
                     }
@@ -764,8 +739,8 @@ void fn_1_D4964(u32 arg0) {
         *(s16 *)(v0+9768+v35*2)=v35*3+1;
         for(v40=0;v40<8;v40++) {
             for(v47=0;v47<*(s16 *)(v0+9768+v35*2);v47++) {
-                v53=random15()%16;
-                y=random15()%16;
+                v53=rand15()%16;
+                y=rand15()%16;
                 *(u8 *)(v0+544+v35*2304+v40*288+v53+y*16)=16;
                 *(u8 *)(v0+544+v35*2304+((v40+1)%8)*288+v53+y*16)=1;
                 *(u8 *)(v0+544+v35*2304+((v40+2)%8)*288+v53+y*16)=17;
@@ -796,11 +771,6 @@ struct MdlLoadState_D4FFC {
     s16 sel[4];
 };
 
-static inline s32 rand15_D4FFC(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 void fn_1_D4FFC(u8 *base, u32 index) {
     struct MdlLoadState_D4FFC *s = (struct MdlLoadState_D4FFC *)(base + 0xC140);
     Vec3 pos;
@@ -824,8 +794,8 @@ void fn_1_D4FFC(u8 *base, u32 index) {
             }
         }
         if ((lbl_801A66A0 & 7) == 0) {
-            s->rand0 = rand15_D4FFC() / 32767.0f;
-            s->rand1 = rand15_D4FFC() / 32767.0f;
+            s->rand0 = rand15() / 32767.0f;
+            s->rand1 = rand15() / 32767.0f;
         }
     } else {
         s->sel[index] = -1;
@@ -940,11 +910,6 @@ static inline void spark_rand_range(f32 *out, f32 range, s32 r) {
 }
 
 /* one step of the executable's random generator, lbl_801A63C0 */
-static inline s32 spark_rand15(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 void fn_1_D550C(void *arg) {
     MdlSpark *e = arg;
     Vec3 eye;
@@ -977,18 +942,18 @@ void fn_1_D550C(void *arg) {
         return;
     }
     dir = forward;
-    fn_1_8636C(mode, lbl_801A6D00);
+    fn_1_8636C(mode, lbl_801A6D00->mtxA);
     lbl_8006E1C0(&dir, &dir);
     lbl_8006D668(&dir);
     fn_1_A714C(&a, &b, &c, &d);
     pos = eye;
-    t = 1.5f * (spark_rand15() / 32767.0f) - 0.5f;
+    t = 1.5f * (rand15() / 32767.0f) - 0.5f;
     base = fn_1_8652C(mode) / 10.0f;
-    r = spark_rand15();
+    r = rand15();
     dist = base + (c + t * (100.0f - c));
     spark_offset(&pos, &dir, dist);
     spark_rand_range(&s, (dist / 10.0f) * fn_1_A71AC(), r);
-    r = spark_rand15();
+    r = rand15();
     spark_offset(&pos, &up, s);
     mathutil_vec_cross_prod(&dir, &up, &side);
     spark_rand_range(&s, b * (dist * fn_1_A71AC()), r);
@@ -998,9 +963,9 @@ void fn_1_D550C(void *arg) {
     e->scale.x = size;
     e->scale.y = size;
     e->scale.z = size;
-    e->value = (90.0f + base) * (0.6f + 0.4f * (spark_rand15() / 32767.0f));
-    e->phase = spark_rand15();
-    e->step = 96.0f * (spark_rand15() / 32767.0f - 0.5f);
+    e->value = (90.0f + base) * (0.6f + 0.4f * (rand15() / 32767.0f));
+    e->phase = rand15();
+    e->step = 96.0f * (rand15() / 32767.0f - 0.5f);
     e->count = 20;
 }
 

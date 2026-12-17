@@ -1,4 +1,6 @@
 #include "types.h"
+#include "dolphin/os/OSError.h"
+#include "dolphin/os/OSAlloc.h"
 
 /* A modified Dolphin SDK OSAlloc: the heap state can be switched between eight saved contexts. */
 
@@ -31,9 +33,7 @@ typedef struct HeapContext {
     void *arenaEnd;
 } HeapContext;
 
-extern void OSReport(const char *msg, ...);
-
-volatile int lbl_801A6410 = -1;      /* __OSCurrHeap: declared volatile in the SDK source (OSAlloc.c) */
+volatile OSHeapHandle __OSCurrHeap = -1; /* __OSCurrHeap */
 HeapContext lbl_8015BE40[8]; /* saved heap contexts */
 HeapContext lbl_8015BEE0;    /* the state a context switch displaced */
 HeapDesc *lbl_801A6744;
@@ -43,7 +43,7 @@ void *lbl_801A6738;
 int lbl_801A6734;
 int lbl_801A6730;
 
-#define CurrHeap lbl_801A6410
+#define CurrHeap __OSCurrHeap
 #define HeapArray lbl_801A6744
 #define NumHeaps lbl_801A6740
 #define ArenaStart lbl_801A673C
@@ -319,76 +319,48 @@ static inline Cell *DLInsert(Cell *list, Cell *cell) {
     return cell;
 }
 
-/* WARNING: compiler-diff device, not original code: hd and list live in an inner block so that they
-   take retail's registers (inner-scope locals are numbered below the function's own). */
 void *fn_80009830(int heap, u32 size, const char *file, int line) {
+    HeapDesc *hd;
     Cell *cell;
-    Cell *next;
-    Cell *prev;
     Cell *newCell;
-    Cell *t;
     long allocSize;
     long leftoverSize;
 
     fn_8000951C(heap);
-    {
-        HeapDesc *hd;
-        Cell *list;
-
-        hd = &HeapArray[heap];
-        allocSize = (size + HEADERSIZE + ALIGNMENT - 1) & ~(ALIGNMENT - 1);
-        list = hd->free;
-        for (cell = list; cell != NULL; cell = cell->next) {
-            if (allocSize <= cell->size) {
-                break;
-            }
+    hd = &HeapArray[heap];
+    allocSize = size + HEADERSIZE + ALIGNMENT - 1;
+    allocSize &= ~(ALIGNMENT - 1);
+    for (cell = hd->free; cell != NULL; cell = cell->next) {
+        if (allocSize <= cell->size) {
+            break;
         }
-        if (cell == NULL) {
-            fn_800095A4();
-            return NULL;
-        }
-        leftoverSize = cell->size - allocSize;
-        if (leftoverSize < MINOBJSIZE) {
-            t = cell->next;
-            if (t != NULL) {
-                t->prev = cell->prev;
-            }
-            next = cell->prev;
-            if (next == NULL) {
-                list = cell->next;
-            } else {
-                next->next = cell->next;
-            }
-            hd->free = list;
-        } else {
-            cell->size = allocSize;
-            newCell = (Cell *)((u8 *)cell + allocSize);
-            newCell->size = leftoverSize;
-            newCell->prev = cell->prev;
-            newCell->next = cell->next;
-            prev = newCell->next;
-            if (prev != NULL) {
-                prev->prev = newCell;
-            }
-            next = newCell->prev;
-            if (next != NULL) {
-                next->next = newCell;
-            } else {
-                hd->free = newCell;
-            }
-        }
-        prev = hd->allocated;
-        cell->next = prev;
-        cell->prev = NULL;
-        if (prev != NULL) {
-            prev->prev = cell;
-        }
-        hd->allocated = cell;
     }
+    if (cell == NULL) {
+        fn_800095A4();
+        return NULL;
+    }
+    leftoverSize = cell->size - allocSize;
+    if (leftoverSize < MINOBJSIZE) {
+        hd->free = DLExtract(hd->free, cell);
+    } else {
+        cell->size = allocSize;
+        newCell = (Cell *)((u8 *)cell + allocSize);
+        newCell->size = leftoverSize;
+        newCell->prev = cell->prev;
+        newCell->next = cell->next;
+        if (newCell->next != NULL) {
+            newCell->next->prev = newCell;
+        }
+        if (newCell->prev != NULL) {
+            newCell->prev->next = newCell;
+        } else {
+            hd->free = newCell;
+        }
+    }
+    hd->allocated = DLAddFront(hd->allocated, cell);
     fn_800095A4();
     return (u8 *)cell + HEADERSIZE;
 }
-
 
 void fn_80009AA8(int heap, void *ptr, const char *file, int line) {
     HeapDesc *hd;
@@ -497,12 +469,12 @@ long fn_80009CD4(void *ptr, u32 arg1, const char *file, int line) {
     if (v31 != 0) *(u32 *)v31 = v8;
     *(u32 *)(v12 + 8) = v8;
     if (lbl_801A6730 != -1) {
-        lbl_8015BE40[lbl_801A6730].currHeap = lbl_801A6410;
+        lbl_8015BE40[lbl_801A6730].currHeap = __OSCurrHeap;
         lbl_8015BE40[lbl_801A6730].heapArray = lbl_801A6744;
         lbl_8015BE40[lbl_801A6730].numHeaps = lbl_801A6740;
         lbl_8015BE40[lbl_801A6730].arenaStart = (void *)lbl_801A673C;
         lbl_8015BE40[lbl_801A6730].arenaEnd = (void *)lbl_801A6738;
-        lbl_801A6410 = lbl_8015BEE0.currHeap;
+        __OSCurrHeap = lbl_8015BEE0.currHeap;
         lbl_801A6744 = lbl_8015BEE0.heapArray;
         lbl_801A6740 = lbl_8015BEE0.numHeaps;
         lbl_801A673C = lbl_8015BEE0.arenaStart;

@@ -30,25 +30,6 @@ DSError TRKMessageSend(MessageBuffer *message);
 DSError TRKRequestSend(MessageBuffer *request, MessageBufferID *reply_id, int retries, int timeout,
                        BOOL blocking);
 void *memset(void *destination, int value, unsigned int size);
-struct TRKAccessFileRequest {
-    u32 length;
-    u8 command;
-    u8 field_0x05[3];
-    u32 handle;
-    u16 data_length;
-    u8 field_0x0E[0x32];
-};
-struct TRKFileSupportReply {
-    u32 length;
-    u8 command;
-    u8 field_0x05[3];
-    u32 handle;
-    u8 field_0x0C[4];
-    u32 io_result;
-    u16 data_length;
-    u8 field_0x16[2];
-    u32 position;
-};
 enum {
     TRK_READ_FILE_RETRIES = 5,
     TRK_WRITE_FILE_RETRIES = 5,

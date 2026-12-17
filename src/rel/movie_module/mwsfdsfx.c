@@ -1,9 +1,12 @@
 #include "sofdec/mwply.h"
+#include "msl/string.h"
 
 /* mwsfdsfx.c (CRI MWPLY): frame conversion (SFX) and additional information of the player. The
  * library is compiled with deferred inlining, so this file is in the opposite order of the retail
  * code. The calls that retail does not keep are marked: their messages are in the retail .rodata of
- * this file, the conversion calls that they make are not recoverable. */
+ * this file, the conversion calls that they make are not recoverable.
+ * Build setting: the file is compiled with -opt nopropagation (units.json), as the CC0 MK Deception
+ * decompilation builds its copy of this CRI file (owner decision, 2026-12-14). */
 
 typedef struct SFXPlane {
     void *pixels;
@@ -44,7 +47,6 @@ typedef struct MwsYccPlane {
     int cr_pitch;
 } MwsYccPlane;
 
-extern void *memcpy(void *destination, const void *source, u32 size);
 extern u8 *SJ_SearchTag(const SJCK *source, const char *tag, const char *terminator, SJCK *result);
 extern SJ *SJRBF_Create(void *buffer, int size, int extra_size);              /* SJRBF_Create */
 extern void fn_12_750(SFXHandle *sfx, int adjustment);                       /* SFX_SetColAdj */
@@ -71,10 +73,10 @@ extern void fn_12_341C(void);                                                /* 
 extern int fn_12_4980(SFXHandle *sfx);                                       /* SFX_GetTypeCcs */
 extern int fn_12_49AC(SFXHandle *sfx);                                       /* SFX_GetTypeDivField */
 extern void fn_12_49EC(SFXHandle *sfx, const void *data, int size);          /* SFX_SetPicUsrDat */
-extern int fn_12_2FA90(SfdHandle *sfd, int index, SJ *sj, int value);        /* SFD_SetUsrSj */
+extern int SFD_SetUsrSj(SfdHandle *sfd, int index, SJ *sj, int value);        /* SFD_SetUsrSj */
 extern void fn_12_339B4(void *buffer, int width, int height, MwsYccPlane *plane); /* mwPlyCalcYccPlane */
 
-void fn_12_35B08(void *object, MwsFrame *frame, void *sfx_frame);
+void MWSFSFX_CnvFrmInfToSfx(void *object, MwsFrame *frame, void *sfx_frame);
 void mwsftag_GetAinfFromSj(MwsPlayer *player);
 static int mwsfsfx_ConvBufFmt(int format);
 static int mwsfsfx_ConvPicStruct(int structure);
@@ -83,34 +85,29 @@ static int mwsfsfx_ConvChromaPos(int position);
 static void mwsftag_SetSfxTag(MwsPlayer *player);
 
 /* MWSFSFX_Init */
-void fn_12_35DDC(void *object, const char *message);
+void mwsfsfx_SfxErrCbFn(void *object, const char *message);
 void fn_12_35E04(void) {
     fn_12_341C();
-    fn_12_33BC(fn_12_35DDC, 0);
+    fn_12_33BC(mwsfsfx_SfxErrCbFn, 0);
 }
 
-/* mwsfsfx_SfxErrCbFn */
-void fn_12_35DDC(void *object, const char *message) {
+void mwsfsfx_SfxErrCbFn(void *object, const char *message) {
     MWSFSVM_Error(message);
 }
 
-/* MWSFSFX_Finish */
-void fn_12_35DBC(void) {
+void MWSFSFX_Finish(void) {
     fn_12_33D0();
 }
 
-/* MWSFSFX_CalcHnWorkSiz */
-int fn_12_35DB4(void) {
+int MWSFSFX_CalcHnWorkSiz(void) {
     return 0x301F;
 }
 
-/* MWSFSFX_Create */
-SFXHandle *fn_12_35D94(void *buffer, int size, int width, int height) {
+SFXHandle *MWSFSFX_Create(void *buffer, int size, int width, int height) {
     return fn_12_3148(buffer, size);
 }
 
-/* MWSFSFX_Destroy */
-void fn_12_35D74(SFXHandle *sfx) {
+void MWSFSFX_Destroy(SFXHandle *sfx) {
     fn_12_30E8(sfx);
 }
 
@@ -120,11 +117,11 @@ static inline void mwsfsfx_SetPln(SFXPlane *plane, void *pixels, int width, int 
     plane->height = height;
 }
 
-/* WARNING: compiler-diff device, not original code: keeps the parameter copies and the staged cb plane;
- * without it the literal base takes r31 (44 words; seven spellings of the parameters tried). */
-#pragma opt_propagation off
-/* MWSFSFX_CnvFrmInfToSfx */
-void fn_12_35B08(void *object, MwsFrame *frame, void *sfx_frame) {
+/* Why this file needs -opt nopropagation (units.json; measured with tools/capture/capture_native.py,
+ * GC/1.3.2): with propagation on, 5 inlined-parameter vregs of MWSFSFX_CnvFrmInfToSfx fold into anonymous temps > v49,
+ * raising @stringBase0's Pass-1 simplify degree from p1deg=23 to p1deg=32 (>= K=29), so it moves to Pass 2 and takes
+ * r31 ahead of sfx_frame/object (45 words; same on GC/1.3..2.5). */
+void MWSFSFX_CnvFrmInfToSfx(void *object, MwsFrame *frame, void *sfx_frame) {
     SFXFrameInfo *output = sfx_frame;
     MwsPlayer *player = object;
     int tag_size;
@@ -165,8 +162,6 @@ void fn_12_35B08(void *object, MwsFrame *frame, void *sfx_frame) {
     output->chroma_position_h = mwsfsfx_ConvChromaPos(player->chroma_position_h);
     output->chroma_position_v = mwsfsfx_ConvChromaPos(player->chroma_position_v);
 }
-
-#pragma opt_propagation reset
 
 static int mwsfsfx_ConvBufFmt(int format) {
     int result;
@@ -246,12 +241,11 @@ static int mwsfsfx_ConvChromaPos(int position) {
     return result;
 }
 
-/* mwPlyFxCnvFrmARGB8888 */
-void fn_12_35A5C(MwsPlayer *player, MwsFrame *frame, void *output) {
+void mwPlyFxCnvFrmARGB8888(MwsPlayer *player, MwsFrame *frame, void *output) {
     SFXFrameInfo info;
     SFXHandle *sfx;
 
-    if (fn_12_3A36C(player) == 0) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E201195: mwPlyFxCnvFrmARGB8888: handle is invalid.");
         return;
     }
@@ -260,16 +254,15 @@ void fn_12_35A5C(MwsPlayer *player, MwsFrame *frame, void *output) {
         return;
     }
     sfx = player->sfx;
-    fn_12_35B08(player, frame, &info);
+    MWSFSFX_CnvFrmInfToSfx(player, frame, &info);
     fn_12_3054(sfx, &info, output);
 }
 
-/* mwPlyFxCnvFrmYUV422 */
-void fn_12_359B0(MwsPlayer *player, MwsFrame *frame, void *output) {
+void mwPlyFxCnvFrmYUV422(MwsPlayer *player, MwsFrame *frame, void *output) {
     SFXFrameInfo info;
     SFXHandle *sfx;
 
-    if (fn_12_3A36C(player) == 0) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E201197: mwPlyFxCnvFrmYUV422: handle is invalid.");
         return;
     }
@@ -278,7 +271,7 @@ void fn_12_359B0(MwsPlayer *player, MwsFrame *frame, void *output) {
         return;
     }
     sfx = player->sfx;
-    fn_12_35B08(player, frame, &info);
+    MWSFSFX_CnvFrmInfToSfx(player, frame, &info);
     fn_12_147C(sfx, &info, output);
 }
 
@@ -287,7 +280,7 @@ void fn_12_35914(MwsPlayer *player, MwsFrame *frame, void *luma, void *chroma) {
     SFXFrameInfo info;
     SFXHandle *sfx;
 
-    if (fn_12_3A36C(player) == 0) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E201199: mwPlyFxCnvFrmYUV422: handle is invalid.");
         return;
     }
@@ -296,7 +289,7 @@ void fn_12_35914(MwsPlayer *player, MwsFrame *frame, void *luma, void *chroma) {
         return;
     }
     sfx = player->sfx;
-    fn_12_35B08(player, frame, &info);
+    MWSFSFX_CnvFrmInfToSfx(player, frame, &info);
     fn_12_D88(sfx, &info, luma, chroma);
 }
 
@@ -304,7 +297,7 @@ void fn_12_35914(MwsPlayer *player, MwsFrame *frame, void *luma, void *chroma) {
 void mwPlyFxCnvFrmMbARGB8888(MwsPlayer *player, MwsFrame *frame, void *output) {
     SFXFrameInfo info;
 
-    if (fn_12_3A36C(player) == 0) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E212176: mwPlyFxCnvFrmMbARGB8888: handle is invalid.");
         return;
     }
@@ -312,14 +305,14 @@ void mwPlyFxCnvFrmMbARGB8888(MwsPlayer *player, MwsFrame *frame, void *output) {
         MWSFSVM_Error("E212177: mwPlyFxCnvFrmMbARGB8888: getfrm is failed.");
         return;
     }
-    fn_12_35B08(player, frame, &info);
+    MWSFSFX_CnvFrmInfToSfx(player, frame, &info);
 }
 
 /* Not in the retail code. */
 void mwPlyFxCnvFrmRGB888(MwsPlayer *player, MwsFrame *frame, void *output) {
     SFXFrameInfo info;
 
-    if (fn_12_3A36C(player) == 0) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E301284: mwPlyFxCnvFrmRGB888: handle is invalid.");
         return;
     }
@@ -327,15 +320,14 @@ void mwPlyFxCnvFrmRGB888(MwsPlayer *player, MwsFrame *frame, void *output) {
         MWSFSVM_Error("E301285: mwPlyFxCnvFrmRGB888: getfrm is failed.");
         return;
     }
-    fn_12_35B08(player, frame, &info);
+    MWSFSFX_CnvFrmInfToSfx(player, frame, &info);
 }
 
-/* mwPlyFxCnvFrmZ16 */
-void fn_12_35868(MwsPlayer *player, MwsFrame *frame, void *output) {
+void mwPlyFxCnvFrmZ16(MwsPlayer *player, MwsFrame *frame, void *output) {
     SFXFrameInfo info;
     SFXHandle *sfx;
 
-    if (fn_12_3A36C(player) == 0) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E2011911: mwPlyFxCnvFrmZ16: handle is invalid.");
         return;
     }
@@ -344,16 +336,15 @@ void fn_12_35868(MwsPlayer *player, MwsFrame *frame, void *output) {
         return;
     }
     sfx = player->sfx;
-    fn_12_35B08(player, frame, &info);
+    MWSFSFX_CnvFrmInfToSfx(player, frame, &info);
     fn_12_D60(sfx, &info, output);
 }
 
-/* mwPlyFxCnvFrmZ32 */
-void fn_12_357BC(MwsPlayer *player, MwsFrame *frame, void *output) {
+void mwPlyFxCnvFrmZ32(MwsPlayer *player, MwsFrame *frame, void *output) {
     SFXFrameInfo info;
     SFXHandle *sfx;
 
-    if (fn_12_3A36C(player) == 0) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E2011913: mwPlyFxCnvFrmZ32: handle is invalid.");
         return;
     }
@@ -362,13 +353,12 @@ void fn_12_357BC(MwsPlayer *player, MwsFrame *frame, void *output) {
         return;
     }
     sfx = player->sfx;
-    fn_12_35B08(player, frame, &info);
+    MWSFSFX_CnvFrmInfToSfx(player, frame, &info);
     fn_12_D38(sfx, &info, output);
 }
 
-/* mwPlyFxSetCompoMode */
-void fn_12_3570C(MwsPlayer *player, int mode) {
-    if (fn_12_3A36C(player) == 0) {
+void mwPlyFxSetCompoMode(MwsPlayer *player, int mode) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E201214: mwPlyFxSetCompoMode: handle is invalid.");
         return;
     }
@@ -383,42 +373,36 @@ void fn_12_3570C(MwsPlayer *player, int mode) {
     fn_12_8DC(player->sfx, mode);
 }
 
-/* MWSFSFX_SetCompoMode */
-void fn_12_356E8(MwsPlayer *player, int mode) {
+void MWSFSFX_SetCompoMode(MwsPlayer *player, int mode) {
     fn_12_8DC(player->sfx, mode);
 }
 
-/* mwPlyFxGetCompoMode */
-int fn_12_35694(MwsPlayer *player) {
-    if (fn_12_3A36C(player) == 0) {
+int mwPlyFxGetCompoMode(MwsPlayer *player) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E2011915: mwPlyFxGetCompoMode: handle is invalid.");
         return 0;
     }
     return fn_12_8D4(player->sfx);
 }
 
-/* MWSFSFX_SetColAdj */
-void fn_12_35670(MwsPlayer *player, int adjustment) {
+void MWSFSFX_SetColAdj(MwsPlayer *player, int adjustment) {
     fn_12_750(player->sfx, adjustment);
 }
 
-/* MWSFD_SetColAdj */
-void fn_12_3564C(MwsPlayer *player, int adjustment) {
+void MWSFD_SetColAdj(MwsPlayer *player, int adjustment) {
     fn_12_750(player->sfx, adjustment);
 }
 
-/* mwPlyFxSetOutBufSize */
-void fn_12_355DC(MwsPlayer *player, int width, int height) {
-    if (fn_12_3A36C(player) == 0) {
+void mwPlyFxSetOutBufSize(MwsPlayer *player, int width, int height) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E2011916: mwPlyFxSetOutBufSize: handle is invalid.");
         return;
     }
     fn_12_8C8(player->sfx, width, height);
 }
 
-/* mwPlyFxGetOutBufSize */
-void fn_12_3556C(MwsPlayer *player, int *width, int *height) {
-    if (fn_12_3A36C(player) == 0) {
+void mwPlyFxGetOutBufSize(MwsPlayer *player, int *width, int *height) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E2011917: mwPlyFxGetOutBufSize: handle is invalid.");
         return;
     }
@@ -427,7 +411,7 @@ void fn_12_3556C(MwsPlayer *player, int *width, int *height) {
 
 /* Not in the retail code. */
 void mwPlyFxSetOutZscale(MwsPlayer *player, float scale) {
-    if (fn_12_3A36C(player) == 0) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E2011918: mwPlyFxSetOutZscale: handle is invalid.");
         return;
     }
@@ -435,7 +419,7 @@ void mwPlyFxSetOutZscale(MwsPlayer *player, float scale) {
 
 /* Not in the retail code. */
 void mwPlyFxGetOutZscale(MwsPlayer *player, float *scale) {
-    if (fn_12_3A36C(player) == 0) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E2011919: mwPlyFxGetOutZscale: handle is invalid.");
         return;
     }
@@ -443,7 +427,7 @@ void mwPlyFxGetOutZscale(MwsPlayer *player, float *scale) {
 
 /* Not in the retail code. */
 void mwPlyFxSetOutZoffset(MwsPlayer *player, float offset) {
-    if (fn_12_3A36C(player) == 0) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E2011920: mwPlyFxSetOutZoffset: handle is invalid.");
         return;
     }
@@ -451,25 +435,23 @@ void mwPlyFxSetOutZoffset(MwsPlayer *player, float offset) {
 
 /* Not in the retail code. */
 void mwPlyFxGetOutZoffset(MwsPlayer *player, float *offset) {
-    if (fn_12_3A36C(player) == 0) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E2011921: mwPlyFxGetOutZoffset: handle is invalid.");
         return;
     }
 }
 
-/* MWSFTAG_IsUseAinfSj */
-int fn_12_35548(const MwsCreateParams *create) {
+int MWSFTAG_IsUseAinfSj(const MwsCreateParams *create) {
     if (create->composition_mode == 0 || create->composition_mode == 0x101) {
         return 1;
     }
     return 0;
 }
 
-/* MWSFTAG_CreateAinfSj */
-SJ *fn_12_354BC(MwsPlayer *player) {
+SJ *MWSFTAG_CreateAinfSj(MwsPlayer *player) {
     SJ *sj;
 
-    if (fn_12_35548(&player->create) == 0) {
+    if (MWSFTAG_IsUseAinfSj(&player->create) == 0) {
         return 0;
     }
     sj = SJRBF_Create(player->additional_info_buffer, player->additional_info_buffer_size, 0);
@@ -481,8 +463,7 @@ SJ *fn_12_354BC(MwsPlayer *player) {
     return sj;
 }
 
-/* MWSFTAG_DestroyAinfSj */
-void fn_12_35484(MwsPlayer *player) {
+void MWSFTAG_DestroyAinfSj(MwsPlayer *player) {
     SJ *sj = player->additional_info_sj;
 
     if (sj != 0) {
@@ -490,31 +471,31 @@ void fn_12_35484(MwsPlayer *player) {
     }
 }
 
-static int mwsftag_IsMemory(MwsPlayer *player) {
-    return player->create.file_type == 2 ? 1 : 0;
-}
+int MWSFTAG_SetAinfSj(MwsPlayer *player) {
+    int video_only;
 
-/* MWSFTAG_SetAinfSj */
-int fn_12_35418(MwsPlayer *player) {
-    if (mwsftag_IsMemory(player) == 1) {
+    if (player->create.file_type == 2) {
+        video_only = 1;
+    } else {
+        video_only = 0;
+    }
+    if (video_only == 1) {
         return 0;
     }
     if (player->additional_info_sj == 0) {
         return 0;
     }
-    return fn_12_2FA90(player->sfd, 2, player->additional_info_sj, 0) != 0 ? -1 : 0;
+    return SFD_SetUsrSj(player->sfd, 2, player->additional_info_sj, 0) != 0 ? -1 : 0;
 }
 
-/* MWSFTAG_InitTagInf */
-void fn_12_353FC(MwsPlayer *player) {
+void MWSFTAG_InitTagInf(MwsPlayer *player) {
     player->tag_state = 0;
     player->tag_data = 0;
     player->tag_size = 0;
     player->previous_picture_order = -1;
 }
 
-/* MWSFTAG_ResetAinfSj */
-void fn_12_353C4(MwsPlayer *player) {
+void MWSFTAG_ResetAinfSj(MwsPlayer *player) {
     SJ *sj = player->additional_info_sj;
 
     if (sj != 0) {
@@ -522,23 +503,22 @@ void fn_12_353C4(MwsPlayer *player) {
     }
 }
 
-/* MWSFTAG_UpdateTagInf */
-void fn_12_3530C(MwsPlayer *player) {
+void MWSFTAG_UpdateTagInf(MwsPlayer *player) {
     if (player->additional_info_sj != 0) {
         mwsftag_GetAinfFromSj(player);
         mwsftag_SetSfxTag(player);
     }
 }
 
-/* WARNING: compiler-diff device, not original code: retail calls this function; without the pragma
- * -inline auto expands it in fn_12_3530C. */
-#pragma dont_inline on
+/* REVIEW NOTE: the written-out file type test is from the CC0 source of the same library in the MK Deception
+ * decomp. MWCC never inlines a function of more than 30 statements by itself, and retail calls this one. */
 void mwsftag_GetAinfFromSj(MwsPlayer *player) {
     SJCK source;
     SJCK result;
     SJCK consumed;
     SJ *sj = player->additional_info_sj;
     int num_data;
+    int video_only;
 
     num_data = sj->interface->get_num_data(sj, 1);
     if (num_data == 0) {
@@ -568,12 +548,16 @@ void mwsftag_GetAinfFromSj(MwsPlayer *player) {
     player->tag_data = result.data;
     player->tag_size = result.len;
     player->tag_state = 1;
-    if (mwsftag_IsMemory(player) != 1 && player->additional_info_sj != 0) {
-        fn_12_2FA90(player->sfd, 2, 0, 0);
+    if (player->create.file_type == 2) {
+        video_only = 1;
+    } else {
+        video_only = 0;
+    }
+    if (video_only != 1 && player->additional_info_sj != 0) {
+        SFD_SetUsrSj(player->sfd, 2, 0, 0);
     }
 }
 
-#pragma dont_inline reset
 
 /* Not in the retail code. */
 void mwPlyAttachAddInfBuf(MwsPlayer *player, void *buffer, int size) {
@@ -631,18 +615,15 @@ void fn_12_35084(MwsPlayer *player, int *value_a, int *value_b, int *flag) {
     *value_b = b;
 }
 
-/* MWSFSFX_SetPicUsrDat */
-void fn_12_35060(MwsPlayer *player, const void *data, int size) {
+void MWSFSFX_SetPicUsrDat(MwsPlayer *player, const void *data, int size) {
     fn_12_49EC(player->sfx, data, size);
 }
 
-/* MWSFSFX_IsFrmCcs */
-int fn_12_3503C(MwsPlayer *player) {
+int MWSFSFX_IsFrmCcs(MwsPlayer *player) {
     return fn_12_4980(player->sfx);
 }
 
-/* MWSFD_IsFrmDivField */
-int fn_12_35018(MwsPlayer *player) {
+int MWSFD_IsFrmDivField(MwsPlayer *player) {
     return fn_12_49AC(player->sfx);
 }
 
@@ -650,7 +631,7 @@ int fn_12_35018(MwsPlayer *player) {
 void MWSFD_MakeTblZ16(MwsPlayer *player, MwsFrame *frame, void *output) {
     SFXFrameInfo info;
 
-    if (fn_12_3A36C(player) == 0) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E202283: MWSFD_MakeTblZ16: handle is invalid.");
         return;
     }
@@ -658,14 +639,14 @@ void MWSFD_MakeTblZ16(MwsPlayer *player, MwsFrame *frame, void *output) {
         MWSFSVM_Error("E202284: MWSFD_MakeTblZ16: getfrm is failed.");
         return;
     }
-    fn_12_35B08(player, frame, &info);
+    MWSFSFX_CnvFrmInfToSfx(player, frame, &info);
 }
 
 /* Not in the retail code. */
 void MWSFD_MakeTblZ32(MwsPlayer *player, MwsFrame *frame, void *output) {
     SFXFrameInfo info;
 
-    if (fn_12_3A36C(player) == 0) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E202285: MWSFD_MakeTblZ32: handle is invalid.");
         return;
     }
@@ -673,14 +654,14 @@ void MWSFD_MakeTblZ32(MwsPlayer *player, MwsFrame *frame, void *output) {
         MWSFSVM_Error("E202286: MWSFD_MakeTblZ32: getfrm is failed.");
         return;
     }
-    fn_12_35B08(player, frame, &info);
+    MWSFSFX_CnvFrmInfToSfx(player, frame, &info);
 }
 
 /* Not in the retail code. */
 void MWSFD_CnvFrmHighHalfARGB8888(MwsPlayer *player, MwsFrame *frame, void *output) {
     SFXFrameInfo info;
 
-    if (fn_12_3A36C(player) == 0) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E211052: MWSFD_CnvFrmLowHalfARGB8888: handle is invalid.");
         return;
     }
@@ -688,14 +669,14 @@ void MWSFD_CnvFrmHighHalfARGB8888(MwsPlayer *player, MwsFrame *frame, void *outp
         MWSFSVM_Error("E211053: MWSFD_CnvFrmLowHalfARGB8888: getfrm is failed.");
         return;
     }
-    fn_12_35B08(player, frame, &info);
+    MWSFSFX_CnvFrmInfToSfx(player, frame, &info);
 }
 
 /* Not in the retail code. */
 void MWSFD_CnvFrmLowHalfARGB8888(MwsPlayer *player, MwsFrame *frame, void *output) {
     SFXFrameInfo info;
 
-    if (fn_12_3A36C(player) == 0) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E211054: MWSFD_CnvFrmLowHalfARGB8888: handle is invalid.");
         return;
     }
@@ -703,5 +684,5 @@ void MWSFD_CnvFrmLowHalfARGB8888(MwsPlayer *player, MwsFrame *frame, void *outpu
         MWSFSVM_Error("E211055: MWSFD_CnvFrmLowHalfARGB8888: getfrm is failed.");
         return;
     }
-    fn_12_35B08(player, frame, &info);
+    MWSFSFX_CnvFrmInfToSfx(player, frame, &info);
 }

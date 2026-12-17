@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSError.h"
 
 
 /* --- dol/InitMetroTRKCommTable.c --- */
@@ -18,7 +19,6 @@ struct InitMetroTRKCommTable_gDBCommTable {
 extern struct InitMetroTRKCommTable_gDBCommTable gDBCommTable[];
 extern u8 EndofProgramInstruction[];
 extern u8 TRK_Use_BBA[];
-extern void OSReport(const char *, ...);
 extern int Hu_IsStub(void);
 extern int AMC_IsStub(void);
 extern int udp_cc_initialize(void);

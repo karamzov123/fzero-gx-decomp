@@ -1,27 +1,26 @@
 #include "types.h"
+#include "game/save_data.h"
+#include "rel/main_rel/load_api.h"
+#include "dol/mem_util.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/ranking.h"
 
-extern void fn_80008BEC(void *dst, int value, int size);
-extern void fn_80008BA8(void *, void *, int);
 extern void fn_1_9AD88(void);
 extern void fn_1_1594AC(int index, int flag);
-extern void OSReport(const char *format, ...);
-extern void fn_1_465D0(void *object, int value);
 extern void fn_1_9AD54(void);
 
 
 extern s16 fn_1_159804(s16 value, RankingArchive *entry);
 extern void fn_1_4811C(s16 value);
 extern void fn_1_48004(s16 value, u32 arg);
-extern u32 lbl_1_rodata_DAF8[16];
 extern void fn_1_9A508(void);
 
 extern u8 lbl_1_bss_8F588[0x2F0];
 
 
 
-__declspec(section ".data") u8 lbl_1_bss_8F588[0x2F0] __attribute__((aligned(8)));
+u8 lbl_1_bss_8F588[0x2F0] __attribute__((aligned(8)));
 
 // Preserve the current ranking entry before refreshing its state.
 const u16 lbl_1_rodata_DA20[44] = {
@@ -32,6 +31,13 @@ const u16 lbl_1_rodata_DA78[42] = {
 };
 const u16 lbl_1_rodata_DACC[14] = {
     0x00B5U, 0x00B6U, 0x00ADU, 0x00B3U, 0x00B8U, 0x00B2U, 0x00B1U, 0x00AEU, 0x00B4U, 0x00B9U, 0x00B0U, 0x00AFU, 0x00B7U, 0xFFFFU
+};
+
+RankingArchive lbl_1_data_4C810[4] = {
+    { NULL, NULL, {0}, 0, 0, 0, {0}, 0, 0, 0 },
+    { "/bmp/bmp_cardt.arc", (s16 *)lbl_1_rodata_DA20, {0}, 0, 0, 1, {0}, 2, 0, 0 },
+    { "/bmp/bmp_carname.arc", (s16 *)lbl_1_rodata_DA78, {0}, 0, 0, 4, {0}, 2, 0, 0 },
+    { "/bmp/bmp_stg.arc", (s16 *)lbl_1_rodata_DACC, {0}, 0, 0, 1, {0}, 2, 0, 0 },
 };
 
 void fn_1_159440(int index, int flag) {
@@ -58,7 +64,7 @@ void fn_1_1594AC(int index, int flag) {
     // Activate the selected ranking entry and publish its referenced indices.
     entry = &lbl_1_data_4C810[index];
     if (entry->limit >= 0x10) {
-        OSReport((const char *)lbl_1_data_4C900);
+        OSReport("max_ctgr is revised because it's too large. \n");
     }
 
     if (flag != 0) {
@@ -117,8 +123,9 @@ int fn_1_159588(int arg) {
 }
 
 #include "rel/main_rel/bitmap_resource.h"
+#include "game/rand.h"
 
-extern int lbl_801A66B4;
+#include "game/game_main.h"
 extern s8 fn_1_46DC4(void *object);
 
 void fn_1_1596DC(int index) {
@@ -244,11 +251,6 @@ static inline void seed_rng(u32 seed) {
     lbl_801A63C0 = seed ^ 0xCAE87FB5;
 }
 
-static inline s32 next_rng(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 #define DIGIT(field, divisor) lbl_1_bss_8F878.field = (v0_2 / (divisor)) % 10 + '0'
 
 void fn_1_159AE0(void) {
@@ -286,7 +288,7 @@ void fn_1_159AE0(void) {
         }
         v35 += (v66 & 4095) << 37;
         seed_rng(v35 & 255);
-        v84 = next_rng();
+        v84 = rand15();
         v0_2 = v35 + (((u64)v84 * 0x31AFD498DULL) & ~255ULL);
         DIGIT(unk_3F, 100000000000000ULL);
         DIGIT(unk_44, 10000000000000ULL);
@@ -328,7 +330,7 @@ void fn_1_159AE0(void) {
         }
         v35 += (u64)((s32)v66 & 1023) << 26;
         seed_rng(v35 & 255);
-        v84 = next_rng();
+        v84 = rand15();
         v0_2 = v35 + (((u64)v84 * 0xE90EDULL) & ~255ULL);
         DIGIT(unk_3F, 10000000000ULL);
         DIGIT(unk_43, 1000000000ULL);
@@ -366,7 +368,7 @@ void fn_1_159AE0(void) {
         }
         v35 += (u64)((s32)v66 & 2047) << 28;
         seed_rng(v35 & 255);
-        v84 = next_rng();
+        v84 = rand15();
         v0_2 = v35 + (((u64)v84 * 0xD1A94AULL) & ~255ULL);
         DIGIT(unk_3F, 100000000000ULL);
         DIGIT(unk_42, 10000000000ULL);
@@ -393,19 +395,13 @@ u8 *fn_1_15AC00(void) {
 
 extern u32 fn_1_B7FC8(void);
 extern u32 fn_8003D4C0(void);
-extern u8 lbl_1_bss_718E0[23016];
 
 static inline void set_seed(u32 value) {
     ((u32 *)&lbl_801A63C0)[0] = value;
 }
-static inline s32 next_random(void) {
-    (&lbl_801A63C0)[0] = (&lbl_801A63C0)[0] * 0x676A4B6B + 0x33CB;
-    return ((&lbl_801A63C0)[0] >> 16) & 0x7FFF;
-}
-
 static inline u64 make_value(void) {
     u32 t0 = fn_1_B7FC8();
-    u8 v0 = lbl_1_bss_718E0[0x5523];
+    u8 v0 = lbl_1_bss_718E0.name[1];
     u64 v1 = t0 & 0x3FFFFFFULL;
     v1 += (u64)(v0 & 0x3F) << 26;
     t0 = fn_8003D4C0();
@@ -427,7 +423,7 @@ u64 fn_1_15AC10(void) {
                       ((v21 & 0x2000ULL) >> 11) +
                       ((v21 & 0x100000ULL) >> 17)) & 0xFF) ^ 0xCAE87FB5;
     set_seed(v13);
-    v16 = next_random();
+    v16 = rand15();
     for (v18 = 0; v18 < 64; v18 += 1) {
         if (v18 != 13 && v18 != 20 && (v18 - 32) > 1) {
             u64 v29 = (v21 >> v18) & 1;
@@ -465,9 +461,9 @@ u64 fn_1_15AC10(void) {
     lbl_1_bss_8F878.unk_2E = 0x30 + (v21 / 1000000000000000000ULL) % 10;
     lbl_1_bss_8F878.unk_2F = 0x30 + (v21 / 10000000000000000000ULL) % 10;
     set_seed((u32)(v21 % 1000) ^ 0xCAE87FB5);
-    v67 = next_random();
-    v69 = next_random();
-    v71 = next_random();
+    v67 = rand15();
+    v69 = rand15();
+    v71 = rand15();
     v76 = (u64)v71 * ((u64)v69 * (u64)v67);
     for (v18 = 5; v18 < 24; v18 += 1) {
         v82 = &lbl_1_bss_8F878.unk_18 + v18;
@@ -511,6 +507,40 @@ typedef struct {
     u32 unk_4;
     u32 unk_8;
 } Fn_1_15B42C_Chunk;
+
+__declspec(section ".rodata") u32 lbl_1_rodata_DAF8[16] __attribute__((aligned(8))) = {
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U
+};
+const u8 lbl_1_rodata_DB38[32] __attribute__((aligned(8))) = {
+    0x64U, 0x5DU, 0x57U, 0x51U, 0x4CU, 0x47U, 0x42U, 0x3EU, 0x3AU, 0x36U, 0x32U, 0x2FU, 0x2CU, 0x29U, 0x26U, 0x23U, 0x21U, 0x1FU, 0x1DU, 0x1BU, 0x19U, 0x17U, 0x16U, 0x15U, 0x14U, 0x13U, 0x12U, 0x11U, 0x10U, 0x0FU, 0x00U, 0x00U
+};
+const u16 lbl_1_rodata_DB58[] __attribute__((aligned(8))) = {
+    0x09C4U, 0x07D0U, 0x0640U, 0x04B0U, 0x03E8U, 0x0320U, 0x02BCU, 0x0258U, 0x01F4U, 0x0190U, 0x0186U, 0x017CU, 0x0172U, 0x0168U, 0x015EU, 0x0154U, 0x014AU, 0x0140U, 0x0136U, 0x012CU, 0x0122U, 0x0118U, 0x010EU, 0x0104U, 0x00FAU, 0x00F0U, 0x00E6U, 0x00DCU, 0x00D2U, 0x00C8U
+};
+const u16 lbl_1_rodata_DB94[] __attribute__((aligned(4))) = {
+    0x05DCU, 0x03E8U, 0x01F4U, 0x012CU
+};
+const u16 lbl_1_rodata_DB9C[] __attribute__((aligned(4))) = {
+    0x0000U, 0x00C8U, 0x012CU, 0x0190U, 0x01F4U, 0x0258U, 0x0320U, 0x0384U, 0x03E8U, 0x044CU, 0x04B0U, 0x0578U, 0x05DCU, 0x0640U, 0x06A4U, 0x0708U, 0x07D0U, 0x0898U, 0x0960U, 0x0A28U, 0x0AF0U, 0x0FA0U, 0x1068U, 0x1130U, 0x11F8U, 0x12C0U, 0x1A90U, 0x1B58U, 0x1C20U, 0x1CE8U, 0x2710U, 0x0000U
+};
+const u16 lbl_1_rodata_DBDC[] __attribute__((aligned(4))) = {
+    0x000AU, 0x0005U, 0x0003U, 0x0000U
+};
+const u16 lbl_1_rodata_DBE4[4][5][6] __attribute__((aligned(4))) = {
+    0x000FU, 0x000AU, 0x0009U, 0x0007U, 0x0006U, 0x0005U, 0x000FU, 0x000AU, 0x0009U, 0x0007U, 0x0006U, 0x0005U, 0x0011U, 0x000AU, 0x000AU, 0x0008U, 0x0007U, 0x0006U, 0x0014U, 0x000FU, 0x000CU, 0x0009U, 0x0008U, 0x0007U, 0x0014U, 0x000FU, 0x000CU, 0x0009U, 0x0008U, 0x0007U, 0x0014U, 0x000EU, 0x000CU, 0x0008U, 0x0007U, 0x0005U, 0x0014U, 0x000EU, 0x000CU, 0x0008U, 0x0007U, 0x0005U, 0x0018U, 0x0011U, 0x000FU, 0x000AU, 0x0008U, 0x0006U, 0x001EU, 0x0018U, 0x0014U, 0x000EU, 0x000CU, 0x0007U, 0x001EU, 0x0018U, 0x0014U, 0x000EU, 0x000CU, 0x0007U, 0x001EU, 0x0016U, 0x0014U, 0x000EU, 0x000CU, 0x0006U, 0x001EU, 0x0016U, 0x0014U, 0x000EU, 0x000CU, 0x0006U, 0x0023U, 0x001AU, 0x0018U, 0x0012U, 0x000FU, 0x0007U, 0x002AU, 0x0022U, 0x001EU, 0x0016U, 0x0014U, 0x0008U, 0x002AU, 0x0022U, 0x001EU, 0x0016U, 0x0014U, 0x0008U, 0x0028U, 0x0020U, 0x001EU, 0x0018U, 0x0014U, 0x0006U, 0x0028U, 0x0020U, 0x001EU, 0x0018U, 0x0014U, 0x0006U, 0x002EU, 0x0024U, 0x0021U, 0x0019U, 0x0016U, 0x0007U, 0x0037U, 0x002BU, 0x0028U, 0x0020U, 0x001CU, 0x0008U, 0x0037U, 0x002BU, 0x0028U, 0x0020U, 0x001CU, 0x0008U
+};
+const u16 lbl_1_rodata_DCD4[] __attribute__((aligned(4))) = {
+    0x0005U, 0x0004U, 0x0003U, 0x0001U
+};
+const u16 lbl_1_rodata_DCDC[4][5][2] __attribute__((aligned(4))) = {
+    0x000AU, 0x000BU, 0x0010U, 0x0011U, 0x000CU, 0x0013U, 0xFFFFU, 0xFFFFU, 0xFFFFU, 0xFFFFU, 0x001BU, 0x0009U, 0x0016U, 0x0014U, 0x001AU, 0x0015U, 0xFFFFU, 0xFFFFU, 0xFFFFU, 0xFFFFU, 0xFFFFU, 0x0018U, 0xFFFFU, 0x000FU, 0xFFFFU, 0x001DU, 0xFFFFU, 0xFFFEU, 0xFFFFU, 0xFFFFU, 0xFFFFU, 0xFFFFU, 0xFFFFU, 0xFFFFU, 0xFFFFU, 0xFFFFU, 0xFFFFU, 0xFFFFU, 0xFFFFU, 0xFFFFU
+};
+const u16 lbl_1_rodata_DD2C[4] __attribute__((aligned(4))) = {
+    0x0000U, 0x0019U, 0x0032U, 0x0000U
+};
+const u16 lbl_1_rodata_DD34[6][3] __attribute__((aligned(4))) = {
+    0x0006U, 0x001CU, 0x0036U, 0x000CU, 0x0029U, 0x0041U, 0x0012U, 0x0027U, 0x003AU, 0x0018U, 0x002FU, 0x004AU, 0x0017U, 0x0024U, 0x003CU, 0x0000U, 0x0000U, 0x0000U
+};
 
 void fn_1_15B42C(void) {
     Fn_1_15B42C_Chunk *src = (Fn_1_15B42C_Chunk *)lbl_1_rodata_DAF8;
@@ -663,8 +693,9 @@ u32 fn_1_15B698(s32 kind, u32 *value) {
     return 1;
 }
 
+
 extern Obj_1_bss_8F878 lbl_1_bss_8F878;
 
 
 
-__declspec(section ".data") Obj_1_bss_8F878 lbl_1_bss_8F878 __attribute__((aligned(8)));
+Obj_1_bss_8F878 lbl_1_bss_8F878 __attribute__((aligned(8)));

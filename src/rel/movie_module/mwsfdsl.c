@@ -14,21 +14,20 @@ extern int LSC_GetStat(LSC *loader);                                     /* LSC_
 extern void fn_80056CD0(LSC *loader);                                    /* LSC_Stop */
 extern int LSC_EntryFileRange(LSC *loader, const char *filename, int offset, int length, int end_position); /* LSC_EntryFileRange */
 extern int LSC_EntryFname(LSC *loader, const char *filename);               /* LSC_EntryFname */
-extern int fn_12_23280(SfdHandle *sfd);                                  /* SFD_SetConcatPlay */
-extern void fn_12_3858C(MwsPlayer *player);                              /* MWSFCRE_SetSupplySj */
-extern void fn_12_38DC8(MwsPlayer *player);                              /* MWSFPLY_SetFlowLimit */
-extern void fn_12_3916C(MwsPlayer *player, SJ *sj);                      /* mwSfdStartSj */
+extern int SFD_SetConcatPlay(SfdHandle *sfd);                                  /* SFD_SetConcatPlay */
+extern void MWSFCRE_SetSupplySj(MwsPlayer *player);                              /* MWSFCRE_SetSupplySj */
+extern void MWSFPLY_SetFlowLimit(MwsPlayer *player);                              /* MWSFPLY_SetFlowLimit */
+extern void mwSfdStartSj(MwsPlayer *player, SJ *sj);                      /* mwSfdStartSj */
 
 static char mwsfsl_afs_fname[0x120];
 
-void fn_12_341E4(MwsPlayer *player, int link);
-void fn_12_3454C(MwsPlayer *player, int partition, int file);
-void fn_12_34634(MwsPlayer *player);
-void fn_12_3496C(MwsPlayer *player, int loop);
+void mwPlyLinkStm(MwsPlayer *player, int link);
+void mwPlyEntryAfs(MwsPlayer *player, int partition, int file);
+void mwPlyReleaseSeamless(MwsPlayer *player);
+void mwPlySetLpFlg(MwsPlayer *player, int loop);
 
-/* mwPlyEntryFname */
-void fn_12_34AB0(MwsPlayer *player, const char *filename) {
-    if (fn_12_3A36C(player) == 0) {
+void mwPlyEntryFname(MwsPlayer *player, const char *filename) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E1122633: mwPlyEntryFname: handle is invalid.");
         return;
     }
@@ -47,37 +46,34 @@ void fn_12_34AB0(MwsPlayer *player, const char *filename) {
 static void mwPlyStartSub(void *handle) {
     MwsPlayer *player = handle;
 
-    fn_12_341E4(handle, 1);
-    fn_12_3916C(player, player->input_sj);
-    fn_12_38DC8(player);
+    mwPlyLinkStm(handle, 1);
+    mwSfdStartSj(player, player->input_sj);
+    MWSFPLY_SetFlowLimit(player);
     LSC_Start(player->loader);
     if (player->supply_sj != 0) {
         player->supply_sj->interface->reset(player->supply_sj);
     }
-    fn_12_3858C(player);
+    MWSFCRE_SetSupplySj(player);
 }
 
-/* mwPlyStartSeamless */
-void fn_12_349CC(MwsPlayer *player) {
-    if (fn_12_3A36C(player) == 0) {
+void mwPlyStartSeamless(MwsPlayer *player) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E1122634: mwPlyStartSeamless: handle is invalid.");
         return;
     }
     mwPlyStartSub(player);
 }
 
-/* mwPlySetLpFlg */
-void fn_12_3496C(MwsPlayer *player, int loop) {
-    if (fn_12_3A36C(player) == 0) {
+void mwPlySetLpFlg(MwsPlayer *player, int loop) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E1122641: mwPlySetLpFlg: handle is invalid.");
         return;
     }
     LSC_SetLpFlg(player->loader, loop);
 }
 
-/* mwPlyStartFnameLp */
-void fn_12_34798(MwsPlayer *player, const char *filename) {
-    if (fn_12_3A36C(player) == 0) {
+void mwPlyStartFnameLp(MwsPlayer *player, const char *filename) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E1122630: mwPlyStartFnameLp: handle is invalid.");
         return;
     }
@@ -86,43 +82,39 @@ void fn_12_34798(MwsPlayer *player, const char *filename) {
         return;
     }
     fn_80056CD0(player->loader);
-    fn_12_34AB0(player, filename);
-    fn_12_3496C(player, 1);
-    fn_12_349CC(player);
+    mwPlyEntryFname(player, filename);
+    mwPlySetLpFlg(player, 1);
+    mwPlyStartSeamless(player);
 }
 
-/* mwPlyReleaseLp */
-void fn_12_346BC(MwsPlayer *player) {
-    if (fn_12_3A36C(player) == 0) {
+void mwPlyReleaseLp(MwsPlayer *player) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E1122631: mwPlyReleaseLp: handle is invalid.");
         return;
     }
-    fn_12_3496C(player, 0);
-    fn_12_34634(player);
+    mwPlySetLpFlg(player, 0);
+    mwPlyReleaseSeamless(player);
 }
 
-/* mwPlyReleaseSeamless */
-void fn_12_34634(MwsPlayer *player) {
-    if (fn_12_3A36C(player) == 0) {
+void mwPlyReleaseSeamless(MwsPlayer *player) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E1122635: mwPlyReleaseSeamless: handle is invalid.");
         return;
     }
-    fn_12_341E4(player, 0);
+    mwPlyLinkStm(player, 0);
 }
 
-/* mwPlyGetNumSlFiles */
-int fn_12_34610(MwsPlayer *player) {
+int mwPlyGetNumSlFiles(MwsPlayer *player) {
     return LSC_GetNumStm(player->loader);
 }
 
-/* mwPlyEntryAfs */
-void fn_12_3454C(MwsPlayer *player, int partition, int file) {
+void mwPlyEntryAfs(MwsPlayer *player, int partition, int file) {
     LSC *loader;
     int offset;
     int length;
     int end_position;
 
-    if (fn_12_3A36C(player) == 0) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E1122636: mwPlyEntryAfs: handle is invalid.");
         return;
     }
@@ -134,21 +126,19 @@ void fn_12_3454C(MwsPlayer *player, int partition, int file) {
     }
 }
 
-/* mwPlyStartAfsLp */
-void fn_12_34390(MwsPlayer *player, int partition, int file) {
-    if (fn_12_3A36C(player) == 0) {
+void mwPlyStartAfsLp(MwsPlayer *player, int partition, int file) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E1122632: mwPlyStartAfsLp: handle is invalid.");
         return;
     }
     fn_80056CD0(player->loader);
-    fn_12_3454C(player, partition, file);
-    fn_12_3496C(player, 1);
-    fn_12_349CC(player);
+    mwPlyEntryAfs(player, partition, file);
+    mwPlySetLpFlg(player, 1);
+    mwPlyStartSeamless(player);
 }
 
-/* mwPlyGetSlFname */
-const char *fn_12_342E4(MwsPlayer *player, int index) {
-    if (fn_12_3A36C(player) == 0) {
+const char *mwPlyGetSlFname(MwsPlayer *player, int index) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E1122637: mwPlyGetSlFname: handle is invalid.");
         return 0;
     }
@@ -162,23 +152,20 @@ const char *fn_12_342E4(MwsPlayer *player, int index) {
     return fn_80056A50(player->loader, fn_80056B50(player->loader, index));
 }
 
-/* MWSFLSC_IsFsStatErr */
-int fn_12_342B8(LSC *loader) {
+int MWSFLSC_IsFsStatErr(LSC *loader) {
     return LSC_GetStat(loader) == 3;
 }
 
-/* MWSFLSC_SetFlowLimit */
-void fn_12_3428C(MwsPlayer *player, int limit) {
+void MWSFLSC_SetFlowLimit(MwsPlayer *player, int limit) {
     if (player->loader != 0) {
         LSC_SetFlowLimit(player->loader, limit);
     }
 }
 
-/* mwPlyLinkStm */
-void fn_12_341E4(MwsPlayer *player, int link) {
+void mwPlyLinkStm(MwsPlayer *player, int link) {
     SfdHandle *sfd;
 
-    if (fn_12_3A36C(player) == 0) {
+    if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E1122642: mwPlyLinkStm: handle is invalid.");
         return;
     }
@@ -187,7 +174,7 @@ void fn_12_341E4(MwsPlayer *player, int link) {
         player->terminating_supply = 1;
     }
     if (player->concat_play == 0 && link == 1) {
-        if (fn_12_23280(sfd) != 0) {
+        if (SFD_SetConcatPlay(sfd) != 0) {
             MWSFSVM_Error("E99072101 mwPlyLinkStm: can't link stream");
         }
     }

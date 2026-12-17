@@ -1,9 +1,15 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sum of squares of the math library's inline-asm kernels. */
 #include "types.h"
+#include "rel/main_rel/camera_view.h"
+#include "dol/gxutil.h"
+#include "dol/mathutil.h"
+#include "dol/mem_util.h"
+#include "dolphin/os/OSError.h"
 #include "mathutil.h"
 #include "rel/main_rel/globals.h"
 #include "psvec.h"
+#include "game/rand.h"
 
 typedef struct {
     f32 x;
@@ -55,36 +61,18 @@ typedef struct {
     BgTowSearch search;
 } BgTowWork;
 
-extern void OSPanic(const char *file, int line, const char *msg, ...);
-extern void fn_80008BEC(void *dest, int value, u32 size);
 extern u32 lbl_801A63C0;
-extern f32 *lbl_801A6D00;
-extern void lbl_8006D784(void *mtx);
-extern void lbl_8006D7DC(void *pos);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
-extern void lbl_8006DB74(void *mtx);
+#include "mathutil_data.h"
 extern void lbl_8006DD7C(void);
-extern void lbl_8006DFC4(void *mtx);
-extern void lbl_8006DFE8(void *mtx);
-extern void lbl_8006E0A4(void *pos);
-extern void lbl_8006E0C8(void *pos);
-extern void lbl_8006E13C(void *scale);
-extern f32 lbl_8006D0B4(f32 x);
-extern void fn_80072558(void);
 extern void fn_8006F1F0(BgTowVec *a, BgTowVec *b, BgTowVec *out);
 extern void mathutil_mtxA_rotate_z(s16 angle);
 extern void mathutil_mtxA_rotate_y(s16 angle);
 extern void mathutil_mtxA_rotate_x(s16 angle);
-extern s16 camera_get_mode(void);
-extern int fn_1_58C4(void);
-extern s32 fn_1_5910(void);
-extern void fn_1_5948(int index);
 extern void fn_1_627C(int index);
 extern void fn_1_55210(void *model);
 extern void fn_1_560F0(s32 index, void *mtx);
 extern void fn_1_862D4(s16 mode, BgTowVec *out);
-extern void fn_1_8636C(s16 mode, f32 *mtx);
+extern void fn_1_8636C(int index, void *arg);
 extern void fn_1_869B0(s16 mode, BgTowVec *out);
 extern void fn_1_9A508(void);
 extern void fn_1_9AD54(void);
@@ -101,8 +89,7 @@ void fn_1_1540B0(BgTowWork *work);
 void fn_1_154164(BgTowWork *work, const BgTowVec *offset, void *rotation, s32 all);
 
 static inline f32 bg_tow_randf(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (f32)(s32)((lbl_801A63C0 >> 16) & 0x7FFF) / 32767.0f;
+    return (f32)rand15() / 32767.0f;
 }
 
 // fn_1_153988: empty in retail (single blr).
@@ -273,16 +260,16 @@ void fn_1_153D74(BgTowWork *work) {
         } else {
             lbl_8006DAEC();
             fn_1_862D4(mode, &v);
-            fn_1_8636C(mode, lbl_801A6D00);
+            fn_1_8636C(mode, lbl_801A6D00->mtxA);
             mathutilData->mtxA[0][3] = 0.0f;
             mathutilData->mtxA[1][3] = 0.0f;
             mathutilData->mtxA[2][3] = 0.0f;
-            search->dir[i].x = -lbl_801A6D00[2];
-            search->dir[i].y = -lbl_801A6D00[6];
-            search->dir[i].z = -lbl_801A6D00[10];
-            search->up[i].x = lbl_801A6D00[1];
-            search->up[i].y = lbl_801A6D00[5];
-            search->up[i].z = lbl_801A6D00[9];
+            search->dir[i].x = -lbl_801A6D00->mtxA[0][2];
+            search->dir[i].y = -lbl_801A6D00->mtxA[1][2];
+            search->dir[i].z = -lbl_801A6D00->mtxA[2][2];
+            search->up[i].x = lbl_801A6D00->mtxA[0][1];
+            search->up[i].y = lbl_801A6D00->mtxA[1][1];
+            search->up[i].z = lbl_801A6D00->mtxA[2][1];
             lbl_8006DB74(search->viewMtx[i]);
             fn_1_869B0(mode, &search->offset[i]);
             fn_8006F1F0(&v, &search->up[i], &search->pos[i]);

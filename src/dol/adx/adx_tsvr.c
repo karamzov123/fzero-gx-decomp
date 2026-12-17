@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 
 typedef struct SJCK {
     unsigned char *data;
@@ -125,12 +126,10 @@ struct Vec {
 u32 lbl_8017E5A8[4];
 extern u32 lbl_80178CB8[];
 
-#pragma readonly_strings on
 
 extern void ADXERR_CallErrFunc1(const char *);
 extern void ADXERR_CallErrFunc2(const char *, char *);
 extern void ADXT_Stop(ADXTHandle *);
-extern void *memset(void *, int, u32);
 extern s32 ADXSJD_GetStat(void *);
 extern s32 ADXSJD_GetNumChan(void *);
 extern s32 ADXSJD_GetBlkSmpl(void *);
@@ -413,8 +412,6 @@ void adxt_stat_decinfo(ADXTHandle *adxt) {
 
 void adxt_nlp_trap_entry(void *object) {
     ADXTHandle *handle = (ADXTHandle *)object;
-    void (*fzgx_live_)(SJ *sj, int channel, int max_size, SJCK *chunk);
-    const SJInterface *fzgx_live;
     AdxSjdHandle *decoder = handle->decoder;
     SJ *input = handle->input_sj;
     SJCK chunk1;
@@ -432,18 +429,12 @@ void adxt_nlp_trap_entry(void *object) {
         return;
     }
     info2 = 0;
-    fzgx_live = input->interface;
-    fzgx_live_ = fzgx_live->get_chunk;
-    fzgx_live_(input, 1, 0x7FFFFFFF, &chunk1);
-    fzgx_live = input->interface;
-    fzgx_live_ = fzgx_live->get_chunk;
-    fzgx_live_(input, 1, 0x7FFFFFFF, &chunk2);
+    input->interface->get_chunk(input, 1, 0x7FFFFFFF, &chunk1);
+    input->interface->get_chunk(input, 1, 0x7FFFFFFF, &chunk2);
     if (ADX_DecodeFooter(chunk1.data, chunk1.len, &info1) != 0) {
         handle->link_enabled = 0;
-        fzgx_live = input->interface;
-        fzgx_live->unget_chunk(input, 1, &chunk2);
-        fzgx_live = input->interface;
-        fzgx_live->unget_chunk(input, 1, &chunk1);
+        input->interface->unget_chunk(input, 1, &chunk2);
+        input->interface->unget_chunk(input, 1, &chunk1);
         return;
     }
     nbyte = info1;
@@ -456,29 +447,21 @@ void adxt_nlp_trap_entry(void *object) {
     nbyte = nbyte + info1;
     link_off = (s16)(info2);
     if (scan1 != 0 && scan2 != 0) {
-        fzgx_live = input->interface;
-        fzgx_live->unget_chunk(input, 1, &chunk2);
-        fzgx_live = input->interface;
-        fzgx_live->unget_chunk(input, 1, &chunk1);
+        input->interface->unget_chunk(input, 1, &chunk2);
+        input->interface->unget_chunk(input, 1, &chunk1);
         handle->link_enabled = 0;
         return;
     }
     if (scan1 == 0) {
-        fzgx_live = input->interface;
-        fzgx_live->unget_chunk(input, 1, &chunk2);
+        input->interface->unget_chunk(input, 1, &chunk2);
         SJ_SplitChunk(&chunk1, nbyte, &chunk1, &remainder1);
-        fzgx_live = input->interface;
-        fzgx_live->put_chunk(input, 0, &chunk1);
-        fzgx_live = input->interface;
-        fzgx_live->unget_chunk(input, 1, &remainder1);
+        input->interface->put_chunk(input, 0, &chunk1);
+        input->interface->unget_chunk(input, 1, &remainder1);
     } else {
-        fzgx_live = input->interface;
-        fzgx_live->put_chunk(input, 0, &chunk1);
+        input->interface->put_chunk(input, 0, &chunk1);
         SJ_SplitChunk(&chunk2, link_off, &chunk2, &remainder2);
-        fzgx_live = input->interface;
-        fzgx_live->put_chunk(input, 0, &chunk2);
-        fzgx_live = input->interface;
-        fzgx_live->unget_chunk(input, 1, &remainder2);
+        input->interface->put_chunk(input, 0, &chunk2);
+        input->interface->unget_chunk(input, 1, &remainder2);
     }
     handle->linked_decoded_samples += ADXSJD_SetDecPos(decoder);
     ADXSJD_Stop(decoder);

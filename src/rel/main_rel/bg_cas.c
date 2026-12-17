@@ -1,24 +1,19 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "rel/main_rel/objput_api.h"
+#include "rel/main_rel/frustum.h"
+#include "rel/main_rel/camera_view.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dol/gxutil.h"
+#include "dol/mathutil.h"
+#include "dol/mem_util.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/spline.h"
-#include "dolphin/hw_regs.h"
 #include "psvec.h"
 #include "rel/main_rel/bg_cas.h"
 
-extern s32 fn_1_58C4(void);
-extern void fn_1_5948(s32);
 extern void fn_1_627C(s32);
-extern void fn_80008BA8(void *dst, const void *src, u32 size);
-extern void fn_80008BEC(void *dst, int value, u32 size);
-extern void fn_80072864(u32);
-extern void fn_800734A8(u32, s32, s32, s32);
-extern void fn_80073678(u32);
-extern void fn_80073C6C(s32);
-extern void fn_800745A4(u32, s32, s32, u32, u32, u32);
-extern void fn_80074660(u32);
-extern void fn_80074788(u32);
-extern void fn_80074918(u8, s32, u8);
-
 extern void fn_1_9A508(Obj_1_data_2A7E0 *arg0);
 extern void fn_1_9AD88(void);
 extern void fn_1_76BF8(void);
@@ -28,12 +23,7 @@ extern void fn_1_FB180(int *value);
 extern void fn_1_9AD54(void);
 extern void fn_1_FB18C(void);
 
-extern u32 lbl_801A66A0;
-
-extern void lbl_8006DB74(void *);
-extern void OSPanic(const char *, int, const char *, ...);
-extern void lbl_8006E13C(void *);
-extern void lbl_8006E0A4(void *);
+#include "game/game_main.h"
 
 typedef struct SplineEntry {
     u8 pad0[0x104];
@@ -158,12 +148,8 @@ void fn_1_FA878(void) {
 void fn_1_FA898(void) {
 }
 
-extern u32 __cvt_fp2unsigned(f64);
 extern void fn_1_A714C(f32 *, f32 *, f32 *, f32 *);
 extern void C_MTXLightPerspective(f32 *, f32, f32, f32, f32, f32, f32);
-extern void GXGetScissor(u32 *, u32 *, u32 *, u32 *);
-
-
 void fn_1_FA89C(SplineMain *arg0) {
     SplineEntry *v4;
     u8 *v3;
@@ -234,41 +220,18 @@ typedef struct {
 
 extern Obj_1_data_3EED0 lbl_1_data_3EED0;
 extern Obj_1_data_3EF30 lbl_1_data_3EF30;
-extern u32 lbl_801A6D00;
-extern s32 fn_1_5910(void);
+#include "mathutil_data.h"
 extern s16 fn_1_3F0C8(void);
-extern void fn_1_681C(u32, Vec3 *);
-extern s32 fn_1_54E34(void *, f32);
 extern void fn_1_76BD0(u8, u8);
 extern void *fn_1_72714(u8, u32);
 extern f32 fn_1_A71AC(void);
 extern void fn_1_55FF0(f32);
-extern void fn_1_556B8(void *);
-extern void lbl_8006DCA4(void);
-extern void lbl_8006E0A4(void *);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32);
-extern void lbl_8006E14C(f32);
-extern void lbl_8006E13C(void *);
-extern void fn_80072558(void);
-extern void fn_800724C8(void);
-extern void fn_80073778(void *, s32);
-extern void fn_80072EDC(s32, s32);
-extern void fn_80073898(u32);
-extern void fn_8007245C(u32);
-extern void fn_800728A8(s32, s32, s32, s32);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DBE4(void);
 extern void fn_8006F900(Vec3 *, Sig_fn_8006F900_Fn8006F900Data *, f32);
-extern void lbl_8006D7F4(f32, f32, f32);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DB30(void);
 extern void lbl_8006DFD8(void *);
-extern u32 GXLoadTexMtxImm(u32, u32, u32);
-extern void GXBegin(u32, u32, u32);
-extern void lbl_8006DC20(void);
-
+#include "mathutil_vec_distance_sq.h"
 
 typedef struct {
     u32 flags;
@@ -289,56 +252,24 @@ typedef struct {
     u32 image;
 } DrawList;
 
-/* The early return exits both visibility loops without an extra branch. */
-static inline void visibility(u8 *selected, DrawList *list, Vec3 *pos) {
-    s32 count;
-    /* WARNING: compiler-diff device, not original code */
-    /* Scalarized index and explicit cursor preserve distinct register homes. */
-    struct { s32 value; } j;
-    s32 i;
-    u8 *scan;
-    DrawRecord *record;
-    Vec3 *origin;
-    f32 dx, dy, dz;
-    count = fn_1_58C4();
-    for (i = 0; i < count; i++) {
-        fn_1_5948(i);
-        lbl_8006DCA4();
-        fn_1_681C((u8)i, pos);
-        for (scan = (u8 *)list, j.value = 0; j.value < list->count; scan += 4, j.value++) {
-            record = *(DrawRecord **)(scan + 4);
-            if ((record->mask == -1U || (record->mask & lbl_1_data_2A7E0.unk_50)) &&
-                (record->flags & lbl_1_data_2A7E0.unk_4C)) {
-                origin = &record->origin;
-                dx = pos->x;
-                dx = dx - origin->x;
-                dy = pos->y - origin->y;
-                dz = pos->z - origin->z;
-                if ((f32)(dx * dx) + dy * dy + dz * dz < (490000.0f) &&
-                    fn_1_54E34(origin, (20.0f))) {
-                    *selected = 0;
-                    return;
-                }
-            }
-        }
-    }
-}
-
 #include "dolphin/GXVert.h"
+#include "game/rand.h"
 
 void fn_1_FAB40(void) {
+    s32 view;
     Vec3 vertices[4];
     f32 matrix[12];
     Vec3 pos;
     Sig_fn_8006F900_Fn8006F900Data transformed;
     Vec3 center;
     Obj_1_data_2A7E0_At3C *obj;
-    /* WARNING: compiler-diff device, not original code */
-    struct { u8 value; } selected;
+    u8 selected;
     s32 count;
     DrawList *list;
     s32 j;
+    DrawRecord *record;
     DrawRecord *record_2;
+    s32 slot;
     u8 *indices;
     Vec3 *points;
     /* Unsigned address induction, with the retail signed loop comparison. */
@@ -352,9 +283,25 @@ void fn_1_FAB40(void) {
         return;
     if (fn_1_3F0C8() == 45)
         return;
-    selected.value = 1;
-    visibility(&selected.value, list, &pos);
-    fn_1_76BD0(obj->unk_16C, selected.value);
+    selected = 1;
+    count = fn_1_58C4();
+    for (view = 0; view < count; view++) {
+        fn_1_5948(view);
+        lbl_8006DCA4();
+        fn_1_681C((u8)view, &pos);
+        for (slot = 0; slot < list->count; slot++) {
+            record = list->records[slot];
+            if ((record->mask == -1U || (record->mask & lbl_1_data_2A7E0.unk_50)) &&
+                (record->flags & lbl_1_data_2A7E0.unk_4C)) {
+                if (mathutil_vec_distance_sq(&pos, &record->origin) < 490000.0f && fn_1_54E34(&record->origin, 20.0f)) {
+                    selected = 0;
+                    goto done; /* goto: leaves both loops at the first near object */
+                }
+            }
+        }
+    }
+done:
+    fn_1_76BD0(obj->unk_16C, selected);
     count = fn_1_58C4();
     for (i = 0; (s32)i < count; i++) {
         fn_1_5948(i);
@@ -408,7 +355,7 @@ void fn_1_FAB40(void) {
                     lbl_8006DB30();
                     lbl_8006DFD8(matrix);
                     lbl_8006DFD8((list->matrix[i]));
-                    GXLoadTexMtxImm(lbl_801A6D00, 30, 0);
+                    GXLoadTexMtxImm(lbl_801A6D00->mtxA, 30, 0);
                     GXBegin(128, 0, 4);
                     GXPosition3f32(vertices[0].x, vertices[0].y, vertices[0].z);
                     GXPosition3f32(vertices[1].x, vertices[1].y, vertices[1].z);
@@ -479,7 +426,7 @@ typedef struct {
 } SplineObj;
 
 extern u32 lbl_801A63C0;
-extern u32 lbl_801A66A0;
+
 
 extern s16 fn_1_E5430(s16);
 extern SplineObj *fn_1_E54A8(s16, s16);
@@ -494,11 +441,6 @@ extern void fn_1_E5988(SplineObj *, SplineVec *);
 extern void fn_1_E5A94(SplineObj *, SplineVec *);
 extern void fn_1_E57FC(SplineObj *, SplineVec *);
 
-
-static inline s32 spline_rand(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
 
 static inline f32 spline_clamp01(f32 x) {
     return (x < 0.0f) ? 0.0f : ((x > 1.0f) ? 1.0f : x);
@@ -543,9 +485,9 @@ static void spline_set_spawn_pos(SplineObj *obj3, SplineVec *out, SplineVec *tmp
 
     /* position: box center offset by a random point of the box */
     psvec_scale(&lbl_1_bss_84428.unk_1C, -0.5f, tmp);
-    dx = lbl_1_bss_84428.unk_1C.x * (spline_rand() / 32767.0f);
-    dy = lbl_1_bss_84428.unk_1C.y * (spline_rand() / 32767.0f);
-    dz = lbl_1_bss_84428.unk_1C.z * (spline_rand() / 32767.0f);
+    dx = lbl_1_bss_84428.unk_1C.x * (rand15() / 32767.0f);
+    dy = lbl_1_bss_84428.unk_1C.y * (rand15() / 32767.0f);
+    dz = lbl_1_bss_84428.unk_1C.z * (rand15() / 32767.0f);
     tmp->x += dx;
     tmp->y += dy;
     tmp->z += dz;
@@ -554,13 +496,13 @@ static void spline_set_spawn_pos(SplineObj *obj3, SplineVec *out, SplineVec *tmp
 }
 
 static void spline_set_spawn_rot_scale(SplineObj *obj3, SplineVec *scale, SplineVec *rot) {
-    rot->x = 0.05235988f * (spline_rand() % 2 + 2);
-    rot->y = 0.05235988f * (spline_rand() % 2 + 2);
-    rot->z = 0.05235988f * (spline_rand() % 2 + 2);
+    rot->x = 0.05235988f * (rand15() % 2 + 2);
+    rot->y = 0.05235988f * (rand15() % 2 + 2);
+    rot->z = 0.05235988f * (rand15() % 2 + 2);
     fn_1_E5A94(obj3, rot);
 
     fn_80008BEC(scale, 0, sizeof(*scale));
-    scale->z = (spline_rand() % 180 + 30) / 216.0;
+    scale->z = (rand15() % 180 + 30) / 216.0;
     fn_1_E57FC(obj3, scale);
 }
 

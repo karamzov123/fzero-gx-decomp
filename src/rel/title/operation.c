@@ -1,29 +1,33 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
 #include "types.h"
+#include "game/pad_state.h"
+#include "game/light.h"
+#include "game/scene_models.h"
+#include "game/race_select.h"
+#include "rel/main_rel/load_api.h"
+#include "rel/main_rel/bitmap_api.h"
+#include "rel/main_rel/objput_api.h"
+#include "rel/main_rel/sound_se.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dol/gxutil.h"
+#include "dolphin/os/OSCache.h"
+#include "font.h"
+#include "dol/mathutil.h"
+#include "dol/mem_util.h"
+#include "msl/stdio.h"
+#include "rel/main_rel/heap.h"
 #include "game/main_rel/parts.h"
 #include "rel/main_rel/part_display.h"
+#include "rel/main_rel/background_curve.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/gx.h"
+#include "game/rand.h"
 
 typedef struct {
     u8 r, g, b, a;
 } OpColor;
-
-/* One key of an animation curve (fn_1_9E14C evaluates a curve at a time). */
-typedef struct {
-    s32 type;
-    f32 time;
-    f32 value;
-    f32 tanIn;
-    f32 tanOut;
-} OpCurveKey;
-
-typedef struct {
-    u32 count;
-    OpCurveKey *keys;
-} OpCurve;
 
 /* A 2D sprite of the card pages: angle, scale and position. */
 typedef struct {
@@ -59,10 +63,6 @@ typedef struct {
 } OpReplay;
 
 typedef struct {
-    f32 v[13];
-} OpView;
-
-typedef struct {
     f32 m[3][4];
 } OpMtx;
 
@@ -75,30 +75,6 @@ typedef struct {
     u32 a;
     void *b, *c, *d, *e, *f, *g;
 } OpMachine;
-
-typedef struct {
-    void *model;
-    u32 unk_4;
-} OpModelEntry;
-
-typedef struct {
-    OpModelEntry e[13];
-} OpModels;
-
-typedef struct {
-    u32 a, b;
-    OpModels *models;
-} OpResource;
-
-typedef struct {
-    u8 pad[0x10];
-    OpResource *jp;
-    OpResource *en;
-} OpResources;
-
-typedef struct {
-    f32 a, b, c, d, e;
-} OpMotion;
 
 typedef struct {
     s32 unk_0;
@@ -115,34 +91,18 @@ typedef struct {
     u8 pad_3C[0x1C];
 } OpFontPacket;
 
-typedef struct {
-    u8 pad_0[0xA];
-    s8 err;
-    u8 pad_B;
-} OpPadStatus;
 
-typedef struct {
-    u8 pad_0[0x8];
-    u16 buttons;
-    u8 pad_A[0xA];
-} OpPad;
 
-extern s32 lbl_801A66B4;  /* language */
-extern s32 lbl_801A66A0;
-extern u32 lbl_801A6410;  /* heap */
+#include "game/game_main.h"
+
 extern u32 lbl_801A63C0;  /* random seed */
-extern u32 lbl_801A66C8;
 extern u32 lbl_1_data_3D544;
-extern void **lbl_1_bss_6EAD0;
-extern OpView lbl_1_data_1E5C0;
-extern OpMotion lbl_1_bss_C70;
-extern u8 lbl_1_bss_CC0;
-extern OpResources lbl_1_bss_38460;
-extern OpFontPacket lbl_1_rodata_26F8;
+#include "game/sound_streams.h"
+#include "rel/main_rel/pad_analog.h"
+
 extern s16 lbl_1_bss_96A;
-extern u32 lbl_1_bss_970;
+#include "game/system_cursor.h"
 extern void (*lbl_1_bss_26C60)(void);
-extern u8 lbl_1_bss_8B3A0[];
 extern u8 lbl_1_bss_7EFD8[];
 
 extern void fn_1_14DBCC(void *);
@@ -151,7 +111,7 @@ extern void fn_1_3308(void);
 extern u8 *fn_1_36AD0(void);
 extern void fn_1_3EB78(s32, void *, void *, u32);
 extern void fn_1_3EC88(s32, void *);
-extern void fn_1_3ED8C(u32, u32, u32, u32, u32, u32, u32);
+extern void fn_1_3ED8C(void *, u8, u8, u8, u8, u8, u32);
 extern void fn_1_3EF08(u8);
 extern void fn_1_3EF14(void *);
 extern void fn_1_3EF8C(u8);
@@ -163,48 +123,22 @@ extern u32 fn_1_3F8C0(void);
 extern void fn_1_3FBF4(u32);
 extern u32 fn_1_411A4(u32);
 extern u32 fn_1_412A0(u32);
-extern s32 fn_1_45730(const char *, void *);
-extern void fn_1_45850(void *);
-extern void fn_1_458A0(void *, u32, u32, u32);
-extern u32 fn_1_45B2C(void *);
-extern u32 fn_1_4630(u32, u32, const char *, s32);
 extern void fn_1_469BC(void);
-extern void fn_1_46B4(u32, u32, const char *, s32);
 extern u32 fn_1_46EE8(void);
-extern void fn_1_47F74(int);
-extern void fn_1_48140(int);
-extern void fn_1_49410(void);
-extern void fn_1_494DC(s16);
 extern void fn_1_49514(void *);
-extern void fn_1_4954C(f32);
-extern void fn_1_4955C(f32, f32);
-extern void fn_1_49590(f32);
-extern void fn_1_495A0(f32);
-extern void fn_1_495B0(u32);
-extern void fn_1_495C8(u8);
-extern void fn_1_4965C(u8);
-extern void fn_1_496FC(f32, f32);
-extern void fn_1_49738(void *);
-extern void fn_1_49748(f32);
-extern void fn_1_4AE0C(const char *, ...);
 extern void fn_1_4BB0(void);
 extern void fn_1_4CF3C(const char *, f32, ...);
 extern void fn_1_4D0A0(void);
 extern void fn_1_4D0D4(void *, f32);
-extern int fn_1_4F734(OpFontPacket *);
-extern void fn_1_5233C(void);
 extern u32 fn_1_5370(s8, u32);
 extern void fn_1_53B14(void *, f32, f32, f32, f32, f32);
-extern void fn_1_556B8(void *);
 extern void fn_1_55FF0(f32);
 extern void fn_1_56000(s32, s32, s32);
 extern void fn_1_5621C(f32, f32, f32, f32);
 extern void fn_1_56298(f32, f32, f32, f32);
 extern OpMachine *fn_1_86254(u32);
 extern void fn_1_985EC(void *);
-extern f32 fn_1_9E14C(f32, u32, OpCurveKey *);
-extern u32 fn_1_A1588(void *, u32);
-extern void fn_1_A2D84(u32);
+extern u32 sound_bgm_play(void *, u32);
 extern f32 fn_1_A6FE8(void);
 extern void fn_1_A7024(f32, f32, f32, f32);
 extern void fn_1_A71CC(void);
@@ -220,15 +154,8 @@ extern void fn_1_F4794(u16);
 extern void fn_1_F47A0(u32);
 extern void fn_1_F7870(void *);
 extern void camera_init(void);
-extern void DCFlushRange(void *, u32);
-extern void GXGetProjectionv(f32 *);
 extern void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
-extern int sprintf(char *, const char *, ...);
 extern void fn_80006E10(u32);
-extern void fn_80008BA8(void *, const void *, u32);
-extern void fn_80008BEC(void *, int, u32);
-extern u32 OSSetCurrentHeap(u32);
-extern void GXBegin(u32, u32, u32);
 extern u32 GXSetTevColor(u32, void *);
 extern void fn_8006CE1C(f32);
 extern void fn_8006E978(f32 *, OpVec *, OpVec *);
@@ -237,35 +164,8 @@ extern void GXSetProjectionv(f32 *);
 #else
 extern void fn_80072270(f32 *);
 #endif
-extern void fn_8007245C(u32);
-extern void fn_80072558(void);
-extern void fn_80072864(u32);
-extern void fn_800728A8(s32, s32, s32, s32);
-extern void fn_80072AB0(s32, s32, s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072CC4(u32, u32, u32, u32, u32);
-extern void fn_80072D64(u32, u32, u32, u32, u32, u32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_800734A8(u32, s32, s32, s32);
-extern void fn_80073678(u32);
 extern void fn_800737E4(f32 (*)[4], s32);
-extern void fn_80073C6C(s32);
-extern void fn_80074660(u32);
-extern void fn_80074788(u32);
-extern void fn_800747D0(u32, u32, u32, u32, u32, u32, u32);
-extern void fn_80074918(u8, s32, u8);
-extern f32 lbl_8006D0B4(f32);
-extern f32 lbl_8006D188(s32);
-extern f32 lbl_8006D21C(s32);
-extern void lbl_8006D668(OpVec *);
-extern void lbl_8006D758(void);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DBAC(void *);
-extern void lbl_8006DBE4(void);
-extern void lbl_8006DC20(void);
-extern void lbl_8006E0B4(f32, f32, f32);
-extern void lbl_8006E14C(f32);
+extern f32 lbl_8006D188(s16);
 extern void mathutil_mtxA_from_quat(f32 *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
@@ -273,7 +173,7 @@ extern void mathutil_mtxA_rotate_z(s32);
 
 void fn_8_5C54(s32 arg0);
 void fn_8_5FD4(void);
-void fn_8_6594(u32 arg0);
+void fn_8_6594(void *arg0);
 void fn_8_663C(void *arg0);
 void fn_8_67B0(void);
 void fn_8_67F8(void);
@@ -471,7 +371,6 @@ void fn_8_5C54(s32 arg0) {
     s32 k;
     u32 i;
     u32 j;
-    u8 v;
     u8 *src;
     s32 tmp;
     s32 n;
@@ -487,7 +386,7 @@ void fn_8_5C54(s32 arg0) {
     tmp = OP_READ(5);
     count = tmp;
     tmp = OP_READ(3);
-    *(u16 *)(lbl_1_bss_8B3A0 + 8) = tmp;
+    lbl_1_bss_8B3A0.unk_8 = tmp;
     tmp = OP_READ(2);
     tmp;
     n = 0;
@@ -508,8 +407,7 @@ void fn_8_5C54(s32 arg0) {
             if ((u8)tmp) {
                 for (j = 0; j < 0x81C0; j++) {
                     tmp = OP_READ(8);
-                    v = tmp;
-                    ((u8 *)&((OpEntryMachine *)fn_1_36AD0())[i])[j] = v;
+                    ((u8 *)&((OpEntryMachine *)fn_1_36AD0())[i])[j] = tmp;
                 }
                 src = ((OpEntryMachine *)fn_1_36AD0())[i].unk_4;
                 fn_80008BA8(&info[k], src, 12);
@@ -535,7 +433,7 @@ void fn_8_5C54(s32 arg0) {
     }
     if (arg0 != 0) {
         fn_1_3EF8C(6);
-        fn_1_3ED8C(0, 3, 1, (u8)a, 10, (u8)count, 0);
+        fn_1_3ED8C(0, 3, 1, a, 10, count, 0);
         fn_1_3EB78(n, locC, loc8, 0);
         fn_1_3EC88(n, info);
         fn_1_3EFF0(fn_8_6594, 1);
@@ -657,24 +555,6 @@ s32 fn_8_6570(void) {
     return 0;
 }
 
-void fn_8_6594(u32 arg0) {
-    u32 v0;
-    u32 t1, t2;
-    *(u32 *)((u8 *)arg0 + 168) = (u32)fn_8_6558;
-    *(u32 *)((u8 *)arg0 + 196) = (u32)fn_8_6568;
-    *(u32 *)((u8 *)arg0 + 204) = (u32)fn_8_6560;
-    *(u32 *)((u8 *)arg0 + 172) = (u32)fn_8_6570;
-    fn_1_5370(0, 0);
-    *(u32 *)((u8 *)arg0 + 0) = (*(u32 *)((u8 *)arg0 + 0) | 513);
-    v0 = (*(u32 *)(arg0) | 0x800000);
-    *(u32 *)((u8 *)arg0 + 0) = v0;
-    lbl_8_bss_2B4 = 0;
-    t1 = fn_1_3F8C0();
-    t2 = OSSetCurrentHeap(t1);
-    fn_1_47F74(148);
-    OSSetCurrentHeap(t2);
-}
-
 typedef struct {
     u32 unk_0;
     u8 pad_4[0xA4];
@@ -686,29 +566,41 @@ typedef struct {
     u32 unk_CC;
 } OpTask;
 
+void fn_8_6594(void *arg0) {
+    OpTask *task = arg0;
+    u32 t2;
+    task->unk_A8 = (u32)fn_8_6558;
+    task->unk_C4 = (u32)fn_8_6568;
+    task->unk_CC = (u32)fn_8_6560;
+    task->unk_AC = (u32)fn_8_6570;
+    fn_1_5370(0, 0);
+    task->unk_0 |= 513;
+    task->unk_0 |= 0x800000;
+    lbl_8_bss_2B4 = 0;
+    t2 = OSSetCurrentHeap(fn_1_3F8C0());
+    fn_1_47F74(148);
+    OSSetCurrentHeap(t2);
+}
+
 void fn_8_663C(void *arg0) {
     OpTask *task = arg0;
-    u32 flags;
     PartSelection parts1;
     PartSelection parts0;
-    u32 t1;
     u32 t2;
 
     task->unk_A8 = (u32)fn_8_6558;
     task->unk_C4 = (u32)fn_8_6568;
     task->unk_CC = (u32)fn_8_6560;
     task->unk_AC = (u32)fn_8_6570;
-    task->unk_0 = task->unk_0 | 513;
+    task->unk_0 |= 513;
     task->unk_0 = (task->unk_0 | 0x200000) | 256;
-    task->unk_0 = task->unk_0 | 32768;
-    flags = task->unk_0 | 0x1000000;
-    task->unk_0 = flags;
+    task->unk_0 |= 32768;
+    task->unk_0 |= 0x1000000;
     lbl_8_bss_2B4 = 0;
     fn_1_5370(1, 0);
-    t1 = fn_1_3F8C0();
-    t2 = OSSetCurrentHeap(t1);
-    lbl_8_bss_2B8 = (void *)fn_1_4630(lbl_801A6410, 2592, "operation.c", 985);
-    lbl_8_bss_2BC = (void *)fn_1_4630(lbl_801A6410, 2592, "operation.c", 986);
+    t2 = OSSetCurrentHeap(fn_1_3F8C0());
+    lbl_8_bss_2B8 = (void *)fn_1_4630(__OSCurrHeap, 2592, "operation.c", 985);
+    lbl_8_bss_2BC = (void *)fn_1_4630(__OSCurrHeap, 2592, "operation.c", 986);
     parts1.lod_mask = 2;
     parts1.indices[0] = 7;
     parts1.indices[1] = 31;
@@ -741,12 +633,12 @@ void fn_8_67F8(void) {
     fn_1_48140(148);
     if (lbl_8_bss_2B8 != 0) {
         fn_1_14DBCC(lbl_8_bss_2B8);
-        fn_1_46B4(lbl_801A6410, (u32)lbl_8_bss_2B8, "operation.c", 1035);
+        fn_1_46B4(__OSCurrHeap, lbl_8_bss_2B8, "operation.c", 1035);
         lbl_8_bss_2B8 = 0;
     }
     if (lbl_8_bss_2BC != 0) {
         fn_1_14DBCC(lbl_8_bss_2BC);
-        fn_1_46B4(lbl_801A6410, (u32)lbl_8_bss_2BC, "operation.c", 1040);
+        fn_1_46B4(__OSCurrHeap, lbl_8_bss_2BC, "operation.c", 1040);
         lbl_8_bss_2BC = 0;
     }
     OSSetCurrentHeap(t1);
@@ -761,9 +653,9 @@ void fn_8_68D8(void) {
 void fn_8_68F4(void) {
     if (lbl_8_bss_2C0 == 1) {
         if (lbl_8_bss_2B0 != 0) {
-            fn_1_46B4(lbl_801A6410, (u32)lbl_8_bss_2B0, "operation.c", 1152);
+            fn_1_46B4(__OSCurrHeap, lbl_8_bss_2B0, "operation.c", 1152);
         }
-        lbl_8_bss_2B0 = (u8 *)fn_1_4630(lbl_801A6410, 0x90000 - 0x4000, "operation.c", 1154);
+        lbl_8_bss_2B0 = (u8 *)fn_1_4630(__OSCurrHeap, 0x90000 - 0x4000, "operation.c", 1154);
         if (lbl_801A66B4 == 5) {
             fn_1_411A4(4);
         } else {
@@ -785,7 +677,7 @@ void fn_8_69D8(void) {
         fn_1_412A0(5);
     }
     if (lbl_8_bss_2B0 != 0) {
-        fn_1_46B4(lbl_801A6410, (u32)lbl_8_bss_2B0, "operation.c", 1199);
+        fn_1_46B4(__OSCurrHeap, lbl_8_bss_2B0, "operation.c", 1199);
         lbl_8_bss_2B0 = 0;
     }
 }
@@ -797,21 +689,10 @@ void fn_8_6A50(void) {
 }
 
 void fn_8_6A70(void) {
-    u32 v0;
-    u32 v1;
-    u32 v3;
-    s32 v5;
     u32 v6;
 
-    v0 = lbl_8_bss_2C0;
-    if ((s32)v0 == 1) {
-        v1 = lbl_801A63C0;
-        v0 = v1 * 0x676A4B6B;
-        v3 = v0 + 0x33CB;
-        v0 = (v3 >> 16) & 0x7FFF;
-        lbl_801A63C0 = v3;
-        v5 = ((s32)v0 >> 8) % 6;
-        switch (v5) {
+    if (lbl_8_bss_2C0 == 1) {
+        switch ((rand15() >> 8) % 6) {
         case 0:
             v6 = 31;
             break;
@@ -831,7 +712,7 @@ void fn_8_6A70(void) {
             v6 = 36;
         }
         fn_1_3EF8C(6);
-        fn_1_3ED8C(0, 3, 1, v6 & 0xFF, 10, 15, 0);
+        fn_1_3ED8C(0, 3, 1, v6, 10, 15, 0);
         fn_1_3EB78(0, 0, 0, 0);
         fn_1_3EFF0(fn_8_663C, 1);
         fn_1_3F02C(fn_8_67F8);
@@ -842,7 +723,7 @@ void fn_8_6A70(void) {
         } else {
             fn_1_411A4(5);
         }
-        lbl_8_bss_2C0 = lbl_8_bss_2C0 - 1;
+        lbl_8_bss_2C0--;
         fn_80008BEC(&lbl_8_bss_2CC, 0, sizeof(OpSprite));
         fn_80008BEC(&lbl_8_bss_308, 0, sizeof(OpSprite));
         fn_80008BEC(&lbl_8_bss_344, 0, sizeof(OpSprite));
@@ -852,8 +733,7 @@ void fn_8_6A70(void) {
         lbl_8_bss_3C4 = 0;
         lbl_8_bss_3C8 = 0;
     } else {
-        lbl_8_bss_2C0 = v0 - 1;
-        if ((s32)v0 <= 0) {
+        if (lbl_8_bss_2C0-- <= 0) {
             fn_8_BD08();
         }
     }
@@ -867,7 +747,9 @@ void fn_8_6C50(void) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code. Retail's literal pool starts with
+/* LOST CODE (docs/LOST_CODE.md): the helper that used these numbers is gone. Retail keeps the numbers but no copy of
+ * the helper.
+ * STRIPPED-FUNCTION STAND-IN, not original code. Retail's literal pool starts with
  * 15.0, 320.0f, 640.0f, 1.0, 150.0f, 0.1f, 20.0f, 0.8333333f and the int-to-double constant in this
  * order; 0.1f is read by no retail function, so the helper that used them was inlined and its
  * out-of-line copy stripped (strip_allow.txt). This stub reproduces that run. */
@@ -891,7 +773,7 @@ void fn_8_6C90(void) {
     OpColor c;
 
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 0x1e) {
-        fn_1_A2D84(0xA9120E00);
+        sound_se_play(0xA9120E00);
     }
     if (lbl_8_bss_3CC < 15.0) {
         t = (1.0 - (f32)lbl_8_bss_3CC / 15.0);
@@ -910,7 +792,7 @@ void fn_8_6C90(void) {
     fn_1_495C8(9);
     fn_1_496FC(n, 150.0f);
     fn_1_4954C(0.09f);
-    if ((lbl_801A66B4) == 5) {
+    if (lbl_801A66B4 == 5) {
         k = 1.0f;
         fn_1_4955C(k, k);
     } else {
@@ -938,18 +820,16 @@ void fn_8_6F1C(void) {
     f32 temp_f2;
     f32 temp_f31;
     s32 var_r30;
-    s32 count;
 
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1) {
-        fn_1_A2D84(0xA9120D00U);
+        sound_se_play(0xA9120D00U);
     }
-    count = lbl_8_bss_3CC;
-    if (count < 15.0) {
-        temp_f2 = 1.0 - (f32)count / 15.0;
+    if (lbl_8_bss_3CC < 15.0) {
+        temp_f2 = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
         temp_f0 = 640.0f * temp_f2;
         var_r30 = 320.0f + temp_f0;
-    } else if (count > lbl_8_bss_3D0 - 15.0) {
-        temp_f2 = 1.0 - (f32)(lbl_8_bss_3D0 - count) / 15.0;
+    } else if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 15.0) {
+        temp_f2 = 1.0 - (f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0;
         temp_f0 = 640.0f * temp_f2;
         var_r30 = 320.0f - temp_f0;
     } else {
@@ -988,21 +868,19 @@ void fn_8_71A8(void) {
     s32 x;
     f32 t;
     f32 sq;
-    s32 cnt;
     s32 end;
     OpColor c2;
 
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1) {
-        fn_1_A2D84(0xA9120A00);
+        sound_se_play(0xA9120A00);
     }
-    cnt = lbl_8_bss_3CC;
-    if (cnt < 15.0) {
-        t = 1.0 - (f32)cnt / 15.0;
+    if (lbl_8_bss_3CC < 15.0) {
+        t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
         x = 320.0f + (640.0f * t);
     } else {
         end = lbl_8_bss_3D0;
-        if (cnt > end - 15.0) {
-            t = 1.0 - (f32)(end - cnt) / 15.0;
+        if (lbl_8_bss_3CC > end - 15.0) {
+            t = 1.0 - (f32)(end - lbl_8_bss_3CC) / 15.0;
             x = 320.0f - (640.0f * t);
         } else {
             t = 0.0f;
@@ -1011,7 +889,7 @@ void fn_8_71A8(void) {
     }
     sq = (1.0f - t) * (1.0f - t);
     end = lbl_8_bss_3D0;
-    if (end > cnt && cnt > end - 180) {
+    if (end > lbl_8_bss_3CC && lbl_8_bss_3CC > end - 180) {
         fn_8_CC4C(0x1B7, 0xB1);
     }
     fn_1_49410();
@@ -1020,7 +898,7 @@ void fn_8_71A8(void) {
     fn_1_495C8(9);
     fn_1_496FC(x, 150.0f);
     fn_1_4954C(0.09f);
-    if ((lbl_801A66B4) == 5) {
+    if (lbl_801A66B4 == 5) {
         fn_1_4955C(1.0f, 1.0f);
     } else {
         fn_1_4955C(0.8333333f, 0.8333333f);
@@ -1045,14 +923,12 @@ void fn_8_7484(void) {
     s32 x;
     f32 t;
     f32 alpha;
-    s32 now;
 
-    now = lbl_8_bss_3CC;
-    if (now < 15.0) {
-        t = 1.0 - (f32)now / 15.0;
+    if (lbl_8_bss_3CC < 15.0) {
+        t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
         x = (640.0f * t) + 320.0f;
-    } else if (now > lbl_8_bss_3D0 - 15.0) {
-        t = 1.0 - (f32)(lbl_8_bss_3D0 - now) / 15.0;
+    } else if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 15.0) {
+        t = 1.0 - (f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0;
         x = 320.0f - (640.0f * t);
     } else {
         t = 0.0f;
@@ -1060,7 +936,7 @@ void fn_8_7484(void) {
     }
     alpha = 1.0f - t;
     alpha = alpha * alpha;
-    if (lbl_8_bss_3D0 - 60 > now && now > lbl_8_bss_3D0 - 180) {
+    if (lbl_8_bss_3D0 - 60 > lbl_8_bss_3CC && lbl_8_bss_3CC > lbl_8_bss_3D0 - 180) {
         fn_8_CC4C(0x12e, 0xad);
     }
     fn_1_49410();
@@ -1098,7 +974,7 @@ void fn_8_7734(void) {
     f32 a;
     OpColor c;
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1) {
-        fn_1_A2D84(0xA9120600);
+        sound_se_play(0xA9120600);
     }
     if (lbl_8_bss_3CC < 15.0) {
         t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
@@ -1117,7 +993,7 @@ void fn_8_7734(void) {
     fn_1_495C8(9);
     fn_1_496FC(x, 150.0f);
     fn_1_4954C(0.09f);
-    if ((lbl_801A66B4) == 5) {
+    if (lbl_801A66B4 == 5) {
         fn_1_4955C(1.0f, 1.0f);
     } else {
         fn_1_4955C(0.8333333f, 0.8333333f);
@@ -1139,14 +1015,13 @@ void fn_8_7734(void) {
 
 void fn_8_79C0(void) {
     OpColor c;
-    f32 temp_f0;
     f32 temp_f31;
     f32 var_f2;
     f32 tmp;
     s32 var_r30;
 
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1) {
-        fn_1_A2D84(0xA9120800U);
+        sound_se_play(0xA9120800U);
     }
     if (lbl_8_bss_3CC < 15.0) {
         var_f2 = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
@@ -1160,15 +1035,14 @@ void fn_8_79C0(void) {
         var_f2 = 0.0f;
         var_r30 = 0x140;
     }
-    temp_f0 = 1.0f - var_f2;
-    temp_f31 = temp_f0 * temp_f0;
+    temp_f31 = (1.0f - var_f2) * (1.0f - var_f2);
     fn_1_49410();
     fn_1_495B0(0x80000000U);
     fn_1_49590(0.5f);
     fn_1_495C8(9U);
     fn_1_496FC(var_r30, 150.0f);
     fn_1_4954C(0.0900000036f);
-    if ((lbl_801A66B4) == 5) {
+    if (lbl_801A66B4 == 5) {
         fn_1_4955C(1.0f, 1.0f);
     } else {
         fn_1_4955C(0.833333313f, 0.833333313f);
@@ -1194,7 +1068,7 @@ void fn_8_7C4C(void) {
     s32 x;
 
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1) {
-        fn_1_A2D84(0xA9120900);
+        sound_se_play(0xA9120900);
     }
     if (lbl_8_bss_3CC < 15.0) {
         t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
@@ -1240,7 +1114,7 @@ void fn_8_7EFC(void) {
     f32 alpha;
     OpColor color;
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1)
-        fn_1_A2D84(0xA9120100);
+        sound_se_play(0xA9120100);
     if (lbl_8_bss_3CC < 15.0) {
         t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
         x = 320.0f + (640.0f * t);
@@ -1281,7 +1155,7 @@ void fn_8_81AC(void) {
     f32 alpha;
     s32 x;
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1) {
-        fn_1_A2D84(0xA9120C00);
+        sound_se_play(0xA9120C00);
     }
     if (lbl_8_bss_3CC < 15.0) {
         t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
@@ -1327,7 +1201,7 @@ void fn_8_8440(void) {
     f32 alpha;
     OpColor color;
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1)
-        fn_1_A2D84(0xA9120200);
+        sound_se_play(0xA9120200);
     if (lbl_8_bss_3CC < 15.0) {
         t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
         x = 320.0f + (640.0f * t);
@@ -1369,7 +1243,7 @@ void fn_8_86FC(void) {
     f32 t, alpha;
 
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1)
-        fn_1_A2D84(0xA9120300);
+        sound_se_play(0xA9120300);
     if (lbl_8_bss_3CC < 15.0) {
         t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
         x = 320.0f + (640.0f * t);
@@ -1468,24 +1342,24 @@ void fn_8_8C80(void) {
     fn_1_46EE8();
     for (i = 0; i < 9; i++) {
         if (lbl_8_bss_3E4[i] != 0) {
-            fn_1_46B4(lbl_801A6410, (u32)lbl_8_bss_3E4[i], "operation.c", 1975);
+            fn_1_46B4(__OSCurrHeap, lbl_8_bss_3E4[i], "operation.c", 1975);
             lbl_8_bss_3E4[i] = 0;
         }
         if (lbl_8_bss_408[i] != 0) {
-            fn_1_46B4(lbl_801A6410, (u32)lbl_8_bss_408[i], "operation.c", 1979);
+            fn_1_46B4(__OSCurrHeap, lbl_8_bss_408[i], "operation.c", 1979);
             lbl_8_bss_408[i] = 0;
         }
         if (lbl_8_bss_42C[i] != 0) {
-            fn_1_46B4(lbl_801A6410, (u32)lbl_8_bss_42C[i], "operation.c", 1983);
+            fn_1_46B4(__OSCurrHeap, lbl_8_bss_42C[i], "operation.c", 1983);
             lbl_8_bss_42C[i] = 0;
         }
         if (lbl_8_bss_450[i] != 0) {
-            fn_1_46B4(lbl_801A6410, (u32)lbl_8_bss_450[i], "operation.c", 1987);
+            fn_1_46B4(__OSCurrHeap, lbl_8_bss_450[i], "operation.c", 1987);
             lbl_8_bss_450[i] = 0;
         }
         for (j = 0; j < 4; j++) {
             if (lbl_8_bss_474[i][j] != 0) {
-                fn_1_46B4(lbl_801A6410, (u32)lbl_8_bss_474[i][j], "operation.c", 1992);
+                fn_1_46B4(__OSCurrHeap, lbl_8_bss_474[i][j], "operation.c", 1992);
                 lbl_8_bss_474[i][j] = 0;
             }
         }
@@ -1541,12 +1415,11 @@ typedef union {
     u32 v[0x14B8 / 4];
 } OpWork;
 
-#pragma opt_propagation off
 void fn_8_8E00(void) {
     s32 count;
     OpWork work;
     OpMtx m1, m0;
-    OpView view;
+    LightDef view;
     OpVec up, eye;
     f32 quat[4];
     void *save_b, *save_c, *save_d, *save_e;
@@ -1563,15 +1436,10 @@ void fn_8_8E00(void) {
     void *save_f, *save_g;
     OpCue *cue;
     s32 j;
-    struct { OpMotion *p; } motion;
-    s32 next_count;
-    s32 mode;
     void *model0, *model1, *model2, *model3, *model4, *model5, *model6, *model7;
-    f32 x, tx, sz;
     f32 a, b, c, d, e;
     f32 scale;
-    f32 v;
-    OpView *src;
+    LightDef *src;
 
     fn_1_3EF14(&work);
     if (lbl_8_bss_3CC <= 0) fn_1_3FBF4(0);
@@ -1615,7 +1483,7 @@ void fn_8_8E00(void) {
     lbl_1_data_3D544 |= 0x40000000;
     fn_1_D0D68(0);
     if (lbl_8_bss_3D4 > 3 && lbl_8_bss_2A8 == 0) {
-        fn_1_A1588(*lbl_1_bss_6EAD0, 0x34);
+        sound_bgm_play(lbl_1_bss_6EAD0->bgm, 0x34);
         lbl_8_bss_2A8 = 1;
     }
     {
@@ -1642,18 +1510,10 @@ void fn_8_8E00(void) {
         lbl_8_bss_3D8 = 0;
         lbl_8_bss_528 = 0;
     }
-    {
-        s32 timer = lbl_8_bss_528;
-        count = lbl_8_bss_3CC;
-        lbl_8_bss_528 = timer - 1;
-        if (count > 0) {
-            s32 index = lbl_8_bss_3DC;
-            lbl_8_bss_3CC = count - 1;
-            if (index >= 0 && index < 13) {
-                void (**pages)(void) = lbl_8_data_8AF4;
-                pages[index]();
-            }
-        }
+    lbl_8_bss_528--;
+    if (lbl_8_bss_3CC > 0) {
+        lbl_8_bss_3CC--;
+        if (lbl_8_bss_3DC >= 0 && lbl_8_bss_3DC < 13) lbl_8_data_8AF4[lbl_8_bss_3DC]();
     }
     if (lbl_8_bss_3D4 > 59940)
         fn_8006CE1C((lbl_8_bss_3D4 - 59940) / 60.0f);
@@ -1661,38 +1521,33 @@ void fn_8_8E00(void) {
         fn_8006CE1C(1.0f);
         fn_1_3F894();
     }
-    {
-        src = &lbl_1_data_1E5C0;
-        mode = lbl_801A66B4;
-        motion.p = &lbl_1_bss_C70;
-        count = lbl_8_bss_3D4;
-        next_count = count + 1;
-        lbl_8_bss_3D4 = next_count;
-        view = *src;
-        a = motion.p->a; b = motion.p->b; c = motion.p->c; d = motion.p->d; e = motion.p->e;
-    }
-    if (mode == 5 && !lbl_1_bss_38460.jp) return;
-    if (mode != 5 && !lbl_1_bss_38460.en) return;
-    if (mode == 5) {
-        model0 = lbl_1_bss_38460.jp->models->e[0].model; model1 = lbl_1_bss_38460.jp->models->e[2].model;
-        model2 = lbl_1_bss_38460.jp->models->e[3].model; model3 = lbl_1_bss_38460.jp->models->e[4].model;
-        model4 = lbl_1_bss_38460.jp->models->e[5].model; model5 = lbl_1_bss_38460.jp->models->e[6].model;
-        model6 = lbl_1_bss_38460.jp->models->e[12].model; model7 = lbl_1_bss_38460.jp->models->e[11].model;
+    src = &lbl_1_data_1E5C0;
+    lbl_8_bss_3D4++;
+    a = lbl_1_bss_C70[0].steer;
+    b = lbl_1_bss_C70[0].accel;
+    c = lbl_1_bss_C70[0].brake;
+    d = lbl_1_bss_C70[0].pitch;
+    e = lbl_1_bss_C70[0].side;
+    view = *src;
+    if (lbl_801A66B4 == 5 && !lbl_1_bss_38460[SCENE_MODELS_OPERATION]) return;
+    if (lbl_801A66B4 != 5 && !lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]) return;
+    if (lbl_801A66B4 == 5) {
+        model0 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[0].model; model1 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[2].model;
+        model2 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[3].model; model3 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[4].model;
+        model4 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[5].model; model5 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[6].model;
+        model6 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[12].model; model7 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[11].model;
     } else {
-        model0 = lbl_1_bss_38460.en->models->e[0].model; model1 = lbl_1_bss_38460.en->models->e[2].model;
-        model2 = lbl_1_bss_38460.en->models->e[3].model; model3 = lbl_1_bss_38460.en->models->e[4].model;
-        model4 = lbl_1_bss_38460.en->models->e[5].model; model5 = lbl_1_bss_38460.en->models->e[6].model;
-        model6 = lbl_1_bss_38460.en->models->e[12].model; model7 = lbl_1_bss_38460.en->models->e[11].model;
+        model0 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[0].model; model1 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[2].model;
+        model2 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[3].model; model3 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[4].model;
+        model4 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[5].model; model5 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[6].model;
+        model6 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[12].model; model7 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[11].model;
     }
     {
-        f32 input3 = src->v[3];
         f32 factor = 0.7f;
-        f32 p3 = input3 * factor;
-        f32 p4 = src->v[4] * factor;
-        view.v[3] = p3 - p4;
-        view.v[4] = p3 + p4;
+        view.dir[0] = (src->dir[0] * factor) - (src->dir[1] * factor);
+        view.dir[1] = (src->dir[0] * factor) + (src->dir[1] * factor);
     }
-    view.v[5] = src->v[5];
+    view.dir[2] = src->dir[2];
     fn_1_F7870(&view);
     scale = 0.01f / (240.0f / lbl_8006D21C(0x1000));
     fn_1_A71CC();
@@ -1703,8 +1558,7 @@ void fn_8_8E00(void) {
     }
     {
         OpVec temp = {0.0f, 0.0f, 0.01f};
-        x = -200.0f * scale;
-        temp.x = x;
+        temp.x = -200.0f * scale;
         temp.y = 120.0f * scale;
         eye = temp;
     }
@@ -1713,10 +1567,8 @@ void fn_8_8E00(void) {
     mathutil_mtxA_from_quat(quat);
     lbl_8006DB74(&m0);
     lbl_8006D758();
-    tx = 200.0f * scale;
-    lbl_8006E0B4(tx, -120.0f * scale, -0.01f);
-    sz = 10.0f * scale;
-    lbl_8006E14C(sz);
+    lbl_8006E0B4(200.0f * scale, -120.0f * scale, -0.01f);
+    lbl_8006E14C(10.0f * scale);
     lbl_8006DB74(&m1);
     lbl_8006DBAC(&m1);
     fn_80072558();
@@ -1727,23 +1579,21 @@ void fn_8_8E00(void) {
     lbl_8006E0B4(1.8f, 0.0f, 0.0f);
     fn_80072558();
     if (model0) fn_1_556B8(model0);
-    v = 1.0f;
-    fn_1_5621C(v, v, v, v);
+    fn_1_5621C(1.0f, 1.0f, 1.0f, 1.0f);
     fn_1_5621C(1.0f, 1.0 - PPC_FABS(e), 1.0 - PPC_FABS(e), 1.0f);
     lbl_8006DBAC(&m1);
     mathutil_mtxA_rotate_x(-10240.0f * e);
     lbl_8006E0B4(-1.8f, 0.0f, 0.0f);
     fn_80072558();
     if (model4) fn_1_556B8(model4);
-    v = 1.0f;
-    fn_1_5621C(v, v, v, v);
+    fn_1_5621C(1.0f, 1.0f, 1.0f, 1.0f);
     {
         static const OpVec up0 = {0.0f, 0.0f, 1.0f};
         up = up0;
     }
     {
         OpVec temp = {0.0f, 0.0f, 0.01f};
-        temp.x = x;
+        temp.x = -200.0f * scale;
         temp.y = -20.0f * scale;
         eye = temp;
     }
@@ -1752,10 +1602,10 @@ void fn_8_8E00(void) {
     mathutil_mtxA_from_quat(quat);
     lbl_8006DB74(&m0);
     lbl_8006D758();
-    lbl_8006E0B4(tx, 20.0f * scale, -0.01f);
+    lbl_8006E0B4(200.0f * scale, 20.0f * scale, -0.01f);
     mathutil_mtxA_rotate_z(-4096.0f * a);
     mathutil_mtxA_rotate_x(-2048.0f * b);
-    lbl_8006E14C(sz);
+    lbl_8006E14C(10.0f * scale);
     lbl_8006DB74(&m1);
     fn_80072558();
     if (model5) fn_1_556B8(model5);
@@ -1764,19 +1614,16 @@ void fn_8_8E00(void) {
     lbl_8006E0B4(1.1f, 0.0f, -0.51f);
     if (c > 0.0f) mathutil_mtxA_rotate_y(4096.0f * c);
     if (model6) fn_1_556B8(model6);
-    v = 1.0f;
-    fn_1_5621C(v, v, v, v);
+    fn_1_5621C(1.0f, 1.0f, 1.0f, 1.0f);
     if (c < 0.0f) fn_1_5621C(1.0f, 1.0 - PPC_FABS(c), 1.0 - PPC_FABS(c), 1.0f);
     lbl_8006DBAC(&m1);
     lbl_8006E0B4(-1.1f, 0.0f, -0.51f);
     if (c < 0.0f) mathutil_mtxA_rotate_y(4096.0f * c);
     if (model7) fn_1_556B8(model7);
-    v = 1.0f;
-    fn_1_5621C(v, v, v, v);
-    if ((lbl_1_bss_CC0 >> 6) & 1) lbl_8_bss_3E0 = 5;
+    fn_1_5621C(1.0f, 1.0f, 1.0f, 1.0f);
+    if ((lbl_1_bss_CC0[0] >> 6) & 1) lbl_8_bss_3E0 = 5;
     if (lbl_8_bss_3E0 > 0) {
-        v = 0.8f;
-        fn_1_56298(v, v, v, v);
+        fn_1_56298(0.8f, 0.8f, 0.8f, 0.8f);
         lbl_8_bss_3E0--;
     }
     lbl_8006DBAC(&m1);
@@ -1785,15 +1632,12 @@ void fn_8_8E00(void) {
     lbl_8006DBAC(&m1);
     fn_80072558();
     if (lbl_8_bss_3E0 > 0) {
-        v = 0.8f;
-        fn_1_56298(v, v, v, v);
+        fn_1_56298(0.8f, 0.8f, 0.8f, 0.8f);
     }
     fn_1_556B8(model2);
-    v = 0.0f;
-    fn_1_56298(v, v, v, v);
+    fn_1_56298(0.0f, 0.0f, 0.0f, 0.0f);
     fn_1_A722C();
 }
-#pragma opt_propagation reset
 
 void fn_8_988C(void) {
     OpReplay *replay;
@@ -1813,7 +1657,7 @@ void fn_8_988C(void) {
     fn_1_A8F78();
     fn_1_4BB0();
     fn_8006CE1C(0.0f);
-    lbl_1_bss_970 = 1200;
+    lbl_1_bss_970.unk_0 = 1200;
     replay = lbl_8_data_8C64;
     size = lbl_8_bss_504;
     data = lbl_8_bss_3E4;
@@ -1825,20 +1669,20 @@ void fn_8_988C(void) {
         sprintf((char *)buf, "operation/op_rep_%s.bin", replay->name);
         if (fn_1_45730((const char *)buf, res) != 0) {
             size[0] = fn_1_45B2C(res);
-            data[0] = (u8 *)fn_1_4630(lbl_801A6410, size[0], "operation.c", 2454);
+            data[0] = (u8 *)fn_1_4630(__OSCurrHeap, size[0], "operation.c", 2454);
             DCFlushRange(data[0], size[0] + 32);
-            fn_1_458A0(res, (u32)data[0], (size[0] + 31) & ~31, 0);
+            fn_1_458A0(res, data[0], (size[0] + 31) & ~31, 0);
             fn_1_45850(res);
         }
         sprintf((char *)buf, "operation/op_fzc_%s.bin", replay->name);
         if (fn_1_45730((const char *)buf, res) != 0) {
-            machine_data[0] = (u8 *)fn_1_4630(lbl_801A6410, 0x620, "operation.c", 2472);
-            data_42C[0] = (u8 *)fn_1_4630(lbl_801A6410, 0x1fc, "operation.c", 2473);
-            data_450[0] = (u8 *)fn_1_4630(lbl_801A6410, 0x194, "operation.c", 2474);
+            machine_data[0] = (u8 *)fn_1_4630(__OSCurrHeap, 0x620, "operation.c", 2472);
+            data_42C[0] = (u8 *)fn_1_4630(__OSCurrHeap, 0x1fc, "operation.c", 2473);
+            data_450[0] = (u8 *)fn_1_4630(__OSCurrHeap, 0x194, "operation.c", 2474);
             for (j = 0; j < 4; j++) {
-                part_data[j] = (u8 *)fn_1_4630(lbl_801A6410, 0xc0, "operation.c", 2476);
+                part_data[j] = (u8 *)fn_1_4630(__OSCurrHeap, 0xc0, "operation.c", 2476);
             }
-            fn_1_458A0(res, (u32)lbl_8_bss_2B0, (fn_1_45B2C(res) + 31) & ~31, 0);
+            fn_1_458A0(res, lbl_8_bss_2B0, (fn_1_45B2C(res) + 31) & ~31, 0);
             fn_1_45850(res);
             base = (u32)lbl_8_bss_2B0;
             fn_80008BA8(machine_data[0], (void *)base, 0x5a0);
@@ -1869,7 +1713,7 @@ void fn_8_9B40(void) {
 }
 
 /* Animation curves of the card pages (x, y, z, scale, and the two blend curves). */
-static OpCurveKey lbl_8_data_8CF8[17] = {
+static BackgroundCurveKey lbl_8_data_8CF8[17] = {
     {2, 0.0f, -177.00002f, 0.0f, 0.0f},
     {2, 0.2f, -184.29779f, -111.64445f, -111.64445f},
     {2, 0.266667f, -194.14139f, -180.8272f, -180.8272f},
@@ -1888,7 +1732,7 @@ static OpCurveKey lbl_8_data_8CF8[17] = {
     {2, 0.766667f, 137.99571f, 303.45953f, 303.45953f},
     {2, 1.0f, 160.00002f, 0.0f, 0.0f},
 };
-static OpCurveKey lbl_8_data_8E4C[16] = {
+static BackgroundCurveKey lbl_8_data_8E4C[16] = {
     {2, 0.0f, 138.0f, 0.0f, 0.0f},
     {2, 0.183333f, 125.271f, -216.68176f, -216.68176f},
     {2, 0.35f, 42.899998f, -856.38934f, -856.38934f},
@@ -1906,28 +1750,28 @@ static OpCurveKey lbl_8_data_8E4C[16] = {
     {2, 0.75f, 66.58791f, 298.7617f, 298.7617f},
     {2, 1.0f, 9e+01f, 0.0f, 0.0f},
 };
-static OpCurveKey lbl_8_data_8F8C[2] = {
+static BackgroundCurveKey lbl_8_data_8F8C[2] = {
     {2, 0.0f, 0.0f, 0.0f, 0.0f},
     {2, 1.0f, 0.0f, 0.0f, 0.0f},
 };
-static OpCurveKey lbl_8_data_8FB4[3] = {
+static BackgroundCurveKey lbl_8_data_8FB4[3] = {
     {2, 0.0f, 0.0f, 0.0f, 0.0f},
     {2, 0.580228f, 0.795051f, 1.0f, 1.0f},
     {2, 1.0f, 1.0f, 0.0f, 0.0f},
 };
-static OpCurveKey lbl_8_data_8FF0[3] = {
+static BackgroundCurveKey lbl_8_data_8FF0[3] = {
     {2, 0.0f, 0.5f, 0.0f, 0.0f},
     {2, 0.5f, 0.5f, 0.0f, 0.0f},
     {2, 1.0f, 0.5f, 0.0f, 0.0f},
 };
-static OpCurve lbl_8_data_902C[5] = {
+static BackgroundCurve lbl_8_data_902C[5] = {
     {17, lbl_8_data_8CF8},
     {16, lbl_8_data_8E4C},
     {2, lbl_8_data_8F8C},
     {3, lbl_8_data_8FB4},
     {3, lbl_8_data_8FF0},
 };
-static OpCurveKey lbl_8_data_9054[10] = {
+static BackgroundCurveKey lbl_8_data_9054[10] = {
     {2, 0.0f, -161.49538f, 0.0f, 0.0f},
     {2, 0.2f, -155.60663f, 82.429054f, 82.429054f},
     {2, 0.266667f, -147.56592f, 173.49886f, 173.49886f},
@@ -1939,7 +1783,7 @@ static OpCurveKey lbl_8_data_9054[10] = {
     {2, 0.716667f, 126.328926f, 330.98026f, 330.98026f},
     {2, 1.0f, 160.1824f, 0.0f, 0.0f},
 };
-static OpCurveKey lbl_8_data_911C[9] = {
+static BackgroundCurveKey lbl_8_data_911C[9] = {
     {2, 0.0f, 90.093445f, 0.0f, 0.0f},
     {2, 0.216667f, 73.16291f, -205.13216f, -205.13216f},
     {2, 0.283333f, 56.18966f, -297.7627f, -297.7627f},
@@ -1950,28 +1794,28 @@ static OpCurveKey lbl_8_data_911C[9] = {
     {2, 0.7f, 73.69887f, 162.1952f, 162.1952f},
     {2, 1.0f, 91.408676f, 0.0f, 0.0f},
 };
-static OpCurveKey lbl_8_data_91D0[2] = {
+static BackgroundCurveKey lbl_8_data_91D0[2] = {
     {2, 0.0f, 0.0f, 0.0f, 0.0f},
     {2, 1.0f, 0.0f, 0.0f, 0.0f},
 };
-static OpCurveKey lbl_8_data_91F8[3] = {
+static BackgroundCurveKey lbl_8_data_91F8[3] = {
     {2, 0.0f, 0.0f, 0.0f, 0.0f},
     {2, 0.649339f, 0.858503f, 1.0f, 1.0f},
     {2, 1.0f, 1.0f, 0.0f, 0.0f},
 };
-static OpCurveKey lbl_8_data_9234[3] = {
+static BackgroundCurveKey lbl_8_data_9234[3] = {
     {2, 0.0f, 0.5f, 0.0f, 0.0f},
     {2, 0.5f, 0.5f, 0.0f, 0.0f},
     {2, 1.0f, 0.5f, 0.0f, 0.0f},
 };
-static OpCurve lbl_8_data_9270[5] = {
+static BackgroundCurve lbl_8_data_9270[5] = {
     {10, lbl_8_data_9054},
     {9, lbl_8_data_911C},
     {2, lbl_8_data_91D0},
     {3, lbl_8_data_91F8},
     {3, lbl_8_data_9234},
 };
-static OpCurveKey lbl_8_data_9298[15] = {
+static BackgroundCurveKey lbl_8_data_9298[15] = {
     {2, 0.0f, -71.0f, 0.0f, 0.0f},
     {2, 0.216667f, -88.80731f, -272.35635f, -272.35635f},
     {2, 0.283333f, -113.4f, -470.6827f, -470.6827f},
@@ -1988,7 +1832,7 @@ static OpCurveKey lbl_8_data_9298[15] = {
     {2, 0.766667f, 141.97197f, 262.5364f, 262.5364f},
     {2, 1.0f, 160.00002f, 0.0f, 0.0f},
 };
-static OpCurveKey lbl_8_data_93C4[17] = {
+static BackgroundCurveKey lbl_8_data_93C4[17] = {
     {2, 0.0f, 9e+01f, 0.0f, 0.0f},
     {2, 0.216667f, 76.83815f, -203.32216f, -203.32216f},
     {2, 0.316667f, 43.453022f, -502.0282f, -502.0282f},
@@ -2007,21 +1851,21 @@ static OpCurveKey lbl_8_data_93C4[17] = {
     {2, 0.716667f, 53.875824f, 419.70862f, 419.70862f},
     {2, 1.0f, 9e+01f, 0.0f, 0.0f},
 };
-static OpCurveKey lbl_8_data_9518[2] = {
+static BackgroundCurveKey lbl_8_data_9518[2] = {
     {2, 0.0f, 0.0f, 0.0f, 0.0f},
     {2, 1.0f, 0.0f, 0.0f, 0.0f},
 };
-static OpCurveKey lbl_8_data_9540[3] = {
+static BackgroundCurveKey lbl_8_data_9540[3] = {
     {2, 0.0f, 0.0f, 0.0f, 0.0f},
     {2, 0.5f, 0.717514f, 1.33686f, 1.33686f},
     {2, 1.0f, 1.0f, 0.0f, 0.0f},
 };
-static OpCurveKey lbl_8_data_957C[3] = {
+static BackgroundCurveKey lbl_8_data_957C[3] = {
     {2, 0.0f, 0.5f, 0.0f, 0.0f},
     {2, 0.5f, 0.5f, 0.0f, 0.0f},
     {2, 1.0f, 0.5f, 0.0f, 0.0f},
 };
-static OpCurve lbl_8_data_95B8[5] = {
+static BackgroundCurve lbl_8_data_95B8[5] = {
     {15, lbl_8_data_9298},
     {17, lbl_8_data_93C4},
     {2, lbl_8_data_9518},
@@ -2065,9 +1909,8 @@ void fn_8_9B44(void) {
     f32 t;
     f32 alpha;
     f32 f;
-    f64 blend;
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1) {
-        fn_1_A2D84(0xA9100100);
+        sound_se_play(0xA9100100);
     }
     if (lbl_8_bss_3CC < 15.0) {
         t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
@@ -2113,8 +1956,7 @@ void fn_8_9B44(void) {
         lbl_8_bss_2CC.y = fn_1_9E14C(alpha, lbl_8_data_95B8[1].count, lbl_8_data_95B8[1].keys);
         lbl_8_bss_2CC.z = fn_1_9E14C(alpha, lbl_8_data_95B8[2].count, lbl_8_data_95B8[2].keys);
         lbl_8_bss_2CC.scale = fn_1_9E14C(alpha, lbl_8_data_95B8[3].count, lbl_8_data_95B8[3].keys);
-        blend = 0.85 * (lbl_8_bss_2CC.x - first);
-        lbl_8_bss_2CC.x = first + blend;
+        lbl_8_bss_2CC.x = first + (0.85 * (lbl_8_bss_2CC.x - first));
     }
     lbl_8_bss_380.x = -160.0f;
     lbl_8_bss_380.y = 90.0f;
@@ -2138,21 +1980,16 @@ void fn_8_9B44(void) {
 
 void fn_8_9FB4(void) {
     s32 x;
-    s32 end;
-    s32 cnt;
     f32 t;
     f32 sq;
     f32 base;
-    f64 d;
 
-    cnt = lbl_8_bss_3CC;
-    if (cnt < 15.0) {
-        t = 1.0 - (f32)cnt / 15.0;
+    if (lbl_8_bss_3CC < 15.0) {
+        t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
         x = 320.0f + (640.0f * t);
     } else {
-        end = lbl_8_bss_3D0;
-        if (cnt > end - 15.0) {
-            t = 1.0 - (f32)(end - cnt) / 15.0;
+        if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 15.0) {
+            t = 1.0 - (f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0;
             x = 320.0f - (640.0f * t);
         } else {
             t = 0.0f;
@@ -2181,7 +2018,6 @@ void fn_8_9FB4(void) {
         fn_1_4D0D4(&arg, 20.0f);
     }
     {
-        s32 duration;
         if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 30) {
             lbl_8_bss_2CC.x = 112.0f - 272.0f * (lbl_8_bss_3D0 - lbl_8_bss_3CC) / 30.0f;
             lbl_8_bss_2CC.y = 90.0f;
@@ -2191,9 +2027,8 @@ void fn_8_9FB4(void) {
         }
         lbl_8_bss_2CC.angle = 0;
         lbl_8_bss_344.angle = lbl_801A66A0 << 9;
-        duration = lbl_8_bss_3D0 - 90;
-        if (lbl_8_bss_3CC < duration) {
-            t = (f32)lbl_8_bss_3CC / duration;
+        if (lbl_8_bss_3CC < (lbl_8_bss_3D0 - 90)) {
+            t = (f32)lbl_8_bss_3CC / (lbl_8_bss_3D0 - 90);
             t = 2.0f * (1.0f - t);
             if (t > 1.0f) {
                 t = 1.0f;
@@ -2206,8 +2041,7 @@ void fn_8_9FB4(void) {
             lbl_8_bss_344.z = fn_1_9E14C(t, lbl_8_data_9270[2].count, lbl_8_data_9270[2].keys);
             lbl_8_bss_344.y -= 70.0f;
             lbl_8_bss_344.scale = fn_1_9E14C(t, lbl_8_data_9270[3].count, lbl_8_data_9270[3].keys);
-            d = 0.85 * (lbl_8_bss_344.x - base);
-            lbl_8_bss_344.x = base + d;
+            lbl_8_bss_344.x = base + (0.85 * (lbl_8_bss_344.x - base));
         }
     }
 }
@@ -2215,8 +2049,6 @@ void fn_8_9FB4(void) {
 void fn_8_A3A4(void) {
     s32 pos;
     f32 t;
-    f32 u;
-    f32 lab_t0;
 
     if (lbl_8_bss_3CC < 15.0) {
         t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
@@ -2228,8 +2060,7 @@ void fn_8_A3A4(void) {
         t = 0.0f;
         pos = 0x140;
     }
-    u = 1.0f - t;
-    t = u * u;
+    t = (1.0f - t) * (1.0f - t);
     fn_1_49410();
     fn_1_495B0(0x80000000);
     fn_1_49590(0.5f);
@@ -2253,7 +2084,7 @@ void fn_8_A3A4(void) {
     fn_1_49410();
     fn_1_494DC(5);
     fn_1_495B0(0x80000000);
-    fn_1_49738(fn_8_CC2C);
+    fn_1_49738((FontVertexCallback)fn_8_CC2C);
     fn_1_49748(5.0f);
     fn_1_49590(0.5f);
     fn_1_495C8(9);
@@ -2272,8 +2103,7 @@ void fn_8_A3A4(void) {
     }
     if (lbl_8_bss_3CC <= lbl_8_bss_3D0 * 5 / 6 && lbl_8_bss_3CC > lbl_8_bss_3D0 * 3 / 6) {
         t = (f32)(lbl_8_bss_3CC - lbl_8_bss_3D0 * 3 / 6) / (lbl_8_bss_3D0 / 3);
-        lab_t0 = lbl_8006D0B4(t);
-        fn_1_495A0(lab_t0);
+        fn_1_495A0(lbl_8006D0B4(t));
         fn_1_496FC(160.0f, 150.0f - 60.0f * (1.0f - t) * (1.0f - t));
         fn_1_4AE0C("2000PTS");
     }
@@ -2385,7 +2215,7 @@ void fn_8_ADF4(void) {
     s32 ca;
     s32 x;
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1) {
-        fn_1_A2D84(0xA9121600);
+        sound_se_play(0xA9121600);
     }
     if (lbl_8_bss_3CC < 15.0) {
         t = (1.0 - (f32)lbl_8_bss_3CC / 15.0);
@@ -2446,30 +2276,23 @@ static inline void op_place_sprite(OpSprite *sprite, f32 scale, f32 x, f32 y) {
 }
 
 void fn_8_B138(void) {
-    s32 current;
-    s32 limit;
     s32 target;
     f32 blend;
     f32 alpha;
 
-    current = lbl_8_bss_3CC;
-    if (current < 15.0) {
-        blend = 1.0 - ((f32)current / 15.0);
+    if (lbl_8_bss_3CC < 15.0) {
+        blend = 1.0 - ((f32)lbl_8_bss_3CC / 15.0);
         target = (640.0f * blend) + 320.0f;
     } else {
-        limit = lbl_8_bss_3D0;
-        if (current > (limit - 15.0)) {
-            blend = 1.0 - ((f32)(limit - current) / 15.0);
+        if (lbl_8_bss_3CC > (lbl_8_bss_3D0 - 15.0)) {
+            blend = 1.0 - ((f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0);
             target = 320.0f - (blend * 640.0f);
         } else {
             blend = 0.0f;
             target = 0x140;
         }
     }
-    {
-        f32 d = 1.0f - blend;
-        alpha = d * d;
-    }
+    alpha = (1.0f - blend) * (1.0f - blend);
     fn_1_49410();
     fn_1_495B0(0x80000000);
     fn_1_49590(0.5f);
@@ -2495,47 +2318,29 @@ void fn_8_B138(void) {
 }
 
 static inline void op_update_banner(OpSprite *banner) {
-#define dur lbl_8_bss_3D0
-#define timer lbl_8_bss_3CC
-    f32 t;
     banner->x = -160.0f;
     banner->y = 90.0f;
-    if (timer > dur - 60) {
-        t = (dur - timer) / 60.0f;
-        banner->scale = t;
-        banner->scale = t * t;
+    if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 60) {
+        banner->scale = (lbl_8_bss_3D0 - lbl_8_bss_3CC) / 60.0f;
+        banner->scale *= banner->scale;
     } else {
         banner->scale = 1.0f;
     }
     lbl_8_bss_3C0 = 0;
-    if (timer < dur - 90 && timer > dur - 180 && timer % 30 > 10) {
+    if (lbl_8_bss_3CC < lbl_8_bss_3D0 - 90 && lbl_8_bss_3CC > lbl_8_bss_3D0 - 180 && lbl_8_bss_3CC % 30 > 10) {
         lbl_8_bss_3C0 = 1;
     }
 }
 
-
-#undef dur
-#undef timer
-
 void fn_8_B380(void) {
-
-    s32 dur;
-    OpSprite *logo;
-    OpSprite *banner;
-    OpCurve *curves;
-    OpCurve *curvesY;
-    OpCurve *curvesZ;
     s32 x;
     f32 ratio;
+    f32 fade;
     f32 scale;
-#define fade scale
     f32 base;
-    f32 t;
-    f64 delta;
-    s32 timer;
 
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1) {
-        fn_1_A2D84(0xA9121000);
+        sound_se_play(0xA9121000);
     }
 
     if (lbl_8_bss_3CC < 15.0) {
@@ -2575,22 +2380,15 @@ void fn_8_B380(void) {
         if (scale > 1.0f) {
             scale = 1.0f;
         }
-        curves = (OpCurve *)(u8 *)lbl_8_data_902C;
-        base = fn_1_9E14C(0.0f, lbl_8_data_902C[0].count, curves[0].keys);
-        curvesY = (OpCurve *)(u8 *)lbl_8_data_902C;
-        fn_1_9E14C(0.0f, curvesY[1].count, curvesY[1].keys);
-        curvesZ = (OpCurve *)(u8 *)lbl_8_data_902C;
-        fn_1_9E14C(0.0f, curvesZ[2].count, curvesZ[2].keys);
-        t = fn_1_9E14C(scale, lbl_8_data_902C[0].count, ((OpCurve *)(u8 *)lbl_8_data_902C)[0].keys);
-        logo = &lbl_8_bss_308;
-        logo->x = t;
-        logo->y = fn_1_9E14C(scale, curvesY[1].count, curvesY[1].keys);
-        logo->z = fn_1_9E14C(scale, curvesZ[2].count, curvesZ[2].keys);
-        logo->scale = fn_1_9E14C(scale, curvesZ[3].count, curvesZ[3].keys);
-        delta = 0.85 * (logo->x - base);
-        t = 20.0f * scale;
-        logo->x = base + delta;
-        logo->y = logo->y + t;
+        base = fn_1_9E14C(0.0f, lbl_8_data_902C[0].count, lbl_8_data_902C[0].keys);
+        fn_1_9E14C(0.0f, lbl_8_data_902C[1].count, lbl_8_data_902C[1].keys);
+        fn_1_9E14C(0.0f, lbl_8_data_902C[2].count, lbl_8_data_902C[2].keys);
+        lbl_8_bss_308.x = fn_1_9E14C(scale, lbl_8_data_902C[0].count, lbl_8_data_902C[0].keys);
+        lbl_8_bss_308.y = fn_1_9E14C(scale, lbl_8_data_902C[1].count, lbl_8_data_902C[1].keys);
+        lbl_8_bss_308.z = fn_1_9E14C(scale, lbl_8_data_902C[2].count, lbl_8_data_902C[2].keys);
+        lbl_8_bss_308.scale = fn_1_9E14C(scale, lbl_8_data_902C[3].count, lbl_8_data_902C[3].keys);
+        lbl_8_bss_308.x = base + 0.85 * (lbl_8_bss_308.x - base);
+        lbl_8_bss_308.y += 20.0f * scale;
     }
 
     op_update_banner(&lbl_8_bss_380);
@@ -2612,13 +2410,12 @@ void fn_8_B380(void) {
 void fn_8_B840(void) {
     f32 t;
     f32 opacity;
-    s32 frame = lbl_8_bss_3CC;
     s32 x;
-    if (frame < 15.0) {
-        t = 1.0 - (f32)frame / 15.0;
+    if (lbl_8_bss_3CC < 15.0) {
+        t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
         x = 320.0f + (640.0f * t);
-    } else if (frame > lbl_8_bss_3D0 - 15.0) {
-        t = 1.0 - (f32)(lbl_8_bss_3D0 - frame) / 15.0;
+    } else if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 15.0) {
+        t = 1.0 - (f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0;
         x = 320.0f - (640.0f * t);
     } else {
         t = 0.0f;
@@ -2644,7 +2441,7 @@ void fn_8_B840(void) {
         fn_1_53B14(&color, x, 345.0f, 541.0f, 100.0f, 0.11f);
     }
     fn_1_49410();
-    if ((lbl_801A66B4) == 5) {
+    if (lbl_801A66B4 == 5) {
         fn_1_4955C(0.48f, 0.48f);
     } else {
         fn_1_4955C(0.44f, 0.44f);
@@ -2679,7 +2476,6 @@ void fn_8_BC04(void) {
     fn_8006CE1C(1.0f - (f32)PPC_FABS((f32)(lbl_8_bss_3CC - lbl_8_bss_3D0 / 2)) / (lbl_8_bss_3D0 / 2));
 }
 
-#pragma opt_propagation off
 void fn_8_BD08(void) {
     u8 buf[0x14B8];
     OpFontPacket pkt;
@@ -2692,7 +2488,7 @@ void fn_8_BD08(void) {
     s32 idx;
 
     fn_1_3EF14(buf);
-    pkt = lbl_1_rodata_26F8;
+    pkt = (*(const OpFontPacket *)&lbl_1_rodata_26F8);
     pkt.unk_0 = 0x12;
     {
         static const OpColor clear = { 0x00, 0x00, 0x00, 0x00 };
@@ -2704,11 +2500,11 @@ void fn_8_BD08(void) {
     pkt.unk_8 = 0.0f;
     pkt.unk_14 = 6.5f;
     pkt.unk_10 = 81.25f;
-    fn_1_4F734(&pkt);
+    fn_1_4F734((FontDrawPacket *)&pkt);
     fn_1_49410();
     fn_1_494DC(5);
     fn_1_495B0(0x80000000);
-    fn_1_49738(fn_8_CC2C);
+    fn_1_49738((FontVertexCallback)fn_8_CC2C);
     fn_1_49748(5.0f);
     fn_1_49590(0.5f);
     fn_1_495C8(1);
@@ -2727,7 +2523,7 @@ void fn_8_BD08(void) {
         return;
     }
     if (lbl_8_bss_2C8 > 3 && lbl_8_bss_2A8 == 0) {
-        fn_1_A1588(*lbl_1_bss_6EAD0, 0x34);
+        sound_bgm_play(lbl_1_bss_6EAD0->bgm, 0x34);
         lbl_8_bss_2A8 = 1;
     }
     count = lbl_8_data_9664;
@@ -2773,7 +2569,6 @@ void fn_8_BD08(void) {
     }
     lbl_8_bss_2C8++;
 }
-#pragma opt_propagation reset
 
 static inline void op_draw_part(OpSprite *part, void *model, f32 k, f32 scale) {
     fn_1_56000(1, 7, 1);
@@ -2811,11 +2606,9 @@ static inline void op_draw_band(void *model, f32 x, f32 y, f32 k) {
     fn_1_5621C(1.0f, 1.0f, 1.0f, 1.0f);
 }
 
-#pragma opt_dead_assignments off
-void fn_8_C038(void) {
-    f32 c;
-    f32 sc;
-    OpView camera;
+void OperationCardDisp(void) {
+    f32 factor;
+    LightDef camera;
     f32 ortho[4][4];
     f32 projection[7];
     void *shadow;
@@ -2832,32 +2625,30 @@ void fn_8_C038(void) {
     f32 t;
     shadow = 0;
     glow = 0;
-    c = lbl_1_data_1E5C0.v[3];
-    a = c;
-    a *= 0.7f;
-    sc = 0.7f;
-    b = lbl_1_data_1E5C0.v[4] * sc;
+    factor = 0.7f;
+    a = lbl_1_data_1E5C0.dir[0] * factor;
+    b = lbl_1_data_1E5C0.dir[1] * factor;
     camera = lbl_1_data_1E5C0;
-    camera.v[3] = a - b;
-    camera.v[4] = a + b;
-    camera.v[5] = lbl_1_data_1E5C0.v[5];
+    camera.dir[0] = a - b;
+    camera.dir[1] = a + b;
+    camera.dir[2] = lbl_1_data_1E5C0.dir[2];
     fn_1_F7870(&camera);
-    if (lbl_801A66B4 == 5 && lbl_1_bss_38460.jp == 0) {
+    if (lbl_801A66B4 == 5 && lbl_1_bss_38460[SCENE_MODELS_OPERATION] == 0) {
         return;
     }
-    if (lbl_801A66B4 != 5 && lbl_1_bss_38460.en == 0) {
+    if (lbl_801A66B4 != 5 && lbl_1_bss_38460[SCENE_MODELS_OPERATION_US] == 0) {
         return;
     }
     if (lbl_801A66B4 == 5) {
-        ring0 = lbl_1_bss_38460.jp->models->e[8].model;
-        ring1 = lbl_1_bss_38460.jp->models->e[10].model;
-        logo = lbl_1_bss_38460.jp->models->e[7].model;
-        band = lbl_1_bss_38460.jp->models->e[9].model;
+        ring0 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[8].model;
+        ring1 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[10].model;
+        logo = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[7].model;
+        band = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[9].model;
     } else {
-        ring0 = lbl_1_bss_38460.en->models->e[8].model;
-        ring1 = lbl_1_bss_38460.en->models->e[10].model;
-        logo = lbl_1_bss_38460.en->models->e[7].model;
-        band = lbl_1_bss_38460.en->models->e[9].model;
+        ring0 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[8].model;
+        ring1 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[10].model;
+        logo = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[7].model;
+        band = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[9].model;
     }
     GXGetProjectionv(projection);
     C_MTXOrtho(ortho, 0.0f, 448.0f, 0.0f, 640.0f, 0.0f, 100.0f);
@@ -2889,7 +2680,8 @@ void fn_8_C038(void) {
         emblem = lbl_8_bss_2BC;
     } else if (lbl_8_bss_3C4 != 0) {
         n = lbl_8_bss_3C8;
-        t = (n - 60) / 30.0f;
+        /* REVIEW NOTE: never read. Retail keeps only the int-to-float stack stores, so the expression is inferred. */
+        t = PPC_FABS((n - 60) / 30.0f);
         if (n > 90.0) {
             emblem = (n % 10 > 9) ? lbl_8_bss_2BC : lbl_8_bss_2B8;
         } else if (n > 60.0) {
@@ -2922,7 +2714,6 @@ void fn_8_C038(void) {
     }
     fn_1_A722C();
 }
-#pragma opt_dead_assignments reset
 
 /* Game code writes the pipe through a pointer, which can alias other memory: retail reloads
    the z constant for every vertex, which the named GXWGFifo object would let the compiler skip. */
@@ -3004,92 +2795,50 @@ typedef struct {
 void fn_8_CC2C(void *arg0, void *arg1) {
     OpTextState *state = arg0;
     OpTextValue *value = arg1;
-    f32 current;
     f32 delta;
-    current = value->value;
-    value->value = current + (delta = state->delta);
+    value->value = value->value + (delta = state->delta);
     value->delta = value->delta + delta;
 }
 
-#pragma opt_propagation off
-#pragma opt_lifetimes off
+/* The spinning cursor model: its shadow first, then the model itself. */
 void fn_8_CC4C(s32 x, s32 y) {
     void *model;
-    s32 arg1 = y;
-    s32 arg0 = x;
-    s32 lang;
-    f32 v1;
-    f32 v3;
-    f32 v13;
-    f32 v12;
-    f32 v11;
-    f32 v4;
-    f32 v9;
-    f32 v14;
+    f32 scale;
+    f32 t;
 
-    lang = lbl_801A66B4;
-    if (lang != 5 || lbl_1_bss_38460.jp != 0) {
-        if (lang == 5 || lbl_1_bss_38460.en != 0) {
-            if (lang == 5) {
-                model = lbl_1_bss_38460.jp->models->e[1].model;
-            } else {
-                model = lbl_1_bss_38460.en->models->e[1].model;
-            }
-            fn_1_56000(1, 7, 1);
-            v1 = lbl_8006D21C(4096);
-            v3 = 240.0f;
-            v1 = v3 / v1;
-            v4 = 0.03f / v1;
-            fn_1_A71CC();
-            fn_1_A7024(45.0f, fn_1_A6FE8(), 0.001f, 100.0f);
-            v1 = (lbl_801A66C8 % 40);
-            v9 = v1 / 40.0f;
-            lbl_8006D758();
-            v1 = (s32)(arg0 - 320);
-            v11 = v1 * v4;
-            v1 = v11;
-            v12 = (s32)(arg1 - 240) * v4;
-            lbl_8006E0B4(v1, v12, -0.03f);
-            v1 = 40.0f;
-            v1 = v1 * v9;
-            v13 = (v1 - 20.0f) * v4;
-            v1 = v13;
-            lbl_8006E0B4(v1, v13, 0.0f);
-            mathutil_mtxA_rotate_z(-8192);
-            v1 = 0.000055f;
-            lbl_8006E14C(v1);
-            fn_80072558();
-            v4 = 32768.0f * v9;
-            v14 = v4;
-            v1 = lbl_8006D188((s32)v4);
-            fn_1_55FF0(v1);
-            v1 = 0.0f;
-            fn_1_5621C(v1, v1, v1, 1.0f);
-            fn_1_556B8(model);
-            v1 = 1.0f;
-            fn_1_5621C(v1, v1, v1, v1);
-            lbl_8006D758();
-            v1 = v11;
-            lbl_8006E0B4(v1, v12, -0.03f);
-            v1 = v13;
-            lbl_8006E0B4(v1, v13, 0.0f);
-            mathutil_mtxA_rotate_z(-8192);
-            v1 = 0.00005f;
-            lbl_8006E14C(v1);
-            fn_80072558();
-            v1 = lbl_8006D188((s32)v14);
-            fn_1_55FF0(v1);
-            v1 = 1.0f;
-            fn_1_5621C(v1, v1, 0.0f, v1);
-            fn_1_556B8(model);
-            v1 = 1.0f;
-            fn_1_5621C(v1, v1, v1, v1);
-            fn_1_A722C();
-            v1 = 1.0f;
-            fn_1_55FF0(v1);
-            fn_1_56000(1, 3, 1);
+    if ((lbl_801A66B4 != 5 || lbl_1_bss_38460[SCENE_MODELS_OPERATION] != 0) && (lbl_801A66B4 == 5 || lbl_1_bss_38460[SCENE_MODELS_OPERATION_US] != 0)) {
+        if (lbl_801A66B4 == 5) {
+            model = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[1].model;
+        } else {
+            model = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[1].model;
         }
+        fn_1_56000(1, 7, 1);
+        scale = 0.03f / (240.0f / lbl_8006D21C(0x1000));
+        fn_1_A71CC();
+        fn_1_A7024(45.0f, fn_1_A6FE8(), 0.001f, 100.0f);
+        t = (lbl_801A66C8 % 40) / 40.0f;
+        lbl_8006D758();
+        lbl_8006E0B4((x - 320) * scale, (y - 240) * scale, -0.03f);
+        lbl_8006E0B4((40.0f * t - 20.0f) * scale, (40.0f * t - 20.0f) * scale, 0.0f);
+        mathutil_mtxA_rotate_z(-0x2000);
+        lbl_8006E14C(0.000055f);
+        fn_80072558();
+        fn_1_55FF0(lbl_8006D188(32768.0f * t));
+        fn_1_5621C(0.0f, 0.0f, 0.0f, 1.0f);
+        fn_1_556B8(model);
+        fn_1_5621C(1.0f, 1.0f, 1.0f, 1.0f);
+        lbl_8006D758();
+        lbl_8006E0B4((x - 320) * scale, (y - 240) * scale, -0.03f);
+        lbl_8006E0B4((40.0f * t - 20.0f) * scale, (40.0f * t - 20.0f) * scale, 0.0f);
+        mathutil_mtxA_rotate_z(-0x2000);
+        lbl_8006E14C(0.00005f);
+        fn_80072558();
+        fn_1_55FF0(lbl_8006D188(32768.0f * t));
+        fn_1_5621C(1.0f, 1.0f, 0.0f, 1.0f);
+        fn_1_556B8(model);
+        fn_1_5621C(1.0f, 1.0f, 1.0f, 1.0f);
+        fn_1_A722C();
+        fn_1_55FF0(1.0f);
+        fn_1_56000(1, 3, 1);
     }
 }
-#pragma opt_lifetimes reset
-#pragma opt_propagation reset

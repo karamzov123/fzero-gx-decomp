@@ -1,4 +1,7 @@
 #include "types.h"
+#include "font.h"
+#include "msl/string.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/globals.h"
 
 typedef struct {
@@ -21,18 +24,10 @@ typedef struct {
 } FontEntry;
 
 extern FontEntry lbl_1_data_1AEA8[];
-extern void fn_1_49410(void);
-extern void fn_1_494DC(s16);
 extern void fn_1_49514(u32 *);
-extern void fn_1_49680(f32, f32);
-extern void fn_1_49714(f32, f32, f32);
-extern void fn_1_4A0D8(const char *);
 extern void fn_1_52088(void);
 extern void fn_1_520A0(void);
 extern void fn_1_520CC(void);
-extern void OSReport(const char *, ...);
-extern char *strcpy(char *, const char *);
-extern size_t strlen(const char *);
 extern char *strchr(const char *, int);
 extern char *strrchr(const char *, int);
 extern void fn_1_A93C4(u32 arg0);

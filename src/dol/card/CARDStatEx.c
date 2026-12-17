@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "dolphin/card.h"
 #include "dolphin/card/CARDPriv.h"
 
@@ -19,9 +20,6 @@ typedef struct CARDStatExEntry {
 } CARDStatExEntry;
 
 extern CARDDir *fn_8002C4BC(CARDControl *card);
-extern void *memcpy(void *, const void *, u32);
-extern s32 memcmp(u32, u32, u32);
-
 s32 __CARDGetStatusEx(s32 chan, s32 fileNo, void *out) {
     CARDControl *card;
     s32 result;
@@ -97,14 +95,14 @@ s32 __CARDSetStatusExAsync(s32 chan, s32 fileNo, CARDStatExEntry *src, CARDCallb
         memset(src->name, 0, sizeof(src->name));
     }
 #endif
-    if (memcmp((u32)ent->fileName, (u32)src->fileName, 0x20) != 0 ||
-        memcmp((u32)ent->name, (u32)src->name, 4) != 0 ||
-        memcmp((u32)ent->company, (u32)src->company, 2) != 0) {
+    if (memcmp(ent->fileName, src->fileName, 0x20) != 0 ||
+        memcmp(ent->name, src->name, 4) != 0 ||
+        memcmp(ent->company, src->company, 2) != 0) {
         for (i = 0; i < 0x7f; i++) {
             if (i != fileNo && base->name[0] != 0xff &&
-                memcmp((u32)base->name, (u32)src->name, 4) == 0 &&
-                memcmp((u32)base->company, (u32)src->company, 2) == 0 &&
-                memcmp((u32)base->fileName, (u32)src->fileName, 0x20) == 0) {
+                memcmp(base->name, src->name, 4) == 0 &&
+                memcmp(base->company, src->company, 2) == 0 &&
+                memcmp(base->fileName, src->fileName, 0x20) == 0) {
                 return __CARDPutControlBlock(card, -7);
             }
             base++;

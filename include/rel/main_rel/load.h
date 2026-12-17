@@ -75,7 +75,7 @@ extern u32 lbl_1_data_1A364;
 // lbl_1_data_19FC4: .data size 0x2F0, 1 refs from load.c (own data block)
 extern u8 lbl_1_data_19FC4[0x2F0];
 
-// lbl_1_data_19098: .data size 0x2F0, 1 refs from load.c (own data block)
-extern u8 lbl_1_data_19098[0x2F0];
+// lbl_1_data_19098: .data size 0x2F0, 188 sprite-name table pointers
+extern const char **lbl_1_data_19098[188];
 
 #endif  // REL_MAIN_REL_LOAD_H

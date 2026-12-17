@@ -21,10 +21,10 @@ typedef struct ARCFileInfo {
 
 typedef struct ARCHeader ARCHeader;
 
-s32 fn_8006A3DC(ARCHeader *src, ARCHandle *dst);
-s32 fn_8006A480(ARCHandle *handle, const char *path, ARCFileInfo *info);
-void *fn_8006A998(ARCFileInfo *info);
-u32 fn_8006A9AC(ARCFileInfo *info);
-s32 fn_8006A9B4(ARCHandle *handle, const char *dirName);
+s32 ARCInitHandle(ARCHeader *src, ARCHandle *dst);
+s32 ARCOpen(ARCHandle *handle, const char *path, ARCFileInfo *info);
+void *ARCGetStartAddrInMem(ARCFileInfo *info);
+u32 ARCGetLength(ARCFileInfo *info);
+s32 ARCChangeDir(ARCHandle *handle, const char *dirName);
 
 #endif

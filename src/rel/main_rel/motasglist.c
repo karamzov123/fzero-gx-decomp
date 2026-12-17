@@ -1,11 +1,8 @@
 #include "types.h"
+#include "rel/main_rel/heap.h"
 #include "rel/main_rel/motasglist.h"
 
 typedef MotaSignal SigData;
-
-extern const f32 lbl_1_rodata_F30;
-extern const f32 lbl_1_rodata_F34;
-extern const f32 lbl_1_rodata_F38;
 
 struct fn_1_41BDC_MotasglistData;
 struct Fn42044Data;
@@ -18,7 +15,6 @@ struct Fn42044Key *fn_1_42044(struct Fn42044Data *data, s32 track);
 struct Fn42254Key *fn_1_42254(struct Fn42254Data *data, s32 track);
 void fn_1_42458(SigData *dst, const SigData *src);
 extern void fn_1_42E74(void *object);
-extern void fn_1_46B4(u32 heap, void *ptr, const char *file, int line);
 
 typedef MotaEntry Elem;
 
@@ -75,19 +71,17 @@ struct SigPtr {
     const SigData *value;
 };
 
-extern struct Pool lbl_801A6410;
 u8 lbl_1_data_6710[0x10] = {0};
-extern void *fn_1_45D0(u32 heap, u32 size, char *file, int line);
 
 Out *fn_1_41518(In *p) {
-    Out *out = (Out *)fn_1_45D0(lbl_801A6410.unk_0, 0x60, "motasglist.c", 0x63);
+    Out *out = (Out *)fn_1_45D0(__OSCurrHeap, 0x60, "motasglist.c", 0x63);
     In *arg0 = p;
     struct SigPtr sig;
     s32 i;
 
     out->unk_00 = arg0->unk_20;
     out->unk_02 = arg0->unk_22 | 4;
-    out->unk_0C = (Elem *)fn_1_45D0(lbl_801A6410.unk_0, (arg0->unk_04 * 52 + 31) & ~31, "motasglist.c", 0x67);
+    out->unk_0C = (Elem *)fn_1_45D0(__OSCurrHeap, (arg0->unk_04 * 52 + 31) & ~31, "motasglist.c", 0x67);
     out->unk_10 = arg0->unk_04;
     out->unk_12 = 0;
     out->unk_04 = 0;
@@ -95,7 +89,7 @@ Out *fn_1_41518(In *p) {
     out->unk_24 = arg0->unk_10;
     out->unk_18 = arg0->unk_18;
     out->unk_26 = arg0->unk_06;
-    out->unk_28 = (Ent12 *)fn_1_45D0(lbl_801A6410.unk_0, (arg0->unk_06 * 12 + 31) & ~31, "motasglist.c", 0x70);
+    out->unk_28 = (Ent12 *)fn_1_45D0(__OSCurrHeap, (arg0->unk_06 * 12 + 31) & ~31, "motasglist.c", 0x70);
     out->unk_14 = (u8 *)arg0 + arg0->unk_1C;
     out->unk_1C = 0;
     out->unk_08 = 0;
@@ -113,8 +107,8 @@ Out *fn_1_41518(In *p) {
     } else {
         out->unk_20 = 0;
     }
-    out->unk_2C = (SigData *)fn_1_45D0(lbl_801A6410.unk_0, ((arg0->unk_21 << 4) + 31) & ~31, "motasglist.c", 0x82);
-    out->unk_30 = (SigData *)fn_1_45D0(lbl_801A6410.unk_0, ((arg0->unk_21 << 4) + 31) & ~31, "motasglist.c", 0x83);
+    out->unk_2C = (SigData *)fn_1_45D0(__OSCurrHeap, ((arg0->unk_21 << 4) + 31) & ~31, "motasglist.c", 0x82);
+    out->unk_30 = (SigData *)fn_1_45D0(__OSCurrHeap, ((arg0->unk_21 << 4) + 31) & ~31, "motasglist.c", 0x83);
     sig.value = (const SigData *)lbl_1_data_6710;
     for (i = 0; i < arg0->unk_21; i++) {
         fn_1_42458((SigData *)((u8 *)out->unk_2C + i * 16), sig.value);
@@ -156,10 +150,6 @@ Out *fn_1_41518(In *p) {
     return out;
 }
 
-struct fn_1_41850_Arg0 {
-    u8 pad_0[0x2];
-    u16 unk_2;
-};
 struct fn_1_41850_Node {
     u8 pad_0[0x28];
     void *unk_28;
@@ -193,56 +183,56 @@ void fn_1_41850(void *arg0, s32 arg_sp0) {
             while (var_r27 < (*(u16 *)((u8 *)(arg0) + 16))) {
                 temp_r4 = (((struct fn_1_41850_Node *)(*(void **)((u8 *)(arg0) + 12)))[var_r27].unk_28);
                 if (temp_r4 != NULL) {
-                    fn_1_46B4(lbl_801A6410.unk_0, temp_r4, "motasglist.c", (0x123));
+                    fn_1_46B4(__OSCurrHeap, temp_r4, "motasglist.c", (0x123));
                 }
                 var_r28 += 0x34;
                 var_r27 += 1;
                             }
             temp_r4_2 = (*(void **)((u8 *)(arg0) + 20));
             if (temp_r4_2 != NULL) {
-                fn_1_46B4(lbl_801A6410.unk_0, temp_r4_2, "motasglist.c", (0x125));
+                fn_1_46B4(__OSCurrHeap, temp_r4_2, "motasglist.c", (0x125));
             }
             temp_r4_3 = (*(void **)((u8 *)(arg0) + 32));
             if (temp_r4_3 != NULL) {
-                fn_1_46B4(lbl_801A6410.unk_0, temp_r4_3, "motasglist.c", (0x126));
+                fn_1_46B4(__OSCurrHeap, temp_r4_3, "motasglist.c", (0x126));
             }
         }
-        fn_1_46B4(lbl_801A6410.unk_0, (*(void **)((u8 *)(arg0) + 12)), "motasglist.c", (0x128));
+        fn_1_46B4(__OSCurrHeap, (*(void **)((u8 *)(arg0) + 12)), "motasglist.c", (0x128));
     } else {
         var_r27_2 = (*(void **)((u8 *)(arg0) + 12));
         while (var_r27_2 != NULL) {
             temp_r4_4 = (*(void **)((u8 *)(var_r27_2) + 40));
             temp_r28 = (*(void **)((u8 *)(var_r27_2) + 48));
             if (temp_r4_4 != NULL) {
-                fn_1_46B4(lbl_801A6410.unk_0, temp_r4_4, "motasglist.c", (0x12E));
+                fn_1_46B4(__OSCurrHeap, temp_r4_4, "motasglist.c", (0x12E));
             }
-            fn_1_46B4(lbl_801A6410.unk_0, var_r27_2, "motasglist.c", (0x12F));
+            fn_1_46B4(__OSCurrHeap, var_r27_2, "motasglist.c", (0x12F));
             var_r27_2 = temp_r28;
                     }
         temp_r4_5 = (*(void **)((u8 *)(arg0) + 32));
         if (temp_r4_5 != NULL) {
-            fn_1_46B4(lbl_801A6410.unk_0, temp_r4_5, "motasglist.c", (0x131));
+            fn_1_46B4(__OSCurrHeap, temp_r4_5, "motasglist.c", (0x131));
         }
     }
     temp_r4_6 = (*(void **)((u8 *)(arg0) + 40));
     if (temp_r4_6 != NULL) {
-        fn_1_46B4(lbl_801A6410.unk_0, temp_r4_6, "motasglist.c", (0x133));
+        fn_1_46B4(__OSCurrHeap, temp_r4_6, "motasglist.c", (0x133));
     }
     temp_r4_7 = (*(void **)((u8 *)(arg0) + 52));
     if (temp_r4_7 != NULL) {
-        fn_1_46B4(lbl_801A6410.unk_0, temp_r4_7, "motasglist.c", (0x10B));
+        fn_1_46B4(__OSCurrHeap, temp_r4_7, "motasglist.c", (0x10B));
     }
     temp_r4_8 = (*(void **)((u8 *)(arg0) + 56));
     if (temp_r4_8 != NULL) {
-        fn_1_46B4(lbl_801A6410.unk_0, temp_r4_8, "motasglist.c", (0x10C));
+        fn_1_46B4(__OSCurrHeap, temp_r4_8, "motasglist.c", (0x10C));
     }
     temp_r4_9 = (*(void **)((u8 *)(arg0) + 44));
     if (temp_r4_9 != NULL) {
-        fn_1_46B4(lbl_801A6410.unk_0, temp_r4_9, "motasglist.c", (0x10D));
+        fn_1_46B4(__OSCurrHeap, temp_r4_9, "motasglist.c", (0x10D));
     }
     temp_r4_10 = (*(void **)((u8 *)(arg0) + 48));
     if (temp_r4_10 != NULL) {
-        fn_1_46B4(lbl_801A6410.unk_0, temp_r4_10, "motasglist.c", (0x10E));
+        fn_1_46B4(__OSCurrHeap, temp_r4_10, "motasglist.c", (0x10E));
     }
     (*(void **)((u8 *)(arg0) + 52)) = NULL;
     (*((u8 *)(arg0) + 39)) = 0;
@@ -253,9 +243,9 @@ void fn_1_41850(void *arg0, s32 arg_sp0) {
     (*((u8 *)(arg0) + 76)) = 0;
     temp_r4_11 = (*(void **)((u8 *)(arg0) + 8));
     if ((temp_r4_11 != NULL) && !((*(u16 *)((u8 *)(arg0) + 2)) & 2)) {
-        fn_1_46B4(lbl_801A6410.unk_0, temp_r4_11, "motasglist.c", (0x137));
+        fn_1_46B4(__OSCurrHeap, temp_r4_11, "motasglist.c", (0x137));
     }
-    fn_1_46B4(lbl_801A6410.unk_0, arg0, "motasglist.c", (0x138));
+    fn_1_46B4(__OSCurrHeap, arg0, "motasglist.c", (0x138));
 }
 
 typedef struct Node_41B18 Node_41B18;
@@ -483,8 +473,8 @@ void fn_1_41E34(fn_1_41E34_MotasglistData *data, u32 index, MotasglistResult *re
     result->first = entry_a->id;
     result->second = entry_b->id;
     delta = (entry_b->frame - entry_a->frame);
-    if (lbl_1_rodata_F34 == delta) {
-        delta = lbl_1_rodata_F30;
+    if (0.0f == delta) {
+        delta = 1.0f;
     }
     result->value = (data->object->value - entry_a->frame) / delta;
     if (result->first == result->second) {
@@ -492,7 +482,7 @@ void fn_1_41E34(fn_1_41E34_MotasglistData *data, u32 index, MotasglistResult *re
         end = entry_b->offset;
         value = result->value * (end - start);
         result->value = start + value;
-        result->value = result->value / lbl_1_rodata_F38;
+        result->value = result->value / 10000.0f;
     }
     result->third = entry_b->value;
 }

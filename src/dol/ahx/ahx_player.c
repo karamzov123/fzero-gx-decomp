@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/string.h"
 #include "sofdec/sj.h"
 
 typedef struct AhxPlayer {
@@ -30,7 +31,6 @@ extern s32 lbl_801873D8;
 extern u32 lbl_801873DC[4];
 extern AhxPlayer *lbl_801873EC[16];
 
-extern void *memset(void *, int, u32);
 extern s32 fn_80050180(u32);
 extern u32 fn_800501EC(u32);
 extern void fn_800504BC(u32);
@@ -76,11 +76,26 @@ void fn_80053EB0(AhxPlayer *player) {
     }
 }
 
+/* Decoder queries through the player. Retail keeps the first result in its saved register without the copy a
+ * named local assigned straight from the call would get, as for an inlined function's value. */
+static inline s32 ahxply_samples_per_frame(AhxPlayer *player) {
+    return fn_80050F64(player->decoder);
+}
+
+static inline s32 ahxply_bits_per_sample(AhxPlayer *player) {
+    return fn_80050F6C(player->decoder);
+}
+
+static inline s32 ahxply_channels(AhxPlayer *player) {
+    return fn_80050F74(player->decoder);
+}
+
 void fn_80053F38(AhxPlayer *player) {
+    s32 count;
+    s32 j;
     SJCK items[2];
     SJCK temps[2];
     s32 total_2;
-    struct { s32 value; } count;
     u32 stream;
     SJ **list;
     s32 size;
@@ -89,7 +104,6 @@ void fn_80053F38(AhxPlayer *player) {
     SJ *obj;
     SJ *obj2;
     s32 i;
-    struct { s32 value; } j;
     s32 total;
     u32 lo;
     s32 t;
@@ -109,11 +123,11 @@ void fn_80053F38(AhxPlayer *player) {
             }
         }
     }
-    count.value = fn_80050F64(player->decoder);
-    size = fn_80050F6C(player->decoder) / 8;
+    count = ahxply_samples_per_frame(player);
+    size = ahxply_bits_per_sample(player) / 8;
     obj = player->output[0];
     t = obj->interface->get_num_data(obj, 0);
-    if (t / size < count.value) {
+    if (t / size < count) {
         return;
     }
     if (fn_800510C4(stream) != 0) {
@@ -125,9 +139,9 @@ void fn_80053F38(AhxPlayer *player) {
         }
         lbl_801873DC[3] = fn_80053A30();
     }
-    n = fn_80050F74(player->decoder);
+    n = ahxply_channels(player);
     memset(items, 0, 0x10);
-    total = count.value * size;
+    total = count * size;
     for (i = 0; i < n; i++) {
         list[i]->interface->get_chunk(list[i], 0, total, &items[i]);
     }
@@ -135,23 +149,23 @@ void fn_80053F38(AhxPlayer *player) {
     if (n == 2) {
         second = (u32)items[1].data;
     }
-    if ((s32)((u32)items[0].len >> 1) != count.value) {
+    if ((s32)((u32)items[0].len >> 1) != count) {
         while (1) {
         }
     }
     lbl_801873DC[0] = fn_80053A30();
-    count.value = fn_80050F90(stream, lo, second, count.value);
+    count = fn_80050F90(stream, lo, second, count);
     lbl_801873DC[1] = fn_80053A30();
-    total = count.value * size;
-    for (j.value = 0; j.value < n; j.value++) {
-        SJ_SplitChunk(&items[j.value], total, &items[j.value], &temps[j.value]);
-        list[j.value]->interface->put_chunk(list[j.value], 1, &items[j.value]);
-        list[j.value]->interface->unget_chunk(list[j.value], 0, &temps[j.value]);
+    total = count * size;
+    for (j = 0; j < n; j++) {
+        SJ_SplitChunk(&items[j], total, &items[j], &temps[j]);
+        list[j]->interface->put_chunk(list[j], 1, &items[j]);
+        list[j]->interface->unget_chunk(list[j], 0, &temps[j]);
     }
-    player->decoded += count.value;
+    player->decoded += count;
     player->consumed = ((s32)fn_800501EC(player->bitstream) + 7) / 8;
-    player->total += count.value;
-    player->since_callback += count.value;
+    player->total += count;
+    player->since_callback += count;
     total_2 = player->limit;
     lim = total_2;
     if (lim < 0) {

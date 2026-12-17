@@ -1,4 +1,9 @@
 #include "version.h"
+#include "game/pad_state.h"
+#include "dolphin/os/OSTime.h"
+#include "dol/mem_util.h"
+#include "dolphin/os/OSError.h"
+#include "rel/main_rel/heap.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -9,9 +14,6 @@ u8 lbl_1_bss_7EFD4 __attribute__((aligned(4))) = 0;
 Obj_1_bss_7EFD8 lbl_1_bss_7EFD8;
 u16 lbl_1_bss_7F01C;
 u32 lbl_1_bss_7F020;
-
-extern u32 OSGetTick(void);
-
 
 typedef struct State {
     u8 pad0[0x19];
@@ -30,25 +32,13 @@ typedef struct State {
     void *object;
 } State;
 
-typedef struct Global {
-    u8 pad0[4];
-    u8 byte4;
-    u8 pad5[3];
-    State state;
-} Global;
 
 typedef struct Object {
     u8 pad0[0xa0];
     u16 halfa0;
 } Object;
 
-extern u32 lbl_801A6410;
-extern Object *fn_1_4630(u32 arg0, u32 arg1, char *arg2, u32 arg3);
 
-typedef struct lbl_1_bss_7F01C_t {
-    u8 fzgx_byte_4C;
-    u8 pad_1[0x1];
-} lbl_1_bss_7F01C_t;
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
@@ -58,7 +48,7 @@ void fn_1_F2780(void) {
     State *state;
 
     
-    object = fn_1_4630(lbl_801A6410, (1 << 16) + 0x14c, "replay.c", VERSION_SELECT(0x75, 0x75, 0x76));
+    object = fn_1_4630(__OSCurrHeap, (1 << 16) + 0x14c, "replay.c", VERSION_SELECT(0x75, 0x75, 0x76));
     state = (State *)&lbl_1_bss_7EFD8;
     state->object = object;
     lbl_1_bss_7F01C = 0;
@@ -78,27 +68,16 @@ void fn_1_F2780(void) {
     state->byte1b = 0;
 }
 
-extern u32 OSGetTick(void);
-
-/* One recorded input run: a pad sample plus how many frames it repeats. */
+/* One recorded input run: a PadControl plus how many frames it repeats; requests holds the racer slot in its low bits. */
 typedef struct ReplayEntry {
-    u8 buttons;
-    s8 stickX;
-    s8 stickY;
-    s8 substickX;
-    u8 triggerL;
-    u8 triggerR;
+    u8 requests;
+    s8 steer;
+    s8 accel;
+    s8 brake;
+    u8 pitch;
+    u8 side;
     u8 count;
 } ReplayEntry;
-
-typedef struct ReplayInput {
-    u8 buttons;
-    s8 stickX;
-    s8 stickY;
-    s8 substickX;
-    u8 triggerL;
-    u8 triggerR;
-} ReplayInput;
 
 typedef struct ReplayBuffer {
     u8 pad_0[0xA0];
@@ -127,7 +106,7 @@ typedef struct ReplayControl {
 
 
 extern u32 fn_1_864E8(int);
-extern u8 fn_1_86624(void);
+extern s8 fn_1_86624(void);
 extern u8 fn_1_86678(int);
 extern u8 fn_1_F2D30(void *, void *, u8);
 extern void fn_1_F2CD8(void *, void *, u8);
@@ -136,7 +115,7 @@ extern void fn_1_F2CD8(void *, void *, u8);
 #define g_ctrl (*(ReplayControl *)&lbl_1_bss_7EFD8)
 #define g_end (*(u16 *)&lbl_1_bss_7F01C)
 
-void fn_1_F2820(ReplayInput *inputs, u8 *out, u8 *mask) {
+void fn_1_F2820(PadControl *inputs, u8 *out, u8 *mask) {
     ReplayEntry *entry;
     s32 n;
     u16 flags;
@@ -154,7 +133,7 @@ void fn_1_F2820(ReplayInput *inputs, u8 *out, u8 *mask) {
         if ((flags >> 1) & 1) {
             missed = 0;
             for (i = 0; i < 4; i++) {
-                if (i >= (s8)fn_1_86624()) {
+                if (i >= fn_1_86624()) {
                     break;
                 }
                 port = fn_1_86678(i);
@@ -174,10 +153,10 @@ void fn_1_F2820(ReplayInput *inputs, u8 *out, u8 *mask) {
                 } else {
                     missed = 1;
                 }
-                buttons = (i & 3) | 4 | (inputs[port].buttons & 0xF8);
-                if (!g_ctrl.recordAll && entry->buttons == buttons && entry->stickX == inputs[port].stickX &&
-                    entry->stickY == inputs[port].stickY && entry->substickX == inputs[port].substickX &&
-                    entry->triggerL == inputs[port].triggerL && entry->triggerR == inputs[port].triggerR &&
+                buttons = (i & 3) | 4 | (inputs[port].requests & 0xF8);
+                if (!g_ctrl.recordAll && entry->requests == buttons && entry->steer == inputs[port].steer &&
+                    entry->accel == inputs[port].accel && entry->brake == inputs[port].brake &&
+                    entry->pitch == inputs[port].pitch && entry->side == inputs[port].side &&
                     entry->count < 0xFF) {
                     entry->count++;
                 } else {
@@ -186,12 +165,12 @@ void fn_1_F2820(ReplayInput *inputs, u8 *out, u8 *mask) {
                         g_flags |= 0x10;
                     } else {
                         entry->count = 0;
-                        entry->buttons = buttons;
-                        entry->stickX = inputs[port].stickX;
-                        entry->stickY = inputs[port].stickY;
-                        entry->substickX = inputs[port].substickX;
-                        entry->triggerL = inputs[port].triggerL;
-                        entry->triggerR = inputs[port].triggerR;
+                        entry->requests = buttons;
+                        entry->steer = inputs[port].steer;
+                        entry->accel = inputs[port].accel;
+                        entry->brake = inputs[port].brake;
+                        entry->pitch = inputs[port].pitch;
+                        entry->side = inputs[port].side;
                         g_ctrl.buffer->index = entry - base;
                     }
                 }
@@ -217,12 +196,12 @@ void fn_1_F2820(ReplayInput *inputs, u8 *out, u8 *mask) {
                         g_ctrl.repeat[i]--;
                     }
                 }
-                inputs[i].buttons = entry->buttons & 0xF8;
-                inputs[i].stickX = entry->stickX;
-                inputs[i].stickY = entry->stickY;
-                inputs[i].substickX = entry->substickX;
-                inputs[i].triggerL = entry->triggerL;
-                inputs[i].triggerR = entry->triggerR;
+                inputs[i].requests = entry->requests & 0xF8;
+                inputs[i].steer = entry->steer;
+                inputs[i].accel = entry->accel;
+                inputs[i].brake = entry->brake;
+                inputs[i].pitch = entry->pitch;
+                inputs[i].side = entry->side;
                 if (g_ctrl.repeat[i] >= entry->count) {
                     fn_1_F2D30(&base[g_ctrl.buffer->index], &entry, i);
                     n = entry - base;
@@ -233,7 +212,7 @@ void fn_1_F2820(ReplayInput *inputs, u8 *out, u8 *mask) {
                 } else {
                     g_ctrl.repeat[i]++;
                 }
-                out[i] = inputs[i].buttons & ~mask[i];
+                out[i] = inputs[i].requests & ~mask[i];
             }
             if (g_ctrl.buffer->index > g_end) {
                 g_flags |= 0x10;
@@ -297,11 +276,6 @@ u8 fn_1_F2D30(void *value_v, void *cursor_v, u8 index_u8) {
     return *cursor != (u8 *)entries_end + lbl_1_bss_7EFD8.unk_14 * 7;
 }
 
-extern u32 OSGetTick(void);
-
-extern u32 lbl_801A6410;
-extern void fn_1_46B4(u32, u32, u8 *, s32);
-
 typedef struct lbl_1_bss_7EFD8_t {
     u8 pad_0[0x40];
     u32 fzgx_u32_48;
@@ -314,27 +288,18 @@ void fn_1_F2DDC(void) {
     
 
     if ((lbl_1_bss_7EFD4 & 1) != 0) {
-        fn_1_46B4(lbl_801A6410, ((lbl_1_bss_7EFD8_t *)&lbl_1_bss_7EFD8)->fzgx_u32_48,
-                   (u8 *)"replay.c", VERSION_SELECT(0x19d, 0x19d, 0x19e));
+        fn_1_46B4(__OSCurrHeap, (void *)(((lbl_1_bss_7EFD8_t *)&lbl_1_bss_7EFD8)->fzgx_u32_48), "replay.c", VERSION_SELECT(0x19d, 0x19d, 0x19e));
         ((lbl_1_bss_7EFD8_t *)&lbl_1_bss_7EFD8)->fzgx_u32_48 = 0;
         lbl_1_bss_7F01C = 0;
         lbl_1_bss_7EFD4 = 0;
     }
 }
 
-extern u32 OSGetTick(void);
-
 struct fn_1_F2E50_rec {
     u8 pad_0[0x40];
     u32 unk_40;
 };
 
-struct fn_1_F2E50_lbl_1_bss_7EFD0 {
-    u8 pad_0[0x4];
-    u8 unk_4;
-    u8 pad_5[0x47];
-    u16 unk_4C;
-};
 
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
@@ -435,8 +400,6 @@ extern u8 fn_1_3F250(u8);
 extern u8 fn_1_3F264(u8);
 extern u8 fn_1_86810(s32);
 extern void fn_1_3EF14(u32 *);
-extern void fn_80008BEC(u8 *, int, u32);
-
 void fn_1_F2F84(void) {
     Obj_1_bss_7EFD8 *p_lbl_1_bss_7EFD8;
     u8 *v1;
@@ -450,7 +413,7 @@ void fn_1_F2F84(void) {
     fn_1_3EF14((u32 *)&loc_8);
     *(u16 *)((u8 *)p_lbl_1_bss_7EFD8->unk_40 + 0xfef0) = 0;
     v3 = 0;
-    while (v3 < (s8)fn_1_86624()) {
+    while (v3 < fn_1_86624()) {
         u32 result;
         *((u8 *)p_lbl_1_bss_7EFD8->unk_40 + v3 * 5 + 4) = loc_8.a[v3 + 14];
         result = fn_1_86810(v3);
@@ -583,7 +546,7 @@ u8 stopped : 1;
 u8 b1 : 1;
 u8 active : 1;
 } ReplayFlags_F326C;
-extern u8 fn_1_86624(void);
+extern s8 fn_1_86624(void);
 extern u8 fn_1_86810(s32);
 extern u32 fn_1_864E8(int);
 extern u8 fn_1_86678(int);
@@ -619,9 +582,9 @@ fn_1_F3574(state, i, j, 0, value);
 }
 
 
-void fn_1_F326C(ReplayState_F3574 *state) {
+void ReplayInfoEncode(ReplayState_F3574 *state) {
 ReplayTrack_F326C *track;
-s8 count;
+s32 count;
 u32 k;
 s32 j;
 s32 i;
@@ -809,11 +772,7 @@ void fn_1_F37F4(void) {
     }
 }
 
-extern u32 OSGetTick(void);
-
 extern void *fn_1_86254(int);
-extern void fn_80008BEC(u8 *, int, u32);
-
 static inline void fn_1_F38C0_finish(Obj_1_bss_7EFD8 *state, u8 z0, u8 z1) {
     s32 i;
     u8 *bytes;
@@ -837,22 +796,19 @@ static inline void fn_1_F38C0_finish(Obj_1_bss_7EFD8 *state, u8 z0, u8 z1) {
 }
 
 void fn_1_F38C0(void) {
-    Obj_1_bss_7EFD8 * w;
-    #define p (w)
-    struct { u8 *value; } first;
-    #define start (first.value)
+    Obj_1_bss_7EFD8 *p;
+    u8 *start;
     u8 *end;
     u8 *q;
-    struct { s32 value; } count;
-    #define n (count.value)
+    s32 n;
 
     p = (Obj_1_bss_7EFD8 *)&lbl_1_bss_7EFD8;
     start = (u8 *)p->unk_40 + 0xa4;
     p->unk_10 = 9300;
     p->unk_14 = 0x10000 - 9736;
     fn_80008BEC((u8 *)p + 0x28, 0, 16);
-    n = (s8)fn_1_86624();
-    if ((s8)fn_1_86624() > 4) {
+    n = fn_1_86624();
+    if (fn_1_86624() > 4) {
         n = 4;
     }
     end = start + n * 7;
@@ -876,7 +832,7 @@ typedef struct {
     f32 unk_14;
 } ReplayEntry_F3AB0;
 
-void fn_1_F3AB0(Obj_1_bss_7EFD8 *obj) {
+void ReplayInfoDecode(Obj_1_bss_7EFD8 *obj) {
     f32 values[3];
     // The retail routine reserves this volatile scratch area for replay records.
     u8 data[0xf80];
@@ -928,18 +884,13 @@ void fn_1_F3AB0(Obj_1_bss_7EFD8 *obj) {
 
 extern s16 fn_1_7B054(void);
 extern u32 lbl_801A63D0;
-extern u32 OSGetTick(void);
-
 extern union ReplayGhost_F3BC0 *fn_1_36AD0(void);
-extern void OSReport(const char *, ...);
 extern void fn_1_154CD0(u32, u32);
 extern void fn_1_3EF14(u32 *);
 extern void fn_1_78950(void);
 extern void fn_1_7899C(void);
 extern void fn_1_F43F0(u8 *, u32 *, u32, u32, u32);
 extern void fn_1_F444C(u8 *, u32 *, u32, f32);
-extern void fn_80008BEC(u8 *, int, u32);
-
 typedef struct {
     u8 unk_0, unk_1, unk_2, unk_3, unk_4;
 } ReplayDriver_F3BC0;
@@ -1123,8 +1074,6 @@ void fn_1_F43F0(u8 *bits, u32 *position, u32 mask, u32 count, u32 limit) {
     }
 }
 
-extern void fn_80008BA8(u32 *, f32 *, int, f32);
-
 void fn_1_F444C(u8 *out, u32 *pos, u32 limit, f32 value) {
     u32 mask;
     f32 input;
@@ -1135,7 +1084,7 @@ void fn_1_F444C(u8 *out, u32 *pos, u32 limit, f32 value) {
     u32 count;
 
     input = value;
-    fn_80008BA8(&mask, &input, 4, value);
+    fn_80008BA8(&mask, &input, 4);
     m = mask;
     count = 32;
     while (count != 0) {

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/os/OSCache.h"
 
 static u32 __AXBufferAuxA[3][480];
 static u32 __AXBufferAuxB[3][480];
@@ -207,9 +208,6 @@ void __AXGetAuxBOutputDPL2(struct fn_80020F88_Arg0 *arg0) {
 }
 
 extern u32 __AXClMode;
-extern void DCInvalidateRange(void *, u32);
-extern void DCFlushRangeNoSync(void *, u32);
-
 typedef struct AX_AUX_DATA { s32 *l; s32 *r; s32 *s; } AX_AUX_DATA;
 typedef struct AX_AUX_DATA_DPL2 { s32 *l; s32 *r; s32 *ls; s32 *rs; } AX_AUX_DATA_DPL2;
 

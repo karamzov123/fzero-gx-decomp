@@ -385,7 +385,7 @@ void fn_12_62F8(movie_bitstream_out *out, const u8 *data, u32 *kind)
 
 int fn_12_654C(MovieModule *movie, const u8 *data, int size, int *offset, int *flags) {
     int count;
-    struct { int value; } processed;
+    int processed;
     int kind;
 
     *offset = 0;
@@ -395,17 +395,16 @@ int fn_12_654C(MovieModule *movie, const u8 *data, int size, int *offset, int *f
     }
 
     while (size >= 4) {
-        processed.value = 0;
-        count = 0;
+        count = processed = 0;
         kind = fn_12_670C( (const u8 *)(const void *)(data));
         switch (kind) {
         case 0x10000:
             fn_12_62F8( (movie_bitstream_out *)(void *)(&movie->field14), (const u8 *)(const void *)(data), (u32 *)(int *)(&count));
-            processed.value = 1;
+            processed = 1;
             break;
         case 0x20000:
             fn_12_5FA0(&movie->values, data, &count);
-            processed.value = 1;
+            processed = 1;
             break;
         case 0x40000:
             fn_12_5810(&movie->fielda0, data, &count, movie->field10);
@@ -417,7 +416,7 @@ int fn_12_654C(MovieModule *movie, const u8 *data, int size, int *offset, int *f
         data += count;
         size -= count;
         *offset += count;
-        if (!processed.value)
+        if (!processed)
             break;
     }
 

@@ -1,5 +1,12 @@
 /* AV system: locked-cache blocks, arenas, video mode and GX start-up. */
 #include "types.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dolphin/vi.h"
+#include "dolphin/os/OSArena.h"
+#include "dol/gxutil.h"
+#include "dolphin/os/OSCache.h"
+#include "dol/mathutil.h"
+#include "dolphin/os/OSError.h"
 #include "dol/av_display.h"
 #include "dolphin/os/OSTime.h"
 #include "dol/av_vertex_format.h"
@@ -16,21 +23,21 @@ typedef struct AvSysRenderMode {
     u8 unk_32[0xA];
 } AvSysRenderMode;
 
-typedef struct AvSysState {
-    u8 unk_0[0x90];
-    u32 unk_90;
-    u32 unk_94;
-    u8 unk_98[0x100];
-    f32 unk_198;
-    f32 unk_19c;
-    f32 unk_1a0;
-    f32 unk_1a4;
-    s32 unk_1a8;
-    u8 unk_1ac;
-    u8 unk_1ad;
-    u8 unk_1ae;
-    u8 unk_1af;
-} AvSysState;
+#include "mathutil_data.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 typedef enum AvSysPixelFmt {
     AVSYS_GX_PF_RGB8_Z24,
@@ -57,9 +64,6 @@ extern AvSysRenderMode GXMpal480IntDf;
 extern AvSysRenderMode GXPal528IntDf;
 
 extern void VISetNextFrameBuffer(u32);
-extern void VIFlush(void);
-extern void VIWaitForRetrace(void);
-extern s32 VIGetTvFormat(void);
 extern s32 VIConfigure(void *);
 extern s32 GXAdjustForOverscan(void *, void *, s32, s32);
 extern void *GXInit(u32, u32);
@@ -68,20 +72,12 @@ extern void GXInitFifoBase(void *, u32, u32);
 extern void GXInitFifoPtrs(void *, u32, u32);
 extern void GXSetDispCopyGamma(u32);
 extern void GXCopyDisp(void *, u8);
-extern void OSPanic(const char *, int, const char *, ...);
-extern void *OSGetArenaLo(void);
-extern void *OSGetArenaHi(void);
-extern void OSSetArenaLo(void *);
-extern void OSSetArenaHi(void *);
 extern u32 LCEnable(void);
-extern void DCFlushRange(void *, u32);
 extern u32 OSGetConsoleSimulatedMemSize(void);
 extern u32 OSGetPhysicalMemSize(void);
 extern void GXSetCopyFilter(u8, u8 *, u32, u8 *);
 extern u32 GXSetDstAlpha(u32, u32);
-extern u32 GXSetViewport(f32, f32, f32, f32, f32, f32);
 extern void fn_80071D30(void);
-extern void fn_80074188(u32, u32, u32, u32);
 extern void fn_8007423C(u32, u32, u32, u32);
 extern void fn_800743C4(s32, u32);
 typedef struct GXColor {
@@ -91,16 +87,13 @@ typedef struct GXColor {
 extern void fn_800744F8(GXColor, u32);
 extern void GXSetPixelFmt(AvSysPixelFmt, AvSysZFmt16);
 extern void GXSetDither(u8);
-extern void lbl_8006D758(void);
-extern void lbl_8006DCDC(void);
-
 void fn_80070A58(void);
 void *fn_80070CF8(u32 size);
 
 u8 lbl_801A6620 = 1;
 u8 lbl_801A6621 = 1;
 
-AvSysState *lbl_801A6D00;
+MathutilData *lbl_801A6D00;
 u32 lbl_801A6CFC;
 u32 lbl_801A6CF8;
 AvSysRenderMode *lbl_801A6CF4;
@@ -134,7 +127,7 @@ void fn_80070158(s32 useLC) {
         lbl_801A6CF0 = (u32)fn_80070CF8(0x4000);
     }
     lbl_801A6CEC = 0;
-    lbl_801A6D00 = (AvSysState *)LCAlloc(0x1C0);
+    lbl_801A6D00 = (MathutilData *)LCAlloc(sizeof(MathutilData));
     lbl_801A6D30 = (AvDisplay *)LCAlloc(sizeof(AvDisplay));
     lbl_801A6CEC = (((lbl_801A6CEC - 1) >> 5) + 1) << 5;
     lbl_801A6D38 = LCAlloc(0xCA0);

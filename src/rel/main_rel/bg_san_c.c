@@ -1,4 +1,10 @@
 #include "version.h"
+#include "game/scene_models.h"
+#include "rel/main_rel/frustum.h"
+#include "rel/main_rel/camera_view.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dol/gxutil.h"
+#include "dol/mathutil.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "game/vec3.h"
@@ -9,14 +15,12 @@ extern void fn_1_9AD54(void);
 extern void fn_1_9AD88(void);
 extern void fn_1_9A508(void);
 extern void fn_1_DAF94();
-extern s32 fn_1_5910();
 extern void *fn_1_9D260();
 extern s16 fn_1_7B054();
 extern s16 fn_1_3F0C8(void);
 extern void fn_1_1067A8(void *arg0, f32 arg1, f32 arg2);
 extern void *fn_1_548AC(s32);
 extern void fn_1_5489C(void *, void *);
-extern void lbl_8006DCA4();
 extern void fn_1_DB53C(void *, f32);
 extern u32 fn_1_105AB8(u32, u32);
 
@@ -36,8 +40,6 @@ void fn_1_DAD6C(void) {
 
 #include "types.h"
 
-extern u32 fn_1_58C4();
-extern s32 fn_1_5948();
 extern void fn_1_627C();
 
 struct fn_1_DADA8_lbl_1_data_2A7E0 {
@@ -60,8 +62,6 @@ void fn_1_DADA8(void) {
     }
 }
 
-extern u32 fn_1_58C4();
-extern s32 fn_1_5948();
 
 extern void fn_1_106084(void *target, s32 index, f32 x, f32 y, f32 z);
 extern void fn_1_627C();
@@ -78,7 +78,8 @@ void fn_1_DAE24(void) {
     count = fn_1_58C4();
     value = (f32 *)object;
     for (index = 0; index < count; index++) {
-        if (fn_1_7B054(fn_1_5948(index)) == 42) {
+        fn_1_5948(index);
+        if (fn_1_7B054() == 42) {
             if (fn_1_3F0C8() != 39) {
                 fn_1_106084((void *)(object + 0x142a0), index,
                     0.0f, *value, 30.0f);
@@ -119,8 +120,6 @@ void fn_1_DAEFC(void) {
 // fn_1_DAF90: empty in retail (single blr).
 void fn_1_DAF90(void) {
 }
-
-extern u32 fn_1_58C4();
 
 typedef struct V3 { f32 x, y, z; } V3;
 typedef struct Elem { V3 pos; f32 w; } Elem;
@@ -178,7 +177,6 @@ typedef struct {
     s32 unk_10;
 } BgSanContext;
 
-extern u32 fn_1_58C4();
 extern void fn_1_DB268();
 
 // Process each background-san entry when the object is in an eligible state.
@@ -186,7 +184,7 @@ void fn_1_DB138(BgSanContext *context) {
     u8 *entry;
     s32 count;
 
-    if (fn_1_58C4(context) < 2) {
+    if (fn_1_58C4() < 2) {
         count = context->unk_10;
         entry = (u8 *)context + 0x14;
         while (count > 0) {
@@ -219,7 +217,6 @@ typedef struct BgSanAllocation {
     void *unk_08;
 } BgSanAllocation;
 
-extern u32 fn_1_58C4();
 extern void *fn_1_5448C(BgSanPosition *position);
 extern void fn_1_DB53C(void *, f32);
 
@@ -229,11 +226,11 @@ void fn_1_DB198(BgSanObject *object, void *arg1) {
     void *result;
     BgSanAllocation *allocation;
 
-    if (fn_1_58C4((Obj_1_data_2A7E0 *)object) < 2 && object->unk_10 != 0) {
+    if (fn_1_58C4() < 2 && object->unk_10 != 0) {
         position.unk_00 = (((f32 *)object->unk_14)[3] + object->unk_824) * 0.5f;
         position.unk_04 = (((f32 *)object->unk_14)[4] + object->unk_828) * 0.5f;
         position.unk_08 = (((f32 *)object->unk_14)[5] + object->unk_82c) * 0.5f;
-        lbl_8006DCA4(object->unk_14);
+        lbl_8006DCA4();
         result = fn_1_5448C(&position);
         allocation = (BgSanAllocation *)fn_1_548AC(12);
         if (allocation != 0) {
@@ -278,15 +275,10 @@ typedef struct {
     Fn1DB268_Trail trail;
 } Fn1DB268_Effect;
 
-extern u32 fn_1_58C4();
-extern u32 lbl_801A66A0;
-extern f32 lbl_8006D0B4(f32);
-extern void lbl_8006D7DC(void *);
+#include "game/game_main.h"
 extern void mathutil_mtxA_rotate_z(s16);
 extern void mathutil_mtxA_rotate_y(s16);
 extern void mathutil_mtxA_rotate_x(s16);
-extern void lbl_8006E1B0(void *, void *);
-
 void fn_1_DB268(Fn1DB268_Effect *effect) {
     Fn1DB268_Trail *slot; /* the trail shifted to the head entry: slot->upper[0] is upper[head] */
     Fn1DB268_Source *source;
@@ -408,30 +400,12 @@ typedef struct DB53CTexHolder {
     void *tex;
 } DB53CTexHolder;
 
-typedef struct DB53CScene {
-    u8 pad_0[VERSION_SELECT(0x1C0, 0x1C0, 0x130)];
-    DB53CTexHolder *holder;
-} DB53CScene;
-
-typedef struct DB53CRoot {
-    u8 pad_0[0x8];
-    DB53CScene *scene;
-} DB53CRoot;
-
-typedef struct DB53CData2A7E0 {
-    u8 pad_0[0x3C];
-    DB53CGroup *group;
-} DB53CData2A7E0;
 
 s32 lbl_1_data_3DC70 = -1;
-extern u32 lbl_801A6D00;
-
-extern u32 fn_1_58C4();
+#include "mathutil_data.h"
 
 extern s32 fn_1_6F84(void);
 extern f32 fn_1_DC084();
-extern s32 fn_1_54E34(DB53CVec *, f32);
-extern s16 camera_get_mode(void);
 extern s32 camera_get_flags(void);
 extern u32 camera_forward_status(void);
 extern void fn_1_862D4(s32, DB53CVec *);
@@ -440,26 +414,12 @@ extern u32 fn_1_1FC98(DB53CVec *, s32);
 extern u8 *fn_1_8627C(s32);
 extern void fn_1_DB9B0();
 
-extern void u_gxutil_upload_some_mtx(u32, u32);
-extern void fn_80072864(s32);
-extern void fn_800728A8(s32, s32, s32, s32);
-extern void fn_80073778(void *, s32);
+extern void u_gxutil_upload_some_mtx(void *matrix, s32 id);
 extern u32 GXGetTexObjFmt(void *);
 extern u16 GXGetTexObjHeight(void *);
 extern u16 GXGetTexObjWidth(void *);
 extern void *GXGetTexObjData(void *);
 extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
-extern void fn_8007245C(u32);
-extern void fn_800747D0(u32, u32, s32, s32, u32, s32, s32);
-extern void fn_80073C6C(s32);
-extern void fn_800745A4(u32, s32, s32, u32, u32, u32);
-extern void fn_800734A8(u32, s32, s32, s32);
-extern void fn_80072EDC(s32, s32);
-extern void fn_80073678(u32);
-extern void fn_80074660(u32);
-extern void fn_80074788(u32);
-extern void fn_80073898(u32);
-
 /* Pool primer: reproduces the TU's shared literal pool layout (0.0f). */
 void fn_1_DB53C(void *arg0, f32 arg1) {
     DB53CVec mid;
@@ -482,10 +442,10 @@ void fn_1_DB53C(void *arg0, f32 arg1) {
     ctx = *(void **)((u8 *)arg0 + 8);
     group = (DB53CGroup *)lbl_1_data_2A7E0.unk_3C;
     item = group->items;
-    tex = ((DB53CRoot *)lbl_1_bss_38458)->scene->holder->tex;
+    tex = ((DB53CTexHolder *)lbl_1_bss_38458->entries[EFFECT_MODEL_56].model)->tex;
 
     lbl_8006DCA4();
-    u_gxutil_upload_some_mtx(lbl_801A6D00, 0);
+    u_gxutil_upload_some_mtx(lbl_801A6D00->mtxA, 0);
     fn_80072864(0);
     fn_800728A8(1, 4, 1, 0);
     fn_80073778(tex, 0);
@@ -571,7 +531,6 @@ void fn_1_DB53C(void *arg0, f32 arg1) {
 #include "psvec.h"
 #include "rel/main_rel/bg_lig.h"
 #include "dolphin/types.h"
-#include "dolphin/hw_regs.h"
 #include "dolphin/gx.h"
 
 #ifndef GAME_MAIN_REL_BG_SAN_TYPES_H
@@ -587,21 +546,12 @@ void fn_1_DB53C(void *arg0, f32 arg1) {
 /* end game/main_rel/bg_san_types.h */
 /* takes the handler (reads handler->unk_08); non-prototype so Handler.unk_04 accepts it */
 
-extern u32 fn_1_58C4();
-
-
-
-
 extern void fn_1_DB9B0();
 
 extern f32 lbl_8006D188(s32);
 extern f32 lbl_8006D534(Vec3 *, Vec3 *);
 extern u32 lbl_8006D46C(f32);
 extern void lbl_8006D5F0(Vec3 *, Vec3 *, f32);
-extern void fn_1_681C(u8, void *);
-extern void GXBegin(u32 arg0, u32 arg1, u32 arg2);
-
-s32 fn_1_5948();
 
 typedef struct Sig_fn_1_DB9B0_DB53CVec {
     f32 x; f32 y; f32 z;
@@ -629,15 +579,15 @@ static inline void DB9B0_cross(Vec3 *a, Vec3 *b, Vec3 *out) {
     out->z = z;
 }
 
-static inline void DB9B0_position_yzx(f32 y, f32 z, f32 x) {
-    GXWGFifo.f32 = x; GXWGFifo.f32 = y; GXWGFifo.f32 = z;
-}
-static inline void DB9B0_position(f64 x, f32 y, f32 z) {
-    GXWGFifo.f32 = x; GXWGFifo.f32 = y; GXWGFifo.f32 = z;
-}
 #include "dolphin/GXVert.h"
 
-#pragma opt_lifetimes off
+static inline void DB9B0_position_yzx(f32 y, f32 z, f32 x) {
+    GXPosition3f32(x, y, z);
+}
+static inline void DB9B0_position(f64 x, f32 y, f32 z) {
+    GXPosition3f32((f32)x, y, z);
+}
+
 void fn_1_DB9B0(void *arg0) {
     s32 v3_r2;
     Sig_fn_1_DB9B0_DB53CObj *v1;
@@ -645,7 +595,8 @@ void fn_1_DB9B0(void *arg0) {
     s32 v3;
     DB9B0Point *v52;
     f32 v20, v33, v49, v62;
-    s32 v34, v63, v43;
+    u8 alpha;
+    s32 v63, v43;
     if (fn_1_58C4() < 2) {
         v0 = (u8 *)arg0 + 24;
         v1 = *(Sig_fn_1_DB9B0_DB53CObj **)arg0;
@@ -674,19 +625,19 @@ void fn_1_DB9B0(void *arg0) {
                 }
                 psvec_scale(&loc_74, ((2.5 * *(f32 *)((u8 *)v1 + 32)) * (1.0 + v20)), &loc_5C);
                 v33 = PPC_FABS(lbl_8006D188(lbl_8006D46C(lbl_8006D534(&loc_8C, &loc_80))));
-                v34 = (v33 * (255.0f * lbl_8006D188((32768.0f * v20))));
+                alpha = (v33 * (255.0f * lbl_8006D188((32768.0f * v20))));
                 if (*(s32 *)((u8 *)arg0 + 16) < 248) {
-                    v34 = ((u8)v34 * ((*(s32 *)((u8 *)arg0 + 16) - 128) / 120.0f));
+                    alpha *= (*(s32 *)((u8 *)arg0 + 16) - 128) / 120.0f;
                 }
-                v34 = ((u8)v34 * *(f32 *)((u8 *)arg0 + 20));
+                alpha *= *(f32 *)((u8 *)arg0 + 20);
                 {
                 f32 positionX = v25->pos.x;
                 f32 offsetX = loc_5C.x;
                 DB9B0_position_yzx(v25->pos.y + loc_5C.y, v25->pos.z + loc_5C.z, positionX + offsetX);
-                GXColor4u8(255, 255, 255, v34);
+                GXColor4u8(255, 255, 255, alpha);
                 GXTexCoord2f32(0.0f, v25->t);
                 DB9B0_position_yzx(v25->pos.y - loc_5C.y, v25->pos.z - loc_5C.z, v25->pos.x - offsetX);
-                GXColor4u8(255, 255, 255, v34);
+                GXColor4u8(255, 255, 255, alpha);
                 GXTexCoord2f32(1.0f, v25->t);
                 }
             }
@@ -733,10 +684,6 @@ void fn_1_DB9B0(void *arg0) {
         }
     }
 }
-
-extern u32 fn_1_58C4();
-extern void fn_1_681C(u8, void *);
-extern f32 lbl_8006D0B4(f32 value);
 
 static inline f32 distance_squared(Vec3 *a, Vec3 *b) {
     f32 dx = a->x;

@@ -1,15 +1,27 @@
 #include "types.h"
+#include "game/save_data.h"
+#include "game/pad_state.h"
+#include "game/movie_display.h"
+#include "game/rel_module.h"
+#include "game/race_select.h"
+#include "rel/main_rel/load_api.h"
+#include "rel/main_rel/bitmap_api.h"
+#include "rel/main_rel/sound_se.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dolphin/vi.h"
+#include "dol/gxutil.h"
+#include "dolphin/os/OSTime.h"
+#include "dolphin/os/OSCache.h"
+#include "dol/mathutil.h"
+#include "msl/string.h"
+#include "msl/stdio.h"
+#include "dolphin/os/OSError.h"
+#include "rel/main_rel/heap.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/pad.h"
 #include "font.h"
 #include "version.h"
-
-/* Controller status, one per port (PADStatus layout). */
-typedef struct {
-    u8 pad_0[0xA];
-    s8 err;
-    u8 pad_B;
-} TitlePadStatus;
+#include "game/rand.h"
 
 /* The demo object whose handlers fn_8_784 installs. */
 typedef struct {
@@ -23,28 +35,6 @@ typedef struct {
     int (*idle)(void);
 } TitleDemoObj;
 
-/* Movie player request (lbl_1_bss_58); opening counts the attract loop. */
-typedef struct {
-    u8 language;
-    u8 unk_1;
-    u8 unk_2;
-    u8 unk_3;
-    u16 width;
-    u16 height;
-    u16 unk_8;
-    u16 unk_A;
-    f32 scale_x;
-    f32 scale_y;
-    u8 unk_14;
-    s8 opening;
-    u8 unk_16;
-    s8 unk_17;
-    s16 unk_18;
-    u8 pad_1A[2];
-    s32 unk_1C;
-    u8 pad_20[0xC];
-} TitleMovieState;
-
 /* Memory card request (fn_1_AA6D8). */
 typedef struct {
     u8 file;
@@ -54,59 +44,35 @@ typedef struct {
     u8 pad_10[0x14];
 } TitleCardRequest;
 
-typedef struct {
-    u8 pad_0[0x94];
-    u32 unk_94;
-    u8 pad_98[6];
-    u8 player_port;
-    u8 pad_9F[0x14C - 0x9F];
-} TitleGameState;
-
 extern s16 lbl_1_bss_960;
 extern s16 lbl_1_bss_962;
 extern s16 lbl_1_bss_964;
 extern s16 lbl_1_bss_966;
 extern s16 lbl_1_bss_968;
 extern s16 lbl_1_bss_96A;
-extern s32 lbl_1_bss_970;
-extern TitlePadStatus lbl_1_bss_9C8[4];
-extern GamePad lbl_1_bss_9F8[4];
-extern TitleMovieState lbl_1_bss_58;
+#include "game/system_cursor.h"
 extern char lbl_1_bss_198[][0x40];
 extern u32 *lbl_1_bss_718C0;
-extern u8 lbl_1_bss_718E0[];
 extern u8 lbl_1_bss_7AC40[];
 extern s32 lbl_1_bss_7180C;
 extern u32 lbl_1_bss_7C850[3];
-extern TitleGameState lbl_1_bss_8B3A0;
-extern void **lbl_1_bss_6EAD0;
+#include "game/sound_streams.h"
 extern void (*lbl_1_bss_7167C)(void);
 extern void (*lbl_1_bss_71680)(void);
-extern void (*lbl_1_bss_71684)(void);
 extern void (*lbl_1_bss_71688)(void);
 extern void (*lbl_1_bss_7168C)(void);
-extern const FontDrawPacket lbl_1_rodata_26F8;
-extern u32 lbl_801A63C0;
-extern void *lbl_801A6410;
-extern u32 lbl_801A66A0;
-extern s32 lbl_801A66B4;
-extern u8 lbl_801A66B8;
-extern u8 lbl_801A66B9;
-extern u8 lbl_801A66BA;
-extern u32 lbl_801A6D00;
 
-extern void *memset(void *, int, u32);
-extern int sprintf(char *, const char *, ...);
-extern char *strcpy(char *, const char *);
-extern char *strcat(char *, const char *);
-extern void OSReport(const char *, ...);
-extern u32 OSGetTick(void);
-extern void DCFlushRange(void *, u32);
+extern u32 lbl_801A63C0;
+#include "game/game_main.h"
+
+
+
+
+#include "mathutil_data.h"
+
 extern void GXInitTexObj(void *, void *, u16, u16, s32, s32, s32, u8);
-extern void GXLoadTexMtxImm(u32, u32, u32);
 #if VERSION == VERSION_PAL
 #include "game/tv_mode.h"
-extern u32 VIGetTvFormat(void);
 extern s32 fn_80008E30(s32); /* 60 Hz frame count to the display's frame rate */
 extern void rgn_fn_1_A721C(void);
 extern s16 rgn_fn_1_A728C(void);
@@ -118,24 +84,7 @@ extern void fn_80005E0C(void);
 extern void fn_80007AB4(GXColor *);
 extern GXColor fn_800081C8(GXColor, GXColor, f32);
 extern void fn_8006CE1C(f32);
-extern void lbl_8006D7F4(f32, f32, f32);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
-extern void lbl_8006E15C(f32, f32, f32);
 extern void fn_800729B0(s32, s32, s32, s32, s32);
-extern void fn_80072AB0(s32, s32, s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072CC4(s32, s32, s32, s32, s32);
-extern void fn_80072D64(s32, s32, s32, s32, u8, s32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_800734A8(u32, s32, s32, s32);
-extern void fn_80073678(u32);
-extern void fn_80073778(void *, s32);
-extern void fn_80073898(u32);
-extern void fn_80073C6C(s32);
-extern void fn_800745A4(u32, s32, s32, u32, u32, u32);
-extern void fn_80074660(u32);
-
 extern u32 fn_1_37E98(void);
 extern void fn_1_3CC4(u32);
 extern void fn_1_3CF0(void *, u32);
@@ -144,17 +93,14 @@ extern u32 fn_1_407C(u32);
 extern void fn_1_41A8(void);
 extern void fn_1_426C(s32);
 extern u32 fn_1_435C(void *);
-extern void *fn_1_45D0(void *, u32, const char *, s32);
-extern void fn_1_46B4(void *, void *, const char *, s32);
 extern void fn_1_4A00(s32, u8, void *);
-extern s32 fn_1_4C10(void);
 extern s32 fn_1_4CAC(void);
 extern void fn_1_4FEC(void);
 extern s32 fn_1_509C(void);
 extern void fn_1_5104(void);
 extern void fn_1_5370(s32, s32);
 extern void fn_1_3EB78(s32, s32, s32, s32);
-extern void fn_1_3ED8C(s32, s32, s32, u8, s32, s32, s32);
+extern void fn_1_3ED8C(void *, u8, u8, u8, u8, u8, u32);
 extern void fn_1_3EF08(u8);
 extern void fn_1_3EF14(void *);
 extern void fn_1_3EF8C(u8);
@@ -164,30 +110,14 @@ extern s32 fn_1_3FC38(void);
 extern void fn_1_3FC68(s32);
 extern void fn_1_4100C(void);
 extern void fn_1_41104(u32);
-extern s32 fn_1_465D0(char *, s32);
 extern void fn_1_46A60(void);
 extern u32 fn_1_4706C(void);
 extern void fn_1_479F0(s32);
 extern void fn_1_47A60(s16);
 extern u32 fn_1_47E54(u32);
-extern u32 fn_1_47F74(s32);
-extern u32 fn_1_48140(s32);
-extern u16 fn_1_48690(u32);
 extern u16 fn_1_486C4(u32);
-extern void fn_1_49410(void);
 extern void fn_1_49514(GXColor);
 extern void fn_1_49528(GXColor);
-extern void fn_1_4954C(f32);
-extern void fn_1_4955C(f32, f32);
-extern void fn_1_49590(f32);
-extern void fn_1_495B0(u32);
-extern void fn_1_495C8(u8);
-extern void fn_1_495FC(void);
-extern void fn_1_49614(void);
-extern void fn_1_4966C(f32, f32);
-extern void fn_1_496FC(f32, f32);
-extern void fn_1_4AEB4(f32);
-extern void fn_1_4AEC0(u32);
 extern void fn_1_4D0A0(void);
 extern void fn_1_4D2AC(GXColor *, f32, f32);
 extern void fn_1_4D494(void);
@@ -202,7 +132,7 @@ extern void fn_1_54278(s32, s32);
 extern void fn_1_5428C(f32);
 extern u32 fn_1_7BA08(s32, s32, s32);
 extern void fn_1_7BA48(void *);
-extern void fn_1_7BAF8(void);
+extern void LightMain(void);
 extern void fn_1_7B084(s32, s32);
 extern char *fn_1_7F518(s16, char *, s32);
 extern void fn_1_7FFF0(void);
@@ -210,9 +140,8 @@ extern void fn_1_8001C(void);
 extern void fn_1_9A958(s32, s32);
 extern void fn_1_A1340(void);
 extern void fn_1_A1360(void);
-extern void fn_1_A1364(u32);
-extern void fn_1_A1588(void *, u8);
-extern void fn_1_A2D84(u32);
+extern void fn_1_A1364(void);
+extern void sound_bgm_play(void *, u8);
 extern void fn_1_A5EFC(void);
 #if VERSION == VERSION_JPN
 extern s32 fn_1_A66FC(void);
@@ -248,7 +177,7 @@ extern void fn_8_69D8(void);
 extern void fn_8_6A50(void);
 extern void fn_8_6A70(void);
 extern void fn_8_6C50(void);
-extern void fn_8_C038(void);
+extern void OperationCardDisp(void);
 extern void fn_8_D024(void);
 extern void fn_8_D034(void);
 extern void fn_8_D5F4(void);
@@ -497,8 +426,8 @@ void fn_8_0(const FontDrawPacket *packet, FontVertex *vertices) {
     lbl_8006DAEC();
     lbl_8006D7F4(0.0f, 0.4f, 0.0f);
     lbl_8006E15C(3.5f, 0.67f, 1.0f);
-    GXLoadTexMtxImm(lbl_801A6D00, 30, 1);
-    GXLoadTexMtxImm(lbl_801A6D00, 64, 0);
+    GXLoadTexMtxImm(lbl_801A6D00->mtxA, 30, 1);
+    GXLoadTexMtxImm(lbl_801A6D00->mtxA, 64, 0);
     lbl_8006DB30();
     fn_80072AB0(2, 0, 0);
     fn_800745A4(1, 1, 4, 30, 0, 125);
@@ -556,8 +485,7 @@ static void draw_copyright(void) {
 
 /* Choose what follows the attract loop: the opening movie on every other pass, else the demo race. */
 static void start_demo(void) {
-    s32 opening = lbl_1_bss_58.opening;
-    switch (opening) {
+    switch (lbl_1_bss_58.opening) {
     case 1:
     case 3:
         lbl_1_bss_96A = 0xA4;
@@ -568,7 +496,7 @@ static void start_demo(void) {
         lbl_1_bss_96A = 0x9C;
         break;
     }
-    lbl_1_bss_58.opening = (opening + 1) & 3;
+    lbl_1_bss_58.opening = (lbl_1_bss_58.opening + 1) & 3;
     if (lbl_1_bss_96A == 0x9C) {
         fn_1_3EF8C(6);
         fn_1_3ED8C(0, 3, 1, lbl_8_bss_224, 10, 30, 0);
@@ -580,11 +508,11 @@ static void start_demo(void) {
 }
 
 /* Look for Start on the first `count` connected pads and make that port the active player. */
-static s32 check_start(GamePad *pad, TitlePadStatus *status, s32 count) {
+static s32 check_start(GamePad *pad, PADStatus *status, s32 count) {
     s32 port;
     for (port = 0; port < count; port++, status++, pad++) {
         if (status->err == 0 && (pad->pressed.buttons & 0x1000)) {
-            lbl_1_bss_8B3A0.player_port = port;
+            lbl_1_bss_8B3A0.port = port;
             return 1;
         }
     }
@@ -669,7 +597,7 @@ void fn_8_784(TitleDemoObj *obj) {
     lbl_8_bss_22C = -1;
     fn_1_5370(1, 0);
     obj->flags |= VERSION_SELECT(0x8208109, 0x8208109, 0x208109);
-    fn_1_A1588(*lbl_1_bss_6EAD0, 1);
+    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 1);
 }
 
 extern void fn_8_954(void);
@@ -677,8 +605,8 @@ extern void fn_8_AA8(void);
 extern void fn_8_B7C(void);
 
 void _prolog(void) {
-    lbl_8_bss_234 = fn_1_45D0(lbl_801A6410, 0x173C, "title.c", VERSION_SELECT(753, 764, 751));
-    lbl_8_bss_238 = fn_1_45D0(lbl_801A6410, 0x173C, "title.c", VERSION_SELECT(754, 765, 752));
+    lbl_8_bss_234 = fn_1_45D0(__OSCurrHeap, 0x173C, "title.c", VERSION_SELECT(753, 764, 751));
+    lbl_8_bss_238 = fn_1_45D0(__OSCurrHeap, 0x173C, "title.c", VERSION_SELECT(754, 765, 752));
     fn_1_3CF0(lbl_8_bss_234, 0x80);
     fn_1_3CF0(lbl_8_bss_238, 0x80);
     fn_1_479F0(lbl_1_bss_960);
@@ -686,8 +614,8 @@ void _prolog(void) {
     lbl_1_bss_71680 = fn_8_AA8;
     lbl_1_bss_71684 = fn_8_B7C;
     lbl_8_bss_23C = 0;
-    if (lbl_1_bss_964 == 8 && lbl_1_bss_58.unk_1C != 0) {
-        lbl_1_bss_8B3A0.player_port = 0;
+    if (lbl_1_bss_964 == 8 && lbl_1_bss_58.skipped != 0) {
+        lbl_1_bss_8B3A0.port = 0;
         lbl_1_bss_968 = 1;
     } else {
         lbl_1_bss_96A = 0x9E;
@@ -729,7 +657,7 @@ void fn_8_954(void) {
         fn_1_A5EFC();
         lbl_801A66B8 = 1;
     }
-    lbl_1_bss_8B3A0.unk_94 = 0;
+    lbl_1_bss_8B3A0.flags = 0;
     lbl_1_bss_968 = 1;
     lbl_8_bss_23D = 0;
     lbl_8_bss_1 = 0;
@@ -781,11 +709,6 @@ void fn_8_BE0(void) {
 }
 
 /* 15-bit random number. */
-static inline s32 title_rand(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 void fn_8_BE4(void) {
     char name[0x20];
 
@@ -799,7 +722,7 @@ void fn_8_BE4(void) {
     } else {
         lbl_8_bss_240 = 1;
     }
-    switch ((title_rand() >> 8) % 14) {
+    switch ((rand15() >> 8) % 14) {
     case 0: lbl_8_bss_224 = 1; break;
     case 1: lbl_8_bss_224 = 16; break;
     case 2: lbl_8_bss_224 = 8; break;
@@ -4998,7 +4921,8 @@ void fn_8_1304(void) {
     lbl_8_bss_2 = 0;
     lbl_8_bss_241 = 0;
     fn_1_A8F78();
-    fn_1_A1364(fn_1_48140(0x8E));
+    fn_1_48140(0x8E);
+    fn_1_A1364();
 }
 
 void fn_8_1344(void) {
@@ -5126,7 +5050,7 @@ void fn_8_1C14(void) {
 void fn_8_1C18(void) {
     fn_8006CE1C(0.0f);
     fn_1_4A00(1, 15, lbl_8_bss_238);
-    lbl_1_bss_970 = FRAMES(600);
+    lbl_1_bss_970.unk_0 = FRAMES(600);
     fn_1_4706C();
     fn_1_7B084(lbl_8_bss_224, 0);
     fn_1_9A958(lbl_8_bss_224, 0);
@@ -5137,8 +5061,8 @@ void fn_8_1C90(void) {
     draw_copyright();
     draw_press_start();
     draw_logo(1.0f);
-    if (lbl_1_bss_970 != 0) {
-        if (--lbl_1_bss_970 == 15 && fn_1_4C10() == 0) {
+    if (lbl_1_bss_970.unk_0 != 0) {
+        if (--lbl_1_bss_970.unk_0 == 15 && fn_1_4C10() == 0) {
             fn_1_4A00(0, 15, lbl_8_bss_238);
         }
     } else if (fn_1_4C10() == 0) {
@@ -5197,7 +5121,7 @@ static void draw_large_window(void) {
     GXColor color = { 255, 255, 255, 255 };
     fn_1_53BD8(&color, 320.0f, 240.0f, 500.0f, 400.0f, 0.08f);
     if (lbl_8_bss_244 == 3) {
-        fn_1_A2D84(0xA9010600);
+        sound_se_play(0xA9010600);
     }
 }
 
@@ -5208,7 +5132,7 @@ static void draw_window(void) {
     GXColor color = { 255, 255, 255, 255 };
     fn_1_53BD8(&color, 320.0f, 240.0f, VERSION_SELECT(500.0f, 600.0f, 500.0f), VERSION_SELECT(300.0f, 350.0f, 300.0f), 0.08f);
     if (lbl_8_bss_244 == 3) {
-        fn_1_A2D84(0xA9010600);
+        sound_se_play(0xA9010600);
     }
 }
 
@@ -5405,11 +5329,11 @@ void fn_8_23AC(u8 *no, f32 z) {
 static void move_yes_no(u8 *no) {
     if ((lbl_1_bss_9F8[0].repeat.buttons & 1) || (lbl_1_bss_9F8[0].repeat.analog & 1)) {
         *no = 0;
-        fn_1_A2D84(0xA9011300);
+        sound_se_play(0xA9011300);
     }
     if (((lbl_1_bss_9F8[0].repeat.buttons >> 1) & 1) || ((lbl_1_bss_9F8[0].repeat.analog >> 1) & 1)) {
         *no = 1;
-        fn_1_A2D84(0xA9011300);
+        sound_se_play(0xA9011300);
     }
 }
 
@@ -5461,7 +5385,7 @@ void fn_8_2660(void) {
     }
     if (lbl_8_bss_244 < 10) {
         f32 f = lbl_8_bss_244 / 10.0f;
-        fn_1_54278((s32)(320.0f * (1.0f - f) * (1.0f - f)), 0);
+        fn_1_54278(320.0f * (1.0f - f) * (1.0f - f), 0);
         fn_1_5428C(f * f);
     } else {
         fn_1_54278(0, 0);
@@ -5570,12 +5494,12 @@ void fn_8_2660(void) {
         move_yes_no(&lbl_8_bss_260);
         if (PAD_PRESSED(8)) {
             if (lbl_8_bss_260 == 0) {
-                fn_1_A2D84(0xA9011100);
+                sound_se_play(0xA9011100);
                 lbl_8_bss_250[0] = 10;
                 fn_1_C3378();
                 fn_1_F7A20();
             } else {
-                fn_1_A2D84(0xA9011000);
+                sound_se_play(0xA9011000);
                 lbl_8_bss_250[0] = 11;
             }
         }
@@ -5596,24 +5520,24 @@ void fn_8_2660(void) {
         move_yes_no(&lbl_8_bss_260);
         if (PAD_PRESSED(8)) {
             if (lbl_8_bss_260 == 0) {
-                fn_1_A2D84(0xA9011100);
+                sound_se_play(0xA9011100);
                 lbl_8_bss_250[0] = 10;
                 fn_1_C3378();
                 fn_1_F7A20();
             } else {
-                fn_1_A2D84(0xA9011000);
+                sound_se_play(0xA9011000);
                 lbl_8_bss_250[0] = 11;
             }
         }
 #else
         draw_line(title_msg_continue_retry[lbl_801A66B4], 280.0f);
         if (PAD_PRESSED(8)) {
-            fn_1_A2D84(0xA9011100);
+            sound_se_play(0xA9011100);
             lbl_8_bss_250[0] = 10;
             fn_1_C3378();
             fn_1_F7A20();
         } else if (PAD_PRESSED(11)) {
-            fn_1_A2D84(0xA9011000);
+            sound_se_play(0xA9011000);
             lbl_8_bss_250[0] = 11;
         }
 #endif
@@ -5636,12 +5560,12 @@ void fn_8_2660(void) {
         move_yes_no(&lbl_8_bss_260);
         if (PAD_PRESSED(8)) {
             if (lbl_8_bss_260 == 0) {
-                fn_1_A2D84(0xA9011100);
+                sound_se_play(0xA9011100);
                 lbl_8_bss_250[0] = 10;
                 fn_1_C3378();
                 fn_1_F7A20();
             } else {
-                fn_1_A2D84(0xA9011000);
+                sound_se_play(0xA9011000);
                 lbl_8_bss_250[0] = 11;
             }
         }
@@ -5651,7 +5575,7 @@ void fn_8_2660(void) {
         draw_line(title_msg_load_failed[lbl_801A66B4], 210.0f);
         draw_line(title_msg_press_a[lbl_801A66B4], 320.0f);
         if (PAD_PRESSED(8)) {
-            fn_1_A2D84(0xA9011100);
+            sound_se_play(0xA9011100);
             lbl_8_bss_250[0] = 37;
         }
         break;
@@ -5677,7 +5601,7 @@ void fn_8_2660(void) {
         }
         request.file = 1;
         request.size = 0x104;
-        request.buffer = lbl_1_bss_718E0;
+        request.buffer = &lbl_1_bss_718E0;
         fn_1_AA6D8(2, 0, &request);
         lbl_8_bss_250[0] = 16;
         break;
@@ -5736,10 +5660,10 @@ void fn_8_2660(void) {
             if (lbl_8_bss_260 == 0) {
                 lbl_8_bss_264 = 60;
                 lbl_8_bss_250[0] = 25;
-                fn_1_A2D84(0xA9011100);
+                sound_se_play(0xA9011100);
             } else {
                 lbl_8_bss_250[0] = 30;
-                fn_1_A2D84(0xA9011000);
+                sound_se_play(0xA9011000);
             }
         }
         break;
@@ -5764,7 +5688,7 @@ void fn_8_2660(void) {
         }
         break;
     case 26:
-        fn_8_F9E4(lbl_8_bss_234, lbl_8_bss_238, lbl_1_bss_8B3A0.player_port);
+        fn_8_F9E4(lbl_8_bss_234, lbl_8_bss_238, lbl_1_bss_8B3A0.port);
         lbl_8_bss_260 = 1;
         lbl_8_bss_250[0] = 27;
         break;
@@ -5780,7 +5704,7 @@ void fn_8_2660(void) {
                 move_yes_no(&lbl_8_bss_260);
             if (PAD_PRESSED(9)) {
                 lbl_8_bss_260 = 1;
-                fn_1_A2D84(0xA9011300);
+                sound_se_play(0xA9011300);
             }
             if (PAD_PRESSED(8) || PAD_PRESSED(9)) {
                 if (lbl_8_bss_260 == 0) {
@@ -5851,7 +5775,7 @@ void fn_8_2660(void) {
         if (lbl_8_bss_268[0] == 0) {
             sprintf((char *)lbl_8_bss_268, "\x83G\x83t\x83[\x83\x8D");
         }
-        strcpy((char *)lbl_1_bss_718E0 + 0x5522, (char *)lbl_8_bss_268);
+        strcpy(lbl_1_bss_718E0.name, (char *)lbl_8_bss_268);
         fn_1_F7954();
         fn_1_B7CE4(1, card_name);
         card_name[8] = ' ';
@@ -5861,7 +5785,7 @@ void fn_8_2660(void) {
         *lbl_1_bss_718C0 = fn_1_C3688();
         request.file = 1;
         request.name = card_name;
-        request.buffer = lbl_1_bss_718E0;
+        request.buffer = &lbl_1_bss_718E0;
         request.size = 0x14000;
         fn_1_AA6D8(0, 0, &request);
         lbl_8_bss_250[0] = 29;
@@ -5899,10 +5823,10 @@ void fn_8_2660(void) {
                 lbl_8_bss_250[0] = 32;
                 fn_1_C3378();
                 fn_1_F7A20();
-                fn_1_A2D84(0xA9011100);
+                sound_se_play(0xA9011100);
             } else {
                 lbl_8_bss_250[0] = 11;
-                fn_1_A2D84(0xA9011000);
+                sound_se_play(0xA9011000);
             }
         }
         break;
@@ -5915,7 +5839,7 @@ void fn_8_2660(void) {
         draw_line(title_msg_press_a[lbl_801A66B4], 320.0f);
         if (PAD_PRESSED(8)) {
             lbl_8_bss_250[0] = 37;
-            fn_1_A2D84(0xA9011100);
+            sound_se_play(0xA9011100);
         }
         break;
     case 21:
@@ -5946,10 +5870,10 @@ void fn_8_2660(void) {
                 lbl_8_bss_250[0] = 23;
                 fn_1_C3378();
                 fn_1_F7A20();
-                fn_1_A2D84(0xA9011100);
+                sound_se_play(0xA9011100);
             } else {
                 lbl_8_bss_250[0] = 11;
-                fn_1_A2D84(0xA9011000);
+                sound_se_play(0xA9011000);
             }
         }
         break;
@@ -5962,7 +5886,7 @@ void fn_8_2660(void) {
         draw_line(title_msg_press_a[lbl_801A66B4], 320.0f);
         if (PAD_PRESSED(8)) {
             lbl_8_bss_250[0] = 37;
-            fn_1_A2D84(0xA9011100);
+            sound_se_play(0xA9011100);
         }
         break;
     case 11:
@@ -5980,11 +5904,11 @@ void fn_8_2660(void) {
         draw_line(title_msg_press_when_ready[lbl_801A66B4], 260.0f);
         if (PAD_PRESSED(8)) {
             lbl_8_bss_250[0] = 0;
-            fn_1_A2D84(0xA9011100);
+            sound_se_play(0xA9011100);
         } else if (PAD_PRESSED(9)) {
             lbl_8_bss_264 = 60;
             lbl_8_bss_250[0] = 13;
-            fn_1_A2D84(0xA9011000);
+            sound_se_play(0xA9011000);
         }
         break;
     case 13:
@@ -6005,7 +5929,7 @@ void fn_8_2660(void) {
         draw_line(title_msg_press_a[lbl_801A66B4], 320.0f);
         if (PAD_PRESSED(8)) {
             lbl_8_bss_250[0] = 37;
-            fn_1_A2D84(0xA9011100);
+            sound_se_play(0xA9011100);
         }
         break;
     case 37:
@@ -6042,13 +5966,13 @@ void fn_8_4E90(void) {
         lbl_8_bss_242 = 0;
         fn_8_68D8();
         if (lbl_8_bss_8 != 0) {
-            fn_1_46B4(lbl_801A6410, lbl_8_bss_8, "title.c", VERSION_SELECT(3359, 3479, 3187));
+            fn_1_46B4(__OSCurrHeap, lbl_8_bss_8, "title.c", VERSION_SELECT(3359, 3479, 3187));
             lbl_8_bss_8 = 0;
         }
-        lbl_8_bss_8 = fn_1_45D0(lbl_801A6410, fn_1_7BA08(32, 32, 64), "title.c", VERSION_SELECT(3362, 3482, 3190));
+        lbl_8_bss_8 = fn_1_45D0(__OSCurrHeap, fn_1_7BA08(32, 32, 64), "title.c", VERSION_SELECT(3362, 3482, 3190));
         fn_1_7BA48(lbl_8_bss_8);
         fn_1_435C(lbl_8_bss_238);
-        lbl_8_bss_288 = fn_1_3F8C("LightMain", fn_1_7BAF8, lbl_8_bss_8, 2);
+        lbl_8_bss_288 = fn_1_3F8C("LightMain", LightMain, lbl_8_bss_8, 2);
     }
 }
 
@@ -6080,7 +6004,7 @@ void fn_8_516C(void) {
         lbl_8_bss_288 = 0;
     }
     if (lbl_8_bss_8 != 0) {
-        fn_1_46B4(lbl_801A6410, lbl_8_bss_8, "title.c", VERSION_SELECT(3405, 3525, 3233));
+        fn_1_46B4(__OSCurrHeap, lbl_8_bss_8, "title.c", VERSION_SELECT(3405, 3525, 3233));
         lbl_8_bss_8 = 0;
     }
     lbl_1_bss_7C850[0]++;
@@ -6103,14 +6027,14 @@ void fn_8_5218(void) {
         lbl_8_bss_242 = 0;
         fn_8_6A50();
         if (lbl_8_bss_8 != 0) {
-            fn_1_46B4(lbl_801A6410, lbl_8_bss_8, "title.c", VERSION_SELECT(3506, 3626, 3334));
+            fn_1_46B4(__OSCurrHeap, lbl_8_bss_8, "title.c", VERSION_SELECT(3506, 3626, 3334));
             lbl_8_bss_8 = 0;
         }
-        lbl_8_bss_8 = fn_1_45D0(lbl_801A6410, fn_1_7BA08(32, 32, 64), "title.c", VERSION_SELECT(3509, 3629, 3337));
+        lbl_8_bss_8 = fn_1_45D0(__OSCurrHeap, fn_1_7BA08(32, 32, 64), "title.c", VERSION_SELECT(3509, 3629, 3337));
         fn_1_7BA48(lbl_8_bss_8);
         fn_1_435C(lbl_8_bss_238);
-        lbl_8_bss_288 = fn_1_3F8C("LightMain", fn_1_7BAF8, lbl_8_bss_8, 2);
-        lbl_8_bss_28C = fn_1_3F8C("OperationCardDisp", fn_8_C038, 0, 0x1C);
+        lbl_8_bss_288 = fn_1_3F8C("LightMain", LightMain, lbl_8_bss_8, 2);
+        lbl_8_bss_28C = fn_1_3F8C("OperationCardDisp", OperationCardDisp, 0, 0x1C);
     }
 }
 
@@ -6146,7 +6070,7 @@ void fn_8_5514(void) {
         lbl_8_bss_288 = 0;
     }
     if (lbl_8_bss_8 != 0) {
-        fn_1_46B4(lbl_801A6410, lbl_8_bss_8, "title.c", VERSION_SELECT(3560, 3680, 3388));
+        fn_1_46B4(__OSCurrHeap, lbl_8_bss_8, "title.c", VERSION_SELECT(3560, 3680, 3388));
         lbl_8_bss_8 = 0;
     }
     lbl_1_bss_7C850[0]++;
@@ -6306,20 +6230,20 @@ u8 *fn_8_5840(u8 *key) {
 
 void fn_8_5B44(void) {
     lbl_1_bss_58.language = lbl_801A66B4;
-    lbl_1_bss_58.unk_1 = 1;
-    lbl_1_bss_58.unk_2 = 0;
-    lbl_1_bss_58.unk_3 = 0;
+    lbl_1_bss_58.furigana = 1;
+    lbl_1_bss_58.background = 0;
+    lbl_1_bss_58.kind = 0;
     lbl_1_bss_58.width = 640;
     lbl_1_bss_58.height = 336;
-    lbl_1_bss_58.unk_8 = 0;
-    lbl_1_bss_58.unk_A = 0;
+    lbl_1_bss_58.x = 0;
+    lbl_1_bss_58.y = 0;
     lbl_1_bss_58.scale_x = 1.0f;
     lbl_1_bss_58.scale_y = 1.0f;
-    lbl_1_bss_58.unk_14 = 7;
-    lbl_1_bss_58.unk_16 = 0;
-    lbl_1_bss_58.unk_17 = -1;
-    lbl_1_bss_58.unk_18 = -1;
-    lbl_1_bss_58.unk_1C = 0;
+    lbl_1_bss_58.skip_mask = 7;
+    lbl_1_bss_58.logo = 0;
+    lbl_1_bss_58.pad_port = -1;
+    lbl_1_bss_58.volume = -1;
+    lbl_1_bss_58.skipped = 0;
 
     if (lbl_1_bss_58.opening == 2) {
         strcpy(lbl_1_bss_198[0], "movie/story00");
@@ -6328,9 +6252,9 @@ void fn_8_5B44(void) {
     }
     strcpy(lbl_1_bss_198[1], "end");
 
-    lbl_1_bss_58.unk_14 = 4;
-    lbl_1_bss_58.unk_16 = 1;
-    lbl_1_bss_58.unk_17 = 0;
+    lbl_1_bss_58.skip_mask = 4;
+    lbl_1_bss_58.logo = 1;
+    lbl_1_bss_58.pad_port = 0;
     lbl_1_bss_968 = 8;
 }
 

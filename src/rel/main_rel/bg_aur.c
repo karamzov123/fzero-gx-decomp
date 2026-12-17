@@ -1,7 +1,20 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "game/scene_models.h"
+#include "rel/main_rel/frustum.h"
+#include "rel/main_rel/camera_view.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dol/gxutil.h"
+#include "dol/mathutil.h"
+#include "msl/string.h"
+#include "dolphin/os/OSError.h"
+#include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
+#include "mathutil.h"
+#include "dolphin/gx.h"
+#include "dolphin/GXVert.h"
+#include "game/rand.h"
 
 typedef struct {
     f32 x;
@@ -40,6 +53,13 @@ typedef struct {
     u8 pad_6C[0x40];
 } BgAurLight;
 
+typedef struct {
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 a;
+} BgAurColor;
+
 /* Elevator stop (fn_1_15176C types 4-8, "ELEV STOP OVER!"): a model object moved along its
  * animation parameters. */
 typedef struct {
@@ -58,12 +78,32 @@ typedef struct {
     u8 type8;
 } BgAurElev;
 
+/* One of the glowing motes that drift around the camera. */
+typedef struct {
+    BgAurVec pos;
+    BgAurVec prev;
+    BgAurVec vel;
+    f32 alpha;
+    f32 size;
+    f32 base_size;
+    s32 life;
+} BgAurMote;
+
+typedef struct {
+    u32 texture;
+    u32 texture2;
+    f32 camera_speed;
+    f32 rate;
+    s32 active;
+    BgAurMote motes[10];
+} BgAurMotes;
+
 typedef struct {
     s32 setup;
     s32 timer[32];
     s32 light_count;
     BgAurLight lights[32];
-    u8 pad_1608[0x21C];
+    BgAurMotes motes;
     BgAurElev elevs[64];
     s32 elev_count;
     s32 started;
@@ -108,32 +148,29 @@ typedef struct {
     u8 pad_90[0xE8 - 0x90];
 } BgAurParticle;
 
-extern void OSPanic(const char *file, int line, const char *msg, ...);
-extern void *memset(void *dst, int value, u32 size);
 extern u32 lbl_801A63C0;
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 extern f64 lbl_8006D188(s32 angle);
-extern u32 lbl_8006DCA4(void);
-extern void lbl_8006E1B0(BgAurVec *src, BgAurVec *dst);
 extern u32 lbl_8006D5F0(BgAurVec *src, BgAurVec *dst, f32 scale);
 extern void fn_1_9A508(Obj_1_data_2A7E0 *state);
 extern void fn_1_9AD54(void);
 extern void fn_1_9AD88(void);
 extern u32 fn_1_9D260(void);
 extern s16 fn_1_3F0C8(Obj_1_data_2A7E0 *state);
-extern s32 fn_1_54E34(BgAurVec *pos, f32 radius);
 extern f32 fn_1_A71AC(void);
 extern s16 fn_1_58E3C(BgAurParticle *particle);
-extern u32 fn_1_58C4(void);
-extern void fn_1_5948(u32 index);
 extern void fn_1_627C();
-extern s16 camera_get_mode(void);
 extern u32 fn_1_8627C(s32 index);
 extern void fn_1_103090(BgAurLight *light);
 extern void fn_1_1030A4(BgAurLight *light);
 extern void fn_1_1030D4(BgAurLight *light, u32 arg);
 extern void fn_1_103264(BgAurLight *light, u32 arg);
-
+#include "game/scene_work.h"
+#include "mathutil_data.h"
+extern s16 lbl_8006D24C(f32 y, f32 x);
+extern void fn_8006E294(BgAurVec *pos);
+extern void mathutil_mtxA_rotate_z(s16 angle);
+extern void fn_800736C0(u32 reg, BgAurColor color);
 void fn_1_150C8C(BgAurWork *work);
 void fn_1_150CEC(BgAurWork *work);
 void fn_1_150D3C(BgAurWork *work, u32 arg);
@@ -233,13 +270,8 @@ void fn_1_150654(void) {
     }
 }
 
-static inline s32 bg_aur_rand(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 static inline f32 bg_aur_randf(void) {
-    return bg_aur_rand() / 32767.0f;
+    return rand15() / 32767.0f;
 }
 
 static inline f32 bg_aur_random_range(f32 base, f32 range) {
@@ -363,34 +395,308 @@ void fn_1_150D3C(BgAurWork *work, u32 arg) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code. Retail .rodata 0xCFC8..0xD028 holds 22
- * literals that no function in the USA or PAL builds reads, between fn_1_150D3C's literals and
- * fn_1_150F74's: code compiled here that the dead-stripping link removed (strip_allow.txt). Its
- * body is unknown; this stub creates the literals in retail order. 15.0f, the third, is the one
- * fn_1_151054 reuses. */
-static void bg_aur_stripped(f32 *f, f64 *d) {
-    f[0] = 6.0f;
-    f[1] = 0.05f;
-    f[2] = 15.0f;
-    f[3] = 0.1f;
-    f[4] = 1.5f;
-    f[5] = 2.0f;
-    f[6] = 0.4f;
-    f[7] = -0.1f;
-    f[8] = 30.0f;
-    f[9] = 180.0f;
-    f[10] = 2.5f;
-    f[11] = 0.08f;
-    f[12] = -0.2f;
-    f[13] = 0.049999997f;
-    f[14] = -10.0f;
-    f[15] = 0.16666667f;
-    d[0] = 307.199951171875;
-    d[1] = -0.1;
-    f[16] = 9.0f;
-    f[17] = 51.0f;
-    f[18] = 127.5f;
-    f[19] = 191.25f;
+#define BG_AUR_CLAMP(value, min, max) ((value) < (min) ? (min) : (value) > (max) ? (max) : (value))
+#define BG_AUR_MOTE_CUBE 6.0f /* the motes fill cubes of this size, repeated around the camera */
+
+/* REVIEW NOTE: the next three functions are reconstructed. Nothing calls them and the linker strips them
+ * (strip_allow.txt).
+ * Evidence: retail .rodata keeps 22 constants here (0xCFC8..0xD028) that no code reads. The start, update and draw
+ * functions of the motes in spline_b.c (fn_1_F5B88, fn_1_F5D94, fn_1_F65A0) and bg_cas_d.c (fn_1_FFC60, fn_1_FFE7C,
+ * fn_1_10069C) read the same constants in the same order, apart from those that this file had already pooled. Their work
+ * area is five words and an array of 0x34-byte motes: with ten motes it is 0x21C bytes, the size of the part of
+ * BgAurWork that nothing else uses.
+ * Inferred: the code itself, which is that of the two siblings with this file's constants, and the names. A value that
+ * was already pooled leaves no trace, so the 0.05f drift, the 0.0005f pull, the 15 frames of fade and the texture are the
+ * siblings' or the nearest pooled value. */
+static void bg_aur_motes_start(BgAurMotes *motes) {
+    s32 i;
+    BgAurMote *mote;
+    u32 texture;
+
+    if (fn_1_58C4() < 2) {
+        motes->active = 1;
+    } else {
+        motes->active = 0;
+        return;
+    }
+
+    motes->rate = 0.0f;
+    texture = *(u32 *)((u8 *)lbl_1_bss_38458->entries[EFFECT_MODEL_20].model + 0x24);
+    motes->texture = texture;
+    motes->texture2 = texture;
+
+    for (i = 0, mote = motes->motes; i < 10; i++, mote++) {
+        mote->pos.x = BG_AUR_MOTE_CUBE * bg_aur_randf();
+        mote->pos.y = BG_AUR_MOTE_CUBE * bg_aur_randf();
+        mote->pos.z = BG_AUR_MOTE_CUBE * bg_aur_randf();
+        mote->prev = mote->pos;
+        mote->vel.x = 0.0f;
+        mote->vel.y = 0.0f;
+        mote->vel.z = 0.0f;
+        mote->alpha = 0.0f;
+        mote->base_size = 0.05f * (1.0f + bg_aur_randf());
+        mote->size = mote->base_size;
+        mote->life = 15.0f * bg_aur_randf();
+    }
+}
+
+static inline void bg_aur_mote_wrap(f32 *value) {
+    while (*value < 0.0f) {
+        *value += BG_AUR_MOTE_CUBE;
+    }
+    while (*value > BG_AUR_MOTE_CUBE) {
+        *value -= BG_AUR_MOTE_CUBE;
+    }
+}
+
+/* Keeps a number of motes alive that falls with the camera's speed, and moves them. */
+static void bg_aur_motes_update(BgAurMotes *motes) {
+    BgAurVec camera;
+    BgAurVec last_camera;
+    BgAurMote *mote;
+    s32 count;
+    s32 i;
+    f32 speed;
+
+    lbl_8006DBAC(lbl_801A66CC->unk_0);
+    fn_8006E294(&last_camera);
+    lbl_8006DBAC(lbl_801A6D00->mtxB);
+    fn_8006E294(&camera);
+    motes->camera_speed = lbl_8006D0B4(mathutil_sum_of_sq_3(camera.x - last_camera.x, camera.y - last_camera.y,
+                                                            camera.z - last_camera.z));
+    motes->rate += 0.1f * (1.0f - motes->rate);
+    count = 10.0f * motes->rate;
+    if (motes->camera_speed > 0.5) {
+        count = count * (1.0f / BG_AUR_CLAMP(motes->camera_speed - 2.0f, 1.5f, 2.0f));
+    }
+
+    for (i = 10, mote = motes->motes; i > 0; i--, mote++) {
+        if (count > i && mote->life == 0) {
+            mote->pos.x = BG_AUR_MOTE_CUBE * bg_aur_randf();
+            mote->pos.y = BG_AUR_MOTE_CUBE * bg_aur_randf();
+            mote->pos.z = BG_AUR_MOTE_CUBE * bg_aur_randf();
+            mote->prev = mote->pos;
+            mote->vel.x = 0.4f * (bg_aur_randf() - 0.5f);
+            mote->vel.y = -0.1f + 0.4f * (bg_aur_randf() - 0.5f);
+            mote->vel.z = 0.4f * (bg_aur_randf() - 0.5f);
+            mote->alpha = 0.0f;
+            mote->base_size = 0.05f * (1.0f + bg_aur_randf());
+            mote->size = mote->base_size;
+            mote->life = 30.0f + 180.0f * bg_aur_randf();
+        }
+        if (mote->life > 0) {
+            speed = lbl_8006D0B4(mathutil_sum_of_sq_3(mote->vel.x, mote->vel.y, mote->vel.z));
+            mote->size = mote->base_size * (1.0f - 1.0f / (1.0f + 2.5f * speed) * bg_aur_randf());
+            mote->vel.x += 0.08f * (speed * (bg_aur_randf() - 0.5f));
+            mote->vel.y += 0.08f * (speed * (bg_aur_randf() - 0.5f));
+            mote->vel.z += 0.08f * (speed * (bg_aur_randf() - 0.5f));
+            mote->vel.y -= 0.0005f;
+            mote->vel.x += 0.08f * (0.0f - mote->vel.x);
+            mote->vel.y += 0.08f * (-0.2f - mote->vel.y);
+            mote->vel.z += 0.08f * (0.0f - mote->vel.z);
+            mote->prev = mote->pos;
+            mote->pos.x += mote->vel.x + 0.05f * (bg_aur_randf() - 0.5f);
+            mote->pos.y += mote->vel.y + 0.05f * (bg_aur_randf() - 0.5f);
+            mote->pos.z += mote->vel.z + 0.05f * (bg_aur_randf() - 0.5f);
+            bg_aur_mote_wrap(&mote->pos.x);
+            bg_aur_mote_wrap(&mote->pos.y);
+            bg_aur_mote_wrap(&mote->pos.z);
+            mote->life--;
+            if (mote->life < 15.0f) {
+                mote->alpha *= (f32)mote->life / (mote->life + 1);
+            } else {
+                mote->alpha += 0.2f * (1.0f - mote->alpha);
+            }
+            if (mote->life <= 0) {
+                mote->alpha = 0.0f;
+                mote->life = 0;
+            }
+        }
+    }
+}
+
+/* Eight off-screen vertices, drawn after each change of the colour register. */
+static inline void bg_aur_motes_flush(void) {
+    s32 i;
+
+    GXBegin(0x90, 0, 8);
+    for (i = 0; i < 8; i++) {
+        GXPosition3f32(0.0f, 0.0f, -10.0f);
+        GXTexCoord2f32(0.0f, 0.0f);
+    }
+}
+
+/* the near corner of the cube that holds a coordinate */
+static inline f32 bg_aur_mote_snap(f32 value) {
+    if (value < 0.0f) {
+        value -= BG_AUR_MOTE_CUBE;
+    }
+    return BG_AUR_MOTE_CUBE * (s32)(0.16666667f * value);
+}
+
+static inline void bg_aur_mote_vertex(BgAurVec *pos, f32 s, f32 t) {
+    GXPosition3f32(pos->x, pos->y, pos->z);
+    GXTexCoord2f32(s, t);
+}
+
+/* Draws the motes in the 27 cubes around the camera, stretched along the path they took on the screen. */
+static void bg_aur_motes_draw(BgAurMotes *motes) {
+    BgAurVec quad[4];
+    f32 base[3][4];
+    f32 last_base[3][4];
+    f32 mtx[3][4];
+    f32 last_mtx[3][4];
+    BgAurVec pos;
+    BgAurVec last;
+    BgAurVec corner;
+    BgAurVec offset;
+    BgAurVec path;
+    BgAurColor color;
+    BgAurColor new_color;
+    BgAurMote *mote;
+    f32 fade;
+    f32 alpha;
+    f32 size;
+    f32 dist;
+    f32 length;
+    s16 angle;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 n;
+
+    fade = 1.0f - (motes->camera_speed - 1.0f) * 0.049999997f;
+    fade = BG_AUR_CLAMP(fade, 0.8f, 1.0f);
+
+    fn_80073778((void *)motes->texture, 0);
+    fn_800728A8(1, 1, 1, 0);
+    fn_80074918(1, 3, 0);
+    fn_800720B0(0);
+    fn_80072864(0);
+    fn_80073C6C(0);
+    fn_800745A4(0, 1, 4, 60, 0, 125);
+    fn_800734A8(0, 0, 0, 255);
+    fn_800735C8(0, 12);
+    fn_80073620(0, 28);
+    fn_80072C24(0, 15, 8, 14, 15);
+    fn_80072D64(0, 0, 0, 0, 1, 0);
+    fn_80072CC4(0, 7, 4, 6, 7);
+    fn_80072E20(0, 0, 0, 0, 1, 0);
+    fn_80073678(1);
+    fn_80074660(1);
+    fn_80073898(0);
+    fn_80074788(0);
+    fn_800724C8();
+    fn_8007245C(0x2200);
+    lbl_8006D758();
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
+
+    color.r = 0;
+    color.g = 0;
+    color.b = 0;
+    color.a = 255;
+    fn_800736C0(0, color);
+    bg_aur_motes_flush();
+
+    lbl_8006DBAC(lbl_801A6D00->mtxB);
+    fn_8006E294(&corner);
+    corner.x = bg_aur_mote_snap(corner.x);
+    corner.y = bg_aur_mote_snap(corner.y);
+    corner.z = bg_aur_mote_snap(corner.z);
+    lbl_8006E0A4(&corner);
+    lbl_8006DB74(base);
+    lbl_8006DBAC(lbl_801A66CC->unk_0);
+    lbl_8006E0A4(&corner);
+    lbl_8006DB74(last_base);
+
+    for (i = -1; i <= 1; i++) {
+        offset.z = BG_AUR_MOTE_CUBE * i;
+        for (j = -1; j <= 1; j++) {
+            offset.y = BG_AUR_MOTE_CUBE * j;
+            for (k = -1; k <= 1; k++) {
+                offset.x = BG_AUR_MOTE_CUBE * k;
+                lbl_8006DBAC(base);
+                lbl_8006E0A4(&offset);
+                lbl_8006DB74(mtx);
+                lbl_8006DBAC(last_base);
+                lbl_8006E0A4(&offset);
+                lbl_8006DB74(last_mtx);
+
+                for (n = 10, mote = motes->motes; n > 0; n--, mote++) {
+                    alpha = mote->alpha * fade;
+                    if (alpha <= 0.0f) {
+                        continue;
+                    }
+                    size = 2.0f * mote->size;
+                    lbl_8006DBAC(mtx);
+                    if (fn_1_54E34(&mote->pos,
+                                   size * BG_AUR_CLAMP(3.8f * motes->camera_speed + 1.0f, 1.0f, 20.0f)) == 0) {
+                        continue;
+                    }
+                    lbl_8006E1B0(&mote->pos, &pos);
+                    if (pos.z >= -0.1) {
+                        continue;
+                    }
+                    dist = lbl_8006D0B4(mathutil_sum_of_sq_3(pos.x, pos.y, pos.z));
+                    if (dist > 10.0f) {
+                        continue;
+                    }
+                    if (dist > 9.0f) {
+                        alpha *= 10.0f - dist;
+                    } else if (dist < 1.0f) {
+                        alpha *= dist;
+                    }
+                    lbl_8006DBAC(last_mtx);
+                    last.x = mote->pos.x - mote->vel.x;
+                    last.y = mote->pos.y - mote->vel.y;
+                    last.z = mote->pos.z - mote->vel.z;
+                    lbl_8006E1B0(&last, &last);
+                    if (last.z >= -0.1) {
+                        continue;
+                    }
+
+                    quad[0].x = quad[3].x = pos.x - size;
+                    quad[1].x = quad[2].x = pos.x + size;
+                    quad[0].y = quad[1].y = pos.y - size;
+                    quad[2].y = quad[3].y = pos.y + size;
+                    quad[0].z = quad[1].z = quad[2].z = quad[3].z = pos.z;
+                    path.x = last.x * (pos.z / last.z) - pos.x;
+                    path.y = last.y * (pos.z / last.z) - pos.y;
+                    if (path.x != 0.0f || path.y != 0.0f) {
+                        path.z = 0.0f;
+                        length = lbl_8006D668(&path) + 2.0f * size;
+                        pos.x -= size * path.x;
+                        pos.y -= size * path.y;
+                        angle = lbl_8006D24C(path.y, path.x);
+                        lbl_8006D7DC(&pos);
+                        mathutil_mtxA_rotate_z(angle);
+                        lbl_8006E15C(length / (2.0f * size), 1.0f, 1.0f);
+                        mathutil_mtxA_rotate_z(-angle);
+                        lbl_8006E0C8(&pos);
+                        lbl_8006E1B0(&quad[0], &quad[0]);
+                        lbl_8006E1B0(&quad[1], &quad[1]);
+                        lbl_8006E1B0(&quad[2], &quad[2]);
+                        lbl_8006E1B0(&quad[3], &quad[3]);
+                    }
+
+                    new_color.r = 51.0f * alpha;
+                    new_color.g = 127.5f * alpha;
+                    new_color.b = 191.25f * alpha;
+                    if (color.r != new_color.r || color.g != new_color.g || color.b != new_color.b) {
+                        new_color.a = 255;
+                        color = new_color;
+                        fn_800736C0(0, color);
+                        bg_aur_motes_flush();
+                    }
+                    GXBegin(0x80, 0, 4);
+                    bg_aur_mote_vertex(&quad[0], 0.0f, 0.0f);
+                    bg_aur_mote_vertex(&quad[1], 1.0f, 0.0f);
+                    bg_aur_mote_vertex(&quad[2], 1.0f, 1.0f);
+                    bg_aur_mote_vertex(&quad[3], 0.0f, 1.0f);
+                }
+            }
+        }
+    }
 }
 
 void fn_1_150ED0(BgAurWork *work, u32 arg) {
@@ -452,8 +758,6 @@ void fn_1_150F74(BgAurWork *work) {
         }
     }
 }
-
-#define BG_AUR_CLAMP(value, min, max) ((value) < (min) ? (min) : (value) > (max) ? (max) : (value))
 
 void fn_1_151054(BgAurWork *work) {
     s32 i;

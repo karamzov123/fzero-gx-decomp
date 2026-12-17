@@ -6,20 +6,6 @@
 #include "dolphin/hw_regs.h"
 
 
-/* --- dol/OSSetArenaLo.c --- */
-extern u32 __OSArenaLo;
-
-void OSSetArenaLo(u32 arg0);
-
-/* --- dol/OSAllocFromArenaLo.c --- */
-u32 OSAllocFromArenaLo(u32 arg0, u32 arg1);
-
-/* --- dol/OSAllocFromArenaHi.c --- */
-/* --- dol/OSAllocFromArenaHi.c --- */
-extern u32 __OSArenaHi;
-
-u32 OSAllocFromArenaHi(u32 size, u32 alignment);
-
 /* --- dol/OSAudioSystem.c --- */
 void *memcpy(void *dest, const void *src, size_t n);
 

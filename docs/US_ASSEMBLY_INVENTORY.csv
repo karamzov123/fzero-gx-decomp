@@ -191,7 +191,7 @@ main_rel,fn_1_9DFB8,404,original-assembly,evidenced-assembly,19a2dbe0a and docs/
 movie_module,fn_12_12564,40,original-assembly,evidenced-assembly,209a5c4a3 and docs/findings/gfze01-assembly-origin-audit.md#movie-gqr
 movie_module,fn_12_33664,52,original-assembly,evidenced-assembly,docs/findings/gfze01-assembly-origin-audit.md#movie-gqr
 movie_module,fn_12_33698,52,original-assembly,evidenced-assembly,docs/findings/gfze01-assembly-origin-audit.md#movie-gqr
-movie_module,fn_12_3CB74,1488,standalone-assembly,mixed-review,docs/findings/gfze01-assembly-origin-audit.md#movie-middleware
-movie_module,fn_12_3D144,1248,standalone-assembly,mixed-review,docs/findings/gfze01-assembly-origin-audit.md#movie-middleware
+movie_module,fn_12_3CB74,1488,mixed,mixed-review,docs/findings/gfze01-assembly-origin-audit.md#movie-middleware
+movie_module,fn_12_3D144,1248,mixed,mixed-review,docs/findings/gfze01-assembly-origin-audit.md#movie-middleware
 movie_module,fn_12_52E8,16,original-assembly,evidenced-assembly,4d45d5d99 and docs/findings/gfze01-assembly-origin-audit.md#movie-gqr
-movie_module,fn_12_D0B8,884,standalone-assembly,mixed-review,docs/findings/gfze01-assembly-origin-audit.md#movie-middleware
+movie_module,fn_12_D0B8,884,mixed,closed,config/original_assembly.json

@@ -9,15 +9,83 @@ for every newly measured blocker.
 
 ## Data ownership (R2): data units
 
-| Module | Unit | Blocker |
-|---|---|---|
-| main | `dol/data/lbl_80095EC0.c` | the boot picture: a disc asset, extracted at split time, never committed |
-| main | `dol/data/lbl_8012D9B8.c` | 18,600 bytes of AHX tables after `ahx_synthobj.c`'s data, interleaving objects `ahx_bits.c`, `ahx_decode.c` and `ahx_synthobj.c` read: a data-only TU whose name is unknown |
-| main | `dol/data/lbl_801A6D30.c` | `.sbss`, read by `avframe.c`/`avsystem.c` but placed between `gxutil.c` and `gxcache.c`, neither of which uses it |
-| movie_module | `rel/movie_module/data/lbl_12_rodata_2E10.c` | CFT banner and float pool shared by `cftyp422_ppc.c` and `fn_12_3D624.c`; the paired-single units `fn_12_3CB74`/`fn_12_3D144` sit between them in `.text`, so one object needs those two as C |
-| main_rel | see `fzgx scope --list` | `rel_define` (direct neighbours, `slot` placement for `.bss`) applied where it passes (TU_COLLAPSE 2026-12-13); `.rodata` runs are literal pools whose order it cannot reproduce, `.data` runs need typed definitions matching the TU headers, the remaining `.bss` runs fail on layout or need their neighbour TU collapsed first |
+All 7 remaining data units are hand-owned, typed data-only TUs (zero generated `src/**/data/` or `include/**/data/` files remain):
 
-`main`'s fourth data unit, `dol/locale.c`, is a real TU whose functions are all data.
+| Module | Unit | Notes |
+|---|---|---|
+| main | `src/dol/ahx/ahx_table.c` | Typed AHX synthesis tables (`AhxSynthFn[16]`, `f32[544]`) shared across `ahx_bits.c`, `ahx_decode.c`, `ahx_synthobj.c` |
+| main | `src/dol/locale.c` | Real data-only TU |
+| main | `src/dol/sasnd/sasnd_table.c` | Typed sound driver tables |
+| main_rel | `src/rel/main_rel/bitmap_asset_table.c` | Typed bitmap asset table |
+| main_rel | `src/rel/main_rel/bitmap_index_table.c` | Typed bitmap index table |
+| main_rel | `src/rel/main_rel/custom_parts_table.c` | Typed custom parts table |
+| main_rel | `src/rel/main_rel/machine_table.c` | Typed `MachineParameterRecord` table |
+
+## Open R5–R7 items
+
+- **R5 (`unk_views`: 1):** `src/rel/main_rel/memcard.c:10237` (`fn_1_B40C0`); removing the cast shrinks `fn_1_B40C0` by 8 bytes due to MWCC CSE.
+- **R5 (`offset_views`: 2,395, `ptr_to_int`: 143, REL game code; measured 2026-12-17, first count 2,719):** `unk_views`/`addr_to_int` only
+  caught two spellings. Dereferences of a cast at a constant offset (`*(u32 *)(sound + 0x38)`, `*(f32 *)((u8 *)obj + 8)`)
+  are layouts not typed yet, and many hold pointers in `u32`, which a port to another pointer size cannot keep. Largest:
+  memcard.c, coli_b.c, effect.c, accessory.c, rob.c, bg_cas_d.c, effect_car.c, sel_static_disp.c. Some sites are
+  legitimate byte buffers or file formats; the counts are review queues. Typing them (shared struct headers, then
+  member access) is now the largest open recompilation item; every rewrite must keep all three regions byte-identical.
+  2026-12-17: 2,670 after the mathutil block (`lbl_801A6D00`, 46 files, 16 private type spellings) became one
+  `MathutilData *` in `include/mathutil_data.h` (layout in `include/mathutil_lc.h`, 0x1C0 bytes); code identical in
+  every file. Recipe and tools: `tools/consolidate/decl_census.py` ranks shared objects by distinct declaration
+  spellings (131 left; next `lbl_801A66CC` 14, `lbl_1_rodata_26F8` 11, `lbl_1_bss_6EAD0` 11, `lbl_1_bss_D58` 10);
+  `views_census.py` ranks byte-offset views per function and base; `retype_global.py SYMBOL LAYOUT.json OUTDIR
+  FILES --include HEADER` rewrites each file's private declaration and views into member access (candidates only),
+  keeping line numbers; the files it cannot convert (private struct views) are listed for hand edits; check every
+  candidate with `tryfile.py`, then `gate.sh`. Wrong local prototypes surface as compile errors once the pointer is
+  typed: fix them to the definition, but keep a caller's narrower parameter when retail truncates (burner.c's
+  `fn_1_6A0C(u8, ...)`).
+  Then `lbl_801A66CC` (14 spellings, 21 files): the 0xC00-byte scene work block. Its eleven private views were
+  disjoint ranges of one struct, now `SceneWork` in `include/game/scene_work.h` with the draw-order table, frustum,
+  lights and collision state types it embeds (coli.c and coli_b.c had identical private copies); a compile-time size
+  check guards it. A block shared by subsystems is usually one struct: check the ranges before treating it as a
+  union. Leftover: background.c saves the order-table pointer in the `u32` `lbl_1_data_2A7E0.unk_68` (generated
+  globals.h), one of the `ptr_to_int` sites.
+  Then `lbl_1_rodata_26F8` (11 spellings, 37 files: `FontDrawPacket`, `f32[22]`, `u32`, `char`, private structs and
+  macro-view regions), the default text packet sprite.c defines: one `extern const FontDrawPacket` in font.h; copies
+  are plain `packet = lbl_1_rodata_26F8;`. Copies into 36 private 0x58-byte clones of the packet (`*_Copy88`,
+  `PanelPacket`, `DrawPacket`, `PanelTemplate`...) keep one `*(const T *)&lbl_1_rodata_26F8` view each: merging those
+  clones into `FontDrawPacket` (field-name maps) is the next interface step. When a header change breaks the current
+  file, `tryfile.py --vs-build` compares against the built objects; for sel/record.c it reports a GFZJ01 difference
+  even for a no-op candidate (devprobe's region flags differ from that unit's real JP flags), so trust the build.
+  Then four interface objects, one hand-owned header each in `include/game/`: `game_main.h` (game_main.c's shared
+  scalars, 71 users), `pad_state.h` (the merged pad block is a fifth `GamePad`, 18 users), `sound_streams.h`
+  (`SoundStreams`, 19 users) and `race_select.h` (`RaceSelect` `lbl_1_bss_8B3A0`, 0x14C bytes, 26 files, some 80 private
+  struct views). The last one used `tools/consolidate/unify_views.py SYMBOL OWNED.h NAME OUTDIR FILES`: it resolves
+  every private view to an offset and writes the owned member at that offset, so differing names do not matter, and
+  drops the structs nothing names any more; `unify_scalar.py` does the same for scalars.
+  Address shapes retail fixes in sel.c/sel_b.c: an s16 at `courses[i] + 0x14` read through `(u8 *)courses + i * 0x94 +
+  0x14` (`addi; lhax`) is not reproduced by `courses[i].unk_14` (`add; lha 0x14`) in fn_10_C258, fn_10_C274,
+  fn_10_E034 and fn_10_13ECC, which keep the byte form; `player = &players[port]; player->car = 6` gives the
+  `add; sth 0xE` that `players[port].car = 6` (`sthx`) does not. Left there: `SelTbl`/`item` byte walks of one
+  `RaceSelectCourse` and `MachineMenuSlot` strides in sel_static.c.
+  Then twelve smaller shared objects, 50 files: the per-port pad arrays (`PADStatus`, `PadPortAxes`, `PadAxisValues` in
+  `pad_state.h`), `light.h` (`LightDef`), `movie_display.h` (`MovieDisplay`), `scene_models.h` (the `init/*.gma`
+  archives are `AvModelArchive *[7]`, so every `+ 8`/`+ n * 8` walk is `->entries[n].model`), `name_tables.h`
+  (character file names `char *[45]`, course names `char *[111][6]`), `rel_module.h` and two scalars. Retail fixes
+  two signs in `MovieDisplay`: movie.c reads `skip_mask` with `extsb`, title.c compares `skipped` with `cmpwi`.
+  `fn_1_1461C8` needs `table[(s32)idx][lang]` with its u8 index. `structs.py` takes owned types from one table,
+  `OWNED_HEADERS`. 
+  Then `lbl_1_bss_38458` (efcmdl.gma) and `lbl_1_bss_38454` (common.gma), also `AvModelArchive *`, in 19 files. The
+  Japanese efcmdl.gma orders its models differently; the offset pairs of nine files agree on one USA-to-Japan index
+  map, now `EFFECT_MODEL_n` in `scene_models.h`. The effect records' `+0x34` member is the model pointer (was `u32`).
+  `ptr_to_int` counts 3 more than before because byte loads into a `u32` hid those holds: what is left are `u32`
+  locals in bg_common.c, background.c and effect_car.c that also carry other values, and `unk_1584` of the generated
+  background state. Then the control records `lbl_1_bss_A88` (`PadControl` in `pad_state.h`; replay.c's `ReplayInput` was the same
+  record) and their new-request bits `lbl_1_bss_CC0`; camera_b.c tests those with `FLAG_BIT`, a plain shift or mask is
+  one instruction short. Then the save block `lbl_1_bss_718E0` (`SaveData`
+  in `save_data.h`, 13 files) with the live controller settings it keeps (`lbl_1_data_2AC0..2B60`, `lbl_1_bss_AA0`).
+  Then `lbl_1_bss_7F0C0` (`GameProgress` in `game_progress.h`, 11 files), its tail `lbl_1_bss_84420` and the course
+  records `lbl_1_bss_25CD0`; game.c's `BurnerSlot` and spline_d.c's `SplineTimeTable` were the same 0x180-byte record.
+  Next: the block `lbl_1_bss_718C0` points to (`SaveData.unk_55C2`, at an odd halfword: a u32 date, then the
+  `lbl_1_bss_8B3A0` standings as bytes), and the 36 private FontDrawPacket clones.
+- **R6 (`devices`: 45, `lost_code`: 39 stripped-function stand-ins that are not devices (docs/ASM_POLICY.md 3a, owner 2026-12-17), `pragma_setters`: 17 non-SDK):** all 17 non-SDK pragmas audited on shipped MWCC compilers (6 CRI ADX, 2 CRI Sofdec, 3 DOL AV/THP, 6 `main_rel`); remaining devices are CRI ADX compiler-diff workarounds, and documented scheduling/regalloc sites.
+- **R7 (naming & interfaces):** 4,977 of 7,384 functions still `fn_` named (`fn_named` in `tools/scope_metrics.py`); name a collapsed file with `tools/consolidate/name_bundle.py FILE`, apply with `fzgx rename --map MAP` then `tools/consolidate/rename_regions.py MAP`; pasted `/* begin ... */` header blocks in `src/` are now at 0.
 
 ## Tools for this work
 

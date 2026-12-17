@@ -1,4 +1,6 @@
 #include "version.h"
+#include "game/rel_module.h"
+#include "msl/stdio.h"
 #include "types.h"
 #include "rel/main_rel/globals.h"
 
@@ -8,7 +10,6 @@ typedef struct RelModule {
 } RelModule;
 
 extern u32 fn_1_451C(void);
-extern int sprintf(char *buffer, const char *format, ...);
 extern void fn_1_A5AA0(const char *path, RelModule *rel);
 extern void fn_1_A5C98(RelModule *rel);
 

@@ -1,4 +1,6 @@
 #include "types.h"
+#include "dol/mathutil.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_for.h"
 #include "game/vec3.h"
@@ -38,13 +40,7 @@ typedef struct {
     f32 viewMtx[3][4]; /* 0x70 */
 } BgForCamera;
 
-extern void lbl_8006DB74(void *);
-extern void OSPanic(const char *file, int line, const char *msg, ...);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DD14(void *, void *);
 extern void fn_1_A7024(f32 fovy, f32 aspect, f32 near, f32 far);
-extern void lbl_8006DCDC(void);
-extern void lbl_8006DB30(void);
 extern void fn_8006F1F0(Vec3 *arg0, Vec3 *arg1, Vec3 *arg2);
 
 BgForCamera lbl_1_bss_7ADE8;
@@ -108,7 +104,7 @@ void fn_1_DCE60(BgForCamera *camera, f32 aspect) {
     camera->far = 90000.0f;
 }
 
-void fn_1_DCED0(BgForCamera *camera) {
+void FixCameraExec(BgForCamera *camera) {
     lbl_8006DAEC();
     camera->prevPos = camera->pos;
     lbl_8006DD14(camera->viewMtx, camera->projMtx);

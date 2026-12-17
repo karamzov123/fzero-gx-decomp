@@ -81,6 +81,12 @@ How it names region symbols:
 3. Region names that dtk would generate and that equal a GFZE01 name in use are renamed
    `rgn_<name>`.
 
+objdiff credits a data section only when every object in the region's `symbols.txt` has the name
+and size the built unit gives it. Once the unit links in the region,
+`python3 tools/consolidate/sync_target_symbols.py --version GFZP01 --apply --unit <objdiff unit>`
+(or `--module <module>`) writes them from the built objects for every data section below 100%;
+rebuild afterwards.
+
 A unit is eligible when its symbols are named in the region and every symbol its GFZE01
 object leaves undefined is defined there.
 

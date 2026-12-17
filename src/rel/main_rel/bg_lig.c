@@ -1,20 +1,16 @@
 #include "types.h"
+#include "rel/main_rel/camera_view.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dolphin/os/OSArena.h"
+#include "dol/gxutil.h"
+#include "dol/mem_util.h"
+#include "dolphin/os/OSError.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_lig.h"
 #include "sdk_addresses.h"
 
-extern void fn_80008BA8(void *arg0, void *arg1, int arg2);
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 
-
-extern void OSPanic(const char *file, int line, const char *msg, ...);
-extern u32 lbl_801A63C0;
-extern u32 lbl_801A66C8;
-extern void *memset(void *dst, int value, u32 size);
-extern f32 lbl_8006D0B4(f32);
-extern s32 fn_1_58C4(void);
-extern u32 fn_1_584AC(void);
-extern s16 fn_1_58E3C(void *source);
 
 typedef struct {
     u32 unk0;
@@ -79,7 +75,7 @@ s32 fn_1_D5C70(u32 arg0, u32 *arg1) {
         *arg1 |= 0x01000000;
         break;
     case 6:
-        if (fn_1_58C4() <= 2) {
+        if ((s32)fn_1_58C4() <= 2) {
             *arg1 |= 0x02000000;
             SB0 = 0x1b;
             SB1 = 0x28;
@@ -90,7 +86,7 @@ s32 fn_1_D5C70(u32 arg0, u32 *arg1) {
     case 7:
     case 8:
     case 9:
-        if (fn_1_58C4() <= 2) {
+        if ((s32)fn_1_58C4() <= 2) {
             *arg1 |= 0x02000000;
             SB0 = 0x18;
             SB1 = 0x18;
@@ -113,40 +109,9 @@ s32 fn_1_D5C70(u32 arg0, u32 *arg1) {
     return 1;
 }
 
-typedef union PPCWGPipe {
-u8 u8;
-u16 u16;
-u32 u32;
-s8 s8;
-s16 s16;
-s32 s32;
-f32 f32;
-f64 f64;
-} PPCWGPipe;
-
-
-/* GX write-gather FIFO: hardware register, every store must reach it. */
-volatile PPCWGPipe GXWGFifo : FZGX_ADDR_GXFIFO;
+#include "dolphin/GXVert.h"
 extern s32 *fn_8000961C(s32);
-extern void *OSGetArenaLo(void);
-extern u32 OSGetArenaHi(void);
-extern void fn_80074918(u8, s32, u8);
-extern void fn_80074788(u32);
-extern void fn_80074660(u32);
-extern void fn_80073678(u32);
-extern void fn_80073C6C(s32);
-extern void fn_800747D0(u32, u32, s32, s32, u32, s32, s32);
-extern void fn_80072AB0(s32, s32, s32);
-extern void fn_800734A8(u32, s32, s32, s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072D64(s32, s32, s32, s32, u8, s32);
-extern void fn_80072CC4(s32, s32, s32, s32, s32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_800728A8(s32, s32, s32, s32);
-extern void fn_80072864(u32);
-extern void fn_8007245C(u32);
 extern u32 GXSetTevColor(u32, void *);
-extern void GXBegin(u32, u32, u32);
 typedef struct HeapBlock {
 struct HeapBlock *prev;
 struct HeapBlock *next;
@@ -154,7 +119,7 @@ u32 size;
 } HeapBlock;
 typedef struct HeapView { f32 x, y, z; } HeapView;
 typedef struct HeapColor { u8 r, g, b, a; } HeapColor;
-static inline void VERT(f32 x, f32 y, f32 z) { (GXWGFifo.f32 = (f32)(x)) ; (GXWGFifo.f32 = (f32)(y)) ; (GXWGFifo.f32 = (f32)(z)) ; }
+static inline void VERT(f32 x, f32 y, f32 z) { GXPosition3f32(x, y, z); }
 void fn_1_D5FA8(s32 heap, HeapView *pos, f32 width, f32 height) {
 HeapBlock *head;
 u32 lo;
@@ -167,7 +132,7 @@ f32 start, end;
 f32 depth;
 head = (HeapBlock *)fn_8000961C(heap);
 lo = (u32)OSGetArenaLo();
-hi = OSGetArenaHi();
+hi = (u32)OSGetArenaHi();
 fn_80074918(0, 7, 0);
 fn_80074788(1);
 fn_80074660(0);

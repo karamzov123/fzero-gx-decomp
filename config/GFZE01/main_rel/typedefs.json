@@ -12,56 +12,7 @@
   "self": "CameraParameters"
  },
  "lbl_1_bss_8B3A0": {
-  "arrays": {
-   "100": {
-    "dims": [
-     4
-    ],
-    "size": 4
-   },
-   "110": {
-    "dims": [
-     4
-    ],
-    "size": 4
-   },
-   "B0": {
-    "dims": [
-     4
-    ],
-    "size": 4
-   },
-   "C": {
-    "dims": [
-     4
-    ],
-    "size": 32
-   },
-   "C0": {
-    "dims": [
-     4
-    ],
-    "size": 4
-   },
-   "D0": {
-    "dims": [
-     4
-    ],
-    "size": 4
-   },
-   "E0": {
-    "dims": [
-     4
-    ],
-    "size": 4
-   },
-   "F0": {
-    "dims": [
-     4
-    ],
-    "size": 4
-   }
-  }
+  "type": "RaceSelect"
  },
  "live_camera": {
   "target": "LiveCamera"
@@ -81,25 +32,7 @@
   }
  },
  "lbl_1_bss_7F0C0": {
-  "fields": {
-   "0": "u64",
-   "8": "u64",
-   "10": "u64",
-   "18": "u64",
-   "20": "u64",
-   "28": "u64",
-   "48": "u64",
-   "50": "u64",
-   "58": "u64",
-   "48F8": "u32",
-   "48FC": "u32",
-   "4900": "u32",
-   "4904": "u32",
-   "4908": "u32",
-   "490C": "u32",
-   "4910": "u32",
-   "4914": "u32"
-  }
+  "type": "GameProgress"
  },
  "lbl_1_data_47B4": {
   "self": "LiveCameraEntry",
@@ -171,6 +104,9 @@
  "lbl_1_bss_9F8": {
   "type": "GamePad[4]"
  },
+ "lbl_1_bss_D58": {
+  "type": "GamePad"
+ },
  "lbl_1_bss_8FD68": {
   "type": "f32[4][4]"
  },
@@ -211,13 +147,7 @@
   "type": "char[4]"
  },
  "lbl_1_bss_6EAD0": {
-  "pointer_record": true,
-  "target_fields": {
-   "0": "struct ADXTHandle *",
-   "10": "u8[0x4A248]",
-   "4": "struct ADXTHandle *",
-   "4A258": "u8[0x4A248]"
-  }
+  "type": "SoundStreams *"
  },
  "lbl_1_data_33F1C": {
   "type": "char[8]"
@@ -336,5 +266,50 @@
  "lbl_1_bss_7B14C": {
   "type": "u16[26]",
   "omit": true
+ },
+ "lbl_1_bss_A48": {
+  "type": "PadPortAxes[4]"
+ },
+ "lbl_1_data_1E5C0": {
+  "type": "LightDef"
+ },
+ "lbl_1_data_20D1C": {
+  "type": "char *[45]"
+ },
+ "lbl_1_data_2BD54": {
+  "type": "char *[111][6]"
+ },
+ "lbl_1_bss_38454": {
+  "type": "AvModelArchive *"
+ },
+ "lbl_1_bss_38458": {
+  "type": "AvModelArchive *"
+ },
+ "lbl_1_bss_A88": {
+  "type": "PadControl[4]"
+ },
+ "lbl_1_bss_718E0": {
+  "type": "SaveData"
+ },
+ "lbl_1_data_2AC0": {
+  "type": "StickPoint[4][8]"
+ },
+ "lbl_1_data_2B40": {
+  "type": "StickRange[4]"
+ },
+ "lbl_1_data_2B50": {
+  "type": "StickRange[4]"
+ },
+ "lbl_1_data_2B58": {
+  "type": "StickRange[4]"
+ },
+ "lbl_1_data_2B60": {
+  "type": "u8[4]"
+ },
+ "lbl_1_bss_AA0": {
+  "type": "PadConfig[4][3]"
+ },
+ "lbl_1_bss_84420": {
+  "type": "ProgressExtra *"
  }
 }

@@ -1,10 +1,19 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
 #include "types.h"
+#include "game/light.h"
+#include "rel/main_rel/objput_api.h"
+#include "rel/main_rel/frustum.h"
+#include "dol/gxutil.h"
+#include "dol/mathutil.h"
+#include "dol/mem_util.h"
+#include "msl/string.h"
+#include "msl/stdio.h"
+#include "dolphin/os/OSError.h"
+#include "rel/main_rel/heap.h"
 #include "rel/main_rel/part_display.h"
 #include "version.h"
 #include "game/pad.h"
-extern GamePad lbl_1_bss_9F8[4];
 #include "ppc_intrinsics.h"
 #define lbl_1_data_3FFBC globals_h_3FFBC
 #define lbl_1_data_40530 globals_h_40530
@@ -15,7 +24,6 @@ extern GamePad lbl_1_bss_9F8[4];
 #include "rel/main_rel/game.h"
 #include "rel/main_rel/archive.h"
 #include "dolphin/types.h"
-#include "dolphin/hw_regs.h"
 #include "game/vec3.h"
 #include "psvec.h"
 #include "psvec_set_xyz.h"
@@ -26,6 +34,7 @@ extern GamePad lbl_1_bss_9F8[4];
 #include "mathutil_vec_dot_prod.h"
 #include "mathutil_vec_sq_distance.h"
 #include "font.h"
+#include "game/rand.h"
 
 /* fn_1_107900 */
 typedef struct {
@@ -37,21 +46,6 @@ typedef struct {
 /* fn_1_107900 */
 typedef u32 (*fn_1_107930_Fn0)(u32);
 
-/* fn_1_107900 */
-struct fn_1_107930_lbl_1_data_3F510 {
-    u8 pad_0[0x650];
-    char unk_650[0x10];
-    char unk_660[0x10];
-    char unk_670[0x12c];
-    const char *unk_79C[98];
-    u32 unk_924[221];
-    fn_1_107930_Fn0 unk_C98[196];
-    u32 unk_FA8;
-    const char *unk_FAC[19];
-    u32 unk_FF8;
-    u8 unk_FFC[8];
-    char unk_1004[8];
-};
 
 /* fn_1_107900 */
 typedef struct { void *unk_0; const char *unk_4; } fn_1_107930_Entry;
@@ -68,8 +62,6 @@ typedef struct {
     fn_1_107930_List *unk_E4[3];
 } fn_1_107930_Object;
 
-/* fn_1_107900 */
-struct fn_1_107930_lbl_1_rodata_7AB8 { u32 unk_0, unk_4, unk_8; };
 
 /* fn_1_107C74 */
 typedef struct {
@@ -107,23 +99,9 @@ struct BgEntry {
 typedef struct BgEntry BgEntry;
 
 /* fn_1_107C74 */
-typedef void (*BgEntryFn)(BgEntry *);
+typedef void (*BgEntryFn)(struct BgEntry *);
 
-/* fn_1_107C74 */
-typedef struct {
-    u8 pad_0[0xC];
-    Vec3 unk_C;
-    f64 unk_18;
-    f32 unk_20;
-} BgPool;
 
-/* fn_1_107C74 */
-typedef struct {
-    u8 pad_0[0xAAC];
-    u32 unk_AAC[0x62];
-    u8 unk_C34[0x1EC];
-    BgEntryFn unk_E20[1];
-} BgData;
 
 /* fn_1_107E90 */
 typedef struct {
@@ -158,21 +136,7 @@ typedef struct {
     u8 *unk_150;
 } BgObj;
 
-/* fn_1_107F74 */
-typedef struct {
-    u8 b[0x34];
-} BgMaterial;
 
-/* fn_1_107F74 */
-typedef struct {
-    BgMaterial mats[2];
-    u8 s68[0x79c - 0x68];
-    u8 *names[0xc4];
-    u32 ids[0x20];
-    u8 pad[0x100c - 0xb2c];
-    u8 str1[0xc];
-    u8 str2[0xc];
-} BgData_107F74;
 
 /* fn_1_108128 */
 typedef struct {
@@ -397,17 +361,6 @@ typedef struct {
     u8 *unk_24;
 } fn_1_109114_AccessoryObject;
 
-/* fn_1_1091D4 */
-struct fn_1_10D2F0_rodata {
-    u8 pad_0[0x64];
-    f32 unk_64;   /* -1.0f */
-    f32 unk_68;   /* 0.0f */
-    u8 pad_6C[0xFC];
-    f64 unk_168;  /* 0.015 */
-    f32 unk_170;  /* -0.5f */
-    u8 pad_174[0x4];
-    f64 unk_178;  /* 0.045 */
-};
 
 /* fn_1_1091D4 */
 typedef struct Point1024C4 {
@@ -432,16 +385,6 @@ typedef struct {
     f32 distance;
 } Link1091D4;
 
-/* fn_1_1091D4 */
-struct fn_1_1091D4_lbl_1_rodata_7AB8 {
-    u8 pad_0[0x64];
-    f32 unk_64;
-    f32 unk_68;
-    f32 unk_6C;
-    f32 unk_70;
-    f32 unk_74;
-    f32 unk_78;
-};
 
 /* fn_1_10976C */
 typedef Vec3 RopeVec;
@@ -458,7 +401,7 @@ typedef struct RopeNode {
 typedef struct { RopeNode *a, *b; f32 length; } RopeLink;
 
 /* fn_1_10976C */
-typedef struct { u8 pad[8]; u8 *base; } RopeModel;
+typedef struct { u8 pad[8]; u8 *base; u8 pad0C[0x40]; f32 unk4C; } RopeModel;
 
 /* fn_1_10976C */
 typedef struct { u8 pad[0x150]; RopeModel *model; } RopeOwner;
@@ -551,17 +494,6 @@ typedef struct Graph_10A8D0 {
     Edge_10A8D0 *edges;
 } Graph_10A8D0;
 
-/* fn_1_10A8D0 */
-typedef struct {
-    u8 pad_0[0x48];
-    f32 quarter;    /* 0x048: 0.25f */
-    u8 pad_4C[0x18];
-    f32 neg_one;    /* 0x064: -1.0f */
-    f32 zero;       /* 0x068: 0.0f */
-    u8 pad_6C[0x6C];
-    f64 d_neg_one;  /* 0x0D8: -1.0 */
-    f32 three_qtr;  /* 0x0E0: 0.75f */
-} AccessoryPool10A8D0;
 
 /* fn_1_10AD18 */
 struct Sig_fn_80077B14_fn_80077B14_Arg0_10AD18 {
@@ -642,13 +574,6 @@ typedef struct fn_1_10B5A8_Object {
     fn_1_10B5A8_Part *unk_24;
 } fn_1_10B5A8_Object;
 
-/* fn_1_10B344 */
-struct PoolObj {
-    u8 pad_0[0xE8];
-    Vec3 v[3];
-    f32 lo;
-    f32 hi;
-};
 
 /* fn_1_10B344 */
 struct Rec {
@@ -690,64 +615,8 @@ struct Accessory {
     struct Rec *recs;
 };
 
-/* fn_1_10BA00 */
-typedef struct Sig_fn_1_41488_Fn41488Data {
-    u32 count;
-    char *strings;
-} Sig_fn_1_41488_Fn41488Data;
 
-/* fn_1_10BA00 */
-typedef struct Sig_fn_80015EE8_Fn80015EE8Out {
-    f32 f0;
-    f32 f1;
-    f32 f2;
-    f32 f3;
-    f32 f4;
-    f32 f5;
-    f32 f6;
-    f32 f7;
-    f32 f8;
-    f32 f9;
-    f32 f10;
-    f32 f11;
-    f32 f12;
-    f32 f13;
-    f32 f14;
-    f32 f15;
-} Sig_fn_80015EE8_Fn80015EE8Out;
 
-/* fn_1_10BA00 */
-struct FzgxCopy_88 { u32 words[22]; };
-
-/* fn_1_10BA00 */
-struct fn_1_129D9C_rodata {
-    f32 unk_0;
-    u8 pad_4[0xC];
-    f32 unk_10;
-    u8 pad_14[0x8C];
-    u32 unk_A0;
-    u32 unk_A4;
-    s32 unk_A8;
-    f32 unk_AC;
-    f32 unk_B0;
-    u8 pad_B4[0x4];
-    f64 unk_B8;
-    f32 unk_C0;
-    f32 unk_C4;
-    f32 unk_C8;
-    f32 unk_CC;
-    f32 unk_D0;
-    f32 unk_D4;
-    f32 unk_D8;
-    f32 unk_DC;
-    f32 unk_E0;
-};
-
-/* fn_1_10BA00 */
-struct fn_1_129D9C_system {
-    u8 pad_0[0x2C];
-    f32 unk_2C;
-};
 
 /* fn_1_10BA00 */
 typedef struct Edge10C4E4 {
@@ -795,58 +664,12 @@ typedef struct fn_1_10D2F0_Obj {
     fn_1_10D2F0_Link *unk_28;
 } fn_1_10D2F0_Obj;
 
-/* fn_1_10BA00 */
-typedef struct {
-    f32 zero;           /* 0x0 */
-    u8 pad_4[0xC];
-    f32 one;            /* 0x10 */
-    u8 pad_14[0x64];
-    u32 tbl3[3];        /* 0x78 */
-    u32 tbl4[4];        /* 0x84 */
-    u8 str[4];          /* 0x94 */
-} Pool_12999C;
 
-/* fn_1_10BA00 */
-typedef struct {
-    u8 pad_0[0x9];
-    u8 count;           /* 0x9 */
-    u8 pad_A[0x14A6];
-} Info_12999C;
 
-/* fn_1_10BA00 */
-typedef struct {
-    u32 flags;          /* 0x0 */
-    u8 pad_4[0x148];
-    u8 body[0x329];     /* 0x14c */
-    s8 slot;            /* 0x475 */
-    u8 pad_476[0x26];
-    u8 *info;           /* 0x49c */
-} Entry_12999C;
 
-/* fn_1_10BA00 */
-typedef struct {
-    u32 words[6];
-} Tmp_12999C;
 
-/* fn_1_10BA00 */
-struct fn_1_129D9C_vec {
-    f32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-};
 
-/* fn_1_10BA00 */
-struct fn_1_129D9C_obj {
-    u8 pad_0[0x10];
-    u8 unk_10;
-};
 
-/* fn_1_10BA00 */
-typedef struct {
-    f32 value0;
-    f32 value1;
-    f32 value2;
-} Sig_fn_8006F78C_Fn8006F78CData;
 
 /* fn_1_10BA00 */
 typedef struct {
@@ -922,17 +745,15 @@ typedef union {
 
 /* fn_1_10C7B4 */
 typedef struct {
-    u32 x;
-    u32 y;
-    u32 z;
+    f32 x;
+    f32 y;
+    f32 z;
 } Fn1_10C7B4_Triple;
 
 /* fn_1_10C7B4 */
 typedef struct {
     u8 pad_0[0x10];
-    FloatVal unk_10;
-    FloatVal unk_14;
-    FloatVal unk_18;
+    Fn1_10C7B4_Triple pos;
     FloatVal unk_1C;
     FloatVal unk_20;
     FloatVal unk_24;
@@ -962,11 +783,6 @@ typedef struct Fn10C9B0List {
 /* fn_1_10CC38 */
 struct Sig_fn_80077B14_fn_80077B14_Arg0_10CC38 { u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20; };
 
-/* fn_1_10CC38 */
-struct fn_1_10CC38_lbl_1_rodata_7AB8 {
- u8 pad_0[0x58]; f64 unk_58; f32 unk_60; u8 pad_64[0x38]; f32 unk_9C;
- u8 pad_A0[0xA8]; Vec3 unk_148; f32 unk_154, unk_158, unk_15C, unk_160;
-};
 
 /* fn_1_10CC38 */
 typedef struct Particle {
@@ -1022,17 +838,6 @@ typedef struct {
     Link_10D2F0 *unk_28;
 } Ctx;
 
-/* fn_1_10D2F0 */
-typedef struct {
-    u8 pad_0[0x64];
-    f32 m1;
-    f32 zero;
-    u8 pad_6C[0xFC];
-    f64 d015;
-    f32 m05;
-    u8 pad_174[4];
-    f64 d045;
-} Pool;
 
 /* fn_1_10D7D4 */
 struct Sig_fn_80077B14_fn_80077B14_Arg0_10D7D4 {
@@ -1060,16 +865,20 @@ typedef struct Link_10DDE4 {
     f32 unk_8;
 } Link_10DDE4;
 
-/* fn_1_10DDE4 */
-typedef struct RopeOwner_10DDE4 {
-    u8 pad_0[0x8C];
-    s32 unk_8C;
-} RopeOwner_10DDE4;
+/* the owner of a rope or cloth: fn_1_10DDE4, fn_1_10E3B4, fn_1_1137E4, fn_1_1201E4, fn_1_120804, fn_1_122348 */
+typedef struct AccOwner {
+    u8 pad_0[0x88];
+    s32 unk_88;
+    s32 kind;
+    u8 pad_90[0x148 - 0x90];
+    u8 unk148[8];
+    RopeModel *model;
+} AccOwner;
 
 /* fn_1_10DDE4 */
 typedef struct Rope_10DDE4 {
     u8 pad_0[0xC];
-    RopeOwner_10DDE4 *unk_C;
+    AccOwner *unk_C;
     u8 pad_10[0x8];
     u32 unk_18;
     u32 unk_1C;
@@ -1095,10 +904,7 @@ typedef struct Node_10E3B4 {
 typedef struct { Node_10E3B4 *a, *b; f32 length; } Link_10E3B4;
 
 /* fn_1_10E3B4 */
-typedef struct { u8 pad[0x8c]; s32 kind; u8 pad90[0x148 - 0x90]; u8 unk148[8]; RopeModel *model; } Owner_10E3B4;
-
-/* fn_1_10E3B4 */
-typedef struct { u8 flags; u8 pad[7]; u32 index; Owner_10E3B4 *owner;
+typedef struct { u8 flags; u8 pad[7]; u32 index; AccOwner *owner;
  struct Sig_fn_80077B14_fn_80077B14_Arg0_10E3B4 *obj;
  u32 pad14, count, linkCount, pad20; Node_10E3B4 *nodes; Link_10E3B4 *links; } Work_10E3B4;
 
@@ -1125,1771 +931,64 @@ typedef struct { u8 flags; u8 pad[7]; u32 index; Owner_110478 *owner;
  struct Sig_fn_80077B14_fn_80077B14_Arg0_111980 *obj;
  u32 pad14,count,linkCount,pad20; Node *nodes; Link *links; } Work_111980;
 
-/* fn_1_112F40 */
-typedef struct {
-    u32 unk_0;  // 29 loads, 17 stores
-    u32 unk_4;  // 6 loads, 12 stores
-    u32 unk_8;  // 6 loads, 10 stores
-    u32 unk_C;  // 3 loads, 11 stores
-    u32 unk_10;  // 10 loads, 9 stores
-    u32 unk_14;  // 0 loads, 3 stores
-    u32 unk_18;  // 0 loads, 3 stores
-    u32 unk_1C;  // 0 loads, 3 stores
-    u32 unk_20;  // 0 loads, 4 stores
-    u32 unk_24;  // 0 loads, 4 stores
-    u32 unk_28;  // 0 loads, 5 stores
-    u32 unk_2C;  // 2 loads, 5 stores
-    u32 unk_30;  // 2 loads, 6 stores
-    u32 unk_34;  // 2 loads, 6 stores
-    u8 unk_38;  // 2 loads, 6 stores
-    u8 unk_39;  // 0 loads, 1 stores
-    u8 unk_3A;  // 0 loads, 1 stores
-    u8 unk_3B;  // 0 loads, 1 stores
-    u32 unk_3C;  // 0 loads, 4 stores
-    u32 unk_40;  // 0 loads, 2 stores
-    u32 unk_44;  // 0 loads, 2 stores
-    u32 unk_48;  // 0 loads, 2 stores
-    u32 unk_4C;  // 0 loads, 3 stores
-    u32 unk_50;  // 0 loads, 3 stores
-    u32 unk_54;  // 0 loads, 3 stores
-    u16 unk_58;  // 0 loads, 3 stores
-    u16 unk_5A;  // 0 loads, 1 stores
-    u8 unk_5C;  // 4 loads, 3 stores
-    u8 unk_5D;  // 13 loads, 6 stores
-    u8 unk_5E;  // 4 loads, 2 stores
-    u8 pad_5F[0x1];
-    u32 unk_60;  // 1 loads, 1 stores
-    u8 pad_64[0x10];
-    u32 unk_74;  // 2 loads, 5 stores
-    u8 pad_78[0xC];
-    u32 unk_84;  // 22 loads, 5 stores
-    u32 unk_88;  // 0 loads, 4 stores
-    u8 pad_8C[0x4];
-    u32 unk_90;  // 10 loads, 10 stores
-    u8 pad_94[0x18];
-    u32 unk_AC;  // 0 loads, 1 stores
-    u32 unk_B0;  // 0 loads, 1 stores
-    u32 unk_B4;  // 0 loads, 1 stores
-    u32 unk_B8;  // 0 loads, 1 stores
-    u32 unk_BC;  // 0 loads, 1 stores
-    u32 unk_C0;  // 0 loads, 1 stores
-    u32 unk_C4;  // 1 loads, 2 stores
-    u32 unk_C8;  // 0 loads, 1 stores
-    u32 unk_CC;  // 0 loads, 1 stores
-    u32 unk_D0;  // 0 loads, 1 stores
-    u32 unk_D4;  // 0 loads, 1 stores
-    u32 unk_D8;  // 0 loads, 1 stores
-    u32 unk_DC;  // 0 loads, 1 stores
-    u32 unk_E0;  // 0 loads, 1 stores
-    u32 unk_E4;  // 0 loads, 1 stores
-    u32 unk_E8;  // 0 loads, 1 stores
-    u32 unk_EC;  // 0 loads, 1 stores
-    u32 unk_F0;  // 0 loads, 1 stores
-    u32 unk_F4;  // 0 loads, 1 stores
-    u32 unk_F8;  // 0 loads, 1 stores
-    u8 pad_FC[0x8];
-    u32 unk_104;  // 0 loads, 1 stores
-    u8 pad_108[0xC];
-    u32 unk_114;  // 0 loads, 1 stores
-    u32 unk_118;  // 0 loads, 1 stores
-    u32 unk_11C;  // 0 loads, 1 stores
-    u32 unk_120;  // 0 loads, 1 stores
-    u32 unk_124;  // 0 loads, 1 stores
-    u8 pad_128[0x24];
-    u32 unk_14C;  // 0 loads, 1 stores
-    u32 unk_150;  // 0 loads, 1 stores
-    u32 unk_154;  // 0 loads, 1 stores
-    u32 unk_158;  // 0 loads, 1 stores
-    u32 unk_15C;  // 0 loads, 1 stores
-    u32 unk_160;  // 0 loads, 1 stores
-    u32 unk_164;  // 0 loads, 1 stores
-    u32 unk_168;  // 0 loads, 1 stores
-    u32 unk_16C;  // 3 loads, 2 stores
-    u32 unk_170;  // 4 loads, 3 stores
-    u32 unk_174;  // 0 loads, 1 stores
-    u32 unk_178;  // 0 loads, 1 stores
-    u32 unk_17C;  // 0 loads, 1 stores
-    u32 unk_180;  // 0 loads, 1 stores
-    u32 unk_184;  // 0 loads, 1 stores
-    u32 unk_188;  // 0 loads, 1 stores
-    u32 unk_18C;  // 0 loads, 1 stores
-    u32 unk_190;  // 0 loads, 1 stores
-    u32 unk_194;  // 0 loads, 1 stores
-    u32 unk_198;  // 0 loads, 1 stores
-    u8 pad_19C[0x50];
-    u32 unk_1EC;  // 0 loads, 1 stores
-    u32 unk_1F0;  // 0 loads, 1 stores
-    u32 unk_1F4;  // 0 loads, 1 stores
-    u32 unk_1F8;  // 0 loads, 1 stores
-    u32 unk_1FC;  // 0 loads, 1 stores
-    u32 unk_200;  // 0 loads, 1 stores
-    u32 unk_204;  // 0 loads, 2 stores
-    u32 unk_208;  // 0 loads, 1 stores
-    u32 unk_20C;  // 0 loads, 1 stores
-    u32 unk_210;  // 0 loads, 1 stores
-    u32 unk_214;  // 0 loads, 1 stores
-    u32 unk_218;  // 0 loads, 1 stores
-    u32 unk_21C;  // 0 loads, 1 stores
-    u32 unk_220;  // 0 loads, 1 stores
-    u32 unk_224;  // 0 loads, 1 stores
-    u32 unk_228;  // 0 loads, 1 stores
-    u32 unk_22C;  // 0 loads, 1 stores
-    u32 unk_230;  // 0 loads, 1 stores
-    u32 unk_234;  // 0 loads, 1 stores
-    u32 unk_238;  // 0 loads, 1 stores
-    u8 pad_23C[0xC8];
-    f32 unk_304;  // 1 loads, 1 stores
-    u8 pad_308[0xFC];
-    f32 unk_404;  // 0 loads, 1 stores
-    u8 pad_408[0x1C];
-    u32 unk_424;  // 0 loads, 1 stores
-    u32 unk_428;  // 0 loads, 1 stores
-    u32 unk_42C;  // 0 loads, 1 stores
-    f32 unk_430;  // 0 loads, 1 stores
-    u8 pad_434[0x28C];
-    f32 unk_6C0;  // 1 loads, 1 stores
-    u8 pad_6C4[0x8];
-    u32 unk_6CC;  // 2 loads, 1 stores
-    u32 unk_6D0;  // 0 loads, 1 stores
-    u32 unk_6D4;  // 5 loads, 2 stores
-    u32 unk_6D8;  // 0 loads, 1 stores
-    u8 pad_6DC[0x4];
-    u32 unk_6E0;  // 2 loads, 2 stores
-    u8 pad_6E4[0x2BC];
-    u32 unk_9A0;  // 1 loads, 2 stores
-    u32 unk_9A4;  // 1 loads, 1 stores
-    u32 unk_9A8;  // 1 loads, 1 stores
-    u32 unk_9AC;  // 1 loads, 1 stores
-    u32 unk_9B0;  // 1 loads, 1 stores
-    u32 unk_9B4;  // 1 loads, 1 stores
-    u32 unk_9B8;  // 1 loads, 1 stores
-    u32 unk_9BC;  // 1 loads, 1 stores
-    u8 pad_9C0[0x130];
-    f32 unk_AF0;  // 0 loads, 1 stores
-    u8 pad_AF4[0xE0];
-    u32 unk_BD4;  // 2 loads, 1 stores
-    u32 unk_BD8;  // 0 loads, 1 stores
-    u8 pad_BDC[0x528];
-    u32 unk_1104;  // 0 loads, 1 stores
-    u32 unk_1108;  // 1 loads, 0 stores
-    u8 pad_110C[0x4];
-    u32 unk_1110;  // 0 loads, 1 stores
-    u8 pad_1114[0x470];
-    u32 unk_1584;  // 1 loads, 1 stores
-    u32 unk_1588;  // 0 loads, 1 stores
-    u8 pad_158C[0x320];
-    u32 unk_18AC;  // 0 loads, 1 stores
-    u8 pad_18B0[0x3A8];
-    u32 unk_1C58;  // 7 loads, 2 stores
-    u32 unk_1C5C;  // 7 loads, 2 stores
-    u8 pad_1C60[0x5FC];
-    u32 unk_225C;  // 0 loads, 1 stores
-    u32 unk_2260;  // 0 loads, 1 stores
-    u8 pad_2264[0x4C0];
-    u32 unk_2724;  // 3 loads, 2 stores
-} Obj_1_data_2A7E0_At3C_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    s16 unk_0;  // 10 loads, 0 stores
-    u8 unk_2;  // 0 loads, 1 stores
-    u8 pad_3[0x11];
-    u32 unk_14;  // 0 loads, 1 stores
-    u8 pad_18[0x4];
-    f32 unk_1C;  // 6 loads, 0 stores
-    u8 pad_20[0xC];
-    u32 unk_2C;  // 0 loads, 3 stores
-    u8 pad_30[0x4];
-    u32 unk_34;  // 0 loads, 1 stores
-    u32 unk_38;  // 1 loads, 0 stores
-    Obj_1_data_2A7E0_At3C_L *unk_3C;  // 75 loads, 0 stores
-    u8 pad_40[0x8];
-    u32 unk_48;  // 2 loads, 1 stores
-    u32 unk_4C;  // 2 loads, 1 stores
-    u32 unk_50;  // 3 loads, 1 stores
-    u32 unk_54;  // 0 loads, 2 stores
-    u32 unk_58;  // 0 loads, 1 stores
-    u32 unk_5C;  // 3 loads, 1 stores
-    u32 unk_60;  // 5 loads, 1 stores
-    u32 unk_64;  // 0 loads, 1 stores
-    u32 unk_68;  // 2 loads, 1 stores
-    u32 unk_6C;  // 2 loads, 1 stores
-    u8 unk_70;  // 3 loads, 2 stores
-    u8 pad_71[0x3];
-    u32 unk_74;  // 2 loads, 2 stores
-    u32 unk_78;  // 3 loads, 0 stores
-    u32 unk_7C;  // 5 loads, 1 stores
-    u32 unk_80;  // 3 loads, 1 stores
-    u8 pad_84[0x4];
-    u32 unk_88;  // 3 loads, 0 stores
-    u32 unk_8C;  // 1 loads, 0 stores
-    u8 pad_90[0xC];
-    f32 unk_9C;  // 2 loads, 1 stores
-    u16 unk_A0;  // 2 loads, 0 stores
-    u8 pad_A2[0x56];
-} Obj_1_data_2A7E0_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    u32 unk_0;  // 35 loads, 5 stores
-    u8 unk_4;  // 3 loads, 0 stores
-    u8 unk_5;  // 34 loads, 2 stores
-    u8 unk_6;  // 12 loads, 0 stores
-    u8 unk_7;  // 1 loads, 0 stores
-    u8 unk_8;  // 47 loads, 0 stores
-    u8 unk_9;  // 55 loads, 0 stores
-    u8 pad_A[0x3];
-    u8 unk_D;  // 1 loads, 0 stores
-    u8 unk_E;  // 4 loads, 0 stores
-    u8 unk_F;  // 1 loads, 0 stores
-    u8 pad_10[0x1C];
-    u32 unk_2C;  // 1 loads, 0 stores
-    u8 pad_30[0x74];
-    u16 unk_A4;  // 2 loads, 0 stores
-    u8 unk_A6;  // 3 loads, 0 stores
-    u8 unk_A7;  // 39 loads, 0 stores
-    u8 pad_A8[0x2C];
-    u32 unk_D4;  // 2 loads, 0 stores
-    u16 unk_D8;  // 5 loads, 6 stores
-    u16 unk_DA;  // 1 loads, 2 stores
-    u8 unk_DC;  // 7 loads, 3 stores
-    u8 unk_DD;  // 2 loads, 3 stores
-    u8 unk_DE;  // 1 loads, 0 stores
-    u8 unk_DF;  // 1 loads, 0 stores
-    u8 unk_E0;  // 1 loads, 0 stores
-    u8 unk_E1;  // 1 loads, 0 stores
-    u8 unk_E2;  // 1 loads, 2 stores
-    u8 pad_E3[0x4];
-    u8 unk_E7;  // 0 loads, 2 stores
-    u8 pad_E8[0x4];
-    u16 unk_EC;  // 1 loads, 2 stores
-    u8 pad_EE[0xA];
-    u32 unk_F8;  // 2 loads, 1 stores
-    u8 pad_FC[0x10];
-    u32 unk_10C;  // 1 loads, 1 stores
-    u8 pad_110[0x10];
-    u16 unk_120;  // 3 loads, 3 stores
-    u16 unk_122;  // 1 loads, 0 stores
-    u16 unk_124;  // 1 loads, 0 stores
-    u16 unk_126;  // 1 loads, 0 stores
-    u16 unk_128;  // 1 loads, 0 stores
-    u8 pad_12A[0x2];
-    u32 unk_12C;  // 0 loads, 1 stores
-    u8 pad_130[0x1C];
-    u32 unk_14C;  // 2 loads, 3 stores
-    u8 pad_150[0x4];
-    u8 unk_154;  // 4 loads, 0 stores
-    u8 unk_155;  // 2 loads, 0 stores
-    u8 unk_156;  // 3 loads, 0 stores
-    u8 unk_157;  // 1 loads, 3 stores
-    u8 pad_158[0x1A];
-    u16 unk_172;  // 1 loads, 2 stores
-    u8 pad_174[0x4];
-    u16 unk_178;  // 0 loads, 1 stores
-    u8 pad_17A[0x1];
-    u8 unk_17B;  // 7 loads, 0 stores
-    u8 unk_17C;  // 0 loads, 1 stores
-    u8 pad_17D[0x7A];
-    u8 unk_1F7;  // 0 loads, 1 stores
-    u8 pad_1F8[0x20];
-    u16 unk_218;  // 0 loads, 1 stores
-    u8 pad_21A[0x2];
-    u8 unk_21C;  // 0 loads, 1 stores
-    u8 pad_21D[0x7A];
-    u8 unk_297;  // 0 loads, 1 stores
-    u8 pad_298[0x20];
-    u16 unk_2B8;  // 0 loads, 1 stores
-    u8 pad_2BA[0x2];
-    u8 unk_2BC;  // 0 loads, 1 stores
-    u8 pad_2BD[0x7A];
-    u8 unk_337;  // 0 loads, 1 stores
-    u8 pad_338[0x20];
-    u16 unk_358;  // 0 loads, 1 stores
-    u8 pad_35A[0x2];
-    u8 unk_35C;  // 0 loads, 1 stores
-    u8 pad_35D[0x7A];
-    u8 unk_3D7;  // 0 loads, 1 stores
-    u8 pad_3D8[0x20];
-    u16 unk_3F8;  // 0 loads, 1 stores
-    u8 pad_3FA[0x2];
-    u8 unk_3FC;  // 0 loads, 1 stores
-    u8 pad_3FD[0x7A];
-    u8 unk_477;  // 0 loads, 1 stores
-    u8 pad_478[0xF1C];
-    u8 unk_1394;  // 1 loads, 0 stores
-    u8 pad_1395[0x1F];
-    u32 unk_13B4;  // 2 loads, 1 stores
-    u8 pad_13B8[0x1C];
-    u32 unk_13D4;  // 1 loads, 1 stores
-    u8 pad_13D8[0x1C];
-    u8 unk_13F4;  // 4 loads, 1 stores
-    u8 unk_13F5;  // 3 loads, 1 stores
-    u8 unk_13F6;  // 2 loads, 0 stores
-    u8 pad_13F7[0x1];
-    u16 unk_13F8;  // 0 loads, 1 stores
-    u16 unk_13FA;  // 0 loads, 1 stores
-    u16 unk_13FC;  // 0 loads, 1 stores
-    u16 unk_13FE;  // 0 loads, 1 stores
-    u16 unk_1400;  // 0 loads, 1 stores
-    u8 unk_1402;  // 0 loads, 1 stores
-    u8 pad_1403[0x2];
-    u8 unk_1405;  // 2 loads, 0 stores
-    u8 pad_1406[0x5E];
-    u32 unk_1464;  // 5 loads, 1 stores
-    u8 pad_1468[0x4];
-    u8 unk_146C;  // 1 loads, 1 stores
-    u8 unk_146D;  // 1 loads, 1 stores
-    u16 unk_146E;  // 1 loads, 1 stores
-    u8 unk_1470;  // 1 loads, 1 stores
-    u8 pad_1471[0x3];
-    u32 unk_1474;  // 3 loads, 1 stores
-    u16 unk_1478;  // 2 loads, 1 stores
-    u16 unk_147A;  // 0 loads, 1 stores
-    u16 unk_147C;  // 0 loads, 1 stores
-    u16 unk_147E;  // 0 loads, 1 stores
-    u32 unk_1480;  // 3 loads, 1 stores
-    u32 unk_1484;  // 0 loads, 1 stores
-    u32 unk_1488;  // 0 loads, 1 stores
-    u32 unk_148C;  // 0 loads, 1 stores
-    u32 unk_1490;  // 0 loads, 1 stores
-    u32 unk_1494;  // 0 loads, 1 stores
-    u32 unk_1498;  // 0 loads, 1 stores
-    u32 unk_149C;  // 0 loads, 1 stores
-    u32 unk_14A0;  // 0 loads, 1 stores
-    u32 unk_14A4;  // 0 loads, 1 stores
-    u32 unk_14A8;  // 1 loads, 1 stores
-    u8 pad_14AC[0x10];
-} Obj_1_bss_3C30_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    u8 pad_0[0x19];
-    u8 unk_19;  // 1 loads, 0 stores
-} Obj_1_bss_8B3A0_AtA4_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    s16 unk_0;  // 12 loads, 2 stores
-    u8 pad_2[0x2];
-    s16 unk_4;  // 13 loads, 0 stores
-    u8 pad_6[0x2];
-    s16 unk_8;  // 7 loads, 2 stores
-    u8 pad_A[0x4];
-    s16 unk_E;  // 24 loads, 0 stores
-    u8 pad_10[0x4];
-    u8 unk_14;  // 7 loads, 2 stores
-    u8 pad_15[0x19];
-    s16 unk_2E;  // 1 loads, 0 stores
-    u8 pad_30[0x5C];
-    s16 unk_8C;  // 2 loads, 0 stores
-    u8 pad_8E[0x2];
-    s16 unk_90;  // 15 loads, 0 stores
-    s16 unk_92;  // 1 loads, 0 stores
-    u32 unk_94;  // 60 loads, 3 stores
-    u8 pad_98[0x6];
-    u8 unk_9E;  // 7 loads, 0 stores
-    u8 unk_9F;  // 8 loads, 3 stores
-    u8 pad_A0[0x4];
-    Obj_1_bss_8B3A0_AtA4_L *unk_A4;  // 4 loads, 0 stores
-    u8 pad_A8[0x8];
-    s16 unk_B0;  // 1 loads, 1 stores
-    s16 unk_B2;  // 1 loads, 1 stores
-    u8 pad_B4[0xC];
-    s16 unk_C0;  // 2 loads, 4 stores
-    s16 unk_C2;  // 2 loads, 4 stores
-    u8 pad_C4[0xC];
-    s16 unk_D0;  // 1 loads, 2 stores
-    s16 unk_D2;  // 1 loads, 2 stores
-    u8 pad_D4[0xC];
-    u32 unk_E0;  // 0 loads, 2 stores
-    u32 unk_E4;  // 0 loads, 1 stores
-    u32 unk_E8;  // 0 loads, 1 stores
-    u32 unk_EC;  // 0 loads, 1 stores
-    u32 unk_F0;  // 2 loads, 2 stores
-    u32 unk_F4;  // 0 loads, 1 stores
-    u32 unk_F8;  // 0 loads, 1 stores
-    u32 unk_FC;  // 0 loads, 1 stores
-    u32 unk_100;  // 2 loads, 2 stores
-    u32 unk_104;  // 0 loads, 1 stores
-    u32 unk_108;  // 0 loads, 1 stores
-    u32 unk_10C;  // 0 loads, 1 stores
-    u32 unk_110;  // 2 loads, 2 stores
-    u32 unk_114;  // 0 loads, 1 stores
-    u32 unk_118;  // 0 loads, 1 stores
-    u32 unk_11C;  // 0 loads, 1 stores
-    u32 unk_120;  // 0 loads, 2 stores
-    u32 unk_124;  // 1 loads, 2 stores
-    u8 unk_128;  // 0 loads, 1 stores
-    u8 unk_129;  // 1 loads, 2 stores
-    u8 pad_12A[0x2];
-    s16 unk_12C;  // 4 loads, 0 stores
-    s16 unk_12E;  // 1 loads, 0 stores
-    s16 unk_130;  // 1 loads, 0 stores
-    s16 unk_132;  // 1 loads, 0 stores
-    s16 unk_134;  // 1 loads, 0 stores
-    s16 unk_136;  // 1 loads, 0 stores
-    s16 unk_138;  // 1 loads, 0 stores
-    s16 unk_13A;  // 1 loads, 0 stores
-    s16 unk_13C;  // 1 loads, 0 stores
-    u8 pad_13E[0x2];
-    u32 unk_140;  // 3 loads, 0 stores
-    u8 pad_144[0x2];
-    s16 unk_146;  // 4 loads, 0 stores
-    s16 unk_148;  // 2 loads, 0 stores
-    u8 pad_14A[0x2];
-} Obj_1_bss_8B3A0_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    u32 unk_0;  // 7 loads, 0 stores
-    f32 unk_4;  // 1 loads, 0 stores
-    u32 unk_8;  // 28 loads, 0 stores
-    u32 unk_C;  // 40 loads, 0 stores
-    u8 pad_10[0x4];
-    u32 unk_14;  // 2 loads, 1 stores
-    u32 unk_18;  // 9 loads, 0 stores
-    u32 unk_1C;  // 11 loads, 1 stores
-    u8 pad_20[0x4];
-    u32 unk_24;  // 2 loads, 1 stores
-    u8 pad_28[0x4];
-    u32 unk_2C;  // 1 loads, 1 stores
-    u8 pad_30[0xC];
-    u32 unk_3C;  // 1 loads, 1 stores
-    u8 pad_40[0x4];
-    u32 unk_44;  // 1 loads, 1 stores
-    u32 unk_48;  // 22 loads, 0 stores
-    u32 unk_4C;  // 1 loads, 0 stores
-    u32 unk_50;  // 1 loads, 0 stores
-    u32 unk_54;  // 40 loads, 1 stores
-    u8 pad_58[0x4];
-    u32 unk_5C;  // 1 loads, 0 stores
-    u32 unk_60;  // 1 loads, 1 stores
-    u32 unk_64;  // 3 loads, 0 stores
-    u32 unk_68;  // 6 loads, 1 stores
-    u32 unk_6C;  // 1 loads, 0 stores
-    u32 unk_70;  // 2 loads, 1 stores
-    u32 unk_74;  // 1 loads, 0 stores
-    u32 unk_78;  // 1 loads, 1 stores
-    u8 pad_7C[0x1];
-    u8 unk_7D;  // 11 loads, 0 stores
-    u8 pad_7E[0x2];
-    u32 unk_80;  // 5 loads, 1 stores
-    u32 unk_84;  // 2 loads, 1 stores
-    u32 unk_88;  // 1 loads, 0 stores
-    u32 unk_8C;  // 1 loads, 1 stores
-    u32 unk_90;  // 10 loads, 1 stores
-    u32 unk_94;  // 1 loads, 0 stores
-    u32 unk_98;  // 2 loads, 1 stores
-    u32 unk_9C;  // 1 loads, 0 stores
-    u32 unk_A0;  // 2 loads, 1 stores
-    u32 unk_A4;  // 7 loads, 0 stores
-    u32 unk_A8;  // 7 loads, 1 stores
-    u32 unk_AC;  // 1 loads, 0 stores
-    u32 unk_B0;  // 2 loads, 1 stores
-    u32 unk_B4;  // 6 loads, 0 stores
-    u32 unk_B8;  // 4 loads, 1 stores
-    u32 unk_BC;  // 5 loads, 1 stores
-    f32 unk_C0;  // 1 loads, 0 stores
-    f32 unk_C4;  // 1 loads, 0 stores
-    f32 unk_C8;  // 1 loads, 0 stores
-    f32 unk_CC;  // 1 loads, 0 stores
-    u32 unk_D0;  // 3 loads, 0 stores
-    u32 unk_D4;  // 2 loads, 0 stores
-} Obj_1_bss_3BE0_Target_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    u16 unk_0;  // 25 loads, 0 stores
-    u16 unk_2;  // 35 loads, 0 stores
-    u8 pad_4[0x4];
-    u16 unk_8;  // 108 loads, 0 stores
-    u16 unk_A;  // 22 loads, 0 stores
-    u8 pad_C[0x4];
-    u16 unk_10;  // 56 loads, 0 stores
-    u16 unk_12;  // 53 loads, 0 stores
-    u8 pad_14[0x3C];
-} Obj_1_bss_9F8_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    u32 unk_0;  // 4 loads, 1 stores
-    u32 unk_4;  // 4 loads, 1 stores
-    u32 unk_8;  // 2 loads, 1 stores
-    u32 unk_C;  // 2 loads, 1 stores
-    u32 unk_10;  // 2 loads, 1 stores
-    u32 unk_14;  // 2 loads, 1 stores
-    u32 unk_18;  // 3 loads, 1 stores
-    u32 unk_1C;  // 3 loads, 1 stores
-    u32 unk_20;  // 3 loads, 1 stores
-    u32 unk_24;  // 3 loads, 1 stores
-    u32 unk_28;  // 3 loads, 1 stores
-    u32 unk_2C;  // 3 loads, 1 stores
-    u8 pad_30[0x18];
-    u32 unk_48;  // 3 loads, 3 stores
-    u32 unk_4C;  // 3 loads, 3 stores
-    u32 unk_50;  // 3 loads, 3 stores
-    u32 unk_54;  // 3 loads, 3 stores
-    u32 unk_58;  // 3 loads, 3 stores
-    u32 unk_5C;  // 3 loads, 3 stores
-    u8 pad_60[0x4];
-    u16 unk_64;  // 2 loads, 2 stores
-    u16 unk_66;  // 2 loads, 2 stores
-    u16 unk_68;  // 2 loads, 2 stores
-    u16 unk_6A;  // 3 loads, 3 stores
-    u8 pad_6C[0x8C];
-    u32 unk_F8;  // 4 loads, 2 stores
-    u32 unk_FC;  // 2 loads, 0 stores
-    u32 unk_100;  // 12 loads, 12 stores
-    u32 unk_104;  // 5 loads, 2 stores
-    u32 unk_108;  // 2 loads, 0 stores
-    u32 unk_10C;  // 2 loads, 0 stores
-    u32 unk_110;  // 12 loads, 9 stores
-    u32 unk_114;  // 6 loads, 3 stores
-    u8 pad_118[0x120];
-    u32 unk_238;  // 2 loads, 0 stores
-    u32 unk_23C;  // 2 loads, 0 stores
-    u32 unk_240;  // 2 loads, 0 stores
-    u32 unk_244;  // 2 loads, 0 stores
-    u32 unk_248;  // 2 loads, 0 stores
-    u32 unk_24C;  // 2 loads, 0 stores
-    u32 unk_250;  // 2 loads, 0 stores
-    u32 unk_254;  // 2 loads, 0 stores
-    u16 unk_258;  // 2 loads, 0 stores
-    u8 pad_25A[0x5106];
-} Obj_1_bss_7F0C0_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    u32 unk_0;  // 1 loads, 0 stores
-    s16 unk_4;  // 2 loads, 0 stores
-    s16 unk_6;  // 1 loads, 0 stores
-    u8 pad_8[0x2C];
-    f32 unk_34;  // 1 loads, 0 stores
-    f32 unk_38;  // 1 loads, 0 stores
-    u8 pad_3C[0x40];
-    u32 unk_7C;  // 1 loads, 0 stores
-    u32 unk_80;  // 1 loads, 0 stores
-    u32 unk_84;  // 1 loads, 0 stores
-    u32 unk_88;  // 1 loads, 0 stores
-    u32 unk_8C;  // 1 loads, 0 stores
-    u32 unk_90;  // 1 loads, 0 stores
-    u8 pad_94[0xE8];
-    f32 unk_17C;  // 1 loads, 0 stores
-    u8 pad_180[0x4];
-    f32 unk_184;  // 1 loads, 0 stores
-    s16 unk_188;  // 1 loads, 0 stores
-    u8 pad_18A[0x32];
-    u32 unk_1BC;  // 1 loads, 0 stores
-    u32 unk_1C0;  // 1 loads, 0 stores
-    u32 unk_1C4;  // 1 loads, 0 stores
-    u8 pad_1C8[0x2C];
-    f32 unk_1F4;  // 1 loads, 0 stores
-    f32 unk_1F8;  // 1 loads, 0 stores
-    f32 unk_1FC;  // 1 loads, 0 stores
-    f32 unk_200;  // 1 loads, 0 stores
-    f32 unk_204;  // 1 loads, 0 stores
-    u8 pad_208[0xC];
-    u16 unk_214;  // 1 loads, 0 stores
-    u8 pad_216[0x2];
-    u32 unk_218;  // 1 loads, 0 stores
-    u8 pad_21C[0x8];
-    f32 unk_224;  // 1 loads, 0 stores
-    u8 pad_228[0x24C];
-    u8 unk_474;  // 3 loads, 0 stores
-    u8 unk_475;  // 1 loads, 0 stores
-    u8 pad_476[0xE];
-    u32 unk_484;  // 2 loads, 0 stores
-    u8 pad_488[0x14];
-    u32 unk_49C;  // 5 loads, 0 stores
-    u32 unk_4A0;  // 1 loads, 0 stores
-    u32 unk_4A4;  // 1 loads, 0 stores
-    u32 unk_4A8;  // 1 loads, 0 stores
-    u8 pad_4AC[0xE0];
-    u32 unk_58C;  // 1 loads, 0 stores
-    u8 pad_590[0x90];
-} Obj_1_bss_6D838_Target_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    u8 unk_0;
-    u8 pad_1[0x3];
-    u32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-    u8 unk_10;
-    u8 pad_11[0x1];
-    u8 unk_12;
-    u8 pad_13[0x1];
-    u32 unk_14;
-    u32 unk_18;
-    u32 unk_1C;
-    u8 unk_20;
-    u8 pad_21[0x3];
-    u32 unk_24;
-    u8 pad_28[0x2];
-    s16 unk_2A;
-    u8 pad_2C[0x4];
-    u32 unk_30;
-    u8 unk_34;
-    u8 unk_35;
-    u8 unk_36;
-    u8 unk_37;
-    u8 unk_38;
-    u8 unk_39;
-    u8 unk_3A;
-    u8 unk_3B;
-    u8 unk_3C;
-    u8 unk_3D;
-    u8 unk_3E;
-    u8 pad_3F[0x1D];
-    u32 unk_5C;
-    u8 pad_60[0x70];
-    u8 arr_D0[0x4];
-    u16 unk_D4;
-    u8 unk_D6;
-    u8 unk_D7;
-    u32 unk_D8;
-    u32 unk_DC;
-    u32 unk_E0;
-    u32 unk_E4;
-    u32 unk_E8;
-    u32 unk_EC;
-    u32 unk_F0;
-    u32 unk_F4;
-    u32 unk_F8;
-    u32 unk_FC;
-    u32 unk_100;
-    u8 arr_104[0x8];
-    u8 unk_10C;
-    u8 pad_10D[0x73];
-    u8 unk_180;
-    u8 unk_181;
-    u8 unk_182;
-    u8 pad_183[0x1];
-    u8 unk_184;
-    u8 unk_185;
-    u8 unk_186;
-    u8 unk_187;
-    u8 pad_188[0x125C];
-    u32 unk_13E4;
-    u32 unk_13E8;
-    u32 unk_13EC;
-    u8 pad_13F0[0x14];
-    u32 unk_1404;
-    u32 unk_1408;
-    u32 unk_140C;
-    u8 pad_1410[0x14];
-    u8 unk_1424;
-    u8 unk_1425;
-    u8 unk_1426;
-    u8 pad_1427[0x1];
-    u16 unk_1428;
-    u16 unk_142A;
-    u16 unk_142C;
-    u16 unk_142E;
-    u16 unk_1430;
-    u8 unk_1432;
-    u8 unk_1433;
-    u8 unk_1434;
-    u8 unk_1435;
-    u8 pad_1436[0x3E];
-    u32 unk_1474;
-    u32 unk_1478;
-    u8 pad_147C[0x10];
-    u16 unk_148C;
-    u8 unk_148E;
-    u8 unk_148F;
-    u8 unk_1490;
-    u8 unk_1491;
-    u8 unk_1492;
-    u8 unk_1493;
-    u32 unk_1494;
-    u8 unk_1498;
-    u8 unk_1499;
-    u8 unk_149A;
-    u8 unk_149B;
-    u8 unk_149C;
-    u8 unk_149D;
-    u16 unk_149E;
-    u8 unk_14A0;
-    u8 unk_14A1;
-    u8 unk_14A2;
-    u8 unk_14A3;
-    u32 unk_14A4;
-    u8 pad_14A8[0x18];
-    u32 unk_14C0;
-    u32 unk_14C4;
-    u32 unk_14C8;
-    u32 unk_14CC;
-    u32 unk_14D0;
-    u32 unk_14D4;
-    u32 unk_14D8;
-    u8 pad_14DC[0xC];
-    u16 unk_14E8;
-    u8 pad_14EA[0x2];
-    u16 unk_14EC;
-    u16 unk_14EE;
-    u16 unk_14F0;
-    u16 unk_14F2;
-    u8 unk_14F4;
-    u8 pad_14F5[0x3];
-    u32 unk_14F8;
-    u16 unk_14FC;
-    u8 pad_14FE[0x2];
-    u32 unk_1500;
-    u8 unk_1504;
-    u8 pad_1505[0x3];
-    u8 unk_1508;
-    u8 unk_1509;
-    u8 pad_150A[0x1];
-    u8 unk_150B;
-    u32 unk_150C;
-    u8 pad_1510[0x28];
-    u16 unk_1538;
-    u8 unk_153A;
-    u8 unk_153B;
-    u8 pad_153C[0xC];
-    u16 unk_1548;
-    u16 unk_154A;
-    u8 pad_154C[0x8];
-    f32 unk_1554;
-    u8 unk_1558;
-    u8 pad_1559[0xBF];
-    u8 unk_1618;
-    u8 unk_1619;
-    u8 unk_161A;
-    u8 unk_161B;
-    u8 unk_161C;
-    u8 unk_161D;
-    u8 pad_161E[0x5];
-    u8 unk_1623;
-    u8 unk_1624;
-    u8 pad_1625[0x3];
-    u32 unk_1628;
-    u32 unk_162C;
-    char *unk_1630;
-    u8 unk_1634;
-    u8 pad_1635[0x3];
-    u32 unk_1638;
-    u8 unk_163C;
-    u8 unk_163D;
-    u8 unk_163E;
-    u8 unk_163F;
-    u8 unk_1640;
-    u8 unk_1641;
-    u8 unk_1642;
-    u8 unk_1643;
-    u8 unk_1644;
-    u8 unk_1645;
-    u8 arr_1646[0x16];
-    u8 arr_165C[0xF0];
-    u8 arr_174C[0xA0];
-    u8 unk_17EC;
-    u8 unk_17ED;
-    u8 unk_17EE;
-    u8 pad_17EF[0x5];
-    u16 unk_17F4;
-    u8 pad_17F6[0x2];
-    u32 unk_17F8;
-    u32 unk_17FC;
-    u32 unk_1800;
-    u32 unk_1804;
-    u32 unk_1808;
-    u32 unk_180C;
-    u8 arr_1810[0x20770];
-    u16 unk_21F80;
-    u8 pad_21F82[0x2];
-    u32 unk_21F84;
-    u32 unk_21F88;
-    u32 unk_21F8C;
-    u32 unk_21F90;
-    u32 unk_21F94;
-    u16 unk_21F98;
-    u8 pad_21F9A[0x2];
-    u32 unk_21F9C;
-    u32 unk_21FA0;
-    u32 unk_21FA4;
-    u8 unk_21FA8;
-    u8 arr_21FA9[0x1F];
-    u8 unk_21FC8;
-    u8 unk_21FC9;
-    u8 unk_21FCA;
-    u8 unk_21FCB;
-    u8 unk_21FCC;
-    u8 unk_21FCD;
-    u8 unk_21FCE;
-    u8 unk_21FCF;
-    u8 arr_21FD0[0x16];
-    u16 unk_21FE6;
-    u16 unk_21FE8;
-    u8 unk_21FEA;
-    u8 pad_21FEB[0x1];
-    u32 unk_21FEC;
-    u32 unk_21FF0;
-    u32 unk_21FF4;
-    f32 unk_21FF8;
-    f32 unk_21FFC;
-    u32 unk_22000;
-    u32 unk_22004;
-    u32 unk_22008;
-    u32 unk_2200C;
-    u32 unk_22010;
-    u32 unk_22014;
-    u32 unk_22018;
-    u32 unk_2201C;
-    u32 unk_22020;
-    u32 unk_22024;
-    u32 unk_22028;
-    u32 unk_2202C;
-    f32 unk_22030;
-    f32 unk_22034;
-    u32 unk_22038;
-    u32 unk_2203C;
-    u32 unk_22040;
-    u32 unk_22044;
-    u16 unk_22048;
-    u8 arr_2204A[0x3A];
-    u8 arr_22084[0x20];
-    u32 unk_220A4;
-    u32 unk_220A8;
-    u32 unk_220AC;
-    u32 unk_220B0;
-    u32 unk_220B4;
-    u32 unk_220B8;
-    u32 unk_220BC;
-    u32 unk_220C0;
-    u32 unk_220C4;
-    u32 unk_220C8;
-    u32 unk_220CC;
-    u32 unk_220D0;
-    u8 arr_220D4[0x163];
-    u8 unk_22237;
-    u8 pad_22238[0x1C];
-    u32 unk_22254;
-    u32 unk_22258;
-    u32 unk_2225C;
-    u32 unk_22260;
-    u32 unk_22264;
-    u32 unk_22268;
-    u32 unk_2226C;
-    u32 unk_22270;
-    u32 unk_22274;
-    u32 unk_22278;
-    u32 unk_2227C;
-    u32 unk_22280;
-    u32 unk_22284;
-    u32 unk_22288;
-    u32 unk_2228C;
-    u8 unk_22290;
-    u8 pad_22291[0x3];
-    u32 unk_22294;
-    u8 unk_22298;
-    u8 arr_22299[0x3];
-    u16 unk_2229C;
-    u8 pad_2229E[0x2];
-    u32 unk_222A0;
-    u8 unk_222A4;
-    u8 pad_222A5[0x3];
-    u32 unk_222A8;
-    u8 pad_222AC[0x10];
-    u8 arr_222BC[0x3A0];
-    u8 unk_2265C;
-    u8 unk_2265D;
-    u8 unk_2265E;
-    u8 unk_2265F;
-    u8 unk_22660;
-    u8 unk_22661;
-    u8 arr_22662[0x1A];
-    u32 unk_2267C;
-    u32 unk_22680;
-    u32 unk_22684;
-    u32 unk_22688;
-    u32 unk_2268C;
-    u32 unk_22690;
-    u8 arr_22694[0x60];
-    u8 unk_226F4;
-    u8 pad_226F5[0x3];
-    u32 unk_226F8;
-    u8 arr_226FC[0x4];
-    u16 unk_22700;
-    u8 pad_22702[0x2];
-    f32 unk_22704;
-    f32 unk_22708;
-    f32 unk_2270C;
-    f32 unk_22710;
-    u8 arr_22714[0x7F0];
-    u8 arr_22F04[0x4];
-    u32 unk_22F08;
-    u32 unk_22F0C;
-    u32 unk_22F10;
-    u32 unk_22F14;
-    u8 unk_22F18;
-    u8 unk_22F19;
-    u8 unk_22F1A;
-    u8 unk_22F1B;
-    u8 unk_22F1C;
-    u8 unk_22F1D;
-    u8 unk_22F1E;
-    u8 pad_22F1F[0x1];
-    u8 unk_22F20;
-    u8 unk_22F21;
-    u8 unk_22F22;
-    u8 unk_22F23;
-    u8 unk_22F24;
-    u8 unk_22F25;
-    u8 unk_22F26;
-    u8 unk_22F27;
-    u8 arr_22F28[0x18];
-    f32 unk_22F40;
-    f32 unk_22F44;
-    u32 unk_22F48;
-    u32 unk_22F4C;
-    u32 unk_22F50;
-    u8 unk_22F54;
-    u8 pad_22F55[0x3];
-    u32 unk_22F58;
-    u8 arr_22F5C[0x1E];
-    u16 unk_22F7A;
-    u8 unk_22F7C;
-    u8 pad_22F7D[0x3];
-    u8 arr_22F80[0x96];
-    u8 unk_23016;
-    u8 pad_23017[0x1];
-    u32 unk_23018;
-    u32 unk_2301C;
-    u32 unk_23020;
-    u8 unk_23024;
-    u8 pad_23025[0x3];
-    u32 unk_23028;
-    u32 unk_2302C;
-    u32 unk_23030;
-    u32 unk_23034;
-    u32 unk_23038;
-    u32 unk_2303C;
-    u32 unk_23040;
-    u32 unk_23044;
-    f32 unk_23048;
-    f32 unk_2304C;
-    f32 unk_23050;
-    f32 unk_23054;
-    u8 unk_23058;
-    u8 pad_23059[0x3];
-    u32 unk_2305C;
-    u32 unk_23060;
-    u32 unk_23064;
-    u16 unk_23068;
-    u8 unk_2306A;
-    u8 pad_2306B[0x1];
-    u8 arr_2306C[0x4];
-    u8 arr_23070[0x4];
-    u32 unk_23074;
-    u32 unk_23078;
-    u32 unk_2307C;
-    u32 unk_23080;
-    u16 unk_23084;
-    u16 unk_23086;
-    u32 unk_23088;
-    u32 unk_2308C;
-    u32 unk_23090;
-    u32 unk_23094;
-    u32 unk_23098;
-    u32 unk_2309C;
-    u32 unk_230A0;
-    u32 unk_230A4;
-    u8 pad_230A8[0x28];
-    u32 unk_230D0;
-    u8 pad_230D4[0x4];
-    u8 arr_230D8[0x70];
-    u8 arr_23148[0x1380];
-    u8 arr_244C8[0x2718];
-    u8 arr_26BE0[0x324];
-    u32 unk_26F04;
-    u8 unk_26F08;
-    u8 pad_26F09[0x43B];
-    u32 unk_27344;
-    u8 unk_27348;
-    u8 pad_27349[0x43B];
-    u32 unk_27784;
-    u8 unk_27788;
-    u8 pad_27789[0x43B];
-    u32 unk_27BC4;
-    u8 unk_27BC8;
-    u8 pad_27BC9[0x43B];
-    u32 unk_28004;
-    u8 unk_28008;
-    u8 pad_28009[0x43B];
-    u32 unk_28444;
-    u8 unk_28448;
-    u8 pad_28449[0x43B];
-    u32 unk_28884;
-    u8 unk_28888;
-    u8 pad_28889[0x43B];
-    u32 unk_28CC4;
-    u8 unk_28CC8;
-    u8 pad_28CC9[0x117];
-    u8 arr_28DE0[0x8C40];
-    u8 arr_31A20[0xA20];
-    u8 arr_32440[0x1E60];
-    u8 arr_342A0[0x190];
-    u8 arr_34430[0x190];
-    u8 arr_345C0[0x10];
-    u8 arr_345D0[0x20];
-    u8 arr_345F0[0x4];
-    u8 unk_345F4;
-    u8 pad_345F5[0xB];
-    u8 unk_34600;
-} Obj_1_bss_3C00;
-
-/* fn_1_112F40 */
-typedef struct {
-    u8 pad_0[0x8];
-    u32 unk_8;  // 58 loads, 0 stores
-} Obj_1_bss_38458_Target_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    u32 unk_0;  // 10 loads, 1 stores
-    u16 unk_4;  // 0 loads, 2 stores
-    u8 pad_6[0x1C];
-    s16 unk_22;  // 4 loads, 4 stores
-    u16 unk_24;  // 0 loads, 1 stores
-    u8 pad_26[0x1E];
-    s16 unk_44;  // 1 loads, 1 stores
-    u16 unk_46;  // 0 loads, 1 stores
-    u8 unk_48;  // 30 loads, 13 stores
-    u8 unk_49;  // 2 loads, 1 stores
-    u8 unk_4A;  // 2 loads, 1 stores
-    u8 unk_4B;  // 2 loads, 2 stores
-    u8 unk_4C;  // 2 loads, 2 stores
-    u8 unk_4D;  // 1 loads, 1 stores
-    u8 pad_4E[0x2];
-    u32 unk_50;  // 5 loads, 1 stores
-    u32 unk_54;  // 2 loads, 1 stores
-    f32 unk_58;  // 0 loads, 3 stores
-    f32 unk_5C;  // 1 loads, 3 stores
-} Obj_1_bss_F68_Target_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    f32 unk_0;  // 2 loads, 10 stores
-    f32 unk_4;  // 3 loads, 8 stores
-    f32 unk_8;  // 2 loads, 7 stores
-    s16 unk_C;  // 9 loads, 7 stores
-    s16 unk_E;  // 2 loads, 3 stores
-    u32 unk_10;  // 2 loads, 9 stores
-    u32 unk_14;  // 0 loads, 6 stores
-    f32 unk_18;  // 2 loads, 3 stores
-    f32 unk_1C;  // 7 loads, 15 stores
-    f32 unk_20;  // 3 loads, 11 stores
-    f32 unk_24;  // 0 loads, 3 stores
-    f32 unk_28;  // 2 loads, 3 stores
-    u32 unk_2C;  // 11 loads, 11 stores
-    u16 unk_30;  // 0 loads, 2 stores
-    u16 unk_32;  // 0 loads, 3 stores
-    u16 unk_34;  // 0 loads, 3 stores
-    u8 unk_36;  // 0 loads, 3 stores
-    u8 unk_37;  // 0 loads, 4 stores
-    f32 unk_38;  // 0 loads, 3 stores
-    f32 unk_3C;  // 6 loads, 3 stores
-    f32 unk_40;  // 1 loads, 3 stores
-    u8 unk_44;  // 3 loads, 3 stores
-    u8 unk_45;  // 3 loads, 3 stores
-    u8 unk_46;  // 6 loads, 3 stores
-    u8 unk_47;  // 3 loads, 3 stores
-    s16 unk_48;  // 3 loads, 3 stores
-    s16 unk_4A;  // 3 loads, 3 stores
-    s16 unk_4C;  // 3 loads, 3 stores
-    s16 unk_4E;  // 3 loads, 3 stores
-    f32 unk_50;  // 0 loads, 3 stores
-    u32 unk_54;  // 2 loads, 3 stores
-    u32 unk_58;  // 3 loads, 3 stores
-} Obj_1_bss_4B9CC_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-    u32 unk_10;
-    u32 unk_14;
-    u32 unk_18;
-    u32 unk_1C;
-    u32 unk_20;
-    u32 unk_24;
-    u8 pad_28[0x4];
-    u8 arr_2C[0x1];
-    u8 unk_2D;
-    u8 unk_2E;
-    u8 unk_2F;
-    u8 arr_30[0x1];
-    u8 unk_31;
-    u8 unk_32;
-    u8 unk_33;
-    u8 arr_34[0x1];
-    u8 unk_35;
-    u8 unk_36;
-    u8 pad_37[0x1];
-    u32 unk_38;
-    u32 unk_3C;
-    u32 unk_40;
-    u8 arr_44[0x4];
-    u32 unk_48;
-    u32 unk_4C;
-    u8 arr_50[0x1];
-    u8 unk_51;
-    u16 unk_52;
-    u8 arr_54[0x13B0];
-    u32 unk_1404;
-    u8 arr_1408[0x1F8];
-    u32 unk_1600;
-    u8 arr_1604[0x10];
-    u32 unk_1614;
-    u8 arr_1618[0x10];
-    u32 unk_1628;
-    u8 arr_162C[0x10];
-    u32 unk_163C;
-    u8 arr_1640[0x10];
-    u32 unk_1650;
-    u8 arr_1654[0x10];
-    u32 unk_1664;
-    u8 arr_1668[0x10];
-    u32 unk_1678;
-    u8 arr_167C[0x10];
-    s8 *unk_168C[5];  // indexed per player (fn_1_F0E00)
-    u16 *unk_16A0[5];  // indexed per player (fn_1_F0E00)
-    u32 unk_16B4;
-    u8 arr_16B8[0x10];
-    u32 unk_16C8;
-    u8 unk_16CC;
-    u8 pad_16CD[0x3];
-    u32 unk_16D0;
-    u32 unk_16D4;
-    u32 unk_16D8;
-    u32 unk_16DC;
-    u8 unk_16E0;
-    u8 pad_16E1[0x3];
-    u32 unk_16E4;
-    u32 unk_16E8;
-    u32 unk_16EC[5];  // indexed per player (fn_1_E9770)
-    u32 unk_1700[5];  // indexed per player (fn_1_E9770)
-    u32 unk_1714[5];  // indexed per player (fn_1_E9770)
-    u32 unk_1728[5];  // indexed per player (fn_1_E9770)
-    u32 unk_173C;
-    u32 unk_1740;
-    u32 unk_1744;
-    u32 unk_1748;
-    u8 unk_174C;
-    u8 unk_174D;
-    u8 unk_174E;
-    u8 pad_174F[0x1];
-    u32 unk_1750;
-    u8 unk_1754;
-    u8 pad_1755[0x3];
-    f32 unk_1758;
-    f32 unk_175C;
-    f32 unk_1760;
-    u8 pad_1764[0x30];
-    u32 unk_1794;
-    u8 arr_1798[0x10];
-    u32 unk_17A8;
-    u8 arr_17AC[0x10];
-    u32 unk_17BC;
-    u32 unk_17C0;
-    u32 unk_17C4;
-    u32 unk_17C8;
-    u32 unk_17CC;
-    u16 unk_17D0;
-    u16 unk_17D2;
-    u16 unk_17D4;
-    u16 unk_17D6;
-    u16 unk_17D8;
-    u8 pad_17DA[0x2];
-    u32 unk_17DC;
-    u32 unk_17E0;
-    u32 unk_17E4;
-    u32 unk_17E8;
-    u32 unk_17EC;
-    u8 unk_17F0;
-    u8 unk_17F1;
-    u8 unk_17F2;
-    u8 unk_17F3;
-    u8 unk_17F4;
-    u8 unk_17F5;
-    u8 unk_17F6;
-    u8 unk_17F7;
-    u8 unk_17F8;
-    u8 unk_17F9;
-    u8 unk_17FA;
-    u8 unk_17FB;
-    u8 unk_17FC;
-    u8 unk_17FD;
-    u8 unk_17FE;
-    u8 pad_17FF[0x1];
-    u16 unk_1800;
-    u8 arr_1802[0xA];
-    u8 arr_180C[0x14];
-    u32 unk_1820;
-    u32 unk_1824;
-    u8 arr_1828[0x10];
-    u16 unk_1838;
-    s16 unk_183A;
-    u32 unk_183C;
-    u8 pad_1840[0x18];
-    u8 arr_1858[0x80];
-    u8 arr_18D8[0x30];
-    u8 arr_1908[0xC0];
-    u8 arr_19C8[0x620];
-    u32 unk_1FE8;
-    u16 unk_1FEC;
-    u8 pad_1FEE[0x76];
-    u32 unk_2064;
-    u32 unk_2068;
-    u32 unk_206C;
-    u8 pad_2070[0x64];
-    u8 arr_20D4[0x60];
-    u8 arr_2134[0xB4];
-    f32 unk_21E8;
-    u8 pad_21EC[0x20];
-    f32 unk_220C;
-    u8 pad_2210[0x24D];
-    u8 unk_245D;
-    u8 pad_245E[0x141A];
-    u32 unk_3878;
-    u32 unk_387C;
-    u8 unk_3880;
-    u8 pad_3881[0x3];
-    u32 unk_3884;
-    u32 unk_3888;
-    u8 unk_388C;
-    u8 pad_388D[0x3];
-    u32 unk_3890;
-    u32 unk_3894;
-    u32 unk_3898;
-    f32 unk_389C;
-    f32 unk_38A0;
-    u8 unk_38A4;
-    u8 unk_38A5;
-    u8 unk_38A6;
-    u8 pad_38A7[0x1];
-    u32 unk_38A8;
-    u32 unk_38AC;
-    u32 unk_38B0;
-    u32 unk_38B4;
-    u32 unk_38B8;
-    f32 unk_38BC;
-    u32 unk_38C0;
-    u8 arr_38C4[0x30];
-    u8 arr_38F4[0xC0];
-    u32 unk_39B4;
-    u32 unk_39B8;
-    u32 unk_39BC;
-    u8 arr_39C0[0x30];
-    u32 unk_39F0;
-    u8 arr_39F4[0x10];
-    u8 arr_3A04[0x30];
-    u8 arr_3A34[0xC0];
-    u8 arr_3AF4[0xC];
-    u8 arr_3B00[0x30];
-    u32 unk_3B30;
-    u8 arr_3B34[0x8];
-    u32 unk_3B3C;
-    u32 unk_3B40;
-    u32 unk_3B44;
-    u8 pad_3B48[0x2];
-    u16 unk_3B4A;
-    u8 pad_3B4C[0x30];
-    u32 unk_3B7C;
-    u8 arr_3B80[0x58];
-    u32 unk_3BD8;
-} Obj_1_bss_7B180_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    u32 unk_0;  // 4 loads, 4 stores
-    u8 pad_4[0x4];
-    u8 unk_8;  // 1 loads, 0 stores
-    u8 pad_9[0x7];
-} Obj_1_data_3D544_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    u32 unk_0;  // 5 loads, 1 stores
-    u8 unk_4;  // 5 loads, 2 stores
-    u8 unk_5;  // 0 loads, 1 stores
-    u8 unk_6;  // 0 loads, 1 stores
-    u8 unk_7;  // 0 loads, 1 stores
-    f32 unk_8;  // 9 loads, 2 stores
-    u8 unk_C;  // 6 loads, 1 stores
-    u8 unk_D;  // 1 loads, 1 stores
-    u8 unk_E;  // 1 loads, 1 stores
-    u8 unk_F;  // 1 loads, 0 stores
-    u8 unk_10;  // 6 loads, 1 stores
-    u8 unk_11;  // 1 loads, 1 stores
-    u8 unk_12;  // 0 loads, 1 stores
-    u8 unk_13;  // 0 loads, 1 stores
-    u8 unk_14;  // 5 loads, 1 stores
-    u8 unk_15;  // 0 loads, 1 stores
-    u8 unk_16;  // 0 loads, 1 stores
-    u8 pad_17[0x1];
-    u32 unk_18;  // 5 loads, 1 stores
-    u32 unk_1C;  // 5 loads, 1 stores
-    u32 unk_20;  // 6 loads, 1 stores
-    u32 unk_24;  // 6 loads, 1 stores
-} Obj_1_bss_6C7A4_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    u8 unk_0;  // 1 loads, 0 stores
-    u8 pad_1[0x97];
-    u32 unk_98;  // 1 loads, 1 stores
-    u32 unk_9C;  // 1 loads, 1 stores
-    u16 unk_A0;  // 5 loads, 4 stores
-    u16 unk_A2;  // 1 loads, 0 stores
-} Obj_1_bss_7EFD8_At40_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    u32 unk_0;  // 11 loads, 8 stores
-    u32 unk_4;  // 1 loads, 2 stores
-    u32 unk_8;  // 2 loads, 1 stores
-    u32 unk_C;  // 3 loads, 1 stores
-    u32 unk_10;  // 0 loads, 2 stores
-    u32 unk_14;  // 2 loads, 2 stores
-    u8 unk_18;  // 1 loads, 1 stores
-    u8 unk_19;  // 0 loads, 4 stores
-    u8 unk_1A;  // 1 loads, 3 stores
-    u8 unk_1B;  // 1 loads, 3 stores
-    u8 unk_1C;  // 0 loads, 2 stores
-    u8 unk_1D;  // 0 loads, 1 stores
-    u8 unk_1E;  // 0 loads, 1 stores
-    u8 unk_1F;  // 0 loads, 1 stores
-    u8 unk_20;  // 0 loads, 3 stores
-    u8 unk_21;  // 0 loads, 2 stores
-    u8 unk_22;  // 0 loads, 2 stores
-    u8 unk_23;  // 0 loads, 2 stores
-    u8 unk_24;  // 1 loads, 1 stores
-    u8 unk_25;  // 0 loads, 1 stores
-    u8 unk_26;  // 0 loads, 1 stores
-    u8 unk_27;  // 0 loads, 1 stores
-    u32 unk_28;  // 1 loads, 0 stores
-    u8 pad_2C[0xC];
-    u8 unk_38;  // 1 loads, 0 stores
-    u8 pad_39[0x3];
-    u8 unk_3C;  // 1 loads, 0 stores
-    u8 pad_3D[0x3];
-    Obj_1_bss_7EFD8_At40_L *unk_40;  // 50 loads, 0 stores
-} Obj_1_bss_7EFD8_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    u32 unk_0;  // 43 loads, 26 stores
-    u8 pad_4[0xE];
-} Obj_1_bss_6EAB4_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    u32 unk_0;  // 3 loads, 3 stores
-    u8 pad_4[0x4];
-    u32 unk_8;  // 1 loads, 0 stores
-    u32 unk_C;  // 1 loads, 0 stores
-    u8 pad_10[0x68];
-    u32 unk_78;  // 1 loads, 0 stores
-    u32 unk_7C;  // 1 loads, 0 stores
-    u32 unk_80;  // 8 loads, 3 stores
-    u8 pad_84[0x7C];
-    u32 unk_100;  // 0 loads, 3 stores
-    u8 pad_104[0x7C];
-    u32 unk_180;  // 0 loads, 3 stores
-    u8 pad_184[0x7C];
-    u32 unk_200;  // 0 loads, 3 stores
-    u8 pad_204[0x7C];
-    u32 unk_280;  // 0 loads, 3 stores
-    u8 pad_284[0x7C];
-    u32 unk_300;  // 0 loads, 3 stores
-    u8 pad_304[0x7C];
-    u32 unk_380;  // 0 loads, 3 stores
-    u8 pad_384[0x1C7C];
-} Obj_1_bss_4C688_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    u32 unk_0;  // 4 loads, 4 stores
-    u32 unk_4;  // 5 loads, 5 stores
-    u32 unk_8;  // 4 loads, 4 stores
-    u8 pad_C[0xBF4];
-} Obj_1_bss_88B50_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    u32 unk_0;  // 0 loads, 5 stores
-    u32 unk_4;  // 0 loads, 1 stores
-    u32 unk_8;  // 0 loads, 1 stores
-    u32 unk_C;  // 0 loads, 1 stores
-} Obj_1_bss_89760_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    f32 unk_0;  // 1 loads, 4 stores
-    u8 pad_4[0xC];
-} Obj_1_bss_89770_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    u32 unk_0;  // 1 loads, 1 stores
-    u32 unk_4;  // 1 loads, 0 stores
-    u32 unk_8;  // 1 loads, 0 stores
-    u8 pad_C[0x4];
-} Obj_1_bss_89750_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    u8 unk_0;  // 5 loads, 6 stores
-    u8 unk_1;  // 12 loads, 5 stores
-    u8 unk_2;  // 3 loads, 1 stores
-    u8 pad_3[0x1];
-    u16 unk_4;  // 2 loads, 3 stores
-    u8 pad_6[0x2];
-    u32 unk_8;  // 0 loads, 2 stores
-    u8 pad_C[0x4];
-    u32 unk_10;  // 9 loads, 1 stores
-    f32 unk_14;  // 18 loads, 5 stores
-    f32 unk_18;  // 14 loads, 1 stores
-    u32 unk_1C;  // 3 loads, 3 stores
-    u32 unk_20;  // 3 loads, 3 stores
-    u32 unk_24;  // 3 loads, 3 stores
-    u32 unk_28;  // 1 loads, 1 stores
-    u32 unk_2C;  // 1 loads, 1 stores
-    u32 unk_30;  // 1 loads, 1 stores
-    f32 unk_34;  // 0 loads, 3 stores
-    f32 unk_38;  // 4 loads, 5 stores
-    f32 unk_3C;  // 0 loads, 3 stores
-    f32 unk_40;  // 0 loads, 4 stores
-    u8 pad_44[0x1];
-    u8 unk_45;  // 2 loads, 0 stores
-    u8 pad_46[0x12];
-    f32 unk_58;  // 2 loads, 0 stores
-} Obj_1_bss_85250_At18_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    u32 unk_0;  // 3 loads, 0 stores
-    u32 unk_4;  // 3 loads, 0 stores
-    f32 unk_8;  // 4 loads, 0 stores
-} Obj_1_bss_85250_At20_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    u32 unk_0;  // 2 loads, 1 stores
-    u32 unk_4;  // 7 loads, 2 stores
-    u32 unk_8;  // 3 loads, 1 stores
-    u32 unk_C;  // 2 loads, 3 stores
-    Obj_1_bss_38458_Target_L *unk_10;  // 7 loads, 3 stores
-    u32 unk_14;  // 4 loads, 3 stores
-    Obj_1_bss_85250_At18_L *unk_18;  // 35 loads, 3 stores
-    u32 unk_1C;  // 25 loads, 2 stores
-    Obj_1_bss_85250_At20_L *unk_20;  // 19 loads, 3 stores
-    u32 unk_24;  // 4 loads, 1 stores
-    u32 unk_28;  // 2 loads, 2 stores
-    u32 unk_2C;  // 2 loads, 3 stores
-} Obj_1_bss_85250_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    u32 unk_0;  // 3 loads, 2 stores
-    u32 unk_4;  // 5 loads, 2 stores
-} Obj_1_bss_85280_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    u8 pad_0[0x4];
-    Obj_1_bss_38458_Target_L *unk_4;  // 13 loads, 0 stores
-    Obj_1_bss_38458_Target_L *unk_8;  // 14 loads, 0 stores
-    u8 pad_C[0x48];
-} Obj_1_bss_38460_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    u8 unk_0;  // 1 loads, 0 stores
-    u8 unk_1;  // 1 loads, 0 stores
-    u8 unk_2;  // 1 loads, 0 stores
-    u8 unk_3;  // 1 loads, 0 stores
-    u8 pad_4[0x5C];
-} Obj_1_data_3F28C_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    u32 unk_0;  // 4 loads, 0 stores
-    u32 unk_4;  // 4 loads, 0 stores
-    u32 unk_8;  // 4 loads, 0 stores
-    u8 pad_C[0x54];
-} Obj_1_data_3F2EC_L;
-
-/* fn_1_112F40 */
-typedef struct {
-    u8 unk_0;  // 2 loads, 3 stores
-    u8 pad_1[0x3];
-    f32 unk_4;  // 2 loads, 3 stores
-    f32 unk_8;  // 2 loads, 3 stores
-    u8 unk_C;  // 2 loads, 3 stores
-    u8 unk_D;  // 2 loads, 3 stores
-    u8 unk_E;  // 2 loads, 3 stores
-    u8 unk_F;  // 3 loads, 3 stores
-    u8 pad_10[0x1C];
-} Obj_1_bss_6D7F4;
-
-/* fn_1_112F40 */
-typedef struct {
-    u8 unk_0;  // 2 loads, 2 stores
-    u8 pad_1[0x3];
-    f32 unk_4;  // 3 loads, 2 stores
-    f32 unk_8;  // 3 loads, 2 stores
-    u8 unk_C;  // 3 loads, 2 stores
-    u8 unk_D;  // 2 loads, 1 stores
-    u8 unk_E;  // 2 loads, 1 stores
-    u8 unk_F;  // 2 loads, 0 stores
-    u32 unk_10;  // 3 loads, 1 stores
-    u32 unk_14;  // 1 loads, 1 stores
-    u8 pad_18[0x120];
-} Obj_1_bss_6D620;
-
-/* fn_1_112F40 */
-typedef struct {
-    u8 pad_0[0x14c];
-    Vec3 pos;
-    u8 pad_158[0x200 - 0x158];
-    f32 unk_200;
-} Fn183D28Body;
-
-/* fn_1_112F40 */
-typedef struct {
-    u8 pad_0[0x8];
-    Vec3 dir;
-    f32 radius;
-} Fn183D28Target;
-
-/* fn_1_112F40 */
-typedef struct {
-    s16 limit;
-    s16 pad_2;
-    Fn183D28Target **target;
-    u8 pad_8[4];
-} Fn183D28Entry;
-
-/* fn_1_112F40 */
-typedef struct {
-    u8 pad_0[0x8];
-    Fn183D28Target **target;
-} Fn183D28Slot;
-
-/* fn_1_112F40 */
-typedef struct {
-    u8 pad_0[0x344];
-    Fn183D28Slot *slots[1];
-} Fn183D28Alt;
-
-/* fn_1_112F40 */
-typedef struct {
-    u8 pad_0[0x320];
-    s16 index;
-    u8 pad_322[0xa];
-    Fn183D28Body *body;
-    Fn183D28Entry entries[6];
-    u8 pad_378[0x18];
-    u32 flags;
-    u8 pad_394[0xc];
-    Fn183D28Alt *alt;
-} Fn183D28Car;
-
-/* fn_1_112F40 */
-typedef struct {
-    u32 flags;
-    u8 pad_4[0x5];
-    u8 count;
-    u8 pad_A[0x14AE];
-    f64 pad_14B8;
-} CarTestInfo;
-
-/* fn_1_112F40 */
-typedef struct {
-    u8 pad_0[0x3ba];
-    s16 state;
-    u8 pad_3BC[0x84];
-} CarTestCar;
-
-/* fn_1_112F40 */
-typedef struct RopeMtx {
-    u8 data[0x40];
-} RopeMtx;
-
-/* fn_1_112F40 */
-typedef struct RopePool {
-    u8 pad_0[0x58];
-    f64 gravityHalf; /* 0x58 */
-    f32 gravity;     /* 0x60 */
-    u8 pad_64[0x38];
-    f32 slack;       /* 0x9C */
-    f32 one;         /* 0xA0 */
-    f32 maxDist2;    /* 0xA4 */
-} RopePool;
-
-/* fn_1_112F40 */
-struct fn_1_10CC38_lbl_1_rodata_7AB8_112F40 {
- u8 pad_0[0x58]; f64 unk_58; f32 unk_60; u8 pad_64[0x38]; f32 unk_9C;
- u8 pad_A0[0xA8]; Vec3f unk_148; f32 unk_154, unk_158, unk_15C, unk_160;
-};
-
-/* fn_1_112F40 */
-struct fn_1_115560_lbl_1_rodata_7AB8 {
- u8 pad_0[0x50]; f64 unk_50; u8 pad_58[0x130]; f64 unk_188,unk_190,unk_198;
- u8 pad_1A0[0x1C4]; Sig_fn_1_1286F4_Vec3f unk_364; f64 unk_370,unk_378;
-};
-
-/* fn_1_112F40 */
-typedef struct { u8 p0[8]; u8 *base; } Inner;
-
-/* fn_1_112F40 */
-typedef struct { u8 flags; u8 pad[0xF]; Vec3 pos; f32 w; u8 rest[0x44 - 0x20]; } Ent;
-
-/* fn_1_112F40 */
-typedef struct { u8 p0[0xC]; struct { u8 p[0x150]; Inner *in; } *c; u8 p1[0x8]; u32 count; u8 p2[0x8]; Ent *ents; } Obj;
-
-/* fn_1_112F40 */
-typedef struct {
-    u8 pad_0[0x8];
-    Fn1108BD0_Joint *elems;
-} Fn108EECList;
-
-/* fn_1_112F40 */
-typedef struct {
-    u8 pad_0[0x150];
-    Fn108EECList *list;
-} Fn108EECOwner;
-
-/* fn_1_112F40 */
-typedef struct {
-    u8 flags;
-    u8 pad_1[0xF];
-    Vec3 pos;
-    u8 pad_1C[0x28];
-} Fn108EECPoint;
-
-/* fn_1_112F40 */
-typedef struct {
-    u8 pad_0[0xC];
-    Fn108EECOwner *owner;
-    u8 pad_10[0x8];
-    u32 count;
-    u8 pad_1C[0x8];
-    Fn108EECPoint *points;
-} Fn108EECObj;
-
-/* fn_1_112F40 */
-struct fn_1_10AD18_Sig_fn_80077B14_fn_80077B14_Arg0 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_112F40 */
-struct fn_1_10BE3C_Sig_fn_80077B14_fn_80077B14_Arg0 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_112F40 */
-struct fn_1_10CC38_Sig_fn_80077B14_fn_80077B14_Arg0 { u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20; };
-
-/* fn_1_112F40 */
-struct fn_1_10D7D4_Sig_fn_80077B14_fn_80077B14_Arg0 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_112F40 */
-struct fn_1_110478_Sig_fn_80077B14_fn_80077B14_Arg0 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_112F40 */
-struct fn_1_111980_Sig_fn_80077B14_fn_80077B14_Arg0 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_112F40 */
-struct fn_1_1188CC_Sig_fn_80077B14_fn_80077B14_Arg0 {
-    u8 pad_0[0x4];
-    u32 unk_4;
-    u8 pad_8[0x18];
-    u32 unk_20;
-};
-
-/* fn_1_112F40 */
-struct fn_1_1192D0_Sig_fn_80077B14_fn_80077B14_Arg0 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_112F40 */
-struct fn_1_11A774_Sig_fn_80077B14_fn_80077B14_Arg0 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_112F40 */
-struct fn_1_11B958_Sig_fn_80077B14_fn_80077B14_Arg0 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_112F40 */
-struct fn_1_11C440_Sig_fn_80077B14_fn_80077B14_Arg0 {
-u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_112F40 */
-struct fn_1_11CD3C_Sig_fn_80077B14_fn_80077B14_Arg0 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_112F40 */
-struct fn_1_11F250_Sig_fn_80077B14_fn_80077B14_Arg0 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_112F40 */
-struct fn_1_124AD4_Sig_fn_80077B14_fn_80077B14_Arg0 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_112F40 */
-struct fn_1_1256EC_Sig_fn_80077B14_fn_80077B14_Arg0 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_112F40 */
-struct fn_1_125DF0_Sig_fn_80077B14_fn_80077B14_Arg0 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_112F40 */
-struct fn_1_126774_Sig_fn_80077B14_fn_80077B14_Arg0 {
-u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_112F40 */
-struct fn_1_12744C_Sig_fn_80077B14_fn_80077B14_Arg0 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_112F40 */
-typedef struct { u8 p0[0xC]; struct { u8 p[0x150]; Inner *in; } *c; u8 p1[0x8]; u32 count; u8 p2[0x8]; Ent *ents; } fn_1_108A90_Obj;
-
-/* fn_1_112F40 */
-struct fn_1_129D9C_fn_1_129D9C_vec {
-    f32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-};
-
-/* fn_1_112F40 */
-struct fn_1_129D9C_fn_1_129D9C_obj {
-    u8 pad_0[0x10];
-    u8 unk_10;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* fn_1_1132E4 */
 struct Sig_fn_80077B14_fn_80077B14_Arg0_1132E4 {
@@ -2927,7 +1026,7 @@ typedef struct Rope_1137E4 {
     u8 flags;
     u8 pad_1[0x7];
     u32 kind;
-    RopeOwner_10DDE4 *owner;
+    AccOwner *owner;
     void *skin;
     u8 pad_14[0x4];
     u32 count;
@@ -3111,26 +1210,12 @@ struct Sig_fn_1_129D9C_fn_1_129D9C_vec { f32 unk_0, unk_4, unk_8; };
 /* fn_1_11677C */
 struct fn_1_11677C_Copy12 { u32 a[3]; };
 
-/* fn_1_11677C */
-struct fzgx_pool_w20 { u32 w[20]; };
 
-/* fn_1_11677C */
-struct fzgx_pool_w71 { u32 w[71]; };
 
-/* fn_1_11677C */
-struct fzgx_pool_w48 { u32 w[48]; };
 
-/* fn_1_11677C */
-struct fzgx_pool_w7 { u32 w[7]; };
 
-/* fn_1_11677C */
-struct fzgx_pool_w8 { u32 w[8]; };
 
-/* fn_1_11677C */
-struct fzgx_pool_w19 { u32 w[19]; };
 
-/* fn_1_11677C */
-struct fzgx_pool_w40 { u32 w[40]; };
 
 /* fn_1_1171B8 */
 typedef struct {
@@ -3274,19 +1359,6 @@ typedef struct {
     Elem1185B4 *unk_24;
 } Obj1185B4;
 
-/* fn_1_1185B4 */
-typedef struct {
-    u8 pad_0[0x48];
-    f32 c_48; /* 0x048: 0.25 */
-    u8 pad_4c[0x18];
-    f32 c_64; /* 0x064: -1.0 */
-    f32 c_68; /* 0x068: 0.0 */
-    u8 pad_6c[0x4];
-    f32 c_70; /* 0x070: 2.0 */
-    f32 c_74; /* 0x074: 1.1920928955078125e-07 */
-    u8 pad_78[0x68];
-    f32 c_e0; /* 0x0e0: 0.75 */
-} AccessoryPool1185B4;
 
 /* fn_1_1188CC */
 typedef struct Rope_1188CC {
@@ -3301,27 +1373,7 @@ typedef struct Rope_1188CC {
     RopeNode_1137E4 *nodes;
 } Rope_1188CC;
 
-/* fn_1_1188CC */
-typedef struct {
-    u8 pad_0[0x58];
-    f64 d_scale;    /* 0x058: 0.0013611111376020642 */
-    f32 f_scale;    /* 0x060: 0.0027222223579883575f */
-    u8 pad_64[0x80];
-    f32 neg_qtr;    /* 0x0E4: -0.25f */
-    u8 pad_E8[0x308];
-    f32 limit;      /* 0x3F0: 1.2f */
-} AccessoryPool1188CC;
 
-/* fn_1_118D90 */
-struct fn_1_118D90_lbl_1_rodata_7AB8 {
-    u8 pad_0[0x64];
-    f32 unk_64;
-    f32 unk_68;
-    u8 pad_6C[0x3C];
-    f32 unk_A8;
-    u8 pad_AC[0x110];
-    f32 unk_1BC;
-};
 
 /* fn_1_1192D0 */
 struct Sig_fn_80077B14_fn_80077B14_Arg0_1192D0 {
@@ -3522,23 +1574,6 @@ typedef struct { u8 flags; u8 pad[7]; u32 index; Owner_11492C *owner;
  u32 pad14,count,linkCount,pad20; Node *nodes; Link *links; } Work_11F250;
 
 /* fn_1_120804 */
-typedef struct AccModel {
-    u8 pad[8];
-    u8 *base;
-    u8 pad0C[0x40];
-    f32 unk4C;
-} AccModel;
-
-/* fn_1_120804 */
-typedef struct AccOwner {
-    u8 pad[0x8C];
-    s32 kind;
-    u8 pad90[0x148 - 0x90];
-    u8 unk148[8];
-    AccModel *model;
-} AccOwner;
-
-/* fn_1_120804 */
 typedef struct AccWork {
     u8 flags;
     u8 pad[7];
@@ -3566,14 +1601,8 @@ typedef struct {
 
 /* fn_1_122348 */
 typedef struct {
-    u8 pad_0[0x8C];
-    s32 mode;
-} Owner122348;
-
-/* fn_1_122348 */
-typedef struct {
     u8 pad_0[0xC];
-    Owner122348 *owner;
+    AccOwner *owner;
     u8 pad_10[8];
     u32 count;
     u8 pad_1C[8];
@@ -3835,14 +1864,6 @@ typedef struct {
     u8 *unk_24;
 } fn_1_128038_AccessoryObject;
 
-/* fn_1_128884 */
-typedef struct {
-    u32 word_0;
-    u32 word_4;
-    u32 word_8;
-    u16 half_c;
-    u8 byte_e;
-} LookupTable;
 
 /* fn_1_128884 */
 typedef struct {
@@ -3865,79 +1886,16 @@ typedef struct {
     u16 field_18;
 } FnData;
 
-/* fn_1_128884 */
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    f32 unk_18;
-    f32 unk_1C;
-    u8 unk_20;
-} Obj_1_bss_89760_fn_1_128F10;
 
-/* fn_1_128884 */
-typedef struct lbl_1_bss_89770_t {
-    f32 unk_10;
-    f32 unk_14;
-    f32 unk_18;
-    f32 unk_1C;
-} lbl_1_bss_89770_t;
 
-/* fn_1_128884 */
-typedef struct lbl_1_bss_89780_t {
-    u8 unk_20;
-    u8 pad_1[0x1f];
-} lbl_1_bss_89780_t;
 
-/* fn_1_12907C */
-typedef struct {
-    u8 r, g, b, a;
-} Color_12907C;
 
-/* fn_1_12907C */
-typedef struct {
-    u8 pad_0[0x104];
-    u16 angle;   /* 0x104 */
-    u8 pad_106[2];
-    f32 height;  /* 0x108 */
-} Car_12907C;
 
-/* fn_1_12907C */
-struct Obj_t {
- u32 unk_0; u8 pad_4[0x148]; u8 unk_14C[4]; u8 pad_150[0x325];
- s8 unk_475; u8 pad_476[0x26]; u32 unk_49C;
-};
 
-/* fn_1_12907C */
-struct Ref { u8 pad_0[0x10]; u8 unk_10; u8 pad_11[7]; };
 
-/* fn_1_12907C */
-struct E30 { u8 pad[0x30]; };
 
-/* fn_1_12907C */
-struct Pool_12907C {
- f32 unk_0; u8 pad_4[0xC]; f32 unk_10; u8 pad_14[0x3C]; f32 unk_50; u8 pad_54[0x24];
- u32 unk_78; u32 unk_7C; u32 unk_80; u32 unk_84; u32 unk_88; u32 unk_8C; s32 unk_90; u32 unk_94;
- u8 pad_98[0x8]; u32 unk_A0; u32 unk_A4; s32 unk_A8; f32 unk_AC; f32 unk_B0; u8 pad_B4[0x4];
- f64 unk_B8; f32 unk_C0; f32 unk_C4; f32 unk_C8; f32 unk_CC; f32 unk_D0; f32 unk_D4;
- f32 unk_D8; f32 unk_DC; f32 unk_E0;
-};
 
-/* fn_1_12907C */
-struct fn_1_129D9C_chain {
-    u8 pad_0[0x38];
-    u32 unk_38;
-    u8 pad_3C[0xC];
-    u32 unk_48;
-};
-
-/* fn_1_12907C */
-typedef struct { f32 value0, value1, value2; } Sig_fn_8006F78C_Fn8006F78CData_12907C;
-
-/* fn_1_12907C */
+/* CheckDisp */
 typedef struct {
     u8 unk_00[8];
     u8 unk_08[0x30];
@@ -3945,163 +1903,21 @@ typedef struct {
     char unk_3C[1];
 } DisplayData;
 
-extern void C_MTXOrtho(Sig_fn_80015EE8_Fn80015EE8Out *, f32, f32, f32, f32, f32, f32);
-extern void OSCancelThread(void *arg0);
-extern s32 OSIsThreadTerminated(void *arg0);
-extern void OSPanic(const char *, int, const char *, ...);
-extern void _restgpr_27(void);
-extern void _savegpr_27(void);
-extern s32 camera_get_state(void);
-extern f64 fabs(f64);
-extern void fn_1_103AA8(void);
-extern void fn_1_103AD4(void);
-extern void fn_1_103B00();
-extern void fn_1_103FCC(void);
-extern void fn_1_105744(void);
-extern void fn_1_105768(void);
-extern void fn_1_10688C(void);
-extern void fn_1_106B68(void);
-extern void fn_1_106DB4(void);
-extern u32 fn_1_1071E8(u8 *, u32, void *, void *, void *);
-extern u8 *fn_1_14F04(void);
-extern void fn_1_3EF14(void *);
-extern s16 fn_1_3F0C8(void);
-extern u32 fn_1_3F7E0(void);
-extern s32 fn_1_40B20(void);
-extern void *fn_1_45D0(void *manager, int type, void *data, int code);
-extern void *fn_1_4630(u32, u32, const char *, s32);
-extern void fn_1_466B0(s32 arg0, s32 arg1);
-extern void fn_1_469BC(void);
-extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
-extern s32 fn_1_485A8(s32);
-extern void fn_1_49410(void);
-extern void fn_1_494DC(s16);
-extern void fn_1_49514(void *);
-extern void fn_1_4954C(f32);
-extern void fn_1_4955C(f32, f32);
-extern void fn_1_495A0(f32);
-extern void fn_1_495C8(u8);
-extern void fn_1_495FC(void);
-extern void fn_1_4966C(f32, f32);
-extern void fn_1_496FC(f32, f32);
-extern void fn_1_49738(void (*)(void));
-extern void fn_1_4A0D8(const char *);
-extern s32 fn_1_4C10(void);
-extern void fn_1_52070(u32);
-extern void fn_1_520A0(void);
-extern void fn_1_520CC(void);
-extern void *fn_1_54448(s32 arg0);
-extern void *fn_1_5448C(void *);
-extern void fn_1_5489C(void *, void *);
-extern void *fn_1_548AC(u32);
-extern s32 fn_1_54E34(void *, f32);
-extern void *fn_1_55210(void *);
-extern void fn_1_556B8(void *);
-extern void fn_1_57714(s32 arg0);
-extern void fn_1_57720(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void fn_1_57CD0(s32 arg0, void *arg1);
-extern u32 fn_1_58C4(void);
-extern u32 fn_1_5910(void);
-extern s32 fn_1_6B48(u32 index);
-extern s32 fn_1_6EC0(u8);
-extern s8 fn_1_84124(Fn183D28Car *, s8, s8, u8 *);
-extern s8 fn_1_84408(CarTestCar *);
-extern s8 fn_1_84644(Fn183D28Body *);
-extern void *fn_1_86254(s32);
-extern Car_12907C *fn_1_8627C(s32);
-extern void fn_1_862A8(s32, struct Vec3 *);
-extern void fn_1_862D4(s32, Vec3 *);
-extern u32 fn_1_864E8(s32);
-extern s8 fn_1_86624(void);
-extern s32 fn_1_86678(s32 arg);
-extern u32 fn_1_86810(s32);
-extern f32 fn_1_8CAF4(s16, u32);
-extern void fn_1_8E084(CarTestCar *, u32 *, s32);
 extern const char *fn_1_950E8(void *);
-extern void fn_1_9D0EC(u32, u32, void*, void*);
-extern void fn_1_9E5B8(void *);
-extern void fn_1_A714C(f32 *, f32 *, f32 *, f32 *);
-extern f32 fn_1_A71AC(void);
-extern f32 fn_1_A71BC(void);
 extern void fn_1_A8EB0(int, int);
-extern u8 fn_1_D66BC(void *, void *);
-extern u32 fn_1_EB0B0(void);
-extern u8 *fn_1_F1C54(u32);
-extern s32 fn_1_F1D60(void);
-extern s32 fn_1_F2F34(void);
 extern void fn_1_F7870(void *);
-extern void fn_80008BA8(void *dst, void *src, int size);
-extern void fn_80008BEC(void *arg0, int arg1, int arg2);
-extern void fn_8006E250(void *, void *);
 extern void fn_8006E978(void *, void *, void *);
-extern void fn_8006F78C(void *, void *, f32);
-extern void fn_80072558(void);
-extern void fn_800737E4(void *, s32);
-extern void fn_80074918(u8, s32, u8);
 extern void *fn_80077B14(void *);
 extern void *fn_80077B64(void *);
-extern Obj_1_bss_6D620 lbl_1_bss_6D620;
-extern u32 lbl_1_bss_6D7E8;
-extern u8 lbl_1_bss_6D7F0;
-extern Obj_1_bss_6D7F4 lbl_1_bss_6D7F4;
-extern struct E30 lbl_1_bss_7CA58[168];
-extern u32 lbl_1_bss_85288[2];
-extern u8 lbl_1_bss_86EC4;
-extern u16 lbl_1_bss_86ECC;
-extern u8 lbl_1_bss_89780[32];
-extern u32 lbl_1_bss_897A4;
-extern u32 lbl_1_bss_897A8;
-extern u32 lbl_1_data_1E5C0[13];
-extern u8 lbl_1_data_1EF5C[0x80];
-extern u32 lbl_1_data_1EFDC;
-extern u32 lbl_1_data_1EFE4;
-extern u32 lbl_1_data_1F1D8;
-extern u8 lbl_1_data_1F4FC[0xA4];
-extern u8 lbl_1_data_1F5A0[0xA4];
-extern u32 lbl_1_data_1FFDC;
-extern Obj_1_bss_89770_L lbl_1_data_1FFE0;
-extern FontDrawPacket lbl_1_rodata_26F8;
-extern f32 lbl_1_rodata_78E8[19];
-extern f32 lbl_1_rodata_7934[11];
-extern f32 lbl_1_rodata_7960[43];
-extern f32 lbl_1_rodata_7A40[2];
-extern f32 lbl_8006D0B4(f32);
 extern f32 lbl_8006D0E8(f32);
 extern f32 lbl_8006D118(f32, f32 *);
 extern f32 lbl_8006D188(s32);
-extern s32 lbl_8006D24C(f32, f32);
-extern void lbl_8006D668(void *);
-extern f32 lbl_8006D6FC(void *, void *);
-extern void lbl_8006D758(void);
-extern void lbl_8006D7B0(void);
-extern void lbl_8006D9D8(void *);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DBAC(void *);
-extern void lbl_8006DBE4(void);
-extern void lbl_8006DC20(void);
-extern void lbl_8006DCA4(void);
-extern void lbl_8006DD14(void *arg0, void *arg1);
-extern void lbl_8006DFC4(void *);
-extern void lbl_8006DFE8(Vec3 *);
-extern void lbl_8006E0A4(void *);
-extern void lbl_8006E0B4(f32, f32, f32);
-extern void lbl_8006E14C(f32);
-extern void lbl_8006E1B0(void *, void *);
-extern void lbl_8006E1C0(void *, void *);
 extern u32 lbl_801A63C0;
-extern u32 lbl_801A6410;
-extern u32 lbl_801A66A0;
-extern s32 lbl_801A66B4;
-extern struct fn_1_129D9C_system *lbl_801A6D00;
+#include "game/game_main.h"
 extern void mathutil_mtxA_from_quat(void *);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s16);
 extern void mathutil_mtxA_rotate_z(s16);
-extern int sprintf(char *, const char *, ...);
-extern int strcmp(void *, void *);
-extern void strcpy(void *, void *);
-extern char *strstr(const char *, const char *);
 
 void fn_1_107900(void);
 void fn_1_107930(fn_1_107930_Object *arg);
@@ -4162,7 +1978,7 @@ void fn_1_1177C4(Rope_1177C4 *rope);
 void fn_1_117D5C(Rope_117D5C *rope);
 void fn_1_1185B4(Obj1185B4 *obj);
 void fn_1_1188CC(Rope_1188CC *rope);
-void fn_1_118D90(u32 arg0, f32 arg1);
+void fn_1_118D90(Rope_10DDE4 *rope);
 void fn_1_1192D0(Work_1192D0 *arg0);
 void fn_1_11A158(fn_1_10D2F0_Obj *obj);
 void fn_1_11A774(Work_11A774 *arg0);
@@ -4204,8 +2020,8 @@ u8 fn_1_128DD8(u8 value);
 u8 fn_1_128E10(u8 value);
 void fn_1_128E8C(u32 unused, FnData *data);
 void fn_1_128F10(void);
-void fn_1_128F54(void);
-void fn_1_12907C(void);
+void Check(void);
+void CheckDisp(void);
 void fn_1_12999C(void);
 void fn_1_129D9C(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4, u8 arg5, u8 arg6, u8 arg7, f32 arg3);
 void fn_1_12A080(void);
@@ -4475,7 +2291,7 @@ void fn_1_107930(fn_1_107930_Object *arg) {
     fn_1_107930_Entry *e2;
     void *node;
     fn_1_107930_Entry *e;
-    Obj_1_bss_8B3A0 *state;
+    RaceSelect *state;
     s32 skip;
     u32 *p;
     u32 n;
@@ -4562,7 +2378,7 @@ void fn_1_107C74(BgOwner *owner) {
     u32 j;
     u32 i;
     u32 k;
-    BgEntry *entry;
+    struct BgEntry *entry;
     u8 *model;
     BgRange *range;
     Vec3 b;
@@ -4646,14 +2462,6 @@ void fn_1_107F50(void *arg0) {
 
 /* VIEWS */
 #define lbl_1_bss_86ED0 (*(Obj_1_bss_86ED0_L *)&lbl_1_bss_86ED0)
-/* begin rel/main_rel/globals.h (deltawave784/fzgx@7d73e43f (CC0)) */
-
-#define REL_MAIN_REL_GLOBALS_H
-
-// Generated by `fzgx headers --module main_rel`: layouts recovered from every access in the
-
-// module's disassembly (matched or not). Field names are offsets until the librarian names them;
-
 // offsets and widths are facts, names are not. Regenerate rather than hand-edit padding.
 
 // lbl_1_bss_960: .bss size 0x2, referenced by 110 functions, shape {'object': 231}
@@ -4670,7 +2478,6 @@ void fn_1_107F50(void *arg0) {
 
 // lbl_1_data_3F510: .data size 0x68, 3 refs from bg_common.c (own data block)
 
-/* end rel/main_rel/bg_common.h */
 
 void fn_1_107F74(BgObj *obj, int flag) {
     u32 i;
@@ -4714,7 +2521,7 @@ void fn_1_107F74(BgObj *obj, int flag) {
         if (lbl_1_bss_960 != 4) {
             names = lbl_1_data_3FCAC;
             if (strstr(names[e->unk_8], "_MANT") != NULL) {
-                fn_1_F7870(lbl_1_data_1E5C0);
+                fn_1_F7870(&lbl_1_data_1E5C0);
             }
         }
     }
@@ -4792,7 +2599,6 @@ void fn_1_108128(Fn108128Context *context, u32 stride) {
 
 #define GAME_MAIN_REL_SHARED_TYPES_H
 
-/* end game/main_rel/accessory_types.h */
 
 /* model vertex, 0x40 bytes */
 
@@ -4843,22 +2649,22 @@ void fn_1_10846C(Obj10846C *obj) {
     obj->groupCount = 0;
     obj->unk_1C = 0;
     if (obj->groups != NULL) {
-        fn_1_46B4((u32)lbl_801A6410, (u32)obj->groups, "accessory.c", 988);
+        fn_1_46B4(__OSCurrHeap, obj->groups, "accessory.c", 988);
         obj->groups = NULL;
     }
     if (obj->unk_28 != NULL) {
-        fn_1_46B4((u32)lbl_801A6410, (u32)obj->unk_28, "accessory.c", 989);
+        fn_1_46B4(__OSCurrHeap, obj->unk_28, "accessory.c", 989);
         obj->unk_28 = NULL;
     }
     if (obj->positions != NULL) {
-        fn_1_46B4((u32)lbl_801A6410, (u32)obj->positions, "accessory.c", 991);
+        fn_1_46B4(__OSCurrHeap, obj->positions, "accessory.c", 991);
         obj->positions = NULL;
     }
 
     count = fn_80077B64((void *)model);
     verts = fn_80077B14(model);
-    obj->groups = (Group10846C *)((u32)fn_1_4630((u32)lbl_801A6410, (u32)(*count * sizeof(Group10846C)), "accessory.c", (s32)998));
-    obj->positions = (Vec3 *)((u32)fn_1_4630((u32)lbl_801A6410, (u32)(*count * sizeof(Vec3)), "accessory.c", (s32)999));
+    obj->groups = (Group10846C *)((u32)fn_1_4630(__OSCurrHeap, (u32)(*count * sizeof(Group10846C)), "accessory.c", (s32)998));
+    obj->positions = (Vec3 *)((u32)fn_1_4630(__OSCurrHeap, (u32)(*count * sizeof(Vec3)), "accessory.c", (s32)999));
     for (i = 0; i < *count; i++) {
         obj->positions[i] = verts->pos;
         verts++;
@@ -4959,22 +2765,22 @@ void fn_1_108920(u32 accessory) {
     }
     positions = *(u32 *)(accessory + 100);
     if (positions != 0) {
-        fn_1_46B4(lbl_801A6410, positions, (void *)"accessory.c", 1154);
+        fn_1_46B4(__OSCurrHeap, (void *)positions, (void *)"accessory.c", 1154);
         *(u32 *)((u8 *)accessory + 100) = 0;
     }
     entries = *(u32 *)(accessory + 36);
     if (entries != 0) {
-        fn_1_46B4(lbl_801A6410, entries, (void *)"accessory.c", 1157);
+        fn_1_46B4(__OSCurrHeap, (void *)entries, (void *)"accessory.c", 1157);
         *(u32 *)((u8 *)accessory + 36) = 0;
     }
     indices = *(u32 *)(accessory + 40);
     if (indices != 0) {
-        fn_1_46B4(lbl_801A6410, indices, (void *)"accessory.c", 1158);
+        fn_1_46B4(__OSCurrHeap, (void *)indices, (void *)"accessory.c", 1158);
         *(u32 *)((u8 *)accessory + 40) = 0;
     }
     extra_data = *(u32 *)(accessory + 44);
     if (extra_data != 0) {
-        fn_1_46B4(lbl_801A6410, extra_data, (void *)"accessory.c", 1159);
+        fn_1_46B4(__OSCurrHeap, (void *)extra_data, (void *)"accessory.c", 1159);
         *(u32 *)((u8 *)accessory + 44) = 0;
     }
     fn_80008BEC((void *)accessory, 0, 104);
@@ -5201,7 +3007,6 @@ static void accessory_node_fall(Vec3 *pos, Vec3 *vel) {
 
 #define GAME_MAIN_REL_SHARED_TYPES_H
 
-/* end game/main_rel/accessory_types.h */
 
 void fn_1_1091D4(u32 arg0) {
     u32 v1;
@@ -5269,7 +3074,7 @@ void fn_1_1091D4(u32 arg0) {
     v34 = ((*(u32 *)(arg0 + 24) - 2) >> 1);
     t5 = ((v34 - 1) << 1) + 4;
     *(u32 *)((u8 *)arg0 + 28) = v34 + t5;
-    v1 = lbl_801A6410;
+    v1 = __OSCurrHeap;
     t5 = ((u32)fn_1_4630(v1, (*(u32 *)(arg0 + 28) * 12), "accessory.c", 0x666));
     v1 = t5;
     *(u32 *)((u8 *)arg0 + 40) = v1;
@@ -5837,20 +3642,14 @@ void fn_1_10A6A0(fn_1_10A6A0_Object *self)
 
 /* VIEWS */
 void fn_1_10A8D0(Graph_10A8D0 *g) {
-
-    struct { u32 value; } offset;
     u32 k;
-    struct { u32 value; } crossIndex;
+    Node_10A8D0 *b;
     Node_10A8D0 *c;
     u32 j;
-    u32 i;
-    struct { Node_10A8D0 *value; } pairA;
-    Node_10A8D0 *a;
-    struct { Node_10A8D0 *value; } b;
-    Node_10A8D0 *p;
     u32 half;
-    struct { u32 value; } inner;
-    struct { u32 value; } edgeOffset;
+    u32 i;
+    Node_10A8D0 *a;
+    Node_10A8D0 *p;
 
     if (g == NULL) {
         return;
@@ -5869,43 +3668,31 @@ void fn_1_10A8D0(Graph_10A8D0 *g) {
     }
 
     /* flagged nodes first */
-    i = 0;
-    a = g->nodes;
-    offset.value = i;
-    for (; i < g->nodeCount; offset.value += sizeof(Node_10A8D0), i++, a++) {
-        b.value = (Node_10A8D0 *)((u8 *)g->nodes + offset.value) + 1;
-        for (j = i + 1; j < g->nodeCount; j++, b.value++) {
-            if ((a->flag & 1) && !(b.value->flag & 1)) {
-                fn_1_128884((void *)a, (void *)b.value, sizeof(Node_10A8D0));
+    for (i = 0, a = g->nodes; i < g->nodeCount; i++, a++) {
+        for (j = i + 1, p = &g->nodes[i] + 1; j < g->nodeCount; j++, p++) {
+            if ((a->flag & 1) && !(p->flag & 1)) {
+                fn_1_128884((void *)a, (void *)p, sizeof(Node_10A8D0));
             }
         }
     }
 
     /* within a flag group, by keyB descending */
-    i = 0;
-    a = g->nodes;
-    offset.value = i;
-    for (; i < g->nodeCount; offset.value += sizeof(Node_10A8D0), i++, a++) {
-        b.value = (Node_10A8D0 *)((u8 *)g->nodes + offset.value) + 1;
-        for (j = i + 1; j < g->nodeCount; j++, b.value++) {
-            if (a->flag == b.value->flag && a->keyB > b.value->keyB) {
-                fn_1_128884((void *)a, (void *)b.value, sizeof(Node_10A8D0));
+    for (i = 0, a = g->nodes; i < g->nodeCount; i++, a++) {
+        for (j = i + 1, b = &g->nodes[i] + 1; j < g->nodeCount; j++, b++) {
+            if (a->flag == b->flag && a->keyB > b->keyB) {
+                fn_1_128884((void *)a, (void *)b, sizeof(Node_10A8D0));
             }
         }
     }
 
     /* then by keyA, direction depending on the sign of keyB */
-    i = 0;
-    a = g->nodes;
-    offset.value = i;
-    for (; i < g->nodeCount; offset.value += sizeof(Node_10A8D0), i++, a++) {
-        b.value = (Node_10A8D0 *)((u8 *)g->nodes + offset.value) + 1;
-        for (j = i + 1; j < g->nodeCount; j++, b.value++) {
-            if (a->flag == b.value->flag) {
-                if (a->keyA < b.value->keyA && a->keyB > 0.0f && b.value->keyB > 0.0f) {
-                    fn_1_128884((void *)a, (void *)b.value, sizeof(Node_10A8D0));
-                } else if (a->keyA > b.value->keyA && a->keyB < 0.0f && b.value->keyB < 0.0f) {
-                    fn_1_128884((void *)a, (void *)b.value, sizeof(Node_10A8D0));
+    for (i = 0, a = g->nodes; i < g->nodeCount; i++, a++) {
+        for (j = i + 1, b = &g->nodes[i] + 1; j < g->nodeCount; j++, b++) {
+            if (a->flag == b->flag) {
+                if (a->keyA < b->keyA && a->keyB > 0.0f && b->keyB > 0.0f) {
+                    fn_1_128884((void *)a, (void *)b, sizeof(Node_10A8D0));
+                } else if (a->keyA > b->keyA && a->keyB < 0.0f && b->keyB < 0.0f) {
+                    fn_1_128884((void *)a, (void *)b, sizeof(Node_10A8D0));
                 }
             }
         }
@@ -5913,51 +3700,45 @@ void fn_1_10A8D0(Graph_10A8D0 *g) {
 
     /* edges inside each half plus the ones joining the halves */
     half = g->nodeCount / 2;
-    inner.value = (half - 1) * 2;
-    g->edgeCount = inner.value + half;
-    g->edges = fn_1_4630(lbl_801A6410, g->edgeCount * sizeof(Edge_10A8D0), "accessory.c", 0x8e1);
+    k = (half - 1) * 2;
+    g->edgeCount = k + half;
+    g->edges = fn_1_4630(__OSCurrHeap, g->edgeCount * sizeof(Edge_10A8D0), "accessory.c", 0x8e1);
 
-    i = 0;
-    edgeOffset.value = i;
-    k = 0;
-    a = g->nodes;
-    for (; i < g->nodeCount - 1; i++, a++) {
+    for (i = 0, k = 0, a = g->nodes; i < g->nodeCount - 1; i++, a++) {
         if (a->flag == a[1].flag) {
-            ((Edge_10A8D0 *)((u8 *)g->edges + edgeOffset.value))->a = a;
-            ((Edge_10A8D0 *)((u8 *)g->edges + edgeOffset.value))->b = a + 1;
-            ((Edge_10A8D0 *)((u8 *)g->edges + edgeOffset.value))->weight = fn_1_1289BC((void *)a, (void *)(a + 1));
-            edgeOffset.value += sizeof(Edge_10A8D0);
+            g->edges[k].a = a;
+            g->edges[k].b = a + 1;
+            g->edges[k].weight = fn_1_1289BC((void *)a, (void *)(a + 1));
             k++;
         }
     }
 
-    pairA.value = g->nodes;
-    p = pairA.value;
+    a = g->nodes;
+    b = a;
     for (i = 0; i < g->nodeCount; i++) {
-        if (p->flag != p[1].flag) {
-            c = p + 1;
+        if (b->flag != b[1].flag) {
+            c = b + 1;
             break;
         }
-        p++;
+        b++;
     }
 
-    inner.value = k * sizeof(Edge_10A8D0);
-    for (crossIndex.value = 0; crossIndex.value < g->nodeCount; crossIndex.value++, pairA.value++, c++) {
-        ((Edge_10A8D0 *)((u8 *)g->edges + inner.value))->a = pairA.value;
-        ((Edge_10A8D0 *)((u8 *)g->edges + inner.value))->b = c;
-        ((Edge_10A8D0 *)((u8 *)g->edges + inner.value))->weight = fn_1_1289BC((void *)pairA.value, (void *)c);
-        inner.value += sizeof(Edge_10A8D0);
-        if (pairA.value->flag != pairA.value[1].flag) {
+    for (i = 0; i < g->nodeCount; i++, a++, c++) {
+        g->edges[k].a = a;
+        g->edges[k].b = c;
+        g->edges[k].weight = fn_1_1289BC((void *)a, (void *)c);
+        k++;
+        if (a->flag != a[1].flag) {
             break;
         }
     }
 
-    p = &g->nodes[g->nodeCount / 2];
-    for (i = g->nodeCount / 2; i < g->nodeCount; i++, p++) {
+    a = &g->nodes[g->nodeCount / 2];
+    for (i = g->nodeCount / 2; i < g->nodeCount; i++, a++) {
         half = g->nodeCount / 2;
-        p->value = -1.0 * PPC_FABS(lbl_8006D188((s16)(((i - half) << 15) / half + 0x4000)));
-        p->value *= 0.75f;
-        p->value -= 0.25f;
+        a->value = -1.0 * PPC_FABS(lbl_8006D188((s16)(((i - half) << 15) / half + 0x4000)));
+        a->value *= 0.75f;
+        a->value -= 0.25f;
     }
 }
 
@@ -5968,23 +3749,8 @@ void fn_1_10A8D0(Graph_10A8D0 *g) {
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-/* end rel/main_rel/car_test.h */
 
-/* end game/main_rel/car_test_types.h */
 
-/* begin game/vec3.h (deltawave784/windows-and-types@cf9407c75) */
-
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3 likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-#define REL_MAIN_REL_ACCESSORY_H
-
-/* end rel/main_rel/accessory.h */
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
@@ -6358,18 +4124,6 @@ void fn_1_10B800(struct Accessory *acc) {
     }
 }
 
-/* begin game/main_rel/accessory_types.h (deltawave784/fzgx@13b0aeca (CC0)) */
-
-#define GAME_MAIN_REL_ACCESSORY_TYPES_H
-
-// Types (and the externs that name them) of accessory.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-/* begin game/main_rel/shared_types.h (deltawave784/fzgx@13b0aeca (CC0)) */
-
-#define GAME_MAIN_REL_SHARED_TYPES_H
-
 /* fzgx-allow: S2 pool primer sink */
 
 #define LINK(e, p, q)                                                              \
@@ -6433,7 +4187,7 @@ void fn_1_10BA00(Obj10BA00 *obj) {
 
         n = obj->groupCount >> 2;
         obj->edgeCount = (n - 1) * 4 + n * 3;
-        obj->edges = fn_1_4630(lbl_801A6410, obj->edgeCount * sizeof(Edge10BA00), "accessory.c", 0xB4F);
+        obj->edges = fn_1_4630(__OSCurrHeap, obj->edgeCount * sizeof(Edge10BA00), "accessory.c", 0xB4F);
 
         for (i = 0, e = 0, g = obj->groups; i < obj->groupCount; i += 4, g += 4) {
             LINK(e, g, g + 1);
@@ -6468,23 +4222,8 @@ void fn_1_10BA00(Obj10BA00 *obj) {
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-/* end rel/main_rel/car_test.h */
 
-/* end game/main_rel/car_test_types.h */
 
-/* begin game/vec3.h (deltawave784/windows-and-types@cf9407c75) */
-
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3 likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-#define REL_MAIN_REL_ACCESSORY_H
-
-/* end rel/main_rel/accessory.h */
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
@@ -6642,18 +4381,6 @@ void fn_1_10BE3C(Work_10BE3C *arg0) {
 #undef dif
 #undef delta
 
-/* begin game/main_rel/accessory_types.h (deltawave784/fzgx, CC0) */
-
-#define GAME_MAIN_REL_ACCESSORY_TYPES_H
-
-// Types (and the externs that name them) of accessory.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-/* begin game/main_rel/shared_types.h (deltawave784/fzgx, CC0) */
-
-#define GAME_MAIN_REL_SHARED_TYPES_H
-
 /* fzgx-allow: S2 pool primer sink */
 
 void fn_1_10C4E4(Graph10C4E4 *g) {
@@ -6783,8 +4510,8 @@ void fn_1_10C7B4(fn_1_10C7B4_AccessoryObject *self) {
                 j = 0;
                 src = (Fn1_10C7B4_Triple *)&lbl_1_bss_88B50;
                 while (j < self->unk_18) {
-                    *(Fn1_10C7B4_Triple *)&dst->unk_10 = src[j];
-                    dst->unk_14.value = dst->unk_14.value - 0.0001;
+                    dst->pos = src[j];
+                    dst->pos.y = dst->pos.y - 0.0001;
                     j++;
                     dst = (AccessoryItem *)((u8 *)dst + 0x44);
                 }
@@ -6794,9 +4521,9 @@ void fn_1_10C7B4(fn_1_10C7B4_AccessoryObject *self) {
                 u32 k;
                 AccessoryItem *dst = (AccessoryItem *)self->unk_24;
                 for (k = 0; k < self->unk_18; k++) {
-                    dst->unk_34 = dst->unk_10.value - dst->unk_1C.value;
-                    dst->unk_38 = dst->unk_14.value - dst->unk_20.value;
-                    dst->unk_3C = dst->unk_18.value - dst->unk_24.value;
+                    dst->unk_34 = dst->pos.x - dst->unk_1C.value;
+                    dst->unk_38 = dst->pos.y - dst->unk_20.value;
+                    dst->unk_3C = dst->pos.z - dst->unk_24.value;
                     dst = (AccessoryItem *)((u8 *)dst + 0x44);
                 }
             }
@@ -6894,23 +4621,8 @@ void fn_1_10C9B0(Fn10C9B0List *list) {
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-/* end rel/main_rel/car_test.h */
 
-/* end game/main_rel/car_test_types.h */
 
-/* begin game/vec3.h (deltawave784/fzgx@7d73e43f (CC0)) */
-
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3 likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-#define REL_MAIN_REL_ACCESSORY_H
-
-/* end rel/main_rel/accessory.h */
 
 #define BASE(r) ((r)->owner->model->data + lbl_1_data_3FFBC[(r)->index] * 0x18c)
 
@@ -6930,8 +4642,7 @@ void fn_1_10CC38(Rope *arg0) {
  Particle *group;
  Particle *p;
  u32 i;
- struct { u8 *value; } base_holder;
-#define base base_holder.value
+ u8 *base;
  u16 *link;
  u8 *vertices;
  Vec3 loc_20, loc_14, loc_8;
@@ -6960,10 +4671,10 @@ void fn_1_10CC38(Rope *arg0) {
  p_r2->vel.y-=0.0027222224f;
  }
  }
- { u8 *b2; u32 k;
- b2=BASE(arg0); p_r3=arg0->particles;
+ { u32 k;
+ base=BASE(arg0); p_r3=arg0->particles;
  for(k=0;k<arg0->count;k++,p_r3++) {
- SETMAT(b2); lbl_8006DAEC();
+ SETMAT(base); lbl_8006DAEC();
  if(p_r3->flags&1) { lbl_8006DBE4(); TRANS(&p_r3->local,&p_r3->pos); }
  lbl_8006DC20();
  } }
@@ -7050,7 +4761,6 @@ void fn_1_10CC38(Rope *arg0) {
 #undef BASE
 #undef SETMAT
 #undef TRANS
-#undef base
 
 /* VIEWS */
 void fn_1_10D2F0(Ctx *arg0) {
@@ -7162,7 +4872,7 @@ void fn_1_10D2F0(Ctx *arg0) {
 
     q = arg0->unk_18 >> 2;
     arg0->unk_1C = q * 3 + (q - 1) * 4;
-    arg0->unk_28 = (Link_10D2F0 *)((u32)fn_1_4630(lbl_801A6410, arg0->unk_1C * 12, "accessory.c", 0xDF0));
+    arg0->unk_28 = (Link_10D2F0 *)((u32)fn_1_4630(__OSCurrHeap, arg0->unk_1C * 12, "accessory.c", 0xDF0));
 
     pairs = 0;
     for (i = 0, p = arg0->unk_24; i < arg0->unk_18 - 1; i++, p++) {
@@ -7189,23 +4899,8 @@ void fn_1_10D2F0(Ctx *arg0) {
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-/* end rel/main_rel/car_test.h */
 
-/* end game/main_rel/car_test_types.h */
 
-/* begin game/vec3.h (deltawave784/windows-and-types@cf9407c75) */
-
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3 likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-#define REL_MAIN_REL_ACCESSORY_H
-
-/* end rel/main_rel/accessory.h */
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
@@ -7343,7 +5038,14 @@ void fn_1_10D7D4(Work_10D7D4 *arg0) {
 #undef dif
 #undef delta
 
-/* VIEWS */
+/* How many columns of nodes a rope or cloth has: 13, or fewer for an owner of kind 2.
+ * REVIEW NOTE: inferred, no retail name shows it, but six functions make this choice (fn_1_10DDE4, fn_1_10E3B4,
+ * fn_1_1137E4, fn_1_1201E4, fn_1_120804 and fn_1_122348), and all six match through this one helper. In fn_1_1137E4
+ * and fn_1_10DDE4 the count takes the register of a returned value, which the choice written in place does not. */
+static inline u32 rope_columns(AccOwner *owner, s32 few) {
+    return owner->kind == 2 ? few : 13;
+}
+
 void fn_1_10DDE4(Rope_10DDE4 *rope) {
     u32 i;
     u32 m;
@@ -7357,15 +5059,12 @@ void fn_1_10DDE4(Rope_10DDE4 *rope) {
     RopeNode_10DDE4 *q;
     u32 k;
     u32 rows;
-    struct { s32 value; } cols;
+    u32 cols;
 
     if (rope == NULL) {
         return;
     }
-    cols.value = 13;
-    if (rope->unk_C->unk_8C == 2) {
-        cols.value = 7;
-    }
+    cols = rope_columns(rope->unk_C, 7);
     fn_1_10846C((void *)rope);
 
     for (i = 0, n = rope->unk_24; i < rope->unk_18; i++, n++) {
@@ -7394,8 +5093,8 @@ void fn_1_10DDE4(Rope_10DDE4 *rope) {
         }
     }
 
-    for (i = 0, a = &rope->unk_24[3]; i < cols.value; i++, a++) {
-        for (j = i + 1, b = a + 1; j < cols.value; j++, b++) {
+    for (i = 0, a = &rope->unk_24[3]; i < cols; i++, a++) {
+        for (j = i + 1, b = a + 1; j < cols; j++, b++) {
             if (a->unk_10.z > b->unk_10.z) {
                 fn_1_128884((void *)a, (void *)b, sizeof(RopeNode_10DDE4));
             }
@@ -7411,65 +5110,65 @@ void fn_1_10DDE4(Rope_10DDE4 *rope) {
     }
     p++;
 
-    rows = (rope->unk_18 - (p - rope->unk_24)) / cols.value;
+    rows = (rope->unk_18 - (p - rope->unk_24)) / cols;
     for (j = 0; j < rows; j++) {
-        for (c = 0; c < cols.value; c++) {
+        for (c = 0; c < (s32)cols; c++) {
             p[c].unk_40 = -(f32)(j + 1) / (rows + 1);
         }
-        for (c = 0, n = p; c < cols.value; c++, n++) {
-            for (m = c + 1, q = n + 1; m < cols.value; m++, q++) {
+        for (c = 0, n = p; c < cols; c++, n++) {
+            for (m = c + 1, q = n + 1; m < cols; m++, q++) {
                 if (n->unk_10.z > q->unk_10.z) {
                     fn_1_128884((void *)n, (void *)q, sizeof(RopeNode_10DDE4));
                 }
             }
         }
-        p += cols.value;
+        p += (s32)cols;
     }
 
-    rows = (rope->unk_18 - 3) / cols.value;
-    rope->unk_1C = rows * (cols.value - 1) + (rows - 1) * cols.value + (cols.value - 1) * 2;
-    rope->unk_28 = fn_1_4630(lbl_801A6410, rope->unk_1C * sizeof(Link_10DDE4), "accessory.c", 0xF31);
+    rows = (rope->unk_18 - 3) / cols;
+    rope->unk_1C = rows * (cols - 1) + (rows - 1) * cols + (cols - 1) * 2;
+    rope->unk_28 = fn_1_4630(__OSCurrHeap, rope->unk_1C * sizeof(Link_10DDE4), "accessory.c", 0xF31);
 
-    last = (u32)cols.value - 1;
+    last = cols - 1;
     for (i = 0, k = 0, a = &rope->unk_24[3]; i < last; i++, a++) {
         rope->unk_28[k].unk_0 = a;
-        rope->unk_28[k].unk_4 = a + cols.value + 1;
+        rope->unk_28[k].unk_4 = a + (s32)cols + 1;
         rope->unk_28[k].unk_8 = fn_1_1289BC((void *)rope->unk_28[k].unk_0, (void *)rope->unk_28[k].unk_4);
         k++;
     }
     for (i = 0, a = &rope->unk_24[3]; i < last; i++, a++) {
         rope->unk_28[k].unk_0 = a + 1;
-        rope->unk_28[k].unk_4 = a + cols.value;
+        rope->unk_28[k].unk_4 = a + (s32)cols;
         rope->unk_28[k].unk_8 = fn_1_1289BC((void *)rope->unk_28[k].unk_0, (void *)rope->unk_28[k].unk_4);
         k++;
     }
     for (i = 3, a = &rope->unk_24[3]; i < rope->unk_18 - 1; i++, a++) {
-        if ((i - 2) % cols.value != 0) {
+        if ((i - 2) % cols != 0) {
             rope->unk_28[k].unk_0 = a;
             rope->unk_28[k].unk_4 = a + 1;
             rope->unk_28[k].unk_8 = fn_1_1289BC((void *)a, (void *)(a + 1));
             k++;
         }
     }
-    for (i = 3, a = &rope->unk_24[3]; i < rope->unk_18 - cols.value; i++, a++) {
+    for (i = 3, a = &rope->unk_24[3]; i < rope->unk_18 - cols; i++, a++) {
         rope->unk_28[k].unk_0 = a;
-        rope->unk_28[k].unk_4 = a + (u32)cols.value;
-        rope->unk_28[k].unk_8 = fn_1_1289BC((void *)a, (void *)(a + (u32)cols.value));
+        rope->unk_28[k].unk_4 = a + cols;
+        rope->unk_28[k].unk_8 = fn_1_1289BC((void *)a, (void *)(a + cols));
         k++;
     }
 }
 
-
-#pragma opt_propagation off
-
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
+/* REVIEW NOTE: the vec_set_xyz calls of these helpers are inferred. F-Zero AX (disc GFZJ8P Rev C, main.dol, 80137ef8, and its siblings
+ * 80134b98 and 801367ec) has the three stores in a row before each sphere, but the values are in registers already, so
+ * its code fits plain stores as well. With plain stores the registers of the constants change here. */
 static inline void fn_1_10E3B4_sphere(Work_10E3B4 *arg0, u32 base, f32 cx, f32 cy, f32 cz, f32 radius, f32 strength) {
  Vec3 center;
  Vec3 diff;
  u32 ki;
  Node_10E3B4 *kn;
- center.x = cx; center.y = cy; center.z = cz;
+ vec_set_xyz(&center, cx, cy, cz);
  lbl_8006DBAC(arg0->owner->model->base + base);
  lbl_8006E1B0(&center, &center);
  for (ki = 0, kn = arg0->nodes; ki < arg0->count; ki++, kn++) {
@@ -7488,29 +5187,10 @@ static inline void fn_1_10E3B4_spherec(Work_10E3B4 *arg0, u32 *count, u32 base, 
  Vec3 diff;
  u32 ki;
  Node_10E3B4 *kn;
- center.x = cx; center.y = cy; center.z = cz;
+ vec_set_xyz(&center, cx, cy, cz);
  lbl_8006DBAC(arg0->owner->model->base + base);
  lbl_8006E1B0(&center, &center);
  for (ki = 0, kn = arg0->nodes; ki < (*count = arg0->count); ki++, kn++) {
-  if (!(kn->flags & 1)) {
-   f32 r;
-   r = mathutil_vec_distance_sq(&kn->pos, &center);
-   if (r < radius) {
-    psvec_sub_scale_add(&kn->pos, &center, strength * lbl_8006D0E8(r), &diff, &kn->pos);
-   }
-  }
- }
-}
-
-static inline void fn_1_10E3B4_spherex(Work_10E3B4 *arg0, u32 base, f32 cx, f32 cy, f32 cz, f32 radius, f32 strength) {
- Vec3 center;
- Vec3 diff;
- u32 ki;
- Node_10E3B4 *kn;
- center.y = cy; center.x = cx; center.z = cz;
- lbl_8006DBAC(arg0->owner->model->base + base);
- lbl_8006E1B0(&center, &center);
- for (ki = 0, kn = arg0->nodes; ki < arg0->count; ki++, kn++) {
   if (!(kn->flags & 1)) {
    f32 r;
    r = mathutil_vec_distance_sq(&kn->pos, &center);
@@ -7526,7 +5206,7 @@ static inline void fn_1_10E3B4_sphere4(Work_10E3B4 *arg0, u32 count, u32 base, f
  Vec3 diff;
  u32 ki;
  Node_10E3B4 *kn;
- center.y = cy; center.x = cx; center.z = cz;
+ vec_set_xyz(&center, cx, cy, cz);
  lbl_8006DBAC(arg0->owner->model->base + base);
  lbl_8006E1B0(&center, &center);
  for (ki = count / 4, kn = arg0->nodes; ki < count; ki++, kn++) {
@@ -7555,13 +5235,11 @@ static inline void fn_1_10E3B4_sphere4(Work_10E3B4 *arg0, u32 count, u32 base, f
 }
 
 static inline f32 fn_1_10E3B4_randf(f32 scale) {
- lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
- return scale * ((s32)((lbl_801A63C0 >> 16) & 0x7FFF) / 32767.0f);
+ return scale * (rand15() / 32767.0f);
 }
 
 static inline f32 fn_1_10E3B4_rand(void) {
- lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
- return (s32)((lbl_801A63C0 >> 16) & 0x7FFF) / 32767.0f;
+ return rand15() / 32767.0f;
 }
 
 
@@ -7583,11 +5261,9 @@ void fn_1_10E3B4(Work_10E3B4 *arg0) {
  Node_10E3B4 *fn;
  u32 vi;
  Node_10E3B4 *n3;
- f32 c1a8;
  f32 len;
  u8 *model3;
  Link_10E3B4 *l;
- f32 c68;
  u32 fj;
  u32 fi;
  u32 count;
@@ -7604,7 +5280,7 @@ void fn_1_10E3B4(Work_10E3B4 *arg0) {
  Node_10E3B4 *n2;
  f32 g;
  Vec3 push;
- Owner_10E3B4 *owner;
+ AccOwner *owner;
  f32 w2;
  Node_10E3B4 *wn;
  u16 *lp;
@@ -7614,7 +5290,7 @@ void fn_1_10E3B4(Work_10E3B4 *arg0) {
  Node_10E3B4 *n6;
  if (arg0 && arg0->obj) {
   fn_80077B14(arg0->obj);
-  n = (arg0->owner->kind == 2) ? 7 : 13;
+  n = rope_columns(arg0->owner, 7);
   if (arg0->flags & 2) {
    arg0->flags &= ~2;
    owner = arg0->owner;
@@ -7650,7 +5326,6 @@ void fn_1_10E3B4(Work_10E3B4 *arg0) {
   }
   kmax = (arg0->owner->kind == 2) ? 2 : 4;
   lim = (n - 1) * 2;
-  c68 = 0.0f;
   for (k = 0; k < kmax; k++) {
    for (li = 0, l = arg0->links; li < arg0->linkCount; li++, l++) {
     a = l->a; b = l->b;
@@ -7669,9 +5344,8 @@ void fn_1_10E3B4(Work_10E3B4 *arg0) {
      }
     }
    }
-   c1a8 = 0.115f;
-   fn_1_10E3B4_sphere(arg0, 0x214, c1a8, c68, c68, 0.020164002f, 0.142f);
-   fn_1_10E3B4_spherec(arg0, &count, 0x1948, c68, c68, c68, 0.017160999f, 0.131f);
+   fn_1_10E3B4_sphere(arg0, 0x214, 0.115f, 0.0f, 0.0f, 0.020164002f, 0.142f);
+   fn_1_10E3B4_spherec(arg0, &count, 0x1948, 0.0f, 0.0f, 0.0f, 0.017160999f, 0.131f);
    if (arg0->owner->kind == 2) {
     fn_1_10E3B4_sphere4(arg0, count, 0x1c60, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
     fn_1_10E3B4_sphere4(arg0, arg0->count, 0x241c, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
@@ -7680,16 +5354,16 @@ void fn_1_10E3B4(Work_10E3B4 *arg0) {
     fn_1_10E3B4_sphere4(arg0, arg0->count, 0x25a8, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
     fn_1_10E3B4_sphere4(arg0, arg0->count, 0x25a8, 0.2f, 0.0f, 0.0f, 0.040000003f, 0.2f);
    } else {
-    fn_1_10E3B4_spherex(arg0, 0x1c60, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
-    fn_1_10E3B4_spherex(arg0, 0x1c60, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
-    fn_1_10E3B4_spherex(arg0, 0x241c, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
-    fn_1_10E3B4_spherex(arg0, 0x241c, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
-    fn_1_10E3B4_spherex(arg0, 0x1dec, 0.051f, 0.0f, 0.0f, 0.014161001f, 0.119f);
-    fn_1_10E3B4_spherex(arg0, 0x1dec, 0.183f, 0.0f, 0.0f, 0.013225f, 0.115f);
-    fn_1_10E3B4_spherex(arg0, 0x1dec, 0.298f, 0.0f, 0.0f, 0.0225f, 0.15f);
-    fn_1_10E3B4_spherex(arg0, 0x25a8, 0.051f, 0.0f, 0.0f, 0.014161001f, 0.119f);
-    fn_1_10E3B4_spherex(arg0, 0x25a8, 0.183f, 0.0f, 0.0f, 0.013225f, 0.115f);
-    fn_1_10E3B4_spherex(arg0, 0x25a8, 0.298f, 0.0f, 0.0f, 0.0225f, 0.15f);
+    fn_1_10E3B4_sphere(arg0, 0x1c60, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
+    fn_1_10E3B4_sphere(arg0, 0x1c60, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
+    fn_1_10E3B4_sphere(arg0, 0x241c, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
+    fn_1_10E3B4_sphere(arg0, 0x241c, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
+    fn_1_10E3B4_sphere(arg0, 0x1dec, 0.051f, 0.0f, 0.0f, 0.014161001f, 0.119f);
+    fn_1_10E3B4_sphere(arg0, 0x1dec, 0.183f, 0.0f, 0.0f, 0.013225f, 0.115f);
+    fn_1_10E3B4_sphere(arg0, 0x1dec, 0.298f, 0.0f, 0.0f, 0.0225f, 0.15f);
+    fn_1_10E3B4_sphere(arg0, 0x25a8, 0.051f, 0.0f, 0.0f, 0.014161001f, 0.119f);
+    fn_1_10E3B4_sphere(arg0, 0x25a8, 0.183f, 0.0f, 0.0f, 0.013225f, 0.115f);
+    fn_1_10E3B4_sphere(arg0, 0x25a8, 0.298f, 0.0f, 0.0f, 0.0225f, 0.15f);
    }
   }
   if (strcmp((void *)(fn_1_950E8(&arg0->owner->unk148)), "CAR_SEL") == 0 ||
@@ -7756,31 +5430,7 @@ void fn_1_10E3B4(Work_10E3B4 *arg0) {
 
 #undef INDEX
 #undef LINKFIX
-#pragma opt_propagation reset
 
-/* begin game/main_rel/accessory_types.h (deltawave784/fzgx, CC0) */
-
-#define GAME_MAIN_REL_ACCESSORY_TYPES_H
-
-// Types (and the externs that name them) of accessory.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-/* begin game/main_rel/shared_types.h (deltawave784/fzgx, CC0) */
-
-#define GAME_MAIN_REL_SHARED_TYPES_H
-
-// Types that two or more main_rel TU type headers defined identically; one definition here so
-
-// the TU headers can be included together. Hand-owned (librarian).
-
-/* end game/main_rel/shared_types.h */
-
-/* game/main_rel/shared_types.h: inlined above */
-
-/* game/main_rel/shared_types.h: inlined above */
-
-/* end game/main_rel/accessory_types.h */
 
 void fn_1_110008(fn_1_10D2F0_Obj *obj) {
     u32 i;
@@ -7862,7 +5512,7 @@ void fn_1_110008(fn_1_10D2F0_Obj *obj) {
         }
 
         obj->unk_1C = (obj->unk_18 / 9) * 8 + (obj->unk_18 / 9 - 1) * 9;
-        obj->unk_28 = fn_1_4630(lbl_801A6410, obj->unk_1C * sizeof(fn_1_10D2F0_Link), "accessory.c", 4277);
+        obj->unk_28 = fn_1_4630(__OSCurrHeap, obj->unk_1C * sizeof(fn_1_10D2F0_Link), "accessory.c", 4277);
 
         c = 0;
         a = obj->unk_24;
@@ -7893,43 +5543,29 @@ void fn_1_110008(fn_1_10D2F0_Obj *obj) {
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-/* end rel/main_rel/car_test.h */
-
-/* end game/main_rel/car_test_types.h */
-
-/* begin game/vec3.h (deltawave784/windows-and-types@cf9407c75) */
-
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3 likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-#define REL_MAIN_REL_ACCESSORY_H
-
-/* end rel/main_rel/accessory.h */
 
 
-#pragma opt_propagation off
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
+/* REVIEW NOTE: the vec_set_xyz call is inferred. F-Zero AX (disc GFZJ8P Rev C, main.dol, 801367ec) has the three stores in a row before
+ * each sphere, but the values are in registers already, so its code fits plain stores as well. With plain stores the
+ * registers of the constants change here. */
 static inline void fn_1_110478_sphere(Work_110478 *arg0, u32 base, f32 cx, f32 cy, f32 cz, f32 radius, f32 strength) {
  Vec3 center;
  Vec3 diff;
  u32 ki;
  Node *kn;
- center.x = cx; center.y = cy; center.z = cz;
+ vec_set_xyz(&center, cx, cy, cz);
  lbl_8006DBAC((Vec3 *)(arg0->owner->model->base+base));
  lbl_8006E1B0(&center,&center);
  for(ki=0,kn=arg0->nodes;ki<arg0->count;ki++,kn++) {
  if(!(kn->flags&1)) {
- f32 r;
+ f32 r; f32 scale;
  r = mathutil_vec_distance_sq(&kn->pos, &center);
  if(r<radius) {
- psvec_sub_scale_add(&kn->pos,&center,strength*lbl_8006D0E8(r),&diff,&kn->pos);
+ scale=strength*lbl_8006D0E8(r);
+ psvec_sub_scale_add(&kn->pos,&center,scale,&diff,&kn->pos);
  }
  }
  }
@@ -7985,8 +5621,7 @@ static inline void fn_1_110478_constrain(Node *a, Node *b, Link *l, f32 *len, Ve
 #undef delta
 
 static inline f32 fn_1_110478_randf(f32 scale) {
- lbl_801A63C0=lbl_801A63C0*0x676A4B6B+0x33CB;
- return scale*((s32)((lbl_801A63C0>>16)&0x7FFF)/(32767.0f));
+ return scale*(rand15()/(32767.0f));
 }
 
 static inline void fn_1_110478_loop0(Work_110478 *arg0) {
@@ -8011,17 +5646,13 @@ void fn_1_110478(Work_110478 *arg0) {
  u32 fj;
  u8 *model3;
  u32 ki;
- f32 c1a8;
  u32 fi;
  u32 i3;
  u32 vi;
  u16 *lp;
  Node *n2;
  u32 i2;
- f32 c68;
  Node *vn;
- f32 c1d0;
- f32 c1dc;
  u32 i6;
  Node *n6;
  u8 *model6;
@@ -8067,7 +5698,6 @@ void fn_1_110478(Work_110478 *arg0) {
  lbl_8006DC20();
  }
  for(k=0;k<4;k++) {
- c68=(0.0f); c1a8=(0.115f); c1d0=(0.027f); c1dc=(0.141f);
  for(li=0,l=arg0->links;li<arg0->linkCount;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
@@ -8095,12 +5725,12 @@ void fn_1_110478(Work_110478 *arg0) {
  }
  }
  }
- SPHERE(532,c1a8,c68,c68,(0.020164002f),(0.142f))
- SPHERE(0x1948,c68,c68,c68,(0.017160999f),(0.131f))
- SPHERE(0x1c60,c1d0,c68,c68,(0.016384002f),(0.128f))
- SPHERE(0x1c60,c1dc,c68,c68,(0.0169f),(0.13f))
- SPHERE(0x241c,c1d0,c68,c68,(0.016384002f),(0.128f))
- SPHERE(0x241c,c1dc,c68,c68,(0.0169f),(0.13f))
+ SPHERE(532,0.115f,0.0f,0.0f,(0.020164002f),(0.142f))
+ SPHERE(0x1948,0.0f,0.0f,0.0f,(0.017160999f),(0.131f))
+ SPHERE(0x1c60,0.027f,0.0f,0.0f,(0.016384002f),(0.128f))
+ SPHERE(0x1c60,0.141f,0.0f,0.0f,(0.0169f),(0.13f))
+ SPHERE(0x241c,0.027f,0.0f,0.0f,(0.016384002f),(0.128f))
+ SPHERE(0x241c,0.141f,0.0f,0.0f,(0.0169f),(0.13f))
  }
  if(strcmp((void *)(fn_1_950E8(&arg0->owner->unk148)),"SEL_DEC")!=0 && strcmp((void *)(fn_1_950E8(&arg0->owner->unk148)),"WIN_1ST")!=0) {
  for(wi=0,wn=arg0->nodes;wi<arg0->count;wi++,wn++) {
@@ -8165,32 +5795,8 @@ void fn_1_110478(Work_110478 *arg0) {
 #undef INDEX
 #undef SPHERE
 #undef LINKFIX
-#pragma opt_propagation reset
 #undef delta
 
-/* begin game/main_rel/accessory_types.h (deltawave784/fzgx, CC0) */
-
-#define GAME_MAIN_REL_ACCESSORY_TYPES_H
-
-// Types (and the externs that name them) of accessory.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-/* begin game/main_rel/shared_types.h (deltawave784/fzgx, CC0) */
-
-#define GAME_MAIN_REL_SHARED_TYPES_H
-
-// Types that two or more main_rel TU type headers defined identically; one definition here so
-
-// the TU headers can be included together. Hand-owned (librarian).
-
-/* end game/main_rel/shared_types.h */
-
-/* game/main_rel/shared_types.h: inlined above */
-
-/* game/main_rel/shared_types.h: inlined above */
-
-/* end game/main_rel/accessory_types.h */
 
 void fn_1_111510(fn_1_10D2F0_Obj *obj) {
     u32 i;
@@ -8272,7 +5878,7 @@ void fn_1_111510(fn_1_10D2F0_Obj *obj) {
         }
 
         obj->unk_1C = (obj->unk_18 / 9) * 8 + (obj->unk_18 / 9 - 1) * 9;
-        obj->unk_28 = fn_1_4630(lbl_801A6410, obj->unk_1C * sizeof(fn_1_10D2F0_Link), "accessory.c", 4596);
+        obj->unk_28 = fn_1_4630(__OSCurrHeap, obj->unk_1C * sizeof(fn_1_10D2F0_Link), "accessory.c", 4596);
 
         c = 0;
         a = obj->unk_24;
@@ -8303,43 +5909,29 @@ void fn_1_111510(fn_1_10D2F0_Obj *obj) {
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-/* end rel/main_rel/car_test.h */
-
-/* end game/main_rel/car_test_types.h */
-
-/* begin game/vec3.h (deltawave784/windows-and-types@cf9407c75) */
-
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3 likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-#define REL_MAIN_REL_ACCESSORY_H
-
-/* end rel/main_rel/accessory.h */
 
 
-#pragma opt_propagation off
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
+/* REVIEW NOTE: the vec_set_xyz call is inferred. F-Zero AX (disc GFZJ8P Rev C, main.dol, 80134b98) has the three stores in a row before
+ * each sphere, but the values are in registers already, so its code fits plain stores as well. With plain stores the
+ * registers of the constants change here. */
 static inline void fn_1_111980_sphere(Work_111980 *arg0, u32 base, f32 cx, f32 cy, f32 cz, f32 radius, f32 strength) {
  Vec3 center;
  Vec3 diff;
  u32 ki;
  Node *kn;
- center.x = cx; center.y = cy; center.z = cz;
+ vec_set_xyz(&center, cx, cy, cz);
  lbl_8006DBAC((Vec3 *)(arg0->owner->model->base+base));
  lbl_8006E1B0(&center,&center);
  for(ki=0,kn=arg0->nodes;ki<arg0->count;ki++,kn++) {
  if(!(kn->flags&1)) {
- f32 r;
+ f32 r; f32 scale;
  r = mathutil_vec_distance_sq(&kn->pos, &center);
  if(r<radius) {
- psvec_sub_scale_add(&kn->pos,&center,strength*lbl_8006D0E8(r),&diff,&kn->pos);
+ scale=strength*lbl_8006D0E8(r);
+ psvec_sub_scale_add(&kn->pos,&center,scale,&diff,&kn->pos);
  }
  }
  }
@@ -8395,8 +5987,7 @@ static inline void fn_1_111980_constrain(Node *a, Node *b, Link *l, f32 *len, Ve
 #undef delta
 
 static inline f32 fn_1_111980_randf(f32 scale) {
- lbl_801A63C0=lbl_801A63C0*0x676A4B6B+0x33CB;
- return scale*((s32)((lbl_801A63C0>>16)&0x7FFF)/(32767.0f));
+ return scale*(rand15()/(32767.0f));
 }
 
 static inline void fn_1_111980_loop0(Work_111980 *arg0) {
@@ -8421,20 +6012,13 @@ void fn_1_111980(Work_111980 *arg0) {
  u32 fj;
  u8 *model3;
  u32 ki;
- f32 c1a8;
  u32 fi;
  u32 i3;
  u32 vi;
  u16 *lp;
  Node *n2;
  u32 i2;
- f32 c68;
  Node *vn;
- f32 c1d0;
- f32 c1dc;
- f32 c1e8;
- f32 c1f4;
- f32 c1fc;
  u32 i6;
  Node *n6;
  u8 *model6;
@@ -8480,7 +6064,6 @@ void fn_1_111980(Work_111980 *arg0) {
  lbl_8006DC20();
  }
  for(k=0;k<4;k++) {
- c68=(0.0f); c1a8=(0.115f); c1d0=(0.027f); c1dc=(0.141f); c1e8=(0.051f); c1f4=(0.183f); c1fc=(0.298f);
  for(li=0,l=arg0->links;li<arg0->linkCount;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
@@ -8508,18 +6091,18 @@ void fn_1_111980(Work_111980 *arg0) {
  }
  }
  }
- SPHERE(532,c1a8,c68,c68,(0.020164002f),(0.142f))
- SPHERE(0x1948,c68,c68,c68,(0.017160999f),(0.131f))
- SPHERE(0x1c60,c1d0,c68,c68,(0.021904001f),(0.148f))
- SPHERE(0x1c60,c1dc,c68,c68,(0.028900001f),(0.17f))
- SPHERE(0x241c,c1d0,c68,c68,(0.021904001f),(0.148f))
- SPHERE(0x241c,c1dc,c68,c68,(0.028900001f),(0.17f))
- SPHERE(0x1dec,c1e8,c68,c68,(0.014161001f),(0.119f))
- SPHERE(0x1dec,c1f4,c68,c68,(0.013225f),(0.115f))
- SPHERE(0x1dec,c1fc,c68,c68,(0.010000001f),(0.1f))
- SPHERE(0x25a8,c1e8,c68,c68,(0.014161001f),(0.119f))
- SPHERE(0x25a8,c1f4,c68,c68,(0.013225f),(0.115f))
- SPHERE(0x25a8,c1fc,c68,c68,(0.010000001f),(0.1f))
+ SPHERE(532,0.115f,0.0f,0.0f,(0.020164002f),(0.142f))
+ SPHERE(0x1948,0.0f,0.0f,0.0f,(0.017160999f),(0.131f))
+ SPHERE(0x1c60,0.027f,0.0f,0.0f,(0.021904001f),(0.148f))
+ SPHERE(0x1c60,0.141f,0.0f,0.0f,(0.028900001f),(0.17f))
+ SPHERE(0x241c,0.027f,0.0f,0.0f,(0.021904001f),(0.148f))
+ SPHERE(0x241c,0.141f,0.0f,0.0f,(0.028900001f),(0.17f))
+ SPHERE(0x1dec,0.051f,0.0f,0.0f,(0.014161001f),(0.119f))
+ SPHERE(0x1dec,0.183f,0.0f,0.0f,(0.013225f),(0.115f))
+ SPHERE(0x1dec,0.298f,0.0f,0.0f,(0.010000001f),(0.1f))
+ SPHERE(0x25a8,0.051f,0.0f,0.0f,(0.014161001f),(0.119f))
+ SPHERE(0x25a8,0.183f,0.0f,0.0f,(0.013225f),(0.115f))
+ SPHERE(0x25a8,0.298f,0.0f,0.0f,(0.010000001f),(0.1f))
  }
  if(strcmp((void *)(fn_1_950E8(&arg0->owner->unk148)),"CAR_SEL")==0 || strcmp((void *)(fn_1_950E8(&arg0->owner->unk148)),"SEL_WAIT_01")==0 || strcmp((void *)(fn_1_950E8(&arg0->owner->unk148)),"SEL_WAIT")==0) {
  for(wi=0,wn=arg0->nodes;wi<arg0->count;wi++,wn++) {
@@ -8584,276 +6167,11 @@ void fn_1_111980(Work_111980 *arg0) {
 #undef INDEX
 #undef SPHERE
 #undef LINKFIX
-#pragma opt_propagation reset
 #undef delta
 
 /* VIEWS */
 #define lbl_1_bss_3C00 ((u8 *)&lbl_1_bss_3C00)
-/* begin game/main_rel/accessory_types.h (fork-deltawave784/windows-and-types@f88123fa) */
 
-#define GAME_MAIN_REL_ACCESSORY_TYPES_H
-
-// Types (and the externs that name them) of accessory.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-/* begin rel/main_rel/globals.h (fork-deltawave784/windows-and-types@f88123fa) */
-
-#define REL_MAIN_REL_GLOBALS_H
-
-// Generated by `fzgx headers --module main_rel`: layouts recovered from every access in the
-
-// module's disassembly (matched or not). Field names are offsets until the librarian names them;
-
-// offsets and widths are facts, names are not. Regenerate rather than hand-edit padding.
-
-// lbl_1_bss_960: .bss size 0x2, referenced by 110 functions, shape {'object': 231}
-
-// typedefs.json decl override
-
-// lbl_1_data_2A7E0: .data size 0xF8, referenced by 99 functions, shape {'object': 160}
-
-// object reached through lbl_1_data_2A7E0.unk_3C
-
-// lbl_1_bss_3C30: .bss size 0x14BC, referenced by 95 functions, shape {'object': 411}
-
-// lbl_1_bss_8B3A0: .bss size 0x14C, referenced by 87 functions, shape {'object': 253}
-
-// object reached through lbl_1_bss_8B3A0.unk_A4
-
-// lbl_1_bss_3BE0: .bss size 0x4, referenced by 77 functions, shape {'object': 259, 'pointer': 61}
-
-// lbl_1_bss_9F8: .bss size 0x50, referenced by 67 functions, shape {'object': 304}
-
-// lbl_1_bss_7F0C0: .bss size 0x5360, referenced by 66 functions, shape {'object': 191}
-
-// pinned 2026-10-20 (librarian pass 15): the access analysis drops the 0xF8..0x258 fields, which spline.c's matched fn_1_F9F2C names (pad_25A)
-
-// typedefs.json decl override
-
-// lbl_1_bss_6D838: .bss size 0x4, referenced by 66 functions, shape {'object': 72, 'pointer': 33}
-
-// array of 0x620-byte records
-
-// lbl_1_bss_3C00: .bss size 0x4, referenced by 58 functions, shape {'object': 2442}
-
-// Declared as an incomplete u8 array, never a scalar: a 1-byte (or 4-byte) declared object makes MWCC's alias analysis treat
-
-// every access through &lbl_1_bss_3C00 + off as one location and reuse stored values where retail reloads (fn_1_3DE80).
-
-// lbl_1_bss_3C00 is the first object (a byte, 3 bytes of alignment to 3C04) of the retail TU whose .bss runs 0x3C00..0x38450
-
-// (text ~0x2C908..0x40F54: functions now filed in stcoli.c, burner.c and game.c). It is NOT one struct: MWCC addresses every
-
-// object of that TU off this section base, so a function that touches two or more of them loads `addi rB, lbl_1_bss_3C00@l`
-
-// and reaches each object at its own offset (pointer needed: `addi rX, rB, off`). Never cast &lbl_1_bss_3C00 to a cluster view:
-
-// define the TU's objects in retail order (fixup_layout.tu_section_layout); each object keeps its own extern (globals.h, game.h).
-
-// Obj_1_bss_3C00: LEGACY VIEW ONLY, kept so saved attempt bodies that cast &lbl_1_bss_3C00 to it still compile as seeds.
-
-// It is NOT the type of lbl_1_bss_3C00 (that stays the incomplete u8 array below) and not one retail object: it overlays
-
-// the TU's separate .bss objects 3C00..; offsets come from base-relative loads/stores in retail. Never declare the symbol
-
-// with it and do not write new code against it: address the TU's real objects (globals.h, game.h) instead.
-
-// typedefs.json decl override
-
-// lbl_1_bss_38458: .bss size 0x4, referenced by 43 functions, shape {'object': 62, 'pointer': 9}
-
-// lbl_1_bss_F68: .bss size 0x4, referenced by 42 functions, shape {'object': 140, 'pointer': 7}
-
-// lbl_1_data_1D628: .data size 0x4, referenced by 41 functions, shape {'object': 189}
-
-// lbl_1_bss_4B9CC: .bss size 0x5C, referenced by 38 functions, shape {'object': 237}
-
-// lbl_1_bss_6EA98: .bss size 0x4, referenced by 33 functions, shape {'object': 584}
-
-// lbl_1_bss_716C0: .bss size 0x8, referenced by 32 functions, shape {'object': 780}
-
-// lbl_1_bss_7B180: .bss size 0x8, referenced by 29 functions, shape {'object': 873}
-
-// the ghost .bss run from 0x7B180 as one view: retail addresses the TU's objects off this base (dtk sizes it 8; the objects at 7B188..7ED5C are separate symbols). Offsets from base-relative loads/stores in retail; mixed-width offsets are byte arrays.
-
-// typedefs.json decl override
-
-// lbl_1_data_3D544: .data size 0x10, referenced by 26 functions, shape {'object': 11}
-
-// 'accessory.c'
-
-// lbl_1_data_35AC8: .data size 0x4, referenced by 25 functions, shape {'object': 108}
-
-// lbl_1_bss_6D820: .bss size 0x4, referenced by 23 functions, shape {'object': 283}
-
-// lbl_1_bss_6C7A4: .bss size 0x28, referenced by 23 functions, shape {'object': 84}
-
-// lbl_1_bss_7EFD8: .bss size 0x44, referenced by 22 functions, shape {'object': 121}
-
-// object reached through lbl_1_bss_7EFD8.unk_40
-
-// lbl_1_data_5730: .data size 0xC, referenced by 21 functions, shape {'object': 98}
-
-// 'OVERTAKE'
-
-// lbl_1_data_3C7B8: .data size 0xA, referenced by 21 functions, shape {'object': 52}
-
-// 'memcard.c'
-
-// lbl_1_bss_6EAB4: .bss size 0x12, referenced by 21 functions, shape {'object': 69}
-
-// lbl_1_bss_4C688: .bss size 0x2000, referenced by 21 functions, shape {'object': 39}
-
-// lbl_1_bss_84420: .bss size 0x8, referenced by 21 functions, shape {'object': 32, 'pointer': 10}
-
-/* end rel/main_rel/globals.h */
-
-/* begin rel/main_rel/accessory.h (fork-deltawave784/windows-and-types@f88123fa) */
-
-#define REL_MAIN_REL_ACCESSORY_H
-
-/* rel/main_rel/globals.h: inlined above */
-
-// Generated by `fzgx headers --module main_rel --tu accessory.c`: globals of accessory.c (referenced by its
-
-// functions or living in its .data block), layouts recovered from every access in the module.
-
-// lbl_1_data_3F510: .data size 0x68, 8 refs from accessory.c
-
-// lbl_1_bss_88B50: .bss size 0xC00, 8 refs from accessory.c
-
-// lbl_1_bss_89760: .bss size 0x10, 3 refs from accessory.c
-
-// lbl_1_bss_86ED0: .bss size 0x1C70, 2 refs from accessory.c
-
-#define FZGX_TYPES_LBL_1_BSS_86ED0
-
-// one layout for every TU header that declares this symbol (librarian, typedefs.json)
-
-// typedefs.json decl override
-
-// lbl_1_bss_89770: .bss size 0x10, 2 refs from accessory.c
-
-// lbl_1_bss_962: .bss size 0x2, 2 refs from accessory.c
-
-// lbl_1_bss_89750: .bss size 0x10, 2 refs from accessory.c
-
-// lbl_1_data_405EC: .data size 0x8, 1 refs from accessory.c (own data block)
-
-// lbl_1_data_405F4: .data size 0x6, 1 refs from accessory.c (own data block)
-
-// jumptable_1_data_405C8: .data size 0x24, 1 refs from accessory.c (own data block)
-
-// lbl_1_data_405C0: .data size 0x8, 1 refs from accessory.c (own data block)
-
-/* end rel/main_rel/accessory.h */
-
-/* begin rel/main_rel/cloth.h (fork-deltawave784/windows-and-types@f88123fa) */
-
-#define REL_MAIN_REL_CLOTH_H
-
-/* rel/main_rel/globals.h: inlined above */
-
-// Generated by `fzgx headers --module main_rel --tu cloth.c`: globals of cloth.c (referenced by its
-
-// functions or living in its .data block), layouts recovered from every access in the module.
-
-// lbl_1_bss_85250: .bss size 0x30, 5 refs from cloth.c
-
-#define FZGX_TYPES_LBL_1_BSS_85250
-
-// one layout for every TU header that declares this symbol (librarian, typedefs.json)
-
-// typedefs.json decl override
-
-// lbl_1_data_3F17C: .data size 0x8, 3 refs from cloth.c (own data block)
-
-// lbl_1_bss_85280: .bss size 0x8, 2 refs from cloth.c
-
-#define FZGX_TYPES_LBL_1_BSS_85280
-
-// one layout for every TU header that declares this symbol (librarian, typedefs.json)
-
-// typedefs.json decl override
-
-// lbl_1_bss_38460: .bss size 0x54, 2 refs from cloth.c
-
-// lbl_1_data_3F188: .data size 0xC, 1 refs from cloth.c (own data block)
-
-// lbl_1_data_3F28C: .data size 0x60, 1 refs from cloth.c (own data block)
-
-// lbl_1_data_3F2EC: .data size 0x60, 1 refs from cloth.c (own data block)
-
-// lbl_1_data_3F244: .data size 0x40, 1 refs from cloth.c (own data block)
-
-// lbl_1_data_3F284: .data size 0x8, 1 refs from cloth.c (own data block)
-
-/* end rel/main_rel/cloth.h */
-
-/* begin game/main_rel/shared_types.h (fork-deltawave784/windows-and-types@f88123fa) */
-
-#define GAME_MAIN_REL_SHARED_TYPES_H
-
-// Types that two or more main_rel TU type headers defined identically; one definition here so
-
-// the TU headers can be included together. Hand-owned (librarian).
-
-/* end game/main_rel/shared_types.h */
-
-/* game/main_rel/shared_types.h: inlined above */
-
-/* game/main_rel/shared_types.h: inlined above */
-
-/* end game/main_rel/accessory_types.h */
-
-/* begin game/main_rel/car_test_types.h (fork-deltawave784/windows-and-types@f88123fa) */
-
-#define GAME_MAIN_REL_CAR_TEST_TYPES_H
-
-// Types (and the externs that name them) of car_test.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-/* rel/main_rel/globals.h: inlined above */
-
-/* begin rel/main_rel/car_test.h (fork-deltawave784/windows-and-types@f88123fa) */
-
-#define REL_MAIN_REL_CAR_TEST_H
-
-/* rel/main_rel/globals.h: inlined above */
-
-// Generated by `fzgx headers --module main_rel --tu car_test.c`: globals of car_test.c (referenced by its
-
-// functions or living in its .data block), layouts recovered from every access in the module.
-
-// lbl_1_bss_6D7E8: .bss size 0x8, 4 refs from car_test.c
-
-// lbl_1_data_1EF5C: .data size 0x80, 3 refs from car_test.c (own data block)
-
-// lbl_1_bss_6D7F4: .bss size 0x2C, 3 refs from car_test.c
-
-// lbl_1_data_1FFE0: .data size 0x10, 2 refs from car_test.c (own data block)
-
-// lbl_1_bss_6D7F0: .bss size 0x1, 2 refs from car_test.c
-
-// lbl_1_bss_6D620: .bss size 0x138, 2 refs from car_test.c
-
-// lbl_1_data_1FFDC: .data size 0x4, 1 refs from car_test.c (own data block)
-
-// lbl_1_data_1F1D8: .data size 0x8, 1 refs from car_test.c (own data block)
-
-// lbl_1_data_1F5A0: .data size 0xA4, 1 refs from car_test.c (own data block)
-
-// lbl_1_data_1EFDC: .data size 0x5, 1 refs from car_test.c (own data block)
-
-// lbl_1_data_1EFE4: .data size 0x8, 1 refs from car_test.c (own data block)
-
-// lbl_1_data_1F4FC: .data size 0xA4, 1 refs from car_test.c (own data block)
-
-/* end rel/main_rel/car_test.h */
-
-/* end game/main_rel/car_test_types.h */
 
 /* rel/main_rel/globals.h: inlined above */
 
@@ -8916,7 +6234,7 @@ void fn_1_112F40(fn_1_10D2F0_Obj *obj) {
 
     n = obj->unk_18 / 2;
     obj->unk_1C = (((n - 1)) << 1) + n;
-    obj->unk_28 = (void *)((u32)fn_1_4630((u32)lbl_801A6410, (u32)(obj->unk_1C * sizeof(fn_1_10D2F0_Link)), "accessory.c", (s32)0x1330));
+    obj->unk_28 = (void *)((u32)fn_1_4630(__OSCurrHeap, (u32)(obj->unk_1C * sizeof(fn_1_10D2F0_Link)), "accessory.c", (s32)0x1330));
 
     count = 0;
     for (i = 0, a = obj->unk_24; i < obj->unk_18 - 1; i++, a++) {
@@ -8965,23 +6283,8 @@ void fn_1_112F40(fn_1_10D2F0_Obj *obj) {
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-/* end rel/main_rel/car_test.h */
 
-/* end game/main_rel/car_test_types.h */
 
-/* begin game/vec3.h (deltawave784/windows-and-types@cf9407c75) */
-
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3 likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-#define REL_MAIN_REL_ACCESSORY_H
-
-/* end rel/main_rel/accessory.h */
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
@@ -9129,11 +6432,7 @@ void fn_1_1137E4(Rope_1137E4 *rope) {
     if (rope == NULL) {
         return;
     }
-    j = 13;
-    if (rope->owner->unk_8C == 2) {
-        j = 9;
-    }
-    cols = j;
+    cols = rope_columns(rope->owner, 9);
     fn_1_10846C((void *)rope);
 
     for (i = 0, a = rope->nodes; i < rope->count; i++, a++) {
@@ -9191,7 +6490,7 @@ void fn_1_1137E4(Rope_1137E4 *rope) {
 
     rows = rope->count / cols;
     rope->linkCount = rows * (cols - 1) + (rows - 1) * cols;
-    rope->links = fn_1_4630(lbl_801A6410, rope->linkCount * sizeof(Link_1137E4), "accessory.c", 0x143E);
+    rope->links = fn_1_4630(__OSCurrHeap, rope->linkCount * sizeof(Link_1137E4), "accessory.c", 0x143E);
 
     for (i = 0, k = 0, a = rope->nodes; i < rope->count - 1; i++, a++) {
         if ((i + 1) % cols != 0) {
@@ -9214,7 +6513,6 @@ void fn_1_1137E4(Rope_1137E4 *rope) {
 
 #define REL_MAIN_REL_GLOBALS_H
 
-/* end rel/main_rel/accessory.h */
 
 #define P_0x58 0.0013611111376020642
 
@@ -9352,8 +6650,8 @@ void fn_1_113C58(AccessoryObjectLocal *arg0) {
         }
         lbl_8006DC20();
     }
-    sorted = fn_1_4630(lbl_801A6410, obj->unk_1C * 4, "accessory.c", 0x147C);
-    weights = fn_1_4630(lbl_801A6410, obj->unk_1C * 4, "accessory.c", 0x147D);
+    sorted = fn_1_4630(__OSCurrHeap, obj->unk_1C * 4, "accessory.c", 0x147C);
+    weights = fn_1_4630(__OSCurrHeap, obj->unk_1C * 4, "accessory.c", 0x147D);
     {
         f32 *weightcur;
         AccessoryLink **sortcur;
@@ -9447,8 +6745,8 @@ void fn_1_113C58(AccessoryObjectLocal *arg0) {
             LIMIT(0x18,0x2BC,0x1F4,0x68,0x68);
         }
     }
-    if (sorted) fn_1_46B4(lbl_801A6410, (u32)sorted, "accessory.c", 0x14F8);
-    if (weights) fn_1_46B4(lbl_801A6410, (u32)weights, "accessory.c", 0x14F9);
+    if (sorted) fn_1_46B4(__OSCurrHeap, sorted, "accessory.c", 0x14F8);
+    if (weights) fn_1_46B4(__OSCurrHeap, weights, "accessory.c", 0x14F9);
     finalPoint = obj->unk_24;
     {
     f64 damping = D(0x190);
@@ -9513,29 +6811,6 @@ void fn_1_113C58(AccessoryObjectLocal *arg0) {
 #undef D
 #undef LIMIT
 
-/* begin game/main_rel/accessory_types.h (deltawave784/fzgx, CC0) */
-
-#define GAME_MAIN_REL_ACCESSORY_TYPES_H
-
-// Types (and the externs that name them) of accessory.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-/* begin game/main_rel/shared_types.h (deltawave784/fzgx, CC0) */
-
-#define GAME_MAIN_REL_SHARED_TYPES_H
-
-// Types that two or more main_rel TU type headers defined identically; one definition here so
-
-// the TU headers can be included together. Hand-owned (librarian).
-
-/* end game/main_rel/shared_types.h */
-
-/* game/main_rel/shared_types.h: inlined above */
-
-/* game/main_rel/shared_types.h: inlined above */
-
-/* end game/main_rel/accessory_types.h */
 
 void fn_1_1145C8(Accessory1145C8 *obj) {
     u32 i;
@@ -9599,7 +6874,7 @@ void fn_1_1145C8(Accessory1145C8 *obj) {
         }
 
         obj->edgeCount = (obj->count / 5) * 4 + (obj->count / 5 - 1) * 5;
-        obj->edges = fn_1_4630(lbl_801A6410, obj->edgeCount * sizeof(Accessory1145C8Edge), "accessory.c", 0x1563);
+        obj->edges = fn_1_4630(__OSCurrHeap, obj->edgeCount * sizeof(Accessory1145C8Edge), "accessory.c", 0x1563);
 
         k = 0;
         for (i = 0, e = obj->nodes; i < obj->count - 1; i++, e++) {
@@ -9622,13 +6897,8 @@ void fn_1_1145C8(Accessory1145C8 *obj) {
 #undef GAME_MAIN_REL_ACCESSORY_TYPES_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
 
-static inline s32 fn_1_11492C_irand(void) {
- lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
- return (lbl_801A63C0 >> 16) & 0x7FFF;
-}
-
 static inline f32 fn_1_11492C_rand01(void) {
- return fn_1_11492C_irand() / 32767.0f;
+ return rand15() / 32767.0f;
 }
 
 static inline f32 fn_1_11492C_randf(f32 scale) {
@@ -10189,7 +7459,6 @@ void fn_1_1166EC(Fn1154D0Object *obj) {
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-/* end rel/main_rel/car_test.h */
 
 #define REL_MAIN_REL_ACCESSORY_H
 
@@ -10760,7 +8029,7 @@ void fn_1_1177C4(Rope_1177C4 *rope) {
         }
 
         rope->count2 = 15;
-        rope->nodes2 = fn_1_4630(lbl_801A6410, rope->count2 * sizeof(RopeNode_1137E4), "accessory.c", 0x1A0C);
+        rope->nodes2 = fn_1_4630(__OSCurrHeap, rope->count2 * sizeof(RopeNode_1137E4), "accessory.c", 0x1A0C);
         {
             u32 seg;
             RopeNode_1137E4 *src;
@@ -10795,7 +8064,7 @@ void fn_1_1177C4(Rope_1177C4 *rope) {
         }
 
         rope->linkCount = 14;
-        rope->links = fn_1_4630(lbl_801A6410, rope->linkCount * sizeof(Link_1137E4), "accessory.c", 0x1A37);
+        rope->links = fn_1_4630(__OSCurrHeap, rope->linkCount * sizeof(Link_1137E4), "accessory.c", 0x1A37);
         for (i = 0; i < 14; i++) {
             rope->links[i].a = &rope->nodes2[i];
             rope->links[i].b = &rope->nodes2[i + 1];
@@ -11108,27 +8377,9 @@ void fn_1_1185B4(Obj1185B4 *obj) {
 }
 
 /* VIEWS */
-/* begin game/vec3.h (deltawave784/windows-and-types@cf9407c75) */
-
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3 likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-#define GAME_MAIN_REL_CAR_TEST_TYPES_H
-
-#define REL_MAIN_REL_GLOBALS_H
-
-#define REL_MAIN_REL_CAR_TEST_H
-
-/* end rel/main_rel/car_test.h */
 
 #define REL_MAIN_REL_ACCESSORY_H
 
-/* end rel/main_rel/accessory.h */
 
 #define ROPE_MODELS(r) ((r)->owner->list->models)
 
@@ -11268,249 +8519,103 @@ void fn_1_1188CC(Rope_1188CC *rope) {
 #undef ROPE_MODELS
 #undef ROPE_INDEX
 
-/* begin game/main_rel/accessory_types.h (deltawave784/fzgx, CC0) */
 
-#define GAME_MAIN_REL_ACCESSORY_TYPES_H
+void fn_1_118D90(Rope_10DDE4 *rope) {
+    u32 k;
+    u32 i;
+    u32 j;
+    RopeNode_10DDE4 *a;
+    RopeNode_10DDE4 *b;
 
-// Types (and the externs that name them) of accessory.c, hoisted out of its prologue so that
+    if (rope != NULL) {
+        fn_1_10846C((void *)rope);
 
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-/* begin game/main_rel/shared_types.h (deltawave784/fzgx, CC0) */
-
-#define GAME_MAIN_REL_SHARED_TYPES_H
-
-// Types that two or more main_rel TU type headers defined identically; one definition here so
-
-// the TU headers can be included together. Hand-owned (librarian).
-
-/* end game/main_rel/shared_types.h */
-
-/* game/main_rel/shared_types.h: inlined above */
-
-/* game/main_rel/shared_types.h: inlined above */
-
-/* end game/main_rel/accessory_types.h */
-
-void fn_1_118D90(u32 arg0, f32 arg1) {
-    f32 v8;
-    f32 v0;
-    u32 v1;
-    u32 v2;
-    u32 v3;
-    u32 v5;
-    u32 v7;
-    u32 v10;
-    u32 v11;
-    u32 v4;
-    u32 v12;
-    u32 v13;
-    u32 v14;
-    u32 v16;
-    u32 v19;
-    u32 v21;
-    u32 v23;
-    u32 v24;
-    s32 v25;
-    u32 v26;
-    u32 v27;
-    u32 v28;
-    u32 v29;
-    u32 v30;
-    u32 v31;
-    u32 v32;
-    u32 t9;
-    f32 t10;
-    f32 t11;
-    f32 t12;
-    v0 = arg1;
-    v1 = arg0;
-    if (arg0 != 0) {
-        fn_1_10846C((void *)((Obj10846C *)v1));
-        v7 = *(u32 *)(arg0 + 36);
-        v2 = 0;
-        v0 = -1.0f;
-        v5 = 0;
-        v8 = 0.0f;
-        v1 = 1;
-        while (v2 < *(u32 *)(arg0 + 24)) {
-            if ((*(u8 *)(v7) & 0x1) != 0) {
-                *(u8 *)((u8 *)v7 + 0) = v5;
-                *(f32 *)((u8 *)v7 + 64) = v0;
+        for (i = 0, a = rope->unk_24; i < rope->unk_18; i++, a++) {
+            if (a->unk_0 & 1) {
+                a->unk_0 = 0;
+                a->unk_40 = -1.0f;
             } else {
-                *(u8 *)((u8 *)v7 + 0) = v1;
-                *(f32 *)((u8 *)v7 + 64) = v8;
+                a->unk_0 = 1;
+                a->unk_40 = 0.0f;
             }
-            v2++;
-            v7 += 68;
         }
-        v2 = 0;
-        v10 = *(u32 *)(arg0 + 36);
-        v11 = v10;
-        while (v2 < *(u32 *)(arg0 + 24)) {
-            v3 = v2 * 68;
-            v4 = v2 + 1;
-            v12 = *(u32 *)(arg0 + 36) + v3 + 68;
-            v13 = v12;
-            while (v4 < *(u32 *)(arg0 + 24)) {
-                if (*(u8 *)v11 != 0 && *(u8 *)v13 == 0) {
-                    fn_1_128884((void *)v11, (void *)v13, 68);
+
+        for (i = 0, a = rope->unk_24; i < rope->unk_18; i++, a++) {
+            for (j = i + 1, b = &rope->unk_24[i] + 1; j < rope->unk_18; j++, b++) {
+                if (a->unk_0 != 0 && b->unk_0 == 0) {
+                    fn_1_128884((void *)a, (void *)b, sizeof(RopeNode_10DDE4));
                 }
-                v4++;
-                v13 += 68;
             }
-            v2++;
-            v11 += 68;
         }
-        v2 = 0;
-        v14 = *(u32 *)(arg0 + 36);
-        v11 = v14;
-        while (v2 < *(u32 *)(arg0 + 24)) {
-            v3 = v2 * 68;
-            v4 = v2 + 1;
-            v16 = *(u32 *)(arg0 + 36) + v3 + 68;
-            v13 = v16;
-            while (v4 < *(u32 *)(arg0 + 24)) {
-                if (*(u8 *)v11 == *(u8 *)v13 &&
-                    *(f32 *)((u8 *)v11 + 16) < *(f32 *)((u8 *)v13 + 16)) {
-                    fn_1_128884((void *)v11, (void *)v13, 68);
+
+        for (i = 0, a = rope->unk_24; i < rope->unk_18; i++, a++) {
+            for (j = i + 1, b = &rope->unk_24[i] + 1; j < rope->unk_18; j++, b++) {
+                if (a->unk_0 == b->unk_0 && a->unk_10.x < b->unk_10.x) {
+                    fn_1_128884((void *)a, (void *)b, sizeof(RopeNode_10DDE4));
                 }
-                v4++;
-                v13 += 68;
             }
-            v2++;
-            v11 += 68;
         }
-        v1 = *(u32 *)(arg0 + 12);
-        if (*(s32 *)(v1 + 136) == 41) {
-            v2 = 0;
-            v11 = *(u32 *)(arg0 + 36);
-            while (v2 < *(u32 *)(arg0 + 24)) {
-                v3 = v2 * 68;
-                v4 = v2 + 1;
-                v19 = *(u32 *)(arg0 + 36) + v3 + 68;
-                v13 = v19;
-                while (v4 < *(u32 *)(arg0 + 24)) {
-                    if (*(u8 *)v11 == 0 && *(u8 *)v13 == 0 &&
-                        *(f32 *)((u8 *)v11 + 20) < *(f32 *)((u8 *)v13 + 20)) {
-                        fn_1_128884((void *)v11, (void *)v13, 68);
-                    } else if (*(u8 *)v11 != 0 && *(u8 *)v13 != 0 &&
-                        *(f32 *)((u8 *)v11 + 16) < 0.025f &&
-                        *(f32 *)((u8 *)v13 + 16) < 0.025f &&
-                        *(f32 *)((u8 *)v11 + 20) < *(f32 *)((u8 *)v13 + 20)) {
-                        fn_1_128884((void *)v11, (void *)v13, 68);
-                    } else if (*(u8 *)v11 != 0 && *(u8 *)v13 != 0 &&
-                        *(f32 *)((u8 *)v11 + 16) > 0.025f &&
-                        *(f32 *)((u8 *)v13 + 16) > 0.025f &&
-                        *(f32 *)((u8 *)v11 + 20) < *(f32 *)((u8 *)v13 + 20)) {
-                        fn_1_128884((void *)v11, (void *)v13, 68);
+
+        if (rope->unk_C->unk_88 == 41) {
+            for (i = 0, a = rope->unk_24; i < rope->unk_18; i++, a++) {
+                for (j = i + 1, b = &rope->unk_24[i] + 1; j < rope->unk_18; j++, b++) {
+                    if (a->unk_0 == 0 && b->unk_0 == 0 && a->unk_10.y < b->unk_10.y) {
+                        fn_1_128884((void *)a, (void *)b, sizeof(RopeNode_10DDE4));
+                    } else if (a->unk_0 != 0 && b->unk_0 != 0 && a->unk_10.x < 0.025f && b->unk_10.x < 0.025f &&
+                               a->unk_10.y < b->unk_10.y) {
+                        fn_1_128884((void *)a, (void *)b, sizeof(RopeNode_10DDE4));
+                    } else if (a->unk_0 != 0 && b->unk_0 != 0 && a->unk_10.x > 0.025f && b->unk_10.x > 0.025f &&
+                               a->unk_10.y < b->unk_10.y) {
+                        fn_1_128884((void *)a, (void *)b, sizeof(RopeNode_10DDE4));
                     }
-                    v4++;
-                    v13 += 68;
                 }
-                v2++;
-                v11 += 68;
             }
         } else {
-            v2 = 0;
-            v11 = *(u32 *)(arg0 + 36);
-            while (v2 < *(u32 *)(arg0 + 24)) {
-                v3 = v2 * 68;
-                v4 = v2 + 1;
-                v21 = *(u32 *)(arg0 + 36) + v3 + 68;
-                v13 = v21;
-                while (v4 < *(u32 *)(arg0 + 24)) {
-                    if (*(u8 *)v11 == 0 && *(u8 *)v13 == 0 &&
-                        *(f32 *)((u8 *)v11 + 20) < *(f32 *)((u8 *)v13 + 20)) {
-                        fn_1_128884((void *)v11, (void *)v13, 68);
-                    } else if (*(u8 *)v11 != 0 && *(u8 *)v13 != 0 &&
-                        *(f32 *)((u8 *)v11 + 16) < 0.08f &&
-                        *(f32 *)((u8 *)v13 + 16) < 0.08f &&
-                        *(f32 *)((u8 *)v11 + 20) < *(f32 *)((u8 *)v13 + 20)) {
-                        fn_1_128884((void *)v11, (void *)v13, 68);
-                    } else if (*(u8 *)v11 != 0 && *(u8 *)v13 != 0 &&
-                        *(f32 *)((u8 *)v11 + 16) > 0.08f &&
-                        *(f32 *)((u8 *)v13 + 16) > 0.08f &&
-                        *(f32 *)((u8 *)v11 + 20) < *(f32 *)((u8 *)v13 + 20)) {
-                        fn_1_128884((void *)v11, (void *)v13, 68);
+            for (i = 0, a = rope->unk_24; i < rope->unk_18; i++, a++) {
+                for (j = i + 1, b = &rope->unk_24[i] + 1; j < rope->unk_18; j++, b++) {
+                    if (a->unk_0 == 0 && b->unk_0 == 0 && a->unk_10.y < b->unk_10.y) {
+                        fn_1_128884((void *)a, (void *)b, sizeof(RopeNode_10DDE4));
+                    } else if (a->unk_0 != 0 && b->unk_0 != 0 && a->unk_10.x < 0.08f && b->unk_10.x < 0.08f &&
+                               a->unk_10.y < b->unk_10.y) {
+                        fn_1_128884((void *)a, (void *)b, sizeof(RopeNode_10DDE4));
+                    } else if (a->unk_0 != 0 && b->unk_0 != 0 && a->unk_10.x > 0.08f && b->unk_10.x > 0.08f &&
+                               a->unk_10.y < b->unk_10.y) {
+                        fn_1_128884((void *)a, (void *)b, sizeof(RopeNode_10DDE4));
                     }
-                    v4++;
-                    v13 += 68;
                 }
-                v2++;
-                v11 += 68;
             }
         }
-        *(u32 *)((u8 *)arg0 + 28) = 20;
-        v1 = lbl_801A6410;
-        t9 = ((u32)fn_1_4630(v1, *(u32 *)(arg0 + 28) * 12, "accessory.c", 0x1c51));
-        *(u32 *)((u8 *)arg0 + 40) = t9;
-        {
-            struct { u32 value; } val26;
-            struct { u32 value; } val25;
-            struct { u32 value; } val24;
-#define v26 val26.value
-#define v25 val25.value
-#define v24 val24.value
-            u32 v23;
-            u32 v3;
-        v26 = 0;
-        v25 = 0;
-        v24 = 0;
-        v4 = 0;
-        v25 = v4;
-        v3 = 0;
-        v23 = *(u32 *)(arg0 + 36);
-        v26 = v23;
-        v24 = v23;
-        while (v4 < 4) {
-            v27 = v24 + 272;
-            *(u32 *)((u8 *)*(u32 *)((u8 *)arg0 + 40) + v25) = v26;
-            v28 = *(u32 *)(arg0 + 40);
-            *(u32 *)((u8 *)v28 + v25 + 4) = v27;
-            t10 = fn_1_1289BC((void *)((const Point1024C4 *)v26), (void *)((const Point1024C4 *)v27));
-            v29 = v24 + 340;
-            *(f32 *)((u8 *)*(u32 *)((u8 *)arg0 + 40) + v25 + 8) = t10;
-            v2 = (v3 + 1) * 12;
-            *(u32 *)((u8 *)*(u32 *)((u8 *)arg0 + 40) + v2) = v26;
-            v30 = *(u32 *)(arg0 + 40);
-            *(u32 *)((u8 *)v30 + v2 + 4) = v29;
-            t11 = fn_1_1289BC((void *)((const Point1024C4 *)v26), (void *)((const Point1024C4 *)v29));
-            v31 = v24 + 408;
-            *(f32 *)((u8 *)*(u32 *)((u8 *)arg0 + 40) + v2 + 8) = t11;
-            v2 = (v3 + 2) * 12;
-            *(u32 *)((u8 *)*(u32 *)((u8 *)arg0 + 40) + v2) = v26;
-            v32 = *(u32 *)(arg0 + 40);
-            *(u32 *)((u8 *)v32 + v2 + 4) = v31;
-            t12 = fn_1_1289BC((void *)((const Point1024C4 *)v26), (void *)((const Point1024C4 *)v31));
-            v4++;
-            *(f32 *)((u8 *)*(u32 *)((u8 *)arg0 + 40) + v2 + 8) = t12;
-            v25 += 36;
-            v3 += 3;
-            v26 += 68;
-            v24 += 136;
+
+        rope->unk_1C = 20;
+        rope->unk_28 = fn_1_4630(__OSCurrHeap, rope->unk_1C * sizeof(Link_10DDE4), "accessory.c", 0x1C51);
+
+        b = rope->unk_24;
+        for (i = 0, k = 0; i < 4; i++) {
+            a = &b[i];
+            rope->unk_28[k].unk_0 = a;
+            rope->unk_28[k].unk_4 = &b[i * 2] + 4;
+            rope->unk_28[k].unk_8 = fn_1_1289BC((void *)a, (void *)(&b[i * 2] + 4));
+            k++;
+            rope->unk_28[k].unk_0 = a;
+            rope->unk_28[k].unk_4 = &b[i * 2] + 5;
+            rope->unk_28[k].unk_8 = fn_1_1289BC((void *)a, (void *)(&b[i * 2] + 5));
+            k++;
+            rope->unk_28[k].unk_0 = a;
+            rope->unk_28[k].unk_4 = &b[i * 2] + 6;
+            rope->unk_28[k].unk_8 = fn_1_1289BC((void *)a, (void *)(&b[i * 2] + 6));
+            k++;
         }
-        v4 = 4;
-        while (v4 < 12) {
-            v26 = v23 + v4 * 68;
-            v25 = v3 * 12;
-            v27 = v26 + 68;
-            *(u32 *)((u8 *)*(u32 *)((u8 *)arg0 + 40) + v25) = v26;
-            v28 = *(u32 *)(arg0 + 40);
-            *(u32 *)((u8 *)v28 + v25 + 4) = v27;
-            t10 = fn_1_1289BC((void *)((const Point1024C4 *)v26), (void *)((const Point1024C4 *)v27));
-            v4++;
-            *(f32 *)((u8 *)*(u32 *)((u8 *)arg0 + 40) + v25 + 8) = t10;
-            v3++;
-        }
+        for (i = 4; i < 12; i++) {
+            a = &b[i];
+            rope->unk_28[k].unk_0 = a;
+            rope->unk_28[k].unk_4 = a + 1;
+            rope->unk_28[k].unk_8 = fn_1_1289BC((void *)a, (void *)(a + 1));
+            k++;
         }
     }
 }
 #undef GAME_MAIN_REL_ACCESSORY_TYPES_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
-#undef v26
-#undef v25
-#undef v24
 
 /* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
@@ -11519,23 +8624,8 @@ void fn_1_118D90(u32 arg0, f32 arg1) {
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-/* end rel/main_rel/car_test.h */
 
-/* end game/main_rel/car_test_types.h */
 
-/* begin game/vec3.h (deltawave784/windows-and-types@cf9407c75) */
-
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3 likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-#define REL_MAIN_REL_ACCESSORY_H
-
-/* end rel/main_rel/accessory.h */
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
@@ -11753,7 +8843,6 @@ void fn_1_1192D0(Work_1192D0 *arg0) {
 
 #define GAME_MAIN_REL_SHARED_TYPES_H
 
-/* end game/main_rel/accessory_types.h */
 
 /* rel/main_rel/accessory.h: inlined above */
 
@@ -11852,7 +8941,7 @@ void fn_1_11A158(fn_1_10D2F0_Obj *obj) {
 
         q = obj->unk_18 / 13;
         obj->unk_1C = q * 12 + (q - 1) * 13;
-        obj->unk_28 = (fn_1_10D2F0_Link *)((u32)fn_1_4630(lbl_801A6410, obj->unk_1C * sizeof(fn_1_10D2F0_Link), "accessory.c", 0x1D66));
+        obj->unk_28 = (fn_1_10D2F0_Link *)((u32)fn_1_4630(__OSCurrHeap, obj->unk_1C * sizeof(fn_1_10D2F0_Link), "accessory.c", 0x1D66));
 
         n = 0;
         p = obj->unk_24;
@@ -11886,23 +8975,8 @@ void fn_1_11A158(fn_1_10D2F0_Obj *obj) {
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-/* end rel/main_rel/car_test.h */
 
-/* end game/main_rel/car_test_types.h */
 
-/* begin game/vec3.h (deltawave784/windows-and-types@cf9407c75) */
-
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3 likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-#define REL_MAIN_REL_ACCESSORY_H
-
-/* end rel/main_rel/accessory.h */
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
@@ -12179,7 +9253,7 @@ void fn_1_11B4E4(Obj11B4E4 *obj) {
     }
 
     obj->unk_1C = 0x60;
-    obj->unk_28 = fn_1_4630((u32)lbl_801A6410, obj->unk_1C * sizeof(Link11B4E4), "accessory.c", 0x1E57);
+    obj->unk_28 = fn_1_4630(__OSCurrHeap, obj->unk_1C * sizeof(Link11B4E4), "accessory.c", 0x1E57);
 
     idx = 0;
     ring_2 = obj->unk_24;
@@ -12215,23 +9289,8 @@ void fn_1_11B4E4(Obj11B4E4 *obj) {
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-/* end rel/main_rel/car_test.h */
 
-/* end game/main_rel/car_test_types.h */
 
-/* begin game/vec3.h (deltawave784/windows-and-types@cf9407c75) */
-
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3 likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-#define REL_MAIN_REL_ACCESSORY_H
-
-/* end rel/main_rel/accessory.h */
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
@@ -12405,7 +9464,6 @@ void fn_1_11B958(Work_11B958 *arg0) {
 
 #define GAME_MAIN_REL_SHARED_TYPES_H
 
-/* end game/main_rel/accessory_types.h */
 
 /* rel/main_rel/accessory.h: inlined above */
 
@@ -12494,7 +9552,7 @@ void fn_1_11BFCC(Obj11BFCC *obj) {
     }
 
     obj->edgeCount = 80;
-    obj->edges = fn_1_4630(lbl_801A6410, obj->edgeCount * sizeof(Edge11BFCC), "accessory.c", 0x1f83);
+    obj->edges = fn_1_4630(__OSCurrHeap, obj->edgeCount * sizeof(Edge11BFCC), "accessory.c", 0x1f83);
 
     e = 0;
     row = obj->nodes;
@@ -12534,23 +9592,8 @@ void fn_1_11BFCC(Obj11BFCC *obj) {
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-/* end rel/main_rel/car_test.h */
 
-/* end game/main_rel/car_test_types.h */
 
-/* begin game/vec3.h (deltawave784/windows-and-types@cf9407c75) */
-
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3 likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-#define REL_MAIN_REL_ACCESSORY_H
-
-/* end rel/main_rel/accessory.h */
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
@@ -12798,23 +9841,8 @@ void fn_1_11CAB4(NodeSet *set) {
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-/* end rel/main_rel/car_test.h */
 
-/* end game/main_rel/car_test_types.h */
 
-/* begin game/vec3.h (deltawave784/windows-and-types@cf9407c75) */
-
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3 likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-#define REL_MAIN_REL_ACCESSORY_H
-
-/* end rel/main_rel/accessory.h */
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
@@ -13020,7 +10048,7 @@ void fn_1_11D1FC(Obj_11D1FC *obj) {
     }
 
     obj->nodeCount = 14;
-    obj->nodes = fn_1_4630((u32)lbl_801A6410, obj->nodeCount * sizeof(Node_11D1FC), "accessory.c", 8538);
+    obj->nodes = fn_1_4630(__OSCurrHeap, obj->nodeCount * sizeof(Node_11D1FC), "accessory.c", 8538);
     nodes = obj->nodes;
     nodes[0].flags = 1;
     nodes[1].flags = 1;
@@ -13129,7 +10157,7 @@ void fn_1_11D1FC(Obj_11D1FC *obj) {
     }
 
     obj->linkCount = 16;
-    obj->links = fn_1_4630((u32)lbl_801A6410, obj->linkCount * sizeof(Link_11D1FC), "accessory.c", 8641);
+    obj->links = fn_1_4630(__OSCurrHeap, obj->linkCount * sizeof(Link_11D1FC), "accessory.c", 8641);
     nodes = obj->nodes;
     obj->links[0].a = &nodes[0];
     obj->links[0].b = &nodes[2];
@@ -13409,29 +10437,6 @@ void fn_1_11DE2C(Work_11DE2C *arg0) {
 #undef OFFSET
 #undef delta
 
-/* begin game/main_rel/accessory_types.h (deltawave784/fzgx, CC0) */
-
-#define GAME_MAIN_REL_ACCESSORY_TYPES_H
-
-// Types (and the externs that name them) of accessory.c, hoisted out of its prologue so that
-
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-/* begin game/main_rel/shared_types.h (deltawave784/fzgx, CC0) */
-
-#define GAME_MAIN_REL_SHARED_TYPES_H
-
-// Types that two or more main_rel TU type headers defined identically; one definition here so
-
-// the TU headers can be included together. Hand-owned (librarian).
-
-/* end game/main_rel/shared_types.h */
-
-/* game/main_rel/shared_types.h: inlined above */
-
-/* game/main_rel/shared_types.h: inlined above */
-
-/* end game/main_rel/accessory_types.h */
 
 void fn_1_11ED0C(fn_1_10D2F0_Obj *obj) {
     u32 i;
@@ -13512,7 +10517,7 @@ void fn_1_11ED0C(fn_1_10D2F0_Obj *obj) {
         }
 
         obj->unk_1C = (obj->unk_18 / 11) * 10 + (obj->unk_18 / 11 - 1) * 11 + 20;
-        obj->unk_28 = fn_1_4630(lbl_801A6410, obj->unk_1C * sizeof(fn_1_10D2F0_Link), "accessory.c", 9033);
+        obj->unk_28 = fn_1_4630(__OSCurrHeap, obj->unk_1C * sizeof(fn_1_10D2F0_Link), "accessory.c", 9033);
 
         c = 0;
         a = obj->unk_24;
@@ -13558,23 +10563,8 @@ void fn_1_11ED0C(fn_1_10D2F0_Obj *obj) {
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-/* end rel/main_rel/car_test.h */
 
-/* end game/main_rel/car_test_types.h */
 
-/* begin game/vec3.h (deltawave784/windows-and-types@cf9407c75) */
-
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3 likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-#define REL_MAIN_REL_ACCESSORY_H
-
-/* end rel/main_rel/accessory.h */
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
@@ -13822,7 +10812,7 @@ void fn_1_1201E4(Rope_10DDE4 *rope) {
     if (rope == NULL) {
         return;
     }
-    cols = (rope->unk_C->unk_8C == 2) ? 9 : 13;
+    cols = rope_columns(rope->unk_C, 9);
     fn_1_10846C((void *)rope);
 
     for (i = 0, n = rope->unk_24; i < rope->unk_18; i++, n++) {
@@ -13893,7 +10883,7 @@ void fn_1_1201E4(Rope_10DDE4 *rope) {
 
     rows = rope->unk_18 / cols;
     rope->unk_1C = rows * ((u32)cols - 1) + (rows - 1) * cols + (cols - 1) * 2;
-    rope->unk_28 = fn_1_4630(lbl_801A6410, rope->unk_1C * sizeof(Link_10DDE4), "accessory.c", 0x248F);
+    rope->unk_28 = fn_1_4630(__OSCurrHeap, rope->unk_1C * sizeof(Link_10DDE4), "accessory.c", 0x248F);
 
     last = cols - 1;
     for (i = 0, k = 0, a = rope->unk_24; i < last; i++, a++) {
@@ -13927,8 +10917,7 @@ void fn_1_1201E4(Rope_10DDE4 *rope) {
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
 static inline f32 fn_1_120804_rand(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (s32)((lbl_801A63C0 >> 16) & 0x7FFF) / 32767.0f;
+    return rand15() / 32767.0f;
 }
 
 #define LINKFIX                                                   \
@@ -14033,7 +11022,7 @@ void fn_1_120804(AccWork *arg0) {
     fn_1_A8EB0(20, 20);
     if (arg0 && arg0->obj) {
     fmodel = fn_80077B14(arg0->obj);
-    cols = (arg0->owner->kind == 2) ? 9 : 13;
+    cols = rope_columns(arg0->owner, 9);
     if (arg0->flags & 2) {
         arg0->flags &= ~2;
         lbl_8006DBAC(arg0->owner->model->base + INDEX(arg0->index) * 396 + 136);
@@ -14172,8 +11161,7 @@ void fn_1_120804(AccWork *arg0) {
         }
         arg0->timer--;
         if (arg0->timer < 0) {
-            lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-            arg0->timer = (s32)((lbl_801A63C0 >> 16) & 0x7FFF) % 10 + 30;
+            arg0->timer = rand15() % 10 + 30;
         }
         for (i = 0, n = arg0->nodes; i < arg0->count; i++, n++) {
             fn_1_1286F4((void *)&random);
@@ -14226,7 +11214,7 @@ void fn_1_122348(Obj122348 *obj) {
     if (obj == NULL) {
         return;
     }
-    num = (obj->owner->mode == 2) ? 9 : 13;
+    num = rope_columns(obj->owner, 9);
     fn_1_10846C((void *)obj);
 
     k = 0;
@@ -14395,7 +11383,7 @@ void fn_1_12295C(Rope_10DDE4 *rope) {
     if (rope == NULL) {
         return;
     }
-    cols = (rope->unk_C->unk_8C == 2) ? 8 : 12;
+    cols = (rope->unk_C->kind == 2) ? 8 : 12;
     fn_1_10846C((void *)rope);
 
     for (i = 0, n = rope->unk_24; i < rope->unk_18; i++, n++) {
@@ -14466,7 +11454,7 @@ void fn_1_12295C(Rope_10DDE4 *rope) {
 
     rows = rope->unk_18 / cols;
     rope->unk_1C = rows * ((u32)cols - 1) + (rows - 1) * cols + (cols - 1) * 4;
-    rope->unk_28 = fn_1_4630(lbl_801A6410, rope->unk_1C * sizeof(Link_10DDE4), "accessory.c", 0x279A);
+    rope->unk_28 = fn_1_4630(__OSCurrHeap, rope->unk_1C * sizeof(Link_10DDE4), "accessory.c", 0x279A);
 
     last = cols - 1;
     for (i = 0, k = 0, a = rope->unk_24; i < last; i++, a++) {
@@ -14514,7 +11502,6 @@ void fn_1_12295C(Rope_10DDE4 *rope) {
 
 #define REL_MAIN_REL_GLOBALS_H
 
-/* end rel/main_rel/accessory.h */
 
 #define lbl_8006D118(p) (lbl_8006D118)(*(p), (p))
 
@@ -14613,7 +11600,6 @@ static inline void sim_pull(SimRope *r, u8 *unused_bone, SimNode *unused_node, u
 }
 
 void fn_1_123050(SimRope *r) {
-    f32 fzgx_live;
     Vec3 delta, noise, diff, anchor;
     f32 length;
     SimLink *link;
@@ -14700,12 +11686,11 @@ void fn_1_123050(SimRope *r) {
                     psvec_scale_add(&a->pos, &delta, -ma, &a->pos);
                     psvec_scale_add(&b->pos, &delta, mb, &b->pos);
                 }
-                fzgx_live = a->pos.y;
-                if ((fzgx_live < 0.0f || b->pos.y < 0.0f) &&
+                if ((a->pos.y < 0.0f || b->pos.y < 0.0f) &&
                     !(a->flags & 1) && !(b->flags & 1)) {
                     f32 inv;
                     f32 rest, ma, mb, sum, one, mass_b, mass_a;
-                    if (fzgx_live < 0.0f) a->pos.y = 0.00001f;
+                    if (a->pos.y < 0.0f) a->pos.y = 0.00001f;
                     if (b->pos.y < 0.0f) b->pos.y = 0.00001f;
                     psvec_sub(&a->pos, &b->pos, &delta);
                     length = sim_dot(&delta);
@@ -14752,8 +11737,7 @@ void fn_1_123050(SimRope *r) {
     r->timer--;
     if (r->timer < 0) {
         s32 random;
-        lbl_801A63C0 = lbl_801A63C0 * 0x676a4b6b + 0x33cb;
-        random = (lbl_801A63C0 >> 16) & 0x7fff;
+        random = rand15();
         r->timer = random % 20 + 40;
     }
     n = r->nodes;
@@ -14795,7 +11779,6 @@ void fn_1_123050(SimRope *r) {
 
 #define GAME_MAIN_REL_SHARED_TYPES_H
 
-/* end game/main_rel/accessory_types.h */
 
 /* rel/main_rel/accessory.h: inlined above */
 
@@ -14904,7 +11887,7 @@ void fn_1_1244F0(Obj1244F0 *obj) {
         }
 
         obj->linkCount = (obj->groupCount / 9) * 8 + (obj->groupCount / 9 - 1) * 9;
-        obj->links = fn_1_4630(lbl_801A6410, obj->linkCount * sizeof(Link1244F0), "accessory.c", 0x2904);
+        obj->links = fn_1_4630(__OSCurrHeap, obj->linkCount * sizeof(Link1244F0), "accessory.c", 0x2904);
 
         n = 0;
         p = obj->groups;
@@ -14939,23 +11922,8 @@ void fn_1_1244F0(Obj1244F0 *obj) {
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-/* end rel/main_rel/car_test.h */
 
-/* end game/main_rel/car_test_types.h */
 
-/* begin game/vec3.h (deltawave784/windows-and-types@cf9407c75) */
-
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3 likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-#define REL_MAIN_REL_ACCESSORY_H
-
-/* end rel/main_rel/accessory.h */
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
@@ -15106,7 +12074,6 @@ void fn_1_124AD4(Work_124AD4 *arg0) {
 
 #define GAME_MAIN_REL_SHARED_TYPES_H
 
-/* end game/main_rel/accessory_types.h */
 
 /* rel/main_rel/accessory.h: inlined above */
 
@@ -15205,7 +12172,7 @@ void fn_1_1250D0(fn_1_10D2F0_Obj *obj) {
 
         q = obj->unk_18 / 13;
         obj->unk_1C = q * 12 + (q - 1) * 13;
-        obj->unk_28 = (fn_1_10D2F0_Link *)((u32)fn_1_4630(lbl_801A6410, obj->unk_1C * sizeof(fn_1_10D2F0_Link), "accessory.c", 0x29F7));
+        obj->unk_28 = (fn_1_10D2F0_Link *)((u32)fn_1_4630(__OSCurrHeap, obj->unk_1C * sizeof(fn_1_10D2F0_Link), "accessory.c", 0x29F7));
 
         n = 0;
         p = obj->unk_24;
@@ -15239,23 +12206,8 @@ void fn_1_1250D0(fn_1_10D2F0_Obj *obj) {
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-/* end rel/main_rel/car_test.h */
 
-/* end game/main_rel/car_test_types.h */
 
-/* begin game/vec3.h (deltawave784/windows-and-types@cf9407c75) */
-
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3 likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-#define REL_MAIN_REL_ACCESSORY_H
-
-/* end rel/main_rel/accessory.h */
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
@@ -15458,23 +12410,8 @@ void fn_1_125CE8(fn_1_125CE8_AccessoryData *data) {
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-/* end rel/main_rel/car_test.h */
 
-/* end game/main_rel/car_test_types.h */
 
-/* begin game/vec3.h (deltawave784/windows-and-types@cf9407c75) */
-
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3 likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-#define REL_MAIN_REL_ACCESSORY_H
-
-/* end rel/main_rel/accessory.h */
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
@@ -15593,8 +12530,8 @@ void fn_1_125DF0(Work_125DF0 *arg0) {
 #define GAME_MAIN_REL_SHARED_TYPES_H
 
 void fn_1_1262A4(ClothObj1262A4 *obj) {
+    u32 i2;
     u32 c0;
-    ClothNode1262A4 *e4;
     ClothNode1262A4 *e0;
     ClothNode1262A4 *nodes;
     ClothNode1262A4 *e2;
@@ -15609,7 +12546,7 @@ void fn_1_1262A4(ClothObj1262A4 *obj) {
     ClothNode1262A4 *e3;
     ClothNode1262A4 * ring_2;
     ClothNode1262A4 sorted[8];
-    struct { u32 value; } i;
+    u32 i;
     u32 ja;
     u32 jb;
     u32 g;
@@ -15649,7 +12586,7 @@ void fn_1_1262A4(ClothObj1262A4 *obj) {
     /* move the first raised pinned node to the end */
     nodes = obj->nodes;
     e2 = nodes;
-    for (i.value = 0; i.value < obj->nodeCount; i.value++, e2++) {
+    for (i = 0; i < obj->nodeCount; i++, e2++) {
         if (e2->height > 0.05f && (e2->flags & 1)) {
             pb = e2;
             break;
@@ -15662,8 +12599,8 @@ void fn_1_1262A4(ClothObj1262A4 *obj) {
     /* order each ring of eight */
     ring = obj->nodes;
     for (g = 0; g < obj->nodeCount / 8; g++, ring += 8) {
-        for (i.value = 0, pb = ring; i.value < 8; i.value++, pb++) {
-            jb = i.value + 1;
+        for (i = 0, pb = ring; i < 8; i++, pb++) {
+            jb = i + 1;
             pc = pb + 1;
             for (; jb < 8; jb++, pc++) {
                 if (pb->order < pc->order) {
@@ -15696,13 +12633,13 @@ void fn_1_1262A4(ClothObj1262A4 *obj) {
     }
 
     obj->linkCount = 0x40;
-    obj->links = fn_1_4630(lbl_801A6410, obj->linkCount * sizeof(ClothLink1262A4), "accessory.c", 0x2DF1);
+    obj->links = fn_1_4630(__OSCurrHeap, obj->linkCount * sizeof(ClothLink1262A4), "accessory.c", 0x2DF1);
 
     idx = 0;
     ring_2 = obj->nodes;
     for (g = 0; g < obj->nodeCount / 8 - 1; g++, ring_2 += 8) {
         e3 = ring_2;
-        for (i.value = 0; i.value < 7; i.value++, e3++) {
+        for (ja = 0; ja < 7; ja++, e3++) {
             obj->links[idx].a = e3;
             obj->links[idx].b = e3 + 1;
             obj->links[idx].len = fn_1_1289BC((Point1024C4 *)e3, (Point1024C4 *)(e3 + 1));
@@ -15715,11 +12652,11 @@ void fn_1_1262A4(ClothObj1262A4 *obj) {
     }
     ring_2 = obj->nodes;
     for (g = 0; g < obj->nodeCount / 8 - 1; g++, ring_2 += 8) {
-        e4 = ring_2;
-        for (i.value = 0; i.value < 8; i.value++, e4++) {
-            obj->links[idx].a = e4;
-            obj->links[idx].b = e4 + 8;
-            obj->links[idx].len = fn_1_1289BC((Point1024C4 *)e4, (Point1024C4 *)(e4 + 8));
+        e2 = ring_2;
+        for (i2 = 0; i2 < 8; i2++, e2++) {
+            obj->links[idx].a = e2;
+            obj->links[idx].b = e2 + 8;
+            obj->links[idx].len = fn_1_1289BC((Point1024C4 *)e2, (Point1024C4 *)(e2 + 8));
             idx++;
         }
     }
@@ -15737,23 +12674,8 @@ void fn_1_1262A4(ClothObj1262A4 *obj) {
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-/* end rel/main_rel/car_test.h */
 
-/* end game/main_rel/car_test_types.h */
 
-/* begin game/vec3.h (deltawave784/windows-and-types@cf9407c75) */
-
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3 likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-#define REL_MAIN_REL_ACCESSORY_H
-
-/* end rel/main_rel/accessory.h */
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
@@ -15927,7 +12849,6 @@ void fn_1_126774(Work_126774 *arg0) {
 
 #define GAME_MAIN_REL_SHARED_TYPES_H
 
-/* end game/main_rel/accessory_types.h */
 
 /* rel/main_rel/accessory.h: inlined above */
 
@@ -16010,7 +12931,7 @@ void fn_1_126DE8(Sig_fn_1_10846C_Obj10846C_126DE8 *obj) {
  }
  nn[0]=obj->groupCount/width;
  obj->unk_1C=nn[0]*(width-1)+(nn[0]-1)*width;
- obj->unk_28=(void *)((u32)fn_1_4630(lbl_801A6410,obj->unk_1C*12,"accessory.c",0x2f44));
+ obj->unk_28=(void *)((u32)fn_1_4630(__OSCurrHeap,obj->unk_1C*12,"accessory.c",0x2f44));
  edgeCount=0;
  for(i=0,p=obj->groups;i<obj->groupCount-1;i++,p++) {
   if((i+1)%width) {
@@ -16043,23 +12964,8 @@ void fn_1_126DE8(Sig_fn_1_10846C_Obj10846C_126DE8 *obj) {
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-/* end rel/main_rel/car_test.h */
 
-/* end game/main_rel/car_test_types.h */
 
-/* begin game/vec3.h (deltawave784/windows-and-types@cf9407c75) */
-
-#define GAME_VEC3_H
-
-// Three-float vector shared by the main_rel type headers (camera, car, font, ghost,
-
-// live_camera each carried an identical private copy); Vec3 likewise (car, screen_effect,
-
-// stcoli). Hand-owned (librarian).
-
-#define REL_MAIN_REL_ACCESSORY_H
-
-/* end rel/main_rel/accessory.h */
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
@@ -16426,25 +13332,23 @@ void fn_1_128884(void *arg0, void *arg1, int type) {
 
     switch (type) {
     case 0x44: {
-        u32 size = type;
-        fn_80008BA8(tmp1, arg0, size);
-        fn_80008BA8(arg0, arg1, size);
-        fn_80008BA8(arg1, tmp1, size);
+        fn_80008BA8(tmp1, arg0, type);
+        fn_80008BA8(arg0, arg1, type);
+        fn_80008BA8(arg1, tmp1, type);
         break;
     }
     case 0x0c: {
-        u32 size = type;
-        fn_80008BA8(tmp2, arg0, size);
-        fn_80008BA8(arg0, arg1, size);
-        fn_80008BA8(arg1, tmp2, size);
+        fn_80008BA8(tmp2, arg0, type);
+        fn_80008BA8(arg0, arg1, type);
+        fn_80008BA8(arg1, tmp2, type);
         break;
     }
     default:
-        object = fn_1_45D0((void *)lbl_801A6410, type, "accessory.c", 0x308d);
+        object = fn_1_45D0(__OSCurrHeap, type, "accessory.c", 0x308d);
         fn_80008BA8(object, arg0, type);
         fn_80008BA8(arg0, arg1, type);
         fn_80008BA8(arg1, object, type);
-        fn_1_46B4((u32)lbl_801A6410, (u32)object, (void *)"accessory.c", 0x3091);
+        fn_1_46B4(__OSCurrHeap, object, (void *)"accessory.c", 0x3091);
         break;
     }
 }
@@ -16502,19 +13406,14 @@ s16 fn_1_128B00(s16 value) {
     }
 }
 
-static inline s32 next_rand(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33cb;
-    return (lbl_801A63C0 >> 16) & 0x7fff;
-}
-
 void fn_1_128B60(u8 *a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4, u8 *a5, u8 *a6, u8 *a7, u8 *a8, u8 *a9) {
-    *a0 = next_rand() % 10;
+    *a0 = rand15() % 10;
     *a1 = (*a0 + 1) % 10;
     *a2 = (*a0 + 2) % 10;
-    *a3 = next_rand() % 10;
+    *a3 = rand15() % 10;
     *a4 = (*a3 + 1) % 10;
     *a5 = (*a3 + 2) % 10;
-    *a6 = next_rand() % 10;
+    *a6 = rand15() % 10;
     *a7 = (*a6 + 1) % 10;
     *a8 = (*a6 + 2) % 10;
     lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33cb;
@@ -16529,7 +13428,7 @@ void fn_1_128B60(u8 *a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4, u8 *a5, u8 *a6, u8 *a7,
     if ((lbl_801A63C0 >> 16) & 1) {
         *a8 = 15;
     }
-    *a9 = next_rand() % 20;
+    *a9 = rand15() % 20;
 }
 
 /* .data 405C0: the six values fn_1_128DD8 looks up */

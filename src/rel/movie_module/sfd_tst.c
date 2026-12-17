@@ -78,45 +78,37 @@ void SFTST_Create(SFTST_Work *work) {
     sftst_InitDebout();
 }
 
-/* SFTST_SetTstFlg */
-void fn_12_30A20(SFTST_Work *work, int value) {
+void SFTST_SetTstFlg(SFTST_Work *work, int value) {
     work->test_enabled = value;
 }
 
-/* SFTST_SetTolerance */
-void fn_12_30A0C(SFTST_Work *work, SFTST_Time *value) {
+void SFTST_SetTolerance(SFTST_Work *work, SFTST_Time *value) {
     work->tolerance = *value;
 }
 
-/* SFTST_SetExcessErr */
-void fn_12_309F8(SFTST_Work *work, SFTST_Time *value) {
+void SFTST_SetExcessErr(SFTST_Work *work, SFTST_Time *value) {
     work->excess_error = *value;
 }
 
-/* SFTST_SetAdjStart */
-void fn_12_309E4(SFTST_Work *work, SFTST_Time *value) {
+void SFTST_SetAdjStart(SFTST_Work *work, SFTST_Time *value) {
     work->adjustment_start = *value;
 }
 
-/* SFTST_SetAdjPoff */
-void fn_12_309D0(SFTST_Work *work, SFTST_Time *value) {
+void SFTST_SetAdjPoff(SFTST_Work *work, SFTST_Time *value) {
     work->adjustment_offset = *value;
 }
 
-/* SFTST_SetMovaveRange */
-void fn_12_309C0(SFTST_Work *work, int value) {
+void SFTST_SetMovaveRange(SFTST_Work *work, int value) {
     if (value > 0) {
         work->average_count = value;
     }
 }
 
-/* SFTST_Pause */
-void fn_12_309B8(SFTST_Work *work, int value) {
+void SFTST_Pause(SFTST_Work *work, int value) {
     work->paused = value;
 }
 
-/* SFTST_SetAdjFlg */
-void fn_12_309B0(SFTST_Work *work, int value) {
+void SFTST_SetAdjFlg(SFTST_Work *work, int value) {
     work->adjust_enabled = value;
 }
 
@@ -124,8 +116,7 @@ static s64 sftst_Scale(SFTST_Time *time, s64 scale) {
     return scale * time->value / time->scale;
 }
 
-/* SFTST_GoNextFrame */
-void fn_12_30930(SFTST_Work *work, SFTST_Time *elapsed) {
+void SFTST_GoNextFrame(SFTST_Work *work, SFTST_Time *elapsed) {
     if (work->adjust_enabled == 0) {
         work->output_time.value += sftst_Scale(elapsed, work->output_time.scale);
     }
@@ -184,8 +175,7 @@ static void sftst_Debout(SFTST_Work *work) {
 #define SFTST_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define SFTST_MIN(a, b) ((a) < (b) ? (a) : (b))
 
-/* SFTST_Calc */
-void fn_12_2FE60(SFTST_Work *work, SFTST_Time *master, SFTST_Time *sample, SFTST_Time *output) {
+void SFTST_Calc(SFTST_Work *work, SFTST_Time *master, SFTST_Time *sample, SFTST_Time *output) {
     s64 estimated;
     s64 steps;
     s64 adjustment;
