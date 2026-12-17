@@ -166,3 +166,17 @@ open-coded steps, float wrappers and macros. Left open-coded: sites that keep th
 in live_camera `fn_1_107B8`/`fn_1_10AF0`, winning.c's retry loop, bit tests, stored raw seeds), where the signed
 result would change the code. A file that uses `__LINE__` must keep its line count when the include is added
 (screen_effect.c reuses a blank line).
+
+## Volatile views and the CRI SJ files (2026-12-16)
+
+A `*(volatile T *)&global` cast reproduces what declaring the object volatile does, so where every access is meant
+volatile the declaration is the natural form: som.c's stream index and position (`lbl_1_bss_3B28`/`3B2C`) and
+ghost.c's ARAM completion flag (`lbl_1_bss_7ECFC`, a `volatile s32`: retail compares it signed) now read plainly.
+Try the declaration before keeping a view; test the plain object too, since an `addi; lwz 0(r)` access shape alone
+does not prove volatility (the SJ init counters match as plain `s32`). sj_rbf.c and sj_mem.c (CRI SJ 6.14) were
+rewritten from lifter output after the CC0 MK Deception 6.25 sources, minus the handle checks 6.14 lacks: one typed
+object each, `void` SJCRS_Lock/Unlock with the volatile nesting level from CRI's sj_crs.c, and Create calling Reset
+(auto-inlined, hence its nested lock). Shapes retail needs: `return !(size - n)` with a ternary clamp, empty
+`if (channel == 0) {} else if (channel == 1) {}` arms (they compile to one `cmplwi 1`), and PutChunk's block-scoped
+mirror address arithmetic. cftfx.c fn_12_3DBE0's carriers are the byte steps of a `u32 *` luma pointer; that form is
+9 words (a rotation of r26..r28) and the carriers stay, measured in the source comment.
