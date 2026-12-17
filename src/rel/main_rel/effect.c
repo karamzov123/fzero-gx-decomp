@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and dot products of the math library's inline-asm kernels. */
+#include "game/effect.h"
 #include "types.h"
 #include "game/scene_models.h"
 #include "rel/main_rel/objput_api.h"
@@ -2868,7 +2869,7 @@ void fn_1_64760(struct Fn15D718 *self);
 void fn_1_648D4(void);
 void fn_1_648D8(void);
 void fn_1_648DC(Effect648DC *effect);
-void fn_1_64E1C(void * arg0);
+void fn_1_64E1C(EffectObject *);
 void fn_1_64F2C(Fn_1_64F2C_Object *obj);
 void fn_1_64FB8(void *arg0);
 void fn_1_65268(Object *object);
@@ -7509,7 +7510,7 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
     Fn183D28Vec3 *v17;
     struct fn_1_638E8_row *v38;
     s16 v14;
-    u8 *v0;
+    EffectObject *v0;
     u32 v35;
     u32 v1;
     u8 *v42;
@@ -7540,44 +7541,44 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
     s32 t6;
     s32 t13;
 
-    v0 = (u8 *)arg0->unk_8;
+    v0 = (EffectObject *)arg0->unk_8;
     t0 = fn_1_5910();
     if (camera_get_entry_field_0xa4((t0 & 0xFF)) == 0 &&
-        (s32)fn_1_707C((*(s16 *)(v0 + 24) & 0xFF)) != 0) {
+        (s32)fn_1_707C((v0->id & 0xFF)) != 0) {
         v1 = 1;
     } else {
         v1 = 0;
     }
-    fn_1_867CC(*(s16 *)(v0 + 24), &loc_2C);
+    fn_1_867CC(v0->id, &loc_2C);
     t4 = fn_1_3F164();
     if (t4 != 0) {
         t5 = fn_1_5910();
         switch (t5) {
-        case 0: v2 = ((*(s16 *)(v0 + 172) - 1) % 8); break;
-        case 1: v2 = ((*(s16 *)(v0 + 174) - 1) % 8); break;
-        case 2: v2 = ((*(s16 *)(v0 + 176) - 1) % 8); break;
-        case 3: v2 = ((*(s16 *)(v0 + 88) - 1) % 8); break;
-        default: v2 = ((*(s16 *)(v0 + 172) - 1) % 8); break;
+        case 0: v2 = ((v0->unk_AC - 1) % 8); break;
+        case 1: v2 = ((v0->unk_AE - 1) % 8); break;
+        case 2: v2 = ((v0->unk_B0 - 1) % 8); break;
+        case 3: v2 = ((v0->rot.z - 1) % 8); break;
+        default: v2 = ((v0->unk_AC - 1) % 8); break;
         }
     } else {
         struct fn_1_638E8_row *v15;
         t6 = fn_1_5910();
         switch (t6) {
-        case 0: v14 = *(s16 *)(v0 + 172); break;
-        case 1: v14 = *(s16 *)(v0 + 174); break;
-        case 2: v14 = *(s16 *)(v0 + 176); break;
-        case 3: v14 = *(s16 *)(v0 + 88); break;
-        default: v14 = *(s16 *)(v0 + 172); break;
+        case 0: v14 = v0->unk_AC; break;
+        case 1: v14 = v0->unk_AE; break;
+        case 2: v14 = v0->unk_B0; break;
+        case 3: v14 = v0->rot.z; break;
+        default: v14 = v0->unk_AC; break;
         }
-        v15 = *(struct fn_1_638E8_row **)(v0 + 56);
+        v15 = v0->unk_38;
         v17 = &v15->a[v14] + fn_1_5910() * 8;
         lbl_8006DCA4();
-        lbl_8006E1B0((Fn183D28Vec3 *)(v0 + 60), v17 + 1);
+        lbl_8006E1B0((Fn183D28Vec3 *)&v0->pos, v17 + 1);
         v18 = 0.5;
         v19 = lbl_801A66CC->unk_0;
-        loc_20.x = v18 * (*(f32 *)(v0 + 60) + *(f32 *)(v0 + 96));
-        loc_20.y = v18 * (*(f32 *)(v0 + 64) + *(f32 *)(v0 + 100));
-        loc_20.z = v18 * (*(f32 *)(v0 + 68) + *(f32 *)(v0 + 104));
+        loc_20.x = v18 * (v0->pos.x + v0->unk_60.x);
+        loc_20.y = v18 * (v0->pos.y + v0->unk_60.y);
+        loc_20.z = v18 * (v0->pos.z + v0->unk_60.z);
         v20 = v18 * (lbl_801A6D00->mtxB[0][3] + v19[0][3]);
         v21 = v18 * (lbl_801A6D00->mtxB[1][3] + v19[1][3]);
         v24 = v18 * (lbl_801A6D00->mtxB[2][3] + v19[2][3]);
@@ -7587,21 +7588,21 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
         loc_80.a[11] = v24;
         lbl_8006DBAC((Vec3 *)&loc_80);
         lbl_8006E1B0(&loc_20, (Fn183D28Vec3 *)v17);
-        v25 = *(u32 *)(v0 + 20);
+        v25 = v0->unk_14;
         if ((s32)v25 < 8) {
-            *(u32 *)((u8 *)v0 + 20) = v25 + 2;
+            v0->unk_14 = v25 + 2;
             v2 = ((v14 + 2) % 8);
         } else {
-            *(u32 *)((u8 *)v0 + 20) = 8;
+            v0->unk_14 = 8;
             v2 = ((v14 + 2) % 8);
         }
         t13 = fn_1_5910();
         switch (t13) {
-        case 0: *(u16 *)(v0 + 172) = v2; break;
-        case 1: *(u16 *)(v0 + 174) = v2; break;
-        case 2: *(u16 *)(v0 + 176) = v2; break;
-        case 3: *(u16 *)(v0 + 88) = v2; break;
-        default: *(u16 *)(v0 + 172) = v2; break;
+        case 0: v0->unk_AC = v2; break;
+        case 1: v0->unk_AE = v2; break;
+        case 2: v0->unk_B0 = v2; break;
+        case 3: v0->rot.z = v2; break;
+        default: v0->unk_AC = v2; break;
         }
     }
 
@@ -7615,11 +7616,11 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
     v46 = 0.5f;
     v47 = 32767.0f;
     v35 = 0;
-    while (v35 < *(u32 *)(v0 + 20)) {
-        v38 = *(struct fn_1_638E8_row **)(v0 + 56);
+    while (v35 < v0->unk_14) {
+        v38 = v0->unk_38;
         v52 = &v38->a[v2] + fn_1_5910() * 8;
-        v48 = v30 * *(f32 *)(v0 + 180);
-        v41 = v35 / *(u32 *)(v0 + 20);
+        v48 = v30 * v0->unk_B4;
+        v41 = v35 / v0->unk_14;
         v50 = v48 * (v31 - v41);
         v42 = (u8 *)EFFECT_MODEL(EFFECT_MODEL_14);
         v37 = lbl_1_data_1D628 * v33 + 12345;
@@ -7629,7 +7630,7 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
         v53 = v45 + (v46 * v50);
         v54 = v30 + v51;
         v55 = v44 * (v53 * (v31 + (v49 / v47)));
-        v55 = v55 * (v31 - (v35 / *(u32 *)(v0 + 20)));
+        v55 = v55 * (v31 - (v35 / v0->unk_14));
         if ((u8)v1 != 0) {
             v54 *= 0.4f;
             v55 *= 1.5f;
@@ -7653,9 +7654,9 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
         fn_800728A8(1, 4, 1, 0);
         fn_80073778(*(void **)(v42 + 36), 0);
         memset(&loc_38, 0, 24);
-        v57 = v55 * *(f32 *)(v0 + 28);
-        v58 = v55 * *(f32 *)(v0 + 32);
-        v59 = v55 * *(f32 *)(v0 + 36);
+        v57 = v55 * v0->r;
+        v58 = v55 * v0->g;
+        v59 = v55 * v0->b;
         loc_10 = __OSf32tou8(v57);
         loc_38.color[0] = loc_10;
         loc_C = __OSf32tou8(v58);
@@ -7696,7 +7697,7 @@ void fn_1_64098(Fn164098Object *object) {
 
 /* fzgx:begin fn_1_640A4 */
 void fn_1_640A4(u8 *arg0) {
-    u8 *o = arg0;
+    EffectObject *o = (EffectObject *)arg0;
     f32 temp_f0;
     f32 temp_f1;
     f32 temp_f2;
@@ -7705,41 +7706,41 @@ void fn_1_640A4(u8 *arg0) {
     f32 var_f1;
     s32 temp_r0;
 
-    o[0] = 2;
+    o->state = 2;
     temp_r0 = lbl_1_bss_6C860 + 1;
     lbl_1_bss_6C860 = temp_r0;
     if (temp_r0 > 0x96) {
-        o[0] = 3;
+        o->state = 3;
     }
-    if (fn_1_66B8(o + 0x3c, *(f32 *)(o + 0x28)) == 0) {
-        o[0] = 3;
+    if (fn_1_66B8(&o->pos, o->scale) == 0) {
+        o->state = 3;
     }
-    temp_f2 = (1.0f) - *(f32 *)(o + 0x88);
-    *(f32 *)(o + 0x48) = *(f32 *)(o + 0x48) * temp_f2;
-    *(f32 *)(o + 0x4c) = *(f32 *)(o + 0x4c) * temp_f2;
-    *(f32 *)(o + 0x50) = *(f32 *)(o + 0x50) * temp_f2;
-    *(s16 *)(o + 0xac) = (s16) ((f32) (*(s16 *)(o + 0xac)) * temp_f2);
-    if (!(((*(u32 *)(o + 8)) >> 0x11U) & 1)) {
-        *(f32 *)(o + 0x4c) += (0.00800000038f);
+    temp_f2 = (1.0f) - o->drag;
+    o->vel.x = o->vel.x * temp_f2;
+    o->vel.y = o->vel.y * temp_f2;
+    o->vel.z = o->vel.z * temp_f2;
+    o->unk_AC = (s16) ((f32) (o->unk_AC) * temp_f2);
+    if (!(((o->flags) >> 0x11U) & 1)) {
+        o->vel.y += (0.00800000038f);
     } else {
-        *(f32 *)(o + 0x4c) += (0.00400000019f);
+        o->vel.y += (0.00400000019f);
     }
     temp_f1 = (0.00100000005f);
     temp_f2 = (0.0500000007f);
     temp_f3 = (0.00999999978f);
-    *(f32 *)(o + 0x48) = *(f32 *)(o + 0x48) + temp_f1;
-    *(f32 *)(o + 0x3c) = *(f32 *)(o + 0x3c) + *(f32 *)(o + 0x48);
-    *(f32 *)(o + 0x40) = *(f32 *)(o + 0x40) + *(f32 *)(o + 0x4c);
-    *(f32 *)(o + 0x44) = *(f32 *)(o + 0x44) + *(f32 *)(o + 0x50);
-    *(s16 *)(o + 0xae) = (s16) ((*(s16 *)(o + 0xae)) + (*(s16 *)(o + 0xac)));
-    temp_f4 = *(f32 *)(o + 0x88);
-    temp_f0 = temp_f2 * (*(f32 *)(o + 0x8c) - temp_f4);
-    *(f32 *)(o + 0x88) = temp_f4 + temp_f0;
-    temp_f4 = *(f32 *)(o + 0x28);
-    temp_f0 = temp_f3 * (*(f32 *)(o + 0x2c) - temp_f4);
-    *(f32 *)(o + 0x28) = temp_f4 + temp_f0;
-    if (*(f32 *)(o + 0x2c) > (50.0f)) {
-        temp_r0 = *(s32 *)(o + 0x10);
+    o->vel.x = o->vel.x + temp_f1;
+    o->pos.x = o->pos.x + o->vel.x;
+    o->pos.y = o->pos.y + o->vel.y;
+    o->pos.z = o->pos.z + o->vel.z;
+    o->unk_AE = (s16) ((o->unk_AE) + (o->unk_AC));
+    temp_f4 = o->drag;
+    temp_f0 = temp_f2 * (o->drag_target - temp_f4);
+    o->drag = temp_f4 + temp_f0;
+    temp_f4 = o->scale;
+    temp_f0 = temp_f3 * (o->scale_target - temp_f4);
+    o->scale = temp_f4 + temp_f0;
+    if (o->scale_target > (50.0f)) {
+        temp_r0 = o->timer;
         if (temp_r0 < 0xDC) {
             var_f1 = temp_r0;
             var_f1 = (0.0045454544f) * var_f1;
@@ -7747,7 +7748,7 @@ void fn_1_640A4(u8 *arg0) {
             var_f1 = (1.0f);
         }
     } else {
-        temp_r0 = *(s32 *)(o + 0x10);
+        temp_r0 = o->timer;
         if (temp_r0 < 0x46) {
             var_f1 = temp_r0;
             var_f1 = (0.0142857144f) * var_f1;
@@ -7755,9 +7756,9 @@ void fn_1_640A4(u8 *arg0) {
             var_f1 = (1.0f);
         }
     }
-    *(f32 *)(o + 0x1c) = *(f32 *)(o + 0x1c) * var_f1;
-    *(f32 *)(o + 0x20) = *(f32 *)(o + 0x20) * var_f1;
-    *(f32 *)(o + 0x24) = *(f32 *)(o + 0x24) * var_f1;
+    o->r = o->r * var_f1;
+    o->g = o->g * var_f1;
+    o->b = o->b * var_f1;
 }
 /* fzgx:end fn_1_640A4 */
 
@@ -8046,7 +8047,7 @@ void fn_1_648DC(Effect648DC *effect) {
 /* fzgx:end fn_1_648DC */
 
 /* fzgx:begin fn_1_64E1C */
-void fn_1_64E1C(void * arg0) {
+void fn_1_64E1C(EffectObject *arg0) {
     f32 v0;
     u32 v1;
     f32 v2;
@@ -8054,21 +8055,21 @@ void fn_1_64E1C(void * arg0) {
     u32 v4;
     f32 v5;
     struct { f32 a[3]; } loc_8;
-    v0 = *(f32 *)((u8 *)arg0 + 44);
-    v1 = *(u32 *)((u8 *)arg0 + 52);
-    loc_8.a[0] = (*(f32 *)((u8 *)arg0 + 60) + (v0 * *(f32 *)((u8 *)arg0 + 160)));
-    loc_8.a[1] = (*(f32 *)((u8 *)arg0 + 64) + (v0 * *(f32 *)((u8 *)arg0 + 164)));
-    v2 = *(f32 *)((u8 *)arg0 + 68);
-    loc_8.a[2] = (v2 + (v0 * *(f32 *)((u8 *)arg0 + 168)));
-    v3 = *(f32 *)((u8 *)arg0 + 40);
+    v0 = arg0->scale_target;
+    v1 = (u32)arg0->model;
+    loc_8.a[0] = (arg0->pos.x + (v0 * arg0->unk_A0.x));
+    loc_8.a[1] = (arg0->pos.y + (v0 * arg0->unk_A0.y));
+    v2 = arg0->pos.z;
+    loc_8.a[2] = (v2 + (v0 * arg0->unk_A0.z));
+    v3 = arg0->scale;
     lbl_8006D9D8(&loc_8);
-    mathutil_mtxA_rotate_y(*(s16 *)((u8 *)arg0 + 86));
-    mathutil_mtxA_rotate_x(*(s16 *)((u8 *)arg0 + 84));
-    mathutil_mtxA_rotate_z(*(s16 *)((u8 *)arg0 + 88));
+    mathutil_mtxA_rotate_y(arg0->rot.y);
+    mathutil_mtxA_rotate_x(arg0->rot.x);
+    mathutil_mtxA_rotate_z(arg0->rot.z);
     lbl_8006E14C(v3);
     fn_1_55FC4(v3);
     fn_80072558();
-    v4 = *(u32 *)((u8 *)arg0 + 16);
+    v4 = arg0->timer;
     if ((s32)v4 < 20) {
         v5 = (0.05f * (s32)v4);
     } else {
@@ -8106,15 +8107,15 @@ void fn_1_64FB8(void *arg0) {
     ClosureEffectVec position;
     ClosureEffectVec offset;
     ClosureEffectVec displacement;
-    u8 *p=arg0;
+    EffectObject *p=arg0;
     u8 *entry;
     f32 f9,gain,v0,v1,v2;
     u32 random;
-    *(s16 *)(p+0x5a) *= (0.980000019f);
-    *(s16 *)(p+0x5c) *= (0.980000019f);
-    entry=fn_1_86254(*(s16 *)(p+0x18));
-    fn_1_862D4(*(s16 *)(p+0x18),&position);
-    fn_1_8636C(*(s16 *)(p+0x18),&matrix);
+    p->rot_vel.x *= (0.980000019f);
+    p->rot_vel.y *= (0.980000019f);
+    entry=fn_1_86254(p->id);
+    fn_1_862D4(p->id,&position);
+    fn_1_8636C(p->id,&matrix);
     lbl_8006DC6C(&matrix);
     {
         f32 z,y,x;
@@ -8132,26 +8133,26 @@ void fn_1_64FB8(void *arg0) {
             mtx_set_translate((void *)LC_BASE, x, y, z);
         }
     }
-    *(s16 *)(p+0x54)+=*(s16 *)(p+0x5a);
-    *(s16 *)(p+0x56)+=*(s16 *)(p+0x5c);
-    mathutil_mtxA_rotate_y(*(s16 *)(p+0x56));
-    mathutil_mtxA_rotate_x(*(s16 *)(p+0x54));
+    p->rot.x+=p->rot_vel.x;
+    p->rot.y+=p->rot_vel.y;
+    mathutil_mtxA_rotate_y(p->rot.y);
+    mathutil_mtxA_rotate_x(p->rot.x);
     {
         ClosureEffectVec default_offset = {0.0f, 0.0f, 0.0f};
-        default_offset.z=0.5 * -*(f32 *)(p+0x28);
+        default_offset.z=0.5 * -p->scale;
         offset=default_offset;
     }
-    lbl_8006E1B0(&offset,p+0x3c);
-    *(f32 *)(p+0x28)=*(f32 *)(p+0x28)+(0.01f*(*(f32 *)(p+0x2c)-*(f32 *)(p+0x28)));
-    *(f32 *)(p+0xb4)=0.5f*(f32)*(s32 *)(p+0x10);
+    lbl_8006E1B0(&offset,&p->pos);
+    p->scale=p->scale+(0.01f*(p->scale_target-p->scale));
+    p->unk_B4=0.5f*(f32)p->timer;
     random=(lbl_1_data_1D628)*1103515245u+12345u;
     lbl_1_data_1D628=random;
     gain=0.8f+(0.2f*(((random>>16)&0x7fffu)/32767.0f));
-    *(f32 *)(p+0x1c)=(255.0f*(0.5f*(1.0f+gain)))/255.0f;
+    p->r=(255.0f*(0.5f*(1.0f+gain)))/255.0f;
     {
         f32 spread=(136.0f*gain)/255.0f;
-        *(f32 *)(p+0x20)=spread;
-        *(f32 *)(p+0x24)=spread;
+        p->g=spread;
+        p->b=spread;
     }
 }
 /* fzgx:end fn_1_64FB8 */

@@ -368,5 +368,8 @@
  },
  "lbl_1_data_2A92C": {
   "type": "LightPair *[21]"
+ },
+ "lbl_1_data_345D4": {
+  "type": "DriverPose [44]"
  }
 }
