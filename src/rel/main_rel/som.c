@@ -37,8 +37,10 @@ extern volatile SomSource lbl_1_bss_3B30; /* fzgx-allow: S2 see the REVIEW NOTE 
 
 extern u8 fn_1_1361C(void *file, void *buffers);
 extern u8 lbl_1_bss_1800[];
-extern u32 lbl_1_bss_3B28;
-extern u32 lbl_1_bss_3B2C;
+/* The stream reader's byte index and file position (fn_1_1350C) are volatile like the rest of this file's streaming
+ * state: retail reloads the index after each access, with no store in between. */
+extern volatile u32 lbl_1_bss_3B28; /* fzgx-allow: S2 retail reloads it at every access */
+extern volatile u32 lbl_1_bss_3B2C; /* fzgx-allow: S2 retail reloads it at every access */
 extern u8 lbl_1_bss_1810[8984];
 extern void fn_8000659C(void);
 extern u32 OSIsThreadTerminated(u8 *);
@@ -363,22 +365,17 @@ u8 fn_1_1350C(void *arg0, u8 *arg1) {
     u8 result;
     if (lbl_1_bss_3B28 == 0) {
         size = lbl_1_data_5180;
-        /* volatile: the shared streaming state is read in program order, not CSEd or hoisted */
-        if (*(volatile u32 *)&lbl_1_bss_3B2C + lbl_1_data_5180 > fn_1_45B2C(arg0)) {
+        if (lbl_1_bss_3B2C + lbl_1_data_5180 > fn_1_45B2C(arg0)) {
             size = (fn_1_45B2C(arg0) - lbl_1_bss_3B2C + 0x1F) & ~0x1F;
         }
         if (size > 0) {
             fn_1_458A0(arg0, arg1, size, lbl_1_bss_3B2C);
         }
-        /* volatile: the two global words are accumulated in the order retail loads them */
-        *(volatile u32 *)&lbl_1_bss_3B2C += lbl_1_data_5180;
+        lbl_1_bss_3B2C += lbl_1_data_5180;
     }
-    /* volatile: the index counter is a live shared object, read and advanced as written */
-    result = arg1[*(volatile u32 *)&lbl_1_bss_3B28];
-    /* volatile: the index counter is a live shared object, read and advanced as written */
-    (lbl_1_bss_3B28)++;
-    /* volatile: the index counter is a live shared object, read and advanced as written */
-    if (*(volatile u32 *)&lbl_1_bss_3B28 >= lbl_1_data_5180) {
+    result = arg1[lbl_1_bss_3B28];
+    lbl_1_bss_3B28++;
+    if (lbl_1_bss_3B28 >= lbl_1_data_5180) {
         lbl_1_bss_3B28 = 0;
     }
     return result;
@@ -457,7 +454,7 @@ void fn_1_1383C(void) {
 u8 lbl_1_bss_3BC0[0x20] __attribute__((aligned(32)));
 u32 lbl_1_bss_3BBC __attribute__((aligned(4)));
 volatile SomSource lbl_1_bss_3B30 __attribute__((aligned(16))); /* fzgx-allow: S2 see its declaration */
-u32 lbl_1_bss_3B2C;
-u32 lbl_1_bss_3B28;
+volatile u32 lbl_1_bss_3B2C; /* fzgx-allow: S2 see its declaration */
+volatile u32 lbl_1_bss_3B28; /* fzgx-allow: S2 see its declaration */
 u8 lbl_1_bss_1810[8984] __attribute__((aligned(16)));
 u8 lbl_1_bss_1800[0x10] __attribute__((aligned(32)));

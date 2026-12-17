@@ -356,7 +356,15 @@ void fn_12_3DBE0(const CFTYcc420Planar *source, const MovieDst *destination, con
      * a/b/pixels/the four indexes/row/x as the temporary, zeros on plain locals, a parameter copy. One local struct
      * with the three fields behaves exactly like the three one-field carriers (right allocation; 14 to 18 lines without
      * the zeros, 2 with them), so what the carriers supply is struct-field numbering, and the zeros fix the claim order
-     * of r26..r28. Nothing here says the original had a struct. */
+     * of r26..r28. Nothing here says the original had a struct.
+     * Likely original (2026-12-16): r27 and r26 are `(stride >> 2) << 2` and `<< 4` (clrrwi, extlwi), the byte steps of
+     * a `const u32 *` luma pointer stepped by `y_step = source->y_stride / sizeof(u32)` (`luma += y_step;`, `luma =
+     * luma - y_step * 4 + 1;`, `luma = luma - y_step + y_step * 4;`), with `output0 += output_skip * 4` for
+     * output_skip = stride - width, the form of the CC0 MK Deception sibling cnvStaticYcc420plnToA256V. All three steps
+     * are then compiler temporaries and no carrier or zero is needed: 9 words, only a rotation of r26..r28 (ours y4 r28,
+     * y16 r27, skip r26; retail skip r28, y4 r27, y16 r26). Declaration order, initialisation order, tail statement
+     * order, step types, loop form, a dead `low` temporary, an inlined body helper and named byte steps (25-30 words)
+     * do not rotate it; the mweppc IR log does not reproduce this function under any 2.x build. */
     struct { s32 value; } output_skip;
     struct { s32 value; } y_step;
     struct { s32 value; } rewind;

@@ -610,7 +610,8 @@ u8 lbl_1_bss_7EB84[5][0x30];
 u8 lbl_1_bss_7EC74[5][0xC];
 s32 lbl_1_bss_7ECB0;
 Obj_1_bss_7ECB4 lbl_1_bss_7ECB4;
-u32 lbl_1_bss_7ECFC;
+/* ARAM transfer completion flag: set by the ARQ callback fn_1_F1950 while fn_1_F1960 and fn_1_F1A24 wait on it. */
+volatile s32 lbl_1_bss_7ECFC; /* fzgx-allow: S2 set asynchronously by an ARQ callback */
 char lbl_1_bss_7ED00[5][0x11];
 s32 lbl_1_bss_7ED58[158];
 
@@ -5621,8 +5622,6 @@ void fn_1_F1950(void) {
 void fn_1_F1960(u32 aramAddr, void *buf, u32 len) {
     u32 result;
     u8 temp[0x20];
-    // The completion flag is updated asynchronously by the callback.
-    volatile u32 *flag;
 
     result = ARQGetChunkSize();
     ARQSetChunkSize(len);
@@ -5631,8 +5630,7 @@ void fn_1_F1960(u32 aramAddr, void *buf, u32 len) {
     }
     DCFlushRange(buf, len);
     ARQPostRequest((ARQRequest *)temp, 1, 0, 1, (u32)buf, aramAddr, len, (ARQCallback)fn_1_F1950);
-    flag = &lbl_1_bss_7ECFC;
-    while ((s32)*flag == 0) {
+    while (lbl_1_bss_7ECFC == 0) {
     }
     ARQSetChunkSize(result);
 }
@@ -5662,7 +5660,7 @@ static inline void fn_1_F1A24_read(void *buf, u32 addr, u32 len) {
     DCInvalidateRange(buf, len);
     ARQPostRequest((ARQRequest *)work, 1, 1, 1, addr, (u32)buf, len, (ARQCallback)fn_1_F1950);
     // The completion flag is set asynchronously by fn_1_F1950.
-    while (*(volatile s32 *)&lbl_1_bss_7ECFC == 0) {
+    while (lbl_1_bss_7ECFC == 0) {
     }
     ARQSetChunkSize(old);
 }
