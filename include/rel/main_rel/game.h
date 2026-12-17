@@ -60,7 +60,7 @@ extern Obj_1_bss_25CA4 lbl_1_bss_25CA4;
 extern u8 lbl_1_data_5B7C;
 
 // lbl_1_data_1A2B4: .data size 0xB0, 4 refs from game.c
-extern u8 lbl_1_data_1A2B4[0xB0];
+extern u32 lbl_1_data_1A2B4[44];
 
 // lbl_1_bss_3820C: .bss size 0x1, 4 refs from game.c
 extern u8 lbl_1_bss_3820C;

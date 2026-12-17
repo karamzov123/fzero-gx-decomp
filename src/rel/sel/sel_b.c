@@ -764,14 +764,13 @@ struct fn_10_1D314_Arg0 {
 extern f32 lbl_8006D188(s32);
 extern s16 fn_10_91E8(void);
 extern u32 lbl_10_bss_51788[25];
-extern int lbl_1_bss_7180C;
+extern s32 lbl_1_bss_7180C;
 extern s16 lbl_1_bss_8CA26;
 #include "game/mode.h"
 
 
 
-extern const u8 lbl_1_rodata_D5B8[];
-extern const u32 lbl_1_rodata_D870[];
+#include "game/rep_memcard_tables.h"
 #include "game/game_main.h"
 
 
@@ -4748,7 +4747,7 @@ void fn_10_1615C(RaceSelect *arg0, s32 arg1) {
         fn_1_496FC(y + 288, 112.0f);
         c10 = rankTextColor;
         fn_1_49514((const FontColor *)&c10);
-        fn_1_4AE0C("%d", lbl_1_rodata_D5B8[fn_1_128DD8(lbl_10_bss_5568C) * 6]);
+        fn_1_4AE0C("%d", lbl_1_rodata_D5B8[fn_1_128DD8(lbl_10_bss_5568C)][0]);
     }
 
     if (*(s16 *)arg0 == 9) {

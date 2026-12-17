@@ -350,5 +350,14 @@
  },
  "lbl_1_data_28060": {
   "type": "MachineParameterTable"
+ },
+ "lbl_1_data_3D544": {
+  "type": "u32 [4]"
+ },
+ "lbl_1_data_1A2B4": {
+  "type": "u32 [44]"
+ },
+ "lbl_1_bss_26B1E": {
+  "type": "u8"
  }
 }

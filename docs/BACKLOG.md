@@ -103,9 +103,11 @@ All 7 remaining data units are hand-owned, typed data-only TUs (zero generated `
   (`dolphin/gx/GXRenderMode.h`) for the render mode `lbl_801A6CF4`. replay.c's `fn_1_F38C0_finish` still steps two
   pointers through the state: indexed members give another register order.
   Then the 0xB4-byte machine parameters (`MachineParameterRecord` in `machine_parameters.h`) for the stock table
-  `lbl_1_data_28060`, the three custom part tables and 13 private copies; car.c's `fn_1_82EDC` still copies the
+  `lbl_1_data_28060`, the three custom part tables and 17 private copies; car.c's `fn_1_82EDC` still copies the
   record as words from the table's fixed address.
-  Next: those three, then the other shared globals in `decl_census.py`.
+  Then the globals whose declarations differed only in spelling (`lbl_1_data_3D544` is a `u32[4]`, the rep_memcard.c
+  tables are in `rep_memcard_tables.h`); `decl_census.py` still lists 53 objects.
+  Next: those three, then `lbl_1_bss_84`, `lbl_1_data_2A8D8` and `lbl_1_data_2A7E0`, whose views disagree on the contents.
 - **R6 (`devices`: 45, `lost_code`: 39 stripped-function stand-ins that are not devices (docs/ASM_POLICY.md 3a, owner 2026-12-17), `pragma_setters`: 17 non-SDK):** all 17 non-SDK pragmas audited on shipped MWCC compilers (6 CRI ADX, 2 CRI Sofdec, 3 DOL AV/THP, 6 `main_rel`); remaining devices are CRI ADX compiler-diff workarounds, and documented scheduling/regalloc sites.
 - **R7 (naming & interfaces):** 4,977 of 7,384 functions still `fn_` named (`fn_named` in `tools/scope_metrics.py`); name a collapsed file with `tools/consolidate/name_bundle.py FILE`, apply with `fzgx rename --map MAP` then `tools/consolidate/rename_regions.py MAP`; pasted `/* begin ... */` header blocks in `src/` are now at 0.
 

@@ -1,4 +1,5 @@
 #include "game/machine_record.h"
+#include "game/rep_memcard_tables.h"
 #include "types.h"
 #include "game/save_data.h"
 #include "game/rel_module.h"
@@ -310,35 +311,9 @@ u8 lbl_10_bss_4EEC0[0x2880];
 /* ---- private types of the TU1 blocks */
 
 /* fn_10_D2C */
-typedef struct {
-    u8 unk_0;
-    u8 pad_1[5];
-} SelD5B8;
-
 /* fn_10_D2C */
-typedef struct {
-    u16 unk_0;
-    u8 pad_2[0xA];
-    u16 unk_C;
-    u16 unk_E;
-    u16 unk_10;
-    u16 unk_12;
-    u16 unk_14;
-} SelWindow;
-
 /* fn_10_D2C */
-typedef struct {
-    u8 pad_0[0x2C];
-    SelWindow window;
-    u8 pad_42[0x2C];
-} SelD5DC;
-
 /* fn_10_D2C */
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-} SelD888;
-
 /* fn_10_D2C */
 typedef struct {
     u8 unk_0;
@@ -1059,11 +1034,6 @@ void fn_10_CE6C(void);
 void fn_10_CEC4(u32 flags);
 void fn_10_CF30(u32 shift);
 void fn_10_CFAC(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
-extern SelD5B8 lbl_1_rodata_D5B8[];
-extern SelD5DC lbl_1_rodata_D5DC[];
-extern u32 lbl_1_rodata_D870[];
-extern SelD888 lbl_1_rodata_D888[];
-extern u16 lbl_1_rodata_D8B8[];
 extern u8 fn_1_128DD8(u8);
 extern void fn_1_3EF8C(u8);
 extern void fn_1_3FCB0(s32);
@@ -1126,7 +1096,7 @@ extern void fn_1_13F81C(void);
 extern void fn_1_13F948(void);
 extern void fn_1_FE004(void);
 extern void fn_10_2324C(void);
-extern int lbl_1_bss_7180C;
+extern s32 lbl_1_bss_7180C;
 extern int fn_1_B7E98(int);
 extern void fn_1_13F848(u8);
 extern void fn_1_13F974(u8);
@@ -1157,7 +1127,7 @@ extern u32 fn_1_15BBC4(void);
 extern u8 fn_10_26000(void);
 extern void fn_1_14BD44(void *, void *);
 extern void fn_10_260D4(void);
-extern s32 lbl_1_bss_980[4];
+extern u32 lbl_1_bss_980[4];
 extern int fn_1_152840(s16, fn_10_4AE0_Sig_fn_1_152840_Entry *, s16, s16);
 extern void SelComDisp(void);
 extern u32 lbl_801A63C0;
@@ -1699,7 +1669,7 @@ void fn_10_D2C(void) {
     arg6 = lbl_1_bss_8B3A0.unk_6 & 0xFF;
     count = lbl_1_bss_8B3A0.unk_4 & 0xFF;
     if (lbl_1_bss_8B3A0.flags & 0x40000000) {
-        u8 n = lbl_1_rodata_D5B8[idx].unk_0;
+        u8 n = lbl_1_rodata_D5B8[idx][0];
         fn_1_3ED8C(0, n, n, course, 10, arg6, 0);
     } else {
         arg2 = 3;
@@ -1788,7 +1758,7 @@ void fn_10_D2C(void) {
     }
 
     if (lbl_1_bss_8B3A0.flags & 0x40000000) {
-        SelWindow *w;
+        const RepMemcardWindow *w;
         arg6 = idx;
         w = &lbl_1_rodata_D5DC[arg6].window;
         fn_1_3F4B8(w->unk_0, (u16)(w->unk_C + w->unk_14), w->unk_E, w->unk_10, w->unk_12, w->unk_14);
@@ -3328,8 +3298,8 @@ u32 fn_10_4AE0(u32 arg0, u32 arg1) {
         }
     }
     if (lbl_1_bss_980[v0] == 0x09000000 ||
-        (u32)lbl_1_bss_980[v0] == 0x88000000 ||
-        (u32)lbl_1_bss_980[v0] == 0x8B100000 ||
+        lbl_1_bss_980[v0] == 0x88000000 ||
+        lbl_1_bss_980[v0] == 0x8B100000 ||
         lbl_1_bss_980[v0] == 0x08000000
 #if VERSION != VERSION_JPN
         || (s16)arg0 == lbl_1_bss_8B3A0.port
@@ -5201,7 +5171,7 @@ int fn_10_91E8(void) {
     s16 i = 0;
 
     while (i < 4) {
-        value = (*(u32 (*)[])&lbl_1_bss_980)[i];
+        value = lbl_1_bss_980[i];
 
         if (value == 0x09000000 ||
             value == 0x88000000 ||
@@ -5390,8 +5360,8 @@ static inline s16 countControllers(void) {
     s16 i;
     s16 count = 0;
     for (i = 0; i < 4; i++) {
-        if ((u32)lbl_1_bss_980[i] == 0x09000000 || (u32)lbl_1_bss_980[i] == 0x88000000 ||
-            (u32)lbl_1_bss_980[i] == 0x8B100000 || (u32)lbl_1_bss_980[i] == 0x08000000) count++;
+        if (lbl_1_bss_980[i] == 0x09000000 || lbl_1_bss_980[i] == 0x88000000 ||
+            lbl_1_bss_980[i] == 0x8B100000 || lbl_1_bss_980[i] == 0x08000000) count++;
     }
     return count;
 }
@@ -5425,8 +5395,8 @@ void fn_10_9788(RaceSelect *menu) {
 
     for (i = 0; i < 4; i++) {
         direction = -1;
-        if (((u32)lbl_1_bss_980[i] == 0x09000000 || (u32)lbl_1_bss_980[i] == 0x88000000 ||
-             (u32)lbl_1_bss_980[i] == 0x8B100000 || (u32)lbl_1_bss_980[i] == 0x08000000) &&
+        if ((lbl_1_bss_980[i] == 0x09000000 || lbl_1_bss_980[i] == 0x88000000 ||
+             lbl_1_bss_980[i] == 0x8B100000 || lbl_1_bss_980[i] == 0x08000000) &&
             PPC_RLWNM(lbl_1_bss_8B3A0.player_bits, (i + 1) & 31, 31, 31)) {
             if ((PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 3)) || (PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 3))) direction = 0;
             if ((PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 2)) || (PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 2))) direction = 1;

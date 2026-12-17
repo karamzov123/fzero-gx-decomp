@@ -30,7 +30,6 @@ typedef struct TRKBuffer {
 } TRKBuffer;
 
 extern BOOL gTRKBigEndian;
-extern u8 lbl_801A36E8[];
 extern char lbl_800956A0[];
 extern u32 MWTRACE(u32, ...);
 extern u32 TRKWriteUARTN(u32, u32);

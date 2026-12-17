@@ -33,7 +33,7 @@ typedef struct {
     u8 a;
 } ProgColor;
 
-extern u8 lbl_801A66B0[];
+extern u8 lbl_801A66B0[4];
 #include "game/game_main.h"
 extern GamePad lbl_1_bss_9F8[4];
 #include "game/mode.h"

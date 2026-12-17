@@ -1,5 +1,6 @@
 #include "types.h"
 #include "font.h"
+#include "game/rep_memcard_tables.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "rel/main_rel/heap.h"
@@ -538,30 +539,8 @@ u8 *fn_1_15530C(u8 *text) {
     return text;
 }
 
-extern const u8 lbl_1_rodata_D5B8[];
-typedef struct {
-    u8 pad_0[44];
-    struct {
-        u16 unk_0;
-        u8 pad_2[10];
-        u16 unk_C;
-        u16 unk_E;
-        u16 unk_10;
-        u16 unk_12;
-        u16 unk_14;
-    } window;
-    u8 pad_42[44];
-} RepMemcardWindowSpec;
-extern const RepMemcardWindowSpec lbl_1_rodata_D5DC[6];
-extern const u32 lbl_1_rodata_D870[];
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-} RepMemcardPair;
-extern const RepMemcardPair lbl_1_rodata_D888[6];
-extern const u16 lbl_1_rodata_D8B8[];
 
-const u8 lbl_1_rodata_D5B8[] __attribute__((aligned(8))) = {
+const u8 lbl_1_rodata_D5B8[6][6] __attribute__((aligned(8))) = {
     0x08U, 0x0AU, 0x0FU, 0x14U, 0x1EU, 0x28U, 0x06U, 0x08U, 0x0AU, 0x0FU, 0x14U, 0x1EU, 0x04U, 0x06U, 0x08U, 0x0AU, 0x0FU, 0x14U, 0x03U, 0x05U, 0x07U, 0x09U, 0x0AU, 0x0FU, 0x03U, 0x05U, 0x07U, 0x09U, 0x0AU, 0x0FU, 0x03U, 0x05U, 0x07U, 0x09U, 0x0AU, 0x0FU
 };
 
@@ -646,7 +625,7 @@ const RepMemcardWindowSpec lbl_1_rodata_D5DC[6] __attribute__((aligned(4))) = {
     }
 };
 
-const u32 lbl_1_rodata_D870[] __attribute__((aligned(8))) = {
+const u32 lbl_1_rodata_D870[6] __attribute__((aligned(8))) = {
     0x0020C000U, 0x00219000U, 0x0021C000U, 0x0021A000U, 0x0032A000U, 0x0040D000U
 };
 
@@ -677,6 +656,6 @@ const RepMemcardPair lbl_1_rodata_D888[6] __attribute__((aligned(8))) = {
     }
 };
 
-const u16 lbl_1_rodata_D8B8[] __attribute__((aligned(8))) = {
+const u16 lbl_1_rodata_D8B8[8] __attribute__((aligned(8))) = {
     0x06A4U, 0x0640U, 0x0640U, 0x05DCU, 0x05DCU, 0x0000U, 0x0000U, 0x0000U
 };

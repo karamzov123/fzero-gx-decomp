@@ -83,7 +83,7 @@ typedef struct {
 #include "game/game_main.h"
 
 extern u32 lbl_801A63C0;  /* random seed */
-extern u32 lbl_1_data_3D544;
+extern u32 lbl_1_data_3D544[4];
 #include "game/sound_streams.h"
 #include "rel/main_rel/pad_analog.h"
 
@@ -1397,7 +1397,7 @@ void fn_8_8E00(void) {
         lbl_1_bss_96A = 0xa3;
         return;
     }
-    lbl_1_data_3D544 |= 0x40000000;
+    lbl_1_data_3D544[0] |= 0x40000000;
     fn_1_D0D68(0);
     if (lbl_8_bss_3D4 > 3 && lbl_8_bss_2A8 == 0) {
         sound_bgm_play(lbl_1_bss_6EAD0->bgm, 0x34);

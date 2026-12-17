@@ -261,7 +261,7 @@ extern void fn_1_7926C(s32 arg0);
 extern void fn_1_550E0(void);
 extern void fn_80072270(f32 *);
 extern void fn_1_7E8F4(void);
-extern u8 lbl_1_bss_384B4;
+extern u32 lbl_1_bss_384B4;
 extern void *fn_1_D3A4C(void *name);
 extern void *fn_1_D3768(void *name, void *user);
 extern u32 fn_80077D40(void);
@@ -794,12 +794,12 @@ void fn_1_79654(void) {
         mode = 0;
         state = camera_get_state();
         if (state == 0) {
-            if ((((u32 *)&lbl_1_data_3D544)[0] >> 23) & 1) {
+            if ((lbl_1_data_3D544[0] >> 23) & 1) {
                 mode = 1;
             }
         } else if (state == 7 || (state == 6 && fn_1_5348() == 4)) {
             for (i = 0; i < fn_1_58C4(); i++) {
-                if ((((u32 *)&lbl_1_data_3D544)[i] >> 23) & 1) {
+                if ((lbl_1_data_3D544[i] >> 23) & 1) {
                     mode = fn_1_58C4();
                 }
             }
@@ -1706,7 +1706,7 @@ void fn_1_7ACDC(u32 course) {
     args.a = &lbl_1_bss_6D774;
     args.b = &lbl_1_bss_38460[SCENE_MODELS_RACE];
     if (!s_bss_6D601) {
-        args.c = &lbl_1_bss_384B4;
+        args.c = (void *)&lbl_1_bss_384B4;
     }
     fn_1_1384C(&args);
     lbl_1_data_1DFA4.unk_8 = course;

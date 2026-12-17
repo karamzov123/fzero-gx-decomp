@@ -1960,7 +1960,7 @@ extern u8 lbl_1_bss_8E51D;
 
 
 #include "game/story_progress.h"
-extern u8 lbl_1_data_1A2B4[];
+extern u32 lbl_1_data_1A2B4[44];
 extern u8 lbl_1_data_1EA28[12];
 extern void *lbl_1_data_2A8D8[21];
 extern void *lbl_1_data_2A92C[21];
@@ -4660,7 +4660,7 @@ static void game_goto_setting(void)
         if (car == NULL) {
             car = fn_1_868C0(0);
         }
-        fn_1_4811C(((u32 *)lbl_1_data_1A2B4)[fn_1_12C930(car->unk_328)]);
+        fn_1_4811C(lbl_1_data_1A2B4[fn_1_12C930(car->unk_328)]);
         fn_1_4811C(0x97);
         fn_1_4811C(0x99);
         fn_1_48004(0x94, 1);
@@ -4757,7 +4757,7 @@ static void game_goto_next_stage(void)
         if (car == NULL) {
             car = fn_1_868C0(0);
         }
-        fn_1_4811C(((u32 *)lbl_1_data_1A2B4)[fn_1_12C930(car->unk_328)]);
+        fn_1_4811C(lbl_1_data_1A2B4[fn_1_12C930(car->unk_328)]);
         fn_1_4811C(0x97);
         fn_1_4811C(0x99);
         fn_1_48004(0x94, 1);
@@ -4859,7 +4859,7 @@ static void game_restart(s32 mode)
         if (car == NULL) {
             car = fn_1_868C0(0);
         }
-        fn_1_4811C(((u32 *)lbl_1_data_1A2B4)[fn_1_12C930(car->unk_328)]);
+        fn_1_4811C(lbl_1_data_1A2B4[fn_1_12C930(car->unk_328)]);
         fn_1_4811C(0x97);
         fn_1_4811C(0x99);
         fn_1_48004(0x94, 1);
@@ -8358,7 +8358,7 @@ void fn_1_3B11C(void)
         fn_1_4811C(0x94);
         fn_1_48004(0x97, 1);
         fn_1_48004(0x99, 1);
-        fn_1_48004(((u32 *)lbl_1_data_1A2B4)[v], 1);
+        fn_1_48004(lbl_1_data_1A2B4[v], 1);
     }
     fn_1_8DBA4(0);
     lbl_1_bss_38200 = (lbl_1_bss_3C30.unk_0 & 0x800) ? 0 : 0x3C;

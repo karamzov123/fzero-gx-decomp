@@ -6623,7 +6623,7 @@ char rgn_lbl_1_data_40D80[] = "Difficulty:";
 #endif
 u32 lbl_1_data_42194 = 0x819A0000U;
 
-extern const f32 lbl_1_rodata_85F0, lbl_1_rodata_8A30;
+extern const f32 lbl_1_rodata_85F0;
 
 #define CLAMP(x) ((x) < 0.0f ? 0.0f : (x) > 1.0f ? 1.0f : (x))
 #define MAXF(a, b) ((a) > (b) ? (a) : (b))

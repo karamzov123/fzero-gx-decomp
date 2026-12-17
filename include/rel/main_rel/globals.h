@@ -567,13 +567,7 @@ extern u32 lbl_1_data_3FFBC[0x62];
 extern u32 lbl_1_bss_7B180;
 
 // lbl_1_data_3D544: .data size 0x10, referenced by 26 functions, shape {'object': 9}
-typedef struct {
-    u32 unk_0;  // 4 loads, 2 stores
-    u8 pad_4[0x4];
-    u8 unk_8;  // 1 loads, 0 stores
-    u8 pad_9[0x7];
-} Obj_1_data_3D544;
-extern Obj_1_data_3D544 lbl_1_data_3D544;
+extern u32 lbl_1_data_3D544[4];
 
 // lbl_1_data_40530: .data size 0x6C, referenced by 26 functions, shape {}
 typedef struct {

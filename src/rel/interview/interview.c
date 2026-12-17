@@ -149,7 +149,7 @@ extern void fn_17_8D28(void);
 extern void fn_17_8E68(s16 arg0, s16 arg1);
 extern void fn_17_8F84(void);
 extern void fn_17_9314(const char *text);
-extern f32 lbl_17_rodata_0[];
+extern f32 lbl_17_rodata_0[80];
 #include "game/race_result.h"
 /* 1 while the ticket message is on the screen (main.rel sets it when it starts disp_ticket_message).
  * REVIEW NOTE: the function is inferred. Six tests of this byte in four functions here are signed (cmpwi), as a test
@@ -91592,11 +91592,11 @@ extern char lbl_17_data_628E0[7];
 
 char lbl_17_data_628E0[7] = "AX CUP";
 
-extern char lbl_17_data_5F180[];
-extern char lbl_17_data_5F184[];
-extern char lbl_17_data_5F188[];
-extern char lbl_17_data_5F18C[];
-extern char lbl_17_data_628A4[];
+extern char lbl_17_data_5F180[4];
+extern char lbl_17_data_5F184[4];
+extern char lbl_17_data_5F188[4];
+extern char lbl_17_data_5F18C[4];
+extern char lbl_17_data_628A4[8];
 extern char lbl_17_data_628AC[];
 extern char lbl_17_data_628B8[];
 extern char lbl_17_data_628C8[];
@@ -91694,10 +91694,10 @@ char lbl_17_data_62998[13] = "EXPERT CLASS";
 char lbl_17_data_629A8[13] = "MASTER CLASS";
 #endif
 
-extern char lbl_17_data_5F180[];
-extern char lbl_17_data_5F184[];
-extern char lbl_17_data_5F188[];
-extern char lbl_17_data_5F18C[];
+extern char lbl_17_data_5F180[4];
+extern char lbl_17_data_5F184[4];
+extern char lbl_17_data_5F188[4];
+extern char lbl_17_data_5F18C[4];
 extern char lbl_17_data_62978[];
 extern char lbl_17_data_62988[];
 extern char lbl_17_data_62998[];
@@ -92823,7 +92823,7 @@ static s16 iv_question(u8 kind, s16 row, s16 col, s16 i) {
 }
 #endif
 
-extern f32 lbl_17_rodata_0[];
+extern f32 lbl_17_rodata_0[80];
 
 
 

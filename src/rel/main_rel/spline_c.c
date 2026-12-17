@@ -21,7 +21,7 @@ extern void fn_1_F85A0(GameProgress *, u8 *);
 #include "game/game_main.h"
 extern void rgn_fn_1_A08(s32 language);
 #endif
-extern u16 lbl_1_data_414[36];
+extern u16 lbl_1_data_414;
 
 #include "types.h"
 #include "rel/main_rel/globals.h"
@@ -191,5 +191,5 @@ void fn_1_F79C8(void) {
         rgn_fn_1_A08(lbl_1_bss_84420->language);
     }
 #endif
-    lbl_1_data_414[0] = 0xffff;
+    lbl_1_data_414 = 0xffff;
 }

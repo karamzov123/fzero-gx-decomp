@@ -60,7 +60,7 @@ extern u8 lbl_1_bss_8E594;
 #if VERSION == VERSION_JPN
 extern void GXSetProjectionv(f32 *values);
 #endif
-extern u8 lbl_1_bss_26B1E[0x2E];
+extern u8 lbl_1_bss_26B1E;
 #include "psvec.h"
 #include "fpscr_trunc.h"
 
@@ -626,7 +626,7 @@ extern void fn_80072270(struct Sig_fn_80072270_fn_80072270_Arg0 *);
 extern void fn_800737E4(fn_1_568F8_Mtx44 *, s32);
 extern f32 lbl_1_bss_26304[4];
 extern u8 lbl_1_bss_26B04[20];
-extern u8 lbl_1_data_1A2B4[176];
+extern u32 lbl_1_data_1A2B4[44];
 
 extern f32 lbl_8006D188(u32);
 #include "game/game_main.h"
@@ -772,7 +772,7 @@ void fn_1_1420E0(void) {
     v = fn_1_5910();
     flag = lbl_1_bss_3C30.unk_8;
     mask = (1 << v);
-    if (flag < 1 || !(lbl_1_bss_26B1E[0] & mask)) {
+    if (flag < 1 || !(lbl_1_bss_26B1E & mask)) {
         return;
     }
     fn_1_52070(0x140);
@@ -987,7 +987,7 @@ void fn_1_14267C(u32 arg0, u32 arg1, u32 arg2) {
  if(rawLevel<0) level=0; else { level=3; if(rawLevel<=3) level=rawLevel; }
  }
  packet=lbl_1_rodata_26F8;
- packet.image=(s16)level|(*(u32 *)(lbl_1_data_1A2B4+v8)<<8);
+ packet.image=(s16)level|(*(u32 *)((u8 *)lbl_1_data_1A2B4+v8)<<8);
  packet.x=x+96;
  packet.y=y+11;
  packet.z=10.0f;

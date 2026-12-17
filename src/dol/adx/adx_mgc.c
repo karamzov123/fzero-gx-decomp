@@ -50,10 +50,6 @@ typedef struct AdxmCallbackPair {
     u32 unk_4;
 } AdxmCallbackPair;
 
-typedef struct AdxmVsyncCounter {
-    u32 unk_0;
-} AdxmVsyncCounter;
-
 extern void SVM_Finish(void);
 extern void SVM_Init(const char *build);
 extern void SVM_SetCbLock(SVMCallbackFunction function, void *object);
@@ -75,7 +71,7 @@ extern u32 SVM_ExecSvrMain(void);
 const char *const lbl_8009115C = "\nADXGC Ver.1.21 Build:May  9 2003 17:11:17\n";
 ADXMThreadParams lbl_8012B918 = {0};
 AdxmCallbackPair lbl_8012B930 = {0};
-extern AdxmVsyncCounter lbl_80178CB8;
+extern s32 lbl_80178CB8;
 
 void adxm_mwidle_proc(void);
 void adxm_fs_proc(void);
@@ -223,7 +219,7 @@ void adxm_vsync_proc(void) {
     while (adxm_vsync_act == 1) {
         VIWaitForRetrace();
         lbl_8017E994 += 1;
-        lbl_80178CB8.unk_0 += 1;
+        lbl_80178CB8 += 1;
         SVM_ExecSvrVsync();
         if (adxm_mwidle_end == 0) {
             OSResumeThread((OSThread *)&adxm_mwidle_thread);

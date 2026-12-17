@@ -106,7 +106,7 @@ s32 adxt_time_unit = 0;
 u32 lbl_8017E598[4];
 
 extern ADXTHandle lbl_80178CBC[16];
-extern s32 lbl_80178CB8[];
+extern s32 lbl_80178CB8;
 u32 lbl_8012B910[2] = { 1, 0 };
 
 extern void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
@@ -287,7 +287,7 @@ s32 ADXT_DiscardSmpl(ADXTHandle *handle, s32 samples) {
     ADXT_GetTime(handle, &count, &scale);
     adxt_time_mode = saved_time_mode;
     handle->playback_time = (adxt_time_unit * ((f32)count / scale));
-    handle->playback_start_vsync = lbl_80178CB8[0];
+    handle->playback_start_vsync = lbl_80178CB8;
     return discarded;
 }
 
@@ -329,7 +329,7 @@ void ADXT_Pause(ADXTHandle *handle, s32 paused) {
             ADXRNA_SetPlaySw(handle->rna, 0);
         } else {
             ADXRNA_SetPlaySw(handle->rna, 1);
-            handle->playback_start_vsync = lbl_80178CB8[0];
+            handle->playback_start_vsync = lbl_80178CB8;
         }
         saved_time_mode = adxt_time_mode;
         adxt_time_mode = 0;
@@ -575,7 +575,7 @@ void ADXT_GetTime(ADXTHandle *handle, s32 *count, s32 *scale) {
     status = handle->status;
     if (status == 3 || status == 4) {
         if (handle->paused == 0) {
-            *count = handle->playback_time + (lbl_80178CB8[0] - handle->playback_start_vsync) * 100;
+            *count = handle->playback_time + (lbl_80178CB8 - handle->playback_start_vsync) * 100;
         } else {
             *count = handle->playback_time;
         }
@@ -591,7 +591,7 @@ void ADXT_GetTime(ADXTHandle *handle, s32 *count, s32 *scale) {
                 adxt_resync_cnt++;
             }
             handle->playback_time = (adxt_time_unit * ((f32)count2 / scale2));
-            handle->playback_start_vsync = lbl_80178CB8[0];
+            handle->playback_start_vsync = lbl_80178CB8;
         }
     } else if (status == 5) {
         count2 = ADXSJD_GetTotalNumSmpl(handle->decoder);
@@ -677,7 +677,7 @@ void ADXT_StartSj(ADXTHandle *handle, SJ *input) {
     handle->loop_sample_count = -1;
     handle->playback_time = 0;
     handle->linked_decoded_samples = 0;
-    handle->playback_start_vsync = lbl_80178CB8[0];
+    handle->playback_start_vsync = lbl_80178CB8;
     if (handle->amplifier != 0) {
         ADXAMP_Start(handle->amplifier);
     }
@@ -722,7 +722,7 @@ void adxt_start_stm(ADXTHandle *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     arg0->loop_sample_count = -1;
     arg0->playback_time = 0;
     arg0->linked_decoded_samples = 0;
-    arg0->playback_start_vsync = lbl_80178CB8[0];
+    arg0->playback_start_vsync = lbl_80178CB8;
     v4 = arg0->amplifier;
     if (v4 != 0) {
         ADXAMP_Start(v4);

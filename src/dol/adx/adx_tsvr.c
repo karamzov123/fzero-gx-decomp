@@ -124,7 +124,7 @@ struct Vec {
 };
 
 u32 lbl_8017E5A8[4];
-extern u32 lbl_80178CB8[];
+extern s32 lbl_80178CB8;
 
 
 extern void ADXERR_CallErrFunc1(const char *);
@@ -241,7 +241,7 @@ void ADXT_ExecHndl(u32 arg0) {
                 if (*(s8 *)(arg0 + 0x72) == 0) {
                     ADXRNA_SetPlaySw((void *)a, 1);
                     *(u32 *)((u8 *)arg0 + 0x9c) = 0;
-                    *(u32 *)((u8 *)arg0 + 0xa0) = lbl_80178CB8[0];
+                    *(u32 *)((u8 *)arg0 + 0xa0) = lbl_80178CB8;
                 }
                 *(u8 *)((u8 *)arg0 + 1) = 3;
             }

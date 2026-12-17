@@ -30,15 +30,11 @@ typedef struct {
     f32 unk_30;
 } BgWinPlayer;
 
-typedef struct {
-    u8 unk_0;
-    u8 pad_1[0x2D];
-} Obj_1_bss_26B1E;
 
 extern u8 lbl_1_bss_26B18;
 extern u8 lbl_1_bss_26B19;
 extern u8 lbl_1_bss_26B1A;
-extern Obj_1_bss_26B1E lbl_1_bss_26B1E;
+extern u8 lbl_1_bss_26B1E;
 extern u16 lbl_1_bss_50EC[10];
 
 typedef struct { u8 m, s; u16 ms; u8 pad[0x14]; u16 valid; } Time;
@@ -131,14 +127,14 @@ void GameResultDisp(void) {
     *(output + ((4) * (index)) + 2) = (*((2) + (values)));
     *(output + ((4) * (index)) + 3) = (*((3) + (values)));
 
-    flags = lbl_1_bss_26B1E.unk_0 |
+    flags = lbl_1_bss_26B1E |
             lbl_1_bss_26B19 |
             lbl_1_bss_26B1A |
             lbl_1_bss_26B18;
     hit = flags & mask;
 
     if (hit != 0) {
-        ((u32 *)&lbl_1_data_3D544)[index] &= VERSION_SELECT(0x3c2, 0x3c2, 0x3c0);
+        lbl_1_data_3D544[index] &= VERSION_SELECT(0x3c2, 0x3c2, 0x3c0);
     }
 
     if (hit == 0) {
@@ -620,7 +616,7 @@ void fn_1_15DFD4(int index, int flags) {
         state = 2;
     } else if (lbl_1_bss_26B19 & flags) {
         state = 1;
-    } else if (lbl_1_bss_26B1E.unk_0 & flags) {
+    } else if (lbl_1_bss_26B1E & flags) {
         state = 3;
     } else {
         return;
@@ -1076,7 +1072,6 @@ void fn_1_15EC40(struct fn_1_15EC40_Arg0 *arg0) {
 }
 
 void fn_1_15EFEC(s32 arg0) {
- u32 *p_lbl_1_data_3D544;
  s32 v4 = 1;
  BgWinPlayer *player;
  s32 index;
@@ -1094,8 +1089,7 @@ void fn_1_15EFEC(s32 arg0) {
  fn_1_495FC();
  fn_1_495C8(9);
  v2 = index;
- p_lbl_1_data_3D544 = (u32 *)&lbl_1_data_3D544;
- if (p_lbl_1_data_3D544[v2] & 4) {
+ if (lbl_1_data_3D544[v2] & 4) {
  if (player->unk_A != 0) {
  if (player->unk_A == 255) {
  if (fn_1_3F864()) { sound_se_play(0xA9061A00); sound_se_play(0xA9092800); }
@@ -1151,10 +1145,10 @@ void fn_1_15EFEC(s32 arg0) {
  }
  }
  v33=player->unk_3;
- if (v33 && (p_lbl_1_data_3D544[v2]&0x1000000)) {
+ if (v33 && (lbl_1_data_3D544[v2]&0x1000000)) {
  bg_win_draw_split_time(player);
  }
- if (player->unk_9 && (p_lbl_1_data_3D544[v2]&0x400000)) fn_1_15EC40( (struct fn_1_15EC40_Arg0 *)(void*)(player));
+ if (player->unk_9 && (lbl_1_data_3D544[v2]&0x400000)) fn_1_15EC40( (struct fn_1_15EC40_Arg0 *)(void*)(player));
  else player->unk_0 &= ~0x18;
  v34=player->unk_3/15.0f;
  if (v34>1.0f) v34=1.0f;
