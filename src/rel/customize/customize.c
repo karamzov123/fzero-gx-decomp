@@ -988,8 +988,6 @@ u32 *lbl_3_bss_20840 = NULL;
 /* ==== _prolog ==== */
 
 
-extern void (*lbl_1_bss_7167C)(void);
-extern void (*lbl_1_bss_71680)(void);
 
 /* the garage camera's starting position and target */
 static const Vec3 camera_start_pos = {0.0f, 10.0f, 10.0f};
@@ -1190,8 +1188,6 @@ CustomizeScene lbl_3_data_1230[21] = {
 
 /* ==== fn_3_BA0 ==== */
 
-extern void (*lbl_1_bss_71688)(void);
-extern void (*lbl_1_bss_7168C)(void);
 
 void fn_3_BA0(void) {
     CustomizeScene *scene;

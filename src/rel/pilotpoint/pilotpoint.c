@@ -67,10 +67,6 @@ extern void mathutil_mtxA_rotate_y(s16);
 extern void fn_1_A514C(s32);
 extern s16 lbl_1_bss_962;
 extern s16 lbl_1_bss_96A;
-extern void *lbl_1_bss_7167C[];
-extern void *lbl_1_bss_71680;
-extern void *lbl_1_bss_71688;
-extern void *lbl_1_bss_7168C;
 #include "game/sound_streams.h"
 
 
@@ -287,7 +283,7 @@ extern s32 fn_1_F8334(s16);
 extern void fn_1_F83F0(s16);
 extern void fn_1_F8B50(void);
 void fn_14_220(void);
-u32 fn_14_268(void);
+void fn_14_268(void);
 void fn_14_2A0(void);
 void fn_14_2FC(void);
 void fn_14_380(void);
@@ -593,7 +589,7 @@ PPReward lbl_14_bss_92FC[54];
 void _prolog(void) {
     u32 buffer[1328];
 
-    lbl_1_bss_7167C[0] = fn_14_220;
+    lbl_1_bss_7167C = fn_14_220;
     lbl_1_bss_71680 = fn_14_268;
     lbl_1_bss_71684 = fn_14_2A0;
 
@@ -652,15 +648,11 @@ void fn_14_220(void) {
 /* fzgx:end fn_14_220 */
 
 /* fzgx:begin fn_14_268 */
-u32 fn_14_268(void) {
-    u32 v0;
-
+void fn_14_268(void) {
     lbl_14_bss_0--;
-    v0 = lbl_1_bss_8B3A0.unk_124;
-    if (v0 + 0x10000 != 0xffff) {
-        lbl_1_bss_8B3A0.unk_124 = v0 - 1;
+    if (lbl_1_bss_8B3A0.unk_124 != 0xFFFFFFFFU) {
+        lbl_1_bss_8B3A0.unk_124--;
     }
-    return v0;
 }
 /* fzgx:end fn_14_268 */
 

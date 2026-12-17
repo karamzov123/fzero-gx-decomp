@@ -1142,10 +1142,6 @@ void fn_1_A8528(void *arg0, void *arg1) {
 }
 
 
-extern void (*lbl_1_bss_7168C)(void);
-extern void (*lbl_1_bss_7167C)(void);
-extern void (*lbl_1_bss_71680)(void);
-extern void (*lbl_1_bss_71688)(void);
 
 
 void fn_1_A861C(FnA861CCamera *cam, FnA861CVehicle *veh)
@@ -1197,10 +1193,6 @@ void fn_1_A861C(FnA861CCamera *cam, FnA861CVehicle *veh)
 }
 
 
-extern void (*lbl_1_bss_7168C)(void);
-extern void (*lbl_1_bss_7167C)(void);
-extern void (*lbl_1_bss_71680)(void);
-extern void (*lbl_1_bss_71688)(void);
 
 /* The TU's shared literal pool (lbl_1_rodata_4A28 .. +0x58) in retail order, so the
  * function's own literals dedupe onto retail's displacements. */

@@ -52,15 +52,10 @@ extern s16 lbl_1_bss_968;
 extern s16 lbl_1_bss_96A;
 #include "game/system_cursor.h"
 extern char lbl_1_bss_198[][0x40];
-extern u32 *lbl_1_bss_718C0;
 extern u8 lbl_1_bss_7AC40[];
 extern s32 lbl_1_bss_7180C;
 extern u32 lbl_1_bss_7C850[3];
 #include "game/sound_streams.h"
-extern void (*lbl_1_bss_7167C)(void);
-extern void (*lbl_1_bss_71680)(void);
-extern void (*lbl_1_bss_71688)(void);
-extern void (*lbl_1_bss_7168C)(void);
 
 extern u32 lbl_801A63C0;
 #include "game/game_main.h"
@@ -5782,7 +5777,7 @@ void fn_8_2660(void) {
         card_name[9] = '\0';
         strcat(card_name, (char *)lbl_8_bss_268);
         fn_1_B7E14(card_name);
-        *lbl_1_bss_718C0 = fn_1_C3688();
+        lbl_1_bss_718C0->timestamp = fn_1_C3688();
         request.file = 1;
         request.name = card_name;
         request.buffer = &lbl_1_bss_718E0;

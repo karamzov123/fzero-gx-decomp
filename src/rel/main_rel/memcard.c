@@ -1971,15 +1971,6 @@ struct fn_1_C24A4_Request {
 struct fn_1_C24A4_Color { u8 r, g, b, a; };
 
 /* fn_1_C3378 */
-typedef struct {
-    u8 pad_0[0x10];
-    s16 unk_10;
-    u8 pad_12[0x4];
-    u8 unk_16;
-    u8 pad_17[0x9];
-} Obj_1_bss_718C0_Entry;
-
-/* fn_1_C3378 */
 typedef struct CARDFileInfo_L_C3378 {
     s32 chan;
     s32 fileNo;
@@ -2262,7 +2253,7 @@ static s32 lbl_1_bss_718B4;
 static u8 lbl_1_bss_718B8;
 static u8 lbl_1_bss_718B9;
 static s32 lbl_1_bss_718BC;
-Obj_1_bss_718C0 lbl_1_bss_718C0;
+SaveRaceSelect *lbl_1_bss_718C0;
 /* 32-byte aligned like lbl_1_bss_77380: the card transfer buffer at +0x55C2 is handed to CARD */
 SaveData lbl_1_bss_718E0 __attribute__((aligned(32)));
 static s32 lbl_1_bss_772C0[2];
@@ -3513,7 +3504,7 @@ void fn_1_AA590(void)
     lbl_1_bss_718B9 = 0;
     lbl_1_bss_718BC = 0;
     fn_1_C3378();
-    lbl_1_bss_718C0.unk_0 = (Obj_1_bss_718C0_At0 *)lbl_1_bss_718E0.unk_55C2;
+    lbl_1_bss_718C0 = (SaveRaceSelect *)lbl_1_bss_718E0.unk_55C2;
     lbl_1_data_3C1E4 = 100;
     lbl_1_bss_772C0[0] = -1;
     lbl_1_bss_772C0[1] = -1;
@@ -10709,7 +10700,7 @@ int fn_1_B7F58(s64 *time) {
 }
 
 u32 fn_1_B7FC8(void) {
-    return lbl_1_bss_718C0.unk_0->unk_0;
+    return lbl_1_bss_718C0->timestamp;
 }
 
 // Toggles the low 16-bit status value and stores the result.
@@ -14453,8 +14444,8 @@ s32 fn_1_C24A4(void) {
     static const u32 color_638[1] = {0x000000FF};
     static const u32 color_63C[1] = {0xFFFF00FF};
     f32 v2;
-    u32 v3;
-    u32 v4;
+    SaveRaceSelect *v3;
+    u8 *v4;
     struct { char text[256]; } loc_F4;
     struct fn_1_C24A4_Copy88 packet;
     struct fn_1_C24A4_Request request;
@@ -14522,11 +14513,11 @@ s32 fn_1_C24A4(void) {
     }
     if (lbl_1_bss_7ABBC[0] == 0) {
         if (fn_1_F7954()) {
-            v3 = (u32)lbl_1_bss_718C0.unk_0;
-            v4 = v3 + 4;
-            fn_80008BA8((void *)v4, (void *)lbl_1_bss_8B3A0.level, 4);
-            fn_80008BA8((void *)(v4 + 4), (void *)&lbl_1_bss_8B3A0.group, 6);
-            fn_80008BA8((void *)(v4 + 10), (void *)lbl_1_bss_8B3A0.players, 128);
+            v3 = lbl_1_bss_718C0;
+            v4 = v3->level;
+            fn_80008BA8(v4, lbl_1_bss_8B3A0.level, 4);
+            fn_80008BA8(v4 + 4, &lbl_1_bss_8B3A0.group, 6);
+            fn_80008BA8(v4 + 10, lbl_1_bss_8B3A0.players, 128);
             strncpy((void *)loc_F4.text, (void *)lbl_1_bss_716C8[lbl_1_bss_7730A].unk_54, 32);
             OSTicksToCalendarTime(OSGetTime(), &loc_50);
             sprintf(date.text, (const char *)"%02d/%02d/%02d ",
@@ -14764,22 +14755,19 @@ s32 fn_1_C24A4(void) {
 #undef PH
 #undef STR
 
-/* VIEWS */
-/* the 0x20-byte entries of the block lbl_1_bss_718C0.unk_0 points to; unk_10 is s16 like the table copied into it */
-
 // Sets the save block's defaults: clears it, then copies in the game's controller options, the button settings
 
 // after fn_1_3B34 has put the stock ones back.
 
 void fn_1_C3378(void) {
     static s16 lbl_1_data_3D11C[4] = {6, 2, 5, 4};
-    Obj_1_bss_718C0_Entry *entry;
+    RaceSelectPlayer *entry;
     u8 *bytes;
     s16 *src;
     s32 i;
 
     fn_80008BEC(&lbl_1_bss_718E0, 0, 0x59E0);
-    lbl_1_bss_718C0.unk_0 = (Obj_1_bss_718C0_At0 *)lbl_1_bss_718E0.unk_55C2;
+    lbl_1_bss_718C0 = (SaveRaceSelect *)lbl_1_bss_718E0.unk_55C2;
     /* retail stores halfwords at 0x0, 0x6, 0x1A0 and 0x5520 (sth), though symbols.txt types lbl_1_bss_718E0 as
      * byte data */
     lbl_1_bss_718E0.card_serial_0 = 0;
@@ -14796,22 +14784,22 @@ void fn_1_C3378(void) {
     fn_80008BA8(lbl_1_bss_718E0.pad_cfg, lbl_1_bss_AA0, 0x150);
     fn_80008BA8(lbl_1_bss_718E0.unk_5556, lbl_1_data_2B60, 0x4);
 
-    bytes = &lbl_1_bss_718C0.unk_0->unk_4;
+    bytes = lbl_1_bss_718C0->level;
     for (i = 0; i < 4; i++) {
         bytes[i] = 50;
     }
-    entry = (Obj_1_bss_718C0_Entry *)lbl_1_bss_718C0.unk_0;
+    entry = lbl_1_bss_718C0->players;
     src = lbl_1_data_3D11C;
     for (i = 0; i < 4; i++, src++) {
-        entry[i].unk_10 = *src;
-        entry[i].unk_16 = 1;
+        entry[i].car = *src;
+        entry[i].unk_8 = 1;
     }
 }
 
 // Initializes the memory-card state and restores the persistent card data.
 
 void fn_1_C34F0(void) {
-    Obj_1_bss_718C0_At0 *card_buffer;
+    SaveRaceSelect *card_buffer;
     u8 *serialized_data;
 
     fn_1_F755C(lbl_1_bss_718E0.rumble_mask);
@@ -14824,14 +14812,14 @@ void fn_1_C34F0(void) {
 
     fn_1_A6840(lbl_1_bss_718E0.display_mode <= 1 ? lbl_1_bss_718E0.display_mode : 1);
 
-    card_buffer = lbl_1_bss_718C0.unk_0;
-    serialized_data = (u8 *)card_buffer + 0x4;
+    card_buffer = lbl_1_bss_718C0;
+    serialized_data = card_buffer->level;
     fn_80008BA8((void *)lbl_1_bss_8B3A0.level, (void *)serialized_data, 0x4);
     fn_80008BA8((void *)&lbl_1_bss_8B3A0.group, (void *)(serialized_data + 0x4), 0x6);
     fn_80008BA8((void *)lbl_1_bss_8B3A0.players, (void *)(serialized_data + 0xA), 0x80);
 
     if ((u32)(serialized_data + 0x8A -
-              ((u8 *)lbl_1_bss_718C0.unk_0 + 0x4)) != 0x8A) {
+              lbl_1_bss_718C0->level) != 0x8A) {
         OSPanic((void *)"memcard.c", MC_LINE(0x3532), (void *)"OKASII by tokieda\n");
     }
     fn_1_F79C8();
@@ -14854,14 +14842,14 @@ u32 fn_1_C3688(void) {
 // Writes the in-memory card fields to the active serialized card buffer.
 
 void fn_1_C36EC(void) {
-    u8 *serialized_data = &lbl_1_bss_718C0.unk_0->unk_4;
+    u8 *serialized_data = lbl_1_bss_718C0->level;
 
     fn_80008BA8((void *)serialized_data, (void *)lbl_1_bss_8B3A0.level, 4);
     fn_80008BA8((void *)(serialized_data + 4), (void *)&lbl_1_bss_8B3A0.group, 6);
     fn_80008BA8((void *)(serialized_data + 0xA), (void *)lbl_1_bss_8B3A0.players, 0x80);
 
     if ((u32)(serialized_data + 0x8A -
-              ((u8 *)lbl_1_bss_718C0.unk_0 + 4)) != 0x8A) {
+              lbl_1_bss_718C0->level) != 0x8A) {
         OSPanic((void *)"memcard.c", MC_LINE(0x3578), (void *)"OKASII by tokieda\n");
     }
 }

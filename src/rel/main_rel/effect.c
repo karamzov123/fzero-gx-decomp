@@ -2707,8 +2707,8 @@ extern void lbl_8006D95C(s32);
 extern u32 lbl_8006DA50(void);
 extern void lbl_8006DF44(void);
 extern void lbl_8006DFD8(void *);
+#include "dol/boot_picture.h"
 extern u32 lbl_801A63C0;
-extern void *lbl_801A63D0;
 #include "game/game_main.h"
 #include "game/scene_work.h"
 #include "mathutil_data.h"

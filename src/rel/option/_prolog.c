@@ -305,11 +305,6 @@ extern void fn_80072344(void);
 extern void fn_80072378(void);
 extern void fn_800746A8(u8, s32);
 #include "game/sound_streams.h"
-extern u32 lbl_1_bss_7167C;
-extern u32 lbl_1_bss_71680;
-extern u32 lbl_1_bss_71688;
-extern u32 lbl_1_bss_7168C;
-extern u32 *lbl_1_bss_718C0;
 extern s16 lbl_1_bss_962;
 extern u16 lbl_1_bss_968;
 extern u16 lbl_1_bss_96A;
@@ -1148,8 +1143,8 @@ void _prolog(void) {
     lbl_4_bss_D = 0;
     lbl_1_bss_96A = 0x4B;
     lbl_4_bss_E = 0;
-    lbl_1_bss_7167C = (u32)fn_4_800;
-    lbl_1_bss_71680 = (u32)fn_4_894;
+    lbl_1_bss_7167C = fn_4_800;
+    lbl_1_bss_71680 = fn_4_894;
     lbl_1_bss_71684 = fn_4_9B0;
     fn_1_411A4(1);
     fn_1_479F0(3);
@@ -1240,8 +1235,8 @@ void _epilog(void) {
 void fn_4_9B0(void) {
     s32 scene = lbl_1_bss_962 - 75;
 
-    lbl_1_bss_71688 = (u32)lbl_4_data_1260[scene].func[1];
-    lbl_1_bss_7168C = (u32)lbl_4_data_1260[scene].func[2];
+    lbl_1_bss_71688 = lbl_4_data_1260[scene].func[1];
+    lbl_1_bss_7168C = lbl_4_data_1260[scene].func[2];
     lbl_4_data_1260[scene].func[0]();
 }
 
@@ -4910,7 +4905,7 @@ void fn_4_8E38(void) {
             strcat(comment, (char *)lbl_4_bss_294);
             strcpy(lbl_1_bss_718E0.name, (char *)lbl_4_bss_294);
             fn_1_B7E14(comment);
-            *lbl_1_bss_718C0 = fn_1_C3688();
+            lbl_1_bss_718C0->timestamp = fn_1_C3688();
             request.unk_4 = 0x10000;
         } else {
             fn_1_B7CE4(1, comment);
@@ -5147,7 +5142,7 @@ void fn_4_9C14(void) {
             strcat(comment, (char *)lbl_4_bss_294);
             strcpy(lbl_1_bss_718E0.name, (char *)lbl_4_bss_294);
             fn_1_B7E14(comment);
-            *lbl_1_bss_718C0 = fn_1_C3688();
+            lbl_1_bss_718C0->timestamp = fn_1_C3688();
             request.unk_4 = 0x10000;
         } else {
             fn_1_B7CE4(1, comment);

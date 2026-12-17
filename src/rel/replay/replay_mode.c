@@ -109,13 +109,9 @@ typedef struct ReplayCallbacks {
 
 extern ReplayState lbl_1_bss_7EFD8;
 extern ReplaySlot lbl_1_bss_26B80[];
+#include "dol/boot_picture.h"
 extern u32 lbl_801A63C0;
-extern u32 lbl_801A63D0;
 #include "game/game_main.h"
-extern void (*lbl_1_bss_7167C)(void);
-extern void (*lbl_1_bss_71680)(void);
-extern void (*lbl_1_bss_71688)(void);
-extern void (*lbl_1_bss_7168C)(void);
 extern void (*lbl_1_bss_26C60)(void);
 extern u16 lbl_1_bss_96A;
 extern s16 lbl_1_bss_968;
@@ -125,7 +121,7 @@ extern s16 lbl_1_bss_960;
 #include "game/sound_streams.h"
 #include "font.h"
 
-extern u32 fn_1_F453C(u32 stream, u32 *pos, u32 bits);
+extern u32 fn_1_F453C(u8 *stream, u32 *pos, u32 bits);
 extern ReplayGhost *fn_1_36AD0(void);
 extern void fn_1_F47A0(u32);
 extern void fn_1_F4794(u16 count);
@@ -167,7 +163,7 @@ extern u32 fn_1_484CC(u32);
 extern void sound_scene_end(u32);
 extern void fn_1_47A60(s16);
 extern void fn_1_412A0(u32);
-extern u32 fn_1_154D84(u32);
+extern u32 fn_1_154D84(void *);
 extern void fn_1_1547FC(u32);
 extern void fn_1_41A8(void);
 
@@ -186,7 +182,7 @@ void fn_13_F00(void);
 void fn_13_FA8(void);
 
 /* fzgx:begin fn_13_0 */
-u32 lbl_13_bss_0;
+u8 *lbl_13_bss_0;
 u32 lbl_13_bss_4;
 ReplayRacer lbl_13_bss_8[4];
 u32 lbl_13_bss_38;
