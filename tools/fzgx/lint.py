@@ -13,6 +13,7 @@ Rules (docs/CODING_RULES.md):
       (tools/consolidate/pragma_reset.py --apply FILE fixes it without changing any object)
   H1  a generated data-import header (include/rel/<module>/data/*.h, include/dol/data/*.h) that
       no source or header includes: its data unit was retired, so delete it
+  D1  no extern object declared as both an integer (u32/s32/int) and a pointer across src/**/*.c
 A line may opt out with `// fzgx-allow: <rule> <reason>`.
 """
 
@@ -129,6 +130,43 @@ def orphan_data_headers() -> List[Tuple[str, str, int, str]]:
                 included.update(INCLUDE_RE.findall(f.read_text(errors="replace")))
     return [(_rel(path), "H1", 1, "data header nothing includes; delete it with its retired data unit")
             for name, path in sorted(headers.items()) if name not in included]
+
+
+EXTERN_OBJ_RE = re.compile(
+    r'^\s*extern\s+([^;(){}=]*?(?:\(\s*\*\s*)?)\b((?:lbl|fn)_[0-9A-Fa-f_]+|[A-Za-z_]\w*)\b(\s*\))?\s*((?:\[[^\]]*\])*)\s*;',
+    re.M,
+)
+INT_SCALAR_RE = re.compile(r'^(?:u32|s32|int)\s*X$')
+
+
+def int_ptr_decl_mismatches() -> List[Tuple[str, str, int, str]]:
+    """D1 findings: extern objects declared as both an integer scalar and a pointer across src/."""
+    by: dict[str, dict[str, list[Tuple[Path, int]]]] = {}
+    for p in sorted((ROOT / "src").rglob("*.c")):
+        text = p.read_text(errors="replace")
+        for m in EXTERN_OBJ_RE.finditer(text):
+            pre, name, close, arr = m.groups()
+            if not name.startswith("lbl_") and not re.match(r'[a-z]', name):
+                continue
+            line = text.count("\n", 0, m.start()) + 1
+            raw_line = text.splitlines()[line - 1]
+            if "D1" in {r for am in ALLOW_RE.finditer(raw_line) for r in am.group(1).split(",")}:
+                continue
+            ty = re.sub(r'\s+', ' ', f"{pre}X{close or ''}{arr}").strip()
+            ty = re.sub(r'\bextern\b|\bstatic\b', '', ty).strip()
+            by.setdefault(name, {}).setdefault(ty, []).append((p, line))
+    out: List[Tuple[str, str, int, str]] = []
+    for sym, types in sorted(by.items()):
+        ints = [t for t in types if INT_SCALAR_RE.match(t)]
+        ptrs = [t for t in types if "*" in t]
+        if ints and ptrs:
+            for t in ints:
+                for p, line in types[t]:
+                    out.append((
+                        _rel(p), "D1", line,
+                        f"{sym} declared as {t.replace(' X', '')} here but as pointer ({', '.join(ptrs)}) elsewhere",
+                    ))
+    return out
 
 
 def lint_paths(paths: Iterable[Path]) -> List[Tuple[str, str, int, str]]:
