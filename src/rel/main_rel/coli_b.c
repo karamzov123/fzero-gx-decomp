@@ -23,7 +23,7 @@
 #include "psvec_set_xyz.h"
 #include "rel/main_rel/camera.h"
 #include "rel/main_rel/car_test.h"
-
+#include "game/main_rel/car_types.h"
 /* fn_1_1384C */
 typedef struct Fn1_1384C_Found Fn1_1384C_Found;
 
@@ -2370,7 +2370,7 @@ void fn_1_2277C(StcoliObj *obj, StcoliDesc *desc);
 void fn_1_229EC(fn_1_229EC_ctrl *ctrl, f32 *out_pos, f32 *out_mag);
 void fn_1_22B10(struct fn_1_22B10_Arg0 *p, f32 speed);
 void fn_1_22E8C(Fn_1_22E8COutput *self, Fn_1_22E8CInput *source);
-void fn_1_22F90(u8 *arg0, int arg1);
+void fn_1_22F90(CarBody *arg0, int arg1);
 void fn_1_23500(Fn_1_23500 *self, f32 value);
 void fn_1_235C8(Sig_fn_1_235C8_Fn_1_235C8 *self);
 void fn_1_23610(void *self);
@@ -2389,7 +2389,7 @@ void fn_1_25870(Fn_1_25870 *self);
 s32 fn_1_25A14(fn_1_25A14_Machine *m);
 void fn_1_266A8(CollisionObject *obj);
 f32 fn_1_26F34(u32 arg0, f32 arg1, f32 arg2, f32 arg3);
-f32 fn_1_278B8(u8 *arg0, HoverCorner *arg1, f32 arg2);
+f32 fn_1_278B8(CarBody *arg0, HoverCorner *arg1, f32 arg2);
 void fn_1_27DE4(CollisionObject_278B8 *obj);
 s32 fn_1_27E34(Object *arg0);
 void fn_1_28184(Racer28184 *r);
@@ -2509,7 +2509,7 @@ void fn_1_2277C(StcoliObj *obj, StcoliDesc *desc)
 /* fzgx:end fn_1_2277C */
 
 /* fzgx:begin fn_1_229EC */
-static void stcoli_restart(u32 obj)
+static void stcoli_restart(CarBody *obj)
 {
     u16 timer;
     f32 boost;
@@ -2517,23 +2517,23 @@ static void stcoli_restart(u32 obj)
     u32 bit;
     f32 half;
 
-    timer = *(u16 *)(obj + 0x214);
-    boost = *(f32 *)(obj + 0x184);
-    bit = *(u32 *)obj & 1;
-    count = *(u8 *)(obj + 0x4C2);
+    timer = obj->unk_214;
+    boost = obj->unk_184;
+    bit = obj->unk_0& 1;
+    count = obj->unk_4C2;
     lbl_8006DAEC();
-    lbl_8006DBAC((void *)(obj + 0x594));
-    fn_1_22F90((u8 *)obj, 0);
-    *(u16 *)(obj + 0x214) = timer;
-    *(u32 *)obj |= 0x400;
-    *(u8 *)(obj + 0x481) = 60;
-    *(u8 *)(obj + 0x4C2) = count + 1;
-    *(u32 *)obj |= bit;
-    half = *(u16 *)(obj + 0x5DA) / 2.0f;
+    lbl_8006DBAC((void *)((u32)obj + 0x594));
+    fn_1_22F90((CarBody *)obj, 0);
+    obj->unk_214 = timer;
+    obj->unk_0|= 0x400;
+    obj->unk_481 = 60;
+    obj->unk_4C2 = count + 1;
+    obj->unk_0|= bit;
+    half = obj->unk_5DA / 2.0f;
     if (boost <= half) {
-        *(f32 *)(obj + 0x184) = half;
+        obj->unk_184 = half;
     } else {
-        *(f32 *)(obj + 0x184) = boost;
+        obj->unk_184 = boost;
     }
     fn_1_8A190((void *)obj, (void *)1);
     lbl_8006DB30();
@@ -2756,7 +2756,7 @@ void fn_1_22E8C(Fn_1_22E8COutput *self, Fn_1_22E8CInput *source) {
 /* Unknown retail object: .rodata 918, 0.57f (the float twin of the 0.57 that fn_1_22E8C reads), no retail reader */
 const f32 stcoli_unknown_918 = 0.57f;
 
-void fn_1_22F90(u8 *arg0, int arg1) {
+void fn_1_22F90(CarBody *arg0, int arg1) {
     f32 v0;
     f32 v1;
     f32 v2;
@@ -2768,17 +2768,17 @@ void fn_1_22F90(u8 *arg0, int arg1) {
     f32 v12;
     f32 v13;
     v0 = (0.0f); v1 = (1.0f);
-    *(f32 *)((u8 *)arg0+148)=0.0f; *(f32 *)((u8 *)arg0+152)=0.0f; *(f32 *)((u8 *)arg0+156)=0.0f;
-    *(f32 *)((u8 *)arg0+204)=0.0f; *(f32 *)((u8 *)arg0+208)=0.0f; *(f32 *)((u8 *)arg0+212)=0.0f;
-    *(f32 *)((u8 *)arg0+184)=0.0f; *(f32 *)((u8 *)arg0+188)=0.0f; *(f32 *)((u8 *)arg0+192)=0.0f;
-    *(f32 *)((u8 *)arg0+160)=0.0f; *(f32 *)((u8 *)arg0+164)=0.0f; *(f32 *)((u8 *)arg0+168)=0.0f;
-    *(f32 *)((u8 *)arg0+432)=0.0f; *(f32 *)((u8 *)arg0+436)=0.0f; *(f32 *)((u8 *)arg0+440)=0.0f;
-    *(f32 *)((u8 *)arg0+420)=0.0f; *(f32 *)((u8 *)arg0+424)=0.0f; *(f32 *)((u8 *)arg0+428)=0.0f;
-    *(f32 *)((u8 *)arg0+408)=0.0f; *(f32 *)((u8 *)arg0+412)=0.0f; *(f32 *)((u8 *)arg0+416)=0.0f;
-    *(f32 *)((u8 *)arg0+224)=0.0f; *(f32 *)((u8 *)arg0+228)=0.0f; *(f32 *)((u8 *)arg0+232)=0.0f;
-    *(f32 *)((u8 *)arg0+1252)=0.0f; *(f32 *)((u8 *)arg0+1256)=0.0f; *(f32 *)((u8 *)arg0+1260)=0.0f;
-    *(f32 *)((u8 *)arg0+1264)=0.0f; *(f32 *)((u8 *)arg0+1268)=0.0f; *(f32 *)((u8 *)arg0+1272)=0.0f;
-    lbl_8006E1F0(arg0+444,0.0f,1.0f,0.0f);
+    arg0->vel.x=0.0f; arg0->vel.y=0.0f; arg0->vel.z=0.0f;
+    arg0->unk_CC=0.0f; arg0->unk_D0=0.0f; arg0->unk_D4=0.0f;
+    arg0->unk_B8=0.0f; arg0->unk_BC=0.0f; arg0->unk_C0=0.0f;
+    arg0->unk_A0=0.0f; arg0->unk_A4=0.0f; arg0->unk_A8=0.0f;
+    arg0->unk_1B0=0.0f; arg0->unk_1B4=0.0f; arg0->unk_1B8=0.0f;
+    arg0->unk_1A4=0.0f; arg0->unk_1A8=0.0f; arg0->unk_1AC=0.0f;
+    arg0->unk_198=0.0f; arg0->unk_19C=0.0f; arg0->unk_1A0=0.0f;
+    arg0->unk_E0=0.0f; arg0->unk_E4=0.0f; arg0->unk_E8=0.0f;
+    arg0->unk_4E4=0.0f; arg0->unk_4E8=0.0f; arg0->unk_4EC=0.0f;
+    arg0->unk_4F0=0.0f; arg0->unk_4F4=0.0f; arg0->unk_4F8=0.0f;
+    lbl_8006E1F0((u8 *)arg0+444,0.0f,1.0f,0.0f);
     psvec_set((u8 *)arg0+124,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
     psvec_set((u8 *)arg0+136,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
     psvec_set((u8 *)arg0+1224,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
@@ -2793,52 +2793,52 @@ void fn_1_22F90(u8 *arg0, int arg1) {
     v3=(0.0f);
     v5=(200.0f);
     v6=(1.0f); v7=(2.0f);
-    *(f32 *)((u8 *)arg0+508)=0.0f; *(f32 *)((u8 *)arg0+524)=0.0f; *(f32 *)((u8 *)arg0+1144)=0.0f;
-    *(f32 *)((u8 *)arg0+512)=0.0f; *(f32 *)((u8 *)arg0+516)=0.0f; *(f32 *)((u8 *)arg0+504)=0.0f; *(f32 *)((u8 *)arg0+500)=0.0f;
-    *(f32 *)((u8 *)arg0+456)=0.0f; *(u32 *)((u8 *)arg0+460)=0; *(f32 *)((u8 *)arg0+464)=0.0f;
-    *(f32 *)((u8 *)arg0+196)=0.0f; *(u16 *)((u8 *)arg0+392)=0; *(f32 *)((u8 *)arg0+200)=0.0f;
-*(f32 *)((u8 *)arg0+388) = (f32)*(u16 *)((u8 *)arg0+1498);
-    *(u8 *)((u8 *)arg0+395)=0; *(f32 *)((u8 *)arg0+384)=0.0f; *(u8 *)((u8 *)arg0+394)=0;
-    *(f32 *)((u8 *)arg0+492)=0.0f; *(f32 *)((u8 *)arg0+496)=0.0f; *(u8 *)((u8 *)arg0+1153)=0;
-    *(f32 *)((u8 *)arg0+380)=0.0f; *(f32 *)((u8 *)arg0+220)=0.0f; *(u8 *)((u8 *)arg0+1424)=0;
-    *(f32 *)((u8 *)arg0+396)=0.0f; *(u8 *)((u8 *)arg0+1142)=0; *(u8 *)((u8 *)arg0+1155)=0;
-    *(u32 *)((u8 *)arg0+400)=0; *(u16 *)((u8 *)arg0+404)=0; *(u8 *)((u8 *)arg0+406)=0;
-    *(f32 *)((u8 *)arg0+520)=v5; *(f32 *)((u8 *)arg0+1196)=0.0f; *(u32 *)((u8 *)arg0+1148)=0;
-    *(u8 *)((u8 *)arg0+1152)=0; *(u8 *)((u8 *)arg0+407)=0; *(u8 *)((u8 *)arg0+530)=0;
-    *(u16 *)((u8 *)arg0+528)=0; *(u16 *)((u8 *)arg0+532)=0; *(u8 *)((u8 *)arg0+534)=0;
-    *(u32 *)((u8 *)arg0+536)=0; *(u32 *)((u8 *)arg0+540)=0; *(u32 *)((u8 *)arg0+1564)=0;
-    *(u8 *)((u8 *)arg0+1202)=0; *(u8 *)((u8 *)arg0+1216)=0; *(u8 *)((u8 *)arg0+1217)=255;
-    *(u8 *)((u8 *)arg0+1220)=0; *(u16 *)((u8 *)arg0+1248)=0; *(f32 *)((u8 *)arg0+1408)=0.0f;
-    *(u8 *)((u8 *)arg0+1203)=0; *(u16 *)((u8 *)arg0+1222)=0; *(u8 *)((u8 *)arg0+1221)=0;
-    *(u8 *)((u8 *)arg0+1497)=0; *(u8 *)((u8 *)arg0+1219)=0; *(u32 *)((u8 *)arg0+1276)=0;
-    *(u8 *)((u8 *)arg0+1292)=4; *(f32 *)((u8 *)arg0+1308)=0.0f; *(f32 *)((u8 *)arg0+1304)=0.0f;
-    *(f32 *)((u8 *)arg0+1236)=0.0f; *(f32 *)((u8 *)arg0+1240)=0.0f; *(f32 *)((u8 *)arg0+1492)=0.0f;
+    arg0->unk_1FC=0.0f; arg0->unk_20C=0.0f; arg0->unk_478=0.0f;
+    arg0->unk_200=0.0f; arg0->unk_204=0.0f; arg0->unk_1F8=0.0f; arg0->unk_1F4=0.0f;
+    arg0->unk_1C8=0.0f; arg0->unk_1CC=0; arg0->unk_1D0=0.0f;
+    arg0->unk_C4=0.0f; arg0->unk_188=0; arg0->unk_C8=0.0f;
+arg0->unk_184 = (f32)arg0->unk_5DA;
+    arg0->unk_18B=0; arg0->unk_180=0.0f; arg0->unk_18A=0;
+    arg0->unk_1EC=0.0f; arg0->unk_1F0=0.0f; arg0->unk_481=0;
+    arg0->unk_17C=0.0f; arg0->unk_DC=0.0f; arg0->unk_590=0;
+    arg0->unk_18C=0.0f; arg0->unk_476=0; arg0->unk_483=0;
+    arg0->unk_190=0; arg0->unk_194=0; arg0->unk_196=0;
+    arg0->unk_208=v5; arg0->unk_4AC=0.0f; arg0->unk_47C=0;
+    arg0->unk_480=0; arg0->unk_197=0; arg0->unk_212=0;
+    arg0->unk_210=0; arg0->unk_214=0; arg0->unk_216=0;
+    arg0->unk_218=0; arg0->unk_21C=0; arg0->unk_61C=0;
+    arg0->unk_4B2=0; arg0->unk_4C0=0; arg0->unk_4C1=255;
+    arg0->unk_4C4=0; arg0->unk_4E0=0; arg0->unk_580=0.0f;
+    arg0->unk_4B3=0; arg0->unk_4C6=0; arg0->unk_4C5=0;
+    arg0->unk_5D9=0; arg0->unk_4C3=0; arg0->unk_4FC=0;
+    arg0->unk_50C=4; arg0->unk_51C=0.0f; arg0->unk_518=0.0f;
+    arg0->unk_4D4=0.0f; arg0->unk_4D8=0.0f; arg0->unk_5D4=0.0f;
 }
-    *(u8 *)((u8 *)arg0+1293)=0; *(f32 *)((u8 *)arg0+1244)=v6; *(u8 *)((u8 *)arg0+1425)=0;
-    *(u8 *)((u8 *)arg0+1426)=0; *(u8 *)((u8 *)arg0+1427)=0; *(u8 *)((u8 *)arg0+1295)=0;
-    *(f32 *)((u8 *)arg0+1296)=v7;
-    { struct fn_1_22F90_Copy16 init_c = {{0, 0, 0, 0x3F800000}}; *(struct fn_1_22F90_Copy16 *)(arg0+1476) = init_c; }
-    *(u32 *)((u8 *)arg0+1300)=-1; *(u8 *)((u8 *)arg0+1496)=0;
+    arg0->unk_50D=0; arg0->unk_4DC=v6; arg0->unk_591=0;
+    arg0->unk_592=0; arg0->unk_593=0; arg0->unk_50F=0;
+    arg0->unk_510=v7;
+    { struct fn_1_22F90_Copy16 init_c = {{0, 0, 0, 0x3F800000}}; *(struct fn_1_22F90_Copy16 *)((u8 *)arg0+1476) = init_c; }
+    arg0->unk_514=-1; arg0->unk_5D8=0;
     lbl_8006DAEC(); v10=(0.0f);
     mathutilData->mtxA[0][3]=v10; mathutilData->mtxA[1][3]=v10; mathutilData->mtxA[2][3]=v10;
-    lbl_8006DB74((void *)((u32)(arg0+236))); lbl_8006DB74((void *)((u32)(arg0+284))); fn_1_29968((Machine *)arg0);
-    lbl_8006DC34((arg0+1312));
-    *(f32 *)((u8 *)arg0+1324)=*(f32 *)((u8 *)arg0+124);
-    *(f32 *)((u8 *)arg0+1340)=*(f32 *)((u8 *)arg0+128);
-    *(f32 *)((u8 *)arg0+1356)=*(f32 *)((u8 *)arg0+132);
-    lbl_8006DD14((void *)(arg0+1312),(arg0+1428)); lbl_8006DB30(); lbl_8006DAEC();
-    if (*(s16 *)(arg0+6)>40) { v11=(0.0f); lbl_8006E0B4(v11,(0.5f),v11); }
-    lbl_8006DB74((void *)((u32)(arg0+332))); lbl_8006DB74((void *)((u32)(arg0+1360))); lbl_8006DB30();
-    v12=(0.0f); *(f32 *)(arg0+548)=0.0f; *(f32 *)(arg0+552)=0.0f;
-    *(u8 *)((u8 *)arg0+576)=0; *(u8 *)((u8 *)arg0+577)=0;
-    *(f32 *)((u8 *)arg0+1184)=0.0f; *(f32 *)((u8 *)arg0+1188)=0.0f; *(f32 *)((u8 *)arg0+1192)=0.0f;
-    if (arg1) { *(u32 *)arg0 &= 0x24000300; *(arg0+1218)=0; *(f32 *)(arg0+216)=0.0f;
-      *(u8 *)((u8 *)arg0+1154)=0; *(u8 *)((u8 *)arg0+531)=0; *(u8 *)((u8 *)arg0+535)=0;
-    } else { *(u32 *)arg0 &= 0x24010300; *(u32 *)(arg0+1420) &= 1; }
-    v13=(0.0f); *(u32 *)(arg0+1420) &= -945;
+    lbl_8006DB74((void *)((u32)((u8 *)arg0+236))); lbl_8006DB74((void *)((u32)((u8 *)arg0+284))); fn_1_29968((Machine *)arg0);
+    lbl_8006DC34(arg0->unk_520);
+    arg0->unk_520[0][3]=arg0->pos.x;
+    arg0->unk_520[1][3]=arg0->pos.y;
+    arg0->unk_520[2][3]=arg0->pos.z;
+    lbl_8006DD14((void *)arg0->unk_520,((u8 *)arg0+1428)); lbl_8006DB30(); lbl_8006DAEC();
+    if (arg0->unk_6>40) { v11=(0.0f); lbl_8006E0B4(v11,(0.5f),v11); }
+    lbl_8006DB74((void *)((u32)((u8 *)arg0+332))); lbl_8006DB74((void *)((u32)((u8 *)arg0+1360))); lbl_8006DB30();
+    v12=(0.0f); arg0->unk_224=0.0f; arg0->unk_228=0.0f;
+    arg0->unk_240=0; arg0->unk_241=0;
+    *(f32 *)&arg0->unk_4A0=0.0f; *(f32 *)&arg0->unk_4A4=0.0f; *(f32 *)&arg0->unk_4A8=0.0f;
+    if (arg1) { arg0->unk_0&= 0x24000300; *((u8 *)arg0+1218)=0; arg0->unk_D8=0.0f;
+      arg0->unk_482=0; arg0->unk_213=0; arg0->unk_217=0;
+    } else { arg0->unk_0&= 0x24010300; arg0->unk_58C &= 1; }
+    v13=(0.0f); arg0->unk_58C &= -945;
     {
-      u8 *a = arg0;
-      u8 *b = arg0;
+      u8 *a = (u8 *)arg0;
+      u8 *b = (u8 *)arg0;
       u8 *p2;
       s32 i2;
       s32 i1;
@@ -2856,12 +2856,12 @@ void fn_1_22F90(u8 *arg0, int arg1) {
         lbl_8006E1B0(c,c+0x18);
         *(f32 *)(c+0x24)=v13; *(f32 *)(c+0x28)=v13; *(f32 *)(c+0x2c)=v13;
       }
-      for (i2 = 0, p2 = arg0; i2 < 4; i2++, p2 += 4) {
+      for (i2 = 0, p2 = (u8 *)arg0; i2 < 4; i2++, p2 += 4) {
         fn_1_235C8((void *)(*(Sig_fn_1_235C8_Fn_1_235C8 **)(p2 + 0x488)));
       }
     }
-    fn_1_23610((void *)*(u32 *)(arg0+1176));
-    fn_1_23640((void *)((Sig_fn_1_23640_Fn_1_23640 *)*(u32 *)(arg0+1180)),arg1);
+    fn_1_23610((void *)*(u32 *)&arg0->unk_498);
+    fn_1_23640((void *)((Sig_fn_1_23640_Fn_1_23640 *)*(u32 *)&arg0->unk_49C),arg1);
 }
 /* fzgx:end fn_1_22F90 */
 
@@ -2966,7 +2966,7 @@ void fn_1_236CC(Body *b) {
     rate = BODY_VA0(b)->y;
     if (b->b481 != 0) {
         for (i = 0; i < 4; i++) {
-            fn_1_278B8((u8 *)b, &b->parts[i], rate);
+            fn_1_278B8((CarBody *)b, &b->parts[i], rate);
         }
     }
     if (b->flags & 0x4) {
@@ -4522,7 +4522,7 @@ f32 fn_1_26F34(u32 arg0, f32 arg1, f32 arg2, f32 arg3) {
 /* fzgx:end fn_1_26F34 */
 
 /* fzgx:begin fn_1_278B8 */
-f32 fn_1_278B8(u8 *arg0, HoverCorner *arg1, f32 arg2) {
+f32 fn_1_278B8(CarBody *arg0, HoverCorner *arg1, f32 arg2) {
     f64 tmp_call4;
     s32 v0;
     f32 v1, v2, v3;
@@ -4549,9 +4549,9 @@ f32 fn_1_278B8(u8 *arg0, HoverCorner *arg1, f32 arg2) {
     v0 = (arg1->flags & 4);
     psvec_sub(&arg1->unk_14, &arg1->unk_20, &loc_2C);
     lbl_8006DAEC();
-    v1 = (*(f32 *)(arg0 + 508) * *(f32 *)(arg0 + 32));
+    v1 = (arg0->unk_1FC * arg0->unk_20);
     v2 = 182.04444885253906f;
-    v3 = -(v1 + (*(f32 *)(arg0 + 504) * *(f32 *)(arg0 + 28)));
+    v3 = -(v1 + (arg0->unk_1F8 * arg0->unk_1C));
     v6 = v3 < -45.0f ? -45.0f : (v3 > 45.0f ? 45.0f : v3);
     v4 = (v2 * v6);
     mathutil_mtxA_rotate_y((s16)(v4 / 2));
@@ -4568,24 +4568,24 @@ f32 fn_1_278B8(u8 *arg0, HoverCorner *arg1, f32 arg2) {
     v8 = 0;
     if (v0 == 0 && (arg1->flags & 0x10) != 0) v8 = 1;
     v9 = v6;
-    if (v8 != 0 || *(u8 *)(arg0 + 1142) != 0) {
+    if (v8 != 0 || arg0->unk_476 != 0) {
         v9 = 20.0f;
     } else {
-        v10 = *(f32 *)(arg0 + 12);
+        v10 = arg0->unk_C;
         v9 = v10;
-        if ((*(u32 *)(arg0 + 1420) & 4) != 0) {
-            if (v0 != 0 && *(u8 *)(arg0 + 407) < 30) {
-                v9 = *(f32 *)(arg0 + 40);
+        if ((arg0->unk_58C & 4) != 0) {
+            if (v0 != 0 && arg0->unk_197 < 30) {
+                v9 = arg0->unk_28;
                 if (v9 > v10) v9 = v10;
             }
         } else {
-            if (v0 != 0 && *(u8 *)(arg0 + 407) == 0)
-                v9 = *(f32 *)(arg0 + 40);
+            if (v0 != 0 && arg0->unk_197 == 0)
+                v9 = arg0->unk_28;
         }
     }
-    if (PPC_FABS(v11) < *(f32 *)(arg0 + 40)) arg1->flags &= ~0x10;
+    if (PPC_FABS(v11) < arg0->unk_28) arg1->flags &= ~0x10;
     unk_1 = 1;
-    if (v0 == 0 && !(PPC_FABS(*(f32 *)(arg0 + 508)) > (f64)0.7f)) unk_1 = 0;
+    if (v0 == 0 && !(PPC_FABS(arg0->unk_1FC) > (f64)0.7f)) unk_1 = 0;
     if (PPC_FABS(v11) > v9 && unk_1 != 0) {
         arg1->flags |= 4;
         if (v11 < 0.0f) v9 = -v9;
@@ -4594,24 +4594,24 @@ f32 fn_1_278B8(u8 *arg0, HoverCorner *arg1, f32 arg2) {
         if (PPC_FABS(v11) < 1.1920928955078125e-7) v11 = 0.0f;
         arg1->flags &= ~4;
     }
-    v13 = *(u32 *)arg0;
+    v13 = arg0->unk_0;
     if ((v13 & 0x03820000) != 0) v11 = 0.0f;
     if ((v13 & 0x08000000) != 0) {
         v11 *= 0.2f;
     } else if ((v13 & 0x80) != 0) {
-        v17 = 0.01f * ((f32)*(u16 *)(arg0 + 1248) - 4.0f);
+        v17 = 0.01f * ((f32)arg0->unk_4E0 - 4.0f);
         v18 = v17 < 0.0f ? 0.0f : (v17 > 0.05f ? 0.05f : v17);
         v11 *= v18;
     }
     if (0.0f != v11) {
-        v19 = *(f32 *)(arg0 + 16);
-        v31 = v11 * *(f32 *)(arg0 + 8);
-        if (v19 < 0.1f && *(u8 *)(arg0 + 1142) == 0) {
+        v19 = arg0->unk_10;
+        v31 = v11 * arg0->mass;
+        if (v19 < 0.1f && arg0->unk_476 == 0) {
             v21 = arg1->flags;
             if ((v21 & 2) == 0 && (v13 & 0x40) == 0) {
                 v22 = 0.2f;
                 v23 = 1.0f;
-                v24 = v23 - (f32)*(u8 *)(arg0 + 534) / 20.0f;
+                v24 = v23 - (f32)arg0->unk_216 / 20.0f;
                 v25 = v7;
                 if (v7 < v22) v25 = v22;
                 else {
@@ -4622,30 +4622,30 @@ f32 fn_1_278B8(u8 *arg0, HoverCorner *arg1, f32 arg2) {
                 if ((v21 & 4) != 0) v27 = 0.0f;
                 else {
                     v28 = (f64)0.3f;
-                    v27 *= v28 + (f64)0.7f * PPC_FABS(*(f32 *)(arg0 + 508));
+                    v27 *= v28 + (f64)0.7f * PPC_FABS(arg0->unk_1FC);
                 }
                 v31 *= 0.1f + (v27 * v24);
             } else v31 *= 0.1f;
         } else v31 *= v19;
-        v29 = *(u32 *)(arg0 + 536);
+        v29 = arg0->unk_218;
         if (v29 >> 31) v31 *= 0.003f;
         else if ((v29 >> 29) & 1) v31 *= 2.0f;
         psvec_scale(&loc_14, v31, &loc_14);
         lbl_8006E1C0(&loc_14, &loc_20);
         psvec_add(&loc_20, &arg1->unk_4C, &arg1->unk_4C);
         if ((arg1->flags & 4) != 0) v31 *= 0.6f;
-        *(f32 *)((u8 *)arg0 + 1408) += v31;
+        arg0->unk_580 += v31;
     }
     lbl_8006DB30();
     loc_8 = arg1->unk_4C;
     psvec_add(&loc_8, (u8 *)arg0 + 148, (u8 *)arg0 + 148);
-    if (*(u8 *)(arg0 + 534) < 6)
+    if (arg0->unk_216 < 6)
         fn_1_29044((void *)arg0, (void *)&arg1->unk_8, (void *)&arg1->unk_4C);
     v35 = &loc_8;
     fn_8006E2B0(v35, (Vec3 *)v35);
-    if (v0 != 0 && (*(u32 *)arg0 & 0x02000000) == 0) arg2 *= *(f32 *)(arg0 + 36);
-    v37 = *(f32 *)(arg0 + 164);
-    *(f32 *)((u8 *)arg0 + 164) = v37 - (0.125f * arg2);
+    if (v0 != 0 && (arg0->unk_0& 0x02000000) == 0) arg2 *= arg0->unk_24;
+    v37 = arg0->unk_A4;
+    arg0->unk_A4 = v37 - (0.125f * arg2);
     return v37;
 }
 /* fzgx:end fn_1_278B8 */
@@ -6617,7 +6617,7 @@ s32 fn_1_2BF8C(Fn_1_2BF8C_Machine *m) {
                         m->mtx_14c.unk_0[0][3] = m->pos.x;
                         m->mtx_14c.unk_0[1][3] = m->pos.y;
                         m->mtx_14c.unk_0[2][3] = m->pos.z;
-                        stcoli_restart((u32)m);
+                        stcoli_restart((CarBody *)m);
                         m->flags |= 0x8000;
                         lbl_8006DAEC();
                         lbl_8006E0B4(0.0f, 1.0f, 0.0f);
