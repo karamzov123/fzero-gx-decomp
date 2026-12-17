@@ -18,7 +18,7 @@ typedef struct ScreenTask {
     u32 handler_CC;
 } ScreenTask;
 
-extern s16 lbl_1_bss_96A;
+#include "game/mode.h"
 #include "game/pad.h"
 extern GamePad lbl_1_bss_9F8[4];
 extern u8 lbl_1_bss_8E51D;

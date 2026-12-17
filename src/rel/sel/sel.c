@@ -136,10 +136,10 @@ typedef struct {
 
 /* main_rel game state and interfaces */
 extern volatile u32 lbl_1_bss_8B5F4[8];  /* fzgx-allow: S2 handle slots: fn_10_C654 callbacks queued through fn_1_46B44 write them later */
-extern s16 lbl_1_bss_960;
-extern s16 lbl_1_bss_962;
-extern s16 lbl_1_bss_968;
-extern s16 lbl_1_bss_96A;
+#include "game/mode.h"
+
+
+
 #include "game/system_cursor.h"
 #include "game/story_progress.h"
 extern s16 lbl_1_bss_8CA26;
@@ -1142,7 +1142,7 @@ extern void fn_1_3F800(u32);
 extern void fn_1_3F810(u8, u32);
 extern void fn_1_3F834(u8);
 extern void fn_1_3F844(u16);
-extern s16 lbl_1_bss_964;
+
 extern void fn_1_4A00(s32, u8, u32);
 extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
 extern void sound_bgm_play_new(void *, u32);
@@ -1178,7 +1178,7 @@ s32 lbl_10_bss_51768[4][2];
 u8 lbl_10_bss_51788[0x64];
 u8 lbl_10_bss_517EC[0x190];
 u8 lbl_10_bss_5197C[0x190];
-extern s16 lbl_1_bss_966;
+
 extern void fn_1_12C0EC(void *);
 extern void fn_1_151EF8(s16 *, s16, void *, s16, s16);
 extern void fn_1_12F10C(void *);

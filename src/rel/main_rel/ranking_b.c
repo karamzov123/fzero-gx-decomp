@@ -12,8 +12,8 @@ extern GamePad lbl_1_bss_9F8[4];
 
 extern void fn_1_451C(void);
 extern void fn_1_A1340(void);
-extern s16 lbl_1_bss_962;
-extern s16 lbl_1_bss_96A;
+#include "game/mode.h"
+
 extern void fn_1_A1360(void);
 extern void fn_1_A1364(void);
 extern u8 lbl_1_bss_8F420[8];
@@ -147,8 +147,8 @@ void fn_1_157940(void) {
 
 extern void fn_1_451C(void);
 extern void fn_1_A1340(void);
-extern s16 lbl_1_bss_962;
-extern s16 lbl_1_bss_96A;
+
+
 extern void fn_1_A1360(void);
 extern void fn_1_A1364(void);
 extern u8 lbl_1_bss_8F420[8];
@@ -340,8 +340,8 @@ void fn_1_157950(void) {
 
 extern void fn_1_451C(void);
 extern void fn_1_A1340(void);
-extern s16 lbl_1_bss_962;
-extern s16 lbl_1_bss_96A;
+
+
 extern void fn_1_A1360(void);
 extern void fn_1_A1364(void);
 extern u8 lbl_1_bss_8F420[8];

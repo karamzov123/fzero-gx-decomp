@@ -277,7 +277,7 @@ extern u32 ARQSetChunkSize(u32);
 extern u32 ARQGetChunkSize(void);
 extern void GXSetTevColor(u32, FontColor);
 extern int vsprintf(char *buf, const char *format, __va_list args);
-extern u16 lbl_1_bss_96A;
+#include "game/mode.h"
 #include "game/pad_state.h"
 extern u8 __ctype_map[];
 extern void mathutil_mtxA_rotate_z(s16);

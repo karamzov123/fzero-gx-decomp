@@ -27,7 +27,7 @@ typedef struct {
 } ProfileSlot;
 
 #include "game/game_main.h"
-extern s16 lbl_1_bss_96A;
+#include "game/mode.h"
 extern void (*lbl_1_bss_7167C)(void);
 extern void (*lbl_1_bss_71680)(void);
 
@@ -4048,7 +4048,7 @@ void _epilog(void) {
 /* --- rel/profile/fn_16_910.c --- */
 
 
-extern s16 lbl_1_bss_962;
+
 extern ProfileModeCallback lbl_1_bss_71688;
 extern ProfileModeCallback lbl_1_bss_7168C;
 
@@ -4061,7 +4061,7 @@ void fn_16_910(void) {
 
 /* --- rel/profile/fn_16_96C.c --- */
 
-extern s16 lbl_1_bss_968;
+
 
 void fn_16_96C(void) {
     fn_16_AA8();
@@ -4222,7 +4222,7 @@ void fn_16_B24(void) {
 }
 
 /* --- rel/profile/fn_16_CAC.c --- */
-extern s16 lbl_1_bss_96A;
+
 
 
 void fn_16_CAC(void) {
@@ -4328,7 +4328,7 @@ s16 fn_16_E20(void) {
 struct Panel { u8 pad0[0xA8]; f32 depth; };
 
 
-extern s16 lbl_1_bss_966;
+
 extern s16 lbl_16_bss_860B8[4];
 extern void DriverProfileDisp(void *context);
 #if VERSION == VERSION_JPN
@@ -4527,7 +4527,7 @@ void fn_16_1038(void) {
 
 
 
-extern s16 lbl_1_bss_96A;
+
 
 extern s16 fn_16_1A24(void);
 extern s16 fn_1_12C930(s16);
@@ -4803,7 +4803,7 @@ void fn_16_1D18(void) {
 
 /* --- rel/profile/fn_16_1F1C.c --- */
 
-extern s16 lbl_1_bss_96A;
+
 void fn_16_1F1C(void) {
     s16 v;
 

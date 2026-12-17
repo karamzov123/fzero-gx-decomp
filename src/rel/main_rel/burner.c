@@ -471,7 +471,7 @@ extern void fn_1_58E3C(void *entry);
 extern void *fn_1_868C0(s8 arg0);
 extern void *fn_1_14DDF4(u32 arg0);
 extern u32 fn_1_584AC(void);
-extern s16 lbl_1_bss_960;
+#include "game/mode.h"
 #include "mathutil_data.h"
 
 

@@ -117,10 +117,10 @@ extern void (*lbl_1_bss_71680)(void);
 extern void (*lbl_1_bss_71688)(void);
 extern void (*lbl_1_bss_7168C)(void);
 extern void (*lbl_1_bss_26C60)(void);
-extern u16 lbl_1_bss_96A;
-extern s16 lbl_1_bss_968;
-extern s16 lbl_1_bss_962;
-extern s16 lbl_1_bss_960;
+#include "game/mode.h"
+
+
+
 #include "game/system_cursor.h"
 #include "game/sound_streams.h"
 #include "font.h"

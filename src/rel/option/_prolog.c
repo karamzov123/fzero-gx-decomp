@@ -310,9 +310,9 @@ extern u32 lbl_1_bss_71680;
 extern u32 lbl_1_bss_71688;
 extern u32 lbl_1_bss_7168C;
 extern u32 *lbl_1_bss_718C0;
-extern s16 lbl_1_bss_962;
-extern u16 lbl_1_bss_968;
-extern u16 lbl_1_bss_96A;
+#include "game/mode.h"
+
+
 #include "game/system_cursor.h"
 extern u32 lbl_1_bss_980[4];
 #include "game/pad_state.h"

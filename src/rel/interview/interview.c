@@ -165,8 +165,8 @@ static inline s32 interview_ticket_shown(void) {
     return lbl_1_bss_5138.unk_E2;
 }
 #include "game/scene_models.h"
-extern s16 lbl_1_bss_968;
-extern s16 lbl_1_bss_96A;
+#include "game/mode.h"
+
 #include "game/pad_state.h"
 
 #include "game/game_main.h"
@@ -180,7 +180,7 @@ extern void fn_8006F4E0(void *arg0);
 extern f32 fn_1_A6FE8(void);
 extern void fn_1_549F4(void *arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
 extern void fn_1_A7024(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
-extern s16 lbl_1_bss_962;
+
 extern u32 lbl_1_bss_71688;
 extern u32 lbl_1_bss_7168C;
 extern void fn_80007AB4(void *);
@@ -92843,8 +92843,8 @@ static s16 iv_question(u8 kind, s16 row, s16 col, s16 i) {
 extern f32 lbl_17_rodata_0[];
 extern InterviewEntry lbl_1_bss_525C[51];
 
-extern s16 lbl_1_bss_964;
-extern s16 lbl_1_bss_96A;
+
+
 extern u32 lbl_1_bss_7167C;
 extern u32 lbl_1_bss_71680;
 
@@ -93035,8 +93035,8 @@ typedef struct IvInfo {
 } IvInfo;
 
 
-extern s16 lbl_1_bss_968;
-extern s16 lbl_1_bss_96A;
+
+
 
 extern void fn_1_9724C(u32);
 extern void *camera_get_state_object(void);
@@ -93201,8 +93201,8 @@ void fn_17_9F8(void) {
 }
 
 
-extern s16 lbl_1_bss_964;
-extern s16 lbl_1_bss_96A;
+
+
 
 extern void fn_1_3FDA8(void *, void *);
 extern void fn_1_4A00(s32, u8, void *);
@@ -93261,8 +93261,8 @@ void fn_17_C9C(void) {
 /* local view of the record lbl_17_bss_10 points to */
 extern u8 lbl_1_bss_25E98;
 extern char *lbl_1_data_20B14[];
-extern s16 lbl_1_bss_968;
-extern s16 lbl_1_bss_96A;
+
+
 
 extern void fn_1_A8EB0(s32, s32);
 extern void fn_1_A8E78(const char *);

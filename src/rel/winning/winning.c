@@ -241,11 +241,11 @@ extern u8 lbl_1_bss_25E98;
 extern InputStatus lbl_1_bss_5138;
 extern WinEntry lbl_1_bss_525C;
 #include "game/sound_streams.h"
-extern s16 lbl_1_bss_960;
-extern s16 lbl_1_bss_962;
-extern s16 lbl_1_bss_964;
-extern u16 lbl_1_bss_968;
-extern u16 lbl_1_bss_96A;
+#include "game/mode.h"
+
+
+
+
 extern void (*lbl_1_bss_7167C)(void);
 extern void (*lbl_1_bss_71680)(void);
 extern void (*lbl_1_bss_71688)(void);

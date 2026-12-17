@@ -789,7 +789,7 @@ extern s16 fn_10_91E8(void);
 extern u32 lbl_10_bss_51788[25];
 extern int lbl_1_bss_7180C;
 extern s16 lbl_1_bss_8CA26;
-extern s16 lbl_1_bss_962;
+#include "game/mode.h"
 extern const char * lbl_1_data_2AA24[];
 extern char * lbl_1_data_418D4[];
 

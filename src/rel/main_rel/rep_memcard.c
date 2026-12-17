@@ -42,7 +42,7 @@ typedef struct {
     u8 *unk_134;
 } RepMemcardSource;
 
-extern s16 lbl_1_bss_960;
+#include "game/mode.h"
 
 extern s32 atoi(u8 *text);
 #if VERSION == VERSION_PAL

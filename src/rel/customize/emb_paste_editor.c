@@ -186,7 +186,7 @@ typedef struct GXLightObj {
     u32 dummy[16];
 } GXLightObj;
 
-extern s16 lbl_1_bss_96A;
+#include "game/mode.h"
 
 #include "game/game_main.h"
 

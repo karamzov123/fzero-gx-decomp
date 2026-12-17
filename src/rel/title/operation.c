@@ -100,7 +100,7 @@ extern u32 lbl_1_data_3D544;
 #include "game/sound_streams.h"
 #include "rel/main_rel/pad_analog.h"
 
-extern s16 lbl_1_bss_96A;
+#include "game/mode.h"
 #include "game/system_cursor.h"
 extern void (*lbl_1_bss_26C60)(void);
 extern u8 lbl_1_bss_7EFD8[];

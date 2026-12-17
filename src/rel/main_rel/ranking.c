@@ -12,8 +12,8 @@
 
 extern void fn_1_451C(void);
 extern void fn_1_A1340(void);
-extern s16 lbl_1_bss_962;
-extern s16 lbl_1_bss_96A;
+#include "game/mode.h"
+
 extern void fn_1_A1360(void);
 extern void fn_1_A1364(void);
 extern u8 lbl_1_bss_8F420[8];

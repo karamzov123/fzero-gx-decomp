@@ -609,7 +609,7 @@ void fn_3_BD30(void);
 #include "game/scene_models.h"
 #include "game/sound_streams.h" /* the sound state: its first word is the BGM stream handle */
 
-extern s16 lbl_1_bss_96A;
+#include "game/mode.h"
 
 
 
@@ -1063,8 +1063,8 @@ void _prolog(void) {
 
 /* ==== fn_3_844 ==== */
 
-extern s16 lbl_1_bss_962;
-extern s16 lbl_1_bss_968;
+
+
 
 void fn_3_844(void) {
     fn_3_2B774();
@@ -2328,7 +2328,7 @@ void fn_3_4218(void) {
 
 /* ==== fn_3_4380 ==== */
 
-extern s16 lbl_1_bss_966;
+
 
 void fn_3_4380(void) {
     s16 value, unused, lower, upper;
