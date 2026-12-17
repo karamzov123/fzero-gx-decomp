@@ -46,16 +46,6 @@ typedef struct {
     f32 accel;
 } CamEase;
 
-typedef struct {
-    u16 unk_0;
-    u16 unk_2;
-    u8 pad_4[0x4];
-    u16 unk_8;
-    u16 unk_A;
-    u8 pad_C[0x4];
-    u16 unk_10;
-    u16 unk_12;
-} CamPad;
 
 typedef struct {
     s8 stick[4];
@@ -66,7 +56,7 @@ typedef struct {
 typedef struct { u8 r, g, b, a; } CamColor;
 
 extern GamePad lbl_1_bss_9F8[4];
-extern CamPad lbl_1_bss_D58[4];
+#include "game/pad_state.h"
 extern CamStick lbl_1_bss_A48[4];
 extern f32 lbl_1_bss_BF0[32];
 extern u32 lbl_801A6CE0;
@@ -171,7 +161,7 @@ void fn_1_B870(void) {
     s16 rotX;
     s16 rotY;
 
-    if ((lbl_1_bss_D58[0].unk_8 >> 10) & 1) {
+    if ((lbl_1_bss_D58.pressed.buttons >> 10) & 1) {
         camera_flag_0 ^= 1;
     }
     if (lbl_1_bss_1014 != 0) {
@@ -454,7 +444,7 @@ static inline s32 menu_next(s32 item) {
 
 /* The camera editor's input: up/down picks an item, left/right edits or runs it. */
 void fn_1_C770(void) {
-    CamPad *pad = &lbl_1_bss_D58[0];
+    GamePad *pad = &lbl_1_bss_D58;
     s32 item;
     s32 dir;
     s32 step;
@@ -464,9 +454,9 @@ void fn_1_C770(void) {
 
     dir = 0;
     step = 1;
-    if ((pad->unk_10 >> 8) & 1) {
+    if ((pad->repeat.buttons >> 8) & 1) {
         dir = 1;
-    } else if ((pad->unk_10 >> 9) & 1) {
+    } else if ((pad->repeat.buttons >> 9) & 1) {
         dir = -1;
     }
     if (lbl_1_bss_BF0[5]) {
@@ -546,15 +536,15 @@ void fn_1_C770(void) {
     if ((s32)lbl_1_data_406B == 18 && dir != 0) {
         fn_1_C304("STATIC_FIX");
     }
-    if ((pad->unk_10 >> 3) & 1) {
+    if ((pad->repeat.buttons >> 3) & 1) {
         lbl_1_data_406B = menu_prev(lbl_1_data_406B);
-    } else if ((pad->unk_10 >> 2) & 1) {
+    } else if ((pad->repeat.buttons >> 2) & 1) {
         lbl_1_data_406B = menu_next(lbl_1_data_406B);
     }
     if (lbl_1_bss_1015 != 0) {
         fn_1_C3B8();
     }
-    if (((lbl_1_bss_D58[0].unk_0 >> 10) & 1) && ((lbl_1_bss_D58[0].unk_8 >> 11) & 1)) {
+    if (((lbl_1_bss_D58.held.buttons >> 10) & 1) && ((lbl_1_bss_D58.pressed.buttons >> 11) & 1)) {
         lbl_1_bss_1015 = 0;
         lbl_1_bss_1014 = 0;
     }
@@ -590,7 +580,7 @@ void fn_1_CC5C(void) {
     idx = lbl_1_data_406A;
     x = (idx % 4) * 150;
     y = ((idx >> 2) & 0x3F) * 60;
-    if (((lbl_1_bss_D58[0].unk_2 >> 8) & 1) == 0) {
+    if (((lbl_1_bss_D58.held.analog >> 8) & 1) == 0) {
         fn_1_49410();
         fn_1_4954C(2.0f);
         fn_1_4955C(0.5f, 0.5f);

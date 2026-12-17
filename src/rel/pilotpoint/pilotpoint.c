@@ -125,12 +125,11 @@ extern u32 fn_1_13B328(u32, u32);
 extern void fn_1_138120(void *);
 extern void fn_1_50164(FontDrawPacket *, f32, f32, f32, f32);
 typedef struct fn_14_1090_Color { u8 r, g, b, a; } fn_14_1090_Color;
-typedef struct fn_14_1090_Pad { u16 unk_0; u16 unk_2; u8 pad_4[4]; u16 unk_8; } fn_14_1090_Pad;
 typedef struct fn_14_1090_Result {
     u32 unk_0;
     u32 unk_4;
 } fn_14_1090_Result;
-extern fn_14_1090_Pad lbl_1_bss_D58;
+#include "game/pad_state.h"
 extern u32 lbl_1_bss_6EAB4;
 extern s32 lbl_1_bss_7180C;
 extern void fn_1_49514(fn_14_1090_Color *);
@@ -1420,7 +1419,7 @@ void fn_14_1090(void) {
         fn_14_D914(lbl_14_bss_F8);
     }
 
-    if (lbl_14_bss_4 == 0 && ((lbl_1_bss_D58.unk_8 >> 8) & 1)) {
+    if (lbl_14_bss_4 == 0 && ((lbl_1_bss_D58.pressed.buttons >> 8) & 1)) {
         if (lbl_14_bss_8 < 30.0 + lbl_14_bss_40) {
             lbl_14_bss_8 = 2.0 + (30.0 + lbl_14_bss_40);
             lbl_14_bss_0 = 540 - lbl_14_bss_8;
@@ -3734,7 +3733,7 @@ void fn_14_8A54(void) {
 
     fn_1_133DBC(NULL);
     if ((pp_closed == 0 && fn_1_B7E98(1) == 0) || pp_timer < 120) {
-        if ((lbl_1_bss_D58.unk_8 >> 8 & 1) && pp_timer < 3240 && pp_timer >= 120) {
+        if ((lbl_1_bss_D58.pressed.buttons >> 8 & 1) && pp_timer < 3240 && pp_timer >= 120) {
             pp_timer = 119;
             pp_title_fade = 1.0f;
         }
@@ -4175,7 +4174,7 @@ void fn_14_A3DC(void) {
         }
         lbl_14_bss_9459 = 0;
         lbl_14_bss_945B = 0;
-        if ((lbl_1_bss_D58.unk_8 >> 8 & 1) && pp_card_delay == 0 && pp_card_timeout > 0) {
+        if ((lbl_1_bss_D58.pressed.buttons >> 8 & 1) && pp_card_delay == 0 && pp_card_timeout > 0) {
             pp_card_timeout = 0;
         }
         draw_frame(pp_card_text_fade, 240.0f);
@@ -4328,7 +4327,7 @@ void fn_14_A3DC(void) {
             pp_card_fade += 0.1f;
         }
         if (pp_card_delay == 0) {
-            if ((lbl_1_bss_D58.unk_8 >> 8 & 1) && pp_card_timeout > 0) {
+            if ((lbl_1_bss_D58.pressed.buttons >> 8 & 1) && pp_card_timeout > 0) {
                 pp_card_timeout = 0;
             }
         } else {
@@ -4444,7 +4443,7 @@ void fn_14_B400(void) {
     fn_1_13DC54();
     fn_14_B484();
     fn_14_DC90(1.0f);
-    if (lbl_14_bss_0 < 420 && ((lbl_1_bss_D58.unk_8 >> 8 & 1) != 0 || lbl_14_bss_0 < 0)) {
+    if (lbl_14_bss_0 < 420 && ((lbl_1_bss_D58.pressed.buttons >> 8 & 1) != 0 || lbl_14_bss_0 < 0)) {
         lbl_1_bss_96A = SCENE_ID(178);
         lbl_1_bss_6EAB4 |= 44;
     }

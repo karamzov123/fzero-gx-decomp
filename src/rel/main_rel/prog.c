@@ -25,14 +25,6 @@ typedef struct {
 } ProgScan;
 
 /* A controller state (0x14 bytes). */
-typedef struct {
-    u16 button;
-    u16 unk_2;
-    u8 pad_4[0x4];
-    u16 down;
-    u16 unk_A;
-    u8 pad_C[0x8];
-} ProgPad;
 
 typedef struct {
     u8 r;
@@ -47,7 +39,7 @@ extern u8 lbl_801A66B0[];
 #include "game/game_main.h"
 extern GamePad lbl_1_bss_9F8[4];
 extern s16 lbl_1_bss_962;
-extern ProgPad lbl_1_bss_D58;
+#include "game/pad_state.h"
 
 #include "game/pad.h"
 
@@ -450,14 +442,14 @@ s32 fn_1_A6480(void) {
 #endif
 
     buttonA = 1;
-    if (!PAD_BIT(lbl_1_bss_D58.down, 0) && !PAD_BIT(lbl_1_bss_D58.unk_A, 0)) {
+    if (!PAD_BIT(lbl_1_bss_D58.pressed.buttons, 0) && !PAD_BIT(lbl_1_bss_D58.pressed.analog, 0)) {
         buttonA = 0;
     }
     buttonB = 1;
-    if (!PAD_BIT(lbl_1_bss_D58.down, 1) && !PAD_BIT(lbl_1_bss_D58.unk_A, 1)) {
+    if (!PAD_BIT(lbl_1_bss_D58.pressed.buttons, 1) && !PAD_BIT(lbl_1_bss_D58.pressed.analog, 1)) {
         buttonB = 0;
     }
-    start = PAD_BIT(lbl_1_bss_D58.down, 8);
+    start = PAD_BIT(lbl_1_bss_D58.pressed.buttons, 8);
     switch (lbl_1_data_341B8->state) {
     case 0:
 #if VERSION != VERSION_JPN
@@ -852,15 +844,15 @@ s16 rgn_fn_1_A728C(void) {
         }
         fn_1_496FC(480.0f, 360.0f);
         fn_1_4AE0C("%s", tv_mode_text(2, tv_mode_language));
-        if (PAD_BIT(lbl_1_bss_D58.down, 0) || PAD_BIT(lbl_1_bss_D58.unk_A, 0)) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 0) || PAD_BIT(lbl_1_bss_D58.pressed.analog, 0)) {
             move = 1;
         }
-        if (PAD_BIT(lbl_1_bss_D58.down, 1) || PAD_BIT(lbl_1_bss_D58.unk_A, 1)) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 1) || PAD_BIT(lbl_1_bss_D58.pressed.analog, 1)) {
             move--;
         }
         answer = rgn_lbl_1_bss_7031C.use60 + move;
         rgn_lbl_1_bss_7031C.use60 = answer < 0 ? 0 : answer > 1 ? 1 : answer;
-        if (rgn_lbl_1_bss_7031C.timer > 600 || (rgn_lbl_1_bss_7031C.timer > 60 && PAD_BIT(lbl_1_bss_D58.down, 8))) {
+        if (rgn_lbl_1_bss_7031C.timer > 600 || (rgn_lbl_1_bss_7031C.timer > 60 && PAD_BIT(lbl_1_bss_D58.pressed.buttons, 8))) {
             rgn_lbl_1_bss_7031C.state = 1;
             rgn_lbl_1_bss_7031C.timer = 0;
         }
@@ -870,7 +862,7 @@ s16 rgn_fn_1_A728C(void) {
         fn_1_4955C(0.75f, 0.75f);
         rate = rgn_lbl_1_bss_7031C.use60 ? 60 : 50;
         fn_1_4AE0C(tv_mode_text(3, tv_mode_language), rate);
-        if (rgn_lbl_1_bss_7031C.timer > 180 || (rgn_lbl_1_bss_7031C.timer > 60 && PAD_BIT(lbl_1_bss_D58.down, 8))) {
+        if (rgn_lbl_1_bss_7031C.timer > 180 || (rgn_lbl_1_bss_7031C.timer > 60 && PAD_BIT(lbl_1_bss_D58.pressed.buttons, 8))) {
             rgn_lbl_1_bss_7031C.state = 2;
             if (rgn_lbl_1_bss_7031C.use60) {
                 OSSetEuRgb60Mode(1);

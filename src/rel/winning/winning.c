@@ -21,16 +21,6 @@
 
 
 /* one pad's button words: held, trigger and repeat */
-typedef struct PadInput {
-    u16 unk_0;
-    u16 unk_2;
-    u8 pad_4[4];
-    u16 unk_8;
-    u16 unk_A;
-    u8 pad_C[4];
-    u16 unk_10;
-    u16 unk_12;
-} PadInput;
 
 typedef struct LightObj {
     u8 data[0x40];
@@ -260,7 +250,7 @@ typedef struct ResultRow {
 
 extern u32 lbl_801A63C0;
 #include "game/game_main.h"
-extern PadInput lbl_1_bss_D58;
+#include "game/pad_state.h"
 extern GamePad lbl_1_bss_9F8[4];
 #include "game/pad.h"
 extern u8 lbl_1_bss_25E98;
@@ -825,7 +815,7 @@ void fn_15_644(void) {
     }
     fn_1_A8F40(255);
 
-    if (((lbl_1_bss_D58.unk_8 >> 8) & 1) && !fn_1_B7C00()) {
+    if (((lbl_1_bss_D58.pressed.buttons >> 8) & 1) && !fn_1_B7C00()) {
         lbl_15_bss_14 &= 0xFFFFFF01;
         lbl_1_bss_525C.unk_191 = 0;
         switch (lbl_15_bss_30 - 4) {
@@ -868,7 +858,7 @@ void fn_15_644(void) {
         }
         lbl_1_bss_96A = SCENE_ID(0xB8);
     }
-    if (((lbl_1_bss_D58.unk_8 >> 12) & 1) && !fn_1_B7C00() && lbl_15_bss_20 &&
+    if (((lbl_1_bss_D58.pressed.buttons >> 12) & 1) && !fn_1_B7C00() && lbl_15_bss_20 &&
         (lbl_15_bss_14 & 0x20000000) && lbl_1_bss_962 == SCENE_ID(0xB7)) {
         lbl_1_bss_968 = 10;
     }
@@ -2193,9 +2183,9 @@ void fn_15_4124(void) {
 
     camera = camera_get_state_object();
 
-    if (PAD_BIT(lbl_1_bss_D58.unk_10, 3)) {
+    if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 3)) {
         dir = -1;
-    } else if (PAD_BIT(lbl_1_bss_D58.unk_10, 2)) {
+    } else if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 2)) {
         dir = 1;
     } else {
         dir = 0;
@@ -2204,10 +2194,10 @@ void fn_15_4124(void) {
     lbl_15_bss_6C = (lbl_15_bss_6C + dir + (lbl_15_bss_38 + 3)) % (lbl_15_bss_38 + 3);
     lbl_15_bss_68 = lbl_15_bss_6C < 0 ? 0 : (lbl_15_bss_6C > lbl_15_bss_38 - 1 ? lbl_15_bss_38 - 1 : lbl_15_bss_6C);
 
-    if (!PAD_BIT(lbl_1_bss_D58.unk_0, 11)) {
-        if (PAD_BIT(lbl_1_bss_D58.unk_10, 0)) {
+    if (!PAD_BIT(lbl_1_bss_D58.held.buttons, 11)) {
+        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 0)) {
             dir = -1;
-        } else if (PAD_BIT(lbl_1_bss_D58.unk_10, 1)) {
+        } else if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 1)) {
             dir = 1;
         } else {
             dir = 0;

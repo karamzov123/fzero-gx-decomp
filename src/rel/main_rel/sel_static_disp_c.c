@@ -810,7 +810,7 @@ void fn_1_14AE94(void) {
 /* fzgx:begin fn_1_14AED4 */
 void fn_1_14AED4(void) {
     fn_1_14A9D0(LIST_COUNT(), 1, 30, 180, 1, 0);
-    if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8) && !PAD_BIT(lbl_1_bss_D58.unk_8, 12)) {
+    if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8) && !PAD_BIT(lbl_1_bss_D58.pressed.buttons, 12)) {
         if (lbl_801A66A4 - lbl_1_bss_8E528 >= 195) {
             open_series_places(2);
             sound_se_play(0xA9010400);
@@ -850,7 +850,7 @@ void fn_1_14B1FC(void) {
         return;
     }
     fn_1_14A9D0(LIST_COUNT(), 1, 30, 180, 0, 1);
-    if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8) && !PAD_BIT(lbl_1_bss_D58.unk_8, 12)) {
+    if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8) && !PAD_BIT(lbl_1_bss_D58.pressed.buttons, 12)) {
         if (lbl_801A66A4 - lbl_1_bss_8E528 >= 195) {
             lbl_1_bss_8E51D = 8;
             sound_se_play(0xA9010400);
@@ -929,7 +929,7 @@ void fn_1_14B62C(void) {
         return;
     }
     fn_1_14A9D0(LIST_COUNT(), 1, 30, 180, 1, 0);
-    if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8) && !PAD_BIT(lbl_1_bss_D58.unk_8, 12)) {
+    if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8) && !PAD_BIT(lbl_1_bss_D58.pressed.buttons, 12)) {
         if (lbl_801A66A4 - lbl_1_bss_8E528 >= 195) {
             open_series_places(4);
             sound_se_play(0xA9010400);
@@ -965,7 +965,7 @@ void fn_1_14B93C(void) {
         return;
     }
     fn_1_14A9D0(LIST_COUNT(), 1, 30, 180, 0, 1);
-    if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8) && !PAD_BIT(lbl_1_bss_D58.unk_8, 12)) {
+    if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8) && !PAD_BIT(lbl_1_bss_D58.pressed.buttons, 12)) {
         if (lbl_801A66A4 - lbl_1_bss_8E528 >= 195) {
             lbl_1_bss_8E51D = 8;
             sound_se_play(0xA9010400);
@@ -1061,7 +1061,7 @@ void fn_1_14BED0(void) {
     if ((s32)lbl_1_bss_25BA0.unk_0 == 0) {
         obj_9f8 = &lbl_1_bss_9F8[0];
         if (((obj_9f8->pressed.buttons >> 8) & 1) != 0
-            && ((lbl_1_bss_D58.unk_8 >> 12) & 1) == 0) {
+            && ((lbl_1_bss_D58.pressed.buttons >> 12) & 1) == 0) {
             if (lbl_801A66A4 - lbl_1_bss_8E528 >= 0xc3) {
                 lbl_1_bss_8E51D = 8;
                 sound_se_play(0xa9010400);
@@ -1381,7 +1381,7 @@ void fn_1_14C864(void) {
 
     flags = &lbl_1_bss_9F8[0];
     if (((flags->pressed.buttons >> 8) & 1) != 0) {
-        if (((lbl_1_bss_D58.unk_8 >> 12) & 1) == 0) {
+        if (((lbl_1_bss_D58.pressed.buttons >> 12) & 1) == 0) {
             if (lbl_801A66A4 - lbl_1_bss_8E528 >= 0xC3) {
                 lbl_1_bss_8E51D = 8;
                 sound_se_play(0xA9010400);

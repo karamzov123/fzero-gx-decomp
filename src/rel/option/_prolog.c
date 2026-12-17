@@ -221,15 +221,6 @@ typedef struct {
 } PadCfg;
 
 /* fn_4_6720 */
-typedef struct {
-    u16 unk_0;
-    u16 unk_2;
-    u8 pad_4[0x4];
-    u16 trig;    /* 0x08: buttons newly pressed */
-    u8 pad_A[0x6];
-    u16 rep;     /* 0x10: buttons with auto-repeat */
-    u16 unk_12;  /* 0x12: stick directions with auto-repeat */
-} PadInput;
 
 /* fn_4_6720 */
 
@@ -380,7 +371,7 @@ extern u32 lbl_1_bss_980[4];
 extern CalPad lbl_1_bss_9C8[4];
 extern GamePad lbl_1_bss_9F8[4];
 extern PadCfg lbl_1_bss_AA0[4][3];
-extern PadInput lbl_1_bss_D58;
+#include "game/pad_state.h"
 extern StickPoint lbl_1_data_2AC0[4][8];
 extern CalPair lbl_1_data_2B40[4];
 extern StickMax lbl_1_data_2B50[4];
@@ -2385,7 +2376,7 @@ void fn_4_3568(void) {
     case 4:
         type = lbl_1_bss_980[lbl_4_bss_5D];
         if (type & 0x48) {
-            if ((lbl_1_bss_D58.trig >> 8) & 1) {
+            if ((lbl_1_bss_D58.pressed.buttons >> 8) & 1) {
                 sound_se_play(0xA9010100);
                 lbl_4_bss_5A = 0;
             }
@@ -4378,7 +4369,7 @@ void fn_4_6720(void) {
     case 7:
         v = lbl_1_bss_980[lbl_4_bss_118];
         if (v & 0x48) {
-            if (PAD_BIT(lbl_1_bss_D58.trig, 8)) {
+            if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 8)) {
                 sound_se_play(0xA9010100);
                 lbl_4_bss_11B = 0;
             }

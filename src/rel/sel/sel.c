@@ -1154,10 +1154,6 @@ typedef struct fn_10_AE14_Sel {
 } fn_10_AE14_Sel;
 
 /* fn_10_AE14 */
-typedef struct fn_10_AE14_Pad {
-    u8 pad_0[0x2];
-    u16 held;
-} fn_10_AE14_Pad;
 
 /* fn_10_B2C8 */
 typedef struct {
@@ -1650,7 +1646,7 @@ u8 lbl_10_bss_55601;
 extern int fn_1_FA070(void);
 extern int fn_1_FA0BC(int);
 extern void fn_1_12F358(s16);
-extern fn_10_AE14_Pad lbl_1_bss_D58;
+#include "game/pad_state.h"
 extern const char *lbl_1_data_407BC[];
 extern s16 fn_1_152FAC(s16, s16, s16, s16, fn_10_B2C8_Cell *, s16, s16);
 extern s16 fn_1_152A28(s16, s16, s16, fn_10_B2C8_Cell *, s16, s16);
@@ -6495,10 +6491,10 @@ void fn_10_AE14(fn_10_AE14_Cursor *cursor) {
             ((fn_10_AE14_Sel *)&lbl_1_bss_8B3A0.unk_0)->option = WRAP(((fn_10_AE14_Sel *)&lbl_1_bss_8B3A0.unk_0)->option + vdir, 3);
             sound_se_play(0xA9010000);
         }
-        if (((fn_10_AE14_Sel *)&lbl_1_bss_8B3A0.unk_0)->option == 3 && PAD_BIT(lbl_1_bss_D58.held, 8)) {
+        if (((fn_10_AE14_Sel *)&lbl_1_bss_8B3A0.unk_0)->option == 3 && PAD_BIT(lbl_1_bss_D58.held.analog, 8)) {
             ((fn_10_AE14_Sel *)&lbl_1_bss_8B3A0.unk_0)->option = 5;
         }
-        if (((fn_10_AE14_Sel *)&lbl_1_bss_8B3A0.unk_0)->option == 5 && !PAD_BIT(lbl_1_bss_D58.held, 8)) {
+        if (((fn_10_AE14_Sel *)&lbl_1_bss_8B3A0.unk_0)->option == 5 && !PAD_BIT(lbl_1_bss_D58.held.analog, 8)) {
             ((fn_10_AE14_Sel *)&lbl_1_bss_8B3A0.unk_0)->option = 3;
         }
     }

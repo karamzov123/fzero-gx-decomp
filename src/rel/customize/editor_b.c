@@ -30,7 +30,7 @@ typedef struct StickInput {
 } StickInput;
 
 extern StickInput lbl_1_bss_BF0[];
-extern GamePad lbl_1_bss_D58;
+#include "game/pad_state.h"
 extern GamePad lbl_1_bss_9F8[4];
 
 #include "game/game_main.h"

@@ -11,16 +11,6 @@
 /* car_colchg.c: the machine color-change test scene (fze.car_colchg.rel, one translation unit) */
 
 /* one pad's button words: held, trigger and repeat */
-typedef struct PadInput {
-    u16 unk_0;
-    u16 unk_2;
-    u8 pad_4[4];
-    u16 unk_8;
-    u16 unk_A;
-    u8 pad_C[4];
-    u16 unk_10;
-    u16 unk_12;
-} PadInput;
 
 
 
@@ -87,7 +77,7 @@ typedef struct ColchgScene {
     void (*disp)(void);
 } ColchgScene;
 
-extern PadInput lbl_1_bss_D58;
+#include "game/pad_state.h"
 
 #include "game/pad.h"
 #include "game/system_cursor.h"
@@ -207,7 +197,7 @@ void _prolog(void) {
 /* fzgx:begin fn_9_298 */
 void fn_9_298(void) {
     if (fn_1_4C10() == 0) {
-        if (PAD_BIT(lbl_1_bss_D58.unk_8, 12)) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 12)) {
             lbl_1_bss_96A = 0x75;
         }
     }
@@ -259,18 +249,18 @@ void fn_9_454(void) {
 
     if (fn_1_4C10() == 0) {
         delta = 0;
-        if (PAD_BIT(lbl_1_bss_D58.unk_10, 3) || PAD_BIT(lbl_1_bss_D58.unk_12, 3)) {
+        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 3) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 3)) {
             delta = -1;
         }
-        if (PAD_BIT(lbl_1_bss_D58.unk_10, 2) || PAD_BIT(lbl_1_bss_D58.unk_12, 2)) {
+        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 2) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 2)) {
             delta++;
         }
         value = lbl_1_bss_970.unk_4 + delta;
         value = (lbl_1_bss_970.unk_4 = (value > 0x73) ? 0x73 : ((value < 0x73) ? 0x73 : value));
-        if (PAD_BIT(lbl_1_bss_D58.unk_8, 8)) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 8)) {
             lbl_1_bss_96A = value;
         }
-        if (PAD_BIT(lbl_1_bss_D58.unk_8, 9)) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 9)) {
             lbl_1_bss_96A = 0x75;
         }
     }
@@ -301,14 +291,14 @@ void fn_9_5D8(void) {
     s8 delta;
 
     if (fn_1_4C10() == 0) {
-        if (PAD_BIT(lbl_1_bss_D58.unk_8, 9)) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 9)) {
             lbl_1_bss_96A = 0x72;
         }
         delta = 0;
-        if (PAD_BIT(lbl_1_bss_D58.unk_10, 0) || PAD_BIT(lbl_1_bss_D58.unk_12, 0)) {
+        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 0) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 0)) {
             delta = -1;
         }
-        if (PAD_BIT(lbl_1_bss_D58.unk_10, 1) || PAD_BIT(lbl_1_bss_D58.unk_12, 1)) {
+        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 1) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 1)) {
             delta++;
         }
         if (delta != 0) {
@@ -316,7 +306,7 @@ void fn_9_5D8(void) {
             lbl_9_bss_8->car = value > 40 ? 0 : value < 0 ? 40 : value;
         }
         entries = lbl_1_data_1FB6C[lbl_9_bss_8->car];
-        if (PAD_BIT(lbl_1_bss_D58.unk_8, 8) && entries->id != -1) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 8) && entries->id != -1) {
             lbl_1_bss_96A = 0x76;
         }
     }
@@ -352,19 +342,19 @@ void fn_9_7DC(void) {
 
     entries = lbl_1_data_1FB6C[lbl_9_bss_8->car];
     if (fn_1_4C10() == 0) {
-        if (PAD_BIT(lbl_1_bss_D58.unk_8, 8)) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 8)) {
             lbl_1_bss_96A = 0x77;
         }
-        if (PAD_BIT(lbl_1_bss_D58.unk_8, 9)) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 9)) {
             lbl_1_bss_96A = 0x73;
         }
         change = 0;
         // Direct polling of the button-edge reads and the second button-edge source.
-        if (PAD_BIT(lbl_1_bss_D58.unk_10, 0) || PAD_BIT(lbl_1_bss_D58.unk_12, 0)) {
+        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 0) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 0)) {
             change = -1;
         }
         // Direct polling of the button-edge reads and the second button-edge source.
-        if (PAD_BIT(lbl_1_bss_D58.unk_10, 1) || PAD_BIT(lbl_1_bss_D58.unk_12, 1)) {
+        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 1) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 1)) {
             change++;
         }
         if (change != 0) {
@@ -443,16 +433,16 @@ void fn_9_AF0(void) {
     u8 shift;
 
     if (fn_1_4C10() == 0) {
-        if (PAD_BIT(lbl_1_bss_D58.unk_8, 9)) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 9)) {
             lbl_1_bss_96A = 0x76;
         }
         delta = 0;
         step = 0;
         entries = lbl_1_data_1FB6C[lbl_9_bss_8->car];
-        if (PAD_BIT(lbl_1_bss_D58.unk_10, 3) || PAD_BIT(lbl_1_bss_D58.unk_12, 3)) {
+        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 3) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 3)) {
             delta = -1;
         }
-        if (PAD_BIT(lbl_1_bss_D58.unk_10, 2) || PAD_BIT(lbl_1_bss_D58.unk_12, 2)) {
+        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 2) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 2)) {
             delta++;
         }
         if (delta != 0) {
@@ -461,10 +451,10 @@ void fn_9_AF0(void) {
         }
         color = entries[lbl_9_bss_8->color].color;
         chan = colchg_unpack_color(rgb, color);
-        if (PAD_BIT(lbl_1_bss_D58.unk_10, 0) || PAD_BIT(lbl_1_bss_D58.unk_12, 0)) {
+        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 0) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 0)) {
             step = -1;
         }
-        if (PAD_BIT(lbl_1_bss_D58.unk_10, 1) || PAD_BIT(lbl_1_bss_D58.unk_12, 1)) {
+        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 1) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 1)) {
             step++;
         }
         if (step != 0) {
@@ -509,21 +499,21 @@ void fn_9_E4C(void) {
     s32 value;
 
     if (fn_1_4C10() == 0) {
-        if (PAD_BIT(lbl_1_bss_D58.unk_8, 9)) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 9)) {
             lbl_1_bss_96A = 0x72;
         }
         change = 0;
-        if (PAD_BIT(lbl_1_bss_D58.unk_10, 0) || PAD_BIT(lbl_1_bss_D58.unk_12, 0)) {
+        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 0) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 0)) {
             change = -1;
         }
-        if (PAD_BIT(lbl_1_bss_D58.unk_10, 1) || PAD_BIT(lbl_1_bss_D58.unk_12, 1)) {
+        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 1) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 1)) {
             change++;
         }
         if (change != 0) {
             value = lbl_9_bss_8->car + change;
             lbl_9_bss_8->car = value > 40 ? 0 : value < 0 ? 40 : value;
         }
-        if (PAD_BIT(lbl_1_bss_D58.unk_8, 8)) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 8)) {
             lbl_1_bss_96A = 0x76;
         }
     }
@@ -550,7 +540,7 @@ void colchg_save_init(void) {
 /* fzgx:begin fn_9_FD0 */
 void fn_9_FD0(void) {
     if (fn_1_4C10() == 0) {
-        if (PAD_BIT(lbl_1_bss_D58.unk_8, 9)) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 9)) {
             lbl_1_bss_968 = 10;
         }
     }
@@ -579,10 +569,10 @@ void fn_9_1054(void) {
 void fn_9_10BC(void) {
     if (fn_1_4C10() == 0) {
         lbl_1_bss_96A = 0x73;
-        if (PAD_BIT(lbl_1_bss_D58.unk_8, 9)) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 9)) {
             lbl_1_bss_96A = 0x72;
         }
-        if (PAD_BIT(lbl_1_bss_D58.unk_8, 8)) {
+        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 8)) {
             lbl_1_bss_96A = 0x76;
         }
     }
@@ -675,7 +665,7 @@ void colchg_selcar_disp(ColchgCar *cars) {
     fn_1_4955C(1.0f, 1.0f);
     fn_1_4955C(1.0f, 1.0f);
     fn_1_4AE0C("(%2d)\n", lbl_9_bss_8->car);
-    if (PAD_BIT(lbl_1_bss_D58.unk_0, 8) && entries->id == -1) {
+    if (PAD_BIT(lbl_1_bss_D58.held.buttons, 8) && entries->id == -1) {
         /* "this machine cannot change color" */
         fn_1_4AE0C("\x82\xB1\x82\xCC\x82\xAD\x82\xE9\x82\xDC\x82\xCD\x83J\x83\x89\x81[\x83`\x83" "F\x83\x93\x83W\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\n");
     }

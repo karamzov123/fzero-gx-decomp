@@ -278,7 +278,7 @@ extern u32 ARQGetChunkSize(void);
 extern void GXSetTevColor(u32, FontColor);
 extern int vsprintf(char *buf, const char *format, __va_list args);
 extern u16 lbl_1_bss_96A;
-extern u16 lbl_1_bss_D58[12];
+#include "game/pad_state.h"
 extern u8 __ctype_map[];
 extern void mathutil_mtxA_rotate_z(s16);
 extern void qsort(void *, size_t, size_t, int (*)(const void *, const void *));
@@ -2852,7 +2852,7 @@ void fn_1_4BD48(void) {
 }
 
 void fn_1_4BD4C(u32 unused0, u32 unused1, u32 unused2) {
-    u16 *p_d58;
+    GamePad *p_d58;
     s32 page_size;
     FontInfo *elem;
     s32 cols;
@@ -2875,14 +2875,14 @@ void fn_1_4BD4C(u32 unused0, u32 unused1, u32 unused2) {
     }
 
     prev_unk_0 = sp30->font;
-    p_d58 = lbl_1_bss_D58;
+    p_d58 = &lbl_1_bss_D58;
 
-    if (((p_d58[8] >> 1) & 1) != 0) {
+    if (((p_d58->repeat.buttons >> 1) & 1) != 0) {
         if ((s8)++sp30->font > 43) {
             sp30->font = 0;
         }
     }
-    if ((p_d58[8] & 1) != 0) {
+    if ((p_d58->repeat.buttons & 1) != 0) {
         if ((s8)--sp30->font < 0) {
             sp30->font = 43;
         }
@@ -2905,12 +2905,12 @@ void fn_1_4BD4C(u32 unused0, u32 unused1, u32 unused2) {
         page_size = cols * rows;
         prev_unk_4 = sp30->page;
         max_page = ((s32 *)&lbl_1_bss_40BBC)[sp30->font] / page_size;
-        if (((p_d58[8] >> 2) & 1) != 0) {
+        if (((p_d58->repeat.buttons >> 2) & 1) != 0) {
             if ((s8)++sp30->page > max_page) {
                 sp30->page = 0;
             }
         }
-        if (((p_d58[8] >> 3) & 1) != 0) {
+        if (((p_d58->repeat.buttons >> 3) & 1) != 0) {
             if ((s8)--sp30->page < 0) {
                 sp30->page = max_page;
             }
@@ -2929,23 +2929,23 @@ void fn_1_4BD4C(u32 unused0, u32 unused1, u32 unused2) {
         count = elem->last + 1;
     }
 
-    if (((lbl_1_bss_D58[9] >> 5) & 1) != 0) {
+    if (((lbl_1_bss_D58.repeat.analog >> 5) & 1) != 0) {
         if (++sp30->cursor > count - 1) {
             sp30->cursor = 0;
         }
     }
-    if (((lbl_1_bss_D58[9] >> 4) & 1) != 0) {
+    if (((lbl_1_bss_D58.repeat.analog >> 4) & 1) != 0) {
         if (--sp30->cursor < 0) {
             sp30->cursor = count - 1;
         }
     }
-    if (((lbl_1_bss_D58[9] >> 6) & 1) != 0) {
+    if (((lbl_1_bss_D58.repeat.analog >> 6) & 1) != 0) {
         sp30->cursor += cols;
         if (sp30->cursor > count - 1) {
             sp30->cursor %= cols;
         }
     }
-    if (((lbl_1_bss_D58[9] >> 7) & 1) != 0) {
+    if (((lbl_1_bss_D58.repeat.analog >> 7) & 1) != 0) {
         sp30->cursor -= cols;
         if (sp30->cursor < 0) {
             sp30->cursor = (sp30->cursor % cols) + ((count - 1) / cols + 1) * cols;
@@ -2962,17 +2962,17 @@ void fn_1_4BD4C(u32 unused0, u32 unused1, u32 unused2) {
     }
 
     if (elem->image == -1) {
-        if (((lbl_1_bss_D58[4] >> 10) & 1) != 0) {
+        if (((lbl_1_bss_D58.pressed.buttons >> 10) & 1) != 0) {
             sp30->bold ^= 1;
         }
-        if (((lbl_1_bss_D58[4] >> 11) & 1) != 0) {
+        if (((lbl_1_bss_D58.pressed.buttons >> 11) & 1) != 0) {
             if ((s8)++sp30->style == 6) {
                 sp30->style = 0;
             }
         }
     }
 
-    if (((lbl_1_bss_D58[4] >> 12) & 1) != 0) {
+    if (((lbl_1_bss_D58.pressed.buttons >> 12) & 1) != 0) {
         lbl_1_bss_96A = 52;
     }
 

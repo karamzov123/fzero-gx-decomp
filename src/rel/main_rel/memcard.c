@@ -9634,7 +9634,7 @@ typedef void (*MemcardChannelFunc)(fn_1_B4AC0_Channel *);
 
 /* VIEWS */
 #define lbl_1_bss_718B2 (*(u8 *)&lbl_1_bss_718B2)
-#define MC_ALL_PADS (*(GamePad *)&lbl_1_bss_D58) /* every port's buttons ORed */
+#define MC_ALL_PADS lbl_1_bss_D58 /* every port's buttons ORed */
 
 /* Puts `val`, rotated left by `rot`, into bits mb..me of `reg`.
  * WARNING: compiler-diff device, not original code. Super Monkey Ball's game code uses no such intrinsic. Retail inserts each field into a

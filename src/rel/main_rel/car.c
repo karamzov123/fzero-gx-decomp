@@ -1933,17 +1933,6 @@ typedef struct Fn9012CCar {
 
 
 /* fn_1_9012C */
-typedef struct Fn9012CPad {
-    u16 unk_0;
-    u16 unk_2;
-    u8 pad_4[0x4];
-    u16 unk_8;
-    u16 unk_A;
-    u8 pad_C[0x4];
-    u16 unk_10;
-    u16 unk_12;
-    u8 pad_14[0x4];
-} Fn9012CPad;
 
 
 /* fn_1_913FC */
@@ -2729,7 +2718,7 @@ extern u8 lbl_1_bss_8CA28;
 #include "game/story_progress.h"
 extern struct fn_1_83858_lbl_1_bss_A88 lbl_1_bss_A88;
 extern struct fn_1_83858_lbl_1_bss_CC0 lbl_1_bss_CC0;
-extern Fn9012CPad lbl_1_bss_D58;
+#include "game/pad_state.h"
 extern struct fn_1_83858_lbl_1_bss_D70 lbl_1_bss_D70;
 extern BurnerColorDef **lbl_1_data_2A8D8[];
 extern f32 lbl_8006D188(s16);
@@ -10804,7 +10793,7 @@ void fn_1_8CC04(CarDbgObj *obj, s8 sel, s16 x, s16 y, u32 value, f32 scale) {
     cx = (x - 320.0f) / 320.0f;
     cy = (y - 240.0f) / 240.0f;
 
-    rect.flag = (lbl_1_bss_D58.unk_0 >> 11) & 1;
+    rect.flag = (lbl_1_bss_D58.held.buttons >> 11) & 1;
     fn_80008BEC((void *)&rect, 0, sizeof(rect));
     fn_80008BA8(&rect.value, &value, 4);
     sel = (sel < obj->count - 1) ? sel : obj->count - 1;

@@ -54,7 +54,6 @@ typedef struct {
     u32 unk_28; u32 unk_2C;
 } Obj_1_bss_85250;
 
-typedef struct { u8 pad_0[0x8]; u16 unk_8; u8 pad_A[0xE]; } Obj_1_bss_D58_Cloth;
 typedef struct { u8 pad_0[0x20]; void *unk_20; } Obj_1_bss_38454_Sub;
 typedef struct { u8 pad_0[0x8]; Obj_1_bss_38454_Sub *unk_8; } Obj_1_bss_38454_Cloth;
 
@@ -67,7 +66,7 @@ typedef Vec3 fn_1_102750_Vec;
 typedef struct { u8 pad_0[0x10]; fn_1_102750_Vec unk_10; } fn_1_102750_Camera;
 typedef Vec3 fn_1_102C08_Vec;
 
-extern Obj_1_bss_D58_Cloth lbl_1_bss_D58;
+#include "game/pad_state.h"
 extern Obj_1_bss_38454_Cloth *lbl_1_bss_38454;
 extern f32 lbl_1_bss_BF0[32];
 #include "game/game_main.h"
@@ -192,17 +191,6 @@ u32 unk_2C;
 } fn_1_10161C_Obj_1_bss_85250;
 
 
-typedef struct {
-u16 unk_0;
-u16 unk_2;
-u8 pad_4[0x4];
-u16 unk_8;
-u16 unk_A;
-u8 pad_C[0x4];
-u16 unk_10;
-u16 unk_12;
-u8 pad_14[0x4];
-} fn_1_10161C_Obj_1_bss_D58;
 
 
 
@@ -235,10 +223,6 @@ s32 unk_14;
 fn_1_10161C_CasEntry *unk_18;
 u32 unk_1C;
 } CasState;
-typedef struct {
-u8 pad_0[0x8];
-u16 unk_8;
-} CasInput;
 void fn_1_10161C(void) {
 CasState *st = &(*((CasState *)&(*((fn_1_10161C_Obj_1_bss_85250 *)&lbl_1_bss_85250))));
 CasObj *obj;
@@ -248,10 +232,10 @@ if (obj == ((void *)0) ) {
 return;
 }
 mtx = (CasMtx *)fn_80077B14(obj);
-if (((*((CasInput *)&(*((fn_1_10161C_Obj_1_bss_D58 *)&lbl_1_bss_D58)))).unk_8 >> 4) & 1) {
+if ((lbl_1_bss_D58.pressed.buttons >> 4) & 1) {
 st->unk_0 ^= 1;
 }
-if (((*((CasInput *)&(*((fn_1_10161C_Obj_1_bss_D58 *)&lbl_1_bss_D58)))).unk_8 >> 3) & 1) {
+if ((lbl_1_bss_D58.pressed.buttons >> 3) & 1) {
 st->unk_14 = ((u32)st->unk_14 + 4) % 3;
 if (obj->unk_4 & 0x10) {
 u32 i;
@@ -264,7 +248,7 @@ mtx[st->unk_18[i].unk_4[j]].v = st->unk_18[i].unk_10;
 { CasVec z = { 0.0f, 0.0f, 0.0f }; st->unk_18[i].unk_34 = z; }
 }
 }
-} else if (((*((CasInput *)&(*((fn_1_10161C_Obj_1_bss_D58 *)&lbl_1_bss_D58)))).unk_8 >> 2) & 1) {
+} else if ((lbl_1_bss_D58.pressed.buttons >> 2) & 1) {
 st->unk_14 = ((u32)st->unk_14 + 2) % 3;
 if (obj->unk_4 & 0x10) {
 u32 i;
@@ -307,7 +291,7 @@ void fn_1_1018BC(void) {
     if (table == NULL) {
         return;
     }
-    if (PAD_BIT(lbl_1_bss_D58.unk_8, 0) || PAD_BIT(lbl_1_bss_D58.unk_8, 1)) {
+    if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 0) || PAD_BIT(lbl_1_bss_D58.pressed.buttons, 1)) {
         return;
     }
     model = table->unk_8[st->unk_4 * 2];

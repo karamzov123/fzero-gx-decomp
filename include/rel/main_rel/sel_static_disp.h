@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_SEL_STATIC_DISP_H
 
 #include "types.h"
+#include "game/pad.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/rank_entries.h"
 
@@ -65,21 +66,7 @@ typedef struct {
 extern Obj_1_bss_25BA0 lbl_1_bss_25BA0;
 
 // lbl_1_bss_D58: .bss size 0x18, 6 refs from sel_static_disp.c
-#ifndef FZGX_TYPEDEF_Obj_1_bss_D58
-#define FZGX_TYPEDEF_Obj_1_bss_D58
-typedef struct {
-    u16 unk_0;  // 4 loads, 0 stores
-    u16 unk_2;  // 1 loads, 0 stores
-    u8 pad_4[0x4];
-    u16 unk_8;  // 24 loads, 0 stores
-    u16 unk_A;  // 3 loads, 0 stores
-    u8 pad_C[0x4];
-    u16 unk_10;  // 18 loads, 0 stores
-    u16 unk_12;  // 4 loads, 0 stores
-    u8 pad_14[0x4];
-} Obj_1_bss_D58;
-#endif
-extern Obj_1_bss_D58 lbl_1_bss_D58;
+extern GamePad lbl_1_bss_D58;
 
 // lbl_1_data_2BD54: .data size 0xA68, 5 refs from sel_static_disp.c
 extern u8 lbl_1_data_2BD54[0xA68];

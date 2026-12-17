@@ -2636,21 +2636,10 @@ typedef struct {
     Obj_1_bss_7EFD8_At40 *unk_40;  // 50 loads, 0 stores
 } Obj_1_bss_7EFD8;
 // lbl_1_bss_D58: .bss size 0x18, 2 refs from game.c
-typedef struct {
-    u16 unk_0;  // 4 loads, 0 stores
-    u16 unk_2;  // 1 loads, 0 stores
-    u8 pad_4[0x4];
-    u16 unk_8;  // 24 loads, 0 stores
-    u16 unk_A;  // 3 loads, 0 stores
-    u8 pad_C[0x4];
-    u16 unk_10;  // 18 loads, 0 stores
-    u16 unk_12;  // 4 loads, 0 stores
-    u8 pad_14[0x4];
-} Obj_1_bss_D58;
 // lbl_1_data_3D544: .data size 0x10, referenced by 26 functions, shape {'object': 9}
 extern Obj_1_bss_7EFD8 lbl_1_bss_7EFD8;
 extern u32 lbl_1_bss_7F04C;
-extern Obj_1_bss_D58 lbl_1_bss_D58;
+#include "game/pad_state.h"
 extern u32 lbl_1_data_3D544[4];
 
 extern u8 lbl_1_data_644B;
@@ -7523,7 +7512,7 @@ void fn_1_36B10(void)
      * the same place. The first bit is retail's. The second test (bit 11 of the pressed buttons, the pair camera_c.c
      * uses for its debug views) is not recoverable: any bit of the pressed word gives the same code, and an empty body
      * alone is deleted by the compiler, so a second one-bit test is what keeps the first alive. */
-    if (PAD_BIT(lbl_1_bss_D58.unk_0, 10) && PAD_BIT(lbl_1_bss_D58.unk_8, 11)) {
+    if (PAD_BIT(lbl_1_bss_D58.held.buttons, 10) && PAD_BIT(lbl_1_bss_D58.pressed.buttons, 11)) {
     }
     if (lbl_1_bss_50E8 != -1) {
         if (lbl_1_bss_50E8 == 0x24) {
@@ -9476,7 +9465,7 @@ void fn_1_3E670(void) {
 
 void fn_1_3E6D8(void)
 {
-    if (!lbl_1_bss_25BA0 && ((lbl_1_bss_D58.unk_8 >> 8) & 1)) {
+    if (!lbl_1_bss_25BA0 && ((lbl_1_bss_D58.pressed.buttons >> 8) & 1)) {
         fn_1_304A8();
     }
 }

@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way) */
 #include "types.h"
+#include "game/pad_state.h"
 #include "dol/mem_util.h"
 #include "version.h"
 #include "dolphin/types.h"
@@ -43,19 +44,6 @@ typedef struct InputPad {
     u8 analogB;
     s8 err;
 } InputPad;
-
-typedef struct InputButtons {
-    u16 button;
-    u16 unk_2;
-} InputButtons;
-
-typedef struct InputPortButtons {
-    InputButtons unk_0;
-    InputButtons unk_4;
-    InputButtons unk_8;
-    InputButtons unk_C;
-    InputButtons unk_10;
-} InputPortButtons;
 
 typedef struct InputControl {
     u8 unk_0;
@@ -194,7 +182,7 @@ u8 lbl_1_bss_CC0[4] __attribute__((aligned(8)));
 static u8 lbl_1_bss_CC4[4][13];
 static u8 lbl_1_bss_CF8[4][12];
 static u8 lbl_1_bss_D28[4][12];
-InputPortButtons lbl_1_bss_D58 __attribute__((aligned(8)));
+GamePad lbl_1_bss_D58 __attribute__((aligned(8)));
 static u8 lbl_1_bss_D6C;
 u8 lbl_1_bss_D70[8] __attribute__((aligned(8)));
 
@@ -657,7 +645,7 @@ static const u8 lbl_1_rodata_CC[10][3] = {
 /* per port: the button words and the stick bytes */
 static void input_update_buttons(void) {
     InputPad *pad;
-    InputPortButtons *buttons;
+    GamePad *buttons;
     InputPortAxes *stick;
     u32 port;
 
@@ -666,17 +654,17 @@ static void input_update_buttons(void) {
     PADClamp(lbl_1_bss_998);
 
     pad = lbl_1_bss_998;
-    buttons = ((InputPortButtons *)lbl_1_bss_9F8);
+    buttons = lbl_1_bss_9F8;
     stick = ((InputPortAxes *)&lbl_1_bss_A48);
     for (port = 0; port < 4; port++) {
-        buttons->unk_4 = buttons->unk_0;
-        buttons->unk_0.button = pad->button;
-        buttons->unk_8.button = buttons->unk_0.button & ~buttons->unk_4.button;
-        buttons->unk_C.button = buttons->unk_4.button & ~buttons->unk_0.button;
-        fn_1_1C00((const u8 *)pad, buttons->unk_4.unk_2, &buttons->unk_0.unk_2);
+        buttons->prev = buttons->held;
+        buttons->held.buttons = pad->button;
+        buttons->pressed.buttons = buttons->held.buttons & ~buttons->prev.buttons;
+        buttons->released.buttons = buttons->prev.buttons & ~buttons->held.buttons;
+        fn_1_1C00((const u8 *)pad, buttons->prev.analog, &buttons->held.analog);
         stick->unk_8 = stick->unk_0;
-        buttons->unk_8.unk_2 = buttons->unk_0.unk_2 & ~buttons->unk_4.unk_2;
-        buttons->unk_C.unk_2 = buttons->unk_4.unk_2 & ~buttons->unk_0.unk_2;
+        buttons->pressed.analog = buttons->held.analog & ~buttons->prev.analog;
+        buttons->released.analog = buttons->prev.analog & ~buttons->held.analog;
         stick->unk_0.stickX = pad->stickX;
         stick->unk_0.stickY = pad->stickY;
         stick->unk_0.substickX = pad->substickX;
@@ -878,7 +866,7 @@ static inline BOOL button_combo(u16 *state, InputAxes *axes, u16 flags) {
 
 void fn_1_21E4(InputAxes *axes) {
     u32 i;
-    InputPortButtons *buttons;
+    GamePad *buttons;
     InputAxes *out;
     InputControl *control;
     InputPad *pad;
@@ -890,7 +878,7 @@ void fn_1_21E4(InputAxes *axes) {
     }
     out = axes;
     pad = lbl_1_bss_9C8;
-    buttons = ((InputPortButtons *)lbl_1_bss_9F8);
+    buttons = lbl_1_bss_9F8;
     control = ((InputControl *)&lbl_1_bss_A88);
     for (i = 0; i < 4; i++, pad++, buttons++, control++, out++) {
         if (pad->err == -1) {
@@ -929,29 +917,29 @@ void fn_1_21E4(InputAxes *axes) {
             cfg = &lbl_1_rodata_80;
             break;
         }
-        control->unk_4 = fn_1_1DF0(&buttons->unk_0.button, (s8 *)out, cfg->unk_8);
-        control->unk_5 = fn_1_1DF0(&buttons->unk_0.button, (s8 *)out, cfg->unk_C);
-        control->unk_1 = fn_1_1FE8(&buttons->unk_0.button, (struct fn_1_1FE8_Arg1 *)out, cfg->unk_0, control->unk_1);
-        control->unk_3 = fn_1_1FE8(&buttons->unk_0.button, (struct fn_1_1FE8_Arg1 *)out, cfg->unk_2, control->unk_3);
-        control->unk_2 = fn_1_1FE8(&buttons->unk_0.button, (struct fn_1_1FE8_Arg1 *)out, cfg->unk_4, control->unk_2);
+        control->unk_4 = fn_1_1DF0(&buttons->held.buttons, (s8 *)out, cfg->unk_8);
+        control->unk_5 = fn_1_1DF0(&buttons->held.buttons, (s8 *)out, cfg->unk_C);
+        control->unk_1 = fn_1_1FE8(&buttons->held.buttons, (struct fn_1_1FE8_Arg1 *)out, cfg->unk_0, control->unk_1);
+        control->unk_3 = fn_1_1FE8(&buttons->held.buttons, (struct fn_1_1FE8_Arg1 *)out, cfg->unk_2, control->unk_3);
+        control->unk_2 = fn_1_1FE8(&buttons->held.buttons, (struct fn_1_1FE8_Arg1 *)out, cfg->unk_4, control->unk_2);
         control->unk_0 = 0;
-        if (button_held(&buttons->unk_0.button, cfg->unk_10)) {
+        if (button_held(&buttons->held.buttons, cfg->unk_10)) {
             control->unk_0 |= 0x80;
         }
-        if (button_held(&buttons->unk_0.button, cfg->unk_14)) {
+        if (button_held(&buttons->held.buttons, cfg->unk_14)) {
             control->unk_0 |= 0x20;
         }
-        if (button_held(&buttons->unk_0.button, cfg->unk_18)) {
+        if (button_held(&buttons->held.buttons, cfg->unk_18)) {
             control->unk_0 |= 0x40;
         }
-        dir = button_direction(&buttons->unk_0.button, cfg->unk_6);
+        dir = button_direction(&buttons->held.buttons, cfg->unk_6);
         if (dir > 0) {
             control->unk_0 |= 0x01;
         }
         if (dir < 0) {
             control->unk_0 |= 0x02;
         }
-        if (button_combo(&buttons->unk_0.button, out, cfg->unk_2)) {
+        if (button_combo(&buttons->held.buttons, out, cfg->unk_2)) {
             control->unk_0 |= 0x10;
         }
     }
@@ -1231,19 +1219,19 @@ void fn_1_3308(void) {
     fn_1_2F04();
 
     /* .bss 0xD58: every connected port's button words ORed */
-    fn_80008BEC((&lbl_1_bss_D58), 0, sizeof(InputPortButtons));
+    fn_80008BEC((&lbl_1_bss_D58), 0, sizeof(GamePad));
     {
-        InputPortButtons *buttons;
+        GamePad *buttons;
         u32 port;
         u32 k;
 
-        buttons = ((InputPortButtons *)lbl_1_bss_9F8);
+        buttons = lbl_1_bss_9F8;
         for (port = 0; port < 4; port++) {
             if (raw->err != -1) {
                 /* held, previous, pressed, released, unk_10 */
                 for (k = 0; k < 5; k++) {
-                    ((&lbl_1_bss_D58.unk_0))[k].button |= (&buttons->unk_0)[k].button;
-                    ((&lbl_1_bss_D58.unk_0))[k].unk_2 |= (&buttons->unk_0)[k].unk_2;
+                    ((&lbl_1_bss_D58.held))[k].buttons |= (&buttons->held)[k].buttons;
+                    ((&lbl_1_bss_D58.held))[k].analog |= (&buttons->held)[k].analog;
                 }
             }
             raw++;
