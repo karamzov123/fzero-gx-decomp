@@ -38,17 +38,19 @@ Preserve dirty user checkouts through isolated worktrees.
 
 These machine-specific notes are local-only; exclude them from upstream PRs.
 
-Run MWCC/Wibo inside `org.gnome.Sdk//51` with per-run `--devel --allow=multiarch`
-permissions, home and `/tmp` filesystem access, and Ninja available on `PATH`.
-The multiarch permission is required here for Wibo's x86 thread setup. Do not
-change persistent Flatpak overrides. Retain the existing verifier/build locks
-when invoking configure, Ninja, or DTK.
+Use `tools/sdk_run.sh` to run MWCC/Wibo, Ninja, `tools/consolidate/gate.sh`,
+`tools/pr_branch.sh --no-push`, or `tools/fleet_integrator.py once` inside
+`org.gnome.Sdk//51` (`--command=sh --devel --allow=multiarch --share=network`
+with home/`/tmp` mounts and host `uv` on `PATH`). The multiarch permission is
+required for Wibo's x86 thread setup; do not change persistent Flatpak overrides.
+Retain the existing verifier/build locks when invoking configure, Ninja, or DTK.
 
-If the approved publisher passes its committed-snapshot gate inside the SDK but
-cannot authenticate its push, retry `python3 tools/fleet_integrator.py once` on
-the host, where Git credentials are available. The publisher reuses its receipt
-only for the exact verified SHA and gate version. Never edit the receipt, bypass
-verification, or substitute a direct `main` push.
+If `tools/sdk_run.sh python3 tools/fleet_integrator.py once` passes its
+committed-snapshot gate inside the SDK but cannot authenticate its push, retry
+`python3 tools/fleet_integrator.py once` on the host, where Git credentials are
+available. The publisher reuses its receipt only for the exact verified SHA and
+gate version. Never edit the receipt, bypass verification, or substitute a direct
+`main` push.
 
 ## Standing delivery authorization and target (owner, 2026-11-14)
 

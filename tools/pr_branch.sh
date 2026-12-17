@@ -8,7 +8,7 @@
 # (orig/ and the downloaded build tools linked in): USA configure + ninja, dtk shasum 16/16,
 # fzgx lint, Japan/PAL configure. Prints the verified SHA; the worktree is removed on exit.
 set -euo pipefail
-FORK_ONLY='^(AGENTS\.md|CLAUDE\.md|docs/FLEET\.md|docs/MANUAL\.md|docs/AGENT_REFERENCE\.md|tools/fleet_integrator\.py|tools/pr_branch\.sh|tools/sync_upstream\.sh|\.github/workflows/build\.yml)$'
+FORK_ONLY='^(AGENTS\.md|CLAUDE\.md|docs/FLEET\.md|docs/MANUAL\.md|docs/AGENT_REFERENCE\.md|tools/fleet_integrator\.py|tools/pr_branch\.sh|tools/sdk_run\.sh|tools/sync_upstream\.sh|\.github/workflows/build\.yml)$'
 
 push=1
 [ "${1:-}" = "--no-push" ] && { push=0; shift; }

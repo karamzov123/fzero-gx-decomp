@@ -18,22 +18,11 @@ three metrics: matched, natural C, devices remaining. Stand-ins for functions th
 (`LOST CODE`, docs/LOST_CODE.md) are not devices (owner, 2026-12-17; the practice of TWW, SMS, MKDD and others):
 they are counted apart and replaced when evidence for the original appears.
 
-**The active goal is a recompilable USA (GFZE01) reconstruction (owner, 2026-11-20):** source from
-which anyone could create a recompilation/port of the game for any platform (as a third party
-did for the Melee decomp), while the same tree keeps rebuilding all 16 retail executables byte for
-byte. We do not write the port. The definition above is part of it; the scope adds TU fidelity,
-typed data ownership, no build-system-only constructs, a clean platform boundary and portable game
-C. See `docs/RECOMPILATION_SCOPE.md` (requirements R1-R7, measured baseline, work order). **Work
-order: TU map (DOL first) -> TU collapse -> data ownership**, then platform boundary/portability,
-with devices, natural C and naming continuing alongside. F-Zero AX (`GFZJ8P`, owner-supplied) is a
-reference input for TU boundaries and names only (its debug `fzD.*.rel` modules pair 123 function
-names with source files); never commit or copy its bytes. All 16 targets already link
-byte-exactly; that milestone is not completion. The owner
-gives standing authorization to commit and publish every verified progress batch without asking
-again, through the approved `tools/fleet_integrator.py` publisher and its unchanged gates. Preserve dirty
-user checkouts and independently read back the exact published SHA. Any agent may pull and merge open PRs unless the owner says otherwise (owner, 2026-11-27): merge each PR
-as a `--no-ff` commit, pass the three-region build, `dtk shasum` and lint, then publish through the
-publisher. See AGENTS.md and PROJECT_MEMORY.md for the durable delivery contract.
+**Active scope (owner, 2026-11-20):** recompilable USA (`GFZE01`) reconstruction (R1–R7 in
+`docs/RECOMPILATION_SCOPE.md`, work order: TU map → TU collapse → data ownership → platform
+boundary & portable game C, with devices/natural C/naming alongside) while keeping all 16 retail
+executables byte-identical. Standing delivery, PR merge, local SDK/publisher, and permanent
+source-import (`nkhoit`) policies live in `AGENTS.md` and `PROJECT_MEMORY.md`.
 
 Two metrics, and the difference between them matters:
 
@@ -64,19 +53,6 @@ Read the one that matches the work before starting it:
 - **Upstream sync** → `tools/sync_upstream.sh`. This fork restructured `CLAUDE.md`/`AGENTS.md`:
   on a conflict there keep the fork's file and port upstream's new lines (the script writes them to
   `.fzgx/sync/*.upstream.diff`) into `docs/AGENT_REFERENCE.md` or, for owner rules, `CLAUDE.md`.
-
-## Permanent source-import policy (owner, 2026-10-26)
-
-Do not directly harvest, cherry-pick or manually copy further work from **nkhoit**
-(the owner's "nkoit"), including cached candidates, tools, data and repair recipes,
-or indirect copies through another fork. Do not fetch its refs for direct imports.
-The owner will still use this contributor's work **through pull requests**; that
-workflow and maintaining already-accepted work remain allowed, and agents may merge its PRs
-under the general PR rule above (owner, 2026-11-27). Keep existing landed work and attribution;
-no rollback was requested. Independent **deltawave784** contributions remain allowed
-under the normal gates. The direct-import restriction is permanent unless the owner
-explicitly changes it. See `PROJECT_MEMORY.md` and `docs/SOURCE_IMPORT_POLICY.md`.
-Historical fork reports in `docs/AGENT_REFERENCE.md` do not override this policy.
 
 ## Setup (once)
 
@@ -121,14 +97,11 @@ Rules that hold for everyone:
 ## Layout
 
 - `config/GFZE01/` — dtk config, per-module `symbols.txt`/`splits.txt`, `units.json` (generated units, read by `configure.py`).
-- `src/rel/<module>/<tu>.c` — one file per recovered translation unit, functions in retail
-  order as blocks between `/* fzgx:begin NAME */ … /* fzgx:end NAME */` markers (tooling-owned;
-  never hand-edit the markers). Every block is compiled as its own generated unit
-  (`build/GFZE01/gen/…`, one split range per function) so the link and the oracle stay per
-  function; `fzgx tu-check rel/<module>/<tu>.c` compiles the whole file as one unit (the goal
-  state). Agents edit private work copies under `.fzgx/work/`; `submit` splices a block in.
-  `src/dol/` and modules without a TU map keep one file per function (`fzgx tu-migrate --module M`
-  converts a module once `tus.json` exists).
-- `include/` — shared headers (generated per module/TU; see readability tooling).
+- `src/dol/` and `src/rel/<module>/<tu>.c` — collapsed translation units (one source file per
+  retail TU, compiled as one unit with zero `noprologue` blocks or pool primers). Functions in
+  REL TUs stay delimited by `/* fzgx:begin NAME */ … /* fzgx:end NAME */` markers (tooling-owned;
+  never hand-edit the markers) so matcher claims/submits can still address individual functions.
+- `include/` — hand-owned shared interface headers (`include/game/`, `include/dol/`, `include/dolphin/`,
+  `include/sofdec/`) plus generated per-TU headers under `include/rel/`.
 - `tools/fzgx/` — ledger, carve, oracle, context, lint; `tools/linecrypt.py`, `tools/avlz.py`, `tools/prepare_orig.py`.
 - `.fzgx/reports/` — per-batch reports (local, not committed, like SPEC.md); `state/ledger.json` — committed ledger snapshot.
