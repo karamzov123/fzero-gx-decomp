@@ -127,7 +127,7 @@ extern OpView lbl_1_data_1E5C0;
 extern OpMotion lbl_1_bss_C70;
 extern u8 lbl_1_bss_CC0;
 extern OpResources lbl_1_bss_38460;
-extern OpFontPacket lbl_1_rodata_26F8;
+
 extern s16 lbl_1_bss_96A;
 extern u32 lbl_1_bss_970;
 extern void (*lbl_1_bss_26C60)(void);
@@ -2517,7 +2517,7 @@ void fn_8_BD08(void) {
     s32 idx;
 
     fn_1_3EF14(buf);
-    pkt = lbl_1_rodata_26F8;
+    pkt = (*(const OpFontPacket *)&lbl_1_rodata_26F8);
     pkt.unk_0 = 0x12;
     {
         static const OpColor clear = { 0x00, 0x00, 0x00, 0x00 };

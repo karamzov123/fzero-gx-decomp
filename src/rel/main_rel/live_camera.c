@@ -619,7 +619,7 @@ extern s32 fn_1_40BB4(void);
 extern void fn_1_49514(u32 *);
 extern u16 fn_1_486C4(u32 value);
 extern void fn_1_50190(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5);
-extern const FontDrawPacket lbl_1_rodata_26F8;
+
 extern s16 fn_1_7B054(void);
 extern void fn_1_10138();
 extern void fn_1_8840(void);

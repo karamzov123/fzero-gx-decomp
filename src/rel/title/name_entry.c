@@ -67,7 +67,7 @@ extern PadStick lbl_1_bss_A48[];
 extern s32 lbl_801A66B4;
 extern u32 lbl_801A66A0;
 extern void *lbl_1_data_418D4[];
-extern const FontDrawPacket lbl_1_rodata_26F8;
+
 
 extern void fn_1_435C(u32);
 extern u32 fn_1_4060(void);
@@ -344,7 +344,7 @@ fn_1_496FC(p->unk_4, p->unk_6);
 f64 scale_d = 1.6666666666666667 * (1.0 + 0.5 * f);
 fn_1_4955C(scale_d, scale_d);
 }
-loc_20 = *(FontDrawPacket *)(&lbl_1_rodata_26F8);
+loc_20 = lbl_1_rodata_26F8;
 loc_20.image = 0x8F09;
 loc_20.x = p->unk_4;
 loc_20.y = p->unk_6;

@@ -56,7 +56,7 @@ typedef struct {
 extern s16 lbl_1_bss_960;
 extern s32 lbl_801A66B4;
 extern u32 lbl_801A66A0;
-extern const FontDrawPacket lbl_1_rodata_26F8;
+
 extern GamePad lbl_1_bss_9F8[4];
 /* The analog inputs of one port; only the stick is read here. */
 typedef struct PadStick {

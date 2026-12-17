@@ -198,7 +198,7 @@ typedef struct GXLightObj {
 extern GamePad lbl_1_bss_9F8[4];
 extern AnalogPad lbl_1_bss_BF0[];
 extern s16 lbl_1_bss_96A;
-extern const FontDrawPacket lbl_1_rodata_26F8;
+
 extern u32 lbl_801A66A0;
 extern s32 lbl_801A66B4;
 

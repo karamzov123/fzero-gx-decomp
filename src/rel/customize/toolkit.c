@@ -52,7 +52,7 @@ typedef struct Tool {
     u16 fade;
 } Tool;
 
-extern const FontDrawPacket lbl_1_rodata_26F8;
+
 extern GamePad lbl_1_bss_9F8[4];
 extern s32 lbl_801A66B4;
 extern s32 lbl_3_bss_A1798;

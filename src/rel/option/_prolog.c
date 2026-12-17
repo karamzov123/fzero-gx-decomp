@@ -387,7 +387,7 @@ extern StickMax lbl_1_data_2B50[4];
 extern StickMax lbl_1_data_2B58[4];
 extern u8 lbl_1_data_2B60[4];
 extern PadCfg lbl_1_rodata_108[3];
-extern FontDrawPacket lbl_1_rodata_26F8;
+
 extern f32 lbl_8006D188(s16);
 extern s32 lbl_8006D24C(f32, f32);
 extern s32 lbl_801A66B4;

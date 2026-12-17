@@ -2357,7 +2357,7 @@ extern void *lbl_1_data_2A92C[21];
 extern u8 lbl_1_data_2B60[4],lbl_1_bss_D70[8];
 extern char *lbl_1_data_2BD54[][6];
 extern const u32 lbl_1_rodata_0[];
-extern const FontDrawPacket lbl_1_rodata_26F8;
+
 extern const u32 lbl_1_rodata_28[];
 extern const u8 lbl_1_rodata_DB38[32];
 extern const u16 lbl_1_rodata_DB58[];

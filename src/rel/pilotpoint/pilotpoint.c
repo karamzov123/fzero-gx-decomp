@@ -92,7 +92,7 @@ extern void *lbl_1_bss_71684[];
 extern void *lbl_1_bss_71688;
 extern void *lbl_1_bss_7168C;
 extern struct Sig_ADXT_Stop_ADXTHandle **lbl_1_bss_6EAD0;
-extern const FontDrawPacket lbl_1_rodata_26F8;
+
 
 extern u32 fn_1_7BA08(u32, u32, u32);
 extern void fn_1_7BA48(u32);

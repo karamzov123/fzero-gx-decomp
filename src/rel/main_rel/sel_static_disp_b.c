@@ -642,7 +642,7 @@ extern f32 lbl_1_bss_26304[4];
 extern u8 lbl_1_bss_26B04[20];
 extern u8 lbl_1_data_1A2B4[176];
 extern struct fn_1_14267C_lbl_1_data_1E5C0 lbl_1_data_1E5C0;
-extern f32 lbl_1_rodata_26F8[22];
+
 extern f32 lbl_8006D188(u32);
 extern u32 lbl_801A66A4;
 extern u32 lbl_801A66B4;
@@ -900,7 +900,7 @@ void fn_1_1424E8(u32 unused, s32 arg1, u32 arg2) {
         }
     }
 
-    loc_8 = *(FontDrawPacket *)&lbl_1_rodata_26F8;
+    loc_8 = lbl_1_rodata_26F8;
     loc_8.image = 0x9901;
     fn_1_51564(0, 0, 0xA0, 0x10, 1, 8);
     fn_1_5158C(&loc_8, loc_8.image, 0, mode);
@@ -915,7 +915,7 @@ static const f32 lbl_1_rodata_93F4[1] = { 528.0f };
 /* fzgx:end fn_1_1424E8 */
 
 /* fzgx:begin fn_1_14267C */
-#define lbl_1_rodata_26F8 (*(const FontDrawPacket *)&lbl_1_rodata_26F8)
+
 
 void fn_1_14267C(u32 arg0, u32 arg1, u32 arg2) {
  u32 v2;
@@ -1010,7 +1010,7 @@ void fn_1_14267C(u32 arg0, u32 arg1, u32 arg2) {
  packet.flags=6;
  fn_1_4F734(&packet);
 }
-#undef lbl_1_rodata_26F8
+
 /* fzgx:end fn_1_14267C */
 
 /* fzgx:begin fn_1_142BDC */
@@ -1046,7 +1046,7 @@ void fn_1_142BDC(u32 arg0, u32 arg1, u32 arg2) {
     if (t0 != -1) {
         if (lbl_1_bss_3C30.unk_5 == 2) {
             if (t0 == 0) {
-                loc_18 = *(FontDrawPacket *)&lbl_1_rodata_26F8;
+                loc_18 = lbl_1_rodata_26F8;
                 v0 = SEL_IMAGE(0x9730);
                 loc_18.flags = 6;
                 loc_18.image = v0;
@@ -1055,7 +1055,7 @@ void fn_1_142BDC(u32 arg0, u32 arg1, u32 arg2) {
                 loc_18.x = v1;
                 loc_18.y = (224.0f);
                 fn_1_4F734((void *)&loc_18);
-                loc_18 = *(FontDrawPacket *)&lbl_1_rodata_26F8;
+                loc_18 = lbl_1_rodata_26F8;
                 v2 = SEL_IMAGE(0x9730);
                 loc_18.flags = 6;
                 loc_18.image = v2;
@@ -1065,7 +1065,7 @@ void fn_1_142BDC(u32 arg0, u32 arg1, u32 arg2) {
                 loc_18.y = (254.0f);
                 fn_1_4F734((void *)&loc_18);
             } else {
-                loc_18 = *(FontDrawPacket *)&lbl_1_rodata_26F8;
+                loc_18 = lbl_1_rodata_26F8;
                 v4 = SEL_IMAGE(0x9730);
                 loc_18.flags = 6;
                 loc_18.image = v4;
@@ -1106,7 +1106,7 @@ void fn_1_142BDC(u32 arg0, u32 arg1, u32 arg2) {
                 }
             }
             v18 = (v15 & 0xFF);
-            loc_18 = *(FontDrawPacket *)&lbl_1_rodata_26F8;
+            loc_18 = lbl_1_rodata_26F8;
             loc_18.image = 0x9705;
             fn_1_51564(0, 0, 24, 24, 2, 2);
             v40 = (s32)(v6 - 4);
@@ -1118,7 +1118,7 @@ void fn_1_142BDC(u32 arg0, u32 arg1, u32 arg2) {
                        ((s32)v18 % 2),
                        ((v18 >> 1) & 0x7F));
             fn_1_4F734((void *)((FontDrawPacket *)&loc_18));
-            loc_18 = *(FontDrawPacket *)&lbl_1_rodata_26F8;
+            loc_18 = lbl_1_rodata_26F8;
             v23 = SEL_IMAGE(0x9730);
             loc_18.image = v23;
             fn_1_51678((FontDrawPacket *)&loc_18, v23, 116, 0, 44, 32);
@@ -1155,7 +1155,7 @@ void fn_1_142BDC(u32 arg0, u32 arg1, u32 arg2) {
                 }
             }
             v36 = (v15 & 0xFF);
-            loc_18 = *(FontDrawPacket *)&lbl_1_rodata_26F8;
+            loc_18 = lbl_1_rodata_26F8;
             loc_18.image = 0x9705;
             fn_1_51564(0, 0, 24, 24, 2, 2);
             loc_18.x = (s32)v6 + t27 - 4.0f;
@@ -1183,11 +1183,11 @@ void fn_1_14328C(u32 arg0, u32 arg1, u32 arg2) {
     v0 = lbl_1_bss_26B04[arg2];
     v6 = v0 % 10;
     v5 = v0 / 10;
-    packet = *(struct fn_1_14328C_Copy88 *)lbl_1_rodata_26F8;
+    packet = *(struct fn_1_14328C_Copy88 *)&lbl_1_rodata_26F8;
     *(f32 *)&packet.a[2] = (f32)(s32)arg1;
     if (v6 >= 6) {
         for (i = 6; i <= v6; i++) {
-            packet = *(struct fn_1_14328C_Copy88 *)lbl_1_rodata_26F8;
+            packet = *(struct fn_1_14328C_Copy88 *)&lbl_1_rodata_26F8;
             packet.a[0] = SEL_IMAGE(0x9713);
             *(f32 *)&packet.a[1] = (f32)(s32)arg0 - (f32)((i - 1) % 5) * size;
             *(f32 *)&packet.a[2] = (f32)(s32)arg1;
@@ -1200,7 +1200,7 @@ void fn_1_14328C(u32 arg0, u32 arg1, u32 arg2) {
     }
     if (v6 >= 1) {
         for (j = 1; j <= v6; j++) {
-            packet = *(struct fn_1_14328C_Copy88 *)lbl_1_rodata_26F8;
+            packet = *(struct fn_1_14328C_Copy88 *)&lbl_1_rodata_26F8;
             packet.a[0] = SEL_IMAGE(0x9713);
             *(f32 *)&packet.a[1] = (f32)(s32)arg0 - (f32)((j - 1) % 5) * size;
             *(f32 *)&packet.a[2] = (f32)(s32)arg1;
@@ -1213,7 +1213,7 @@ void fn_1_14328C(u32 arg0, u32 arg1, u32 arg2) {
     }
     if (v5 >= 1) {
         for (i = 0; i < v5; i++) {
-            packet = *(struct fn_1_14328C_Copy88 *)lbl_1_rodata_26F8;
+            packet = *(struct fn_1_14328C_Copy88 *)&lbl_1_rodata_26F8;
             packet.a[0] = SEL_IMAGE(0x9712);
             *(f32 *)&packet.a[1] = (f32)((s32)arg0 - i * 12);
             *(f32 *)&packet.a[2] = (f32)(s32)arg1;
@@ -1304,7 +1304,7 @@ void fn_1_143780(u32 arg0, u32 arg1, u32 arg2) {
     loc_6C.p1 = &loc_54;
     loc_6C.n1 = 6;
     fn_1_144A5C((void *)&loc_6C);
-    loc_94 = *(FontDrawPacket *)lbl_1_rodata_26F8;
+    loc_94 = lbl_1_rodata_26F8;
     image = 0x9903;
     loc_94.image = image;
     fn_1_51678(&loc_94, image, 0, 108, 96, 36);
@@ -1329,7 +1329,7 @@ void fn_1_143780(u32 arg0, u32 arg1, u32 arg2) {
                     loc_30 = loc_40;
                 }
                 draw_color(arg0 + 332, y1, arg2, e->unk_8, e->unk_9, e->unk_A, loc_30);
-                loc_94 = *(FontDrawPacket *)lbl_1_rodata_26F8;
+                loc_94 = lbl_1_rodata_26F8;
                 image = 0x9903;
                 loc_94.image = image;
                 fn_1_51678(&loc_94, image, 0, 36, 96, 36);
@@ -1353,7 +1353,7 @@ void fn_1_143780(u32 arg0, u32 arg1, u32 arg2) {
         }
     } else {
         cur = &((struct fn_1_143780_view *)obj)->entries[8];
-        loc_94 = *(FontDrawPacket *)lbl_1_rodata_26F8;
+        loc_94 = lbl_1_rodata_26F8;
         image = 0x9900;
         loc_94.image = image;
         loc_94.x = x + 22;
@@ -1364,7 +1364,7 @@ void fn_1_143780(u32 arg0, u32 arg1, u32 arg2) {
     }
     e = (struct fn_1_143780_entry *)((u32)obj + 0x1d8);
     draw_color(arg0 + 332, arg1 + 179, arg2, e->unk_8, e->unk_9, e->unk_A, loc_2C);
-    loc_94 = *(FontDrawPacket *)lbl_1_rodata_26F8;
+    loc_94 = lbl_1_rodata_26F8;
     loc_94.image = 18;
     loc_94.x = x + 1;
     loc_94.y = y + 176;
@@ -1452,7 +1452,7 @@ static void draw_time_placeholder(u32 x, u32 y, u32 min, u32 sec, u32 msec) {
     fn_1_4AE0C("%02d;%02d<%03d", min & 0xFF, sec & 0xFF, msec & 0xFFFF);
 }
 
-#define lbl_1_rodata_26F8 (*(FontDrawPacket *)&lbl_1_rodata_26F8)
+
 void fn_1_143F5C(s32 x, s32 y, s32 idx) {
     u8 color[4];
     u32 colorCopy;
@@ -1508,7 +1508,7 @@ void fn_1_143F5C(s32 x, s32 y, s32 idx) {
     packet.scale_y *= 0.75f;
     fn_1_4F734(&packet);
 }
-#undef lbl_1_rodata_26F8
+
 /* fzgx:end fn_1_143F5C */
 
 /* fzgx:begin fn_1_144254 */
@@ -1538,7 +1538,7 @@ void fn_1_144254(s32 arg0, s32 arg1, u32 arg2) {
 
     if (lbl_1_bss_3C30.unk_5 == 1 || lbl_1_bss_3C30.unk_5 == 6) {
     if (lbl_1_bss_3C30.unk_9 > 1) {
-    loc_84 = *(struct fn_1_144254_Copy88 *)lbl_1_rodata_26F8;
+    loc_84 = *(struct fn_1_144254_Copy88 *)&lbl_1_rodata_26F8;
     loc_84.a[0] = fn_1_D2D38() ? 0x9707 : 0x9706;
     *(f32 *)((u8 *)&loc_84 + 4) = (f32)arg0;
     *(f32 *)((u8 *)&loc_84 + 8) = (f32)(arg1 + 2);
@@ -1561,7 +1561,7 @@ void fn_1_144254(s32 arg0, s32 arg1, u32 arg2) {
             fn_80008BEC(v10, 0, 17);
             strncpy(v10, loc_18[v9], 16);
             v27 = loc_8[v9];
-            loc_84 = *(struct fn_1_144254_Copy88 *)lbl_1_rodata_26F8;
+            loc_84 = *(struct fn_1_144254_Copy88 *)&lbl_1_rodata_26F8;
             loc_84.a[0] = 12;
             loc_84.a[12] = 6;
             *(f32 *)((u8 *)&loc_84 + 4) = v26;
@@ -1604,7 +1604,7 @@ void fn_1_144254(s32 arg0, s32 arg1, u32 arg2) {
     v9 = (u8)v14;
     if ((u32)v9 < v31) {
     for (; v9 < v31; v9++) {
-            loc_84 = *(struct fn_1_144254_Copy88 *)lbl_1_rodata_26F8;
+            loc_84 = *(struct fn_1_144254_Copy88 *)&lbl_1_rodata_26F8;
             loc_84.a[0] = SEL_IMAGE(0x9735);
             *(f32 *)((u8 *)&loc_84 + 4) = (f32)(arg0 + 22 + v9 * 88);
             *(f32 *)((u8 *)&loc_84 + 8) = (f32)(arg1 + 30);
@@ -1617,7 +1617,7 @@ void fn_1_144254(s32 arg0, s32 arg1, u32 arg2) {
             fn_1_4F734((void *)((FontDrawPacket *)&loc_84));
     }
     }
-    loc_84 = *(struct fn_1_144254_Copy88 *)lbl_1_rodata_26F8;
+    loc_84 = *(struct fn_1_144254_Copy88 *)&lbl_1_rodata_26F8;
     loc_84.a[0] = SEL_IMAGE(0x9726);
     fn_1_51678((FontDrawPacket *)&loc_84, loc_84.a[0], 0, 0, 22, fn_1_486C4(loc_84.a[0]));
     *(f32 *)((u8 *)&loc_84 + 4) = 44.0f;
@@ -1627,7 +1627,7 @@ void fn_1_144254(s32 arg0, s32 arg1, u32 arg2) {
     fn_1_4F734((void *)((FontDrawPacket *)&loc_84));
     v48 = fn_1_D2D38() ? 3 : 5;
     for (v9 = 0; v9 < v48; v9++) {
-        loc_84 = *(struct fn_1_144254_Copy88 *)lbl_1_rodata_26F8;
+        loc_84 = *(struct fn_1_144254_Copy88 *)&lbl_1_rodata_26F8;
         loc_84.a[0] = 0x9709;
         fn_1_51678((FontDrawPacket *)&loc_84, loc_84.a[0], 0, 0, 20, fn_1_486C4(loc_84.a[0]));
         *(f32 *)((u8 *)&loc_84 + 4) = (f32)(144 + v9 * 88);
@@ -1637,7 +1637,7 @@ void fn_1_144254(s32 arg0, s32 arg1, u32 arg2) {
         loc_84.a[12] = 10;
         fn_1_4F734((void *)((FontDrawPacket *)&loc_84));
     }
-    loc_84 = *(struct fn_1_144254_Copy88 *)lbl_1_rodata_26F8;
+    loc_84 = *(struct fn_1_144254_Copy88 *)&lbl_1_rodata_26F8;
     loc_84.a[0] = SEL_IMAGE(0x9726);
     fn_1_51678((FontDrawPacket *)&loc_84, loc_84.a[0], 110, 0, 22, fn_1_486C4(loc_84.a[0]));
     if (fn_1_D2D38() != 0)
@@ -1649,7 +1649,7 @@ void fn_1_144254(s32 arg0, s32 arg1, u32 arg2) {
     loc_84.a[12] = 9;
     fn_1_4F734((void *)((FontDrawPacket *)&loc_84));
     if (fn_1_D2D38() != 0) {
-        loc_84 = *(struct fn_1_144254_Copy88 *)lbl_1_rodata_26F8;
+        loc_84 = *(struct fn_1_144254_Copy88 *)&lbl_1_rodata_26F8;
         if (v29 == 0) {
             loc_84.a[0] = 0x980A;
             fn_1_53830(60, 50, (u8 *)&loc_84 + 0x3C, (u8 *)&loc_84 + 0x38, 0.85f);
@@ -1683,14 +1683,14 @@ static const f32 lbl_1_rodata_96B4[5] = { 354.0f, 84.0f, 22.0f, 0.65f, 192.0f };
 void fn_1_144A5C(const fn_1_144A5C_Args *args) {
     FontDrawPacket packet;
 
-    packet = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
+    packet = lbl_1_rodata_26F8;
     packet.image = SEL_IMAGE(0x970C);
     packet.x = args->x;
     packet.y = args->y;
     packet.z = 48.0f;
     fn_1_50A90(&packet, 0x28, 0x10, args->w0, args->h0);
     if (args->h0 > 0x38) {
-        packet = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
+        packet = lbl_1_rodata_26F8;
         packet.image = SEL_IMAGE(0x970F);
         packet.z = 46.0f;
         packet.flags = 10;
@@ -1713,7 +1713,7 @@ void fn_1_144A5C(const fn_1_144A5C_Args *args) {
         packet.y = (args->y + args->h0 / 2);
         fn_1_4F734(&packet);
     }
-    packet = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
+    packet = lbl_1_rodata_26F8;
     packet.image = SEL_IMAGE(0x970D);
     packet.x = (args->x + (args->w0 - args->w1) / 2);
     packet.y = (args->y + (args->h0 - args->h1) / 2);
@@ -1743,7 +1743,7 @@ void fn_1_144EE8(void) {
 /* fzgx:begin fn_1_144F40 */
 #define lbl_1_bss_3C30 (*(Setup *)&lbl_1_bss_3C30)
 #define lbl_1_bss_960 (*(s16 *)&lbl_1_bss_960)
-#define lbl_1_rodata_26F8 (*(const FontDrawPacket *)&lbl_1_rodata_26F8)
+
 /* one results row: the layout fn_1_145C6C .. fn_1_1498B8 read */
 
 /* one 0x38-byte entry of lbl_1_bss_8EF68 */
@@ -1984,7 +1984,7 @@ void fn_1_144F40(s32 mode, u8 *arg1) {
 }
 #undef lbl_1_bss_3C30
 #undef lbl_1_bss_960
-#undef lbl_1_rodata_26F8
+
 #undef MIN
 #undef CLAMP
 #undef CLIP
@@ -2076,7 +2076,7 @@ void fn_1_145C6C(s32 mode, const Row_145C6C *row) {
             width += fn_1_4B068(text);
         }
         fn_1_12EF80(row->unk_34, (void *)&grid_row, (void *)&grid_col);
-        packet = (*(const FontDrawPacket *)&lbl_1_rodata_26F8);
+        packet = lbl_1_rodata_26F8;
         packet.image = 0x9800;
         fn_1_51564(0, 0, 36, 36, 6, 1);
         fn_1_5158C(&packet, packet.image, grid_col, 0);
@@ -2084,7 +2084,7 @@ void fn_1_145C6C(s32 mode, const Row_145C6C *row) {
         packet.y = 30.0f;
         packet.z = 5.0f;
         fn_1_4F734(&packet);
-        packet = (*(const FontDrawPacket *)&lbl_1_rodata_26F8);
+        packet = lbl_1_rodata_26F8;
         packet.image = 0x9806;
         fn_1_51564(0, 0, 36, 36, 6, 1);
         fn_1_5158C(&packet, packet.image, grid_col, 0);
@@ -2092,14 +2092,14 @@ void fn_1_145C6C(s32 mode, const Row_145C6C *row) {
         packet.y = 30.0f;
         packet.z = 5.0f;
         fn_1_4F734(&packet);
-        packet = (*(const FontDrawPacket *)&lbl_1_rodata_26F8);
+        packet = lbl_1_rodata_26F8;
         packet.image = in_4_5_6_9_10(mode) ? 0x9803 : 0x9804;
         packet.x = 320.0f;
         packet.y = 33.0f;
         packet.z = 10.0f;
         packet.flags = 6;
         fn_1_4F734(&packet);
-        packet = (*(const FontDrawPacket *)&lbl_1_rodata_26F8);
+        packet = lbl_1_rodata_26F8;
         packet.image = 0x980B;
         packet.x = 320.0f;
         packet.y = 19.0f;
@@ -2125,7 +2125,7 @@ void fn_1_1461C8(s32 mode, u32 index) {
     const char *text;
 
     total = 0;
-    packet = *(FontDrawPacket *)lbl_1_rodata_26F8;
+    packet = lbl_1_rodata_26F8;
     packet.image = SEL_IMAGE(0x9909);
     packet.x = 320.0f;
     packet.y = 24.0f;
@@ -3240,7 +3240,7 @@ void fn_1_1492E0(s32 arg0, void *arg1) {
     s32 i;
 
     if (fn_1_1492E0_visible(arg0)) {
-        packet = *(struct fn_1_1492E0_Copy88 *)lbl_1_rodata_26F8;
+        packet = *(struct fn_1_1492E0_Copy88 *)&lbl_1_rodata_26F8;
         packet.a[0] = SEL_IMAGE(0x9726);
         fn_1_51678((FontDrawPacket *)&packet, SEL_IMAGE(0x9726), 0, 0, 87, 40);
         ((f32 *)packet.a)[1] = 74.0f;
@@ -3248,7 +3248,7 @@ void fn_1_1492E0(s32 arg0, void *arg1) {
         ((f32 *)packet.a)[3] = 60.0f;
         fn_1_4F734((void *)((FontDrawPacket *)&packet));
         for (i = 0, pos = 161; i < 9; i++, pos += 40) {
-            packet = *(struct fn_1_1492E0_Copy88 *)lbl_1_rodata_26F8;
+            packet = *(struct fn_1_1492E0_Copy88 *)&lbl_1_rodata_26F8;
             packet.a[0] = SEL_IMAGE(0x9726);
             fn_1_51678((FontDrawPacket *)&packet, packet.a[0], 47, 0, 40, 40);
             ((f32 *)packet.a)[1] = pos;
@@ -3256,7 +3256,7 @@ void fn_1_1492E0(s32 arg0, void *arg1) {
             ((f32 *)packet.a)[3] = 60.0f;
             fn_1_4F734((void *)((FontDrawPacket *)&packet));
         }
-        packet = *(struct fn_1_1492E0_Copy88 *)lbl_1_rodata_26F8;
+        packet = *(struct fn_1_1492E0_Copy88 *)&lbl_1_rodata_26F8;
         packet.a[0] = SEL_IMAGE(0x9726);
         fn_1_51678((FontDrawPacket *)&packet, SEL_IMAGE(0x9726), 87, 0, 45, 40);
         ((f32 *)packet.a)[1] = pos;
@@ -3281,7 +3281,7 @@ void fn_1_1492E0(s32 arg0, void *arg1) {
             sprintf(buf, "  %04d", *(u16 *)((u8 *)&b + 0x18));
             fn_1_496FC((y + 89), 105.0f);
             fn_1_4A0D8(buf);
-            packet = *(struct fn_1_1492E0_Copy88 *)lbl_1_rodata_26F8;
+            packet = *(struct fn_1_1492E0_Copy88 *)&lbl_1_rodata_26F8;
             packet.a[0] = 0x9704;
             ((f32 *)packet.a)[1] = (y + 156);
             ((f32 *)packet.a)[2] = 110.0f;

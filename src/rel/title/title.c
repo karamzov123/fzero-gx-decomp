@@ -99,7 +99,7 @@ extern void (*lbl_1_bss_71680)(void);
 extern void (*lbl_1_bss_71684)(void);
 extern void (*lbl_1_bss_71688)(void);
 extern void (*lbl_1_bss_7168C)(void);
-extern const FontDrawPacket lbl_1_rodata_26F8;
+
 extern u32 lbl_801A63C0;
 extern u32 lbl_801A66A0;
 extern s32 lbl_801A66B4;

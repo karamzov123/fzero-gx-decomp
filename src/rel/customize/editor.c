@@ -37,7 +37,7 @@ typedef struct StickInput {
 extern u32 lbl_801A66A0;
 extern GamePad lbl_1_bss_9F8[4];
 extern StickInput lbl_1_bss_BF0[];
-extern const FontDrawPacket lbl_1_rodata_26F8;
+
 extern void (*lbl_3_data_3738[18])(EmblemEditor *);
 extern u8 fn_3_19C94(void);
 extern GXColor fn_3_17820(void);

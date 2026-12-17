@@ -184,7 +184,7 @@ typedef struct {
     u8 pad_1C[0x8];
 } Obj_3_bss_A2468;
 extern char *lbl_1_data_21078[];
-extern const FontDrawPacket lbl_1_rodata_26F8;
+
 extern u32 lbl_801A66A8;
 extern u32 lbl_801A66A0;
 

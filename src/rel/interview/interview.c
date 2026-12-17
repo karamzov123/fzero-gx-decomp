@@ -176,7 +176,7 @@ typedef struct {
 } InterviewPadInput;
 extern InterviewPadInput lbl_1_bss_9F8[4];
 extern char * lbl_1_data_20D1C[];
-extern const struct FontDrawPacket lbl_1_rodata_26F8;
+
 extern s32 lbl_801A66B4;
 #include "mathutil_data.h"
 #include "game/scene_work.h"

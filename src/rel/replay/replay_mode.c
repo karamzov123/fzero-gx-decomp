@@ -129,7 +129,7 @@ extern s16 lbl_1_bss_960;
 extern SystemCursor lbl_1_bss_970;
 extern u32 *lbl_1_bss_6EAD0;
 extern u32 lbl_1_bss_6EAB4;
-extern const PanelTemplate lbl_1_rodata_26F8;
+#include "font.h"
 
 extern u32 fn_1_F453C(u32 stream, u32 *pos, u32 bits);
 extern ReplayGhost *fn_1_36AD0(void);
@@ -160,7 +160,7 @@ extern void fn_1_48418(u32);
 extern void fn_1_159440(u32, u32);
 extern void fn_1_133DBC(void *);
 extern u32 fn_1_134AD4(void);
-extern void fn_1_4F734(void *);
+
 extern void fn_1_1380F0(char *);
 extern void fn_1_13ABA8(u32);
 extern u32 fn_1_435C(u32);
@@ -458,13 +458,13 @@ void fn_13_B7C(void) {
 static void menu_panel(void) {
     PanelTemplate panel;
 
-    panel = lbl_1_rodata_26F8;
+    panel = (*(const PanelTemplate *)&lbl_1_rodata_26F8);
     panel.unk_0 = VERSION_SELECT(0x9604, 0x9604, 0x9602);
     panel.unk_4 = 167.0f;
     panel.unk_8 = 38.0f;
     panel.unk_C = 90.0f;
     panel.unk_30 = 10;
-    fn_1_4F734(&panel);
+    fn_1_4F734((FontDrawPacket *)&panel);
 }
 
 void fn_13_BCC(void) {

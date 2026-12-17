@@ -101,7 +101,7 @@ extern void (*lbl_1_bss_71688)(void);
 extern void (*lbl_1_bss_7168C)(void);
 extern u32 lbl_801A66A0;
 extern ColorEntry *lbl_1_data_1FB6C[];
-extern const PanelTemplate lbl_1_rodata_26F8;
+
 
 extern u32 fn_1_7BA08(u32, u32, u32);
 extern void fn_1_7BA48(u32);
@@ -680,7 +680,7 @@ void colchg_selcar_disp(ColchgCar *cars) {
         fn_1_4AE0C("\x82\xB1\x82\xCC\x82\xAD\x82\xE9\x82\xDC\x82\xCD\x83J\x83\x89\x81[\x83`\x83" "F\x83\x93\x83W\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\n");
     }
     for (i = 0; i < 2; i++) {
-        panel = lbl_1_rodata_26F8;
+        panel = (*(const PanelTemplate *)&lbl_1_rodata_26F8);
         panel.y = 255.0f;
         panel.x = 0.5f * (480.0f * (i % 2));
         switch (i) {
@@ -718,7 +718,7 @@ void colchg_selmate_disp(ColchgCar *cars) {
     fn_1_4AE0C("[ \x83}\x83" "e\x83\x8A\x83" "A\x83\x8B\x83Z\x83\x8C\x83N\x83g ]\n\n%2d(ID%d/%d))\n",
                lbl_9_bss_8->color_id, lbl_9_bss_8->color, colchg_count_colors(entry) - 1);
     for (i = 0; i < 2; i++) {
-        panel = lbl_1_rodata_26F8;
+        panel = (*(const PanelTemplate *)&lbl_1_rodata_26F8);
         panel.y = 255.0f;
         panel.x = 480.0f * (i % 2) * 0.5f;
         switch (i) {
@@ -742,7 +742,7 @@ void colchg_chgcol_disp(ColchgCar *cars) {
     fn_1_496FC(160.0f, 50.0f);
     fn_1_4AE0C("[ \x83J\x83\x89\x81[\x83`\x83" "F\x83\x93\x83W ]\n");  /* "[ color change ]" */
     for (i = 0; i < 2; i++) {
-        panel = lbl_1_rodata_26F8;
+        panel = (*(const PanelTemplate *)&lbl_1_rodata_26F8);
         panel.y = 255.0f;
         panel.x = 480.0f * (i % 2) * 0.5f;
         switch (i) {

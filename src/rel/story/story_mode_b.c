@@ -87,7 +87,7 @@ typedef struct StoryPlayerList {
     StoryPlayer *unk_2C[4];
 } StoryPlayerList;
 
-extern FontDrawPacket lbl_1_rodata_26F8;
+
 extern GamePad lbl_1_bss_9F8[4];
 
 extern s16 fn_1_3F0C8(void);

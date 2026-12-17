@@ -283,7 +283,7 @@ extern u32 lbl_1_data_20B14[];
 extern u8 lbl_1_data_28060[];
 extern StageData lbl_1_data_2A7E0;
 extern char *lbl_1_data_2BD54[][6];
-extern const FontDrawPacket lbl_1_rodata_26F8;
+
 
 extern void fn_1_3CF0(u32, u32);
 extern u16 fn_1_3F8C(const char *, void (*)(), void *, s32);

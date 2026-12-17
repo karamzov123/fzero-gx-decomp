@@ -197,7 +197,7 @@ extern u32 lbl_1_bss_7168C;
 extern void *lbl_1_bss_7167C;
 extern void *lbl_1_bss_71680;
 extern void *lbl_1_bss_71684;
-extern FontDrawPacket lbl_1_rodata_26F8;
+
 extern Struct38460 lbl_1_bss_38460;
 extern void fn_1_134AD4(void);
 extern void fn_1_13ABA8(u32);

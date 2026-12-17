@@ -114,7 +114,7 @@ extern void fn_8006F78C(void *, void *, f32);
 extern void fn_800737E4(void *, s32);
 extern struct E30 lbl_1_bss_7CA58[168];
 extern s8 lbl_1_bss_9C[8];
-extern FontDrawPacket lbl_1_rodata_26F8;
+
 extern s32 lbl_8006D24C(f32, f32);
 extern void lbl_8006D7B0(void);
 extern void mathutil_mtxA_rotate_z_s_c(f32, f32);

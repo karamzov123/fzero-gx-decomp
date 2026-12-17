@@ -434,7 +434,7 @@ typedef void (*fn_1_F1D60_F_fn_1_681C)(u8 index, u32 *output);
 typedef void (*fn_1_F1D60_F_fn_1_F4F08)(u32 count, f32 *x, f32 *z, f32 *y);
 typedef void (*fn_1_F1D60_F_fn_8006E5FC)(f32 *arg0);
 extern u32 lbl_1_bss_6D82C;
-extern f32 lbl_1_rodata_26F8[22];
+
 extern s32 lbl_801A66B4;
 extern u32 lbl_801A66A0;
 
@@ -2180,7 +2180,7 @@ void fn_1_EB8F4(void)
     if (lbl_1_bss_7EA10 > count - 7) (lbl_1_bss_7EA10) = count - 7;
     if (count > 7) {
         if ((lbl_1_bss_7EA10) > 0) {
-            arrow = *(DrawPacket *)lbl_1_rodata_26F8;
+            arrow = *(DrawPacket *)&lbl_1_rodata_26F8;
             PW(arrow,0) = 0x9A00;
             PF(arrow,4) = 524.0f;
             PF(arrow,8) = 84.0f;
@@ -2193,7 +2193,7 @@ void fn_1_EB8F4(void)
             fn_1_4F734(&arrow.packet);
         }
         if (lbl_1_bss_7EA10 < count - 7) {
-            arrow = *(DrawPacket *)lbl_1_rodata_26F8;
+            arrow = *(DrawPacket *)&lbl_1_rodata_26F8;
             PW(arrow,0) = 0x9A00;
             PF(arrow,4) = 524.0f;
             PF(arrow,8) = 336.0f;
@@ -2206,7 +2206,7 @@ void fn_1_EB8F4(void)
             fn_1_4F734(&arrow.packet);
         }
     }
-    selection = *(DrawPacket *)lbl_1_rodata_26F8;
+    selection = *(DrawPacket *)&lbl_1_rodata_26F8;
     PW(selection,0) = 18;
     PF(selection,0x10) = 23.7f;
     PF(selection,0x14) = 4.26f;
@@ -2258,7 +2258,7 @@ void fn_1_EB8F4(void)
                     courseIndex = lbl_1_data_3E5B4[courseIndex];
                     fn_1_4AE0C("%02d:%02d:%03d", (courseIndex >> 20) & 255, (courseIndex >> 12) & 255, courseIndex & 4095);
                     if (fn_1_F2280(lbl_1_bss_8B3A0.unk_90)) {
-                        badge = *(DrawPacket *)lbl_1_rodata_26F8;
+                        badge = *(DrawPacket *)&lbl_1_rodata_26F8;
                         PW(badge,0) = 0xA107;
                         PW(badge,0x30) = 10;
                         PF(badge,0x18) = 0.5f;

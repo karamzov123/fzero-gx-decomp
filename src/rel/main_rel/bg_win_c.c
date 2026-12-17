@@ -92,7 +92,7 @@ typedef void (*fn_1_15DFD4_F_fn_1_15DD7C)(u16);
 typedef void (*fn_1_15DFD4_F_fn_1_A4C9C)(int, u8);
 typedef u32 (*fn_1_15E44C_F_fn_1_435C)(u32 value);
 typedef s32 (*fn_1_15E44C_F_fn_1_3F8C)(const void *, void *, void *, u32);
-extern FontDrawPacket lbl_1_rodata_26F8;
+
 extern void fn_1_4060(void);
 extern void * fn_1_435C(void *);
 extern void ex_time_cnt(u8 *value);
@@ -903,7 +903,7 @@ void fn_1_15E7F4(void *arg0, s32 arg1) {
         if (fn_1_3F864() != 0) sound_se_play(0xA9061700);
         *(u8 *)((u8 *)arg0 + 2) = 120;
     }
-    loc_58 = *(struct fn_1_15E7F4_Copy88 *)&(*((u32 *)&lbl_1_rodata_26F8));
+    loc_58 = *(struct fn_1_15E7F4_Copy88 *)&lbl_1_rodata_26F8;
     (loc_58.a)[0] = 0x941A;
     *(f32 *)((u8 *)&loc_58 + 4) = fn_1_519FC((320.0f));
     *(f32 *)((u8 *)&loc_58 + 8) = fn_1_51AC0((150.0f));

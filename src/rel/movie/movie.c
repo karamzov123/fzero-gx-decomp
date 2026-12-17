@@ -173,7 +173,7 @@ extern void (*lbl_1_bss_184)(MoviePlayer *, MovieFrame *);
 extern void (*lbl_1_bss_E4)(MoviePlayer *, MovieFrame *, void *, void *);
 extern void (*lbl_1_bss_180)(MoviePlayer *);
 extern s32 (*lbl_1_bss_170)(MoviePlayer *);
-extern FontDrawPacket lbl_1_rodata_26F8;
+
 
 extern void fn_1_12B4(void);
 extern void fn_1_12FC(void);

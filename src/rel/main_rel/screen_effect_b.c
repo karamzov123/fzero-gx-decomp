@@ -348,7 +348,7 @@ extern void fn_1_5575C(Sig_fn_1_5575C_Fn1_5575CObject *);
 extern void fn_1_55FC4(f32 scale);
 extern void fn_1_5616C(s32 index, f32 x, f32 y);
 extern void mathutil_mtxA_rotate_z(s16);
-extern FontDrawPacket lbl_1_rodata_26F8;
+
 extern void fn_1_51914(const FontDrawPacket *src);
 extern void fn_1_51990(void *obj);
 extern void fn_1_D07E0(f32 arg0, f32 arg1, f32 arg2);

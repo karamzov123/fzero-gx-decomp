@@ -261,7 +261,7 @@ extern void ARQPostRequest(ARQRequest *, u32, u32, u32, void *, u32, u32, ARQCal
 extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
 extern u32 OSAllocFromArenaHi(u32, u32);
 extern u32 OSAllocFromArenaLo(u32, u32);
-extern const FontPacket lbl_1_rodata_26F8;
+
 void fn_1_4B6D4(const FontPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);
 void fn_1_4B788(const FontPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);
 extern u16 fn_1_A5D88(void);
@@ -3292,7 +3292,7 @@ void fn_1_4D2AC(FontColor arg0, f32 arg1, f32 arg2) {
         if (left > right) return;
         width = PPC_ABS((right-left));
         height = PPC_ABS((top-bottom));
-        draw = lbl_1_rodata_26F8;
+        draw = (*(const FontPacket *)&lbl_1_rodata_26F8);
         x = ((left+right)/2.0f);
         y = ((top+bottom)/2.0f);
         a = arg0.a;
@@ -3345,7 +3345,7 @@ void fn_1_4D4C8(FontColor *color, f32 z, f32 ofs) {
     c = *color;
     w = PPC_ABS((right - left));
     h = PPC_ABS((top - bottom));
-    s = lbl_1_rodata_26F8;
+    s = (*(const FontPacket *)&lbl_1_rodata_26F8);
     s.z = z;
     s.image = 18;
     s.alpha = 0.1882353f;

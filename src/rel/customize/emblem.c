@@ -26,7 +26,7 @@ typedef struct EmblemEntry {
 extern s32 lbl_801A66B4;
 extern u16 lbl_1_bss_96A;
 extern GamePad lbl_1_bss_9F8[4];
-extern const FontDrawPacket lbl_1_rodata_26F8;
+
 extern u32 *lbl_1_bss_6EAD0[];
 
 extern u32 fn_1_3F8C(const char *, void (*)(void), u32, s32);

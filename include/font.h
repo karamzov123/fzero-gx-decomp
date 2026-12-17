@@ -29,6 +29,9 @@ struct FontDrawPacket {
     f32 unk_54;
 };
 
+/* The default packet (sprite.c .rodata): callers copy it, then set the fields they draw with. */
+extern const FontDrawPacket lbl_1_rodata_26F8;
+
 void fn_1_49410(void);
 void fn_1_494CC(u8 value);
 void fn_1_494DC(s16 index);

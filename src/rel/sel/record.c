@@ -42,7 +42,7 @@ extern void GXSetTevColor(s32, void *);
 extern u8 lbl_1_bss_7F0C0[];
 extern u32 lbl_1_bss_718C0;
 extern u8 lbl_1_bss_718E0;
-extern FontDrawPacket lbl_1_rodata_26F8;
+
 
 typedef struct { u8 r, g, b, a; } Color;
 extern Color fn_800081C8(Color, Color, f32);

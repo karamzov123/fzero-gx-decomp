@@ -187,7 +187,7 @@ struct fn_1_157950_Copy88 {
     u32 mode;
     u32 tail[9];
 };
-extern struct fn_1_157950_Copy88 lbl_1_rodata_26F8;
+
 enum { FONT_DRAW_FLAGS = 3u << 30 };
 extern void fn_1_49514(u32*);
 extern void fn_1_51678(FontDrawPacket*,u32,s16,s16,s16,s16);
@@ -286,7 +286,7 @@ void fn_1_157950(void) {
                 break;
             }
             case 3: {
-                struct fn_1_157950_Copy88 packet = lbl_1_rodata_26F8;
+                struct fn_1_157950_Copy88 packet = (*(const struct fn_1_157950_Copy88 *)&lbl_1_rodata_26F8);
                 packet.x = v4->unk_4;
                 packet.y = pos;
                 packet.z = 0.1f;
@@ -298,7 +298,7 @@ void fn_1_157950(void) {
                 break;
             }
             case 4: {
-                struct fn_1_157950_Copy88 packet = lbl_1_rodata_26F8;
+                struct fn_1_157950_Copy88 packet = (*(const struct fn_1_157950_Copy88 *)&lbl_1_rodata_26F8);
                 packet.x = v4->unk_4;
                 packet.y = pos;
                 packet.z = 0.1f;
@@ -310,7 +310,7 @@ void fn_1_157950(void) {
                 break;
             }
             case 5: {
-                struct fn_1_157950_Copy88 packet = lbl_1_rodata_26F8;
+                struct fn_1_157950_Copy88 packet = (*(const struct fn_1_157950_Copy88 *)&lbl_1_rodata_26F8);
                 packet.x = v4->unk_4;
                 packet.y = pos;
                 packet.z = 0.1f;
@@ -455,7 +455,7 @@ void fn_1_157FC8(void) {
                     break;
                 }
                 case 3: {
-                    struct fn_1_157950_Copy88 packet = lbl_1_rodata_26F8;
+                    struct fn_1_157950_Copy88 packet = (*(const struct fn_1_157950_Copy88 *)&lbl_1_rodata_26F8);
                     packet.x = (f32)x;
                     packet.y = (f32)y;
                     packet.z = 0.1f;
@@ -467,7 +467,7 @@ void fn_1_157FC8(void) {
                     break;
                 }
                 case 4: {
-                    struct fn_1_157950_Copy88 packet = lbl_1_rodata_26F8;
+                    struct fn_1_157950_Copy88 packet = (*(const struct fn_1_157950_Copy88 *)&lbl_1_rodata_26F8);
                     packet.x = (f32)x;
                     packet.y = (f32)y;
                     packet.z = 0.1f;
@@ -479,7 +479,7 @@ void fn_1_157FC8(void) {
                     break;
                 }
                 case 5: {
-                    struct fn_1_157950_Copy88 packet = lbl_1_rodata_26F8;
+                    struct fn_1_157950_Copy88 packet = (*(const struct fn_1_157950_Copy88 *)&lbl_1_rodata_26F8);
                     packet.x = (f32)x;
                     packet.y = (f32)y;
                     packet.z = 0.1f;

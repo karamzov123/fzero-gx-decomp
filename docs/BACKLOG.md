@@ -46,6 +46,13 @@ All 7 remaining data units are hand-owned, typed data-only TUs (zero generated `
   check guards it. A block shared by subsystems is usually one struct: check the ranges before treating it as a
   union. Leftover: background.c saves the order-table pointer in the `u32` `lbl_1_data_2A7E0.unk_68` (generated
   globals.h), one of the `ptr_to_int` sites.
+  Then `lbl_1_rodata_26F8` (11 spellings, 37 files: `FontDrawPacket`, `f32[22]`, `u32`, `char`, private structs and
+  macro-view regions), the default text packet sprite.c defines: one `extern const FontDrawPacket` in font.h; copies
+  are plain `packet = lbl_1_rodata_26F8;`. Copies into 36 private 0x58-byte clones of the packet (`*_Copy88`,
+  `PanelPacket`, `DrawPacket`, `PanelTemplate`...) keep one `*(const T *)&lbl_1_rodata_26F8` view each: merging those
+  clones into `FontDrawPacket` (field-name maps) is the next interface step. When a header change breaks the current
+  file, `tryfile.py --vs-build` compares against the built objects; for sel/record.c it reports a GFZJ01 difference
+  even for a no-op candidate (devprobe's region flags differ from that unit's real JP flags), so trust the build.
 - **R6 (`devices`: 45, `lost_code`: 39 stripped-function stand-ins that are not devices (docs/ASM_POLICY.md 3a, owner 2026-12-17), `pragma_setters`: 17 non-SDK):** all 17 non-SDK pragmas audited on shipped MWCC compilers (6 CRI ADX, 2 CRI Sofdec, 3 DOL AV/THP, 6 `main_rel`); remaining devices are CRI ADX compiler-diff workarounds, and documented scheduling/regalloc sites.
 - **R7 (naming & interfaces):** 4,977 of 7,384 functions still `fn_` named (`fn_named` in `tools/scope_metrics.py`); name a collapsed file with `tools/consolidate/name_bundle.py FILE`, apply with `fzgx rename --map MAP` then `tools/consolidate/rename_regions.py MAP`; pasted `/* begin ... */` header blocks in `src/` are now at 0.
 

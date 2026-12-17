@@ -1,12 +1,15 @@
 """Compile a whole candidate file in place of a collapsed source file, with that unit's exact build flags, for
 every region the unit builds, and report the functions whose bytes differ from the current file's object.
 
-  tryfile.py FILE CAND [--show FN]... [--write]
+  tryfile.py FILE CAND [--show FN]... [--write] [--vs-build]
 
 FILE is the tracked source (e.g. src/dol/adx/adx_dcd5.c), CAND a rewritten copy. Prints SAME, or per function
 `DIFF name words` (or the size change) and per region; --show prints an objdump diff of FN (USA object);
 --write copies CAND over FILE when every region is byte-identical. The current file must match retail (build
 first), so "SAME" means the candidate links byte-exact too; run ninja and lint before committing.
+--vs-build compares against each region's built object (build/<region>/...o from the last matching build) instead
+of compiling FILE: use it when a header change already broke the current file; SAME then means the semantic
+object signatures (sections, relocations, symbols) agree.
 """
 import sys, json, tempfile, pathlib, subprocess, difflib, re
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); sys.path.insert(0, 'tools')
@@ -38,7 +41,18 @@ def main(argv):
     mv, cf = nu[key]
     regions = d.versions_of(u)
     with tempfile.TemporaryDirectory() as td:
-        a = d.compile_all(pp.gen(u, text), mv, cf, td, u); b = d.compile_all(pp.gen(u, cand), mv, cf, td, u)
+        b = d.compile_all(pp.gen(u, cand), mv, cf, td, u)
+        if '--vs-build' in argv:
+            rel = key[len('build/GFZE01/'):] if key.startswith('build/') else key
+            objs = [pathlib.Path(f'build/{v}') / pathlib.Path(rel).with_suffix('.o') for v in regions]
+            if not all(o.exists() for o in objs): print('NO BUILT OBJECT', [str(o) for o in objs if not o.exists()]); return 2
+            a = [o.read_bytes() for o in objs]
+            if None not in b:
+                def canon(x):
+                    q = pathlib.Path(td) / 'c.o'; q.write_bytes(x); return objsig.canon(objsig.sig(q))[0]
+                b = [x if canon(x) != canon(y) else y for x, y in zip(b, a)]
+        else:
+            a = d.compile_all(pp.gen(u, text), mv, cf, td, u)
         if None in a: print('CURRENT FILE DOES NOT COMPILE'); return 2
         if None in b:
             cp = pathlib.Path(td) / 'u.c'; cp.write_text(pp.gen(u, cand))

@@ -32,7 +32,7 @@ typedef struct StickInput {
 extern StickInput lbl_1_bss_BF0[];
 extern GamePad lbl_1_bss_D58;
 extern GamePad lbl_1_bss_9F8[4];
-extern const FontDrawPacket lbl_1_rodata_26F8;
+
 extern u32 lbl_801A66A0;
 #if VERSION == VERSION_PAL
 extern s32 lbl_801A66B4; /* the language */

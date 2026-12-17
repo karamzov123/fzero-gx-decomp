@@ -47,7 +47,7 @@ extern u32 fn_1_41488(u32 arg0, void *arg1);
 extern void fn_1_4270C(void *arg0, u32 arg1, u32 arg2);
 extern f32 lbl_1_rodata_4260[16];
 extern void lbl_8006D848(f32);
-extern f32 lbl_1_rodata_26F8[22];
+#include "font.h"
 extern const f32 lbl_1_rodata_8658;
 extern const f32 lbl_1_rodata_8BA8;
 extern const f32 lbl_1_rodata_8A4C;
@@ -765,7 +765,7 @@ extern u32 fn_1_41488(u32 arg0, void *arg1);
 extern void fn_1_4270C(void *arg0, u32 arg1, u32 arg2);
 extern f32 lbl_1_rodata_4260[16];
 extern void lbl_8006D848(f32);
-extern f32 lbl_1_rodata_26F8[22];
+
 extern const f32 lbl_1_rodata_8658;
 extern const f32 lbl_1_rodata_8BA8;
 extern const f32 lbl_1_rodata_8A4C;
