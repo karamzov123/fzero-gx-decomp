@@ -317,5 +317,20 @@
  },
  "lbl_1_bss_6D82C": {
   "type": "void *"
+ },
+ "lbl_1_data_21078": {
+  "type": "char *[45]"
+ },
+ "lbl_1_data_212A8": {
+  "type": "char *[45]"
+ },
+ "lbl_1_data_2AA24": {
+  "type": "char *[22]"
+ },
+ "lbl_1_data_2AB54": {
+  "type": "char *[22]"
+ },
+ "lbl_1_data_418D4": {
+  "type": "const char *[6]"
  }
 }

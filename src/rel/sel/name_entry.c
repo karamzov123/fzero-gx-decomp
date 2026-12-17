@@ -58,7 +58,7 @@ typedef struct {
 #include "game/game_main.h"
 
 
-extern u32 lbl_1_data_418D4[];
+#include "game/name_tables.h"
 
 extern void fn_1_435C(u32);
 extern u32 fn_1_4060(void);

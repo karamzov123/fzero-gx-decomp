@@ -166,7 +166,7 @@ typedef struct {
     Vec3 target;
     u8 pad_1C[0x8];
 } Obj_3_bss_A2468;
-extern char *lbl_1_data_21078[];
+#include "game/name_tables.h"
 
 #include "game/game_main.h"
 
@@ -181,7 +181,7 @@ extern s32 lbl_3_bss_24370;
 
 extern s32 lbl_1_data_416B8[][3];
 #include "game/mode.h"
-extern char *lbl_1_data_212A8[];
+
 extern s16 lbl_3_bss_7EBAC;
 extern s16 lbl_3_bss_7EBB0[41];
 extern s16 lbl_3_bss_7EC02;

@@ -95,10 +95,10 @@ extern Obj_1_data_2ABAC lbl_1_data_2ABAC;
 extern u8 lbl_1_data_2A92C[0x54];
 
 // lbl_1_data_2AB54: .data size 0x58, 1 refs from burner.c (own data block)
-extern u8 lbl_1_data_2AB54[0x58];
+extern char *lbl_1_data_2AB54[22];
 
 // lbl_1_data_2AA24: .data size 0x58, 1 refs from burner.c (own data block)
-extern u8 lbl_1_data_2AA24[0x58];
+extern char *lbl_1_data_2AA24[22];
 
 // lbl_1_data_2BD54: .data size 0xA68, 1 refs from burner.c (own data block)
 extern char *lbl_1_data_2BD54[111][6];

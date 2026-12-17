@@ -747,8 +747,8 @@ char *fn_1_F8DC4(s16 index0, s16 index1, char *buffer) {
     table = lbl_1_rodata_6FF0;
     return strcpy(buffer, table.values[index0][index1]);
 }
-extern const char *lbl_1_data_2AB54[22];
-extern const char *lbl_1_data_2AA24[22];
+
+
 
 char *fn_1_F8E30(s16 index, s16 category, char *buffer) {
     StringTable table_a = lbl_1_rodata_7050;

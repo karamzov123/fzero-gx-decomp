@@ -235,8 +235,8 @@ extern void fn_1_520A0(void);
 extern void fn_1_52070(u32);
 extern void fn_1_520CC(void);
 extern void fn_1_141360(u32, s32, s32, s32, f32, f32);
-extern char *lbl_1_data_21078[];
-extern char *lbl_1_data_212A8[];
+
+
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 /* interview.c .data in retail order, up to the strings and switch tables of fn_17_50F0 and fn_17_58E0 */
 
