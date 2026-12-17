@@ -606,7 +606,7 @@ void fn_3_BD00(s16 arg0, s16 arg1, s16 arg2, u32 arg3);
 void fn_3_BD30(void);
 
 /* ==== prologue ==== */
-extern void *lbl_1_bss_6D82C;
+#include "game/scene_models.h"
 #include "game/sound_streams.h" /* the sound state: its first word is the BGM stream handle */
 
 extern s16 lbl_1_bss_96A;

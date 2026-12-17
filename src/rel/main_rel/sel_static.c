@@ -156,7 +156,7 @@ extern void fn_1_12A2D0(s32 value);
 extern void fn_1_12A2B8(u32);
 extern void fn_1_12AB38(void *arg0);
 extern void *fn_1_12AC00(void *arg0);
-extern void *lbl_1_bss_6D82C;
+#include "game/scene_models.h"
 extern void fn_80071718(void *arg);
 extern const MachineMapping lbl_1_rodata_8180;
 extern void fn_1_12D354(void *, void *, void *);

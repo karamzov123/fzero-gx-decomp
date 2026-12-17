@@ -1253,9 +1253,9 @@ extern void fn_1_8019C(u32);
 extern void fn_1_12B3F8(void *, u32, u32, void *, void *, void *);
 extern void fn_1_12C6BC(u32);
 extern void fn_10_1B658(void);
-extern u32 lbl_1_bss_6D82C;
+#include "game/scene_models.h"
 extern void fn_1_12AB38(void *);
-extern u32 fn_1_D3884(void *);
+extern void *fn_1_D3884(void *);
 extern s16 fn_1_12C930(s16);
 extern void fn_1_8F198(void *, s32, u32, u32);
 extern s16 fn_1_12CCB0(s16, s16);
@@ -4747,9 +4747,9 @@ void fn_10_7E84(void) {
     }
 
     fn_10_96F8(base - 0x6c60, (0));
-    if (*(void **)(*(u8 (*)[])&lbl_1_bss_6D82C) != 0) {
-        fn_80071718(*(void **)(*(u8 (*)[])&lbl_1_bss_6D82C));
-        *(u32 **)(*(u8 (*)[])&lbl_1_bss_6D82C) = 0;
+    if (lbl_1_bss_6D82C != 0) {
+        fn_80071718(lbl_1_bss_6D82C);
+        lbl_1_bss_6D82C = 0;
     }
 
     *rec = -1;
@@ -5390,9 +5390,9 @@ void fn_10_95A0(fn_10_95A0_SelBlock *data) {
         fn_1_12C5E4(data);
         fn_1_12A2B8(0);
 
-        if ((*(void * *)&lbl_1_bss_6D82C) != 0) {
-            fn_80071718((*(void * *)&lbl_1_bss_6D82C));
-            (*(void * *)&lbl_1_bss_6D82C) = 0;
+        if (lbl_1_bss_6D82C != 0) {
+            fn_80071718(lbl_1_bss_6D82C);
+            lbl_1_bss_6D82C = 0;
         }
 
         if (value != -1) {

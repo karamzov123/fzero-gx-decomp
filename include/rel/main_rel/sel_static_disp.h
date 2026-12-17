@@ -100,14 +100,7 @@ extern SelectionList lbl_1_bss_8E550;
 extern char lbl_1_data_42878[4];
 
 // lbl_1_bss_6D82C: .bss size 0xC, 3 refs from sel_static_disp.c
-#ifndef FZGX_TYPEDEF_Obj_1_bss_6D82C
-#define FZGX_TYPEDEF_Obj_1_bss_6D82C
-typedef struct {
-    u32 unk_0;  // 13 loads, 10 stores
-    u8 pad_4[0x8];
-} Obj_1_bss_6D82C;
-#endif
-extern Obj_1_bss_6D82C lbl_1_bss_6D82C;
+extern void *lbl_1_bss_6D82C;
 
 // lbl_1_data_42478: .data size 0x2, 2 refs from sel_static_disp.c (own data block)
 extern u16 lbl_1_data_42478;

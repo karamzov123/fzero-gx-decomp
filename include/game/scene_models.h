@@ -51,5 +51,6 @@ enum {
 extern AvModelArchive *lbl_1_bss_38454; /* init/common.gma */
 extern AvModelArchive *lbl_1_bss_38458; /* init/efcmdl.gma, loaded for races */
 extern AvModelArchive *lbl_1_bss_38460[SCENE_MODELS_COUNT];
+extern void *lbl_1_bss_6D82C; /* carcmntex.tpl */
 
 #endif
