@@ -12,7 +12,7 @@ extern void SJCRS_Unlock(void);
 
 void GCRNA_UnlockCs(void);
 
-extern u32 SJCRS_Lock(void);
+extern void SJCRS_Lock(void);
 
 void GCRNA_LockCs(void);
 

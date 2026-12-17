@@ -40,7 +40,9 @@ typedef struct LSCObject {
 
 /* read through a volatile lvalue so the access is not optimised away */
 extern volatile u32 lbl_800922C0[];
-s32 lbl_8018AE10[1];
+/* The lock nesting level; volatile as in CRI's sj_crs.c (MK Deception decomp), so the test after the decrement
+ * re-reads it. */
+volatile s32 lbl_8018AE10; /* fzgx-allow: S2 CRI declares the nesting level volatile */
 s32 lbl_8018AE14;
 
 extern void LSC_LockCrs(void *);
@@ -143,22 +145,15 @@ static inline void lsc_StatWait(LSCObject *lsc) {
 void lsc_ExecHndl(LSCObject *lsc);
 
 void SJCRS_Unlock(void) {
-    /* refcount is decremented from interrupt context; the test must re-read it */
-    volatile s32 *counter = (volatile s32 *)&lbl_8018AE10;
-    *counter = *counter - 1;
-    if (*counter == 0) {
+    lbl_8018AE10--;
+    if (lbl_8018AE10 == 0) {
         OSRestoreInterrupts(lbl_8018AE14);
     }
 }
 
-u32 SJCRS_Lock(void) {
-    u32 v1;
-    u32 t0;
-    if ((s32)lbl_8018AE10[0] == 0) {
-        t0 = OSDisableInterrupts();
-        lbl_8018AE14 = t0;
+void SJCRS_Lock(void) {
+    if (lbl_8018AE10 == 0) {
+        lbl_8018AE14 = OSDisableInterrupts();
     }
-    v1 = lbl_8018AE10[0];
-    lbl_8018AE10[0] = v1 + 1;
-    return v1;
+    lbl_8018AE10++;
 }

@@ -42,7 +42,6 @@ static u32 lsc_init_cnt;
 LSCObject lsc_obj[16];
 /* read through a volatile lvalue so the access is not optimised away */
 const char *const volatile lbl_800922C0 = "\nLSC/GC Ver.2.11 Build:May  9 2003 17:09:53\n";
-extern s32 lbl_8018AE10[];
 extern s32 lbl_8018AE14[];
 
 extern void LSC_LockCrs(void *);

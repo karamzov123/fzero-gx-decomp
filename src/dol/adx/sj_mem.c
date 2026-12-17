@@ -1,37 +1,9 @@
 #include "types.h"
 #include "msl/string.h"
 
-extern u32 SJCRS_Unlock(void);
-extern u32 SJCRS_Lock(void);
-extern u32 lbl_8018AE18[];
-extern u8 lbl_8018AE1C[1156];
-
-
-typedef u32 (*fn_80057774_Fn0)(s32, s32);
-
-
-u32 SJMEM_IsGetChunk(u32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
-    s32 var_r0;
-    s32 temp_r3;
-    fn_80057774_Fn0 temp_r12;
-
-    SJCRS_Lock();
-    if (arg1 == 0) {
-        var_r0 = 0;
-    } else if (arg1 == 1) {
-        temp_r3 = *(s32 *)(arg0 + 12);
-        var_r0 = (temp_r3 < arg2) ? temp_r3 : arg2;
-    } else {
-        var_r0 = 0;
-        temp_r12 = *(fn_80057774_Fn0 *)(arg0 + 28);
-        if (temp_r12 != NULL) {
-            temp_r12(*(s32 *)(arg0 + 32), -3);
-        }
-    }
-    *arg3 = var_r0;
-    SJCRS_Unlock();
-    return !(arg2 - var_r0);
-}
+extern void SJCRS_Unlock(void);
+extern void SJCRS_Lock(void);
+extern void SJERR_CallErr(const char *message);
 
 typedef struct SJCK {
     unsigned char *data;
@@ -81,7 +53,36 @@ typedef struct SJMemory {
 } SJMemory;
 
 
+typedef char SJMemorySizeCheck[sizeof(SJMemory) == 0x24 ? 1 : -1];
+
+/* A memory stream joint (CRI SJ, version 6.14): a fixed buffer read once from the start. Channel 1 is the data,
+ * channel 0 (free space) is always empty. */
+extern SJMemory lbl_8018AE1C[32];
+extern s32 lbl_8018AE18;
+
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
+
+int SJMEM_IsGetChunk(SJ *sj, int channel, int size, int *available) {
+    SJMemory *memory = (SJMemory *)sj;
+    int obtainable;
+    s32 data_size;
+
+    SJCRS_Lock();
+    if (channel == 0) {
+        obtainable = 0;
+    } else if (channel == 1) {
+        data_size = memory->available;
+        obtainable = data_size < size ? data_size : size;
+    } else {
+        obtainable = 0;
+        if (memory->error_callback != 0) {
+            memory->error_callback(memory->error_object, -3);
+        }
+    }
+    *available = obtainable;
+    SJCRS_Unlock();
+    return !(size - obtainable);
+}
 
 void SJMEM_UngetChunk(SJ *sj, int channel, SJCK *chunk) {
     int position;
@@ -119,205 +120,146 @@ void SJMEM_UngetChunk(SJ *sj, int channel, SJCK *chunk) {
     SJCRS_Unlock();
 }
 
-typedef u32 (*fn_8005795C_Fn0)(u32, u32);
-struct fn_8005795C_Arg2 {
-    u8 pad_0[0x4];
-    u32 unk_4;
-};
+void SJMEM_PutChunk(SJ *sj, int channel, SJCK *chunk) {
+    SJMemory *memory = (SJMemory *)sj;
 
-
-u32 SJMEM_PutChunk(u32 arg0, u32 arg1, struct fn_8005795C_Arg2 *arg2) {
-    u32 t1, t2;
-    if ((s32)arg2->unk_4 > 0) {
-    if (*(u32 *)(arg2) == 0) {
-    return arg0;
+    if (chunk->len <= 0 || chunk->data == 0) {
+        return;
     }
     SJCRS_Lock();
-    if (arg1 > 1) {
-    *(u32 *)((u8 *)(u32)arg2 + 4) = 0;
-    *(u32 *)((u8 *)(u32)arg2 + 0) = 0;
-    if (*(u32 *)(arg0 + 28) != 0) {
-    t1 = ((fn_8005795C_Fn0)*(u32 *)(arg0 + 28))(*(u32 *)(arg0 + 32), -3);
-    }
-    }
-    t2 = SJCRS_Unlock();
-    return t2;
-    }
-    return arg0;
-}
-
-typedef u32 (*fn_800579F0_Fn0)(u32, u32);
-
-
-void SJMEM_GetChunk(void *arg0, s32 arg1, s32 arg2, void *arg3) {
-    s32 var_r0;
-    s32 (*temp_r12)(s32, s32);
-    s32 temp_r3;
-
-    SJCRS_Lock();
-    if (arg1 == 0) {
-        (*(s32 *)((u8 *)(arg3) + 4)) = 0;
-        (*(s32 *)((u8 *)(arg3))) = 0;
-    } else if (arg1 == 1) {
-        temp_r3 = *(s32 *)((u8 *)(arg0) + 12);
-        var_r0 = arg2;
-        if (temp_r3 < arg2) {
-            var_r0 = temp_r3;
-        }
-        (*(s32 *)((u8 *)(arg3) + 4)) = var_r0;
-        (*(s32 *)((u8 *)(arg3))) = ((*(s32 *)((u8 *)(arg0) + 20)) + (*(s32 *)((u8 *)(arg0) + 16)));
-        (*(s32 *)((u8 *)(arg0) + 16)) = ((*(s32 *)((u8 *)(arg0) + 16)) + (*(s32 *)((u8 *)(arg3) + 4)));
-        (*(s32 *)((u8 *)(arg0) + 12)) = ((*(s32 *)((u8 *)(arg0) + 12)) - (*(s32 *)((u8 *)(arg3) + 4)));
+    if (channel == 0) {
+    } else if (channel == 1) {
     } else {
-        (*(s32 *)((u8 *)(arg3) + 4)) = 0;
-        (*(s32 *)((u8 *)(arg3))) = 0;
-        temp_r12 = (s32 (*)(s32, s32))(*(s32 (**)(s32, s32))((u8 *)(arg0) + 28));
-        if (temp_r12 != NULL) {
-            temp_r12(*(s32 *)((u8 *)(arg0) + 32), -3);
+        chunk->len = 0;
+        chunk->data = 0;
+        if (memory->error_callback != 0) {
+            memory->error_callback(memory->error_object, -3);
         }
     }
     SJCRS_Unlock();
 }
 
-typedef void (*fn_80057AD8_Fn0)(u32, s32);
+void SJMEM_GetChunk(SJ *sj, int channel, int max_size, SJCK *chunk) {
+    SJMemory *memory = (SJMemory *)sj;
+    s32 data_size;
 
-struct fn_80057AD8_Arg0 {
-    u8 pad_0[0xC];
-    u32 unk_C;
-    u8 pad_10[0xC];
-    fn_80057AD8_Fn0 unk_1C;
-    u32 unk_20;
-};
+    SJCRS_Lock();
+    if (channel == 0) {
+        chunk->len = 0;
+        chunk->data = 0;
+    } else if (channel == 1) {
+        data_size = memory->available;
+        chunk->len = data_size < max_size ? data_size : max_size;
+        chunk->data = memory->buffer + memory->read_position;
+        memory->read_position += chunk->len;
+        memory->available -= chunk->len;
+    } else {
+        chunk->len = 0;
+        chunk->data = 0;
+        if (memory->error_callback != 0) {
+            memory->error_callback(memory->error_object, -3);
+        }
+    }
+    SJCRS_Unlock();
+}
 
-s32 SJMEM_GetNumData(struct fn_80057AD8_Arg0 *arg0, s32 arg1) {
-    if (arg1 == 1) {
-        return arg0->unk_C;
-    } else if (arg1 == 0) {
+int SJMEM_GetNumData(SJ *sj, int channel) {
+    SJMemory *memory = (SJMemory *)sj;
+
+    if (channel == 1) {
+        return memory->available;
+    } else if (channel == 0) {
         return 0;
     } else {
-        if (arg0->unk_1C != 0) {
-            arg0->unk_1C(arg0->unk_20, -3);
+        if (memory->error_callback != 0) {
+            memory->error_callback(memory->error_object, -3);
         }
         return 0;
     }
 }
 
-struct fn_80057B34_Arg0 {
-    u8 pad_0[0xC];
-    u32 unk_C;
-    u32 unk_10;
-    u8 pad_14[0x4];
-    u32 unk_18;
-};
+void SJMEM_Reset(SJ *sj) {
+    SJMemory *memory = (SJMemory *)sj;
 
-void SJMEM_Reset(struct fn_80057B34_Arg0 *arg0) {
-    arg0->unk_C = arg0->unk_18;
-    arg0->unk_10 = 0;
+    memory->available = memory->buffer_size;
+    memory->read_position = 0;
 }
 
-struct fn_80057B48_Arg0 {
-    u8 pad_0[0x1C];
-    u32 unk_1C;
-    u32 unk_20;
-};
+void SJMEM_EntryErrFunc(SJ *sj, SJErrorCallback callback, void *object) {
+    SJMemory *memory = (SJMemory *)sj;
 
-void SJMEM_EntryErrFunc(struct fn_80057B48_Arg0 *arg0, u32 arg1, u32 arg2) {
-    arg0->unk_1C = arg1;
-    arg0->unk_20 = arg2;
+    memory->error_callback = callback;
+    memory->error_object = object;
 }
 
-struct fn_80057B54_Arg0 {
-    u8 pad_0[0x8];
-    u32 unk_8;
-};
-
-u32 SJMEM_GetUuid(struct fn_80057B54_Arg0 *arg0) {
-    return arg0->unk_8;
+const void *SJMEM_GetUuid(SJ *sj) {
+    return ((SJMemory *)sj)->uuid;
 }
 
-void SJMEM_Destroy(u32 arg0) {
-    if (arg0 != 0) {
-    memset((void *)arg0, 0, 36);
-    *(u32 *)((u8 *)arg0 + 4) = 0;
+void SJMEM_Destroy(SJ *sj) {
+    SJMemory *memory = (SJMemory *)sj;
+
+    if (memory != 0) {
+        memset(memory, 0, sizeof(*memory));
+        memory->used = 0;
     }
 }
-
-typedef struct {
-    void *vtable;
-    int active;
-    void *type;
-    void *link;
-    int zero;
-    void *arg0;
-    void *arg1;
-    void *callback;
-    void *self;
-} Fn80057B9CEntry;
 
 static SJInterface sjmem_vtbl = {
     {0, 0, 0},
-    (void (*)(SJ *))SJMEM_Destroy,
-    (const void *(*)(SJ *))SJMEM_GetUuid,
-    (void (*)(SJ *))SJMEM_Reset,
-    (void (*)(SJ *, int, int, SJCK *))SJMEM_GetChunk,
+    SJMEM_Destroy,
+    SJMEM_GetUuid,
+    SJMEM_Reset,
+    SJMEM_GetChunk,
     SJMEM_UngetChunk,
-    (void (*)(SJ *, int, SJCK *))SJMEM_PutChunk,
-    (int (*)(SJ *, int))SJMEM_GetNumData,
-    (int (*)(SJ *, int, int, int *))SJMEM_IsGetChunk,
-    (void (*)(SJ *, SJErrorCallback, void *))SJMEM_EntryErrFunc,
+    SJMEM_PutChunk,
+    SJMEM_GetNumData,
+    SJMEM_IsGetChunk,
+    SJMEM_EntryErrFunc,
 };
-const u8 lbl_800922E0[16] = {
-    0xDDU, 0x9EU, 0xEEU, 0x41U, 0x16U, 0x79U, 0x11U, 0xD2U,
-    0x93U, 0x6CU, 0x00U, 0x60U, 0x08U, 0x94U, 0x48U, 0xBCU,
-};
-extern void SJMEM_Error(void);
+const SJMemoryUuid lbl_800922E0 = {0xDD9EEE41, 0x1679, 0x11D2, {0x93, 0x6C, 0x00, 0x60, 0x08, 0x94, 0x48, 0xBC}};
+void SJMEM_Error(void *object, int error);
 
-Fn80057B9CEntry *SJMEM_Create(void *arg0, void *arg1) {
-    Fn80057B9CEntry *entry;
-    int count;
+SJ *SJMEM_Create(void *buffer, int buffer_size) {
+    SJMemory *memory;
+    int index;
 
-    for (count = 0; count < 32; count++) {
-        if (((Fn80057B9CEntry *)lbl_8018AE1C)[count].active == 0) {
+    for (index = 0; index < 32; index++) {
+        if (lbl_8018AE1C[index].used == 0) {
             break;
         }
     }
-    if (count == 32) {
+    if (index == 32) {
         return 0;
     }
-    entry = &((Fn80057B9CEntry *)lbl_8018AE1C)[count];
-    entry->active = 1;
-    entry->vtable = &sjmem_vtbl;
-    entry->arg0 = arg0;
-    entry->arg1 = arg1;
-    entry->type = (u8 *)lbl_800922E0;
-    entry->callback = SJMEM_Error;
-    entry->self = entry;
-    entry->link = entry->arg1;
-    entry->zero = 0;
-    return entry;
+    memory = &lbl_8018AE1C[index];
+    memory->used = 1;
+    memory->interface = &sjmem_vtbl;
+    memory->buffer = buffer;
+    memory->buffer_size = buffer_size;
+    memory->uuid = &lbl_800922E0;
+    memory->error_callback = SJMEM_Error;
+    memory->error_object = memory;
+    SJMEM_Reset((SJ *)memory);
+    return (SJ *)memory;
 }
 
 void SJMEM_Finish(void) {
-    if (--lbl_8018AE18[0] == 0) {
-        memset(lbl_8018AE1C, 0, 0x480);
+    if (--lbl_8018AE18 == 0) {
+        memset(lbl_8018AE1C, 0, sizeof(lbl_8018AE1C));
     }
 }
 
-u32 SJMEM_Init(u32 arg0, u32 arg1) {
-    u32 v0;
-    if ((s32)lbl_8018AE18[0] == 0) {
-        memset(lbl_8018AE1C, 0, 1152);
+void SJMEM_Init(void) {
+    if (lbl_8018AE18 == 0) {
+        memset(lbl_8018AE1C, 0, sizeof(lbl_8018AE1C));
     }
-    v0 = lbl_8018AE18[0];
-    lbl_8018AE18[0] = v0 + 1;
-    return v0;
+    lbl_8018AE18++;
 }
 
-extern u32 SJERR_CallErr(const void *);
-
-void SJMEM_Error(void) {
+void SJMEM_Error(void *object, int error) {
     SJERR_CallErr("SJMEM Error");
 }
 
-u8 lbl_8018AE1C[1156];
-u32 lbl_8018AE18[1];
+SJMemory lbl_8018AE1C[32];
+s32 lbl_8018AE18;
