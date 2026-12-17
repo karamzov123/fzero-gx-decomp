@@ -181,8 +181,6 @@ extern f32 fn_1_A6FE8(void);
 extern void fn_1_549F4(void *arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
 extern void fn_1_A7024(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
 extern s16 lbl_1_bss_962;
-extern u32 lbl_1_bss_71688;
-extern u32 lbl_1_bss_7168C;
 extern char lbl_1_bss_198[];
 extern const char *lbl_1_data_370[];
 extern void fn_80007AB4(void *);
@@ -92847,8 +92845,6 @@ extern InterviewEntry lbl_1_bss_525C[51];
 
 extern s16 lbl_1_bss_964;
 extern s16 lbl_1_bss_96A;
-extern u32 lbl_1_bss_7167C;
-extern u32 lbl_1_bss_71680;
 
 extern void fn_1_4A00(s32, u8, void *);
 extern u32 fn_1_B724(void *, void *, u32, f32);
@@ -92886,8 +92882,8 @@ void _prolog(void) {
         state->flags = 1;
     }
     fn_1_4A00(1, 0x1E, (void *)lbl_17_bss_18);
-    lbl_1_bss_7167C = (u32)fn_17_23C;
-    lbl_1_bss_71680 = (u32)fn_17_2B4;
+    lbl_1_bss_7167C = fn_17_23C;
+    lbl_1_bss_71680 = fn_17_2B4;
     lbl_1_bss_71684 = fn_17_394;
     {
         static const Vec3 dir = {0.0f, 0.0f, -10.0f};
@@ -92959,8 +92955,8 @@ typedef void (*InterviewFunc)(void);
 typedef struct fn_17_394_InterviewEntry {
     u32 unk_0;
     InterviewFunc func;
-    u32 value_8;
-    u32 value_c;
+    InterviewFunc value_8;
+    InterviewFunc value_c;
 } fn_17_394_InterviewEntry;
 
 void fn_17_394(void) {

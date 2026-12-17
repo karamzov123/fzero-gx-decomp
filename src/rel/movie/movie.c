@@ -124,10 +124,6 @@ extern char lbl_1_bss_198[][64];
 #include "game/pad.h"
 #include "game/pad_state.h"
 #include "game/sound_streams.h"
-extern u32 lbl_1_bss_7167C;
-extern u32 lbl_1_bss_71680;
-extern u32 lbl_1_bss_71688;
-extern u32 lbl_1_bss_7168C;
 extern u32 lbl_1_bss_8B614[2];
 extern char *lbl_1_data_370[];
 extern void (*lbl_1_bss_194)(MovieInit *);
@@ -318,8 +314,8 @@ void _prolog(void) {
     lbl_1_bss_970.unk_0 = 0;
     lbl_1_bss_970.unk_4 = 0;
     if (strcmp(lbl_1_bss_198[0], "TESTMODE") != 0) { lbl_1_bss_96A = 0x83; } else { lbl_1_bss_96A = 0x82; }
-    lbl_1_bss_7167C = (u32)fn_5_200;
-    lbl_1_bss_71680 = (u32)fn_5_220;
+    lbl_1_bss_7167C = fn_5_200;
+    lbl_1_bss_71680 = fn_5_220;
     lbl_1_bss_71684 = fn_5_320;
     fn_1_A5AA0(VERSION_SELECT("fze.movie_module.rel", "fzp.movie_module.rel", "fz.movie_module.rel"), sRelInfo);
     if (lbl_1_bss_964 != 0xF) {
@@ -450,8 +446,8 @@ void fn_5_320(void) {
 
     task = lbl_5_data_40;
     task += lbl_1_bss_962 - 129;
-    lbl_1_bss_71688 = (u32)task->main;
-    lbl_1_bss_7168C = (u32)task->disp;
+    lbl_1_bss_71688 = task->main;
+    lbl_1_bss_7168C = task->disp;
     task->init();
 }
 /* fzgx:end fn_5_320 */

@@ -85,10 +85,6 @@ typedef struct ColchgScene {
 extern u16 lbl_1_bss_96A;
 extern u16 lbl_1_bss_968;
 extern s16 lbl_1_bss_962;
-extern void (*lbl_1_bss_7167C)(void);
-extern void (*lbl_1_bss_71680)(void);
-extern void (*lbl_1_bss_71688)(void);
-extern void (*lbl_1_bss_7168C)(void);
 #include "game/game_main.h"
 extern ColorEntry *lbl_1_data_1FB6C[];
 

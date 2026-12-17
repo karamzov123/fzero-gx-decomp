@@ -56,10 +56,6 @@ extern u8 lbl_1_bss_7AC40[];
 extern s32 lbl_1_bss_7180C;
 extern u32 lbl_1_bss_7C850[3];
 #include "game/sound_streams.h"
-extern void (*lbl_1_bss_7167C)(void);
-extern void (*lbl_1_bss_71680)(void);
-extern void (*lbl_1_bss_71688)(void);
-extern void (*lbl_1_bss_7168C)(void);
 
 extern u32 lbl_801A63C0;
 #include "game/game_main.h"

@@ -145,8 +145,6 @@ extern s16 lbl_1_bss_96A;
 extern s16 lbl_1_bss_8CA26;
 extern u8 lbl_1_bss_8CA28;
 #include "game/sound_streams.h"
-extern void *lbl_1_bss_7167C;
-extern void *lbl_1_bss_71680;
 
 extern s32 fn_1_152970(s16 *, s16 *, s16, u32, SelCell *, s16, s16);
 extern void sound_scene_begin(void);
@@ -1337,8 +1335,6 @@ extern void fn_1_F79C8(void);
 u32 lbl_10_bss_55668;
 extern void fn_10_1B660(void);
 extern void SelSinglecheckDisp(void);
-extern void (*lbl_1_bss_71688)(void);
-extern void (*lbl_1_bss_7168C)(void);
 u8 lbl_10_bss_5566C;
 Obj_10_bss_55670 lbl_10_bss_55670;
 
