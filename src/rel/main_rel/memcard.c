@@ -6,7 +6,6 @@
 #define lbl_1_bss_71808 hdr_bss_71808
 #define lbl_1_bss_718B1 hdr_bss_718B1
 #define lbl_1_bss_718B4 hdr_bss_718B4
-#define lbl_1_bss_718E0 hdr_bss_718E0
 #define lbl_1_bss_7730A hdr_bss_7730A
 #define lbl_1_bss_77380 hdr_bss_77380
 #define lbl_1_bss_7A380 hdr_bss_7A380
@@ -21,6 +20,7 @@
 #define lbl_1_data_3D11C hdr_data_3D11C
 #define lbl_1_data_3D124 hdr_data_3D124
 #include "rel/main_rel/course_background.h"
+#include "game/save_data.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "dol/mem_util.h"
@@ -61,7 +61,6 @@
 #undef lbl_1_bss_71808
 #undef lbl_1_bss_718B1
 #undef lbl_1_bss_718B4
-#undef lbl_1_bss_718E0
 #undef lbl_1_bss_7730A
 #undef lbl_1_bss_77380
 #undef lbl_1_bss_7A380
@@ -1123,20 +1122,6 @@ struct GhostFileNode {
     char unk_20[0x1E];
     u8 unk_3E;
 };
-
-/* fn_1_AD264 */
-typedef struct GhostRegs {
-    u16 unk_0;
-    u8 unk_2;
-    u8 unk_3;
-    u8 pad_4[2];
-    u16 unk_6;
-    u8 pad_8[0x198];
-    u16 unk_1A0;
-    u8 pad_1A2[0x537E];
-    u16 unk_5520;
-    u8 pad_5522[0x4BE];
-} GhostRegs;
 
 /* fn_1_AD264 */
 
@@ -2279,7 +2264,7 @@ static u8 lbl_1_bss_718B9;
 static s32 lbl_1_bss_718BC;
 Obj_1_bss_718C0 lbl_1_bss_718C0;
 /* 32-byte aligned like lbl_1_bss_77380: the card transfer buffer at +0x55C2 is handed to CARD */
-GhostRegs lbl_1_bss_718E0 __attribute__((aligned(32)));
+SaveData lbl_1_bss_718E0 __attribute__((aligned(32)));
 static s32 lbl_1_bss_772C0[2];
 static u8 lbl_1_bss_772C8[0x40];
 static u8 lbl_1_bss_77308;
@@ -3528,7 +3513,7 @@ void fn_1_AA590(void)
     lbl_1_bss_718B9 = 0;
     lbl_1_bss_718BC = 0;
     fn_1_C3378();
-    lbl_1_bss_718C0.unk_0 = (Obj_1_bss_718C0_At0 *)((u8 *)&lbl_1_bss_718E0 + 0x55c2);
+    lbl_1_bss_718C0.unk_0 = (Obj_1_bss_718C0_At0 *)lbl_1_bss_718E0.unk_55C2;
     lbl_1_data_3C1E4 = 100;
     lbl_1_bss_772C0[0] = -1;
     lbl_1_bss_772C0[1] = -1;
@@ -5438,10 +5423,10 @@ void fn_1_AD264(struct CardTask *a)
                     *(u16 *)(buf + 0x2060) = m->unk_18 >> 32;
                     m = a->unk_24;
                     *(u16 *)(buf + 0x2066) = m->unk_18 >> 48;
-                    lbl_1_bss_718E0.unk_1A0 = *(u16 *)(buf + 0x2200);
-                    lbl_1_bss_718E0.unk_5520 = *(u16 *)(buf + 0x7580);
-                    lbl_1_bss_718E0.unk_0 = *(u16 *)(buf + 0x2060);
-                    lbl_1_bss_718E0.unk_6 = *(u16 *)(buf + 0x2066);
+                    lbl_1_bss_718E0.card_serial_0 = *(u16 *)(buf + 0x2200);
+                    lbl_1_bss_718E0.card_serial_16 = *(u16 *)(buf + 0x7580);
+                    lbl_1_bss_718E0.card_serial_32 = *(u16 *)(buf + 0x2060);
+                    lbl_1_bss_718E0.card_serial_48 = *(u16 *)(buf + 0x2066);
                     a->unk_50 = 1;
                     a->unk_48 = a->unk_24->unk_18;
                     lbl_1_bss_7730A = a->unk_00;
@@ -14794,22 +14779,22 @@ void fn_1_C3378(void) {
     s32 i;
 
     fn_80008BEC(&lbl_1_bss_718E0, 0, 0x59E0);
-    lbl_1_bss_718C0.unk_0 = (Obj_1_bss_718C0_At0 *)((u8 *)&lbl_1_bss_718E0 + 0x55C2);
+    lbl_1_bss_718C0.unk_0 = (Obj_1_bss_718C0_At0 *)lbl_1_bss_718E0.unk_55C2;
     /* retail stores halfwords at 0x0, 0x6, 0x1A0 and 0x5520 (sth), though symbols.txt types lbl_1_bss_718E0 as
      * byte data */
-    lbl_1_bss_718E0.unk_1A0 = 0;
-    lbl_1_bss_718E0.unk_5520 = 0;
-    lbl_1_bss_718E0.unk_0 = 0;
-    lbl_1_bss_718E0.unk_6 = 0;
-    lbl_1_bss_718E0.unk_2 = 0xF;
-    fn_80008BA8((void *)((u8 *)&lbl_1_bss_718E0 + 0x8), (void *)lbl_1_data_2AC0, 0x40);
-    fn_80008BA8((void *)((u8 *)&lbl_1_bss_718E0 + 0x48), (void *)lbl_1_data_2B40, 0x8);
-    fn_80008BA8((void *)((u8 *)&lbl_1_bss_718E0 + 0x5542), (void *)&lbl_1_data_2B50, 0x8);
-    fn_80008BA8((void *)((u8 *)&lbl_1_bss_718E0 + 0x554A), (void *)&lbl_1_data_2B58, 0x8);
-    lbl_1_bss_718E0.unk_3 = VERSION_SELECT(fn_1_A6F1C(), fn_1_A6F1C(), 0);
+    lbl_1_bss_718E0.card_serial_0 = 0;
+    lbl_1_bss_718E0.card_serial_16 = 0;
+    lbl_1_bss_718E0.card_serial_32 = 0;
+    lbl_1_bss_718E0.card_serial_48 = 0;
+    lbl_1_bss_718E0.rumble_mask = 0xF;
+    fn_80008BA8(lbl_1_bss_718E0.cal_gate, lbl_1_data_2AC0, 0x40);
+    fn_80008BA8(lbl_1_bss_718E0.cal_center, lbl_1_data_2B40, 0x8);
+    fn_80008BA8(lbl_1_bss_718E0.cal_max, lbl_1_data_2B50, 0x8);
+    fn_80008BA8(lbl_1_bss_718E0.cal_dead, lbl_1_data_2B58, 0x8);
+    lbl_1_bss_718E0.display_mode = VERSION_SELECT(fn_1_A6F1C(), fn_1_A6F1C(), 0);
     fn_1_3B34();
-    fn_80008BA8((void *)((u8 *)&lbl_1_bss_718E0 + 0x50), (void *)lbl_1_bss_AA0, 0x150);
-    fn_80008BA8((void *)((u8 *)&lbl_1_bss_718E0 + 0x5556), (void *)&lbl_1_data_2B60, 0x4);
+    fn_80008BA8(lbl_1_bss_718E0.pad_cfg, lbl_1_bss_AA0, 0x150);
+    fn_80008BA8(lbl_1_bss_718E0.unk_5556, lbl_1_data_2B60, 0x4);
 
     bytes = &lbl_1_bss_718C0.unk_0->unk_4;
     for (i = 0; i < 4; i++) {
@@ -14829,15 +14814,15 @@ void fn_1_C34F0(void) {
     Obj_1_bss_718C0_At0 *card_buffer;
     u8 *serialized_data;
 
-    fn_1_F755C(lbl_1_bss_718E0.unk_2);
-    fn_80008BA8((void *)lbl_1_data_2AC0, (void *)((u8 *)&lbl_1_bss_718E0 + 0x8), 0x40);
-    fn_80008BA8((void *)lbl_1_data_2B40, (void *)((u8 *)&lbl_1_bss_718E0 + 0x48), 0x8);
-    fn_80008BA8((void *)&lbl_1_data_2B50, (void *)((u8 *)&lbl_1_bss_718E0 + 0x5542), 0x8);
-    fn_80008BA8((void *)&lbl_1_data_2B58, (void *)((u8 *)&lbl_1_bss_718E0 + 0x554A), 0x8);
-    fn_80008BA8((void *)lbl_1_bss_AA0, (void *)((u8 *)&lbl_1_bss_718E0 + 0x50), 0x150);
-    fn_80008BA8((void *)&lbl_1_data_2B60, (void *)((u8 *)&lbl_1_bss_718E0 + 0x5556), 0x4);
+    fn_1_F755C(lbl_1_bss_718E0.rumble_mask);
+    fn_80008BA8(lbl_1_data_2AC0, lbl_1_bss_718E0.cal_gate, 0x40);
+    fn_80008BA8(lbl_1_data_2B40, lbl_1_bss_718E0.cal_center, 0x8);
+    fn_80008BA8(lbl_1_data_2B50, lbl_1_bss_718E0.cal_max, 0x8);
+    fn_80008BA8(lbl_1_data_2B58, lbl_1_bss_718E0.cal_dead, 0x8);
+    fn_80008BA8(lbl_1_bss_AA0, lbl_1_bss_718E0.pad_cfg, 0x150);
+    fn_80008BA8(lbl_1_data_2B60, lbl_1_bss_718E0.unk_5556, 0x4);
 
-    fn_1_A6840(lbl_1_bss_718E0.unk_3 <= 1 ? lbl_1_bss_718E0.unk_3 : 1);
+    fn_1_A6840(lbl_1_bss_718E0.display_mode <= 1 ? lbl_1_bss_718E0.display_mode : 1);
 
     card_buffer = lbl_1_bss_718C0.unk_0;
     serialized_data = (u8 *)card_buffer + 0x4;

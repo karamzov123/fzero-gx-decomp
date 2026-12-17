@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/save_data.h"
 #include "game/rel_module.h"
 #include "game/race_select.h"
 #include "rel/main_rel/load_api.h"
@@ -1330,7 +1331,6 @@ extern void fn_8006FDEC(void);
 extern u32 fn_1_46C60(void);
 u32 lbl_10_bss_5565C;
 s32 lbl_10_bss_55660;
-extern u32 lbl_1_bss_718E0;
 extern s32 fn_1_B7C6C(u32);
 extern u32 fn_1_B7CD4(void);
 extern void fn_1_AA6D8(int, int, void *);

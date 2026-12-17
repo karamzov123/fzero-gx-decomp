@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "game/save_data.h"
 #include "game/race_select.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
@@ -41,7 +42,6 @@ extern void fn_1_AA6D8(int, int, void *);
 extern void GXSetTevColor(s32, void *);
 extern u8 lbl_1_bss_7F0C0[];
 extern u32 lbl_1_bss_718C0;
-extern u8 lbl_1_bss_718E0;
 
 
 typedef struct { u8 r, g, b, a; } Color;

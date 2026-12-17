@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "game/save_data.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/frustum.h"
@@ -617,11 +618,6 @@ typedef u32 (*fn_1_83858_Fn0)(u32);
 struct fn_1_83858_lbl_1_bss_9F8 {
     u8 pad_0[0x1C];
     u16 unk_1C;
-};
-
-/* fn_1_83858 */
-struct fn_1_83858_lbl_1_bss_D70 {
-    u8 unk_0[1];
 };
 
 
@@ -2408,7 +2404,6 @@ extern Obj_1_bss_525C lbl_1_bss_525C;
 extern u8 lbl_1_bss_8CA28;
 #include "game/story_progress.h"
 #include "game/pad_state.h"
-extern struct fn_1_83858_lbl_1_bss_D70 lbl_1_bss_D70;
 extern BurnerColorDef **lbl_1_data_2A8D8[];
 extern f32 lbl_8006D188(s16);
 extern s16 lbl_8006D46C(void);
@@ -5503,14 +5498,14 @@ void fn_1_83858(CarBody *car) {
                 fn_1_83858_human(car);
                 break;
             case 2:
-                if (lbl_1_bss_D70.unk_0[car->unk_474] != 0) {
+                if (lbl_1_bss_D70[car->unk_474] != 0) {
                     fn_1_83694((CarBody *)car);
                 } else {
                     fn_1_83858_human(car);
                 }
                 break;
             case 3:
-                if (lbl_1_bss_D70.unk_0[car->unk_474] != 0) {
+                if (lbl_1_bss_D70[car->unk_474] != 0) {
                     fn_1_83694((CarBody *)car);
                 } else {
                     fn_1_83858_human(car);

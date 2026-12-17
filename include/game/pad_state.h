@@ -52,6 +52,7 @@ extern PadPortAxes lbl_1_bss_A48[4];
 extern PadControl lbl_1_bss_A88[4];
 extern PadAxisValues lbl_1_bss_BF0[4];
 extern u8 lbl_1_bss_CC0[4];             /* request bits that are new this frame */
+extern u8 lbl_1_bss_D70[8];             /* lbl_1_data_2B60 as the race uses it (a replay brings its own) */
 extern GamePad lbl_1_bss_D58;    /* every connected port's words ORed: "any pad" */
 
 #endif

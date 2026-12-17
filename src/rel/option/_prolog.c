@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "game/save_data.h"
 #include "game/rel_module.h"
 #include "game/race_select.h"
 #include "rel/main_rel/sound_se.h"
@@ -65,10 +66,8 @@ struct OptHandle {
 /* fn_4_D7C */
 
 /* fn_4_EF8 */
-typedef struct { s8 x, y; } StickPoint;
 
 /* fn_4_EF8 */
-typedef struct { u8 x, y; } CalPair;
 
 
 
@@ -91,10 +90,6 @@ typedef float f32;
 /* fn_4_18B8 */
 
 /* fn_4_18B8 */
-typedef struct {
-    u8 x;
-    u8 y;
-} StickMax;
 
 
 
@@ -193,11 +188,6 @@ typedef struct OptionLabel {
 /* fn_4_6678 */
 
 /* fn_4_6720 */
-/* One controller kind's button bindings: four buttons, then five stick/trigger masks. */
-typedef struct {
-    u16 button[4];
-    u32 stick[5];
-} PadCfg;
 
 /* fn_4_6720 */
 
@@ -243,7 +233,7 @@ extern void fn_1_13ABA8(u32);
 extern void fn_1_156884(s32);
 extern void fn_1_159440(int, int);
 extern void fn_1_1596DC(u32);
-extern void fn_1_17C8(s8 *, s8 *, StickPoint *, u8 *);
+extern void fn_1_17C8(s8 *, s8 *, StickPoint *, StickRange *);
 extern s8 fn_1_1ACC(s8, u8 *, u8 *);
 extern u8 fn_1_3BB0(u32);
 extern void fn_1_3C78(void);
@@ -320,38 +310,14 @@ extern u32 lbl_1_bss_71680;
 extern u32 lbl_1_bss_71688;
 extern u32 lbl_1_bss_7168C;
 extern u32 *lbl_1_bss_718C0;
-/* main.rel's save block (0x59E8 bytes): the option settings it keeps. */
-typedef struct {
-    u16 unk_0;
-    u8 unk_2;
-    u8 unk_3;
-    u8 pad_4[4];
-    StickPoint cal_gate[4][8];
-    CalPair cal_center[4];
-    PadCfg pad_cfg[4][3];
-    u8 pad_1A0[0x5382];
-    char unk_5522[0x20];
-    StickMax cal_max[4];
-    StickMax cal_dead[4];
-    u8 pad_5552[4];
-    u8 rumble[4];
-    u8 pad_555A[0x48E];
-} OptionSave;
-extern OptionSave lbl_1_bss_718E0;
 extern u32 lbl_1_bss_7F0C0[0x14D8];
 extern s16 lbl_1_bss_962;
 extern u16 lbl_1_bss_968;
 extern u16 lbl_1_bss_96A;
 #include "game/system_cursor.h"
 extern u32 lbl_1_bss_980[4];
-extern PadCfg lbl_1_bss_AA0[4][3];
 #include "game/pad_state.h"
-extern StickPoint lbl_1_data_2AC0[4][8];
-extern CalPair lbl_1_data_2B40[4];
-extern StickMax lbl_1_data_2B50[4];
-extern StickMax lbl_1_data_2B58[4];
-extern u8 lbl_1_data_2B60[4];
-extern PadCfg lbl_1_rodata_108[3];
+extern PadConfig lbl_1_rodata_108[3];
 
 extern f32 lbl_8006D188(s16);
 extern s32 lbl_8006D24C(f32, f32);
@@ -443,9 +409,9 @@ u8 lbl_4_bss_E = 0;
 u16 lbl_4_bss_10 = 0;
 u8 lbl_4_bss_12 = 0;
 u8 lbl_4_bss_13 = 0;
-CalPair lbl_4_bss_14;
-StickMax lbl_4_bss_18;
-StickMax lbl_4_bss_1C;
+StickRange lbl_4_bss_14;
+StickRange lbl_4_bss_18;
+StickRange lbl_4_bss_1C;
 u8 lbl_4_bss_1E;
 StickPoint lbl_4_bss_20[8];
 StickPoint lbl_4_bss_30[8];
@@ -459,9 +425,9 @@ u8 lbl_4_bss_5B;
 u8 lbl_4_bss_5C;
 u8 lbl_4_bss_5D;
 StickPoint lbl_4_bss_60[4][8];
-CalPair lbl_4_bss_A0[4];
-StickMax lbl_4_bss_A8[4];
-StickMax lbl_4_bss_B0[4];
+StickRange lbl_4_bss_A0[4];
+StickRange lbl_4_bss_A8[4];
+StickRange lbl_4_bss_B0[4];
 u16 lbl_4_bss_B8;
 u8 lbl_4_bss_BA;
 u8 lbl_4_bss_BB;
@@ -469,7 +435,7 @@ u8 lbl_4_bss_BC;
 u8 lbl_4_bss_BD;
 u8 lbl_4_bss_BE;
 u16 lbl_4_bss_C0;
-PadCfg lbl_4_bss_C4[3];
+PadConfig lbl_4_bss_C4[3];
 u8 lbl_4_bss_118;
 u8 lbl_4_bss_119;
 u8 lbl_4_bss_11A;
@@ -477,7 +443,7 @@ u8 lbl_4_bss_11B;
 u8 lbl_4_bss_11C;
 u8 lbl_4_bss_11D;
 u8 lbl_4_bss_11E;
-PadCfg lbl_4_bss_120[4][3];
+PadConfig lbl_4_bss_120[4][3];
 u8 lbl_4_bss_270[4];
 u8 lbl_4_bss_274;
 s32 lbl_4_bss_278;
@@ -1384,11 +1350,11 @@ static void option_cal_set_center(s32 port) {
     option_cal_kind(port);
     switch (lbl_4_bss_12) {
     case 0:
-        lbl_4_bss_14 = (CalPair){8, 8};
+        lbl_4_bss_14 = (StickRange){8, 8};
         break;
     case 1:
-        lbl_4_bss_18 = (StickMax){0x78, 0x78};
-        lbl_4_bss_1C = (StickMax){6, 6};
+        lbl_4_bss_18 = (StickRange){0x78, 0x78};
+        lbl_4_bss_1C = (StickRange){6, 6};
         break;
     }
 }
@@ -1434,11 +1400,11 @@ static inline void fn_4_EF8_set_gate(s32 k, s32 x, s32 y) {
 /* fn_1_17C8 maps the stick position at p through the measured gate (0x20) and dead zone (0x14) */
 
 static inline void fn_4_EF8_remap(s8 *p) {
-    fn_1_17C8(p, p + 1, lbl_4_bss_20, &lbl_4_bss_14.x);
+    fn_1_17C8(p, p + 1, lbl_4_bss_20, &lbl_4_bss_14);
 }
 
 void fn_4_EF8(s32 port) {
-    CalPair prev;
+    StickRange prev;
     u16 *rep;
     s32 x;
     s32 y;
@@ -1771,7 +1737,7 @@ void fn_4_18B8(void) {
         y0 = CLAMP(y0, -125.0f, 125.0f);
         x1 = CLAMP(x1, -125.0f, 125.0f);
         y1 = CLAMP(y1, -125.0f, 125.0f);
-        fn_1_17C8(&sx, &sy, lbl_4_bss_20, &lbl_4_bss_14.x);
+        fn_1_17C8(&sx, &sy, lbl_4_bss_20, &lbl_4_bss_14);
         x0 *= 0.8f;
         y0 *= 0.8f;
         x1 *= 0.8f;
@@ -1796,7 +1762,7 @@ void fn_4_18B8(void) {
     draw_marker(160.0f, 0.8f * tx, 0.8f * ty);
     option_print_stick(1, tx, ty);
 
-    fn_1_17C8(&tx, &ty, lbl_4_bss_20, &lbl_4_bss_14.x);
+    fn_1_17C8(&tx, &ty, lbl_4_bss_20, &lbl_4_bss_14);
     draw_marker(480.0f, tx, ty);
     option_print_stick(0, tx, ty);
 
@@ -2642,7 +2608,7 @@ void fn_4_4834(void) {
             lbl_4_bss_BB = 1;
         } else if (((state >> 9) & 1) != 0) {
             sound_se_play(0xA9010200);
-            if (lbl_4_bss_BA == lbl_1_bss_718E0.unk_2) {
+            if (lbl_4_bss_BA == lbl_1_bss_718E0.rumble_mask) {
                 fn_1_F755C(lbl_4_bss_BE);
                 lbl_4_bss_10 = 0x4D;
                 fn_1_4A00(0, 15, lbl_4_bss_8);
@@ -2685,7 +2651,7 @@ void fn_4_4834(void) {
         } else if (((state >> 8) & 1) != 0) {
             sound_se_play(0xA9010100);
             if (lbl_4_bss_BC == 0) {
-                lbl_1_bss_718E0.unk_2 = lbl_4_bss_BA;
+                lbl_1_bss_718E0.rumble_mask = lbl_4_bss_BA;
                 lbl_4_bss_E = 1;
                 lbl_4_bss_B8 = 0x4D;
                 lbl_4_bss_10 = 0x4C;
@@ -4051,7 +4017,7 @@ static inline u32 opt_type_index(s32 type) {
     return idx;
 }
 
-static inline u32 opt_cfg_get_bit(PadCfg *cfg, s32 type, u8 item) {
+static inline u32 opt_cfg_get_bit(PadConfig *cfg, s32 type, u8 item) {
     u32 v;
     u32 idx = opt_type_index(type);
     switch (item) {
@@ -4068,7 +4034,7 @@ static inline u32 opt_cfg_get_bit(PadCfg *cfg, s32 type, u8 item) {
     return 31 - PPC_CNTLZW(v);
 }
 
-static inline void opt_cfg_set_bit(PadCfg *cfg, s32 type, u8 item, u32 bit) {
+static inline void opt_cfg_set_bit(PadConfig *cfg, s32 type, u8 item, u32 bit) {
     u32 v = 1 << bit;
     u32 idx = opt_type_index(type);
     switch (item) {
@@ -4147,7 +4113,7 @@ void fn_4_6720(void) {
         case 0:
             lbl_4_bss_E = 1;
             fn_80008BA8(lbl_1_bss_718E0.pad_cfg, lbl_1_bss_AA0, sizeof(lbl_1_bss_AA0));
-            memcpy(lbl_1_bss_718E0.rumble, lbl_1_data_2B60, sizeof(lbl_1_data_2B60));
+            memcpy(lbl_1_bss_718E0.unk_5556, lbl_1_data_2B60, sizeof(lbl_1_data_2B60));
             break;
         case 1:
             lbl_4_bss_11E = 0;
@@ -4310,7 +4276,7 @@ void fn_4_6720(void) {
             sound_se_play(0xA9010100);
             if (lbl_4_bss_11C == 0) {
                 idx = opt_type_index(fn_1_3BB0(lbl_4_bss_118));
-                fn_80008BA8(&lbl_4_bss_C4[idx], &lbl_1_rodata_108[idx], sizeof(PadCfg));
+                fn_80008BA8(&lbl_4_bss_C4[idx], &lbl_1_rodata_108[idx], sizeof(PadConfig));
                 if (idx == 1 || idx == 2) {
                     lbl_4_bss_11D = 1;
                 }
@@ -4573,8 +4539,8 @@ void fn_4_82A0(void) {
 }
 
 void fn_4_869C(void) {
-    lbl_4_bss_283 = lbl_1_bss_718E0.unk_3;
-    lbl_4_bss_282 = lbl_1_bss_718E0.unk_3;
+    lbl_4_bss_283 = lbl_1_bss_718E0.display_mode;
+    lbl_4_bss_282 = lbl_1_bss_718E0.display_mode;
     fn_1_435C(lbl_4_bss_8);
     lbl_4_bss_0 = fn_1_3F8C((u32)"option_wide_disp", (u32)fn_4_82A0, 0, 5);
     lbl_4_bss_280 = 0;
@@ -4597,10 +4563,10 @@ void fn_4_8720(void) {
         } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
             sound_se_play(0xA9010100);
             if (lbl_4_bss_281 == 0) {
-                lbl_1_bss_718E0.unk_3 = lbl_4_bss_283;
+                lbl_1_bss_718E0.display_mode = lbl_4_bss_283;
                 lbl_4_bss_E = 1;
-            } else if (lbl_1_bss_718E0.unk_3 != lbl_4_bss_283) {
-                fn_1_A6840(lbl_1_bss_718E0.unk_3);
+            } else if (lbl_1_bss_718E0.display_mode != lbl_4_bss_283) {
+                fn_1_A6840(lbl_1_bss_718E0.display_mode);
             }
             if (lbl_4_bss_E != 0) {
                 lbl_4_bss_B8 = 0x4B;
@@ -4625,7 +4591,7 @@ void fn_4_8720(void) {
         }
         if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 9)) {
             sound_se_play(0xA9010200);
-            if (lbl_4_bss_283 != lbl_1_bss_718E0.unk_3) {
+            if (lbl_4_bss_283 != lbl_1_bss_718E0.display_mode) {
                 lbl_4_bss_280 = 1;
                 lbl_4_bss_281 = 0;
             } else {
@@ -4944,7 +4910,7 @@ void fn_4_8E38(void) {
             comment[8] = ' ';
             comment[9] = 0;
             strcat(comment, (char *)lbl_4_bss_294);
-            strcpy(lbl_1_bss_718E0.unk_5522, (char *)lbl_4_bss_294);
+            strcpy(lbl_1_bss_718E0.name, (char *)lbl_4_bss_294);
             fn_1_B7E14(comment);
             *lbl_1_bss_718C0 = fn_1_C3688();
             request.unk_4 = 0x10000;
@@ -5181,7 +5147,7 @@ void fn_4_9C14(void) {
             comment[8] = ' ';
             comment[9] = 0;
             strcat(comment, (char *)lbl_4_bss_294);
-            strcpy(lbl_1_bss_718E0.unk_5522, (char *)lbl_4_bss_294);
+            strcpy(lbl_1_bss_718E0.name, (char *)lbl_4_bss_294);
             fn_1_B7E14(comment);
             *lbl_1_bss_718C0 = fn_1_C3688();
             request.unk_4 = 0x10000;

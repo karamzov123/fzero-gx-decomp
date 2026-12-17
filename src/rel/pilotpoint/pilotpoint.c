@@ -1,4 +1,5 @@
 #include "rel/main_rel/machine_display.h"
+#include "game/save_data.h"
 #include "game/light.h"
 #include "game/scene_models.h"
 #include "game/name_tables.h"
@@ -4031,7 +4032,6 @@ extern void fn_1_F7954(void);
 extern u32 fn_1_B7CE4(u32, void *);
 extern u32 fn_1_AA6D8(u32, u32, void *);
 extern s32 fn_1_B7CD4(void);
-extern u8 lbl_1_bss_718E0;
 void fn_14_A3DC(void);
 
 typedef struct PPMemcardCfg {

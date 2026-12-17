@@ -1,6 +1,7 @@
 /* main_rel spline_c.c (original name unknown): fn_1_F75D8..fn_1_F79C8.
    Owns .text 0xF75D8..0xF7A20, .rodata 0x6E20..0x6E38 and .bss 0x7F050..0x7F0A0. */
 #include "types.h"
+#include "game/save_data.h"
 #include "rel/main_rel/camera_view.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
@@ -162,14 +163,14 @@ void CarCalcLight(void *arg0) {
 s32 fn_1_F7904(void) {
     u8 buffer[0x5360];
 
-    fn_1_F8918(&lbl_1_bss_718E0.pad_1A2[0x1e], buffer);
+    fn_1_F8918(lbl_1_bss_718E0.scrambled, buffer);
     return memcmp(buffer, &lbl_1_bss_7F0C0, 0x5360) != 0;
 }
 s32 fn_1_F7954(void) {
     u8 buffer[0x5360];
     u8 *workspace;
 
-    workspace = (u8 *)&lbl_1_bss_718E0 + 0x1c0;
+    workspace = lbl_1_bss_718E0.scrambled;
     fn_1_F8918(workspace, buffer);
     if (memcmp(buffer, &lbl_1_bss_7F0C0, 0x5360) == 0) {
         return 0;
@@ -182,7 +183,7 @@ s32 fn_1_F7954(void) {
 }
 // Initialize spline data and publish the active spline region.
 void fn_1_F79C8(void) {
-    fn_1_F8918(&lbl_1_bss_718E0.pad_1A2[0x1e], (u8 *)&lbl_1_bss_7F0C0);
+    fn_1_F8918(lbl_1_bss_718E0.scrambled, (u8 *)&lbl_1_bss_7F0C0);
     lbl_1_bss_84420 = (u32)((u8 *)&lbl_1_bss_7F0C0 + 0x4b5c);
 #if VERSION == VERSION_PAL
     if (((u8 *)lbl_1_bss_84420)[0x86] != lbl_801A66B4) {

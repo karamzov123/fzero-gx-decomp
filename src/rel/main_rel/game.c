@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "game/save_data.h"
 #include "game/scene_models.h"
 #include "game/name_tables.h"
 #include "game/race_select.h"
@@ -2145,7 +2146,6 @@ extern u8 lbl_1_bss_6F316;
 extern u8 lbl_1_bss_6F317;
 extern u8 lbl_1_bss_6F31A;
 extern u8 *lbl_1_bss_718C0;
-extern u8 lbl_1_bss_718E0[];
 extern Obj_1_bss_7F0C0 lbl_1_bss_7F0C0;
 extern u8 lbl_1_bss_8B5F0;
 extern u8 lbl_1_bss_8B5F1;
@@ -2160,7 +2160,6 @@ extern u8 lbl_1_data_1A2B4[];
 extern u8 lbl_1_data_1EA28[12];
 extern void *lbl_1_data_2A8D8[21];
 extern void *lbl_1_data_2A92C[21];
-extern u8 lbl_1_data_2B60[4],lbl_1_bss_D70[8];
 extern const u32 lbl_1_rodata_0[];
 
 extern const u32 lbl_1_rodata_28[];
@@ -5732,7 +5731,7 @@ void fn_1_32A40(struct Racer *racer) {
         b = 0;
         if (a) {
             /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-            if ((PPC_RLWNM(lbl_1_bss_718E0[2], (32 - racer->unk_474) & 31, 31, 31))) {
+            if ((PPC_RLWNM(lbl_1_bss_718E0.rumble_mask, (32 - racer->unk_474) & 31, 31, 31))) {
                 b = 1;
             }
         }

@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way) */
 #include "types.h"
+#include "game/save_data.h"
 #include "game/pad_state.h"
 #include "dol/mem_util.h"
 #include "version.h"
@@ -10,11 +11,6 @@
 #include "rel/main_rel/pad_analog.h"
 #include "rel/main_rel/task.h"
 #include "rel/main_rel/heap.h"
-
-typedef struct {
-    s8 x;
-    s8 y;
-} StickPoint;
 
 
 
@@ -62,24 +58,12 @@ extern s32 fn_1_D357C(void);
 
 
 /* Owned .rodata, .data, .bss for _prolog_b.c */
-typedef struct {
-    u16 unk_0;
-    u16 unk_2;
-    u16 unk_4;
-    u16 unk_6;
-    u32 unk_8;
-    u32 unk_C;
-    u32 unk_10;
-    u32 unk_14;
-    u32 unk_18;
-} InputConfig;
-
 const StickPoint lbl_1_rodata_70[8] = {
     { 108, 0 }, { 108, 108 }, { 0, 108 }, { -108, 108 },
     { -108, 0 }, { -108, -108 }, { 0, -108 }, { 108, -108 },
 };
 
-const InputConfig lbl_1_rodata_80 = {
+const PadConfig lbl_1_rodata_80 = {
     0x0010, 0x0004, 0x0020, 0x8000, 0x00200000, 0x00100000, 0x80000000, 0x80000000, 0x00000800,
 };
 
@@ -121,10 +105,10 @@ StickPoint lbl_1_data_2B00[4][8] = {
     { { 75, 0 }, { 53, 53 }, { 0, 75 }, { -53, 53 }, { -75, 0 }, { -53, -53 }, { 0, -75 }, { 53, -53 } },
     { { 75, 0 }, { 53, 53 }, { 0, 75 }, { -53, 53 }, { -75, 0 }, { -53, -53 }, { 0, -75 }, { 53, -53 } },
 };
-u8 lbl_1_data_2B40[4][2] __attribute__((aligned(8))) = { { 8, 8 }, { 8, 8 }, { 8, 8 }, { 8, 8 } };
-u8 lbl_1_data_2B48[4][2] = { { 8, 8 }, { 8, 8 }, { 8, 8 }, { 8, 8 } };
-u8 lbl_1_data_2B50[4][2] __attribute__((aligned(8))) = { { 0x78, 0x78 }, { 0x78, 0x78 }, { 0x78, 0x78 }, { 0x78, 0x78 } };
-u8 lbl_1_data_2B58[4][2] __attribute__((aligned(8))) = { { 6, 6 }, { 6, 6 }, { 6, 6 }, { 6, 6 } };
+StickRange lbl_1_data_2B40[4] __attribute__((aligned(8))) = { { 8, 8 }, { 8, 8 }, { 8, 8 }, { 8, 8 } };
+StickRange lbl_1_data_2B48[4] = { { 8, 8 }, { 8, 8 }, { 8, 8 }, { 8, 8 } };
+StickRange lbl_1_data_2B50[4] __attribute__((aligned(8))) = { { 0x78, 0x78 }, { 0x78, 0x78 }, { 0x78, 0x78 }, { 0x78, 0x78 } };
+StickRange lbl_1_data_2B58[4] __attribute__((aligned(8))) = { { 6, 6 }, { 6, 6 }, { 6, 6 }, { 6, 6 } };
 u8 lbl_1_data_2B60[4] __attribute__((aligned(8))) = { 1, 1, 1, 1 };
 u8 lbl_1_data_2B64 __attribute__((aligned(4))) = 1;
 u32 lbl_1_data_2B68[4] __attribute__((aligned(8))) = { 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU };
@@ -140,7 +124,7 @@ PADStatus lbl_1_bss_9C8[4] __attribute__((aligned(8)));
 GamePad lbl_1_bss_9F8[4];
 PadPortAxes lbl_1_bss_A48[4];
 PadControl lbl_1_bss_A88[4];
-u8 lbl_1_bss_AA0[0x150] __attribute__((aligned(8)));
+PadConfig lbl_1_bss_AA0[4][3] __attribute__((aligned(8)));
 PadAxisValues lbl_1_bss_BF0[4];
 PadAnalog lbl_1_bss_C70[4];
 u8 lbl_1_bss_CC0[4] __attribute__((aligned(8)));
@@ -304,7 +288,7 @@ void fn_1_1304(Sig_fn_8001CF80_PADStatus *pads) {
 
 /* Ideal octagonal gate of the control stick. */
 
-void fn_1_17C8(s8 *outX, s8 *outY, StickPoint *gate, u8 *dz) {
+void fn_1_17C8(s8 *outX, s8 *outY, StickPoint *gate, StickRange *dz) {
     s32 i;
     for (i = 0; i < 8; i++) {
         f32 inv;
@@ -332,13 +316,13 @@ void fn_1_17C8(s8 *outX, s8 *outY, StickPoint *gate, u8 *dz) {
         }
         n = s * lbl_1_rodata_70[i].x + t * lbl_1_rodata_70[j].x;
         neg = (u32)n >> 31;
-        q = ((PPC_ABS(n) - dz[0]) * 100) / (100 - dz[0]);
+        q = ((PPC_ABS(n) - dz->x) * 100) / (100 - dz->x);
         c = q < 0 ? 0 : (q > 100 ? 100 : q);
         sign = neg ? -1 : 1;
         *outX = sign * c;
         n = s * lbl_1_rodata_70[i].y + t * lbl_1_rodata_70[j].y;
         neg = (u32)n >> 31;
-        q = ((PPC_ABS(n) - dz[1]) * 100) / (100 - dz[1]);
+        q = ((PPC_ABS(n) - dz->y) * 100) / (100 - dz->y);
         c = q < 0 ? 0 : (q > 100 ? 100 : q);
         sign = neg ? -1 : 1;
         *outY = sign * c;
@@ -644,7 +628,7 @@ static void input_update_buttons(void) {
     }
 }
 
-static inline s8 axis_from_digital(s8 arg0, u8 *arg1, u8 *arg2) {
+static inline s8 axis_from_digital(s8 arg0, StickRange *max, StickRange *dead) {
     s32 val;
     s32 diff;
     BOOL is_neg;
@@ -656,21 +640,21 @@ static inline s8 axis_from_digital(s8 arg0, u8 *arg1, u8 *arg2) {
     }
 
     if (arg0 < 0) {
-        val = CLAMP(arg0, -arg1[1], 0);
-        if (val >= -arg2[1]) {
+        val = CLAMP(arg0, -max->y, 0);
+        if (val >= -dead->y) {
             return 0;
         }
-        diff = PPC_ABS(val) - arg2[1];
+        diff = PPC_ABS(val) - dead->y;
         is_neg = TRUE;
-        total = arg1[1] - arg2[1];
+        total = max->y - dead->y;
     } else {
-        val = CLAMP(arg0, 0, arg1[0]);
-        if (val <= arg2[0]) {
+        val = CLAMP(arg0, 0, max->x);
+        if (val <= dead->x) {
             return 0;
         }
-        diff = val - arg2[0];
+        diff = val - dead->x;
         is_neg = FALSE;
-        total = arg1[0] - arg2[0];
+        total = max->x - dead->x;
     }
 
     res = (s8)((diff * 100.0f) / total);
@@ -680,7 +664,7 @@ static inline s8 axis_from_digital(s8 arg0, u8 *arg1, u8 *arg2) {
     return res;
 }
 
-static inline void stick_to_gate(s8 *outX, s8 *outY, StickPoint *gate, u8 *dz) {
+static inline void stick_to_gate(s8 *outX, s8 *outY, StickPoint *gate, StickRange *dz) {
     s32 i;
     for (i = 0; i < 8; i++) {
         f32 inv;
@@ -708,13 +692,13 @@ static inline void stick_to_gate(s8 *outX, s8 *outY, StickPoint *gate, u8 *dz) {
         }
         n = s * lbl_1_rodata_70[i].x + t * lbl_1_rodata_70[j].x;
         neg = (u32)n >> 31;
-        q = ((PPC_ABS(n) - dz[0]) * 100) / (100 - dz[0]);
+        q = ((PPC_ABS(n) - dz->x) * 100) / (100 - dz->x);
         c = q < 0 ? 0 : (q > 100 ? 100 : q);
         sign = neg ? -1 : 1;
         *outX = sign * c;
         n = s * lbl_1_rodata_70[i].y + t * lbl_1_rodata_70[j].y;
         neg = (u32)n >> 31;
-        q = ((PPC_ABS(n) - dz[1]) * 100) / (100 - dz[1]);
+        q = ((PPC_ABS(n) - dz->y) * 100) / (100 - dz->y);
         c = q < 0 ? 0 : (q > 100 ? 100 : q);
         sign = neg ? -1 : 1;
         *outY = sign * c;
@@ -835,7 +819,7 @@ void fn_1_21E4(PadAxes *axes) {
     PadAxes *out;
     PadControl *control;
     PADStatus *pad;
-    const InputConfig *cfg;
+    const PadConfig *cfg;
     s32 dir;
 
     if (fn_1_3EFA8() != 0) {
@@ -854,7 +838,7 @@ void fn_1_21E4(PadAxes *axes) {
         out->triggerLeft = CLAMP(pad->triggerLeft - 16, 0, 184) * 0.54347825f;
         out->triggerRight = CLAMP(pad->triggerRight - 16, 0, 184) * 0.54347825f;
         if (lbl_1_data_2B78[i] == 2 || lbl_1_data_2B78[i] == 3) {
-            out->stickX = axis_from_digital(pad->stickX, lbl_1_data_2B50[i], lbl_1_data_2B58[i]);
+            out->stickX = axis_from_digital(pad->stickX, &lbl_1_data_2B50[i], &lbl_1_data_2B58[i]);
             out->stickY = 0;
             out->substickX = 0;
             out->substickY = 0;
@@ -863,48 +847,48 @@ void fn_1_21E4(PadAxes *axes) {
             out->stickY = pad->stickY;
             out->substickX = pad->substickX;
             out->substickY = pad->substickY;
-            stick_to_gate(&out->stickX, &out->stickY, lbl_1_data_2AC0[i], lbl_1_data_2B40[i]);
-            stick_to_gate(&out->substickX, &out->substickY, lbl_1_data_2B00[i], lbl_1_data_2B48[i]);
+            stick_to_gate(&out->stickX, &out->stickY, lbl_1_data_2AC0[i], &lbl_1_data_2B40[i]);
+            stick_to_gate(&out->substickX, &out->substickY, lbl_1_data_2B00[i], &lbl_1_data_2B48[i]);
         }
         out->analogA = pad->analogA;
         out->analogB = pad->analogB;
         switch (fn_1_3BB0(i)) {
         default:
-            cfg = &((InputConfig (*)[3])lbl_1_bss_AA0)[i][0];
+            cfg = &lbl_1_bss_AA0[i][0];
             break;
         case 2:
-            cfg = &((InputConfig (*)[3])lbl_1_bss_AA0)[i][1];
+            cfg = &lbl_1_bss_AA0[i][1];
             break;
         case 3:
-            cfg = &((InputConfig (*)[3])lbl_1_bss_AA0)[i][2];
+            cfg = &lbl_1_bss_AA0[i][2];
             break;
         case 4:
             cfg = &lbl_1_rodata_80;
             break;
         }
-        control->pitch = fn_1_1DF0(&buttons->held.buttons, (s8 *)out, cfg->unk_8);
-        control->side = fn_1_1DF0(&buttons->held.buttons, (s8 *)out, cfg->unk_C);
-        control->steer = fn_1_1FE8(&buttons->held.buttons, (struct fn_1_1FE8_Arg1 *)out, cfg->unk_0, control->steer);
-        control->brake = fn_1_1FE8(&buttons->held.buttons, (struct fn_1_1FE8_Arg1 *)out, cfg->unk_2, control->brake);
-        control->accel = fn_1_1FE8(&buttons->held.buttons, (struct fn_1_1FE8_Arg1 *)out, cfg->unk_4, control->accel);
+        control->pitch = fn_1_1DF0(&buttons->held.buttons, (s8 *)out, cfg->stick[0]);
+        control->side = fn_1_1DF0(&buttons->held.buttons, (s8 *)out, cfg->stick[1]);
+        control->steer = fn_1_1FE8(&buttons->held.buttons, (struct fn_1_1FE8_Arg1 *)out, cfg->button[0], control->steer);
+        control->brake = fn_1_1FE8(&buttons->held.buttons, (struct fn_1_1FE8_Arg1 *)out, cfg->button[1], control->brake);
+        control->accel = fn_1_1FE8(&buttons->held.buttons, (struct fn_1_1FE8_Arg1 *)out, cfg->button[2], control->accel);
         control->requests = 0;
-        if (button_held(&buttons->held.buttons, cfg->unk_10)) {
+        if (button_held(&buttons->held.buttons, cfg->stick[2])) {
             control->requests |= 0x80;
         }
-        if (button_held(&buttons->held.buttons, cfg->unk_14)) {
+        if (button_held(&buttons->held.buttons, cfg->stick[3])) {
             control->requests |= 0x20;
         }
-        if (button_held(&buttons->held.buttons, cfg->unk_18)) {
+        if (button_held(&buttons->held.buttons, cfg->stick[4])) {
             control->requests |= 0x40;
         }
-        dir = button_direction(&buttons->held.buttons, cfg->unk_6);
+        dir = button_direction(&buttons->held.buttons, cfg->button[3]);
         if (dir > 0) {
             control->requests |= 0x01;
         }
         if (dir < 0) {
             control->requests |= 0x02;
         }
-        if (button_combo(&buttons->held.buttons, out, cfg->unk_2)) {
+        if (button_combo(&buttons->held.buttons, out, cfg->button[1])) {
             control->requests |= 0x10;
         }
     }
@@ -1296,10 +1280,10 @@ const u8 lbl_1_rodata_108[88] __attribute__((aligned(8))) = {
 void fn_1_3B34(void) {
     u32 i;
 
-    fn_80008BEC(lbl_1_bss_AA0, 0, 0x150);
+    fn_80008BEC(lbl_1_bss_AA0, 0, sizeof(lbl_1_bss_AA0));
     i = 0;
     do {
-        fn_80008BA8(lbl_1_bss_AA0 + i * 0x54, (void *)lbl_1_rodata_108, 0x54);
+        fn_80008BA8(lbl_1_bss_AA0[i], (void *)lbl_1_rodata_108, 0x54);
         i++;
     } while (i < 4);
 }

@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "game/save_data.h"
 #include "game/pad_state.h"
 #include "game/light.h"
 #include "game/name_tables.h"
@@ -787,7 +788,6 @@ extern f32 lbl_8006D188(s32);
 extern s16 fn_10_91E8(void);
 extern u32 lbl_10_bss_51788[25];
 extern int lbl_1_bss_7180C;
-extern u32 lbl_1_bss_718E0;
 extern s16 lbl_1_bss_8CA26;
 extern s16 lbl_1_bss_962;
 extern const char * lbl_1_data_2AA24[];
@@ -8427,7 +8427,7 @@ void fn_10_2287C(void) {
         }
         fn_1_1598C4((((object->value & 0xfff)) + ((((object->value >> 12) & 0xff) * 1000) + (((object->value >> 20) & 0xff) * 60000))),
                     object->type, a, b, c, object->field_1c,
-                    lbl_10_bss_55CE0, (u32)(u8 *)((*(u8 (*)[])&lbl_1_bss_718E0) + 0x5522), pair, 0);
+                    lbl_10_bss_55CE0, (u32)lbl_1_bss_718E0.name, pair, 0);
         fn_1_159AE0();
         fn_10_22998( (u32 *)(fn_10_2287C_SelObject *)(object));
     }
@@ -8575,7 +8575,7 @@ void fn_10_22998(u32 * arg0) {
     fn_1_4954C((0.09f));
     fn_1_4955C((0.625f), (0.7083333f));
     fn_1_496FC((3.2e+02f), (148.0f));
-    fn_1_4AE0C((const char *)(u32)((u8 *)(u32)("NAME: %s")), (u32)((u8 *)&lbl_1_bss_718E0 + 21794));
+    fn_1_4AE0C("NAME: %s", lbl_1_bss_718E0.name);
     fn_1_53B14( (s32)((void *)0), (3.2e+02f), (148.0f), (504.0f), (4e+01f), (0.101f));
     fn_1_4955C((0.625f), (0.7083333f));
     fn_1_496FC((3.2e+02f), (192.0f));

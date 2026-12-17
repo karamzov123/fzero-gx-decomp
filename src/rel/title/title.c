@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/save_data.h"
 #include "game/pad_state.h"
 #include "game/movie_display.h"
 #include "game/rel_module.h"
@@ -52,7 +53,6 @@ extern s16 lbl_1_bss_96A;
 #include "game/system_cursor.h"
 extern char lbl_1_bss_198[][0x40];
 extern u32 *lbl_1_bss_718C0;
-extern u8 lbl_1_bss_718E0[];
 extern u8 lbl_1_bss_7AC40[];
 extern s32 lbl_1_bss_7180C;
 extern u32 lbl_1_bss_7C850[3];
@@ -5601,7 +5601,7 @@ void fn_8_2660(void) {
         }
         request.file = 1;
         request.size = 0x104;
-        request.buffer = lbl_1_bss_718E0;
+        request.buffer = &lbl_1_bss_718E0;
         fn_1_AA6D8(2, 0, &request);
         lbl_8_bss_250[0] = 16;
         break;
@@ -5775,7 +5775,7 @@ void fn_8_2660(void) {
         if (lbl_8_bss_268[0] == 0) {
             sprintf((char *)lbl_8_bss_268, "\x83G\x83t\x83[\x83\x8D");
         }
-        strcpy((char *)lbl_1_bss_718E0 + 0x5522, (char *)lbl_8_bss_268);
+        strcpy(lbl_1_bss_718E0.name, (char *)lbl_8_bss_268);
         fn_1_F7954();
         fn_1_B7CE4(1, card_name);
         card_name[8] = ' ';
@@ -5785,7 +5785,7 @@ void fn_8_2660(void) {
         *lbl_1_bss_718C0 = fn_1_C3688();
         request.file = 1;
         request.name = card_name;
-        request.buffer = lbl_1_bss_718E0;
+        request.buffer = &lbl_1_bss_718E0;
         request.size = 0x14000;
         fn_1_AA6D8(0, 0, &request);
         lbl_8_bss_250[0] = 29;

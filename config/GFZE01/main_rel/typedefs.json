@@ -305,5 +305,26 @@
  },
  "lbl_1_bss_A88": {
   "type": "PadControl[4]"
+ },
+ "lbl_1_bss_718E0": {
+  "type": "SaveData"
+ },
+ "lbl_1_data_2AC0": {
+  "type": "StickPoint[4][8]"
+ },
+ "lbl_1_data_2B40": {
+  "type": "StickRange[4]"
+ },
+ "lbl_1_data_2B50": {
+  "type": "StickRange[4]"
+ },
+ "lbl_1_data_2B58": {
+  "type": "StickRange[4]"
+ },
+ "lbl_1_data_2B60": {
+  "type": "u8[4]"
+ },
+ "lbl_1_bss_AA0": {
+  "type": "PadConfig[4][3]"
  }
 }

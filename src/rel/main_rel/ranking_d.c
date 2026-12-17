@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/save_data.h"
 #include "rel/main_rel/load_api.h"
 #include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
@@ -394,14 +395,13 @@ u8 *fn_1_15AC00(void) {
 
 extern u32 fn_1_B7FC8(void);
 extern u32 fn_8003D4C0(void);
-extern u8 lbl_1_bss_718E0[23016];
 
 static inline void set_seed(u32 value) {
     ((u32 *)&lbl_801A63C0)[0] = value;
 }
 static inline u64 make_value(void) {
     u32 t0 = fn_1_B7FC8();
-    u8 v0 = lbl_1_bss_718E0[0x5523];
+    u8 v0 = lbl_1_bss_718E0.name[1];
     u64 v1 = t0 & 0x3FFFFFFULL;
     v1 += (u64)(v0 & 0x3F) << 26;
     t0 = fn_8003D4C0();
