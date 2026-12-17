@@ -35,8 +35,8 @@ struct ArenaData {
 extern u8 lbl_1_bss_64710[];
 extern s32 lbl_1_bss_7180C;
 extern s32 lbl_1_bss_6F600;
-extern s16 lbl_1_bss_968;
-extern s16 lbl_1_bss_96A;
+#include "game/mode.h"
+
 extern u8 lbl_1_bss_8E6B0[308];
 extern struct fn_1_798_slot lbl_1_bss_8E7E4[];
 extern u32 lbl_801A63C0;
@@ -185,7 +185,7 @@ MovieDisplay lbl_1_bss_58;
 /* These objects take reverse definition order. 0xA8..0x198 is the movie function table that
    movie_module's prolog fills. */
 u32 lbl_1_bss_958[2];
-u8 lbl_1_bss_198[0x7C0];
+char lbl_1_bss_198[31][64];
 u32 lbl_1_bss_194, lbl_1_bss_190, lbl_1_bss_18C, lbl_1_bss_188, lbl_1_bss_184, lbl_1_bss_180;
 u32 lbl_1_bss_17C, lbl_1_bss_178, lbl_1_bss_174, lbl_1_bss_170, lbl_1_bss_16C, lbl_1_bss_168;
 u32 lbl_1_bss_164, lbl_1_bss_160, lbl_1_bss_15C, lbl_1_bss_158, lbl_1_bss_154, lbl_1_bss_150;

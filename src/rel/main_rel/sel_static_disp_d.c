@@ -19,7 +19,7 @@
 #include "rel/main_rel/game.h"
 
 extern u32 lbl_801A63C0;
-extern u32 lbl_1_bss_6D82C;
+#include "game/scene_models.h"
 extern u8 __lower_map[];
 extern char *strtok(char *string, const char *delimiters);
 extern void qsort(void *arg0, u32 arg1, s32 arg2, void *callback);
@@ -420,7 +420,7 @@ void fn_1_14D728(PartSelection *source, CarPart *displays) {
 static inline void load_texture(void) {
     if (lbl_1_bss_6D82C == 0) {
         fn_1_12AB38("vehicle/");
-        lbl_1_bss_6D82C = (u32)fn_1_D3884("carcmntex.tpl");
+        lbl_1_bss_6D82C = fn_1_D3884("carcmntex.tpl");
         fn_1_12AB38("..");
     }
 }
@@ -509,7 +509,7 @@ void fn_1_14DC68(CarPart *parts, s16 count) {
     s16 i;
 
     if (lbl_1_bss_6D82C != 0) {
-        fn_80071718((void *)lbl_1_bss_6D82C);
+        fn_80071718(lbl_1_bss_6D82C);
         lbl_1_bss_6D82C = 0;
     }
     fn_1_12AB38("vehicle_parts/");

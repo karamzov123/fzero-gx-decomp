@@ -38,7 +38,7 @@ extern GXRenderModeObj lbl_8019E150;
 extern u8 lbl_801A66B0[];
 #include "game/game_main.h"
 extern GamePad lbl_1_bss_9F8[4];
-extern s16 lbl_1_bss_962;
+#include "game/mode.h"
 #include "game/pad_state.h"
 
 #include "game/pad.h"

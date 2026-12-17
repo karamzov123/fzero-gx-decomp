@@ -164,9 +164,9 @@ extern InterviewTimer lbl_1_bss_5138;
 static inline s32 interview_ticket_shown(void) {
     return lbl_1_bss_5138.unk_E2;
 }
-extern u32 lbl_1_bss_6D82C;
-extern s16 lbl_1_bss_968;
-extern s16 lbl_1_bss_96A;
+#include "game/scene_models.h"
+#include "game/mode.h"
+
 #include "game/pad_state.h"
 
 #include "game/game_main.h"
@@ -180,9 +180,7 @@ extern void fn_8006F4E0(void *arg0);
 extern f32 fn_1_A6FE8(void);
 extern void fn_1_549F4(void *arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
 extern void fn_1_A7024(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
-extern s16 lbl_1_bss_962;
-extern char lbl_1_bss_198[];
-extern const char *lbl_1_data_370[];
+
 extern void fn_80007AB4(void *);
 extern u8 lbl_1_data_2A7E0[];
 extern void fn_1_56000(int, int, int);
@@ -207,7 +205,7 @@ extern void fn_80006E10(const char *);
 extern void fn_1_7F518(s16, char *, s32);
 extern s32 fn_1_12A350(char *, s32);
 extern void fn_1_12AB38(const char *);
-extern u32 fn_1_12AC00(const char *);
+extern void *fn_1_12AC00(const char *);
 extern void fn_1_12A2D0(s32);
 extern u32 fn_1_12A734(u32);
 extern void fn_1_FE004(void);
@@ -92843,8 +92841,8 @@ static s16 iv_question(u8 kind, s16 row, s16 col, s16 i) {
 extern f32 lbl_17_rodata_0[];
 extern InterviewEntry lbl_1_bss_525C[51];
 
-extern s16 lbl_1_bss_964;
-extern s16 lbl_1_bss_96A;
+
+
 
 extern void fn_1_4A00(s32, u8, void *);
 extern u32 fn_1_B724(void *, void *, u32, f32);
@@ -92976,31 +92974,31 @@ void fn_17_3F0(void) {
     u32 n;
     u32 t;
     info = lbl_17_bss_10;
-    strcpy(lbl_1_bss_198, "STRL");
-    strcpy(lbl_1_bss_198 + 0x40, "WAIT_0200");
+    strcpy(lbl_1_bss_198[0], "STRL");
+    strcpy(lbl_1_bss_198[1], "WAIT_0200");
     n = info->unk_5;
     if (n == 30) { t = 0; } else { t = n + 1; if (n > 30) t = n; }
-    sprintf((lbl_1_bss_198 + 0x80), "BMP%02d_0300", t);
-    strcpy(lbl_1_bss_198 + 0xc0, "BGMINM0120_0240");
+    sprintf(lbl_1_bss_198[2], "BMP%02d_0300", t);
+    strcpy(lbl_1_bss_198[3], "BGMINM0120_0240");
     n = info->unk_5;
     if (n == 30) { t = 0; } else { t = n + 1; if (n > 30) t = n; }
-    sprintf((lbl_1_bss_198 + 0x100), "movie/ending/%s", lbl_1_data_370[t]);
-    strcpy(lbl_1_bss_198 + 0x140, "WAIT_0200");
-    strcpy(lbl_1_bss_198 + 0x180, "CAP01_0900");
-    strcpy(lbl_1_bss_198 + 0x1c0, "WAIT_0200");
-    strcpy(lbl_1_bss_198 + 0x200, "CAP02_0900");
-    strcpy(lbl_1_bss_198 + 0x240, "WAIT_0200");
-    strcpy(lbl_1_bss_198 + 0x280, "CAP03_0900");
-    strcpy(lbl_1_bss_198 + 0x2c0, "WAIT_0200");
-    strcpy(lbl_1_bss_198 + 0x300, "CAP04_0900");
-    strcpy(lbl_1_bss_198 + 0x340, "WAIT_0200");
-    strcpy(lbl_1_bss_198 + 0x380, "CAP05_0900");
-    strcpy(lbl_1_bss_198 + 0x3c0, "WAIT_0200");
-    strcpy(lbl_1_bss_198 + 0x400, "CAP06_0900");
-    strcpy(lbl_1_bss_198 + 0x440, "STRLWAIT");
-    strcpy(lbl_1_bss_198 + 0x480, "BGMOU_0200_0500");
-    strcpy(lbl_1_bss_198 + 0x4c0, "WAIT_0600");
-    strcpy(lbl_1_bss_198 + 0x500, "end");
+    sprintf(lbl_1_bss_198[4], "movie/ending/%s", lbl_1_data_370[t]);
+    strcpy(lbl_1_bss_198[5], "WAIT_0200");
+    strcpy(lbl_1_bss_198[6], "CAP01_0900");
+    strcpy(lbl_1_bss_198[7], "WAIT_0200");
+    strcpy(lbl_1_bss_198[8], "CAP02_0900");
+    strcpy(lbl_1_bss_198[9], "WAIT_0200");
+    strcpy(lbl_1_bss_198[10], "CAP03_0900");
+    strcpy(lbl_1_bss_198[11], "WAIT_0200");
+    strcpy(lbl_1_bss_198[12], "CAP04_0900");
+    strcpy(lbl_1_bss_198[13], "WAIT_0200");
+    strcpy(lbl_1_bss_198[14], "CAP05_0900");
+    strcpy(lbl_1_bss_198[15], "WAIT_0200");
+    strcpy(lbl_1_bss_198[16], "CAP06_0900");
+    strcpy(lbl_1_bss_198[17], "STRLWAIT");
+    strcpy(lbl_1_bss_198[18], "BGMOU_0200_0500");
+    strcpy(lbl_1_bss_198[19], "WAIT_0600");
+    strcpy(lbl_1_bss_198[20], "end");
     cfg = &lbl_1_bss_58;
     cfg->language = lbl_801A66B4;
     cfg->furigana = 1;
@@ -93033,8 +93031,8 @@ typedef struct IvInfo {
 } IvInfo;
 
 
-extern s16 lbl_1_bss_968;
-extern s16 lbl_1_bss_96A;
+
+
 
 extern void fn_1_9724C(u32);
 extern void *camera_get_state_object(void);
@@ -93199,8 +93197,8 @@ void fn_17_9F8(void) {
 }
 
 
-extern s16 lbl_1_bss_964;
-extern s16 lbl_1_bss_96A;
+
+
 
 extern void fn_1_3FDA8(void *, void *);
 extern void fn_1_4A00(s32, u8, void *);
@@ -93259,8 +93257,8 @@ void fn_17_C9C(void) {
 /* local view of the record lbl_17_bss_10 points to */
 extern u8 lbl_1_bss_25E98;
 extern char *lbl_1_data_20B14[];
-extern s16 lbl_1_bss_968;
-extern s16 lbl_1_bss_96A;
+
+
 
 extern void fn_1_A8EB0(s32, s32);
 extern void fn_1_A8E78(const char *);
@@ -94957,7 +94955,7 @@ void fn_17_4FE0(void) {
         lbl_17_bss_30C = NULL;
     }
     if (lbl_1_bss_6D82C != 0) {
-        fn_80071718((void *)lbl_1_bss_6D82C);
+        fn_80071718(lbl_1_bss_6D82C);
         lbl_1_bss_6D82C = 0;
     }
     if (lbl_17_bss_8 != NULL) {

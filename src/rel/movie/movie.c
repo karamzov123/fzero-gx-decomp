@@ -115,17 +115,15 @@ typedef struct ARQRequest {
 
 
 #include "game/game_main.h"
-extern s16 lbl_1_bss_962;
-extern s16 lbl_1_bss_964;
-extern s16 lbl_1_bss_968;
-extern s16 lbl_1_bss_96A;
+#include "game/mode.h"
+
+
+
 #include "game/system_cursor.h"
-extern char lbl_1_bss_198[][64];
 #include "game/pad.h"
 #include "game/pad_state.h"
 #include "game/sound_streams.h"
 extern u32 lbl_1_bss_8B614[2];
-extern char *lbl_1_data_370[];
 extern void (*lbl_1_bss_194)(MovieInit *);
 extern u32 (*lbl_1_bss_18C)(MovieConfig *);
 extern MoviePlayer *(*lbl_1_bss_188)(MovieConfig *);

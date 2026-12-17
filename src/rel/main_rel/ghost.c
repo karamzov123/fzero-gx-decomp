@@ -421,7 +421,7 @@ typedef void* (*fn_1_F1D60_F_fn_1_7F518)(s16 car_type, void* car, s32 initialize
 typedef void (*fn_1_F1D60_F_fn_1_681C)(u8 index, u32 *output);
 typedef void (*fn_1_F1D60_F_fn_1_F4F08)(u32 count, f32 *x, f32 *z, f32 *y);
 typedef void (*fn_1_F1D60_F_fn_8006E5FC)(f32 *arg0);
-extern u32 lbl_1_bss_6D82C;
+#include "game/scene_models.h"
 
 #include "game/game_main.h"
 
@@ -444,7 +444,7 @@ void fn_1_F1A24(void);
 extern void fn_1_14DBCC(void *);
 extern void fn_1_12A734(s32);
 extern void fn_1_7F934(void *);
-extern void fn_80071718(u32);
+extern void fn_80071718(void *);
 extern void fn_1_426C(u32 arg0);
 extern void *fn_1_3F0D8(u32, f32 *, u8 *);
 void fn_1_F18C0(const u32 *in, u32 *x, u32 *y, u32 *z);

@@ -305,9 +305,9 @@ extern void fn_80072344(void);
 extern void fn_80072378(void);
 extern void fn_800746A8(u8, s32);
 #include "game/sound_streams.h"
-extern s16 lbl_1_bss_962;
-extern u16 lbl_1_bss_968;
-extern u16 lbl_1_bss_96A;
+#include "game/mode.h"
+
+
 #include "game/system_cursor.h"
 extern u32 lbl_1_bss_980[4];
 #include "game/pad_state.h"

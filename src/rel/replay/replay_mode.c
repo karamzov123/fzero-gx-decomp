@@ -113,10 +113,10 @@ extern ReplaySlot lbl_1_bss_26B80[];
 extern u32 lbl_801A63C0;
 #include "game/game_main.h"
 extern void (*lbl_1_bss_26C60)(void);
-extern u16 lbl_1_bss_96A;
-extern s16 lbl_1_bss_968;
-extern s16 lbl_1_bss_962;
-extern s16 lbl_1_bss_960;
+#include "game/mode.h"
+
+
+
 #include "game/system_cursor.h"
 #include "game/sound_streams.h"
 #include "font.h"

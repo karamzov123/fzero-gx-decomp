@@ -238,11 +238,11 @@ struct MPVContext_u1 {
         } view_decode_nonintra_block;
         struct {
             unsigned char padding_y_dc_size[4856];
-            u8 *y_dc_size;
+            s8 *y_dc_size;
         } view_y_dc_size;
         struct {
             unsigned char padding_chroma_dc_size[4860];
-            u8 *chroma_dc_size;
+            s8 *chroma_dc_size;
         } view_chroma_dc_size;
     } fields;
 };
@@ -664,10 +664,7 @@ extern void fn_12_ABDC();
 typedef void (*MovieFn)();
 
 extern int atoi(const char *str);
-extern u8 *lbl_12_bss_6918;
-extern u8 *lbl_12_bss_6914;
-extern u8 *lbl_12_bss_6910;
-extern u8 *lbl_12_bss_690C;
+#include "sofdec/mpv.h"
 extern int MPVABDEC_IntraBlock(void *context, void *block);
 extern int MPVABDEC_IntraBlockDc11(void *context, void *block);
 extern int MPVABDEC_NintraBlock(void *context, void *block);

@@ -136,10 +136,10 @@ typedef struct {
 
 /* main_rel game state and interfaces */
 extern volatile u32 lbl_1_bss_8B5F4[8];  /* fzgx-allow: S2 handle slots: fn_10_C654 callbacks queued through fn_1_46B44 write them later */
-extern s16 lbl_1_bss_960;
-extern s16 lbl_1_bss_962;
-extern s16 lbl_1_bss_968;
-extern s16 lbl_1_bss_96A;
+#include "game/mode.h"
+
+
+
 #include "game/system_cursor.h"
 #include "game/story_progress.h"
 extern s16 lbl_1_bss_8CA26;
@@ -1140,7 +1140,7 @@ extern void fn_1_3F800(u32);
 extern void fn_1_3F810(u8, u32);
 extern void fn_1_3F834(u8);
 extern void fn_1_3F844(u16);
-extern s16 lbl_1_bss_964;
+
 extern void fn_1_4A00(s32, u8, u32);
 extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
 extern void sound_bgm_play_new(void *, u32);
@@ -1176,7 +1176,7 @@ s32 lbl_10_bss_51768[4][2];
 u8 lbl_10_bss_51788[0x64];
 u8 lbl_10_bss_517EC[0x190];
 u8 lbl_10_bss_5197C[0x190];
-extern s16 lbl_1_bss_966;
+
 extern void fn_1_12C0EC(void *);
 extern void fn_1_151EF8(s16 *, s16, void *, s16, s16);
 extern void fn_1_12F10C(void *);
@@ -1253,9 +1253,9 @@ extern void fn_1_8019C(u32);
 extern void fn_1_12B3F8(void *, u32, u32, void *, void *, void *);
 extern void fn_1_12C6BC(u32);
 extern void fn_10_1B658(void);
-extern u32 lbl_1_bss_6D82C;
+#include "game/scene_models.h"
 extern void fn_1_12AB38(void *);
-extern u32 fn_1_D3884(void *);
+extern void *fn_1_D3884(void *);
 extern s16 fn_1_12C930(s16);
 extern void fn_1_8F198(void *, s32, u32, u32);
 extern s16 fn_1_12CCB0(s16, s16);
@@ -4747,9 +4747,9 @@ void fn_10_7E84(void) {
     }
 
     fn_10_96F8(base - 0x6c60, (0));
-    if (*(void **)(*(u8 (*)[])&lbl_1_bss_6D82C) != 0) {
-        fn_80071718(*(void **)(*(u8 (*)[])&lbl_1_bss_6D82C));
-        *(u32 **)(*(u8 (*)[])&lbl_1_bss_6D82C) = 0;
+    if (lbl_1_bss_6D82C != 0) {
+        fn_80071718(lbl_1_bss_6D82C);
+        lbl_1_bss_6D82C = 0;
     }
 
     *rec = -1;
@@ -5390,9 +5390,9 @@ void fn_10_95A0(fn_10_95A0_SelBlock *data) {
         fn_1_12C5E4(data);
         fn_1_12A2B8(0);
 
-        if ((*(void * *)&lbl_1_bss_6D82C) != 0) {
-            fn_80071718((*(void * *)&lbl_1_bss_6D82C));
-            (*(void * *)&lbl_1_bss_6D82C) = 0;
+        if (lbl_1_bss_6D82C != 0) {
+            fn_80071718(lbl_1_bss_6D82C);
+            lbl_1_bss_6D82C = 0;
         }
 
         if (value != -1) {

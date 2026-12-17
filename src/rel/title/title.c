@@ -44,14 +44,13 @@ typedef struct {
     u8 pad_10[0x14];
 } TitleCardRequest;
 
-extern s16 lbl_1_bss_960;
-extern s16 lbl_1_bss_962;
-extern s16 lbl_1_bss_964;
-extern s16 lbl_1_bss_966;
-extern s16 lbl_1_bss_968;
-extern s16 lbl_1_bss_96A;
+#include "game/mode.h"
+
+
+
+
+
 #include "game/system_cursor.h"
-extern char lbl_1_bss_198[][0x40];
 extern u8 lbl_1_bss_7AC40[];
 extern s32 lbl_1_bss_7180C;
 extern u32 lbl_1_bss_7C850[3];

@@ -27,7 +27,7 @@ typedef struct {
 } ProfileSlot;
 
 #include "game/game_main.h"
-extern s16 lbl_1_bss_96A;
+#include "game/mode.h"
 
 extern void fn_1_12B4(void);
 extern void fn_1_12FC(void);
@@ -4046,7 +4046,7 @@ void _epilog(void) {
 /* --- rel/profile/fn_16_910.c --- */
 
 
-extern s16 lbl_1_bss_962;
+
 
 void fn_16_910(void) {
     s32 index = lbl_1_bss_962 - PROFILE_MODE_TOP;
@@ -4057,7 +4057,7 @@ void fn_16_910(void) {
 
 /* --- rel/profile/fn_16_96C.c --- */
 
-extern s16 lbl_1_bss_968;
+
 
 void fn_16_96C(void) {
     fn_16_AA8();
@@ -4218,7 +4218,7 @@ void fn_16_B24(void) {
 }
 
 /* --- rel/profile/fn_16_CAC.c --- */
-extern s16 lbl_1_bss_96A;
+
 
 
 void fn_16_CAC(void) {
@@ -4324,7 +4324,7 @@ s16 fn_16_E20(void) {
 struct Panel { u8 pad0[0xA8]; f32 depth; };
 
 
-extern s16 lbl_1_bss_966;
+
 extern s16 lbl_16_bss_860B8[4];
 extern void DriverProfileDisp(void *context);
 #if VERSION == VERSION_JPN
@@ -4403,13 +4403,11 @@ static void profileSetMachineView(void) {
 
 /* Ending-movie path setup. Defined ahead of fn_16_1038 in the original: its three string
  * literals precede "DriverProfileDisp" in retail .data, and fn_16_14D4 inlines it. */
-extern char lbl_1_bss_198[];
-extern char *lbl_1_data_370[];
 #define NEXT_INDEX(n) ((n) == 30 ? 0 : ((n) > 30 ? (n) : (n) + 1))
 static void profile_ending_movie(struct ProfileState *state) {
-    sprintf(lbl_1_bss_198, "BMP%02d_0300", NEXT_INDEX(state->unk_C));
-    sprintf(lbl_1_bss_198 + 0x40, "movie/ending/%s", lbl_1_data_370[NEXT_INDEX(state->unk_C)]);
-    strcpy(lbl_1_bss_198 + 0x80, "end");
+    sprintf(lbl_1_bss_198[0], "BMP%02d_0300", NEXT_INDEX(state->unk_C));
+    sprintf(lbl_1_bss_198[1], "movie/ending/%s", lbl_1_data_370[NEXT_INDEX(state->unk_C)]);
+    strcpy(lbl_1_bss_198[2], "end");
     lbl_1_bss_58.language = lbl_801A66B4;
     lbl_1_bss_58.furigana = 1;
     lbl_1_bss_58.background = 0;
@@ -4525,9 +4523,7 @@ void fn_16_1038(void) {
 
 
 
-extern s16 lbl_1_bss_96A;
-extern char lbl_1_bss_198[];
-extern char *lbl_1_data_370[];
+
 
 extern s16 fn_16_1A24(void);
 extern s16 fn_1_12C930(s16);
@@ -4803,7 +4799,7 @@ void fn_16_1D18(void) {
 
 /* --- rel/profile/fn_16_1F1C.c --- */
 
-extern s16 lbl_1_bss_96A;
+
 void fn_16_1F1C(void) {
     s16 v;
 

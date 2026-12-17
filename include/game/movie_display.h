@@ -25,5 +25,7 @@ typedef struct MovieDisplay {
 } MovieDisplay;
 
 extern MovieDisplay lbl_1_bss_58;
+extern char lbl_1_bss_198[31][64];     /* _prolog.c: movie playlist / script commands */
+extern const char *lbl_1_data_370[41]; /* _prolog.c: ending movie file name stems */
 
 #endif

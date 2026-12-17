@@ -27,6 +27,7 @@
 #include "dolphin/hw_regs.h"
 #include "game/vec3.h"
 #include "game/main_rel/car_types.h"
+#include "game/scene_models.h"
 #include "rel/main_rel/pad_analog.h"
 #include "psvec.h"
 #include "lc_mtx.h"
@@ -2266,7 +2267,7 @@ extern void fn_1_12A2D0(s32);
 extern s32 fn_1_12A32C(char *);
 extern void fn_1_12A734(s32 value);
 extern void fn_1_12AB38(void *);
-extern u32 fn_1_12AC00(unsigned char *value);
+extern void *fn_1_12AC00(unsigned char *value);
 extern void *fn_1_12AC28(const char *path, u32 *arg1, u32 *arg2);
 extern void fn_1_14DBCC(CarPart *);
 extern void * fn_1_14DD68(u32);
@@ -2387,10 +2388,10 @@ extern s16 fn_8006F394(void);
 extern s32 fn_8006FDEC(void);
 extern void fn_8006FEFC(void);
 extern void fn_800711A8(u32);
-extern void fn_800712E4(void *arg0, u32 arg1, void *arg2);
+extern void fn_800712E4(void *arg0, void *arg1, void *arg2);
 extern void fn_800713E0(u32, u32);
 extern u32 fn_80071470(u32, u32);
-extern u32 fn_80071718(u32);
+extern void fn_80071718(void *);
 extern void fn_80072270(void *);
 extern void fn_800737E4(void *, s32);
 extern void fn_80074300();
@@ -2731,7 +2732,7 @@ const f32 lbl_1_rodata_3508[4] = {3.0f, 2.0f, 2.0f, 1.5f};
 static u8 lbl_1_bss_6D820 = 0;
 static Car *lbl_1_bss_6D824 = 0;
 static u8 *lbl_1_bss_6D828;
-u32 lbl_1_bss_6D82C;
+void *lbl_1_bss_6D82C;
 static u32 lbl_1_bss_6D830;
 static u32 lbl_1_bss_6D834;
 static u32 lbl_1_bss_6D850;
@@ -3589,7 +3590,7 @@ static inline void fn_1_7F658_freeE(Car *car) {
     while (i < 4) {
         v0 = (u32)car->tex[i];
         if (v0 != 0) {
-            fn_80071718(v0);
+            fn_80071718((void *)v0);
             car->tex[i] = 0;
         }
         i++;
@@ -3693,8 +3694,8 @@ void fn_1_7F934(void *arg0) {
 void fn_1_7F954(Car *arg0, u32 arg1) {
     s8 v0;
     Car *v2;
-    u32 v3;
-    u32 v4;
+    void *v3;
+    void *v4;
     v0 = arg1;
 {
     s32 v1;
@@ -3710,7 +3711,7 @@ void fn_1_7F954(Car *arg0, u32 arg1) {
     v3 = lbl_1_bss_6D82C;
     v4 = v3;
     if (v3 != 0) {
-    fn_80071718( (v4));
+    fn_80071718(v4);
     lbl_1_bss_6D82C = 0;
     }
 }
@@ -3720,9 +3721,8 @@ void fn_1_7F954(Car *arg0, u32 arg1) {
 void fn_1_7FA04(Car *arg0) {
     Car *v1;
     s32 v0;
-    u32 v2;
-    u32 v3;
-    u32 t2;
+    void *v2;
+    void *v3;
     v0 = 0;
     v1 = arg0;
     while ((s8)v0 < 41) {
@@ -3734,8 +3734,7 @@ void fn_1_7FA04(Car *arg0) {
     v2 = lbl_1_bss_6D82C;
     v3 = v2;
     if (v2 != 0) {
-    t2 = fn_80071718(v3);
-    v3 = t2;
+    fn_80071718(v3);
     lbl_1_bss_6D82C = 0;
     }
 }
@@ -4010,7 +4009,7 @@ static f32 fn_1_80294_share(u32 *size) {
 static inline void fn_1_80294_table(CarModelInfo *model) {
     CarTexRemapTable table = car_tex_remap;
 
-    fn_800712E4((void *)model, (u32)lbl_1_bss_6D82C, table.entries);
+    fn_800712E4((void *)model, lbl_1_bss_6D82C, table.entries);
 }
 
 static inline void fn_1_80294_name(char *buf, s16 id, s32 common) {
@@ -4333,7 +4332,7 @@ void fn_1_80F80(u32 *p, s16 idx, s16 mask)
                 strcpy(name, tbl[off]);
                 sprintf(buf, (char *)(((u8 *)lbl_1_data_2062C)), name);
             }
-            q[1] = fn_1_12AC00((void *)buf);
+            q[1] = (u32)fn_1_12AC00((void *)buf);
             if (i != 0) {
                 strcpy(name, tbl[off]);
                 sprintf(buf, (char *)(((u8 *)lbl_1_data_20638)), name, j + 1);
@@ -4360,7 +4359,7 @@ void fn_1_810E4(u32 arg0) {
     while ((s16)v0 < 3) {
     v2 = *(u32 *)(v1 + 4);
     if (v2 != 0) {
-    fn_80071718( (v2));
+    fn_80071718((void *)v2);
     *(u32 *)((u8 *)v1 + 4) = 0;
     }
     v3 = *(u32 *)(v1);
@@ -4452,7 +4451,7 @@ void fn_1_81164(Car *car, s16 from, s16 to) {
     car->unk_3A8 = fn_80077D40((void *)model);
     a = fn_80071470(model->unk_8, 0);
     fn_80008BA8((void *)(fn_80071470(car->tex[from]->unk_8, 0)), (void *)a, car->unk_3A8);
-    fn_80071718((u32)model);
+    fn_80071718(model);
     car->tex[toSlot] = car->tex[from];
     car->tex[from] = NULL;
     car->cv = to;
@@ -4468,7 +4467,7 @@ static inline void fn81408Finish(Car *car, s16 from, s16 toSlot, s16 to, char *b
         car->unk_3A8 = fn_80077D40((void *)model);
         a = fn_80071470(model->unk_8, 0);
         fn_80008BA8((void *)(fn_80071470(car->tex[from]->unk_8, 0)), (void *)a, car->unk_3A8);
-        fn_80071718((u32)model);
+        fn_80071718(model);
         car->tex[toSlot] = car->tex[from];
         car->tex[from] = NULL;
         car->cv = to;
@@ -4774,7 +4773,7 @@ static inline void fn_1_818BC_move(Car *car, s16 from, s16 to) {
     car->unk_3A8 = fn_80077D40((void *)model);
     a = fn_80071470(model->unk_8, 0);
     fn_80008BA8((void *)fn_80071470(car->tex[from]->unk_8, 0), (void *)a, car->unk_3A8);
-    fn_80071718((u32)resource);
+    fn_80071718(resource);
     car->tex[toSlot] = car->tex[from];
     car->tex[from] = NULL;
     car->cv = to;
@@ -4989,7 +4988,7 @@ void fn_1_82724(void *arg0, void *arg1, CarInitInput *input, u32 count, u32 arg4
         lbl_1_bss_6D858 = 0;
     }
     if (lbl_1_bss_6D85C.unk_4 == 0) {
-        lbl_1_bss_6D85C.unk_0 = (u32)fn_1_12ADA0((const char *)(data + 0x13d0), (void *)(lbl_1_bss_6D85C.unk_4 = fn_1_12AC00(data + 0x13bc)));
+        lbl_1_bss_6D85C.unk_0 = (u32)fn_1_12ADA0((const char *)(data + 0x13d0), (void *)(lbl_1_bss_6D85C.unk_4 = (u32)fn_1_12AC00(data + 0x13bc)));
     }
     if (count > 30)
         count = 30;
@@ -6391,9 +6390,9 @@ loop1_test:
     }
     fn_1_46B4(__OSCurrHeap, cars, lbl_1_data_1FFF0, 0x2b3);
 
-    t = lbl_1_bss_6D82C;
+    t = (u32)lbl_1_bss_6D82C;
     if (t) {
-        fn_80071718(t);
+        fn_80071718((void *)t);
         lbl_1_bss_6D82C = 0;
     }
     t = (u32)lbl_1_bss_6D840;
@@ -6407,7 +6406,7 @@ loop1_test:
     lbl_1_bss_6D844 = 0;
     lbl_1_bss_6D83C = 0;
     if (q->unk_4) {
-        fn_80071718(q->unk_4);
+        fn_80071718((void *)q->unk_4);
         fn_800711A8(lbl_1_bss_6D85C.unk_0);
         q->unk_4 = 0;
         lbl_1_bss_6D85C.unk_0 = 0;
@@ -11067,7 +11066,7 @@ void fn_1_8E084(Car *car, s32 *value, s32 row) {
 /* fzgx:begin fn_1_8E188 */
 void fn_1_8E188(void) {
     if (lbl_1_bss_6E958.texture == 0) {
-        lbl_1_bss_6E958.texture = fn_1_12AC00((u8 *)"init/storymdl.tpl");
+        lbl_1_bss_6E958.texture = (u32)fn_1_12AC00((u8 *)"init/storymdl.tpl");
         lbl_1_bss_6E958.list = (CarList *)fn_1_12ADA0("init/storymdl.gma", (void *)lbl_1_bss_6E958.texture);
     }
 }
@@ -11078,7 +11077,7 @@ void fn_1_8E188(void) {
 
 void fn_1_8E1E8(void) {
     if (lbl_1_bss_6E958.texture != 0) {
-        fn_80071718( (lbl_1_bss_6E958.texture));
+        fn_80071718((void *)lbl_1_bss_6E958.texture);
         fn_800711A8((u32)lbl_1_bss_6E958.list);
         lbl_1_bss_6E958.texture = 0;
         lbl_1_bss_6E958.list = 0;
