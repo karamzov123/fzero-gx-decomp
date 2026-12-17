@@ -165,7 +165,7 @@ extern void fn_8006E294(fn_1_9CCE8_Vec3 *);
 
 extern u32 lbl_801A63C0;
 #include "mathutil_data.h"
-extern void *lbl_801A66CC;
+#include "game/scene_work.h"
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : (x) > (hi) ? (hi) : (x))
 
 #define F(o) (*(f32 *)((u8 *)v13 + (o)))
@@ -197,7 +197,7 @@ void fn_1_F5D94(void *arg0) {
     fn_1_9CCE8_Vec3 loc_14;
     fn_1_9CCE8_Vec3 loc_8;
 
-    lbl_8006DBAC((Vec3 *)lbl_801A66CC);
+    lbl_8006DBAC((Vec3 *)lbl_801A66CC->unk_0);
     fn_8006E294(&loc_8);
     lbl_8006DBAC((Vec3 *)(lbl_801A6D00->mtxB));
     fn_8006E294(&loc_14);
@@ -430,7 +430,7 @@ void fn_1_F65A0(struct fn_1_F65A0_Arg0 *obj) {
     snap[2] = 6.0f * (s32)(0.16666667f * snap[2]);
     lbl_8006E0A4(snap);
     lbl_8006DB74(&mtxA);
-    lbl_8006DBAC((Vec3 *)lbl_801A66CC);
+    lbl_8006DBAC((Vec3 *)lbl_801A66CC->unk_0);
     lbl_8006E0A4(snap);
     lbl_8006DB74(&mtxB);
 

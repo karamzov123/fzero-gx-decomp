@@ -69,14 +69,14 @@ typedef struct ShadowQuad {
     u32 mode; /* 0x40 */
 } ShadowQuad;
 
-typedef struct {
-    u8 pad_0[0xD4];
-    ShadowVec pos;
-} ShadowCam;
+
+
+
+
 
 typedef f32 ShadowMtx[3][4];
 
-extern ShadowCam *lbl_801A66CC;
+#include "game/scene_work.h"
 #include "mathutil_data.h"
 
 extern void *GXGetTexBufferSize(int, int, int, int, int);
@@ -451,21 +451,21 @@ void fn_1_5745C(ShadowMap *src, ShadowColor *color) {
         return;
     }
     lbl_8006DCA4();
-    lbl_801A66CC->pos.x = src->mtx[0][3];
-    lbl_801A66CC->pos.y = src->mtx[1][3];
-    lbl_801A66CC->pos.z = src->mtx[2][3];
-    if (fn_1_54E34(&lbl_801A66CC->pos, 3.0f) == 0) {
+    lbl_801A66CC->scratchVec.x = src->mtx[0][3];
+    lbl_801A66CC->scratchVec.y = src->mtx[1][3];
+    lbl_801A66CC->scratchVec.z = src->mtx[2][3];
+    if (fn_1_54E34(&lbl_801A66CC->scratchVec, 3.0f) == 0) {
         return;
     }
     lbl_8006DFC4(src->mtx);
     list = fn_1_54384(lbl_801A6D00->mtxA[2][3]);
     quad->draw = fn_1_571E8;
     /* The camera position is the locked-cache matrix's translation. */
-    mathutil_mtxA_get_translate_vec((f32 *)LC_BASE, &lbl_801A66CC->pos);
-    lbl_801A66CC->pos.z = -lbl_801A66CC->pos.z;
-    if (lbl_801A66CC->pos.z > 6.1) {
+    mathutil_mtxA_get_translate_vec((f32 *)LC_BASE, &lbl_801A66CC->scratchVec);
+    lbl_801A66CC->scratchVec.z = -lbl_801A66CC->scratchVec.z;
+    if (lbl_801A66CC->scratchVec.z > 6.1) {
         lbl_8006DB74(lbl_801A6D00->unk_60);
-        lbl_8006D848((lbl_801A66CC->pos.z - 3.0f) / lbl_801A66CC->pos.z);
+        lbl_8006D848((lbl_801A66CC->scratchVec.z - 3.0f) / lbl_801A66CC->scratchVec.z);
         lbl_8006DFC4(lbl_801A6D00->unk_60);
         quad->mode = 3;
     } else {

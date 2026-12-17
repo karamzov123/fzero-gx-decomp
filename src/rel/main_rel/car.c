@@ -1117,10 +1117,10 @@ typedef struct {
 } Frame892FC;
 
 /* fn_1_892FC */
-typedef struct {
-    u8 pad_0[0xD4];
-    Vec3 unk_D4;
-} Cam892FC;
+
+
+
+
 
 /* fn_1_8A1B4 */
 typedef struct {
@@ -2740,7 +2740,7 @@ extern void lbl_8006DD7C(void);
 extern void lbl_8006DF44(void);
 extern void lbl_8006E1D8(Vec3 *, f32, f32, f32);
 extern u32 lbl_801A66A0;
-extern Cam892FC *lbl_801A66CC;
+#include "game/scene_work.h"
 #include "mathutil_data.h"
 extern void mathutil_mtxA_rotate_y(int value);
 extern void mathutil_mtxA_rotate_z(int value);
@@ -9240,10 +9240,10 @@ void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
             tb = lbl_1_bss_3BE0->unk_C + 4;
             s0 = *(Seg892FC **)(tb + cp0 * 0xC);
             sb = *(Seg892FC **)(tb + cp1 * 0xC);
-            mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], &lbl_801A66CC->unk_D4);
-            px = lbl_801A66CC->unk_D4.x;
-            py = lbl_801A66CC->unk_D4.y;
-            pz = lbl_801A66CC->unk_D4.z;
+            mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], &lbl_801A66CC->scratchVec);
+            px = lbl_801A66CC->scratchVec.x;
+            py = lbl_801A66CC->scratchVec.y;
+            pz = lbl_801A66CC->scratchVec.z;
             n1x = s0->unk_C.x;
             n1y = s0->unk_C.y;
             n1z = s0->unk_C.z;
@@ -9629,9 +9629,9 @@ void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
             y *= -1.0f;
             x = m[2];
             x *= -1.0f;
-            fn_1_8A1B4_set(&lbl_801A66CC->unk_D4, x, y, z);
+            fn_1_8A1B4_set(&lbl_801A66CC->scratchVec, x, y, z);
         }
-        dot = mathutil_vec_dot_prod(&p->unk_50, &lbl_801A66CC->unk_D4);
+        dot = mathutil_vec_dot_prod(&p->unk_50, &lbl_801A66CC->scratchVec);
         if (0.0f > dot) {
             p->unk_114++;
         } else {

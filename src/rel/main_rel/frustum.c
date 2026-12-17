@@ -6,34 +6,34 @@
  * fn_1_549F4 builds the four side planes of the view frustum from the camera; fn_1_54E34 and fn_1_54F5C
  * test a sphere against them. */
 
-typedef struct {
-    f32 x, y, z;
-} FrustumVec;
 
-typedef struct {
-    s16 x, y, z;
-} FrustumAngles;
+
+
+
+
+
+
 
 /* The frustum state (0x84 bytes, saved and restored as a whole by fn_1_54DCC/fn_1_54E00 and objput.c). */
-typedef struct {
-    FrustumVec eye;
-    FrustumVec worldNormals[4];
-    FrustumVec viewNormals[4];
-    FrustumAngles rot;
-    f32 fov;
-    f32 aspect;
-    f32 offsetY;
-    f32 offsetX;
-} Frustum;
+
+
+
+
+
+
+
+
+
+
 
 /* The game's shared work block; only the fields this TU uses are named. */
-typedef struct FrustumWork {
-    u8 unk_0[0x50];
-    Frustum frustum;
-    FrustumVec viewPoint;
-} FrustumWork;
 
-extern FrustumWork *lbl_801A66CC;
+
+
+
+
+
+#include "game/scene_work.h"
 extern s16 lbl_8006D2AC(f32 x);
 extern void mathutil_mtxA_rotate_x(s32 angle);
 extern void mathutil_mtxA_rotate_y(s32 angle);
@@ -159,14 +159,14 @@ s32 fn_1_54F5C(FrustumVec *center, f32 radius, f32 scale) {
     s32 i;
     FrustumVec *n;
 
-    lbl_8006E1B0(center, &lbl_801A66CC->viewPoint);
+    lbl_8006E1B0(center, &lbl_801A66CC->scratchVec);
     radius = radius * scale;
-    z = lbl_801A66CC->viewPoint.z;
+    z = lbl_801A66CC->scratchVec.z;
     if (z > radius) {
         return 0;
     }
-    x = lbl_801A66CC->viewPoint.x;
-    y = lbl_801A66CC->viewPoint.y;
+    x = lbl_801A66CC->scratchVec.x;
+    y = lbl_801A66CC->scratchVec.y;
     radius = -radius;
     n = lbl_801A66CC->frustum.viewNormals;
     for (i = 0; i < 4; i++) {

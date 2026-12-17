@@ -60,7 +60,7 @@ extern s32 fn_1_6514(s32 value);
 extern f32 lbl_1_bss_10C0[6];
 extern fn_1_6BC0_2_CameraObject *fn_1_86254(s32 index);
 #include "mathutil_data.h"
-extern void *lbl_801A66CC;
+#include "game/scene_work.h"
 extern u8 lbl_1_bss_6EAC6;
 extern u8 lbl_1_bss_6F244[128];
 extern s32 fn_1_3F864(void);
@@ -508,7 +508,7 @@ extern s32 fn_1_A5DC4(void);
 extern void fn_1_54E00(void *);
 extern s32 fn_80007CDC(f32 *);
 extern s32 fn_80007D58(f32 *);
-extern void *lbl_801A66CC;
+
 
 typedef struct {
     u8 pad_0[0x48];
@@ -556,7 +556,7 @@ void fn_1_5948(u32 arg0) {
     if (CAM_MODE == 11) return;
     lbl_1_bss_F68->unk_4A = arg0;
     if ((lbl_1_bss_F68->unk_0 & 0x80000000) != 0) {
-        lbl_8006DD14(lbl_801A6D00->mtxB, lbl_801A66CC);
+        lbl_8006DD14(lbl_801A6D00->mtxB, lbl_801A66CC->unk_0);
         v4 = camera_get_state_object();
         camera_update_state(v4);
         fn_8006F4E0((s16 *)&loc_10);
@@ -771,7 +771,7 @@ void fn_1_5948(u32 arg0) {
         v38 = 55.0f;
         v40 = fn_1_A6FE8();
     }
-    lbl_8006DD14(v39, lbl_801A66CC);
+    lbl_8006DD14(v39, lbl_801A66CC->unk_0);
     lbl_8006DD14(v41, lbl_801A6D00->mtxB);
     fn_1_54E00(v43);
     v47 = 0.1f;
@@ -1425,7 +1425,7 @@ void fn_1_6DD0(u8 index) {
     
     s8 mode;
 
-    lbl_8006DD14(lbl_801A6D00->mtxB, lbl_801A66CC);
+    lbl_8006DD14(lbl_801A6D00->mtxB, lbl_801A66CC->unk_0);
     if (lbl_1_bss_F68 == 0) {
         OSPanic("camera.c", 0x564, "CMN is NULL in camera.c");
     }

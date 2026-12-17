@@ -210,12 +210,12 @@ typedef struct {
     s16 unk_1FA;
 } fn_1_AFC8_Camera;
 
-typedef struct CameraStateLocal {
-    u8 pad_d4[0xd4];
-    f32 unk_D4;
-    f32 unk_D8;
-    f32 unk_DC;
-} CameraStateLocal;
+
+
+
+
+
+
 extern void *fn_1_868C0(s8 index);
 extern s8 fn_1_A5DC4(void);
 extern f32 fn_1_A888(void *arg0);
@@ -284,7 +284,7 @@ extern void fn_1_AEB8(void *camera);
 extern void fn_1_AFC8(fn_1_AFC8_Camera *cam);
 extern void fn_1_863E4(int index, void *arg);
 #include "mathutil_data.h"
-extern CameraStateLocal *lbl_801A66CC;
+#include "game/scene_work.h"
 extern u32 lbl_1_bss_F5C;
 extern void fn_1_8840(void);
 extern s8 fn_1_86634(s32 index);
@@ -1483,10 +1483,10 @@ f32 camera_get_target_orientation(camera_get_target_orientation_CameraObject *ca
         return 1.0f;
     }
 
-    lbl_801A66CC->unk_D4 = -lbl_801A6D00->mtxA[0][2];
-    lbl_801A66CC->unk_D8 = -lbl_801A6D00->mtxA[1][2];
-    lbl_801A66CC->unk_DC = -lbl_801A6D00->mtxA[2][2];
-    return lbl_8006D6FC(&lbl_801A66CC->unk_D4, &target->unk_50);
+    lbl_801A66CC->scratchVec.x = -lbl_801A6D00->mtxA[0][2];
+    lbl_801A66CC->scratchVec.y = -lbl_801A6D00->mtxA[1][2];
+    lbl_801A66CC->scratchVec.z = -lbl_801A6D00->mtxA[2][2];
+    return lbl_8006D6FC(&lbl_801A66CC->scratchVec, &target->unk_50);
 }
 
 void fn_1_B4D4(LiveCamera_fn_1_B4D4 *camera) {

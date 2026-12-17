@@ -40,6 +40,12 @@ All 7 remaining data units are hand-owned, typed data-only TUs (zero generated `
   candidate with `tryfile.py`, then `gate.sh`. Wrong local prototypes surface as compile errors once the pointer is
   typed: fix them to the definition, but keep a caller's narrower parameter when retail truncates (burner.c's
   `fn_1_6A0C(u8, ...)`).
+  Then `lbl_801A66CC` (14 spellings, 21 files): the 0xC00-byte scene work block. Its eleven private views were
+  disjoint ranges of one struct, now `SceneWork` in `include/game/scene_work.h` with the draw-order table, frustum,
+  lights and collision state types it embeds (coli.c and coli_b.c had identical private copies); a compile-time size
+  check guards it. A block shared by subsystems is usually one struct: check the ranges before treating it as a
+  union. Leftover: background.c saves the order-table pointer in the `u32` `lbl_1_data_2A7E0.unk_68` (generated
+  globals.h), one of the `ptr_to_int` sites.
 - **R6 (`devices`: 45, `lost_code`: 39 stripped-function stand-ins that are not devices (docs/ASM_POLICY.md 3a, owner 2026-12-17), `pragma_setters`: 17 non-SDK):** all 17 non-SDK pragmas audited on shipped MWCC compilers (6 CRI ADX, 2 CRI Sofdec, 3 DOL AV/THP, 6 `main_rel`); remaining devices are CRI ADX compiler-diff workarounds, and documented scheduling/regalloc sites.
 - **R7 (naming & interfaces):** 4,977 of 7,384 functions still `fn_` named (`fn_named` in `tools/scope_metrics.py`); name a collapsed file with `tools/consolidate/name_bundle.py FILE`, apply with `fzgx rename --map MAP` then `tools/consolidate/rename_regions.py MAP`; pasted `/* begin ... */` header blocks in `src/` are now at 0.
 

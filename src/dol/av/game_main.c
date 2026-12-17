@@ -12,7 +12,7 @@
 #if VERSION == VERSION_PAL
 #include "dol/av_display.h"
 #endif
-
+#include "game/scene_work.h"
 typedef struct {
     u8 pad[0x34];
     u32 length;
@@ -126,7 +126,7 @@ void adjustFor50Hz(void);
 
 u32 lbl_801A63C0 = 1;
 
-u8 *lbl_801A66CC;
+SceneWork *lbl_801A66CC;
 u32 lbl_801A66C8;
 u32 lbl_801A66C4;
 u32 lbl_801A66C0;
@@ -239,7 +239,7 @@ void fn_80005738(void) {
 }
 
 void fn_800057CC(void) {
-    lbl_801A66CC = fn_800702E4(3);
+    lbl_801A66CC = (SceneWork *)fn_800702E4(3);
     fn_800791A4();
 }
 

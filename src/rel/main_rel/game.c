@@ -1222,12 +1222,12 @@ typedef struct GameEntrant {
 typedef s32 (*RaceRuleFn)(void);
 
 /* fn_1_36330 */
-typedef struct {
-    u8 pad_0[0x8B4];
-    u8 unk_8B4;
-    u8 unk_8B5;
-    u16 unk_8B6;
-} Obj_801A66CC;
+
+
+
+
+
+
 
 /* fn_1_37E98 */
 typedef u32 (*fn_1_37E98_Fn0)(void);
@@ -2383,7 +2383,7 @@ extern void *lbl_801A63D0;
 static inline void game_heap_report(u32 heap) { }
 extern u32 lbl_801A66A0;
 extern u32 lbl_801A66B4;
-extern Obj_801A66CC *lbl_801A66CC;
+#include "game/scene_work.h"
 #include "mathutil_data.h"
 extern u32 mathutil_mtxA_rotate_x(u32);
 extern u32 mathutil_mtxA_rotate_y(u32);

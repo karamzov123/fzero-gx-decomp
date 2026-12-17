@@ -164,7 +164,7 @@ extern void fn_1_103090(BgAurLight *light);
 extern void fn_1_1030A4(BgAurLight *light);
 extern void fn_1_1030D4(BgAurLight *light, u32 arg);
 extern void fn_1_103264(BgAurLight *light, u32 arg);
-extern void *lbl_801A66CC;
+#include "game/scene_work.h"
 #include "mathutil_data.h"
 extern s16 lbl_8006D24C(f32 y, f32 x);
 extern void fn_8006E294(BgAurVec *pos);
@@ -457,7 +457,7 @@ static void bg_aur_motes_update(BgAurMotes *motes) {
     s32 i;
     f32 speed;
 
-    lbl_8006DBAC(lbl_801A66CC);
+    lbl_8006DBAC(lbl_801A66CC->unk_0);
     fn_8006E294(&last_camera);
     lbl_8006DBAC(lbl_801A6D00->mtxB);
     fn_8006E294(&camera);
@@ -604,7 +604,7 @@ static void bg_aur_motes_draw(BgAurMotes *motes) {
     corner.z = bg_aur_mote_snap(corner.z);
     lbl_8006E0A4(&corner);
     lbl_8006DB74(base);
-    lbl_8006DBAC(lbl_801A66CC);
+    lbl_8006DBAC(lbl_801A66CC->unk_0);
     lbl_8006E0A4(&corner);
     lbl_8006DB74(last_base);
 

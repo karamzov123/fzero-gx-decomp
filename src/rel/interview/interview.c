@@ -179,7 +179,7 @@ extern char * lbl_1_data_20D1C[];
 extern const struct FontDrawPacket lbl_1_rodata_26F8;
 extern s32 lbl_801A66B4;
 #include "mathutil_data.h"
-extern void *lbl_801A66CC;
+#include "game/scene_work.h"
 extern void fn_1_407C(void);
 extern void fn_1_3CC4(void);
 extern void fn_1_B870(void);
@@ -92945,7 +92945,7 @@ void fn_17_2B4(void) {
     fn_1_435C((void *)lbl_17_bss_14);
     fn_1_407C();
     fn_1_3CC4();
-    lbl_8006DD14(lbl_801A6D00->mtxB, lbl_801A66CC);
+    lbl_8006DD14(lbl_801A6D00->mtxB, lbl_801A66CC->unk_0);
     fn_1_B870();
     state = camera_get_state_object();
     camera_update_state();

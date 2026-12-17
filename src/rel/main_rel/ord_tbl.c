@@ -5,34 +5,34 @@
 /* Depth ordering table (retail TU between sprite.c and objput.c; SMB1 calls the same module ord_tbl.c).
  * The entries form a linked list ordered by view depth; drawing nodes are inserted after an entry. */
 
-typedef struct OrdTblNode {
-    struct OrdTblNode *next;
-    void (*drawFunc)(struct OrdTblNode *);
-} OrdTblNode;
+
+
+
+
 
 typedef struct {
     f32 x, y, z;
 } OrdTblVec;
 
 /* The game's shared work block; only the fields this TU uses are named. */
-typedef struct OrdTblWork {
-    u8 unk_0[0x30];
-    OrdTblNode *entries;
-    s32 maxEntries;
-    f32 depthOffset;
-    f32 minDepth;
-    f32 maxDepth;
-    OrdTblNode *lastEntry;
-    OrdTblNode *firstEntry;
-    f32 depthRange;
-    u8 unk_50[0x1A0 - 0x50];
-    u8 *currPtr;
-    u8 *initPtr;
-    u32 initSize;
-    u32 currSize;
-} OrdTblWork;
 
-extern OrdTblWork *lbl_801A66CC;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include "game/scene_work.h"
 extern void fn_1_9FA18(void);
 extern void fn_1_58248(void);
 

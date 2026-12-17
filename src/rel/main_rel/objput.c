@@ -17,10 +17,10 @@ typedef struct {
 typedef f32 ObjPutMtx[3][4];
 
 /* The game's shared work block; only the fields this TU uses are named. */
-typedef struct {
-    u8 unk_0[0xE0];
-    ObjPutMtx lights[4];
-} ObjPutWork;
+
+
+
+
 
 typedef struct {
     u8 r, g, b, a;
@@ -82,7 +82,7 @@ typedef struct {
     u8 unk_4[0xC];
 } ObjPutLights;
 
-extern ObjPutWork *lbl_801A66CC;
+#include "game/scene_work.h"
 extern void fn_800777D4(void);
 extern void fn_80072808(void);
 extern u32 fn_80070DE0(u32);

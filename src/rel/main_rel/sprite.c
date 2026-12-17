@@ -264,7 +264,7 @@ extern f32 lbl_8006D188(s16);
 extern void lbl_8006DD7C(void);
 extern u32 lbl_801A66A0;
 extern u32 lbl_801A66B4;
-extern u8 *lbl_801A66CC;
+#include "game/scene_work.h"
 #include "mathutil_data.h"
 extern u32 mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s16);
@@ -1138,7 +1138,7 @@ s32 fn_1_4FC50(const FontDrawPacket *obj, u32 format, u16 width, u16 height, voi
 void fn_1_4FD64(f32 arg0) {
     u16 *a;
     s32 i;
-    a = (u16 *)(lbl_801A66CC + 0x8B8);
+    a = lbl_801A66CC->unk_8B8;
     for (i = 0; i < lbl_1_bss_646D2; i++) {
         a[i] = i;
     }

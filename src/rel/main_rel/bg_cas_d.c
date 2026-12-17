@@ -94,7 +94,7 @@ typedef struct {
     fn_1_1018BC_Vec unk_0;
     fn_1_1018BC_Color unk_C;
 } fn_1_1018BC_Vertex;
-extern void *lbl_801A66CC;
+#include "game/scene_work.h"
 #include "mathutil_data.h"
 extern void fn_1_1011CC(int, int);
 extern u32 fn_1_1FB80(void *pos, u32 mask);
@@ -904,7 +904,7 @@ void fn_1_FFE7C(void *arg0) {
     u32 t6;
     /* 13 instruction(s) not lifted: see the ??? markers */
 
-    lbl_8006DBAC((Vec3 *)lbl_801A66CC);
+    lbl_8006DBAC((Vec3 *)lbl_801A66CC->unk_0);
     fn_8006E294((fn_1_9CCE8_Vec3 *)&loc_14);
     lbl_8006DBAC((Vec3 *)(lbl_801A6D00->mtxB));
     fn_8006E294(&loc_20);
@@ -1152,7 +1152,7 @@ void fn_1_10069C(void *obj_raw) {
     snap[2] = 6.0f * (s32)(0.16666667f * snap[2]);
     lbl_8006E0A4(snap);
     lbl_8006DB74(&mtxA);
-    lbl_8006DBAC((Vec3 *)lbl_801A66CC);
+    lbl_8006DBAC((Vec3 *)lbl_801A66CC->unk_0);
     lbl_8006E0A4(snap);
     lbl_8006DB74(&mtxB);
 

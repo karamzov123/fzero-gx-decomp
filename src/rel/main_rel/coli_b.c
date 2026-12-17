@@ -747,7 +747,7 @@ typedef struct {
 } fn_1_1C0D0_List;
 
 /* fn_1_1C0D0 */
-typedef struct {
+typedef struct fn_1_1C0D0_Ctx {
     fn_1_1C0D0_List *unk_0;
     fn_1_1C0D0_List *unk_4;
 } fn_1_1C0D0_Ctx;
@@ -2231,74 +2231,74 @@ extern void lbl_8006E1D8(Vec3 *, f32, f32, f32);
 extern s32 lbl_801A66A0;
 extern s32 lbl_801A66C8[];
 /* One collision contact (hit or candidate) of the collision work area, 0x48 bytes. */
-typedef struct {
-    s32 unk_0;
-    s32 unk_4;
-    f32 unk_8;
-    u32 flags;
-    f32 t;
-    Vec3 point;
-    Vec3 normal;
-    Vec3 correction;
-    Vec3 position;
-    u32 *link;
-} ColiContact;
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* One probe record of the collision work area, 0x80 bytes. */
-typedef struct {
-    u8 pad_0[0x30];
-    Vec3 pos;
-    f32 ax;
-    f32 ay;
-    Vec3 v0;
-    Vec3 e;
-    Vec3 m;
-    f32 d0;
-    f32 d1;
-    Vec3 o;
-    u32 mask;
-} ColiProbe;
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* One box volume of the collision work area, 0x40 bytes. */
-typedef struct {
-    f32 mtx[3][4];
-    Vec3 scale;
-    f32 height;
-} ColiVolume;
+
+
+
+
+
 
 /* The collision state block of the work area (0x1B0 bytes in); fn_1_14F04 returns its address. */
-typedef struct {
-    f32 radius;
-    f32 unk_1B4;
-    s32 count;
-    s32 index;
-    s32 segment;
-    f32 time;
-    u32 unk_1C8;
-    s32 total;
-    s32 num_volumes;
-    u32 flags;
-    s32 enabled;
-    f32 unk_1DC;
-    f32 unk_1E0;
-    ColiContact hits[5];
-    ColiContact contacts[8];
-    s32 contact_ids[8];
-    s32 num_contacts;
-    ColiProbe probes[4];
-    ColiVolume volumes[4];
-    fn_1_1C0D0_Ctx *ctx;
-} ColiState;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* The collision work area that lbl_801A66CC points to. */
-typedef struct {
-    u8 pad_0[0xD4];
-    Vec3 delta;
-    u8 pad_e0[0x1B0 - 0xE0];
-    ColiState state;
-} ColiWork;
 
-extern ColiWork *lbl_801A66CC;
+
+
+
+
+
+
+#include "game/scene_work.h"
 #include "mathutil_data.h"
 extern void mathutil_mtxA_from_quat(void *);
 extern void mathutil_mtxA_rotate_x(s32);
@@ -3798,7 +3798,7 @@ void fn_1_25870(Fn_1_25870 *self) {
 /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
 #define BIT(word, k) PPC_RLWNM((word), ((k) + 1) & 31, 31, 31)
 
-#define CUR (&lbl_801A66CC->delta)
+#define CUR (&lbl_801A66CC->scratchVec)
 
 #define MINMAX(lo, hi, c)         \
     if (CUR->c > (hi).c) {        \
@@ -3809,7 +3809,7 @@ void fn_1_25870(Fn_1_25870 *self) {
 
 static inline void fn_1_25A14_add_bounds(Vec3 *v, Vec3 *lo, Vec3 *hi)
 {
-    lbl_8006E1C0(v, &lbl_801A66CC->delta);
+    lbl_8006E1C0(v, &lbl_801A66CC->scratchVec);
     MINMAX(*lo, *hi, x)
     MINMAX(*lo, *hi, y)
     MINMAX(*lo, *hi, z)
@@ -3845,7 +3845,7 @@ s32 fn_1_25A14(fn_1_25A14_Machine *m)
     fn_1_25A14_Result **pair;
     fn_1_25A14_Corner30 *corner;
     s32 ok;
-    ColiWork *p;
+    SceneWork *p;
     fn_1_25A14_Corner30 *cc;
     f32 dist;
     u32 *refs[4][4];
@@ -4011,11 +4011,11 @@ s32 fn_1_25A14(fn_1_25A14_Machine *m)
     }
     psvec_add(&m->unk_198, &m->unk_1A4, &m->unk_1B0);
     if (hit) {
-        psvec_sub(&out1, &m->unk_1B0, &lbl_801A66CC->delta);
+        psvec_sub(&out1, &m->unk_1B0, &lbl_801A66CC->scratchVec);
         p = lbl_801A66CC;
         cc = m->unk_3B4;
         for (i = 0; i < 4; i++, cc++) {
-            dist = mathutil_vec_distance_sq(&p->delta, &cc->unk_18);
+            dist = mathutil_vec_distance_sq(&p->scratchVec, &cc->unk_18);
             if (i == 0 || best > dist) {
                 nearest = i;
                 best = dist;
@@ -6085,7 +6085,7 @@ s32 fn_1_2AF0C(HoverMachine *racer, Vec3 *normal) {
         if (!(c->flags & 2) || (modulated && !(c->flags & 8) && racer->unk_1C8 > 0.0f)) {
             area = fn_1_14F04();
             /* slot 4 of the query area holds no hit: the probe met no static collision */
-            if (lbl_801A66CC->state.hits[4].flags == 0) {
+            if (lbl_801A66CC->coli.hits[4].flags == 0) {
                 no_static++;
             }
             flags = area->hits[3].flags;
@@ -6179,10 +6179,10 @@ f32 fn_1_2B478(void *arg0) {
     if (!((*(s32 *)((u8 *)(temp_r5) + 124)) & 0x01800000) || ((*(f32 *)((u8 *)(arg0) + 456)) <= 0.0f)) {
         return (1.0f);
     }
-    lbl_801A66CC->delta.x = -lbl_801A6D00->mtxA[0][2];
-    lbl_801A66CC->delta.y = -lbl_801A6D00->mtxA[1][2];
-    lbl_801A66CC->delta.z = -lbl_801A6D00->mtxA[2][2];
-    return lbl_8006D6FC(&lbl_801A66CC->delta, ((u8 *)(temp_r5) + 0x50));
+    lbl_801A66CC->scratchVec.x = -lbl_801A6D00->mtxA[0][2];
+    lbl_801A66CC->scratchVec.y = -lbl_801A6D00->mtxA[1][2];
+    lbl_801A66CC->scratchVec.z = -lbl_801A6D00->mtxA[2][2];
+    return lbl_8006D6FC(&lbl_801A66CC->scratchVec, ((u8 *)(temp_r5) + 0x50));
 }
 /* fzgx:end fn_1_2B478 */
 
@@ -6594,13 +6594,13 @@ s32 fn_1_2BF8C(Fn_1_2BF8C_Machine *m) {
                     }
                     m->t += m->vel;
                     m->t = fn_1_2BF8C_clamp(m->t, 0.0f);
-                    lbl_801A66CC->delta.x = m->mtx_520.unk_0[0][3];
-                    lbl_801A66CC->delta.y = m->mtx_520.unk_0[1][3];
-                    lbl_801A66CC->delta.z = m->mtx_520.unk_0[2][3];
+                    lbl_801A66CC->scratchVec.x = m->mtx_520.unk_0[0][3];
+                    lbl_801A66CC->scratchVec.y = m->mtx_520.unk_0[1][3];
+                    lbl_801A66CC->scratchVec.z = m->mtx_520.unk_0[2][3];
                     loc_8.x = m->mtx_594.unk_0[0][3];
                     loc_8.y = m->mtx_594.unk_0[1][3];
                     loc_8.z = m->mtx_594.unk_0[2][3];
-                    lbl_8006D5A4(&lbl_801A66CC->delta, &loc_8, &m->pos, m->t);
+                    lbl_8006D5A4(&lbl_801A66CC->scratchVec, &loc_8, &m->pos, m->t);
                     fn_80008DB4(&m->mtx_520, m->t, &m->mtx_594, &m->mtx_ec);
                     m->mtx_ec.unk_0[0][3] = m->mtx_ec.unk_0[1][3] = m->mtx_ec.unk_0[2][3] = 0.0f;
                     fn_80008DB4(&m->mtx_550, m->t, &m->mtx_594, &m->mtx_14c);

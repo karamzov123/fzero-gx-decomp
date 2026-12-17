@@ -1962,11 +1962,11 @@ void fn_1_7B4C0(void) {
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 
-extern u32 lbl_801A66CC;
-typedef struct fn_1_7B558_Camera {
-    u8 pad_0[0xD4];
-    Vec3 dir;
-} fn_1_7B558_Camera;
+#include "game/scene_work.h"
+
+
+
+
 
 
 
@@ -2058,9 +2058,9 @@ void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale) {
     fn_80074188(x, y, w, h);
     fov = 5006.22216796875f;
     dist = (scale * radius) / lbl_8006D21C(fov);
-    psvec_sub(&eye, &at, &(*(fn_1_7B558_Camera **)&lbl_801A66CC)->dir);
-    lbl_8006D668(&(*(fn_1_7B558_Camera **)&lbl_801A66CC)->dir);
-    psvec_scale_add(&at, &(*(fn_1_7B558_Camera **)&lbl_801A66CC)->dir, dist, &eye);
+    psvec_sub(&eye, &at, &lbl_801A66CC->scratchVec);
+    lbl_8006D668(&lbl_801A66CC->scratchVec);
+    psvec_scale_add(&at, &lbl_801A66CC->scratchVec, dist, &eye);
     fn_8006F120((Vec3 *)&eye, (Vec3 *)&at);
     lbl_8006DCDC();
     if (arg0 != 0) {

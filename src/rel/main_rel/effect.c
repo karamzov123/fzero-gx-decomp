@@ -404,9 +404,9 @@ typedef struct fn_1_59D54_Effect {
 } fn_1_59D54_Effect;
 
 /* fn_1_59EE4 */
-typedef struct {
-    f32 x, y, z;
-} Fn59EE4Vec;
+typedef Vec3 Fn59EE4Vec;
+
+
 
 /* fn_1_59EE4 */
 typedef struct {
@@ -430,10 +430,10 @@ typedef struct {
 
 
 /* fn_1_59EE4 */
-typedef struct {
-    u8 pad_0[0xd4];
-    Fn59EE4Vec work;
-} Fn59EE4Scratch;
+
+
+
+
 
 /* fn_1_59EE4 */
 typedef struct {
@@ -2071,7 +2071,7 @@ struct fn_1_638E8_row { Fn183D28Vec3 a[8]; };
 struct fn_1_638E8_Arg0 { u8 pad_0[8]; u32 unk_8; };
 
 /* fn_1_638E8 */
-struct fn_1_638E8_lbl_801A66CC { u32 unk_0; };
+
 
 /* fn_1_638E8 */
 
@@ -2729,7 +2729,7 @@ extern void lbl_8006DFD8(void *);
 extern u32 lbl_801A63C0;
 extern void *lbl_801A63D0;
 extern u32 lbl_801A66A0;
-extern struct fn_1_638E8_lbl_801A66CC lbl_801A66CC;
+#include "game/scene_work.h"
 #include "mathutil_data.h"
 extern void mathutil_mtxA_rotate_x(s16 value);
 extern void mathutil_mtxA_rotate_y(s16 value);
@@ -3805,7 +3805,7 @@ void fn_1_59770(fn_1_59770_Effect *effect)
     target = effect->unk34;
     fn_1_8636C(effect->unk18, mtx);
     scale = effect->scale;
-    lbl_8006DBAC((void *)lbl_801A66CC.unk_0);
+    lbl_8006DBAC(lbl_801A66CC->unk_0);
     lbl_8006E1B0(&effect->prevPos, &tail);
     lbl_8006DCA4();
     lbl_8006E1B0(&effect->pos, &head);
@@ -4071,8 +4071,8 @@ void fn_1_59EE4(Fn59EE4Effect *effect) {
         return;
     }
 
-    psvec_scale(&delta, 1.5f / dist, &((Fn59EE4Scratch *)lbl_801A66CC.unk_0)->work);
-    psvec_sub(&pts[1], &((Fn59EE4Scratch *)lbl_801A66CC.unk_0)->work, &pts[1]);
+    psvec_scale(&delta, 1.5f / dist, &lbl_801A66CC->scratchVec);
+    psvec_sub(&pts[1], &lbl_801A66CC->scratchVec, &pts[1]);
 
     bright = effect->scale * (0.45f * effect->scale);
     if (bright > 1.0f) {
@@ -4080,24 +4080,24 @@ void fn_1_59EE4(Fn59EE4Effect *effect) {
     } else {
         bright *= 255.0f;
     }
-    psvec_scale(effect->color, bright, &((Fn59EE4Scratch *)lbl_801A66CC.unk_0)->work);
-    fn_1_59EE4_to_color(&color, &((Fn59EE4Scratch *)lbl_801A66CC.unk_0)->work);
+    psvec_scale(effect->color, bright, &lbl_801A66CC->scratchVec);
+    fn_1_59EE4_to_color(&color, &lbl_801A66CC->scratchVec);
 
     scale = effect->scale;
-    psvec_sub(&effect->dir, &target, &((Fn59EE4Scratch *)lbl_801A66CC.unk_0)->work);
+    psvec_sub(&effect->dir, &target, &lbl_801A66CC->scratchVec);
     bend = -2.0f * scale;
-    lbl_8006D5F0(&((Fn59EE4Scratch *)lbl_801A66CC.unk_0)->work, &((Fn59EE4Scratch *)lbl_801A66CC.unk_0)->work, 1.0f + scale);
+    lbl_8006D5F0(&lbl_801A66CC->scratchVec, &lbl_801A66CC->scratchVec, 1.0f + scale);
 
     lbl_1_data_1D648[0].value = pts[1].x;
-    lbl_1_data_1D648[0].tanOut = lbl_1_data_1D648[0].tanIn = ((Fn59EE4Scratch *)lbl_801A66CC.unk_0)->work.x;
+    lbl_1_data_1D648[0].tanOut = lbl_1_data_1D648[0].tanIn = lbl_801A66CC->scratchVec.x;
     lbl_1_data_1D648[1].value = pts[0].x;
     lbl_1_data_1D648[1].tanOut = lbl_1_data_1D648[1].tanIn = effect->bend[0] * bend;
     lbl_1_data_1D670[0].value = pts[1].y;
-    lbl_1_data_1D670[0].tanOut = lbl_1_data_1D670[0].tanIn = ((Fn59EE4Scratch *)lbl_801A66CC.unk_0)->work.y;
+    lbl_1_data_1D670[0].tanOut = lbl_1_data_1D670[0].tanIn = lbl_801A66CC->scratchVec.y;
     lbl_1_data_1D670[1].value = pts[0].y;
     lbl_1_data_1D670[1].tanOut = lbl_1_data_1D670[1].tanIn = effect->bend[1] * bend;
     lbl_1_data_1D698[0].value = pts[1].z;
-    lbl_1_data_1D698[0].tanOut = lbl_1_data_1D698[0].tanIn = ((Fn59EE4Scratch *)lbl_801A66CC.unk_0)->work.z;
+    lbl_1_data_1D698[0].tanOut = lbl_1_data_1D698[0].tanIn = lbl_801A66CC->scratchVec.z;
     lbl_1_data_1D698[1].value = pts[0].z;
     lbl_1_data_1D698[1].tanOut = lbl_1_data_1D698[1].tanIn = effect->bend[2] * bend;
 
@@ -4119,9 +4119,9 @@ void fn_1_59EE4(Fn59EE4Effect *effect) {
             v->pos.z = cur.z + fn_1_59EE4_jitter(0.25f);
             v->color = color;
         }
-        psvec_add(&cur, &prev, &((Fn59EE4Scratch *)lbl_801A66CC.unk_0)->work);
-        psvec_scale(&((Fn59EE4Scratch *)lbl_801A66CC.unk_0)->work, 0.5f, &((Fn59EE4Scratch *)lbl_801A66CC.unk_0)->work);
-        w = &((Fn59EE4Scratch *)lbl_801A66CC.unk_0)->work;
+        psvec_add(&cur, &prev, &lbl_801A66CC->scratchVec);
+        psvec_scale(&lbl_801A66CC->scratchVec, 0.5f, &lbl_801A66CC->scratchVec);
+        w = &lbl_801A66CC->scratchVec;
         out[0].pos.x = w->x + fn_1_59EE4_jitter(0.15f);
         out[0].pos.y = w->y + fn_1_59EE4_jitter(0.15f);
         out[0].pos.z = w->z + fn_1_59EE4_jitter(0.15f);
@@ -4142,14 +4142,14 @@ void fn_1_59EE4(Fn59EE4Effect *effect) {
     size = 0.25f * effect->scale;
     spark = 255.0f * ((0.125f + (0.5f * size)) * (1.0f + (fn_1_584AC() / 32767.0f)));
     glow.unk_12 = 0;
-    psvec_scale(effect->color, spark, &((Fn59EE4Scratch *)lbl_801A66CC.unk_0)->work);
-    fn_1_59EE4_to_color(&glow.color, &((Fn59EE4Scratch *)lbl_801A66CC.unk_0)->work);
+    psvec_scale(effect->color, spark, &lbl_801A66CC->scratchVec);
+    fn_1_59EE4_to_color(&glow.color, &lbl_801A66CC->scratchVec);
 
     depth = fn_1_A71AC();
-    lbl_8006E1B0(&pts[0], &((Fn59EE4Scratch *)lbl_801A66CC.unk_0)->work);
-    radii[0] = size * FN_1_59EE4_CLAMP(-0.4f * ((Fn59EE4Scratch *)lbl_801A66CC.unk_0)->work.z * depth, 0.2f, 1.5f);
-    lbl_8006E1B0(&pts[1], &((Fn59EE4Scratch *)lbl_801A66CC.unk_0)->work);
-    radii[1] = size * FN_1_59EE4_CLAMP(-0.3f * ((Fn59EE4Scratch *)lbl_801A66CC.unk_0)->work.z * depth, 0.2f, 1.5f);
+    lbl_8006E1B0(&pts[0], &lbl_801A66CC->scratchVec);
+    radii[0] = size * FN_1_59EE4_CLAMP(-0.4f * lbl_801A66CC->scratchVec.z * depth, 0.2f, 1.5f);
+    lbl_8006E1B0(&pts[1], &lbl_801A66CC->scratchVec);
+    radii[1] = size * FN_1_59EE4_CLAMP(-0.3f * lbl_801A66CC->scratchVec.z * depth, 0.2f, 1.5f);
 
     for (i = 0; i <= 1; i++) {
         if (i == 1 && ((effect->flags >> 16) & 1)) {
@@ -5454,7 +5454,7 @@ void fn_1_5DFA4(Fn5DFA4Effect *effect) {
         draw.scale = 0.70710677f * (2.0f * len2);
         fn_1_9F914(&draw, model);
     } else {
-        lbl_8006DBAC((Vec3 *)lbl_801A66CC.unk_0);
+        lbl_8006DBAC((Vec3 *)lbl_801A66CC->unk_0);
         lbl_8006E1B0((Fn183D28Vec3 *)&effect->prev_pos, (Fn183D28Vec3 *)&prev);
         lbl_8006DCA4();
         lbl_8006E1B0((Fn183D28Vec3 *)&effect->pos, (Fn183D28Vec3 *)&a.pos);
@@ -6770,7 +6770,7 @@ s16 rotY;
 model = obj->model;
 memset(&param, 0, sizeof(param));
 radius = obj->radius;
-lbl_8006DBAC((void *)lbl_801A66CC.unk_0);
+lbl_8006DBAC(lbl_801A66CC->unk_0);
 lbl_8006E1B0(&obj->start, &start);
 lbl_8006DCA4();
 if (fn_1_54E34(&obj->end, obj->radius)) {
@@ -7533,7 +7533,7 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
     u32 v1;
     u32 v42;
     f64 v18;
-    u32 v19;
+    f32 (*v19)[4];
     f32 v20, v21, v24;
     u32 v25;
     f32 v47, v46, v45, v44, v43;
@@ -7593,13 +7593,13 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
         lbl_8006DCA4();
         lbl_8006E1B0((Fn183D28Vec3 *)(v0 + 60), v17 + 1);
         v18 = 0.5;
-        v19 = lbl_801A66CC.unk_0;
+        v19 = lbl_801A66CC->unk_0;
         loc_20.x = v18 * (*(f32 *)(v0 + 60) + *(f32 *)(v0 + 96));
         loc_20.y = v18 * (*(f32 *)(v0 + 64) + *(f32 *)(v0 + 100));
         loc_20.z = v18 * (*(f32 *)(v0 + 68) + *(f32 *)(v0 + 104));
-        v20 = v18 * (lbl_801A6D00->mtxB[0][3] + *(f32 *)(v19 + 12));
-        v21 = v18 * (lbl_801A6D00->mtxB[1][3] + *(f32 *)(v19 + 28));
-        v24 = v18 * (lbl_801A6D00->mtxB[2][3] + *(f32 *)(v19 + 44));
+        v20 = v18 * (lbl_801A6D00->mtxB[0][3] + v19[0][3]);
+        v21 = v18 * (lbl_801A6D00->mtxB[1][3] + v19[1][3]);
+        v24 = v18 * (lbl_801A6D00->mtxB[2][3] + v19[2][3]);
         fn_8006F9A4(0.5f, (Vec3 *)v19, (Vec3 *)lbl_801A6D00->mtxB, &loc_80);
         loc_80.a[3] = v20;
         loc_80.a[7] = v21;

@@ -11,9 +11,9 @@
 
 /* ranking_c.c: background floating-object grid update (main.rel, one translation unit) */
 
-typedef struct {
-    f32 x, y, z;
-} RankingVector;
+typedef Vec3 RankingVector;
+
+
 
 typedef struct {
     u32 flags;
@@ -41,10 +41,10 @@ typedef struct {
     u32 unk_118;
 } RankingCar;
 
-typedef struct {
-    u8 pad_0[0xD4];
-    RankingVector vector;
-} RankingScratch;
+
+
+
+
 
 typedef struct {
     u8 r, g, b, a;
@@ -59,7 +59,7 @@ extern u32 fn_1_627C(u32);
 extern void *fn_1_8627C(s32);
 extern u32 lbl_801A63C0;
 extern u32 lbl_801A66A0;
-extern RankingScratch *lbl_801A66CC;
+#include "game/scene_work.h"
 
 /* Auto-inlined into fn_1_15906C; -inline auto also emits an out-of-line copy
  * whose literals land at the head of .rodata (0xD958..0xD977) and whose code
@@ -185,10 +185,10 @@ void fn_1_158984(void) {
                 slot->cooldown--;
             }
             psvec_add(&slot->model->position, &slot->velocity, &slot->model->position);
-            fn_1_681C(0, (u32 *)&lbl_801A66CC->vector);
+            fn_1_681C(0, (u32 *)&lbl_801A66CC->scratchVec);
             width_x = 800.0f;
             x = slot->model->position.x;
-            center_x = lbl_801A66CC->vector.x;
+            center_x = lbl_801A66CC->scratchVec.x;
             upper_x = width_x + center_x;
             if (x > upper_x) inside_x = 0;
             else if (x < center_x - width_x) inside_x = 0;
@@ -196,13 +196,13 @@ void fn_1_158984(void) {
             if (inside_x) {
                 width_y = 500.0f;
                 y = slot->model->position.y;
-                if (y > width_y + (center_y = lbl_801A66CC->vector.y)) inside_y = 0;
+                if (y > width_y + (center_y = lbl_801A66CC->scratchVec.y)) inside_y = 0;
                 else if (y < center_y - width_y) inside_y = 0;
                 else inside_y = 1;
                 if (inside_y) {
                     z = slot->model->position.z;
                     if (z > upper_x) inside_z = 0;
-                    else if (z < lbl_801A66CC->vector.z - 800.0f) inside_z = 0;
+                    else if (z < lbl_801A66CC->scratchVec.z - 800.0f) inside_z = 0;
                     else inside_z = 1;
                     /* All axes are inside the bounds; skip the wrapping block. */
                     if (inside_z) goto no_wrap;
@@ -212,13 +212,13 @@ void fn_1_158984(void) {
             else if (x < center_x - 800.0f) slot->model->position.x = upper_x;
             wrap_width_y = 500.0f;
             wrap_y = slot->model->position.y;
-            wrap_center_y = lbl_801A66CC->vector.y;
+            wrap_center_y = lbl_801A66CC->scratchVec.y;
             wrap_upper_y = wrap_width_y + wrap_center_y;
             if (wrap_y > wrap_upper_y) slot->model->position.y = wrap_center_y - wrap_width_y;
             else if (wrap_y < wrap_center_y - wrap_width_y) slot->model->position.y = wrap_upper_y;
             wrap_width_z = 800.0f;
             wrap_z = slot->model->position.z;
-            wrap_center_z = lbl_801A66CC->vector.z;
+            wrap_center_z = lbl_801A66CC->scratchVec.z;
             wrap_upper_z = wrap_width_z + wrap_center_z;
             if (wrap_z > wrap_upper_z) slot->model->position.z = wrap_center_z - wrap_width_z;
             else if (wrap_z < wrap_center_z - wrap_width_z) slot->model->position.z = wrap_upper_z;
@@ -228,9 +228,9 @@ no_wrap:
             for (j = 0; j < (s32)data->unk_0; j++, other++) {
                 if (i != j && slot->cooldown == 0) {
                     if (mathutil_vec_distance_sq((Vec3 *)&slot->model->position, (Vec3 *)&other->model->position) <= 40000.0f) {
-                        lbl_801A66CC->vector = slot->velocity;
+                        lbl_801A66CC->scratchVec = slot->velocity;
                         slot->velocity = other->velocity;
-                        other->velocity = lbl_801A66CC->vector;
+                        other->velocity = lbl_801A66CC->scratchVec;
                         collided = 1;
                     }
                 }

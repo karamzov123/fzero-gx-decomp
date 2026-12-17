@@ -237,9 +237,9 @@ typedef struct {
     u32 z;
 } Sig_fn_1_D7724_Vec3Bits;
 
-typedef struct Vec3f {
-    f32 x, y, z;
-} Vec3f;
+
+
+
 
 typedef struct {
     u8 pad_0[0x214];
@@ -278,7 +278,7 @@ extern s32 fn_8006FDEC(void);
 extern void fn_80071718(u32);
 extern void fn_800711A8(u32);
 extern void fn_1_9D360(Burner *burner, fn_1_9D360_BurnerTable *table, u8 *indices);
-extern Obj_1_data_2A7E0_At3C * lbl_801A66CC;
+#include "game/scene_work.h"
 extern void fn_1_862D4(u32 arg0, void *arg1);
 extern u32 fn_1_1FB80(void *pos, u32 mask);
 extern void lbl_8006D848(f32);
@@ -2142,14 +2142,14 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
             if (STATE.unk_64 != 0)
                 fn_1_553C4((void *)v31, (void *)STATE.unk_58);
             else {
-                *(f32 *)((u8 *)lbl_801A66CC + 0x38) = 0.0f;
+                lbl_801A66CC->depthOffset = 0.0f;
                 fn_1_55210((void *)v31);
             }
             previous = 0;
         } else if ((v17 & 0x80010) != 0) {
             fn_1_566EC(1, 128);
             if (STATE.unk_64 != 0)
-                *(f32 *)((u8 *)lbl_801A66CC + 0x38) = -90000.0f;
+                lbl_801A66CC->depthOffset = -90000.0f;
             if (v33 != 0) {
                 v35 = *(u32 *)((u8 *)v13 + 0x38);
                 fn_1_9D3E8((void *)v31, *(void **)(v35 + 4), (void *)lbl_1_data_2C830[*(u32 *)v35].indices);
@@ -2158,7 +2158,7 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
             previous = 0;
         } else {
             if (STATE.unk_64 != 0)
-                *(f32 *)((u8 *)lbl_801A66CC + 0x38) = 0.0f;
+                lbl_801A66CC->depthOffset = 0.0f;
             if (*(u16 *)(v31 + 0x1C) == 0 && (loc_28 & 0x18) != 0 && 1.0f == loc_2C) {
                 if (previous != v31) fn_80077E0C((void *)v31);
                 if ((loc_28 & 0x10) != 0) fn_80076134();
@@ -2195,7 +2195,7 @@ next:
     }
     if (texture_active != 0) fn_1_56018(0);
     if (STATE.unk_64 != 0)
-        *(f32 *)((u8 *)lbl_801A66CC + 0x38) = 0.0f;
+        lbl_801A66CC->depthOffset = 0.0f;
     fn_1_566EC(0, 0);
     if (loc_54 != 0) {
         ((BurnerResourceObject *)lbl_1_bss_3BE0->unk_68)->a = lbl_1_bss_6EA58;
@@ -2349,11 +2349,11 @@ void fn_1_9C724(void) {
     data->unk_60 = slot;
     off = fn_1_6F84() == 0;
     lbl_1_data_2A7E0.unk_64 = off;
-    lbl_1_data_2A7E0.unk_68 = ((Obj_1_data_2A7E0_At3C *)lbl_801A66CC)->unk_30;
-    lbl_1_data_2A7E0.unk_6C = ((Obj_1_data_2A7E0_At3C *)lbl_801A66CC)->unk_34;
+    lbl_1_data_2A7E0.unk_68 = (u32)lbl_801A66CC->entries;
+    lbl_1_data_2A7E0.unk_6C = lbl_801A66CC->maxEntries;
     if (off) {
-        ((Obj_1_data_2A7E0_At3C *)lbl_801A66CC)->unk_34 = (s32)((Obj_1_data_2A7E0_At3C *)lbl_801A66CC)->unk_34 >> 1;
-        ((Obj_1_data_2A7E0_At3C *)lbl_801A66CC)->unk_30 += ((Obj_1_data_2A7E0_At3C *)lbl_801A66CC)->unk_34 * 8;
+        lbl_801A66CC->maxEntries = lbl_801A66CC->maxEntries >> 1;
+        lbl_801A66CC->entries += lbl_801A66CC->maxEntries;
     }
     if (viewports == 1 && fn_1_3F0C8() == 42) {
         data->unk_54 = 1;
@@ -2361,15 +2361,15 @@ void fn_1_9C724(void) {
 }
 
 
-typedef struct {
-    u8 pad[0x30];
-    u32 unk_30;
-    u32 unk_34;
-} fn_1_9CC40_GlobalState;
+
+
+
+
+
 
 void fn_1_9CC40(void) {
-    (*(fn_1_9CC40_GlobalState * *)&lbl_801A66CC)->unk_30 = lbl_1_data_2A7E0.unk_68;
-    (*(fn_1_9CC40_GlobalState * *)&lbl_801A66CC)->unk_34 = lbl_1_data_2A7E0.unk_6C;
+    lbl_801A66CC->entries = (OrdTblNode *)lbl_1_data_2A7E0.unk_68;
+    lbl_801A66CC->maxEntries = lbl_1_data_2A7E0.unk_6C;
 }
 
 // Initializes the burner state and copies the current burner position into the global state.
@@ -2378,8 +2378,8 @@ void fn_1_9CC6C(void *arg0, s32 arg1) {
         fn_1_9DB04();
         fn_1_9C724();
         fn_1_9BBE4(arg0, 0, arg1 - 1, 0);
-        lbl_801A66CC->unk_30 = lbl_1_data_2A7E0.unk_68;
-        lbl_801A66CC->unk_34 = lbl_1_data_2A7E0.unk_6C;
+        lbl_801A66CC->entries = (OrdTblNode *)lbl_1_data_2A7E0.unk_68;
+        lbl_801A66CC->maxEntries = lbl_1_data_2A7E0.unk_6C;
     }
 }
 

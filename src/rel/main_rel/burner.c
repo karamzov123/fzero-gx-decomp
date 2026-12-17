@@ -39,7 +39,7 @@ extern void fn_1_55A84(void (*callback)(void), void *arg0, s32 arg1, s32 arg2);
 extern void *fn_1_12F118(void);
 extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, void *arg3);
 
-extern Obj_1_data_2A7E0_At3C * lbl_801A66CC;
+#include "game/scene_work.h"
 extern u32 fn_1_584AC(void);
 extern void fn_1_862D4(u32 arg0, void *arg1);
 extern u32 fn_1_1FB80(void *arg0, s32 arg1);
@@ -758,7 +758,7 @@ extern void fn_800711A8(u32);
 extern void fn_1_55A84(void (*callback)(void), void *arg0, s32 arg1, s32 arg2);
 extern void * fn_1_12F118(void);
 extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, void *arg3);
-extern Obj_1_data_2A7E0_At3C * lbl_801A66CC;
+
 extern void fn_1_862D4(u32 arg0, void *arg1);
 extern u32 fn_1_1FB80(void *arg0, s32 arg1);
 extern u32 fn_1_41488(u32 arg0, void *arg1);
