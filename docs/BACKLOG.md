@@ -24,7 +24,7 @@ All 7 remaining data units are hand-owned, typed data-only TUs (zero generated `
 ## Open R5–R7 items
 
 - **R5 (`unk_views`: 1):** `src/rel/main_rel/memcard.c:10237` (`fn_1_B40C0`); removing the cast shrinks `fn_1_B40C0` by 8 bytes due to MWCC CSE.
-- **R5 (`offset_views`: 2,034, `ptr_to_int`: 140, REL game code; measured 2026-12-17, first count 2,719):** `unk_views`/`addr_to_int` only
+- **R5 (`offset_views`: 2,015, `ptr_to_int`: 140, REL game code; measured 2026-12-17, first count 2,719):** `unk_views`/`addr_to_int` only
   caught two spellings. Dereferences of a cast at a constant offset (`*(u32 *)(sound + 0x38)`, `*(f32 *)((u8 *)obj + 8)`)
   are layouts not typed yet, and many hold pointers in `u32`, which a port to another pointer size cannot keep. Largest:
   memcard.c, coli_b.c, effect.c, accessory.c, rob.c, bg_cas_d.c, effect_car.c, sel_static_disp.c. Some sites are
@@ -114,10 +114,9 @@ All 7 remaining data units are hand-owned, typed data-only TUs (zero generated `
   `_prolog` and `fn_10_5230` differ. The mode modules' conflicts are gone too (`customize_view.h`, `sofdec/mpv_tables.h`,
   `trk_state.h`). `decl_census.py` should list only `lbl_1_bss_8B5F4` and `lbl_3_bss_6DE20`: toolkit_b.c reads the second as
   25 records of 0xA20 bytes, 0x20 short of its 0xFD40, so the tail may be another object. Offset views, by `views_census.py`: driver.c's default
-  poses (`DriverPose` in `driver_pose.h`, 44 entries) and effect.c's effects (`EffectObject` in `effect.h`,
-  which replaced 30 private copies; 27 private vector types became `Vec3`). 12 copies are left there: some treat the
-  colour or other members as vectors, and `fn_1_5AC48` compiles to different code with the shared type.
-  Next: those, then `fn_12_CCC4`, bg_cas_d.c and rob.c.
+  poses (`DriverPose` in `driver_pose.h`, 44 entries) and the effects (`EffectObject` in `effect.h`: every
+  handler in effect.c, its two arrays, and 19 spawn records in effect_car.c).
+  Next: bg_cas_d.c's particles, screen_effect.c, rob.c and `fn_12_CCC4`.
 - **R6 (`devices`: 45, `lost_code`: 39 stripped-function stand-ins that are not devices (docs/ASM_POLICY.md 3a, owner 2026-12-17), `pragma_setters`: 17 non-SDK):** all 17 non-SDK pragmas audited on shipped MWCC compilers (6 CRI ADX, 2 CRI Sofdec, 3 DOL AV/THP, 6 `main_rel`); remaining devices are CRI ADX compiler-diff workarounds, and documented scheduling/regalloc sites.
 - **R7 (naming & interfaces):** 4,977 of 7,384 functions still `fn_` named (`fn_named` in `tools/scope_metrics.py`); name a collapsed file with `tools/consolidate/name_bundle.py FILE`, apply with `fzgx rename --map MAP` then `tools/consolidate/rename_regions.py MAP`; pasted `/* begin ... */` header blocks in `src/` are now at 0.
 

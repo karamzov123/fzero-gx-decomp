@@ -371,5 +371,11 @@
  },
  "lbl_1_data_345D4": {
   "type": "DriverPose [44]"
+ },
+ "lbl_1_bss_6C848": {
+  "type": "EffectObject *"
+ },
+ "lbl_1_bss_6C84C": {
+  "type": "EffectObject *"
  }
 }
