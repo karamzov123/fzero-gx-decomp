@@ -1,4 +1,5 @@
 #include "types.h"
+#include "sofdec/mpv_tables.h"
 #include "sofdec/mpv.h"
 
 typedef struct DivResult {

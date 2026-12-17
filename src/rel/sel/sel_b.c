@@ -213,16 +213,6 @@ extern u8 jumptable_10_data_678C[0x54];
 // lbl_10_data_7A0: .data size 0xF, 1 refs from sel.c (own data block)
 extern u8 lbl_10_data_7A0[0xF];
 
-// lbl_10_data_908: .data size 0x3F8, 1 refs from sel.c (own data block)
-typedef struct {
-    u8 pad_0[0x20];
-    u32 unk_20;  // 1 loads, 0 stores
-    u32 unk_24;  // 1 loads, 0 stores
-    u32 unk_28;  // 1 loads, 0 stores
-    u8 pad_2C[0x3CC];
-} Obj_10_data_908;
-extern Obj_10_data_908 lbl_10_data_908;
-
 // jumptable_10_data_84C: .data size 0x30, 1 refs from sel.c (own data block)
 extern u8 jumptable_10_data_84C[0x30];
 
@@ -677,9 +667,6 @@ typedef struct {
 /* fn_10_200D8 */
 struct fn_10_200D8_Offsets { s32 a[6]; };
 /* fn_10_22998 */
-struct fn_10_22998_lbl_10_bss_55CE0 {
-    u8 unk_0;
-};
 /* fn_10_12024 (renamed) */
 typedef struct {
     u32 unk_0;
@@ -8566,7 +8553,7 @@ void fn_10_22998(u32 * arg0) {
     fn_1_4954C((0.09f));
     fn_1_496FC((3.1e+02f), (278.0f));
     fn_1_4955C((1.25f), (1.0833334f));
-    fn_1_12EF80((*((struct fn_10_22998_lbl_10_bss_55CE0 *)&lbl_10_bss_55CE0)).unk_0, (void *)&loc_A, (void *)&loc_8);
+    fn_1_12EF80(lbl_10_bss_55CE0, (void *)&loc_A, (void *)&loc_8);
     v10 = 0;
     switch (loc_A) {
     case 3:

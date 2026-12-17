@@ -111,7 +111,9 @@ All 7 remaining data units are hand-owned, typed data-only TUs (zero generated `
   mission values `lbl_1_bss_84` (`hud_source.h`), the fog channels `lbl_1_bss_6D620` (`fog_channel.h`), the card file
   table `lbl_1_bss_77380` (`card_file.h`), the fixed camera `lbl_1_bss_7ADE8` (`bg_for_camera.h`) and the course light
   tables `lbl_1_data_2A8D8`/`2A92C` (`LightPair` in `light.h`). sel.c's `lbl_1_bss_8B5F4` stays volatile: without it
-  `_prolog` and `fn_10_5230` differ. Next: the 16 objects `decl_census.py` still lists, mostly in the mode modules.
+  `_prolog` and `fn_10_5230` differ. The mode modules' conflicts are gone too (`customize_view.h`, `sofdec/mpv_tables.h`,
+  `trk_state.h`). `decl_census.py` should list only `lbl_1_bss_8B5F4` and `lbl_3_bss_6DE20`: toolkit_b.c reads the second as
+  25 records of 0xA20 bytes, 0x20 short of its 0xFD40, so the tail may be another object. Next: the offset views.
 - **R6 (`devices`: 45, `lost_code`: 39 stripped-function stand-ins that are not devices (docs/ASM_POLICY.md 3a, owner 2026-12-17), `pragma_setters`: 17 non-SDK):** all 17 non-SDK pragmas audited on shipped MWCC compilers (6 CRI ADX, 2 CRI Sofdec, 3 DOL AV/THP, 6 `main_rel`); remaining devices are CRI ADX compiler-diff workarounds, and documented scheduling/regalloc sites.
 - **R7 (naming & interfaces):** 4,977 of 7,384 functions still `fn_` named (`fn_named` in `tools/scope_metrics.py`); name a collapsed file with `tools/consolidate/name_bundle.py FILE`, apply with `fzgx rename --map MAP` then `tools/consolidate/rename_regions.py MAP`; pasted `/* begin ... */` header blocks in `src/` are now at 0.
 

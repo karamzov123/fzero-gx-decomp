@@ -1,3 +1,4 @@
+#include "game/customize_view.h"
 #include "game/machine_record.h"
 #include "types.h"
 #include "game/game_progress.h"
@@ -308,11 +309,7 @@ typedef struct {
 extern CustomizeEntry *lbl_3_bss_20854;
 extern CustomizeEntry lbl_3_bss_20860[4];
 extern u8 lbl_3_bss_21960[4][0xA20];
-typedef struct {
-    u8 pad[0x64];
-} CustomizeView;
-extern CustomizeView lbl_3_bss_241E0[4];
-extern u32 lbl_3_bss_24370;
+extern s32 lbl_3_bss_24370;
 /* the pending confirmation: a callback run with its argument once the save completes */
 typedef s32 (*CustomizeConfirmFn)(s16 *);
 extern CustomizeConfirmFn lbl_3_bss_24374;
@@ -414,7 +411,7 @@ extern u8 *lbl_3_bss_7EBA8;
 extern s16 lbl_3_bss_7EBAC;
 extern s16 lbl_3_bss_7EBB0[41];
 extern s16 lbl_3_bss_7EC02;
-extern u32 lbl_3_bss_7EC04;
+extern s32 lbl_3_bss_7EC04;
 extern s16 lbl_3_bss_7EC08;
 /* Unknown retail objects, not code steering: the word at .bss 0x14 and the 0x14C bytes at 0x7EC0C..0x7ED58 (the end of
    the section) are not read or written by any function of this module, and no relocation in the module refers to them.
@@ -831,7 +828,7 @@ CustomizeEntry *lbl_3_bss_20854;
 CustomizeEntry lbl_3_bss_20860[4] __attribute__((aligned(32)));
 u8 lbl_3_bss_21960[4][0xA20];
 CustomizeView lbl_3_bss_241E0[4];
-u32 lbl_3_bss_24370;
+s32 lbl_3_bss_24370;
 CustomizeConfirmFn lbl_3_bss_24374;
 s16 *lbl_3_bss_24378;
 u8 save_slot;
@@ -872,7 +869,7 @@ u8 *lbl_3_bss_7EBA8;
 s16 lbl_3_bss_7EBAC;
 s16 lbl_3_bss_7EBB0[41];
 s16 lbl_3_bss_7EC02;
-u32 lbl_3_bss_7EC04;
+s32 lbl_3_bss_7EC04;
 s16 lbl_3_bss_7EC08;
 u8 customize_bss_tail[0x14C];
 

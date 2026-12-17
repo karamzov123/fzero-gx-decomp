@@ -93233,7 +93233,6 @@ void fn_17_C9C(void) {
 
 
 extern u8 lbl_1_bss_25E98;
-extern char *lbl_1_data_20B14[];
 
 
 

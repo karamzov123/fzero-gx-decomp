@@ -25,5 +25,8 @@
  },
  "lbl_3_bss_87040": {
   "type": "MachineRecord"
+ },
+ "lbl_3_bss_241E0": {
+  "type": "CustomizeView [4]"
  }
 }

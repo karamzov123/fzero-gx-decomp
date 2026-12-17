@@ -513,9 +513,6 @@ typedef double f64;
 
 
 /* fn_10_4838 */
-struct fn_10_4838_lbl_10_bss_55CE0 {
-    u8 unk_0;
-};
 
 
 
@@ -1116,7 +1113,7 @@ extern s32 fn_1_467F4(void);
 extern void SelRecordDisp(void);
 extern void fn_10_25E1C(void);
 extern u32 fn_1_15BB34(void *);
-extern struct fn_10_4838_lbl_10_bss_55CE0 lbl_10_bss_55CE0;
+extern u8 lbl_10_bss_55CE0;
 extern u32 fn_1_15BBC4(void);
 extern u8 fn_10_26000(void);
 extern void fn_1_14BD44(void *, void *);
@@ -3191,7 +3188,7 @@ void fn_10_4838(void) {
     u16 sub;
 
     buttons = fn_1_15BBC4();
-    fn_1_12EF80(lbl_10_bss_55CE0.unk_0, &mode, &sub);
+    fn_1_12EF80(lbl_10_bss_55CE0, &mode, &sub);
     if (fn_1_B7C00() != 0) {
         return;
     }

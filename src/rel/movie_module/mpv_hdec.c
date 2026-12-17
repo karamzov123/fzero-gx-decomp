@@ -1,4 +1,5 @@
 #include "types.h"
+#include "sofdec/mpv_tables.h"
 #include "msl/string.h"
 #include "sofdec/mpv.h"
 #include "sofdec/sj.h"
@@ -696,8 +697,6 @@ extern void fn_12_975C(void);
 extern void fn_12_9D08(void);
 extern void fn_12_33364(u32 *dst, u32 *src, u32 size);
 extern void fn_12_33428(u32 *dst, u32 value, u32 count);
-extern u32 lbl_12_bss_4DC0[];
-extern s8 lbl_12_bss_4E00[];
 
 static const MovieFn mpvhdec_tbl_768[5] = {
     0, fn_12_9D08, fn_12_975C, fn_12_8F80, fn_12_8BD8
@@ -1634,7 +1633,7 @@ int fn_12_BBC0(fn_12_BBC0_MPVContext *context, SJ *stream) {
             context->unk_c40[lbl_12_bss_4E00[i]] = value;
         }
     } else {
-        fn_12_33364((u32 *)context->unk_c40, lbl_12_bss_4DC0, 16);
+        fn_12_33364((u32 *)context->unk_c40, (u32 *)lbl_12_bss_4DC0, 16);
     }
     GET_BIT(flag)
     if (flag != 0) {

@@ -1,22 +1,11 @@
 #include "types.h"
+#include "sofdec/mpv_tables.h"
 #include "ppc_ops.h"
 #include "sofdec/mpvabdec.h"
 #include "ppc_lc.h"
 #include "rel/movie_module/mpv_state.h"
 
 extern u8 *lbl_12_bss_527C;
-
-struct fn_12_CCC4_lbl_12_bss_6900 {
-    u32 unk_0;
-};
-
-struct fn_12_CCC4_lbl_12_bss_6904 {
-    u32 unk_0;
-};
-
-struct fn_12_CCC4_lbl_12_bss_6908 {
-    u32 unk_0;
-};
 
 typedef s32 MovieCallback;
 
@@ -30,18 +19,11 @@ typedef struct MovieObject {
 extern void fn_12_CBC4(void);
 extern s32 fn_12_A660(s32, s32);
 extern void fn_12_20178();
-extern struct fn_12_CCC4_lbl_12_bss_6900 lbl_12_bss_6900;
-extern struct fn_12_CCC4_lbl_12_bss_6904 lbl_12_bss_6904;
-extern struct fn_12_CCC4_lbl_12_bss_6908 lbl_12_bss_6908;
 extern void fn_12_33364(u32 *dst, u32 *src, u32 size);
 extern u32 fn_12_8B4C(u32);
 extern u32 fn_12_A774(u32);
 extern void fn_12_CA84(MovieObject *self, u32 value_1338, u32 value_133c);
 extern u32 fn_12_CA98(u32, u32, u32, u32, u32);
-extern u32 lbl_12_bss_68F0;
-extern u32 lbl_12_bss_68F4;
-extern u32 lbl_12_bss_68F8;
-extern u32 lbl_12_bss_68FC;
 #include "sofdec/mpv.h"
 extern void fn_12_5548(void *dst);
 extern u32 fn_12_CCC4(u32 arg0);
@@ -192,24 +174,24 @@ void fn_12_CCB0(const MovieData *movie, u32 *first, u32 *second) {
 
 
 u32 fn_12_CCC4(u32 arg0) {
-    struct fn_12_CCC4_lbl_12_bss_6900 *p_lbl_12_bss_6900;
-    struct fn_12_CCC4_lbl_12_bss_6904 *p_lbl_12_bss_6904;
-    struct fn_12_CCC4_lbl_12_bss_6908 *p_lbl_12_bss_6908;
+    u32 **p_lbl_12_bss_6900;
+    u32 **p_lbl_12_bss_6904;
+    u32 **p_lbl_12_bss_6908;
     u32 v3;
     u32 v6;
     u32 v7;
     s32 v8;
     v3 = (u32)lbl_12_bss_528C.cache;
-    p_lbl_12_bss_6900 = (struct fn_12_CCC4_lbl_12_bss_6900 *)&lbl_12_bss_6900;
-    p_lbl_12_bss_6904 = (struct fn_12_CCC4_lbl_12_bss_6904 *)&lbl_12_bss_6904;
-    p_lbl_12_bss_6908 = (struct fn_12_CCC4_lbl_12_bss_6908 *)&lbl_12_bss_6908;
-    *(u32 *)((u8 *)arg0 + 16) = lbl_12_bss_68F0;
-    *(u32 *)((u8 *)arg0 + 20) = (lbl_12_bss_68F4 - 16);
-    *(u32 *)((u8 *)arg0 + 24) = (lbl_12_bss_68F8 - 32);
-    *(u32 *)((u8 *)arg0 + 28) = (lbl_12_bss_68FC - 32);
-    *(u32 *)((u8 *)arg0 + 32) = p_lbl_12_bss_6900->unk_0;
-    *(u32 *)((u8 *)arg0 + 36) = p_lbl_12_bss_6904->unk_0;
-    *(u32 *)((u8 *)arg0 + 40) = p_lbl_12_bss_6908->unk_0;
+    p_lbl_12_bss_6900 = &lbl_12_bss_6900;
+    p_lbl_12_bss_6904 = &lbl_12_bss_6904;
+    p_lbl_12_bss_6908 = &lbl_12_bss_6908;
+    *(u32 **)((u8 *)arg0 + 16) = lbl_12_bss_68F0;
+    *(u32 **)((u8 *)arg0 + 20) = (lbl_12_bss_68F4 - 4);
+    *(u32 **)((u8 *)arg0 + 24) = (lbl_12_bss_68F8 - 8);
+    *(u32 **)((u8 *)arg0 + 28) = (lbl_12_bss_68FC - 8);
+    *(u32 **)((u8 *)arg0 + 32) = *p_lbl_12_bss_6900;
+    *(u32 **)((u8 *)arg0 + 36) = *p_lbl_12_bss_6904;
+    *(u32 **)((u8 *)arg0 + 40) = *p_lbl_12_bss_6908;
     *(u32 *)((u8 *)arg0 + 56) = (v3 + 352);
     *(u32 *)((u8 *)arg0 + 60) = (v3 + 384);
     *(u32 *)((u8 *)arg0 + 44) = (v3 + 32);
