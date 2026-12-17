@@ -398,7 +398,7 @@ typedef struct NameEntryLine {
     f32 scale;
 } NameEntryLine;
 
-extern char *lbl_801A63D0;
+#include "dol/boot_picture.h"
 extern char *strncat(char *, const char *, size_t);
 extern GXColor fn_800081C8(NameEntryRGBA, NameEntryRGBA, f32);
 static f32 name_entry_glyph_size(s32 index) {
@@ -430,7 +430,7 @@ void fn_8_DD64(NameEntryLine *line) {
     FontDrawPacket packet;
 
     fn_800793D4(lbl_801A63D0, 0, 1024);
-    text = lbl_801A63D0;
+    text = (char *)lbl_801A63D0;
     if (lbl_8_bss_554 != 0) {
         fn_1_46B4(__OSCurrHeap, line, "name_entry.c", VERSION_SELECT(465, 566, 465));
         fn_1_4060();
@@ -464,8 +464,8 @@ void fn_8_DD64(NameEntryLine *line) {
         strncat(text, alphabet->capital, (alphabet->selected_character + 11 - alphabet->reserved) * 2);
     }
     if (line->page == lbl_8_bss_550->unk_D) {
-        left = lbl_801A63D0 + 44;
-        right = lbl_801A63D0 + 88;
+        left = (char *)lbl_801A63D0 + 44;
+        right = (char *)lbl_801A63D0 + 88;
         strncpy(left, text + 6, 14);
         strncpy(right, text + 22, 14);
         sprintf(text, "%s\x81@\x81@\x81@%s", left, right);

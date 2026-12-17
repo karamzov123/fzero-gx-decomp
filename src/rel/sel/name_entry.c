@@ -455,7 +455,7 @@ p->unk_1--;
 /* fzgx:begin fn_10_23990 */
 typedef MenuColor Sig_fn_800081C8_Color;
 extern GXColor fn_800081C8(Sig_fn_800081C8_Color, Sig_fn_800081C8_Color, f32);
-extern char *lbl_801A63D0;
+#include "dol/boot_picture.h"
 
 /* One line of letters on the screen (one per character page), created in fn_10_25610. */
 typedef struct NameEntryLine {
@@ -497,7 +497,7 @@ void fn_10_23990(NameEntryLine *line) {
     FontDrawPacket packet;
 
     fn_800793D4(lbl_801A63D0, 0, 1024);
-    text = lbl_801A63D0;
+    text = (char *)lbl_801A63D0;
     if (lbl_10_bss_55CDC != 0) {
         fn_1_46B4(__OSCurrHeap, line, "name_entry.c", VERSION_SELECT(465, 566, 465));
         fn_1_4060();
@@ -531,8 +531,8 @@ void fn_10_23990(NameEntryLine *line) {
         strncat(text, page->rows[0], (page->cursor + 11 - page->count) * 2);
     }
     if (line->page == lbl_10_bss_55CD8->unk_D) {
-        left = lbl_801A63D0 + 44;
-        right = lbl_801A63D0 + 88;
+        left = (char *)lbl_801A63D0 + 44;
+        right = (char *)lbl_801A63D0 + 88;
         strncpy(left, text + 6, 14);
         strncpy(right, text + 22, 14);
         sprintf(text, "%s\201@\201@\201@%s", left, right);

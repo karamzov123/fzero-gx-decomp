@@ -882,8 +882,8 @@ void ReplayInfoDecode(Obj_1_bss_7EFD8 *obj) {
 
 /* end game/main_rel/replay_types.h */
 
+#include "dol/boot_picture.h"
 extern s16 fn_1_7B054(void);
-extern u32 lbl_801A63D0;
 extern union ReplayGhost_F3BC0 *fn_1_36AD0(void);
 extern void fn_1_154CD0(u32, u32);
 extern void fn_1_3EF14(u32 *);
@@ -952,7 +952,7 @@ void fn_1_F3BC0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     u8 *v0;
     u8 *drv;
     fn_1_78950();
-    v0 = (u8 *)lbl_801A63D0;
+    v0 = lbl_801A63D0;
     fn_80008BEC(v0, 0, (0x90000 - 16384));
     loc_8[0] = 0;
     fn_1_3EF14((u32 *)&loc_10);

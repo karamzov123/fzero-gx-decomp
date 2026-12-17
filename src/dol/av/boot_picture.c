@@ -1,5 +1,6 @@
 /* Boot picture: drawn for a few frames at start-up. */
 #include "types.h"
+#include "dol/boot_picture.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dolphin/os/OSArena.h"
 #include "dol/gxutil.h"
@@ -32,7 +33,7 @@ u8 lbl_80095EC0[0x8C000] __attribute__((aligned(32))) = {
 #include "assets/lbl_80095EC0.inc"
 };
 
-u8 *lbl_801A63D0 = lbl_80095EC0;
+void *lbl_801A63D0 = lbl_80095EC0;
 u8 lbl_8015B920[0x20]; /* GXTexObj */
 u8 lbl_801A66D0[8];
 
