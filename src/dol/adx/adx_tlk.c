@@ -141,7 +141,7 @@ extern AdxSjdHandle *ADXSJD_Create(SJ *, s32, SJ **);
 extern void ADXSTM_ReleaseFileNw(ADXStream *stream);
 extern void ADXSTM_Destroy(ADXStream *stream);
 extern ADXStream *ADXSTM_Create(SJ *, s32);
-extern void fn_8004A550(ADXStream *, s32, s32);
+extern void ADXSTM_SetBufSize(ADXStream *, s32, s32);
 extern u32 ADXSTM_SetEos(ADXStream *, u32);
 extern u32 ADXSTM_EntryEosFunc(ADXStream *, u32, u32);
 extern u32 ADXSTM_Seek(ADXStream *, u32);
@@ -695,7 +695,7 @@ void adxt_start_stm(ADXTHandle *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     u32 v3;
     ADX_AMP *v4;
 
-    fn_8004A550(arg0->stream, arg0->minimum_buffer_sectors << 11, arg0->stream_buffer_sectors << 11);
+    ADXSTM_SetBufSize(arg0->stream, arg0->minimum_buffer_sectors << 11, arg0->stream_buffer_sectors << 11);
     ADXSTM_SetEos(arg0->stream, 25);
     ADXSTM_EntryEosFunc(arg0->stream, 0, 0);
     ADXSTM_Seek(arg0->stream, 0);

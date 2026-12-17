@@ -419,7 +419,7 @@ void ADXSTM_StopNw(ADXStream *stream);
 void ADXSTM_ReleaseFileNw(ADXStream *stream);
 void ADXSTM_BindFileNw(ADXStream *stream, const char *filename, void *directory, s32 offset, s32 sector_count);
 void ADXSTM_SetEos(ADXStream *stream, s32 sector_count);
-s32 fn_8004A550(ADXStream *stream, s32 minimum_size, s32 buffer_size);
+s32 ADXSTM_SetBufSize(ADXStream *stream, s32 minimum_size, s32 buffer_size);
 void ADXSTM_Seek(ADXStream *stream, s32 position);
 void ADXSTM_Start(ADXStream *stream);
 

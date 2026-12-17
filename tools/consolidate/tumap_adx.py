@@ -29,8 +29,8 @@ RANGES = [
     ('adx_fsvr.c', 'adxt', 0x80047608, 0x8004768C, 'donor-size'),
     ('adx_insh.c', 'adxt', 0x8004768C, 0x80047834, 'donor-size'),
     ('adx_sfa.c',  'adxt', 0x80047834, 0x80047864, 'donor-size'),
-    ('adx_sje.c',  'adxt', 0x80047864, 0x8004A578, 'donor-size'),
-    # adx_stmc.c (0x8004A578..0x8004BA38), adx_tlk.c (0x8004BA38..0x8004D220), adx_tsvr.c (0x8004D220..0x8004E098)
+    ('adx_sje.c',  'adxt', 0x80047864, 0x8004A530, 'donor-size'),
+    # adx_stmc.c (0x8004A530..0x8004BA38: ADXSTM_SetBufSize and its four neighbours lead it, as in the donor's link), adx_tlk.c (0x8004BA38..0x8004D220), adx_tsvr.c (0x8004D220..0x8004E098)
     ('adx_xpnd.c', 'adxt', 0x8004E098, 0x8004E4DC, 'donor-size'),
     ('adx_mgc.c',  'adxt', 0x8004E4DC, 0x8004EC34, 'donor-size'),
     ('adx_sugc.c', 'adxt', 0x8004EC34, 0x8004ED18, 'donor-size'),

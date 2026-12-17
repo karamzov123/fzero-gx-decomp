@@ -105,7 +105,7 @@ dol/odemuexi2/DebuggerDriver.c:
 	.sbss       start:0x801A6E28 end:0x801A6E3D align:8
 
 dol/adx/adx_stmc.c:
-	.text       start:0x8004A578 end:0x8004B7F4 align:4
+	.text       start:0x8004A530 end:0x8004B7F4 align:4
 	.rodata     start:0x80090990 end:0x800909C0 align:8
 	.data       start:0x8012B900 end:0x8012B910 align:4
 	.bss        start:0x8017D6F8 end:0x8017E568 align:8
@@ -136,7 +136,7 @@ dol/trk/gdev/main.c:
 	.sbss       start:0x801A6E10 end:0x801A6E18 align:16
 
 dol/adx/adx_sje.c:
-	.text       start:0x80047864 end:0x8004A578 align:4
+	.text       start:0x80047864 end:0x8004A530 align:4
 	.rodata     start:0x80090978 end:0x80090990 align:8
 	.data       start:0x8012B8F8 end:0x8012B900 align:8
 	.bss        start:0x8017B5A8 end:0x8017D6F8 align:4

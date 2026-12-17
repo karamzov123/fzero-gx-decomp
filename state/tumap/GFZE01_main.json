@@ -2964,7 +2964,7 @@
       "file": "adx_sje.c",
       "text": [
         "80047864",
-        "8004A578"
+        "8004A530"
       ],
       "functions": [
         "ADXSJE_ExecServer",
@@ -2982,25 +2982,25 @@
         "adxsje_encode_data",
         "adxsje_output_sdata",
         "adxsje_set_rsig",
-        "adxsje_calc_rsig",
-        "fn_8004A530",
-        "fn_8004A53C",
-        "fn_8004A544",
-        "fn_8004A550",
-        "fn_8004A560"
+        "adxsje_calc_rsig"
       ],
       "how": {
-        "donor-size": 21
+        "donor-size": 16
       },
       "lib": "adxt"
     },
     {
       "file": "adx_stmc.c",
       "text": [
-        "8004A578",
+        "8004A530",
         "8004B7F4"
       ],
       "functions": [
+        "fn_8004A530",
+        "fn_8004A53C",
+        "fn_8004A544",
+        "ADXSTM_SetBufSize",
+        "fn_8004A560",
         "ADXSTM_ExecServer",
         "ADXSTMF_ExecHndl",
         "adxstmf_stat_exec",
@@ -3023,7 +3023,8 @@
       ],
       "how": {
         "sdkimport": 1,
-        "string-range": 21
+        "string-range": 21,
+        "donor-order": 5
       },
       "lib": "adxt"
     },
