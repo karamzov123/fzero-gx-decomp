@@ -35,10 +35,23 @@ typedef struct PadAxisValues {
     f32 analogB;
 } PadAxisValues;
 
+/* One port's driving input after the player's button configuration; the analog values are 0..100, signed for steer,
+ * accel and brake (rel/main_rel/pad_analog.h has them divided by 100). */
+typedef struct PadControl {
+    u8 requests; /* 0x02/0x01 next/previous camera view, 0x04 pitch and 0x08 side past 0.97, the others are configured buttons */
+    s8 steer;
+    s8 accel;
+    s8 brake;
+    u8 pitch;
+    u8 side;
+} PadControl;
+
 extern PADStatus lbl_1_bss_9C8[4];     /* per port, as PADRead returned it */
 extern GamePad lbl_1_bss_9F8[4]; /* one per controller port */
 extern PadPortAxes lbl_1_bss_A48[4];
+extern PadControl lbl_1_bss_A88[4];
 extern PadAxisValues lbl_1_bss_BF0[4];
+extern u8 lbl_1_bss_CC0[4];             /* request bits that are new this frame */
 extern GamePad lbl_1_bss_D58;    /* every connected port's words ORed: "any pad" */
 
 #endif

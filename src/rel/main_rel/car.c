@@ -612,27 +612,11 @@ typedef struct F83070Setup {
 /* fn_1_83858 */
 typedef u32 (*fn_1_83858_Fn0)(u32);
 
-/* fn_1_83858 */
-struct fn_1_83858_lbl_1_bss_A88_0_E6 {
-    u8 unk_0;
-    u8 pad_1[0x5];
-};
-
 
 /* fn_1_83858 */
 struct fn_1_83858_lbl_1_bss_9F8 {
     u8 pad_0[0x1C];
     u16 unk_1C;
-};
-
-/* fn_1_83858 */
-struct fn_1_83858_lbl_1_bss_CC0 {
-    u8 unk_0[1];
-};
-
-/* fn_1_83858 */
-struct fn_1_83858_lbl_1_bss_A88 {
-    struct fn_1_83858_lbl_1_bss_A88_0_E6 unk_0[1];
 };
 
 /* fn_1_83858 */
@@ -2423,8 +2407,6 @@ extern u8 lbl_1_bss_26B80[168];
 extern Obj_1_bss_525C lbl_1_bss_525C;
 extern u8 lbl_1_bss_8CA28;
 #include "game/story_progress.h"
-extern struct fn_1_83858_lbl_1_bss_A88 lbl_1_bss_A88;
-extern struct fn_1_83858_lbl_1_bss_CC0 lbl_1_bss_CC0;
 #include "game/pad_state.h"
 extern struct fn_1_83858_lbl_1_bss_D70 lbl_1_bss_D70;
 extern BurnerColorDef **lbl_1_data_2A8D8[];
@@ -5402,7 +5384,7 @@ void fn_1_83694(CarBody *car)
     idx = car->unk_474;
     f3 = lbl_1_bss_C70[idx].brake;
 
-    if ((((u8 *)&lbl_1_bss_A88)[idx * 6] >> 4) & 1) {
+    if ((lbl_1_bss_A88[idx].requests >> 4) & 1) {
         a = car->unk_1FC;
         if (PPC_FABS(a) > 0.5 && PPC_FABS(a - car->unk_20C) > 0.20000000298023224) {
             car->unk_0|= 8;
@@ -5467,7 +5449,7 @@ static inline void fn_1_83858_clear(CarBody *car) {
 static inline void fn_1_83858_human(CarBody *car) {
     car->unk_1F8 = lbl_1_bss_C70[car->unk_474].brake;
     car->unk_1FC = car->unk_1FC * PPC_FABS(car->unk_1FC);
-    if ((lbl_1_bss_A88.unk_0[car->unk_474].unk_0 >> 4) & 1) {
+    if ((lbl_1_bss_A88[car->unk_474].requests >> 4) & 1) {
         car->unk_0 |= 0x1000;
     }
     car->unk_58C &= ~4;
@@ -5497,7 +5479,7 @@ void fn_1_83858(CarBody *car) {
             car->unk_1F4 = lbl_1_bss_C70[port].accel;
             car->unk_200 = lbl_1_bss_C70[port].pitch;
             car->unk_204 = lbl_1_bss_C70[port].side;
-            if (((lbl_1_bss_A88.unk_0[port].unk_0 >> 7) & 1) && PPC_FABS(car->unk_1FC) > 0.8f) {
+            if (((lbl_1_bss_A88[port].requests >> 7) & 1) && PPC_FABS(car->unk_1FC) > 0.8f) {
                 car->unk_0 |= 0x20000;
                 car->unk_610 = 0.4f * car->unk_1FC;
                 if (car->unk_1FC > 0.0f) {
@@ -5506,14 +5488,14 @@ void fn_1_83858(CarBody *car) {
                     car->unk_614 = -1;
                 }
             }
-            if (!(car->unk_0 & 0x8000) && car->unk_481 > 60 && ((lbl_1_bss_A88.unk_0[port].unk_0 >> 5) & 1) &&
+            if (!(car->unk_0 & 0x8000) && car->unk_481 > 60 && ((lbl_1_bss_A88[port].requests >> 5) & 1) &&
                 PPC_FABS(car->unk_1FC) > 0.2f) {
                 car->unk_0 |= 8;
             }
-            if ((lbl_1_bss_CC0.unk_0[port] >> 2) & 1) {
+            if ((lbl_1_bss_CC0[port] >> 2) & 1) {
                 car->unk_0 |= 0x2000;
             }
-            if ((lbl_1_bss_CC0.unk_0[port] >> 6) & 1) {
+            if ((lbl_1_bss_CC0[port] >> 6) & 1) {
                 car->unk_0 |= 0x40;
             }
             switch (car->unk_590) {

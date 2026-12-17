@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/pad_state.h"
 #include "game/game_main.h"
 #include "game/sound_streams.h"
 #include "rel/main_rel/camera_view.h"
@@ -146,19 +147,6 @@ struct Sig_DVDOpen_DVDFileInfo {
     Sig_DVDOpen_DVDCallback callback;
 };
 
-
-typedef struct {
-    u8 b0 : 4;
-    u8 b4 : 1;
-    u8 b5 : 3;
-    u8 pad[5];
-} BssA88;
-
-typedef struct {
-    u8 b0 : 4;
-    u8 b4 : 1;
-    u8 b5 : 3;
-} BssCC0;
 
 typedef struct SoundCar {
     u8 pad_0[0x4B0];
@@ -318,8 +306,6 @@ extern void ADXT_StartFname(void *, const char *);
 extern SoundObject *fn_1_86854(s8 arg0);
 extern s16 fn_1_3F0C8(void);
 extern void fn_1_3EF14(void *arg1);
-extern u8 lbl_1_bss_A88[24];
-extern u8 lbl_1_bss_CC0[152];
 extern u32 fn_1_3F854(void);
 extern u32 fn_1_86514(int index);
 extern f32 fn_1_8652C(void *);
@@ -3137,11 +3123,11 @@ void fn_1_A31E4(void) {
                     }
                     count++;
                 }
-                if ((((BssA88 *)&lbl_1_bss_A88))[i].b4) {
+                if ((lbl_1_bss_A88[i].requests >> 3) & 1) {
                     count2++;
                 }
                 f = fn_1_8652C( (void *)(s32)(id));
-                if ((((BssCC0 *)&lbl_1_bss_CC0))[i].b4 && f > 100.0f && fn_1_3F0C8() != 0x28) {
+                if (((lbl_1_bss_CC0[i] >> 3) & 1) && f > 100.0f && fn_1_3F0C8() != 0x28) {
                     fn_80067344(1, 0x10, 0xB0270000, tbl[i].unk_2);
                     if (lbl_1_bss_6F1D8 == 0 && lbl_1_bss_6F1DC <= 0x2D) {
                         fn_80067898(0xA9091500);

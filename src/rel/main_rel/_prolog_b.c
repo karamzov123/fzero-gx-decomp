@@ -19,15 +19,6 @@ typedef struct {
 
 
 
-typedef struct InputControl {
-    u8 unk_0;
-    s8 unk_1;
-    s8 unk_2;
-    s8 unk_3;
-    u8 unk_4;
-    u8 unk_5;
-} InputControl;
-
 typedef struct Sig_fn_8001CF80_PADStatus {
     u16 button;
     s8 stickX;
@@ -65,7 +56,7 @@ extern void PADClamp(PADStatus *pads);
 extern void fn_1_1C00(const u8 *values, u32 flags, u16 *result);
 extern s32 fn_1_3FC28(void);
 extern void fn_1_21E4(PadAxes *axes);
-extern void fn_1_F2820(InputControl *controls, u8 *newly, u8 *previous);
+extern void fn_1_F2820(PadControl *controls, u8 *newly, u8 *previous);
 extern void fn_1_2F04(void);
 extern s32 fn_1_D357C(void);
 
@@ -148,7 +139,7 @@ PADStatus lbl_1_bss_998[4];
 PADStatus lbl_1_bss_9C8[4] __attribute__((aligned(8)));
 GamePad lbl_1_bss_9F8[4];
 PadPortAxes lbl_1_bss_A48[4];
-InputControl lbl_1_bss_A88[4];
+PadControl lbl_1_bss_A88[4];
 u8 lbl_1_bss_AA0[0x150] __attribute__((aligned(8)));
 PadAxisValues lbl_1_bss_BF0[4];
 PadAnalog lbl_1_bss_C70[4];
@@ -842,7 +833,7 @@ void fn_1_21E4(PadAxes *axes) {
     u32 i;
     GamePad *buttons;
     PadAxes *out;
-    InputControl *control;
+    PadControl *control;
     PADStatus *pad;
     const InputConfig *cfg;
     s32 dir;
@@ -853,10 +844,10 @@ void fn_1_21E4(PadAxes *axes) {
     out = axes;
     pad = lbl_1_bss_9C8;
     buttons = lbl_1_bss_9F8;
-    control = ((InputControl *)&lbl_1_bss_A88);
+    control = lbl_1_bss_A88;
     for (i = 0; i < 4; i++, pad++, buttons++, control++, out++) {
         if (pad->err == -1) {
-            fn_80008BEC(control, 0, sizeof(InputControl));
+            fn_80008BEC(control, 0, sizeof(PadControl));
             fn_80008BEC(out, 0, sizeof(PadAxes));
             continue;
         }
@@ -891,30 +882,30 @@ void fn_1_21E4(PadAxes *axes) {
             cfg = &lbl_1_rodata_80;
             break;
         }
-        control->unk_4 = fn_1_1DF0(&buttons->held.buttons, (s8 *)out, cfg->unk_8);
-        control->unk_5 = fn_1_1DF0(&buttons->held.buttons, (s8 *)out, cfg->unk_C);
-        control->unk_1 = fn_1_1FE8(&buttons->held.buttons, (struct fn_1_1FE8_Arg1 *)out, cfg->unk_0, control->unk_1);
-        control->unk_3 = fn_1_1FE8(&buttons->held.buttons, (struct fn_1_1FE8_Arg1 *)out, cfg->unk_2, control->unk_3);
-        control->unk_2 = fn_1_1FE8(&buttons->held.buttons, (struct fn_1_1FE8_Arg1 *)out, cfg->unk_4, control->unk_2);
-        control->unk_0 = 0;
+        control->pitch = fn_1_1DF0(&buttons->held.buttons, (s8 *)out, cfg->unk_8);
+        control->side = fn_1_1DF0(&buttons->held.buttons, (s8 *)out, cfg->unk_C);
+        control->steer = fn_1_1FE8(&buttons->held.buttons, (struct fn_1_1FE8_Arg1 *)out, cfg->unk_0, control->steer);
+        control->brake = fn_1_1FE8(&buttons->held.buttons, (struct fn_1_1FE8_Arg1 *)out, cfg->unk_2, control->brake);
+        control->accel = fn_1_1FE8(&buttons->held.buttons, (struct fn_1_1FE8_Arg1 *)out, cfg->unk_4, control->accel);
+        control->requests = 0;
         if (button_held(&buttons->held.buttons, cfg->unk_10)) {
-            control->unk_0 |= 0x80;
+            control->requests |= 0x80;
         }
         if (button_held(&buttons->held.buttons, cfg->unk_14)) {
-            control->unk_0 |= 0x20;
+            control->requests |= 0x20;
         }
         if (button_held(&buttons->held.buttons, cfg->unk_18)) {
-            control->unk_0 |= 0x40;
+            control->requests |= 0x40;
         }
         dir = button_direction(&buttons->held.buttons, cfg->unk_6);
         if (dir > 0) {
-            control->unk_0 |= 0x01;
+            control->requests |= 0x01;
         }
         if (dir < 0) {
-            control->unk_0 |= 0x02;
+            control->requests |= 0x02;
         }
         if (button_combo(&buttons->held.buttons, out, cfg->unk_2)) {
-            control->unk_0 |= 0x10;
+            control->requests |= 0x10;
         }
     }
 }
@@ -940,20 +931,20 @@ u16 out1;
 
 /* per port: the record bytes and the stick values as floats */
 static void input_update_floats(PadAxes *src, PADStatus *pad) {
-    InputControl *control;
+    PadControl *control;
     PadAxisValues *axis;
     PadAnalog *value;
     u32 port;
 
-    control = ((InputControl *)&lbl_1_bss_A88);
+    control = lbl_1_bss_A88;
     axis = lbl_1_bss_BF0;
     value = lbl_1_bss_C70;
     for (port = 0; port < 4; port++) {
-        value->steer = control->unk_1 / 100.0f;
-        value->accel = control->unk_2 / 100.0f;
-        value->brake = control->unk_3 / 100.0f;
-        value->pitch = control->unk_4 / 100.0f;
-        value->side = control->unk_5 / 100.0f;
+        value->steer = control->steer / 100.0f;
+        value->accel = control->accel / 100.0f;
+        value->brake = control->brake / 100.0f;
+        value->pitch = control->pitch / 100.0f;
+        value->side = control->side / 100.0f;
         if (pad->err == -1) {
             fn_80008BEC(axis, 0, sizeof(PadAxisValues));
         } else {
@@ -977,7 +968,7 @@ static void input_update_floats(PadAxes *src, PADStatus *pad) {
 /* the replay hook records the records or, during playback, overwrites them */
 static void input_update_replay(void) {
     if (fn_1_3FC28()) {
-        fn_1_F2820(((InputControl *)&lbl_1_bss_A88), lbl_1_bss_CC0, &lbl_1_bss_7EFD8.unk_20);
+        fn_1_F2820(lbl_1_bss_A88, lbl_1_bss_CC0, &lbl_1_bss_7EFD8.unk_20);
     }
 }
 
@@ -1138,21 +1129,21 @@ void fn_1_3308(void) {
 
     /* replay mode (rule flag 0x00800000), not paused: the replay keeps last frame's request bits */
     if (fn_1_3FC28() && !fn_1_3EFA8()) {
-        InputControl *control;
+        PadControl *control;
         u32 port;
 
-        control = ((InputControl *)&lbl_1_bss_A88);
+        control = lbl_1_bss_A88;
         for (port = 0; port < 4; port++) {
-            (&lbl_1_bss_7EFD8.unk_20)[port] = control->unk_0;
+            (&lbl_1_bss_7EFD8.unk_20)[port] = control->requests;
             control++;
         }
     }
     /* each record's request bits before fn_1_21E4 rebuilds the records */
     prev = previous;
-    previous[0] = ((InputControl *)&lbl_1_bss_A88)[0].unk_0;
-    previous[1] = ((InputControl *)&lbl_1_bss_A88)[1].unk_0;
-    previous[2] = ((InputControl *)&lbl_1_bss_A88)[2].unk_0;
-    previous[3] = ((InputControl *)&lbl_1_bss_A88)[3].unk_0;
+    previous[0] = lbl_1_bss_A88[0].requests;
+    previous[1] = lbl_1_bss_A88[1].requests;
+    previous[2] = lbl_1_bss_A88[2].requests;
+    previous[3] = lbl_1_bss_A88[3].requests;
     fn_1_21E4(axes);
     input_update_replay();
 
@@ -1163,24 +1154,24 @@ void fn_1_3308(void) {
     {
         u32 port;
         u8 *newly;
-        InputControl *control;
+        PadControl *control;
         PadAnalog *value;
 
-        control = ((InputControl *)&lbl_1_bss_A88);
+        control = lbl_1_bss_A88;
         newly = lbl_1_bss_CC0;
         value = lbl_1_bss_C70;
         for (port = 0; port < 4; port++, control++) {
             if (value->pitch > 0.97) {
-                control->unk_0 |= 0x04;
+                control->requests |= 0x04;
             } else {
-                control->unk_0 &= ~0x04;
+                control->requests &= ~0x04;
             }
             if (value->side > 0.97) {
-                control->unk_0 |= 0x08;
+                control->requests |= 0x08;
             } else {
-                control->unk_0 &= ~0x08;
+                control->requests &= ~0x08;
             }
-            *newly = control->unk_0 & ~*prev;
+            *newly = control->requests & ~*prev;
             value++;
             prev++;
             newly++;

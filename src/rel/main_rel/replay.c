@@ -1,4 +1,5 @@
 #include "version.h"
+#include "game/pad_state.h"
 #include "dolphin/os/OSTime.h"
 #include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
@@ -67,25 +68,16 @@ void fn_1_F2780(void) {
     state->byte1b = 0;
 }
 
-/* One recorded input run: a pad sample plus how many frames it repeats. */
+/* One recorded input run: a PadControl plus how many frames it repeats; requests holds the racer slot in its low bits. */
 typedef struct ReplayEntry {
-    u8 buttons;
-    s8 stickX;
-    s8 stickY;
-    s8 substickX;
-    u8 triggerL;
-    u8 triggerR;
+    u8 requests;
+    s8 steer;
+    s8 accel;
+    s8 brake;
+    u8 pitch;
+    u8 side;
     u8 count;
 } ReplayEntry;
-
-typedef struct ReplayInput {
-    u8 buttons;
-    s8 stickX;
-    s8 stickY;
-    s8 substickX;
-    u8 triggerL;
-    u8 triggerR;
-} ReplayInput;
 
 typedef struct ReplayBuffer {
     u8 pad_0[0xA0];
@@ -123,7 +115,7 @@ extern void fn_1_F2CD8(void *, void *, u8);
 #define g_ctrl (*(ReplayControl *)&lbl_1_bss_7EFD8)
 #define g_end (*(u16 *)&lbl_1_bss_7F01C)
 
-void fn_1_F2820(ReplayInput *inputs, u8 *out, u8 *mask) {
+void fn_1_F2820(PadControl *inputs, u8 *out, u8 *mask) {
     ReplayEntry *entry;
     s32 n;
     u16 flags;
@@ -161,10 +153,10 @@ void fn_1_F2820(ReplayInput *inputs, u8 *out, u8 *mask) {
                 } else {
                     missed = 1;
                 }
-                buttons = (i & 3) | 4 | (inputs[port].buttons & 0xF8);
-                if (!g_ctrl.recordAll && entry->buttons == buttons && entry->stickX == inputs[port].stickX &&
-                    entry->stickY == inputs[port].stickY && entry->substickX == inputs[port].substickX &&
-                    entry->triggerL == inputs[port].triggerL && entry->triggerR == inputs[port].triggerR &&
+                buttons = (i & 3) | 4 | (inputs[port].requests & 0xF8);
+                if (!g_ctrl.recordAll && entry->requests == buttons && entry->steer == inputs[port].steer &&
+                    entry->accel == inputs[port].accel && entry->brake == inputs[port].brake &&
+                    entry->pitch == inputs[port].pitch && entry->side == inputs[port].side &&
                     entry->count < 0xFF) {
                     entry->count++;
                 } else {
@@ -173,12 +165,12 @@ void fn_1_F2820(ReplayInput *inputs, u8 *out, u8 *mask) {
                         g_flags |= 0x10;
                     } else {
                         entry->count = 0;
-                        entry->buttons = buttons;
-                        entry->stickX = inputs[port].stickX;
-                        entry->stickY = inputs[port].stickY;
-                        entry->substickX = inputs[port].substickX;
-                        entry->triggerL = inputs[port].triggerL;
-                        entry->triggerR = inputs[port].triggerR;
+                        entry->requests = buttons;
+                        entry->steer = inputs[port].steer;
+                        entry->accel = inputs[port].accel;
+                        entry->brake = inputs[port].brake;
+                        entry->pitch = inputs[port].pitch;
+                        entry->side = inputs[port].side;
                         g_ctrl.buffer->index = entry - base;
                     }
                 }
@@ -204,12 +196,12 @@ void fn_1_F2820(ReplayInput *inputs, u8 *out, u8 *mask) {
                         g_ctrl.repeat[i]--;
                     }
                 }
-                inputs[i].buttons = entry->buttons & 0xF8;
-                inputs[i].stickX = entry->stickX;
-                inputs[i].stickY = entry->stickY;
-                inputs[i].substickX = entry->substickX;
-                inputs[i].triggerL = entry->triggerL;
-                inputs[i].triggerR = entry->triggerR;
+                inputs[i].requests = entry->requests & 0xF8;
+                inputs[i].steer = entry->steer;
+                inputs[i].accel = entry->accel;
+                inputs[i].brake = entry->brake;
+                inputs[i].pitch = entry->pitch;
+                inputs[i].side = entry->side;
                 if (g_ctrl.repeat[i] >= entry->count) {
                     fn_1_F2D30(&base[g_ctrl.buffer->index], &entry, i);
                     n = entry - base;
@@ -220,7 +212,7 @@ void fn_1_F2820(ReplayInput *inputs, u8 *out, u8 *mask) {
                 } else {
                     g_ctrl.repeat[i]++;
                 }
-                out[i] = inputs[i].buttons & ~mask[i];
+                out[i] = inputs[i].requests & ~mask[i];
             }
             if (g_ctrl.buffer->index > g_end) {
                 g_flags |= 0x10;

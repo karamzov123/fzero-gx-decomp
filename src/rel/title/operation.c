@@ -1,6 +1,7 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
 #include "types.h"
+#include "game/pad_state.h"
 #include "game/light.h"
 #include "game/scene_models.h"
 #include "game/race_select.h"
@@ -98,7 +99,6 @@ extern u32 lbl_801A63C0;  /* random seed */
 extern u32 lbl_1_data_3D544;
 #include "game/sound_streams.h"
 #include "rel/main_rel/pad_analog.h"
-extern u8 lbl_1_bss_CC0;
 
 extern s16 lbl_1_bss_96A;
 #include "game/system_cursor.h"
@@ -1621,7 +1621,7 @@ void fn_8_8E00(void) {
     if (c < 0.0f) mathutil_mtxA_rotate_y(4096.0f * c);
     if (model7) fn_1_556B8(model7);
     fn_1_5621C(1.0f, 1.0f, 1.0f, 1.0f);
-    if ((lbl_1_bss_CC0 >> 6) & 1) lbl_8_bss_3E0 = 5;
+    if ((lbl_1_bss_CC0[0] >> 6) & 1) lbl_8_bss_3E0 = 5;
     if (lbl_8_bss_3E0 > 0) {
         fn_1_56298(0.8f, 0.8f, 0.8f, 0.8f);
         lbl_8_bss_3E0--;

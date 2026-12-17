@@ -302,5 +302,8 @@
  },
  "lbl_1_bss_38458": {
   "type": "AvModelArchive *"
+ },
+ "lbl_1_bss_A88": {
+  "type": "PadControl[4]"
  }
 }

@@ -76,7 +76,9 @@ All 7 remaining data units are hand-owned, typed data-only TUs (zero generated `
   map, now `EFFECT_MODEL_n` in `scene_models.h`. The effect records' `+0x34` member is the model pointer (was `u32`).
   `ptr_to_int` counts 3 more than before because byte loads into a `u32` hid those holds: what is left are `u32`
   locals in bg_common.c, background.c and effect_car.c that also carry other values, and `unk_1584` of the generated
-  background state. Next: `lbl_1_bss_A88`/`lbl_1_bss_CC0` (control records), then the save block `lbl_1_bss_718E0`.
+  background state. Then the control records `lbl_1_bss_A88` (`PadControl` in `pad_state.h`; replay.c's `ReplayInput` was the same
+  record) and their new-request bits `lbl_1_bss_CC0`; camera_b.c tests those with `FLAG_BIT`, a plain shift or mask is
+  one instruction short. Next: the save block `lbl_1_bss_718E0`.
 - **R6 (`devices`: 45, `lost_code`: 39 stripped-function stand-ins that are not devices (docs/ASM_POLICY.md 3a, owner 2026-12-17), `pragma_setters`: 17 non-SDK):** all 17 non-SDK pragmas audited on shipped MWCC compilers (6 CRI ADX, 2 CRI Sofdec, 3 DOL AV/THP, 6 `main_rel`); remaining devices are CRI ADX compiler-diff workarounds, and documented scheduling/regalloc sites.
 - **R7 (naming & interfaces):** 4,977 of 7,384 functions still `fn_` named (`fn_named` in `tools/scope_metrics.py`); name a collapsed file with `tools/consolidate/name_bundle.py FILE`, apply with `fzgx rename --map MAP` then `tools/consolidate/rename_regions.py MAP`; pasted `/* begin ... */` header blocks in `src/` are now at 0.
 

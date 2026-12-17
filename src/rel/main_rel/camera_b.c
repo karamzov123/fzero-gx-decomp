@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "game/pad_state.h"
 #include "rel/main_rel/camera_view.h"
 #include "dol/mathutil.h"
 #include "rel/main_rel/globals.h"
@@ -278,7 +279,6 @@ extern void camera_set_entry_field_0xa8(u8 index, s16 value);
 extern s16 camera_get_entry_field_0xa4(u32 index);
 extern void fn_1_715C(u8 index, s16 value);
 extern s32 fn_1_40BB4(void);
-extern u8 lbl_1_bss_CC0[152];
 extern void fn_1_8658C(u8 index, camera_get_position_delta_Vec3 *out);
 extern void fn_1_AEB8(void *camera);
 extern void fn_1_AFC8(fn_1_AFC8_Camera *cam);
@@ -1203,11 +1203,6 @@ typedef union {
         u16 rest:2;
     } bits;
 } ABACFlags;
-typedef struct {
-    u8 pad:6;
-    u8 increase:1;
-    u8 decrease:1;
-} ABACByteFlags;
 
 void fn_1_ABAC(ABACObject *arg0) {
     u16 controller;
@@ -1244,10 +1239,10 @@ void fn_1_ABAC(ABACObject *arg0) {
                     value--;
                 }
             } else {
-                if (((ABACByteFlags *)&lbl_1_bss_CC0[(s8)controller])->increase) {
+                if (FLAG_BIT(lbl_1_bss_CC0[(s8)controller], 1)) {
                     value++;
                 }
-                if (((ABACByteFlags *)&lbl_1_bss_CC0[(s8)controller])->decrease) {
+                if (FLAG_BIT(lbl_1_bss_CC0[(s8)controller], 0)) {
                     value--;
                 }
             }
