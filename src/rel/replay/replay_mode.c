@@ -112,10 +112,6 @@ extern ReplaySlot lbl_1_bss_26B80[];
 #include "dol/boot_picture.h"
 extern u32 lbl_801A63C0;
 #include "game/game_main.h"
-extern void (*lbl_1_bss_7167C)(void);
-extern void (*lbl_1_bss_71680)(void);
-extern void (*lbl_1_bss_71688)(void);
-extern void (*lbl_1_bss_7168C)(void);
 extern void (*lbl_1_bss_26C60)(void);
 extern u16 lbl_1_bss_96A;
 extern s16 lbl_1_bss_968;

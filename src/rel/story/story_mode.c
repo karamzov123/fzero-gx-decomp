@@ -146,10 +146,6 @@ extern s16 lbl_1_bss_962;
 extern s16 lbl_1_bss_964;
 extern s16 lbl_1_bss_968;
 extern s16 lbl_1_bss_96A;
-extern u32 lbl_1_bss_71688;
-extern u32 lbl_1_bss_7168C;
-extern void *lbl_1_bss_7167C;
-extern void *lbl_1_bss_71680;
 
 extern void fn_1_134AD4(void);
 extern void fn_1_13ABA8(u32);
@@ -248,7 +244,7 @@ extern void fn_1_1300(void);
 void fn_7_4108(StoryContext *context, StoryTrigger *triggers, GameTask *task);
 void Scenario_Main(StoryContext *context);
 void Scenario_Disp(void);
-u32 fn_7_244(void);
+void fn_7_244(void);
 void fn_7_25C(void);
 void fn_7_388(void);
 void fn_7_3E4(void);
@@ -4540,8 +4536,8 @@ void _prolog(void) {
 /* fzgx:end _prolog */
 
 /* fzgx:begin fn_7_244 */
-u32 fn_7_244(void) {
-    return lbl_7_bss_C++;
+void fn_7_244(void) {
+    lbl_7_bss_C++;
 }
 /* fzgx:end fn_7_244 */
 
@@ -4612,8 +4608,8 @@ void fn_7_388(void) {
 
     entry += lbl_1_bss_962 - 133;
 
-    lbl_1_bss_71688 = (u32)entry->main;
-    lbl_1_bss_7168C = (u32)entry->exit;
+    lbl_1_bss_71688 = entry->main;
+    lbl_1_bss_7168C = entry->exit;
     entry->init();
 }
 /* fzgx:end fn_7_388 */

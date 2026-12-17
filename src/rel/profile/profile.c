@@ -28,8 +28,6 @@ typedef struct {
 
 #include "game/game_main.h"
 extern s16 lbl_1_bss_96A;
-extern void (*lbl_1_bss_7167C)(void);
-extern void (*lbl_1_bss_71680)(void);
 
 extern void fn_1_12B4(void);
 extern void fn_1_12FC(void);
@@ -4049,8 +4047,6 @@ void _epilog(void) {
 
 
 extern s16 lbl_1_bss_962;
-extern ProfileModeCallback lbl_1_bss_71688;
-extern ProfileModeCallback lbl_1_bss_7168C;
 
 void fn_16_910(void) {
     s32 index = lbl_1_bss_962 - PROFILE_MODE_TOP;
