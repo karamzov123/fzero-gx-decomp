@@ -42,8 +42,7 @@ extern u32 lbl_12_bss_68F0;
 extern u32 lbl_12_bss_68F4;
 extern u32 lbl_12_bss_68F8;
 extern u32 lbl_12_bss_68FC;
-extern u32 lbl_12_bss_6914;
-extern u32 lbl_12_bss_6918;
+#include "sofdec/mpv.h"
 extern void fn_12_5548(void *dst);
 extern u32 fn_12_CCC4(u32 arg0);
 extern int fn_12_2017C(void);
@@ -260,8 +259,8 @@ u32 fn_12_CCC4(u32 arg0) {
     *(u32 *)((u8 *)arg0 + 540) = 1;
     *(u32 *)((u8 *)arg0 + 4800) = 0;
     *(u32 *)((u8 *)arg0 + 4804) = 0;
-    *(u32 *)((u8 *)arg0 + 4856) = lbl_12_bss_6918;
-    *(u32 *)((u8 *)arg0 + 4860) = lbl_12_bss_6914;
+    *(s8 **)((u8 *)arg0 + 4856) = lbl_12_bss_6918;
+    *(s8 **)((u8 *)arg0 + 4860) = lbl_12_bss_6914;
     *(u32 *)((u8 *)arg0 + 4820) = 0;
     *(u32 *)((u8 *)arg0 + 4824) = 0;
     *(u32 *)((u8 *)arg0 + 4828) = 0;
