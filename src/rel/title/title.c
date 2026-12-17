@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/race_select.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
@@ -68,14 +69,6 @@ typedef struct {
     u8 pad_10[0x14];
 } TitleCardRequest;
 
-typedef struct {
-    u8 pad_0[0x94];
-    u32 unk_94;
-    u8 pad_98[6];
-    u8 player_port;
-    u8 pad_9F[0x14C - 0x9F];
-} TitleGameState;
-
 extern s16 lbl_1_bss_960;
 extern s16 lbl_1_bss_962;
 extern s16 lbl_1_bss_964;
@@ -92,7 +85,6 @@ extern u8 lbl_1_bss_718E0[];
 extern u8 lbl_1_bss_7AC40[];
 extern s32 lbl_1_bss_7180C;
 extern u32 lbl_1_bss_7C850[3];
-extern TitleGameState lbl_1_bss_8B3A0;
 #include "game/sound_streams.h"
 extern void (*lbl_1_bss_7167C)(void);
 extern void (*lbl_1_bss_71680)(void);
@@ -550,7 +542,7 @@ static s32 check_start(GamePad *pad, TitlePadStatus *status, s32 count) {
     s32 port;
     for (port = 0; port < count; port++, status++, pad++) {
         if (status->err == 0 && (pad->pressed.buttons & 0x1000)) {
-            lbl_1_bss_8B3A0.player_port = port;
+            lbl_1_bss_8B3A0.port = port;
             return 1;
         }
     }
@@ -653,7 +645,7 @@ void _prolog(void) {
     lbl_1_bss_71684 = fn_8_B7C;
     lbl_8_bss_23C = 0;
     if (lbl_1_bss_964 == 8 && lbl_1_bss_58.unk_1C != 0) {
-        lbl_1_bss_8B3A0.player_port = 0;
+        lbl_1_bss_8B3A0.port = 0;
         lbl_1_bss_968 = 1;
     } else {
         lbl_1_bss_96A = 0x9E;
@@ -695,7 +687,7 @@ void fn_8_954(void) {
         fn_1_A5EFC();
         lbl_801A66B8 = 1;
     }
-    lbl_1_bss_8B3A0.unk_94 = 0;
+    lbl_1_bss_8B3A0.flags = 0;
     lbl_1_bss_968 = 1;
     lbl_8_bss_23D = 0;
     lbl_8_bss_1 = 0;
@@ -5726,7 +5718,7 @@ void fn_8_2660(void) {
         }
         break;
     case 26:
-        fn_8_F9E4(lbl_8_bss_234, lbl_8_bss_238, lbl_1_bss_8B3A0.player_port);
+        fn_8_F9E4(lbl_8_bss_234, lbl_8_bss_238, lbl_1_bss_8B3A0.port);
         lbl_8_bss_260 = 1;
         lbl_8_bss_250[0] = 27;
         break;

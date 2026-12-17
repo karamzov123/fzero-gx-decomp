@@ -117,19 +117,6 @@ u8 min;
 u8 sec;
 u16 ms;
 } GhostPlayer;
-typedef struct Sig_fn_1_8D168_Fn1_8D168State {
-    u8 pad[0x60];
-    u32 field_60;
-} Sig_fn_1_8D168_Fn1_8D168State;
-typedef struct {
-    u8 unk0[0x100];
-    s32 value;
-} E573CObj;
-typedef struct {
-    u8 pad_0[0x8];
-    f32 unk_8;
-    f32 unk_C;
-} Camera;
 typedef Vec3 V3;
 typedef V3 GVec;
 typedef struct { u8 r, g, b, a; } GColor;
@@ -2380,7 +2367,7 @@ void fn_1_EC910(void)
     char textA[256];
     char textB[256];
     char textC[256];
-    Obj_1_bss_8B3A0 *state;
+    RaceSelect *state;
     GhostRecord *rec;
     u8 *p;
     u32 i;
@@ -3984,7 +3971,7 @@ void fn_1_EF5E0(void) {
         } else {
             lbl_1_bss_7B1AC[0].init.unk_4 = 0;
         }
-        lbl_1_bss_7B1AC[0].init.unk_2 = lbl_1_bss_8B3A0.unk_9F << 8;
+        lbl_1_bss_7B1AC[0].init.unk_2 = lbl_1_bss_8B3A0.level[0] << 8;
         lbl_1_bss_7C584[0] = buffer;
         lbl_1_data_3E52C = 6;
     }

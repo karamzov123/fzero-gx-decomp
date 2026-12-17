@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/race_select.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "rel/main_rel/heap.h"
@@ -148,7 +149,6 @@ extern u32 sound_bgm_play(void *,u32);
 extern void *lbl_1_bss_84[];
 extern u32 lbl_1_bss_6F23C;
 #include "game/story_progress.h"
-extern u8 lbl_1_bss_8B3A0[];
 // lbl_1_bss_6EAD0: .bss size 0x708, 6 refs from game.c (its first word is used here)
 #include "game/sound_streams.h"
 typedef struct { u32 unk_0; u8 pad_4[0xE]; } SoundFlags;
@@ -1233,7 +1233,7 @@ for(i=first;i<=end;i++) {
 #endif
         break;
     }
-    case 24: *(s16 *)(lbl_1_bss_8B3A0 + 8)=arg1->unk_4;break;
+    case 24: lbl_1_bss_8B3A0.unk_8=arg1->unk_4;break;
     }
 #if VERSION != VERSION_JPN
     if(lbl_7_bss_198C) lbl_1_bss_6F23C&=~1;

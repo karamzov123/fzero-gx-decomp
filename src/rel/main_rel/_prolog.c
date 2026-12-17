@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/race_select.h"
 #include "rel/main_rel/load_api.h"
 #include "dolphin/os/OSArena.h"
 #include "dolphin/os/OSTime.h"
@@ -30,7 +31,6 @@ struct ArenaData {
 
 
 
-extern u8 lbl_1_bss_8B3A0[];
 extern u8 lbl_1_bss_64710[];
 extern s32 lbl_1_bss_7180C;
 extern s32 lbl_1_bss_6F600;
@@ -377,7 +377,7 @@ void _prolog(void) {
     lbl_801A66C8 = 0;
     fn_1_E9C();
     lbl_1_bss_968 = 10;
-    fn_1_6D4(lbl_1_bss_8B3A0);
+    fn_1_6D4(&lbl_1_bss_8B3A0);
     fn_1_798();
     fn_1_54868(lbl_1_bss_C, 0x18000);
     fn_1_542C4(lbl_1_bss_64710, 0x1000, 0.0f, 0.0f, 400.0f);

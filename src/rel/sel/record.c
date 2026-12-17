@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "game/race_select.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "dolphin/gx/GXFunc.h"
@@ -17,7 +18,6 @@ extern u8 fn_1_B7C00(void);
 extern void fn_1_14BD94(void *);
 #include "game/pad.h"
 extern GamePad lbl_1_bss_9F8[4];
-extern u8 lbl_1_bss_8B3A0[0x9f];
 extern void fn_1_14BCBC(void *, u8);
 extern u8 lbl_1_bss_8E51D;
 extern s16 fn_1_12EF24(s16, s16);
@@ -57,11 +57,6 @@ void fn_10_261E4(s32 arg0, u8 arg1);
 void fn_10_26424(void);
 u8 fn_10_26434(void);
 void fn_10_26554(void);
-
-typedef struct {
-    u8 pad[0x8c];
-    s16 value;
-} NameEntryState;
 
 typedef struct {
     s16 v[14];
@@ -133,13 +128,13 @@ u8 lbl_10_bss_55CE1;
 u8 lbl_10_bss_55CE2 __attribute__((aligned(2)));
 
 void fn_10_25E1C(void) {
-    NameEntryState *state = (NameEntryState *)&lbl_1_bss_8B3A0;
+    RaceSelect *state = &lbl_1_bss_8B3A0;
     s32 i;
     s16 result;
 
     for (i = 0; i < 6; i++) {
-        result = fn_1_12EF24(state->value, i);
-        if (state->value == 5) {
+        result = fn_1_12EF24(state->group, i);
+        if (state->group == 5) {
             if (i == 5) {
                 if (fn_1_F89E4(0) == 0) {
                     goto set_neg; // shared tail: retail merges both -1 arms
@@ -163,7 +158,7 @@ void fn_10_25E1C(void) {
     if (result != -1) {
         lbl_10_bss_55CE0 = result;
     } else {
-        lbl_10_bss_55CE0 = fn_1_12EF24(state->value, 0);
+        lbl_10_bss_55CE0 = fn_1_12EF24(state->group, 0);
     }
 
     fn_1_14A1AC(lbl_1_bss_8E51D);
@@ -175,7 +170,7 @@ void fn_10_25E1C(void) {
     fn_1_47F74(0x99);
 
     for (i = 0; i < 6; i++) {
-        result = fn_1_12EF24(state->value, i);
+        result = fn_1_12EF24(state->group, i);
         if (result != -1) {
             u8 key = lbl_1_data_2B0D4[result];
             SndTable table = {{0xB5, 0xB6, 0xAD, 0xB3, 0xB8, 0xB2, 0xB1, 0xAE, 0xB4, 0xB9, 0xB0, 0xAF, 0xB7, -1}};
@@ -216,16 +211,16 @@ u8 fn_10_26000(void) {
         fn_10_26424();
         lbl_10_bss_55CE1 = 1;
     }
-    fn_1_14BCBC(&lbl_10_bss_55CE0, lbl_1_bss_8B3A0[0x9e]);
+    fn_1_14BCBC(&lbl_10_bss_55CE0, lbl_1_bss_8B3A0.port);
     return 0;
 }
 
 void fn_10_260D4(void) {
-    NameEntryState *state = (NameEntryState *)&lbl_1_bss_8B3A0;
+    RaceSelect *state = &lbl_1_bss_8B3A0;
     s32 i;
 
     for (i = 5; i >= 0; i--) {
-        s16 result = fn_1_12EF24(state->value, i);
+        s16 result = fn_1_12EF24(state->group, i);
         if (result != -1) {
             u8 key = lbl_1_data_2B0D4[result];
             SndTable table = {{0xB5, 0xB6, 0xAD, 0xB3, 0xB8, 0xB2, 0xB1, 0xAE, 0xB4, 0xB9, 0xB0, 0xAF, 0xB7, -1}};
@@ -366,9 +361,9 @@ void fn_10_26554(void) {
     if (fn_1_B7E98(0) != 0) {
         fn_1_F7954();
         p = (u8 *)lbl_1_bss_718C0 + 4;
-        fn_80008BA8(p, lbl_1_bss_8B3A0 + 0x9f, 4);
-        fn_80008BA8(p + 4, lbl_1_bss_8B3A0 + 0x8c, 6);
-        fn_80008BA8(p + 0xa, lbl_1_bss_8B3A0 + 0xc, 0x80);
+        fn_80008BA8(p, lbl_1_bss_8B3A0.level, 4);
+        fn_80008BA8(p + 4, &lbl_1_bss_8B3A0.group, 6);
+        fn_80008BA8(p + 0xa, lbl_1_bss_8B3A0.players, 0x80);
         if ((u32)((p + 0x8a) - (lbl_1_bss_718C0 + 4)) != 0x8a) {
             OSPanic("record.c", VERSION_SELECT(0x184, 0x184, 0x180), "OKASII by tokieda\n");
         }

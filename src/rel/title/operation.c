@@ -1,6 +1,7 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
 #include "types.h"
+#include "game/race_select.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/objput_api.h"
@@ -131,7 +132,6 @@ extern OpResources lbl_1_bss_38460;
 extern s16 lbl_1_bss_96A;
 #include "game/system_cursor.h"
 extern void (*lbl_1_bss_26C60)(void);
-extern u8 lbl_1_bss_8B3A0[];
 extern u8 lbl_1_bss_7EFD8[];
 
 extern void fn_1_14DBCC(void *);
@@ -415,7 +415,7 @@ void fn_8_5C54(s32 arg0) {
     tmp = OP_READ(5);
     count = tmp;
     tmp = OP_READ(3);
-    *(u16 *)(lbl_1_bss_8B3A0 + 8) = tmp;
+    lbl_1_bss_8B3A0.unk_8 = tmp;
     tmp = OP_READ(2);
     tmp;
     n = 0;

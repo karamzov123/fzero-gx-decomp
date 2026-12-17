@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/race_select.h"
 #include "dol/mem_util.h"
 #include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/part_display.h"
@@ -20,22 +21,6 @@ typedef struct {
 #define CELL_LOCKED 0x40000000
 
 typedef struct {
-    s16 grp;
-    s16 ent;
-} GridPos;
-
-/* The menu input state (0x14C bytes). */
-typedef struct {
-    u8 pad_0[0x94];
-    u32 flags; /* 0x94 */
-    u8 pad_98[0x18];
-    GridPos cur[4]; /* 0xB0 */
-    GridPos repeat[4]; /* 0xC0 */
-    GridPos anchor[4]; /* 0xD0 */
-    u8 pad_E0[0x6C];
-} MenuState;
-
-typedef struct {
     u32 flags;
     u8 pad_4[0x81A4];
     u32 colors[1][2]; /* 0x81A8 */
@@ -54,7 +39,6 @@ typedef struct {
     MenuMaterial *mat; /* 0x4 */
 } MenuModel;
 
-extern MenuState lbl_1_bss_8B3A0;
 extern void fn_80074A7C(void (*func)(MenuModel *));
 extern u32 fn_1_8D5F0(s16 id);
 extern s32 fn_1_8D690(s16 id);
@@ -568,10 +552,10 @@ s32 fn_1_152FAC(s16 idx, s32 id, s16 y, s16 x, GridCell *table, s16 rows, s16 co
     if (x != 0) {
         do {
             ent = ((ent + x + total) % cols);
-            id = fn_1_1528D0(lbl_1_bss_8B3A0.anchor[idx].grp, ent, table, rows, cols);
+            id = fn_1_1528D0(lbl_1_bss_8B3A0.anchor[idx].unk_0, ent, table, rows, cols);
             if ((s16)id < 0) {
-                lo_cnt = grid_scan_grp(lbl_1_bss_8B3A0.anchor[idx].grp, ent, -1, table, rows, cols, &lo);
-                hi_cnt = grid_scan_grp(lbl_1_bss_8B3A0.anchor[idx].grp, ent, 1, table, rows, cols, &hi);
+                lo_cnt = grid_scan_grp(lbl_1_bss_8B3A0.anchor[idx].unk_0, ent, -1, table, rows, cols, &lo);
+                hi_cnt = grid_scan_grp(lbl_1_bss_8B3A0.anchor[idx].unk_0, ent, 1, table, rows, cols, &hi);
                 if (lo_cnt != 100 || hi_cnt != 100) {
                     if (lo_cnt < hi_cnt) {
                         id = fn_1_1528D0(lo, ent, table, rows, cols);
@@ -580,19 +564,19 @@ s32 fn_1_152FAC(s16 idx, s32 id, s16 y, s16 x, GridCell *table, s16 rows, s16 co
                     }
                 }
             } else {
-                lbl_1_bss_8B3A0.repeat[idx].grp = 0;
+                lbl_1_bss_8B3A0.repeat[idx].unk_0 = 0;
             }
         } while ((s16)id < 0);
-        lbl_1_bss_8B3A0.anchor[idx].ent = ent;
-        lbl_1_bss_8B3A0.repeat[idx].ent = 0;
+        lbl_1_bss_8B3A0.anchor[idx].unk_2 = ent;
+        lbl_1_bss_8B3A0.repeat[idx].unk_2 = 0;
     }
     if (y != 0) {
         do {
             grp = ((grp + y + total) % rows);
-            id = fn_1_1528D0(grp, lbl_1_bss_8B3A0.anchor[idx].ent, table, rows, cols);
+            id = fn_1_1528D0(grp, lbl_1_bss_8B3A0.anchor[idx].unk_2, table, rows, cols);
             if ((s16)id < 0) {
-                lo_cnt = grid_scan_ent(grp, lbl_1_bss_8B3A0.anchor[idx].ent, -1, table, rows, cols, &lo);
-                hi_cnt = grid_scan_ent(grp, lbl_1_bss_8B3A0.anchor[idx].ent, 1, table, rows, cols, &hi);
+                lo_cnt = grid_scan_ent(grp, lbl_1_bss_8B3A0.anchor[idx].unk_2, -1, table, rows, cols, &lo);
+                hi_cnt = grid_scan_ent(grp, lbl_1_bss_8B3A0.anchor[idx].unk_2, 1, table, rows, cols, &hi);
                 if (lo_cnt != 100 || hi_cnt != 100) {
                     if (lo_cnt < hi_cnt) {
                         id = fn_1_1528D0(grp, lo, table, rows, cols);
@@ -601,33 +585,33 @@ s32 fn_1_152FAC(s16 idx, s32 id, s16 y, s16 x, GridCell *table, s16 rows, s16 co
                     }
                 }
             } else {
-                lbl_1_bss_8B3A0.repeat[idx].ent = 0;
+                lbl_1_bss_8B3A0.repeat[idx].unk_2 = 0;
             }
         } while ((s16)id < 0);
-        lbl_1_bss_8B3A0.anchor[idx].grp = grp;
-        lbl_1_bss_8B3A0.repeat[idx].grp = 0;
+        lbl_1_bss_8B3A0.anchor[idx].unk_0 = grp;
+        lbl_1_bss_8B3A0.repeat[idx].unk_0 = 0;
     }
     if (lbl_1_bss_8B3A0.flags & 0x8000) {
         if (y != 0) {
-            if (lbl_1_bss_8B3A0.cur[idx].ent == ent) {
-                lbl_1_bss_8B3A0.repeat[idx].ent++;
+            if (lbl_1_bss_8B3A0.cursor[idx].unk_2 == ent) {
+                lbl_1_bss_8B3A0.repeat[idx].unk_2++;
             } else {
-                lbl_1_bss_8B3A0.repeat[idx].ent = 0;
+                lbl_1_bss_8B3A0.repeat[idx].unk_2 = 0;
             }
-            if (lbl_1_bss_8B3A0.repeat[idx].ent > 2) {
-                lbl_1_bss_8B3A0.repeat[idx].ent = 0;
-                lbl_1_bss_8B3A0.anchor[idx].ent = lbl_1_bss_8B3A0.cur[idx].ent;
+            if (lbl_1_bss_8B3A0.repeat[idx].unk_2 > 2) {
+                lbl_1_bss_8B3A0.repeat[idx].unk_2 = 0;
+                lbl_1_bss_8B3A0.anchor[idx].unk_2 = lbl_1_bss_8B3A0.cursor[idx].unk_2;
             }
         }
         if (x != 0) {
-            if (lbl_1_bss_8B3A0.cur[idx].grp == grp) {
-                lbl_1_bss_8B3A0.repeat[idx].grp++;
+            if (lbl_1_bss_8B3A0.cursor[idx].unk_0 == grp) {
+                lbl_1_bss_8B3A0.repeat[idx].unk_0++;
             } else {
-                lbl_1_bss_8B3A0.repeat[idx].grp = 0;
+                lbl_1_bss_8B3A0.repeat[idx].unk_0 = 0;
             }
-            if (lbl_1_bss_8B3A0.repeat[idx].grp > 2) {
-                lbl_1_bss_8B3A0.repeat[idx].grp = 0;
-                lbl_1_bss_8B3A0.anchor[idx].grp = lbl_1_bss_8B3A0.cur[idx].grp;
+            if (lbl_1_bss_8B3A0.repeat[idx].unk_0 > 2) {
+                lbl_1_bss_8B3A0.repeat[idx].unk_0 = 0;
+                lbl_1_bss_8B3A0.anchor[idx].unk_0 = lbl_1_bss_8B3A0.cursor[idx].unk_0;
             }
         }
     }
@@ -636,7 +620,7 @@ s32 fn_1_152FAC(s16 idx, s32 id, s16 y, s16 x, GridCell *table, s16 rows, s16 co
     } else {
         fn_1_152970(&grp, &ent, id, CELL_LOCKED, table, rows, cols);
     }
-    lbl_1_bss_8B3A0.cur[idx].ent = ent;
-    lbl_1_bss_8B3A0.cur[idx].grp = grp;
+    lbl_1_bss_8B3A0.cursor[idx].unk_2 = ent;
+    lbl_1_bss_8B3A0.cursor[idx].unk_0 = grp;
     return id;
 }

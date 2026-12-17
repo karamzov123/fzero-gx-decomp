@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_GLOBALS_H
 
 #include "types.h"
+#include "game/race_select.h"
 #include "game/pad.h"
 #include "font_callback.h"
 
@@ -361,78 +362,7 @@ typedef struct {
 extern Obj_1_bss_3C30 lbl_1_bss_3C30;
 
 // lbl_1_bss_8B3A0: .bss size 0x14C, referenced by 87 functions, shape {'object': 255}
-// object reached through lbl_1_bss_8B3A0.unk_A4
-typedef struct {
-    u8 pad_0[0x19];
-    u8 unk_19;  // 1 loads, 0 stores
-} Obj_1_bss_8B3A0_AtA4;
-typedef struct {
-    u8 pad_0[0x2];
-    s16 unk_2;  // 25 loads, 0 stores
-    u8 pad_4[0x4];
-    u8 unk_8;  // 7 loads, 2 stores
-    u8 pad_9[0x17];
-} Obj_1_bss_8B3A0_ElemC;
-typedef struct {
-    s16 unk_0;  // 1 loads, 1 stores
-    s16 unk_2;  // 1 loads, 1 stores
-} Obj_1_bss_8B3A0_ElemB0;
-typedef struct {
-    s16 unk_0;  // 2 loads, 4 stores
-    s16 unk_2;  // 2 loads, 4 stores
-} Obj_1_bss_8B3A0_ElemC0;
-typedef struct {
-    s16 unk_0;  // 1 loads, 2 stores
-    s16 unk_2;  // 1 loads, 2 stores
-} Obj_1_bss_8B3A0_ElemD0;
-typedef struct {
-    s16 unk_0;  // 12 loads, 2 stores
-    u8 pad_2[0x2];
-    s16 unk_4;  // 13 loads, 0 stores
-    u8 pad_6[0x2];
-    s16 unk_8;  // 7 loads, 2 stores
-    u8 pad_A[0x2];
-    Obj_1_bss_8B3A0_ElemC unk_C[4];
-    s16 unk_8C;  // 2 loads, 0 stores
-    u8 pad_8E[0x2];
-    s16 unk_90;  // 15 loads, 0 stores
-    s16 unk_92;  // 1 loads, 0 stores
-    u32 unk_94;  // 60 loads, 3 stores
-    u8 pad_98[0x6];
-    u8 unk_9E;  // 7 loads, 0 stores
-    u8 unk_9F;  // 8 loads, 3 stores
-    u8 pad_A0[0x4];
-    Obj_1_bss_8B3A0_AtA4 *unk_A4;  // 4 loads, 0 stores
-    u8 pad_A8[0x8];
-    Obj_1_bss_8B3A0_ElemB0 unk_B0[4];
-    Obj_1_bss_8B3A0_ElemC0 unk_C0[4];
-    Obj_1_bss_8B3A0_ElemD0 unk_D0[4];
-    u32 unk_E0[4];
-    u32 unk_F0[4];
-    u32 unk_100[4];
-    u32 unk_110[4];
-    u32 unk_120;  // 0 loads, 2 stores
-    u32 unk_124;  // 1 loads, 2 stores
-    u8 unk_128;  // 0 loads, 1 stores
-    u8 unk_129;  // 1 loads, 2 stores
-    u8 pad_12A[0x2];
-    s16 unk_12C;  // 4 loads, 0 stores
-    s16 unk_12E;  // 1 loads, 0 stores
-    s16 unk_130;  // 1 loads, 0 stores
-    s16 unk_132;  // 1 loads, 0 stores
-    s16 unk_134;  // 1 loads, 0 stores
-    s16 unk_136;  // 1 loads, 0 stores
-    s16 unk_138;  // 1 loads, 0 stores
-    s16 unk_13A;  // 1 loads, 0 stores
-    s16 unk_13C;  // 1 loads, 0 stores
-    u8 pad_13E[0x2];
-    u32 unk_140;  // 3 loads, 0 stores
-    u8 pad_144[0x2];
-    s16 unk_146;  // 4 loads, 0 stores
-    s16 unk_148;  // 2 loads, 0 stores
-    u8 pad_14A[0x2];
-} Obj_1_bss_8B3A0;
-extern Obj_1_bss_8B3A0 lbl_1_bss_8B3A0;
+extern RaceSelect lbl_1_bss_8B3A0;
 
 // lbl_1_bss_3BE0: .bss size 0x4, referenced by 77 functions, shape {'object': 255, 'pointer': 56}
 typedef struct {

@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file. */
 #include "rel/profile/profile_modes.h"
+#include "game/race_select.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
@@ -22,12 +23,6 @@ typedef struct {
     u8 pad_0[0x64];
 } ProfileSlot;
 
-struct Unk8B3A0 {
-    u8 pad_0[0x9E];
-    u8 unk_9E;
-};
-
-extern struct Unk8B3A0 lbl_1_bss_8B3A0;
 #include "game/game_main.h"
 extern s16 lbl_1_bss_96A;
 extern void (*lbl_1_bss_7167C)(void);
@@ -3764,7 +3759,7 @@ void _prolog(void) {
     lbl_1_bss_96A = PROFILE_MODE_MENU;
     if (!(lbl_1_bss_8B614.unk_4 & 0x20000000)) {
         fn_80008BEC(&lbl_1_bss_8B614, 0, sizeof(lbl_1_bss_8B614));
-        lbl_1_bss_8B614.unk_8 = lbl_1_bss_8B3A0.unk_9E;
+        lbl_1_bss_8B614.unk_8 = lbl_1_bss_8B3A0.port;
         lbl_1_bss_8B614.unk_A = lbl_801A66B4;
         lbl_1_bss_8B614.unk_C = -1;
     } else {

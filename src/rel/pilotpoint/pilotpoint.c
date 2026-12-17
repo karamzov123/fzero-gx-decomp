@@ -1,4 +1,5 @@
 #include "rel/main_rel/machine_display.h"
+#include "game/race_select.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/sound_se.h"
@@ -27,19 +28,6 @@ typedef struct PPScene {
     void (*main)(void);
     void (*exit)(void);
 } PPScene;
-
-typedef struct Obj_1_bss_8B3A0 {
-    s16 unk_0;
-    u8 pad_2[0x8E];
-    s16 unk_90;
-    u8 pad_92[0x2];
-    u32 unk_94;
-    u8 pad_98[0x4];
-    s16 unk_9C;
-    u8 unk_9E;
-    u8 pad_9F[0x85];
-    u32 unk_124;
-} Obj_1_bss_8B3A0;
 
 #include "game/game_main.h"
 
@@ -83,7 +71,6 @@ extern void fn_1_151BDC(void *);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s16);
 extern void fn_1_A514C(s32);
-extern Obj_1_bss_8B3A0 lbl_1_bss_8B3A0;
 extern s16 lbl_1_bss_962;
 extern s16 lbl_1_bss_96A;
 extern void *lbl_1_bss_7167C[];
@@ -719,15 +706,15 @@ void fn_14_2FC(void) {
     u32 v0;
 
     lbl_14_bss_0 = 60;
-    v0 = lbl_1_bss_8B3A0.unk_94;
+    v0 = lbl_1_bss_8B3A0.flags;
     lbl_14_bss_24 = 24;
     lbl_14_bss_28 = 24;
     lbl_14_bss_2C = 16;
     lbl_14_bss_30 = 16;
     lbl_14_bss_34 = 12;
-    lbl_1_bss_8B3A0.unk_94 = v0 | 0x40000000;
+    lbl_1_bss_8B3A0.flags = v0 | 0x40000000;
     fn_1_12F1E8(539);
-    lbl_1_bss_8B3A0.unk_94 = v0;
+    lbl_1_bss_8B3A0.flags = v0;
     sound_se_play(0xA9110000);
 }
 /* fzgx:end fn_14_2FC */
@@ -974,7 +961,7 @@ void fn_14_904(void) {
     }
     lbl_1_bss_8B3A0.unk_9C = 0;
     lbl_14_bss_10 = 0;
-    mask = (lbl_1_bss_8B3A0.unk_0 == 9) ? 1 : 2;
+    mask = (lbl_1_bss_8B3A0.mode == 9) ? 1 : 2;
     for (i = 0, row = lbl_14_data_2DA8; i < 14; i++, row++) {
         score = &lbl_14_data_2C20[row->index];
         if (score->cur + score->prev != 0 || row->always == 0) {
@@ -1039,13 +1026,13 @@ void fn_14_904(void) {
         lbl_14_bss_F0 = 0;
     }
     fn_14_DC28();
-    oldFlags = lbl_1_bss_8B3A0.unk_94;
+    oldFlags = lbl_1_bss_8B3A0.flags;
     lbl_14_bss_0 = 0x924;
     lbl_14_bss_8 = 0;
     lbl_14_bss_4 = 0;
-    lbl_1_bss_8B3A0.unk_94 = oldFlags | 0x40000000;
+    lbl_1_bss_8B3A0.flags = oldFlags | 0x40000000;
     fn_1_12F1E8(0x923);
-    lbl_1_bss_8B3A0.unk_94 = oldFlags;
+    lbl_1_bss_8B3A0.flags = oldFlags;
 }
 /* fzgx:end fn_14_904 */
 
@@ -1150,7 +1137,7 @@ void fn_14_1090(void) {
     frame.y = 380.0f;
     fn_1_50164(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
 
-    mask = (lbl_1_bss_8B3A0.unk_0 == 9) ? 1 : 2;
+    mask = (lbl_1_bss_8B3A0.mode == 9) ? 1 : 2;
     fn_1_49410();
     fn_1_495B0(0x80000000);
     fn_1_49590(0.5f);
@@ -1447,16 +1434,16 @@ void fn_14_1090(void) {
                     }
                 }
             }
-            oldFlags = lbl_1_bss_8B3A0.unk_94;
-            lbl_1_bss_8B3A0.unk_94 = oldFlags | 0x40000000;
+            oldFlags = lbl_1_bss_8B3A0.flags;
+            lbl_1_bss_8B3A0.flags = oldFlags | 0x40000000;
             fn_1_12F1E8(lbl_14_bss_0);
-            lbl_1_bss_8B3A0.unk_94 = oldFlags;
+            lbl_1_bss_8B3A0.flags = oldFlags;
         } else {
             lbl_14_bss_4 = 1;
-            oldFlags = lbl_1_bss_8B3A0.unk_94;
-            lbl_1_bss_8B3A0.unk_94 = oldFlags | 0x40000000;
+            oldFlags = lbl_1_bss_8B3A0.flags;
+            lbl_1_bss_8B3A0.flags = oldFlags | 0x40000000;
             fn_1_12F1E8(0);
-            lbl_1_bss_8B3A0.unk_94 = oldFlags;
+            lbl_1_bss_8B3A0.flags = oldFlags;
         }
     }
 
@@ -3393,7 +3380,7 @@ void fn_14_7EAC(void) {
         result = 1;
     } else if (fn_1_4C10() != 0) {
         if (lbl_14_bss_10C == 0) {
-            u16 flags = lbl_1_bss_9F8[lbl_1_bss_8B3A0.unk_9E].pressed.buttons;
+            u16 flags = lbl_1_bss_9F8[lbl_1_bss_8B3A0.port].pressed.buttons;
 
             if ((flags >> 8) & 1) {
                 lbl_14_bss_10C = 1;
@@ -5384,7 +5371,7 @@ void fn_14_DC90(f32 alpha) {
 u8 fn_14_DF70(void) {
     PPRecord rec;
 
-    if (lbl_1_bss_8B3A0.unk_0 == 9) {
+    if (lbl_1_bss_8B3A0.mode == 9) {
         return 0;
     }
     fn_1_128E8C(fn_1_128DD8(lbl_1_bss_8B3A0.unk_90), &rec);

@@ -101,7 +101,7 @@ void StaffRollMain(void) {
             lbl_1_bss_8F580 -= 1;
         }
 
-        index = lbl_1_bss_8B3A0.unk_9E;
+        index = lbl_1_bss_8B3A0.port;
         if (((*(&lbl_1_bss_9F8[0].pressed.buttons + index * 10) >> 8) & 1) ||
             lbl_1_bss_8F580 == 0) {
             lbl_1_bss_8F578 = 0;

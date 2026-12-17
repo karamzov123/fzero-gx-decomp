@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/race_select.h"
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
 #include "game/main_rel/parts.h"
@@ -2333,12 +2334,7 @@ void fn_3_4218(void) {
 
 /* ==== fn_3_4380 ==== */
 
-typedef struct {
-    u8 pad_0[0x9E];
-    u8 controller;
-} Obj_1_bss_8B3A0;
 extern s16 lbl_1_bss_966;
-extern Obj_1_bss_8B3A0 lbl_1_bss_8B3A0;
 
 void fn_3_4380(void) {
     s16 value, unused, lower, upper;
@@ -2357,7 +2353,7 @@ void fn_3_4380(void) {
     lbl_3_bss_140[lbl_3_bss_F0.index].flags |= 0x80000000;
     lbl_3_bss_140[lbl_3_bss_F0.index].flags &= ~0x40000000;
     fn_1_152208(lbl_3_data_54, 42, lbl_3_bss_2C584, 7, 7);
-    lbl_1_bss_8B3A0.controller = controller;
+    lbl_1_bss_8B3A0.port = controller;
     if (lbl_3_data_C4 == -1) {
         lbl_3_data_C4 = 6;
     } else {
@@ -4615,7 +4611,7 @@ void fn_3_AE74(void) {
     fn_1_4A00(1, 15, lbl_3_bss_20850);
     lbl_3_bss_243A8 = 0;
     fn_1_152510(lbl_3_data_0, 42, lbl_3_bss_2C584, 7, 7);
-    lbl_1_bss_8B3A0.controller = saved;
+    lbl_1_bss_8B3A0.port = saved;
     lbl_3_bss_20.scroll = 0;
     if (lbl_3_data_C4 == -1) {
         lbl_3_data_C4 = 1;

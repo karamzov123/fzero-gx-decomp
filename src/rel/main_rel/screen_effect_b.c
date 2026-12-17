@@ -66,37 +66,6 @@ EffectObj *obj;
 
 
 
-typedef struct fn_1_8D210_car {
-    f32 position[6];
-    f32 scale_z;
-    f32 scale_y;
-    f32 scale_x;
-    f32 field_24;
-    u16 field_28;
-    u16 field_2a;
-    u16 field_2c;
-    u16 field_2e;
-    u16 field_30;
-    u16 field_32;
-    u32 field_34;
-    u8 field_38;
-    u8 field_39;
-    u8 field_3a;
-    u8 pad_3b;
-    u32 field_3c;
-    u8 field_40;
-    u8 pad_41[3];
-    f32 field_44;
-    f32 field_48;
-    f32 field_4c;
-    f32 field_50;
-    s16 field_54;
-    u8 pad_56[2];
-    s32 field_58;
-    u8 field_5c[4];
-    u32 field_60;
-} fn_1_8D210_car;
-
 typedef s32 (*fn_1_8D210_callback)(u32);
 
 typedef struct Fn195158Object Fn195158Object;
@@ -114,7 +83,7 @@ typedef struct Fn195158Data Fn195158Data;
 
 struct Fn195158Data {
     u8 unk_00[0x08];
-    Fn195158Object *unk_08;
+    struct Fn195158Object *unk_08;
 };
 
 typedef struct Fn195158Car Fn195158Car;
@@ -131,25 +100,8 @@ struct Fn195158Car {
     f32 unk_B4;
     f32 unk_B8;
     u8 unk_BC[0x94];
-    Fn195158Data *unk_150;
+    struct Fn195158Data *unk_150;
 };
-
-typedef struct {
-    u8 pad0[0x12];
-    u16 field_12;
-    u8 pad14[0x12];
-    u8 field_26;
-    void *field_28;
-    u8 pad2c[0x8];
-    void *field_34;
-    u8 pad38[0x14];
-    u8 field_4c;
-} EventNode;
-
-typedef struct {
-    u8 pad0[0x1c];
-    void *field_1c;
-} CarObject;
 
 typedef struct Fn1967A8Resource Fn1967A8Resource;
 
@@ -201,21 +153,6 @@ struct Fn196A68Object {
     void *unk_1F4;
 };
 
-typedef struct CarR29 {
-    u8 unk_00[0x14];
-    f32 unk_14;
-} CarR29;
-
-typedef struct {
-    u8 pad[0x15];
-    u8 code;
-} State;
-
-typedef struct {
-    u8 pad[4];
-    State *state;
-} fn_1_8E3A4_Object;
-
 typedef struct {
     u32 x;
     u32 y;
@@ -223,46 +160,6 @@ typedef struct {
 } Triple;
 
 
-
-typedef struct {
-    s32 active;
-    s32 entries[5];
-} Fn1_8F494_Object;
-
-typedef struct {
-    u8 pad_0[0x148];
-    u8 pad_148[0x20];
-    u8 pad_168[0x40];
-    u8 pad_1a8[0x20];
-    u8 pad_1c8[0x20];
-    u8 pad_1e8[0x20];
-    u8 entries[0x14][0x20];
-} Fn1_8F5A4_Object;
-
-typedef struct Fn935E4Slot {
-    u8 pad0[0xa];
-    u16 field_a;
-} Fn935E4Slot;
-
-typedef struct Fn935E4Node {
-    u8 pad0[0xa];
-    u16 field_a;
-    u8 pad_c[6];
-    u16 field_12;
-    u8 pad14[0x12];
-    u8 field_26;
-    u8 pad27[1];
-    Fn935E4Slot *field_28;
-    u8 pad2c[8];
-    Fn935E4Slot *field_34;
-    u8 pad38[0x14];
-    u8 field_4c;
-} Fn935E4Node;
-
-typedef struct Fn935E4Car {
-    u8 pad0[0x1c];
-    Fn935E4Node *field_1c;
-} Fn935E4Car;
 
 typedef struct {
     u32 flags;
@@ -1881,7 +1778,7 @@ void fn_1_7B218(s32 enabled) {
 
     i = 0;
     do {
-        index = fn_1_12EF24(lbl_1_bss_8B3A0.unk_8C, i);
+        index = fn_1_12EF24(lbl_1_bss_8B3A0.group, i);
         if (index >= 0) {
             sprintf(text_a, "%sselst%02d.tpl.lz", "stage/", index);
             sprintf(text_b, "%sselst%02d.gma.lz", "stage/", index);

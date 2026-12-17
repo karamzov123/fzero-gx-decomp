@@ -93,74 +93,15 @@ typedef struct CardMgr CardMgr;
 typedef struct GhostFileNode GhostFileNode;
 
 typedef s32 (*fn_1_8D210_callback)(u32);
-typedef void (*Sig_DVDOpen_DVDCallback)(s32 result, Sig_DVDOpen_DVDFileInfo *fileInfo);
+typedef void (*Sig_DVDOpen_DVDCallback)(s32 result, struct Sig_DVDOpen_DVDFileInfo *fileInfo);
 typedef void (*CARDCallback)(s32 chan, s32 result);
 
-
-/* fn_1_AA590 */
-struct fn_1_A7F84_lbl_1_rodata_4A28 {
-    f32 unk_0;
-};
-
-/* fn_1_AA590 */
-typedef struct FnA8528Config {
-    u8 pad_0c[0x0c];
-    f32 unk_0c;
-    u8 pad_10[0x0c];
-    f32 unk_1c;
-    u8 pad_20[0x0c];
-    f32 unk_2c;
-} FnA8528Config;
-
-/* fn_1_AA590 */
-struct fn_1_A9868_lbl_1_rodata_4AA0 {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-    u32 unk_10;
-    u32 unk_14;
-    u32 unk_18;
-    u32 unk_1C;
-    u32 unk_20;
-    f32 unk_24;
-    f32 unk_28;
-    f32 unk_2C;
-    f32 unk_30;
-};
 
 /* fn_1_AA590 */
 struct FzgxCopy_88 { u32 words[22]; };
 
 
 
-/* fn_1_AA590 */
-struct Sig_fn_800737E4_fn_800737E4_Arg0 {
-    f32 unk_0;
-    u8 pad_4[0x4];
-    f32 unk_8;
-    f32 unk_C;
-    u8 pad_10[0x4];
-    f32 unk_14;
-    f32 unk_18;
-    f32 unk_1C;
-    u8 pad_20[0x8];
-    f32 unk_28;
-    f32 unk_2C;
-};
-
-/* fn_1_AA590 */
-typedef struct {
-    u8 kind;
-    u8 callback;
-    u8 flags;
-    u8 pad3;
-    s16 x;
-    s16 y;
-    s16 z;
-    s16 padA;
-    void *data;
-} Fn1A9250Entry;
 
 
 
@@ -170,131 +111,9 @@ typedef struct {
 
 
 /* fn_1_AA590 */
-typedef struct Sig_fn_80015EE8_Fn80015EE8Out {
-    f32 f0;
-    f32 f1;
-    f32 f2;
-    f32 f3;
-    f32 f4;
-    f32 f5;
-    f32 f6;
-    f32 f7;
-    f32 f8;
-    f32 f9;
-    f32 f10;
-    f32 f11;
-    f32 f12;
-    f32 f13;
-    f32 f14;
-    f32 f15;
-} Sig_fn_80015EE8_Fn80015EE8Out;
-
-
-/* fn_1_AA590 */
 
 
 
-
-/* fn_1_AA590 */
-struct fn_1_A8270_Entry {
-	u32 unk_0;
-	u32 unk_4;
-	u32 unk_8;
-	u8 pad_C[0x18];
-};
-
-/* fn_1_AA590 */
-struct fn_1_A8270_Arg0 {
-	u8 pad_0[0xE8];
-	u8 unk_E8;
-	u8 unk_E9;
-	s16 unk_EA;
-	s16 unk_EC;
-	s16 unk_EE;
-	void *unk_F0;
-	u8 pad_F4[8];
-	struct fn_1_A8270_Entry *unk_FC;
-	s32 unk_100;
-	u32 unk_104;
-	u8 pad_108[0x24];
-	u32 *unk_12C[12];
-};
-
-/* fn_1_AA590 */
-typedef struct {
-    u32 w[45];
-} Unk_23800000;
-
-/* fn_1_AA590 */
-typedef struct {
-    u8 pad_00[0x1C];
-    u16 unk_1C;
-} Sig_fn_1_55628_Fn1_55628Object;
-
-/* fn_1_AA590 */
-struct fn_1_A8270_Rec {
-	u8 pad_0[4];
-	u32 unk_4;
-	u8 pad_8[0x16];
-	u8 count;
-};
-
-/* fn_1_AA590 */
-typedef struct fn_1_8D210_car {
-    f32 position[6];
-    f32 scale_z;
-    f32 scale_y;
-    f32 scale_x;
-    f32 field_24;
-    u16 field_28;
-    u16 field_2a;
-    u16 field_2c;
-    u16 field_2e;
-    u16 field_30;
-    u16 field_32;
-    u32 field_34;
-    u8 field_38;
-    u8 field_39;
-    u8 field_3a;
-    u8 pad_3b;
-    u32 field_3c;
-    u8 field_40;
-    u8 pad_41[3];
-    f32 field_44;
-    f32 field_48;
-    f32 field_4c;
-    f32 field_50;
-    s16 field_54;
-    u8 pad_56[2];
-    s32 field_58;
-    u8 field_5c[4];
-    u32 field_60;
-} fn_1_8D210_car;
-
-/* fn_1_AA590 */
-typedef struct {
-    u8 pad[0x15];
-    u8 code;
-} State;
-
-/* fn_1_AA590 */
-typedef struct {
-    u8 pad[4];
-    State *state;
-} fn_1_8E3A4_Object;
-
-/* fn_1_AA590 */
-struct Sig_fn_800713E0_fn_800713E0_Entry {
-    u8 pad_0[0x18];
-    u16 count;
-};
-
-/* fn_1_AA590 */
-struct Sig_fn_800713E0_fn_800713E0_Arg0 {
-    s32 count;
-    u8 pad_4[0x4];
-    struct Sig_fn_800713E0_fn_800713E0_Entry **entries;
-};
 
 /* fn_1_AA590 */
 struct Fn195158Object {
@@ -309,7 +128,7 @@ struct Fn195158Object {
 /* fn_1_AA590 */
 struct Fn195158Data {
     u8 unk_00[0x08];
-    Fn195158Object *unk_08;
+    struct Fn195158Object *unk_08;
 };
 
 /* fn_1_AA590 */
@@ -325,27 +144,8 @@ struct Fn195158Car {
     f32 unk_B4;
     f32 unk_B8;
     u8 unk_BC[0x94];
-    Fn195158Data *unk_150;
+    struct Fn195158Data *unk_150;
 };
-
-/* fn_1_AA590 */
-typedef struct {
-    u8 pad0[0x12];
-    u16 field_12;
-    u8 pad14[0x12];
-    u8 field_26;
-    void *field_28;
-    u8 pad2c[0x8];
-    void *field_34;
-    u8 pad38[0x14];
-    u8 field_4c;
-} EventNode;
-
-/* fn_1_AA590 */
-typedef struct {
-    u8 pad0[0x1c];
-    void *field_1c;
-} CarObject;
 
 /* fn_1_AA590 */
 struct Fn1967A8Resource {
@@ -392,139 +192,7 @@ struct Fn196A68Object {
     void *unk_1F4;
 };
 
-/* fn_1_AA590 */
-typedef struct CarR29 {
-    u8 unk_00[0x14];
-    f32 unk_14;
-} CarR29;
 
-/* fn_1_AA590 */
-typedef struct {
-    u32 x;
-    u32 y;
-    u32 z;
-} Triple;
-
-/* fn_1_AA590 */
-typedef struct {
-    u8 **unk_00;
-    void *unk_04;
-    u32 pad_08;
-} Fn1_87448_Slot;
-
-/* fn_1_AA590 */
-typedef struct {
-    u8 pad_00[0x330];
-    u32 unk_330;
-    Fn1_87448_Slot unk_334[1];
-} Fn1_87448_Obj;
-
-/* fn_1_AA590 */
-typedef struct {
-    u8 pad_00[2];
-    s8 unk_02;
-} Fn1_87448_Arg1;
-
-/* fn_1_AA590 */
-typedef struct {
-    u8 pad_0[0x4];
-    s32 field_4;
-    s32 field_8;
-    s32 field_c;
-    s32 field_10;
-    s32 field_14;
-} Fn1_8F45C_Object;
-
-/* fn_1_AA590 */
-typedef struct {
-    s32 active;
-    s32 entries[5];
-} Fn1_8F494_Object;
-
-/* fn_1_AA590 */
-typedef struct {
-    u8 pad_0[0x148];
-    u8 pad_148[0x20];
-    u8 pad_168[0x40];
-    u8 pad_1a8[0x20];
-    u8 pad_1c8[0x20];
-    u8 pad_1e8[0x20];
-    u8 entries[0x14][0x20];
-} Fn1_8F5A4_Object;
-
-/* fn_1_AA590 */
-typedef struct Fn935E4Slot {
-    u8 pad0[0xa];
-    u16 field_a;
-} Fn935E4Slot;
-
-/* fn_1_AA590 */
-typedef struct Fn935E4Node {
-    u8 pad0[0xa];
-    u16 field_a;
-    u8 pad_c[6];
-    u16 field_12;
-    u8 pad14[0x12];
-    u8 field_26;
-    u8 pad27[1];
-    Fn935E4Slot *field_28;
-    u8 pad2c[8];
-    Fn935E4Slot *field_34;
-    u8 pad38[0x14];
-    u8 field_4c;
-} Fn935E4Node;
-
-/* fn_1_AA590 */
-typedef struct Fn935E4Car {
-    u8 pad0[0x1c];
-    Fn935E4Node *field_1c;
-} Fn935E4Car;
-
-/* fn_1_AA590 */
-typedef struct A7B5C_Mtx {
-u8 pad[0x30];
-} A7B5C_Mtx;
-
-/* fn_1_AA590 */
-typedef struct A7B5C_Obj {
-A7B5C_Mtx mtx[4];
-f32 unk_c0;
-f32 unk_c4;
-f32 unk_c8;
-f32 unk_cc;
-f32 unk_d0;
-f32 unk_d4;
-f32 unk_d8;
-f32 unk_dc;
-f32 unk_e0;
-f32 unk_e4;
-s8 unk_e8;
-u8 unk_e9;
-u8 pad_ea[0x10c - 0xea];
-f32 unk_10c;
-f32 unk_110;
-Vec3 unk_114;
-f32 unk_120;
-f32 unk_124;
-f32 unk_128;
-A7B5C_Mtx parts[10];
-} A7B5C_Obj;
-
-/* fn_1_AA590 */
-typedef struct A7B5C_Src {
-u8 pad[8];
-u8 *data;
-} A7B5C_Src;
-
-
-
-/* fn_1_AA590 */
-typedef struct {
-    u8 pad_0[4];
-    u8 unk_4;
-    u8 unk_5;
-    u8 pad_6[0x32];
-} fn_1_A948C_Font;
 
 /* fn_1_AA590 */
 typedef struct DriverDesc {
@@ -1403,7 +1071,7 @@ struct CardTask {
     s16 unk_0A;
     void *unk_0C;
     u8 pad_10[0x14];
-    CardMgr *unk_24;
+    struct CardMgr *unk_24;
     s8 unk_28;
     u8 pad_29;
     u8 unk_2A;
@@ -1442,7 +1110,7 @@ struct CardMgr {
     u32 unk_58;
     u8 pad_5C[0x2C];
     u32 unk_88;
-    GhostFileNode *unk_8C;
+    struct GhostFileNode *unk_8C;
     u8 pad_90[4];
     u8 *unk_94;
     u8 unk_98[0x24];
@@ -2345,7 +2013,7 @@ extern void fn_1_50164(f32, f32, f32, f32, void *);
 extern void fn_1_49514(); /* font.c: callers pass a GXColor by value or a u32 pointer */
 extern void CARDFormatAsync(u8 byte, int value);
 extern s32 DVDClose(void *);
-extern BOOL DVDOpen(const char *, Sig_DVDOpen_DVDFileInfo *);
+extern BOOL DVDOpen(const char *, struct Sig_DVDOpen_DVDFileInfo *);
 extern void OSTicksToCalendarTime(OSTime, OSCalendarTime *);
 extern u64 __div2i(u64, u32, u32);
 extern void fn_1_14FEAC(u8, u8, u8, u32 *, s16);
@@ -2492,7 +2160,7 @@ void fn_1_AD164(void);
 void fn_1_AD168(Fn1AD168Obj *obj);
 void fn_1_AD1AC(Fn1AD1ACObject *object);
 void fn_1_AD1E4(Fn1AD1E4State *state, Fn1AD1E4Object *object);
-void fn_1_AD264(CardTask *a);
+void fn_1_AD264(struct CardTask *a);
 void fn_1_AEC34(Fn1AEC34A *request, Fn1AEC34B *operation);
 void fn_1_AECCC(MemcardObj *arg0);
 void fn_1_B03A8(void *arg0, void *arg1);
@@ -4184,10 +3852,10 @@ static char lbl_1_data_3C810[24] = "avDVDRead: cannot read";
 
 #if VERSION == VERSION_PAL
 /* GFZP01 only: USA inlines this header/banner loader at six sites (fn_1_AD264 x5, fn_1_AECCC); PAL calls it and picks the localized file by language. */
-static void fn_1_AB4F4_pal(CardTask *a) {
+static void fn_1_AB4F4_pal(struct CardTask *a) {
     Sig_DVDOpen_DVDFileInfo info;
     char path[0x40];
-    GhostFileNode *node = a->unk_24->unk_8C;
+    struct GhostFileNode *node = a->unk_24->unk_8C;
 
     a->unk_24->unk_94[2] = a->unk_24->unk_00;
     a->unk_24->unk_94[3] = node->unk_3E;
@@ -5509,7 +5177,7 @@ void fn_1_AD1E4(Fn1AD1E4State *state, Fn1AD1E4Object *object) {
 /* VIEWS */
 #define lbl_1_bss_716C8 (*(CardTask (*)[2])&lbl_1_bss_716C8)
 /* VIEWS */
-void fn_1_AD264(CardTask *a)
+void fn_1_AD264(struct CardTask *a)
 {
     s32 wait;
     s8 timer;
@@ -5559,7 +5227,7 @@ void fn_1_AD264(CardTask *a)
                 a->unk_07 = 0;
                 a->unk_0C = 0;
                 {
-                    CardMgr *mgr = a->unk_24;
+                    struct CardMgr *mgr = a->unk_24;
                     mgr->unk_18 = 0;
                 }
             }
@@ -5594,7 +5262,7 @@ void fn_1_AD264(CardTask *a)
                     lbl_1_bss_718B1 = 0;
                 }
             } else {
-                CardTask *base = &lbl_1_bss_716C8[0];
+                struct CardTask *base = &lbl_1_bss_716C8[0];
 
                 if (a == base) {
                     lbl_1_bss_718B1 = 0;
@@ -5756,7 +5424,7 @@ void fn_1_AD264(CardTask *a)
         break;
 
     case 7: {
-        CardMgr *m = a->unk_24;
+        struct CardMgr *m = a->unk_24;
         switch (m->unk_04) {
         case -128:
         case -3:
@@ -5770,9 +5438,9 @@ void fn_1_AD264(CardTask *a)
                 if (a->unk_24->unk_08 & 0x10000) {
                     buf = m->unk_94;
                     *(u16 *)(buf + 0x2200) = m->unk_18;
-                    m = (*(CardMgr * *)&a->unk_24);
+                    m = (*(struct CardMgr * *)&a->unk_24);
                     *(u16 *)(buf + 0x7580) = m->unk_18 >> 16;
-                    m = (*(CardMgr * *)&a->unk_24);
+                    m = (*(struct CardMgr * *)&a->unk_24);
                     *(u16 *)(buf + 0x2060) = m->unk_18 >> 32;
                     m = a->unk_24;
                     *(u16 *)(buf + 0x2066) = m->unk_18 >> 48;
@@ -5785,7 +5453,7 @@ void fn_1_AD264(CardTask *a)
                     lbl_1_bss_7730A = a->unk_00;
                 }
                 if (a->unk_50 != 0) {
-                    CardMgr *m = a->unk_24;
+                    struct CardMgr *m = a->unk_24;
                     if (a->unk_48 == m->unk_18) {
                         a->unk_03 = 8;
                     } else {
@@ -5886,7 +5554,7 @@ void fn_1_AD264(CardTask *a)
 #if VERSION == VERSION_PAL
                 fn_1_AB4F4_pal(a);
 #else
-                GhostFileNode *node = a->unk_24->unk_8C;
+                struct GhostFileNode *node = a->unk_24->unk_8C;
                 a->unk_24->unk_94[2] = a->unk_24->unk_00;
                 a->unk_24->unk_94[3] = node->unk_3E;
                 strncpy((void *)((char *)a->unk_24->unk_94 + 4), (void *)((lbl_1_data_3C7CC)), 0x20);
@@ -5924,7 +5592,7 @@ void fn_1_AD264(CardTask *a)
 #if VERSION == VERSION_PAL
                     fn_1_AB4F4_pal(a);
 #else
-                    GhostFileNode *node = a->unk_24->unk_8C;
+                    struct GhostFileNode *node = a->unk_24->unk_8C;
                     a->unk_24->unk_94[2] = a->unk_24->unk_00;
                     a->unk_24->unk_94[3] = node->unk_3E;
                     strncpy((void *)((char *)a->unk_24->unk_94 + 4), (void *)((lbl_1_data_3C7CC)), 0x20);
@@ -5996,7 +5664,7 @@ void fn_1_AD264(CardTask *a)
 #if VERSION == VERSION_PAL
                 fn_1_AB4F4_pal(a);
 #else
-                GhostFileNode *node = a->unk_24->unk_8C;
+                struct GhostFileNode *node = a->unk_24->unk_8C;
                 a->unk_24->unk_94[2] = a->unk_24->unk_00;
                 a->unk_24->unk_94[3] = node->unk_3E;
                 strncpy((void *)((char *)a->unk_24->unk_94 + 4), (void *)((lbl_1_data_3C7CC)), 0x20);
@@ -6028,7 +5696,7 @@ void fn_1_AD264(CardTask *a)
 #if VERSION == VERSION_PAL
                 fn_1_AB4F4_pal(a);
 #else
-                GhostFileNode *node = a->unk_24->unk_8C;
+                struct GhostFileNode *node = a->unk_24->unk_8C;
                 a->unk_24->unk_94[2] = a->unk_24->unk_00;
                 a->unk_24->unk_94[3] = node->unk_3E;
                 strncpy((void *)((char *)a->unk_24->unk_94 + 4), (void *)((lbl_1_data_3C7CC)), 0x20);
@@ -6077,7 +5745,7 @@ void fn_1_AD264(CardTask *a)
 #if VERSION == VERSION_PAL
                 fn_1_AB4F4_pal(a);
 #else
-                GhostFileNode *node = a->unk_24->unk_8C;
+                struct GhostFileNode *node = a->unk_24->unk_8C;
                 a->unk_24->unk_94[2] = a->unk_24->unk_00;
                 a->unk_24->unk_94[3] = node->unk_3E;
                 strncpy((void *)((char *)a->unk_24->unk_94 + 4), (void *)((lbl_1_data_3C7CC)), 0x20);
@@ -6347,7 +6015,7 @@ void fn_1_AD264(CardTask *a)
                 break;
             }
             lbl_1_bss_718B4 = a->unk_24->unk_04;
-            fn_1_46B4(__OSCurrHeap, (*(CardMgr * *)&a->unk_24), ("memcard.c"), MC_LINE(1004));
+            fn_1_46B4(__OSCurrHeap, (*(struct CardMgr * *)&a->unk_24), ("memcard.c"), MC_LINE(1004));
             a->unk_24 = 0;
             a->unk_02 = 0xFF;
             a->unk_03 = 0xFF;
@@ -6365,7 +6033,7 @@ void fn_1_AD264(CardTask *a)
             lbl_1_bss_718B8 = 1;
         } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
             lbl_1_bss_718B4 = a->unk_24->unk_04;
-            fn_1_46B4(__OSCurrHeap, (*(CardMgr * *)&a->unk_24), ("memcard.c"), MC_LINE(1004));
+            fn_1_46B4(__OSCurrHeap, (*(struct CardMgr * *)&a->unk_24), ("memcard.c"), MC_LINE(1004));
             a->unk_24 = 0;
             a->unk_02 = 0xFF;
             a->unk_03 = 0xFF;
@@ -7027,7 +6695,7 @@ void fn_1_AECCC(MemcardObj *arg0) {
                     if ((card->unk_8 & 4) || (card->unk_8 & 0x4000)) {
                         arg0->unk_3 = 0xE;
 #if VERSION == VERSION_PAL
-                        fn_1_AB4F4_pal((CardTask *)arg0);
+                        fn_1_AB4F4_pal((struct CardTask *)arg0);
 #else
                         hdr = arg0->unk_24->unk_8C;
                         *(u8 *)(arg0->unk_24->unk_94 + 2) = arg0->unk_24->unk_0;
@@ -14878,9 +14546,9 @@ s32 fn_1_C24A4(void) {
         if (fn_1_F7954()) {
             v3 = (u32)lbl_1_bss_718C0.unk_0;
             v4 = v3 + 4;
-            fn_80008BA8((void *)v4, (void *)&lbl_1_bss_8B3A0.unk_9F, 4);
-            fn_80008BA8((void *)(v4 + 4), (void *)&lbl_1_bss_8B3A0.unk_8C, 6);
-            fn_80008BA8((void *)(v4 + 10), (void *)((u32)((u8 *)&lbl_1_bss_8B3A0 + 0xC)), 128);
+            fn_80008BA8((void *)v4, (void *)lbl_1_bss_8B3A0.level, 4);
+            fn_80008BA8((void *)(v4 + 4), (void *)&lbl_1_bss_8B3A0.group, 6);
+            fn_80008BA8((void *)(v4 + 10), (void *)lbl_1_bss_8B3A0.players, 128);
             strncpy((void *)loc_F4.text, (void *)lbl_1_bss_716C8[lbl_1_bss_7730A].unk_54, 32);
             OSTicksToCalendarTime(OSGetTime(), &loc_50);
             sprintf(date.text, (const char *)"%02d/%02d/%02d ",
@@ -15180,9 +14848,9 @@ void fn_1_C34F0(void) {
 
     card_buffer = lbl_1_bss_718C0.unk_0;
     serialized_data = (u8 *)card_buffer + 0x4;
-    fn_80008BA8((void *)&lbl_1_bss_8B3A0.unk_9F, (void *)serialized_data, 0x4);
-    fn_80008BA8((void *)&lbl_1_bss_8B3A0.unk_8C, (void *)(serialized_data + 0x4), 0x6);
-    fn_80008BA8((void *)((u8 *)&lbl_1_bss_8B3A0 + 0xC), (void *)(serialized_data + 0xA), 0x80);
+    fn_80008BA8((void *)lbl_1_bss_8B3A0.level, (void *)serialized_data, 0x4);
+    fn_80008BA8((void *)&lbl_1_bss_8B3A0.group, (void *)(serialized_data + 0x4), 0x6);
+    fn_80008BA8((void *)lbl_1_bss_8B3A0.players, (void *)(serialized_data + 0xA), 0x80);
 
     if ((u32)(serialized_data + 0x8A -
               ((u8 *)lbl_1_bss_718C0.unk_0 + 0x4)) != 0x8A) {
@@ -15210,9 +14878,9 @@ u32 fn_1_C3688(void) {
 void fn_1_C36EC(void) {
     u8 *serialized_data = &lbl_1_bss_718C0.unk_0->unk_4;
 
-    fn_80008BA8((void *)serialized_data, (void *)&lbl_1_bss_8B3A0.unk_9F, 4);
-    fn_80008BA8((void *)(serialized_data + 4), (void *)&lbl_1_bss_8B3A0.unk_8C, 6);
-    fn_80008BA8((void *)(serialized_data + 0xA), (void *)((u8 *)&lbl_1_bss_8B3A0 + 0xC), 0x80);
+    fn_80008BA8((void *)serialized_data, (void *)lbl_1_bss_8B3A0.level, 4);
+    fn_80008BA8((void *)(serialized_data + 4), (void *)&lbl_1_bss_8B3A0.group, 6);
+    fn_80008BA8((void *)(serialized_data + 0xA), (void *)lbl_1_bss_8B3A0.players, 0x80);
 
     if ((u32)(serialized_data + 0x8A -
               ((u8 *)lbl_1_bss_718C0.unk_0 + 4)) != 0x8A) {

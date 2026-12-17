@@ -24,7 +24,7 @@ All 7 remaining data units are hand-owned, typed data-only TUs (zero generated `
 ## Open R5–R7 items
 
 - **R5 (`unk_views`: 1):** `src/rel/main_rel/memcard.c:10237` (`fn_1_B40C0`); removing the cast shrinks `fn_1_B40C0` by 8 bytes due to MWCC CSE.
-- **R5 (`offset_views`: 2,719, `ptr_to_int`: 147, REL game code; measured 2026-12-17):** `unk_views`/`addr_to_int` only
+- **R5 (`offset_views`: 2,447, `ptr_to_int`: 139, REL game code; measured 2026-12-17, first count 2,719):** `unk_views`/`addr_to_int` only
   caught two spellings. Dereferences of a cast at a constant offset (`*(u32 *)(sound + 0x38)`, `*(f32 *)((u8 *)obj + 8)`)
   are layouts not typed yet, and many hold pointers in `u32`, which a port to another pointer size cannot keep. Largest:
   memcard.c, coli_b.c, effect.c, accessory.c, rob.c, bg_cas_d.c, effect_car.c, sel_static_disp.c. Some sites are
@@ -53,6 +53,17 @@ All 7 remaining data units are hand-owned, typed data-only TUs (zero generated `
   clones into `FontDrawPacket` (field-name maps) is the next interface step. When a header change breaks the current
   file, `tryfile.py --vs-build` compares against the built objects; for sel/record.c it reports a GFZJ01 difference
   even for a no-op candidate (devprobe's region flags differ from that unit's real JP flags), so trust the build.
+  Then four interface objects, one hand-owned header each in `include/game/`: `game_main.h` (game_main.c's shared
+  scalars, 71 users), `pad_state.h` (the merged pad block is a fifth `GamePad`, 18 users), `sound_streams.h`
+  (`SoundStreams`, 19 users) and `race_select.h` (`RaceSelect` `lbl_1_bss_8B3A0`, 0x14C bytes, 26 files, some 80 private
+  struct views). The last one used `tools/consolidate/unify_views.py SYMBOL OWNED.h NAME OUTDIR FILES`: it resolves
+  every private view to an offset and writes the owned member at that offset, so differing names do not matter, and
+  drops the structs nothing names any more; `unify_scalar.py` does the same for scalars.
+  Address shapes retail fixes in sel.c/sel_b.c: an s16 at `courses[i] + 0x14` read through `(u8 *)courses + i * 0x94 +
+  0x14` (`addi; lhax`) is not reproduced by `courses[i].unk_14` (`add; lha 0x14`) in fn_10_C258, fn_10_C274,
+  fn_10_E034 and fn_10_13ECC, which keep the byte form; `player = &players[port]; player->car = 6` gives the
+  `add; sth 0xE` that `players[port].car = 6` (`sthx`) does not. Left there: `SelTbl`/`item` byte walks of one
+  `RaceSelectCourse` and `MachineMenuSlot` strides in sel_static.c.
 - **R6 (`devices`: 45, `lost_code`: 39 stripped-function stand-ins that are not devices (docs/ASM_POLICY.md 3a, owner 2026-12-17), `pragma_setters`: 17 non-SDK):** all 17 non-SDK pragmas audited on shipped MWCC compilers (6 CRI ADX, 2 CRI Sofdec, 3 DOL AV/THP, 6 `main_rel`); remaining devices are CRI ADX compiler-diff workarounds, and documented scheduling/regalloc sites.
 - **R7 (naming & interfaces):** 4,977 of 7,384 functions still `fn_` named (`fn_named` in `tools/scope_metrics.py`); name a collapsed file with `tools/consolidate/name_bundle.py FILE`, apply with `fzgx rename --map MAP` then `tools/consolidate/rename_regions.py MAP`; pasted `/* begin ... */` header blocks in `src/` are now at 0.
 

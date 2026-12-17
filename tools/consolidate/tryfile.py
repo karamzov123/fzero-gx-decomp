@@ -45,6 +45,7 @@ def main(argv):
         if '--vs-build' in argv:
             rel = key[len('build/GFZE01/'):] if key.startswith('build/') else key
             objs = [pathlib.Path(f'build/{v}') / pathlib.Path(rel).with_suffix('.o') for v in regions]
+            objs = [o if o.exists() else pathlib.Path(str(o).replace('/gen/', '/src/', 1)) for o in objs]
             if not all(o.exists() for o in objs): print('NO BUILT OBJECT', [str(o) for o in objs if not o.exists()]); return 2
             a = [o.read_bytes() for o in objs]
             if None not in b:

@@ -98,7 +98,7 @@ struct BgEntry {
 typedef struct BgEntry BgEntry;
 
 /* fn_1_107C74 */
-typedef void (*BgEntryFn)(BgEntry *);
+typedef void (*BgEntryFn)(struct BgEntry *);
 
 
 
@@ -615,33 +615,7 @@ struct Accessory {
 };
 
 
-/* fn_1_10BA00 */
-typedef struct Sig_fn_80015EE8_Fn80015EE8Out {
-    f32 f0;
-    f32 f1;
-    f32 f2;
-    f32 f3;
-    f32 f4;
-    f32 f5;
-    f32 f6;
-    f32 f7;
-    f32 f8;
-    f32 f9;
-    f32 f10;
-    f32 f11;
-    f32 f12;
-    f32 f13;
-    f32 f14;
-    f32 f15;
-} Sig_fn_80015EE8_Fn80015EE8Out;
 
-
-
-/* fn_1_10BA00 */
-struct fn_1_129D9C_system {
-    u8 pad_0[0x2C];
-    f32 unk_2C;
-};
 
 /* fn_1_10BA00 */
 typedef struct Edge10C4E4 {
@@ -978,116 +952,6 @@ typedef struct { u8 flags; u8 pad[7]; u32 index; Owner_110478 *owner;
 
 
 
-/* fn_1_112F40 */
-typedef struct {
-    f32 unk_0;  // 1 loads, 4 stores
-    u8 pad_4[0xC];
-} Obj_1_bss_89770_L;
-
-
-
-
-
-
-
-
-
-/* fn_1_112F40 */
-typedef struct {
-    u8 unk_0;  // 2 loads, 3 stores
-    u8 pad_1[0x3];
-    f32 unk_4;  // 2 loads, 3 stores
-    f32 unk_8;  // 2 loads, 3 stores
-    u8 unk_C;  // 2 loads, 3 stores
-    u8 unk_D;  // 2 loads, 3 stores
-    u8 unk_E;  // 2 loads, 3 stores
-    u8 unk_F;  // 3 loads, 3 stores
-    u8 pad_10[0x1C];
-} Obj_1_bss_6D7F4;
-
-/* fn_1_112F40 */
-typedef struct {
-    u8 unk_0;  // 2 loads, 2 stores
-    u8 pad_1[0x3];
-    f32 unk_4;  // 3 loads, 2 stores
-    f32 unk_8;  // 3 loads, 2 stores
-    u8 unk_C;  // 3 loads, 2 stores
-    u8 unk_D;  // 2 loads, 1 stores
-    u8 unk_E;  // 2 loads, 1 stores
-    u8 unk_F;  // 2 loads, 0 stores
-    u32 unk_10;  // 3 loads, 1 stores
-    u32 unk_14;  // 1 loads, 1 stores
-    u8 pad_18[0x120];
-} Obj_1_bss_6D620;
-
-/* fn_1_112F40 */
-typedef struct {
-    u8 pad_0[0x14c];
-    Vec3 pos;
-    u8 pad_158[0x200 - 0x158];
-    f32 unk_200;
-} Fn183D28Body;
-
-/* fn_1_112F40 */
-typedef struct {
-    u8 pad_0[0x8];
-    Vec3 dir;
-    f32 radius;
-} Fn183D28Target;
-
-/* fn_1_112F40 */
-typedef struct {
-    s16 limit;
-    s16 pad_2;
-    Fn183D28Target **target;
-    u8 pad_8[4];
-} Fn183D28Entry;
-
-/* fn_1_112F40 */
-typedef struct {
-    u8 pad_0[0x8];
-    Fn183D28Target **target;
-} Fn183D28Slot;
-
-/* fn_1_112F40 */
-typedef struct {
-    u8 pad_0[0x344];
-    Fn183D28Slot *slots[1];
-} Fn183D28Alt;
-
-/* fn_1_112F40 */
-typedef struct {
-    u8 pad_0[0x320];
-    s16 index;
-    u8 pad_322[0xa];
-    Fn183D28Body *body;
-    Fn183D28Entry entries[6];
-    u8 pad_378[0x18];
-    u32 flags;
-    u8 pad_394[0xc];
-    Fn183D28Alt *alt;
-} Fn183D28Car;
-
-
-/* fn_1_112F40 */
-typedef struct {
-    u8 pad_0[0x3ba];
-    s16 state;
-    u8 pad_3BC[0x84];
-} CarTestCar;
-
-
-
-
-
-/* fn_1_112F40 */
-typedef struct { u8 p0[8]; u8 *base; } Inner;
-
-/* fn_1_112F40 */
-typedef struct { u8 flags; u8 pad[0xF]; Vec3 pos; f32 w; u8 rest[0x44 - 0x20]; } Ent;
-
-/* fn_1_112F40 */
-typedef struct { u8 p0[0xC]; struct { u8 p[0x150]; Inner *in; } *c; u8 p1[0x8]; u32 count; u8 p2[0x8]; Ent *ents; } Obj;
 
 
 
@@ -1111,8 +975,17 @@ typedef struct { u8 p0[0xC]; struct { u8 p[0x150]; Inner *in; } *c; u8 p1[0x8]; 
 
 
 
-/* fn_1_112F40 */
-typedef struct { u8 p0[0xC]; struct { u8 p[0x150]; Inner *in; } *c; u8 p1[0x8]; u32 count; u8 p2[0x8]; Ent *ents; } fn_1_108A90_Obj;
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -2016,18 +1889,7 @@ typedef struct {
 
 
 
-/* CheckDisp */
-typedef struct {
-    u8 pad_0[0x104];
-    u16 angle;   /* 0x104 */
-    u8 pad_106[2];
-    f32 height;  /* 0x108 */
-} Car_12907C;
 
-
-
-/* CheckDisp */
-struct E30 { u8 pad[0x30]; };
 
 
 
@@ -2429,7 +2291,7 @@ void fn_1_107930(fn_1_107930_Object *arg) {
     fn_1_107930_Entry *e2;
     void *node;
     fn_1_107930_Entry *e;
-    Obj_1_bss_8B3A0 *state;
+    RaceSelect *state;
     s32 skip;
     u32 *p;
     u32 n;
@@ -2516,7 +2378,7 @@ void fn_1_107C74(BgOwner *owner) {
     u32 j;
     u32 i;
     u32 k;
-    BgEntry *entry;
+    struct BgEntry *entry;
     u8 *model;
     BgRange *range;
     Vec3 b;

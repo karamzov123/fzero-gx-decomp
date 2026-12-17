@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/race_select.h"
 #include "rel/main_rel/camera_view.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -180,7 +181,6 @@ extern SaveData lbl_1_bss_7F0C0;
 extern CourseResult lbl_1_bss_5138;
 #include "game/system_cursor.h"
 extern char lbl_1_bss_198[][0x40];
-extern u8 lbl_1_bss_8B3A0[];
 extern u8 lbl_1_bss_8B5F0;
 extern u8 lbl_1_bss_8B5F1;
 #include "game/sound_streams.h"
@@ -4868,7 +4868,7 @@ void fn_7_72C(void) {
 #else
             } else if (PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].pressed.buttons, 9)) {
 #endif
-                *(u32 *)(lbl_1_bss_8B3A0 + 0x94) = 0;
+                lbl_1_bss_8B3A0.flags = 0;
                 lbl_7_bss_4 = 0x20;
                 fn_1_4A00(0, 0x1E, lbl_7_bss_1C);
                 lbl_7_data_12E78 = 4;
@@ -5110,7 +5110,7 @@ void fn_7_1398(void) {
 
 /* fzgx:begin fn_7_13CC */
 void fn_7_13CC(void) {
-    *(u32 *)(lbl_1_bss_8B3A0 + 0x94) = 0x2000000;
+    lbl_1_bss_8B3A0.flags = 0x2000000;
     lbl_7_bss_10->mode = 139;
     lbl_1_bss_968 = 1;
 }

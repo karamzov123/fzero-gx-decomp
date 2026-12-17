@@ -510,33 +510,8 @@ f32 value1;
 f32 value2;
 } Sig_fn_8006F78C_Fn8006F78CData;
 
-/* _prologue */
-struct fn_1_D0E74_lbl_1_rodata_6080 {
-    f64 unk_0;
-};
-
 
 /* _prologue */
-struct Sig_GXPeekZ_GXPeekZ_Arg2 {
-    u32 unk_0;
-};
-
-/* _prologue */
-
-/* _prologue */
-typedef struct {
-    u32 flags;
-    s32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-} LoadEntry;
-
-/* _prologue */
-typedef struct {
-    u32 unk_0;
-    u8 pad_4[0x48];
-    LoadEntry entry;
-} LoadResult;
 
 
 
@@ -570,12 +545,6 @@ typedef struct Fn1C6ED4Enemy {
     Fn1C6ED4Data *data;
 } Fn1C6ED4Enemy;
 
-
-/* fn_1_C7224 */
-typedef struct {
-    u8 padding[0x94];
-    u32 flags;
-} Fn1C7224State;
 
 /* fn_1_C742C */
 typedef signed char s8;
@@ -1122,7 +1091,7 @@ void fn_1_C6F8C(void) {
 	if ((((u32 *)&lbl_1_data_3D544)[0] >> 31) && camera_get_flags() == 0 && lbl_1_bss_3C30.unk_8 < 2) {
 		u8 kind = fn_1_D2D48();
 
-		if ((lbl_1_bss_8B3A0.unk_94 & 0x40000000) == 0) {
+		if ((lbl_1_bss_8B3A0.flags & 0x40000000) == 0) {
 			msgA = lbl_1_rodata_59C0;
 			fn_1_C8294((const EnemyCtrlEntry *)&msgA, kind, 1);
 		} else {
@@ -1137,7 +1106,7 @@ void fn_1_C6F8C(void) {
 		fn_1_52070(0x140);
 	}
 
-	if (lbl_1_bss_8B3A0.unk_94 & 0x40000000) {
+	if (lbl_1_bss_8B3A0.flags & 0x40000000) {
 		s32 v;
 		s32 t;
 		s32 q;
@@ -1165,10 +1134,10 @@ void fn_1_C7224(void) {
     }
 
     if (fn_1_485A8(0x94) != 0) {
-        if (((Fn1C7224State *)&lbl_1_bss_8B3A0)->flags & 0x40000000) {
+        if (lbl_1_bss_8B3A0.flags & 0x40000000) {
             fn_1_C771C();
         } else if (fn_1_58C4() == 1) {
-            if (!(((Fn1C7224State *)&lbl_1_bss_8B3A0)->flags & 0x40000000)) {
+            if (!(lbl_1_bss_8B3A0.flags & 0x40000000)) {
                 fn_1_C72D4();
             } else {
                 fn_1_C771C();

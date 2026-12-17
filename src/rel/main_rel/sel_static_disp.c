@@ -1372,8 +1372,8 @@ void fn_1_13198C(s16 idx, void *a1, void *a2, EntryObj *a3, EntryObj *a4, s32 mo
     EntryObj *p;
     s16 i;
 
-    e = lbl_1_bss_8B3A0.unk_C[idx].unk_2;
-    if (lbl_1_bss_8B3A0.unk_94 & 0x80000000u) {
+    e = lbl_1_bss_8B3A0.players[idx].car;
+    if (lbl_1_bss_8B3A0.flags & 0x80000000u) {
         return;
     }
 
@@ -1398,7 +1398,7 @@ void fn_1_13198C(s16 idx, void *a1, void *a2, EntryObj *a3, EntryObj *a4, s32 mo
     lbl_8006DB74(buf);
 
     for (v = 0; v < 8; v++) {
-        if (lbl_1_bss_8B3A0.unk_C[idx].unk_8 & (1 << v)) {
+        if (lbl_1_bss_8B3A0.players[idx].unk_8 & (1 << v)) {
             break;
         }
     }
@@ -1478,13 +1478,6 @@ typedef struct fn_1_568F8_Data {
 extern void fn_1_870BC(fn_1_568F8_Data *, s8, fn_1_568F8_Data *, s32, u8, f32);
 
 
-struct fn_1_131C08_lbl_1_bss_8B3A0_0_E32 {
-    u8 pad_0[0xE];
-    s16 unk_E;
-    u8 pad_10[4];
-    u8 unk_14;
-    u8 pad_15[0xB];
-};
 struct fn_1_131C08_Arg0 {
     s16 unk_0;
     u8 pad_2[0xA];
@@ -1534,7 +1527,7 @@ static inline void fn_1_131C08_update(u32 index, s32 active)
 
 s32 fn_1_131C08(struct fn_1_131C08_Arg0 *arg0, f32 arg1)
 {
-    Obj_1_bss_8B3A0 *p_lbl_1_bss_8B3A0;
+    RaceSelect *p_lbl_1_bss_8B3A0;
     s16 v0;
     s16 v7;
     s32 v2;
@@ -1557,18 +1550,18 @@ s32 fn_1_131C08(struct fn_1_131C08_Arg0 *arg0, f32 arg1)
     u8 bits;
 
     v0 = arg0->unk_0;
-    v7 = ((struct fn_1_131C08_lbl_1_bss_8B3A0_0_E32 *)&lbl_1_bss_8B3A0)[v0].unk_E;
+    v7 = lbl_1_bss_8B3A0.players[v0].car;
     v2 = arg0->unk_50[v0];
     v6 = 0;
     while (v6 < 8) {
-        bits = ((struct fn_1_131C08_lbl_1_bss_8B3A0_0_E32 *)&lbl_1_bss_8B3A0)[v0].unk_14;
+        bits = lbl_1_bss_8B3A0.players[v0].unk_8;
         if (bits & (bit << v6)) {
             break;
         }
         v6++;
     }
-    p_lbl_1_bss_8B3A0 = (Obj_1_bss_8B3A0 *)&lbl_1_bss_8B3A0;
-    if ((p_lbl_1_bss_8B3A0->unk_94 & 0x40000000) && !(u8)fn_1_D6698()) {
+    p_lbl_1_bss_8B3A0 = &lbl_1_bss_8B3A0;
+    if ((p_lbl_1_bss_8B3A0->flags & 0x40000000) && !(u8)fn_1_D6698()) {
         if (arg0->unk_64 != (u8)fn_1_D66B0()) {
             fn_1_D66F8(arg0->unk_64, &loc_9, &loc_8);
             if ((s8)loc_9 != -1) {
@@ -1577,19 +1570,19 @@ s32 fn_1_131C08(struct fn_1_131C08_Arg0 *arg0, f32 arg1)
             }
         }
     }
-    if (p_lbl_1_bss_8B3A0->unk_94 & 0x80000000) return 0;
+    if (p_lbl_1_bss_8B3A0->flags & 0x80000000) return 0;
     if (v7 == -1) return 0;
     fn_8006F038(&arg0->unk_38, &arg0->unk_44, 0);
     lbl_8006DCDC();
     fn_1_F7870(&lbl_1_data_1E5C0);
-    if ((p_lbl_1_bss_8B3A0->unk_94 & 0x40000000) && !(u8)fn_1_D6698()) {
+    if ((p_lbl_1_bss_8B3A0->flags & 0x40000000) && !(u8)fn_1_D6698()) {
         v12 = arg0->unk_64;
         v13 = 0;
         if (v12 == (u8)fn_1_D66B0()) {
             s16 active;
             if (lbl_1_bss_960 == 1) {
                 s32 activeOffset = lbl_1_bss_962 * 0x94;
-                u8 *activeData = (u8 *)lbl_1_bss_8B3A0.unk_A4;
+                u8 *activeData = (u8 *)lbl_1_bss_8B3A0.courses;
                 activeData += activeOffset;
                 active = *(s16 *)(activeData - 0x7F4);
             } else {
@@ -1603,7 +1596,7 @@ s32 fn_1_131C08(struct fn_1_131C08_Arg0 *arg0, f32 arg1)
         v12 = v0;
         if (lbl_1_bss_960 == 1) {
             s32 activeOffset = lbl_1_bss_962 * 0x94;
-            u8 *activeData = (u8 *)lbl_1_bss_8B3A0.unk_A4;
+            u8 *activeData = (u8 *)lbl_1_bss_8B3A0.courses;
             u8 *activeAddress = activeData + activeOffset;
             activeAddress += v0 * 0x1C;
             active = *(s16 *)(activeAddress - 0x7F4);
@@ -1630,7 +1623,7 @@ s32 fn_1_131C08(struct fn_1_131C08_Arg0 *arg0, f32 arg1)
         index = v7 - 0x29;
         entry = fn_1_12F118();
         if (entry == fn_1_36AD0()) {
-            if ((p_lbl_1_bss_8B3A0->unk_94 & 0x40000000)) {
+            if ((p_lbl_1_bss_8B3A0->flags & 0x40000000)) {
                 if ((u8)fn_1_D6698()) index = v0;
                 else index = fn_1_D66B8(arg0->unk_64);
             } else index = v0;
@@ -1659,7 +1652,7 @@ s32 fn_1_131C08(struct fn_1_131C08_Arg0 *arg0, f32 arg1)
         entry = pool + v0 * 0x81C0;
         if (!(*(u32 *)entry & 0x80000000)) return 0;
         if (lbl_1_bss_962 == 0x10 || lbl_1_bss_962 == 0x12) {
-            if (lbl_1_bss_962 == 0x10 && lbl_1_bss_8B3A0.unk_0 == 0) return 0;
+            if (lbl_1_bss_962 == 0x10 && lbl_1_bss_8B3A0.mode == 0) return 0;
             if (selected >= 8) return 0;
             if (entry[7] == 0) return 0;
             lbl_8006DFE8(matrix);
@@ -1679,7 +1672,7 @@ s32 fn_1_131C08(struct fn_1_131C08_Arg0 *arg0, f32 arg1)
                 flags = object->unk_C;
                 lbl_8006DFE8(matrix);
                 fn_80072558();
-                if (lbl_1_bss_8B3A0.unk_0 == 0) {
+                if (lbl_1_bss_8B3A0.mode == 0) {
                     target->unk_3BA = 1;
                 } else {
                     target->unk_390 &= ~0x200000;
@@ -1698,7 +1691,7 @@ s32 fn_1_131C08(struct fn_1_131C08_Arg0 *arg0, f32 arg1)
 }
 
 void fn_1_132488(void *arg0) {
-    if ((lbl_1_bss_8B3A0.unk_94 & 0x40000000) != 0) {
+    if ((lbl_1_bss_8B3A0.flags & 0x40000000) != 0) {
         fn_1_1324C4(arg0);
     } else {
         fn_1_132774(arg0);
@@ -1715,10 +1708,10 @@ void fn_1_1324C4(void *arg0) {
     s16 v1;
     s16 v2;
 
-    v0 = lbl_1_bss_8B3A0.unk_0 == 10;
+    v0 = lbl_1_bss_8B3A0.mode == 10;
     fn_1_13D02C();
     fn_1_49410();
-    if ((lbl_1_bss_8B3A0.unk_94 & 0x80000000) == 0) {
+    if ((lbl_1_bss_8B3A0.flags & 0x80000000) == 0) {
         fn_1_139F18(arg0);
         fn_1_139D60(arg0);
         if (v0 == 0) {
@@ -1737,14 +1730,14 @@ void fn_1_1324C4(void *arg0) {
         fn_1_132FB4();
         fn_1_13EA9C(arg0);
     }
-    if (lbl_1_bss_8B3A0.unk_A4->unk_19 != 0) {
+    if (lbl_1_bss_8B3A0.courses->unk_19 != 0) {
         fn_1_1380F0(((void **)lbl_1_data_418D4)[lbl_801A66B4]);
     } else {
         fn_1_1380F0((void *)fn_1_13F7F8(1, (s16)lbl_801A66B4));
     }
     fn_1_13B328(0x30800000, 0);
     v1 = fn_1_8623C();
-    v2 = lbl_1_bss_8B3A0.unk_C[lbl_1_bss_8B3A0.unk_9E].unk_2;
+    v2 = lbl_1_bss_8B3A0.players[lbl_1_bss_8B3A0.port].car;
     fn_1_134EE4(0, 1, 0, 0.0f);
     fn_1_135894(213, 366 - (lbl_801A66B4 == 5 ? 0 : (v2 > 40 ? 4 : 7)), 6, v2, 0, v1, 0, 1.0f, 1.0f);
     fn_1_136174(213, 355, 0.5f, 0.5f, 1, v2, (s16)lbl_801A66B4, v1, 0);
@@ -1776,7 +1769,7 @@ typedef struct {
 static const GXColor lbl_1_rodata_8654 = {0x00, 0x00, 0x00, 0xFF};
 
 void fn_1_132774(void *arg0) {
-    Obj_1_bss_8B3A0 *work;
+    RaceSelect *work;
     s16 slot;
     s16 row;
     s16 index;
@@ -1792,12 +1785,12 @@ void fn_1_132774(void *arg0) {
     fn_1_13D02C();
     fn_1_49410();
     work = &lbl_1_bss_8B3A0;
-    if (!(work->unk_94 & 0x80000000)) {
-        if (work->unk_94 & 0x20000000) {
-            *(s16 *)arg0 = work->unk_9E;
+    if (!(work->flags & 0x80000000)) {
+        if (work->flags & 0x20000000) {
+            *(s16 *)arg0 = work->port;
             fn_1_139F18(arg0);
             fn_1_139D60(arg0);
-        } else if (work->unk_94 & 0x40000) {
+        } else if (work->flags & 0x40000) {
             fn_1_13A460(arg0);
             fn_1_13A038(arg0);
         } else {
@@ -1824,24 +1817,24 @@ void fn_1_132774(void *arg0) {
     fn_1_134A4C();
     fn_1_1380F0((void *)fn_1_13F7F8(2, (s16)lbl_801A66B4));
 
-    if (work->unk_94 & 0x20000000) {
+    if (work->flags & 0x20000000) {
         if (lbl_1_bss_960 == 2) {
             fn_1_13ABA8(VERSION_SELECT(0x88000000, 0x84000000, 0x88000000));
         } else if (lbl_1_bss_960 == 9) {
             fn_1_13ABA8(VERSION_SELECT(0x08000000, 0x04000000, 0x08000000));
-        } else if (work->unk_94 & 0x02000000) {
+        } else if (work->flags & 0x02000000) {
             fn_1_13ABA8(VERSION_SELECT(0x28000000, 0x24000000, 0x28000000));
         } else {
             fn_1_13ABA8(VERSION_SELECT(0xA8000000, 0xA4000000, 0xA8000000));
         }
     }
 
-    if (work->unk_94 & 0x20000000) {
+    if (work->flags & 0x20000000) {
         s16 card;
 
-        sel = lbl_1_bss_8B3A0.unk_9E;
+        sel = lbl_1_bss_8B3A0.port;
         index = sel;
-        card = ((CardSlot *)&lbl_1_bss_8B3A0)[index].unk_E;
+        card = lbl_1_bss_8B3A0.players[index].car;
         fn_1_134EE4(0, 0, 0, 0.0f);
         fn_1_135894(0xE7, 0x16E - ((s32)lbl_801A66B4 == 5 ? 0 : (card > 0x28 ? 4 : 7)), 6, card, 0, *(s16 *)arg0, 0, 1.0f, 1.0f);
         fn_1_136174(0xE7, 0x163, 0.5f, 0.5f, 1, card, lbl_801A66B4, *(s16 *)arg0, 0);
@@ -1880,10 +1873,10 @@ void fn_1_132774(void *arg0) {
         fn_1_13354C(0x279, 0x42, 1);
         fn_1_133968();
 
-        if (work->unk_94 & 0x40000) {
+        if (work->flags & 0x40000) {
             fn_1_133A8C();
             for (row = 0, n = 0; row < 4; row++) {
-                s16 card = ((CardSlot *)&lbl_1_bss_8B3A0)[row].unk_E;
+                s16 card = lbl_1_bss_8B3A0.players[row].car;
                 if (card != -1) {
                     switch (n) {
                     case 0:
@@ -1904,7 +1897,7 @@ void fn_1_132774(void *arg0) {
             fn_1_1332FC(0x13C, 0x38, 0);
             fn_1_133BD8();
             for (slot = 0; slot < 4; slot++) {
-                s16 card = ((CardSlot *)&lbl_1_bss_8B3A0)[slot].unk_E;
+                s16 card = lbl_1_bss_8B3A0.players[slot].car;
                 pos = fn_1_141F94(slot);
                 if (card != -1) {
                     switch (pos) {
@@ -1937,13 +1930,13 @@ void fn_1_132774(void *arg0) {
         }
     }
 
-    if (lbl_1_bss_960 != 2 && !(work->unk_94 & 0x02000000)) {
+    if (lbl_1_bss_960 != 2 && !(work->flags & 0x02000000)) {
         s32 car;
         s16 time;
         s16 cur = lbl_1_bss_962;
 
-        car = lbl_1_bss_8B3A0.unk_0;
-        time = ((Rec94 *)((u8 *)lbl_1_bss_8B3A0.unk_A4 - 0x818))[cur].unk_14;
+        car = lbl_1_bss_8B3A0.mode;
+        time = ((Rec94 *)((u8 *)lbl_1_bss_8B3A0.courses - 0x818))[cur].unk_14;
         count = 0x9E;
         if ((s16)car == 0) {
             if (lbl_1_bss_8B3A0.unk_4 == 4) {
@@ -1952,7 +1945,7 @@ void fn_1_132774(void *arg0) {
                 count = 0xAB;
             }
         }
-        if (time > 0 || (lbl_1_bss_8B3A0.unk_140 & 0x80000000)) {
+        if (time > 0 || (lbl_1_bss_8B3A0.flags_140 & 0x80000000)) {
             fn_1_13FB8C(0x140, 0xF0, 0x16D, count, car == 3, 0.005f);
             fn_1_14083C(0x140, 0xF0, 0x16D, count, 10, 0.01f, 1.0f);
         }
@@ -3062,7 +3055,7 @@ void fn_1_1363F0(s16 arg0, s32 arg1, s32 arg2) {
     fn_1_49410();
     fn_1_494DC(0x22);
     fn_1_496FC(265.0f, 399.0f);
-    index = lbl_1_bss_8B3A0.unk_C[(s16)lbl_1_bss_8B3A0.unk_9E].unk_2;
+    index = lbl_1_bss_8B3A0.players[(s16)lbl_1_bss_8B3A0.port].car;
     if (index >= 41) {
         base = fn_1_12F118();
         if (base == fn_1_36AD0()) {
@@ -3471,13 +3464,13 @@ void fn_1_1375C0(u32 arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4) {
     back.user = arg4;
     back.callback = (void (*)(void *, void *))fn_1_1392E0;
     fn_1_4F734((FontDrawPacket *)&back);
-    if (lbl_1_bss_8B3A0.unk_94 & 0x40000000) arg4 = 0;
+    if (lbl_1_bss_8B3A0.flags & 0x40000000) arg4 = 0;
     if (fn_1_139A3C((s16)arg4)) {
         pulse = 0.0f;
     } else {
         pulse = 0.4f + ((0.6f * (1.0f + lbl_8006D188((s32)((65536.0f * (lbl_801A66A0 % 60)) / 6.0e1f)))) / 2.0f);
     }
-    value = (&lbl_1_bss_8B3A0.unk_9F)[arg4];
+    value = lbl_1_bss_8B3A0.level[arg4];
     position = (arg1 + p->x) + 16.0f * (100 - value) / 100.0f + (p->w - 2.0f) * value / 100.0f;
     draw = *(PanelPacket *)&lbl_1_rodata_26F8;
     draw.id = 0x9A0B;
@@ -3547,7 +3540,7 @@ void fn_1_1375C0(u32 arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4) {
 }
 
 void fn_1_1380F0(void* arg0) {
-    fn_1_138144( (s32)(void*)(arg0), lbl_1_bss_8B3A0.unk_94 & 0x40000000);
+    fn_1_138144( (s32)(void*)(arg0), lbl_1_bss_8B3A0.flags & 0x40000000);
 }
 
 void fn_1_138120(void* arg0) {
@@ -3681,7 +3674,7 @@ void fn_1_138144(s32 arg0, s32 arg1) {
         p.y = 27.0f;
         p.z = 9.0e1f;
         *(GXColor *)&p.color = lbl_1_rodata_8B54;
-        if (lbl_1_bss_8B3A0.unk_94 & 0x40000000) {
+        if (lbl_1_bss_8B3A0.flags & 0x40000000) {
             p.sx = p.sx * (16.0f / fn_1_486C4(18));
         }
         p.sy = p.sy * (BAR_HEIGHT / fn_1_486C4(p.type));
@@ -3705,7 +3698,7 @@ void fn_1_138A04(s32 x, s32 y, s32 idx) {
     FontDrawPacket pkt;
 
     data = (const char *)&lbl_1_data_40F58;
-    kind = lbl_1_bss_8B3A0.unk_C[idx].unk_2;
+    kind = lbl_1_bss_8B3A0.players[idx].car;
     color = fn_1_141F94(idx);
 
     pkt = lbl_1_rodata_26F8;
@@ -3772,7 +3765,7 @@ void fn_1_138E44(s32 x, s32 y, s32 idx) {
     s16 v;
     FontDrawPacket p;
 
-    v = lbl_1_bss_8B3A0.unk_C[idx].unk_2;
+    v = lbl_1_bss_8B3A0.players[idx].car;
     t = fn_1_141F94(idx);
 
     p = lbl_1_rodata_26F8;
@@ -3843,7 +3836,7 @@ void fn_1_13923C(u32 arg0, u32 arg1) {
 }
 
 void fn_1_1392E0(Fn1392E0Arg0 *arg0, Fn1392E0Arg1 *arg1) {
-    Obj_1_bss_8B3A0 *base;
+    RaceSelect *base;
     u8 *ptr;
     s32 index;
     s32 offset;
@@ -3853,9 +3846,9 @@ void fn_1_1392E0(Fn1392E0Arg0 *arg0, Fn1392E0Arg1 *arg1) {
     base = &lbl_1_bss_8B3A0;
     ptr = (u8 *)base + 0x9F;
     value = ptr[index] / 1.0e2f;
-    offset = base->unk_C[index].unk_2;
+    offset = base->players[index].car;
 
-    if (base->unk_94 & 0x40000000) {
+    if (base->flags & 0x40000000) {
         if ((u8)fn_1_D6698() == 0) {
             s8 a;
             s8 b;
@@ -3911,7 +3904,7 @@ void fn_1_139440(f32 value, s32 x, s32 y, s32 w, s32 h, s16 machine, s16 index) 
     py = ys;
     pc = colors;
 #endif
-    if (lbl_1_bss_8B3A0.unk_94 & 0x40000000) {
+    if (lbl_1_bss_8B3A0.flags & 0x40000000) {
         slot = 0;
     }
     active = fn_1_139A3C(slot);
@@ -3934,7 +3927,7 @@ void fn_1_139440(f32 value, s32 x, s32 y, s32 w, s32 h, s16 machine, s16 index) 
         if (i % 10 == 0 || i == 749) {
             phase = 1.0f + 0.5f * (i / 7.5e2f) - (frame % 220) / 2.2e2f;
             phase = phase - fpscr_trunc(phase);
-            if (active != 0 && (frame - lbl_1_bss_8B3A0.unk_F0[slot] > i / 50 || (s32)lbl_1_bss_8B3A0.unk_100[slot] == 9)) {
+            if (active != 0 && (frame - lbl_1_bss_8B3A0.start_time[slot] > i / 50 || lbl_1_bss_8B3A0.unk_100[slot] == 9)) {
                 if (phase < 0.5f) {
                     GXColor first, second;
                     second = c3;
@@ -4001,16 +3994,16 @@ void fn_1_139440(f32 value, s32 x, s32 y, s32 w, s32 h, s16 machine, s16 index) 
 int fn_1_139A3C(s16 arg0) {
     s32 index = arg0;
 
-    if (lbl_1_bss_8B3A0.unk_F0[index] == 0) {
+    if (lbl_1_bss_8B3A0.start_time[index] == 0) {
         lbl_1_bss_8E3D0[index] = 0;
     }
 
-    if ((s32)lbl_1_bss_8B3A0.unk_100[index] == 7 &&
-        (s32)lbl_1_bss_8B3A0.unk_110[index] != 0) {
+    if (lbl_1_bss_8B3A0.unk_100[index] == 7 &&
+        lbl_1_bss_8B3A0.unk_110[index] != 0) {
         lbl_1_bss_8E3D0[index] = 1;
-    } else if ((s32)lbl_1_bss_8B3A0.unk_100[index] == 8 ||
-               (s32)lbl_1_bss_8B3A0.unk_100[index] == 9) {
-        if ((s32)lbl_1_bss_8B3A0.unk_110[index] == 0) {
+    } else if (lbl_1_bss_8B3A0.unk_100[index] == 8 ||
+               lbl_1_bss_8B3A0.unk_100[index] == 9) {
+        if (lbl_1_bss_8B3A0.unk_110[index] == 0) {
             lbl_1_bss_8E3D0[index] = 0;
         }
     }
@@ -4044,7 +4037,7 @@ void fn_1_139AEC(Arg0Struct *arg0) {
         sp8.scale_y *= 2.0f;
     }
 
-    if (!(lbl_1_bss_8B3A0.unk_94 & 0x40000000)) {
+    if (!(lbl_1_bss_8B3A0.flags & 0x40000000)) {
         return;
     }
 
@@ -4075,16 +4068,9 @@ void fn_1_139AEC(Arg0Struct *arg0) {
     }
 }
 
-/* 0x20-byte stride view of the state table at lbl_1_bss_8B3A0. */
-typedef struct {
-    u8 pad_0[0xE];
-    s16 unk_E;
-    u8 pad_10[0x10];
-} BssEntry20;
-
 
 void fn_1_139D60(StaticDispObj *self) {
-    BssEntry20 *entries = (BssEntry20 *)&lbl_1_bss_8B3A0;
+    RaceSelect *entries = &lbl_1_bss_8B3A0;
     s16 index;
     int offset;
     u8 values[0x58];
@@ -4093,7 +4079,7 @@ void fn_1_139D60(StaticDispObj *self) {
     int count;
 
     index = *(s16 *)self;
-    offset = entries[index].unk_E;
+    offset = entries->players[index].car;
     self->unk_38 = 0.5f;
     self->unk_3C = -4.5f;
     self->unk_40 = -17.5f;
@@ -4128,7 +4114,7 @@ void fn_1_139D60(StaticDispObj *self) {
     self->unk_64 = (u8)fn_1_D66B0();
     fn_1_8CED0(self->unk_20, 0x230, 0x190);
     ((f32 *)self->unk_20)[0x44 / 4] = 3.0e1f;
-    if ((lbl_1_bss_8B3A0.unk_94 & 0x40000000) != 0) {
+    if ((lbl_1_bss_8B3A0.flags & 0x40000000) != 0) {
         self->unk_64 = (u8)fn_1_D66B0();
     }
     fn_1_8D3F8(self->unk_20, values, fn_1_131C08, self);
@@ -4267,7 +4253,7 @@ void fn_1_13A038(Car *car)
     off = 0;
 
     for (; i < 4; i++) {
-        s16 kind = lbl_1_bss_8B3A0.unk_C[i].unk_2;
+        s16 kind = lbl_1_bss_8B3A0.players[i].car;
 
         if (kind == -1)
             continue;
@@ -4304,12 +4290,6 @@ void fn_1_13A038(Car *car)
     }
 }
 
-typedef struct fn_1_13A21C_Player {
-    u8 pad_0[0xE];
-    s16 character;
-    u8 pad_10[0x10];
-} fn_1_13A21C_Player;
-
 
 void fn_1_13A21C(fn_1_13A21C_Obj *obj) {
     FontDrawPacket packet;
@@ -4324,7 +4304,7 @@ void fn_1_13A21C(fn_1_13A21C_Obj *obj) {
     obj->unk_44 = 0.2f;
     obj->unk_4C = 0.0f;
     for (i = 0, offset = 0; i < 4; i++) {
-        character = ((fn_1_13A21C_Player *)&lbl_1_bss_8B3A0)[i].character;
+        character = lbl_1_bss_8B3A0.players[i].car;
         slot = fn_1_141F94((u8)i);
         if (character == -1) {
             continue;
@@ -4358,12 +4338,6 @@ void fn_1_13A21C(fn_1_13A21C_Obj *obj) {
 }
 
 
-struct fn_1_13A460_Ent {
-    u8 pad_0[0xE];
-    s16 unk_E;
-    u8 pad_10[0x10];
-};
-
 void fn_1_13A460(struct fn_1_13A460_Arg0 *arg0) {
     struct fn_1_13A460_Loc loc;
     s32 i;
@@ -4377,7 +4351,7 @@ void fn_1_13A460(struct fn_1_13A460_Arg0 *arg0) {
     arg0->unk_4C = 0.0f;
     row = 0;
     for (i = 0; i < 4; i++) {
-        s32 v = ((struct fn_1_13A460_Ent *)&lbl_1_bss_8B3A0)[i].unk_E;
+        s32 v = lbl_1_bss_8B3A0.players[i].car;
         if (v != -1) {
             arg0->unk_0 = i;
             loc = *(const struct fn_1_13A460_Loc *)&lbl_1_rodata_26F8;
@@ -4412,89 +4386,12 @@ typedef unsigned short u16;
 typedef float f32;
 
 
-typedef struct {
-u8 pad_0[0x19];
-u8 unk_19;
-} fn_1_13A654_Obj_1_bss_8B3A0_AtA4;
-typedef struct {
-s16 unk_0;
-u8 pad_2[0x2];
-s16 unk_4;
-u8 pad_6[0x2];
-s16 unk_8;
-u8 pad_A[0x4];
-s16 unk_E;
-u8 pad_10[0x4];
-u8 unk_14;
-u8 pad_15[0x19];
-s16 unk_2E;
-u8 pad_30[0x5C];
-s16 unk_8C;
-u8 pad_8E[0x2];
-s16 unk_90;
-s16 unk_92;
-u32 unk_94;
-u8 pad_98[0x6];
-u8 unk_9E;
-u8 unk_9F;
-u8 pad_A0[0x4];
-fn_1_13A654_Obj_1_bss_8B3A0_AtA4 *unk_A4;
-u8 pad_A8[0x8];
-s16 unk_B0;
-s16 unk_B2;
-u8 pad_B4[0xC];
-s16 unk_C0;
-s16 unk_C2;
-u8 pad_C4[0xC];
-s16 unk_D0;
-s16 unk_D2;
-u8 pad_D4[0xC];
-u32 unk_E0;
-u32 unk_E4;
-u32 unk_E8;
-u32 unk_EC;
-u32 unk_F0;
-u32 unk_F4;
-u32 unk_F8;
-u32 unk_FC;
-u32 unk_100;
-u32 unk_104;
-u32 unk_108;
-u32 unk_10C;
-u32 unk_110;
-u32 unk_114;
-u32 unk_118;
-u32 unk_11C;
-u32 unk_120;
-u32 unk_124;
-u8 unk_128;
-u8 unk_129;
-u8 pad_12A[0x2];
-s16 unk_12C;
-s16 unk_12E;
-s16 unk_130;
-s16 unk_132;
-s16 unk_134;
-s16 unk_136;
-s16 unk_138;
-s16 unk_13A;
-s16 unk_13C;
-u8 pad_13E[0x2];
-u32 unk_140;
-u8 pad_144[0x2];
-s16 unk_146;
-s16 unk_148;
-u8 pad_14A[0x2];
-} fn_1_13A654_Obj_1_bss_8B3A0;
-
 
 typedef struct {
 u8 unk_0;
 u8 pad_1[0x17];
 } fn_1_13A654_Obj_1_bss_8CA28;
 
-
-struct Elem { u8 pad_0[0xe]; s16 unk_E; u8 pad_10[0x10]; };
 
 
 struct fn_1_13A654_Copy88 { f32 a[22]; };
@@ -4513,7 +4410,7 @@ arg0->f[4] = 0.64f;
 arg0->f[5] = 0.0f;
 off = 0;
 for (; i < 4; i++) {
-s16 v = (((struct Elem *)&(*((fn_1_13A654_Obj_1_bss_8B3A0 *)&lbl_1_bss_8B3A0))))[i].unk_E;
+s16 v = lbl_1_bss_8B3A0.players[i].car;
 u8 k = fn_1_141F94((u8)i);
 if (v != -1) {
 arg0->index = i;
@@ -5213,7 +5110,7 @@ void fn_1_13C1A0(u8 *arg0) {
 #else
         sprintf(buf, lbl_1_data_41DE4, loc_B8.words[tempbyte][lbl_801A66B4]);
 #endif
-        fn_1_138144( (s32)(void*)(buf), lbl_1_bss_8B3A0.unk_94 & 0x40000000);
+        fn_1_138144( (s32)(void*)(buf), lbl_1_bss_8B3A0.flags & 0x40000000);
         return;
     }
     loc_8 = *(struct Copy88 *)&lbl_1_rodata_26F8;
@@ -5234,7 +5131,7 @@ void fn_1_13C1A0(u8 *arg0) {
     sprintf(buf, fn_1_13F7F8(0x13, idx),
             *(u32 *)(lbl_1_data_2BD54 + arg0[0] * 0x18 + idx * 4));
 #endif
-    fn_1_138144( (s32)(void*)(buf), lbl_1_bss_8B3A0.unk_94 & 0x40000000);
+    fn_1_138144( (s32)(void*)(buf), lbl_1_bss_8B3A0.flags & 0x40000000);
 }
 
 void fn_1_13C5EC(u8 arg0) {
@@ -5350,7 +5247,7 @@ void fn_1_13C5EC(u8 arg0) {
             }
         }
         idx = fn_1_12EF24(group, i);
-        if (lbl_1_bss_8B3A0.unk_8C == 0) {
+        if (lbl_1_bss_8B3A0.group == 0) {
             idx = lbl_1_bss_8B3A0.unk_90;
         }
         icon = lbl_1_data_2B144[lbl_1_data_2B0D4[idx]];
@@ -5426,7 +5323,7 @@ void fn_1_13D02C(void) {
     warning = lbl_1_rodata_8DA8;
     t3 = lbl_8006D188((s32)(65536.0f * (fn_1_12F258() % 60 % 120) / 120.0f));
     v20 = 0;
-    if ((lbl_1_bss_8B3A0.unk_94 & 0x40000000) != 0) {
+    if ((lbl_1_bss_8B3A0.flags & 0x40000000) != 0) {
         if (v0 > 99) {
             v13 = 9;
             v14 = 9;
@@ -6649,7 +6546,7 @@ char lbl_1_data_42100[] = "Master SPA";
 char lbl_1_data_4210C[] = "Master ITA";
 #endif
 
-static inline s16 fn_1_13FB8C_hidden(s16 row, Obj_1_bss_8B3A0 *state) {
+static inline s16 fn_1_13FB8C_hidden(s16 row, RaceSelect *state) {
     switch (row) {
     case 6: return 1;
     case 3: return 1;
@@ -6659,7 +6556,7 @@ static inline s16 fn_1_13FB8C_hidden(s16 row, Obj_1_bss_8B3A0 *state) {
     default: return 0;
     }
 }
-static inline s16 fn_1_13FB8C_hidden0(s16 row, Obj_1_bss_8B3A0 *state) {
+static inline s16 fn_1_13FB8C_hidden0(s16 row, RaceSelect *state) {
     switch (row) {
     case 4: return 1;
     case 6: if (state->unk_4 != 3) return 1; break;
@@ -6775,7 +6672,7 @@ void fn_1_13FB8C(u32 arg0, u32 arg1, s32 width, s32 height, s32 arg4, f32 arg5) 
     f32 half;
     f32 delta;
     u32 oldFont;
-    Obj_1_bss_8B3A0 *state;
+    RaceSelect *state;
     p_lbl_1_data_40F58 = (u8 *)&lbl_1_data_40F58;
     values = *(const PanelWords *)&lbl_1_rodata_8F40;
     labels = lbl_1_rodata_9018;
@@ -6787,14 +6684,14 @@ void fn_1_13FB8C(u32 arg0, u32 arg1, s32 width, s32 height, s32 arg4, f32 arg5) 
 #if VERSION != VERSION_JPN
     if ((s32)lbl_801A66B4 != 5) scale = 0.73333335f;
 #endif
-    if ((lbl_1_bss_8B3A0.unk_140 & 0x80000000) && (lbl_1_bss_8B3A0.unk_140 & 0x20)) {
-        half = lbl_1_bss_8B3A0.unk_148 / 2.0f;
-        if (lbl_1_bss_8B3A0.unk_140 & 2) {
-            alpha = PANEL_CLAMP(PANEL_MAX(lbl_1_bss_8B3A0.unk_146 - half, 0.0f) / half, 0.0f, 1.0f);
-        } else if (lbl_1_bss_8B3A0.unk_140 & 1) {
-            alpha = 1.0f - PANEL_CLAMP(lbl_1_bss_8B3A0.unk_146 / half, 0.0f, 1.0f);
+    if ((lbl_1_bss_8B3A0.flags_140 & 0x80000000) && (lbl_1_bss_8B3A0.flags_140 & 0x20)) {
+        half = lbl_1_bss_8B3A0.limit / 2.0f;
+        if (lbl_1_bss_8B3A0.flags_140 & 2) {
+            alpha = PANEL_CLAMP(PANEL_MAX(lbl_1_bss_8B3A0.value - half, 0.0f) / half, 0.0f, 1.0f);
+        } else if (lbl_1_bss_8B3A0.flags_140 & 1) {
+            alpha = 1.0f - PANEL_CLAMP(lbl_1_bss_8B3A0.value / half, 0.0f, 1.0f);
         }
-    } else if (lbl_1_bss_8B3A0.unk_0 == -1) {
+    } else if (lbl_1_bss_8B3A0.mode == -1) {
         return;
     }
     fn_1_49410();
@@ -6805,7 +6702,7 @@ void fn_1_13FB8C(u32 arg0, u32 arg1, s32 width, s32 height, s32 arg4, f32 arg5) 
     fn_1_495A0(alpha);
     fn_1_4954C(arg5);
     labelRow = labels.text;
-    state = (Obj_1_bss_8B3A0 *)&lbl_1_bss_8B3A0;
+    state = &lbl_1_bss_8B3A0;
     arrowOffset = 12.0f * scale;
     selectedAlpha = 0.5f * alpha;
     arrowLeft = (originX + 158) + arrowOffset;
@@ -6938,14 +6835,14 @@ void fn_1_14083C(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, f32 arg5, f32
     f32 fade;
 
     rate = 1.0f;
-    if (lbl_1_bss_8B3A0.unk_140 & 0x80000000) {
-        half = lbl_1_bss_8B3A0.unk_148 / 2.0f;
-        if (lbl_1_bss_8B3A0.unk_140 & 2) {
-            rate = stat_clamp(lbl_1_bss_8B3A0.unk_146 / half, 0.0f, 1.0f);
-        } else if (lbl_1_bss_8B3A0.unk_140 & 1) {
-            rate = 1.0f - CLAMP(MAXF(lbl_1_bss_8B3A0.unk_146 - half, 0.0f) / half);
+    if (lbl_1_bss_8B3A0.flags_140 & 0x80000000) {
+        half = lbl_1_bss_8B3A0.limit / 2.0f;
+        if (lbl_1_bss_8B3A0.flags_140 & 2) {
+            rate = stat_clamp(lbl_1_bss_8B3A0.value / half, 0.0f, 1.0f);
+        } else if (lbl_1_bss_8B3A0.flags_140 & 1) {
+            rate = 1.0f - CLAMP(MAXF(lbl_1_bss_8B3A0.value - half, 0.0f) / half);
         }
-    } else if (lbl_1_bss_8B3A0.unk_0 == -1) {
+    } else if (lbl_1_bss_8B3A0.mode == -1) {
         return;
     }
     packet = lbl_1_rodata_26F8;
@@ -7334,7 +7231,7 @@ void fn_1_141C10(u8 arg0) {
 
     flag = 0;
     blink = 0;
-    if ((lbl_1_bss_9F8[lbl_1_bss_8B3A0.unk_9E].pressed.buttons >> 4) & 1) {
+    if ((lbl_1_bss_9F8[lbl_1_bss_8B3A0.port].pressed.buttons >> 4) & 1) {
         lbl_1_bss_8E424 = lbl_801A66A0;
     }
     table = lbl_1_data_2B0D4;
@@ -7417,8 +7314,8 @@ u8 fn_1_141F94(u8 arg0) {
     if (index >= 4) {
         return 0;
     }
-    entry = (((fn_1_141F94_Entry *)&lbl_1_bss_8B3A0));
-    if ((((fn_1_141F94_Entry *)&lbl_1_bss_8B3A0))[(u8)arg0].value == -1) {
+    entry = ((fn_1_141F94_Entry *)&lbl_1_bss_8B3A0);
+    if (lbl_1_bss_8B3A0.players[(u8)arg0].car == -1) {
         return 0;
     }
     for (; (s32)index > 0; index--) {
@@ -7438,7 +7335,7 @@ typedef struct fn_1_142004_Entry {
 
 
 int fn_1_142004(u8 arg0) {
-    fn_1_142004_Entry *entry = (((fn_1_142004_Entry *)&lbl_1_bss_8B3A0));
+    fn_1_142004_Entry *entry = ((fn_1_142004_Entry *)&lbl_1_bss_8B3A0);
     s32 index = -1;
     s32 i;
 

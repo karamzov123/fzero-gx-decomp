@@ -4710,82 +4710,10 @@ void fn_1_E87FC(E87FCObj *obj) {
 /* fzgx-tu: fn_1_E8938 */
 #include "game/main_rel/phys_types.h"
 extern PhysScreenState lbl_1_bss_7AEB8;
-/* (*((fn_1_E8938_Obj_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)): .bss size 0x14C, referenced by 87 functions, shape {'object': 253} */
-/* object reached through ((fn_1_E8938_Obj_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)->unk_A4 */
 typedef struct {
 u8 pad_0[0x19];
 u8 unk_19; /* 1 loads, 0 stores */
 } fn_1_E8938_Obj_1_bss_8B3A0_AtA4;
-typedef struct {
-s16 unk_0; /* 12 loads, 2 stores */
-u8 pad_2[0x2];
-s16 unk_4; /* 13 loads, 0 stores */
-u8 pad_6[0x2];
-s16 unk_8; /* 7 loads, 2 stores */
-u8 pad_A[0x4];
-s16 unk_E; /* 24 loads, 0 stores */
-u8 pad_10[0x4];
-u8 unk_14; /* 7 loads, 2 stores */
-u8 pad_15[0x19];
-s16 unk_2E; /* 1 loads, 0 stores */
-u8 pad_30[0x5C];
-s16 unk_8C; /* 2 loads, 0 stores */
-u8 pad_8E[0x2];
-s16 unk_90; /* 15 loads, 0 stores */
-s16 unk_92; /* 1 loads, 0 stores */
-u32 unk_94; /* 60 loads, 3 stores */
-u8 pad_98[0x6];
-u8 unk_9E; /* 7 loads, 0 stores */
-u8 unk_9F; /* 8 loads, 3 stores */
-u8 pad_A0[0x4];
-fn_1_E8938_Obj_1_bss_8B3A0_AtA4 *unk_A4; /* 4 loads, 0 stores */
-u8 pad_A8[0x8];
-s16 unk_B0; /* 1 loads, 1 stores */
-s16 unk_B2; /* 1 loads, 1 stores */
-u8 pad_B4[0xC];
-s16 unk_C0; /* 2 loads, 4 stores */
-s16 unk_C2; /* 2 loads, 4 stores */
-u8 pad_C4[0xC];
-s16 unk_D0; /* 1 loads, 2 stores */
-s16 unk_D2; /* 1 loads, 2 stores */
-u8 pad_D4[0xC];
-u32 unk_E0; /* 0 loads, 2 stores */
-u32 unk_E4; /* 0 loads, 1 stores */
-u32 unk_E8; /* 0 loads, 1 stores */
-u32 unk_EC; /* 0 loads, 1 stores */
-u32 unk_F0; /* 2 loads, 2 stores */
-u32 unk_F4; /* 0 loads, 1 stores */
-u32 unk_F8; /* 0 loads, 1 stores */
-u32 unk_FC; /* 0 loads, 1 stores */
-u32 unk_100; /* 2 loads, 2 stores */
-u32 unk_104; /* 0 loads, 1 stores */
-u32 unk_108; /* 0 loads, 1 stores */
-u32 unk_10C; /* 0 loads, 1 stores */
-u32 unk_110; /* 2 loads, 2 stores */
-u32 unk_114; /* 0 loads, 1 stores */
-u32 unk_118; /* 0 loads, 1 stores */
-u32 unk_11C; /* 0 loads, 1 stores */
-u32 unk_120; /* 0 loads, 2 stores */
-u32 unk_124; /* 1 loads, 2 stores */
-u8 unk_128; /* 0 loads, 1 stores */
-u8 unk_129; /* 1 loads, 2 stores */
-u8 pad_12A[0x2];
-s16 unk_12C; /* 4 loads, 0 stores */
-s16 unk_12E; /* 1 loads, 0 stores */
-s16 unk_130; /* 1 loads, 0 stores */
-s16 unk_132; /* 1 loads, 0 stores */
-s16 unk_134; /* 1 loads, 0 stores */
-s16 unk_136; /* 1 loads, 0 stores */
-s16 unk_138; /* 1 loads, 0 stores */
-s16 unk_13A; /* 1 loads, 0 stores */
-s16 unk_13C; /* 1 loads, 0 stores */
-u8 pad_13E[0x2];
-u32 unk_140; /* 3 loads, 0 stores */
-u8 pad_144[0x2];
-s16 unk_146; /* 4 loads, 0 stores */
-s16 unk_148; /* 2 loads, 0 stores */
-u8 pad_14A[0x2];
-} fn_1_E8938_Obj_1_bss_8B3A0;
 /* ((fn_1_E8938_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0): .bss size 0x4, referenced by 77 functions, shape {'object': 259, 'pointer': 61} */
 typedef struct {
 u32 unk_0; /* 7 loads, 0 stores */
@@ -4959,7 +4887,7 @@ f32 depth;
 f32 f;
 p_lbl_1_bss_7AE88=(PhysTables *)&lbl_1_bss_7AE88;
 
-t0=((Sig_fn_1_24F10_Fn_1_24F10 *)fn_1_86254(((fn_1_E8938_Obj_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)->unk_9E));
+t0=((Sig_fn_1_24F10_Fn_1_24F10 *)fn_1_86254(lbl_1_bss_8B3A0.port));
 v0=0;
 v1=0;
 v2=t0;

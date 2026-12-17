@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "game/race_select.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/objput_api.h"
@@ -36,19 +37,6 @@ typedef struct BurnerSlot BurnerSlot;
 typedef struct Racer Racer;
 
 
-/* Layouts of objects other TUs own (copied from the generated module headers) */
-typedef struct {
-    u8 pad_0[0x4];
-    u32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-    u8 pad_10[0x18];
-} Obj_1_data_27DE0;
-typedef struct {
-    u8 pad_0[0x8];
-    u32 unk_8;
-} Obj_1_bss_38458_Target;
-
 /* _prologue */
 typedef struct Sig_ADXT_Pause_AdxSjdHandle Sig_ADXT_Pause_AdxSjdHandle;
 
@@ -75,21 +63,21 @@ typedef struct Sig_ADXT_Pause_SJ Sig_ADXT_Pause_SJ;
 
 /* _prologue */
 struct Sig_ADXT_Pause_SJ {
-    const Sig_ADXT_Pause_SJInterface *interface;
+    const struct Sig_ADXT_Pause_SJInterface *interface;
 };
 
 /* _prologue */
 struct Sig_ADXT_Pause_SJInterface {
     void *reserved[3];
-    void (*destroy)(Sig_ADXT_Pause_SJ *sj);
-    const void *(*get_uuid)(Sig_ADXT_Pause_SJ *sj);
-    void (*reset)(Sig_ADXT_Pause_SJ *sj);
-    void (*get_chunk)(Sig_ADXT_Pause_SJ *sj, int channel, int max_size, Sig_ADXT_Pause_SJCK *chunk);
-    void (*unget_chunk)(Sig_ADXT_Pause_SJ *sj, int channel, Sig_ADXT_Pause_SJCK *chunk);
-    void (*put_chunk)(Sig_ADXT_Pause_SJ *sj, int channel, Sig_ADXT_Pause_SJCK *chunk);
-    int (*get_num_data)(Sig_ADXT_Pause_SJ *sj, int channel);
-    int (*is_get_chunk)(Sig_ADXT_Pause_SJ *sj, int channel, int size, int *available);
-    void (*entry_error_func)(Sig_ADXT_Pause_SJ *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
+    void (*destroy)(struct Sig_ADXT_Pause_SJ *sj);
+    const void *(*get_uuid)(struct Sig_ADXT_Pause_SJ *sj);
+    void (*reset)(struct Sig_ADXT_Pause_SJ *sj);
+    void (*get_chunk)(struct Sig_ADXT_Pause_SJ *sj, int channel, int max_size, Sig_ADXT_Pause_SJCK *chunk);
+    void (*unget_chunk)(struct Sig_ADXT_Pause_SJ *sj, int channel, Sig_ADXT_Pause_SJCK *chunk);
+    void (*put_chunk)(struct Sig_ADXT_Pause_SJ *sj, int channel, Sig_ADXT_Pause_SJCK *chunk);
+    int (*get_num_data)(struct Sig_ADXT_Pause_SJ *sj, int channel);
+    int (*is_get_chunk)(struct Sig_ADXT_Pause_SJ *sj, int channel, int size, int *available);
+    void (*entry_error_func)(struct Sig_ADXT_Pause_SJ *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
 };
 
 /* _prologue */
@@ -97,69 +85,6 @@ typedef struct Sig_ADXT_Pause_ADX_AMP Sig_ADXT_Pause_ADX_AMP;
 
 /* _prologue */
 typedef struct Sig_ADXT_Pause_LSCObject Sig_ADXT_Pause_LSCObject;
-
-/* _prologue */
-typedef struct Sig_ADXT_Pause_ADXTHandle {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    Sig_ADXT_Pause_AdxSjdHandle *decoder;
-    Sig_ADXT_Pause_ADXStream *stream;
-    Sig_ADXT_Pause_AXRNAHandle *rna;
-    Sig_ADXT_Pause_SJ *stream_sj;
-    Sig_ADXT_Pause_SJ *input_sj;
-    Sig_ADXT_Pause_SJ *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    Sig_ADXT_Pause_ADX_AMP *amplifier;
-    Sig_ADXT_Pause_SJ *amplifier_input[2];
-    Sig_ADXT_Pause_SJ *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    Sig_ADXT_Pause_LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} Sig_ADXT_Pause_ADXTHandle;
 
 /* _prologue */
 typedef struct Sig_ADXT_Stop_AdxSjdHandle Sig_ADXT_Stop_AdxSjdHandle;
@@ -188,20 +113,20 @@ typedef struct Sig_ADXT_Stop_SJ Sig_ADXT_Stop_SJ;
 /* _prologue */
 struct Sig_ADXT_Stop_SJInterface {
     void *reserved[3];
-    void (*destroy)(Sig_ADXT_Stop_SJ *sj);
-    const void *(*get_uuid)(Sig_ADXT_Stop_SJ *sj);
-    void (*reset)(Sig_ADXT_Stop_SJ *sj);
-    void (*get_chunk)(Sig_ADXT_Stop_SJ *sj, int channel, int max_size, Sig_ADXT_Stop_SJCK *chunk);
-    void (*unget_chunk)(Sig_ADXT_Stop_SJ *sj, int channel, Sig_ADXT_Stop_SJCK *chunk);
-    void (*put_chunk)(Sig_ADXT_Stop_SJ *sj, int channel, Sig_ADXT_Stop_SJCK *chunk);
-    int (*get_num_data)(Sig_ADXT_Stop_SJ *sj, int channel);
-    int (*is_get_chunk)(Sig_ADXT_Stop_SJ *sj, int channel, int size, int *available);
-    void (*entry_error_func)(Sig_ADXT_Stop_SJ *sj, Sig_ADXT_Stop_SJErrorCallback callback, void *object);
+    void (*destroy)(struct Sig_ADXT_Stop_SJ *sj);
+    const void *(*get_uuid)(struct Sig_ADXT_Stop_SJ *sj);
+    void (*reset)(struct Sig_ADXT_Stop_SJ *sj);
+    void (*get_chunk)(struct Sig_ADXT_Stop_SJ *sj, int channel, int max_size, Sig_ADXT_Stop_SJCK *chunk);
+    void (*unget_chunk)(struct Sig_ADXT_Stop_SJ *sj, int channel, Sig_ADXT_Stop_SJCK *chunk);
+    void (*put_chunk)(struct Sig_ADXT_Stop_SJ *sj, int channel, Sig_ADXT_Stop_SJCK *chunk);
+    int (*get_num_data)(struct Sig_ADXT_Stop_SJ *sj, int channel);
+    int (*is_get_chunk)(struct Sig_ADXT_Stop_SJ *sj, int channel, int size, int *available);
+    void (*entry_error_func)(struct Sig_ADXT_Stop_SJ *sj, Sig_ADXT_Stop_SJErrorCallback callback, void *object);
 };
 
 /* _prologue */
 struct Sig_ADXT_Stop_SJ {
-    const Sig_ADXT_Stop_SJInterface *interface;
+    const struct Sig_ADXT_Stop_SJInterface *interface;
 };
 
 /* _prologue */
@@ -219,15 +144,6 @@ typedef struct Sig_ADXT_Stop_LSCObject Sig_ADXT_Stop_LSCObject;
 
 
 /* _prologue */
-typedef struct Node {
-    u32 unk_0;
-    u8 pad_4[0x8];
-    s32 count;
-    struct Node *children;
-    u8 pad_14[0x50 - 0x14];
-} Node;
-
-/* _prologue */
 typedef struct StcoliNode StcoliNode;
 
 /* _prologue */
@@ -235,23 +151,9 @@ struct StcoliNode {
     u32 flags;
     u8 pad[8];
     s32 count;
-    StcoliNode *items;
+    struct StcoliNode *items;
     u8 rest[0x3c];
 };
-
-/* _prologue */
-typedef struct StcoliVec {
-    u32 x;
-    u32 y;
-    u32 z;
-} StcoliVec;
-
-/* _prologue */
-typedef struct {
-    unsigned char pad0[0x0c];
-    int count;
-    void *entries;
-} Fn118F28Object;
 
 
 
@@ -281,7 +183,7 @@ extern GamePad lbl_1_bss_9F8[4];
 
 
 /* fn_1_2C97C */
-/* Racer: see Racer */
+/* Racer: see struct Racer */
 
 /* fn_1_2CBAC */
 typedef struct {
@@ -324,7 +226,7 @@ struct StcoliNode_fn_1_2D888 {
     u32 flags;
     u8 pad[8];
     s32 count;
-    StcoliNode_fn_1_2D888 *items;
+    struct StcoliNode_fn_1_2D888 *items;
     u8 rest[0x3c];
 };
 
@@ -421,7 +323,7 @@ typedef struct GameSlotTable {
 
 
 /* fn_1_2DE00 */
-/* Racer: see Racer */
+/* Racer: see struct Racer */
 
 /* fn_1_2DE00 */
 typedef struct GameRaceRecord {
@@ -465,7 +367,7 @@ struct StcoliNode_fn_1_2DF98 {
     u32 flags;
     u8 pad[8];
     s32 count;
-    StcoliNode_fn_1_2DF98 *items;
+    struct StcoliNode_fn_1_2DF98 *items;
     u8 rest[0x3c];
 };
 
@@ -501,7 +403,7 @@ struct StcoliNode_fn_1_2E1B8 {
     u32 flags;
     u8 pad[8];
     s32 count;
-    StcoliNode_fn_1_2E1B8 *items;
+    struct StcoliNode_fn_1_2E1B8 *items;
     u8 rest[0x3c];
 };
 
@@ -529,7 +431,7 @@ struct StcoliNode_fn_1_2E1B8 {
 
 
 /* fn_1_2E3B4 */
-/* Racer: see Racer */
+/* Racer: see struct Racer */
 
 
 
@@ -537,7 +439,7 @@ struct StcoliNode_fn_1_2E1B8 {
 /* GameRaceRecord: see GameRaceRecord */
 
 /* fn_1_2E928 */
-/* Racer: see Racer */
+/* Racer: see struct Racer */
 
 
 /* fn_1_2FAA0 */
@@ -554,21 +456,21 @@ typedef struct Sig_ADXT_Pause_SJ_np_fn_1_2FAA0 Sig_ADXT_Pause_SJ_np_fn_1_2FAA0;
 
 /* fn_1_2FAA0 */
 struct Sig_ADXT_Pause_SJ_np_fn_1_2FAA0 {
-    const Sig_ADXT_Pause_SJInterface_np_fn_1_2FAA0 *interface;
+    const struct Sig_ADXT_Pause_SJInterface_np_fn_1_2FAA0 *interface;
 };
 
 /* fn_1_2FAA0 */
 struct Sig_ADXT_Pause_SJInterface_np_fn_1_2FAA0 {
     void *reserved[3];
-    void (*destroy)(Sig_ADXT_Pause_SJ_np_fn_1_2FAA0 *sj);
-    const void *(*get_uuid)(Sig_ADXT_Pause_SJ_np_fn_1_2FAA0 *sj);
-    void (*reset)(Sig_ADXT_Pause_SJ_np_fn_1_2FAA0 *sj);
-    void (*get_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_2FAA0 *sj, int channel, int max_size, Sig_ADXT_Pause_SJCK_np_fn_1_2FAA0 *chunk);
-    void (*unget_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_2FAA0 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_2FAA0 *chunk);
-    void (*put_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_2FAA0 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_2FAA0 *chunk);
-    int (*get_num_data)(Sig_ADXT_Pause_SJ_np_fn_1_2FAA0 *sj, int channel);
-    int (*is_get_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_2FAA0 *sj, int channel, int size, int *available);
-    void (*entry_error_func)(Sig_ADXT_Pause_SJ_np_fn_1_2FAA0 *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
+    void (*destroy)(struct Sig_ADXT_Pause_SJ_np_fn_1_2FAA0 *sj);
+    const void *(*get_uuid)(struct Sig_ADXT_Pause_SJ_np_fn_1_2FAA0 *sj);
+    void (*reset)(struct Sig_ADXT_Pause_SJ_np_fn_1_2FAA0 *sj);
+    void (*get_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_2FAA0 *sj, int channel, int max_size, Sig_ADXT_Pause_SJCK_np_fn_1_2FAA0 *chunk);
+    void (*unget_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_2FAA0 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_2FAA0 *chunk);
+    void (*put_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_2FAA0 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_2FAA0 *chunk);
+    int (*get_num_data)(struct Sig_ADXT_Pause_SJ_np_fn_1_2FAA0 *sj, int channel);
+    int (*is_get_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_2FAA0 *sj, int channel, int size, int *available);
+    void (*entry_error_func)(struct Sig_ADXT_Pause_SJ_np_fn_1_2FAA0 *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
 };
 
 
@@ -587,20 +489,20 @@ typedef struct Sig_ADXT_Stop_SJ_np_fn_1_2FAA0 Sig_ADXT_Stop_SJ_np_fn_1_2FAA0;
 /* fn_1_2FAA0 */
 struct Sig_ADXT_Stop_SJInterface_np_fn_1_2FAA0 {
     void *reserved[3];
-    void (*destroy)(Sig_ADXT_Stop_SJ_np_fn_1_2FAA0 *sj);
-    const void *(*get_uuid)(Sig_ADXT_Stop_SJ_np_fn_1_2FAA0 *sj);
-    void (*reset)(Sig_ADXT_Stop_SJ_np_fn_1_2FAA0 *sj);
-    void (*get_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_2FAA0 *sj, int channel, int max_size, Sig_ADXT_Stop_SJCK_np_fn_1_2FAA0 *chunk);
-    void (*unget_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_2FAA0 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_2FAA0 *chunk);
-    void (*put_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_2FAA0 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_2FAA0 *chunk);
-    int (*get_num_data)(Sig_ADXT_Stop_SJ_np_fn_1_2FAA0 *sj, int channel);
-    int (*is_get_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_2FAA0 *sj, int channel, int size, int *available);
-    void (*entry_error_func)(Sig_ADXT_Stop_SJ_np_fn_1_2FAA0 *sj, Sig_ADXT_Stop_SJErrorCallback callback, void *object);
+    void (*destroy)(struct Sig_ADXT_Stop_SJ_np_fn_1_2FAA0 *sj);
+    const void *(*get_uuid)(struct Sig_ADXT_Stop_SJ_np_fn_1_2FAA0 *sj);
+    void (*reset)(struct Sig_ADXT_Stop_SJ_np_fn_1_2FAA0 *sj);
+    void (*get_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_2FAA0 *sj, int channel, int max_size, Sig_ADXT_Stop_SJCK_np_fn_1_2FAA0 *chunk);
+    void (*unget_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_2FAA0 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_2FAA0 *chunk);
+    void (*put_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_2FAA0 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_2FAA0 *chunk);
+    int (*get_num_data)(struct Sig_ADXT_Stop_SJ_np_fn_1_2FAA0 *sj, int channel);
+    int (*is_get_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_2FAA0 *sj, int channel, int size, int *available);
+    void (*entry_error_func)(struct Sig_ADXT_Stop_SJ_np_fn_1_2FAA0 *sj, Sig_ADXT_Stop_SJErrorCallback callback, void *object);
 };
 
 /* fn_1_2FAA0 */
 struct Sig_ADXT_Stop_SJ_np_fn_1_2FAA0 {
-    const Sig_ADXT_Stop_SJInterface_np_fn_1_2FAA0 *interface;
+    const struct Sig_ADXT_Stop_SJInterface_np_fn_1_2FAA0 *interface;
 };
 
 
@@ -724,10 +626,10 @@ typedef struct {
 
 
 /* fn_1_30054 */
-/* BurnerSlot: see BurnerSlot */
+/* BurnerSlot: see struct BurnerSlot */
 
 /* fn_1_3181C */
-/* Racer: see Racer */
+/* Racer: see struct Racer */
 
 /* fn_1_3181C */
 /* GameEntrant: see GameEntrant */
@@ -771,7 +673,7 @@ struct BurnerSlot {
     u8 s168;
     u8 pad_169[0x17];
 };
-/* BurnerSlot: see BurnerSlot */
+/* BurnerSlot: see struct BurnerSlot */
 
 
 
@@ -799,21 +701,21 @@ typedef struct Sig_ADXT_Pause_SJ_np_fn_1_32200 Sig_ADXT_Pause_SJ_np_fn_1_32200;
 
 /* fn_1_32200 */
 struct Sig_ADXT_Pause_SJ_np_fn_1_32200 {
-    const Sig_ADXT_Pause_SJInterface_np_fn_1_32200 *interface;
+    const struct Sig_ADXT_Pause_SJInterface_np_fn_1_32200 *interface;
 };
 
 /* fn_1_32200 */
 struct Sig_ADXT_Pause_SJInterface_np_fn_1_32200 {
     void *reserved[3];
-    void (*destroy)(Sig_ADXT_Pause_SJ_np_fn_1_32200 *sj);
-    const void *(*get_uuid)(Sig_ADXT_Pause_SJ_np_fn_1_32200 *sj);
-    void (*reset)(Sig_ADXT_Pause_SJ_np_fn_1_32200 *sj);
-    void (*get_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_32200 *sj, int channel, int max_size, Sig_ADXT_Pause_SJCK_np_fn_1_32200 *chunk);
-    void (*unget_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_32200 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_32200 *chunk);
-    void (*put_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_32200 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_32200 *chunk);
-    int (*get_num_data)(Sig_ADXT_Pause_SJ_np_fn_1_32200 *sj, int channel);
-    int (*is_get_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_32200 *sj, int channel, int size, int *available);
-    void (*entry_error_func)(Sig_ADXT_Pause_SJ_np_fn_1_32200 *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
+    void (*destroy)(struct Sig_ADXT_Pause_SJ_np_fn_1_32200 *sj);
+    const void *(*get_uuid)(struct Sig_ADXT_Pause_SJ_np_fn_1_32200 *sj);
+    void (*reset)(struct Sig_ADXT_Pause_SJ_np_fn_1_32200 *sj);
+    void (*get_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_32200 *sj, int channel, int max_size, Sig_ADXT_Pause_SJCK_np_fn_1_32200 *chunk);
+    void (*unget_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_32200 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_32200 *chunk);
+    void (*put_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_32200 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_32200 *chunk);
+    int (*get_num_data)(struct Sig_ADXT_Pause_SJ_np_fn_1_32200 *sj, int channel);
+    int (*is_get_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_32200 *sj, int channel, int size, int *available);
+    void (*entry_error_func)(struct Sig_ADXT_Pause_SJ_np_fn_1_32200 *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
 };
 
 
@@ -832,20 +734,20 @@ typedef struct Sig_ADXT_Stop_SJ_np_fn_1_32200 Sig_ADXT_Stop_SJ_np_fn_1_32200;
 /* fn_1_32200 */
 struct Sig_ADXT_Stop_SJInterface_np_fn_1_32200 {
     void *reserved[3];
-    void (*destroy)(Sig_ADXT_Stop_SJ_np_fn_1_32200 *sj);
-    const void *(*get_uuid)(Sig_ADXT_Stop_SJ_np_fn_1_32200 *sj);
-    void (*reset)(Sig_ADXT_Stop_SJ_np_fn_1_32200 *sj);
-    void (*get_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_32200 *sj, int channel, int max_size, Sig_ADXT_Stop_SJCK_np_fn_1_32200 *chunk);
-    void (*unget_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_32200 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_32200 *chunk);
-    void (*put_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_32200 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_32200 *chunk);
-    int (*get_num_data)(Sig_ADXT_Stop_SJ_np_fn_1_32200 *sj, int channel);
-    int (*is_get_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_32200 *sj, int channel, int size, int *available);
-    void (*entry_error_func)(Sig_ADXT_Stop_SJ_np_fn_1_32200 *sj, Sig_ADXT_Stop_SJErrorCallback callback, void *object);
+    void (*destroy)(struct Sig_ADXT_Stop_SJ_np_fn_1_32200 *sj);
+    const void *(*get_uuid)(struct Sig_ADXT_Stop_SJ_np_fn_1_32200 *sj);
+    void (*reset)(struct Sig_ADXT_Stop_SJ_np_fn_1_32200 *sj);
+    void (*get_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_32200 *sj, int channel, int max_size, Sig_ADXT_Stop_SJCK_np_fn_1_32200 *chunk);
+    void (*unget_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_32200 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_32200 *chunk);
+    void (*put_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_32200 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_32200 *chunk);
+    int (*get_num_data)(struct Sig_ADXT_Stop_SJ_np_fn_1_32200 *sj, int channel);
+    int (*is_get_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_32200 *sj, int channel, int size, int *available);
+    void (*entry_error_func)(struct Sig_ADXT_Stop_SJ_np_fn_1_32200 *sj, Sig_ADXT_Stop_SJErrorCallback callback, void *object);
 };
 
 /* fn_1_32200 */
 struct Sig_ADXT_Stop_SJ_np_fn_1_32200 {
-    const Sig_ADXT_Stop_SJInterface_np_fn_1_32200 *interface;
+    const struct Sig_ADXT_Stop_SJInterface_np_fn_1_32200 *interface;
 };
 
 
@@ -858,13 +760,13 @@ struct Sig_ADXT_Stop_SJ_np_fn_1_32200 {
 /* Obj3C30: see Obj3C30 */
 
 /* fn_1_32600 */
-/* Racer: see Racer */
+/* Racer: see struct Racer */
 
 /* fn_1_32600 */
 /* Obj3C30: see Obj3C30 */
 
 /* fn_1_327F8 */
-/* Racer: see Racer */
+/* Racer: see struct Racer */
 
 /* fn_1_327F8 */
 struct fn_1_327F8_lbl_1_bss_3C30 {
@@ -923,21 +825,21 @@ typedef struct Sig_ADXT_Pause_SJ_np_fn_1_331EC Sig_ADXT_Pause_SJ_np_fn_1_331EC;
 
 /* fn_1_331EC */
 struct Sig_ADXT_Pause_SJ_np_fn_1_331EC {
-    const Sig_ADXT_Pause_SJInterface_np_fn_1_331EC *interface;
+    const struct Sig_ADXT_Pause_SJInterface_np_fn_1_331EC *interface;
 };
 
 /* fn_1_331EC */
 struct Sig_ADXT_Pause_SJInterface_np_fn_1_331EC {
     void *reserved[3];
-    void (*destroy)(Sig_ADXT_Pause_SJ_np_fn_1_331EC *sj);
-    const void *(*get_uuid)(Sig_ADXT_Pause_SJ_np_fn_1_331EC *sj);
-    void (*reset)(Sig_ADXT_Pause_SJ_np_fn_1_331EC *sj);
-    void (*get_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_331EC *sj, int channel, int max_size, Sig_ADXT_Pause_SJCK_np_fn_1_331EC *chunk);
-    void (*unget_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_331EC *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_331EC *chunk);
-    void (*put_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_331EC *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_331EC *chunk);
-    int (*get_num_data)(Sig_ADXT_Pause_SJ_np_fn_1_331EC *sj, int channel);
-    int (*is_get_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_331EC *sj, int channel, int size, int *available);
-    void (*entry_error_func)(Sig_ADXT_Pause_SJ_np_fn_1_331EC *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
+    void (*destroy)(struct Sig_ADXT_Pause_SJ_np_fn_1_331EC *sj);
+    const void *(*get_uuid)(struct Sig_ADXT_Pause_SJ_np_fn_1_331EC *sj);
+    void (*reset)(struct Sig_ADXT_Pause_SJ_np_fn_1_331EC *sj);
+    void (*get_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_331EC *sj, int channel, int max_size, Sig_ADXT_Pause_SJCK_np_fn_1_331EC *chunk);
+    void (*unget_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_331EC *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_331EC *chunk);
+    void (*put_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_331EC *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_331EC *chunk);
+    int (*get_num_data)(struct Sig_ADXT_Pause_SJ_np_fn_1_331EC *sj, int channel);
+    int (*is_get_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_331EC *sj, int channel, int size, int *available);
+    void (*entry_error_func)(struct Sig_ADXT_Pause_SJ_np_fn_1_331EC *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
 };
 
 
@@ -956,20 +858,20 @@ typedef struct Sig_ADXT_Stop_SJ_np_fn_1_331EC Sig_ADXT_Stop_SJ_np_fn_1_331EC;
 /* fn_1_331EC */
 struct Sig_ADXT_Stop_SJInterface_np_fn_1_331EC {
     void *reserved[3];
-    void (*destroy)(Sig_ADXT_Stop_SJ_np_fn_1_331EC *sj);
-    const void *(*get_uuid)(Sig_ADXT_Stop_SJ_np_fn_1_331EC *sj);
-    void (*reset)(Sig_ADXT_Stop_SJ_np_fn_1_331EC *sj);
-    void (*get_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_331EC *sj, int channel, int max_size, Sig_ADXT_Stop_SJCK_np_fn_1_331EC *chunk);
-    void (*unget_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_331EC *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_331EC *chunk);
-    void (*put_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_331EC *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_331EC *chunk);
-    int (*get_num_data)(Sig_ADXT_Stop_SJ_np_fn_1_331EC *sj, int channel);
-    int (*is_get_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_331EC *sj, int channel, int size, int *available);
-    void (*entry_error_func)(Sig_ADXT_Stop_SJ_np_fn_1_331EC *sj, Sig_ADXT_Stop_SJErrorCallback callback, void *object);
+    void (*destroy)(struct Sig_ADXT_Stop_SJ_np_fn_1_331EC *sj);
+    const void *(*get_uuid)(struct Sig_ADXT_Stop_SJ_np_fn_1_331EC *sj);
+    void (*reset)(struct Sig_ADXT_Stop_SJ_np_fn_1_331EC *sj);
+    void (*get_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_331EC *sj, int channel, int max_size, Sig_ADXT_Stop_SJCK_np_fn_1_331EC *chunk);
+    void (*unget_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_331EC *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_331EC *chunk);
+    void (*put_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_331EC *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_331EC *chunk);
+    int (*get_num_data)(struct Sig_ADXT_Stop_SJ_np_fn_1_331EC *sj, int channel);
+    int (*is_get_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_331EC *sj, int channel, int size, int *available);
+    void (*entry_error_func)(struct Sig_ADXT_Stop_SJ_np_fn_1_331EC *sj, Sig_ADXT_Stop_SJErrorCallback callback, void *object);
 };
 
 /* fn_1_331EC */
 struct Sig_ADXT_Stop_SJ_np_fn_1_331EC {
-    const Sig_ADXT_Stop_SJInterface_np_fn_1_331EC *interface;
+    const struct Sig_ADXT_Stop_SJInterface_np_fn_1_331EC *interface;
 };
 
 
@@ -1011,7 +913,7 @@ typedef struct Obj3C30 {
     s32 (*unk_C4)(void);
     GameStepFn unk_C8;
     GameModeFn unk_CC;
-    void (*unk_D0)(struct Obj3C30 *, Racer *);
+    void (*unk_D0)(struct Obj3C30 *, struct Racer *);
     GamePlayer unk_D4[30];
     u8 unk_1394[32];
     u32 unk_13B4[8];
@@ -1115,7 +1017,7 @@ struct Racer {
 };
 /* conflict 0x475: s8 unk_475 (Racer) vs u8 unk_475 (Racer) */
 /* conflict 0x49C: GameRaceRecord* unk_49C (Racer) vs void* unk_49C (Racer) */
-/* Racer: see Racer */
+/* Racer: see struct Racer */
 
 /* fn_1_34AC0 */
 typedef struct Sig_ADXT_Pause_SJCK_np_fn_1_34AC0 {
@@ -1131,21 +1033,21 @@ typedef struct Sig_ADXT_Pause_SJ_np_fn_1_34AC0 Sig_ADXT_Pause_SJ_np_fn_1_34AC0;
 
 /* fn_1_34AC0 */
 struct Sig_ADXT_Pause_SJ_np_fn_1_34AC0 {
-    const Sig_ADXT_Pause_SJInterface_np_fn_1_34AC0 *interface;
+    const struct Sig_ADXT_Pause_SJInterface_np_fn_1_34AC0 *interface;
 };
 
 /* fn_1_34AC0 */
 struct Sig_ADXT_Pause_SJInterface_np_fn_1_34AC0 {
     void *reserved[3];
-    void (*destroy)(Sig_ADXT_Pause_SJ_np_fn_1_34AC0 *sj);
-    const void *(*get_uuid)(Sig_ADXT_Pause_SJ_np_fn_1_34AC0 *sj);
-    void (*reset)(Sig_ADXT_Pause_SJ_np_fn_1_34AC0 *sj);
-    void (*get_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_34AC0 *sj, int channel, int max_size, Sig_ADXT_Pause_SJCK_np_fn_1_34AC0 *chunk);
-    void (*unget_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_34AC0 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_34AC0 *chunk);
-    void (*put_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_34AC0 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_34AC0 *chunk);
-    int (*get_num_data)(Sig_ADXT_Pause_SJ_np_fn_1_34AC0 *sj, int channel);
-    int (*is_get_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_34AC0 *sj, int channel, int size, int *available);
-    void (*entry_error_func)(Sig_ADXT_Pause_SJ_np_fn_1_34AC0 *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
+    void (*destroy)(struct Sig_ADXT_Pause_SJ_np_fn_1_34AC0 *sj);
+    const void *(*get_uuid)(struct Sig_ADXT_Pause_SJ_np_fn_1_34AC0 *sj);
+    void (*reset)(struct Sig_ADXT_Pause_SJ_np_fn_1_34AC0 *sj);
+    void (*get_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_34AC0 *sj, int channel, int max_size, Sig_ADXT_Pause_SJCK_np_fn_1_34AC0 *chunk);
+    void (*unget_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_34AC0 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_34AC0 *chunk);
+    void (*put_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_34AC0 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_34AC0 *chunk);
+    int (*get_num_data)(struct Sig_ADXT_Pause_SJ_np_fn_1_34AC0 *sj, int channel);
+    int (*is_get_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_34AC0 *sj, int channel, int size, int *available);
+    void (*entry_error_func)(struct Sig_ADXT_Pause_SJ_np_fn_1_34AC0 *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
 };
 
 
@@ -1164,20 +1066,20 @@ typedef struct Sig_ADXT_Stop_SJ_np_fn_1_34AC0 Sig_ADXT_Stop_SJ_np_fn_1_34AC0;
 /* fn_1_34AC0 */
 struct Sig_ADXT_Stop_SJInterface_np_fn_1_34AC0 {
     void *reserved[3];
-    void (*destroy)(Sig_ADXT_Stop_SJ_np_fn_1_34AC0 *sj);
-    const void *(*get_uuid)(Sig_ADXT_Stop_SJ_np_fn_1_34AC0 *sj);
-    void (*reset)(Sig_ADXT_Stop_SJ_np_fn_1_34AC0 *sj);
-    void (*get_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_34AC0 *sj, int channel, int max_size, Sig_ADXT_Stop_SJCK_np_fn_1_34AC0 *chunk);
-    void (*unget_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_34AC0 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_34AC0 *chunk);
-    void (*put_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_34AC0 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_34AC0 *chunk);
-    int (*get_num_data)(Sig_ADXT_Stop_SJ_np_fn_1_34AC0 *sj, int channel);
-    int (*is_get_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_34AC0 *sj, int channel, int size, int *available);
-    void (*entry_error_func)(Sig_ADXT_Stop_SJ_np_fn_1_34AC0 *sj, Sig_ADXT_Stop_SJErrorCallback callback, void *object);
+    void (*destroy)(struct Sig_ADXT_Stop_SJ_np_fn_1_34AC0 *sj);
+    const void *(*get_uuid)(struct Sig_ADXT_Stop_SJ_np_fn_1_34AC0 *sj);
+    void (*reset)(struct Sig_ADXT_Stop_SJ_np_fn_1_34AC0 *sj);
+    void (*get_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_34AC0 *sj, int channel, int max_size, Sig_ADXT_Stop_SJCK_np_fn_1_34AC0 *chunk);
+    void (*unget_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_34AC0 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_34AC0 *chunk);
+    void (*put_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_34AC0 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_34AC0 *chunk);
+    int (*get_num_data)(struct Sig_ADXT_Stop_SJ_np_fn_1_34AC0 *sj, int channel);
+    int (*is_get_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_34AC0 *sj, int channel, int size, int *available);
+    void (*entry_error_func)(struct Sig_ADXT_Stop_SJ_np_fn_1_34AC0 *sj, Sig_ADXT_Stop_SJErrorCallback callback, void *object);
 };
 
 /* fn_1_34AC0 */
 struct Sig_ADXT_Stop_SJ_np_fn_1_34AC0 {
-    const Sig_ADXT_Stop_SJInterface_np_fn_1_34AC0 *interface;
+    const struct Sig_ADXT_Stop_SJInterface_np_fn_1_34AC0 *interface;
 };
 
 
@@ -1248,21 +1150,21 @@ typedef struct Sig_ADXT_Pause_SJ_np_fn_1_385A4 Sig_ADXT_Pause_SJ_np_fn_1_385A4;
 
 /* fn_1_385A4 */
 struct Sig_ADXT_Pause_SJ_np_fn_1_385A4 {
-    const Sig_ADXT_Pause_SJInterface_np_fn_1_385A4 *interface;
+    const struct Sig_ADXT_Pause_SJInterface_np_fn_1_385A4 *interface;
 };
 
 /* fn_1_385A4 */
 struct Sig_ADXT_Pause_SJInterface_np_fn_1_385A4 {
     void *reserved[3];
-    void (*destroy)(Sig_ADXT_Pause_SJ_np_fn_1_385A4 *sj);
-    const void *(*get_uuid)(Sig_ADXT_Pause_SJ_np_fn_1_385A4 *sj);
-    void (*reset)(Sig_ADXT_Pause_SJ_np_fn_1_385A4 *sj);
-    void (*get_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_385A4 *sj, int channel, int max_size, Sig_ADXT_Pause_SJCK_np_fn_1_385A4 *chunk);
-    void (*unget_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_385A4 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_385A4 *chunk);
-    void (*put_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_385A4 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_385A4 *chunk);
-    int (*get_num_data)(Sig_ADXT_Pause_SJ_np_fn_1_385A4 *sj, int channel);
-    int (*is_get_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_385A4 *sj, int channel, int size, int *available);
-    void (*entry_error_func)(Sig_ADXT_Pause_SJ_np_fn_1_385A4 *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
+    void (*destroy)(struct Sig_ADXT_Pause_SJ_np_fn_1_385A4 *sj);
+    const void *(*get_uuid)(struct Sig_ADXT_Pause_SJ_np_fn_1_385A4 *sj);
+    void (*reset)(struct Sig_ADXT_Pause_SJ_np_fn_1_385A4 *sj);
+    void (*get_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_385A4 *sj, int channel, int max_size, Sig_ADXT_Pause_SJCK_np_fn_1_385A4 *chunk);
+    void (*unget_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_385A4 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_385A4 *chunk);
+    void (*put_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_385A4 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_385A4 *chunk);
+    int (*get_num_data)(struct Sig_ADXT_Pause_SJ_np_fn_1_385A4 *sj, int channel);
+    int (*is_get_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_385A4 *sj, int channel, int size, int *available);
+    void (*entry_error_func)(struct Sig_ADXT_Pause_SJ_np_fn_1_385A4 *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
 };
 
 
@@ -1281,20 +1183,20 @@ typedef struct Sig_ADXT_Stop_SJ_np_fn_1_385A4 Sig_ADXT_Stop_SJ_np_fn_1_385A4;
 /* fn_1_385A4 */
 struct Sig_ADXT_Stop_SJInterface_np_fn_1_385A4 {
     void *reserved[3];
-    void (*destroy)(Sig_ADXT_Stop_SJ_np_fn_1_385A4 *sj);
-    const void *(*get_uuid)(Sig_ADXT_Stop_SJ_np_fn_1_385A4 *sj);
-    void (*reset)(Sig_ADXT_Stop_SJ_np_fn_1_385A4 *sj);
-    void (*get_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_385A4 *sj, int channel, int max_size, Sig_ADXT_Stop_SJCK_np_fn_1_385A4 *chunk);
-    void (*unget_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_385A4 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_385A4 *chunk);
-    void (*put_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_385A4 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_385A4 *chunk);
-    int (*get_num_data)(Sig_ADXT_Stop_SJ_np_fn_1_385A4 *sj, int channel);
-    int (*is_get_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_385A4 *sj, int channel, int size, int *available);
-    void (*entry_error_func)(Sig_ADXT_Stop_SJ_np_fn_1_385A4 *sj, Sig_ADXT_Stop_SJErrorCallback callback, void *object);
+    void (*destroy)(struct Sig_ADXT_Stop_SJ_np_fn_1_385A4 *sj);
+    const void *(*get_uuid)(struct Sig_ADXT_Stop_SJ_np_fn_1_385A4 *sj);
+    void (*reset)(struct Sig_ADXT_Stop_SJ_np_fn_1_385A4 *sj);
+    void (*get_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_385A4 *sj, int channel, int max_size, Sig_ADXT_Stop_SJCK_np_fn_1_385A4 *chunk);
+    void (*unget_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_385A4 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_385A4 *chunk);
+    void (*put_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_385A4 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_385A4 *chunk);
+    int (*get_num_data)(struct Sig_ADXT_Stop_SJ_np_fn_1_385A4 *sj, int channel);
+    int (*is_get_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_385A4 *sj, int channel, int size, int *available);
+    void (*entry_error_func)(struct Sig_ADXT_Stop_SJ_np_fn_1_385A4 *sj, Sig_ADXT_Stop_SJErrorCallback callback, void *object);
 };
 
 /* fn_1_385A4 */
 struct Sig_ADXT_Stop_SJ_np_fn_1_385A4 {
-    const Sig_ADXT_Stop_SJInterface_np_fn_1_385A4 *interface;
+    const struct Sig_ADXT_Stop_SJInterface_np_fn_1_385A4 *interface;
 };
 
 
@@ -1320,7 +1222,7 @@ typedef struct GameLink {
     u32 unk_0;
     u8 *unk_4;
     u8 *unk_8;
-    GameCar *unk_C;
+    struct GameCar *unk_C;
     GameCarData *unk_10;
     s16 unk_14;
     s16 unk_16;
@@ -1363,16 +1265,13 @@ typedef struct {
 } fn_1_38CF4_Part;
 
 /* fn_1_38CF4 */
-/* GameCar: see GameCar */
+/* GameCar: see struct GameCar */
 
 
 
 
 
 
-
-/* fn_1_391F0 */
-struct Sig_fn_8004BD5C_fn_8004BD5C_Arg0 { u8 pad_0[0x71]; s8 unk_71; };
 
 
 
@@ -1390,21 +1289,21 @@ typedef struct Sig_ADXT_Pause_SJ_np_fn_1_39420 Sig_ADXT_Pause_SJ_np_fn_1_39420;
 
 /* fn_1_39420 */
 struct Sig_ADXT_Pause_SJ_np_fn_1_39420 {
-    const Sig_ADXT_Pause_SJInterface_np_fn_1_39420 *interface;
+    const struct Sig_ADXT_Pause_SJInterface_np_fn_1_39420 *interface;
 };
 
 /* fn_1_39420 */
 struct Sig_ADXT_Pause_SJInterface_np_fn_1_39420 {
     void *reserved[3];
-    void (*destroy)(Sig_ADXT_Pause_SJ_np_fn_1_39420 *sj);
-    const void *(*get_uuid)(Sig_ADXT_Pause_SJ_np_fn_1_39420 *sj);
-    void (*reset)(Sig_ADXT_Pause_SJ_np_fn_1_39420 *sj);
-    void (*get_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_39420 *sj, int channel, int max_size, Sig_ADXT_Pause_SJCK_np_fn_1_39420 *chunk);
-    void (*unget_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_39420 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_39420 *chunk);
-    void (*put_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_39420 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_39420 *chunk);
-    int (*get_num_data)(Sig_ADXT_Pause_SJ_np_fn_1_39420 *sj, int channel);
-    int (*is_get_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_39420 *sj, int channel, int size, int *available);
-    void (*entry_error_func)(Sig_ADXT_Pause_SJ_np_fn_1_39420 *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
+    void (*destroy)(struct Sig_ADXT_Pause_SJ_np_fn_1_39420 *sj);
+    const void *(*get_uuid)(struct Sig_ADXT_Pause_SJ_np_fn_1_39420 *sj);
+    void (*reset)(struct Sig_ADXT_Pause_SJ_np_fn_1_39420 *sj);
+    void (*get_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_39420 *sj, int channel, int max_size, Sig_ADXT_Pause_SJCK_np_fn_1_39420 *chunk);
+    void (*unget_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_39420 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_39420 *chunk);
+    void (*put_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_39420 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_39420 *chunk);
+    int (*get_num_data)(struct Sig_ADXT_Pause_SJ_np_fn_1_39420 *sj, int channel);
+    int (*is_get_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_39420 *sj, int channel, int size, int *available);
+    void (*entry_error_func)(struct Sig_ADXT_Pause_SJ_np_fn_1_39420 *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
 };
 
 
@@ -1423,20 +1322,20 @@ typedef struct Sig_ADXT_Stop_SJ_np_fn_1_39420 Sig_ADXT_Stop_SJ_np_fn_1_39420;
 /* fn_1_39420 */
 struct Sig_ADXT_Stop_SJInterface_np_fn_1_39420 {
     void *reserved[3];
-    void (*destroy)(Sig_ADXT_Stop_SJ_np_fn_1_39420 *sj);
-    const void *(*get_uuid)(Sig_ADXT_Stop_SJ_np_fn_1_39420 *sj);
-    void (*reset)(Sig_ADXT_Stop_SJ_np_fn_1_39420 *sj);
-    void (*get_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_39420 *sj, int channel, int max_size, Sig_ADXT_Stop_SJCK_np_fn_1_39420 *chunk);
-    void (*unget_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_39420 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_39420 *chunk);
-    void (*put_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_39420 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_39420 *chunk);
-    int (*get_num_data)(Sig_ADXT_Stop_SJ_np_fn_1_39420 *sj, int channel);
-    int (*is_get_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_39420 *sj, int channel, int size, int *available);
-    void (*entry_error_func)(Sig_ADXT_Stop_SJ_np_fn_1_39420 *sj, Sig_ADXT_Stop_SJErrorCallback callback, void *object);
+    void (*destroy)(struct Sig_ADXT_Stop_SJ_np_fn_1_39420 *sj);
+    const void *(*get_uuid)(struct Sig_ADXT_Stop_SJ_np_fn_1_39420 *sj);
+    void (*reset)(struct Sig_ADXT_Stop_SJ_np_fn_1_39420 *sj);
+    void (*get_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_39420 *sj, int channel, int max_size, Sig_ADXT_Stop_SJCK_np_fn_1_39420 *chunk);
+    void (*unget_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_39420 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_39420 *chunk);
+    void (*put_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_39420 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_39420 *chunk);
+    int (*get_num_data)(struct Sig_ADXT_Stop_SJ_np_fn_1_39420 *sj, int channel);
+    int (*is_get_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_39420 *sj, int channel, int size, int *available);
+    void (*entry_error_func)(struct Sig_ADXT_Stop_SJ_np_fn_1_39420 *sj, Sig_ADXT_Stop_SJErrorCallback callback, void *object);
 };
 
 /* fn_1_39420 */
 struct Sig_ADXT_Stop_SJ_np_fn_1_39420 {
-    const Sig_ADXT_Stop_SJInterface_np_fn_1_39420 *interface;
+    const struct Sig_ADXT_Stop_SJInterface_np_fn_1_39420 *interface;
 };
 
 
@@ -1464,21 +1363,21 @@ typedef struct Sig_ADXT_Pause_SJ_np_fn_1_3AEC4 Sig_ADXT_Pause_SJ_np_fn_1_3AEC4;
 
 /* fn_1_3AEC4 */
 struct Sig_ADXT_Pause_SJ_np_fn_1_3AEC4 {
-    const Sig_ADXT_Pause_SJInterface_np_fn_1_3AEC4 *interface;
+    const struct Sig_ADXT_Pause_SJInterface_np_fn_1_3AEC4 *interface;
 };
 
 /* fn_1_3AEC4 */
 struct Sig_ADXT_Pause_SJInterface_np_fn_1_3AEC4 {
     void *reserved[3];
-    void (*destroy)(Sig_ADXT_Pause_SJ_np_fn_1_3AEC4 *sj);
-    const void *(*get_uuid)(Sig_ADXT_Pause_SJ_np_fn_1_3AEC4 *sj);
-    void (*reset)(Sig_ADXT_Pause_SJ_np_fn_1_3AEC4 *sj);
-    void (*get_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_3AEC4 *sj, int channel, int max_size, Sig_ADXT_Pause_SJCK_np_fn_1_3AEC4 *chunk);
-    void (*unget_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_3AEC4 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_3AEC4 *chunk);
-    void (*put_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_3AEC4 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_3AEC4 *chunk);
-    int (*get_num_data)(Sig_ADXT_Pause_SJ_np_fn_1_3AEC4 *sj, int channel);
-    int (*is_get_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_3AEC4 *sj, int channel, int size, int *available);
-    void (*entry_error_func)(Sig_ADXT_Pause_SJ_np_fn_1_3AEC4 *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
+    void (*destroy)(struct Sig_ADXT_Pause_SJ_np_fn_1_3AEC4 *sj);
+    const void *(*get_uuid)(struct Sig_ADXT_Pause_SJ_np_fn_1_3AEC4 *sj);
+    void (*reset)(struct Sig_ADXT_Pause_SJ_np_fn_1_3AEC4 *sj);
+    void (*get_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_3AEC4 *sj, int channel, int max_size, Sig_ADXT_Pause_SJCK_np_fn_1_3AEC4 *chunk);
+    void (*unget_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_3AEC4 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_3AEC4 *chunk);
+    void (*put_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_3AEC4 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_3AEC4 *chunk);
+    int (*get_num_data)(struct Sig_ADXT_Pause_SJ_np_fn_1_3AEC4 *sj, int channel);
+    int (*is_get_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_3AEC4 *sj, int channel, int size, int *available);
+    void (*entry_error_func)(struct Sig_ADXT_Pause_SJ_np_fn_1_3AEC4 *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
 };
 
 
@@ -1497,20 +1396,20 @@ typedef struct Sig_ADXT_Stop_SJ_np_fn_1_3AEC4 Sig_ADXT_Stop_SJ_np_fn_1_3AEC4;
 /* fn_1_3AEC4 */
 struct Sig_ADXT_Stop_SJInterface_np_fn_1_3AEC4 {
     void *reserved[3];
-    void (*destroy)(Sig_ADXT_Stop_SJ_np_fn_1_3AEC4 *sj);
-    const void *(*get_uuid)(Sig_ADXT_Stop_SJ_np_fn_1_3AEC4 *sj);
-    void (*reset)(Sig_ADXT_Stop_SJ_np_fn_1_3AEC4 *sj);
-    void (*get_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_3AEC4 *sj, int channel, int max_size, Sig_ADXT_Stop_SJCK_np_fn_1_3AEC4 *chunk);
-    void (*unget_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_3AEC4 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_3AEC4 *chunk);
-    void (*put_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_3AEC4 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_3AEC4 *chunk);
-    int (*get_num_data)(Sig_ADXT_Stop_SJ_np_fn_1_3AEC4 *sj, int channel);
-    int (*is_get_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_3AEC4 *sj, int channel, int size, int *available);
-    void (*entry_error_func)(Sig_ADXT_Stop_SJ_np_fn_1_3AEC4 *sj, Sig_ADXT_Stop_SJErrorCallback callback, void *object);
+    void (*destroy)(struct Sig_ADXT_Stop_SJ_np_fn_1_3AEC4 *sj);
+    const void *(*get_uuid)(struct Sig_ADXT_Stop_SJ_np_fn_1_3AEC4 *sj);
+    void (*reset)(struct Sig_ADXT_Stop_SJ_np_fn_1_3AEC4 *sj);
+    void (*get_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_3AEC4 *sj, int channel, int max_size, Sig_ADXT_Stop_SJCK_np_fn_1_3AEC4 *chunk);
+    void (*unget_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_3AEC4 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_3AEC4 *chunk);
+    void (*put_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_3AEC4 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_3AEC4 *chunk);
+    int (*get_num_data)(struct Sig_ADXT_Stop_SJ_np_fn_1_3AEC4 *sj, int channel);
+    int (*is_get_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_3AEC4 *sj, int channel, int size, int *available);
+    void (*entry_error_func)(struct Sig_ADXT_Stop_SJ_np_fn_1_3AEC4 *sj, Sig_ADXT_Stop_SJErrorCallback callback, void *object);
 };
 
 /* fn_1_3AEC4 */
 struct Sig_ADXT_Stop_SJ_np_fn_1_3AEC4 {
-    const Sig_ADXT_Stop_SJInterface_np_fn_1_3AEC4 *interface;
+    const struct Sig_ADXT_Stop_SJInterface_np_fn_1_3AEC4 *interface;
 };
 
 
@@ -1534,21 +1433,21 @@ typedef struct Sig_ADXT_Pause_SJ_np_fn_1_3DB9C Sig_ADXT_Pause_SJ_np_fn_1_3DB9C;
 
 /* fn_1_3DB9C */
 struct Sig_ADXT_Pause_SJ_np_fn_1_3DB9C {
-    const Sig_ADXT_Pause_SJInterface_np_fn_1_3DB9C *interface;
+    const struct Sig_ADXT_Pause_SJInterface_np_fn_1_3DB9C *interface;
 };
 
 /* fn_1_3DB9C */
 struct Sig_ADXT_Pause_SJInterface_np_fn_1_3DB9C {
     void *reserved[3];
-    void (*destroy)(Sig_ADXT_Pause_SJ_np_fn_1_3DB9C *sj);
-    const void *(*get_uuid)(Sig_ADXT_Pause_SJ_np_fn_1_3DB9C *sj);
-    void (*reset)(Sig_ADXT_Pause_SJ_np_fn_1_3DB9C *sj);
-    void (*get_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_3DB9C *sj, int channel, int max_size, Sig_ADXT_Pause_SJCK_np_fn_1_3DB9C *chunk);
-    void (*unget_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_3DB9C *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_3DB9C *chunk);
-    void (*put_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_3DB9C *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_3DB9C *chunk);
-    int (*get_num_data)(Sig_ADXT_Pause_SJ_np_fn_1_3DB9C *sj, int channel);
-    int (*is_get_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_3DB9C *sj, int channel, int size, int *available);
-    void (*entry_error_func)(Sig_ADXT_Pause_SJ_np_fn_1_3DB9C *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
+    void (*destroy)(struct Sig_ADXT_Pause_SJ_np_fn_1_3DB9C *sj);
+    const void *(*get_uuid)(struct Sig_ADXT_Pause_SJ_np_fn_1_3DB9C *sj);
+    void (*reset)(struct Sig_ADXT_Pause_SJ_np_fn_1_3DB9C *sj);
+    void (*get_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_3DB9C *sj, int channel, int max_size, Sig_ADXT_Pause_SJCK_np_fn_1_3DB9C *chunk);
+    void (*unget_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_3DB9C *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_3DB9C *chunk);
+    void (*put_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_3DB9C *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_3DB9C *chunk);
+    int (*get_num_data)(struct Sig_ADXT_Pause_SJ_np_fn_1_3DB9C *sj, int channel);
+    int (*is_get_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_3DB9C *sj, int channel, int size, int *available);
+    void (*entry_error_func)(struct Sig_ADXT_Pause_SJ_np_fn_1_3DB9C *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
 };
 
 
@@ -1567,20 +1466,20 @@ typedef struct Sig_ADXT_Stop_SJ_np_fn_1_3DB9C Sig_ADXT_Stop_SJ_np_fn_1_3DB9C;
 /* fn_1_3DB9C */
 struct Sig_ADXT_Stop_SJInterface_np_fn_1_3DB9C {
     void *reserved[3];
-    void (*destroy)(Sig_ADXT_Stop_SJ_np_fn_1_3DB9C *sj);
-    const void *(*get_uuid)(Sig_ADXT_Stop_SJ_np_fn_1_3DB9C *sj);
-    void (*reset)(Sig_ADXT_Stop_SJ_np_fn_1_3DB9C *sj);
-    void (*get_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_3DB9C *sj, int channel, int max_size, Sig_ADXT_Stop_SJCK_np_fn_1_3DB9C *chunk);
-    void (*unget_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_3DB9C *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_3DB9C *chunk);
-    void (*put_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_3DB9C *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_3DB9C *chunk);
-    int (*get_num_data)(Sig_ADXT_Stop_SJ_np_fn_1_3DB9C *sj, int channel);
-    int (*is_get_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_3DB9C *sj, int channel, int size, int *available);
-    void (*entry_error_func)(Sig_ADXT_Stop_SJ_np_fn_1_3DB9C *sj, Sig_ADXT_Stop_SJErrorCallback callback, void *object);
+    void (*destroy)(struct Sig_ADXT_Stop_SJ_np_fn_1_3DB9C *sj);
+    const void *(*get_uuid)(struct Sig_ADXT_Stop_SJ_np_fn_1_3DB9C *sj);
+    void (*reset)(struct Sig_ADXT_Stop_SJ_np_fn_1_3DB9C *sj);
+    void (*get_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_3DB9C *sj, int channel, int max_size, Sig_ADXT_Stop_SJCK_np_fn_1_3DB9C *chunk);
+    void (*unget_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_3DB9C *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_3DB9C *chunk);
+    void (*put_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_3DB9C *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_3DB9C *chunk);
+    int (*get_num_data)(struct Sig_ADXT_Stop_SJ_np_fn_1_3DB9C *sj, int channel);
+    int (*is_get_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_3DB9C *sj, int channel, int size, int *available);
+    void (*entry_error_func)(struct Sig_ADXT_Stop_SJ_np_fn_1_3DB9C *sj, Sig_ADXT_Stop_SJErrorCallback callback, void *object);
 };
 
 /* fn_1_3DB9C */
 struct Sig_ADXT_Stop_SJ_np_fn_1_3DB9C {
-    const Sig_ADXT_Stop_SJInterface_np_fn_1_3DB9C *interface;
+    const struct Sig_ADXT_Stop_SJInterface_np_fn_1_3DB9C *interface;
 };
 
 
@@ -1608,21 +1507,21 @@ typedef struct Sig_ADXT_Pause_SJ_np_fn_1_3E62C Sig_ADXT_Pause_SJ_np_fn_1_3E62C;
 
 /* fn_1_3E62C */
 struct Sig_ADXT_Pause_SJ_np_fn_1_3E62C {
-    const Sig_ADXT_Pause_SJInterface_np_fn_1_3E62C *interface;
+    const struct Sig_ADXT_Pause_SJInterface_np_fn_1_3E62C *interface;
 };
 
 /* fn_1_3E62C */
 struct Sig_ADXT_Pause_SJInterface_np_fn_1_3E62C {
     void *reserved[3];
-    void (*destroy)(Sig_ADXT_Pause_SJ_np_fn_1_3E62C *sj);
-    const void *(*get_uuid)(Sig_ADXT_Pause_SJ_np_fn_1_3E62C *sj);
-    void (*reset)(Sig_ADXT_Pause_SJ_np_fn_1_3E62C *sj);
-    void (*get_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_3E62C *sj, int channel, int max_size, Sig_ADXT_Pause_SJCK_np_fn_1_3E62C *chunk);
-    void (*unget_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_3E62C *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_3E62C *chunk);
-    void (*put_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_3E62C *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_3E62C *chunk);
-    int (*get_num_data)(Sig_ADXT_Pause_SJ_np_fn_1_3E62C *sj, int channel);
-    int (*is_get_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_3E62C *sj, int channel, int size, int *available);
-    void (*entry_error_func)(Sig_ADXT_Pause_SJ_np_fn_1_3E62C *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
+    void (*destroy)(struct Sig_ADXT_Pause_SJ_np_fn_1_3E62C *sj);
+    const void *(*get_uuid)(struct Sig_ADXT_Pause_SJ_np_fn_1_3E62C *sj);
+    void (*reset)(struct Sig_ADXT_Pause_SJ_np_fn_1_3E62C *sj);
+    void (*get_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_3E62C *sj, int channel, int max_size, Sig_ADXT_Pause_SJCK_np_fn_1_3E62C *chunk);
+    void (*unget_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_3E62C *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_3E62C *chunk);
+    void (*put_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_3E62C *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_3E62C *chunk);
+    int (*get_num_data)(struct Sig_ADXT_Pause_SJ_np_fn_1_3E62C *sj, int channel);
+    int (*is_get_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_3E62C *sj, int channel, int size, int *available);
+    void (*entry_error_func)(struct Sig_ADXT_Pause_SJ_np_fn_1_3E62C *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
 };
 
 
@@ -1641,20 +1540,20 @@ typedef struct Sig_ADXT_Stop_SJ_np_fn_1_3E62C Sig_ADXT_Stop_SJ_np_fn_1_3E62C;
 /* fn_1_3E62C */
 struct Sig_ADXT_Stop_SJInterface_np_fn_1_3E62C {
     void *reserved[3];
-    void (*destroy)(Sig_ADXT_Stop_SJ_np_fn_1_3E62C *sj);
-    const void *(*get_uuid)(Sig_ADXT_Stop_SJ_np_fn_1_3E62C *sj);
-    void (*reset)(Sig_ADXT_Stop_SJ_np_fn_1_3E62C *sj);
-    void (*get_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_3E62C *sj, int channel, int max_size, Sig_ADXT_Stop_SJCK_np_fn_1_3E62C *chunk);
-    void (*unget_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_3E62C *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_3E62C *chunk);
-    void (*put_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_3E62C *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_3E62C *chunk);
-    int (*get_num_data)(Sig_ADXT_Stop_SJ_np_fn_1_3E62C *sj, int channel);
-    int (*is_get_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_3E62C *sj, int channel, int size, int *available);
-    void (*entry_error_func)(Sig_ADXT_Stop_SJ_np_fn_1_3E62C *sj, Sig_ADXT_Stop_SJErrorCallback callback, void *object);
+    void (*destroy)(struct Sig_ADXT_Stop_SJ_np_fn_1_3E62C *sj);
+    const void *(*get_uuid)(struct Sig_ADXT_Stop_SJ_np_fn_1_3E62C *sj);
+    void (*reset)(struct Sig_ADXT_Stop_SJ_np_fn_1_3E62C *sj);
+    void (*get_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_3E62C *sj, int channel, int max_size, Sig_ADXT_Stop_SJCK_np_fn_1_3E62C *chunk);
+    void (*unget_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_3E62C *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_3E62C *chunk);
+    void (*put_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_3E62C *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_3E62C *chunk);
+    int (*get_num_data)(struct Sig_ADXT_Stop_SJ_np_fn_1_3E62C *sj, int channel);
+    int (*is_get_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_3E62C *sj, int channel, int size, int *available);
+    void (*entry_error_func)(struct Sig_ADXT_Stop_SJ_np_fn_1_3E62C *sj, Sig_ADXT_Stop_SJErrorCallback callback, void *object);
 };
 
 /* fn_1_3E62C */
 struct Sig_ADXT_Stop_SJ_np_fn_1_3E62C {
-    const Sig_ADXT_Stop_SJInterface_np_fn_1_3E62C *interface;
+    const struct Sig_ADXT_Stop_SJInterface_np_fn_1_3E62C *interface;
 };
 
 
@@ -1677,21 +1576,21 @@ typedef struct Sig_ADXT_Pause_SJ_np_fn_1_3EA90 Sig_ADXT_Pause_SJ_np_fn_1_3EA90;
 
 /* fn_1_3EA90 */
 struct Sig_ADXT_Pause_SJ_np_fn_1_3EA90 {
-    const Sig_ADXT_Pause_SJInterface_np_fn_1_3EA90 *interface;
+    const struct Sig_ADXT_Pause_SJInterface_np_fn_1_3EA90 *interface;
 };
 
 /* fn_1_3EA90 */
 struct Sig_ADXT_Pause_SJInterface_np_fn_1_3EA90 {
     void *reserved[3];
-    void (*destroy)(Sig_ADXT_Pause_SJ_np_fn_1_3EA90 *sj);
-    const void *(*get_uuid)(Sig_ADXT_Pause_SJ_np_fn_1_3EA90 *sj);
-    void (*reset)(Sig_ADXT_Pause_SJ_np_fn_1_3EA90 *sj);
-    void (*get_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_3EA90 *sj, int channel, int max_size, Sig_ADXT_Pause_SJCK_np_fn_1_3EA90 *chunk);
-    void (*unget_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_3EA90 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_3EA90 *chunk);
-    void (*put_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_3EA90 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_3EA90 *chunk);
-    int (*get_num_data)(Sig_ADXT_Pause_SJ_np_fn_1_3EA90 *sj, int channel);
-    int (*is_get_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_3EA90 *sj, int channel, int size, int *available);
-    void (*entry_error_func)(Sig_ADXT_Pause_SJ_np_fn_1_3EA90 *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
+    void (*destroy)(struct Sig_ADXT_Pause_SJ_np_fn_1_3EA90 *sj);
+    const void *(*get_uuid)(struct Sig_ADXT_Pause_SJ_np_fn_1_3EA90 *sj);
+    void (*reset)(struct Sig_ADXT_Pause_SJ_np_fn_1_3EA90 *sj);
+    void (*get_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_3EA90 *sj, int channel, int max_size, Sig_ADXT_Pause_SJCK_np_fn_1_3EA90 *chunk);
+    void (*unget_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_3EA90 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_3EA90 *chunk);
+    void (*put_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_3EA90 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_3EA90 *chunk);
+    int (*get_num_data)(struct Sig_ADXT_Pause_SJ_np_fn_1_3EA90 *sj, int channel);
+    int (*is_get_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_3EA90 *sj, int channel, int size, int *available);
+    void (*entry_error_func)(struct Sig_ADXT_Pause_SJ_np_fn_1_3EA90 *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
 };
 
 
@@ -1710,20 +1609,20 @@ typedef struct Sig_ADXT_Stop_SJ_np_fn_1_3EA90 Sig_ADXT_Stop_SJ_np_fn_1_3EA90;
 /* fn_1_3EA90 */
 struct Sig_ADXT_Stop_SJInterface_np_fn_1_3EA90 {
     void *reserved[3];
-    void (*destroy)(Sig_ADXT_Stop_SJ_np_fn_1_3EA90 *sj);
-    const void *(*get_uuid)(Sig_ADXT_Stop_SJ_np_fn_1_3EA90 *sj);
-    void (*reset)(Sig_ADXT_Stop_SJ_np_fn_1_3EA90 *sj);
-    void (*get_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_3EA90 *sj, int channel, int max_size, Sig_ADXT_Stop_SJCK_np_fn_1_3EA90 *chunk);
-    void (*unget_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_3EA90 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_3EA90 *chunk);
-    void (*put_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_3EA90 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_3EA90 *chunk);
-    int (*get_num_data)(Sig_ADXT_Stop_SJ_np_fn_1_3EA90 *sj, int channel);
-    int (*is_get_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_3EA90 *sj, int channel, int size, int *available);
-    void (*entry_error_func)(Sig_ADXT_Stop_SJ_np_fn_1_3EA90 *sj, Sig_ADXT_Stop_SJErrorCallback callback, void *object);
+    void (*destroy)(struct Sig_ADXT_Stop_SJ_np_fn_1_3EA90 *sj);
+    const void *(*get_uuid)(struct Sig_ADXT_Stop_SJ_np_fn_1_3EA90 *sj);
+    void (*reset)(struct Sig_ADXT_Stop_SJ_np_fn_1_3EA90 *sj);
+    void (*get_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_3EA90 *sj, int channel, int max_size, Sig_ADXT_Stop_SJCK_np_fn_1_3EA90 *chunk);
+    void (*unget_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_3EA90 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_3EA90 *chunk);
+    void (*put_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_3EA90 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_3EA90 *chunk);
+    int (*get_num_data)(struct Sig_ADXT_Stop_SJ_np_fn_1_3EA90 *sj, int channel);
+    int (*is_get_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_3EA90 *sj, int channel, int size, int *available);
+    void (*entry_error_func)(struct Sig_ADXT_Stop_SJ_np_fn_1_3EA90 *sj, Sig_ADXT_Stop_SJErrorCallback callback, void *object);
 };
 
 /* fn_1_3EA90 */
 struct Sig_ADXT_Stop_SJ_np_fn_1_3EA90 {
-    const Sig_ADXT_Stop_SJInterface_np_fn_1_3EA90 *interface;
+    const struct Sig_ADXT_Stop_SJInterface_np_fn_1_3EA90 *interface;
 };
 
 
@@ -1796,21 +1695,21 @@ typedef struct Sig_ADXT_Pause_SJ_np_fn_1_403D4 Sig_ADXT_Pause_SJ_np_fn_1_403D4;
 
 /* fn_1_403D4 */
 struct Sig_ADXT_Pause_SJ_np_fn_1_403D4 {
-    const Sig_ADXT_Pause_SJInterface_np_fn_1_403D4 *interface;
+    const struct Sig_ADXT_Pause_SJInterface_np_fn_1_403D4 *interface;
 };
 
 /* fn_1_403D4 */
 struct Sig_ADXT_Pause_SJInterface_np_fn_1_403D4 {
     void *reserved[3];
-    void (*destroy)(Sig_ADXT_Pause_SJ_np_fn_1_403D4 *sj);
-    const void *(*get_uuid)(Sig_ADXT_Pause_SJ_np_fn_1_403D4 *sj);
-    void (*reset)(Sig_ADXT_Pause_SJ_np_fn_1_403D4 *sj);
-    void (*get_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_403D4 *sj, int channel, int max_size, Sig_ADXT_Pause_SJCK_np_fn_1_403D4 *chunk);
-    void (*unget_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_403D4 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_403D4 *chunk);
-    void (*put_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_403D4 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_403D4 *chunk);
-    int (*get_num_data)(Sig_ADXT_Pause_SJ_np_fn_1_403D4 *sj, int channel);
-    int (*is_get_chunk)(Sig_ADXT_Pause_SJ_np_fn_1_403D4 *sj, int channel, int size, int *available);
-    void (*entry_error_func)(Sig_ADXT_Pause_SJ_np_fn_1_403D4 *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
+    void (*destroy)(struct Sig_ADXT_Pause_SJ_np_fn_1_403D4 *sj);
+    const void *(*get_uuid)(struct Sig_ADXT_Pause_SJ_np_fn_1_403D4 *sj);
+    void (*reset)(struct Sig_ADXT_Pause_SJ_np_fn_1_403D4 *sj);
+    void (*get_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_403D4 *sj, int channel, int max_size, Sig_ADXT_Pause_SJCK_np_fn_1_403D4 *chunk);
+    void (*unget_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_403D4 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_403D4 *chunk);
+    void (*put_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_403D4 *sj, int channel, Sig_ADXT_Pause_SJCK_np_fn_1_403D4 *chunk);
+    int (*get_num_data)(struct Sig_ADXT_Pause_SJ_np_fn_1_403D4 *sj, int channel);
+    int (*is_get_chunk)(struct Sig_ADXT_Pause_SJ_np_fn_1_403D4 *sj, int channel, int size, int *available);
+    void (*entry_error_func)(struct Sig_ADXT_Pause_SJ_np_fn_1_403D4 *sj, Sig_ADXT_Pause_SJErrorCallback callback, void *object);
 };
 
 
@@ -1829,20 +1728,20 @@ typedef struct Sig_ADXT_Stop_SJ_np_fn_1_403D4 Sig_ADXT_Stop_SJ_np_fn_1_403D4;
 /* fn_1_403D4 */
 struct Sig_ADXT_Stop_SJInterface_np_fn_1_403D4 {
     void *reserved[3];
-    void (*destroy)(Sig_ADXT_Stop_SJ_np_fn_1_403D4 *sj);
-    const void *(*get_uuid)(Sig_ADXT_Stop_SJ_np_fn_1_403D4 *sj);
-    void (*reset)(Sig_ADXT_Stop_SJ_np_fn_1_403D4 *sj);
-    void (*get_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_403D4 *sj, int channel, int max_size, Sig_ADXT_Stop_SJCK_np_fn_1_403D4 *chunk);
-    void (*unget_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_403D4 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_403D4 *chunk);
-    void (*put_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_403D4 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_403D4 *chunk);
-    int (*get_num_data)(Sig_ADXT_Stop_SJ_np_fn_1_403D4 *sj, int channel);
-    int (*is_get_chunk)(Sig_ADXT_Stop_SJ_np_fn_1_403D4 *sj, int channel, int size, int *available);
-    void (*entry_error_func)(Sig_ADXT_Stop_SJ_np_fn_1_403D4 *sj, Sig_ADXT_Stop_SJErrorCallback callback, void *object);
+    void (*destroy)(struct Sig_ADXT_Stop_SJ_np_fn_1_403D4 *sj);
+    const void *(*get_uuid)(struct Sig_ADXT_Stop_SJ_np_fn_1_403D4 *sj);
+    void (*reset)(struct Sig_ADXT_Stop_SJ_np_fn_1_403D4 *sj);
+    void (*get_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_403D4 *sj, int channel, int max_size, Sig_ADXT_Stop_SJCK_np_fn_1_403D4 *chunk);
+    void (*unget_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_403D4 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_403D4 *chunk);
+    void (*put_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_403D4 *sj, int channel, Sig_ADXT_Stop_SJCK_np_fn_1_403D4 *chunk);
+    int (*get_num_data)(struct Sig_ADXT_Stop_SJ_np_fn_1_403D4 *sj, int channel);
+    int (*is_get_chunk)(struct Sig_ADXT_Stop_SJ_np_fn_1_403D4 *sj, int channel, int size, int *available);
+    void (*entry_error_func)(struct Sig_ADXT_Stop_SJ_np_fn_1_403D4 *sj, Sig_ADXT_Stop_SJErrorCallback callback, void *object);
 };
 
 /* fn_1_403D4 */
 struct Sig_ADXT_Stop_SJ_np_fn_1_403D4 {
-    const Sig_ADXT_Stop_SJInterface_np_fn_1_403D4 *interface;
+    const struct Sig_ADXT_Stop_SJInterface_np_fn_1_403D4 *interface;
 };
 
 
@@ -1942,7 +1841,7 @@ extern void fn_1_14A00C(void);
 extern void GameResultCtrl(void);
 extern void fn_1_14A17C(void);
 extern char *fn_1_14EA74(s16 arg0, char *arg1, s16 arg2);
-extern void fn_1_14F38C(GameEntry *, RaceBuf *);
+extern void fn_1_14F38C(GameEntry *, struct RaceBuf *);
 extern void fn_1_154708(u32);
 extern void fn_1_1547FC(void);
 extern s32 fn_1_154C84(void);
@@ -2053,8 +1952,8 @@ extern char *fn_1_7F58C(s16, void *, u8, s32);
 extern void fn_1_8001C(void);
 extern void fn_1_80058(u8, GameEntry *);
 extern void fn_1_8019C(void *);
-extern void fn_1_81164(GameCar *, s16, s16);
-extern void fn_1_81408(GameCar *, u8, u8);
+extern void fn_1_81164(struct GameCar *, s16, s16);
+extern void fn_1_81408(struct GameCar *, u8, u8);
 extern u32 fn_1_8171C(s32);
 extern void fn_1_8176C(void *);
 extern void fn_1_81778(void);
@@ -2063,7 +1962,7 @@ extern void fn_1_81808(s8 *);
 extern void fn_1_81834(s8, s8, s8);
 extern u32 fn_1_82724(u32, u32, void *, u32, u32);
 extern void *fn_1_82EDC(s16, s16, void *);
-extern Racer *fn_1_83070(u32, u32, GameEntry *, u8);
+extern struct Racer *fn_1_83070(u32, u32, GameEntry *, u8);
 extern void fn_1_835E0(void *, u32, void *);
 extern f32 fn_1_84038(void *, s16, u8, f32);
 extern u8 fn_1_84794(s16);
@@ -2073,7 +1972,7 @@ extern void fn_1_8616C(void);
 extern void fn_1_86194(f32);
 extern void fn_1_861B4(void);
 extern s32 fn_1_8623C(void);
-extern Racer *fn_1_86254(s32);
+extern struct Racer *fn_1_86254(s32);
 extern u32 fn_1_8627C(int index);
 extern s8 fn_1_86624(void);
 #if VERSION == VERSION_JPN
@@ -2081,14 +1980,14 @@ extern u8 fn_1_8AD6C(void);
 extern void camera_set_selected_value(u8 value);
 #endif
 extern u8 fn_1_86810(s32);
-extern GameCar *fn_1_868C0(s8 index);
-extern GameCar *fn_1_86900(s8);
+extern struct GameCar *fn_1_868C0(s8 index);
+extern struct GameCar *fn_1_86900(s8);
 extern void fn_1_87074(void);
 extern u32 fn_1_8C884(s32);
 extern u32 fn_1_8D5F0(s16);
 extern int fn_1_8D72C(s16);
 extern s16 fn_1_8D7C8(void);
-extern void fn_1_8D894(Racer *);
+extern void fn_1_8D894(struct Racer *);
 extern void fn_1_8D988(void);
 extern void fn_1_8DAB4(void);
 extern s32 fn_1_8DB94(void);
@@ -2120,7 +2019,7 @@ extern void fn_1_A2E24(int arg0, u32 arg1, int arg2);
 extern void sound_countdown_play(u8);
 extern u32 fn_1_A7024(f32, f32, f32, f32);
 extern void fn_1_A714C(f32 *a, f32 *b, f32 *c, f32 *d);
-extern void fn_1_A75DC(GameCar *, s32);
+extern void fn_1_A75DC(struct GameCar *, s32);
 extern void fn_1_A8F78(void);
 extern void fn_1_A96DC(void);
 extern void fn_1_A96EC(void);
@@ -2255,77 +2154,6 @@ extern u8 lbl_1_bss_6F31A;
 extern u8 *lbl_1_bss_718C0;
 extern u8 lbl_1_bss_718E0[];
 extern Obj_1_bss_7F0C0 lbl_1_bss_7F0C0;
-typedef struct {
-    u8 pad_0[0x19];
-    u8 unk_19;
-} Obj_1_bss_8B3A0_AtA4;
-typedef struct {
-    u8 pad_0[0x2];
-    s16 unk_2;
-    u8 pad_4[0x4];
-    u8 unk_8;
-    u8 pad_9[0x17];
-} Obj_1_bss_8B3A0_ElemC;
-typedef struct {
-    s16 unk_0;
-    s16 unk_2;
-} Obj_1_bss_8B3A0_ElemB0;
-typedef struct {
-    s16 unk_0;
-    s16 unk_2;
-} Obj_1_bss_8B3A0_ElemC0;
-typedef struct {
-    s16 unk_0;
-    s16 unk_2;
-} Obj_1_bss_8B3A0_ElemD0;
-typedef struct {
-    s16 unk_0;
-    u8 pad_2[0x2];
-    s16 unk_4;
-    u8 pad_6[0x2];
-    s16 unk_8;
-    u8 pad_A[0x2];
-    Obj_1_bss_8B3A0_ElemC unk_C[4];
-    s16 unk_8C;
-    u8 pad_8E[0x2];
-    s16 unk_90;
-    s16 unk_92;
-    u32 unk_94;
-    u8 pad_98[0x6];
-    u8 unk_9E;
-    u8 unk_9F[4];
-    u8 pad_A3[0x1];
-    Obj_1_bss_8B3A0_AtA4 *unk_A4;
-    u8 pad_A8[0x8];
-    Obj_1_bss_8B3A0_ElemB0 unk_B0[4];
-    Obj_1_bss_8B3A0_ElemC0 unk_C0[4];
-    Obj_1_bss_8B3A0_ElemD0 unk_D0[4];
-    u32 unk_E0[4];
-    u32 unk_F0[4];
-    u32 unk_100[4];
-    u32 unk_110[4];
-    u32 unk_120;
-    u32 unk_124;
-    u8 unk_128;
-    u8 unk_129;
-    u8 pad_12A[0x2];
-    s16 unk_12C;
-    s16 unk_12E;
-    s16 unk_130;
-    s16 unk_132;
-    s16 unk_134;
-    s16 unk_136;
-    s16 unk_138;
-    s16 unk_13A;
-    s16 unk_13C;
-    u8 pad_13E[0x2];
-    u32 unk_140;
-    u8 pad_144[0x2];
-    s16 unk_146;
-    s16 unk_148;
-    u8 pad_14A[0x2];
-} Obj_1_bss_8B3A0;
-extern Obj_1_bss_8B3A0 lbl_1_bss_8B3A0;
 extern u8 lbl_1_bss_8B5F0;
 extern u8 lbl_1_bss_8B5F1;
 extern BurnerWork lbl_1_bss_8B5F4;
@@ -2386,8 +2214,8 @@ void fn_1_2DE00(s32 arg0);
 s32 fn_1_2DF98(void);
 void to_gameover_event(void);
 void fn_1_2E268(void);
-void fn_1_2E3B4(GamePlayer *arg0, Racer *arg1);
-void fn_1_2E928(Racer *racer);
+void fn_1_2E3B4(GamePlayer *arg0, struct Racer *arg1);
+void fn_1_2E928(struct Racer *racer);
 s32 fn_1_2EBB8(u32 flags, u8 kind);
 s32 fn_1_2EE3C(void);
 void game_menu_disp(void);
@@ -2401,11 +2229,11 @@ void GameRestart_gap(s32 arg);
 void fn_1_3181C(void);
 void fn_1_31C3C(u32 player);
 void fn_1_320A4(void);
-void fn_1_32200(Racer *racer, s32 port);
+void fn_1_32200(struct Racer *racer, s32 port);
 int fn_1_32600(Racer* obj);
-void fn_1_327F8(Racer *arg0, u32 arg1);
-void fn_1_32A40(Racer *racer);
-void fn_1_331EC(Racer *r);
+void fn_1_327F8(struct Racer *arg0, u32 arg1);
+void fn_1_32A40(struct Racer *racer);
+void fn_1_331EC(struct Racer *r);
 int fn_1_33890(Obj3C30 *arg0);
 void fn_1_33A20(void);
 void start_countdown(u16 *timer);
@@ -2421,7 +2249,7 @@ void fn_1_359B8(void);
 void fn_1_35BC4(void);
 void fn_1_36330(void);
 void fn_1_36A94(u32 arg0, void *arg1);
-RaceBuf *fn_1_36AD0(void);
+struct RaceBuf *fn_1_36AD0(void);
 void fn_1_36ADC(void);
 void fn_1_36B10(void);
 void fn_1_37AA8(void);
@@ -2828,7 +2656,7 @@ s32 lbl_1_bss_25CC0;
 s32 lbl_1_bss_25CC4;
 s32 lbl_1_bss_25CC8;
 u32 lbl_1_bss_25CCC;
-BurnerSlot *lbl_1_bss_25CD0;
+struct BurnerSlot *lbl_1_bss_25CD0;
 BurnerSlot lbl_1_bss_25CD4;
 s32 lbl_1_bss_25E54;
 s32 lbl_1_bss_25E58;
@@ -3989,7 +3817,7 @@ static inline s32 packed_time_difference(u32 t1, u32 t2) {
     return total;
 }
 
-void fn_1_2E3B4(GamePlayer *arg0, Racer *arg1) {
+void fn_1_2E3B4(GamePlayer *arg0, struct Racer *arg1) {
     f32 distance;
     s32 val_e;
     f32 rate;
@@ -4127,7 +3955,7 @@ void fn_1_2E3B4(GamePlayer *arg0, Racer *arg1) {
 /* fzgx:end fn_1_2E3B4 */
 
 /* fzgx:begin fn_1_2E928 */
-void fn_1_2E928(Racer *racer) {
+void fn_1_2E928(struct Racer *racer) {
     Obj3C30 *st = &lbl_1_bss_3C30;
     GameRaceRecord *info = racer->unk_49C;
     GamePlayer *e = &st->unk_D4[racer->unk_4];
@@ -4896,7 +4724,7 @@ void fn_1_30054(void)
 
     fn_1_12EF80(lbl_1_bss_3C30.unk_6, &a, &b);
     if (a != -1) {
-        lbl_1_bss_25CD0 = (BurnerSlot *)((u8 *)&lbl_1_bss_7F0C0 + a * 0x900 + b * 0x180 + 0xf8);
+        lbl_1_bss_25CD0 = (struct BurnerSlot *)((u8 *)&lbl_1_bss_7F0C0 + a * 0x900 + b * 0x180 + 0xf8);
     } else {
         lbl_1_bss_25CD0 = &lbl_1_bss_25CD4;
         lbl_1_bss_25CD0->unk_163 = 0;
@@ -5083,7 +4911,7 @@ void setting_gap(void)
 static void game_goto_setting(void)
 {
     s32 heap;
-    GameCar *car;
+    struct GameCar *car;
 
     if (lbl_1_bss_25BA0 != 0) {
         return;
@@ -5182,7 +5010,7 @@ static inline void fn_1_3B7D4_copy(Obj3C30 *gs)
 static void game_goto_next_stage(void)
 {
     s32 heap;
-    GameCar *car;
+    struct GameCar *car;
 
     if (lbl_1_bss_25BA0 != 0) {
         return;
@@ -5280,12 +5108,12 @@ void GameRestart_gap(s32 arg)
 /* fn_1_3181C: block-private types (p0b) */
 /* GamePlayer: see GamePlayer */
 /* Obj3C30: see Obj3C30 */
-/* RaceBuf: see RaceBuf */
+/* RaceBuf: see struct RaceBuf */
 
 static void game_restart(s32 mode)
 {
     s32 heap;
-    GameCar *car;
+    struct GameCar *car;
 
     if (lbl_1_bss_25BA0 != 0) {
         return;
@@ -5326,9 +5154,9 @@ void fn_1_3181C(void)
     s8 slots[4];
     u32 bits[4] = { 0x80000000, 0x40000000, 0x20000000, 0x10000000 };
     GameEntry *e;
-    Racer *res;
+    struct Racer *res;
     GameEntrant *sub;
-    RaceBuf *racer;
+    struct RaceBuf *racer;
     u32 heap;
     s32 i;
     s16 slot;
@@ -5448,7 +5276,7 @@ void fn_1_3181C(void)
 /* fzgx:begin fn_1_31C3C */
 /* fn_1_31C3C: block-private types (p0b) */
 
-static void game_keep_goal_record(Racer *racer)
+static void game_keep_goal_record(struct Racer *racer)
 {
     s8 slot = racer->unk_475;
 
@@ -5621,11 +5449,11 @@ void fn_1_320A4(void)
 
 /* fzgx:begin fn_1_32200 */
 /* fn_1_32200: block-private types (p0b) */
-/* Racer: see Racer */
+/* Racer: see struct Racer */
 
 /* one step of a player's countdown while out: cut to `start` once it is above `limit`, then count down */
 
-static inline void fn_1_32200_countdown(Racer *racer, u16 limit, u16 start) {
+static inline void fn_1_32200_countdown(struct Racer *racer, u16 limit, u16 start) {
     s8 player = racer->unk_475;
     u16 *timer;
 
@@ -5658,7 +5486,7 @@ static inline void fn_1_32200_countdown(Racer *racer, u16 limit, u16 start) {
     }
 }
 
-void fn_1_32200(Racer *racer, s32 port) {
+void fn_1_32200(struct Racer *racer, s32 port) {
     u8 mask;
     u8 cause;
 
@@ -5780,7 +5608,7 @@ int fn_1_32600(Racer* obj) {
 /* fzgx:end fn_1_32600 */
 
 /* fzgx:begin fn_1_327F8 */
-void fn_1_327F8(Racer *arg0, u32 arg1) {
+void fn_1_327F8(struct Racer *arg0, u32 arg1) {
     u8 *v0;
     s32 v1;
     u32 v5;
@@ -5845,7 +5673,7 @@ void fn_1_327F8(Racer *arg0, u32 arg1) {
 /* fzgx:begin fn_1_32A40 */
 /* fn_1_32A40: block-private types (p0b) */
 
-static void game_goal_slot(Racer *racer)
+static void game_goal_slot(struct Racer *racer)
 {
     s8 slot = racer->unk_475;
 
@@ -5886,14 +5714,14 @@ static void game_goal_slot(Racer *racer)
     }
 }
 
-static void game_goal_flag(Racer *racer)
+static void game_goal_flag(struct Racer *racer)
 {
     if (!(lbl_1_bss_3C30.unk_0 & 0x800)) {
         lbl_1_bss_26B20[racer->unk_4] = 1;
     }
 }
 
-void fn_1_32A40(Racer *racer) {
+void fn_1_32A40(struct Racer *racer) {
     s8 idx;
     s32 a;
     s32 b;
@@ -6069,7 +5897,7 @@ void fn_1_32A40(Racer *racer) {
 
 /* fzgx:begin fn_1_331EC */
 /* fn_1_331EC: block-private types (p0b) */
-/* Racer: see Racer */
+/* Racer: see struct Racer */
 
 #define GAME_MAIN_REL_GAME_TYPES_H
 
@@ -6080,7 +5908,7 @@ static inline f32 track_total(GameRaceRecord *t) {
  return t->unk_100+distance;
 }
 
-static void apply_handicap(Input *in, Racer *r, f32 diff) {
+static void apply_handicap(Input *in, struct Racer *r, f32 diff) {
  if(diff>3000.0f) diff=3000.0f;
  diff*=0.00033333333f;
  in->fc += (f32)(1.1f*diff);
@@ -6091,7 +5919,7 @@ static void apply_handicap(Input *in, Racer *r, f32 diff) {
  r->unk_4DC=1.0f-(f32)(0.2f*diff);
 }
 
-void fn_1_331EC(Racer *r) {
+void fn_1_331EC(struct Racer *r) {
  Input in;
  s32 freeze=0;
  f32 diff;
@@ -6321,7 +6149,7 @@ void fn_1_33A20(void)
             return;
         }
         lbl_1_bss_53F4 = 1;
-        lbl_1_bss_8B3A0.unk_94 |= 0x20;
+        lbl_1_bss_8B3A0.flags |= 0x20;
         fn_1_4A00(0, 0x1E, lbl_1_bss_5100);
         lbl_1_bss_6EAB4.unk_0 |= 0x2C;
         lbl_1_bss_25BA0 = 1;
@@ -6482,7 +6310,7 @@ void fn_1_34AC0(s8 *arr, s8 start, s8 total, s32 mode) {
     }
 
     if ((mode == 0 && lbl_1_bss_3C30.unk_5 == 1 && lbl_1_bss_3C30.unk_A6 == 5) ||
-        (mode == 1 && lbl_1_bss_8B3A0.unk_0 == 1 && lbl_1_bss_8B3A0.unk_8C == 5)) {
+        (mode == 1 && lbl_1_bss_8B3A0.mode == 1 && lbl_1_bss_8B3A0.group == 5)) {
         k = start;
         for (j = 0; j < 41; j++) {
             if ((fn_1_8D5F0(j) & 0x10000000) && k < total) {
@@ -6524,9 +6352,9 @@ void fn_1_34E08(void) {
     char name[32];
     s16 count;
 
-    count = lbl_1_bss_8B3A0.unk_C[0].unk_2;
+    count = lbl_1_bss_8B3A0.players[0].car;
     if (count > 40) {
-        RaceBuf *race = fn_1_36AD0();
+        struct RaceBuf *race = fn_1_36AD0();
         count = 50;
         if (!(race->unk_0 & 0x40000000)) {
             count = race->unk_81A0;
@@ -6567,7 +6395,7 @@ static const u16 lbl_1_rodata_E2C[4] = { 0, 1, 2, 3 };
 static inline void sound_slot_pick(s32 i)
 {
     if (lbl_1_bss_3C30.unk_8 > i) {
-        Racer *racer = fn_1_86254(i);
+        struct Racer *racer = fn_1_86254(i);
 
         if (racer->unk_8 <= 1100.0f) {
             lbl_1_bss_6F1E4[i].unk_8 = 4;
@@ -6836,7 +6664,7 @@ void fn_1_3522C(void) {
 /* fzgx:begin fn_1_359B8 */
 /* fn_1_359B8: block-private types (p0b) */
 /* Obj3C30: see Obj3C30 */
-/* RaceBuf: see RaceBuf */
+/* RaceBuf: see struct RaceBuf */
 
 void fn_1_359B8(void) {
     s32 i;
@@ -7244,7 +7072,7 @@ void fn_1_36A94(u32 arg0, void *arg1) {
 /* fzgx:end fn_1_36A94 */
 
 /* fzgx:begin fn_1_36AD0 */
-RaceBuf *fn_1_36AD0(void) {
+struct RaceBuf *fn_1_36AD0(void) {
     return lbl_1_bss_5480;
 }
 /* fzgx:end fn_1_36AD0 */
@@ -7720,8 +7548,8 @@ void fn_1_37E98(void) {
 /* fzgx:begin fn_1_382C4 */
 /* fn_1_382C4: block-private types (p0b) */
 /* Obj3C30: see Obj3C30 */
-/* RaceBuf: see RaceBuf */
-/* Racer: see Racer */
+/* RaceBuf: see struct RaceBuf */
+/* Racer: see struct Racer */
 
 u8 lbl_1_bss_26C6A = 0;
 
@@ -7834,7 +7662,7 @@ void fn_1_385A4(void)
 /* fzgx:begin fn_1_3867C */
 /* fn_1_3867C: block-private types (p0b) */
 /* Obj3C30: see Obj3C30 */
-/* Racer: see Racer */
+/* Racer: see struct Racer */
 
 void fn_1_3867C(void) {
     GameRecord records[4];
@@ -7843,7 +7671,7 @@ void fn_1_3867C(void) {
     u32 mode;
     s16 players;
     s16 shift;
-    GameCar *car;
+    struct GameCar *car;
     s16 i;
     s16 j;
 
@@ -7888,9 +7716,9 @@ void fn_1_3867C(void) {
         fn_1_12C0EC(&lbl_1_bss_26C70.unk_1C[i]);
         if (car != NULL) {
             if (car->unk_328 == records[i].unk_2 && lbl_1_bss_960 != 9) {
-                lbl_1_bss_8B3A0.unk_C[i].unk_8 = records[i].unk_8;
+                lbl_1_bss_8B3A0.players[i].unk_8 = records[i].unk_8;
             } else {
-                lbl_1_bss_8B3A0.unk_C[i].unk_8 = 1 << (car->unk_3B8 % 4);
+                lbl_1_bss_8B3A0.players[i].unk_8 = 1 << (car->unk_3B8 % 4);
             }
             if (!(car->unk_390 & 0x04000000)) {
                 if (car->unk_324 != -1) {
@@ -7899,7 +7727,7 @@ void fn_1_3867C(void) {
                 fn_80008BA8(&lbl_1_bss_2A7E0[car->unk_328], car, sizeof(GameCar));
             } else {
                 for (j = 0; j < 8; j++) {
-                    u8 bits = lbl_1_bss_8B3A0.unk_C[i].unk_8;
+                    u8 bits = lbl_1_bss_8B3A0.players[i].unk_8;
                     if (bits & (1 << j)) {
                         break;
                     }
@@ -8009,21 +7837,21 @@ void fn_1_38CF4(void) {
     s16 i;
     s16 k;
     s8 single;
-    GameCar *drv;
+    struct GameCar *drv;
     void *obj;
     u32 save;
     s32 old;
     u32 word;
     u32 any;
     u32 save2;
-    GameCar *car;
+    struct GameCar *car;
 
     single = (lbl_1_bss_3C30.unk_8 == 1);
     for (i = 0; i < lbl_1_bss_3C30.unk_8; i++) {
         if (lbl_1_bss_53F8[i] == NULL) {
-            lbl_1_bss_25C48[i] = lbl_1_bss_8B3A0.unk_9F[i];
+            lbl_1_bss_25C48[i] = lbl_1_bss_8B3A0.level[i];
         } else {
-            lbl_1_bss_53F8[i]->unk_B = lbl_1_bss_8B3A0.unk_9F[i];
+            lbl_1_bss_53F8[i]->unk_B = lbl_1_bss_8B3A0.level[i];
         }
     }
     if (lbl_1_bss_3C30.unk_5 == 2) {
@@ -8056,20 +7884,20 @@ void fn_1_38CF4(void) {
     for (i = 0; i < 4; i++) {
         car = fn_1_86900(i);
         if (car != NULL) {
-            if (lbl_1_bss_8B3A0.unk_C[i].unk_8 != (u8)(1 << car->unk_3B8)) {
+            if (lbl_1_bss_8B3A0.players[i].unk_8 != (u8)(1 << car->unk_3B8)) {
                 if (car->unk_390 & 0x04000000) {
                     for (k = 0; k < 8; k++) {
-                        if ((1 << k) == lbl_1_bss_8B3A0.unk_C[i].unk_8) {
+                        if ((1 << k) == lbl_1_bss_8B3A0.players[i].unk_8) {
                             break;
                         }
                     }
                     car->unk_3B8 = k;
                 } else {
-                    fn_1_81408(car, 1 << car->unk_3B8, lbl_1_bss_8B3A0.unk_C[i].unk_8 << (single ? 0 : 4));
+                    fn_1_81408(car, 1 << car->unk_3B8, lbl_1_bss_8B3A0.players[i].unk_8 << (single ? 0 : 4));
                 }
             }
             for (k = 0; k < 32; k++) {
-                if ((1 << k) == lbl_1_bss_8B3A0.unk_C[i].unk_8) {
+                if ((1 << k) == lbl_1_bss_8B3A0.players[i].unk_8) {
                     break;
                 }
             }
@@ -8728,7 +8556,7 @@ static inline void game_award_points(void)
 void fn_1_3B11C(void)
 {
     s32 cup;
-    GameCar *car;
+    struct GameCar *car;
     s16 v;
 #if VERSION != VERSION_JPN
     s32 j;
@@ -8919,7 +8747,7 @@ void fn_1_3B7D4(void)
             break;
         }
         lbl_1_bss_53F4 = 1;
-        lbl_1_bss_8B3A0.unk_94 |= 0x20;
+        lbl_1_bss_8B3A0.flags |= 0x20;
         fn_1_4A00(0, 0x1E, lbl_1_bss_5100);
         lbl_1_bss_6EAB4.unk_0 |= 0x2C;
         lbl_1_bss_25BA0 = 1;
@@ -9186,7 +9014,7 @@ void fn_1_3CE94(void)
             break;
         }
         lbl_1_bss_53F4 = 1;
-        lbl_1_bss_8B3A0.unk_94 |= 0x20;
+        lbl_1_bss_8B3A0.flags |= 0x20;
         fn_1_4A00(0, 0x1E, lbl_1_bss_5100);
         lbl_1_bss_6EAB4.unk_0 |= 0x2C;
         lbl_1_bss_25BA0 = 1;
@@ -9487,7 +9315,7 @@ void fn_1_3EA90(u8 count, u8 *name_src, u8 *code_src, u32 *value_src) {
 
 /* fzgx:begin fn_1_3EB78 */
 /* fn_1_3EB78: block-private types (p0b) */
-/* RaceBuf: see RaceBuf */
+/* RaceBuf: see struct RaceBuf */
 
 void fn_1_3EB78(u8 count, u8 *names, u8 *codes, u32 *values) {
     s32 i;
@@ -9510,7 +9338,7 @@ void fn_1_3EB78(u8 count, u8 *names, u8 *codes, u32 *values) {
             lbl_1_bss_2627C[n] = values[i];
         }
         lbl_1_bss_25E98[n] = i;
-        lbl_1_bss_25C48[n] = lbl_1_bss_8B3A0.unk_9F[i];
+        lbl_1_bss_25C48[n] = lbl_1_bss_8B3A0.level[i];
         n++;
     }
     lbl_1_bss_3C00 = n;
@@ -9520,7 +9348,7 @@ void fn_1_3EB78(u8 count, u8 *names, u8 *codes, u32 *values) {
 
 /* fzgx:begin fn_1_3EC88 */
 /* fn_1_3EC88: block-private types (p0b) */
-/* RaceBuf: see RaceBuf */
+/* RaceBuf: see struct RaceBuf */
 
 void fn_1_3EC88(u8 count, GameEntrant *src) {
     s16 i;

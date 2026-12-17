@@ -1,4 +1,5 @@
 #include "version.h"
+#include "game/race_select.h"
 #include "dol/mem_util.h"
 #include "rel/main_rel/heap.h"
 #include "scene_id.h"
@@ -75,11 +76,6 @@ typedef struct ReplayState {
     ReplayData *unk_40;
 } ReplayState;
 
-typedef struct ReplayRace {
-    u8 pad_0[0x8];
-    u16 unk_8;
-} ReplayRace;
-
 
 
 
@@ -111,7 +107,6 @@ typedef struct ReplayCallbacks {
 } ReplayCallbacks;
 
 extern ReplayState lbl_1_bss_7EFD8;
-extern ReplayRace lbl_1_bss_8B3A0;
 extern ReplaySlot lbl_1_bss_26B80[];
 extern u32 lbl_801A63C0;
 extern u32 lbl_801A63D0;

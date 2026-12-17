@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "game/race_select.h"
 #include "rel/main_rel/sound_se.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
@@ -134,9 +135,6 @@ struct fn_4_9C14_Save { u32 words[0x14D8]; };
 /* fn_4_3568 */
 struct fn_4_9C14_Request { u8 unk_0; u8 pad_1[3]; u32 unk_4; void *unk_8; void *unk_C; u8 pad_10[0x14]; };
 
-
-/* fn_4_3568 */
-typedef struct { u8 pad_0[0xD4]; CalPair d4; u8 p_d6[2]; CalPair d8; u8 p_da[2]; CalPair dc; u8 p_de[2]; struct { CalPair v; u8 p[2]; } oct[8]; } CalRodata;
 
 
 
@@ -355,7 +353,6 @@ typedef struct {
 } OptionSave;
 extern OptionSave lbl_1_bss_718E0;
 extern u32 lbl_1_bss_7F0C0[0x14D8];
-extern u8 lbl_1_bss_8B3A0[];
 extern s16 lbl_1_bss_962;
 extern u16 lbl_1_bss_968;
 extern u16 lbl_1_bss_96A;
@@ -4984,7 +4981,7 @@ void fn_4_8E38(void) {
         }
         break;
     case 0x5F:
-        fn_4_D1A8(lbl_4_bss_4, lbl_4_bss_8, lbl_1_bss_8B3A0[0x9E]);
+        fn_4_D1A8(lbl_4_bss_4, lbl_4_bss_8, lbl_1_bss_8B3A0.port);
         lbl_4_bss_285 = 3;
         break;
     case 0x60:
@@ -5146,7 +5143,7 @@ void fn_4_9C14(void) {
     }
     if (lbl_4_bss_5619 != 0) {
         lbl_4_bss_5619 = 0;
-        fn_4_D1A8(lbl_4_bss_4, lbl_4_bss_8, lbl_1_bss_8B3A0[0x9E]);
+        fn_4_D1A8(lbl_4_bss_4, lbl_4_bss_8, lbl_1_bss_8B3A0.port);
     }
     if (lbl_4_bss_561B != 0) {
         if (fn_1_B7E98(0) == 0) {
