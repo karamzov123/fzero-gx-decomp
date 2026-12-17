@@ -11,7 +11,7 @@ struct fn_80047608_lbl_8017B158 {
     u32 unk_0;
 };
 struct fn_80047608_lbl_8017B158 lbl_8017B158[2];
-extern u32 ADXCRS_Lock(void);
+extern void ADXCRS_Lock(void);
 extern void ADXCRS_Unlock(void);
 extern u32 ADXSTM_ExecServer(void);
 extern u32 cvFsExecServer(void);

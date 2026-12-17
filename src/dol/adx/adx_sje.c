@@ -122,16 +122,15 @@ typedef struct AdxSjeHandle {
 } AdxSjeHandle;
 
 static inline void *adxsje_memcpy16(void *d, const void *s, u16 n) { return memcpy(d, s, n); }
-extern u32 ADXCRS_Unlock(void);
-extern u32 ADXCRS_Lock(void);
+extern void ADXCRS_Unlock(void);
+extern void ADXCRS_Lock(void);
 extern s32 ADX_CalcHdrInfoLen(s32 a, s32 b, s32 c, s32 d);
 s32 adxsje_output_header(AdxSjeHandle *, SJ *);
 s32 adxsje_write_end_code(AdxSjeHandle *);
 s32 adxsje_encode_data(AdxSjeHandle *);
-struct fn_80049BF4_Arg0;
-u32 adxsje_output_sdata(struct fn_80049BF4_Arg0 *);
+s32 adxsje_output_sdata(AdxSjeHandle *);
 void ADXSJE_ExecHndl(AdxSjeHandle *encoder);
-void adxsje_encode_exec(void *);
+void adxsje_encode_exec(AdxSjeHandle *);
 
 /* file-scope objects of the retail TU, in retail order. The three zero-initialized statics come first in .bss
  * (MWCC lays out initialized objects in definition order, ahead of the uninitialized ones); names and
@@ -237,54 +236,38 @@ void ADXSJE_ExecHndl(AdxSjeHandle *encoder) {
     }
 }
 
-void adxsje_encode_exec(void *arg0) {
-    s32 temp_r3;
+void adxsje_encode_exec(AdxSjeHandle *encoder) {
+    s32 size;
 
-loop_1:
-    if ((s8) (*(u8 *)((u8 *)(arg0) + 3)) == 0) {
-loop_2:
-        temp_r3 = adxsje_encode_data((AdxSjeHandle *)(arg0));
-        if (temp_r3 != 0) {
-            (*(s32 *)((u8 *)(arg0) + 44)) = (s32) ((*(s32 *)((u8 *)(arg0) + 44)) + temp_r3);
-            if ((s32) (*(s32 *)((u8 *)(arg0) + 48)) >= (s32) (*(s32 *)((u8 *)(arg0) + 60))) {
-                (*(u8 *)((u8 *)(arg0) + 3)) = 1U;
-                goto loop_1; /* Preserves the retail branch. */
-            }
-            goto loop_2; /* Preserves the retail branch. */
+    for (;;) {
+        if (encoder->stopped != 0) {
+            break;
         }
-    } else if (adxsje_write_end_code((AdxSjeHandle *)(arg0)) > 0) {
-        (*(s8 *)((u8 *)(arg0) + 1)) = 3;
+        do {
+            size = adxsje_encode_data(encoder);
+            if (size == 0) {
+                return;
+            }
+            encoder->output_length += size;
+        } while (encoder->sample_position < encoder->sample_count);
+        encoder->stopped = 1;
+    }
+    if (adxsje_write_end_code(encoder) > 0) {
+        encoder->status = 3;
     }
 }
 
-struct fn_80047ADC_Arg0 {
-    u8 pad_0[0x3C];
-    u32 unk_3C;
-    u8 pad_40[0x8];
-    u32 unk_48;
-    u8 pad_4C[0xC];
-    u32 unk_58;
-    u32 unk_5C;
-    u32 unk_60;
-};
-
-void ADXSJE_SetConfigSfa(struct fn_80047ADC_Arg0 *arg0, u32 arg1, u32 arg2, u32 arg3) {
-    arg0->unk_58 = arg1;
-    arg0->unk_5C = arg2;
-    arg0->unk_3C = arg3;
-    arg0->unk_60 = arg3;
-    arg0->unk_48 = 284;
+void ADXSJE_SetConfigSfa(AdxSjeHandle *encoder, s32 channels, s32 sample_rate, s32 sample_count) {
+    encoder->channel_count = channels;
+    encoder->sample_rate = sample_rate;
+    encoder->sample_count = sample_count;
+    encoder->total_samples = sample_count;
+    encoder->header_length = 0x11C;
 }
 
-struct fn_80047AF8_Arg0 {
-    u8 pad_0[0x3];
-    u8 unk_3;
-};
-
-void ADXSJE_Stop(struct fn_80047AF8_Arg0 *arg0) {
-    arg0->unk_3 = 1;
+void ADXSJE_Stop(AdxSjeHandle *encoder) {
+    encoder->stopped = 1;
 }
-
 
 void ADXSJE_Start(AdxSjeHandle *encoder) {
     s32 channel;
@@ -311,46 +294,25 @@ void ADXSJE_Start(AdxSjeHandle *encoder) {
     encoder->status = 1;
 }
 
-u32 ADXSJE_Destroy(u32 arg0, u32 arg1, u32 arg2) {
-    u32 v0;
-    u32 v1;
-    u32 v2;
-    u32 t0, t1, t2, t3, t4;
-    v0 = arg0;
-    if (arg0 != 0) {
-    t0 = ADXCRS_Lock();
-    v0 = t0;
-    v0 = *(u32 *)(arg0 + 128);
-    v1 = arg1;
-    v2 = arg2;
-    if (v0 != 0) {
-    if (v0 != 0) {
-    v1 = 0;
-    *(u8 *)((u8 *)v0 + 0) = 0;
-    v2 = 144;
-    t1 = (u32)memset((void *)v0, v1, v2);
-    v0 = t1;
+static inline void adxsje_destroy_filter(struct AdxSjePredictorFilter *filter) {
+    if (filter != 0) {
+        filter->used = 0;
+        memset(filter, 0, sizeof(*filter));
     }
+}
+
+void ADXSJE_Destroy(AdxSjeHandle *encoder) {
+    if (encoder != 0) {
+        ADXCRS_Lock();
+        if (encoder->filter[0] != 0) {
+            adxsje_destroy_filter(encoder->filter[0]);
+        }
+        if (encoder->filter[1] != 0) {
+            adxsje_destroy_filter(encoder->filter[1]);
+        }
+        memset(encoder, 0, 4);
+        ADXCRS_Unlock();
     }
-    v0 = *(u32 *)(arg0 + 132);
-    if (v0 != 0) {
-    if (v0 != 0) {
-    v1 = 0;
-    *(u8 *)((u8 *)v0 + 0) = 0;
-    v2 = 144;
-    t2 = (u32)memset((void *)v0, v1, v2);
-    v0 = t2;
-    }
-    }
-    v0 = arg0;
-    v1 = 0;
-    v2 = 4;
-    t3 = (u32)memset((void *)v0, v1, v2);
-    v0 = t3;
-    t4 = ADXCRS_Unlock();
-    v0 = t4;
-    }
-    return v0;
 }
 
 /* ADXSJE_Create, from the CC0 MK Deception decomp (adx_sje.c). GX's older SDK has
@@ -792,89 +754,41 @@ s32 adxsje_encode_data(AdxSjeHandle *encoder) {
         if (encoded_samples == 0) {
             break;
         }
-        total_size += adxsje_output_sdata((struct fn_80049BF4_Arg0 *)encoder);
+        total_size += adxsje_output_sdata(encoder);
     } while (encoder->sample_position < encoder->sample_count);
     return total_size;
 }
 
-typedef struct fn_80049BF4_Vtbl {
-    u8 pad_0[0x18];
-    void (*unk18)(void *, s32, s32, void *);
-    void (*unk1C)(void *, s32, void *);
-    void (*unk20)(void *, s32, void *);
-} fn_80049BF4_Vtbl;
+s32 adxsje_output_sdata(AdxSjeHandle *encoder) {
+    s32 channel;
+    s32 total_size;
+    SJ *output;
+    s32 value;
+    s16 sample;
+    s8 byte;
 
-typedef struct fn_80049BF4_Obj {
-    fn_80049BF4_Vtbl *vtbl;
-} fn_80049BF4_Obj;
+    channel = 0;
+    total_size = 0;
+    output = encoder->output;
+    for (; channel < encoder->channel_count; channel++) {
+        const s32 *encoded_words;
 
-typedef struct fn_80049BF4_Buf {
-    void *data;
-    u32 size;
-} fn_80049BF4_Buf;
-
-struct fn_80049BF4_Arg0 {
-    u8 pad_0[0xC];
-    fn_80049BF4_Obj *unk_C;
-};
-
-
-u32 adxsje_output_sdata(struct fn_80049BF4_Arg0 *arg0) {
-    u8 *p1 = (u8 *)arg0;
-    u8 *p2 = (u8 *)arg0;
-    s32 i = 0;
-    u32 sum = 0;
-    fn_80049BF4_Obj *v0 = arg0->unk_C;
-    s16 v5;
-    s16 d;
-    s32 x;
-    s16 v7;
-    fn_80049BF4_Buf b1;
-    fn_80049BF4_Buf b2;
-    fn_80049BF4_Buf b3;
-    u8 b8[4];
-
-    while (i < (s32)*(u32 *)((u8 *)arg0 + 0x58)) {
-        v5 = *(s16 *)((u8 *)arg0 + 0x2D0);
-        d = *(s16 *)(p1 + 0x290) - 1;
-        x = d ^ v5;
-        *(s16 *)((u8 *)arg0 + 0x2D0) =
-            (s16)(*(s16 *)((u8 *)arg0 + 0x2D4) + v5 * *(s16 *)((u8 *)arg0 + 0x2D2));
-        *(s16 *)((u8 *)arg0 + 0x2D0) = *(s16 *)((u8 *)arg0 + 0x2D0) & 0x7FFF;
-        if (*(s32 *)(p2 + 0x2A8) == 0 && *(s32 *)(p2 + 0x2AC) == 0 &&
-            *(s32 *)(p2 + 0x2B0) == 0 && *(s32 *)(p2 + 0x2B4) == 0) {
-            x = 0;
+        value = (s16)(encoder->scale[channel] - 1) ^ encoder->random_seed;
+        encoder->random_seed = (s16)(encoder->random_increment + encoder->random_seed * encoder->random_multiplier);
+        encoder->random_seed &= 0x7FFF;
+        encoded_words = (const s32 *)encoder->encoded[channel];
+        if (encoded_words[0] == 0 && encoded_words[1] == 0 && encoded_words[2] == 0 && encoded_words[3] == 0) {
+            value = 0;
         }
-        v7 = (s16)x;
-        b8[0] = (s32)v7 >> 8;
-        v0->vtbl->unk18(v0, 0, 1, &b1);
-        if ((s32)b1.size < 1) {
-            v0->vtbl->unk1C(v0, 0, &b1);
-        } else {
-            memcpy(b1.data, b8, 1);
-            v0->vtbl->unk20(v0, 1, &b1);
-        }
-        b8[0] = v7;
-        v0->vtbl->unk18(v0, 0, 1, &b2);
-        if ((s32)b2.size < 1) {
-            v0->vtbl->unk1C(v0, 0, &b2);
-        } else {
-            memcpy(b2.data, b8, 1);
-            v0->vtbl->unk20(v0, 1, &b2);
-        }
-        v0->vtbl->unk18(v0, 0, 16, &b3);
-        if ((s32)b3.size < 16) {
-            v0->vtbl->unk1C(v0, 0, &b3);
-        } else {
-            memcpy(b3.data, p2 + 0x2A8, 16);
-            v0->vtbl->unk20(v0, 1, &b3);
-        }
-        sum += 18;
-        p1 += 2;
-        p2 += 0x10;
-        i++;
+        sample = value;
+        byte = sample >> 8;
+        adxsje_put(output, &byte, 1);
+        byte = sample;
+        adxsje_put(output, &byte, 1);
+        adxsje_put(output, encoder->encoded[channel], sizeof(encoder->encoded[channel]));
+        total_size += ADXSJE_BLOCK_BYTES;
     }
-    return sum;
+    return total_size;
 }
 
 typedef char AdxSjeIirFilterSizeCheck[sizeof(struct AdxSjeIirFilter) == 0x0C ? 1 : -1];

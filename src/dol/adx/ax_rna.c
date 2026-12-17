@@ -2,12 +2,6 @@
 #include "types.h"
 #include "msl/string.h"
 
-typedef void (*fn_8005A5BC_Fn0)(u32, u32);
-
-extern u32 lbl_80190B70[];
-extern u32 lbl_80190B74[];
-
-
 extern void SJCRS_Unlock(void);
 
 void GCRNA_UnlockCs(void);

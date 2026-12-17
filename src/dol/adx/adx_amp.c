@@ -1,24 +1,6 @@
 #include "types.h"
 #include "msl/string.h"
 
-struct fn_80046508_Arg0 {
-    u8 pad_0[0x20];
-    u32 unk_20;
-};
-
-void ADXAMP_SetSfreq(struct fn_80046508_Arg0 *arg0, u32 arg1) {
-    arg0->unk_20 = arg1;
-}
-
-struct fn_80046510_Arg0 {
-    u8 pad_0[0x1];
-    u8 unk_1;
-};
-
-void ADXAMP_Stop(struct fn_80046510_Arg0 *arg0) {
-    arg0->unk_1 = 0;
-}
-
 typedef struct SJCK {
     unsigned char *data;
     int len;
@@ -62,8 +44,18 @@ typedef struct ADX_AMP {
 
 typedef ADX_AMP *ADXAMP;
 
-extern u32 ADXCRS_Unlock(u32);
-extern u32 ADXCRS_Lock(void);
+typedef char ADXAMPSizeCheck[sizeof(ADX_AMP) == 0x30 ? 1 : -1];
+
+extern void ADXCRS_Lock(void);
+extern void ADXCRS_Unlock(void);
+
+void ADXAMP_SetSfreq(ADXAMP amp, s32 sfreq) {
+    amp->sfreq = sfreq;
+}
+
+void ADXAMP_Stop(ADXAMP amp) {
+    amp->stat = 0;
+}
 
 void ADXAMP_Start(ADXAMP amp) {
     SJCK chunk;
@@ -90,18 +82,10 @@ void ADXAMP_Start(ADXAMP amp) {
     amp->stat = 2;
 }
 
-u32 ADXAMP_Destroy(u32 arg0) {
-    u32 v0;
-    u32 t0, t1, t2;
-    v0 = arg0;
-    if (arg0 != 0) {
-        t0 = ADXCRS_Lock();
-        v0 = t0;
-        v0 = arg0;
-        t1 = (u32)memset((void *)v0, 0, 48);
-        v0 = t1;
-        t2 = ADXCRS_Unlock(v0);
-        v0 = t2;
+void ADXAMP_Destroy(ADXAMP amp) {
+    if (amp != 0) {
+        ADXCRS_Lock();
+        memset(amp, 0, sizeof(*amp));
+        ADXCRS_Unlock();
     }
-    return v0;
 }

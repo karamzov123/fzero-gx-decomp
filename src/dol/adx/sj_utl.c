@@ -2,16 +2,6 @@
 #include "msl/string.h"
 
 
-/* --- dol/SJUNI_Init.c --- */
-struct fn_80058754_lbl_8018F2A8 {
-    u32 unk_0;
-};
-
-extern struct fn_80058754_lbl_8018F2A8 lbl_8018F2A8[];
-extern u32 lbl_8018F2AC[];
-u32 SJUNI_Init(u32 arg0, u32 arg1);
-
-/* --- dol/SJ_SearchTag.c --- */
 typedef struct SJCK {
     unsigned char *data;
     int len;
@@ -68,33 +58,17 @@ unsigned char *SJ_SearchTag(const SJCK *source, const char *tag, const char *ter
     return current < end ? current : 0;
 }
 
-/* --- dol/SJ_SplitChunk.c --- */
-/* --- dol/SJ_SplitChunk.c --- */
-struct fn_800589BC_Arg2 {
-    u32 unk_0;
-    u32 unk_4;
-};
-struct fn_800589BC_Arg3 {
-    u32 unk_0;
-    u32 unk_4;
-};
-struct fn_800589BC_Copy8 { u32 a[2]; };
-
-u32 SJ_SplitChunk(u32 arg0, u32 arg1, struct fn_800589BC_Arg2 *arg2, struct fn_800589BC_Arg3 *arg3) {
-    u32 v0;
-    u32 v1;
-    *(struct fn_800589BC_Copy8 *)(u32)arg2 = *(struct fn_800589BC_Copy8 *)arg0;
-    arg3->unk_4 = arg2->unk_4;
-    if ((s32)arg2->unk_4 > (s32)arg1) {
-    arg2->unk_4 = arg1;
+/* Splits a chunk at nbyte: the first part is at most nbyte long, the remainder is the rest (null when empty). */
+void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder) {
+    *first = *source;
+    remainder->len = first->len;
+    if (first->len > nbyte) {
+        first->len = nbyte;
     }
-    v0 = arg2->unk_4;
-    arg3->unk_4 = (arg3->unk_4 - v0);
-    if ((s32)arg3->unk_4 == 0) {
-    arg3->unk_0 = 0;
-    return v0;
+    remainder->len -= first->len;
+    if (remainder->len == 0) {
+        remainder->data = 0;
+    } else {
+        remainder->data = first->data + first->len;
     }
-    v1 = arg2->unk_0;
-    arg3->unk_0 = (v1 + arg2->unk_4);
-    return v1;
 }
