@@ -548,17 +548,6 @@ struct fn_10_1772C_SelEntry {
     char text[17];
 };
 /* fn_10_17814 */
-/* fn_10_17E44 */
-struct Sig_fn_1_52250_fn_1_52250_Arg0 {
-    u8 pad_0[0x54];
-    f32 unk_54;
-};
-/* fn_10_17E44 */
-struct Sig_fn_1_52250_fn_1_52250_Arg1 {
-    f32 unk_0;
-    u8 pad_4[0x8];
-    f32 unk_C;
-};
 /* fn_10_18A50 */
 typedef struct {
     u16 unk_0;
@@ -991,7 +980,7 @@ extern void fn_10_17814(s32 arg0);
 extern void fn_10_17E44(const RaceSelect *arg0, s32 arg1, s32 arg2);
 extern u16 fn_1_A5D88(void);
 extern void fn_1_13E080(u32, u32, u32, u32);
-extern void fn_1_52250(struct Sig_fn_1_52250_fn_1_52250_Arg0 *, struct Sig_fn_1_52250_fn_1_52250_Arg1 *);
+extern void fn_1_52250(const FontDrawPacket *, FontVertex *);
 extern u16 fn_1_A5D9C(void);
 extern u32 fn_1_8D3F8(void *, void *, void *, void *);
 extern void fn_1_131B90(void);
@@ -5149,7 +5138,7 @@ void fn_10_17E44(const RaceSelect *arg0, s32 arg1, s32 arg2) {
             fn_1_49410();
             fn_1_494DC(5);
             fn_1_495B0(0x80000000);
-            fn_1_49738((FontVertexCallback)fn_1_52250);
+            fn_1_49738(fn_1_52250);
             fn_1_49748(5.0f);
             fn_1_495C8(9);
             fn_1_496FC(arg1 + 124, arg2 + 68);

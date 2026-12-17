@@ -162,14 +162,6 @@ typedef struct {
 	u8 unk_25;
 	u16 unk_26;
 } Entry_28;
-typedef struct { u8 r, g, b, a; } PanelColor;
-typedef union {
-    FontDrawPacket packet;
-    f32 floats[22];
-    u32 words[22];
-    s16 shorts[44];
-    PanelColor colors[22];
-} DrawPacket;
 typedef struct {
     u8 car;
     u8 course;
@@ -1999,18 +1991,6 @@ int fn_1_EB85C(void) {
 #define GHOST_STAFF_LABELS lbl_1_data_3E4DC
 #endif
 
-#define PANEL_COLOR(x) (*(const PanelColor *)&(x))
-
-
-#define PF(p,o) ((p).floats[(o)/4])
-
-#define PW(p,o) ((p).words[(o)/4])
-
-#define PH(p,o) ((p).shorts[(o)/2])
-
-#define PC(p,o) ((p).colors[(o)/4])
-
-#define PB(p,o) (*((u8 *)&(p)+(o)))
 
 
 /* squared length of v */
@@ -2024,17 +2004,17 @@ static inline f32 ghost_vec_sq_len(Vec3 *v) {
 
 void fn_1_EB8F4(void)
 {
-    DrawPacket arrow;
-    DrawPacket selection;
-    DrawPacket badge;
+    FontDrawPacket arrow;
+    FontDrawPacket selection;
+    FontDrawPacket badge;
     char name[32];
-    PanelColor panelColor;
-    PanelColor selectionColor;
-    PanelColor staffOnColor;
-    PanelColor staffOffColor;
-    PanelColor badgeColor;
-    PanelColor ghostOnColor;
-    PanelColor ghostOffColor;
+    GXColor panelColor;
+    GXColor selectionColor;
+    GXColor staffOnColor;
+    GXColor staffOffColor;
+    GXColor badgeColor;
+    GXColor ghostOnColor;
+    GXColor ghostOffColor;
     s16 courseA;
     s16 courseB;
     u32 count;
@@ -2054,7 +2034,7 @@ void fn_1_EB8F4(void)
     f64 pulse;
     u8 *entry;
 
-    panelColor = (PanelColor){0xFF, 0xFF, 0xFF, 0xFF};
+    panelColor = (GXColor){0xFF, 0xFF, 0xFF, 0xFF};
     if (fn_1_B7C00()) return;
     if ((lbl_1_bss_7B1A4) == 0) return;
     if (fn_1_B7E98(0) == 0 && fn_1_B7E98(1) == 0) {
@@ -2168,44 +2148,44 @@ void fn_1_EB8F4(void)
     if (lbl_1_bss_7EA10 > count - 7) (lbl_1_bss_7EA10) = count - 7;
     if (count > 7) {
         if ((lbl_1_bss_7EA10) > 0) {
-            arrow = *(DrawPacket *)&lbl_1_rodata_26F8;
-            PW(arrow,0) = 0x9A00;
-            PF(arrow,4) = 524.0f;
-            PF(arrow,8) = 84.0f;
-            PW(arrow,0x30) = 10;
-            PC(arrow,0x38) = (PanelColor){0x00, 0xFF, 0xFF, 0x00};
-            PH(arrow,0x28) = 0x4000;
-            PF(arrow,0x10) *= 0.4000000059604645 + 0.20000000298023224 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
-            PF(arrow,0x14) *= 0.4000000059604645 + 0.20000000298023224 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
-            PF(arrow,0x2C) = 1.0 - 0.5 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
-            fn_1_4F734(&arrow.packet);
+            arrow = lbl_1_rodata_26F8;
+            arrow.image = 0x9A00;
+            arrow.x = 524.0f;
+            arrow.y = 84.0f;
+            arrow.flags = 10;
+            arrow.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
+            arrow.rotation_z = 0x4000;
+            arrow.scale_x *= 0.4000000059604645 + 0.20000000298023224 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
+            arrow.scale_y *= 0.4000000059604645 + 0.20000000298023224 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
+            arrow.alpha = 1.0 - 0.5 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
+            fn_1_4F734(&arrow);
         }
         if (lbl_1_bss_7EA10 < count - 7) {
-            arrow = *(DrawPacket *)&lbl_1_rodata_26F8;
-            PW(arrow,0) = 0x9A00;
-            PF(arrow,4) = 524.0f;
-            PF(arrow,8) = 336.0f;
-            PW(arrow,0x30) = 10;
-            PC(arrow,0x38) = (PanelColor){0x00, 0xFF, 0xFF, 0x00};
-            PH(arrow,0x28) = -0x4000;
-            PF(arrow,0x10) *= 0.4000000059604645 + 0.20000000298023224 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
-            PF(arrow,0x14) *= 0.4000000059604645 + 0.20000000298023224 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
-            PF(arrow,0x2C) = 1.0 - 0.5 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
-            fn_1_4F734(&arrow.packet);
+            arrow = lbl_1_rodata_26F8;
+            arrow.image = 0x9A00;
+            arrow.x = 524.0f;
+            arrow.y = 336.0f;
+            arrow.flags = 10;
+            arrow.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
+            arrow.rotation_z = -0x4000;
+            arrow.scale_x *= 0.4000000059604645 + 0.20000000298023224 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
+            arrow.scale_y *= 0.4000000059604645 + 0.20000000298023224 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
+            arrow.alpha = 1.0 - 0.5 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
+            fn_1_4F734(&arrow);
         }
     }
-    selection = *(DrawPacket *)&lbl_1_rodata_26F8;
-    PW(selection,0) = 18;
-    PF(selection,0x10) = 23.7f;
-    PF(selection,0x14) = 4.26f;
-    PF(selection,4) = 419.0f;
-    PF(selection,8) = (88 + (lbl_1_bss_7EA00 - (lbl_1_bss_7EA10)) * 35);
-    PF(selection,0x2C) = 0.7f;
-    selectionColor = (PanelColor){0xFF, 0xFF, 0x00, 0xFF};
+    selection = lbl_1_rodata_26F8;
+    selection.image = 18;
+    selection.scale_x = 23.7f;
+    selection.scale_y = 4.26f;
+    selection.x = 419.0f;
+    selection.y = (88 + (lbl_1_bss_7EA00 - (lbl_1_bss_7EA10)) * 35);
+    selection.alpha = 0.7f;
+    selectionColor = (GXColor){0xFF, 0xFF, 0x00, 0xFF};
     selectionColor.b = 127.0 + 128.0 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
-    PF(selection,0xc) = 0.0209f;
-    PC(selection,0x38) = selectionColor;
-    fn_1_4F734(&selection.packet);
+    selection.z = 0.0209f;
+    selection.color = selectionColor;
+    fn_1_4F734(&selection);
     fn_1_49410();
     fn_1_49614();
     fn_1_4955C(0.56f, 0.56f);
@@ -2231,10 +2211,10 @@ void fn_1_EB8F4(void)
                     if (lbl_801A66B4 != 5) fn_1_4966C(0.0f, 0.0f);
 #endif
                     if (ghost_test_flag(0) != 0) {
-                        staffOnColor = (PanelColor){0xFF, 0xFF, 0x00, 0x00};
+                        staffOnColor = (GXColor){0xFF, 0xFF, 0x00, 0x00};
                         fn_1_49514(&staffOnColor);
                     } else {
-                        staffOffColor = (PanelColor){0xC0, 0xC0, 0xC0, 0x00};
+                        staffOffColor = (GXColor){0xC0, 0xC0, 0xC0, 0x00};
                         fn_1_49514(&staffOffColor);
                     }
                     fn_1_496FC(425.0f, (row + 92));
@@ -2246,25 +2226,25 @@ void fn_1_EB8F4(void)
                     courseIndex = lbl_1_data_3E5B4[courseIndex];
                     fn_1_4AE0C("%02d:%02d:%03d", (courseIndex >> 20) & 255, (courseIndex >> 12) & 255, courseIndex & 4095);
                     if (fn_1_F2280(lbl_1_bss_8B3A0.unk_90)) {
-                        badge = *(DrawPacket *)&lbl_1_rodata_26F8;
-                        PW(badge,0) = 0xA107;
-                        PW(badge,0x30) = 10;
-                        PF(badge,0x18) = 0.5f;
-                        PF(badge,0x20) = 0.75f;
-                        PF(badge,4) = VERSION_SELECT(527.0f, 485.0f, 527.0f);
-                        PF(badge,8) = (row + VERSION_SELECT(99, 112, 99));
+                        badge = lbl_1_rodata_26F8;
+                        badge.image = 0xA107;
+                        badge.flags = 10;
+                        badge.u0 = 0.5f;
+                        badge.u1 = 0.75f;
+                        badge.x = VERSION_SELECT(527.0f, 485.0f, 527.0f);
+                        badge.y = (row + VERSION_SELECT(99, 112, 99));
                         pulse = PPC_FABS(lbl_8006D188(lbl_801A66A0 << 9)) < 0.1 ? 0.1
                               : PPC_FABS(lbl_8006D188(lbl_801A66A0 << 9)) > 1.0 ? 1.0
                               : PPC_FABS(lbl_8006D188(lbl_801A66A0 << 9));
-                        PF(badge,0x10) = 0.8999999761581421 * (0.25 * pulse);
-                        PF(badge,0x14) = 0.9f;
-                        badgeColor = (PanelColor){0x00, 0x00, 0x00, 0xFF};
+                        badge.scale_x = 0.8999999761581421 * (0.25 * pulse);
+                        badge.scale_y = 0.9f;
+                        badgeColor = (GXColor){0x00, 0x00, 0x00, 0xFF};
                         badgeColor.r = 64.0 + 191.0 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
                         badgeColor.g = 64.0 + 191.0 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
                         badgeColor.b = 64.0 + 191.0 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
-                        PF(badge,0xc) = 0.02f;
-                        PC(badge,0x38) = badgeColor;
-                        fn_1_4F734(&badge.packet);
+                        badge.z = 0.02f;
+                        badge.color = badgeColor;
+                        fn_1_4F734(&badge);
                     }
                     shown++;
                     row += 35;
@@ -2285,10 +2265,10 @@ void fn_1_EB8F4(void)
                     }
                     if (index < 127) {
                         if (ghost_test_flag(index) != 0) {
-                            ghostOnColor = (PanelColor){0xFF, 0xFF, 0x00, 0x00};
+                            ghostOnColor = (GXColor){0xFF, 0xFF, 0x00, 0x00};
                             fn_1_49514(&ghostOnColor);
                         } else {
-                            ghostOffColor = (PanelColor){0xC0, 0xC0, 0xC0, 0x00};
+                            ghostOffColor = (GXColor){0xC0, 0xC0, 0xC0, 0x00};
                             fn_1_49514(&ghostOffColor);
                         }
                         entry = (u8 *)&lbl_1_bss_7B1AC[index];
@@ -2324,12 +2304,6 @@ u32 fn_1_EC900(void) {
     return lbl_1_bss_7B1A4;
 }
 
-#undef PANEL_COLOR
-#undef PF
-#undef PW
-#undef PH
-#undef PC
-#undef PB
 
 /* fzgx-tu: fn_1_EC910 */
 

@@ -76,21 +76,6 @@ typedef struct {
     void *b, *c, *d, *e, *f, *g;
 } OpMachine;
 
-typedef struct {
-    s32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    u8 pad_18[0x14];
-    f32 unk_2C;
-    s32 unk_30;
-    u32 unk_34;
-    OpColor unk_38;
-    u8 pad_3C[0x1C];
-} OpFontPacket;
-
 
 
 #include "game/game_main.h"
@@ -2478,7 +2463,7 @@ void fn_8_BC04(void) {
 
 void fn_8_BD08(void) {
     u8 buf[0x14B8];
-    OpFontPacket pkt;
+    FontDrawPacket pkt;
     s32 *durs;
     s32 *lens;
     s32 frame;
@@ -2488,19 +2473,19 @@ void fn_8_BD08(void) {
     s32 idx;
 
     fn_1_3EF14(buf);
-    pkt = (*(const OpFontPacket *)&lbl_1_rodata_26F8);
-    pkt.unk_0 = 0x12;
+    pkt = lbl_1_rodata_26F8;
+    pkt.image = 0x12;
     {
-        static const OpColor clear = { 0x00, 0x00, 0x00, 0x00 };
-        pkt.unk_38 = clear;
+        static const GXColor clear = { 0x00, 0x00, 0x00, 0x00 };
+        pkt.color = clear;
     }
-    pkt.unk_2C = 0.5f;
-    pkt.unk_30 = 6;
-    pkt.unk_4 = 320.0f;
-    pkt.unk_8 = 0.0f;
-    pkt.unk_14 = 6.5f;
-    pkt.unk_10 = 81.25f;
-    fn_1_4F734((FontDrawPacket *)&pkt);
+    pkt.alpha = 0.5f;
+    pkt.flags = 6;
+    pkt.x = 320.0f;
+    pkt.y = 0.0f;
+    pkt.scale_y = 6.5f;
+    pkt.scale_x = 81.25f;
+    fn_1_4F734(&pkt);
     fn_1_49410();
     fn_1_494DC(5);
     fn_1_495B0(0x80000000);
@@ -2781,23 +2766,12 @@ void fn_8_C9A8(s32 x, s32 y, f32 alpha) {
     fn_1_4AE0C("/");
 }
 
-typedef struct {
-    f32 value;
-    u8 unk04[0x08];
-    f32 delta;
-} OpTextValue;
-
-typedef struct {
-    u8 unk00[0x54];
-    f32 delta;
-} OpTextState;
-
 void fn_8_CC2C(void *arg0, void *arg1) {
-    OpTextState *state = arg0;
-    OpTextValue *value = arg1;
+    const FontDrawPacket *packet = arg0;
+    FontVertex *vertex = arg1;
     f32 delta;
-    value->value = value->value + (delta = state->delta);
-    value->delta = value->delta + delta;
+    vertex[0].x = vertex[0].x + (delta = packet->unk_54);
+    vertex[1].x = vertex[1].x + delta;
 }
 
 /* The spinning cursor model: its shadow first, then the model itself. */

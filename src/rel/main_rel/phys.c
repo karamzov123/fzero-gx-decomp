@@ -202,7 +202,7 @@ extern void fn_1_DD890(PhysObj *);
 extern void fn_1_9CC40(void);
 
 extern s8 fn_1_A5DC4(void);
-extern void fn_1_4E92C(LocalStruct *, u32, u16, u16, u32);
+extern void fn_1_4E92C(const FontDrawPacket *, u32, u16, u16, u32);
 extern void fn_1_DE9C4(PhysObj *arg0);
 extern void fn_1_DE4B0(PhysObj *obj, Vec3 *dir);
 extern void fn_1_E1934(PhysObj *obj, PhysObj *base, s16 limit);
@@ -3079,19 +3079,19 @@ typedef struct Obj_1A8 {
 void PhysObjPostDisp(void) {
 
     if (lbl_1_bss_7AEB8.flags & (1U << 31)) {
-        LocalStruct sp8 = (*(const LocalStruct *)&lbl_1_rodata_26F8);
-        sp8.unk_4 = (320.0f);
-        sp8.unk_8 = (240.0f);
-        sp8.unk_C = (255.0f);
-        sp8.unk_10 *= ((640.0f) / lbl_1_bss_7AEB8.block.unk_23C);
-        sp8.unk_14 *= ((480.0f) / lbl_1_bss_7AEB8.block.unk_23E);
+        FontDrawPacket sp8 = lbl_1_rodata_26F8;
+        sp8.x = (320.0f);
+        sp8.y = (240.0f);
+        sp8.z = (255.0f);
+        sp8.scale_x *= ((640.0f) / lbl_1_bss_7AEB8.block.unk_23C);
+        sp8.scale_y *= ((480.0f) / lbl_1_bss_7AEB8.block.unk_23E);
         if (fn_1_A5DC4()) {
-            sp8.unk_10 *= (1.27058828f);
-            sp8.unk_14 *= (1.27058828f);
+            sp8.scale_x *= (1.27058828f);
+            sp8.scale_y *= (1.27058828f);
         }
         sp8.color = (GXColor){0, 0, 0, 0};
-        sp8.unk_2C = (0.5f);
-        sp8.unk_30 = 10;
+        sp8.alpha = (0.5f);
+        sp8.flags = 10;
         fn_1_4E92C(&sp8, lbl_1_bss_7AEB8.block.unk_240,
                    lbl_1_bss_7AEB8.block.unk_23C, lbl_1_bss_7AEB8.block.unk_23E,
                    lbl_1_bss_7AEB8.block.unk_26C);

@@ -96561,12 +96561,7 @@ void fn_17_8C7C(s16 arg0) {
 }
 
 
-typedef struct {
-    u32 words[22];
-} Sig_fn_1_51914_fn_1_51914_state;
-
-
-extern void fn_1_51914(const Sig_fn_1_51914_fn_1_51914_state *);
+extern void fn_1_51914(const FontDrawPacket *);
 extern void fn_1_51990(void *);
 
 void fn_17_8D28(void) {
@@ -96574,7 +96569,7 @@ void fn_17_8D28(void) {
     /* frame */
     loc_8 = lbl_1_rodata_26F8;
     loc_8.image = (0x10000 - 29689);
-    fn_1_51914((const Sig_fn_1_51914_fn_1_51914_state *)&loc_8);
+    fn_1_51914(&loc_8);
     loc_8 = lbl_1_rodata_26F8;
     loc_8.image = (0x10000 - 29694);
     loc_8.x = 0.0f;

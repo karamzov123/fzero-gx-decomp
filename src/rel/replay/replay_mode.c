@@ -82,17 +82,6 @@ typedef struct ReplayState {
 
 
 
-/* the menu panel template of lbl_1_rodata_26F8 (0x58 bytes) */
-typedef struct PanelTemplate {
-    u32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    u8 pad_10[0x20];
-    u32 unk_30;
-    u8 pad_34[0x24];
-} PanelTemplate;
-
 typedef struct ReplayScene {
     char *name;
     void (*init)(void);
@@ -446,15 +435,15 @@ void fn_13_B7C(void) {
 /* The panel of the replay menu. MWCC inlines it in fn_13_CDC and the link removes this copy.
    Its float literals are made here: they are at .rodata 0x0, before the colours of fn_13_BCC. */
 static void menu_panel(void) {
-    PanelTemplate panel;
+    FontDrawPacket panel;
 
-    panel = (*(const PanelTemplate *)&lbl_1_rodata_26F8);
-    panel.unk_0 = VERSION_SELECT(0x9604, 0x9604, 0x9602);
-    panel.unk_4 = 167.0f;
-    panel.unk_8 = 38.0f;
-    panel.unk_C = 90.0f;
-    panel.unk_30 = 10;
-    fn_1_4F734((FontDrawPacket *)&panel);
+    panel = lbl_1_rodata_26F8;
+    panel.image = VERSION_SELECT(0x9604, 0x9604, 0x9602);
+    panel.x = 167.0f;
+    panel.y = 38.0f;
+    panel.z = 90.0f;
+    panel.flags = 10;
+    fn_1_4F734(&panel);
 }
 
 void fn_13_BCC(void) {

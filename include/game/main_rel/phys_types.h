@@ -66,21 +66,6 @@ typedef struct PhysObj {
     f32 unk_1A4;
 } PhysObj;
 
-typedef struct LocalStruct {
-    u32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    u8 pad_18[0x14];
-    f32 unk_2C;
-    u32 unk_30;
-    u32 unk_34;
-    GXColor color;
-    u8 pad_3C[0x1C];
-} LocalStruct;
-
 typedef struct {
     u8 pad[0x138];
     u64 flags;

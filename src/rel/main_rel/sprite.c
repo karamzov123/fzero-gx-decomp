@@ -119,23 +119,6 @@ typedef struct DrawFields {
 } DrawFields;
 
 
-/* fn_1_50190 */
-struct Pkt88 { u32 words[22]; };
-
-/* fn_1_508C4 */
-typedef struct fn_1_508C4_FontObject {
-    u32 unk0;
-    f32 start_x;
-    f32 start_y;
-    f32 pos_x;
-    f32 scale_x;
-    f32 scale_y;
-    u8 data[0x40];
-} fn_1_508C4_FontObject;
-
-/* fn_1_508C4 */
-struct fn_1_50A90_Copy88 { u32 a[22]; };
-
 
 /* fn_1_519FC */
 typedef struct {
@@ -147,19 +130,6 @@ typedef struct {
     f32 w;
 } fn_1_51C74_FontData;
 
-
-/* fn_1_519FC */
-struct fn_1_52250_Arg0 {
-    u8 pad_0[0x54];
-    f32 unk_54;
-};
-
-/* fn_1_519FC */
-struct fn_1_52250_Arg1 {
-    f32 unk_0;
-    u8 pad_4[0x8];
-    f32 unk_C;
-};
 
 
 /* fn_1_5233C */
@@ -177,60 +147,6 @@ typedef struct {
     s16 unk_28;
 } FontState_52718;
 
-
-/* fn_1_53B14 */
-typedef struct {
-    u32 unk0;
-    f32 unk4;
-    f32 unk8;
-    f32 unkC;
-    f32 unk10[7];
-    f32 unk2C;
-    s32 unk30;
-    s32 unk34;
-    u32 unk38;
-    s32 unk3C[7];
-} Fn53B14Params;
-
-/* fn_1_53BD8 */
-typedef struct {
-    s32 unk0;
-    f32 unk4;
-    f32 unk8;
-    f32 unkC;
-    f32 unk10[7];
-    f32 unk2C;
-    s32 unk30;
-    s32 unk34;
-    u32 unk38;
-    s32 unk3C[7];
-} Fn53BD8Params;
-
-/* fn_1_53C9C */
-typedef struct Pk {
-    s32 a;
-    f32 x, y, z;
-    s32 pad1[7];
-    f32 al;
-    s32 b;
-    s32 pad2;
-    s32 col;
-    s32 pad3[7];
-} Pk;
-
-/* fn_1_53E40 */
-typedef struct {
-	u32 field_0;
-	f32 field_4;
-	f32 field_8;
-	f32 field_c;
-	u8 pad_10[0x1c];
-	f32 field_2c;
-	u32 field_30;
-	u8 pad_34[4];
-	u32 field_38;
-	u8 pad_3c[0x1c];
-} Record;
 
 /* fn_1_53FE4 */
 typedef struct {
@@ -313,8 +229,8 @@ void fn_1_4F724(void);
 s32 fn_1_4FC50(const FontDrawPacket *obj, u32 format, u16 width, u16 height, void *pixels);
 void fn_1_4FD64(f32 arg0);
 void fn_1_50164(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
-void fn_1_50190(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5);
-void fn_1_508C4(fn_1_508C4_FontObject *obj, f32 dx, f32 dy);
+void fn_1_50190(FontDrawPacket *packet, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5);
+void fn_1_508C4(FontDrawPacket *obj, f32 dx, f32 dy);
 void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
 void fn_1_51564(u16 first, u16 second, u16 third, u16 fourth, u16 fifth, u16 sixth);
 void fn_1_5158C(FontDrawPacket *packet, u32 color, s16 x, s16 y);
@@ -333,7 +249,7 @@ void fn_1_520A0(void);
 void fn_1_520CC(void);
 f32 fn_1_520F8(s32 value);
 f32 fn_1_521B8(s32 value);
-void fn_1_52250(struct fn_1_52250_Arg0 *arg0, struct fn_1_52250_Arg1 *arg1);
+void fn_1_52250(const FontDrawPacket *packet, FontVertex *vertex);
 void fn_1_52270(const FontDrawPacket *packet);
 void fn_1_5233C(const struct FontDrawPacket *arg0, struct FontVertex *arg1);
 void fn_1_52690(const FontDrawPacket *packet);
@@ -1170,8 +1086,8 @@ void fn_1_50164(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b) {
 
 /* fzgx:begin fn_1_50190 */
 
-void fn_1_50190(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
-    struct Pkt88 loc_8;
+void fn_1_50190(FontDrawPacket *packet, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
+    FontDrawPacket part;
     f32 temp_f31;
     f32 var_f30;
     f32 temp_f29;
@@ -1191,8 +1107,8 @@ void fn_1_50190(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg
     u32 temp_r0;
     u32 temp_r0_2;
 
-    temp_f23 = fn_1_48690((*(u32 *)(arg0)));
-    temp_f24 = (fn_1_486C4((*(u32 *)(arg0))) - farg4) - farg5;
+    temp_f23 = fn_1_48690(packet->image);
+    temp_f24 = (fn_1_486C4(packet->image) - farg4) - farg5;
     temp_f25 = (temp_f23 - farg2) - farg3;
     temp_f26 = (farg0 - farg2) - farg3;
     inner_h = (farg1 - farg4) - farg5;
@@ -1200,105 +1116,105 @@ void fn_1_50190(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg
         return;
     }
     {
-        temp_r4 = *(u32 *)((u8 *)(arg0) + 48);
+        temp_r4 = packet->flags;
         temp_r0 = temp_r4 & 3;
         switch (temp_r0) {
         case 1:
         default:
-            var_f22 = *(f32 *)((u8 *)(arg0) + 4);
+            var_f22 = packet->x;
             break;
         case 2:
             half = farg0 / 2.0f;
-            var_f22 = (*(f32 *)((u8 *)(arg0) + 4)) - half;
+            var_f22 = packet->x - half;
             break;
         case 3:
-            var_f22 = (*(f32 *)((u8 *)(arg0) + 4)) - farg0;
+            var_f22 = packet->x - farg0;
             break;
         }
         temp_r0_2 = (temp_r4 >> 2U) & 3;
         switch (temp_r0_2) {
         case 1:
         default:
-            var_f30 = *(f32 *)((u8 *)(arg0) + 8);
+            var_f30 = packet->y;
             break;
         case 2:
             half = farg1 / 2.0f;
-            var_f30 = (*(f32 *)((u8 *)(arg0) + 8)) - half;
+            var_f30 = packet->y - half;
             break;
         case 3:
-            var_f30 = (*(f32 *)((u8 *)(arg0) + 8)) - farg1;
+            var_f30 = packet->y - farg1;
             break;
         }
-        loc_8 = *(struct Pkt88 *)(arg0);
-        fn_1_51678((void *)((FontDrawPacket *)((FontDrawPacket *) &loc_8)), (*(u32 *)(arg0)), (0), (0), farg2, farg4);
-        (*(f32 *)((u8 *)(&loc_8) + 4)) = var_f22;
-        (*(f32 *)((u8 *)(&loc_8) + 8)) = var_f30;
-        (loc_8.words)[0xC] &= 0xFFFFFFF0;
-        fn_1_4F734((void *)((FontDrawPacket *)((FontDrawPacket *) &loc_8)));
-        loc_8 = *(struct Pkt88 *)(arg0);
-        fn_1_51678((void *)((FontDrawPacket *)((FontDrawPacket *) &loc_8)), (*(u32 *)(arg0)), farg2, (0), temp_f25, farg4);
+        part = *packet;
+        fn_1_51678(&part, packet->image, 0, 0, farg2, farg4);
+        part.x = var_f22;
+        part.y = var_f30;
+        part.flags &= 0xFFFFFFF0;
+        fn_1_4F734(&part);
+        part = *packet;
+        fn_1_51678(&part, packet->image, farg2, 0, temp_f25, farg4);
         temp_f29 = temp_f26;
         temp_f29 /= temp_f25;
-        (*(f32 *)((u8 *)(&loc_8) + 8)) = var_f30;
+        part.y = var_f30;
         temp_f31 = var_f22 + farg2;
-        (loc_8.words)[0xC] &= 0xFFFFFFF0;
-        (*(f32 *)((u8 *)(&loc_8) + 4)) = temp_f31;
-        (*(f32 *)((u8 *)(&loc_8) + 16)) *= temp_f29;
-        fn_1_4F734((void *)((FontDrawPacket *)((FontDrawPacket *) &loc_8)));
-        loc_8 = *(struct Pkt88 *)(arg0);
+        part.flags &= 0xFFFFFFF0;
+        part.x = temp_f31;
+        part.scale_x *= temp_f29;
+        fn_1_4F734(&part);
+        part = *packet;
         temp_f27 = farg2;
         temp_f27 += temp_f25;
-        fn_1_51678((void *)((FontDrawPacket *)((FontDrawPacket *) &loc_8)), (*(u32 *)(arg0)), temp_f27, (0), farg3, farg4);
+        fn_1_51678(&part, packet->image, temp_f27, 0, farg3, farg4);
         temp_f26 = temp_f26 + temp_f31;
-        (*(f32 *)((u8 *)(&loc_8) + 8)) = var_f30;
-        (*(f32 *)((u8 *)(&loc_8) + 4)) = temp_f26;
-        (loc_8.words)[0xC] &= 0xFFFFFFF0;
-        fn_1_4F734((void *)((FontDrawPacket *)((FontDrawPacket *) &loc_8)));
-        loc_8 = *(struct Pkt88 *)(arg0);
-        fn_1_51678((void *)((FontDrawPacket *)((FontDrawPacket *) &loc_8)), (*(u32 *)(arg0)), (0), farg4, farg2, temp_f24);
+        part.y = var_f30;
+        part.x = temp_f26;
+        part.flags &= 0xFFFFFFF0;
+        fn_1_4F734(&part);
+        part = *packet;
+        fn_1_51678(&part, packet->image, 0, farg4, farg2, temp_f24);
         temp_f28 = inner_h / temp_f24;
-        (*(f32 *)((u8 *)(&loc_8) + 4)) = var_f22;
+        part.x = var_f22;
         temp_f30 = var_f30 + farg4;
-        (loc_8.words)[0xC] &= 0xFFFFFFF0;
-        (*(f32 *)((u8 *)(&loc_8) + 8)) = temp_f30;
-        (*(f32 *)((u8 *)(&loc_8) + 20)) *= temp_f28;
-        fn_1_4F734((void *)((FontDrawPacket *)((FontDrawPacket *) &loc_8)));
-        loc_8 = *(struct Pkt88 *)(arg0);
-        fn_1_51678((void *)((FontDrawPacket *)((FontDrawPacket *) &loc_8)), (*(u32 *)(arg0)), farg2, farg4, temp_f25, temp_f24);
-        (*(f32 *)((u8 *)(&loc_8) + 4)) = temp_f31;
-        (*(f32 *)((u8 *)(&loc_8) + 8)) = temp_f30;
-        (*(f32 *)((u8 *)(&loc_8) + 16)) *= temp_f29;
-        (*(f32 *)((u8 *)(&loc_8) + 20)) *= temp_f28;
-        (loc_8.words)[0xC] &= 0xFFFFFFF0;
-        fn_1_4F734((void *)((FontDrawPacket *)((FontDrawPacket *) &loc_8)));
-        loc_8 = *(struct Pkt88 *)(arg0);
-        fn_1_51678((void *)((FontDrawPacket *)((FontDrawPacket *) &loc_8)), (*(u32 *)(arg0)), temp_f27, farg4, farg3, temp_f24);
-        (*(f32 *)((u8 *)(&loc_8) + 4)) = temp_f26;
-        (*(f32 *)((u8 *)(&loc_8) + 8)) = temp_f30;
-        (*(f32 *)((u8 *)(&loc_8) + 20)) *= temp_f28;
-        (loc_8.words)[0xC] &= 0xFFFFFFF0;
-        fn_1_4F734((void *)((FontDrawPacket *)((FontDrawPacket *) &loc_8)));
-        loc_8 = *(struct Pkt88 *)(arg0);
+        part.flags &= 0xFFFFFFF0;
+        part.y = temp_f30;
+        part.scale_y *= temp_f28;
+        fn_1_4F734(&part);
+        part = *packet;
+        fn_1_51678(&part, packet->image, farg2, farg4, temp_f25, temp_f24);
+        part.x = temp_f31;
+        part.y = temp_f30;
+        part.scale_x *= temp_f29;
+        part.scale_y *= temp_f28;
+        part.flags &= 0xFFFFFFF0;
+        fn_1_4F734(&part);
+        part = *packet;
+        fn_1_51678(&part, packet->image, temp_f27, farg4, farg3, temp_f24);
+        part.x = temp_f26;
+        part.y = temp_f30;
+        part.scale_y *= temp_f28;
+        part.flags &= 0xFFFFFFF0;
+        fn_1_4F734(&part);
+        part = *packet;
         temp_f28_2 = farg4 + temp_f24;
-        fn_1_51678((void *)((FontDrawPacket *)((FontDrawPacket *) &loc_8)), (*(u32 *)(arg0)), (0), temp_f28_2, farg2, farg5);
+        fn_1_51678(&part, packet->image, 0, temp_f28_2, farg2, farg5);
         temp_f30_2 = inner_h + temp_f30;
-        (*(f32 *)((u8 *)(&loc_8) + 4)) = var_f22;
-        (*(f32 *)((u8 *)(&loc_8) + 8)) = temp_f30_2;
-        (loc_8.words)[0xC] &= 0xFFFFFFF0;
-        fn_1_4F734((void *)((FontDrawPacket *)((FontDrawPacket *) &loc_8)));
-        loc_8 = *(struct Pkt88 *)(arg0);
-        fn_1_51678((void *)((FontDrawPacket *)((FontDrawPacket *) &loc_8)), (*(u32 *)(arg0)), farg2, temp_f28_2, temp_f25, farg5);
-        (*(f32 *)((u8 *)(&loc_8) + 4)) = temp_f31;
-        (*(f32 *)((u8 *)(&loc_8) + 8)) = temp_f30_2;
-        (*(f32 *)((u8 *)(&loc_8) + 16)) *= temp_f29;
-        (loc_8.words)[0xC] &= 0xFFFFFFF0;
-        fn_1_4F734((void *)((FontDrawPacket *)((FontDrawPacket *) &loc_8)));
-        loc_8 = *(struct Pkt88 *)(arg0);
-        fn_1_51678((void *)((FontDrawPacket *)((FontDrawPacket *) &loc_8)), (*(u32 *)(arg0)), temp_f27, temp_f28_2, farg3, farg5);
-        (*(f32 *)((u8 *)(&loc_8) + 4)) = temp_f26;
-        (*(f32 *)((u8 *)(&loc_8) + 8)) = temp_f30_2;
-        (loc_8.words)[0xC] &= 0xFFFFFFF0;
-        fn_1_4F734((void *)((FontDrawPacket *)((FontDrawPacket *) &loc_8)));
+        part.x = var_f22;
+        part.y = temp_f30_2;
+        part.flags &= 0xFFFFFFF0;
+        fn_1_4F734(&part);
+        part = *packet;
+        fn_1_51678(&part, packet->image, farg2, temp_f28_2, temp_f25, farg5);
+        part.x = temp_f31;
+        part.y = temp_f30_2;
+        part.scale_x *= temp_f29;
+        part.flags &= 0xFFFFFFF0;
+        fn_1_4F734(&part);
+        part = *packet;
+        fn_1_51678(&part, packet->image, temp_f27, temp_f28_2, farg3, farg5);
+        part.x = temp_f26;
+        part.y = temp_f30_2;
+        part.flags &= 0xFFFFFFF0;
+        fn_1_4F734(&part);
     }
 }
 
@@ -1307,8 +1223,8 @@ void fn_1_50190(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg
 /* fzgx:begin fn_1_508C4 */
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
-void fn_1_508C4(fn_1_508C4_FontObject *obj, f32 dx, f32 dy) {
-    fn_1_508C4_FontObject work;
+void fn_1_508C4(FontDrawPacket *obj, f32 dx, f32 dy) {
+    FontDrawPacket work;
     s32 x;
     s32 y;
     s32 x_start;
@@ -1318,13 +1234,13 @@ void fn_1_508C4(fn_1_508C4_FontObject *obj, f32 dx, f32 dy) {
     s32 height;
     s32 y_start;
 
-    x_start = obj->start_x;
-    x_end = (obj->start_x + dx);
-    y_start = obj->start_y;
-    y_end = (obj->start_y + dy);
+    x_start = obj->x;
+    x_end = (obj->x + dx);
+    y_start = obj->y;
+    y_end = (obj->y + dy);
 
-    width = (obj->scale_x * fn_1_48690(obj->unk0));
-    height = (obj->scale_y * fn_1_486C4(obj->unk0));
+    width = (obj->scale_x * fn_1_48690(obj->image));
+    height = (obj->scale_y * fn_1_486C4(obj->image));
 
     for (y = y_start; y < y_end; y += height) {
         for (x = x_start; x < x_end; x += width) {
@@ -1334,10 +1250,10 @@ void fn_1_508C4(fn_1_508C4_FontObject *obj, f32 dx, f32 dy) {
             work = *obj;
             h = MIN(y_end - y, height);
             w = MIN(x_end - x, width);
-            fn_1_51678((void *)((FontDrawPacket *)&work), obj->unk0, 0, 0, w, h);
-            work.start_x = x;
-            work.start_y = y;
-            fn_1_4F734((FontDrawPacket *)&work);
+            fn_1_51678(&work, obj->image, 0, 0, w, h);
+            work.x = x;
+            work.y = y;
+            fn_1_4F734(&work);
         }
     }
 }
@@ -1345,13 +1261,9 @@ void fn_1_508C4(fn_1_508C4_FontObject *obj, f32 dx, f32 dy) {
 
 /* fzgx:begin fn_1_50A90 */
 
-#define PF(o) (*(f32 *)((u8 *)&packet + (o)))
+#define COPY() (packet = *(FontDrawPacket *)arg0)
 
-#define FLAGS (*(u32 *)((u8 *)&packet + 48))
-
-#define COPY() (packet = *(struct fn_1_50A90_Copy88 *)arg0)
-
-#define SETUP(a,b,c,d) fn_1_51678((void *)((FontDrawPacket *)&packet), *(u32 *)arg0, (s16)(a), (s16)(b), (s16)(c), (s16)(d))
+#define SETUP(a,b,c,d) fn_1_51678(&packet, *(u32 *)arg0, (s16)(a), (s16)(b), (s16)(c), (s16)(d))
 
 #define DRAW() fn_1_4F734((FontDrawPacket *)&packet)
 
@@ -1392,7 +1304,7 @@ void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     f32 posY;
     s16 i;
     s16 count;
-    struct fn_1_50A90_Copy88 packet;
+    FontDrawPacket packet;
     u16 t0;
     u16 t1;
     v0 = ((s32)((-arg1) & ~arg1) >> 31);
@@ -1433,9 +1345,9 @@ void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     }
     COPY();
     SETUP(0, 0, v1, v3);
-    PF(4) = v18;
-    PF(8) = y;
-    FLAGS &= ~15;
+    packet.x = v18;
+    packet.y = y;
+    packet.flags &= ~15;
     DRAW();
 
     COPY();
@@ -1443,9 +1355,9 @@ void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     SETUP(texRight, 0, v1, v3);
     innerX = v18 + (s32)v1;
     rightX = v16 + innerX;
-    PF(4) = rightX;
-    PF(8) = y;
-    FLAGS &= ~15;
+    packet.x = rightX;
+    packet.y = y;
+    packet.flags &= ~15;
     DRAW();
 
     COPY();
@@ -1453,27 +1365,27 @@ void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     SETUP(0, texBottom, v1, v3);
     innerY = y + (s32)v3;
     bottomY = v17 + innerY;
-    PF(4) = v18;
-    PF(8) = bottomY;
-    FLAGS &= ~15;
+    packet.x = v18;
+    packet.y = bottomY;
+    packet.flags &= ~15;
     DRAW();
 
     COPY();
     SETUP(texRight, texBottom, v1, v3);
-    PF(4) = rightX;
-    PF(8) = bottomY;
-    FLAGS &= ~15;
+    packet.x = rightX;
+    packet.y = bottomY;
+    packet.flags &= ~15;
     DRAW();
 
     COPY();
     SETUP(v1, v3, v14, v15);
     ratioX = v16 / v14;
     ratioY = v17 / v15;
-    PF(4) = innerX;
-    PF(8) = innerY;
-    FLAGS &= ~15;
-    PF(16) *= ratioX;
-    PF(20) *= ratioY;
+    packet.x = innerX;
+    packet.y = innerY;
+    packet.flags &= ~15;
+    packet.scale_x *= ratioX;
+    packet.scale_y *= ratioY;
     DRAW();
 
     if ((0.0f) != v16) {
@@ -1484,15 +1396,15 @@ void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
             COPY();
             SETUP(v1, 0, v14, v3);
             posX = innerX + (f32)(i * v14);
-            PF(4) = posX;
-            PF(8) = y;
-            FLAGS &= ~15;
+            packet.x = posX;
+            packet.y = y;
+            packet.flags &= ~15;
             DRAW();
             COPY();
             SETUP(v1, endTex, v14, v3);
-            PF(4) = posX;
-            PF(8) = bottomY;
-            FLAGS &= ~15;
+            packet.x = posX;
+            packet.y = bottomY;
+            packet.flags &= ~15;
             DRAW();
             i++;
         }
@@ -1500,15 +1412,15 @@ void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
         COPY();
         SETUP(v1, 0, remainderX, v3);
         posRX = innerX + (f32)(i * v14);
-        PF(4) = posRX;
-        PF(8) = y;
-        FLAGS &= ~15;
+        packet.x = posRX;
+        packet.y = y;
+        packet.flags &= ~15;
         DRAW();
         COPY();
         SETUP(v1, endTex, remainderX, v3);
-        PF(4) = posRX;
-        PF(8) = bottomY;
-        FLAGS &= ~15;
+        packet.x = posRX;
+        packet.y = bottomY;
+        packet.flags &= ~15;
         DRAW();
     }
     if ((0.0f) != v17) {
@@ -1521,15 +1433,15 @@ void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
             COPY();
             SETUP(0, v3, v1, v15);
             posY = innerY + (f32)(iY * v15);
-            PF(4) = v18;
-            PF(8) = posY;
-            FLAGS &= ~15;
+            packet.x = v18;
+            packet.y = posY;
+            packet.flags &= ~15;
             DRAW();
             COPY();
             SETUP(endTexY, v3, v1, v15);
-            PF(4) = rightX;
-            PF(8) = posY;
-            FLAGS &= ~15;
+            packet.x = rightX;
+            packet.y = posY;
+            packet.flags &= ~15;
             DRAW();
             iY++;
         }
@@ -1537,15 +1449,15 @@ void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
         COPY();
         SETUP(0, v3, v1, remainderY);
         posRY = innerY + (f32)(iY * v15);
-        PF(4) = v18;
-        PF(8) = posRY;
-        FLAGS &= ~15;
+        packet.x = v18;
+        packet.y = posRY;
+        packet.flags &= ~15;
         DRAW();
         COPY();
         SETUP(endTexY, v3, v1, remainderY);
-        PF(4) = rightX;
-        PF(8) = posRY;
-        FLAGS &= ~15;
+        packet.x = rightX;
+        packet.y = posRY;
+        packet.flags &= ~15;
         DRAW();
     }
 }
@@ -1639,8 +1551,6 @@ void fn_1_517EC(FontDrawPacket *p, s16 x, s16 y, s16 width, s16 height, s16 text
     p->u1 = inv_width * (x + width);
     p->v1 = inv_height * (y + height);
 }
-#undef PF
-#undef FLAGS
 #undef COPY
 #undef SETUP
 #undef DRAW
@@ -1832,17 +1742,17 @@ f32 fn_1_521B8(s32 value) {
 /* fzgx:end fn_1_521B8 */
 
 /* fzgx:begin fn_1_52250 */
-void fn_1_52250(struct fn_1_52250_Arg0 *arg0, struct fn_1_52250_Arg1 *arg1) {
+void fn_1_52250(const FontDrawPacket *packet, FontVertex *vertex) {
     f32 addend;
     f32 current;
 
-    current = arg1->unk_0;
-    addend = arg0->unk_54;
+    current = vertex[0].x;
+    addend = packet->unk_54;
     current = current + addend;
-    arg1->unk_0 = current;
-    current = arg1->unk_C;
+    vertex[0].x = current;
+    current = vertex[1].x;
     current = current + addend;
-    arg1->unk_C = current;
+    vertex[1].x = current;
 }
 /* fzgx:end fn_1_52250 */
 
@@ -2338,36 +2248,36 @@ GXColor fn_1_539CC(const GXColor *a, const GXColor *b, f32 t) {
 /* fzgx:begin fn_1_53B14 */
 void fn_1_53B14(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e)
 {
-    Fn53B14Params params = *(const Fn53B14Params *)&lbl_1_rodata_26F8;
+    FontDrawPacket params = lbl_1_rodata_26F8;
 
-    params.unk0 = 12;
-    params.unk4 = a;
-    params.unk8 = b;
-    params.unkC = e;
+    params.image = 12;
+    params.x = a;
+    params.y = b;
+    params.z = e;
     if (color != NULL) {
-        params.unk2C = color[3] / 255.0;
-        params.unk38 = *(u32 *)color;
+        params.alpha = color[3] / 255.0;
+        params.color = *(GXColor *)color;
     }
-    params.unk30 = 10;
-    fn_1_50190((void *)&params, c, d, 8.0f, 8.0f, 8.0f, 8.0f);
+    params.flags = 10;
+    fn_1_50190(&params, c, d, 8.0f, 8.0f, 8.0f, 8.0f);
 }
 /* fzgx:end fn_1_53B14 */
 
 /* fzgx:begin fn_1_53BD8 */
 void fn_1_53BD8(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e)
 {
-	Fn53BD8Params params = *(const Fn53BD8Params *)&lbl_1_rodata_26F8;
+	FontDrawPacket params = lbl_1_rodata_26F8;
 
-	params.unk0 = 2;
-	params.unk4 = a;
-	params.unk8 = b;
-	params.unkC = e;
+	params.image = 2;
+	params.x = a;
+	params.y = b;
+	params.z = e;
 	if (color != NULL) {
-		params.unk2C = ((f64)*(color + 3) / 255.0);
-		params.unk38 = *(u32 *)color;
+		params.alpha = ((f64)*(color + 3) / 255.0);
+		params.color = *(GXColor *)color;
 	}
-	params.unk30 = 10;
-	fn_1_50190((void *)&params, c, d, 13.0f, 13.0f, 26.0f, 26.0f);
+	params.flags = 10;
+	fn_1_50190(&params, c, d, 13.0f, 13.0f, 26.0f, 26.0f);
 }
 /* fzgx:end fn_1_53BD8 */
 
@@ -2375,7 +2285,7 @@ void fn_1_53BD8(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e)
 void fn_1_53C9C(u8 *color, const char *id, f32 x, f32 y, f32 z, f32 s, f32 t)
 {
     f32 s_local = s;
-    Pk p;
+    FontDrawPacket p;
     f32 tmp_call5;
     f32 a, b;
     if (z < 0.01f) {
@@ -2391,17 +2301,17 @@ void fn_1_53C9C(u8 *color, const char *id, f32 x, f32 y, f32 z, f32 s, f32 t)
     s_local = s_local * t;
     a = s_local + a;
     b = s_local + fn_1_4B090(id);
-    p = *(const Pk *)&lbl_1_rodata_26F8;
-    p.a = 12;
+    p = lbl_1_rodata_26F8;
+    p.image = 12;
     p.x = x;
     p.y = y;
     p.z = z;
     if (color != 0) {
-        p.al = color[3] / 255.0;
-        p.col = *(s32 *)color;
+        p.alpha = color[3] / 255.0;
+        p.color = *(GXColor *)color;
     }
-    p.b = 10;
-    fn_1_50190((void *)&p, a, b, 8.0f, 8.0f, 8.0f, 8.0f);
+    p.flags = 10;
+    fn_1_50190(&p, a, b, 8.0f, 8.0f, 8.0f, 8.0f);
 }
 /* fzgx:end fn_1_53C9C */
 
@@ -2423,19 +2333,19 @@ void fn_1_53E40(u8 *color, const char *name, f32 x, f32 y, f32 z, f32 w, f32 h)
 	delta = w * h + fn_1_4B090(name);
 
 	{
-		Record rec = *(const Record *)&lbl_1_rodata_26F8;
+		FontDrawPacket rec = lbl_1_rodata_26F8;
 
-		rec.field_0 = 2;
-		rec.field_4 = x;
-		rec.field_8 = y;
-		rec.field_c = z;
+		rec.image = 2;
+		rec.x = x;
+		rec.y = y;
+		rec.z = z;
 		if (color != 0) {
-			rec.field_2c = (color[3] / 255.0);
-			rec.field_38 = *(u32 *)color;
+			rec.alpha = (color[3] / 255.0);
+			rec.color = *(GXColor *)color;
 		}
-		rec.field_30 = 10;
+		rec.flags = 10;
 
-		fn_1_50190((void *)&rec, total, delta, 13.0f, 13.0f, 26.0f, 26.0f);
+		fn_1_50190(&rec, total, delta, 13.0f, 13.0f, 26.0f, 26.0f);
 	}
 }
 /* fzgx:end fn_1_53E40 */

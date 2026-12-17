@@ -586,16 +586,6 @@ typedef struct Sig_fn_1_2A694_N { u8 p[0x98]; u32 v98; u32 v9c; } Sig_fn_1_2A694
 
 
 /* fn_1_17098 */
-struct fn_1_2D038_Text {
-    u32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    u32 pad_10[7];
-    f32 unk_2C;
-    u32 unk_30;
-    u32 pad_34[9];
-};
 
 
 

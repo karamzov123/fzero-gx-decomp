@@ -61,14 +61,6 @@
 /* fn_1_487EC */
 typedef struct { u32 dummy[8]; } GXTexObj;
 
-/* fn_1_48C28 */
-typedef struct FontParams {
-    u8 unk_00[0x30];
-    u32 unk_30;
-    f32 unk_34;
-    u8 unk_38[0x58 - 0x38];
-} FontParams;
-
 
 /* fn_1_48D80 */
 typedef struct fn_1_48D80_Sprite {
@@ -179,25 +171,6 @@ typedef struct FontState {
 } FontState;
 
 /* fn_1_4A0D8 */
-typedef struct FontPacket {
-    s32 image;
-    f32 x, y, z;
-    f32 scale_x, scale_y;
-    f32 u0, v0, u1, v1;
-    s16 rotation_z, rotation_y;
-    f32 alpha;
-    u32 flags;
-    f32 depth;
-    FontColor color, color_add;
-    u32 format;
-    u16 width, height;
-    void *pixels;
-    void *secondary;
-    FontVertexCallback vertex_callback;
-    f32 unk_54;
-} FontPacket;
-
-/* fn_1_4A0D8 */
 typedef struct FontToggle {
     s32 enabled;
     f32 unk_4;
@@ -262,8 +235,8 @@ extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
 extern u32 OSAllocFromArenaHi(u32, u32);
 extern u32 OSAllocFromArenaLo(u32, u32);
 
-void fn_1_4B6D4(const FontPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);
-void fn_1_4B788(const FontPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);
+void fn_1_4B6D4(const FontDrawPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);
+void fn_1_4B788(const FontDrawPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);
 extern u16 fn_1_A5D88(void);
 extern u16 fn_1_A5DB0(void);
 extern s32 fn_1_A6F1C(void);
@@ -318,7 +291,7 @@ u32 fn_1_49794(u32 c);
 s32 fn_1_499BC(const u8 *value);
 s32 fn_1_49B70(u8 *arg0, FontState *arg1);
 u32 fn_1_49F08(u32 c, FontState *state, const FontInfo *font);
-void fn_1_4AC20(FontPacket *value);
+void fn_1_4AC20(FontDrawPacket *value);
 void fn_1_4AEB4(f32 value);
 u32 fn_1_4AEC0(u32 value);
 u32 fn_1_4AEE8(u32 value);
@@ -359,7 +332,7 @@ u8 fn_1_4E3D0(u8 c);
 u32 fn_1_4E408(const u8 *s);
 u32 fn_1_4E440(const u8 *s, s32 font);
 FontAccent *fn_1_4E478(u32 c, s32 font, s32 accent);
-void fn_1_4B14C(const FontInfo *font, FontState *state, FontPacket *pkt, u16 *c, u32 *adv, u16 **p);
+void fn_1_4B14C(const FontInfo *font, FontState *state, FontDrawPacket *pkt, u16 *c, u32 *adv, u16 **p);
 void decode_octal_escapes(const u8 *src, u8 *dst);
 #endif
 void fn_1_4DC20(void);
@@ -369,8 +342,8 @@ void fn_1_4E0F4(void);
 void fn_1_4E500(void);
 void fn_1_4E638(s32 arg);
 void fn_1_4E6F4(void);
-s32 fn_1_4E724(FontParams *arg);
-void fn_1_50164(f32 width, f32 height, f32 a, f32 b, FontPacket *packet);
+s32 fn_1_4E724(FontDrawPacket *arg);
+void fn_1_50164(f32 width, f32 height, f32 a, f32 b, FontDrawPacket *packet);
 f32 fn_1_519FC(f32 value);
 f32 fn_1_51AC0(f32 value);
 f32 fn_1_51B84(f32 value);
@@ -1802,9 +1775,9 @@ static s32 get_tex_id(FontInfo *font, u16 ch) {
 void fn_1_4A0D8(const char *s) {
     static const FontColor shadow_color = {0, 0, 0, 0};
 #if VERSION == VERSION_PAL
-    FontPacket pkt;
+    FontDrawPacket pkt;
     FontState saved;
-    FontPacket accent_pkt;
+    FontDrawPacket accent_pkt;
     char buf[32];
     FontState *state2;
     FontState *state;
@@ -1832,7 +1805,7 @@ void fn_1_4A0D8(const char *s) {
     u32 base;
     FontInfo *fs;
 #else
-    FontPacket pkt;
+    FontDrawPacket pkt;
     FontState saved;
     char buf[32];
     FontState *state;
@@ -1882,7 +1855,7 @@ void fn_1_4A0D8(const char *s) {
     pkt.color = state->color;
     pkt.color_add = state->color_add;
     pkt.flags = state->unk_58 | (state->flags & ~0xF);
-    if (pkt.image == -1) {
+    if ((s32)pkt.image == -1) {
         pkt.flags |= 0x400000;
     }
     first = 1;
@@ -2114,7 +2087,7 @@ void fn_1_4A0D8(const char *s) {
                     if (*q == (u16)c) {
                         adv = fn_1_49F08(c, state, font);
                         pkt.image = font->kana_image[i];
-                        if (pkt.image != -1) {
+                        if ((s32)pkt.image != -1) {
                             c = 0;
                         }
                         break;
@@ -2138,7 +2111,7 @@ void fn_1_4A0D8(const char *s) {
                 if (*q == c) {
                     adv = fn_1_49F08(c, state, font);
                     pkt.image = font->kana_image[i];
-                    if (pkt.image != -1) {
+                    if ((s32)pkt.image != -1) {
                         c = 0;
                     }
                     break;
@@ -2148,7 +2121,7 @@ void fn_1_4A0D8(const char *s) {
         }
 #endif
 
-        if (pkt.image < 0) {
+        if ((s32)pkt.image < 0) {
             /* WARNING: compiler-diff device, not original code (owner-approved 2026-11-09, narrowed 2026-12-14).
              * No glyph drawn: x and y keep the previous glyph's position, which the ruby anchor reads on the next
              * pass. Retail keeps an empty arm here (bge +8; b); with the arm really empty MWCC emits one branch
@@ -2295,7 +2268,7 @@ void fn_1_4A0D8(const char *s) {
 
 #if VERSION == VERSION_PAL
 /* The kana search of fn_1_4A0D8: looks the character up in the font's kana table and fetches its image and advance. */
-void fn_1_4B14C(const FontInfo *font, FontState *state, FontPacket *pkt, u16 *c, u32 *adv, u16 **p) {
+void fn_1_4B14C(const FontInfo *font, FontState *state, FontDrawPacket *pkt, u16 *c, u32 *adv, u16 **p) {
     u16 *q;
     s32 i;
 
@@ -2305,7 +2278,7 @@ void fn_1_4B14C(const FontInfo *font, FontState *state, FontPacket *pkt, u16 *c,
         if (*q == *c) {
             *adv = fn_1_49F08(*c, state, font);
             pkt->image = font->kana_image[i];
-            if (pkt->image != -1) {
+            if ((s32)pkt->image != -1) {
                 *c = 0;
             }
             break;
@@ -2315,8 +2288,8 @@ void fn_1_4B14C(const FontInfo *font, FontState *state, FontPacket *pkt, u16 *c,
 }
 #endif
 
-void fn_1_4AC20(FontPacket *value) {
-    FontPacket local = *value;
+void fn_1_4AC20(FontDrawPacket *value) {
+    FontDrawPacket local = *value;
     int x_ok;
     int y_ok;
 
@@ -2340,7 +2313,7 @@ void fn_1_4AC20(FontPacket *value) {
     }
 
     if (lbl_1_bss_4B9CC.unk_44 != 0) {
-        fn_1_4F734( (FontDrawPacket *)(&local));
+        fn_1_4F734(&local);
     } else if ((local.flags & 0x400000) != 0) {
         if (lbl_1_bss_4B9CC.unk_46 == 0) {
             fn_1_4E500();
@@ -2350,7 +2323,7 @@ void fn_1_4AC20(FontPacket *value) {
             fn_1_4E6F4();
         }
     } else {
-        fn_1_4E724( (FontParams *)(&local));
+        fn_1_4E724(&local);
     }
 }
 
@@ -2663,7 +2636,7 @@ f32 fn_1_4B1D4(s32 mode, const char *str) {
 }
 
 /* grow the clip box lbl_1_bss_4BA30 to the glyph cell (vertex pass of fn_1_4A0D8) */
-void fn_1_4B6D4(const FontPacket *pkt, const FontState *state, const FontInfo *font, f32 advance) {
+void fn_1_4B6D4(const FontDrawPacket *pkt, const FontState *state, const FontInfo *font, f32 advance) {
     if (pkt->x < lbl_1_bss_4BA30.unk_4) {
         lbl_1_bss_4BA30.unk_4 = pkt->x;
     }
@@ -2679,7 +2652,7 @@ void fn_1_4B6D4(const FontPacket *pkt, const FontState *state, const FontInfo *f
 }
 
 /* the same for the second box lbl_1_bss_4BA44 */
-void fn_1_4B788(const FontPacket *pkt, const FontState *state, const FontInfo *font, f32 advance) {
+void fn_1_4B788(const FontDrawPacket *pkt, const FontState *state, const FontInfo *font, f32 advance) {
     if (pkt->x < lbl_1_bss_4BA44.unk_4) {
         lbl_1_bss_4BA44.unk_4 = pkt->x;
     }
@@ -2989,7 +2962,7 @@ static void font_clip_reset(FontToggle *clip) {
 }
 
 static inline void font_draw_glyph(s32 code) {
-    FontPacket pkt;
+    FontDrawPacket pkt;
     FontInfo *font = &lbl_1_data_1AEA8[lbl_1_bss_4B9CC.font];
     s32 idx = code - font->first;
     s32 row = idx / font->columns;
@@ -3280,7 +3253,7 @@ void fn_1_4D2AC(FontColor arg0, f32 arg1, f32 arg2) {
     f32 alpha;
     u32 a;
     s32 width, height;
-    FontPacket draw;
+    FontDrawPacket draw;
     if (lbl_1_bss_4BA30.enabled != 0) {
         lbl_1_bss_4BA30.enabled = 0;
         if (640.0f == (left = lbl_1_bss_4BA30.unk_4) && 0.0 == lbl_1_bss_4BA30.unk_8 &&
@@ -3292,7 +3265,7 @@ void fn_1_4D2AC(FontColor arg0, f32 arg1, f32 arg2) {
         if (left > right) return;
         width = PPC_ABS((right-left));
         height = PPC_ABS((top-bottom));
-        draw = (*(const FontPacket *)&lbl_1_rodata_26F8);
+        draw = lbl_1_rodata_26F8;
         x = ((left+right)/2.0f);
         y = ((top+bottom)/2.0f);
         a = arg0.a;
@@ -3313,7 +3286,7 @@ void fn_1_4D494(void) {
 }
 
 void fn_1_4D4C8(FontColor *color, f32 z, f32 ofs) {
-    FontPacket s;
+    FontDrawPacket s;
     FontColor c;
     s32 w;
     s32 h;
@@ -3345,7 +3318,7 @@ void fn_1_4D4C8(FontColor *color, f32 z, f32 ofs) {
     c = *color;
     w = PPC_ABS((right - left));
     h = PPC_ABS((top - bottom));
-    s = (*(const FontPacket *)&lbl_1_rodata_26F8);
+    s = lbl_1_rodata_26F8;
     s.z = z;
     s.image = 18;
     s.alpha = 0.1882353f;

@@ -44,10 +44,11 @@ class Type:
 
     def walk(self, tname, s, i, off=0, var=()):
         """follow `m[..].n[..]` from s[i]; -> (offset, strides, leaf type, leaf size, dims left, end) or None"""
+        sub = None
         while True:
             m = re.compile(r'\s*(\w+)').match(s, i)
             if not m: return None
-            try: fields = self.L.layout(tname)[2]
+            try: fields = sub or self.L.layout(tname)[2]
             except KeyError: return None
             f = next((x for x in fields if x[3] == m.group(1)), None)
             if not f: return None
