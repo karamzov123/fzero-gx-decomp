@@ -1557,7 +1557,7 @@ extern void fn_1_13F8C4(void);
 extern void fn_1_13F9F0(void);
 extern void fn_10_21E30(void);
 extern void fn_1_34E08(void);
-extern u32 lbl_801A66C0;
+#include "game/game_main.h"
 extern s32 fn_1_467F4(void);
 extern void SelRecordDisp(void);
 extern void fn_10_25E1C(void);
@@ -1583,7 +1583,7 @@ extern void fn_1_8001C(void);
 s32 lbl_10_bss_51B0C;
 s32 lbl_10_bss_51B10;
 fn_10_5230_Desc lbl_10_bss_51B14;
-extern u32 lbl_801A66A8;
+
 extern int fn_1_13FB24(u32);
 extern u32 fn_1_F9FEC(void);
 extern void fn_1_12F128(s16);

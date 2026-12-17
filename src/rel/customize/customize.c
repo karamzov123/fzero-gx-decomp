@@ -613,7 +613,7 @@ extern s16 lbl_1_bss_96A;
 #include "game/system_cursor.h"
 extern GamePad lbl_1_bss_9F8[4];
 
-extern s32 lbl_801A66B4;
+#include "game/game_main.h"
 extern u32 lbl_801A66C8[];
 
 s16 lbl_3_data_0[42] = {
@@ -2201,7 +2201,7 @@ void fn_3_3E58(void) {
 
 /* ==== fn_3_3F20 ==== */
 
-extern u32 lbl_801A66A8;
+
 
 static inline s16 menu_step(s16 idx) {
     s16 d = 0;

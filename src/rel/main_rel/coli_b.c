@@ -2228,7 +2228,7 @@ extern void * lbl_8006DC34(void *);
 extern void * lbl_8006DD48(void *, void *);
 extern void lbl_8006DF44(void);
 extern void lbl_8006E1D8(Vec3 *, f32, f32, f32);
-extern s32 lbl_801A66A0;
+#include "game/game_main.h"
 extern s32 lbl_801A66C8[];
 /* One collision contact (hit or candidate) of the collision work area, 0x48 bytes. */
 

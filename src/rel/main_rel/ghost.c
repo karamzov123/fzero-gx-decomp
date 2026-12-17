@@ -435,8 +435,8 @@ typedef void (*fn_1_F1D60_F_fn_1_F4F08)(u32 count, f32 *x, f32 *z, f32 *y);
 typedef void (*fn_1_F1D60_F_fn_8006E5FC)(f32 *arg0);
 extern u32 lbl_1_bss_6D82C;
 
-extern s32 lbl_801A66B4;
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
+
 
 extern u32 fn_1_3F8C0(void);
 void fn_1_EE530(void);

@@ -932,8 +932,8 @@ extern u8 lbl_1_data_2BD54[0xA68];
 
 extern const f64 lbl_1_rodata_5C00;
 extern f32 lbl_8006D188(s32);
-extern u32 lbl_801A66A0;
-extern u32 lbl_801A66B4;
+#include "game/game_main.h"
+
 
 void fn_1_C47B4(void);
 void fn_1_C487C(void *arg0);

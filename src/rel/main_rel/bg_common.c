@@ -1396,7 +1396,7 @@ void Starter(void *arg0, f32 arg1) {
 
 typedef struct { f32 x, y, z; } Vec;
 
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 
 extern u32 camera_get_status(void);
 extern u32 fn_1_7BEAC(u32);

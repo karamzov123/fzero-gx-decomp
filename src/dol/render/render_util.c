@@ -39,7 +39,7 @@ typedef struct RenderRect {
 
 extern GXColor lbl_801A6408;
 extern s32 lbl_801A6728;
-extern s32 lbl_801A66A0;
+#include "game/game_main.h"
 #include "mathutil_data.h"
 
 extern f32 lbl_8006D188(s32);

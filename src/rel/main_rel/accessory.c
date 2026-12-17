@@ -2051,7 +2051,7 @@ extern f32 lbl_8006D0E8(f32);
 extern f32 lbl_8006D118(f32, f32 *);
 extern f32 lbl_8006D188(s32);
 extern u32 lbl_801A63C0;
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 extern void mathutil_mtxA_from_quat(void *);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s16);

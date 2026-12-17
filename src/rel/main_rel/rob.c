@@ -3190,7 +3190,7 @@ extern Fn9012CPad lbl_1_bss_D58;
 extern void lbl_8006D7B0(void);
 extern void lbl_8006E2C0(Vec3 *, f32, f32, f32);
 extern u32 lbl_801A63C0;
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 #include "mathutil_data.h"
 extern void mathutil_mtxA_rotate_x(int value);
 extern void mathutil_mtxA_rotate_y(int value);

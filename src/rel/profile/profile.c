@@ -28,7 +28,7 @@ struct Unk8B3A0 {
 };
 
 extern struct Unk8B3A0 lbl_1_bss_8B3A0;
-extern u32 lbl_801A66B4;
+#include "game/game_main.h"
 extern s16 lbl_1_bss_96A;
 extern void (*lbl_1_bss_7167C)(void);
 extern void (*lbl_1_bss_71680)(void);
@@ -4393,7 +4393,7 @@ struct Screen {
     u32 j;
 };
 
-extern u32 lbl_801A66B4;
+
 extern struct Screen lbl_1_bss_58;
 
 /* camera of the pilot page */
@@ -4549,8 +4549,8 @@ void fn_16_1038(void) {
 
 
 
-extern u32 lbl_801A66C0;
-extern u32 lbl_801A66B4;
+
+
 extern s16 lbl_1_bss_96A;
 extern char lbl_1_bss_198[];
 extern char *lbl_1_data_370[];

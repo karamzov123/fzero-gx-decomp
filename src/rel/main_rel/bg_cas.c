@@ -23,7 +23,7 @@ extern void fn_1_FB180(int *value);
 extern void fn_1_9AD54(void);
 extern void fn_1_FB18C(void);
 
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 
 typedef struct SplineEntry {
     u8 pad0[0x104];
@@ -426,7 +426,7 @@ typedef struct {
 } SplineObj;
 
 extern u32 lbl_801A63C0;
-extern u32 lbl_801A66A0;
+
 
 extern s16 fn_1_E5430(s16);
 extern SplineObj *fn_1_E54A8(s16, s16);

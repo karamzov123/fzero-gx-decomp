@@ -34,7 +34,7 @@ typedef struct {
 } MdlSpark;
 
 extern u32 lbl_801A63C0;
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 #include "mathutil_data.h"
 extern u8 lbl_1_bss_3BC0[32];
 extern u8 lbl_1_bss_6D620[0x78];

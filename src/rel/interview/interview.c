@@ -177,7 +177,7 @@ typedef struct {
 extern InterviewPadInput lbl_1_bss_9F8[4];
 extern char * lbl_1_data_20D1C[];
 
-extern s32 lbl_801A66B4;
+#include "game/game_main.h"
 #include "mathutil_data.h"
 #include "game/scene_work.h"
 extern void fn_1_407C(void);
@@ -92852,7 +92852,7 @@ static s16 iv_question(u8 kind, s16 row, s16 col, s16 i) {
 
 extern f32 lbl_17_rodata_0[];
 extern InterviewEntry lbl_1_bss_525C[51];
-extern s32 lbl_801A66B4;
+
 extern s16 lbl_1_bss_964;
 extern s16 lbl_1_bss_96A;
 extern u32 lbl_1_bss_7167C;
@@ -94223,7 +94223,7 @@ void fn_17_334C(void) {
 
 extern f32 lbl_8006D188(s32);
 extern s8 fn_1_A5DC4(void);
-extern u32 lbl_801A66A0;
+
 
 void fn_17_3410(void) {
     f32 scale;
@@ -96751,7 +96751,7 @@ void fn_17_8F84(void) {
 }
 
 
-extern u32 lbl_801A66A0;
+
 extern s8 fn_1_A5DC4(void);
 
 void fn_17_9314(const char *text) {

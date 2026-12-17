@@ -441,7 +441,7 @@ static inline FontGlyph *find_glyph(s32 code) {
 }
 
 #if VERSION == VERSION_PAL
-extern s32 lbl_801A66B4; /* console language */
+#include "game/game_main.h"
 
 /* Adds the glyphs of one string that the cache does not hold yet. */
 static inline void CacheText(u8 *text) {

@@ -51,7 +51,7 @@ typedef struct Line3 {
     Vec3 b;
 } Line3;
 
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 
 extern u32 fn_1_3C18(u32);
 extern void fn_1_3BDC(u32);

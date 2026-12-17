@@ -268,7 +268,7 @@ extern void fn_1_4E6F4(void);
 extern void fn_1_72980(Fn_1_72980_Obj *arg0);
 extern void * fn_1_729F8(struct fn_1_729F8_Arg0 *);
 #include "mathutil_data.h"
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 extern void fn_1_75D84(const f32 *pos, const fn_1_75D84_Rect *rect, fn_1_75D84_Size *size);
 extern void fn_1_761B8(struct fn_1_761B8_Arg0 *, u32);
 extern void fn_1_76C60();

@@ -1,4 +1,5 @@
 /* Game entry: boot, module loading and the variables every module shares. */
+#include "game/game_main.h"
 #include "types.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dolphin/vi.h"
@@ -135,7 +136,7 @@ u8 lbl_801A66BB;
 u8 lbl_801A66BA;
 u8 lbl_801A66B9;
 u8 lbl_801A66B8;
-u32 lbl_801A66B4;
+s32 lbl_801A66B4;
 #if VERSION == VERSION_PAL
 u32 savedEuRgb60Mode; /* the console's setting, read before the game turns it off */
 #endif

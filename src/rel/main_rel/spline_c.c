@@ -16,7 +16,7 @@ extern void fn_1_F8918(u8 *, u8 *);
 extern void fn_1_F85A0(Obj_1_bss_7F0C0 *, u8 *);
 #if VERSION == VERSION_PAL
 /* PAL keeps the menu language in the saved spline state. */
-extern s32 lbl_801A66B4;
+#include "game/game_main.h"
 extern void rgn_fn_1_A08(s32 language);
 #endif
 extern u16 lbl_1_data_414[36];

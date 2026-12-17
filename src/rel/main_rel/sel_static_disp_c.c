@@ -14,9 +14,9 @@
 #include "rel/main_rel/rank_entries.h"
 #include "game/pad.h"
 
-extern u32 lbl_801A66A0;
-extern u32 lbl_801A66A4;
-extern s32 lbl_801A66B4;
+#include "game/game_main.h"
+
+
 extern u32 lbl_1_bss_3C04;
 extern u16 lbl_1_bss_50EC[10];
 extern u8 *lbl_1_bss_25CD0[];

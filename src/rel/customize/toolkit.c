@@ -54,7 +54,7 @@ typedef struct Tool {
 
 
 extern GamePad lbl_1_bss_9F8[4];
-extern s32 lbl_801A66B4;
+#include "game/game_main.h"
 extern s32 lbl_3_bss_A1798;
 extern s32 lbl_3_bss_A179C;
 

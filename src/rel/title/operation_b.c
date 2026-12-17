@@ -22,7 +22,7 @@ extern s16 lbl_1_bss_96A;
 #include "game/pad.h"
 extern GamePad lbl_1_bss_9F8[4];
 extern u8 lbl_1_bss_8E51D;
-extern s32 lbl_801A66B4;
+#include "game/game_main.h"
 
 extern u32 fn_1_D0790(void);
 extern u32 fn_1_5370(u32, u32);

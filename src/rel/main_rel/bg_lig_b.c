@@ -42,7 +42,7 @@ typedef struct ParticleDesc {
     u8 pad_B4[0x34];
 } ParticleDesc;
 
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 extern u32 lbl_801A63C0;
 
 extern s32 fn_1_66B8(void *arg0, f32 arg1);

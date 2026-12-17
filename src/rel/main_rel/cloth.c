@@ -70,7 +70,7 @@ typedef Vec3 fn_1_102C08_Vec;
 extern Obj_1_bss_D58_Cloth lbl_1_bss_D58;
 extern Obj_1_bss_38454_Cloth *lbl_1_bss_38454;
 extern f32 lbl_1_bss_BF0[32];
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 
 extern u32 fn_1_435C(u32 value);
 extern void fn_1_3F8C(char *, void *, void *, s32);

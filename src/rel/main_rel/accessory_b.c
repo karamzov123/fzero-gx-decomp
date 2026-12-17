@@ -118,7 +118,7 @@ extern struct E30 lbl_1_bss_7CA58[168];
 extern s32 lbl_8006D24C(f32, f32);
 extern void lbl_8006D7B0(void);
 extern void mathutil_mtxA_rotate_z_s_c(f32, f32);
-extern s32 lbl_801A66B4;
+#include "game/game_main.h"
 #include "mathutil_data.h"
 
 void fn_1_128F10(void);

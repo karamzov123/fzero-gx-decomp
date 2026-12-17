@@ -2728,7 +2728,7 @@ extern void lbl_8006DF44(void);
 extern void lbl_8006DFD8(void *);
 extern u32 lbl_801A63C0;
 extern void *lbl_801A63D0;
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 #include "game/scene_work.h"
 #include "mathutil_data.h"
 extern void mathutil_mtxA_rotate_x(s16 value);

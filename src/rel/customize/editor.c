@@ -34,7 +34,7 @@ typedef struct StickInput {
     u8 pad[0x18];
 } StickInput;
 
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 extern GamePad lbl_1_bss_9F8[4];
 extern StickInput lbl_1_bss_BF0[];
 

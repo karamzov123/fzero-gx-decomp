@@ -274,7 +274,7 @@ typedef struct {
     Fn1DB268_Trail trail;
 } Fn1DB268_Effect;
 
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 extern void mathutil_mtxA_rotate_z(s16);
 extern void mathutil_mtxA_rotate_y(s16);
 extern void mathutil_mtxA_rotate_x(s16);

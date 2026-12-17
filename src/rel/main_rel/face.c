@@ -778,7 +778,7 @@ typedef struct FaceRacer {
 
 
 #include "mathutil_data.h"
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 
 extern void fn_1_D2F50(void);
 extern void fn_1_D2F84(void);

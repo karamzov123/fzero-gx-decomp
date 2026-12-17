@@ -11,7 +11,7 @@ extern void fn_1_3C98(void);
 extern void fn_1_3CC4(void);
 extern u32 camera_set_state_flag(u32);
 extern u32 fn_1_D31E0(u32);
-extern u32 lbl_801A66C0;
+#include "game/game_main.h"
 
 extern void fn_1_A96FC(void);
 extern void fn_1_A9764(void);

@@ -283,7 +283,7 @@ extern void fn_1_862D4(u32 arg0, void *arg1);
 extern u32 fn_1_1FB80(void *pos, u32 mask);
 extern void lbl_8006D848(f32);
 extern u32 lbl_801A63C0;
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 #include "game/story_progress.h"
 extern void fn_1_9D9E4(void);
 extern void fn_1_102FD0(void);

@@ -19,7 +19,7 @@ extern s32 fn_1_BA144(Obj_4_bss_5630 *);
 extern void fn_1_BC310(Obj_4_bss_5630 *);
 extern void fn_1_C0510(Obj_4_bss_5630 *);
 extern void fn_1_C1394(Obj_4_bss_5630 *);
-extern s32 lbl_801A66B4;
+#include "game/game_main.h"
 
 void fn_4_ACF0(void);
 void fn_4_AD78(void);

@@ -39,17 +39,17 @@ extern s16 lbl_1_bss_96A;
 extern u8 lbl_1_bss_8E6B0[308];
 extern struct fn_1_798_slot lbl_1_bss_8E7E4[];
 extern u32 lbl_801A63C0;
-extern u32 lbl_801A66A0;
-extern u32 lbl_801A66A4;
-extern u32 lbl_801A66A8;
-extern u32 lbl_801A66B4;
-extern u8 lbl_801A66B8;
-extern u8 lbl_801A66B9;
-extern u8 lbl_801A66BA;
-extern u8 lbl_801A66BB;
-extern u32 lbl_801A66BC;
-extern u32 lbl_801A66C0;
-extern u32 lbl_801A66C4;
+#include "game/game_main.h"
+
+
+
+
+
+
+
+
+
+
 extern u32 lbl_801A66C8;
 
 extern void CARDInit(void);

@@ -377,7 +377,7 @@ extern u16 fn_1_12EF24(s16 value, s16 index);
 extern void fn_1_7B4C0(void);
 extern void *fn_1_D38C4(void *name);
 extern void *fn_1_D35D4(void *name, void *user);
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 extern s8 fn_1_A5DC4(void);
 extern u32 __cvt_fp2unsigned(f32);
 extern void fn_1_A71CC(void);

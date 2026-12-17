@@ -64,8 +64,8 @@ typedef struct PadStick {
     u8 pad_1[0xF];
 } PadStick;
 extern PadStick lbl_1_bss_A48[];
-extern s32 lbl_801A66B4;
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
+
 extern void *lbl_1_data_418D4[];
 
 

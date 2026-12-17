@@ -48,7 +48,7 @@ extern void fn_1_D9224();
 extern void fn_1_D9D8C();
 extern void fn_1_DA3A0(void *state);
 extern void fn_1_E87FC(void);
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 extern void fn_1_4404(void);
 extern void fn_1_DA6A8(void *, u32);
 extern void fn_1_446C(void);
@@ -904,7 +904,7 @@ void fn_1_D8D08(LigContainer *container) {
 
 #include "rel/main_rel/bg_lig.h"
 
-extern u32 lbl_801A66A0;
+
 extern f32 lbl_8006D188(s32 value);
 extern void fn_1_1030D4(fn_1_D8D58_LigEntry *entry, void *arg);
 

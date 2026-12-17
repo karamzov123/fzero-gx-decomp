@@ -44,7 +44,7 @@ extern char *lbl_1_data_21078[];
 extern MachineParameterRecord lbl_1_data_28060[];
 extern s32 lbl_1_data_416B8[][3];
 extern u32 lbl_1_data_1E5C0;
-extern u32 lbl_801A66A0[];
+#include "game/game_main.h"
 #include "mathutil_data.h"
 
 extern s8 fn_1_A5DC4(void);
@@ -1222,7 +1222,7 @@ s32 fn_16_5F18(u32 arg0) {
     fn_1_F7870(&lbl_1_data_1E5C0);
     lbl_8006D758();
     mathutil_mtxA_rotate_x((s32)(182.04445f * *(s16 *)(arg0 + 40)));
-    mathutil_mtxA_rotate_y((s32)(182.04445f * (lbl_801A66A0[0] % 360)));
+    mathutil_mtxA_rotate_y((s32)(182.04445f * (lbl_801A66A0 % 360)));
     lbl_8006E14C(2.0f);
     lbl_8006DB74(lbl_801A6D00->unk_60);
     lbl_8006DFE8(lbl_801A6D00->unk_60);

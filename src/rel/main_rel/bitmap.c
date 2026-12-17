@@ -11,7 +11,7 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bitmap.h"
 
-extern u32 lbl_801A66B4;
+#include "game/game_main.h"
 extern u8 lbl_1_bss_3E000[32];
 u32 lbl_1_bss_3E020;
 u8 lbl_1_bss_3E024[52];

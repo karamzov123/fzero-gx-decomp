@@ -232,7 +232,7 @@ typedef struct {
 } Car;
 extern u32 lbl_1_bss_38460[21];
 extern const f32 lbl_1_rodata_85F0;
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 extern f32 fn_1_A6FE8(void);
 extern f64 pow(f64, f64);
 extern void fn_1_4E724(void *);
@@ -256,7 +256,7 @@ extern void fn_1_13A9B8(s16, s16, s32, s16, s16, int, int, f32, f32);
 extern void fn_1_4CF3C(f32, const char *, ...);
 extern void fn_1_14E9E4(int arg0, void *arg1);
 extern const f32 lbl_1_rodata_8A30;
-extern s32 lbl_801A66B4;
+
 extern void fn_1_137288(int index, void* value0, void* value1, void* value2, s16 selector);
 extern void fn_1_51564(u16 first, u16 second, u16 third, u16 fourth, u16 fifth, u16 sixth);
 extern void fn_1_5158C(FontDrawPacket *packet, u32 color, s16 x, s16 y);
@@ -6419,7 +6419,7 @@ int fn_1_13FB24(u32 arg0) {
     return 0;
 }
 
-extern u32 lbl_801A66A8;
+
 extern u32 fn_1_4DCB8(u32);
 typedef struct {
     char *text[VERSION_SELECT(9, 9, 7)][6];

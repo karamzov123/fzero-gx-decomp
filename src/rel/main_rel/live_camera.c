@@ -2157,7 +2157,7 @@ typedef struct {
 } fn_1_F3D0_Arg;
 
 #if VERSION == VERSION_PAL
-extern u32 lbl_801A66B4; /* language number: 0 = English .. 4 = Italian */
+#include "game/game_main.h"
 #endif
 
 void fn_1_F3D0(fn_1_F3D0_Arg *arg) {

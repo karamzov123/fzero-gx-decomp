@@ -58,7 +58,7 @@ extern f32 lbl_8006D188(u32);
 extern u32 fn_1_627C(u32);
 extern void *fn_1_8627C(s32);
 extern u32 lbl_801A63C0;
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 #include "game/scene_work.h"
 
 /* Auto-inlined into fn_1_15906C; -inline auto also emits an out-of-line copy

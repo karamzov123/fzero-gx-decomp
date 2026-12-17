@@ -41,8 +41,8 @@ typedef struct Obj_1_bss_8B3A0 {
     u32 unk_124;
 } Obj_1_bss_8B3A0;
 
-extern s32 lbl_801A66B4;
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
+
 
 extern GamePad lbl_1_bss_9F8[4];
 
@@ -288,7 +288,7 @@ extern void *fn_1_14F6F8(s16, s16, s16, PPDisp *);
 extern char *fn_1_14FEAC(s16, s16, s16, char *, s16);
 extern void fn_1_1380F0(void *);
 extern void fn_1_13D02C(void);
-extern u32 lbl_801A66C0;
+
 extern s32 fn_1_12F228(void);
 extern s32 lbl_1_bss_7180C;
 extern u32 lbl_1_bss_6EAB4;

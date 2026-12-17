@@ -33,9 +33,9 @@ extern StickInput lbl_1_bss_BF0[];
 extern GamePad lbl_1_bss_D58;
 extern GamePad lbl_1_bss_9F8[4];
 
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 #if VERSION == VERSION_PAL
-extern s32 lbl_801A66B4; /* the language */
+
 #endif
 extern f32 lbl_8006D188(s32);
 void fn_3_17100(void);

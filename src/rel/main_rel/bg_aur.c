@@ -148,7 +148,7 @@ typedef struct {
 } BgAurParticle;
 
 extern u32 lbl_801A63C0;
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 extern f64 lbl_8006D188(s32 angle);
 extern u32 lbl_8006D5F0(BgAurVec *src, BgAurVec *dst, f32 scale);
 extern void fn_1_9A508(Obj_1_data_2A7E0 *state);

@@ -154,7 +154,7 @@ void fn_1_DC404(fn_1_DC404_Container *container) {
     }
 }
 
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 extern f32 lbl_8006D188(s32);
 extern void fn_1_1030D4(void *entry, void *arg);
 
@@ -298,7 +298,7 @@ extern void fn_1_862A8(s32, SanVec *);
 extern SanProgress *fn_1_8627C(s32);
 extern void fn_1_6914(u8, SanVec *);
 extern f32 lbl_8006D188(s32);
-extern u32 lbl_801A66A0;
+
 extern void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
 extern void fn_800737E4(f32 (*)[4], s32);
 extern void fn_1_5621C(f32, f32, f32, f32);

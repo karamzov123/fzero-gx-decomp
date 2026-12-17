@@ -101,11 +101,11 @@ extern void (*lbl_1_bss_71688)(void);
 extern void (*lbl_1_bss_7168C)(void);
 
 extern u32 lbl_801A63C0;
-extern u32 lbl_801A66A0;
-extern s32 lbl_801A66B4;
-extern u8 lbl_801A66B8;
-extern u8 lbl_801A66B9;
-extern u8 lbl_801A66BA;
+#include "game/game_main.h"
+
+
+
+
 #include "mathutil_data.h"
 
 extern void GXInitTexObj(void *, void *, u16, u16, s32, s32, s32, u8);

@@ -115,7 +115,7 @@ extern ReplayRace lbl_1_bss_8B3A0;
 extern ReplaySlot lbl_1_bss_26B80[];
 extern u32 lbl_801A63C0;
 extern u32 lbl_801A63D0;
-extern u32 lbl_801A66B4;
+#include "game/game_main.h"
 extern void (*lbl_1_bss_7167C)(void);
 extern void (*lbl_1_bss_71680)(void);
 extern void (*lbl_1_bss_71684)(void);

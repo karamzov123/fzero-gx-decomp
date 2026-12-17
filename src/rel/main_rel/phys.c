@@ -135,7 +135,7 @@ extern void fn_1_E57F4(void *base, f32 value);
 extern void fn_1_DCFA4(u32);
 extern void fn_1_55FF0(f32 scale);
 extern f32 fn_1_E5734(PhysObj *self);
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 extern void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Vec3 *arg3);
 extern s32 fn_1_54F5C(void *arg0, f32 arg1, f32 arg2);
 extern void fn_1_553C4(void *value, void *arg);

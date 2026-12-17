@@ -44,7 +44,7 @@ typedef struct {
 extern GXRenderModeObj *lbl_801A6CF4;
 extern GXRenderModeObj lbl_8019E150;
 extern u8 lbl_801A66B0[];
-extern s32 lbl_801A66B4;
+#include "game/game_main.h"
 extern GamePad lbl_1_bss_9F8[4];
 extern s16 lbl_1_bss_962;
 extern ProgPad lbl_1_bss_D58;

@@ -9,7 +9,7 @@
 #include "rel/main_rel/bg_lig.h"
 #include "sdk_addresses.h"
 
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 
 
 extern u32 lbl_801A66C8;

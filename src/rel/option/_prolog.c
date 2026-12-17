@@ -390,7 +390,7 @@ extern PadCfg lbl_1_rodata_108[3];
 
 extern f32 lbl_8006D188(s16);
 extern s32 lbl_8006D24C(f32, f32);
-extern s32 lbl_801A66B4;
+#include "game/game_main.h"
 void fn_4_250(void);
 static void fn_4_2D4(u32 arg0, char *arg1);
 void _prolog(void);

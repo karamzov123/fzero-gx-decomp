@@ -99,7 +99,7 @@ extern void (*lbl_1_bss_71680)(void);
 extern void (*lbl_1_bss_71684)(void);
 extern void (*lbl_1_bss_71688)(void);
 extern void (*lbl_1_bss_7168C)(void);
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 extern ColorEntry *lbl_1_data_1FB6C[];
 
 

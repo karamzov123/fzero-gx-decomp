@@ -644,8 +644,8 @@ extern u8 lbl_1_data_1A2B4[176];
 extern struct fn_1_14267C_lbl_1_data_1E5C0 lbl_1_data_1E5C0;
 
 extern f32 lbl_8006D188(u32);
-extern u32 lbl_801A66A4;
-extern u32 lbl_801A66B4;
+#include "game/game_main.h"
+
 extern u32 mathutil_mtxA_rotate_z(u32),mathutil_mtxA_rotate_x(u32);
 void fn_1_1420A4(void);
 void fn_1_1420E0(void);

@@ -54,8 +54,8 @@ typedef struct {
 } NameEntryPage;
 
 extern s16 lbl_1_bss_960;
-extern s32 lbl_801A66B4;
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
+
 
 extern GamePad lbl_1_bss_9F8[4];
 /* The analog inputs of one port; only the stick is read here. */

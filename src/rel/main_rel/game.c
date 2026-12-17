@@ -2381,8 +2381,8 @@ extern void *lbl_801A63D0;
    the value. The handle is volatile, so each load stands for a real expression in the source: most likely a heap report
    that the release build compiled out. The reads are retail's; only this function and its name are inferred. */
 static inline void game_heap_report(u32 heap) { }
-extern u32 lbl_801A66A0;
-extern u32 lbl_801A66B4;
+#include "game/game_main.h"
+
 #include "game/scene_work.h"
 #include "mathutil_data.h"
 extern u32 mathutil_mtxA_rotate_x(u32);

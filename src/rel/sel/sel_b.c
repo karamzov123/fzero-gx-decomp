@@ -1257,10 +1257,10 @@ extern char * lbl_1_data_418D4[];
 
 extern const u8 lbl_1_rodata_D5B8[];
 extern const u32 lbl_1_rodata_D870[];
-extern u32 lbl_801A66A0;
-extern u32 lbl_801A66A8;
-extern s32 lbl_801A66B4;
-extern u32 lbl_801A66C0;
+#include "game/game_main.h"
+
+
+
 extern void fn_10_1B658(void);
 extern void fn_10_1B65C(void);
 extern void SelChallengerWaitDisp(void);

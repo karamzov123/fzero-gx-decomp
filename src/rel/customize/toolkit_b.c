@@ -185,17 +185,17 @@ typedef struct {
 } Obj_3_bss_A2468;
 extern char *lbl_1_data_21078[];
 
-extern u32 lbl_801A66A8;
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
+
 
 
 
 
 #include "mathutil_data.h"
 extern s32 lbl_3_bss_7EC04;
-extern u32 lbl_801A66C0[1];
+
 extern s32 lbl_3_bss_24370;
-extern s32 lbl_801A66B4;
+
 extern s32 lbl_1_data_416B8[][3];
 extern s16 lbl_1_bss_962;
 extern char *lbl_1_data_212A8[];
@@ -4460,8 +4460,8 @@ void CD_ItemShopDisp(void) {
 
     if (lbl_3_bss_7E23C == 0) {
         alpha = 1.0f;
-        if (lbl_801A66C0[0] < 25) {
-            time = lbl_801A66C0[0] / 25.0f;
+        if (lbl_801A66C0 < 25) {
+            time = lbl_801A66C0 / 25.0f;
             fn_1_54278(320.0f * (1.0f - time) * (1.0f - time), 0);
             alpha = time * time;
         } else {

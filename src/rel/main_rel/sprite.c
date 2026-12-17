@@ -262,8 +262,8 @@ extern void fn_800737E4(void *, s32);
 extern int vsprintf(char *buf, const char *format, __va_list args);
 extern f32 lbl_8006D188(s16);
 extern void lbl_8006DD7C(void);
-extern u32 lbl_801A66A0;
-extern u32 lbl_801A66B4;
+#include "game/game_main.h"
+
 #include "game/scene_work.h"
 #include "mathutil_data.h"
 extern u32 mathutil_mtxA_rotate_y(s32);

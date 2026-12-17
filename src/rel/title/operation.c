@@ -117,8 +117,8 @@ typedef struct {
 
 
 
-extern s32 lbl_801A66B4;  /* language */
-extern s32 lbl_801A66A0;
+#include "game/game_main.h"
+
 extern u32 lbl_801A63C0;  /* random seed */
 extern u32 lbl_801A66C8;
 extern u32 lbl_1_data_3D544;

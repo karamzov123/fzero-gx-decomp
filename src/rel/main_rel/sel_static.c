@@ -113,7 +113,7 @@ extern void fn_1_8D168(void *arg);
 extern void fn_1_14DB48(u32 *state, void *arg1, u32 arg2);
 extern void fn_1_14DBCC(void *arg);
 extern u32 fn_1_95120(void *arg);
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 extern void fn_1_7B2E8(u32 course);
 extern void fn_1_13C1A0(u8 *arg0);
 extern void fn_1_7B4C0(void);

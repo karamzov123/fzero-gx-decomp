@@ -186,8 +186,8 @@ extern u8 lbl_1_bss_8B5F1;
 extern void **lbl_1_bss_6EAD0;
 extern u16 lbl_1_data_414;
 extern u32 lbl_1_data_3D544[4];
-extern s32 lbl_801A66A0;
-extern s32 lbl_801A66B4;
+#include "game/game_main.h"
+
 extern s16 lbl_1_bss_962;
 extern s16 lbl_1_bss_964;
 extern s16 lbl_1_bss_968;
@@ -5806,7 +5806,7 @@ void fn_7_2538(void) {
         fn_1_49748(2.0f);
         fn_1_4955C(0.75f, 0.75f);
         fn_1_496FC(320.0f, 250.0f);
-        fn_1_495A0(0.75f + 0.25f * lbl_8006D188((65536.0f * (lbl_801A66A0 % 30) / 30.0f)));
+        fn_1_495A0(0.75f + 0.25f * lbl_8006D188((65536.0f * (((s32)lbl_801A66A0) % 30) / 30.0f)));
 #if VERSION == VERSION_PAL
         fn_1_4AE0C(new_text[lbl_801A66B4]);
 #else
@@ -6021,11 +6021,11 @@ void fn_7_33F0(void) {
     pkt.z = pkt.z - 0.03f;
     pkt.alpha = 0.5f;
     pkt.image = 0x10000 - 17892;
-    wave = lbl_8006D188((65536.0f * (lbl_801A66A0 % 15) / 15.0f));
+    wave = lbl_8006D188((65536.0f * (((s32)lbl_801A66A0) % 15) / 15.0f));
     pkt.color.r = (40.0f + 40.0f * wave);
-    wave = lbl_8006D188((65536.0f * (lbl_801A66A0 % 15) / 15.0f));
+    wave = lbl_8006D188((65536.0f * (((s32)lbl_801A66A0) % 15) / 15.0f));
     pkt.color.g = (80.0f + 80.0f * wave);
-    wave = lbl_8006D188((65536.0f * (lbl_801A66A0 % 15) / 15.0f));
+    wave = lbl_8006D188((65536.0f * (((s32)lbl_801A66A0) % 15) / 15.0f));
     pkt.flags = 10;
     pkt.color.b = (80.0f + 80.0f * wave);
     fn_1_50A90(&pkt, 7, 7, 474, 90);

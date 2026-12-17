@@ -23,7 +23,7 @@ typedef struct EmblemEntry {
     u8 *canvas;
 } EmblemEntry;
 
-extern s32 lbl_801A66B4;
+#include "game/game_main.h"
 extern u16 lbl_1_bss_96A;
 extern GamePad lbl_1_bss_9F8[4];
 

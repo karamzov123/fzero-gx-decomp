@@ -5,7 +5,7 @@
 
 extern void PADControlAllMotors(u32 *);
 extern void PADControlMotor(int index, int value);
-extern u32 lbl_801A66A0;
+#include "game/game_main.h"
 extern int fn_1_866B4(s8);
 extern int fn_1_864FC(s8);
 

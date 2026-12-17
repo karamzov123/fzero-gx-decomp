@@ -2402,8 +2402,8 @@ extern void CARDSetAttributesAsync(u8 value, void *data, int size, int mode);
 extern void *lbl_1_data_2AA24[];
 
 extern f32 lbl_8006D188(s16);
-extern u32 lbl_801A66A0;
-extern s32 lbl_801A66B4;
+#include "game/game_main.h"
+
 extern u32 lbl_801A66C8;
 extern char *strncat(char *, const char *, unsigned long);
 

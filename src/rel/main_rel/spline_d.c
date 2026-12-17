@@ -1233,7 +1233,7 @@ u32 fn_1_FA1A8(u32 arg0) {
 }
 
 extern u32 fn_1_F2740(u32, u32);
-extern s32 lbl_801A66B4;
+#include "game/game_main.h"
 
 /* Japan lists Super Arrow before Mrs. Arrow; the later releases swap them. */
 #if VERSION == VERSION_JPN

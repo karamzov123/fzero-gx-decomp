@@ -199,8 +199,8 @@ extern GamePad lbl_1_bss_9F8[4];
 extern AnalogPad lbl_1_bss_BF0[];
 extern s16 lbl_1_bss_96A;
 
-extern u32 lbl_801A66A0;
-extern s32 lbl_801A66B4;
+#include "game/game_main.h"
+
 
 extern s8 fn_1_A5DC4(void);
 extern s32 fn_1_4FC50();

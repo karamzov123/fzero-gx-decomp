@@ -259,7 +259,7 @@ typedef struct ResultRow {
 } ResultRow;
 
 extern u32 lbl_801A63C0;
-extern s32 lbl_801A66B4;
+#include "game/game_main.h"
 extern PadInput lbl_1_bss_D58;
 extern GamePad lbl_1_bss_9F8[4];
 #include "game/pad.h"

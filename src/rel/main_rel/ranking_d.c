@@ -124,7 +124,7 @@ int fn_1_159588(int arg) {
 #include "rel/main_rel/bitmap_resource.h"
 #include "game/rand.h"
 
-extern int lbl_801A66B4;
+#include "game/game_main.h"
 extern s8 fn_1_46DC4(void *object);
 
 void fn_1_1596DC(int index) {

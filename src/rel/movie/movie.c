@@ -145,7 +145,7 @@ typedef struct AdxHandleHolder {
     void **unk_0;
 } AdxHandleHolder;
 
-extern u32 lbl_801A66B4;
+#include "game/game_main.h"
 extern s16 lbl_1_bss_962;
 extern s16 lbl_1_bss_964;
 extern s16 lbl_1_bss_968;
