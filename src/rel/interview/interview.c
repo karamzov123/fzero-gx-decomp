@@ -94826,7 +94826,7 @@ void fn_17_49DC(void) {
     if (machine == NULL || lbl_17_bss_308 == NULL) {
         return;
     }
-    if (machine->unk_7 == 0) {
+    if (machine->entrant.emblem_count == 0) {
         return;
     }
     if (!(machine->flags & 0x80000000)) {
@@ -94837,7 +94837,7 @@ void fn_17_49DC(void) {
     }
     /* retail stores a word at 0x8 (stw), though symbols.txt types lbl_17_bss_3 as byte data */
     lbl_17_bss_8 = fn_1_45D0(__OSCurrHeap, 0x10440, "interview.c", IV_LINE(3043, 2988));
-    machine->unk_5 = machine->car;
+    machine->entrant.car = machine->car;
     lbl_17_bss_8->unk_10424 = 0;
     lbl_17_bss_8->unk_10428 = fn_1_FDC00;
     lbl_17_bss_8->unk_10420 = 0;

@@ -1,5 +1,6 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
+#include "game/machine_record.h"
 #include "types.h"
 #include "game/pad_state.h"
 #include "game/light.h"
@@ -93,7 +94,7 @@ extern u8 lbl_1_bss_7EFD8[];
 extern void fn_1_14DBCC(void *);
 extern void fn_1_2C688(void *);
 extern void fn_1_3308(void);
-extern u8 *fn_1_36AD0(void);
+extern MachineRecord *fn_1_36AD0(void);
 extern void fn_1_3EB78(s32, void *, void *, u32);
 extern void fn_1_3EC88(s32, void *);
 extern void fn_1_3ED8C(void *, u8, u8, u8, u8, u8, u32);
@@ -320,28 +321,12 @@ static char *lbl_8_data_8ABC[6] = {"adjust your leap and landing point.\n", "", 
 
 #include "game/race_result.h"
 
-typedef struct {
-    u8 unk_0;
-    u8 unk_1;
-    u8 unk_2;
-    u8 unk_3;
-    u8 unk_4;
-    u8 unk_5;
-    u8 unk_6[5];
-    u8 unk_B;
-} OpEntryInfo;
-
-typedef struct {
-    u8 unk_0[4];
-    u8 unk_4[0x81BC];
-} OpEntryMachine;
-
 
 #define OP_READ(n) fn_1_F453C(lbl_8_bss_2B0, &lbl_8_bss_2AC, (n))
 
 void fn_8_5C54(s32 arg0) {
     u8 locC[4];
-    OpEntryInfo info[4];
+    MachineEntrant info[4];
     u8 loc8[4];
     u32 a;
     u32 count;
@@ -376,7 +361,7 @@ void fn_8_5C54(s32 arg0) {
             tmp = OP_READ(2);
             lbl_1_bss_26B80[i].color = tmp;
             tmp = OP_READ(7);
-            lbl_1_bss_26B80[i].unk_3 = tmp;
+            lbl_1_bss_26B80[i].level = tmp;
             k = n & 0xFF;
             locC[k] = lbl_1_bss_26B80[i].car;
             loc8[k] = lbl_1_bss_26B80[i].color;
@@ -384,24 +369,24 @@ void fn_8_5C54(s32 arg0) {
             if ((u8)tmp) {
                 for (j = 0; j < 0x81C0; j++) {
                     tmp = OP_READ(8);
-                    ((u8 *)&((OpEntryMachine *)fn_1_36AD0())[i])[j] = tmp;
+                    ((u8 *)&fn_1_36AD0()[i])[j] = tmp;
                 }
-                src = ((OpEntryMachine *)fn_1_36AD0())[i].unk_4;
+                src = (u8 *)&fn_1_36AD0()[i].entrant;
                 fn_80008BA8(&info[k], src, 12);
             } else {
-                info[k].unk_1 = lbl_1_bss_26B80[i].car;
-                info[k].unk_2 = 1 << lbl_1_bss_26B80[i].color;
-                info[k].unk_B = lbl_1_bss_26B80[i].unk_3;
+                info[k].car = lbl_1_bss_26B80[i].car;
+                info[k].color = 1 << lbl_1_bss_26B80[i].color;
+                info[k].level = lbl_1_bss_26B80[i].level;
                 info[k].unk_4 = 0;
-                info[k].unk_3 = 0;
+                info[k].emblem_count = 0;
                 info[k].unk_5 = 0;
                 info[k].unk_0 = 0;
-                fn_80008BEC(info[i].unk_6, 0x41, 5);
+                fn_80008BEC(info[i].name, 0x41, 5);
             }
             n++;
         } else {
             lbl_1_bss_26B80[i].color = 0;
-            lbl_1_bss_26B80[i].unk_3 = 0;
+            lbl_1_bss_26B80[i].level = 0;
         }
     }
     for (k = 0; k < (n & 0xFF); k++) {

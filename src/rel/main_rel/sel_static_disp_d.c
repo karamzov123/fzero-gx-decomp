@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "game/machine_record.h"
 #include "types.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/objput_api.h"
@@ -26,7 +27,7 @@ extern void qsort(void *arg0, u32 arg1, s32 arg2, void *callback);
 extern void *bsearch(const void *key, const void *base, u32 count, u32 size, void *compare);
 extern void fn_80071718(void *arg0);
 extern void fn_800711A8(void *arg0);
-extern void *fn_1_36AD0(s16 arg0, u32 arg1);
+extern MachineRecord *fn_1_36AD0(s16 arg0, u32 arg1);
 extern void fn_1_55210(void *value);
 extern void fn_1_55FF0(f32 scale);
 extern void fn_1_8019C(void *arg0);
@@ -467,17 +468,16 @@ void fn_1_14D994(CarPart *parts, u32 lod_mask, int flag) {
 /* fzgx:end fn_1_14D994 */
 
 /* fzgx:begin fn_1_14DB48 */
-void fn_1_14DB48(u32 *state, CarPart *parts, u32 lod_mask) {
+void fn_1_14DB48(MachineRecord *record, CarPart *parts, u32 lod_mask) {
     PartSelection selection;
-    u8 *data = (u8 *)state;
 
-    if ((*state & (1u << 31)) == 0 || (*state & (1u << 30)) == 0) {
+    if ((record->flags & (1u << 31)) == 0 || (record->flags & (1u << 30)) == 0) {
         return;
     }
     selection.lod_mask = lod_mask;
-    selection.indices[0] = data[0x81A4];
-    selection.indices[1] = data[0x81AC];
-    selection.indices[2] = data[0x81B4];
+    selection.indices[0] = record->parts[0].id;
+    selection.indices[1] = record->parts[1].id;
+    selection.indices[2] = record->parts[2].id;
     fn_1_12AB38("vehicle_parts/");
     fn_1_14D728(&selection, parts);
     fn_1_12AB38("..");
@@ -1063,12 +1063,12 @@ typedef struct {
     s16 parts[PART_KINDS];
 } fn_1_14F38C_StaticDisp;
 
-void fn_1_14F38C(fn_1_14F38C_StaticDisp *disp, u8 *table) {
+void fn_1_14F38C(fn_1_14F38C_StaticDisp *disp, MachineRecord *record) {
     s16 i;
 
     if (disp->unk2 > 0x28) {
         for (i = 0; i < PART_KINDS; i++) {
-            disp->parts[i] = table[0x81a4 + i * 8];
+            disp->parts[i] = record->parts[i].id;
             if (fn_1_14F118(disp->parts[i], i) == -1) {
                 disp->parts[i] = fn_1_14F090(i, 0);
             }
@@ -1192,9 +1192,9 @@ PartParams *fn_1_14F6F8(s16 body, s16 cockpit, s16 booster, PartParams *out) {
 
 /* fzgx:begin fn_1_14FC80 */
 void fn_1_14FC80(s16 index, PartParams *out) {
-    u8 *data = (u8 *)fn_1_36AD0(index, (u32)out) + index * 0x81C0;
+    MachineRecord *record = fn_1_36AD0(index, (u32)out) + index;
 
-    fn_1_14F6F8(data[0x81A4], data[0x81AC], data[0x81B4], out);
+    fn_1_14F6F8(record->parts[0].id, record->parts[1].id, record->parts[2].id, out);
 }
 /* fzgx:end fn_1_14FC80 */
 

@@ -2,28 +2,9 @@
 #define GAME_RACE_RESULT_H
 
 #include "types.h"
+#include "game/machine_record.h"
 
 /* What game.c keeps of a finished race for the interview, the winning run and the story screens. */
-
-typedef struct MachinePart {
-    u8 id;
-    u8 pad_1[7];
-} MachinePart;
-
-/* A garage machine, as fn_1_36AD0 returns them (0x81C0 bytes). flags: 0x80000000 = in use, 0x40000000 = built from
- * parts; without the second one `car` is the number of a stock machine. */
-typedef struct MachineRecord {
-    u32 flags;             /* 0x0000 */
-    u8 unk_4;
-    u8 unk_5;
-    u8 unk_6;
-    u8 unk_7;
-    u8 pad_8[0x8198];
-    u8 car;                /* 0x81A0 */
-    u8 pad_81A1[3];
-    MachinePart parts[3];  /* 0x81A4: body, cockpit, booster */
-    u8 pad_81BC[4];
-} MachineRecord;
 
 /* The racers in finishing order. */
 typedef struct RaceResultEntry {
@@ -116,7 +97,7 @@ typedef struct GridSlot {
     u8 is_player;  /* 0x0 */
     u8 car;        /* 0x1 */
     u8 color;      /* 0x2: players only */
-    u8 unk_3;
+    u8 level;      /* 0x3 */
     u8 unk_4;
 } GridSlot;
 

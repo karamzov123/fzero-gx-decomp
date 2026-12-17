@@ -1,3 +1,4 @@
+#include "game/machine_record.h"
 #include "rel/main_rel/machine_display.h"
 #include "game/save_data.h"
 #include "game/light.h"
@@ -136,19 +137,6 @@ typedef struct fn_14_2590_Obj110 {
     u32 unk_4C;
 } fn_14_2590_Obj110;
 
-typedef struct fn_14_2590_Part {
-    u8 unk_0;
-    u32 unk_4[1];
-} fn_14_2590_Part;
-
-/* a garage record (0x81C0 bytes) */
-typedef struct fn_14_2590_Record {
-    u32 unk_0;
-    u8 pad_4[0x81A0];
-    fn_14_2590_Part unk_81A4[3];
-    u8 pad_81BC[0x4];
-} fn_14_2590_Record;
-
 /* one machine part record (0xA20 bytes) */
 typedef struct PPPart {
     s16 id;
@@ -221,7 +209,7 @@ extern s16 fn_1_12CB04(s16);
 extern s16 fn_1_12CCB0(s16, s16);
 extern u16 fn_1_A5D88(void);
 extern u32 fn_1_41488(void *, const char *);
-extern u8 *fn_1_36AD0(void);
+extern MachineRecord *fn_1_36AD0(void);
 extern void fn_1_12BF7C(void *, s16, u32, u32);
 extern void fn_1_8F198(fn_14_2C80_Elem *, s32, u32, u32);
 extern void RobExec(void *);
@@ -567,7 +555,7 @@ s16 lbl_14_bss_160;
 s16 lbl_14_bss_162;
 s16 lbl_14_bss_164;
 s16 lbl_14_bss_166;
-fn_14_2590_Record lbl_14_bss_180 __attribute__((aligned(32)));
+MachineRecord lbl_14_bss_180 __attribute__((aligned(32)));
 void *lbl_14_bss_8340; /* struct PilotPoint records */
 struct PilotPoint *lbl_14_bss_8344;
 void *lbl_14_bss_8348;
@@ -1472,7 +1460,7 @@ void fn_14_2590(void) {
     u32 used[3];
     s16 count8;
     s16 n;
-    fn_14_2590_Record *rec;
+    MachineRecord *rec;
     u32 mask;
 
     mask = lbl_14_data_2F30;
@@ -1540,10 +1528,10 @@ void fn_14_2590(void) {
     lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
     n = (lbl_801A63C0 >> 16) & 3;
 
-    rec = (fn_14_2590_Record *)fn_1_36AD0() + fn_14_DC2C();
-    rec->unk_0 |= (1U << 31) | (1U << 30);
+    rec = fn_1_36AD0() + fn_14_DC2C();
+    rec->flags |= (1U << 31) | (1U << 30);
     for (k = 0; k < 3; k++) {
-        rec->unk_81A4[k].unk_0 = fn_1_14F270(fn_1_128B00(k), k, mask);
+        rec->parts[k].id = fn_1_14F270(fn_1_128B00(k), k, mask);
     }
     fn_1_12B4EC(fn_14_DC2C(), n);
 
@@ -1555,15 +1543,15 @@ void fn_14_2590(void) {
             if (fn_1_14D6D8(fn_1_14F270(j, k, mask)) & 0x10000000) {
                 continue;
             }
-            lbl_14_bss_180.unk_81A4[k].unk_0 = fn_1_14F270(j, k, mask);
+            lbl_14_bss_180.parts[k].id = fn_1_14F270(j, k, mask);
             for (m = 0; m < 1; m++) {
-                lbl_14_bss_180.unk_81A4[k].unk_4[m] =
-                    fn_1_151BE8(lbl_14_bss_180.unk_81A4[k].unk_0, n % 4 + m);
+                lbl_14_bss_180.parts[k].colors[m] =
+                    fn_1_151BE8(lbl_14_bss_180.parts[k].id, n % 4 + m);
             }
             break;
         }
     }
-    lbl_14_bss_180.unk_0 |= (1U << 31) | (1U << 30);
+    lbl_14_bss_180.flags |= (1U << 31) | (1U << 30);
 
     switch (n) {
     case 0:
@@ -1631,9 +1619,7 @@ void fn_14_2AFC(void) {
     fn_14_3384(loc_10);
     loc_10[0] = 41;
     fn_14_33DC(loc_10);
-    v5 = (fn_14_DC2C() & 0xFF) * (0x10000 - 32320);
-    t9 = (fn_1_36AD0());
-    *(u32 *)((u8 *)t9 + v5) = (*(u32 *)((u8 *)t9 + v5) | 0xC0000000); /* fzgx-allow: A1 bit-set mask, not an address */
+    fn_1_36AD0()[fn_14_DC2C() & 0xFF].flags |= (1U << 31) | (1U << 30);
 }
 /* fzgx:end fn_14_2AFC */
 
@@ -2204,7 +2190,7 @@ s32 fn_14_4008(void) {
     fn_14_316C(&a, &b, &c);
 
     if (((struct PilotPoint *)lbl_14_bss_8340)[a].part[0].id == fn_1_14F270(fn_1_128B00(0), 0, 0x80000000)) {
-        fn_1_151BDC(fn_1_36AD0() + fn_14_DC2C() * sizeof(fn_14_2590_Record));
+        fn_1_151BDC(fn_1_36AD0() + fn_14_DC2C());
     } else {
         fn_1_151BDC(&lbl_14_bss_180);
     }
@@ -2212,7 +2198,7 @@ s32 fn_14_4008(void) {
     lbl_8006DAEC();
 
     if (((struct PilotPoint *)lbl_14_bss_8340)[b].part[1].id == fn_1_14F270(fn_1_128B00(1), 1, 0x80000000)) {
-        fn_1_151BDC(fn_1_36AD0() + fn_14_DC2C() * sizeof(fn_14_2590_Record));
+        fn_1_151BDC(fn_1_36AD0() + fn_14_DC2C());
     } else {
         fn_1_151BDC(&lbl_14_bss_180);
     }
@@ -2220,7 +2206,7 @@ s32 fn_14_4008(void) {
     lbl_8006DBE4();
 
     if (((struct PilotPoint *)lbl_14_bss_8340)[c].part[2].id == fn_1_14F270(fn_1_128B00(2), 2, 0x80000000)) {
-        fn_1_151BDC(fn_1_36AD0() + fn_14_DC2C() * sizeof(fn_14_2590_Record));
+        fn_1_151BDC(fn_1_36AD0() + fn_14_DC2C());
     } else {
         fn_1_151BDC(&lbl_14_bss_180);
     }

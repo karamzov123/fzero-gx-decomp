@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
+#include "game/machine_record.h"
 #include "msl/math.h"
 #include "game/game_progress.h"
 #include "rel/main_rel/load_api.h"
@@ -441,7 +442,7 @@ extern void fn_1_426C(u32 arg0);
 extern void *fn_1_3F0D8(u32, f32 *, u8 *);
 void fn_1_F18C0(const u32 *in, u32 *x, u32 *y, u32 *z);
 f32 fn_1_F1650(const u32 *value);
-extern u8 *fn_1_36AD0(void);
+extern MachineRecord *fn_1_36AD0(void);
 void fn_1_F0168(void);
 extern void fn_80006E10(char *);
 extern void fn_1_80058(s8, void *);
@@ -1262,7 +1263,7 @@ void fn_1_EA314(s32 arg) {
     Rec10 *recs;
     f32 acc;
     u32 last;
-    u8 *p;
+    MachineRecord *p;
 
     if (lbl_1_bss_7B188 != 0) {
         if (lbl_1_bss_960 == 9) {
@@ -1403,9 +1404,9 @@ void fn_1_EA314(s32 arg) {
                     if (lbl_1_data_3E534 >= 41 && lbl_1_data_3E534 < 58) {
                         p = fn_1_36AD0();
                         lbl_1_bss_7C95C[slot2] = 1;
-                        lbl_1_bss_7C970.unk_0[slot2][0] = p[0x81A4];
-                        lbl_1_bss_7C970.unk_0[slot2][1] = p[0x81AC];
-                        lbl_1_bss_7C970.unk_0[slot2][2] = p[0x81B4];
+                        lbl_1_bss_7C970.unk_0[slot2][0] = p->parts[0].id;
+                        lbl_1_bss_7C970.unk_0[slot2][1] = p->parts[1].id;
+                        lbl_1_bss_7C970.unk_0[slot2][2] = p->parts[2].id;
                     } else {
                         lbl_1_bss_7C95C[slot2] = 0;
                     }
@@ -3917,7 +3918,7 @@ void fn_1_EF5E0(void) {
     u8 b;
     s16 value;
     u8 *record;
-    u8 *records;
+    MachineRecord *records;
     void *buffer;
 
     if (lbl_1_bss_7B188 != 0 && lbl_1_bss_7B18C != 0) {
@@ -3940,9 +3941,9 @@ void fn_1_EF5E0(void) {
         if (value >= 0x29 && value < 0x3A) {
             records = fn_1_36AD0();
             lbl_1_bss_7B1AC[0].init.unk_4 = 1;
-            lbl_1_bss_7B1AC[0].init.unk_5 = records[0x81A4];
-            lbl_1_bss_7B1AC[0].init.unk_6 = records[0x81AC];
-            lbl_1_bss_7B1AC[0].init.unk_7 = records[0x81B4];
+            lbl_1_bss_7B1AC[0].init.unk_5 = records->parts[0].id;
+            lbl_1_bss_7B1AC[0].init.unk_6 = records->parts[1].id;
+            lbl_1_bss_7B1AC[0].init.unk_7 = records->parts[2].id;
         } else {
             lbl_1_bss_7B1AC[0].init.unk_4 = 0;
         }

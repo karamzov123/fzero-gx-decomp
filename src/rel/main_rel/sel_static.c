@@ -1,3 +1,4 @@
+#include "game/machine_record.h"
 #include "rel/main_rel/course_background.h"
 #include "game/pad_state.h"
 #include "game/name_tables.h"
@@ -129,12 +130,12 @@ extern s16 fn_1_12C930(s16 arg0);
 extern char lbl_1_bss_8B4EC[128];
 extern u32 fn_1_F89E4(u8 value);
 extern const u32 lbl_1_rodata_8160[4];
-extern void *fn_1_36AD0(void);
+extern MachineRecord *fn_1_36AD0(void);
 extern void fn_1_12C0EC(fn_1_12C0EC_FnData *arg);
 extern u16 fn_1_A5D88(void);
 extern void fn_1_12BF7C(void *, s16, u32, u32);
 extern void fn_1_12C110(Car_12C110 *cars, s16 arg1, s16 arg2);
-extern void * fn_1_12F118(void);
+extern MachineRecord *fn_1_12F118(void);
 extern void fn_1_12C47C(void *, void *, s32);
 extern void fn_1_12D404(u8 *, u8 *, u32, u32, s32 *, s32 (*)[2], u32, u32, s32, const char **, u32);
 extern void fn_1_12F1E8(s32);
@@ -198,12 +199,7 @@ u8 lbl_1_bss_8B5F1;
 struct ProfileState lbl_1_bss_8B614;
 u32 lbl_1_bss_8B5F4[8];
 
-typedef struct {
-    u8 pad_0[0x81A8];
-    u32 unk_81A8[3][2];
-} Fn_1_12AF7CData;
-
-#define LD (((Fn_1_12AF7CData *)fn_1_36AD0())[i].unk_81A8[k][l])
+#define LD (fn_1_36AD0()[i].parts[k].colors[l])
 
 void fn_1_12AF7C(void) {
     u32 tbl[4];
@@ -360,27 +356,16 @@ void fn_1_12B3F8(void *arg0, void *arg1, void *arg2, u32 arg3, u32 arg4, s32 *ar
 /* fzgx:end fn_1_12B3F8 */
 
 /* fzgx:begin fn_1_12B4EC */
-struct fn_1_12B4EC_Ent {
-u8 b;
-u8 pad[3];
-u32 v[1];
-};
-struct Blk {
-u8 pad[0x81A4];
-struct fn_1_12B4EC_Ent e[3];
-u8 pad2[4];
-};
-
 void fn_1_12B4EC(s16 arg0, s16 arg1) {
-struct Blk *p;
+MachineRecord *p;
 s16 i;
 s16 j;
 u8 k;
-p = (struct Blk *)fn_1_36AD0() + arg0;
+p = fn_1_36AD0() + arg0;
 k = arg1 % 4;
 for (i = 0; i < 3; i++) {
 for (j = 0; j < 1; j++) {
-p->e[i].v[j] = fn_1_151BE8(p->e[i].b, k + j);
+p->parts[i].colors[j] = fn_1_151BE8(p->parts[i].id, k + j);
 }
 }
 }
@@ -390,16 +375,16 @@ p->e[i].v[j] = fn_1_151BE8(p->e[i].b, k + j);
 
 void fn_1_12B5B4(s16 arg0, s16 arg1)
 {
-    struct Blk *p;
+    MachineRecord *p;
     s16 i;
     s16 j;
     s16 k;
 
-    p = (struct Blk *)fn_1_36AD0() + arg0;
+    p = fn_1_36AD0() + arg0;
     k = arg1 % 4;
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 1; j++) {
-            p->e[i].v[j] = lbl_1_bss_8B2E0.colors[arg0][k][i];
+            p->parts[i].colors[j] = lbl_1_bss_8B2E0.colors[arg0][k][i];
         }
     }
 }
@@ -762,16 +747,6 @@ void fn_1_12C0EC(fn_1_12C0EC_FnData *arg) {
 /* fzgx:end fn_1_12C0EC */
 
 /* fzgx:begin fn_1_12C110 */
-/* The active table holds four custom machines or nine alternate records. */
-typedef struct {
-    u32 flags;
-    u8 pad_4;
-    u8 id;
-    u8 pad_6[0x81A0 - 6];
-    u8 kind;
-    u8 pad_81A1[0x1F];
-} MachineRecord;
-
 void fn_1_12C110(Car_12C110 *cars, s16 arg1, s16 arg2) {
     s16 found;
     s16 j;
@@ -824,7 +799,7 @@ void fn_1_12C110(Car_12C110 *cars, s16 arg1, s16 arg2) {
                 found = i;
             }
             if (menu->players[0].car > 40 && (recs[fn_1_8623C()].flags & 0x80000000) &&
-                !(recs[fn_1_8623C()].flags & 0x40000000) && i == recs[fn_1_8623C()].kind) {
+                !(recs[fn_1_8623C()].flags & 0x40000000) && i == recs[fn_1_8623C()].car) {
                 found = i;
             }
             for (j = 1; j < 4; j++) {
@@ -842,7 +817,7 @@ void fn_1_12C110(Car_12C110 *cars, s16 arg1, s16 arg2) {
                     break;
                 }
                 if (id > 40 && (recs[j].flags & 0x80000000) &&
-                    !(recs[j].flags & 0x40000000) && i == recs[j].kind) {
+                    !(recs[j].flags & 0x40000000) && i == recs[j].car) {
                     found = i;
                     break;
                 }
@@ -991,18 +966,18 @@ s16 fn_1_12C7B8(s16 arg) {
 
     if (table != fn_1_36AD0()) {
         for (i = 0; i < 9; i++) {
-            if (table[i].id == arg) {
-                return table[i].kind;
+            if (table[i].entrant.car == arg) {
+                return table[i].car;
             }
         }
     } else if (arg >= 0x32 && arg <= 0x35) {
-        return table[arg - 0x32].kind;
+        return table[arg - 0x32].car;
     } else if (arg >= 0x36 && arg <= 0x39) {
-        return table[arg - 0x36].kind;
+        return table[arg - 0x36].car;
     } else {
         for (i = 0; i < 4; i++) {
-            if (table[i].id == arg) {
-                return table[i].kind;
+            if (table[i].entrant.car == arg) {
+                return table[i].car;
             }
         }
     }
@@ -1352,25 +1327,21 @@ typedef struct SelectionCar {
 } SelectionCar;
 typedef struct Cars { SelectionCar *first; SelectionCar *extra; } Cars;
 
-typedef struct TypeRecord {
-    u8 pad0[5]; u8 id;
-    u8 pad6[0x819a]; u8 type; u8 pad81a1[0x1f];
-} TypeRecord;
 static inline s16 resolve(s16 id) {
-    TypeRecord *data;
+    MachineRecord *data;
     s16 i;
     if (id < 41) return id;
     data = fn_1_12F118();
     if (!data) return 6;
-    if (data != (TypeRecord *)fn_1_36AD0()) {
+    if (data != fn_1_36AD0()) {
         for (i=0; i<9; i++) {
-            if (id == data[i].id) return data[i].type;
+            if (id == data[i].entrant.car) return data[i].car;
         }
     } else {
-        if (id >= 50 && id <= 53) return data[id-50].type;
-        if (id >= 54 && id <= 57) return data[id-54].type;
+        if (id >= 50 && id <= 53) return data[id-50].car;
+        if (id >= 54 && id <= 57) return data[id-54].car;
         for (i=0; i<4; i++) {
-            if (id == data[i].id) return data[i].type;
+            if (id == data[i].entrant.car) return data[i].car;
         }
     }
     return 6;
@@ -1441,16 +1412,8 @@ int fn_1_12E468(struct fn_1_12E468_Arg0 *arg0, void *arg1) {
 /* fzgx:begin fn_1_12ECA8 */
 struct fn_1_12E468_Arg0;
 
-typedef struct {
-    u8 pad0[5];
-    u8 id;
-    u8 pad6[0x819a];
-    u8 value;
-    u8 pad_a1[0x1f];
-} fn_1_12ECA8_FnEntry;
-
 static inline s16 fn_1_12ECA8_lookup(s16 arg) {
-    fn_1_12ECA8_FnEntry *table;
+    MachineRecord *table;
     s16 i;
 
     if (arg < 0x29) {
@@ -1464,18 +1427,18 @@ static inline s16 fn_1_12ECA8_lookup(s16 arg) {
 
     if (table != fn_1_36AD0()) {
         for (i = 0; i < 9; i++) {
-            if (table[i].id == arg) {
-                return table[i].value;
+            if (table[i].entrant.car == arg) {
+                return table[i].car;
             }
         }
     } else if (arg >= 0x32 && arg <= 0x35) {
-        return table[arg - 0x32].value;
+        return table[arg - 0x32].car;
     } else if (arg >= 0x36 && arg <= 0x39) {
-        return table[arg - 0x36].value;
+        return table[arg - 0x36].car;
     } else {
         for (i = 0; i < 4; i++) {
-            if (table[i].id == arg) {
-                return table[i].value;
+            if (table[i].entrant.car == arg) {
+                return table[i].car;
             }
         }
     }
@@ -1595,8 +1558,8 @@ void fn_1_12F10C(u32 value) {
 /* fzgx:end fn_1_12F10C */
 
 /* fzgx:begin fn_1_12F118 */
-void *fn_1_12F118(void) {
-    return (void *)lbl_1_bss_8B5EC;
+MachineRecord *fn_1_12F118(void) {
+    return (MachineRecord *)lbl_1_bss_8B5EC;
 }
 /* fzgx:end fn_1_12F118 */
 

@@ -1,3 +1,4 @@
+#include "game/machine_record.h"
 #include "version.h"
 #include "game/rel_module.h"
 #include "game/race_select.h"
@@ -12,25 +13,7 @@
 
 
 
-/* one racer of the replay (12 bytes) */
-typedef struct ReplayRacer {
-    u8 unk_0;
-    u8 unk_1;
-    u8 unk_2;
-    u8 unk_3;
-    u8 unk_4;
-    u8 unk_5;
-    u8 unk_6[5];
-    u8 unk_B;
-} ReplayRacer;
-
 #include "game/race_result.h"
-
-/* one ghost buffer (0x81C0 bytes) */
-typedef struct ReplayGhost {
-    u8 unk_0[4];
-    u8 unk_4[0x81BC];
-} ReplayGhost;
 
 typedef struct ReplayEntry {
     u32 a : 15;
@@ -103,10 +86,10 @@ extern void (*lbl_1_bss_26C60)(void);
 #include "font.h"
 
 extern u32 fn_1_F453C(u8 *stream, u32 *pos, u32 bits);
-extern ReplayGhost *fn_1_36AD0(void);
+extern MachineRecord *fn_1_36AD0(void);
 extern void fn_1_F47A0(u32);
 extern void fn_1_F4794(u16 count);
-extern void fn_1_12F10C(ReplayGhost *);
+extern void fn_1_12F10C(MachineRecord *);
 extern void fn_1_3EF8C(int);
 extern void fn_1_3ED8C(int, u8, int, u8, int, u8, int);
 extern void fn_1_3EB78(int, u8 *, u8 *, int);
@@ -165,7 +148,7 @@ void fn_13_FA8(void);
 /* fzgx:begin fn_13_0 */
 u8 *lbl_13_bss_0;
 u32 lbl_13_bss_4;
-ReplayRacer lbl_13_bss_8[4];
+MachineEntrant lbl_13_bss_8[4];
 u32 lbl_13_bss_38;
 u8 lbl_13_bss_3C;
 s32 lbl_13_bss_40;
@@ -188,7 +171,7 @@ void fn_13_0(void) {
     u32 j;
     u8 locC[4];
     u8 loc8[4];
-    ReplayRacer *e;
+    MachineEntrant *e;
     u8 *src;
     lbl_13_bss_0 = lbl_801A63D0;
     lbl_13_bss_4 = 0;
@@ -210,12 +193,12 @@ void fn_13_0(void) {
             lbl_1_bss_26B80[i].unk_4 = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 5);
         }
         if (ver >= 2) {
-            lbl_1_bss_26B80[i].unk_3 = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 7);
+            lbl_1_bss_26B80[i].level = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 7);
         }
         if (lbl_1_bss_26B80[i].is_player != 0) {
             lbl_1_bss_26B80[i].color = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 2);
             if (ver < 2) {
-                lbl_1_bss_26B80[i].unk_3 = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 7);
+                lbl_1_bss_26B80[i].level = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 7);
             }
             locC[idx = n] = lbl_1_bss_26B80[i].car;
             loc8[idx] = lbl_1_bss_26B80[i].color;
@@ -223,26 +206,26 @@ void fn_13_0(void) {
                 for (j = 0; j < 0x81C0; j++) {
                     ((u8 *)&fn_1_36AD0()[i])[j] = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 8);
                 }
-                src = fn_1_36AD0()[i].unk_4;
+                src = (u8 *)&fn_1_36AD0()[i].entrant;
                 fn_80008BA8(&lbl_13_bss_8[idx], src, 0xC);
 #if VERSION != VERSION_JPN
                 fn_1_12F10C(fn_1_36AD0());
 #endif
             } else {
-                lbl_13_bss_8[idx].unk_1 = lbl_1_bss_26B80[i].car;
+                lbl_13_bss_8[idx].car = lbl_1_bss_26B80[i].car;
                 e = &lbl_13_bss_8[idx];
-                e->unk_2 = 1 << lbl_1_bss_26B80[i].color;
-                e->unk_B = lbl_1_bss_26B80[i].unk_3;
+                e->color = 1 << lbl_1_bss_26B80[i].color;
+                e->level = lbl_1_bss_26B80[i].level;
                 e->unk_4 = 0;
-                e->unk_3 = 0;
+                e->emblem_count = 0;
                 e->unk_5 = 0;
                 e->unk_0 = 0;
-                fn_80008BEC(lbl_13_bss_8[i].unk_6, 0x41, 5);
+                fn_80008BEC(lbl_13_bss_8[i].name, 0x41, 5);
             }
             n++;
         } else {
             lbl_1_bss_26B80[i].color = 0;
-            lbl_1_bss_26B80[i].unk_3 = 0;
+            lbl_1_bss_26B80[i].level = 0;
         }
     }
     if (ver >= 4) {

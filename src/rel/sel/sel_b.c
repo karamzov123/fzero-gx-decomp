@@ -1,3 +1,4 @@
+#include "game/machine_record.h"
 #include "rel/main_rel/course_background.h"
 #include "game/save_data.h"
 #include "game/pad_state.h"
@@ -55,13 +56,7 @@ extern Obj_10_bss_1C lbl_10_bss_1C[6][19];
 extern u32 lbl_10_bss_14;
 
 // lbl_10_bss_3C0: .bss size 0x48FC0, 11 refs from sel.c
-typedef struct {
-    u32 unk_0;  // 3 loads, 0 stores
-    u8 pad_4[0x3];
-    u8 unk_7;  // 1 loads, 0 stores
-    u8 pad_8[0x48FB8];
-} Obj_10_bss_3C0;
-extern Obj_10_bss_3C0 lbl_10_bss_3C0;
+extern MachineRecord lbl_10_bss_3C0[9];
 
 // lbl_10_bss_4938C: .bss size 0x2, 11 refs from sel.c
 extern s16 lbl_10_bss_4938C;
@@ -681,13 +676,6 @@ typedef struct {
 /* fn_10_1EF04 */
 /* fn_10_200D8 */
 struct fn_10_200D8_Offsets { s32 a[6]; };
-/* fn_10_21C44 */
-typedef struct {
-    u32 field0;
-    u8 pad_04[0x81a0 - 4];
-    u8 field81A0;
-    u8 pad_81A1[0x1f];
-} BigRecord;
 /* fn_10_22998 */
 struct fn_10_22998_lbl_10_bss_55CE0 {
     u8 unk_0;
@@ -916,7 +904,7 @@ extern void fn_10_210F0(void);
 extern void fn_10_1F688(u32 arg0, u32 arg1, f32 arg2);
 extern void fn_1_53B14(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
 extern u8 fn_10_8780(void);
-extern void * fn_1_12F118(void);
+extern MachineRecord *fn_1_12F118(void);
 extern void fn_1_52088(void);
 extern void fn_1_520A0(void);
 extern void fn_1_520CC(void);
@@ -3613,7 +3601,7 @@ s32 fn_10_13128(fn_10_13128_SelVec *arg0, f32 arg1) {
                             (*(u32 *)obj & 0x40000000)) {
                             s16 k;
                             for (k = 0; k < 9; k++) {
-                                other = fn_1_12F118();
+                                other = (u8 *)fn_1_12F118();
                                 if (memcmp( (void *)((u32)(fn_1_36AD0() + idx * 0x81C0)), (void *)((u32)(other + k * 0x81C0)), 0x81C0) == 0) {
                                     fn_1_14E2DC((u32)(lbl_10_bss_493A0 + k * 0xA20),
                                                 lbl_10_data_456, scale);
@@ -8139,15 +8127,15 @@ void fn_10_21C44(s32 value) {
     };
     static const GXColor cyan = {0x00, 0xFF, 0xFF, 0x00};
     FontDrawPacket packet;
-    BigRecord *table;
+    MachineRecord *table;
 
     packet = lbl_1_rodata_26F8;
     if ((u16)(value - 0x2d) <= 2 || (s16)value == 0x30) {
-        table = (BigRecord *)fn_1_12F118();
-        if (table[(s16)value - 0x29].field0 & 0x40000000) {
+        table = fn_1_12F118();
+        if (table[(s16)value - 0x29].flags & 0x40000000) {
             packet.image = 0x900;
         } else {
-            packet.image = images[table[(s16)value - 0x29].field81A0];
+            packet.image = images[table[(s16)value - 0x29].car];
         }
     } else if ((s16)value >= 0x29) {
         packet.image = 0x900;

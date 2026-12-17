@@ -602,11 +602,6 @@ typedef struct {
     void **items;
 } BurnerList;
 
-/* fn_1_84860 */
-typedef struct {
-    u8 data[0x81c0];
-} BurnerBig;
-
 /* fn_1_850C4, fn_1_8B9B8: the race state (defined with fn_1_8B9B8) */
 typedef struct Race8B9B8 Race8B9B8;
 
@@ -2231,7 +2226,7 @@ extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, void *arg3);
 extern char *fn_1_14FEAC(s16, s16, s16, char *, s16);
 extern void fn_1_1502BC(void *, void *, s16);
 extern void fn_1_150464(u32);
-extern void fn_1_151BDC(BurnerBig *);
+extern void fn_1_151BDC(MachineRecord *);
 extern s32 fn_1_15578(Vec3 *, Vec3 *, f32 *, Vec3 *, u32, s32 *, s32, s32, s32, CarBody *);
 /* float first: fn_1_8A1B4 loads t before index */
 extern void fn_1_17920(f32 t, s32 index, void *arg1);
@@ -3349,7 +3344,7 @@ extern GamePad lbl_1_bss_9F8[4];
 
 void *fn_1_7F254(void *arg0, s16 arg1) {
     MachineRecord *record = arg0;
-    u8 kind = record->unk_5;
+    u8 kind = record->entrant.car;
     s16 count;
     s32 size;
     void *result;
@@ -5078,7 +5073,7 @@ void fn_1_82C70(void *manager, u8 index, Car *car, Fn1_82C70_Work *work_base, u8
         record = fn_1_36AD0();
         if (record->flags & 0x80000000) {
             if (record->flags & 0x40000000) {
-                if (car->kind != record->unk_5) {
+                if (car->kind != record->entrant.car) {
                     return;
                 }
             } else if (car->kind != record->car) {
@@ -5086,7 +5081,7 @@ void fn_1_82C70(void *manager, u8 index, Car *car, Fn1_82C70_Work *work_base, u8
             }
         }
     }
-    if (record->unk_7 == 0) {
+    if (record->entrant.emblem_count == 0) {
         return;
     }
     /* retail forms these four addresses from work_base + 0x10000 and the rest from the work pointer */
@@ -6101,7 +6096,7 @@ void fn_1_84860(Car *car) {
             if (body->unk_6 >= 41) {
                 model = body->unk_6 - 50;
             }
-            fn_1_151BDC(model == -1 ? NULL : &((BurnerBig *)fn_1_36AD0())[model]);
+            fn_1_151BDC(model == -1 ? NULL : &fn_1_36AD0()[model]);
             fn_1_86E08(car->body);
             if (car->unk_390 & 0x40000) {
                 GXColor c1 = burner_tint_clear;

@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "game/machine_record.h"
 #include "types.h"
 #include "game/game_progress.h"
 #include "game/light.h"
@@ -54,17 +55,12 @@ typedef struct {
 } CustomizeState;
 extern CustomizeState lbl_3_bss_F0;
 typedef struct {
-    u8 id;
-    u8 pad_1[3];
-    u32 object[1];
-} CustomizePart;
-typedef struct {
     s16 count;
     s16 items[26];
 } CustomizeChoices;
 /* the part selection panel */
 typedef struct {
-    CustomizePart parts[3];
+    MachinePart parts[3];
     s16 category;
     s16 variants[3];
     CustomizeChoices choices[3];
@@ -75,18 +71,7 @@ typedef struct {
     s16 machine;
 } CustomizePanel;
 extern CustomizePanel lbl_3_bss_20;
-/* a garage save record */
-typedef struct {
-    u32 flags;
-    u8 pad_4[3];
-    u8 unk_7;
-    u8 pad_8[0x8198];
-    u8 machine;
-    u8 pad_81A1[3];
-    CustomizePart parts[3];
-    u8 pad_81BC[4];
-} CustomizePlayer;
-extern CustomizePlayer lbl_3_bss_140[4];
+extern MachineRecord lbl_3_bss_140[4];
 extern s16 lbl_3_bss_20844;
 extern u32 lbl_3_bss_20848;
 /* a 0x440-byte entry record */
@@ -1732,7 +1717,7 @@ s32 fn_3_20B3C(s16 *selected) {
     f32 mtx[3][4];
     s16 i;
     Vec3 pos;
-    CustomizePlayer *player;
+    MachineRecord *player;
     CustomizeEntry *machine;
     f32 radius;
     f32 sine;
@@ -1783,7 +1768,7 @@ s32 fn_3_20B3C(s16 *selected) {
             lbl_8006DB74(mtx);
             fn_1_55FF0(lbl_3_bss_18 / 10.0f);
             fn_1_14E2DC(lbl_3_bss_21960[i], lbl_3_bss_20848, 1.0f);
-            kind = player->unk_7;
+            kind = player->entrant.emblem_count;
             if (kind != 0 && kind <= 4) {
                 machine = lbl_3_bss_2C7C0[i].entry;
                 if (machine != NULL && machine->unk_3A4 != NULL) {
@@ -1798,7 +1783,7 @@ s32 fn_3_20B3C(s16 *selected) {
         } else {
             mathutil_mtxA_rotate_y(182.04445f * (lbl_801A66A0 % 360));
             fn_1_870BC(&lbl_3_bss_20860[i], 1, &lbl_3_bss_20860[i], 0, 4, 1.0f);
-            kind = player->unk_7;
+            kind = player->entrant.emblem_count;
             if (kind != 0 && kind <= 4) {
                 machine = lbl_3_bss_2C7C0[i].entry;
                 if (machine != NULL && machine->unk_3A4 != NULL) {
@@ -3217,7 +3202,7 @@ void fn_3_26A34(s16 x, s16 y, s16 z) {
     f32 front;
 
     front = z - 10;
-    color = lbl_3_bss_20.parts[lbl_3_bss_20.category].object[lbl_3_bss_20.sel[lbl_3_bss_20.category]];
+    color = lbl_3_bss_20.parts[lbl_3_bss_20.category].colors[lbl_3_bss_20.sel[lbl_3_bss_20.category]];
 
     pkt = lbl_1_rodata_26F8;
     pkt.image = 0x8904;
@@ -4131,9 +4116,9 @@ static inline void toolkit_b_draw_slot(s16 index, FontVertexCallback clip, f32 a
     if (!(lbl_3_bss_140[index].flags & 0x80000000)) {
         fn_3_1C278(-1, -1, -1, -1, clip, alpha);
     } else if (!(lbl_3_bss_140[index].flags & 0x40000000)) {
-        fn_3_1C278(lbl_3_bss_140[index].machine, -1, -1, -1, clip, alpha);
+        fn_3_1C278(lbl_3_bss_140[index].car, -1, -1, -1, clip, alpha);
     } else {
-        fn_3_1C278(lbl_3_bss_140[index].machine, lbl_3_bss_140[index].parts[0].id, lbl_3_bss_140[index].parts[1].id,
+        fn_3_1C278(lbl_3_bss_140[index].car, lbl_3_bss_140[index].parts[0].id, lbl_3_bss_140[index].parts[1].id,
                    lbl_3_bss_140[index].parts[2].id, clip, alpha);
     }
 }

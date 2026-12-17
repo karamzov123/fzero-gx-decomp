@@ -37,7 +37,6 @@
  * fn_1_8627C, GXColor * parameter of fn_1_49F0 and fn_1_49514, char * result of fn_1_7F58C, typed parameters of
  * fn_1_3F8C, fn_1_45D0, fn_1_12F28C, fn_1_12F30C, fn_800713E0 and ADXT_Create. */
 typedef struct GameCar GameCar;
-typedef struct RaceBuf RaceBuf;
 typedef struct Racer Racer;
 
 
@@ -141,7 +140,6 @@ typedef struct Sig_ADXT_Stop_LSCObject Sig_ADXT_Stop_LSCObject;
 
 
 /* _prologue */
-/* GameEntrant: see GameEntrant */
 
 /* _prologue */
 /* GameEntry: see GameEntry */
@@ -499,7 +497,6 @@ typedef struct {
 /* Racer: see struct Racer */
 
 /* fn_1_3181C */
-/* GameEntrant: see GameEntrant */
 
 /* fn_1_3181C */
 typedef struct GameEntry {
@@ -935,15 +932,6 @@ struct Sig_ADXT_Stop_SJ_np_fn_1_34AC0 {
 
 
 
-
-/* fn_1_359B8 */
-typedef struct GameEntrant {
-    u8 unk_0;
-    u8 name;
-    u8 letter;
-    u8 pad_3[0x8];
-    u8 unk_B;
-} GameEntrant;
 
 /* fn_1_36330 */
 typedef s32 (*RaceRuleFn)(void);
@@ -1675,7 +1663,7 @@ extern void fn_1_14A00C(void);
 extern void GameResultCtrl(void);
 extern void fn_1_14A17C(void);
 extern char *fn_1_14EA74(s16 arg0, char *arg1, s16 arg2);
-extern void fn_1_14F38C(GameEntry *, struct RaceBuf *);
+extern void fn_1_14F38C(GameEntry *, MachineRecord *);
 extern void fn_1_154708(u32);
 extern void fn_1_1547FC(void);
 extern s32 fn_1_154C84(void);
@@ -2076,7 +2064,7 @@ void fn_1_359B8(void);
 void fn_1_35BC4(void);
 void fn_1_36330(void);
 void fn_1_36A94(u32 arg0, void *arg1);
-struct RaceBuf *fn_1_36AD0(void);
+MachineRecord *fn_1_36AD0(void);
 void fn_1_36ADC(void);
 void fn_1_36B10(void);
 void fn_1_37AA8(void);
@@ -2113,7 +2101,7 @@ void fn_1_3E6D8(void);
 void fn_1_3EA70(void);
 void fn_1_3EA90(u8 count, u8 *name_src, u8 *code_src, u32 *value_src);
 void fn_1_3EB78(u8 count, u8 *names, u8 *codes, u32 *values);
-void fn_1_3EC88(u8 count, GameEntrant *src);
+void fn_1_3EC88(u8 count, MachineEntrant *src);
 void fn_1_3ED8C(Obj3C30 *setup, u8 unk_4, u8 unk_1404, u8 course, u8 unk_7, u8 racers, u32 flags);
 void fn_1_3EF08(u8 value);
 void fn_1_3EF14(void *arg1);
@@ -2198,20 +2186,6 @@ void fn_1_412A0(u32 index);
 void fn_1_41328(RelocData *data);
 char *fn_1_41418(Fn41418Data *data, u32 index);
 int fn_1_41488(Fn41488Data *data, const char *value);
-
-struct RaceBuf {
-    u32 unk_0;
-    GameEntrant unk_4;
-    u8 pad_10[0x8190];
-    u8 unk_81A0;
-    u8 pad_81A1[0x3];
-    u8 unk_81A4;
-    u8 pad_81A5[0x7];
-    u8 unk_81AC;
-    u8 pad_81AD[0x7];
-    u8 unk_81B4;
-    u8 pad_81B5[0xB];
-};
 
 struct GameCar {
     u8 pad_0[0x324];
@@ -2436,8 +2410,8 @@ u32 lbl_1_bss_5238;
 u8 lbl_1_bss_523C[0x20];
 RaceResult lbl_1_bss_525C;
 s16 lbl_1_bss_53F4;
-GameEntrant *lbl_1_bss_53F8[0x22];
-RaceBuf lbl_1_bss_5480[4];
+MachineEntrant *lbl_1_bss_53F8[0x22];
+MachineRecord lbl_1_bss_5480[4];
 extern u16 lbl_1_bss_25B80;
 s32 lbl_1_bss_25B84;
 u32 lbl_1_bss_25B88;
@@ -3412,7 +3386,7 @@ void fn_1_2DE00(s32 arg0)
         return;
     }
     fn_1_3F2A0();
-    buf = (MachineRecord *)lbl_1_bss_5480;
+    buf = lbl_1_bss_5480;
     lbl_1_bss_525C.player_count = 0;
     for (j = i = 0; j < 30 && i < lbl_1_bss_3C30.unk_9; j++, i++) {
         p = &lbl_1_bss_3C30.unk_D4[i];
@@ -4927,7 +4901,6 @@ void GameRestart_gap(s32 arg)
 /* fn_1_3181C: block-private types (p0b) */
 /* GamePlayer: see GamePlayer */
 /* Obj3C30: see Obj3C30 */
-/* RaceBuf: see struct RaceBuf */
 
 static void game_restart(s32 mode)
 {
@@ -4974,8 +4947,8 @@ void fn_1_3181C(void)
     u32 bits[4] = { 0x80000000, 0x40000000, 0x20000000, 0x10000000 };
     GameEntry *e;
     struct Racer *res;
-    GameEntrant *sub;
-    struct RaceBuf *racer;
+    MachineEntrant *sub;
+    MachineRecord *racer;
     u32 heap;
     s32 i;
     s16 slot;
@@ -5070,22 +5043,22 @@ void fn_1_3181C(void)
         }
         sub = lbl_1_bss_53F8[i];
         if (sub != NULL) {
-            pl->unk_81 = sub->unk_B;
-            if (sub->name >= 0x29) {
+            pl->unk_81 = sub->level;
+            if (sub->car >= 0x29) {
 #if VERSION != VERSION_JPN
                 t = res[i].unk_474;
                 if (t != -1)
 #endif
                 {
                     racer = &lbl_1_bss_5480[VERSION_SELECT(t, t, i)];
-                    pl->unk_80 = racer->unk_81A0;
-                    pl->unk_82 = racer->unk_4.name;
-                    pl->unk_7C = racer->unk_81A4;
-                    pl->unk_7D = racer->unk_81AC;
-                    pl->unk_7E = racer->unk_81B4;
+                    pl->unk_80 = racer->car;
+                    pl->unk_82 = racer->entrant.car;
+                    pl->unk_7C = racer->parts[0].id;
+                    pl->unk_7D = racer->parts[1].id;
+                    pl->unk_7E = racer->parts[2].id;
                 }
             } else {
-                pl->unk_80 = pl->unk_82 = sub->name;
+                pl->unk_80 = pl->unk_82 = sub->car;
             }
         }
     }
@@ -5798,8 +5771,8 @@ void fn_1_331EC(struct Racer *r) {
  fn_1_82EDC(controller,slot,&in);
  if(freeze && !(r->unk_0&0x4000000)) { r->unk_220=in.f8; r->unk_22C=in.fc; }
  else {
-  GameEntrant *p=lbl_1_bss_53F8[r->unk_4];
-  if(p) { f32 v = p->unk_B; v *= 0.01f; fn_1_22B10(&in,v); }
+  MachineEntrant *p=lbl_1_bss_53F8[r->unk_4];
+  if(p) { f32 v = p->level; v *= 0.01f; fn_1_22B10(&in,v); }
   else { f32 v = lbl_1_bss_25C48[r->unk_4]; v *= 0.01f; fn_1_22B10(&in,v); }
  }
  if(lbl_1_bss_3C30.unk_0&0x20000) {
@@ -6169,10 +6142,10 @@ void fn_1_34E08(void) {
 
     count = lbl_1_bss_8B3A0.players[0].car;
     if (count > 40) {
-        struct RaceBuf *race = fn_1_36AD0();
+        MachineRecord *race = fn_1_36AD0();
         count = 50;
-        if (!(race->unk_0 & 0x40000000)) {
-            count = race->unk_81A0;
+        if (!(race->flags & 0x40000000)) {
+            count = race->car;
         }
     }
     lbl_1_bss_26B5C[0] = count;
@@ -6479,7 +6452,6 @@ void fn_1_3522C(void) {
 /* fzgx:begin fn_1_359B8 */
 /* fn_1_359B8: block-private types (p0b) */
 /* Obj3C30: see Obj3C30 */
-/* RaceBuf: see struct RaceBuf */
 
 void fn_1_359B8(void) {
     s32 i;
@@ -6880,19 +6852,19 @@ void fn_1_36330(void) {
 // Clears one indexed 0x81c0-byte entry in the shared buffer.
 
 void fn_1_36A94(u32 arg0, void *arg1) {
-    fn_80008BA8(&lbl_1_bss_5480[arg0 & 0xFF], arg1, sizeof(RaceBuf));
+    fn_80008BA8(&lbl_1_bss_5480[arg0 & 0xFF], arg1, sizeof(MachineRecord));
 }
 /* fzgx:end fn_1_36A94 */
 
 /* fzgx:begin fn_1_36AD0 */
-struct RaceBuf *fn_1_36AD0(void) {
+MachineRecord *fn_1_36AD0(void) {
     return lbl_1_bss_5480;
 }
 /* fzgx:end fn_1_36AD0 */
 
 /* fzgx:begin fn_1_36ADC */
 void fn_1_36ADC(void) {
-    fn_80008BEC(lbl_1_bss_5480, (0), 0x20700);
+    fn_80008BEC(lbl_1_bss_5480, 0, sizeof(lbl_1_bss_5480));
 }
 /* fzgx:end fn_1_36ADC */
 
@@ -7284,7 +7256,7 @@ void fn_1_37E98(void) {
             fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_26C18, "game.c", VERSION_SELECT(5986, 5999, 5939));
             fn_1_58854();
             if (lbl_1_bss_960 != 10 && lbl_1_bss_960 != 12 && !(lbl_1_bss_3C30.unk_0 & 0x400000)) {
-                fn_80008BEC(lbl_1_bss_5480, 0, 0x20700);
+                fn_80008BEC(lbl_1_bss_5480, 0, sizeof(lbl_1_bss_5480));
             }
         }
         fn_1_1547FC();
@@ -7358,7 +7330,6 @@ void fn_1_37E98(void) {
 /* fzgx:begin fn_1_382C4 */
 /* fn_1_382C4: block-private types (p0b) */
 /* Obj3C30: see Obj3C30 */
-/* RaceBuf: see struct RaceBuf */
 /* Racer: see struct Racer */
 
 u8 lbl_1_bss_26C6A = 0;
@@ -7661,14 +7632,14 @@ void fn_1_38CF4(void) {
         if (lbl_1_bss_53F8[i] == NULL) {
             lbl_1_bss_25C48[i] = lbl_1_bss_8B3A0.level[i];
         } else {
-            lbl_1_bss_53F8[i]->unk_B = lbl_1_bss_8B3A0.level[i];
+            lbl_1_bss_53F8[i]->level = lbl_1_bss_8B3A0.level[i];
         }
     }
     if (lbl_1_bss_3C30.unk_5 == 2) {
         if (lbl_1_bss_53F8[0] == NULL) {
             lbl_1_bss_3C30.unk_D4[0].unk_81 = lbl_1_bss_25C48[0];
         } else {
-            lbl_1_bss_3C30.unk_D4[0].unk_81 = lbl_1_bss_53F8[0]->unk_B;
+            lbl_1_bss_3C30.unk_D4[0].unk_81 = lbl_1_bss_53F8[0]->level;
         }
     }
 
@@ -9107,7 +9078,6 @@ void fn_1_3EA90(u8 count, u8 *name_src, u8 *code_src, u32 *value_src) {
 
 /* fzgx:begin fn_1_3EB78 */
 /* fn_1_3EB78: block-private types (p0b) */
-/* RaceBuf: see struct RaceBuf */
 
 void fn_1_3EB78(u8 count, u8 *names, u8 *codes, u32 *values) {
     s32 i;
@@ -9140,27 +9110,26 @@ void fn_1_3EB78(u8 count, u8 *names, u8 *codes, u32 *values) {
 
 /* fzgx:begin fn_1_3EC88 */
 /* fn_1_3EC88: block-private types (p0b) */
-/* RaceBuf: see struct RaceBuf */
 
-void fn_1_3EC88(u8 count, GameEntrant *src) {
+void fn_1_3EC88(u8 count, MachineEntrant *src) {
     s16 i;
     s16 n;
 
     n = 0;
     for (i = 0; n < count && i < 4; i++) {
-        if (src[i].name == 0xFF) {
+        if (src[i].car == 0xFF) {
             continue;
         }
-        lbl_1_bss_2625C[n] = src[i].name;
-        if (src[i].letter == 0xFF) {
+        lbl_1_bss_2625C[n] = src[i].car;
+        if (src[i].color == 0xFF) {
             lbl_1_bss_523C[n] = 1;
         } else {
-            lbl_1_bss_523C[n] = src[i].letter;
+            lbl_1_bss_523C[n] = src[i].color;
         }
         lbl_1_bss_2627C[n] = 0;
         lbl_1_bss_25E98[n] = i;
-        fn_80008BA8(&lbl_1_bss_5480[n].unk_4, &src[i], sizeof(GameEntrant));
-        lbl_1_bss_53F8[n] = &lbl_1_bss_5480[n].unk_4;
+        fn_80008BA8(&lbl_1_bss_5480[n].entrant, &src[i], sizeof(MachineEntrant));
+        lbl_1_bss_53F8[n] = &lbl_1_bss_5480[n].entrant;
         n++;
     }
     lbl_1_bss_3C00 = n;
@@ -9406,10 +9375,10 @@ u8 fn_1_3F250(u32 index) {
 
 u8 fn_1_3F264(u32 index) {
     u32 masked = index & 0xff;
-    GameEntrant *entry = lbl_1_bss_53F8[masked];
+    MachineEntrant *entry = lbl_1_bss_53F8[masked];
 
     if (entry != 0) {
-        return entry->unk_B;
+        return entry->level;
     }
 
     return lbl_1_bss_25C48[masked];

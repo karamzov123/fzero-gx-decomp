@@ -1,3 +1,4 @@
+#include "game/machine_record.h"
 #include "rel/main_rel/course_background.h"
 #include "game/pad_state.h"
 #include "game/scene_models.h"
@@ -145,8 +146,8 @@ extern void fn_1_56000(u8 compareEnable, u8 compareFunc, u8 updateEnable);
 extern void fn_1_A714C(f32 *fovy, f32 *aspect, f32 *near, f32 *far);
 extern void fn_8006F038(Sig_fn_8006F038_Vec3 *, Sig_fn_8006F038_Vec3 *, s16);
 extern void fn_800749B0(u32 index, void *transform);
-extern void *fn_1_12F118(void);
-extern u8* fn_1_36AD0();
+extern MachineRecord *fn_1_12F118(void);
+extern MachineRecord *fn_1_36AD0();
 extern void fn_1_49514(const GXColor *value);
 extern s16 fn_1_12C930(s16);
 extern void fn_1_13A9B8(s16, s16, s32, s16, s16, int, int, f32, f32);
@@ -163,12 +164,6 @@ extern void fn_1_1392E0(const FontDrawPacket *arg0, FontVertex *arg1);
 extern int fn_1_139A3C(s16);
 extern f32 lbl_8006D188(u32);
 extern u8 fn_1_141F94(u8);
-typedef struct {
-    u32 flags;
-    u8 pad_4[0x819C];
-    u8 image_index;
-    u8 pad_81A1[0x1F];
-} MachineEntry;
 extern void fn_1_136CC4(u32, u32, s16, s16);
 extern void fn_1_13A848(s16, s16, s32, s16, s32, f32, f32);
 extern void fn_1_13A994(s16, s16, f32, f32, s32, s16, s16, s32);
@@ -1435,8 +1430,8 @@ s32 fn_1_131C08(struct fn_1_131C08_Arg0 *arg0, f32 arg1)
     s8 loc_8;
     f32 matrix[3][4];
     fn_1_568F8_Data *model;
-    u8 *pool;
-    u8 *entry;
+    MachineRecord *pool;
+    MachineRecord *entry;
     s16 index;
     s16 selected;
     Sig_fn_1_FCFA4_CasObj *object;
@@ -1525,15 +1520,15 @@ s32 fn_1_131C08(struct fn_1_131C08_Arg0 *arg0, f32 arg1)
                 else index = fn_1_D66B8(arg0->unk_64);
             } else index = v0;
         }
-        entry += index * 0x81C0;
-        if (!(*(u32 *)entry & 0x80000000)) return 0;
+        entry = (MachineRecord *)((u8 *)entry + index * sizeof(MachineRecord));
+        if (!(entry->flags & 0x80000000)) return 0;
         lbl_8006DFE8(lbl_801A6D00->unk_60);
         fn_80072558();
-        if (*(u32 *)entry & 0x40000000) {
+        if (entry->flags & 0x40000000) {
             fn_1_151BDC(entry);
             fn_1_14E2DC((u8 *)arg0->unk_10 + index * 0xA20, arg0->unk_14, 1.0f);
         } else {
-            model = (fn_1_568F8_Data *)((u8 *)arg0->unk_C + entry[0x81A0] * 0x440);
+            model = (fn_1_568F8_Data *)((u8 *)arg0->unk_C + entry->car * 0x440);
             fn_1_870BC(model, arg0->unk_14, model, 0, v6, 1.0f);
         }
     }
@@ -1546,12 +1541,12 @@ s32 fn_1_131C08(struct fn_1_131C08_Arg0 *arg0, f32 arg1)
             selected = v0;
         }
         if (!pool) return 0;
-        entry = pool + v0 * 0x81C0;
-        if (!(*(u32 *)entry & 0x80000000)) return 0;
+        entry = pool + v0;
+        if (!(entry->flags & 0x80000000)) return 0;
         if (lbl_1_bss_962 == 0x10 || lbl_1_bss_962 == 0x12) {
             if (lbl_1_bss_962 == 0x10 && lbl_1_bss_8B3A0.mode == 0) return 0;
             if (selected >= 8) return 0;
-            if (entry[7] == 0) return 0;
+            if (entry->entrant.emblem_count == 0) return 0;
             lbl_8006DFE8(matrix);
             fn_80072558();
             if (fn_1_13F8B0(selected)) {
@@ -1562,7 +1557,7 @@ s32 fn_1_131C08(struct fn_1_131C08_Arg0 *arg0, f32 arg1)
             if (!object) return 0;
             target = object->unk_0;
             if (selected >= 4) return 0;
-            if (entry[7] == 0) return 0;
+            if (entry->entrant.emblem_count == 0) return 0;
             if (!target) return 0;
             if (object) {
                 oldMode = target->unk_3BA;
@@ -2791,8 +2786,8 @@ static const SelImageTable lbl_1_rodata_8964 = {
 
 void fn_1_135D7C(s16 x, s16 y, u32 format, s16 index, f32 scale_x, f32 scale_y,
                  s16 language, s16 slot, int arg6, f32 z) {
-    SelMachineEntry* entry;
-    u8* base;
+    MachineRecord* entry;
+    MachineRecord *base;
     char name[32];
     FontDrawPacket packet;
     SelImageTable images;
@@ -2806,12 +2801,12 @@ void fn_1_135D7C(s16 x, s16 y, u32 format, s16 index, f32 scale_x, f32 scale_y,
     if (index >= 0x29) {
         base = fn_1_12F118();
         if (base == fn_1_36AD0()) {
-            entry = (SelMachineEntry*)base + slot;
+            entry = base + slot;
         } else {
-            entry = (SelMachineEntry*)base + (index - 0x29);
+            entry = base + (index - 0x29);
         }
         if (!(entry->flags & 0x40000000)) {
-            index = entry->image_index;
+            index = entry->car;
             packet = lbl_1_rodata_26F8;
             i = index < 0 ? 0 : ((u32)index > 40 ? 40 : index);
             packet.image = images.image[i];
@@ -2842,7 +2837,7 @@ void fn_1_135D7C(s16 x, s16 y, u32 format, s16 index, f32 scale_x, f32 scale_y,
             fn_1_4962C();
             {
                 fn_1_4CF3C(168.0f * scale_x, "%s\n",
-                           fn_1_14FEAC(entry->body, entry->cockpit, entry->booster, name, language));
+                           fn_1_14FEAC(entry->parts[0].id, entry->parts[1].id, entry->parts[2].id, name, language));
             }
         }
     } else {
@@ -2863,8 +2858,8 @@ static const GXColor lbl_1_rodata_8A08 = {0xB7, 0xCE, 0xEA, 0xFF};
 
 void fn_1_136174(s16 x, s16 y, f32 scale_x, f32 scale_y, s32 type, s16 glyph, s16 id, s16 slot, s32 unknown) {
     char buf[32];
-    SelMachineEntry *base;
-    SelMachineEntry *entry;
+    MachineRecord *base;
+    MachineRecord *entry;
 
 #if VERSION == VERSION_PAL
     /* PAL shows the name in Japanese alone */
@@ -2896,19 +2891,19 @@ void fn_1_136174(s16 x, s16 y, f32 scale_x, f32 scale_y, s32 type, s16 glyph, s1
         return;
     }
     if (glyph >= 0x29) {
-        base = (SelMachineEntry *)fn_1_12F118();
-        if (base == (SelMachineEntry *)fn_1_36AD0()) {
+        base = fn_1_12F118();
+        if (base == fn_1_36AD0()) {
             entry = &base[slot];
         } else {
             entry = &base[glyph - 0x29];
         }
         if (!(entry->flags & 0x40000000)) {
-            fn_1_4CF3C(122.0f, "%s\n", fn_1_7F49C(entry->image_index, id, buf));
+            fn_1_4CF3C(122.0f, "%s\n", fn_1_7F49C(entry->car, id, buf));
             return;
         }
         fn_1_496FC(x, y);
         fn_1_4962C();
-        fn_1_4CF3C(122.0f, "%s\n", fn_1_14FEAC(entry->body, entry->cockpit, entry->booster, buf, id));
+        fn_1_4CF3C(122.0f, "%s\n", fn_1_14FEAC(entry->parts[0].id, entry->parts[1].id, entry->parts[2].id, buf, id));
         return;
     }
     fn_1_4CF3C(122.0f, "%s\n", fn_1_7F49C(glyph, id, buf));
@@ -2923,8 +2918,8 @@ void fn_1_1363F0(s16 arg0, s32 arg1, s32 arg2) {
     GXColor color2;
     s16 value;
     s16 index;
-    u8 *base;
-    u8 *record;
+    MachineRecord *base;
+    MachineRecord *record;
     s16 i;
     packet = lbl_1_rodata_26F8;
     packet.image = 0x9A24;
@@ -2943,20 +2938,19 @@ void fn_1_1363F0(s16 arg0, s32 arg1, s32 arg2) {
     if (index >= 41) {
         base = fn_1_12F118();
         if (base == fn_1_36AD0()) {
-            s32 stride = 0x81C0;
             s32 slot = arg0;
-            record = base + slot * stride;
+            record = base + slot;
         } else {
-            record = base + (index - 41) * 0x81C0;
+            record = base + (index - 41);
         }
-        if (*(u32 *)record & 0x40000000) {
+        if (record->flags & 0x40000000) {
             value = 0;
             for (i = 0; (u32)i < 3; i++) {
-                fn_1_14E9E4(record[0x81A4 + i * 8], metrics);
+                fn_1_14E9E4(record->parts[i].id, metrics);
                 value = value + metrics[1];
             }
         } else {
-            value = lbl_1_data_28060.entries[record[0x81A0]].unk_4;
+            value = lbl_1_data_28060.entries[record->car].unk_4;
         }
     } else {
         value = lbl_1_data_28060.entries[index].unk_4;
@@ -3201,20 +3195,20 @@ static void sel_static_disp_stripped_scales(f32 *out) {
 }
 
 void fn_1_137288(int index, void* value0, void* value1, void* value2, s16 selector) {
-    void* entry;
+    MachineRecord *entry;
 
     if ((s16)index >= 0x29) {
         entry = fn_1_12F118();
         if (entry == fn_1_36AD0()) {
-            entry = (char*)entry + selector * 0x81c0;
+            entry = entry + selector;
         } else {
-            entry = (char*)entry + ((s16)index - 0x29) * 0x81c0;
+            entry = entry + ((s16)index - 0x29);
         }
 
-        if (*(u32*)entry & 0x40000000) {
+        if (entry->flags & 0x40000000) {
             fn_1_1373B0(index, (u8*)value0, (u8*)value1, (u8*)value2, selector);
         } else {
-            fn_1_137364(*(u8*)((char*)entry + 0x81a0), (u8*)value0, (u8*)value1, (u8*)value2, selector);
+            fn_1_137364(entry->car, (u8*)value0, (u8*)value1, (u8*)value2, selector);
         }
     } else {
         fn_1_137364(index, (u8*)value0, (u8*)value1, (u8*)value2, selector);
@@ -3240,7 +3234,7 @@ void fn_1_137364(int index, u8* arg1, u8* arg2, u8* arg3, s16 selector) {
 }
 
 void fn_1_1373B0(s32 arg0, u8* arg1, u8* arg2, u8* arg3, s16 arg4) {
-    u8 *base;
+    MachineRecord *base;
     s16 i;
     int level;
     struct {
@@ -3250,13 +3244,13 @@ void fn_1_1373B0(s32 arg0, u8* arg1, u8* arg2, u8* arg3, s16 arg4) {
 
     base = fn_1_12F118();
     if (base == fn_1_36AD0()) {
-        base += arg4 * 0x81c0;
+        base += arg4;
     } else {
-        base += ((s16)arg0 - 0x29) * 0x81c0;
+        base += ((s16)arg0 - 0x29);
     }
 
     for (i = 0; i < 3u; i++) {
-        fn_1_14E9E4(base[0x81a4 + i * 8], &info);
+        fn_1_14E9E4(base->parts[i].id, &info);
         switch (info.value) {
         case 0: level = 1; break;
         case 1: level = 1; break;
@@ -3784,8 +3778,8 @@ void fn_1_139440(f32 value, s32 x, s32 y, s32 w, s32 h, s16 machine, s16 index) 
     active = fn_1_139A3C(slot);
     if (machine < 41) {
         fn_80008BA8(&params, &lbl_1_data_28060.entries[machine], sizeof(params));
-    } else if (!(((MachineEntry *)fn_1_36AD0())[index].flags & 0x40000000)) {
-        fn_80008BA8(&params, &lbl_1_data_28060.entries[((MachineEntry *)fn_1_36AD0())[index].image_index], sizeof(params));
+    } else if (!(fn_1_36AD0()[index].flags & 0x40000000)) {
+        fn_80008BA8(&params, &lbl_1_data_28060.entries[fn_1_36AD0()[index].car], sizeof(params));
     } else {
         fn_1_14FC80(index, &params);
     }
@@ -5782,22 +5776,22 @@ void fn_1_13EDDC(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4) {
 extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, void *arg3);
 
 void fn_1_13EE60(s16 arg0, s16 arg1, void *arg2) {
-    void *base;
-    SelMachineEntry *entry;
+    MachineRecord *base;
+    MachineRecord *entry;
 
     if (arg0 >= 0x29) {
         base = fn_1_12F118();
         if (base == fn_1_36AD0()) {
-            entry = &((SelMachineEntry *)base)[arg1];
+            entry = &base[arg1];
         } else {
-            entry = &((SelMachineEntry *)base)[arg0 - 0x29];
+            entry = &base[arg0 - 0x29];
         }
         if ((entry->flags & 0x40000000) != 0) {
-            fn_1_14F6F8(entry->body, entry->cockpit,
-                        entry->booster, arg2);
+            fn_1_14F6F8(entry->parts[0].id, entry->parts[1].id,
+                        entry->parts[2].id, arg2);
         } else {
             fn_80008BA8(arg2,
-                        &lbl_1_data_28060.entries[entry->image_index],
+                        &lbl_1_data_28060.entries[entry->car],
                         sizeof(MachineParameterRecord));
         }
     } else {
