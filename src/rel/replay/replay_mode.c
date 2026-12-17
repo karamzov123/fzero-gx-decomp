@@ -14,49 +14,7 @@
 
 
 #include "game/race_result.h"
-
-typedef struct ReplayEntry {
-    u32 a : 15;
-    u32 c : 3;
-    u32 d : 5;
-    u32 e : 5;
-    u32 pad0 : 4;
-    u32 b : 15;
-    u32 f : 5;
-    u32 g : 5;
-    u32 h : 5;
-    u32 pad1 : 2;
-    Vec3 pos[4];
-    Vec3 rot[4];
-    Vec3 v68;
-    Vec3 v74;
-} ReplayEntry;
-
-typedef struct ReplayData {
-    u8 pad0[0xA0];
-    u16 count;
-    u16 padA2;
-    u8 rec[(0xFEF0 - 0xA4) / 7][7];
-    u16 numEntries;
-    u8 padF2[0x5A];
-    ReplayEntry entries[1];
-} ReplayData;
-
-typedef struct ReplayState {
-    u8 pad_0[0x8];
-    u32 unk_8;
-    u8 pad_C[0xC];
-    u8 unk_18;
-    u8 pad_19[0x1F];
-    u8 unk_38[4];
-    u8 unk_3C[4];
-    ReplayData *unk_40;
-} ReplayState;
-
-
-
-
-
+#include "game/replay_state.h"
 
 typedef struct ReplayScene {
     char *name;
@@ -72,7 +30,6 @@ typedef struct ReplayCallbacks {
     u32 unk_CC;
 } ReplayCallbacks;
 
-extern ReplayState lbl_1_bss_7EFD8;
 #include "dol/boot_picture.h"
 extern u32 lbl_801A63C0;
 #include "game/game_main.h"
@@ -237,7 +194,7 @@ void fn_13_0(void) {
         lbl_1_bss_7EFD8.unk_38[k] = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 2) + 1;
     }
     if (ver >= 5) {
-        lbl_1_bss_7EFD8.unk_8 = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 20);
+        lbl_1_bss_7EFD8.missed = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 20);
     }
     fn_1_3EF8C(6);
     fn_1_3ED8C(0, unk22, 1, t2, 10, count, 0);
@@ -267,7 +224,6 @@ static inline f32 replay_read_f32(void) {
     return value;
 }
 
-#define REPLAY (lbl_1_bss_7EFD8.unk_40)
 
 void fn_13_3FC(void) {
     u8 header[0x14B8];
@@ -275,44 +231,44 @@ void fn_13_3FC(void) {
     s32 j;
 
     fn_1_3EF14(header);
-    REPLAY->numEntries = replay_read(8);
-    lbl_1_bss_7EFD8.unk_18 = header[8];
-    for (i = 0; i < REPLAY->numEntries; i++) {
-        REPLAY->entries[i].a = replay_read(14);
-        REPLAY->entries[i].b = replay_read(14);
-        REPLAY->entries[i].c = replay_read(4);
-        REPLAY->entries[i].d = replay_read(5);
-        REPLAY->entries[i].e = replay_read(5);
-        REPLAY->entries[i].f = replay_read(5);
-        REPLAY->entries[i].g = replay_read(5);
-        REPLAY->entries[i].h = replay_read(5);
-        for (j = 0; j < lbl_1_bss_7EFD8.unk_18; j++) {
-            REPLAY->entries[i].pos[j].x = replay_read_f32();
-            REPLAY->entries[i].pos[j].y = replay_read_f32();
-            REPLAY->entries[i].pos[j].z = replay_read_f32();
-            REPLAY->entries[i].rot[j].x = replay_read_f32();
-            REPLAY->entries[i].rot[j].y = replay_read_f32();
-            REPLAY->entries[i].rot[j].z = replay_read_f32();
+    lbl_1_bss_7EFD8.buffer->event_count = replay_read(8);
+    lbl_1_bss_7EFD8.player_count = header[8];
+    for (i = 0; i < lbl_1_bss_7EFD8.buffer->event_count; i++) {
+        lbl_1_bss_7EFD8.buffer->events[i].first_frame = replay_read(14);
+        lbl_1_bss_7EFD8.buffer->events[i].last_frame = replay_read(14);
+        lbl_1_bss_7EFD8.buffer->events[i].kind = replay_read(4);
+        lbl_1_bss_7EFD8.buffer->events[i].index = replay_read(5);
+        lbl_1_bss_7EFD8.buffer->events[i].value = replay_read(5);
+        lbl_1_bss_7EFD8.buffer->events[i].count = replay_read(5);
+        lbl_1_bss_7EFD8.buffer->events[i].result = replay_read(5);
+        lbl_1_bss_7EFD8.buffer->events[i].stage = replay_read(5);
+        for (j = 0; j < lbl_1_bss_7EFD8.player_count; j++) {
+            lbl_1_bss_7EFD8.buffer->events[i].begin[j].x = replay_read_f32();
+            lbl_1_bss_7EFD8.buffer->events[i].begin[j].y = replay_read_f32();
+            lbl_1_bss_7EFD8.buffer->events[i].begin[j].z = replay_read_f32();
+            lbl_1_bss_7EFD8.buffer->events[i].end[j].x = replay_read_f32();
+            lbl_1_bss_7EFD8.buffer->events[i].end[j].y = replay_read_f32();
+            lbl_1_bss_7EFD8.buffer->events[i].end[j].z = replay_read_f32();
         }
-        REPLAY->entries[i].v68.x = replay_read_f32();
-        REPLAY->entries[i].v68.y = replay_read_f32();
-        REPLAY->entries[i].v68.z = replay_read_f32();
-        REPLAY->entries[i].v74.x = replay_read_f32();
-        REPLAY->entries[i].v74.y = replay_read_f32();
-        REPLAY->entries[i].v74.z = replay_read_f32();
+        lbl_1_bss_7EFD8.buffer->events[i].stage_begin.x = replay_read_f32();
+        lbl_1_bss_7EFD8.buffer->events[i].stage_begin.y = replay_read_f32();
+        lbl_1_bss_7EFD8.buffer->events[i].stage_begin.z = replay_read_f32();
+        lbl_1_bss_7EFD8.buffer->events[i].stage_end.x = replay_read_f32();
+        lbl_1_bss_7EFD8.buffer->events[i].stage_end.y = replay_read_f32();
+        lbl_1_bss_7EFD8.buffer->events[i].stage_end.z = replay_read_f32();
     }
-    REPLAY->count = replay_read(VERSION_SELECT(14, 14, 13));
-    for (i = 0; i <= REPLAY->count; i++) {
-        REPLAY->rec[i][0] = replay_read(8);
-        REPLAY->rec[i][3] = replay_read(8);
-        REPLAY->rec[i][4] = replay_read(7);
-        REPLAY->rec[i][5] = replay_read(7);
-        REPLAY->rec[i][6] = replay_read(8);
-        REPLAY->rec[i][1] = replay_read(8);
-        REPLAY->rec[i][2] = replay_read(8);
+    lbl_1_bss_7EFD8.buffer->index = replay_read(VERSION_SELECT(14, 14, 13));
+    for (i = 0; i <= lbl_1_bss_7EFD8.buffer->index; i++) {
+        lbl_1_bss_7EFD8.buffer->inputs[i].requests = replay_read(8);
+        lbl_1_bss_7EFD8.buffer->inputs[i].brake = replay_read(8);
+        lbl_1_bss_7EFD8.buffer->inputs[i].pitch = replay_read(7);
+        lbl_1_bss_7EFD8.buffer->inputs[i].side = replay_read(7);
+        lbl_1_bss_7EFD8.buffer->inputs[i].count = replay_read(8);
+        lbl_1_bss_7EFD8.buffer->inputs[i].steer = replay_read(8);
+        lbl_1_bss_7EFD8.buffer->inputs[i].accel = replay_read(8);
     }
-    fn_1_F4794(REPLAY->count);
-    REPLAY->count = 0;
+    fn_1_F4794(lbl_1_bss_7EFD8.buffer->index);
+    lbl_1_bss_7EFD8.buffer->index = 0;
 }
 /* fzgx:end fn_13_3FC */
 

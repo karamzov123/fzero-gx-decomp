@@ -33,8 +33,6 @@ typedef struct {
     u8 a;
 } ProgColor;
 
-extern GXRenderModeObj *lbl_801A6CF4;
-extern GXRenderModeObj lbl_8019E150;
 extern u8 lbl_801A66B0[];
 #include "game/game_main.h"
 extern GamePad lbl_1_bss_9F8[4];
@@ -46,9 +44,6 @@ extern GamePad lbl_1_bss_9F8[4];
 extern s32 OSGetResetCode(void);
 extern u32 OSGetProgressiveMode(void);
 extern void OSSetProgressiveMode(s32 mode);
-extern void VIConfigure(GXRenderModeObj *rmode);
-extern void GXAdjustForOverscan(GXRenderModeObj *rmIn, GXRenderModeObj *rmOut, u16 hor, u16 ver);
-extern void GXSetCopyFilter(u8 aa, u8 *pattern, u8 vf, u8 *filter);
 extern void GXCopyDisp(void *buf, u8 flag);
 extern void fn_8006CE1C(f32 value);
 extern void fn_80070620(s32 value);
@@ -60,7 +55,6 @@ extern void fn_1_49514(ProgColor *color);
 #if VERSION == VERSION_PAL
 extern u32 OSGetEuRgb60Mode(void);
 extern void OSSetEuRgb60Mode(u32 mode);
-extern f32 GXGetYScaleFactor(u16 efbHeight, u16 xfbHeight);
 extern u32 GXSetDispCopyYScale(f32 vscale);
 extern GXRenderModeObj GXPal528IntDf;
 extern GXRenderModeObj GXEurgb60Hz480IntDf;
@@ -714,7 +708,7 @@ void fn_1_A6870(u32 *mode) {
     rmode = lbl_801A6CF4;
     GXSetViewport(0.0f, 0.0f, rmode->fbWidth, rmode->efbHeight, 0.0f, 1.0f);
     fn_80074188(0, 0, lbl_801A6CF4->fbWidth, lbl_801A6CF4->efbHeight);
-    GXSetCopyFilter(lbl_801A6CF4->aa, lbl_801A6CF4->sample_pattern[0], 1, lbl_801A6CF4->vfilter);
+    GXSetCopyFilter(lbl_801A6CF4->aa, lbl_801A6CF4->sample_pattern, 1, lbl_801A6CF4->vfilter);
 
     tv = lbl_1_bss_6F5F0;
     if (tv == 1 || tv == 2) {

@@ -5,6 +5,7 @@
 #include "dolphin/vi.h"
 #include "dolphin/os/OSArena.h"
 #include "dol/gxutil.h"
+#include "dol/gx_tables.h"
 #include "dolphin/os/OSTime.h"
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
@@ -85,38 +86,11 @@ void fn_8000591C(void);
 void fn_80005A08(void);
 
 #if VERSION == VERSION_PAL
-typedef struct RenderMode {
-    u32 viTVmode;
-    u16 fbWidth;
-    u16 efbHeight;
-    u16 xfbHeight;
-    u16 viXOrigin;
-    u16 viYOrigin;
-    u16 viWidth;
-    u16 viHeight;
-    u32 xFBmode;
-    u8 field_rendering;
-    u8 aa;
-    u8 sample_pattern[12][2];
-    u8 vfilter[7];
-} RenderMode;
-
-extern RenderMode GXNtsc480IntDf;
-extern RenderMode GXNtsc480Prog;
-extern RenderMode GXMpal480IntDf;
-extern RenderMode GXPal528IntDf;
-extern RenderMode GXEurgb60Hz480IntDf;
-extern RenderMode *lbl_801A6CF4;
-extern RenderMode lbl_8019E150;
 
 extern u32 OSGetEuRgb60Mode(void);
 extern void OSSetEuRgb60Mode(u32);
-extern void VIConfigure(RenderMode *);
-extern void GXAdjustForOverscan(RenderMode *, RenderMode *, u16, u16);
-extern f32 GXGetYScaleFactor(u16, u16);
 extern u32 GXSetDispCopyYScale(f32);
 extern void GXCopyDisp(void *, u8);
-extern void GXSetCopyFilter(u8, u8 (*)[2], u8, u8 *);
 extern void fn_8007423C(u32, u32, u32, u32);
 extern void fn_800743C4(s32, u32);
 

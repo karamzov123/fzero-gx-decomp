@@ -4,6 +4,7 @@
 #include "dolphin/vi.h"
 #include "dolphin/os/OSArena.h"
 #include "dol/gxutil.h"
+#include "dol/gx_tables.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
 #include "dolphin/os/OSError.h"
@@ -11,17 +12,6 @@
 #include "dolphin/os/OSTime.h"
 #include "dol/av_vertex_format.h"
 #include "dol/globals.h"
-
-typedef struct AvSysRenderMode {
-    u32 unk_0;
-    u16 unk_4;
-    u16 unk_6;
-    u16 unk_8;
-    u8 pad_A[0xF];
-    u8 unk_19;
-    u8 unk_1A[0x18];
-    u8 unk_32[0xA];
-} AvSysRenderMode;
 
 #include "mathutil_data.h"
 
@@ -57,15 +47,8 @@ typedef enum AvSysZFmt16 {
     AVSYS_GX_ZC_FAR,
 } AvSysZFmt16;
 
-extern AvSysRenderMode GXNtsc480IntDf;
-extern AvSysRenderMode GXNtsc480Int;
-extern AvSysRenderMode GXNtsc480Prog;
-extern AvSysRenderMode GXMpal480IntDf;
-extern AvSysRenderMode GXPal528IntDf;
 
 extern void VISetNextFrameBuffer(u32);
-extern s32 VIConfigure(void *);
-extern s32 GXAdjustForOverscan(void *, void *, s32, s32);
 extern void *GXInit(u32, u32);
 extern u32 GXSetDispCopyYScale(f32);
 extern void GXInitFifoBase(void *, u32, u32);
@@ -75,7 +58,6 @@ extern void GXCopyDisp(void *, u8);
 extern u32 LCEnable(void);
 extern u32 OSGetConsoleSimulatedMemSize(void);
 extern u32 OSGetPhysicalMemSize(void);
-extern void GXSetCopyFilter(u8, u8 *, u32, u8 *);
 extern u32 GXSetDstAlpha(u32, u32);
 extern void fn_80071D30(void);
 extern void fn_8007423C(u32, u32, u32, u32);
@@ -96,7 +78,7 @@ u8 lbl_801A6621 = 1;
 MathutilData *lbl_801A6D00;
 u32 lbl_801A6CFC;
 u32 lbl_801A6CF8;
-AvSysRenderMode *lbl_801A6CF4;
+GXRenderModeObj *lbl_801A6CF4;
 u32 lbl_801A6CF0;
 u32 lbl_801A6CEC;
 u8 lbl_801A6CEA;
@@ -106,7 +88,7 @@ u32 lbl_801A6CE4;
 u32 lbl_801A6CE0;
 
 u8 lbl_8019E140[16];
-AvSysRenderMode lbl_8019E150;
+GXRenderModeObj lbl_8019E150;
 u8 lbl_8019E18C[0x80]; /* GXFifoObj */
 
 static inline u32 LCAlloc(u32 size) {
@@ -232,7 +214,6 @@ void fn_80070538(void) {
 
 #ifdef VERSION_GFZP01
 extern u32 OSGetEuRgb60Mode(void);
-extern AvSysRenderMode GXEurgb60Hz480IntDf;
 #endif
 
 void fn_80070620(s32 arg0) {
@@ -277,18 +258,18 @@ void fn_80070620(s32 arg0) {
 }
 
 void fn_80070704(s32 arg0) {
-    u8 *table;
+    GXRenderModeObj *mode;
 
     if (arg0 == lbl_801A6CEA) {
         return;
     }
     lbl_801A6CEA = arg0;
     if ((arg0 & 0xff) != 0) {
-        table = (u8 *)&GXNtsc480IntDf;
+        mode = &GXNtsc480IntDf;
     } else {
-        table = (u8 *)&GXNtsc480Int;
+        mode = &GXNtsc480Int;
     }
-    GXSetCopyFilter(table[0x19], table + 0x1a, 1, table + 0x32);
+    GXSetCopyFilter(mode->aa, mode->sample_pattern, 1, mode->vfilter);
 }
 
 void fn_8007075C(u32 arg0) {
@@ -306,7 +287,7 @@ void fn_80070774(u32 arg0, u32 arg1, u32 arg2) {
     s32 v1;
     u32 v0;
 
-    v0 = (((((lbl_801A6CF4->unk_4 + 15) & 0xFFF0) * 528) << 1));
+    v0 = (((((lbl_801A6CF4->fbWidth + 15) & 0xFFF0) * 528) << 1));
     t0 = (u32)fn_80070CF8(v0);
     v1 = ((v0 + 31) & ~0x1F);
     DCFlushRange((void *)t0, v1);
@@ -335,12 +316,12 @@ void fn_80070774(u32 arg0, u32 arg1, u32 arg2) {
     lbl_801A6D30->frameCount = 0;
     lbl_801A6D30->nextBuffer = 0;
     fn_80071D30();
-    GXSetViewport(0.0f, 0.0f, lbl_801A6CF4->unk_4, lbl_801A6CF4->unk_6, 0.0f, 1.0f);
-    fn_80074188(0, 0, lbl_801A6CF4->unk_4, lbl_801A6CF4->unk_6);
-    fn_8007423C(0, 0, lbl_801A6CF4->unk_4, lbl_801A6CF4->unk_6);
-    fn_800743C4(lbl_801A6CF4->unk_4, lbl_801A6CF4->unk_8);
-    GXSetDispCopyYScale((f32)lbl_801A6CF4->unk_8 / lbl_801A6CF4->unk_6);
-    GXSetCopyFilter(lbl_801A6CF4->unk_19, lbl_801A6CF4->unk_1A, 1, lbl_801A6CF4->unk_32);
+    GXSetViewport(0.0f, 0.0f, lbl_801A6CF4->fbWidth, lbl_801A6CF4->efbHeight, 0.0f, 1.0f);
+    fn_80074188(0, 0, lbl_801A6CF4->fbWidth, lbl_801A6CF4->efbHeight);
+    fn_8007423C(0, 0, lbl_801A6CF4->fbWidth, lbl_801A6CF4->efbHeight);
+    fn_800743C4(lbl_801A6CF4->fbWidth, lbl_801A6CF4->xfbHeight);
+    GXSetDispCopyYScale((f32)lbl_801A6CF4->xfbHeight / lbl_801A6CF4->efbHeight);
+    GXSetCopyFilter(lbl_801A6CF4->aa, lbl_801A6CF4->sample_pattern, 1, lbl_801A6CF4->vfilter);
     if ((s32)arg2 != 0) {
         GXSetPixelFmt(AVSYS_GX_PF_RGBA6_Z24, AVSYS_GX_ZC_LINEAR);
         GXSetDither(1);
@@ -358,7 +339,7 @@ void fn_80070774(u32 arg0, u32 arg1, u32 arg2) {
     VISetNextFrameBuffer(t0);
     VIFlush();
     VIWaitForRetrace();
-    if ((lbl_801A6CF4->unk_0 & 0x1) != 0) {
+    if ((lbl_801A6CF4->viTVmode & 0x1) != 0) {
         VIWaitForRetrace();
     }
 }

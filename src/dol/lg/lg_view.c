@@ -5,13 +5,7 @@
 #include "dolphin/gx.h"
 #include "dolphin/gx/GXPriv.h"
 
-typedef struct LgRenderMode {
-    u8 pad_0[0xE];
-    u16 width;
-    u16 height;
-} LgRenderMode;
-
-extern LgRenderMode *lbl_801A6CF4;
+extern GXRenderModeObj *lbl_801A6CF4;
 #include "mathutil_data.h"
 void (*lbl_801A6CAC)(void);
 GXColor lbl_801A6CA8;
@@ -24,16 +18,16 @@ extern void fn_800737E4(void *, s32);
 void fn_8006CE44(void);
 
 void fn_8006CCC8(void) {
-    LgRenderMode *mode = lbl_801A6CF4;
+    GXRenderModeObj *mode = lbl_801A6CF4;
     GXColor black = {0, 0, 0, 0xFF};
     u16 width;
     u16 height;
 
     lbl_801A6CAC = 0;
     lbl_801A6CA8 = black;
-    width = mode->width;
+    width = mode->viWidth;
     lbl_801A6CA4 = width;
-    height = mode->height;
+    height = mode->viHeight;
     lbl_801A6CA0 = height;
 }
 

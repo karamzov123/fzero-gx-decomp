@@ -952,7 +952,7 @@ static void input_update_floats(PadAxes *src, PADStatus *pad) {
 /* the replay hook records the records or, during playback, overwrites them */
 static void input_update_replay(void) {
     if (fn_1_3FC28()) {
-        fn_1_F2820(lbl_1_bss_A88, lbl_1_bss_CC0, &lbl_1_bss_7EFD8.unk_20);
+        fn_1_F2820(lbl_1_bss_A88, lbl_1_bss_CC0, lbl_1_bss_7EFD8.buttons);
     }
 }
 
@@ -1118,7 +1118,7 @@ void fn_1_3308(void) {
 
         control = lbl_1_bss_A88;
         for (port = 0; port < 4; port++) {
-            (&lbl_1_bss_7EFD8.unk_20)[port] = control->requests;
+            lbl_1_bss_7EFD8.buttons[port] = control->requests;
             control++;
         }
     }
