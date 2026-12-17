@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "types.h"
+#include "game/scene_models.h"
 #include "rel/main_rel/frustum.h"
 #include "rel/main_rel/camera_view.h"
 #include "dolphin/gx/GXFunc.h"
@@ -25,10 +26,6 @@
 
 
 
-/* GFZJ01's asset table behind lbl_1_bss_38458->unk_8 lists other entries at the offsets these
-   two functions index (same table as bg_common.c). */
-#define BG_CAS_D_ASSET_OBJ VERSION_SELECT(0x168, 0x168, 0xa0)
-#define BG_CAS_D_ASSET_PARAMS VERSION_SELECT(160, 160, 0x40)
 
 
 typedef struct SplineMain {
@@ -752,7 +749,7 @@ void fn_1_FFA0C(void *em_raw) {
     f32 shade;
 
     p = em->particles;
-    obj = *(u8 **)(lbl_1_bss_38458->unk_8 + BG_CAS_D_ASSET_OBJ);
+    obj = (u8 *)lbl_1_bss_38458->entries[EFFECT_MODEL_45].model;
     for (i = 0; i < 20; i++, p++) {
         if (p->life > 0) {
             size = p->size;
@@ -788,7 +785,7 @@ void fn_1_FFC60(void *arg0) {
     void *v2;
     f32 v3;
     f32 v4;
-    u32 v5;
+    u8 *v5;
     f32 v6;
     f32 v7;
     f32 v8;
@@ -807,12 +804,12 @@ void fn_1_FFC60(void *arg0) {
     v2 = (u8 *)arg0 + 20;
     v3 = 32767.0f;
     v4 = 6.0f;
-    v5 = *(u32 *)(lbl_1_bss_38458->unk_8 + BG_CAS_D_ASSET_PARAMS);
+    v5 = (u8 *)lbl_1_bss_38458->entries[EFFECT_MODEL_20].model;
     v6 = 1.0f;
     v7 = 0.02f;
     v8 = 15.0f;
-    *(u32 *)((u8 *)arg0 + 0) = *(u32 *)((u8 *)v5 + 36);
-    *(u32 *)((u8 *)arg0 + 4) = *(u32 *)((u8 *)v5 + 36);
+    *(u32 *)((u8 *)arg0 + 0) = *(u32 *)(v5 + 36);
+    *(u32 *)((u8 *)arg0 + 4) = *(u32 *)(v5 + 36);
     v11 = 20;
     do {
         *(f32 *)((u8 *)v2 + 0) = v4 * ((f32)(u32)((fn_1_584AC()) & 0xFFFF) / v3);

@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
 #include "rel/main_rel/course_background.h"
+#include "game/scene_models.h"
 #include "game/pad_state.h"
 #include "rel/main_rel/camera_view.h"
 #include "rel/main_rel/objput_api.h"
@@ -369,7 +370,7 @@ static inline void draw_vec(Vec3 *v, s16 *angles) {
         scale = phys_dir_scale(len);
         lbl_8006E15C(1.0f, 1.0f, scale);
         fn_80072558();
-        fn_1_556B8(*(void **)(lbl_1_bss_38454->unk_8 + 0x38));
+        fn_1_556B8(lbl_1_bss_38454->entries[7].model);
     }
 }
 
@@ -444,16 +445,6 @@ void fn_1_DCFA4(u32 arg0) {
     }
 }
 
-/* fzgx-tu: fn_1_DD4DC */
-typedef struct {
-    u8 pad0[0x20];
-    void *p20;
-    u8 pad24[4];
-    void *p28;
-    u8 pad2C[0xC];
-    void *p38;
-} DDModels;
-
 void fn_1_DD4DC(PhysObj *obj) {
     DDMtx matrix;
     s16 angle1[3];
@@ -476,7 +467,7 @@ void fn_1_DD4DC(PhysObj *obj) {
         limit = phys_dir_scale(magnitude);
         lbl_8006E15C(1.0f, 1.0f, limit);
         fn_80072558();
-        fn_1_556B8(((DDModels *)lbl_1_bss_38454->unk_8)->p38);
+        fn_1_556B8(lbl_1_bss_38454->entries[7].model);
     }
     fn_1_56298(1.0f, 1.0f, 0.0f, 1.0f);
     lbl_8006DFE8(&matrix);
@@ -499,7 +490,7 @@ void fn_1_DD4DC(PhysObj *obj) {
         limit = phys_dir_scale(magnitude);
         lbl_8006E15C(1.0f, 1.0f, limit);
         fn_80072558();
-        fn_1_556B8(((DDModels *)lbl_1_bss_38454->unk_8)->p38);
+        fn_1_556B8(lbl_1_bss_38454->entries[7].model);
     }
     fn_1_56298(0.0f, 0.0f, 0.0f, 0.0f);
     fn_1_DCFA4((u32)obj);
@@ -527,7 +518,7 @@ void fn_1_DD4DC(PhysObj *obj) {
         limit = phys_dir_scale(magnitude);
         lbl_8006E15C(1.0f, 1.0f, limit);
         fn_80072558();
-        fn_1_556B8(((DDModels *)lbl_1_bss_38454->unk_8)->p38);
+        fn_1_556B8(lbl_1_bss_38454->entries[7].model);
     }
     fn_1_56298(0.0f, 0.0f, 0.0f, 0.0f);
     lbl_8006DFE8(&obj->unk_C4);
@@ -536,7 +527,7 @@ void fn_1_DD4DC(PhysObj *obj) {
     fn_80072558();
     fn_1_55FF0(0.5f);
     fn_1_56298(1.0f, 0.0f, 0.0f, 0.0f);
-    fn_1_556B8(((DDModels *)lbl_1_bss_38454->unk_8)->p20);
+    fn_1_556B8(lbl_1_bss_38454->entries[4].model);
     fn_1_56298(0.0f, 0.0f, 0.0f, 0.0f);
     lbl_8006D784(&matrix);
     lbl_8006D7DC(&obj->unk_110);
@@ -545,7 +536,7 @@ void fn_1_DD4DC(PhysObj *obj) {
     mathutil_mtxA_rotate_x(0xC000);
     lbl_8006E14C(10.0f);
     fn_80072558();
-    fn_1_556B8(((DDModels *)lbl_1_bss_38454->unk_8)->p28);
+    fn_1_556B8(lbl_1_bss_38454->entries[5].model);
 }
 
 /* fzgx-tu: fn_1_DD890 */
@@ -663,14 +654,14 @@ void fn_1_DD890(PhysObj *arg0) {
             lbl_8006E15C(v1, F(0x1a4), v1);
             fn_80072558();
             fn_1_55FF0(0.5f);
-            fn_1_556B8(*(void **)(lbl_1_bss_38454->unk_8 + 0x18));
+            fn_1_556B8(lbl_1_bss_38454->entries[3].model);
             break;
         case 0:
         default:
             lbl_8006E14C(F(0x84));
             fn_80072558();
             fn_1_55FF0(0.5f);
-            fn_1_556B8(*(void **)(lbl_1_bss_38454->unk_8 + 0x20));
+            fn_1_556B8(lbl_1_bss_38454->entries[4].model);
             break;
         }
     }
@@ -692,7 +683,7 @@ void fn_1_DD890(PhysObj *arg0) {
             v1 = 1.0f;
             lbl_8006E15C(v1, v1, v14);
             fn_80072558();
-            fn_1_556B8(*(void **)(lbl_1_bss_38454->unk_8 + 0x38));
+            fn_1_556B8(lbl_1_bss_38454->entries[7].model);
         }
         v1 = 0.0f;
         fn_1_56298(v1, v1, v1, v1);

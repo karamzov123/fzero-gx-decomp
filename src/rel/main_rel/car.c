@@ -46,15 +46,6 @@ typedef struct CarTestLight {
 
 
 
-/* fn_1_7EB8C */
-typedef struct BgState {
-    u8 pad_0[0x8];
-    struct {
-        u8 pad_0[0x20];
-        void *unk_20;
-    } *unk_8;
-} BgState;
-
 
 
 
@@ -2429,7 +2420,6 @@ extern u32 fn_80077BD4(void *);
 extern u32 fn_80077D40(void *);
 extern u32 fn_800793D4(void *, u32, u32);
 extern u8 lbl_1_bss_26B80[168];
-extern BgState *lbl_1_bss_38454;
 extern Obj_1_bss_525C lbl_1_bss_525C;
 extern u8 lbl_1_bss_8CA28;
 #include "game/story_progress.h"
@@ -3195,12 +3185,8 @@ static f32 depth_fade_far(f32 z, f64 absZ) {
 
 #define lbl_1_bss_9F8 _h_9F8
 
-#define lbl_1_bss_38454 _h_38454
-
 
 #undef lbl_1_bss_9F8
-
-#undef lbl_1_bss_38454
 
 
 #define lbl_1_bss_6D7E8 _h_6D7E8
@@ -3211,12 +3197,8 @@ static f32 depth_fade_far(f32 z, f64 absZ) {
 
 #define lbl_1_bss_9F8 _h_9F8
 
-#define lbl_1_bss_38454 _h_38454
-
 
 #undef lbl_1_bss_9F8
-
-#undef lbl_1_bss_38454
 
 
 #define lbl_1_bss_6D7E8 _h_6D7E8
@@ -3229,12 +3211,8 @@ static f32 depth_fade_far(f32 z, f64 absZ) {
 
 #define lbl_1_bss_9F8 _h_9F8
 
-#define lbl_1_bss_38454 _h_38454
-
 
 #undef lbl_1_bss_9F8
-
-#undef lbl_1_bss_38454
 
 
 #define lbl_1_bss_6D7E8 _h_6D7E8
@@ -3432,12 +3410,8 @@ void fn_1_7F230(void *arg0, u32 arg1, f32 arg2) {
 extern GamePad lbl_1_bss_9F8[4];
 #define lbl_1_bss_9F8 _h_9F8
 
-#define lbl_1_bss_38454 _h_38454
-
 
 #undef lbl_1_bss_9F8
-
-#undef lbl_1_bss_38454
 
 
 #define lbl_1_bss_6D7E8 _h_6D7E8

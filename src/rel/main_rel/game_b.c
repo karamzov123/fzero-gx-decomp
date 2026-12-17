@@ -37,8 +37,8 @@ char *lbl_1_data_66A0[8] = {
 };
 
 u32 lbl_1_bss_38450;
-u32 lbl_1_bss_38454;
-Obj_1_bss_38458_Target *lbl_1_bss_38458;
+AvModelArchive *lbl_1_bss_38454;
+AvModelArchive *lbl_1_bss_38458;
 u32 lbl_1_bss_3845C;
 AvModelArchive *lbl_1_bss_38460[SCENE_MODELS_COUNT];
 s32 lbl_1_bss_3847C[7];
@@ -66,7 +66,7 @@ void fn_1_40F78(void) {
     previous = fn_80070DE0((u32)fn_1_40F54);
     decoded_data = fn_1_D3884("init/common.tpl");
     lbl_1_bss_38450 = (u32)decoded_data;
-    lbl_1_bss_38454 = (u32)fn_1_D358C("init/common.gma", decoded_data);
+    lbl_1_bss_38454 = fn_1_D358C("init/common.gma", decoded_data);
     fn_80070DE0(previous);
 }
 
@@ -81,7 +81,7 @@ void fn_1_41048(void) {
     if (lbl_1_bss_38458 == 0) {
         value = fn_1_D3884("init/efcmdl.tpl");
         lbl_1_bss_3845C = (u32)value;
-        lbl_1_bss_38458 = (Obj_1_bss_38458_Target *)fn_1_D358C("init/efcmdl.gma", value);
+        lbl_1_bss_38458 = fn_1_D358C("init/efcmdl.gma", value);
     }
 }
 

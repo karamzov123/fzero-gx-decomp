@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "version.h"
+#include "game/scene_models.h"
 #include "rel/main_rel/frustum.h"
 #include "rel/main_rel/camera_view.h"
 #include "dol/gxutil.h"
@@ -958,7 +959,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
         }
     }
 
-    emit = *(fn_1_98F28_Emitter **)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(0x88, 0x88, 0x28));
+    emit = (fn_1_98F28_Emitter *)lbl_1_bss_38458->entries[EFFECT_MODEL_17].model;
     if (b->speed > 1.0f) {
         lbl_8006DCA4();
         lbl_8006DFC4(b->mtx);
@@ -989,7 +990,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
     }
 
     if ((1.0f + fwd.z) * b->speed > 0.0f) {
-        emit = *(fn_1_98F28_Emitter **)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(0x70, 0x70, 0x10));
+        emit = (fn_1_98F28_Emitter *)lbl_1_bss_38458->entries[EFFECT_MODEL_14].model;
         lbl_8006D9D8(&b->pos);
         lbl_8006D7B0();
         sz = (1.7f * fade) * size;
@@ -1025,7 +1026,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
         speed = b->speed;
         if (speed > 1.2f) {
             f32 ex = speed - 1.2f;
-            emit = *(fn_1_98F28_Emitter **)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(0xb8, 0xb8, 0x50));
+            emit = (fn_1_98F28_Emitter *)lbl_1_bss_38458->entries[EFFECT_MODEL_23].model;
             lbl_8006D9D8(&b->pos);
         lbl_8006D7B0();
             sz = 0.24f + 0.64f * fwd.z;
@@ -1096,7 +1097,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
             cz = color.z;
             sz = 0.11313709f * (1.0f + 0.9f * rem);
             sz *= size;
-            em = *(fn_1_98F28_Emitter **)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(0x168, 0x168, 0xA0));
+            em = (fn_1_98F28_Emitter *)lbl_1_bss_38458->entries[EFFECT_MODEL_45].model;
             c.x = bright * (color.x * g);
             c.y = bright * (cy * g);
             c.z = bright * (cz * g);
@@ -1174,7 +1175,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
                         lbl_8006E1B0(&b->pos, &pos);
                         rem = b->speed;
                         g = 1.0f;
-                        em = *(fn_1_98F28_Emitter **)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(0x168, 0x168, 0xA0));
+                        em = (fn_1_98F28_Emitter *)lbl_1_bss_38458->entries[EFFECT_MODEL_45].model;
                         sz = 0.11313709f * (1.0f + 0.9f * rem);
             sz *= size;
                         if (i < (s32)lbl_1_bss_6EA08) {

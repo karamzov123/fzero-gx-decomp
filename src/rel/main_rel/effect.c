@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and dot products of the math library's inline-asm kernels. */
 #include "types.h"
+#include "game/scene_models.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/frustum.h"
 #include "rel/main_rel/camera_view.h"
@@ -30,27 +31,7 @@
 #include "rel/main_rel/camera.h"
 #include "rel/main_rel/car_test.h"
 
-/* The model list lbl_1_bss_38458->unk_8 points at: one {model, name} pair per model of the file. The Japanese file
-   holds fewer models, in another order. Entries are named by their USA index. */
-typedef struct {
-    void *model;
-    u32 unk_4;
-} EffectModelEntry;
-
-enum {
-    EFFECT_MODEL_10 = VERSION_SELECT(10, 10, 57),
-    EFFECT_MODEL_14 = VERSION_SELECT(14, 14, 2),
-    EFFECT_MODEL_18 = VERSION_SELECT(18, 18, 6),
-    EFFECT_MODEL_20 = VERSION_SELECT(20, 20, 8),
-    EFFECT_MODEL_21 = VERSION_SELECT(21, 21, 9),
-    EFFECT_MODEL_36 = VERSION_SELECT(36, 36, 35),
-    EFFECT_MODEL_38 = VERSION_SELECT(38, 38, 45),
-    EFFECT_MODEL_41 = VERSION_SELECT(41, 41, 40),
-    EFFECT_MODEL_45 = VERSION_SELECT(45, 45, 20),
-    EFFECT_MODEL_62 = VERSION_SELECT(62, 62, 58)
-};
-
-#define EFFECT_MODEL(index) (((EffectModelEntry *)lbl_1_bss_38458->unk_8)[index].model)
+#define EFFECT_MODEL(index) ((void *)lbl_1_bss_38458->entries[index].model)
 
 typedef struct {
     u8 unk_0;  // 14 loads, 5 stores
@@ -114,7 +95,7 @@ typedef struct {
     u8 pad_0[0x10];
     u32 unk_10;
     u8 pad_14[0x20];
-    u32 unk_34;
+    void *unk_34;
     void *unk_38;
     u8 pad_3c[0x18];
     s16 unk_54;
@@ -491,7 +472,7 @@ typedef struct {
  s8 unk_0; u8 pad_1; s16 unk_2,unk_4; u8 pad_6[6];
  s16 unk_C; u8 pad_E[0xA]; s16 unk_18; u16 unk_1A;
  Vec3_5A8DC unk_1C; f32 unk_28,unk_2C; u8 pad_30[4];
- u32 unk_34; u8 pad_38[4];
+ void *unk_34; u8 pad_38[4];
  Vec3_5A8DC unk_3C,unk_48; s16 unk_54,unk_56;
  u8 pad_58[0x3C]; Vec3_5A8DC unk_94; u8 pad_A0[0x48];
 } Effect_5A8DC;
@@ -531,7 +512,7 @@ typedef struct {
     f32 unk_28;
     f32 unk_2C;
     u8 pad_30[4];
-    u32 unk_34;
+    void *unk_34;
     u8 pad_38[4];
     fn_1_5AC48_Vec pos;
     fn_1_5AC48_Vec vel;
@@ -2449,7 +2430,7 @@ typedef struct {
     f32 color_x, color_y, color_z;
     f32 param_28, param_2C;
     u8 pad_30[4];
-    u32 asset;
+    void *asset;
     u8 pad_38[4];
     Fn183D28Vec3 pos;
     Fn183D28Vec3 vel;
@@ -4216,7 +4197,7 @@ void fn_1_5A8DC(Arg_5A8DC *arg0) {
  loc_2C.unk_18 = arg0->unk_18;
  loc_2C.unk_C = 9;
  loc_2C.unk_1A = 65535;
- loc_2C.unk_34 = (u32)EFFECT_MODEL(EFFECT_MODEL_36);
+ loc_2C.unk_34 = EFFECT_MODEL(EFFECT_MODEL_36);
  loc_2C.unk_3C = loc_20;
  loc_2C.unk_94 = arg0->unk_94;
  loc_2C.unk_48.x = dx;
@@ -4334,7 +4315,7 @@ void fn_1_5AC48(fn_1_5AC48_Effect *effect) {
     spawn.unk_18 = effect->unk_18;
     spawn.unk_C = 8;
     spawn.unk_1A = 0xffff;
-    spawn.unk_34 = (u32)EFFECT_MODEL(EFFECT_MODEL_14);
+    spawn.unk_34 = EFFECT_MODEL(EFFECT_MODEL_14);
     spawn.pos = effect->pos;
     spawn.vel.x = 0.5f * effect->vel.x;
     spawn.vel.y = 0.5f * effect->vel.y;
@@ -5653,7 +5634,7 @@ f64 v31;
 f32 v33,v40,v41,v42,v50,v49,v48,v43,v55,v60,v61,v20,v62,v63;
 f32 t2,t4,t5,t6,t33,t41,lz;
 u32 v52;
-u32 v54,v76;
+u8 *v54; void *v76;
 Fn5EB98Vertex verts[16];
 struct { u32 a[12]; } loc_DC;
 struct { u32 a[12]; } loc_AC;
@@ -5739,7 +5720,7 @@ v52=lbl_1_data_1D628;
 v52*=0x41C64E6D;
 v52+=12345;
 v60=((v52>>16)&0x7FFF)/32767.0f;
-v54=(u32)EFFECT_MODEL(EFFECT_MODEL_20);
+v54=(u8 *)EFFECT_MODEL(EFFECT_MODEL_20);
 v55=0.25f*(*(f32 *)((v0)+(180))) ;
 lbl_1_data_1D628 =v52;
 v61=1.0f+v55;
@@ -5779,7 +5760,7 @@ lbl_8006DB74(&loc_AC); lbl_8006D848((t41-v61)/t41); lbl_8006DFC4(&loc_AC);
 fn_1_9EA94((struct Sig_fn_1_9EA94_fn_1_9EA94_Arg0 *)&loc_54);
 }
 if((*(u16 *)((v0)+(178))) ==1) {
-v76=(u32)EFFECT_MODEL(EFFECT_MODEL_36) ;
+v76=EFFECT_MODEL(EFFECT_MODEL_36) ;
 lbl_8006D9D8((CamEntry *)&loc_48);
 lbl_8006D95C((*(s16 *)((v0)+(86))) ); mathutil_mtxA_rotate_x((*(s16 *)((v0)+(84))) );
 memset(&loc_6C,0,64); lbl_8006DB74(&loc_6C.a[8]);
@@ -5791,7 +5772,7 @@ loc_6C.a[60]=(255.0f*(*(f32 *)((v0)+(28))) );
 loc_6C.a[61]=(255.0f*(*(f32 *)((v0)+(32))) );
 loc_6C.a[62]=(255.0f*(*(f32 *)((v0)+(36))) );
 loc_6C.a[63]=255; (*(f32 *)((u8 *)(&loc_6C)+(4))) =v28;
-fn_1_9F914(&loc_6C,(void *)v76);
+fn_1_9F914(&loc_6C,v76);
 }
 }
 #undef GAME_MAIN_REL_CAMERA_TYPES_H
@@ -6881,7 +6862,7 @@ int fn_1_61D08(fn_1_61D08_EffectObject *obj) {
     value = ((random >> 16) & 0x7fff);
     obj->unk_5a = (4096.0f * (value / 32767.0f - 0.5f));
 
-    obj->unk_34 = (u32)EFFECT_MODEL(EFFECT_MODEL_38);
+    obj->unk_34 = EFFECT_MODEL(EFFECT_MODEL_38);
     return 1;
 }
 /* fzgx:end fn_1_61D08 */
@@ -7531,7 +7512,7 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
     u8 *v0;
     u32 v35;
     u32 v1;
-    u32 v42;
+    u8 *v42;
     f64 v18;
     f32 (*v19)[4];
     f32 v20, v21, v24;
@@ -7640,8 +7621,7 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
         v48 = v30 * *(f32 *)(v0 + 180);
         v41 = v35 / *(u32 *)(v0 + 20);
         v50 = v48 * (v31 - v41);
-        v37 = lbl_1_bss_38458->unk_8;
-        v42 = (u32)((EffectModelEntry *)v37)[EFFECT_MODEL_14].model;
+        v42 = (u8 *)EFFECT_MODEL(EFFECT_MODEL_14);
         v37 = lbl_1_data_1D628 * v33 + 12345;
         v49 = (v37 >> 16) & 0x7FFF;
         lbl_1_data_1D628 = v37;
@@ -8571,13 +8551,13 @@ void fn_1_660EC(ObjFx_T *this)
 {
     u8 *sub = this->unk_38;
     f32 scale;
-    u32 g;
+    void *g;
     u32 buf[12];
 
     scale = (this->unk_10 < 0x14) ? 0.05f * this->unk_10 : 1.0f;
     lbl_8006D7F4(((lbl_801A66A0 % 30)) / 29.0f, 0.0f, 0.0f);
     lbl_8006DB74(buf);
-    g = (u32)EFFECT_MODEL(EFFECT_MODEL_62);
+    g = EFFECT_MODEL(EFFECT_MODEL_62);
     lbl_8006D9D8(&this->pad_3C[0]);
     lbl_8006DFC4(sub + 0xEC);
     mathutil_mtxA_rotate_y(this->unk_56);
@@ -8589,7 +8569,7 @@ void fn_1_660EC(ObjFx_T *this)
     fn_1_55FF0(scale);
     fn_1_56018(1);
     fn_1_560F0(0, buf);
-    fn_1_55210((void *)g);
+    fn_1_55210(g);
     fn_1_56018(0);
 }
 /* fzgx:end fn_1_660EC */
@@ -8750,7 +8730,7 @@ void fn_1_662D8(Fn662D8Source *arg0) {
         effect.car = arg0->car;
         effect.type = 29;
         effect.mode = 0xFFFF;
-        effect.asset = (u32)EFFECT_MODEL(EFFECT_MODEL_41);
+        effect.asset = EFFECT_MODEL(EFFECT_MODEL_41);
         effect.color_x = 255.0f;
         effect.color_y = 102.0f;
         effect.color_z = 0.0f;
@@ -8787,7 +8767,7 @@ void fn_1_662D8(Fn662D8Source *arg0) {
         memset(&effect, 0, 0xE8);
         effect.type = 22;
         effect.mode = 0xFFFF;
-        effect.asset = (u32)EFFECT_MODEL(EFFECT_MODEL_45);
+        effect.asset = EFFECT_MODEL(EFFECT_MODEL_45);
         effect.pos.x = loc_50.x + (f64)(0.20000000298023224 * (effect_random() - 0.5));
         effect.pos.y = loc_50.y + (f64)(0.20000000298023224 * (effect_random() - 0.5));
         effect.pos.z = loc_50.z + (f64)(0.20000000298023224 * (effect_random() - 0.5));
@@ -8884,10 +8864,10 @@ void fn_1_67294(Obj_67294 *arg0)
 	f32 a;
 	f32 d;
 	f32 s;
-	u32 g;
+	void *g;
 	Obj_67294 *t = arg0;
 
-	g = (u32)EFFECT_MODEL(EFFECT_MODEL_45);
+	g = EFFECT_MODEL(EFFECT_MODEL_45);
 	a = t->unk_28;
 	lbl_8006D9D8(&t->unk_3C);
 	lbl_8006D7B0();
@@ -8907,7 +8887,7 @@ void fn_1_67294(Obj_67294 *arg0)
 	buf.unk_3E = (255.0f * t->unk_24);
 	buf.unk_3F = 0xFF;
 	buf.unk_4 = s;
-	fn_1_9F914(&buf, (const void *)g);
+	fn_1_9F914(&buf, g);
 }
 /* fzgx:end fn_1_67294 */
 
@@ -8962,9 +8942,9 @@ void fn_1_6755C(FnObj_6755C *obj) {
     u8 temp[0x30];
     Buf buf;
     f32 s;
-    u32 manager;
+    void *manager;
 
-    manager = (u32)EFFECT_MODEL(EFFECT_MODEL_36);
+    manager = EFFECT_MODEL(EFFECT_MODEL_36);
     fn_1_8636C(obj->unk_18, temp);
     lbl_8006D9D8((u8 *)obj + 0x3c);
     lbl_8006DFC4(temp);
@@ -8979,7 +8959,7 @@ void fn_1_6755C(FnObj_6755C *obj) {
     buf.unk_3E = 255.0f * obj->unk_24 * obj->unk_b4;
     buf.unk_3F = 0xFF;
     buf.unk_4 = s;
-    fn_1_9F914(&buf, (const void *)manager);
+    fn_1_9F914(&buf, manager);
 }
 /* fzgx:end fn_1_6755C */
 
@@ -9116,10 +9096,10 @@ void fn_1_67D0C(Obj_67D0C *arg0)
 	f32 a;
 	f32 d;
 	f32 s;
-	u32 g;
+	void *g;
 	Obj_67D0C *t = arg0;
 
-	g = (u32)EFFECT_MODEL(EFFECT_MODEL_10);
+	g = EFFECT_MODEL(EFFECT_MODEL_10);
 	a = 0.3f * t->unk_B4;
 	lbl_8006D9D8(&t->unk_3C);
 	lbl_8006D7B0();
@@ -9139,7 +9119,7 @@ void fn_1_67D0C(Obj_67D0C *arg0)
 	buf.unk_3E = (255.0f * t->unk_24);
 	buf.unk_3F = 0xFF;
 	buf.unk_4 = s;
-	fn_1_9F914(&buf, (const void *)g);
+	fn_1_9F914(&buf, g);
 }
 /* fzgx:end fn_1_67D0C */
 

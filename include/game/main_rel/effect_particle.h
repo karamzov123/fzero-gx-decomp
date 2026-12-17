@@ -22,7 +22,7 @@ typedef struct EffectParticle {
     f32 scale;        // 0x28
     f32 unk_2C;       // 0x2C
     u8 pad_30[0x4];
-    u32 model;        // 0x34
+    void *model;      // 0x34
     u32 unk_38;       // 0x38
     Vec3 pos;         // 0x3C
     Vec3 vel;         // 0x48

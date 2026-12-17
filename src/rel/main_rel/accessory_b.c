@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way) */
 #include "types.h"
+#include "game/scene_models.h"
 #include "rel/main_rel/camera_view.h"
 #include "rel/main_rel/heap.h"
 #include "dol/gxutil.h"
@@ -46,24 +47,6 @@ struct Obj_t {
 struct E30 {
     u8 pad[0x30];
 };
-
-/* The Japanese object lays these two fields out in the opposite order (0x1C0 and 0x1D8);
-   the names keep the USA offsets they are read at. */
-#if VERSION == VERSION_JPN
-struct fn_1_129D9C_chain {
-    u8 pad_0[0x1C0];
-    u32 unk_48;
-    u8 pad_1C4[0x14];
-    u32 unk_38;
-};
-#else
-struct fn_1_129D9C_chain {
-    u8 pad_0[0x38];
-    u32 unk_38;
-    u8 pad_3C[0xC];
-    u32 unk_48;
-};
-#endif
 
 typedef struct {
     f32 value0, value1, value2;
@@ -557,13 +540,13 @@ void fn_1_12999C(void) {
  continue;
  }
  }
- fn_1_129D9C((void *)o->unk_14C,(void *)&v20,(void *)0,(void *)(*(void **)(lbl_1_bss_38458->unk_8+t2C[idx]*8)),0,self,0,val);
+ fn_1_129D9C((void *)o->unk_14C,(void *)&v20,(void *)0,lbl_1_bss_38458->entries[t2C[idx]].model,0,self,0,val);
  continue;
  }
  if(mode!=0) {
  u8 lvl=sub[0x115];
  if(lvl<3) {
- fn_1_129D9C((void *)o->unk_14C,(void *)&v20,(void *)0,(void *)(*(void **)(lbl_1_bss_38458->unk_8+t3C[lvl]*8)),0,self,0,val);
+ fn_1_129D9C((void *)o->unk_14C,(void *)&v20,(void *)0,lbl_1_bss_38458->entries[t3C[lvl]].model,0,self,0,val);
  continue;
  }
  }
@@ -642,14 +625,14 @@ void fn_1_129D9C(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4,
     }
     lbl_8006E0B4(0.0f, 1.0f, 0.0f);
     fn_80072558();
-    fn_1_55210((void *)((struct fn_1_129D9C_chain *)lbl_1_bss_38458->unk_8)->unk_38);
+    fn_1_55210(lbl_1_bss_38458->entries[EFFECT_MODEL_7].model);
     if (arg6) {
         lbl_8006E0B4(0.0f, 1.0f, 0.0f);
         lbl_8006D7B0();
         lbl_8006E14C(v1);
         lbl_8006E14C(v2);
         fn_80072558();
-        fn_1_55210((void *)((struct fn_1_129D9C_chain *)lbl_1_bss_38458->unk_8)->unk_48);
+        fn_1_55210(lbl_1_bss_38458->entries[EFFECT_MODEL_9].model);
         lbl_8006E0B4(0.0f, 0.4f, 0.0f);
         if (arg4 == 0) {
             return;

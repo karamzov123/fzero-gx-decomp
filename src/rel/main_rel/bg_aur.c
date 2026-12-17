@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "game/scene_models.h"
 #include "rel/main_rel/frustum.h"
 #include "rel/main_rel/camera_view.h"
 #include "dolphin/gx/GXFunc.h"
@@ -420,7 +421,7 @@ static void bg_aur_motes_start(BgAurMotes *motes) {
     }
 
     motes->rate = 0.0f;
-    texture = *(u32 *)(*(u8 **)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(0xA0, 0xA0, 0x40)) + 0x24);
+    texture = *(u32 *)((u8 *)lbl_1_bss_38458->entries[EFFECT_MODEL_20].model + 0x24);
     motes->texture = texture;
     motes->texture2 = texture;
 

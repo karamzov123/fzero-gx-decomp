@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/scene_models.h"
 #include "dol/gxutil.h"
 #include "font.h"
 #include "dol/mathutil.h"
@@ -89,16 +90,7 @@ typedef struct GXLightObj {
     u32 dummy[16];
 } GXLightObj;
 
-typedef struct BgState {
-    u8 pad_0[0x8];
-    struct {
-        u8 pad_0[0x20];
-        void *unk_20;
-    } *unk_8;
-} BgState;
-
 extern u32 lbl_801A6CE0;
-extern BgState *lbl_1_bss_38454;
 
 extern void mathutil_mtxA_rotate_z(s32 angle);
 extern void fn_1_57720(s32, s32, s32, s32);
@@ -948,7 +940,7 @@ void fn_1_7E1DC(void) {
         lbl_8006E0A4(&v);
         fn_80072558();
         if (lbl_801A6CE0 & 1) {
-            fn_80077F8C(lbl_1_bss_38454->unk_8->unk_20);
+            fn_80077F8C(lbl_1_bss_38454->entries[4].model);
         }
         /* a 20-point circle about each axis, closed by repeating the first point */
         for (i = 0; i < 20; i++) {

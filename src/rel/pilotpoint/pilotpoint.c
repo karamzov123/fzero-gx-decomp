@@ -538,7 +538,7 @@ s32 lbl_14_bss_8 = 0;
 s32 lbl_14_bss_C = 0;
 s32 lbl_14_bss_10 = 0;
 u32 lbl_14_bss_14 = 0;
-u32 lbl_14_bss_18 = 0;
+void *lbl_14_bss_18 = NULL;
 u32 lbl_14_bss_1C;
 u32 lbl_14_bss_20;
 s32 lbl_14_bss_24;
@@ -3589,12 +3589,12 @@ void fn_14_8600(void) {
     if (lbl_801A66B4 == 5) {
         fn_1_411A4(4);
         if (lbl_1_bss_38460[SCENE_MODELS_OPERATION] != NULL) {
-            lbl_14_bss_18 = (u32)lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[10].model;
+            lbl_14_bss_18 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[10].model;
         }
     } else {
         fn_1_411A4(5);
         if (lbl_1_bss_38460[SCENE_MODELS_OPERATION_US] != NULL) {
-            lbl_14_bss_18 = (u32)lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[10].model;
+            lbl_14_bss_18 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[10].model;
         }
     }
 }
@@ -3686,7 +3686,7 @@ const fn_14_1090_Color lbl_14_rodata_314 = {0x00, 0x80, 0x80, 0xFF};
     lbl_8006E0A4(v); \
     lbl_8006E14C(scale); \
     fn_80072558(); \
-    fn_1_556B8((void *)lbl_14_bss_18); \
+    fn_1_556B8(lbl_14_bss_18); \
     fn_1_56000(1, 3, 1); \
     fn_1_A722C()
 
@@ -3971,7 +3971,7 @@ void fn_14_8A54(void) {
             fn_80072558();
             fn_1_56298(0.5f * s, 0.5f * s, 0.5f * s, 0.0f);
             fn_1_55FF0(1.0f - 0.2f * s);
-            fn_1_556B8((void *)lbl_14_bss_18);
+            fn_1_556B8(lbl_14_bss_18);
             fn_1_56298(0.0f, 0.0f, 0.0f, 0.0f);
             fn_1_56000(1, 3, 1);
             fn_1_A722C();

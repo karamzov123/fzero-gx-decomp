@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "game/scene_models.h"
 #include "rel/main_rel/sound_se.h"
 #include "rel/main_rel/camera_view.h"
 #include "dol/mathutil.h"
@@ -355,8 +356,6 @@ extern void fn_1_6E140(Vec3_T *arg0, Vec3_T *arg1, f32 arg2);
 extern void fn_1_A5594(u32 arg0, void *pos);
 #include "game/story_progress.h"
 
-/* Offsets into the loaded-model table (lbl_1_bss_38458->unk_8). The table's field order differs in the Japanese build. */
-#define EFFECT_MODEL(usa, jpn) VERSION_SELECT(usa, usa, jpn)
 extern void fn_1_6D7BC(Source_6D7BC *src, void *arg1, f32 strength);
 extern void fn_1_6FFA0(Fn6FFA0Car *car, void *arg1, u32 arg2);
 extern void fn_1_714A8(struct Fn1_714A8Car *car, f32 *axis, u32 arg2, f32 size);
@@ -1583,8 +1582,7 @@ outer_loop:
         *(u16 *)((u8 *)&loc_5C + 24) = v33;
         *(u16 *)((u8 *)&loc_5C + 12) = 2;
         *(u16 *)((u8 *)&loc_5C + 26) = 3;
-        v34 = lbl_1_bss_38458->unk_8;
-        *(u32 *)((u8 *)&loc_5C + 52) = *(u32 *)((u8 *)v34 + EFFECT_MODEL(232, 328));
+        *(u32 *)((u8 *)&loc_5C + 52) = (u32)lbl_1_bss_38458->entries[EFFECT_MODEL_29].model;
     }
     fn_1_6AF70_slide((fn_1_6AF70_Vec *)&loc_5C[18], (const fn_1_6AF70_Vec *)&delta, (const fn_1_6AF70_Vec *)(v1 + 56));
     t3 = fn_1_584AC();
@@ -1814,8 +1812,7 @@ f32 arg2;
     loc_50.id = v26;
     loc_50.kind = 24;
     loc_50.owner = 1;
-    v1 = lbl_1_bss_38458->unk_8;
-    loc_50.model = *(u32 *)((u8 *)v1 + EFFECT_MODEL(160, 64));
+    loc_50.model = lbl_1_bss_38458->entries[EFFECT_MODEL_20].model;
     }
     v4 = 0.8f;
     loc_50.vel.x = (*(f32 *)((u8 *)arg0 + 72) * v4);
@@ -2022,7 +2019,7 @@ void fn_1_6BFB8(u32 arg0) {
     loc_20.id = FIELD(s16,arg0,0x18);
     loc_20.kind = 12;
     loc_20.owner = 0xffff;
-    loc_20.model = FIELD(u32,lbl_1_bss_38458->unk_8,EFFECT_MODEL(0xd0, 272));
+    loc_20.model = lbl_1_bss_38458->entries[EFFECT_MODEL_26].model;
     v4 = 0.1f * fn_1_6BFB8_mag(&loc_20.vel);
     loc_68 = &loc_20.vel;
     loc_20.vel.x = FIELD(f32,arg0,0x48) + (v4 * (RAND() - 0.5f));
@@ -2077,7 +2074,7 @@ void fn_1_6BFB8(u32 arg0) {
     loc_20.unk_B2 = 1;
     while ((u8)v2) {
         loc_20.timer = 10.0f + (10.0f * RAND());
-        loc_20.model = FIELD(u32,lbl_1_bss_38458->unk_8,EFFECT_MODEL(0x70, 16));
+        loc_20.model = lbl_1_bss_38458->entries[EFFECT_MODEL_14].model;
         loc_20.unk_94.x = 1.9f * (RAND() - 0.5f);
         loc_20.unk_94.y = 0.8f + (0.4f * RAND());
         loc_20.unk_94.z = 0.3f * (RAND() - 0.5f);
@@ -2127,7 +2124,7 @@ typedef struct Fn1_6C87CWork {
     f32 unk_28;
     f32 unk_2c;
     u8 pad_30[0x4];
-    u32 unk_34;
+    void *unk_34;
     u8 pad_38[0x4];
     Fn1_6C87CVec unk_3c;
     Fn1_6C87CVec unk_48;
@@ -2176,7 +2173,7 @@ void fn_1_6C87C(Fn1_6C87CCar *car, Fn1_6C87CVec *dir, f32 arg2) {
     work.unk_18 = car->unk_18;
     work.unk_0c = 13;
     work.unk_1a = 0xffff;
-    work.unk_34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(0x168, 160));
+    work.unk_34 = lbl_1_bss_38458->entries[EFFECT_MODEL_45].model;
     {
         Fn1_6C87CVec dir = {0.0f, 0.1f, 1.5f};
 
@@ -2360,7 +2357,7 @@ struct Fn1_6D6A8Work {
     f32 field_24;
     f32 field_28;
     u8 pad_2c[0x8];
-    u32 field_34;
+    void *field_34;
     u8 pad_38[0x4];
     f32 field_3c[3];
     u8 pad_48[0x68];
@@ -2378,7 +2375,7 @@ void fn_1_6D6A8(struct Fn1_6D6A8Car *car) {
     work.field_18 = car->field_18;
     work.field_0c = 0xe;
     work.field_1a = 0xffff;
-    work.field_34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(0x88, 40));
+    work.field_34 = lbl_1_bss_38458->entries[EFFECT_MODEL_17].model;
     work.field_08 |= 0x40000;
     fn_1_867CC(car->field_18, work.field_3c);
     work.field_28 = 4.0f;
@@ -2506,7 +2503,7 @@ typedef struct Fn1_6DD68Work {
     f32 unk_20;
     f32 unk_24;
     u8 pad_28[0xc];
-    u32 unk_34;
+    void *unk_34;
     u8 pad_38[0x4];
     Fn1_6DD68Vec unk_3c;
     Fn1_6DD68Vec unk_48;
@@ -2554,7 +2551,7 @@ void fn_1_6DD68(Fn1_6DD68Car *car, void *unused, u32 count) {
     work.unk_18 = car->unk_18;
     work.unk_0c = 20;
     work.unk_1a = 3;
-    work.unk_34 = obj->unk_1584;
+    work.unk_34 = (void *)obj->unk_1584;
     ratio = fn_1_584AC() / 32767.0f;
     {
         Fn1_6DD68Vec ofs = {0.0f, 0.1f, 0.0f};
@@ -2605,7 +2602,7 @@ typedef struct {
     f32 unk_28;
     f32 unk_2C;
     u32 unk_30;
-    u32 unk_34;
+    void *unk_34;
     u8 pad_38[4];
     Vec3_T unk_3C;
     Vec3_T unk_48;
@@ -2613,11 +2610,6 @@ typedef struct {
     s16 unk_58;
     u8 pad_5A[0x8A];
 } Loc_T;
-
-typedef struct {
-    u8 pad_0[EFFECT_MODEL(0xE8, 328)];
-    u32 unk_E8;
-} Tgt_T;
 
 void fn_1_6E140(Vec3_T *arg0, Vec3_T *arg1, f32 arg2) {
     f32 u;
@@ -2632,7 +2624,7 @@ void fn_1_6E140(Vec3_T *arg0, Vec3_T *arg1, f32 arg2) {
     memset( &x, 0, 0xE8);
     x.unk_1A = 3;
     x.unk_0C = 22;
-    x.unk_34 = ((Tgt_T *)lbl_1_bss_38458->unk_8)->unk_E8;
+    x.unk_34 = lbl_1_bss_38458->entries[EFFECT_MODEL_29].model;
     x.unk_3C = *arg0;
     x.unk_48 = *arg1;
     x.unk_3C.x = x.unk_3C.x - x.unk_48.x;
@@ -2777,7 +2769,7 @@ static void effect_car_throw_debris(Fn1_6DD68Car *car, void *unused, u32 count) 
     work.unk_18 = car->unk_18;
     work.unk_0c = 26;
     work.unk_1a = 1;
-    work.unk_34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(160, 64));
+    work.unk_34 = lbl_1_bss_38458->entries[EFFECT_MODEL_20].model;
     work.unk_10 = 10.0f + speed / 100.0f * (fn_1_584AC() / 32767.0f);
     side = fn_1_584AC() % 2 ? -1.2f : 1.2f;
     side += fn_1_6DD68_jitter(0.5f);
@@ -2928,8 +2920,7 @@ f32 arg2;
     loc_50.id = v26;
     loc_50.kind = 24;
     loc_50.owner = 1;
-    v1 = lbl_1_bss_38458->unk_8;
-    loc_50.model = *(u32 *)((u8 *)v1 + EFFECT_MODEL(160, 64));
+    loc_50.model = lbl_1_bss_38458->entries[EFFECT_MODEL_20].model;
     }
     v4 = 0.9f;
     loc_50.vel.x = (*(f32 *)((u8 *)arg0 + 72) * v4);
@@ -3101,7 +3092,7 @@ f32 arg2;
  
 struct EffectPacket6ED40 {
  u8 pad_0[0xc]; s16 kind; u8 pad_E[2]; s32 life;
- u8 pad_14[4]; s16 id, flag; f32 r,g,b,size,speed; u8 pad_30[4]; u32 owner;
+ u8 pad_14[4]; s16 id, flag; f32 r,g,b,size,speed; u8 pad_30[4]; void *owner;
  u8 pad_38[4]; Fn183D28Vec3 pos; Fn183D28Vec3 vel;
  u8 pad_54[0x34]; f32 angle, rate; u8 pad_90[0x1c]; s16 texture;
  u8 pad_AE[0x3a];
@@ -3126,7 +3117,7 @@ void fn_1_6ED40(struct fn_1_6ED40_Arg0 *arg0, void *arg1) {
  packet.id=arg0->unk_18;
  packet.kind=27;
  packet.flag=1;
- packet.owner=*(u32 *)(lbl_1_bss_38458->unk_8+EFFECT_MODEL(0xb0, 352));
+ packet.owner=lbl_1_bss_38458->entries[EFFECT_MODEL_22].model;
  {
   static const Fn183D28Vec3 init = {0.0f, 0.1f, 1.5f};
   pos = init;
@@ -3519,7 +3510,7 @@ struct Car702A0 {
 struct Effect702A0 {
     u8 pad0[0xc]; s16 unkc; u8 pade[2]; s32 unk10;
     u8 pad14[4]; s16 unk18; u16 unk1a;
-    f32 unk1c, unk20, unk24, unk28; u32 unk2c, unk30, unk34, unk38;
+    f32 unk1c, unk20, unk24, unk28; u32 unk2c, unk30; void *unk34; u32 unk38;
     struct Vec702A0 unk3c, unk48;
     u8 pad54[6]; s16 unk5a, unk5c, unk5e;
     u8 pad60[0x28]; f32 unk88, unk8c;
@@ -3562,11 +3553,11 @@ void fn_1_702A0(void *arg0, void *arg1, u8 count_arg, u8 arg3) {
         loc_8.unkc = 31;
         loc_8.unk1a = 0xffff;
         switch (rand702A0(&lbl_801A63C0) % 5) {
-        case 0: loc_8.unk34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(456, 288)); break;
-        case 1: loc_8.unk34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(464, 296)); break;
-        case 2: loc_8.unk34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(472, 480)); break;
-        case 3: loc_8.unk34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(480, 488)); break;
-        case 4: loc_8.unk34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(488, 496)); break;
+        case 0: loc_8.unk34 = lbl_1_bss_38458->entries[EFFECT_MODEL_57].model; break;
+        case 1: loc_8.unk34 = lbl_1_bss_38458->entries[EFFECT_MODEL_58].model; break;
+        case 2: loc_8.unk34 = lbl_1_bss_38458->entries[EFFECT_MODEL_59].model; break;
+        case 3: loc_8.unk34 = lbl_1_bss_38458->entries[EFFECT_MODEL_60].model; break;
+        case 4: loc_8.unk34 = lbl_1_bss_38458->entries[EFFECT_MODEL_61].model; break;
         }
         arg2 = (u8)arg2;
         v4 = 32767.0f;
@@ -3625,7 +3616,6 @@ static void effect_car_stripped_6(f32 *f) {
 
     f[0] = v[0] + v[1] + v[2] + v[3];
 }
-extern Obj_1_bss_38458_Target *lbl_1_bss_38458;
 void fn_1_7099C(struct fn_1_7099C_Arg0 *arg0, Fn183D28Vec3 *arg1, u32 arg2, f32 arg3, f32 arg4) {
  u8 count;
  u32 v0;
@@ -3634,7 +3624,7 @@ void fn_1_7099C(struct fn_1_7099C_Arg0 *arg0, Fn183D28Vec3 *arg1, u32 arg2, f32 
  Fn183D28Vec3 loc_8;
  f32 z,y,x, r, c;
  f64 clamp;
- Obj_1_bss_38458_Target **slot;
+ AvModelArchive **slot;
  v0=arg0->unk_38;
  speed=fn_1_8652C(arg0->unk_18);
  if ((s32)arg2 != 0) {
@@ -3650,7 +3640,7 @@ void fn_1_7099C(struct fn_1_7099C_Arg0 *arg0, Fn183D28Vec3 *arg1, u32 arg2, f32 
  loc_14.kind=29;
  loc_14.owner=0xffff;
  /* Read the resource manager pointer once for this effect. */
- loc_14.model=*(u32 *)((*slot)->unk_8+EFFECT_MODEL(0x148, 320));
+ loc_14.model=(*slot)->entries[EFFECT_MODEL_41].model;
  {
   Fn183D28Vec3 init = {0.0f, 0.1f, 1.5f};
   loc_8 = init;
@@ -3733,7 +3723,7 @@ typedef struct Fn1_71024Work {
     f32 unk_28;
     f32 unk_2c;
     u8 pad_30[0x4];
-    u32 unk_34;
+    void *unk_34;
     u8 pad_38[0x4];
     Fn1_71024Vec pos;
     Fn1_71024Vec vel;
@@ -3767,9 +3757,9 @@ void fn_1_71024(Fn1_71024Car *car, Fn1_71024Vec *vel, u32 count, f32 scale) {
     work.unk_18 = car->unk_18;
     work.unk_0c = 0x22;
     if (fn_1_584AC() % 2) {
-        work.unk_34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(0x50, 456));
+        work.unk_34 = lbl_1_bss_38458->entries[EFFECT_MODEL_10].model;
     } else {
-        work.unk_34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(0x58, 504));
+        work.unk_34 = lbl_1_bss_38458->entries[EFFECT_MODEL_11].model;
     }
     work.pos.x = car->pos.x + fn_1_71024_jitter();
     work.pos.y = car->pos.y + fn_1_71024_jitter();
@@ -3831,7 +3821,7 @@ struct Fn1_714A8Work {
     f32 field_28;
     f32 field_2c;
     u8 pad_30[0x4];
-    u32 field_34;
+    void *field_34;
     u8 pad_38[0x4];
     f32 field_3c;
     f32 field_40;
@@ -3854,7 +3844,7 @@ void fn_1_714A8(struct Fn1_714A8Car *car, f32 *axis, u32 arg2, f32 size) {
     memset(&work, 0, sizeof(work));
     work.field_1a = 0xffff;
     work.field_0c = 0x16;
-    work.field_34 = *(u32 *)(lbl_1_bss_38458->unk_8 + EFFECT_MODEL(0x168, 160));
+    work.field_34 = lbl_1_bss_38458->entries[EFFECT_MODEL_45].model;
 
     work.field_3c = car->field_3c + (f64)(2.0 * ((fn_1_584AC() / 32767.0f) - 0.5));
     work.field_40 = car->field_40 + (f64)(2.0 * ((fn_1_584AC() / 32767.0f) - 0.5));

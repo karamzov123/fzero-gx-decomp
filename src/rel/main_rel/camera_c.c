@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "types.h"
+#include "game/scene_models.h"
 #include "dol/gxutil.h"
 #include "font.h"
 #include "dol/mathutil.h"
@@ -51,7 +52,6 @@ typedef struct { u8 r, g, b, a; } CamColor;
 
 #include "game/pad_state.h"
 extern u32 lbl_801A6CE0;
-extern u32 lbl_1_bss_38454;
 
 extern f32 lbl_8006D0E8(f32);
 extern void lbl_8006D5A4(CamVec *a, CamVec *b, CamVec *out, f32 t);
@@ -278,7 +278,7 @@ void fn_1_BFA0(void) {
         fn_80072558();
         fn_1_55FF0(lbl_1_bss_1040);
         if (lbl_801A6CE0 & 1) {
-            fn_1_55210((void *)(*(u32 *)(*(u32 *)(lbl_1_bss_38454 + 8) + 0x20)));
+            fn_1_55210(lbl_1_bss_38454->entries[4].model);
         }
     }
 }

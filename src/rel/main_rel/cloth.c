@@ -1,4 +1,5 @@
 #include "dol/av_model_archive.h"
+#include "game/scene_models.h"
 #include "rel/main_rel/objput_api.h"
 #include "dol/gxutil.h"
 #include "font.h"
@@ -54,9 +55,6 @@ typedef struct {
     u32 unk_28; u32 unk_2C;
 } Obj_1_bss_85250;
 
-typedef struct { u8 pad_0[0x20]; void *unk_20; } Obj_1_bss_38454_Sub;
-typedef struct { u8 pad_0[0x8]; Obj_1_bss_38454_Sub *unk_8; } Obj_1_bss_38454_Cloth;
-
 typedef struct Point1024C4 { u8 pad[0x10]; Vec3 pos; } Point1024C4;
 struct fn_1_101BC4_Copy12 { u32 a[3]; };
 struct Obj1024F8 { u8 pad_0[0x4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20; };
@@ -67,7 +65,6 @@ typedef struct { u8 pad_0[0x10]; fn_1_102750_Vec unk_10; } fn_1_102750_Camera;
 typedef Vec3 fn_1_102C08_Vec;
 
 #include "game/pad_state.h"
-extern Obj_1_bss_38454_Cloth *lbl_1_bss_38454;
 #include "game/game_main.h"
 
 extern u32 fn_1_435C(u32 value);
@@ -307,7 +304,7 @@ void fn_1_1018BC(void) {
     lbl_8006E0A4(&cam->unk_10);
     lbl_8006E14C(0.5f);
     fn_80072558();
-    fn_1_556B8(lbl_1_bss_38454->unk_8->unk_20);
+    fn_1_556B8(lbl_1_bss_38454->entries[4].model);
     lbl_8006DCA4();
     fn_80072558();
     fn_1_556B8(model);

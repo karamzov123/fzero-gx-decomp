@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_BG_FOR_H
 
 #include "types.h"
+#include "dol/av_model_archive.h"
 #include "game/vec3.h"
 #include "rel/main_rel/globals.h"
 #include "game/main_rel/phys_types.h"
@@ -23,11 +24,7 @@ void fn_8006F6A8(BgForMatrixAngles *angles);
 // functions or living in its .data block), layouts recovered from every access in the module.
 
 // lbl_1_bss_38454: .bss size 0x4, 3 refs from bg_for.c
-typedef struct {
-    u8 pad_0[0x8];
-    u32 unk_8;  // 15 loads, 0 stores
-} Obj_1_bss_38454_Target;
-extern Obj_1_bss_38454_Target *lbl_1_bss_38454;
+extern AvModelArchive *lbl_1_bss_38454;
 
 // lbl_1_data_3DDA8: .data size 0xC, 3 refs from bg_for.c (own data block)
 extern u8 lbl_1_data_3DDA8[0xC];

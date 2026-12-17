@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/scene_models.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
@@ -140,18 +141,6 @@ typedef struct {
     void *unk_24;
 } fn_1_9FA18_Model;
 
-typedef struct {
-    u8 pad_0[0x8];
-    struct {
-#if VERSION == VERSION_JPN
-        u8 pad_0[0x40];
-#else
-        u8 pad_0[0xA0];
-#endif
-        fn_1_9FA18_Model *unk_A0;
-    } *unk_8;
-} fn_1_9FA18_Obj38458;
-
 
 
 
@@ -212,7 +201,7 @@ void fn_1_9FA18(void) {
     fn_800720B0(0);
     fn_800728A8(1, 4, 1, 0);
     if (mgr->unk_E != 0) {
-        model = ((fn_1_9FA18_Obj38458 *)lbl_1_bss_38458)->unk_8->unk_A0;
+        model = (fn_1_9FA18_Model *)lbl_1_bss_38458->entries[EFFECT_MODEL_20].model;
         fn_80073778(model->unk_24, 0);
     }
     for (i = 0, off = 0; i < mgr->unk_E; off += 0x18, i++) {

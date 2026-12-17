@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "version.h"
+#include "game/scene_models.h"
 #include "rel/main_rel/camera_view.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
@@ -26,7 +27,7 @@ typedef struct ParticleDesc {
     f32 unk_28;
     f32 unk_2C;
     f32 unk_30;
-    u32 unk_34;
+    void *unk_34;
     u8 pad_38[4];
     Vec3 unk_3C;
     Vec3 unk_48;
@@ -168,7 +169,7 @@ void fn_1_D6C10(Vec3 *pos, f32 scale) {
             rise = 0.09;
             rise *= scale;
             speed = rise;
-            desc.unk_34 = *(u32 *)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(360, 360, 0xA0));
+            desc.unk_34 = lbl_1_bss_38458->entries[EFFECT_MODEL_45].model;
             n = 1;
             while (n != 0) {
                 desc.unk_3C = *pos;

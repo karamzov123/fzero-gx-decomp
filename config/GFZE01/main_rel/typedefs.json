@@ -296,5 +296,11 @@
  },
  "lbl_1_data_2BD54": {
   "type": "char *[111][6]"
+ },
+ "lbl_1_bss_38454": {
+  "type": "AvModelArchive *"
+ },
+ "lbl_1_bss_38458": {
+  "type": "AvModelArchive *"
  }
 }

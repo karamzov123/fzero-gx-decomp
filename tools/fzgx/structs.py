@@ -374,7 +374,8 @@ CTYPE_WIDTH = {"u8": 1, "s8": 1, "char": 1, "u16": 2, "s16": 2, "u32": 4, "s32":
 
 # hand-owned types a typedefs.json `"type"` may name -> the header that defines them
 OWNED_HEADERS = {"GamePad": "game/pad.h", "SoundStreams": "game/sound_streams.h", "RaceSelect": "game/race_select.h",
-                 "PadPortAxes": "game/pad_state.h", "LightDef": "game/light.h"}
+                 "PadPortAxes": "game/pad_state.h", "LightDef": "game/light.h",
+                 "AvModelArchive": "dol/av_model_archive.h"}
 
 
 def _include_shared_types(out: List[str]) -> List[str]:

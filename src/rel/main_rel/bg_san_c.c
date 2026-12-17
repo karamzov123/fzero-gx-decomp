@@ -1,4 +1,5 @@
 #include "version.h"
+#include "game/scene_models.h"
 #include "rel/main_rel/frustum.h"
 #include "rel/main_rel/camera_view.h"
 #include "dolphin/gx/GXFunc.h"
@@ -399,16 +400,6 @@ typedef struct DB53CTexHolder {
     void *tex;
 } DB53CTexHolder;
 
-typedef struct DB53CScene {
-    u8 pad_0[VERSION_SELECT(0x1C0, 0x1C0, 0x130)];
-    DB53CTexHolder *holder;
-} DB53CScene;
-
-typedef struct DB53CRoot {
-    u8 pad_0[0x8];
-    DB53CScene *scene;
-} DB53CRoot;
-
 
 s32 lbl_1_data_3DC70 = -1;
 #include "mathutil_data.h"
@@ -451,7 +442,7 @@ void fn_1_DB53C(void *arg0, f32 arg1) {
     ctx = *(void **)((u8 *)arg0 + 8);
     group = (DB53CGroup *)lbl_1_data_2A7E0.unk_3C;
     item = group->items;
-    tex = ((DB53CRoot *)lbl_1_bss_38458)->scene->holder->tex;
+    tex = ((DB53CTexHolder *)lbl_1_bss_38458->entries[EFFECT_MODEL_56].model)->tex;
 
     lbl_8006DCA4();
     u_gxutil_upload_some_mtx(lbl_801A6D00->mtxA, 0);

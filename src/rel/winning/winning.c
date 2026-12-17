@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "game/scene_models.h"
 #include "game/name_tables.h"
 #include "game/rel_module.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -194,16 +195,6 @@ typedef struct StageData {
     StageInfo *info;
 } StageData;
 
-typedef struct StageModel {
-    u32 model;
-    u32 unk_4;
-} StageModel;
-
-typedef struct StageModelList {
-    u8 pad_0[0x8];
-    StageModel *models;
-} StageModelList;
-
 typedef struct WinningScene {
     char *name;
     void (*init)(void);
@@ -250,7 +241,6 @@ extern u8 lbl_1_bss_25E98;
 extern InputStatus lbl_1_bss_5138;
 extern WinEntry lbl_1_bss_525C;
 #include "game/sound_streams.h"
-extern StageModelList *lbl_1_bss_38458;
 extern s16 lbl_1_bss_960;
 extern s16 lbl_1_bss_962;
 extern s16 lbl_1_bss_964;
@@ -357,7 +347,7 @@ extern void fn_1_FA01C(void);
 extern s32 fn_1_FA088(void);
 extern void fn_1_FA0A0(void);
 extern void fn_1_106EB0(void);
-extern void fn_1_129D9C(void *, Vec3 *, u32, u32, u32, u32, u32, f32);
+extern void fn_1_129D9C(void *, Vec3 *, u8 *, void *, u8, u8, u8, f32);
 extern s16 fn_1_12C710(s32);
 extern s16 fn_1_12C7B8(s32);
 extern s16 fn_1_12C930(s16);
@@ -1737,7 +1727,7 @@ void fn_15_2D74(void) {
         lbl_8006D7DC(&lbl_15_bss_9C[i]->unk_A8);
         lbl_8006DFC4(motion + 0x214);
         lbl_8006DB74(mtx);
-        fn_1_129D9C(mtx, &pos, 0, lbl_1_bss_38458->models[table[lbl_15_bss_2C->order[i]]].model, 0, 0, 1, scale);
+        fn_1_129D9C(mtx, &pos, 0, lbl_1_bss_38458->entries[table[lbl_15_bss_2C->order[i]]].model, 0, 0, 1, scale);
     }
 }
 /* fzgx:end fn_15_2D74 */

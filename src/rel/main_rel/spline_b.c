@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "types.h"
+#include "game/scene_models.h"
 #include "rel/main_rel/frustum.h"
 #include "rel/main_rel/camera_view.h"
 #include "dolphin/gx/GXFunc.h"
@@ -99,11 +100,6 @@ typedef struct {
 } NodeTarget;
 
 typedef struct {
-    u8 pad[VERSION_SELECT(0xA0, 0xA0, 0x40)];
-    NodeTarget *unk_A0;
-} NodeContainer;
-
-typedef struct {
     u32 unk_0;
     u32 unk_4;
     u32 unk_8;
@@ -116,7 +112,6 @@ void fn_1_F5B88(Obj_1_data_2A7E0_At3C *arg0_in) {
     SplineBState *arg0 = (SplineBState *)arg0_in;
     s32 i;
     SplineNode *node;
-    NodeContainer *c;
     NodeTarget *target;
 
     if ((u32)fn_1_58C4() < 2) {
@@ -128,8 +123,7 @@ void fn_1_F5B88(Obj_1_data_2A7E0_At3C *arg0_in) {
 
     arg0->unk_C = 0.0f;
     node = arg0->nodes;
-    c = (NodeContainer *)lbl_1_bss_38458->unk_8;
-    target = c->unk_A0;
+    target = (NodeTarget *)lbl_1_bss_38458->entries[EFFECT_MODEL_20].model;
     arg0->unk_0 = target->unk_24;
     arg0->unk_4 = target->unk_24;
 

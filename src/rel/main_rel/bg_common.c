@@ -52,18 +52,11 @@ extern ClothBoxFace lbl_1_data_3F28C[6];
 extern ClothBoxVertex lbl_1_data_3F2EC[8];
 
 /* GFZJ01 ships its own build of this file: the source is nine lines shorter before the
-   debug calls below (their __LINE__ arguments), and the asset table behind
-   lbl_1_bss_38458->unk_8 lists other entries at the offsets used here. */
+   debug calls below (their __LINE__ arguments). */
 #if VERSION == VERSION_JPN
 #define BG_COMMON_LINE(usa) ((usa) - 9)
-#define BG_ASSET_A 64
-#define BG_ASSET_B 80
-#define BG_ASSET_C 0xe0
 #else
 #define BG_COMMON_LINE(usa) (usa)
-#define BG_ASSET_A 160
-#define BG_ASSET_B 184
-#define BG_ASSET_C 0xd8
 #endif
 
 typedef struct Sig_fn_1_9E598_Node Sig_fn_1_9E598_Node;
@@ -441,7 +434,8 @@ static inline f32 bg_common_vec_sq_len(const void *v)
 }
 
 void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
-    u32 v0, v1, v2, v3;
+    u32 v0, v1, v2;
+    u8 *v3;
     f32 v27, v25, v22, v21, v73, v4, v23, v28, v6, v29, v30, v20, v7, v5;
     f32 v11, v10, v12, v31, v14, v16;
     s32 v17;
@@ -460,7 +454,7 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
     Vec3f loc_8;
     s32 i;
     v2 = *(u32 *)(arg0);
-    v3 = *(u32 *)(lbl_1_bss_38458->unk_8 + BG_ASSET_A);
+    v3 = (u8 *)lbl_1_bss_38458->entries[EFFECT_MODEL_20].model;
     loc_14 = *(Vec3f *)((u8 *)arg0 + 44);
     if (((*(u32 *)((u8 *)arg0 + 8) >> 30) & 1) != 0) {
         v4 = *(f32 *)(v2 + 32);
@@ -585,7 +579,7 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
                 v63 = loc_20.z - 0.6f;
                 v5 = v62 * v63;
                 v65 = 0.4f;
-                v2 = *(u32 *)(lbl_1_bss_38458->unk_8 + BG_ASSET_B);
+                v2 = (u32)lbl_1_bss_38458->entries[EFFECT_MODEL_23].model;
                 v28 = v65 * (v6 * (1.0f + 2.0e1f * v5));
                 if (fn_1_54E34((void *)(v2 + 8), v28) != 0) {
                     lbl_8006DAEC();
@@ -602,7 +596,7 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
                     lbl_8006DB30();
                 }
             }
-            v2 = *(u32 *)(lbl_1_bss_38458->unk_8 + BG_ASSET_A);
+            v2 = (u32)lbl_1_bss_38458->entries[EFFECT_MODEL_20].model;
             if (loc_20.z > 0.85f) {
                 v71 = loc_20.z - 0.85f;
                 v72 = 1.0f;
@@ -703,7 +697,7 @@ void fn_1_103B00(BgTexObj *obj) {
     f32 v;
 
     s = obj->state;
-    fn_80073778(*(void **)(*(u8 **)(lbl_1_bss_38458->unk_8 + BG_ASSET_C) + 0x24), s.unk_C);
+    fn_80073778(*(void **)((u8 *)lbl_1_bss_38458->entries[EFFECT_MODEL_27].model + 0x24), s.unk_C);
 
     scale = 2.0f * lbl_1_bss_85290;
     v = (((u16)fn_1_584AC() / 32767.0f - 0.5) * CLAMP(scale, 0.0, 3.0));

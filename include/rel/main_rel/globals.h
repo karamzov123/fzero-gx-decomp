@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_GLOBALS_H
 
 #include "types.h"
+#include "dol/av_model_archive.h"
 #include "game/race_select.h"
 #include "game/pad.h"
 #include "font_callback.h"
@@ -531,11 +532,7 @@ extern Obj_1_bss_6D838_Target *lbl_1_bss_6D838;  // array of 0x620-byte records
 extern u8 lbl_1_bss_3C00;
 
 // lbl_1_bss_38458: .bss size 0x4, referenced by 43 functions, shape {'object': 62, 'pointer': 9}
-typedef struct {
-    u8 pad_0[0x8];
-    u32 unk_8;  // 58 loads, 0 stores
-} Obj_1_bss_38458_Target;
-extern Obj_1_bss_38458_Target *lbl_1_bss_38458;
+extern AvModelArchive *lbl_1_bss_38458;
 
 // lbl_1_bss_F68: .bss size 0x4, referenced by 42 functions, shape {'object': 140, 'pointer': 7}
 typedef struct {
