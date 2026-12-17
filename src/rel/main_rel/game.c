@@ -48,14 +48,6 @@ typedef struct {
     u8 pad_0[0x8];
     u32 unk_8;
 } Obj_1_bss_38458_Target;
-typedef struct {
-    void *unk_0;
-    void *unk_4;
-} Obj_1_bss_6EAD0_At0;
-typedef struct {
-    Obj_1_bss_6EAD0_At0 *unk_0;
-    u8 pad_4[0x704];
-} Obj_1_bss_6EAD0;
 
 /* _prologue */
 typedef struct Sig_ADXT_Pause_AdxSjdHandle Sig_ADXT_Pause_AdxSjdHandle;
@@ -1196,13 +1188,6 @@ struct Sig_ADXT_Stop_SJ_np_fn_1_34AC0 {
 
 
 /* sound_init */
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-    u8 pad_8[8];
-    u8 unk_10[0x4A248];
-    u8 unk_4A258[0x4A248];
-} InitObj;
 
 
 
@@ -1913,7 +1898,7 @@ typedef struct Fn41488Data {
     char *strings;
 } Fn41488Data;
 
-extern void ADXT_Pause(Sig_ADXT_Pause_ADXTHandle *, s32);
+extern void ADXT_Pause(struct ADXTHandle *, s32);
 extern void ADXT_Stop(void *);
 extern void ARQPostRequest(u8 *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u32 arg6, u32 arg7);
 extern u32 GXGetTexBufferSize(u32, u32, u32, u32, u32);
@@ -2234,8 +2219,8 @@ extern void fn_1_FCF74(void);
 extern void fn_80006E10(const char *path);
 extern u32 fn_800075AC(u32, u32, u32);
 extern u32 fn_80008F88(u32 start, u32 end);
-extern s32 ADXT_IsReadyPlayStart(struct Sig_fn_8004BD5C_fn_8004BD5C_Arg0 *);
-extern u32 ADXT_Create(int arg0, void* arg1, u32 size);
+extern s32 ADXT_IsReadyPlayStart(struct ADXTHandle *);
+extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
 extern void fn_80067344(int arg0, int arg1, u32 arg2, int arg3);
 extern void fn_8006CE1C(f32);
 extern void fn_8006E294(void *);
@@ -2246,7 +2231,7 @@ extern s32 ghost_test_record_flag0(s32 arg);
 extern u8 lbl_1_bss_17AC;
 extern u32 lbl_1_bss_38460[21];
 extern Obj_1_bss_6EAB4 lbl_1_bss_6EAB4;
-extern Obj_1_bss_6EAD0 lbl_1_bss_6EAD0;
+#include "game/sound_streams.h"
 typedef struct {
     u8 unk_0;
     u8 unk_1;
@@ -2426,7 +2411,7 @@ void fn_1_33A20(void);
 void start_countdown(u16 *timer);
 void fn_1_34AC0(s8 *arr, s8 start, s8 total, s32 mode);
 void fn_1_34E08(void);
-void sound_init(InitObj* obj);
+void sound_init(SoundStreams *obj);
 void fn_1_35124(void);
 void fn_1_3514C(void* arg0, int arg1);
 void fn_1_35174(void);
@@ -3824,11 +3809,11 @@ s32 fn_1_2DF98(void)
 
     if ((lbl_1_bss_6F316) != 0 && lbl_1_bss_25B84 != 0) {
         if (lbl_1_data_5B7C == 5) {
-            sound_bgm_play((void *)lbl_1_bss_6EAD0.unk_0->unk_0, 0x18);
+            sound_bgm_play(lbl_1_bss_6EAD0->bgm, 0x18);
         } else {
-            sound_bgm_play((void *)lbl_1_bss_6EAD0.unk_0->unk_0, 0x10);
+            sound_bgm_play(lbl_1_bss_6EAD0->bgm, 0x10);
         }
-        ADXT_Stop((void *)lbl_1_bss_6EAD0.unk_0->unk_4);
+        ADXT_Stop(lbl_1_bss_6EAD0->voice);
         lbl_1_bss_6F316 = 0;
         if (lbl_1_data_5B7C == 1) {
             saved = (void *)fn_1_435C( (u32)(lbl_1_bss_25B88));
@@ -5078,7 +5063,7 @@ void setting_gap(void)
             lbl_1_bss_3C30.unk_13F6--;
         }
         fn_1_4060();
-        sound_bgm_play(lbl_1_bss_6EAD0.unk_0->unk_0, 0x2D);
+        sound_bgm_play(lbl_1_bss_6EAD0->bgm, 0x2D);
 #if VERSION != VERSION_JPN
         lbl_1_bss_25E90 = 0;
     } else {
@@ -6596,16 +6581,16 @@ static inline void sound_slot_pick(s32 i)
     }
 }
 
-void sound_init(InitObj *obj)
+void sound_init(SoundStreams *obj)
 {
     s8 i;
 
     if (obj != NULL) {
-        if (obj->unk_0 == 0) {
-            obj->unk_0 = ADXT_Create(2, obj->unk_10, sizeof(obj->unk_10));
+        if (obj->bgm == 0) {
+            obj->bgm = ADXT_Create(2, obj->bgm_work, sizeof(obj->bgm_work));
         }
-        if (obj->unk_4 == 0) {
-            obj->unk_4 = ADXT_Create(2, obj->unk_4A258, sizeof(obj->unk_4A258));
+        if (obj->voice == 0) {
+            obj->voice = ADXT_Create(2, obj->voice_work, sizeof(obj->voice_work));
         }
     }
     fn_1_A2E24(0x10, 0xA0100000, 0x7F);
@@ -7091,7 +7076,7 @@ void fn_1_36330(void) {
     game_save_heap_free(heap);
     fn_1_435C(lbl_1_bss_25B88);
     sound_scene_begin();
-    lbl_1_bss_26C38 = fn_1_3F8C("sound_init", sound_init, lbl_1_bss_6EAD0.unk_0, 5);
+    lbl_1_bss_26C38 = fn_1_3F8C("sound_init", sound_init, lbl_1_bss_6EAD0, 5);
     fn_1_4010(lbl_1_bss_26C38, fn_1_3514C);
     fn_1_44A4();
     if (lbl_1_data_5B7C == 5) {
@@ -7792,7 +7777,7 @@ void fn_1_382C4(void) {
     fn_1_159478(2, 0, 1);
     fn_1_4310(-0x89);
     fn_1_3F5F8();
-    sound_bgm_play(lbl_1_bss_6EAD0.unk_0->unk_0, 0x2D);
+    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 0x2D);
     fn_1_A0C68();
     lbl_1_bss_8B5F0 = 0;
     lbl_1_bss_8B5F1 = 0;
@@ -8129,7 +8114,7 @@ void fn_1_38CF4(void) {
 /* fzgx:begin fn_1_3908C */
 void fn_1_3908C(void) {
     u32 v0;
-    Obj_1_bss_6EAD0_At0 *v1;
+    SoundStreams *v1;
     s32 t7;
     fn_1_435C(lbl_1_bss_25B88);
     fn_1_4310(-1);
@@ -8157,14 +8142,14 @@ default: {
     }
     if (lbl_1_bss_960 == 9 || (v0 & 0xFF) != 0) {
     lbl_1_bss_26C28 = 350;
-    sound_bgm_play(lbl_1_bss_6EAD0.unk_0->unk_0, 7);
+    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 7);
     } else {
-    sound_bgm_play(lbl_1_bss_6EAD0.unk_0->unk_0, 6);
+    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 6);
     }
     lbl_1_bss_3C30.unk_1474 = 0;
-    v1 = lbl_1_bss_6EAD0.unk_0;
+    v1 = lbl_1_bss_6EAD0;
     lbl_1_bss_381F5 = 1;
-    ADXT_Pause(v1->unk_0, 1);
+    ADXT_Pause(v1->bgm, 1);
     if (lbl_1_bss_3C30.unk_5 == 1) {
     fn_1_48004(187, 1);
     }
@@ -8183,7 +8168,7 @@ void fn_1_391F0(void)
     if (lbl_1_bss_6F31A != 0) {
         done = 1;
     } else {
-        done = ADXT_IsReadyPlayStart(lbl_1_bss_6EAD0.unk_0->unk_0);
+        done = ADXT_IsReadyPlayStart(lbl_1_bss_6EAD0->bgm);
     }
     if (done == 0 && (s8)lbl_1_bss_381F5 != 0) {
         return;
@@ -8202,7 +8187,7 @@ void fn_1_391F0(void)
             long_wait = 0;
             break;
         }
-        ADXT_Pause(lbl_1_bss_6EAD0.unk_0->unk_0, 0);
+        ADXT_Pause(lbl_1_bss_6EAD0->bgm, 0);
         fn_1_435C(lbl_1_bss_25B88);
         fn_1_4310(0);
         fn_1_435C(lbl_1_bss_25CA4);
@@ -8612,11 +8597,11 @@ void fn_1_3A330(void)
         fn_1_EB074(1);
         game_keep_goal_records();
         if (lbl_1_bss_3C30.unk_5 == 5) {
-            ADXT_Stop(lbl_1_bss_6EAD0.unk_0->unk_4);
+            ADXT_Stop(lbl_1_bss_6EAD0->voice);
             lbl_1_bss_6F317 = 0;
         } else if (lbl_1_bss_6F317 != 0) {
-            sound_bgm_play(lbl_1_bss_6EAD0.unk_0->unk_0, 0x27);
-            ADXT_Stop(lbl_1_bss_6EAD0.unk_0->unk_4);
+            sound_bgm_play(lbl_1_bss_6EAD0->bgm, 0x27);
+            ADXT_Stop(lbl_1_bss_6EAD0->voice);
             lbl_1_bss_6F317 = 0;
             lbl_1_bss_6F23C |= 1;
         }
@@ -9304,7 +9289,7 @@ void fn_1_3DDAC(void) {
     fn_1_435C( (lbl_1_bss_25B88));
     fn_1_4310(0x2c3);
 
-    sound_bgm_play(lbl_1_bss_6EAD0.unk_0->unk_0, 0x1e);
+    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 0x1e);
 }
 /* fzgx:end fn_1_3DDAC */
 

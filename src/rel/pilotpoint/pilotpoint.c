@@ -91,7 +91,7 @@ extern void *lbl_1_bss_71680;
 extern void *lbl_1_bss_71684[];
 extern void *lbl_1_bss_71688;
 extern void *lbl_1_bss_7168C;
-extern struct Sig_ADXT_Stop_ADXTHandle **lbl_1_bss_6EAD0;
+#include "game/sound_streams.h"
 
 
 extern u32 fn_1_7BA08(u32, u32, u32);
@@ -115,7 +115,7 @@ extern void fn_8006CE1C(f32);
 extern void fn_1_A8F78(void);
 extern u32 sound_scene_begin(void);
 extern void sound_scene_end(void);
-extern u32 sound_bgm_play(struct Sig_ADXT_Stop_ADXTHandle *, u32);
+extern u32 sound_bgm_play(void *, u32);
 extern void fn_1_3EF14(void *);
 extern u32 fn_1_12F1E8(u32);
 extern void fn_1_133DBC(void *);
@@ -657,7 +657,7 @@ void _prolog(void) {
     fn_1_A8F78();
     sound_scene_begin();
 
-    sound_bgm_play(*lbl_1_bss_6EAD0, 0x1F);
+    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 0x1F);
     fn_14_DC2C();
     fn_1_3EF14(buffer);
 }
@@ -3374,7 +3374,7 @@ void fn_14_7E04(void) {
     fn_1_435C(lbl_14_bss_20);
     lbl_14_data_2F48 = fn_1_3F8C("pilotpoint_garage_disp", (void (*)(void *))fn_14_7584, 0, 8);
     lbl_14_bss_92F8 = -1;
-    sound_bgm_play(*lbl_1_bss_6EAD0, 15);
+    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 15);
     lbl_14_bss_92C0 = 1;
     lbl_14_bss_92BC = 0;
     sound_se_play(0xA9072A00);
@@ -3621,7 +3621,7 @@ void fn_14_8600(void) {
     lbl_14_bss_92FC[(s16)n + 1].id = 0xFF;
     lbl_14_bss_92FC[(s16)n + 1].image = 0xFFFF;
 
-    sound_bgm_play(*lbl_1_bss_6EAD0, 29);
+    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 29);
 
     if (lbl_801A66B4 == 5) {
         fn_1_411A4(4);
@@ -4723,7 +4723,7 @@ void fn_14_BCF8(void) {
         fn_1_4F734(&pkt);
     }
     if (lbl_801A66C0 == 66.0) {
-        sound_bgm_play(*lbl_1_bss_6EAD0, 39);
+        sound_bgm_play(lbl_1_bss_6EAD0->bgm, 39);
     }
     fn_1_49410();
     fn_1_495FC();

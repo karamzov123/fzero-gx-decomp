@@ -170,14 +170,6 @@ typedef struct CarEntry {
     u8 pad_1C[4];
 } CarEntry;
 
-typedef struct AdxWork {
-    void *adxt0;
-    void *adxt1;
-    u8 pad_8[0x8];
-    u8 work0[0x4A248];
-    u8 work1[0x4A248];
-    u8 work2[0x3000];
-} AdxWork;
 
 typedef struct StageDst {
     u8 pad_0[0xC];
@@ -256,7 +248,7 @@ extern GamePad lbl_1_bss_9F8[4];
 extern u8 lbl_1_bss_25E98;
 extern InputStatus lbl_1_bss_5138;
 extern WinEntry lbl_1_bss_525C;
-extern AdxWork *lbl_1_bss_6EAD0;
+#include "game/sound_streams.h"
 extern StageModelList *lbl_1_bss_38458;
 extern u32 lbl_1_bss_6EAB4;
 extern s16 lbl_1_bss_960;
@@ -386,7 +378,7 @@ extern void StaffRollDisp(void);
 extern void fn_1_22E8C(WinCar *, CarParam *);
 extern void fn_80007AB4(GXColor *);
 extern void ADXT_SetOutVol(void *, s32);
-extern void *ADXT_Create(u32, void *, u32);
+extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
 extern void fn_80051E64(void *, void *, u32);
 extern void fn_800674FC(u32, u32, s16);
 extern void fn_80067898(u32);
@@ -1013,7 +1005,7 @@ void fn_15_FCC(void) {
     }
     fn_15_4568();
     fn_1_15B610();
-    ADXT_Pause(lbl_1_bss_6EAD0->adxt0, 0);
+    ADXT_Pause(lbl_1_bss_6EAD0->bgm, 0);
     fn_80067898(0xA91A0000);
     fn_80067898(0xA91A0200);
 }
@@ -1233,7 +1225,7 @@ void fn_15_11DC(void) {
             packet.alpha = packet.scale_y / 3.0f;
             fn_1_4F734(&packet);
             if (lbl_15_bss_18 == lbl_15_data_90.results_start + 60) {
-                ADXT_SetOutVol(lbl_1_bss_6EAD0->adxt1, 0);
+                ADXT_SetOutVol(lbl_1_bss_6EAD0->voice, 0);
                 fn_800674FC(VERSION_SELECT(3, 1, 3), 0xA0100000, 0x7F);
                 sound_se_play(0xA91A0600);
             }
@@ -1370,18 +1362,18 @@ void fn_15_1F28(u32 arg0, u32 arg1) {
     mathutil_mtxA_rotate_x(lbl_15_bss_94);
     lbl_8006E1B0(&lbl_15_bss_7C, &lbl_15_bss_88);
     fn_80074CF4(0.6f, 0.6f, 0.6f);
-    if (lbl_1_bss_6EAD0->adxt0 == NULL) {
-        lbl_1_bss_6EAD0->adxt0 = ADXT_Create(2, lbl_1_bss_6EAD0->work0, sizeof(lbl_1_bss_6EAD0->work0));
+    if (lbl_1_bss_6EAD0->bgm == NULL) {
+        lbl_1_bss_6EAD0->bgm = ADXT_Create(2, lbl_1_bss_6EAD0->bgm_work, sizeof(lbl_1_bss_6EAD0->bgm_work));
     }
-    if (lbl_1_bss_6EAD0->adxt1 == NULL) {
-        lbl_1_bss_6EAD0->adxt1 = ADXT_Create(2, lbl_1_bss_6EAD0->work1, sizeof(lbl_1_bss_6EAD0->work1));
+    if (lbl_1_bss_6EAD0->voice == NULL) {
+        lbl_1_bss_6EAD0->voice = ADXT_Create(2, lbl_1_bss_6EAD0->voice_work, sizeof(lbl_1_bss_6EAD0->voice_work));
     }
-    fn_80051E64(lbl_1_bss_6EAD0->adxt1, lbl_1_bss_6EAD0->work2, sizeof(lbl_1_bss_6EAD0->work2));
-    sound_bgm_play(lbl_1_bss_6EAD0->adxt0, 0x35);
-    ADXT_Pause(lbl_1_bss_6EAD0->adxt0, 1);
+    fn_80051E64(lbl_1_bss_6EAD0->voice, lbl_1_bss_6EAD0->unk_944A0, sizeof(lbl_1_bss_6EAD0->unk_944A0));
+    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 0x35);
+    ADXT_Pause(lbl_1_bss_6EAD0->bgm, 1);
     lbl_15_bss_98 = 0;
-    ADXT_SetOutVol(lbl_1_bss_6EAD0->adxt0, -0x50);
-    ADXT_SetOutVol(lbl_1_bss_6EAD0->adxt1, -0x50);
+    ADXT_SetOutVol(lbl_1_bss_6EAD0->bgm, -0x50);
+    ADXT_SetOutVol(lbl_1_bss_6EAD0->voice, -0x50);
     camera_set_state_flag(1);
     fn_1_5124(arg0, arg1);
     if (!(lbl_15_bss_14 & 1)) {
@@ -1451,8 +1443,8 @@ void WinningDisp(void) {
 /* fzgx:begin fn_15_236C */
 void fn_15_236C(u32 arg0, u32 arg1) {
     fn_1_469BC();
-    ADXT_Stop(lbl_1_bss_6EAD0->adxt0);
-    ADXT_Stop(lbl_1_bss_6EAD0->adxt1);
+    ADXT_Stop(lbl_1_bss_6EAD0->bgm);
+    ADXT_Stop(lbl_1_bss_6EAD0->voice);
     sound_scene_end();
     fn_15_2CF0();
     if (!(lbl_15_bss_14 & 0x80)) {
@@ -2224,13 +2216,13 @@ void fn_15_4124(void) {
             lbl_15_bss_98 += dir;
             switch (lbl_15_bss_98 % 3) {
             case 0:
-                sound_bgm_play(lbl_1_bss_6EAD0->adxt0, 0x11);
+                sound_bgm_play(lbl_1_bss_6EAD0->bgm, 0x11);
                 break;
             case 1:
-                sound_bgm_play(lbl_1_bss_6EAD0->adxt0, 0x35);
+                sound_bgm_play(lbl_1_bss_6EAD0->bgm, 0x35);
                 break;
             default:
-                sound_bgm_play(lbl_1_bss_6EAD0->adxt0, 0x42);
+                sound_bgm_play(lbl_1_bss_6EAD0->bgm, 0x42);
                 break;
             }
             break;

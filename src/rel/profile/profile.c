@@ -4197,14 +4197,11 @@ static void profile_list_pilots(void) {
 
 /* --- rel/profile/fn_16_B24.c --- */
 
-struct fn_16_B24_lbl_1_bss_6EAD0 {
-    u32 unk_0;
-};
 
 #include "rel/main_rel/task.h"
-extern struct fn_16_B24_lbl_1_bss_6EAD0 lbl_1_bss_6EAD0;
+#include "game/sound_streams.h"
 extern void ProfileMenuDisp(void *context);
-extern u32 sound_bgm_play(u32, u32);
+extern u32 sound_bgm_play(void *, u32);
 extern u32 lbl_16_bss_B0B4;
 
 void fn_16_B24(void) {
@@ -4224,7 +4221,7 @@ void fn_16_B24(void) {
     lbl_1_bss_8B614.unk_52 = 0;
     lbl_1_bss_8B614.unk_54 = 15;
     lbl_1_bss_8B614.unk_30 = 0;
-    sound_bgm_play(*(u32 *)(lbl_1_bss_6EAD0.unk_0), 32);
+    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 32);
 }
 
 /* --- rel/profile/fn_16_CAC.c --- */

@@ -3106,7 +3106,7 @@ typedef struct Fn198104Obj {
     u32 value_2C;
 } Fn198104Obj;
 
-extern void ADXT_Stop(u32 arg0);
+extern void ADXT_Stop(struct ADXTHandle *);
 extern void *camera_get_state_object(void);
 extern void camera_update_state(void *);
 extern u8 fn_15_5864(void);
@@ -3491,15 +3491,7 @@ s16 fn_1_98104(Fn198104Obj *obj);
 s32 fn_1_9818C(u32 arg0);
 
 /* lbl_1_bss_6EAD0 (sound/stcoli object, rel/main_rel/stcoli.h layout) */
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-} Obj_1_bss_6EAD0_At0;
-typedef struct {
-    Obj_1_bss_6EAD0_At0 *unk_0;
-    u8 pad_4[0x704];
-} Obj_1_bss_6EAD0;
-extern Obj_1_bss_6EAD0 lbl_1_bss_6EAD0;
+#include "game/sound_streams.h"
 
 /* TU B .bss 6E960..6EA00 */
 s32 lbl_1_bss_6E960 = 0;
@@ -7522,7 +7514,7 @@ void fn_1_97204(void *arg0, void *arg1) {
 
 void fn_1_9724C(void *rob) {
     if (fn_1_98104(rob) == 0) {
-        ADXT_Stop(lbl_1_bss_6EAD0.unk_0->unk_4);
+        ADXT_Stop(lbl_1_bss_6EAD0->voice);
     }
 }
 /* fzgx:end fn_1_9724C */
@@ -7550,7 +7542,7 @@ void fn_1_97288(struct fn_1_97288_Arg0 *arg0) {
             id = 0;
         }
         fn_1_4270C(arg0->obj, 0, arg0->motion = id);
-        ADXT_Stop(lbl_1_bss_6EAD0.unk_0->unk_4);
+        ADXT_Stop(lbl_1_bss_6EAD0->voice);
         if (strstr(arg0->name, "int_")) {
             sprintf(path, "snd/ahx/%s.ahx", arg0->name);
         } else if (strstr(arg0->name, lbl_1_data_20D00) || strstr(arg0->name, lbl_1_data_20C68)) {
@@ -7561,7 +7553,7 @@ void fn_1_97288(struct fn_1_97288_Arg0 *arg0) {
         } else {
             sprintf(path, "snd/ahx/%s.ahx", arg0->name);
         }
-        ADXT_StartFname((ADXTHandle *)lbl_1_bss_6EAD0.unk_0->unk_4, (u32)path);
+        ADXT_StartFname(lbl_1_bss_6EAD0->voice, (u32)path);
         arg0->start = 0;
         arg0->kind = arg0->prevKind = arg0->track[arg0->index].kind;
         arg0->count = 0;

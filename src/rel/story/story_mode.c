@@ -183,7 +183,7 @@ extern char lbl_1_bss_198[][0x40];
 extern u8 lbl_1_bss_8B3A0[];
 extern u8 lbl_1_bss_8B5F0;
 extern u8 lbl_1_bss_8B5F1;
-extern void **lbl_1_bss_6EAD0;
+#include "game/sound_streams.h"
 extern u16 lbl_1_data_414;
 extern u32 lbl_1_data_3D544[4];
 #include "game/game_main.h"
@@ -4761,7 +4761,7 @@ void fn_7_520(void) {
     lbl_7_data_12E78 = -1;
     lbl_7_bss_4 = 0;
     fn_1_4A00(1, 0x1E, lbl_7_bss_1C);
-    sound_bgm_play(*lbl_1_bss_6EAD0, 0x2E);
+    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 0x2E);
 }
 /* fzgx:end fn_7_520 */
 
@@ -5026,7 +5026,7 @@ void fn_7_FB4(void) {
     fn_80006E10("../");
     fn_1_465D0(fn_1_12D254(arg.unk_2, arg.unk_4), 1);
     sound_scene_begin();
-    sound_bgm_play(*lbl_1_bss_6EAD0, 0x2E);
+    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 0x2E);
     lbl_1_bss_8B5F0 = 0;
     lbl_1_bss_8B5F1 = 0;
 }

@@ -127,7 +127,7 @@ extern s16 lbl_1_bss_968;
 extern s16 lbl_1_bss_962;
 extern s16 lbl_1_bss_960;
 #include "game/system_cursor.h"
-extern u32 *lbl_1_bss_6EAD0;
+#include "game/sound_streams.h"
 extern u32 lbl_1_bss_6EAB4;
 #include "font.h"
 
@@ -155,7 +155,7 @@ extern void fn_1_154CC4(u32);
 extern void fn_1_411A4(u32);
 extern void fn_1_479F0(s16);
 extern void sound_scene_begin(void);
-extern void sound_bgm_play(u32, u32);
+extern void sound_bgm_play(void *, u32);
 extern void fn_1_48418(u32);
 extern void fn_1_159440(u32, u32);
 extern void fn_1_133DBC(void *);
@@ -483,7 +483,7 @@ void fn_13_BCC(void) {
     fn_1_411A4(1);
     fn_1_479F0(lbl_1_bss_960);
     sound_scene_begin();
-    sound_bgm_play(*lbl_1_bss_6EAD0, 0x2E);
+    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 0x2E);
     lbl_13_bss_48 = 0xF;
     fn_1_48418(2);
     fn_1_159440(2, 0);

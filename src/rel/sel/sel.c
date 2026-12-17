@@ -124,10 +124,6 @@ typedef struct {
 
 
 
-typedef struct {
-    void *a;
-    void *b;
-} SelADXT;
 
 typedef struct {
     s16 id;
@@ -146,7 +142,7 @@ extern s16 lbl_1_bss_96A;
 #include "game/story_progress.h"
 extern s16 lbl_1_bss_8CA26;
 extern u8 lbl_1_bss_8CA28;
-extern SelADXT *lbl_1_bss_6EAD0;
+#include "game/sound_streams.h"
 extern void *lbl_1_bss_7167C;
 extern void *lbl_1_bss_71680;
 extern void *lbl_1_bss_71684;
@@ -1483,7 +1479,7 @@ extern void fn_1_3F834(u8);
 extern void fn_1_3F844(u16);
 extern s16 lbl_1_bss_964;
 extern void fn_1_4A00(s32, u8, u32);
-extern u32 ADXT_Create(u32, void *, u32);
+extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
 extern void sound_bgm_play_new(void *, u32);
 extern void fn_1_12F1E8(s32);
 extern void SelModeDisp(void);
@@ -1998,10 +1994,10 @@ void _epilog(void) {
 
     if (lbl_1_bss_960 != 1 || lbl_1_bss_962 != 0x10) {
         if (lbl_1_bss_6EAD0 != 0) {
-            ADXT_SetOutVol(lbl_1_bss_6EAD0->a, -999);
-            ADXT_SetOutVol(lbl_1_bss_6EAD0->b, -999);
-            ADXT_Stop(lbl_1_bss_6EAD0->a);
-            ADXT_Stop(lbl_1_bss_6EAD0->b);
+            ADXT_SetOutVol(lbl_1_bss_6EAD0->bgm, -999);
+            ADXT_SetOutVol(lbl_1_bss_6EAD0->voice, -999);
+            ADXT_Stop(lbl_1_bss_6EAD0->bgm);
+            ADXT_Stop(lbl_1_bss_6EAD0->voice);
         }
     }
 
@@ -2226,12 +2222,12 @@ void fn_10_12D8(void) {
     lbl_10_bss_51744 = 0;
     if (audio != 0) {
         if (*(u32 *)audio == 0) {
-            *(u32 *)((u8 *)lbl_1_bss_6EAD0) = ADXT_Create(2, audio + 0x10, 0x25124);
+            lbl_1_bss_6EAD0->bgm = ADXT_Create(2, audio + 0x10, 0x25124);
         }
-        if (*(u32 *)(((u8 *)lbl_1_bss_6EAD0) + 4) == 0) {
-            *(u32 *)(((u8 *)lbl_1_bss_6EAD0) + 4) = ADXT_Create(2, ((u8 *)lbl_1_bss_6EAD0) + 0x4A258, 0x25124);
+        if (lbl_1_bss_6EAD0->voice == 0) {
+            lbl_1_bss_6EAD0->voice = ADXT_Create(2, lbl_1_bss_6EAD0->voice_work, 0x25124);
         }
-        sound_bgm_play_new( (void *)(*(u32 *)(lbl_1_bss_6EAD0)), 45);
+        sound_bgm_play_new(lbl_1_bss_6EAD0->bgm, 45);
     }
     flags = lbl_1_bss_8B3A0.unk_94;
     lbl_1_bss_8B3A0.unk_94 = flags & 0xFFBFFFFF;
@@ -2527,7 +2523,7 @@ void fn_10_1F9C(void) {
     lbl_1_bss_8B5F0 = 0;
     lbl_1_bss_8B5F1 = 0;
     lbl_10_bss_51754 = 1;
-    sound_bgm_play_new( (ADXTHandle *)((*(ADXTHandle * * (*)[])&lbl_1_bss_6EAD0)[0][0]), 0x2D);
+    sound_bgm_play_new(lbl_1_bss_6EAD0->bgm, 0x2D);
     lbl_10_bss_5174C = 0;
 }
 /* fzgx:end fn_10_1F9C */
@@ -5248,7 +5244,7 @@ void fn_10_8538(void) {
     fn_1_12F1E8(900);
     lbl_1_bss_8B3A0.unk_A4->unk_19 = 0;
     lbl_10_bss_14 = -1;
-    sound_bgm_play_new(lbl_1_bss_6EAD0->a, 0x1F);
+    sound_bgm_play_new(lbl_1_bss_6EAD0->bgm, 0x1F);
     lbl_10_bss_55600 = 180;
     lbl_10_bss_55601 = 0;
 }
@@ -5346,7 +5342,7 @@ void fn_10_8800(void) {
         fn_1_426C(lbl_10_bss_51740);
         lbl_10_bss_51740 = -1;
     }
-    sound_bgm_play_new( (void *)(*((u32 *)lbl_1_bss_6EAD0)), 0x2d);
+    sound_bgm_play_new(lbl_1_bss_6EAD0->bgm, 0x2d);
 }
 /* fzgx:end fn_10_8800 */
 
@@ -5364,7 +5360,7 @@ void fn_10_8870(void) {
     fn_1_12F1E8(lab_t0);
     (((SelCtl *)&lbl_1_bss_8B3A0.unk_0)->unk_a4)[0x19] = 0;
     lbl_10_bss_14 = (-1);
-    sound_bgm_play_new( (Sig_ADXT_Stop_ADXTHandle *)(*(*(Sig_ADXT_Stop_ADXTHandle ** *)((u32 * *)&lbl_1_bss_6EAD0))), 0x1f);
+    sound_bgm_play_new(lbl_1_bss_6EAD0->bgm, 0x1f);
     fn_1_47F74(2);
 }
 /* fzgx:end fn_10_8870 */
@@ -5518,7 +5514,7 @@ void fn_10_8DFC(void) {
         fn_1_435C((void *)(lbl_10_bss_49384));
         lbl_10_data_7B0 = fn_1_3F8C("memcard_load_calc", (TaskCallback)memcard_load_calc, &lbl_10_bss_55604, 8);
     }
-    sound_bgm_play_new(lbl_1_bss_6EAD0->a, 3);
+    sound_bgm_play_new(lbl_1_bss_6EAD0->bgm, 3);
     lbl_1_bss_8B3A0.unk_A4->unk_20 = 0x4F;
 }
 /* fzgx:end fn_10_8DFC */

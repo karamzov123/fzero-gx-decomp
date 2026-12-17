@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_GAME_H
 
 #include "types.h"
+#include "game/sound_streams.h"
 #include "game/pad.h"
 #include "rel/main_rel/globals.h"
 
@@ -12,21 +13,7 @@
 extern u8 lbl_1_bss_5480[0x20700];
 
 // lbl_1_bss_6EAD0: .bss size 0x708, 6 refs from game.c
-#ifndef FZGX_TYPEDEF_Obj_1_bss_6EAD0_At0
-#define FZGX_TYPEDEF_Obj_1_bss_6EAD0_At0
-typedef struct {
-    u32 unk_0;  // 23 loads, 0 stores
-    u32 unk_4;  // 9 loads, 0 stores
-} Obj_1_bss_6EAD0_At0;
-#endif
-#ifndef FZGX_TYPEDEF_Obj_1_bss_6EAD0
-#define FZGX_TYPEDEF_Obj_1_bss_6EAD0
-typedef struct {
-    Obj_1_bss_6EAD0_At0 *unk_0;  // 34 loads, 0 stores
-    u8 pad_4[0x704];
-} Obj_1_bss_6EAD0;
-#endif
-extern Obj_1_bss_6EAD0 lbl_1_bss_6EAD0;
+extern SoundStreams *lbl_1_bss_6EAD0;
 
 // lbl_1_bss_3C12: .bss size 0xA, 6 refs from game.c
 typedef struct {

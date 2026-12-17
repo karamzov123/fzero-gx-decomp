@@ -2208,7 +2208,7 @@ void fn_3_11FF0(void) {
     u32 packed;
 
     fn_1_4A00(1, 15, (void *)lbl_3_bss_7EDD8.unk_4);
-    sound_bgm_play_new((void *)lbl_1_bss_6EAD0.unk_0->unk_0, 8);
+    sound_bgm_play_new(lbl_1_bss_6EAD0->bgm, 8);
     fn_80008BA8(&lbl_3_bss_7EE40, &CUR, sizeof(PasteSlot));
     fn_80008BA8(&lbl_3_bss_87040, &CUR, sizeof(PasteSlot));
     lbl_3_bss_9F640.view.a = pos;

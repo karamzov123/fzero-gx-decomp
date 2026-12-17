@@ -102,19 +102,11 @@ extern u8 lbl_1_bss_6F243;
 // lbl_1_bss_6EAD0: .bss size 0x708, 2 refs from live_camera.c
 #ifndef FZGX_TYPEDEF_Obj_1_bss_6EAD0_At0
 #define FZGX_TYPEDEF_Obj_1_bss_6EAD0_At0
-typedef struct {
-    u32 unk_0;  // 23 loads, 0 stores
-    u32 unk_4;  // 9 loads, 0 stores
-} Obj_1_bss_6EAD0_At0;
 #endif
 #ifndef FZGX_TYPEDEF_Obj_1_bss_6EAD0
 #define FZGX_TYPEDEF_Obj_1_bss_6EAD0
-typedef struct {
-    Obj_1_bss_6EAD0_At0 *unk_0;  // 34 loads, 0 stores
-    u8 pad_4[0x704];
-} Obj_1_bss_6EAD0;
 #endif
-extern Obj_1_bss_6EAD0 lbl_1_bss_6EAD0;
+#include "game/sound_streams.h"
 
 // lbl_1_bss_115C: .bss size 0x1, 2 refs from live_camera.c
 
@@ -1665,19 +1657,19 @@ void fn_1_E174(f32 arg0) {
             } else {
                 switch (lbl_1_data_4500 - 41) {
                 case 0:
-                    sound_bgm_play((void *)*(u32 *)(*(u32 *)&lbl_1_bss_6EAD0), 38);
+                    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 38);
                     fn_1_A1CE8(lbl_1_data_4500 & 0xFF);
                     break;
                 case 1:
-                    sound_bgm_play((void *)*(u32 *)(*(u32 *)&lbl_1_bss_6EAD0), 44);
+                    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 44);
                     fn_1_A1CE8((lbl_1_data_4500 + 1) & 0xFF);
                     break;
                 case 2:
-                    sound_bgm_play((void *)*(u32 *)(*(u32 *)&lbl_1_bss_6EAD0), 43);
+                    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 43);
                     fn_1_A1CE8((lbl_1_data_4500 + 1) & 0xFF);
                     break;
                 default:
-                    sound_bgm_play((void *)*(u32 *)(*(u32 *)&lbl_1_bss_6EAD0), 38);
+                    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 38);
                     fn_1_A1CE8(lbl_1_data_4500 & 0xFF);
                 }
             }
@@ -1726,16 +1718,16 @@ void fn_1_E174(f32 arg0) {
             } else {
                 switch (next - 41) {
                 case 0:
-                    sound_bgm_play((void *)*(u32 *)(*(u32 *)&lbl_1_bss_6EAD0), 38);
+                    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 38);
                     break;
                 case 1:
-                    sound_bgm_play((void *)*(u32 *)(*(u32 *)&lbl_1_bss_6EAD0), 44);
+                    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 44);
                     break;
                 case 2:
-                    sound_bgm_play((void *)*(u32 *)(*(u32 *)&lbl_1_bss_6EAD0), 43);
+                    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 43);
                     break;
                 default:
-                    sound_bgm_play((void *)*(u32 *)(*(u32 *)&lbl_1_bss_6EAD0), 38);
+                    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 38);
                 }
             }
         }
@@ -1951,8 +1943,7 @@ u32 fn_1_EBE4(struct fn_1_EBE4_Arg0 *arg0, s32 arg1, u32 arg2, f32 arg3) {
     if ((lbl_1_data_4500) != 42) {
     lbl_1_data_4500 = 42;
     }
-    v6 = *(u32 *)(*(u32 *)&lbl_1_bss_6EAD0);
-    t3 = sound_bgm_play((void *)v6, 1);
+    t3 = sound_bgm_play(lbl_1_bss_6EAD0->bgm, 1);
     v6 = t3;
     v6 = (lbl_1_data_4500 & 0xFF);
     t4 = fn_1_A1CE8(v6);

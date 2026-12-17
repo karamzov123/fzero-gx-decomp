@@ -150,8 +150,7 @@ extern u32 lbl_1_bss_6F23C;
 #include "game/story_progress.h"
 extern u8 lbl_1_bss_8B3A0[];
 // lbl_1_bss_6EAD0: .bss size 0x708, 6 refs from game.c (its first word is used here)
-typedef struct { u32 unk_0; u32 unk_4; } SoundHandles;
-extern SoundHandles *lbl_1_bss_6EAD0;
+#include "game/sound_streams.h"
 typedef struct { u32 unk_0; u8 pad_4[0xE]; } SoundFlags;
 extern SoundFlags lbl_1_bss_6EAB4;
 
@@ -1138,11 +1137,11 @@ for(i=first;i<=end;i++) {
         break;
     }
     case 22: {
-        u32 handle;
+        void *handle;
         s32 op, extra, value;
         extra=arg1->unk_C;op=arg1->unk_4;value=arg1->unk_8;
-        if(extra==0) handle=lbl_1_bss_6EAD0->unk_0;
-        else handle=lbl_1_bss_6EAD0->unk_4;
+        if(extra==0) handle=lbl_1_bss_6EAD0->bgm;
+        else handle=lbl_1_bss_6EAD0->voice;
         switch(op) {
         case 0:
 #if VERSION != VERSION_JPN
@@ -1154,7 +1153,7 @@ for(i=first;i<=end;i++) {
 #if VERSION != VERSION_JPN
             if(!lbl_7_bss_198C && !fn_1_3F1AC())
 #endif
-                sound_bgm_play((void *)handle,(u8)value);
+                sound_bgm_play(handle,(u8)value);
             break;
         case 2: lbl_1_bss_6EAB4.unk_0|=value;break;
         }

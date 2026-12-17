@@ -93,7 +93,7 @@ extern u8 lbl_1_bss_7AC40[];
 extern s32 lbl_1_bss_7180C;
 extern u32 lbl_1_bss_7C850[3];
 extern TitleGameState lbl_1_bss_8B3A0;
-extern void **lbl_1_bss_6EAD0;
+#include "game/sound_streams.h"
 extern void (*lbl_1_bss_7167C)(void);
 extern void (*lbl_1_bss_71680)(void);
 extern void (*lbl_1_bss_71684)(void);
@@ -635,7 +635,7 @@ void fn_8_784(TitleDemoObj *obj) {
     lbl_8_bss_22C = -1;
     fn_1_5370(1, 0);
     obj->flags |= VERSION_SELECT(0x8208109, 0x8208109, 0x208109);
-    sound_bgm_play(*lbl_1_bss_6EAD0, 1);
+    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 1);
 }
 
 extern void fn_8_954(void);

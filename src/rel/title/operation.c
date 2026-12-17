@@ -122,7 +122,7 @@ typedef struct {
 extern u32 lbl_801A63C0;  /* random seed */
 extern u32 lbl_801A66C8;
 extern u32 lbl_1_data_3D544;
-extern void **lbl_1_bss_6EAD0;
+#include "game/sound_streams.h"
 extern OpView lbl_1_data_1E5C0;
 extern OpMotion lbl_1_bss_C70;
 extern u8 lbl_1_bss_CC0;
@@ -1512,7 +1512,7 @@ void fn_8_8E00(void) {
     lbl_1_data_3D544 |= 0x40000000;
     fn_1_D0D68(0);
     if (lbl_8_bss_3D4 > 3 && lbl_8_bss_2A8 == 0) {
-        sound_bgm_play(*lbl_1_bss_6EAD0, 0x34);
+        sound_bgm_play(lbl_1_bss_6EAD0->bgm, 0x34);
         lbl_8_bss_2A8 = 1;
     }
     {
@@ -2552,7 +2552,7 @@ void fn_8_BD08(void) {
         return;
     }
     if (lbl_8_bss_2C8 > 3 && lbl_8_bss_2A8 == 0) {
-        sound_bgm_play(*lbl_1_bss_6EAD0, 0x34);
+        sound_bgm_play(lbl_1_bss_6EAD0->bgm, 0x34);
         lbl_8_bss_2A8 = 1;
     }
     count = lbl_8_data_9664;

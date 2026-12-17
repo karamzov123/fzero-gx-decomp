@@ -131,9 +131,6 @@ typedef struct MovieDisplay {
 
 
 
-typedef struct AdxHandleHolder {
-    void **unk_0;
-} AdxHandleHolder;
 
 #include "game/game_main.h"
 extern s16 lbl_1_bss_962;
@@ -146,7 +143,7 @@ extern MovieDisplay lbl_1_bss_58;
 #include "game/pad.h"
 extern GamePad lbl_1_bss_9F8[4];
 #include "game/pad_state.h"
-extern AdxHandleHolder lbl_1_bss_6EAD0;
+#include "game/sound_streams.h"
 extern u32 lbl_1_bss_6EAB4;
 extern u32 lbl_1_bss_7167C;
 extern u32 lbl_1_bss_71680;
@@ -694,7 +691,7 @@ void fn_5_7A0(void) {
 
     if (sMode != -2 && PAD_BIT(lbl_1_bss_D58.pressed.buttons, 9)) {
         fn_1_157940();
-        ADXT_Stop(*lbl_1_bss_6EAD0.unk_0);
+        ADXT_Stop(lbl_1_bss_6EAD0->bgm);
         fn_5_3C44();
     }
 
@@ -1227,8 +1224,8 @@ void movie_mpeg_play_main(void) {
             sBgmId = 49;
             sBgmSync = 1;
             sBgmMode = 4;
-            sound_bgm_play(*lbl_1_bss_6EAD0.unk_0, 49);
-            ADXT_Pause(*lbl_1_bss_6EAD0.unk_0, 1);
+            sound_bgm_play(lbl_1_bss_6EAD0->bgm, 49);
+            ADXT_Pause(lbl_1_bss_6EAD0->bgm, 1);
             sBgmWait = 0;
             break;
         case 7:
@@ -1373,7 +1370,7 @@ void movie_mpeg_play_main(void) {
             if (sFrame.frame >= lbl_1_bss_170(sPlayer) - sBgmWait / 2) {
                 lbl_1_bss_6EAB4 |= 1;
                 sound_stream_fade(1, sBgmFade);
-                sound_bgm_play(*lbl_1_bss_6EAD0.unk_0, (u8)sBgmId);
+                sound_bgm_play(lbl_1_bss_6EAD0->bgm, (u8)sBgmId);
                 sBgmMode = 0;
             }
         } else if (sBgmWait > 0) {
@@ -1383,14 +1380,14 @@ void movie_mpeg_play_main(void) {
             case 1:
                 lbl_1_bss_6EAB4 |= 1;
                 sound_stream_fade(1, sBgmFade);
-                sound_bgm_play(*lbl_1_bss_6EAD0.unk_0, (u8)sBgmId);
+                sound_bgm_play(lbl_1_bss_6EAD0->bgm, (u8)sBgmId);
                 break;
             case 3:
                 lbl_1_bss_6EAB4 |= 4;
                 sound_stream_fade(4, sBgmFade);
                 break;
             case 4:
-                ADXT_Pause(*lbl_1_bss_6EAD0.unk_0, 0);
+                ADXT_Pause(lbl_1_bss_6EAD0->bgm, 0);
                 break;
             }
             sBgmMode = 0;

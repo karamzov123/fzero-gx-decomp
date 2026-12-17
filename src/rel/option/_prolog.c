@@ -36,9 +36,6 @@ struct _prolog_lbl_1_bss_71684 {
 };
 
 /* _prolog */
-struct _prolog_lbl_1_bss_6EAD0 {
-    u32 unk_0;
-};
 
 /* _epilog */
 struct OptHandle {
@@ -46,10 +43,6 @@ struct OptHandle {
 };
 
 /* _epilog */
-struct OptSoundBank {
-    u32 unk_0;
-    u32 unk_4;
-};
 
 /* fn_4_9B0 */
 
@@ -255,7 +248,7 @@ typedef struct {
 /* fn_4_9B20 */
 
 
-extern void ADXT_Stop(u32);
+extern void ADXT_Stop(struct ADXTHandle *);
 extern void fn_1_1280(u32);
 extern void fn_1_133DBC(void);
 extern void fn_1_134AD4(void);
@@ -298,7 +291,7 @@ void fn_1_51678(FontDrawPacket* packet, u32 image, s16 x, s16 y, s16 width, s16 
 void fn_1_517EC(FontDrawPacket* packet, s16 x, s16 y, s16 width, s16 height, s16 texture_width, s16 texture_height);
 extern void fn_1_53BD8(void *, f32, f32, f32, f32, f32);
 extern void fn_1_53E40(void *, f32, f32, f32, f32, f32, char *);
-s32 sound_bgm_play_new(u32, s32);
+s32 sound_bgm_play_new(void *, s32);
 extern s8 fn_1_A5DC4(void);
 extern void fn_1_A6840(u32);
 extern void fn_1_AA6D8(u32, u32, void *);
@@ -326,8 +319,8 @@ extern void fn_1_F7A20(void);
 extern u32 fn_80007F70(GXColor *, GXColor *, u8, f32);
 extern GXColor fn_800081C8(GXColor, GXColor, f32);
 extern void GXSetTevColor(s32, GXColor);
-extern void ADXT_SetOutVol(u32, s32);
-extern u32 ADXT_Create(u32, u32, u32);
+extern void ADXT_SetOutVol(struct ADXTHandle *, s32);
+extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
 extern void fn_8006CD20(f32, f32);
 extern void fn_8006CD2C(f32 *, f32 *);
 extern void fn_8006CD50(void);
@@ -336,7 +329,7 @@ extern void fn_80072344(void);
 extern void fn_80072378(void);
 extern void fn_800746A8(u8, s32);
 extern struct fn_4_D7C_lbl_1_bss_6EAB4 lbl_1_bss_6EAB4;
-extern struct _prolog_lbl_1_bss_6EAD0 lbl_1_bss_6EAD0;
+#include "game/sound_streams.h"
 extern u32 lbl_1_bss_7167C;
 extern u32 lbl_1_bss_71680;
 extern struct _prolog_lbl_1_bss_71684 lbl_1_bss_71684;
@@ -1217,14 +1210,14 @@ void _prolog(void) {
     fn_1_479F0(3);
     fn_1_48418(2);
     fn_1_159440(2, 0);
-    if (lbl_1_bss_6EAD0.unk_0 != 0) {
-        if (*(u32 *)lbl_1_bss_6EAD0.unk_0 == 0) {
-            *(u32 *)lbl_1_bss_6EAD0.unk_0 = ADXT_Create(2, lbl_1_bss_6EAD0.unk_0 + 0x10, 0x25124);
+    if (lbl_1_bss_6EAD0 != 0) {
+        if (lbl_1_bss_6EAD0->bgm == 0) {
+            lbl_1_bss_6EAD0->bgm = ADXT_Create(2, lbl_1_bss_6EAD0->bgm_work, 0x25124);
         }
-        if (*(u32 *)(lbl_1_bss_6EAD0.unk_0 + 4) == 0) {
-            *(u32 *)(lbl_1_bss_6EAD0.unk_0 + 4) = ADXT_Create(2, lbl_1_bss_6EAD0.unk_0 + 0x4A258, 0x25124);
+        if (lbl_1_bss_6EAD0->voice == 0) {
+            lbl_1_bss_6EAD0->voice = ADXT_Create(2, lbl_1_bss_6EAD0->voice_work, 0x25124);
         }
-        sound_bgm_play_new(*(u32 *)lbl_1_bss_6EAD0.unk_0, 0x37);
+        sound_bgm_play_new(lbl_1_bss_6EAD0->bgm, 0x37);
     }
 }
 
@@ -1291,11 +1284,11 @@ void _epilog(void) {
     fn_1_41A8();
     fn_1_435C(((struct OptHandle *)&lbl_4_bss_8)->unk_0);
     fn_1_41A8();
-    if (lbl_1_bss_6EAD0.unk_0 != 0) {
-        ADXT_SetOutVol(((struct OptSoundBank *)lbl_1_bss_6EAD0.unk_0)->unk_0, -999);
-        ADXT_SetOutVol(((struct OptSoundBank *)lbl_1_bss_6EAD0.unk_0)->unk_4, -999);
-        ADXT_Stop(((struct OptSoundBank *)lbl_1_bss_6EAD0.unk_0)->unk_0);
-        ADXT_Stop(((struct OptSoundBank *)lbl_1_bss_6EAD0.unk_0)->unk_4);
+    if (lbl_1_bss_6EAD0 != 0) {
+        ADXT_SetOutVol(lbl_1_bss_6EAD0->bgm, -999);
+        ADXT_SetOutVol(lbl_1_bss_6EAD0->voice, -999);
+        ADXT_Stop(lbl_1_bss_6EAD0->bgm);
+        ADXT_Stop(lbl_1_bss_6EAD0->voice);
     }
 }
 

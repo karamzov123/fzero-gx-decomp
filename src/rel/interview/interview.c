@@ -93108,8 +93108,8 @@ void fn_17_6C8(void) {
             cam->target.x = actor->unk_A8.x;
         }
         lbl_1_bss_6EAB4 &= ~0x2C;
-        ADXT_SetOutVol((void *)lbl_1_bss_6EAD0->first, lbl_17_bss_D4);
-        ADXT_SetOutVol((void *)lbl_1_bss_6EAD0->second, lbl_17_bss_D6);
+        ADXT_SetOutVol(lbl_1_bss_6EAD0->bgm, lbl_17_bss_D4);
+        ADXT_SetOutVol(lbl_1_bss_6EAD0->voice, lbl_17_bss_D6);
         fn_1_4A00(1, 30, (void *)lbl_17_bss_18);
         return;
     }
@@ -93168,7 +93168,7 @@ void fn_17_9F8(void) {
 
     if (lbl_17_bss_58 & 1 && lbl_17_bss_5C < 4) {
         lbl_17_bss_58 |= 0x10000000;
-        ADXT_Stop((void *)lbl_1_bss_6EAD0->second);
+        ADXT_Stop(lbl_1_bss_6EAD0->voice);
         fn_1_4A00(0, 0x1e, (void *)lbl_17_bss_18);
         return;
     }
@@ -93176,7 +93176,7 @@ void fn_17_9F8(void) {
         lbl_17_bss_58 |= 0x10000000;
         lbl_1_bss_6EAB4 |= 0xa4;
         sound_stream_fade(4, 1);
-        ADXT_Stop((void *)lbl_1_bss_6EAD0->second);
+        ADXT_Stop(lbl_1_bss_6EAD0->voice);
         fn_1_4A00(0, 0x1e, (void *)lbl_17_bss_18);
         return;
     }
@@ -93539,7 +93539,7 @@ void fn_17_1798(void) {
             fn_1_154F88(0.2f);
         }
 #endif
-        ADXT_Stop((void *)lbl_1_bss_6EAD0->second);
+        ADXT_Stop(lbl_1_bss_6EAD0->voice);
     } else {
         lbl_17_bss_128 = 0;
     }
@@ -93562,7 +93562,7 @@ void fn_17_1798(void) {
         if (lbl_17_bss_D4 < -95) {
             lbl_17_bss_D4 = -95;
         }
-        ADXT_SetOutVol((void *)lbl_1_bss_6EAD0->first, lbl_17_bss_D4);
+        ADXT_SetOutVol(lbl_1_bss_6EAD0->bgm, lbl_17_bss_D4);
     }
     if (lbl_17_bss_1C == IV_UNPACK(lbl_17_data_63058.unk_C)) {
         if (lbl_17_bss_F8 < 2) {
@@ -93634,10 +93634,10 @@ void fn_17_1798(void) {
     if (lbl_17_bss_20 == IV_UNPACK(lbl_17_data_63058.unk_24)) {
         lbl_17_bss_5C = 9;
         fn_1_154F1C();
-        sound_bgm_play((void *)lbl_1_bss_6EAD0->first, 19);
+        sound_bgm_play(lbl_1_bss_6EAD0->bgm, 19);
         lbl_17_bss_D4 = -75;
         lbl_1_bss_6EAB4 &= ~4;
-        ADXT_SetOutVol((void *)lbl_1_bss_6EAD0->first, -75);
+        ADXT_SetOutVol(lbl_1_bss_6EAD0->bgm, -75);
         fn_17_74C0(&lbl_17_bss_60);
         fn_1_15B654();
     }
@@ -93645,7 +93645,7 @@ void fn_17_1798(void) {
     if (lbl_17_bss_20 == limit + 40 && lbl_17_bss_F8 != 3) {
         lbl_17_bss_D6 = -999;
         lbl_1_bss_6EAB4 &= ~0x20;
-        ADXT_SetOutVol((void *)lbl_1_bss_6EAD0->second, -999);
+        ADXT_SetOutVol(lbl_1_bss_6EAD0->voice, -999);
         fn_1_A2E24(VERSION_SELECT(3, 1, 3), 0xA0100000, 127);
         sound_se_play(0xA91A0600);
     }
@@ -93997,8 +93997,8 @@ extern void mathutil_mtxA_rotate_y(s16);
 extern u32 mathutil_mtxA_rotate_x(u32);
 extern void fn_80074CF4(f32,f32,f32);
 extern void camera_set_state_flag(u8);
-extern u32 ADXT_Create(u32,void *,u32);
-extern u32 fn_80051E64(u32,void *,u32);
+extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
+extern u32 fn_80051E64(void *,void *,u32);
 extern void sound_bgm_play(void *, u32);
 extern void ADXT_SetOutVol(void *, s32);
 extern void fn_1_154E4C(void);
@@ -94045,17 +94045,17 @@ void fn_17_2D5C(u32 arg0, u32 arg1) {
     fn_17_7F94();
     lbl_17_bss_D4 = -0x4B;
     lbl_17_bss_D6 = -0x14;
-    if (lbl_1_bss_6EAD0->first == 0) {
-        lbl_1_bss_6EAD0->first = ADXT_Create(2, (u8 *)lbl_1_bss_6EAD0 + 0x10, 0x4A248);
+    if (lbl_1_bss_6EAD0->bgm == 0) {
+        lbl_1_bss_6EAD0->bgm = ADXT_Create(2, lbl_1_bss_6EAD0->bgm_work, 0x4A248);
     }
-    if (lbl_1_bss_6EAD0->second == 0) {
-        lbl_1_bss_6EAD0->second = ADXT_Create(2, (u8 *)lbl_1_bss_6EAD0 + 0x4A258, 0x4A248);
+    if (lbl_1_bss_6EAD0->voice == 0) {
+        lbl_1_bss_6EAD0->voice = ADXT_Create(2, lbl_1_bss_6EAD0->voice_work, 0x4A248);
     }
-    fn_80051E64(lbl_1_bss_6EAD0->second, (u8 *)lbl_1_bss_6EAD0 + 0x944A0, 0x3000);
+    fn_80051E64(lbl_1_bss_6EAD0->voice, lbl_1_bss_6EAD0->unk_944A0, 0x3000);
     lbl_1_bss_6EAB4 &= 0xFFFFFFD3;
-    sound_bgm_play((void *)lbl_1_bss_6EAD0->first, 0x12);
-    ADXT_SetOutVol((void *)lbl_1_bss_6EAD0->first, lbl_17_bss_D4);
-    ADXT_SetOutVol((void *)lbl_1_bss_6EAD0->second, lbl_17_bss_D6);
+    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 0x12);
+    ADXT_SetOutVol(lbl_1_bss_6EAD0->bgm, lbl_17_bss_D4);
+    ADXT_SetOutVol(lbl_1_bss_6EAD0->voice, lbl_17_bss_D6);
     memset(&lbl_17_bss_60, 0, 0x74);
     fn_17_71C0(&lbl_17_bss_60);
     lbl_17_bss_60.unk_8 = owner->unk_5;
@@ -94146,7 +94146,7 @@ void InterviewDisp(void) {
 
 
 extern void ADXT_Stop(void *);
-extern void fn_80051E30(u32 value);
+extern void fn_80051E30(void *);
 extern void sound_scene_end(void);
 
 
@@ -94154,9 +94154,9 @@ extern void fn_1_41A8(void);
 extern void fn_1_410A0(void);
 
 void fn_17_3270(void *arg0, void *arg1) {
-    ADXT_Stop((void *)(lbl_1_bss_6EAD0->first));
-    ADXT_Stop((void *)(lbl_1_bss_6EAD0->second));
-    fn_80051E30(lbl_1_bss_6EAD0->second);
+    ADXT_Stop(lbl_1_bss_6EAD0->bgm);
+    ADXT_Stop(lbl_1_bss_6EAD0->voice);
+    fn_80051E30(lbl_1_bss_6EAD0->voice);
     sound_scene_end();
     fn_17_416C();
     fn_17_4858();
@@ -95102,7 +95102,7 @@ void fn_17_50F0(void) {
             if (lbl_17_bss_D4 > 0) {
                 lbl_17_bss_D4 = -999;
             }
-            ADXT_SetOutVol((void *)lbl_1_bss_6EAD0->first, lbl_17_bss_D4);
+            ADXT_SetOutVol(lbl_1_bss_6EAD0->bgm, lbl_17_bss_D4);
             break;
         case 7:
             lbl_17_bss_D6 += dir;
@@ -95112,7 +95112,7 @@ void fn_17_50F0(void) {
             if (lbl_17_bss_D6 > 0) {
                 lbl_17_bss_D6 = -999;
             }
-            ADXT_SetOutVol((void *)lbl_1_bss_6EAD0->second, lbl_17_bss_D6);
+            ADXT_SetOutVol(lbl_1_bss_6EAD0->voice, lbl_17_bss_D6);
             break;
         case 8:
             obj = lbl_17_bss_D8[1];
@@ -95128,7 +95128,7 @@ void fn_17_50F0(void) {
         lbl_17_bss_144--;
     }
     if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
-        ADXT_Stop((void *)lbl_1_bss_6EAD0->second);
+        ADXT_Stop(lbl_1_bss_6EAD0->voice);
         switch (lbl_17_bss_134 - 2) {
         case 2:
             obj = lbl_17_bss_D8[1];
@@ -95787,7 +95787,7 @@ void fn_17_6C30(Obj_17_bss_60 *entry) {
     fn_1_97204(lbl_17_bss_D8[1], buf);
     lbl_17_bss_D6 = -0x14;
     lbl_1_bss_6EAB4 &= ~0x2c;
-    ADXT_SetOutVol((void *)lbl_1_bss_6EAD0->second, -0x14);
+    ADXT_SetOutVol(lbl_1_bss_6EAD0->voice, -0x14);
 }
 
 // Builds event model names and starts the corresponding animation.
@@ -95829,7 +95829,7 @@ void fn_17_6D60(Obj_17_bss_60 *interview) {
     }
     lbl_17_bss_D6 = lbl_17_data_62C88[pilot];
     lbl_1_bss_6EAB4 &= ~0x2C;
-    ADXT_SetOutVol((void *)lbl_1_bss_6EAD0->second, lbl_17_data_62C88[pilot]);
+    ADXT_SetOutVol(lbl_1_bss_6EAD0->voice, lbl_17_data_62C88[pilot]);
 }
 
 
@@ -95871,7 +95871,7 @@ void fn_17_6F30(Obj_17_bss_60 *object) {
     lbl_17_bss_58 = flags;
     lbl_17_bss_D6 = -20;
     lbl_1_bss_6EAB4 &= -0x2d;
-    ADXT_SetOutVol((void *)lbl_1_bss_6EAD0->second, -20);
+    ADXT_SetOutVol(lbl_1_bss_6EAD0->voice, -20);
 }
 
 extern void fn_1_97204(void *, const char *);

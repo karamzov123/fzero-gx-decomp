@@ -603,7 +603,7 @@ void fn_3_BD30(void);
 
 /* ==== prologue ==== */
 extern void *lbl_1_bss_6D82C;
-extern void **lbl_1_bss_6EAD0; /* the sound state: its first word is the BGM stream handle */
+#include "game/sound_streams.h" /* the sound state: its first word is the BGM stream handle */
 
 extern s16 lbl_1_bss_96A;
 
@@ -1536,7 +1536,7 @@ void fn_3_14E4(void) {
     save_state = 0;
     save_previous_state = 0xff;
     save_frame = 0;
-    sound_bgm_play_new(*lbl_1_bss_6EAD0, 8);
+    sound_bgm_play_new(lbl_1_bss_6EAD0->bgm, 8);
     save_attempts = 0;
 }
 
@@ -2193,7 +2193,7 @@ void fn_3_3E58(void) {
     if (lbl_3_data_B8 == -1) {
         lbl_3_data_B8 = fn_1_3F8C("CustomizeTopDisp", (TaskCallback)CustomizeTopDisp, 0, 8);
     }
-    sound_bgm_play_new(*lbl_1_bss_6EAD0, 46);
+    sound_bgm_play_new(lbl_1_bss_6EAD0->bgm, 46);
     lbl_3_bss_120 = -1;
     fn_1_47F74(133);
     fn_1_47F74(161);
@@ -2653,7 +2653,7 @@ void fn_3_4F08(void) {
             fn_8006FDEC();
             lbl_3_data_B8 = fn_1_3F8C("CD_SaveNoSel", (TaskCallback)CD_SaveNoSel, 0, 8);
         }
-        sound_bgm_play_new(*lbl_1_bss_6EAD0, 8);
+        sound_bgm_play_new(lbl_1_bss_6EAD0->bgm, 8);
     }
     lbl_3_bss_120 = -1;
     lbl_3_bss_F0.unk_C = 0;
@@ -3072,7 +3072,7 @@ void fn_3_61B8(void) {
     lbl_3_bss_243A8 = 0;
     lbl_3_bss_120 = -1;
     fn_1_47F74(163);
-    sound_bgm_play_new(*lbl_1_bss_6EAD0, 15);
+    sound_bgm_play_new(lbl_1_bss_6EAD0->bgm, 15);
     fn_1_15BB34(&lbl_3_data_115C);
 }
 
