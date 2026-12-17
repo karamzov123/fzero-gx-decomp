@@ -288,6 +288,9 @@
  "lbl_1_bss_A88": {
   "type": "PadControl[4]"
  },
+ "lbl_1_bss_718C0": {
+  "type": "SaveRaceSelect *"
+ },
  "lbl_1_bss_718E0": {
   "type": "SaveData"
  },
