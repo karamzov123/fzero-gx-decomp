@@ -26,7 +26,7 @@ typedef struct DebugDraw {
     u8 pad_14[VERSION_SELECT(0x1C, 0xC, 4)];
 } DebugDraw;
 
-extern u32 *lbl_801A6D00;
+#include "mathutil_data.h"
 extern void fn_1_A714C(f32 *a, f32 *b, f32 *c, f32 *d);
 extern void fn_1_A7024(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
 extern void fn_800737E4(Mtx44 m, s32 type);
@@ -67,7 +67,7 @@ void fn_1_A9868(void) {
         fn_8006F1F0(&pos, &up, &at);
     }
     GXSetCurrentMtx(0);
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     lbl_8006DB30();
     C_MTXOrtho(proj, 0.0f, 480.0f, 0.0f, 640.0f, 0.0f, 90000.0f);
     fn_800737E4(proj, 1);

@@ -2074,10 +2074,10 @@ struct fn_1_638E8_Arg0 { u8 pad_0[8]; u32 unk_8; };
 struct fn_1_638E8_lbl_801A66CC { u32 unk_0; };
 
 /* fn_1_638E8 */
-struct fn_1_638E8_lbl_801A6D00_T {
-    u8 pad_0[0x3C]; f32 unk_3C; u8 pad_40[0xC]; f32 unk_4C;
-    u8 pad_50[0xC]; f32 unk_5C;
-};
+
+
+
+
 
 /* fn_1_64098 */
 typedef struct Fn164098Object {
@@ -2730,11 +2730,11 @@ extern u32 lbl_801A63C0;
 extern void *lbl_801A63D0;
 extern u32 lbl_801A66A0;
 extern struct fn_1_638E8_lbl_801A66CC lbl_801A66CC;
-extern void *lbl_801A6D00;
+#include "mathutil_data.h"
 extern void mathutil_mtxA_rotate_x(s16 value);
 extern void mathutil_mtxA_rotate_y(s16 value);
 extern void mathutil_mtxA_rotate_z(s16 value);
-extern void u_gxutil_upload_some_mtx(u32, u32);
+extern void u_gxutil_upload_some_mtx(void *matrix, s32 id);
 
 void fn_1_584D4(void);
 void Effect(void);
@@ -3925,7 +3925,7 @@ void fn_1_59B90(SelfObj *arg0) {
         lbl_8006D848(t);
         lbl_8006DFC4(&pos);
         fn_1_56000(1, 3, 0);
-        u_gxutil_upload_some_mtx((u32)lbl_801A6D00, 0);
+        u_gxutil_upload_some_mtx(lbl_801A6D00->mtxA, 0);
         fn_1_556B8(r);
         fn_1_56000(1, 3, 1);
     }
@@ -4205,7 +4205,7 @@ void fn_1_5A8DC(Arg_5A8DC *arg0) {
  s32 i;
  Effect_5A8DC *p;
  old = arg0->unk_3C;
- fn_1_8645C(arg0->unk_18, lbl_801A6D00);
+ fn_1_8645C(arg0->unk_18, lbl_801A6D00->mtxA);
  lbl_8006E1B0(&arg0->unk_94, &loc_20);
  lbl_8006E1F0(&loc_8, 0.0f, 0.0f, 1.0f);
  dx = loc_20.x-old.x;
@@ -4494,7 +4494,7 @@ void fn_1_5B450(Fn1_5B450Object *arg0) {
     s32 frame;
     f32 t;
 
-    fn_1_8645C(arg0->unk_18, lbl_801A6D00);
+    fn_1_8645C(arg0->unk_18, lbl_801A6D00->mtxA);
     lbl_8006E1B0((u8 *)arg0 + 0x94, (u8 *)arg0 + 0x3c);
 
     arg0->unk_58 += effect_rand_step();
@@ -6436,7 +6436,7 @@ void fn_1_60C88(Obj_60C88 *this)
     f32 tz, ty, tx;
 
     fn_1_862D4(this->s18, &v);
-    fn_1_8636C(this->s18, lbl_801A6D00);
+    fn_1_8636C(this->s18, lbl_801A6D00->mtxA);
 
     tx = v.x;
     ty = v.y;
@@ -6477,7 +6477,7 @@ void fn_1_60D54(u8 *arg0) {
     light.color.g = __OSf32tou8(g);
     light.color.b = __OSf32tou8(b);
     light.color.a = 0xff;
-    lbl_8006DC6C((u8 *)lbl_801A6D00 + 0x30);
+    lbl_8006DC6C(lbl_801A6D00->mtxB);
     {
         f32 z;
         f32 y;
@@ -6668,7 +6668,7 @@ void fn_1_61640(struct Fn1_61640Object *object) {
     f32 pz, py, px;
 
     fn_1_862D4(object->field_18, output);
-    fn_1_8636C(object->field_18, lbl_801A6D00);
+    fn_1_8636C(object->field_18, lbl_801A6D00->mtxA);
 
     px = output[0];
     py = output[1];
@@ -7026,7 +7026,7 @@ endalpha=(0.0f*lbl_8006D188((65536.0f*(*(s32 *)((u8 *)arg0+0x10)%(2*(s32)lbl_1_d
 fn_800724C8();
 fn_8007245C(0xa00);
 fn_80074918(1,7,0);
-GXLoadPosMtxImm(lbl_801A6D00,0);
+GXLoadPosMtxImm(lbl_801A6D00->mtxA,0);
 GXBegin(0x98,0,42);
 center=0.0f;
 for(i=0;i<=20;i++){
@@ -7095,15 +7095,15 @@ void fn_1_62794(void *arg0) {
         f32 hh = -0.5f;
         f32 t = hh * ((1)[loc_28]);
         hh = 0.5f;
-        ((f32 *)lbl_801A6D00)[0] = t;
-        ((f32 *)lbl_801A6D00)[2] = hh + (hh * ((2)[loc_28]));
-        ((f32 *)lbl_801A6D00)[5] = hh * ((3)[loc_28]);
-        ((f32 *)lbl_801A6D00)[6] = hh + (hh * ((4)[loc_28]));
+        lbl_801A6D00->mtxA[0][0] = t;
+        lbl_801A6D00->mtxA[0][2] = hh + (hh * ((2)[loc_28]));
+        lbl_801A6D00->mtxA[1][1] = hh * ((3)[loc_28]);
+        lbl_801A6D00->mtxA[1][2] = hh + (hh * ((4)[loc_28]));
     }
     lbl_8006DB74(loc_7C);
     lbl_8006DB30();
     lbl_8006DFD8(loc_7C);
-    GXLoadTexMtxImm(lbl_801A6D00, 30, 0);
+    GXLoadTexMtxImm(lbl_801A6D00->mtxA, 30, 0);
     lbl_8006DB30();
     zero = 0.0f;
     half = 0.5f;
@@ -7597,10 +7597,10 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
         loc_20.x = v18 * (*(f32 *)(v0 + 60) + *(f32 *)(v0 + 96));
         loc_20.y = v18 * (*(f32 *)(v0 + 64) + *(f32 *)(v0 + 100));
         loc_20.z = v18 * (*(f32 *)(v0 + 68) + *(f32 *)(v0 + 104));
-        v20 = v18 * (((struct fn_1_638E8_lbl_801A6D00_T *)lbl_801A6D00)->unk_3C + *(f32 *)(v19 + 12));
-        v21 = v18 * (((struct fn_1_638E8_lbl_801A6D00_T *)lbl_801A6D00)->unk_4C + *(f32 *)(v19 + 28));
-        v24 = v18 * (((struct fn_1_638E8_lbl_801A6D00_T *)lbl_801A6D00)->unk_5C + *(f32 *)(v19 + 44));
-        fn_8006F9A4(0.5f, (Vec3 *)v19, (Vec3 *)((u32)lbl_801A6D00 + 48), &loc_80);
+        v20 = v18 * (lbl_801A6D00->mtxB[0][3] + *(f32 *)(v19 + 12));
+        v21 = v18 * (lbl_801A6D00->mtxB[1][3] + *(f32 *)(v19 + 28));
+        v24 = v18 * (lbl_801A6D00->mtxB[2][3] + *(f32 *)(v19 + 44));
+        fn_8006F9A4(0.5f, (Vec3 *)v19, (Vec3 *)lbl_801A6D00->mtxB, &loc_80);
         loc_80.a[3] = v20;
         loc_80.a[7] = v21;
         loc_80.a[11] = v24;

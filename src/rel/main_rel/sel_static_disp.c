@@ -1503,7 +1503,7 @@ struct fn_1_131C08_Arg0 {
 
 
 extern s16 lbl_1_bss_96A;
-extern void *lbl_801A6D00;
+#include "mathutil_data.h"
 extern u32 mathutil_mtxA_rotate_x(u32);
 extern u32 mathutil_mtxA_rotate_y(u32);
 extern u8 fn_1_D66B8(u8);
@@ -1616,12 +1616,12 @@ s32 fn_1_131C08(struct fn_1_131C08_Arg0 *arg0, f32 arg1)
     mathutil_mtxA_rotate_x(0xEAAA);
     mathutil_mtxA_rotate_y((s16)lbl_1_bss_8E3C8[v12]);
     lbl_8006E14C(2.0f);
-    lbl_8006DB74((u8 *)lbl_801A6D00 + 0x60);
+    lbl_8006DB74(lbl_801A6D00->unk_60);
     lbl_8006DB74(matrix);
     if (v7 < 0x29) {
         model = (fn_1_568F8_Data *)((u8 *)arg0->unk_C + v7 * 0x440);
         if (!model) return 0;
-        lbl_8006DFE8((u8 *)lbl_801A6D00 + 0x60);
+        lbl_8006DFE8(lbl_801A6D00->unk_60);
         fn_80072558();
         if (v2 == 1) fn_1_13C134();
         fn_1_870BC(model, arg0->unk_14, model, 0, v6, 1.0f);
@@ -1637,7 +1637,7 @@ s32 fn_1_131C08(struct fn_1_131C08_Arg0 *arg0, f32 arg1)
         }
         entry += index * 0x81C0;
         if (!(*(u32 *)entry & 0x80000000)) return 0;
-        lbl_8006DFE8((u8 *)lbl_801A6D00 + 0x60);
+        lbl_8006DFE8(lbl_801A6D00->unk_60);
         fn_80072558();
         if (*(u32 *)entry & 0x40000000) {
             fn_1_151BDC(entry);

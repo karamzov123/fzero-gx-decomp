@@ -165,7 +165,7 @@ extern void fn_1_1030A4(BgAurLight *light);
 extern void fn_1_1030D4(BgAurLight *light, u32 arg);
 extern void fn_1_103264(BgAurLight *light, u32 arg);
 extern void *lbl_801A66CC;
-extern void *lbl_801A6D00;
+#include "mathutil_data.h"
 extern s16 lbl_8006D24C(f32 y, f32 x);
 extern void fn_8006E294(BgAurVec *pos);
 extern void mathutil_mtxA_rotate_z(s16 angle);
@@ -459,7 +459,7 @@ static void bg_aur_motes_update(BgAurMotes *motes) {
 
     lbl_8006DBAC(lbl_801A66CC);
     fn_8006E294(&last_camera);
-    lbl_8006DBAC((u8 *)lbl_801A6D00 + 0x30);
+    lbl_8006DBAC(lbl_801A6D00->mtxB);
     fn_8006E294(&camera);
     motes->camera_speed = lbl_8006D0B4(mathutil_sum_of_sq_3(camera.x - last_camera.x, camera.y - last_camera.y,
                                                             camera.z - last_camera.z));
@@ -588,7 +588,7 @@ static void bg_aur_motes_draw(BgAurMotes *motes) {
     fn_800724C8();
     fn_8007245C(0x2200);
     lbl_8006D758();
-    GXLoadPosMtxImm((const void *)lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
 
     color.r = 0;
     color.g = 0;
@@ -597,7 +597,7 @@ static void bg_aur_motes_draw(BgAurMotes *motes) {
     fn_800736C0(0, color);
     bg_aur_motes_flush();
 
-    lbl_8006DBAC((u8 *)lbl_801A6D00 + 0x30);
+    lbl_8006DBAC(lbl_801A6D00->mtxB);
     fn_8006E294(&corner);
     corner.x = bg_aur_mote_snap(corner.x);
     corner.y = bg_aur_mote_snap(corner.y);

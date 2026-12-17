@@ -50,7 +50,7 @@ s32 lbl_801A6D48;
 s32 lbl_801A6D44;
 AvMaterialCallback lbl_801A6D40;
 
-extern f32 (*lbl_801A6D00)[4]; /* mathutil's matrix A */
+#include "mathutil_data.h"
 extern f32 lbl_8019F008[7];    /* projection parameters */
 
 extern void GXInitTexObj(GXTexObj *obj, void *image, u16 width, u16 height, int format, int wrapS, int wrapT, u8 mipmap);
@@ -232,24 +232,24 @@ void fn_80074D88(AvMaterial *material, AvTevState *tev, AvTevInput *input) {
 
     if (lbl_801A6D54 != 0) {
         lbl_8006DAEC();
-        GXLoadTexMtxImm(lbl_801A6D00, 30, 0);
-        lbl_801A6D00[2][0] = 0.0f;
-        lbl_801A6D00[2][1] = 0.0f;
-        lbl_801A6D00[2][2] = 0.0f;
+        GXLoadTexMtxImm(lbl_801A6D00->mtxA, 30, 0);
+        lbl_801A6D00->mtxA[2][0] = 0.0f;
+        lbl_801A6D00->mtxA[2][1] = 0.0f;
+        lbl_801A6D00->mtxA[2][2] = 0.0f;
         mathutil_mtxA_set_translate_at(mathutilData->mtxA[0], 1.0f, 0.0f, 0.0f);
-        GXLoadTexMtxImm(lbl_801A6D00, 45, 0);
+        GXLoadTexMtxImm(lbl_801A6D00->mtxA, 45, 0);
         lbl_8006D758();
-        lbl_801A6D00[0][0] = 0.5f * -lbl_8019F008[1];
-        lbl_801A6D00[1][1] = 0.5f * lbl_8019F008[3];
-        lbl_801A6D00[0][2] = 0.5f;
-        lbl_801A6D00[1][2] = 0.5f;
-        GXLoadTexMtxImm(lbl_801A6D00, 76, 0);
+        lbl_801A6D00->mtxA[0][0] = 0.5f * -lbl_8019F008[1];
+        lbl_801A6D00->mtxA[1][1] = 0.5f * lbl_8019F008[3];
+        lbl_801A6D00->mtxA[0][2] = 0.5f;
+        lbl_801A6D00->mtxA[1][2] = 0.5f;
+        GXLoadTexMtxImm(lbl_801A6D00->mtxA, 76, 0);
         lbl_8006D758();
-        lbl_801A6D00[0][0] = 0.5f;
-        lbl_801A6D00[1][1] = 0.5f;
-        lbl_801A6D00[0][2] = 0.5f;
-        lbl_801A6D00[1][2] = 0.5f;
-        GXLoadTexMtxImm(lbl_801A6D00, 73, 0);
+        lbl_801A6D00->mtxA[0][0] = 0.5f;
+        lbl_801A6D00->mtxA[1][1] = 0.5f;
+        lbl_801A6D00->mtxA[0][2] = 0.5f;
+        lbl_801A6D00->mtxA[1][2] = 0.5f;
+        GXLoadTexMtxImm(lbl_801A6D00->mtxA, 73, 0);
         lbl_8006DB30();
         fn_80073778(&lbl_8019F158, tev->map);
         fn_800738E0(tev->indStage, tev->coord, tev->map);
@@ -651,31 +651,31 @@ void fn_80075D48(AvTevState *tev, AvTevInput *input) {
 
 static inline void LoadNormalMatrix(void) {
     lbl_8006DAEC();
-    lbl_801A6D00[0][3] = 0.0f;
-    lbl_801A6D00[1][3] = 0.0f;
-    lbl_801A6D00[2][3] = 0.0f;
-    GXLoadTexMtxImm(lbl_801A6D00, 30, 0);
+    lbl_801A6D00->mtxA[0][3] = 0.0f;
+    lbl_801A6D00->mtxA[1][3] = 0.0f;
+    lbl_801A6D00->mtxA[2][3] = 0.0f;
+    GXLoadTexMtxImm(lbl_801A6D00->mtxA, 30, 0);
     lbl_8006DB30();
     lbl_801A3220.normalMatrixLoaded = 1;
 }
 
 /* Maps a view direction in matrix A to sphere-map coordinates. */
 static inline void SetSphereRows(void) {
-    lbl_801A6D00[0][3] = 0.5f;
-    lbl_801A6D00[1][0] *= -1.0f;
-    lbl_801A6D00[1][1] *= -1.0f;
-    lbl_801A6D00[1][2] *= -1.0f;
-    lbl_801A6D00[1][3] = 0.5f;
-    lbl_801A6D00[2][0] = 0.0f;
-    lbl_801A6D00[2][1] = 0.0f;
-    lbl_801A6D00[2][2] = 0.0f;
-    lbl_801A6D00[2][3] = 1.0f;
+    lbl_801A6D00->mtxA[0][3] = 0.5f;
+    lbl_801A6D00->mtxA[1][0] *= -1.0f;
+    lbl_801A6D00->mtxA[1][1] *= -1.0f;
+    lbl_801A6D00->mtxA[1][2] *= -1.0f;
+    lbl_801A6D00->mtxA[1][3] = 0.5f;
+    lbl_801A6D00->mtxA[2][0] = 0.0f;
+    lbl_801A6D00->mtxA[2][1] = 0.0f;
+    lbl_801A6D00->mtxA[2][2] = 0.0f;
+    lbl_801A6D00->mtxA[2][3] = 1.0f;
     lbl_8006E14C(0.5f);
 }
 
 static inline void SetSphereMatrix(void) {
     SetSphereRows();
-    GXLoadTexMtxImm(lbl_801A6D00, 64, 0);
+    GXLoadTexMtxImm(lbl_801A6D00->mtxA, 64, 0);
     lbl_8006DB30();
 }
 
@@ -843,16 +843,16 @@ void fn_80076790(void) {
     fn_8006F1F0(&origin, &up, &half);
     lbl_8006DB74(inverse);
     SetSphereRows();
-    GXLoadTexMtxImm(lbl_801A6D00, 67, 0);
+    GXLoadTexMtxImm(lbl_801A6D00->mtxA, 67, 0);
     lbl_8006D758();
-    lbl_801A6D00[0][0] = 0.0f;
-    lbl_801A6D00[0][2] = 0.5f;
-    lbl_801A6D00[0][3] = 0.5f;
-    lbl_801A6D00[1][1] = 0.0f;
-    lbl_801A6D00[2][2] = 0.0f;
-    lbl_801A6D00[2][3] = 1.0f;
+    lbl_801A6D00->mtxA[0][0] = 0.0f;
+    lbl_801A6D00->mtxA[0][2] = 0.5f;
+    lbl_801A6D00->mtxA[0][3] = 0.5f;
+    lbl_801A6D00->mtxA[1][1] = 0.0f;
+    lbl_801A6D00->mtxA[2][2] = 0.0f;
+    lbl_801A6D00->mtxA[2][3] = 1.0f;
     lbl_8006DFC4(inverse);
-    GXLoadTexMtxImm(lbl_801A6D00, 70, 0);
+    GXLoadTexMtxImm(lbl_801A6D00->mtxA, 70, 0);
     lbl_8006DB30();
     lbl_801A3220.highlightLoaded = 1;
 }

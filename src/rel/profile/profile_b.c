@@ -45,7 +45,7 @@ extern MachineParameterRecord lbl_1_data_28060[];
 extern s32 lbl_1_data_416B8[][3];
 extern u32 lbl_1_data_1E5C0;
 extern u32 lbl_801A66A0[];
-extern u32 lbl_801A6D00[];
+#include "mathutil_data.h"
 
 extern s8 fn_1_A5DC4(void);
 extern u16 fn_1_A5DB0(void);
@@ -1224,8 +1224,8 @@ s32 fn_16_5F18(u32 arg0) {
     mathutil_mtxA_rotate_x((s32)(182.04445f * *(s16 *)(arg0 + 40)));
     mathutil_mtxA_rotate_y((s32)(182.04445f * (lbl_801A66A0[0] % 360)));
     lbl_8006E14C(2.0f);
-    lbl_8006DB74((void *)(lbl_801A6D00[0] + 96));
-    lbl_8006DFE8((void *)(lbl_801A6D00[0] + 96));
+    lbl_8006DB74(lbl_801A6D00->unk_60);
+    lbl_8006DFE8(lbl_801A6D00->unk_60);
     fn_80072558();
     model = &lbl_16_bss_220[*(s16 *)(arg0 + 12)];
     fn_1_870BC(model, 0, model, 0, lbl_1_bss_8B614.unk_30 & 0xFF, 1.0f);
@@ -1243,8 +1243,8 @@ s32 fn_16_607C(u32 arg0) {
         ProfileVec origin = { 0.0f, 0.0f, 0.0f };
         lbl_8006D7DC(&origin);
     }
-    lbl_8006DB74((void *)(lbl_801A6D00[0] + 96));
-    lbl_8006DFE8((void *)(lbl_801A6D00[0] + 96));
+    lbl_8006DB74(lbl_801A6D00->unk_60);
+    lbl_8006DFE8(lbl_801A6D00->unk_60);
     fn_80072558();
     *(f32 *)(arg0 + 284) = 0.0f;
     *(f32 *)(arg0 + 288) = 0.0f;
@@ -1478,8 +1478,8 @@ s32 fn_16_69B8(u32 arg0) {
     mathutil_mtxA_rotate_y((s32)(182.04445f * *(s16 *)(arg0 + 42)));
     lbl_8006E0A4(&offset);
     lbl_8006E14C(2.0f);
-    lbl_8006DB74((void *)(lbl_801A6D00[0] + 96));
-    lbl_8006DFE8((void *)(lbl_801A6D00[0] + 96));
+    lbl_8006DB74(lbl_801A6D00->unk_60);
+    lbl_8006DFE8(lbl_801A6D00->unk_60);
     fn_80072558();
     model = &lbl_16_bss_220[*(s16 *)(arg0 + 12)];
     fn_1_870BC(model, 0, model, 0, lbl_1_bss_8B614.unk_30 & 0xFF, 1.0f);

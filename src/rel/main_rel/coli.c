@@ -2417,7 +2417,7 @@ typedef struct {
 } ColiWork;
 
 extern ColiWork *lbl_801A66CC;
-extern f32 *lbl_801A6D00;
+#include "mathutil_data.h"
 extern u32 mathutil_mtxA_rotate_x(u32);
 extern u32 mathutil_mtxA_rotate_y(u32);
 extern void mathutil_mtxA_rotate_z(s16);
@@ -2747,7 +2747,7 @@ s32 fn_1_15248(Vec3 *pos, Vec3 *arg1, fn_1_15248_Poly *poly, s32 n, f32 radius)
     lbl_8006D668(&edge);
     lbl_8006D668(&side);
 
-    mtx = lbl_801A6D00;
+    mtx = lbl_801A6D00->mtxA[0];
     mtx[0] = edge.x;
     mtx[1] = poly->normal.x;
     mtx[2] = side.x;
@@ -4503,12 +4503,12 @@ void fn_1_18784(u32 arg0, Motion *a, Vec3 *b, void *c, f32 d)
             p->pos = *b;
             /* Locked cache: the current matrix at 0xE0000000 is not a data symbol. */
             mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], &p->v0);
-            p->e.x = -lbl_801A6D00[2];
-            p->e.y = -lbl_801A6D00[6];
-            p->e.z = -lbl_801A6D00[10];
-            p->m.x = lbl_801A6D00[1];
-            p->m.y = lbl_801A6D00[5];
-            p->m.z = lbl_801A6D00[9];
+            p->e.x = -lbl_801A6D00->mtxA[0][2];
+            p->e.y = -lbl_801A6D00->mtxA[1][2];
+            p->e.z = -lbl_801A6D00->mtxA[2][2];
+            p->m.x = lbl_801A6D00->mtxA[0][1];
+            p->m.y = lbl_801A6D00->mtxA[1][1];
+            p->m.z = lbl_801A6D00->mtxA[2][1];
         }
     }
     if ((a->f00 & 0x400000) != 0) {
@@ -5061,9 +5061,9 @@ void fn_1_19AE0(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg *seg, Vec3 *scale, Ctx *ct
                coli_bit(ctx->unk_4->unk_3C[ctx->unk_0->unk_0], 0))))) {
             psvec_sub_scale_add(arg0, arg1, t, &delta, &c->point);
             if (FLAG_BIT(hit, 25)) {
-                c->normal.x = -lbl_801A6D00[1];
-                c->normal.y = -lbl_801A6D00[5];
-                c->normal.z = -lbl_801A6D00[9];
+                c->normal.x = -lbl_801A6D00->mtxA[0][1];
+                c->normal.y = -lbl_801A6D00->mtxA[1][1];
+                c->normal.z = -lbl_801A6D00->mtxA[2][1];
                 d = -p0.y;
                 if (d < 0.0f) {
                     fn_1_19AE0_axis_y(&c->correction, d);
@@ -5073,9 +5073,9 @@ void fn_1_19AE0(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg *seg, Vec3 *scale, Ctx *ct
                     c->correction.z = 0.0f;
                 }
             } else {
-                c->normal.x = lbl_801A6D00[1];
-                c->normal.y = lbl_801A6D00[5];
-                c->normal.z = lbl_801A6D00[9];
+                c->normal.x = lbl_801A6D00->mtxA[0][1];
+                c->normal.y = lbl_801A6D00->mtxA[1][1];
+                c->normal.z = lbl_801A6D00->mtxA[2][1];
                 d = -p0.y;
                 if (d > 0.0f) {
                     fn_1_19AE0_axis_y(&c->correction, d);
@@ -5251,7 +5251,7 @@ void fn_1_1ACC0(Vec3 *arg0, Vec3 *arg1, fn_1_1ACC0_Seg *arg2, f32 *arg3, f32 arg
 {
     ColiContact *c = &lbl_801A66CC->state.hits[4];
     s32 up = arg4 > 0.0f;
-    f32 height = arg0->y - lbl_801A6D00[7];
+    f32 height = arg0->y - lbl_801A6D00->mtxA[1][3];
     Vec3 a;
     Vec3 b;
     Vec3 d;
@@ -5275,9 +5275,9 @@ void fn_1_1ACC0(Vec3 *arg0, Vec3 *arg1, fn_1_1ACC0_Seg *arg2, f32 *arg3, f32 arg
     lbl_8006DB30();
     if (height < -5.0f) {
         c->point = *arg1;
-        c->normal.x = lbl_801A6D00[1];
-        c->normal.y = lbl_801A6D00[5];
-        c->normal.z = lbl_801A6D00[9];
+        c->normal.x = lbl_801A6D00->mtxA[0][1];
+        c->normal.y = lbl_801A6D00->mtxA[1][1];
+        c->normal.z = lbl_801A6D00->mtxA[2][1];
         vec_set_xyz(&c->correction, 0.0f, 0.0f, 0.0f);
         c->t = 0.0f;
         c->flags |= 0x100;
@@ -5295,9 +5295,9 @@ void fn_1_1ACC0(Vec3 *arg0, Vec3 *arg1, fn_1_1ACC0_Seg *arg2, f32 *arg3, f32 arg
         psvec_scale_add(&b, &d, t, &out);
         psvec_sub_vec3(arg0, arg1, &d);
         psvec_scale_add(arg1, &d, t, &c->point);
-        c->normal.x = lbl_801A6D00[1];
-        c->normal.y = lbl_801A6D00[5];
-        c->normal.z = lbl_801A6D00[9];
+        c->normal.x = lbl_801A6D00->mtxA[0][1];
+        c->normal.y = lbl_801A6D00->mtxA[1][1];
+        c->normal.z = lbl_801A6D00->mtxA[2][1];
         y = -a.y;
         if (y > 0.0f) {
             fn_1_1ACC0_axis_y(&c->correction, y);
@@ -5635,9 +5635,9 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
             psvec_sub_scale_add(arg0, arg1, t, &delta, &c->point);
             if (FLAG_BIT(hit, 25)) {
                 zero = 0.0f;
-                c->normal.x = -lbl_801A6D00[1];
-                c->normal.y = -lbl_801A6D00[5];
-                c->normal.z = -lbl_801A6D00[9];
+                c->normal.x = -lbl_801A6D00->mtxA[0][1];
+                c->normal.y = -lbl_801A6D00->mtxA[1][1];
+                c->normal.z = -lbl_801A6D00->mtxA[2][1];
                 d = -(p0.y - h);
                 if (d < zero) {
                     fn_1_1B2A4_axis_y(&c->correction, d);
@@ -5648,9 +5648,9 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
                 }
             } else {
                 zero = 0.0f;
-                c->normal.x = lbl_801A6D00[1];
-                c->normal.y = lbl_801A6D00[5];
-                c->normal.z = lbl_801A6D00[9];
+                c->normal.x = lbl_801A6D00->mtxA[0][1];
+                c->normal.y = lbl_801A6D00->mtxA[1][1];
+                c->normal.z = lbl_801A6D00->mtxA[2][1];
                 d = -(p0.y - h);
                 if (d > zero) {
                     fn_1_1B2A4_axis_y(&c->correction, d);
@@ -6066,9 +6066,9 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
                 }
             }
             if (FLAG_BIT(hit, 25)) {
-                contact->normal.x = -lbl_801A6D00[1];
-                contact->normal.y = -lbl_801A6D00[5];
-                contact->normal.z = -lbl_801A6D00[9];
+                contact->normal.x = -lbl_801A6D00->mtxA[0][1];
+                contact->normal.y = -lbl_801A6D00->mtxA[1][1];
+                contact->normal.z = -lbl_801A6D00->mtxA[2][1];
                 depth = -(pa.y - h);
                 if (depth < 0.0f) {
                     fn_1_1C0D0_lift(&contact->correction, depth);
@@ -6078,9 +6078,9 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
                     contact->correction.z = 0.0f;
                 }
             } else {
-                contact->normal.x = lbl_801A6D00[1];
-                contact->normal.y = lbl_801A6D00[5];
-                contact->normal.z = lbl_801A6D00[9];
+                contact->normal.x = lbl_801A6D00->mtxA[0][1];
+                contact->normal.y = lbl_801A6D00->mtxA[1][1];
+                contact->normal.z = lbl_801A6D00->mtxA[2][1];
                 depth = -(pa.y - h);
                 if (depth > 0.0f) {
                     fn_1_1C0D0_lift(&contact->correction, depth);
@@ -7071,9 +7071,9 @@ void fn_1_1EBD4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment *seg, Vec3 *scale, Ctx
                 f32 depth2;
 
                 psvec_sub_scale_add(arg0, arg1, t2, &dd, &c->point);
-                c->normal.x = lbl_801A6D00[1];
-                c->normal.y = lbl_801A6D00[5];
-                c->normal.z = lbl_801A6D00[9];
+                c->normal.x = lbl_801A6D00->mtxA[0][1];
+                c->normal.y = lbl_801A6D00->mtxA[1][1];
+                c->normal.z = lbl_801A6D00->mtxA[2][1];
                 depth2 = -a.y;
                 if (depth2 > zero) {
                     fn_1_1EBD4_axis_y(&c->correction, depth2);

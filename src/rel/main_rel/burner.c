@@ -465,13 +465,13 @@ void fn_1_9885C(struct fn_1_9885C_Arg0 *arg0) {
 void fn_1_988D8(void) {
 }
 
-extern u32 fn_1_8645C(s32 arg0, u32 arg1);
+extern void fn_1_8645C(int index, void *arg);
 extern void fn_1_58E3C(void *entry);
 extern void *fn_1_868C0(s8 arg0);
 extern void *fn_1_14DDF4(u32 arg0);
 extern u32 fn_1_584AC(void);
 extern s16 lbl_1_bss_960;
-extern u32 lbl_801A6D00;
+#include "mathutil_data.h"
 
 
 typedef struct BurnerFxEntry {
@@ -578,7 +578,7 @@ void fn_1_988DC(BurnerObj *obj) {
         entry.unk_0c = 6;
         id = *(s16 *)(p + 4);
         entry.unk_18 = id;
-        fn_1_8645C(id, lbl_801A6D00);
+        fn_1_8645C(id, lbl_801A6D00->mtxA);
         lbl_8006E1B0(&obj->pos, (u8 *)&entry + 0x3c);
         entry.unk_94 = obj->pos;
         entry.unk_1c = 0.003921568859368563f * obj->color.x;
@@ -735,7 +735,7 @@ extern void *fn_1_5448C(fn_1_98E18_Vec *pos);
 extern void *fn_1_868C0(s8 index);
 extern void *fn_1_14DDF4(u32 arg0);
 extern u32 fn_1_584AC(void);
-extern u32 lbl_801A6D00;
+
 extern void * fn_1_548AC(u32 amount);
 void fn_1_98F28();
 extern void fn_1_5489C(void **arg0, void **arg1);
@@ -866,19 +866,19 @@ extern u32 fn_1_584AC(void);
 extern int fn_1_6EC0(u8);
 extern void fn_1_9E608(s32, fn_1_98F28_Sprite *);
 extern void fn_1_9EA94(fn_1_98F28_Sprite *);
-extern void fn_1_6A0C(u8, u32);
+extern void fn_1_6A0C(u8, void *);
 extern void lbl_8006D7B0(void);
 extern void lbl_8006DF44(void);
-extern u32 lbl_801A6D00;
+
 
 #define LC_MTX ((f32 *)LC_BASE)
 
 static inline void fn_1_98F28_near_clip(f32 z, f32 depth) {
     if (z < -(depth + 0.1f)) {
-        lbl_8006DB74((void *)(lbl_801A6D00 + 0x60));
+        lbl_8006DB74(lbl_801A6D00->unk_60);
         lbl_8006D758();
         lbl_8006E14C((depth + z) / z);
-        lbl_8006DFC4((void *)(lbl_801A6D00 + 0x60));
+        lbl_8006DFC4(lbl_801A6D00->unk_60);
     }
 }
 
@@ -1108,7 +1108,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
             pp = buf;
             n = 0;
             pos = b->pos;
-            fn_1_6A0C(fn_1_5910(), lbl_801A6D00);
+            fn_1_6A0C(fn_1_5910(), lbl_801A6D00->mtxA);
             mathutil_mtxA_set_translate(&b->pos);
             lbl_8006DF44();
             while (rem > 0.0f) {
@@ -1195,7 +1195,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
                         pp = buf2;
                         n = 0;
                         pos = b->pos;
-                        fn_1_6A0C(fn_1_5910(), lbl_801A6D00);
+                        fn_1_6A0C(fn_1_5910(), lbl_801A6D00->mtxA);
                         mathutil_mtxA_set_translate(&b->pos);
                         for (j = 0; rem > 0.0f; rem -= 0.5f, j++) {
                             fn_1_98F28_Vec *prev = &b->trail[lbl_1_bss_6EA08][j];

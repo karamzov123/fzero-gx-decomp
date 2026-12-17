@@ -62,7 +62,7 @@ typedef struct {
 } BgTowWork;
 
 extern u32 lbl_801A63C0;
-extern f32 *lbl_801A6D00;
+#include "mathutil_data.h"
 extern void lbl_8006DD7C(void);
 extern void fn_8006F1F0(BgTowVec *a, BgTowVec *b, BgTowVec *out);
 extern void mathutil_mtxA_rotate_z(s16 angle);
@@ -72,7 +72,7 @@ extern void fn_1_627C(int index);
 extern void fn_1_55210(void *model);
 extern void fn_1_560F0(s32 index, void *mtx);
 extern void fn_1_862D4(s16 mode, BgTowVec *out);
-extern void fn_1_8636C(s16 mode, f32 *mtx);
+extern void fn_1_8636C(int index, void *arg);
 extern void fn_1_869B0(s16 mode, BgTowVec *out);
 extern void fn_1_9A508(void);
 extern void fn_1_9AD54(void);
@@ -260,16 +260,16 @@ void fn_1_153D74(BgTowWork *work) {
         } else {
             lbl_8006DAEC();
             fn_1_862D4(mode, &v);
-            fn_1_8636C(mode, lbl_801A6D00);
+            fn_1_8636C(mode, lbl_801A6D00->mtxA);
             mathutilData->mtxA[0][3] = 0.0f;
             mathutilData->mtxA[1][3] = 0.0f;
             mathutilData->mtxA[2][3] = 0.0f;
-            search->dir[i].x = -lbl_801A6D00[2];
-            search->dir[i].y = -lbl_801A6D00[6];
-            search->dir[i].z = -lbl_801A6D00[10];
-            search->up[i].x = lbl_801A6D00[1];
-            search->up[i].y = lbl_801A6D00[5];
-            search->up[i].z = lbl_801A6D00[9];
+            search->dir[i].x = -lbl_801A6D00->mtxA[0][2];
+            search->dir[i].y = -lbl_801A6D00->mtxA[1][2];
+            search->dir[i].z = -lbl_801A6D00->mtxA[2][2];
+            search->up[i].x = lbl_801A6D00->mtxA[0][1];
+            search->up[i].y = lbl_801A6D00->mtxA[1][1];
+            search->up[i].z = lbl_801A6D00->mtxA[2][1];
             lbl_8006DB74(search->viewMtx[i]);
             fn_1_869B0(mode, &search->offset[i]);
             fn_8006F1F0(&v, &search->up[i], &search->pos[i]);

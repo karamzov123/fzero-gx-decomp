@@ -66,7 +66,7 @@ typedef struct {
 
 #define SPACE_WIDTH VERSION_SELECT(8.0, 8.0, 12.0)
 
-extern u32 lbl_801A6D00[2];
+#include "mathutil_data.h"
 FontGlyph lbl_8015B940[128];
 
 StringGroup *lbl_801A66F4;
@@ -552,7 +552,7 @@ void fn_80005EDC(void) {
     fn_80071ED4(0, 0.0f, 100.0f);
     fn_80072864(2);
     lbl_8006D758();
-    GXLoadPosMtxImm((const void *)lbl_801A6D00[0], 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     C_MTXOrtho(&mtx, 0.0f, 480.0f, 0.0f, 640.0f, 0.0f, 100.0f);
     fn_800737E4(&mtx, 1);
     color.r = 255;

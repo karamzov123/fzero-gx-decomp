@@ -29,7 +29,7 @@ extern void mathutil_mtxA_from_quat(void *q);
 extern void mathutil_mtxA_rotate_x(s32 angle);
 extern void mathutil_mtxA_rotate_y(s32 angle);
 extern void mathutil_mtxA_rotate_z(s32 angle);
-extern f32 *lbl_801A6D00;
+#include "mathutil_data.h"
 
 typedef Vec3 MotVec3;
 
@@ -1289,21 +1289,21 @@ void fn_1_44884(MotVec3 *dir) {
     MotVec3 up;
     MotVec3 *pu = &up;
 
-    pu->x = lbl_801A6D00[2];
-    pu->y = lbl_801A6D00[6];
-    pu->z = lbl_801A6D00[10];
+    pu->x = lbl_801A6D00->mtxA[0][2];
+    pu->y = lbl_801A6D00->mtxA[1][2];
+    pu->z = lbl_801A6D00->mtxA[2][2];
     mathutil_vec_cross_prod(pu, dir, &side);
     lbl_8006D668(&side);
     mathutil_vec_cross_prod(dir, &side, pu);
-    lbl_801A6D00[0] = dir->x;
-    lbl_801A6D00[4] = dir->y;
-    lbl_801A6D00[8] = dir->z;
-    lbl_801A6D00[1] = side.x;
-    lbl_801A6D00[5] = side.y;
-    lbl_801A6D00[9] = side.z;
-    lbl_801A6D00[2] = pu->x;
-    lbl_801A6D00[6] = pu->y;
-    lbl_801A6D00[10] = pu->z;
+    lbl_801A6D00->mtxA[0][0] = dir->x;
+    lbl_801A6D00->mtxA[1][0] = dir->y;
+    lbl_801A6D00->mtxA[2][0] = dir->z;
+    lbl_801A6D00->mtxA[0][1] = side.x;
+    lbl_801A6D00->mtxA[1][1] = side.y;
+    lbl_801A6D00->mtxA[2][1] = side.z;
+    lbl_801A6D00->mtxA[0][2] = pu->x;
+    lbl_801A6D00->mtxA[1][2] = pu->y;
+    lbl_801A6D00->mtxA[2][2] = pu->z;
 }
 
 void fn_1_449A8(void *vector) {
@@ -1372,9 +1372,9 @@ void fn_1_44A74(void *object_, void *entry_) {
         chain[n++] = node;
     }
     lbl_8006DBAC(node->unk_88);
-    v.x = dx = entry->unk_88[0][3] - lbl_801A6D00[3];
-    v.y = dy = entry->unk_88[1][3] - lbl_801A6D00[7];
-    v.z = dz = entry->unk_88[2][3] - lbl_801A6D00[11];
+    v.x = dx = entry->unk_88[0][3] - lbl_801A6D00->mtxA[0][3];
+    v.y = dy = entry->unk_88[1][3] - lbl_801A6D00->mtxA[1][3];
+    v.z = dz = entry->unk_88[2][3] - lbl_801A6D00->mtxA[2][3];
     len = lbl_8006D0B4(mathutil_sum_of_sq_3(dx, dy, dz));
     lbl_8006D668(&v);
     fn_1_44884(&v);

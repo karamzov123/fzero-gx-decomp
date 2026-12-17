@@ -150,13 +150,13 @@ struct Fn195158Object {
 };
 
 /* fn_1_7F3AC */
-struct TargetObj {
-    char pad[0x60];
-    char field_0x60[0xc];
-    f32 field_0x6c;
-    char pad2[0xc];
-    f32 field_0x7c;
-};
+
+
+
+
+
+
+
 
 /* fn_1_7F3AC */
 typedef struct {
@@ -2741,7 +2741,7 @@ extern void lbl_8006DF44(void);
 extern void lbl_8006E1D8(Vec3 *, f32, f32, f32);
 extern u32 lbl_801A66A0;
 extern Cam892FC *lbl_801A66CC;
-extern u8 *lbl_801A6D00;
+#include "mathutil_data.h"
 extern void mathutil_mtxA_rotate_y(int value);
 extern void mathutil_mtxA_rotate_z(int value);
 extern void qsort(void *, u32, u32, void *);
@@ -3466,7 +3466,7 @@ static f32 depth_fade_far(f32 z, f64 absZ) {
 }
 
 /* VIEWS */
-#define lbl_801A6D00 (*(void * *)&lbl_801A6D00)
+ 
 /* car_test.c: the machine test scene (main.rel, one translation unit) */
 
 /* one model of a machine */
@@ -3571,9 +3571,9 @@ void fn_1_7EB8C(Car *arg0) {
         arg_f = 1.0f + 0.05f / HW_F32(0x2C);
     }
 
-    lbl_8006DB74((void *)((u32)((u8 *)lbl_801A6D00 + 0x60)));
+    lbl_8006DB74(lbl_801A6D00->unk_60);
     lbl_8006D848(arg_f);
-    lbl_8006DFC4((void *)((u32)((u8 *)lbl_801A6D00 + 0x60)));
+    lbl_8006DFC4(lbl_801A6D00->unk_60);
     fn_80072558();
     fn_1_556B8((void *)value);
 }
@@ -3615,9 +3615,9 @@ static inline f32 fn_1_7ECB8_fade(f32 z, f64 limit, f32 k) {
 }
 
 static inline void fn_1_7ECB8_light(f32 fade) {
-    lbl_8006DB74((u8 *)lbl_801A6D00 + 0x60);
+    lbl_8006DB74(lbl_801A6D00->unk_60);
     lbl_8006D848(fade);
-    lbl_8006DFC4((u8 *)lbl_801A6D00 + 0x60);
+    lbl_8006DFC4(lbl_801A6D00->unk_60);
 }
 
 void fn_1_7ECB8(Car *car, u32 part, u32 flags, f32 arg3) {
@@ -3777,7 +3777,7 @@ void *fn_1_7F254(void *arg0, s16 arg1) {
     }
     return result;
 }
-#undef lbl_801A6D00
+ 
 #undef DEG_TO_S16
 #undef HW_F32
 /* fzgx:end fn_1_7F254 */
@@ -7614,14 +7614,14 @@ void fn_1_87238(Car *car, s8 index, f32 f1) {
 
         if (field_0x328 == 0x26) {
             fn_1_56018(1);
-            lbl_8006D784(&((struct TargetObj *)lbl_801A6D00)->field_0x60);
-            ((struct TargetObj *)lbl_801A6D00)->field_0x6c = (u8)lbl_801A66A0 / 255.0f;
-            fn_1_560F0(0, (void *)(&((struct TargetObj *)lbl_801A6D00)->field_0x60));
+            lbl_8006D784(lbl_801A6D00->unk_60);
+            lbl_801A6D00->unk_60[0][3] = (u8)lbl_801A66A0 / 255.0f;
+            fn_1_560F0(0, (void *)(lbl_801A6D00->unk_60));
         } else if (flag) {
             fn_1_56018(1);
-            lbl_8006D784(&((struct TargetObj *)lbl_801A6D00)->field_0x60);
-            ((struct TargetObj *)lbl_801A6D00)->field_0x7c = lbl_8006D188(((int)((lbl_801A66A0 % 180) * 182.04445f) + 0x4000));
-            fn_1_560F0(0, (void *)(&((struct TargetObj *)lbl_801A6D00)->field_0x60));
+            lbl_8006D784(lbl_801A6D00->unk_60);
+            lbl_801A6D00->unk_60[1][3] = lbl_8006D188(((int)((lbl_801A66A0 % 180) * 182.04445f) + 0x4000));
+            fn_1_560F0(0, (void *)(lbl_801A6D00->unk_60));
         }
     }
 
@@ -9122,10 +9122,10 @@ void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
     }
     lbl_8006DBAC(frame->unk_400[branch]);
     if (out_c != NULL) {
-        ((f32 *)lbl_801A6D00)[3] = *out_c;
+        lbl_801A6D00->mtxA[0][3] = *out_c;
     }
     if (out_2c != NULL) {
-        ((f32 *)lbl_801A6D00)[11] = *out_2c;
+        lbl_801A6D00->mtxA[2][3] = *out_2c;
     }
     for (i = 0; i < frame->unk_1C; i++) {
         p->unk_120[i] = cp;
@@ -9186,14 +9186,14 @@ void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
                     mathutil_vec_cross_prod(&nrm, &e2, &nrm);
                     len = lbl_8006D668(&nrm);
                     if (!fn_1_892FC_nonfinite(len)) {
-                        u.x = ((f32 *)lbl_801A6D00)[2];
-                        u.y = ((f32 *)lbl_801A6D00)[6];
-                        u.z = ((f32 *)lbl_801A6D00)[10];
+                        u.x = lbl_801A6D00->mtxA[0][2];
+                        u.y = lbl_801A6D00->mtxA[1][2];
+                        u.z = lbl_801A6D00->mtxA[2][2];
                         mathutil_vec_cross_prod(&nrm, &u, &w);
                         bad = fn_1_892FC_nonfinite(lbl_8006D668(&w));
                         mathutil_vec_cross_prod(&w, &nrm, &u);
                         if (!(bad | fn_1_892FC_nonfinite(lbl_8006D668(&u)))) {
-                            m = (f32 *)lbl_801A6D00;
+                            m = lbl_801A6D00->mtxA[0];
                             m[0] = w.x;
                             m[1] = nrm.x;
                             m[2] = u.x;
@@ -10038,7 +10038,7 @@ void fn_1_8B9B8(Race8B9B8 *race) {
             q = racers->unk_49C;
             lbl_8006DC6C(racers->unk_EC);
             mathutil_mtxA_set_translate(&racers->pos);
-            lbl_8006DB74(lbl_801A6D00 + 0x60);
+            lbl_8006DB74(lbl_801A6D00->unk_60);
             lbl_8006DBAC(q);
             lbl_8006DF44();
             if (q->unk_7C & 0x02200000) {
@@ -10049,11 +10049,11 @@ void fn_1_8B9B8(Race8B9B8 *race) {
                     ratio = 0.0f;
                 }
             }
-            lbl_8006DFC4(lbl_801A6D00 + 0x60);
+            lbl_8006DFC4(lbl_801A6D00->unk_60);
             q->unk_104 = fn_8006F394();
             if ((q->unk_7C & 0x02200000) || ratio == 0.0f) {
                 q->unk_84 = q->unk_68;
-                q->unk_108 = *(f32 *)(lbl_801A6D00 + 0xC);
+                q->unk_108 = lbl_801A6D00->mtxA[0][3];
             } else if (q->unk_7C & 0x01800000) {
                 Vec3 b;
                 Vec3 a;
@@ -10957,7 +10957,7 @@ s32 fn_1_8D210(fn_1_8D210_car *car, fn_1_8D210_callback callback, u32 arg, s32 e
     u8 local_4c[64];
     s32 result;
 
-    lbl_8006DD14(lbl_801A6D00 + 0x30, local_8c);
+    lbl_8006DD14(lbl_801A6D00->mtxB, local_8c);
     GXGetViewportv( (f32*)(local_34));
     GXGetScissor( (u32 *)(local_14), (u32 *)(local_10), (u32 *)(local_c), (u32 *)(local_8));
     GXGetProjectionv( (f32*)(local_18));
@@ -10982,7 +10982,7 @@ s32 fn_1_8D210(fn_1_8D210_car *car, fn_1_8D210_callback callback, u32 arg, s32 e
     }
     fn_80074918(1, 3, 0);
     fn_1_550E0();
-    lbl_8006DD14(local_8c, lbl_801A6D00 + 0x30);
+    lbl_8006DD14(local_8c, lbl_801A6D00->mtxB);
     GXSetViewport(*(f32 *)&local_34[0], *(f32 *)&local_34[4], *(f32 *)&local_34[8], *(f32 *)&local_34[12],
                 *(f32 *)&local_34[16], *(f32 *)&local_34[20]);
     fn_80074188(*(s32 *)&local_14[0], *(s32 *)&local_10[0], *(s32 *)&local_c[0], *(s32 *)&local_8[0]);
@@ -11003,7 +11003,7 @@ u32 fn_1_8D3F8(Fn1_8D3F8Car *car, u32 arg1, u32 (*callback)(u32), u32 arg3) {
     u8 local_4c[0x30];
     u32 result;
 
-    lbl_8006DD14(lbl_801A6D00 + 0x30, local_4c);
+    lbl_8006DD14(lbl_801A6D00->mtxB, local_4c);
     GXGetViewportv(local_18);
     GXGetScissor( &local_08, &local_0c, &local_10, &local_14);
     GXGetProjectionv((f32 *)local_30);
@@ -11028,7 +11028,7 @@ u32 fn_1_8D3F8(Fn1_8D3F8Car *car, u32 arg1, u32 (*callback)(u32), u32 arg3) {
     GXInvalidateTexAll();
     fn_80074918(1, 3, 0);
     fn_1_550E0();
-    lbl_8006DD14(local_4c, lbl_801A6D00 + 0x30);
+    lbl_8006DD14(local_4c, lbl_801A6D00->mtxB);
     GXSetViewport(local_18[0], local_18[1], local_18[2], local_18[3], local_18[4], local_18[5]);
     fn_80074188(local_08, local_0c, local_10, local_14);
     fn_80072270(local_30);

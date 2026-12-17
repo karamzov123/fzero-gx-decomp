@@ -2037,7 +2037,7 @@ extern void DrawOrdSys(void);
 extern void fn_1_55A84(void (*callback)(void), void *arg0, s32 arg1, s32 arg2);
 extern void fn_1_55FF0(f32);
 extern void fn_1_56018(s32);
-extern void fn_1_560F0(s32, u32);
+extern void fn_1_560F0(s32 index, void *mtx);
 extern void fn_1_56B8(void);
 extern void fn_1_584D4(void);
 extern void Effect(void);
@@ -2384,7 +2384,7 @@ static inline void game_heap_report(u32 heap) { }
 extern u32 lbl_801A66A0;
 extern u32 lbl_801A66B4;
 extern Obj_801A66CC *lbl_801A66CC;
-extern u8 *lbl_801A6D00;
+#include "mathutil_data.h"
 extern u32 mathutil_mtxA_rotate_x(u32);
 extern u32 mathutil_mtxA_rotate_y(u32);
 extern u32 mathutil_mtxA_rotate_z(u32);
@@ -10160,7 +10160,7 @@ void yajirushi_disp(f32 arg0) {
                         lbl_8006E1B0(&vec, &vec);
                         fn_8006EF10(&vec, &xa, &ya);
                         lbl_8006D7F4((0.0f), (lbl_801A66A0 % 15) / (14.0f), (0.0f));
-                        lbl_8006DB74(lbl_801A6D00 + 0x60);
+                        lbl_8006DB74(lbl_801A6D00->unk_60);
                         lbl_8006D7F4((0.0f), (-0.100000001f), (-2.0f));
                         mathutil_mtxA_rotate_y(ya);
                         mathutil_mtxA_rotate_x(xa);
@@ -10171,7 +10171,7 @@ void yajirushi_disp(f32 arg0) {
                             fn_1_55FF0(cnt / (20.0f));
                         }
                         fn_1_56018(1);
-                        fn_1_560F0(0, (u32)(lbl_801A6D00 + 0x60));
+                        fn_1_560F0(0, lbl_801A6D00->unk_60);
                         fn_1_556B8(*(void **)((u8 *)(*(u32 **)((*(u32 *)((u8 *)lbl_1_bss_38460 + 8)) + 8)) + 0x108));
                         fn_1_56018(0);
                     }

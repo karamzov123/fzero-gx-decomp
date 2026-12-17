@@ -220,7 +220,7 @@ typedef struct {
 
 extern Obj_1_data_3EED0 lbl_1_data_3EED0;
 extern Obj_1_data_3EF30 lbl_1_data_3EF30;
-extern u32 lbl_801A6D00;
+#include "mathutil_data.h"
 extern s16 fn_1_3F0C8(void);
 extern void fn_1_76BD0(u8, u8);
 extern void *fn_1_72714(u8, u32);
@@ -355,7 +355,7 @@ done:
                     lbl_8006DB30();
                     lbl_8006DFD8(matrix);
                     lbl_8006DFD8((list->matrix[i]));
-                    GXLoadTexMtxImm((const void *)lbl_801A6D00, 30, 0);
+                    GXLoadTexMtxImm(lbl_801A6D00->mtxA, 30, 0);
                     GXBegin(128, 0, 4);
                     GXPosition3f32(vertices[0].x, vertices[0].y, vertices[0].z);
                     GXPosition3f32(vertices[1].x, vertices[1].y, vertices[1].z);

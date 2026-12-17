@@ -20,10 +20,10 @@ typedef struct {
     f32 m[16];
 } Mtx44;
 
-struct MtxSystem {
-    u8 pad_0[0x2C];
-    f32 unk_2C;
-};
+
+
+
+
 
 
 typedef struct {
@@ -119,7 +119,7 @@ extern s32 lbl_8006D24C(f32, f32);
 extern void lbl_8006D7B0(void);
 extern void mathutil_mtxA_rotate_z_s_c(f32, f32);
 extern s32 lbl_801A66B4;
-extern struct MtxSystem *lbl_801A6D00;
+#include "mathutil_data.h"
 
 void fn_1_128F10(void);
 void Check(void);
@@ -624,7 +624,7 @@ void fn_1_129D9C(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4,
     }
     lbl_8006E0B4(0.0f, 1.5f, 0.0f);
     lbl_8006E14C(v1);
-    d = -lbl_801A6D00->unk_2C;
+    d = -lbl_801A6D00->mtxA[2][3];
     d *= arg3;
     {
         f32 q = 240.0f / d;

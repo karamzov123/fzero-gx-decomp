@@ -122,7 +122,7 @@ extern void lbl_8006DD7C(void);
 extern void lbl_8006DFFC(void *, void *, void *);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s16);
-extern CasMtx *lbl_801A6D00;
+#include "mathutil_data.h"
 extern s16 camera_get_output(void);
 extern s32 camera_get_state(void);
 extern u32 camera_get_status(void);
@@ -310,10 +310,10 @@ void fn_1_FCA10(void) {
         mathutilData->mtxA[2][3] = trans.z;
     }
 
-    GXLoadTexMtxImm(lbl_801A6D00, 0x24, 0);
+    GXLoadTexMtxImm(lbl_801A6D00->mtxA, 0x24, 0);
     lbl_8006D758();
 
-    lbl_801A6D00->m[0] = 0.0f;
+    lbl_801A6D00->mtxA[0][0] = 0.0f;
     if (CAS_VIEW->tex->unk_10 < 0.5f || CAS_VIEW->tex->unk_10 >= 1.0f) {
         CAS_VIEW->tex->unk_10 = 0.5f;
     }
@@ -321,13 +321,13 @@ void fn_1_FCA10(void) {
         CAS_VIEW->tex->unk_14 = 0.5f;
     }
 
-    lbl_801A6D00->m[2] = CAS_VIEW->tex->unk_10;
-    lbl_801A6D00->m[3] = CAS_VIEW->tex->unk_14;
-    lbl_801A6D00->m[5] = 0.0f;
-    lbl_801A6D00->m[10] = 0.0f;
-    lbl_801A6D00->m[11] = 1.0f;
+    lbl_801A6D00->mtxA[0][2] = CAS_VIEW->tex->unk_10;
+    lbl_801A6D00->mtxA[0][3] = CAS_VIEW->tex->unk_14;
+    lbl_801A6D00->mtxA[1][1] = 0.0f;
+    lbl_801A6D00->mtxA[2][2] = 0.0f;
+    lbl_801A6D00->mtxA[2][3] = 1.0f;
 
-    GXLoadTexMtxImm(lbl_801A6D00, 0x46, 0);
+    GXLoadTexMtxImm(lbl_801A6D00->mtxA, 0x46, 0);
     lbl_8006DB30();
 
     fn_80074660(4);
@@ -579,7 +579,7 @@ void fn_1_FD3A8(CasTex *arg0, f32 arg1) {
     v1 = arg0->unk_44;
     v3 = v0 * arg1; v4 = (-v0) * arg1; v5 = (-v1) * arg1; v6 = v1 * arg1;
     fn_80072558();
-    lbl_8006DB74(&lbl_801A6D00[2]);
+    lbl_8006DB74(lbl_801A6D00->unk_60);
     lbl_8006DD7C(); lbl_8006DB74(&loc_78); lbl_8006DCA4(); lbl_8006DFC4(&loc_78);
     fn_80072558(); fn_1_57720(1, 1, 1, 0);
     v9 = cas_depth(0.0f);
@@ -587,7 +587,7 @@ void fn_1_FD3A8(CasTex *arg0, f32 arg1) {
     mathutil_mtxA_translate_z(-v9);
     lbl_8006DB74(&loc_48); lbl_8006DCA4(); lbl_8006DFC4(&loc_48); fn_80072558();
     { f32 h = 0.5f; C_MTXLightFrustum(loc_18.m, v5, v6, v4, v3, lbl_1_bss_850D4, h, h, h, h); }
-    lbl_8006DBAC(&loc_18); lbl_8006DFC4(&lbl_801A6D00[2]);
+    lbl_8006DBAC(&loc_18); lbl_8006DFC4(lbl_801A6D00->unk_60);
     mathutil_mtxA_translate_z(5.0f - v9);
     GXInitTexObj(lbl_1_data_3EFA8[0]->texobj2, arg0->image, 64, 64, 5, 0, 0, 0);
     GXInitTexObjLOD(lbl_1_data_3EFA8[0]->texobj2, 1, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
@@ -599,7 +599,7 @@ void fn_1_FD3A8(CasTex *arg0, f32 arg1) {
     fn_80074788(1); fn_800747D0(4, 0, 0, 0, 0, 2, 2); loc_10[1] = loc_10[0]; GXSetTevColor(1, &loc_10[1]);
     fn_80074918(1, 7, 0); fn_800728A8(1, 4, 5, 0); fn_800720B0(0); fn_80072864(2);
     fn_80073778(lbl_1_data_3EFA8[0]->texobj2, 0);
-    GXLoadTexMtxImm(lbl_801A6D00, 30, 0);
+    GXLoadTexMtxImm(lbl_801A6D00->mtxA, 30, 0);
     fn_80074660(1); fn_800745A4(0, 0, 0, 30, 0, 125); fn_80073678(1); fn_80073898(0); fn_80073C6C(0);
     fn_80072AB0(0, 0, 0); fn_800734A8(0, 0, 0, 4); fn_80072C24(0, 2, 8, 3, 15);
     fn_80072D64(0, 0, 0, 0, 1, 0); fn_80072CC4(0, 7, 4, 1, 7); fn_80072E20(0, 0, 0, 0, 1, 0);

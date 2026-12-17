@@ -13,7 +13,7 @@ typedef struct Vec4 {
     f32 w;
 } Vec4;
 
-extern f32 (*lbl_801A6D00)[4];
+#include "mathutil_data.h"
 extern f64 sin(f64);
 extern f64 acos(f64);
 
@@ -33,33 +33,33 @@ void fn_8006E5FC(f32 *arg0) {
     s32 k;
     f32 f;
 
-    t = lbl_801A6D00[0][0] + lbl_801A6D00[1][1] + lbl_801A6D00[2][2];
+    t = lbl_801A6D00->mtxA[0][0] + lbl_801A6D00->mtxA[1][1] + lbl_801A6D00->mtxA[2][2];
 
     if (t > 0.0f) {
         s = lbl_8006D0B4(1.0f + t);
         f = 0.5f / s;
         arg0[3] = 0.5f * s;
-        arg0[0] = f * (lbl_801A6D00[2][1] - lbl_801A6D00[1][2]);
-        arg0[1] = f * (lbl_801A6D00[0][2] - lbl_801A6D00[2][0]);
-        arg0[2] = f * (lbl_801A6D00[1][0] - lbl_801A6D00[0][1]);
+        arg0[0] = f * (lbl_801A6D00->mtxA[2][1] - lbl_801A6D00->mtxA[1][2]);
+        arg0[1] = f * (lbl_801A6D00->mtxA[0][2] - lbl_801A6D00->mtxA[2][0]);
+        arg0[2] = f * (lbl_801A6D00->mtxA[1][0] - lbl_801A6D00->mtxA[0][1]);
     } else {
         i = 0;
-        if (lbl_801A6D00[1][1] > lbl_801A6D00[0][0]) {
+        if (lbl_801A6D00->mtxA[1][1] > lbl_801A6D00->mtxA[0][0]) {
             i = 1;
         }
-        if (lbl_801A6D00[2][2] > lbl_801A6D00[i][i]) {
+        if (lbl_801A6D00->mtxA[2][2] > lbl_801A6D00->mtxA[i][i]) {
             i = 2;
         }
         j = order[i];
         k = order[j];
-        s = lbl_8006D0B4(1.0f + (lbl_801A6D00[i][i] - (lbl_801A6D00[j][j] + lbl_801A6D00[k][k])));
+        s = lbl_8006D0B4(1.0f + (lbl_801A6D00->mtxA[i][i] - (lbl_801A6D00->mtxA[j][j] + lbl_801A6D00->mtxA[k][k])));
         q[i] = 0.5f * s;
         if (0.0f != s) {
             s = 0.5f / s;
         }
-        q[3] = s * (lbl_801A6D00[k][j] - lbl_801A6D00[j][k]);
-        q[j] = s * (lbl_801A6D00[j][i] + lbl_801A6D00[i][j]);
-        q[k] = s * (lbl_801A6D00[k][i] + lbl_801A6D00[i][k]);
+        q[3] = s * (lbl_801A6D00->mtxA[k][j] - lbl_801A6D00->mtxA[j][k]);
+        q[j] = s * (lbl_801A6D00->mtxA[j][i] + lbl_801A6D00->mtxA[i][j]);
+        q[k] = s * (lbl_801A6D00->mtxA[k][i] + lbl_801A6D00->mtxA[i][k]);
         arg0[0] = q[0];
         arg0[1] = q[1];
         arg0[2] = q[2];

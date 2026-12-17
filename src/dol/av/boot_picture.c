@@ -12,7 +12,7 @@ typedef struct GXColor {
 
 typedef f32 Mtx44[4][4];
 
-extern void *lbl_801A6D00;
+#include "mathutil_data.h"
 
 s32 fn_80005E0C(void);
 extern void fn_8006FD1C(void);
@@ -110,7 +110,7 @@ void fn_80005B10(void *arg0) {
     }
     fn_80072864(2);
     lbl_8006D758();
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     C_MTXOrtho(mtx, 0.0f, 480.0f, 0.0f, 640.0f, 0.0f, 20000.0f);
     fn_800737E4(mtx, 1);
     color.r = 255;

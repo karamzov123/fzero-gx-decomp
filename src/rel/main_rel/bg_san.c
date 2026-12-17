@@ -492,7 +492,7 @@ void fn_1_D7C44(LigEvt *arg0) {
 #include "rel/main_rel/bg_lig.h"
 
 extern u32 lbl_801A63C0;
-extern void *lbl_801A6D00;
+#include "mathutil_data.h"
 extern void fn_1_6898(u8, Vec3 *);
 extern void fn_1_6914(u8, Vec3 *);
 extern void fn_1_6990(u8, Vec3 *);
@@ -559,7 +559,7 @@ void fn_1_D7EF4(LigParticle *e, u32 index) {
         Vec3 down = {0.0f, 0.0f, -1.0f};
         dir = down;
     }
-    fn_1_8636C(mode, lbl_801A6D00);
+    fn_1_8636C(mode, lbl_801A6D00->mtxA);
     lbl_8006E1C0(&dir, &dir);
     lbl_8006D668(&dir);
     fn_1_A714C(&a, &b, &c, &d);

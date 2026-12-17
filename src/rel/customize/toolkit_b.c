@@ -187,11 +187,11 @@ extern char *lbl_1_data_21078[];
 extern const FontDrawPacket lbl_1_rodata_26F8;
 extern u32 lbl_801A66A8;
 extern u32 lbl_801A66A0;
-typedef struct MtxSystem {
-    u8 pad_0[0x60];
-    f32 unk_60[3][4];
-} MtxSystem;
-extern MtxSystem *lbl_801A6D00;
+
+
+
+
+#include "mathutil_data.h"
 extern s32 lbl_3_bss_7EC04;
 extern u32 lbl_801A66C0[1];
 extern s32 lbl_3_bss_24370;

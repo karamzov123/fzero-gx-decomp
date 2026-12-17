@@ -43,7 +43,7 @@ typedef struct {
     f32 unk_2C;
 } Mat34;
 
-extern f32 (*lbl_801A6D00)[4];
+#include "mathutil_data.h"
 f32 lbl_801A6618 = 320.0f;
 f32 lbl_801A661C = 224.0f;
 
@@ -223,7 +223,7 @@ void fn_8006F1F0(Vec3 *arg0, Vec3 *arg1, Vec3 *arg2) {
         lbl_8006D7DC(arg0);
         return;
     }
-    p = (Mat34 *)lbl_801A6D00;
+    p = (Mat34 *)lbl_801A6D00->mtxA;
     p->unk_0 = w.x;
     p->unk_4 = u.x;
     p->unk_8 = v.x;
@@ -466,7 +466,7 @@ void fn_8006FA24(f32 arg0, Vec4 *arg1, Vec4 *arg2, Vec4 *arg3) {
 }
 
 void fn_8006FB20(f32 arg0, u32 arg1) {
-    Vec4 *const p = (Vec4 *)lbl_801A6D00;
+    Vec4 *const p = (Vec4 *)lbl_801A6D00->mtxA;
 
     lbl_8006D5A4((Vec3 *)&p[0], (Vec3 *)arg1, (Vec3 *)&p[0], arg0);
     lbl_8006D5A4((Vec3 *)&p[1], (Vec3 *)(arg1 + 16), (Vec3 *)&p[1], arg0);

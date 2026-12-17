@@ -23,21 +23,21 @@ typedef struct AvSysRenderMode {
     u8 unk_32[0xA];
 } AvSysRenderMode;
 
-typedef struct AvSysState {
-    u8 unk_0[0x90];
-    u32 unk_90;
-    u32 unk_94;
-    u8 unk_98[0x100];
-    f32 unk_198;
-    f32 unk_19c;
-    f32 unk_1a0;
-    f32 unk_1a4;
-    s32 unk_1a8;
-    u8 unk_1ac;
-    u8 unk_1ad;
-    u8 unk_1ae;
-    u8 unk_1af;
-} AvSysState;
+#include "mathutil_data.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 typedef enum AvSysPixelFmt {
     AVSYS_GX_PF_RGB8_Z24,
@@ -93,7 +93,7 @@ void *fn_80070CF8(u32 size);
 u8 lbl_801A6620 = 1;
 u8 lbl_801A6621 = 1;
 
-AvSysState *lbl_801A6D00;
+MathutilData *lbl_801A6D00;
 u32 lbl_801A6CFC;
 u32 lbl_801A6CF8;
 AvSysRenderMode *lbl_801A6CF4;
@@ -127,7 +127,7 @@ void fn_80070158(s32 useLC) {
         lbl_801A6CF0 = (u32)fn_80070CF8(0x4000);
     }
     lbl_801A6CEC = 0;
-    lbl_801A6D00 = (AvSysState *)LCAlloc(0x1C0);
+    lbl_801A6D00 = (MathutilData *)LCAlloc(sizeof(MathutilData));
     lbl_801A6D30 = (AvDisplay *)LCAlloc(sizeof(AvDisplay));
     lbl_801A6CEC = (((lbl_801A6CEC - 1) >> 5) + 1) << 5;
     lbl_801A6D38 = LCAlloc(0xCA0);

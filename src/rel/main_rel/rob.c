@@ -3191,7 +3191,7 @@ extern void lbl_8006D7B0(void);
 extern void lbl_8006E2C0(Vec3 *, f32, f32, f32);
 extern u32 lbl_801A63C0;
 extern u32 lbl_801A66A0;
-extern u8 *lbl_801A6D00;
+#include "mathutil_data.h"
 extern void mathutil_mtxA_rotate_x(int value);
 extern void mathutil_mtxA_rotate_y(int value);
 extern void mathutil_mtxA_rotate_z(int value);
@@ -6610,8 +6610,8 @@ void fn_1_95158(Fn195158Car *car) {
     mathutil_mtxA_rotate_x(car->unk_A2);
     lbl_8006E14C(car->unk_B8);
     lbl_8006DFC4((void *)&car->unk_150->unk_08->unk_88);
-    value0 = ((Fn195158Object *)lbl_801A6D00)->unk_0C;
-    value1 = ((Fn195158Object *)lbl_801A6D00)->unk_2C;
+    value0 = lbl_801A6D00->mtxA[0][3];
+    value1 = lbl_801A6D00->mtxA[2][3];
     lbl_8006DB30();
     car->unk_A8 = value0;
     car->unk_B0 = value1;
@@ -6628,7 +6628,7 @@ void fn_1_95210(void *arg0) {
 static inline void fn_1_95238_setPart(u32 arg0, u16 id) {
     s32 v7;
     void *v9;
-    u32 mtx;
+    f32 (*mtx)[4];
     f32 z;
     f32 x;
     u32 node;
@@ -6642,9 +6642,9 @@ static inline void fn_1_95238_setPart(u32 arg0, u16 id) {
     mathutil_mtxA_rotate_x(*(s16 *)((u8 *)arg0 + 0xa2));
     lbl_8006E14C(*(f32 *)((u8 *)arg0 + 0xb8));
     lbl_8006DFC4((void *)((*(u32 *)((u8 *)*(u32 *)(arg0 + 0x150) + 8) + 0x88)));
-    mtx = (u32)lbl_801A6D00;
-    x = *(f32 *)(mtx + 12);
-    z = *(f32 *)(mtx + 44);
+    mtx = lbl_801A6D00->mtxA;
+    x = mtx[0][3];
+    z = mtx[2][3];
     lbl_8006DB30();
     *(f32 *)((u8 *)arg0 + 0xa8) = x;
     *(f32 *)((u8 *)arg0 + 0xb0) = z;
@@ -7382,7 +7382,7 @@ void fn_1_96C40(void *arg0) {
     f32 z1;
 
     lbl_8006DCA4();
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     cx = (s32)*(f32 *)((u8 *)arg0 + 0xA8);
     cz = (s32)*(f32 *)((u8 *)arg0 + 0xB0);
     fn_800724C8();
@@ -7477,9 +7477,9 @@ void fn_1_96F20(CarData_96F20 *car) {
     lbl_8006E14C(car->unk_b8);
     lbl_8006DFC4(&sub2->unk_88);
 
-    mtx_x = ((f32 (*)[4])lbl_801A6D00)[0][3];
-    mtx_y = ((f32 (*)[4])lbl_801A6D00)[1][3];
-    mtx_z = ((f32 (*)[4])lbl_801A6D00)[2][3];
+    mtx_x = lbl_801A6D00->mtxA[0][3];
+    mtx_y = lbl_801A6D00->mtxA[1][3];
+    mtx_z = lbl_801A6D00->mtxA[2][3];
     lbl_8006DB30();
 
     sp28.x = mtx_x;

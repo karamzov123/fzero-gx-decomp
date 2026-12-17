@@ -68,6 +68,14 @@ def main(argv):
                 sa, sb = objsig.sig(pa)['sections'], objsig.sig(pb)['sections']
                 diff = sorted(s for s in set(sa) | set(sb) if sa.get(s) != sb.get(s))
                 print(f'{reg} code identical; sections differ: {", ".join(diff) or "(symbols/relocations only)"}')
+                if not diff:
+                    ca, _ = objsig.canon(objsig.sig(pa)); cb, _ = objsig.canon(objsig.sig(pb))
+                    for s in sorted(set(ca['relocs']) | set(cb['relocs'])):
+                        ra, rb = set(ca['relocs'].get(s, [])), set(cb['relocs'].get(s, []))
+                        for r in sorted(ra - rb)[:4]: print(f'    {s} reloc only in current:   {r}')
+                        for r in sorted(rb - ra)[:4]: print(f'    {s} reloc only in candidate: {r}')
+                    for x in sorted(ca['defs'] - cb['defs'])[:4]: print(f'    symbol only in current:   {x}')
+                    for x in sorted(cb['defs'] - ca['defs'])[:4]: print(f'    symbol only in candidate: {x}')
             total += 1
             if ri == 0:
                 for fn in show:

@@ -59,10 +59,10 @@ u8 pad_0[0x8];
 EffectObj *obj;
 } EffectHolder;
 
-typedef struct {
-u8 pad_0[0x2C];
-f32 unk_2C;
-} CameraLike;
+
+
+
+
 
 
 
@@ -286,15 +286,15 @@ typedef struct Sig_fn_80036070_Fn80036070Data {
 } Sig_fn_80036070_Fn80036070Data;
 
 
-typedef struct {
-    u8 unk00[0x2c];
-    f32 value;
-} GlobalData;
 
-typedef struct {
-    u8 pad[0x30];
-    f32 mtx[3][4];
-} Cam_801A6D00;
+
+
+
+
+
+
+
+
 
 typedef struct {
     u32 flags;
@@ -355,7 +355,7 @@ extern void fn_1_D07E0(f32 arg0, f32 arg1, f32 arg2);
 extern void GXGetTexObjAll(const Sig_fn_80036070_Fn80036070Data *, u32 *, u16 *, u16 *, u32 *, u32 *, u32 *, u8 *);
 extern void fn_8006F120(Vec3 *arg0, Vec3 *arg1);
 extern f32 fn_8006F774(f32 arg0, f32 arg1);
-extern CameraLike *lbl_801A6D00;
+#include "mathutil_data.h"
 extern s8 camera_get_state(void);
 extern u8 fn_1_5348(void);
 extern void fn_1_550A8(void);
@@ -908,7 +908,7 @@ void fn_1_79654(void) {
             }
         }
         if (mode == 1 || (u8)(mode - 3) <= 1) {
-            lbl_8006DD14(((Cam_801A6D00 **)&lbl_801A6D00)[0]->mtx, mtx);
+            lbl_8006DD14(lbl_801A6D00->mtxB, mtx);
             GXGetViewportv(proj);
             GXGetScissor(&a, &b, &c, &d);
             GXGetProjectionv(vp);
@@ -918,7 +918,7 @@ void fn_1_79654(void) {
             fn_80072270(vp);
             fn_80074188(a, b, c, d);
             GXSetViewport(proj[0], proj[1], proj[2], proj[3], proj[4], proj[5]);
-            lbl_8006DD14(mtx, ((Cam_801A6D00 **)&lbl_801A6D00)[0]->mtx);
+            lbl_8006DD14(mtx, lbl_801A6D00->mtxB);
         }
     }
 }
@@ -1094,7 +1094,7 @@ s32 fn_1_79C88(EffectManager *manager, u32 *out, s32 reverse, f32 value) {
 
     lbl_8006E1B0((u8 *)data + 8, &result);
     phase = -result.angle;
-    limit = -((GlobalData *)lbl_801A6D00)->value;
+    limit = -lbl_801A6D00->mtxA[2][3];
     if ((manager->flags & 2) != 0) {
         if (limit < 1.1920929e-07f) {
             index = 0;
@@ -1203,7 +1203,7 @@ result = lbl_1_data_4;
 }
 lbl_8006E1B0((Vec3 *)obj->unk_8, &pos);
 depth = -pos.z;
-dist = -lbl_801A6D00->unk_2C;
+dist = -lbl_801A6D00->mtxA[2][3];
 if (tbl->flags & 2) {
 if (dist < c->unk_AC) {
 i = 0;
@@ -1346,7 +1346,7 @@ result = lbl_1_data_4;
 lbl_8006E1B0((Vec3 *)obj->unk_8, &pos);
 depth = -pos.z;
 if (arg0->flags & 2) {
-dist = -lbl_801A6D00->unk_2C;
+dist = -lbl_801A6D00->mtxA[2][3];
 } else {
 dist = depth;
 }
@@ -2040,7 +2040,7 @@ void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale) {
     } else if ((lbl_1_bss_6D7A0 & 0x3F) < 63) {
         lbl_1_bss_6D7A0 = lbl_1_bss_6D7A0 + 1;
     }
-    lbl_8006DD14((*(f32 (**)[4])&lbl_801A6D00) + 3, mtx);
+    lbl_8006DD14(lbl_801A6D00->mtxB, mtx);
     GXGetViewportv(viewport);
     GXGetScissor(&sx, &sy, &sw, &sh);
     fn_1_A71CC();
@@ -2071,7 +2071,7 @@ void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale) {
     fn_1_A722C();
     fn_80074188(sx, sy, sw, sh);
     GXSetViewport(viewport[0], viewport[1], viewport[2], viewport[3], viewport[4], viewport[5]);
-    lbl_8006DD14(mtx, (*(f32 (**)[4])&lbl_801A6D00) + 3);
+    lbl_8006DD14(mtx, lbl_801A6D00->mtxB);
 }
 
 

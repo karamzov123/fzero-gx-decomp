@@ -21,7 +21,7 @@ typedef struct {
     BgColor color;
 } BgSprite;
 
-extern u32 lbl_801A6D00;
+#include "mathutil_data.h"
 /* The color is passed by value: MWCC copies it to the stack and passes the copy's address. */
 extern void fn_800736C0();
 extern void lbl_8006E1D8(void *, f32, f32, f32);
@@ -63,7 +63,7 @@ void fn_1_9E608(s32 count, BgSprite *list) {
     fn_8007245C(0x2200);
     lbl_8006DAEC();
     lbl_8006D758();
-    GXLoadPosMtxImm((const void *)lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     lbl_8006DB30();
 
     sprites = list;
@@ -152,7 +152,7 @@ void fn_1_9EA94(BgSprite *sprite) {
     fn_8007245C(0x2200);
     lbl_8006DAEC();
     lbl_8006D758();
-    GXLoadPosMtxImm((const void *)lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     lbl_8006DB30();
     col = sprite->color;
     fn_800736C0(0, col);
@@ -221,7 +221,7 @@ void fn_1_9EDE8(BackgroundQuad *quad) {
     fn_8007245C(0x2200);
     lbl_8006DAEC();
     lbl_8006D758();
-    GXLoadPosMtxImm((const void *)lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     lbl_8006DB30();
     color = quad->color.word;
     fn_800736C0(0, &color);

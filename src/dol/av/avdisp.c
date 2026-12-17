@@ -82,7 +82,7 @@ u32 lbl_801A6D98;
 s32 lbl_801A6D94;
 AvDrawCallback lbl_801A6D90;
 
-extern void *lbl_801A6D00; /* mathutil's matrix A */
+#include "mathutil_data.h"
 
 extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 maxLod);
 extern void GXSetCurrentMtx(u32 id);
@@ -833,7 +833,7 @@ void fn_80078C28(AvModel *model) {
     u32 i;
 
     for (i = 0; i < model->matrixCount; i++) {
-        lbl_8006DFFC(lbl_801A6D00, lbl_801A6DA4[i], &lbl_801A6DA8[i]);
+        lbl_8006DFFC(lbl_801A6D00->mtxA, lbl_801A6DA4[i], &lbl_801A6DA8[i]);
     }
     UploadMatrices(model->matrices);
 }

@@ -283,7 +283,7 @@ extern void fn_1_8658C(u8 index, camera_get_position_delta_Vec3 *out);
 extern void fn_1_AEB8(void *camera);
 extern void fn_1_AFC8(fn_1_AFC8_Camera *cam);
 extern void fn_1_863E4(int index, void *arg);
-extern Transform *lbl_801A6D00;
+#include "mathutil_data.h"
 extern CameraStateLocal *lbl_801A66CC;
 extern u32 lbl_1_bss_F5C;
 extern void fn_1_8840(void);
@@ -1483,9 +1483,9 @@ f32 camera_get_target_orientation(camera_get_target_orientation_CameraObject *ca
         return 1.0f;
     }
 
-    lbl_801A66CC->unk_D4 = -lbl_801A6D00->unk_08;
-    lbl_801A66CC->unk_D8 = -lbl_801A6D00->unk_18;
-    lbl_801A66CC->unk_DC = -lbl_801A6D00->unk_28;
+    lbl_801A66CC->unk_D4 = -lbl_801A6D00->mtxA[0][2];
+    lbl_801A66CC->unk_D8 = -lbl_801A6D00->mtxA[1][2];
+    lbl_801A66CC->unk_DC = -lbl_801A6D00->mtxA[2][2];
     return lbl_8006D6FC(&lbl_801A66CC->unk_D4, &target->unk_50);
 }
 

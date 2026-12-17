@@ -57,7 +57,7 @@ typedef struct {
     AvVertex verts[16];
 } AvLine;
 
-extern f32 (*lbl_801A6D00)[4];
+#include "mathutil_data.h"
 
 extern void fn_800746A8(u8, u32);
 extern void *fn_1_5448C(void *);
@@ -88,7 +88,7 @@ void fn_1_5773C(AvVec *a, AvVec *b, AvColor *color) {
 
     fn_1_57DC0();
     c = *color;
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     GXBegin(0xA8, 0, 2);
     GXPosition3f32(a->x, a->y, a->z);
     GXColor4u8(c.r, c.g, c.b, c.a);
@@ -106,7 +106,7 @@ void fn_1_57810(u16 n, AvVec *verts, AvColor *color) {
     }
     fn_1_57DC0();
     c = *color;
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     GXBegin(0xB0, 0, n);
     p = verts;
     for (i = n; i > 0; i--) {
@@ -118,7 +118,7 @@ void fn_1_57810(u16 n, AvVec *verts, AvColor *color) {
 
 void fn_1_579A0(AvVertex *a, AvVertex *b) {
     fn_1_57DC0();
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     GXBegin(0xA8, 0, 2);
     GXPosition3f32(a->x, a->y, a->z);
     GXColor4u8(a->color.r, a->color.g, a->color.b, a->color.a);
@@ -134,7 +134,7 @@ void fn_1_57A70(u16 n, AvVertex *verts) {
         return;
     }
     fn_1_57DC0();
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     GXBegin(0xB0, 0, n);
     p = verts;
     for (i = n; i > 0; i--) {
@@ -284,7 +284,7 @@ void fn_1_58248(void) {
     lbl_8006DCA4();
     fn_80074918(1, 3, 1);
     fn_1_57DC0();
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     for (i = 0; i < lbl_1_bss_6C844; i++) {
         line = &lbl_1_bss_6C840[i];
         lbl_1_data_1C670.zMode = line->zMode;

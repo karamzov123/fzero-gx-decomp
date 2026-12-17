@@ -2299,7 +2299,7 @@ typedef struct {
 } ColiWork;
 
 extern ColiWork *lbl_801A66CC;
-extern f32 *lbl_801A6D00;
+#include "mathutil_data.h"
 extern void mathutil_mtxA_from_quat(void *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
@@ -3682,7 +3682,7 @@ void fn_1_25480(Fn_1_25480_Obj *p, void *vel, f32 rate)
     }
 
     if (p->flags & 0x2) {
-        mtx = lbl_801A6D00;
+        mtx = lbl_801A6D00->mtxA[0];
         grip = 3.4f * (0.3f + ((mtx[10] * p->f1C4) + ((mtx[2] * p->f1BC) + (mtx[6] * p->f1C0))));
         if (grip > 1.0f) {
             grip = 1.0f;
@@ -5236,7 +5236,7 @@ static void stcoli_fallback_axis(Racer290E8 *p, Vec3 *axis)
 
     lbl_8006E1F0((void *)&up, 0.0f, 1.0f, 0.0f);
     if (!(lbl_8006D6FC((void *)&up, (void *)&p->unk_1BC) > 0.0f)) {
-        f32 (*cam)[4] = (f32 (*)[4])lbl_801A6D00;
+        f32 (*cam)[4] = (f32 (*)[4])lbl_801A6D00->mtxA[0];
         col.x = cam[0][0];
         col.y = cam[1][0];
         col.z = cam[2][0];
@@ -6179,9 +6179,9 @@ f32 fn_1_2B478(void *arg0) {
     if (!((*(s32 *)((u8 *)(temp_r5) + 124)) & 0x01800000) || ((*(f32 *)((u8 *)(arg0) + 456)) <= 0.0f)) {
         return (1.0f);
     }
-    lbl_801A66CC->delta.x = -lbl_801A6D00[2];
-    lbl_801A66CC->delta.y = -lbl_801A6D00[6];
-    lbl_801A66CC->delta.z = -lbl_801A6D00[10];
+    lbl_801A66CC->delta.x = -lbl_801A6D00->mtxA[0][2];
+    lbl_801A66CC->delta.y = -lbl_801A6D00->mtxA[1][2];
+    lbl_801A66CC->delta.z = -lbl_801A6D00->mtxA[2][2];
     return lbl_8006D6FC(&lbl_801A66CC->delta, ((u8 *)(temp_r5) + 0x50));
 }
 /* fzgx:end fn_1_2B478 */

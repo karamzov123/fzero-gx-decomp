@@ -342,7 +342,7 @@ extern u8 fn_1_12850(void);
 extern u32 fn_1_1FC98(void *pos, u32 mask);
 extern u32 camera_is_mode_0x0b(void);
 extern void fn_8006E294(fn_1_9CCE8_Vec3 *);
-extern u32 lbl_801A6D00;
+#include "mathutil_data.h"
 extern u8 * fn_1_14F04(void);
 extern void fn_1_85C58(s32 index, f32 arg1);
 extern void fn_80006E10(const char *path);
@@ -2430,9 +2430,9 @@ void fn_1_9CD6C(void *arg0, f32 arg1) {
     length = lbl_8006D0B4(squared);
 
     if (length > 0.01f + arg1) {
-        lbl_8006DB74((u8 *)lbl_801A6D00 + 0x60);
+        lbl_8006DB74(lbl_801A6D00->unk_60);
         lbl_8006D848((length - arg1) / length);
-        lbl_8006DFC4((u8 *)lbl_801A6D00 + 0x60);
+        lbl_8006DFC4(lbl_801A6D00->unk_60);
     }
 }
 

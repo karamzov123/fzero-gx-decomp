@@ -77,7 +77,7 @@ typedef struct {
 typedef f32 ShadowMtx[3][4];
 
 extern ShadowCam *lbl_801A66CC;
-extern ShadowMtx *lbl_801A6D00;
+#include "mathutil_data.h"
 
 extern void *GXGetTexBufferSize(int, int, int, int, int);
 extern void GXInitTexObj(void *, void *, int, int, int, int, int, int);
@@ -350,7 +350,7 @@ void fn_1_56D4C(ShadowMap *entry) {
         lbl_8006D668(&f);
         {
             ShadowVec trans = {0.0f, 0.0f, 0.0f};
-            m = *lbl_801A6D00;
+            m = lbl_801A6D00->mtxA;
             m[0][0] = e.x;
             m[0][1] = f.x;
             m[0][2] = d.x;
@@ -366,10 +366,10 @@ void fn_1_56D4C(ShadowMap *entry) {
         }
         lbl_8006DAEC();
         lbl_8006DF44();
-        lbl_8006DB74(lbl_801A6D00[2]);
+        lbl_8006DB74(lbl_801A6D00->unk_60);
         lbl_8006DB30();
         lbl_8006E15C(1.0f, 1.0f, 0.0f);
-        lbl_8006DFC4(lbl_801A6D00[2]);
+        lbl_8006DFC4(lbl_801A6D00->unk_60);
         lbl_8006DFC4(target->mtx);
         mathutil_mtxA_set_translate(&target->pos);
         lbl_8006DB74(entry->mtx);
@@ -413,7 +413,7 @@ void fn_1_571E8(ShadowQuad *quad) {
     fn_800728A8(1, 7, 6, 0);
     fn_80074918(1, quad->mode, 0);
     lbl_8006D758();
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     GXBegin(0x80, 0, 4);
 
     GXPosition3f32(quad->p0.x, quad->p0.y, quad->p0.z);
@@ -458,15 +458,15 @@ void fn_1_5745C(ShadowMap *src, ShadowColor *color) {
         return;
     }
     lbl_8006DFC4(src->mtx);
-    list = fn_1_54384(lbl_801A6D00[0][2][3]);
+    list = fn_1_54384(lbl_801A6D00->mtxA[2][3]);
     quad->draw = fn_1_571E8;
     /* The camera position is the locked-cache matrix's translation. */
     mathutil_mtxA_get_translate_vec((f32 *)LC_BASE, &lbl_801A66CC->pos);
     lbl_801A66CC->pos.z = -lbl_801A66CC->pos.z;
     if (lbl_801A66CC->pos.z > 6.1) {
-        lbl_8006DB74(lbl_801A6D00[2]);
+        lbl_8006DB74(lbl_801A6D00->unk_60);
         lbl_8006D848((lbl_801A66CC->pos.z - 3.0f) / lbl_801A66CC->pos.z);
-        lbl_8006DFC4(lbl_801A6D00[2]);
+        lbl_8006DFC4(lbl_801A6D00->unk_60);
         quad->mode = 3;
     } else {
         quad->mode = 7;

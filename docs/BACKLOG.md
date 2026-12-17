@@ -30,6 +30,16 @@ All 7 remaining data units are hand-owned, typed data-only TUs (zero generated `
   memcard.c, coli_b.c, effect.c, accessory.c, rob.c, bg_cas_d.c, effect_car.c, sel_static_disp.c. Some sites are
   legitimate byte buffers or file formats; the counts are review queues. Typing them (shared struct headers, then
   member access) is now the largest open recompilation item; every rewrite must keep all three regions byte-identical.
+  2026-12-17: 2,670 after the mathutil block (`lbl_801A6D00`, 46 files, 16 private type spellings) became one
+  `MathutilData *` in `include/mathutil_data.h` (layout in `include/mathutil_lc.h`, 0x1C0 bytes); code identical in
+  every file. Recipe and tools: `tools/consolidate/decl_census.py` ranks shared objects by distinct declaration
+  spellings (131 left; next `lbl_801A66CC` 14, `lbl_1_rodata_26F8` 11, `lbl_1_bss_6EAD0` 11, `lbl_1_bss_D58` 10);
+  `views_census.py` ranks byte-offset views per function and base; `retype_global.py SYMBOL LAYOUT.json OUTDIR
+  FILES --include HEADER` rewrites each file's private declaration and views into member access (candidates only),
+  keeping line numbers; the files it cannot convert (private struct views) are listed for hand edits; check every
+  candidate with `tryfile.py`, then `gate.sh`. Wrong local prototypes surface as compile errors once the pointer is
+  typed: fix them to the definition, but keep a caller's narrower parameter when retail truncates (burner.c's
+  `fn_1_6A0C(u8, ...)`).
 - **R6 (`devices`: 45, `lost_code`: 39 stripped-function stand-ins that are not devices (docs/ASM_POLICY.md 3a, owner 2026-12-17), `pragma_setters`: 17 non-SDK):** all 17 non-SDK pragmas audited on shipped MWCC compilers (6 CRI ADX, 2 CRI Sofdec, 3 DOL AV/THP, 6 `main_rel`); remaining devices are CRI ADX compiler-diff workarounds, and documented scheduling/regalloc sites.
 - **R7 (naming & interfaces):** 4,977 of 7,384 functions still `fn_` named (`fn_named` in `tools/scope_metrics.py`); name a collapsed file with `tools/consolidate/name_bundle.py FILE`, apply with `fzgx rename --map MAP` then `tools/consolidate/rename_regions.py MAP`; pasted `/* begin ... */` header blocks in `src/` are now at 0.
 

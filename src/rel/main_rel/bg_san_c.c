@@ -411,7 +411,7 @@ typedef struct DB53CRoot {
 
 
 s32 lbl_1_data_3DC70 = -1;
-extern u32 lbl_801A6D00;
+#include "mathutil_data.h"
 
 extern s32 fn_1_6F84(void);
 extern f32 fn_1_DC084();
@@ -423,7 +423,7 @@ extern u32 fn_1_1FC98(DB53CVec *, s32);
 extern u8 *fn_1_8627C(s32);
 extern void fn_1_DB9B0();
 
-extern void u_gxutil_upload_some_mtx(u32, u32);
+extern void u_gxutil_upload_some_mtx(void *matrix, s32 id);
 extern u32 GXGetTexObjFmt(void *);
 extern u16 GXGetTexObjHeight(void *);
 extern u16 GXGetTexObjWidth(void *);
@@ -454,7 +454,7 @@ void fn_1_DB53C(void *arg0, f32 arg1) {
     tex = ((DB53CRoot *)lbl_1_bss_38458)->scene->holder->tex;
 
     lbl_8006DCA4();
-    u_gxutil_upload_some_mtx(lbl_801A6D00, 0);
+    u_gxutil_upload_some_mtx(lbl_801A6D00->mtxA, 0);
     fn_80072864(0);
     fn_800728A8(1, 4, 1, 0);
     fn_80073778(tex, 0);

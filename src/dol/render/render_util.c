@@ -40,7 +40,7 @@ typedef struct RenderRect {
 extern GXColor lbl_801A6408;
 extern s32 lbl_801A6728;
 extern s32 lbl_801A66A0;
-extern void *lbl_801A6D00;
+#include "mathutil_data.h"
 
 extern f32 lbl_8006D188(s32);
 extern void fn_8006E5FC(RenderQuat *);
@@ -279,7 +279,7 @@ void fn_80008204(GXColor *color) {
 
     lbl_8006DAEC();
     lbl_8006D758();
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     lbl_8006DB30();
     GXBegin(0x80, 0, 4);
     GX_WRITE_F32(x1);
@@ -463,7 +463,7 @@ void fn_80008C20(RenderVec *arg0, RenderVec *arg1, RenderVec *arg2) {
         lbl_8006D7DC(arg0);
         return;
     }
-    p = (f32 *)lbl_801A6D00;
+    p = (f32 *)lbl_801A6D00->mtxA;
     p[0] = t.x;
     p[1] = t2.x;
     p[2] = v.x;

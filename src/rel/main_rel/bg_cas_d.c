@@ -95,7 +95,7 @@ typedef struct {
     fn_1_1018BC_Color unk_C;
 } fn_1_1018BC_Vertex;
 extern void *lbl_801A66CC;
-extern void *lbl_801A6D00;
+#include "mathutil_data.h"
 extern void fn_1_1011CC(int, int);
 extern u32 fn_1_1FB80(void *pos, u32 mask);
 extern void fn_1_55210(void *value);
@@ -906,7 +906,7 @@ void fn_1_FFE7C(void *arg0) {
 
     lbl_8006DBAC((Vec3 *)lbl_801A66CC);
     fn_8006E294((fn_1_9CCE8_Vec3 *)&loc_14);
-    lbl_8006DBAC((Vec3 *)((u8 *)lbl_801A6D00 + 0x30));
+    lbl_8006DBAC((Vec3 *)(lbl_801A6D00->mtxB));
     fn_8006E294(&loc_20);
     t4 = lbl_8006D0B4(mathutil_vec_distance_sq((Vec3 *)&loc_20, (Vec3 *)&loc_14));
     *(f32 *)((u8 *)arg0 + 8) = t4;
@@ -1126,7 +1126,7 @@ void fn_1_10069C(void *obj_raw) {
     fn_800724C8();
     fn_8007245C(0x2200);
     lbl_8006D758();
-    GXLoadPosMtxImm((const void *)lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
 
     CUR(0) = 216;
     CUR(1) = 122;
@@ -1136,7 +1136,7 @@ void fn_1_10069C(void *obj_raw) {
     GXBegin(0x90, 0, 8);
     F65_DUMMY_QUADS();
 
-    lbl_8006DBAC((Vec3 *)((u8 *)lbl_801A6D00 + 0x30));
+    lbl_8006DBAC((Vec3 *)(lbl_801A6D00->mtxB));
     fn_8006E294((fn_1_9CCE8_Vec3 *)snap);
     if (snap[0] < 0.0f) {
         snap[0] -= 6.0f;

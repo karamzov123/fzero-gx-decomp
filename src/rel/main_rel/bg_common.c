@@ -1147,7 +1147,7 @@ extern u32 lbl_1_bss_85288[2];
 
 
 extern s32 lbl_1_bss_85294;
-extern f32 (*lbl_801A6D00)[4];
+#include "mathutil_data.h"
 
 extern void fn_1_627C(int);
 extern void fn_1_862D4(s32, fn_1_104730_Vec *);
@@ -1223,17 +1223,17 @@ void fn_1_104730(int index, int use_matrix) {
         fn_1_862D4(mode, &pos);
         if (use_matrix != 0) {
             f32 zero;
-            fn_1_8636C(mode, lbl_801A6D00);
+            fn_1_8636C(mode, lbl_801A6D00->mtxA);
             zero = 0.0f;
             mathutilData->mtxA[0][3] = zero;
             mathutilData->mtxA[1][3] = zero;
             mathutilData->mtxA[2][3] = zero;
-            entry->basis.dir.x = -lbl_801A6D00[0][2];
-            entry->basis.dir.y = -lbl_801A6D00[1][2];
-            entry->basis.dir.z = -lbl_801A6D00[2][2];
-            entry->basis.up.x = lbl_801A6D00[0][1];
-            entry->basis.up.y = lbl_801A6D00[1][1];
-            entry->basis.up.z = lbl_801A6D00[2][1];
+            entry->basis.dir.x = -lbl_801A6D00->mtxA[0][2];
+            entry->basis.dir.y = -lbl_801A6D00->mtxA[1][2];
+            entry->basis.dir.z = -lbl_801A6D00->mtxA[2][2];
+            entry->basis.up.x = lbl_801A6D00->mtxA[0][1];
+            entry->basis.up.y = lbl_801A6D00->mtxA[1][1];
+            entry->basis.up.z = lbl_801A6D00->mtxA[2][1];
             lbl_8006DB74(entry->unk_48);
         }
         lbl_8006DB30();
@@ -1397,7 +1397,7 @@ void Starter(void *arg0, f32 arg1) {
 typedef struct { f32 x, y, z; } Vec;
 
 extern u32 lbl_801A66A0;
-extern f32 (*lbl_801A6D00)[4];
+
 extern u32 camera_get_status(void);
 extern u32 fn_1_7BEAC(u32);
 extern s32 fn_1_F2F34(void);
@@ -1495,7 +1495,7 @@ void StarterDisp(void) {
         }
         if (v19 == 0) {
             lbl_8006D758();
-            fn_1_560F0(0, lbl_801A6D00);
+            fn_1_560F0(0, lbl_801A6D00->mtxA);
             lbl_8006DBE4();
             mathutil_mtxA_rotate_x((182.04445f * *(f32 *)(state + 120)));
             if (v3) lbl_8006E0B4(2.3f, 0.0f, 0.0f);
@@ -1503,7 +1503,7 @@ void StarterDisp(void) {
             fn_1_556B8((void *)*(u32 *)(p_lbl_1_bss_38460->unk_8->unk_8 + 48));
         } else if (v19 == 2) {
             lbl_8006D758();
-            fn_1_560F0(0, lbl_801A6D00);
+            fn_1_560F0(0, lbl_801A6D00->mtxA);
             lbl_8006DBE4();
             mathutil_mtxA_rotate_x((182.04445f * *(f32 *)(state + 120)));
             fn_80072558();
@@ -1515,7 +1515,7 @@ void StarterDisp(void) {
         } else if (v19 == 1) {
             lbl_8006D7F4(1.0f, 0.0f, 0.0f);
             lbl_8006E15C(-1.0f, 1.0f, 1.0f);
-            fn_1_560F0(0, lbl_801A6D00);
+            fn_1_560F0(0, lbl_801A6D00->mtxA);
             lbl_8006DBE4();
             mathutil_mtxA_rotate_x((182.04445f * *(f32 *)(state + 120)));
             if (v3) lbl_8006E0B4(2.3f, 0.0f, 0.0f);

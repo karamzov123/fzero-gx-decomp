@@ -35,7 +35,7 @@ typedef struct {
 
 extern u32 lbl_801A63C0;
 extern u32 lbl_801A66A0;
-extern void *lbl_801A6D00;
+#include "mathutil_data.h"
 extern u8 lbl_1_bss_3BC0[32];
 extern u8 lbl_1_bss_6D620[0x78];
 
@@ -942,7 +942,7 @@ void fn_1_D550C(void *arg) {
         return;
     }
     dir = forward;
-    fn_1_8636C(mode, lbl_801A6D00);
+    fn_1_8636C(mode, lbl_801A6D00->mtxA);
     lbl_8006E1C0(&dir, &dir);
     lbl_8006D668(&dir);
     fn_1_A714C(&a, &b, &c, &d);

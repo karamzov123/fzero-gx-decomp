@@ -25,19 +25,19 @@
 
 
 
-struct fn_1_A7F84_lbl_801A6D00 {
-    u32 unk_0;
-};
 
 
-typedef struct FnA8528Config {
-    u8 pad_0c[0x0c];
-    f32 unk_0c;
-    u8 pad_10[0x0c];
-    f32 unk_1c;
-    u8 pad_20[0x0c];
-    f32 unk_2c;
-} FnA8528Config;
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -371,7 +371,7 @@ extern void lbl_8006DD7C(void);
 extern void fn_800711A8(void *value);
 extern void fn_1_A8DD4(const char *format, ...);
 extern void fn_1_A8F40(u8 arg0);
-extern FnA8528Config *lbl_801A6D00;
+#include "mathutil_data.h"
 extern u32 mathutil_mtxA_rotate_y(u32);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void mathutil_mtxA_rotate_x(u32);
@@ -964,41 +964,41 @@ void fn_1_A7F84(void *arg0, u32 arg1) {
         lbl_8006D998(0x4000U);
         mathutil_mtxA_rotate_y((*(s16 *)((u8 *)(arg0) + 4)));
         mathutil_mtxA_rotate_x(0U);
-        (*(f32 *)(((*((struct fn_1_A7F84_lbl_801A6D00 *)&lbl_801A6D00)).unk_0) + 12)) = 0.0f;
-        (*(f32 *)(((*((struct fn_1_A7F84_lbl_801A6D00 *)&lbl_801A6D00)).unk_0) + 28)) = (*(f32 *)((u8 *)(arg0) + 28));
-        (*(f32 *)(((*((struct fn_1_A7F84_lbl_801A6D00 *)&lbl_801A6D00)).unk_0) + 44)) = (*(f32 *)((u8 *)(arg0) + 32));
+        lbl_801A6D00->mtxA[0][3] = 0.0f;
+        lbl_801A6D00->mtxA[1][3] = (*(f32 *)((u8 *)(arg0) + 28));
+        lbl_801A6D00->mtxA[2][3] = (*(f32 *)((u8 *)(arg0) + 32));
         return;
     case 3:
         lbl_8006D998((*(s16 *)((u8 *)(arg0) + 10)));
         mathutil_mtxA_rotate_y((*(s16 *)((u8 *)(arg0) + 8)));
         mathutil_mtxA_rotate_x((*(s16 *)((u8 *)(arg0) + 6)));
-        (*(f32 *)(((*((struct fn_1_A7F84_lbl_801A6D00 *)&lbl_801A6D00)).unk_0) + 12)) = (*(f32 *)((u8 *)(arg0) + 36));
-        (*(f32 *)(((*((struct fn_1_A7F84_lbl_801A6D00 *)&lbl_801A6D00)).unk_0) + 28)) = (*(f32 *)((u8 *)(arg0) + 40));
-        (*(f32 *)(((*((struct fn_1_A7F84_lbl_801A6D00 *)&lbl_801A6D00)).unk_0) + 44)) = (*(f32 *)((u8 *)(arg0) + 44));
+        lbl_801A6D00->mtxA[0][3] = (*(f32 *)((u8 *)(arg0) + 36));
+        lbl_801A6D00->mtxA[1][3] = (*(f32 *)((u8 *)(arg0) + 40));
+        lbl_801A6D00->mtxA[2][3] = (*(f32 *)((u8 *)(arg0) + 44));
         return;
     case 4:
         lbl_8006D998((*(s16 *)((u8 *)(arg0) + 16)));
         mathutil_mtxA_rotate_y((*(s16 *)((u8 *)(arg0) + 14)));
         mathutil_mtxA_rotate_x((*(s16 *)((u8 *)(arg0) + 12)));
-        (*(f32 *)(((*((struct fn_1_A7F84_lbl_801A6D00 *)&lbl_801A6D00)).unk_0) + 12)) = (*(f32 *)((u8 *)(arg0) + 48));
-        (*(f32 *)(((*((struct fn_1_A7F84_lbl_801A6D00 *)&lbl_801A6D00)).unk_0) + 28)) = (*(f32 *)((u8 *)(arg0) + 52));
-        (*(f32 *)(((*((struct fn_1_A7F84_lbl_801A6D00 *)&lbl_801A6D00)).unk_0) + 44)) = (*(f32 *)((u8 *)(arg0) + 56));
+        lbl_801A6D00->mtxA[0][3] = (*(f32 *)((u8 *)(arg0) + 48));
+        lbl_801A6D00->mtxA[1][3] = (*(f32 *)((u8 *)(arg0) + 52));
+        lbl_801A6D00->mtxA[2][3] = (*(f32 *)((u8 *)(arg0) + 56));
         return;
     case 5:
         lbl_8006D998((s16) (-0x4000 - ((*(s16 *)((u8 *)(arg0) + 10)) + 0x4000)));
         mathutil_mtxA_rotate_y((*(s16 *)((u8 *)(arg0) + 8)));
         mathutil_mtxA_rotate_x((s16) (-0x4000 - ((*(s16 *)((u8 *)(arg0) + 6)) + 0x4000)));
-        (*(f32 *)(((*((struct fn_1_A7F84_lbl_801A6D00 *)&lbl_801A6D00)).unk_0) + 12)) = (f32) -(*(f32 *)((u8 *)(arg0) + 36));
-        (*(f32 *)(((*((struct fn_1_A7F84_lbl_801A6D00 *)&lbl_801A6D00)).unk_0) + 28)) = (*(f32 *)((u8 *)(arg0) + 40));
-        (*(f32 *)(((*((struct fn_1_A7F84_lbl_801A6D00 *)&lbl_801A6D00)).unk_0) + 44)) = (*(f32 *)((u8 *)(arg0) + 44));
+        lbl_801A6D00->mtxA[0][3] = (f32) -(*(f32 *)((u8 *)(arg0) + 36));
+        lbl_801A6D00->mtxA[1][3] = (*(f32 *)((u8 *)(arg0) + 40));
+        lbl_801A6D00->mtxA[2][3] = (*(f32 *)((u8 *)(arg0) + 44));
         return;
     case 6:
         lbl_8006D998((s16) (0x4000 - ((*(s16 *)((u8 *)(arg0) + 16)) - 0x4000)));
         mathutil_mtxA_rotate_y((*(s16 *)((u8 *)(arg0) + 14)));
         mathutil_mtxA_rotate_x((s16) (0x4000 - ((*(s16 *)((u8 *)(arg0) + 12)) - 0x4000)));
-        (*(f32 *)(((*((struct fn_1_A7F84_lbl_801A6D00 *)&lbl_801A6D00)).unk_0) + 12)) = (f32) -(*(f32 *)((u8 *)(arg0) + 48));
-        (*(f32 *)(((*((struct fn_1_A7F84_lbl_801A6D00 *)&lbl_801A6D00)).unk_0) + 28)) = (*(f32 *)((u8 *)(arg0) + 52));
-        (*(f32 *)(((*((struct fn_1_A7F84_lbl_801A6D00 *)&lbl_801A6D00)).unk_0) + 44)) = (*(f32 *)((u8 *)(arg0) + 56));
+        lbl_801A6D00->mtxA[0][3] = (f32) -(*(f32 *)((u8 *)(arg0) + 48));
+        lbl_801A6D00->mtxA[1][3] = (*(f32 *)((u8 *)(arg0) + 52));
+        lbl_801A6D00->mtxA[2][3] = (*(f32 *)((u8 *)(arg0) + 56));
         return;
     case 7:
         lbl_8006D91C(-0x4000U);
@@ -1009,17 +1009,17 @@ void fn_1_A7F84(void *arg0, u32 arg1) {
         lbl_8006D998((s16) (0x4000 - ((*(s16 *)((u8 *)(arg0) + 24)) - 0x4000)));
         mathutil_mtxA_rotate_y((*(s16 *)((u8 *)(arg0) + 22)));
         mathutil_mtxA_rotate_x((s16) (0x4000 - ((*(s16 *)((u8 *)(arg0) + 20)) - 0x4000)));
-        (*(f32 *)(((*((struct fn_1_A7F84_lbl_801A6D00 *)&lbl_801A6D00)).unk_0) + 12)) = (f32) -(*(f32 *)((u8 *)(arg0) + 60));
-        (*(f32 *)(((*((struct fn_1_A7F84_lbl_801A6D00 *)&lbl_801A6D00)).unk_0) + 28)) = (*(f32 *)((u8 *)(arg0) + 64));
-        (*(f32 *)(((*((struct fn_1_A7F84_lbl_801A6D00 *)&lbl_801A6D00)).unk_0) + 44)) = (*(f32 *)((u8 *)(arg0) + 68));
+        lbl_801A6D00->mtxA[0][3] = (f32) -(*(f32 *)((u8 *)(arg0) + 60));
+        lbl_801A6D00->mtxA[1][3] = (*(f32 *)((u8 *)(arg0) + 64));
+        lbl_801A6D00->mtxA[2][3] = (*(f32 *)((u8 *)(arg0) + 68));
         return;
     case 9:
         lbl_8006D998((*(s16 *)((u8 *)(arg0) + 24)));
         mathutil_mtxA_rotate_y((*(s16 *)((u8 *)(arg0) + 22)));
         mathutil_mtxA_rotate_x((*(s16 *)((u8 *)(arg0) + 20)));
-        (*(f32 *)(((*((struct fn_1_A7F84_lbl_801A6D00 *)&lbl_801A6D00)).unk_0) + 12)) = (*(f32 *)((u8 *)(arg0) + 60));
-        (*(f32 *)(((*((struct fn_1_A7F84_lbl_801A6D00 *)&lbl_801A6D00)).unk_0) + 28)) = (*(f32 *)((u8 *)(arg0) + 64));
-        (*(f32 *)(((*((struct fn_1_A7F84_lbl_801A6D00 *)&lbl_801A6D00)).unk_0) + 44)) = (*(f32 *)((u8 *)(arg0) + 68));
+        lbl_801A6D00->mtxA[0][3] = (*(f32 *)((u8 *)(arg0) + 60));
+        lbl_801A6D00->mtxA[1][3] = (*(f32 *)((u8 *)(arg0) + 64));
+        lbl_801A6D00->mtxA[2][3] = (*(f32 *)((u8 *)(arg0) + 68));
         /* fallthrough */
     default:
         return;
@@ -1117,7 +1117,7 @@ void fn_1_A8528(void *arg0, void *arg1) {
     if (arg1 != 0) {
         driver_data = (u8 *)arg1 + 0x14c;
     } else {
-        driver_data = lbl_801A6D00;
+        driver_data = lbl_801A6D00->mtxA;
     }
 
     lbl_8006DAEC();
@@ -1126,9 +1126,9 @@ void fn_1_A8528(void *arg0, void *arg1) {
     lbl_8006E0A4(((FnA8528Object *)arg0)->unk_120);
     fn_8006F6A8(orientation);
 
-    ((FnA8528Object *)arg0)->unk_f0 = lbl_801A6D00->unk_0c;
-    ((FnA8528Object *)arg0)->unk_f4 = lbl_801A6D00->unk_1c;
-    ((FnA8528Object *)arg0)->unk_f8 = lbl_801A6D00->unk_2c;
+    ((FnA8528Object *)arg0)->unk_f0 = lbl_801A6D00->mtxA[0][3];
+    ((FnA8528Object *)arg0)->unk_f4 = lbl_801A6D00->mtxA[1][3];
+    ((FnA8528Object *)arg0)->unk_f8 = lbl_801A6D00->mtxA[2][3];
     ((FnA8528Object *)arg0)->unk_ec = orientation[0];
     ((FnA8528Object *)arg0)->unk_ea = orientation[1];
     ((FnA8528Object *)arg0)->unk_ee = orientation[2];
@@ -1321,9 +1321,9 @@ void fn_1_A89B0(fn_1_A89B0_Obj *obj, fn_1_A89B0_Arg1 *arg1, s32 side) {
     m2 = &obj->joints[j2][0][0];
     lbl_8006DBAC(vec);
 
-    dir.x = tip.x - (*((fzgx_Mtx *)lbl_801A6D00))[0][3];
-    dir.y = tip.y - (*((fzgx_Mtx *)lbl_801A6D00))[1][3];
-    dir.z = tip.z - (*((fzgx_Mtx *)lbl_801A6D00))[2][3];
+    dir.x = tip.x - lbl_801A6D00->mtxA[0][3];
+    dir.y = tip.y - lbl_801A6D00->mtxA[1][3];
+    dir.z = tip.z - lbl_801A6D00->mtxA[2][3];
     dist = lbl_8006D0B4(mathutil_sum_of_sq_3(dir.x, dir.y, dir.z));
     lbl_8006D668(&dir);
     fn_1_44884( (Vec3 *)(void *)(&dir));

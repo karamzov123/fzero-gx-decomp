@@ -12,7 +12,7 @@ typedef struct LgRenderMode {
 } LgRenderMode;
 
 extern LgRenderMode *lbl_801A6CF4;
-extern void *lbl_801A6D00;
+#include "mathutil_data.h"
 void (*lbl_801A6CAC)(void);
 GXColor lbl_801A6CA8;
 f32 lbl_801A6CA4;
@@ -60,17 +60,17 @@ void fn_8006CD50(void) {
     C_MTXOrtho(&projection, 0.0f, lbl_801A6CA0, 0.0f, lbl_801A6CA4, 0.0f, 1000.0f);
     fn_800737E4(&projection, 1);
     lbl_8006D758();
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
 }
 
 void fn_8006CDA8(void) {
     lbl_8006D758();
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     if (lbl_801A6CAC != 0) {
         lbl_801A6CAC();
     }
     lbl_8006D758();
-    GXLoadPosMtxImm(lbl_801A6D00, 0);
+    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     fn_8006CE44();
 }
 
