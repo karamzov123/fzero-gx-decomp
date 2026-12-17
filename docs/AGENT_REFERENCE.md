@@ -504,7 +504,10 @@ needed. The manual CLI/MCP operations remain available. See
   2.5% shared-pool literal rows. The most frequent substitutions are addi/li/mr copy spellings,
   lwzx against add+lwz (address kept in a variable), cmpwi against cmplwi (signedness) and
   fsubs/lfs against fsub/lfd (double promotion). The compiler's own IR dumper is a `ret` stub in
-  every shipped build (`#pragma dumpir` and the gate byte do nothing); exact virtual-register
+  every shipped build (`#pragma dumpir` and the gate byte do nothing), but `tools/capture/irolog.py`
+  builds the CC0 doldecomp/mweppc compiler (GC 2.0-2.7) with its IR optimizer log on and prints a
+  function's propagation/dead-store/lifetime/CSE decisions, after checking that the dump compiler
+  gives the function's bytes under the unit's own compiler (1.3.2 included; docs/IROLOG.md); exact virtual-register
   numbers need the recovery project's sandboxed capture, which this machine cannot run (no
 - Exact captures (2026-09-13): `tools/capture/capture.sh SYMBOL BODY.c MODULE [GC/1.2.5n]` runs the
   compiler inside the `fzgx-capture` Lima VM (`tools/capture/fzgx-capture.yaml`: Debian arm64,
