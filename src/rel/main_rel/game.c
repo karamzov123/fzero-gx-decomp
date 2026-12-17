@@ -2070,7 +2070,6 @@ extern u32 lbl_1_bss_6F23C;
 extern u8 lbl_1_bss_6F316;
 extern u8 lbl_1_bss_6F317;
 extern u8 lbl_1_bss_6F31A;
-extern u8 *lbl_1_bss_718C0;
 extern u8 lbl_1_bss_8B5F0;
 extern u8 lbl_1_bss_8B5F1;
 extern BurnerWork lbl_1_bss_8B5F4;
@@ -7625,7 +7624,7 @@ void fn_1_3867C(void) {
     lbl_1_bss_26C70.unk_60 = 1;
     fn_1_12F10C(lbl_1_bss_5480);
     fn_1_12F194();
-    fn_80008BA8(records, lbl_1_bss_718C0 + 0xE, sizeof(records));
+    fn_80008BA8(records, lbl_1_bss_718C0->players, sizeof(records));
     for (i = 0; i < 4; i++) {
         car = fn_1_86900(i);
         fn_1_12C0EC(&lbl_1_bss_26C70.unk_1C[i]);

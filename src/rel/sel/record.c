@@ -41,7 +41,6 @@ extern void fn_1_F7954(void);
 extern void fn_1_B7CE4(int, void *);
 extern void fn_1_AA6D8(int, int, void *);
 extern void GXSetTevColor(s32, void *);
-extern u32 lbl_1_bss_718C0;
 
 
 typedef struct { u8 r, g, b, a; } Color;
@@ -360,11 +359,11 @@ void fn_10_26554(void) {
     fn_1_FA1D8(b, a, &lbl_1_bss_7F0C0.courses[0][b * 6 + a]);
     if (fn_1_B7E98(0) != 0) {
         fn_1_F7954();
-        p = (u8 *)lbl_1_bss_718C0 + 4;
+        p = lbl_1_bss_718C0->level;
         fn_80008BA8(p, lbl_1_bss_8B3A0.level, 4);
         fn_80008BA8(p + 4, &lbl_1_bss_8B3A0.group, 6);
         fn_80008BA8(p + 0xa, lbl_1_bss_8B3A0.players, 0x80);
-        if ((u32)((p + 0x8a) - (lbl_1_bss_718C0 + 4)) != 0x8a) {
+        if ((u32)((p + 0x8a) - lbl_1_bss_718C0->level) != 0x8a) {
             OSPanic("record.c", VERSION_SELECT(0x184, 0x184, 0x180), "OKASII by tokieda\n");
         }
         fn_1_B7CE4(1, work);

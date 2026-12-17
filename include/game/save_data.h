@@ -2,6 +2,7 @@
 #define GAME_SAVE_DATA_H
 
 #include "types.h"
+#include "game/race_select.h"
 
 /* main.rel's copy of the game save file, and the live controller settings it keeps. */
 
@@ -44,6 +45,17 @@ typedef struct SaveData {
     u8 unk_55C2[0x41E];         /* 0x55C2: the block lbl_1_bss_718C0 points to */
 } SaveData;                     /* 0x59E0 */
 
+/* Serialized race-select standings stored at SaveData.unk_55C2 (an odd halfword):
+ * packed calendar timestamp from fn_1_C3688(), followed by 0x8A bytes mirroring
+ * RaceSelect.level, RaceSelect.group (6 bytes) and RaceSelect.players[4]. */
+typedef struct SaveRaceSelect {
+    u32 timestamp;               /* 0x00 */
+    u8 level[4];                 /* 0x04 */
+    u8 group[6];                 /* 0x08 */
+    RaceSelectPlayer players[4]; /* 0x0E */
+} SaveRaceSelect;
+
+extern SaveRaceSelect *lbl_1_bss_718C0;
 extern SaveData lbl_1_bss_718E0;
 
 extern StickPoint lbl_1_data_2AC0[4][8]; /* live SaveData.cal_gate */

@@ -1224,7 +1224,6 @@ extern void fn_10_260D4(void);
 extern s32 lbl_1_bss_980[4];
 extern int fn_1_152840(s16, fn_10_4AE0_Sig_fn_1_152840_Entry *, s16, s16);
 extern void SelComDisp(void);
-extern u8 *lbl_1_bss_718C0;
 extern u32 lbl_801A63C0;
 extern int fn_1_8623C(void);
 extern void fn_1_12B4EC(s16, s16);
@@ -3593,7 +3592,7 @@ void fn_10_5230(void) {
         }
     }
     if (!(gs->flags & 0x02000000)) {
-        fn_80008BA8(records, lbl_1_bss_718C0 + 0xE, sizeof(records));
+        fn_80008BA8(records, lbl_1_bss_718C0->players, sizeof(records));
         for (i = 0; i < 4; i++) {
             if (lbl_1_bss_8B3A0.players[i].car == records[i].unk_2) {
                 lbl_1_bss_8B3A0.players[i].unk_8 = records[i].unk_8;

@@ -309,7 +309,6 @@ extern u32 lbl_1_bss_7167C;
 extern u32 lbl_1_bss_71680;
 extern u32 lbl_1_bss_71688;
 extern u32 lbl_1_bss_7168C;
-extern u32 *lbl_1_bss_718C0;
 extern s16 lbl_1_bss_962;
 extern u16 lbl_1_bss_968;
 extern u16 lbl_1_bss_96A;
@@ -4910,7 +4909,7 @@ void fn_4_8E38(void) {
             strcat(comment, (char *)lbl_4_bss_294);
             strcpy(lbl_1_bss_718E0.name, (char *)lbl_4_bss_294);
             fn_1_B7E14(comment);
-            *lbl_1_bss_718C0 = fn_1_C3688();
+            lbl_1_bss_718C0->timestamp = fn_1_C3688();
             request.unk_4 = 0x10000;
         } else {
             fn_1_B7CE4(1, comment);
@@ -5147,7 +5146,7 @@ void fn_4_9C14(void) {
             strcat(comment, (char *)lbl_4_bss_294);
             strcpy(lbl_1_bss_718E0.name, (char *)lbl_4_bss_294);
             fn_1_B7E14(comment);
-            *lbl_1_bss_718C0 = fn_1_C3688();
+            lbl_1_bss_718C0->timestamp = fn_1_C3688();
             request.unk_4 = 0x10000;
         } else {
             fn_1_B7CE4(1, comment);
