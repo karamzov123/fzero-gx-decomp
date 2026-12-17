@@ -60,7 +60,7 @@ typedef struct NameEntryRGBA {
 extern s16 lbl_1_bss_960;
 #include "game/game_main.h"
 
-extern void *lbl_1_data_418D4[];
+#include "game/name_tables.h"
 
 
 extern void fn_1_435C(u32);
@@ -826,7 +826,7 @@ struct NameEntryColor {
 
 extern u32 fn_1_134AD4(void);
 extern void fn_1_133DBC(void *);
-extern void fn_1_1380F0(void *);
+extern void fn_1_1380F0(const void *);
 extern u32 fn_1_13ABA8(u32);
 extern f32 lbl_8006D188(s16);
 static inline f32 name_entry_pulse_scale(u8 c) {

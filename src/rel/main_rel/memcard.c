@@ -2038,7 +2038,7 @@ extern s32 CARDMount(s32, void *, CARDCallback);
 extern s32 CARDDelete(s32 chan, void *fileName);
 extern s32 CARDRename(s32 chan, void *oldName, void *newName);
 extern void CARDSetAttributesAsync(u8 value, void *data, int size, int mode);
-extern void *lbl_1_data_2AA24[];
+#include "game/name_tables.h"
 
 extern f32 lbl_8006D188(s16);
 #include "game/game_main.h"

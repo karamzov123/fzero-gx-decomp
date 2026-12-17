@@ -72,7 +72,7 @@ extern GamePad lbl_1_bss_D58;
 extern char *lbl_1_data_2BD54[111][6];
 
 // lbl_1_data_2AA24: .data size 0x58, 4 refs from sel_static_disp.c
-extern u8 lbl_1_data_2AA24[0x58];
+extern char *lbl_1_data_2AA24[22];
 
 // lbl_1_bss_8E52C: .bss size 0x1, 4 refs from sel_static_disp.c
 extern u8 lbl_1_bss_8E52C;

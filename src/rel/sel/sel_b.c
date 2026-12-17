@@ -790,8 +790,6 @@ extern u32 lbl_10_bss_51788[25];
 extern int lbl_1_bss_7180C;
 extern s16 lbl_1_bss_8CA26;
 extern s16 lbl_1_bss_962;
-extern const char * lbl_1_data_2AA24[];
-extern char * lbl_1_data_418D4[];
 
 extern const u8 lbl_1_rodata_D5B8[];
 extern const u32 lbl_1_rodata_D870[];
@@ -836,7 +834,7 @@ extern void fn_1_134AD4(void);
 extern void fn_10_13ECC(void);
 extern void fn_10_10C24(void);
 extern u32 fn_10_21C20(s16 row, s16 column);
-extern void fn_1_1380F0(void *);
+extern void fn_1_1380F0(const void *);
 extern void fn_1_133DBC(s32);
 extern void fn_1_13ABA8(u32);
 extern void fn_1_13D02C(void);
@@ -2283,7 +2281,7 @@ void fn_10_F57C(void) {
             fn_1_496FC((320.0f), (240.0f));
             fn_1_4954C((9.99999975e-05f));
             state2 = &lbl_1_bss_8B3A0;
-            fn_1_4A0D8((const char *)(*(u8 * (*)[])&lbl_1_data_2AA24)[lbl_1_data_2B0D4[state2->unk_90]]);
+            fn_1_4A0D8(lbl_1_data_2AA24[lbl_1_data_2B0D4[state2->unk_90]]);
             fn_1_49410();
             fn_1_49738(fn_1_5233C);
             fn_1_49748((0.0f));
@@ -2318,7 +2316,7 @@ void fn_10_F57C(void) {
                 fn_10_10D2C();
                 if (lbl_1_bss_8B3A0.courses->unk_19 != 0) {
                     fn_10_21DA8();
-                    fn_1_1380F0((void *)(*(u8 * (*)[])&lbl_1_data_418D4)[lbl_801A66B4]);
+                    fn_1_1380F0(lbl_1_data_418D4[lbl_801A66B4]);
                 } else if (lbl_1_bss_8B3A0.mode == 0xa) {
                     fn_1_1380F0((void *)fn_10_21C20(7, (s16)lbl_801A66B4));
                 } else {
@@ -2335,7 +2333,7 @@ void fn_10_F57C(void) {
             fn_10_10D2C();
             if (lbl_1_bss_8B3A0.courses->unk_19 != 0) {
                 fn_10_21DA8();
-                fn_1_1380F0((void *)(*(u8 * (*)[])&lbl_1_data_418D4)[lbl_801A66B4]);
+                fn_1_1380F0(lbl_1_data_418D4[lbl_801A66B4]);
             } else if (lbl_1_bss_8B3A0.mode == 0xa) {
                 fn_1_1380F0((void *)fn_10_21C20(7, (s16)lbl_801A66B4));
             } else {
@@ -2512,7 +2510,7 @@ void fn_10_FF54(void) {
     fn_10_18A50( &lbl_1_bss_8B3A0, 0xac);
     if (lbl_1_bss_8B3A0.courses->unk_19 != 0) {
         fn_10_21DA8();
-        fn_1_1380F0((*(void * (*)[])&lbl_1_data_418D4)[lbl_801A66B4]);
+        fn_1_1380F0(lbl_1_data_418D4[lbl_801A66B4]);
     } else {
         fn_1_1380F0(((void *)fn_10_21C20(8, (s16)lbl_801A66B4)));
     }

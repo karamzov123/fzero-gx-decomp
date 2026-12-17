@@ -181,7 +181,7 @@ extern s32 lbl_3_bss_24370;
 
 extern s32 lbl_1_data_416B8[][3];
 extern s16 lbl_1_bss_962;
-extern char *lbl_1_data_212A8[];
+#include "game/name_tables.h"
 extern s16 lbl_3_bss_7EBAC;
 extern s16 lbl_3_bss_7EBB0[41];
 extern s16 lbl_3_bss_7EC02;

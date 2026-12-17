@@ -252,7 +252,6 @@ extern s16 fn_1_14F344(s16);
 extern void fn_1_8D3F8(void *, FontDrawPacket *, void *, s16 *);
 extern u16 fn_1_A5DB0(void);
 extern char *lbl_1_data_21078[];
-extern char *lbl_1_data_212A8[];
 typedef struct PPDisp {
     u8 pad_0[0xB4];
 } PPDisp;

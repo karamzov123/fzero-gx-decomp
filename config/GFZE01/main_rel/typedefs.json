@@ -317,5 +317,8 @@
  },
  "lbl_1_bss_6D82C": {
   "type": "void *"
+ },
+ "lbl_1_data_2AA24": {
+  "type": "char *[22]"
  }
 }

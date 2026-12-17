@@ -602,7 +602,7 @@ extern void camera_set_result(s16 value);
 extern s8 fn_1_A5DC4(void);
 extern s32 fn_1_F7BE4(s16 arg0);
 extern u8 fn_1_F8CF0(s32 shift);
-extern char *lbl_1_data_212A8[45];
+#include "game/name_tables.h"
 extern u32 sound_bgm_play(void *h, u32 track);
 extern u32 fn_1_A1964(u32 arg);
 extern u32 fn_1_A1CE8(u32 arg0);

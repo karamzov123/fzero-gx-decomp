@@ -40,7 +40,7 @@ extern ProfileBiographyBuffer lbl_16_bss_B0B8;
 extern ProfileRect lbl_16_bss_860C0;
 
 
-extern char *lbl_1_data_212A8[];
+#include "game/name_tables.h"
 extern char *lbl_1_data_21078[];
 extern MachineParameterRecord lbl_1_data_28060[];
 extern s32 lbl_1_data_416B8[][3];

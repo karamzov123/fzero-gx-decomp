@@ -7037,8 +7037,7 @@ void fn_1_141614(s16 arg0) {
     fn_1_4955C(0.9583333f, 0.9583333f);
     fn_1_4966C(2.0f, 0.0f);
     fn_1_496FC(3.2e2f, 79.0f);
-    fn_1_4A0D8( (*(void**)(lbl_1_data_2AA24 +
-            4 * lbl_1_data_2B0D4[(s16)arg0])));
+    fn_1_4A0D8(lbl_1_data_2AA24[lbl_1_data_2B0D4[(s16)arg0]]);
 
     fn_1_49410();
     fn_1_49738(fn_1_5233C);

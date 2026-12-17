@@ -58,7 +58,7 @@ extern s16 lbl_1_bss_960;
 #include "game/game_main.h"
 
 
-extern u32 lbl_1_data_418D4[];
+#include "game/name_tables.h"
 
 extern void fn_1_435C(u32);
 extern u32 fn_1_4060(void);
@@ -68,7 +68,7 @@ extern u32 fn_1_A8F78(void);
 extern s32 fn_1_14CEB8(u32);
 extern u32 fn_1_134AD4(void);
 extern void fn_1_133DBC(void *);
-extern void fn_1_1380F0(void *);
+extern void fn_1_1380F0(const void *);
 extern u32 fn_1_13ABA8(u32);
 extern int fn_1_4F734(FontDrawPacket *);
 extern void fn_1_49514(MenuColor);
@@ -938,7 +938,7 @@ void fn_4_C768(void) {
             }
 #endif
         } else {
-            fn_1_1380F0((void *)lbl_1_data_418D4[lbl_801A66B4]);
+            fn_1_1380F0(lbl_1_data_418D4[lbl_801A66B4]);
         }
         fn_1_13ABA8(VERSION_SELECT(0x18000000U, 0x14000000U, 0x18000000U));
         packet = lbl_1_rodata_26F8;
