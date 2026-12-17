@@ -180,7 +180,7 @@ extern s32 lbl_3_bss_7EC04;
 extern s32 lbl_3_bss_24370;
 
 extern s32 lbl_1_data_416B8[][3];
-extern s16 lbl_1_bss_962;
+#include "game/mode.h"
 #include "game/name_tables.h"
 extern s16 lbl_3_bss_7EBAC;
 extern s16 lbl_3_bss_7EBB0[41];

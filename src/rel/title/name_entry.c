@@ -57,7 +57,7 @@ typedef struct NameEntryRGBA {
     u8 r, g, b, a;
 } NameEntryRGBA;
 
-extern s16 lbl_1_bss_960;
+#include "game/mode.h"
 #include "game/game_main.h"
 
 #include "game/name_tables.h"

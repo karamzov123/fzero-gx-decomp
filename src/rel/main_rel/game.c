@@ -2074,10 +2074,10 @@ extern u8 lbl_1_bss_8B5F0;
 extern u8 lbl_1_bss_8B5F1;
 extern BurnerWork lbl_1_bss_8B5F4;
 extern u8 lbl_1_bss_8E51D;
-extern s16 lbl_1_bss_960;
-extern s16 lbl_1_bss_962;
-extern s16 lbl_1_bss_968;
-extern u16 lbl_1_bss_96A;
+#include "game/mode.h"
+
+
+
 #include "game/story_progress.h"
 extern u8 lbl_1_data_1A2B4[];
 extern u8 lbl_1_data_1EA28[12];

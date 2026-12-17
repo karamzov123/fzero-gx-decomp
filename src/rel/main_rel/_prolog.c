@@ -35,8 +35,8 @@ struct ArenaData {
 extern u8 lbl_1_bss_64710[];
 extern s32 lbl_1_bss_7180C;
 extern s32 lbl_1_bss_6F600;
-extern s16 lbl_1_bss_968;
-extern s16 lbl_1_bss_96A;
+#include "game/mode.h"
+
 extern u8 lbl_1_bss_8E6B0[308];
 extern struct fn_1_798_slot lbl_1_bss_8E7E4[];
 extern u32 lbl_801A63C0;

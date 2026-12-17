@@ -65,8 +65,8 @@ extern void fn_1_151BDC(void *);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s16);
 extern void fn_1_A514C(s32);
-extern s16 lbl_1_bss_962;
-extern s16 lbl_1_bss_96A;
+#include "game/mode.h"
+
 #include "game/sound_streams.h"
 
 
@@ -4721,7 +4721,7 @@ void fn_14_BCF8(void) {
 /* fzgx:end fn_14_BCF8 */
 
 /* fzgx:begin fn_14_C4F4 */
-extern s16 lbl_1_bss_968;
+
 
 // fn_14_C4F4: empty in retail (single blr).
 void fn_14_C4F4(void) {

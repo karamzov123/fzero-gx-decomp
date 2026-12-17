@@ -24,7 +24,7 @@ typedef struct EmblemEntry {
 } EmblemEntry;
 
 #include "game/game_main.h"
-extern u16 lbl_1_bss_96A;
+#include "game/mode.h"
 extern GamePad lbl_1_bss_9F8[4];
 
 #include "game/sound_streams.h"

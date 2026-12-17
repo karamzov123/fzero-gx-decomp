@@ -82,9 +82,9 @@ typedef struct ColchgScene {
 
 #include "game/pad.h"
 #include "game/system_cursor.h"
-extern u16 lbl_1_bss_96A;
-extern u16 lbl_1_bss_968;
-extern s16 lbl_1_bss_962;
+#include "game/mode.h"
+
+
 #include "game/game_main.h"
 extern ColorEntry *lbl_1_data_1FB6C[];
 

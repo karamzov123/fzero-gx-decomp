@@ -1496,7 +1496,7 @@ struct fn_1_131C08_Arg0 {
 };
 
 
-extern s16 lbl_1_bss_96A;
+#include "game/mode.h"
 #include "mathutil_data.h"
 extern u32 mathutil_mtxA_rotate_x(u32);
 extern u32 mathutil_mtxA_rotate_y(u32);

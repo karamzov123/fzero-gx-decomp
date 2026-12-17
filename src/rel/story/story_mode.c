@@ -141,10 +141,10 @@ extern u16 lbl_1_data_414;
 extern u32 lbl_1_data_3D544[4];
 #include "game/game_main.h"
 
-extern s16 lbl_1_bss_962;
-extern s16 lbl_1_bss_964;
-extern s16 lbl_1_bss_968;
-extern s16 lbl_1_bss_96A;
+#include "game/mode.h"
+
+
+
 
 extern void fn_1_134AD4(void);
 extern void fn_1_13ABA8(u32);

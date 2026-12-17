@@ -2,6 +2,7 @@
 #include "dolphin/os/OSError.h"
 #include "version.h"
 #include "game/system_cursor.h"
+#include "game/mode.h"
 typedef void (*Fn)(void);
 typedef struct { u32 name[8]; Fn f20; Fn f24; Fn f28; } T28;
 typedef struct { u32 name[8]; Fn f20; Fn f24; Fn f28; Fn f2c; } T30;
