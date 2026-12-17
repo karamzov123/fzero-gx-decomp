@@ -1,3 +1,4 @@
+#include "game/machine_parameters.h"
 #include "rel/main_rel/course_background.h"
 #include "game/scene_models.h"
 #include "game/name_tables.h"
@@ -103,10 +104,6 @@ typedef struct WinCar {
     u8 pad_488[0x198];
 } WinCar;
 
-typedef struct CarParam {
-    u8 data[0xB4];
-} CarParam;
-
 typedef struct RaceCar {
     u8 pad_0[0x390];
     u32 unk_390;
@@ -192,7 +189,6 @@ extern u8 lbl_1_bss_25E98;
 
 
 extern u32 lbl_1_data_20B14[];
-extern u8 lbl_1_data_28060[];
 extern StageData lbl_1_data_2A7E0;
 
 
@@ -304,7 +300,7 @@ extern void fn_1_15B654(void);
 extern void StaffRollMain(void);
 extern void fn_1_1577D0(u32, u32, f32);
 extern void StaffRollDisp(void);
-extern void fn_1_22E8C(WinCar *, CarParam *);
+extern void fn_1_22E8C(WinCar *, MachineParameterRecord *);
 extern void fn_80007AB4(GXColor *);
 extern void ADXT_SetOutVol(void *, s32);
 extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
@@ -887,7 +883,7 @@ void fn_15_DD8(void) {
 
 /* fzgx:begin fn_15_FCC */
 void fn_15_FCC(void) {
-    CarParam param;
+    MachineParameterRecord param;
     s16 i;
     WinCar *car;
     WinModel *model;
@@ -900,7 +896,7 @@ void fn_15_FCC(void) {
     if (lbl_15_bss_14 & 6) {
         car = lbl_15_bss_4C;
         for (i = 0; i < lbl_15_bss_3A; i++, car++) {
-            fn_80008BA8(&param, lbl_1_data_28060 + 0x438, sizeof(CarParam));
+            fn_80008BA8(&param, &lbl_1_data_28060.entries[6], sizeof(MachineParameterRecord));
             fn_1_22E8C(car, &param);
             model = car->model;
             car->unk_C = 200.0f;
@@ -1922,11 +1918,11 @@ void fn_15_3B24(void) {
     RaceCar *rcar;
     WinCar *car;
     s16 j;
-    u8 *preset;
+    MachineParameterRecord *preset;
     s16 slot;
     MachineRecord *machine;
     CarEntry entries[3];
-    CarParam param;
+    MachineParameterRecord param;
 
     racers = (win = lbl_15_bss_2C)->entries;
     lbl_15_bss_21 = 1;
@@ -2026,7 +2022,7 @@ void fn_15_3B24(void) {
         fn_1_C6F80(1);
     }
 
-    preset = lbl_1_data_28060 + 0x438;
+    preset = &lbl_1_data_28060.entries[6];
     for (car = lbl_15_bss_4C, j = 0; j < lbl_15_bss_3A; j++, car++) {
         model = car->model;
         rcar = fn_1_868C0(j);
@@ -2056,7 +2052,7 @@ void fn_15_3B24(void) {
             vec_set_xyz(&car->unk_94, 0.0f, 0.0f, 0.0f);
             break;
         }
-        fn_80008BA8(&param, preset, sizeof(CarParam));
+        fn_80008BA8(&param, preset, sizeof(MachineParameterRecord));
         fn_1_22E8C(car, &param);
         car->unk_C = 200.0f;
     }

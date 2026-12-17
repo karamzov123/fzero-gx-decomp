@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "game/machine_parameters.h"
 #include "game/machine_record.h"
 #include "types.h"
 #include "rel/main_rel/load_api.h"
@@ -51,34 +52,6 @@ typedef struct {
     u32 flags;
 } PartInfo;
 
-/* One machine's figures; those of a customized machine are the sum of its three parts' figures. */
-typedef struct {
-    u8 *name;
-    f32 weight;
-    f32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    f32 unk_18;
-    f32 unk_1C;
-    f32 unk_20;
-    f32 unk_24;
-    f32 unk_28;
-    f32 unk_2C;
-    f32 unk_30;
-    f32 unk_34;
-    f32 unk_38;
-    f32 unk_3C;
-    f32 unk_40;
-    f32 unk_44;
-    u8 unk_48;
-    u8 unk_49;
-    f32 unk_4C;
-    f32 unk_50;
-    Vec3 unk_54[4];
-    Vec3 unk_84[4];
-} PartParams;
-
 /* The last 20 machine names made, with the part code and language of each. */
 typedef struct {
     s16 language;
@@ -105,8 +78,8 @@ s32 fn_1_14E9A8(const PartInfo *a, const PartInfo *b);
 s16 fn_1_14F01C(s16 kind);
 s16 fn_1_14F090(s16 kind, s16 index);
 s16 fn_1_14F344(s16 part);
-PartParams *fn_1_14F608(s16 part);
-PartParams *fn_1_14F6F8(s16 body, s16 cockpit, s16 booster, PartParams *out);
+MachineParameterRecord *fn_1_14F608(s16 part);
+MachineParameterRecord *fn_1_14F6F8(s16 body, s16 cockpit, s16 booster, MachineParameterRecord *out);
 s32 fn_1_14FD6C(s32 *a, s32 *b);
 void fn_1_14FD7C(u32 *codes, u32 count);
 char *fn_1_14FDAC(char *text, char *delimiters, s16 index, char *out);
@@ -1115,22 +1088,22 @@ void fn_1_14F46C(PartSelection *selection) {
 /* fzgx:end fn_1_14F46C */
 
 /* fzgx:begin fn_1_14F608 */
-PartParams *fn_1_14F608(s16 part) {
-    PartParams *base;
+MachineParameterRecord *fn_1_14F608(s16 part) {
+    MachineParameterRecord *base;
     s16 kind = fn_1_14F344(part);
 
     switch (kind) {
     case PART_BODY:
-        base = (PartParams *)0x23801F04; /* fzgx-allow: A2 table base literal matches retail */
+        base = (MachineParameterRecord *)0x23801F04; /* fzgx-allow: A2 table base literal matches retail */
         break;
     case PART_COCKPIT:
-        base = (PartParams *)0x23803098; /* fzgx-allow: A2 table base literal matches retail */
+        base = (MachineParameterRecord *)0x23803098; /* fzgx-allow: A2 table base literal matches retail */
         break;
     case PART_BOOSTER:
-        base = (PartParams *)0x2380422C; /* fzgx-allow: A2 table base literal matches retail */
+        base = (MachineParameterRecord *)0x2380422C; /* fzgx-allow: A2 table base literal matches retail */
         break;
     default:
-        base = (PartParams *)0x23801F04; /* fzgx-allow: A2 table base literal matches retail */
+        base = (MachineParameterRecord *)0x23801F04; /* fzgx-allow: A2 table base literal matches retail */
         break;
     }
     return &base[fn_1_14F118(part, kind)];
@@ -1139,18 +1112,18 @@ PartParams *fn_1_14F608(s16 part) {
 
 /* fzgx:begin fn_1_14F6F8 */
 // Blends three static display entries into one output record.
-PartParams *fn_1_14F6F8(s16 body, s16 cockpit, s16 booster, PartParams *out) {
-    PartParams *x = fn_1_14F608(body);
-    PartParams *y = fn_1_14F608(cockpit);
-    PartParams *z = fn_1_14F608(booster);
+MachineParameterRecord *fn_1_14F6F8(s16 body, s16 cockpit, s16 booster, MachineParameterRecord *out) {
+    MachineParameterRecord *x = fn_1_14F608(body);
+    MachineParameterRecord *y = fn_1_14F608(cockpit);
+    MachineParameterRecord *z = fn_1_14F608(booster);
     f32 blend;
     f32 rate;
     s32 i;
 
-    rate = x->name[3] - y->name[3];
+    rate = ((const u8 *)x->name)[3] - ((const u8 *)y->name)[3];
     rate /= 8.0f;
 
-    out->name = (u8 *)"Customize";
+    out->name = "Customize";
     out->weight = x->weight + y->weight + z->weight;
     blend = out->weight;
     blend -= 1200.0f;
@@ -1183,15 +1156,15 @@ PartParams *fn_1_14F6F8(s16 body, s16 cockpit, s16 booster, PartParams *out) {
     out->unk_50 = y->unk_50;
     out->unk_49 = x->unk_49 | y->unk_49 | z->unk_49;
     for (i = 0; i < 4; i++) {
-        out->unk_54[i] = x->unk_54[i];
-        out->unk_84[i] = x->unk_84[i];
+        out->wheel_pos[i] = x->wheel_pos[i];
+        out->point_pos[i] = x->point_pos[i];
     }
     return out;
 }
 /* fzgx:end fn_1_14F6F8 */
 
 /* fzgx:begin fn_1_14FC80 */
-void fn_1_14FC80(s16 index, PartParams *out) {
+void fn_1_14FC80(s16 index, MachineParameterRecord *out) {
     MachineRecord *record = fn_1_36AD0(index, (u32)out) + index;
 
     fn_1_14F6F8(record->parts[0].id, record->parts[1].id, record->parts[2].id, out);

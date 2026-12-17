@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "game/machine_parameters.h"
 #include "game/machine_record.h"
 #include "types.h"
 #include "game/game_progress.h"
@@ -171,13 +172,13 @@ extern s16 lbl_3_bss_7EBAC;
 extern s16 lbl_3_bss_7EBB0[41];
 extern s16 lbl_3_bss_7EC02;
 extern char *fn_1_14FEAC(s16 arg0, s16 arg1, s16 arg2, char *out, s16 arg4);
-extern void fn_1_14F6F8(s16, s16, s16, char *);
+extern void fn_1_14F6F8(s16, s16, s16, MachineParameterRecord *);
 extern void fn_1_136714(f32 arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, FontVertexCallback arg7);
 extern void fn_1_51914(const FontDrawPacket *src);
 extern void fn_1_51564(u16, u16, u16, u16, u16, u16);
 extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
 extern void fn_1_51990(FontDrawPacket *);
-extern u32 fn_1_13EF64(u32, u32, u32, char *, u32, FontColor *, void *, f32);
+extern u32 fn_1_13EF64(u32, u32, u32, MachineParameterRecord *, u32, FontColor *, void *, f32);
 extern u16 fn_1_A5DB0(void);
 extern s8 fn_1_A5DC4(void);
 extern f32 lbl_8006D188(s16);
@@ -655,7 +656,7 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
     char text[0x40];
     FontDrawPacket packet;
     FontDrawPacket icon;
-    char desc[0xB8];
+    MachineParameterRecord desc;
     s16 mode;
     s16 count;
     s32 col;
@@ -724,7 +725,7 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
     fn_1_4AE0C("%s\n", fn_1_14EE00(lbl_3_bss_6D8C0[b].grade, text, mode));
 
     count = fn_1_14EF40(a, b, c);
-    fn_1_14F6F8(a, b, c, desc);
+    fn_1_14F6F8(a, b, c, &desc);
 
     fn_1_49410();
     fn_1_495FC();
@@ -799,7 +800,7 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
 
     {
         FontColor color1 = {0xFF, 0xFF, 0x00, 0x00};
-        fn_1_13EF64(0x1FB, 0x16A, 100, desc, 0x8906, &color1, color, 0.3f * alpha);
+        fn_1_13EF64(0x1FB, 0x16A, 100, &desc, 0x8906, &color1, color, 0.3f * alpha);
     }
 }
 
@@ -828,7 +829,7 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
     fn_1_4F734(&packet);
 
 void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
-    char desc[0xB4];
+    MachineParameterRecord desc;
     FontDrawPacket packet;
     FontDrawPacket icon;
     char text[0x40];
@@ -907,8 +908,8 @@ void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
         packet.alpha = alpha;
         fn_1_4F734(&packet);
 
-        fn_80008BA8(desc, &lbl_1_data_28060.entries[idx], 0xB4);
-        level = lbl_1_data_28060.entries[idx].unk_4;
+        fn_80008BA8(&desc, &lbl_1_data_28060.entries[idx], sizeof(desc));
+        level = lbl_1_data_28060.entries[idx].weight;
 
         fn_1_49410();
         fn_1_495FC();
@@ -997,7 +998,7 @@ void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
 
         {
             FontColor color1 = {0xFF, 0xFF, 0x00, 0x00};
-            fn_1_13EF64(0x1FB, 0x16A, 100, desc, 0x8906, &color1, color, 0.3f * alpha);
+            fn_1_13EF64(0x1FB, 0x16A, 100, &desc, 0x8906, &color1, color, 0.3f * alpha);
         }
     }
 }

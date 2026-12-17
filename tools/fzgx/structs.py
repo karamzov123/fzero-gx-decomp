@@ -378,7 +378,7 @@ OWNED_HEADERS = {"GamePad": "game/pad.h", "SoundStreams": "game/sound_streams.h"
                  "SaveData": "game/save_data.h", "SaveRaceSelect": "game/save_data.h", "StickPoint": "game/save_data.h", "StickRange": "game/save_data.h",
                  "PadConfig": "game/save_data.h", "GameProgress": "game/game_progress.h",
                  "ProgressExtra": "game/game_progress.h",
-                 "RaceResult": "game/race_result.h", "TicketMessage": "game/race_result.h", "GridSlot": "game/race_result.h", "MachineRecord": "game/machine_record.h", "ReplayState": "game/replay_state.h",
+                 "RaceResult": "game/race_result.h", "TicketMessage": "game/race_result.h", "GridSlot": "game/race_result.h", "MachineRecord": "game/machine_record.h", "ReplayState": "game/replay_state.h", "MachineParameterTable": "game/machine_parameters.h",
                  "AvModelArchive": "dol/av_model_archive.h"}
 
 

@@ -1,3 +1,4 @@
+#include "game/machine_parameters.h"
 #include "rel/main_rel/course_background.h"
 #include "game/game_progress.h"
 #include "game/save_data.h"
@@ -424,12 +425,6 @@ struct Sig_ADXT_Stop_SJ_np_fn_1_2FAA0 {
 /* GameEntry: see GameEntry */
 
 
-/* car_status_check */
-struct fn_1_2FDBC_sub {
-    u8 pad_0[0xB];
-    u8 unk_B;
-};
-
 
 
 
@@ -461,20 +456,6 @@ struct fn_1_2FDBC_arg {
     s8 unk_474;
     u8 pad_475[0x27];
     struct fn_1_2FDBC_T *unk_49C;
-};
-
-/* car_status_check */
-struct fn_1_2FDBC_loc {
-    f32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    f32 unk_18;
-    f32 unk_1C;
-    f32 unk_20;
-    u8 pad_24[0x94];
 };
 
 /* fn_1_30054 */
@@ -786,7 +767,6 @@ typedef struct Obj3C30 {
 } Obj3C30;
 
 /* fn_1_331EC */
-typedef struct Input { u32 head; f32 f4,f8,fc,f10,f14; u8 pad18[0x1c]; f32 f34; u8 pad38[0xc]; f32 f44; u8 pad48[0x70]; } Input;
 
 
 /* start_countdown */
@@ -1691,7 +1671,7 @@ extern void fn_1_15E5E4(s32 index, void *arg);
 extern void fn_1_15E688(s32 index, u32 value, u8 state, u32 heap);
 extern void fn_1_15E764(s32, u32);
 extern void fn_1_22B10(void *, f32);
-extern void fn_1_22E8C(Racer*,Input*);
+extern void fn_1_22E8C(Racer*,MachineParameterRecord*);
 extern void fn_1_3308(void);
 extern u8 fn_1_3BB0(u32);
 extern void fn_1_3C98(void);
@@ -4345,7 +4325,7 @@ void car_status_check(struct fn_1_2FDBC_arg *arg0) {
     s32 flag;
     f32 ms;
     f32 t;
-    struct fn_1_2FDBC_loc loc;
+    MachineParameterRecord loc;
 
     flag = 0;
     if (fn_1_3EFA8() != 0) {
@@ -4365,8 +4345,8 @@ void car_status_check(struct fn_1_2FDBC_arg *arg0) {
     sum += lbl_801A66CC->unk_8B6;
     if (!(arg0->unk_0 & 0x10000)) {
         fn_1_82EDC(arg0->unk_474, arg0->unk_6, &loc);
-        if (((struct fn_1_2FDBC_sub *)lbl_1_bss_53F8[0]) != 0) {
-            t = ((struct fn_1_2FDBC_sub *)lbl_1_bss_53F8[0])->unk_B;
+        if (lbl_1_bss_53F8[0] != NULL) {
+            t = lbl_1_bss_53F8[0]->level;
             t *= 0.01f;
             fn_1_22B10(&loc, t);
         } else {
@@ -4374,7 +4354,7 @@ void car_status_check(struct fn_1_2FDBC_arg *arg0) {
             t *= 0.01f;
             fn_1_22B10(&loc, t);
         }
-        if (loc.unk_4 != arg0->unk_8) {
+        if (loc.weight != arg0->unk_8) {
             flag = 1;
         }
         if (loc.unk_10 != arg0->unk_C) {
@@ -5657,19 +5637,19 @@ static inline f32 track_total(GameRaceRecord *t) {
  return t->unk_100+distance;
 }
 
-static void apply_handicap(Input *in, struct Racer *r, f32 diff) {
+static void apply_handicap(MachineParameterRecord *in, struct Racer *r, f32 diff) {
  if(diff>3000.0f) diff=3000.0f;
  diff*=0.00033333333f;
- in->fc += (f32)(1.1f*diff);
- in->f8 += (f32)(0.3f*diff);
- in->f10 += (f32)(0.3f*(in->f10*diff));
- in->f44 -= (f32)(0.7f*(in->f44*diff));
- in->f34 += (f32)(0.2f*(in->f34*diff));
+ in->unk_C += (f32)(1.1f*diff);
+ in->unk_8 += (f32)(0.3f*diff);
+ in->unk_10 += (f32)(0.3f*(in->unk_10*diff));
+ in->unk_44 -= (f32)(0.7f*(in->unk_44*diff));
+ in->unk_34 += (f32)(0.2f*(in->unk_34*diff));
  r->unk_4DC=1.0f-(f32)(0.2f*diff);
 }
 
 void fn_1_331EC(struct Racer *r) {
- Input in;
+ MachineParameterRecord in;
  s32 freeze=0;
  f32 diff;
  s16 slot,controller;
@@ -5728,7 +5708,7 @@ void fn_1_331EC(struct Racer *r) {
   }
  }
  fn_1_82EDC(controller,slot,&in);
- if(freeze && !(r->unk_0&0x4000000)) { r->unk_220=in.f8; r->unk_22C=in.fc; }
+ if(freeze && !(r->unk_0&0x4000000)) { r->unk_220=in.unk_8; r->unk_22C=in.unk_C; }
  else {
   MachineEntrant *p=lbl_1_bss_53F8[r->unk_4];
   if(p) { f32 v = p->level; v *= 0.01f; fn_1_22B10(&in,v); }

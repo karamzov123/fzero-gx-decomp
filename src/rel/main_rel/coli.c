@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
+#include "game/machine_parameters.h"
 #include "version.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
@@ -1240,24 +1241,6 @@ typedef struct StcoliObj {
     s16 s5DA;               /* 0x5DA */
 } StcoliObj;
 
-/* fn_1_2277C */
-typedef struct StcoliDesc {
-    char *name;             /* 0x00 */
-    u8 pad04[0x50];
-    Vec3 wheelPos[4];  /* 0x54 */
-    Vec3 pointPos[4];  /* 0x84 */
-} StcoliDesc;
-
-/* fn_1_2277C */
-typedef struct {
-    f32 field_0;
-    f32 divisor;
-    f32 x;
-    f32 y;
-    u8  pad_10[0x30];
-    f32 limit;
-} fn_1_229EC_ctrl;
-
 
 /* fn_1_22B10 */
 typedef struct StcoliNode_fn_1_22B10 StcoliNode_fn_1_22B10;
@@ -1277,50 +1260,6 @@ struct StcoliNode_fn_1_22B10 {
 
 
 
-
-/* fn_1_22B10 */
-struct fn_1_22B10_Arg0 {
-    u8 pad_0[0x4];
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    u8 pad_18[0x4];
-    f32 unk_1C;
-    f32 unk_20;
-    u8 pad_24[0x10];
-    f32 unk_34;
-    u8 pad_38[0x4];
-    f32 unk_3C;
-};
-
-/* fn_1_22E8C */
-typedef struct Fn_1_22E8CInput {
-    unsigned char pad00[0x04];
-    float field04;
-    float field08;
-    float field0c;
-    float field10;
-    float field14;
-    float field18;
-    float field1c;
-    float field20;
-    float field24;
-    float field28;
-    float field2c;
-    float field30;
-    float field34;
-    float field38;
-    float field3c;
-    float field40;
-    float field44;
-    unsigned char field48;
-    unsigned char field49;
-    unsigned char pad4a[0x02];
-    float field4c;
-    float field50;
-} Fn_1_22E8CInput;
 
 /* fn_1_22E8C */
 typedef struct Fn_1_22E8COutput {
@@ -2476,10 +2415,10 @@ void fn_1_21CFC(void *entity, Vec3 *scale, f32 t);
 void fn_1_21F18(StcoliDrawEntity *entity, f32 *scale, f32 time);
 void fn_1_2221C(fn_1_2221C_Obj *obj, Vec3 *scale, f32 t);
 s32 fn_1_224F8(Vec3 *start, Vec3 *end, u32 *mask);
-void fn_1_2277C(StcoliObj *obj, StcoliDesc *desc);
-void fn_1_229EC(fn_1_229EC_ctrl *ctrl, f32 *out_pos, f32 *out_mag);
-void fn_1_22B10(struct fn_1_22B10_Arg0 *p, f32 speed);
-void fn_1_22E8C(Fn_1_22E8COutput *self, Fn_1_22E8CInput *source);
+void fn_1_2277C(StcoliObj *obj, MachineParameterRecord *desc);
+void fn_1_229EC(MachineParameterRecord *ctrl, f32 *out_pos, f32 *out_mag);
+void fn_1_22B10(MachineParameterRecord *p, f32 speed);
+void fn_1_22E8C(Fn_1_22E8COutput *self, MachineParameterRecord *source);
 void fn_1_22F90(u8 *arg0, int arg1);
 void fn_1_23500(Fn_1_23500 *self, f32 value);
 void fn_1_235C8(Sig_fn_1_235C8_Fn_1_235C8 *self);

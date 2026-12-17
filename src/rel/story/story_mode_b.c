@@ -1,3 +1,4 @@
+#include "game/machine_parameters.h"
 #include "types.h"
 #include "game/pad_state.h"
 #include "game/race_select.h"
@@ -108,8 +109,6 @@ void fn_7_4FD0(StoryContext *context, StoryTrigger *trigger);
 s32 fn_7_4E28(s32 op, s32 a, s32 b);
 s32 fn_7_4EF8(u32 op, f32 a, f32 b);
 
-typedef struct { u8 pad[4]; f32 f4,f8,fc,f10,f14; u8 pad18[8]; f32 f20; u8 pad24[0x1c]; f32 f40; u8 pad44[0x70]; } CarSpec;
-extern CarSpec lbl_1_data_28060[];
 
 typedef struct { f32 x,y,z; } ActionVec;
 typedef struct { u32 flags; u8 pad4[0x2e]; u8 mode; } CarControl;
@@ -924,7 +923,7 @@ for(j=0;j<fn_1_E5430(index);j++) {
         {
 for(i=first;i<=end;i++) {
             ActionCar *car=(ActionCar *)fn_1_86254(i);
-            CarSpec *spec=&lbl_1_data_28060[car->field6];
+            MachineParameterRecord *spec=&lbl_1_data_28060.entries[car->field6];
             switch(index) {
             case 9:
                 if(op==1) {base=100.0f;sp=&car->field5da;fp=&car->field184;}
@@ -934,15 +933,15 @@ for(i=first;i<=end;i++) {
                         amount=car->field5da-car->field184;
                 }
                 break;
-            case 0: base=spec->f4; fp=&car->field8; break;
-            case 1: base=spec->f8; fp=&car->field220; break;
-            case 2: base=spec->fc; fp=&car->field22c; break;
+            case 0: base=spec->weight; fp=&car->field8; break;
+            case 1: base=spec->unk_8; fp=&car->field220; break;
+            case 2: base=spec->unk_C; fp=&car->field22c; break;
             case 3: op=0; fn_1_86194(amount); break;
-            case 4: base=spec->f10; fp=&car->fieldc; break;
-            case 5: base=spec->f14; fp=&car->field10; break;
+            case 4: base=spec->unk_10; fp=&car->fieldc; break;
+            case 5: base=spec->unk_14; fp=&car->field10; break;
             case 6: op=0; fn_1_24F10(car,amount); break;
-            case 7: base=spec->f20; fp=&car->field14; break;
-            case 8: base=spec->f40; fp=&car->field23c; break;
+            case 7: base=spec->unk_20; fp=&car->field14; break;
+            case 8: base=spec->unk_40; fp=&car->field23c; break;
             default: op=0; break;
             }
             if(amount==-10000000.0f) amount=base;

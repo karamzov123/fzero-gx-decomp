@@ -33,23 +33,6 @@ typedef struct {
     f32 x, y, z;
 } StatVec;
 
-/* machine parameter record (0xB4 bytes, see burner.h MachineParameterRecord) */
-typedef struct {
-    const char *name;
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    u8 pad_10[0x10];
-    f32 unk_20;
-    u8 pad_24[0x20];
-    f32 unk_44;
-    u8 pad_48[0xC];
-    StatVec unk_54;
-    u8 pad_60[0xC];
-    StatVec unk_6C;
-    u8 pad_78[0x3C];
-} StatRecord;
-
 
 typedef struct Sig_fn_8006F038_Vec3 {
     f32 x;
@@ -2950,10 +2933,10 @@ void fn_1_1363F0(s16 arg0, s32 arg1, s32 arg2) {
                 value = value + metrics[1];
             }
         } else {
-            value = lbl_1_data_28060.entries[record->car].unk_4;
+            value = lbl_1_data_28060.entries[record->car].weight;
         }
     } else {
-        value = lbl_1_data_28060.entries[index].unk_4;
+        value = lbl_1_data_28060.entries[index].weight;
     }
     color = lbl_1_rodata_8A0C;
     fn_1_4966C(-5.0f, 0.0f);
@@ -5756,13 +5739,13 @@ void fn_1_13EA9C(void *arg0) {
 #pragma opt_propagation reset
 
 extern void fn_1_13EE60(s16, s16, void *);
-extern void fn_1_13EF64(s16, s16, s16, StatRecord *, s32, GXColor *, FontVertexCallback, f32);
+extern void fn_1_13EF64(s16, s16, s16, MachineParameterRecord *, s32, GXColor *, FontVertexCallback, f32);
 
 // Build the selected display data unless the caller requested the cached path.
 static const GXColor lbl_1_rodata_8E8C = {0xFF, 0xFF, 0x00, 0x00};
 
 void fn_1_13EDDC(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4) {
-    StatRecord display_data;
+    MachineParameterRecord display_data;
     GXColor color;
 
     if (arg4 != 1) {
@@ -5773,7 +5756,7 @@ void fn_1_13EDDC(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4) {
 }
 
 
-extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, void *arg3);
+extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, MachineParameterRecord *arg3);
 
 void fn_1_13EE60(s16 arg0, s16 arg1, void *arg2) {
     MachineRecord *base;
@@ -5815,7 +5798,7 @@ static inline f32 stat_clamp(f32 x, f32 lo, f32 hi) {
     return r;
 }
 
-void fn_1_13EF64(s16 x, s16 y, s16 z, StatRecord *rec, s32 image, GXColor *colorp, FontVertexCallback callback, f32 alpha) {
+void fn_1_13EF64(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32 image, GXColor *colorp, FontVertexCallback callback, f32 alpha) {
     GXColor color;
     FontDrawPacket packet;
     f32 dx;
@@ -5858,12 +5841,12 @@ void fn_1_13EF64(s16 x, s16 y, s16 z, StatRecord *rec, s32 image, GXColor *color
     }
 
     left *= 5.0f;
-    dx = 0.5f * (rec->unk_54.x + rec->unk_6C.x);
-    dz = 0.5f * (rec->unk_6C.z - rec->unk_54.z);
-    w = (rec->unk_4 - 700.0f) / 1700.0f;
+    dx = 0.5f * (rec->wheel_pos[0].x + rec->wheel_pos[2].x);
+    dz = 0.5f * (rec->wheel_pos[2].z - rec->wheel_pos[0].z);
+    w = (rec->weight - 700.0f) / 1700.0f;
     g = 1.0f + (rec->unk_20 - 70.0f) / 130.0f;
     len = lbl_8006D0B4(dx * dx + dz * dz);
-    weight = rec->unk_4;
+    weight = rec->weight;
     len = weight * len / 9000.0f;
     w = stat_clamp(0.8f * (g - w - len), 0.0f, 1.0f);
     w *= 5.0f;

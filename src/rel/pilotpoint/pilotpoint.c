@@ -1,3 +1,4 @@
+#include "game/machine_parameters.h"
 #include "game/machine_record.h"
 #include "rel/main_rel/machine_display.h"
 #include "game/save_data.h"
@@ -241,12 +242,9 @@ extern void fn_1_8D3F8(void *, FontDrawPacket *, void *, s16 *);
 extern u16 fn_1_A5DB0(void);
 
 
-typedef struct PPDisp {
-    u8 pad_0[0xB4];
-} PPDisp;
 extern void fn_1_13EF64(s16, s16, s32, void *, u32, fn_14_1090_Color *, s32, f32);
 extern char *fn_1_13F72C(f32, s16, char *);
-extern void *fn_1_14F6F8(s16, s16, s16, PPDisp *);
+extern void *fn_1_14F6F8(s16, s16, s16, MachineParameterRecord *);
 extern char *fn_1_14FEAC(s16, s16, s16, char *, s16);
 extern void fn_1_1380F0(void *);
 extern void fn_1_13D02C(void);
@@ -2957,7 +2955,7 @@ static inline void fn_14_6758_GetSelectedLate(s16 *pa, s16 *pb, s16 *pc) {
 void fn_14_6758(s16 x, s16 y) {
     static const fn_14_1090_Color selected_color = {0xFF, 0xFF, 0x00, 0x00};
     static const fn_14_1090_Color active_color = {0xFF, 0x00, 0x00, 0x00};
-    PPDisp disp;
+    MachineParameterRecord disp;
     FontDrawPacket pkt;
     char text[0x40];
     char name[0x40];

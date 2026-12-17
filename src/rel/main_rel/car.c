@@ -1,3 +1,4 @@
+#include "game/machine_parameters.h"
 #include "rel/main_rel/course_background.h"
 #include "game/race_result.h"
 #include "game/save_data.h"
@@ -551,11 +552,6 @@ typedef struct {
     void (*unk_1042C)(void *, void *);
     u8 pad_10430[0x10];
 } Fn1_82C70_Work;
-
-/* fn_1_83070 */
-typedef struct F83070Desc {
-    u32 words[45];
-} F83070Desc;
 
 /* fn_1_83070 */
 typedef struct F83070Setup {
@@ -2245,7 +2241,7 @@ extern void *fn_1_21644(void *arg0, f32 *arg1, void *arg2);
 extern s32 fn_1_216C0(Vec3 *, f32 *, s32);
 extern s32 fn_1_216F0(Vec3 *, s32, s32);
 extern s32 fn_1_224F8(Vec3 *, Vec3 *, u32 *);
-extern void fn_1_2277C(CarBody *, F83070Desc *);
+extern void fn_1_2277C(CarBody *, MachineParameterRecord *);
 extern void fn_1_23500();
 extern u32 fn_1_236CC(u32);
 extern s32 fn_1_239C4(CarBody *, CarBody *);
@@ -5157,7 +5153,7 @@ CarBody *fn_1_83070(void *arg0, u32 unused, F83070Setup *items, u32 count)
 {
     s8 selection[4];
     char name[32];
-    F83070Desc desc;
+    MachineParameterRecord desc;
     u32 i;
     CarBody *car;
     u32 j;
