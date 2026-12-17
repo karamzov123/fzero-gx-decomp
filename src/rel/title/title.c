@@ -82,7 +82,7 @@ extern s16 lbl_1_bss_964;
 extern s16 lbl_1_bss_966;
 extern s16 lbl_1_bss_968;
 extern s16 lbl_1_bss_96A;
-extern s32 lbl_1_bss_970;
+#include "game/system_cursor.h"
 extern TitlePadStatus lbl_1_bss_9C8[4];
 extern GamePad lbl_1_bss_9F8[4];
 extern TitleMovieState lbl_1_bss_58;
@@ -5088,7 +5088,7 @@ void fn_8_1C14(void) {
 void fn_8_1C18(void) {
     fn_8006CE1C(0.0f);
     fn_1_4A00(1, 15, lbl_8_bss_238);
-    lbl_1_bss_970 = FRAMES(600);
+    lbl_1_bss_970.unk_0 = FRAMES(600);
     fn_1_4706C();
     fn_1_7B084(lbl_8_bss_224, 0);
     fn_1_9A958(lbl_8_bss_224, 0);
@@ -5099,8 +5099,8 @@ void fn_8_1C90(void) {
     draw_copyright();
     draw_press_start();
     draw_logo(1.0f);
-    if (lbl_1_bss_970 != 0) {
-        if (--lbl_1_bss_970 == 15 && fn_1_4C10() == 0) {
+    if (lbl_1_bss_970.unk_0 != 0) {
+        if (--lbl_1_bss_970.unk_0 == 15 && fn_1_4C10() == 0) {
             fn_1_4A00(0, 15, lbl_8_bss_238);
         }
     } else if (fn_1_4C10() == 0) {

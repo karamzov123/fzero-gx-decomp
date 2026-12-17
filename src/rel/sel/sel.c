@@ -110,10 +110,10 @@ typedef struct {
     u8 pad_328[0x440 - 0x328];
 } SelCarEntry;
 
-typedef struct {
-    u32 unk_0;
-    u8 unk_4;
-} SelLight;
+
+
+
+
 
 
 
@@ -142,7 +142,7 @@ extern s16 lbl_1_bss_960;
 extern s16 lbl_1_bss_962;
 extern s16 lbl_1_bss_968;
 extern s16 lbl_1_bss_96A;
-extern SelLight lbl_1_bss_970;
+#include "game/system_cursor.h"
 #include "game/story_progress.h"
 extern s16 lbl_1_bss_8CA26;
 extern u8 lbl_1_bss_8CA28;

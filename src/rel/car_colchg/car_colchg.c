@@ -22,10 +22,10 @@ typedef struct PadInput {
     u16 unk_12;
 } PadInput;
 
-typedef struct SystemCursor {
-    u32 unk_0;
-    u8 unk_4;
-} SystemCursor;
+
+
+
+
 
 /* one machine of the car table (0x440 bytes) */
 typedef struct ColchgCar {
@@ -90,7 +90,7 @@ typedef struct ColchgScene {
 extern PadInput lbl_1_bss_D58;
 
 #include "game/pad.h"
-extern SystemCursor lbl_1_bss_970;
+#include "game/system_cursor.h"
 extern u16 lbl_1_bss_96A;
 extern u16 lbl_1_bss_968;
 extern s16 lbl_1_bss_962;

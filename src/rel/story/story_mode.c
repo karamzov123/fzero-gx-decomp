@@ -168,17 +168,17 @@ typedef struct GameTask {
     s32 (*unk_CC)(void);
 } GameTask;
 
-typedef struct Struct970 {
-    u32 unk_0;
-    u8 unk_4;
-} Struct970;
+
+
+
+
 
 #include "game/story_progress.h"
 extern MovieParams lbl_1_bss_58;
 extern GamePad lbl_1_bss_9F8[4];
 extern SaveData lbl_1_bss_7F0C0;
 extern CourseResult lbl_1_bss_5138;
-extern Struct970 lbl_1_bss_970;
+#include "game/system_cursor.h"
 extern char lbl_1_bss_198[][0x40];
 extern u8 lbl_1_bss_8B3A0[];
 extern u8 lbl_1_bss_8B5F0;

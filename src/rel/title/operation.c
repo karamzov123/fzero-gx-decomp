@@ -129,7 +129,7 @@ extern u8 lbl_1_bss_CC0;
 extern OpResources lbl_1_bss_38460;
 
 extern s16 lbl_1_bss_96A;
-extern u32 lbl_1_bss_970;
+#include "game/system_cursor.h"
 extern void (*lbl_1_bss_26C60)(void);
 extern u8 lbl_1_bss_8B3A0[];
 extern u8 lbl_1_bss_7EFD8[];
@@ -1686,7 +1686,7 @@ void fn_8_988C(void) {
     fn_1_A8F78();
     fn_1_4BB0();
     fn_8006CE1C(0.0f);
-    lbl_1_bss_970 = 1200;
+    lbl_1_bss_970.unk_0 = 1200;
     replay = lbl_8_data_8C64;
     size = lbl_8_bss_504;
     data = lbl_8_bss_3E4;

@@ -136,10 +136,10 @@ typedef struct PadInput {
     u16 unk_12;
 } PadInput;
 
-typedef struct SystemCursor {
-    u32 unk_0;
-    u8 unk_4;
-} SystemCursor;
+
+
+
+
 
 typedef struct AdxHandleHolder {
     void **unk_0;
@@ -150,7 +150,7 @@ extern s16 lbl_1_bss_962;
 extern s16 lbl_1_bss_964;
 extern s16 lbl_1_bss_968;
 extern s16 lbl_1_bss_96A;
-extern SystemCursor lbl_1_bss_970;
+#include "game/system_cursor.h"
 extern char lbl_1_bss_198[][64];
 extern MovieDisplay lbl_1_bss_58;
 #include "game/pad.h"

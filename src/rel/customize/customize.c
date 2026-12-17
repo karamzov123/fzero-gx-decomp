@@ -606,11 +606,11 @@ extern void *lbl_1_bss_6D82C;
 extern void **lbl_1_bss_6EAD0; /* the sound state: its first word is the BGM stream handle */
 
 extern s16 lbl_1_bss_96A;
-typedef struct {
-    s32 unk_0;
-    u8 unk_4;
-} Obj_1_bss_970;
-extern Obj_1_bss_970 lbl_1_bss_970;
+
+
+
+
+#include "game/system_cursor.h"
 extern GamePad lbl_1_bss_9F8[4];
 
 extern s32 lbl_801A66B4;

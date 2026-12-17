@@ -80,10 +80,10 @@ typedef struct ReplayRace {
     u16 unk_8;
 } ReplayRace;
 
-typedef struct SystemCursor {
-    u32 unk_0;
-    u8 unk_4;
-} SystemCursor;
+
+
+
+
 
 /* the menu panel template of lbl_1_rodata_26F8 (0x58 bytes) */
 typedef struct PanelTemplate {
@@ -126,7 +126,7 @@ extern u16 lbl_1_bss_96A;
 extern s16 lbl_1_bss_968;
 extern s16 lbl_1_bss_962;
 extern s16 lbl_1_bss_960;
-extern SystemCursor lbl_1_bss_970;
+#include "game/system_cursor.h"
 extern u32 *lbl_1_bss_6EAD0;
 extern u32 lbl_1_bss_6EAB4;
 #include "font.h"

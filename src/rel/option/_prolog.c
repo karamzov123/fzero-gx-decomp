@@ -65,10 +65,10 @@ struct OptSoundBank {
 /* fn_4_D10 */
 
 /* fn_4_D7C */
-struct fn_4_D7C_lbl_1_bss_970 {
-    s32 unk_0;
-    u8 unk_4;
-};
+
+
+
+
 
 /* fn_4_D7C */
 struct fn_4_D7C_lbl_1_bss_6EAB4 {
@@ -375,7 +375,7 @@ extern u8 lbl_1_bss_8B3A0[];
 extern s16 lbl_1_bss_962;
 extern u16 lbl_1_bss_968;
 extern u16 lbl_1_bss_96A;
-extern struct fn_4_D7C_lbl_1_bss_970 lbl_1_bss_970;
+#include "game/system_cursor.h"
 extern u32 lbl_1_bss_980[4];
 extern CalPad lbl_1_bss_9C8[4];
 extern GamePad lbl_1_bss_9F8[4];
