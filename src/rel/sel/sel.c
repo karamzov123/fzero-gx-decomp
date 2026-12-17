@@ -115,14 +115,14 @@ typedef struct {
     u8 unk_4;
 } SelLight;
 
-typedef struct {
-    u8 pad_0[2];
-    u8 value_2;
-    u8 pad_3[1];
-    u16 value_4;
-    u8 pad_6[2];
-    u32 value_8;
-} SelEvent;
+
+
+
+
+
+
+
+
 
 typedef struct {
     void *a;
@@ -143,7 +143,7 @@ extern s16 lbl_1_bss_962;
 extern s16 lbl_1_bss_968;
 extern s16 lbl_1_bss_96A;
 extern SelLight lbl_1_bss_970;
-extern SelEvent lbl_1_bss_9C;
+#include "game/story_progress.h"
 extern s16 lbl_1_bss_8CA26;
 extern u8 lbl_1_bss_8CA28;
 extern SelADXT *lbl_1_bss_6EAD0;
@@ -808,10 +808,10 @@ typedef struct {
 } fn_10_6518_Player;
 
 /* fn_10_6518 */
-typedef struct {
-    u8 pad_0[0x8];
-    u32 unk_8;
-} fn_10_6518_Bss9C;
+
+
+
+
 
 /* fn_10_75D4 */
 typedef struct {
@@ -1936,9 +1936,9 @@ void fn_10_834(void) {
                 if (fn_1_4C10() == 0) {
                     if ((state->unk_94 & 0x8000000) != 0) {
                         if ((state->unk_94 & 0x200000) != 0) {
-                            lbl_1_bss_9C.value_2 = lbl_1_bss_8B3A0.unk_9E;
-                            lbl_1_bss_9C.value_4 = 6;
-                            lbl_1_bss_9C.value_8 = 134;
+                            lbl_1_bss_9C.port = lbl_1_bss_8B3A0.unk_9E;
+                            lbl_1_bss_9C.unk_4 = 6;
+                            lbl_1_bss_9C.mode = 134;
                             lbl_1_bss_968 = 9;
                         } else if ((state->unk_94 & 0x100000) != 0) {
                             lbl_1_bss_968 = 3;
@@ -4000,8 +4000,8 @@ void fn_10_5230(void) {
 
         fn_1_46A60();
         fn_1_46B44(fn_10_C654, (&((fn_10_5230_lbl_1_bss_8B5F4 *)&lbl_1_bss_8B5F4)->unk_0));
-        fn_1_7B084((void *)kinds[(*((s8 *)&lbl_1_bss_9C))], 1);
-        fn_1_9A958(kinds[(*((s8 *)&lbl_1_bss_9C))], 1);
+        fn_1_7B084((void *)kinds[lbl_1_bss_9C.chapter], 1);
+        fn_1_9A958(kinds[lbl_1_bss_9C.chapter], 1);
         fn_1_46B44(fn_10_C654, (&((fn_10_5230_lbl_1_bss_8B5F4 *)&lbl_1_bss_8B5F4)->unk_4));
         /* fzgx-allow: S2 retail reads unk_4 again off a fresh base after the call */
         ((fn_10_5230_lbl_1_bss_8B5F4 *)&lbl_1_bss_8B5F4)->unk_8 = ((fn_10_5230_lbl_1_bss_8B5F4 *)&(*((fn_10_5230_lbl_1_bss_8B5F4 *)&lbl_1_bss_8B5F4)))->unk_4;
@@ -4491,7 +4491,7 @@ void fn_10_6518(void) {
             } else if (result == -1) {
                 flags = gs->unk_94;
                 if (flags & 0x02000000) {
-                    ((fn_10_6518_Bss9C *)&lbl_1_bss_9C)->unk_8 = 0x87;
+                    lbl_1_bss_9C.mode = 0x87;
                     gs->unk_94 = flags | 0x01000000;
                 } else if (flags & 0x00400000) {
                     gs->unk_94 = flags | 0x04000000;
@@ -4566,7 +4566,7 @@ void fn_10_6518(void) {
             } else if (result == -1) {
                 flags = gs->unk_94;
                 if (flags & 0x02000000) {
-                    ((fn_10_6518_Bss9C *)&lbl_1_bss_9C)->unk_8 = 0x87;
+                    lbl_1_bss_9C.mode = 0x87;
                     gs->unk_94 = flags | 0x01000000;
                 } else if (flags & 0x00400000) {
                     gs->unk_94 = flags | 0x04000000;
@@ -4637,7 +4637,7 @@ void fn_10_6518(void) {
         } else if (result == -1) {
             flags = gs->unk_94;
             if (flags & 0x02000000) {
-                ((fn_10_6518_Bss9C *)&lbl_1_bss_9C)->unk_8 = 0x87;
+                lbl_1_bss_9C.mode = 0x87;
                 gs->unk_94 = flags | 0x01000000;
             } else if (flags & 0x00400000) {
                 gs->unk_94 = flags | 0x04000000;

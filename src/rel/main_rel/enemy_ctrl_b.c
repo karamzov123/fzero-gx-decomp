@@ -68,7 +68,7 @@ extern u32 lbl_1_data_3D670;
 extern u8 lbl_1_data_20D1C[0xB4];
 
 // lbl_1_bss_9C: .bss size 0x1, 2 refs from enemy_ctrl.c
-extern u8 lbl_1_bss_9C;
+#include "game/story_progress.h"
 
 // lbl_1_data_3D290: .data size 0x4, 2 refs from enemy_ctrl.c (own data block)
 extern u32 lbl_1_data_3D290;
@@ -927,7 +927,7 @@ extern int fn_1_EB0B0(void);
 extern void *fn_1_EB0D8(u32 i);
 extern void fn_8006F78C(Fn183D28Vec3 *, Sig_fn_8006F78C_Fn8006F78CData *, f32);
 extern f64 pow(f64, f64);
-extern u8 lbl_1_bss_9C;
+
 extern u8 lbl_1_data_2BD54[0xA68];
 
 extern const f64 lbl_1_rodata_5C00;

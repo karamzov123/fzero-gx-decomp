@@ -2217,7 +2217,7 @@ extern void fn_8006E5FC(Quat_29A0C *);
 extern void fn_8006E7E4(void *, void *, s32);
 extern void fn_8006E978(void *, void *, void *);
 extern void fn_8006EB4C(Quat_29A0C *, Quat_29A0C *, Quat_29A0C *, f32);
-extern char lbl_1_bss_9C;
+#include "game/story_progress.h"
 extern const f32 lbl_1_rodata_3508[4];
 extern f32 lbl_8006D188(s16);
 extern void lbl_8006D1B8(s16, f32 *);
@@ -3248,11 +3248,11 @@ int fn_1_248C0(Fn_1_248C0 *self, int arg) {
         }
         if (!(self->unk_00 & 0x10000) && self->unk_4b3 == 0) {
 #if VERSION != VERSION_JPN
-            if (lbl_1_bss_960 == 9 && lbl_1_bss_9C == 5) {
-            } else if (lbl_1_bss_9C == 6) {
+            if (lbl_1_bss_960 == 9 && (char)lbl_1_bss_9C.chapter == 5) {
+            } else if ((char)lbl_1_bss_9C.chapter == 6) {
             } else
 #else
-            if (lbl_1_bss_960 == 9 && lbl_1_bss_9C == 6) {
+            if (lbl_1_bss_960 == 9 && (char)lbl_1_bss_9C.chapter == 6) {
             } else
 #endif
             if (self->unk_475 != -1 && !(self->unk_00 & 0x04000200)) {

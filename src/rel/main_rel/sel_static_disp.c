@@ -316,7 +316,7 @@ extern void fn_1_4CE48(f32 limit, const char *text);
 extern void fn_1_141338(u8 arg0, u32 arg1, u32 arg2, u32 arg3, f32 arg4);
 extern void fn_1_52718(const FontDrawPacket *packet);
 extern s32 fn_1_13B548(s32 arg0, s32 arg1, s32 arg2, u8 arg3);
-extern s8 lbl_1_bss_9C;
+#include "game/story_progress.h"
 extern void fn_1_133E04(s32 arg0, s32 arg1);
 extern void fn_1_134AD4(void);
 extern void fn_1_13ABA8(u32 arg0);
@@ -5191,7 +5191,7 @@ void fn_1_13C1A0(u8 *arg0) {
     fn_1_134AD4();
     if (lbl_1_bss_960 == 9) {
         loc_B8 = *(struct Copy200 *)lbl_1_rodata_8CB0;
-        tempbyte = lbl_1_bss_9C;
+        tempbyte = lbl_1_bss_9C.chapter;
         loc_60 = *(struct Copy88 *)&lbl_1_rodata_26F8;
         (*((0) + loc_60.words)) = 0xBA16;
         *(f32 *)((u8 *)&loc_60 + 4) = 167.0f;

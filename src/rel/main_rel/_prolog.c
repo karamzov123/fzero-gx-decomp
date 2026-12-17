@@ -12,7 +12,7 @@
 #endif
 #include "ppc_intrinsics.h"
 #include "dolphin/hw_regs.h"
-
+#include "game/story_progress.h"
 typedef struct CardSlot {
     u8 unk_0[4];
     u8 unk_4;
@@ -198,7 +198,7 @@ u32 lbl_1_bss_D4, lbl_1_bss_D0, lbl_1_bss_CC, lbl_1_bss_C8, lbl_1_bss_C4, lbl_1_
 u32 lbl_1_bss_BC, lbl_1_bss_B8, lbl_1_bss_B4, lbl_1_bss_B0, lbl_1_bss_AC, lbl_1_bss_A8;
 static u32 s_bss_78;
 static u32 s_bss_7C;
-u8 lbl_1_bss_9C[0xC];
+StoryProgress lbl_1_bss_9C;
 u8 lbl_1_bss_84[0x18];
 #if VERSION == VERSION_PAL
 static u32 s_pal_bss_88; /* Unknown retail object: only PAL has it and nothing reads it */

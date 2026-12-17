@@ -127,10 +127,10 @@ typedef struct {
     f32 z;
 } fn_1_9C724_Vec;
 
-typedef struct {
-    u8 unk_0;
-    s8 unk_1;
-} Obj9C;
+
+
+
+
 
 
 typedef struct fn_1_9AF80_Sub {
@@ -284,7 +284,7 @@ extern u32 fn_1_1FB80(void *pos, u32 mask);
 extern void lbl_8006D848(f32);
 extern u32 lbl_801A63C0;
 extern u32 lbl_801A66A0;
-extern Obj9C lbl_1_bss_9C;
+#include "game/story_progress.h"
 extern void fn_1_9D9E4(void);
 extern void fn_1_102FD0(void);
 extern void fn_1_9AD20(void);
@@ -1305,7 +1305,7 @@ void fn_1_9A1E8(void)
     }
     lbl_1_data_2A7E0.unk_A0 = 0xF00;
     if (mode == 9) {
-        switch (lbl_1_bss_9C.unk_1) {
+        switch (lbl_1_bss_9C.difficulty) {
         case 0:
             lbl_1_data_2A7E0.unk_A0 = 0x100;
             break;

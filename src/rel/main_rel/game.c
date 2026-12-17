@@ -2349,7 +2349,7 @@ extern s16 lbl_1_bss_960;
 extern s16 lbl_1_bss_962;
 extern s16 lbl_1_bss_968;
 extern u16 lbl_1_bss_96A;
-extern char lbl_1_bss_9C;
+#include "game/story_progress.h"
 extern u8 lbl_1_data_1A2B4[];
 extern u8 lbl_1_data_1EA28[12];
 extern void *lbl_1_data_2A8D8[21];
@@ -7106,7 +7106,7 @@ void fn_1_36330(void) {
     fn_1_4010(lbl_1_bss_26C38, fn_1_3514C);
     fn_1_44A4();
     if (lbl_1_data_5B7C == 5) {
-        lbl_1_bss_26C3C = lbl_1_rodata_0[(s8)lbl_1_bss_9C] + 0x630000;
+        lbl_1_bss_26C3C = lbl_1_rodata_0[lbl_1_bss_9C.chapter] + 0x630000;
     } else if (lbl_1_data_5B7C == 0) {
         lbl_1_bss_26C3C = 0xA00000;
     } else {
@@ -7126,7 +7126,7 @@ void fn_1_36330(void) {
     } else if (lbl_1_data_5B7C == 2) {
         lbl_1_bss_26C44 = 0x190440;
     } else if (lbl_1_data_5B7C == 5) {
-        lbl_1_bss_26C44 = lbl_1_rodata_28[(s8)lbl_1_bss_9C] + 0x601100;
+        lbl_1_bss_26C44 = lbl_1_rodata_28[lbl_1_bss_9C.chapter] + 0x601100;
     } else {
         lbl_1_bss_26C44 = 0x601100;
     }
@@ -10763,7 +10763,7 @@ s32 fn_1_40B20(void) {
     u8 v;
 
     if (lbl_1_bss_3C30.unk_5 == 5) {
-        return *(s8 *)(&lbl_1_bss_9C + 6);
+        return lbl_1_bss_9C.unk_6;
     }
     if (lbl_1_bss_3C30.unk_5 != 1) {
         return -1;

@@ -67,7 +67,7 @@ extern s16 fn_1_12C930(s16 arg0);
 extern s8 fn_1_86690(s8 index);
 extern void *fn_1_868C0(s8 index);
 extern void fn_80006E10(const char *path);
-extern u8 lbl_1_bss_9C;
+#include "game/story_progress.h"
 
 /* Loads the face texture and model of one player. */
 s32 fn_1_D123C(u8 arg0) {
@@ -105,7 +105,7 @@ s32 fn_1_D123C(u8 arg0) {
         sprintf(buf, "%s_face.tpl", v4);
     }
     if (lbl_1_bss_960 == 9) {
-        switch ((s8)lbl_1_bss_9C) {
+        switch (lbl_1_bss_9C.chapter) {
         case 3:
             if (v1 == 6) sprintf(buf, "falcon_face_st3.tpl");
             break;
@@ -145,7 +145,7 @@ s32 fn_1_D123C(u8 arg0) {
     lbl_1_bss_7ACE0[arg0] = entry;
     sprintf(buf, "%s_face.gma", v4);
     if (lbl_1_bss_960 == 9) {
-        switch ((s8)lbl_1_bss_9C) {
+        switch (lbl_1_bss_9C.chapter) {
         case 3:
             if (v1 == 6) sprintf(buf, "falcon_face_st3.gma");
             break;
@@ -280,7 +280,7 @@ void fn_1_D19B8(u8 *arg0) {
     }
 
     if (lbl_1_bss_960 == 9) {
-        v6 = lbl_1_bss_9C;
+        v6 = (u8)lbl_1_bss_9C.chapter;
         switch (v6) {
         case 3:
             sprintf(loc_8, "falcon_face_st3.gma");

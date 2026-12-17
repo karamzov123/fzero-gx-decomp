@@ -2726,7 +2726,7 @@ extern u8 lbl_1_bss_26B80[168];
 extern BgState *lbl_1_bss_38454;
 extern Obj_1_bss_525C lbl_1_bss_525C;
 extern u8 lbl_1_bss_8CA28;
-extern s8 lbl_1_bss_9C;
+#include "game/story_progress.h"
 extern struct fn_1_83858_lbl_1_bss_A88 lbl_1_bss_A88;
 extern struct fn_1_83858_lbl_1_bss_CC0 lbl_1_bss_CC0;
 extern Fn9012CPad lbl_1_bss_D58;
@@ -5325,7 +5325,7 @@ void fn_1_82724(void *arg0, void *arg1, CarInitInput *input, u32 count, u32 arg4
     CarInitEvent event;
 
     lbl_1_bss_6D854 = 0;
-    if (lbl_1_bss_960 == 9 && lbl_1_bss_9C == 6) {
+    if (lbl_1_bss_960 == 9 && lbl_1_bss_9C.chapter == 6) {
         lbl_1_bss_6D858 = 1;
         fn_1_8E188();
     } else {

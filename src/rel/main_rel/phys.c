@@ -186,7 +186,7 @@ extern void fn_1_E5930(void *base, u64 mask);
 extern Obj_1_bss_84428 *fn_1_FB0A8(void);
 extern void fn_1_E1C10(void);
 extern void fn_1_E87A4(f32, f32);
-extern u8 lbl_1_bss_9C;
+#include "game/story_progress.h"
 extern void fn_1_8D168(Sig_fn_1_8D168_Fn1_8D168State *);
 extern f32 fn_1_A71AC(void);
 extern void fn_1_8CED0(void* object, s32 value0, s32 value1);
@@ -2775,7 +2775,7 @@ void fn_1_E2DCC(void) {
     if ((s32)lbl_1_bss_3BE0->unk_B4 > 0) {
         story = (Record38 *)lbl_1_bss_3BE0->unk_B8;
         if (fn_1_7B054() == 37) {
-            group = (lbl_1_bss_960 == 9) ? (&lbl_1_bss_9C)[1] : 0;
+            group = (lbl_1_bss_960 == 9) ? (u8)lbl_1_bss_9C.difficulty : 0;
             for (j = 0; j < (s32)lbl_1_bss_3BE0->unk_B4; j++, story++) {
                 if ((story->unk_3 & 0xFU) == group) {
                     obj = ((PhysObj *)fn_1_E54A8(1, counts[1]));
@@ -2871,7 +2871,7 @@ static inline s32 fn_1_E3324_count_story_triggers(void) {
     s32 count;
 
     trigger = (u8 *)lbl_1_bss_3BE0->unk_B8;
-    sel = lbl_1_bss_960 == 9 ? (&lbl_1_bss_9C)[1] : 0;
+    sel = lbl_1_bss_960 == 9 ? (u8)lbl_1_bss_9C.difficulty : 0;
     count = 0;
     total = lbl_1_bss_3BE0->unk_B4;
     for (i = 0; i < total; i++, trigger += 0x38) {

@@ -147,7 +147,7 @@ extern s32 fn_1_3F1AC(void);
 extern u32 sound_bgm_play(void *,u32);
 extern void *lbl_1_bss_84[];
 extern u32 lbl_1_bss_6F23C;
-extern s8 lbl_1_bss_9C[];
+#include "game/story_progress.h"
 extern u8 lbl_1_bss_8B3A0[];
 // lbl_1_bss_6EAD0: .bss size 0x708, 6 refs from game.c (its first word is used here)
 typedef struct { u32 unk_0; u32 unk_4; } SoundHandles;
@@ -1076,8 +1076,8 @@ for(i=first;i<=end;i++) {
     case 15:
         op=arg1->unk_4; index=arg1->unk_8;
         switch(op) {
-        case 0: lbl_1_bss_9C[6]=index;break;
-        case 1: lbl_1_bss_9C[7]=index;break;
+        case 0: lbl_1_bss_9C.unk_6=index;break;
+        case 1: lbl_1_bss_9C.unk_7=index;break;
         default: OSReport("Action Error\n");break;
         }
         break;

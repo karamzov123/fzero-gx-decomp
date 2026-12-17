@@ -354,7 +354,7 @@ extern s16 fn_1_58F50(const void *source);
 extern s16 camera_get_entry_field_0xa4(u32 index);
 extern void fn_1_6E140(Vec3_T *arg0, Vec3_T *arg1, f32 arg2);
 extern void fn_1_A5594(u32 arg0, void *pos);
-extern u8 lbl_1_bss_9C[0xC];
+#include "game/story_progress.h"
 
 /* Offsets into the loaded-model table (lbl_1_bss_38458->unk_8). The table's field order differs in the Japanese build. */
 #define EFFECT_MODEL(usa, jpn) VERSION_SELECT(usa, usa, jpn)
@@ -3324,7 +3324,7 @@ void fn_1_6F8D0(void *arg0, void *arg1) {
 
     if (
 #if VERSION == VERSION_JPN
-        (s32)lbl_1_bss_9C[0] == 6 &&
+        (s32)(u8)lbl_1_bss_9C.chapter == 6 &&
 #endif
         (data->field_58c & 0x10) != 0 && self->field_b2 == 0) {
         fn_1_6F90C( (struct fn_1_6F90C_EffectCar *)(arg0), arg1);

@@ -58,7 +58,7 @@ typedef struct {
     u8 pad_188[0x2FC];
     CpuBlock *ai;
 } Machine;
-extern s8 lbl_1_bss_9C[8];
+#include "game/story_progress.h"
 extern u32 lbl_801A63C0;
 extern Progress *fn_1_8627C(s32 index);
 extern void *fn_1_86254(int index);
@@ -188,7 +188,7 @@ void fn_1_12F4A8(Machine *m) {
     f32 lookScale; /* compiler-diff device locals, see the case 5-8 header */
     s32 pedalCmp;
 
-    level = lbl_1_bss_9C[1];
+    level = lbl_1_bss_9C.difficulty;
     self = fn_1_8627C(m->id);
     ai = m->ai;
     pad = ((Pad *)fn_1_86254(0));
