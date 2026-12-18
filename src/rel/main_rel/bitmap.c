@@ -63,11 +63,12 @@ typedef struct {
 } Obj_1_47AD4_Arg0;
 typedef struct { u32 unk_0; u8 pad_4[0x58]; } Sig_1_47AD4_Info;
 typedef struct { u32 unk_0; u32 unk_4; u16 unk_8; u16 unk_A; } Tex_1_47AD4_Entry;
+typedef struct { u32 count; u32 entries; u8 pad_8[4]; u32 tex_objs; } Bmp_1_47AD4_Dst;
 s32 fn_1_47AD4(BitmapResource *arg0_bmp,s32 arg1,s32 arg2,s32 arg3) {
  Obj_1_47AD4_Arg0 *arg0 = (Obj_1_47AD4_Arg0 *)arg0_bmp;
  Tex_1_47AD4_Entry *entry;
  Sig_1_47AD4_Info info;
- u32 dst;
+ Bmp_1_47AD4_Dst *dst;
  u32 hdr;
  u32 arena;
  const char *name;
@@ -100,11 +101,11 @@ s32 fn_1_47AD4(BitmapResource *arg0_bmp,s32 arg1,s32 arg2,s32 arg3) {
   if(arg3!=0) {
    if(arg2!=0) {
     arena=(u32)OSGetArenaHi();
-    dst=OSAllocFromArenaLo(sizeB+0x10,0x20);
+    dst=(Bmp_1_47AD4_Dst *)OSAllocFromArenaLo(sizeB+0x10,0x20);
     tmp=OSAllocFromArenaHi(sizeA,0x20);
-   } else dst=(u32)fn_1_45D0(handle,sizeB+0x10, (const char *)lbl_1_data_1A368,VERSION_SELECT(0x12F, 307, 0x12F));
-  } else dst=arg0->unk_20;
-  hdr=(dst+0x2F)&~0x1F;
+   } else dst=(Bmp_1_47AD4_Dst *)fn_1_45D0(handle,sizeB+0x10, (const char *)lbl_1_data_1A368,VERSION_SELECT(0x12F, 307, 0x12F));
+  } else dst=(Bmp_1_47AD4_Dst *)arg0->unk_20;
+  hdr=((u32)dst+0x2F)&~0x1F;
   if(arg2!=0) {
    if(fn_1_458A0(&info,(void *)tmp,sizeA,0)<0) return 0;
    tmp_fn_1_45850 = fn_1_45850(&info);
@@ -116,10 +117,10 @@ s32 fn_1_47AD4(BitmapResource *arg0_bmp,s32 arg1,s32 arg2,s32 arg3) {
  } else {
   sizeC=(fn_1_45B2C(&info)+0x1F)&~0x1F;
   if(arg3!=0) {
-   if(arg2!=0) dst=OSAllocFromArenaLo(sizeC+0x20,0x20);
-   else dst=(u32)fn_1_45D0(handle,sizeC+0x20, (const char *)lbl_1_data_1A368,VERSION_SELECT(0x156, 346, 0x156));
-  } else dst=arg0->unk_20;
-  hdr=(dst+0x2F)&~0x1F;
+   if(arg2!=0) dst=(Bmp_1_47AD4_Dst *)OSAllocFromArenaLo(sizeC+0x20,0x20);
+   else dst=(Bmp_1_47AD4_Dst *)fn_1_45D0(handle,sizeC+0x20, (const char *)lbl_1_data_1A368,VERSION_SELECT(0x156, 346, 0x156));
+  } else dst=(Bmp_1_47AD4_Dst *)arg0->unk_20;
+  hdr=((u32)dst+0x2F)&~0x1F;
   fn_1_458A0(&info,(void *)hdr,sizeC,0);
   tmp_fn_1_45850 = fn_1_45850(&info);
   tmp_fn_1_45850;
@@ -127,30 +128,30 @@ s32 fn_1_47AD4(BitmapResource *arg0_bmp,s32 arg1,s32 arg2,s32 arg3) {
 #if VERSION == VERSION_PAL
  /* PAL rebuilds the texture header only when it allocated a new buffer. */
  if(arg3!=0) {
-  *(u32 *)dst=*(u32 *)hdr;
-  *(u32 *)(dst+4)=hdr+4;
-  if(arg2!=0) *(u32 *)(dst+0xC)=OSAllocFromArenaLo(*(u32 *)dst<<5,0x20);
-  else *(u32 *)(dst+0xC)=(u32)fn_1_45D0(handle,*(u32 *)dst<<5, (const char *)lbl_1_data_1A368,365);
+  dst->count=*(u32 *)hdr;
+  dst->entries=hdr+4;
+  if(arg2!=0) dst->tex_objs=OSAllocFromArenaLo(dst->count<<5,0x20);
+  else dst->tex_objs=(u32)fn_1_45D0(handle,dst->count<<5, (const char *)lbl_1_data_1A368,365);
  }
 #else
- *(u32 *)dst=*(u32 *)hdr;
- *(u32 *)(dst+4)=hdr+4;
- if(arg2!=0) *(u32 *)(dst+0xC)=OSAllocFromArenaLo(*(u32 *)dst<<5,0x20);
- else *(u32 *)(dst+0xC)=(u32)fn_1_45D0(handle,*(u32 *)dst<<5, (const char *)lbl_1_data_1A368,0x168);
+ dst->count=*(u32 *)hdr;
+ dst->entries=hdr+4;
+ if(arg2!=0) dst->tex_objs=OSAllocFromArenaLo(dst->count<<5,0x20);
+ else dst->tex_objs=(u32)fn_1_45D0(handle,dst->count<<5, (const char *)lbl_1_data_1A368,0x168);
 #endif
- for(i=0;i<*(u32 *)dst;i++) {
+ for(i=0;i<dst->count;i++) {
   u32 flags;
   u8 *data;
-  entry=(Tex_1_47AD4_Entry *)(*(u32 *)(dst+4)+i*0x10);
+  entry=(Tex_1_47AD4_Entry *)(dst->entries+i*0x10);
   flags=entry->unk_0;
   data=(u8 *)hdr+entry->unk_4;
   if((flags&0x100)==0 && entry->unk_8!=0 && entry->unk_A!=0)
-   GXInitTexObj((GXTexObj *)(*(u32 *)(dst+0xC)+i*0x20),data,entry->unk_8,entry->unk_A,(GXTexFmt)(flags&0x1F),GX_CLAMP,GX_CLAMP,0);
+   GXInitTexObj((GXTexObj *)(dst->tex_objs+i*0x20),data,entry->unk_8,entry->unk_A,(GXTexFmt)(flags&0x1F),GX_CLAMP,GX_CLAMP,0);
  }
  GXInvalidateTexAll();
  arg0->unk_24=arg1;
  arg0->unk_0=1;
- arg0->unk_20=dst;
+ arg0->unk_20=(u32)dst;
  fn_1_4877C();
  return 1;
 }
