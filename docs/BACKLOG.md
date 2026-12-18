@@ -120,7 +120,14 @@ All 7 remaining data units are hand-owned, typed data-only TUs (zero generated `
   bg_cas_d.c now shares the emitter layout across spawn, update and draw, and the drift field across
   initialization and update. Screen capture setup uses `ScreenCaptureRect`; rob.c loads and releases
   skeletons through the animation system's 26 slots. These changes removed 218 offset views.
-  Next: `fn_12_CCC4`, `fn_1_1091D4` and `fn_1_4270C`.
+  The CRI MPV decoder handle is one type, `MPVContext` in `sofdec/mpv_context.h` (GX's 0x2000-byte Ver.1.852
+  slot, size-checked): every mpv_*.c file reads it by member, including fn_12_CCC4 (mpvlib_InitHn), the header
+  decoder (mpv_hdec.c: the GOP header fn_12_B9E8 is the library's own C now) and the motion compensation blocks
+  of mpv_umc.c. sfd_mpv.c keeps the handle opaque, as the SFD layer does; its picture user buffer is capacity
+  0x8C0, buffer 0x8C4, size 0x8C8. One spelling still steers registers: fn_12_BBC0's loop over
+  `macroblock_positions` reuses dead bit-window locals as a `u32` cursor (a typed cursor: 40 placements, at best 14 words off).
+  Next: sfd_mpv.c's own records (`b_fn_12_27478_*`, `fn_12_284F8_*`: frame work, picture info, frame buffers),
+  `fn_1_1091D4` and `fn_1_4270C`.
 - **R6 (`devices`: 45, `lost_code`: 39 stripped-function stand-ins that are not devices (docs/ASM_POLICY.md 3a, owner 2026-12-17), `pragma_setters`: 17 non-SDK):** all 17 non-SDK pragmas audited on shipped MWCC compilers (6 CRI ADX, 2 CRI Sofdec, 3 DOL AV/THP, 6 `main_rel`); remaining devices are CRI ADX compiler-diff workarounds, and documented scheduling/regalloc sites.
 - **R7 (naming & interfaces):** 4,977 of 7,384 functions still `fn_` named (`fn_named` in `tools/scope_metrics.py`); name a collapsed file with `tools/consolidate/name_bundle.py FILE`, apply with `fzgx rename --map MAP` then `tools/consolidate/rename_regions.py MAP`; pasted `/* begin ... */` header blocks in `src/` are now at 0.
 

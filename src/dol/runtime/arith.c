@@ -1,13 +1,9 @@
 #include "types.h"
+#include "msl/stdlib.h"
 
 /* MSL arith.c (Metrowerks runtime library). */
-typedef struct DivResult {
-    s32 quot;
-    s32 rem;
-} DivResult;
-
-DivResult div(s32 numer, s32 denom) {
-    DivResult result;
+div_t div(s32 numer, s32 denom) {
+    div_t result;
     s32 numer_sign = 1;
     s32 denom_sign = 1;
 

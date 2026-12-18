@@ -181,7 +181,7 @@ MPVContext *fn_12_CCC4(MPVContext *handle) {
     handle->dc_sign_masks = work->dc_sign_masks;
     handle->coefficient_scale = work->coefficient_scale;
     handle->clip_base = lbl_12_bss_527C;
-    handle->sources.field_00 = handle->clip_base;
+    handle->sources.clip = handle->clip_base;
     handle->sources.residual = handle->transform.blocks[0].samples;
     handle->sources.prediction0 = handle->prediction;
     handle->sources.prediction1 = handle->sources.prediction0 + 0x180;
@@ -211,8 +211,8 @@ MPVContext *fn_12_CCC4(MPVContext *handle) {
     handle->stc_code_1 = 0;
     handle->stc_code_2 = 0;
     handle->field_12E4 = 0;
-    handle->decode_intra_block = MPVABDEC_IntraBlock;
-    handle->decode_nonintra_block = MPVABDEC_NintraBlock;
+    handle->decode_intra_block = (MPVBlockDecoder)MPVABDEC_IntraBlock;
+    handle->decode_nonintra_block = (MPVBlockDecoder)MPVABDEC_NintraBlock;
     handle->field_12F4 = handle->condition_state.conditions[7];
     for (i = 0; i < 4; i++) {
         fn_12_CA98(handle, i, 0, 0, 0);
