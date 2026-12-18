@@ -2,8 +2,12 @@
 #include "types.h"
 
 typedef struct Sig_fn_12_748_MovieModule {
-    u8 pad30[0x30];
-    int value;
+    u8 pad_00[0x4];
+    s32 mode;           /* 0x04 */
+    u8 pad_08[0x28];
+    int value;          /* 0x30 */
+    s32 state;          /* 0x34 */
+    void *handle;       /* 0x38 */
 } Sig_fn_12_748_MovieModule;
 
 typedef struct MovieState {
@@ -20,9 +24,11 @@ typedef struct MovieState {
 typedef struct MovieData {
     int mode;
     int value;
-    unsigned char pad[0x3c];
+    u32 unk_08;
+    unsigned char pad[0x38];
     int field44;
     int field48;
+    s32 unk_4C;
 } MovieData;
 
 typedef struct Fn12_A5C_3 {
@@ -628,14 +634,14 @@ void fn_12_11A8(Sig_fn_12_748_MovieModule *arg0, u32 arg1, void *arg2) {
     s32 var_r0_2;
     s32 temp_r3_2;
 
-    temp_r0 = *(s32 *)((u8 *)(arg0) + 4);
+    temp_r0 = arg0->mode;
     switch (temp_r0) {                              /* irregular */
     case 0x11:
         if (fn_12_748((Sig_fn_12_748_MovieModule *)(arg0)) != 1) {
             fn_12_F70((u32)((u32)(arg0)), (u32)(arg1), (void *)(arg2), (u32)(0U));
             return;
         }
-        temp_r3 = *(s32 *)((u8 *)(arg0) + 52);
+        temp_r3 = arg0->state;
         var_r0 = 1;
         if (temp_r3 == 0x64) {
             var_r0 = 0;
@@ -643,8 +649,8 @@ void fn_12_11A8(Sig_fn_12_748_MovieModule *arg0, u32 arg1, void *arg2) {
             var_r0 = 0;
         }
         if (var_r0 == 1) {
-            (*(s32 *)((u8 *)(arg0) + 52)) = 0x16;
-            fn_12_3D968( (void*)((u32)(*(u32 *)((u8 *)(arg0) + 56))));
+            arg0->state = 0x16;
+            fn_12_3D968(arg0->handle);
         }
         fn_12_F70((u32)((u32)(arg0)), (u32)(arg1), (void *)(arg2), (u32)(1U));
         return;
@@ -652,7 +658,7 @@ void fn_12_11A8(Sig_fn_12_748_MovieModule *arg0, u32 arg1, void *arg2) {
         fn_12_F70((u32)((u32)(arg0)), (u32)(arg1), (void *)(arg2), (u32)(0U));
         return;
     case 0x1001:
-        temp_r3_2 = *(s32 *)((u8 *)(arg0) + 52);
+        temp_r3_2 = arg0->state;
         var_r0_2 = 1;
         if (temp_r3_2 == 0x64) {
             var_r0_2 = 0;
@@ -660,8 +666,8 @@ void fn_12_11A8(Sig_fn_12_748_MovieModule *arg0, u32 arg1, void *arg2) {
             var_r0_2 = 0;
         }
         if (var_r0_2 == 1) {
-            (*(s32 *)((u8 *)(arg0) + 52)) = 0x15;
-            fn_12_3D740( (void*)((u32)(*(u32 *)((u8 *)(arg0) + 56))));
+            arg0->state = 0x15;
+            fn_12_3D740(arg0->handle);
         }
         fn_12_F70((u32)((u32)(arg0)), (u32)(arg1), (void *)(arg2), (u32)(1U));
         return;
@@ -886,7 +892,7 @@ case 257:
     loc_C8[2] = ((Sig_fn_12_1578_MovieData *)(arg1))->field48;
     }
     if (arg0->stride == 0) {
-    v5 = (*(u32 *)((u8 *)arg1 + 8) << 2);
+    v5 = (arg1->unk_08 << 2);
     loc_C8[3] = v5;
     } else {
     loc_C8[3] = arg0->stride;
@@ -936,7 +942,7 @@ case 257:
     loc_B0[2] = ((Sig_fn_12_1578_MovieData *)(arg1))->field48;
     }
     if (arg0->stride == 0) {
-    v8 = (*(u32 *)((u8 *)arg1 + 8) << 2);
+    v8 = (arg1->unk_08 << 2);
     loc_B0[3] = v8;
     } else {
     loc_B0[3] = arg0->stride;
@@ -987,7 +993,7 @@ case 257:
     loc_98[2] = ((Sig_fn_12_1578_MovieData *)(arg1))->field48;
     }
     if (arg0->stride == 0) {
-    v11 = (*(u32 *)((u8 *)arg1 + 8) << 2);
+    v11 = (arg1->unk_08 << 2);
     loc_98[3] = v11;
     } else {
     loc_98[3] = arg0->stride;
@@ -995,7 +1001,7 @@ case 257:
     fn_12_3D73C(loc_2C, loc_98, (void *)arg0->table);
     break;
     case 49:
-    v12 = arg0->table_mode;
+    v12 = *(u32 *)((u8 *)arg0 + 52);
     v13 = 1;
     if ((s32)v12 == 100) {
     v13 = 0;
@@ -1010,7 +1016,7 @@ case 257:
     if (v13 == 1) {
     *(u32 *)((u8 *)arg0 + 52) = 2;
     v1 = (u32)arg0->alpha_obj;
-    fn_12_3508((SFXAObject *)v1, *(s32 *)((u8 *)arg1 + 76), (void *)arg0->table);
+    fn_12_3508((SFXAObject *)v1, arg1->unk_4C, (void *)arg0->table);
     }
     loc_20[0] = ((Sig_fn_12_1578_MovieData *)(arg1))->value;
     v1 = arg1->field44;
@@ -1043,7 +1049,7 @@ case 257:
     loc_80[2] = ((Sig_fn_12_1578_MovieData *)(arg1))->field48;
     }
     if (arg0->stride == 0) {
-    v16 = (*(u32 *)((u8 *)arg1 + 8) << 2);
+    v16 = (arg1->unk_08 << 2);
     loc_80[3] = v16;
     } else {
     loc_80[3] = arg0->stride;
@@ -1061,7 +1067,7 @@ case 257:
     if (v0 == 1) {
     *(u32 *)((u8 *)arg0 + 52) = 3;
     v1 = (u32)arg0->alpha_obj;
-    fn_12_34E4((SFXAObject *)v1, *(s32 *)((u8 *)arg1 + 76), (void *)arg0->table);
+    fn_12_34E4((SFXAObject *)v1, arg1->unk_4C, (void *)arg0->table);
     }
     loc_14[0] = ((Sig_fn_12_1578_MovieData *)(arg1))->value;
     v1 = arg1->field44;
@@ -1094,7 +1100,7 @@ case 257:
     loc_68[2] = ((Sig_fn_12_1578_MovieData *)(arg1))->field48;
     }
     if (arg0->stride == 0) {
-    v19 = (*(u32 *)((u8 *)arg1 + 8) << 2);
+    v19 = (arg1->unk_08 << 2);
     loc_68[3] = v19;
     } else {
     loc_68[3] = arg0->stride;
@@ -1120,7 +1126,7 @@ case 257:
     loc_50[1] = arg1->field44;
     loc_50[2] = arg1->field48 / 2;
     if (arg0->stride == 0) {
-    v43 = (*(u32 *)((u8 *)arg1 + 8) << 2);
+    v43 = (arg1->unk_08 << 2);
     loc_50[3] = v43;
     } else {
     loc_50[3] = arg0->stride;
@@ -1135,7 +1141,7 @@ case 257:
     loc_50[1] = v1;
     loc_50[2] = v45;
     if (arg0->stride == 0) {
-    v46 = (*(u32 *)((u8 *)arg1 + 8) << 2);
+    v46 = (arg1->unk_08 << 2);
     loc_50[3] = v46;
     } else {
     loc_50[3] = arg0->stride;
