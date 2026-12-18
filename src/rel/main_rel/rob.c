@@ -6452,45 +6452,92 @@ void fn_1_95210(void *arg0) {
 /* fzgx:end fn_1_95210 */
 
 /* fzgx:begin fn_1_95238 */
-static inline void fn_1_95238_setPart(u32 arg0, u16 id) {
+typedef struct {
+    u8 pad_0[0xA];
+    u16 unk_A;
+} RobPartNodeFrame;
+
+typedef struct {
+    u8 pad_0[0x12];
+    u16 unk_12;
+    u8 pad_14[0x12];
+    u8 unk_26;
+    u8 pad_27;
+    RobPartNodeFrame *unk_28;
+    u8 pad_2C[8];
+    u32 unk_34;
+    u8 pad_38[0x14];
+    u8 unk_4C;
+} RobPartNode;
+
+typedef struct {
+    u8 pad_0[0x8];
+    u32 unk_8;
+    u8 pad_C[0x18];
+    Sig_fn_1_41418_Fn41418Data *unk_24;
+    u8 pad_28[0x28];
+    f32 unk_50;
+} RobPartAnim;
+
+typedef struct {
+    u8 pad_0[0x1C];
+    RobPartNode *node;
+    u8 pad_20[0x80];
+    s16 rot_y;
+    s16 rot_x;
+    s16 rot_z;
+    u8 pad_A6[2];
+    f32 pos_x;
+    f32 pos_y;
+    f32 pos_z;
+    f32 y_off;
+    f32 scale;
+    u8 pad_BC[0x8C];
+    u16 part_id;
+    u8 pad_14A[6];
+    RobPartAnim *anim;
+    Sig_fn_1_41418_Fn41418Data *parts;
+} RobPartCtx;
+
+static inline void fn_1_95238_setPart(RobPartCtx *arg0, u16 id) {
     s32 v7;
-    void *v9;
+    RobPartNodeFrame *v9;
     f32 (*mtx)[4];
     f32 z;
     f32 x;
-    u32 node;
+    RobPartNode *node;
 
-    node = *(u32 *)((u8 *)arg0 + 0x1c);
+    node = arg0->node;
     lbl_8006DAEC();
     lbl_8006D758();
-    lbl_8006E0B4(*(f32 *)(arg0 + 0xa8), (*(f32 *)((u8 *)arg0 + 0xac) + *(f32 *)((u8 *)arg0 + 0xb4)), *(f32 *)(arg0 + 0xb0));
-    mathutil_mtxA_rotate_z(*(s16 *)((u8 *)arg0 + 0xa4));
-    mathutil_mtxA_rotate_y(*(s16 *)((u8 *)arg0 + 0xa0));
-    mathutil_mtxA_rotate_x(*(s16 *)((u8 *)arg0 + 0xa2));
-    lbl_8006E14C(*(f32 *)((u8 *)arg0 + 0xb8));
-    lbl_8006DFC4((void *)((*(u32 *)((u8 *)*(u32 *)(arg0 + 0x150) + 8) + 0x88)));
+    lbl_8006E0B4(arg0->pos_x, arg0->pos_y + arg0->y_off, arg0->pos_z);
+    mathutil_mtxA_rotate_z(arg0->rot_z);
+    mathutil_mtxA_rotate_y(arg0->rot_y);
+    mathutil_mtxA_rotate_x(arg0->rot_x);
+    lbl_8006E14C(arg0->scale);
+    lbl_8006DFC4((void *)(arg0->anim->unk_8 + 0x88));
     mtx = lbl_801A6D00->mtxA;
     x = mtx[0][3];
     z = mtx[2][3];
     lbl_8006DB30();
-    *(f32 *)((u8 *)arg0 + 0xa8) = x;
-    *(f32 *)((u8 *)arg0 + 0xb0) = z;
+    arg0->pos_x = x;
+    arg0->pos_z = z;
     if (node) {
-        v7 = fn_1_97174((void *)node, (void *)0, (char *)fn_1_41418((Sig_fn_1_41418_Fn41418Data *)*(u32 *)((u8 *)*(u32 *)(arg0 + 0x150) + 0x24), id));
+        v7 = fn_1_97174((void *)node, (void *)0, (char *)fn_1_41418(arg0->anim->unk_24, id));
         if (v7 < 0) {
             v7 = 0;
         }
-        *(u16 *)((u8 *)node + 0x12) = 0;
-        if ((s32)*(u8 *)(node + 0x26) > 0) {
-            v9 = *(void **)(node + 0x28);
+        node->unk_12 = 0;
+        if ((s32)node->unk_26 > 0) {
+            v9 = node->unk_28;
         } else {
-            v9 = (void *)(*(u32 *)(node + 0x34) + (-(s32)*(u8 *)(node + 0x4c)) * 12);
+            v9 = (RobPartNodeFrame *)(node->unk_34 + (-(s32)node->unk_4C) * 12);
         }
-        *(u16 *)((u8 *)v9 + 0xa) = (u16)v7;
+        v9->unk_A = (u16)v7;
     }
-    fn_1_93734((void *)arg0, (void *)fn_1_41418((Sig_fn_1_41418_Fn41418Data *)*(u32 *)((u8 *)arg0 + 0x154), id));
-    fn_1_4270C((void *)*(u32 *)(arg0 + 0x150), 0, id);
-    *(u16 *)((u8 *)arg0 + 0x148) = id;
+    fn_1_93734((void *)arg0, (void *)fn_1_41418(arg0->parts, id));
+    fn_1_4270C((void *)arg0->anim, 0, id);
+    arg0->part_id = id;
 }
 
 void fn_1_95238(u32 arg0, EventList_95158 *arg1) {
@@ -6505,14 +6552,14 @@ void fn_1_95238(u32 arg0, EventList_95158 *arg1) {
     v1 = (u8 *)arg1;
     v0 = 0;
     while (v0 < arg1->count) {
-        fn_1_95238_setPart(arg0, *(u16 *)(v2 + 2));
-        arg1->field_6c = arg1->field_6c + *(f32 *)((u8 *)*(u32 *)(arg0 + 0x150) + 0x50);
-        *(f32 *)(v1 + 0x40) = *(f32 *)((u8 *)*(u32 *)((u8 *)arg0 + 0x150) + 0x50);
+        fn_1_95238_setPart((RobPartCtx *)arg0, *(u16 *)(v2 + 2));
+        arg1->field_6c = arg1->field_6c + ((RobPartCtx *)arg0)->anim->unk_50;
+        *(f32 *)(v1 + 0x40) = ((RobPartCtx *)arg0)->anim->unk_50;
         v2 += 2;
         v1 += 4;
         v0++;
     }
-    fn_1_95238_setPart(arg0, *(u16 *)((u8 *)arg1 + 2));
+    fn_1_95238_setPart((RobPartCtx *)arg0, *(u16 *)((u8 *)arg1 + 2));
 }
 /* fzgx:end fn_1_95238 */
 
