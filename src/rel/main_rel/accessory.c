@@ -3009,7 +3009,11 @@ static void accessory_node_fall(Vec3 *pos, Vec3 *vel) {
 
 
 typedef struct Obj1091D4 {
-    u8 pad_0[0x18];
+    u8 pad_0[0x8];
+    u32 bone_idx;
+    u32 rig;
+    u32 obj_10;
+    u8 pad_14[0x4];
     u32 group_count;
     u32 link_count;
     u8 pad_20[0x4];
@@ -7492,14 +7496,14 @@ void fn_1_11677C(void *arg0) {
     u32 v0;
     struct { u32 a[12]; } loc_CC;
     struct { u32 a[12]; } loc_9C;
-    if (lbl_1_bss_962 != ACCESSORY_IDLE_MODE && arg0 != 0) {
-    v0 = *(u32 *)((u8 *)arg0 + 16);
+    if (lbl_1_bss_962 != ACCESSORY_IDLE_MODE && ((Obj1091D4 *)arg0) != 0) {
+    v0 = ((Obj1091D4 *)arg0)->obj_10;
     if (v0 != 0) {
     ((s32)fn_80077B14((void *)((struct Sig_fn_80077B14_fn_80077B14_Arg0_11677C *)v0)));
-    v5 = *(u32 *)((u8 *)arg0 + 36);
+    v5 = (u32)((Obj1091D4 *)arg0)->groups;
     v6 = v5;
     v7 = 0;
-    while (v7 < (v8 = *(u32 *)((u8 *)arg0 + 24))) {
+    while (v7 < (v8 = ((Obj1091D4 *)arg0)->group_count)) {
     if ((*(u8 *)(v6) & 1) == 0) {
     *(struct fn_1_11677C_Copy12 *)((u8 *)v6 + 28) =
         *(struct fn_1_11677C_Copy12 *)((u8 *)v6 + 16);
@@ -7512,9 +7516,9 @@ void fn_1_11677C(void *arg0) {
     v7++;
     v6 += 68;
     }
-    v13 = *(u32 *)((u8 *)arg0 + 12);
-    v2 = *(u32 *)((u8 *)arg0 + 36);
-    v14 = lbl_1_data_3FFBC[*(u32 *)((u8 *)arg0 + 8)];
+    v13 = ((Obj1091D4 *)arg0)->rig;
+    v2 = (u32)((Obj1091D4 *)arg0)->groups;
+    v14 = lbl_1_data_3FFBC[((Obj1091D4 *)arg0)->bone_idx];
     v0 = *(u32 *)(v13 + 336);
     v0 = *(u32 *)(v0 + 8);
     v46 = (u8 *)(v0 + v14 * 396);
@@ -7551,9 +7555,9 @@ void fn_1_11677C(void *arg0) {
     v2 = 0;
     loc_90 = loc_84;
     lbl_8006DBAC((void *)(Vec3 *)&loc_9C);
-    v4 = *(u32 *)((u8 *)arg0 + 36);
+    v4 = (u32)((Obj1091D4 *)arg0)->groups;
     v20 = 0;
-    while (v20 < *(u32 *)((u8 *)arg0 + 24)) {
+    while (v20 < ((Obj1091D4 *)arg0)->group_count) {
     if ((*(u8 *)(v4) & 1) == 0) {
     v2++;
     loc_90.x += *(f32 *)(v4 + 16);
@@ -7590,9 +7594,9 @@ void fn_1_11677C(void *arg0) {
     u32 v4;
     {
     u8 *v4;
-    v4 = *(u8 **)((u8 *)arg0 + 36);
+    v4 = (u8 *)((Obj1091D4 *)arg0)->groups;
     v41 = 0;
-    while (v41 < *(u32 *)((u8 *)arg0 + 24)) {
+    while (v41 < ((Obj1091D4 *)arg0)->group_count) {
     if ((*(v4) & 1) == 0) {
     lbl_8006E1B0((void *)((Vec3 *)(v4 + 40)), (void *)((Vec3 *)(v4 + 16)));
     }
@@ -7606,9 +7610,9 @@ void fn_1_11677C(void *arg0) {
     }
     {
     u8 *v4;
-    v4 = *(u8 **)((u8 *)arg0 + 36);
+    v4 = (u8 *)((Obj1091D4 *)arg0)->groups;
     v42 = 0;
-    while (v42 < *(u32 *)((u8 *)arg0 + 24)) {
+    while (v42 < ((Obj1091D4 *)arg0)->group_count) {
     if ((*(v4) & 1) == 0) {
     lbl_8006E1B0((void *)((Vec3 *)(v4 + 16)), (void *)((Vec3 *)(v4 + 16)));
     }
@@ -7616,16 +7620,16 @@ void fn_1_11677C(void *arg0) {
     v4 += 68;
     }
     }
-    v43 = *(u32 *)((u8 *)arg0 + 12);
-    v3 = *(u32 *)((u8 *)arg0 + 36);
+    v43 = ((Obj1091D4 *)arg0)->rig;
+    v3 = (u32)((Obj1091D4 *)arg0)->groups;
     v4 = 0;
-    v44 = lbl_1_data_3FFBC[*(u32 *)((u8 *)arg0 + 8)];
+    v44 = lbl_1_data_3FFBC[((Obj1091D4 *)arg0)->bone_idx];
     v0 = *(u32 *)(v43 + 336);
     v45 = 0.010000000707805157f;
     v0 = *(u32 *)(v0 + 8);
     v46 = (u8 *)v0;
     v46 += v44 * 396;
-    while (v4 < *(u32 *)((u8 *)arg0 + 24)) {
+    while (v4 < ((Obj1091D4 *)arg0)->group_count) {
     lbl_8006DBAC((void *)((Vec3 *)(v46 + 136)));
     lbl_8006E1B0((void *)((Vec3 *)(v3 + 40)), (void *)((Vec3 *)&loc_50));
     loc_5C.a[0] = *(f32 *)(v3 + 16) - loc_50.a[0];
@@ -7648,14 +7652,14 @@ void fn_1_11677C(void *arg0) {
     loc_38.a[1] = v1;
     loc_38.a[0] = 0.12399999797344208f;
     loc_38.a[2] = v1;
-    v0 = *(u32 *)((u8 *)arg0 + 12);
+    v0 = ((Obj1091D4 *)arg0)->rig;
     v0 = *(u32 *)(v0 + 336);
     v0 = *(u32 *)(v0 + 8);
     lbl_8006DBAC((void *)(Vec3 *)(v0 + 532));
     lbl_8006E1B0((void *)((Vec3 *)&loc_38), (void *)((Vec3 *)&loc_38));
-    v2 = *(u32 *)((u8 *)arg0 + 36);
+    v2 = (u32)((Obj1091D4 *)arg0)->groups;
     v3 = 0;
-    while (v3 < *(u32 *)((u8 *)arg0 + 24)) {
+    while (v3 < ((Obj1091D4 *)arg0)->group_count) {
     if ((*(u8 *)(v2) & 1) == 0) {
     v1 = mathutil_vec_distance_sq((Vec3 *)(v2 + 16), (Vec3 *)&loc_38);
     if (v1 < 0.00774399982765317f) {
@@ -7670,14 +7674,14 @@ void fn_1_11677C(void *arg0) {
     loc_20.a[1] = v1;
     loc_20.a[0] = 0.06400000303983688f;
     loc_20.a[2] = v1;
-    v0 = *(u32 *)((u8 *)arg0 + 12);
+    v0 = ((Obj1091D4 *)arg0)->rig;
     v0 = *(u32 *)(v0 + 336);
     v0 = *(u32 *)(v0 + 8);
     lbl_8006DBAC((void *)(Vec3 *)(v0 + 532));
     lbl_8006E1B0((void *)((Vec3 *)&loc_20), (void *)((Vec3 *)&loc_20));
-    v2 = *(u32 *)((u8 *)arg0 + 36);
+    v2 = (u32)((Obj1091D4 *)arg0)->groups;
     v3 = 0;
-    while (v3 < *(u32 *)((u8 *)arg0 + 24)) {
+    while (v3 < ((Obj1091D4 *)arg0)->group_count) {
     if ((*(u8 *)(v2) & 1) == 0) {
     v1 = mathutil_vec_distance_sq((Vec3 *)(v2 + 16), (Vec3 *)&loc_20);
     if (v1 < 0.006888999603688717f) {
@@ -7692,14 +7696,14 @@ void fn_1_11677C(void *arg0) {
     loc_8.a[1] = v1;
     loc_8.a[0] = 0.01600000075995922f;
     loc_8.a[2] = v1;
-    v0 = *(u32 *)((u8 *)arg0 + 12);
+    v0 = ((Obj1091D4 *)arg0)->rig;
     v0 = *(u32 *)(v0 + 336);
     v0 = *(u32 *)(v0 + 8);
     lbl_8006DBAC((void *)(Vec3 *)(v0 + 532));
     lbl_8006E1B0((void *)((Vec3 *)&loc_8), (void *)((Vec3 *)&loc_8));
-    v2 = *(u32 *)((u8 *)arg0 + 36);
+    v2 = (u32)((Obj1091D4 *)arg0)->groups;
     v3 = 0;
-    while (v3 < *(u32 *)((u8 *)arg0 + 24)) {
+    while (v3 < ((Obj1091D4 *)arg0)->group_count) {
     if ((*(u8 *)(v2) & 1) == 0) {
     v1 = mathutil_vec_distance_sq((Vec3 *)(v2 + 16), (Vec3 *)&loc_8);
     if (v1 < 0.00608400022611022f) {
@@ -7726,12 +7730,12 @@ void fn_1_11677C(void *arg0) {
     fn_1_108BD0((void *)arg0, 12, 0.03700000047683716f, 0.05999999865889549f, v67, v67);
     v68 = 0.0f;
     fn_1_108BD0((void *)arg0, 12, 0.03700000047683716f, 0.09000000357627869f, v68, v68);
-    v69 = *(u32 *)((u8 *)arg0 + 36);
+    v69 = (u32)((Obj1091D4 *)arg0)->groups;
     v0 = 0;
     v70 = 0.8;
     v71 = 0.2;
     v72 = v69;
-    while (v0 < *(u32 *)((u8 *)arg0 + 24)) {
+    while (v0 < ((Obj1091D4 *)arg0)->group_count) {
     v0++;
     *(f32 *)((u8 *)v72 + 52) *= v70;
     *(f32 *)((u8 *)v72 + 56) *= v70;
@@ -7741,14 +7745,14 @@ void fn_1_11677C(void *arg0) {
     *(f32 *)((u8 *)v72 + 60) += v71 * (*(f32 *)((u8 *)v72 + 24) - *(f32 *)((u8 *)v72 + 36));
     v72 += 68;
     }
-    v0 = *(u32 *)((u8 *)arg0 + 16);
+    v0 = ((Obj1091D4 *)arg0)->obj_10;
     v3 = ((s32)fn_80077B14((void *)((struct Sig_fn_80077B14_fn_80077B14_Arg0_11677C *)v0)));
-    v74 = *(u32 *)((u8 *)arg0 + 12);
+    v74 = ((Obj1091D4 *)arg0)->rig;
     v75 = *(u32 *)(v74 + 336);
-    lbl_8006DBAC((void *)((&((struct fn_1_11677C_Part *)*(u32 *)(v75 + 8))[lbl_1_data_3FFBC[*(u32 *)((u8 *)arg0 + 8)]].matrix)));
-    v2 = *(u32 *)((u8 *)arg0 + 36);
+    lbl_8006DBAC((void *)((&((struct fn_1_11677C_Part *)*(u32 *)(v75 + 8))[lbl_1_data_3FFBC[((Obj1091D4 *)arg0)->bone_idx]].matrix)));
+    v2 = (u32)((Obj1091D4 *)arg0)->groups;
     v77 = 0;
-    while (v77 < *(u32 *)((u8 *)arg0 + 24)) {
+    while (v77 < ((Obj1091D4 *)arg0)->group_count) {
     v76 = v2;
     v4 = 0;
     while ((s32)v4 < (s32)*(u8 *)(v2 + 2)) {
