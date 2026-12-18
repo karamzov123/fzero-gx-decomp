@@ -4618,9 +4618,9 @@ failed:
 static inline void fn_1_192E8_normal(Vec3 *out, f32 scale)
 {
     f32 x, y, z;
-    x = *(f32 *)LC_BASE;
-    y = *(f32 *)(LC_BASE + 0x10);
-    z = *(f32 *)(LC_BASE + 0x20);
+    x = mathutilData->mtxA[0][0];
+    y = mathutilData->mtxA[1][0];
+    z = mathutilData->mtxA[2][0];
     x *= scale;
     y *= scale;
     z *= scale;

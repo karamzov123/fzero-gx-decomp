@@ -726,8 +726,8 @@ void fn_1_FFA0C(void *em_raw) {
                 lbl_8006D9D8(&p->pos);
                 lbl_8006D7B0();
                 mathutil_mtxA_rotate_z(p->rot);
-                psvec_set(vec, *(f32 *)(LC_BASE + 0x2C), *(f32 *)(LC_BASE + 0x1C), *(f32 *)(LC_BASE + 0xC));
-                dist = lbl_8006D0B4(mathutil_sum_of_sq_3(vec[0], vec[1], *(f32 *)(LC_BASE + 0x2C)));
+                psvec_set(vec, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
+                dist = lbl_8006D0B4(mathutil_sum_of_sq_3(vec[0], vec[1], mathutilData->mtxA[2][3]));
                 if (dist > 0.1f + size) {
                     lbl_8006DB74(mtx);
                     lbl_8006D848((dist - size) / dist);

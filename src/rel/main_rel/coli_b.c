@@ -4661,7 +4661,7 @@ s32 fn_1_27E34(Object *arg0)
     obj->v_4fc = 0;
     mgr = fn_1_14F04();
     lbl_8006E1D8(&tmp, 0.0f, -2000.0f, 0.0f);
-    psvec_set(&cur, *(f32 *)(LC_BASE + 0x2C), *(f32 *)(LC_BASE + 0x1C), *(f32 *)(LC_BASE + 0x0C));
+    psvec_set(&cur, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     obj->v_1d4 = tmp;
 
     if (fn_1_7B054() == 0x24 || fn_1_7B054() == 0x25) {
@@ -5813,7 +5813,7 @@ void fn_1_2A678(Fn_1_2A678_Source *self, Fn_1_2A678_Dest *dest) {
 int fn_1_2A694(O *self, void *arg1, Vec3 *swap, u32 mask, Vec3 *out0, Vec3 *out1) {
  Vec3 local; f32 work[4]; ColiState *result; int status; int actor;
  if ((self->flags&2)==0) mask&=0xfffff8ff;
- { psvec_set(&local.x, *(const f32 *)(LC_BASE + 0x2C), *(const f32 *)(LC_BASE + 0x1C), *(const f32 *)(LC_BASE + 0xC)); } lbl_8006DAEC();
+ { psvec_set(&local.x, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]); } lbl_8006DAEC();
  status=((int)fn_1_15578((void *)&local,(void *)arg1,(void *)&work[0],(void *)&work[1],mask,(void *)&self->field49c->v9c,(s32)((void *)self->field49c->v98),(s32)swap,self->field498,(void *)self)); lbl_8006DB30();
  if(((0) != swap)){u32 t=*(u32 *)swap;*(u32 *)swap=*(((1) + ((u32 *)swap)));*(((1) + ((u32 *)swap)))=t;}
  if(status!=0){result=fn_1_14F04(); if(result->hits[4].flags==0x100){self->flags|=0x800;status=0;}else{

@@ -210,7 +210,7 @@ void fn_1_9FA18(void) {
         lbl_8006D9D8(&e);
         lbl_8006D7B0();
         /* translation column of the current matrix in the locked cache */
-        psvec_set(&v, *(f32 *)(LC_BASE + 0x2C), *(f32 *)(LC_BASE + 0x1C), *(f32 *)(LC_BASE + 0xC));
+        psvec_set(&v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
         len = v.x * v.x;
         len = __fmadds(v.y, v.y, len);
         len = __fmadds(v.z, v.z, len);
