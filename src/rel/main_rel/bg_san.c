@@ -195,26 +195,32 @@ struct fn_1_D75CC_lbl_1_data_2A7E0 {
     u32 unk_3C;
 };
 
+typedef struct Fn1D75CCObj {
+    u8 pad_0000[0x1C58];
+    u32 unk_1C58;
+    u32 unk_1C5C;
+} Fn1D75CCObj;
+
 void fn_1_D75CC(void) {
     u32 *temp_r31;
-    u32 temp_r30;
+    Fn1D75CCObj *temp_r30;
     u32 temp_r4;
     u32 temp_r4_2;
 
-    temp_r30 = (*(struct fn_1_D75CC_lbl_1_data_2A7E0 *)&lbl_1_data_2A7E0).unk_3C;
+    temp_r30 = (Fn1D75CCObj *)(*(struct fn_1_D75CC_lbl_1_data_2A7E0 *)&lbl_1_data_2A7E0).unk_3C;
     fn_1_4404();
-    temp_r4 = *(u32 *)((u8 *)(temp_r30) + 7256);
+    temp_r4 = temp_r30->unk_1C58;
     if (temp_r4 != 0) {
         fn_1_DA6A8(&lbl_1_bss_7AD78[0], temp_r4);
         fn_80008BEC(&lbl_1_bss_7AD78[0], 0, 0x20U);
-        (*(u32 *)((u8 *)(temp_r30) + 7256)) = 0U;
+        temp_r30->unk_1C58 = 0U;
     }
-    temp_r4_2 = *(u32 *)((u8 *)(temp_r30) + 7260);
+    temp_r4_2 = temp_r30->unk_1C5C;
     if (temp_r4_2 != 0) {
         temp_r31 = (u32 *)&lbl_1_bss_7AD78[1];
         fn_1_DA6A8(temp_r31, temp_r4_2);
         fn_80008BEC(temp_r31, 0, 0x20U);
-        (*(u32 *)((u8 *)(temp_r30) + 7260)) = 0U;
+        temp_r30->unk_1C5C = 0U;
     }
     fn_1_446C();
     fn_1_76BF8();
@@ -1456,7 +1462,19 @@ void fn_1_D9D8C(fn_1_D9D8C_State *state, void *model, s32 index) {
 #include "rel/main_rel/bg_lig.h"
 
 struct VertexLocal { u8 pad[12]; Vec3 normal; u8 rest[40]; };
+typedef struct Fn1DA3A0Obj {
+    u8 pad_00[0x04];
+    u32 unk_04;
+    u8 pad_08[0x04];
+    u32 count_0C;
+    u8 pad_10[0x04];
+    u32 ptr_14;
+    u32 ptr_18;
+    u32 ptr_1C;
+} Fn1DA3A0Obj;
+
 void fn_1_DA3A0(void *arg0) {
+ Fn1DA3A0Obj *obj = (Fn1DA3A0Obj *)arg0;
  u32 v0;
  s32 v1;
  u32 v2;
@@ -1468,14 +1486,14 @@ void fn_1_DA3A0(void *arg0) {
  Vec3 loc_20;
  Vec3 loc_14;
  Vec3 loc_8;
- if (arg0 != 0) {
-  v0 = *(u32 *)((u8 *)arg0 + 4);
+ if (obj != 0) {
+  v0 = obj->unk_04;
   if (v0 != 0) {
    v1 = (s32)fn_80077B14((void *)v0);
    v2 = 0;
-   v3 = (u8 *)(*(u32 *)((u8 *)arg0 + 20) + 2108);
-   while (v2 < (*(u32 *)((u8 *)arg0 + 12) - 31)) {
-    if (v2 > (*(u32 *)((u8 *)arg0 + 12) - 12)) {
+   v3 = (u8 *)(obj->ptr_14 + 2108);
+   while (v2 < (obj->count_0C - 31)) {
+    if (v2 > (obj->count_0C - 12)) {
      if (v2 + 1 == 11) {
       psvec_sub(v3 + -52, v3 + 16, &loc_20);
       psvec_sub(v3 + -732, v3 + 16, &loc_14);
@@ -1523,6 +1541,7 @@ void fn_1_DA3A0(void *arg0) {
 
 struct FzgxCopy_12 { u32 words[3]; };
 void fn_1_DA6A8(void *arg0, u32 arg1) {
+    Fn1DA3A0Obj *obj = (Fn1DA3A0Obj *)arg0;
     s32 temp_r5;
     s32 var_r3;
     s32 var_r6;
@@ -1532,27 +1551,27 @@ void fn_1_DA6A8(void *arg0, u32 arg1) {
     u32 temp_r4_3;
     u32 var_r7;
 
-    if (arg0 != NULL) {
+    if (obj != NULL) {
         temp_r30 = (fn_80077B64((void *)arg1));
         var_r3 = (s32)fn_80077B14((void *)arg1);
         var_r7 = 0U;
         var_r6 = 0;
         while (var_r7 < (*temp_r30)) {
             var_r7 += 1;
-            temp_r5 = (*(u32 *)((u8 *)(arg0) + 28)) + var_r6;
+            temp_r5 = obj->ptr_1C + var_r6;
             var_r6 += 0xC;
             *(struct FzgxCopy_12 *)(var_r3) = *(const struct FzgxCopy_12 *)(temp_r5);
             var_r3 += 0x40;
                     }
-        temp_r4 = *(u32 *)((u8 *)(arg0) + 20);
+        temp_r4 = obj->ptr_14;
         if (temp_r4 != 0) {
             fn_1_46B4(__OSCurrHeap, (void *)temp_r4, "bg_san.c", 0x6B6);
         }
-        temp_r4_2 = *(u32 *)((u8 *)(arg0) + 24);
+        temp_r4_2 = obj->ptr_18;
         if (temp_r4_2 != 0) {
             fn_1_46B4(__OSCurrHeap, (void *)temp_r4_2, "bg_san.c", 0x6B9);
         }
-        temp_r4_3 = *(u32 *)((u8 *)(arg0) + 28);
+        temp_r4_3 = obj->ptr_1C;
         if (temp_r4_3 != 0) {
             fn_1_46B4(__OSCurrHeap, (void *)temp_r4_3, "bg_san.c", 0x6BC);
         }

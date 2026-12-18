@@ -5686,7 +5686,18 @@ void fn_1_620C8(void *arg0)
 /* fzgx:begin fn_1_62360 */
 #include "dolphin/GXVert.h"
 
+typedef struct Fn162360Obj {
+    u8 pad_00[0x10];
+    s32 timer_10;
+    u8 pad_14[0x24];
+    void *obj_38;
+    u8 pos_3C[0x0C];
+    u8 pad_48[0x70];
+    u8 rot_B8[0x0C];
+} Fn162360Obj;
+
 void fn_1_62360(void *arg0) {
+    Fn162360Obj *self = (Fn162360Obj *)arg0;
     s32 inneralpha;
     void * obj;
  f32 radius, middle, outer;
@@ -5695,16 +5706,16 @@ void fn_1_62360(void *arg0) {
  s32 i;
  struct { f32 s,c; } sc;
  f32 center,y1,y2;
- obj = *(void **)(((0x38) + ((u8 *)arg0)));
- lbl_8006DFE8((u8 *)arg0+0xb8);
- lbl_8006E0A4((u8 *)arg0+0x3c);
+ obj = self->obj_38;
+ lbl_8006DFE8(self->rot_B8);
+ lbl_8006E0A4(self->pos_3C);
  fn_1_62794(obj);
- radius=5.0*(lbl_1_data_1D8A4-(f32)*(s32 *)((u8 *)arg0+0x10))/lbl_1_data_1D8A4;
+ radius=5.0*(lbl_1_data_1D8A4-(f32)self->timer_10)/lbl_1_data_1D8A4;
  middle=1.5f*radius;
  outer=3.5f*radius;
-lbl_8006D188((65536.0f*(*(s32 *)((u8 *)arg0+0x10)%(2*(s32)lbl_1_data_1D8A4))/(2*(s32)lbl_1_data_1D8A4)));
-alpha=(180.0f*lbl_8006D188((65536.0f*(*(s32 *)((u8 *)arg0+0x10)%(2*(s32)lbl_1_data_1D8A4))/(2*(s32)lbl_1_data_1D8A4))));
-endalpha=(0.0f*lbl_8006D188((65536.0f*(*(s32 *)((u8 *)arg0+0x10)%(2*(s32)lbl_1_data_1D8A4))/(2*(s32)lbl_1_data_1D8A4))));
+lbl_8006D188((65536.0f*(self->timer_10%(2*(s32)lbl_1_data_1D8A4))/(2*(s32)lbl_1_data_1D8A4)));
+alpha=(180.0f*lbl_8006D188((65536.0f*(self->timer_10%(2*(s32)lbl_1_data_1D8A4))/(2*(s32)lbl_1_data_1D8A4))));
+endalpha=(0.0f*lbl_8006D188((65536.0f*(self->timer_10%(2*(s32)lbl_1_data_1D8A4))/(2*(s32)lbl_1_data_1D8A4))));
 fn_800724C8();
 fn_8007245C(0xa00);
 fn_80074918(1,7,0);
