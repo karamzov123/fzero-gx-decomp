@@ -4145,7 +4145,18 @@ void fn_1_E5CC4(PhysObj *objs, s16 count) {
 
 
 
+typedef struct {
+    u8 pad_0[0x18];
+    f32 unk_18;
+    f32 unk_1C;
+    f32 unk_20;
+    f32 unk_24;
+    f32 unk_28;
+    u8 pad_2C[0x1A8 - 0x2C];
+} PhysE733CObj;
+
 void fn_1_E733C(u8 *obj, s16 count) {
+    PhysE733CObj *p = (PhysE733CObj *)obj;
     f32 f;
     s32 v;
     s32 t;
@@ -4185,23 +4196,23 @@ void fn_1_E733C(u8 *obj, s16 count) {
     for (i = 0; i < count;) {
         switch (lbl_1_bss_7B14C) {
         case 0:
-            *(f32 *)(obj + 0x18) = *(f32 *)(obj + 0x18) + f;
+            p->unk_18 += f;
             break;
         case 1:
-            *(f32 *)(obj + 0x1C) = *(f32 *)(obj + 0x1C) + f;
+            p->unk_1C += f;
             break;
         case 2:
-            *(f32 *)(obj + 0x20) = *(f32 *)(obj + 0x20) + f;
+            p->unk_20 += f;
             break;
         case 3:
-            *(f32 *)(obj + 0x24) = *(f32 *)(obj + 0x24) + f;
+            p->unk_24 += f;
             break;
         case 4:
-            *(f32 *)(obj + 0x28) = *(f32 *)(obj + 0x28) + f / 60.0f;
+            p->unk_28 += f / 60.0f;
             break;
         }
         i++;
-        obj += 0x1A8;
+        p++;
     }
 }
 
