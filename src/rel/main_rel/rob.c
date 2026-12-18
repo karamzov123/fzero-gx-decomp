@@ -7077,8 +7077,8 @@ void fn_1_966A0(struct Fn1966A0Object *object) {
         slot = group;
         for (j = 0; j < 4; j++) {
             if (((struct Fn1966A0Object *)slot)->resource_f8 != 0) {
-                if (*(s32 *)(outer + 4) != -1) {
-                    fn_1_12A2D0(*(s32 *)(outer + 4));
+                if ((s32)((struct Fn1966A0Object *)outer)->entries[1] != -1) {
+                    fn_1_12A2D0((s32)((struct Fn1966A0Object *)outer)->entries[1]);
                 }
                 fn_80071718(((struct Fn1966A0Object *)slot)->resource_f8);
                 ((struct Fn1966A0Object *)slot)->resource_f8 = 0;
@@ -7086,8 +7086,8 @@ void fn_1_966A0(struct Fn1966A0Object *object) {
             slot += 4;
         }
         if (((struct Fn1966A0Object *)outer)->resource_e4 != 0) {
-            if (*(s32 *)(outer + 4) != -1) {
-                fn_1_12A2D0(*(s32 *)(outer + 4));
+            if ((s32)((struct Fn1966A0Object *)outer)->entries[1] != -1) {
+                fn_1_12A2D0((s32)((struct Fn1966A0Object *)outer)->entries[1]);
             }
             fn_800711A8(((struct Fn1966A0Object *)outer)->resource_e4);
             ((struct Fn1966A0Object *)outer)->resource_e4 = 0;
@@ -7099,7 +7099,7 @@ void fn_1_966A0(struct Fn1966A0Object *object) {
     value = -1;
     walk = (u8 *)object;
     for (i = 0; i < 5; i++) {
-        if (*(s32 *)(walk + 4) != -1) {
+        if ((s32)((struct Fn1966A0Object *)walk)->entries[1] != -1) {
             value = object->entries[i + 1];
             break;
         }

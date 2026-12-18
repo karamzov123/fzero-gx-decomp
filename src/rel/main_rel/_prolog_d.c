@@ -226,13 +226,14 @@ struct Fn1_3F8C_Entry {
 typedef struct Fn1_3F8C_Table {
     Fn1_3F8C_Entry *head;
     u8 entries[0x14];
+    Fn1_3F8C_Entry *lists[0x20];
 } Fn1_3F8C_Table;
 
 // Retrieves an entry from the free list and links it into the indexed list.
 s32 fn_1_3F8C(const char *name, TaskCallback callback, void *context, u32 priority) {
     Fn1_3F8C_Table *table = (Fn1_3F8C_Table *)lbl_1_bss_DAC;
     Fn1_3F8C_Entry *entry = table->head;
-    u8 *slot;
+    Fn1_3F8C_Table *slot;
     Fn1_3F8C_Entry *link;
 
     if (entry == 0) {
@@ -240,10 +241,10 @@ s32 fn_1_3F8C(const char *name, TaskCallback callback, void *context, u32 priori
     }
 
     table->head = entry->next;
-    slot = (u8 *)table + priority * 4;
-    link = *(Fn1_3F8C_Entry **)(slot + 0x18);
+    slot = (Fn1_3F8C_Table *)((u8 *)table + priority * 4);
+    link = slot->lists[0];
     entry->next = link->next;
-    entry->prev = *(Fn1_3F8C_Entry **)(slot + 0x18);
+    entry->prev = slot->lists[0];
     entry->arg = context;
     entry->func = callback;
     entry->reserved18 = 0;
@@ -255,7 +256,7 @@ s32 fn_1_3F8C(const char *name, TaskCallback callback, void *context, u32 priori
         entry->next->prev = entry;
     }
 
-    link = *(Fn1_3F8C_Entry **)(slot + 0x18);
+    link = slot->lists[0];
     link->next = entry;
     return entry->result;
 }
