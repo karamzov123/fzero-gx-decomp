@@ -110,16 +110,19 @@ typedef struct {
     u8 unk_3A;
     u8 pad_3B;
     u32 unk_3C;
-    u8 pad_40[4];
+    u32 unk_40;
     f32 last_pos;
 } CpuBlock;
 
 typedef struct {
     u32 flags;
     s16 id;
-    u8 pad_6[0x16];
+    s16 unk_6;
+    u8 pad_8[0x14];
     f32 unk_1C;
-    u8 pad_20[0x5C];
+    u8 pad_20[0xC];
+    f32 unk_2C;
+    u8 pad_30[0x4C];
     f32 pos[3];
     u8 pad_88[0x64];
     f32 mtx[3][4];
@@ -131,9 +134,13 @@ typedef struct {
     u8 unk_18A;
     u8 pad_18B[0x31];
     f32 unk_1BC[3];
-    u8 pad_1C8[0x2BC];
+    u8 pad_1C8[0x68];
+    f32 unk_230;
+    u8 pad_234[0x250];
     CpuBlock *ai;
-    u8 pad_488[0x620 - 0x488];
+    u8 pad_488[0x86];
+    u8 unk_50E;
+    u8 pad_50F[0x620 - 0x50F];
 } Machine;
 
 typedef struct {
@@ -874,48 +881,49 @@ static inline f64 clamp_value(f32 x) {
 }
 
 void fn_1_C489C(void *arg0) {
-    u32 v0;
-    u32 v1;
-    s16 v2;
+    Machine *car = (Machine *)arg0;
+    CpuBlock *ai;
+    u32 saved_40;
+    s16 id;
     f64 v5;
     f32 v6;
-    v0 = *(u32 *)((u8 *)arg0 + 1156);
-    v1 = *(u32 *)(v0 + 64);
-    fn_800793D4((u8 *)v0, 0, 136);
-    *(u32 *)((u8 *)v0 + 64) = v1;
-    v2 = *(s16 *)((u8 *)arg0 + 6);
-    if (v2 >= 41) {
-        *(u8 *)((u8 *)v0 + 56) = v2 % 4;
+    ai = car->ai;
+    saved_40 = ai->unk_40;
+    fn_800793D4(ai, 0, 136);
+    ai->unk_40 = saved_40;
+    id = car->unk_6;
+    if (id >= 41) {
+        ai->param = id % 4;
     } else {
-        *(u8 *)((u8 *)v0 + 56) = v2;
+        ai->param = id;
     }
-    if (*((u8 *)arg0 + 1294) == 0) {
-        *(u32 *)((u8 *)v0 + 0) |= 0x20000000;
+    if (car->unk_50E == 0) {
+        ai->flags |= 0x20000000;
     } else {
-        *(u8 *)((u8 *)arg0 + 1294) = 0;
+        car->unk_50E = 0;
     }
-    *(u8 *)((u8 *)v0 + 40) = 1;
-    *(u8 *)((u8 *)v0 + 42) = 99;
-    *(u8 *)((u8 *)v0 + 55) = 255;
-    *(f32 *)((u8 *)v0 + 36) = 0.2 * (100.0 - (f32)(lbl_1_bss_7AC64.unk_10 * (f32)(u32)cpu_params[*(u8 *)((u8 *)v0 + 56)].unk_3));
-    v6 = *(f32 *)(v0 + 36);
+    ai->state = 1;
+    ai->rival = 99;
+    ai->start_delay = 255;
+    ai->unk_24 = 0.2 * (100.0 - (f32)(lbl_1_bss_7AC64.unk_10 * (f32)(u32)cpu_params[ai->param].unk_3));
+    v6 = ai->unk_24;
     v5 = clamp_value(v6);
-    *(f32 *)((u8 *)v0 + 36) = (f32)v5;
-    if (*(f32 *)((u8 *)arg0 + 44) > 1.0)
-        *(u32 *)((u8 *)v0 + 0) |= 0x1000000;
-    if (*(f32 *)((u8 *)arg0 + 44) > 1.6)
-        *(u32 *)((u8 *)v0 + 0) |= 0x800000;
-    if (*(f32 *)((u8 *)arg0 + 28) < 21.0)
-        *(u32 *)((u8 *)v0 + 0) |= 0x400000;
-    if (*(f32 *)((u8 *)arg0 + 560) > 15.0)
-        *(u32 *)((u8 *)v0 + 0) |= 0x200000;
-    *(u32 *)((u8 *)v0 + 0) = (*(u32 *)((u8 *)v0 + 0) & ~0x8000) | ((cpu_params[*(u8 *)((u8 *)v0 + 56)].flags >> 14) & 0x8000);
-    *(u32 *)((u8 *)v0 + 0) = (*(u32 *)((u8 *)v0 + 0) & ~0x4000) | ((cpu_params[*(u8 *)((u8 *)v0 + 56)].flags >> 14) & 0x4000);
-    *(u8 *)((u8 *)v0 + 43) = 255;
-    *(u8 *)((u8 *)v0 + 54) = 255;
-    *(u8 *)((u8 *)v0 + 49) = cpu_params[*(u8 *)((u8 *)v0 + 56)].lane;
-    *(u8 *)((u8 *)v0 + 51) = 255;
-    *(u8 *)((u8 *)v0 + 52) = 255;
+    ai->unk_24 = (f32)v5;
+    if (car->unk_2C > 1.0)
+        ai->flags |= 0x1000000;
+    if (car->unk_2C > 1.6)
+        ai->flags |= 0x800000;
+    if (car->unk_1C < 21.0)
+        ai->flags |= 0x400000;
+    if (car->unk_230 > 15.0)
+        ai->flags |= 0x200000;
+    ai->flags = (ai->flags & ~0x8000) | ((cpu_params[ai->param].flags >> 14) & 0x8000);
+    ai->flags = (ai->flags & ~0x4000) | ((cpu_params[ai->param].flags >> 14) & 0x4000);
+    ai->zone = 255;
+    ai->zone_type = 255;
+    ai->lane = cpu_params[ai->param].lane;
+    ai->unk_33 = 255;
+    ai->unk_34 = 255;
 }
 
 /* a CPU route slot (.bss 0x7AC48 points to an array of them) */
