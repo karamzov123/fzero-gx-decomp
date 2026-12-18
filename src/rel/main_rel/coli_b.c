@@ -6642,59 +6642,88 @@ s32 fn_1_2BF8C(Fn_1_2BF8C_Machine *m) {
 /* fzgx:end fn_1_2BF8C */
 
 /* fzgx:begin fn_1_2C688 */
+typedef struct Fn12C688ItemA {
+    u32 ptr_0;
+    u32 ptr_4;
+    u8 pad_08[0xB8];
+} Fn12C688ItemA;
+
+typedef struct Fn12C688ItemB {
+    u8 pad_00[0x80];
+    u32 unk_80;
+    u8 pad_84[0x0C];
+    u32 ptr_90;
+    u32 ptr_94;
+    u8 pad_98[0x04];
+    u32 unk_9C;
+    u8 pad_A0[0x18];
+    u32 unk_B8;
+    u8 pad_BC[0x1C];
+    u32 unk_D8;
+    u8 pad_DC[0x3B];
+} Fn12C688ItemB;
+
+typedef struct Fn12C688Obj {
+    u8 pad_000[0x488];
+    Fn12C688ItemA *items_488[4];
+    void *ptr_498;
+    Fn12C688ItemB *ptr_49C;
+} Fn12C688Obj;
+
 u32 fn_1_2C688(u32 arg0, u32 arg1, u32 arg2) {
+    Fn12C688Obj *obj = (Fn12C688Obj *)arg0;
     u32 v1;
     s32 v0;
-    u32 v2;
+    Fn12C688ItemA *v2;
     u32 v3;
     u32 v4;
     u32 v5;
-    u32 v6;
+    Fn12C688ItemB *v6;
     u32 t0;
     u32 t1;
     u32 t2;
     v0 = 0;
     v1 = arg0;
     do {
-    v2 = *(u32 *)(v1 + 1160);
+    v2 = ((Fn12C688Obj *)v1)->items_488[0];
     v3 = arg0;
     v4 = arg1;
     v5 = arg2;
     if (v2 != 0) {
-    v3 = v2;
+    v3 = (u32)v2;
     v4 = 0;
     v5 = 192;
     t0 = (u32)memset( (void *)(v3), v4, v5);
     v3 = t0;
-    v3 = (v2 + 8);
-    *(u32 *)((u8 *)v2 + 0) = v3;
-    *(u32 *)((u8 *)v2 + 4) = (v2 + 100);
+    v3 = ((u32)v2 + 8);
+    v2->ptr_0 = v3;
+    v2->ptr_4 = ((u32)v2 + 100);
     }
     v0++;
     v1 += 4;
     } while (v0 < 4);
-    v3 = *(u32 *)(arg0 + 1176);
+    v3 = (u32)obj->ptr_498;
     if (v3 != 0) {
     v4 = 0;
     v5 = 404;
     t1 = (u32)memset( (void *)(v3), v4, v5);
     v3 = t1;
     }
-    v6 = *(u32 *)(arg0 + 1180);
+    v6 = obj->ptr_49C;
     if (v6 != 0) {
-    v3 = v6;
+    v3 = (u32)v6;
     v4 = 0;
     v5 = 279;
     t2 = (u32)memset( (void *)(v3), v4, v5);
     v3 = t2;
-    v4 = (v6 + 184);
-    *(u32 *)((u8 *)v6 + 128) = 0;
-    v3 = (v6 + 200);
-    *(u32 *)((u8 *)v6 + 144) = v4;
-    *(u32 *)((u8 *)v6 + 148) = v3;
-    *(u32 *)((u8 *)v6 + 156) = -1;
-    *(u32 *)((u8 *)v6 + 184) = -1;
-    *(u32 *)((u8 *)v6 + 216) = -1;
+    v4 = ((u32)v6 + 184);
+    v6->unk_80 = 0;
+    v3 = ((u32)v6 + 200);
+    v6->ptr_90 = v4;
+    v6->ptr_94 = v3;
+    v6->unk_9C = -1;
+    v6->unk_B8 = -1;
+    v6->unk_D8 = -1;
     }
     return v3;
 }

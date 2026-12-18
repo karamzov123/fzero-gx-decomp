@@ -1489,6 +1489,34 @@ static inline s16 fn_1_12ECA8_map(s16 arg) {
     return 0;
 }
 
+typedef struct Fn12ECA8Part {
+    u8 pad_00[0x40];
+    u16 flags_40;
+} Fn12ECA8Part;
+
+typedef struct Fn12ECA8Obj {
+    u8 pad_000[0x148];
+    u8 sub_148[0x08];
+    Fn12ECA8Part *part_150;
+    u8 pad_154[0x38C];
+} Fn12ECA8Obj;
+
+typedef struct Fn12ECA8Pair {
+    void *car;
+    void *parts;
+} Fn12ECA8Pair;
+
+typedef struct Fn12ECA8State {
+    u8 pad_00[0x4];
+    u32 unk_04;
+    u8 unk_08;
+    u8 pad_09[0x3];
+    void *cb_0C;
+    void *obj_10;
+    void *cb_14;
+    void *pair_18;
+} Fn12ECA8State;
+
 void fn_1_12ECA8(s16 arg0, s16 arg1, void *arg2, void *arg3, void *arg4) {
     s16 index;
     void *table;
@@ -1501,28 +1529,28 @@ void fn_1_12ECA8(s16 arg0, s16 arg1, void *arg2, void *arg3, void *arg4) {
     tmp_ra1 = lbl_1_bss_8B3A0.flags;
 
     if ((tmp_ra1 & 0x80000000) == 0) {
-        fn_1_934CC(arg2, (u8 *)arg2 + 0x148, table);
+        fn_1_934CC(arg2, ((Fn12ECA8Obj *)arg2)->sub_148, table);
         index = arg1;
-        p = *(void **)((u8 *)arg2 + 0x150);
-        *(u16 *)((u8 *)p + 0x40) |= 1;
+        p = ((Fn12ECA8Obj *)arg2)->part_150;
+        ((Fn12ECA8Part *)p)->flags_40 |= 1;
         for (count = 0; count < fn_1_12ECA8_map(index); count++) {
-            u8 *scan = (u8 *)arg3 + count * 0x4e0;
+            Fn12ECA8Obj *scan = (Fn12ECA8Obj *)arg3 + count;
 
-            fn_1_934CC(scan, scan + 0x148, table);
-            p = *(void **)(scan + 0x150);
-            *(u16 *)((u8 *)p + 0x40) |= 1;
+            fn_1_934CC(scan, scan->sub_148, table);
+            p = scan->part_150;
+            ((Fn12ECA8Part *)p)->flags_40 |= 1;
         }
     }
 
     p = lbl_1_bss_8B5CC + (arg0 << 3);
-    *(void **)p = arg2;
-    *(void **)((u8 *)p + 4) = arg3;
-    *(void **)((u8 *)arg4 + 0xc) = (void *)fn_1_12E424;
-    *(void **)((u8 *)arg4 + 0x10) = arg2;
-    *(void **)((u8 *)arg4 + 0x14) = (void *)fn_1_12E468;
-    *(void **)((u8 *)arg4 + 0x18) = p;
-    *(u8 *)((u8 *)arg4 + 8) = 1;
-    *(u32 *)((u8 *)arg4 + 4) = 0;
+    ((Fn12ECA8Pair *)p)->car = arg2;
+    ((Fn12ECA8Pair *)p)->parts = arg3;
+    ((Fn12ECA8State *)arg4)->cb_0C = (void *)fn_1_12E424;
+    ((Fn12ECA8State *)arg4)->obj_10 = arg2;
+    ((Fn12ECA8State *)arg4)->cb_14 = (void *)fn_1_12E468;
+    ((Fn12ECA8State *)arg4)->pair_18 = p;
+    ((Fn12ECA8State *)arg4)->unk_08 = 1;
+    ((Fn12ECA8State *)arg4)->unk_04 = 0;
 }
 /* fzgx:end fn_1_12ECA8 */
 
