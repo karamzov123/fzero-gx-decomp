@@ -3024,6 +3024,11 @@ lbl_10_bss_51B0C = 1;
 /* fzgx:end fn_10_3F54 */
 
 /* fzgx:begin fn_10_436C */
+typedef struct SelBaseTail {
+    u8 pad_0000[0x1740];
+    s32 handle_1740;
+} SelBaseTail;
+
 void fn_10_436C(void) {
     RaceSelect *s;
     u8 *base;
@@ -3048,10 +3053,10 @@ void fn_10_436C(void) {
         }
     }
 
-    if (lbl_1_bss_96A != 0x14 && *(s32 *)(base + 0x1740) != -1) {
+    if (lbl_1_bss_96A != 0x14 && ((SelBaseTail *)base)->handle_1740 != -1) {
         fn_1_435C((void *)(*(u32 *)(base - 0x6c78)));
-        fn_1_426C(*(u32 *)(base + 0x1740));
-        *(s32 *)(base + 0x1740) = -1;
+        fn_1_426C(((SelBaseTail *)base)->handle_1740);
+        ((SelBaseTail *)base)->handle_1740 = -1;
     }
 
     fn_10_BEF4(&lbl_1_bss_8B3A0);
@@ -4639,10 +4644,10 @@ void fn_10_7E84(void) {
         fn_1_12C000(base + 0x197c, 1);
     }
 
-    if (*(s32 *)(base + 0x1740) != -1) {
+    if (((SelBaseTail *)base)->handle_1740 != -1) {
         fn_1_435C((void *)(*(u32 *)(base - 0x6c78)));
-        fn_1_426C(*(s32 *)(base + 0x1740));
-        *(s32 *)(base + 0x1740) = -1;
+        fn_1_426C(((SelBaseTail *)base)->handle_1740);
+        ((SelBaseTail *)base)->handle_1740 = -1;
     }
 
     fn_10_96F8(base - 0x6c60, (0));

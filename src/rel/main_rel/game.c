@@ -5326,18 +5326,37 @@ int fn_1_32600(Racer* obj) {
 /* fzgx:end fn_1_32600 */
 
 /* fzgx:begin fn_1_327F8 */
+typedef struct Fn1327F8Info {
+    u8 pad_000[0x115];
+    u8 mode_115;
+    u8 pad_116[0x02];
+    u32 lap_118;
+    u8 pad_11C[0x58];
+    u8 lap_time_hi_174;
+    u8 lap_time_mid_175;
+    u16 lap_time_lo_176;
+    u8 pad_178[0x5C];
+    u8 total_hi_1D4;
+    u8 total_mid_1D5;
+    u16 total_lo_1D6;
+    u8 pad_1D8[0x08];
+    u8 cp_hi_1E0;
+    u8 cp_mid_1E1;
+    u16 cp_lo_1E2;
+} Fn1327F8Info;
+
 void fn_1_327F8(struct Racer *arg0, u32 arg1) {
-    u8 *v0;
+    Fn1327F8Info *v0;
     s32 v1;
     u32 v5;
     u32 v2;
     u32 v3;
 
-    v0 = (u8 *)arg0->unk_49C;
+    v0 = (Fn1327F8Info *)arg0->unk_49C;
     v1 = arg0->unk_475;
-    v2 = ((*(v0 + 0x174) << 20) | (*(v0 + 0x175) << 12)) | *(u16 *)(v0 + 0x176);
-    v3 = ((*(v0 + 0x1e0) << 20) | (*(v0 + 0x1e1) << 12)) | *(u16 *)(v0 + 0x1e2);
-    v5 = *(u32 *)(v0 + 0x118);
+    v2 = ((v0->lap_time_hi_174 << 20) | (v0->lap_time_mid_175 << 12)) | v0->lap_time_lo_176;
+    v3 = ((v0->cp_hi_1E0 << 20) | (v0->cp_mid_1E1 << 12)) | v0->cp_lo_1E2;
+    v5 = v0->lap_118;
 
     if (arg0->unk_475 != -1) {
         if (v5 == 1 && ((*((struct fn_1_327F8_lbl_1_bss_3C30 *)&lbl_1_bss_3C30)).unk_0 & 0x10) == 0) {
@@ -5348,7 +5367,7 @@ void fn_1_327F8(struct Racer *arg0, u32 arg1) {
             fn_1_15E5E4(arg0->unk_475, (void *)a);
         }
         fn_1_D07C4((u8)arg0->unk_475,
-                   (((*(v0 + 0x1d4) << 20) | (*(v0 + 0x1d5) << 12)) | *(u16 *)(v0 + 0x1d6)));
+                   (((v0->total_hi_1D4 << 20) | (v0->total_mid_1D5 << 12)) | v0->total_lo_1D6));
         fn_1_CB404(arg0->unk_475);
     }
     if ((s32)arg1 != -1) {
@@ -5366,14 +5385,14 @@ void fn_1_327F8(struct Racer *arg0, u32 arg1) {
             v3 = 0;
         }
 #endif
-        if (*(v0 + 0x115) == 0) {
+        if (v0->mode_115 == 0) {
             if (v5 > (*((struct fn_1_327F8_lbl_1_bss_3C30 *)&lbl_1_bss_3C30)).unk_13F4) {
                 *(u32 *)((u8 *)&(*((struct fn_1_327F8_lbl_1_bss_3C30 *)&lbl_1_bss_3C30)) + (((v5 - 1) & 3) << 2) + 0x13b4) = v3;
                 (*((struct fn_1_327F8_lbl_1_bss_3C30 *)&lbl_1_bss_3C30)).unk_13F4 = v5;
                 fn_1_15E3E0(arg0->unk_475, v3);
             }
         } else {
-            if (*(v0 + 0x115) == 1) {
+            if (v0->mode_115 == 1) {
                 if (v5 > (*((struct fn_1_327F8_lbl_1_bss_3C30 *)&lbl_1_bss_3C30)).unk_13F5) {
                     *(u32 *)((u8 *)&(*((struct fn_1_327F8_lbl_1_bss_3C30 *)&lbl_1_bss_3C30)) + (((v5 - 1) & 3) << 2) + 0x13d4) = v3;
                     (*((struct fn_1_327F8_lbl_1_bss_3C30 *)&lbl_1_bss_3C30)).unk_13F5 = v5;

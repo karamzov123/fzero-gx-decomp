@@ -5045,17 +5045,38 @@ void fn_1_AD098(void) {
 void fn_1_AD09C(void) {
 }
 
+typedef struct Fn1AD0A0State {
+    u8 pad_00[0x2];
+    s16 unk_02;
+    s32 unk_04;
+    u8 pad_08[0x18];
+    CARDStat stat_20;
+} Fn1AD0A0State;
+
+typedef struct Fn1AD0A0Obj {
+    u8 id;
+    u8 pad_01[0x23];
+    Fn1AD0A0State *state;
+    u8 pad_28[0x2];
+    u8 flags;
+    u8 pad_2B[0x1];
+    u8 count_2C;
+    u8 pad_2D[0xB];
+    f32 progress_38;
+} Fn1AD0A0Obj;
+
 void fn_1_AD0A0(void *arg0) {
+    Fn1AD0A0Obj *obj = (Fn1AD0A0Obj *)arg0;
     u8 temp_r4;
 
-    temp_r4 = *((u8 *)(arg0) + 44);
+    temp_r4 = obj->count_2C;
     if (temp_r4 < 0x7FU) {
-        (*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 4)) = CARDGetStatus((*(u8 *)(arg0)), temp_r4, (CARDStat *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 0x20));
+        obj->state->unk_04 = CARDGetStatus(obj->id, temp_r4, &obj->state->stat_20);
     }
-    (*(f32 *)((u8 *)(arg0) + 56)) = ((*((u8 *)(arg0) + 44)) / 126.0f);
-    if ((*((u8 *)(arg0) + 44)) == 0x7E) {
-        (*((u8 *)(arg0) + 42)) = ((*((u8 *)(arg0) + 42)) & 0xFFFFFFFD);
-        (*(s16 *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 2)) = 0;
+    obj->progress_38 = obj->count_2C / 126.0f;
+    if (obj->count_2C == 0x7E) {
+        obj->flags = obj->flags & 0xFFFFFFFD;
+        obj->state->unk_02 = 0;
     }
 }
 
