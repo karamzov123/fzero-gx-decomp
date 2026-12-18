@@ -41,7 +41,9 @@ typedef struct EffectCarObj {
     CarBody *unk_38;
     Vec3 unk_3C;
     Vec3 unk_48;
-    u8 pad_54[0x64];
+    u8 pad_54[0x8];
+    s16 unk_5C;
+    u8 pad_5E[0x5A];
     u8 unk_B8[0x30];
 } EffectCarObj;
 
@@ -297,7 +299,7 @@ extern u32 fn_1_864E8(int index);
 extern u32 fn_1_86514(int index);
 extern void *fn_1_868C0(s8 index);
 extern void fn_1_6D6A8();
-extern void fn_1_6F404(void *arg0, void *arg1);
+extern void fn_1_6F404(EffectCarObj *arg0, void *arg1);
 extern void fn_1_6F8D0(void *arg0, void *arg1);
 extern void fn_1_6F90C(struct fn_1_6F90C_EffectCar *self, void *arg1);
 extern void fn_1_71CA0(void *arg0, void *arg1, u16 arg2);
@@ -514,7 +516,7 @@ void fn_1_68284(u32 arg0) {
         if (U32_AT(data,0x58c) & 0x100) fn_1_6F90C((struct fn_1_6F90C_EffectCar *)arg0,&loc_38);
         if (lbl_1_bss_960 == 9) fn_1_6F8D0((void *)arg0,&loc_38);
         if (S16_AT(arg0,0x5c)) S16_AT(arg0,0x5c)--;
-        fn_1_6F404((void *)arg0,&loc_38);
+        fn_1_6F404((EffectCarObj *)arg0,&loc_38);
         return;
     }
     U32_AT(state,0x390) &= ~0x200000;
@@ -2939,32 +2941,32 @@ void fn_1_6F288(struct EffectCar *arg0) {
         fn_1_58F50(&data);
     }
 }
-void fn_1_6F404(void *arg0, void *arg1) {
+void fn_1_6F404(EffectCarObj *arg0, void *arg1) {
     Vec3 sp;
     u16 rnd;
     f32 var_f31;
     f32 temp_f0;
     f32 temp_f1;
-    void *temp_r30;
-    void *temp_r27;
+    CarBody *temp_r30;
+    Car69BCC *temp_r27;
     void *unused;
 
     unused = arg1;
-    temp_r30 = (*(void **)((u8 *)(arg0) + 56));
-    temp_r27 = (fn_1_868C0(((*(s16 *)((u8 *)(arg0) + 24)))));
-    if ((*(s16 *)((u8 *)(arg0) + 92)) == 0xA) {
+    temp_r30 = arg0->unk_38;
+    temp_r27 = (Car69BCC *)fn_1_868C0(arg0->unk_18);
+    if (arg0->unk_5C == 0xA) {
         fn_1_71024( (Fn1_71024Car *)(arg0), (Vec3 *)(arg1), (0x37U), 2.7f);
         fn_1_7099C( (struct fn_1_7099C_Arg0 *)(arg0), (Vec3 *)(arg1), (0U), 10.0f, 50.0f);
     }
-    if ((*(s16 *)((u8 *)(arg0) + 92)) == 5) {
+    if (arg0->unk_5C == 5) {
         fn_1_71024( (Fn1_71024Car *)(arg0), (Vec3 *)(arg1), (0x37U), 2.7f);
         fn_1_7099C( (struct fn_1_7099C_Arg0 *)(arg0), (Vec3 *)(arg1), (0U), 10.0f, 50.0f);
-        fn_1_71768((EffectCarObj *)(arg0), (Vec3 *)(arg1));
+        fn_1_71768(arg0, (Vec3 *)(arg1));
         fn_1_702A0(arg0, arg1, (0x14U), (1U));
     }
-    if (!((*(s32 *)((u8 *)(temp_r27) + 912)) & 0x01000000) && !((*(s32 *)((u8 *)(temp_r30) + 1420)) & 0x10)) {
-        if (!((*(s32 *)(temp_r30)) & 2)) {
-            temp_f1 = *(f32 *)((u8 *)(temp_r30) + 380);
+    if (!(temp_r27->flags & 0x01000000) && !(temp_r30->unk_58C & 0x10)) {
+        if (!(temp_r30->unk_0 & 2)) {
+            temp_f1 = temp_r30->unk_17C;
             if (temp_f1 > 50.0f) {
                 temp_f0 = temp_f1 / 2000.0f;
                 {
@@ -2973,14 +2975,14 @@ void fn_1_6F404(void *arg0, void *arg1) {
                     sp = dir;
                 }
                 var_f31 = (temp_f0 < 0.0f) ? 0.0f : (temp_f0 > 0.2f) ? 0.2f : temp_f0;
-                fn_80008C20(((u8 *)(temp_r30) + 0x7C), arg1, ((u8 *)(arg0) + 0x48));
+                fn_80008C20(&temp_r30->pos, arg1, &arg0->unk_48);
                 lbl_8006E1C0(&sp, &sp);
                 rnd = fn_1_584AC();
                 if ((rnd % 6) == 0) {
                     fn_1_6FD58( (Struct_1_6FD58 *)(arg0), (Sig_fn_80008C20_fn_80008C20_Vec *)&sp, var_f31, 0.5f);
                 }
-                fn_1_A33F0(((*(s16 *)((u8 *)(temp_r30) + 4))), (0.5f * var_f31));
-                if (((*(u16 *)((u8 *)(temp_r30) + 1248)) < 0x32U)) {
+                fn_1_A33F0(temp_r30->index, (0.5f * var_f31));
+                if (temp_r30->unk_4E0 < 0x32U) {
                     rnd = fn_1_584AC();
                     if ((rnd % 10) == 0) {
                         fn_1_702A0(arg0, &sp, (1U), (0U));
@@ -2988,7 +2990,7 @@ void fn_1_6F404(void *arg0, void *arg1) {
                 }
             }
         }
-        if ((*(s32 *)((u8 *)(temp_r30) + 1420)) & 0x80) {
+        if (temp_r30->unk_58C & 0x80) {
             rnd = fn_1_584AC();
             if ((rnd % 5) == 0) {
                 fn_1_7099C( (struct fn_1_7099C_Arg0 *)(arg0), (Vec3 *)(arg1), (1U), 0.1f, 30.0f);
@@ -2999,15 +3001,15 @@ void fn_1_6F404(void *arg0, void *arg1) {
                 fn_1_6D7BC( (Source_6D7BC *)(arg0), arg1, 100.0f);
                 fn_1_7099C( (struct fn_1_7099C_Arg0 *)(arg0), (Vec3 *)(arg1), (1U), 0.1f, 30.0f);
                 fn_1_6FD58( (Struct_1_6FD58 *)(arg0), (Sig_fn_80008C20_fn_80008C20_Vec *)(arg1), 0.3f, 0.8f);
-                if ((s8) (*((u8 *)(temp_r30) + 1141)) >= 0) {
-                    fn_1_A5594((0xA9092A00U), (Vec3 *)(((u8 *)(arg0) + 0x3C)));
+                if ((s8)temp_r30->unk_475 >= 0) {
+                    fn_1_A5594((0xA9092A00U), &arg0->unk_3C);
                 }
             }
-        } else if ((s8) (*((u8 *)(temp_r30) + 1141)) != -1) {
+        } else if ((s8)temp_r30->unk_475 != -1) {
             rnd = fn_1_584AC();
             if ((rnd % 5) == 0) {
-                if ((s8) (*((u8 *)(temp_r30) + 1141)) >= 0) {
-                    fn_1_A5594((0xA9092A00U), (Vec3 *)(((u8 *)(arg0) + 0x3C)));
+                if ((s8)temp_r30->unk_475 >= 0) {
+                    fn_1_A5594((0xA9092A00U), &arg0->unk_3C);
                 }
                 fn_1_6D7BC( (Source_6D7BC *)(arg0), arg1, 100.0f);
             }

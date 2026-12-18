@@ -136,10 +136,19 @@ typedef struct CarCorner {
     Vec3 unk_8;
     Vec3 unk_14;
     Vec3 unk_20;
-    u8 pad_2C[0xC];
+    Vec3 unk_2C;
     Vec3 unk_38;
-    u8 pad_44[0x18];
+    Vec3 unk_44;
+    Vec3 unk_50;
 } CarCorner;
+
+/* one of four 0x30-byte records at CarBody+0x3B4 */
+typedef struct CarSub3B4 {
+    Vec3 unk_0;
+    Vec3 unk_C;
+    Vec3 unk_18;
+    Vec3 unk_24;
+} CarSub3B4;
 
 /* the body state of a machine (0x620 bytes) */
 typedef struct CarBody {
@@ -234,7 +243,7 @@ typedef struct CarBody {
     u8 unk_241;
     u8 pad_242[0x2];
     CarCorner unk_244[4];
-    u8 pad_3B4[0xC0];
+    CarSub3B4 unk_3B4[4];
     s8 unk_474;
     u8 unk_475;
     u8 unk_476;

@@ -38,9 +38,14 @@
 
 /* fn_1_107900 */
 typedef struct {
-    u8 pad_0[0xc];
+    u8 unk_0[4];
+    s32 unk_4;
+    u32 unk_8;
     u32 unk_c;
-    u8 pad_10[0x58];
+    void *unk_10;
+    u8 pad_14[0x1C];
+    void *unk_30;
+    u8 pad_34[0x34];
 } Sig_fn_1_108870_fn_1_108870_AccessoryEntry;
 
 /* fn_1_107900 */
@@ -2350,14 +2355,14 @@ void fn_1_107930(fn_1_107930_Object *arg) {
         }
         acc = fn_1_108870();
         if (acc) {
-            *(u32 *)((u8 *)acc + 8) = j;
+            acc->unk_8 = j;
             acc->unk_c = (u32)obj;
-            *(void **)((u8 *)acc + 0x10) = vtx;
-            acc->pad_0[0] = 2;
-            *(void **)((u8 *)acc + 0x30) = node;
-            *(s32 *)((u8 *)acc + 4) = obj->unk_8C;
+            acc->unk_10 = vtx;
+            acc->unk_0[0] = 2;
+            acc->unk_30 = node;
+            acc->unk_4 = obj->unk_8C;
         }
-        lbl_1_data_401A8[*(u32 *)((u8 *)acc + 8)](acc);
+        lbl_1_data_401A8[acc->unk_8](acc);
     }
     {
         static const Vec3 zero = {0.0f, 0.0f, 0.0f};
