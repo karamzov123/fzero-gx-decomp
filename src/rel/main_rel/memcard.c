@@ -4408,13 +4408,34 @@ void fn_1_ABE14(Fn1ABE14Arg *arg) {
     CARDWriteAsync((CARDFileInfo *)((u8 *)arg + 0x10), (const void *)arg->sub->arg_0x94, (s32)arg->sub->arg_0xC, 0, 0);
 }
 
-/* VIEWS */
+/* fn_1_ABE88 */
+typedef struct Fn1ABE88State {
+    u8 pad_00[0x2];
+    s16 unk_02;
+    u32 unk_04;
+    u8 pad_08[0x4];
+    s32 unk_0C;
+} Fn1ABE88State;
+
+typedef struct Fn1ABE88Obj {
+    u8 id;
+    u8 pad_01[0x23];
+    Fn1ABE88State *state;
+    u8 pad_28[0x2];
+    u8 flags;
+    u8 pad_2B[0x5];
+    s32 start;
+    u8 pad_34[0x4];
+    f32 ratio;
+} Fn1ABE88Obj;
+
 void fn_1_ABE88(void *arg0) {
-    (*(u32 *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 4)) = CARDGetResultCode(((*(u8 *)(arg0))));
-    (*(f32 *)((u8 *)(arg0) + 56)) = (f32) (s32) (CARDGetXferredBytes(((*(u8 *)(arg0)))) - (*(s32 *)((u8 *)(arg0) + 48))) / (u32) ((*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 12)) + 0x2000);
-    if ((s32) (*(u32 *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 4)) != -1) {
-        (*((u8 *)(arg0) + 42)) = ((*((u8 *)(arg0) + 42)) & 0xFFFFFFFD);
-        (*(s16 *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 2)) = 0;
+    Fn1ABE88Obj *obj = (Fn1ABE88Obj *)arg0;
+    obj->state->unk_04 = CARDGetResultCode(obj->id);
+    obj->ratio = (f32)(s32)(CARDGetXferredBytes(obj->id) - obj->start) / (u32)(obj->state->unk_0C + 0x2000);
+    if ((s32)obj->state->unk_04 != -1) {
+        obj->flags = obj->flags & 0xFFFFFFFD;
+        obj->state->unk_02 = 0;
     }
 }
 
