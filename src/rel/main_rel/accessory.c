@@ -2734,56 +2734,68 @@ void fn_1_1088B8(void *arg) {
 }
 
 /* VIEWS */
+typedef struct {
+    u8 pad_0[0x10];
+    void *resource;
+    u8 pad_14[0x10];
+    void *entries;
+    void *indices;
+    void *extra_data;
+    u8 pad_30[0x34];
+    u8 *positions;
+} Accessory108920;
+
 void fn_1_108920(u32 accessory) {
-    u32 resource;
+    Accessory108920 *acc = (Accessory108920 *)accessory;
+    void *resource;
     s32 matrix_address;
     s32 source_offset;
     s32 entry_index;
-    u32 source_address;
-    u32 positions;
-    u32 entries;
-    u32 indices;
-    u32 extra_data;
+    u8 *source_address;
+    void *positions;
+    void *entries;
+    void *indices;
+    void *extra_data;
     void * entry_count;
     s32 matrix_base;
-    if (accessory != 0) {
-        resource = *(u32 *)(accessory + 16);
-        if (resource != 0) {
-            entry_count = (fn_80077B64((void *)((struct Sig_fn_80077B64_fn_80077B64_Arg0 *)resource)));
-            matrix_base = ((s32)fn_80077B14((void *)((struct Sig_fn_80077B14_fn_80077B14_Arg0 *)resource)));
+    if (acc != NULL) {
+        resource = acc->resource;
+        if (resource != NULL) {
+            entry_count = fn_80077B64(resource);
+            matrix_base = (s32)fn_80077B14(resource);
             matrix_address = matrix_base;
             entry_index = 0;
             source_offset = 0;
             while (entry_index < *(u32 *)(entry_count)) {
                 entry_index++;
-                source_address = (*(u32 *)(accessory + 100) + source_offset);
+                source_address = acc->positions + source_offset;
                 *(struct fn_1_108920_Copy12 *)matrix_address = *(struct fn_1_108920_Copy12 *)source_address;
                 source_offset += 12;
                 matrix_address += 64;
             }
         }
     }
-    positions = *(u32 *)(accessory + 100);
-    if (positions != 0) {
-        fn_1_46B4(__OSCurrHeap, (void *)positions, (void *)"accessory.c", 1154);
-        *(u32 *)((u8 *)accessory + 100) = 0;
+    positions = acc->positions;
+    if (positions != NULL) {
+        fn_1_46B4(__OSCurrHeap, positions, (void *)"accessory.c", 1154);
+        acc->positions = NULL;
     }
-    entries = *(u32 *)(accessory + 36);
-    if (entries != 0) {
-        fn_1_46B4(__OSCurrHeap, (void *)entries, (void *)"accessory.c", 1157);
-        *(u32 *)((u8 *)accessory + 36) = 0;
+    entries = acc->entries;
+    if (entries != NULL) {
+        fn_1_46B4(__OSCurrHeap, entries, (void *)"accessory.c", 1157);
+        acc->entries = NULL;
     }
-    indices = *(u32 *)(accessory + 40);
-    if (indices != 0) {
-        fn_1_46B4(__OSCurrHeap, (void *)indices, (void *)"accessory.c", 1158);
-        *(u32 *)((u8 *)accessory + 40) = 0;
+    indices = acc->indices;
+    if (indices != NULL) {
+        fn_1_46B4(__OSCurrHeap, indices, (void *)"accessory.c", 1158);
+        acc->indices = NULL;
     }
-    extra_data = *(u32 *)(accessory + 44);
-    if (extra_data != 0) {
-        fn_1_46B4(__OSCurrHeap, (void *)extra_data, (void *)"accessory.c", 1159);
-        *(u32 *)((u8 *)accessory + 44) = 0;
+    extra_data = acc->extra_data;
+    if (extra_data != NULL) {
+        fn_1_46B4(__OSCurrHeap, extra_data, (void *)"accessory.c", 1159);
+        acc->extra_data = NULL;
     }
-    fn_80008BEC((void *)accessory, 0, 104);
+    fn_80008BEC(acc, 0, 104);
 }
 
 void fn_1_108A90(fn_1_108A90_Self *self, s32 idx, f32 radius, f32 cx, f32 cy, f32 cz) {
