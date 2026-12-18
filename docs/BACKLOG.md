@@ -115,7 +115,8 @@ All 7 remaining data units are hand-owned, typed data-only TUs (zero generated `
   `trk_state.h`). `decl_census.py` should list only `lbl_1_bss_8B5F4` and `lbl_3_bss_6DE20`: toolkit_b.c reads the second as
   25 records of 0xA20 bytes, 0x20 short of its 0xFD40, so the tail may be another object. Offset views, by `views_census.py`: driver.c's default
   poses (`DriverPose` in `driver_pose.h`, 44 entries) and the effects (`EffectObject` in `effect.h`: every
-  handler in effect.c, its two arrays, and 19 spawn records in effect_car.c).
+  handler in effect.c, its two arrays, and 19 spawn records in effect_car.c). All callers of `fn_1_58E3C` now use
+  its shared `EffectObject` declaration, including bg_aur.c, bg_lig_b.c, burner.c and car.c.
   Next: bg_cas_d.c's particles, screen_effect.c, rob.c and `fn_12_CCC4`.
 - **R6 (`devices`: 45, `lost_code`: 39 stripped-function stand-ins that are not devices (docs/ASM_POLICY.md 3a, owner 2026-12-17), `pragma_setters`: 17 non-SDK):** all 17 non-SDK pragmas audited on shipped MWCC compilers (6 CRI ADX, 2 CRI Sofdec, 3 DOL AV/THP, 6 `main_rel`); remaining devices are CRI ADX compiler-diff workarounds, and documented scheduling/regalloc sites.
 - **R7 (naming & interfaces):** 4,977 of 7,384 functions still `fn_` named (`fn_named` in `tools/scope_metrics.py`); name a collapsed file with `tools/consolidate/name_bundle.py FILE`, apply with `fzgx rename --map MAP` then `tools/consolidate/rename_regions.py MAP`; pasted `/* begin ... */` header blocks in `src/` are now at 0.

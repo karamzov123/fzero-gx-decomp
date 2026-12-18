@@ -16,11 +16,9 @@
 #include "dolphin/GXVert.h"
 #include "game/rand.h"
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} BgAurVec;
+#include "game/vec3.h"
+
+typedef Vec3 BgAurVec;
 
 /* One parameter of a background model animation (its value is in frames). */
 typedef struct {
@@ -126,27 +124,7 @@ typedef struct {
     s32 unk_118;
 } BgAurCamera;
 
-typedef struct {
-    u8 pad_0[0x8];
-    u32 flags;
-    u16 unk_C;
-    u8 pad_E[0x2];
-    s32 life;
-    u8 pad_14[0x6];
-    u16 unk_1A;
-    f32 unk_1C;
-    f32 unk_20;
-    f32 unk_24;
-    u8 pad_28[0x14];
-    BgAurVec pos;
-    BgAurVec vel;
-    u8 pad_54[0xC];
-    BgAurVec prev;
-    u8 pad_6C[0x1C];
-    f32 unk_88;
-    f32 unk_8C;
-    u8 pad_90[0xE8 - 0x90];
-} BgAurParticle;
+#include "game/effect.h"
 
 extern u32 lbl_801A63C0;
 #include "game/game_main.h"
@@ -158,7 +136,6 @@ extern void fn_1_9AD88(void);
 extern u32 fn_1_9D260(void);
 extern s16 fn_1_3F0C8(Obj_1_data_2A7E0 *state);
 extern f32 fn_1_A71AC(void);
-extern s16 fn_1_58E3C(BgAurParticle *particle);
 extern void fn_1_627C();
 extern u32 fn_1_8627C(s32 index);
 extern void fn_1_103090(BgAurLight *light);
@@ -286,7 +263,7 @@ static inline void bg_aur_copy_vec(const BgAurVec *src, BgAurVec *dst) {
 
 void fn_1_1507C4(BgAurVec *pos, BgAurVec *vel) {
     BgAurVec view;
-    BgAurParticle p;
+    EffectObject p;
     f32 size;
     f32 t;
     f32 spread;
@@ -314,13 +291,13 @@ void fn_1_1507C4(BgAurVec *pos, BgAurVec *vel) {
     }
 
     memset(&p, 0, sizeof(p));
-    p.unk_C = 15;
-    p.unk_1A = 0xFFFF;
+    p.type = 15;
+    p.view_mask = 0xFFFF;
     p.flags |= 0x1000;
     for (i = 2; i != 0; i--) {
         bg_aur_copy_vec(pos, &p.pos);
-        p.life = 0.5f * (60.0f * bg_aur_random_range(0.2f, 0.8f));
-        p.prev = p.pos;
+        p.timer = 0.5f * (60.0f * bg_aur_random_range(0.2f, 0.8f));
+        p.prev_pos = p.pos;
         t = 10.0f * bg_aur_random_range(0.7f, 0.3f);
         lbl_8006D5F0(vel, vel, t);
         p.vel.x = vel->x;
@@ -333,11 +310,11 @@ void fn_1_1507C4(BgAurVec *pos, BgAurVec *vel) {
         p.pos.y -= p.vel.y;
         p.pos.z -= p.vel.z;
         t = 0.8f + 0.2f * bg_aur_randf();
-        p.unk_1C = (255.0f * (0.5f * (1.0f + t))) / 255.0f;
-        p.unk_20 = (102.0f * t) / 255.0f;
-        p.unk_24 = 0.0f;
-        p.unk_88 = 0.0005f * bg_aur_randf();
-        p.unk_8C = 0.003f;
+        p.color.x = (255.0f * (0.5f * (1.0f + t))) / 255.0f;
+        p.color.y = (102.0f * t) / 255.0f;
+        p.color.z = 0.0f;
+        p.drag = 0.0005f * bg_aur_randf();
+        p.drag_target = 0.003f;
         fn_1_58E3C(&p);
     }
 }

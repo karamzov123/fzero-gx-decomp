@@ -529,15 +529,7 @@ typedef struct CarShadow {
 } CarShadow;
 
 /* fn_1_82724 */
-typedef struct CarInitEvent {
-    u8 pad0[0xc];
-    s16 kind;
-    u8 pade[0xa];
-    s16 index;
-    u8 pad1a[0x1e];
-    CarBody *runtime;
-    u8 pad3c[0xac];
-} CarInitEvent;
+#include "game/effect.h"
 
 /* fn_1_82C70 */
 typedef struct {
@@ -2279,7 +2271,6 @@ extern void fn_1_568EC(void *, void *, void *);
 extern void fn_1_568F8(void *);
 extern void fn_1_56D4C(void *);
 extern void fn_1_5745C(void *, GXColor *);
-extern s16 fn_1_58E3C(void *);
 extern void fn_1_591A0(s32 id);
 extern void fn_1_68B6C(s8, s8);
 extern void fn_1_6914(u32 index, u32 *output);
@@ -4911,7 +4902,7 @@ void fn_1_82724(void *arg0, void *arg1, CarInitInput *input, u32 count, u32 arg4
     CarBody *runtime;
     Car *object;
     CarShadow *shadow;
-    CarInitEvent event;
+    EffectObject event;
 
     lbl_1_bss_6D854 = 0;
     if (lbl_1_bss_960 == 9 && lbl_1_bss_9C.chapter == 6) {
@@ -4949,10 +4940,10 @@ void fn_1_82724(void *arg0, void *arg1, CarInitInput *input, u32 count, u32 arg4
             fn_1_983CC(runtime, (u8 *)object->unk_3A0 + 0x6e0);
         else
             fn_1_983CC(runtime, object);
-        fn_80008BEC(&event, 0, 0xe8);
-        event.kind = 1;
-        event.index = i;
-        event.runtime = runtime;
+        fn_80008BEC(&event, 0, sizeof(event));
+        event.type = 1;
+        event.id = i;
+        event.unk_38 = runtime;
         fn_1_58E3C(&event);
     }
     shadow = fn_1_4630(__OSCurrHeap, count * 0x4c, (const char *)(data + 0xe18), 0x7cc);

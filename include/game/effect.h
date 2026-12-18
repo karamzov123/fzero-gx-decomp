@@ -50,4 +50,6 @@ typedef struct EffectObject {
     f32 mtx[3][4];    /* 0xB8 */
 } EffectObject;
 
+s16 fn_1_58E3C(const EffectObject *source);
+
 #endif

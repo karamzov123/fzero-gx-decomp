@@ -1373,7 +1373,6 @@ void fn_1_58854(void);
 void EffectDisp(void);
 void EffectDispBefore(void);
 void EffectDispAfter(void);
-s16 fn_1_58E3C(void *source);
 s16 fn_1_58F50(const void *source);
 s16 fn_1_59078(EffectObject *arg0);
 void fn_1_591A0(s32 id);
@@ -2033,7 +2032,7 @@ void EffectDispAfter(void) {
 /* fzgx:end EffectDispAfter */
 
 /* fzgx:begin fn_1_58E3C */
-s16 fn_1_58E3C(void *source) {
+s16 fn_1_58E3C(const EffectObject *source) {
     s32 i;
 
     if ((s32)fn_1_3FC58() != 0) {

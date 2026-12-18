@@ -338,7 +338,6 @@ extern u32 lbl_801A63C0;
 extern struct fn_1_6AF70_lbl_1_bss_6F3A4 lbl_1_bss_6F3A4;
 extern s16 fn_1_72318();
 extern void fn_1_71D0C();
-extern s16 fn_1_58E3C(void *source);
 extern void fn_1_71024(Fn1_71024Car *car, Vec3 *vel, u32 count, f32 scale);
 extern void fn_1_71768(u32 arg0, u32 arg1);
 extern void fn_1_702A0(void *arg0, void *arg1, u8 count_arg, u8 arg3);
