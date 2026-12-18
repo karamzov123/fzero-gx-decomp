@@ -345,8 +345,22 @@ void fn_1_12B3BC(FnObj *arg0, void *arg1, void *arg2, void *arg3,
 /* fzgx:end fn_1_12B3BC */
 
 /* fzgx:begin fn_1_12B3F8 */
+typedef struct fn_1_12B3F8_Arg0 {
+    u8 pad_00[0x4];
+    fn_1_12DAEC_Object *unk_04; /* 0x04 */
+    fn_1_12DAEC_Object *unk_08; /* 0x08 */
+    void *unk_0C;               /* 0x0C */
+    u8 pad_10[0x8];
+    u32 unk_18;                 /* 0x18 */
+    u8 pad_1C[0x4];
+    void *unk_20;               /* 0x20 */
+    void *unk_24;               /* 0x24 */
+    u8 pad_28[0xC];
+    u32 unk_34;                 /* 0x34 */
+} fn_1_12B3F8_Arg0;
 
 void fn_1_12B3F8(void *arg0, void *arg1, void *arg2, u32 arg3, u32 arg4, s32 *arg5, s32 arg_sp0) {
+    fn_1_12B3F8_Arg0 *obj = (fn_1_12B3F8_Arg0 *)arg0;
     s16 var_r30;
 
     if ((*arg5) != -1) {
@@ -356,19 +370,19 @@ void fn_1_12B3F8(void *arg0, void *arg1, void *arg2, u32 arg3, u32 arg4, s32 *ar
     }
     if (!(lbl_1_bss_8B3A0.flags & 0x80000000)) {
         var_r30 = 4;
-        fn_1_12DAEC( (fn_1_12DAEC_Object *)(u32)(*(u32 *)((u8 *)(arg0) + 4)), (fn_1_12DAEC_Object *)(u32)(*(u32 *)((u8 *)(arg0) + 8)), *(u32 *)((u8 *)(arg0) + 24), arg1, (s32 *)(u32)(arg3), (s32 *)(u32)(arg4), *(u32 *)((u8 *)(arg0) + 52));
-        fn_1_12C524( (void *)(u32)(*(u32 *)((u8 *)(arg0) + 12)));
+        fn_1_12DAEC(obj->unk_04, obj->unk_08, obj->unk_18, arg1, (s32 *)(u32)(arg3), (s32 *)(u32)(arg4), obj->unk_34);
+        fn_1_12C524(obj->unk_0C);
         if (lbl_1_bss_8B3A0.flags & 0x20000000) {
             var_r30 = 1;
         } else if (lbl_1_bss_8B3A0.flags & 0x40000) {
             var_r30 = 2;
         }
         if (lbl_1_bss_8B3A0.flags & 0x40000000) {
-            fn_1_12C000((*(void **)((u8 *)(arg0) + 36)), 4);
+            fn_1_12C000(obj->unk_24, 4);
         } else {
-            fn_1_12C000((*(void **)((u8 *)(arg0) + 36)), var_r30);
+            fn_1_12C000(obj->unk_24, var_r30);
         }
-        fn_1_12C000((*(void **)((u8 *)(arg0) + 32)), var_r30);
+        fn_1_12C000(obj->unk_20, var_r30);
     }
 }
 /* fzgx:end fn_1_12B3F8 */
