@@ -1267,7 +1267,16 @@ void fn_1_508C4(FontDrawPacket *obj, f32 dx, f32 dy) {
 
 #define DRAW() fn_1_4F734((FontDrawPacket *)&packet)
 
+typedef struct fn_1_50A90_Obj {
+    u32 tex;        /* 0x00 */
+    f32 x;          /* 0x04 */
+    f32 y;          /* 0x08 */
+    u8 pad_0C[0x24];
+    u32 align;      /* 0x30 (48) */
+} fn_1_50A90_Obj;
+
 void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
+    fn_1_50A90_Obj *obj = (fn_1_50A90_Obj *)arg0;
     f32 texBottom;
     u32 v6;
     f32 ratioX;
@@ -1324,7 +1333,7 @@ void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     v8 = (u32)(t0 & 0xFFFF);
     t1 = fn_1_486C4(*(u32 *)(arg0));
     v9 = (t1 & 0xFFFF);
-    v10 = *(u32 *)((u8 *)arg0 + 48);
+    v10 = obj->align;
     v11 = (v10 & 0x3);
     v13 = v9;
     v14 = (v8 - (s32)v2);
@@ -1333,15 +1342,15 @@ void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     v17 = (s32)(v6 - v5);
     switch (v11) {
     case 1:
-    default: v18 = *(f32 *)((u8 *)arg0 + 4); break;
-    case 2: v18 = *(f32 *)((u8 *)arg0 + 4) - ((s32)v4 / 2); break;
-    case 3: v18 = *(f32 *)((u8 *)arg0 + 4) - (s32)v4; break;
+    default: v18 = obj->x; break;
+    case 2: v18 = obj->x - ((s32)v4 / 2); break;
+    case 3: v18 = obj->x - (s32)v4; break;
     }
     switch ((v10 >> 2) & 3) {
     case 1:
-    default: y = *(f32 *)((u8 *)arg0 + 8); break;
-    case 2: y = *(f32 *)((u8 *)arg0 + 8) - ((s32)v6 / 2); break;
-    case 3: y = *(f32 *)((u8 *)arg0 + 8) - (s32)v6; break;
+    default: y = obj->y; break;
+    case 2: y = obj->y - ((s32)v6 / 2); break;
+    case 3: y = obj->y - (s32)v6; break;
     }
     COPY();
     SETUP(0, 0, v1, v3);
