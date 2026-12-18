@@ -1223,6 +1223,17 @@ typedef struct MemcardPathBuf {
     u32 w[0x13];
 } MemcardPathBuf;
 
+typedef struct MemcardSerialBuf {
+    u8 pad_0[0x2060];
+    u16 serial_32;
+    u8 pad_2062[0x4];
+    u16 serial_48;
+    u8 pad_2068[0x198];
+    u16 serial_0;
+    u8 pad_2202[0x537E];
+    u16 serial_16;
+} MemcardSerialBuf;
+
 /* fn_1_AECCC */
 typedef struct B03CC_File {
     u8 pad_0[0x3E];
@@ -5377,20 +5388,20 @@ void fn_1_AD264(struct CardTask *a)
             break;
         case 0:
             if (m->unk_00 == 1) {
-                u8 *buf;
+                MemcardSerialBuf *buf;
                 if (a->unk_24->unk_08 & 0x10000) {
-                    buf = m->unk_94;
-                    *(u16 *)(buf + 0x2200) = m->unk_18;
+                    buf = (MemcardSerialBuf *)m->unk_94;
+                    buf->serial_0 = m->unk_18;
                     m = (*(struct CardMgr * *)&a->unk_24);
-                    *(u16 *)(buf + 0x7580) = m->unk_18 >> 16;
+                    buf->serial_16 = m->unk_18 >> 16;
                     m = (*(struct CardMgr * *)&a->unk_24);
-                    *(u16 *)(buf + 0x2060) = m->unk_18 >> 32;
+                    buf->serial_32 = m->unk_18 >> 32;
                     m = a->unk_24;
-                    *(u16 *)(buf + 0x2066) = m->unk_18 >> 48;
-                    lbl_1_bss_718E0.card_serial_0 = *(u16 *)(buf + 0x2200);
-                    lbl_1_bss_718E0.card_serial_16 = *(u16 *)(buf + 0x7580);
-                    lbl_1_bss_718E0.card_serial_32 = *(u16 *)(buf + 0x2060);
-                    lbl_1_bss_718E0.card_serial_48 = *(u16 *)(buf + 0x2066);
+                    buf->serial_48 = m->unk_18 >> 48;
+                    lbl_1_bss_718E0.card_serial_0 = buf->serial_0;
+                    lbl_1_bss_718E0.card_serial_16 = buf->serial_16;
+                    lbl_1_bss_718E0.card_serial_32 = buf->serial_32;
+                    lbl_1_bss_718E0.card_serial_48 = buf->serial_48;
                     a->unk_50 = 1;
                     a->unk_48 = a->unk_24->unk_18;
                     lbl_1_bss_7730A = a->unk_00;
@@ -7400,10 +7411,11 @@ void fn_1_B03CC(B03CC_State *arg0) {
                 break;
             } else if ((arg0->unk_24->unk_8 & 0x20) == 0) {
                 if (arg0->unk_24->unk_0 == 1) {
-                    if ((s64)(s32) * (u16 *)(arg0->unk_24->unk_94 + 0x2200)
-                            + ((u64)*(u16 *)(arg0->unk_24->unk_94 + 0x7580) << 16)
-                            + ((u64)*(u16 *)(arg0->unk_24->unk_94 + 0x2060) << 32)
-                            + ((u64)*(u16 *)(arg0->unk_24->unk_94 + 0x2066) << 48)
+                    MemcardSerialBuf *sbuf = (MemcardSerialBuf *)arg0->unk_24->unk_94;
+                    if ((s64)(s32)sbuf->serial_0
+                            + ((u64)sbuf->serial_16 << 16)
+                            + ((u64)sbuf->serial_32 << 32)
+                            + ((u64)sbuf->serial_48 << 48)
                         != *(u64 *)((u8 *)arg0->unk_24 + 0x18)) {
                         arg0->unk_24->unk_4 = -124;
                         arg0->unk_24->unk_8 |= 2;

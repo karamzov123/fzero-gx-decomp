@@ -1001,7 +1001,7 @@ case 257:
     fn_12_3D73C(loc_2C, loc_98, (void *)arg0->table);
     break;
     case 49:
-    v12 = *(u32 *)((u8 *)arg0 + 52);
+    v12 = arg0->table_mode;
     v13 = 1;
     if ((s32)v12 == 100) {
     v13 = 0;
@@ -1014,7 +1014,7 @@ case 257:
     }
     }
     if (v13 == 1) {
-    *(u32 *)((u8 *)arg0 + 52) = 2;
+    arg0->table_mode = 2;
     v1 = (u32)arg0->alpha_obj;
     fn_12_3508((SFXAObject *)v1, arg1->unk_4C, (void *)arg0->table);
     }

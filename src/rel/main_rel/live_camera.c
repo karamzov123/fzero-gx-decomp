@@ -335,9 +335,13 @@ typedef struct {
 } Fn_1_101D0_State;
 
 typedef struct {
-    u8 pad_0[0x6];
+    u8 pad_0[0x2];
+    s16 unk_2;
+    s16 unk_4;
     s16 unk_6;
-    u8 pad_8[0x8];
+    u16 unk_8;
+    u8 pad_A[0x2];
+    u32 unk_C;
     u16 unk_10;
     s16 unk_12;
     s16 unk_14;
@@ -2415,7 +2419,7 @@ f32 arg1;
     u32 v28;
     s32 v_div;
     v0 = (arg0->pad_0)[0];
-    if (v0 == 1 && (*(u32 *)((u8 *)arg0 + 12) & 0x80000) != 0) {
+    if (v0 == 1 && (arg0->unk_C & 0x80000) != 0) {
         v0 = 4;
         arg0->unk_12 = v0;
         v1 = arg0->unk_64;
@@ -2427,11 +2431,11 @@ f32 arg1;
         return;
     } else {
         if (v0 == 0) {
-            if ((*(u32 *)((u8 *)arg0 + 12) & 0x80000) == 0) {
+            if ((arg0->unk_C & 0x80000) == 0) {
                 v3 = (lbl_801A63C0) * 0x676A4B6B + 13259;
                 lbl_801A63C0 = v3;
                 arg0->unk_12 = ((s32)((v3 >> 16) & 0x7FFF) % 4);
-                v9 = *(s16 *)((u8 *)arg0 + 2);
+                v9 = arg0->unk_2;
                 if ((s32)arg0->unk_12 == v9) {
                     arg0->unk_12 = (s16)((v9 + 1) % 4);
                 }
@@ -2442,15 +2446,15 @@ f32 arg1;
                 if (arg0->unk_12 >= 5) {
                     arg0->unk_12 = 4;
                 }
-                if (arg0->unk_12 == *(s16 *)((u8 *)arg0 + 2)) {
+                if (arg0->unk_12 == arg0->unk_2) {
                     if (arg0->unk_12 == 4) {
-                        s32 v10 = (s16)(*(s16 *)((u8 *)arg0 + 4));
+                        s32 v10 = (s16)(arg0->unk_4);
                         fn_1_107B8( (fn_1_107B8_Sig_fn_1_101D0_Fn_1_101D0_State *)(fn_1_FCB0_Sig_fn_1_101D0_Fn_1_101D0_State *)(arg0));
                         if (v10 == arg0->unk_14) {
-                            arg0->unk_12 = ((*(s16 *)((u8 *)arg0 + 2) + 1) % 5);
+                            arg0->unk_12 = ((arg0->unk_2 + 1) % 5);
                         }
                     } else {
-                        arg0->unk_12 = ((*(s16 *)((u8 *)arg0 + 2) + 1) % 5);
+                        arg0->unk_12 = ((arg0->unk_2 + 1) % 5);
                     }
                 }
             }
@@ -2458,18 +2462,18 @@ f32 arg1;
             v3 = (lbl_801A63C0) * 0x676A4B6B + 13259;
             lbl_801A63C0 = v3;
             arg0->unk_12 = ((s32)(((0x7FFF) & ((v3 >> 16)))) % 6);
-            if (arg0->unk_12 == *(s16 *)((u8 *)arg0 + 2)) {
-                arg0->unk_12 = ((*(s16 *)((u8 *)arg0 + 2) + 1) % 6);
+            if (arg0->unk_12 == arg0->unk_2) {
+                arg0->unk_12 = ((arg0->unk_2 + 1) % 6);
             }
             if (arg0->unk_12 == 5) {
                 arg0->unk_12 = 4;
             }
             if (arg0->unk_12 == 4) {
-                if ((*(u32 *)((u8 *)arg0 + 12) & 0x80000) == 0) {
+                if ((arg0->unk_C & 0x80000) == 0) {
                     arg0->unk_12 = 3;
                 }
                 if ((arg0->pad_0)[0] == 2) {
-                    arg0->unk_12 = ((*(s16 *)((u8 *)arg0 + 2) + 1) % 3);
+                    arg0->unk_12 = ((arg0->unk_2 + 1) % 3);
                 }
             }
             if ((s8)camera_get_state() == 6) {
@@ -2512,7 +2516,7 @@ f32 arg1;
                 }
             }
         }
-        *(u16 *)((u8 *)arg0 + 8) = arg0->unk_6;
+        arg0->unk_8 = arg0->unk_6;
     }
 }
 
