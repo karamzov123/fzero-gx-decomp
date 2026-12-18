@@ -3008,7 +3008,17 @@ static void accessory_node_fall(Vec3 *pos, Vec3 *vel) {
 #define GAME_MAIN_REL_SHARED_TYPES_H
 
 
+typedef struct Obj1091D4 {
+    u8 pad_0[0x18];
+    u32 group_count;
+    u32 link_count;
+    u8 pad_20[0x4];
+    Group1091D4 *groups;
+    Link1091D4 *links;
+} Obj1091D4;
+
 void fn_1_1091D4(u32 arg0) {
+    Obj1091D4 *obj = (Obj1091D4 *)arg0;
     u32 v1;
     u32 v5;
     u32 v34;
@@ -3016,11 +3026,11 @@ void fn_1_1091D4(u32 arg0) {
     f32 v0;
     u32 v3;
     v1 = arg0;
-    if (arg0 != 0) {
+    if (obj != 0) {
     fn_1_10846C((void *)v1);
     {
-    Group1091D4 *v6 = *(Group1091D4 **)(arg0 + 36);
-    for (v5 = 0; v5 < *(u32 *)(arg0 + 24); v5++, v6++) {
+    Group1091D4 *v6 = obj->groups;
+    for (v5 = 0; v5 < obj->group_count; v5++, v6++) {
     if (v6->flags & 1) {
     v6->unk_40 = -1.0f;
     v6->flags = 0;
@@ -3034,9 +3044,9 @@ void fn_1_1091D4(u32 arg0) {
     Group1091D4 *v16, *v10;
     Group1091D4 *v36;
     u32 v15;
-    for (v5 = 0, v10 = *(Group1091D4 **)(arg0 + 36); v5 < *(u32 *)(arg0 + 24); v5++, v10++) {
-    v16 = &(*(Group1091D4 **)(arg0 + 36))[v5] + 1;
-    for (v15 = v5 + 1; v15 < *(u32 *)(arg0 + 24); v15++, v16++) {
+    for (v5 = 0, v10 = obj->groups; v5 < obj->group_count; v5++, v10++) {
+    v16 = &obj->groups[v5] + 1;
+    for (v15 = v5 + 1; v15 < obj->group_count; v15++, v16++) {
     if ((v10->flags & 1) && !(v16->flags & 1)) {
     fn_1_128884((void *)v10, (void *)v16, 68);
     }
@@ -3045,9 +3055,9 @@ void fn_1_1091D4(u32 arg0) {
     {
     Group1091D4 *v23, *v18;
     u32 v24;
-    for (v5 = 0, v18 = *(Group1091D4 **)(arg0 + 36); v5 < *(u32 *)(arg0 + 24); v5++, v18++) {
-    v23 = &(*(Group1091D4 **)(arg0 + 36))[v5] + 1;
-    for (v24 = v5 + 1; v24 < *(u32 *)(arg0 + 24); v24++, v23++) {
+    for (v5 = 0, v18 = obj->groups; v5 < obj->group_count; v5++, v18++) {
+    v23 = &obj->groups[v5] + 1;
+    for (v24 = v5 + 1; v24 < obj->group_count; v24++, v23++) {
     if (v18->flags == v23->flags && v18->unk_18 > v23->unk_18) {
     fn_1_128884((void *)v18, (void *)v23, 68);
     }
@@ -3058,9 +3068,9 @@ void fn_1_1091D4(u32 arg0) {
     {
     Group1091D4 *v31, *v26;
     u32 v32;
-    for (v5 = 0, v26 = *(Group1091D4 **)(arg0 + 36); v5 < *(u32 *)(arg0 + 24); v5++, v26++) {
-    v31 = &(*(Group1091D4 **)(arg0 + 36))[v5] + 1;
-    for (v32 = v5 + 1; v32 < *(u32 *)(arg0 + 24); v32++, v31++) {
+    for (v5 = 0, v26 = obj->groups; v5 < obj->group_count; v5++, v26++) {
+    v31 = &obj->groups[v5] + 1;
+    for (v32 = v5 + 1; v32 < obj->group_count; v32++, v31++) {
     if (v26->flags == v31->flags) {
     if (v26->unk_14 < v31->unk_14 && v26->unk_18 > 0.0f && v31->unk_18 > 0.0f) {
     fn_1_128884((void *)v26, (void *)v31, 68);
@@ -3071,45 +3081,45 @@ void fn_1_1091D4(u32 arg0) {
     }
     }
     }
-    v34 = ((*(u32 *)(arg0 + 24) - 2) >> 1);
+    v34 = ((obj->group_count - 2) >> 1);
     t5 = ((v34 - 1) << 1) + 4;
-    *(u32 *)((u8 *)arg0 + 28) = v34 + t5;
+    obj->link_count = v34 + t5;
     v1 = __OSCurrHeap;
-    t5 = ((u32)fn_1_4630(v1, (*(u32 *)(arg0 + 28) * 12), "accessory.c", 0x666));
+    t5 = ((u32)fn_1_4630(v1, (obj->link_count * 12), "accessory.c", 0x666));
     v1 = t5;
-    *(u32 *)((u8 *)arg0 + 40) = v1;
+    obj->links = (Link1091D4 *)v1;
     {
     Group1091D4 *v46;
     u32 v37;
     Group1091D4 *v54;
-    for (v5 = 0, v37 = 0, v36 = *(Group1091D4 **)(arg0 + 36); v5 < *(u32 *)(arg0 + 24) - 1; v5++, v36++) {
+    for (v5 = 0, v37 = 0, v36 = obj->groups; v5 < obj->group_count - 1; v5++, v36++) {
     if (v36->flags == v36[1].flags) {
-    (*(Link1091D4 **)(arg0 + 40))[v37].a = v36;
-    (*(Link1091D4 **)(arg0 + 40))[v37].b = v36 + 1;
+    obj->links[v37].a = v36;
+    obj->links[v37].b = v36 + 1;
     v0 = fn_1_1289BC((void *)((const Point1024C4 *)v36), (void *)((const Point1024C4 *)(v36 + 1)));
-    (*(Link1091D4 **)(arg0 + 40))[v37].distance = v0;
+    obj->links[v37].distance = v0;
     v37++;
     }
     }
-    v46 = *(Group1091D4 **)((u8 *)arg0 + 36);
-    for (v5 = 0; v5 < *(u32 *)(arg0 + 24); v5++, v46++) {
+    v46 = obj->groups;
+    for (v5 = 0; v5 < obj->group_count; v5++, v46++) {
     if (v46->flags != v46[1].flags) {
-    (*(Link1091D4 **)(arg0 + 40))[v37].a = *(Group1091D4 **)((u8 *)arg0 + 36);
-    (*(Link1091D4 **)(arg0 + 40))[v37].b = v46 + 1;
-    (*(Link1091D4 **)(arg0 + 40))[v37].distance = fn_1_1289BC((void *)(*(const Point1024C4 **)(arg0 + 36)), (void *)((const Point1024C4 *)(v46 + 1)));
+    obj->links[v37].a = obj->groups;
+    obj->links[v37].b = v46 + 1;
+    obj->links[v37].distance = fn_1_1289BC((void *)((const Point1024C4 *)obj->groups), (void *)((const Point1024C4 *)(v46 + 1)));
     v37++;
-    (*(Link1091D4 **)(arg0 + 40))[v37].a = &(*(Group1091D4 **)(arg0 + 36))[*(u32 *)(arg0 + 24) - 1];
-    (*(Link1091D4 **)(arg0 + 40))[v37].b = v46;
-    (*(Link1091D4 **)(arg0 + 40))[v37].distance = fn_1_1289BC((void *)((const Point1024C4 *)&(*(Group1091D4 **)(arg0 + 36))[*(u32 *)(arg0 + 24) - 1]), (void *)((const Point1024C4 *)v46));
+    obj->links[v37].a = &obj->groups[obj->group_count - 1];
+    obj->links[v37].b = v46;
+    obj->links[v37].distance = fn_1_1289BC((void *)((const Point1024C4 *)&obj->groups[obj->group_count - 1]), (void *)((const Point1024C4 *)v46));
     v54 = v46 + 2;
     v37++;
     break;
     }
     }
-    for (v5 = 0, v36 = *(Group1091D4 **)(arg0 + 36); v5 < *(u32 *)(arg0 + 24); v5++, v36++, v54++) {
-    (*(Link1091D4 **)(arg0 + 40))[v37].a = v36;
-    (*(Link1091D4 **)(arg0 + 40))[v37].b = v54;
-    (*(Link1091D4 **)(arg0 + 40))[v37].distance = fn_1_1289BC((void *)((const Point1024C4 *)v36), (void *)((const Point1024C4 *)v54));
+    for (v5 = 0, v36 = obj->groups; v5 < obj->group_count; v5++, v36++, v54++) {
+    obj->links[v37].a = v36;
+    obj->links[v37].b = v54;
+    obj->links[v37].distance = fn_1_1289BC((void *)((const Point1024C4 *)v36), (void *)((const Point1024C4 *)v54));
     v37++;
     if (v36->flags != v36[1].flags) break;
     }
@@ -3125,9 +3135,9 @@ void fn_1_1091D4(u32 arg0) {
     do {
     v5 = 0;
     v75 = 0;
-    for (; v5 < *(u32 *)(arg0 + 28); v5++) {
-    v62 = (*(Link1091D4 **)(arg0 + 40))[v5].a;
-    v63 = (*(Link1091D4 **)(arg0 + 40))[v5].b;
+    for (; v5 < obj->link_count; v5++) {
+    v62 = obj->links[v5].a;
+    v63 = obj->links[v5].b;
     v64 = v62->unk_40;
     if (v64 >= v2 && (v65 = v63->unk_40) < v2) {
     if (v64 < 0.00000011920929f) {
@@ -3155,9 +3165,9 @@ void fn_1_1091D4(u32 arg0) {
     }
     {
     Group1091D4 *v72, *v73;
-    for (v34 = 0; v34 < *(u32 *)(arg0 + 28); v34++) {
-    v72 = (*(Link1091D4 **)(arg0 + 40))[v34].a;
-    v73 = (*(Link1091D4 **)(arg0 + 40))[v34].b;
+    for (v34 = 0; v34 < obj->link_count; v34++) {
+    v72 = obj->links[v34].a;
+    v73 = obj->links[v34].b;
     v74 = v72->unk_40;
     if (v74 < -1.0000001f) {
     v75 = 1;
