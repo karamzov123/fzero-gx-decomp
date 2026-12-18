@@ -1151,33 +1151,39 @@ extern void camera_set_entry_field_0xa8(u8, s16);
 extern u16 fn_1_8664C(int);
 
 
+typedef struct fn_1_AA54_Obj {
+    u8 pad_00[2];
+    s16 unk_02;
+} fn_1_AA54_Obj;
+
 void fn_1_AA54(void *arg0) {
+    fn_1_AA54_Obj *obj = (fn_1_AA54_Obj *)arg0;
     s16 temp_r28;
     u16 temp_r31;
     u8 temp_r3;
 
-    temp_r31 = fn_1_86678((*(s16 *)((u8 *)(arg0) + 2)));
-    temp_r3 = fn_1_86634((*(s16 *)((u8 *)(arg0) + 2)));
+    temp_r31 = fn_1_86678(obj->unk_02);
+    temp_r3 = fn_1_86634(obj->unk_02);
     temp_r28 = camera_get_entry_field_0xa8(temp_r3);
-    if ((lbl_1_bss_960 != 9) && (fn_1_864E8((*(s16 *)((u8 *)(arg0) + 2))) & 0x10000)) {
+    if ((lbl_1_bss_960 != 9) && (fn_1_864E8(obj->unk_02) & 0x10000)) {
         camera_set_entry_field_0xa8(temp_r3, 2);
         return;
     }
-    if (!(fn_1_864E8((*(s16 *)((u8 *)(arg0) + 2))) & 1)) {
-        if (fn_1_864E8((*(s16 *)((u8 *)(arg0) + 2))) & 0x800) {
+    if (!(fn_1_864E8(obj->unk_02) & 1)) {
+        if (fn_1_864E8(obj->unk_02) & 0x800) {
             camera_set_entry_field_0xa8(temp_r3, 5);
             return;
         }
-        if (!(fn_1_864E8((*(s16 *)((u8 *)(arg0) + 2))) & 0x80)) {
+        if (!(fn_1_864E8(obj->unk_02) & 0x80)) {
             goto block_7; /* Preserves the retail branch. */
         }
     } else {
 block_7:
-        if (150.0 == fn_1_8664C((*(s16 *)((u8 *)(arg0) + 2)))) {
+        if (150.0 == fn_1_8664C(obj->unk_02)) {
             camera_set_entry_field_0xa8(temp_r3, 3);
             return;
         }
-        if (fn_1_8664C((*(s16 *)((u8 *)(arg0) + 2))) == 0x14) {
+        if (fn_1_8664C(obj->unk_02) == 0x14) {
             camera_set_entry_field_0xa8(temp_r3, 0);
             return;
         }
