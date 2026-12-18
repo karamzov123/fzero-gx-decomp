@@ -1415,28 +1415,39 @@ extern void mathutil_mtxA_rotate_y(s32);
 extern void fn_1_56000(u8, u8, u8);
 extern void fn_1_560F0(s32, void *);
 extern void fn_80077BBC(s32);
+typedef struct StarterState {
+    Vec pos;            /* 0x00 (0) */
+    u8 pad_0C[0x3C];
+    u8 mtx[0x30];       /* 0x48 (72) */
+    f32 angle;          /* 0x78 (120) */
+    u8 pad_7C[3];
+    u8 hidden;          /* 0x7F (127) */
+    s16 rot_y;          /* 0x80 (128) */
+    u8 pad_82[6];
+} StarterState;
+
 void StarterDisp(void) {
     Vec *p_lbl_1_data_3F2EC;
     ClothBoxFace *p_lbl_1_data_3F28C;
     AvModelArchive **p_lbl_1_bss_38460;
-    u8 *state;
+    StarterState *state;
     s32 v3;
     s32 v19;
     s32 i;
     Vec loc[4];
     ClothBoxVertex *v4, *v5, *v6, *v9;
 
-    state = (u8 *)lbl_1_bss_85298 + fn_1_5910() * 136;
+    state = (StarterState *)((u8 *)lbl_1_bss_85298 + fn_1_5910() * 136);
     v3 = 0;
-    if (state[127] == 0 && (s16)camera_get_status() == 1) {
+    if (state->hidden == 0 && (s16)camera_get_status() == 1) {
     switch (fn_1_F2F34()) {
     case 0:
     if ((u32)fn_1_58C4() == 4) v3 = 1;
     fn_1_7BEAC(0);
     lbl_8006DCA4();
-    lbl_8006E0A4(state);
-    mathutil_mtxA_rotate_y(*(s16 *)(state + 128));
-    lbl_8006DFC4(state + 72);
+    lbl_8006E0A4(&state->pos);
+    mathutil_mtxA_rotate_y(state->rot_y);
+    lbl_8006DFC4(state->mtx);
     fn_80072558();
     fn_800724C8();
     fn_8007245C(512);
@@ -1466,9 +1477,9 @@ void StarterDisp(void) {
     goto loop_test; /* Test the pass limit before the first iteration. */
     do {
         lbl_8006DCA4();
-        lbl_8006E0A4(state);
-        mathutil_mtxA_rotate_y(*(s16 *)(state + 128));
-        lbl_8006DFC4(state + 72);
+        lbl_8006E0A4(&state->pos);
+        mathutil_mtxA_rotate_y(state->rot_y);
+        lbl_8006DFC4(state->mtx);
         if (v19 == 1) {
             lbl_8006E15C(-1.0f, 1.0f, 1.0f);
             fn_80077BBC(1);
@@ -1506,7 +1517,7 @@ void StarterDisp(void) {
             lbl_8006D758();
             fn_1_560F0(0, lbl_801A6D00->mtxA);
             lbl_8006DBE4();
-            mathutil_mtxA_rotate_x((182.04445f * *(f32 *)(state + 120)));
+            mathutil_mtxA_rotate_x((182.04445f * state->angle));
             if (v3) lbl_8006E0B4(2.3f, 0.0f, 0.0f);
             fn_80072558();
             fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[6].model);
@@ -1514,11 +1525,11 @@ void StarterDisp(void) {
             lbl_8006D758();
             fn_1_560F0(0, lbl_801A6D00->mtxA);
             lbl_8006DBE4();
-            mathutil_mtxA_rotate_x((182.04445f * *(f32 *)(state + 120)));
+            mathutil_mtxA_rotate_x((182.04445f * state->angle));
             fn_80072558();
             fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[18].model);
             lbl_8006DBE4();
-            mathutil_mtxA_rotate_x((182.04445f * *(f32 *)(state + 120)));
+            mathutil_mtxA_rotate_x((182.04445f * state->angle));
             fn_80072558();
             fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[7].model);
         } else if (v19 == 1) {
@@ -1526,7 +1537,7 @@ void StarterDisp(void) {
             lbl_8006E15C(-1.0f, 1.0f, 1.0f);
             fn_1_560F0(0, lbl_801A6D00->mtxA);
             lbl_8006DBE4();
-            mathutil_mtxA_rotate_x((182.04445f * *(f32 *)(state + 120)));
+            mathutil_mtxA_rotate_x((182.04445f * state->angle));
             if (v3) lbl_8006E0B4(2.3f, 0.0f, 0.0f);
             fn_80072558();
             fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[6].model);
@@ -1683,7 +1694,15 @@ typedef struct {
     u32 word[3];
 } Work;
 
+typedef struct Fn105AB8State {
+    u8 pad_00[0xC000];
+    s32 limit;          /* 0xC000 */
+    Color color0;       /* 0xC004 */
+    Color color1;       /* 0xC008 */
+} Fn105AB8State;
+
 void fn_1_105AB8(u8 *base, s32 value) {
+    Fn105AB8State *state = (Fn105AB8State *)base;
     u32 limit;
     u8 *entry;
     u8 *other;
@@ -1701,17 +1720,17 @@ void fn_1_105AB8(u8 *base, s32 value) {
         limit = 0x200 / (u32)fn_1_58C4();
     }
 
-    *(u32 *)(base + 0xC000) = limit;
-    *(Color *)(base + 0xC004) = (Color){ 0x60, 0x60, 0x60, 0xA0 };
-    *(Color *)(base + 0xC008) = (Color){ 0x80, 0x80, 0x80, 0xC0 };
+    state->limit = limit;
+    state->color0 = (Color){ 0x60, 0x60, 0x60, 0xA0 };
+    state->color1 = (Color){ 0x80, 0x80, 0x80, 0xC0 };
 
-    i = value * *(s32 *)(base + 0xC000);
+    i = value * state->limit;
     other = base + i * 32;
     entry = base + i * 16;
-    while (i < (value + 1) * *(s32 *)(base + 0xC000)) {
+    while (i < (value + 1) * state->limit) {
         fn_1_105BD8(value, &w1.word[0], &w2.word[0], &w3.word[0], &w4.word[0]);
         fn_1_105CC8((Fn106084Entry *)entry, (Fn106084Slot *)(other + 0x4000),
-                    *(Color *)(base + 0xC004), *(Color *)(base + 0xC008),
+                    state->color0, state->color1,
                     (Vec3 *)&w1.word[0], (Vec3 *)&w2.word[0], (Vec3 *)&w3.word[0], (Vec3 *)&w4.word[0]);
         other += 0x20;
         entry += 0x10;

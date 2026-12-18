@@ -588,7 +588,16 @@ static inline void DB9B0_position(f64 x, f32 y, f32 z) {
     GXPosition3f32((f32)x, y, z);
 }
 
+typedef struct DB9B0Obj {
+    Sig_fn_1_DB9B0_DB53CObj *obj;   /* 0x00 */
+    u8 pad_04[0x0C];
+    s32 count;                      /* 0x10 */
+    f32 alpha;                      /* 0x14 */
+    u8 trail[0x808];                /* 0x18 */
+} DB9B0Obj;
+
 void fn_1_DB9B0(void *arg0) {
+    DB9B0Obj *self = (DB9B0Obj *)arg0;
     s32 v3_r2;
     Sig_fn_1_DB9B0_DB53CObj *v1;
     u8 *v0;
@@ -598,9 +607,9 @@ void fn_1_DB9B0(void *arg0) {
     u8 alpha;
     s32 v63, v43;
     if (fn_1_58C4() < 2) {
-        v0 = (u8 *)arg0 + 24;
-        v1 = *(Sig_fn_1_DB9B0_DB53CObj **)arg0;
-        if (*(s32 *)((u8 *)arg0 + 16) >= 128) {
+        v0 = self->trail;
+        v1 = self->obj;
+        if (self->count >= 128) {
             GXBegin(152, 0, 30);
             {
             Vec3 loc_8C, loc_80;
@@ -626,10 +635,10 @@ void fn_1_DB9B0(void *arg0) {
                 psvec_scale(&loc_74, ((2.5 * *(f32 *)((u8 *)v1 + 32)) * (1.0 + v20)), &loc_5C);
                 v33 = PPC_FABS(lbl_8006D188(lbl_8006D46C(lbl_8006D534(&loc_8C, &loc_80))));
                 alpha = (v33 * (255.0f * lbl_8006D188((32768.0f * v20))));
-                if (*(s32 *)((u8 *)arg0 + 16) < 248) {
-                    alpha *= (*(s32 *)((u8 *)arg0 + 16) - 128) / 120.0f;
+                if (self->count < 248) {
+                    alpha *= (self->count - 128) / 120.0f;
                 }
-                alpha *= *(f32 *)((u8 *)arg0 + 20);
+                alpha *= self->alpha;
                 {
                 f32 positionX = v25->pos.x;
                 f32 offsetX = loc_5C.x;
