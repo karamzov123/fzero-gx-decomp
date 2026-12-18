@@ -152,8 +152,14 @@ struct fn_1_76448_Arg0 {
     u32 unk_A0[1];
     u8 pad_A4[0x38];
     u32 unk_DC;
-    u8 pad_E0[0x18];
+    u8 pad_E0[0x14];
+    u32 unk_F4;
     s16 unk_F8;
+    s16 unk_FA;
+    s16 unk_FC;
+    s16 unk_FE;
+    s16 unk_100;
+    s16 unk_102;
 };
 
 typedef struct Fn1_76964Obj {
@@ -1580,8 +1586,8 @@ void fn_1_76448(struct fn_1_76448_Arg0 *arg0, u32 arg1) {
     v1 = (arg0->unk_DC * 6);
     v2 = *(((u8 *)&lbl_1_data_1D9B8 + v1) + v0);
     v3 = (u32)((u8 *)&lbl_1_data_1D960 + (v2 << 3));
-    fn_80074300((arg0->unk_F8 & 0xFFFF), (*(s16 *)((u32)arg0 + 250) & 0xFFFF), (*(s16 *)((u32)arg0 + 252) & 0xFFFF), (*(s16 *)((u8 *)arg0 + 254) & 0xFFFF));
-    fn_80074438((*(s16 *)((u8 *)arg0 + 256) & 0xFFFF), (*(s16 *)((u8 *)arg0 + 258) & 0xFFFF), *(u32 *)(v3 + 4), (*(u32 *)((u8 *)arg0 + 244) & 0xFF));
+    fn_80074300(arg0->unk_F8 & 0xFFFF, arg0->unk_FA & 0xFFFF, arg0->unk_FC & 0xFFFF, arg0->unk_FE & 0xFFFF);
+    fn_80074438(arg0->unk_100 & 0xFFFF, arg0->unk_102 & 0xFFFF, *(u32 *)(v3 + 4), arg0->unk_F4 & 0xFF);
     GXCopyTex(arg0->unk_A0[v0], 0);
 }
 
