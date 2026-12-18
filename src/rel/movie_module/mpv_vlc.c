@@ -23,13 +23,13 @@ s8 *lbl_12_bss_6918;  /* mpvvlc_y_dcsiz */
 s8 *lbl_12_bss_6914;  /* mpvvlc_c_dcsiz */
 s8 *lbl_12_bss_6910;  /* mpvvlc2_y_dcsiz */
 s8 *lbl_12_bss_690C;  /* mpvvlc2_c_dcsiz */
-u32 *lbl_12_bss_6908; /* mpvvlc_run_level_0c */
-u32 *lbl_12_bss_6904; /* mpvvlc_run_level_0b */
-u32 *lbl_12_bss_6900; /* mpvvlc_run_level_0a */
-u32 *lbl_12_bss_68FC; /* mpvvlc_run_level_1 */
-u32 *lbl_12_bss_68F8; /* mpvvlc_run_level_2 */
-u32 *lbl_12_bss_68F4; /* mpvvlc_run_level_4 */
-u32 *lbl_12_bss_68F0; /* mpvvlc_run_level_8 */
+const s16 *lbl_12_bss_6908; /* mpvvlc_run_level_0c */
+const s16 *lbl_12_bss_6904; /* mpvvlc_run_level_0b */
+const s16 *lbl_12_bss_6900; /* mpvvlc_run_level_0a */
+const s16 *lbl_12_bss_68FC; /* mpvvlc_run_level_1 */
+const s16 *lbl_12_bss_68F8; /* mpvvlc_run_level_2 */
+const s16 *lbl_12_bss_68F4; /* mpvvlc_run_level_4 */
+const u32 *lbl_12_bss_68F0; /* mpvvlc_run_level_8 */
 
 /* Backing VLC tables (.bss 0x52F0..0x68F0; reversed by -inline deferred) */
 s16 lbl_12_bss_66F0[0x100];               /* mpvvlt_mbai_i_0 */
@@ -232,12 +232,12 @@ void fn_12_10F3C(u8 *vlc) {
     lbl_12_bss_6914 = (s8 *)lbl_12_bss_5CF0;
     lbl_12_bss_6910 = (s8 *)lbl_12_bss_58F0;
     lbl_12_bss_690C = (s8 *)lbl_12_bss_54F0;
-    lbl_12_bss_6908 = (u32 *)mpvvlt_run_level_0c;
-    lbl_12_bss_6904 = (u32 *)mpvvlt_run_level_0b;
-    lbl_12_bss_6900 = (u32 *)mpvvlt_run_level_0a;
-    lbl_12_bss_68FC = (u32 *)mpvvlt_run_level_1;
-    lbl_12_bss_68F8 = (u32 *)mpvvlt_run_level_2;
-    lbl_12_bss_68F4 = (u32 *)mpvvlt_run_level_4;
+    lbl_12_bss_6908 = (const s16 *)mpvvlt_run_level_0c;
+    lbl_12_bss_6904 = (const s16 *)mpvvlt_run_level_0b;
+    lbl_12_bss_6900 = (const s16 *)mpvvlt_run_level_0a;
+    lbl_12_bss_68FC = (const s16 *)mpvvlt_run_level_1;
+    lbl_12_bss_68F8 = (const s16 *)mpvvlt_run_level_2;
+    lbl_12_bss_68F4 = (const s16 *)mpvvlt_run_level_4;
     lbl_12_bss_68F0 = lbl_12_bss_52F0;
 
     if (vlc != 0) {
@@ -246,25 +246,25 @@ void fn_12_10F3C(u8 *vlc) {
 
         p = vlc + MPVVLC_VLC_AREA_SIZE;
         p -= sizeof(lbl_12_bss_52F0);
-        lbl_12_bss_68F0 = (u32 *)p;
+        lbl_12_bss_68F0 = (const u32 *)p;
         fn_12_33364((unsigned int *)p, (unsigned int *)lbl_12_bss_52F0, sizeof(lbl_12_bss_52F0) / 4);
         p -= sizeof(mpvvlt_run_level_4);
-        lbl_12_bss_68F4 = (u32 *)p;
+        lbl_12_bss_68F4 = (const s16 *)p;
         fn_12_33364((unsigned int *)p, (unsigned int *)mpvvlt_run_level_4, sizeof(mpvvlt_run_level_4) / 4);
         p -= sizeof(mpvvlt_run_level_2);
-        lbl_12_bss_68F8 = (u32 *)p;
+        lbl_12_bss_68F8 = (const s16 *)p;
         fn_12_33364((unsigned int *)p, (unsigned int *)mpvvlt_run_level_2, sizeof(mpvvlt_run_level_2) / 4);
         p -= sizeof(mpvvlt_run_level_1);
-        lbl_12_bss_68FC = (u32 *)p;
+        lbl_12_bss_68FC = (const s16 *)p;
         fn_12_33364((unsigned int *)p, (unsigned int *)mpvvlt_run_level_1, sizeof(mpvvlt_run_level_1) / 4);
         p -= sizeof(mpvvlt_run_level_0a);
-        lbl_12_bss_6900 = (u32 *)p;
+        lbl_12_bss_6900 = (const s16 *)p;
         fn_12_33364((unsigned int *)p, (unsigned int *)mpvvlt_run_level_0a, sizeof(mpvvlt_run_level_0a) / 4);
         p -= sizeof(mpvvlt_run_level_0b);
-        lbl_12_bss_6904 = (u32 *)p;
+        lbl_12_bss_6904 = (const s16 *)p;
         fn_12_33364((unsigned int *)p, (unsigned int *)mpvvlt_run_level_0b, sizeof(mpvvlt_run_level_0b) / 4);
         p -= sizeof(mpvvlt_run_level_0c);
-        lbl_12_bss_6908 = (u32 *)p;
+        lbl_12_bss_6908 = (const s16 *)p;
         fn_12_33364((unsigned int *)p, (unsigned int *)mpvvlt_run_level_0c, sizeof(mpvvlt_run_level_0c) / 4);
         rl = p;
         p -= sizeof(lbl_12_bss_5D70);

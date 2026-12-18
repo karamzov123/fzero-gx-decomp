@@ -1,8 +1,7 @@
 #include "types.h"
 #include "sofdec/mpv_tables.h"
+#include "sofdec/mpv_context.h"
 #include "msl/string.h"
-
-/* --- rel/movie_module/fn_12_6FEC.c --- */
 
 extern void DCT_FsriInitScanTbl(const signed char *, signed char *);
 extern void fn_12_33364(u32 *, u32 *, u32);
@@ -28,11 +27,11 @@ static const u8 group_tbl[32] = {
     5, 4, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1,
 };
 
-void fn_12_6FEC(u8 *arg0) {
+void fn_12_6FEC(MPVIndexWork *work) {
     signed char tbl[64];
     signed char scan[64];
     s32 i;
-    u32 *q;
+    s8 *q;
 
     for (i = 0; i < 64; i++) {
         tbl[i] = i;
@@ -42,26 +41,26 @@ void fn_12_6FEC(u8 *arg0) {
         lbl_12_bss_4E00[i] = scan[zigzag2seq[i]];
         lbl_12_bss_4DC0[scan[i]] = org_iqm[i];
     }
-    q = (u32 *)(arg0 + 32);
+    q = work->scan;
     if (q != 0) {
-        fn_12_33364(q, (u32 *)lbl_12_bss_4E00, 16);
+        fn_12_33364((u32 *)q, (u32 *)lbl_12_bss_4E00, 16);
     }
-    if (arg0 != 0) {
-        fn_12_33364((u32 *)arg0, (u32 *)mpvbdec_bitmsk, 8);
+    if (work != 0) {
+        fn_12_33364((u32 *)work->dc_sign_masks, (u32 *)mpvbdec_bitmsk, 8);
     }
-    memcpy(arg0 + 0x160, group_tbl, 32);
-    *(u32 **)(arg0 + 0x180) = lbl_12_bss_68F4 - 4;
-    *(u32 *)(arg0 + 0x184) = 21;
-    *(u32 **)(arg0 + 0x188) = lbl_12_bss_68F8 - 8;
-    *(u32 *)(arg0 + 0x18c) = 19;
-    *(u32 **)(arg0 + 0x190) = lbl_12_bss_68FC - 8;
-    *(u32 *)(arg0 + 0x194) = 18;
-    *(u32 **)(arg0 + 0x198) = lbl_12_bss_6900 - 8;
-    *(u32 *)(arg0 + 0x19c) = 17;
-    *(u32 **)(arg0 + 0x1a0) = lbl_12_bss_6904 - 8;
-    *(u32 *)(arg0 + 0x1a4) = 16;
-    *(u32 **)(arg0 + 0x1a8) = lbl_12_bss_6908 - 8;
-    *(u32 *)(arg0 + 0x1ac) = 15;
+    memcpy(work->group_table, group_tbl, 32);
+    work->run_levels[0].table = lbl_12_bss_68F4 - 8;
+    work->run_levels[0].code_length = 21;
+    work->run_levels[1].table = lbl_12_bss_68F8 - 16;
+    work->run_levels[1].code_length = 19;
+    work->run_levels[2].table = lbl_12_bss_68FC - 16;
+    work->run_levels[2].code_length = 18;
+    work->run_levels[3].table = lbl_12_bss_6900 - 16;
+    work->run_levels[3].code_length = 17;
+    work->run_levels[4].table = lbl_12_bss_6904 - 16;
+    work->run_levels[4].code_length = 16;
+    work->run_levels[5].table = lbl_12_bss_6908 - 16;
+    work->run_levels[5].code_length = 15;
 }
 
 s8 lbl_12_bss_4E00[64];
