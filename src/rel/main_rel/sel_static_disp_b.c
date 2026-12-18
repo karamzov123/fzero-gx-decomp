@@ -2293,8 +2293,18 @@ void fn_1_146550(s32 mode, const fn_1_146550_Row *row) {
 /* fzgx:end fn_1_146550 */
 
 /* fzgx:begin fn_1_146B5C */
+typedef struct Fn146B5CRow {
+    u8 pad_00[0x20];
+    s32 val_20;
+    u8 pad_24[0x40];
+    s32 y_64;
+    s32 x_68;
+    u8 pad_6C[0x04];
+    s32 x_off_70;
+} Fn146B5CRow;
 
 void fn_1_146B5C(s32 unused, u8 *arg1) {
+    Fn146B5CRow *row = (Fn146B5CRow *)arg1;
     s32 c;
     s32 b;
     s32 a;
@@ -2305,10 +2315,10 @@ void fn_1_146B5C(s32 unused, u8 *arg1) {
 
     pkt = lbl_1_rodata_92C0;
 
-    v = *(s32 *)(arg1 + 0x20);
-    a = *(s32 *)(arg1 + 0x68);
-    b = *(s32 *)(arg1 + 0x70);
-    c = *(s32 *)(arg1 + 0x64);
+    v = row->val_20;
+    a = row->x_68;
+    b = row->x_off_70;
+    c = row->y_64;
 
     pkt.image = SEL_IMAGE(0x973E);
     pkt.x = a + 0x37 + b;
