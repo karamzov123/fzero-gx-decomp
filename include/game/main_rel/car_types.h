@@ -134,7 +134,11 @@ typedef struct CarCorner {
     u32 unk_0;
     u8 pad_4[0x4];
     Vec3 unk_8;
-    u8 pad_14[0x48];
+    Vec3 unk_14;
+    Vec3 unk_20;
+    u8 pad_2C[0xC];
+    Vec3 unk_38;
+    u8 pad_44[0x18];
 } CarCorner;
 
 /* the body state of a machine (0x620 bytes) */
