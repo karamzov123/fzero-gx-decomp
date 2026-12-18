@@ -1848,15 +1848,36 @@ void fn_1_E688(f32 alpha) {
     fn_1_50190(&packet, fn_1_A5DC4() ? 940.0f : 650.0f, 36.0f, 0.0f, 0.0f, 3.0f, 3.0f);
 }
 
-struct fn_1_EBE4_Arg0 {
-    u8 pad_0[0xC];
-    u32 unk_C;
-};
-
 typedef struct {
     u32 w0;
     u32 w1;
 } EBE4Pair;
+
+struct fn_1_EBE4_Arg0 {
+    u8 unk_0;
+    u8 unk_1;
+    u8 pad_2[4];
+    u16 unk_6;
+    u16 unk_8;
+    u8 pad_A[2];
+    u32 unk_C;
+    u16 unk_10;
+    u16 unk_12;
+    u16 unk_14;
+    u8 pad_16[2];
+    u32 unk_18;
+    EBE4Pair unk_1C;
+    u32 unk_24;
+    EBE4Pair unk_28;
+    u32 unk_30;
+    u8 pad_34[0x28];
+    u16 unk_5C;
+    u8 pad_5E[2];
+    f32 unk_60;
+    u16 unk_64;
+    u8 pad_66[4];
+    u16 unk_6A;
+};
 
 u32 fn_1_EBE4(struct fn_1_EBE4_Arg0 *arg0, s32 arg1, u32 arg2, f32 arg3) {
     void * v2;
@@ -1885,42 +1906,42 @@ u32 fn_1_EBE4(struct fn_1_EBE4_Arg0 *arg0, s32 arg1, u32 arg2, f32 arg3) {
     v3 = t0;
     v3 = (s16)v3;
     if (*(s32 *)(v2) == (s32)v3) {
-    *(u32 *)((u8 *)(u32)arg0 + 12) = (*(u32 *)((u8 *)(u32)arg0 + 12) | 0x80000);
+    arg0->unk_C = (arg0->unk_C | 0x80000);
     }
     v1++;
     v2 = (((u8 *)v2 + 4));
     } while (v1 < 26);
     if ((s32)arg2 != 0) {
-    *(u8 *)((u8 *)arg0 + 0) = 6;
-    *(u16 *)((u8 *)arg0 + 18) = 5;
-    *(u16 *)((u8 *)arg0 + 20) = 0;
-    *(u32 *)((u8 *)arg0 + 24) = 0;
-    *(u16 *)((u8 *)arg0 + 16) = 0;
+    arg0->unk_0 = 6;
+    arg0->unk_12 = 5;
+    arg0->unk_14 = 0;
+    arg0->unk_18 = 0;
+    arg0->unk_10 = 0;
     fn_1_10138(arg0);
     } else {
-    *(u8 *)((u8 *)arg0 + 0) = 5;
-    *(u16 *)((u8 *)arg0 + 18) = 2;
-    *(u16 *)((u8 *)arg0 + 20) = 9;
-    *(u32 *)((u8 *)arg0 + 24) = 0;
-    *(u16 *)((u8 *)arg0 + 16) = 0;
+    arg0->unk_0 = 5;
+    arg0->unk_12 = 2;
+    arg0->unk_14 = 9;
+    arg0->unk_18 = 0;
+    arg0->unk_10 = 0;
     }
-    *(u8 *)((u8 *)arg0 + 1) = 0;
-    *(u16 *)((u8 *)arg0 + 100) = 210;
-    *(u16 *)((u8 *)arg0 + 106) = 0;
-    *(u32 *)((u8 *)arg0 + 12) = (*(u32 *)((u8 *)arg0 + 12) & 0xFFDFFFFF);
-    *(f32 *)((u8 *)arg0 + 96) = arg3;
-    *(u16 *)((u8 *)arg0 + 92) = 0;
-    *(EBE4Pair *)((u8 *)arg0 + 0x28) = *(EBE4Pair *)((u8 *)arg0 + 0x1C);
-    *(u32 *)((u8 *)arg0 + 48) = *(u32 *)((u8 *)arg0 + 36);
-    *(u16 *)((u8 *)arg0 + 8) = arg1;
-    *(u16 *)((u8 *)arg0 + 6) = arg1;
+    arg0->unk_1 = 0;
+    arg0->unk_64 = 210;
+    arg0->unk_6A = 0;
+    arg0->unk_C = (arg0->unk_C & 0xFFDFFFFF);
+    arg0->unk_60 = arg3;
+    arg0->unk_5C = 0;
+    arg0->unk_28 = arg0->unk_1C;
+    arg0->unk_30 = arg0->unk_24;
+    arg0->unk_8 = arg1;
+    arg0->unk_6 = arg1;
     lbl_1_bss_17B8 = 0;
     lbl_1_bss_17BC = 0;
     fn_1_8840();
     if (lbl_1_bss_960 == 10 && (s32)arg2 == 0) {
     lbl_1_bss_17AC = 0;
     lbl_1_bss_17C0 = 2;
-    *(u8 *)((u8 *)arg0 + 0) = 0;
+    arg0->unk_0 = 0;
     lbl_1_data_4502 = 42;
     lbl_1_bss_6F243 = 0;
     if ((lbl_1_data_4500) != 42) {
@@ -1935,7 +1956,7 @@ u32 fn_1_EBE4(struct fn_1_EBE4_Arg0 *arg0, s32 arg1, u32 arg2, f32 arg3) {
     t5 = fn_1_F2F34();
     v6 = t5;
     if ((s32)v6 != 0 && (s32)arg2 == 0) {
-    *(u8 *)((u8 *)arg0 + 0) = 0;
+    arg0->unk_0 = 0;
     }
     }
     if (lbl_1_bss_17AC != 0) {
