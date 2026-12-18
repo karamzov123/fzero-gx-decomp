@@ -50,14 +50,6 @@ typedef struct ColchgPanel {
     u8 data[0x64];
 } ColchgPanel;
 
-/* the panel template of lbl_1_rodata_26F8 */
-typedef struct PanelTemplate {
-    u32 words[2];
-    f32 x;
-    f32 y;
-    u32 rest[18];
-} PanelTemplate;
-
 typedef struct CarEntry {
     s16 id;
     u8 pad_2[0x2];
@@ -637,7 +629,7 @@ void colchg_selcar_disp(ColchgCar *cars) {
     char longest[32];
     char text[32];
     char name[32];
-    PanelTemplate panel;
+    FontDrawPacket panel;
     s16 car_id = lbl_9_bss_8->car;
     s16 i;
     s32 max_length;
@@ -666,9 +658,9 @@ void colchg_selcar_disp(ColchgCar *cars) {
         fn_1_4AE0C("\x82\xB1\x82\xCC\x82\xAD\x82\xE9\x82\xDC\x82\xCD\x83J\x83\x89\x81[\x83`\x83" "F\x83\x93\x83W\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\n");
     }
     for (i = 0; i < 2; i++) {
-        panel = (*(const PanelTemplate *)&lbl_1_rodata_26F8);
-        panel.y = 255.0f;
-        panel.x = 0.5f * (480.0f * (i % 2));
+        panel = lbl_1_rodata_26F8;
+        panel.z = 255.0f;
+        panel.y = 0.5f * (480.0f * (i % 2));
         switch (i) {
         case 0:
             fn_1_8D3F8(&lbl_9_bss_14[i], &panel, fn_9_120C, &cars[car_id]);
@@ -692,7 +684,7 @@ static inline s16 colchg_count_colors(ColorEntry *entry) {
 }
 
 void colchg_selmate_disp(ColchgCar *cars) {
-    PanelTemplate panel;
+    FontDrawPacket panel;
     s16 i;
     ColorEntry *entry;
     s16 car_id;
@@ -704,9 +696,9 @@ void colchg_selmate_disp(ColchgCar *cars) {
     fn_1_4AE0C("[ \x83}\x83" "e\x83\x8A\x83" "A\x83\x8B\x83Z\x83\x8C\x83N\x83g ]\n\n%2d(ID%d/%d))\n",
                lbl_9_bss_8->color_id, lbl_9_bss_8->color, colchg_count_colors(entry) - 1);
     for (i = 0; i < 2; i++) {
-        panel = (*(const PanelTemplate *)&lbl_1_rodata_26F8);
-        panel.y = 255.0f;
-        panel.x = 480.0f * (i % 2) * 0.5f;
+        panel = lbl_1_rodata_26F8;
+        panel.z = 255.0f;
+        panel.y = 480.0f * (i % 2) * 0.5f;
         switch (i) {
         case 0:
             fn_1_8D3F8(&lbl_9_bss_14[i], &panel, fn_9_120C, &cars[car_id]);
@@ -721,16 +713,16 @@ void colchg_selmate_disp(ColchgCar *cars) {
 
 /* fzgx:begin colchg_chgcol_disp */
 void colchg_chgcol_disp(ColchgCar *cars) {
-    PanelTemplate panel;
+    FontDrawPacket panel;
     s16 car_id = lbl_9_bss_8->car;
     s16 i;
 
     fn_1_496FC(160.0f, 50.0f);
     fn_1_4AE0C("[ \x83J\x83\x89\x81[\x83`\x83" "F\x83\x93\x83W ]\n");  /* "[ color change ]" */
     for (i = 0; i < 2; i++) {
-        panel = (*(const PanelTemplate *)&lbl_1_rodata_26F8);
-        panel.y = 255.0f;
-        panel.x = 480.0f * (i % 2) * 0.5f;
+        panel = lbl_1_rodata_26F8;
+        panel.z = 255.0f;
+        panel.y = 480.0f * (i % 2) * 0.5f;
         switch (i) {
         case 0:
             fn_1_8D3F8(&lbl_9_bss_14[i], &panel, fn_9_120C, &cars[car_id]);

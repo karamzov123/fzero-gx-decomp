@@ -13,6 +13,8 @@
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
 #include "types.h"
+#include "game/light.h"
+#include "game/hud_source.h"
 #include "psvec_set_xyz.h"
 #include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/globals.h"
@@ -25,25 +27,6 @@
 #include "mathutil_lc.h"
 #include "version.h"
 #include "game/rand.h"
-// lbl_1_bss_84: .bss size 0x18, 2 refs from burner.c
-#ifndef FZGX_TYPEDEF_Obj_1_bss_84_At0
-#define FZGX_TYPEDEF_Obj_1_bss_84_At0
-typedef struct {
-    u32 unk_0;  // 5 loads, 0 stores
-} Obj_1_bss_84_At0;
-#endif
-#ifndef FZGX_TYPEDEF_Obj_1_bss_84
-#define FZGX_TYPEDEF_Obj_1_bss_84
-typedef struct {
-    Obj_1_bss_84_At0 *unk_0;  // 6 loads, 0 stores
-    u32 unk_4;  // 1 loads, 0 stores
-    u32 unk_8;  // 1 loads, 0 stores
-    u32 unk_C;  // 1 loads, 0 stores
-    u32 unk_10;  // 2 loads, 0 stores
-    u32 unk_14;  // 2 loads, 2 stores
-} Obj_1_bss_84;
-#endif
-extern Obj_1_bss_84 lbl_1_bss_84;
 
 /* the background module's per-background name-match rule: type 0 prefix, 1 exact, 2 suffix; a NULL name ends a list */
 typedef struct {
@@ -471,48 +454,48 @@ extern void fn_1_15B520(void);
 extern void fn_1_15B540(void);
 extern s32 fn_1_15B698(u32, void *);
 extern s32 fn_1_15B70C(s32, NameEntry *);
-extern char lbl_1_data_1E968[];
-extern char lbl_1_data_1E974[];
-extern char lbl_1_data_1E980[];
-extern char lbl_1_data_1E98C[];
-extern char lbl_1_data_1E998[];
-extern char lbl_1_data_1E9A4[];
-extern char lbl_1_data_1E9B0[];
-extern char lbl_1_data_1E9BC[];
-extern char lbl_1_data_1E9C8[];
-extern char lbl_1_data_1E9D4[];
-extern char lbl_1_data_1E9E0[];
-extern char lbl_1_data_1E9EC[];
-extern char lbl_1_data_1E9F8[];
-extern char lbl_1_data_1EA04[];
-extern char lbl_1_data_1EA10[];
-extern char lbl_1_data_1EA1C[];
-extern char lbl_1_data_1EA34[];
-extern char lbl_1_data_1EA40[];
-extern char lbl_1_data_1EA4C[];
-extern char lbl_1_data_1EA58[];
-extern char lbl_1_data_1EA64[];
-extern char lbl_1_data_1ED48[];
-extern char lbl_1_data_1ED54[];
-extern char lbl_1_data_1ED60[];
-extern char lbl_1_data_1ED6C[];
-extern char lbl_1_data_1ED78[];
-extern char lbl_1_data_1ED84[];
-extern char lbl_1_data_1ED90[];
-extern char lbl_1_data_1ED9C[];
-extern char lbl_1_data_1EDA8[];
-extern char lbl_1_data_1EDB4[];
-extern char lbl_1_data_1EDC0[];
-extern char lbl_1_data_1EDCC[];
-extern char lbl_1_data_1EDD8[];
-extern char lbl_1_data_1EDE4[];
-extern char lbl_1_data_1EDF0[];
-extern char lbl_1_data_1EDFC[];
-extern char lbl_1_data_1EE08[];
-extern char lbl_1_data_1EE14[];
-extern char lbl_1_data_1EE20[];
-extern char lbl_1_data_1EE2C[];
-extern char lbl_1_data_1EE38[];
+extern LightPair lbl_1_data_1E968;
+extern LightPair lbl_1_data_1E974;
+extern LightPair lbl_1_data_1E980;
+extern LightPair lbl_1_data_1E98C;
+extern LightPair lbl_1_data_1E998;
+extern LightPair lbl_1_data_1E9A4;
+extern LightPair lbl_1_data_1E9B0;
+extern LightPair lbl_1_data_1E9BC;
+extern LightPair lbl_1_data_1E9C8;
+extern LightPair lbl_1_data_1E9D4;
+extern LightPair lbl_1_data_1E9E0;
+extern LightPair lbl_1_data_1E9EC;
+extern LightPair lbl_1_data_1E9F8;
+extern LightPair lbl_1_data_1EA04;
+extern LightPair lbl_1_data_1EA10;
+extern LightPair lbl_1_data_1EA1C;
+extern LightPair lbl_1_data_1EA34;
+extern LightPair lbl_1_data_1EA40;
+extern LightPair lbl_1_data_1EA4C;
+extern LightPair lbl_1_data_1EA58;
+extern LightPair lbl_1_data_1EA64;
+extern LightPair lbl_1_data_1ED48;
+extern LightPair lbl_1_data_1ED54;
+extern LightPair lbl_1_data_1ED60;
+extern LightPair lbl_1_data_1ED6C;
+extern LightPair lbl_1_data_1ED78;
+extern LightPair lbl_1_data_1ED84;
+extern LightPair lbl_1_data_1ED90;
+extern LightPair lbl_1_data_1ED9C;
+extern LightPair lbl_1_data_1EDA8;
+extern LightPair lbl_1_data_1EDB4;
+extern LightPair lbl_1_data_1EDC0;
+extern LightPair lbl_1_data_1EDCC;
+extern LightPair lbl_1_data_1EDD8;
+extern LightPair lbl_1_data_1EDE4;
+extern LightPair lbl_1_data_1EDF0;
+extern LightPair lbl_1_data_1EDFC;
+extern LightPair lbl_1_data_1EE08;
+extern LightPair lbl_1_data_1EE14;
+extern LightPair lbl_1_data_1EE20;
+extern LightPair lbl_1_data_1EE2C;
+extern LightPair lbl_1_data_1EE38;
 
 static BackgroundNameRule lbl_1_data_2A10C[] = {
     {1, "OCE_LIGHTMAP_A"},
@@ -701,51 +684,51 @@ BackgroundColor lbl_1_data_2A884[21] = {
     {0x00, 0x00, 0x00, 0xFF},
     {0x00, 0x00, 0x00, 0xFF},
 };
-char *lbl_1_data_2A8D8[21] = {
-    lbl_1_data_1E968,
-    lbl_1_data_1E974,
-    lbl_1_data_1E980,
-    lbl_1_data_1E98C,
-    lbl_1_data_1E998,
-    lbl_1_data_1E9A4,
-    lbl_1_data_1E9B0,
-    lbl_1_data_1E9BC,
-    lbl_1_data_1E9C8,
-    lbl_1_data_1E9D4,
-    lbl_1_data_1E9E0,
-    lbl_1_data_1E9EC,
-    lbl_1_data_1E9F8,
-    lbl_1_data_1EA04,
-    lbl_1_data_1EA10,
-    lbl_1_data_1EA1C,
-    lbl_1_data_1EA34,
-    lbl_1_data_1EA40,
-    lbl_1_data_1EA4C,
-    lbl_1_data_1EA58,
-    lbl_1_data_1EA64,
+LightPair *lbl_1_data_2A8D8[21] = {
+    &lbl_1_data_1E968,
+    &lbl_1_data_1E974,
+    &lbl_1_data_1E980,
+    &lbl_1_data_1E98C,
+    &lbl_1_data_1E998,
+    &lbl_1_data_1E9A4,
+    &lbl_1_data_1E9B0,
+    &lbl_1_data_1E9BC,
+    &lbl_1_data_1E9C8,
+    &lbl_1_data_1E9D4,
+    &lbl_1_data_1E9E0,
+    &lbl_1_data_1E9EC,
+    &lbl_1_data_1E9F8,
+    &lbl_1_data_1EA04,
+    &lbl_1_data_1EA10,
+    &lbl_1_data_1EA1C,
+    &lbl_1_data_1EA34,
+    &lbl_1_data_1EA40,
+    &lbl_1_data_1EA4C,
+    &lbl_1_data_1EA58,
+    &lbl_1_data_1EA64,
 };
-char *lbl_1_data_2A92C[21] = {
-    lbl_1_data_1ED48,
-    lbl_1_data_1ED54,
-    lbl_1_data_1ED60,
-    lbl_1_data_1ED6C,
-    lbl_1_data_1ED78,
-    lbl_1_data_1ED84,
-    lbl_1_data_1ED90,
-    lbl_1_data_1ED9C,
-    lbl_1_data_1EDA8,
-    lbl_1_data_1EDB4,
-    lbl_1_data_1EDC0,
-    lbl_1_data_1EDCC,
-    lbl_1_data_1EDD8,
-    lbl_1_data_1EDE4,
-    lbl_1_data_1EDF0,
-    lbl_1_data_1EDFC,
-    lbl_1_data_1EE08,
-    lbl_1_data_1EE14,
-    lbl_1_data_1EE20,
-    lbl_1_data_1EE2C,
-    lbl_1_data_1EE38,
+LightPair *lbl_1_data_2A92C[21] = {
+    &lbl_1_data_1ED48,
+    &lbl_1_data_1ED54,
+    &lbl_1_data_1ED60,
+    &lbl_1_data_1ED6C,
+    &lbl_1_data_1ED78,
+    &lbl_1_data_1ED84,
+    &lbl_1_data_1ED90,
+    &lbl_1_data_1ED9C,
+    &lbl_1_data_1EDA8,
+    &lbl_1_data_1EDB4,
+    &lbl_1_data_1EDC0,
+    &lbl_1_data_1EDCC,
+    &lbl_1_data_1EDD8,
+    &lbl_1_data_1EDE4,
+    &lbl_1_data_1EDF0,
+    &lbl_1_data_1EDFC,
+    &lbl_1_data_1EE08,
+    &lbl_1_data_1EE14,
+    &lbl_1_data_1EE20,
+    &lbl_1_data_1EE2C,
+    &lbl_1_data_1EE38,
 };
 char *lbl_1_data_2AA24[22] = {
     "NULL",
@@ -1301,7 +1284,7 @@ void fn_1_9A1E8(void)
     lbl_1_data_2A7E0.unk_9C = 0.0f;
     mode = lbl_1_bss_960;
     if (mode == 9 && lbl_1_bss_84.unk_14 != 0) {
-        lbl_1_data_2A7E0.unk_9C = *(f32 *)lbl_1_bss_84.unk_14;
+        lbl_1_data_2A7E0.unk_9C = *lbl_1_bss_84.unk_14;
         lbl_1_bss_84.unk_14 = 0;
     }
     lbl_1_data_2A7E0.unk_A0 = 0xF00;
@@ -1817,7 +1800,7 @@ void fn_1_9AF80(fn_1_9AF80_Obj *obj, s32 count, s32 reset) {
         t /= 60.0f;
         if (obj->mode & 0x80) {
             if (lbl_1_bss_960 == 9 && lbl_1_bss_84.unk_14 != 0) {
-                lbl_1_data_2A7E0.unk_9C -= *(f32 *)lbl_1_bss_84.unk_14;
+                lbl_1_data_2A7E0.unk_9C -= *lbl_1_bss_84.unk_14;
                 lbl_1_bss_84.unk_14 = 0;
             }
             t -= lbl_1_data_2A7E0.unk_9C;

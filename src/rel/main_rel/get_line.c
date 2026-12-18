@@ -41,7 +41,7 @@ typedef struct GetLineObj {
     LineEntry *line;
 } GetLineObj;
 
-extern f32 lbl_1_bss_7AC88[2];
+extern f32 lbl_1_bss_7AC88;
 extern f32 lbl_1_bss_7AC9C;
 
 extern f32 fn_1_20258(LineEntry *, f32 *);
@@ -148,7 +148,7 @@ u32 fn_1_1071E8(u8 *arg0,u32 arg1,void *arg2,void *arg3,void *arg4) {
  f32 pos,sign,width,half;
  f32 (*m)[4]=(void*)LC_BASE;
  u32 t0;
- t0=fn_1_214C4(&loc_8,0,arg1*lbl_1_bss_7AC88[0]);
+ t0=fn_1_214C4(&loc_8,0,arg1*lbl_1_bss_7AC88);
  fn_1_17920(t0,0,loc_8);
  v1=*(s32*)(arg0+28);
  if(v1==1) v2=0;

@@ -1,3 +1,4 @@
+#include "game/machine_record.h"
 #include "types.h"
 #include "game/race_select.h"
 #include "dol/mem_util.h"
@@ -19,12 +20,6 @@ typedef struct {
 
 #define CELL_HIDDEN 0x80000000
 #define CELL_LOCKED 0x40000000
-
-typedef struct {
-    u32 flags;
-    u8 pad_4[0x81A4];
-    u32 colors[1][2]; /* 0x81A8 */
-} MenuColorData;
 
 typedef struct {
     u8 pad_0[4];
@@ -73,11 +68,11 @@ int fn_1_151AF0(void *arg0, int mode, void *arg2, void *arg3, void *arg4, void *
     return 1;
 }
 
-MenuColorData *lbl_1_bss_8ED88;
+MachineRecord *lbl_1_bss_8ED88;
 s16 lbl_1_bss_8ED8C;
 s16 lbl_1_bss_8ED8E;
 
-void fn_1_151BDC(MenuColorData *data) {
+void fn_1_151BDC(MachineRecord *data) {
     lbl_1_bss_8ED88 = data;
 }
 
@@ -180,7 +175,7 @@ static inline void color_scale(GXColor *c, f32 k) {
 }
 
 void fn_1_151C9C(MenuModel *model) {
-    MenuColorData *data;
+    MachineRecord *data;
     s16 idx;
     s16 i;
     u32 color;
@@ -193,7 +188,7 @@ void fn_1_151C9C(MenuModel *model) {
         if (data == NULL || (data->flags & 0x80000000) == 0 || (data->flags & 0x40000000) == 0) {
             color = fn_1_151BE8(lbl_1_bss_8ED8E, i);
         } else {
-            color = data->colors[idx][i];
+            color = data->parts[idx].colors[i];
         }
         mat = model->mat;
         if (mat->id == (u8)color) {

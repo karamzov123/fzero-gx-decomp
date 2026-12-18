@@ -1,5 +1,6 @@
 #include "types.h"
 #include "dolphin/gx/GXFunc.h"
+#include "game/machine_record.h"
 #include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
@@ -14,36 +15,8 @@ typedef struct {
 } CasColor;
 
 typedef struct {
-    f32 x, y, z;
-} CasVec;
-
-typedef struct {
     f32 m[12];
 } CasMtx;
-
-/* A source entry's texture descriptor (at +0x20 of each 0x2060-byte entry). */
-typedef struct {
-    s16 mode;            /* 0x0 */
-    u8 pad_2[2];
-    u32 flags;           /* 0x4 */
-    s16 rot_x;           /* 0x8 */
-    s16 rot_y;           /* 0xA */
-    u8 pad_C[4];
-    f32 unk_10;          /* 0x10 */
-    f32 unk_14;          /* 0x14 */
-    u8 pad_18[0x10];
-    CasVec eye;          /* 0x28 */
-    CasVec target;       /* 0x34 */
-    f32 unk_40;          /* 0x40 */
-    f32 unk_44;          /* 0x44 */
-    u8 pad_48[0x18];
-    u8 image[0x1FE0];    /* 0x60 */
-} CasTex;
-
-typedef struct {
-    u8 pad_0[0x20];
-    CasTex tex;          /* 0x20 */
-} CasSrc;                /* 0x2060 bytes */
 
 /* One shadow-texture view (0x4100 bytes). */
 typedef struct {
@@ -58,7 +31,7 @@ typedef struct {
     f32 unk_40E4;
     f32 unk_40E8;
     void *obj;           /* 0x40EC */
-    CasTex *tex;         /* 0x40F0 */
+    MachineEmblem *tex;         /* 0x40F0 */
     void *sel;           /* 0x40F4 */
     u8 pad_40F8[8];
 } CasView;
@@ -111,7 +84,7 @@ extern void fn_80007C2C(void);
 extern void C_MTXLightFrustum(f32 *out, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9);
 extern void GXCopyTex(void *, u8);
 extern u32 GXSetTevColor(u32, void *);
-extern void fn_8006F1F0(CasVec *, CasVec *, CasVec *);
+extern void fn_8006F1F0(Vec3 *, Vec3 *, Vec3 *);
 extern void fn_80072270(void *);
 extern void fn_800736C0(u32, void *);
 extern void fn_800737E4(void *, s32);
@@ -146,7 +119,7 @@ void fn_1_FC60C(void);
 void fn_1_FC760(CasManager *arg0, CasView *arg1);
 void fn_1_FCA10(void);
 int fn_1_FCF50(void);
-void fn_1_FD3A8(CasTex *arg0, f32 arg1);
+void fn_1_FD3A8(MachineEmblem *arg0, f32 arg1);
 
 void fn_1_FC414(void *arg0, int arg1) {
     u32 size;
@@ -301,7 +274,7 @@ void fn_1_FCA10(void) {
 
     lbl_8006DAEC();
     {
-        CasVec trans = {0.0f, 0.0f, 0.0f};
+        Vec3 trans = {0.0f, 0.0f, 0.0f};
         lbl_8006DBAC(&CAS_VIEW->unk_A0);
         lbl_8006E14C(-1.0f);
 
@@ -484,7 +457,7 @@ void fn_1_FD1D4(CasManager *arg0, CasView *arg1) {
     lbl_8006DB74(local);
     if (persistent->tex != 0 && (persistent->tex->flags & ~0x7fffffffU) != 0) {
         result = fn_1_563B8(fn_1_FCF50);
-        mode = persistent->tex->mode;
+        mode = persistent->tex->part;
         if (mode == 0) {
             fn_1_7EB8C(value, 1.0f);
         } else {
@@ -507,7 +480,7 @@ void fn_1_FD27C(CasManager *arg0, CasView *arg1) {
     lbl_8006DB74(local);
     if (persistent->tex != 0 && (persistent->tex->flags & ~0x7fffffffU) != 0) {
         result = fn_1_563B8(fn_1_FCF50);
-        mode = persistent->tex->mode;
+        mode = persistent->tex->part;
         if (mode == 0) {
             fn_1_7EB8C(value, 1.0f);
         } else {
@@ -545,14 +518,14 @@ int fn_1_FD324(void *arg0) {
     return 1;
 }
 
-void fn_1_FD388(CasTex *arg0, f32 arg1) {
+void fn_1_FD388(MachineEmblem *arg0, f32 arg1) {
     fn_1_FD3A8(arg0, arg1);
 }
 
 #include "dolphin/GXVert.h"
 
-static inline void cas_up_vector(CasVec *up) {
-    CasVec v = {0.0f, 1.0f, 0.0f};
+static inline void cas_up_vector(Vec3 *up) {
+    Vec3 v = {0.0f, 1.0f, 0.0f};
 
     *up = v;
 }
@@ -564,7 +537,7 @@ static inline f32 cas_depth(f32 t) {
     return lbl_1_bss_850D4 + m;
 }
 
-void fn_1_FD3A8(CasTex *arg0, f32 arg1) {
+void fn_1_FD3A8(MachineEmblem *arg0, f32 arg1) {
     f32 v9;
     f32 v0;
     f32 v1;
@@ -635,15 +608,15 @@ typedef struct {
     s16 unk_3BA;
 } CasObj;
 
-int fn_1_FD844(CasSrc *src, CasManager *ctx) {
+int fn_1_FD844(MachineRecord *src, CasManager *ctx) {
     u8 i;
     u32 table;
     u8 j;
     CasObj *obj;
     u32 off;
     u8 *texobj;
-    CasVec target;
-    CasVec eye;
+    Vec3 target;
+    Vec3 eye;
 
     obj = ctx->obj;
     if (src == NULL) {
@@ -674,23 +647,23 @@ int fn_1_FD844(CasSrc *src, CasManager *ctx) {
     }
 
     for (i = 0; i < ctx->count; i++) {
-        if (!(src[i].tex.flags & 0x80000000)) {
+        if (!(src->emblems[i].flags & 0x80000000)) {
             ctx->views[i].tex = 0;
         } else {
-            CasVec up;
+            Vec3 up;
             ctx->views[i].obj = ctx->obj;
             cas_up_vector(&up);
-            eye = src[i].tex.eye;
-            target = src[i].tex.target;
+            eye = src->emblems[i].view.eye;
+            target = src->emblems[i].view.target;
             lbl_1_bss_850D4 = 2.0f;
             lbl_1_bss_850D8 = 8.0f;
-            ctx->views[i].tex = &src[i].tex;
-            ctx->views[i].sel = (u8 *)src + (src[i].tex.mode << 3) + 0x81A4;
+            ctx->views[i].tex = &src->emblems[i];
+            ctx->views[i].sel = &src->parts[src->emblems[i].part];
             ctx->views[i].unk_40E4 = ctx->views[i].tex->unk_40;
             ctx->views[i].unk_40E8 = ctx->views[i].tex->unk_44;
             fn_8006F1F0(&eye, &up, &target);
-            mathutil_mtxA_rotate_x(ctx->views[i].tex->rot_x);
-            mathutil_mtxA_rotate_y(ctx->views[i].tex->rot_y);
+            mathutil_mtxA_rotate_x(ctx->views[i].tex->rot.x);
+            mathutil_mtxA_rotate_y(ctx->views[i].tex->rot.y);
             lbl_8006DB74(&ctx->views[i].unk_A0);
             texobj = ctx->views[i].texobj2;
             GXInitTexObj(texobj, ctx->views[i].tex->image, 0x40, 0x40, 5, 0, 0, 0);
@@ -699,7 +672,7 @@ int fn_1_FD844(CasSrc *src, CasManager *ctx) {
     }
 
     for (i = 0; i < ctx->count; i++) {
-        CasTex *tex;
+        MachineEmblem *tex;
         if (ctx->render == 0) {
             break;
         }
@@ -978,7 +951,7 @@ s16 mode;
 s16 saved;
 f32 alpha;
 lbl_8006DB74(inner);
-obj = ref->obj; saved = obj->unk_3BA; if (saved == 3) { obj->unk_3BA = 2; } if (ctx->tex != ((void *)0)) { mode = ctx->tex->mode; alpha = (obj->unk_32C == 0) ? 0.5f : 1.0f; prev = fn_1_563B8(fn_1_FCF50); fn_1_566EC(1, 0xff); if (mode == 0) { fn_1_7EB8C(obj, alpha); } else if (obj->unk_390 & 0x4000000) { fn_1_7F20C(obj, mode, alpha); } else { fn_1_7F1E8(obj, mode, alpha); } fn_1_566EC(0, 0); fn_1_563B8(prev); obj->unk_3BA = saved; } ;
+obj = ref->obj; saved = obj->unk_3BA; if (saved == 3) { obj->unk_3BA = 2; } if (ctx->tex != ((void *)0)) { mode = ctx->tex->part; alpha = (obj->unk_32C == 0) ? 0.5f : 1.0f; prev = fn_1_563B8(fn_1_FCF50); fn_1_566EC(1, 0xff); if (mode == 0) { fn_1_7EB8C(obj, alpha); } else if (obj->unk_390 & 0x4000000) { fn_1_7F20C(obj, mode, alpha); } else { fn_1_7F1E8(obj, mode, alpha); } fn_1_566EC(0, 0); fn_1_563B8(prev); obj->unk_3BA = saved; } ;
 lbl_8006DBAC(inner);
 }
 static inline void cas_draw_nested(CasManager *ref, CasView *ctx) {
@@ -995,7 +968,7 @@ void *prev;
 s16 mode;
 s16 saved;
 f32 alpha;
-obj = ref->obj; saved = obj->unk_3BA; if (saved == 3) { obj->unk_3BA = 2; } if (ctx->tex != ((void *)0)) { mode = ctx->tex->mode; alpha = (obj->unk_32C == 0) ? 0.5f : 1.0f; prev = fn_1_563B8(fn_1_FCF50); fn_1_566EC(1, 0xff); if (mode == 0) { fn_1_7EB8C(obj, alpha); } else if (obj->unk_390 & 0x4000000) { fn_1_7F230(obj, mode, alpha); } else { fn_1_7F1E8(obj, mode, alpha); } fn_1_566EC(0, 0); fn_1_563B8(prev); obj->unk_3BA = saved; } ;
+obj = ref->obj; saved = obj->unk_3BA; if (saved == 3) { obj->unk_3BA = 2; } if (ctx->tex != ((void *)0)) { mode = ctx->tex->part; alpha = (obj->unk_32C == 0) ? 0.5f : 1.0f; prev = fn_1_563B8(fn_1_FCF50); fn_1_566EC(1, 0xff); if (mode == 0) { fn_1_7EB8C(obj, alpha); } else if (obj->unk_390 & 0x4000000) { fn_1_7F230(obj, mode, alpha); } else { fn_1_7F1E8(obj, mode, alpha); } fn_1_566EC(0, 0); fn_1_563B8(prev); obj->unk_3BA = saved; } ;
 }
 static inline void cas_draw_single(CasManager *ref, CasView *ctx) {
 u8 buf[0x30];
@@ -1003,7 +976,7 @@ void *res;
 s16 kind;
 res = ((void *)0) ;
 lbl_8006DB74(buf);
-kind = ctx->tex->mode;
+kind = ctx->tex->part;
 if (kind != 0) {
 if (kind == 1) {
 res = fn_1_14DD68(lbl_1_bss_850CC + lbl_1_bss_850C8->unk_0 * 0xa20);
@@ -1031,16 +1004,16 @@ return;
 a = tbl[0].unk_0;
 b = sel[0].unk_0;
 if (a == b && tbl[1].unk_0 == sel[1].unk_0 && tbl[2].unk_0 == sel[2].unk_0 && lbl_1_bss_850C4 == 0) {
-if (lbl_1_bss_850C5 == ctx->tex->mode) {
+if (lbl_1_bss_850C5 == ctx->tex->part) {
 cas_draw_nested(ref, ctx);
 }
 } else if (lbl_1_bss_850C4 != 0) {
-idx = ctx->tex->mode;
+idx = ctx->tex->part;
 if (tbl[idx].unk_0 == sel[idx].unk_0) {
 cas_draw_single(ref, ctx);
 }
 } else {
-idx = ctx->tex->mode;
+idx = ctx->tex->part;
 if (lbl_1_bss_850C5 == idx && tbl[idx].unk_0 == sel[idx].unk_0) {
 if (a != b) {
 cas_draw_single(ref, ctx);
@@ -1061,9 +1034,9 @@ void fn_1_FE5C4(u8 arg0, u32 arg1, u32 arg2, u8 arg3) {
 
 /* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.
  * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x7660..0x7688 in retail order (strip_allow.txt). */
-static void bg_cas_c_stripped_1(CasVec *v, f32 *f, u32 n) {
-    CasVec a = {0.0f, 0.0f, 5.0f};
-    CasVec b = {0.0f, 0.0f, 0.0f};
+static void bg_cas_c_stripped_1(Vec3 *v, f32 *f, u32 n) {
+    Vec3 a = {0.0f, 0.0f, 5.0f};
+    Vec3 b = {0.0f, 0.0f, 0.0f};
 
     v[0] = a;
     v[1] = b;
@@ -1074,10 +1047,10 @@ static void bg_cas_c_stripped_1(CasVec *v, f32 *f, u32 n) {
 
 /* LOST CODE (docs/LOST_CODE.md): the function that used this colour and vector is gone. Nothing shows what it did.
  * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x7688..0x76A8 in retail order (strip_allow.txt). */
-static void bg_cas_c_stripped_2(CasColor *c, CasVec *v) {
+static void bg_cas_c_stripped_2(CasColor *c, Vec3 *v) {
     CasColor white = {0xFF, 0xFF, 0xFF, 0xFF};
-    CasVec a = {0.0f, 0.0f, 0.0f};
-    CasVec b = {0.0f, 0.0f, 0.0f};
+    Vec3 a = {0.0f, 0.0f, 0.0f};
+    Vec3 b = {0.0f, 0.0f, 0.0f};
     CasColor black = {0, 0, 0, 0};
 
     c[0] = white;

@@ -885,7 +885,7 @@ void fn_8_EFA4(void) {
             }
 #endif
         } else {
-            fn_1_1380F0(lbl_1_data_418D4[lbl_801A66B4]);
+            fn_1_1380F0((void *)lbl_1_data_418D4[lbl_801A66B4]);
         }
         fn_1_13ABA8(VERSION_SELECT(0x18000000U, 0x14000000U, 0x18000000U));
         packet = lbl_1_rodata_26F8;

@@ -1,3 +1,4 @@
+#include "game/fog_channel.h"
 #include "dol/av_model_archive.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/camera_view.h"
@@ -37,7 +38,6 @@ extern u32 lbl_801A63C0;
 #include "game/game_main.h"
 #include "mathutil_data.h"
 extern u8 lbl_1_bss_3BC0[32];
-extern u8 lbl_1_bss_6D620[0x78];
 
 extern f32 lbl_8006D188(s32 angle);
 /* SMB1 mathutil_vec_normalize_len (DOL mathutil asm) */
@@ -658,46 +658,34 @@ void fn_1_D47D8(void *state, s32 index) {
 }
 
 typedef struct {
-    s8 state;
-    u8 pad[3];
-    f32 value;
-    f32 field_8;
-    u8 field_c;
-    u8 field_d;
-    u8 field_e;
-    u8 pad_f;
-    u8 pad_10[8];
-} D47F0Entry;
-
-typedef struct {
     u8 pad_0[0xC040];
     f32 level;
     u8 pad_C044[0x273C];
-    D47F0Entry saved[1];
+    FogChannel saved[1];
 } D47F0State;
 
 void fn_1_D47F0(void *base, u32 index) {
     D47F0State *state = base;
     u8 temp[0x18];
     u32 result;
-    D47F0Entry *entry = (D47F0Entry *)lbl_1_bss_6D620 + index;
-    D47F0Entry *cached = &state->saved[index];
+    FogChannel *entry = &lbl_1_bss_6D620[index];
+    FogChannel *cached = &state->saved[index];
 
     fn_1_681C(index, temp);
     result = fn_1_1FB80(temp, 1);
     if (state->level > 0.0f && !(result & 1)) {
-        if (cached->state == -1) {
+        if (cached->key.type == -1) {
             *cached = *entry;
         }
-        entry->state = 4;
-        entry->value = 0.0f;
-        entry->field_8 = 3000.0f * (1.0f - state->level) + 100.0f * state->level;
-        entry->field_c = 0x17;
-        entry->field_d = 0x1a;
-        entry->field_e = 0x1d;
-    } else if (cached->state != -1) {
+        entry->key.type = 4;
+        entry->key.start = 0.0f;
+        entry->key.end = 3000.0f * (1.0f - state->level) + 100.0f * state->level;
+        entry->key.r = 0x17;
+        entry->key.g = 0x1a;
+        entry->key.b = 0x1d;
+    } else if (cached->key.type != -1) {
         *entry = *cached;
-        cached->state = -1;
+        cached->key.type = -1;
     }
 }
 

@@ -1,21 +1,9 @@
 #include "types.h"
+#include "game/fog_channel.h"
 #include "rel/main_rel/camera_view.h"
 #include "dol/gxutil.h"
 
 /* car_test_b.c: course fog state update (main.rel, one translation unit) */
-
-typedef struct FogEntry {
-    s8 type;
-    u8 pad_1[3];
-    f32 start;
-    f32 end;
-    u8 r;
-    u8 g;
-    u8 b;
-    s8 enabled;
-    s32 unk_10;
-    s32 unk_14;
-} FogEntry;
 
 typedef struct FogState {
     s8 type;
@@ -37,7 +25,6 @@ typedef struct FogColor {
 } FogColor;
 
 extern u32 lbl_1_bss_3BE0;
-extern FogEntry lbl_1_bss_6D620[13];
 
 extern void fn_1_5634C(u32);
 extern void fn_1_5635C(s32, f32, f32);
@@ -52,13 +39,13 @@ FogState lbl_1_bss_6D7F4;
 void fn_1_7E8F4(void) {
     lbl_1_bss_6D7F0 = 0;
     if (lbl_1_bss_3BE0 != 0) {
-        lbl_1_bss_6D7F4.enabled = (lbl_1_bss_6D620[0].enabled != 0 || lbl_1_bss_6D620[0].unk_10 < 0x20) != 0;
-        lbl_1_bss_6D7F4.type = lbl_1_bss_6D620[0].type;
-        lbl_1_bss_6D7F4.start = lbl_1_bss_6D620[0].start;
-        lbl_1_bss_6D7F4.end = lbl_1_bss_6D620[0].end;
-        lbl_1_bss_6D7F4.r = lbl_1_bss_6D620[0].r;
-        lbl_1_bss_6D7F4.g = lbl_1_bss_6D620[0].g;
-        lbl_1_bss_6D7F4.b = lbl_1_bss_6D620[0].b;
+        lbl_1_bss_6D7F4.enabled = (lbl_1_bss_6D620[0].key.enabled != 0 || lbl_1_bss_6D620[0].key.unk_10 < 0x20) != 0;
+        lbl_1_bss_6D7F4.type = lbl_1_bss_6D620[0].key.type;
+        lbl_1_bss_6D7F4.start = lbl_1_bss_6D620[0].key.start;
+        lbl_1_bss_6D7F4.end = lbl_1_bss_6D620[0].key.end;
+        lbl_1_bss_6D7F4.r = lbl_1_bss_6D620[0].key.r;
+        lbl_1_bss_6D7F4.g = lbl_1_bss_6D620[0].key.g;
+        lbl_1_bss_6D7F4.b = lbl_1_bss_6D620[0].key.b;
     } else {
         lbl_1_bss_6D7F4.enabled = 0;
         lbl_1_bss_6D7F4.type = 5;
@@ -74,13 +61,13 @@ void FogMain(void) {
     if (lbl_1_bss_3BE0 != 0 && (s8)lbl_1_bss_6D7F0 == 0) {
         u32 idx = fn_1_5910();
 
-        lbl_1_bss_6D7F4.enabled = (lbl_1_bss_6D620[idx].enabled != 0 || lbl_1_bss_6D620[idx].unk_10 < 0x20) != 0;
-        lbl_1_bss_6D7F4.type = lbl_1_bss_6D620[idx].type;
-        lbl_1_bss_6D7F4.start = lbl_1_bss_6D620[idx].start;
-        lbl_1_bss_6D7F4.end = lbl_1_bss_6D620[idx].end;
-        lbl_1_bss_6D7F4.r = lbl_1_bss_6D620[idx].r;
-        lbl_1_bss_6D7F4.g = lbl_1_bss_6D620[idx].g;
-        lbl_1_bss_6D7F4.b = lbl_1_bss_6D620[idx].b;
+        lbl_1_bss_6D7F4.enabled = (lbl_1_bss_6D620[idx].key.enabled != 0 || lbl_1_bss_6D620[idx].key.unk_10 < 0x20) != 0;
+        lbl_1_bss_6D7F4.type = lbl_1_bss_6D620[idx].key.type;
+        lbl_1_bss_6D7F4.start = lbl_1_bss_6D620[idx].key.start;
+        lbl_1_bss_6D7F4.end = lbl_1_bss_6D620[idx].key.end;
+        lbl_1_bss_6D7F4.r = lbl_1_bss_6D620[idx].key.r;
+        lbl_1_bss_6D7F4.g = lbl_1_bss_6D620[idx].key.g;
+        lbl_1_bss_6D7F4.b = lbl_1_bss_6D620[idx].key.b;
     }
 
     fn_1_5634C(lbl_1_bss_6D7F4.enabled);

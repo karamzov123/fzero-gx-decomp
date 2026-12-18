@@ -418,9 +418,9 @@ void fn_1_4FFC(void) {
         fn_1_3EF14((u32 *)value);
         result = *(u32 *)value;
         if ((result & 0x2) != 0) {
-            lbl_1_bss_7EFD8.unk_19 = 1;
+            lbl_1_bss_7EFD8.playing = 1;
         } else {
-            lbl_1_bss_7EFD8.unk_19 = 0;
+            lbl_1_bss_7EFD8.playing = 0;
         }
     }
 }

@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_GAME_H
 
 #include "types.h"
+#include "game/race_result.h"
 #include "game/sound_streams.h"
 #include "game/pad.h"
 #include "rel/main_rel/globals.h"
@@ -59,7 +60,7 @@ extern Obj_1_bss_25CA4 lbl_1_bss_25CA4;
 extern u8 lbl_1_data_5B7C;
 
 // lbl_1_data_1A2B4: .data size 0xB0, 4 refs from game.c
-extern u8 lbl_1_data_1A2B4[0xB0];
+extern u32 lbl_1_data_1A2B4[44];
 
 // lbl_1_bss_3820C: .bss size 0x1, 4 refs from game.c
 extern u8 lbl_1_bss_3820C;
@@ -84,15 +85,7 @@ extern GamePad lbl_1_bss_D58;
 extern u32 lbl_1_bss_26C64;
 
 // lbl_1_bss_8B5F4: .bss size 0x20, 2 refs from game.c
-typedef struct {
-    u8 pad_0[0x4];
-    u32 unk_4;  // 2 loads, 0 stores
-    u8 pad_8[0x8];
-    u32 unk_10;  // 0 loads, 1 stores
-    u32 unk_14;  // 1 loads, 0 stores
-    u8 pad_18[0x8];
-} Obj_1_bss_8B5F4;
-extern Obj_1_bss_8B5F4 lbl_1_bss_8B5F4;
+extern u32 lbl_1_bss_8B5F4[8];
 
 // lbl_1_bss_5104: .bss size 0x34, 2 refs from game.c
 typedef struct {
@@ -178,34 +171,7 @@ extern u16 lbl_1_bss_53F4;
 extern s16 lbl_1_bss_962;
 
 // lbl_1_bss_5138: .bss size 0x104, 2 refs from game.c
-#ifndef FZGX_TYPEDEF_Obj_1_bss_5138
-#define FZGX_TYPEDEF_Obj_1_bss_5138
-typedef struct {
-    u16 unk_0;  // 1 loads, 2 stores
-    u8 unk_2;  // 4 loads, 3 stores
-    u8 unk_3;  // 3 loads, 2 stores
-    u8 pad_4[0x4];
-    u16 unk_8;  // 0 loads, 2 stores
-    u8 pad_A[0x6];
-    u16 unk_10;  // 0 loads, 1 stores
-    u16 unk_12;  // 0 loads, 1 stores
-    u8 pad_14[0x8];
-    f32 unk_1C;  // 0 loads, 1 stores
-    u8 unk_20;  // 0 loads, 1 stores
-    u8 pad_21[0xBF];
-    u8 unk_E0;  // 1 loads, 2 stores
-    u8 unk_E1;  // 0 loads, 10 stores
-    u8 unk_E2;  // 1 loads, 3 stores
-    u8 unk_E3;  // 1 loads, 1 stores
-    u8 unk_E4;  // 5 loads, 3 stores
-    u8 unk_E5;  // 2 loads, 1 stores
-    u8 unk_E6;  // 0 loads, 1 stores
-    u8 pad_E7[0x4];
-    u8 unk_EB;  // 2 loads, 2 stores
-    u8 pad_EC[0x18];
-} Obj_1_bss_5138;
-#endif
-extern Obj_1_bss_5138 lbl_1_bss_5138;
+extern TicketMessage lbl_1_bss_5138;
 
 // lbl_1_data_6608: .data size 0xF, 2 refs from game.c (own data block)
 extern u8 lbl_1_data_6608[0xF];

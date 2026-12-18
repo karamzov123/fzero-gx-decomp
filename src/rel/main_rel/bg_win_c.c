@@ -30,33 +30,13 @@ typedef struct {
     f32 unk_30;
 } BgWinPlayer;
 
-typedef struct {
-    u8 unk_0;
-    u8 pad_1[0x2D];
-} Obj_1_bss_26B1E;
 
 extern u8 lbl_1_bss_26B18;
 extern u8 lbl_1_bss_26B19;
 extern u8 lbl_1_bss_26B1A;
-extern Obj_1_bss_26B1E lbl_1_bss_26B1E;
+extern u8 lbl_1_bss_26B1E;
 extern u16 lbl_1_bss_50EC[10];
 
-typedef struct {
-    u32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    f32 unk_18;
-    f32 unk_1C;
-    f32 unk_20;
-    f32 unk_24;
-    f32 unk_28;
-    f32 unk_2C;
-    u32 unk_30;
-    u32 unk_34[9];
-} WinPacket;
 typedef struct { u8 m, s; u16 ms; u8 pad[0x14]; u16 valid; } Time;
 struct fn_1_15EC40_Arg0 {
     u8 unk_0;
@@ -66,17 +46,11 @@ struct fn_1_15EC40_Arg0 {
     u8 pad_A[2];
     u32 unk_C;
 };
-typedef struct {
-    u8 pad_0[0x54];
-    f32 unk_54;
-} fn_1_15C4EC_Arg;
 typedef struct { s32 x,y,w,h; } Strip;
 typedef struct { Strip strips[6]; } Strips;
 typedef struct { u8 pad[4]; s16 index; } Player;
 typedef struct { u8 pad[0x24]; u32 times[4]; } PlayerRecord;
 typedef struct { u32 words[14]; } Rank;
-typedef void (*VertexCallback)(const FontDrawPacket *, FontVertex *);
-struct fn_1_15E7F4_Copy88 { u32 a[22]; };
 typedef s32 (*fn_1_15C36C_F_fn_1_5910)(void);
 typedef void (*fn_1_15C36C_F_fn_80038F10)(f32 *values);
 typedef void (*fn_1_15C36C_F_fn_1_15DFD4)(s32 index, u32 mask);
@@ -153,14 +127,14 @@ void GameResultDisp(void) {
     *(output + ((4) * (index)) + 2) = (*((2) + (values)));
     *(output + ((4) * (index)) + 3) = (*((3) + (values)));
 
-    flags = lbl_1_bss_26B1E.unk_0 |
+    flags = lbl_1_bss_26B1E |
             lbl_1_bss_26B19 |
             lbl_1_bss_26B1A |
             lbl_1_bss_26B18;
     hit = flags & mask;
 
     if (hit != 0) {
-        ((u32 *)&lbl_1_data_3D544)[index] &= VERSION_SELECT(0x3c2, 0x3c2, 0x3c0);
+        lbl_1_data_3D544[index] &= VERSION_SELECT(0x3c2, 0x3c2, 0x3c0);
     }
 
     if (hit == 0) {
@@ -197,7 +171,7 @@ void GameResultDisp(void) {
 
 /* the packet is only read: through a const pointer the GC/2.5 scheduler hoists the +0x54 load above the
  * saved-LR store, as retail does */
-void fn_1_15C4EC(const fn_1_15C4EC_Arg *arg0) {
+void fn_1_15C4EC(const FontDrawPacket *arg0) {
     s32 index = arg0->unk_54;
 
     fn_80074188(lbl_1_bss_8FD68[index][0], lbl_1_bss_8FD68[index][1], lbl_1_bss_8FD68[index][2],
@@ -392,7 +366,7 @@ void fn_1_15C6C0(s32 arg0, s32 arg1) {
                 p.scale_x *= zoom;
                 p.scale_y *= zoom;
                 CONVERT(p);
-                p.vertex_callback = (VertexCallback)fn_1_15C5A4;
+                p.vertex_callback = fn_1_15C5A4;
                 SET_VALUE(p, fn_1_51B84(strips.strips[i].h * lbl_8006D21C(0xAAA)) + (arg1 * 1000000));
                 p.flags = 0x400000A;
                 fn_1_4F734(&p);
@@ -452,7 +426,7 @@ void fn_1_15C6C0(s32 arg0, s32 arg1) {
                 p.alpha = 1.0f - stretch4 / 20.0f;
             }
             CONVERT(p);
-            p.vertex_callback = (VertexCallback)fn_1_15C4EC;
+            p.vertex_callback = (FontVertexCallback)fn_1_15C4EC;
             SET_VALUE(p, arg1);
             fn_1_4F734(&p);
             if (work == 1 && p.alpha < 1.0f) {
@@ -481,7 +455,7 @@ void fn_1_15C6C0(s32 arg0, s32 arg1) {
             p.alpha = fade5;
             p.flags = 0x400000B;
             CONVERT(p);
-            p.vertex_callback = (VertexCallback)fn_1_15C4EC;
+            p.vertex_callback = (FontVertexCallback)fn_1_15C4EC;
             SET_VALUE(p, arg1);
             fn_1_4F734(&p);
 
@@ -496,7 +470,7 @@ void fn_1_15C6C0(s32 arg0, s32 arg1) {
             p.alpha = fade5;
             p.flags = 0x4000005;
             CONVERT(p);
-            p.vertex_callback = (VertexCallback)fn_1_15C4EC;
+            p.vertex_callback = (FontVertexCallback)fn_1_15C4EC;
             SET_VALUE(p, arg1);
             fn_1_4F734(&p);
         } else if (place < 9) {
@@ -511,7 +485,7 @@ void fn_1_15C6C0(s32 arg0, s32 arg1) {
             p.alpha = fade5;
             p.flags = 0x400000B;
             CONVERT(p);
-            p.vertex_callback = (VertexCallback)fn_1_15C4EC;
+            p.vertex_callback = (FontVertexCallback)fn_1_15C4EC;
             SET_VALUE(p, arg1);
             fn_1_4F734(&p);
 
@@ -526,7 +500,7 @@ void fn_1_15C6C0(s32 arg0, s32 arg1) {
             p.alpha = fade5;
             p.flags = 0x4000005;
             CONVERT(p);
-            p.vertex_callback = (VertexCallback)fn_1_15C4EC;
+            p.vertex_callback = (FontVertexCallback)fn_1_15C4EC;
             SET_VALUE(p, arg1);
             fn_1_4F734(&p);
         } else {
@@ -542,7 +516,7 @@ void fn_1_15C6C0(s32 arg0, s32 arg1) {
             p.scale_y *= scale;
             p.flags = 0x400000A;
             CONVERT(p);
-            p.vertex_callback = (VertexCallback)fn_1_15C4EC;
+            p.vertex_callback = (FontVertexCallback)fn_1_15C4EC;
             SET_VALUE(p, arg1);
             fn_1_4F734(&p);
 
@@ -557,7 +531,7 @@ void fn_1_15C6C0(s32 arg0, s32 arg1) {
             p.scale_y *= scale;
             p.flags = 0x400000B;
             CONVERT(p);
-            p.vertex_callback = (VertexCallback)fn_1_15C4EC;
+            p.vertex_callback = (FontVertexCallback)fn_1_15C4EC;
             SET_VALUE(p, arg1);
             fn_1_4F734(&p);
 
@@ -572,7 +546,7 @@ void fn_1_15C6C0(s32 arg0, s32 arg1) {
             p.alpha = fade5;
             p.flags = 0x4000005;
             CONVERT(p);
-            p.vertex_callback = (VertexCallback)fn_1_15C4EC;
+            p.vertex_callback = (FontVertexCallback)fn_1_15C4EC;
             SET_VALUE(p, arg1);
             fn_1_4F734(&p);
         }
@@ -585,28 +559,28 @@ void fn_1_15C6C0(s32 arg0, s32 arg1) {
 #undef SET_VALUE
 
 void fn_1_15DD7C(int arg0) {
-    WinPacket s;
+    FontDrawPacket s;
 
-    s = (*((WinPacket *)&lbl_1_rodata_26F8));
+    s = lbl_1_rodata_26F8;
 
     if (lbl_1_bss_3C30.unk_0 & 0x8000) {
         return;
     }
 
-    s.unk_4 = 320.0f;
-    s.unk_8 = 240.0f;
-    s.unk_0 = BG_WIN_IMAGE(0x942B);
-    s.unk_30 = 10;
+    s.x = 320.0f;
+    s.y = 240.0f;
+    s.image = BG_WIN_IMAGE(0x942B);
+    s.flags = 10;
 
     if (fn_1_58C4() > 1 || lbl_1_bss_3C30.unk_13F6 == 0) {
         if (240.0f < arg0) {
-            s.unk_2C = (arg0 - 240.0f) / 60.0f * 2.0f;
-            if (s.unk_2C > 1.0f) {
-                s.unk_2C = 1.0f;
+            s.alpha = (arg0 - 240.0f) / 60.0f * 2.0f;
+            if (s.alpha > 1.0f) {
+                s.alpha = 1.0f;
             }
-            s.unk_2C = 1.0f - s.unk_2C;
+            s.alpha = 1.0f - s.alpha;
         } else {
-            s.unk_2C = 1.0f;
+            s.alpha = 1.0f;
         }
     } else {
         if (240.0f < arg0) {
@@ -614,22 +588,22 @@ void fn_1_15DD7C(int arg0) {
             if (u > 1.0f) {
                 u = 1.0f;
             }
-            s.unk_2C = 1.0f - u;
+            s.alpha = 1.0f - u;
         } else if (arg0 < 60.0f) {
-            s.unk_2C = arg0 / 60.0f;
+            s.alpha = arg0 / 60.0f;
         } else {
-            s.unk_2C = 1.0f;
+            s.alpha = 1.0f;
         }
     }
 
-    s.unk_14 = 1.0f;
-    s.unk_10 = 1.0f;
-    s.unk_4 = fn_1_519FC(s.unk_4);
-    s.unk_8 = fn_1_51AC0(s.unk_8);
-    s.unk_C = 2.0f;
-    s.unk_10 = s.unk_10 * (fn_1_58C4() == 1 ? 1.0f : 0.8f);
-    s.unk_14 = s.unk_14 * (fn_1_58C4() == 1 ? 1.0f : 0.8f);
-    fn_1_4F734((FontDrawPacket *)&s);
+    s.scale_y = 1.0f;
+    s.scale_x = 1.0f;
+    s.x = fn_1_519FC(s.x);
+    s.y = fn_1_51AC0(s.y);
+    s.z = 2.0f;
+    s.scale_x = s.scale_x * (fn_1_58C4() == 1 ? 1.0f : 0.8f);
+    s.scale_y = s.scale_y * (fn_1_58C4() == 1 ? 1.0f : 0.8f);
+    fn_1_4F734(&s);
 }
 
 void fn_1_15DFD4(int index, int flags) {
@@ -642,7 +616,7 @@ void fn_1_15DFD4(int index, int flags) {
         state = 2;
     } else if (lbl_1_bss_26B19 & flags) {
         state = 1;
-    } else if (lbl_1_bss_26B1E.unk_0 & flags) {
+    } else if (lbl_1_bss_26B1E & flags) {
         state = 3;
     } else {
         return;
@@ -860,7 +834,7 @@ static void bg_win_banner_init(FontDrawPacket *packet, s32 index, u32 image, f32
     packet->z = z;
     packet->image = image;
     packet->flags = 0x400000A;
-    packet->vertex_callback = (void (*)(const FontDrawPacket *, FontVertex *))fn_1_15C4EC;
+    packet->vertex_callback = (FontVertexCallback)fn_1_15C4EC;
     *(f32 *)((u8 *)packet + 84) = (f32)index;
 }
 
@@ -898,33 +872,33 @@ void fn_1_15E7F4(void *arg0, s32 arg1) {
     f32 v24;
     f32 v25;
     f32 offset;
-    struct fn_1_15E7F4_Copy88 loc_58;
+    FontDrawPacket loc_58;
     if (*((u8 *)arg0 + 2) == 255) {
         if (fn_1_3F864() != 0) sound_se_play(0xA9061700);
         *(u8 *)((u8 *)arg0 + 2) = 120;
     }
-    loc_58 = *(struct fn_1_15E7F4_Copy88 *)&lbl_1_rodata_26F8;
-    (loc_58.a)[0] = 0x941A;
-    *(f32 *)((u8 *)&loc_58 + 4) = fn_1_519FC((320.0f));
-    *(f32 *)((u8 *)&loc_58 + 8) = fn_1_51AC0((150.0f));
-    *(f32 *)((u8 *)&loc_58 + 12) = (0.00100000005f);
+    loc_58 = lbl_1_rodata_26F8;
+    loc_58.image = 0x941A;
+    loc_58.x = fn_1_519FC((320.0f));
+    loc_58.y = fn_1_51AC0((150.0f));
+    loc_58.z = (0.00100000005f);
     v0 = fn_1_58C4() == 1 ? (1.0f) : (0.800000012f);
-    *(f32 *)((u8 *)&loc_58 + 16) *= v0;
+    loc_58.scale_x *= v0;
     v1 = fn_1_58C4() == 1 ? (1.0f) : (0.800000012f);
-    v3 = *(f32 *)((u8 *)&loc_58 + 20) * v1;
-    (loc_58.a)[12] = 0x400000A;
-    *(f32 *)((u8 *)&loc_58 + 20) = v3;
-    *(f32 *)((u8 *)&loc_58 + 84) = (f32)arg1;
-    (loc_58.a)[20] = (u32)fn_1_15C4EC;
+    v3 = loc_58.scale_y * v1;
+    loc_58.flags = 0x400000A;
+    loc_58.scale_y = v3;
+    loc_58.unk_54 = (f32)arg1;
+    loc_58.vertex_callback = (FontVertexCallback)fn_1_15C4EC;
     if (*((u8 *)arg0 + 2) > 110) {
         u32 colors[4] = {15, 7, 13, 5};
         f32 uvs[16] = {0.0f, 0.0f, 0.5f, 0.5f, 0.0f, 0.5f, 0.5f, 1.0f, 0.5f, 0.0f, 1.0f, 0.5f, 0.5f, 0.5f, 1.0f, 1.0f};
 
         v4 = (0.5f);
         v6 = v3 * v4;
-        v4 = *(f32 *)((u8 *)&loc_58 + 16) * v4;
-        *(f32 *)((u8 *)&loc_58 + 16) = v4;
-        *(f32 *)((u8 *)&loc_58 + 20) = v6;
+        v4 = loc_58.scale_x * v4;
+        loc_58.scale_x = v4;
+        loc_58.scale_y = v6;
 {
     s32 v14;
         v16 = uvs;
@@ -932,19 +906,19 @@ void fn_1_15E7F4(void *arg0, s32 arg1) {
         for (v14 = 0; v14 < 4; v14++) {
             f32 a;
             v5 = *(u32 *)v15;
-            *(f32 *)((u8 *)&loc_58 + 24) = *(f32 *)v16;
-            *(f32 *)((u8 *)&loc_58 + 28) = *(f32 *)((u8 *)v16 + 4);
-            *(f32 *)((u8 *)&loc_58 + 32) = *(f32 *)((u8 *)v16 + 8);
-            *(f32 *)((u8 *)&loc_58 + 36) = *(f32 *)((u8 *)v16 + 12);
-            (loc_58.a)[12] = v5 | 0x4000000;
+            loc_58.u0 = *(f32 *)v16;
+            loc_58.v0 = *(f32 *)((u8 *)v16 + 4);
+            loc_58.u1 = *(f32 *)((u8 *)v16 + 8);
+            loc_58.v1 = *(f32 *)((u8 *)v16 + 12);
+            loc_58.flags = v5 | 0x4000000;
             v19 = (1.0f) - (120 - *((u8 *)arg0 + 2)) / (10.0f);
             v20 = (40.0f) * v19;
             offset = (350.0f) * v19;
             if (v14 & 1) v20 = -v20;
             if (v14 & 2) offset = -offset;
-            *(f32 *)((u8 *)&loc_58 + 4) = fn_1_519FC((320.0f) - offset);
-            *(f32 *)((u8 *)&loc_58 + 8) = fn_1_51AC0((150.0f) - v20);
-            fn_1_4F734((FontDrawPacket *)&loc_58);
+            loc_58.x = fn_1_519FC((320.0f) - offset);
+            loc_58.y = fn_1_51AC0((150.0f) - v20);
+            fn_1_4F734(&loc_58);
             v16 = (u8 *)v16 + 16;
             v15 = (u8 *)v15 + 4;
         }
@@ -956,25 +930,25 @@ void fn_1_15E7F4(void *arg0, s32 arg1) {
             v4 = (1.39999998f) * v4;
             if (v4 > v21) v4 = v21;
             v22 = ((255.0f) * v4);
-            *(u8 *)((u8 *)&loc_58 + 62) = v22;
-            *(u8 *)((u8 *)&loc_58 + 61) = v22;
-            *(u8 *)((u8 *)&loc_58 + 60) = v22;
+            loc_58.color_add.b = v22;
+            loc_58.color_add.g = v22;
+            loc_58.color_add.r = v22;
         }
         v5_2 = *((u8 *)arg0 + 2);
         if (v5_2 < 10) {
             v23 = (1.0f);
             v24 = v5_2 / (10.0f);
-            *(f32 *)((u8 *)&loc_58 + 44) = v24;
+            loc_58.alpha = v24;
             v25 = (v23 - v24) * (v23 - v24);
             v4 = ((90.0f) * v25);
-            *(f32 *)((u8 *)&loc_58 + 8) -= v4;
+            loc_58.y -= v4;
             v26 = v23 + (f32)((2.0f) * v25);
             v4 = fn_1_58C4() == 1 ? (1.0f) : (0.800000012f);
-            *(f32 *)((u8 *)&loc_58 + 16) = (f32)((1.5f) * v26) * v4;
+            loc_58.scale_x = (f32)((1.5f) * v26) * v4;
             v4 = fn_1_58C4() == 1 ? (1.0f) : (0.800000012f);
-            *(f32 *)((u8 *)&loc_58 + 20) = v26 * v4;
+            loc_58.scale_y = v26 * v4;
         }
-        fn_1_4F734((FontDrawPacket *)&loc_58);
+        fn_1_4F734(&loc_58);
     }
 }
 
@@ -1098,7 +1072,6 @@ void fn_1_15EC40(struct fn_1_15EC40_Arg0 *arg0) {
 }
 
 void fn_1_15EFEC(s32 arg0) {
- u32 *p_lbl_1_data_3D544;
  s32 v4 = 1;
  BgWinPlayer *player;
  s32 index;
@@ -1116,8 +1089,7 @@ void fn_1_15EFEC(s32 arg0) {
  fn_1_495FC();
  fn_1_495C8(9);
  v2 = index;
- p_lbl_1_data_3D544 = (u32 *)&lbl_1_data_3D544;
- if (p_lbl_1_data_3D544[v2] & 4) {
+ if (lbl_1_data_3D544[v2] & 4) {
  if (player->unk_A != 0) {
  if (player->unk_A == 255) {
  if (fn_1_3F864()) { sound_se_play(0xA9061A00); sound_se_play(0xA9092800); }
@@ -1173,10 +1145,10 @@ void fn_1_15EFEC(s32 arg0) {
  }
  }
  v33=player->unk_3;
- if (v33 && (p_lbl_1_data_3D544[v2]&0x1000000)) {
+ if (v33 && (lbl_1_data_3D544[v2]&0x1000000)) {
  bg_win_draw_split_time(player);
  }
- if (player->unk_9 && (p_lbl_1_data_3D544[v2]&0x400000)) fn_1_15EC40( (struct fn_1_15EC40_Arg0 *)(void*)(player));
+ if (player->unk_9 && (lbl_1_data_3D544[v2]&0x400000)) fn_1_15EC40( (struct fn_1_15EC40_Arg0 *)(void*)(player));
  else player->unk_0 &= ~0x18;
  v34=player->unk_3/15.0f;
  if (v34>1.0f) v34=1.0f;

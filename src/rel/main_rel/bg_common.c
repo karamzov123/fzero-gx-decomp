@@ -398,9 +398,6 @@ extern void fn_1_103264(fn_1_D8EEC_LigEntry *entry, void *arg);
 #ifndef GAME_VEC3_H
 #define GAME_VEC3_H
 
-typedef struct Vec3f {
-    f32 x, y, z;
-} Vec3f;
 #endif  // GAME_VEC3_H
 
 typedef struct {

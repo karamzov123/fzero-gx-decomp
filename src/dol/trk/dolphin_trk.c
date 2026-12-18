@@ -1,5 +1,6 @@
 /* Built with -use_lmw_stmw on (MetroTRK's library setting, on every C unit in src/dol/trk). */
 #include "dol/trk_memory.h"
+#include "dol/trk_state.h"
 #include "version.h"
 #if VERSION == VERSION_PAL
 #include "ppc_ops.h"
@@ -18,7 +19,6 @@ struct lbl_801A5638_t {
 
 extern struct gTRKState_t gTRKState;
 struct lbl_801A5638_t lbl_801A5638[2];
-extern u32 gTRKCPUState[];
 /* MetroTRK's TRK_ISR_OFFSETS: the exception vectors TRK installs, zero-terminated. */
 u32 lbl_8015B898[16] = {
     0x100, 0x200, 0x300, 0x400, 0x500, 0x600, 0x700, 0x800, 0x900, 0xC00, 0xD00, 0xF00, 0x1300, 0x1400, 0x1700, 0
@@ -252,7 +252,7 @@ s32 TRKInitializeTarget(void) {
 
 static inline u32 TRKTargetTranslate(u32 address) {
     if (address >= lbl_801A5638[0].unk_0 && address < lbl_801A5638[0].unk_0 + 0x4000 &&
-        (gTRKCPUState[0x238 / 4] & 3) != 0) {
+        (gTRKCPUState.Extended1.DBAT3U & 3) != 0) {
         return address;
     }
     if (address >= 0x7E000000 && address <= 0x80000000) {
@@ -275,7 +275,7 @@ void __TRK_copy_vectors(void) {
     u32 mask;
 
     if (lbl_801A5638[0].unk_0 <= 0x44 && lbl_801A5638[0].unk_0 + 0x4000 > 0x44 &&
-        (gTRKCPUState[0x238 / 4] & 3) != 0) {
+        (gTRKCPUState.Extended1.DBAT3U & 3) != 0) {
         mask_address = 0x44; /* fzgx-allow: A1 low physical word */
     } else {
         mask_address = 0x80000044; /* fzgx-allow: A1 cached alias of the low physical word */

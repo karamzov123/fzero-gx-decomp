@@ -68,10 +68,6 @@ void fn_1_9E1D0(void) {
 }
 
 typedef struct {
-    f32 x, y, z;
-} Vec3f;
-
-typedef struct {
     s16 x;
     s16 y;
     u32 flags;

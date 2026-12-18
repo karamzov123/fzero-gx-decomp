@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file, though it computes a + b * c throughout. */
+#include "game/machine_parameters.h"
 #include "types.h"
 #include "game/light.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -21,12 +22,6 @@ typedef struct {
 } ProfileSlot;
 
 typedef struct {
-    const char *name;
-    f32 weight;
-    u8 fields_8[0xAC];
-} MachineParameterRecord;
-
-typedef struct {
     f32 x, y, z;
 } ProfileVec;
 
@@ -41,8 +36,7 @@ extern ProfileRect lbl_16_bss_860C0;
 
 
 #include "game/name_tables.h"
-extern char *lbl_1_data_21078[];
-extern MachineParameterRecord lbl_1_data_28060[];
+
 extern s32 lbl_1_data_416B8[][3];
 #include "game/game_main.h"
 #include "mathutil_data.h"
@@ -760,7 +754,7 @@ void fn_16_3BCC(s16 machine, s16 x, s16 y)
 #endif
     fn_1_4AE0C("%s\n", lbl_16_bss_A8[machine]->maker[lbl_1_bss_8B614.unk_A]);
     fn_1_4AE0C("%s\n", lbl_16_bss_A8[machine]->engine[lbl_1_bss_8B614.unk_A]);
-    fn_1_4AE0C("%4dkg\n", (s16)lbl_1_data_28060[machine].weight);
+    fn_1_4AE0C("%4dkg\n", (s16)lbl_1_data_28060.entries[machine].weight);
     {
         FontColor color = { 0xFF, 0xFF, 0x00, 0x00 };
         fn_1_49514(&color);

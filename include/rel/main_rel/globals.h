@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_GLOBALS_H
 
 #include "types.h"
+#include "game/replay_state.h"
 #include "game/game_progress.h"
 #include "dol/av_model_archive.h"
 #include "game/race_select.h"
@@ -566,13 +567,7 @@ extern u32 lbl_1_data_3FFBC[0x62];
 extern u32 lbl_1_bss_7B180;
 
 // lbl_1_data_3D544: .data size 0x10, referenced by 26 functions, shape {'object': 9}
-typedef struct {
-    u32 unk_0;  // 4 loads, 2 stores
-    u8 pad_4[0x4];
-    u8 unk_8;  // 1 loads, 0 stores
-    u8 pad_9[0x7];
-} Obj_1_data_3D544;
-extern Obj_1_data_3D544 lbl_1_data_3D544;
+extern u32 lbl_1_data_3D544[4];
 
 // lbl_1_data_40530: .data size 0x6C, referenced by 26 functions, shape {}
 typedef struct {
@@ -615,47 +610,7 @@ extern Obj_1_bss_6C7A4 lbl_1_bss_6C7A4;
 extern u8 lbl_1_bss_6D820;
 
 // lbl_1_bss_7EFD8: .bss size 0x44, referenced by 22 functions, shape {'object': 121}
-// object reached through lbl_1_bss_7EFD8.unk_40
-typedef struct {
-    u8 unk_0;  // 1 loads, 0 stores
-    u8 pad_1[0x97];
-    u32 unk_98;  // 1 loads, 1 stores
-    u32 unk_9C;  // 1 loads, 1 stores
-    u16 unk_A0;  // 5 loads, 4 stores
-    u16 unk_A2;  // 1 loads, 0 stores
-} Obj_1_bss_7EFD8_At40;
-typedef struct {
-    u32 unk_0;  // 11 loads, 8 stores
-    u32 unk_4;  // 1 loads, 2 stores
-    u32 unk_8;  // 2 loads, 1 stores
-    u32 unk_C;  // 3 loads, 1 stores
-    u32 unk_10;  // 0 loads, 2 stores
-    u32 unk_14;  // 2 loads, 2 stores
-    u8 unk_18;  // 1 loads, 1 stores
-    u8 unk_19;  // 0 loads, 4 stores
-    u8 unk_1A;  // 1 loads, 3 stores
-    u8 unk_1B;  // 1 loads, 3 stores
-    u8 unk_1C;  // 0 loads, 2 stores
-    u8 unk_1D;  // 0 loads, 1 stores
-    u8 unk_1E;  // 0 loads, 1 stores
-    u8 unk_1F;  // 0 loads, 1 stores
-    u8 unk_20;  // 0 loads, 3 stores
-    u8 unk_21;  // 0 loads, 2 stores
-    u8 unk_22;  // 0 loads, 2 stores
-    u8 unk_23;  // 0 loads, 2 stores
-    u8 unk_24;  // 1 loads, 1 stores
-    u8 unk_25;  // 0 loads, 1 stores
-    u8 unk_26;  // 0 loads, 1 stores
-    u8 unk_27;  // 0 loads, 1 stores
-    u32 unk_28;  // 1 loads, 0 stores
-    u8 pad_2C[0xC];
-    u8 unk_38;  // 1 loads, 0 stores
-    u8 pad_39[0x3];
-    u8 unk_3C;  // 1 loads, 0 stores
-    u8 pad_3D[0x3];
-    Obj_1_bss_7EFD8_At40 *unk_40;  // 50 loads, 0 stores
-} Obj_1_bss_7EFD8;
-extern Obj_1_bss_7EFD8 lbl_1_bss_7EFD8;
+extern ReplayState lbl_1_bss_7EFD8;
 
 // lbl_1_bss_6EAB4: .bss size 0x4, referenced by 21 functions, shape {'object': 69}
 extern u32 lbl_1_bss_6EAB4;

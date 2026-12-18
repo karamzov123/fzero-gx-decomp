@@ -2,9 +2,10 @@
 #define REL_MOVIE_MODULE_MPV_STATE_H
 
 #include "types.h"
+#include "sofdec/mpv_context.h"
 
 typedef struct {
-    u32 movie;
+    MPVContext *movie; /* the handle last checked (mpvlib_mpvobj) */
     u8 unrecovered[8];
 } MovieSelection;
 

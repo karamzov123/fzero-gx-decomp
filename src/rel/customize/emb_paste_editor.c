@@ -1,4 +1,6 @@
 #include "types.h"
+#include "game/card_file.h"
+#include "game/machine_record.h"
 #include "game/pad_state.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -32,52 +34,6 @@
 
 typedef struct { f32 v[4][4]; } Matrix44;
 typedef struct { f32 v[3][4]; } Matrix34;
-
-/* Two points: a camera's eye and target, or an emblem's placement. */
-typedef struct {
-    Vec3 a;
-    Vec3 b;
-} PasteView;
-
-/* One pasted emblem of a machine (0x2060 bytes). */
-typedef struct {
-    s16 unk_0;  /* part */
-    u8 pad_2[0x2];
-    u32 unk_4;  /* flags: bit 31 used */
-    S16Vec3 unk_8;
-    u8 pad_E[0x2];
-    f32 unk_10;
-    f32 unk_14;
-    u8 pad_18[0xD];
-    u8 unk_25;
-    u8 pad_26[0x2];
-    PasteView unk_28;
-    f32 unk_40;
-    f32 unk_44;
-    u8 pad_48[0x18];
-    u8 unk_60[0x2000];  /* emblem image */
-} PasteEntry;
-
-typedef struct {
-    u8 unk_0;
-    u8 pad_1[0x7];
-} PasteSel;
-
-/* One garage machine's paste record (0x81C0 bytes). */
-typedef struct {
-    u32 unk_0;
-    u8 pad_4;
-    u8 unk_5;
-    u8 pad_6;
-    u8 unk_7;  /* pasted count */
-    u8 unk_8;
-    u8 pad_9[0x17];
-    PasteEntry unk_20[4];
-    u8 unk_81A0;  /* machine kind (4, 40: custom bodies) */
-    u8 pad_81A1[0x3];
-    PasteSel unk_81A4[3];
-    u8 pad_81BC[0x4];
-} PasteSlot;
 
 /* lbl_3_bss_7EDD8: the editor state (0x68 bytes). */
 typedef struct {
@@ -159,7 +115,7 @@ typedef struct {
 
 typedef struct {
     u32 unk_0;
-    PasteView view;
+    EmblemView view;
     f32 unk_1C;
     s16 unk_20;
     u16 unk_22;
@@ -240,7 +196,7 @@ extern u32 fn_3_12D4(void);
 extern void fn_1_130EE8(u32, u32);
 extern void CustomMemcardMain(void);
 extern void fn_1_131004(void);
-extern void fn_1_131050(PasteSlot *, u32);
+extern void fn_1_131050(MachineRecord *, u32);
 extern void fn_3_131C(s32, const char *);
 extern void fn_3_14C4(void *);
 extern void fn_1_4A00(s32, u8, void *);
@@ -263,7 +219,7 @@ void fn_3_E5D4(PasteCam *cam);
 void emblem_paste_disp(void);
 void fn_3_F044(void);
 void fn_3_F878(void);
-s16 fn_3_F948(PasteEntry *entry);
+s16 fn_3_F948(MachineEmblem *entry);
 void fn_3_F984(void);
 void fn_3_FD30(void);
 void fn_3_10260(void);
@@ -276,14 +232,14 @@ void fn_3_1180C(void);
 void fn_3_118BC(void);
 int fn_3_11930(void);
 void fn_3_11974(void);
-void fn_3_11994(s16 arg0, s16 arg1, PasteEntry *src, PasteEntry *dst);
+void fn_3_11994(s16 arg0, s16 arg1, MachineEmblem *src, MachineEmblem *dst);
 void fn_3_11A38(void);
 char *fn_3_11FD0(s32 index, u32 value);
 void fn_3_12E4C(Car *self, u8 index, Vec3 *lo, Vec3 *hi);
 void fn_3_12FD4(u32 arg0, u8 arg1, u8 arg2, f32 *x, f32 *y);
 
 /* Retail .bss: the initialised scalars come first, in definition order; everything after them is in first-use order. */
-static PasteSlot *lbl_3_bss_7EDC0 = NULL;
+static MachineRecord *lbl_3_bss_7EDC0 = NULL;
 static u32 lbl_3_bss_7EDC4 = 0;  /* unused in the TU */
 static void *lbl_3_bss_7EDC8 = NULL;
 static Car *lbl_3_bss_7EDCC = NULL;
@@ -292,9 +248,9 @@ static u8 lbl_3_bss_7EDD4 = 0;
 static u8 lbl_3_bss_7EDD5 = 0;
 static u8 lbl_3_bss_7EDD6 = 0;
 static PasteState lbl_3_bss_7EDD8;
-PasteSlot lbl_3_bss_7EE40 __attribute__((aligned(32)));
+MachineRecord lbl_3_bss_7EE40 __attribute__((aligned(32)));
 static PasteBank lbl_3_bss_87000[3] __attribute__((aligned(32)));
-static PasteSlot lbl_3_bss_87040 __attribute__((aligned(32)));
+static MachineRecord lbl_3_bss_87040 __attribute__((aligned(32)));
 static PasteWork lbl_3_bss_8F200 __attribute__((aligned(32)));
 static PasteCam lbl_3_bss_9F640;
 static u8 lbl_3_bss_9F664;
@@ -587,8 +543,8 @@ void fn_3_C400(void) {
         pkt.scale_y = 1.015625f * fade / 10.0f;
         pkt.rotation_z = fade * 65535 / 10.0f;
         if (pkt.scale_x != 0.0f && pkt.scale_y != 0.0f) {
-            if (lbl_3_bss_7EE40.unk_20[i].unk_4 & 0x80000000) {
-                fn_1_4FC50(&pkt, 5, 64, 64, (u32)lbl_3_bss_7EE40.unk_20[i].unk_60);
+            if (lbl_3_bss_7EE40.emblems[i].flags & 0x80000000) {
+                fn_1_4FC50(&pkt, 5, 64, 64, (u32)lbl_3_bss_7EE40.emblems[i].image);
             } else {
                 pkt.image = 0x8916;
                 pkt.scale_x = fade / 10.0f;
@@ -683,8 +639,8 @@ void fn_3_CE94(s16 language) {
     pkt.scale_x = 11.4f;
     pkt.flags = 5;
     fn_1_4F734(&pkt);
-    if (lbl_3_bss_7EDC0[lbl_3_bss_7EDD8.unk_46].unk_8 > 1) {
-        if ((lbl_3_bss_7EE40.unk_20[lbl_3_bss_7EDD8.unk_15].unk_4 & 0x80000000) || (lbl_3_bss_7EDD8.unk_C & 0x18000000)) {
+    if (lbl_3_bss_7EDC0[lbl_3_bss_7EDD8.unk_46].entrant.unk_4 > 1) {
+        if ((lbl_3_bss_7EE40.emblems[lbl_3_bss_7EDD8.unk_15].flags & 0x80000000) || (lbl_3_bss_7EDD8.unk_C & 0x18000000)) {
             pkt = lbl_1_rodata_26F8;
             pkt.image = 0x891E;
             pkt.x = x + 32;
@@ -712,19 +668,19 @@ void fn_3_CE94(s16 language) {
     fn_1_49514(&(GXColor){255, 255, 0, 0});
     fn_1_495C8(0);
     fn_1_4954C(10.0f);
-    if (lbl_3_bss_7EDC0[lbl_3_bss_7EDD8.unk_46].unk_5 >= 41) {
+    if (lbl_3_bss_7EDC0[lbl_3_bss_7EDD8.unk_46].entrant.car >= 41) {
 #if VERSION == VERSION_JPN
         fn_1_496FC(x + 40, 219.0f);
         fn_1_4955C(0.5f, 0.5f);
         fn_1_4AE0C("%s\n", lbl_3_data_1C80[lbl_801A66B4]);
-        fn_1_14EA74(lbl_3_bss_7EE40.unk_81A4[0].unk_0, name, lbl_801A66B4);
+        fn_1_14EA74(lbl_3_bss_7EE40.parts[0].id, name, lbl_801A66B4);
         fn_1_496FC(x + 158, 220.0f);
         fn_1_4955C(11.0f / 24.0f, 11.0f / 24.0f);
         fn_1_4AE0C("%s\n", name);
         fn_1_496FC(x + 40, 244.0f);
         fn_1_4955C(0.5f, 0.5f);
         fn_1_4AE0C("%s\n", lbl_3_data_1CBC[lbl_801A66B4]);
-        fn_1_14EA74(lbl_3_bss_7EE40.unk_81A4[1].unk_0, name, lbl_801A66B4);
+        fn_1_14EA74(lbl_3_bss_7EE40.parts[1].id, name, lbl_801A66B4);
         fn_1_496FC(x + 158, 245.0f);
         fn_1_4955C(11.0f / 24.0f, 11.0f / 24.0f);
         fn_1_4AE0C("%s\n", name);
@@ -732,19 +688,19 @@ void fn_3_CE94(s16 language) {
         fn_1_4955C(0.5f, 0.5f);
         fn_1_4AE0C("%s\n", lbl_3_data_1CF8[lbl_801A66B4]);
         fn_1_496FC(x + 158, 270.0f);
-        fn_1_14EA74(lbl_3_bss_7EE40.unk_81A4[2].unk_0, name, lbl_801A66B4);
+        fn_1_14EA74(lbl_3_bss_7EE40.parts[2].id, name, lbl_801A66B4);
         fn_1_4955C(11.0f / 24.0f, 11.0f / 24.0f);
         fn_1_4AE0C("%s\n", name);
-    } else if (lbl_3_bss_7EE40.unk_8 >= 2) {
+    } else if (lbl_3_bss_7EE40.entrant.unk_4 >= 2) {
         fn_1_49514(&(GXColor){255, 255, 0, 0});
         fn_1_4955C(0.5f, 0.5f);
-        if (lbl_3_bss_7EE40.unk_81A0 == 4) {
+        if (lbl_3_bss_7EE40.car == 4) {
             fn_1_496FC(x + 40, 219.0f);
             fn_1_4AE0C("%s\n", lbl_3_data_1D44[lbl_801A66B4]);
             fn_1_496FC(x + 40, 244.0f);
             fn_1_4AE0C("%s\n", lbl_3_data_1D94[lbl_801A66B4]);
         }
-        if (lbl_3_bss_7EE40.unk_81A0 == 40) {
+        if (lbl_3_bss_7EE40.car == 40) {
             fn_1_496FC(x + 40, 219.0f);
             fn_1_4AE0C("%s\n", lbl_3_data_1DE4[lbl_801A66B4]);
             fn_1_496FC(x + 40, 244.0f);
@@ -771,14 +727,14 @@ void fn_3_CE94(s16 language) {
         fn_1_4AE0C("%s\n", lbl_3_data_1CF8[lbl_801A66B4]);
         if (lbl_801A66B4 != 5) fn_1_4955C(13.0f / 24.0f, 13.0f / 24.0f);
         else fn_1_4955C(11.0f / 24.0f, 11.0f / 24.0f);
-        fn_1_14EA74(lbl_3_bss_7EE40.unk_81A4[0].unk_0, name, lbl_801A66B4);
+        fn_1_14EA74(lbl_3_bss_7EE40.parts[0].id, name, lbl_801A66B4);
         fn_1_496FC(x + 158, dy + 220);
         fn_1_4AE0C("%s\n", name);
         fn_1_496FC(x + 158, dy + 245);
-        fn_1_14EA74(lbl_3_bss_7EE40.unk_81A4[1].unk_0, name, lbl_801A66B4);
+        fn_1_14EA74(lbl_3_bss_7EE40.parts[1].id, name, lbl_801A66B4);
         fn_1_4AE0C("%s\n", name);
         fn_1_496FC(x + 158, dy + 270);
-        fn_1_14EA74(lbl_3_bss_7EE40.unk_81A4[2].unk_0, name, lbl_801A66B4);
+        fn_1_14EA74(lbl_3_bss_7EE40.parts[2].id, name, lbl_801A66B4);
         fn_1_4AE0C("%s\n", name);
     } else {
         if (lbl_801A66B4 != 5) {
@@ -790,15 +746,15 @@ void fn_3_CE94(s16 language) {
             dy = 0;
             fn_1_4955C(0.5f, 0.5f);
         }
-        if (lbl_3_bss_7EE40.unk_8 >= 2) {
+        if (lbl_3_bss_7EE40.entrant.unk_4 >= 2) {
             fn_1_49514(&(GXColor){255, 255, 0, 0});
-            if (lbl_3_bss_7EE40.unk_81A0 == 4) {
+            if (lbl_3_bss_7EE40.car == 4) {
                 fn_1_496FC(x + 40, dy + 219);
                 fn_1_4AE0C("%s\n", lbl_3_data_1D44[lbl_801A66B4]);
                 fn_1_496FC(x + 40, dy + 244);
                 fn_1_4AE0C("%s\n", lbl_3_data_1D94[lbl_801A66B4]);
             }
-            if (lbl_3_bss_7EE40.unk_81A0 == 40) {
+            if (lbl_3_bss_7EE40.car == 40) {
                 fn_1_496FC(x + 40, dy + 219);
                 fn_1_4AE0C("%s\n", lbl_3_data_1DE4[lbl_801A66B4]);
                 fn_1_496FC(x + 40, dy + 244);
@@ -1001,9 +957,9 @@ void fn_3_D9A0(void) {
 void fn_3_E5D4(PasteCam *cam) {
     Car work __attribute__((aligned(32)));
 
-    if (lbl_3_bss_7EDC0[lbl_3_bss_7EDD8.unk_46].unk_5 < 0x29) {
+    if (lbl_3_bss_7EDC0[lbl_3_bss_7EDD8.unk_46].entrant.car < 0x29) {
         fn_1_870BC((u32)lbl_3_bss_7EDCC, 0, (u32)lbl_3_bss_7EDCC, 0, 1, 1.0f);
-        if (fn_3_F948(lbl_3_bss_7EE40.unk_20) && lbl_3_bss_7EDD8.unk_1C == 0) {
+        if (fn_3_F948(lbl_3_bss_7EE40.emblems) && lbl_3_bss_7EDD8.unk_1C == 0) {
             fn_1_87238(lbl_3_bss_7EDCC, 0, 1.0f);
         }
     } else {
@@ -1063,9 +1019,9 @@ void emblem_paste_disp(void) {
         fn_1_FD844(&lbl_3_bss_87040, &lbl_3_bss_8F200);
         lbl_3_bss_8F200.unk_1042C = fn_1_FD1D4;
     } else {
-        if (lbl_3_bss_87040.unk_20[STATE.unk_15].unk_40 != 0.0f && lbl_3_bss_87040.unk_20[STATE.unk_15].unk_44 != 0.0f) {
-            SLOT.unk_20[STATE.unk_15].unk_40 = lbl_3_bss_87040.unk_20[STATE.unk_15].unk_40;
-            SLOT.unk_20[STATE.unk_15].unk_44 = lbl_3_bss_87040.unk_20[STATE.unk_15].unk_44;
+        if (lbl_3_bss_87040.emblems[STATE.unk_15].unk_40 != 0.0f && lbl_3_bss_87040.emblems[STATE.unk_15].unk_44 != 0.0f) {
+            SLOT.emblems[STATE.unk_15].unk_40 = lbl_3_bss_87040.emblems[STATE.unk_15].unk_40;
+            SLOT.emblems[STATE.unk_15].unk_44 = lbl_3_bss_87040.emblems[STATE.unk_15].unk_44;
         }
         fn_1_FD844(&SLOT, &lbl_3_bss_8F200);
         lbl_3_bss_8F200.unk_1042C = fn_1_FD27C;
@@ -1076,7 +1032,7 @@ void emblem_paste_disp(void) {
         if (STATE.unk_C & 0x40000000) {
             flags = VERSION_SELECT(0x28000000, 0x24000000, 0x28000000);
             if (fn_3_11930()) flags |= VERSION_SELECT(0x100000, 0x80000, 0x100000);
-            if (BIT(SLOT.unk_20[STATE.unk_15].unk_4, 1)) flags |= VERSION_SELECT(0x20000, 0x10000, 0x20000);
+            if (BIT(SLOT.emblems[STATE.unk_15].flags, 1)) flags |= VERSION_SELECT(0x20000, 0x10000, 0x20000);
             fn_1_13ABA8(flags);
         } else if (STATE.unk_C & 0x02000000) {
             fn_1_13ABA8(0x20000000);
@@ -1104,7 +1060,7 @@ void emblem_paste_disp(void) {
     }
     if (STATE.unk_24 <= -15 || (STATE.unk_C & 0x01000000) || (STATE.unk_C & 0x02000000)) {
         rot = (S16Vec3){0, 0, 0};
-        if (BIT(SLOT.unk_20[STATE.unk_15].unk_4, 1)) rot.y = SLOT.unk_20[STATE.unk_15].unk_8.y;
+        if (BIT(SLOT.emblems[STATE.unk_15].flags, 1)) rot.y = SLOT.emblems[STATE.unk_15].rot.y;
         camera_update_state(&lbl_3_bss_9F640);
         lbl_8006DCA4();
         mathutil_mtxA_rotate_x(STATE.unk_26.x);
@@ -1117,13 +1073,13 @@ void emblem_paste_disp(void) {
                 lbl_8006DBAC(&matrix);
                 fn_80072558();
                 fn_1_FCFA4(&lbl_3_bss_8F200);
-                if (!BIT(SLOT.unk_20[STATE.unk_15].unk_4, 1)) {
-                    vec_set_xyz(&camera.view.a, 0.0f, 0.0f, 5.0f);
-                    vec_set_xyz(&camera.view.b, 0.0f, 0.0f, 0.0f);
+                if (!BIT(SLOT.emblems[STATE.unk_15].flags, 1)) {
+                    vec_set_xyz(&camera.view.eye, 0.0f, 0.0f, 5.0f);
+                    vec_set_xyz(&camera.view.target, 0.0f, 0.0f, 0.0f);
                     camera.unk_20 = 0;
                     camera_update_state(&camera);
                     fn_80072558();
-                    fn_1_FD388(&lbl_3_bss_87040.unk_20[STATE.unk_15], 5.0f / lbl_3_bss_9F640.view.a.z);
+                    fn_1_FD388(&lbl_3_bss_87040.emblems[STATE.unk_15], 5.0f / lbl_3_bss_9F640.view.eye.z);
                 }
             } else {
                 fn_3_2C73C(&SLOT, &lbl_3_bss_8F200, (Vec3){0.0f, 5.0f, -15.0f}, (Vec3){0.0f, 2.5f, -15.0f}, rot, STATE.unk_24, 10.0f);
@@ -1144,13 +1100,13 @@ void emblem_paste_disp(void) {
         rot = (S16Vec3){0, 0, 0};
         lbl_8006DBAC(&matrix);
         fn_80072558();
-        if (BIT(SLOT.unk_20[STATE.unk_15].unk_4, 1)) rot.y = SLOT.unk_20[STATE.unk_15].unk_8.y;
+        if (BIT(SLOT.emblems[STATE.unk_15].flags, 1)) rot.y = SLOT.emblems[STATE.unk_15].rot.y;
         fn_3_2C73C(&SLOT, &lbl_3_bss_8F200, (Vec3){0.0f, 5.0f, -15.0f}, (Vec3){0.0f, 2.5f, -15.0f}, rot, STATE.unk_24, 10.0f);
     }
     if (!(STATE.unk_C & 0x80000000)) {
         fn_3_C400();
-        if (lbl_3_bss_7EDC0[STATE.unk_46].unk_0 & 0x40000000) fn_3_CE94(lbl_801A66B4);
-        else if (lbl_3_bss_7EDC0[STATE.unk_46].unk_81A0 == 4 || lbl_3_bss_7EDC0[STATE.unk_46].unk_81A0 == 40) fn_3_CE94(lbl_801A66B4);
+        if (lbl_3_bss_7EDC0[STATE.unk_46].flags & 0x40000000) fn_3_CE94(lbl_801A66B4);
+        else if (lbl_3_bss_7EDC0[STATE.unk_46].car == 4 || lbl_3_bss_7EDC0[STATE.unk_46].car == 40) fn_3_CE94(lbl_801A66B4);
         fn_3_D9A0();
         fn_3_F044();
         emb_paste_draw_confirm(&STATE);
@@ -1195,7 +1151,7 @@ void fn_3_F044(void) {
         packet.flags = 10;
         packet.scale_x = 0.90625f;
         packet.scale_y = 0.9375f;
-        fn_1_4FC50(&packet, 5, 64, 64, lbl_3_bss_87040.unk_20[lbl_3_bss_7EDD8.unk_15].unk_60);
+        fn_1_4FC50(&packet, 5, 64, 64, lbl_3_bss_87040.emblems[lbl_3_bss_7EDD8.unk_15].image);
     }
     COPY();
     packet.image = 12;
@@ -1233,7 +1189,7 @@ void fn_3_F044(void) {
         fn_1_4A0D8(lbl_3_data_318C[4][lbl_801A66B4]);
         fn_1_496FC(x + 481, 351.0f);
         fn_1_4955C(0.75f, 0.75f);
-        if (lbl_3_bss_7EE40.unk_20[lbl_3_bss_7EDD8.unk_15].unk_4 & 0x80000000)
+        if (lbl_3_bss_7EE40.emblems[lbl_3_bss_7EDD8.unk_15].flags & 0x80000000)
             fn_1_4A0D8(lbl_3_data_318C[6][lbl_801A66B4]);
         else
             fn_1_4A0D8(lbl_3_data_318C[5][lbl_801A66B4]);
@@ -1299,7 +1255,7 @@ void fn_3_F044(void) {
         fn_1_496FC(VERSION_SELECT(x + 150, size_x + x, x + 150), 384.0f);
         fn_1_4A0D8(lbl_3_data_318C[4][lbl_801A66B4]);
         fn_1_496FC(VERSION_SELECT(x + 500, paste_x + x, x + 500), 348.0f);
-        if (lbl_3_bss_7EE40.unk_20[lbl_3_bss_7EDD8.unk_15].unk_4 & 0x80000000)
+        if (lbl_3_bss_7EE40.emblems[lbl_3_bss_7EDD8.unk_15].flags & 0x80000000)
             fn_1_4A0D8(lbl_3_data_318C[6][lbl_801A66B4]);
         else
             fn_1_4A0D8(lbl_3_data_318C[5][lbl_801A66B4]);
@@ -1329,13 +1285,13 @@ void fn_3_F878(void) {
     fn_80074CF4(scale, scale, scale);
 }
 
-s16 fn_3_F948(PasteEntry *entry) {
+s16 fn_3_F948(MachineEmblem *entry) {
     s16 i;
     s16 count = 0;
     i = 0;
 
     while (i < 4) {
-        if (entry->unk_4 & (1u << 31)) {
+        if (entry->flags & (1u << 31)) {
             count++;
         }
         entry++;
@@ -1344,15 +1300,6 @@ s16 fn_3_F948(PasteEntry *entry) {
     return count;
 }
 
-/* lbl_1_bss_77380: two rows of 128 0x30-byte memory card file entries */
-typedef struct {
-    u8 pad_0[0x24];
-    u32 unk_24;
-    u8 pad_28[0x4];
-    void *unk_2C;
-} Entry_1_bss_77380;
-
-extern Entry_1_bss_77380 lbl_1_bss_77380[2][128];
 extern void fn_1_B9BE0(void);
 extern u8 fn_1_B7C00(void);
 extern int fn_1_B7E98(s32);
@@ -1367,7 +1314,7 @@ extern void fn_1_FE004(void);
  * function that names the file was compiled before them; only its copies inlined through copy_row are left. */
 static void emb_paste_copy_entry(s32 row, u8 i) {
     lbl_3_bss_87000[row].unk_8[i] = fn_1_45D0(__OSCurrHeap, 0x2000, "emb_paste_editor.c", VERSION_SELECT(0x61B, 0x661, 0x601));
-    fn_80008BA8(lbl_3_bss_87000[row].unk_8[i], lbl_1_bss_77380[row][i].unk_2C, 0x2000);
+    fn_80008BA8(lbl_3_bss_87000[row].unk_8[i], lbl_1_bss_77380[row][i].info, 0x2000);
     lbl_3_bss_87000[row].unk_4[i] = 1;
 }
 
@@ -1387,7 +1334,7 @@ static inline u8 copy_row(s32 row, u8 *state) {
         } else if (fn_1_B7CD4() != 0 && *state == 1) {
             count = 0;
             for (i = 0; i < 128; i++) {
-                if (lbl_1_bss_77380[row][i].unk_24 == 0 || lbl_1_bss_77380[row][i].unk_2C == NULL) {
+                if (lbl_1_bss_77380[row][i].size == 0 || lbl_1_bss_77380[row][i].info == NULL) {
                     lbl_3_bss_87000[row].unk_8[i] = NULL;
                 } else {
                     emb_paste_copy_entry(row, i);
@@ -1434,12 +1381,12 @@ void fn_3_F984(void) {
 }
 
 /* Same body as fn_3_F948 (emb_memcard.c): number of occupied entries. */
-static inline s16 count_used(PasteSlot *slot) {
+static inline s16 count_used(MachineRecord *slot) {
     s16 i;
     s16 count = 0;
 
     for (i = 0; i < 4; i++) {
-        if (slot->unk_20[i].unk_4 & 0x80000000) {
+        if (slot->emblems[i].flags & 0x80000000) {
             count++;
         }
     }
@@ -1482,8 +1429,8 @@ void fn_3_FD30(void) {
 
     lbl_3_bss_9F668 = CLAMP(lbl_3_bss_9F668, 0.0f, 1.0f);
 
-    if (lbl_3_bss_7EE40.unk_20[lbl_3_bss_7EDD8.unk_15].unk_4 & 0x80000000) {
-        lbl_3_bss_7EDD8.unk_1C = lbl_3_bss_7EE40.unk_20[lbl_3_bss_7EDD8.unk_15].unk_0;
+    if (lbl_3_bss_7EE40.emblems[lbl_3_bss_7EDD8.unk_15].flags & 0x80000000) {
+        lbl_3_bss_7EDD8.unk_1C = lbl_3_bss_7EE40.emblems[lbl_3_bss_7EDD8.unk_15].part;
     }
 
     if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].pressed.buttons, 8)) {
@@ -1492,20 +1439,20 @@ void fn_3_FD30(void) {
         fn_80008BEC(&lbl_3_bss_87040, 0, 0x8180);
 #endif
         idx = lbl_3_bss_7EDD8.unk_15;
-        if (lbl_3_bss_7EE40.unk_20[idx].unk_4 & 0x80000000) {
-            fn_80008BA8(&lbl_3_bss_87040.unk_20[idx], &lbl_3_bss_7EE40.unk_20[idx], 0x2060);
+        if (lbl_3_bss_7EE40.emblems[idx].flags & 0x80000000) {
+            fn_80008BA8(&lbl_3_bss_87040.emblems[idx], &lbl_3_bss_7EE40.emblems[idx], sizeof(MachineEmblem));
             lbl_3_bss_7EDD8.unk_C = 0x2000000;
             lbl_3_bss_7EDD8.unk_10 = 0;
-            fn_3_11994(lbl_3_bss_7EDD8.unk_15, lbl_3_bss_7EDD8.unk_1C, lbl_3_bss_7EE40.unk_20, lbl_3_bss_87040.unk_20);
+            fn_3_11994(lbl_3_bss_7EDD8.unk_15, lbl_3_bss_7EDD8.unk_1C, lbl_3_bss_7EE40.emblems, lbl_3_bss_87040.emblems);
             idx = lbl_3_bss_7EDD8.unk_15;
-            lbl_3_bss_9F690.view = lbl_3_bss_87040.unk_20[idx].unk_28;
-            lbl_3_bss_7EDD8.unk_26 = lbl_3_bss_87040.unk_20[idx].unk_8;
-        } else if (lbl_3_bss_7EDC0[lbl_3_bss_7EDD8.unk_46].unk_8 > 1) {
+            lbl_3_bss_9F690.view = lbl_3_bss_87040.emblems[idx].view;
+            lbl_3_bss_7EDD8.unk_26 = lbl_3_bss_87040.emblems[idx].rot;
+        } else if (lbl_3_bss_7EDC0[lbl_3_bss_7EDD8.unk_46].entrant.unk_4 > 1) {
             lbl_3_bss_7EDD8.unk_C = 0x10000000;
         } else {
             lbl_3_bss_7EDD8.unk_C = 0x8000000;
-            fn_3_12FD4(0, lbl_3_bss_7EDD8.unk_1C, lbl_3_bss_7EDCC->unk_328, &lbl_3_bss_87040.unk_20[lbl_3_bss_7EDD8.unk_15].unk_10,
-                       &lbl_3_bss_87040.unk_20[lbl_3_bss_7EDD8.unk_15].unk_14);
+            fn_3_12FD4(0, lbl_3_bss_7EDD8.unk_1C, lbl_3_bss_7EDCC->unk_328, &lbl_3_bss_87040.emblems[lbl_3_bss_7EDD8.unk_15].unk_10,
+                       &lbl_3_bss_87040.emblems[lbl_3_bss_7EDD8.unk_15].unk_14);
         }
     }
 
@@ -1528,12 +1475,12 @@ void fn_3_FD30(void) {
     }
 
     if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].pressed.buttons, 10)) {
-        if (lbl_3_bss_7EE40.unk_20[lbl_3_bss_7EDD8.unk_15].unk_4 & 0x80000000) {
+        if (lbl_3_bss_7EE40.emblems[lbl_3_bss_7EDD8.unk_15].flags & 0x80000000) {
             if ((lbl_3_bss_7EDD8.unk_10 & 0x20000000) && (s32)lbl_3_bss_7EDD8.unk_18 != 0) {
-                lbl_3_bss_7EE40.unk_7 = count_used(&lbl_3_bss_7EE40);
+                lbl_3_bss_7EE40.entrant.emblem_count = count_used(&lbl_3_bss_7EE40);
                 sound_se_play(0xA9010000);
-                fn_80008BEC(&lbl_3_bss_7EE40.unk_20[lbl_3_bss_7EDD8.unk_15], 0, 0x2060);
-                fn_80008BEC(&lbl_3_bss_87040.unk_20[lbl_3_bss_7EDD8.unk_15], 0, 0x2060);
+                fn_80008BEC(&lbl_3_bss_7EE40.emblems[lbl_3_bss_7EDD8.unk_15], 0, sizeof(MachineEmblem));
+                fn_80008BEC(&lbl_3_bss_87040.emblems[lbl_3_bss_7EDD8.unk_15], 0, sizeof(MachineEmblem));
                 fn_1_FC414(&lbl_3_bss_8F200, (void *)1);
                 lbl_3_bss_7EDD8.unk_2C[lbl_3_bss_7EDD8.unk_15] = 1;
             } else {
@@ -1550,18 +1497,18 @@ void fn_3_10260(void) {
         lbl_3_bss_7EDD8.unk_10 = lbl_3_bss_7EDD8.unk_C;
         lbl_3_bss_7EDD8.unk_C = 0x01000000;
     }
-    /* step unk_1C down or up, wrapping at lbl_3_bss_7EE40.unk_8 */
+    /* step unk_1C down or up, wrapping at lbl_3_bss_7EE40.entrant.unk_4 */
     if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].repeat.analog, 3)) {
-        lbl_3_bss_7EDD8.unk_1C = (lbl_3_bss_7EDD8.unk_1C - 1 + lbl_3_bss_7EE40.unk_8) %
-                                          lbl_3_bss_7EE40.unk_8;
+        lbl_3_bss_7EDD8.unk_1C = (lbl_3_bss_7EDD8.unk_1C - 1 + lbl_3_bss_7EE40.entrant.unk_4) %
+                                          lbl_3_bss_7EE40.entrant.unk_4;
         sound_se_play(0xA9010000);
     }
     if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].repeat.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].repeat.analog, 2)) {
-        lbl_3_bss_7EDD8.unk_1C = (lbl_3_bss_7EDD8.unk_1C + 1) % lbl_3_bss_7EE40.unk_8;
+        lbl_3_bss_7EDD8.unk_1C = (lbl_3_bss_7EDD8.unk_1C + 1) % lbl_3_bss_7EE40.entrant.unk_4;
         sound_se_play(0xA9010000);
     }
-    lbl_3_bss_7EDD8.unk_1C = lbl_3_bss_7EDD8.unk_1C > lbl_3_bss_7EE40.unk_8 - 1 ? 0
-                                      : lbl_3_bss_7EDD8.unk_1C < 0 ? lbl_3_bss_7EE40.unk_8 - 1
+    lbl_3_bss_7EDD8.unk_1C = lbl_3_bss_7EDD8.unk_1C > lbl_3_bss_7EE40.entrant.unk_4 - 1 ? 0
+                                      : lbl_3_bss_7EDD8.unk_1C < 0 ? lbl_3_bss_7EE40.entrant.unk_4 - 1
                                                                              : lbl_3_bss_7EDD8.unk_1C;
     if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].pressed.buttons, 8)) {
         sound_se_play(0xA9010100);
@@ -1570,13 +1517,13 @@ void fn_3_10260(void) {
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (PPC_RLWNM(lbl_3_bss_7EDCC->unk_390, 6, 31, 31)) {
             fn_3_12FD4(5, lbl_3_bss_7EDD8.unk_1C,
-                       lbl_3_bss_7EDC0[lbl_3_bss_7EDD8.unk_46].unk_81A4[lbl_3_bss_7EDD8.unk_1C].unk_0,
-                       &lbl_3_bss_87040.unk_20[lbl_3_bss_7EDD8.unk_15].unk_10,
-                       &lbl_3_bss_87040.unk_20[lbl_3_bss_7EDD8.unk_15].unk_14);
+                       lbl_3_bss_7EDC0[lbl_3_bss_7EDD8.unk_46].parts[lbl_3_bss_7EDD8.unk_1C].id,
+                       &lbl_3_bss_87040.emblems[lbl_3_bss_7EDD8.unk_15].unk_10,
+                       &lbl_3_bss_87040.emblems[lbl_3_bss_7EDD8.unk_15].unk_14);
         } else {
             fn_3_12FD4(0, lbl_3_bss_7EDD8.unk_1C, lbl_3_bss_7EDCC->unk_328,
-                       &lbl_3_bss_87040.unk_20[lbl_3_bss_7EDD8.unk_15].unk_10,
-                       &lbl_3_bss_87040.unk_20[lbl_3_bss_7EDD8.unk_15].unk_14);
+                       &lbl_3_bss_87040.emblems[lbl_3_bss_7EDD8.unk_15].unk_10,
+                       &lbl_3_bss_87040.emblems[lbl_3_bss_7EDD8.unk_15].unk_14);
         }
     }
     if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].pressed.buttons, 9)) {
@@ -1608,9 +1555,9 @@ void fn_3_104C4(void) {
  }
  if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].pressed.buttons, 8) && (s32)lbl_3_bss_7EDD8.unk_18 != 0) {
   sound_se_play(0xA9010100);
-  if (lbl_3_bss_7EE40.unk_20[lbl_3_bss_7EDD8.unk_15].unk_4 & 0x80000000) lbl_3_bss_7EDD8.unk_2C[lbl_3_bss_7EDD8.unk_15] = 1;
-  fn_80008BEC(&lbl_3_bss_7EE40.unk_20[lbl_3_bss_7EDD8.unk_15], 0, 0x2060);
-  fn_80008BEC(&lbl_3_bss_87040.unk_20[lbl_3_bss_7EDD8.unk_15], 0, 0x2060);
+  if (lbl_3_bss_7EE40.emblems[lbl_3_bss_7EDD8.unk_15].flags & 0x80000000) lbl_3_bss_7EDD8.unk_2C[lbl_3_bss_7EDD8.unk_15] = 1;
+  fn_80008BEC(&lbl_3_bss_7EE40.emblems[lbl_3_bss_7EDD8.unk_15], 0, sizeof(MachineEmblem));
+  fn_80008BEC(&lbl_3_bss_87040.emblems[lbl_3_bss_7EDD8.unk_15], 0, sizeof(MachineEmblem));
   finish(&lbl_3_bss_7EDD8, 0x40000000);
  }
 }
@@ -1618,7 +1565,7 @@ void fn_3_104C4(void) {
 #define STATE lbl_3_bss_7EDD8
 #define PAD lbl_1_bss_9F8[STATE.unk_14]
 #define BANK lbl_3_bss_87000[STATE.unk_3C]
-#define ENTRY lbl_3_bss_87040.unk_20[STATE.unk_15]
+#define ENTRY lbl_3_bss_87040.emblems[STATE.unk_15]
 #define CAM lbl_3_bss_9F640
 #define VIEW lbl_3_bss_9F690
 #undef CLAMP
@@ -1672,27 +1619,27 @@ void fn_3_106FC(void) {
                 sound_se_play(0xA9010100);
                 STATE.unk_10 = 0;
                 STATE.unk_C = 0x2000000;
-                ENTRY.unk_4 |= 0x80000000;
-                CAM.view.a.z = 5.0f;
-                CAM.view.a.x = 0.0f;
-                CAM.view.a.y = 0.0f;
-                CAM.view.b.x = 0.0f;
-                CAM.view.b.y = 0.0f;
-                CAM.view.b.z = 0.0f;
-                VIEW.view.a.x = 0.0f;
-                VIEW.view.a.y = 0.0f;
-                VIEW.view.a.z = 5.0f;
-                VIEW.view.b.x = 0.0f;
-                VIEW.view.b.y = 0.0f;
-                VIEW.view.b.z = 0.0f;
+                ENTRY.flags |= 0x80000000;
+                CAM.view.eye.z = 5.0f;
+                CAM.view.eye.x = 0.0f;
+                CAM.view.eye.y = 0.0f;
+                CAM.view.target.x = 0.0f;
+                CAM.view.target.y = 0.0f;
+                CAM.view.target.z = 0.0f;
+                VIEW.view.eye.x = 0.0f;
+                VIEW.view.eye.y = 0.0f;
+                VIEW.view.eye.z = 5.0f;
+                VIEW.view.target.x = 0.0f;
+                VIEW.view.target.y = 0.0f;
+                VIEW.view.target.z = 0.0f;
                 STATE.unk_26.x = 0x3FFF;
                 STATE.unk_26.y = 0;
-                ENTRY.unk_8 = STATE.unk_26;
+                ENTRY.rot = STATE.unk_26;
                 ENTRY.unk_40 = ENTRY.unk_44 = 0.35f;
-                ENTRY.unk_28 = CAM.view;
-                ENTRY.unk_0 = STATE.unk_1C;
-                fn_80008BA8(ENTRY.unk_60, BANK.unk_8[STATE.unk_1E + STATE.unk_1F], 0x2000);
-                fn_3_11994(STATE.unk_15, STATE.unk_1C, lbl_3_bss_7EE40.unk_20, lbl_3_bss_87040.unk_20);
+                ENTRY.view = CAM.view;
+                ENTRY.part = STATE.unk_1C;
+                fn_80008BA8(ENTRY.image, BANK.unk_8[STATE.unk_1E + STATE.unk_1F], 0x2000);
+                fn_3_11994(STATE.unk_15, STATE.unk_1C, lbl_3_bss_7EE40.emblems, lbl_3_bss_87040.emblems);
             }
         }
     }
@@ -1700,7 +1647,7 @@ void fn_3_106FC(void) {
         sound_se_play(0xA9010200);
         /* Retail tests the flag with a register rotate. */
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-        if (!PPC_RLWNM(lbl_3_bss_7EE40.unk_0, 2, 31, 31)) {
+        if (!PPC_RLWNM(lbl_3_bss_7EE40.flags, 2, 31, 31)) {
             STATE.unk_C = 0x40000000;
         } else {
             STATE.unk_C = 0x10000000;
@@ -1746,35 +1693,35 @@ static inline void count_active(void) {
     s16 i;
     s16 n = 0;
     for (i = 0; i < 4; i++) {
-        if (lbl_3_bss_7EE40.unk_20[i].unk_4 & 0x80000000) {
+        if (lbl_3_bss_7EE40.emblems[i].flags & 0x80000000) {
             n++;
         }
     }
-    lbl_3_bss_7EE40.unk_7 = n;
+    lbl_3_bss_7EE40.entrant.emblem_count = n;
 }
 
 /* REVIEW NOTE: F-Zero AX (disc GFZJ8P Rev C, fzD.customize.rel 0x9001B01C) does not call the vector setter in its version of
  * this function, and its code here differs. The use of vec_set_xyz is inferred from GX's own code: the
  * first call writes the eye z back unchanged, and plain member stores leave 24 diff lines. */
 void fn_3_10CB8(void) {
-    PasteEntry *cur;
-    PasteEntry *bak;
+    MachineEmblem *cur;
+    MachineEmblem *bak;
     u8 active;
     s32 n;
 
-    cur = &lbl_3_bss_7EE40.unk_20[STATE.unk_15];
-    bak = &lbl_3_bss_87040.unk_20[STATE.unk_15];
+    cur = &lbl_3_bss_7EE40.emblems[STATE.unk_15];
+    bak = &lbl_3_bss_87040.emblems[STATE.unk_15];
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-    active = PPC_RLWNM(cur->unk_4, 1, 31, 31);
+    active = PPC_RLWNM(cur->flags, 1, 31, 31);
 
     if (PPC_RLWNM(STATE.unk_10, 8, 31, 31) && BLEND < 1.0f) {
         STATE.unk_26.x = STATE.unk_26.x + BLEND * (POS_TARGET.x - STATE.unk_26.x);
         STATE.unk_26.y = STATE.unk_26.y + BLEND * (POS_TARGET.y - STATE.unk_26.y);
-        CAM.view.a.z = CAM.view.a.z + BLEND * (CAM_TARGET.view.a.z - CAM.view.a.z);
-        lbl_8006D5A4(&VIEW.view.a, &CAM_TARGET.view.a, &VIEW.view.a, BLEND);
-        lbl_8006D5A4(&VIEW.view.b, &CAM_TARGET.view.b, &VIEW.view.b, BLEND);
-        vec_set_xyz(&CAM.view.a, VIEW.view.a.x, VIEW.view.a.y, CAM.view.a.z);
-        vec_set_xyz(&CAM.view.b, VIEW.view.b.x, VIEW.view.b.y, VIEW.view.b.z);
+        CAM.view.eye.z = CAM.view.eye.z + BLEND * (CAM_TARGET.view.eye.z - CAM.view.eye.z);
+        lbl_8006D5A4(&VIEW.view.eye, &CAM_TARGET.view.eye, &VIEW.view.eye, BLEND);
+        lbl_8006D5A4(&VIEW.view.target, &CAM_TARGET.view.target, &VIEW.view.target, BLEND);
+        vec_set_xyz(&CAM.view.eye, VIEW.view.eye.x, VIEW.view.eye.y, CAM.view.eye.z);
+        vec_set_xyz(&CAM.view.target, VIEW.view.target.x, VIEW.view.target.y, VIEW.view.target.z);
         BLEND = CLAMP(BLEND + 0.1f, 0.0f, 1.0f);
         return;
     }
@@ -1792,30 +1739,30 @@ void fn_3_10CB8(void) {
     if ((lbl_1_bss_9F8[STATE.unk_14].pressed.buttons >> 8) & 1) {
         sound_se_play(0xA9010100);
         if (active) {
-            fn_80008BEC(cur, 0, 0x2060);
+            fn_80008BEC(cur, 0, sizeof(MachineEmblem));
             count_active();
         } else {
-            cur->unk_4 = 0x80000000;
-            fn_80008BA8(cur, bak, 0x2060);
+            cur->flags = 0x80000000;
+            fn_80008BA8(cur, bak, sizeof(MachineEmblem));
             count_active();
         }
     }
 
     if ((lbl_1_bss_9F8[STATE.unk_14].pressed.buttons >> 9) & 1) {
-        PasteEntry *saved = &lbl_3_bss_7EDC0[STATE.unk_46].unk_20[STATE.unk_15];
+        MachineEmblem *saved = &lbl_3_bss_7EDC0[STATE.unk_46].emblems[STATE.unk_15];
         sound_se_play(0xA9010200);
         if (active) {
-            fn_80008BEC(cur, 0, 0x2060);
+            fn_80008BEC(cur, 0, sizeof(MachineEmblem));
             STATE.unk_2C[STATE.unk_15] = 0;
-            fn_80008BA8(cur, bak, 0x2060);
-            cur->unk_4 |= 0x80000000;
+            fn_80008BA8(cur, bak, sizeof(MachineEmblem));
+            cur->flags |= 0x80000000;
             STATE.unk_C = 0x40000000;
             STATE.unk_2C[STATE.unk_15] = 1;
             count_active();
         } else {
-            fn_80008BEC(bak, 0, 0x2060);
-            fn_80008BEC(cur, 0, 0x2060);
-            if (saved->unk_4 & 0x80000000) {
+            fn_80008BEC(bak, 0, sizeof(MachineEmblem));
+            fn_80008BEC(cur, 0, sizeof(MachineEmblem));
+            if (saved->flags & 0x80000000) {
                 STATE.unk_2C[STATE.unk_15] = 1;
                 STATE.unk_C = 0x40000000;
             } else {
@@ -1826,7 +1773,7 @@ void fn_3_10CB8(void) {
         }
     } else {
         s16 dir;
-        PasteEntry *e = &lbl_3_bss_87040.unk_20[STATE.unk_15];
+        MachineEmblem *e = &lbl_3_bss_87040.emblems[STATE.unk_15];
         f32 step;
         s16 held;
         step = 0.0f;
@@ -1854,23 +1801,23 @@ void fn_3_10CB8(void) {
         e->unk_40 = CLAMP(e->unk_40 + step, 0.05f, 0.35f);
         e->unk_44 = CLAMP(e->unk_44 + step, 0.05f, 0.35f);
         if (!active) {
-            PasteEntry *out = &lbl_3_bss_87040.unk_20[STATE.unk_15];
-            out->unk_8 = STATE.unk_26;
-            out->unk_28 = VIEW.view;
+            MachineEmblem *out = &lbl_3_bss_87040.emblems[STATE.unk_15];
+            out->rot = STATE.unk_26;
+            out->view = VIEW.view;
             camera_update_state(&CAM);
         }
     }
 }
 
-#define SLOT_SIZE sizeof(PasteSlot)
+#define SLOT_SIZE sizeof(MachineRecord)
 
-static inline s16 fn_3_113AC_CountUsed(PasteSlot *slot) {
+static inline s16 fn_3_113AC_CountUsed(MachineRecord *slot) {
     s16 count;
     s16 i;
 
     count = 0;
     for (i = 0; i < 4; i++) {
-        if (slot->unk_20[i].unk_4 & 0x80000000) {
+        if (slot->emblems[i].flags & 0x80000000) {
             count++;
         }
     }
@@ -1951,11 +1898,11 @@ void fn_3_113AC(void) {
     } else if (lbl_3_bss_7EDD4 == 0) {
         fn_80008BA8(&lbl_3_bss_87040, &lbl_3_bss_7EDC0[lbl_3_bss_7EDD8.unk_46], SLOT_SIZE);
         count = fn_3_113AC_CountUsed(&lbl_3_bss_7EE40);
-        lbl_3_bss_7EDC0[lbl_3_bss_7EDD8.unk_46].unk_7 = count;
-        lbl_3_bss_7EE40.unk_7 = count;
+        lbl_3_bss_7EDC0[lbl_3_bss_7EDD8.unk_46].entrant.emblem_count = count;
+        lbl_3_bss_7EE40.entrant.emblem_count = count;
         for (j = 0; j < 4; j++) {
-            fn_80008BA8(&lbl_3_bss_7EDC0[lbl_3_bss_7EDD8.unk_46].unk_20[j], &lbl_3_bss_7EE40.unk_20[j],
-                        sizeof(PasteEntry));
+            fn_80008BA8(&lbl_3_bss_7EDC0[lbl_3_bss_7EDD8.unk_46].emblems[j], &lbl_3_bss_7EE40.emblems[j],
+                        sizeof(MachineEmblem));
         }
         fn_1_130EE8(lbl_3_bss_7EDD8.unk_0, lbl_3_bss_7EDD8.unk_4);
         fn_1_131050(lbl_3_bss_7EDC0, lbl_3_bss_7EDD8.unk_47);
@@ -2028,17 +1975,17 @@ void fn_3_11974(void) {
     lbl_3_bss_7EDD8.unk_2C[3] = 0;
 }
 
-void fn_3_11994(s16 arg0, s16 arg1, PasteEntry *src, PasteEntry *dst) {
+void fn_3_11994(s16 arg0, s16 arg1, MachineEmblem *src, MachineEmblem *dst) {
     u8 i;
 
     for (i = 0; i < 4; i++) {
         if (arg0 != i) {
-            if (src[i].unk_0 == arg1) {
-                if (src[i].unk_4 & 0x80000000) {
-                    fn_80008BA8(&dst[i], &src[i], 0x2060);
+            if (src[i].part == arg1) {
+                if (src[i].flags & 0x80000000) {
+                    fn_80008BA8(&dst[i], &src[i], sizeof(MachineEmblem));
                 }
             } else {
-                fn_80008BEC(&dst[i], 0, 0x2060);
+                fn_80008BEC(&dst[i], 0, sizeof(MachineEmblem));
             }
         }
     }
@@ -2110,9 +2057,9 @@ void fn_3_11A38(void) {
 
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (PPC_RLWNM(STATE.unk_C, 7, 31, 31)) {
-        CAM.view.a.z = CLAMP(CAM.view.a.z + trigger * rate, 4.5f, 7.0f);
+        CAM.view.eye.z = CLAMP(CAM.view.eye.z + trigger * rate, 4.5f, 7.0f);
     } else if (PPC_RLWNM(STATE.unk_C, 8, 31, 31)) {
-        CAM.view.a.z = CLAMP(CAM.view.a.z + trigger * rate, 4.5f, 10.0f);
+        CAM.view.eye.z = CLAMP(CAM.view.eye.z + trigger * rate, 4.5f, 10.0f);
     }
 
     move.z = move.y = move.x = speed = 0.0f;
@@ -2137,7 +2084,7 @@ void fn_3_11A38(void) {
     if (PPC_FABS(lbl_1_bss_BF0[STATE.unk_14].substickY) >= 0.5) {
         move.y = lbl_1_bss_BF0[STATE.unk_14].substickY;
     }
-    psvec_scale_add(&VIEW.view.b, &move, speed, &pos);
+    psvec_scale_add(&VIEW.view.target, &move, speed, &pos);
 
     lbl_8006D758();
     mathutil_mtxA_rotate_y(STATE.unk_26.y);
@@ -2148,10 +2095,10 @@ void fn_3_11A38(void) {
     vec_set_xyz(&pos, CLAMP(pos.x, lo.x, hi.x), CLAMP(pos.y, lo.y, hi.y), CLAMP(pos.z, lo.z, hi.z));
     fn_8006E250(&pos, &pos);
     pos.z = 0.0f;
-    fn_80008BA8(&CAM.view.b, &pos, sizeof(Vec3));
-    fn_80008BA8(&VIEW.view.b, &pos, sizeof(Vec3));
-    vec_set_xyz(&CAM.view.a, pos.x, pos.y, CAM.view.a.z);
-    vec_set_xyz(&VIEW.view.a, pos.x, pos.y, 5.0f);
+    fn_80008BA8(&CAM.view.target, &pos, sizeof(Vec3));
+    fn_80008BA8(&VIEW.view.target, &pos, sizeof(Vec3));
+    vec_set_xyz(&CAM.view.eye, pos.x, pos.y, CAM.view.eye.z);
+    vec_set_xyz(&VIEW.view.eye, pos.x, pos.y, 5.0f);
 }
 
 void fn_3_11F60(u32 value0, u32 value1) {
@@ -2167,7 +2114,7 @@ void fn_3_11FA0(void) {
 
 void fn_3_11FB4(u8 value_47, u8 value_46, u32 value_7EDC0) {
     lbl_3_bss_7EDD8.unk_47 = value_47;
-    lbl_3_bss_7EDC0 = (PasteSlot *)value_7EDC0;
+    lbl_3_bss_7EDC0 = (MachineRecord *)value_7EDC0;
     lbl_3_bss_7EDD8.unk_46 = value_46;
 }
 
@@ -2198,20 +2145,20 @@ void fn_3_11FF0(void) {
 
     fn_1_4A00(1, 15, (void *)lbl_3_bss_7EDD8.unk_4);
     sound_bgm_play_new(lbl_1_bss_6EAD0->bgm, 8);
-    fn_80008BA8(&lbl_3_bss_7EE40, &CUR, sizeof(PasteSlot));
-    fn_80008BA8(&lbl_3_bss_87040, &CUR, sizeof(PasteSlot));
-    lbl_3_bss_9F640.view.a = pos;
-    lbl_3_bss_9F690.view.b = target;
-    lbl_3_bss_9F640.view.b = target;
+    fn_80008BA8(&lbl_3_bss_7EE40, &CUR, sizeof(MachineRecord));
+    fn_80008BA8(&lbl_3_bss_87040, &CUR, sizeof(MachineRecord));
+    lbl_3_bss_9F640.view.eye = pos;
+    lbl_3_bss_9F690.view.target = target;
+    lbl_3_bss_9F640.view.target = target;
     {
         Vec3 eye = {0.0f, 0.0f, 5.0f};
-        lbl_3_bss_9F690.view.a = eye;
+        lbl_3_bss_9F690.view.eye = eye;
     }
     lbl_3_bss_9F690.unk_20 = 0;
     camera_update_state(&lbl_3_bss_9F690);
     lbl_3_bss_7EDD8.unk_C = 0;
     lbl_3_bss_7EDD8.unk_10 = 0;
-    lbl_3_bss_7EDD8.unk_26 = lbl_3_bss_7EE40.unk_20[0].unk_8;
+    lbl_3_bss_7EDD8.unk_26 = lbl_3_bss_7EE40.emblems[0].rot;
     lbl_3_bss_7EDD8.unk_14 = 0;
     lbl_3_bss_7EDD8.unk_24 = -1;
     lbl_3_bss_7EDD8.unk_22 = 0;
@@ -2240,25 +2187,25 @@ void fn_3_11FF0(void) {
     lbl_3_bss_7EDD8.unk_A = fn_1_3F8C("emblem_paste_disp", emblem_paste_disp, 0, 6);
     lbl_3_bss_7EDCC = fn_1_45D0(__OSCurrHeap, 0x440, "emb_paste_editor.c", VERSION_SELECT(0xA3B, 0xA81, 0xA20));
     fn_80008BEC(lbl_3_bss_7EDCC, 0, 0x440);
-    if (!(CUR.unk_0 & 0x40000000)) {
-        lbl_3_bss_7EDD8.unk_44 = fn_1_80CC4(CUR.unk_5, 0, 0, lbl_3_bss_7EDCC);
+    if (!(CUR.flags & 0x40000000)) {
+        lbl_3_bss_7EDD8.unk_44 = fn_1_80CC4(CUR.entrant.car, 0, 0, lbl_3_bss_7EDCC);
         mode = 1;
-        if (CUR.unk_81A0 == 4) {
-            CUR.unk_8 = 2;
-            lbl_3_bss_7EE40.unk_8 = 2;
-        } else if (CUR.unk_81A0 == 40) {
-            CUR.unk_8 = 3;
-            lbl_3_bss_7EE40.unk_8 = 3;
+        if (CUR.car == 4) {
+            CUR.entrant.unk_4 = 2;
+            lbl_3_bss_7EE40.entrant.unk_4 = 2;
+        } else if (CUR.car == 40) {
+            CUR.entrant.unk_4 = 3;
+            lbl_3_bss_7EE40.entrant.unk_4 = 3;
         } else {
-            CUR.unk_8 = 1;
-            lbl_3_bss_7EE40.unk_8 = 1;
+            CUR.entrant.unk_4 = 1;
+            lbl_3_bss_7EE40.entrant.unk_4 = 1;
         }
         for (i = 0; i < 4; i++) {
-            fn_3_12FD4(0, (u8)CUR.unk_20[i].unk_0, CUR.unk_81A0, &CUR.unk_20[i].unk_10, &CUR.unk_20[i].unk_14);
-            lbl_3_bss_7EE40.unk_20[i].unk_10 = CUR.unk_20[i].unk_10;
-            lbl_3_bss_7EE40.unk_20[i].unk_14 = CUR.unk_20[i].unk_14;
-            lbl_3_bss_87040.unk_20[i].unk_10 = CUR.unk_20[i].unk_10;
-            lbl_3_bss_87040.unk_20[i].unk_14 = CUR.unk_20[i].unk_14;
+            fn_3_12FD4(0, (u8)CUR.emblems[i].part, CUR.car, &CUR.emblems[i].unk_10, &CUR.emblems[i].unk_14);
+            lbl_3_bss_7EE40.emblems[i].unk_10 = CUR.emblems[i].unk_10;
+            lbl_3_bss_7EE40.emblems[i].unk_14 = CUR.emblems[i].unk_14;
+            lbl_3_bss_87040.emblems[i].unk_10 = CUR.emblems[i].unk_10;
+            lbl_3_bss_87040.emblems[i].unk_14 = CUR.emblems[i].unk_14;
         }
     } else {
         lbl_3_bss_7EDC8 = fn_1_45D0(__OSCurrHeap, 0xA20, "emb_paste_editor.c", VERSION_SELECT(0xA5F, 0xAA5, 0xA44));
@@ -2266,7 +2213,7 @@ void fn_3_11FF0(void) {
         fn_80008BEC(&parts, 0, sizeof(parts));
         {
             for (j = 0; j < 3; j++) {
-                parts.indices[j] = CUR.unk_81A4[j].unk_0;
+                parts.indices[j] = CUR.parts[j].id;
             }
             parts.lod_mask = 1;
             mode = 1;
@@ -2275,7 +2222,7 @@ void fn_3_11FF0(void) {
         lbl_3_bss_7EDCC->unk_3A0 = lbl_3_bss_7EDC8;
         lbl_3_bss_7EDCC->unk_390 |= 0x04000000;
         for (i = 0; i < 4; i++) {
-            fn_3_12FD4(5, (u8)CUR.unk_20[i].unk_0, CUR.unk_81A4[CUR.unk_20[i].unk_0].unk_0, &CUR.unk_20[i].unk_10, &CUR.unk_20[i].unk_14);
+            fn_3_12FD4(5, (u8)CUR.emblems[i].part, CUR.parts[CUR.emblems[i].part].id, &CUR.emblems[i].unk_10, &CUR.emblems[i].unk_14);
         }
     }
     lbl_3_bss_7EDD0 = fn_1_7F254(&CUR, mode);
@@ -2396,10 +2343,10 @@ void fn_3_12B14(void) {
     fn_1_FC414(&lbl_3_bss_8F200, (void *)(1));
     eye = lbl_3_bss_9F6C8 = (Vec3){0.0f, 0.0f, 5.0f};
     at = lbl_3_bss_9F6D4 = (Vec3){0.0f, 0.0f, 0.0f};
-    lbl_3_bss_9F690.view.a = eye;
-    lbl_3_bss_9F640.view.a = eye;
-    lbl_3_bss_9F690.view.b = at;
-    lbl_3_bss_9F640.view.b = at;
+    lbl_3_bss_9F690.view.eye = eye;
+    lbl_3_bss_9F640.view.eye = eye;
+    lbl_3_bss_9F690.view.target = at;
+    lbl_3_bss_9F640.view.target = at;
     lbl_3_bss_9F640.unk_20 = 0;
     camera_update_state(&lbl_3_bss_9F640);
 

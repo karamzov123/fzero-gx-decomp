@@ -118,27 +118,6 @@ typedef struct MovieBlob {
 } MovieBlob;
 
 
-
-
-
-typedef struct MPVContext MPVContext;
-
-struct MPVContext {
-    union {
-        unsigned char padding_extent[4992];
-        struct {
-            unsigned char padding_state[392];
-            s32 state;
-        } view_state;
-    } fields;
-};
-
-
-
-
-
-
-
 typedef struct fn_12_284F8_SfdPlaybackSettings {
     int unk_0;
     int unk_4;
@@ -195,9 +174,9 @@ typedef struct fn_12_284F8_SfdMpvFrameWork {
     int unk_F0;
     Entry unk_F4;
     u8 unk_100[0x7C0];
+    int picture_buffer_capacity;
     void *picture_buffer;
     int picture_buffer_size;
-    int unk_8C8;
 } fn_12_284F8_SfdMpvFrameWork;
 
 typedef struct SeekBuffer {
@@ -363,8 +342,6 @@ struct fn_12_269E4_Arg2 {
 };
 
 
-
-
 typedef void (*MPVErrorCallback)(void *object, int error);
 
 typedef struct fn_12_27C58_SfdMpvFrame {
@@ -413,10 +390,6 @@ typedef struct fn_12_27C58_SfdMpvFrame {
 } fn_12_27C58_SfdMpvFrame;
 
 
-
-
-
-
 typedef struct fn_12_28CC4_SJCK {
     unsigned char *data;
     long len;
@@ -459,8 +432,6 @@ typedef struct SfdTimerTimeUnit {
 } SfdTimerTimeUnit;
 
 
-
-
 typedef struct fn_12_29524_SJCK {
     unsigned char *data;
     long len;
@@ -470,10 +441,6 @@ typedef struct fn_12_29524_SfdBufferTransfer {
     fn_12_29524_SJCK chunks[2];
     int reserved[3];
 } fn_12_29524_SfdBufferTransfer;
-
-
-
-
 
 
 /* The cached sequence header bytes and their length are one record. */
@@ -516,9 +483,6 @@ typedef struct fn_12_267C0_2_MovieObject {
     u8 pad_1b34[0xdd4];
     MovieData *movie;
 } fn_12_267C0_2_MovieObject;
-
-
-
 
 
 typedef struct SfdPlaybackSettings {
@@ -571,9 +535,9 @@ typedef struct fn_12_284F8_2_SfdMpvFrameWork {
     int unk_F0;
     Entry unk_F4;
     u8 unk_100[0x7C0];
+    int picture_buffer_capacity;
     void *picture_buffer;
     int picture_buffer_size;
-    int unk_8C8;
 } fn_12_284F8_2_SfdMpvFrameWork;
 
 typedef struct fn_12_284F8_SeekEntry {
@@ -788,8 +752,8 @@ extern fn_12_26B18_MovieData *SFMPVF_HoldFrm(void *, int *);
 extern void fn_12_269E4(struct fn_12_269E4_Arg0 *arg0, struct fn_12_269E4_Arg1 *arg1, struct fn_12_269E4_Arg2 *arg2);
 void SFTIM_InitTtu(SfdTimerTimeUnit *unit, int scale);
 extern s32 fn_12_334FC(s32 a, s32 b, s32 c);
-extern void fn_12_CA84(void *decoder, int size, void *buffer);
-extern void fn_12_CA60(void *decoder, int *a, int *b);
+extern void fn_12_CA84(void *decoder, void *buffer, int capacity); /* MPV_SetPicUsrBuf */
+extern void fn_12_CA60(void *decoder, void **buffer, int *size); /* MPV_GetPicUsr */
 extern int fn_12_C2C8(void *decoder, void *);
 extern s32 fn_12_AB60(u32 arg0, u32 arg1);
 extern u8 *fn_12_A0D8(u8 *data, s32 size, u32 mask);
@@ -876,10 +840,6 @@ u32 lbl_12_bss_96A0;
 /* --- rel/movie_module/fn_12_29524.c --- */
 
 
-
-
-
-
 static inline const unsigned char *fn_12_29524_sfmpv_SearchTransferDelimiter(fn_12_29524_SfdBufferTransfer *transfer, int delimiter_mask, int *code) { unsigned char boundary[8];
     const unsigned char *delimiter;
     long tail;
@@ -912,7 +872,6 @@ static inline const unsigned char *fn_12_29524_sfmpv_SearchTransferDelimiter(fn_
     }
     return 0;
 }
-
 
 
 void fn_12_2A6FC(SfdMpvParams *arg0, SfdMpvSize *arg1, u32 *arg2) {
@@ -1279,7 +1238,6 @@ fn_12_29FF8_2_MovieModule *handle;
 
 typedef struct SfdTransportInterface SfdTransportInterface;
 /* GX's player handle predates MK Deception's layout; only the fields used here are placed. */
-
 
 
 static inline int fn_12_298AC_sfmpv_DelimiterOffset(const fn_12_29524_SfdBufferTransfer *transfer, const unsigned char *delimiter) { if (transfer->chunks[0].data <= delimiter && delimiter < transfer->chunks[0].data + transfer->chunks[0].len) { return delimiter - transfer->chunks[0].data;
@@ -1837,13 +1795,6 @@ int fn_12_28CC4(b_fn_12_28CC4_SfdHandle *handle, s32 active_size, s32 delimiter_
 /* the 12-byte entry SFPTS_ReadPtsQue fills */
 
 
-
-
-
-
-
-
-
 /* retail saves r21-r31 with stmw/lmw, as movie_module code does throughout */
 static inline int check_result(fn_12_284F8_2_SfdHandle *handle, int result, int consumed, int error_code) {
     int error;
@@ -2082,7 +2033,7 @@ int fn_12_284F8(fn_12_284F8_2_SfdHandle *handle, SJCK *chunk, SJ *stream, int fl
     work = handle->video_work;
     decoder = work->decoder;
     picture = &work->picture_info;
-    fn_12_CA84(decoder, work->picture_buffer_size, work->picture_buffer);
+    fn_12_CA84(decoder, work->picture_buffer, work->picture_buffer_capacity);
     before = ((int)SJRBF_GetFlowCnt((void *)(SJ *)(stream), 0, 1));
     error = fn_12_C2C8(decoder, stream);
     consumed = ((int)SJRBF_GetFlowCnt((void *)(SJ *)(stream), 0, 1)) - before;
@@ -2091,7 +2042,7 @@ int fn_12_284F8(fn_12_284F8_2_SfdHandle *handle, SJCK *chunk, SJ *stream, int fl
     if (error != 0) {
         return error;
     }
-    fn_12_CA60(decoder, 0, &work->unk_8C8);
+    fn_12_CA60(decoder, 0, &work->picture_buffer_size);
     if (fn_12_AB60( (u32)(void *)(decoder), (u32)(fn_12_284F8_2_MPVPictureInfo *)(picture)) != 0) {
         return fn_12_24A88((void *)(fn_12_284F8_2_SfdHandle *)(handle), 0xFF000F05);
     }
@@ -2351,8 +2302,6 @@ typedef struct b_fn_12_27C58_MPVPlaneSet {
 } b_fn_12_27C58_MPVPlaneSet;
 
 
-
-
 typedef struct b_fn_12_27C58_MPVYccPlane {
     union {
         unsigned char padding_extent[16];
@@ -2406,13 +2355,6 @@ typedef struct b_fn_12_27C58_fn_12_27C58_MPVFrameBuffers {
 } b_fn_12_27C58_fn_12_27C58_MPVFrameBuffers;
 
 
-
-
-
-
-
-
-
 typedef void *b_fn_12_27C58_SfdCallbackObject;
 
 typedef int b_fn_12_27C58_SfdConditionValue;
@@ -2422,24 +2364,13 @@ typedef int (*b_fn_12_27C58_SfdUserIsSkipFn)(fn_12_27C58_SfdHandle *handle, int 
 typedef int (*b_fn_12_27C58_SfdTimeSourceFn)(fn_12_27C58_SfdHandle *handle, int *value, int *scale);
 
 
-
-
-
-
-
-
-
-
-
 typedef int (*b_fn_12_27C58_SfdExternalClockFn)(b_fn_12_27C58_SfdCallbackObject object, int *value, int *scale);
 
 
 typedef struct b_fn_12_27C58_SfdSeeWork b_fn_12_27C58_SfdSeeWork;
 
 
-
 typedef void (*b_fn_12_27C58_SfdErrorCallback)(b_fn_12_27C58_SfdCallbackObject object, int error);
-
 
 
 typedef struct b_fn_12_27C58_SfdHeaderVideoInfo {
@@ -2455,7 +2386,6 @@ typedef struct b_fn_12_27C58_SfdHeaderVideoInfo {
         } view_height;
     } fields;
 } b_fn_12_27C58_SfdHeaderVideoInfo;
-
 
 
 typedef struct b_fn_12_27C58_fn_12_27C58_SfdTransportSetup b_fn_12_27C58_fn_12_27C58_SfdTransportSetup;
@@ -2528,7 +2458,6 @@ typedef union b_fn_12_27C58_SfdBufferWork {
 } b_fn_12_27C58_SfdBufferWork;
 
 
-
 typedef struct b_fn_12_27C58_SfdVideoFrameInfo {
     union {
         unsigned char padding_extent[128];
@@ -2551,8 +2480,6 @@ struct b_fn_12_27C58_SfdVideoFrameState {
         } view_state;
     } fields;
 };
-
-
 
 
 typedef struct b_fn_12_27C58_SfdUserOutputWork {
@@ -2662,11 +2589,6 @@ struct b_fn_12_27C58_fn_12_27C58_SfdMpvPictureUserData {
     void *buffer;
     int size;
 };
-
-
-
-
-
 
 
 static inline void sfmpv_InitFrame(fn_12_27C58_SfdMpvFrame *frame, void **frame_buffer) {
@@ -3541,8 +3463,6 @@ struct Copy28 {
 };
 
 
-
-
 int fn_12_26C2C(fn_12_26C2C_MovieModule *module) {
     u32 *globals;
     MovieEntry *entry;
@@ -3640,7 +3560,6 @@ typedef struct fn_12_26B18_MovieObject {
     int field_ef8;
     int field_efc;
 } fn_12_26B18_MovieObject;
-
 
 
 int fn_12_26B18(fn_12_26B18_MovieObject *movie, fn_12_26B18_MovieData **out) {

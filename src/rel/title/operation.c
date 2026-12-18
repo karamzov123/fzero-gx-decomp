@@ -1,10 +1,12 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
+#include "game/machine_record.h"
 #include "types.h"
 #include "game/pad_state.h"
 #include "game/light.h"
 #include "game/scene_models.h"
 #include "game/race_select.h"
+#include "game/replay_state.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/objput_api.h"
@@ -76,39 +78,23 @@ typedef struct {
     void *b, *c, *d, *e, *f, *g;
 } OpMachine;
 
-typedef struct {
-    s32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    u8 pad_18[0x14];
-    f32 unk_2C;
-    s32 unk_30;
-    u32 unk_34;
-    OpColor unk_38;
-    u8 pad_3C[0x1C];
-} OpFontPacket;
-
 
 
 #include "game/game_main.h"
 
 extern u32 lbl_801A63C0;  /* random seed */
-extern u32 lbl_1_data_3D544;
+extern u32 lbl_1_data_3D544[4];
 #include "game/sound_streams.h"
 #include "rel/main_rel/pad_analog.h"
 
 #include "game/mode.h"
 #include "game/system_cursor.h"
 extern void (*lbl_1_bss_26C60)(void);
-extern u8 lbl_1_bss_7EFD8[];
 
 extern void fn_1_14DBCC(void *);
 extern void fn_1_2C688(void *);
 extern void fn_1_3308(void);
-extern u8 *fn_1_36AD0(void);
+extern MachineRecord *fn_1_36AD0(void);
 extern void fn_1_3EB78(s32, void *, void *, u32);
 extern void fn_1_3EC88(s32, void *);
 extern void fn_1_3ED8C(void *, u8, u8, u8, u8, u8, u32);
@@ -333,38 +319,14 @@ static char *lbl_8_data_89F8[6] = {"JUMP\n", "", "", "", "", "\203W\203\203\203\
 static char *lbl_8_data_8A58[6] = {"Pull or press the steering wheel to\n", "", "", "", "", "\203X\203e\203A\203\212\203\223\203O\202\314\217\343\211\272\202\305\224\362\213\227\227\243\202\342\n"};
 static char *lbl_8_data_8ABC[6] = {"adjust your leap and landing point.\n", "", "", "", "", "\222\205\222n\222n\223_\202\360\203R\203\223\203g\203\215\201[\203\213\202\305\202\253\202\334\202\267\201B"};
 
-/* Replay stream records: the entry list of a recorded race. */
-typedef struct {
-    u8 unk_0;
-    u8 unk_1;
-    u8 unk_2;
-    u8 unk_3;
-    u8 unk_4;
-} OpEntry;
+#include "game/race_result.h"
 
-typedef struct {
-    u8 unk_0;
-    u8 unk_1;
-    u8 unk_2;
-    u8 unk_3;
-    u8 unk_4;
-    u8 unk_5;
-    u8 unk_6[5];
-    u8 unk_B;
-} OpEntryInfo;
-
-typedef struct {
-    u8 unk_0[4];
-    u8 unk_4[0x81BC];
-} OpEntryMachine;
-
-extern OpEntry lbl_1_bss_26B80[];
 
 #define OP_READ(n) fn_1_F453C(lbl_8_bss_2B0, &lbl_8_bss_2AC, (n))
 
 void fn_8_5C54(s32 arg0) {
     u8 locC[4];
-    OpEntryInfo info[4];
+    MachineEntrant info[4];
     u8 loc8[4];
     u32 a;
     u32 count;
@@ -392,44 +354,44 @@ void fn_8_5C54(s32 arg0) {
     n = 0;
     for (i = 0; i < count; i++) {
         tmp = OP_READ(1);
-        lbl_1_bss_26B80[i].unk_0 = tmp;
+        lbl_1_bss_26B80[i].is_player = tmp;
         tmp = OP_READ(6);
-        lbl_1_bss_26B80[i].unk_1 = tmp;
-        if (lbl_1_bss_26B80[i].unk_0 != 0) {
+        lbl_1_bss_26B80[i].car = tmp;
+        if (lbl_1_bss_26B80[i].is_player != 0) {
             tmp = OP_READ(2);
-            lbl_1_bss_26B80[i].unk_2 = tmp;
+            lbl_1_bss_26B80[i].color = tmp;
             tmp = OP_READ(7);
-            lbl_1_bss_26B80[i].unk_3 = tmp;
+            lbl_1_bss_26B80[i].level = tmp;
             k = n & 0xFF;
-            locC[k] = lbl_1_bss_26B80[i].unk_1;
-            loc8[k] = lbl_1_bss_26B80[i].unk_2;
+            locC[k] = lbl_1_bss_26B80[i].car;
+            loc8[k] = lbl_1_bss_26B80[i].color;
             tmp = OP_READ(1);
             if ((u8)tmp) {
                 for (j = 0; j < 0x81C0; j++) {
                     tmp = OP_READ(8);
-                    ((u8 *)&((OpEntryMachine *)fn_1_36AD0())[i])[j] = tmp;
+                    ((u8 *)&fn_1_36AD0()[i])[j] = tmp;
                 }
-                src = ((OpEntryMachine *)fn_1_36AD0())[i].unk_4;
+                src = (u8 *)&fn_1_36AD0()[i].entrant;
                 fn_80008BA8(&info[k], src, 12);
             } else {
-                info[k].unk_1 = lbl_1_bss_26B80[i].unk_1;
-                info[k].unk_2 = 1 << lbl_1_bss_26B80[i].unk_2;
-                info[k].unk_B = lbl_1_bss_26B80[i].unk_3;
+                info[k].car = lbl_1_bss_26B80[i].car;
+                info[k].color = 1 << lbl_1_bss_26B80[i].color;
+                info[k].level = lbl_1_bss_26B80[i].level;
                 info[k].unk_4 = 0;
-                info[k].unk_3 = 0;
+                info[k].emblem_count = 0;
                 info[k].unk_5 = 0;
                 info[k].unk_0 = 0;
-                fn_80008BEC(info[i].unk_6, 0x41, 5);
+                fn_80008BEC(info[i].name, 0x41, 5);
             }
             n++;
         } else {
-            lbl_1_bss_26B80[i].unk_2 = 0;
-            lbl_1_bss_26B80[i].unk_3 = 0;
+            lbl_1_bss_26B80[i].color = 0;
+            lbl_1_bss_26B80[i].level = 0;
         }
     }
     for (k = 0; k < (n & 0xFF); k++) {
         tmp = OP_READ(2);
-        lbl_1_bss_7EFD8[k + 0x38] = tmp + 1;
+        lbl_1_bss_7EFD8.unk_38[k] = tmp + 1;
     }
     if (arg0 != 0) {
         fn_1_3EF8C(6);
@@ -440,51 +402,6 @@ void fn_8_5C54(s32 arg0) {
         fn_1_3F02C(fn_8_67B0);
     }
 }
-
-typedef struct {
-    f32 x, y, z;
-} OpReplayVec;
-
-/* 0x80-byte record of a replay frame. */
-typedef struct {
-    u32 a : 15;
-    u32 c : 3;
-    u32 d : 5;
-    u32 e : 5;
-    u32 : 4;
-    u32 b : 15;
-    u32 f : 5;
-    u32 g : 5;
-    u32 h : 5;
-    u32 : 2;
-    OpReplayVec va[4];
-    OpReplayVec vb[4];
-    OpReplayVec vc;
-    OpReplayVec vd;
-} OpReplayFrame;
-
-typedef struct {
-    u8 b0, b1, b2, b3, b4, b5, b6;
-} OpReplayRec;
-
-typedef struct {
-    u8 pad_0[0xA0];
-    u16 recCount;
-    u8 pad_A2[2];
-    OpReplayRec recs[(0xFEF0 - 0xA4) / 7];
-    u16 count;
-    u8 pad_FEF2[0x5A];
-    OpReplayFrame entries[1];
-} OpReplayData;
-
-typedef struct {
-    u8 pad_0[0x18];
-    u8 unk_18;
-    u8 pad_19[0x27];
-    OpReplayData *unk_40;
-} OpReplayState;
-
-#define op_replay (*(OpReplayState *)&lbl_1_bss_7EFD8)
 
 static inline f32 op_read_f32(void) {
     u32 bits = OP_READ(32);
@@ -497,45 +414,45 @@ void fn_8_5FD4(void) {
     s32 j;
 
     fn_1_3EF14(buf);
-    op_replay.unk_40->count = OP_READ(8);
-    op_replay.unk_18 = buf[8];
-    for (i = 0; i < op_replay.unk_40->count; i++) {
-        op_replay.unk_40->entries[i].a = OP_READ(14);
-        op_replay.unk_40->entries[i].b = OP_READ(14);
-        op_replay.unk_40->entries[i].c = OP_READ(4);
-        op_replay.unk_40->entries[i].d = OP_READ(5);
-        op_replay.unk_40->entries[i].e = OP_READ(5);
-        op_replay.unk_40->entries[i].f = OP_READ(5);
-        op_replay.unk_40->entries[i].g = OP_READ(5);
-        op_replay.unk_40->entries[i].h = OP_READ(5);
-        for (j = 0; j < op_replay.unk_18; j++) {
-            op_replay.unk_40->entries[i].va[j].x = op_read_f32();
-            op_replay.unk_40->entries[i].va[j].y = op_read_f32();
-            op_replay.unk_40->entries[i].va[j].z = op_read_f32();
-            op_replay.unk_40->entries[i].vb[j].x = op_read_f32();
-            op_replay.unk_40->entries[i].vb[j].y = op_read_f32();
-            op_replay.unk_40->entries[i].vb[j].z = op_read_f32();
+    lbl_1_bss_7EFD8.buffer->event_count = OP_READ(8);
+    lbl_1_bss_7EFD8.player_count = buf[8];
+    for (i = 0; i < lbl_1_bss_7EFD8.buffer->event_count; i++) {
+        lbl_1_bss_7EFD8.buffer->events[i].first_frame = OP_READ(14);
+        lbl_1_bss_7EFD8.buffer->events[i].last_frame = OP_READ(14);
+        lbl_1_bss_7EFD8.buffer->events[i].kind = OP_READ(4);
+        lbl_1_bss_7EFD8.buffer->events[i].index = OP_READ(5);
+        lbl_1_bss_7EFD8.buffer->events[i].value = OP_READ(5);
+        lbl_1_bss_7EFD8.buffer->events[i].count = OP_READ(5);
+        lbl_1_bss_7EFD8.buffer->events[i].result = OP_READ(5);
+        lbl_1_bss_7EFD8.buffer->events[i].stage = OP_READ(5);
+        for (j = 0; j < lbl_1_bss_7EFD8.player_count; j++) {
+            lbl_1_bss_7EFD8.buffer->events[i].begin[j].x = op_read_f32();
+            lbl_1_bss_7EFD8.buffer->events[i].begin[j].y = op_read_f32();
+            lbl_1_bss_7EFD8.buffer->events[i].begin[j].z = op_read_f32();
+            lbl_1_bss_7EFD8.buffer->events[i].end[j].x = op_read_f32();
+            lbl_1_bss_7EFD8.buffer->events[i].end[j].y = op_read_f32();
+            lbl_1_bss_7EFD8.buffer->events[i].end[j].z = op_read_f32();
         }
-        op_replay.unk_40->entries[i].vc.x = op_read_f32();
-        op_replay.unk_40->entries[i].vc.y = op_read_f32();
-        op_replay.unk_40->entries[i].vc.z = op_read_f32();
-        op_replay.unk_40->entries[i].vd.x = op_read_f32();
-        op_replay.unk_40->entries[i].vd.y = op_read_f32();
-        op_replay.unk_40->entries[i].vd.z = op_read_f32();
+        lbl_1_bss_7EFD8.buffer->events[i].stage_begin.x = op_read_f32();
+        lbl_1_bss_7EFD8.buffer->events[i].stage_begin.y = op_read_f32();
+        lbl_1_bss_7EFD8.buffer->events[i].stage_begin.z = op_read_f32();
+        lbl_1_bss_7EFD8.buffer->events[i].stage_end.x = op_read_f32();
+        lbl_1_bss_7EFD8.buffer->events[i].stage_end.y = op_read_f32();
+        lbl_1_bss_7EFD8.buffer->events[i].stage_end.z = op_read_f32();
     }
 
-    op_replay.unk_40->recCount = OP_READ(13);
-    for (i = 0; i <= op_replay.unk_40->recCount; i++) {
-        op_replay.unk_40->recs[i].b0 = OP_READ(8);
-        op_replay.unk_40->recs[i].b3 = OP_READ(8);
-        op_replay.unk_40->recs[i].b4 = OP_READ(7);
-        op_replay.unk_40->recs[i].b5 = OP_READ(7);
-        op_replay.unk_40->recs[i].b6 = OP_READ(8);
-        op_replay.unk_40->recs[i].b1 = OP_READ(8);
-        op_replay.unk_40->recs[i].b2 = OP_READ(8);
+    lbl_1_bss_7EFD8.buffer->index = OP_READ(13);
+    for (i = 0; i <= lbl_1_bss_7EFD8.buffer->index; i++) {
+        lbl_1_bss_7EFD8.buffer->inputs[i].requests = OP_READ(8);
+        lbl_1_bss_7EFD8.buffer->inputs[i].brake = OP_READ(8);
+        lbl_1_bss_7EFD8.buffer->inputs[i].pitch = OP_READ(7);
+        lbl_1_bss_7EFD8.buffer->inputs[i].side = OP_READ(7);
+        lbl_1_bss_7EFD8.buffer->inputs[i].count = OP_READ(8);
+        lbl_1_bss_7EFD8.buffer->inputs[i].steer = OP_READ(8);
+        lbl_1_bss_7EFD8.buffer->inputs[i].accel = OP_READ(8);
     }
-    fn_1_F4794(op_replay.unk_40->recCount);
-    op_replay.unk_40->recCount = 0;
+    fn_1_F4794(lbl_1_bss_7EFD8.buffer->index);
+    lbl_1_bss_7EFD8.buffer->index = 0;
 }
 
 int fn_8_6558(void) {
@@ -1480,7 +1397,7 @@ void fn_8_8E00(void) {
         lbl_1_bss_96A = 0xa3;
         return;
     }
-    lbl_1_data_3D544 |= 0x40000000;
+    lbl_1_data_3D544[0] |= 0x40000000;
     fn_1_D0D68(0);
     if (lbl_8_bss_3D4 > 3 && lbl_8_bss_2A8 == 0) {
         sound_bgm_play(lbl_1_bss_6EAD0->bgm, 0x34);
@@ -2478,7 +2395,7 @@ void fn_8_BC04(void) {
 
 void fn_8_BD08(void) {
     u8 buf[0x14B8];
-    OpFontPacket pkt;
+    FontDrawPacket pkt;
     s32 *durs;
     s32 *lens;
     s32 frame;
@@ -2488,19 +2405,19 @@ void fn_8_BD08(void) {
     s32 idx;
 
     fn_1_3EF14(buf);
-    pkt = (*(const OpFontPacket *)&lbl_1_rodata_26F8);
-    pkt.unk_0 = 0x12;
+    pkt = lbl_1_rodata_26F8;
+    pkt.image = 0x12;
     {
-        static const OpColor clear = { 0x00, 0x00, 0x00, 0x00 };
-        pkt.unk_38 = clear;
+        static const GXColor clear = { 0x00, 0x00, 0x00, 0x00 };
+        pkt.color = clear;
     }
-    pkt.unk_2C = 0.5f;
-    pkt.unk_30 = 6;
-    pkt.unk_4 = 320.0f;
-    pkt.unk_8 = 0.0f;
-    pkt.unk_14 = 6.5f;
-    pkt.unk_10 = 81.25f;
-    fn_1_4F734((FontDrawPacket *)&pkt);
+    pkt.alpha = 0.5f;
+    pkt.flags = 6;
+    pkt.x = 320.0f;
+    pkt.y = 0.0f;
+    pkt.scale_y = 6.5f;
+    pkt.scale_x = 81.25f;
+    fn_1_4F734(&pkt);
     fn_1_49410();
     fn_1_494DC(5);
     fn_1_495B0(0x80000000);
@@ -2781,23 +2698,12 @@ void fn_8_C9A8(s32 x, s32 y, f32 alpha) {
     fn_1_4AE0C("/");
 }
 
-typedef struct {
-    f32 value;
-    u8 unk04[0x08];
-    f32 delta;
-} OpTextValue;
-
-typedef struct {
-    u8 unk00[0x54];
-    f32 delta;
-} OpTextState;
-
 void fn_8_CC2C(void *arg0, void *arg1) {
-    OpTextState *state = arg0;
-    OpTextValue *value = arg1;
+    const FontDrawPacket *packet = arg0;
+    FontVertex *vertex = arg1;
     f32 delta;
-    value->value = value->value + (delta = state->delta);
-    value->delta = value->delta + delta;
+    vertex[0].x = vertex[0].x + (delta = packet->unk_54);
+    vertex[1].x = vertex[1].x + delta;
 }
 
 /* The spinning cursor model: its shadow first, then the model itself. */

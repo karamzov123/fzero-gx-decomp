@@ -111,16 +111,7 @@
   "type": "f32[4][4]"
  },
  "lbl_1_bss_77380": {
-  "array": {
-   "dims": [
-    256
-   ],
-   "size": 48
-  },
-  "fields": {
-   "24": "void *",
-   "2C": "void *"
-  }
+  "type": "McFile [2][128]"
  },
  "lbl_1_data_3E52C": {
   "type": "s32"
@@ -318,7 +309,73 @@
  "lbl_1_bss_6D82C": {
   "type": "void *"
  },
+ "lbl_1_data_21078": {
+  "type": "char *[45]"
+ },
+ "lbl_1_data_212A8": {
+  "type": "char *[45]"
+ },
  "lbl_1_data_2AA24": {
   "type": "char *[22]"
+ },
+ "lbl_1_data_2AB54": {
+  "type": "char *[22]"
+ },
+ "lbl_1_data_418D4": {
+  "type": "const char *[6]"
+ },
+ "lbl_1_bss_525C": {
+  "type": "RaceResult"
+ },
+ "lbl_1_bss_5138": {
+  "type": "TicketMessage"
+ },
+ "lbl_1_bss_26B80": {
+  "type": "GridSlot [30]"
+ },
+ "lbl_1_bss_5480": {
+  "type": "MachineRecord [4]"
+ },
+ "lbl_1_bss_7EFD8": {
+  "type": "ReplayState"
+ },
+ "lbl_1_data_28060": {
+  "type": "MachineParameterTable"
+ },
+ "lbl_1_data_3D544": {
+  "type": "u32 [4]"
+ },
+ "lbl_1_data_1A2B4": {
+  "type": "u32 [44]"
+ },
+ "lbl_1_bss_26B1E": {
+  "type": "u8"
+ },
+ "lbl_1_bss_84": {
+  "type": "HudSource"
+ },
+ "lbl_1_bss_7ADE8": {
+  "type": "BgForCamera"
+ },
+ "lbl_1_bss_8B5F4": {
+  "type": "u32 [8]"
+ },
+ "lbl_1_bss_6D620": {
+  "type": "FogChannel [4]"
+ },
+ "lbl_1_data_2A8D8": {
+  "type": "LightPair *[21]"
+ },
+ "lbl_1_data_2A92C": {
+  "type": "LightPair *[21]"
+ },
+ "lbl_1_data_345D4": {
+  "type": "DriverPose [44]"
+ },
+ "lbl_1_bss_6C848": {
+  "type": "EffectObject *"
+ },
+ "lbl_1_bss_6C84C": {
+  "type": "EffectObject *"
  }
 }

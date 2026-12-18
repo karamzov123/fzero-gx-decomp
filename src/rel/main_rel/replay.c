@@ -5,129 +5,61 @@
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "types.h"
+#include "game/machine_record.h"
+#include "game/replay_state.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/replay.h"
 
 u16 lbl_1_bss_7EFD0 = 0;
 u8 lbl_1_bss_7EFD4 __attribute__((aligned(4))) = 0;
-Obj_1_bss_7EFD8 lbl_1_bss_7EFD8;
+ReplayState lbl_1_bss_7EFD8;
 u16 lbl_1_bss_7F01C;
 u32 lbl_1_bss_7F020;
 
-typedef struct State {
-    u8 pad0[0x19];
-    u8 byte19;
-    u8 byte1a;
-    u8 byte1b;
-    u8 byte1c;
-    u8 byte1d;
-    u8 byte1e;
-    u8 byte1f;
-    u8 byte20;
-    u8 byte21;
-    u8 byte22;
-    u8 byte23;
-    u8 pad24[0x1c];
-    void *object;
-} State;
-
-
-typedef struct Object {
-    u8 pad0[0xa0];
-    u16 halfa0;
-} Object;
-
-
-
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-
-
 void fn_1_F2780(void) {
-    Object *object;
-    State *state;
-
-    
-    object = fn_1_4630(__OSCurrHeap, (1 << 16) + 0x14c, "replay.c", VERSION_SELECT(0x75, 0x75, 0x76));
-    state = (State *)&lbl_1_bss_7EFD8;
-    state->object = object;
-    lbl_1_bss_7F01C = 0;
-    object->halfa0 = 0;
-    lbl_1_bss_7EFD4 = 0x29;
-    state->byte19 = 0;
-    state->byte1a = 1;
-    state->byte1c = 0;
-    state->byte20 = 0;
-    state->byte1d = 0;
-    state->byte21 = 0;
-    state->byte1e = 0;
-    state->byte22 = 0;
-    state->byte1f = 0;
-    state->byte23 = 0;
-    *(u32 *)((u8 *)state + 0xc) = 0;
-    state->byte1b = 0;
-}
-
-/* One recorded input run: a PadControl plus how many frames it repeats; requests holds the racer slot in its low bits. */
-typedef struct ReplayEntry {
-    u8 requests;
-    s8 steer;
-    s8 accel;
-    s8 brake;
-    u8 pitch;
-    u8 side;
-    u8 count;
-} ReplayEntry;
-
-typedef struct ReplayBuffer {
-    u8 pad_0[0xA0];
-    u16 index;
-    u16 end;
-    ReplayEntry entries[1];
-} ReplayBuffer;
-
-typedef struct ReplayControl {
-    u8 pad_0[0x8];
-    u32 missed;
-    u8 pad_C[0x4];
-    u32 capacity;
-    u8 pad_14[0x5];
-    u8 playing;
-    u8 recordAll;
-    u8 pad_1B;
-    u8 repeat[4];
-    u8 pad_20[0x8];
-    s32 active[4];
-    u8 pad_38[0x8];
     ReplayBuffer *buffer;
-} ReplayControl;
+    ReplayState *state;
 
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-
+    buffer = fn_1_4630(__OSCurrHeap, sizeof(ReplayBuffer), "replay.c", VERSION_SELECT(0x75, 0x75, 0x76));
+    state = &lbl_1_bss_7EFD8;
+    state->buffer = buffer;
+    lbl_1_bss_7F01C = 0;
+    buffer->index = 0;
+    lbl_1_bss_7EFD4 = 0x29;
+    state->playing = 0;
+    state->record_all = 1;
+    state->repeat[0] = 0;
+    state->buttons[0] = 0;
+    state->repeat[1] = 0;
+    state->buttons[1] = 0;
+    state->repeat[2] = 0;
+    state->buttons[2] = 0;
+    state->repeat[3] = 0;
+    state->buttons[3] = 0;
+    state->unk_C = 0;
+    state->desynced = 0;
+}
 
 extern u32 fn_1_864E8(int);
 extern s8 fn_1_86624(void);
 extern u8 fn_1_86678(int);
-extern u8 fn_1_F2D30(void *, void *, u8);
-extern void fn_1_F2CD8(void *, void *, u8);
-
-#define g_flags lbl_1_bss_7EFD4
-#define g_ctrl (*(ReplayControl *)&lbl_1_bss_7EFD8)
-#define g_end (*(u16 *)&lbl_1_bss_7F01C)
+extern u8 fn_1_F2D30(ReplayInput *, ReplayInput **, u8);
+extern void fn_1_F2CD8(ReplayInput *, ReplayInput **, u8);
 
 void fn_1_F2820(PadControl *inputs, u8 *out, u8 *mask) {
-    ReplayEntry *entry;
+    ReplayInput *entry;
     s32 n;
     u16 flags;
     u8 i;
     u32 port;
     u8 buttons;
     u8 missed;
-    ReplayEntry *base;
+    ReplayInput *base;
 
     entry = NULL;
-    flags = g_flags;
-    base = g_ctrl.buffer->entries;
+    flags = lbl_1_bss_7EFD4;
+    base = lbl_1_bss_7EFD8.buffer->inputs;
 
     if (((flags >> 0) & 1) && !((flags >> 3) & 1) && !((flags >> 4) & 1)) {
         if ((flags >> 1) & 1) {
@@ -140,11 +72,11 @@ void fn_1_F2820(PadControl *inputs, u8 *out, u8 *mask) {
                 if (port == 0xFF) {
                     continue;
                 }
-                fn_1_F2CD8(&base[g_ctrl.buffer->index], &entry, i);
-                if (g_ctrl.playing) {
+                fn_1_F2CD8(&base[lbl_1_bss_7EFD8.buffer->index], &entry, i);
+                if (lbl_1_bss_7EFD8.playing) {
                     if (entry->count == 0) {
-                        if (&base[g_ctrl.buffer->index] == entry) {
-                            g_ctrl.buffer->index--;
+                        if (&base[lbl_1_bss_7EFD8.buffer->index] == entry) {
+                            lbl_1_bss_7EFD8.buffer->index--;
                         }
                         fn_1_F2CD8(entry - 1, &entry, i);
                     } else {
@@ -154,15 +86,15 @@ void fn_1_F2820(PadControl *inputs, u8 *out, u8 *mask) {
                     missed = 1;
                 }
                 buttons = (i & 3) | 4 | (inputs[port].requests & 0xF8);
-                if (!g_ctrl.recordAll && entry->requests == buttons && entry->steer == inputs[port].steer &&
+                if (!lbl_1_bss_7EFD8.record_all && entry->requests == buttons && entry->steer == inputs[port].steer &&
                     entry->accel == inputs[port].accel && entry->brake == inputs[port].brake &&
                     entry->pitch == inputs[port].pitch && entry->side == inputs[port].side &&
                     entry->count < 0xFF) {
                     entry->count++;
                 } else {
                     fn_1_F2D30(entry, &entry, i);
-                    if (entry - base >= g_ctrl.capacity) {
-                        g_flags |= 0x10;
+                    if (entry - base >= lbl_1_bss_7EFD8.capacity) {
+                        lbl_1_bss_7EFD4 |= 0x10;
                     } else {
                         entry->count = 0;
                         entry->requests = buttons;
@@ -171,29 +103,29 @@ void fn_1_F2820(PadControl *inputs, u8 *out, u8 *mask) {
                         entry->brake = inputs[port].brake;
                         entry->pitch = inputs[port].pitch;
                         entry->side = inputs[port].side;
-                        g_ctrl.buffer->index = entry - base;
+                        lbl_1_bss_7EFD8.buffer->index = entry - base;
                     }
                 }
             }
             if (missed) {
-                g_ctrl.missed++;
+                lbl_1_bss_7EFD8.missed++;
             }
-            g_end = g_ctrl.buffer->end = g_ctrl.buffer->index;
+            lbl_1_bss_7F01C = lbl_1_bss_7EFD8.buffer->end = lbl_1_bss_7EFD8.buffer->index;
         } else if ((flags >> 2) & 1) {
             for (i = 0; i < 4; i++) {
-                if (g_ctrl.active[i] == 0 || (fn_1_864E8(i) & 0x04000000)) {
+                if (lbl_1_bss_7EFD8.active[i] == 0 || (fn_1_864E8(i) & 0x04000000)) {
                     continue;
                 }
-                fn_1_F2CD8(&base[g_ctrl.buffer->index], &entry, i);
-                if (g_ctrl.playing) {
-                    if (g_ctrl.repeat[i] == 0) {
-                        if (&base[g_ctrl.buffer->index] == entry) {
-                            g_ctrl.buffer->index--;
+                fn_1_F2CD8(&base[lbl_1_bss_7EFD8.buffer->index], &entry, i);
+                if (lbl_1_bss_7EFD8.playing) {
+                    if (lbl_1_bss_7EFD8.repeat[i] == 0) {
+                        if (&base[lbl_1_bss_7EFD8.buffer->index] == entry) {
+                            lbl_1_bss_7EFD8.buffer->index--;
                         }
                         fn_1_F2CD8(entry - 1, &entry, i);
-                        g_ctrl.repeat[i] = entry->count;
+                        lbl_1_bss_7EFD8.repeat[i] = entry->count;
                     } else {
-                        g_ctrl.repeat[i]--;
+                        lbl_1_bss_7EFD8.repeat[i]--;
                     }
                 }
                 inputs[i].requests = entry->requests & 0xF8;
@@ -202,108 +134,87 @@ void fn_1_F2820(PadControl *inputs, u8 *out, u8 *mask) {
                 inputs[i].brake = entry->brake;
                 inputs[i].pitch = entry->pitch;
                 inputs[i].side = entry->side;
-                if (g_ctrl.repeat[i] >= entry->count) {
-                    fn_1_F2D30(&base[g_ctrl.buffer->index], &entry, i);
+                if (lbl_1_bss_7EFD8.repeat[i] >= entry->count) {
+                    fn_1_F2D30(&base[lbl_1_bss_7EFD8.buffer->index], &entry, i);
                     n = entry - base;
-                    if (n <= g_end) {
-                        g_ctrl.buffer->index = n;
-                        g_ctrl.repeat[i] = 0;
+                    if (n <= lbl_1_bss_7F01C) {
+                        lbl_1_bss_7EFD8.buffer->index = n;
+                        lbl_1_bss_7EFD8.repeat[i] = 0;
                     }
                 } else {
-                    g_ctrl.repeat[i]++;
+                    lbl_1_bss_7EFD8.repeat[i]++;
                 }
                 out[i] = inputs[i].requests & ~mask[i];
             }
-            if (g_ctrl.buffer->index > g_end) {
-                g_flags |= 0x10;
+            if (lbl_1_bss_7EFD8.buffer->index > lbl_1_bss_7F01C) {
+                lbl_1_bss_7EFD4 |= 0x10;
             }
         }
     }
 }
 
-void fn_1_F2CD8(void *value_v, void *cursor_v, u8 index) {
-    u8 *value = (u8 *)value_v; u8 **cursor = (u8 **)cursor_v;
+void fn_1_F2CD8(ReplayInput *value, ReplayInput **cursor, u8 index) {
     s32 target;
-    Obj_1_bss_7EFD8_At40 *entries_end;
-    u8 *entry;
+    ReplayInput *inputs;
+    ReplayInput *entry;
 
     // Move backward through replay entries until the requested flag or boundary is found.
     target = (s32)((u8)(index | 4));
-    entries_end = lbl_1_bss_7EFD8.unk_40 + 1;
+    inputs = lbl_1_bss_7EFD8.buffer->inputs;
     *cursor = value;
 
-    while (*cursor >= (u8 *)entries_end) {
+    while (*cursor >= inputs) {
         entry = *cursor;
-        if ((entry[0] & 7) == target) {
+        if ((entry->requests & 7) == target) {
             break;
         }
-        *cursor -= 7;
+        (*cursor)--;
     }
 
-    if (*cursor < (u8 *)entries_end) {
+    if (*cursor < inputs) {
         *cursor = value;
     }
 }
 
-u8 fn_1_F2D30(void *value_v, void *cursor_v, u8 index_u8) {
-    u8 *value = (u8 *)value_v; u8 **cursor = (u8 **)cursor_v; u32 index = index_u8;
+u8 fn_1_F2D30(ReplayInput *value, ReplayInput **cursor, u8 index_u8) {
+    u32 index = index_u8;
     u8 target;
     u32 step;
-    Obj_1_bss_7EFD8_At40 *entries_end;
+    ReplayInput *inputs;
     u8 raw;
     u8 flags;
 
     target = (s32)((u8)(index | 4));
-    entries_end = lbl_1_bss_7EFD8.unk_40 + 1;
+    inputs = lbl_1_bss_7EFD8.buffer->inputs;
 
-    if (lbl_1_bss_7EFD8.unk_1A != 0) {
-        lbl_1_bss_7EFD8.unk_1A = 0;
+    if (lbl_1_bss_7EFD8.record_all != 0) {
+        lbl_1_bss_7EFD8.record_all = 0;
         step = 0;
     } else {
         step = 1;
     }
-    *cursor = value + step * 7;
+    *cursor = value + step;
 
-    while (*cursor < (u8 *)entries_end + lbl_1_bss_7EFD8.unk_14 * 7) {
-        raw = (*cursor)[0];
+    while (*cursor < inputs + lbl_1_bss_7EFD8.unk_14) {
+        raw = (*cursor)->requests;
         flags = raw & 7;
         if ((raw & 4) == 0 || flags == target) {
             break;
         }
-        *cursor += 7;
+        (*cursor)++;
     }
 
-    return *cursor != (u8 *)entries_end + lbl_1_bss_7EFD8.unk_14 * 7;
+    return *cursor != inputs + lbl_1_bss_7EFD8.unk_14;
 }
 
-typedef struct lbl_1_bss_7EFD8_t {
-    u8 pad_0[0x40];
-    u32 fzgx_u32_48;
-} lbl_1_bss_7EFD8_t;
-
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-
-
 void fn_1_F2DDC(void) {
-    
-
     if ((lbl_1_bss_7EFD4 & 1) != 0) {
-        fn_1_46B4(__OSCurrHeap, (void *)(((lbl_1_bss_7EFD8_t *)&lbl_1_bss_7EFD8)->fzgx_u32_48), "replay.c", VERSION_SELECT(0x19d, 0x19d, 0x19e));
-        ((lbl_1_bss_7EFD8_t *)&lbl_1_bss_7EFD8)->fzgx_u32_48 = 0;
+        fn_1_46B4(__OSCurrHeap, lbl_1_bss_7EFD8.buffer, "replay.c", VERSION_SELECT(0x19d, 0x19d, 0x19e));
+        lbl_1_bss_7EFD8.buffer = NULL;
         lbl_1_bss_7F01C = 0;
         lbl_1_bss_7EFD4 = 0;
     }
 }
-
-struct fn_1_F2E50_rec {
-    u8 pad_0[0x40];
-    u32 unk_40;
-};
-
-
-
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-
 
 void fn_1_F2E50(u32 arg0) {
     if ((lbl_1_bss_7EFD4 & 1) == 0) {
@@ -311,43 +222,27 @@ void fn_1_F2E50(u32 arg0) {
     }
     lbl_1_bss_7EFD4 = 1;
     if (arg0 == 0) {
-        lbl_1_bss_7EFD4 |= 42;
-        *(u16 *)(((struct fn_1_F2E50_rec *)&lbl_1_bss_7EFD8)->unk_40 + 160) = 0;
+        lbl_1_bss_7EFD4 |= 0x2A;
+        lbl_1_bss_7EFD8.buffer->index = 0;
         lbl_1_bss_7F01C = 0;
     } else if (arg0 == 1) {
-        lbl_1_bss_7EFD4 |= 44;
-        *(u16 *)(((struct fn_1_F2E50_rec *)&lbl_1_bss_7EFD8)->unk_40 + 160) = 0;
+        lbl_1_bss_7EFD4 |= 0x2C;
+        lbl_1_bss_7EFD8.buffer->index = 0;
     }
 }
 
-#include "types.h"
-
-struct fn_1_F2EB8_lbl_1_bss_7EFD4 {
-    s8 unk_0;
-};
-
-
-
 void fn_1_F2EB8(void) {
-    u8 v0;
-    v0 = (*(struct fn_1_F2EB8_lbl_1_bss_7EFD4 *)&lbl_1_bss_7EFD4).unk_0;
-    if ((v0 & 0x1) == 0) { return; }
-    (*(struct fn_1_F2EB8_lbl_1_bss_7EFD4 *)&lbl_1_bss_7EFD4).unk_0 = (v0 & -41);
+    if ((lbl_1_bss_7EFD4 & 1) == 0) {
+        return;
+    }
+    lbl_1_bss_7EFD4 &= ~0x28;
 }
 
-#include "types.h"
-
-struct fn_1_F2EDC_lbl_1_bss_7EFD4 {
-    s8 unk_0;
-};
-
-
-
 void fn_1_F2EDC(void) {
-    u8 v0;
-    v0 = (*(struct fn_1_F2EDC_lbl_1_bss_7EFD4 *)&lbl_1_bss_7EFD4).unk_0;
-    if ((v0 & 0x1) == 0) { return; }
-    (*(struct fn_1_F2EDC_lbl_1_bss_7EFD4 *)&lbl_1_bss_7EFD4).unk_0 = (v0 | 8);
+    if ((lbl_1_bss_7EFD4 & 1) == 0) {
+        return;
+    }
+    lbl_1_bss_7EFD4 |= 8;
 }
 
 // Clears the active replay flag and marks the replay entry as ready.
@@ -362,26 +257,16 @@ void fn_1_F2EFC(void) {
     }
 
     lbl_1_bss_7EFD4 = flags & ~8;
-    lbl_1_bss_7EFD8.unk_19 = 1;
+    lbl_1_bss_7EFD8.playing = 1;
 }
 
-#include "types.h"
-
-
-
-struct fn_1_F2F34_lbl_1_bss_7EFD4 {
-    u8 unk_0;
-};
-
 u32 fn_1_F2F34(void) {
-    u8 v0;
-    v0 = (*(struct fn_1_F2F34_lbl_1_bss_7EFD4 *)&lbl_1_bss_7EFD4).unk_0;
-    if (((*(struct fn_1_F2F34_lbl_1_bss_7EFD4 *)&lbl_1_bss_7EFD4).unk_0 & 0x1) == 0) {
-    v0 = 0;
-    return v0;
+    u8 *flags = &lbl_1_bss_7EFD4;
+
+    if ((*flags & 1) == 0) {
+        return 0;
     }
-    v0 = ((v0 >> 2) & 0x1);
-    return v0;
+    return (*flags >> 2) & 1;
 }
 
 u32 fn_1_F2F58(void) {
@@ -401,137 +286,72 @@ extern u8 fn_1_3F264(u8);
 extern u8 fn_1_86810(s32);
 extern void fn_1_3EF14(u32 *);
 void fn_1_F2F84(void) {
-    Obj_1_bss_7EFD8 *p_lbl_1_bss_7EFD8;
-    u8 *v1;
-    s32 v3;
-    u8 *v18;
+    ReplayState *state;
+    ReplayInput *inputs;
+    s32 i;
+    ReplayDriver *driver;
     s32 bit;
     struct { u8 a[0x14ac]; } loc_8;
 
-    p_lbl_1_bss_7EFD8 = (Obj_1_bss_7EFD8 *)&lbl_1_bss_7EFD8;
-    v1 = (u8 *)p_lbl_1_bss_7EFD8->unk_40 + 164;
+    state = &lbl_1_bss_7EFD8;
+    inputs = state->buffer->inputs;
     fn_1_3EF14((u32 *)&loc_8);
-    *(u16 *)((u8 *)p_lbl_1_bss_7EFD8->unk_40 + 0xfef0) = 0;
-    v3 = 0;
-    while (v3 < fn_1_86624()) {
-        u32 result;
-        *((u8 *)p_lbl_1_bss_7EFD8->unk_40 + v3 * 5 + 4) = loc_8.a[v3 + 14];
-        result = fn_1_86810(v3);
-        {
-            u8 *buf = (u8 *)p_lbl_1_bss_7EFD8->unk_40;
-            buf[v3 + 0xFEF2] = result;
-        }
-        *(u16 *)((u8 *)p_lbl_1_bss_7EFD8->unk_40 + v3 * 2 + 0xff10) = 0xffff;
-        v3++;
+    state->buffer->event_count = 0;
+    i = 0;
+    while (i < fn_1_86624()) {
+        state->buffer->drivers[i].unk_4 = loc_8.a[i + 14];
+        state->buffer->last[i] = fn_1_86810(i);
+        state->buffer->slots[i] = 0xffff;
+        i++;
     }
-    lbl_1_bss_7EFD8.unk_18 = loc_8.a[8];
-    lbl_1_bss_7EFD8.unk_10 = 9300;
-    lbl_1_bss_7EFD8.unk_14 = 0xd9f8;
-    fn_80008BEC(v1, 0, 0xd9f8);
+    lbl_1_bss_7EFD8.player_count = loc_8.a[8];
+    lbl_1_bss_7EFD8.capacity = REPLAY_INPUT_MAX;
+    lbl_1_bss_7EFD8.unk_14 = REPLAY_INPUT_MAX * 6;
+    fn_80008BEC(inputs, 0, REPLAY_INPUT_MAX * 6);
     lbl_1_bss_7F01C = 0;
-    p_lbl_1_bss_7EFD8->unk_40->unk_A0 = 0;
-    lbl_1_bss_7EFD8.unk_8 = 0;
-    lbl_1_bss_7EFD8.unk_4 = 0;
-    lbl_1_bss_7EFD8.unk_19 = 0;
-    lbl_1_bss_7EFD8.unk_1A = 1;
-    lbl_1_bss_7EFD8.unk_1C = 0;
-    lbl_1_bss_7EFD8.unk_20 = 0;
-    lbl_1_bss_7EFD8.unk_24 = 0;
-    lbl_1_bss_7EFD8.unk_1D = 0;
-    lbl_1_bss_7EFD8.unk_21 = 0;
-    lbl_1_bss_7EFD8.unk_25 = 0;
-    lbl_1_bss_7EFD8.unk_1E = 0;
-    lbl_1_bss_7EFD8.unk_22 = 0;
-    lbl_1_bss_7EFD8.unk_26 = 0;
-    lbl_1_bss_7EFD8.unk_1F = 0;
-    lbl_1_bss_7EFD8.unk_23 = 0;
-    lbl_1_bss_7EFD8.unk_27 = 0;
-    p_lbl_1_bss_7EFD8->unk_40->unk_98 = fn_1_C39FC();
-    p_lbl_1_bss_7EFD8->unk_40->unk_9C = lbl_801A63C0;
-    v3 = 0;
-    while (v3 < loc_8.a[9]) {
-        v18 = (u8 *)p_lbl_1_bss_7EFD8->unk_40 + v3 * 5;
-        if (v3 < loc_8.a[8]) v18[0] = 1;
-        else v18[0] = 0;
-        v18[1] = fn_1_3F23C(v3);
-        if (v18[0] != 0) {
-            v18[2] = fn_1_3F250(v3);
+    state->buffer->index = 0;
+    lbl_1_bss_7EFD8.missed = 0;
+    lbl_1_bss_7EFD8.frame = 0;
+    lbl_1_bss_7EFD8.playing = 0;
+    lbl_1_bss_7EFD8.record_all = 1;
+    lbl_1_bss_7EFD8.repeat[0] = 0;
+    lbl_1_bss_7EFD8.buttons[0] = 0;
+    lbl_1_bss_7EFD8.done[0] = 0;
+    lbl_1_bss_7EFD8.repeat[1] = 0;
+    lbl_1_bss_7EFD8.buttons[1] = 0;
+    lbl_1_bss_7EFD8.done[1] = 0;
+    lbl_1_bss_7EFD8.repeat[2] = 0;
+    lbl_1_bss_7EFD8.buttons[2] = 0;
+    lbl_1_bss_7EFD8.done[2] = 0;
+    lbl_1_bss_7EFD8.repeat[3] = 0;
+    lbl_1_bss_7EFD8.buttons[3] = 0;
+    lbl_1_bss_7EFD8.done[3] = 0;
+    state->buffer->unk_98 = fn_1_C39FC();
+    state->buffer->unk_9C = lbl_801A63C0;
+    i = 0;
+    while (i < loc_8.a[9]) {
+        driver = &state->buffer->drivers[i];
+        if (i < loc_8.a[8]) driver->human = 1;
+        else driver->human = 0;
+        driver->machine = fn_1_3F23C(i);
+        if (driver->human != 0) {
+            driver->color = fn_1_3F250(i);
             for (bit = 0; bit < 8; bit++) {
-                if ((u8)(1 << bit) == v18[2]) {
-                    v18[2] = bit;
+                if ((u8)(1 << bit) == driver->color) {
+                    driver->color = bit;
                     break;
                 }
             }
-            v18[3] = fn_1_3F264(v3);
-        } else v18[3] = 50;
-        v3++;
+            driver->level = fn_1_3F264(i);
+        } else driver->level = 50;
+        i++;
     }
-    lbl_1_bss_7EFD8.unk_1B = 0;
+    lbl_1_bss_7EFD8.desynced = 0;
 }
 
-typedef signed char s8;
-typedef signed short s16;
+extern void fn_1_F3574(ReplayState *state, u8 index, u8 value, u8 kind, u8 result);
 
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-
-
-typedef float f32;
-
-
-extern u8 lbl_1_bss_7EFD4;
-
-
-typedef struct {
-u32 x;
-u32 y;
-u32 z;
-} ReplayTriple_F3574;
-
-typedef struct {
-u32 start0 : 15;
-u32 kind : 3;
-u32 index : 5;
-u32 value : 5;
-u32 pad0 : 4;
-u32 start : 15;
-u32 count : 5;
-u32 result : 5;
-u32 stage : 5;
-u32 pad1 : 2;
-ReplayTriple_F3574 begin[4];
-ReplayTriple_F3574 end[4];
-ReplayTriple_F3574 begin1;
-ReplayTriple_F3574 end1;
-} ReplayEvent_F3574;
-typedef struct {
-u8 pad0[0xFEF0];
-u16 eventCount;
-u8 pad1[0x1E];
-u16 slots[30];
-ReplayEvent_F3574 events[1];
-} ReplayBuffer_F3574;
-typedef struct {
-u32 unk_0;
-u32 frame;
-u8 pad0[0x10];
-u8 playerCount;
-u8 pad1[0xB];
-u8 done[4];
-u8 pad2[0x18];
-ReplayBuffer_F3574 *buffer;
-} ReplayState_F3574;
-
-
-extern void fn_1_F3574(ReplayState_F3574 *state, u8 index, u8 value, u8 kind, u8 result);
-
-
-typedef struct {
-f32 x;
-f32 y;
-f32 z;
-} ReplayPos_F326C;
 typedef struct {
 u16 count;
 u8 last[4];
@@ -554,289 +374,260 @@ extern s16 fn_1_3F0C8(void);
 extern void fn_1_862D4(int, void *);
 extern f32 fn_1_8CAF4(u32, s32);
 static inline int replay_is_recording(void) {
-if (!(*(ReplayFlags_F326C *)&lbl_1_bss_7EFD4) .active) {
-return 0;
-}
-if ((*(ReplayFlags_F326C *)&lbl_1_bss_7EFD4) .stopped) {
-return 0;
-}
-return 1;
+    if (!(*(ReplayFlags_F326C *)&lbl_1_bss_7EFD4) .active) {
+        return 0;
+    }
+    if ((*(ReplayFlags_F326C *)&lbl_1_bss_7EFD4) .stopped) {
+        return 0;
+    }
+    return 1;
 }
 static inline int replay_is_paused(void) {
-return (*(ReplayFlags_F326C *)&lbl_1_bss_7EFD4) .paused;
+    return (*(ReplayFlags_F326C *)&lbl_1_bss_7EFD4) .paused;
 }
-static inline void replay_update_last(ReplayState_F3574 *state, ReplayTrack_F326C *track, s8 count, s32 i, u8 value) {
-s32 j;
-u32 offset = i + 2;
-if (value != ((u8 *)track)[offset]) {
-for (j = 0; j < count; j++) {
-if (((u8 *)track)[offset] == fn_1_86810(j)) {
-break;
-}
-}
-if (j != count && j != i) {
-fn_1_F3574(state, i, j, 0, value);
-}
-((u8 *)track)[offset] = value;
-}
-}
-
-
-void ReplayInfoEncode(ReplayState_F3574 *state) {
-ReplayTrack_F326C *track;
-s32 count;
-u32 k;
-s32 j;
-s32 i;
-u32 buttons;
-u8 value;
-u8 valid;
-u8 idle;
-u8 active;
-s8 slot;
-ReplayPos_F326C pos;
-ReplayPos_F326C other;
-f32 dz;
-f32 dy;
-f32 dx;
-track = (ReplayTrack_F326C *)&state->buffer->eventCount;
-if (!replay_is_recording() || replay_is_paused()) {
-return;
-}
-state->frame++;
-if (track->count >= 4) {
-return;
-}
-count = fn_1_86624();
-for (i = 0; i < count; i++) {
-value = fn_1_86810(i);
-if (state->done[i] != 0) {
-continue;
-}
-buttons = fn_1_864E8(i);
-idle = value == 0;
-slot = fn_1_86678(i);
-valid = slot != -1;
-active = idle | valid;
-if (idle && fn_1_3F0C8() == 0x29 && track->count == 0) {
-fn_1_F3574(state, i, i, 5, value);
-continue;
-}
-if (!active) {
-continue;
-}
-if (buttons & 0x10000) {
-state->done[i] = 1;
-fn_1_F3574(state, i, i, 6, value);
-} else if (buttons & 0x40000) {
-fn_1_F3574(state, i, i, 7, value);
-} else if (valid) {
-if (buttons & 0x2000000) {
-fn_1_862D4(i, &pos);
-k = i;
-for (j = i + 1; j < count; j++) {
-fn_1_862D4(j, &other);
-dx = other.x;
-dx = dx - pos.x;
-dy = other.y;
-dy = dy - pos.y;
-dz = other.z;
-dz = dz - pos.z;
-dx = dx * dx;
-dx = dy * dy + dx;
-dx = dz * dz + dx;
-if (dx < 25.0f) {
-if (fn_1_8CAF4(k, j) < 5.0f) {
-fn_1_F3574(state, i, j, 2, value);
-break;
-}
-}
-}
-} else if (buttons & 0x800000) {
-fn_1_F3574(state, i, i, 3, value);
-} else {
-replay_update_last(state, track, count, i, value);
-}
-}
-}
+static inline void replay_update_last(ReplayState *state, ReplayTrack_F326C *track, s8 count, s32 i, u8 value) {
+    s32 j;
+    u32 offset = i + 2;
+    if (value != ((u8 *)track)[offset]) {
+        for (j = 0; j < count; j++) {
+            if (((u8 *)track)[offset] == fn_1_86810(j)) {
+                break;
+            }
+        }
+        if (j != count && j != i) {
+            fn_1_F3574(state, i, j, 0, value);
+        }
+        ((u8 *)track)[offset] = value;
+    }
 }
 
-typedef signed char s8;
 
+void ReplayInfoEncode(ReplayState *state) {
+    ReplayTrack_F326C *track;
+    s32 count;
+    u32 k;
+    s32 j;
+    s32 i;
+    u32 buttons;
+    u8 value;
+    u8 valid;
+    u8 idle;
+    u8 active;
+    s8 slot;
+    Vec3 pos;
+    Vec3 other;
+    f32 dz;
+    f32 dy;
+    f32 dx;
+    track = (ReplayTrack_F326C *)&state->buffer->event_count;
+    if (!replay_is_recording() || replay_is_paused()) {
+        return;
+    }
+    state->frame++;
+    if (track->count >= 4) {
+        return;
+    }
+    count = fn_1_86624();
+    for (i = 0; i < count; i++) {
+        value = fn_1_86810(i);
+        if (state->done[i] != 0) {
+            continue;
+        }
+        buttons = fn_1_864E8(i);
+        idle = value == 0;
+        slot = fn_1_86678(i);
+        valid = slot != -1;
+        active = idle | valid;
+        if (idle && fn_1_3F0C8() == 0x29 && track->count == 0) {
+            fn_1_F3574(state, i, i, 5, value);
+            continue;
+        }
+        if (!active) {
+            continue;
+        }
+        if (buttons & 0x10000) {
+            state->done[i] = 1;
+            fn_1_F3574(state, i, i, 6, value);
+        } else if (buttons & 0x40000) {
+            fn_1_F3574(state, i, i, 7, value);
+        } else if (valid) {
+            if (buttons & 0x2000000) {
+                fn_1_862D4(i, &pos);
+                k = i;
+                for (j = i + 1; j < count; j++) {
+                    fn_1_862D4(j, &other);
+                    dx = other.x;
+                    dx = dx - pos.x;
+                    dy = other.y;
+                    dy = dy - pos.y;
+                    dz = other.z;
+                    dz = dz - pos.z;
+                    dx = dx * dx;
+                    dx = dy * dy + dx;
+                    dx = dz * dz + dx;
+                    if (dx < 25.0f) {
+                        if (fn_1_8CAF4(k, j) < 5.0f) {
+                            fn_1_F3574(state, i, j, 2, value);
+                            break;
+                        }
+                    }
+                }
+            } else if (buttons & 0x800000) {
+                fn_1_F3574(state, i, i, 3, value);
+            } else {
+                replay_update_last(state, track, count, i, value);
+            }
+        }
+    }
+}
 
-
-
-typedef unsigned char u8;
-typedef unsigned short u16;
-
-
-typedef float f32;
-
-
-extern void fn_1_F3574(ReplayState_F3574 *state, u8 index, u8 value, u8 kind, u8 result);
+extern void fn_1_F3574(ReplayState *state, u8 index, u8 value, u8 kind, u8 result);
 
 
 extern void fn_1_862D4(int, void *);
 extern u8 fn_1_8682C(int index);
 
 
-void fn_1_F3574(ReplayState_F3574 *state, u8 index, u8 value, u8 kind, u8 result) {
-ReplayEvent_F3574 *event;
-s32 i;
-s8 hit;
-u16 slot;
-if (state->buffer->eventCount >= 4) {
-return;
+void fn_1_F3574(ReplayState *state, u8 index, u8 value, u8 kind, u8 result) {
+    ReplayEvent *event;
+    s32 i;
+    s8 hit;
+    u16 slot;
+    if (state->buffer->event_count >= 4) {
+        return;
+    }
+    if (state->frame > 0x7fff) {
+        return;
+    }
+    slot = state->buffer->slots[index];
+    if (slot != 0xffff) {
+        event = &state->buffer->events[slot];
+        if (state->frame - event->last_frame < 60 && event->kind == kind) {
+            hit = 0;
+            switch (event->kind) {
+                case 0:
+                if (event->value == value) {
+                    hit = 1;
+                } else {
+                    event->value = value;
+                    hit = 1;
+                    event->result = result;
+                }
+                break;
+                case 7:
+                break;
+                default:
+                hit = 1;
+                break;
+            }
+            if (hit) {
+                event->last_frame = state->frame;
+                fn_1_862D4(event->stage, &event->stage_end);
+                for (i = 0; i < state->player_count; i++) {
+                    fn_1_862D4(i, &event->end[i]);
+                }
+                return;
+            }
+        }
+    }
+    event = &state->buffer->events[state->buffer->event_count];
+    state->buffer->slots[index] = state->buffer->event_count;
+    state->buffer->event_count++;
+    event->first_frame = event->last_frame = state->frame;
+    event->index = index;
+    event->value = value;
+    event->kind = kind;
+    if (kind == 0) {
+        event->count = result - 1;
+    } else {
+        event->count = result;
+    }
+    event->result = result;
+    event->stage = fn_1_8682C(0);
+    fn_1_862D4(event->stage, &event->stage_begin);
+    event->stage_end = event->stage_begin;
+    for (i = 0; i < state->player_count; i++) {
+        fn_1_862D4(i, &event->begin[i]);
+        event->end[i] = event->begin[i];
+    }
 }
-if (state->frame > 0x7fff) {
-return;
-}
-slot = state->buffer->slots[index];
-if (slot != 0xffff) {
-event = &state->buffer->events[slot];
-if (state->frame - event->start < 60 && event->kind == kind) {
-hit = 0;
-switch (event->kind) {
-case 0:
-if (event->value == value) {
-hit = 1;
-} else {
-event->value = value;
-hit = 1;
-event->result = result;
-}
-break;
-case 7:
-break;
-default:
-hit = 1;
-break;
-}
-if (hit) {
-event->start = state->frame;
-fn_1_862D4(event->stage, (f32 *)(ReplayTriple_F3574 *)(&event->end1));
-for (i = 0; i < state->playerCount; i++) {
-fn_1_862D4(i, (f32 *)(ReplayTriple_F3574 *)(&event->end[i]));
-}
-return;
-}
-}
-}
-event = &state->buffer->events[state->buffer->eventCount];
-state->buffer->slots[index] = state->buffer->eventCount;
-state->buffer->eventCount++;
-event->start0 = event->start = state->frame;
-event->index = index;
-event->value = value;
-event->kind = kind;
-if (kind == 0) {
-event->count = result - 1;
-} else {
-event->count = result;
-}
-event->result = result;
-event->stage = fn_1_8682C(0);
-fn_1_862D4(event->stage, (f32 *)(ReplayTriple_F3574 *)(&event->begin1));
-event->end1 = event->begin1;
-for (i = 0; i < state->playerCount; i++) {
-fn_1_862D4(i, (f32 *)(ReplayTriple_F3574 *)(&event->begin[i]));
-event->end[i] = event->begin[i];
-}
-}
-
-#include "types.h"
-
-
-
-
 
 extern u8 fn_1_86678(int);
 extern u32 fn_1_864E8(int);
 extern u8 fn_1_86810(s32 index);
-extern void fn_1_F3574(ReplayState_F3574 *state, u8 index, u8 value, u8 kind, u8 result);
+extern void fn_1_F3574(ReplayState *state, u8 index, u8 value, u8 kind, u8 result);
 
 void fn_1_F37F4(void) {
     s32 index;
 
-    if (*(u16 *)((*(u32 (*)[17])&lbl_1_bss_7EFD8)[16] + 0xfef0) == 0) {
+    if (lbl_1_bss_7EFD8.buffer->event_count == 0) {
         return;
     }
 
     for (index = 0; index < 4; index++) {
-        if (index < (*(u8 (*)[5308])&lbl_1_bss_3C30)[9] &&
+        if (index < lbl_1_bss_3C30.unk_9 &&
             (s8)fn_1_86678(index) != -1 &&
-            ((u8 *)(*(u32 (*)[17])&lbl_1_bss_7EFD8))[index + 0x24] == 0 &&
+            lbl_1_bss_7EFD8.done[index] == 0 &&
             (fn_1_864E8(index) & 0x10000) != 0) {
-            fn_1_F3574((ReplayState_F3574 *)(*(u32 (*)[17])&lbl_1_bss_7EFD8), index, index, 6, fn_1_86810(index));
+            fn_1_F3574(&lbl_1_bss_7EFD8, index, index, 6, fn_1_86810(index));
         }
     }
 }
 
 extern void *fn_1_86254(int);
-static inline void fn_1_F38C0_finish(Obj_1_bss_7EFD8 *state, u8 z0, u8 z1) {
+static inline void fn_1_F38C0_finish(ReplayState *state, u8 z0, u8 z1) {
     s32 i;
-    u8 *bytes;
-    u8 *flags;
-    flags = (u8 *)&lbl_1_bss_7EFD8;
-    bytes = flags;
+    ReplayState *bytes;
+    ReplayState *words;
+
+    words = &lbl_1_bss_7EFD8;
+    bytes = words;
     for (i = 0; i < 4; i++) {
-        if (*(s32 *)(flags + 0x28) != 0) {
-            s8 v = state->unk_40->unk_A0;
+        if (words->active[0] != 0) {
+            s8 v = state->buffer->index;
             *(s8 *)((u8 *)fn_1_86254(i) + 0x474) = v;
-            state->unk_40->unk_A0++;
+            state->buffer->index++;
         }
-        bytes[0x1c] = z0;
-        bytes[0x20] = z1;
-        flags += 4;
-        bytes++;
+        bytes->repeat[0] = z0;
+        bytes->buttons[0] = z1;
+        words = (ReplayState *)((u8 *)words + sizeof(words->active[0]));
+        bytes = (ReplayState *)((u8 *)bytes + 1);
     }
-    state->unk_40->unk_A0--;
-    lbl_1_bss_7EFD8.unk_1A = 0;
-    lbl_1_bss_7EFD8.unk_1B = 0;
+    state->buffer->index--;
+    lbl_1_bss_7EFD8.record_all = 0;
+    lbl_1_bss_7EFD8.desynced = 0;
 }
 
 void fn_1_F38C0(void) {
-    Obj_1_bss_7EFD8 *p;
-    u8 *start;
-    u8 *end;
-    u8 *q;
+    ReplayState *state;
+    ReplayInput *start;
+    ReplayInput *end;
+    ReplayInput *input;
     s32 n;
 
-    p = (Obj_1_bss_7EFD8 *)&lbl_1_bss_7EFD8;
-    start = (u8 *)p->unk_40 + 0xa4;
-    p->unk_10 = 9300;
-    p->unk_14 = 0x10000 - 9736;
-    fn_80008BEC((u8 *)p + 0x28, 0, 16);
+    state = &lbl_1_bss_7EFD8;
+    start = state->buffer->inputs;
+    state->capacity = REPLAY_INPUT_MAX;
+    state->unk_14 = REPLAY_INPUT_MAX * 6;
+    fn_80008BEC(state->active, 0, sizeof(state->active));
     n = fn_1_86624();
     if (fn_1_86624() > 4) {
         n = 4;
     }
-    end = start + n * 7;
-    for (q = start; q < end; q += 7) {
-        *(u32 *)((u8 *)&lbl_1_bss_7EFD8 + 0x28 + ((*q & 3) << 2)) = 1;
+    end = start + n;
+    for (input = start; input < end; input++) {
+        lbl_1_bss_7EFD8.active[input->requests & 3] = 1;
     }
-    fn_1_F38C0_finish(p, 0, 0);
+    fn_1_F38C0_finish(state, 0, 0);
 }
-#undef p
-#undef start
-#undef n
 
-extern s32 fn_1_F45CC(u32 key, void *out);
+extern s32 fn_1_F45CC(u32 key, ReplayEventInfo *out);
 extern void fn_1_862D4(int, void *);
 
-typedef struct {
-    u16 unk_0;
-    u8 pad_2[0xA];
-    f32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-} ReplayEntry_F3AB0;
-
-void ReplayInfoDecode(Obj_1_bss_7EFD8 *obj) {
-    f32 values[3];
-    // The retail routine reserves this volatile scratch area for replay records.
-    u8 data[0xf80];
-    ReplayEntry_F3AB0 *entry;
+void ReplayInfoDecode(ReplayState *state) {
+    Vec3 pos;
+    ReplayEventInfo events[30];
+    ReplayEventInfo *event;
     s32 count;
     s32 i;
     u8 flags;
@@ -856,82 +647,34 @@ void ReplayInfoDecode(Obj_1_bss_7EFD8 *obj) {
         return;
     }
 
-    obj->unk_4++;
-    count = fn_1_F45CC((u16)obj->unk_4, data);
+    state->frame++;
+    count = fn_1_F45CC((u16)state->frame, events);
     if (count <= 0) {
         return;
     }
 
-    fn_1_862D4(0, values);
-    entry = (ReplayEntry_F3AB0 *)data;
+    fn_1_862D4(0, &pos);
+    event = events;
     for (i = 0; i < count; i++) {
-        if (obj->unk_4 == entry->unk_0 &&
-            (values[0] != entry->unk_C ||
-             values[1] != entry->unk_10 ||
-             values[2] != entry->unk_14)) {
-            lbl_1_bss_7EFD8.unk_1B = 1;
+        if (state->frame == event->first_frame &&
+            (pos.x != event->begin[0].x ||
+             pos.y != event->begin[0].y ||
+             pos.z != event->begin[0].z)) {
+            lbl_1_bss_7EFD8.desynced = 1;
         }
-        entry = (ReplayEntry_F3AB0 *)((u8 *)entry + 0x84);
+        event++;
     }
 }
 
-#ifndef GAME_MAIN_REL_REPLAY_TYPES_H
-#define GAME_MAIN_REL_REPLAY_TYPES_H
-
-#endif  // GAME_MAIN_REL_REPLAY_TYPES_H
-
-/* end game/main_rel/replay_types.h */
-
 #include "dol/boot_picture.h"
 extern s16 fn_1_7B054(void);
-extern union ReplayGhost_F3BC0 *fn_1_36AD0(void);
+extern MachineRecord *fn_1_36AD0(void);
 extern void fn_1_154CD0(u32, u32);
 extern void fn_1_3EF14(u32 *);
 extern void fn_1_78950(void);
 extern void fn_1_7899C(void);
 extern void fn_1_F43F0(u8 *, u32 *, u32, u32, u32);
 extern void fn_1_F444C(u8 *, u32 *, u32, f32);
-typedef struct {
-    u8 unk_0, unk_1, unk_2, unk_3, unk_4;
-} ReplayDriver_F3BC0;
-
-typedef union ReplayGhost_F3BC0 {
-    u32 unk_0;
-    u8 bytes[0x81C0];
-} ReplayGhost_F3BC0;
-
-typedef struct {
-    u32 a : 15;
-    u32 b : 3;
-    u32 c : 5;
-    u32 d : 5;
-    u32 pad_0 : 4;
-    u32 e : 15;
-    u32 f : 5;
-    u32 g : 5;
-    u32 h : 5;
-    u32 pad_4 : 2;
-    f32 first[4][3];
-    f32 second[4][3];
-    f32 tail[6];
-} ReplayEntry_F3BC0;
-
-typedef struct {
-    u8 pad_0[0xFF4C];
-    ReplayEntry_F3BC0 entries[1];
-} ReplayData_F3BC0;
-
-typedef struct {
-    u8 a;
-    s8 b, c, d;
-    u8 e, f, g;
-} ReplaySample_F3BC0;
-
-typedef struct {
-    u8 pad_0[0xA4];
-    ReplaySample_F3BC0 samples[1];
-} ReplaySamples_F3BC0;
-
 static inline void ReplayWriteGhostByte_F3BC0(u32 value, u8 *buffer, u32 *bits) {
     fn_1_F43F0(buffer, bits, value, 8, 0x8C000);
 }
@@ -941,7 +684,7 @@ void fn_1_F3BC0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     u32 v3;
     u8 v8;
     u32 v9;
-    u32 v28;
+    ReplayBuffer *v28;
     u32 v12;
     u64 ghostOffset;
     struct { u8 a[0x14ac]; } loc_10;
@@ -950,46 +693,46 @@ void fn_1_F3BC0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     u8 * t20;
     u8 * t21;
     u8 *v0;
-    u8 *drv;
+    ReplayDriver *drv;
     fn_1_78950();
     v0 = lbl_801A63D0;
-    fn_80008BEC(v0, 0, (0x90000 - 16384));
+    fn_80008BEC(v0, 0, 0x8C000);
     loc_8[0] = 0;
     fn_1_3EF14((u32 *)&loc_10);
-    fn_1_F43F0(v0, loc_8, (OSGetTick() & 0xFF), 8, (0x90000 - 16384));
-    fn_1_F43F0(v0, loc_8, 5, 7, (0x90000 - 16384));
-    fn_1_F43F0(v0, loc_8, fn_1_7B054(), 6, (0x90000 - 16384));
-    fn_1_F43F0(v0, loc_8, lbl_1_bss_7EFD8.unk_40->unk_98, 32, (0x90000 - 16384));
-    fn_1_F43F0(v0, loc_8, lbl_1_bss_7EFD8.unk_40->unk_9C, 32, (0x90000 - 16384));
-    fn_1_F43F0(v0, loc_8, loc_10.a[9], 5, (0x90000 - 16384));
-    fn_1_F43F0(v0, loc_8, lbl_1_bss_8B3A0.unk_8, 3, (0x90000 - 16384));
-    fn_1_F43F0(v0, loc_8, loc_10.a[5], 2, (0x90000 - 16384));
-    fn_1_F43F0(v0, loc_8, ((*(u32 *)&loc_10 & 0x20000) != 0), 1, (0x90000 - 16384));
-    fn_1_F43F0(v0, loc_8, loc_10.a[4], 7, (0x90000 - 16384));
+    fn_1_F43F0(v0, loc_8, (OSGetTick() & 0xFF), 8, 0x8C000);
+    fn_1_F43F0(v0, loc_8, 5, 7, 0x8C000);
+    fn_1_F43F0(v0, loc_8, fn_1_7B054(), 6, 0x8C000);
+    fn_1_F43F0(v0, loc_8, lbl_1_bss_7EFD8.buffer->unk_98, 32, 0x8C000);
+    fn_1_F43F0(v0, loc_8, lbl_1_bss_7EFD8.buffer->unk_9C, 32, 0x8C000);
+    fn_1_F43F0(v0, loc_8, loc_10.a[9], 5, 0x8C000);
+    fn_1_F43F0(v0, loc_8, lbl_1_bss_8B3A0.unk_8, 3, 0x8C000);
+    fn_1_F43F0(v0, loc_8, loc_10.a[5], 2, 0x8C000);
+    fn_1_F43F0(v0, loc_8, ((*(u32 *)&loc_10 & 0x20000) != 0), 1, 0x8C000);
+    fn_1_F43F0(v0, loc_8, loc_10.a[4], 7, 0x8C000);
     v3 = 0;
     v2 = 0;
     while (v2 < loc_10.a[9]) {
-    drv = (u8 *)&((ReplayDriver_F3BC0 *)lbl_1_bss_7EFD8.unk_40)[v2];
-    fn_1_F43F0(v0, loc_8, *(u8 *)(drv), 1, (0x90000 - 16384));
-    fn_1_F43F0(v0, loc_8, *(u8 *)(drv + 1), 6, (0x90000 - 16384));
-    fn_1_F43F0(v0, loc_8, *(u8 *)(drv + 4), 5, (0x90000 - 16384));
-    fn_1_F43F0(v0, loc_8, *(u8 *)(drv + 3), 7, (0x90000 - 16384));
-    if (*(u8 *)(drv) != 0) {
-    fn_1_F43F0(v0, loc_8, *(u8 *)(drv + 2), 2, (0x90000 - 16384));
-    v12 = v2 * 0x81C0;
+    drv = &lbl_1_bss_7EFD8.buffer->drivers[v2];
+    fn_1_F43F0(v0, loc_8, drv->human, 1, 0x8C000);
+    fn_1_F43F0(v0, loc_8, drv->machine, 6, 0x8C000);
+    fn_1_F43F0(v0, loc_8, drv->unk_4, 5, 0x8C000);
+    fn_1_F43F0(v0, loc_8, drv->level, 7, 0x8C000);
+    if (drv->human != 0) {
+    fn_1_F43F0(v0, loc_8, drv->color, 2, 0x8C000);
+    v12 = v2 * sizeof(MachineRecord);
     t20 = (u8 *)(fn_1_36AD0());
-    v9 = ((ReplayGhost_F3BC0 *)(t20 + v12))->unk_0;
+    v9 = ((MachineRecord *)(t20 + v12))->flags;
     t21 = (u8 *)(fn_1_36AD0());
-    OSReport("%x %x %d\n", ((ReplayGhost_F3BC0 *)(t21 + v12))->unk_0, 0x80000000, v9);
+    OSReport("%x %x %d\n", ((MachineRecord *)(t21 + v12))->flags, 0x80000000, v9);
     v8 = (v9 & 0x80000000) != 0;
-    fn_1_F43F0(v0, loc_8, v8, 1, (0x90000 - 16384));
+    fn_1_F43F0(v0, loc_8, v8, 1, 0x8C000);
     if (v8 != 0) {
     v9 = 0;
     do {
     t20 = (u8 *)fn_1_36AD0();
     ghostOffset = v12 + v9;
     ReplayWriteGhostByte_F3BC0(t20[ghostOffset], v0, loc_8);
-    } while (++v9 < 33216);
+    } while (++v9 < sizeof(MachineRecord));
     }
     v3++;
     }
@@ -998,55 +741,55 @@ void fn_1_F3BC0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     v3 = (v3 & 0xFF);
     v2 = 0;
     while (v2 < v3) {
-    fn_1_F43F0(v0, loc_8, (&lbl_1_bss_7EFD8.unk_3C)[v2], 1, (0x90000 - 16384));
+    fn_1_F43F0(v0, loc_8, lbl_1_bss_7EFD8.unk_3C[v2], 1, 0x8C000);
     v2++;
     }
     v2 = 0;
     while (v2 < v3) {
-    fn_1_F43F0(v0, loc_8, ((&lbl_1_bss_7EFD8.unk_38)[v2] - 1), 2, (0x90000 - 16384));
+    fn_1_F43F0(v0, loc_8, (lbl_1_bss_7EFD8.unk_38[v2] - 1), 2, 0x8C000);
     v2++;
     }
-    fn_1_F43F0(v0, loc_8, lbl_1_bss_7EFD8.unk_8, 20, (0x90000 - 16384));
-    fn_1_F43F0(v0, loc_8, *(u16 *)((u8 *)lbl_1_bss_7EFD8.unk_40 + 0xFEF0), 8, (0x90000 - 16384));
+    fn_1_F43F0(v0, loc_8, lbl_1_bss_7EFD8.missed, 20, 0x8C000);
+    fn_1_F43F0(v0, loc_8, lbl_1_bss_7EFD8.buffer->event_count, 8, 0x8C000);
     v2 = 0;
-    while (v2 < *(u16 *)((v28 = (u32)lbl_1_bss_7EFD8.unk_40) + 0xFEF0)) {
-    fn_1_F43F0(v0, loc_8, ((ReplayData_F3BC0 *)lbl_1_bss_7EFD8.unk_40)->entries[v2].a, 14, (0x90000 - 16384));
-    fn_1_F43F0(v0, loc_8, ((ReplayData_F3BC0 *)lbl_1_bss_7EFD8.unk_40)->entries[v2].e, 14, (0x90000 - 16384));
-    fn_1_F43F0(v0, loc_8, ((ReplayData_F3BC0 *)lbl_1_bss_7EFD8.unk_40)->entries[v2].b, 4, (0x90000 - 16384));
-    fn_1_F43F0(v0, loc_8, ((ReplayData_F3BC0 *)lbl_1_bss_7EFD8.unk_40)->entries[v2].c, 5, (0x90000 - 16384));
-    fn_1_F43F0(v0, loc_8, ((ReplayData_F3BC0 *)lbl_1_bss_7EFD8.unk_40)->entries[v2].d, 5, (0x90000 - 16384));
-    fn_1_F43F0(v0, loc_8, ((ReplayData_F3BC0 *)lbl_1_bss_7EFD8.unk_40)->entries[v2].f, 5, (0x90000 - 16384));
-    fn_1_F43F0(v0, loc_8, ((ReplayData_F3BC0 *)lbl_1_bss_7EFD8.unk_40)->entries[v2].g, 5, (0x90000 - 16384));
-    fn_1_F43F0(v0, loc_8, ((ReplayData_F3BC0 *)lbl_1_bss_7EFD8.unk_40)->entries[v2].h, 5, (0x90000 - 16384));
+    while (v2 < (v28 = lbl_1_bss_7EFD8.buffer)->event_count) {
+    fn_1_F43F0(v0, loc_8, lbl_1_bss_7EFD8.buffer->events[v2].first_frame, 14, 0x8C000);
+    fn_1_F43F0(v0, loc_8, lbl_1_bss_7EFD8.buffer->events[v2].last_frame, 14, 0x8C000);
+    fn_1_F43F0(v0, loc_8, lbl_1_bss_7EFD8.buffer->events[v2].kind, 4, 0x8C000);
+    fn_1_F43F0(v0, loc_8, lbl_1_bss_7EFD8.buffer->events[v2].index, 5, 0x8C000);
+    fn_1_F43F0(v0, loc_8, lbl_1_bss_7EFD8.buffer->events[v2].value, 5, 0x8C000);
+    fn_1_F43F0(v0, loc_8, lbl_1_bss_7EFD8.buffer->events[v2].count, 5, 0x8C000);
+    fn_1_F43F0(v0, loc_8, lbl_1_bss_7EFD8.buffer->events[v2].result, 5, 0x8C000);
+    fn_1_F43F0(v0, loc_8, lbl_1_bss_7EFD8.buffer->events[v2].stage, 5, 0x8C000);
     v9 = 0;
-    while (v9 < lbl_1_bss_7EFD8.unk_18) {
-    fn_1_F444C(v0, loc_8, (0x90000 - 16384), ((ReplayData_F3BC0 *)lbl_1_bss_7EFD8.unk_40)->entries[v2].first[v9][0]);
-    fn_1_F444C(v0, loc_8, (0x90000 - 16384), ((ReplayData_F3BC0 *)lbl_1_bss_7EFD8.unk_40)->entries[v2].first[v9][1]);
-    fn_1_F444C(v0, loc_8, (0x90000 - 16384), ((ReplayData_F3BC0 *)lbl_1_bss_7EFD8.unk_40)->entries[v2].first[v9][2]);
-    fn_1_F444C(v0, loc_8, (0x90000 - 16384), ((ReplayData_F3BC0 *)lbl_1_bss_7EFD8.unk_40)->entries[v2].second[v9][0]);
-    fn_1_F444C(v0, loc_8, (0x90000 - 16384), ((ReplayData_F3BC0 *)lbl_1_bss_7EFD8.unk_40)->entries[v2].second[v9][1]);
-    fn_1_F444C(v0, loc_8, (0x90000 - 16384), ((ReplayData_F3BC0 *)lbl_1_bss_7EFD8.unk_40)->entries[v2].second[v9][2]);
+    while (v9 < lbl_1_bss_7EFD8.player_count) {
+    fn_1_F444C(v0, loc_8, 0x8C000, lbl_1_bss_7EFD8.buffer->events[v2].begin[v9].x);
+    fn_1_F444C(v0, loc_8, 0x8C000, lbl_1_bss_7EFD8.buffer->events[v2].begin[v9].y);
+    fn_1_F444C(v0, loc_8, 0x8C000, lbl_1_bss_7EFD8.buffer->events[v2].begin[v9].z);
+    fn_1_F444C(v0, loc_8, 0x8C000, lbl_1_bss_7EFD8.buffer->events[v2].end[v9].x);
+    fn_1_F444C(v0, loc_8, 0x8C000, lbl_1_bss_7EFD8.buffer->events[v2].end[v9].y);
+    fn_1_F444C(v0, loc_8, 0x8C000, lbl_1_bss_7EFD8.buffer->events[v2].end[v9].z);
     v9++;
     }
-    fn_1_F444C(v0, loc_8, (0x90000 - 16384), ((ReplayData_F3BC0 *)lbl_1_bss_7EFD8.unk_40)->entries[v2].tail[0]);
-    fn_1_F444C(v0, loc_8, (0x90000 - 16384), ((ReplayData_F3BC0 *)lbl_1_bss_7EFD8.unk_40)->entries[v2].tail[1]);
-    fn_1_F444C(v0, loc_8, (0x90000 - 16384), ((ReplayData_F3BC0 *)lbl_1_bss_7EFD8.unk_40)->entries[v2].tail[2]);
-    fn_1_F444C(v0, loc_8, (0x90000 - 16384), ((ReplayData_F3BC0 *)lbl_1_bss_7EFD8.unk_40)->entries[v2].tail[3]);
-    fn_1_F444C(v0, loc_8, (0x90000 - 16384), ((ReplayData_F3BC0 *)lbl_1_bss_7EFD8.unk_40)->entries[v2].tail[4]);
-    fn_1_F444C(v0, loc_8, (0x90000 - 16384), ((ReplayData_F3BC0 *)lbl_1_bss_7EFD8.unk_40)->entries[v2].tail[5]);
+    fn_1_F444C(v0, loc_8, 0x8C000, lbl_1_bss_7EFD8.buffer->events[v2].stage_begin.x);
+    fn_1_F444C(v0, loc_8, 0x8C000, lbl_1_bss_7EFD8.buffer->events[v2].stage_begin.y);
+    fn_1_F444C(v0, loc_8, 0x8C000, lbl_1_bss_7EFD8.buffer->events[v2].stage_begin.z);
+    fn_1_F444C(v0, loc_8, 0x8C000, lbl_1_bss_7EFD8.buffer->events[v2].stage_end.x);
+    fn_1_F444C(v0, loc_8, 0x8C000, lbl_1_bss_7EFD8.buffer->events[v2].stage_end.y);
+    fn_1_F444C(v0, loc_8, 0x8C000, lbl_1_bss_7EFD8.buffer->events[v2].stage_end.z);
     v2++;
     }
-    ((Obj_1_bss_7EFD8_At40 *)v28)->unk_A0 = ((Obj_1_bss_7EFD8_At40 *)v28)->unk_A2;
-    fn_1_F43F0(v0, loc_8, lbl_1_bss_7EFD8.unk_40->unk_A0, VERSION_SELECT(14, 14, 13), (0x90000 - 16384));
+    v28->index = v28->end;
+    fn_1_F43F0(v0, loc_8, lbl_1_bss_7EFD8.buffer->index, VERSION_SELECT(14, 14, 13), 0x8C000);
     v2 = 0;
-    while (v2 <= ((Obj_1_bss_7EFD8_At40 *)(v28 = (u32)lbl_1_bss_7EFD8.unk_40))->unk_A0) {
-    fn_1_F43F0(v0, loc_8, ((ReplaySamples_F3BC0 *)v28)->samples[v2].a, 8, (0x90000 - 16384));
-    fn_1_F43F0(v0, loc_8, ((ReplaySamples_F3BC0 *)lbl_1_bss_7EFD8.unk_40)->samples[v2].d, 8, (0x90000 - 16384));
-    fn_1_F43F0(v0, loc_8, ((ReplaySamples_F3BC0 *)lbl_1_bss_7EFD8.unk_40)->samples[v2].e, 7, (0x90000 - 16384));
-    fn_1_F43F0(v0, loc_8, ((ReplaySamples_F3BC0 *)lbl_1_bss_7EFD8.unk_40)->samples[v2].f, 7, (0x90000 - 16384));
-    fn_1_F43F0(v0, loc_8, ((ReplaySamples_F3BC0 *)lbl_1_bss_7EFD8.unk_40)->samples[v2].g, 8, (0x90000 - 16384));
-    fn_1_F43F0(v0, loc_8, ((ReplaySamples_F3BC0 *)lbl_1_bss_7EFD8.unk_40)->samples[v2].b, 8, (0x90000 - 16384));
-    fn_1_F43F0(v0, loc_8, ((ReplaySamples_F3BC0 *)lbl_1_bss_7EFD8.unk_40)->samples[v2].c, 8, (0x90000 - 16384));
+    while (v2 <= (v28 = lbl_1_bss_7EFD8.buffer)->index) {
+    fn_1_F43F0(v0, loc_8, v28->inputs[v2].requests, 8, 0x8C000);
+    fn_1_F43F0(v0, loc_8, lbl_1_bss_7EFD8.buffer->inputs[v2].brake, 8, 0x8C000);
+    fn_1_F43F0(v0, loc_8, lbl_1_bss_7EFD8.buffer->inputs[v2].pitch, 7, 0x8C000);
+    fn_1_F43F0(v0, loc_8, lbl_1_bss_7EFD8.buffer->inputs[v2].side, 7, 0x8C000);
+    fn_1_F43F0(v0, loc_8, lbl_1_bss_7EFD8.buffer->inputs[v2].count, 8, 0x8C000);
+    fn_1_F43F0(v0, loc_8, lbl_1_bss_7EFD8.buffer->inputs[v2].steer, 8, 0x8C000);
+    fn_1_F43F0(v0, loc_8, lbl_1_bss_7EFD8.buffer->inputs[v2].accel, 8, 0x8C000);
     v2++;
     }
     fn_1_154CD0((u32)v0, ((((loc_8[0] + 7) >> 3) + 31) & ~0x1F));
@@ -1129,71 +872,67 @@ u32 fn_1_F453C(struct fn_1_F453C_Arg0 *arg0, struct fn_1_F453C_Arg1 *arg1, u32 a
 }
 
 u32 fn_1_F4594(void) {
-    return lbl_1_bss_7EFD8.unk_4;
+    return lbl_1_bss_7EFD8.frame;
 }
 
 u32 fn_1_F45A4(void) {
-    return lbl_1_bss_7EFD8.unk_8;
+    return lbl_1_bss_7EFD8.missed;
 }
 
 u32 fn_1_F45B4(void) {
     return ((PPC_CNTLZW(((lbl_1_bss_7EFD4 >> 4) & 0x1)) >> 5) & 0xFF);
 }
 
-typedef struct { u8 raw[0x80]; } ReplayEntry_F45CC;
-typedef struct { u8 raw[0x84]; } ReplayOutput;
-typedef struct { u32 w[3]; } CopyChunk;
-
-s32 fn_1_F45CC(u32 key, void *out) {
+s32 fn_1_F45CC(u32 key, ReplayEventInfo *out) {
     s32 out_count;
-    Obj_1_bss_7EFD8 *global;
-    ReplayOutput *dst;
+    ReplayState *state;
+    ReplayEventInfo *dst;
     s32 i;
-    ReplayEntry_F45CC *entry;
+    ReplayEvent *event;
 
     key &= 0xffff;
     if (key > 0x7fff) {
         return 0;
     }
     out_count = 0;
-    global = &lbl_1_bss_7EFD8;
+    state = &lbl_1_bss_7EFD8;
     i = 0;
-    entry = (ReplayEntry_F45CC *)((u8 *)global->unk_40 + 0xff4c);
-    while (i < (s32)*(u16 *)((u8 *)global->unk_40 + 0xfef0)) {
+    event = state->buffer->events;
+    while (i < state->buffer->event_count) {
         u16 first;
         u16 last;
 
-        first = (*(u16 *)(entry->raw) >> 1) & 0x7fff;
+        first = event->first_frame;
         if (key >= first) {
-            last = (*(u16 *)(entry->raw + 4) >> 1) & 0x7fff;
+            last = event->last_frame;
             if (key <= last) {
-                if (out_count < 0x1e) {
+                if (out_count < 30) {
                 } else {
-                    out_count = 0x1d;
+                    out_count = 29;
                 }
-                dst = (ReplayOutput *)((u8 *)out + out_count * 0x84);
+                dst = &out[out_count];
                 out_count++;
-                *(u16 *)(dst->raw + 0) = first;
-                *(u16 *)(dst->raw + 2) = (*(u16 *)(entry->raw + 4) >> 1) & 0x7fff;
-                dst->raw[4] = (*(u32 *)(entry->raw) >> 14) & 7;
-                dst->raw[5] = (entry->raw[2] >> 1) & 0x1f;
-                dst->raw[6] = (*(u32 *)(entry->raw + 4) >> 12) & 0x1f;
-                dst->raw[7] = (*(u16 *)(entry->raw + 6) >> 7) & 0x1f;
-                dst->raw[8] = (entry->raw[7] >> 2) & 0x1f;
-                *(CopyChunk *)(dst->raw + 0x0c) = *(CopyChunk *)(entry->raw + 0x08);
-                *(CopyChunk *)(dst->raw + 0x3c) = *(CopyChunk *)(entry->raw + 0x38);
-                *(CopyChunk *)(dst->raw + 0x18) = *(CopyChunk *)(entry->raw + 0x14);
-                *(CopyChunk *)(dst->raw + 0x48) = *(CopyChunk *)(entry->raw + 0x44);
-                *(CopyChunk *)(dst->raw + 0x24) = *(CopyChunk *)(entry->raw + 0x20);
-                *(CopyChunk *)(dst->raw + 0x54) = *(CopyChunk *)(entry->raw + 0x50);
-                *(CopyChunk *)(dst->raw + 0x30) = *(CopyChunk *)(entry->raw + 0x2c);
-                *(CopyChunk *)(dst->raw + 0x60) = *(CopyChunk *)(entry->raw + 0x5c);
-                *(CopyChunk *)(dst->raw + 0x6c) = *(CopyChunk *)(entry->raw + 0x68);
-                *(CopyChunk *)(dst->raw + 0x78) = *(CopyChunk *)(entry->raw + 0x74);
+                dst->first_frame = first;
+                dst->last_frame = event->last_frame;
+                dst->kind = event->kind;
+                dst->index = event->index;
+                dst->count = event->count;
+                dst->result = event->result;
+                dst->stage = event->stage;
+                dst->begin[0] = event->begin[0];
+                dst->end[0] = event->end[0];
+                dst->begin[1] = event->begin[1];
+                dst->end[1] = event->end[1];
+                dst->begin[2] = event->begin[2];
+                dst->end[2] = event->end[2];
+                dst->begin[3] = event->begin[3];
+                dst->end[3] = event->end[3];
+                dst->stage_begin = event->stage_begin;
+                dst->stage_end = event->stage_end;
             }
         }
         i++;
-        entry++;
+        event++;
     }
     return out_count;
 }
@@ -1260,11 +999,11 @@ static inline s32 read_version_bits(struct fn_1_F4810_Arg0 *src, u32 *pos, s32 c
 /* Three bytes of a read 0x81C0-byte record. The record arrives untyped, so MWCC recomputes its
  * address after the read loop instead of hoisting it out of the outer loop (retail). */
 static inline void replay_copy_record_bytes(u8 *out, void *arg) {
-    u8 *buffer = arg;
+    MachineRecord *record = arg;
 
-    out[0] = buffer[0x81a4];
-    out[1] = buffer[0x81ac];
-    out[2] = buffer[0x81b4];
+    out[0] = record->parts[0].id;
+    out[1] = record->parts[1].id;
+    out[2] = record->parts[2].id;
 }
 
 void fn_1_F4810(struct fn_1_F4810_Arg0 *arg0, struct fn_1_F4810_Arg1 *arg1, u8 *arg2, struct fn_1_F4810_Arg3 *arg3, struct fn_1_F4810_Arg4 *arg4, struct fn_1_F4810_Arg5 *arg5, struct fn_1_F4810_Arg6 *arg6, u8 *arg7, u8 *arg8) {
@@ -1297,8 +1036,8 @@ void fn_1_F4810(struct fn_1_F4810_Arg0 *arg0, struct fn_1_F4810_Arg1 *arg1, u8 *
             if (version < 2) pos += 7;
             *arg7 = read_bits(arg0, &pos, 1);
             if (*arg7) {
-                u8 buffer[0x81c0];
-                for (j = 0; j < 0x81c0; j++) {
+                u8 buffer[sizeof(MachineRecord)];
+                for (j = 0; j < sizeof(MachineRecord); j++) {
                     buffer[j] = read_bits(arg0, &pos, 8);
                 }
                 replay_copy_record_bytes(out, buffer);

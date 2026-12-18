@@ -12,43 +12,13 @@
 
 /* bg_lig_b.c: stage particle spawners (main.rel, one translation unit) */
 
-/* the 0xE8-byte record fn_1_58E3C copies into a free effect slot */
-typedef struct ParticleDesc {
-    u8 pad_0[0xC];
-    s16 unk_C;
-    u8 pad_E[2];
-    s32 unk_10;
-    u8 pad_14[4];
-    s16 unk_18;
-    u16 unk_1A;
-    f32 unk_1C;
-    f32 unk_20;
-    f32 unk_24;
-    f32 unk_28;
-    f32 unk_2C;
-    f32 unk_30;
-    void *unk_34;
-    u8 pad_38[4];
-    Vec3 unk_3C;
-    Vec3 unk_48;
-    u8 pad_54[0x1C];
-    Vec3 unk_70;
-    u8 pad_7C[0xC];
-    Vec3 unk_88;
-    Vec3 unk_94;
-    u8 pad_A0[0xC];
-    s16 unk_AC;
-    u8 pad_AE[4];
-    u16 unk_B2;
-    u8 pad_B4[0x34];
-} ParticleDesc;
+#include "game/effect.h"
 
 #include "game/game_main.h"
 extern u32 lbl_801A63C0;
 
 extern s32 fn_1_66B8(void *arg0, f32 arg1);
 extern u32 fn_1_584AC(void);
-extern s16 fn_1_58E3C(void *source);
 /* one step of the executable's random generator, lbl_801A63C0 */
 /* a random number in 0..1 */
 #define RAND() ((u16)fn_1_584AC() / 32767.0f)
@@ -71,7 +41,7 @@ static inline f32 nearest_camera(Vec3 *p) {
 }
 
 void fn_1_D6748(Vec3 *a, Vec3 *b, s16 kind) {
-    ParticleDesc desc;
+    EffectObject desc;
     f32 s;
 
     if (fn_1_66B8(a, 4.0f) == 0 && fn_1_66B8(b, 4.0f) == 0) {
@@ -80,28 +50,28 @@ void fn_1_D6748(Vec3 *a, Vec3 *b, s16 kind) {
     if (nearest_camera(a) < 2000.0f || nearest_camera(b) < 2000.0f) {
         return;
     }
-    memset(&desc, 0, 0xE8);
-    desc.unk_18 = 0;
-    desc.unk_C = 0x13;
-    desc.unk_1A = 0xFFFF;
-    desc.unk_88 = *a;
+    memset(&desc, 0, sizeof(desc));
+    desc.id = 0;
+    desc.type = 0x13;
+    desc.view_mask = 0xFFFF;
+    desc.end = *a;
     desc.unk_94 = *b;
-    desc.unk_3C = *b;
+    desc.pos = *b;
     {
         Vec3 zero = {0.0f, 0.0f, 0.0f};
-        desc.unk_48 = zero;
+        desc.vel = zero;
     }
-    desc.unk_28 = 1.0 + 0.2 * (rand15() / 32767.0f - 0.5);
+    desc.scale = 1.0 + 0.2 * (rand15() / 32767.0f - 0.5);
     desc.unk_30 = 1.0 + 0.2 * (rand15() / 32767.0f - 0.5);
     desc.unk_B2 = kind;
     s = 0.8f + 0.2f * RAND();
-    desc.unk_1C = 255.0f * (0.5f * (1.0f + s)) / 255.0f;
-    desc.unk_20 = 224.0f * s / 255.0f;
-    desc.unk_24 = 176.0f * s / 255.0f;
-    desc.unk_70.x = 0.8f * (RAND() - 0.5f);
-    desc.unk_70.y = 0.8f * (RAND() - 0.5f);
-    desc.unk_70.z = 0.8f * (RAND() - 0.5f);
-    lbl_8006D668(&desc.unk_70);
+    desc.color.x = 255.0f * (0.5f * (1.0f + s)) / 255.0f;
+    desc.color.y = 224.0f * s / 255.0f;
+    desc.color.z = 176.0f * s / 255.0f;
+    desc.dir.x = 0.8f * (RAND() - 0.5f);
+    desc.dir.y = 0.8f * (RAND() - 0.5f);
+    desc.dir.z = 0.8f * (RAND() - 0.5f);
+    lbl_8006D668(&desc.dir);
     desc.unk_AC = 20;
     fn_1_58E3C(&desc);
 }
@@ -149,7 +119,7 @@ static inline Vec3 zero_vec(void) {
 
 
 void fn_1_D6C10(Vec3 *pos, f32 scale) {
-    ParticleDesc desc;
+    EffectObject desc;
     f32 pos_range = 10.0f;
     f32 vel_range = 0.02f;
     f32 speed;
@@ -163,36 +133,36 @@ void fn_1_D6C10(Vec3 *pos, f32 scale) {
                 return;
             }
             memset(&desc, 0, sizeof(desc));
-            desc.unk_18 = 0;
-            desc.unk_C = 13;
-            desc.unk_1A = 0xFFFF;
+            desc.id = 0;
+            desc.type = 13;
+            desc.view_mask = 0xFFFF;
             rise = 0.09;
             rise *= scale;
             speed = rise;
-            desc.unk_34 = lbl_1_bss_38458->entries[EFFECT_MODEL_45].model;
+            desc.model = lbl_1_bss_38458->entries[EFFECT_MODEL_45].model;
             n = 1;
             while (n != 0) {
-                desc.unk_3C = *pos;
-                desc.unk_3C.x += pos_range * (RAND() - 0.5);
-                desc.unk_3C.y += pos_range * (RAND() - 0.5);
-                desc.unk_3C.z += pos_range * (RAND() - 0.5);
-                desc.unk_48 = zero_vec();
-                desc.unk_10 = 60.0f * (1.5f + 0.5f * RAND());
-                desc.unk_48.x += vel_range * (RAND() - 0.5);
-                desc.unk_48.z += vel_range * (RAND() - 0.5);
-                desc.unk_48.y += 0.1 + speed * RAND();
+                desc.pos = *pos;
+                desc.pos.x += pos_range * (RAND() - 0.5);
+                desc.pos.y += pos_range * (RAND() - 0.5);
+                desc.pos.z += pos_range * (RAND() - 0.5);
+                desc.vel = zero_vec();
+                desc.timer = 60.0f * (1.5f + 0.5f * RAND());
+                desc.vel.x += vel_range * (RAND() - 0.5);
+                desc.vel.z += vel_range * (RAND() - 0.5);
+                desc.vel.y += 0.1 + speed * RAND();
                 desc.unk_B2 = 14;
-                desc.unk_3C.x -= desc.unk_48.x;
-                desc.unk_3C.y -= desc.unk_48.y;
-                desc.unk_3C.z -= desc.unk_48.z;
-                desc.unk_28 = 1.0 * scale;
-                desc.unk_2C = 30.0 * scale;
+                desc.pos.x -= desc.vel.x;
+                desc.pos.y -= desc.vel.y;
+                desc.pos.z -= desc.vel.z;
+                desc.scale = 1.0 * scale;
+                desc.scale_target = 30.0 * scale;
                 tint = 0.8f + 0.2f * RAND();
-                desc.unk_1C = 221.0f * (0.5f * (1.0f + tint)) / 255.0f;
-                desc.unk_20 = 221.0f * tint / 255.0f;
-                desc.unk_24 = 255.0f * tint / 255.0f;
-                desc.unk_88.x = 0.05 + 0.02 * RAND();
-                desc.unk_88.y = 0.2f;
+                desc.color.x = 221.0f * (0.5f * (1.0f + tint)) / 255.0f;
+                desc.color.y = 221.0f * tint / 255.0f;
+                desc.color.z = 255.0f * tint / 255.0f;
+                desc.end.x = 0.05 + 0.02 * RAND();
+                desc.end.y = 0.2f;
                 desc.unk_AC = 182.04444885253906 * (RAND() - 0.5);
                 fn_1_58E3C(&desc);
                 n--;

@@ -1,74 +1,49 @@
 #include "types.h"
 #include "sofdec/mpv.h"
+#include "sofdec/mpv_context.h"
 
-typedef struct MovieObject {
-    u8 pad_0[0x278];
-    u32 value_278;
-} MovieObject;
-extern s32 fn_12_CAB4();
-extern u32 fn_12_A660(u32, u32);
-
-
-/* --- rel/movie_module/fn_12_A9C4.c --- */
-
-int fn_12_A9C4(void *movie, void *out_a, void *out_b) {
-    if (fn_12_CAB4(movie, out_a, out_b)) {
-        return ((int)fn_12_A660(0, 0xff03020e));
+int fn_12_A9C4(MPVContext *movie, s32 *first, s32 *second) {
+    if (fn_12_CAB4(movie)) {
+        return fn_12_A660(0, 0xff03020e);
     }
 
-    *(u32 *)out_a = *(u32 *)((u8 *)movie + 0x284);
-    *(u32 *)out_b = *(u32 *)((u8 *)movie + 0x288);
+    *first = movie->link_flag_0;
+    *second = movie->link_flag_1;
     return 0;
 }
 
+int fn_12_AA38(MPVContext *movie, s32 *buffer_size, s32 *delay, s32 *byte_rate) {
+    s32 rate;
 
-/* --- rel/movie_module/fn_12_AA38.c --- */
-int fn_12_AA38(void *movie, void *out_a, void *out_b, void *out_c) {
-    s32 scale;
-
-    if (fn_12_CAB4(movie, out_a, out_b)) {
+    if (fn_12_CAB4(movie)) {
         return fn_12_A660(0, 0xff03020f);
     }
 
-    *(u32 *)out_a = *(u32 *)((u8 *)movie + 0x27c) << 11;
-    *(u32 *)out_b = *(u32 *)((u8 *)movie + 0x28c);
-    scale = *(s32 *)((u8 *)movie + 0x278);
+    *buffer_size = movie->vbv_buffer_units << 11;
+    *delay = movie->vbv_delay;
+    rate = movie->bit_rate;
 
-    if (scale == 0x3FFFF) {
-        *(u32 *)out_c = -1;
+    if (rate == 0x3FFFF) {
+        *byte_rate = -1;
     } else {
-        *(s32 *)out_c =
-            (*(s32 *)((u8 *)movie + 0x28c) * scale) / 1800;
+        *byte_rate = (movie->vbv_delay * rate) / 1800;
     }
 
     return 0;
 }
 
-s32 fn_12_AB00(MovieObject *movie, u32 *out) {
-    if (fn_12_CAB4(movie, out)) {
-        return ((s32)fn_12_A660(0, 0xff03020d));
+s32 fn_12_AB00(MPVContext *movie, s32 *bit_rate) {
+    if (fn_12_CAB4(movie)) {
+        return fn_12_A660(0, 0xff03020d);
     }
-    *out = movie->value_278;
+    *bit_rate = movie->bit_rate;
     return 0;
 }
 
-
-/* --- rel/movie_module/fn_12_AB60.c --- */
-
-struct fn_12_AB60_Copy80 { u32 a[20]; };
-
-s32 fn_12_AB60(u32 arg0, u32 arg1) {
-    u32 v0;
-    u32 t0, t1;
-    t0 = ((u32)fn_12_CAB4( (MovieObject *)(u32)(arg0), (u32 *)(u32)(arg1)));
-    v0 = t0;
-    if ((s32)t0 != 0) {
-    v0 = 0;
-    t1 = fn_12_A660(v0, (0xFF030000 + 524));
-    v0 = t1;
-    } else {
-    *(struct fn_12_AB60_Copy80 *)arg1 = *(struct fn_12_AB60_Copy80 *)((u8 *)arg0 + 464);
-    v0 = 0;
+s32 fn_12_AB60(MPVContext *movie, MPVPictureAttributes *picture) {
+    if (fn_12_CAB4(movie) != 0) {
+        return fn_12_A660(0, 0xFF03020C);
     }
-    return v0;
+    *picture = movie->condition_state.picture;
+    return 0;
 }

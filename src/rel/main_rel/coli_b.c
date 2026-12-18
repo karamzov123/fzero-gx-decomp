@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
+#include "game/machine_parameters.h"
 #include "version.h"
 #include "rel/main_rel/sound_se.h"
 #include "dol/mathutil.h"
@@ -518,16 +519,6 @@ typedef struct Sig_fn_1_2A694_N { u8 p[0x98]; u32 v98; u32 v9c; } Sig_fn_1_2A694
 
 
 /* fn_1_17098 */
-struct fn_1_2D038_Text {
-    u32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    u32 pad_10[7];
-    f32 unk_2C;
-    u32 unk_30;
-    u32 pad_34[9];
-};
 
 
 
@@ -1017,24 +1008,6 @@ typedef struct StcoliObj {
     s16 s5DA;               /* 0x5DA */
 } StcoliObj;
 
-/* fn_1_2277C */
-typedef struct StcoliDesc {
-    char *name;             /* 0x00 */
-    u8 pad04[0x50];
-    Vec3 wheelPos[4];  /* 0x54 */
-    Vec3 pointPos[4];  /* 0x84 */
-} StcoliDesc;
-
-/* fn_1_2277C */
-typedef struct {
-    f32 field_0;
-    f32 divisor;
-    f32 x;
-    f32 y;
-    u8  pad_10[0x30];
-    f32 limit;
-} fn_1_229EC_ctrl;
-
 
 /* fn_1_22B10 */
 typedef struct StcoliNode_fn_1_22B10 StcoliNode_fn_1_22B10;
@@ -1054,50 +1027,6 @@ struct StcoliNode_fn_1_22B10 {
 
 
 
-
-/* fn_1_22B10 */
-struct fn_1_22B10_Arg0 {
-    u8 pad_0[0x4];
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    u8 pad_18[0x4];
-    f32 unk_1C;
-    f32 unk_20;
-    u8 pad_24[0x10];
-    f32 unk_34;
-    u8 pad_38[0x4];
-    f32 unk_3C;
-};
-
-/* fn_1_22E8C */
-typedef struct Fn_1_22E8CInput {
-    unsigned char pad00[0x04];
-    float field04;
-    float field08;
-    float field0c;
-    float field10;
-    float field14;
-    float field18;
-    float field1c;
-    float field20;
-    float field24;
-    float field28;
-    float field2c;
-    float field30;
-    float field34;
-    float field38;
-    float field3c;
-    float field40;
-    float field44;
-    unsigned char field48;
-    unsigned char field49;
-    unsigned char pad4a[0x02];
-    float field4c;
-    float field50;
-} Fn_1_22E8CInput;
 
 /* fn_1_22E8C */
 typedef struct Fn_1_22E8COutput {
@@ -2365,10 +2294,10 @@ void fn_1_21CFC(void *entity, Vec3 *scale, f32 t);
 void fn_1_21F18(StcoliDrawEntity *entity, f32 *scale, f32 time);
 void fn_1_2221C(fn_1_2221C_Obj *obj, Vec3 *scale, f32 t);
 s32 fn_1_224F8(Vec3 *start, Vec3 *end, u32 *mask);
-void fn_1_2277C(StcoliObj *obj, StcoliDesc *desc);
-void fn_1_229EC(fn_1_229EC_ctrl *ctrl, f32 *out_pos, f32 *out_mag);
-void fn_1_22B10(struct fn_1_22B10_Arg0 *p, f32 speed);
-void fn_1_22E8C(Fn_1_22E8COutput *self, Fn_1_22E8CInput *source);
+void fn_1_2277C(StcoliObj *obj, MachineParameterRecord *desc);
+void fn_1_229EC(MachineParameterRecord *ctrl, f32 *out_pos, f32 *out_mag);
+void fn_1_22B10(MachineParameterRecord *p, f32 speed);
+void fn_1_22E8C(Fn_1_22E8COutput *self, MachineParameterRecord *source);
 void fn_1_22F90(CarBody *arg0, int arg1);
 void fn_1_23500(Fn_1_23500 *self, f32 value);
 void fn_1_235C8(Sig_fn_1_235C8_Fn_1_235C8 *self);
@@ -2447,7 +2376,7 @@ static inline f32 coli_vec_distance(Vec3 *a, Vec3 *b)
 
 /* 0x30 */
 
-void fn_1_2277C(StcoliObj *obj, StcoliDesc *desc)
+void fn_1_2277C(StcoliObj *obj, MachineParameterRecord *desc)
 {
     s32 i;
     f32 len;
@@ -2459,7 +2388,7 @@ void fn_1_2277C(StcoliObj *obj, StcoliDesc *desc)
     obj->s06 = 0;
     strncpy(obj->name, desc->name, 31);
     obj->name[31] = 0;
-    fn_1_22E8C((void *)obj, (void *)desc);
+    fn_1_22E8C((void *)obj, desc);
 
     obj->fAC = 52.0f * obj->size / 16.0f;
     obj->fB0 = 45.0f * obj->size / 16.0f;
@@ -2468,7 +2397,7 @@ void fn_1_2277C(StcoliObj *obj, StcoliDesc *desc)
     obj->f228 = 0.0f;
     for (i = 0; i < 4; i++) {
         obj->wheels[i].f44 = 0.0f;
-        obj->wheels[i].pos = desc->wheelPos[i];
+        obj->wheels[i].pos = desc->wheel_pos[i];
         obj->wheels[i].vel.x = 0.0f;
         obj->wheels[i].vel.y = 0.0f;
         obj->wheels[i].vel.z = 0.0f;
@@ -2481,7 +2410,7 @@ void fn_1_2277C(StcoliObj *obj, StcoliDesc *desc)
     obj->maxX = 1.0f;
     for (i = 0; i < 4; i++) {
         pt = &obj->points[i];
-        pt->pos = desc->pointPos[i];
+        pt->pos = desc->point_pos[i];
         pt->vel.x = 0.0f;
         pt->vel.y = 0.0f;
         pt->vel.z = 0.0f;
@@ -2539,15 +2468,15 @@ static void stcoli_restart(CarBody *obj)
 }
 
 
-void fn_1_229EC(fn_1_229EC_ctrl *ctrl, f32 *out_pos, f32 *out_mag)
+void fn_1_229EC(MachineParameterRecord *ctrl, f32 *out_pos, f32 *out_mag)
 {
     f32 y;
     f32 x;
     f32 delta;
     f32 mag;
     f32 falloff;
-    x = ctrl->x;
-    y = ctrl->y;
+    x = ctrl->unk_8;
+    y = ctrl->unk_C;
     mag = *out_mag;
 {
     f32 total;
@@ -2567,7 +2496,7 @@ void fn_1_229EC(fn_1_229EC_ctrl *ctrl, f32 *out_pos, f32 *out_mag)
 }
     {
         f32 lim;
-        if (*out_pos > (lim = ctrl->limit)) {
+        if (*out_pos > (lim = ctrl->unk_40)) {
             *out_pos = *out_pos - lim;
         } else {
             *out_pos = 0.0f;
@@ -2578,8 +2507,8 @@ void fn_1_229EC(fn_1_229EC_ctrl *ctrl, f32 *out_pos, f32 *out_mag)
         delta *= 0.05f;
     }
 
-    *out_mag = *out_mag + ((((f32)(1000.0f) * ((delta))))) / ctrl->divisor;
-    *out_mag = *out_mag - ((*out_mag * *out_mag) * 8.0f) / ctrl->divisor;
+    *out_mag = *out_mag + ((((f32)(1000.0f) * ((delta))))) / ctrl->weight;
+    *out_mag = *out_mag - ((*out_mag * *out_mag) * 8.0f) / ctrl->weight;
     if (216.0 * *out_mag < 2.0) {
         *out_mag = 0.0f;
     }
@@ -2603,7 +2532,7 @@ static f32 stcoli_param_unknown(f32 x)
     return y * 2.0f;
 }
 
-void fn_1_22B10(struct fn_1_22B10_Arg0 *p, f32 speed) {
+void fn_1_22B10(MachineParameterRecord *p, f32 speed) {
     f32 a;
     f32 b;
     f32 d;
@@ -2691,7 +2620,7 @@ void fn_1_22B10(struct fn_1_22B10_Arg0 *p, f32 speed) {
         }
     }
 
-    if (p->unk_4 < 700.0f && p->unk_8 > 0.7f) {
+    if (p->weight < 700.0f && p->unk_8 > 0.7f) {
         p->unk_8 = 0.7f;
     }
 
@@ -2714,35 +2643,35 @@ void fn_1_22B10(struct fn_1_22B10_Arg0 *p, f32 speed) {
 /* fzgx:end fn_1_22B10 */
 
 /* fzgx:begin fn_1_22E8C */
-void fn_1_22E8C(Fn_1_22E8COutput *self, Fn_1_22E8CInput *source) {
-    float first = source->field04;
+void fn_1_22E8C(Fn_1_22E8COutput *self, MachineParameterRecord *source) {
+    float first = source->weight;
 
     self->field08 = first;
-    self->field0c = source->field10;
-    self->field28 = source->field14;
-    self->field14 = source->field20;
-    self->field1c = source->field28;
-    self->field20 = source->field2c;
-    self->field24 = source->field30;
-    self->field30 = source->field44;
-    self->field10 = source->field18;
-    self->field2c = source->field1c;
-    self->field477 = source->field48;
-    self->field34 = source->field4c;
-    self->field38 = source->field50;
-    self->field18 = source->field24;
-    self->field220 = source->field08;
-    self->field22c = source->field0c;
-    self->field230 = 0.57 * source->field34;
-    self->field234 = source->field38;
-    self->field238 = source->field3c;
-    self->field23c = source->field40;
-    if (source->field49 & 1) {
+    self->field0c = source->unk_10;
+    self->field28 = source->unk_14;
+    self->field14 = source->unk_20;
+    self->field1c = source->unk_28;
+    self->field20 = source->unk_2C;
+    self->field24 = source->unk_30;
+    self->field30 = source->unk_44;
+    self->field10 = source->unk_18;
+    self->field2c = source->unk_1C;
+    self->field477 = source->unk_48;
+    self->field34 = source->unk_4C;
+    self->field38 = source->unk_50;
+    self->field18 = source->unk_24;
+    self->field220 = source->unk_8;
+    self->field22c = source->unk_C;
+    self->field230 = 0.57 * source->unk_34;
+    self->field234 = source->unk_38;
+    self->field238 = source->unk_3C;
+    self->field23c = source->unk_40;
+    if (source->unk_49 & 1) {
         self->flags |= 0x100;
     } else {
         self->flags &= ~0x100;
     }
-    if (source->field49 & 2) {
+    if (source->unk_49 & 2) {
         self->flags |= (1u << 31);
     } else {
         self->flags &= 0x7fffffff;

@@ -1,5 +1,8 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "game/machine_parameters.h"
+#include "game/machine_record.h"
 #include "types.h"
+#include "game/customize_view.h"
 #include "game/game_progress.h"
 #include "game/light.h"
 #include "game/scene_models.h"
@@ -21,22 +24,6 @@
 #include "rel/main_rel/part_display.h"
 #include "rel/main_rel/selection_text.h"
 
-typedef struct {
-    f32 unk_0;  // 0 loads, 8 stores
-    f32 unk_4;  // 0 loads, 8 stores
-    f32 unk_8;  // 0 loads, 7 stores
-    f32 unk_C;  // 0 loads, 7 stores
-    u8 pad_10[0x10];
-    f32 unk_20;  // 7 loads, 0 stores
-    f32 unk_24;  // 7 loads, 0 stores
-    u8 pad_28[0x10];
-    u8 unk_38;  // 0 loads, 8 stores
-    u8 pad_39[0xF];
-    f32 unk_48;  // 0 loads, 5 stores
-    u8 pad_4C[0xC];
-    u32 unk_58;  // 0 loads, 8 stores
-    u8 pad_5C[0x134];
-} Obj_3_bss_241E0;
 /* ---- the scene state, defined in customize.c ---- */
 typedef struct {
     u32 flags;
@@ -54,17 +41,12 @@ typedef struct {
 } CustomizeState;
 extern CustomizeState lbl_3_bss_F0;
 typedef struct {
-    u8 id;
-    u8 pad_1[3];
-    u32 object[1];
-} CustomizePart;
-typedef struct {
     s16 count;
     s16 items[26];
 } CustomizeChoices;
 /* the part selection panel */
 typedef struct {
-    CustomizePart parts[3];
+    MachinePart parts[3];
     s16 category;
     s16 variants[3];
     CustomizeChoices choices[3];
@@ -75,18 +57,7 @@ typedef struct {
     s16 machine;
 } CustomizePanel;
 extern CustomizePanel lbl_3_bss_20;
-/* a garage save record */
-typedef struct {
-    u32 flags;
-    u8 pad_4[3];
-    u8 unk_7;
-    u8 pad_8[0x8198];
-    u8 machine;
-    u8 pad_81A1[3];
-    CustomizePart parts[3];
-    u8 pad_81BC[4];
-} CustomizePlayer;
-extern CustomizePlayer lbl_3_bss_140[4];
+extern MachineRecord lbl_3_bss_140[4];
 extern s16 lbl_3_bss_20844;
 extern u32 lbl_3_bss_20848;
 /* a 0x440-byte entry record */
@@ -139,7 +110,6 @@ extern CustomizeCourse lbl_3_bss_7E084[44];
 extern s16 lbl_3_bss_7E23C;
 extern s16 lbl_3_bss_18;
 extern s16 lbl_3_data_C4;
-extern Obj_3_bss_241E0 lbl_3_bss_241E0;
 
 /* ---- main.rel ---- */
 /* a loaded model: textures with flag 0x20000 take their matrix from fn_1_560F0 */
@@ -166,7 +136,7 @@ typedef struct {
     Vec3 target;
     u8 pad_1C[0x8];
 } Obj_3_bss_A2468;
-extern char *lbl_1_data_21078[];
+#include "game/name_tables.h"
 
 #include "game/game_main.h"
 
@@ -181,18 +151,18 @@ extern s32 lbl_3_bss_24370;
 
 extern s32 lbl_1_data_416B8[][3];
 #include "game/mode.h"
-#include "game/name_tables.h"
+
 extern s16 lbl_3_bss_7EBAC;
 extern s16 lbl_3_bss_7EBB0[41];
 extern s16 lbl_3_bss_7EC02;
 extern char *fn_1_14FEAC(s16 arg0, s16 arg1, s16 arg2, char *out, s16 arg4);
-extern void fn_1_14F6F8(s16, s16, s16, char *);
+extern void fn_1_14F6F8(s16, s16, s16, MachineParameterRecord *);
 extern void fn_1_136714(f32 arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, FontVertexCallback arg7);
 extern void fn_1_51914(const FontDrawPacket *src);
 extern void fn_1_51564(u16, u16, u16, u16, u16, u16);
 extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
 extern void fn_1_51990(FontDrawPacket *);
-extern u32 fn_1_13EF64(u32, u32, u32, char *, u32, FontColor *, void *, f32);
+extern u32 fn_1_13EF64(u32, u32, u32, MachineParameterRecord *, u32, FontColor *, void *, f32);
 extern u16 fn_1_A5DB0(void);
 extern s8 fn_1_A5DC4(void);
 extern f32 lbl_8006D188(s16);
@@ -670,7 +640,7 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
     char text[0x40];
     FontDrawPacket packet;
     FontDrawPacket icon;
-    char desc[0xB8];
+    MachineParameterRecord desc;
     s16 mode;
     s16 count;
     s32 col;
@@ -739,7 +709,7 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
     fn_1_4AE0C("%s\n", fn_1_14EE00(lbl_3_bss_6D8C0[b].grade, text, mode));
 
     count = fn_1_14EF40(a, b, c);
-    fn_1_14F6F8(a, b, c, desc);
+    fn_1_14F6F8(a, b, c, &desc);
 
     fn_1_49410();
     fn_1_495FC();
@@ -814,7 +784,7 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
 
     {
         FontColor color1 = {0xFF, 0xFF, 0x00, 0x00};
-        fn_1_13EF64(0x1FB, 0x16A, 100, desc, 0x8906, &color1, color, 0.3f * alpha);
+        fn_1_13EF64(0x1FB, 0x16A, 100, &desc, 0x8906, &color1, color, 0.3f * alpha);
     }
 }
 
@@ -843,7 +813,7 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
     fn_1_4F734(&packet);
 
 void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
-    char desc[0xB4];
+    MachineParameterRecord desc;
     FontDrawPacket packet;
     FontDrawPacket icon;
     char text[0x40];
@@ -922,8 +892,8 @@ void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
         packet.alpha = alpha;
         fn_1_4F734(&packet);
 
-        fn_80008BA8(desc, &lbl_1_data_28060.entries[idx], 0xB4);
-        level = lbl_1_data_28060.entries[idx].unk_4;
+        fn_80008BA8(&desc, &lbl_1_data_28060.entries[idx], sizeof(desc));
+        level = lbl_1_data_28060.entries[idx].weight;
 
         fn_1_49410();
         fn_1_495FC();
@@ -1012,7 +982,7 @@ void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
 
         {
             FontColor color1 = {0xFF, 0xFF, 0x00, 0x00};
-            fn_1_13EF64(0x1FB, 0x16A, 100, desc, 0x8906, &color1, color, 0.3f * alpha);
+            fn_1_13EF64(0x1FB, 0x16A, 100, &desc, 0x8906, &color1, color, 0.3f * alpha);
         }
     }
 }
@@ -1732,7 +1702,7 @@ s32 fn_3_20B3C(s16 *selected) {
     f32 mtx[3][4];
     s16 i;
     Vec3 pos;
-    CustomizePlayer *player;
+    MachineRecord *player;
     CustomizeEntry *machine;
     f32 radius;
     f32 sine;
@@ -1783,7 +1753,7 @@ s32 fn_3_20B3C(s16 *selected) {
             lbl_8006DB74(mtx);
             fn_1_55FF0(lbl_3_bss_18 / 10.0f);
             fn_1_14E2DC(lbl_3_bss_21960[i], lbl_3_bss_20848, 1.0f);
-            kind = player->unk_7;
+            kind = player->entrant.emblem_count;
             if (kind != 0 && kind <= 4) {
                 machine = lbl_3_bss_2C7C0[i].entry;
                 if (machine != NULL && machine->unk_3A4 != NULL) {
@@ -1798,7 +1768,7 @@ s32 fn_3_20B3C(s16 *selected) {
         } else {
             mathutil_mtxA_rotate_y(182.04445f * (lbl_801A66A0 % 360));
             fn_1_870BC(&lbl_3_bss_20860[i], 1, &lbl_3_bss_20860[i], 0, 4, 1.0f);
-            kind = player->unk_7;
+            kind = player->entrant.emblem_count;
             if (kind != 0 && kind <= 4) {
                 machine = lbl_3_bss_2C7C0[i].entry;
                 if (machine != NULL && machine->unk_3A4 != NULL) {
@@ -2338,16 +2308,16 @@ void CD_PartsShopDisp(void) {
     f32 length;
 
     fn_1_133DBC((void *)1);
-    lbl_3_bss_241E0.unk_38 = 0;
-    lbl_3_bss_241E0.unk_58 = 0;
-    lbl_3_bss_241E0.unk_0 = 0.0f;
-    lbl_3_bss_241E0.unk_4 = -71.0f;
-    lbl_3_bss_241E0.unk_8 = lbl_3_bss_241E0.unk_20;
-    lbl_3_bss_241E0.unk_C = lbl_3_bss_241E0.unk_24;
+    lbl_3_bss_241E0[0].unk_38 = 0;
+    lbl_3_bss_241E0[0].unk_58 = 0;
+    lbl_3_bss_241E0[0].unk_0 = 0.0f;
+    lbl_3_bss_241E0[0].unk_4 = -71.0f;
+    lbl_3_bss_241E0[0].unk_8 = lbl_3_bss_241E0[0].unk_20;
+    lbl_3_bss_241E0[0].unk_C = lbl_3_bss_241E0[0].unk_24;
 #if VERSION != VERSION_JPN
-    lbl_3_bss_241E0.unk_48 = fn_1_A6FE8();
+    lbl_3_bss_241E0[0].unk_48 = fn_1_A6FE8();
 #endif
-    fn_1_8D1EC(&lbl_3_bss_241E0, fn_3_1EC2C, 0);
+    fn_1_8D1EC(&lbl_3_bss_241E0[0], fn_3_1EC2C, 0);
     fn_3_2A2F8(552, 25, 5, 15, lbl_1_bss_7F0C0.tickets);
 #if VERSION == VERSION_JPN
     if (lbl_3_bss_7EBA0 > 6)
@@ -2892,13 +2862,13 @@ void CD_PartsSelDisp(void) {
         s16 cat;
 
         fn_1_133DBC((void *)1);
-        lbl_3_bss_241E0.unk_38 = 0;
-        lbl_3_bss_241E0.unk_58 = 0;
-        lbl_3_bss_241E0.unk_0 = 147.0f;
-        lbl_3_bss_241E0.unk_4 = 0.0f;
-        lbl_3_bss_241E0.unk_8 = lbl_3_bss_241E0.unk_20;
-        lbl_3_bss_241E0.unk_C = lbl_3_bss_241E0.unk_24;
-        fn_1_8D1EC(&lbl_3_bss_241E0, fn_3_1F958, NULL);
+        lbl_3_bss_241E0[0].unk_38 = 0;
+        lbl_3_bss_241E0[0].unk_58 = 0;
+        lbl_3_bss_241E0[0].unk_0 = 147.0f;
+        lbl_3_bss_241E0[0].unk_4 = 0.0f;
+        lbl_3_bss_241E0[0].unk_8 = lbl_3_bss_241E0[0].unk_20;
+        lbl_3_bss_241E0[0].unk_C = lbl_3_bss_241E0[0].unk_24;
+        fn_1_8D1EC(&lbl_3_bss_241E0[0], fn_3_1F958, NULL);
         fn_3_24138(166, 214, 200);
         cat = lbl_3_bss_20.category;
 #if VERSION == VERSION_JPN
@@ -3217,7 +3187,7 @@ void fn_3_26A34(s16 x, s16 y, s16 z) {
     f32 front;
 
     front = z - 10;
-    color = lbl_3_bss_20.parts[lbl_3_bss_20.category].object[lbl_3_bss_20.sel[lbl_3_bss_20.category]];
+    color = lbl_3_bss_20.parts[lbl_3_bss_20.category].colors[lbl_3_bss_20.sel[lbl_3_bss_20.category]];
 
     pkt = lbl_1_rodata_26F8;
     pkt.image = 0x8904;
@@ -3351,13 +3321,13 @@ void CD_ColChgDisp(void) {
 
     language = lbl_3_bss_F0.language;
     fn_1_133DBC((void *)1);
-    lbl_3_bss_241E0.unk_38 = 0;
-    lbl_3_bss_241E0.unk_58 = 0;
-    lbl_3_bss_241E0.unk_0 = 147.0f;
-    lbl_3_bss_241E0.unk_4 = 0.0f;
-    lbl_3_bss_241E0.unk_8 = lbl_3_bss_241E0.unk_20;
-    lbl_3_bss_241E0.unk_C = lbl_3_bss_241E0.unk_24;
-    fn_1_8D1EC(&lbl_3_bss_241E0, fn_3_1FF7C, 0);
+    lbl_3_bss_241E0[0].unk_38 = 0;
+    lbl_3_bss_241E0[0].unk_58 = 0;
+    lbl_3_bss_241E0[0].unk_0 = 147.0f;
+    lbl_3_bss_241E0[0].unk_4 = 0.0f;
+    lbl_3_bss_241E0[0].unk_8 = lbl_3_bss_241E0[0].unk_20;
+    lbl_3_bss_241E0[0].unk_C = lbl_3_bss_241E0[0].unk_24;
+    fn_1_8D1EC(&lbl_3_bss_241E0[0], fn_3_1FF7C, 0);
     fn_1_134AD4();
     if (fn_3_837C(lbl_3_bss_F0.index) == 1) {
         fn_1_13ABA8(TOOLKIT_B_MODE_B);
@@ -3779,15 +3749,15 @@ void CD_CarShopDisp(void) {
         view.flags = 10;
         view.flags |= 0x04000000;
         view.vertex_callback = fn_3_2406C;
-        lbl_3_bss_241E0.unk_38 = 1;
-        lbl_3_bss_241E0.unk_58 = 1;
-        lbl_3_bss_241E0.unk_0 = lbl_3_bss_241E0.unk_4 = 0.0f;
-        lbl_3_bss_241E0.unk_8 = lbl_3_bss_241E0.unk_20;
-        lbl_3_bss_241E0.unk_C = lbl_3_bss_241E0.unk_24;
+        lbl_3_bss_241E0[0].unk_38 = 1;
+        lbl_3_bss_241E0[0].unk_58 = 1;
+        lbl_3_bss_241E0[0].unk_0 = lbl_3_bss_241E0[0].unk_4 = 0.0f;
+        lbl_3_bss_241E0[0].unk_8 = lbl_3_bss_241E0[0].unk_20;
+        lbl_3_bss_241E0[0].unk_C = lbl_3_bss_241E0[0].unk_24;
 #if VERSION != VERSION_JPN
-        lbl_3_bss_241E0.unk_48 = 1.3333334f;
+        lbl_3_bss_241E0[0].unk_48 = 1.3333334f;
 #endif
-        fn_1_8D3F8(&lbl_3_bss_241E0, &view, fn_3_20374, &origin);
+        fn_1_8D3F8(&lbl_3_bss_241E0[0], &view, fn_3_20374, &origin);
     }
     fn_1_133DBC((void *)1);
     fn_1_134AD4();
@@ -4032,17 +4002,17 @@ void CD_FZCarSelDisp(void) {
         view.y = 308.0f + offset;
         view.z = 80.0f;
         view.flags = 10;
-        lbl_3_bss_241E0.unk_38 = 1;
-        lbl_3_bss_241E0.unk_58 = 1;
-        lbl_3_bss_241E0.unk_0 = lbl_3_bss_241E0.unk_4 = 0.0f;
-        lbl_3_bss_241E0.unk_8 = lbl_3_bss_241E0.unk_20;
-        lbl_3_bss_241E0.unk_C = lbl_3_bss_241E0.unk_24;
+        lbl_3_bss_241E0[0].unk_38 = 1;
+        lbl_3_bss_241E0[0].unk_58 = 1;
+        lbl_3_bss_241E0[0].unk_0 = lbl_3_bss_241E0[0].unk_4 = 0.0f;
+        lbl_3_bss_241E0[0].unk_8 = lbl_3_bss_241E0[0].unk_20;
+        lbl_3_bss_241E0[0].unk_C = lbl_3_bss_241E0[0].unk_24;
         view.flags |= 0x04000000;
         view.vertex_callback = fn_3_2406C;
 #if VERSION != VERSION_JPN
-        lbl_3_bss_241E0.unk_48 = 1.3333334f;
+        lbl_3_bss_241E0[0].unk_48 = 1.3333334f;
 #endif
-        fn_1_8D3F8(&lbl_3_bss_241E0, &view, fn_3_20748, &origin);
+        fn_1_8D3F8(&lbl_3_bss_241E0[0], &view, fn_3_20748, &origin);
     }
     fn_1_133DBC((void *)1);
     fn_1_134AD4();
@@ -4131,9 +4101,9 @@ static inline void toolkit_b_draw_slot(s16 index, FontVertexCallback clip, f32 a
     if (!(lbl_3_bss_140[index].flags & 0x80000000)) {
         fn_3_1C278(-1, -1, -1, -1, clip, alpha);
     } else if (!(lbl_3_bss_140[index].flags & 0x40000000)) {
-        fn_3_1C278(lbl_3_bss_140[index].machine, -1, -1, -1, clip, alpha);
+        fn_3_1C278(lbl_3_bss_140[index].car, -1, -1, -1, clip, alpha);
     } else {
-        fn_3_1C278(lbl_3_bss_140[index].machine, lbl_3_bss_140[index].parts[0].id, lbl_3_bss_140[index].parts[1].id,
+        fn_3_1C278(lbl_3_bss_140[index].car, lbl_3_bss_140[index].parts[0].id, lbl_3_bss_140[index].parts[1].id,
                    lbl_3_bss_140[index].parts[2].id, clip, alpha);
     }
 }
@@ -4149,16 +4119,16 @@ void CD_SaveNoSel(void) {
     s16 slot;
 
     fn_1_133DBC((void *)1);
-    lbl_3_bss_241E0.unk_38 = 0;
-    lbl_3_bss_241E0.unk_58 = 0;
-    lbl_3_bss_241E0.unk_0 = 0.0f;
-    lbl_3_bss_241E0.unk_4 = -98.0f;
-    lbl_3_bss_241E0.unk_8 = lbl_3_bss_241E0.unk_20;
-    lbl_3_bss_241E0.unk_C = lbl_3_bss_241E0.unk_24;
+    lbl_3_bss_241E0[0].unk_38 = 0;
+    lbl_3_bss_241E0[0].unk_58 = 0;
+    lbl_3_bss_241E0[0].unk_0 = 0.0f;
+    lbl_3_bss_241E0[0].unk_4 = -98.0f;
+    lbl_3_bss_241E0[0].unk_8 = lbl_3_bss_241E0[0].unk_20;
+    lbl_3_bss_241E0[0].unk_C = lbl_3_bss_241E0[0].unk_24;
 #if VERSION != VERSION_JPN
-    lbl_3_bss_241E0.unk_48 = fn_1_A6FE8();
+    lbl_3_bss_241E0[0].unk_48 = fn_1_A6FE8();
 #endif
-    fn_1_8D1EC(&lbl_3_bss_241E0, fn_3_20B3C, &lbl_3_bss_F0.index);
+    fn_1_8D1EC(&lbl_3_bss_241E0[0], fn_3_20B3C, &lbl_3_bss_F0.index);
     fn_1_134AD4();
     fn_1_13ABA8(TOOLKIT_B_MODE_A);
     fn_1_138120(fn_3_2B750(TOOLKIT_B_MSG(43), lbl_3_bss_F0.language));
@@ -4411,16 +4381,16 @@ void CD_ItemShopDisp(void) {
     f32 time;
 
     fn_1_133DBC((void *)1);
-    lbl_3_bss_241E0.unk_38 = 0;
-    lbl_3_bss_241E0.unk_58 = 0;
-    lbl_3_bss_241E0.unk_0 = 0.0f;
-    lbl_3_bss_241E0.unk_4 = -71.0f;
-    lbl_3_bss_241E0.unk_8 = lbl_3_bss_241E0.unk_20;
-    lbl_3_bss_241E0.unk_C = lbl_3_bss_241E0.unk_24;
+    lbl_3_bss_241E0[0].unk_38 = 0;
+    lbl_3_bss_241E0[0].unk_58 = 0;
+    lbl_3_bss_241E0[0].unk_0 = 0.0f;
+    lbl_3_bss_241E0[0].unk_4 = -71.0f;
+    lbl_3_bss_241E0[0].unk_8 = lbl_3_bss_241E0[0].unk_20;
+    lbl_3_bss_241E0[0].unk_C = lbl_3_bss_241E0[0].unk_24;
 #if VERSION != VERSION_JPN
-    lbl_3_bss_241E0.unk_48 = fn_1_A6FE8();
+    lbl_3_bss_241E0[0].unk_48 = fn_1_A6FE8();
 #endif
-    fn_1_8D1EC(&lbl_3_bss_241E0, fn_3_1EFE4, 0);
+    fn_1_8D1EC(&lbl_3_bss_241E0[0], fn_3_1EFE4, 0);
     fn_3_2A2F8(552, 25, 5, 15, lbl_1_bss_7F0C0.tickets);
 #if VERSION == VERSION_JPN
     if (lbl_3_bss_7E23C > 5)
@@ -4746,13 +4716,13 @@ void fn_3_2C73C(void *colors, CustomizeModel *model, Vec3 from, Vec3 to, S16Vec3
     lbl_3_bss_A2498.z = from.z * rest + to.z * ratio;
     lbl_3_bss_A24A4 = (Vec3){0.0f, 0.0f, 0.0f};
     lbl_3_bss_A2494 = t;
-    lbl_3_bss_241E0.unk_38 = 0;
-    lbl_3_bss_241E0.unk_58 = 0;
-    lbl_3_bss_241E0.unk_0 = 14.0f * CLAMP(t, 0.0f, 10.0f);
-    lbl_3_bss_241E0.unk_4 = -99.0f + 4.3f * CLAMP(t, 0.0f, duration);
+    lbl_3_bss_241E0[0].unk_38 = 0;
+    lbl_3_bss_241E0[0].unk_58 = 0;
+    lbl_3_bss_241E0[0].unk_0 = 14.0f * CLAMP(t, 0.0f, 10.0f);
+    lbl_3_bss_241E0[0].unk_4 = -99.0f + 4.3f * CLAMP(t, 0.0f, duration);
     if (entry->flags & 0x04000000) {
         fn_1_151BDC(colors);
     }
-    fn_1_8D1EC(&lbl_3_bss_241E0, fn_3_2C290, model);
+    fn_1_8D1EC(&lbl_3_bss_241E0[0], fn_3_2C290, model);
 }
 

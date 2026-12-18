@@ -1,130 +1,45 @@
 #include "types.h"
+#include "sofdec/mpv_context.h"
 
-typedef void (*MPVErrorCallback)(int object, int error);
+MPVErrorInfo lbl_12_bss_4E60 __attribute__((aligned(32)));
+s32 lbl_12_bss_4E74;
 
-typedef struct MPVErrorInfo {
-    union {
-        unsigned char padding_extent[20];
-        struct {
-            MPVErrorCallback callback;
-        } view_callback;
-        struct {
-            unsigned char padding_callback_object[4];
-            int callback_object;
-        } view_callback_object;
-        struct {
-            unsigned char padding_first_error[8];
-            int first_error;
-        } view_first_error;
-    } fields;
-} MPVErrorInfo;
-
-typedef struct MPVContext MPVContext;
-
-struct MPVContext {
-    union {
-        unsigned char padding_extent[4992];
-        struct {
-            unsigned char padding_error_info[544];
-            MPVErrorInfo error_info;
-        } view_error_info;
-    } fields;
-};
-extern u32 lbl_12_bss_4E60[6];
-int MPVERR_SetCode(MPVContext *handle, int error);
-extern s32 fn_12_CAB4(u32 arg0);
-
-extern u32 lbl_12_bss_4E60[6];
-
-
-
-u32 lbl_12_bss_4E60[6] __attribute__((aligned(32)));
-
-#define SKIP(n) do { bits += (n); if (bits >= 32) { bits -= 32; current = next << bits; next = *p++; } else current <<= (n); } while(0)
-#define PEEK(n, dst) do { dst = current >> (32-(n)); if (bits > 32-(n)) dst |= next >> (64-(n)-bits); } while(0)
-#define ONE(dst) do { dst = current >> 31; if (bits == 31) { current = next; next = *p++; bits = 0; } else { current <<= 1; bits++; } } while(0)
-
-/* --- rel/movie_module/fn_12_A660.c --- */
-
-typedef void (*MovieCallback)(void *);
-
-typedef struct fn_12_A660_MovieState {
-    u8 pad_0[0x220];
-    MovieCallback callback;
-    void *callback_arg;
-    s32 field_228;
-} fn_12_A660_MovieState;
-
-s32 fn_12_A660(fn_12_A660_MovieState *movie, s32 state) {
+s32 fn_12_A660(MPVContext *movie, s32 state) {
     if (movie == 0) {
-        lbl_12_bss_4E60[2] = state;
-        if (state != 0 && lbl_12_bss_4E60[0] != 0) {
-            ((MovieCallback)lbl_12_bss_4E60[0])((void *)lbl_12_bss_4E60[1]);
+        lbl_12_bss_4E60.first_error = state;
+        if (state != 0 && lbl_12_bss_4E60.callback != 0) {
+            lbl_12_bss_4E60.callback(lbl_12_bss_4E60.callback_object, state);
         }
     } else {
-        movie->field_228 = state;
-        if (state != 0 && movie->callback != 0) {
-            movie->callback(movie->callback_arg);
+        movie->error_info.first_error = state;
+        if (state != 0 && movie->error_info.callback != 0) {
+            movie->error_info.callback(movie->error_info.callback_object, state);
         }
     }
     return state;
 }
 
-/* --- rel/movie_module/fn_12_A6E8.c --- */
-
-
-
-
-static inline int MPVERR_SetCode(MPVContext *handle, int error) {
-    if (handle == 0) {
-        ((MPVErrorInfo *)&lbl_12_bss_4E60)->fields.view_first_error.first_error = error;
-        if (error != 0 && ((MPVErrorInfo *)&lbl_12_bss_4E60)->fields.view_callback.callback != 0) {
-            ((MPVErrorInfo *)&lbl_12_bss_4E60)->fields.view_callback.callback(
-                ((MPVErrorInfo *)&lbl_12_bss_4E60)->fields.view_callback_object.callback_object, error);
-        }
-    } else {
-        handle->fields.view_error_info.error_info.fields.view_first_error.first_error = error;
-        if (error != 0 &&
-            handle->fields.view_error_info.error_info.fields.view_callback.callback != 0) {
-            handle->fields.view_error_info.error_info.fields.view_callback.callback(
-                handle->fields.view_error_info.error_info.fields.view_callback_object
-                    .callback_object,
-                error);
-        }
+int fn_12_A6E8(MPVContext *handle, MPVErrorCallback callback, void *object) {
+    if (fn_12_CAB4(handle) != 0) {
+        return fn_12_A660(0, 0xFF030203);
     }
-    return error;
-}
-
-int fn_12_A6E8(MPVContext *handle, MPVErrorCallback callback, int object) {
-    if (fn_12_CAB4( (u32)(MPVContext *)(handle)) != 0) {
-        return MPVERR_SetCode(0, 0xFF030203);
-    }
-    handle->fields.view_error_info.error_info.fields.view_callback.callback = callback;
-    handle->fields.view_error_info.error_info.fields.view_callback_object.callback_object = object;
+    handle->error_info.callback = callback;
+    handle->error_info.callback_object = object;
     return 0;
 }
 
-/* --- rel/movie_module/fn_12_A774.c --- */
-typedef struct fn_12_A774_MovieState {
-    u32 field_0;
-    u32 field_4;
-    u32 field_8;
-    u32 field_c;
-    u32 field_10;
-} fn_12_A774_MovieState;
-
-void fn_12_A774(fn_12_A774_MovieState *movie) {
-    movie->field_0 = 0;
-    movie->field_4 = 0;
-    movie->field_8 = 0;
-    movie->field_c = 0;
-    movie->field_10 = 0;
+void fn_12_A774(MPVErrorInfo *info) {
+    info->callback = 0;
+    info->callback_object = 0;
+    info->first_error = 0;
+    info->decoded_count = 0;
+    info->skipped_count = 0;
 }
 
 void fn_12_A790(void) {
-    lbl_12_bss_4E60[0] = 0;
-    lbl_12_bss_4E60[1] = 0;
-    lbl_12_bss_4E60[2] = 0;
-    lbl_12_bss_4E60[3] = 0;
-    lbl_12_bss_4E60[4] = 0;
+    lbl_12_bss_4E60.callback = 0;
+    lbl_12_bss_4E60.callback_object = 0;
+    lbl_12_bss_4E60.first_error = 0;
+    lbl_12_bss_4E60.decoded_count = 0;
+    lbl_12_bss_4E60.skipped_count = 0;
 }

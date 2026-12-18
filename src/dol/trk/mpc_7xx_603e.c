@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/trk_state.h"
 #include <dolphin/base/PPCArch.h>
 
 /* MetroTRK Processor/ppc/Generic/mpc_7xx_603e.c. Saving and restoring the extended register
@@ -6,7 +7,6 @@
  * CodeWarrior asm in the original: mfspr/mtspr of supervisor registers with no compiler
  * frame. SPRs that PPCArch.h does not name are written by number. */
 
-extern u8 gTRKCPUState[];
 extern u8 gTRKRestoreFlags[];
 
 asm void TRKSaveExtended1Block(void) {

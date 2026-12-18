@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_CAR_H
 
 #include "types.h"
+#include "game/race_result.h"
 #include "game/pad_state.h"
 #include "game/pad.h"
 #include "rel/main_rel/globals.h"
@@ -74,23 +75,7 @@ extern u32 lbl_1_bss_6D824;
 extern PadControl lbl_1_bss_A88[4];
 
 // lbl_1_bss_525C: .bss size 0x198, 2 refs from car.c
-#ifndef FZGX_TYPEDEF_Obj_1_bss_525C
-#define FZGX_TYPEDEF_Obj_1_bss_525C
-typedef struct {
-    u32 unk_0;  // 1 loads, 0 stores
-    u8 pad_4[0x1];
-    u8 unk_5;  // 1 loads, 0 stores
-    u8 pad_6[0x1];
-    u8 unk_7;  // 1 loads, 0 stores
-    u8 pad_8[0xF0];
-    u8 unk_F8;  // 2 loads, 0 stores
-    u8 pad_F9[0x98];
-    u8 unk_191;  // 2 loads, 0 stores
-    u8 unk_192;  // 2 loads, 0 stores
-    u8 pad_193[0x5];
-} Obj_1_bss_525C;
-#endif
-extern Obj_1_bss_525C lbl_1_bss_525C;
+extern RaceResult lbl_1_bss_525C;
 
 // lbl_1_bss_6D9A0: .bss size 0xBC, 2 refs from car.c
 extern u8 lbl_1_bss_6D9A0[0xBC];

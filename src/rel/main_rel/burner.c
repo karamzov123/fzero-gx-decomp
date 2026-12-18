@@ -467,7 +467,6 @@ void fn_1_988D8(void) {
 }
 
 extern void fn_1_8645C(int index, void *arg);
-extern void fn_1_58E3C(void *entry);
 extern void *fn_1_868C0(s8 arg0);
 extern void *fn_1_14DDF4(u32 arg0);
 extern u32 fn_1_584AC(void);
@@ -475,21 +474,10 @@ extern u32 fn_1_584AC(void);
 #include "mathutil_data.h"
 
 
-typedef struct BurnerFxEntry {
-    u8 pad_00[0x0c];
-    u16 unk_0c;
-    u8 pad_0e[0x0a];
-    s16 unk_18;
-    f32 unk_1c;
-    f32 unk_20;
-    f32 unk_24;
-    u8 pad_28[0x6c];
-    Vec3 unk_94;
-    u8 pad_a0[0x48];
-} BurnerFxEntry;
+#include "game/effect.h"
 
 void fn_1_988DC(BurnerObj *obj) {
-    BurnerFxEntry entry;
+    EffectObject entry;
     Vec3 newPos;
     Vec3 delta;
     Vec3 prevPos;
@@ -575,16 +563,16 @@ void fn_1_988DC(BurnerObj *obj) {
         if (fn_1_58C4() != 1) {
             break;
         }
-        memset(&entry, 0, 0xe8);
-        entry.unk_0c = 6;
+        memset(&entry, 0, sizeof(entry));
+        entry.type = 6;
         id = p->index;
-        entry.unk_18 = id;
+        entry.id = id;
         fn_1_8645C(id, lbl_801A6D00->mtxA);
-        lbl_8006E1B0(&obj->pos, (u8 *)&entry + 0x3c);
+        lbl_8006E1B0(&obj->pos, &entry.pos);
         entry.unk_94 = obj->pos;
-        entry.unk_1c = 0.003921568859368563f * obj->color.x;
-        entry.unk_20 = 0.003921568859368563f * obj->color.y;
-        entry.unk_24 = 0.003921568859368563f * obj->color.z;
+        entry.color.x = 0.003921568859368563f * obj->color.x;
+        entry.color.y = 0.003921568859368563f * obj->color.y;
+        entry.color.z = 0.003921568859368563f * obj->color.z;
         fn_1_58E3C(&entry);
         break;
     case 2:

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/hud_source.h"
 #include "game/movie_display.h"
 #include "game/race_select.h"
 #include "rel/main_rel/load_api.h"
@@ -199,7 +200,7 @@ u32 lbl_1_bss_BC, lbl_1_bss_B8, lbl_1_bss_B4, lbl_1_bss_B0, lbl_1_bss_AC, lbl_1_
 static u32 s_bss_78;
 static u32 s_bss_7C;
 StoryProgress lbl_1_bss_9C;
-u8 lbl_1_bss_84[0x18];
+HudSource lbl_1_bss_84;
 #if VERSION == VERSION_PAL
 static u32 s_pal_bss_88; /* Unknown retail object: only PAL has it and nothing reads it */
 #endif

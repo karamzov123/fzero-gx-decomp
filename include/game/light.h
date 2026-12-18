@@ -16,6 +16,15 @@ typedef struct LightDef {
     /* +0x30 */ f32 cutoff;
 } LightDef;
 
+/* A light definition with the definition it is used with. */
+typedef struct LightPair {
+    LightDef *light;
+    LightDef *base;
+    u32 unk_8;
+} LightPair;
+
+extern LightPair *lbl_1_data_2A8D8[21]; /* the courses' scene lights */
+extern LightPair *lbl_1_data_2A92C[21]; /* the courses' machine lights */
 extern LightDef lbl_1_data_1E5C0; /* the menus' scene light; several screens turn a copy of it by 45 degrees */
 
 #endif

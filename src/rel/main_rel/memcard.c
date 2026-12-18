@@ -7,7 +7,6 @@
 #define lbl_1_bss_718B1 hdr_bss_718B1
 #define lbl_1_bss_718B4 hdr_bss_718B4
 #define lbl_1_bss_7730A hdr_bss_7730A
-#define lbl_1_bss_77380 hdr_bss_77380
 #define lbl_1_bss_7A380 hdr_bss_7A380
 #define lbl_1_data_35AC8 hdr_data_35AC8
 #define lbl_1_data_3B74C hdr_data_3B74C
@@ -30,6 +29,7 @@
 #include "rel/main_rel/heap.h"
 #include "rel/main_rel/machine_display.h"
 #include "types.h"
+#include "game/card_file.h"
 #include "version.h"
 /* __LINE__ arguments of OSPanic/OSAlloc calls: the PAL release has extra source lines ahead of each call. */
 #define MC_LINE_PAL(n) ((n) < 1100 ? (n) : (n) < 2000 ? (n) + 73 : (n) < 10000 ? (n) + 76 : (n) < 10500 ? (n) + 79 : (n) < 12000 ? (n) + 123 : (n) + 158)
@@ -62,7 +62,6 @@
 #undef lbl_1_bss_718B1
 #undef lbl_1_bss_718B4
 #undef lbl_1_bss_7730A
-#undef lbl_1_bss_77380
 #undef lbl_1_bss_7A380
 #undef lbl_1_data_35AC8
 #undef lbl_1_data_3B74C
@@ -95,9 +94,6 @@ typedef s32 (*fn_1_8D210_callback)(u32);
 typedef void (*Sig_DVDOpen_DVDCallback)(s32 result, struct Sig_DVDOpen_DVDFileInfo *fileInfo);
 typedef void (*CARDCallback)(s32 chan, s32 result);
 
-
-/* fn_1_AA590 */
-struct FzgxCopy_88 { u32 words[22]; };
 
 
 
@@ -1539,19 +1535,6 @@ typedef struct {
 } Color;
 
 
-/* fn_1_B5A3C */
-typedef struct {
-    u8 pad0[0x54];
-    f32 value;
-} B5F00Source;
-
-/* fn_1_B5A3C */
-typedef struct {
-    f32 value0;
-    u8 pad4[8];
-    f32 valueC;
-} B5F00Dest;
-
 /* fn_1_B5F20 */
 typedef struct {
     u8 unk_0;
@@ -1607,7 +1590,7 @@ typedef struct {
 typedef struct {
     u8 unk_0;
     u8 pad_1[0x0B];
-    Obj_1_bss_77380 *unk_0C;
+    McFile *unk_0C;
     u8 pad_10[0x10];
     u32 unk_20;
 } MemcardRequest;
@@ -1687,19 +1670,6 @@ u32 unk_20;
 #else
 #define MC_USED(f) ((f).used)
 #endif
-typedef struct McFile {
-#if VERSION == VERSION_JPN
-    u8 type;            /* 0x00 */
-    char name[0x23];    /* 0x01 */
-#else
-    u8 used;            /* 0x00 */
-    u8 type;            /* 0x01 */
-    char name[0x22];    /* 0x02 */
-#endif
-    u32 size;           /* 0x24 */
-    u32 time;           /* 0x28: seconds */
-    void *info;         /* 0x2C */
-} McFile;
 
 /* fn_1_BB974 */
 typedef struct {
@@ -1783,45 +1753,6 @@ typedef struct TimeParts {
     u32 spare_18;
     u32 spare_1C;
 } TimeParts;
-
-/* fn_1_BF198 */
-struct BF198_Pkt {
-	s32 kind;
-	f32 x;
-	f32 y;
-	f32 z;
-	f32 sx;
-	f32 sy;
-	f32 u0;
-	f32 u1;
-	f32 v0;
-	f32 v1;
-	u8 pad_28[0x14];
-	s32 flag;
-	u8 pad_40[0x18];
-};
-
-/* fn_1_BF198 */
-struct BF198_Arg4 {
-	s32 value;
-};
-
-
-
-
-/* fn_1_BF600 */
-struct fn_1_BF600_Copy88 { u32 words[22]; };
-
-/* fn_1_BFE20 */
-struct fn_1_BFE20_Copy88 {
-    u32 unk_0;
-    f32 x;
-    f32 y;
-    f32 z;
-    u32 pad_10[8];
-    u32 unk_30;
-    u32 pad_34[9];
-};
 
 
 /* fn_1_C023C */
@@ -1958,17 +1889,11 @@ typedef struct {
 
 
 
-/* fn_1_C24A4 */
-struct fn_1_C24A4_Copy88 { u32 a[22]; };
-
 
 /* fn_1_C24A4 */
 struct fn_1_C24A4_Request {
     u8 type; u8 pad_1[3]; u32 flags; void *name; void *data; u32 a[5];
 };
-
-/* fn_1_C24A4 */
-struct fn_1_C24A4_Color { u8 r, g, b, a; };
 
 /* fn_1_C3378 */
 typedef struct CARDFileInfo_L_C3378 {
@@ -2149,7 +2074,7 @@ void fn_1_B5258(char *destination, void *unused, const char *source, const char 
 void fn_1_B5310(void);
 void fn_1_B5654(void);
 void fn_1_B5A3C(void);
-void fn_1_B5F00(B5F00Source *source, B5F00Dest *dest);
+void fn_1_B5F00(const FontDrawPacket *packet, FontVertex *vertex);
 void fn_1_B5F20(void);
 void fn_1_B6B28(void);
 u8 fn_1_B7C00(void);
@@ -2186,7 +2111,7 @@ void fn_1_BC29C(void);
 void fn_1_BC310(McMenu *menu);
 void fn_1_BE978(s32 x, s32 y, s32 width, s32 height, GXColor *color);
 void fn_1_BED04(s32 x, s32 y, s32 width, s32 height, GXColor *color, s32 flip);
-void fn_1_BF198(s32 a0, s32 a1, s32 a2, s32 a3, struct BF198_Arg4 *a4);
+void fn_1_BF198(s32 a0, s32 a1, s32 a2, s32 a3, GXColor *a4);
 void fn_1_BF520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u32 *arg4);
 void fn_1_BF600(s32 a, s32 b, s32 c, s32 d, u32 *source, f32 initial);
 void fn_1_BF700(s32 index, s32 cell, s32 mode, s32 x, s32 y, f32 scale_x, f32 scale_y, f32 z);
@@ -9852,14 +9777,14 @@ void fn_1_B5A3C(void) {
 }
 
 
-void fn_1_B5F00(B5F00Source *source, B5F00Dest *dest) {
-    f32 value = dest->value0;
-    f32 increment = source->value;
+void fn_1_B5F00(const FontDrawPacket *packet, FontVertex *vertex) {
+    f32 value = vertex[0].x;
+    f32 increment = packet->unk_54;
     value += increment;
-    dest->value0 = value;
-    value = dest->valueC;
+    vertex[0].x = value;
+    value = vertex[1].x;
     value += increment;
-    dest->valueC = value;
+    vertex[1].x = value;
 }
 
 /* VIEWS */
@@ -9955,7 +9880,7 @@ void fn_1_B5F20(void) {
             fn_1_49614();
             fn_1_494DC(5);
             fn_1_495B0(0x80000000);
-            fn_1_49738((FontVertexCallback)fn_1_B5F00);
+            fn_1_49738(fn_1_B5F00);
             fn_1_49748(4.0f);
             fn_1_49590(0.5f);
             fn_1_495C8(9);
@@ -9978,7 +9903,7 @@ void fn_1_B5F20(void) {
         fn_1_49614();
         fn_1_494DC(5);
         fn_1_495B0(0x80000000);
-        fn_1_49738((FontVertexCallback)fn_1_B5F00);
+        fn_1_49738(fn_1_B5F00);
         fn_1_49748(4.0f);
         fn_1_49590(0.5f);
         fn_1_495C8(9);
@@ -10004,7 +9929,7 @@ void fn_1_B5F20(void) {
     fn_1_49614();
     fn_1_494DC(5);
     fn_1_495B0(0x80000000);
-    fn_1_49738((FontVertexCallback)fn_1_B5F00);
+    fn_1_49738(fn_1_B5F00);
     fn_1_49748(4.0f);
     fn_1_49590(0.5f);
     fn_1_495C8(9);
@@ -10036,7 +9961,7 @@ void fn_1_B5F20(void) {
     fn_1_49614();
     fn_1_494DC(5);
     fn_1_495B0(0x80000000);
-    fn_1_49738((FontVertexCallback)fn_1_B5F00);
+    fn_1_49738(fn_1_B5F00);
     fn_1_49748(4.0f);
     fn_1_49590(0.5f);
     fn_1_495C8(9);
@@ -10072,7 +9997,7 @@ void fn_1_B5F20(void) {
     fn_1_49614();
     fn_1_494DC(5);
     fn_1_495B0(0x80000000);
-    fn_1_49738((FontVertexCallback)fn_1_B5F00);
+    fn_1_49738(fn_1_B5F00);
     fn_1_49748(4.0f);
     fn_1_49590(0.5f);
     fn_1_495C8(9);
@@ -10104,7 +10029,7 @@ void fn_1_B5F20(void) {
     fn_1_49614();
     fn_1_494DC(5);
     fn_1_495B0(0x80000000);
-    fn_1_49738((FontVertexCallback)fn_1_B5F00);
+    fn_1_49738(fn_1_B5F00);
     fn_1_49748(4.0f);
     fn_1_49590(0.5f);
     fn_1_495C8(9);
@@ -10140,7 +10065,7 @@ void fn_1_B5F20(void) {
     fn_1_49614();
     fn_1_494DC(5);
     fn_1_495B0(0x80000000);
-    fn_1_49738((FontVertexCallback)fn_1_B5F00);
+    fn_1_49738(fn_1_B5F00);
     fn_1_49748(4.0f);
     fn_1_49590(0.5f);
     fn_1_495C8(9);
@@ -10172,7 +10097,7 @@ void fn_1_B5F20(void) {
     fn_1_49614();
     fn_1_494DC(5);
     fn_1_495B0(0x80000000);
-    fn_1_49738((FontVertexCallback)fn_1_B5F00);
+    fn_1_49738(fn_1_B5F00);
     fn_1_49748(4.0f);
     fn_1_49590(0.5f);
     fn_1_495C8(9);
@@ -11008,7 +10933,7 @@ fn_1_495B0(0x80000000);
 fn_1_49614();
 fn_1_494DC(5);
 fn_1_495B0(0x80000000);
-fn_1_49738((FontVertexCallback)fn_1_B5F00);
+fn_1_49738(fn_1_B5F00);
 fn_1_49748(5.0f );
 fn_1_49590(0.5f );
 fn_1_495C8(9);
@@ -11320,7 +11245,7 @@ void fn_1_B9CCC(s32 index, u32 flags) {
         fn_80008BEC(&request, 0, 0x24);
         table = (u8 *)&lbl_1_bss_77380 + index * 0x1800;
         fn_80008BEC(table, 0, 0x30);
-        request.unk_0C = (Obj_1_bss_77380 *)table;
+        request.unk_0C = (McFile *)table;
         request.unk_20 = flags;
 #if VERSION != VERSION_JPN
         if (count == 1) {
@@ -13290,14 +13215,14 @@ void fn_1_BED04(s32 x, s32 y, s32 width, s32 height, GXColor *color, s32 flip) {
 /* VIEWS */
 
 
-void fn_1_BF198(s32 a0, s32 a1, s32 a2, s32 a3, struct BF198_Arg4 *a4)
+void fn_1_BF198(s32 a0, s32 a1, s32 a2, s32 a3, GXColor *a4)
 {
 	s32 w = a2 - 8;
 	s32 x0 = a0;
 	s32 y0 = a1;
 	s32 h = a3 - 16;
 	f32 ws, hs;
-	struct BF198_Pkt p;
+	FontDrawPacket p;
 
 	if (w < 0) {
 		w = 0;
@@ -13305,114 +13230,114 @@ void fn_1_BF198(s32 a0, s32 a1, s32 a2, s32 a3, struct BF198_Arg4 *a4)
 	if (h < 0) {
 		h = 0;
 	}
-	p = *(struct BF198_Pkt *)&lbl_1_rodata_26F8;
+	p = lbl_1_rodata_26F8;
 
-	p.kind = 12;
-	p.flag = a4->value;
+	p.image = 12;
+	p.color_add = *a4;
 	p.z = 0.11f;
-	p.sx = 0.33333334;
+	p.scale_x = 0.33333334;
 	p.u0 = 0.33333334;
-	p.v0 = 0.6666667;
-	p.u1 = 0.0;
+	p.u1 = 0.6666667;
+	p.v0 = 0.0;
 	p.v1 = 0.33333334;
 	p.x = x0;
 	p.y = y0;
-	p.sy = 0.33333334;
+	p.scale_y = 0.33333334;
 	ws = w / 8.0f;
-	p.sx *= ws;
-	fn_1_4F734((FontDrawPacket *)&p);
+	p.scale_x *= ws;
+	fn_1_4F734(&p);
 
 	w = x0 + w;
 	p.u0 = 0.6666667;
-	p.v0 = 1.0;
-	p.u1 = 0.0;
+	p.u1 = 1.0;
+	p.v0 = 0.0;
 	p.v1 = 0.33333334;
 	p.x = w;
 	p.y = y0;
-	p.sx = 0.33333334;
-	p.sy = 0.33333334;
-	fn_1_4F734((FontDrawPacket *)&p);
+	p.scale_x = 0.33333334;
+	p.scale_y = 0.33333334;
+	fn_1_4F734(&p);
 
 	p.u0 = 0.6666667;
-	p.v0 = 1.0;
-	p.sy = 0.33333334;
-	p.u1 = 0.33333334;
+	p.u1 = 1.0;
+	p.scale_y = 0.33333334;
+	p.v0 = 0.33333334;
 	p.v1 = 0.6666667;
 	p.x = w;
 	p.y = (y0 + 8);
-	p.sx = 0.33333334;
+	p.scale_x = 0.33333334;
 	hs = h / 8.0f;
-	p.sy *= hs;
-	fn_1_4F734((FontDrawPacket *)&p);
+	p.scale_y *= hs;
+	fn_1_4F734(&p);
 
 	h = (((y0) + (8)) + h);
 	p.u0 = 0.6666667;
-	*(&p.v0) = 1.0;
-	p.u1 = 0.6666667;
+	p.u1 = 1.0;
+	p.v0 = 0.6666667;
 	p.v1 = 1.0;
 	p.x = w;
 	p.y = h;
-	p.sx = 0.33333334;
-	p.sy = 0.33333334;
-	fn_1_4F734((FontDrawPacket *)&p);
+	p.scale_x = 0.33333334;
+	p.scale_y = 0.33333334;
+	fn_1_4F734(&p);
 
-	p.sx = 0.33333334;
-	*(&p.u0) = 0.33333334;
-	p.v0 = 0.6666667;
+	p.scale_x = 0.33333334;
+	p.u0 = 0.33333334;
 	p.u1 = 0.6666667;
+	p.v0 = 0.6666667;
 	p.v1 = 1.0;
 {
-	*(&p.x) = (f32)x0;
+	p.x = (f32)x0;
 }
 	p.y = h;
-	p.sy = 0.33333334;
-	p.sx *= ws;
-	fn_1_4F734((FontDrawPacket *)&p);
+	p.scale_y = 0.33333334;
+	p.scale_x *= ws;
+	fn_1_4F734(&p);
 
-	p.sx = 0.33333334;
-	p.sy = 0.33333334;
+	p.scale_x = 0.33333334;
+	p.scale_y = 0.33333334;
 	p.u0 = 0.33333334;
-	p.v0 = 0.6666667;
-	p.u1 = 0.33333334;
+	p.u1 = 0.6666667;
+	p.v0 = 0.33333334;
 	p.v1 = 0.6666667;
 	p.x = x0;
 	p.y = (y0 + 8);
-	p.sx *= ws;
-	p.sy *= hs;
-	fn_1_4F734((FontDrawPacket *)&p);
+	p.scale_x *= ws;
+	p.scale_y *= hs;
+	fn_1_4F734(&p);
 }
 
 
 void fn_1_BF520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u32 *arg4) {
-    struct FzgxCopy_88 loc_8;
+    FontDrawPacket loc_8;
 
-    loc_8 = *(const struct FzgxCopy_88 *)&lbl_1_rodata_26F8;
-    loc_8.words[0] = 0xC;
-    loc_8.words[0xF] = *arg4;
-    (*(f32 *)((u8 *)(&loc_8) + 12)) = 0.07f;
-    (*(f32 *)((u8 *)(&loc_8) + 4)) = arg0;
-    (*(f32 *)((u8 *)(&loc_8) + 8)) = arg1;
+    loc_8 = lbl_1_rodata_26F8;
+    loc_8.image = 0xC;
+    loc_8.color_add = *(GXColor *)arg4;
+    loc_8.z = 0.07f;
+    loc_8.x = arg0;
+    loc_8.y = arg1;
     fn_1_50164(arg2, arg3, 8.0f, 8.0f, &loc_8);
 }
 
 void fn_1_BF600(s32 a, s32 b, s32 c, s32 d, u32 *source, f32 initial) {
-    struct fn_1_BF600_Copy88 data;
+    FontDrawPacket data;
     f32 oneEighth;
 
-    data = *(const struct fn_1_BF600_Copy88 *)&lbl_1_rodata_26F8;
-    data.words[0] = 0xC;
-    data.words[15] = *source;
-    (*(f32 *)((u8 *)(&data) + 12)) = initial;
-    (*(f32 *)((u8 *)(&data) + 4)) = a;
-    (*(f32 *)((u8 *)(&data) + 8)) = b;
-    (*(f32 *)((u8 *)(&data) + 24)) = 0.3333333432674408f;
-    (*(f32 *)((u8 *)(&data) + 32)) = 0.6666666865348816f;
-    (*(f32 *)((u8 *)(&data) + 28)) = 0.3333333432674408f;
-    (*(f32 *)((u8 *)(&data) + 36)) = 0.6666666865348816f;
+    data = lbl_1_rodata_26F8;
+    data.image = 0xC;
+    data.color_add = *(GXColor *)source;
+    data.z = initial;
+    data.x = a;
+    data.y = b;
+    data.u0 = 0.3333333432674408f;
+    data.u1 = 0.6666666865348816f;
+    data.v0 = 0.3333333432674408f;
+    data.v1 = 0.6666666865348816f;
     oneEighth = 0.125f;
-    (*(f32 *)((u8 *)(&data) + 16)) = 0.3333333432674408f * c * oneEighth;
-    (*(f32 *)((u8 *)(&data) + 20)) = 0.3333333432674408f * d * oneEighth;
-    fn_1_4F734((FontDrawPacket *)&data);
+    data.scale_x = 0.3333333432674408f * c * oneEighth;
+    data.scale_y = 0.3333333432674408f * d * oneEighth;
+    fn_1_4F734(&data);
 }
 
 /* VIEWS */
@@ -13575,7 +13500,7 @@ void fn_1_BFCF8(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, f32 arg5
 #define X (4.0f + v30 * CLAMP01(arg5))
 
 void fn_1_BFE20(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
-    struct fn_1_BFE20_Copy88 dst;
+    FontDrawPacket dst;
     s32 i0;
     s32 i1;
     f32 v31;
@@ -13587,22 +13512,22 @@ void fn_1_BFE20(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 
     i1 = arg1;
     v31 = arg4 - 4.0f;
     v30 = v31 - 4.0f;
-    dst = (*(struct fn_1_BFE20_Copy88 *)&lbl_1_rodata_26F8);
-    dst.unk_0 = 12;
+    dst = lbl_1_rodata_26F8;
+    dst.image = 12;
     dst.x = (s16)i0;
     dst.y = (s16)i1;
     dst.z = arg2;
-    dst.unk_30 = 6;
+    dst.flags = 6;
     fn_1_50190(&dst, arg3, arg4, 7.0f, 7.0f, 7.0f, 7.0f);
 
     v2 = v30 * CLAMP01(arg6);
-    dst = (*(struct fn_1_BFE20_Copy88 *)&lbl_1_rodata_26F8);
-    dst.unk_0 = 0;
+    dst = lbl_1_rodata_26F8;
+    dst.image = 0;
     dst.x = (s16)i0;
     v6 = (X < 4.0f) ? 4.0f : ((X > (v31 - v2)) ? (v31 - v2) : X);
     dst.y = (s16)i1 + v6;
     dst.z = arg2 - 0.01f;
-    dst.unk_30 = 6;
+    dst.flags = 6;
     fn_1_50164(12.0f, v2, 5.0f, 5.0f, &dst);
 }
 
@@ -14379,14 +14304,6 @@ void fn_1_C2454(void) {
 /* VIEWS */
 /* VIEWS */
 
-#define PCB (*(void (**)(void *, void *))((u8 *)&packet + 0x50))
-
-#define PF(off) (*(f32 *)((u8 *)&packet + (off)))
-
-#define PW(off) (*(u32 *)((u8 *)&packet + (off)))
-
-#define PH(off) (*(s16 *)((u8 *)&packet + (off)))
-
 static inline const char *fn_1_C24A4_string(u32 off) {
     u8 *address = (u8 *)&lbl_1_data_3B74C;
     address += lbl_801A66B4 << 2;
@@ -14429,25 +14346,25 @@ static inline s32 card_writable(void) {
 }
 
 s32 fn_1_C24A4(void) {
-    static const u32 color_608[1] = {0xFFFFFFFF};
-    static const u32 color_60C[1] = {0x0000FF00};
-    static const u32 color_610[1] = {0x00FFFF00};
-    static const u32 color_614[1] = {0x0000FF00};
-    static const u32 color_618[1] = {0x00FFFF00};
-    static const u32 color_61C[1] = {0x0000FF00};
-    static const u32 color_620[1] = {0x00FFFF00};
-    static const u32 color_624[1] = {0x0000FF00};
-    static const u32 color_628[1] = {0x00FFFF00};
-    static const u32 color_62C[1] = {0x000000FF};
-    static const u32 color_630[1] = {0x000000FF};
-    static const u32 color_634[1] = {0x000000FF};
-    static const u32 color_638[1] = {0x000000FF};
-    static const u32 color_63C[1] = {0xFFFF00FF};
+    static const GXColor color_608 = {0xFF, 0xFF, 0xFF, 0xFF};
+    static const GXColor color_60C = {0x00, 0x00, 0xFF, 0x00};
+    static const GXColor color_610 = {0x00, 0xFF, 0xFF, 0x00};
+    static const GXColor color_614 = {0x00, 0x00, 0xFF, 0x00};
+    static const GXColor color_618 = {0x00, 0xFF, 0xFF, 0x00};
+    static const GXColor color_61C = {0x00, 0x00, 0xFF, 0x00};
+    static const GXColor color_620 = {0x00, 0xFF, 0xFF, 0x00};
+    static const GXColor color_624 = {0x00, 0x00, 0xFF, 0x00};
+    static const GXColor color_628 = {0x00, 0xFF, 0xFF, 0x00};
+    static const GXColor color_62C = {0x00, 0x00, 0x00, 0xFF};
+    static const GXColor color_630 = {0x00, 0x00, 0x00, 0xFF};
+    static const GXColor color_634 = {0x00, 0x00, 0x00, 0xFF};
+    static const GXColor color_638 = {0x00, 0x00, 0x00, 0xFF};
+    static const GXColor color_63C = {0xFF, 0xFF, 0x00, 0xFF};
     f32 v2;
     SaveRaceSelect *v3;
     u8 *v4;
     struct { char text[256]; } loc_F4;
-    struct fn_1_C24A4_Copy88 packet;
+    FontDrawPacket packet;
     struct fn_1_C24A4_Request request;
     OSCalendarTime loc_50;
     struct { char text[32]; } date;
@@ -14478,8 +14395,8 @@ s32 fn_1_C24A4(void) {
         fn_1_496FC(320.0f, 240.0f);
         fn_1_4AE0C(STR(0x978));
         {
-        struct fn_1_C24A4_Color loc_2C;
-        loc_2C = *(const struct fn_1_C24A4_Color *)color_608;
+        GXColor loc_2C;
+        loc_2C = color_608;
         fn_1_4D2AC(&loc_2C, 0.0201f, 40.0f);
         }
         fn_1_4AEC0(0);
@@ -14553,106 +14470,106 @@ s32 fn_1_C24A4(void) {
     fn_1_520A0();
     fn_1_52070(560);
     v2 = (lbl_801A66C8 % 40) / 40.0f;
-    packet = (*(struct fn_1_C24A4_Copy88 *)&lbl_1_rodata_26F8);
-    PW(0) = 1;
-    PF(4) = 580.0f;
-    PF(8) = y;
-    PF(0x10) = 1.0f;
-    PF(0x14) = 1.0f;
-    PF(0xC) = 0.05f;
-    fn_1_4F734((FontDrawPacket *)&packet);
+    packet = lbl_1_rodata_26F8;
+    packet.image = 1;
+    packet.x = 580.0f;
+    packet.y = y;
+    packet.scale_x = 1.0f;
+    packet.scale_y = 1.0f;
+    packet.z = 0.05f;
+    fn_1_4F734(&packet);
 
-    packet = (*(struct fn_1_C24A4_Copy88 *)&lbl_1_rodata_26F8);
+    packet = lbl_1_rodata_26F8;
     {
-    struct fn_1_C24A4_Color color1;
-    struct fn_1_C24A4_Color color2;
-    PW(0) = 10;
-    PF(4) = 565.0f;
-    PF(8) = (y + 20);
-    PF(0x10) = 0.7f;
-    PF(0x14) = 0.5f;
-    color1 = *(const struct fn_1_C24A4_Color *)color_60C;
+    GXColor color1;
+    GXColor color2;
+    packet.image = 10;
+    packet.x = 565.0f;
+    packet.y = (y + 20);
+    packet.scale_x = 0.7f;
+    packet.scale_y = 0.5f;
+    color1 = color_60C;
     color1.r = (127.0f * v2);
     color1.g = (127.0f * v2);
-    color2 = *(const struct fn_1_C24A4_Color *)color_610;
+    color2 = color_610;
     color2.r = (127.0f * v2);
-    PW(0x38) = *(u32 *)&color1;
-    PW(0x3C) = *(u32 *)&color2;
-    PCB = fn_1_52270;
-    PF(0xC) = 0.05f;
-    fn_1_4F734((FontDrawPacket *)&packet);
+    packet.color = color1;
+    packet.color_add = color2;
+    packet.vertex_callback = (FontVertexCallback)fn_1_52270;
+    packet.z = 0.05f;
+    fn_1_4F734(&packet);
     }
     v2 += 0.2;
     if (v2 > 1.0f) v2 -= 1.0f;
 
-    packet = (*(struct fn_1_C24A4_Copy88 *)&lbl_1_rodata_26F8);
+    packet = lbl_1_rodata_26F8;
     {
-    struct fn_1_C24A4_Color color3;
-    struct fn_1_C24A4_Color color4;
-    PW(0) = 9;
-    PF(4) = 555.0f;
-    PF(8) = (y + 20);
-    PF(0x10) = 0.4f;
-    PF(0x14) = 0.5f;
-    color3 = *(const struct fn_1_C24A4_Color *)color_614;
+    GXColor color3;
+    GXColor color4;
+    packet.image = 9;
+    packet.x = 555.0f;
+    packet.y = (y + 20);
+    packet.scale_x = 0.4f;
+    packet.scale_y = 0.5f;
+    color3 = color_614;
     color3.r = (127.0f * v2);
     color3.g = (127.0f * v2);
-    color4 = *(const struct fn_1_C24A4_Color *)color_618;
+    color4 = color_618;
     color4.r = (127.0f * v2);
-    PW(0x38) = *(u32 *)&color3;
-    PW(0x3C) = *(u32 *)&color4;
-    PCB = fn_1_52270;
-    PF(0x2C) = 0.8f;
-    PF(0xC) = 0.05f;
-    fn_1_4F734((FontDrawPacket *)&packet);
+    packet.color = color3;
+    packet.color_add = color4;
+    packet.vertex_callback = (FontVertexCallback)fn_1_52270;
+    packet.alpha = 0.8f;
+    packet.z = 0.05f;
+    fn_1_4F734(&packet);
     }
     v2 += 0.2;
     if (v2 > 1.0f) v2 -= 1.0f;
 
-    packet = (*(struct fn_1_C24A4_Copy88 *)&lbl_1_rodata_26F8);
+    packet = lbl_1_rodata_26F8;
     {
-    struct fn_1_C24A4_Color color5;
-    struct fn_1_C24A4_Color color6;
-    PW(0) = 9;
-    PF(4) = 545.0f;
-    PF(8) = (y + 20);
-    PF(0x10) = 0.4f;
-    PF(0x14) = 0.5f;
-    color5 = *(const struct fn_1_C24A4_Color *)color_61C;
+    GXColor color5;
+    GXColor color6;
+    packet.image = 9;
+    packet.x = 545.0f;
+    packet.y = (y + 20);
+    packet.scale_x = 0.4f;
+    packet.scale_y = 0.5f;
+    color5 = color_61C;
     color5.r = (127.0f * v2);
     color5.g = (127.0f * v2);
-    color6 = *(const struct fn_1_C24A4_Color *)color_620;
+    color6 = color_620;
     color6.r = (127.0f * v2);
-    PW(0x38) = *(u32 *)&color5;
-    PW(0x3C) = *(u32 *)&color6;
-    PCB = fn_1_52270;
-    PF(0x2C) = 0.5f;
-    PF(0xC) = 0.05f;
-    fn_1_4F734((FontDrawPacket *)&packet);
+    packet.color = color5;
+    packet.color_add = color6;
+    packet.vertex_callback = (FontVertexCallback)fn_1_52270;
+    packet.alpha = 0.5f;
+    packet.z = 0.05f;
+    fn_1_4F734(&packet);
     }
     v2 += 0.2;
     if (v2 > 1.0f) v2 -= 1.0f;
 
-    packet = (*(struct fn_1_C24A4_Copy88 *)&lbl_1_rodata_26F8);
+    packet = lbl_1_rodata_26F8;
     {
-    struct fn_1_C24A4_Color color7;
-    struct fn_1_C24A4_Color color8;
-    PW(0) = 9;
-    PF(4) = 535.0f;
-    PF(8) = (y + 20);
-    PF(0x10) = 0.4f;
-    PF(0x14) = 0.5f;
-    color7 = *(const struct fn_1_C24A4_Color *)color_624;
+    GXColor color7;
+    GXColor color8;
+    packet.image = 9;
+    packet.x = 535.0f;
+    packet.y = (y + 20);
+    packet.scale_x = 0.4f;
+    packet.scale_y = 0.5f;
+    color7 = color_624;
     color7.r = (127.0f * v2);
     color7.g = (127.0f * v2);
-    color8 = *(const struct fn_1_C24A4_Color *)color_628;
+    color8 = color_628;
     color8.r = (127.0f * v2);
-    PW(0x38) = *(u32 *)&color7;
-    PW(0x3C) = *(u32 *)&color8;
-    PCB = fn_1_52270;
-    PF(0x2C) = 0.2f;
-    PF(0xC) = 0.05f;
-    fn_1_4F734((FontDrawPacket *)&packet);
+    packet.color = color7;
+    packet.color_add = color8;
+    packet.vertex_callback = (FontVertexCallback)fn_1_52270;
+    packet.alpha = 0.2f;
+    packet.z = 0.05f;
+    fn_1_4F734(&packet);
     }
 
     if ((lbl_801A66C8 & 63) < 48) {
@@ -14676,48 +14593,48 @@ s32 fn_1_C24A4(void) {
         fn_1_4954C(0.05f);
         fn_1_4AE0C(STR(0x900));
     }
-    packet = (*(struct fn_1_C24A4_Copy88 *)&lbl_1_rodata_26F8);
-    PW(0) = 18;
-    PF(4) = 570.0f;
-    PF(8) = (y + 18);
-    PW(0x30) = 10;
-    PW(0x38) = color_62C[0];
-    PF(0x2C) = 0.5f;
+    packet = lbl_1_rodata_26F8;
+    packet.image = 18;
+    packet.x = 570.0f;
+    packet.y = (y + 18);
+    packet.flags = 10;
+    packet.color = color_62C;
+    packet.alpha = 0.5f;
     fn_1_50164(120.0f, 50.0f, 2.0f, 2.0f, &packet);
 
-    packet = (*(struct fn_1_C24A4_Copy88 *)&lbl_1_rodata_26F8);
-    PW(0) = 5;
-    PF(4) = 510.0f;
-    PF(8) = (y + 18);
-    PW(0x30) = 11;
-    PW(0x38) = color_630[0];
-    PF(0x10) *= 24.0f / fn_1_48690(5);
-    PF(0x14) *= 50.0f / fn_1_486C4(PW(0));
-    PF(0x2C) = 0.5f;
-    fn_1_4F734((FontDrawPacket *)&packet);
+    packet = lbl_1_rodata_26F8;
+    packet.image = 5;
+    packet.x = 510.0f;
+    packet.y = (y + 18);
+    packet.flags = 11;
+    packet.color = color_630;
+    packet.scale_x *= 24.0f / fn_1_48690(5);
+    packet.scale_y *= 50.0f / fn_1_486C4(packet.image);
+    packet.alpha = 0.5f;
+    fn_1_4F734(&packet);
 
-    packet = (*(struct fn_1_C24A4_Copy88 *)&lbl_1_rodata_26F8);
-    PW(0) = 5;
-    PF(4) = 654.0f;
-    PF(8) = (y + 18);
-    PW(0x30) = 9;
-    PH(0x28) = (s16)-32768;
-    PW(0x38) = color_634[0];
-    PF(0x10) *= 24.0f / fn_1_48690(5);
-    PF(0x14) *= 50.0f / fn_1_486C4(PW(0));
-    PF(0x2C) = 0.5f;
-    fn_1_4F734((FontDrawPacket *)&packet);
+    packet = lbl_1_rodata_26F8;
+    packet.image = 5;
+    packet.x = 654.0f;
+    packet.y = (y + 18);
+    packet.flags = 9;
+    packet.rotation_z = (s16)-32768;
+    packet.color = color_634;
+    packet.scale_x *= 24.0f / fn_1_48690(5);
+    packet.scale_y *= 50.0f / fn_1_486C4(packet.image);
+    packet.alpha = 0.5f;
+    fn_1_4F734(&packet);
     fn_1_520CC();
     fn_1_520A0();
     fn_1_52070(320);
 
-    packet = (*(struct fn_1_C24A4_Copy88 *)&lbl_1_rodata_26F8);
-    PW(0) = 18;
-    PF(4) = 320.0f;
-    PF(8) = (y + 18);
-    PW(0x30) = 10;
-    PW(0x38) = color_638[0];
-    PF(0x2C) = 0.3f;
+    packet = lbl_1_rodata_26F8;
+    packet.image = 18;
+    packet.x = 320.0f;
+    packet.y = (y + 18);
+    packet.flags = 10;
+    packet.color = color_638;
+    packet.alpha = 0.3f;
     fn_1_50164(1000.0f, 50.0f, 2.0f, 2.0f, &packet);
     fn_1_49410();
 #if VERSION != VERSION_JPN
@@ -14731,8 +14648,8 @@ s32 fn_1_C24A4(void) {
     fn_1_4955C(v2, v2);
     fn_1_4954C(0.11f);
     {
-    struct fn_1_C24A4_Color color9;
-    color9 = *(const struct fn_1_C24A4_Color *)color_63C;
+    GXColor color9;
+    color9 = color_63C;
     fn_1_49514((u32 *)&color9);
     }
     width = fn_1_4B068(STR(0x8E8));
@@ -14749,10 +14666,6 @@ s32 fn_1_C24A4(void) {
 
 #undef REL_MAIN_REL_DRIVER_H
 #undef REL_MAIN_REL_GLOBALS_H
-#undef PCB
-#undef PF
-#undef PW
-#undef PH
 #undef STR
 
 // Sets the save block's defaults: clears it, then copies in the game's controller options, the button settings

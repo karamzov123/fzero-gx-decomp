@@ -1,4 +1,5 @@
 /* Dolphin SDK VI library: vi.c (build of Sep  5 2002). */
+#include "dolphin/gx/GXRenderMode.h"
 #include "version.h"
 #include <dolphin/os.h>
 #include <dolphin/os/OSInterrupt.h>
@@ -24,44 +25,7 @@ typedef volatile u64 vu64; // fzgx-allow: S2 SDK asynchronous state
 #define VI_EURGB60 5
 #define VI_GCA 6
 
-typedef enum {
-    VI_TVMODE_NTSC_INT = VI_TVMODE(VI_NTSC, VI_INTERLACE),
-    VI_TVMODE_NTSC_DS = VI_TVMODE(VI_NTSC, VI_NON_INTERLACE),
-    VI_TVMODE_NTSC_PROG = VI_TVMODE(VI_NTSC, VI_PROGRESSIVE),
-    VI_TVMODE_NTSC_3D = VI_TVMODE(VI_NTSC, VI_3D),
-    VI_TVMODE_PAL_INT = VI_TVMODE(VI_PAL, VI_INTERLACE),
-    VI_TVMODE_PAL_DS = VI_TVMODE(VI_PAL, VI_NON_INTERLACE),
-    VI_TVMODE_MPAL_INT = VI_TVMODE(VI_MPAL, VI_INTERLACE),
-    VI_TVMODE_MPAL_DS = VI_TVMODE(VI_MPAL, VI_NON_INTERLACE),
-    VI_TVMODE_DEBUG_INT = VI_TVMODE(VI_DEBUG, VI_INTERLACE),
-    VI_TVMODE_DEBUG_PAL_INT = VI_TVMODE(VI_DEBUG_PAL, VI_INTERLACE),
-    VI_TVMODE_DEBUG_PAL_DS = VI_TVMODE(VI_DEBUG_PAL, VI_NON_INTERLACE),
-    VI_TVMODE_EURGB60_INT = VI_TVMODE(VI_EURGB60, VI_INTERLACE),
-    VI_TVMODE_EURGB60_DS = VI_TVMODE(VI_EURGB60, VI_NON_INTERLACE),
-    VI_TVMODE_GCA_INT = VI_TVMODE(VI_GCA, VI_INTERLACE),
-    VI_TVMODE_GCA_DS = VI_TVMODE(VI_GCA, VI_NON_INTERLACE),
-    VI_TVMODE_GCA_PROG = VI_TVMODE(VI_GCA, VI_PROGRESSIVE)
-} VITVMode;
-
-typedef enum { VI_XFBMODE_SF = 0, VI_XFBMODE_DF } VIXFBMode;
-
 typedef void (*VIRetraceCallback)(u32 retraceCount);
-
-typedef struct _GXRenderModeObj {
-    VITVMode viTVmode;
-    u16 fbWidth;
-    u16 efbHeight;
-    u16 xfbHeight;
-    u16 viXOrigin;
-    u16 viYOrigin;
-    u16 viWidth;
-    u16 viHeight;
-    VIXFBMode xFBmode;
-    u8 field_rendering;
-    u8 aa;
-    u8 sample_pattern[12][2];
-    u8 vfilter[7];
-} GXRenderModeObj;
 
 typedef struct timing_s {
     u8 equ;

@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "game/fog_channel.h"
 #include "types.h"
 #include "game/scene_models.h"
 #include "msl/string.h"
@@ -261,7 +262,7 @@ extern void fn_1_7926C(s32 arg0);
 extern void fn_1_550E0(void);
 extern void fn_80072270(f32 *);
 extern void fn_1_7E8F4(void);
-extern u8 lbl_1_bss_384B4;
+extern u32 lbl_1_bss_384B4;
 extern void *fn_1_D3A4C(void *name);
 extern void *fn_1_D3768(void *name, void *user);
 extern u32 fn_80077D40(void);
@@ -288,18 +289,6 @@ extern f32 fn_1_A71AC(void);
 extern void *fn_1_7A67C(EffectTable *table);
 
 
-typedef struct ScreenFx {
-    u8 type;
-    u8 pad_1[3];
-    f32 unk_4;
-    f32 unk_8;
-    u8 unk_C;
-    u8 unk_D;
-    u8 unk_E;
-    u8 active;
-    u32 unk_10;
-    void *unk_14;
-} ScreenFx;
 
 typedef struct ScreenFxEntry {
     s8 key;
@@ -386,11 +375,11 @@ static char str_grid[8] = "GRID";
 
 static u8 s_bss_6D600 __attribute__((aligned(32))) = 0;
 static u8 s_bss_6D601 = 0;
-ScreenFx lbl_1_bss_6D620[4] __attribute__((aligned(32)));
-static ScreenFx lbl_1_bss_6D680[4];
-static ScreenFx lbl_1_bss_6D6E0[4];
-static ScreenFx lbl_1_bss_6D740;
-ScreenFx lbl_1_bss_6D758 __attribute__((aligned(8)));
+FogChannel lbl_1_bss_6D620[4] __attribute__((aligned(32)));
+static FogChannel lbl_1_bss_6D680[4];
+static FogChannel lbl_1_bss_6D6E0[4];
+static FogChannel lbl_1_bss_6D740;
+FogChannel lbl_1_bss_6D758 __attribute__((aligned(8)));
 struct AvTextureList *lbl_1_bss_6D770 __attribute__((aligned(16)));
 AvModelArchive *lbl_1_bss_6D774 __attribute__((aligned(4)));
 static Obj_1_bss_6D778_At0 *s_bss_6D778 __attribute__((aligned(8)));
@@ -405,24 +394,6 @@ static u32 lbl_1_bss_6D7A4;
 #include "game/main_rel/car_types.h"
 /* game/vec3.h: inlined above */
 
-/* Colour/intensity key of one fade channel. */
-typedef struct {
-    s8 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-    u8 unk_C;
-    u8 unk_D;
-    u8 unk_E;
-    s8 unk_F;
-    s32 unk_10;
-} ScreenFadeKey;
-
-/* A key plus the preset it is heading to, interpolated over 32 frames. */
-typedef struct ScreenFadeChannel {
-    ScreenFadeKey key;
-    struct ScreenFadeChannel *src;
-} ScreenFadeChannel;
-
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 
@@ -434,12 +405,12 @@ static inline int fade_more(u32 channel, s32 *arg) {
 }
 
 void StageCalc(void) {
-    ScreenFadeChannel *cur;
-    ScreenFadeChannel *prev;
-    ScreenFadeChannel *next;
+    FogChannel *cur;
+    FogChannel *prev;
+    FogChannel *next;
     u32 i;
     s32 idx;
-    ScreenFadeChannel *src;
+    FogChannel *src;
     f32 t;
     f32 s;
     Vec3f pos;
@@ -452,9 +423,9 @@ void StageCalc(void) {
             if (lbl_1_bss_3BE0->unk_80 != 0) {
                 fn_1_7AA50(lbl_1_data_1DFA4.unk_0);
             }
-            cur = (ScreenFadeChannel *)lbl_1_bss_6D620;
-            prev = (ScreenFadeChannel *)lbl_1_bss_6D680;
-            next = (ScreenFadeChannel *)lbl_1_bss_6D6E0;
+            cur = lbl_1_bss_6D620;
+            prev = lbl_1_bss_6D680;
+            next = lbl_1_bss_6D6E0;
             for (i = 0; fade_more(i, &idx); cur++, prev++, next++, i++) {
                 idx = fn_1_6B48(idx);
                 if (idx >= 0) {
@@ -464,73 +435,73 @@ void StageCalc(void) {
                         fn_1_862D4(idx, (Vec3 *)((Triple *)&pos));
                     }
                     if (fn_1_1FB80( (void *)(Vec3f *)(&pos), 0x4000) & 0x4000) {
-                        src = (ScreenFadeChannel *)&lbl_1_bss_6D740;
+                        src = &lbl_1_bss_6D740;
                     } else {
-                        src = (ScreenFadeChannel *)&lbl_1_bss_6D758;
+                        src = &lbl_1_bss_6D758;
                     }
                 } else {
-                    src = (ScreenFadeChannel *)&lbl_1_bss_6D758;
+                    src = &lbl_1_bss_6D758;
                 }
                 if (src != cur->src) {
                     prev->key = cur->key;
                     prev->src = cur->src;
                     *cur = *src;
                     *next = *src;
-                    if (prev->key.unk_F == 0) {
-                        prev->key.unk_0 = next->key.unk_0;
-                        prev->key.unk_4 = next->key.unk_8;
-                        prev->key.unk_8 = next->key.unk_8 + (next->key.unk_8 - next->key.unk_4);
-                        prev->key.unk_C = next->key.unk_C;
-                        prev->key.unk_D = next->key.unk_D;
-                        prev->key.unk_E = next->key.unk_E;
+                    if (prev->key.enabled == 0) {
+                        prev->key.type = next->key.type;
+                        prev->key.start = next->key.end;
+                        prev->key.end = next->key.end + (next->key.end - next->key.start);
+                        prev->key.r = next->key.r;
+                        prev->key.g = next->key.g;
+                        prev->key.b = next->key.b;
                     }
-                    if (next->key.unk_F == 0) {
-                        next->key.unk_0 = prev->key.unk_0;
-                        cur->key.unk_F = prev->key.unk_F;
-                        next->key.unk_4 = prev->key.unk_8;
-                        next->key.unk_8 = prev->key.unk_8 + (prev->key.unk_8 - prev->key.unk_4);
-                        next->key.unk_C = prev->key.unk_C;
-                        next->key.unk_D = prev->key.unk_D;
-                        next->key.unk_E = prev->key.unk_E;
+                    if (next->key.enabled == 0) {
+                        next->key.type = prev->key.type;
+                        cur->key.enabled = prev->key.enabled;
+                        next->key.start = prev->key.end;
+                        next->key.end = prev->key.end + (prev->key.end - prev->key.start);
+                        next->key.r = prev->key.r;
+                        next->key.g = prev->key.g;
+                        next->key.b = prev->key.b;
                     }
                     cur->src = src;
-                    cur->key.unk_10 = (next->key.unk_0 == prev->key.unk_0) ? 0 : 32;
+                    cur->key.unk_10 = (next->key.type == prev->key.type) ? 0 : 32;
                 }
-                if (next->key.unk_F != 0) {
+                if (next->key.enabled != 0) {
                     *next = *src;
                 }
                 src = cur->src;
                 if (cur->key.unk_10 < 32) {
                     cur->key.unk_10++;
                 } else {
-                    cur->key.unk_F = src->key.unk_F;
+                    cur->key.enabled = src->key.enabled;
                 }
                 t = cur->key.unk_10 / 32.0f;
                 s = 1.0f - t;
-                if (prev->key.unk_4 != next->key.unk_4) {
-                    cur->key.unk_4 = (s * prev->key.unk_4) + (t * next->key.unk_4);
+                if (prev->key.start != next->key.start) {
+                    cur->key.start = (s * prev->key.start) + (t * next->key.start);
                 } else {
-                    cur->key.unk_4 = next->key.unk_4;
+                    cur->key.start = next->key.start;
                 }
-                if (prev->key.unk_8 != next->key.unk_8) {
-                    cur->key.unk_8 = (s * prev->key.unk_8) + (t * next->key.unk_8);
+                if (prev->key.end != next->key.end) {
+                    cur->key.end = (s * prev->key.end) + (t * next->key.end);
                 } else {
-                    cur->key.unk_8 = next->key.unk_8;
+                    cur->key.end = next->key.end;
                 }
-                if (prev->key.unk_C != next->key.unk_C) {
-                    cur->key.unk_C = (s * prev->key.unk_C) + (t * next->key.unk_C);
+                if (prev->key.r != next->key.r) {
+                    cur->key.r = (s * prev->key.r) + (t * next->key.r);
                 } else {
-                    cur->key.unk_C = next->key.unk_C;
+                    cur->key.r = next->key.r;
                 }
-                if (prev->key.unk_D != next->key.unk_D) {
-                    cur->key.unk_D = (s * prev->key.unk_D) + (t * next->key.unk_D);
+                if (prev->key.g != next->key.g) {
+                    cur->key.g = (s * prev->key.g) + (t * next->key.g);
                 } else {
-                    cur->key.unk_D = next->key.unk_D;
+                    cur->key.g = next->key.g;
                 }
-                if (prev->key.unk_E != next->key.unk_E) {
-                    cur->key.unk_E = (s * prev->key.unk_E) + (t * next->key.unk_E);
+                if (prev->key.b != next->key.b) {
+                    cur->key.b = (s * prev->key.b) + (t * next->key.b);
                 } else {
-                    cur->key.unk_E = next->key.unk_E;
+                    cur->key.b = next->key.b;
                 }
             }
         }
@@ -794,12 +765,12 @@ void fn_1_79654(void) {
         mode = 0;
         state = camera_get_state();
         if (state == 0) {
-            if ((((u32 *)&lbl_1_data_3D544)[0] >> 23) & 1) {
+            if ((lbl_1_data_3D544[0] >> 23) & 1) {
                 mode = 1;
             }
         } else if (state == 7 || (state == 6 && fn_1_5348() == 4)) {
             for (i = 0; i < fn_1_58C4(); i++) {
-                if ((((u32 *)&lbl_1_data_3D544)[i] >> 23) & 1) {
+                if ((lbl_1_data_3D544[i] >> 23) & 1) {
                     mode = fn_1_58C4();
                 }
             }
@@ -885,42 +856,42 @@ void fn_1_79810(void) {
 
 
 
-static inline void fx_reset(ScreenFx *e) {
-    e->active = 0;
-    e->type = 5;
-    e->unk_4 = 0.0f;
-    e->unk_8 = 100.0f;
-    e->unk_C = 0;
-    e->unk_D = 0;
-    e->unk_E = 0;
+static inline void fx_reset(FogChannel *e) {
+    e->key.enabled = 0;
+    e->key.type = 5;
+    e->key.start = 0.0f;
+    e->key.end = 100.0f;
+    e->key.r = 0;
+    e->key.g = 0;
+    e->key.b = 0;
 }
 
-static inline void fx_lookup(ScreenFx *e, s32 key) {
+static inline void fx_lookup(FogChannel *e, s32 key) {
     const ScreenFxEntry *ent;
 
     fx_reset(e);
     for (ent = lbl_1_rodata_3278; ent->key != -1; ent++) {
         if (ent->key == lbl_1_data_2A7E0.unk_0) {
-            e->active = 1;
-            e->type = ent->type;
-            e->unk_4 = ent->unk_4;
-            e->unk_8 = ent->unk_8;
-            e->unk_C = ent->unk_C;
-            e->unk_D = ent->unk_D;
-            e->unk_E = ent->unk_E;
+            e->key.enabled = 1;
+            e->key.type = ent->type;
+            e->key.start = ent->unk_4;
+            e->key.end = ent->unk_8;
+            e->key.r = ent->unk_C;
+            e->key.g = ent->unk_D;
+            e->key.b = ent->unk_E;
         }
     }
 }
 
 
 void fn_1_79948(void) {
-    ScreenFx *e;
+    FogChannel *e;
     const ScreenFxEntry *ent;
     s32 i;
 
     if (lbl_1_bss_3BE0 != NULL && lbl_1_bss_3BE0->unk_80 != 0) {
-        lbl_1_bss_6D758.active = 1;
-        lbl_1_bss_6D758.type = lbl_1_bss_3BE0->unk_84 != 0 ? *(s8 *)lbl_1_bss_3BE0->unk_84 : 4;
+        lbl_1_bss_6D758.key.enabled = 1;
+        lbl_1_bss_6D758.key.type = lbl_1_bss_3BE0->unk_84 != 0 ? *(s8 *)lbl_1_bss_3BE0->unk_84 : 4;
         fn_1_7AA50(0.0f);
     } else {
         fx_reset(&lbl_1_bss_6D758);
@@ -930,20 +901,20 @@ void fn_1_79948(void) {
     fx_reset(e);
     for (ent = lbl_1_rodata_3278; ent->key != -1; ent++) {
         if (ent->key == lbl_1_data_2A7E0.unk_0) {
-            e->active = 1;
-            lbl_1_bss_6D740.type = ent->type;
-            e->unk_4 = ent->unk_4;
-            e->unk_8 = ent->unk_8;
-            e->unk_C = ent->unk_C;
-            e->unk_D = ent->unk_D;
-            e->unk_E = ent->unk_E;
+            e->key.enabled = 1;
+            lbl_1_bss_6D740.key.type = ent->type;
+            e->key.start = ent->unk_4;
+            e->key.end = ent->unk_8;
+            e->key.r = ent->unk_C;
+            e->key.g = ent->unk_D;
+            e->key.b = ent->unk_E;
         }
     }
 
     for (i = 0; i < 4; i++) {
         lbl_1_bss_6D620[i] = lbl_1_bss_6D758;
-        lbl_1_bss_6D620[i].unk_14 = &lbl_1_bss_6D758;
-        lbl_1_bss_6D620[i].unk_10 = 0x20;
+        lbl_1_bss_6D620[i].src = &lbl_1_bss_6D758;
+        lbl_1_bss_6D620[i].key.unk_10 = 0x20;
         lbl_1_bss_6D680[i] = lbl_1_bss_6D620[i];
         lbl_1_bss_6D6E0[i] = lbl_1_bss_6D620[i];
     }
@@ -1549,11 +1520,11 @@ void fn_1_7AA50(f32 time) {
     t -= (len * fpscr_floor(t / len));
     t += lo;
     t /= 60.0f;
-    lbl_1_bss_6D758.unk_4 = fn_1_9E14C(t, c[0].count, c[0].keys);
-    lbl_1_bss_6D758.unk_8 = fn_1_9E14C(t, c[1].count, c[1].keys);
-    lbl_1_bss_6D758.unk_C = 255.0f * fn_1_9E14C(t, c[2].count, c[2].keys);
-    lbl_1_bss_6D758.unk_D = 255.0f * fn_1_9E14C(t, c[3].count, c[3].keys);
-    lbl_1_bss_6D758.unk_E = 255.0f * fn_1_9E14C(t, c[4].count, c[4].keys);
+    lbl_1_bss_6D758.key.start = fn_1_9E14C(t, c[0].count, c[0].keys);
+    lbl_1_bss_6D758.key.end = fn_1_9E14C(t, c[1].count, c[1].keys);
+    lbl_1_bss_6D758.key.r = 255.0f * fn_1_9E14C(t, c[2].count, c[2].keys);
+    lbl_1_bss_6D758.key.g = 255.0f * fn_1_9E14C(t, c[3].count, c[3].keys);
+    lbl_1_bss_6D758.key.b = 255.0f * fn_1_9E14C(t, c[4].count, c[4].keys);
 }
 
 
@@ -1706,7 +1677,7 @@ void fn_1_7ACDC(u32 course) {
     args.a = &lbl_1_bss_6D774;
     args.b = &lbl_1_bss_38460[SCENE_MODELS_RACE];
     if (!s_bss_6D601) {
-        args.c = &lbl_1_bss_384B4;
+        args.c = (void *)&lbl_1_bss_384B4;
     }
     fn_1_1384C(&args);
     lbl_1_data_1DFA4.unk_8 = course;

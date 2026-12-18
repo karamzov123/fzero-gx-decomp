@@ -81,6 +81,8 @@ def members(body):
 def parse_decl(decl):
     decl = re.sub(r'\b(const|volatile)\b', '', decl).strip()
     out = []
+    fp = re.match(r'([^()]*)\(\s*\*+\s*(\w+)\s*\)\s*\(.*\)$', decl, re.S)      # RET (*name)(T, T): one pointer
+    if fp: return [(fp.group(1).strip() or 'int', fp.group(2), 1, [])]
     m = re.match(r'((?:struct\s+|union\s+|enum\s+)?(?:unsigned\s+|signed\s+)?\w+)\s*(.*)$', decl, re.S)
     if not m: return None
     base, rest = m.group(1).strip(), m.group(2)
