@@ -370,7 +370,21 @@ static inline void draw_vec(Vec3 *v, s16 *angles) {
     }
 }
 
+typedef struct DCFA4Obj {
+    u8 pad_00[0x44];
+    Vec3 unk_44;        /* 0x044 */
+    f32 unk_50;         /* 0x050 */
+    Vec3 unk_54;        /* 0x054 */
+    u8 pad_60[0x64];
+    u8 unk_C4[0x30];    /* 0x0C4 */
+    u8 pad_F4[0x44];
+    u64 unk_138;        /* 0x138 (312) */
+    u8 pad_140[0x4];
+    u32 unk_144;        /* 0x144 (324) */
+} DCFA4Obj;
+
 void fn_1_DCFA4(u32 arg0) {
+    DCFA4Obj *obj = (DCFA4Obj *)arg0;
     u64 flags;
     u32 v0;
     DCFA4Mtx m1;
@@ -389,18 +403,18 @@ void fn_1_DCFA4(u32 arg0) {
     s16 angles3[3];
     s16 angles4[3];
 
-    if (*(u32 *)(arg0+324) != 0) {
-        flags = *(u64 *)(arg0 + 312);
+    if (obj->unk_144 != 0) {
+        flags = obj->unk_138;
         if ((flags & 0x20000000ULL) != 0) {
-            fn_80008BA8(&loc_74, (void *)(*(u32 *)(arg0+324) + 84), 12);
+            fn_80008BA8(&loc_74, (void *)(obj->unk_144 + 84), 12);
         } else if ((flags & 0x80000000ULL) != 0) {
-            fn_80008BA8(&loc_74, (void *)(*(u32 *)(arg0+324) + 124), 12);
+            fn_80008BA8(&loc_74, (void *)(obj->unk_144 + 124), 12);
         } else {
             return;
         }
         fn_1_57714(20);
         lbl_8006D758();
-        lbl_8006E1B0((void *)(arg0+0x54), &screen1);
+        lbl_8006E1B0(&obj->unk_54, &screen1);
         lbl_8006E1B0(&loc_74, &screen2);
         lbl_8006DCA4();
         fn_80072558();
@@ -408,13 +422,13 @@ void fn_1_DCFA4(u32 arg0) {
             GXColor color = {0, 255, 0, 255};
             fn_1_57810(2, &screen1, &color);
         }
-        psvec_sub(&loc_74, (void *)(arg0+0x54), &delta1);
+        psvec_sub(&loc_74, &obj->unk_54, &delta1);
         lbl_8006D784(&m1);
-        lbl_8006DBAC((void *)(arg0+0xc4));
+        lbl_8006DBAC(&obj->unk_C4);
         matrix_translation(&m1);
         lbl_8006DFE8(&m1);
-        fn_1_DDF80( (((Vec3 *)(arg0+0x44))), ((Vec3 *)(&delta1)), ((Vec3 *)(&out1)), ((Vec3 *)(&out2)),
-                   *(f32 *)(arg0+0x50), *(f32 *)(arg0+0x50));
+        fn_1_DDF80(&obj->unk_44, ((Vec3 *)(&delta1)), ((Vec3 *)(&out1)), ((Vec3 *)(&out2)),
+                   obj->unk_50, obj->unk_50);
         lbl_8006DAEC();
         phys_draw_color(1);
         draw_vec(&out1, angles1);
@@ -422,9 +436,9 @@ void fn_1_DCFA4(u32 arg0) {
         phys_draw_color(0);
         draw_vec(&out2, angles2);
         fn_1_56298(0.0f, 0.0f, 0.0f, 0.0f);
-        if ((*(u64 *)(arg0+312) & 0x80000000ULL) != 0) {
-            v0 = *(u32 *)(arg0+0x144);
-            psvec_sub(&loc_74, (void *)(arg0+0x54), &delta2);
+        if ((obj->unk_138 & 0x80000000ULL) != 0) {
+            v0 = obj->unk_144;
+            psvec_sub(&loc_74, &obj->unk_54, &delta2);
             lbl_8006D784(&m2);
             lbl_8006DBAC((void *)(v0+0x14c));
             matrix_translation(&m2);
