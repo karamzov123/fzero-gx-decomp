@@ -2622,8 +2622,6 @@ void fn_1_95238(u32 arg0, EventList_95158 *arg1);
 void fn_1_9550C(Owner *owner, Config *config);
 void fn_1_956B8(struct Fn1956B8Data *data);
 void fn_1_956EC(s32 id, u32 mask);
-void fn_1_95950(u32 arg0);
-void fn_1_95EF0(void *arg0, s32 arg_sp0);
 void fn_1_96130(void *arg0);
 void fn_1_9617C(struct CarResourceState *car, void *resource);
 void fn_1_961F0(struct Fn1961F0Owner *owner);

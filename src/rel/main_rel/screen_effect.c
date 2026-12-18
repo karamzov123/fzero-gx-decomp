@@ -8,6 +8,7 @@
 #include "rel/main_rel/heap.h"
 #include "version.h"
 #include "types.h"
+#include "layout_check.h"
 #include "game/vec3.h"
 #include "font.h"
 #include "rel/main_rel/globals.h"
@@ -18,6 +19,13 @@
 
 
 
+
+typedef struct {
+    s16 x, y;
+    s16 width, height;
+    s16 unk_8, unk_A;
+    s32 half_size;
+} ScreenCaptureRect;
 
 typedef struct fn_1_76650_ScreenEffect {
     u8 pad_00[0xa0];
@@ -35,22 +43,17 @@ typedef struct fn_1_76650_ScreenEffect {
     s32 field_dc;
     s32 field_e0;
     f32 field_e4;
-    s16 field_e8;
-    s16 field_ea;
-    s16 field_ec;
-    s16 field_ee;
-    s16 field_f0;
-    s16 field_f2;
-    s32 field_f4;
-    s16 field_f8;
-    s16 field_fa;
-    s16 field_fc;
-    s16 field_fe;
-    s16 field_100;
-    s16 field_102;
+    ScreenCaptureRect capture;
+    s16 copy_x, copy_y;
+    s16 copy_width, copy_height;
+    s16 texture_width, texture_height;
     s32 field_104;
     u8 field_108;
 } fn_1_76650_ScreenEffect;
+
+CHECK_SIZE(ScreenCaptureRect, 0x10);
+CHECK_OFFSET(fn_1_76650_ScreenEffect, capture, 0xE8);
+CHECK_SIZE(fn_1_76650_ScreenEffect, 0x10C);
 
 typedef struct Fn_1_72980_Obj {
     u8 pad_0[0xdc];
@@ -1632,20 +1635,20 @@ found:
 void fn_1_76650(fn_1_76650_ScreenEffect *effect) {
     s32 value;
 
-    effect->field_f2 = 0;
-    effect->field_f0 = 0;
-    effect->field_ea = 0;
-    effect->field_e8 = 0;
-    effect->field_ec = 0x280;
-    effect->field_ee = 0x1e0;
-    effect->field_f4 = 0;
-    effect->field_fa = 0;
-    effect->field_f8 = 0;
-    effect->field_100 = 0x280;
-    effect->field_fc = 0x280;
+    effect->capture.unk_A = 0;
+    effect->capture.unk_8 = 0;
+    effect->capture.y = 0;
+    effect->capture.x = 0;
+    effect->capture.width = 0x280;
+    effect->capture.height = 0x1e0;
+    effect->capture.half_size = 0;
+    effect->copy_y = 0;
+    effect->copy_x = 0;
+    effect->texture_width = 0x280;
+    effect->copy_width = 0x280;
     value = fn_1_A5D9C();
-    effect->field_102 = value;
-    effect->field_fe = value;
+    effect->texture_height = value;
+    effect->copy_height = value;
     effect->field_dc = 0;
     effect->field_e0 = 0;
     effect->field_e4 = 1.0f;
@@ -1666,56 +1669,57 @@ void fn_1_76650(fn_1_76650_ScreenEffect *effect) {
 struct fn_1_76704_Copy16 { u32 a[4]; };
 u8 lbl_1_data_1DC80[] = "Error!: ScrefcSetModeLocsize   Copy size is zero.\n";
 f32 fn_1_76704(void * arg0, void * arg1) {
-    u8 *p = arg0;
+    fn_1_76650_ScreenEffect *effect = arg0;
+    const ScreenCaptureRect *rect = arg1;
     s32 a;
     s32 b;
     f32 v8;
     s16 v9;
     s16 v11;
     u32 t1;
-    if (arg1 != 0) {
-        if (*(s16 *)((u8 *)arg1 + 4) <= 1 || *(s16 *)((u8 *)arg1 + 6) <= 1) {
+    if (rect != NULL) {
+        if (rect->width <= 1 || rect->height <= 1) {
             OSPanic((const char *)lbl_1_data_1DAC0, SCREEN_EFFECT_LINE(2262), (const char *)lbl_1_data_1DC80);
         }
-        *(struct fn_1_76704_Copy16 *)(p + 232) = *(struct fn_1_76704_Copy16 *)arg1;
+        effect->capture = *rect;
     } else {
-        *(u16 *)(p + 232) = 0;
-        *(u16 *)(p + 234) = 0;
-        *(u16 *)(p + 236) = 640;
-        *(u16 *)(p + 238) = 480;
-        *(u16 *)(p + 240) = 0;
-        *(u16 *)(p + 242) = 0;
-        *(u32 *)(p + 244) = 0;
+        effect->capture.x = 0;
+        effect->capture.y = 0;
+        effect->capture.width = 640;
+        effect->capture.height = 480;
+        effect->capture.unk_8 = 0;
+        effect->capture.unk_A = 0;
+        effect->capture.half_size = 0;
     }
-    *(u16 *)(p + 248) = *(s16 *)(p + 232);
+    effect->copy_x = effect->capture.x;
     t1 = (fn_1_A5DB0());
-    *(u16 *)(p + 250) = (s32)((f32)(*(s16 *)(p + 234) * (s32)(t1 & 0xFFFF)) / 480.0f);
-    a = *(s16 *)(p + 248);
+    effect->copy_y = (s32)((f32)(effect->capture.y * (s32)(t1 & 0xFFFF)) / 480.0f);
+    a = effect->copy_x;
     t1 = a - (((a & 1) ^ ((u32)a >> 31)) - ((u32)a >> 31));
     a = t1;
-    *(u16 *)(p + 248) = a;
-    b = *(s16 *)(p + 250);
+    effect->copy_x = a;
+    b = effect->copy_y;
     b = b - (((b & 1) ^ ((u32)b >> 31)) - ((u32)b >> 31));
-    *(u16 *)(p + 250) = b;
-    *(u16 *)(p + 252) = (*(s16 *)(p + 236) + *(s16 *)(p + 232)) - *(s16 *)(p + 248);
-    v8 = (((*(s16 *)(p + 238) + *(s16 *)(p + 234)) - *(s16 *)(p + 250)) * (((fn_1_A5DB0())) & 0xFFFF));
-    *(u16 *)(p + 254) = (s32)(v8 / 480.0f);
-    v9 = *(s16 *)(p + 252);
+    effect->copy_y = b;
+    effect->copy_width = (effect->capture.width + effect->capture.x) - effect->copy_x;
+    v8 = (((effect->capture.height + effect->capture.y) - effect->copy_y) * (((fn_1_A5DB0())) & 0xFFFF));
+    effect->copy_height = (s32)(v8 / 480.0f);
+    v9 = effect->copy_width;
     if ((v9 % 8) > 0) {
         v9 = (v9 / 8 + 1) * 8;
-        *(u16 *)(p + 252) = v9;
+        effect->copy_width = v9;
     }
-    v11 = *(s16 *)(p + 254);
+    v11 = effect->copy_height;
     if ((v11 % 8) > 0) {
         v11 = (v11 / 8 + 1) * 8;
-        *(u16 *)(p + 254) = v11;
+        effect->copy_height = v11;
     }
-    if (*(s32 *)(p + 244) != 0) {
-        *(u16 *)(p + 256) = *(s16 *)(p + 252) / 2;
-        *(u16 *)(p + 258) = *(s16 *)(p + 254) / 2;
+    if (effect->capture.half_size != 0) {
+        effect->texture_width = effect->copy_width / 2;
+        effect->texture_height = effect->copy_height / 2;
     } else {
-        *(u16 *)(p + 256) = *(s16 *)(p + 252);
-        *(u16 *)(p + 258) = *(s16 *)(p + 254);
+        effect->texture_width = effect->copy_width;
+        effect->texture_height = effect->copy_height;
     }
     return v8;
 }

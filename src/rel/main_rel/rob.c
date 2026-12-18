@@ -1,4 +1,5 @@
 #include "types.h"
+#include "layout_check.h"
 #include "game/name_tables.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/objput_api.h"
@@ -2384,7 +2385,8 @@ typedef struct Fn935E4Obj {
 /* fn_1_93734 */
 typedef struct {
     u16 id;
-    u8 pad2[6];
+    u8 pad2[2];
+    u16 *skeleton;
     EventData *data;
     void *strs;
     u8 pad10[0xc];
@@ -2396,10 +2398,22 @@ typedef struct {
     u8 pad0[0x1c];
     EventNode *node;
     u8 pad20[0x88 - 0x20];
-    s32 field_88;
-    u8 pad8c[0x148 - 0x8c];
+    union {
+        s32 driver_id;
+        u32 driver_index;
+    };
+    s32 field_8c;
+    u8 pad90[4];
+    u32 flags;
+    u8 pad98[0x148 - 0x98];
     Slot slots[26];
 } CarObject_93734;
+
+/* The first six slots are body, hands, face, lip and eye. */
+enum { PART_SLOT_OFFSET = sizeof(CarObject_93734) - 20 * sizeof(Slot) };
+
+CHECK_SIZE(Slot, 0x20);
+CHECK_OFFSET(CarObject_93734, slots[6], PART_SLOT_OFFSET);
 
 
 /* fn_1_950E8 */
@@ -2971,7 +2985,7 @@ extern void fn_1_41CB8(Fn8F62CMotion *data);
 extern void fn_1_41E34(void *, u32, void *);
 typedef u16 (*Fn41F58Callback)(void *arg, void *entry);
 extern void fn_1_41F58(void *data, s32 type, Fn41F58Callback callback, void *arg);
-extern u32 fn_1_4247C(void *, u32, void *);
+extern void fn_1_4247C(void *, u8 *, void *);
 extern void fn_1_426AC(Sig_fn_1_426AC_Fn1426ACObject *, void *);
 extern void fn_1_426E4(void *arg0, void *arg1);
 extern void fn_1_4270C(void *arg0, const void *arg1, u32 arg2);
@@ -3293,7 +3307,7 @@ void fn_1_95238(u32 arg0, EventList_95158 *arg1);
 void fn_1_9550C(Owner *owner, Config *config);
 void fn_1_956B8(struct Fn1956B8Data *data);
 void fn_1_956EC(s32 id, u32 mask);
-void fn_1_95950(u32 arg0);
+void fn_1_95950(void *arg0);
 void fn_1_95EF0(void *arg0);
 void fn_1_96130(void *arg0);
 void fn_1_9617C(struct CarResourceState *car, void *resource);
@@ -4448,7 +4462,7 @@ void fn_1_8E7D0(Fn8E7D0Car *car, s32 idx, u32 mask, u32 mask2) {
 
         car->unk_208[k] = part;
     }
-    fn_1_95950((u32)car);
+    fn_1_95950(car);
     if (lbl_1_bss_960 == 14 && mask == 0x10000000) {
         sprintf(buf, "%s_win.mta", name);
     } else {
@@ -6176,7 +6190,7 @@ void fn_1_93734(CarObject_93734 *car, void *name) {
     sc = &car->slots[3];
     if (sc->data != 0 && sc->strs != 0) {
         sprintf(buf, "%s_FACE", name);
-        if (((char *)strstr((void *)name, (void *)"INT")) != 0 && car->field_88 != 0x2c) {
+        if (((char *)strstr((void *)name, (void *)"INT")) != 0 && car->driver_id != 0x2c) {
             if ((u32)((int)fn_1_41488((void *)sc->data->field_24, (void *)buf)) == -1) {
                 sprintf(buf, "INT_FACE_TEST", lbl_1_data_26D50);
             }
@@ -6214,7 +6228,7 @@ void fn_1_93734(CarObject_93734 *car, void *name) {
     for (i = 0; i < 20; i++) {
         slot = &(car->slots + 6)[i];
         if (slot->data != 0 && slot->strs != 0) {
-            strcpy((char *)buf2, lookup(lbl_1_data_274D4, lbl_1_data_277EC, car->field_88, i));
+            strcpy((char *)buf2, lookup(lbl_1_data_274D4, lbl_1_data_277EC, car->driver_id, i));
             if (buf2[0] != 0) {
                 sprintf(buf, "%s_%s", name, buf2);
                 id = ((int)fn_1_41488((void *)slot->data->field_24, (void *)buf));
@@ -6330,7 +6344,7 @@ void fn_1_943F8(CarObject_93734 *car, void *name, f32 blend) {
     sc = &car->slots[3];
     if (sc->data != 0 && sc->strs != 0) {
         sprintf(buf, "%s_FACE", name);
-        if (((char *)strstr((void *)name, (void *)"INT")) != 0 && car->field_88 != 0x2c) {
+        if (((char *)strstr((void *)name, (void *)"INT")) != 0 && car->driver_id != 0x2c) {
             if ((u32)((int)fn_1_41488((void *)sc->data->field_24, (void *)buf)) == -1) {
                 sprintf(buf, "INT_FACE_TEST", lbl_1_data_26D50);
             }
@@ -6368,7 +6382,7 @@ void fn_1_943F8(CarObject_93734 *car, void *name, f32 blend) {
     for (i = 0; i < 20; i++) {
         slot = &(car->slots + 6)[i];
         if (slot->data != 0 && slot->strs != 0) {
-            strcpy((char *)buf2, lookup(lbl_1_data_274D4, lbl_1_data_277EC, car->field_88, i));
+            strcpy((char *)buf2, lookup(lbl_1_data_274D4, lbl_1_data_277EC, car->driver_id, i));
             if (buf2[0] != 0) {
                 sprintf(buf, "%s_%s", name, buf2);
                 id = ((int)fn_1_41488((void *)slot->data->field_24, (void *)buf));
@@ -6636,92 +6650,94 @@ void fn_1_956EC(s32 id, u32 mask) {
 /* fzgx:end fn_1_956EC */
 
 /* fzgx:begin fn_1_95950 */
-void fn_1_95950(u32 arg0) {
+void fn_1_95950(void *arg0) {
+    CarObject_93734 *car = arg0;
     RaceSelect *p_lbl_1_bss_8B3A0;
-    u32 *v0;
-    u32 v2;
+    char **v0;
+    char *v2;
     u32 v9;
-    u32 v16;
+    u8 *cursor;
     u32 v1;
     u32 v18;
-    u32 v3;
+    EventData *v3;
     s32 special;
     s32 v4;
     u32 mask;
-    u32 name;
-    struct { u32 a[16]; } loc_8;
-    v0 = (u32 *)(lbl_1_data_20D1C);
-    v1 = *(u32 *)(arg0 + 0x94);
-    v2 = v0[*(u32 *)(arg0 + 0x88)];
+    char *name;
+    char path[64];
+    v0 = lbl_1_data_20D1C;
+    v1 = car->flags;
+    v2 = v0[car->driver_id];
     fn_1_12AB38("motion");
-    sprintf((char *)&loc_8, "%s.skl", v2);
-    fn_1_12A8A4(&loc_8, (void *)(arg0 + 0x14c));
-    *(u32 *)((u8 *)arg0 + 0x150) = ((u32)fn_1_4630(__OSCurrHeap, *(u16 *)*(u32 *)((u8 *)arg0 + 0x14c) * 0x18c + 0x70, "rob.c", 0xae0));
-    v3 = *(u32 *)(arg0 + 0x150);
-    fn_1_4247C((void *)v3, v3 + 0x70, (void *)*(u32 *)(arg0 + 0x14c));
-    v4 = *(s32 *)(arg0 + 0x88);
+    sprintf(path, "%s.skl", v2);
+    fn_1_12A8A4(path, &car->slots[0].skeleton);
+    car->slots[0].data = (fn_1_4630(__OSCurrHeap, *car->slots[0].skeleton * 0x18c + 0x70, "rob.c", 0xae0));
+    v3 = car->slots[0].data;
+    fn_1_4247C(v3, (u8 *)v3 + 0x70, car->slots[0].skeleton);
+    v4 = car->driver_id;
     special = isSpecial(v4);
     mask = special ? ~0x1fffffffU : ~0x3fffffffU;
-    if ((v1 & mask) && (lbl_1_data_26674[*(u32 *)(arg0 + 0x88)] & 0x40000000)) {
-        sprintf((char *)&loc_8, "%s_handr.skl", v2);
-        if (fn_1_12A8A4(&loc_8, (void *)(arg0 + 0x16c))) {
-            *(u32 *)((u8 *)arg0 + 0x170) = ((u32)fn_1_4630(__OSCurrHeap, *(u16 *)*(u32 *)((u8 *)arg0 + 0x16c) * 0x18c + 0x70, "rob.c", 0xaef));
-            v3 = *(u32 *)(arg0 + 0x170);
-            fn_1_4247C((void *)v3, v3 + 0x70, (void *)*(u32 *)(arg0 + 0x16c));
+    if ((v1 & mask) && (lbl_1_data_26674[car->driver_index] & 0x40000000)) {
+        sprintf(path, "%s_handr.skl", v2);
+        if (fn_1_12A8A4(path, &car->slots[1].skeleton)) {
+            car->slots[1].data = (fn_1_4630(__OSCurrHeap, *car->slots[1].skeleton * 0x18c + 0x70, "rob.c", 0xaef));
+            v3 = car->slots[1].data;
+            fn_1_4247C(v3, (u8 *)v3 + 0x70, car->slots[1].skeleton);
         }
-        sprintf((char *)&loc_8, "%s_handl.skl", v2);
-        if (fn_1_12A8A4(&loc_8, (void *)(arg0 + 0x18c))) {
-            *(u32 *)((u8 *)arg0 + 0x190) = ((u32)fn_1_4630(__OSCurrHeap, *(u16 *)*(u32 *)((u8 *)arg0 + 0x18c) * 0x18c + 0x70, "rob.c", 0xaf6));
-            v3 = *(u32 *)(arg0 + 0x190);
-            fn_1_4247C((void *)v3, v3 + 0x70, (void *)*(u32 *)(arg0 + 0x18c));
-            fn_1_426AC((Sig_fn_1_426AC_Fn1426ACObject *)*(u32 *)(arg0 + 0x190), lbl_1_data_26CC8);
-            v3 = *(u32 *)(arg0 + 0x190);
+        sprintf(path, "%s_handl.skl", v2);
+        if (fn_1_12A8A4(path, &car->slots[2].skeleton)) {
+            car->slots[2].data = (fn_1_4630(__OSCurrHeap, *car->slots[2].skeleton * 0x18c + 0x70, "rob.c", 0xaf6));
+            v3 = car->slots[2].data;
+            fn_1_4247C(v3, (u8 *)v3 + 0x70, car->slots[2].skeleton);
+            fn_1_426AC((Sig_fn_1_426AC_Fn1426ACObject *)car->slots[2].data, lbl_1_data_26CC8);
+            v3 = car->slots[2].data;
             *(u16 *)((u8 *)v3 + 2) |= 2;
         }
     }
     v9 = v1 & ~0x3fffffffU;
-    if (v9 && (lbl_1_data_26674[*(u32 *)(arg0 + 0x88)] & 0x20000000)) {
-        sprintf((char *)&loc_8, "%s_face.skl", v2);
-        if (fn_1_12A8A4(&loc_8, (void *)(arg0 + 0x1ac))) {
-            *(u32 *)((u8 *)arg0 + 0x1b0) = ((u32)fn_1_4630(__OSCurrHeap, *(u16 *)*(u32 *)((u8 *)arg0 + 0x1ac) * 0x18c + 0x70, "rob.c", 0xb03));
-            v3 = *(u32 *)(arg0 + 0x1b0);
-            fn_1_4247C((void *)v3, v3 + 0x70, (void *)*(u32 *)(arg0 + 0x1ac));
+    if (v9 && (lbl_1_data_26674[car->driver_index] & 0x20000000)) {
+        sprintf(path, "%s_face.skl", v2);
+        if (fn_1_12A8A4(path, &car->slots[3].skeleton)) {
+            car->slots[3].data = (fn_1_4630(__OSCurrHeap, *car->slots[3].skeleton * 0x18c + 0x70, "rob.c", 0xb03));
+            v3 = car->slots[3].data;
+            fn_1_4247C(v3, (u8 *)v3 + 0x70, car->slots[3].skeleton);
         }
     }
-    if (v9 && (lbl_1_data_26674[*(u32 *)(arg0 + 0x88)] & 0x10000000)) {
-        sprintf((char *)&loc_8, "%s_lip.skl", v2);
-        if (fn_1_12A8A4(&loc_8, (void *)(arg0 + 0x1cc))) {
-            *(u32 *)((u8 *)arg0 + 0x1d0) = ((u32)fn_1_4630(__OSCurrHeap, *(u16 *)*(u32 *)((u8 *)arg0 + 0x1cc) * 0x18c + 0x70, "rob.c", 0xb0d));
-            v3 = *(u32 *)(arg0 + 0x1d0);
-            fn_1_4247C((void *)v3, v3 + 0x70, (void *)*(u32 *)(arg0 + 0x1cc));
+    if (v9 && (lbl_1_data_26674[car->driver_index] & 0x10000000)) {
+        sprintf(path, "%s_lip.skl", v2);
+        if (fn_1_12A8A4(path, &car->slots[4].skeleton)) {
+            car->slots[4].data = (fn_1_4630(__OSCurrHeap, *car->slots[4].skeleton * 0x18c + 0x70, "rob.c", 0xb0d));
+            v3 = car->slots[4].data;
+            fn_1_4247C(v3, (u8 *)v3 + 0x70, car->slots[4].skeleton);
         }
     }
-    if (v9 && (lbl_1_data_26674[*(u32 *)(arg0 + 0x88)] & 0x8000000)) {
-        sprintf((char *)&loc_8, "%s_eye.skl", v2);
-        if (fn_1_12A8A4(&loc_8, (void *)(arg0 + 0x1ec))) {
-            *(u32 *)((u8 *)arg0 + 0x1f0) = ((u32)fn_1_4630(__OSCurrHeap, *(u16 *)*(u32 *)((u8 *)arg0 + 0x1ec) * 0x18c + 0x70, "rob.c", 0xb17));
-            v3 = *(u32 *)(arg0 + 0x1f0);
-            fn_1_4247C((void *)v3, v3 + 0x70, (void *)*(u32 *)(arg0 + 0x1ec));
+    if (v9 && (lbl_1_data_26674[car->driver_index] & 0x8000000)) {
+        sprintf(path, "%s_eye.skl", v2);
+        if (fn_1_12A8A4(path, &car->slots[5].skeleton)) {
+            car->slots[5].data = (fn_1_4630(__OSCurrHeap, *car->slots[5].skeleton * 0x18c + 0x70, "rob.c", 0xb17));
+            v3 = car->slots[5].data;
+            fn_1_4247C(v3, (u8 *)v3 + 0x70, car->slots[5].skeleton);
         }
     }
-    if ((v1 & ~0x1fffffffU) && (lbl_1_data_26674[*(u32 *)(arg0 + 0x88)] & 0x4000000)) {
-        v16 = arg0;
+    if ((v1 & ~0x1fffffffU) && (lbl_1_data_26674[car->driver_index] & 0x4000000)) {
+        cursor = arg0;
         p_lbl_1_bss_8B3A0 = &lbl_1_bss_8B3A0;
-        for (v18 = 0; v18 < 20; v18++, v16 += 0x20) {
-            v4 = *(s32 *)(arg0 + 0x88);
-            if (v4 == 34 && *(s32 *)(arg0 + 0x8c) == 2 && lbl_1_bss_960 == 1 && p_lbl_1_bss_8B3A0->unk_4 == 4) {
+        for (v18 = 0; v18 < 20; v18++, cursor += sizeof(Slot)) {
+            Slot *slot = (Slot *)(cursor + PART_SLOT_OFFSET);
+            v4 = car->driver_id;
+            if (v4 == 34 && car->field_8c == 2 && lbl_1_bss_960 == 1 && p_lbl_1_bss_8B3A0->unk_4 == 4) {
                 if (v18 != 1 && v18 != 5 && v18 != 9 && v18 != 11 && v18 != 13 && v18 != 15) continue;
-            } else if (v4 == 34 && *(s32 *)(arg0 + 0x8c) == 1 && lbl_1_bss_960 == 14) {
+            } else if (v4 == 34 && car->field_8c == 1 && lbl_1_bss_960 == 14) {
                 if (v18 - 1 > 3 && fn_15_5864() == 4) continue;
-            } else if (v4 == 19 && *(s32 *)(arg0 + 0x8c) == 2 && lbl_1_bss_960 == 1 && p_lbl_1_bss_8B3A0->unk_4 == 4) continue;
-            name = (u32)findPart(*(u32 *)(arg0 + 0x88), v18);
-            sprintf((char *)&loc_8, "%s.skl", name);
-            if (strcmp((char *)&loc_8, "san_board.skl") == 0 || strcmp((char *)&loc_8, "gen_board.skl") == 0 || strcmp((char *)&loc_8, "goma_board.skl") == 0) {
-                *(u32 *)((u8 *)v16 + 0x210) = 0;
-            } else if (strcmp((char *)&loc_8, ".skl") != 0 && fn_1_12A9BC(&loc_8, (void *)(v16 + 0x20c))) {
-                *(u32 *)((u8 *)v16 + 0x210) = ((u32)fn_1_4630(__OSCurrHeap, *(u16 *)*(u32 *)((u8 *)v16 + 0x20c) * 0x18c + 0x70, "rob.c", 0xb30));
-                v3 = *(u32 *)(v16 + 0x210);
-                fn_1_4247C((void *)v3, v3 + 0x70, (void *)*(u32 *)(v16 + 0x20c));
+            } else if (v4 == 19 && car->field_8c == 2 && lbl_1_bss_960 == 1 && p_lbl_1_bss_8B3A0->unk_4 == 4) continue;
+            name = findPart(car->driver_index, v18);
+            sprintf(path, "%s.skl", name);
+            if (strcmp(path, "san_board.skl") == 0 || strcmp(path, "gen_board.skl") == 0 || strcmp(path, "goma_board.skl") == 0) {
+                slot->data = 0;
+            } else if (strcmp(path, ".skl") != 0 && fn_1_12A9BC(path, &slot->skeleton)) {
+                slot->data = (fn_1_4630(__OSCurrHeap, *slot->skeleton * 0x18c + 0x70, "rob.c", 0xb30));
+                v3 = slot->data;
+                fn_1_4247C(v3, (u8 *)v3 + 0x70, slot->skeleton);
             }
         }
     }
@@ -6730,9 +6746,9 @@ void fn_1_95950(u32 arg0) {
 /* fzgx:end fn_1_95950 */
 
 /* fzgx:begin fn_1_95EF0 */
-/* VIEWS */
 void fn_1_95EF0(void *arg0) {
-    void *var_r28;
+    CarObject_93734 *car = arg0;
+    u8 *cursor;
     void *temp_r3_7;
     void *temp_r3_6;
     void *temp_r3_5;
@@ -6741,89 +6757,90 @@ void fn_1_95EF0(void *arg0) {
     void *temp_r3_2;
     void *temp_r3;
     u32 var_r27;
-    u32 temp_r4_7;
-    u32 temp_r4_6;
-    u32 temp_r4_5;
-    u32 temp_r4_4;
-    u32 temp_r4_3;
-    u32 temp_r4_2;
-    u32 temp_r4;
+    EventData *temp_r4_7;
+    EventData *temp_r4_6;
+    EventData *temp_r4_5;
+    EventData *temp_r4_4;
+    EventData *temp_r4_3;
+    EventData *temp_r4_2;
+    EventData *temp_r4;
 
-    temp_r3 = (*(void **)((u8 *)(arg0) + 332));
+    temp_r3 = car->slots[0].skeleton;
     if (temp_r3 != NULL) {
         fn_1_12ABB4(temp_r3);
-        (*(void **)((u8 *)(arg0) + 332)) = NULL;
+        car->slots[0].skeleton = NULL;
     }
-    temp_r4 = *(u32 *)((u8 *)(arg0) + 336);
+    temp_r4 = car->slots[0].data;
     if (temp_r4 != 0) {
         fn_1_46B4(__OSCurrHeap, (void *)temp_r4, (void *)((const char *)("rob.c")), 0xB44);
-        (*(u32 *)((u8 *)(arg0) + 336)) = 0U;
+        car->slots[0].data = 0;
     }
-    temp_r3_2 = (*(void **)((u8 *)(arg0) + 364));
+    temp_r3_2 = car->slots[1].skeleton;
     if (temp_r3_2 != NULL) {
         fn_1_12ABB4(temp_r3_2);
-        (*(void **)((u8 *)(arg0) + 364)) = NULL;
+        car->slots[1].skeleton = NULL;
     }
-    temp_r4_2 = *(u32 *)((u8 *)(arg0) + 368);
+    temp_r4_2 = car->slots[1].data;
     if (temp_r4_2 != 0) {
         fn_1_46B4(__OSCurrHeap, (void *)temp_r4_2, (void *)((const char *)("rob.c")), 0xB49);
-        (*(u32 *)((u8 *)(arg0) + 368)) = 0U;
+        car->slots[1].data = 0;
     }
-    temp_r3_3 = (*(void **)((u8 *)(arg0) + 396));
+    temp_r3_3 = car->slots[2].skeleton;
     if (temp_r3_3 != NULL) {
         fn_1_12ABB4(temp_r3_3);
-        (*(void **)((u8 *)(arg0) + 396)) = NULL;
+        car->slots[2].skeleton = NULL;
     }
-    temp_r4_3 = *(u32 *)((u8 *)(arg0) + 400);
+    temp_r4_3 = car->slots[2].data;
     if (temp_r4_3 != 0) {
         fn_1_46B4(__OSCurrHeap, (void *)temp_r4_3, (void *)((const char *)("rob.c")), 0xB4B);
-        (*(u32 *)((u8 *)(arg0) + 400)) = 0U;
+        car->slots[2].data = 0;
     }
-    temp_r3_4 = (*(void **)((u8 *)(arg0) + 428));
+    temp_r3_4 = car->slots[3].skeleton;
     if (temp_r3_4 != NULL) {
         fn_1_12ABB4(temp_r3_4);
-        (*(void **)((u8 *)(arg0) + 428)) = NULL;
+        car->slots[3].skeleton = NULL;
     }
-    temp_r4_4 = *(u32 *)((u8 *)(arg0) + 432);
+    temp_r4_4 = car->slots[3].data;
     if (temp_r4_4 != 0) {
         fn_1_46B4(__OSCurrHeap, (void *)temp_r4_4, (void *)((const char *)("rob.c")), 0xB4D);
-        (*(u32 *)((u8 *)(arg0) + 432)) = 0U;
+        car->slots[3].data = 0;
     }
-    temp_r3_5 = (*(void **)((u8 *)(arg0) + 460));
+    temp_r3_5 = car->slots[4].skeleton;
     if (temp_r3_5 != NULL) {
         fn_1_12ABB4(temp_r3_5);
-        (*(void **)((u8 *)(arg0) + 460)) = NULL;
+        car->slots[4].skeleton = NULL;
     }
-    temp_r4_5 = *(u32 *)((u8 *)(arg0) + 464);
+    temp_r4_5 = car->slots[4].data;
     if (temp_r4_5 != 0) {
         fn_1_46B4(__OSCurrHeap, (void *)temp_r4_5, (void *)((const char *)("rob.c")), 0xB4F);
-        (*(u32 *)((u8 *)(arg0) + 464)) = 0U;
+        car->slots[4].data = 0;
     }
-    temp_r3_6 = (*(void **)((u8 *)(arg0) + 492));
+    temp_r3_6 = car->slots[5].skeleton;
     if (temp_r3_6 != NULL) {
         fn_1_12ABB4(temp_r3_6);
-        (*(void **)((u8 *)(arg0) + 492)) = NULL;
+        car->slots[5].skeleton = NULL;
     }
-    temp_r4_6 = *(u32 *)((u8 *)(arg0) + 496);
+    temp_r4_6 = car->slots[5].data;
     if (temp_r4_6 != 0) {
         fn_1_46B4(__OSCurrHeap, (void *)temp_r4_6, (void *)((const char *)("rob.c")), 0xB51);
-        (*(u32 *)((u8 *)(arg0) + 496)) = 0U;
+        car->slots[5].data = 0;
     }
-    var_r28 = arg0;
-    var_r27 = 0U;
+    cursor = arg0;
+    var_r27 = 0;
     do {
-        temp_r3_7 = (*(void **)((u8 *)(var_r28) + 524));
+        Slot *slot = (Slot *)(cursor + PART_SLOT_OFFSET);
+        temp_r3_7 = slot->skeleton;
         if (temp_r3_7 != NULL) {
             fn_1_12ABB4(temp_r3_7);
-            (*(void **)((u8 *)(var_r28) + 524)) = NULL;
+            slot->skeleton = NULL;
         }
-        temp_r4_7 = *(u32 *)((u8 *)(var_r28) + 528);
+        temp_r4_7 = slot->data;
         if (temp_r4_7 != 0) {
             fn_1_46B4(__OSCurrHeap, (void *)temp_r4_7, (void *)((const char *)("rob.c")), 0xB54);
-            (*(u32 *)((u8 *)(var_r28) + 528)) = 0U;
+            slot->data = 0;
         }
         var_r27 += 1;
-        var_r28 = ((u8 *)(var_r28) + 0x20);
+        cursor += sizeof(Slot);
     } while (var_r27 < 0x14U);
 }
 /* fzgx:end fn_1_95EF0 */

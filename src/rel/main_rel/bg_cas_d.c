@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "types.h"
+#include "layout_check.h"
 #include "game/scene_models.h"
 #include "rel/main_rel/frustum.h"
 #include "rel/main_rel/camera_view.h"
@@ -116,7 +117,6 @@ extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s16);
 extern void mathutil_mtxA_rotate_z_s_c(f32, f32);
-extern void fn_1_FE7D8(u8 *, s32);
 extern void fn_1_FEC7C(void *);
 extern void fn_1_FED34(void *);
 extern void fn_1_FF038(void *);
@@ -220,43 +220,64 @@ void fn_1_FE784(void) {
 void fn_1_FE7D4(void) {
 }
 
-typedef struct {
-    f32 x, y, z;
-} FE7D8_Vec;
 
 /* one 0x24-byte spawn point of the background table */
 typedef struct {
-    FE7D8_Vec from;  /* 0x00 */
+    Vec3 from;  /* 0x00 */
     s16 unk_C;
     s16 unk_E;
     u8 pad_10[4];
-    FE7D8_Vec to;    /* 0x14 */
+    Vec3 to;    /* 0x14 */
     u8 pad_20[4];
 } FE7D8_Spawn;
 
 typedef struct {
+    s32 life;        /* 0x00 */
+    Vec3 pos;      /* 0x04 */
+    Vec3 prev;     /* 0x10 */
+    Vec3 vel;      /* 0x1C */
+    s16 rot;         /* 0x28 */
+    s16 rotVel;      /* 0x2A */
+    f32 scale;       /* 0x2C */
+    f32 size;        /* 0x30 */
+} CasParticle;
+
+typedef struct {
     s32 active;      /* 0x00 */
     s32 life;        /* 0x04 */
-    FE7D8_Vec pos;   /* 0x08 */
-    FE7D8_Vec prev;  /* 0x14 */
-    FE7D8_Vec vel;   /* 0x20 */
-    u16 rot_x;       /* 0x2C */
-    u16 rot_y;       /* 0x2E */
+    Vec3 pos;   /* 0x08 */
+    Vec3 prev;  /* 0x14 */
+    Vec3 vel;   /* 0x20 */
+    s16 rot_x;       /* 0x2C */
+    s16 rot_y;       /* 0x2E */
     s16 spin_x;      /* 0x30 */
     s16 spin_y;      /* 0x32 */
-    f32 unk_34;
-    f32 size;        /* 0x38 */
-} FE7D8_Particle;
+    f32 alpha;
+    f32 size;        /* 0x38 */    CasParticle particles[20]; /* 0x3C */
+} CasEmitter;
+
+typedef struct FF038Tex {
+    u8 pad[0x24];
+    void *texobj;
+} FF038Tex;
+
+typedef struct CasEmitterGroup {
+    u8 pad_000[0x424];
+    void *unk424;
+    FF038Tex *unk428;
+    FF038Tex *unk42C;
+    f32 density;
+    CasEmitter entries[100];
+} CasEmitterGroup;
 /* uniform random value in [0, 1] */
 #define RANDF() ((f32)(u16)fn_1_584AC() / 32767.0f)
 
 /* Literal pool of the retail TU (lbl_1_rodata_76A8): MWCC pools literals in
  * first-use order across the TU, so the earlier functions' literals come first. */
 
-void fn_1_FE7D8(u8 *arg0, s32 arg1) {
-    FE7D8_Particle *p = (FE7D8_Particle *)arg0;
+void fn_1_FE7D8(CasEmitter *p, s32 arg1) {
     FE7D8_Spawn *e;
-    FE7D8_Vec d;
+    Vec3 d;
 
     e = (FE7D8_Spawn *)lbl_1_bss_3BE0->unk_A8;
     e += (u16)fn_1_584AC() % (s32)lbl_1_bss_3BE0->unk_A4;
@@ -274,7 +295,7 @@ void fn_1_FE7D8(u8 *arg0, s32 arg1) {
     } else {
         p->life = 200.0f + 400.0f * RANDF();
         {
-            FE7D8_Vec dir = {0.0f, 0.0f, -1.0f};
+            Vec3 dir = {0.0f, 0.0f, -1.0f};
 
             d = dir;
         }
@@ -291,28 +312,30 @@ void fn_1_FE7D8(u8 *arg0, s32 arg1) {
     p->rot_y = fn_1_584AC();
     p->spin_x = (s32)(768.0f * RANDF()) + 256;
     p->spin_y = (s32)(768.0f * RANDF()) + 256;
-    p->unk_34 = 0.0f;
+    p->alpha = 0.0f;
 }
 
 void fn_1_FEC7C(void *object) {
     s32 count;
     s32 index;
-    u8 *entry;
+    CasEmitter *entry;
 
-    entry = (u8 *)object + 0x434;
-    memset(entry, 0, 0x1ADB0);
+    CasEmitterGroup *group = object;
+
+    entry = group->entries;
+    memset(entry, 0, sizeof(group->entries));
     index = 0;
     while (index < (count = lbl_1_bss_3BE0->unk_A4)) {
         fn_1_FE7D8(entry, 1);
         fn_1_FF420(entry);
         index++;
-        entry += 0x44C;
+        entry++;
     }
     while (count < 0x64) {
         fn_1_FE7D8(entry, 0);
         fn_1_FF420(entry);
         count++;
-        entry += 0x44C;
+        entry++;
     }
 }
 
@@ -320,7 +343,8 @@ void fn_1_FED34(void *arg0) {
     u8 sp8[16];
     s32 var_r30;
     s32 var_r29;
-    u8 *var_r28;
+    CasEmitterGroup *group = arg0;
+    CasEmitter *em;
     u32 temp_r3;
     f32 var_f31;
     f32 var_f0;
@@ -328,7 +352,7 @@ void fn_1_FED34(void *arg0) {
     f32 temp_f1;
     f32 temp_f3;
 
-    var_r28 = (u8 *)arg0 + 0x434;
+    em = group->entries;
     temp_r3 = fn_1_904();
     if (temp_r3 < 0xDACU) {
         var_f31 = (0.100000001f);
@@ -353,94 +377,62 @@ void fn_1_FED34(void *arg0) {
     if (var_f31 > var_f0) {
         var_f31 = var_f0;
     }
-    temp_f3 = *(f32 *)((u8 *)arg0 + 0x430);
+    temp_f3 = group->density;
     var_r30 = 0;
     temp_delta = (0.100000001f) * (var_f31 - temp_f3);
     temp_f1 = (100.0f);
-    *(f32 *)((u8 *)arg0 + 0x430) = temp_f3 + temp_delta;
-    var_r29 = (temp_f1 * *(f32 *)((u8 *)arg0 + 0x430));
+    group->density = temp_f3 + temp_delta;
+    var_r29 = (temp_f1 * group->density);
     do {
-        s32 count = *(s32 *)(var_r28 + 4);
+        s32 count = em->life;
         if (count != 0) {
-            *(s32 *)(var_r28 + 4) = count - 1;
+            em->life = count - 1;
         }
         if (var_r30 <= var_r29) {
-            if (*(s32 *)(var_r28 + 4) <= 0) {
-                fn_1_FE7D8(var_r28, *(u32 *)var_r28);
+            if (em->life <= 0) {
+                fn_1_FE7D8(em, em->active);
             }
-        } else if (*(s32 *)(var_r28 + 4) > 0x1E) {
-            *(s32 *)(var_r28 + 4) = 0x1E;
+        } else if (em->life > 0x1E) {
+            em->life = 0x1E;
         }
-        if (*(s32 *)(var_r28 + 4) > 0) {
-            *(f32 *)(var_r28 + 8) = *(f32 *)(var_r28 + 8) + *(f32 *)(var_r28 + 32);
-            *(f32 *)(var_r28 + 12) = *(f32 *)(var_r28 + 12) + *(f32 *)(var_r28 + 36);
-            *(f32 *)(var_r28 + 16) = *(f32 *)(var_r28 + 16) + *(f32 *)(var_r28 + 40);
-            *(s16 *)(var_r28 + 44) = (s16)(*(s16 *)(var_r28 + 44) + *(s16 *)(var_r28 + 48));
-            *(s16 *)(var_r28 + 46) = (s16)(*(s16 *)(var_r28 + 46) + *(s16 *)(var_r28 + 50));
-            *(Vec3 *)(var_r28 + 20) = *(Vec3 *)(var_r28 + 8);
-            if (*(s32 *)(var_r28 + 4) >= 0x3C) {
-                if (*(f32 *)(var_r28 + 52) < (1.0f)) {
-                    *(f32 *)(var_r28 + 52) += 0.05f;
+        if (em->life > 0) {
+            em->pos.x = em->pos.x + em->vel.x;
+            em->pos.y = em->pos.y + em->vel.y;
+            em->pos.z = em->pos.z + em->vel.z;
+            em->rot_x = (s16)(em->rot_x + em->spin_x);
+            em->rot_y = (s16)(em->rot_y + em->spin_y);
+            em->prev = em->pos;
+            if (em->life >= 0x3C) {
+                if (em->alpha < (1.0f)) {
+                    em->alpha += 0.05f;
                 }
-                if (*(f32 *)(var_r28 + 52) > (1.0f)) {
-                    *(f32 *)(var_r28 + 52) = (1.0f);
+                if (em->alpha > (1.0f)) {
+                    em->alpha = (1.0f);
                 }
-                if (*(f32 *)(var_r28 + 12) < (-2000.0f)) {
-                    *(s32 *)(var_r28 + 4) = 0x1E;
+                if (em->pos.y < (-2000.0f)) {
+                    em->life = 0x1E;
                 }
             }
-            if (*(s32 *)(var_r28 + 4) < 0x3C) {
-                if (*(s32 *)var_r28 != 0) {
-                    *(f32 *)(var_r28 + 52) *= (f32)*(s32 *)(var_r28 + 4) / (60.0f);
+            if (em->life < 0x3C) {
+                if (em->active != 0) {
+                    em->alpha *= (f32)em->life / (60.0f);
                 } else {
-                    if (*(s32 *)(var_r28 + 4) < 0x3C) {
-                        *(f32 *)(var_r28 + 56) *= (1.01999998f);
+                    if (em->life < 0x3C) {
+                        em->size *= (1.01999998f);
                     }
-                    if (*(s32 *)(var_r28 + 4) < 0x1E) {
-                        *(f32 *)(var_r28 + 52) *= (f32)*(s32 *)(var_r28 + 4) / (30.0f);
+                    if (em->life < 0x1E) {
+                        em->alpha *= (f32)em->life / (30.0f);
                     }
                 }
             }
-            fn_1_FF6B8(var_r28);
+            fn_1_FF6B8(em);
         }
         var_r30 += 1;
-        var_r28 += 0x44C;
+        em++;
     } while (var_r30 < 0x64);
 }
 
-typedef struct FF038Vec {
-    f32 x;
-    f32 y;
-    f32 z;
-} FF038Vec;
 
-typedef struct FF038Entry {
-    s32 active;      /* 0x00 */
-    s32 count;       /* 0x04 */
-    FF038Vec pos;    /* 0x08 */
-    u8 pad_14[0x0C];
-    FF038Vec dir;    /* 0x20 */
-    s16 rotX;        /* 0x2C */
-    s16 rotY;        /* 0x2E */
-    u8 pad_30[0x04];
-    f32 alpha;       /* 0x34 */
-    f32 scale;       /* 0x38 */
-    u8 pad_3C[0x44C - 0x3C];
-} FF038Entry;
-
-typedef struct FF038Tex {
-    u8 pad[0x24];
-    void *texobj;
-} FF038Tex;
-
-typedef struct FF038Owner {
-    u8 pad_000[0x424];
-    void *unk424;
-    FF038Tex *unk428;
-    FF038Tex *unk42C;
-    u8 pad_430[0x04];
-    FF038Entry entries[100];
-} FF038Owner;
 
 typedef struct FF038Sprite {
     f32 unk0;
@@ -453,9 +445,9 @@ typedef struct FF038Sprite {
  * first-use order across the TU, so the earlier functions' literals come first. */
 
 void fn_1_FF038(void *owner_raw) {
-    FF038Owner *owner = (FF038Owner *)owner_raw;
+    CasEmitterGroup *owner = (CasEmitterGroup *)owner_raw;
     s32 i;
-    FF038Entry *e;
+    CasEmitter *e;
     f32 width;
     f32 len;
     f32 dist;
@@ -465,26 +457,26 @@ void fn_1_FF038(void *owner_raw) {
     f32 cg;
     f32 cb;
     FF038Sprite sprite;
-    FF038Vec end;
-    FF038Vec a;
-    FF038Vec b;
-    FF038Vec mid;
+    Vec3 end;
+    Vec3 a;
+    Vec3 b;
+    Vec3 mid;
     s16 rx;
     s16 ry;
 
     e = owner->entries;
     for (i = 0; i < 100; i++, e++) {
-        if (e->count > 0) {
+        if (e->life > 0) {
             lbl_8006DCA4();
-            width = 22.0f * e->scale;
+            width = 22.0f * e->size;
             if (e->active) {
-                len = 15.0f * e->scale / 4.0f;
+                len = 15.0f * e->size / 4.0f;
             } else {
-                len = 30.0f * e->scale / 4.0f;
+                len = 30.0f * e->size / 4.0f;
             }
-            end.x = e->pos.x - e->dir.x * len;
-            end.y = e->pos.y - e->dir.y * len;
-            end.z = e->pos.z - e->dir.z * len;
+            end.x = e->pos.x - e->vel.x * len;
+            end.y = e->pos.y - e->vel.y * len;
+            end.z = e->pos.z - e->vel.z * len;
             a = end;
             b = e->pos;
             mid.x = 0.5f * (a.x + b.x);
@@ -534,10 +526,10 @@ void fn_1_FF038(void *owner_raw) {
                 lbl_8006DCA4();
                 if (e->active) {
                     lbl_8006D9D8(&e->pos);
-                    lbl_8006E14C(e->scale);
-                    fn_1_55FC4(e->scale);
-                    mathutil_mtxA_rotate_y(e->rotY);
-                    mathutil_mtxA_rotate_x(e->rotX);
+                    lbl_8006E14C(e->size);
+                    fn_1_55FC4(e->size);
+                    mathutil_mtxA_rotate_y(e->rot_y);
+                    mathutil_mtxA_rotate_x(e->rot_x);
                     fn_80072558();
                     fn_1_55FF0(e->alpha);
                     fn_1_55210(owner->unk424);
@@ -548,31 +540,7 @@ void fn_1_FF038(void *owner_raw) {
     }
 }
 
-typedef struct {
-    f32 x, y, z;
-} fn_1_FF6B8_CasVec;
 
-typedef struct {
-    s32 life;        /* 0x00 */
-    fn_1_FF6B8_CasVec pos;      /* 0x04 */
-    fn_1_FF6B8_CasVec prev;     /* 0x10 */
-    fn_1_FF6B8_CasVec vel;      /* 0x1C */
-    s16 rot;         /* 0x28 */
-    s16 rotVel;      /* 0x2A */
-    f32 scale;       /* 0x2C */
-    f32 size;        /* 0x30 */
-} CasParticle;
-
-typedef struct {
-    u8 pad_0[0x4];
-    s32 active;      /* 0x04 */
-    fn_1_FF6B8_CasVec pos;      /* 0x08 */
-    u8 pad_14[0xC];
-    fn_1_FF6B8_CasVec vel;      /* 0x20 */
-    u8 pad_2C[0xC];
-    f32 size;        /* 0x38 */
-    CasParticle particles[20]; /* 0x3C */
-} CasEmitter;
 
 
 
@@ -684,7 +652,7 @@ void fn_1_FF6B8(void *em_raw) {
         if (p->life != 0) {
             p->life--;
         }
-        if (p->life <= 0 && em->active > 0) {
+        if (p->life <= 0 && em->life > 0) {
             p->life = (30.0f + 10.0f * RAND_FRAC());
             p->pos = em->pos;
             p->prev = em->pos;
@@ -780,9 +748,34 @@ void fn_1_FFA0C(void *em_raw) {
     }
 }
 
+typedef struct {
+    Vec3 pos;
+    Vec3 prev;
+    Vec3 vel;
+    f32 alpha;
+    f32 size;
+    f32 base_size;
+    s32 life;
+} CasDriftParticle;
+
+typedef struct {
+    u32 unk_0;
+    u32 unk_4;
+    f32 distance;
+    f32 density;
+    u32 unk_10;
+    CasDriftParticle particles[20];
+} CasDriftField;
+
+CHECK_SIZE(CasDriftParticle, 0x34);
+CHECK_OFFSET(CasDriftField, particles, 0x14);
+CHECK_OFFSET(CasEmitterGroup, entries, 0x434);
+CHECK_SIZE(CasEmitter, 0x44C);
+
 void fn_1_FFC60(void *arg0) {
     s32 v11;
-    void *v2;
+    CasDriftField *field = arg0;
+    CasDriftParticle *particle;
     f32 v3;
     f32 v4;
     u8 *v5;
@@ -794,43 +787,40 @@ void fn_1_FFC60(void *arg0) {
     s32 t3;
     u32 t5;
     if ((u32)fn_1_58C4() < 2) {
-        *(u32 *)((u8 *)arg0 + 16) = 1;
+        field->unk_10 = 1;
     } else {
-        *(u32 *)((u8 *)arg0 + 16) = 0;
+        field->unk_10 = 0;
         return;
     }
     v0 = 0.0f;
-    *(f32 *)((u8 *)arg0 + 12) = v0;
-    v2 = (u8 *)arg0 + 20;
+    field->density = v0;
+    particle = field->particles;
     v3 = 32767.0f;
     v4 = 6.0f;
     v5 = (u8 *)lbl_1_bss_38458->entries[EFFECT_MODEL_20].model;
     v6 = 1.0f;
     v7 = 0.02f;
     v8 = 15.0f;
-    *(u32 *)((u8 *)arg0 + 0) = *(u32 *)(v5 + 36);
-    *(u32 *)((u8 *)arg0 + 4) = *(u32 *)(v5 + 36);
+    field->unk_0 = *(u32 *)(v5 + 36);
+    field->unk_4 = *(u32 *)(v5 + 36);
     v11 = 20;
     do {
-        *(f32 *)((u8 *)v2 + 0) = v4 * ((f32)(u32)((fn_1_584AC()) & 0xFFFF) / v3);
+        particle->pos.x = v4 * ((f32)(u32)((fn_1_584AC()) & 0xFFFF) / v3);
         t2 = fn_1_584AC();
-        *(f32 *)((u8 *)v2 + 4) = v4 * ((f32)(u32)(t2 & 0xFFFF) / v3);
+        particle->pos.y = v4 * ((f32)(u32)(t2 & 0xFFFF) / v3);
         t3 = fn_1_584AC();
-        *(f32 *)((u8 *)v2 + 8) = v4 * ((f32)(u32)(t3 & 0xFFFF) / v3);
-        {
-            struct Copy3 { u32 x, y, z; };
-            *(struct Copy3 *)((u8 *)v2 + 12) = *(struct Copy3 *)v2;
-        }
-        *(f32 *)((u8 *)v2 + 24) = v0;
-        *(f32 *)((u8 *)v2 + 28) = v0;
-        *(f32 *)((u8 *)v2 + 32) = v0;
-        *(f32 *)((u8 *)v2 + 36) = v0;
-        *(f32 *)((u8 *)v2 + 44) = v7 * (v6 + (f32)(u32)(fn_1_584AC() & 0xFFFF) / v3);
-        *(f32 *)((u8 *)v2 + 40) = *(f32 *)((u8 *)v2 + 44);
+        particle->pos.z = v4 * ((f32)(u32)(t3 & 0xFFFF) / v3);
+        particle->prev = particle->pos;
+        particle->vel.x = v0;
+        particle->vel.y = v0;
+        particle->vel.z = v0;
+        particle->alpha = v0;
+        particle->base_size = v7 * (v6 + (f32)(u32)(fn_1_584AC() & 0xFFFF) / v3);
+        particle->size = particle->base_size;
         t5 = fn_1_584AC();
         --v11;
-        *(u32 *)((u8 *)v2 + 48) = (s32)(v8 * ((f32)(u32)(t5 & 0xFFFF) / v3));
-        v2 = (u8 *)v2 + 52;
+        particle->life = (s32)(v8 * ((f32)(u32)(t5 & 0xFFFF) / v3));
+        particle++;
     } while (v11 > 0);
 }
 
@@ -884,7 +874,8 @@ void fn_1_FFE7C(void *arg0) {
     f64 v11;
     f32 v12;
     s32 v13;
-    void * v14;
+    CasDriftField *field = arg0;
+    CasDriftParticle *particle;
     s32 v8;
     f32 v16;
     f32 v38;
@@ -906,7 +897,7 @@ void fn_1_FFE7C(void *arg0) {
     lbl_8006DBAC((Vec3 *)(lbl_801A6D00->mtxB));
     fn_8006E294(&loc_20);
     t4 = lbl_8006D0B4(mathutil_vec_distance_sq((Vec3 *)&loc_20, (Vec3 *)&loc_14));
-    *(f32 *)((u8 *)arg0 + 8) = t4;
+    field->distance = t4;
     fn_1_681C(0, (u32 *)(void *)(loc_8));
     t6 = fn_1_1FB80(loc_8, 4096);
     if (t6 != 0) {
@@ -914,94 +905,93 @@ void fn_1_FFE7C(void *arg0) {
     } else {
         v6 = 1.0f;
     }
-    v2 = *(f32 *)((u8 *)arg0 + 12);
+    v2 = field->density;
     v3 = 0.5;
     v4 = 20.0f;
-    *(f32 *)((u8 *)arg0 + 12) = v2 + 0.15f * (v6 - v2);
-    v5 = *(f32 *)((u8 *)arg0 + 8);
-    v6 = (v4 * *((u8 *)arg0 + 12));
+    field->density = v2 + 0.15f * (v6 - v2);
+    v5 = field->distance;
     v7 = t6;
-    v8 = (v4 * *(f32 *)((u8 *)arg0 + 12));
+    v8 = (v4 * field->density);
     if (v5 > v3) {
-    v9 = 2.0f;
-    v6 = 1.5f;
-    v10 = (v5 - v9);
-    v6 = fn_1_FFE7C_clamp(v10, v6, v9);
-    v11 = 4503601774854144.0;
-    v12 = (1.0f / v6);
-    v6 = v8;
-    v8 = (v6 * v12);
+        v9 = 2.0f;
+        v6 = 1.5f;
+        v10 = (v5 - v9);
+        v6 = fn_1_FFE7C_clamp(v10, v6, v9);
+        v11 = 4503601774854144.0;
+        v12 = (1.0f / v6);
+        v6 = v8;
+        v8 = (v6 * v12);
     }
-    v14 = (((u8 *)arg0 + 20));
+    particle = field->particles;
     v13 = 20;
     do {
-    /* Skip spawning when the active-particle quota is exhausted. */
-    if (fn_1_FFE7C_less_equal(v8, v13)) goto active;
-    if ((s32)*(u32 *)((u8 *)v14 + 48) == 0) {
-    *(f32 *)((u8 *)v14 + 0) = 6.0f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
-    *(f32 *)((u8 *)v14 + 4) = 6.0f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
-    *(f32 *)((u8 *)v14 + 8) = 6.0f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
-    *(fn_1_9CCE8_Vec3 *)((u8 *)v14 + 12) = *(fn_1_9CCE8_Vec3 *)v14;
-    *(f32 *)((u8 *)v14 + 24) = -0.075f + 0.4f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f);
-    *(f32 *)((u8 *)v14 + 28) = -0.1f + 0.4f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f);
-    v16 = 0.0f;
-    *(f32 *)((u8 *)v14 + 32) = v16 + 0.4f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f);
-    *(f32 *)((u8 *)v14 + 36) = v16;
-    *(f32 *)((u8 *)v14 + 40) = 0.02f * (1.0f + (f32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
-    *(f32 *)((u8 *)v14 + 44) = 0.02f * (1.0f + (f32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
-    *(f32 *)((u8 *)v14 + 40) = *(f32 *)((u8 *)v14 + 44);
-    *(u32 *)((u8 *)v14 + 48) = (s32)(30.0f + 180.0f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f));
-    }
-active:
-    if ((s32)*(u32 *)((u8 *)v14 + 48) > 0) {
-    v43 = lbl_8006D0B4(cas_vec_sq_len((u8 *)v14 + 24));
-    *(f32 *)((u8 *)v14 + 40) = *(f32 *)((u8 *)v14 + 44) * (1.0f - (1.0f / (1.0f + 2.5f * v43)) * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f));
-    *(f32 *)((u8 *)v14 + 24) += 0.04f * (v43 * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f));
-    *(f32 *)((u8 *)v14 + 28) += 0.04f * (v43 * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f));
-    *(f32 *)((u8 *)v14 + 32) += 0.04f * (v43 * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f));
-    *(f32 *)((u8 *)v14 + 28) -= 0.0005f;
-    cas_approach((f32 *)((u8 *)v14 + 24), -0.15f, 0.04f);
-    cas_approach((f32 *)((u8 *)v14 + 28), -0.2f, 0.04f);
-    cas_approach((f32 *)((u8 *)v14 + 32), 0.0f, 0.04f);
-    *(fn_1_9CCE8_Vec3 *)((u8 *)v14 + 12) = *(fn_1_9CCE8_Vec3 *)v14;
-    *(f32 *)((u8 *)v14 + 0) += *(f32 *)((u8 *)v14 + 24) + 0.05f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f);
-    *(f32 *)((u8 *)v14 + 4) += *(f32 *)((u8 *)v14 + 28) + 0.05f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f);
-    *(f32 *)((u8 *)v14 + 8) += *(f32 *)((u8 *)v14 + 32) + 0.05f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f);
-    v70 = 6.0f;
-    v71 = 0.0f;
-    while (*(f32 *)(v14) < v71) {
-        *(f32 *)((u8 *)v14 + 0) += v70;
-    }
-    while (*(f32 *)(v14) > 6.0f) {
-        *(f32 *)((u8 *)v14 + 0) -= 6.0f;
-    }
-    while (*(f32 *)((u8 *)v14 + 4) < 0.0f) {
-        *(f32 *)((u8 *)v14 + 4) += 6.0f;
-    }
-    while (*(f32 *)((u8 *)v14 + 4) > 6.0f) {
-        *(f32 *)((u8 *)v14 + 4) -= 6.0f;
-    }
-    while (*(f32 *)((u8 *)v14 + 8) < 0.0f) {
-        *(f32 *)((u8 *)v14 + 8) += 6.0f;
-    }
-    while (*(f32 *)((u8 *)v14 + 8) > 6.0f) {
-        *(f32 *)((u8 *)v14 + 8) -= 6.0f;
-    }
-    (*(s32 *)((u8 *)v14 + 48))--;
-    v80 = *(u32 *)((u8 *)v14 + 48);
-    if ((s32)v80 < 15.0f) {
-    *(f32 *)((u8 *)v14 + 36) *= (f32)(s32)v80 / (f32)(s32)(v80 + 1);
-    } else {
-    v81 = *(f32 *)((u8 *)v14 + 36);
-    v38 = (0.2f);
-    *(f32 *)((u8 *)v14 + 36) = v81 + v38 * (1.0f - v81);
-    }
-    if ((s32)*(u32 *)((u8 *)v14 + 48) <= 0) {
-    *(f32 *)((u8 *)v14 + 36) = 0.0f;
-    *(u32 *)((u8 *)v14 + 48) = 0;
-    }
-    }
-    v14 = (u8 *)v14 + 0x34;
+        /* Skip spawning when the active-particle quota is exhausted. */
+        if (fn_1_FFE7C_less_equal(v8, v13)) goto active;
+        if (particle->life == 0) {
+            particle->pos.x = 6.0f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
+            particle->pos.y = 6.0f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
+            particle->pos.z = 6.0f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
+            particle->prev = particle->pos;
+            particle->vel.x = -0.075f + 0.4f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f);
+            particle->vel.y = -0.1f + 0.4f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f);
+            v16 = 0.0f;
+            particle->vel.z = v16 + 0.4f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f);
+            particle->alpha = v16;
+            particle->size = 0.02f * (1.0f + (f32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
+            particle->base_size = 0.02f * (1.0f + (f32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
+            particle->size = particle->base_size;
+            particle->life = (s32)(30.0f + 180.0f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f));
+        }
+    active:
+        if (particle->life > 0) {
+            v43 = lbl_8006D0B4(cas_vec_sq_len(&particle->vel));
+            particle->size = particle->base_size * (1.0f - (1.0f / (1.0f + 2.5f * v43)) * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f));
+            particle->vel.x += 0.04f * (v43 * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f));
+            particle->vel.y += 0.04f * (v43 * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f));
+            particle->vel.z += 0.04f * (v43 * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f));
+            particle->vel.y -= 0.0005f;
+            cas_approach(&particle->vel.x, -0.15f, 0.04f);
+            cas_approach(&particle->vel.y, -0.2f, 0.04f);
+            cas_approach(&particle->vel.z, 0.0f, 0.04f);
+            particle->prev = particle->pos;
+            particle->pos.x += particle->vel.x + 0.05f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f);
+            particle->pos.y += particle->vel.y + 0.05f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f);
+            particle->pos.z += particle->vel.z + 0.05f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f);
+            v70 = 6.0f;
+            v71 = 0.0f;
+            while (particle->pos.x < v71) {
+                particle->pos.x += v70;
+            }
+            while (particle->pos.x > 6.0f) {
+                particle->pos.x -= 6.0f;
+            }
+            while (particle->pos.y < 0.0f) {
+                particle->pos.y += 6.0f;
+            }
+            while (particle->pos.y > 6.0f) {
+                particle->pos.y -= 6.0f;
+            }
+            while (particle->pos.z < 0.0f) {
+                particle->pos.z += 6.0f;
+            }
+            while (particle->pos.z > 6.0f) {
+                particle->pos.z -= 6.0f;
+            }
+            particle->life--;
+            v80 = particle->life;
+            if ((s32)v80 < 15.0f) {
+                particle->alpha *= (f32)(s32)v80 / (f32)(s32)(v80 + 1);
+            } else {
+                v81 = particle->alpha;
+                v38 = (0.2f);
+                particle->alpha = v81 + v38 * (1.0f - v81);
+            }
+            if (particle->life <= 0) {
+                particle->alpha = 0.0f;
+                particle->life = 0;
+            }
+        }
+        particle++;
     } while (--v13 > 0);
     return;
 }
