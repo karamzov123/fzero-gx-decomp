@@ -1925,10 +1925,56 @@ typedef struct Fn_1_2A41C {
 
 
 /* fn_1_2A694 */
-typedef struct O { u32 flags; s16 id; u8 p[0x46e]; u8 v474; u8 p2[0x23]; u32 field498; Sig_fn_1_2A694_N *field49c; u8 p3[0xec]; u32 field58c; } O;
+typedef struct O {
+    u32 flags;
+    s16 id;
+    u8 p[0x8e];
+    f32 unk_94;
+    f32 unk_98;
+    f32 unk_9c;
+    f32 unk_a0;
+    f32 unk_a4;
+    f32 unk_a8;
+    u8 p_ac[0xd0];
+    f32 unk_17c;
+    u8 p_180[4];
+    f32 unk_184;
+    u8 p_188[0x9c];
+    f32 unk_224;
+    u8 p_228[0x24c];
+    u8 v474;
+    u8 p2[0x23];
+    u32 field498;
+    Sig_fn_1_2A694_N *field49c;
+    u8 p3[0xec];
+    u32 field58c;
+} O;
 
 /* fn_1_2A8D0 */
-typedef struct Sig_fn_1_2A694_O_2A8D0 { u32 flags; s16 id; u8 p[0x46e]; s8 v474; u8 p2[0x23]; u32 field498; Sig_fn_1_2A694_N *field49c; u8 p3[0xec]; u32 field58c; } Sig_fn_1_2A694_O_2A8D0;
+typedef struct Sig_fn_1_2A694_O_2A8D0 {
+    u32 flags;
+    s16 id;
+    u8 p[0x8e];
+    f32 unk_94;
+    f32 unk_98;
+    f32 unk_9c;
+    f32 unk_a0;
+    f32 unk_a4;
+    f32 unk_a8;
+    u8 p_ac[0xd0];
+    f32 unk_17c;
+    u8 p_180[4];
+    f32 unk_184;
+    u8 p_188[0x9c];
+    f32 unk_224;
+    u8 p_228[0x24c];
+    s8 v474;
+    u8 p2[0x23];
+    u32 field498;
+    Sig_fn_1_2A694_N *field49c;
+    u8 p3[0xec];
+    u32 field58c;
+} Sig_fn_1_2A694_O_2A8D0;
 
 /* fn_1_2A8D0 */
 struct fn_1_2A8D0_Copy12 { u32 a[3]; };
@@ -5774,8 +5820,8 @@ int fn_1_2A694(O *self, void *arg1, Vec3 *swap, u32 mask, Vec3 *out0, Vec3 *out1
   *out0=result->hits[4].correction; *out1=local;
   if((result->hits[4].flags&0x600)!=0){actor=((int)fn_1_868C0(self->id));if((self->field58c&0x10)==0){if((s8)self->v474!=-1)fn_1_F7338((s8)self->v474,(void *)2,(void *)30);
    self->flags|=0x800;self->flags|=0x80;self->flags|=0x00800000;self->flags|=0x40000000;self->field58c|=0x10;
-   *(f32 *)((u8 *)self+0x184)=0.0f;*(f32 *)((u8 *)self+0x224)=0.0f;
-   *(f32 *)((u8 *)self+0x94)=0.0f;*(f32 *)((u8 *)self+0x98)=0.0f;*(f32 *)((u8 *)self+0x9c)=0.0f;*(f32 *)((u8 *)self+0xa0)=0.0f;*(f32 *)((u8 *)self+0xa4)=0.0f;*(f32 *)((u8 *)self+0xa8)=0.0f;*(f32 *)((u8 *)self+0x17c)=0.0f;
+   self->unk_184=0.0f;self->unk_224=0.0f;
+   self->unk_94=0.0f;self->unk_98=0.0f;self->unk_9c=0.0f;self->unk_a0=0.0f;self->unk_a4=0.0f;self->unk_a8=0.0f;self->unk_17c=0.0f;
    self->field58c&=~0x80;*(u32 *)(actor+0x390)&=~0x200000;*(u32 *)(actor+0x390)|=0x01000000;}} if((result->hits[4].flags&0x100)!=0)self->flags|=0x800;}}
  if(status==0){f32 z=0.0f;out0->x=z;out0->y=z;out0->z=z;out1->x=z;out1->y=z;out1->z=z;} return status;
 }
@@ -5849,15 +5895,15 @@ int fn_1_2A8D0(Sig_fn_1_2A694_O_2A8D0 * arg0, u8 * arg1, u32 * arg2, u32 arg3, V
                     arg0->flags |= 0x800000;
                     arg0->flags |= 0x40000000;
                     arg0->field58c |= 0x10;
-                    *(f32 *)((u8 *)arg0 + 388) = 0.0f;
-                    *(f32 *)((u8 *)arg0 + 548) = 0.0f;
-                    *(f32 *)((u8 *)arg0 + 148) = 0.0f;
-                    *(f32 *)((u8 *)arg0 + 152) = 0.0f;
-                    *(f32 *)((u8 *)arg0 + 156) = 0.0f;
-                    *(f32 *)((u8 *)arg0 + 160) = 0.0f;
-                    *(f32 *)((u8 *)arg0 + 164) = 0.0f;
-                    *(f32 *)((u8 *)arg0 + 168) = 0.0f;
-                    *(f32 *)((u8 *)arg0 + 380) = 0.0f;
+                    arg0->unk_184 = 0.0f;
+                    arg0->unk_224 = 0.0f;
+                    arg0->unk_94 = 0.0f;
+                    arg0->unk_98 = 0.0f;
+                    arg0->unk_9c = 0.0f;
+                    arg0->unk_a0 = 0.0f;
+                    arg0->unk_a4 = 0.0f;
+                    arg0->unk_a8 = 0.0f;
+                    arg0->unk_17c = 0.0f;
                     arg0->field58c &= ~0x80;
                     *(u32 *)(t5 + 912) &= ~0x200000;
                     *(u32 *)(t5 + 912) |= 0x1000000;
