@@ -13,11 +13,19 @@
 typedef struct {
     u8 pad_0[0x2];
     s16 unk_2;  // 3 loads, 6 stores
-    u8 pad_4[0xA0];
+    u8 pad_4[0x4];
+    f32 unk_8;
+    f32 unk_C;
+    f32 unk_10;
+    u8 pad_14[0x90];
     s16 unk_A4;  // 1 loads, 1 stores
     u8 pad_A6[0x2];
     s16 unk_A8;  // 4 loads, 1 stores
-    u8 pad_AA[0x62];
+    u8 pad_AA[0x2];
+    f32 unk_AC;
+    u8 pad_B0[0x2C];
+    f32 unk_DC;
+    u8 pad_E0[0x2C];
     u32 unk_10C;  // 0 loads, 2 stores
     u32 unk_110;  // 1 loads, 3 stores
     u8 pad_114[0xC];
@@ -34,7 +42,7 @@ typedef struct {
     f32 unk_150;  // 1 loads, 1 stores
     f32 unk_154;  // 1 loads, 1 stores
     f32 unk_158;  // 1 loads, 1 stores
-    u8 pad_15C[0xA0];
+    u8 unk_15C[0xA0];
 } GameCameraEntry;
 extern GameCameraEntry *game_camera_entries;  // array of 0x1FC-byte records
 
@@ -65,7 +73,13 @@ typedef struct {
     s16 unk_2;  // 2 loads, 0 stores
     u8 pad_4[0x2];
     s16 unk_6;  // 1 loads, 0 stores
-    u8 pad_8[0xA4];
+    u8 pad_8[0x14];
+    f32 unk_1C;
+    u8 pad_20[0x38];
+    f32 unk_58;
+    u8 pad_5C[0x4];
+    f32 unk_60;
+    u8 pad_64[0x48];
     u32 unk_AC;  // 0 loads, 2 stores
     u32 unk_B0;  // 1 loads, 3 stores
     u8 pad_B4[0xC];
@@ -79,6 +93,12 @@ typedef struct {
     f32 unk_E4;  // 0 loads, 2 stores
     f32 unk_E8;  // 0 loads, 2 stores
     f32 unk_EC;  // 0 loads, 2 stores
+    u8 pad_F0[0xC];
+    f32 unk_FC;
+    u8 pad_100[0x2C];
+    f32 unk_12C;
+    u8 pad_130[0x2C];
+    u8 unk_15C[0xA0];
 } LiveCamera;
 extern LiveCamera *live_camera;
 

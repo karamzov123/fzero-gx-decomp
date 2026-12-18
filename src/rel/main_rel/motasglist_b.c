@@ -439,6 +439,18 @@ static inline void fn_1_4247C_set(MotVec3 *v) {
     v->z = 1.0f;
 }
 
+typedef struct {
+    u16 unk_0;
+    u16 unk_2;
+} MotJointHeader;
+
+typedef struct {
+    f32 quat_b[4];
+    f32 unk_10;
+    f32 unk_14;
+    f32 unk_18;
+} MotJointTail;
+
 void fn_1_4247C(Object4247C *object, u8 *entries, u8 *data) {
     MotVec3 *v;
     u32 offset;
@@ -472,8 +484,8 @@ void fn_1_4247C(Object4247C *object, u8 *entries, u8 *data) {
     i = 0;
     offset = 0;
     while (i < object->count) {
-        *(u16 *)(object->entries + offset + 6) = *(u16 *)p;
-        *(u16 *)(object->entries + offset + 4) = *(u16 *)(p + 2);
+        *(u16 *)(object->entries + offset + 6) = ((MotJointHeader *)p)->unk_0;
+        *(u16 *)(object->entries + offset + 4) = ((MotJointHeader *)p)->unk_2;
         p += 4;
         quat = p;
         p += 0x10;
@@ -482,9 +494,9 @@ void fn_1_4247C(Object4247C *object, u8 *entries, u8 *data) {
         quat = p;
         mathutil_mtxA_from_quat(quat);
         lbl_8006DB74(object->entries + offset + 0x58);
-        *(f32 *)(object->entries + offset + 8) = *(f32 *)(p + 0x10);
-        *(f32 *)(object->entries + offset + 0xC) = *(f32 *)(p + 0x14);
-        *(f32 *)(object->entries + offset + 0x10) = *(f32 *)(p + 0x18);
+        *(f32 *)(object->entries + offset + 8) = ((MotJointTail *)p)->unk_10;
+        *(f32 *)(object->entries + offset + 0xC) = ((MotJointTail *)p)->unk_14;
+        *(f32 *)(object->entries + offset + 0x10) = ((MotJointTail *)p)->unk_18;
         p += 0x1C;
         v = (MotVec3 *)(object->entries + offset + 8);
         *(f32 *)(object->entries + offset + 0x14) = lbl_8006D0B4(mot_vec_sq_len(v));
