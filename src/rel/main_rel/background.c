@@ -1958,12 +1958,13 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
     v13 = v10;
     v15 = arg1;
     v16 = v12;
+#define OBJ ((fn_1_9AF80_Obj *)v13)
     while ((s32)v15 <= (s32)arg2) {
-        if ((*(u32 *)v13 & 0x40000) != 0 || *(u32 *)((u8 *)v13 + 0x38) != 0)
-            fn_1_9AF80((fn_1_9AF80_Obj *)v13, 1, 0);
-        v17 = *(u32 *)v13;
+        if ((OBJ->flags & 0x40000) != 0 || OBJ->list != 0)
+            fn_1_9AF80(OBJ, 1, 0);
+        v17 = OBJ->flags;
         if ((v17 & 0x800000) == 0) goto next; /* Keep the verified branch to next. */
-        if ((*(u32 *)((u8 *)v13 + 4) & STATE.unk_50) == 0) goto next; /* Keep the verified branch to next. */
+        if ((OBJ->unk_4 & STATE.unk_50) == 0) goto next; /* Keep the verified branch to next. */
         if ((v17 & 0xE0) != 0 && (v17 & STATE.unk_48) == 0) goto next; /* Keep the verified branch to next. */
         if ((v17 & 0x80000000) != 0) goto next; /* Keep the verified branch to next. */
         if (arg3 != 0) {
@@ -1976,26 +1977,26 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
             } else {
                 lbl_8006DCA4();
             }
-            v21 = *(u32 *)((u8 *)v13 + 0x3C);
+            v21 = OBJ->unk_3C;
             if (v21 != 0) {
                 lbl_8006DFC4((void *)v21);
             } else {
-                lbl_8006E0A4((u8 *)v13 + 0xC);
-                mathutil_mtxA_rotate_z(*(s16 *)((u8 *)v13 + 0x1C));
-                mathutil_mtxA_rotate_y(*(s16 *)((u8 *)v13 + 0x1A));
-                mathutil_mtxA_rotate_x(*(s16 *)((u8 *)v13 + 0x18));
-                lbl_8006E13C((u8 *)v13 + 0x20);
+                lbl_8006E0A4(&OBJ->pos);
+                mathutil_mtxA_rotate_z(OBJ->rot[2]);
+                mathutil_mtxA_rotate_y(OBJ->rot[1]);
+                mathutil_mtxA_rotate_x(OBJ->rot[0]);
+                lbl_8006E13C(&OBJ->scale);
             }
             /* the field reads stay expression temporaries (CSE'd by the
                compiler) so the conditional result is copied into v20 */
-#define SCALE_X (*(f32 *)((u8 *)v13 + 0x20))
-#define SCALE_Y (*(f32 *)((u8 *)v13 + 0x24))
-#define SCALE_Z (*(f32 *)((u8 *)v13 + 0x28))
+#define SCALE_X (OBJ->scale.x)
+#define SCALE_Y (OBJ->scale.y)
+#define SCALE_Z (OBJ->scale.z)
             v20 = BURNER_MAX(BURNER_MAX(SCALE_X, SCALE_Y), SCALE_Z);
-            v26 = *(u32 *)v13;
+            v26 = OBJ->flags;
             if ((v26 & 0x300) != 0) fn_1_9CCE8((v26 >> 8) & 3);
         }
-        v27 = *(u32 *)((u8 *)v13 + 8);
+        v27 = (u32)OBJ->model;
         if ((*(u32 *)v27 & 0x100) != 0) {
             v29 = STATE.unk_88;
             if (v29 == 1) v30 = &lbl_1_data_2C880;
@@ -2005,7 +2006,7 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
             }
             v28 = fn_1_7A240((void *)v27, &loc_28, &loc_2C, v30, v20);
         } else if (STATE.unk_88 >= 3) {
-            if (v0 != 0 && (*(u32 *)v13 & 0x200000) == 0 && (*(u32 *)v27 & 0x40) == 0) {
+            if (v0 != 0 && (OBJ->flags & 0x200000) == 0 && (*(u32 *)v27 & 0x40) == 0) {
                 v28 = fn_1_7A240((void *)v27, &loc_28, &loc_2C, &lbl_1_data_2C8F0, v20);
             } else if ((*(u32 *)v27 & 0x41) != 0) {
                 v28 = fn_1_79E54((void *)v27, &loc_28, &loc_2C, STATE.unk_54, v20);
@@ -2020,23 +2021,23 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
             loc_2C = 1.0f;
         }
         v31 = v28;
-        if ((*(u32 *)v13 & 0x40000000) != 0)
+        if ((OBJ->flags & 0x40000000) != 0)
             v31 = (u32)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[32].model;
         if (v31 == 0) goto next; /* Keep the verified branch to next. */
-        loc_2C = (f32)(loc_2C * (1.0 - *(f32 *)((u8 *)v13 + 0x2C)));
-        if ((*(u32 *)v13 & 0x400) != 0)
+        loc_2C = (f32)(loc_2C * (1.0 - OBJ->alpha));
+        if ((OBJ->flags & 0x400) != 0)
             fn_1_9CD6C((void *)(v31 + 8), *(f32 *)(v31 + 0x14) * v20);
-        v32 = *(u32 *)((u8 *)v13 + 0x34);
+        v32 = (u32)OBJ->dest;
         v33 = *(u32 *)(v31 + 4) & 0xC;
         if (v33 != 0) {
-            v35 = *(u32 *)((u8 *)v13 + 0x38);
+            v35 = (u32)OBJ->list;
             if (*(u32 *)(v35 + 4) == 0) goto next; /* Keep the verified branch to next. */
             lbl_8006DAEC();
-            v36 = *(u32 *)((u8 *)v13 + 0x38);
+            v36 = (u32)OBJ->list;
             if (*(s32 *)v36 == 1) {
                 if ((s16)v14 < 4) {
                     lbl_8006DAEC();
-                    lbl_8006DFC4((void *)(*(u32 *)(*(u32 *)(*(u32 *)((u8 *)v13 + 0x38) + 4) + 8) + 0x2D64));
+                    lbl_8006DFC4((void *)(*(u32 *)(*(u32 *)((u32)OBJ->list + 4) + 8) + 0x2D64));
                     psvec_set(&loc_48, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
                     lbl_8006DCA4();
                     v37 = &loc_48;
@@ -2052,7 +2053,7 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
             } else if (*(s32 *)v36 == 3) {
                 if ((s16)v14 < 4) {
                     lbl_8006DAEC();
-                    lbl_8006DFC4((void *)(*(u32 *)(*(u32 *)(*(u32 *)((u8 *)v13 + 0x38) + 4) + 8) + 0x844));
+                    lbl_8006DFC4((void *)(*(u32 *)(*(u32 *)((u32)OBJ->list + 4) + 8) + 0x844));
                     psvec_set(&loc_48, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
                     lbl_8006DCA4();
                     fn_8006E250(&loc_48, &loc_48);
@@ -2065,7 +2066,7 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
                     lbl_8006DB30();
                 }
             }
-            v35 = *(u32 *)((u8 *)v13 + 0x38);
+            v35 = (u32)OBJ->list;
             /* the scratch pointer walks from the model table to the entry; the
                in-place advance keeps the member offset out of the index product */
             v37 = (void *)*(u32 *)(*(u32 *)(v35 + 4) + 8);
@@ -2079,16 +2080,16 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
         if ((s32)v34 == 0) goto next; /* Keep the verified branch to next. */
         fn_80072558();
         light_active = 0;
-        if ((*(u32 *)v13 & 0xE000000) != 0) {
+        if ((OBJ->flags & 0xE000000) != 0) {
             for (v18 = 0, light = light_table; v18 < 3; v18++, light++) {
-                if (*light != 0 && ((PPC_RLWNM(*(u32 *)v13, (32 - (v18 + 25)) & 31, 31, 31))) != 0) {
+                if (*light != 0 && ((PPC_RLWNM(OBJ->flags, (32 - (v18 + 25)) & 31, 31, 31))) != 0) {
                     fn_1_5638C(*light);
                     light_active = 1;
                 }
             }
         }
         { const u32 *c;
-        if ((*(u32 *)v13 & 0x1000000) != 0) {
+        if ((OBJ->flags & 0x1000000) != 0) {
             c = (const u32 *)color;
         } else {
             {
@@ -2099,7 +2100,7 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
         }
         fn_1_5631C(c);
         }
-        if (v32 != 0 && (*(u32 *)v13 & 0x1E000) != 0) {
+        if (v32 != 0 && (OBJ->flags & 0x1E000) != 0) {
             f32 factor = 0.016666668f;
             for (v19 = v32, v18 = 0; v18 < 4; v18++, v19 += 4) {
                 u32 p = *(u32 *)v19;
@@ -2113,10 +2114,10 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
             texture_active = 0;
             fn_1_56018(0);
         }
-        if ((*(u32 *)v13 & 0x800) != 0) fn_1_56000(1, 3, 0);
+        if ((OBJ->flags & 0x800) != 0) fn_1_56000(1, 3, 0);
         fn_1_55FC4(v20);
         fn_1_55FF0(loc_2C);
-        v17 = *(u32 *)v13;
+        v17 = OBJ->flags;
         if ((v17 & 0x400000) != 0) {
             fn_1_56000(1, 3, 0);
             if (v33 == 0) fn_1_556B8((void *)v31);
@@ -2135,7 +2136,7 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
             if (STATE.unk_64 != 0)
                 lbl_801A66CC->depthOffset = -90000.0f;
             if (v33 != 0) {
-                v35 = *(u32 *)((u8 *)v13 + 0x38);
+                v35 = (u32)OBJ->list;
                 fn_1_9D3E8((void *)v31, *(void **)(v35 + 4), (void *)lbl_1_data_2C830[*(u32 *)v35].indices);
             } else fn_1_55210((void *)v31);
             fn_1_566EC(1, 255);
@@ -2149,13 +2150,13 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
                 fn_1_55678((void *)v31);
                 previous = v31;
             } else if (v33 != 0) {
-                v35 = *(u32 *)((u8 *)v13 + 0x38);
+                v35 = (u32)OBJ->list;
                 fn_1_9D3E8((void *)v31, *(void **)(v35 + 4), (void *)lbl_1_data_2C830[*(u32 *)v35].indices);
                 previous = 0;
-            } else if ((*(u32 *)v13 & 0x200000) != 0) {
+            } else if ((OBJ->flags & 0x200000) != 0) {
                 fn_1_556B8((void *)v31);
                 previous = 0;
-            } else if ((**(u32 **)((u8 *)v13 + 8) & 0x20) != 0) {
+            } else if ((*(u32 *)OBJ->model & 0x20) != 0) {
                 fn_80077E7C((void *)v31);
                 previous = 0;
             } else {
@@ -2163,20 +2164,21 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
                 previous = 0;
             }
         }
-        if ((*(u32 *)v13 & 0x1000000) != 0) {
+        if ((OBJ->flags & 0x1000000) != 0) {
             {
                 GXColor black = {0, 0, 0, 0};
                 loc_10 = black;
             }
             fn_1_5631C((const u32 *)&loc_10);
         }
-        if ((*(u32 *)v13 & 0x800) != 0) fn_1_56000(1, 3, 1);
+        if ((OBJ->flags & 0x800) != 0) fn_1_56000(1, 3, 1);
         if (light_active != 0) fn_1_5638C(0);
 next:
         v16 += 0x1000;
         v15++;
         v13 = (u8 *)v13 + 0x40;
     }
+#undef OBJ
     if (texture_active != 0) fn_1_56018(0);
     if (STATE.unk_64 != 0)
         lbl_801A66CC->depthOffset = 0.0f;

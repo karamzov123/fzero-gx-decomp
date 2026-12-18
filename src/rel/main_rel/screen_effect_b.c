@@ -511,23 +511,42 @@ void StageCalc(void) {
 
 
 typedef struct { u32 flags; s32 count; void *nodes; } Sig_fn_1_79C88_EffectManager;
-typedef struct { u8 pad[0xD4]; u32 count; u8 pad2[0x4b0-0xD8]; } Rec_D4;
+typedef struct StageDispInst {
+    EffectManager *effect;  /* 0x00 */
+    Vec3 pos;               /* 0x04 */
+    s16 rot_x;              /* 0x10 */
+    s16 rot_y;              /* 0x12 */
+    s16 rot_z;              /* 0x14 */
+    u8 pad_16[2];
+    Vec3 scale;             /* 0x18 */
+} StageDispInst;
+
+typedef struct StageDispGroup {
+    u8 pad_00[0xD4];
+    u32 count;                                  /* 0x0D4 */
+    StageDispInst *insts;                       /* 0x0D8 */
+    u32 effect_count;                           /* 0x0DC */
+    Sig_fn_1_79C88_EffectManager **effects;     /* 0x0E0 */
+    u8 pad_E4[0x2C];
+    f32 *uv_scroll[4];                          /* 0x110 */
+    u8 pad_120[0x390];
+} StageDispGroup;
+
 void StageDisp(void) {
     Obj_1_bss_3BE0_Target **v0;
-    u8 *v13;
     u32 v4;
     u32 v3;
-    u8 *v1;
+    StageDispGroup *v1;
     u32 v11;
-    u32 *v10;
-    u8 *v18;
+    Sig_fn_1_79C88_EffectManager **v10;
+    StageDispInst *v18;
     Obj_1_data_2A7E0 *v2;
     u32 v14;
     f32 v6,v16,v20;
     if(lbl_1_data_1DFA4.unk_8 != -1) {
         v0=&lbl_1_bss_3BE0;
         if(*v0) {
-            v1=(u8 *)(*v0)->unk_1C;
+            v1=(StageDispGroup *)(*v0)->unk_1C;
             v3=*(u32 *)&lbl_1_bss_3BE4;
             v2=&lbl_1_data_2A7E0;
             v4=0;
@@ -535,23 +554,23 @@ void StageDisp(void) {
                 if(v4==0) lbl_8006DCA4();
                 else lbl_8006DFE8((void *)(v3+44));
                 fn_80072558();
-                v10=*(u32 **)(v1+224);
+                v10=v1->effects;
                 v11=0;
-                while(v11 < *(u32 *)(v1+220)) {
-                    v14=fn_1_7A648((Sig_fn_1_79C88_EffectManager *)*v10);
+                while(v11 < v1->effect_count) {
+                    v14=fn_1_7A648(*v10);
                     if(v14) {
-                        if(*(u32 *)(v1+272) || *(u32 *)(v1+276) || *(u32 *)(v1+280) || *(u32 *)(v1+284)) {
+                        if(v1->uv_scroll[0] || v1->uv_scroll[1] || v1->uv_scroll[2] || v1->uv_scroll[3]) {
                             v20 = 0.0166666675f;
 {
     s32 v12;
-                            v13=v1; v12=0;
+                            v12=0;
                             do {
-                                f32 *v15=*(f32 **)(v13+272);
+                                f32 *v15=v1->uv_scroll[v12];
                                 if(v15) {
                                     v16=v20*v2->unk_1C[0];
                                     fn_1_5616C(v12,v15[0]*v16,v15[1]*v16);
                                 }
-                                v12++; v13+=4;
+                                v12++;
                             }while(v12<4);
 }
                             fn_1_556F8((Sig_fn_1_556F8_Fn1_556F8Object *)v14);
@@ -560,25 +579,25 @@ void StageDisp(void) {
                     }
                     v11++; v10++;
                 }
-                v18=*(u8 **)(((u8 *)(*v0)->unk_1C + 216) + v4*1200);
+                v18=((StageDispGroup *)(*v0)->unk_1C)[v4].insts;
                 lbl_8006DAEC();
                 v11=0;
-                while(v11 < ((Rec_D4 *)(*v0)->unk_1C)[v4].count) {
+                while(v11 < ((StageDispGroup *)(*v0)->unk_1C)[v4].count) {
                     lbl_8006DBE4();
-                    lbl_8006E0A4(v18 + 4);
-                    mathutil_mtxA_rotate_z(*(s16 *)(v18+20));
-                    mathutil_mtxA_rotate_y(*(s16 *)(v18+18));
-                    mathutil_mtxA_rotate_x(*(s16 *)(v18+16));
-                    lbl_8006E13C(v18+24);
-                    v6=*(f32 *)(v18+24)>*(f32 *)(v18+28)?*(f32 *)(v18+24):*(f32 *)(v18+28);
-                    v20=*(f32 *)(v18+32)>v6?*(f32 *)(v18+32):v6;
+                    lbl_8006E0A4(&v18->pos);
+                    mathutil_mtxA_rotate_z(v18->rot_z);
+                    mathutil_mtxA_rotate_y(v18->rot_y);
+                    mathutil_mtxA_rotate_x(v18->rot_x);
+                    lbl_8006E13C(&v18->scale);
+                    v6=v18->scale.x>v18->scale.y?v18->scale.x:v18->scale.y;
+                    v20=v18->scale.z>v6?v18->scale.z:v6;
                     fn_1_55FC4(v20);
-                    {u32 v8=fn_1_79C88(*(EffectManager **)v18, 0, 0, v20);
+                    {u32 v8=fn_1_79C88(v18->effect, 0, 0, v20);
                     if(v8) fn_1_5575C((Sig_fn_1_5575C_Fn1_5575CObject *)v8);}
-                    v11++; v18+=36;
+                    v11++; v18++;
                 }
                 lbl_8006DC20();
-                v4++; v3+=160; v1+=1200;
+                v4++; v3+=160; v1++;
             }
         }
     }
