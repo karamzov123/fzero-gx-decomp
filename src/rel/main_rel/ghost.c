@@ -2573,14 +2573,14 @@ packed_flag:
         fn_1_8645C(0, loc_1C);
         lbl_8006DBAC((Vec3 *)loc_1C);
         fn_8006F5C4(&loc_8, &loc_A, &loc_C);
-        *(u8 *)(lbl_1_bss_7EA2C + 2) = loc_C >> 8;
-        *(u16 *)(lbl_1_bss_7EA2C + 4) = loc_A;
-        *(u8 *)(lbl_1_bss_7EA2C + 3) = loc_8 >> 8;
-        *(u8 *)lbl_1_bss_7EA2C = lbl_1_bss_7B180 - lbl_1_bss_7B184;
+        ((GhostFrame *)lbl_1_bss_7EA2C)->angleY = loc_C >> 8;
+        ((GhostFrame *)lbl_1_bss_7EA2C)->angleZ = loc_A;
+        ((GhostFrame *)lbl_1_bss_7EA2C)->angleX = loc_8 >> 8;
+        ((GhostFrame *)lbl_1_bss_7EA2C)->lapDelta = lbl_1_bss_7B180 - lbl_1_bss_7B184;
         loc_18 = fn_1_F17B4(&loc_1C[0][3]);
         loc_14 = fn_1_F17B4(&loc_1C[1][3]);
         loc_10 = fn_1_F17B4(&loc_1C[2][3]);
-        ghost_pack_bits((u32 *)(lbl_1_bss_7EA2C + 8), &loc_18, &loc_14, &loc_10);
+        ghost_pack_bits(&((GhostFrame *)lbl_1_bss_7EA2C)->packed, &loc_18, &loc_14, &loc_10);
 
         v14 = *(f32 *)(((u32)lbl_1_bss_7EA18) + 256) / *(f32 *)(((u32)lbl_1_bss_7EA18) + 252);
         lbl_1_bss_7EA20 = v14;
@@ -2590,9 +2590,9 @@ packed_flag:
             lbl_1_bss_7EA24++;
         }
         lbl_1_bss_7EA1C = v14;
-        *(u8 *)(lbl_1_bss_7EA2C + 1) = lbl_1_bss_7EA24;
-        *(u16 *)(lbl_1_bss_7EA2C + 6) = (s32)(65535.0f * lbl_1_bss_7EA20);
-        lbl_1_bss_7EA2C += 16;
+        ((GhostFrame *)lbl_1_bss_7EA2C)->flags = lbl_1_bss_7EA24;
+        ((GhostFrame *)lbl_1_bss_7EA2C)->pad = (s32)(65535.0f * lbl_1_bss_7EA20);
+        lbl_1_bss_7EA2C += sizeof(GhostFrame);
         lbl_1_bss_7EA30++;
         lbl_1_bss_7C9A0++;
         lbl_1_bss_7B184 = lbl_1_bss_7B180;
