@@ -3886,7 +3886,7 @@ object = self->model;
 radius = self->scale;
 lbl_8006D9D8(&self->pos.x);
 lbl_8006D7B0();
-psvec_set(v, *(f32 *)(LC_BASE + 0x2C), *(f32 *)(LC_BASE + 0x1C), *(f32 *)(LC_BASE + 0x0C));
+psvec_set(v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
 distance = lbl_8006D0B4(mathutil_sum_of_sq_3(v[0], v[1], v[2]));
 if (distance > 0.1f + radius) {
 lbl_8006DB74(&tmp);
@@ -4644,7 +4644,7 @@ void fn_1_5F9B8(EffectObject *effect) {
     lbl_8006D7B0();
     if (fn_1_54E34(&glow->pos, radius) != 0) {
         /* translation column of the locked-cache matrix */
-        psvec_set(&axis, *(f32 *)(LC_BASE + 0x2C), *(f32 *)(LC_BASE + 0x1C), *(f32 *)(LC_BASE + 0x0C));
+        psvec_set(&axis, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
         dist = lbl_8006D0B4(mathutil_sum_of_sq_3(axis.x, axis.y, axis.z));
         if (dist > 0.1f + radius) {
             lbl_8006DB74(mtx);
@@ -5212,7 +5212,7 @@ void fn_1_61070(EffectObject *self) {
     lbl_8006D7B0();
     mathutil_mtxA_rotate_z(self->rot.z);
 
-    psvec_set(&vector, *(f32 *)(LC_BASE + 0x2C), *(f32 *)(LC_BASE + 0x1C), *(f32 *)(LC_BASE + 0x0C));
+    psvec_set(&vector, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     distance = lbl_8006D0B4(mathutil_sum_of_sq_3(vector.x, vector.y, vector.z));
     if (distance > 0.1f + radius) {
         lbl_8006DB74(&fade);
@@ -6602,7 +6602,7 @@ object = self->model;
 radius = self->scale;
 lbl_8006D9D8(&self->pos.x);
 lbl_8006D7B0();
-psvec_set(v, *(f32 *)(LC_BASE + 0x2C), *(f32 *)(LC_BASE + 0x1C), *(f32 *)(LC_BASE + 0x0C));
+psvec_set(v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
 distance = lbl_8006D0B4(mathutil_sum_of_sq_3(v[0], v[1], v[2]));
 if (distance > 0.1f + radius) {
 lbl_8006DB74(&tmp);
@@ -7075,7 +7075,7 @@ void fn_1_65748(fn_1_65748_Event *event) {
     lbl_8006D7B0();
     radius = 2.0 * effect->scale;
     if (fn_1_54E34(&model->pos, radius) != 0) {
-        psvec_set(&axis, *(f32 *)(LC_BASE + 0x2C), *(f32 *)(LC_BASE + 0x1C), *(f32 *)(LC_BASE + 0x0C));
+        psvec_set(&axis, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
         dist = lbl_8006D0B4(mathutil_sum_of_sq_3(axis.x, axis.y, axis.z));
         if (dist > 0.1f + radius) {
             lbl_8006DB74(mtx);
@@ -7168,7 +7168,7 @@ void fn_1_65CDC(EffectObject *self) {
 	lbl_8006D9D8(&self->pos.x);
 	lbl_8006D7B0();
 	mathutil_mtxA_rotate_z(self->rot.z);
-	psvec_set(v, *(f32 *)(LC_BASE + 0x2C), *(f32 *)(LC_BASE + 0x1C), *(f32 *)(LC_BASE + 0x0C));
+	psvec_set(v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
 distance = lbl_8006D0B4(mathutil_sum_of_sq_3(v[0], v[1], v[2]));
 if (distance > 0.1f + radius) {
 		lbl_8006DB74(&tmp);
