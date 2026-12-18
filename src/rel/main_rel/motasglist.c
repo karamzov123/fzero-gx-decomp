@@ -154,10 +154,37 @@ struct fn_1_41850_Node {
     u8 pad_0[0x28];
     void *unk_28;
     u8 pad_2c[0x4];
-    void *next;
+    struct fn_1_41850_Node *next;
+};
+
+struct fn_1_41850_Obj {
+    u8 pad_0[0x2];
+    u16 flags;
+    u8 pad_4[0x4];
+    void *unk_8;
+    struct fn_1_41850_Node *nodes;
+    u16 count;
+    u8 pad_12[0x2];
+    void *unk_14;
+    u8 pad_18[0x8];
+    void *unk_20;
+    u8 pad_24[0x3];
+    u8 unk_27;
+    void *unk_28;
+    void *unk_2C;
+    void *unk_30;
+    void *unk_34;
+    void *unk_38;
+    s32 unk_3C;
+    s32 unk_40;
+    u8 pad_44[0x4];
+    s16 unk_48;
+    u8 pad_4A[0x2];
+    u8 unk_4C;
 };
 
 void fn_1_41850(void *arg0, s32 arg_sp0) {
+    struct fn_1_41850_Obj *obj = (struct fn_1_41850_Obj *)arg0;
     void *temp_r4;
     void *temp_r4_2;
     void *temp_r4_3;
@@ -171,81 +198,81 @@ void fn_1_41850(void *arg0, s32 arg_sp0) {
     void *temp_r4_11;
     u16 temp_r3;
     s32 var_r28;
-    void *temp_r28;
+    struct fn_1_41850_Node *temp_r28;
     s32 var_r27;
-    void *var_r27_2;
+    struct fn_1_41850_Node *var_r27_2;
 
-    temp_r3 = *(u16 *)((u8 *)(arg0) + 2);
+    temp_r3 = obj->flags;
     if (temp_r3 & 1) {
         if (!(temp_r3 & 4)) {
             var_r27 = 0;
             var_r28 = 0;
-            while (var_r27 < (*(u16 *)((u8 *)(arg0) + 16))) {
-                temp_r4 = (((struct fn_1_41850_Node *)(*(void **)((u8 *)(arg0) + 12)))[var_r27].unk_28);
+            while (var_r27 < obj->count) {
+                temp_r4 = obj->nodes[var_r27].unk_28;
                 if (temp_r4 != NULL) {
                     fn_1_46B4(__OSCurrHeap, temp_r4, "motasglist.c", (0x123));
                 }
                 var_r28 += 0x34;
                 var_r27 += 1;
-                            }
-            temp_r4_2 = (*(void **)((u8 *)(arg0) + 20));
+            }
+            temp_r4_2 = obj->unk_14;
             if (temp_r4_2 != NULL) {
                 fn_1_46B4(__OSCurrHeap, temp_r4_2, "motasglist.c", (0x125));
             }
-            temp_r4_3 = (*(void **)((u8 *)(arg0) + 32));
+            temp_r4_3 = obj->unk_20;
             if (temp_r4_3 != NULL) {
                 fn_1_46B4(__OSCurrHeap, temp_r4_3, "motasglist.c", (0x126));
             }
         }
-        fn_1_46B4(__OSCurrHeap, (*(void **)((u8 *)(arg0) + 12)), "motasglist.c", (0x128));
+        fn_1_46B4(__OSCurrHeap, obj->nodes, "motasglist.c", (0x128));
     } else {
-        var_r27_2 = (*(void **)((u8 *)(arg0) + 12));
+        var_r27_2 = obj->nodes;
         while (var_r27_2 != NULL) {
-            temp_r4_4 = (*(void **)((u8 *)(var_r27_2) + 40));
-            temp_r28 = (*(void **)((u8 *)(var_r27_2) + 48));
+            temp_r4_4 = var_r27_2->unk_28;
+            temp_r28 = var_r27_2->next;
             if (temp_r4_4 != NULL) {
                 fn_1_46B4(__OSCurrHeap, temp_r4_4, "motasglist.c", (0x12E));
             }
             fn_1_46B4(__OSCurrHeap, var_r27_2, "motasglist.c", (0x12F));
             var_r27_2 = temp_r28;
-                    }
-        temp_r4_5 = (*(void **)((u8 *)(arg0) + 32));
+        }
+        temp_r4_5 = obj->unk_20;
         if (temp_r4_5 != NULL) {
             fn_1_46B4(__OSCurrHeap, temp_r4_5, "motasglist.c", (0x131));
         }
     }
-    temp_r4_6 = (*(void **)((u8 *)(arg0) + 40));
+    temp_r4_6 = obj->unk_28;
     if (temp_r4_6 != NULL) {
         fn_1_46B4(__OSCurrHeap, temp_r4_6, "motasglist.c", (0x133));
     }
-    temp_r4_7 = (*(void **)((u8 *)(arg0) + 52));
+    temp_r4_7 = obj->unk_34;
     if (temp_r4_7 != NULL) {
         fn_1_46B4(__OSCurrHeap, temp_r4_7, "motasglist.c", (0x10B));
     }
-    temp_r4_8 = (*(void **)((u8 *)(arg0) + 56));
+    temp_r4_8 = obj->unk_38;
     if (temp_r4_8 != NULL) {
         fn_1_46B4(__OSCurrHeap, temp_r4_8, "motasglist.c", (0x10C));
     }
-    temp_r4_9 = (*(void **)((u8 *)(arg0) + 44));
+    temp_r4_9 = obj->unk_2C;
     if (temp_r4_9 != NULL) {
         fn_1_46B4(__OSCurrHeap, temp_r4_9, "motasglist.c", (0x10D));
     }
-    temp_r4_10 = (*(void **)((u8 *)(arg0) + 48));
+    temp_r4_10 = obj->unk_30;
     if (temp_r4_10 != NULL) {
         fn_1_46B4(__OSCurrHeap, temp_r4_10, "motasglist.c", (0x10E));
     }
-    (*(void **)((u8 *)(arg0) + 52)) = NULL;
-    (*((u8 *)(arg0) + 39)) = 0;
-    (*(void **)((u8 *)(arg0) + 56)) = NULL;
-    (*(s32 *)((u8 *)(arg0) + 60)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 64)) = 0;
-    (*(s16 *)((u8 *)(arg0) + 72)) = 0;
-    (*((u8 *)(arg0) + 76)) = 0;
-    temp_r4_11 = (*(void **)((u8 *)(arg0) + 8));
-    if ((temp_r4_11 != NULL) && !((*(u16 *)((u8 *)(arg0) + 2)) & 2)) {
+    obj->unk_34 = NULL;
+    obj->unk_27 = 0;
+    obj->unk_38 = NULL;
+    obj->unk_3C = 0;
+    obj->unk_40 = 0;
+    obj->unk_48 = 0;
+    obj->unk_4C = 0;
+    temp_r4_11 = obj->unk_8;
+    if ((temp_r4_11 != NULL) && !(obj->flags & 2)) {
         fn_1_46B4(__OSCurrHeap, temp_r4_11, "motasglist.c", (0x137));
     }
-    fn_1_46B4(__OSCurrHeap, arg0, "motasglist.c", (0x138));
+    fn_1_46B4(__OSCurrHeap, obj, "motasglist.c", (0x138));
 }
 
 typedef struct Node_41B18 Node_41B18;
