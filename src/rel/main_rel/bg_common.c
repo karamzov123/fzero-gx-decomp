@@ -1904,7 +1904,15 @@ static inline u32 entries_per_view(void) {
     return limit;
 }
 
+typedef struct Fn106084State {
+    u8 pad_0000[0xC000];
+    u32 count;
+    u8 col1[4];
+    u8 col2[4];
+} Fn106084State;
+
 void fn_1_106084(u8 *base, s32 index, f32 t, f32 num, f32 den) {
+    Fn106084State *state = (Fn106084State *)base;
     s32 dist_test;
     u8 *other;
     Vec3 pos;
@@ -1925,18 +1933,18 @@ void fn_1_106084(u8 *base, s32 index, f32 t, f32 num, f32 den) {
     u32 col2;
 
     if ((s32)fn_1_58C4() <= 2) {
-        *(u32 *)(base + 0xC000) = entries_per_view();
-        base[0xC004] = base[0xC005] = base[0xC006] = 32.0f * t + 96.0f * (1.0f - t);
-        base[0xC007] = (48.0f * t) + 160.0f * (1.0f - t);
-        base[0xC008] = base[0xC009] = base[0xC00A] = 64.0f * t + 128.0f * (1.0f - t);
-        base[0xC00B] = (48.0f * t) + 192.0f * (1.0f - t);
+        state->count = entries_per_view();
+        state->col1[0] = state->col1[1] = state->col1[2] = 32.0f * t + 96.0f * (1.0f - t);
+        state->col1[3] = (48.0f * t) + 160.0f * (1.0f - t);
+        state->col2[0] = state->col2[1] = state->col2[2] = 64.0f * t + 128.0f * (1.0f - t);
+        state->col2[3] = (48.0f * t) + 192.0f * (1.0f - t);
         fn_1_105BD8_body(index, &pos, &up, &dir, &side);
         fn_1_6898(index, &target);
         psvec_sub(&pos, &target, &delta);
         s = 0.5f + 0.25f * num / den;
         lbl_8006DCA4();
-        start = index * *(s32 *)(base + 0xC000);
-        end = start + *(s32 *)(base + 0xC000);
+        start = index * (s32)state->count;
+        end = start + (s32)state->count;
         dist_test = !fn_1_6EC0(index);
         entry = (Fn106084Entry *)(base + start * 16);
         other = base + start * 32;
@@ -1945,8 +1953,8 @@ void fn_1_106084(u8 *base, s32 index, f32 t, f32 num, f32 den) {
             psvec_add(p, entry, p);
             if (entry->unk_C == 0 || fn_1_54E34(p, 5.0f) == 0 ||
                 (dist_test != 0 && mathutil_vec_distance_sq(&p->unk_0, &pos) > 100.0f)) {
-                col2 = *(u32 *)(base + 0xC008);
-                col = *(u32 *)(base + 0xC004);
+                col2 = *(u32 *)state->col2;
+                col = *(u32 *)state->col1;
                 fn_1_105CC8_body(entry, p, (u8 *)&col, (u8 *)&col2, &pos, &up, &dir, &side);
             } else {
                 entry->unk_C--;
