@@ -490,6 +490,30 @@ struct Sig_fn_1_9EA94_fn_1_9EA94_Arg0 { u8 pad_0[0xC]; f32 unk_C; };
 struct fn_1_5EB98_Arg0 { u8 pad_0[8]; u32 unk_8; };
 
 /* fn_1_5EB98 */
+typedef struct {
+    u8 pad_00[0x10];
+    u32 unk_10;
+    u8 pad_14[0x4];
+    s16 unk_18;
+    u8 pad_1A[0x2];
+    Vec3 unk_1C;
+    f32 unk_28;
+    u8 pad_2C[0x10];
+    Vec3 unk_3C;
+    u8 pad_48[0xC];
+    s16 unk_54;
+    s16 unk_56;
+    u8 pad_58[0x18];
+    Vec3 unk_70;
+    u8 pad_7C[0xC];
+    Vec3 unk_88;
+    Vec3 unk_94;
+    u8 pad_A0[0xC];
+    s16 unk_AC;
+    u8 pad_AE[0x4];
+    u16 unk_B2;
+    f32 unk_B4;
+} Fn5EB98Obj;
 
 /* fn_1_5EB98 */
 typedef struct { u8 r, g, b, a; } Fn5EB98Color;
@@ -520,6 +544,15 @@ typedef struct {
     u8 pad_12[0x2];
     u8 color[4];
 } fn_1_5F9B8_Light;
+
+/* fn_1_5F9B8 */
+typedef struct {
+    f32 scaleX;
+    f32 scaleY;
+    u8 mtx[0x30];
+    u8 pad_38[4];
+    u8 color[4];
+} EffectBillboard;
 
 /* fn_1_5F9B8 */
 typedef struct {
@@ -4272,7 +4305,7 @@ static BackgroundCurveKey lbl_1_data_1D7F8[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2
 static inline f32 Fn5EB98Length(const f32 *v) { return lbl_8006D0B4(effect_len_sq((Vec3 *)v)); }
 
 void fn_1_5EB98(struct fn_1_5EB98_Arg0 *arg0, u32 arg1, u32 arg2) {
-u32 v0;
+Fn5EB98Obj *v0;
 s32 v44;
 Fn5EB98Vertex *vout;
 u32 v6;
@@ -4283,7 +4316,7 @@ f64 v31;
 f32 v33,v40,v41,v42,v50,v49,v48,v43,v55,v60,v61,v20,v62,v63;
 f32 t2,t4,t5,t6,t33,t41,lz;
 u32 v52;
-u8 *v54; void *v76;
+fn_1_5F9B8_Model *v54; void *v76;
 Fn5EB98Vertex verts[16];
 struct { u32 a[12]; } loc_DC;
 struct { u32 a[12]; } loc_AC;
@@ -4295,34 +4328,34 @@ f32 loc_24[3];
 Fn5EB98Color loc_20;
 Vec3 origin;
 u32 v30,v29,v23;
-v0 = arg0->unk_8;
+v0 = (Fn5EB98Obj *)arg0->unk_8;
 
-fn_1_8636C((*(s16 *)((v0)+(24))) , &loc_DC);
-fn_1_867CC((*(s16 *)((v0)+(24))) , &loc_48);
-if ((*(u16 *)((v0)+(178))) ==1) loc_3C = *(Vec3 *)(v0+136);
+fn_1_8636C(v0->unk_18, &loc_DC);
+fn_1_867CC(v0->unk_18, &loc_48);
+if (v0->unk_B2 == 1) loc_3C = v0->unk_88;
 else loc_3C = loc_48;
-loc_30 = *(Vec3 *)(v0+60);
+loc_30 = v0->unk_3C;
 loc_24[0] = loc_30.x - loc_3C.x;
 loc_24[1] = loc_30.y - loc_3C.y;
 loc_24[2] = loc_30.z - loc_3C.z;
 t2 = Fn5EB98Length(loc_24);
-v14=((*(f32 *)((v0)+(180))) *(0.45f*(*(f32 *)((v0)+(180))) ))*
+v14=(v0->unk_B4 *(0.45f*v0->unk_B4))*
 (0.2f+(0.8f*(effect_rand_step() / 32767.0f)));
 if(v14>1.0f) {
-colorR=255.0f*(*(f32 *)((v0)+(28))) ;
-colorG=255.0f*(*(f32 *)((v0)+(32))) ;
-colorB=255.0f*(*(f32 *)((v0)+(36))) ;
+colorR=255.0f*v0->unk_1C.x;
+colorG=255.0f*v0->unk_1C.y;
+colorB=255.0f*v0->unk_1C.z;
 } else {
-colorR=255.0f*((*(f32 *)((v0)+(28))) *v14);
-colorG=255.0f*((*(f32 *)((v0)+(32))) *v14);
-colorB=255.0f*((*(f32 *)((v0)+(36))) *v14);
+colorR=255.0f*(v0->unk_1C.x *v14);
+colorG=255.0f*(v0->unk_1C.y *v14);
+colorB=255.0f*(v0->unk_1C.z *v14);
 }
 loc_20.r=__OSf32tou8(colorR); loc_20.g=__OSf32tou8(colorG); loc_20.b=__OSf32tou8(colorB); loc_20.a=255;
-v19=-2.0f*(*(f32 *)((u8 *)(v0)+(180))) ;
-v20=1.0f+(*(f32 *)((u8 *)(v0)+(180))) ;
-loc_24[0]=(*(f32 *)((v0)+(148))) -loc_3C.x;
-loc_24[1]=(*(f32 *)((v0)+(152))) -loc_3C.y;
-loc_24[2]=(*(f32 *)((v0)+(156))) -loc_3C.z;
+v19=-2.0f*v0->unk_B4;
+v20=1.0f+v0->unk_B4;
+loc_24[0]=v0->unk_94.x -loc_3C.x;
+loc_24[1]=v0->unk_94.y -loc_3C.y;
+loc_24[2]=v0->unk_94.z -loc_3C.z;
 lbl_8006D668(loc_24);
 v24=loc_24[0]*v20; v25=loc_24[1]*v20; v26=loc_24[2]*v20;
 loc_24[0]=v24; loc_24[1]=v25; loc_24[2]=v26;
@@ -4330,15 +4363,15 @@ v23=(u32)(((u8 *)lbl_1_data_1D7A8));
 v29=(u32)(((u8 *)lbl_1_data_1D7D0));
 v30=(u32)(((u8 *)lbl_1_data_1D7F8));
 (*(f32 *)((v23)+(8))) =loc_3C.x; (*(f32 *)((v23)+(12))) =v24; (*(f32 *)((v23)+(16))) =loc_24[0]; (*(f32 *)((v23)+(28))) =loc_30.x;
-v33=(*(f32 *)((v0)+(112))) *v19;
+v33=v0->unk_70.x *v19;
 (*(f32 *)((v29)+(8))) =loc_3C.y; (*(f32 *)((v29)+(12))) =v25;
 (*(f32 *)((v23)+(32))) =v33; (*(f32 *)((v23)+(36))) =v33;
 (*(f32 *)((v29)+(16))) =loc_24[1]; (*(f32 *)((v29)+(28))) =loc_30.y;
-v40=(*(f32 *)((v0)+(116))) *v19;
+v40=v0->unk_70.y *v19;
 (*(f32 *)((v30)+(8))) =loc_3C.z; (*(f32 *)((v30)+(12))) =v26;
 (*(f32 *)((v29)+(32))) =v40; (*(f32 *)((v29)+(36))) =v40;
 (*(f32 *)((v30)+(16))) =loc_24[2]; (*(f32 *)((v30)+(28))) =loc_30.z;
-v41=(*(f32 *)((v0)+(120))) *v19;
+v41=v0->unk_70.z *v19;
 (*(f32 *)((v30)+(32))) =v41; (*(f32 *)((v30)+(36))) =v41;
 v31=0.1*t2;
 verts[0].pos=loc_3C;
@@ -4349,7 +4382,7 @@ v42=1.0f - ((v44+1) / 16.0f);
 t4=fn_1_9E14C(v42, 2, lbl_1_data_1D7A8);
 t5=fn_1_9E14C(v42, 2, lbl_1_data_1D7D0);
 t6=fn_1_9E14C(v42, 2, lbl_1_data_1D7F8);
-if((*(u16 *)((v0)+(178))) ==1) v43=v31;
+if(v0->unk_B2 == 1) v43=v31;
 else v43=0.25f;
 v48 = effect_rand_step() / 32767.0f - 0.5f;
 v49 = effect_rand_step() / 32767.0f - 0.5f;
@@ -4360,8 +4393,8 @@ vout->pos.z=t6+(v43*v50);
 vout->color=loc_20; vout++;
 }
 vout->pos=loc_30; vout->color=loc_20;
-if((s32)(((*(u32 *)((v0)+(16))) <<1)+3)>(*(s16 *)((u8 *)(v0)+(172))) ) fn_1_57714((*(s16 *)((u8 *)(v0)+(172))) );
-else fn_1_57714((((*(u32 *)((v0)+(16))) <<1)+3));
+if((s32)((v0->unk_10 <<1)+3)>v0->unk_AC) fn_1_57714(v0->unk_AC);
+else fn_1_57714(((v0->unk_10 <<1)+3));
 fn_1_57720(1,1,1,0);
 lbl_8006DCA4();
 fn_1_57A70(16,verts);
@@ -4369,8 +4402,8 @@ v52=lbl_1_data_1D628;
 v52*=0x41C64E6D;
 v52+=12345;
 v60=((v52>>16)&0x7FFF)/32767.0f;
-v54=(u8 *)EFFECT_MODEL(EFFECT_MODEL_20);
-v55=0.25f*(*(f32 *)((v0)+(180))) ;
+v54=(fn_1_5F9B8_Model *)EFFECT_MODEL(EFFECT_MODEL_20);
+v55=0.25f*v0->unk_B4;
 lbl_1_data_1D628 =v52;
 v61=1.0f+v55;
 v62=0.125f+(0.5f*v55);
@@ -4382,44 +4415,44 @@ fn_800735C8(0,12); fn_80073620(0,28); fn_80073C6C(0);
 fn_80072C24(0,15,15,15,14); fn_80072D64(0,0,0,0,1,0);
 fn_80072CC4(0,7,6,4,7); fn_80072E20(0,0,0,0,1,0);
 fn_80073678(1); fn_80074660(1); fn_80074918(1,3,0);
-fn_800720B0(0); fn_800728A8(1,4,1,0); fn_80073778((void *)(*(u32 *)((v54)+(36))) ,0);
+fn_800720B0(0); fn_800728A8(1,4,1,0); fn_80073778(v54->tex,0);
 memset(&loc_54,0,24);
-colorR=v63*(*(f32 *)((v0)+(28))) ; colorG=v63*(*(f32 *)((v0)+(32))) ; colorB=v63*(*(f32 *)((v0)+(36))) ;
+colorR=v63*v0->unk_1C.x; colorG=v63*v0->unk_1C.y; colorB=v63*v0->unk_1C.z;
 loc_54.a[20]=__OSf32tou8(colorR); loc_54.a[21]=__OSf32tou8(colorG); loc_54.a[22]=__OSf32tou8(colorB); loc_54.a[23]=255;
 lbl_8006D9D8((CamEntry *)&loc_30); lbl_8006D7B0();
-if(fn_1_54E34((void *)(v54+8),v61)!=0) {
+if(fn_1_54E34(&v54->pos,v61)!=0) {
 psvec_set(loc_24,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
 t33=Fn5EB98Length(loc_24);
 if(t33>0.1f+v61) {
 lbl_8006DB74(&loc_AC); lbl_8006D848((t33-v61)/t33); lbl_8006DFC4(&loc_AC);
 }
-*(Vec3 *)&loc_54=*(Vec3 *)(v54+8);
+*(Vec3 *)&loc_54=v54->pos;
 (*(f32 *)((u8 *)(&loc_54)+(12))) =0.7071067690849304f*v61; (*(u16 *)((u8 *)(&loc_54)+(16))) =0;
 fn_1_9EA94((struct Sig_fn_1_9EA94_fn_1_9EA94_Arg0 *)&loc_54);
 }
 lbl_8006D9D8((CamEntry *)&loc_3C); lbl_8006D7B0();
-if(fn_1_54E34((void *)(v54+8),v61)!=0) {
+if(fn_1_54E34(&v54->pos,v61)!=0) {
 psvec_set(loc_24,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
 t41=Fn5EB98Length(loc_24);
 if(t41>0.1f+v61) {
 lbl_8006DB74(&loc_AC); lbl_8006D848((t41-v61)/t41); lbl_8006DFC4(&loc_AC);
 }
-*(Vec3 *)&loc_54=*(Vec3 *)(v54+8);
+*(Vec3 *)&loc_54=v54->pos;
 (*(f32 *)((u8 *)(&loc_54)+(12))) =0.7071067690849304f*v61; (*(u16 *)((u8 *)(&loc_54)+(16))) =0;
 fn_1_9EA94((struct Sig_fn_1_9EA94_fn_1_9EA94_Arg0 *)&loc_54);
 }
-if((*(u16 *)((v0)+(178))) ==1) {
+if(v0->unk_B2 == 1) {
 v76=EFFECT_MODEL(EFFECT_MODEL_36) ;
 lbl_8006D9D8((CamEntry *)&loc_48);
-lbl_8006D95C((*(s16 *)((v0)+(86))) ); mathutil_mtxA_rotate_x((*(s16 *)((v0)+(84))) );
+lbl_8006D95C(v0->unk_56); mathutil_mtxA_rotate_x(v0->unk_54);
 memset(&loc_6C,0,64); lbl_8006DB74(&loc_6C.a[8]);
-v27=2.5f*(*(f32 *)((v0)+(40))) ;
+v27=2.5f*v0->unk_28;
 v28=0.7071067690849304f*v27;
 (*(f32 *)((&loc_6C)+(0))) =v28;
 lbl_1_data_1D628 =lbl_1_data_1D628 *0x41C64E6D+12345;
-loc_6C.a[60]=(255.0f*(*(f32 *)((v0)+(28))) );
-loc_6C.a[61]=(255.0f*(*(f32 *)((v0)+(32))) );
-loc_6C.a[62]=(255.0f*(*(f32 *)((v0)+(36))) );
+loc_6C.a[60]=(255.0f*v0->unk_1C.x);
+loc_6C.a[61]=(255.0f*v0->unk_1C.y);
+loc_6C.a[62]=(255.0f*v0->unk_1C.z);
 loc_6C.a[63]=255; (*(f32 *)((u8 *)(&loc_6C)+(4))) =v28;
 fn_1_9F914(&loc_6C,v76);
 }
@@ -4536,7 +4569,7 @@ void fn_1_5F654(EffectObject *effect) {
 void fn_1_5F9B8(EffectObject *effect) {
     u8 camera[12];
     Vec3 pos;
-    u8 data[64];
+    EffectBillboard data;
     u8 mtx[0x30];
     fn_1_5F9B8_Light light;
     Vec3 axis;
@@ -4567,17 +4600,17 @@ void fn_1_5F9B8(EffectObject *effect) {
     lbl_8006D9D8(camera);
     lbl_8006D95C(effect->rot.y);
     mathutil_mtxA_rotate_x(effect->rot.x);
-    memset(data, 0, 64);
-    lbl_8006DB74(data + 8);
+    memset(&data, 0, sizeof(data));
+    lbl_8006DB74(data.mtx);
     size = 0.70710677f * effect->scale;
-    *(f32 *)(data + 0) = size;
+    data.scaleX = size;
     color_scale = 255.0f;
-    data[60] = (color_scale * effect->color.x);
-    data[61] = (color_scale * effect->color.y);
-    data[62] = (color_scale * effect->color.z);
-    data[63] = 0xff;
-    *(f32 *)(data + 4) = size;
-    fn_1_9F914(data, model);
+    data.color[0] = (color_scale * effect->color.x);
+    data.color[1] = (color_scale * effect->color.y);
+    data.color[2] = (color_scale * effect->color.z);
+    data.color[3] = 0xff;
+    data.scaleY = size;
+    fn_1_9F914(&data, model);
 
     glow = EFFECT_MODEL(EFFECT_MODEL_20);
     base = 0.1f * effect->unk_B4;
@@ -4675,7 +4708,7 @@ void fn_1_5FE30(EffectObject *object) {
 /* fzgx:begin fn_1_5FEBC */
 void fn_1_5FEBC(fn_1_5FEBC_EffectObject *object) {
     u8 result[12];
-    u8 data[64];
+    EffectBillboard data;
     EffectObject *effect;
     void *owner;
     f32 color_scale;
@@ -4688,18 +4721,18 @@ void fn_1_5FEBC(fn_1_5FEBC_EffectObject *object) {
     lbl_8006D7B0();
     mathutil_mtxA_rotate_y(effect->rot.y);
     mathutil_mtxA_rotate_x(effect->rot.x);
-    memset(data, 0, 64);
-    lbl_8006DB74(data + 8);
+    memset(&data, 0, sizeof(data));
+    lbl_8006DB74(data.mtx);
     size = 0.70710677f;
     size = size * effect->scale;
-    *(f32 *)(data + 0) = size;
+    data.scaleX = size;
     color_scale = 255.0f;
-    data[60] = (color_scale * effect->color.x);
-    data[61] = (color_scale * effect->color.y);
-    data[62] = (color_scale * effect->color.z);
-    data[63] = 0xff;
-    *(f32 *)(data + 4) = size;
-    fn_1_9F914(data, owner);
+    data.color[0] = (color_scale * effect->color.x);
+    data.color[1] = (color_scale * effect->color.y);
+    data.color[2] = (color_scale * effect->color.z);
+    data.color[3] = 0xff;
+    data.scaleY = size;
+    fn_1_9F914(&data, owner);
 }
 /* fzgx:end fn_1_5FEBC */
 
