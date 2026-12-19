@@ -438,6 +438,15 @@ static inline void fn_1_68284_cross(const Vec3f *a, const Vec3f *b, f32 *out) {
     mathutil_vec_cross_prod((Vec3 *)a, (Vec3 *)b, (Vec3 *)out);
 }
 void fn_1_68284(u32 arg0) {
+    typedef struct {
+        u8 pad_00[0x3C];
+        union {
+            Vec3f vec;
+            Triple triple;
+        } pos;
+        Vec3f vel;
+    } Fn1_68284Car;
+    Fn1_68284Car *car = (Fn1_68284Car *)arg0;
     u32 flags;
     void *state;
     s16 id;
@@ -466,7 +475,7 @@ void fn_1_68284(u32 arg0) {
     level = S16_AT(state,0x3ba);
     fn_1_862D4(id, &loc_5C);
     distance = effect_nearest_player_distance((Vec3 *)&loc_5C);
-    loc_50 = *(Vec3f *)(arg0 + 0x3c);
+    loc_50 = car->pos.vec;
     loc_44.x = F32_AT(&loc_5C,0) - loc_50.x;
     loc_44.y = F32_AT(&loc_5C,4) - loc_50.y;
     loc_44.z = F32_AT(&loc_5C,8) - loc_50.z;
@@ -478,8 +487,8 @@ void fn_1_68284(u32 arg0) {
     fn_1_862A8(S16_AT(arg0,0x18),(Vec3 *)&loc_38);
     fn_1_68284_cross(&loc_2C, &loc_38, loc_20);
     lbl_8006D668(loc_20);
-    *(Triple *)(arg0 + 0x3c) = loc_5C;
-    *(Vec3f *)(arg0 + 0x48) = loc_44;
+    car->pos.triple = loc_5C;
+    car->vel = loc_44;
     F32_AT(arg0,0x88) = distance;
     a = F32_AT(data,0x184);
     if (a < 25.0f) {
@@ -1119,6 +1128,13 @@ void fn_1_69BCC(EffectObject *effect) {
 
 #define CARF(o) (*(f32 *)((u8 *)arg0 + (o)))
 void fn_1_6A7A4(u32 arg0, void *arg1) {
+    typedef struct {
+        u8 pad_00[0x18];
+        s16 id;
+        u8 pad_1A[0x1E];
+        u32 data;
+    } Fn1_6A7A4Car;
+    Fn1_6A7A4Car *car = (Fn1_6A7A4Car *)arg0;
     CarBody *v0;
     s32 v1;
     u8 *v2;
@@ -1134,8 +1150,8 @@ void fn_1_6A7A4(u32 arg0, void *arg1) {
     f32 dot;
     f32 tz, ty, tx;
     lbl_8006DD14((void *)(arg0 + 184), &loc_8);
-    v0 = (CarBody *)*(u32 *)(arg0 + 56);
-    fn_1_868C0((s8)*(s16 *)((u8 *)arg0 + 24));
+    v0 = (CarBody *)car->data;
+    fn_1_868C0((s8)car->id);
     t2 = fn_1_58C4();
     v1 = t2;
     switch (t2) {
@@ -1180,7 +1196,7 @@ void fn_1_6A7A4(u32 arg0, void *arg1) {
     }
     v2 = (u8 *)v0 + 0x244;
     memset(&effect, 0, 0xe8);
-    effect.id = *(s16 *)((u8 *)arg0 + 0x18);
+    effect.id = car->id;
     effect.type = 5;
     effect.view_mask = 0xffff;
     effect.drag = CARF(0x88);
