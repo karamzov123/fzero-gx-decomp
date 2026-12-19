@@ -148,6 +148,11 @@ typedef struct {
 
 /* fn_1_7F3AC */
 typedef struct {
+    u8 pad0[0xA];
+    u16 field_A;
+} EventNodeTarget;
+
+typedef struct {
     u8 pad0[0x12];
     u16 field_12;
     u8 pad14[0x12];
@@ -5992,7 +5997,7 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
 void fn_1_933D8(CarObject *arg0, EventObject *arg1, s32 arg2) {
     EventNode *node;
     s32 value;
-    void *target;
+    EventNodeTarget *target;
 
     if (arg1 == (EventObject *)((u8 *)arg0 + 0x148)) {
         node = (EventNode *)arg0->field_1c;
@@ -6004,11 +6009,11 @@ void fn_1_933D8(CarObject *arg0, EventObject *arg1, s32 arg2) {
             }
             node->field_12 = 0;
             if ((s32)node->field_26 > 0) {
-                target = node->field_28;
+                target = (EventNodeTarget *)node->field_28;
             } else {
-                target = ((u8 *)node->field_34 + -node->field_4c * 0xc);
+                target = (EventNodeTarget *)((u8 *)node->field_34 + -node->field_4c * 0xc);
             }
-            *(u16 *)((u8 *)target + 0xa) = (u16)value;
+            target->field_A = (u16)value;
         }
         fn_1_93734((void *)arg0, (void *)(((void *)fn_1_41418((void *)arg1->field_c, arg2))));
     }
@@ -6117,11 +6122,6 @@ static inline char *lookup(PartEntry *tbl, u32 n, u32 kind, u32 idx) {
 }
 
 /* Hooks a slot up to animation entry ID; slot 0 also retargets the car node. */
-
-typedef struct {
-    u8 pad0[0xA];
-    u16 field_A;
-} EventNodeTarget;
 
 #define APPLY(S, ID, F) \
     do { \
