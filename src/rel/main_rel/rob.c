@@ -6548,22 +6548,22 @@ static inline void fn_1_95238_setPart(RobPartCtx *arg0, u16 id) {
 }
 
 void fn_1_95238(u32 arg0, EventList_95158 *arg1) {
-    u8 *v2;
-    u8 *v1;
+    EventList_95158 *v2;
+    EventList_95158 *v1;
     u32 v0;
 
     arg1->field_1 = 0;
     arg1->field_68 = 0.0f;
     arg1->field_6c = 0.0f;
-    v2 = (u8 *)arg1;
-    v1 = (u8 *)arg1;
+    v2 = arg1;
+    v1 = arg1;
     v0 = 0;
     while (v0 < arg1->count) {
-        fn_1_95238_setPart((RobPartCtx *)arg0, *(u16 *)(v2 + 2));
+        fn_1_95238_setPart((RobPartCtx *)arg0, v2->field_2);
         arg1->field_6c = arg1->field_6c + ((RobPartCtx *)arg0)->anim->unk_50;
-        *(f32 *)(v1 + 0x40) = ((RobPartCtx *)arg0)->anim->unk_50;
-        v2 += 2;
-        v1 += 4;
+        v1->field_40 = ((RobPartCtx *)arg0)->anim->unk_50;
+        v2 = (EventList_95158 *)((u8 *)v2 + 2);
+        v1 = (EventList_95158 *)((u8 *)v1 + 4);
         v0++;
     }
     fn_1_95238_setPart((RobPartCtx *)arg0, arg1->field_2);
