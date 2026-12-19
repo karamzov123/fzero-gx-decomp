@@ -6027,7 +6027,7 @@ void fn_1_934CC(CarObject *arg0, EventObject *arg1, char *name) {
     s32 value;
     EventNode *node;
     s32 result;
-    void *target;
+    EventNodeTarget *target;
 
     result = fn_1_41488(arg1->field_8->field_24, name);
     if (result + 0x10000u == 0xffff) {
@@ -6043,11 +6043,11 @@ void fn_1_934CC(CarObject *arg0, EventObject *arg1, char *name) {
             }
             node->field_12 = 0;
             if ((s32)node->field_26 > 0) {
-                target = node->field_28;
+                target = (EventNodeTarget *)node->field_28;
             } else {
-                target = ((u8 *)node->field_34 + -node->field_4c * 0xc);
+                target = (EventNodeTarget *)((u8 *)node->field_34 + -node->field_4c * 0xc);
             }
-            *(u16 *)((u8 *)target + 0xa) = (u16)value;
+            target->field_A = (u16)value;
         }
         fn_1_93734( (void *)((u32)(CarObject *)(arg0)), (void *)((fn_1_41418(arg1->field_c, result & 0xffff))));
     }
