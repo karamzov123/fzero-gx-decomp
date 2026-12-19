@@ -4194,8 +4194,8 @@ Triple pos;
 Vec3 rel;
 f32 z,y,x,t,f;
 f32 dx,dz,dy;
-void *car=arg0->unk_38;
-if(arg0->unk_B2==1 && *(u16 *)((u8 *)car+0x214)!=0) {active=1; arg0->timer++;}
+Effect65E8C_Owner *car=arg0->unk_38;
+if(arg0->unk_B2==1 && car->active!=0) {active=1; arg0->timer++;}
 fn_1_8636C(arg0->id,&matrix);
 fn_1_862D4(arg0->id,&pos);
 lbl_8006DC6C(&matrix);
