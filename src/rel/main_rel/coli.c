@@ -5260,13 +5260,19 @@ void fn_1_1ACC0(Vec3 *arg0, Vec3 *arg1, fn_1_1ACC0_Seg *arg2, f32 *arg3, f32 arg
 /* fzgx:end fn_1_1ACC0 */
 
 /* fzgx:begin fn_1_1B010 */
+typedef struct Fn1_1B010Shape {
+    u8 unk_0[0x4];
+    f32 unk_4;
+    u8 unk_8[0xC];
+} Fn1_1B010Shape;
+
 void fn_1_1B010(u32 arg0, void *pos, u32 mode, StcoliEntity *entity, f32 *out, u32 arg5, void *work, f32 value) {
 u32 shapes[9] = {0x24, 0x28, 0x2C, 0x30, 0x34, 0x38, 0x3C, 0x40, 0x44};
 u32 counts[9] = {0x00, 0x04, 0x08, 0x0C, 0x10, 0x14, 0x18, 0x1C, 0x20};
 Vec3 local;
 u8 *cfg;
 s32 i;
-u8 *shape;
+Fn1_1B010Shape *shape;
 f32 minV;
 f32 maxV;
 f32 t;
@@ -5279,14 +5285,14 @@ minV = lbl_1_data_4;
 maxV = 0.0f;
 cfg = entity->cfg;
 for (i = 0; i < 9; i++) {
-shape = *(u8 **)(cfg + shapes[i]);
+shape = *(Fn1_1B010Shape **)(cfg + shapes[i]);
 if (shape != ((void *)0) ) {
-t = *(f32 *)(shape + 4);
+t = shape->unk_4;
 n = *(u32 *)(cfg + counts[i]);
 if (minV > t) {
 minV = t;
 }
-t = *(f32 *)(shape + n * 20 - 16);
+t = *(f32 *)((u8 *)shape + n * 20 - 16);
 if (maxV < t) {
 maxV = t;
 }
