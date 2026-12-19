@@ -333,6 +333,11 @@ void fn_1_D3C58(void) {
     fn_1_D4964((u32)state);
 }
 
+typedef struct MdlloadDrawState {
+    u8 pad0[0xC040];
+    f32 unk_C040;
+} MdlloadDrawState;
+
 void fn_1_D3CF4(void) {
     int count;
     int i;
@@ -347,7 +352,7 @@ void fn_1_D3CF4(void) {
         fn_1_5948(i);
         fn_1_D42A8(obj, i);
         if (fn_1_D3E90() == 0) {
-            fn_1_106084(obj + 0x20, i, *(f32 *)(obj + 0xC040), ((f32 *)obj)[i], 30.0f);
+            fn_1_106084(obj + 0x20, i, ((MdlloadDrawState *)obj)->unk_C040, ((f32 *)obj)[i], 30.0f);
         }
         fn_1_D4FFC((u8 *)obj, i);
         fn_1_D47F0((void *)obj, i);
@@ -437,7 +442,7 @@ void fn_1_D3F88(void *base) {
     char *ptr;
 
     ptr = (char *)base + 0x10000;
-    count = *(s32 *)(ptr - 0x1820);
+    count = ((MdlloadCountHeader *)(ptr - 0x1820))->count;
     ptr -= 0x181c;
 
     while (count > 0) {
@@ -460,7 +465,7 @@ typedef struct ColorEntry {
 void fn_1_D3FDC(void *arg0, void *arg1) {
     s32 count;
     ColorEntry *entry = (ColorEntry *)((u8 *)arg0 + 0xE7E4);
-    count = *(s32 *)((u8 *)arg0 + 0xE7E0);
+    count = ((MdlloadCountHeader *)((u8 *)arg0 + 0xE7E0))->count;
     while (count > 0) {
         if ((entry->flags >> 28) & 1) {
             entry->red = 0.65f;
@@ -487,7 +492,7 @@ void fn_1_D4174(void *base, void *arg) {
     char *entry;
 
     entry = (char *)base + 0x10000;
-    remaining = *(s32 *)(entry - 0x1820);
+    remaining = ((MdlloadCountHeader *)(entry - 0x1820))->count;
     entry -= 0x181c;
 
     while (remaining > 0) {
