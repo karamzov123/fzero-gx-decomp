@@ -3011,7 +3011,7 @@ void fn_1_9DB04(void) {
         lbl_8006DFE8((Fn183D28Vec3 *)(lbl_1_data_2A7E0.unk_78 + i * 0x30));
         if (lbl_1_data_2A7E0.unk_7C != 0) {
             lbl_8006E1B0((void *)(lbl_1_data_2A7E0.unk_7C + 8), v);
-            cmp = *(f32 *)(lbl_1_data_2A7E0.unk_7C + 0x14);
+            cmp = ((Sig_fn_1_555D0_Object *)lbl_1_data_2A7E0.unk_7C)->unk_14;
         } else {
             cmp = 0.0f;
             psvec_set(v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3],
