@@ -48,7 +48,7 @@ Measured on **2026-12-19** at `c699a686e` (USA `GFZE01`; objdiff report and
 | Compiler-diff devices (R6) | **46** marked, in 22 files (15 in `adx_dcd5.c`); 17 optimizer-pragma setters remain in source |
 | Stripped-function stand-ins | 39, counted apart from devices ([docs/LOST_CODE.md](docs/LOST_CODE.md)) |
 | Platform boundary (R4, REL source) | 0 hardware-address literals, 0 intrinsic calls |
-| Portable C (R5, REL source) | 295 byte-offset views, 136 pointer-to-integer casts, 24 `unk_` field views, 9 address-to-integer casts (review queues: some are legitimate byte streams) |
+| Portable C (R5, REL source) | 295 byte-offset views, 90 pointer-to-integer casts, 24 `unk_` field views, 9 address-to-integer casts (review queues: some are legitimate byte streams) |
 | Naming (R7) | 4,977 of 7,384 functions still named `fn_` |
 | Lint | 0 findings |
 

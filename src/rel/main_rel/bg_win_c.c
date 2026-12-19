@@ -721,10 +721,10 @@ void fn_1_15E330(s32 index, u32 value, void *arg) {
 
         lbl_1_bss_8FDA8[index].unk_0 |= 8;
         lbl_1_bss_8FDA8[index].unk_C = value;
-        result = ((void *)fn_1_435C( (void *)((u32)(void *)(arg))));
+        result = ((void *)fn_1_435C(arg));
         fn_1_3F8C( "count_down_event", count_down_event, (void *)(u8 *)(&lbl_1_bss_8FDA8[index].unk_9), 13);
         lbl_1_bss_8FDA8[index].unk_9 = 0x3c;
-        fn_1_435C( (void *)((u32)(void *)(result)));
+        fn_1_435C(result);
     }
 }
 
@@ -773,11 +773,11 @@ void fn_1_15E44C(void) {
 
 void fn_1_15E540(s32 index, void *arg) {
     if (!(lbl_1_bss_8FDA8[index].unk_0 & 1)) {
-        void *value = ((void *)fn_1_435C( (void *)((u32)(void *)(arg))));
+        void *value = ((void *)fn_1_435C(arg));
 
         fn_1_3F8C( "ex_time_cnt", ex_time_cnt, (void *)(u8 *)&lbl_1_bss_8FDA8[index].unk_1, 13);
         lbl_1_bss_8FDA8[index].unk_1 = 0xff;
-        fn_1_435C( (void *)((u32)(void *)(value)));
+        fn_1_435C(value);
         lbl_1_bss_8FDA8[index].unk_0 |= 1;
     }
 }
@@ -803,10 +803,10 @@ void fn_1_15E688(s32 index, u32 value, u8 state, void *arg) {
     void *obj;
     BgWinPlayer *entry;
 
-    obj = ((void *)fn_1_435C( (void *)((u32)(void *)(arg))));
+    obj = ((void *)fn_1_435C(arg));
     fn_1_3F8C("count_down_event", count_down_event, &(&lbl_1_bss_8FDA8[0].unk_0)[index * 0x34] + 3, 13);
     (&lbl_1_bss_8FDA8[0].unk_0)[index * 0x34 + 3] = 0x5a;
-    fn_1_435C( (void *)((u32)(void *)(obj)));
+    fn_1_435C(obj);
     entry = (BgWinPlayer *)((u8 *)lbl_1_bss_8FDA8 + index * 0x34);
     entry->unk_10[(state - 1) % 8] = value;
     entry->unk_4 = value;
@@ -816,11 +816,11 @@ void fn_1_15E688(s32 index, u32 value, u8 state, void *arg) {
 // Initializes the entry's 13-byte block, then marks it ready for reuse.
 
 void fn_1_15E764(s32 index, void *arg) {
-    void *value = ((void *)fn_1_435C( (void *)((u32)(void *)(arg))));
+    void *value = ((void *)fn_1_435C(arg));
 
     fn_1_3F8C( "ex_time_cnt", ex_time_cnt, (void *)(u8 *)&lbl_1_bss_8FDA8[index].unk_A, 13);
     lbl_1_bss_8FDA8[index].unk_A = 0xff;
-    fn_1_435C( (void *)((u32)(void *)(value)));
+    fn_1_435C(value);
     lbl_1_bss_8FDA8[index].unk_A = 0xff;
 }
 

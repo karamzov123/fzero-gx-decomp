@@ -192,7 +192,7 @@ typedef struct MovieArgs {
     int c;
     int pad[3];
 } MovieArgs;
-extern void fn_12_309C(u32 a, u32 b, u32 c);
+extern void fn_12_309C(void *handle, void *frame, const char *message);
 extern void fn_12_3710(u32, u32, u32);
 extern void fn_12_3DBDC();
 extern void fn_12_3DCEC();
@@ -236,23 +236,23 @@ extern void fn_12_2F04();
 
 /* Dead-stripped CRI Sofdec SFX library functions whose literals remain in retail .rodata 0x60..0x194 */
 void SFX_CnvFrmRgb888(void) {
-    fn_12_309C(0, 0, (u32)"E201312: sfxcnv_IsCnvUpHalf : compo is invalid.");
-    fn_12_309C(0, 0, (u32)"E301282: CnvToRgb888 : compo is not support.");
-    fn_12_309C(0, 0, (u32)"COMPO");
-    fn_12_309C(0, 0, (u32)"E301281: SFX_CnvFrmRgb888 : frmfmt is not support.");
+    fn_12_309C(0, 0, "E201312: sfxcnv_IsCnvUpHalf : compo is invalid.");
+    fn_12_309C(0, 0, "E301282: CnvToRgb888 : compo is not support.");
+    fn_12_309C(0, 0, "COMPO");
+    fn_12_309C(0, 0, "E301281: SFX_CnvFrmRgb888 : frmfmt is not support.");
 }
 
 void SFX_MakeTblZ32(void) {
-    fn_12_309C(0, 0, (u32)"E202281: SFX_MakeTblZ32 : zclip is not set.");
+    fn_12_309C(0, 0, "E202281: SFX_MakeTblZ32 : zclip is not set.");
 }
 
 f32 SFX_MakeTblZ16(s32 value) {
-    fn_12_309C(0, 0, (u32)"E202282: SFX_MakeTblZ16 : zclip is not set.");
+    fn_12_309C(0, 0, "E202282: SFX_MakeTblZ16 : zclip is not set.");
     return 1.164f * (f32)value;
 }
 
 void sfxcnv_MakeTable(void) {
-    fn_12_309C(0, 0, (u32)"E201311: sfxcnv_MakeTable : compo is not support.");
+    fn_12_309C(0, 0, "E201311: sfxcnv_MakeTable : compo is not support.");
 }
 
 /* --- rel/movie_module/fn_12_8E4.c --- */
@@ -295,7 +295,7 @@ void fn_12_8E4(Fn12_8E4_Self *self, Fn12_8E4_Arg1 *arg1, s32 arg2, void *arg3) {
         break;
     case 0:
     default:
-        fn_12_309C(0, 0, (u32)"E201313: sfxcnv_CnvZbitToCft : zbit is invalid.");
+        fn_12_309C(0, 0, "E201313: sfxcnv_CnvZbitToCft : zbit is invalid.");
         mode = 0;
         break;
     }
@@ -364,7 +364,7 @@ void fn_12_A5C(Fn12_A5C_0 *param0, Fn12_A5C_1 *param1, s32 type, s32 param3) {
         break;
     case 0:
     default:
-        fn_12_309C(0, 0, (u32)"E201313: sfxcnv_CnvZbitToCft : zbit is invalid.");
+        fn_12_309C(0, 0, "E201313: sfxcnv_CnvZbitToCft : zbit is invalid.");
         code = 0;
         break;
     }
@@ -404,7 +404,7 @@ void fn_12_C60(MovieModule *module, MovieArg *arg1, s32 arg2, void *arg3) {
     }
 
     if (fn_12_3630( (const MovieData *)(u32)(module->field20)) != 1) {
-        fn_12_309C( (u32)(void *)(module), (u32)(void *)(arg1), (u32)"E201315: sfxcnv_CnvFrmZcmn : zclip is not set.");
+        fn_12_309C( (void *)(module), (void *)(arg1), "E201315: sfxcnv_CnvFrmZcmn : zclip is not set.");
     } else {
         switch (arg1->value) {
         case 3:
@@ -415,7 +415,7 @@ void fn_12_C60(MovieModule *module, MovieArg *arg1, s32 arg2, void *arg3) {
             break;
         case 1:
         default:
-            fn_12_309C( (u32)(void *)(module), (u32)(void *)(arg1), (u32)"E201191: SFX_CnvFrmZcmn : frmfmt is not support.");
+            fn_12_309C( (void *)(module), (void *)(arg1), "E201191: SFX_CnvFrmZcmn : frmfmt is not support.");
             break;
         }
     }
@@ -478,7 +478,7 @@ static inline void cnv_to(fn_12_D88_Arg0 *arg0, fn_12_D88_Arg1 *arg1, s32 arg2, 
             t = 1;
             break;
         default:
-            fn_12_309C( (u32)(void *)(0), (u32)(void *)(0), (u32)(const char *)("E201312: sfxcnv_IsCnvUpHalf : compo is invalid."));
+            fn_12_309C( 0, 0, ("E201312: sfxcnv_IsCnvUpHalf : compo is invalid."));
             t = 0;
             break;
         }
@@ -493,7 +493,7 @@ static inline void cnv_to(fn_12_D88_Arg0 *arg0, fn_12_D88_Arg1 *arg1, s32 arg2, 
     case 0xf1:
     case 0x1001:
     default:
-        fn_12_309C( (u32)(void *)(arg0), (u32)(void *)(arg1), (u32)(const char *)("E201192: CnvToY84C44 : compo is not support."));
+        fn_12_309C( (void *)(arg0), (void *)(arg1), ("E201192: CnvToY84C44 : compo is not support."));
         break;
     }
 }
@@ -513,7 +513,7 @@ void fn_12_D88(fn_12_D88_Arg0 *arg0, fn_12_D88_Arg1 *arg1, s32 arg2, s32 arg3) {
     case 1:
     case 2:
     default:
-        fn_12_309C( (u32)(void *)(arg0), (u32)(void *)(arg1), (u32)(const char *)("E201193: SFX_CnvFrmY84C44 : frmfmt is not support."));
+        fn_12_309C( (void *)(arg0), (void *)(arg1), ("E201193: SFX_CnvFrmY84C44 : frmfmt is not support."));
         break;
     }
 }
@@ -564,7 +564,7 @@ s32 arg4;
         t = 1;
         break;
     default:
-        fn_12_309C( (u32)(void *)(0), (u32)(void *)(0), (u32)"E201312: sfxcnv_IsCnvUpHalf : compo is invalid.");
+        fn_12_309C( 0, 0, "E201312: sfxcnv_IsCnvUpHalf : compo is invalid.");
         t = 0;
         break;
     }
@@ -676,7 +676,7 @@ void fn_12_11A8(Sig_fn_12_748_MovieModule *arg0, u32 arg1, void *arg2) {
     case 0xF1:
     case 0x21:
     case 0x31:
-        fn_12_309C((u32)((u32)(arg0)), (u32)(arg1), (u32)"E201182: CnvToYuv422 : compo is not support.");
+        fn_12_309C((void *)arg0, (void *)arg1, "E201182: CnvToYuv422 : compo is not support.");
         return;
     }
 }
@@ -693,20 +693,20 @@ void fn_12_132C(void *arg0, void *arg1, void *arg2) {
         break;
     case 2:
     default:
-        fn_12_309C( (u32)(void *)(arg0), (u32)(void *)(arg1), (u32)"E201183: SFX_CnvFrmYUV422 : frmfmt is not support.");
+        fn_12_309C( (void *)(arg0), (void *)(arg1), "E201183: SFX_CnvFrmYUV422 : frmfmt is not support.");
         break;
     }
 }
 
 /* Dead-stripped CRI Sofdec SFX macroblock functions whose literals remain in retail .rodata 0x2F0..0x3E0 */
 void SFX_CnvFrmARGB8888Mb(void) {
-    fn_12_309C(0, 0, (u32)"E212182: CnvToArgb8888mb : compo is not support.");
-    fn_12_309C(0, 0, (u32)"E212173: sfxcnv_CnvFrmYcc420mbToArgb8888mb() : compo is not support.");
-    fn_12_309C(0, 0, (u32)"E212171: SFX_CnvFrmARGB8888Mb : function is not support.");
+    fn_12_309C(0, 0, "E212182: CnvToArgb8888mb : compo is not support.");
+    fn_12_309C(0, 0, "E212173: sfxcnv_CnvFrmYcc420mbToArgb8888mb() : compo is not support.");
+    fn_12_309C(0, 0, "E212171: SFX_CnvFrmARGB8888Mb : function is not support.");
 }
 
 void SFX_CnvFrmMbARGB8888(void) {
-    fn_12_309C(0, 0, (u32)"E212172: SFX_CnvFrmMbARGB8888 : frmfmt is not support.");
+    fn_12_309C(0, 0, "E212172: SFX_CnvFrmMbARGB8888 : frmfmt is not support.");
 }
 
 void fn_12_13D0(u32 arg0, struct fn_12_13D0_Arg1 *arg1, u32 arg2) {
@@ -774,7 +774,7 @@ block_16:
 }
 
 /* --- rel/movie_module/fn_12_1578.c --- */
-extern void fn_12_309C(u32, u32, u32);
+extern void fn_12_309C(void *handle, void *frame, const char *message);
 
 
 static inline void fn_12_1578_MakeTable(u8 *v30) {
@@ -882,7 +882,7 @@ case 257:
     break;
     default:
     v1 = 0;
-    fn_12_309C(v1, 0, (u32)"E201312: sfxcnv_IsCnvUpHalf : compo is invalid.");
+    fn_12_309C((void *)v1, 0, "E201312: sfxcnv_IsCnvUpHalf : compo is invalid.");
     v4 = 0;
     }
     if (v4 == 1) {
@@ -932,7 +932,7 @@ case 257:
     break;
     default:
     v1 = 0;
-    fn_12_309C(v1, 0, (u32)"E201312: sfxcnv_IsCnvUpHalf : compo is invalid.");
+    fn_12_309C((void *)v1, 0, "E201312: sfxcnv_IsCnvUpHalf : compo is invalid.");
     v7 = 0;
     }
     if (v7 == 1) {
@@ -983,7 +983,7 @@ case 257:
     break;
     default:
     v1 = 0;
-    fn_12_309C(v1, 0, (u32)"E201312: sfxcnv_IsCnvUpHalf : compo is invalid.");
+    fn_12_309C((void *)v1, 0, "E201312: sfxcnv_IsCnvUpHalf : compo is invalid.");
     v10 = 0;
     }
     if (v10 == 1) {
@@ -1039,7 +1039,7 @@ case 257:
     break;
     default:
     v1 = 0;
-    fn_12_309C(v1, 0, (u32)"E201312: sfxcnv_IsCnvUpHalf : compo is invalid.");
+    fn_12_309C((void *)v1, 0, "E201312: sfxcnv_IsCnvUpHalf : compo is invalid.");
     v15 = 0;
     }
     if (v15 == 1) {
@@ -1090,7 +1090,7 @@ case 257:
     break;
     default:
     v1 = 0;
-    fn_12_309C(v1, 0, (u32)"E201312: sfxcnv_IsCnvUpHalf : compo is invalid.");
+    fn_12_309C((void *)v1, 0, "E201312: sfxcnv_IsCnvUpHalf : compo is invalid.");
     v18 = 0;
     }
     if (v18 == 1) {
@@ -1152,7 +1152,7 @@ case 257:
     case 241:
     case 257:
     v1 = (u32)(arg0);
-    fn_12_309C(v1, (u32)arg1, (u32)"E201182: CnvToArgb8888 : compo is not support.");
+    fn_12_309C((void *)v1, (void *)arg1, "E201182: CnvToArgb8888 : compo is not support.");
     }
     }
 }
@@ -1198,7 +1198,7 @@ void fn_12_1F84(SFXHandle *handle, SFXFrameInfo *frame, void *output)
         flag = 1;
         break;
     default:
-        fn_12_309C(0, 0, (u32)"E201312: sfxcnv_IsCnvUpHalf : compo is invalid.");
+        fn_12_309C(0, 0, "E201312: sfxcnv_IsCnvUpHalf : compo is invalid.");
         flag = 0;
         break;
     }
@@ -1279,7 +1279,7 @@ static inline s32 sfxcnv_IsCnvUpHalf(SFXHandle *handle)
     case 0x101:
         return 1;
     default:
-        fn_12_309C( (u32)(void *)(0), (u32)(void *)(0), (u32)(const char *)("E201312: sfxcnv_IsCnvUpHalf : compo is invalid."));
+        fn_12_309C( 0, 0, ("E201312: sfxcnv_IsCnvUpHalf : compo is invalid."));
         return 0;
     }
 }
@@ -1428,7 +1428,7 @@ void fn_12_21C8(SFXHandle *handle, SFXFrameInfo *frame, void *output)
         sfxcnv_CnvNormalYcc420plnToArgb8888(handle, frame, output, 1);
         break;
     default:
-        fn_12_309C( (u32)(void *)(handle), (u32)(void *)(frame), (u32)(const char *)("E201182: CnvToArgb8888 : compo is not support."));
+        fn_12_309C( (void *)(handle), (void *)(frame), ("E201182: CnvToArgb8888 : compo is not support."));
         break;
     }
 }
@@ -1473,12 +1473,12 @@ int arg;
         case 0x101:
         case 0x1001:
         default:
-            fn_12_309C( (u32)(MovieState *)(state), (u32)(MovieData *)(data), (u32)"E201182: CnvToArgb8888 : compo is not support.");
+            fn_12_309C(state, data, "E201182: CnvToArgb8888 : compo is not support.");
             break;
         }
         break;
     default:
-        fn_12_309C( (u32)(MovieState *)(state), (u32)(MovieData *)(data), (u32)"E201181: SFX_CnvFrmArgb8888 : frmfmt is not support.");
+        fn_12_309C(state, data, "E201181: SFX_CnvFrmArgb8888 : frmfmt is not support.");
         break;
     }
 }
