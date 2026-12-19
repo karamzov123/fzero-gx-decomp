@@ -726,6 +726,14 @@ typedef struct {
 } BgTexObj;
 
 
+typedef struct {
+    u8 pad_00[0x08];
+    Vec3f unk_08;
+    f32 unk_14;
+    u8 pad_18[0x0C];
+    void *unk_24;
+} BgModelHeader;
+
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
 void fn_1_103B00(BgTexObj *obj) {
@@ -735,7 +743,7 @@ void fn_1_103B00(BgTexObj *obj) {
     f32 v;
 
     s = obj->state;
-    fn_80073778(*(void **)((u8 *)lbl_1_bss_38458->entries[EFFECT_MODEL_27].model + 0x24), s.unk_C);
+    fn_80073778(((BgModelHeader *)lbl_1_bss_38458->entries[EFFECT_MODEL_27].model)->unk_24, s.unk_C);
 
     scale = 2.0f * lbl_1_bss_85290;
     v = (((u16)fn_1_584AC() / 32767.0f - 0.5) * CLAMP(scale, 0.0, 3.0));
