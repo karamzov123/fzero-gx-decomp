@@ -6870,8 +6870,8 @@ static const u32 lbl_1_rodata_9214[3] = {
     0x002C0014U, 0x00140014U, 0x0014002CU
 };
 
-static const u16 lbl_1_rodata_9220[6] = {
-    0x0060U, 0x0052U, 0x0052U, 0x0052U, 0x0060U, 0x0000U
+static const Copy9220 lbl_1_rodata_9220 = {
+    0x00600052U, 0x00520052U, 0x0060U
 };
 
 void fn_1_141754(s32 arg0, s32 arg1) {
@@ -6886,12 +6886,12 @@ void fn_1_141754(s32 arg0, s32 arg1) {
     u32 image;
     const FontDrawPacket *src;
 
-    copy9214.w[0] = *lbl_1_rodata_9214;
-    copy9214.w[1] = *(u32 *)((u8 *)lbl_1_rodata_9214 + 4);
-    copy9214.w[2] = *(u32 *)((u8 *)lbl_1_rodata_9214 + 8);
-    copy9220.w0 = *(u32 *)(lbl_1_rodata_9220);
-    copy9220.w1 = *(u32 *)((u8 *)lbl_1_rodata_9220 + 4);
-    copy9220.h = *(u16 *)((u8 *)lbl_1_rodata_9220 + 8);
+    copy9214.w[0] = lbl_1_rodata_9214[0];
+    copy9214.w[1] = lbl_1_rodata_9214[1];
+    copy9214.w[2] = lbl_1_rodata_9214[2];
+    copy9220.w0 = lbl_1_rodata_9220.w0;
+    copy9220.w1 = lbl_1_rodata_9220.w1;
+    copy9220.h = lbl_1_rodata_9220.h;
     image = (0x10000 - 0x5EF1);
     var_r27 = 0;
     var_r26 = 0;
