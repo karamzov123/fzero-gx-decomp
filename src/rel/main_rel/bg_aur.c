@@ -386,6 +386,10 @@ void fn_1_150D3C(BgAurWork *work, u32 arg) {
  * was already pooled leaves no trace, so the 0.05f drift, the 0.0005f pull, the 15 frames of fade and the texture are the
  * siblings' or the nearest pooled value. */
 static void bg_aur_motes_start(BgAurMotes *motes) {
+    struct BgAurMoteModel {
+        u8 pad_00[0x24];
+        u32 texture;
+    };
     s32 i;
     BgAurMote *mote;
     u32 texture;
@@ -398,7 +402,7 @@ static void bg_aur_motes_start(BgAurMotes *motes) {
     }
 
     motes->rate = 0.0f;
-    texture = *(u32 *)((u8 *)lbl_1_bss_38458->entries[EFFECT_MODEL_20].model + 0x24);
+    texture = ((struct BgAurMoteModel *)lbl_1_bss_38458->entries[EFFECT_MODEL_20].model)->texture;
     motes->texture = texture;
     motes->texture2 = texture;
 
