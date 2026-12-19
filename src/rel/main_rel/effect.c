@@ -6845,15 +6845,15 @@ void fn_1_652F4(fn_1_652F4_Effect *effect) {
     u8 temp[0xc];
     ParticleData data;
     EffectObject *object;
-    void *owner;
+    Fn59EE4Owner *owner;
     void *manager;
     s16 level;
 
     object = effect->unk_08;
     fn_1_867CC(object->id, temp);
-    level = *(s16 *)((u8 *)fn_1_868C0(object->id) + 0x3ba);
+    level = ((Fn59EE4Racer *)fn_1_868C0(object->id))->mode;
     owner = fn_1_86254(object->id);
-    if (level >= 3 && *(s8 *)((u8 *)owner + 0x475) == -1) {
+    if (level >= 3 && (s8)owner->camera == -1) {
         return;
     }
     manager = EFFECT_MODEL(EFFECT_MODEL_36);
