@@ -1487,7 +1487,9 @@ typedef struct CollisionObject {
     u32 flags;
     u8 pad4[4];
     f32 scale;
-    u8 padC[0x70];
+    u8 padC[0x24];
+    f32 field_30;
+    u8 pad34[0x48];
     Vec3 position;
     u8 pad88[0xC];
     Vec3 velocity;
@@ -4175,7 +4177,7 @@ void fn_1_266A8(CollisionObject *obj)
             if ((obj->flags & 0x800000) && obj->field_214 == 0 && obj->field_593 == 0) {
                 f32 amount;
                 f32 limit;
-                amount = damage * *(f32 *)((u8 *)obj + 0x30);
+                amount = damage * obj->field_30;
                 if (!(obj->flags & 0x200) && amount > 20.0f) {
                     amount = 20.0f;
                 }
@@ -5790,10 +5792,16 @@ f32 fn_1_2A41C(Fn_1_2A41C *self, int arg) {
 /* fzgx:begin fn_1_2A500 */
 /* result block passed to the helper; the helper fills scale and vec */
 
+typedef struct Fn1_2A500Mgr {
+    u8 pad_0[0x98];
+    s32 unk_98;
+    s32 unk_9C;
+} Fn1_2A500Mgr;
+
 s32 fn_1_2A500(void *self, Vec3 *out, Vec3 *pos, void *a, void *b, f32 *outF)
 {
     Fn1_2A500Self *s = (Fn1_2A500Self *)self;
-    void *mgr = (void *)fn_1_8627C(s->id);
+    Fn1_2A500Mgr *mgr = (Fn1_2A500Mgr *)fn_1_8627C(s->id);
     Vec3 v;
     f32 scale;
     s32 found_2;
@@ -5803,7 +5811,7 @@ s32 fn_1_2A500(void *self, Vec3 *out, Vec3 *pos, void *a, void *b, f32 *outF)
     lbl_8006DAEC();
 
     v = *out;
-    found = fn_1_15578(&v, pos, &scale, a, (u32)b, (s32 *)((u8 *)mgr + 0x9C), *(s32 *)((u8 *)mgr + 0x98), 0,
+    found = fn_1_15578(&v, pos, &scale, a, (u32)b, &mgr->unk_9C, mgr->unk_98, 0,
                        s->field498, self);
 
     if (found != 0) {
@@ -6172,25 +6180,32 @@ s32 fn_1_2AF0C(HoverMachine *racer, Vec3 *normal) {
 /* fzgx:end fn_1_2AF0C */
 
 /* fzgx:begin fn_1_2B478 */
+typedef struct Fn_1_2B478Ref {
+    u8 pad_0[0x50];
+    Vec3 unk_50;
+    u8 pad_5C[0x20];
+    s32 unk_7C;
+} Fn_1_2B478Ref;
+
 typedef struct Fn_1_2B478Arg0 {
     u8 pad_0[0x1C8];
     f32 unk_1C8;
     u8 pad_1CC[0x2D0];
-    void *unk_49C;
+    Fn_1_2B478Ref *unk_49C;
 } Fn_1_2B478Arg0;
 
 f32 fn_1_2B478(void *arg0) {
     Fn_1_2B478Arg0 *obj = (Fn_1_2B478Arg0 *)arg0;
-    void *temp_r5;
+    Fn_1_2B478Ref *temp_r5;
 
     temp_r5 = obj->unk_49C;
-    if (!((*(s32 *)((u8 *)(temp_r5) + 124)) & 0x01800000) || (obj->unk_1C8 <= 0.0f)) {
+    if (!(temp_r5->unk_7C & 0x01800000) || (obj->unk_1C8 <= 0.0f)) {
         return (1.0f);
     }
     lbl_801A66CC->scratchVec.x = -lbl_801A6D00->mtxA[0][2];
     lbl_801A66CC->scratchVec.y = -lbl_801A6D00->mtxA[1][2];
     lbl_801A66CC->scratchVec.z = -lbl_801A6D00->mtxA[2][2];
-    return lbl_8006D6FC(&lbl_801A66CC->scratchVec, ((u8 *)(temp_r5) + 0x50));
+    return lbl_8006D6FC(&lbl_801A66CC->scratchVec, &temp_r5->unk_50);
 }
 /* fzgx:end fn_1_2B478 */
 
