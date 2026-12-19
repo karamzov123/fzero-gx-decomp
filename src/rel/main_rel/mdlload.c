@@ -306,7 +306,7 @@ typedef struct MdlloadResetState {
 } MdlloadResetState;
 
 void fn_1_D3C04(void) {
-    MdlloadResetState *state = lbl_1_data_2A7E0.unk_3C;
+    MdlloadResetState *state = (MdlloadResetState *)lbl_1_data_2A7E0.unk_3C;
 
     state->count = 0;
     fn_1_9A508();
@@ -407,11 +407,11 @@ typedef struct MdlloadCountHeader {
     s32 count;
 } MdlloadCountHeader;
 
-typedef struct MdlloadItem {
+typedef struct MdlloadResetItem {
     u8 pad0[0x68];
     s32 unk68;
     u8 pad6C[0x40];
-} MdlloadItem;
+} MdlloadResetItem;
 
 void fn_1_D3F24(void *base) {
     s32 value;
@@ -424,7 +424,7 @@ void fn_1_D3F24(void *base) {
     ptr -= 0x181c;
 
     while (count > 0) {
-        ((MdlloadItem *)ptr)->unk68 = value;
+        ((MdlloadResetItem *)ptr)->unk68 = value;
         fn_1_103090(ptr);
         count--;
         ptr += 0xac;
