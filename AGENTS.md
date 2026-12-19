@@ -53,6 +53,31 @@ available. The publisher reuses its receipt only for the exact verified SHA and
 gate version. Never edit the receipt, bypass verification, or substitute a direct
 `main` push.
 
+## Local multi-agent workflow notes (2026-12-19)
+
+These notes are local-only; exclude them from upstream PRs. They apply to any
+parallel multi-agent harness (e.g., Antigravity, Codex, om-my-mi) using
+isolated git worktrees.
+
+- **Isolated worktrees + symlinked `orig/` and `build/`:** gitignored
+  `orig/` and `build/` are absent in fresh worktrees. Have each worker run
+  `ln -sfn /home/erlend/Projects/fzero-gx-decomp/orig orig && ln -sfn /home/erlend/Projects/fzero-gx-decomp/build build`
+  first so MWCC and `tryfile.py` work without copying data or touching `main`.
+- **Never run `ninja` concurrently in worker worktrees:** workers verify only
+  their own file with `tools/sdk_run.sh python3 tools/consolidate/tryfile.py`;
+  the coordinator runs `ninja` (`16 files OK`) and `diff_fn.py` serially on
+  `main` after cherry-picking.
+- **`tryfile.py --vs-build`:** `build/` only contains `GFZE01` built `.o` files
+  (no `GFZJ01`/`GFZP01`), so `--vs-build` reports missing objects for the other
+  regions. Workers should use `tryfile.py` against `main` as a fast filter, and
+  treat the coordinator's post-cherry-pick `ninja` + `diff_fn.py` as the
+  authoritative gate.
+- **Batching sweet spot:** 20–30 clusters per round across 5–7 non-overlapping
+  file workers keeps rounds to ~2–3 minutes with zero file conflicts.
+- **Parity hard gate:** require every worker completion report to include
+  `tryfile.py` / MWCC parity output, and reject reports that skip it. If the
+  harness uses a stall monitor, emit an unaddressed done marker at round end.
+
 ## Standing delivery authorization and target (owner, 2026-11-14)
 
 The owner authorizes and expects every completed, verified progress batch to be
