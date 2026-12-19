@@ -180,6 +180,11 @@ static inline f32 fn_1_F5D94_reciprocal(f32 value) {
 }
 /* F-Zero AX (disc GFZJ8P Rev C, sys/main.dol, address 800fb598) has this function too. It showed that the order of the
  * first constants (0.1f, 36.0f, 0.5, 1.5f) is the function's own; the CLAMP below gives that order. */
+typedef struct Fn1_F5D94Entry {
+    fn_1_9CCE8_Vec3 unk_00; /* 0x00 */
+    fn_1_9CCE8_Vec3 unk_0C; /* 0x0C */
+} Fn1_F5D94Entry;
+
 void fn_1_F5D94(void *arg0) {
     f32 v5;
     f32 v0, v2;
@@ -209,7 +214,7 @@ void fn_1_F5D94(void *arg0) {
             F(0) = 6.0f * RND();
             F(4) = 6.0f * RND();
             F(8) = 6.0f * RND();
-            *(fn_1_9CCE8_Vec3 *)((u8 *)v13 + 12) = *(fn_1_9CCE8_Vec3 *)v13;
+            ((Fn1_F5D94Entry *)v13)->unk_0C = ((Fn1_F5D94Entry *)v13)->unk_00;
             F(24) = v21 + 0.4f * (RND() - 0.5f);
             F(28) = 0.1f + 0.2f * RND();
             F(32) = v21 + 0.4f * (RND() - 0.5f);
@@ -234,7 +239,7 @@ void fn_1_F5D94(void *arg0) {
             F(24) += 0.04f * (v21 - F(24));
             F(28) += 0.04f * (0.2f - F(28));
             F(32) += 0.04f * (v21 - F(32));
-            *(fn_1_9CCE8_Vec3 *)((u8 *)v13 + 12) = *(fn_1_9CCE8_Vec3 *)v13;
+            ((Fn1_F5D94Entry *)v13)->unk_0C = ((Fn1_F5D94Entry *)v13)->unk_00;
             v0 = RND();
             F(0) = F(0) + (F(24) + 0.05f * (v0 - 0.5f));
             v0 = RND();
