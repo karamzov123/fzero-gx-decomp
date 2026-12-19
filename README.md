@@ -43,12 +43,12 @@ Measured on **2026-12-19** at `c699a686e` (USA `GFZE01`; objdiff report and
 | Functions (objdiff) | 7,351 / 7,351 match; 100% of code bytes (2,937,044) and 100% of data bytes (5,068,413) |
 | Translation units (R1) | DOL: 274 mapped TUs, all build as one unit. RELs: 212 TU files, all build as one unit. 493 code units in the link (3 of them assembly) |
 | Build independence (R3) | 0 literal-pool primers, 0 pool-remapped units, 0 `noprologue` blocks, 0 layout scaffolding names |
-| Data ownership (R2) | 8 data units still not owned by a TU |
+| Data ownership (R2) | All data is typed C in its owning file; 8 of the files are data-only TUs (tables with no code), listed in [docs/BACKLOG.md](docs/BACKLOG.md) |
 | Assembly | 3 standalone assembly units; the CodeWarrior `asm` functions are reviewed in `config/original_assembly.json` |
 | Compiler-diff devices (R6) | **46** marked, in 22 files (15 in `adx_dcd5.c`); 17 optimizer-pragma setters remain in source |
 | Stripped-function stand-ins | 39, counted apart from devices ([docs/LOST_CODE.md](docs/LOST_CODE.md)) |
-| Platform boundary (R4, REL source) | 3 hardware-address literals, 0 intrinsic calls |
-| Portable C (R5, REL source) | 307 byte-offset views, 138 pointer-to-integer casts, 24 `unk_` field views, 9 address-to-integer casts (review queues: some are legitimate byte streams) |
+| Platform boundary (R4, REL source) | 0 hardware-address literals, 0 intrinsic calls |
+| Portable C (R5, REL source) | 295 byte-offset views, 136 pointer-to-integer casts, 24 `unk_` field views, 9 address-to-integer casts (review queues: some are legitimate byte streams) |
 | Naming (R7) | 4,977 of 7,384 functions still named `fn_` |
 | Lint | 0 findings |
 
@@ -64,7 +64,7 @@ Same definitions at both points (`tools/scope_metrics.py --rev`):
 | Code units in the link | 559 | 493 |
 | REL TU files built from several units | 2 | 0 |
 | DOL TUs built as one unit | 266 / 270 | 274 / 274 |
-| Data units not owned by a TU | 107 | 8 |
+| Data units (2026-12-19: all typed data-only TUs) | 107 | 8 |
 | Compiler-diff devices | 312 | 46 (+39 reclassified as stand-ins) |
 | Optimizer-pragma setters | 202 | 17 |
 | Byte-offset views (REL) | 3,183 | 307 |
@@ -85,10 +85,11 @@ TU fidelity (R1) and build independence (R3) are done. Remaining work:
    (`opt_propagation`, `opt_dead_assignments`, `opt_common_subs`, `scheduling`, ...) need the same
    evidence or removal. [docs/IROLOG.md](docs/IROLOG.md) prints the optimizer's own decisions for a
    function.
-2. **Finish data ownership**: move the 8 remaining data units into their owning TUs.
+2. **Data ownership**: review the 8 data-only TUs; each is typed, and stays its own file unless
+   evidence places its tables inside a code TU.
 3. **Portable C** (R5): replace the remaining byte-offset views and pointer/integer casts with typed
    layouts. `tools/consolidate/views_census.py --skip state/r5_deferred.md` lists the clusters.
-4. **Platform boundary** (R4): route the last 3 hardware literals through SDK interfaces.
+4. **Platform boundary** (R4): REL source has no hardware literals or intrinsics left; keep it so.
 5. **Assembly**: keep assembly only where the original was assembly (evidence per function).
 6. **Naming** (R7): replace the 4,977 `fn_` names with names from retail strings, asserts and the
    F-Zero AX reference build.

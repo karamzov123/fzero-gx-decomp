@@ -2,6 +2,7 @@
  * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
 #include "fpscr.h"
 #include "game/scene_models.h"
+#include "dol/av_model.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/sound_se.h"
@@ -471,9 +472,9 @@ static inline f32 bg_common_vec_sq_len(const void *v)
 }
 
 void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
-    u32 v2;
+    struct AvModel *v2;
     BgLigParent *parent;
-    u8 *v3;
+    struct AvModel *v3;
     f32 v27, v25, v22, v21, v73, v4, v23, v28, v6, v29, v30, v20, v7, v5;
     f32 v11, v10, v12, v31, v14, v16;
     s32 v17;
@@ -492,13 +493,13 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
     Vec3f loc_8;
     s32 i;
     parent = arg0->unk_0;
-    v3 = (u8 *)lbl_1_bss_38458->entries[EFFECT_MODEL_20].model;
+    v3 = lbl_1_bss_38458->entries[EFFECT_MODEL_20].model;
     loc_14 = arg0->unk_2C;
     if (((arg0->unk_8 >> 30) & 1) != 0) {
         v4 = parent->unk_20;
         v5 = 1.0f / v4;
         v6 = parent->unk_28;
-        v7 = 1.0f / *(f32 *)(v3 + 20);
+        v7 = 1.0f / v3->radius;
         lbl_8006D9D8((CamEntry *)&parent->unk_C);
         mathutil_mtxA_rotate_z(parent->unk_1C);
         mathutil_mtxA_rotate_y(parent->unk_1A);
@@ -507,7 +508,7 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
         v4 = arg0->unk_18;
         v5 = 1.0f / v4;
         v6 = arg0->unk_20;
-        v7 = 1.0f / *(f32 *)(v3 + 20);
+        v7 = 1.0f / v3->radius;
         lbl_8006D9D8((CamEntry *)&arg0->unk_C);
         mathutil_mtxA_rotate_z(arg0->unk_28);
         mathutil_mtxA_rotate_y(arg0->unk_26);
@@ -551,7 +552,7 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
             for (; v23 < v4; v23 = v23 + v28 * v30) {
                 v29 = v23 * v5;
                 v30 = v6 * (v25 + v27 * v29);
-                if (fn_1_54E34((void *)(v3 + 8), v30) != 0) {
+                if (fn_1_54E34(&v3->center, v30) != 0) {
                     v33 = (v24 + (s32)(98304.0f * v29));
                     v32 = 1.0f - v29;
                     if (v32 < 1.0f) {
@@ -564,7 +565,7 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
                     lbl_8006D7B0();
                     mathutil_mtxA_rotate_z(v33);
                     lbl_8006E14C(v30 * v7);
-                    fn_1_557C4((void *)v3);
+                    fn_1_557C4(v3);
                     lbl_8006DB30();
                     v26++;
                     if (v26 > 100) {
@@ -574,7 +575,7 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
             }
         }
         v28 = 3.0f * v6;
-        if (fn_1_54E34((void *)(v3 + 8), v28) != 0) {
+        if (fn_1_54E34(&v3->center, v28) != 0) {
             v37 = 1.0f + loc_20.z;
             v38 = 0.2f + 0.4f * v37;
             fn_1_5621C(loc_14.x * v38, loc_14.y * v38, loc_14.z * v38, v38);
@@ -582,7 +583,7 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
             lbl_8006D7B0();
             mathutil_mtxA_rotate_z((s16)((s16)v17 << 1));
             lbl_8006E14C(v28 * v7);
-            fn_1_557C4((void *)v3);
+            fn_1_557C4(v3);
             lbl_8006DB30();
         }
         if (arg0->unk_68 == 0 || loc_8.z > -(v28 = v28 + v23)) {
@@ -617,9 +618,9 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
                 v63 = loc_20.z - 0.6f;
                 v5 = v62 * v63;
                 v65 = 0.4f;
-                v2 = (u32)lbl_1_bss_38458->entries[EFFECT_MODEL_23].model;
+                v2 = lbl_1_bss_38458->entries[EFFECT_MODEL_23].model;
                 v28 = v65 * (v6 * (1.0f + 2.0e1f * v5));
-                if (fn_1_54E34((void *)(v2 + 8), v28) != 0) {
+                if (fn_1_54E34(&v2->center, v28) != 0) {
                     lbl_8006DAEC();
                     v68 = v5 * arg0->unk_6C;
                     fn_1_5621C(loc_14.x * v68, loc_14.y * v68, loc_14.z * v68, v68);
@@ -630,18 +631,18 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
                     lbl_8006E14C(1.0f / v61);
                     lbl_8006DFC4(loc_48);
                     lbl_8006E14C(v28 * v7);
-                    fn_1_557C4((void *)v2);
+                    fn_1_557C4(v2);
                     lbl_8006DB30();
                 }
             }
-            v2 = (u32)lbl_1_bss_38458->entries[EFFECT_MODEL_20].model;
+            v2 = lbl_1_bss_38458->entries[EFFECT_MODEL_20].model;
             if (loc_20.z > 0.85f) {
                 v71 = loc_20.z - 0.85f;
                 v72 = 1.0f;
-                v73 = v72 / *(f32 *)(v2 + 20);
+                v73 = v72 / v2->radius;
                 v5 = 6.6666665f * v71;
                 v28 = 1.5f * (v6 * (v72 + 3.0e1f * v5));
-                if (fn_1_54E34((void *)(v2 + 8), v28) != 0) {
+                if (fn_1_54E34(&v2->center, v28) != 0) {
                     lbl_8006DAEC();
                     v76 = 0.5f * v5 * arg0->unk_6C;
                     fn_1_5621C(loc_14.x * v76, loc_14.y * v76, loc_14.z * v76, v76);
@@ -653,7 +654,7 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
                     lbl_8006E14C(1.0f / v61);
                     lbl_8006DFC4(loc_48);
                     lbl_8006E14C(v28 * v73);
-                    fn_1_557C4((void *)v2);
+                    fn_1_557C4(v2);
                     lbl_8006DB30();
                 }
             }
@@ -1636,14 +1637,14 @@ void fn_1_10576C(void) {
     BgCommonModelA *v1;
     s32 v0;
     Fn10576CTarget *v7;
-    u32 v8;
-    u32 v9;
+    AvModel *v8;
+    AvTexture *v9;
     s32 v5;
     u32 v10;
     s32 i;
     u32 v4;
-    u32 v12;
-    u32 v13;
+    AvModel *v12;
+    AvTexture *v13;
     s32 v11;
     u32 v21;
     struct Table10576C loc_8;
@@ -1675,24 +1676,24 @@ void fn_1_10576C(void) {
 #endif
     v1 = p_lbl_1_bss_854B8->unk_4;
     if (v1 != 0) {
-        v8 = *(u32 *)((u8 *)*(u32 *)(v1->unk_8 + 8) + 8);
-        v9 = v8 + 64;
+        v8 = *(AvModel **)((u8 *)*(u32 *)(v1->unk_8 + 8) + 8);
+        v9 = (AvTexture *)(v8 + 1);
         if (fn_1_3F114() - 1 <= v7->unk_11C && fn_1_3F114() != 0)
             v10 = (u32)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[12].model;
         else
             v10 = (u32)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[11].model;
         v4 = (u32)((BgModelHeader *)v10)->unk_24;
         i = 0;
-        while (i < *(u16 *)(v8 + 24)) {
-            if (*(u8 *)(v9 + 13) == 1) *(u32 *)(v9 + 8) = v4;
-            v9 += 32;
+        while (i < v8->textureCount) {
+            if (v9->unk_D == 1) v9->object = (void *)v4;
+            v9++;
             i++;
         }
     }
     v5 = lbl_1_bss_854B8.unk_0;
     if ((u32)v5 != 0) {
-        v12 = *(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(v5 + 8) + 8) + 8);
-        v13 = v12 + 64;
+        v12 = *(AvModel **)((u8 *)*(u32 *)((u8 *)*(u32 *)(v5 + 8) + 8) + 8);
+        v13 = (AvTexture *)(v12 + 1);
         {
             static const struct Table10576C table = { { 17, 15, 14, 13, 19, 20, 27, 28, 29, 30 } };
             loc_8 = table;
@@ -1706,9 +1707,9 @@ void fn_1_10576C(void) {
         v10 = (u32)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[v21].model;
         v10 = (u32)((BgModelHeader *)v10)->unk_24;
         v11 = 0;
-        while (v11 < *(u16 *)(v12 + 24)) {
-            if (*(u8 *)(v13 + 13) == 1) *(u32 *)(v13 + 8) = v10;
-            v13 += 32;
+        while (v11 < v12->textureCount) {
+            if (v13->unk_D == 1) v13->object = (void *)v10;
+            v13++;
             v11++;
         }
     }

@@ -9,7 +9,7 @@ for every newly measured blocker.
 
 ## Data ownership (R2): data units
 
-All 7 remaining data units are hand-owned, typed data-only TUs (zero generated `src/**/data/` or `include/**/data/` files remain):
+All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `src/**/data/` or `include/**/data/` files remain):
 
 | Module | Unit | Notes |
 |---|---|---|
@@ -20,6 +20,7 @@ All 7 remaining data units are hand-owned, typed data-only TUs (zero generated `
 | main_rel | `src/rel/main_rel/bitmap_index_table.c` | Typed bitmap index table |
 | main_rel | `src/rel/main_rel/custom_parts_table.c` | Typed custom parts table |
 | main_rel | `src/rel/main_rel/machine_table.c` | Typed `MachineParameterRecord` table |
+| movie_module | `src/rel/movie_module/sfd_mpv_tables.c` | Typed video time tables; a separate file by measurement (in `sfd_mpv.c` they are reached through the section base, 55 lines differ) |
 
 ## Open R5–R7 items
 

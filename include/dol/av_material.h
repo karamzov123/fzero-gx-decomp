@@ -4,21 +4,12 @@
 #include "types.h"
 #include "game/vec3.h"
 #include "dol/gx_state_cache.h"
+#include "dol/av_model.h"
 
 /* Display model records, as the display code in src/dol/av reads them. Offsets and widths are facts;
  * the names follow the GX state each field feeds. */
 
 /* One 0x20-byte texture layer of a model. */
-typedef struct AvTexture {
-    /* 0x00 */ u32 flags;
-    /* 0x04 */ u16 index;
-    /* 0x06 */ u16 unk_6;
-    /* 0x08 */ void *object;
-    /* 0x0C */ u8 strength;
-    /* 0x10 */ u32 blend; /* bits 0-3 colour mode, 4-7 alpha mode, 8-9 texture matrix */
-    /* 0x14 */ u8 pad_14[0xC];
-} AvTexture;
-
 /* One 0x60-byte material, followed by its display lists. */
 typedef struct AvMaterial {
     /* 0x00 */ u32 flags;
@@ -43,24 +34,6 @@ typedef struct AvMaterial {
     /* 0x58 */ u8 pad_58[8];
 } AvMaterial;
 
-/* 0x40-byte model header; AvTexture layers follow it. */
-typedef struct AvModel {
-    /* 0x00 */ u32 unk_0;
-    /* 0x04 */ u32 flags;
-    /* 0x08 */ Vec3 center;
-    /* 0x14 */ f32 radius;
-    /* 0x18 */ u16 textureCount;
-    /* 0x1A */ u16 opaqueCount;
-    /* 0x1C */ u16 translucentCount;
-    /* 0x1E */ u8 matrixCount;
-    /* 0x1F */ u8 unk_1F;
-    /* 0x20 */ u32 materialOffset;
-    /* 0x24 */ void *textureObjects;
-    /* 0x28 */ u8 matrices[8];
-    /* 0x30 */ u8 *skinnedEnd;
-    /* 0x34 */ u32 skinnedSize;
-    /* 0x38 */ u8 pad_38[8];
-} AvModel;
 
 /* TEV stage inputs (the GXTevColorArg and GXTevAlphaArg values the material code passes on). */
 typedef enum AvColorInput {
