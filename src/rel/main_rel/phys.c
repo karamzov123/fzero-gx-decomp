@@ -2207,6 +2207,8 @@ u32 unk_225C;
 u32 unk_2260;
 u8 pad_2264[0x4C0];
 u32 unk_2724;
+u8 pad_2728[0xD63C];
+u32 unk_FD64;
 } fn_1_E1E9C_Obj_1_data_2A7E0_At3C;
 typedef struct {
 s16 unk_0;
@@ -2348,7 +2350,7 @@ break;
 case 6:
 switch (obj->unk_A) {
 case 5:
-result = (s16)*(u32 *)((u8 *)state + 0xFD64);
+result = (s16)state->unk_FD64;
 break;
 default:
 result = -1;
