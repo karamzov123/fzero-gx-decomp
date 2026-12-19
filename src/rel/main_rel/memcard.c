@@ -4665,22 +4665,37 @@ void fn_1_AC6E0(void *r3) {
 void fn_1_AC700(void) {
 }
 
+typedef struct Fn1AC704State {
+    u8 pad_00[0x2];
+    u16 timer;
+    s32 result;
+    u8 pad_08[0x4];
+    s32 size;
+    u8 pad_10[0x84];
+    void *buf;
+} Fn1AC704State;
+
+typedef struct Fn1AC704Obj {
+    u8 chan;
+    u8 pad_01[0xF];
+    CARDFileInfo fileInfo;
+    Fn1AC704State *state;
+} Fn1AC704Obj;
+
 void fn_1_AC704(void *r3) {
-    *(u16 *)((u8 *)*(void **)((u8 *)r3 + 0x24) + 0x2) = 0x12c;
-    CARDReadAsync((CARDFileInfo *)((u8 *)r3 + 0x10),
-                (void *)(*(void **)((u8 *)*(void **)((u8 *)r3 + 0x24) + 0x94)),
-                *(s32 *)((u8 *)*(void **)((u8 *)r3 + 0x24) + 0xc),
-                0,
-                0);
+    Fn1AC704Obj *obj = (Fn1AC704Obj *)r3;
+    obj->state->timer = 0x12c;
+    CARDReadAsync(&obj->fileInfo, obj->state->buf, obj->state->size, 0, 0);
 }
 
 void fn_1_AC74C(void *r3) {
+    Fn1AC704Obj *obj = (Fn1AC704Obj *)r3;
     s32 result;
 
-    result = CARDGetResultCode(*(u8 *)r3);
-    *(s32 *)((u8 *)*(void **)((u8 *)r3 + 0x24) + 0x4) = result;
-    if (*(s32 *)((u8 *)*(void **)((u8 *)r3 + 0x24) + 0x4) != -1) {
-        *(u16 *)((u8 *)*(void **)((u8 *)r3 + 0x24) + 0x2) = 0;
+    result = CARDGetResultCode(obj->chan);
+    obj->state->result = result;
+    if (obj->state->result != -1) {
+        obj->state->timer = 0;
     }
 }
 
@@ -4983,9 +4998,9 @@ void fn_1_ACE80(fn_1_ACE80_SomeObject* obj) {
 void fn_1_ACEBC(fn_1_ACE80_SomeObject* obj) {
     s32 value;
     value = CARDGetResultCode(obj->field_0);
-    *(s32*)((u8*)obj->field_24 + 0x4) = value;
-    if (*(s32*)((u8*)obj->field_24 + 0x4) != -1) {
-        *(u16*)((u8*)obj->field_24 + 0x2) = 0;
+    ((Fn1AC704State *)obj->field_24)->result = value;
+    if (((Fn1AC704State *)obj->field_24)->result != -1) {
+        ((Fn1AC704State *)obj->field_24)->timer = 0;
     }
 }
 
