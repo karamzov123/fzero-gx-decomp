@@ -752,9 +752,9 @@ void fn_1_42E74(Fn142E74Object *object) {
     for (i = 0; i < object->count; i++) {
         fn_1_438AC(object, (Fn142E74Entry *)((u8 *)object->entries + i * 0x18C), 0);
     }
-    object->value0 = *(f32 *)((u8 *)object->entries + 0x94);
-    object->value1 = *(f32 *)((u8 *)object->entries + 0xA4);
-    object->value2 = *(f32 *)((u8 *)object->entries + 0xB4);
+    object->value0 = object->entries->mtx[0][3];
+    object->value1 = object->entries->mtx[1][3];
+    object->value2 = object->entries->mtx[2][3];
     fn_1_433E0(object);
     lbl_8006DB30();
     if (!(object->flags & 0x10)) {
