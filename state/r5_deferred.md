@@ -28,3 +28,14 @@ Clusters checked during R5 typing batches that should be skipped by routine `vie
 | `src/rel/main_rel/bg_win_c.c:fn_1_15E7F4` | 1 | Typing `arg0` causes a 21-row diff under full `ninja` build. |
 | `src/rel/main_rel/bg_san.c:fn_1_DA3A0` | 1 | Typing `v16` as `u16 *` causes a 2-word diff across all 3 regions. |
 | `src/rel/movie_module/sfd_mpv.c:fn_12_2692C` | 2 | Typing `entry`/`context` causes a 1-word diff. |
+| `src/rel/main_rel/bg_lig.c:macro:IDX` | 1 | Part of `fn_1_D5C70` `+0x10000` base register / negative displacement trick. |
+| `src/rel/main_rel/bg_lig.c:macro:SB0` | 1 | Part of `fn_1_D5C70` `+0x10000` base register / negative displacement trick. |
+| `src/rel/main_rel/bg_lig.c:macro:SB1` | 1 | Part of `fn_1_D5C70` `+0x10000` base register / negative displacement trick. |
+| `src/rel/main_rel/memcard.c:fn_1_AECCC` | 3 | Uses `u8 *` buffer `arg0->unk_24->unk_94` / `card2->unk_94` with typed `MemcardSerialBuf` in one branch. |
+| `src/rel/main_rel/memcard.c:fn_1_B277C` | 1 | Remaining `u16 *` view on `dc`, left unchanged during R5 sweep. |
+| `src/rel/main_rel/motasglist_b.c:fn_1_438AC` | 1 | Remaining `u16 *` view on `v6` after typing `scale_x` (`afd0d51a1`). |
+| `src/rel/main_rel/screen_effect.c:fn_1_76218` | 1 | Remaining `u32 *` view on `temp_r28`. |
+| `src/rel/main_rel/accessory.c:fn_1_10C7B4` | 1 | Remaining `u16 *` view on `p` after typing `AccessoryItem` (`1fcecaaa5`). |
+| `src/rel/main_rel/accessory.c:fn_1_128038` | 1 | Remaining `u16 *` view on `p` after typing `AccessoryItem` (`1fcecaaa5`). |
+| `src/rel/sel/sel_b.c:fn_10_13128` | 1 | Remaining `u32 *` view on `e`, left unchanged during R5 sweep. |
+| `src/rel/sel/sel_b.c:fn_10_1615C` | 1 | Remaining `s32 *` view on `arg0`, left unchanged during R5 sweep. |
