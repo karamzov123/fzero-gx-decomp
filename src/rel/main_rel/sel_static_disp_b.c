@@ -2367,7 +2367,7 @@ void fn_1_146C88(s32 mode, const fn_1_146C88_Obj *obj) {
     s32 y;
     u8 idx;
     s32 n;
-    void *p;
+    fn_1_568F8_Data *p;
     FontDrawPacket packet;
 
     x = (obj->unk_68 + 0x78) + obj->unk_6C;
@@ -2408,7 +2408,7 @@ void fn_1_146C88(s32 mode, const fn_1_146C88_Obj *obj) {
         } else {
             p = fn_1_868C0(obj->unk_4C);
             if (p != NULL) {
-                idx = *(s16 *)((u8 *)p + 0x3B8) % 4;
+                idx = p->light_param % 4;
             } else {
                 idx = 0;
             }
