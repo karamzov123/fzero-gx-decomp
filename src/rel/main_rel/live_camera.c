@@ -33,17 +33,21 @@
 
 // lbl_1_bss_17C4: .bss size 0x4, 4 refs from live_camera.c
 typedef struct {
+    u32 unk_0;
+    u32 unk_4;
+    u32 unk_8;
+    u32 unk_C;
+    u32 unk_10;
+    u32 unk_14;
+    u32 unk_18;
+    f32 unk_1C;
+    s16 unk_20;
+} Copy_1_10268;
+
+typedef struct {
     u32 unk_0;  // 4 loads, 0 stores
     f32 unk_4;  // 4 loads, 0 stores
-    u32 unk_8;  // 2 loads, 0 stores
-    u32 unk_C;  // 2 loads, 0 stores
-    u32 unk_10;  // 2 loads, 0 stores
-    u32 unk_14;  // 2 loads, 0 stores
-    u32 unk_18;  // 2 loads, 0 stores
-    u32 unk_1C;  // 2 loads, 0 stores
-    u32 unk_20;  // 2 loads, 0 stores
-    u32 unk_24;  // 2 loads, 0 stores
-    u32 unk_28;  // 2 loads, 0 stores
+    Copy_1_10268 unk_8;  // 0x8..0x2C
     u32 unk_2C;  // 1 loads, 0 stores
     u32 unk_30;  // 1 loads, 0 stores
     u32 unk_34;  // 1 loads, 0 stores
@@ -2578,18 +2582,6 @@ void fn_1_101D0(Fn_1_101D0_State *self) {
 }
 
 
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-    u32 unk_10;
-    u32 unk_14;
-    u32 unk_18;
-    f32 unk_1C;
-    s16 unk_20;
-} Copy_1_10268;
-
 void fn_1_10268(Camera_1_10268 *arg) {
     Obj_1_bss_17C4_At0 *e;
     Copy_1_10268 t;
@@ -2597,7 +2589,7 @@ void fn_1_10268(Camera_1_10268 *arg) {
     f32 a;
 
     e = &lbl_1_bss_17C4[arg->unk_4];
-    t = *(Copy_1_10268 *)((u8 *)e + 8);
+    t = e->unk_8;
 
     n = LIVECAM_UNPACK(e->unk_0);
 
