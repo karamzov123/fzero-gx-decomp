@@ -985,7 +985,7 @@ void fn_1_103FCC(void *arg0) {
     Fn1_103FCC_Obj *v1;
     s32 v65;
     u32 v49;
-    u32 v3;
+    BgModelHeader *v3;
     s32 v50;
     f32 v57;
     f32 v14;
@@ -1005,14 +1005,14 @@ void fn_1_103FCC(void *arg0) {
     v0 = *(u32 *)((u8 *)arg0 + 8);
     v1 = *(Fn1_103FCC_Obj **)(v0);
     v2 = *(u32 *)((u8 *)v1->unk_08 + 8);
-    v3 = *(u32 *)(v2 + 8);
+    v3 = *(BgModelHeader **)(v2 + 8);
     lbl_8006DCA4();
     lbl_8006E0A4(&v1->pos);
     mathutil_mtxA_rotate_z(v1->rot_z);
     mathutil_mtxA_rotate_y(v1->rot_y);
     mathutil_mtxA_rotate_x(v1->rot_x);
     lbl_8006E13C(&v1->scale);
-    lbl_8006E0A4((void *)(v3 + 8));
+    lbl_8006E0A4(&v3->unk_08);
     v4 = 0.0f;
     fn_1_56298(v4, v4, v4, v4);
     GXGetProjectionv((f32 *)&loc_24);
@@ -1027,7 +1027,7 @@ void fn_1_103FCC(void *arg0) {
         v13 = v0 + t0 * 252 + 2276;
         v14 = loc_24.a[2] + v12;
         v15 = loc_24.a[4] + v10 * v11;
-        t11 = fn_1_9E514(v7 + *(f32 *)(v3 + 20));
+        t11 = fn_1_9E514(v7 + v3->unk_14);
         v16 = *(u32 *)(v13 + 8);
         v18 = (f32 *)(v0 + t0 * 80 + 964);
         v20 = (u32)v18;
