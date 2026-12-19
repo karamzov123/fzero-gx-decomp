@@ -865,6 +865,17 @@ typedef struct Fn1_103FCC_Vec {
     f32 x, y, z;
 } Fn1_103FCC_Vec;
 
+typedef struct Fn1_103FCC_Obj {
+    u8 pad_00[0x08];
+    u32 unk_08;           /* 0x08 */
+    Fn1_103FCC_Vec pos;   /* 0x0C */
+    s16 rot_x;            /* 0x18 */
+    s16 rot_y;            /* 0x1A */
+    s16 rot_z;            /* 0x1C */
+    u8 pad_1E[0x02];
+    Fn1_103FCC_Vec scale; /* 0x20 */
+} Fn1_103FCC_Obj;
+
 
 void fn_1_103FCC(void *arg0) {
     u32 v2;
@@ -915,7 +926,7 @@ void fn_1_103FCC(void *arg0) {
     u32 v64;
     s32 v54;
     s32 v51;
-    u32 v1;
+    Fn1_103FCC_Obj *v1;
     s32 v65;
     u32 v49;
     u32 v3;
@@ -936,15 +947,15 @@ void fn_1_103FCC(void *arg0) {
     t0 = fn_1_5910();
     fn_1_A714C(&loc_14, &loc_10, &loc_C, &loc_8);
     v0 = *(u32 *)((u8 *)arg0 + 8);
-    v1 = *(u32 *)(v0);
-    v2 = *(u32 *)((u8 *)*(u32 *)(v1 + 8) + 8);
+    v1 = *(Fn1_103FCC_Obj **)(v0);
+    v2 = *(u32 *)((u8 *)v1->unk_08 + 8);
     v3 = *(u32 *)(v2 + 8);
     lbl_8006DCA4();
-    lbl_8006E0A4((void *)(v1 + 12));
-    mathutil_mtxA_rotate_z(*(s16 *)(v1 + 28));
-    mathutil_mtxA_rotate_y(*(s16 *)(v1 + 26));
-    mathutil_mtxA_rotate_x(*(s16 *)(v1 + 24));
-    lbl_8006E13C((void *)(v1 + 32));
+    lbl_8006E0A4(&v1->pos);
+    mathutil_mtxA_rotate_z(v1->rot_z);
+    mathutil_mtxA_rotate_y(v1->rot_y);
+    mathutil_mtxA_rotate_x(v1->rot_x);
+    lbl_8006E13C(&v1->scale);
     lbl_8006E0A4((void *)(v3 + 8));
     v4 = 0.0f;
     fn_1_56298(v4, v4, v4, v4);

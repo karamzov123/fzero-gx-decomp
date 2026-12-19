@@ -561,6 +561,8 @@ typedef struct Sig_fn_1_DB9B0_DB53CObj {
     u32 mask;
     u8 pad_8[0x4];
     Sig_fn_1_DB9B0_DB53CVec pos;
+    u8 pad_18[0x8];
+    f32 scale;
 } Sig_fn_1_DB9B0_DB53CObj;
 
 typedef struct DB9B0Point { Vec3 pos; f32 t; } DB9B0Point;
@@ -623,7 +625,7 @@ void fn_1_DB9B0(void *arg0) {
                     0.0 != loc_68.z) {
                     lbl_8006D5F0(&loc_68, &loc_74, 0.5f);
                 }
-                psvec_scale(&loc_74, ((2.5 * *(f32 *)((u8 *)v1 + 32)) * (1.0 + v20)), &loc_5C);
+                psvec_scale(&loc_74, ((2.5 * v1->scale) * (1.0 + v20)), &loc_5C);
                 v33 = PPC_FABS(lbl_8006D188(lbl_8006D46C(lbl_8006D534(&loc_8C, &loc_80))));
                 alpha = (v33 * (255.0f * lbl_8006D188((32768.0f * v20))));
                 if (*(s32 *)((u8 *)arg0 + 16) < 248) {
@@ -662,11 +664,11 @@ void fn_1_DB9B0(void *arg0) {
                     0.0 != loc_20.z) {
                     lbl_8006D5F0(&loc_20, &loc_2C, 0.5f);
                 }
-                psvec_scale(&loc_2C, ((2.5 * *(f32 *)((u8 *)v1 + 32)) * (1.0 + v49)), &loc_14);
+                psvec_scale(&loc_2C, ((2.5 * v1->scale) * (1.0 + v49)), &loc_14);
                 v62 = PPC_FABS(lbl_8006D188(lbl_8006D46C(lbl_8006D534(&loc_44, &loc_38))));
                 v63 = (v62 * (255.0f * lbl_8006D188((32768.0f * v49))));
-                if (*(s32 *)((u8 *)arg0 + 16) < 248) {
-                    v63 = ((u8)v63 * ((*(s32 *)((u8 *)arg0 + 16) - 128) / 120.0f));
+                if (self->count < 248) {
+                    v63 = ((u8)v63 * ((self->count - 128) / 120.0f));
                 }
                 {
                     f32 baseX = v52->pos.x;
