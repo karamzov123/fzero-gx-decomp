@@ -1624,7 +1624,7 @@ void fn_1_10576C(void) {
             v10 = (u32)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[12].model;
         else
             v10 = (u32)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[11].model;
-        v4 = *(u32 *)(v10 + 36);
+        v4 = (u32)((BgModelHeader *)v10)->unk_24;
         i = 0;
         while (i < *(u16 *)(v8 + 24)) {
             if (*(u8 *)(v9 + 13) == 1) *(u32 *)(v9 + 8) = v4;
@@ -1647,7 +1647,7 @@ void fn_1_10576C(void) {
             v21 = loc_8.a[v21];
         } else v21 = loc_8.a[9];
         v10 = (u32)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[v21].model;
-        v10 = *(u32 *)(v10 + 36);
+        v10 = (u32)((BgModelHeader *)v10)->unk_24;
         v11 = 0;
         while (v11 < *(u16 *)(v12 + 24)) {
             if (*(u8 *)(v13 + 13) == 1) *(u32 *)(v13 + 8) = v10;
