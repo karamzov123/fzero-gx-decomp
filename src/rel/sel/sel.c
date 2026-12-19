@@ -3029,6 +3029,10 @@ typedef struct SelBaseTail {
     s32 handle_1740;
 } SelBaseTail;
 
+typedef struct SelBaseNeg6C78 {
+    u32 unk_0;
+} SelBaseNeg6C78;
+
 void fn_10_436C(void) {
     RaceSelect *s;
     u8 *base;
@@ -3054,7 +3058,7 @@ void fn_10_436C(void) {
     }
 
     if (lbl_1_bss_96A != 0x14 && ((SelBaseTail *)base)->handle_1740 != -1) {
-        fn_1_435C((void *)(*(u32 *)(base - 0x6c78)));
+        fn_1_435C((void *)((SelBaseNeg6C78 *)(base - 0x6c78))->unk_0);
         fn_1_426C(((SelBaseTail *)base)->handle_1740);
         ((SelBaseTail *)base)->handle_1740 = -1;
     }
@@ -4645,7 +4649,7 @@ void fn_10_7E84(void) {
     }
 
     if (((SelBaseTail *)base)->handle_1740 != -1) {
-        fn_1_435C((void *)(*(u32 *)(base - 0x6c78)));
+        fn_1_435C((void *)((SelBaseNeg6C78 *)(base - 0x6c78))->unk_0);
         fn_1_426C(((SelBaseTail *)base)->handle_1740);
         ((SelBaseTail *)base)->handle_1740 = -1;
     }
