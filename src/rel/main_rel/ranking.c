@@ -663,7 +663,12 @@ s32 fn_1_1555B0(s32 value) {
         return 0;
     }
 
-    *(u32 *)(state + 0x40) = value;
+    typedef struct {
+        u8 pad_0[0x40];
+        u32 course_id;
+    } Fn1555B0State;
+
+    ((Fn1555B0State *)state)->course_id = value;
     fn_1_12EF80(value, &index_0, &index_1);
     index = index_1 + index_0 * 6;
 
