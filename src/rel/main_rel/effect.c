@@ -3617,8 +3617,6 @@ void fn_1_5C83C(EffectObject *self) {
 /* fzgx:end fn_1_5C83C */
 
 /* fzgx:begin fn_1_5CA00 */
-#define FIELD(off) (*(f32 *)((u8 *)arg0 + (off)))
-
 static inline void load_car_matrix(EffectObject *car) {
  lbl_8006E0A4(&car->pos);
 }
@@ -3630,7 +3628,7 @@ static inline f32 draw_max(f32 a, f32 b) { a = (a > b) ? a : b; return a; }
 #define COLORS(R) { d.color[0]=(u8)CLAMP255(1.5*(u32)(R)); d.color[1]=(u8)CLAMP255(1.5*(u32)d.color[1]); d.color[2]=(u8)CLAMP255(1.5*(u32)d.color[2]); }
 
 void fn_1_5CA00(EffectObject *arg0) {
- u32 model;
+ void *model;
  u8 mode;
  u32 *draw_mtx;
  u8 i;
@@ -3641,30 +3639,30 @@ void fn_1_5CA00(EffectObject *arg0) {
  s16 ax,ay;
  f32 z,y,x,t;
  fn_1_862D4(arg0->id,&loc_C);
- model=*(u32 *)((u8 *)arg0+52);
- lbl_8006DC6C((u8 *)arg0+184);
+ model=arg0->model;
+ lbl_8006DC6C(arg0->mtx);
  x=*(f32 *)((u8 *)&loc_C); y=*(f32 *)((u8 *)&loc_C+4); z=*(f32 *)((u8 *)&loc_C+8);
  mtx_set_translate((void *)LC_BASE, x, y, z);
  lbl_8006E1B0(&arg0->pos,&loc_3C);
- lbl_8006E1B0((Vec3 *)((u8 *)arg0+148),&loc_30);
+ lbl_8006E1B0(&arg0->unk_94,&loc_30);
  lbl_8006DCA4();
  lbl_8006E1B0(&loc_3C,&loc_3C); lbl_8006E1B0(&loc_30,&loc_30);
  if (fn_1_6EC0(fn_1_5910()) && arg0->id==camera_get_mode()) mode=1;
  else if(fn_1_6EC0(fn_1_5910())) mode=2;
  else mode=3;
  memset(&d,0,64);
- scale=FIELD(40);
+ scale=arg0->scale;
  d.width=0.7071067690849304f*scale;
- d.color[0]=255.0f*FIELD(28);
- d.color[1]=255.0f*FIELD(32);
- d.color[2]=255.0f*FIELD(36);
+ d.color[0]=255.0f*arg0->color.x;
+ d.color[1]=255.0f*arg0->color.y;
+ d.color[2]=255.0f*arg0->color.z;
  d.color[3]=255;
  d.flags|=2;
  if(mode==1) COLORS(d.color[0]) else COLORS(d.color[0])
  zero=0.0f; half=0.5f;
  draw_mtx=d.mtx;
  for(i=mode;i!=0;i--) {
- t=FIELD(180);
+ t=arg0->unk_B4;
  switch(i) {
  case 4: loc_3C.x-=t;loc_3C.y+=t;loc_30.x-=t;loc_30.y+=t;break;
  case 3: t=2.0f*t;loc_3C.x+=t;loc_30.x+=t;break;
@@ -3686,14 +3684,13 @@ void fn_1_5CA00(EffectObject *arg0) {
  }
  lbl_8006DB74(draw_mtx);
  d.height=draw_max(length*half,d.width);
- fn_1_9F914(&d,(void *)model);
+ fn_1_9F914(&d,model);
  }
 }
 
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 #undef GAME_MAIN_REL_CAR_TYPES_H
 #undef GAME_VEC3_H
-#undef FIELD
 #undef CLAMP255
 #undef COLORS
 /* fzgx:end fn_1_5CA00 */
