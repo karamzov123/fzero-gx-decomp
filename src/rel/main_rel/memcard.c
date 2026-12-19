@@ -319,7 +319,7 @@ struct fn_1_AAEB0_Arg0 {
     u8 pad_1[0x4];
     u8 unk_5;
     u8 pad_6[0x1E];
-    u32 unk_24;
+    struct MemCardData *unk_24;
 };
 
 
@@ -846,7 +846,7 @@ typedef struct {
 /* fn_1_AC188 */
 struct fn_1_AC92C_Arg0 {
     u8 pad_0[0x24];
-    u32 unk_24;
+    struct MemCardData *unk_24;
     u8 pad_28[0x2];
     u8 unk_2A;
     u8 pad_2B[0x1];
@@ -893,7 +893,8 @@ typedef struct Fn1Aca00Target {
 
 /* fn_1_ACA00 */
 typedef struct MemCardData {
-    u8 pad0[4];
+    u8 pad0[2];
+    u16 unk_2;
     s32 value;
     u8 pad8[0x18];
 } MemCardData;
@@ -3856,7 +3857,7 @@ static void fn_1_AB4F4_pal(struct CardTask *a) {
 #endif
 
 void fn_1_AAEB0(struct fn_1_AAEB0_Arg0 *arg0) {
-    OSReport("%1d Wrong Submode.\nresult: %d\nsubmode:%s\n", arg0->unk_0, *(u32 *)(arg0->unk_24 + 4), lbl_1_data_3C58C[arg0->unk_5]);
+    OSReport("%1d Wrong Submode.\nresult: %d\nsubmode:%s\n", arg0->unk_0, arg0->unk_24->value, lbl_1_data_3C58C[arg0->unk_5]);
     OSPanic("memcard.c", MC_LINE(1322), "halt.\n");
 }
 
@@ -4734,14 +4735,14 @@ void fn_1_AC928(void) {
 }
 
 u32 fn_1_AC92C(struct fn_1_AC92C_Arg0 *arg0) {
-    u32 v0;
+    struct MemCardData *v0;
     arg0->unk_2C = 0;
     arg0->unk_2D = 0;
     arg0->unk_38 = 0.0f;
     arg0->unk_2A = (arg0->unk_2A | 2);
     v0 = arg0->unk_24;
-    *(u16 *)((u8 *)v0 + 2) = 300;
-    return v0;
+    v0->unk_2 = 300;
+    return (u32)v0;
 }
 
 void fn_1_AC960(struct MemcardObject *obj) {
@@ -4768,7 +4769,7 @@ void fn_1_ACA1C(fn_1_ACA1C_MemCardState *state) {
     state->data->value = CARDGetStatus(state->id, state->slot,
         (CARDStat *)((u8 *)state->data + 0x20));
     if (state->slot == 0x7e) {
-        *(u16 *)((u8 *)state->data + 2) = 0;
+        state->data->unk_2 = 0;
     }
 }
 
