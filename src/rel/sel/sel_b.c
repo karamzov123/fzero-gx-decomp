@@ -1849,13 +1849,12 @@ void SelModeDisp(void) {
 
 /* fzgx:begin fn_10_E45C */
 void fn_10_E45C(void) {
-    u8 *item;
+    RaceSelectCourse *item;
     s16 i;
     s16 index;
     s32 found;
 
-    item = ((u8 *)lbl_1_bss_8B3A0.courses) +
-        ((s32)lbl_1_bss_962 - 0xe) * 0x94;
+    item = &lbl_1_bss_8B3A0.courses[(s32)lbl_1_bss_962 - 0xe];
     fn_1_134AD4();
     fn_10_13ECC();
     fn_10_10C24();
@@ -1873,8 +1872,8 @@ void fn_10_E45C(void) {
             }
         }
 
-        index = *(s16 *)(item + 0x14);
-        if (*(s16 *)(item + index * 4) == 0 &&
+        index = item->unk_14;
+        if (item->unk_0[index].value == 0 &&
             fn_10_91E8() < 2 &&
             found == 1) {
             fn_1_13ABA8(0);
@@ -1924,7 +1923,7 @@ void fn_10_E45C(void) {
 /* Unknown retail object: .rodata 0x120..0x128, two zero words of a function the link stripped. No surviving reader. */
 static const u32 unknown_retail_rodata_120[2] = {0x00000000, 0x00000000};
 void fn_10_E600(void) {
-    u8 *item;
+    RaceSelectCourse *item;
     s32 selected;
     s16 kind;
     FontDrawPacket packet;
@@ -1935,8 +1934,8 @@ void fn_10_E600(void) {
     s32 angle;
     f32 wave;
     selected = 0;
-    item = ((u8 *)lbl_1_bss_8B3A0.courses) + (s16)(lbl_1_bss_962 - 14) * 0x94;
-    kind = *(s16 *)(item + *(s16 *)(item + 0x14) * 4);
+    item = &lbl_1_bss_8B3A0.courses[(s16)(lbl_1_bss_962 - 14)];
+    kind = item->unk_0[item->unk_14].value;
     if (kind == 9) selected = 1;
     else if (kind == 10) selected = 0;
     fn_1_13D02C();
