@@ -539,7 +539,7 @@ void fn_1_DD4DC(PhysObj *obj) {
 #include "game/vec3.h"
 
 
-#define FLAGS (*(u64 *)((u8 *)arg0 + 0x138))
+#define FLAGS (arg0->unk_138)
 #define F(off) (*(f32 *)((u8 *)arg0 + (off)))
 #define S(off) (*(s16 *)((u8 *)arg0 + (off)))
 #define MAX(a,b) ((a) > (b) ? (a) : (b))
@@ -1751,7 +1751,7 @@ s32 fn_1_E07B8(PhysObj *obj) {
         if (obj->unk_100[0] >= 0 &&
             fn_1_15578(&cur, &prev, &t, &hit, 5, &obj->unk_100[0],
                        ((Entry *)lbl_1_bss_3BE0->unk_C)[obj->unk_100[0]].unk_0, 0, 0, 0) != 0) {
-            if ((*(u32 *)((u8 *)p + 0x118) & 4) != 0) {
+            if ((((struct { u8 pad_0[0x118]; u32 unk_118; } *)p)->unk_118 & 4) != 0) {
                 slide(obj, (Vec3 *)&hit, 0.05000000074505806f * obj->unk_18);
             }
             ret = 1;
@@ -2389,7 +2389,7 @@ break;
 entry->flags |= 0x80000000;
 for (j = 0; j < 4; j++) {
 if (obj->unk_10[j] != -1) {
-*(u32 *)(((fn_1_E1E9C_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0)->unk_54 + (obj->unk_10[j] << 6)) |= 0x80000000;
+((fn_1_E1E9C_PhysEntry *)(((fn_1_E1E9C_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0)->unk_54 + (obj->unk_10[j] << 6)))->flags |= 0x80000000;
 }
 }
 }
@@ -2835,14 +2835,17 @@ static inline void phys_init_each_object(void) {
 /* course header +0xA4/+0xA8: the miscellaneous trigger list (0x24 each); counts the entries whose +0x20 top bit is set */
 static inline void fn_1_E3324_count_flagged_misc_triggers(void) {
     s16 i;
-    u8 *trigger;
+    struct MiscTrigger {
+        u8 pad_0[0x20];
+        u32 flags;
+    } *trigger;
     s16 n;
 
     n = lbl_1_bss_3BE0->unk_A4;
     lbl_1_bss_7AEB4 = i = 0;
-    trigger = (u8 *)lbl_1_bss_3BE0->unk_A8;
-    for (; i < n; i++, trigger += 0x24) {
-        if (*(u32 *)(trigger + 0x20) & 0x80000000) {
+    trigger = (struct MiscTrigger *)lbl_1_bss_3BE0->unk_A8;
+    for (; i < n; i++, trigger++) {
+        if (trigger->flags & 0x80000000) {
             lbl_1_bss_7AEB4++;
         }
     }
@@ -3607,12 +3610,12 @@ s16 fn_1_E5568(s16 id) {
 
 /* fzgx-tu: fn_1_E5724 */
 s16 fn_1_E5724(void *base) {
-    return *(s16 *)((char *)base + 0x8);
+    return ((PhysObj *)base)->unk_8;
 }
 
 /* fzgx-tu: fn_1_E572C */
 s16 fn_1_E572C(void *base) {
-    return *(s16 *)((char *)base + 0xA);
+    return ((PhysObj *)base)->unk_A;
 }
 
 /* fzgx-tu: fn_1_E5734 */
@@ -3640,7 +3643,7 @@ u8 *fn_1_E5750(u8 *self) {
 
 /* fzgx-tu: fn_1_E5758 */
 f32 fn_1_E5758(u8 *self) {
-    return *(f32 *)(self + 0x50);
+    return ((PhysObj *)self)->unk_50;
 }
 
 /* fzgx-tu: fn_1_E5760 */
@@ -3665,27 +3668,27 @@ s32 fn_1_E5770(struct fn_1_E5770_Arg0 *arg0, u32 arg1, u64 mask) {
 
 /* fzgx-tu: fn_1_E57A4 */
 f32 fn_1_E57A4(void *base) {
-    return *(f32 *)((char *)base + 0x18);
+    return ((PhysObj *)base)->unk_18;
 }
 
 /* fzgx-tu: fn_1_E57AC */
 f32 fn_1_E57AC(void *base) {
-    return *(f32 *)((char *)base + 0x1c);
+    return ((PhysObj *)base)->unk_1C;
 }
 
 /* fzgx-tu: fn_1_E57B4 */
 f32 fn_1_E57B4(void *base) {
-    return *(f32 *)((char *)base + 0x20);
+    return ((PhysObj *)base)->unk_20;
 }
 
 /* fzgx-tu: fn_1_E57BC */
 f32 fn_1_E57BC(void *base) {
-    return *(f32 *)((char *)base + 0x24);
+    return ((PhysObj *)base)->unk_24;
 }
 
 /* fzgx-tu: fn_1_E57C4 */
 u32 fn_1_E57C4(void *base) {
-    return *(u32 *)((char *)base + 0x148);
+    return ((PhysObj *)base)->unk_148;
 }
 
 /* fzgx-tu: fn_1_E57CC */
@@ -3705,17 +3708,17 @@ void * fn_1_E57DC(void *base) {
 
 /* fzgx-tu: fn_1_E57E4 */
 f32 fn_1_E57E4(void *base) {
-    return *(f32 *)((char *)base + 0x84);
+    return ((PhysObj *)base)->unk_84;
 }
 
 /* fzgx-tu: fn_1_E57EC */
 f32 fn_1_E57EC(void *base) {
-    return *(f32 *)((char *)base + 0x28);
+    return ((PhysObj *)base)->unk_28;
 }
 
 /* fzgx-tu: fn_1_E57F4 */
 void fn_1_E57F4(void *base, f32 value) {
-    *(f32 *)((char *)base + 0x4) = value;
+    ((PhysObj *)base)->unk_4 = value;
 }
 
 /* fzgx-tu: fn_1_E57FC */
@@ -3792,18 +3795,18 @@ void fn_1_E594C(struct fn_1_E594C_Arg0 *obj, u64 mask) {
 
 /* fzgx-tu: fn_1_E5970 */
 void fn_1_E5970(void *base, f32 value) {
-    *(f32 *)((char *)base + 0x18) = value;
+    ((PhysObj *)base)->unk_18 = value;
 }
 
 /* fzgx-tu: fn_1_E5978 */
 void fn_1_E5978(void *base, f32 value) {
-    *(f32 *)((char *)base + 0x1c) = value;
+    ((PhysObj *)base)->unk_1C = value;
 }
 
 /* fzgx-tu: fn_1_E5980 */
 // fn_1_E5980: Store float value at offset 0x20 in base pointer
 void fn_1_E5980(void *base, f32 value) {
-    *(f32 *)((char *)base + 0x20) = value;
+    ((PhysObj *)base)->unk_20 = value;
 }
 
 /* fzgx-tu: fn_1_E5988 */
@@ -3850,7 +3853,7 @@ void fn_1_E5A94(void *base, void *value) {
 
 /* fzgx-tu: fn_1_E5AD8 */
 void fn_1_E5AD8(void *base, f32 value) {
-    *(f32 *)((char *)base + 0x28) = value;
+    ((PhysObj *)base)->unk_28 = value;
 }
 
 /* fzgx-tu: fn_1_E5AE0 */
@@ -4940,7 +4943,7 @@ delta.y=0.0f;
 mathutil_mtxA_rotate_x(0x4000);
 f=E8938_lensq(&delta);
 if((2.0f+size)*(2.0f+size)>=f) {
-if(*(s16 *)((u8 *)game_camera_get()+0xa4)==0) continue;
+if(((struct { u8 pad_0[0xa4]; s16 unk_a4; } *)game_camera_get())->unk_a4==0) continue;
 fn_80008BA8(&facing,&v2->field1bc,12);
 fn_8006E978( (f32 *)(void *)(quat), (Vec3 *)(void *)(&base), (Vec3 *)(void *)(&facing));
 mathutil_mtxA_from_quat(quat);
