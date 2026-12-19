@@ -7771,18 +7771,26 @@ static inline f32 pool_pad(u32 sel) {
     return 0.0f;
 }
 
+typedef struct Fn167E94Obj {
+    u8 pad_00[0x10];
+    s32 timer;
+    u8 pad_14[0xAE - 0x14];
+    u16 unk_AE;
+} Fn167E94Obj;
+
 void fn_1_67E94(u8 *object) {
+    Fn167E94Obj *obj = (Fn167E94Obj *)object;
     u32 value;
 
-    if (*(s32 *)(object + 0x10) == 0) {
+    if (obj->timer == 0) {
         value = lbl_1_data_1D628 * 0x41c64e6d + 0x3039;
         lbl_1_data_1D628 = value;
-        *(s32 *)(object + 0x10) = (s32)(60.0f *
+        obj->timer = (s32)(60.0f *
             (0.2f + ((value & 0x7fff8000) >> 16) / 32767.0f));
     } else {
         pool_pad(value);
     }
-    *(u16 *)(object + 0xae) = 0;
+    obj->unk_AE = 0;
 }
 /* fzgx:end fn_1_67E94 */
 
