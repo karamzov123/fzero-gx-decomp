@@ -4864,13 +4864,20 @@ static inline f32 beam_orient(EffectObject *effect, Vec3 *startArg, Vec3 *endArg
     return len;
 }
 
-static inline void *beam_model(const char *name)
+typedef struct {
+    u8 pad_0[0x8];
+    Vec3 unk_8;
+    u8 pad_14[0x10];
+    void *unk_24;
+} EffectModel;
+
+static inline EffectModel *beam_model(const char *name)
 {
     void **res = fn_1_9CE1C(name, 1);
     if (res == NULL) {
         fn_1_A8E78("nodeNULL");
     }
-    return *res;
+    return (EffectModel *)*res;
 }
 
 
@@ -4881,7 +4888,7 @@ void fn_1_6028C(EffectObject *effect)
     Vec3 start;
     Vec3 delta;
     const char *name;
-    void *model;
+    EffectModel *model;
     f32 scale;
     f32 alpha;
 
@@ -4929,7 +4936,7 @@ void fn_1_6028C(EffectObject *effect)
         }
     }
     model = beam_model(name);
-    fn_80073778(*(void **)((u8 *)model + 0x24), 0);
+    fn_80073778(model->unk_24, 0);
     scale = beam_orient(effect, &start, &end);
     fn_1_56000(1, 3, 0);
     scale = 0.01 * (1.86f * (effect->scale * scale));
@@ -4951,7 +4958,7 @@ void fn_1_6028C(EffectObject *effect)
         name = "LIG_EFF_THUNDER_C2";
     }
     model = beam_model(name);
-    fn_80073778(*(void **)((u8 *)model + 0x24), 0);
+    fn_80073778(model->unk_24, 0);
     beam_orient(effect, &start, &end);
     fn_1_56000(1, 3, 0);
     lbl_8006E14C(effect->scale);
@@ -6257,7 +6264,7 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
     EffectObject *v0;
     u32 v35;
     u32 v1;
-    u8 *v42;
+    EffectModel *v42;
     f64 v18;
     f32 (*v19)[4];
     f32 v20, v21, v24;
@@ -6366,7 +6373,7 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
         v48 = v30 * v0->unk_B4;
         v41 = v35 / v0->unk_14;
         v50 = v48 * (v31 - v41);
-        v42 = (u8 *)EFFECT_MODEL(EFFECT_MODEL_14);
+        v42 = (EffectModel *)EFFECT_MODEL(EFFECT_MODEL_14);
         v37 = lbl_1_data_1D628 * v33 + 12345;
         v49 = (v37 >> 16) & 0x7FFF;
         lbl_1_data_1D628 = v37;
@@ -6396,7 +6403,7 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
         fn_80074918(1, 3, 0);
         fn_800720B0(0);
         fn_800728A8(1, 4, 1, 0);
-        fn_80073778(*(void **)(v42 + 36), 0);
+        fn_80073778(v42->unk_24, 0);
         memset(&loc_38, 0, 24);
         v57 = v55 * v0->color.x;
         v58 = v55 * v0->color.y;
@@ -6411,7 +6418,7 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
         loc_14 = *(Vec3 *)v52;
         lbl_8006D7B0();
         mathutil_mtxA_set_translate((Vec3 *)&loc_14);
-        if (fn_1_54E34((void *)(v42 + 8), v54) != 0) {
+        if (fn_1_54E34((void *)&v42->unk_8, v54) != 0) {
             f32 x = loc_14.x;
             f32 y = loc_14.y;
             f32 z = loc_14.z;
@@ -6421,7 +6428,7 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
                 lbl_8006D848((v61 - v54) / v61);
                 lbl_8006DFC4(&loc_50);
             }
-            loc_38.unk_0 = *(Vec3 *)(v42 + 8);
+            loc_38.unk_0 = v42->unk_8;
             loc_38.unk_C = 0.7071067690849304f * v54;
             loc_38.unk_10 = 0;
             fn_1_9EA94(&loc_38);
