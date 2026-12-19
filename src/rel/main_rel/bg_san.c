@@ -1458,20 +1458,19 @@ void fn_1_D9D8C(fn_1_D9D8C_State *state, void *model, s32 index) {
 struct VertexLocal { u8 pad[12]; Vec3 normal; u8 rest[40]; };
 void fn_1_DA3A0(void *arg0) {
  u32 v0;
- s32 v1;
+ struct VertexLocal *v1;
  u32 v2;
  u8 *v3;
  u8 *v16;
  u32 v17;
  s32 v18;
- s32 v19;
  Vec3 loc_20;
  Vec3 loc_14;
  Vec3 loc_8;
  if (arg0 != 0) {
   v0 = *(u32 *)((u8 *)arg0 + 4);
   if (v0 != 0) {
-   v1 = (s32)fn_80077B14((void *)v0);
+   v1 = (struct VertexLocal *)fn_80077B14((void *)v0);
    v2 = 0;
    v3 = (u8 *)(*(u32 *)((u8 *)arg0 + 20) + 2108);
    while (v2 < (*(u32 *)((u8 *)arg0 + 12) - 31)) {
@@ -1510,8 +1509,7 @@ void fn_1_DA3A0(void *arg0) {
      v18 = *(u16 *)(v16 + 4);
      v16 += 2;
      v17++;
-     v19 = v1 + ((v18 << 6) + 12);
-     ((struct VertexLocal *)v1)[v18].normal = loc_8;
+     v1[v18].normal = loc_8;
     }
     v2++;
     v3 += 68;
