@@ -307,8 +307,8 @@ void fn_12_1F61C(MPVMCContext *context) {
             right2 = ((const u32 *)reference1)[2];
             left3 = ((const u32 *)reference0)[3];
             right3 = ((const u32 *)reference1)[3];
-            tail0 = *(const u16 *)(reference0 + 16);
-            tail1 = *(const u16 *)(reference1 + 16);
+            tail0 = ((const u16 *)reference0)[8];
+            tail1 = ((const u16 *)reference1)[8];
             left0 = ((const u32 *)reference0)[0];
             reference0 += stride;
             right0 = ((const u32 *)reference1)[0];
