@@ -72,8 +72,7 @@ typedef struct {
 typedef unsigned short u16;
 typedef struct GhostHeader {
     u8 unk_0;
-    u8 pad_1[0x7];
-    char unk_8[0x10];
+    u8 pad_1[0x17];
     u16 unk_18;
     u8 pad_1A[0xA];
     u8 unk_24;
@@ -95,16 +94,10 @@ u8 pad0[0x324];
 s32 handle;
 } GhostObject;
 typedef struct {
-    u8 pad_0[0x1D8];
-    union {
-        u32 unk_1D8[3];
-        struct {
-            u8 pad_1D8[0x8];
-            u8 unk_1E0;
-            u8 unk_1E1;
-            u16 unk_1E2;
-        };
-    };
+    u8 pad_0[0x1E0];
+    u8 unk_1E0;
+    u8 unk_1E1;
+    u16 unk_1E2;
 } Rec3F0;
 typedef struct {
 u8 pad0[0x1e0];
@@ -1406,9 +1399,9 @@ void fn_1_EA314(s32 arg) {
                     if (lbl_1_bss_7C834[slot2] == NULL) {
                         lbl_1_bss_7C834[slot2] = fn_1_4630(__OSCurrHeap, 16040, "ghost.c", GHOST_LINE(1189));
                     }
-                    ((GhostHeader *)lbl_1_bss_7C834[slot2])->unk_24 = rec->unk_1E0;
-                    ((GhostHeader *)lbl_1_bss_7C834[slot2])->unk_25 = rec->unk_1E1;
-                    ((GhostHeader *)lbl_1_bss_7C834[slot2])->unk_26 = rec->unk_1E2;
+                    lbl_1_bss_7C834[slot2][0x24] = rec->unk_1E0;
+                    lbl_1_bss_7C834[slot2][0x25] = rec->unk_1E1;
+                    *(u16 *)(lbl_1_bss_7C834[slot2] + 0x26) = rec->unk_1E2;
                     lbl_1_bss_7B1A0 = 1;
                     lbl_1_bss_7C8CE++;
                     fn_1_F0168();
@@ -2034,7 +2027,7 @@ void fn_1_EB8F4(void)
     s32 cursor;
     f32 t;
     f64 pulse;
-    GhostSlot *entry;
+    u8 *entry;
 
     panelColor = (GXColor){0xFF, 0xFF, 0xFF, 0xFF};
     if (fn_1_B7C00()) return;
@@ -2273,18 +2266,18 @@ void fn_1_EB8F4(void)
                             ghostOffColor = (GXColor){0xC0, 0xC0, 0xC0, 0x00};
                             fn_1_49514(&ghostOffColor);
                         }
-                        entry = &lbl_1_bss_7B1AC[index];
-                        if ((entry - 1)->init.unk_3) {
+                        entry = (u8 *)&lbl_1_bss_7B1AC[index];
+                        if (entry[-0x25]) {
                             fn_1_496FC(425.0f, (row + 92));
-                            if ((entry - 1)->init.unk_0 >= 0x29 && (entry - 1)->init.unk_0 < 0x3a)
+                            if (entry[-0x28] >= 0x29 && entry[-0x28] < 0x3a)
                                 fn_1_4AE0C("%s", lbl_1_data_3E4A4[lbl_801A66B4]);
                             else
-                                fn_1_4AE0C("%s", fn_1_7F49C((entry - 1)->init.unk_0, (s16)lbl_801A66B4, name));
+                                fn_1_4AE0C("%s", fn_1_7F49C(entry[-0x28], (s16)lbl_801A66B4, name));
 #if VERSION != VERSION_JPN
                             fn_1_4966C(-2.0f, 0.0f);
 #endif
                             fn_1_496FC(496.0f, (row + 105));
-                            fn_1_4AE0C("%02d:%02d:%03d", (entry - 1)->time.unk_24, (entry - 1)->time.unk_25, (entry - 1)->time.unk_26);
+                            fn_1_4AE0C("%02d:%02d:%03d", entry[-4], entry[-3], *(u16 *)(entry-2));
                             shown++;
                             row += 35;
                         }
@@ -3928,7 +3921,7 @@ void fn_1_EF5E0(void) {
     f32 a;
     u8 b;
     s16 value;
-    Rec3F0 *record;
+    u8 *record;
     MachineRecord *records;
     void *buffer;
 
@@ -3944,7 +3937,7 @@ void fn_1_EF5E0(void) {
         lbl_1_bss_7B1AC[0].init.unk_0 = value;
         lbl_1_bss_7B1AC[0].init.unk_1 = lbl_1_bss_7C860[0];
         lbl_1_bss_7B1AC[0].init.unk_18 = lbl_1_bss_7C9A0;
-        lbl_1_bss_7B1AC[0].init.unk_1C = *(Fn1EF5E0Words *)record->unk_1D8;
+        lbl_1_bss_7B1AC[0].init.unk_1C = *(Fn1EF5E0Words *)(record + 0x1D8);
         lbl_1_bss_7B1AC[0].init.unk_8 = 0x46;
         lbl_1_bss_7B1AC[0].init.unk_9 = 0x5A;
         lbl_1_bss_7B1AC[0].init.unk_A = 0;
@@ -5642,7 +5635,7 @@ static inline void fn_1_F1A24_read(void *buf, u32 addr, u32 len) {
 void fn_1_F1A24(void) {
     u8 **entry;
     u32 addr;
-    GhostHeader *buffer;
+    u8 *buffer;
     u32 i;
 
     entry = lbl_1_bss_7C834;
@@ -5654,10 +5647,10 @@ void fn_1_F1A24(void) {
         }
         *entry = fn_1_4630(__OSCurrHeap, 0x3ec0, "ghost.c", GHOST_LINE(0x12a9));
         fn_1_F1A24_read(*entry, addr, 0x3ec0);
-        buffer = (GhostHeader *)*entry;
-        OSReport("car_type1: %d\n", buffer->unk_0);
-        OSReport("name1: %s\n", buffer->unk_8);
-        OSReport("frame1: %d\n", buffer->unk_18);
+        buffer = *entry;
+        OSReport("car_type1: %d\n", *buffer);
+        OSReport("name1: %s\n", buffer + 8);
+        OSReport("frame1: %d\n", *(u16 *)(buffer + 0x18));
         entry++;
         addr += 0x3ec0;
         i++;
@@ -5681,18 +5674,18 @@ u8 fn_1_F1B84(void) {
 u32 fn_1_F1B94(void) {
 f32 a;
 u8 b;
-Rec3F0 *rec;
+u8 *rec;
 u32 result;
-GhostHeader *cur;
+u8 *cur;
 u32 t0;
 u32 t1;
 if (lbl_1_bss_960 == 9) {
 if (lbl_1_bss_7C848 >= 0) {
 rec = fn_1_3F0D8(0, &a, &b);
-cur = (GhostHeader *)lbl_1_bss_7C834[0];
+cur = *(u8 **)(u8 *)lbl_1_bss_7C834;
 result = 1;
-t0 = rec->unk_1E0 * 60000 + rec->unk_1E1 * 1000 + rec->unk_1E2;
-t1 = cur->unk_24 * 60000 + cur->unk_25 * 1000 + cur->unk_26;
+t0 = rec[0x1e0] * 60000 + rec[0x1e1] * 1000 + *(u16 *)(rec + 0x1e2);
+t1 = cur[0x24] * 60000 + cur[0x25] * 1000 + *(u16 *)(cur + 0x26);
 if (t0 >= t1) {
 result = 3;
 }
