@@ -481,7 +481,8 @@ typedef struct {
 typedef struct {
     u8 pad_00[4];
     u32 unk_04;
-    u8 pad_08[4];
+    u8 unk_08;
+    u8 pad_09[3];
 } Fn1_103264_Entry;
 
 void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
@@ -945,7 +946,7 @@ void fn_1_103FCC(void *arg0) {
     u32 v16;
     s32 v19;
     u32 v20;
-    u32 v21;
+    Fn1_103264_Entry *v21;
     f32 v22;
     f32 v23;
     f32 v24;
@@ -1031,13 +1032,13 @@ void fn_1_103FCC(void *arg0) {
         v16 = *(u32 *)(v13 + 8);
         v18 = (f32 *)(v0 + t0 * 80 + 964);
         v20 = (u32)v18;
-        v21 = v16;
+        v21 = (Fn1_103264_Entry *)v16;
         for (v19 = ((f32 *)((u8 *)v0 + 1300))[t0]; v19 > 0; v19--) {
-            if (*(u32 *)(v21 + 4) > t11) {
+            if (v21->unk_04 > t11) {
                 v22 = *(f32 *)v20;
                 v8 = 0.5f;
                 *(f32 *)v20 = v22 + v8 * (((f32 *)((u8 *)v0 + 1284))[t0] - v22);
-            } else if (*(u8 *)(v21 + 8) == 255) {
+            } else if (v21->unk_08 == 255) {
                 v23 = *(f32 *)v20;
                 v8 = 0.5f;
                 *(f32 *)v20 = v23 + v8 * (-0.1f - v23);
@@ -1047,7 +1048,7 @@ void fn_1_103FCC(void *arg0) {
                 *(f32 *)v20 = v24 + v8 * (-0.1f - v24);
             }
             v20 += 4;
-            v21 += 12;
+            v21++;
         }
         v25 = v0 + t0 * 240 + 1316;
         v26 = v0 + t0 * 240 + 4;
