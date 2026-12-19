@@ -2744,8 +2744,13 @@ void fn_1_CD36C(s32 arg0, s32 arg1, s32 arg2) {
 
 /* fzgx:begin fn_1_CD51C */
 void fn_1_CD51C(int object) {
+    typedef struct {
+        u8 pad_00[0x10C];
+        s32 unk_10C;
+        s32 unk_110;
+    } Fn1Cd51cActor;
     u32 index;
-    void *actor;
+    Fn1Cd51cActor *actor;
     Fn1Cd51cObject *state;
     f32 factor;
 
@@ -2754,14 +2759,14 @@ void fn_1_CD51C(int object) {
         return;
     }
 
-    actor = fn_1_8627C(object);
+    actor = (Fn1Cd51cActor *)fn_1_8627C(object);
     if (actor == 0) {
         return;
     }
-    if (*(s32 *)((u8 *)actor + 0x10c) == 0) {
+    if (actor->unk_10C == 0) {
         return;
     }
-    if (*(s32 *)((u8 *)actor + 0x110) == 0) {
+    if (actor->unk_110 == 0) {
         return;
     }
 
