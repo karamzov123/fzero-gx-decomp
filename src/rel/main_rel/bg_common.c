@@ -979,12 +979,12 @@ void fn_1_103FCC(void *arg0) {
     f32 loc_C;
     f32 loc_8;
     s32 t11;
-    u32 v64;
+    BgModelHeader *v64;
     s32 v54;
     s32 v51;
     Fn1_103FCC_Obj *v1;
     s32 v65;
-    u32 v49;
+    BgModelHeader *v49;
     BgModelHeader *v3;
     s32 v50;
     f32 v57;
@@ -1104,7 +1104,7 @@ void fn_1_103FCC(void *arg0) {
         fn_1_56000(1, 3, 0);
         v8 = 8192.0f;
         v48 = 24576.0f;
-        v49 = *(u32 *)(v0 + 3284);
+        v49 = *(BgModelHeader **)(v0 + 3284);
         v50 = (v48 + v8 * (0.7f * v14 + v15));
         lbl_8006DAEC();
         v51 = ((f32 *)((u8 *)v0 + 1300))[t0];
@@ -1120,7 +1120,7 @@ void fn_1_103FCC(void *arg0) {
                 fn_1_5621C(v8, v8, v8, 1.0f);
                 v60 = 0.2f;
                 v61 = v60 * (1.0f + v57);
-                v8 = (v6 * (v61 * -loc_18.z)) / (*(f32 *)(v49 + 20) * v36);
+                v8 = (v6 * (v61 * -loc_18.z)) / (v49->unk_14 * v36);
                 lbl_8006E14C(v8);
                 fn_80072B7C(0);
                 fn_80072558();
@@ -1140,7 +1140,7 @@ void fn_1_103FCC(void *arg0) {
         v8 = 0.5f * v15;
         v62 = 4096.0f;
         v63 = 24576.0f;
-        v64 = *(u32 *)(v0 + 3284);
+        v64 = *(BgModelHeader **)(v0 + 3284);
         v65 = (v63 + v62 * (v14 + v8));
         if (v44 > 0.0f) {
             fn_1_56000(1, 3, 0);
@@ -1152,7 +1152,7 @@ void fn_1_103FCC(void *arg0) {
             v67 = 4.0f;
             v8 = v67 * -loc_18.z;
             v8 *= v6;
-            v8 /= (*(f32 *)(v64 + 20) * v36);
+            v8 /= (v64->unk_14 * v36);
             lbl_8006E14C(v8);
             fn_80072B7C(0);
             fn_80072558();
