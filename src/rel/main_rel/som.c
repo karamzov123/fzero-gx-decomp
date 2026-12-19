@@ -271,11 +271,20 @@ u32 *fn_1_1304C(SomSource *source, void *image) {
     long i;
     u8 c;
 
+    typedef struct {
+        u8 pad_00[0x2328];
+        u32 unk_2328;
+        u32 unk_232C;
+        u8 pad_2330[0x88];
+        u8 unk_23B8;
+    } SomState;
+    SomState *som_state = (SomState *)lbl_1_bss_1800;
+
     dst = source->dst;
     callback = source->callback;
-    *(u32 *)(lbl_1_bss_1800 + 0x2328) = 0;
-    *(u32 *)(lbl_1_bss_1800 + 0x232c) = 0;
-    lbl_1_bss_1800[0x23b8] = 0;
+    som_state->unk_2328 = 0;
+    som_state->unk_232C = 0;
+    som_state->unk_23B8 = 0;
     if (image != 0) {
         fn_80008BA8(file, image, 0x5c);
     } else if (fn_1_45730(source, file) == 0) {
