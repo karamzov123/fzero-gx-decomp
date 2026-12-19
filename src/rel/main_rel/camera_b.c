@@ -1111,7 +1111,7 @@ f32 fn_1_A888(void *arg0) {
     if (ent == 0) {
         return 0.0f;
     }
-    flag = (((*(u32 *)((u8 *)ent + 0x7C)) >> 24) & 1);
+    flag = ((ent->flags >> 24) & 1);
     fn_1_862D4(self->id, &pos);
     fn_1_8636C(self->id, &big);
     lbl_8006DC6C(&big);
