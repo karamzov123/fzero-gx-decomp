@@ -847,6 +847,7 @@ static void bg_win_banner_open(FontDrawPacket *packet, u8 time) {
 }
 
 void fn_1_15E7F4(void *arg0, s32 arg1) {
+    BgWinPlayer *player = (BgWinPlayer *)arg0;
     f32 v0;
     f32 v1;
     f32 v3;
@@ -874,9 +875,9 @@ void fn_1_15E7F4(void *arg0, s32 arg1) {
     f32 v25;
     f32 offset;
     FontDrawPacket loc_58;
-    if (*((u8 *)arg0 + 2) == 255) {
+    if (player->unk_2 == 255) {
         if (fn_1_3F864() != 0) sound_se_play(0xA9061700);
-        *(u8 *)((u8 *)arg0 + 2) = 120;
+        player->unk_2 = 120;
     }
     loc_58 = lbl_1_rodata_26F8;
     loc_58.image = 0x941A;
@@ -891,7 +892,7 @@ void fn_1_15E7F4(void *arg0, s32 arg1) {
     loc_58.scale_y = v3;
     loc_58.unk_54 = (f32)arg1;
     loc_58.vertex_callback = (FontVertexCallback)fn_1_15C4EC;
-    if (*((u8 *)arg0 + 2) > 110) {
+    if (player->unk_2 > 110) {
         u32 colors[4] = {15, 7, 13, 5};
         f32 uvs[16] = {0.0f, 0.0f, 0.5f, 0.5f, 0.0f, 0.5f, 0.5f, 1.0f, 0.5f, 0.0f, 1.0f, 0.5f, 0.5f, 0.5f, 1.0f, 1.0f};
 
@@ -912,7 +913,7 @@ void fn_1_15E7F4(void *arg0, s32 arg1) {
             loc_58.u1 = v16[2];
             loc_58.v1 = v16[3];
             loc_58.flags = v5 | 0x4000000;
-            v19 = (1.0f) - (120 - *((u8 *)arg0 + 2)) / (10.0f);
+            v19 = (1.0f) - (120 - player->unk_2) / (10.0f);
             v20 = (40.0f) * v19;
             offset = (350.0f) * v19;
             if (v14 & 1) v20 = -v20;
@@ -925,8 +926,8 @@ void fn_1_15E7F4(void *arg0, s32 arg1) {
         }
 }
     } else {
-        if (*((u8 *)arg0 + 2) < 16) {
-            v4 = lbl_8006D188((s16)((16 - *((u8 *)arg0 + 2)) << 11));
+        if (player->unk_2 < 16) {
+            v4 = lbl_8006D188((s16)((16 - player->unk_2) << 11));
             v21 = (1.0f);
             v4 = (1.39999998f) * v4;
             if (v4 > v21) v4 = v21;
@@ -935,7 +936,7 @@ void fn_1_15E7F4(void *arg0, s32 arg1) {
             loc_58.color_add.g = v22;
             loc_58.color_add.r = v22;
         }
-        v5_2 = *((u8 *)arg0 + 2);
+        v5_2 = player->unk_2;
         if (v5_2 < 10) {
             v23 = (1.0f);
             v24 = v5_2 / (10.0f);
