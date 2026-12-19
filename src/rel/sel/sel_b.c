@@ -1483,8 +1483,8 @@ void fn_10_D044(void) {
     loc_8.alpha = v16;
     fn_1_51678(&loc_8, loc_8.image, 0, (s16)(v27 * 40), (s16)fn_1_48690(loc_8.image), 40);
     fn_1_4F734(&loc_8);
-    v35 = *(s16 *)((u8 *)p_lbl_1_bss_8B3A0 + 4);
-    if ((s32)v34 == (s32)(*(s16 *)((u8 *)p_lbl_1_bss_8B3A0 + 4) - 1)) {
+    v35 = p_lbl_1_bss_8B3A0->unk_4;
+    if ((s32)v34 == (s32)(p_lbl_1_bss_8B3A0->unk_4 - 1)) {
     loc_8 = lbl_1_rodata_26F8;
     loc_8.image = SEL_ICON(0xA127);
     loc_8.flags = 10;
@@ -4889,11 +4889,9 @@ void fn_10_1615C(RaceSelect *arg0, s32 arg1) {
                  * how F-Zero AX has them (disc GFZJ8P Rev C, fzD.sel.rel, 0x9001b1a0). The numbers are GX's. */
                 s32 cursorX = loc_8 * 82 + 113;
                 s32 cursorY = 329;
-                u8 *entry;
                 static const GXColor cursorColor = {0xFF, 0x00, 0xFF, 0x00};
 
-                entry = (u8 *)arg0 + arg0->port * 4;
-                if (*(s32 *)(entry + 0x100) == 6 && *(s32 *)(entry + 0x110) != 0) {
+                if (arg0->unk_100[arg0->port] == 6 && arg0->unk_110[arg0->port] != 0) {
                     fade = 1.0f;
                 } else {
                     fade = 0.75 + 0.25 * lbl_8006D188((s32)(65536.0f * (lbl_801A66A0 % 60) / 60.0f));
