@@ -138,10 +138,20 @@ extern void fn_1_9E5B8(void *);
 
 /* the two models registered through fn_1_106DB4 (cases 3 and 4) */
 typedef struct {
+    f32 x;
+    f32 y;
+} BgCommonScale;
+
+typedef struct {
+    u8 pad_0[0x4];
+    BgCommonScale *scale;
+} BgCommonModelASub;
+
+typedef struct {
     u8 pad_0[0x8];
     u32 unk_8;
     u8 pad_C[0x28];
-    u32 unk_34;
+    BgCommonModelASub *unk_34;
 } BgCommonModelA;
 
 typedef struct {
@@ -1596,12 +1606,17 @@ extern u32 fn_1_86244(void);
 extern u8 fn_1_3F114(void);
 extern void *fn_1_8627C(s32);
 
+typedef struct Fn10576CTarget {
+    u8 pad_000[0x11C];
+    s32 unk_11C;
+} Fn10576CTarget;
+
 void fn_1_10576C(void) {
     BgCommonModelB *v22;
     BgCommonModels *p_lbl_1_bss_854B8;
     BgCommonModelA *v1;
     s32 v0;
-    void *v7;
+    Fn10576CTarget *v7;
     u32 v8;
     u32 v9;
     s32 v5;
@@ -1621,29 +1636,29 @@ void fn_1_10576C(void) {
     if (v1 != 0) {
         if (fn_1_3F0C8() == 39) {
             v2 = 0.21f;
-            *(f32 *)*(u32 *)((u8 *)v1->unk_34 + 4) = v2;
-            *(f32 *)((u8 *)*(u32 *)((u8 *)v1->unk_34 + 4) + 4) = v2;
+            v1->unk_34->scale->x = v2;
+            v1->unk_34->scale->y = v2;
         } else {
             v3 = 0.25f;
-            *(f32 *)*(u32 *)((u8 *)v1->unk_34 + 4) = v3;
-            *(f32 *)((u8 *)*(u32 *)((u8 *)v1->unk_34 + 4) + 4) = v3;
+            v1->unk_34->scale->x = v3;
+            v1->unk_34->scale->y = v3;
         }
     }
 #if VERSION == VERSION_JPN
     /* GFZJ01 has no fn_1_86244 gate and no null check on the result. */
     if (v0 == -1 || v0 < 0) return;
-    v7 = fn_1_8627C(v0);
+    v7 = (Fn10576CTarget *)fn_1_8627C(v0);
 #else
     if (fn_1_86244() == 0) return;
     if (v0 == -1 || v0 < 0) v0 = 0;
-    v7 = fn_1_8627C(v0);
+    v7 = (Fn10576CTarget *)fn_1_8627C(v0);
     if (v7 == 0) return;
 #endif
     v1 = p_lbl_1_bss_854B8->unk_4;
     if (v1 != 0) {
         v8 = *(u32 *)((u8 *)*(u32 *)(v1->unk_8 + 8) + 8);
         v9 = v8 + 64;
-        if (fn_1_3F114() - 1 <= *(s32 *)((u8 *)v7 + 284) && fn_1_3F114() != 0)
+        if (fn_1_3F114() - 1 <= v7->unk_11C && fn_1_3F114() != 0)
             v10 = (u32)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[12].model;
         else
             v10 = (u32)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[11].model;
@@ -1664,9 +1679,9 @@ void fn_1_10576C(void) {
             loc_8 = table;
         }
         if (fn_1_3F114() >= 1) {
-            if ((fn_1_3F114() - *(s32 *)((u8 *)v7 + 284) - 1) < 0) v21 = 0;
-            else if ((u32)(fn_1_3F114() - *(s32 *)((u8 *)v7 + 284) - 1) > 9) v21 = 9;
-            else v21 = fn_1_3F114() - *(s32 *)((u8 *)v7 + 284) - 1;
+            if ((fn_1_3F114() - v7->unk_11C - 1) < 0) v21 = 0;
+            else if ((u32)(fn_1_3F114() - v7->unk_11C - 1) > 9) v21 = 9;
+            else v21 = fn_1_3F114() - v7->unk_11C - 1;
             v21 = loc_8.a[v21];
         } else v21 = loc_8.a[9];
         v10 = (u32)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[v21].model;
@@ -1680,7 +1695,7 @@ void fn_1_10576C(void) {
     }
     v22 = lbl_1_bss_854B8.unk_8;
     if (v22 != 0 && (v22->unk_0 & 0x80000000) == 0) {
-        if (*(s32 *)((u8 *)v7 + 284) == 0 || (u32)fn_1_58C4() != 1) v22->unk_0 |= 0x80000000;
+        if (v7->unk_11C == 0 || (u32)fn_1_58C4() != 1) v22->unk_0 |= 0x80000000;
         if (lbl_1_bss_854B8.unk_C <= 22) v22->unk_18 = 16384;
         else if (lbl_1_bss_854B8.unk_C <= 60) v22->unk_18 = ((60 - lbl_1_bss_854B8.unk_C) << 14) / 38;
         else v22->unk_18 = 0;
@@ -1904,7 +1919,15 @@ static inline u32 entries_per_view(void) {
     return limit;
 }
 
+typedef struct Fn106084State {
+    u8 pad_0000[0xC000];
+    u32 count;
+    u8 col1[4];
+    u8 col2[4];
+} Fn106084State;
+
 void fn_1_106084(u8 *base, s32 index, f32 t, f32 num, f32 den) {
+    Fn106084State *state = (Fn106084State *)base;
     s32 dist_test;
     u8 *other;
     Vec3 pos;
@@ -1925,18 +1948,18 @@ void fn_1_106084(u8 *base, s32 index, f32 t, f32 num, f32 den) {
     u32 col2;
 
     if ((s32)fn_1_58C4() <= 2) {
-        *(u32 *)(base + 0xC000) = entries_per_view();
-        base[0xC004] = base[0xC005] = base[0xC006] = 32.0f * t + 96.0f * (1.0f - t);
-        base[0xC007] = (48.0f * t) + 160.0f * (1.0f - t);
-        base[0xC008] = base[0xC009] = base[0xC00A] = 64.0f * t + 128.0f * (1.0f - t);
-        base[0xC00B] = (48.0f * t) + 192.0f * (1.0f - t);
+        state->count = entries_per_view();
+        state->col1[0] = state->col1[1] = state->col1[2] = 32.0f * t + 96.0f * (1.0f - t);
+        state->col1[3] = (48.0f * t) + 160.0f * (1.0f - t);
+        state->col2[0] = state->col2[1] = state->col2[2] = 64.0f * t + 128.0f * (1.0f - t);
+        state->col2[3] = (48.0f * t) + 192.0f * (1.0f - t);
         fn_1_105BD8_body(index, &pos, &up, &dir, &side);
         fn_1_6898(index, &target);
         psvec_sub(&pos, &target, &delta);
         s = 0.5f + 0.25f * num / den;
         lbl_8006DCA4();
-        start = index * *(s32 *)(base + 0xC000);
-        end = start + *(s32 *)(base + 0xC000);
+        start = index * (s32)state->count;
+        end = start + (s32)state->count;
         dist_test = !fn_1_6EC0(index);
         entry = (Fn106084Entry *)(base + start * 16);
         other = base + start * 32;
@@ -1945,8 +1968,8 @@ void fn_1_106084(u8 *base, s32 index, f32 t, f32 num, f32 den) {
             psvec_add(p, entry, p);
             if (entry->unk_C == 0 || fn_1_54E34(p, 5.0f) == 0 ||
                 (dist_test != 0 && mathutil_vec_distance_sq(&p->unk_0, &pos) > 100.0f)) {
-                col2 = *(u32 *)(base + 0xC008);
-                col = *(u32 *)(base + 0xC004);
+                col2 = *(u32 *)state->col2;
+                col = *(u32 *)state->col1;
                 fn_1_105CC8_body(entry, p, (u8 *)&col, (u8 *)&col2, &pos, &up, &dir, &side);
             } else {
                 entry->unk_C--;

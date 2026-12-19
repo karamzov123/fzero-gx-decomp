@@ -548,7 +548,7 @@ void fn_1_5948(u32 arg0) {
     void *v43;
     f32 v47;
     Obj_1_bss_F68_Target *v4;
-    u8 *v1;
+    GameCameraEntry *v1;
     f32 loc_C, loc_8;
     struct Sig_fn_1_549F4_fn_1_549F4_Arg1 loc_10;
 
@@ -728,29 +728,29 @@ void fn_1_5948(u32 arg0) {
     }
     if ((arg0 == 0 && (CAM_MODE == 9 || (u8)(CAM_MODE - 9) <= 1)) ||
         (arg0 == 3 && CAM_MODE == 6)) {
-        v1 = (u8 *)live_camera;
-        v38 = *(f32 *)(v1 + 0x58);
-        v39 = (f32 *)(v1 + 0xFC);
-        v40 = *(f32 *)(v1 + 0x60);
-        v41 = (f32 *)(v1 + 0x12C);
-        v42 = (f32 *)(v1 + 0x1C);
-        v43 = v1 + 0x15C;
+        LiveCamera *lc = live_camera;
+        v38 = lc->unk_58;
+        v39 = &lc->unk_FC;
+        v40 = lc->unk_60;
+        v41 = &lc->unk_12C;
+        v42 = &lc->unk_1C;
+        v43 = lc->unk_15C;
     } else if (arg0 == 1 && CAM_MODE == 10) {
-        v1 = (u8 *)game_camera_entries;
-        v38 = *(f32 *)(v1 + 8);
-        v39 = (f32 *)(v1 + 0xAC);
-        v40 = *(f32 *)(v1 + 0xC);
-        v41 = (f32 *)(v1 + 0xDC);
-        v42 = (f32 *)(v1 + 0x10);
-        v43 = v1 + 0x15C;
+        v1 = game_camera_entries;
+        v38 = v1->unk_8;
+        v39 = &v1->unk_AC;
+        v40 = v1->unk_C;
+        v41 = &v1->unk_DC;
+        v42 = &v1->unk_10;
+        v43 = v1->unk_15C;
     } else {
-        v1 = (u8 *)game_camera_entries + arg0 * 0x1FC;
-        v38 = *(f32 *)(v1 + 8);
-        v39 = (f32 *)(v1 + 0xAC);
-        v40 = *(f32 *)(v1 + 0xC);
-        v41 = (f32 *)(v1 + 0xDC);
-        v42 = (f32 *)(v1 + 0x10);
-        v43 = v1 + 0x15C;
+        v1 = &game_camera_entries[arg0];
+        v38 = v1->unk_8;
+        v39 = &v1->unk_AC;
+        v40 = v1->unk_C;
+        v41 = &v1->unk_DC;
+        v42 = &v1->unk_10;
+        v43 = v1->unk_15C;
     }
     if (fn_80007CDC(v42) != 0 || fn_80007D58(v41) != 0 ||
         (loc_C = v38, (*(u32 *)&loc_C & 0x7F800000) == 0x7F800000) ||

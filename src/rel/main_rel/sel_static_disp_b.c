@@ -902,8 +902,17 @@ static const f32 lbl_1_rodata_93F4[1] = { 528.0f };
 /* fzgx:begin fn_1_14267C */
 
 
+typedef struct Fn14267CData {
+    u8 pad_000[0x328];
+    s8 machine_id;
+    u8 pad_329[0x03];
+    Sig_fn_1_8472C_Fn18472CObject *obj_32C;
+    u8 pad_330[0x88];
+    s16 level_3B8;
+} Fn14267CData;
+
 void fn_1_14267C(u32 arg0, u32 arg1, u32 arg2) {
- u32 v2;
+ Fn14267CData *v2;
  s32 x = arg0;
  s32 y = arg1;
  s32 v3;
@@ -926,12 +935,12 @@ void fn_1_14267C(u32 arg0, u32 arg1, u32 arg2) {
  loc_114.x=x; loc_114.y=y; loc_114.w0=192; loc_114.h0=278; loc_114.w1=180; loc_114.h1=270;
  loc_114.list0=loc_1C; loc_114.count0=4; loc_114.list1=loc_88; loc_114.count1=6;
  fn_1_144A5C((void *)&loc_114);
- v2=fn_1_86900((s8)arg2);
+ v2=(Fn14267CData *)fn_1_86900((s8)arg2);
  if (!v2) {
-  for(v3=0;v3<4;v3++) { v2=fn_1_86900((s8)v3); if(v2) break; }
+  for(v3=0;v3<4;v3++) { v2=(Fn14267CData *)fn_1_86900((s8)v3); if(v2) break; }
   if(!v2) return;
  }
- v5=*(s8 *)(v2+0x328);
+ v5=v2->machine_id;
  t3=fn_1_12C930(v5);
  fn_1_49410(); fn_1_494DC(4); fn_1_4962C();
  fn_1_4966C(-4.0f,0.0f);
@@ -950,14 +959,14 @@ void fn_1_14267C(u32 arg0, u32 arg1, u32 arg2) {
  fn_1_496FC(x+15,y+70);
  fn_1_4962C();
  if(v5>40) {
-  fn_1_8472C(*(Sig_fn_1_8472C_Fn18472CObject **)(v2+812));
+  fn_1_8472C(v2->obj_32C);
   if(v2) {
-   t19=fn_1_8472C(*(Sig_fn_1_8472C_Fn18472CObject **)(v2+812));
+   t19=fn_1_8472C(v2->obj_32C);
    if(t19) fn_1_4A0D8(fn_1_14FEAC((void *)t19[0x81A4],(void *)t19[0x81AC],(void *)t19[0x81B4],loc_48,0));
   }
  } else fn_1_4A0D8(fn_1_7F49C(v5,0,loc_68));
  if(v2) {
-  t24=fn_1_8421C(v2,0);
+  t24=fn_1_8421C((u32)v2,0);
   GXGetProjectionv((f32 *)&loc_2C);
   GXGetScissor(&loc_18,&loc_14,&loc_10,&loc_C);
   C_MTXOrtho((void *)&loc_D4,0.0f,480.0f,0.0f,640.0f,0.0f,90000.0f);
@@ -974,8 +983,8 @@ void fn_1_14267C(u32 arg0, u32 arg1, u32 arg2) {
   { f32 t34=fn_1_521B8(1); lbl_8006E15C(t34,1.0f,1.0f); }
   mathutil_mtxA_rotate_z(32768); mathutil_mtxA_rotate_x(-16384);
   fn_80072558(); fn_80074918(1,3,0);
-  fn_1_151BDC(fn_1_8472C(*(Sig_fn_1_8472C_Fn18472CObject **)(v2+812)));
-  fn_1_870BC((void *)v2,t24,(void *)v2,0,*(s16 *)(v2+952),1.0f);
+  fn_1_151BDC(fn_1_8472C(v2->obj_32C));
+  fn_1_870BC((void *)v2,t24,(void *)v2,0,v2->level_3B8,1.0f);
   fn_80074188(loc_18,loc_14,loc_10,loc_C);
 #if VERSION == VERSION_JPN
   GXSetProjectionv((f32 *)&loc_2C);
@@ -983,7 +992,7 @@ void fn_1_14267C(u32 arg0, u32 arg1, u32 arg2) {
   fn_80072270(&loc_2C);
 #endif
  }
- { s16 rawLevel = *(s16 *)(v2+952);
+ { s16 rawLevel = v2->level_3B8;
  if(rawLevel<0) level=0; else { level=3; if(rawLevel<=3) level=rawLevel; }
  }
  packet=lbl_1_rodata_26F8;
@@ -2284,8 +2293,18 @@ void fn_1_146550(s32 mode, const fn_1_146550_Row *row) {
 /* fzgx:end fn_1_146550 */
 
 /* fzgx:begin fn_1_146B5C */
+typedef struct Fn146B5CRow {
+    u8 pad_00[0x20];
+    s32 val_20;
+    u8 pad_24[0x40];
+    s32 y_64;
+    s32 x_68;
+    u8 pad_6C[0x04];
+    s32 x_off_70;
+} Fn146B5CRow;
 
 void fn_1_146B5C(s32 unused, u8 *arg1) {
+    Fn146B5CRow *row = (Fn146B5CRow *)arg1;
     s32 c;
     s32 b;
     s32 a;
@@ -2296,10 +2315,10 @@ void fn_1_146B5C(s32 unused, u8 *arg1) {
 
     pkt = lbl_1_rodata_92C0;
 
-    v = *(s32 *)(arg1 + 0x20);
-    a = *(s32 *)(arg1 + 0x68);
-    b = *(s32 *)(arg1 + 0x70);
-    c = *(s32 *)(arg1 + 0x64);
+    v = row->val_20;
+    a = row->x_68;
+    b = row->x_off_70;
+    c = row->y_64;
 
     pkt.image = SEL_IMAGE(0x973E);
     pkt.x = a + 0x37 + b;

@@ -1223,6 +1223,17 @@ typedef struct MemcardPathBuf {
     u32 w[0x13];
 } MemcardPathBuf;
 
+typedef struct MemcardSerialBuf {
+    u8 pad_0[0x2060];
+    u16 serial_32;
+    u8 pad_2062[0x4];
+    u16 serial_48;
+    u8 pad_2068[0x198];
+    u16 serial_0;
+    u8 pad_2202[0x537E];
+    u16 serial_16;
+} MemcardSerialBuf;
+
 /* fn_1_AECCC */
 typedef struct B03CC_File {
     u8 pad_0[0x3E];
@@ -4408,13 +4419,34 @@ void fn_1_ABE14(Fn1ABE14Arg *arg) {
     CARDWriteAsync((CARDFileInfo *)((u8 *)arg + 0x10), (const void *)arg->sub->arg_0x94, (s32)arg->sub->arg_0xC, 0, 0);
 }
 
-/* VIEWS */
+/* fn_1_ABE88 */
+typedef struct Fn1ABE88State {
+    u8 pad_00[0x2];
+    s16 unk_02;
+    u32 unk_04;
+    u8 pad_08[0x4];
+    s32 unk_0C;
+} Fn1ABE88State;
+
+typedef struct Fn1ABE88Obj {
+    u8 id;
+    u8 pad_01[0x23];
+    Fn1ABE88State *state;
+    u8 pad_28[0x2];
+    u8 flags;
+    u8 pad_2B[0x5];
+    s32 start;
+    u8 pad_34[0x4];
+    f32 ratio;
+} Fn1ABE88Obj;
+
 void fn_1_ABE88(void *arg0) {
-    (*(u32 *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 4)) = CARDGetResultCode(((*(u8 *)(arg0))));
-    (*(f32 *)((u8 *)(arg0) + 56)) = (f32) (s32) (CARDGetXferredBytes(((*(u8 *)(arg0)))) - (*(s32 *)((u8 *)(arg0) + 48))) / (u32) ((*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 12)) + 0x2000);
-    if ((s32) (*(u32 *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 4)) != -1) {
-        (*((u8 *)(arg0) + 42)) = ((*((u8 *)(arg0) + 42)) & 0xFFFFFFFD);
-        (*(s16 *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 2)) = 0;
+    Fn1ABE88Obj *obj = (Fn1ABE88Obj *)arg0;
+    obj->state->unk_04 = CARDGetResultCode(obj->id);
+    obj->ratio = (f32)(s32)(CARDGetXferredBytes(obj->id) - obj->start) / (u32)(obj->state->unk_0C + 0x2000);
+    if ((s32)obj->state->unk_04 != -1) {
+        obj->flags = obj->flags & 0xFFFFFFFD;
+        obj->state->unk_02 = 0;
     }
 }
 
@@ -5024,17 +5056,38 @@ void fn_1_AD098(void) {
 void fn_1_AD09C(void) {
 }
 
+typedef struct Fn1AD0A0State {
+    u8 pad_00[0x2];
+    s16 unk_02;
+    s32 unk_04;
+    u8 pad_08[0x18];
+    CARDStat stat_20;
+} Fn1AD0A0State;
+
+typedef struct Fn1AD0A0Obj {
+    u8 id;
+    u8 pad_01[0x23];
+    Fn1AD0A0State *state;
+    u8 pad_28[0x2];
+    u8 flags;
+    u8 pad_2B[0x1];
+    u8 count_2C;
+    u8 pad_2D[0xB];
+    f32 progress_38;
+} Fn1AD0A0Obj;
+
 void fn_1_AD0A0(void *arg0) {
+    Fn1AD0A0Obj *obj = (Fn1AD0A0Obj *)arg0;
     u8 temp_r4;
 
-    temp_r4 = *((u8 *)(arg0) + 44);
+    temp_r4 = obj->count_2C;
     if (temp_r4 < 0x7FU) {
-        (*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 4)) = CARDGetStatus((*(u8 *)(arg0)), temp_r4, (CARDStat *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 0x20));
+        obj->state->unk_04 = CARDGetStatus(obj->id, temp_r4, &obj->state->stat_20);
     }
-    (*(f32 *)((u8 *)(arg0) + 56)) = ((*((u8 *)(arg0) + 44)) / 126.0f);
-    if ((*((u8 *)(arg0) + 44)) == 0x7E) {
-        (*((u8 *)(arg0) + 42)) = ((*((u8 *)(arg0) + 42)) & 0xFFFFFFFD);
-        (*(s16 *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 2)) = 0;
+    obj->progress_38 = obj->count_2C / 126.0f;
+    if (obj->count_2C == 0x7E) {
+        obj->flags = obj->flags & 0xFFFFFFFD;
+        obj->state->unk_02 = 0;
     }
 }
 
@@ -5335,20 +5388,20 @@ void fn_1_AD264(struct CardTask *a)
             break;
         case 0:
             if (m->unk_00 == 1) {
-                u8 *buf;
+                MemcardSerialBuf *buf;
                 if (a->unk_24->unk_08 & 0x10000) {
-                    buf = m->unk_94;
-                    *(u16 *)(buf + 0x2200) = m->unk_18;
+                    buf = (MemcardSerialBuf *)m->unk_94;
+                    buf->serial_0 = m->unk_18;
                     m = (*(struct CardMgr * *)&a->unk_24);
-                    *(u16 *)(buf + 0x7580) = m->unk_18 >> 16;
+                    buf->serial_16 = m->unk_18 >> 16;
                     m = (*(struct CardMgr * *)&a->unk_24);
-                    *(u16 *)(buf + 0x2060) = m->unk_18 >> 32;
+                    buf->serial_32 = m->unk_18 >> 32;
                     m = a->unk_24;
-                    *(u16 *)(buf + 0x2066) = m->unk_18 >> 48;
-                    lbl_1_bss_718E0.card_serial_0 = *(u16 *)(buf + 0x2200);
-                    lbl_1_bss_718E0.card_serial_16 = *(u16 *)(buf + 0x7580);
-                    lbl_1_bss_718E0.card_serial_32 = *(u16 *)(buf + 0x2060);
-                    lbl_1_bss_718E0.card_serial_48 = *(u16 *)(buf + 0x2066);
+                    buf->serial_48 = m->unk_18 >> 48;
+                    lbl_1_bss_718E0.card_serial_0 = buf->serial_0;
+                    lbl_1_bss_718E0.card_serial_16 = buf->serial_16;
+                    lbl_1_bss_718E0.card_serial_32 = buf->serial_32;
+                    lbl_1_bss_718E0.card_serial_48 = buf->serial_48;
                     a->unk_50 = 1;
                     a->unk_48 = a->unk_24->unk_18;
                     lbl_1_bss_7730A = a->unk_00;
@@ -7358,10 +7411,11 @@ void fn_1_B03CC(B03CC_State *arg0) {
                 break;
             } else if ((arg0->unk_24->unk_8 & 0x20) == 0) {
                 if (arg0->unk_24->unk_0 == 1) {
-                    if ((s64)(s32) * (u16 *)(arg0->unk_24->unk_94 + 0x2200)
-                            + ((u64)*(u16 *)(arg0->unk_24->unk_94 + 0x7580) << 16)
-                            + ((u64)*(u16 *)(arg0->unk_24->unk_94 + 0x2060) << 32)
-                            + ((u64)*(u16 *)(arg0->unk_24->unk_94 + 0x2066) << 48)
+                    MemcardSerialBuf *sbuf = (MemcardSerialBuf *)arg0->unk_24->unk_94;
+                    if ((s64)(s32)sbuf->serial_0
+                            + ((u64)sbuf->serial_16 << 16)
+                            + ((u64)sbuf->serial_32 << 32)
+                            + ((u64)sbuf->serial_48 << 48)
                         != *(u64 *)((u8 *)arg0->unk_24 + 0x18)) {
                         arg0->unk_24->unk_4 = -124;
                         arg0->unk_24->unk_8 |= 2;

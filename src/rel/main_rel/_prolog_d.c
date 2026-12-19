@@ -226,13 +226,14 @@ struct Fn1_3F8C_Entry {
 typedef struct Fn1_3F8C_Table {
     Fn1_3F8C_Entry *head;
     u8 entries[0x14];
+    Fn1_3F8C_Entry *lists[0x20];
 } Fn1_3F8C_Table;
 
 // Retrieves an entry from the free list and links it into the indexed list.
 s32 fn_1_3F8C(const char *name, TaskCallback callback, void *context, u32 priority) {
     Fn1_3F8C_Table *table = (Fn1_3F8C_Table *)lbl_1_bss_DAC;
     Fn1_3F8C_Entry *entry = table->head;
-    u8 *slot;
+    Fn1_3F8C_Table *slot;
     Fn1_3F8C_Entry *link;
 
     if (entry == 0) {
@@ -240,10 +241,10 @@ s32 fn_1_3F8C(const char *name, TaskCallback callback, void *context, u32 priori
     }
 
     table->head = entry->next;
-    slot = (u8 *)table + priority * 4;
-    link = *(Fn1_3F8C_Entry **)(slot + 0x18);
+    slot = (Fn1_3F8C_Table *)((u8 *)table + priority * 4);
+    link = slot->lists[0];
     entry->next = link->next;
-    entry->prev = *(Fn1_3F8C_Entry **)(slot + 0x18);
+    entry->prev = slot->lists[0];
     entry->arg = context;
     entry->func = callback;
     entry->reserved18 = 0;
@@ -255,7 +256,7 @@ s32 fn_1_3F8C(const char *name, TaskCallback callback, void *context, u32 priori
         entry->next->prev = entry;
     }
 
-    link = *(Fn1_3F8C_Entry **)(slot + 0x18);
+    link = slot->lists[0];
     link->next = entry;
     return entry->result;
 }
@@ -306,51 +307,74 @@ struct fn_1_407C_lbl_1_bss_DA8 {
     u32 unk_0;
 };
 
+typedef struct Fn1407CTask {
+    TaskCallback cb;
+    void *arg;
+    struct Fn1407CTask *next;
+    u8 pad_0C[0x8];
+    s32 mask_14;
+    u8 pad_18[0x4];
+    s32 time_1C;
+} Fn1407CTask;
+
+typedef struct Fn1407CList {
+    u8 pad_00[0x8];
+    Fn1407CTask *head;
+} Fn1407CList;
+
+typedef struct Fn1407CMgr {
+    u8 pad_00[0x8];
+    Fn1407CTask *cur_08;
+    u8 pad_0C[0x4];
+    s32 skip_mask_10;
+    s32 flag_mask_14;
+    Fn1407CList *lists_18[0x20];
+} Fn1407CMgr;
 
 void fn_1_407C(void) {
     u32 var_r31;
-    u32 temp_r30;
+    Fn1407CMgr *temp_r30;
     s32 temp_r29;
     u8 temp_r28;
     s32 var_r27;
-    void *var_r24;
+    Fn1407CTask *var_r24;
     TaskCallback temp_r23;
 
     var_r27 = 0;
-    temp_r30 = (*(struct fn_1_407C_lbl_1_bss_DAC *)&lbl_1_bss_DAC).unk_0;
-    var_r31 = temp_r30;
-    temp_r29 = *(s32 *)((temp_r30) + 16);
-    temp_r28 = (*(s32 *)((temp_r30) + 20));
+    temp_r30 = (Fn1407CMgr *)(*(struct fn_1_407C_lbl_1_bss_DAC *)&lbl_1_bss_DAC).unk_0;
+    var_r31 = (u32)temp_r30;
+    temp_r29 = temp_r30->skip_mask_10;
+    temp_r28 = temp_r30->flag_mask_14;
     do {
         if (!(temp_r29 & (1 << var_r27))) {
-            var_r24 = (*(void **)((u8 *)((*(void **)((var_r31) + 24))) + 8));
+            var_r24 = ((Fn1407CMgr *)var_r31)->lists_18[0]->head;
             while (var_r24 != NULL) {
-                temp_r23 = *(TaskCallback *)var_r24;
-                (*(void **)((temp_r30) + 8)) = var_r24;
-                (*(struct fn_1_407C_lbl_1_bss_DAC *)&lbl_1_bss_DAC).unk_0 = temp_r30;
-                (*(struct fn_1_407C_lbl_1_bss_DA8 *)&lbl_1_bss_DA8).unk_0 = temp_r30;
-                if (((temp_r28 == 0) || ((u8) (temp_r28 & (*(s32 *)((u8 *)(var_r24) + 20))) != 0)) && (temp_r23 != NULL)) {
+                temp_r23 = var_r24->cb;
+                temp_r30->cur_08 = var_r24;
+                (*(struct fn_1_407C_lbl_1_bss_DAC *)&lbl_1_bss_DAC).unk_0 = (s32)temp_r30;
+                (*(struct fn_1_407C_lbl_1_bss_DA8 *)&lbl_1_bss_DA8).unk_0 = (u32)temp_r30;
+                if (((temp_r28 == 0) || ((u8)(temp_r28 & var_r24->mask_14) != 0)) && (temp_r23 != NULL)) {
                     fn_1_3BDC(5U);
-                    temp_r23(*(void **)((u8 *)var_r24 + 4));
-                    (*(s32 *)((u8 *)(var_r24) + 28)) = ((*(s32 *)((u8 *)(var_r24) + 28)) + fn_1_3C18(5));
+                    temp_r23(var_r24->arg);
+                    var_r24->time_1C = var_r24->time_1C + fn_1_3C18(5);
                 }
-                (*(struct fn_1_407C_lbl_1_bss_DAC *)&lbl_1_bss_DAC).unk_0 = temp_r30;
-                (*(struct fn_1_407C_lbl_1_bss_DA8 *)&lbl_1_bss_DA8).unk_0 = temp_r30;
-                if ((*(void **)((temp_r30) + 8)) == var_r24) {
-                    var_r24 = (*(void **)((u8 *)(var_r24) + 8));
+                (*(struct fn_1_407C_lbl_1_bss_DAC *)&lbl_1_bss_DAC).unk_0 = (s32)temp_r30;
+                (*(struct fn_1_407C_lbl_1_bss_DA8 *)&lbl_1_bss_DA8).unk_0 = (u32)temp_r30;
+                if (temp_r30->cur_08 == var_r24) {
+                    var_r24 = var_r24->next;
                     if (temp_r23 == NULL) {
                         fn_1_43A4();
                     }
                 } else {
                     var_r24 = NULL;
                 }
-                            }
+            }
         }
         var_r27 += 1;
         var_r31 += 4;
     } while (var_r27 < 0x20);
-    (*(void **)((temp_r30) + 8)) = NULL;
-    (*(struct fn_1_407C_lbl_1_bss_DAC *)&lbl_1_bss_DAC).unk_0 = temp_r30;
+    temp_r30->cur_08 = NULL;
+    (*(struct fn_1_407C_lbl_1_bss_DAC *)&lbl_1_bss_DAC).unk_0 = (s32)temp_r30;
     (*(struct fn_1_407C_lbl_1_bss_DA8 *)&lbl_1_bss_DA8).unk_0 = 0;
 }
 

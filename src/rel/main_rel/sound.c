@@ -22,6 +22,7 @@
 #include "game/vec3.h"
 #include "mathutil_vec_distance_sq.h"
 #include "rel/main_rel/car_test.h"
+#include "game/main_rel/car_types.h"
 #include "version.h"
 
 /* Sound channel passed to the channel calls: GFZP01 uses channel 1 where the other releases use 2 or 3. */
@@ -3505,17 +3506,17 @@ u8 fn_1_A3D5C(void *obj, s8 *pan, s8 *span, u8 *vol) {
 /* Number of the car's four units with bit 2 set. */
 #define FN_1_A4268_COUNT(n, car)                                   \
     n = 0;                                                         \
-    if ((*(u32 *)((u8 *)(car) + 0x244) & 0x4) != 0) { n = 1; }     \
-    if ((*(u32 *)((u8 *)(car) + 0x2A0) & 0x4) != 0) { n++; }       \
-    if ((*(u32 *)((u8 *)(car) + 0x2FC) & 0x4) != 0) { n++; }       \
-    if ((*(u32 *)((u8 *)(car) + 0x358) & 0x4) != 0) { n++; }
+    if ((((CarBody *)(car))->unk_244[0].unk_0 & 0x4) != 0) { n = 1; } \
+    if ((((CarBody *)(car))->unk_244[1].unk_0 & 0x4) != 0) { n++; }   \
+    if ((((CarBody *)(car))->unk_244[2].unk_0 & 0x4) != 0) { n++; }   \
+    if ((((CarBody *)(car))->unk_244[3].unk_0 & 0x4) != 0) { n++; }
 
 static inline u8 fn_1_A4268_CountUnits(void *id) {
     u8 count = 0;
-    void *car = fn_1_86254( (int)(void *)(id));
+    CarBody *car = (CarBody *)fn_1_86254( (int)(void *)(id));
     u32 unit;
     for (unit = 0; unit < 4; unit++) {
-        if ((*((u8 *)car + 0x244 + unit * 0x5C) & 0x4) != 0) {
+        if ((car->unk_244[unit].unk_0 & 0x4) != 0) {
             count++;
         }
     }
@@ -3572,7 +3573,7 @@ void fn_1_A4268(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
                 v7 = 0;
                 t2 = fn_1_86254( (int)((void *)v0));
                 for (v31 = 0; v31 < 4; v31++) {
-                    if ((*(u32 *)((u8 *)t2 + 0x244 + v31 * 0x5C) & 0x4) != 0) {
+                    if ((((CarBody *)t2)->unk_244[v31].unk_0 & 0x4) != 0) {
                         v7++;
                     }
                 }

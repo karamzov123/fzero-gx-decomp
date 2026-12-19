@@ -2384,23 +2384,34 @@ void fn_1_59510(void) {
 /* fzgx:end fn_1_59510 */
 
 /* fzgx:begin fn_1_59514 */
+typedef struct Fn159514Obj {
+    u8 pad_00[0x10];
+    s32 timer_10;
+    u8 pad_14[0x04];
+    s16 id_18;
+    u8 pad_1A[0x7A];
+    f32 unk_94;
+    f32 unk_98;
+} Fn159514Obj;
+
 void fn_1_59514(void *obj) {
-    if (*(s32 *)((u8 *)obj + 0x10) == 0) {
+    Fn159514Obj *self = (Fn159514Obj *)obj;
+    if (self->timer_10 == 0) {
         u32 s = lbl_1_data_1D628 * 0x41c64e6d + 0x3039;
         u32 r;
         lbl_1_data_1D628 = s;
         r = (s >> 16) & 0x7fff;
-        *(s32 *)((u8 *)obj + 0x10) = (s32)(60.0f * (0.1f + (f32)r / 32767.0f));
+        self->timer_10 = (s32)(60.0f * (0.1f + (f32)r / 32767.0f));
     }
 
     {
-        f32 t = fn_1_8652C(*(s16 *)((u8 *)obj + 0x18));
+        f32 t = fn_1_8652C(self->id_18);
         u32 s = lbl_1_data_1D628 * 0x41c64e6d + 0x3039;
         u32 r;
         lbl_1_data_1D628 = s;
         r = (s >> 16) & 0x7fff;
-        *(f32 *)((u8 *)obj + 0x94) = 0.05f * ((f32)r / 32767.0f);
-        *(f32 *)((u8 *)obj + 0x98) = (0.07 + t / 20000.0f);
+        self->unk_94 = 0.05f * ((f32)r / 32767.0f);
+        self->unk_98 = (0.07 + t / 20000.0f);
     }
 }
 /* fzgx:end fn_1_59514 */
@@ -3875,7 +3886,7 @@ object = self->model;
 radius = self->scale;
 lbl_8006D9D8(&self->pos.x);
 lbl_8006D7B0();
-psvec_set(v, *(f32 *)(LC_BASE + 0x2C), *(f32 *)(LC_BASE + 0x1C), *(f32 *)(LC_BASE + 0x0C));
+psvec_set(v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
 distance = lbl_8006D0B4(mathutil_sum_of_sq_3(v[0], v[1], v[2]));
 if (distance > 0.1f + radius) {
 lbl_8006DB74(&tmp);
@@ -4633,7 +4644,7 @@ void fn_1_5F9B8(EffectObject *effect) {
     lbl_8006D7B0();
     if (fn_1_54E34(&glow->pos, radius) != 0) {
         /* translation column of the locked-cache matrix */
-        psvec_set(&axis, *(f32 *)(LC_BASE + 0x2C), *(f32 *)(LC_BASE + 0x1C), *(f32 *)(LC_BASE + 0x0C));
+        psvec_set(&axis, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
         dist = lbl_8006D0B4(mathutil_sum_of_sq_3(axis.x, axis.y, axis.z));
         if (dist > 0.1f + radius) {
             lbl_8006DB74(mtx);
@@ -5201,7 +5212,7 @@ void fn_1_61070(EffectObject *self) {
     lbl_8006D7B0();
     mathutil_mtxA_rotate_z(self->rot.z);
 
-    psvec_set(&vector, *(f32 *)(LC_BASE + 0x2C), *(f32 *)(LC_BASE + 0x1C), *(f32 *)(LC_BASE + 0x0C));
+    psvec_set(&vector, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     distance = lbl_8006D0B4(mathutil_sum_of_sq_3(vector.x, vector.y, vector.z));
     if (distance > 0.1f + radius) {
         lbl_8006DB74(&fade);
@@ -5605,14 +5616,38 @@ void fn_1_620C4(void) {
 /* fzgx:end fn_1_620C4 */
 
 /* fzgx:begin fn_1_620C8 */
+typedef struct Fn1620C8Tex {
+    u8 pad_00[0x20];
+    void *data_20;
+} Fn1620C8Tex;
+
+typedef struct Fn1620C8Model {
+    u8 pad_00[0x08];
+    u8 sub_08[0x0C];
+    f32 scale_14;
+} Fn1620C8Model;
+
+typedef struct Fn1620C8Obj {
+    u8 pad_00[0x28];
+    f32 scale_28;
+    u8 pad_2C[0x08];
+    Fn1620C8Model *model_34;
+    Fn1620C8Tex *tex_38;
+    u8 pos_3C[0x0C];
+    u8 pad_48[0x6C];
+    f32 col_B4;
+    u8 rot_B8[0x0C];
+} Fn1620C8Obj;
+
 void fn_1_620C8(void *arg0)
 {
+    Fn1620C8Obj *self = (Fn1620C8Obj *)arg0;
     s32 w;
     s32 h;
     s32 hw;
     s32 hh;
-    void *tex = *(void **)((u8 *)arg0 + 0x38);
-    void *obj;
+    Fn1620C8Tex *tex = self->tex_38;
+    Fn1620C8Model *obj;
     f32 col;
     f32 vp[6];
 
@@ -5623,14 +5658,14 @@ void fn_1_620C8(void *arg0)
     hh = h >> 1;
     GXSetViewport(vp[0], vp[1], w, h, 0.0f, 1.0f);
     fn_80074188((s32)vp[0], (s32)vp[1], w, h);
-    col = *(f32 *)((u8 *)arg0 + 0xB4);
-    obj = *(void **)((u8 *)arg0 + 0x34);
-    lbl_8006DFE8((u8 *)arg0 + 0xB8);
+    col = self->col_B4;
+    obj = self->model_34;
+    lbl_8006DFE8(self->rot_B8);
     lbl_8006DA50();
-    lbl_8006E0A4((u8 *)arg0 + 0x3C);
-    lbl_8006E14C(*(f32 *)((u8 *)arg0 + 0x28) / *(f32 *)((u8 *)obj + 0x14));
+    lbl_8006E0A4(self->pos_3C);
+    lbl_8006E14C(self->scale_28 / obj->scale_14);
     mathutil_mtxA_rotate_x(-0x8000);
-    if (fn_1_54E34((u8 *)obj + 8, *(f32 *)((u8 *)arg0 + 0x28)) != 0) {
+    if (fn_1_54E34(obj->sub_08, self->scale_28) != 0) {
         fn_1_56000(1, 3, 0);
         fn_1_5621C(col, col, col, 1.0f);
         fn_80072558();
@@ -5641,8 +5676,8 @@ void fn_1_620C8(void *arg0)
     fn_80074918(1, 3, 1);
     fn_80074300((s32)vp[0], (s32)vp[1], w, h);
     fn_80074438(hw, hh, 0, 1);
-    GXCopyTex(*(void **)((u8 *)tex + 0x20), 1);
-    GXInitTexObj((Sig_GXInitTexObj_GXTexObj *)tex, *(void **)((u8 *)tex + 0x20), hw, hh, 0, 0, 0, 0);
+    GXCopyTex(tex->data_20, 1);
+    GXInitTexObj((Sig_GXInitTexObj_GXTexObj *)tex, tex->data_20, hw, hh, 0, 0, 0, 0);
     GXSetViewport(vp[0], vp[1], vp[2], vp[3], vp[4], vp[5]);
     fn_80074188((s32)vp[0], (s32)vp[1], (s32)vp[2], (s32)vp[3]);
 }
@@ -5651,7 +5686,18 @@ void fn_1_620C8(void *arg0)
 /* fzgx:begin fn_1_62360 */
 #include "dolphin/GXVert.h"
 
+typedef struct Fn162360Obj {
+    u8 pad_00[0x10];
+    s32 timer_10;
+    u8 pad_14[0x24];
+    void *obj_38;
+    u8 pos_3C[0x0C];
+    u8 pad_48[0x70];
+    u8 rot_B8[0x0C];
+} Fn162360Obj;
+
 void fn_1_62360(void *arg0) {
+    Fn162360Obj *self = (Fn162360Obj *)arg0;
     s32 inneralpha;
     void * obj;
  f32 radius, middle, outer;
@@ -5660,16 +5706,16 @@ void fn_1_62360(void *arg0) {
  s32 i;
  struct { f32 s,c; } sc;
  f32 center,y1,y2;
- obj = *(void **)(((0x38) + ((u8 *)arg0)));
- lbl_8006DFE8((u8 *)arg0+0xb8);
- lbl_8006E0A4((u8 *)arg0+0x3c);
+ obj = self->obj_38;
+ lbl_8006DFE8(self->rot_B8);
+ lbl_8006E0A4(self->pos_3C);
  fn_1_62794(obj);
- radius=5.0*(lbl_1_data_1D8A4-(f32)*(s32 *)((u8 *)arg0+0x10))/lbl_1_data_1D8A4;
+ radius=5.0*(lbl_1_data_1D8A4-(f32)self->timer_10)/lbl_1_data_1D8A4;
  middle=1.5f*radius;
  outer=3.5f*radius;
-lbl_8006D188((65536.0f*(*(s32 *)((u8 *)arg0+0x10)%(2*(s32)lbl_1_data_1D8A4))/(2*(s32)lbl_1_data_1D8A4)));
-alpha=(180.0f*lbl_8006D188((65536.0f*(*(s32 *)((u8 *)arg0+0x10)%(2*(s32)lbl_1_data_1D8A4))/(2*(s32)lbl_1_data_1D8A4))));
-endalpha=(0.0f*lbl_8006D188((65536.0f*(*(s32 *)((u8 *)arg0+0x10)%(2*(s32)lbl_1_data_1D8A4))/(2*(s32)lbl_1_data_1D8A4))));
+lbl_8006D188((65536.0f*(self->timer_10%(2*(s32)lbl_1_data_1D8A4))/(2*(s32)lbl_1_data_1D8A4)));
+alpha=(180.0f*lbl_8006D188((65536.0f*(self->timer_10%(2*(s32)lbl_1_data_1D8A4))/(2*(s32)lbl_1_data_1D8A4))));
+endalpha=(0.0f*lbl_8006D188((65536.0f*(self->timer_10%(2*(s32)lbl_1_data_1D8A4))/(2*(s32)lbl_1_data_1D8A4))));
 fn_800724C8();
 fn_8007245C(0xa00);
 fn_80074918(1,7,0);
@@ -6556,7 +6602,7 @@ object = self->model;
 radius = self->scale;
 lbl_8006D9D8(&self->pos.x);
 lbl_8006D7B0();
-psvec_set(v, *(f32 *)(LC_BASE + 0x2C), *(f32 *)(LC_BASE + 0x1C), *(f32 *)(LC_BASE + 0x0C));
+psvec_set(v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
 distance = lbl_8006D0B4(mathutil_sum_of_sq_3(v[0], v[1], v[2]));
 if (distance > 0.1f + radius) {
 lbl_8006DB74(&tmp);
@@ -7029,7 +7075,7 @@ void fn_1_65748(fn_1_65748_Event *event) {
     lbl_8006D7B0();
     radius = 2.0 * effect->scale;
     if (fn_1_54E34(&model->pos, radius) != 0) {
-        psvec_set(&axis, *(f32 *)(LC_BASE + 0x2C), *(f32 *)(LC_BASE + 0x1C), *(f32 *)(LC_BASE + 0x0C));
+        psvec_set(&axis, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
         dist = lbl_8006D0B4(mathutil_sum_of_sq_3(axis.x, axis.y, axis.z));
         if (dist > 0.1f + radius) {
             lbl_8006DB74(mtx);
@@ -7122,7 +7168,7 @@ void fn_1_65CDC(EffectObject *self) {
 	lbl_8006D9D8(&self->pos.x);
 	lbl_8006D7B0();
 	mathutil_mtxA_rotate_z(self->rot.z);
-	psvec_set(v, *(f32 *)(LC_BASE + 0x2C), *(f32 *)(LC_BASE + 0x1C), *(f32 *)(LC_BASE + 0x0C));
+	psvec_set(v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
 distance = lbl_8006D0B4(mathutil_sum_of_sq_3(v[0], v[1], v[2]));
 if (distance > 0.1f + radius) {
 		lbl_8006DB74(&tmp);

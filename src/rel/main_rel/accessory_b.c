@@ -693,9 +693,9 @@ void fn_1_12A0E0(DisplayData *arg0)
         u8 color[4] = {0xFF, 0xFF, 0x10, 0xFF};
         fn_1_49514((void *)color);
     }
-    z = *(f32 *)(LC_BASE + 0x2C);
+    z = mathutilData->mtxA[2][3];
     depth = -90000.1 - 9000.0 / z;
-    psvec_set(&vec, z, *(f32 *)(LC_BASE + 0x1C), *(f32 *)(LC_BASE + 0xC));
+    psvec_set(&vec, z, mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     fn_1_4954C(-depth);
     fn_8006F78C(&vec, (void *)&vec, scale);
     fn_1_496FC(vec.value0, vec.value1);

@@ -67,18 +67,26 @@ void fn_1_9F8FC(void) {
 }
 /* fzgx:end fn_1_9F8FC */
 
+typedef struct {
+    u32 unk_0;
+    u32 unk_4;
+    u32 unk_8;
+    u16 unk_C;
+    u16 unk_E;
+} fn_1_9FA18_Mgr;
+
 /* fzgx:begin fn_1_9F914 */
 int fn_1_9F914(const void *src0, const void *src1) {
-    Obj_1_bss_6EA88 *obj = &lbl_1_bss_6EA88;
+    fn_1_9FA18_Mgr *obj = (fn_1_9FA18_Mgr *)&lbl_1_bss_6EA88;
 
-    if (*(u16 *)((u8 *)obj + 0xc) == 0x100) {
+    if (obj->unk_C == 0x100) {
         return 0;
     }
     fn_80008BA8((void *)(obj->unk_0 +
-                    ((*(u16 *)((u8 *)obj + 0xc) & 0xffff) << 6)), src0, 0x40);
+                    (((s16)obj->unk_C & 0xffff) << 6)), src0, 0x40);
     fn_80008BA8((void *)(obj->unk_4 +
-                    (*(u16 *)((u8 *)obj + 0xc) << 6)), src1, 0x40);
-    *(u16 *)((u8 *)obj + 0xc) = *(u16 *)((u8 *)obj + 0xc) + 1;
+                    (obj->unk_C << 6)), src1, 0x40);
+    obj->unk_C = obj->unk_C + 1;
     return 1;
 }
 /* fzgx:end fn_1_9F914 */
@@ -112,14 +120,6 @@ s32 fn_1_9F9A4(u32 arg0) {
 /* fzgx:end fn_1_9F9A4 */
 
 /* fzgx:begin fn_1_9FA18 */
-
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    u16 unk_C;
-    u16 unk_E;
-} fn_1_9FA18_Mgr;
 
 typedef struct {
     f32 x;
@@ -210,7 +210,7 @@ void fn_1_9FA18(void) {
         lbl_8006D9D8(&e);
         lbl_8006D7B0();
         /* translation column of the current matrix in the locked cache */
-        psvec_set(&v, *(f32 *)(LC_BASE + 0x2C), *(f32 *)(LC_BASE + 0x1C), *(f32 *)(LC_BASE + 0xC));
+        psvec_set(&v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
         len = v.x * v.x;
         len = __fmadds(v.y, v.y, len);
         len = __fmadds(v.z, v.z, len);

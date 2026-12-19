@@ -3778,11 +3778,18 @@ void fn_1_E58CC(void *base, const void *value) {
 }
 
 /* fzgx-tu: fn_1_E5930 */
+typedef struct Fn1E5930Obj {
+    u8 pad_000[0x138];
+    u32 flags_hi;
+    u32 flags_lo;
+} Fn1E5930Obj;
+
 void fn_1_E5930(void *base, u64 mask) {
-    u32 value13c = *(u32 *)((char *)base + 0x13c);
-    u32 value138 = *(u32 *)((char *)base + 0x138);
-    *(u32 *)((char *)base + 0x13c) = value13c | (u32)mask;
-    *(u32 *)((char *)base + 0x138) = value138 | (u32)(mask >> 32);
+    Fn1E5930Obj *obj = (Fn1E5930Obj *)base;
+    u32 value13c = obj->flags_lo;
+    u32 value138 = obj->flags_hi;
+    obj->flags_lo = value13c | (u32)mask;
+    obj->flags_hi = value138 | (u32)(mask >> 32);
 }
 
 /* fzgx-tu: fn_1_E594C */

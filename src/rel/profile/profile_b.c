@@ -1226,11 +1226,29 @@ s32 fn_16_5F18(u32 arg0) {
     return 0;
 }
 
+typedef struct Fn16607CElem {
+    u8 pad_000[0x55C];
+    u8 model_55C[0xA8];
+    f32 pos_604[3];
+    u8 pad_610[0x434];
+} Fn16607CElem;
+
+typedef struct Fn16607CObj {
+    u8 pad_000[0x0C];
+    s16 id_0C;
+    u8 pad_0E[0x26];
+    u8 vec_34[0x0C];
+    u8 vec_40[0x34];
+    u8 model_74[0xA8];
+    f32 pos_11C[3];
+} Fn16607CObj;
+
 s32 fn_16_607C(u32 arg0) {
+    Fn16607CObj *obj = (Fn16607CObj *)arg0;
     u32 elem;
     s16 i;
 
-    fn_8006F038((void *)(arg0 + 52), (void *)(arg0 + 64), 0);
+    fn_8006F038(obj->vec_34, obj->vec_40, 0);
     lbl_8006DCDC();
     fn_1_F7870(&lbl_1_data_1E5C0);
     {
@@ -1240,19 +1258,20 @@ s32 fn_16_607C(u32 arg0) {
     lbl_8006DB74(lbl_801A6D00->unk_60);
     lbl_8006DFE8(lbl_801A6D00->unk_60);
     fn_80072558();
-    *(f32 *)(arg0 + 284) = 0.0f;
-    *(f32 *)(arg0 + 288) = 0.0f;
-    *(f32 *)(arg0 + 292) = 0.0f;
-    fn_1_8E728((void *)(arg0 + 116), lbl_1_bss_8B614.unk_30 & 0xFF);
-    fn_1_9250C((void *)(arg0 + 116));
+    obj->pos_11C[0] = 0.0f;
+    obj->pos_11C[1] = 0.0f;
+    obj->pos_11C[2] = 0.0f;
+    fn_1_8E728(obj->model_74, lbl_1_bss_8B614.unk_30 & 0xFF);
+    fn_1_9250C(obj->model_74);
     elem = arg0;
     i = 0;
-    while (i < fn_1_12CB04(*(s16 *)(arg0 + 12))) {
-        *(f32 *)(elem + 1540) = 0.0f;
-        *(f32 *)(elem + 1544) = 0.0f;
-        *(f32 *)(elem + 1548) = 0.0f;
-        fn_1_8E728((void *)(elem + 1372), lbl_1_bss_8B614.unk_30 & 0xFF);
-        fn_1_9250C((void *)(elem + 1372));
+    while (i < fn_1_12CB04(obj->id_0C)) {
+        Fn16607CElem *e = (Fn16607CElem *)elem;
+        e->pos_604[0] = 0.0f;
+        e->pos_604[1] = 0.0f;
+        e->pos_604[2] = 0.0f;
+        fn_1_8E728(e->model_55C, lbl_1_bss_8B614.unk_30 & 0xFF);
+        fn_1_9250C(e->model_55C);
         elem += 1256;
         i++;
     }
@@ -1459,23 +1478,34 @@ f32 unused;
     return 0.05f * v;
 }
 
+typedef struct Fn1669B8Obj {
+    u8 pad_00[0x0C];
+    s16 id_0C;
+    u8 pad_0E[0x02];
+    u8 vec_10[0x0C];
+    u8 vec_1C[0x0C];
+    s16 rot_x_28;
+    s16 rot_y_2A;
+} Fn1669B8Obj;
+
 s32 fn_16_69B8(u32 arg0) {
+    Fn1669B8Obj *obj = (Fn1669B8Obj *)arg0;
     ProfileVec offset = { 0.0f, 0.0f, 0.0f };
     void *model;
 
-    offset.y = -fn_16_6834(*(s16 *)(arg0 + 12));
-    fn_8006F038((void *)(arg0 + 16), (void *)(arg0 + 28), 0);
+    offset.y = -fn_16_6834(obj->id_0C);
+    fn_8006F038(obj->vec_10, obj->vec_1C, 0);
     lbl_8006DCDC();
     fn_1_F7870(&lbl_1_data_1E5C0);
     lbl_8006D758();
-    mathutil_mtxA_rotate_x((s32)(182.04445f * *(s16 *)(arg0 + 40)));
-    mathutil_mtxA_rotate_y((s32)(182.04445f * *(s16 *)(arg0 + 42)));
+    mathutil_mtxA_rotate_x((s32)(182.04445f * obj->rot_x_28));
+    mathutil_mtxA_rotate_y((s32)(182.04445f * obj->rot_y_2A));
     lbl_8006E0A4(&offset);
     lbl_8006E14C(2.0f);
     lbl_8006DB74(lbl_801A6D00->unk_60);
     lbl_8006DFE8(lbl_801A6D00->unk_60);
     fn_80072558();
-    model = &lbl_16_bss_220[*(s16 *)(arg0 + 12)];
+    model = &lbl_16_bss_220[obj->id_0C];
     fn_1_870BC(model, 0, model, 0, lbl_1_bss_8B614.unk_30 & 0xFF, 1.0f);
     return 0;
 }
