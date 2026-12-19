@@ -34,43 +34,64 @@ The full scope, requirements and measured baseline are in
 
 ## Current State
 
-Measured on **2026-12-16** at `28feec71a` (USA `GFZE01`; counts from
-[`tools/scope_metrics.py`](tools/scope_metrics.py)):
+Measured on **2026-12-19** at `c699a686e` (USA `GFZE01`; objdiff report and
+[`tools/scope_metrics.py`](tools/scope_metrics.py), which can measure any revision with `--rev`):
 
 | Measure | Value |
 |---|---|
 | Executables | **16 / 16** rebuild byte for byte (`16 files OK`); PAL `GFZP01` and NTSC-J `GFZJ01` also build byte for byte |
-| Functions (objdiff) | 7,351 / 7,351 match; 100% of code bytes, 99.87% of data bytes |
-| Translation units | DOL: 274 mapped TUs, all build as one unit. RELs: 212 TU files, all build as one unit |
-| Data ownership | 7 data ranges still unowned by a TU |
+| Functions (objdiff) | 7,351 / 7,351 match; 100% of code bytes (2,937,044) and 100% of data bytes (5,068,413) |
+| Translation units (R1) | DOL: 274 mapped TUs, all build as one unit. RELs: 212 TU files, all build as one unit. 493 code units in the link (3 of them assembly) |
+| Build independence (R3) | 0 literal-pool primers, 0 pool-remapped units, 0 `noprologue` blocks, 0 layout scaffolding names |
+| Data ownership (R2) | 8 data units still not owned by a TU |
 | Assembly | 3 standalone assembly units; the CodeWarrior `asm` functions are reviewed in `config/original_assembly.json` |
-| Compiler-diff devices | **84** marked, including **17** optimizer-pragma setters |
-| Platform boundary (REL source) | 3 hardware-address literals, 0 intrinsic calls, 0 address-to-integer casts, 1 pointer view |
-| Naming | 5,001 functions still named `fn_` |
+| Compiler-diff devices (R6) | **46** marked, in 22 files (15 in `adx_dcd5.c`); 17 optimizer-pragma setters remain in source |
+| Stripped-function stand-ins | 39, counted apart from devices ([docs/LOST_CODE.md](docs/LOST_CODE.md)) |
+| Platform boundary (R4, REL source) | 3 hardware-address literals, 0 intrinsic calls |
+| Portable C (R5, REL source) | 307 byte-offset views, 138 pointer-to-integer casts, 24 `unk_` field views, 9 address-to-integer casts (review queues: some are legitimate byte streams) |
+| Naming (R7) | 4,977 of 7,384 functions still named `fn_` |
 | Lint | 0 findings |
 
 The binary is finished. The source is not yet complete: matching bytes does not prove the C is
 natural, device-free or portable.
+
+### Progress over the last week
+
+Same definitions at both points (`tools/scope_metrics.py --rev`):
+
+| Measure | 2026-12-12 (`65938e9b9`) | 2026-12-19 (`c699a686e`) |
+|---|---:|---:|
+| Code units in the link | 559 | 493 |
+| REL TU files built from several units | 2 | 0 |
+| DOL TUs built as one unit | 266 / 270 | 274 / 274 |
+| Data units not owned by a TU | 107 | 8 |
+| Compiler-diff devices | 312 | 46 (+39 reclassified as stand-ins) |
+| Optimizer-pragma setters | 202 | 17 |
+| Byte-offset views (REL) | 3,183 | 307 |
+| Pointer-to-integer casts (REL) | 174 | 138 |
+| Functions named `fn_` | 6,306 | 4,977 |
 
 ## What Is Needed for Completion
 
 The project is complete when every function matches, every function the original wrote in C is
 natural C, assembly appears only where the original was assembly, and no compiler-diff devices
 remain ([ASM_POLICY.md](docs/ASM_POLICY.md), [RECOMPILATION_SCOPE.md](docs/RECOMPILATION_SCOPE.md)).
-Remaining work:
+TU fidelity (R1) and build independence (R3) are done. Remaining work:
 
-1. **Remove the 84 compiler-diff devices** (marked `WARNING: compiler-diff device, not original
-   code`). Each needs natural C that still matches, or evidence that the original had it. The
-   hardest are the 17 optimizer pragmas (`opt_propagation`, `opt_dead_assignments`,
-   `opt_common_subs`, `pool_data`, `inline_max_size`, ...): without them the code differs only in
-   register allocation, scheduling or inlining, and each device's comment records what has been
-   tried. [docs/IROLOG.md](docs/IROLOG.md) prints the optimizer's own decisions for a function.
-2. **Finish data ownership**: move the 7 remaining data ranges into their owning TUs.
-3. **Platform boundary and portable C**: route the remaining hardware literals through SDK
-   interfaces and replace the last pointer view with a typed field.
-4. **Assembly**: keep assembly only where the original was assembly (evidence per function).
-5. **Naming**: replace the 5,001 `fn_` names with names from retail strings, asserts and the F-Zero
-   AX reference build.
+1. **Remove the 46 compiler-diff devices** (marked `WARNING: compiler-diff device, not original
+   code`). Each needs natural C that still matches, or evidence that the original had it. Without
+   a device the code usually differs only in register allocation, scheduling or inlining; each
+   device's comment records what has been tried. The 17 optimizer-pragma setters
+   (`opt_propagation`, `opt_dead_assignments`, `opt_common_subs`, `scheduling`, ...) need the same
+   evidence or removal. [docs/IROLOG.md](docs/IROLOG.md) prints the optimizer's own decisions for a
+   function.
+2. **Finish data ownership**: move the 8 remaining data units into their owning TUs.
+3. **Portable C** (R5): replace the remaining byte-offset views and pointer/integer casts with typed
+   layouts. `tools/consolidate/views_census.py --skip state/r5_deferred.md` lists the clusters.
+4. **Platform boundary** (R4): route the last 3 hardware literals through SDK interfaces.
+5. **Assembly**: keep assembly only where the original was assembly (evidence per function).
+6. **Naming** (R7): replace the 4,977 `fn_` names with names from retail strings, asserts and the
+   F-Zero AX reference build.
 
 Pull requests are welcome; every change must keep the 16-target hash check, lint and the three
 region builds green. Agents may pull and merge open PRs through those gates unless the owner says
