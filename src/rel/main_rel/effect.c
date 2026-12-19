@@ -4551,7 +4551,7 @@ void fn_1_5F9B8(EffectObject *effect) {
     fn_1_5F9B8_Model *glow;
     void *model;
     s32 players;
-    void *player;
+    Fn59EE4Owner *player;
     f32 red;
     f32 green;
     f32 blue;
@@ -4564,9 +4564,9 @@ void fn_1_5F9B8(EffectObject *effect) {
     f32 dist;
 
     fn_1_867CC(effect->id, camera);
-    players = *(s16 *)((u8 *)fn_1_868C0(effect->id) + 0x3ba);
+    players = ((Fn59EE4Racer *)fn_1_868C0(effect->id))->mode;
     player = fn_1_86254(effect->id);
-    if (players >= 3 && *(s8 *)((u8 *)player + 0x475) == -1) {
+    if (players >= 3 && (s8)player->camera == -1) {
         return;
     }
 
