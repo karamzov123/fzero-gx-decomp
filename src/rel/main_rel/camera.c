@@ -1400,8 +1400,12 @@ u32 fn_1_6D2C(u32 index) {
 
     switch (mode) {
 case 9: case 10: {
+        typedef struct {
+            u8 pad_0[0xC];
+            u32 unk_C;
+        } Fn16D2CLiveCamera;
 
-        return *(u32 *)((u8 *)live_camera + 0xC);
+        return ((Fn16D2CLiveCamera *)live_camera)->unk_C;
     
 } break;
 default: {
