@@ -6962,11 +6962,17 @@ u8 fn_1_86A10(u32 arg0) {
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
 
+typedef struct Fn1_86A2CObj {
+    u8 pad_0[0x118];
+    f32 unk_118;
+    f32 unk_11C;
+} Fn1_86A2CObj;
+
 f32 fn_1_86A2C(CarBody *car) {
     f32 result;
     s8 slot;
     Car *entry;
-    u8 *obj;
+    Fn1_86A2CObj *obj;
     f32 dz;
     f32 dy;
     f32 dx;
@@ -6995,7 +7001,7 @@ f32 fn_1_86A2C(CarBody *car) {
                 } else {
                     entry = NULL;
                 }
-                obj = entry->unk_394;
+                obj = (Fn1_86A2CObj *)entry->unk_394;
                 if (obj == NULL) {
                     fn_1_681C(car->unk_475, (void *)((u32 *)target));
                     dx = target[0] - car->pos.x;
@@ -7012,8 +7018,8 @@ f32 fn_1_86A2C(CarBody *car) {
                     f32 dy2;
                     f32 dist2;
                     ofs[0] = 0.0f;
-                    ofs[1] = 0.3f + *(f32 *)(obj + 0x118);
-                    ofs[2] = *(f32 *)(obj + 0x11C);
+                    ofs[1] = 0.3f + obj->unk_118;
+                    ofs[2] = obj->unk_11C;
                     lbl_8006DC6C(car->unk_EC);
                     x = car->pos.x;
                     y = car->pos.y;
