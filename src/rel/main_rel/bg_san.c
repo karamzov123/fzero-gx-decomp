@@ -809,12 +809,17 @@ typedef struct {
 extern void mathutil_mtxA_rotate_z(s16 angle);
 #define LIG_CLAMP01(x) ((x) < 0.0f ? 0.0f : ((x) > 1.0f ? 1.0f : (x)))
 
+typedef struct Fn1D8878Scene {
+    u8 pad_00[0x24];
+    void *view;
+} Fn1D8878Scene;
+
 /* src arrives as the owning object; its light source entry sits at +8 */
 void fn_1_D8878(LigSource *src) {
     BackgroundQuad packet;
     LigVec tmp;
     LigVec cam;
-    void *scene;
+    Fn1D8878Scene *scene;
     void *view;
     Obj_1_data_2A7E0_At3C *env;
     f32 dist;
@@ -863,7 +868,7 @@ void fn_1_D8878(LigSource *src) {
 
     packet.flags |= 2;
     packet.height = 2.0 * packet.width;
-    view = *(void **)((u8 *)scene + 0x24);
+    view = scene->view;
     fn_80074788(0);
     fn_80072864(1);
     fn_80073778(view, 0);
@@ -1479,7 +1484,7 @@ void fn_1_DA3A0(void *arg0) {
  s32 v1;
  u32 v2;
  u8 *v3;
- u8 *v16;
+ u16 *v16;
  u32 v17;
  s32 v18;
  s32 v19;
@@ -1522,11 +1527,10 @@ void fn_1_DA3A0(void *arg0) {
       mathutil_vec_cross_prod(&loc_20, &loc_14, &loc_8);
      }
     }
-    v16 = v3;
+    v16 = (u16 *)(v3 + 4);
     v17 = 0;
     while (v17 < *(v3 + 2)) {
-     v18 = *(u16 *)(v16 + 4);
-     v16 += 2;
+     v18 = *v16++;
      v17++;
      v19 = v1 + ((v18 << 6) + 12);
      ((struct VertexLocal *)v1)[v18].normal = loc_8;
