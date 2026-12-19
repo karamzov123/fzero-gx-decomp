@@ -263,10 +263,10 @@ s32 fn_1_3F8C(const char *name, TaskCallback callback, void *context, u32 priori
 
 // Store a value in the indexed entry of the active table.
 u32 fn_1_4010(u32 arg0, u32 arg1) {
-    u32 *table = (u32 *)lbl_1_bss_DAC;
-    u8 *entry = (u8 *)table[1] + arg0 * 36;
+    struct fn_1_3CF0_Mgr *table = (struct fn_1_3CF0_Mgr *)lbl_1_bss_DAC;
+    struct fn_1_3CF0_Node *entry = &table->fixed[arg0];
 
-    *(u32 *)(entry + 24) = arg1;
+    entry->unk_18 = arg1;
     return (u32)entry;
 }
 
@@ -275,27 +275,32 @@ struct fn_1_4030_lbl_1_bss_DA8 {
 };
 
 u32 fn_1_4030(u32 arg0) {
-    u32 v0;
+    u32 *v0;
     u32 v1;
     u32 v2;
-    v0 = *(u32 *)((*(struct fn_1_4030_lbl_1_bss_DA8 *)&lbl_1_bss_DA8).unk_0 + 8);
-    v1 = *(u32 *)(v0);
+    v0 = *(u32 **)((*(struct fn_1_4030_lbl_1_bss_DA8 *)&lbl_1_bss_DA8).unk_0 + 8);
+    v1 = *v0;
     v2 = arg0;
     if (v1 == 0) {
     v2 = 0;
     return v2;
     }
-    *(u32 *)((u8 *)v0 + 0) = v2;
+    *v0 = v2;
     v2 = v1;
     return v2;
 }
 
+typedef struct Fn1_4060Base {
+    u8 pad_00[0x8];
+    u32 *slot_08;
+} Fn1_4060Base;
+
 u32 fn_1_4060(void) {
-    u32 *base;
+    Fn1_4060Base *base;
     u32 *slot;
 
-    base = (u32 *)lbl_1_bss_DA8;
-    slot = *(u32 **)((u8 *)base + 8);
+    base = (Fn1_4060Base *)lbl_1_bss_DA8;
+    slot = base->slot_08;
     *slot = 0;
     return (u32)slot;
 }
@@ -401,6 +406,8 @@ struct fn_1_41A8_Manager {
     u32 field_0;
     u32 field_4;
     fn_1_41A8_Node *head;
+    u8 pad_0c[0xC];
+    List *list_18;
 };
 
 void fn_1_41A8(void) {
@@ -419,7 +426,7 @@ void fn_1_41A8(void) {
         entry = manager;
         i = 0;
         while (i < 32) {
-            node = (*(List **)((u8 *)entry + 0x18))->head;
+            node = entry->list_18->head;
             while (node != 0) {
                 callback = node->callback;
                 manager->head = node;
@@ -464,12 +471,12 @@ void fn_1_426C(u32 arg0) {
 
 // Store the value in the shared state object's field.
 void fn_1_4310(u32 arg0) {
-    *(u32 *)((u8 *)lbl_1_bss_DAC + 16) = arg0;
+    ((struct fn_1_3CF0_Mgr *)lbl_1_bss_DAC)->unk_10 = arg0;
 }
 
 // Store the current value in the shared state block.
 void fn_1_4324(u32 arg0) {
-    *(u32 *)((u8 *)lbl_1_bss_DAC + 20) = arg0;
+    ((struct fn_1_3CF0_Mgr *)lbl_1_bss_DAC)->unk_14 = arg0;
 }
 
 struct fn_1_4338_target {
