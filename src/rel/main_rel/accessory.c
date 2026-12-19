@@ -4591,17 +4591,17 @@ void fn_1_10C7B4(fn_1_10C7B4_AccessoryObject *self) {
                 u8 *entry;
                 int m;
                 u32 n;
-                u16 *p;
+                u8 *p;
 
                 lbl_8006DBAC(self->unk_C->unk_150->unk_8 +
                     lbl_1_data_3FFBC[self->unk_8] * 0x18c + 0x88);
                 entry = self->unk_24;
                 n = 0;
                 while (n < self->unk_18) {
-                    p = (u16 *)(entry + 4);
+                    p = entry;
                     for (m = 0; m < entry[2]; m++) {
-                        fn_8006E250(entry + 0x10, base + *p * 0x40);
-                        p++;
+                        fn_8006E250(entry + 0x10, base + *(u16 *)(p + 4) * 0x40);
+                        p += 2;
                     }
                     n++;
                     entry += 0x44;
@@ -13329,7 +13329,7 @@ void fn_1_128038(fn_1_128038_AccessoryObject *self) {
 
         {
             u8 *base;
-            u16 *p;
+            u8 *p;
             u8 *entry;
             int m;
             u32 n;
@@ -13341,10 +13341,10 @@ void fn_1_128038(fn_1_128038_AccessoryObject *self) {
             entry = self->unk_24;
             n = 0;
             while (n < self->unk_18) {
-                p = (u16 *)(entry + 4);
+                p = entry;
                 for (m = 0; m < entry[2]; m++) {
-                    fn_8006E250(entry + 0x10, base + *p * 0x40);
-                    p++;
+                    fn_8006E250(entry + 0x10, base + *(u16 *)(p + 4) * 0x40);
+                    p += 2;
                 }
                 n++;
                 entry += 0x44;

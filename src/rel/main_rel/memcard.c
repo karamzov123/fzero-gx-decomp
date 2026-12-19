@@ -6685,8 +6685,8 @@ void fn_1_AECCC(MemcardObj *arg0) {
                         fn_1_AB4F4_pal((struct CardTask *)arg0);
 #else
                         hdr = arg0->unk_24->unk_8C;
-                        arg0->unk_24->unk_94[2] = arg0->unk_24->unk_0;
-                        arg0->unk_24->unk_94[3] = hdr->name[0x1E];
+                        *(u8 *)(arg0->unk_24->unk_94 + 2) = arg0->unk_24->unk_0;
+                        *(u8 *)(arg0->unk_24->unk_94 + 3) = hdr->name[0x1E];
                         strncpy((void *)((char *)(arg0->unk_24->unk_94 + 4)), (void *)(lbl_1_data_3C7CC), 0x20);
                         strcpy((void *)((char *)path.w), (void *)(lbl_1_data_3C7D8));
                         if (lbl_801A66B4 != 5 && strcmp((void *)((const char *)hdr->name), (void *)(lbl_1_data_3C7E4)) == 0) {

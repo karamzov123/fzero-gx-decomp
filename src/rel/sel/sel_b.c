@@ -1483,8 +1483,8 @@ void fn_10_D044(void) {
     loc_8.alpha = v16;
     fn_1_51678(&loc_8, loc_8.image, 0, (s16)(v27 * 40), (s16)fn_1_48690(loc_8.image), 40);
     fn_1_4F734(&loc_8);
-    v35 = p_lbl_1_bss_8B3A0->unk_4;
-    if ((s32)v34 == (s32)(p_lbl_1_bss_8B3A0->unk_4 - 1)) {
+    v35 = *(s16 *)((u8 *)p_lbl_1_bss_8B3A0 + 4);
+    if ((s32)v34 == (s32)(*(s16 *)((u8 *)p_lbl_1_bss_8B3A0 + 4) - 1)) {
     loc_8 = lbl_1_rodata_26F8;
     loc_8.image = SEL_ICON(0xA127);
     loc_8.flags = 10;
