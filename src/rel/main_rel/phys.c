@@ -383,10 +383,18 @@ typedef struct DCFA4Obj {
     u32 unk_144;        /* 0x144 (324) */
 } DCFA4Obj;
 
+typedef struct DCFA4Sub {
+    u8 pad_00[0x94];
+    Vec3 unk_94;        /* 0x094 */
+    u8 pad_A0[0xAC];
+    u8 unk_14C[0x30];   /* 0x14C */
+    f32 unk_17C;        /* 0x17C */
+} DCFA4Sub;
+
 void fn_1_DCFA4(u32 arg0) {
     DCFA4Obj *obj = (DCFA4Obj *)arg0;
     u64 flags;
-    u32 v0;
+    DCFA4Sub *v0;
     DCFA4Mtx m1;
     DCFA4Mtx m2;
     Vec3 screen2;
@@ -437,13 +445,13 @@ void fn_1_DCFA4(u32 arg0) {
         draw_vec(&out2, angles2);
         fn_1_56298(0.0f, 0.0f, 0.0f, 0.0f);
         if ((obj->unk_138 & 0x80000000ULL) != 0) {
-            v0 = obj->unk_144;
+            v0 = (DCFA4Sub *)obj->unk_144;
             psvec_sub(&loc_74, &obj->unk_54, &delta2);
             lbl_8006D784(&m2);
-            lbl_8006DBAC((void *)(v0+0x14c));
+            lbl_8006DBAC(&v0->unk_14C);
             matrix_translation(&m2);
             lbl_8006DFE8(&m2);
-            fn_1_DDF80( (((Vec3 *)(v0+0x94))), ((Vec3 *)(&delta2)), ((Vec3 *)(&out3)), ((Vec3 *)(&out4)), *(f32 *)(v0+0x17c), *(f32 *)(v0+0x17c));
+            fn_1_DDF80(&v0->unk_94, ((Vec3 *)(&delta2)), ((Vec3 *)(&out3)), ((Vec3 *)(&out4)), v0->unk_17C, v0->unk_17C);
             lbl_8006DAEC();
             phys_draw_color(1);
             draw_vec(&out3, angles3);
@@ -565,6 +573,12 @@ static inline f32 fn_1_DD890_clamp(f32 value, f32 lower, f32 upper) {
     return value;
 }
 
+typedef struct DD890Entry {
+    u32 unk_00;         /* 0x00 */
+    u8 pad_04[0x28];
+    f32 unk_2C;         /* 0x2C (44) */
+} DD890Entry;
+
 void fn_1_DD890(PhysObj *arg0) {
     u32 v0;
     f32 v1;
@@ -573,7 +587,7 @@ void fn_1_DD890(PhysObj *arg0) {
     f32 v14;
     u32 v17;
     s16 i;
-    u32 v18;
+    DD890Entry *v18;
     s32 v19;
     f32 v20;
     f32 t6;
@@ -613,10 +627,10 @@ void fn_1_DD890(PhysObj *arg0) {
     lbl_8006DFE8(&arg0->unk_C4);
     if ((FLAGS & 0x2000000ULL) != 0) {
         v17 = lbl_1_bss_3BE0->unk_54;
-        v18 = v17 + (S(14) << 6);
-        *(u32 *)v18 &= 0x7FFFFFFF;
+        v18 = (DD890Entry *)(v17 + (S(14) << 6));
+        v18->unk_00 &= 0x7FFFFFFF;
         t6 = fn_1_E5734(arg0);
-        *(f32 *)(v18 + 44) = 1.0f - t6;
+        v18->unk_2C = 1.0f - t6;
         lbl_8006DBAC((Vec3 *)&arg0->unk_C4);
         if (S(10) == 5 || S(10) == 1) {
             v19 = (lbl_801A66A0 * 6) % 360;
@@ -625,17 +639,17 @@ void fn_1_DD890(PhysObj *arg0) {
         }
         lbl_8006DB74(&mtx);
         fn_1_9BBE4((void *)lbl_1_bss_3BE0->unk_54, S(14), S(14), (Vec3 *)&mtx);
-        *(u32 *)v18 |= 0x80000000;
+        v18->unk_00 |= 0x80000000;
         for (i = 0; i < 4; i++) {
             if (*(s16 *)((u8 *)arg0 + i * 2 + 0x10) != -1) {
-                v18 = lbl_1_bss_3BE0->unk_54 + (*(s16 *)((u8 *)arg0 + i * 2 + 0x10) << 6);
-                *(u32 *)v18 &= 0x7FFFFFFF;
+                v18 = (DD890Entry *)(lbl_1_bss_3BE0->unk_54 + (*(s16 *)((u8 *)arg0 + i * 2 + 0x10) << 6));
+                v18->unk_00 &= 0x7FFFFFFF;
                 t6 = fn_1_E5734(arg0);
-                *(f32 *)(v18 + 44) = 1.0f - t6;
+                v18->unk_2C = 1.0f - t6;
                 lbl_8006DBAC((Vec3 *)&arg0->unk_C4);
                 lbl_8006DB74(&mtx);
                 fn_1_9BBE4((void *)lbl_1_bss_3BE0->unk_54, *(s16 *)((u8 *)arg0 + i * 2 + 0x10), *(s16 *)((u8 *)arg0 + i * 2 + 0x10), (Vec3 *)&mtx);
-                *(u32 *)v18 |= 0x80000000;
+                v18->unk_00 |= 0x80000000;
             }
         }
     } else {
