@@ -575,6 +575,10 @@ void fn_1_F37F4(void) {
 }
 
 extern void *fn_1_86254(int);
+typedef struct ReplayRacer {
+    u8 pad_0[0x474];
+    s8 unk_474;
+} ReplayRacer;
 static inline void fn_1_F38C0_finish(ReplayState *state, u8 z0, u8 z1) {
     s32 i;
     ReplayState *bytes;
@@ -585,7 +589,7 @@ static inline void fn_1_F38C0_finish(ReplayState *state, u8 z0, u8 z1) {
     for (i = 0; i < 4; i++) {
         if (words->active[0] != 0) {
             s8 v = state->buffer->index;
-            *(s8 *)((u8 *)fn_1_86254(i) + 0x474) = v;
+            ((ReplayRacer *)fn_1_86254(i))->unk_474 = v;
             state->buffer->index++;
         }
         bytes->repeat[0] = z0;
