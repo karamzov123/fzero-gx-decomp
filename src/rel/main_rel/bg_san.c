@@ -809,12 +809,17 @@ typedef struct {
 extern void mathutil_mtxA_rotate_z(s16 angle);
 #define LIG_CLAMP01(x) ((x) < 0.0f ? 0.0f : ((x) > 1.0f ? 1.0f : (x)))
 
+typedef struct BgSanModelHeader {
+    u8 pad_0[0x24];
+    void *unk_24;
+} BgSanModelHeader;
+
 /* src arrives as the owning object; its light source entry sits at +8 */
 void fn_1_D8878(LigSource *src) {
     BackgroundQuad packet;
     LigVec tmp;
     LigVec cam;
-    void *scene;
+    BgSanModelHeader *scene;
     void *view;
     Obj_1_data_2A7E0_At3C *env;
     f32 dist;
@@ -824,7 +829,7 @@ void fn_1_D8878(LigSource *src) {
     s16 fade;
 
     env = lbl_1_data_2A7E0.unk_3C;
-    scene = lbl_1_bss_38458->entries[EFFECT_MODEL_46].model;
+    scene = (BgSanModelHeader *)lbl_1_bss_38458->entries[EFFECT_MODEL_46].model;
     src = ((LigObject *)src)->source;
 
     lbl_8006DCA4();
@@ -863,7 +868,7 @@ void fn_1_D8878(LigSource *src) {
 
     packet.flags |= 2;
     packet.height = 2.0 * packet.width;
-    view = *(void **)((u8 *)scene + 0x24);
+    view = scene->unk_24;
     fn_80074788(0);
     fn_80072864(1);
     fn_80073778(view, 0);
