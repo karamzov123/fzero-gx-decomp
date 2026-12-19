@@ -1208,20 +1208,30 @@ void ProfileMenuDisp(void *context) {
     fn_16_2B68(lbl_1_bss_8B614.unk_C);
 }
 
+typedef struct Fn165F18Obj {
+    u8 pad_00[0x0C];
+    s16 id_0C;
+    u8 pad_0E[0x02];
+    u8 vec_10[0x0C];
+    u8 vec_1C[0x0C];
+    s16 rot_x_28;
+} Fn165F18Obj;
+
 s32 fn_16_5F18(u32 arg0) {
+    Fn165F18Obj *obj = (Fn165F18Obj *)arg0;
     void *model;
 
-    fn_8006F038((void *)(arg0 + 16), (void *)(arg0 + 28), 0);
+    fn_8006F038(obj->vec_10, obj->vec_1C, 0);
     lbl_8006DCDC();
     fn_1_F7870(&lbl_1_data_1E5C0);
     lbl_8006D758();
-    mathutil_mtxA_rotate_x((s32)(182.04445f * *(s16 *)(arg0 + 40)));
+    mathutil_mtxA_rotate_x((s32)(182.04445f * obj->rot_x_28));
     mathutil_mtxA_rotate_y((s32)(182.04445f * (lbl_801A66A0 % 360)));
     lbl_8006E14C(2.0f);
     lbl_8006DB74(lbl_801A6D00->unk_60);
     lbl_8006DFE8(lbl_801A6D00->unk_60);
     fn_80072558();
-    model = &lbl_16_bss_220[*(s16 *)(arg0 + 12)];
+    model = &lbl_16_bss_220[obj->id_0C];
     fn_1_870BC(model, 0, model, 0, lbl_1_bss_8B614.unk_30 & 0xFF, 1.0f);
     return 0;
 }
