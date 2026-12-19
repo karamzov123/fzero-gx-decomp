@@ -407,10 +407,14 @@ s32 fn_12_3267C(SFHHandle *handle, s32 *result) {
 
 /* fzgx:begin fn_12_32714 */
 s32 fn_12_32714(SFHHandle *handle, s32 *result) {
-    const u8 *header = handle->header;
+    typedef struct {
+        u8 pad_0[0x88];
+        s16 unk_88;
+    } SFHHeader_88;
+    const SFHHeader_88 *header = (const SFHHeader_88 *)handle->header;
 
     if (!sfh_is_analyzable(handle)) return 0;
-    *result = sfh_swap_half(*(const s16 *)(header + 0x88));
+    *result = sfh_swap_half(header->unk_88);
     return 1;
 }
 /* fzgx:end fn_12_32714 */
