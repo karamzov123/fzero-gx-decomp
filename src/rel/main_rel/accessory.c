@@ -1806,7 +1806,13 @@ typedef struct {
 
 /* fn_1_126DE8 */
 typedef struct {
- u8 pad_0[12]; void *config; void *model;
+ u8 pad_0[0x88];
+ s32 kind;
+} Sig_fn_1_10846C_Config_126DE8;
+
+/* fn_1_126DE8 */
+typedef struct {
+ u8 pad_0[12]; Sig_fn_1_10846C_Config_126DE8 *config; void *model;
  u8 pad_14[4]; u32 groupCount,unk_1C;
  u8 pad_20[4]; Sig_fn_1_10846C_Group10846C_126DE8 *groups;
  void *unk_28; u8 pad_2C[4]; void *srcModel; u8 pad_34[0x30];
@@ -12895,9 +12901,9 @@ void fn_1_126DE8(Sig_fn_1_10846C_Obj10846C_126DE8 *obj) {
  u32 n;
  u32 j2;
  if (!obj) return;
- if (*(s32 *)((u8 *)obj->config+0x88)==27) width=13;
- else if (*(s32 *)((u8 *)obj->config+0x88)==4) width=15;
- else if (*(s32 *)((u8 *)obj->config+0x88)==22) width=11;
+ if (obj->config->kind==27) width=13;
+ else if (obj->config->kind==4) width=15;
+ else if (obj->config->kind==22) width=11;
  fn_1_10846C((void *)obj);
  for (i=0,p=obj->groups;i<obj->groupCount;i++,p++) {
   if (p->flags&1) { p->flags=0; p->weight=-1.0f; }
