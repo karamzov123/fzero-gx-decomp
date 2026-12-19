@@ -425,10 +425,10 @@ void *fn_1_485E8(s32 index, s32 value) {
 
 // Return the current bitmap width, or the default width when no bitmap is active.
 u16 fn_1_48690(u32 unused) {
-    void *bitmap = fn_1_48730(unused);
+    Tex_1_47AD4_Entry *bitmap = (Tex_1_47AD4_Entry *)fn_1_48730(unused);
 
     if (bitmap != 0) {
-        return *(u16 *)((u8 *)bitmap + 8);
+        return bitmap->unk_8;
     }
 
     return 8;
@@ -436,10 +436,10 @@ u16 fn_1_48690(u32 unused) {
 
 // Return the current bitmap height, or the default height when no bitmap is active.
 u16 fn_1_486C4(u32 value) {
-    void *bitmap = fn_1_48730(value);
+    Tex_1_47AD4_Entry *bitmap = (Tex_1_47AD4_Entry *)fn_1_48730(value);
 
     if (bitmap != 0) {
-        return *(u16 *)((u8 *)bitmap + 0xA);
+        return bitmap->unk_A;
     }
     return 8;
 }
