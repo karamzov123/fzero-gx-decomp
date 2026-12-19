@@ -3131,15 +3131,15 @@ void fn_1_5B188(EffectObject *p)
 
 /* fzgx:begin fn_1_5B30C */
 void fn_1_5B30C(EffectObject *arg0) {
-    u32 v0;
+    NodeObj *v0;
     u32 v1;
     f32 v2;
     u32 t3;
-    v0 = (u32)arg0->model;
+    v0 = arg0->model;
     lbl_8006D9D8(&arg0->pos);
     lbl_8006D7B0();
-    lbl_8006E14C((arg0->scale / *(f32 *)(v0 + 20)));
-    t3 = fn_1_54E34((void *)(v0 + 8), arg0->scale);
+    lbl_8006E14C((arg0->scale / v0->f14));
+    t3 = fn_1_54E34(&v0->v8, arg0->scale);
     v1 = t3;
     if ((s32)t3 != 0) {
     v1 = arg0->rot.z;
@@ -3148,8 +3148,7 @@ void fn_1_5B30C(EffectObject *arg0) {
     fn_1_5621C(v2, arg0->color.y, arg0->color.z, arg0->unk_B4);
     v1 = 1;
     fn_1_56000(v1, 3, 0);
-    v1 = v0;
-    fn_1_557C4((void *)v1);
+    fn_1_557C4(v0);
     v2 = 1.0f;
     fn_1_5621C(v2, v2, v2, v2);
     v1 = 1;
