@@ -1262,8 +1262,13 @@ typedef struct B03CC_Work {
     s32 unk_C;
     s32 unk_10;
     s32 unk_14;
-    u32 unk_18;
-    u32 unk_1C;
+    union {
+        u64 unk_18_u64;
+        struct {
+            u32 unk_18;
+            u32 unk_1C;
+        };
+    };
     u8 pad_20[0x20];
     u32 unk_40;
     s32 unk_44;
@@ -1304,8 +1309,13 @@ typedef struct B03CC_State {
     s32 unk_3C;
     u32 unk_40;
     u8 pad_44[4];
-    u32 unk_48;
-    u32 unk_4C;
+    union {
+        u64 unk_48_u64;
+        struct {
+            u32 unk_48;
+            u32 unk_4C;
+        };
+    };
     u32 unk_50;
     u8 unk_54[0x20];
 } B03CC_State;
@@ -2052,7 +2062,7 @@ void fn_1_AC6A8(Fn1AC6A8Data *data);
 void fn_1_AC6C8(void);
 void fn_1_AC6CC(fn_1_AC6CC_MemCardState *self);
 void fn_1_AC6DC(void);
-void fn_1_AC6E0(void *r3);
+void fn_1_AC6E0(Fn1AC6A8Data *data);
 void fn_1_AC700(void);
 void fn_1_AC704(void *r3);
 void fn_1_AC74C(void *r3);
@@ -4662,10 +4672,10 @@ void fn_1_AC6DC(void) {
 
 // fn_1_AC6E0: Write struct fields at offsets 0x8, 0xa, and 0x2a (with OR).
 
-void fn_1_AC6E0(void *r3) {
-    *(u16 *)((u8 *)r3 + 0x8) = MC_RAW(0x34);
-    *(u16 *)((u8 *)r3 + 0xa) = 0xe;
-    *(((u8 *)r3) + 0x2a) |= 0x4;
+void fn_1_AC6E0(Fn1AC6A8Data *data) {
+    data->unk8 = MC_RAW(0x34);
+    data->unka = 0xe;
+    data->unk2a |= 4;
 }
 
 // fn_1_AC700: empty in retail (single blr).
@@ -6675,8 +6685,8 @@ void fn_1_AECCC(MemcardObj *arg0) {
                         fn_1_AB4F4_pal((struct CardTask *)arg0);
 #else
                         hdr = arg0->unk_24->unk_8C;
-                        *(u8 *)(arg0->unk_24->unk_94 + 2) = arg0->unk_24->unk_0;
-                        *(u8 *)(arg0->unk_24->unk_94 + 3) = hdr->name[0x1E];
+                        arg0->unk_24->unk_94[2] = arg0->unk_24->unk_0;
+                        arg0->unk_24->unk_94[3] = hdr->name[0x1E];
                         strncpy((void *)((char *)(arg0->unk_24->unk_94 + 4)), (void *)(lbl_1_data_3C7CC), 0x20);
                         strcpy((void *)((char *)path.w), (void *)(lbl_1_data_3C7D8));
                         if (lbl_801A66B4 != 5 && strcmp((void *)((const char *)hdr->name), (void *)(lbl_1_data_3C7E4)) == 0) {
@@ -7459,7 +7469,7 @@ void fn_1_B03CC(B03CC_State *arg0) {
                             + ((u64)sbuf->serial_16 << 16)
                             + ((u64)sbuf->serial_32 << 32)
                             + ((u64)sbuf->serial_48 << 48)
-                        != *(u64 *)((u8 *)arg0->unk_24 + 0x18)) {
+                        != arg0->unk_24->unk_18_u64) {
                         arg0->unk_24->unk_4 = -124;
                         arg0->unk_24->unk_8 |= 2;
                         arg0->unk_24->unk_8 |= 0x800;
@@ -7552,7 +7562,7 @@ void fn_1_B03CC(B03CC_State *arg0) {
         case 0:
             if (arg0->unk_24->unk_0 == 1) {
                 arg0->unk_50 = 1;
-                *(u64 *)((u8 *)arg0 + 0x48) = *(u64 *)((u8 *)arg0->unk_24 + 0x18);
+                arg0->unk_48_u64 = arg0->unk_24->unk_18_u64;
                 lbl_1_bss_7730A = arg0->unk_0;
             }
             if (arg0->unk_24->unk_8 & 0x2000) {
