@@ -6599,7 +6599,7 @@ void fn_1_9550C(Owner *owner, Config *config) {
                 id = config->ids[i];
                 flags = 0;
                 if (state != 0) {
-                    void *target;
+                    EventNodeTarget *target;
                     s32 result;
 
                     result = fn_1_97174( (void *)((EventNode *)(Node *)(state)), (void *)0, (void *)fn_1_41418(owner->field_150->field_24, id));
@@ -6609,11 +6609,11 @@ void fn_1_9550C(Owner *owner, Config *config) {
                     state->field_12 = 0;
                     tmp_ra2 = state->field_26;
                     if (tmp_ra2 > 0) {
-                        target = state->field_28;
+                        target = (EventNodeTarget *)state->field_28;
                     } else {
-                        target = ((u8 *)state->field_34 + -state->field_4c * 0xc);
+                        target = (EventNodeTarget *)((u8 *)state->field_34 + -state->field_4c * 0xc);
                     }
-                    *(u16 *)((u8 *)target + 0xa) = (u16)result;
+                    target->field_A = (u16)result;
                 }
                 fn_1_943F8((void *)((Fn935E4Car *)(owner)), (void *)fn_1_41418(owner->field_154, id), current_value);
                 if (current_value > (50.0f)) {
