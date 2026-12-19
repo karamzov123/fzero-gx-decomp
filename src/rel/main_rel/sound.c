@@ -279,7 +279,7 @@ extern s32 lbl_1_data_34628[16];
 extern u32 ARFree(u32 *arg0);
 extern void ADXT_SetOutVol(ADXTHandle *arg0, s32 arg1);
 extern void ADXT_Stop(ADXTHandle *handle);
-extern s32 fn_1_D357C(void);
+extern s32 reset_is_requested(void);
 extern void ADXT_Destroy(ADXTHandle *arg0);
 extern void ADXT_Finish(void);
 extern void ADXM_ShutdownThrd(void);
@@ -1729,7 +1729,7 @@ void sound_system_shutdown(void) {
     #if VERSION == VERSION_JPN
             ADXT_Destroy(lbl_1_bss_6EAD0->bgm);
     #else
-            if (fn_1_D357C() == 0) {
+            if (reset_is_requested() == 0) {
                 ADXT_Destroy(lbl_1_bss_6EAD0->bgm);
             }
     #endif
@@ -1740,7 +1740,7 @@ void sound_system_shutdown(void) {
     #if VERSION == VERSION_JPN
             ADXT_Destroy(lbl_1_bss_6EAD0->voice);
     #else
-            if (fn_1_D357C() == 0) {
+            if (reset_is_requested() == 0) {
                 ADXT_Destroy(lbl_1_bss_6EAD0->voice);
             }
     #endif
@@ -1971,7 +1971,7 @@ void sound_scene_end(void) {
         return;
     }
 #if VERSION != VERSION_JPN
-    if (fn_1_D357C() != 0) {
+    if (reset_is_requested() != 0) {
         return;
     }
 #endif
@@ -2286,7 +2286,7 @@ void fn_1_A1364(void) {
         return;
     }
 #if VERSION != VERSION_JPN
-    if (fn_1_D357C() != 0) {
+    if (reset_is_requested() != 0) {
         return;
     }
 #endif

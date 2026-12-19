@@ -2042,7 +2042,7 @@ void fn_1_1067A8(void *arg0, f32 arg1, f32 arg2) {
 
 extern s32 fn_1_467F4(void);
 extern void fn_1_451E4(void);
-extern void fn_1_D3214(void);
+extern void reset_exec(void);
 extern u32 fn_1_46C70(char *);
 extern u32 fn_1_45B68(void *);
 extern u32 GXGetTexBufferSize(u16, u16, u32, u8, u8);
@@ -2081,7 +2081,7 @@ void fn_1_10688C(void) {
     fn_1_465D0("jpeg/compo.arc", 3);
     while (fn_1_467F4() != 0) {
         fn_1_451E4();
-        fn_1_D3214();
+        reset_exec();
     }
     lbl_1_bss_85B7C = fn_1_46C70("jpeg/compo.arc");
     lbl_1_bss_85B80 = 0;

@@ -153,9 +153,9 @@ extern void fn_1_13A994(s16, s16, f32, f32, s32, s16, s16, s32);
 extern void fn_1_14FC80(s16, MachineParameterRecord *);
 extern void fn_1_22B10(MachineParameterRecord *, f32);
 extern void fn_1_229EC(MachineParameterRecord *, f32 *, f32 *);
-extern void fn_1_A9868(void);
-extern void fn_1_AA350(s16 *x, s16 *y, GXColor *color, u32 n);
-extern void fn_1_AA538(void);
+extern void debug_draw_begin(void);
+extern void debug_draw_points(s16 *x, s16 *y, GXColor *color, u32 n);
+extern void debug_draw_end(void);
 extern u8 fn_1_D6740(u8);
 extern int fn_1_D6698(void);
 extern void fn_1_D66F8(u8 arg0, u8 *arg1, s8 *arg2);
@@ -3823,9 +3823,9 @@ void fn_1_139440(f32 value, s32 x, s32 y, s32 w, s32 h, s16 machine, s16 index) 
         }
     }
     fn_800728A8(1, 4, 5, 0);
-    fn_1_A9868();
-    fn_1_AA350(xs, ys, colors, 0x98);
-    fn_1_AA538();
+    debug_draw_begin();
+    debug_draw_points(xs, ys, colors, 0x98);
+    debug_draw_end();
     fn_800724C8();
     fn_8007245C(0x2200);
     fn_80074788(0);

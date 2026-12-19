@@ -9546,13 +9546,13 @@
     "module": "main_rel",
     "source": "rel/main_rel/driver_b.c",
     "symbols": [
-      "fn_1_A9868",
-      "fn_1_A9A28",
-      "fn_1_A9B70",
-      "fn_1_A9FFC",
-      "fn_1_AA188",
-      "fn_1_AA350",
-      "fn_1_AA538"
+      "debug_draw_begin",
+      "debug_draw_line",
+      "debug_draw_rect_outline",
+      "debug_draw_rect_fill",
+      "debug_draw_rect_grad",
+      "debug_draw_points",
+      "debug_draw_end"
     ],
     "status": "matching",
     "mw_version": "GC/2.5",
@@ -10374,10 +10374,10 @@
     "module": "main_rel",
     "source": "rel/main_rel/get_line.c",
     "symbols": [
-      "fn_1_106EB0",
-      "fn_1_1071C0",
-      "fn_1_1071E8",
-      "fn_1_10780C"
+      "get_line_update",
+      "get_line_clear",
+      "get_line_sample_point",
+      "get_line_get_cur_frame"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -11462,12 +11462,12 @@
     "module": "main_rel",
     "source": "rel/main_rel/rel_loader.c",
     "symbols": [
-      "fn_1_A96FC",
+      "rel_loader_load",
       "fn_1_A9764",
       "fn_1_A9790",
-      "fn_1_A97BC",
+      "rel_loader_unload",
       "fn_1_A97E4",
-      "fn_1_A9810",
+      "rel_loader_scene_main",
       "fn_1_A983C"
     ],
     "status": "matching",
@@ -11579,10 +11579,10 @@
     "module": "main_rel",
     "source": "rel/main_rel/reset.c",
     "symbols": [
-      "fn_1_D3214",
-      "fn_1_D332C",
-      "fn_1_D3474",
-      "fn_1_D357C",
+      "reset_exec",
+      "reset_check",
+      "reset_force",
+      "reset_is_requested",
       "lbl_1_data_3DBC0",
       "lbl_1_data_3DBC8"
     ],
@@ -11593,7 +11593,7 @@
     "split_resize_for": {
       "GFZJ01": {
         ".text": [
-          "fn_1_D332C"
+          "reset_check"
         ]
       }
     }
@@ -12695,8 +12695,8 @@
     "module": "main_rel",
     "source": "rel/main_rel/window_loader.c",
     "symbols": [
-      "fn_1_D2FC0",
-      "fn_1_D3020",
+      "window_load",
+      "window_load_rel",
       "fn_1_D3144",
       "fn_1_D3178",
       "fn_1_D31AC",

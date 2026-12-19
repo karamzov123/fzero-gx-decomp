@@ -2191,7 +2191,7 @@ extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 arg2, u32 arg3, u32 arg
 extern s32 __cvt_fp2unsigned(f32);
 extern s16 camera_get_entry_field_0xa4(u32);
 extern s32 camera_get_values(f32 *, f32 *);
-extern void fn_1_1071C0(void);
+extern void get_line_clear(void);
 extern void fn_1_12A2B8(u32 value);
 extern void fn_1_12A2C4(u32);
 extern void fn_1_12A2D0(s32);
@@ -6291,7 +6291,7 @@ void fn_1_854D4(void) {
             car->unk_49C = 0;
         }
     }
-    fn_1_1071C0();
+    get_line_clear();
     fn_1_46B4(__OSCurrHeap, lbl_1_bss_6D838, (const char *)lbl_1_data_1FFF0, 0xdeb);
     lbl_1_bss_6D838 = 0;
     lbl_1_bss_6D84A = 0;

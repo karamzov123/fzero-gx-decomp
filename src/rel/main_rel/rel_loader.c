@@ -27,7 +27,7 @@ void (*lbl_1_bss_71688)(void);
 void (*lbl_1_bss_7168C)(void);
 
 // Initialize the driver state and format its startup data.
-void fn_1_A96FC(void) {
+void rel_loader_load(void) {
     char buffer[0x48];
 
     lbl_1_bss_71670 = fn_1_451C();
@@ -43,7 +43,7 @@ void fn_1_A9790(void) {
     lbl_1_bss_71680();
 }
 
-void fn_1_A97BC(void) {
+void rel_loader_unload(void) {
     fn_1_A5C98(&lbl_1_bss_71674);
 }
 
@@ -51,7 +51,7 @@ void fn_1_A97E4(void) {
     lbl_1_bss_71684();
 }
 
-void fn_1_A9810(void) {
+void rel_loader_scene_main(void) {
     lbl_1_bss_71688();
 }
 

@@ -277,7 +277,7 @@ extern s32 fn_1_FA004(void);
 extern void fn_1_FA01C(void);
 extern s32 fn_1_FA088(void);
 extern void fn_1_FA0A0(void);
-extern void fn_1_106EB0(void);
+extern void get_line_update(void);
 extern void fn_1_129D9C(void *, Vec3 *, u8 *, void *, u8, u8, u8, f32);
 extern s16 fn_1_12C710(s32);
 extern s16 fn_1_12C7B8(s32);
@@ -510,7 +510,7 @@ void fn_15_260(void) {
     fn_1_3CC4();
     if (fn_1_8DB94() != 0) {
         fn_1_86254(0);
-        fn_1_106EB0();
+        get_line_update();
     }
     if (camera_get_flags() != 0) {
         camera_update();

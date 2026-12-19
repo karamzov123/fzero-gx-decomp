@@ -47,9 +47,9 @@ extern f32 lbl_8006D188(s32);
 extern s32 fn_1_4FC50(const FontDrawPacket *, u32, u16, u16, void *);
 extern void fn_1_52690(const FontDrawPacket *, FontVertex *);
 extern s8 fn_1_A5DC4(void);
-extern void fn_1_A9868(void);
-extern void fn_1_A9FFC(s16, s16, s16, s16, GXColor);
-extern void fn_1_AA538(void);
+extern void debug_draw_begin(void);
+extern void debug_draw_rect_fill(s16, s16, s16, s16, GXColor);
+extern void debug_draw_end(void);
 extern void fn_1_4E0F4(void);
 extern void fn_3_14794(u8 *canvas, s16 x, s16 y, GXColor color);
 void fn_3_1683C(const FontDrawPacket *packet, FontVertex *vertices);
@@ -482,17 +482,17 @@ void fn_3_1683C(const FontDrawPacket *packet, FontVertex *vertices) {
     if (fn_1_A5DC4()) {
         off = 4 / WINDOW.zoom;
     }
-    fn_1_A9868();
+    debug_draw_begin();
     for (i = 0; i < 256 / size; i++) {
         for (j = off; j < 256 / size - off; j++) {
             if ((i % 2) ^ (j % 2)) {
-                fn_1_A9FFC(x + size * j, y + size * i, size, size, dark);
+                debug_draw_rect_fill(x + size * j, y + size * i, size, size, dark);
             } else {
-                fn_1_A9FFC(x + size * j, y + size * i, size, size, light);
+                debug_draw_rect_fill(x + size * j, y + size * i, size, size, light);
             }
         }
     }
-    fn_1_AA538();
+    debug_draw_end();
     fn_1_4E0F4();
 }
 

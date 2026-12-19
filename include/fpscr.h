@@ -15,7 +15,7 @@
  * it with the surrounding code (fn_1_1030D4).
  *
  * The stack word pair is an s32 array, not a double: retail homes it at 4-byte
- * alignment (fn_1_106EB0 stores to 0xc(r1)). Each inline site gets its own home. */
+ * alignment (get_line_update stores to 0xc(r1)). Each inline site gets its own home. */
 static inline s32 fpscr_floor(register f32 x) {
     register f64 t;
     register f64 fpscr;

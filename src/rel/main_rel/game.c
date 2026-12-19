@@ -1604,7 +1604,7 @@ extern void fn_1_104710(void);
 extern void Starter(void);
 extern void StarterDisp(void);
 extern void fn_1_105724(void);
-extern void fn_1_106EB0(void *);
+extern void get_line_update(void *);
 extern void fn_1_1280(s32);
 extern void fn_1_128F10(void);
 extern void Check(void);
@@ -1837,8 +1837,8 @@ extern void fn_1_D1F88(void);
 extern void Face(void);
 extern void FaceDisp(void);
 extern u32 fn_1_D2FB0(void);
-extern void fn_1_D3214(void);
-extern void fn_1_D3474(void);
+extern void reset_exec(void);
+extern void reset_force(void);
 extern void fn_1_DCF54(GameVec *, GameVec *, GameVec *);
 extern u32 fn_1_E3324(void);
 extern void fn_1_E35F0(void);
@@ -5915,7 +5915,7 @@ void fn_1_33A20(void)
         fn_1_EB080(4);
         return;
     case 0x1000:
-        fn_1_D3474();
+        reset_force();
         return;
     case 0x2000:
         fn_1_304A8();
@@ -7123,7 +7123,7 @@ void fn_1_37AA8(void)
     fn_1_3CC4();
     fn_1_435C(lbl_1_bss_25CA4);
     if (fn_1_8DB94() != 0) {
-        fn_1_106EB0(fn_1_86254(0));
+        get_line_update(fn_1_86254(0));
     }
     if (camera_get_flags() != 0) {
         camera_update();
@@ -9513,7 +9513,7 @@ void fn_1_3F5F8(void)
 void fn_1_3F75C(void) {
     while (fn_1_467F4() || fn_1_13018()) {
         fn_1_451E4();
-        fn_1_D3214();
+        reset_exec();
         VIWaitForRetrace();
     }
 }

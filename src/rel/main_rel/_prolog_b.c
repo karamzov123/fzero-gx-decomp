@@ -35,7 +35,7 @@ struct fn_1_1FE8_Arg1 {
 
 extern void fn_1_15665C(u32, s32);
 extern void fn_1_156730(s32 index);
-extern void fn_1_D332C(void *);
+extern void reset_check(void *);
 extern void PADRead(void *);
 extern u32 SIProbe(s32 chan);
 extern s32 fn_8006B294(s32 index, u32 *out);
@@ -54,7 +54,7 @@ extern s32 fn_1_3FC28(void);
 extern void fn_1_21E4(PadAxes *axes);
 extern void fn_1_F2820(PadControl *controls, u8 *newly, u8 *previous);
 extern void fn_1_2F04(void);
-extern s32 fn_1_D357C(void);
+extern s32 reset_is_requested(void);
 
 
 /* Owned .rodata, .data, .bss for _prolog_b.c */
@@ -283,7 +283,7 @@ void fn_1_1304(Sig_fn_8001CF80_PADStatus *pads) {
         resetBits = 0;
     }
 
-    fn_1_D332C(pads);
+    reset_check(pads);
 }
 
 /* Ideal octagonal gate of the control stick. */
@@ -1213,7 +1213,7 @@ void fn_1_3920(void) {
 
     
     flag = lbl_1_data_2B64;
-    if (fn_1_D357C() == 0) {
+    if (reset_is_requested() == 0) {
         lbl_1_data_2B64 = 0;
         if (flag != 0) {
             lbl_1_bss_D6C = 0;
@@ -1252,7 +1252,7 @@ void fn_1_3920(void) {
                 m[2] |= out[2].val;
                 m[3] |= out[3].val;
             }
-            fn_1_D332C((u16 *)out);
+            reset_check((u16 *)out);
         }
     }
 }

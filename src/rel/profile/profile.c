@@ -3971,7 +3971,7 @@ extern void fn_1_451E4(void);
 extern void fn_1_469BC(void);
 #include "rel/main_rel/heap.h"
 extern void fn_1_8D168(ProfileSlot *);
-extern void fn_1_D3214(void);
+extern void reset_exec(void);
 void _epilog(void) {
     s16 i;
 
@@ -4034,7 +4034,7 @@ void _epilog(void) {
     while (fn_1_467F4() != 0) {
         fn_1_451E4();
         fn_1_3308();
-        fn_1_D3214();
+        reset_exec();
         VIWaitForRetrace();
     }
 #if VERSION == VERSION_PAL

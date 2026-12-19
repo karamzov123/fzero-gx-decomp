@@ -63,7 +63,7 @@ extern void fn_80006914(void (*)(void));
 extern void fn_80006AEC(void (*)(void));
 extern void fn_800068F4(void (*)(void));
 extern void fn_80006904(void (*)(void));
-extern void fn_1_D3214(void);
+extern void reset_exec(void);
 extern void fn_1_B7E48(void);
 extern void fn_1_AA590(void);
 extern void sound_aram_init(void);
@@ -73,7 +73,7 @@ extern void fn_1_487EC(void);
 extern void fn_1_479B0(void);
 extern void fn_1_4DDC0(void);
 extern void fn_1_72848(void);
-extern void fn_1_D2FC0(void);
+extern void window_load(void);
 extern void fn_1_A8F40(s32);
 extern void fn_1_A5DEC(void);
 extern void fn_1_E9C(void);
@@ -129,7 +129,7 @@ extern s32 fn_8006FDEC(void);
 extern void fn_1_D0E74(void);
 extern void fn_1_D0F60(void);
 extern void fn_80007C60(s32);
-extern void fn_1_D3474(void);
+extern void reset_force(void);
 extern void fn_1_4928(void);
 extern void fn_1_9E1D0(void);
 extern void GXReadGPMetric(u32 *, u32 *);
@@ -351,7 +351,7 @@ void _prolog(void) {
 #endif
     fn_1_668();
     fn_1_A8D84();
-    fn_80006914(fn_1_D3214);
+    fn_80006914(reset_exec);
     fn_80006AEC(fn_1_B7E48);
     fn_800068F4(fn_1_E34);
     fn_80006904(fn_1_E78);
@@ -367,7 +367,7 @@ void _prolog(void) {
     fn_1_479B0();
     fn_1_4DDC0();
     fn_1_72848();
-    fn_1_D2FC0();
+    window_load();
     fn_1_A8F40(0xFF);
     fn_1_A5DEC();
     lbl_801A66C0 = 0;
@@ -445,7 +445,7 @@ void _prolog(void) {
         if (lbl_1_bss_7180C != 0) {
             fn_1_B4AC0();
         }
-        fn_1_D3214();
+        reset_exec();
         fn_1_4FFC();
         fn_1_451E4();
         lbl_801A66BB = 0;
@@ -492,7 +492,7 @@ void _prolog(void) {
         t3 = fn_8006FFDC();
         if (fn_8006FDEC() != 0) {
             OSReport("Ord ID: %d\n2D ID: %d\nLast ID: %d\n", t1, t2, t3);
-            fn_1_D3474();
+            reset_force();
         }
         fn_1_4928();
         fn_1_9E1D0();

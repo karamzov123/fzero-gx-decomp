@@ -63,7 +63,7 @@ extern u32 fn_80008C20(void *, void *, void *);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s16);
 extern void mathutil_mtxA_rotate_z(s16);
-extern u32 fn_1_10780C(CamVec *, CamVec *, CamVec *, f32 *);
+extern u32 get_line_get_cur_frame(CamVec *, CamVec *, CamVec *, f32 *);
 extern void fn_1_49514(CamColor);
 extern void fn_1_55210(void *value);
 extern void fn_1_55FC4(f32 scale);
@@ -251,7 +251,7 @@ void fn_1_BD54(void) {
 
     lbl_1_data_4068 += lbl_1_bss_A48[0].held.substickY * 2;
     lbl_1_bss_1010 += 0.02 * lbl_1_bss_A48[0].held.substickX;
-    flags = fn_1_10780C(&a, &b, &c, &value);
+    flags = get_line_get_cur_frame(&a, &b, &c, &value);
     fn_80008C20(&a, &b, &c);
     if ((flags & 0x1400000) && !(flags & 1)) {
         lbl_8006E0B4(lbl_1_bss_1010, value, 60.0f);

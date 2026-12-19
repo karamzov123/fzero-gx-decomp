@@ -357,10 +357,10 @@ extern void GXPokeAlphaRead(u32 arg0);
 extern u32 fn_1_3F7E0(void);
 extern void fn_1_53830(u32, f32, u8, GXColor *, GXColor *);  /* fzgx-allow: S2 prototype matches the definition in font.c */
 extern u16 fn_1_A5DB0(void);
-extern void fn_1_A9868(void);
-extern void fn_1_A9B70(s16 x, s16 y, s16 w, s16 h, GXColor color);
-extern void fn_1_A9FFC(s16 x, s16 y, s16 w, s16 h, GXColor color);
-extern void fn_1_AA538(void);
+extern void debug_draw_begin(void);
+extern void debug_draw_rect_outline(s16 x, s16 y, s16 w, s16 h, GXColor color);
+extern void debug_draw_rect_fill(s16 x, s16 y, s16 w, s16 h, GXColor color);
+extern void debug_draw_end(void);
 /* The result is signed for its caller: fn_1_C8294 tests it with cmpwi. face.c defines it as u32 (lwz, blr fits both). */
 extern void GXPeekARGB(u16 x, u16 y, u32 *color);
 void fn_1_C47B4(void);
@@ -534,7 +534,7 @@ void fn_1_D0F60(void) {
     cell_h = lbl_1_data_3D648.unk_14;
     hw = cols / 2;
     hh = rows / 2;
-    fn_1_A9868();
+    debug_draw_begin();
     for (i = -hw; i <= hw; i++) {
         for (j = -hh; j <= hh; j++) {
             if (((lbl_1_data_3D648.unk_4 + i) > 639.0f ? 0 : (lbl_1_data_3D648.unk_4 + i) >= 0)
@@ -544,23 +544,23 @@ void fn_1_D0F60(void) {
                 c.r = (argb & 0xFF0000) >> 16;
                 c.g = (argb & 0xFF00) >> 8;
                 c.b = argb & 0xFF;
-                fn_1_A9FFC(x0 + i * cell_w + 1, y0 + j * cell_h + 1, cell_w - 1, cell_h - 1, c);
+                debug_draw_rect_fill(x0 + i * cell_w + 1, y0 + j * cell_h + 1, cell_w - 1, cell_h - 1, c);
                 if (i == 0 && j == 0) {
                     static const GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
-                    fn_1_A9B70(x0 - 1, y0 - 1, cell_w + 2, cell_h + 2, white);
+                    debug_draw_rect_outline(x0 - 1, y0 - 1, cell_w + 2, cell_h + 2, white);
                 }
             }
         }
     }
     {
         static const GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
-        fn_1_A9B70(lbl_1_data_3D648.unk_4 - hw - 1,
+        debug_draw_rect_outline(lbl_1_data_3D648.unk_4 - hw - 1,
                    480.0f * (lbl_1_data_3D648.unk_6 - hh - 1) / fn_1_A5DB0(),
                    cols + 2,
                    480.0f * (rows + 2) / fn_1_A5DB0(),
                    white);
     }
-    fn_1_AA538();
+    debug_draw_end();
 }
 
 extern u32 fn_1_3F7E0(void);

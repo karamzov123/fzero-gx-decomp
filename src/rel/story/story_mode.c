@@ -210,7 +210,7 @@ extern u8 fn_1_B7C00(void);
 extern u32 fn_1_C6F8C(u32);
 extern void fn_1_C7224(void);
 extern s32 camera_get_state(void);
-extern void fn_1_D3214(void);
+extern void reset_exec(void);
 extern void fn_1_F1B78(s32);
 extern s32 fn_1_F7EDC(s16);
 extern s32 fn_1_F7BE4(s16);
@@ -6161,7 +6161,7 @@ void fn_7_3FCC(void) {
 void fn_7_4050(void) {
     while (fn_1_467F4() || fn_1_13018()) {
         fn_1_451E4();
-        fn_1_D3214();
+        reset_exec();
         VIWaitForRetrace();
     }
 }

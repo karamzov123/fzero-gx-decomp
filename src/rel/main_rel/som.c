@@ -394,7 +394,7 @@ extern void fn_1_45964(void *a, void *buf, int n, u32 off, void *cb);
 extern void fn_1_1383C(void);
 extern void fn_8000659C(void);
 extern void fn_1_3308(void);
-extern void fn_1_D3214(void);
+extern void reset_exec(void);
 typedef struct {
     u8 _0[0x2328];
     volatile u32 w2328;   // 0x2328  read cursor (active buffer)
@@ -434,7 +434,7 @@ u8 fn_1_1361C(void *a, void *b_ptr) {
         while (s->w23bc == 0) {
             fn_8000659C();
             fn_1_3308();
-            fn_1_D3214();
+            reset_exec();
             VIWaitForRetrace();
         }
         if (n > 0) {

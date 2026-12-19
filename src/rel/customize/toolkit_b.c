@@ -208,9 +208,9 @@ s32 fn_3_1EC2C(void);
 void fn_3_23724(s16 x, s16 y, s16 z, f32 width, f32 height, f32 position, f32 length);
 void fn_3_21300(s16 arg0, s16 arg1, s16 arg2);
 extern u32 fn_1_151E20(u32, s16);
-extern void fn_1_A9868(void);
-extern void fn_1_AA188(s16 x, s16 y, s16 w, s16 h, GXColor c0, GXColor c1, GXColor c2, GXColor c3);
-extern void fn_1_AA538(void);
+extern void debug_draw_begin(void);
+extern void debug_draw_rect_grad(s16 x, s16 y, s16 w, s16 h, GXColor c0, GXColor c1, GXColor c2, GXColor c3);
+extern void debug_draw_end(void);
 extern void fn_1_4E0F4(void);
 extern u8 fn_1_B7C00(void);
 extern s32 fn_1_F8158(s32);
@@ -3167,13 +3167,13 @@ void fn_3_268D0(const struct FontDrawPacket *packet, struct FontVertex *vertices
     right.g = fn_1_151E20(value, 1);
     right.b = fn_1_151E20(value, 2);
     right.a = 255;
-    fn_1_A9868();
+    debug_draw_begin();
     if (fn_1_A5DC4()) {
-        fn_1_AA188(packet->x - 37.0f, packet->y - 6.0f, 129, 11, packet->color, right, right, packet->color);
+        debug_draw_rect_grad(packet->x - 37.0f, packet->y - 6.0f, 129, 11, packet->color, right, right, packet->color);
     } else {
-        fn_1_AA188(packet->x - 84.0f, packet->y - 6.0f, 170, 11, packet->color, right, right, packet->color);
+        debug_draw_rect_grad(packet->x - 84.0f, packet->y - 6.0f, 170, 11, packet->color, right, right, packet->color);
     }
-    fn_1_AA538();
+    debug_draw_end();
     fn_1_4E0F4();
 }
 
