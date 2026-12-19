@@ -428,13 +428,18 @@ typedef struct {
 } fn_1_A7294_Vec3;
 
 typedef struct {
+    u8 pad_0[0x360];
+    s16 unk_360;
+} A7294Sub;
+
+typedef struct {
     u8 pad_0[0x324];
     u32 unk_324;
     s8 unk_328;
     u8 pad_329[0x67];
     u32 unk_390;
     void *unk_394[3];
-    u32 unk_3a0;
+    A7294Sub *unk_3a0;
     u8 pad_3a4[0x9C];
 } A7294Elem;
 
@@ -476,7 +481,7 @@ void fn_1_A7294(A7294Elem *arg0, u32 count) {
                 if (!(c >= 0x29 && e->unk_3a0 != 0)) {
                     vec = 0;
                 } else {
-                    s16 k = *(s16 *)(e->unk_3a0 + 0x360);
+                    s16 k = e->unk_3a0->unk_360;
                     if (k >= 0x19 && k <= 0x31) {
                         vec = &lbl_1_data_35864[(k - 0x19) * 0xC];
                     } else {
