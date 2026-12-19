@@ -41,6 +41,11 @@ typedef struct GetLineObj {
     LineEntry *line;
 } GetLineObj;
 
+typedef struct LineEntryGroup {
+    u8 pad_0[0x1C];
+    s32 count;
+} LineEntryGroup;
+
 extern f32 lbl_1_bss_7AC88;
 extern f32 lbl_1_bss_7AC9C;
 
@@ -141,6 +146,7 @@ void fn_1_1071C0(void) {
 #define SAMPLE(i) (*(s8 *)(lbl_1_bss_86EC0 + (i) + (lbl_1_bss_86EC7 << 9)))
 #define SAMPLE_AT(i) (*(s8 *)(lbl_1_bss_86EC0 + ((i) + (lbl_1_bss_86EC7 << 9))))
 u32 fn_1_1071E8(u8 *arg0,u32 arg1,void *arg2,void *arg3,void *arg4) {
+ LineEntryGroup *group = (LineEntryGroup *)arg0;
  f32 loc_C,loc_8;
  s32 v1,v2;
  LineEntry *v4;
@@ -150,7 +156,7 @@ u32 fn_1_1071E8(u8 *arg0,u32 arg1,void *arg2,void *arg3,void *arg4) {
  u32 t0;
  t0=fn_1_214C4(&loc_8,0,arg1*lbl_1_bss_7AC88);
  fn_1_17920(t0,0,loc_8);
- v1=*(s32*)(arg0+28);
+ v1=group->count;
  if(v1==1) v2=0;
  else v2=lbl_1_bss_86EC7%(v1-1)+1;
  v4=(void*)(arg0+(v2<<7)+1024);
