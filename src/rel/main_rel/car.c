@@ -3122,7 +3122,6 @@ static f32 depth_fade_far(f32 z, f64 absZ) {
 
 #undef lbl_1_bss_6D7E8
 
-#define HW_F32(off) (*(f32 *)((u8 *)mathutilData + (off)))
 
 
 void fn_1_7EB8C(Car *arg0) {
@@ -3148,14 +3147,14 @@ void fn_1_7EB8C(Car *arg0) {
     }
 
 
-    psvec_set(&vec, HW_F32(0x2C), HW_F32(0x1C), HW_F32(0xC));
+    psvec_set(&vec, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
 
     arg_f = 0.0f;
 
-    if (__fabsf(HW_F32(0x2C)) < 0.00000011920928955078125) {
+    if (__fabsf(mathutilData->mtxA[2][3]) < 0.00000011920928955078125) {
         arg_f = 0.0f;
-    } else if (HW_F32(0x2C) < 0.15000000074505807) {
-        arg_f = 1.0f + 0.05f / HW_F32(0x2C);
+    } else if (mathutilData->mtxA[2][3] < 0.15000000074505807) {
+        arg_f = 1.0f + 0.05f / mathutilData->mtxA[2][3];
     }
 
     lbl_8006DB74(lbl_801A6D00->unk_60);
@@ -3197,7 +3196,7 @@ typedef struct {
 static inline f32 fn_1_7ECB8_fade(f32 z, f64 limit, f32 k) {
     Vec3 pos;
 
-    psvec_set(&pos, z, HW_F32(0x1C), HW_F32(0xC));
+    psvec_set(&pos, z, mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     return depth_fade(z, PPC_FABS(z), limit, k);
 }
 
@@ -3227,7 +3226,7 @@ void fn_1_7ECB8(Car *car, u32 part, u32 flags, f32 arg3) {
             }
             lbl_8006E0A4(model);
         }
-        fn_1_7ECB8_light(fn_1_7ECB8_fade(HW_F32(0x2C), 0.15000000074505807, 0.05000000074505806f));
+        fn_1_7ECB8_light(fn_1_7ECB8_fade(mathutilData->mtxA[2][3], 0.15000000074505807, 0.05000000074505806f));
         fn_80072558();
         fn_80072558();
         fn_1_556B8((void *)models[(s16)part][car->lod].set->entries[0].unk_0);
@@ -3248,7 +3247,7 @@ void fn_1_7ECB8(Car *car, u32 part, u32 flags, f32 arg3) {
             fn_80008BA8(&pos, &car->unk_208[0].unk_0, sizeof(Vec3));
             lbl_8006E0A4(&pos);
         }
-        fn_1_7ECB8_light(fn_1_7ECB8_fade(HW_F32(0x2C), 0.15000000074505807, 0.05000000074505806f));
+        fn_1_7ECB8_light(fn_1_7ECB8_fade(mathutilData->mtxA[2][3], 0.15000000074505807, 0.05000000074505806f));
         fn_80072558();
         fn_80072558();
         fn_1_556B8((void *)models[0][car->lod].set->entries[0].unk_0);
@@ -3277,7 +3276,7 @@ void fn_1_7ECB8(Car *car, u32 part, u32 flags, f32 arg3) {
             }
         }
         if (car->lod == 0) {
-            z = HW_F32(0x2C);
+            z = mathutilData->mtxA[2][3];
             model = (void *)models[0][car->lod].set->entries[(s16)part].unk_0;
             fn_1_7ECB8_light(fn_1_7ECB8_fade(z, 0.12999999932944775, 0.029999999329447746f));
             fn_80072558();
@@ -3362,7 +3361,6 @@ void *fn_1_7F254(void *arg0, s16 arg1) {
 }
  
 #undef DEG_TO_S16
-#undef HW_F32
 /* fzgx:end fn_1_7F254 */
 
 /* fzgx:begin fn_1_7F3AC */
@@ -9502,9 +9500,8 @@ static f64 sign_of(f32 x) {
     return (x < 0.0f) ? -1.0 : 1.0;
 }
 
-/* the locked-cache matrix at 0xE0000000 (car_test.c spells it the same way) */
+/* mathutilData: matrix A in the locked cache (LC_BASE, mathutil_lc.h) */
 
-#define HW_F32(off) (*(f32 *)((u8 *)mathutilData + (off)))
 
 static inline CarProgress *fn_1_8B9B8_progress(s32 seat) {
     return (lbl_1_bss_6D838 != NULL) ? lbl_1_bss_6D838[seat].unk_49C : NULL;
@@ -9679,7 +9676,7 @@ void fn_1_8B9B8(struct Race8B9B8 *race) {
                     a.z = 0.0f;
                     a.y = y;
                 }
-                psvec_set(&b, HW_F32(0x2C), HW_F32(0x1C), HW_F32(0xC));
+                psvec_set(&b, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
                 {
                     f64 s = sign_of(b.x);
                     lbl_8006D6FC(&a, &b);
@@ -9707,7 +9704,7 @@ void fn_1_8B9B8(struct Race8B9B8 *race) {
                     a.z = 0.0f;
                     a.y = y;
                 }
-                psvec_set(&b, HW_F32(0x2C), HW_F32(0x1C), HW_F32(0xC));
+                psvec_set(&b, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
                 dist = PPC_FABS(b.x);
                 half = 0.5f * q->unk_3C;
                 if (dist <= half) {
@@ -9776,7 +9773,6 @@ void fn_1_8B9B8(struct Race8B9B8 *race) {
     }
 }
 
-#undef HW_F32
 /* fzgx:end fn_1_8B9B8 */
 
 /* fzgx:begin fn_1_8C3EC */

@@ -2815,7 +2815,7 @@ void fn_1_E2DCC(void) {
                 obj->unk_F4.x = story->unk_14.x * story->unk_4.x;
                 obj->unk_F4.y = story->unk_14.y * story->unk_4.y;
                 obj->unk_F4.z = story->unk_14.z * story->unk_4.z;
-                /* Locked cache: the current matrix at 0xE0000000 is not a data symbol. */
+                /* Locked cache: the current matrix at LC_BASE is not a data symbol. */
                 mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], &obj->unk_54);
                 obj->unk_60 = obj->unk_54;
                 fn_8006F6A8( (BgForMatrixAngles *)(s16 *)(angles));

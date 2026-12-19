@@ -4430,7 +4430,7 @@ void fn_1_18784(u32 arg0, Motion *a, Vec3 *b, void *c, f32 d)
         if (p != 0) {
             lbl_8006DB74((void *)p);
             p->pos = *b;
-            /* Locked cache: the current matrix at 0xE0000000 is not a data symbol. */
+            /* Locked cache: the current matrix at LC_BASE is not a data symbol. */
             mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], &p->v0);
             p->e.x = -lbl_801A6D00->mtxA[0][2];
             p->e.y = -lbl_801A6D00->mtxA[1][2];
