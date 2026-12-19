@@ -1186,10 +1186,13 @@ void fn_1_438AC(Fn142E74Object *arg0, Fn142E74Entry *arg1, s32 arg2) {
         } else if ((arg1->flags & 4) == 0) {
             lbl_8006DFC4(arg1->base_mtx);
         }
-        *(f32 *)((u8 *)arg1 + 184) = 1.0f;
-        *(f32 *)((u8 *)arg1 + 188) = 1.0f;
-        *(f32 *)((u8 *)arg1 + 192) = 1.0f;
-        fn_1_442D8((u8 *)arg1 + 184, v5, (u16)v1, v0, arg2);
+        {
+            f32 *dst = &arg1->scale_x;
+            dst[0] = 1.0f;
+            dst[1] = 1.0f;
+            dst[2] = 1.0f;
+            fn_1_442D8(dst, v5, (u16)v1, v0, arg2);
+        }
         arg1->scale_x *= scale.x;
         arg1->scale_y *= scale.y;
         arg1->scale_z *= scale.z;
