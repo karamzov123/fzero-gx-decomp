@@ -1476,20 +1476,19 @@ typedef struct Fn1DA3A0Obj {
 void fn_1_DA3A0(void *arg0) {
  Fn1DA3A0Obj *obj = (Fn1DA3A0Obj *)arg0;
  u32 v0;
- s32 v1;
+ struct VertexLocal *v1;
  u32 v2;
  u8 *v3;
  u8 *v16;
  u32 v17;
  s32 v18;
- s32 v19;
  Vec3 loc_20;
  Vec3 loc_14;
  Vec3 loc_8;
  if (obj != 0) {
   v0 = obj->unk_04;
   if (v0 != 0) {
-   v1 = (s32)fn_80077B14((void *)v0);
+   v1 = (struct VertexLocal *)fn_80077B14((void *)v0);
    v2 = 0;
    v3 = (u8 *)(obj->ptr_14 + 2108);
    while (v2 < (obj->count_0C - 31)) {
@@ -1528,8 +1527,7 @@ void fn_1_DA3A0(void *arg0) {
      v18 = *(u16 *)(v16 + 4);
      v16 += 2;
      v17++;
-     v19 = v1 + ((v18 << 6) + 12);
-     ((struct VertexLocal *)v1)[v18].normal = loc_8;
+     v1[v18].normal = loc_8;
     }
     v2++;
     v3 += 68;
