@@ -181,10 +181,10 @@ void fn_12_D948(MPVMCContext *context) {
             w1 = ((const u32 *)reference0)[1];
             a1 = ((const u32 *)reference1)[1];
             w0 = ((const u32 *)reference0)[0];
-            w2 = *(const u16 *)(reference0 + 8);
+            w2 = ((const u16 *)reference0)[4];
             reference0 += stride;
             a0 = ((const u32 *)reference1)[0];
-            a2 = *(const u16 *)(reference1 + 8);
+            a2 = ((const u16 *)reference1)[4];
             reference1 += stride;
             w0 = (w0 << 16) | (w1 >> 16);
             a0 = (a0 << 16) | (a1 >> 16);
