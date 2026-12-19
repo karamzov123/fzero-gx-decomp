@@ -6564,7 +6564,7 @@ void fn_1_95238(u32 arg0, EventList_95158 *arg1) {
         v1 += 4;
         v0++;
     }
-    fn_1_95238_setPart((RobPartCtx *)arg0, *(u16 *)((u8 *)arg1 + 2));
+    fn_1_95238_setPart((RobPartCtx *)arg0, arg1->field_2);
 }
 /* fzgx:end fn_1_95238 */
 
