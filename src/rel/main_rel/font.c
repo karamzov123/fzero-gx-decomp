@@ -217,7 +217,7 @@ typedef struct FontViewer {
 
 
 
-/* fn_1_549F4 */
+/* frustum_set_camera */
 typedef struct {
     f32 zero;
     f32 deg;

@@ -293,7 +293,7 @@ void fn_1_FAB40(void) {
             record = list->records[slot];
             if ((record->mask == -1U || (record->mask & lbl_1_data_2A7E0.unk_50)) &&
                 (record->flags & lbl_1_data_2A7E0.unk_4C)) {
-                if (mathutil_vec_distance_sq(&pos, &record->origin) < 490000.0f && fn_1_54E34(&record->origin, 20.0f)) {
+                if (mathutil_vec_distance_sq(&pos, &record->origin) < 490000.0f && test_sphere_in_frustum(&record->origin, 20.0f)) {
                     selected = 0;
                     goto done; /* goto: leaves both loops at the first near object */
                 }

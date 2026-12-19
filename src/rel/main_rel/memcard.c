@@ -1983,10 +1983,10 @@ extern void sound_se_play_always(u32);
 extern void fn_1_A6840(u8 value);
 extern u32 fn_1_A6F1C(void);
 extern u32 fn_1_F4810(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5, void *a6, void *a7, void *a8);
-extern void fn_1_F755C(u8 value);
-extern s32 fn_1_F7904(void);
-extern s32 fn_1_F7954(void);
-extern void fn_1_F79C8(void);
+extern void RumbleSetEnableMask(u8 value);
+extern s32 is_game_progress_dirty(void);
+extern s32 sync_game_progress_save(void);
+extern void load_game_progress_from_save(void);
 extern s32 fn_80006354(void *, void *, u32, u32);
 extern Color fn_80007F70(Color, Color, f32, u32);
 extern Color fn_800081C8(Color, Color, f32);
@@ -14540,7 +14540,7 @@ s32 fn_1_C24A4(void) {
         return 1;
     }
     if (lbl_1_bss_716C8[0].unk_1 == -3) {
-        if (!fn_1_F7904()) return 0;
+        if (!is_game_progress_dirty()) return 0;
         if (lbl_1_bss_7730A == -1) {
             present = 0;
         } else if (lbl_1_bss_716C8[lbl_1_bss_7730A].unk_50 == 0) {
@@ -14557,7 +14557,7 @@ s32 fn_1_C24A4(void) {
         return 1;
     }
     if (lbl_1_bss_7ABBC[0] == 0) {
-        if (fn_1_F7954()) {
+        if (sync_game_progress_save()) {
             v3 = lbl_1_bss_718C0;
             v4 = v3->level;
             fn_80008BA8(v4, lbl_1_bss_8B3A0.level, 4);
@@ -14843,7 +14843,7 @@ void fn_1_C34F0(void) {
     SaveRaceSelect *card_buffer;
     u8 *serialized_data;
 
-    fn_1_F755C(lbl_1_bss_718E0.rumble_mask);
+    RumbleSetEnableMask(lbl_1_bss_718E0.rumble_mask);
     fn_80008BA8(lbl_1_data_2AC0, lbl_1_bss_718E0.cal_gate, 0x40);
     fn_80008BA8(lbl_1_data_2B40, lbl_1_bss_718E0.cal_center, 0x8);
     fn_80008BA8(lbl_1_data_2B50, lbl_1_bss_718E0.cal_max, 0x8);
@@ -14863,7 +14863,7 @@ void fn_1_C34F0(void) {
               lbl_1_bss_718C0->level) != 0x8A) {
         OSPanic((void *)"memcard.c", MC_LINE(0x3532), (void *)"OKASII by tokieda\n");
     }
-    fn_1_F79C8();
+    load_game_progress_from_save();
 }
 
 u32 fn_1_C3688(void) {

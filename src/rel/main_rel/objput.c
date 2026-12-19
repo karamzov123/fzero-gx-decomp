@@ -93,9 +93,9 @@ extern void *fn_1_5448C(ObjPutVec *pos);
 extern void *fn_1_54448(s32 index);
 extern void *fn_1_548AC(s32 size);
 extern void fn_1_5489C(void *entry, void *node);
-extern u16 fn_1_7BE94(void);
-extern void fn_1_7BEAC(u16 value);
-extern s32 fn_1_54F5C(ObjPutVec *center, f32 radius, f32 scale);
+extern u16 light_get_cur_set(void);
+extern void light_apply_set(u16 value);
+extern s32 test_scaled_sphere_in_frustum(ObjPutVec *center, f32 radius, f32 scale);
 extern void fn_80077E7C(ObjPutObject *obj);
 extern void fn_80077F8C(ObjPutObject *obj);
 extern void fn_800781B8(ObjPutObject *obj);
@@ -193,7 +193,7 @@ void fn_1_55210(ObjPutObject *obj) {
             node->obj = obj;
             ok = 1;
             lbl_8006DB74(node->mtx);
-            node->unk_3C = fn_1_7BE94();
+            node->unk_3C = light_get_cur_set();
             node->state = lbl_1_bss_6C7A4;
             for (i = 0; i < 4; i++) {
                 /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
@@ -240,7 +240,7 @@ void fn_1_553C4(ObjPutObject *obj, s32 index) {
             node->obj = obj;
             ok = 1;
             lbl_8006DB74(node->mtx);
-            node->unk_3C = fn_1_7BE94();
+            node->unk_3C = light_get_cur_set();
             node->state = lbl_1_bss_6C7A4;
             for (i = 0; i < 4; i++) {
                 /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
@@ -266,7 +266,7 @@ void fn_1_553C4(ObjPutObject *obj, s32 index) {
 }
 
 void fn_1_5557C(ObjPutObject *obj) {
-    if (fn_1_54F5C(&obj->pos, obj->radius, lbl_1_bss_6C7A0)) {
+    if (test_scaled_sphere_in_frustum(&obj->pos, obj->radius, lbl_1_bss_6C7A0)) {
         fn_1_55210(obj);
         return;
     }
@@ -274,7 +274,7 @@ void fn_1_5557C(ObjPutObject *obj) {
 }
 
 void fn_1_555D0(ObjPutObject *obj) {
-    if (fn_1_54F5C(&obj->pos, obj->radius, lbl_1_bss_6C7A0)) {
+    if (test_scaled_sphere_in_frustum(&obj->pos, obj->radius, lbl_1_bss_6C7A0)) {
         fn_80072558();
         fn_1_55210(obj);
         return;
@@ -304,7 +304,7 @@ void fn_1_556B8(ObjPutObject *obj) {
 }
 
 void fn_1_556F8(ObjPutObject *obj) {
-    if (fn_1_54F5C(&obj->pos, obj->radius, lbl_1_bss_6C7A0)) {
+    if (test_scaled_sphere_in_frustum(&obj->pos, obj->radius, lbl_1_bss_6C7A0)) {
         fn_1_563E4(&lbl_1_bss_6C7A4);
         fn_80077F8C(obj);
         fn_1_56530();
@@ -314,7 +314,7 @@ void fn_1_556F8(ObjPutObject *obj) {
 }
 
 void fn_1_5575C(ObjPutObject *obj) {
-    if (fn_1_54F5C(&obj->pos, obj->radius, lbl_1_bss_6C7A0)) {
+    if (test_scaled_sphere_in_frustum(&obj->pos, obj->radius, lbl_1_bss_6C7A0)) {
         fn_80072558();
         fn_1_563E4(&lbl_1_bss_6C7A4);
         fn_80077F8C(obj);
@@ -338,7 +338,7 @@ void fn_1_557C4(ObjPutObject *obj) {
         node->drawFunc = fn_1_55C48;
         node->obj = obj;
         lbl_8006DB74(node->mtx);
-        node->unk_3C = fn_1_7BE94();
+        node->unk_3C = light_get_cur_set();
         node->state = lbl_1_bss_6C7A4;
         for (i = 0; i < 4; i++) {
             /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
@@ -374,7 +374,7 @@ void fn_1_55924(ObjPutObject *obj, s32 index) {
         node->obj = obj;
         ok = 1;
         lbl_8006DB74(node->mtx);
-        node->unk_3C = fn_1_7BE94();
+        node->unk_3C = light_get_cur_set();
         node->state = lbl_1_bss_6C7A4;
         for (i = 0; i < 4; i++) {
             /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
@@ -411,7 +411,7 @@ void fn_1_55A84(ObjPutCallback callback, ObjPutObject *obj, void *arg0, void *ar
             node->node.drawFunc = (void (*)(ObjPutNode *))fn_1_55D6C;
             node->node.obj = obj;
             lbl_8006DB74(node->node.mtx);
-            node->node.unk_3C = fn_1_7BE94();
+            node->node.unk_3C = light_get_cur_set();
             node->node.state = lbl_1_bss_6C7A4;
             for (i = 0; i < 4; i++) {
                 /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
@@ -449,7 +449,7 @@ void fn_1_55C48(ObjPutNode *node) {
     lbl_8006DBAC(node->mtx);
     fn_80072558();
     fn_1_56470(&node->state);
-    fn_1_7BEAC(node->unk_3C);
+    light_apply_set(node->unk_3C);
     for (i = 0; i < 4; i++) {
         if (node->lights[i] != NULL) {
             fn_800749B0(i, node->lights[i]);
@@ -478,7 +478,7 @@ void fn_1_55D6C(ObjPutCallbackNode *node) {
     lbl_8006DBAC(node->node.mtx);
     fn_80072558();
     fn_1_56470(&node->node.state);
-    fn_1_7BEAC(node->node.unk_3C);
+    light_apply_set(node->node.unk_3C);
     for (i = 0; i < 4; i++) {
         if (node->node.lights[i] != NULL) {
             fn_800749B0(i, node->node.lights[i]);
@@ -507,7 +507,7 @@ void fn_1_55EA0(ObjPutNode *node) {
     lbl_8006DBAC(node->mtx);
     fn_80072558();
     fn_1_56470(&node->state);
-    fn_1_7BEAC(node->unk_3C);
+    light_apply_set(node->unk_3C);
     for (i = 0; i < 4; i++) {
         if (node->lights[i] != NULL) {
             fn_800749B0(i, node->lights[i]);

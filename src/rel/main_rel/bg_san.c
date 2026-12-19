@@ -412,7 +412,7 @@ void fn_1_D7B7C(LigDrawEntry *base) {
     for (i = 0; i < 0x14; i++) {
         entry = base + i + 1;
         if (entry->count > 0 &&
-            fn_1_54E34(entry, 0.70710677f * entry->value)) {
+            test_sphere_in_frustum(entry, 0.70710677f * entry->value)) {
             data = fn_1_5448C(entry);
             event = fn_1_548AC(0xc);
             if (event != 0) {
@@ -771,7 +771,7 @@ void fn_1_D8784(fn_1_D8784_LigObject *obj) {
         lbl_8006DCA4();
         entry = (fn_1_D8784_LigEntry *)((u8 *)obj + (i * 0x30));
         callback_data = entry->callback_data;
-        if (fn_1_54E34(callback_data, factor * entry->scale) != 0) {
+        if (test_sphere_in_frustum(callback_data, factor * entry->scale) != 0) {
             owner = fn_1_54448(0);
             {
                 LigCallbackObject *callback = (LigCallbackObject *)fn_1_548AC(0xc);

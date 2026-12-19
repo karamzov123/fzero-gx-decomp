@@ -933,7 +933,7 @@ extern void mathutil_mtxA_rotate_y(s32);
 extern void fn_1_13C134(void);
 extern void fn_1_13C16C(void);
 extern void fn_1_151BDC(MachineRecord *);
-extern void fn_1_F7870(void *);
+extern void CalcSingleLight(void *);
 extern void fn_1_FCFA4(void *);
 extern void fn_8006F038(Sig_fn_8006F038_Vec3 *, Sig_fn_8006F038_Vec3 *, s16);
 extern s32 fn_1_FA180(u8, u8);
@@ -3475,7 +3475,7 @@ s32 fn_10_13128(fn_10_13128_SelVec *arg0, f32 arg1) {
     xf.rot.y = pos.y;
     fn_8006F038(&xf.origin, &xf.rot, 0);
     lbl_8006DCDC();
-    fn_1_F7870(&lbl_1_data_1E5C0);
+    CalcSingleLight(&lbl_1_data_1E5C0);
     fn_80008BA8(saved, &lbl_10_bss_1C, 0x390);
 
 #define rows ((fn_10_13128_SelRow *)&lbl_10_bss_1C)

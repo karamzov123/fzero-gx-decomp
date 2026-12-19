@@ -4,6 +4,6 @@
 /* Frustum culling helper defined in rel/main_rel/frustum.c. */
 #include "types.h"
 
-s32 fn_1_54E34(const void *center, f32 radius);
+s32 test_sphere_in_frustum(const void *center, f32 radius);
 
 #endif

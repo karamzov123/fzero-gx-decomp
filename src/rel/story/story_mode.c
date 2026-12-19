@@ -194,9 +194,9 @@ extern void fn_1_46BFC(void);
 extern void fn_1_4706C(void);
 extern void fn_1_47E54(u32);
 extern s32 fn_1_13018(void);
-extern void fn_1_7BA48(void);
+extern void light_init_buf(void);
 extern void LightMain(void);
-extern u32 fn_1_7BA08(s32, s32, s32);
+extern u32 light_calc_buf_size(s32, s32, s32);
 extern void fn_1_7FD7C(void *);
 extern s32 fn_1_8623C(void);
 extern void fn_1_9A770(void);
@@ -4509,8 +4509,8 @@ void _prolog(void) {
         lbl_1_data_414 = lbl_1_bss_7F0C0.story[0].chapters;
         lbl_1_bss_96A = 0x86;
     }
-    lbl_7_bss_0 = (u32)fn_1_45D0(__OSCurrHeap, fn_1_7BA08(0x20, 0x20, 0x40), "story_mode.c", VERSION_SELECT(390, 390, 370));
-    fn_1_7BA48();
+    lbl_7_bss_0 = (u32)fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "story_mode.c", VERSION_SELECT(390, 390, 370));
+    light_init_buf();
     fn_1_3F8C("LightMain", LightMain, (void *)lbl_7_bss_0, 2);
     lbl_1_bss_7167C = fn_7_244;
     lbl_1_bss_71680 = fn_7_25C;

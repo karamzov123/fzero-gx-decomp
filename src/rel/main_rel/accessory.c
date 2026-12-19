@@ -1937,7 +1937,7 @@ typedef struct {
 
 extern const char *fn_1_950E8(void *);
 extern void fn_1_A8EB0(int, int);
-extern void fn_1_F7870(void *);
+extern void CalcSingleLight(void *);
 extern void fn_8006E978(void *, void *, void *);
 extern void *fn_80077B14(void *);
 extern void *fn_80077B64(void *);
@@ -2076,7 +2076,7 @@ typedef struct {
 
 typedef void (*AccessoryFunc)();
 
-/* .data 3F510 / 3F544: the two light records passed to fn_1_F7870 */
+/* .data 3F510 / 3F544: the two light records passed to CalcSingleLight */
 static AccessoryLight lbl_1_data_3F510 = {{0.0f, 0.0f, 0.0f}, {2.0f, -1.0f, -1.5f}, {0x87, 0x87, 0x87, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0.0f, 0.0f, 0.95f, 0.0f, 90.0f};
 static AccessoryLight lbl_1_data_3F544 = {{0.0f, 0.0f, 0.0f}, {2.0f, -1.0f, 1.5f}, {0x87, 0x87, 0x87, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0.0f, 0.0f, 0.95f, 0.0f, 90.0f};
 
@@ -2534,17 +2534,17 @@ void fn_1_107F74(BgObj *obj, int flag) {
         mathutil_mtxA_rotate_x(obj->ry);
         lbl_8006E14C(obj->scale);
         lbl_8006DFC4(ent + 0x88);
-        r = fn_1_54E34(e->unk_10->unk_8, e->unk_10->unk_14) ? 1 : 0;
+        r = test_sphere_in_frustum(e->unk_10->unk_8, e->unk_10->unk_14) ? 1 : 0;
         if (flag != 0 && r == 0) continue;
         if ((void *)e->unk_10 == NULL) continue;
         if (lbl_1_bss_960 != 4) {
             names = lbl_1_data_3FCAC;
             if (strstr(names[e->unk_8], "SPADE_MANT") != NULL) {
-                fn_1_F7870(&lbl_1_data_3F544);
+                CalcSingleLight(&lbl_1_data_3F544);
             } else {
                 names2 = lbl_1_data_3FCAC;
                 if (strstr(names2[e->unk_8], "_MANT") != NULL) {
-                    fn_1_F7870(&lbl_1_data_3F510);
+                    CalcSingleLight(&lbl_1_data_3F510);
                 }
             }
         }
@@ -2553,7 +2553,7 @@ void fn_1_107F74(BgObj *obj, int flag) {
         if (lbl_1_bss_960 != 4) {
             names = lbl_1_data_3FCAC;
             if (strstr(names[e->unk_8], "_MANT") != NULL) {
-                fn_1_F7870(&lbl_1_data_1E5C0);
+                CalcSingleLight(&lbl_1_data_1E5C0);
             }
         }
     }

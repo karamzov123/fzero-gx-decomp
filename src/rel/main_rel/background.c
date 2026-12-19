@@ -301,7 +301,7 @@ extern void fn_1_566EC(int enable, u8 alpha);
 extern void fn_1_9CCE8(s32 arg0);
 extern void fn_1_9CD6C(void *arg0, f32 arg1);
 extern void fn_1_D7724(Sig_fn_1_D7724_Vec3Bits *, s32);
-extern s32 fn_1_54F5C(void *arg0, f32 arg1, f32 arg2);
+extern s32 test_scaled_sphere_in_frustum(void *arg0, f32 arg1, f32 arg2);
 extern void fn_1_5638C(u32 value);
 extern void fn_1_5631C(const u32 *);
 extern void fn_1_5616C(s32 index, f32 x, f32 y);
@@ -2072,10 +2072,10 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
             v37 = (void *)*(u32 *)(*(u32 *)(v35 + 4) + 8);
             v37 = (u8 *)v37 + lbl_1_data_2C830[*(u32 *)v35].count * sizeof(BurnerModelEntry);
             lbl_8006DFC4(((BurnerModelEntry *)v37)->unk_88);
-            v34 = fn_1_54F5C((void *)(v31 + 8), *(f32 *)(v31 + 0x14), v20);
+            v34 = test_scaled_sphere_in_frustum((void *)(v31 + 8), *(f32 *)(v31 + 0x14), v20);
             lbl_8006DB30();
         } else {
-            v34 = fn_1_54F5C((void *)(v31 + 8), *(f32 *)(v31 + 0x14), v20);
+            v34 = test_scaled_sphere_in_frustum((void *)(v31 + 8), *(f32 *)(v31 + 0x14), v20);
         }
         if ((s32)v34 == 0) goto next; /* Keep the verified branch to next. */
         fn_80072558();

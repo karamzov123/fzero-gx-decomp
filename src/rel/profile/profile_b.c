@@ -67,7 +67,7 @@ extern void fn_1_870BC(void *, u32, void *, u32, u32, f32);
 extern u32 fn_1_8E728(void *, u32);
 extern void fn_1_9250C(void *);
 extern void fn_1_8D3F8(ProfileSlot *, FontDrawPacket *, s32 (*)(u32), struct ProfileState *);
-extern void fn_1_F7870(void *);
+extern void CalcSingleLight(void *);
 extern u32 mathutil_mtxA_rotate_x(u32);
 extern u32 mathutil_mtxA_rotate_y(u32);
 extern void fn_8006F038(void *, void *, s16);
@@ -1223,7 +1223,7 @@ s32 fn_16_5F18(u32 arg0) {
 
     fn_8006F038(obj->vec_10, obj->vec_1C, 0);
     lbl_8006DCDC();
-    fn_1_F7870(&lbl_1_data_1E5C0);
+    CalcSingleLight(&lbl_1_data_1E5C0);
     lbl_8006D758();
     mathutil_mtxA_rotate_x((s32)(182.04445f * obj->rot_x_28));
     mathutil_mtxA_rotate_y((s32)(182.04445f * (lbl_801A66A0 % 360)));
@@ -1260,7 +1260,7 @@ s32 fn_16_607C(u32 arg0) {
 
     fn_8006F038(obj->vec_34, obj->vec_40, 0);
     lbl_8006DCDC();
-    fn_1_F7870(&lbl_1_data_1E5C0);
+    CalcSingleLight(&lbl_1_data_1E5C0);
     {
         ProfileVec origin = { 0.0f, 0.0f, 0.0f };
         lbl_8006D7DC(&origin);
@@ -1506,7 +1506,7 @@ s32 fn_16_69B8(u32 arg0) {
     offset.y = -fn_16_6834(obj->id_0C);
     fn_8006F038(obj->vec_10, obj->vec_1C, 0);
     lbl_8006DCDC();
-    fn_1_F7870(&lbl_1_data_1E5C0);
+    CalcSingleLight(&lbl_1_data_1E5C0);
     lbl_8006D758();
     mathutil_mtxA_rotate_x((s32)(182.04445f * obj->rot_x_28));
     mathutil_mtxA_rotate_y((s32)(182.04445f * obj->rot_y_2A));

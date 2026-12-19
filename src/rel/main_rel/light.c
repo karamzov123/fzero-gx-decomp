@@ -128,7 +128,7 @@ static inline s32 light_highest_bit(u32 mask) {
     return bit;
 }
 
-u32 fn_1_7BA08(u16 maxLights, u16 maxSpecs, u16 maxSets) {
+u32 light_calc_buf_size(u16 maxLights, u16 maxSpecs, u16 maxSets) {
     lbl_1_bss_6D7A8 = maxLights;
     lbl_1_bss_6D7AA = maxSpecs;
     lbl_1_bss_6D7AC = maxSets;
@@ -138,7 +138,7 @@ u32 fn_1_7BA08(u16 maxLights, u16 maxSpecs, u16 maxSets) {
     return lbl_1_bss_6D7B0 + lbl_1_bss_6D7B4 + lbl_1_bss_6D7B8;
 }
 
-void fn_1_7BA48(u8 *buf) {
+void light_init_buf(u8 *buf) {
     int i;
 
     fn_800793D4(buf, 0, lbl_1_bss_6D7B0 + lbl_1_bss_6D7B4 + lbl_1_bss_6D7B8);
@@ -163,7 +163,7 @@ void LightMain(u8 *buf) {
     lbl_1_bss_6D7E0 = 0;
 }
 
-void fn_1_7BB80(LightObj *obj, u32 mask) {
+void light_load_obj(LightObj *obj, u32 mask) {
     s32 bit;
 
     if (lbl_1_bss_6D7BC >= lbl_1_bss_6D7A8) {
@@ -176,7 +176,7 @@ void fn_1_7BB80(LightObj *obj, u32 mask) {
     lbl_1_bss_6D7BC++;
 }
 
-void fn_1_7BCCC(LightSpec *spec) {
+void light_load_spec(LightSpec *spec) {
     if (lbl_1_bss_6D7BE >= lbl_1_bss_6D7AA) {
         OSPanic("light.c", 143, "spec light over.");
     }
@@ -185,7 +185,7 @@ void fn_1_7BCCC(LightSpec *spec) {
     lbl_1_bss_6D7BE++;
 }
 
-u32 fn_1_7BD6C(s32 mask) {
+u32 light_set_mask(s32 mask) {
     s32 bit;
     s32 i;
     LightSet *set;
@@ -214,11 +214,11 @@ u32 fn_1_7BD6C(s32 mask) {
     return result;
 }
 
-u16 fn_1_7BE94(void) {
+u16 light_get_cur_set(void) {
     return lbl_1_bss_6D7C0 - 1;
 }
 
-void fn_1_7BEAC(u16 index) {
+void light_apply_set(u16 index) {
     u32 i;
     LightSet *set = &lbl_1_bss_6D7CC[index];
     s32 changed = 0;

@@ -54,8 +54,8 @@ extern void fn_8006CE1C(f32);
 #include "rel/main_rel/task_manager.h"
 /* Startup still registers DrawOrdSys, also called directly without a context. */
 extern s32 fn_1_3F8C(const char *, void (*)(), void *, u32);
-extern u32 fn_1_7BA08(u16, u16, u16);
-extern void fn_1_7BA48(u8 *buf);
+extern u32 light_calc_buf_size(u16, u16, u16);
+extern void light_init_buf(u8 *buf);
 extern void sound_scene_begin(void);
 extern void fn_1_411A4(u32);
 extern u16 fn_1_A5D88(void);
@@ -3866,8 +3866,8 @@ void _prolog(void) {
     fn_1_435C(lbl_16_bss_14C);
     fn_1_435C(lbl_16_bss_150);
     fn_1_3F8C("DrawOrdSys", DrawOrdSys, 0, 14);
-    lbl_16_bss_0 = fn_1_45D0(__OSCurrHeap, fn_1_7BA08(0x20, 0x20, 0x40), "profile.c", VERSION_SELECT(171, 171, 168));
-    fn_1_7BA48(lbl_16_bss_0);
+    lbl_16_bss_0 = fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "profile.c", VERSION_SELECT(171, 171, 168));
+    light_init_buf(lbl_16_bss_0);
     fn_1_435C(lbl_16_bss_150);
     fn_1_3F8C("LightMain", LightMain, lbl_16_bss_0, 2);
     sound_scene_begin();

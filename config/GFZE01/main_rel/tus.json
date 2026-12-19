@@ -1214,13 +1214,13 @@
       ],
       "anchor_refs": [],
       "functions": [
-        "fn_1_549F4",
-        "fn_1_54DCC",
-        "fn_1_54E00",
-        "fn_1_54E34",
-        "fn_1_54F5C",
-        "fn_1_550A8",
-        "fn_1_550E0"
+        "frustum_set_camera",
+        "frustum_get",
+        "frustum_set",
+        "test_sphere_in_frustum",
+        "test_scaled_sphere_in_frustum",
+        "frustum_save",
+        "frustum_restore"
       ],
       "confidence": {
         "text+data": 0,
@@ -1771,14 +1771,14 @@
         507084
       ],
       "functions": [
-        "fn_1_7BA08",
-        "fn_1_7BA48",
+        "light_calc_buf_size",
+        "light_init_buf",
         "LightMain",
-        "fn_1_7BB80",
-        "fn_1_7BCCC",
-        "fn_1_7BD6C",
-        "fn_1_7BE94",
-        "fn_1_7BEAC"
+        "light_load_obj",
+        "light_load_spec",
+        "light_set_mask",
+        "light_get_cur_set",
+        "light_apply_set"
       ],
       "confidence": {
         "text+data": 2,
@@ -2375,12 +2375,12 @@
         653424
       ],
       "functions": [
-        "fn_1_9F7DC",
-        "fn_1_9F870",
-        "fn_1_9F8FC",
-        "fn_1_9F914",
-        "fn_1_9F9A4",
-        "fn_1_9FA18"
+        "ptclput_init",
+        "ptclput_free",
+        "ptclput_reset",
+        "ptclput_add_pair",
+        "ptclput_add_entry",
+        "ptclput_draw"
       ],
       "confidence": {
         "text+data": 2,
@@ -3793,14 +3793,14 @@
       ],
       "anchor_refs": [],
       "functions": [
-        "fn_1_F70D0",
+        "RumbleInit",
         "RumbleMain",
-        "fn_1_F7308",
+        "RumbleEnd",
         "fn_1_F7338",
-        "fn_1_F73A8",
-        "fn_1_F755C",
-        "fn_1_F7568",
-        "fn_1_F7578"
+        "RumbleSet",
+        "RumbleSetEnableMask",
+        "RumbleGetEnableMask",
+        "RumbleStopAll"
       ],
       "confidence": {
         "text+data": 8,
@@ -3821,13 +3821,13 @@
       ],
       "anchor_refs": [],
       "functions": [
-        "fn_1_F75D8",
-        "fn_1_F7870",
+        "CalcLights",
+        "CalcSingleLight",
         "GameCalcLight",
         "CarCalcLight",
-        "fn_1_F7904",
-        "fn_1_F7954",
-        "fn_1_F79C8"
+        "is_game_progress_dirty",
+        "sync_game_progress_save",
+        "load_game_progress_from_save"
       ],
       "confidence": {
         "text+data": 0,

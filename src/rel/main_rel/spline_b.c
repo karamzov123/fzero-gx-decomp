@@ -457,7 +457,7 @@ void fn_1_F65A0(struct fn_1_F65A0_Arg0 *obj) {
                     size = 2.0f * node->size;
                     grow = CLAMP(3.8f * arg0->unk_8 + 1.0f, 1.0f, 20.0f);
                     lbl_8006DBAC((Vec3 *)&mtxC);
-                    if (fn_1_54E34(node, size * grow) == 0) {
+                    if (test_sphere_in_frustum(node, size * grow) == 0) {
                         goto next; /* goto: loop step */
                     }
                     lbl_8006E1B0((Fn183D28Vec3 *)node, (Fn183D28Vec3 *)&pos);

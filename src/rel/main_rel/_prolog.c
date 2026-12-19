@@ -145,7 +145,7 @@ extern void fn_800074C4(u32 mapped, u8 *data, u32 size, u32 arg3, u32 arg4, u32 
 extern void fn_800075AC(u8 *data, u32 size, u32 arg2);
 extern s32 fn_1_15C35C(s32 a, s32 b, s32 c, s32 d);
 extern u32 sound_streams_pause(void);
-extern u32 fn_1_F7578(void);
+extern u32 RumbleStopAll(void);
 extern u32 fn_1_156754(u32);
 
 void fn_1_668(void);
@@ -829,7 +829,7 @@ void fn_1_95C(void) {
 void fn_1_E34(void) {
     s32 v0;
     sound_streams_pause();
-    fn_1_F7578();
+    RumbleStopAll();
     v0 = 0;
     do {
     fn_1_156754(v0);

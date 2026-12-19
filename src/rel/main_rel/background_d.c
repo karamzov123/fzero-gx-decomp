@@ -48,7 +48,7 @@ void fn_1_9E608(s32 count, BgSprite *list) {
     s = list;
     visible = 0;
     for (i = count; i > 0; i--, s++) {
-        if (fn_1_54E34(s, s->size) != 0) {
+        if (test_sphere_in_frustum(s, s->size) != 0) {
             visible++;
             s->flags &= ~1;
         } else {
@@ -143,7 +143,7 @@ void fn_1_9EA94(BgSprite *sprite) {
     f32 neg;
     f32 size;
 
-    if (fn_1_54E34(sprite, sprite->size) == 0) {
+    if (test_sphere_in_frustum(sprite, sprite->size) == 0) {
         sprite->flags |= 1;
         return;
     }
@@ -212,7 +212,7 @@ void fn_1_9EDE8(BackgroundQuad *quad) {
     } else {
         radius = quad->width;
     }
-    if (!(quad->flags & 4) && fn_1_54E34(pos, radius) == 0) {
+    if (!(quad->flags & 4) && test_sphere_in_frustum(pos, radius) == 0) {
         quad->flags |= 1;
         return;
     }
@@ -280,7 +280,7 @@ void fn_1_9F164(BackgroundQuad *quad) {
     } else {
         radius = quad->width;
     }
-    if (!(quad->flags & 4) && fn_1_54E34(pos, radius) == 0) {
+    if (!(quad->flags & 4) && test_sphere_in_frustum(pos, radius) == 0) {
         quad->flags |= 1;
     } else {
         quad->flags &= ~1;
@@ -330,7 +330,7 @@ void fn_1_9F4B4(BgSprite *sprite) {
     f32 neg;
     f32 size;
 
-    if (fn_1_54E34(sprite, sprite->size) == 0) {
+    if (test_sphere_in_frustum(sprite, sprite->size) == 0) {
         sprite->flags |= 1;
     } else {
         sprite->flags &= ~1;

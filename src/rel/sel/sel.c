@@ -150,8 +150,8 @@ extern u8 lbl_1_bss_8CA28;
 
 extern s32 fn_1_152970(s16 *, s16 *, s16, u32, SelCell *, s16, s16);
 extern void sound_scene_begin(void);
-extern u32 fn_1_7BA08(u16, u16, u16);
-extern void fn_1_7BA48(void *);
+extern u32 light_calc_buf_size(u16, u16, u16);
+extern void light_init_buf(void *);
 extern void fn_1_5124(u32, u32);
 extern void fn_1_411A4(u32);
 extern void fn_1_48418(int);
@@ -1230,7 +1230,7 @@ s32 lbl_10_bss_55660;
 extern s32 fn_1_B7C6C(u32);
 extern u32 fn_1_B7CD4(void);
 extern void fn_1_AA6D8(int, int, void *);
-extern void fn_1_F79C8(void);
+extern void load_game_progress_from_save(void);
 u32 lbl_10_bss_55668;
 extern void fn_10_1B660(void);
 extern void SelSinglecheckDisp(void);
@@ -1291,8 +1291,8 @@ void _prolog(void) {
     for (i = 0; i < 41; i++) {
         lbl_10_bss_49380[i].unk_324 = -1;
     }
-    lbl_10_bss_0 = (void *)fn_1_45D0(__OSCurrHeap, fn_1_7BA08(32, 32, 64), lbl_10_data_57C, 0x2AC);
-    fn_1_7BA48(lbl_10_bss_0);
+    lbl_10_bss_0 = (void *)fn_1_45D0(__OSCurrHeap, light_calc_buf_size(32, 32, 64), lbl_10_data_57C, 0x2AC);
+    light_init_buf(lbl_10_bss_0);
     lbl_10_bss_49384 = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, lbl_10_data_57C, 0x2AD);
     fn_1_3CF0((struct fn_1_3CF0_Mgr *)lbl_10_bss_49384, 0x80);
     lbl_10_bss_49388 = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, lbl_10_data_57C, 0x2AE);
@@ -6785,7 +6785,7 @@ void memcard_load_calc(void) {
                 break;
             case 2:
                 lbl_10_bss_55668 = fn_1_B7CD4();
-                fn_1_F79C8();
+                load_game_progress_from_save();
                 if (fn_1_B7C5C() == 0) {
                     fn_80008BEC(&loc_8, 0, 36);
                     loc_8.type = 3;
@@ -6854,7 +6854,7 @@ void fn_10_C958(void) {
 void fn_10_C9B0(void) {
     if (!fn_1_B7C00()) {
         if (!fn_1_B7C5C()) {
-            fn_1_F79C8();
+            load_game_progress_from_save();
         }
         lbl_1_bss_96A = 0x1d;
     }

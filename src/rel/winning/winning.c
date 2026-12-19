@@ -215,12 +215,12 @@ extern void fn_1_520CC(void);
 extern char *fn_1_5415C(s32, s32);
 extern void fn_1_584D4(void);
 extern void fn_1_58854(void);
-extern void fn_1_7BA48(u32);
-extern u32 fn_1_7BA08(u32, u32, u32);
+extern void light_init_buf(u32);
+extern u32 light_calc_buf_size(u32, u32, u32);
 extern void LightMain(void);
-extern void fn_1_7BB80(LightObj *, int);
-extern void fn_1_7BCCC(Vec3 *);
-extern void fn_1_7BD6C(int);
+extern void light_load_obj(LightObj *, int);
+extern void light_load_spec(Vec3 *);
+extern void light_set_mask(int);
 extern void StageCalc(void);
 extern void StageDisp(void);
 extern u32 fn_1_79100(void);
@@ -1259,11 +1259,11 @@ void fn_15_1F28(u32 arg0, u32 arg1) {
     if (!(lbl_15_bss_14 & 0x80)) {
         fn_15_2E8C();
     }
-    lbl_15_bss_8 = (u32)fn_1_45D0(__OSCurrHeap, fn_1_7BA08(0x20, 0x20, 0x40), "winning.c", 0x647);
+    lbl_15_bss_8 = (u32)fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "winning.c", 0x647);
     fn_1_435C(arg0);
     fn_1_3F8C("WinningCalc", WinningCalc, NULL, 5);
     fn_1_435C(arg1);
-    fn_1_7BA48(lbl_15_bss_8);
+    light_init_buf(lbl_15_bss_8);
     fn_1_3F8C("LightMain", LightMain, (void *)lbl_15_bss_8, 3);
     fn_1_3F8C("mot_light_calc", fn_15_537C, NULL, 5);
     fn_1_3F8C("WinningDisp", WinningDisp, NULL, 10);
@@ -2809,14 +2809,14 @@ void fn_15_4578(void) {
 void fn_15_537C(void) {
     static const GXColor color = {0xFF, 0xFF, 0xFF, 0xFF};
 
-    fn_1_7BCCC(&lbl_15_bss_88);
+    light_load_spec(&lbl_15_bss_88);
     GXInitLightPos(&lbl_15_bss_3F8, lbl_15_bss_88.x, lbl_15_bss_88.y, lbl_15_bss_88.z);
     GXInitLightDir(&lbl_15_bss_3F8, lbl_15_bss_88.x, lbl_15_bss_88.y, lbl_15_bss_88.z);
     GXInitLightSpot(&lbl_15_bss_3F8, 0.0f, 0);
     GXInitLightColor(&lbl_15_bss_3F8, color);
     GXInitLightDistAttn(&lbl_15_bss_3F8, 0.0f, 0.0f, 0);
-    fn_1_7BB80(&lbl_15_bss_3F8, 1);
-    fn_1_7BD6C(1);
+    light_load_obj(&lbl_15_bss_3F8, 1);
+    light_set_mask(1);
 }
 /* fzgx:end fn_15_537C */
 

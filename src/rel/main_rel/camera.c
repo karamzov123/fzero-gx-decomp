@@ -89,9 +89,9 @@ extern void fn_1_DCE60(void *);
 extern u32 fn_1_435C(u32 value);
 extern s32 fn_1_3F8C(char *name, void *func, void *arg, u32 priority);
 extern void FixCameraExec(void);
-extern void fn_1_550A8(void);
-extern void fn_1_550E0(void);
-extern void fn_1_54E00(void *value);
+extern void frustum_save(void);
+extern void frustum_restore(void);
+extern void frustum_set(void *value);
 extern void fn_800793D4(Obj_1_bss_F68_Target *, u32, u32);
 extern void fn_1_DF74(void);
 extern void fn_1_DA6C(LiveCamera *);
@@ -500,11 +500,11 @@ u32 fn_1_5910(void) {
 
 struct Sig_fn_1_549F4_Sig_fn_8006F1F0_fn_8006F1F0_Arg0 { f32 unk_0; f32 unk_4; f32 unk_8; };
 struct Sig_fn_1_549F4_fn_1_549F4_Arg1 { u32 unk_0; u16 unk_4; };
-extern void fn_1_549F4(struct Sig_fn_1_549F4_Sig_fn_8006F1F0_fn_8006F1F0_Arg0 *, struct Sig_fn_1_549F4_fn_1_549F4_Arg1 *, f32, f32, f32, f32);
+extern void frustum_set_camera(struct Sig_fn_1_549F4_Sig_fn_8006F1F0_fn_8006F1F0_Arg0 *, struct Sig_fn_1_549F4_fn_1_549F4_Arg1 *, f32, f32, f32, f32);
 extern void fn_8006F4E0(s16 *);
 extern u32 fn_1_A7024(f32, f32, f32, f32);
 extern s32 fn_1_A5DC4(void);
-extern void fn_1_54E00(void *);
+extern void frustum_set(void *);
 extern s32 fn_80007CDC(f32 *);
 extern s32 fn_80007D58(f32 *);
 
@@ -567,7 +567,7 @@ void fn_1_5948(u32 arg0) {
                 f32 unk_1C;
             } Fn15948State;
             Fn15948State *state = (Fn15948State *)v4;
-            fn_1_549F4((void *)&state->unk_4, &loc_10, state->unk_1C, (v6 = fn_1_A6FE8()), 0.0f, 0.0f);
+            frustum_set_camera((void *)&state->unk_4, &loc_10, state->unk_1C, (v6 = fn_1_A6FE8()), 0.0f, 0.0f);
             fn_1_A7024(state->unk_1C, (v7 = fn_1_A6FE8()), 0.1f, 90000.0f);
         }
         return;
@@ -779,7 +779,7 @@ void fn_1_5948(u32 arg0) {
     }
     lbl_8006DD14(v39, lbl_801A66CC->unk_0);
     lbl_8006DD14(v41, lbl_801A6D00->mtxB);
-    fn_1_54E00(v43);
+    frustum_set(v43);
     v47 = 0.1f;
     if (v38 < 5.0f) v47 *= 100.0;
     else if (v38 < 15.0f) v47 *= 50.0;
@@ -992,7 +992,7 @@ s32 fn_1_66B8(void *arg0, f32 arg1) {
 		psvec_set(&v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3],
 				 mathutilData->mtxA[0][3]);
 	}
-	fn_1_550A8();
+	frustum_save();
 	lbl_8006DAEC();
 	for (i = 0, off = 0; i < ((fn_1_66B8_Obj *)g->unk_0)->unk_49; i++) {
 		if ((i == 0 && ((s8)((fn_1_66B8_Obj *)g->unk_0)->unk_48 == 9
@@ -1007,16 +1007,16 @@ s32 fn_1_66B8(void *arg0, f32 arg1) {
 			sel = g->unk_4 + off + 0xDC;
 			a = g->unk_4 + off + 0x15C;
 		}
-		fn_1_54E00(a);
+		frustum_set(a);
 		lbl_8006DBAC(sel);
-		if (fn_1_54E34(arg0, arg1) != 0) {
+		if (test_sphere_in_frustum(arg0, arg1) != 0) {
 			ret = 1;
 			break;
 		}
 		off += 0x1FC;
 	}
 	lbl_8006DB30();
-	fn_1_550E0();
+	frustum_restore();
 	return ret;
 }
 

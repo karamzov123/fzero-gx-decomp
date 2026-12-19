@@ -5794,7 +5794,7 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
         } else {
             lbl_8006DFC4(car->unk_148[0].unk_8->unk_8 + part->unk_2 * 0x18C + 0x88);
         }
-        if (fn_1_54E34((void *)&node->unk_8, node->unk_14) != 0 || active != 0) {
+        if (test_sphere_in_frustum((void *)&node->unk_8, node->unk_14) != 0 || active != 0) {
             active = 1;
         } else {
             active = 0;

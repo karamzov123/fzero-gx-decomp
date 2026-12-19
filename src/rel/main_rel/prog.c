@@ -60,8 +60,8 @@ extern GXRenderModeObj GXPal528IntDf;
 extern GXRenderModeObj GXEurgb60Hz480IntDf;
 extern u32 savedEuRgb60Mode;
 #endif
-extern void fn_1_549F4(void *mtx, void *pos, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
-extern void fn_1_54DCC(u8 *buf);
+extern void frustum_set_camera(void *mtx, void *pos, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
+extern void frustum_get(u8 *buf);
 extern void fn_1_A9868(void);
 extern void fn_1_A9A28(int x0, int y0, int x1, int y1, ProgColor *color);
 extern void fn_1_AA538(void);
@@ -700,8 +700,8 @@ void fn_1_A6870(u32 *mode) {
     VIFlush();
 #endif
 
-    fn_1_54DCC(loc_18.unk_0);
-    fn_1_549F4(loc_18.unk_0, loc_18.unk_6c, loc_18.unk_6c[2], fn_1_A6FE8(), loc_18.unk_6c[4], loc_18.unk_6c[5]);
+    frustum_get(loc_18.unk_0);
+    frustum_set_camera(loc_18.unk_0, loc_18.unk_6c, loc_18.unk_6c[2], fn_1_A6FE8(), loc_18.unk_6c[4], loc_18.unk_6c[5]);
     fn_1_A714C(&loc_14, &loc_10, &loc_C, &loc_8);
     fn_1_A7024(loc_14, fn_1_A6FE8(), loc_C, loc_8);
 

@@ -25,13 +25,13 @@ extern void lbl_8006D848(f32);
 extern u16 lbl_1_bss_6EA94;
 extern u32 lbl_1_bss_6EA90;
 
-/* fzgx:begin fn_1_9F7DC */
+/* fzgx:begin ptclput_init */
 struct fn_1_9F7DC_lbl_1_bss_6EA88 {
     u32 unk_0;
     u32 unk_4;
     u32 unk_8;
 };
-void fn_1_9F7DC(void) {
+void ptclput_init(void) {
     struct fn_1_9F7DC_lbl_1_bss_6EA88 *p_lbl_1_bss_6EA88;
     p_lbl_1_bss_6EA88 = (struct fn_1_9F7DC_lbl_1_bss_6EA88 *)&lbl_1_bss_6EA88;
 
@@ -42,30 +42,30 @@ void fn_1_9F7DC(void) {
     p_lbl_1_bss_6EA88->unk_8 =
         (u32)fn_1_45D0(__OSCurrHeap, 0x1800, "ptclput.c", 0x4c3);
 }
-/* fzgx:end fn_1_9F7DC */
+/* fzgx:end ptclput_init */
 
-/* fzgx:begin fn_1_9F870 */
+/* fzgx:begin ptclput_free */
 struct fn_1_9F870_lbl_1_bss_6EA88 {
     u32 unk_0;
     u32 unk_4;
     u32 unk_8;
 };
 
-void fn_1_9F870(void) {
+void ptclput_free(void) {
     struct fn_1_9F870_lbl_1_bss_6EA88 *p_lbl_1_bss_6EA88;
     p_lbl_1_bss_6EA88 = (struct fn_1_9F870_lbl_1_bss_6EA88 *)&lbl_1_bss_6EA88;
     fn_1_46B4(__OSCurrHeap, (void *)p_lbl_1_bss_6EA88->unk_0, "ptclput.c", 1226);
     fn_1_46B4(__OSCurrHeap, (void *)p_lbl_1_bss_6EA88->unk_4, "ptclput.c", 1227);
     fn_1_46B4(__OSCurrHeap, (void *)p_lbl_1_bss_6EA88->unk_8, "ptclput.c", 1228);
 }
-/* fzgx:end fn_1_9F870 */
+/* fzgx:end ptclput_free */
 
-/* fzgx:begin fn_1_9F8FC */
-void fn_1_9F8FC(void) {
+/* fzgx:begin ptclput_reset */
+void ptclput_reset(void) {
     lbl_1_bss_6EA94 = 0;
     lbl_1_bss_6EA96 = 0;
 }
-/* fzgx:end fn_1_9F8FC */
+/* fzgx:end ptclput_reset */
 
 typedef struct {
     u32 unk_0;
@@ -75,8 +75,8 @@ typedef struct {
     u16 unk_E;
 } fn_1_9FA18_Mgr;
 
-/* fzgx:begin fn_1_9F914 */
-int fn_1_9F914(const void *src0, const void *src1) {
+/* fzgx:begin ptclput_add_pair */
+int ptclput_add_pair(const void *src0, const void *src1) {
     fn_1_9FA18_Mgr *obj = (fn_1_9FA18_Mgr *)&lbl_1_bss_6EA88;
 
     if (obj->unk_C == 0x100) {
@@ -89,9 +89,9 @@ int fn_1_9F914(const void *src0, const void *src1) {
     obj->unk_C = obj->unk_C + 1;
     return 1;
 }
-/* fzgx:end fn_1_9F914 */
+/* fzgx:end ptclput_add_pair */
 
-/* fzgx:begin fn_1_9F9A4 */
+/* fzgx:begin ptclput_add_entry */
 struct fn_1_9F9A4_Blk {
     u32 w0;
     u32 w1;
@@ -101,7 +101,7 @@ struct fn_1_9F9A4_Blk {
     u32 w5;
 };
 
-s32 fn_1_9F9A4(u32 arg0) {
+s32 ptclput_add_entry(u32 arg0) {
     u16 v0;
     u32 v1;
     u32 v2;
@@ -117,9 +117,9 @@ s32 fn_1_9F9A4(u32 arg0) {
     lbl_1_bss_6EA96++;
     return 1;
 }
-/* fzgx:end fn_1_9F9A4 */
+/* fzgx:end ptclput_add_entry */
 
-/* fzgx:begin fn_1_9FA18 */
+/* fzgx:begin ptclput_draw */
 
 typedef struct {
     f32 x;
@@ -144,7 +144,7 @@ typedef struct {
 
 
 
-void fn_1_9FA18(void) {
+void ptclput_draw(void) {
     fn_1_9FA18_Mgr *mgr;
     s32 i;
     s32 off;
@@ -226,7 +226,7 @@ void fn_1_9FA18(void) {
     }
     mgr->unk_E = 0;
 }
-/* fzgx:end fn_1_9FA18 */
+/* fzgx:end ptclput_draw */
 
 /* MWCC lays out .bss objects defined after the code in reverse definition order. */
 u16 lbl_1_bss_6EA96;

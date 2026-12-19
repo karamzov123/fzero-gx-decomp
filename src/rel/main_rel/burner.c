@@ -780,7 +780,7 @@ void fn_1_98E18(fn_1_98E18_Burner *b) {
     r += 1.7f;
 
     lbl_8006DCA4();
-    if (fn_1_54E34( (fn_1_98E18_Vec *)(&p), r)) {
+    if (test_sphere_in_frustum( (fn_1_98E18_Vec *)(&p), r)) {
         lbl_8006DCA4();
         data = fn_1_5448C(&b->pos);
         event = (fn_1_98E18_Event *)fn_1_548AC(0xc);
@@ -956,7 +956,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
         if (owner->kind == 4) {
             sz *= 0.6f;
         }
-        if (fn_1_54E34(&emit->pos, sz)) {
+        if (test_sphere_in_frustum(&emit->pos, sz)) {
             fn_1_98F28_Sprite p;
             fn_1_98F28_Vec c;
             fn_80073778(emit->tex, 0);
@@ -985,7 +985,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
         if (owner->kind == 4) {
             sz *= 0.6f;
         }
-        if (fn_1_54E34(&emit->pos, sz)) {
+        if (test_sphere_in_frustum(&emit->pos, sz)) {
             fn_1_98F28_Sprite p;
             fn_1_98F28_Vec c;
             z = LC_MTX[11];
@@ -1021,7 +1021,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
             psvec_set(&pos, LC_MTX[11], LC_MTX[7], LC_MTX[3]);
             if (pos.z < 0.0f) {
                 sz = dist * (sz * (-0.2f * pos.z));
-                if (fn_1_54E34(&emit->pos, sz)) {
+                if (test_sphere_in_frustum(&emit->pos, sz)) {
                     fn_1_98F28_Sprite p;
                     fn_1_98F28_Vec c;
                     z = pos.z;

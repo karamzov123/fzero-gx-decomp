@@ -124,8 +124,8 @@ extern void fn_1_53BD8(GXColor *, f32, f32, f32, f32, f32);
 extern void fn_1_53C9C(GXColor *, char *, f32, f32, f32, f32, f32);
 extern void fn_1_54278(s32, s32);
 extern void fn_1_5428C(f32);
-extern u32 fn_1_7BA08(s32, s32, s32);
-extern void fn_1_7BA48(void *);
+extern u32 light_calc_buf_size(s32, s32, s32);
+extern void light_init_buf(void *);
 extern void LightMain(void);
 extern void fn_1_7B084(s32, s32);
 extern char *fn_1_7F518(s16, char *, s32);
@@ -162,7 +162,7 @@ extern void fn_1_C3378(void);
 extern void fn_1_C34F0(void);
 extern u32 fn_1_C3688(void);
 extern void fn_1_D0790(void);
-extern s32 fn_1_F7954(void);
+extern s32 sync_game_progress_save(void);
 extern void fn_1_F7A20(void);
 
 extern void fn_8_68D8(void);
@@ -5770,7 +5770,7 @@ void fn_8_2660(void) {
             sprintf((char *)lbl_8_bss_268, "\x83G\x83t\x83[\x83\x8D");
         }
         strcpy(lbl_1_bss_718E0.name, (char *)lbl_8_bss_268);
-        fn_1_F7954();
+        sync_game_progress_save();
         fn_1_B7CE4(1, card_name);
         card_name[8] = ' ';
         card_name[9] = '\0';
@@ -5963,8 +5963,8 @@ void fn_8_4E90(void) {
             fn_1_46B4(__OSCurrHeap, lbl_8_bss_8, "title.c", VERSION_SELECT(3359, 3479, 3187));
             lbl_8_bss_8 = 0;
         }
-        lbl_8_bss_8 = fn_1_45D0(__OSCurrHeap, fn_1_7BA08(32, 32, 64), "title.c", VERSION_SELECT(3362, 3482, 3190));
-        fn_1_7BA48(lbl_8_bss_8);
+        lbl_8_bss_8 = fn_1_45D0(__OSCurrHeap, light_calc_buf_size(32, 32, 64), "title.c", VERSION_SELECT(3362, 3482, 3190));
+        light_init_buf(lbl_8_bss_8);
         fn_1_435C(lbl_8_bss_238);
         lbl_8_bss_288 = fn_1_3F8C("LightMain", LightMain, lbl_8_bss_8, 2);
     }
@@ -6024,8 +6024,8 @@ void fn_8_5218(void) {
             fn_1_46B4(__OSCurrHeap, lbl_8_bss_8, "title.c", VERSION_SELECT(3506, 3626, 3334));
             lbl_8_bss_8 = 0;
         }
-        lbl_8_bss_8 = fn_1_45D0(__OSCurrHeap, fn_1_7BA08(32, 32, 64), "title.c", VERSION_SELECT(3509, 3629, 3337));
-        fn_1_7BA48(lbl_8_bss_8);
+        lbl_8_bss_8 = fn_1_45D0(__OSCurrHeap, light_calc_buf_size(32, 32, 64), "title.c", VERSION_SELECT(3509, 3629, 3337));
+        light_init_buf(lbl_8_bss_8);
         fn_1_435C(lbl_8_bss_238);
         lbl_8_bss_288 = fn_1_3F8C("LightMain", LightMain, lbl_8_bss_8, 2);
         lbl_8_bss_28C = fn_1_3F8C("OperationCardDisp", OperationCardDisp, 0, 0x1C);

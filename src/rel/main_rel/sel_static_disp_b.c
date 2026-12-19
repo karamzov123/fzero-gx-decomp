@@ -620,7 +620,7 @@ extern u32 fn_1_A5DB0(void);
 extern s16 fn_1_C8294(struct fn_1_144254_Bounds *, u8, s32);
 extern s32 fn_1_D2D38(void);
 extern u8 fn_1_D2D48(void);
-extern void fn_1_F7870(void *);
+extern void CalcSingleLight(void *);
 extern s32 fn_8006FC1C(void *, const char *);
 extern void fn_80072270(struct Sig_fn_80072270_fn_80072270_Arg0 *);
 extern void fn_800737E4(fn_1_568F8_Mtx44 *, s32);
@@ -976,7 +976,7 @@ void fn_1_14267C(u32 arg0, u32 arg1, u32 arg2) {
   loc_A0.dir[0]=0.3f;
   loc_A0.dir[1]=0.7f;
   loc_A0.dir[2]=-1.0f;
-  fn_1_F7870(&loc_A0);
+  CalcSingleLight(&loc_A0);
   fn_1_149CA4(48,69,180,270);
   lbl_8006D7F4(fn_1_520F8(138),208.0f,-1000.0f);
   lbl_8006E14C(-50.0f);

@@ -454,7 +454,7 @@ void fn_1_5745C(ShadowMap *src, ShadowColor *color) {
     lbl_801A66CC->scratchVec.x = src->mtx[0][3];
     lbl_801A66CC->scratchVec.y = src->mtx[1][3];
     lbl_801A66CC->scratchVec.z = src->mtx[2][3];
-    if (fn_1_54E34(&lbl_801A66CC->scratchVec, 3.0f) == 0) {
+    if (test_sphere_in_frustum(&lbl_801A66CC->scratchVec, 3.0f) == 0) {
         return;
     }
     lbl_8006DFC4(src->mtx);

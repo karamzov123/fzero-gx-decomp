@@ -13,7 +13,7 @@ extern void fn_8006FDEC(void);
 extern void fn_8006FEFC(void);
 extern void OSSetSaveRegion(void *arg0, void *arg1);
 extern void fn_1_C37A0(void);
-extern void fn_1_F7578(void);
+extern void RumbleStopAll(void);
 extern void sound_scene_end(void);
 extern void sound_system_shutdown(void);
 extern void OSResetSystem(int reset, u32 reset_code, int force);
@@ -51,7 +51,7 @@ void fn_1_D3214(void) {
                 }
             }
             fn_1_C37A0();
-            fn_1_F7578();
+            RumbleStopAll();
             fn_8006B224();
             sound_scene_end();
             sound_system_shutdown();
@@ -140,7 +140,7 @@ void fn_1_D3474(void) {
             }
         }
         fn_1_C37A0();
-        fn_1_F7578();
+        RumbleStopAll();
         fn_8006B224();
         sound_scene_end();
         sound_system_shutdown();

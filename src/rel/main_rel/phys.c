@@ -135,7 +135,7 @@ extern void fn_1_55FF0(f32 scale);
 extern f32 fn_1_E5734(PhysObj *self);
 #include "game/game_main.h"
 extern void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Vec3 *arg3);
-extern s32 fn_1_54F5C(void *arg0, f32 arg1, f32 arg2);
+extern s32 test_scaled_sphere_in_frustum(void *arg0, f32 arg1, f32 arg2);
 extern void fn_1_553C4(void *value, void *arg);
 extern void fn_1_A8DD4(const char *format, ...);
 extern void fn_1_E50F0(void *base, Cb arg);
@@ -654,7 +654,7 @@ void fn_1_DD890(PhysObj *arg0) {
         }
     } else {
         FLAGS |= 0x400000000ULL;
-        if (fn_1_54F5C((u8 *)*(u32 *)arg0 + 8, *(f32 *)(*(u32 *)arg0 + 0x14), MAX(MAX(F(0xF4), F(0xF8)), F(0xFC))) != 0) {
+        if (test_scaled_sphere_in_frustum((u8 *)*(u32 *)arg0 + 8, *(f32 *)(*(u32 *)arg0 + 0x14), MAX(MAX(F(0xF4), F(0xF8)), F(0xFC))) != 0) {
             if (fn_1_E5734(arg0) != 0.0f) {
                 FLAGS &= ~0x400000000ULL;
                 fn_80072558();
@@ -4955,13 +4955,13 @@ sprintf(name,"BIGROCK%02d",sector);
 if (sector==11) sprintf(name,"BIGROCK011");
 entry=E8938_find(name);
 render=entry->model->frames[entry->model->count-1].object;
-if (fn_1_54E34(&render->center,render->radius)) fn_1_556B8(render);
+if (test_sphere_in_frustum(&render->center,render->radius)) fn_1_556B8(render);
 }
 for (j=1;j<=5;j++) {
 sprintf(name,"C38_ROAD%02d",j);
 entry=E8938_find(name);
 render=entry->model->frames[entry->model->count-1].object;
-if (fn_1_54E34(&render->center,render->radius)) fn_1_556B8(render);
+if (test_sphere_in_frustum(&render->center,render->radius)) fn_1_556B8(render);
 }
 f=1.0f;
 fn_1_5621C(f,f,f,f);
@@ -4971,7 +4971,7 @@ for(k=0;k<E8938_count_impl(p_lbl_1_bss_7AE88,i) ;k++) {
 visible=0; near=0; middle=0;
 p=E8938_get_impl(p_lbl_1_bss_7AE88,i,k) ;
 lbl_8006DFE8(&p->matrix);
-if(fn_1_54F5C(&p->render->center,p->render->radius,(((p->sx>p->sy?p->sx:p->sy))>p->sz?((p->sx>p->sy?p->sx:p->sy)):p->sz) )) visible=1;
+if(test_scaled_sphere_in_frustum(&p->render->center,p->render->radius,(((p->sx>p->sy?p->sx:p->sy))>p->sz?((p->sx>p->sy?p->sx:p->sy)):p->sz) )) visible=1;
 difference=p->sector-*v2->field49c->current;
 distance=difference < 0 ? -difference : difference;
 if(distance<2) near=1;

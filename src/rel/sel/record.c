@@ -37,7 +37,7 @@ extern void fn_1_50164(void *, f32, f32, f32, f32);
 extern void fn_1_12EF80(u8, s16 *, s16 *);
 extern void fn_1_FA1D8(s16, s16, void *);
 extern int fn_1_B7E98(int);
-extern void fn_1_F7954(void);
+extern void sync_game_progress_save(void);
 extern void fn_1_B7CE4(int, void *);
 extern void fn_1_AA6D8(int, int, void *);
 extern void GXSetTevColor(s32, void *);
@@ -358,7 +358,7 @@ void fn_10_26554(void) {
     fn_1_12EF80(lbl_10_bss_55CE0, &b, &a);
     fn_1_FA1D8(b, a, &lbl_1_bss_7F0C0.courses[0][b * 6 + a]);
     if (fn_1_B7E98(0) != 0) {
-        fn_1_F7954();
+        sync_game_progress_save();
         p = lbl_1_bss_718C0->level;
         fn_80008BA8(p, lbl_1_bss_8B3A0.level, 4);
         fn_80008BA8(p + 4, &lbl_1_bss_8B3A0.group, 6);

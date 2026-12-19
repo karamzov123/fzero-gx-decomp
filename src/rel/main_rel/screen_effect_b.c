@@ -257,9 +257,9 @@ extern f32 fn_8006F774(f32 arg0, f32 arg1);
 #include "mathutil_data.h"
 extern s8 camera_get_state(void);
 extern u8 fn_1_5348(void);
-extern void fn_1_550A8(void);
+extern void frustum_save(void);
 extern void fn_1_7926C(s32 arg0);
-extern void fn_1_550E0(void);
+extern void frustum_restore(void);
 extern void fn_80072270(f32 *);
 extern void fn_1_7E8F4(void);
 extern u32 lbl_1_bss_384B4;
@@ -281,7 +281,7 @@ extern u32 __cvt_fp2unsigned(f32);
 extern void fn_1_A71CC(void);
 extern f32 lbl_8006D188(s16);
 extern void fn_1_A7024(f32 fovy, f32 aspect, f32 near, f32 far);
-extern void fn_1_F7870(void *value);
+extern void CalcSingleLight(void *value);
 extern void fn_1_55FF0(f32 scale);
 extern void fn_1_5621C(f32 r, f32 g, f32 b, f32 a);
 extern void fn_1_A722C(void);
@@ -799,9 +799,9 @@ void fn_1_79654(void) {
             GXGetViewportv(proj);
             GXGetScissor(&a, &b, &c, &d);
             GXGetProjectionv(vp);
-            fn_1_550A8();
+            frustum_save();
             fn_1_7926C(mode == 3 || mode == 4);
-            fn_1_550E0();
+            frustum_restore();
             fn_80072270(vp);
             fn_80074188(a, b, c, d);
             GXSetViewport(proj[0], proj[1], proj[2], proj[3], proj[4], proj[5]);
@@ -1936,7 +1936,7 @@ void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale) {
     GXGetViewportv(viewport);
     GXGetScissor(&sx, &sy, &sw, &sh);
     fn_1_A71CC();
-    fn_1_550A8();
+    frustum_save();
     angle = (s16)lbl_1_bss_6D7A0 + 0x4000;
     eye.x = 0.0f;
     eye.y = lbl_8006D188((8192.0f + (4096.0f * lbl_8006D188(angle))));
@@ -1956,10 +1956,10 @@ void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale) {
     fn_8006F120((Vec3 *)&eye, (Vec3 *)&at);
     lbl_8006DCDC();
     if (arg0 != 0) {
-        fn_1_F7870(&lbl_1_data_1E5C0);
+        CalcSingleLight(&lbl_1_data_1E5C0);
     }
     draw_course(arg1);
-    fn_1_550E0();
+    frustum_restore();
     fn_1_A722C();
     fn_80074188(sx, sy, sw, sh);
     GXSetViewport(viewport[0], viewport[1], viewport[2], viewport[3], viewport[4], viewport[5]);

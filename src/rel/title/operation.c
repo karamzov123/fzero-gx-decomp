@@ -138,7 +138,7 @@ extern void fn_1_F38C0(void);
 extern u32 fn_1_F453C(void *, u32 *, s32);
 extern void fn_1_F4794(u16);
 extern void fn_1_F47A0(u32);
-extern void fn_1_F7870(void *);
+extern void CalcSingleLight(void *);
 extern void camera_init(void);
 extern void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
 extern void fn_80006E10(u32);
@@ -1465,7 +1465,7 @@ void fn_8_8E00(void) {
         view.dir[1] = (src->dir[0] * factor) + (src->dir[1] * factor);
     }
     view.dir[2] = src->dir[2];
-    fn_1_F7870(&view);
+    CalcSingleLight(&view);
     scale = 0.01f / (240.0f / lbl_8006D21C(0x1000));
     fn_1_A71CC();
     fn_1_A7024(45.0f, fn_1_A6FE8(), 0.001f, 100.0f);
@@ -2549,7 +2549,7 @@ void OperationCardDisp(void) {
     camera.dir[0] = a - b;
     camera.dir[1] = a + b;
     camera.dir[2] = lbl_1_data_1E5C0.dir[2];
-    fn_1_F7870(&camera);
+    CalcSingleLight(&camera);
     if (lbl_801A66B4 == 5 && lbl_1_bss_38460[SCENE_MODELS_OPERATION] == 0) {
         return;
     }

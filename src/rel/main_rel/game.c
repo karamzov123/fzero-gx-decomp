@@ -1735,8 +1735,8 @@ extern void StageDisp(void);
 extern void fn_1_79100(void);
 extern u32 fn_1_7ACDC(u8);
 extern void fn_1_7B084(u32, int);
-extern u32 fn_1_7BA08(u16 maxLights, u16 maxSpecs, u16 maxSets);
-extern void fn_1_7BA48(void);
+extern u32 light_calc_buf_size(u16 maxLights, u16 maxSpecs, u16 maxSets);
+extern void light_init_buf(void);
 extern void LightMain(void);
 extern void FogMain(void);
 extern void FogOff(void);
@@ -1879,11 +1879,11 @@ extern void fn_1_F3BC0(void);
 extern u32 fn_1_F4594(void);
 extern u32 fn_1_F45A4(void);
 extern u8 fn_1_F45B4(void);
-extern void fn_1_F70D0(void);
+extern void RumbleInit(void);
 extern void RumbleMain(void);
-extern void fn_1_F7308(void);
+extern void RumbleEnd(void);
 extern void fn_1_F7338(s32, s32, s32);
-extern void fn_1_F7578(void);
+extern void RumbleStopAll(void);
 extern void GameCalcLight(void *);
 extern void CarCalcLight(void *);
 extern s32 fn_1_F7EDC(s16);
@@ -4554,7 +4554,7 @@ static inline void game_replay_release(void)
     if (lbl_1_bss_7F04C != 0) {
         fn_1_435C(lbl_1_bss_25B88);
         fn_1_426C(lbl_1_bss_7F04C);
-        fn_1_F7308();
+        RumbleEnd();
         lbl_1_bss_7F04C = 0;
     }
     if (lbl_1_bss_3C30.unk_0 & 0x00800000) {
@@ -6362,9 +6362,9 @@ void fn_1_3522C(void) {
         fn_1_3F8C("CheckDisp", CheckDisp, 0, 22);
         game_heap_report(__OSCurrHeap);
     }
-    created = fn_1_7BA08(32, 32, 64);
+    created = light_calc_buf_size(32, 32, 64);
     lbl_1_bss_3C24 = (u32)fn_1_45D0(__OSCurrHeap, created, "game.c", VERSION_SELECT(6063, 6076, 6016));
-    fn_1_7BA48();
+    light_init_buf();
     fn_1_435C(lbl_1_bss_25CA4);
     fn_1_3F8C("LightMain", LightMain, (void *)lbl_1_bss_3C24, 3);
     game_heap_report(__OSCurrHeap);
@@ -6478,12 +6478,12 @@ void fn_1_35BC4(void)
     if (lbl_1_bss_3C30.unk_0 & 0x00800000) {
         if (lbl_1_bss_960 != 10 && lbl_1_bss_960 != 12 && fn_1_F2F34() == 0) {
             fn_1_435C(lbl_1_bss_25B88);
-            fn_1_F70D0();
+            RumbleInit();
             lbl_1_bss_7F04C = fn_1_3F8C("RumbleMain", RumbleMain, 0, 0x1F);
         }
     } else if (lbl_1_bss_960 != 10 && lbl_1_bss_960 != 12) {
         fn_1_435C(lbl_1_bss_25B88);
-        fn_1_F70D0();
+        RumbleInit();
         lbl_1_bss_7F04C = fn_1_3F8C("RumbleMain", RumbleMain, 0, 0x1F);
     }
     lbl_1_bss_3C30.unk_0 &= ~0x800;
@@ -7116,7 +7116,7 @@ void fn_1_37AA8(void)
             lbl_1_bss_3C30.unk_1474++;
         }
     } else {
-        fn_1_F7578();
+        RumbleStopAll();
         lbl_1_bss_3C30.unk_1498 += now - lbl_1_bss_3C30.unk_14A0;
     }
     lbl_1_bss_3C30.unk_14A0 = now;
@@ -7177,7 +7177,7 @@ void fn_1_37E98(void) {
                 fn_1_F2EDC();
             }
             camera_set_state_flag(0);
-            fn_1_F7308();
+            RumbleEnd();
             fn_1_6400();
             fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_3C24, "game.c", VERSION_SELECT(6148, 6161, 6101));
             lbl_1_bss_3C24 = 0;
@@ -8291,7 +8291,7 @@ void fn_1_3B11C(void)
     for (j = 0; j < 4; j++) {
         fn_1_156754(j);
     }
-    fn_1_F7578();
+    RumbleStopAll();
 #endif
     if (lbl_1_bss_3C30.unk_0 & 0x00100000) {
         lbl_1_bss_3C30.unk_0 &= ~0x00100000;
@@ -8312,7 +8312,7 @@ void fn_1_3B11C(void)
     if (lbl_1_bss_7F04C != 0) {
         fn_1_435C(lbl_1_bss_25B88);
         fn_1_426C(lbl_1_bss_7F04C);
-        fn_1_F7308();
+        RumbleEnd();
         lbl_1_bss_7F04C = 0;
     }
     lbl_1_bss_26B14 = 0;
@@ -8542,7 +8542,7 @@ void fn_1_3C880(void)
     for (i = 0; i < 4; i++) {
         fn_1_156754(i);
     }
-    fn_1_F7578();
+    RumbleStopAll();
     fn_1_A0D20();
     fn_1_435C(lbl_1_bss_25B88);
     fn_1_8DAB4();
@@ -8759,7 +8759,7 @@ void fn_1_3DB9C(void) {
     for (i = 0; i < 4; i++) {
         fn_1_156754(i);
     }
-    fn_1_F7578();
+    RumbleStopAll();
     lbl_1_bss_3C30.unk_0 &= ~0x2000;
     fn_1_A8F78();
     if (lbl_1_bss_25E6C != 0) {

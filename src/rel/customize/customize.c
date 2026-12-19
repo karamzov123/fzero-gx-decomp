@@ -51,8 +51,8 @@ void fn_80074CF4(f32, f32, f32); /* dol/av/avmaterial.c */
 u16 fn_1_A5DB0(void); /* rel/main_rel/prog.c */
 u16 fn_1_A5D88(void); /* rel/main_rel/prog.c */
 void fn_1_411A4(u32); /* rel/main_rel/game_b.c */
-u32 fn_1_7BA08(u16, u16, u16); /* rel/main_rel/light.c */
-void fn_1_7BA48(void *); /* rel/main_rel/light.c */
+u32 light_calc_buf_size(u16, u16, u16); /* rel/main_rel/light.c */
+void light_init_buf(void *); /* rel/main_rel/light.c */
 s32 fn_1_465D0(char *, s32); /* rel/main_rel/load.c */
 void DrawOrdSys(void); /* rel/main_rel/ord_tbl.c */
 void LightMain(void *); /* rel/main_rel/light.c */
@@ -70,7 +70,7 @@ void fn_1_53C9C(GXColor *, const char *, f32, f32, f32, f32, f32); /* rel/main_r
 u8 fn_1_F8C50(s32); /* rel/main_rel/spline_d.c */
 void CustomizeMemcardDisp(void); /* rel/customize/toolkit_b.c */
 u32 fn_1_B7F08(void); /* rel/main_rel/memcard.c */
-s32 fn_1_F7954(void); /* rel/main_rel/spline_c.c */
+s32 sync_game_progress_save(void); /* rel/main_rel/spline_c.c */
 void CD_PartsShopDisp(void); /* rel/customize/toolkit_b.c */
 s16 fn_1_F7B80(void); /* rel/main_rel/spline_d.c */
 void fn_80008BA8(void *, void *, u32); /* dol/render/render_util.c */
@@ -1011,8 +1011,8 @@ void _prolog(void) {
     fn_1_47F74(0x89);
     fn_1_411A4(1);
     fn_1_411A4(3);
-    lbl_3_bss_10 = fn_1_45D0(__OSCurrHeap, fn_1_7BA08(0x20, 0x20, 0x40), "customize.c", VERSION_SELECT(0x40F, 0x436, 0x3F6));
-    fn_1_7BA48(lbl_3_bss_10);
+    lbl_3_bss_10 = fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "customize.c", VERSION_SELECT(0x40F, 0x436, 0x3F6));
+    light_init_buf(lbl_3_bss_10);
     fn_1_435C(lbl_3_bss_20850);
     fn_1_3F8C("LightMain", (TaskCallback)LightMain, lbl_3_bss_10, 2);
     {
@@ -2049,7 +2049,7 @@ void fn_3_39F0(void) {
     if ((s32)fn_1_B7F08() == 1 && save_unk_28 == 0 || save_unk_24 == 0) {
         fn_80008BA8(&lbl_3_bss_140[lbl_3_bss_F0.index], &lbl_3_bss_243C0, sizeof(MachineRecord));
     } else if ((s32)fn_1_B7F08() != 0 && save_unk_28 != 0) {
-        fn_1_F7954();
+        sync_game_progress_save();
     } else {
         if (lbl_3_bss_24374 != 0) {
             lbl_3_bss_24374(lbl_3_bss_24378);

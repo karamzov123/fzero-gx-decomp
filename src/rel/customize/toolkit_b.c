@@ -168,7 +168,7 @@ extern s8 fn_1_A5DC4(void);
 extern f32 lbl_8006D188(s16);
 extern void fn_1_50164(void *, f32, f32, f32, f32);
 extern void fn_8006F038(Vec3 *, Vec3 *, s16);
-extern void fn_1_F7870(void *);
+extern void CalcSingleLight(void *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 void fn_3_1F81C(void);
@@ -598,7 +598,7 @@ static void toolkit_b_turn_light(void) {
     light.dir[0] = a - b;
     light.dir[1] = a + b;
     light.dir[2] = src->dir[2];
-    fn_1_F7870(&light);
+    CalcSingleLight(&light);
 }
 
 /* Unknown retail object: .rodata 0x76C..0x77B holds four marker colours that no code in this TU reads. */

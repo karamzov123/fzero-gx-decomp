@@ -254,8 +254,8 @@ extern void fn_1_A8EB0(int arg0, int arg1);
 extern void fn_1_A8E78(const char *arg);
 extern f32 fn_1_A6FE8(void);
 extern void fn_1_862A8(int,void *);
-extern void fn_1_549F4(void *,void *,f32,f32,f32,f32);
-extern void fn_1_54DCC(u8 *data);
+extern void frustum_set_camera(void *,void *,f32,f32,f32,f32);
+extern void frustum_get(u8 *data);
 extern void fn_80008C20(void *,void *,void *);
 extern void fn_8006E2B0(void *,void *);
 extern void fn_8006EE70(void *,void *);
@@ -1027,8 +1027,8 @@ fn_8006F1F0(&arg0->unk_10, &arg0->unk_64, &arg0->unk_28);
 }
 lbl_8006DB74(&arg0->unk_DC);
 fn_8006F4E0(loc_30);
-fn_1_549F4(&arg0->unk_10, &loc_30, arg0->unk_8, arg0->unk_C, 0.0f , 0.0f );
-fn_1_54DCC((u8 *)arg0 + 0x15C);
+frustum_set_camera(&arg0->unk_10, &loc_30, arg0->unk_8, arg0->unk_C, 0.0f , 0.0f );
+frustum_get((u8 *)arg0 + 0x15C);
 lbl_8006DB30();
 }
 

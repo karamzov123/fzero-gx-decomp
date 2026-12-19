@@ -2253,8 +2253,8 @@ extern void fn_1_43F4(void);
 extern s32 fn_1_46C70();
 extern void fn_1_4FC50(u32, u32, u16, u16, u32);
 extern void DrawOrdSys(void);
-extern void fn_1_550A8(void);
-extern void fn_1_550E0(void);
+extern void frustum_save(void);
+extern void frustum_restore(void);
 extern void fn_1_55210(void *);
 extern void fn_1_55628(Sig_fn_1_55628_Fn1_55628Object *);
 extern void fn_1_55FD0(f32, f32, f32);
@@ -5518,7 +5518,7 @@ s8 fn_1_83D28(Car *car, f32 scale)
     }
     diameter = 2.0f * object->radius * scale;
     lbl_8006DFE8(car->body->mtx);
-    if (fn_1_54E34(&object->center, object->radius) == 0) {
+    if (test_sphere_in_frustum(&object->center, object->radius) == 0) {
         return 5;
     }
     lbl_8006E1B0(&object->center, &vector);
@@ -6088,7 +6088,7 @@ void fn_1_84860(Car *car) {
     }
     if (0.0f != scale) {
         lbl_8006DFE8((void *)body->mtx);
-        if (fn_1_54E34((void *)&target->center, target->radius) != 0) {
+        if (test_sphere_in_frustum((void *)&target->center, target->radius) != 0) {
             fn_1_566EC(1, 0xff);
             if (!(car->unk_390 & 0x200000) && 1.0f == scale) {
                 if (fn_1_3EFA8() == 0) {
@@ -10574,7 +10574,7 @@ s32 fn_1_8D210(fn_1_8D210_car *car, fn_1_8D210_callback callback, u32 arg, s32 e
     GXGetViewportv( (f32*)(local_34));
     GXGetScissor( (u32 *)(local_14), (u32 *)(local_10), (u32 *)(local_c), (u32 *)(local_8));
     GXGetProjectionv( (f32*)(local_18));
-    fn_1_550A8();
+    frustum_save();
     C_MTXPerspective( (f32 *)(local_4c), car->field_44, car->field_48, car->field_4c, car->field_50);
     fn_800737E4(local_4c, 0);
     GXSetViewport(car->position[0], car->position[1], car->position[2], car->position[3], car->position[4], car->position[5]);
@@ -10594,7 +10594,7 @@ s32 fn_1_8D210(fn_1_8D210_car *car, fn_1_8D210_callback callback, u32 arg, s32 e
         GXInvalidateTexAll();
     }
     fn_80074918(1, 3, 0);
-    fn_1_550E0();
+    frustum_restore();
     lbl_8006DD14(local_8c, lbl_801A6D00->mtxB);
     GXSetViewport(*(f32 *)&local_34[0], *(f32 *)&local_34[4], *(f32 *)&local_34[8], *(f32 *)&local_34[12],
                 *(f32 *)&local_34[16], *(f32 *)&local_34[20]);
@@ -10620,7 +10620,7 @@ u32 fn_1_8D3F8(Fn1_8D3F8Car *car, u32 arg1, u32 (*callback)(u32), u32 arg3) {
     GXGetViewportv(local_18);
     GXGetScissor( &local_08, &local_0c, &local_10, &local_14);
     GXGetProjectionv((f32 *)local_30);
-    fn_1_550A8();
+    frustum_save();
     C_MTXPerspective( (f32 *)(local_7c), car->field_44, car->field_48, car->field_4c, car->field_50);
     fn_800737E4(local_7c, 0);
     GXSetViewport(car->field_00, car->field_04, car->field_08, car->field_0c, car->field_10, car->field_14);
@@ -10640,7 +10640,7 @@ u32 fn_1_8D3F8(Fn1_8D3F8Car *car, u32 arg1, u32 (*callback)(u32), u32 arg3) {
     GXCopyTex(car->field_60, car->field_38);
     GXInvalidateTexAll();
     fn_80074918(1, 3, 0);
-    fn_1_550E0();
+    frustum_restore();
     lbl_8006DD14(local_4c, lbl_801A6D00->mtxB);
     GXSetViewport(local_18[0], local_18[1], local_18[2], local_18[3], local_18[4], local_18[5]);
     fn_80074188(local_08, local_0c, local_10, local_14);

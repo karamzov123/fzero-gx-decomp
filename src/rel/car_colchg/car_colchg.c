@@ -81,8 +81,8 @@ typedef struct ColchgScene {
 extern ColorEntry *lbl_1_data_1FB6C[];
 
 
-extern u32 fn_1_7BA08(u32, u32, u32);
-extern void fn_1_7BA48(u32);
+extern u32 light_calc_buf_size(u32, u32, u32);
+extern void light_init_buf(u32);
 extern void fn_1_3CF0(u32, u32);
 extern void fn_1_5124(u32, u32);
 extern u16 fn_1_3F8C(const char *, void (*)(void), u32, s32);
@@ -108,14 +108,14 @@ extern void fn_1_870BC(ColchgCar *, s8, ColchgCar *, s32, u8, f32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void lbl_8006E1D8(Vec3 *, f32, f32, f32);
-extern void fn_1_7BCCC(Vec3 *);
+extern void light_load_spec(Vec3 *);
 extern void GXInitLightPos(LightObj *, f32, f32, f32);
 extern void GXInitLightDir(LightObj *, f32, f32, f32);
 extern void GXInitLightSpot(LightObj *, f32, int);
 extern void GXInitLightColor(LightObj *, GXColor);
 extern void GXInitLightDistAttn(LightObj *, f32, f32, int);
-extern void fn_1_7BB80(LightObj *, int);
-extern void fn_1_7BD6C(int);
+extern void light_load_obj(LightObj *, int);
+extern void light_set_mask(int);
 extern void fn_1_80058(s8, CarEntry *);
 extern void fn_1_80C18(void *, CarEntry *, s8);
 extern void fn_1_12B4(void);
@@ -157,8 +157,8 @@ void _prolog(void) {
     for (i = 0; i < 0x29; i++) {
         lbl_9_bss_4[i].unk_324 = -1;
     }
-    lbl_9_bss_0 = (u32)fn_1_45D0(__OSCurrHeap, fn_1_7BA08(0x20, 0x20, 0x40), "car_colchg.c", 0x96);
-    fn_1_7BA48(lbl_9_bss_0);
+    lbl_9_bss_0 = (u32)fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "car_colchg.c", 0x96);
+    light_init_buf(lbl_9_bss_0);
     lbl_9_bss_C = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, "car_colchg.c", 0x97);
     fn_1_3CF0(lbl_9_bss_C, 0x80);
     lbl_9_bss_10 = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, "car_colchg.c", 0x98);
@@ -767,14 +767,14 @@ void light_calc(void) {
 
     lbl_8006DCA4();
     lbl_8006E1D8(&dir, 200.0f, 200.0f, 200.0f);
-    fn_1_7BCCC(&dir);
+    light_load_spec(&dir);
     GXInitLightPos(&light, dir.x, dir.y, dir.z);
     GXInitLightDir(&light, dir.x, dir.y, dir.z);
     GXInitLightSpot(&light, 0.0f, 0);
     GXInitLightColor(&light, color);
     GXInitLightDistAttn(&light, 0.0f, 0.0f, 0);
-    fn_1_7BB80(&light, 1);
-    fn_1_7BD6C(1);
+    light_load_obj(&light, 1);
+    light_set_mask(1);
     fn_80074CF4(0.6f, 0.6f, 0.6f);
 }
 /* fzgx:end light_calc */

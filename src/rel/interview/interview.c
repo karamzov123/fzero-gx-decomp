@@ -172,7 +172,7 @@ extern void fn_1_B870(void);
 extern void camera_update_state(void);
 extern void fn_8006F4E0(void *arg0);
 extern f32 fn_1_A6FE8(void);
-extern void fn_1_549F4(void *arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
+extern void frustum_set_camera(void *arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
 extern void fn_1_A7024(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
 
 extern void fn_80007AB4(void *);
@@ -215,14 +215,14 @@ extern void fn_80071718(void *);
 extern u16 fn_1_486C4(s32);
 extern u32 fn_1_56018(s32);
 extern void fn_1_5616C(s32, f32, f32);
-extern void fn_1_7BCCC(f32 *value);
+extern void light_load_spec(f32 *value);
 extern void GXInitLightPos(u8 *value, f32 a, f32 b, f32 c);
 extern void GXInitLightDir(u8 *value, f32 a, f32 b, f32 c);
 extern void GXInitLightSpot(u8 *value, int index, f32 value2);
 extern void GXInitLightColor(u8 *value, u32 *data);
 extern void GXInitLightDistAttn(u8 *value, int index, f32 a, f32 b);
-extern void fn_1_7BB80(u8 *value, int index);
-extern void fn_1_7BD6C(int value);
+extern void light_load_obj(u8 *value, int index);
+extern void light_set_mask(int value);
 extern void camera_save_parameters(f32, f32);
 extern void fn_1_520A0(void);
 extern void fn_1_52070(u32);
@@ -92920,7 +92920,7 @@ void fn_17_2B4(void) {
     lbl_8006DCA4();
     fn_8006F4E0(&local);
     state_value = state->unk_1C;
-    fn_1_549F4((u8 *)state + 4, &local, state_value, fn_1_A6FE8(), 0.0f, 0.0f);
+    frustum_set_camera((u8 *)state + 4, &local, state_value, fn_1_A6FE8(), 0.0f, 0.0f);
     fn_1_A7024(state_value, fn_1_A6FE8(), 0.1f, 90000.0f);
     fn_1_435C((void *)lbl_17_bss_18);
     fn_1_407C();
@@ -93950,8 +93950,8 @@ void fn_17_2D24(void) {
 
 extern u32 sound_scene_begin(void);
 extern void fn_1_41048(void);
-extern u32 fn_1_7BA08(u32,u32,u32);
-extern u32 fn_1_7BA48(u32);
+extern u32 light_calc_buf_size(u32,u32,u32);
+extern u32 light_init_buf(u32);
 extern void LightMain(void);
 extern void mathutil_mtxA_rotate_y(s16);
 extern u32 mathutil_mtxA_rotate_x(u32);
@@ -93980,11 +93980,11 @@ void fn_17_2D5C(u32 arg0, u32 arg1) {
     lbl_17_bss_150 = arg1;
     fn_17_3C5C();
     fn_17_424C();
-    lbl_17_bss_C = (u32)fn_1_45D0(__OSCurrHeap, fn_1_7BA08(0x20, 0x20, 0x40), "interview.c", IV_LINE(0x758, 0x72e));
+    lbl_17_bss_C = (u32)fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "interview.c", IV_LINE(0x758, 0x72e));
     fn_1_435C((void *)arg0);
     fn_1_3F8C("InterviewCalc", (TaskCallback)InterviewCalc, 0, 5);
     fn_1_435C((void *)arg1);
-    fn_1_7BA48(lbl_17_bss_C);
+    light_init_buf(lbl_17_bss_C);
     fn_1_3F8C("LightMain", (TaskCallback)LightMain, (void *)lbl_17_bss_C, 3);
     fn_1_3F8C("mot_light_calc", (TaskCallback)fn_17_71DC, 0, 5);
     fn_1_3F8C("InterviewDisp", (TaskCallback)InterviewDisp, 0, 0xB);
@@ -95870,14 +95870,14 @@ void fn_17_71C0(Obj_17_bss_60 *self) {
 
 void fn_17_71DC(void) {
 
-    fn_1_7BCCC(&lbl_17_bss_160.x);
+    light_load_spec(&lbl_17_bss_160.x);
     GXInitLightPos(lbl_17_bss_314, lbl_17_bss_160.x, lbl_17_bss_160.y, lbl_17_bss_160.z);
     GXInitLightDir(lbl_17_bss_314, lbl_17_bss_160.x, lbl_17_bss_160.y, lbl_17_bss_160.z);
     GXInitLightSpot(lbl_17_bss_314, 0, 0.0f);
     { GXColor data = {0xFF, 0xFF, 0xFF, 0xFF}; GXInitLightColor(lbl_17_bss_314, (u32 *)&data); }
     GXInitLightDistAttn(lbl_17_bss_314, 0, 0.0f, 0.0f);
-    fn_1_7BB80(lbl_17_bss_314, 1);
-    fn_1_7BD6C(1);
+    light_load_obj(lbl_17_bss_314, 1);
+    light_set_mask(1);
 }
 
 // fn_17_72BC: empty in retail (single blr).

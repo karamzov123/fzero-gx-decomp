@@ -1264,7 +1264,7 @@ void fn_1_13198C(s16 idx, void *a1, void *a2, EntryObj *a3, EntryObj *a4, s32 mo
 
     fn_8006F038((Sig_fn_8006F038_Vec3 *)a1, (Sig_fn_8006F038_Vec3 *)a2, 0);
     lbl_8006DCDC();
-    fn_1_F7870(&lbl_1_data_1E5C0);
+    CalcSingleLight(&lbl_1_data_1E5C0);
 
     mask[0] = (*(((lbl_1_rodata_8610) + ((0)))));
     mask[1] = (*(((lbl_1_rodata_8610) + ((1)))));
@@ -1449,7 +1449,7 @@ s32 fn_1_131C08(struct fn_1_131C08_Arg0 *arg0, f32 arg1)
     if (v7 == -1) return 0;
     fn_8006F038(&arg0->unk_38, &arg0->unk_44, 0);
     lbl_8006DCDC();
-    fn_1_F7870(&lbl_1_data_1E5C0);
+    CalcSingleLight(&lbl_1_data_1E5C0);
     if ((p_lbl_1_bss_8B3A0->flags & 0x40000000) && !(u8)fn_1_D6698()) {
         v12 = arg0->unk_64;
         v13 = 0;

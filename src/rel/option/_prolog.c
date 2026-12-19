@@ -284,13 +284,13 @@ extern u32 fn_1_B8170(u32);
 extern void fn_1_B9904(u32, u32, u32, u32);
 extern void fn_1_C34F0(void);
 extern u32 fn_1_C3688(void);
-extern u32 fn_1_F70D0(u32);
+extern u32 RumbleInit(u32);
 extern void RumbleMain(void);
-extern u32 fn_1_F7308(void);
-extern void fn_1_F73A8(s32, u32, u32);
-extern void fn_1_F755C(u8);
-extern u32 fn_1_F7568(void);
-extern s32 fn_1_F7954(void);
+extern u32 RumbleEnd(void);
+extern void RumbleSet(s32, u32, u32);
+extern void RumbleSetEnableMask(u8);
+extern u32 RumbleGetEnableMask(void);
+extern s32 sync_game_progress_save(void);
 extern void fn_1_F7A20(void);
 extern u32 fn_80007F70(GXColor *, GXColor *, u8, f32);
 extern GXColor fn_800081C8(GXColor, GXColor, f32);
@@ -2561,13 +2561,13 @@ void fn_4_467C(void) {
 
 void fn_4_4784(void) {
     u32 t0, t1, t3, t5;
-    t0 = fn_1_F7568();
+    t0 = RumbleGetEnableMask();
     lbl_4_bss_BE = t0;
     lbl_4_bss_BA = t0;
     lbl_4_bss_BD = 0;
     lbl_4_bss_BB = 0;
     t1 = fn_1_435C(lbl_4_bss_4);
-    fn_1_F70D0(t1);
+    RumbleInit(t1);
     t3 = fn_1_3F8C((u32)"RumbleMain", (u32)RumbleMain, 0, 10);
     lbl_4_bss_C0 = t3;
     fn_1_435C(lbl_4_bss_8);
@@ -2602,7 +2602,7 @@ void fn_4_4834(void) {
         } else if (((state >> 9) & 1) != 0) {
             sound_se_play(0xA9010200);
             if (lbl_4_bss_BA == lbl_1_bss_718E0.rumble_mask) {
-                fn_1_F755C(lbl_4_bss_BE);
+                RumbleSetEnableMask(lbl_4_bss_BE);
                 lbl_4_bss_10 = 0x4D;
                 fn_1_4A00(0, 15, lbl_4_bss_8);
             } else {
@@ -2629,9 +2629,9 @@ void fn_4_4834(void) {
             lbl_4_bss_BA = (lbl_4_bss_BA |
                 (0x80000000u >> (31 - lbl_4_bss_BD)));
         }
-        fn_1_F755C(lbl_4_bss_BA);
+        RumbleSetEnableMask(lbl_4_bss_BA);
         if (flag) {
-            fn_1_F73A8(lbl_4_bss_BD, 1, 0x12);
+            RumbleSet(lbl_4_bss_BD, 1, 0x12);
             fn_1_156884(lbl_4_bss_BD);
         }
         break;
@@ -2649,7 +2649,7 @@ void fn_4_4834(void) {
                 lbl_4_bss_B8 = 0x4D;
                 lbl_4_bss_10 = 0x4C;
             } else {
-                fn_1_F755C(lbl_4_bss_BE);
+                RumbleSetEnableMask(lbl_4_bss_BE);
                 lbl_4_bss_10 = 0x4D;
                 fn_1_4A00(0, 15, lbl_4_bss_8);
             }
@@ -2661,7 +2661,7 @@ void fn_4_4834(void) {
 /* Stop active option sounds and clear the pending sound handle. */
 
 void fn_4_4B10(void) {
-    fn_1_F7308();
+    RumbleEnd();
     fn_1_435C(lbl_4_bss_4);
     fn_1_426C(lbl_4_bss_C0);
     if (lbl_4_bss_0 != 0) {
@@ -4887,7 +4887,7 @@ void fn_4_8E38(void) {
         break;
     case 4:
         lbl_4_bss_2B8 = lbl_1_bss_7F0C0;
-        fn_1_F7954();
+        sync_game_progress_save();
         fn_80008BEC(&request, 0, 0x24);
         fn_80008BEC(comment, 0, 0x20);
         request.unk_0 = 1;
@@ -4896,7 +4896,7 @@ void fn_4_8E38(void) {
         if (lbl_4_bss_290 != 0) {
             if (fn_1_B7F58(&card) != 0) {
                 fn_1_F7A20();
-                fn_1_F7954();
+                sync_game_progress_save();
             }
             fn_4_A78C(lbl_4_bss_294);
             fn_1_B7CE4(1, comment);
@@ -5124,7 +5124,7 @@ void fn_4_9C14(void) {
     }
     if (lbl_4_bss_5620 != 0) {
         lbl_4_bss_2B8 = lbl_1_bss_7F0C0;
-        fn_1_F7954();
+        sync_game_progress_save();
         fn_80008BEC(&request, 0, 0x24);
         fn_80008BEC(comment, 0, 0x20);
         request.unk_0 = 1;
@@ -5133,7 +5133,7 @@ void fn_4_9C14(void) {
         if (lbl_4_bss_294[0] != 0) {
             if (fn_1_B7F58(&card) != 0) {
                 fn_1_F7A20();
-                fn_1_F7954();
+                sync_game_progress_save();
             }
             fn_4_A78C(lbl_4_bss_294);
             fn_1_B7CE4(1, comment);

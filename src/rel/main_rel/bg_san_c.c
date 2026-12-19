@@ -491,7 +491,7 @@ void fn_1_DB53C(void *arg0, f32 arg1) {
         }
 
         lbl_8006DCA4();
-        if (fn_1_54E34(&mid, 650.0f) == 0 && fn_1_3F0C8() != 39) {
+        if (test_sphere_in_frustum(&mid, 650.0f) == 0 && fn_1_3F0C8() != 39) {
             continue;
         }
 

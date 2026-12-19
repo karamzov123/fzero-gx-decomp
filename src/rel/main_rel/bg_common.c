@@ -533,7 +533,7 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
     loc_8.y = v11;
     loc_8.x = v10;
     loc_8.z = v11;
-    if (fn_1_54E34(&loc_8, v10 + 5.0f * v6) == 0) {
+    if (test_sphere_in_frustum(&loc_8, v10 + 5.0f * v6) == 0) {
         v14 = arg0->unk_6C;
         arg0->unk_6C = v14 + 0.2f * (-1.0f - v14);
     } else {
@@ -566,7 +566,7 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
             for (; v23 < v4; v23 = v23 + v28 * v30) {
                 v29 = v23 * v5;
                 v30 = v6 * (v25 + v27 * v29);
-                if (fn_1_54E34(&v3->unk_08, v30) != 0) {
+                if (test_sphere_in_frustum(&v3->unk_08, v30) != 0) {
                     v33 = (v24 + (s32)(98304.0f * v29));
                     v32 = 1.0f - v29;
                     if (v32 < 1.0f) {
@@ -589,7 +589,7 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
             }
         }
         v28 = 3.0f * v6;
-        if (fn_1_54E34(&v3->unk_08, v28) != 0) {
+        if (test_sphere_in_frustum(&v3->unk_08, v28) != 0) {
             v37 = 1.0f + loc_20.z;
             v38 = 0.2f + 0.4f * v37;
             fn_1_5621C(loc_14.x * v38, loc_14.y * v38, loc_14.z * v38, v38);
@@ -634,7 +634,7 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
                 v65 = 0.4f;
                 v2 = (BgModelHeader *)lbl_1_bss_38458->entries[EFFECT_MODEL_23].model;
                 v28 = v65 * (v6 * (1.0f + 2.0e1f * v5));
-                if (fn_1_54E34(&v2->unk_08, v28) != 0) {
+                if (test_sphere_in_frustum(&v2->unk_08, v28) != 0) {
                     lbl_8006DAEC();
                     v68 = v5 * arg0->unk_6C;
                     fn_1_5621C(loc_14.x * v68, loc_14.y * v68, loc_14.z * v68, v68);
@@ -656,7 +656,7 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
                 v73 = v72 / v2->unk_14;
                 v5 = 6.6666665f * v71;
                 v28 = 1.5f * (v6 * (v72 + 3.0e1f * v5));
-                if (fn_1_54E34(&v2->unk_08, v28) != 0) {
+                if (test_sphere_in_frustum(&v2->unk_08, v28) != 0) {
                     lbl_8006DAEC();
                     v76 = 0.5f * v5 * arg0->unk_6C;
                     fn_1_5621C(loc_14.x * v76, loc_14.y * v76, loc_14.z * v76, v76);
@@ -1420,7 +1420,7 @@ void Starter(void *arg0, f32 arg1) {
             if (phase == 4) {
                 fn_1_5948(j);
                 lbl_8006DCA4();
-                if (fn_1_54E34(rec, 5.0f) == 0) rec->unk_7F = 1;
+                if (test_sphere_in_frustum(rec, 5.0f) == 0) rec->unk_7F = 1;
                 fn_1_627C(j);
             }
         }
@@ -1444,7 +1444,7 @@ typedef struct { f32 x, y, z; } Vec;
 #include "game/game_main.h"
 
 extern u32 camera_get_status(void);
-extern u32 fn_1_7BEAC(u32);
+extern u32 light_apply_set(u32);
 extern s32 fn_1_F2F34(void);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
@@ -1479,7 +1479,7 @@ void StarterDisp(void) {
     switch (fn_1_F2F34()) {
     case 0:
     if ((u32)fn_1_58C4() == 4) v3 = 1;
-    fn_1_7BEAC(0);
+    light_apply_set(0);
     lbl_8006DCA4();
     lbl_8006E0A4(&state->pos);
     mathutil_mtxA_rotate_y(state->rot_y);
@@ -1992,7 +1992,7 @@ void fn_1_106084(u8 *base, s32 index, f32 t, f32 num, f32 den) {
         for (i = start; i < end; i++, entry++) {
             p = (Fn106084Slot *)(other + 0x4000);
             psvec_add(p, entry, p);
-            if (entry->unk_C == 0 || fn_1_54E34(p, 5.0f) == 0 ||
+            if (entry->unk_C == 0 || test_sphere_in_frustum(p, 5.0f) == 0 ||
                 (dist_test != 0 && mathutil_vec_distance_sq(&p->unk_0, &pos) > 100.0f)) {
                 col2 = *(u32 *)state->col2;
                 col = *(u32 *)state->col1;

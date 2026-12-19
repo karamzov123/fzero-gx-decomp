@@ -1,4 +1,4 @@
-/* main_rel spline_c.c (original name unknown): fn_1_F75D8..fn_1_F79C8.
+/* main_rel spline_c.c (original name unknown): CalcLights..load_game_progress_from_save.
    Owns .text 0xF75D8..0xF7A20, .rodata 0x6E20..0x6E38 and .bss 0x7F050..0x7F0A0. */
 #include "types.h"
 #include "game/game_progress.h"
@@ -62,16 +62,16 @@ typedef struct {
     f32 cutoff;               /* 0x30 */
 } LightDesc_F75D8;
 
-/* Per-player light overrides, read by fn_1_F75D8. Their writers are not in retail. */
+/* Per-player light overrides, read by CalcLights. Their writers are not in retail. */
 s32 lbl_1_bss_7F050[4];
 LightColor_F75D8 lbl_1_bss_7F060[4];
 s32 lbl_1_bss_7F070[4];
 LightColor_F75D8 lbl_1_bss_7F080[4];
 s32 lbl_1_bss_7F090[4];
 
-extern void fn_1_7BB80(LightObj_F75D8 *, s32);
-extern void fn_1_7BCCC(Triple_80074D28 *);
-extern void fn_1_7BD6C(s32);
+extern void light_load_obj(LightObj_F75D8 *, s32);
+extern void light_load_spec(Triple_80074D28 *);
+extern void light_set_mask(s32);
 extern void lbl_8006D5F0(LightVec_F75D8 *, LightVec_F75D8 *, f32);
 extern void GXInitLightColor(LightObj_F75D8 *, LightColor_F75D8 *);
 extern void GXInitLightPos(LightObj_F75D8 *, f32, f32, f32);
@@ -79,7 +79,7 @@ extern void GXInitLightDir(LightObj_F75D8 *, f32, f32, f32);
 extern void GXInitLightSpot(LightObj_F75D8 *, f32, s32);
 extern void GXInitLightDistAttn(LightObj_F75D8 *, f32, f32, s32);
 extern void fn_80074CF4(f32, f32, f32);
-void fn_1_F75D8(LightDesc_F75D8 **lights, s32 useOverride, s32 mode, s32 unused) {
+void CalcLights(LightDesc_F75D8 **lights, s32 useOverride, s32 mode, s32 unused) {
     s32 i;
     LightDesc_F75D8 **p;
     LightDesc_F75D8 *light;
@@ -135,39 +135,39 @@ void fn_1_F75D8(LightDesc_F75D8 **lights, s32 useOverride, s32 mode, s32 unused)
         GXInitLightDir(&obj, dir.x, dir.y, dir.z);
         GXInitLightSpot(&obj, light->cutoff, light->spotFn);
         GXInitLightDistAttn(&obj, light->refDist, light->refBright, light->distFn);
-        fn_1_7BB80(&obj, lightId++);
+        light_load_obj(&obj, lightId++);
         if (i == 0) {
             psvec_scale(&dir, -1.0f, &dir);
-            fn_1_7BCCC((Triple_80074D28 *)&dir);
+            light_load_spec((Triple_80074D28 *)&dir);
         }
         p++;
     }
 
-    fn_1_7BD6C(1);
+    light_set_mask(1);
     fn_80074CF4(ambient.r / 255.0f, ambient.g / 255.0f, ambient.b / 255.0f);
     lbl_8006DB30();
 }
-void fn_1_F7870(u32 value) {
+void CalcSingleLight(u32 value) {
     u32 values[2];
 
     values[0] = value;
     values[1] = 0;
-    fn_1_F75D8((LightDesc_F75D8 **)values, 0, 1, 0);
+    CalcLights((LightDesc_F75D8 **)values, 0, 1, 0);
 }
 void GameCalcLight(void *arg0) {
-    fn_1_F75D8(arg0, 1, 0, 0);
+    CalcLights(arg0, 1, 0, 0);
 }
 void CarCalcLight(void *arg0) {
-    fn_1_F75D8(arg0, 1, 0, 1);
+    CalcLights(arg0, 1, 0, 1);
 }
 // Builds the spline workspace and reports whether its serialized data is valid.
-s32 fn_1_F7904(void) {
+s32 is_game_progress_dirty(void) {
     u8 buffer[0x5360];
 
     fn_1_F8918(lbl_1_bss_718E0.scrambled, buffer);
     return memcmp(buffer, &lbl_1_bss_7F0C0, 0x5360) != 0;
 }
-s32 fn_1_F7954(void) {
+s32 sync_game_progress_save(void) {
     u8 buffer[0x5360];
     u8 *workspace;
 
@@ -183,7 +183,7 @@ s32 fn_1_F7954(void) {
     return 1;
 }
 // Initialize spline data and publish the active spline region.
-void fn_1_F79C8(void) {
+void load_game_progress_from_save(void) {
     fn_1_F8918(lbl_1_bss_718E0.scrambled, (u8 *)&lbl_1_bss_7F0C0);
     lbl_1_bss_84420 = &lbl_1_bss_7F0C0.extra;
 #if VERSION == VERSION_PAL

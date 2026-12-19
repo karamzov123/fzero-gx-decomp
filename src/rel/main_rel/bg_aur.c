@@ -272,7 +272,7 @@ void fn_1_1507C4(BgAurVec *pos, BgAurVec *vel) {
     spread = 7.0f;
 
     lbl_8006DCA4();
-    if (fn_1_54E34(pos, 10.0f) == 0) {
+    if (test_sphere_in_frustum(pos, 10.0f) == 0) {
         return;
     }
     lbl_8006E1B0(pos, &view);
@@ -610,7 +610,7 @@ static void bg_aur_motes_draw(BgAurMotes *motes) {
                     }
                     size = 2.0f * mote->size;
                     lbl_8006DBAC(mtx);
-                    if (fn_1_54E34(&mote->pos,
+                    if (test_sphere_in_frustum(&mote->pos,
                                    size * BG_AUR_CLAMP(3.8f * motes->camera_speed + 1.0f, 1.0f, 20.0f)) == 0) {
                         continue;
                     }

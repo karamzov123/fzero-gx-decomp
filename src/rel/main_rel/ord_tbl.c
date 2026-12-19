@@ -33,7 +33,7 @@ typedef struct {
 
 
 #include "game/scene_work.h"
-extern void fn_1_9FA18(void);
+extern void ptclput_draw(void);
 extern void fn_1_58248(void);
 
 void fn_1_54320(void);
@@ -153,7 +153,7 @@ void DrawOrdSys(void) {
         fn_1_547F8(lbl_801A66CC->firstEntry);
     }
     fn_1_54320();
-    fn_1_9FA18();
+    ptclput_draw();
     fn_1_58248();
 }
 
