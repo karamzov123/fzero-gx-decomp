@@ -8487,9 +8487,19 @@ void fn_10_22998(u32 * arg0) {
     v1 = 0;
     v2 = 0;
     } else {
-    v3 = *(u32 *)((u8 *)arg0 + 0);
-    v2 = *(u8 *)((u8 *)arg0 + 26);
-    v0 = *(u8 *)((u8 *)arg0 + 28);
+    {
+        typedef struct {
+            u32 unk_00;
+            u8 pad_04[0x16];
+            u8 unk_1A;
+            u8 pad_1B;
+            u8 unk_1C;
+        } Fn1022998Obj;
+        Fn1022998Obj *obj = (Fn1022998Obj *)arg0;
+        v3 = obj->unk_00;
+        v2 = obj->unk_1A;
+        v0 = obj->unk_1C;
+    }
     v1 = (v3 & 0xFFF) + ((((v3 >> 12) & 0xFF) * 1000) + (((v3 >> 20) & 0xFF) * 60000));
     }
     t0 = (0.15f) * lbl_8006D188((s16)(lbl_801A66A0 * 1092));

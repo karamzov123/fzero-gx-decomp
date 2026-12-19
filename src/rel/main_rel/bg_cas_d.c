@@ -778,7 +778,11 @@ void fn_1_FFC60(void *arg0) {
     CasDriftParticle *particle;
     f32 v3;
     f32 v4;
-    u8 *v5;
+    typedef struct {
+        u8 pad_00[0x24];
+        u32 unk_24;
+    } CasEffectModel;
+    CasEffectModel *v5;
     f32 v6;
     f32 v7;
     f32 v8;
@@ -797,12 +801,12 @@ void fn_1_FFC60(void *arg0) {
     particle = field->particles;
     v3 = 32767.0f;
     v4 = 6.0f;
-    v5 = (u8 *)lbl_1_bss_38458->entries[EFFECT_MODEL_20].model;
+    v5 = (CasEffectModel *)lbl_1_bss_38458->entries[EFFECT_MODEL_20].model;
     v6 = 1.0f;
     v7 = 0.02f;
     v8 = 15.0f;
-    field->unk_0 = *(u32 *)(v5 + 36);
-    field->unk_4 = *(u32 *)(v5 + 36);
+    field->unk_0 = v5->unk_24;
+    field->unk_4 = v5->unk_24;
     v11 = 20;
     do {
         particle->pos.x = v4 * ((f32)(u32)((fn_1_584AC()) & 0xFFFF) / v3);
