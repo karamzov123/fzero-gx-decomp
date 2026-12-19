@@ -4961,9 +4961,16 @@ void fn_1_ACE7C(void) {
 
 // fn_1_ACE80: writes 0x12c to pointed structure, then calls CARDDeleteAsync
 
+typedef struct Fn1Ace80Sub {
+    u8 pad_0[2];
+    u16 unk_2;
+    u8 pad_4[0x94];
+    char name[1];
+} Fn1Ace80Sub;
+
 void fn_1_ACE80(fn_1_ACE80_SomeObject* obj) {
-    *(u16*)((u8*)obj->field_24 + 0x2) = 0x12c;
-    CARDDeleteAsync(obj->field_0, (const char *)((u8*)obj->field_24 + 0x98), 0);
+    ((Fn1Ace80Sub *)obj->field_24)->unk_2 = 0x12c;
+    CARDDeleteAsync(obj->field_0, ((Fn1Ace80Sub *)obj->field_24)->name, 0);
 }
 
 void fn_1_ACEBC(fn_1_ACE80_SomeObject* obj) {
@@ -7620,7 +7627,7 @@ void fn_1_B03CC(B03CC_State *arg0) {
 }
 
 void fn_1_B1710(int unused, void *ptr) {
-    *(u8 *)((u8 *)ptr + 3) = 0x3;
+    ((MemcardObj *)ptr)->unk_3 = 0x3;
 }
 
 /* VIEWS */
@@ -7959,7 +7966,7 @@ void fn_1_B22AC(MemcardCtx *ctx, s32 kind) {
 // Store byte 0x3 at offset 3 of the pointer argument
 
 void fn_1_B2770(int unused, void *ptr) {
-    *(u8 *)((u8 *)ptr + 3) = 0x3;
+    ((MemcardObj *)ptr)->unk_3 = 0x3;
 }
 
 void fn_1_B277C(UnkCtx_1_B277C *ctx) {
@@ -8633,7 +8640,7 @@ rec = ctx->unk_24->unk_DC + ctx->unk_2D * 0x30 - 0x30;
 
 
 void fn_1_B38F4(int unused, void *ptr) {
-    *(u8 *)((u8 *)ptr + 3) = 0x3;
+    ((MemcardObj *)ptr)->unk_3 = 0x3;
 }
 
 /* VIEWS */
@@ -8940,7 +8947,7 @@ void fn_1_B3900(u8 *arg0) {
 }
 
 void fn_1_B40B4(int unused, void *ptr) {
-    *(u8 *)((u8 *)ptr + 3) = 0x3;
+    ((MemcardObj *)ptr)->unk_3 = 0x3;
 }
 
 void fn_1_B40C0(void *arg0)
@@ -13964,13 +13971,20 @@ void fn_1_C0E00(SaveReq *req, Slot_C0E00 *first, Slot_C0E00 *second) {
     fn_1_AA6D8(0, req->unk_16, (void *)&info);
 }
 
-void fn_1_C132C(Fn1C132CObject *object, McFile *data, void *unused2) {
-    u8 local[0x24];
+typedef struct Fn1C132CLocal {
+    u8 type;
+    u8 pad_1[0x13];
+    char *name;
+    u8 pad_18[0xC];
+} Fn1C132CLocal;
 
-    fn_80008BEC(local, 0, 0x24);
-    local[0] = data->type;
-    *(char **)(local + 0x14) = data->name;
-    fn_1_AA6D8(5, (u8)object->unk16, (void *)local);
+void fn_1_C132C(Fn1C132CObject *object, McFile *data, void *unused2) {
+    Fn1C132CLocal local;
+
+    fn_80008BEC(&local, 0, sizeof(local));
+    local.type = data->type;
+    local.name = data->name;
+    fn_1_AA6D8(5, (u8)object->unk16, (void *)&local);
 }
 
 /* VIEWS */
