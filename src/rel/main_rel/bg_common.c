@@ -726,6 +726,14 @@ typedef struct {
 } BgTexObj;
 
 
+typedef struct {
+    u8 pad_00[0x08];
+    Vec3f unk_08;
+    f32 unk_14;
+    u8 pad_18[0x0C];
+    void *unk_24;
+} BgModelHeader;
+
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
 void fn_1_103B00(BgTexObj *obj) {
@@ -735,7 +743,7 @@ void fn_1_103B00(BgTexObj *obj) {
     f32 v;
 
     s = obj->state;
-    fn_80073778(*(void **)((u8 *)lbl_1_bss_38458->entries[EFFECT_MODEL_27].model + 0x24), s.unk_C);
+    fn_80073778(((BgModelHeader *)lbl_1_bss_38458->entries[EFFECT_MODEL_27].model)->unk_24, s.unk_C);
 
     scale = 2.0f * lbl_1_bss_85290;
     v = (((u16)fn_1_584AC() / 32767.0f - 0.5) * CLAMP(scale, 0.0, 3.0));
@@ -964,13 +972,13 @@ void fn_1_103FCC(void *arg0) {
     f32 loc_C;
     f32 loc_8;
     s32 t11;
-    u32 v64;
+    BgModelHeader *v64;
     s32 v54;
     s32 v51;
     Fn1_103FCC_Obj *v1;
     s32 v65;
-    u32 v49;
-    u32 v3;
+    BgModelHeader *v49;
+    BgModelHeader *v3;
     s32 v50;
     f32 v57;
     f32 v14;
@@ -990,14 +998,14 @@ void fn_1_103FCC(void *arg0) {
     v0 = *(u32 *)((u8 *)arg0 + 8);
     v1 = *(Fn1_103FCC_Obj **)(v0);
     v2 = *(u32 *)((u8 *)v1->unk_08 + 8);
-    v3 = *(u32 *)(v2 + 8);
+    v3 = *(BgModelHeader **)(v2 + 8);
     lbl_8006DCA4();
     lbl_8006E0A4(&v1->pos);
     mathutil_mtxA_rotate_z(v1->rot_z);
     mathutil_mtxA_rotate_y(v1->rot_y);
     mathutil_mtxA_rotate_x(v1->rot_x);
     lbl_8006E13C(&v1->scale);
-    lbl_8006E0A4((void *)(v3 + 8));
+    lbl_8006E0A4(&v3->unk_08);
     v4 = 0.0f;
     fn_1_56298(v4, v4, v4, v4);
     GXGetProjectionv((f32 *)&loc_24);
@@ -1012,7 +1020,7 @@ void fn_1_103FCC(void *arg0) {
         v13 = v0 + t0 * 252 + 2276;
         v14 = loc_24.a[2] + v12;
         v15 = loc_24.a[4] + v10 * v11;
-        t11 = fn_1_9E514(v7 + *(f32 *)(v3 + 20));
+        t11 = fn_1_9E514(v7 + v3->unk_14);
         v16 = *(u32 *)(v13 + 8);
         v18 = (f32 *)(v0 + t0 * 80 + 964);
         v20 = (u32)v18;
@@ -1089,7 +1097,7 @@ void fn_1_103FCC(void *arg0) {
         fn_1_56000(1, 3, 0);
         v8 = 8192.0f;
         v48 = 24576.0f;
-        v49 = *(u32 *)(v0 + 3284);
+        v49 = *(BgModelHeader **)(v0 + 3284);
         v50 = (v48 + v8 * (0.7f * v14 + v15));
         lbl_8006DAEC();
         v51 = ((f32 *)((u8 *)v0 + 1300))[t0];
@@ -1105,7 +1113,7 @@ void fn_1_103FCC(void *arg0) {
                 fn_1_5621C(v8, v8, v8, 1.0f);
                 v60 = 0.2f;
                 v61 = v60 * (1.0f + v57);
-                v8 = (v6 * (v61 * -loc_18.z)) / (*(f32 *)(v49 + 20) * v36);
+                v8 = (v6 * (v61 * -loc_18.z)) / (v49->unk_14 * v36);
                 lbl_8006E14C(v8);
                 fn_80072B7C(0);
                 fn_80072558();
@@ -1125,7 +1133,7 @@ void fn_1_103FCC(void *arg0) {
         v8 = 0.5f * v15;
         v62 = 4096.0f;
         v63 = 24576.0f;
-        v64 = *(u32 *)(v0 + 3284);
+        v64 = *(BgModelHeader **)(v0 + 3284);
         v65 = (v63 + v62 * (v14 + v8));
         if (v44 > 0.0f) {
             fn_1_56000(1, 3, 0);
@@ -1137,7 +1145,7 @@ void fn_1_103FCC(void *arg0) {
             v67 = 4.0f;
             v8 = v67 * -loc_18.z;
             v8 *= v6;
-            v8 /= (*(f32 *)(v64 + 20) * v36);
+            v8 /= (v64->unk_14 * v36);
             lbl_8006E14C(v8);
             fn_80072B7C(0);
             fn_80072558();
@@ -1673,7 +1681,7 @@ void fn_1_10576C(void) {
             v10 = (u32)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[12].model;
         else
             v10 = (u32)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[11].model;
-        v4 = *(u32 *)(v10 + 36);
+        v4 = (u32)((BgModelHeader *)v10)->unk_24;
         i = 0;
         while (i < *(u16 *)(v8 + 24)) {
             if (*(u8 *)(v9 + 13) == 1) *(u32 *)(v9 + 8) = v4;
@@ -1696,7 +1704,7 @@ void fn_1_10576C(void) {
             v21 = loc_8.a[v21];
         } else v21 = loc_8.a[9];
         v10 = (u32)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[v21].model;
-        v10 = *(u32 *)(v10 + 36);
+        v10 = (u32)((BgModelHeader *)v10)->unk_24;
         v11 = 0;
         while (v11 < *(u16 *)(v12 + 24)) {
             if (*(u8 *)(v13 + 13) == 1) *(u32 *)(v13 + 8) = v10;
@@ -1993,12 +2001,18 @@ void fn_1_106084(u8 *base, s32 index, f32 t, f32 num, f32 den) {
     }
 }
 
+typedef struct {
+    u8 pad_0000[0x4000];
+    u8 unk_4000[0x8000];
+    s32 unk_C000;
+} Fn1067A8Buf;
+
 void fn_1_1067A8(void *arg0, f32 arg1, f32 arg2) {
     s32 result;
     s32 value;
     s32 count;
     s32 stride;
-    u8 *base;
+    Fn1067A8Buf *base;
     f32 scale;
     f32 offset;
 
@@ -2013,8 +2027,8 @@ void fn_1_1067A8(void *arg0, f32 arg1, f32 arg2) {
         fn_1_57714(value);
         fn_1_57720(1, 4, 5, 0);
         base = arg0;
-        stride = *(s32 *)(base + 0xC000);
-        fn_1_57CD0((stride & 0x7FFF) << 1, base + (result * stride << 5) + 0x4000);
+        stride = base->unk_C000;
+        fn_1_57CD0((stride & 0x7FFF) << 1, base->unk_4000 + (result * stride << 5));
         fn_1_57714(6);
     }
 }

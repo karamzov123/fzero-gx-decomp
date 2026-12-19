@@ -148,6 +148,11 @@ typedef struct {
 
 /* fn_1_7F3AC */
 typedef struct {
+    u8 pad0[0xA];
+    u16 field_A;
+} EventNodeTarget;
+
+typedef struct {
     u8 pad0[0x12];
     u16 field_12;
     u8 pad14[0x12];
@@ -161,7 +166,9 @@ typedef struct {
 
 /* fn_1_7F3AC */
 typedef struct {
-    u8 pad0[0x24];
+    u8 pad0[0x2];
+    u16 field_2;
+    u8 pad4[0x20];
     void *field_24;
 } EventData;
 
@@ -5992,7 +5999,7 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
 void fn_1_933D8(CarObject *arg0, EventObject *arg1, s32 arg2) {
     EventNode *node;
     s32 value;
-    void *target;
+    EventNodeTarget *target;
 
     if (arg1 == (EventObject *)((u8 *)arg0 + 0x148)) {
         node = (EventNode *)arg0->field_1c;
@@ -6004,11 +6011,11 @@ void fn_1_933D8(CarObject *arg0, EventObject *arg1, s32 arg2) {
             }
             node->field_12 = 0;
             if ((s32)node->field_26 > 0) {
-                target = node->field_28;
+                target = (EventNodeTarget *)node->field_28;
             } else {
-                target = ((u8 *)node->field_34 + -node->field_4c * 0xc);
+                target = (EventNodeTarget *)((u8 *)node->field_34 + -node->field_4c * 0xc);
             }
-            *(u16 *)((u8 *)target + 0xa) = (u16)value;
+            target->field_A = (u16)value;
         }
         fn_1_93734((void *)arg0, (void *)(((void *)fn_1_41418((void *)arg1->field_c, arg2))));
     }
@@ -6022,7 +6029,7 @@ void fn_1_934CC(CarObject *arg0, EventObject *arg1, char *name) {
     s32 value;
     EventNode *node;
     s32 result;
-    void *target;
+    EventNodeTarget *target;
 
     result = fn_1_41488(arg1->field_8->field_24, name);
     if (result + 0x10000u == 0xffff) {
@@ -6038,11 +6045,11 @@ void fn_1_934CC(CarObject *arg0, EventObject *arg1, char *name) {
             }
             node->field_12 = 0;
             if ((s32)node->field_26 > 0) {
-                target = node->field_28;
+                target = (EventNodeTarget *)node->field_28;
             } else {
-                target = ((u8 *)node->field_34 + -node->field_4c * 0xc);
+                target = (EventNodeTarget *)((u8 *)node->field_34 + -node->field_4c * 0xc);
             }
-            *(u16 *)((u8 *)target + 0xa) = (u16)value;
+            target->field_A = (u16)value;
         }
         fn_1_93734( (void *)((u32)(CarObject *)(arg0)), (void *)((fn_1_41418(arg1->field_c, result & 0xffff))));
     }
@@ -6117,11 +6124,6 @@ static inline char *lookup(PartEntry *tbl, u32 n, u32 kind, u32 idx) {
 }
 
 /* Hooks a slot up to animation entry ID; slot 0 also retargets the car node. */
-
-typedef struct {
-    u8 pad0[0xA];
-    u16 field_A;
-} EventNodeTarget;
 
 #define APPLY(S, ID, F) \
     do { \
@@ -6280,7 +6282,7 @@ void fn_1_93734(CarObject_93734 *car, void *name) {
 #define APPLYF(S, ID, F) \
     do { flags = 0; \
         if (S == &car->slots[0]) { \
-            EventNode *node = car->node; s32 value; void *target; \
+            EventNode *node = car->node; s32 value; EventNodeTarget *target; \
             if (node != 0) { \
                 value = fn_1_97174((void *)node, (void *)0, ((void *)fn_1_41418((void *)((S)->data->field_24), (ID) & 0xffff))); \
                 if (value < 0) { \
@@ -6288,11 +6290,11 @@ void fn_1_93734(CarObject_93734 *car, void *name) {
                 } \
                 node->field_12 = 0; \
                 if ((s32)node->field_26 > 0) { \
-                    target = node->field_28; \
+                    target = (EventNodeTarget *)node->field_28; \
                 } else { \
-                    target = ((u8 *)node->field_34 + -node->field_4c * 0xc); \
+                    target = (EventNodeTarget *)((u8 *)node->field_34 + -node->field_4c * 0xc); \
                 } \
-                *(u16 *)((u8 *)target + 0xa) = (u16)value; \
+                target->field_A = (u16)value; \
             } \
             fn_1_943F8((void *)car, (void *)(((void *)fn_1_41418((void *)((S)->strs), (ID) & 0xffff))), blend); \
         } \
@@ -6599,7 +6601,7 @@ void fn_1_9550C(Owner *owner, Config *config) {
                 id = config->ids[i];
                 flags = 0;
                 if (state != 0) {
-                    void *target;
+                    EventNodeTarget *target;
                     s32 result;
 
                     result = fn_1_97174( (void *)((EventNode *)(Node *)(state)), (void *)0, (void *)fn_1_41418(owner->field_150->field_24, id));
@@ -6609,11 +6611,11 @@ void fn_1_9550C(Owner *owner, Config *config) {
                     state->field_12 = 0;
                     tmp_ra2 = state->field_26;
                     if (tmp_ra2 > 0) {
-                        target = state->field_28;
+                        target = (EventNodeTarget *)state->field_28;
                     } else {
-                        target = ((u8 *)state->field_34 + -state->field_4c * 0xc);
+                        target = (EventNodeTarget *)((u8 *)state->field_34 + -state->field_4c * 0xc);
                     }
-                    *(u16 *)((u8 *)target + 0xa) = (u16)result;
+                    target->field_A = (u16)result;
                 }
                 fn_1_943F8((void *)((Fn935E4Car *)(owner)), (void *)fn_1_41418(owner->field_154, id), current_value);
                 if (current_value > (50.0f)) {
@@ -6743,7 +6745,7 @@ void fn_1_95950(void *arg0) {
             fn_1_4247C(v3, (u8 *)v3 + 0x70, car->slots[2].skeleton);
             fn_1_426AC((Sig_fn_1_426AC_Fn1426ACObject *)car->slots[2].data, lbl_1_data_26CC8);
             v3 = car->slots[2].data;
-            *(u16 *)((u8 *)v3 + 2) |= 2;
+            v3->field_2 |= 2;
         }
     }
     v9 = v1 & ~0x3fffffffU;

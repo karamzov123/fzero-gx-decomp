@@ -2823,17 +2823,30 @@ static inline int check_state(b_fn_12_27884_MovieModule *movie, int mode) {
     return result;
 }
 static inline int check_time(b_fn_12_27884_MovieModule *movie, int mode) {
+    struct CheckTimeTimer {
+        u8 pad_00[0x18];
+        b_fn_12_27884_MovieCallback callback;
+        u8 pad_1C[0x98];
+        int unk_b4;
+        int duration;
+        u8 pad_BC[0x28];
+        int unk_e4;
+        u8 pad_E8[0x1C];
+        int unk_104;
+        u8 pad_108[0x18];
+        int unk_120;
+    };
     void *data = (void *)movie->unk_1B30;
     int time;
     int duration;
-    u8 *p = (u8 *)movie + 0xcc0;
+    struct CheckTimeTimer *p = (struct CheckTimeTimer *)((u8 *)movie + 0xcc0);
     b_fn_12_27884_MovieCallback callback;
     int state;
     int value;
-    if (I(p, 0xe4) == 0) time = 0;
-    else time = I(p, 0x120) + (I(p, 0xb4) - I(p, 0x104));
-    callback = *(b_fn_12_27884_MovieCallback *)(p + 0x18);
-    duration = I(p, 0xb8);
+    if (p->unk_e4 == 0) time = 0;
+    else time = p->unk_120 + (p->unk_b4 - p->unk_104);
+    callback = p->callback;
+    duration = p->duration;
     if (callback != 0) return callback(movie, mode, time, duration);
     if (mode == 1) SFTIM_UpdateItime(p, time);
     if (mode == 1 || mode == 2) time = SFTIM_GetNextItime(p, time);

@@ -783,7 +783,7 @@ typedef struct {
     FloatVal unk_1C;
     FloatVal unk_20;
     FloatVal unk_24;
-    u8 pad_28[0xC];
+    Fn1_10C7B4_Triple unk_28;
     f32 unk_34;
     f32 unk_38;
     f32 unk_3C;
@@ -4554,7 +4554,7 @@ void fn_1_10C7B4(fn_1_10C7B4_AccessoryObject *self) {
                 i = 0;
                 while (i < self->unk_18) {
                     lbl_8006DBE4();
-                    lbl_8006E1B0((u8 *)item + 0x28, (u8 *)item + 0x10);
+                    lbl_8006E1B0(&item->unk_28, &item->pos);
                     i++;
                     item = (AccessoryItem *)((u8 *)item + 0x44);
                 }
@@ -13221,7 +13221,7 @@ void fn_1_128038(fn_1_128038_AccessoryObject *self) {
 
         fn_80077B14(self->unk_10);
         if (self->unk_0 & 2) {
-            u8 *item;
+            AccessoryItem *item;
             u32 i;
             fn_1_128038_AccessoryData *owner;
 
@@ -13229,13 +13229,13 @@ void fn_1_128038(fn_1_128038_AccessoryObject *self) {
             owner = self->unk_C;
             lbl_8006DBAC(owner->unk_150->unk_8 + lbl_1_data_3FFBC[self->unk_8] * 0x18c + 0x88);
             lbl_8006DAEC();
-            item = self->unk_24;
+            item = (AccessoryItem *)self->unk_24;
             i = 0;
             while (i < self->unk_18) {
                 lbl_8006DBE4();
-                lbl_8006E1B0(item + 0x28, item + 0x10);
+                lbl_8006E1B0(&item->unk_28, &item->pos);
                 i++;
-                item += 0x44;
+                item = (AccessoryItem *)((u8 *)item + 0x44);
             }
             lbl_8006DC20();
         }
@@ -13271,17 +13271,17 @@ void fn_1_128038(fn_1_128038_AccessoryObject *self) {
         }
 
         {
-            u8 *item;
+            AccessoryItem *item;
             u32 i;
 
-            item = self->unk_24;
+            item = (AccessoryItem *)self->unk_24;
             i = 0;
             while (i < self->unk_18) {
                 lbl_8006DBAC(model + 0x88);
                 lbl_8006DFC4(mtx);
-                lbl_8006E1B0(item + 0x28, item + 0x10);
+                lbl_8006E1B0(&item->unk_28, &item->pos);
                 i++;
-                item += 0x44;
+                item = (AccessoryItem *)((u8 *)item + 0x44);
             }
         }
 
