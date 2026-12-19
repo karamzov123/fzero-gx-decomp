@@ -505,8 +505,8 @@ extern void fn_1_6914(u8, Vec3 *);
 extern void fn_1_6990(u8, Vec3 *);
 extern f32 fn_1_8652C(s32);
 extern void fn_1_8636C(s32, void *);
-extern void fn_1_A714C(f32 *, f32 *, f32 *, f32 *);
-extern f32 fn_1_A71AC(void);
+extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
+extern f32 get_perspective_tan(void);
 /* SMB1 mathutil_mtxA_tf_vec / mathutil_vec_normalize_len (DOL mathutil asm) */
 #define LIG_CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
@@ -569,18 +569,18 @@ void fn_1_D7EF4(LigParticle *e, u32 index) {
     fn_1_8636C(mode, lbl_801A6D00->mtxA);
     lbl_8006E1C0(&dir, &dir);
     lbl_8006D668(&dir);
-    fn_1_A714C(&a, &b, &c, &d);
+    get_perspective(&a, &b, &c, &d);
     pos = eye;
     t = 1.5f * (rand15() / 32767.0f) - 0.5f;
     base = scale / 10.0f;
     r = rand15();
     dist = base + (c + t * (100.0f - c));
     lig_offset(&pos, &pos, &dir, dist);
-    s = (dist / 10.0f) * fn_1_A71AC() * lig_randf(r);
+    s = (dist / 10.0f) * get_perspective_tan() * lig_randf(r);
     r = rand15();
     lig_offset(&pos, &pos, &up, s);
     mathutil_vec_cross_prod(&dir, &up, &side);
-    s = b * (dist * fn_1_A71AC()) * lig_randf(r);
+    s = b * (dist * get_perspective_tan()) * lig_randf(r);
     lig_offset(&pos, &pos, &side, s);
     pos.x += 5.0f;
     e->pos = pos;

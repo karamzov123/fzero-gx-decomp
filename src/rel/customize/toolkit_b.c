@@ -194,7 +194,7 @@ extern void fn_1_134AD4(void);
 extern u32 fn_1_13ABA8(u32);
 extern void fn_1_138120(void *);
 extern char *fn_1_14EA74(s16, char *, s16);
-extern f32 fn_1_A6FE8(void);
+extern f32 get_aspect_ratio(void);
 s32 fn_3_1EFE4(void);
 void fn_3_2A2F8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4);
 extern void fn_3_7A08(s16 *, s16 *, int);
@@ -2315,7 +2315,7 @@ void CD_PartsShopDisp(void) {
     lbl_3_bss_241E0[0].unk_8 = lbl_3_bss_241E0[0].unk_20;
     lbl_3_bss_241E0[0].unk_C = lbl_3_bss_241E0[0].unk_24;
 #if VERSION != VERSION_JPN
-    lbl_3_bss_241E0[0].unk_48 = fn_1_A6FE8();
+    lbl_3_bss_241E0[0].unk_48 = get_aspect_ratio();
 #endif
     fn_1_8D1EC(&lbl_3_bss_241E0[0], fn_3_1EC2C, 0);
     fn_3_2A2F8(552, 25, 5, 15, lbl_1_bss_7F0C0.tickets);
@@ -4126,7 +4126,7 @@ void CD_SaveNoSel(void) {
     lbl_3_bss_241E0[0].unk_8 = lbl_3_bss_241E0[0].unk_20;
     lbl_3_bss_241E0[0].unk_C = lbl_3_bss_241E0[0].unk_24;
 #if VERSION != VERSION_JPN
-    lbl_3_bss_241E0[0].unk_48 = fn_1_A6FE8();
+    lbl_3_bss_241E0[0].unk_48 = get_aspect_ratio();
 #endif
     fn_1_8D1EC(&lbl_3_bss_241E0[0], fn_3_20B3C, &lbl_3_bss_F0.index);
     fn_1_134AD4();
@@ -4388,7 +4388,7 @@ void CD_ItemShopDisp(void) {
     lbl_3_bss_241E0[0].unk_8 = lbl_3_bss_241E0[0].unk_20;
     lbl_3_bss_241E0[0].unk_C = lbl_3_bss_241E0[0].unk_24;
 #if VERSION != VERSION_JPN
-    lbl_3_bss_241E0[0].unk_48 = fn_1_A6FE8();
+    lbl_3_bss_241E0[0].unk_48 = get_aspect_ratio();
 #endif
     fn_1_8D1EC(&lbl_3_bss_241E0[0], fn_3_1EFE4, 0);
     fn_3_2A2F8(552, 25, 5, 15, lbl_1_bss_7F0C0.tickets);

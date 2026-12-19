@@ -2281,7 +2281,7 @@ void fn_1_7C1E8(CarTestLight *lights);
 static void fn_1_96C40_grid(s32 cx, s32 cz);
 extern void fn_1_983CC(void *, void *);
 extern s32 fn_1_A5DC4(void);
-extern f32 fn_1_A71AC(void);
+extern f32 get_perspective_tan(void);
 extern s32 fn_1_A728C(u8);
 extern void fn_1_A7294(void *, u32);
 extern void fn_1_A744C(void *, u32);
@@ -5525,7 +5525,7 @@ s8 fn_1_83D28(Car *car, f32 scale)
     if (vector.z > -1.1920928955078125e-7f) {
         return level;
     }
-    depth = -vector.z * fn_1_A71AC();
+    depth = -vector.z * get_perspective_tan();
     mode = fn_1_84644(car->body);
     lbl_1_bss_6D980[car->index] = 0;
     distance = 240.0f * diameter / depth;
@@ -5601,7 +5601,7 @@ f32 fn_1_84038(Car *obj, s16 index, u8 use_table, f32 value) {
         return (1000.0f);
     }
 
-    return (240.0f) * ((2.0f) * model->radius * saved_value) / (-result.value * fn_1_A71AC());
+    return (240.0f) * ((2.0f) * model->radius * saved_value) / (-result.value * get_perspective_tan());
 }
 /* fzgx:end fn_1_84038 */
 

@@ -114,19 +114,19 @@ typedef struct {
 } Car;
 extern const f32 lbl_1_rodata_85F0;
 #include "game/game_main.h"
-extern f32 fn_1_A6FE8(void);
+extern f32 get_aspect_ratio(void);
 extern f64 pow(f64, f64);
 extern void fn_1_4E724(void *);
 extern s8 fn_1_A5DC4(void);
 extern u16 fn_1_486C4(u32 value);
-extern void fn_1_A7024(f32 fovy, f32 aspect, f32 near, f32 far);
+extern void set_perspective(f32 fovy, f32 aspect, f32 near, f32 far);
 extern u32 fn_80074D08(u32 arg0);
 
 extern void fn_1_52070(u32 value);
 extern void fn_1_52088(void);
 extern void fn_1_55FF0(f32 scale);
 extern void fn_1_56000(u8 compareEnable, u8 compareFunc, u8 updateEnable);
-extern void fn_1_A714C(f32 *fovy, f32 *aspect, f32 *near, f32 *far);
+extern void get_perspective(f32 *fovy, f32 *aspect, f32 *near, f32 *far);
 extern void fn_8006F038(Sig_fn_8006F038_Vec3 *, Sig_fn_8006F038_Vec3 *, s16);
 extern void fn_800749B0(u32 index, void *transform);
 extern MachineRecord *fn_1_12F118(void);
@@ -2153,7 +2153,7 @@ void fn_1_133DE0(s32 mode) {
 
 /* REVIEW NOTE: only pos and target are used here. The type is inferred from the game's 0x24-byte
  * camera record (camera_state, lbl_3_bss_A2468, lbl_14_bss_92C4): camera_update_state passes the
- * vectors at 4 and 0x10 and the s16 at 0x20 to fn_8006F038, and fn_1_A7024 takes the angle at
+ * vectors at 4 and 0x10 and the s16 at 0x20 to fn_8006F038, and set_perspective takes the angle at
  * 0x1C as its field of view. */
 typedef struct {
     u32 flags;
@@ -2237,8 +2237,8 @@ void fn_1_133E04(s32 arg0, s32 arg1) {
     fn_8006F038((Sig_fn_8006F038_Vec3 *)camera_pos, (Sig_fn_8006F038_Vec3 *)camera_target, 0);
     lbl_8006DCDC();
     fn_80074D08(0);
-    fn_1_A714C(&loc_14, &loc_10, &loc_C, &loc_8);
-    fn_1_A7024(55.0f, 1.3333334f, 0.1f, 9.0e4f);
+    get_perspective(&loc_14, &loc_10, &loc_C, &loc_8);
+    set_perspective(55.0f, 1.3333334f, 0.1f, 9.0e4f);
     fn_1_56000(0, 7, 0);
     p_lbl_1_bss_38460 = lbl_1_bss_38460;
     loc_30[0] = 0.0f;
@@ -2278,8 +2278,8 @@ void fn_1_133E04(s32 arg0, s32 arg1) {
     loc_7C.y = -1.2f;
     fn_8006F038((Sig_fn_8006F038_Vec3 *)camera_pos, (Sig_fn_8006F038_Vec3 *)camera_target, 0);
     lbl_8006DCDC();
-    t25 = fn_1_A6FE8();
-    fn_1_A7024(3.0e1f, t25, 0.1f, 9.0e4f);
+    t25 = get_aspect_ratio();
+    set_perspective(3.0e1f, t25, 0.1f, 9.0e4f);
     loc_30[0] = 0.0f;
     loc_30[1] = 0.06f;
     loc_24[1] = loc_24[0] = 0.16f;
@@ -2385,7 +2385,7 @@ void fn_1_133E04(s32 arg0, s32 arg1) {
     }
     }
     fn_1_56000(1, 3, 1);
-    fn_1_A7024(loc_14, loc_10, loc_C, loc_8);
+    set_perspective(loc_14, loc_10, loc_C, loc_8);
     if (arg0 != 0) {
     loc_90 = lbl_1_rodata_26F8;
     *(f32 *)((u8 *)&loc_90 + 4) = 3.2e2f;

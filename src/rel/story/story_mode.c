@@ -141,14 +141,14 @@ extern void fn_1_52088(void);
 extern void fn_1_520CC(void);
 extern u16 fn_1_486C4(u32);
 extern void fn_1_4E724(FontDrawPacket *);
-extern void fn_1_A71CC(void);
+extern void save_perspective(void);
 extern s8 fn_1_A5DC4(void);
-extern void fn_1_A7024(f32, f32, f32, f32);
+extern void set_perspective(f32, f32, f32, f32);
 extern void fn_1_56000(u8, u8, u8);
 extern void fn_1_56018(s32);
 extern void fn_1_560F0(s32, void *);
 extern void fn_1_55FF0(f32);
-extern void fn_1_A722C(void);
+extern void restore_perspective(void);
 extern void fn_1_49514(GXColor *);
 extern void fn_1_4CF3C(f32, const char *, ...);
 extern void fn_1_50A90(FontDrawPacket *, u32, u32, u32, u32);
@@ -5669,11 +5669,11 @@ void fn_7_2538(void) {
         fn_1_4E724(&pkt2);
     }
     fn_1_520CC();
-    fn_1_A71CC();
+    save_perspective();
     if (fn_1_A5DC4()) {
-        fn_1_A7024(55.0f, 1.7777778f, 0.1f, 90000.0f);
+        set_perspective(55.0f, 1.7777778f, 0.1f, 90000.0f);
     } else {
-        fn_1_A7024(55.0f, 1.3333334f, 0.1f, 90000.0f);
+        set_perspective(55.0f, 1.3333334f, 0.1f, 90000.0f);
     }
     fn_1_56000(0, 7, 0);
     {
@@ -5695,7 +5695,7 @@ void fn_7_2538(void) {
         fn_1_556B8(lbl_1_bss_38460[SCENE_MODELS_STORY]->entries[(s8)courses[chapter]].model);
         fn_1_56018(0);
         fn_1_56000(1, 3, 1);
-        fn_1_A722C();
+        restore_perspective();
     }
     fn_1_49410();
     fn_1_4965C(2);

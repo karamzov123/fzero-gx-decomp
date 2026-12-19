@@ -3600,11 +3600,11 @@ void fn_14_8600(void) {
 #include "game/rand.h"
 extern s32 fn_1_B7E98(s32);
 extern void fn_1_50A90(FontDrawPacket *, s32, s32, s32, s32);
-extern void fn_1_A71CC(void);
-extern f32 fn_1_A6FE8(void);
-extern void fn_1_A7024(f32, f32, f32, f32);
+extern void save_perspective(void);
+extern f32 get_aspect_ratio(void);
+extern void set_perspective(f32, f32, f32, f32);
 extern void fn_1_56000(u8, u8, u8);
-extern void fn_1_A722C(void);
+extern void restore_perspective(void);
 extern s32 fn_1_F8D10(void);
 extern void fn_1_F8D38(s32);
 extern void fn_1_56298(f32, f32, f32, f32);
@@ -3674,8 +3674,8 @@ static void draw_box(s16 n) {
 const fn_14_1090_Color lbl_14_rodata_314 = {0x00, 0x80, 0x80, 0xFF};
 
 #define FN_14_8A54_DRAW_MODEL(v, scale) \
-    fn_1_A71CC(); \
-    fn_1_A7024(45.0f, fn_1_A6FE8(), 0.001f, 100.0f); \
+    save_perspective(); \
+    set_perspective(45.0f, get_aspect_ratio(), 0.001f, 100.0f); \
     fn_1_56000(1, 7, 1); \
     lbl_8006D758(); \
     lbl_8006E0A4(v); \
@@ -3683,7 +3683,7 @@ const fn_14_1090_Color lbl_14_rodata_314 = {0x00, 0x80, 0x80, 0xFF};
     fn_80072558(); \
     fn_1_556B8(lbl_14_bss_18); \
     fn_1_56000(1, 3, 1); \
-    fn_1_A722C()
+    restore_perspective()
 
 void fn_14_8A54(void) {
     FontDrawPacket pkt;
@@ -3957,8 +3957,8 @@ void fn_14_8A54(void) {
         if (pp_frame >= 45 && pp_frame < 65) {
             f32 s = lbl_8006D188(32768.0f * ((s16)(pp_frame - 45) / 20.0f));
 
-            fn_1_A71CC();
-            fn_1_A7024(45.0f, fn_1_A6FE8(), 0.001f, 100.0f);
+            save_perspective();
+            set_perspective(45.0f, get_aspect_ratio(), 0.001f, 100.0f);
             fn_1_56000(1, 7, 1);
             lbl_8006D758();
             lbl_8006E0A4(&eye);
@@ -3969,7 +3969,7 @@ void fn_14_8A54(void) {
             fn_1_556B8(lbl_14_bss_18);
             fn_1_56298(0.0f, 0.0f, 0.0f, 0.0f);
             fn_1_56000(1, 3, 1);
-            fn_1_A722C();
+            restore_perspective();
         }
         if (pp_frame >= 25) {
             f32 sc = 0.2f * (pp_frame - 25);

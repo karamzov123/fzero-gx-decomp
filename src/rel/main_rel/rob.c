@@ -3011,7 +3011,7 @@ extern void fn_1_56298(f32, f32, f32, f32);
 void fn_1_7C13C(Car *cars);
 void fn_1_7C1E8(CarTestLight *lights);
 static void fn_1_96C40_grid(s32 cx, s32 cz);
-extern void fn_1_A714C(f32 *, s32, s32, f32 *);
+extern void get_perspective(f32 *, s32, s32, f32 *);
 extern void fn_1_A8DD4(const char *format, ...);
 extern void fn_1_A8EB0(int, int);
 extern void fn_1_A8F40(u8 arg0);
@@ -7356,7 +7356,7 @@ void fn_1_96F20(CarData_96F20 *car) {
 
     camera_update_state(cam);
     lbl_8006E1F0(&sp10, 0.0f, 1.0f, 0.0f);
-    fn_1_A714C(&spC, 0, 0, &sp8);
+    get_perspective(&spC, 0, 0, &sp8);
 
     f31_val = lbl_8006D21C((0.5f * spC * 182.04445f));
 

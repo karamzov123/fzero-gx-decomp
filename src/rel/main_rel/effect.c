@@ -1380,7 +1380,7 @@ extern void ptclput_free(void);
 extern void ptclput_reset(void);
 extern int ptclput_add_pair(const void *, const void *);
 extern s32 ptclput_add_entry(void *);
-extern f32 fn_1_A71AC(void);
+extern f32 get_perspective_tan(void);
 extern void fn_1_A8E78(const char *);
 extern void GXCopyTex(void *, u8);
 extern void fn_8006E294(void *);
@@ -2800,9 +2800,9 @@ void fn_1_59EE4(EffectObject *effect) {
     step = 1.0f / 12.0f;
     for (i = 5; i > 0; i--) {
         t = 1.0f - ((i + 1) * step);
-        cur.x = fn_1_9E14C(t, 2, lbl_1_data_1D648);
-        cur.y = fn_1_9E14C(t, 2, lbl_1_data_1D670);
-        cur.z = fn_1_9E14C(t, 2, lbl_1_data_1D698);
+        cur.x = bg_curve_eval(t, 2, lbl_1_data_1D648);
+        cur.y = bg_curve_eval(t, 2, lbl_1_data_1D670);
+        cur.z = bg_curve_eval(t, 2, lbl_1_data_1D698);
         {
             Fn59EE4Vertex *v = &out[1];
             v->pos.x = cur.x + fn_1_59EE4_jitter(0.25f);
@@ -2836,7 +2836,7 @@ void fn_1_59EE4(EffectObject *effect) {
     psvec_scale(&effect->color, spark, &lbl_801A66CC->scratchVec);
     fn_1_59EE4_to_color(&glow.color, &lbl_801A66CC->scratchVec);
 
-    depth = fn_1_A71AC();
+    depth = get_perspective_tan();
     lbl_8006E1B0(&pts[0], &lbl_801A66CC->scratchVec);
     radii[0] = size * FN_1_59EE4_CLAMP(-0.4f * lbl_801A66CC->scratchVec.z * depth, 0.2f, 1.5f);
     lbl_8006E1B0(&pts[1], &lbl_801A66CC->scratchVec);
@@ -3786,7 +3786,7 @@ scale = s->scale;
 lbl_8006DCA4();
 lbl_8006E1B0(&s->pos, &v);
 if (v.z > -0.00000011920929f) { return; }
-d = 240.0f * ((2.0f * obj->f_14) * scale) / (-v.z * fn_1_A71AC());
+d = 240.0f * ((2.0f * obj->f_14) * scale) / (-v.z * get_perspective_tan());
 fade = 1.0f;
 if (d < 100.0f) { return; }
 if (d < 300.0f) { f32 range = 200.0f; fade = fade * ((d - 100.0f) / range); }
@@ -4382,9 +4382,9 @@ verts[0].color=loc_20;
 vout=&verts[1];
 for(v44=14; v44>0; v44--) {
 v42=1.0f - ((v44+1) / 16.0f);
-t4=fn_1_9E14C(v42, 2, lbl_1_data_1D7A8);
-t5=fn_1_9E14C(v42, 2, lbl_1_data_1D7D0);
-t6=fn_1_9E14C(v42, 2, lbl_1_data_1D7F8);
+t4=bg_curve_eval(v42, 2, lbl_1_data_1D7A8);
+t5=bg_curve_eval(v42, 2, lbl_1_data_1D7D0);
+t6=bg_curve_eval(v42, 2, lbl_1_data_1D7F8);
 if(v0->unk_B2 == 1) v43=v31;
 else v43=0.25f;
 v48 = effect_rand_step() / 32767.0f - 0.5f;
@@ -6527,7 +6527,7 @@ void fn_1_64388(ArgObj *arg0) {
  scale=obj->size/10.0f;
  node=obj->node;
  if(pos.z > -1.1920928955078125e-7f) return;
- ratio=fn_1_A71AC();
+ ratio=get_perspective_tan();
  ratio=(240.0f*((2.0f*node->f14)*scale))/(-pos.z*ratio);
  alpha=1.0f;
  if(ratio<10.0f) return;

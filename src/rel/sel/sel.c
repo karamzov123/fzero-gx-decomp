@@ -1112,9 +1112,9 @@ extern void fn_1_34E08(void);
 extern s32 fn_1_467F4(void);
 extern void SelRecordDisp(void);
 extern void fn_10_25E1C(void);
-extern u32 fn_1_15BB34(void *);
+extern u32 cmd_code_init(void *);
 extern u8 lbl_10_bss_55CE0;
-extern u32 fn_1_15BBC4(void);
+extern u32 cmd_code_update(void);
 extern u8 fn_10_26000(void);
 extern void fn_1_14BD44(void *, void *);
 extern void fn_10_260D4(void);
@@ -3182,7 +3182,7 @@ void fn_10_4790(void) {
     lbl_10_bss_51744 = 0;
     lbl_10_bss_14 = (-1);
     fn_10_25E1C();
-    fn_1_15BB34((*(u8 (*)[8])&lbl_10_data_54C));
+    cmd_code_init((*(u8 (*)[8])&lbl_10_data_54C));
     lbl_1_bss_8B3A0.courses->unk_22 = 0;
 }
 /* fzgx:end fn_10_4790 */
@@ -3196,7 +3196,7 @@ void fn_10_4838(void) {
     s16 mode;
     u16 sub;
 
-    buttons = fn_1_15BBC4();
+    buttons = cmd_code_update();
     fn_1_12EF80(lbl_10_bss_55CE0, &mode, &sub);
     if (fn_1_B7C00() != 0) {
         return;

@@ -1810,8 +1810,8 @@ extern void sound_se_play_always(u32 arg0);
 extern void fn_1_A2DF4(int arg0, u32 arg1, int arg2);
 extern void fn_1_A2E24(int arg0, u32 arg1, int arg2);
 extern void sound_countdown_play(u8);
-extern u32 fn_1_A7024(f32, f32, f32, f32);
-extern void fn_1_A714C(f32 *a, f32 *b, f32 *c, f32 *d);
+extern u32 set_perspective(f32, f32, f32, f32);
+extern void get_perspective(f32 *a, f32 *b, f32 *c, f32 *d);
 extern void fn_1_A75DC(struct GameCar *, s32);
 extern void fn_1_A8F78(void);
 extern void fn_1_A96DC(void);
@@ -6669,7 +6669,7 @@ void fn_1_36330(void) {
         fn_80008F88(lbl_1_bss_26C18, lbl_1_bss_26C18 + lbl_1_bss_26C44);
     game_heap_report(__OSCurrHeap);
     game_save_heap_free(heap);
-    fn_1_A714C(&lbl_1_bss_26C48, &lbl_1_bss_26C4C, &lbl_1_bss_26C50,
+    get_perspective(&lbl_1_bss_26C48, &lbl_1_bss_26C4C, &lbl_1_bss_26C50,
                &lbl_1_bss_26C54);
     fn_1_D1780();
     game_heap_report(__OSCurrHeap);
@@ -7247,7 +7247,7 @@ void fn_1_37E98(void) {
             fn_1_484CC(1);
         }
         fn_1_4DE04();
-        fn_1_A7024(lbl_1_bss_26C48, lbl_1_bss_26C4C, lbl_1_bss_26C50, lbl_1_bss_26C54);
+        set_perspective(lbl_1_bss_26C48, lbl_1_bss_26C4C, lbl_1_bss_26C50, lbl_1_bss_26C54);
         if (lbl_1_bss_3C1C != 0) {
             fn_1_46B4(__OSCurrHeap, lbl_1_bss_3C1C, "game.c", VERSION_SELECT(7380, 7393, 7329));
             lbl_1_bss_3C1C = 0;

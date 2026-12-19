@@ -125,10 +125,10 @@ extern void fn_1_56298(f32, f32, f32, f32);
 extern OpMachine *fn_1_86254(u32);
 extern void fn_1_985EC(void *);
 extern u32 sound_bgm_play(void *, u32);
-extern f32 fn_1_A6FE8(void);
-extern void fn_1_A7024(f32, f32, f32, f32);
-extern void fn_1_A71CC(void);
-extern void fn_1_A722C(void);
+extern f32 get_aspect_ratio(void);
+extern void set_perspective(f32, f32, f32, f32);
+extern void save_perspective(void);
+extern void restore_perspective(void);
 extern void fn_1_A8F78(void);
 extern u32 fn_1_D0790(void);
 extern void fn_1_D0D68(void *);
@@ -1467,8 +1467,8 @@ void fn_8_8E00(void) {
     view.dir[2] = src->dir[2];
     CalcSingleLight(&view);
     scale = 0.01f / (240.0f / lbl_8006D21C(0x1000));
-    fn_1_A71CC();
-    fn_1_A7024(45.0f, fn_1_A6FE8(), 0.001f, 100.0f);
+    save_perspective();
+    set_perspective(45.0f, get_aspect_ratio(), 0.001f, 100.0f);
     {
         static const OpVec up0 = {0.0f, 0.0f, 1.0f};
         up = up0;
@@ -1553,7 +1553,7 @@ void fn_8_8E00(void) {
     }
     fn_1_556B8(model2);
     fn_1_56298(0.0f, 0.0f, 0.0f, 0.0f);
-    fn_1_A722C();
+    restore_perspective();
 }
 
 void fn_8_988C(void) {
@@ -1866,13 +1866,13 @@ void fn_8_9B44(void) {
         if (alpha > 1.0f) {
             alpha = 1.0f;
         }
-        first = fn_1_9E14C(0.0f, lbl_8_data_95B8[0].count, lbl_8_data_95B8[0].keys);
-        fn_1_9E14C(0.0f, lbl_8_data_95B8[1].count, lbl_8_data_95B8[1].keys);
-        fn_1_9E14C(0.0f, lbl_8_data_95B8[2].count, lbl_8_data_95B8[2].keys);
-        lbl_8_bss_2CC.x = fn_1_9E14C(alpha, lbl_8_data_95B8[0].count, lbl_8_data_95B8[0].keys);
-        lbl_8_bss_2CC.y = fn_1_9E14C(alpha, lbl_8_data_95B8[1].count, lbl_8_data_95B8[1].keys);
-        lbl_8_bss_2CC.z = fn_1_9E14C(alpha, lbl_8_data_95B8[2].count, lbl_8_data_95B8[2].keys);
-        lbl_8_bss_2CC.scale = fn_1_9E14C(alpha, lbl_8_data_95B8[3].count, lbl_8_data_95B8[3].keys);
+        first = bg_curve_eval(0.0f, lbl_8_data_95B8[0].count, lbl_8_data_95B8[0].keys);
+        bg_curve_eval(0.0f, lbl_8_data_95B8[1].count, lbl_8_data_95B8[1].keys);
+        bg_curve_eval(0.0f, lbl_8_data_95B8[2].count, lbl_8_data_95B8[2].keys);
+        lbl_8_bss_2CC.x = bg_curve_eval(alpha, lbl_8_data_95B8[0].count, lbl_8_data_95B8[0].keys);
+        lbl_8_bss_2CC.y = bg_curve_eval(alpha, lbl_8_data_95B8[1].count, lbl_8_data_95B8[1].keys);
+        lbl_8_bss_2CC.z = bg_curve_eval(alpha, lbl_8_data_95B8[2].count, lbl_8_data_95B8[2].keys);
+        lbl_8_bss_2CC.scale = bg_curve_eval(alpha, lbl_8_data_95B8[3].count, lbl_8_data_95B8[3].keys);
         lbl_8_bss_2CC.x = first + (0.85 * (lbl_8_bss_2CC.x - first));
     }
     lbl_8_bss_380.x = -160.0f;
@@ -1950,14 +1950,14 @@ void fn_8_9FB4(void) {
             if (t > 1.0f) {
                 t = 1.0f;
             }
-            base = fn_1_9E14C(0.0f, lbl_8_data_9270[0].count, lbl_8_data_9270[0].keys);
-            fn_1_9E14C(0.0f, lbl_8_data_9270[1].count, lbl_8_data_9270[1].keys);
-            fn_1_9E14C(0.0f, lbl_8_data_9270[2].count, lbl_8_data_9270[2].keys);
-            lbl_8_bss_344.x = fn_1_9E14C(t, lbl_8_data_9270[0].count, lbl_8_data_9270[0].keys);
-            lbl_8_bss_344.y = fn_1_9E14C(t, lbl_8_data_9270[1].count, lbl_8_data_9270[1].keys);
-            lbl_8_bss_344.z = fn_1_9E14C(t, lbl_8_data_9270[2].count, lbl_8_data_9270[2].keys);
+            base = bg_curve_eval(0.0f, lbl_8_data_9270[0].count, lbl_8_data_9270[0].keys);
+            bg_curve_eval(0.0f, lbl_8_data_9270[1].count, lbl_8_data_9270[1].keys);
+            bg_curve_eval(0.0f, lbl_8_data_9270[2].count, lbl_8_data_9270[2].keys);
+            lbl_8_bss_344.x = bg_curve_eval(t, lbl_8_data_9270[0].count, lbl_8_data_9270[0].keys);
+            lbl_8_bss_344.y = bg_curve_eval(t, lbl_8_data_9270[1].count, lbl_8_data_9270[1].keys);
+            lbl_8_bss_344.z = bg_curve_eval(t, lbl_8_data_9270[2].count, lbl_8_data_9270[2].keys);
             lbl_8_bss_344.y -= 70.0f;
-            lbl_8_bss_344.scale = fn_1_9E14C(t, lbl_8_data_9270[3].count, lbl_8_data_9270[3].keys);
+            lbl_8_bss_344.scale = bg_curve_eval(t, lbl_8_data_9270[3].count, lbl_8_data_9270[3].keys);
             lbl_8_bss_344.x = base + (0.85 * (lbl_8_bss_344.x - base));
         }
     }
@@ -2297,13 +2297,13 @@ void fn_8_B380(void) {
         if (scale > 1.0f) {
             scale = 1.0f;
         }
-        base = fn_1_9E14C(0.0f, lbl_8_data_902C[0].count, lbl_8_data_902C[0].keys);
-        fn_1_9E14C(0.0f, lbl_8_data_902C[1].count, lbl_8_data_902C[1].keys);
-        fn_1_9E14C(0.0f, lbl_8_data_902C[2].count, lbl_8_data_902C[2].keys);
-        lbl_8_bss_308.x = fn_1_9E14C(scale, lbl_8_data_902C[0].count, lbl_8_data_902C[0].keys);
-        lbl_8_bss_308.y = fn_1_9E14C(scale, lbl_8_data_902C[1].count, lbl_8_data_902C[1].keys);
-        lbl_8_bss_308.z = fn_1_9E14C(scale, lbl_8_data_902C[2].count, lbl_8_data_902C[2].keys);
-        lbl_8_bss_308.scale = fn_1_9E14C(scale, lbl_8_data_902C[3].count, lbl_8_data_902C[3].keys);
+        base = bg_curve_eval(0.0f, lbl_8_data_902C[0].count, lbl_8_data_902C[0].keys);
+        bg_curve_eval(0.0f, lbl_8_data_902C[1].count, lbl_8_data_902C[1].keys);
+        bg_curve_eval(0.0f, lbl_8_data_902C[2].count, lbl_8_data_902C[2].keys);
+        lbl_8_bss_308.x = bg_curve_eval(scale, lbl_8_data_902C[0].count, lbl_8_data_902C[0].keys);
+        lbl_8_bss_308.y = bg_curve_eval(scale, lbl_8_data_902C[1].count, lbl_8_data_902C[1].keys);
+        lbl_8_bss_308.z = bg_curve_eval(scale, lbl_8_data_902C[2].count, lbl_8_data_902C[2].keys);
+        lbl_8_bss_308.scale = bg_curve_eval(scale, lbl_8_data_902C[3].count, lbl_8_data_902C[3].keys);
         lbl_8_bss_308.x = base + 0.85 * (lbl_8_bss_308.x - base);
         lbl_8_bss_308.y += 20.0f * scale;
     }
@@ -2581,8 +2581,8 @@ void OperationCardDisp(void) {
 #else
     fn_80072270(projection);
 #endif
-    fn_1_A71CC();
-    fn_1_A7024(45.0f, fn_1_A6FE8(), 0.001f, 100.0f);
+    save_perspective();
+    set_perspective(45.0f, get_aspect_ratio(), 0.001f, 100.0f);
     k = 0.01f / (240.0f / lbl_8006D21C(0x1000));
     if (logo != 0) {
         op_draw_part(&lbl_8_bss_380, logo, k, 1.5e-5f);
@@ -2629,7 +2629,7 @@ void OperationCardDisp(void) {
         }
         fn_1_56000(1, 3, 1);
     }
-    fn_1_A722C();
+    restore_perspective();
 }
 
 /* Game code writes the pipe through a pointer, which can alias other memory: retail reloads
@@ -2720,8 +2720,8 @@ void fn_8_CC4C(s32 x, s32 y) {
         }
         fn_1_56000(1, 7, 1);
         scale = 0.03f / (240.0f / lbl_8006D21C(0x1000));
-        fn_1_A71CC();
-        fn_1_A7024(45.0f, fn_1_A6FE8(), 0.001f, 100.0f);
+        save_perspective();
+        set_perspective(45.0f, get_aspect_ratio(), 0.001f, 100.0f);
         t = (lbl_801A66C8 % 40) / 40.0f;
         lbl_8006D758();
         lbl_8006E0B4((x - 320) * scale, (y - 240) * scale, -0.03f);
@@ -2743,7 +2743,7 @@ void fn_8_CC4C(s32 x, s32 y) {
         fn_1_5621C(1.0f, 1.0f, 0.0f, 1.0f);
         fn_1_556B8(model);
         fn_1_5621C(1.0f, 1.0f, 1.0f, 1.0f);
-        fn_1_A722C();
+        restore_perspective();
         fn_1_55FF0(1.0f);
         fn_1_56000(1, 3, 1);
     }

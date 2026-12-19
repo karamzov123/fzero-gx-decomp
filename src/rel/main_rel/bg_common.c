@@ -110,7 +110,7 @@ typedef struct {
 } fn_1_104730_Entry;
 
 extern void fn_1_103B00();
-extern void fn_1_9E5B8(void *);
+extern void peek_z_remove_node(void *);
 extern void *fn_1_54448(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
@@ -134,7 +134,7 @@ extern void fn_1_9D0EC(u32, u32, void *, void *);
 extern void fn_1_103AA8(void);
 extern void fn_1_103AD4(void);
 extern void fn_1_105768(void);
-extern void fn_1_9E5B8(void *);
+extern void peek_z_remove_node(void *);
 
 /* the two models registered through fn_1_106DB4 (cases 3 and 4) */
 typedef struct {
@@ -248,7 +248,7 @@ typedef struct Cloth {
 
 void fn_1_1030A4(Cloth *self) {
     if (self->field_68 != 0) {
-        fn_1_9E5B8(&self->field_70);
+        peek_z_remove_node(&self->field_70);
     }
 }
 
@@ -309,13 +309,13 @@ void fn_1_1030D4(fn_1_1030D4_Arg *arg) {
     t += anim->start;
     t /= 6.0e1f;
     if (anim->rot_x.keys != 0) {
-        obj->rot_x = 182.04445f * fn_1_9E14C(t, anim->rot_x.count, anim->rot_x.keys);
+        obj->rot_x = 182.04445f * bg_curve_eval(t, anim->rot_x.count, anim->rot_x.keys);
     }
     if (anim->rot_y.keys != 0) {
-        obj->rot_y = 182.04445f * fn_1_9E14C(t, anim->rot_y.count, anim->rot_y.keys);
+        obj->rot_y = 182.04445f * bg_curve_eval(t, anim->rot_y.count, anim->rot_y.keys);
     }
     if (anim->rot_z.keys != 0) {
-        obj->rot_z = 182.04445f * fn_1_9E14C(t, anim->rot_z.count, anim->rot_z.keys);
+        obj->rot_z = 182.04445f * bg_curve_eval(t, anim->rot_z.count, anim->rot_z.keys);
     }
 }
 
@@ -450,8 +450,8 @@ typedef struct {
 /* game/vec3.h: inlined above */
 
 
-extern s32 fn_1_9E514(f32);
-extern u32 fn_1_9E29C(u32, u32, u32);
+extern s32 project_z_to_depth24(f32);
+extern u32 project_points_to_screen(u32, u32, u32);
 extern void lbl_8006D7B0(void);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
@@ -460,7 +460,7 @@ extern void fn_1_557C4(void *);
 extern void fn_1_56000(u8, u8, u8);
 extern void fn_1_5621C(f32, f32, f32, f32);
 extern void fn_1_56298(f32, f32, f32, f32);
-extern void fn_1_9E598(Sig_fn_1_9E598_Node *);
+extern void peek_z_add_node(Sig_fn_1_9E598_Node *);
 static inline f32 bg_common_vec_sq_len(const void *v)
 {
     f32 x = ((const Vec3 *)v)->x;
@@ -604,7 +604,7 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
             arg0->unk_6C = 1.0f;
         } else {
             GXGetProjectionv(loc_2C);
-            v40 = fn_1_9E514(loc_8.z + v28);
+            v40 = project_z_to_depth24(loc_8.z + v28);
             v43 = (Fn1_103264_Entry *)arg0->unk_78;
             v42 = 0.0f;
             for (i = 0; i < arg0->unk_68; i++) {
@@ -623,8 +623,8 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
             for (; v47 > 0; v47--) {
                 *v48++ = loc_8;
             }
-            fn_1_9E29C(arg0->unk_68, (u32)arg0->unk_38, arg0->unk_78);
-            fn_1_9E598(&arg0->unk_70);
+            project_points_to_screen(arg0->unk_68, (u32)arg0->unk_38, arg0->unk_78);
+            peek_z_add_node(&arg0->unk_70);
         }
         if (arg0->unk_6C > 0.0f) {
             if (loc_20.z > 0.6f) {
@@ -696,7 +696,7 @@ void fn_1_103AD4(void) {
 }
 
 extern void fn_1_103B00();
-extern void fn_1_9E5B8(void *);
+extern void peek_z_remove_node(void *);
 extern void *fn_1_54448(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
@@ -869,7 +869,7 @@ void fn_1_103F10(void *arg) {
     entry = (u8 *)arg + 0x8e4;
     count = 4;
     do {
-        fn_1_9E5B8(entry);
+        peek_z_remove_node(entry);
         count--;
         entry += 0xfc;
     } while (count > 0);
@@ -905,8 +905,8 @@ void fn_1_103F58(void *arg0) {
 #include "psvec.h"
 
 
-extern s32 fn_1_9E514(f32);
-extern u32 fn_1_9E29C(u32, u32, u32);
+extern s32 project_z_to_depth24(f32);
+extern u32 project_points_to_screen(u32, u32, u32);
 extern void lbl_8006D7B0(void);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
@@ -914,8 +914,8 @@ extern void mathutil_mtxA_rotate_z(s32);
 extern void fn_1_56000(u8, u8, u8);
 extern void fn_1_5621C(f32, f32, f32, f32);
 extern void fn_1_56298(f32, f32, f32, f32);
-extern void fn_1_9E598(Sig_fn_1_9E598_Node *);
-extern void fn_1_A714C(f32 *, f32 *, f32 *, f32 *);
+extern void peek_z_add_node(Sig_fn_1_9E598_Node *);
+extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
 extern void fn_80072B7C(u32);
 typedef struct Fn1_103FCC_Vec {
     f32 x, y, z;
@@ -1001,7 +1001,7 @@ void fn_1_103FCC(void *arg0) {
     u32 v13;
 
     t0 = fn_1_5910();
-    fn_1_A714C(&loc_14, &loc_10, &loc_C, &loc_8);
+    get_perspective(&loc_14, &loc_10, &loc_C, &loc_8);
     v0 = *(u32 *)((u8 *)arg0 + 8);
     v1 = *(Fn1_103FCC_Obj **)(v0);
     v2 = *(u32 *)((u8 *)v1->unk_08 + 8);
@@ -1027,7 +1027,7 @@ void fn_1_103FCC(void *arg0) {
         v13 = v0 + t0 * 252 + 2276;
         v14 = loc_24.a[2] + v12;
         v15 = loc_24.a[4] + v10 * v11;
-        t11 = fn_1_9E514(v7 + v3->unk_14);
+        t11 = project_z_to_depth24(v7 + v3->unk_14);
         v16 = *(u32 *)(v13 + 8);
         v18 = (f32 *)(v0 + t0 * 80 + 964);
         v20 = (u32)v18;
@@ -1061,8 +1061,8 @@ void fn_1_103FCC(void *arg0) {
             v28++;
             v29++;
         }
-        fn_1_9E29C((s32)((f32 *)((u8 *)v0 + 1300))[t0], v25, *(u32 *)(v13 + 8));
-        fn_1_9E598((Sig_fn_1_9E598_Node *)v13);
+        project_points_to_screen((s32)((f32 *)((u8 *)v0 + 1300))[t0], v25, *(u32 *)(v13 + 8));
+        peek_z_add_node((Sig_fn_1_9E598_Node *)v13);
         lbl_8006D7B0();
         lbl_8006DB74(&loc_40);
         v35 = 1.0f;
@@ -1172,7 +1172,7 @@ void fn_1_104710(void) {
 
 #include "mathutil_lc.h"
 extern void fn_1_103B00();
-extern void fn_1_9E5B8(void *);
+extern void peek_z_remove_node(void *);
 extern void *fn_1_54448(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
@@ -1311,7 +1311,7 @@ void fn_1_104730(int index, int use_matrix) {
 }
 
 extern void fn_1_103B00();
-extern void fn_1_9E5B8(void *);
+extern void peek_z_remove_node(void *);
 extern void *fn_1_54448(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
@@ -1608,7 +1608,7 @@ void fn_1_105768(void) {
 }
 
 extern void fn_1_103B00();
-extern void fn_1_9E5B8(void *);
+extern void peek_z_remove_node(void *);
 extern void *fn_1_54448(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
@@ -1809,8 +1809,8 @@ extern void fn_1_6898(u8, void *);
 extern s32 camera_get_state(void);
 extern void lbl_8006D5F0(void *, void *, f32);
 extern s32 fn_1_6EC0(u8);
-extern void fn_1_A714C(f32 *, f32 *, f32 *, f32 *);
-extern f32 fn_1_A71AC(void);
+extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
+extern f32 get_perspective_tan(void);
 
 
 
@@ -1822,17 +1822,17 @@ void fn_1_105CC8(Fn106084Entry *entry, Fn106084Slot *p, Color col, Color col2, V
                  Vec3 *up, Vec3 *dir, Vec3 *side) {
     f32 b; f32 c; f32 a; f32 d; Vec3 acc; s32 k; f32 dist; f32 scale_up; f32 m; f32 scale_side; f32 r; f32 s;
     if ((s32)fn_1_58C4() <= 2) {
-        fn_1_A714C(&a, &b, &c, &d);
+        get_perspective(&a, &b, &c, &d);
         acc = *pos;
         c -= 3.0f;
         r = rand15() / 32767.0f;
         dist = c + r * (30.0f - c);
         psvec_madd(&acc, dir, dist);
         k = rand15();
-        scale_up = (3.0f + dist) * fn_1_A71AC() * spread(k);
+        scale_up = (3.0f + dist) * get_perspective_tan() * spread(k);
         psvec_madd(&acc, up, scale_up);
         k = rand15();
-        s = (3.0f + dist) * fn_1_A71AC();
+        s = (3.0f + dist) * get_perspective_tan();
         m = b * s;
         scale_side = m * spread(k);
         psvec_madd(&acc, side, scale_side);
@@ -1862,8 +1862,8 @@ extern void fn_1_6898(u8, void *);
 extern s32 camera_get_state(void);
 extern void lbl_8006D5F0(void *, void *, f32);
 extern s32 fn_1_6EC0(u8);
-extern void fn_1_A714C(f32 *, f32 *, f32 *, f32 *);
-extern f32 fn_1_A71AC(void);
+extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
+extern f32 get_perspective_tan(void);
 
 
 /* the body of fn_1_105BD8, which retail inlines here */
@@ -1898,18 +1898,18 @@ static inline void fn_1_105CC8_body(Fn106084Entry *entry, Fn106084Slot *p, u8 *c
     f32 s;
 
     if ((s32)fn_1_58C4() <= 2) {
-        fn_1_A714C(&a, &b, &c, &d);
+        get_perspective(&a, &b, &c, &d);
         acc = *pos;
         c -= 3.0f;
         r = rand15() / 32767.0f;
         k = rand15();
         dist = c + r * (30.0f - c);
         psvec_scale_add(&acc, dir, dist, &acc);
-        s = (3.0f + dist) * fn_1_A71AC();
+        s = (3.0f + dist) * get_perspective_tan();
         scale_up = s * (2.5f * (k / 32767.0f) - 1.25f);
         k = rand15();
         psvec_scale_add(&acc, up, scale_up, &acc);
-        s = (3.0f + dist) * fn_1_A71AC();
+        s = (3.0f + dist) * get_perspective_tan();
         m = b * s;
         scale_side = m * (2.5f * (k / 32767.0f) - 1.25f);
         psvec_scale_add(&acc, side, scale_side, &acc);

@@ -133,7 +133,7 @@ void fn_1_FD27C(void *, void *); /* rel/main_rel/bg_cas_c.c */
 void fn_1_FDC00(void *, void *, f32); /* rel/main_rel/bg_cas_c.c */
 void fn_1_7F3AC(void *); /* rel/main_rel/car.c: defined with four parameters, called with one */
 void fn_3_11FB4(u8, u8, void *); /* rel/customize/emb_paste_editor.c (defined with a u32) */
-f32 fn_1_A6FE8(void); /* rel/main_rel/prog_b.c */
+f32 get_aspect_ratio(void); /* rel/main_rel/prog_b.c */
 void fn_1_DCE60(void *); /* rel/main_rel/bg_for.c: defined with a second (f32 aspect) parameter; callers pass one */
 void fn_1_80F1C(s32, void *); /* rel/main_rel/car.c */
 void fn_1_14DBCC(void *); /* rel/main_rel/sel_static_disp_c.c */
@@ -145,7 +145,7 @@ void fn_1_80C18(void *, void *, s8); /* rel/main_rel/car.c */
 void fn_1_12A734(s32); /* rel/main_rel/archive.c */
 void fn_1_12A2D0(s32); /* rel/main_rel/archive.c */
 void fn_1_7F934(void *); /* rel/main_rel/car.c */
-void fn_1_15BB34(void *); /* rel/main_rel/bg_win.c */
+void cmd_code_init(void *); /* rel/main_rel/bg_win.c */
 s32 fn_8006FDEC(void); /* dol/av/avframe.c */
 void fn_1_F7D6C(void); /* rel/main_rel/spline_d.c */
 void fn_1_F7E24(void); /* rel/main_rel/spline_d.c */
@@ -157,7 +157,7 @@ void fn_1_F8A58(u32); /* rel/main_rel/spline_d.c */
 void fn_1_F83F0(s16); /* rel/main_rel/spline_d.c */
 void fn_1_F8C74(s32); /* rel/main_rel/spline_d.c */
 void fn_1_F8C00(s32); /* rel/main_rel/spline_d.c */
-u32 fn_1_15BBC4(void); /* rel/main_rel/bg_win.c (defined returning u16) */
+u32 cmd_code_update(void); /* rel/main_rel/bg_win.c (defined returning u16) */
 void fn_1_FDFF4(void); /* rel/main_rel/bg_cas_c.c */
 void fn_1_FC4E0(void *, int); /* rel/main_rel/bg_cas_c.c */
 u8 fn_1_B7C00(void); /* rel/main_rel/memcard.c */
@@ -456,7 +456,7 @@ extern char *lbl_3_data_E1C[6];
 extern char *lbl_3_data_E40[6];
 extern const char *lbl_3_data_E80[2][6];
 extern char *lbl_3_data_F00[6];
-/* the shop's item table list (fn_1_15BB34) */
+/* the shop's item table list (cmd_code_init) */
 typedef struct {
     s32 count;
     u32 **tables;
@@ -2927,7 +2927,7 @@ void fn_3_5CE4(Vec3 *pos, Vec3 *target) {
     fn_80008BA8(&lbl_3_bss_6DD78.pos, &pos, sizeof(Vec3));
     fn_80008BA8(&lbl_3_bss_6DD78.target, &target, sizeof(Vec3));
     lbl_3_bss_6DD78.up = up;
-    fn_1_A6FE8();
+    get_aspect_ratio();
     fn_1_DCE60(&lbl_3_bss_6DD78);
 }
 
@@ -3030,7 +3030,7 @@ void fn_3_61B8(void) {
     lbl_3_bss_120 = -1;
     fn_1_47F74(163);
     sound_bgm_play_new(lbl_1_bss_6EAD0->bgm, 15);
-    fn_1_15BB34(&lbl_3_data_115C);
+    cmd_code_init(&lbl_3_data_115C);
 }
 
 /* ==== fn_3_6270 ==== */
@@ -3224,7 +3224,7 @@ void fn_3_65B0(u32 value) {
 /* ==== fn_3_679C ==== */
 
 void fn_3_679C(void) {
-    u32 button = fn_1_15BBC4();
+    u32 button = cmd_code_update();
 
     if ((u16)button != 0xFFFF) {
         if (lbl_3_bss_7E080 == 0) {

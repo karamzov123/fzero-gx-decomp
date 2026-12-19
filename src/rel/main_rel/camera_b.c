@@ -252,7 +252,7 @@ extern void camera_update_transition(camera_update_transition_Camera *);
 extern u16 fn_1_8664C(int index);
 extern void fn_1_A8EB0(int arg0, int arg1);
 extern void fn_1_A8E78(const char *arg);
-extern f32 fn_1_A6FE8(void);
+extern f32 get_aspect_ratio(void);
 extern void fn_1_862A8(int,void *);
 extern void frustum_set_camera(void *,void *,f32,f32,f32,f32);
 extern void frustum_get(u8 *data);
@@ -1007,7 +1007,7 @@ vec_set_xyz(&arg0->unk_1C, 0.0f , 2.94f , 7.19 + (f32)(5.0f *arg0->unk_2));
 vec_set_xyz(&arg0->unk_28, 0.0f , 1.0f , 5.0f *arg0->unk_2);
 vec_set_xyz(&arg0->unk_64, 0.0f, 1.0f, 0.0f);
 arg0->unk_8 = 55.0f;
-arg0->unk_C = fn_1_A6FE8();
+arg0->unk_C = get_aspect_ratio();
 }
 lbl_8006DD14(&arg0->unk_DC, &arg0->unk_AC);
 if (arg0->unk_A8 == 2) {

@@ -101,7 +101,7 @@ struct Fn1_13A28 {
 
 
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct Node {
     u32 unk_0;
     u8 pad_4[0x8];
@@ -110,10 +110,10 @@ typedef struct Node {
     u8 pad_14[0x50 - 0x14];
 } Node;
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct StcoliNode StcoliNode;
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 struct StcoliNode {
     u32 flags;
     u8 pad[8];
@@ -122,14 +122,14 @@ struct StcoliNode {
     u8 rest[0x3c];
 };
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct StcoliVec {
     u32 x;
     u32 y;
     u32 z;
 } StcoliVec;
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct {
     unsigned char pad0[0x0c];
     int count;
@@ -137,13 +137,13 @@ typedef struct {
 } Fn118F28Object;
 
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct {
     u32 f00, f04, f08, f0c, f10, f14, f18, f1c, f20, f24;
     u32 f28, f2c, f30, f34, f38, f3c, f40, f44;
 } Cfg;
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct {
     u8 pad_0[0x4];
     Cfg *cfg;
@@ -159,13 +159,13 @@ typedef struct {
     f32 szv;
 } Entity;
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct {
     u32 count;
     u32 entries[1];
 } Stack;
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct {
     f32 m[10];
     f64 d;
@@ -175,7 +175,7 @@ typedef struct {
 
 
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct {
     u32 f00;
     u32 f04;
@@ -197,7 +197,7 @@ typedef struct {
     u32 f44;
 } fn_1_18784_Cfg;
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct {
     u32 f00;
     fn_1_18784_Cfg *cfg;
@@ -208,7 +208,7 @@ typedef struct {
     f32 f18;
 } Src;
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct {
     u32 f00;
     fn_1_18784_Cfg *cfg;
@@ -224,13 +224,13 @@ typedef struct {
     f32 f2c;
 } Motion;
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 struct fn_1_2D524_Copy200 { char *a[10][5]; };
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 struct fn_1_2D524_Copy8 { char *a[2]; };
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 struct fn_1_2D524_lbl_1_rodata_BD8 {
     u8 pad_0[0x24];
     f32 unk_24;
@@ -245,10 +245,10 @@ struct fn_1_2D524_lbl_1_rodata_BD8 {
 
 
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct StcoliNode_fn_1_14F18 StcoliNode_fn_1_14F18;
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 struct StcoliNode_fn_1_14F18 {
     u32 flags;
     u8 pad[8];
@@ -264,7 +264,7 @@ struct StcoliNode_fn_1_14F18 {
 
 
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct {
     f32 d;
     Vec3 n;
@@ -2294,10 +2294,10 @@ extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
 void fn_1_1384C(Fn1_1384C_List **arg0);
-void fn_1_13A28(Fn1_13A28 *arg0, s32 arg1);
-void fn_1_13B98(s32 course, s32 initModels);
-void fn_1_14CB4(void);
-void fn_1_14D5C(char *arg0, int arg1);
+void adjust_model_tree_ptrs(Fn1_13A28 *arg0, s32 arg1);
+void stcoli_load(s32 course, s32 initModels);
+void stcoli_unload(void);
+void stcoli_preload(char *arg0, int arg1);
 u32 fn_1_14DC4(void);
 void fn_1_14DE8(s32 index);
 ColiState *fn_1_14F04(void);

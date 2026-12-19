@@ -224,10 +224,10 @@ extern void fn_1_9A864(void);
 extern u8 fn_1_7B074(void);
 extern void fn_80071718(void *);
 extern void fn_800711A8(void *);
-extern void fn_1_14CB4(void);
+extern void stcoli_unload(void);
 extern void fn_1_FA84(void);
 extern s32 fn_1_79C88(EffectManager *manager, u32 *out, s32 reverse, f32 value);
-extern void fn_1_14D5C(char *arg0, int arg1);
+extern void stcoli_preload(char *arg0, int arg1);
 extern void fn_1_46EA8(u32 value);
 extern void fn_1_12620(s32 arg0);
 extern s32 fn_1_46DC4(s32 value);
@@ -261,13 +261,13 @@ extern void frustum_save(void);
 extern void fn_1_7926C(s32 arg0);
 extern void frustum_restore(void);
 extern void fn_80072270(f32 *);
-extern void fn_1_7E8F4(void);
+extern void FogInit(void);
 extern u32 lbl_1_bss_384B4;
 extern void *fn_1_D3A4C(void *name);
 extern void *fn_1_D3768(void *name, void *user);
 extern u32 fn_80077D40(void);
 extern u32 fn_80077BD4();
-extern void fn_1_13B98(s32 course, s32 initModels);
+extern void stcoli_load(s32 course, s32 initModels);
 extern void fn_1_F6A8(void);
 extern void fn_1_9AABC(int mode);
 extern void fn_1_1384C(void *);
@@ -278,14 +278,14 @@ extern void *fn_1_D35D4(void *name, void *user);
 #include "game/game_main.h"
 extern s8 fn_1_A5DC4(void);
 extern u32 __cvt_fp2unsigned(f32);
-extern void fn_1_A71CC(void);
+extern void save_perspective(void);
 extern f32 lbl_8006D188(s16);
-extern void fn_1_A7024(f32 fovy, f32 aspect, f32 near, f32 far);
+extern void set_perspective(f32 fovy, f32 aspect, f32 near, f32 far);
 extern void CalcSingleLight(void *value);
 extern void fn_1_55FF0(f32 scale);
 extern void fn_1_5621C(f32 r, f32 g, f32 b, f32 a);
-extern void fn_1_A722C(void);
-extern f32 fn_1_A71AC(void);
+extern void restore_perspective(void);
+extern f32 get_perspective_tan(void);
 extern void *fn_1_7A67C(EffectTable *table);
 
 
@@ -626,7 +626,7 @@ void fn_1_79100(void) {
         }
     }
 
-    fn_1_14CB4();
+    stcoli_unload();
     fn_1_FA84();
     lbl_1_data_1DFA4.unk_8 = -1;
 }
@@ -942,7 +942,7 @@ void fn_1_79948(void) {
         lbl_1_bss_6D680[i] = lbl_1_bss_6D620[i];
         lbl_1_bss_6D6E0[i] = lbl_1_bss_6D620[i];
     }
-    fn_1_7E8F4();
+    FogInit();
 }
 
 typedef struct {
@@ -1006,7 +1006,7 @@ s32 fn_1_79C88(EffectManager *manager, u32 *out, s32 reverse, f32 value) {
         } else {
             tmp = 2.0f * data->scale;
             value = tmp * value;
-            factor = phase * fn_1_A71AC();
+            factor = phase * get_perspective_tan();
             inv = 240.0f;
             index = 0;
             while (index < manager->count) {
@@ -1113,7 +1113,7 @@ if (has40) {
 if (!(tbl->flags & 0x80)) {
 factor = c->unk_B0 * obj->unk_14;
 blend = factor * blend;
-result = c->unk_80 * blend / (depth * fn_1_A71AC());
+result = c->unk_80 * blend / (depth * get_perspective_tan());
 } else if (!has1) {
 result = dist;
 }
@@ -1129,7 +1129,7 @@ i = 0;
 f32 factorB = c->unk_B0 * obj->unk_14;
 f32 inv;
 blend = factorB * blend;
-k = depth * fn_1_A71AC();
+k = depth * get_perspective_tan();
 inv = c->unk_80;
 for (i = 0; i < n31; i++, e++) {
 t = e->time / inv;
@@ -1262,7 +1262,7 @@ if (has40) {
 if (!(tbl->flags & 0x80)) {
 factor = c->unk_B0 * obj->unk_14;
 scale = factor * scale;
-result = c->unk_80 * scale / (depth * fn_1_A71AC());
+result = c->unk_80 * scale / (depth * get_perspective_tan());
 } else if (!has1) {
 result = dist;
 }
@@ -1278,7 +1278,7 @@ i = 0;
 f32 factorB = c->unk_B0 * obj->unk_14;
 f32 scaled = factorB * scale;
 f32 inv;
-k = depth * fn_1_A71AC();
+k = depth * get_perspective_tan();
 inv = c->unk_80;
 for (i = 0; i < n31; i++, e++) {
 t = e->time / inv;
@@ -1411,27 +1411,27 @@ void fn_1_7A6B4(void) {
             t /= 60.0f;
             if (anim->rot[0].keys != 0) {
                 dst->unk_26 = dst->unk_20;
-                dst->unk_20 = 182.044449f * fn_1_9E14C(t, anim->rot[0].count, anim->rot[0].keys);
+                dst->unk_20 = 182.044449f * bg_curve_eval(t, anim->rot[0].count, anim->rot[0].keys);
             }
             if (anim->rot[1].keys != 0) {
                 dst->unk_28 = dst->unk_22;
-                dst->unk_22 = 182.044449f * fn_1_9E14C(t, anim->rot[1].count, anim->rot[1].keys);
+                dst->unk_22 = 182.044449f * bg_curve_eval(t, anim->rot[1].count, anim->rot[1].keys);
             }
             if (anim->rot[2].keys != 0) {
                 dst->unk_2A = dst->unk_24;
-                dst->unk_24 = 182.044449f * fn_1_9E14C(t, anim->rot[2].count, anim->rot[2].keys);
+                dst->unk_24 = 182.044449f * bg_curve_eval(t, anim->rot[2].count, anim->rot[2].keys);
             }
             if (anim->pos[0].keys != 0) {
                 dst->unk_14 = dst->unk_8 - src->base_x;
-                dst->unk_8 = fn_1_9E14C(t, anim->pos[0].count, anim->pos[0].keys);
+                dst->unk_8 = bg_curve_eval(t, anim->pos[0].count, anim->pos[0].keys);
             }
             if (anim->pos[1].keys != 0) {
                 dst->unk_18 = dst->unk_C - src->base_y;
-                dst->unk_C = fn_1_9E14C(t, anim->pos[1].count, anim->pos[1].keys);
+                dst->unk_C = bg_curve_eval(t, anim->pos[1].count, anim->pos[1].keys);
             }
             if (anim->pos[2].keys != 0) {
                 dst->unk_1C = dst->unk_10 - src->base_z;
-                dst->unk_10 = fn_1_9E14C(t, anim->pos[2].count, anim->pos[2].keys);
+                dst->unk_10 = bg_curve_eval(t, anim->pos[2].count, anim->pos[2].keys);
             }
             lbl_8006D7DC(&dst->unk_8);
             mathutil_mtxA_rotate_z(dst->unk_24);
@@ -1544,11 +1544,11 @@ void fn_1_7AA50(f32 time) {
     t -= (len * fpscr_floor(t / len));
     t += lo;
     t /= 60.0f;
-    lbl_1_bss_6D758.key.start = fn_1_9E14C(t, c[0].count, c[0].keys);
-    lbl_1_bss_6D758.key.end = fn_1_9E14C(t, c[1].count, c[1].keys);
-    lbl_1_bss_6D758.key.r = 255.0f * fn_1_9E14C(t, c[2].count, c[2].keys);
-    lbl_1_bss_6D758.key.g = 255.0f * fn_1_9E14C(t, c[3].count, c[3].keys);
-    lbl_1_bss_6D758.key.b = 255.0f * fn_1_9E14C(t, c[4].count, c[4].keys);
+    lbl_1_bss_6D758.key.start = bg_curve_eval(t, c[0].count, c[0].keys);
+    lbl_1_bss_6D758.key.end = bg_curve_eval(t, c[1].count, c[1].keys);
+    lbl_1_bss_6D758.key.r = 255.0f * bg_curve_eval(t, c[2].count, c[2].keys);
+    lbl_1_bss_6D758.key.g = 255.0f * bg_curve_eval(t, c[3].count, c[3].keys);
+    lbl_1_bss_6D758.key.b = 255.0f * bg_curve_eval(t, c[4].count, c[4].keys);
 }
 
 
@@ -1692,7 +1692,7 @@ void fn_1_7ACDC(u32 course) {
             lbl_1_bss_6D774 = fn_1_D3768(file, lbl_1_bss_6D770);
             lbl_1_bss_6D79C = fn_80077BD4();
         }
-        fn_1_13B98(course, 1);
+        stcoli_load(course, 1);
         fn_1_F6A8();
     }
     if (!s_bss_6D601) {
@@ -1737,11 +1737,11 @@ void fn_1_7B084(void *object, int value) {
     if (value == 0) {
         fn_1_465D0(text_a, 1);
         fn_1_465D0(text_b, 1);
-        fn_1_14D5C(object, 0);
+        stcoli_preload(object, 0);
     } else {
         fn_1_465D0(text_a, 2);
         fn_1_465D0(text_b, 2);
-        fn_1_14D5C(object, 1);
+        stcoli_preload(object, 1);
     }
     fn_1_46EA8(value);
     fn_1_12620((s32)object);
@@ -1935,7 +1935,7 @@ void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale) {
     lbl_8006DD14(lbl_801A6D00->mtxB, mtx);
     GXGetViewportv(viewport);
     GXGetScissor(&sx, &sy, &sw, &sh);
-    fn_1_A71CC();
+    save_perspective();
     frustum_save();
     angle = (s16)lbl_1_bss_6D7A0 + 0x4000;
     eye.x = 0.0f;
@@ -1945,7 +1945,7 @@ void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale) {
     at.x = 0.0f;
     at.y = 0.0f;
     at.z = 0.0f;
-    fn_1_A7024(55.0f, 1.2f, 0.1f, 90000.0f);
+    set_perspective(55.0f, 1.2f, 0.1f, 90000.0f);
     GXSetViewport(x, y, w, h, 0.0f, 1.0f);
     fn_80074188(x, y, w, h);
     fov = 5006.22216796875f;
@@ -1960,7 +1960,7 @@ void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale) {
     }
     draw_course(arg1);
     frustum_restore();
-    fn_1_A722C();
+    restore_perspective();
     fn_80074188(sx, sy, sw, sh);
     GXSetViewport(viewport[0], viewport[1], viewport[2], viewport[3], viewport[4], viewport[5]);
     lbl_8006DD14(mtx, lbl_801A6D00->mtxB);

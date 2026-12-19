@@ -86,9 +86,9 @@ extern s8 fn_1_86624(void);
 extern s32 fn_1_86678(s32 arg);
 extern u32 fn_1_86810(s32);
 extern f32 fn_1_8CAF4(s16, u32);
-extern void fn_1_A714C(f32 *, f32 *, f32 *, f32 *);
-extern f32 fn_1_A71AC(void);
-extern f32 fn_1_A71BC(void);
+extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
+extern f32 get_perspective_tan(void);
+extern f32 get_perspective_inv_tan(void);
 extern u8 fn_1_D66BC(void *, void *);
 extern u32 fn_1_EB0B0(void);
 extern u8 *fn_1_F1C54(u32);
@@ -271,8 +271,8 @@ void CheckDisp(void) {
     if (tilt < -0x3000) {
         return;
     }
-    fn_1_A714C(&dummy, &h, &dummy, &dummy);
-    fov = fn_1_A71BC();
+    get_perspective(&dummy, &h, &dummy, &dummy);
+    fov = get_perspective_inv_tan();
     aspect = 1.0f / h;
     fn_1_862D4(target, &pos);
     lbl_8006D9D8(&pos);
@@ -519,7 +519,7 @@ void fn_1_12999C(void) {
  {
  if (fn_1_F2F34() != 0) return;
  fn_1_3EF14(buf);
- val=fn_1_A71AC();
+ val=get_perspective_tan();
  n=fn_1_40B20();
  if (lbl_1_bss_960 == 9) mode=lbl_1_bss_9C.unk_7;
  for(i=0;i<buf[9];i++) {
@@ -687,7 +687,7 @@ void fn_1_12A0E0(DisplayData *arg0)
     Sig_fn_8006F78C_Fn8006F78CData_12907C vec;
     fn_1_520A0();
     fn_1_52070(0x140);
-    scale = fn_1_A71AC();
+    scale = get_perspective_tan();
     lbl_8006DBAC(arg0->unk_08);
     fn_1_49410();
     fn_1_494DC(5);

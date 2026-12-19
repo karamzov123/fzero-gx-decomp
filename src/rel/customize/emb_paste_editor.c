@@ -159,7 +159,7 @@ extern void fn_1_870BC(u32, u32, u32, u32, u32, f32);
 extern void fn_1_87238(void *, s32, f32);
 extern void fn_1_151BDC(void *);
 extern u32 fn_1_14E2DC(u32, u32, f32);
-extern f32 fn_1_A6FE8(void);
+extern f32 get_aspect_ratio(void);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern void fn_800737E4(void *, s32);
 extern void fn_1_FD844(void *, void *);
@@ -1012,7 +1012,7 @@ void emblem_paste_disp(void) {
     u32 flags;
     S16Vec3 rot;
 
-    C_MTXPerspective(&projection, 55.0f, fn_1_A6FE8(), 0.1f, 90000.0f);
+    C_MTXPerspective(&projection, 55.0f, get_aspect_ratio(), 0.1f, 90000.0f);
     fn_800737E4(&projection, 0);
     fn_3_F878();
     if ((BIT(STATE.unk_C, 7) && STATE.unk_24 <= -15) || (BIT(STATE.unk_10, 8) && BIT(STATE.unk_C, 7))) {

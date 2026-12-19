@@ -31,12 +31,12 @@ extern void fn_1_5635C(s32, f32, f32);
 extern void fn_1_56374(u8, u8, u8);
 extern void fn_80071ED4(s32, f32, f32);
 extern void fn_80072014(void *);
-void fn_1_7EB0C(void);
+void FogApply(void);
 
 u8 lbl_1_bss_6D7F0;
 FogState lbl_1_bss_6D7F4;
 
-void fn_1_7E8F4(void) {
+void FogInit(void) {
     lbl_1_bss_6D7F0 = 0;
     if (lbl_1_bss_3BE0 != 0) {
         lbl_1_bss_6D7F4.enabled = (lbl_1_bss_6D620[0].key.enabled != 0 || lbl_1_bss_6D620[0].key.unk_10 < 0x20) != 0;
@@ -75,14 +75,14 @@ void FogMain(void) {
         fn_1_5635C(lbl_1_bss_6D7F4.type, lbl_1_bss_6D7F4.start, lbl_1_bss_6D7F4.end);
         fn_1_56374(lbl_1_bss_6D7F4.r, lbl_1_bss_6D7F4.g, lbl_1_bss_6D7F4.b);
     }
-    fn_1_7EB0C();
+    FogApply();
 }
 
 void FogOff(void) {
     fn_1_5634C(0);
 }
 
-void fn_1_7EB0C(void) {
+void FogApply(void) {
     FogColor color;
     FogColor copy;
 

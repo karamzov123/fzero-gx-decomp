@@ -148,7 +148,7 @@ void fn_1_FA878(void) {
 void fn_1_FA898(void) {
 }
 
-extern void fn_1_A714C(f32 *, f32 *, f32 *, f32 *);
+extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
 extern void C_MTXLightPerspective(f32 *, f32, f32, f32, f32, f32, f32);
 void fn_1_FA89C(SplineMain *arg0) {
     SplineEntry *v4;
@@ -201,7 +201,7 @@ void fn_1_FA89C(SplineMain *arg0) {
         v12 = (s16)v8;
         v13 = (v11 - v1);
         v14 = ((v12 / v10) - v1);
-        fn_1_A714C(&sp14, &sp10, &spC, &sp8);
+        get_perspective(&sp14, &sp10, &spC, &sp8);
         v15 = ((((f32)(s16)(v8 + v6) / v10) - v1) - v14);
         v16 = ((((f32)(s16)(v7 + v5) / v9) - v1) - v13);
         C_MTXLightPerspective((f32 *)(((0x44) + v3)), sp14, sp10, (v1 / v16), (-1.0f / v15), ((-v13) / v16), ((-v14) / v15));
@@ -224,7 +224,7 @@ extern Obj_1_data_3EF30 lbl_1_data_3EF30;
 extern s16 fn_1_3F0C8(void);
 extern void fn_1_76BD0(u8, u8);
 extern void *fn_1_72714(u8, u32);
-extern f32 fn_1_A71AC(void);
+extern f32 get_perspective_tan(void);
 extern void fn_1_55FF0(f32);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void mathutil_mtxA_rotate_y(s32);
@@ -346,7 +346,7 @@ done:
                     center.x = (vertices[0].x + vertices[2].x) / 2.0f;
                     center.y = (vertices[0].y + vertices[2].y) / 2.0f;
                     center.z = (vertices[0].z + vertices[2].z) / 2.0f;
-                    fn_8006F900(&center, &transformed, fn_1_A71AC());
+                    fn_8006F900(&center, &transformed, get_perspective_tan());
                     lbl_8006DAEC();
                     lbl_8006D7F4(50.0 * -transformed.value0,
                                 10.0 * -transformed.value4,

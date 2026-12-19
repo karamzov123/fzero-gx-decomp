@@ -21,7 +21,7 @@ typedef struct {
     s32 unk_1588; /* 0x1588 */
 } BgForLightList;
 
-extern void fn_1_A7024(f32 fovy, f32 aspect, f32 near, f32 far);
+extern void set_perspective(f32 fovy, f32 aspect, f32 near, f32 far);
 extern void fn_8006F1F0(Vec3 *arg0, Vec3 *arg1, Vec3 *arg2);
 
 BgForCamera lbl_1_bss_7ADE8;
@@ -89,7 +89,7 @@ void FixCameraExec(BgForCamera *camera) {
     lbl_8006DAEC();
     camera->prevPos = camera->pos;
     lbl_8006DD14(camera->viewMtx, camera->projMtx);
-    fn_1_A7024(camera->fovy, camera->aspect, camera->near, camera->far);
+    set_perspective(camera->fovy, camera->aspect, camera->near, camera->far);
     fn_8006F1F0( (&camera->pos), (&camera->up), (&camera->target));
     lbl_8006DB74(camera->viewMtx);
     lbl_8006DCDC();

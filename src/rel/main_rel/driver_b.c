@@ -27,8 +27,8 @@ typedef struct DebugDraw {
 } DebugDraw;
 
 #include "mathutil_data.h"
-extern void fn_1_A714C(f32 *a, f32 *b, f32 *c, f32 *d);
-extern void fn_1_A7024(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
+extern void get_perspective(f32 *a, f32 *b, f32 *c, f32 *d);
+extern void set_perspective(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
 extern void fn_800737E4(Mtx44 m, s32 type);
 extern void C_MTXOrtho(Mtx44 m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 f);
 extern void GXSetCurrentMtx(u32 value);
@@ -44,7 +44,7 @@ void debug_draw_begin(void) {
     Mtx44 proj;
     DebugDraw *dd = (DebugDraw *)&lbl_1_bss_71690;
 
-    fn_1_A714C(&dd->proj_0, &dd->proj_1, &dd->proj_2, &dd->proj_3);
+    get_perspective(&dd->proj_0, &dd->proj_1, &dd->proj_2, &dd->proj_3);
     fn_8007245C(2560);
     fn_800720B0(0);
     fn_800747D0(4, 0, 1, 1, 0, 2, 1);
@@ -159,7 +159,7 @@ void debug_draw_points(s16 *x, s16 *y, u8 *color, u32 n) {
 void debug_draw_end(void) {
     DebugDraw *dd = (DebugDraw *)&lbl_1_bss_71690;
 
-    fn_1_A7024(dd->proj_0, dd->proj_1, dd->proj_2, dd->proj_3);
+    set_perspective(dd->proj_0, dd->proj_1, dd->proj_2, dd->proj_3);
     fn_80074918(1, 3, 1);
     dd->active = 1;
 }

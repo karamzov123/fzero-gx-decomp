@@ -20,10 +20,10 @@ typedef struct {
 
 /* The curve's value at t. The callers show the parameter order: fn_1_E2DCC (phys.c) and fn_8_B380 (operation.c) match
  * only with the time first. */
-f32 fn_1_9E14C(f32 t, s32 count, BackgroundCurveKey *keys);
+f32 bg_curve_eval(f32 t, s32 count, BackgroundCurveKey *keys);
 
 /* The same with a cursor that remembers the last key used. All callers compile the same for every place of t. */
-f32 fn_1_9E170(s32 count, const BackgroundCurveKey *keys, s32 *cursor, f32 t);
+f32 bg_curve_eval_cursor(s32 count, const BackgroundCurveKey *keys, s32 *cursor, f32 t);
 
 /* The curve's slope at t. fn_1_1C0D0 (coli.c) matches only with the time first. */
 f32 fn_1_9E194(f32 t, s32 count, BackgroundCurveKey *keys);

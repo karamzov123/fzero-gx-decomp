@@ -171,17 +171,17 @@ extern void fn_1_3CC4(void);
 extern void fn_1_B870(void);
 extern void camera_update_state(void);
 extern void fn_8006F4E0(void *arg0);
-extern f32 fn_1_A6FE8(void);
+extern f32 get_aspect_ratio(void);
 extern void frustum_set_camera(void *arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
-extern void fn_1_A7024(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
+extern void set_perspective(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
 
 extern void fn_80007AB4(void *);
 extern void fn_1_56000(int, int, int);
-extern void fn_1_A71CC(void);
+extern void save_perspective(void);
 extern void fn_1_55FC4(f32);
 extern void mathutil_mtxA_rotate_z(s16);
 extern void fn_1_55FF0(f32);
-extern void fn_1_A722C(void);
+extern void restore_perspective(void);
 extern void RobExec(void *);
 extern void fn_1_9818C(s16 value);
 extern void fn_1_8F494(void *arg0);
@@ -92920,8 +92920,8 @@ void fn_17_2B4(void) {
     lbl_8006DCA4();
     fn_8006F4E0(&local);
     state_value = state->unk_1C;
-    frustum_set_camera((u8 *)state + 4, &local, state_value, fn_1_A6FE8(), 0.0f, 0.0f);
-    fn_1_A7024(state_value, fn_1_A6FE8(), 0.1f, 90000.0f);
+    frustum_set_camera((u8 *)state + 4, &local, state_value, get_aspect_ratio(), 0.0f, 0.0f);
+    set_perspective(state_value, get_aspect_ratio(), 0.1f, 90000.0f);
     fn_1_435C((void *)lbl_17_bss_18);
     fn_1_407C();
 }
@@ -94242,8 +94242,8 @@ void tv_logo_disp(void) {
     base = (u8 *)lbl_1_data_2A7E0.unk_3C;
 
     fn_1_56000(1, 7, 1);
-    fn_1_A71CC();
-    fn_1_A7024(10.0f, fn_1_A6FE8(), 0.001f, 100.0f);
+    save_perspective();
+    set_perspective(10.0f, get_aspect_ratio(), 0.001f, 100.0f);
 
     i = 0;
     while (i < 5) {
@@ -94279,7 +94279,7 @@ void tv_logo_disp(void) {
         i++;
     }
 
-    fn_1_A722C();
+    restore_perspective();
     fn_1_56000(1, 3, 1);
 }
 
@@ -95492,8 +95492,8 @@ void fn_17_613C(void) {
         ofs.x = -100.0f * rate;
         pos = ofs;
         fn_1_56000(1, 7, 1);
-        fn_1_A71CC();
-        fn_1_A7024(10.0f, fn_1_A6FE8(), 0.001f, 100.0f);
+        save_perspective();
+        set_perspective(10.0f, get_aspect_ratio(), 0.001f, 100.0f);
         lbl_8006D758();
         lbl_8006E0A4(&pos);
         lbl_8006E14C(0.003f);
@@ -95528,7 +95528,7 @@ void fn_17_613C(void) {
         fn_1_56018(0);
         first->flags &= ~0x20000;
         first->unk_10 &= ~0x100;
-        fn_1_A722C();
+        restore_perspective();
         fn_1_56000(1, 3, 1);
         }
     }

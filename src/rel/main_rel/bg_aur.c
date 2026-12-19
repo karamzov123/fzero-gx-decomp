@@ -135,7 +135,7 @@ extern void fn_1_9AD54(void);
 extern void fn_1_9AD88(void);
 extern u32 fn_1_9D260(void);
 extern s16 fn_1_3F0C8(Obj_1_data_2A7E0 *state);
-extern f32 fn_1_A71AC(void);
+extern f32 get_perspective_tan(void);
 extern void fn_1_627C();
 extern u32 fn_1_8627C(s32 index);
 extern void fn_1_103090(BgAurLight *light);
@@ -279,7 +279,7 @@ void fn_1_1507C4(BgAurVec *pos, BgAurVec *vel) {
     if (view.z > -1.1920929e-07f) {
         return;
     }
-    size = 2400.0f / (-view.z * fn_1_A71AC());
+    size = 2400.0f / (-view.z * get_perspective_tan());
     if (size < 10.0f) {
         if (lbl_801A66A0 % 3 != 0) {
             return;

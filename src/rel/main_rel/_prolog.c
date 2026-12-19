@@ -55,8 +55,8 @@ extern u32 lbl_801A63C0;
 
 extern void CARDInit(void);
 extern void GXClearGPMetric(void);
-extern f32 fn_1_A6FE8(void);
-extern void fn_1_A7024(f32, f32, f32, f32);
+extern f32 get_aspect_ratio(void);
+extern void set_perspective(f32, f32, f32, f32);
 extern void fn_8006F774(f32, f32);
 extern void fn_1_A8D84(void);
 extern void fn_80006914(void (*)(void));
@@ -82,7 +82,7 @@ extern void fn_1_542C4(void *, u32, f32, f32, f32);
 extern void fn_1_55118(void);
 extern void fn_80074CF4(f32, f32, f32);
 extern void fn_1_4502C(void);
-extern void fn_1_9E1B8(void);
+extern void peek_z_init(void);
 extern void fn_1_40F78(void);
 extern void *CARDGetDiskID(s32);
 extern s32 CARDSetDiskID(s32, CardSlot);
@@ -131,7 +131,7 @@ extern void fn_1_D0F60(void);
 extern void fn_80007C60(s32);
 extern void reset_force(void);
 extern void fn_1_4928(void);
-extern void fn_1_9E1D0(void);
+extern void peek_z_exec(void);
 extern void GXReadGPMetric(u32 *, u32 *);
 extern u32 fn_8006FFBC(void);
 extern s32 fn_1_3F164(void);
@@ -323,7 +323,7 @@ void _prolog(void) {
     u32 start;
     u32 now;
 
-    fn_1_A7024(55.0f, fn_1_A6FE8(), 0.1f, 90000.0f);
+    set_perspective(55.0f, get_aspect_ratio(), 0.1f, 90000.0f);
     fn_8006F774(640.0f, 480.0f);
 #if VERSION == VERSION_PAL
     rgn_lbl_1_bss_7031C.euRgb60 = OSGetEuRgb60Mode();
@@ -385,7 +385,7 @@ void _prolog(void) {
     fn_1_55118();
     fn_80074CF4(0.4f, 0.4f, 0.4f);
     fn_1_4502C();
-    fn_1_9E1B8();
+    peek_z_init();
     fn_1_40F78();
     lbl_801A66C8++;
     lbl_801A66A0++;
@@ -495,7 +495,7 @@ void _prolog(void) {
             reset_force();
         }
         fn_1_4928();
-        fn_1_9E1D0();
+        peek_z_exec();
         start = OSGetTick();
         fn_8006FEFC();
         GXReadGPMetric(&s_bss_78, &s_bss_7C);

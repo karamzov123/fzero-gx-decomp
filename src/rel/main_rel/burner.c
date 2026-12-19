@@ -849,7 +849,7 @@ typedef struct {
 
 
 extern f32 fn_1_9A0A8(fn_1_98F28_Owner *owner);
-extern f32 fn_1_A71AC(void);
+extern f32 get_perspective_tan(void);
 extern f32 lbl_8006D534(void *, void *);
 extern u32 fn_1_584AC(void);
 extern int fn_1_6EC0(u8);
@@ -916,7 +916,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
         size *= 1.0f + (b->boost * b->boost) / 900.0f / 5.0f;
     }
     fade = 1.0f - 0.05f * (b->flags & 1);
-    dist = fn_1_A71AC();
+    dist = get_perspective_tan();
     dir = b->dir;
     lbl_8006DCA4();
     lbl_8006E1C0(&dir, &fwd);

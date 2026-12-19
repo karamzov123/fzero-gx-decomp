@@ -66,9 +66,9 @@ extern void debug_draw_begin(void);
 extern void debug_draw_line(int x0, int y0, int x1, int y1, ProgColor *color);
 extern void debug_draw_end(void);
 
-extern f32 fn_1_A6FE8(void);
-extern void fn_1_A7024(f32 fovy, f32 aspect, f32 near, f32 far);
-extern void fn_1_A714C(f32 *fovy, f32 *aspect, f32 *near, f32 *far);
+extern f32 get_aspect_ratio(void);
+extern void set_perspective(f32 fovy, f32 aspect, f32 near, f32 far);
+extern void get_perspective(f32 *fovy, f32 *aspect, f32 *near, f32 *far);
 
 void fn_1_A5F44(void);
 s32 fn_1_A6480(void);
@@ -701,9 +701,9 @@ void fn_1_A6870(u32 *mode) {
 #endif
 
     frustum_get(loc_18.unk_0);
-    frustum_set_camera(loc_18.unk_0, loc_18.unk_6c, loc_18.unk_6c[2], fn_1_A6FE8(), loc_18.unk_6c[4], loc_18.unk_6c[5]);
-    fn_1_A714C(&loc_14, &loc_10, &loc_C, &loc_8);
-    fn_1_A7024(loc_14, fn_1_A6FE8(), loc_C, loc_8);
+    frustum_set_camera(loc_18.unk_0, loc_18.unk_6c, loc_18.unk_6c[2], get_aspect_ratio(), loc_18.unk_6c[4], loc_18.unk_6c[5]);
+    get_perspective(&loc_14, &loc_10, &loc_C, &loc_8);
+    set_perspective(loc_14, get_aspect_ratio(), loc_C, loc_8);
 
     rmode = lbl_801A6CF4;
     GXSetViewport(0.0f, 0.0f, rmode->fbWidth, rmode->efbHeight, 0.0f, 1.0f);

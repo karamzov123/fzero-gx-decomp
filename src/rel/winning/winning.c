@@ -259,7 +259,7 @@ extern void sound_scene_begin(void);
 extern void sound_scene_end(void);
 extern void sound_bgm_play(void *, u32);
 extern void sound_stream_fade(s32, s16);
-extern f32 fn_1_A71AC(void);
+extern f32 get_perspective_tan(void);
 extern void fn_1_A8DD4(const char *, ...);
 extern void fn_1_A8E78(const char *);
 extern void fn_1_A8EB0(int, int);
@@ -1652,7 +1652,7 @@ void fn_15_2D74(void) {
     s16 i;
     u8 *motion;
 
-    scale = fn_1_A71AC();
+    scale = get_perspective_tan();
     for (i = 0; i < lbl_15_bss_38; i++) {
         motion = lbl_15_bss_9C[i]->anim.motion->data;
         lbl_8006D7DC(&lbl_15_bss_9C[i]->unk_A8);

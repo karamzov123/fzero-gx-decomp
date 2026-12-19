@@ -1806,43 +1806,43 @@ void fn_1_9AF80(fn_1_9AF80_Obj *obj, s32 count, s32 reset) {
             t -= lbl_1_data_2A7E0.unk_9C;
         }
         if (anim->visible.keys &&
-            fn_1_9E170(anim->visible.count, (const BackgroundCurveKey *)(void *)(anim->visible.keys), &anim->visible.cursor[slot], t) < 0.5) {
+            bg_curve_eval_cursor(anim->visible.count, (const BackgroundCurveKey *)(void *)(anim->visible.keys), &anim->visible.cursor[slot], t) < 0.5) {
             obj->flags &= ~0x800000;
             continue;
         }
         if (anim->alpha.keys) {
-            obj->alpha = fn_1_9E170(anim->alpha.count, (const BackgroundCurveKey *)(void *)(anim->alpha.keys), &anim->alpha.cursor[slot], t);
+            obj->alpha = bg_curve_eval_cursor(anim->alpha.count, (const BackgroundCurveKey *)(void *)(anim->alpha.keys), &anim->alpha.cursor[slot], t);
             if (obj->alpha >= 1.0) {
                 obj->flags &= ~0x800000;
                 continue;
             }
         }
         if (anim->scale[0].keys) {
-            obj->scale.x = fn_1_9E170(anim->scale[0].count, (const BackgroundCurveKey *)(void *)(anim->scale[0].keys), &anim->scale[0].cursor[slot], t);
+            obj->scale.x = bg_curve_eval_cursor(anim->scale[0].count, (const BackgroundCurveKey *)(void *)(anim->scale[0].keys), &anim->scale[0].cursor[slot], t);
         }
         if (anim->scale[1].keys) {
-            obj->scale.y = fn_1_9E170(anim->scale[1].count, (const BackgroundCurveKey *)(void *)(anim->scale[1].keys), &anim->scale[1].cursor[slot], t);
+            obj->scale.y = bg_curve_eval_cursor(anim->scale[1].count, (const BackgroundCurveKey *)(void *)(anim->scale[1].keys), &anim->scale[1].cursor[slot], t);
         }
         if (anim->scale[2].keys) {
-            obj->scale.z = fn_1_9E170(anim->scale[2].count, (const BackgroundCurveKey *)(void *)(anim->scale[2].keys), &anim->scale[2].cursor[slot], t);
+            obj->scale.z = bg_curve_eval_cursor(anim->scale[2].count, (const BackgroundCurveKey *)(void *)(anim->scale[2].keys), &anim->scale[2].cursor[slot], t);
         }
         if (anim->rot[0].keys) {
-            obj->rot[0] = 182.04445f * fn_1_9E170(anim->rot[0].count, (const BackgroundCurveKey *)(void *)(anim->rot[0].keys), &anim->rot[0].cursor[slot], t);
+            obj->rot[0] = 182.04445f * bg_curve_eval_cursor(anim->rot[0].count, (const BackgroundCurveKey *)(void *)(anim->rot[0].keys), &anim->rot[0].cursor[slot], t);
         }
         if (anim->rot[1].keys) {
-            obj->rot[1] = 182.04445f * fn_1_9E170(anim->rot[1].count, (const BackgroundCurveKey *)(void *)(anim->rot[1].keys), &anim->rot[1].cursor[slot], t);
+            obj->rot[1] = 182.04445f * bg_curve_eval_cursor(anim->rot[1].count, (const BackgroundCurveKey *)(void *)(anim->rot[1].keys), &anim->rot[1].cursor[slot], t);
         }
         if (anim->rot[2].keys) {
-            obj->rot[2] = 182.04445f * fn_1_9E170(anim->rot[2].count, (const BackgroundCurveKey *)(void *)(anim->rot[2].keys), &anim->rot[2].cursor[slot], t);
+            obj->rot[2] = 182.04445f * bg_curve_eval_cursor(anim->rot[2].count, (const BackgroundCurveKey *)(void *)(anim->rot[2].keys), &anim->rot[2].cursor[slot], t);
         }
         if (anim->pos[0].keys) {
-            obj->pos.x = fn_1_9E170(anim->pos[0].count, (const BackgroundCurveKey *)(void *)(anim->pos[0].keys), &anim->pos[0].cursor[slot], t);
+            obj->pos.x = bg_curve_eval_cursor(anim->pos[0].count, (const BackgroundCurveKey *)(void *)(anim->pos[0].keys), &anim->pos[0].cursor[slot], t);
         }
         if (anim->pos[1].keys) {
-            obj->pos.y = fn_1_9E170(anim->pos[1].count, (const BackgroundCurveKey *)(void *)(anim->pos[1].keys), &anim->pos[1].cursor[slot], t);
+            obj->pos.y = bg_curve_eval_cursor(anim->pos[1].count, (const BackgroundCurveKey *)(void *)(anim->pos[1].keys), &anim->pos[1].cursor[slot], t);
         }
         if (anim->pos[2].keys) {
-            obj->pos.z = fn_1_9E170(anim->pos[2].count, (const BackgroundCurveKey *)(void *)(anim->pos[2].keys), &anim->pos[2].cursor[slot], t);
+            obj->pos.z = bg_curve_eval_cursor(anim->pos[2].count, (const BackgroundCurveKey *)(void *)(anim->pos[2].keys), &anim->pos[2].cursor[slot], t);
         }
     }
 
@@ -2993,7 +2993,7 @@ void fn_1_9DB04(void) {
         if (x > keys[4].time) {
             lbl_1_data_2A7E0.unk_74 = 0;
         }
-        angle = (s16)(fn_1_9E14C(x, 5, keys) * 182.04445f);
+        angle = (s16)(bg_curve_eval(x, 5, keys) * 182.04445f);
 #if VERSION == VERSION_JPN
         /* GFZJ01 has no fn_1_3FC48 gate on this trigger. */
         if (3.0 == x && (s16)fn_1_3F0C8() == 0x28) {

@@ -186,12 +186,12 @@ extern void fn_1_E1C10(void);
 extern void fn_1_E87A4(f32, f32);
 #include "game/story_progress.h"
 extern void fn_1_8D168(Sig_fn_1_8D168_Fn1_8D168State *);
-extern f32 fn_1_A71AC(void);
+extern f32 get_perspective_tan(void);
 extern void fn_1_8CED0(void* object, s32 value0, s32 value1);
 extern void fn_1_8D0A4(void* object);
 extern void C_MTXLightFrustum(f32 *out, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9);
 extern void lbl_8006DFFC(void *, void *, void *);
-extern f32 fn_1_A6FE8(void);
+extern f32 get_aspect_ratio(void);
 extern s32 fn_1_E8938(u32 arg0, u32 arg1);
 extern void fn_1_9C724(void);
 extern void fn_1_DD890(PhysObj *);
@@ -1047,10 +1047,10 @@ void fn_1_DE9C4(PhysObj *arg0) {
     mathutil_mtxA_rotate_z((182.04444885253906f * arg0->unk_168->z));
     mathutil_mtxA_rotate_y((182.04444885253906f * arg0->unk_168->y));
     mathutil_mtxA_rotate_x((182.04444885253906f * arg0->unk_168->x));
-    lbl_8006E0B4(fn_1_9E14C(v4, v2[3].count, v2[3].keys), fn_1_9E14C(v4, v2[4].count, v2[4].keys), fn_1_9E14C(v4, v2[5].count, v2[5].keys));
-    mathutil_mtxA_rotate_z((182.04444885253906f * fn_1_9E14C(v4, v2[2].count, v2[2].keys)));
-    mathutil_mtxA_rotate_y((182.04444885253906f * fn_1_9E14C(v4, v2[1].count, v2[1].keys)));
-    mathutil_mtxA_rotate_x((182.04444885253906f * fn_1_9E14C(v4, v2[0].count, v2[0].keys)));
+    lbl_8006E0B4(bg_curve_eval(v4, v2[3].count, v2[3].keys), bg_curve_eval(v4, v2[4].count, v2[4].keys), bg_curve_eval(v4, v2[5].count, v2[5].keys));
+    mathutil_mtxA_rotate_z((182.04444885253906f * bg_curve_eval(v4, v2[2].count, v2[2].keys)));
+    mathutil_mtxA_rotate_y((182.04444885253906f * bg_curve_eval(v4, v2[1].count, v2[1].keys)));
+    mathutil_mtxA_rotate_x((182.04444885253906f * bg_curve_eval(v4, v2[0].count, v2[0].keys)));
     psvec_set(&arg0->unk_54, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     fn_8006F6A8(&loc_8);
     arg0->unk_78.x = 9.58738019107841e-05f * loc_8.angle_y;
@@ -2821,11 +2821,11 @@ void fn_1_E2DCC(void) {
                 mathutil_mtxA_rotate_z(182.04444885253906f * story->unk_20.z);
                 mathutil_mtxA_rotate_y(182.04444885253906f * story->unk_20.y);
                 mathutil_mtxA_rotate_x(182.04444885253906f * story->unk_20.x);
-                lbl_8006E0B4(fn_1_9E14C(0.0f, curves[3].count, curves[3].keys), fn_1_9E14C(0.0f, curves[4].count, curves[4].keys),
-                             fn_1_9E14C(0.0f, curves[5].count, curves[5].keys));
-                mathutil_mtxA_rotate_z(182.04444885253906f * fn_1_9E14C(0.0f, curves[2].count, curves[2].keys));
-                mathutil_mtxA_rotate_y(182.04444885253906f * fn_1_9E14C(0.0f, curves[1].count, curves[1].keys));
-                mathutil_mtxA_rotate_x(182.04444885253906f * fn_1_9E14C(0.0f, curves[0].count, curves[0].keys));
+                lbl_8006E0B4(bg_curve_eval(0.0f, curves[3].count, curves[3].keys), bg_curve_eval(0.0f, curves[4].count, curves[4].keys),
+                             bg_curve_eval(0.0f, curves[5].count, curves[5].keys));
+                mathutil_mtxA_rotate_z(182.04444885253906f * bg_curve_eval(0.0f, curves[2].count, curves[2].keys));
+                mathutil_mtxA_rotate_y(182.04444885253906f * bg_curve_eval(0.0f, curves[1].count, curves[1].keys));
+                mathutil_mtxA_rotate_x(182.04444885253906f * bg_curve_eval(0.0f, curves[0].count, curves[0].keys));
                 obj->unk_F4.x = story->unk_14.x * story->unk_4.x;
                 obj->unk_F4.y = story->unk_14.y * story->unk_4.y;
                 obj->unk_F4.z = story->unk_14.z * story->unk_4.z;
@@ -3483,7 +3483,7 @@ void fn_1_E50F0(void *base, Cb arg) {
     } locals;
 
     lbl_8006DCA4(base, arg);
-    fn_1_A71AC();
+    get_perspective_tan();
     fn_8006F828((char *)base + 0x54, locals.values);
     fn_1_E4A38(base, locals.values[0], locals.values[1], arg);
 }
@@ -3515,7 +3515,7 @@ void fn_1_E5164(void *arg0, Cb arg1) {
     s16 v0;
 
     lbl_8006DCA4(arg0, arg1);
-    fn_1_A71AC();
+    get_perspective_tan();
     fn_8006F828((u8 *)arg0 + 0x54, &out.v0);
     v1 = out.v1;
     v0 = out.v0;
@@ -3547,7 +3547,7 @@ void fn_1_E52F8(PhysObj *arg0, void (*fmt)(const char *, ...))
     s16 a;
 
     lbl_8006DCA4(arg0, fmt);
-    fn_1_A71AC();
+    get_perspective_tan();
     fn_8006F828(&arg0->unk_54, &v);
     b = v.value1;
     a = v.value0;
@@ -5063,7 +5063,7 @@ void PhysShadowPreRend(void) {
 
     if (camera_y < 1.0f || camera_y > 179.0f) {
         lbl_1_bss_7AEB8.block.unk_250 = 55.0f;
-        lbl_1_bss_7AEB8.block.unk_254 = fn_1_A6FE8();
+        lbl_1_bss_7AEB8.block.unk_254 = get_aspect_ratio();
     }
 
     lbl_1_bss_7AEB8.block.unk_258 = 0.1f;
