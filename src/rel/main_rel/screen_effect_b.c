@@ -792,6 +792,11 @@ void fn_1_79654(void) {
 }
 
 typedef struct {
+    u8 pad_0[0xc];
+    f32 unk_C;
+} ScreenEffectSourceF4;
+
+typedef struct {
     f32 unk_0;
     f32 unk_4;
     f32 unk_8;
@@ -803,7 +808,7 @@ typedef struct {
     f32 unk_1C;
     f32 unk_20;
     u8 pad_24[0xd0];
-    void *unk_F4;
+    ScreenEffectSourceF4 *unk_F4;
     u8 pad_F8[0xc];
     u32 unk_104;
 } ScreenEffectSource;
@@ -838,7 +843,7 @@ void fn_1_79810(void) {
         lbl_8006E0C8((u8 *)src + 0x18);
         lbl_8006DB74((u8 *)dst + 0x5c);
         if (src->unk_F4 != 0) {
-            dst->unk_98 = *(f32 *)((u8 *)src->unk_F4 + 0xc);
+            dst->unk_98 = src->unk_F4->unk_C;
         }
         dst->unk_0 |= src->unk_104;
     }
