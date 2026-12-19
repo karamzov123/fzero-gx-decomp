@@ -8707,7 +8707,8 @@ void fn_1_B3900(MemcardObj *arg0) {
                 lbl_1_bss_718B1 = 1;
             }
             }
-        /* Retail reloads arg0->unk_24 here rather than reusing the earlier state pointer. */
+        /* Retail reloads arg0->unk_24 here; the natural `(state = arg0->unk_24)->unk_8` spelling misses. */
+        /* WARNING: compiler-diff device, not original code: the volatile view forces that reload. */
         } else if (((((GamePad *)(uintptr_t)&lbl_1_bss_9F8[0])->pressed.buttons >> 10) & 1) && (((volatile MemcardObj *)arg0)->unk_24->unk_8 & 0x400)) {
             arg0->unk_3 = 5;
             arg0->unk_24->unk_8 &= ~0x400;
