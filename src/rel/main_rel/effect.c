@@ -598,6 +598,23 @@ typedef struct {
     fn_1_60D54_Color color;
 } fn_1_60D54_Light;
 
+/* fn_1_60D54 */
+typedef struct {
+    u8 pad_00[0x1C];
+    f32 r;          /* 0x1C */
+    f32 g;          /* 0x20 */
+    f32 b;          /* 0x24 */
+    f32 size;       /* 0x28 */
+    u8 pad_2C[0x8];
+    void *obj;      /* 0x34 */
+    u8 pad_38[0x4];
+    f32 x;          /* 0x3C */
+    f32 y;          /* 0x40 */
+    f32 z;          /* 0x44 */
+    u8 pad_48[0x6C];
+    f32 intensity;  /* 0xB4 */
+} fn_1_60D54_Obj;
+
 
 
 
@@ -1470,7 +1487,7 @@ void fn_1_60C70(void);
 void fn_1_60C74(EffectObject *effect);
 void fn_1_60C84(void);
 void fn_1_60C88(EffectObject *this);
-void fn_1_60D54(u8 *arg0);
+void fn_1_60D54(fn_1_60D54_Obj *arg0);
 void fn_1_60F7C(void);
 void fn_1_60F80(void);
 void fn_1_60F84(EffectObject *obj);
@@ -5083,7 +5100,7 @@ void fn_1_60C88(EffectObject *this)
 /* fzgx:end fn_1_60C88 */
 
 /* fzgx:begin fn_1_60D54 */
-void fn_1_60D54(u8 *arg0) {
+void fn_1_60D54(fn_1_60D54_Obj *arg0) {
     void *obj;
     f32 r;
     f32 g;
@@ -5094,15 +5111,15 @@ void fn_1_60D54(u8 *arg0) {
     fn_1_60D54_Color color;
     fn_1_60D54_Light light;
 
-    obj = *(void **)(arg0 + 0x34);
-    intensity = 0.25f * *(f32 *)(arg0 + 0xb4);
+    obj = arg0->obj;
+    intensity = 0.25f * arg0->intensity;
     scale = (0.125f + (0.25f * intensity)) *
             (1.0f + fn_1_584AC() / 32767.0f);
-    size = 0.2 * (*(f32 *)(arg0 + 0x28) * (0.800000011920929 + (f64)(0.2 * (fn_1_584AC() / 32767.0f))));
+    size = 0.2 * (arg0->size * (0.800000011920929 + (f64)(0.2 * (fn_1_584AC() / 32767.0f))));
     memset(&light, 0, 0x40);
-    r = scale * *(f32 *)(arg0 + 0x1c);
-    g = scale * *(f32 *)(arg0 + 0x20);
-    b = scale * *(f32 *)(arg0 + 0x24);
+    r = scale * arg0->r;
+    g = scale * arg0->g;
+    b = scale * arg0->b;
     light.color.r = __OSf32tou8(r);
     light.color.g = __OSf32tou8(g);
     light.color.b = __OSf32tou8(b);
@@ -5112,9 +5129,9 @@ void fn_1_60D54(u8 *arg0) {
         f32 z;
         f32 y;
         f32 x;
-        x = *(f32 *)(arg0 + 0x3c);
-        y = *(f32 *)(arg0 + 0x40);
-        z = *(f32 *)(arg0 + 0x44);
+        x = arg0->x;
+        y = arg0->y;
+        z = arg0->z;
         mtx_set_translate((void *)LC_BASE, x, y, z);
     }
     lbl_8006E14C(size);

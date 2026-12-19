@@ -831,10 +831,28 @@ void fn_14_900(void) {
 }
 /* fzgx:end fn_14_900 */
 
+typedef struct fn_14_904_Player {
+    u8 pad_00[0x0E];
+    u8 unk_0E;          /* 0x0E */
+    u8 pad_0F[0x75];
+    s16 unk_84;         /* 0x84 */
+    s16 unk_86;         /* 0x86 */
+    s16 unk_88;         /* 0x88 */
+    u8 pad_8A[0x2];
+    s16 unk_8C;         /* 0x8C */
+    s16 unk_8E;         /* 0x8E */
+    s32 unk_90;         /* 0x90 */
+    s32 unk_94;         /* 0x94 */
+    s16 unk_98;         /* 0x98 */
+    u8 pad_9A[0x2];
+    s16 unk_9C;         /* 0x9C */
+    u8 pad_9E[0x2];
+} fn_14_904_Player;
+
 /* fzgx:begin fn_14_904 */
 void fn_14_904(void) {
     struct { u8 a[5304]; } race;
-    u8 *player;
+    fn_14_904_Player *player;
     s32 rank;
     fn_14_1090_Score *score;
     s32 i;
@@ -855,10 +873,10 @@ void fn_14_904(void) {
         score->prev = 0;
     }
     fn_1_3EF14(&race);
-    player = race.a + fn_14_DC2C() * 160 + 212;
-    lbl_14_data_2C20[0].cur = *(s16 *)(player + 0x84) / 10 * 10;
-    lbl_14_data_2C20[1].cur = *(s16 *)(player + 0x86) / 10 * 10;
-    lbl_14_data_2C20[2].cur = *(s16 *)(player + 0x88) / 10 * 10;
+    player = (fn_14_904_Player *)(race.a + fn_14_DC2C() * 160 + 212);
+    lbl_14_data_2C20[0].cur = player->unk_84 / 10 * 10;
+    lbl_14_data_2C20[1].cur = player->unk_86 / 10 * 10;
+    lbl_14_data_2C20[2].cur = player->unk_88 / 10 * 10;
     if (race.a[5] == 2) {
         rank = fn_1_155F8C() + 1;
         if (rank == 0 || (*(u32 *)race.a & 0x1000) == 0) {
@@ -882,21 +900,21 @@ void fn_14_904(void) {
         lbl_14_data_2C20[3].cur = 0;
     }
     lbl_14_data_2C20[3].cur = lbl_14_data_2C20[3].cur / 10 * 10;
-    lbl_14_data_2C20[4].cur = *(s16 *)(player + 0x8C) / 10 * 10;
-    lbl_14_data_2C20[5].cur = *(s16 *)(player + 0x8E) / 10 * 10;
-    lbl_14_data_2C20[6].cur = *(s16 *)(player + 0x98) / 10 * 10;
+    lbl_14_data_2C20[4].cur = player->unk_8C / 10 * 10;
+    lbl_14_data_2C20[5].cur = player->unk_8E / 10 * 10;
+    lbl_14_data_2C20[6].cur = player->unk_98 / 10 * 10;
     if (lbl_14_bss_3C != 0) {
-        lbl_14_data_2C20[7].cur = *(s32 *)(player + 0x90) / 10 * 10;
+        lbl_14_data_2C20[7].cur = player->unk_90 / 10 * 10;
     } else {
         lbl_14_data_2C20[7].cur = 0;
     }
     if (lbl_14_bss_38 != 0) {
-        lbl_14_data_2C20[8].cur = *(s32 *)(player + 0x94) / 10 * 10;
+        lbl_14_data_2C20[8].cur = player->unk_94 / 10 * 10;
     } else {
         lbl_14_data_2C20[8].cur = 0;
     }
     if (race.a[5] == 2) {
-        if (fn_1_F1B84() == 1 && player[0xE] != 254) {
+        if (fn_1_F1B84() == 1 && player->unk_0E != 254) {
             lbl_14_data_2C20[9].cur = 50000;
         } else {
             lbl_14_data_2C20[9].cur = 0;
@@ -904,7 +922,7 @@ void fn_14_904(void) {
     } else {
         lbl_14_data_2C20[9].cur = 0;
     }
-    lbl_14_data_2C20[10].cur = *(s16 *)(player + 0x9C) / 10 * 10;
+    lbl_14_data_2C20[10].cur = player->unk_9C / 10 * 10;
     if (race.a[5] == 2 && fn_1_F1B84() == 0 && fn_1_F1B94() == 1) {
         if (lbl_1_bss_8B3A0.unk_9C == 3) {
             lbl_14_data_2C20[10].cur += 3000;

@@ -4202,26 +4202,40 @@ void sound_streams_pause(void) {
     }
 }
 
+typedef struct SoundStreamPair {
+    ADXTHandle *primary;
+    ADXTHandle *secondary;
+} SoundStreamPair;
+
+typedef struct SoundResumeState {
+    u8 pad_00[0x2E];
+    u8 notify;              /* 0x2E */
+    u8 pad_2F[0x9];
+    SoundStreamPair *pair;  /* 0x38 */
+    u8 pad_3C[0x70D];
+    u8 mute_secondary;      /* 0x749 */
+} SoundResumeState;
+
 // Updates active sound handles and emits the sound-system notification when enabled.
 void sound_streams_resume(void) {
-    u8 *sound = (u8 *)&lbl_1_bss_6EA98;
+    SoundResumeState *sound = (SoundResumeState *)&lbl_1_bss_6EA98;
 
-    if (*(u32 *)(sound + 0x38) != 0) {
-        if (*(u32 *)(*(u32 *)(sound + 0x38)) != 0 &&
-            ADXT_GetStat( (ADXTHandle *)(u32)(*(u32 *)(*(u32 *)(sound + 0x38)))) == 3 &&
-            ADXT_GetStatPause( (ADXTHandle *)(u32)(*(u32 *)(*(u32 *)(sound + 0x38)))) != 0) {
-            ADXT_Pause( (ADXTHandle *)(u32)(*(u32 *)(*(u32 *)(sound + 0x38))), 0);
+    if (sound->pair != NULL) {
+        if (sound->pair->primary != NULL &&
+            ADXT_GetStat(sound->pair->primary) == 3 &&
+            ADXT_GetStatPause(sound->pair->primary) != 0) {
+            ADXT_Pause(sound->pair->primary, 0);
         }
 
-        if (fn_1_3FC38() == 0 || *(sound + 0x749) == 0) {
-            if (*(u32 *)(*(u32 *)(sound + 0x38) + 4) != 0 &&
-                ADXT_GetStat( (ADXTHandle *)(u32)(*(u32 *)(*(u32 *)(sound + 0x38) + 4))) == 3 &&
-                ADXT_GetStatPause( (ADXTHandle *)(u32)(*(u32 *)(*(u32 *)(sound + 0x38) + 4))) != 0) {
-                ADXT_Pause( (ADXTHandle *)(u32)(*(u32 *)(*(u32 *)(sound + 0x38) + 4)), 0);
+        if (fn_1_3FC38() == 0 || sound->mute_secondary == 0) {
+            if (sound->pair->secondary != NULL &&
+                ADXT_GetStat(sound->pair->secondary) == 3 &&
+                ADXT_GetStatPause(sound->pair->secondary) != 0) {
+                ADXT_Pause(sound->pair->secondary, 0);
             }
         }
 
-        if (fn_1_3FC38() != 0 && *(sound + 0x2e) != 0) {
+        if (fn_1_3FC38() != 0 && sound->notify != 0) {
             fn_800674FC(0, 0xA0030000, 0);
         }
     }

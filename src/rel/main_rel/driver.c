@@ -313,6 +313,25 @@ f32 unk_128;
 A7B5C_Mtx parts[10];
 } A7B5C_Obj;
 
+typedef struct A7B5C_SrcData {
+    u8 pad_000[0xC74];
+    f32 unk_C74;        /* 0x0C74 */
+    u8 pad_C78[0x188];
+    f32 unk_E00;        /* 0x0E00 */
+    u8 pad_E04[0x7C];
+    f32 unk_E80;        /* 0x0E80 */
+    u8 pad_E84[0xC];
+    f32 unk_E90;        /* 0x0E90 */
+    u8 pad_E94[0xC];
+    f32 unk_EA0;        /* 0x0EA0 */
+    u8 pad_EA4[0x798];
+    f32 unk_163C;       /* 0x163C */
+    u8 pad_1640[0xC];
+    f32 unk_164C;       /* 0x164C */
+    u8 pad_1650[0xC];
+    f32 unk_165C;       /* 0x165C */
+} A7B5C_SrcData;
+
 typedef struct A7B5C_Src {
 u8 pad[8];
 u8 *data;
@@ -798,14 +817,14 @@ parts = obj->parts;
 for (i = 0; i < 10; i++, parts++) {
 lbl_8006DD14(src->data + (s8)(&((fn_1_A7B5C_Obj_1_data_34348 *)&lbl_1_data_34348)->unk_0)[i] * 0x18c + 0x88, parts);
 }
-obj->unk_c0 = *(f32 *)(src->data + 0xe80);
-obj->unk_c4 = *(f32 *)(src->data + 0xe90);
-obj->unk_c8 = *(f32 *)(src->data + 0xea0);
-obj->unk_cc = *(f32 *)(src->data + 0x163c);
-obj->unk_d0 = *(f32 *)(src->data + 0x164c);
-obj->unk_d4 = *(f32 *)(src->data + 0x165c);
-obj->unk_10c = *(f32 *)(src->data + 0xc74);
-obj->unk_110 = *(f32 *)(src->data + 0xe00);
+obj->unk_c0 = ((A7B5C_SrcData *)src->data)->unk_E80;
+obj->unk_c4 = ((A7B5C_SrcData *)src->data)->unk_E90;
+obj->unk_c8 = ((A7B5C_SrcData *)src->data)->unk_EA0;
+obj->unk_cc = ((A7B5C_SrcData *)src->data)->unk_163C;
+obj->unk_d0 = ((A7B5C_SrcData *)src->data)->unk_164C;
+obj->unk_d4 = ((A7B5C_SrcData *)src->data)->unk_165C;
+obj->unk_10c = ((A7B5C_SrcData *)src->data)->unk_C74;
+obj->unk_110 = ((A7B5C_SrcData *)src->data)->unk_E00;
 } else {
 A7B5C_Mtx *defaultParts;
 s32 j;

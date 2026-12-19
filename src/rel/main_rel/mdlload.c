@@ -530,10 +530,6 @@ void fn_1_D42A8(u32 arg0, int arg1) {
     ((f32 *)arg0)[arg1] = mathutil_vec_distance_sq(&a, &b) < 30.0f ? mathutil_vec_distance_sq(&a, &b) : 30.0f;
 }
 
-void fn_1_D4360(void *base) {
-    *(s32 *)((char *)base + 0xc074) = 200;
-}
-
 struct D4370State {
     f32 unk_0;
     s32 unk_4;
@@ -543,6 +539,15 @@ struct D4370State {
     s32 unk_34;
     s32 unk_38;
 };
+
+struct D4370Obj {
+    u8 pad_0[0xC040];
+    struct D4370State state;
+};
+
+void fn_1_D4360(void *base) {
+    ((struct D4370Obj *)base)->state.unk_34 = 200;
+}
 
 void fn_1_D4370(void *arg0) {
     GXColor color;
@@ -562,8 +567,8 @@ void fn_1_D4370(void *arg0) {
     u32 temp_r9_2;
     s32 idx;
 
-    temp_r30 = (struct D4370State *)((u8 *)(arg0) + 0xC040);
-    if ((*(s32 *)((u8 *)(arg0) + 49268)) != 0) {
+    temp_r30 = &((struct D4370Obj *)arg0)->state;
+    if (temp_r30->unk_34 != 0) {
         temp_r30->unk_34 = temp_r30->unk_34 - 1;
         if (temp_r30->unk_34 <= 0) {
             var_r4 = temp_r30;
@@ -589,31 +594,31 @@ void fn_1_D4370(void *arg0) {
                 var_r4 = (struct D4370State *)((u8 *)(var_r4) + 4);
             }
             temp_r30->unk_38 = temp_r30->arr20[temp_r30->unk_4];
-            (*(f32 *)((u8 *)(arg0) + 49216)) = temp_r30->arrC[temp_r30->unk_4];
+            temp_r30->unk_0 = temp_r30->arrC[temp_r30->unk_4];
         }
     } else {
         temp_r30->unk_38 = temp_r30->unk_38 - 1;
-        var_f0 = (*(f32 *)((u8 *)(arg0) + 49216)) - (0.0250000004f);
+        var_f0 = temp_r30->unk_0 - (0.0250000004f);
         var_f0 = (var_f0 > (0.0f)) ? var_f0 : (0.0f);
-        (*(f32 *)((u8 *)(arg0) + 49216)) = var_f0;
+        temp_r30->unk_0 = var_f0;
         idx = temp_r30->unk_4;
         if (idx == (temp_r30->unk_8 - 1)) {
-            if ((*(f32 *)((u8 *)(arg0) + 49216)) <= (0.0f)) {
+            if (temp_r30->unk_0 <= (0.0f)) {
                 temp_r4_2 = (lbl_801A63C0 * 0x676A4B6B) + 0x33CB;
                 lbl_801A63C0 = temp_r4_2;
                 temp_r30->unk_34 = ((s32)((temp_r4_2 >> 0x10U) & 0x7FFF) % 180) + 0x78;
                 temp_r30->unk_38 = 0;
-                (*(f32 *)((u8 *)(arg0) + 49216)) = (0.0f);
+                temp_r30->unk_0 = (0.0f);
             }
         } else if (temp_r30->unk_38 <= 0) {
             temp_r30->unk_4 = idx + 1;
             temp_r30->unk_38 = temp_r30->arr20[temp_r30->unk_4];
-            var_f0 = (*(f32 *)((u8 *)(arg0) + 49216)) + temp_r30->arrC[temp_r30->unk_4];
+            var_f0 = temp_r30->unk_0 + temp_r30->arrC[temp_r30->unk_4];
             var_f0 = (var_f0 < (1.0f)) ? var_f0 : (1.0f);
-            (*(f32 *)((u8 *)(arg0) + 49216)) = var_f0;
+            temp_r30->unk_0 = var_f0;
         }
     }
-    temp_f4 = *(f32 *)((u8 *)(arg0) + 49216);
+    temp_f4 = temp_r30->unk_0;
     white.r = 0xFF;
     white.g = 0xFF;
     white.b = 0xFF;
@@ -631,8 +636,8 @@ void fn_1_D4370(void *arg0) {
     } else {
         to = pink;
         from = white;
-        color = fn_1_539CC(&from, &to, ((0.5f) * (*(f32 *)((u8 *)(arg0) + 49216))));
-        temp_f4_2 = (*(f32 *)((u8 *)(arg0) + 49216)) / (1.64999998f);
+        color = fn_1_539CC(&from, &to, ((0.5f) * temp_r30->unk_0));
+        temp_f4_2 = temp_r30->unk_0 / (1.64999998f);
         color.r = (color.r * temp_f4_2);
         color.g = (color.g * temp_f4_2);
         color.b = (color.b * temp_f4_2);

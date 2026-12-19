@@ -337,8 +337,38 @@ struct fn_12_269E4_Arg1 {
     u32 unk_74;
 };
 
-struct fn_12_269E4_Arg2 {
+typedef struct SfdMpvFrameInfo {
     u32 unk_0;
+    u32 unk_4;
+    u32 unk_8;
+    u32 unk_C;
+    u32 unk_10;
+    u32 unk_14;
+    u32 unk_18;
+    u32 unk_1C;
+    u32 unk_20;
+    u32 unk_24;
+    u32 unk_28;
+    u32 unk_2C;
+    u32 unk_30;
+    u32 unk_34;
+    u32 unk_38;
+    u32 unk_3C;
+    u32 unk_40;
+    u32 unk_44;
+    u32 unk_48;
+    u32 unk_4C;
+    u32 unk_50;
+    u32 unk_54;
+} SfdMpvFrameInfo;
+
+typedef struct SfdMpvFrameEntry {
+    u32 state;
+    SfdMpvFrameInfo info;
+} SfdMpvFrameEntry;
+
+struct fn_12_269E4_Arg2 {
+    SfdMpvFrameInfo *unk_0;
 };
 
 
@@ -3588,36 +3618,34 @@ int fn_12_26B18(fn_12_26B18_MovieObject *movie, fn_12_26B18_MovieData **out) {
 
 void fn_12_269E4(struct fn_12_269E4_Arg0 *arg0, struct fn_12_269E4_Arg1 *arg1, struct fn_12_269E4_Arg2 *arg2) {
     u32 v1;
-    u32 v0;
-    u32 v2;
-    v0 = arg0->unk_1138[arg0->unk_1B3C].unk_28;
+    SfdMpvFrameEntry *entry;
+    entry = (SfdMpvFrameEntry *)arg0->unk_1138[arg0->unk_1B3C].unk_28;
     v1 = arg0->unk_1B30;
-    arg2->unk_0 = (v0 + 4);
-    *(u32 *)((u8 *)v0 + 0) = 1;
+    arg2->unk_0 = &entry->info;
+    entry->state = 1;
     *(u32 *)((u8 *)v1 + 112) = (u32)arg1;
-    *(u32 *)((u8 *)arg2->unk_0 + 0) = arg1->unk_28;
-    *(u32 *)((u8 *)arg2->unk_0 + 4) = arg1->unk_2C;
-    *(u32 *)((u8 *)arg2->unk_0 + 8) = arg1->unk_30;
-    *(u32 *)((u8 *)arg2->unk_0 + 12) = arg1->unk_34;
-    *(u32 *)((u8 *)arg2->unk_0 + 16) = arg1->unk_40;
-    *(u32 *)((u8 *)arg2->unk_0 + 20) = arg1->unk_8;
-    *(u32 *)((u8 *)arg2->unk_0 + 24) = arg1->unk_C;
-    *(u32 *)((u8 *)arg2->unk_0 + 28) = arg0->unk_38;
-    *(u32 *)((u8 *)arg2->unk_0 + 32) = arg1->unk_4;
-    *(u32 *)((u8 *)arg2->unk_0 + 36) = arg1->unk_10;
-    *(u32 *)((u8 *)arg2->unk_0 + 40) = arg1->unk_14;
-    *(u32 *)((u8 *)arg2->unk_0 + 44) = arg1->unk_18;
-    *(u32 *)((u8 *)arg2->unk_0 + 48) = arg1->unk_1C;
-    *(u32 *)((u8 *)arg2->unk_0 + 52) = arg1->unk_20;
-    *(u32 *)((u8 *)arg2->unk_0 + 56) = arg1->unk_24;
-    *(u32 *)((u8 *)arg2->unk_0 + 60) = arg1->unk_5C;
-    *(u32 *)((u8 *)arg2->unk_0 + 64) = arg1->unk_60;
-    *(u32 *)((u8 *)arg2->unk_0 + 68) = arg1->unk_64;
-    *(u32 *)((u8 *)arg2->unk_0 + 72) = arg1->unk_68;
-    *(u32 *)((u8 *)arg2->unk_0 + 76) = arg1->unk_6C;
-    *(u32 *)((u8 *)arg2->unk_0 + 80) = arg1->unk_70;
-    v2 = arg2->unk_0;
-    *(u32 *)((u8 *)v2 + 84) = arg1->unk_74;
+    arg2->unk_0->unk_0 = arg1->unk_28;
+    arg2->unk_0->unk_4 = arg1->unk_2C;
+    arg2->unk_0->unk_8 = arg1->unk_30;
+    arg2->unk_0->unk_C = arg1->unk_34;
+    arg2->unk_0->unk_10 = arg1->unk_40;
+    arg2->unk_0->unk_14 = arg1->unk_8;
+    arg2->unk_0->unk_18 = arg1->unk_C;
+    arg2->unk_0->unk_1C = arg0->unk_38;
+    arg2->unk_0->unk_20 = arg1->unk_4;
+    arg2->unk_0->unk_24 = arg1->unk_10;
+    arg2->unk_0->unk_28 = arg1->unk_14;
+    arg2->unk_0->unk_2C = arg1->unk_18;
+    arg2->unk_0->unk_30 = arg1->unk_1C;
+    arg2->unk_0->unk_34 = arg1->unk_20;
+    arg2->unk_0->unk_38 = arg1->unk_24;
+    arg2->unk_0->unk_3C = arg1->unk_5C;
+    arg2->unk_0->unk_40 = arg1->unk_60;
+    arg2->unk_0->unk_44 = arg1->unk_64;
+    arg2->unk_0->unk_48 = arg1->unk_68;
+    arg2->unk_0->unk_4C = arg1->unk_6C;
+    arg2->unk_0->unk_50 = arg1->unk_70;
+    arg2->unk_0->unk_54 = arg1->unk_74;
 }
 
 
