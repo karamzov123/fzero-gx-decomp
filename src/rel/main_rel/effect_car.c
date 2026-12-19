@@ -205,7 +205,7 @@ struct Fn1_714A8Car {
 };
 
 struct fn_1_7099C_Arg0 {
- u8 pad_0[0x18]; s16 unk_18; u8 pad_1A[0x1E]; u32 unk_38;
+ u8 pad_0[0x18]; s16 unk_18; u8 pad_1A[0x1E]; MachineState_6D7BC *unk_38;
  Vec3 pos; Vec3 vel; u8 pad_54[0x64]; u8 matrix[0x30];
 };
 
@@ -3343,7 +3343,7 @@ static void effect_car_stripped_6(f32 *f) {
 }
 void fn_1_7099C(struct fn_1_7099C_Arg0 *arg0, Vec3 *arg1, u32 arg2, f32 arg3, f32 arg4) {
  u8 count;
- u32 v0;
+ MachineState_6D7BC *v0;
  f32 speed, scale, spread, jitter;
  EffectObject loc_14;
  Vec3 loc_8;
@@ -3428,7 +3428,7 @@ void fn_1_7099C(struct fn_1_7099C_Arg0 *arg0, Vec3 *arg1, u32 arg2, f32 arg3, f3
   loc_14.drag=0.0003*(fn_1_584AC()/32767.0f);
   loc_14.drag_target=0.02+speed/1000.0f;
   loc_14.unk_AC=0x16c;
-  if(*(s8 *)(v0+0x475) != -1) fn_1_59078(&loc_14);
+  if(v0->unk_475 != -1) fn_1_59078(&loc_14);
   else fn_1_58F50(&loc_14);
   count--;
  }
