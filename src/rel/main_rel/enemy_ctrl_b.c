@@ -2946,6 +2946,12 @@ static inline f32 blink_scale_b(s32 n, f32 scale) {
 
 #define p3_s s
 
+typedef struct Fn1CDC8CUnk8 {
+    u8 pad_00[0xF8];
+    f32 unk_F8;         /* 0x0F8 */
+    f32 unk_FC;         /* 0x0FC */
+} Fn1CDC8CUnk8;
+
 void fn_1_CDC8C(void) {
     FontDrawPacket p1;
     FontDrawPacket p2;
@@ -3159,8 +3165,8 @@ void fn_1_CDC8C(void) {
             fn_1_52070(0xA0);
         }
         if (lbl_1_bss_84.unk_C != NULL && lbl_1_bss_84.unk_8 != NULL) {
-            v = *(f32 *)(lbl_1_bss_84.unk_8 + 0xFC) * lbl_1_bss_84.unk_C[4]
-                - *(f32 *)(lbl_1_bss_84.unk_8 + 0xF8);
+            Fn1CDC8CUnk8 *u8p = (Fn1CDC8CUnk8 *)lbl_1_bss_84.unk_8;
+            v = u8p->unk_FC * lbl_1_bss_84.unk_C[4] - u8p->unk_F8;
         }
         x0 = 105.0f;
         y0 = 24.0f;
