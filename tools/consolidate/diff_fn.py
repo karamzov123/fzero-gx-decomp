@@ -3,8 +3,10 @@
   diff_fn.py [--version VER]
       List every function with fuzzy_match_percent < 100 in build/<VER>/report.json.
 
+  diff_fn.py SYM [--limit N]
   diff_fn.py UNIT SYM [--limit N]
-      Run objdiff-cli in one-shot JSON mode for UNIT / SYM and print only differing
+      Run objdiff-cli in one-shot JSON mode for UNIT / SYM (resolving UNIT from
+      build/<VER>/report.json when omitted) and print only differing
       instructions (default --limit 40).
 """
 import argparse
@@ -70,17 +72,35 @@ def diff_symbol(unit: str, sym: str, limit: int) -> int:
     return 0
 
 
+def resolve_unit(version: str, sym: str) -> str | None:
+    report_path = pathlib.Path("build") / version / "report.json"
+    if not report_path.exists():
+        print(f"error: {report_path} not found", file=sys.stderr)
+        return None
+    data = json.loads(report_path.read_text())
+    for unit in data.get("units", []):
+        for fn in unit.get("functions", []):
+            if fn.get("name") == sym:
+                return unit["name"]
+    print(f"error: symbol {sym!r} not found in {report_path}", file=sys.stderr)
+    return None
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("unit", nargs="?", help="objdiff unit name (e.g. main_rel/rel/main_rel/rob)")
+    parser.add_argument("unit", nargs="?", help="objdiff unit name (or SYM alone to resolve from report.json)")
     parser.add_argument("symbol", nargs="?", help="function symbol name (e.g. fn_1_92554)")
     parser.add_argument("--version", default="GFZE01", help="build version for report.json (default: GFZE01)")
     parser.add_argument("--limit", type=int, default=40, help="max differing rows to print (default: 40)")
     args = parser.parse_args(argv)
     if args.unit is None and args.symbol is None:
         return list_mismatches(args.version)
-    if args.unit is None or args.symbol is None:
-        parser.error("provide both UNIT and SYM, or neither to list mismatches from report.json")
+    if args.symbol is None:
+        sym = args.unit
+        unit = resolve_unit(args.version, sym)
+        if unit is None:
+            return 1
+        return diff_symbol(unit, sym, args.limit)
     return diff_symbol(args.unit, args.symbol, args.limit)
 
 

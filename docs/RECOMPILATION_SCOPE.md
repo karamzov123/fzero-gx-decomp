@@ -65,7 +65,7 @@ distributing assets or binaries, changing retail behaviour, or completing other 
 4. **Platform boundary and portable C** (R4, R5): route hardware and intrinsic use through
    named SDK interfaces and headers; replace punning with typed pointers.
    Survey byte-offset views with `python3 tools/consolidate/views_census.py --top 30 --fields --skip state/r5_deferred.md`,
-   and diff mismatches with `python3 tools/consolidate/diff_fn.py [UNIT SYM]` (pipe `ninja` through `grep -v 'ambiguous use of local variable'` when `effect_car.c` warns).
+   and diff mismatches with `python3 tools/consolidate/diff_fn.py [SYM | UNIT SYM]` (pipe `ninja` through `grep -v -E 'ambiguous use of local variable|fmuls v|Warning:\s+\^+'` when `effect_car.c` warns).
 5. **Devices, natural C and naming** (R6, R7) continue alongside, using the measured tools.
 
 Every step keeps the 16-target hash gate, lint and the region builds green. Current counters:

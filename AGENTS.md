@@ -26,6 +26,7 @@ target hashes and `fzgx lint`, then independently confirm the remote branch SHA.
 Include only the requested changes and their dependent source and provenance.
 Keep this local policy and other fork-specific changes out of upstream PRs.
 `tools/pr_branch.sh BASE BRANCH COMMIT...` does all of this in a throwaway worktree.
+When basing on `upstream/main`, check `git rev-list --count upstream/main..origin/main` first so commits that depend on unmerged fork changes are excluded or rebased cleanly.
 
 This is a scoped exception to the publisher-only push restriction for the
 coordinating assistant's PR branches, not for matchers or integration tooling.
