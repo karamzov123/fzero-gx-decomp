@@ -600,68 +600,68 @@ void fn_1_15B544(void) {
 
 // Clears the high bit of each ranking entry flag.
 void fn_1_15B588(void) {
-    u8 *entry;
+    u32 **entry;
     s16 i;
     Obj_1_data_2A7E0_At3C *obj;
 
     obj = lbl_1_data_2A7E0.unk_3C;
-    entry = (u8 *)obj;
+    entry = (u32 **)&obj->unk_C4;
     i = 0;
     while (i < obj->unk_5E) {
-        u32 *value = *(u32 **)(entry + 0xc4);
+        u32 *value = *entry;
 
-        entry += 4;
+        entry++;
         i++;
         *value &= 0x7fffffff;
     }
 }
 
 void fn_1_15B5CC(void) {
-    u8 *entry;
+    u32 **entry;
     s16 i;
     Obj_1_data_2A7E0_At3C *obj;
 
     obj = lbl_1_data_2A7E0.unk_3C;
-    entry = (u8 *)obj;
+    entry = (u32 **)&obj->unk_74;
     i = 0;
     while (i < obj->unk_5D) {
-        u32 *value = *(u32 **)(entry + 0x74);
+        u32 *value = *entry;
 
-        entry += 4;
+        entry++;
         i++;
         *value &= 0x7fffffff;
     }
 }
 
 void fn_1_15B610(void) {
-    u8 *entry;
+    u32 **entry;
     s16 i;
     Obj_1_data_2A7E0_At3C *obj;
 
     obj = lbl_1_data_2A7E0.unk_3C;
-    entry = (u8 *)obj;
+    entry = (u32 **)&obj->unk_74;
     i = 0;
-    while (i < *((u8 *)obj + 0x5d)) {
-        u32 *value = *(u32 **)(entry + 0x74);
+    while (i < obj->unk_5D) {
+        u32 *value = *entry;
 
-        entry += 4;
+        entry++;
         i++;
         *value |= 0x80000000u;
     }
 }
 
 void fn_1_15B654(void) {
-    u8 *entry;
+    u32 **entry;
     s16 i;
     Obj_1_data_2A7E0_At3C *obj;
 
     obj = lbl_1_data_2A7E0.unk_3C;
-    entry = (u8 *)obj;
+    entry = (u32 **)&obj->unk_60;
     i = 0;
     while (i < obj->unk_5C) {
-        u32 *value = *(u32 **)(entry + 0x60);
+        u32 *value = *entry;
 
-        entry += 4;
+        entry++;
         i++;
         *value |= 0x80000000u;
     }
