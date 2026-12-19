@@ -6118,10 +6118,15 @@ static inline char *lookup(PartEntry *tbl, u32 n, u32 kind, u32 idx) {
 
 /* Hooks a slot up to animation entry ID; slot 0 also retargets the car node. */
 
+typedef struct {
+    u8 pad0[0xA];
+    u16 field_A;
+} EventNodeTarget;
+
 #define APPLY(S, ID, F) \
     do { \
         if (S == &car->slots[0]) { \
-            EventNode *node = car->node; s32 value; void *target; \
+            EventNode *node = car->node; s32 value; EventNodeTarget *target; \
             fn_1_95158((void *)car); \
             if (node != 0) { \
                 value = fn_1_97174((void *)node, (void *)0, ((void *)fn_1_41418((void *)((S)->data->field_24), (ID) & 0xffff))); \
@@ -6130,11 +6135,11 @@ static inline char *lookup(PartEntry *tbl, u32 n, u32 kind, u32 idx) {
                 } \
                 node->field_12 = 0; \
                 if ((s32)node->field_26 > 0) { \
-                    target = node->field_28; \
+                    target = (EventNodeTarget *)node->field_28; \
                 } else { \
-                    target = ((u8 *)node->field_34 + -node->field_4c * 0xc); \
+                    target = (EventNodeTarget *)((u8 *)node->field_34 + -node->field_4c * 0xc); \
                 } \
-                *(u16 *)((u8 *)target + 0xa) = (u16)value; \
+                target->field_A = (u16)value; \
             } \
             fn_1_93734((void *)car, (void *)(((void *)fn_1_41418((void *)((S)->strs), (ID) & 0xffff)))); \
         } \
@@ -6250,7 +6255,7 @@ void fn_1_93734(CarObject_93734 *car, void *name) {
 #define APPLY(S, ID, F) \
     do { \
         if (S == &car->slots[0]) { \
-            EventNode *node = car->node; s32 value; void *target; \
+            EventNode *node = car->node; s32 value; EventNodeTarget *target; \
             fn_1_95158((void *)car); \
             if (node != 0) { \
                 value = fn_1_97174((void *)node, (void *)0, ((void *)fn_1_41418((void *)((S)->data->field_24), (ID) & 0xffff))); \
@@ -6259,11 +6264,11 @@ void fn_1_93734(CarObject_93734 *car, void *name) {
                 } \
                 node->field_12 = 0; \
                 if ((s32)node->field_26 > 0) { \
-                    target = node->field_28; \
+                    target = (EventNodeTarget *)node->field_28; \
                 } else { \
-                    target = ((u8 *)node->field_34 + -node->field_4c * 0xc); \
+                    target = (EventNodeTarget *)((u8 *)node->field_34 + -node->field_4c * 0xc); \
                 } \
-                *(u16 *)((u8 *)target + 0xa) = (u16)value; \
+                target->field_A = (u16)value; \
             } \
             fn_1_93734((void *)car, (void *)(((void *)fn_1_41418((void *)((S)->strs), (ID) & 0xffff)))); \
         } \
@@ -7196,7 +7201,15 @@ u16 fn_1_96BC0(void *arg, void *arg1) {
 const f32 lbl_1_rodata_4014 = -1.0f;
 #include "dolphin/GXVert.h"
 
+typedef struct {
+    u8 pad_00[0xA8];
+    f32 x;
+    u8 pad_AC[0x4];
+    f32 z;
+} RobGridArg;
+
 void fn_1_96C40(void *arg0) {
+    RobGridArg *arg = (RobGridArg *)arg0;
     GXColor colA = {0x40, 0x40, 0x60, 0x80};
     GXColor colB = {0x00, 0x00, 0x00, 0x00};
     s32 pass;
@@ -7213,8 +7226,8 @@ void fn_1_96C40(void *arg0) {
 
     lbl_8006DCA4();
     GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
-    cx = (s32)*(f32 *)((u8 *)arg0 + 0xA8);
-    cz = (s32)*(f32 *)((u8 *)arg0 + 0xB0);
+    cx = (s32)arg->x;
+    cz = (s32)arg->z;
     fn_800724C8();
     fn_8007245C(0x2200);
     fn_80074788(1);
