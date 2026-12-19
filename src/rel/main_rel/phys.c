@@ -539,7 +539,7 @@ void fn_1_DD4DC(PhysObj *obj) {
 #include "game/vec3.h"
 
 
-#define FLAGS (*(u64 *)((u8 *)arg0 + 0x138))
+#define FLAGS (arg0->unk_138)
 #define F(off) (*(f32 *)((u8 *)arg0 + (off)))
 #define S(off) (*(s16 *)((u8 *)arg0 + (off)))
 #define MAX(a,b) ((a) > (b) ? (a) : (b))
@@ -1691,6 +1691,11 @@ static inline void slide(PhysObj *obj, Vec3 *dir, f32 radius) {
     psvec_scale(&obj->unk_6C, 1.0f - obj->unk_20, &obj->unk_6C);
 }
 
+typedef struct E07B8Info {
+    u8 pad_0[0x118];
+    u32 unk_118;
+} E07B8Info;
+
 s32 fn_1_E07B8(PhysObj *obj) {
     Vec3 cur;
     Vec3 prev;
@@ -1701,7 +1706,7 @@ s32 fn_1_E07B8(PhysObj *obj) {
     f32 t;
     f32 sc;
     f32 scale;
-    void *p;
+    E07B8Info *p;
     s32 ret;
     s16 r;
     u32 now;
@@ -1719,7 +1724,7 @@ s32 fn_1_E07B8(PhysObj *obj) {
     psvec_scale(&ofs, -sc, &ofs);
     psvec_add(&cur, &ofs, &cur);
     psvec_add(&prev, &ofs, &prev);
-    p = ((void *)fn_1_14F04());
+    p = (E07B8Info *)fn_1_14F04();
     obj->unk_100[0] = fn_1_20A5C( (Vec3 *)(&cur), &info);
     obj->unk_100[1] = obj->unk_100[2] = obj->unk_100[3] = obj->unk_100[0];
     switch (obj->unk_C) {
@@ -1751,7 +1756,7 @@ s32 fn_1_E07B8(PhysObj *obj) {
         if (obj->unk_100[0] >= 0 &&
             fn_1_15578(&cur, &prev, &t, &hit, 5, &obj->unk_100[0],
                        ((Entry *)lbl_1_bss_3BE0->unk_C)[obj->unk_100[0]].unk_0, 0, 0, 0) != 0) {
-            if ((*(u32 *)((u8 *)p + 0x118) & 4) != 0) {
+            if ((p->unk_118 & 4) != 0) {
                 slide(obj, (Vec3 *)&hit, 0.05000000074505806f * obj->unk_18);
             }
             ret = 1;
@@ -2179,6 +2184,8 @@ u32 unk_225C;
 u32 unk_2260;
 u8 pad_2264[0x4C0];
 u32 unk_2724;
+u8 pad_2728[0xD63C];
+u32 unk_FD64;
 } fn_1_E1E9C_Obj_1_data_2A7E0_At3C;
 typedef struct {
 s16 unk_0;
@@ -2320,7 +2327,7 @@ break;
 case 6:
 switch (obj->unk_A) {
 case 5:
-result = (s16)*(u32 *)((u8 *)state + 0xFD64);
+result = (s16)state->unk_FD64;
 break;
 default:
 result = -1;
@@ -2821,7 +2828,7 @@ static const f32 lbl_1_rodata_6970[9] = {-3.0f, 3.0f, -3.0f, 3.0f, 10.0f, 0.5f, 
 static inline void phys_init_each_object(void) {
     s16 j;
     s16 n;
-    void *p;
+    E07B8Info *p;
     s16 i;
     for (i = 0; i < 6; i++) {
         n = fn_1_E5430(i);
@@ -2833,16 +2840,21 @@ static inline void phys_init_each_object(void) {
 }
 
 /* course header +0xA4/+0xA8: the miscellaneous trigger list (0x24 each); counts the entries whose +0x20 top bit is set */
+typedef struct MiscTrigger {
+    u8 pad_0[0x20];
+    u32 unk_20;
+} MiscTrigger;
+
 static inline void fn_1_E3324_count_flagged_misc_triggers(void) {
     s16 i;
-    u8 *trigger;
+    MiscTrigger *trigger;
     s16 n;
 
     n = lbl_1_bss_3BE0->unk_A4;
     lbl_1_bss_7AEB4 = i = 0;
-    trigger = (u8 *)lbl_1_bss_3BE0->unk_A8;
-    for (; i < n; i++, trigger += 0x24) {
-        if (*(u32 *)(trigger + 0x20) & 0x80000000) {
+    trigger = (MiscTrigger *)lbl_1_bss_3BE0->unk_A8;
+    for (; i < n; i++, trigger++) {
+        if (trigger->unk_20 & 0x80000000) {
             lbl_1_bss_7AEB4++;
         }
     }
@@ -2871,7 +2883,7 @@ static inline s32 fn_1_E3324_count_story_triggers(void) {
 
 void fn_1_E3324(void) {
     s16 n;
-    void *p;
+    E07B8Info *p;
     s16 i;
     struct { u8 *value; } name;
     s16 j;
@@ -2977,7 +2989,7 @@ void fn_1_E35F0(void) {
 void fn_1_E3778(void) {
     s16 n;
     struct { u8 *value; } name;
-    void *p;
+    E07B8Info *p;
     s16 i;
     s16 j;
 
@@ -3607,12 +3619,12 @@ s16 fn_1_E5568(s16 id) {
 
 /* fzgx-tu: fn_1_E5724 */
 s16 fn_1_E5724(void *base) {
-    return *(s16 *)((char *)base + 0x8);
+    return ((PhysObj *)base)->unk_8;
 }
 
 /* fzgx-tu: fn_1_E572C */
 s16 fn_1_E572C(void *base) {
-    return *(s16 *)((char *)base + 0xA);
+    return ((PhysObj *)base)->unk_A;
 }
 
 /* fzgx-tu: fn_1_E5734 */
@@ -3640,7 +3652,7 @@ u8 *fn_1_E5750(u8 *self) {
 
 /* fzgx-tu: fn_1_E5758 */
 f32 fn_1_E5758(u8 *self) {
-    return *(f32 *)(self + 0x50);
+    return ((PhysObj *)self)->unk_50;
 }
 
 /* fzgx-tu: fn_1_E5760 */
@@ -3665,17 +3677,17 @@ s32 fn_1_E5770(struct fn_1_E5770_Arg0 *arg0, u32 arg1, u64 mask) {
 
 /* fzgx-tu: fn_1_E57A4 */
 f32 fn_1_E57A4(void *base) {
-    return *(f32 *)((char *)base + 0x18);
+    return ((PhysObj *)base)->unk_18;
 }
 
 /* fzgx-tu: fn_1_E57AC */
 f32 fn_1_E57AC(void *base) {
-    return *(f32 *)((char *)base + 0x1c);
+    return ((PhysObj *)base)->unk_1C;
 }
 
 /* fzgx-tu: fn_1_E57B4 */
 f32 fn_1_E57B4(void *base) {
-    return *(f32 *)((char *)base + 0x20);
+    return ((PhysObj *)base)->unk_20;
 }
 
 /* fzgx-tu: fn_1_E57BC */
