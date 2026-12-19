@@ -3592,7 +3592,7 @@ void fn_1_A4268(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
     v14 = fn_1_86254( (int)(void *)(arg0));
     if (v12 != 0) {
         if (fn_1_8652C(arg0) > 5.0f && fn_1_3F864() != 0 && (arg1 & 0x880) == 0 && (arg1 & 0x2) != 0) {
-            v15 = ((CarBody *)v14)->unk_180;
+            v15 = *(f32 *)((u8 *)v14 + 384);
             if (v15 < 0.0f) {
                 v1 = 30.0f - (f32)(-0.600000024f * v15);
             } else {

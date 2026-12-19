@@ -381,19 +381,9 @@ typedef struct DB53CGroup {
     DB53CItem items[1];
 } DB53CGroup;
 
-typedef struct DB53CEntryData {
-    u8 pad_0[0x38];
-    u32 flags;
-} DB53CEntryData;
-
-typedef struct DB53CCam {
-    u8 pad_0[0xB8];
-    s32 idx;
-} DB53CCam;
-
 typedef struct DB53CEntry {
     u8 pad_0[0x8];
-    DB53CEntryData *data;
+    u8 *data;
 } DB53CEntry;
 
 typedef struct DB53CTable {
@@ -449,7 +439,7 @@ void fn_1_DB53C(void *arg0, f32 arg1) {
         return;
     }
 
-    ctx = ((BgSanAllocation *)arg0)->unk_08;
+    ctx = *(void **)((u8 *)arg0 + 8);
     group = (DB53CGroup *)lbl_1_data_2A7E0.unk_3C;
     item = group->items;
     tex = ((DB53CTexHolder *)lbl_1_bss_38458->entries[EFFECT_MODEL_56].model)->tex;
@@ -503,7 +493,7 @@ void fn_1_DB53C(void *arg0, f32 arg1) {
         lbl_1_data_3DC70 = mode;
 
         if (mode >= 0) {
-            DB53CCam *cam;
+            u8 *cam;
 
             fn_1_862D4(mode, &pos);
             if (fn_1_864E8(mode) & 0x800) {
@@ -518,13 +508,13 @@ void fn_1_DB53C(void *arg0, f32 arg1) {
                 lbl_1_bss_7ADB8[fn_1_5910()] = pos;
             }
             flags = fn_1_1FC98(&pos, -1);
-            cam = (DB53CCam *)fn_1_8627C(mode);
+            cam = fn_1_8627C(mode);
             if (cam != NULL) {
-                s32 idx = cam->idx;
+                s32 idx = *(s32 *)(cam + 0xB8);
                 if (idx >= 0) {
-                    DB53CEntryData *data = ((DB53CGlobal3BE0 *)&lbl_1_bss_3BE0)->table->entries[idx].data;
+                    u8 *data = ((DB53CGlobal3BE0 *)&lbl_1_bss_3BE0)->table->entries[idx].data;
                     if (data != NULL) {
-                        flags |= data->flags;
+                        flags |= *(u32 *)(data + 0x38);
                     }
                 }
             }
@@ -571,8 +561,6 @@ typedef struct Sig_fn_1_DB9B0_DB53CObj {
     u32 mask;
     u8 pad_8[0x4];
     Sig_fn_1_DB9B0_DB53CVec pos;
-    u8 pad_18[0x8];
-    f32 scale;
 } Sig_fn_1_DB9B0_DB53CObj;
 
 typedef struct DB9B0Point { Vec3 pos; f32 t; } DB9B0Point;
@@ -635,7 +623,7 @@ void fn_1_DB9B0(void *arg0) {
                     0.0 != loc_68.z) {
                     lbl_8006D5F0(&loc_68, &loc_74, 0.5f);
                 }
-                psvec_scale(&loc_74, ((2.5 * v1->scale) * (1.0 + v20)), &loc_5C);
+                psvec_scale(&loc_74, ((2.5 * *(f32 *)((u8 *)v1 + 32)) * (1.0 + v20)), &loc_5C);
                 v33 = PPC_FABS(lbl_8006D188(lbl_8006D46C(lbl_8006D534(&loc_8C, &loc_80))));
                 alpha = (v33 * (255.0f * lbl_8006D188((32768.0f * v20))));
                 if (*(s32 *)((u8 *)arg0 + 16) < 248) {
@@ -674,11 +662,11 @@ void fn_1_DB9B0(void *arg0) {
                     0.0 != loc_20.z) {
                     lbl_8006D5F0(&loc_20, &loc_2C, 0.5f);
                 }
-                psvec_scale(&loc_2C, ((2.5 * v1->scale) * (1.0 + v49)), &loc_14);
+                psvec_scale(&loc_2C, ((2.5 * *(f32 *)((u8 *)v1 + 32)) * (1.0 + v49)), &loc_14);
                 v62 = PPC_FABS(lbl_8006D188(lbl_8006D46C(lbl_8006D534(&loc_44, &loc_38))));
                 v63 = (v62 * (255.0f * lbl_8006D188((32768.0f * v49))));
-                if (self->count < 248) {
-                    v63 = ((u8)v63 * ((self->count - 128) / 120.0f));
+                if (*(s32 *)((u8 *)arg0 + 16) < 248) {
+                    v63 = ((u8)v63 * ((*(s32 *)((u8 *)arg0 + 16) - 128) / 120.0f));
                 }
                 {
                     f32 baseX = v52->pos.x;
