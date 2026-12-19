@@ -166,7 +166,9 @@ typedef struct {
 
 /* fn_1_7F3AC */
 typedef struct {
-    u8 pad0[0x24];
+    u8 pad0[0x2];
+    u16 field_2;
+    u8 pad4[0x20];
     void *field_24;
 } EventData;
 
@@ -6696,7 +6698,7 @@ void fn_1_95950(void *arg0) {
             fn_1_4247C(v3, (u8 *)v3 + 0x70, car->slots[2].skeleton);
             fn_1_426AC((Sig_fn_1_426AC_Fn1426ACObject *)car->slots[2].data, lbl_1_data_26CC8);
             v3 = car->slots[2].data;
-            *(u16 *)((u8 *)v3 + 2) |= 2;
+            v3->field_2 |= 2;
         }
     }
     v9 = v1 & ~0x3fffffffU;
