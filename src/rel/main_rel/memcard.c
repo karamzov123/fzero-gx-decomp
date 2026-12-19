@@ -410,7 +410,10 @@ typedef struct {
 
 /* fn_1_AB478 */
 typedef struct {
-    u8 pad_0x24[0x24];
+    u8 pad_0x00[0x8];
+    s16 field_0x8;
+    s16 field_0xa;
+    u8 pad_0x0c[0x18];
     fn_1_AB61C_MemcardState *state;
     u8 pad_0x2a[0x2];
     u8 field_0x2a;
@@ -604,11 +607,18 @@ typedef struct Fn1ABE14Arg {
 
 /* fn_1_ABE88 */
 typedef struct {
+    u8 pad_00[0x44];
+    s32 offset_0x44;
+    s32 size_0x48;
+} Fn1ABF44Table;
+
+/* fn_1_ABE88 */
+typedef struct {
     u8 pad_00[0x2];
     u16 field_0x2;
     s32 field_0x4;
     u8 pad_08[0x84];
-    void *field_0x8c;
+    Fn1ABF44Table *field_0x8c;
     s32 field_0x90;
     s32 field_0x94;
     u8 field_0x98[0x10];
@@ -4138,8 +4148,8 @@ void fn_1_AB5CC(fn_1_AB5CC_ArgStruct *arg) {
 void fn_1_AB61C(fn_1_AB61C_MemcardArg *arg) {
     fn_1_AB61C_MemcardState *state = arg->state;
     state->field_0x1 = 1;
-    *(s16 *)((u8 *)arg + 0x8) = -1;
-    *(s16 *)((u8 *)arg + 0xa) = -1;
+    arg->field_0x8 = -1;
+    arg->field_0xa = -1;
     arg->field_0x2a = arg->field_0x2a & 0xFE;
 #if VERSION != VERSION_JPN
     arg->field_0x2a = 0;
@@ -4427,12 +4437,10 @@ void fn_1_ABF44(Fn1ABF44Object *arg) {
     arg->value_0x30 = CARDGetXferredBytes(arg->id);
     arg->value_0x38 = 0.0f;
     arg->flags_0x2a |= 2;
-    size = arg->state->field_0x94 +
-        *(s32 *)((u8 *)arg->state->field_0x8c + 0x44);
-    aligned = (*(s32 *)((u8 *)arg->state->field_0x8c + 0x48) + 0x1fff) &
-        ~0x1fff;
+    size = arg->state->field_0x94 + arg->state->field_0x8c->offset_0x44;
+    aligned = (arg->state->field_0x8c->size_0x48 + 0x1fff) & ~0x1fff;
     CARDWriteAsync((CARDFileInfo *)arg->data_0x10, (const void *)size, aligned,
-                *(s32 *)((u8 *)arg->state->field_0x8c + 0x44), 0);
+                arg->state->field_0x8c->offset_0x44, 0);
 }
 
 void fn_1_AC000(Fn1AC000Target *target) {
@@ -6873,12 +6881,32 @@ void fn_1_AECCC(MemcardObj *arg0) {
 }
 
 
+typedef struct Fn1B03A8Src {
+    u8 pad_00[0xC];
+    u32 field_0xC;
+} Fn1B03A8Src;
+
+typedef struct Fn1B03A8Child {
+    u8 pad_00[0x8];
+    u32 flags_0x8;
+    u8 pad_0C[0x84];
+    u32 field_0x90;
+} Fn1B03A8Child;
+
+typedef struct Fn1B03A8Obj {
+    u8 pad_00[0x3];
+    u8 submodeReq;
+    u8 pad_04[0x20];
+    Fn1B03A8Child *child;
+} Fn1B03A8Obj;
+
 void fn_1_B03A8(void *arg0, void *arg1) {
-    void *child = *(void **)((u8 *)arg1 + 0x24);
-    if ((*(u32 *)((u8 *)child + 0x8) & 0x20) == 0) {
-        *(u32 *)((u8 *)child + 0x90) = *(u32 *)((u8 *)arg0 + 0xc);
+    Fn1B03A8Obj *obj = (Fn1B03A8Obj *)arg1;
+    Fn1B03A8Child *child = obj->child;
+    if ((child->flags_0x8 & 0x20) == 0) {
+        child->field_0x90 = ((Fn1B03A8Src *)arg0)->field_0xC;
     }
-    *(u8 *)((u8 *)arg1 + 0x3) = 0x3;
+    obj->submodeReq = 0x3;
 }
 
 void fn_1_B03CC(B03CC_State *arg0) {
