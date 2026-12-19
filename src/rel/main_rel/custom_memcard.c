@@ -288,7 +288,7 @@ void fn_1_1314A4(void) {
 }
 
 void fn_1_131558(void) {
-    u8 request[0x24];
+    MemcardRequest request;
 
     if (s_cm_list_ptr == 0) {
         OSPanic("custom_memcard.c", 0x197, "ERROR: list_data_pointer is NULL\n");
@@ -298,10 +298,10 @@ void fn_1_131558(void) {
         lbl_1_bss_8CA40 = -1;
     } else {
         fn_80008BEC(s_cm_entries, 0, 0x1800);
-        fn_80008BEC(request, 0, 0x24);
-        request[0] = 3;
-        *(void **)(request + 0x0C) = s_cm_entries;
-        fn_1_AA6D8(4, s_cm_slot, request);
+        fn_80008BEC(&request, 0, 0x24);
+        request.unk_0 = 3;
+        request.unk_C = (u32)s_cm_entries;
+        fn_1_AA6D8(4, s_cm_slot, &request);
         lbl_1_bss_8CA44 = 7;
     }
 }
