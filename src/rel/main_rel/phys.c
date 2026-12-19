@@ -3754,15 +3754,24 @@ void fn_1_E5840(void *base, const void *value) {
 
 /* fzgx-tu: fn_1_E5884 */
 // Resets the object's three-component value or copies a replacement into it.
+typedef struct Fn1E5884Obj {
+    u8 pad_000[0xF4];
+    f32 x;
+    f32 y;
+    f32 z;
+} Fn1E5884Obj;
+
 void fn_1_E5884(void *base, void *value) {
+    Fn1E5884Obj *obj = (Fn1E5884Obj *)base;
+
     if (value == 0) {
         f32 reset_value = 1.0f;
 
-        *(f32 *)((char *)base + 0xfc) = reset_value;
-        *(f32 *)((char *)base + 0xf8) = reset_value;
-        *(f32 *)((char *)base + 0xf4) = reset_value;
+        obj->z = reset_value;
+        obj->y = reset_value;
+        obj->x = reset_value;
     } else {
-        fn_80008BA8((char *)base + 0xf4, value, 0xc);
+        fn_80008BA8(&obj->x, value, 0xc);
     }
 }
 
