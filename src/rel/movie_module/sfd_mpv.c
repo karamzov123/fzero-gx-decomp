@@ -3617,13 +3617,16 @@ int fn_12_26B18(fn_12_26B18_MovieObject *movie, fn_12_26B18_MovieData **out) {
 
 
 void fn_12_269E4(struct fn_12_269E4_Arg0 *arg0, struct fn_12_269E4_Arg1 *arg1, struct fn_12_269E4_Arg2 *arg2) {
-    u32 v1;
+    struct {
+        u8 pad_0[0x70];
+        u32 unk_70;
+    } *v1;
     SfdMpvFrameEntry *entry;
     entry = (SfdMpvFrameEntry *)arg0->unk_1138[arg0->unk_1B3C].unk_28;
-    v1 = arg0->unk_1B30;
+    v1 = (void *)arg0->unk_1B30;
     arg2->unk_0 = &entry->info;
     entry->state = 1;
-    *(u32 *)((u8 *)v1 + 112) = (u32)arg1;
+    v1->unk_70 = (u32)arg1;
     arg2->unk_0->unk_0 = arg1->unk_28;
     arg2->unk_0->unk_4 = arg1->unk_2C;
     arg2->unk_0->unk_8 = arg1->unk_30;
