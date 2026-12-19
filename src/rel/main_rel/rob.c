@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/av_model.h"
 #include "layout_check.h"
 #include "game/name_tables.h"
 #include "rel/main_rel/load_api.h"
@@ -27,14 +28,6 @@
 
 
 /* fn_1_7EB8C */
-typedef struct CarModel {
-    u8 pad_0[8];
-    Vec3 center;
-    f32 radius;
-    u16 ntex;
-} CarModel;
-
-/* fn_1_7EB8C */
 typedef struct CarModelEntry {
     u32 unk_0;
     char *name;
@@ -43,13 +36,13 @@ typedef struct CarModelEntry {
 /* fn_1_7EB8C */
 typedef struct CarModelInfo {
     s32 count;
-    CarModel *model;
+    AvModel *model;
     CarModelEntry *entries;
 } CarModelInfo;
 
 /* fn_1_7EB8C */
 typedef struct CarLod {
-    CarModel **models;
+    AvModel **models;
     CarModelInfo *info;
     u32 unk_8;
 } CarLod;
@@ -2336,25 +2329,8 @@ typedef struct {
 } Part92554;
 
 /* fn_1_92554 */
-typedef struct {
-    u32 unk_0;
-    u8 pad_4[0xC];
-    u32 unk_10;
-    u8 pad_14[0xC];
-} Item92554;
 
 /* fn_1_92554 */
-typedef struct {
-    u8 pad_0[0x4];
-    u32 unk_4;
-    Vec3 unk_8;
-    f32 unk_14;
-    u16 unk_18;
-    u8 pad_1A[0x4];
-    u8 unk_1E;
-    u8 pad_1F[0x21];
-    Item92554 unk_40[1];
-} Node92554;
 
 /* fn_1_92554 */
 typedef struct {
@@ -3002,8 +2978,8 @@ extern void fn_1_43058(Fn8F62CModel *model, u32 arg1, u32 arg2, f32 value);
 extern void fn_1_43120(void *object, u32 index, Vec3 *vector);
 extern void *fn_1_5448C(void *);
 extern s32 fn_1_548EC(void *arg0);
-extern void fn_1_557C4(Node92554 *);
-extern void fn_1_55924(Node92554 *, s32);
+extern void fn_1_557C4(AvModel *);
+extern void fn_1_55924(AvModel *, s32);
 extern void fn_1_56018(s32);
 extern void fn_1_560F0(s32, void *);
 extern void fn_1_5616C(s32 value, f32 value1, f32 value2);
@@ -3027,7 +3003,7 @@ extern u32 fn_80071718(u32);
 extern void fn_800725DC(GXColor *);
 extern void fn_80072614(GXColor *);
 extern u32 *fn_80077A18(void);
-extern void fn_80077A20(Node92554 *, s32);
+extern void fn_80077A20(AvModel *, s32);
 #include "game/pad_state.h"
 extern void lbl_8006D7B0(void);
 extern void lbl_8006E2C0(Vec3 *, f32, f32, f32);
@@ -5676,14 +5652,14 @@ static inline void fn_1_92554_place(Car92554 *car) {
     lbl_8006E14C(car->unk_B8);
 }
 
-static inline void fn_1_92554_items(Node92554 *node, Car92554 *car) {
-    Item92554 *item;
+static inline void fn_1_92554_items(AvModel *node, Car92554 *car) {
+    AvTexture *item;
     u32 e;
     f32 t;
 
-    for (e = 0, item = node->unk_40; e < node->unk_18; item++, e++) {
-        if (item->unk_0 & 0x20000) {
-            u16 w = item->unk_10;
+    for (e = 0, item = (AvTexture *)(node + 1); e < node->textureCount; item++, e++) {
+        if (item->flags & 0x20000) {
+            u16 w = item->blend;
             u32 m = (w >> 8) & 3;
 
             t = (car->unk_4BC[m] % 1000) / 1000.0f;
@@ -5713,7 +5689,7 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
     s32 n;
     void *nodes;
     Part92554 *part;
-    Node92554 *node;
+    AvModel *node;
     Model92554 *model;
     Model92554 *a;
     Model92554 *b;
@@ -5726,7 +5702,7 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
     u8 flag;
     f32 zero;
     f32 t;
-    Node92554 *node2;
+    AvModel *node2;
     void *nodes2;
     char buf[0x100];
     char buf2[0x100];
@@ -5779,9 +5755,9 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
             strncpy(buf2, part->unk_4, strlen(part->unk_4) - 2);
             active = 0;
             buf2[strlen(part->unk_4) - 2] = active;
-            node = ((Node92554 *)fn_80071268(nodes, (void *)buf2));
+            node = ((AvModel *)fn_80071268(nodes, (void *)buf2));
         } else {
-            node = ((Node92554 *)fn_80071268(nodes, (void *)part->unk_4));
+            node = ((AvModel *)fn_80071268(nodes, (void *)part->unk_4));
         }
         if (node == NULL) {
             continue;
@@ -5794,7 +5770,7 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
         } else {
             lbl_8006DFC4(car->unk_148[0].unk_8->unk_8 + part->unk_2 * 0x18C + 0x88);
         }
-        if (fn_1_54E34((void *)&node->unk_8, node->unk_14) != 0 || active != 0) {
+        if (fn_1_54E34(&node->center, node->radius) != 0 || active != 0) {
             active = 1;
         } else {
             active = 0;
@@ -5816,7 +5792,7 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
             mathutil_mtxA_rotate_z(-0x8000);
             mathutil_mtxA_rotate_y(0x560B);
             mathutil_mtxA_rotate_x(0x8000);
-        } else if ((node->unk_4 & 0xC) && part->unk_8 != NULL) {
+        } else if ((node->flags & 0xC) && part->unk_8 != NULL) {
             if (((char *)strstr((void *)part->unk_4, (void *)lbl_1_data_22A1C)) != NULL ||
                 ((char *)strstr((void *)part->unk_4, (void *)lbl_1_data_24EF0)) != NULL) {
                 model = car->unk_148[0].unk_8;
@@ -5850,7 +5826,7 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
                 a = NULL;
                 b = NULL;
             }
-            for (k = 0, o = out; k < node->unk_1E; k++, o++) {
+            for (k = 0, o = out; k < node->matrixCount; k++, o++) {
                 if (a != NULL && model == car->unk_148[3].unk_8 && part->unk_8[k] >= 1 && part->unk_8[k] <= 18) {
                     p = a->unk_8 + part->unk_8[k] * 0x18C;
                 } else if (b != NULL && model == car->unk_148[3].unk_8 && part->unk_8[k] >= 28 &&
@@ -5861,7 +5837,7 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
                 }
                 *o = (u32)(p + 0x88);
             }
-        } else if (node->unk_4 & 0xC) {
+        } else if (node->flags & 0xC) {
             fn_80077A20(node, 0);
         }
         if (((char *)strstr((void *)part->unk_4, (void *)lbl_1_data_22A3C)) != NULL) {
@@ -5898,23 +5874,23 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
         if (strncmp(((char *)fn_1_41418((void *)car->unk_148[0].unk_C, car->unk_148[0].unk_0)), "INT_14", 6) == 0) {
             n = car->unk_148[0].unk_8->unk_4C;
             if (n >= 0 && n < 72) {
-                node2 = ((Node92554 *)fn_80071268(car->unk_E4[car->unk_8C], (void *)("GUSTER_HELMET")));
+                node2 = ((AvModel *)fn_80071268(car->unk_E4[car->unk_8C], (void *)("GUSTER_HELMET")));
             } else if (n >= 72 && n < 164) {
-                node2 = ((Node92554 *)fn_80071268(car->unk_E4[car->unk_8C], (void *)("GUSTER_MOHI")));
+                node2 = ((AvModel *)fn_80071268(car->unk_E4[car->unk_8C], (void *)("GUSTER_MOHI")));
                 flag = 0;
             } else if (n >= 164 && n < 234) {
-                node2 = ((Node92554 *)fn_80071268(car->unk_E4[car->unk_8C], (void *)("GUSTER_AFRO")));
+                node2 = ((AvModel *)fn_80071268(car->unk_E4[car->unk_8C], (void *)("GUSTER_AFRO")));
                 flag = 0;
             } else if (n >= 234 && n < 330) {
                 node2 = NULL;
             } else if (n >= 330 && n < 460) {
-                node2 = ((Node92554 *)fn_80071268(car->unk_E4[car->unk_8C], (void *)("GUSTER_HELMET")));
+                node2 = ((AvModel *)fn_80071268(car->unk_E4[car->unk_8C], (void *)("GUSTER_HELMET")));
             } else {
-                node2 = ((Node92554 *)fn_80071268(car->unk_E4[car->unk_8C], (void *)("GUSTER_MOHI_D")));
+                node2 = ((AvModel *)fn_80071268(car->unk_E4[car->unk_8C], (void *)("GUSTER_MOHI_D")));
                 flag = 0;
             }
         } else {
-            node2 = ((Node92554 *)fn_80071268(car->unk_E4[car->unk_8C], (void *)("GUSTER_HELMET")));
+            node2 = ((AvModel *)fn_80071268(car->unk_E4[car->unk_8C], (void *)("GUSTER_HELMET")));
         }
         if (node2 != NULL) {
             base = car->unk_148[0].unk_8->unk_8;
@@ -5925,7 +5901,7 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
             mathutil_mtxA_rotate_y(0);
             mathutil_mtxA_rotate_x(0);
             fn_80072558();
-            n = fn_1_548EC(fn_1_5448C((void *)&node2->unk_8));
+            n = fn_1_548EC(fn_1_5448C(&node2->center));
             if (flag) {
                 fn_1_556B8((void *)node2);
             } else {
@@ -5936,7 +5912,7 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
     if (car->unk_88 == 35 && car->unk_8C == 0 &&
         strncmp(((char *)fn_1_41418((void *)car->unk_148[0].unk_C, car->unk_148[0].unk_0)), "INT_15", 6) == 0) {
         n = car->unk_148[0].unk_8->unk_4C;
-        node2 = ((Node92554 *)fn_80071268(car->unk_E4[car->unk_8C], (void *)("GOROH_FIGURE")));
+        node2 = ((AvModel *)fn_80071268(car->unk_E4[car->unk_8C], (void *)("GOROH_FIGURE")));
         if (node2 != NULL && n >= 86 && n <= 357) {
             base = car->unk_148[0].unk_8->unk_8;
             fn_1_92554_place(car);
@@ -5973,7 +5949,7 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
                 t = v.z - *prev;
                 *prev = v.z;
                 lbl_1_bss_6E988 -= (s16)(65535.0f * t);
-                fn_1_556B8((void *)(((Node92554 *)fn_80071268(nodes2, (void *)("SYARIN_R_F")))));
+                fn_1_556B8((void *)(((AvModel *)fn_80071268(nodes2, (void *)("SYARIN_R_F")))));
             }
             p = car->unk_148[0].unk_8->unk_8;
             for (r = rb, prev = lbl_1_data_27AB8, w = 0,
@@ -5988,7 +5964,7 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
                 t = v.z - *prev;
                 *prev = v.z;
                 lbl_1_bss_6E988 -= (s16)(65535.0f * t);
-                fn_1_556B8((void *)(((Node92554 *)fn_80071268(nodes2, (void *)("SYARIN_R_F")))));
+                fn_1_556B8((void *)(((AvModel *)fn_80071268(nodes2, (void *)("SYARIN_R_F")))));
             }
         }
     }
