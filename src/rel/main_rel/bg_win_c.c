@@ -835,7 +835,7 @@ static void bg_win_banner_init(FontDrawPacket *packet, s32 index, u32 image, f32
     packet->image = image;
     packet->flags = 0x400000A;
     packet->vertex_callback = (FontVertexCallback)fn_1_15C4EC;
-    *(f32 *)((u8 *)packet + 84) = (f32)index;
+    packet->unk_54 = (f32)index;
 }
 
 static void bg_win_banner_open(FontDrawPacket *packet, u8 time) {
