@@ -709,7 +709,7 @@ void fn_1_FFA0C(void *em_raw) {
     CasDrawParams params;
     f32 mtx[3][4];
     f32 vec[3];
-    u8 *obj;
+    FF038Tex *obj;
     CasParticle *p;
     s32 i;
     f32 size;
@@ -717,7 +717,7 @@ void fn_1_FFA0C(void *em_raw) {
     f32 shade;
 
     p = em->particles;
-    obj = (u8 *)lbl_1_bss_38458->entries[EFFECT_MODEL_45].model;
+    obj = (FF038Tex *)lbl_1_bss_38458->entries[EFFECT_MODEL_45].model;
     for (i = 0; i < 20; i++, p++) {
         if (p->life > 0) {
             size = p->size;
@@ -741,7 +741,7 @@ void fn_1_FFA0C(void *em_raw) {
                 fn_1_1011CC(0, 1);
                 fn_800728A8(1, 4, 1, 0);
                 lbl_8006D758();
-                fn_80073778(*(void **)(obj + 0x24), 0);
+                fn_80073778(obj->texobj, 0);
                 fn_1_9EDE8(&params);
             }
         }
