@@ -1445,15 +1445,11 @@ void fn_1_761B8(struct fn_1_761B8_Arg0 *arg0, u32 arg1) {
 struct Sig_fn_1_76448_fn_1_76448_Arg0 {
     u8 pad_0[0xA0];
     u32 unk_A0[1];
-    u8 pad_A4[0x10];
-    u32 unk_B4[1];
-    u8 pad_B8[0x24];
+    u8 pad_A4[0x38];
     u32 unk_DC;
     s32 unk_E0;
     u8 pad_E4[0x14];
     s16 unk_F8;
-    u8 pad_FA[0xE];
-    u8 unk_108;
 };
 typedef struct {
     u8 pad_0[0xa0];
@@ -1494,7 +1490,7 @@ void fn_1_76218(s32 arg0) {
         while (var_r29 < 8U) {
             temp_r28 = (struct Sig_fn_1_76448_fn_1_76448_Arg0 *)((u8 *)&lbl_1_bss_6C8EC + (var_r29 * 0x10C));
             if ((s32) temp_r28->unk_DC == 0x25) {
-                DCInvalidateRange((struct Sig_fn_8004E278_fn_8004E278_Arg0 *)temp_r28->unk_A0[0], temp_r28->unk_B4[0]);
+                DCInvalidateRange((struct Sig_fn_8004E278_fn_8004E278_Arg0 *)(*(struct Sig_fn_8004E278_fn_8004E278_Arg0 **)((u8 *)(temp_r28) + 160)), (*(u32 *)((u8 *)(temp_r28) + 180)));
                 fn_1_76448((struct fn_1_76448_Arg0 *)(temp_r28), (0U));
                 fn_1_76C60((Sig_fn_1_76C60_FnScreenEffect *)((Sig_fn_1_76C60_FnScreenEffect *) temp_r28));
                 var_r5 = 1;
@@ -1506,7 +1502,7 @@ void fn_1_76218(s32 arg0) {
     while (var_r29_2 < 8U) {
         temp_r28_2 = (struct Sig_fn_1_76448_fn_1_76448_Arg0 *)((u8 *)&lbl_1_bss_6C8EC + (var_r29_2 * 0x10C));
         temp_r4 = temp_r28_2->unk_DC;
-        if ((temp_r4 != 0) && (temp_r28_2->unk_108 == 0)) {
+        if ((temp_r4 != 0) && ((*((u8 *)(temp_r28_2) + 264)) == 0)) {
             if (arg0 != 0) {
                 switch (temp_r4) {
                 case 0xE:
@@ -1584,13 +1580,15 @@ char lbl_1_data_1DC54[] = "Error!: ScrefcSetMode   Manager is Full\n";
 
 void fn_1_76448(struct fn_1_76448_Arg0 *arg0, u32 arg1) {
     u32 v0;
+    s32 v1;
     u8 v2;
-    const struct { u32 unk_0; u32 unk_4; } *table;
+    u32 v3;
     v0 = (arg1 & 0xFF);
-    v2 = ((const u8 *)&lbl_1_data_1D9B8)[arg0->unk_DC * 6 + v0];
-    table = (const void *)&lbl_1_data_1D960;
+    v1 = (arg0->unk_DC * 6);
+    v2 = *(((u8 *)&lbl_1_data_1D9B8 + v1) + v0);
+    v3 = (u32)((u8 *)&lbl_1_data_1D960 + (v2 << 3));
     fn_80074300(arg0->unk_F8 & 0xFFFF, arg0->unk_FA & 0xFFFF, arg0->unk_FC & 0xFFFF, arg0->unk_FE & 0xFFFF);
-    fn_80074438(arg0->unk_100 & 0xFFFF, arg0->unk_102 & 0xFFFF, table[v2].unk_4, arg0->unk_F4 & 0xFF);
+    fn_80074438(arg0->unk_100 & 0xFFFF, arg0->unk_102 & 0xFFFF, *(u32 *)(v3 + 4), arg0->unk_F4 & 0xFF);
     GXCopyTex(arg0->unk_A0[v0], 0);
 }
 
