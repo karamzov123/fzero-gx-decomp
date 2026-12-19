@@ -53,7 +53,8 @@ typedef struct {
 } Sig_fn_8006F78C_Fn8006F78CData_12907C;
 
 typedef struct {
-    u8 unk_00[8];
+    u8 unk_00[4];
+    void *unk_04;
     u8 unk_08[0x30];
     f32 unk_38;
     char unk_3C[1];
@@ -648,11 +649,12 @@ void fn_1_129D9C(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4,
         if (arg4 != 0) {
 {
     u32 loc_8[3] = {0, 0, 0};
-            lbl_8006DB74((u8 *)arg4 + 8);
-            *(f32 *)((u8 *)arg4 + 56) = 1.0f / v2;
-            *(void **)((u8 *)arg4 + 4) = (void *)fn_1_12A0E0;
-            strcpy((char *)((u8 *)arg4 + 60), (const char *)arg2);
-            fn_1_5489C(fn_1_5448C(loc_8), arg4);
+    DisplayData *data = (DisplayData *)arg4;
+            lbl_8006DB74(data->unk_08);
+            data->unk_38 = 1.0f / v2;
+            data->unk_04 = (void *)fn_1_12A0E0;
+            strcpy(data->unk_3C, (const char *)arg2);
+            fn_1_5489C(fn_1_5448C(loc_8), data);
 }
         }
     } else {
