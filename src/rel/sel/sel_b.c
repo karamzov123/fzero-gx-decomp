@@ -4889,11 +4889,9 @@ void fn_10_1615C(RaceSelect *arg0, s32 arg1) {
                  * how F-Zero AX has them (disc GFZJ8P Rev C, fzD.sel.rel, 0x9001b1a0). The numbers are GX's. */
                 s32 cursorX = loc_8 * 82 + 113;
                 s32 cursorY = 329;
-                u8 *entry;
                 static const GXColor cursorColor = {0xFF, 0x00, 0xFF, 0x00};
 
-                entry = (u8 *)arg0 + arg0->port * 4;
-                if (*(s32 *)(entry + 0x100) == 6 && *(s32 *)(entry + 0x110) != 0) {
+                if (arg0->unk_100[arg0->port] == 6 && arg0->unk_110[arg0->port] != 0) {
                     fade = 1.0f;
                 } else {
                     fade = 0.75 + 0.25 * lbl_8006D188((s32)(65536.0f * (lbl_801A66A0 % 60) / 60.0f));

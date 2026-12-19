@@ -3652,16 +3652,24 @@ void fn_12_269E4(struct fn_12_269E4_Arg0 *arg0, struct fn_12_269E4_Arg1 *arg1, s
 /* --- rel/movie_module/fn_12_2692C.c --- */
 /* --- rel/movie_module/fn_12_2692C.c --- */
 
+typedef struct Fn12_2692CObj {
+    u8 pad_0[0x1b30];
+    void *unk_1B30;
+    u8 pad_1B34[0x8];
+    int unk_1B3C;
+} Fn12_2692CObj;
+
 int fn_12_2692C(void *arg0, void *arg1) {
     u8 local[8];
+    Fn12_2692CObj *obj = (Fn12_2692CObj *)arg0;
     int index;
     void *context;
     void *entry;
     int result;
 
     fn_12_24970(local);
-    index = *(int *)((u8 *)arg0 + 0x1b3c);
-    context = *(void **)((u8 *)arg0 + 0x1b30);
+    index = obj->unk_1B3C;
+    context = obj->unk_1B30;
     entry = (u8 *)arg0 + index * 0x74;
     entry = *(void **)((u8 *)entry + 0x1160);
     if (*(int *)entry != 1) {

@@ -62,6 +62,11 @@ typedef struct {
     LoadEntry entry;
 } LoadResult;
 
+typedef struct Fn1_D123CPtr {
+    u8 pad_0[0x3B8];
+    s16 unk_3B8;
+} Fn1_D123CPtr;
+
 extern s16 fn_1_12C7B8(s16 arg);
 extern s16 fn_1_12C930(s16 arg0);
 extern s8 fn_1_86690(s8 index);
@@ -74,7 +79,7 @@ s32 fn_1_D123C(u8 arg0) {
     char buf[0x78];
     LoadResult res;
     s32 sid;
-    void *ptr;
+    Fn1_D123CPtr *ptr;
     s16 f;
     u32 v4;
     u8 v1;
@@ -89,9 +94,9 @@ s32 fn_1_D123C(u8 arg0) {
     fn_80006E10("chara");
     sid = (s8)arg0;
     v1 = fn_1_12C7B8(fn_1_86690(sid));
-    ptr = fn_1_868C0(sid);
+    ptr = (Fn1_D123CPtr *)fn_1_868C0(sid);
     v4 = (u32)lbl_1_data_20D1C[(s16)fn_1_12C930(v1)];
-    f = *(s16 *)((u8 *)ptr + 0x3B8);
+    f = ptr->unk_3B8;
     v5 = f;
     v5 %= 4;
     if (v5 != 0 && v5 != 4) {

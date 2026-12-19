@@ -1447,7 +1447,8 @@ struct Sig_fn_1_76448_fn_1_76448_Arg0 {
     u32 unk_A0[1];
     u8 pad_A4[0x38];
     u32 unk_DC;
-    u8 pad_E0[0x18];
+    s32 unk_E0;
+    u8 pad_E4[0x14];
     s16 unk_F8;
 };
 typedef struct {
@@ -1545,7 +1546,7 @@ void fn_1_76218(s32 arg0) {
                 case 5:
                 case 6:
                 case 7:
-                    if ((*(s32 *)((u8 *)(temp_r28_2) + 224)) == 0) {
+                    if (temp_r28_2->unk_E0 == 0) {
                         fn_1_76448((struct fn_1_76448_Arg0 *)(temp_r28_2), (0U));
                     }
                     break;
@@ -1553,7 +1554,7 @@ void fn_1_76218(s32 arg0) {
                 case 9:
                 case 10:
                 case 11:
-                    if ((*(s32 *)((u8 *)(temp_r28_2) + 224)) == 0) {
+                    if (temp_r28_2->unk_E0 == 0) {
                         fn_1_76448((struct fn_1_76448_Arg0 *)(temp_r28_2), (0U));
                     }
                     fn_1_76448((struct fn_1_76448_Arg0 *)(temp_r28_2), (1U));

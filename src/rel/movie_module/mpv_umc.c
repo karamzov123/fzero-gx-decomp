@@ -47,18 +47,18 @@ extern void fn_12_1EF80(MPVMCContext *context);
 #define ROW16_DCBZ(_n) \
     PPC_DCBZ(d, 0); \
     f0 = *(f64 *)s; \
-    f1 = *(f64 *)(s + 8); \
+    f1 = ((f64 *)s)[1]; \
     s += (_n) * 8; \
     *(f64 *)d = f0; \
-    *(f64 *)(d + 8) = f1; \
+    ((f64 *)d)[1] = f1; \
     d += (_n) * 8
 
 #define ROW16(_n) \
     f0 = *(f64 *)s; \
-    f1 = *(f64 *)(s + 8); \
+    f1 = ((f64 *)s)[1]; \
     s += (_n) * 8; \
     *(f64 *)d = f0; \
-    *(f64 *)(d + 8) = f1; \
+    ((f64 *)d)[1] = f1; \
     d += (_n) * 8
 
 void fn_12_112D4(MPVBlockOffsets *offsets, MPVPlaneSet *source, MPVPlaneSet *destination) {

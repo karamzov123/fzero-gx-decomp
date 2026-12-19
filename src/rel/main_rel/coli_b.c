@@ -2913,6 +2913,13 @@ static inline void fn_1_236CC_set_translate(f32 x, f32 y, f32 z) {
 
 #define BODY_VA0(b) ((Vec3 *)(b)->pad_A0)
 
+typedef struct Fn_1_236CCBody {
+    u8 pad_0[0x1BC];
+    Fn_1_236CC_Words unk_1BC;
+    u8 pad_1C8[0x40];
+    f32 unk_208;
+} Fn_1_236CCBody;
+
 void fn_1_236CC(Body *b) {
     f32 rate;
     f32 speed;
@@ -2932,7 +2939,7 @@ void fn_1_236CC(Body *b) {
     b->f58C |= 0x8;
     fn_1_289B4((void *)b, (void *)&found, (void *)&hit);
     if (fn_1_27E34((void *)b) != 0 && found != 0) {
-        *(Fn_1_236CC_Words *)((u8 *)b + 0x1BC) = hit;
+        ((Fn_1_236CCBody *)b)->unk_1BC = hit;
     }
     vel = *(Fn_1_236CC_Words *)&b->vel;
     speed = fn_1_253A4((void *)b);
@@ -2986,7 +2993,7 @@ void fn_1_236CC(Body *b) {
         (*((u8 *)b + 0x216))--;
     }
     b->flags &= ~0x03803000;
-    *(f32 *)((u8 *)b + 0x208) = 200.0f;
+    ((Fn_1_236CCBody *)b)->unk_208 = 200.0f;
     fn_1_27DE4((void *)b);
 }
 #undef GAME_MAIN_REL_STCOLI_TYPES_H
@@ -4316,6 +4323,11 @@ void fn_1_266A8(CollisionObject *obj)
 
 static inline f32 sq_f32(f32 x) { return x * x; }
 
+typedef struct Fn_1_26F34Arg0 {
+    u8 pad_0[0x474];
+    s8 unk_474;
+} Fn_1_26F34Arg0;
+
 f32 fn_1_26F34(u32 arg0, f32 arg1, f32 arg2, f32 arg3) {
  u32 v0=U(0), v1; s32 v9;
  f32 v5, v16, v36, v41, v2, v45, v49, v52, v54, v60, v66;
@@ -4366,7 +4378,7 @@ f32 fn_1_26F34(u32 arg0, f32 arg1, f32 arg2, f32 arg3) {
   U(0)&=~0x40; U(0)|=0x20;
   if(v16<K(68)) v16=K(68);
   F(0x228)=(F(0x228)+((K(78)*F(0x230))*v16));
-  fn_1_F7338(*(s8 *)(arg0+0x474),(void *)3,(void *)15);
+  fn_1_F7338(((Fn_1_26F34Arg0 *)arg0)->unk_474,(void *)3,(void *)15);
   if(B(0x4b2)<100) B(0x4b2)++;
  } else if(B(0x18a)) {
   U(0)=v1&~0x40; U(0)|=0x20;
@@ -4379,7 +4391,7 @@ f32 fn_1_26F34(u32 arg0, f32 arg1, f32 arg2, f32 arg3) {
   if(v16<K(68)) v16=K(68);
   if(B(0x217)<100) B(0x217)++;
   F(0x228)=(F(0x228)+(F(0x230)*v16));
-  fn_1_F7338(*(s8 *)(arg0+0x474),(void *)1,(void *)15);
+  fn_1_F7338(((Fn_1_26F34Arg0 *)arg0)->unk_474,(void *)1,(void *)15);
  } else {
   U(0)&=0xffdfff9f;
   F(0x228)=(F(0x228)-((K(34)+(K(1C)*F(0x228)))/K(258)));
@@ -6146,11 +6158,19 @@ s32 fn_1_2AF0C(HoverMachine *racer, Vec3 *normal) {
 /* fzgx:end fn_1_2AF0C */
 
 /* fzgx:begin fn_1_2B478 */
+typedef struct Fn_1_2B478Arg0 {
+    u8 pad_0[0x1C8];
+    f32 unk_1C8;
+    u8 pad_1CC[0x2D0];
+    void *unk_49C;
+} Fn_1_2B478Arg0;
+
 f32 fn_1_2B478(void *arg0) {
+    Fn_1_2B478Arg0 *obj = (Fn_1_2B478Arg0 *)arg0;
     void *temp_r5;
 
-    temp_r5 = (*(void **)((u8 *)(arg0) + 1180));
-    if (!((*(s32 *)((u8 *)(temp_r5) + 124)) & 0x01800000) || ((*(f32 *)((u8 *)(arg0) + 456)) <= 0.0f)) {
+    temp_r5 = obj->unk_49C;
+    if (!((*(s32 *)((u8 *)(temp_r5) + 124)) & 0x01800000) || (obj->unk_1C8 <= 0.0f)) {
         return (1.0f);
     }
     lbl_801A66CC->scratchVec.x = -lbl_801A6D00->mtxA[0][2];

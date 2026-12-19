@@ -3846,15 +3846,25 @@ void fn_1_8001C(void) {
 }
 /* fzgx:end fn_1_8001C */
 
+typedef struct {
+    u8 pad_0[0x4];
+    u32 unk_4;
+} Fn180058Packet;
+
+typedef struct {
+    u8 pad_0[0x2];
+    u16 unk_2;
+} Fn180058Target;
+
 /* fzgx:begin fn_1_80058 */
 void fn_1_80058(s8 arg0, u8 *arg1) {
     u8 data[0x20];
 
     fn_80008BEC((void *)data, 0, 0x20);
-    *(u32 *)(data + 4) = 0xF;
+    ((Fn180058Packet *)data)->unk_4 = 0xF;
     data[8] = 1;
     fn_80008BA8(arg1, data, 0x20);
-    *(u16 *)(arg1 + 2) = arg0;
+    ((Fn180058Target *)arg1)->unk_2 = arg0;
 }
 /* fzgx:end fn_1_80058 */
 
@@ -3863,10 +3873,10 @@ void fn_1_800C4(u16 arg0, u8 *arg1) {
     u8 data[0x20];
 
     fn_80008BEC((void *)data, 0, 0x20);
-    *(u32 *)(data + 4) = fn_1_8171C(1);
+    ((Fn180058Packet *)data)->unk_4 = fn_1_8171C(1);
     data[8] = 0x10;
     fn_80008BA8(arg1, data, 0x20);
-    *(u16 *)(arg1 + 2) = arg0;
+    ((Fn180058Target *)arg1)->unk_2 = arg0;
 }
 /* fzgx:end fn_1_800C4 */
 
@@ -3875,10 +3885,10 @@ void fn_1_80130(u16 arg0, u8 *arg1) {
     u8 data[0x20];
 
     fn_80008BEC((void *)data, 0, 0x20);
-    *(u32 *)(data + 4) = fn_1_8171C(0);
+    ((Fn180058Packet *)data)->unk_4 = fn_1_8171C(0);
     data[8] = 1;
     fn_80008BA8(arg1, data, 0x20);
-    *(u16 *)(arg1 + 2) = arg0;
+    ((Fn180058Target *)arg1)->unk_2 = arg0;
 }
 /* fzgx:end fn_1_80130 */
 
@@ -4506,13 +4516,18 @@ static s8 lbl_1_bss_6D84A = 0;
 static u8 lbl_1_bss_6D84B = 0;
 static u8 lbl_1_bss_6D84C = 0;
 
+typedef struct {
+    u8 pad_0[0x338];
+    u32 unk_338;
+} Fn1816E8Entry;
+
 s8 fn_1_816E8(u32 base, s8 index) {
     if (base == 0) {
         /* shared failure block is required by the retail control flow */
         goto fail;
     }
     base += index * 12;
-    base = *(u32 *)(base + 824);
+    base = ((Fn1816E8Entry *)base)->unk_338;
     if (base != 0) {
         /* shared success block preserves the retail branch layout */
         goto success;
@@ -5127,6 +5142,11 @@ void *fn_1_82EDC(s16 arg0, s16 arg1, void *arg2) {
 }
 /* fzgx:end fn_1_82EDC */
 
+typedef struct {
+    u8 pad_0[0x40];
+    u32 heap;
+} CarUnk484;
+
 /* fzgx:begin fn_1_83070 */
 /* the name of a custom machine, built from its three parts */
 
@@ -5212,7 +5232,7 @@ CarBody *fn_1_83070(void *arg0, u32 unused, F83070Setup *items, u32 count)
         if (car->unk_474 == -1) {
             car->unk_0 |= 0x04000200;
             car->unk_484 = (u32)fn_1_45D0(__OSCurrHeap, 0x88, lbl_1_data_1FFF0, 0x919);
-            *(u32 *)(car->unk_484 + 0x40) = __OSCurrHeap;
+            ((CarUnk484 *)car->unk_484)->heap = __OSCurrHeap;
             car->unk_50E = 0;
             fn_1_C487C(car);
             fn_1_43E8(1);
@@ -6251,7 +6271,7 @@ void fn_1_854D4(void) {
     car = lbl_1_bss_6D838;
     for (i = 0; i < lbl_1_bss_6D84A; i++, car++) {
         if (car->unk_484 != 0) {
-            t = OSSetCurrentHeap(*(u32 *)(car->unk_484 + 0x40));
+            t = OSSetCurrentHeap(((CarUnk484 *)car->unk_484)->heap);
             fn_1_46B4(__OSCurrHeap, (void *)car->unk_484, (const char *)lbl_1_data_1FFF0, 0xdd2);
             car->unk_484 = 0;
             OSSetCurrentHeap(t);
@@ -6432,6 +6452,11 @@ void fn_1_85934(f32 arg) {
 }
 /* fzgx:end fn_1_85934 */
 
+typedef struct {
+    u8 pad_0[0x68];
+    f32 unk_68;
+} Fn185C58State;
+
 /* fzgx:begin fn_1_85C58 */
 void fn_1_85C58(s32 index, f32 arg1) {
     f32 *px;
@@ -6481,7 +6506,7 @@ void fn_1_85C58(s32 index, f32 arg1) {
         }
         n = count[kind];
         if (n > 1) {
-            f32 drift = k * (*(f32 *)(p + 0x68) - arg1);
+            f32 drift = k * (((Fn185C58State *)p)->unk_68 - arg1);
             f32 spread = sign[kind] * (scale[kind] * (arg1 * (0.5f - (f32)(index % n) / (n - 1))));
             lbl_8006E0B4(drift + spread, 0.1f, 0.0f);
         } else {
@@ -6499,6 +6524,11 @@ void fn_1_85F70(void *car, f32 arg) {
 }
 /* fzgx:end fn_1_85F70 */
 
+typedef struct {
+    u8 pad_0[0x49C];
+    FzgxChild *unk_49C;
+} Fn185F90Obj;
+
 /* fzgx:begin fn_1_85F90 */
 void fn_1_85F90(void *obj, f32 a, f32 b, f32 c, f32 d, int mode) {
     f32 *pos;
@@ -6510,7 +6540,7 @@ void fn_1_85F90(void *obj, f32 a, f32 b, f32 c, f32 d, int mode) {
     u8 *p;
     FzgxChild *child;
 
-    child = *(FzgxChild **)((u8 *)obj + 0x49c);
+    child = ((Fn185F90Obj *)obj)->unk_49C;
     if (((0) == lbl_1_bss_3BE0) || ((0) == child)) {
         lbl_8006D7F4(0.0f, 1.0f, -0.1f);
         active = 1;
@@ -6962,11 +6992,17 @@ u8 fn_1_86A10(u32 arg0) {
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
 
+typedef struct Fn1_86A2CObj {
+    u8 pad_0[0x118];
+    f32 unk_118;
+    f32 unk_11C;
+} Fn1_86A2CObj;
+
 f32 fn_1_86A2C(CarBody *car) {
     f32 result;
     s8 slot;
     Car *entry;
-    u8 *obj;
+    Fn1_86A2CObj *obj;
     f32 dz;
     f32 dy;
     f32 dx;
@@ -6995,7 +7031,7 @@ f32 fn_1_86A2C(CarBody *car) {
                 } else {
                     entry = NULL;
                 }
-                obj = entry->unk_394;
+                obj = (Fn1_86A2CObj *)entry->unk_394;
                 if (obj == NULL) {
                     fn_1_681C(car->unk_475, (void *)((u32 *)target));
                     dx = target[0] - car->pos.x;
@@ -7012,8 +7048,8 @@ f32 fn_1_86A2C(CarBody *car) {
                     f32 dy2;
                     f32 dist2;
                     ofs[0] = 0.0f;
-                    ofs[1] = 0.3f + *(f32 *)(obj + 0x118);
-                    ofs[2] = *(f32 *)(obj + 0x11C);
+                    ofs[1] = 0.3f + obj->unk_118;
+                    ofs[2] = obj->unk_11C;
                     lbl_8006DC6C(car->unk_EC);
                     x = car->pos.x;
                     y = car->pos.y;
@@ -10708,7 +10744,7 @@ void fn_1_8D894(CarBody *car) {
         value = car->unk_0;
         car->unk_0 = value & 0xFBFFFFFF;
     } else {
-        *(u32 *)((u8 *)obj + 0x40) = __OSCurrHeap;
+        ((CarUnk484 *)obj)->heap = __OSCurrHeap;
         *((u8 *)car + 0x50E) = 1;
         fn_1_C487C((void *)car);
         fn_1_43E8(1);
@@ -10737,7 +10773,7 @@ void fn_1_8D988(void) {
             car->unk_0 &= ~0x04000000;
             continue;
         }
-        *(u32 *)(car->unk_484 + 0x40) = __OSCurrHeap;
+        ((CarUnk484 *)car->unk_484)->heap = __OSCurrHeap;
         car->unk_50E = 1;
         fn_1_C487C(car);
         fn_1_43E8(1);
@@ -10768,7 +10804,7 @@ void fn_1_8DAB4(void) {
             object->unk_0 = flags;
             object->unk_474 = i;
             if (object->unk_484 != 0) {
-                value = (void *)OSSetCurrentHeap(*(u32 *)(object->unk_484 + 0x40));
+                value = (void *)OSSetCurrentHeap(((CarUnk484 *)object->unk_484)->heap);
                 fn_1_46B4(__OSCurrHeap, (void *)object->unk_484, (const char *)lbl_1_data_1FFF0, VERSION_SELECT(0x1ced, 0x1ced, 0x1ce9));
                 object->unk_484 = 0;
                 OSSetCurrentHeap( (u32)(value));

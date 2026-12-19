@@ -33,17 +33,21 @@
 
 // lbl_1_bss_17C4: .bss size 0x4, 4 refs from live_camera.c
 typedef struct {
+    u32 unk_0;
+    u32 unk_4;
+    u32 unk_8;
+    u32 unk_C;
+    u32 unk_10;
+    u32 unk_14;
+    u32 unk_18;
+    f32 unk_1C;
+    s16 unk_20;
+} Copy_1_10268;
+
+typedef struct {
     u32 unk_0;  // 4 loads, 0 stores
     f32 unk_4;  // 4 loads, 0 stores
-    u32 unk_8;  // 2 loads, 0 stores
-    u32 unk_C;  // 2 loads, 0 stores
-    u32 unk_10;  // 2 loads, 0 stores
-    u32 unk_14;  // 2 loads, 0 stores
-    u32 unk_18;  // 2 loads, 0 stores
-    u32 unk_1C;  // 2 loads, 0 stores
-    u32 unk_20;  // 2 loads, 0 stores
-    u32 unk_24;  // 2 loads, 0 stores
-    u32 unk_28;  // 2 loads, 0 stores
+    Copy_1_10268 unk_8;  // 0x8..0x2C
     u32 unk_2C;  // 1 loads, 0 stores
     u32 unk_30;  // 1 loads, 0 stores
     u32 unk_34;  // 1 loads, 0 stores
@@ -1360,6 +1364,11 @@ typedef struct {
     s16 unk_8;
 } DA6CArg;
 
+typedef struct {
+    u8 pad_0[0x475];
+    s8 unk_475;
+} DA6CRacer;
+
 void fn_1_DA6C(DA6CArg *arg0) {
     s16 temp_r31;
     s32 var_r30;
@@ -1386,7 +1395,7 @@ void fn_1_DA6C(DA6CArg *arg0) {
     var_r30 = 1;
     if ((lbl_1_bss_9F8[0].pressed.analog >> 6) & 1) {
         var_r30 = 1;
-        (*(s8 *)((u8 *)(fn_1_86254(arg0->unk_6)) + 1141)) = -1;
+        ((DA6CRacer *)fn_1_86254(arg0->unk_6))->unk_475 = -1;
         arg0->unk_6++;
         n = fn_1_86624();
         if (arg0->unk_6 > n - 1) {
@@ -1396,7 +1405,7 @@ void fn_1_DA6C(DA6CArg *arg0) {
         } else {
             var_r3 = arg0->unk_6;
         }
-        (*((u8 *)(fn_1_86254(var_r3)) + 1141)) = 0;
+        ((DA6CRacer *)fn_1_86254(var_r3))->unk_475 = 0;
         fn_1_6DD0(0);
         fn_1_8A0C(0);
         fn_1_56B8();
@@ -1411,7 +1420,7 @@ void fn_1_DA6C(DA6CArg *arg0) {
 
     if ((lbl_1_bss_9F8[0].pressed.analog >> 7) & 1) {
         var_r30 = -1;
-        (*(s8 *)((u8 *)(fn_1_86254(arg0->unk_6)) + 1141)) = -1;
+        ((DA6CRacer *)fn_1_86254(arg0->unk_6))->unk_475 = -1;
         arg0->unk_6--;
         n = fn_1_86624();
         if (arg0->unk_6 > n - 1) {
@@ -1421,7 +1430,7 @@ void fn_1_DA6C(DA6CArg *arg0) {
         } else {
             var_r3 = arg0->unk_6;
         }
-        (*((u8 *)(fn_1_86254(var_r3)) + 1141)) = 0;
+        ((DA6CRacer *)fn_1_86254(var_r3))->unk_475 = 0;
         fn_1_6DD0(0);
         fn_1_8A0C(0);
         fn_1_56B8();
@@ -1438,7 +1447,7 @@ void fn_1_DA6C(DA6CArg *arg0) {
     if ((flags & 0x800) && !(flags & 1)) {
         temp_r31 = arg0->unk_6;
         do {
-            (*(s8 *)((u8 *)(fn_1_86254(arg0->unk_6)) + 1141)) = -1;
+            ((DA6CRacer *)fn_1_86254(arg0->unk_6))->unk_475 = -1;
             arg0->unk_6 += var_r30;
             if (arg0->unk_6 > fn_1_86624() - 1) {
                 var_r3 = 0;
@@ -1447,7 +1456,7 @@ void fn_1_DA6C(DA6CArg *arg0) {
             } else {
                 var_r3 = arg0->unk_6;
             }
-            (*((u8 *)(fn_1_86254(var_r3)) + 1141)) = 0;
+            ((DA6CRacer *)fn_1_86254(var_r3))->unk_475 = 0;
             if (arg0->unk_6 >= fn_1_86624()) {
                 arg0->unk_6 = 0;
             }
@@ -2573,18 +2582,6 @@ void fn_1_101D0(Fn_1_101D0_State *self) {
 }
 
 
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-    u32 unk_10;
-    u32 unk_14;
-    u32 unk_18;
-    f32 unk_1C;
-    s16 unk_20;
-} Copy_1_10268;
-
 void fn_1_10268(Camera_1_10268 *arg) {
     Obj_1_bss_17C4_At0 *e;
     Copy_1_10268 t;
@@ -2592,7 +2589,7 @@ void fn_1_10268(Camera_1_10268 *arg) {
     f32 a;
 
     e = &lbl_1_bss_17C4[arg->unk_4];
-    t = *(Copy_1_10268 *)((u8 *)e + 8);
+    t = e->unk_8;
 
     n = LIVECAM_UNPACK(e->unk_0);
 

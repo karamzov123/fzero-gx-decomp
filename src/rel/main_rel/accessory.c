@@ -111,8 +111,18 @@ typedef void (*BgEntryFn)(struct BgEntry *);
 /* fn_1_107E90 */
 typedef struct {
     u8 unk_00[0x8];
+    u8 *unk_08;
+} Fn107E90Model;
+
+typedef struct {
+    u8 unk_00[0x150];
+    Fn107E90Model *unk_150;
+} Fn107E90Owner;
+
+typedef struct {
+    u8 unk_00[0x8];
     u32 unk_08;
-    u8 *unk_0C;
+    Fn107E90Owner *unk_0C;
     u8 unk_10[0x8];
     u32 unk_18;
     u8 unk_1C[0x8];
@@ -122,13 +132,24 @@ typedef struct {
 /* fn_1_107F74 */
 typedef struct {
     u8 pad_0[0x8];
+    u8 unk_8[0xC];
+    f32 unk_14;
+} BgObjUnk10;
+
+typedef struct {
+    u8 pad_0[0x8];
     u32 unk_8;  // 7 loads, 0 stores
     u32 unk_C;  // 4 loads, 0 stores
-    u32 unk_10;  // 3 loads, 0 stores
+    BgObjUnk10 *unk_10;  // 3 loads, 0 stores
     u8 pad_14[0x1C5C];
 } Obj_1_bss_86ED0_L;
 
 /* fn_1_107F74 */
+typedef struct {
+    u8 unk_00[0x8];
+    u8 *unk_08;
+} BgObjModel;
+
 typedef struct {
     u8 pad_0[0xa0];
     s16 rx;
@@ -138,7 +159,7 @@ typedef struct {
     u8 pos[0x10];
     f32 scale;
     u8 pad_bc[0x150 - 0xbc];
-    u8 *unk_150;
+    BgObjModel *unk_150;
 } BgObj;
 
 
@@ -1806,7 +1827,13 @@ typedef struct {
 
 /* fn_1_126DE8 */
 typedef struct {
- u8 pad_0[12]; void *config; void *model;
+ u8 pad_0[0x88];
+ s32 kind;
+} Sig_fn_1_10846C_Config_126DE8;
+
+/* fn_1_126DE8 */
+typedef struct {
+ u8 pad_0[12]; Sig_fn_1_10846C_Config_126DE8 *config; void *model;
  u8 pad_14[4]; u32 groupCount,unk_1C;
  u8 pad_20[4]; Sig_fn_1_10846C_Group10846C_126DE8 *groups;
  void *unk_28; u8 pad_2C[4]; void *srcModel; u8 pad_34[0x30];
@@ -2449,7 +2476,7 @@ void fn_1_107E90(Fn107E90Context *context) {
     i = 0;
     entries = context->unk_24;
     background_indices = (u32 *)&lbl_1_data_3FFBC;
-    background = *(u8 **)(*(u8 **)(context->unk_0C + 0x150) + 0x8);
+    background = context->unk_0C->unk_150->unk_08;
     entry = background + background_indices[context->unk_08] * 0x18c;
     for (; i < context->unk_18; i++, entries += 0x44) {
         lbl_8006DBAC((void *)(entry + 0x88));
@@ -2492,14 +2519,14 @@ void fn_1_107F74(BgObj *obj, int flag) {
     u32 *ids;
     char **names;
     char **names2;
-    u8 *model;
+    BgObjModel *model;
     if (obj == NULL) return;
     e = &lbl_1_bss_86ED0;
     for (i = 0; i < 0x46; i++, e = (Obj_1_bss_86ED0_L *)((u8 *)e + 0x68)) {
         if (e == NULL || e->unk_C != (u32)obj) continue;
         ids = lbl_1_data_3FFBC;
         model = obj->unk_150;
-        ent = *(u8 **)(model + 8) + ids[e->unk_8] * 0x18c;
+        ent = model->unk_08 + ids[e->unk_8] * 0x18c;
         lbl_8006DCA4();
         lbl_8006E0A4(obj->pos);
         mathutil_mtxA_rotate_z(obj->rz);
@@ -2507,7 +2534,7 @@ void fn_1_107F74(BgObj *obj, int flag) {
         mathutil_mtxA_rotate_x(obj->ry);
         lbl_8006E14C(obj->scale);
         lbl_8006DFC4(ent + 0x88);
-        r = fn_1_54E34((u8 *)e->unk_10 + 8, *(f32 *)(e->unk_10 + 0x14)) ? 1 : 0;
+        r = fn_1_54E34(e->unk_10->unk_8, e->unk_10->unk_14) ? 1 : 0;
         if (flag != 0 && r == 0) continue;
         if ((void *)e->unk_10 == NULL) continue;
         if (lbl_1_bss_960 != 4) {
@@ -12895,9 +12922,9 @@ void fn_1_126DE8(Sig_fn_1_10846C_Obj10846C_126DE8 *obj) {
  u32 n;
  u32 j2;
  if (!obj) return;
- if (*(s32 *)((u8 *)obj->config+0x88)==27) width=13;
- else if (*(s32 *)((u8 *)obj->config+0x88)==4) width=15;
- else if (*(s32 *)((u8 *)obj->config+0x88)==22) width=11;
+ if (obj->config->kind==27) width=13;
+ else if (obj->config->kind==4) width=15;
+ else if (obj->config->kind==22) width=11;
  fn_1_10846C((void *)obj);
  for (i=0,p=obj->groups;i<obj->groupCount;i++,p++) {
   if (p->flags&1) { p->flags=0; p->weight=-1.0f; }

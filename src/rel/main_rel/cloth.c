@@ -41,7 +41,7 @@ typedef struct {
 typedef struct { u8 pad_0[0x8]; u32 unk_8; } Obj_1_bss_85250_At10;
 typedef struct {
     u8 unk_0; u8 unk_1; u8 unk_2; u8 pad_3[0x1]; u16 unk_4; u8 pad_6[0x2];
-    u32 unk_8; u8 pad_C[0x4]; u32 unk_10; f32 unk_14; f32 unk_18;
+    u32 unk_8; u8 pad_C[0x4]; f32 unk_10; f32 unk_14; f32 unk_18;
     u32 unk_1C; u32 unk_20; u32 unk_24; u32 unk_28; u32 unk_2C; u32 unk_30;
     f32 unk_34; f32 unk_38; f32 unk_3C; f32 unk_40;
     u8 pad_44[0x1]; u8 unk_45; u8 pad_46[0x12]; f32 unk_58;
@@ -397,6 +397,8 @@ static inline f32 cloth_distance_sq(const Vec3 *a, const Vec3 *b) {
     return mathutil_sum_of_sq_3(a->x - b->x, a->y - b->y, a->z - b->z);
 }
 
+struct fn_1_101BC4_Vtx { u8 pad_0[0x35]; u8 unk_35; };
+
 void fn_1_101BC4(u32 arg0) {
     Obj_1_bss_85250 *p_lbl_1_bss_85250;
     u32 v0;
@@ -484,7 +486,7 @@ void fn_1_101BC4(u32 arg0) {
                 fn_1_101BC4_copy12((struct fn_1_101BC4_Copy12 *)(v6 + 28), (struct fn_1_101BC4_Copy12 *)(v6 + 40));
                 fn_1_101BC4_copy12((struct fn_1_101BC4_Copy12 *)(v6 + 16), (struct fn_1_101BC4_Copy12 *)(v6 + 28));
                 { struct fn_1_101BC4_Copy12 z = { 0, 0, 0 }; fn_1_101BC4_copy12((struct fn_1_101BC4_Copy12 *)(v6 + 52), &z); }
-                ((Obj_1_bss_85250_At18 *)v6)->unk_0 = *(u8 *)(v2 + 53);
+                ((Obj_1_bss_85250_At18 *)v6)->unk_0 = ((struct fn_1_101BC4_Vtx *)v2)->unk_35;
                 ((Obj_1_bss_85250_At18 *)v6)->unk_2 = 1;
                 fn_80008BEC((void *)(v6 + 4), 255, 10);
                 ((Obj_1_bss_85250_At18 *)v6)->unk_4 = v4;
@@ -502,7 +504,7 @@ void fn_1_101BC4(u32 arg0) {
                 v28 = 0.0f;
                 ((Obj_1_bss_85250_At18 *)v26)->unk_1 = 0;
                 ((Obj_1_bss_85250_At18 *)v26)->unk_40 = v28;
-            } else if (*(f32 *)(v26 + 16) > 16.95f) {
+            } else if (((Obj_1_bss_85250_At18 *)v26)->unk_10 > 16.95f) {
                 v29 = 1.95;
                 ((Obj_1_bss_85250_At18 *)v26)->unk_1 = 1;
                 v5 = ((Obj_1_bss_85250_At18 *)v26)->unk_18;
@@ -585,7 +587,7 @@ void fn_1_101BC4(u32 arg0) {
                     v40 = 0.00009999999747378752;
                     if (PPC_FABS((((Obj_1_bss_85250_At18 *)v1)->unk_14 - ((Obj_1_bss_85250_At18 *)v39)->unk_14)) < v40 &&
                         PPC_FABS((((Obj_1_bss_85250_At18 *)v1)->unk_18 - ((Obj_1_bss_85250_At18 *)v39)->unk_18)) < v40 &&
-                        *(f32 *)(v1 + 16) > *(f32 *)(v39 + 16))
+                        ((Obj_1_bss_85250_At18 *)v1)->unk_10 > ((Obj_1_bss_85250_At18 *)v39)->unk_10)
                         fn_1_10240C(v1, v39, 68);
                 }
                 v6++;

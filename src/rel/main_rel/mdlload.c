@@ -298,13 +298,20 @@ void fn_1_D3BE8(void *resource) {
 void fn_1_D3C00(void) {
 }
 
-void fn_1_D3C04(void) {
-    void *state = lbl_1_data_2A7E0.unk_3C;
+typedef struct MdlloadResetState {
+    u8 pad0[0xE7E0];
+    u32 count;
+    u8 padE7E4[0x1580];
+    u32 unkFD64;
+} MdlloadResetState;
 
-    *(u32 *)((u8 *)state + 0xE7E0) = 0;
+void fn_1_D3C04(void) {
+    MdlloadResetState *state = (MdlloadResetState *)lbl_1_data_2A7E0.unk_3C;
+
+    state->count = 0;
     fn_1_9A508();
     fn_1_D3F24(state);
-    *(u32 *)((u8 *)state + 0xFD64) = (u32)-1;
+    state->unkFD64 = (u32)-1;
 }
 
 /* Initializes the model-loader state for every available entry. */
@@ -396,6 +403,16 @@ s32 fn_1_D3E90(void) {
     return fn_1_1FB80(data, 1);
 }
 
+typedef struct MdlloadCountHeader {
+    s32 count;
+} MdlloadCountHeader;
+
+typedef struct MdlloadResetItem {
+    u8 pad0[0x68];
+    s32 unk68;
+    u8 pad6C[0x40];
+} MdlloadResetItem;
+
 void fn_1_D3F24(void *base) {
     s32 value;
     s32 count;
@@ -403,11 +420,11 @@ void fn_1_D3F24(void *base) {
 
     value = 1;
     ptr = (char *)base + 0x10000;
-    count = *(s32 *)(ptr - 0x1820);
+    count = ((MdlloadCountHeader *)(ptr - 0x1820))->count;
     ptr -= 0x181c;
 
     while (count > 0) {
-        *(s32 *)(ptr + 0x68) = value;
+        ((MdlloadResetItem *)ptr)->unk68 = value;
         fn_1_103090(ptr);
         count--;
         ptr += 0xac;

@@ -560,9 +560,16 @@ void fn_1_5948(u32 arg0) {
         camera_update_state(v4);
         fn_8006F4E0((s16 *)&loc_10);
         {
-            fn_1_549F4((void *)&((f32 *)v4)[1], &loc_10, *(f32 *)((u8 *)v4 + 0x1C), (v6 = fn_1_A6FE8()), 0.0f, 0.0f);
+            typedef struct {
+                u8 pad_0[0x4];
+                f32 unk_4;
+                u8 pad_8[0x14];
+                f32 unk_1C;
+            } Fn15948State;
+            Fn15948State *state = (Fn15948State *)v4;
+            fn_1_549F4((void *)&state->unk_4, &loc_10, state->unk_1C, (v6 = fn_1_A6FE8()), 0.0f, 0.0f);
+            fn_1_A7024(state->unk_1C, (v7 = fn_1_A6FE8()), 0.1f, 90000.0f);
         }
-        fn_1_A7024(*(f32 *)((u8 *)v4 + 0x1C), (v7 = fn_1_A6FE8()), 0.1f, 90000.0f);
         return;
     }
     v9 = fn_1_A5D88();
@@ -1393,8 +1400,12 @@ u32 fn_1_6D2C(u32 index) {
 
     switch (mode) {
 case 9: case 10: {
+        typedef struct {
+            u8 pad_0[0xC];
+            u32 unk_C;
+        } Fn16D2CLiveCamera;
 
-        return *(u32 *)((u8 *)live_camera + 0xC);
+        return ((Fn16D2CLiveCamera *)live_camera)->unk_C;
     
 } break;
 default: {
@@ -2216,24 +2227,32 @@ void fn_1_8298(s8 arg0) {
 
 
 void fn_1_847C(s8 mode) {
+    typedef struct {
+        u8 pad_0[0x6];
+        s16 unk_6;
+        u8 pad_8[0x4];
+        u32 unk_C;
+        u8 pad_10[0x8];
+        s32 unk_18;
+    } Fn1847CLiveCamera;
     s32 i;
 
     lbl_1_bss_F7C = fn_1_86624();
-    live_camera->unk_6 = -1;
+    ((Fn1847CLiveCamera *)live_camera)->unk_6 = -1;
     for (i = 0; i < lbl_1_bss_F7C; i++) {
         if (fn_1_86634(i) == 0) {
-            live_camera->unk_6 = i;
+            ((Fn1847CLiveCamera *)live_camera)->unk_6 = i;
             break;
         }
     }
-    if (*(s32 *)((u8 *)live_camera + 0x18) != 0) {
-        *(u32 *)((u8 *)live_camera + 0xC) |= 0x100000;
+    if (((Fn1847CLiveCamera *)live_camera)->unk_18 != 0) {
+        ((Fn1847CLiveCamera *)live_camera)->unk_C |= 0x100000;
     }
     if (mode == 1) {
         lbl_1_bss_F68->unk_48 = 9;
     } else if (mode == 2) {
         lbl_1_bss_F68->unk_48 = 10;
-        game_camera_entries->unk_2 = live_camera->unk_6;
+        game_camera_entries->unk_2 = ((Fn1847CLiveCamera *)live_camera)->unk_6;
     } else if (mode == 4) {
         lbl_1_bss_F68->unk_48 = 9;
     }

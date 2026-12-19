@@ -1456,10 +1456,13 @@ s32 fn_1_131C08(struct fn_1_131C08_Arg0 *arg0, f32 arg1)
         if (v12 == (u8)fn_1_D66B0()) {
             s16 active;
             if (lbl_1_bss_960 == 1) {
+                struct fn_1_131C08_ActiveSlot {
+                    s16 active;
+                };
                 s32 activeOffset = lbl_1_bss_962 * 0x94;
                 u8 *activeData = (u8 *)lbl_1_bss_8B3A0.courses;
                 activeData += activeOffset;
-                active = *(s16 *)(activeData - 0x7F4);
+                active = ((struct fn_1_131C08_ActiveSlot *)(activeData - 0x7F4))->active;
             } else {
                 active = *(s16 *)arg0->unk_1C;
             }
@@ -1470,11 +1473,14 @@ s32 fn_1_131C08(struct fn_1_131C08_Arg0 *arg0, f32 arg1)
         s16 active;
         v12 = v0;
         if (lbl_1_bss_960 == 1) {
+            struct fn_1_131C08_ActiveSlot {
+                s16 active;
+            };
             s32 activeOffset = lbl_1_bss_962 * 0x94;
             u8 *activeData = (u8 *)lbl_1_bss_8B3A0.courses;
             u8 *activeAddress = activeData + activeOffset;
             activeAddress += v0 * 0x1C;
-            active = *(s16 *)(activeAddress - 0x7F4);
+            active = ((struct fn_1_131C08_ActiveSlot *)(activeAddress - 0x7F4))->active;
         } else {
             active = *(s16 *)((u8 *)arg0->unk_1C + v0 * 0x1C);
         }
@@ -2173,13 +2179,17 @@ static const GXColor lbl_1_rodata_879C = {0x16, 0x18, 0x46, 0xFF};
 static const GXColor lbl_1_rodata_87A0 = {0x16, 0x18, 0x46, 0xFF};
 
 void fn_1_133E04(s32 arg0, s32 arg1) {
+    struct fn_1_133E04_ModelVec {
+        u8 pad_0[0x8];
+        Sig_fn_8006F038_Vec3 unk_8;
+    };
     AvModelArchive **p_lbl_1_bss_38460;
-    u32 v4;
+    struct fn_1_133E04_ModelVec *v4;
     u32 v6;
-    u32 v12;
+    struct fn_1_133E04_ModelVec *v12;
     f32 v14;
     f32 v15;
-    u32 v16;
+    struct fn_1_133E04_ModelVec *v16;
     f32 v20;
     f32 period2;
     f32 step2;
@@ -2193,12 +2203,12 @@ void fn_1_133E04(s32 arg0, s32 arg1) {
     f32 v22;
     u32 v24;
     f32 v25;
-    u32 v27;
+    struct fn_1_133E04_ModelVec *v27;
     s32 v32;
     f32 v33;
     u32 v35;
     f32 v36;
-    u32 v37;
+    struct fn_1_133E04_ModelVec *v37;
     s32 v42;
     u32 v50;
     u32 v51;
@@ -2235,8 +2245,8 @@ void fn_1_133E04(s32 arg0, s32 arg1) {
     loc_30[1] = 0.3f;
     loc_30[2] = 8.0e1f;
     loc_24[0] = loc_24[1] = loc_24[2] = 0.2f;
-    v4 = (u32)p_lbl_1_bss_38460[SCENE_MODELS_SEL]->entries[1].model;
-    *(Sig_fn_8006F038_Vec3 *)loc_18 = *(Sig_fn_8006F038_Vec3 *)((u8 *)v4 + 8);
+    v4 = (struct fn_1_133E04_ModelVec *)p_lbl_1_bss_38460[SCENE_MODELS_SEL]->entries[1].model;
+    *(Sig_fn_8006F038_Vec3 *)loc_18 = v4->unk_8;
     lbl_8006DCA4();
     lbl_8006E0A4(loc_30);
     lbl_8006E13C(loc_24);
@@ -2252,8 +2262,8 @@ void fn_1_133E04(s32 arg0, s32 arg1) {
     loc_30[1] = 0.3f;
     loc_30[2] = 8.0e1f;
     loc_24[0] = loc_24[1] = loc_24[2] = 0.18f;
-    v12 = (u32)p_lbl_1_bss_38460[SCENE_MODELS_SEL]->entries[2].model;
-    *(Sig_fn_8006F038_Vec3 *)loc_18 = *(Sig_fn_8006F038_Vec3 *)((u8 *)v12 + 8);
+    v12 = (struct fn_1_133E04_ModelVec *)p_lbl_1_bss_38460[SCENE_MODELS_SEL]->entries[2].model;
+    *(Sig_fn_8006F038_Vec3 *)loc_18 = v12->unk_8;
     lbl_8006DCA4();
     lbl_8006E0A4(loc_30);
     lbl_8006E13C(loc_24);
@@ -2274,8 +2284,8 @@ void fn_1_133E04(s32 arg0, s32 arg1) {
     loc_30[1] = 0.06f;
     loc_24[1] = loc_24[0] = 0.16f;
     loc_24[2] = 0.1f;
-    v16 = (u32)p_lbl_1_bss_38460[SCENE_MODELS_SEL]->entries[0].model;
-    *(Sig_fn_8006F038_Vec3 *)loc_18 = *(Sig_fn_8006F038_Vec3 *)((u8 *)v16 + 8);
+    v16 = (struct fn_1_133E04_ModelVec *)p_lbl_1_bss_38460[SCENE_MODELS_SEL]->entries[0].model;
+    *(Sig_fn_8006F038_Vec3 *)loc_18 = v16->unk_8;
     if (arg1 != 0) {
     v18 = 6.0f;
     } else {
@@ -2307,8 +2317,8 @@ void fn_1_133E04(s32 arg0, s32 arg1) {
     loc_30[0] = 4.2f;
     loc_30[1] = 1.8f;
     loc_24[2] = loc_24[1] = loc_24[0] = 0.2f;
-    v27 = (u32)p_lbl_1_bss_38460[SCENE_MODELS_SEL]->entries[3].model;
-    *(Sig_fn_8006F038_Vec3 *)loc_18 = *(Sig_fn_8006F038_Vec3 *)((u8 *)v27 + 8);
+    v27 = (struct fn_1_133E04_ModelVec *)p_lbl_1_bss_38460[SCENE_MODELS_SEL]->entries[3].model;
+    *(Sig_fn_8006F038_Vec3 *)loc_18 = v27->unk_8;
     v18 = arg1 ? 8.0f : 25.0f;
     period2 = 64.0f;
     v32 = period2;
@@ -2355,8 +2365,8 @@ void fn_1_133E04(s32 arg0, s32 arg1) {
     loc_24[0] = 0.56f;
     loc_24[1] = 0.4f;
     loc_24[2] = 0.5f;
-    v37 = (u32)p_lbl_1_bss_38460[SCENE_MODELS_SEL]->entries[4].model;
-    *(Sig_fn_8006F038_Vec3 *)loc_18 = *(Sig_fn_8006F038_Vec3 *)((u8 *)v37 + 8);
+    v37 = (struct fn_1_133E04_ModelVec *)p_lbl_1_bss_38460[SCENE_MODELS_SEL]->entries[4].model;
+    *(Sig_fn_8006F038_Vec3 *)loc_18 = v37->unk_8;
     limit3 = arg1 ? 0.0f : 2.0e1f;
     period3 = 160.0f;
     v42 = period3;
@@ -6870,8 +6880,8 @@ static const u32 lbl_1_rodata_9214[3] = {
     0x002C0014U, 0x00140014U, 0x0014002CU
 };
 
-static const u16 lbl_1_rodata_9220[6] = {
-    0x0060U, 0x0052U, 0x0052U, 0x0052U, 0x0060U, 0x0000U
+static const Copy9220 lbl_1_rodata_9220 = {
+    0x00600052U, 0x00520052U, 0x0060U
 };
 
 void fn_1_141754(s32 arg0, s32 arg1) {
@@ -6886,12 +6896,12 @@ void fn_1_141754(s32 arg0, s32 arg1) {
     u32 image;
     const FontDrawPacket *src;
 
-    copy9214.w[0] = *lbl_1_rodata_9214;
-    copy9214.w[1] = *(u32 *)((u8 *)lbl_1_rodata_9214 + 4);
-    copy9214.w[2] = *(u32 *)((u8 *)lbl_1_rodata_9214 + 8);
-    copy9220.w0 = *(u32 *)(lbl_1_rodata_9220);
-    copy9220.w1 = *(u32 *)((u8 *)lbl_1_rodata_9220 + 4);
-    copy9220.h = *(u16 *)((u8 *)lbl_1_rodata_9220 + 8);
+    copy9214.w[0] = lbl_1_rodata_9214[0];
+    copy9214.w[1] = lbl_1_rodata_9214[1];
+    copy9214.w[2] = lbl_1_rodata_9214[2];
+    copy9220.w0 = lbl_1_rodata_9220.w0;
+    copy9220.w1 = lbl_1_rodata_9220.w1;
+    copy9220.h = lbl_1_rodata_9220.h;
     image = (0x10000 - 0x5EF1);
     var_r27 = 0;
     var_r26 = 0;
