@@ -437,7 +437,7 @@ void fn_1_D3F88(void *base) {
     char *ptr;
 
     ptr = (char *)base + 0x10000;
-    count = *(s32 *)(ptr - 0x1820);
+    count = ((MdlloadCountHeader *)(ptr - 0x1820))->count;
     ptr -= 0x181c;
 
     while (count > 0) {
@@ -460,7 +460,7 @@ typedef struct ColorEntry {
 void fn_1_D3FDC(void *arg0, void *arg1) {
     s32 count;
     ColorEntry *entry = (ColorEntry *)((u8 *)arg0 + 0xE7E4);
-    count = *(s32 *)((u8 *)arg0 + 0xE7E0);
+    count = ((MdlloadCountHeader *)((u8 *)arg0 + 0xE7E0))->count;
     while (count > 0) {
         if ((entry->flags >> 28) & 1) {
             entry->red = 0.65f;
@@ -487,7 +487,7 @@ void fn_1_D4174(void *base, void *arg) {
     char *entry;
 
     entry = (char *)base + 0x10000;
-    remaining = *(s32 *)(entry - 0x1820);
+    remaining = ((MdlloadCountHeader *)(entry - 0x1820))->count;
     entry -= 0x181c;
 
     while (remaining > 0) {
