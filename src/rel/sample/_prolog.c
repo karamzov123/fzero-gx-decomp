@@ -11,6 +11,7 @@
 extern int fn_18_3FC(int, int, int, int);
 struct PrologFile { u8 pad[0x34]; u32 length; u32 callback; };
 struct PrologModule { u8 pad[0x20]; u32 size; u8 pad24[0x10]; u32 entry; u8 pad38[0x10]; u32 offset; };
+struct PrologName { u8 pad0[0x8]; u16 unk08; u8 pad0A[0xA]; u32 unk14; };
 extern int DVDOpen(const char *, struct PrologFile *);
 extern int DVDClose(struct PrologFile *);
 extern void *OSAllocFromArenaHi(u32,u32);
@@ -60,13 +61,13 @@ u32 _prolog(void) {
     name[11] = name[6];
     name[12] = name[7];
     half = PPC_LHBRX(name,10) + 0x203;
-    *(u16 *)(name+8) = half;
+    ((struct PrologName *)name)->unk08 = half;
     name[14] = half;
     name[13] = half >> 8;
     name[10] -= 0x33;
     name[17] -= 0x34;
     name[20] += 12;
-    *(u32 *)(name+20) ^= 0x62A782;
+    ((struct PrologName *)name)->unk14 ^= 0x62A782;
     name[19] ^= 11;
     DVDOpen((char *)name,&file);
     lab_t0 = name;
