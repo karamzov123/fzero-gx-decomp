@@ -6280,7 +6280,7 @@ void fn_1_93734(CarObject_93734 *car, void *name) {
 #define APPLYF(S, ID, F) \
     do { flags = 0; \
         if (S == &car->slots[0]) { \
-            EventNode *node = car->node; s32 value; void *target; \
+            EventNode *node = car->node; s32 value; EventNodeTarget *target; \
             if (node != 0) { \
                 value = fn_1_97174((void *)node, (void *)0, ((void *)fn_1_41418((void *)((S)->data->field_24), (ID) & 0xffff))); \
                 if (value < 0) { \
@@ -6288,11 +6288,11 @@ void fn_1_93734(CarObject_93734 *car, void *name) {
                 } \
                 node->field_12 = 0; \
                 if ((s32)node->field_26 > 0) { \
-                    target = node->field_28; \
+                    target = (EventNodeTarget *)node->field_28; \
                 } else { \
-                    target = ((u8 *)node->field_34 + -node->field_4c * 0xc); \
+                    target = (EventNodeTarget *)((u8 *)node->field_34 + -node->field_4c * 0xc); \
                 } \
-                *(u16 *)((u8 *)target + 0xa) = (u16)value; \
+                target->field_A = (u16)value; \
             } \
             fn_1_943F8((void *)car, (void *)(((void *)fn_1_41418((void *)((S)->strs), (ID) & 0xffff))), blend); \
         } \
