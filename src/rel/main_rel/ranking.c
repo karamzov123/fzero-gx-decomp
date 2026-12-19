@@ -650,6 +650,11 @@ void fn_1_15555C(void) {
     }
 }
 
+typedef struct {
+    u8 pad_0[0x40];
+    u32 course_id;
+} Fn1555B0State;
+
 s32 fn_1_1555B0(s32 value) {
     u8 *state = (u8 *)&lbl_1_bss_8EF20;
     s16 index_0;
@@ -662,11 +667,6 @@ s32 fn_1_1555B0(s32 value) {
     if (*(u32 *)state == 0) {
         return 0;
     }
-
-    typedef struct {
-        u8 pad_0[0x40];
-        u32 course_id;
-    } Fn1555B0State;
 
     ((Fn1555B0State *)state)->course_id = value;
     fn_1_12EF80(value, &index_0, &index_1);
