@@ -2008,12 +2008,18 @@ void fn_1_106084(u8 *base, s32 index, f32 t, f32 num, f32 den) {
     }
 }
 
+typedef struct {
+    u8 pad_0000[0x4000];
+    u8 unk_4000[0x8000];
+    s32 unk_C000;
+} Fn1067A8Buf;
+
 void fn_1_1067A8(void *arg0, f32 arg1, f32 arg2) {
     s32 result;
     s32 value;
     s32 count;
     s32 stride;
-    u8 *base;
+    Fn1067A8Buf *base;
     f32 scale;
     f32 offset;
 
@@ -2028,8 +2034,8 @@ void fn_1_1067A8(void *arg0, f32 arg1, f32 arg2) {
         fn_1_57714(value);
         fn_1_57720(1, 4, 5, 0);
         base = arg0;
-        stride = *(s32 *)(base + 0xC000);
-        fn_1_57CD0((stride & 0x7FFF) << 1, base + (result * stride << 5) + 0x4000);
+        stride = base->unk_C000;
+        fn_1_57CD0((stride & 0x7FFF) << 1, base->unk_4000 + (result * stride << 5));
         fn_1_57714(6);
     }
 }
