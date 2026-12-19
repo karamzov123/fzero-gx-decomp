@@ -1637,6 +1637,14 @@ typedef struct Fn10576CTarget {
     s32 unk_11C;
 } Fn10576CTarget;
 
+typedef struct Fn10576CEntry {
+    u8 pad_00[0x08];
+    u32 unk_08;
+    u8 pad_0C[0x01];
+    u8 unk_0D;
+    u8 pad_0E[0x12];
+} Fn10576CEntry;
+
 void fn_1_10576C(void) {
     BgCommonModelB *v22;
     BgCommonModels *p_lbl_1_bss_854B8;
@@ -1644,13 +1652,13 @@ void fn_1_10576C(void) {
     s32 v0;
     Fn10576CTarget *v7;
     u32 v8;
-    u32 v9;
+    Fn10576CEntry *v9;
     s32 v5;
     u32 v10;
     s32 i;
     u32 v4;
     u32 v12;
-    u32 v13;
+    Fn10576CEntry *v13;
     s32 v11;
     u32 v21;
     struct Table10576C loc_8;
@@ -1683,7 +1691,7 @@ void fn_1_10576C(void) {
     v1 = p_lbl_1_bss_854B8->unk_4;
     if (v1 != 0) {
         v8 = *(u32 *)((u8 *)*(u32 *)(v1->unk_8 + 8) + 8);
-        v9 = v8 + 64;
+        v9 = (Fn10576CEntry *)(v8 + 64);
         if (fn_1_3F114() - 1 <= v7->unk_11C && fn_1_3F114() != 0)
             v10 = (u32)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[12].model;
         else
@@ -1691,15 +1699,15 @@ void fn_1_10576C(void) {
         v4 = (u32)((BgModelHeader *)v10)->unk_24;
         i = 0;
         while (i < *(u16 *)(v8 + 24)) {
-            if (*(u8 *)(v9 + 13) == 1) *(u32 *)(v9 + 8) = v4;
-            v9 += 32;
+            if (v9->unk_0D == 1) v9->unk_08 = v4;
+            v9++;
             i++;
         }
     }
     v5 = lbl_1_bss_854B8.unk_0;
     if ((u32)v5 != 0) {
         v12 = *(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(v5 + 8) + 8) + 8);
-        v13 = v12 + 64;
+        v13 = (Fn10576CEntry *)(v12 + 64);
         {
             static const struct Table10576C table = { { 17, 15, 14, 13, 19, 20, 27, 28, 29, 30 } };
             loc_8 = table;
@@ -1714,8 +1722,8 @@ void fn_1_10576C(void) {
         v10 = (u32)((BgModelHeader *)v10)->unk_24;
         v11 = 0;
         while (v11 < *(u16 *)(v12 + 24)) {
-            if (*(u8 *)(v13 + 13) == 1) *(u32 *)(v13 + 8) = v10;
-            v13 += 32;
+            if (v13->unk_0D == 1) v13->unk_08 = v10;
+            v13++;
             v11++;
         }
     }
