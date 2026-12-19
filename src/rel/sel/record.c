@@ -368,13 +368,20 @@ void fn_10_26554(void) {
         }
         fn_1_B7CE4(1, work);
         {
-            u8 data[0x24];
-            memset(data, 0, 0x24);
-            data[0] = 1;
-            *(u32 *)(data + 4) = 4;
-            *(void **)(data + 0xc) = &lbl_1_bss_718E0;
-            *(void **)(data + 8) = work;
-            fn_1_AA6D8(0, 0, data);
+            struct {
+                u8 type;
+                u8 pad_01[3];
+                u32 cmd;
+                void *work;
+                void *dst;
+                u8 pad_10[0x14];
+            } data;
+            memset(&data, 0, sizeof(data));
+            data.type = 1;
+            data.cmd = 4;
+            data.dst = &lbl_1_bss_718E0;
+            data.work = work;
+            fn_1_AA6D8(0, 0, &data);
         }
     }
 }

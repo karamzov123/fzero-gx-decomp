@@ -4273,28 +4273,33 @@ void fn_1_80F80(u32 *p, s16 idx, s16 mask)
 /* fzgx:end fn_1_80F80 */
 
 /* fzgx:begin fn_1_810E4 */
+typedef struct Fn1810E4Slot {
+    u32 unk_00;
+    void *unk_04;
+} Fn1810E4Slot;
+
 void fn_1_810E4(u32 arg0) {
-    u32 v1;
-    u32 v2;
+    Fn1810E4Slot *v1;
+    void *v2;
     u32 v3;
-{
-    s32 v0;
-    v0 = 0;
-    v1 = arg0;
-    while ((s16)v0 < 3) {
-    v2 = *(u32 *)(v1 + 4);
-    if (v2 != 0) {
-    fn_80071718((void *)v2);
-    *(u32 *)((u8 *)v1 + 4) = 0;
-    }
-    v3 = *(u32 *)(v1);
-    if (v3 != 0) {
-    fn_800711A8( (v3));
-    *(u32 *)((u8 *)v1 + 0) = 0;
-    }
-    v1 += 8;
-    v0++;
-}
+    {
+        s32 v0;
+        v0 = 0;
+        v1 = (Fn1810E4Slot *)arg0;
+        while ((s16)v0 < 3) {
+            v2 = v1->unk_04;
+            if (v2 != 0) {
+                fn_80071718(v2);
+                v1->unk_04 = 0;
+            }
+            v3 = v1->unk_00;
+            if (v3 != 0) {
+                fn_800711A8(v3);
+                v1->unk_00 = 0;
+            }
+            v1++;
+            v0++;
+        }
     }
 }
 /* fzgx:end fn_1_810E4 */
@@ -6677,14 +6682,15 @@ void fn_1_863E4(int index, void *arg) {
 
 /* fzgx:begin fn_1_8645C */
 void fn_1_8645C(int index, void *arg) {
+    f32 (*mtx)[4] = (f32 (*)[4])arg;
     f32 v;
 
     if ((int)fn_80007D58( lbl_1_bss_6D838[index].mtx[0]) != 0) {
         lbl_8006D784(arg);
         v = 0.0f;
-        *(f32 *)((u8 *)arg + 0xc) = v;
-        *(f32 *)((u8 *)arg + 0x1c) = v;
-        *(f32 *)((u8 *)arg + 0x2c) = v;
+        mtx[0][3] = v;
+        mtx[1][3] = v;
+        mtx[2][3] = v;
     } else {
         lbl_8006DD14(lbl_1_bss_6D838[index].mtx, arg);
     }
