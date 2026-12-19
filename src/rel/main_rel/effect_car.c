@@ -1129,15 +1129,27 @@ void fn_1_69BCC(EffectObject *effect) {
 #define CARF(o) (*(f32 *)((u8 *)arg0 + (o)))
 void fn_1_6A7A4(u32 arg0, void *arg1) {
     typedef struct {
+        u32 flags;
+        u8 pad_04[0x1C];
+        Vec3 pos;
+        u8 pad_2C[0x30];
+    } Fn1_6A7A4Wheel;
+    typedef struct {
         u8 pad_00[0x18];
         s16 id;
         u8 pad_1A[0x1E];
         u32 data;
+        Vec3 pos;
+        Vec3 vel;
+        u8 pad_54[0x34];
+        f32 drag;
+        u8 pad_8C[0x2C];
+        u8 mtx[0x30];
     } Fn1_6A7A4Car;
     Fn1_6A7A4Car *car = (Fn1_6A7A4Car *)arg0;
     CarBody *v0;
     s32 v1;
-    u8 *v2;
+    Fn1_6A7A4Wheel *wheel;
     s32 v5;
     f32 v4;
     s32 v3;
@@ -1149,7 +1161,7 @@ void fn_1_6A7A4(u32 arg0, void *arg1) {
     f32 z, factor, clamp, speed;
     f32 dot;
     f32 tz, ty, tx;
-    lbl_8006DD14((void *)(arg0 + 184), &loc_8);
+    lbl_8006DD14(car->mtx, &loc_8);
     v0 = (CarBody *)car->data;
     fn_1_868C0((s8)car->id);
     t2 = fn_1_58C4();
@@ -1194,12 +1206,12 @@ void fn_1_6A7A4(u32 arg0, void *arg1) {
         }
         break;
     }
-    v2 = (u8 *)v0 + 0x244;
+    wheel = (Fn1_6A7A4Wheel *)((u8 *)v0 + 0x244);
     memset(&effect, 0, 0xe8);
     effect.id = car->id;
     effect.type = 5;
     effect.view_mask = 0xffff;
-    effect.drag = CARF(0x88);
+    effect.drag = car->drag;
     v4 = 0.8f + (0.2f * (fn_1_584AC() / 32767.0f));
     z = 0.5f * (1.0f + v4);
     effect.color.x = (128.0f * v4) / 255.0f;
@@ -1210,13 +1222,13 @@ void fn_1_6A7A4(u32 arg0, void *arg1) {
     effect.dir.z = normal->z + (0.4f * (fn_1_584AC() / 32767.0f - 0.5f));
     lbl_8006D668(&effect.dir);
     effect.unk_AC = 0x12;
-    if (!fn_1_66B8((void *)(arg0 + 0x3c), 8.0f)) return;
+    if (!fn_1_66B8(&car->pos, 8.0f)) return;
     lbl_8006DC6C(&loc_8);
-    mathutil_mtxA_set_translate((Vec3 *)(arg0 + 0x3c));
+    mathutil_mtxA_set_translate(&car->pos);
     v3 = 4;
     do {
-        if (!(*(u32 *)v2 & 2)) {
-            effect.pos = *(Vec3 *)(v2 + 0x20);
+        if (!(wheel->flags & 2)) {
+            effect.pos = wheel->pos;
             fn_8006E250(&effect.pos, &effect.pos);
             effect.pos.x *= 2.0;
             if ((s8)v0->unk_475 != -1 &&
@@ -1227,9 +1239,9 @@ void fn_1_6A7A4(u32 arg0, void *arg1) {
             }
             lbl_8006E1B0(&effect.pos, &effect.pos);
             factor = 0.7f + (0.4f * (fn_1_584AC() / 32767.0f));
-            effect.vel.x = CARF(0x48) * factor;
-            effect.vel.y = CARF(0x4c) * factor;
-            effect.vel.z = CARF(0x50) * factor;
+            effect.vel.x = car->vel.x * factor;
+            effect.vel.y = car->vel.y * factor;
+            effect.vel.z = car->vel.z * factor;
             dot = effect.vel.x * normal->x;
             dot = __fmadds(effect.vel.y, normal->y, dot);
             dot = __fmadds(effect.vel.z, normal->z, dot);
@@ -1249,14 +1261,14 @@ void fn_1_6A7A4(u32 arg0, void *arg1) {
             effect.pos.x -= effect.vel.x;
             effect.pos.y -= effect.vel.y;
             effect.pos.z -= effect.vel.z;
-            effect.unk_94.x = 0.5f * (effect.pos.x + CARF(0x3c));
-            effect.unk_94.y = 0.3f + (0.5f * (effect.pos.y + CARF(0x40)));
-            effect.unk_94.z = 0.5f * (effect.pos.z + CARF(0x44));
-            tx = 1.5f * CARF(0x48);
+            effect.unk_94.x = 0.5f * (effect.pos.x + car->pos.x);
+            effect.unk_94.y = 0.3f + (0.5f * (effect.pos.y + car->pos.y));
+            effect.unk_94.z = 0.5f * (effect.pos.z + car->pos.z);
+            tx = 1.5f * car->vel.x;
             effect.unk_A0.x = tx;
-            ty = 1.5f * CARF(0x4c);
+            ty = 1.5f * car->vel.y;
             effect.unk_A0.y = ty;
-            tz = 1.5f * CARF(0x50);
+            tz = 1.5f * car->vel.z;
             effect.unk_A0.z = tz;
             v4 = lbl_8006D0B4(mathutil_sum_of_sq_3(tx, ty, tz));
             effect.unk_A0.x += (v4 * (fn_1_584AC() / 32767.0f - 0.5f));
@@ -1264,7 +1276,7 @@ void fn_1_6A7A4(u32 arg0, void *arg1) {
             effect.unk_A0.z += (v4 * (fn_1_584AC() / 32767.0f - 0.5f));
             fn_1_58F50(&effect);
         }
-        v2 += 0x5c;
+        wheel++;
     } while (--v3 > 0);
 }
 #undef CARF
