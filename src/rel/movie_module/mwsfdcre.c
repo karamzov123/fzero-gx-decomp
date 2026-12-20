@@ -81,7 +81,7 @@ extern void LSC_SetStmHndl(LSC *loader, ADXStream *stream);                     
 extern void LSC_Destroy(LSC *loader);                                        /* LSC_Destroy */
 extern LSC *LSC_Create(SJ *sj);                                             /* LSC_Create */
 extern void SFD_SetAdxtPara(SfdAdxtParameters *parameters);                      /* SFD_SetAdxtPara */
-extern void fn_12_23E0C(const void *data, int size, SfdHeaderInf *inf);      /* SFD_GetHdrInf */
+extern void SFD_GetHdrInf(const void *data, int size, SfdHeaderInf *inf);      /* SFD_GetHdrInf */
 extern int sflib_SetErrorCallback(SfdHandle *sfd, void (*callback)(MwsPlayer *player, int error), MwsPlayer *player); /* SFD_SetErrFn */
 extern int fn_12_2A434(SfdHandle *sfd, void *buffer, int count, int element_size); /* SFD_SetPicUsrBuf */
 extern int fn_12_2A5C8(SfdHandle *sfd, int condition, int value);            /* SFD_SetMpvCond */
@@ -894,7 +894,7 @@ void mwPlyGetHdrInf(const void *data, int size, MwsHeaderInf *output) {
         return;
     }
     memset(&inf, 0, sizeof(inf));
-    fn_12_23E0C(data, size, &header);
+    SFD_GetHdrInf(data, size, &header);
     if (header.is_sofdec == 0 || header.is_valid == 0) {
         *output = inf;
         output->is_playable = 0;

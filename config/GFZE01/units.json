@@ -13901,12 +13901,12 @@
       "SFCON_IsSystemEndcodeSkip",
       "SFCON_IsEndcodeSkip",
       "SFD_SetConcatPlay",
-      "fn_12_232DC",
-      "fn_12_23410",
-      "fn_12_23700",
-      "fn_12_2396C",
-      "fn_12_23BFC",
-      "fn_12_23E0C"
+      "sfd_AnalyzeMpegVideo",
+      "sfd_AnalyzeAdxAllOffsets",
+      "sfd_AnalyzeAudioPackets",
+      "sfd_AnalyzeSystemStream",
+      "sfd_AnalyzeHeaderInf",
+      "SFD_GetHdrInf"
     ]
   },
   {
