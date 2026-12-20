@@ -1700,10 +1700,10 @@
     "MWSFD_IsFrmDivField",
     "MWSFSFX_IsFrmCcs",
     "MWSFSFX_SetPicUsrDat",
-    "fn_12_35084",
-    "fn_12_35108",
-    "fn_12_35138",
-    "fn_12_3515C",
+    "MWSFSFX_GetSfxParams",
+    "MWSFSFX_SetSfxParams",
+    "MWSFSFX_ClearSfxState",
+    "MWSFSFX_ResetSfxState",
     "mwsftag_GetAinfFromSj",
     "MWSFTAG_UpdateTagInf",
     "MWSFTAG_ResetAinfSj",
@@ -1721,7 +1721,7 @@
     "mwPlyFxSetCompoMode",
     "mwPlyFxCnvFrmZ32",
     "mwPlyFxCnvFrmZ16",
-    "fn_12_35914",
+    "mwPlyFxCnvFrmYUV422TwoPlane",
     "mwPlyFxCnvFrmYUV422",
     "mwPlyFxCnvFrmARGB8888",
     "MWSFSFX_CnvFrmInfToSfx",
@@ -1730,7 +1730,7 @@
     "MWSFSFX_CalcHnWorkSiz",
     "MWSFSFX_Finish",
     "mwsfsfx_SfxErrCbFn",
-    "fn_12_35E04"
+    "MWSFSFX_Init"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/mwply/mwsfdsfx.c",
    "how": {

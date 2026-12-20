@@ -86,7 +86,7 @@ static void mwsftag_SetSfxTag(MwsPlayer *player);
 
 /* MWSFSFX_Init */
 void mwsfsfx_SfxErrCbFn(void *object, const char *message);
-void fn_12_35E04(void) {
+void MWSFSFX_Init(void) {
     fn_12_341C();
     fn_12_33BC(mwsfsfx_SfxErrCbFn, 0);
 }
@@ -276,7 +276,7 @@ void mwPlyFxCnvFrmYUV422(MwsPlayer *player, MwsFrame *frame, void *output) {
 }
 
 /* mwPlyFxCnvFrmYUV422 to two planes */
-void fn_12_35914(MwsPlayer *player, MwsFrame *frame, void *luma, void *chroma) {
+void mwPlyFxCnvFrmYUV422TwoPlane(MwsPlayer *player, MwsFrame *frame, void *luma, void *chroma) {
     SFXFrameInfo info;
     SFXHandle *sfx;
 
@@ -588,19 +588,19 @@ static void mwsftag_SetSfxTag(MwsPlayer *player) {
     fn_12_818(sfx, result.data, result.len);
 }
 
-void fn_12_3515C(MwsPlayer *player) {
+void MWSFSFX_ResetSfxState(MwsPlayer *player) {
     fn_12_7C4(player->sfx);
 }
 
-void fn_12_35138(MwsPlayer *player) {
+void MWSFSFX_ClearSfxState(MwsPlayer *player) {
     fn_12_7A0(player->sfx);
 }
 
-void fn_12_35108(MwsPlayer *player, int value_a, int value_b, int flag) {
+void MWSFSFX_SetSfxParams(MwsPlayer *player, int value_a, int value_b, int flag) {
     fn_12_77C(player->sfx, value_a, value_b, flag == 1);
 }
 
-void fn_12_35084(MwsPlayer *player, int *value_a, int *value_b, int *flag) {
+void MWSFSFX_GetSfxParams(MwsPlayer *player, int *value_a, int *value_b, int *flag) {
     int a;
     int b;
     int f;

@@ -51,7 +51,7 @@ extern void MWSFSVM_EntryIdleFunc(int (*function)(void *object), void *object); 
 extern void MWSFSVM_DeleteIdleFunc(void);               /* MWSFSVM_DeleteIdleFunc */
 extern int MWSTM_InitStatic(void);                /* MWSTM_InitStatic */
 extern int MWSTM_FinishStatic(void);                /* MWSTM_FinishStatic */
-extern void fn_12_35E04(void);               /* MWSFSFX_Init */
+extern void MWSFSFX_Init(void);               /* MWSFSFX_Init */
 extern void MWSFSFX_Finish(void);               /* MWSFSFX_Finish */
 extern void MWSFSVR_SetMwsfdSvrFlg(int enabled);        /* MWSFSVR_SetMwsfdSvrFlg */
 extern int MWSFSVR_VsyncThrdProc(void *object);        /* MWSFSVR_VsyncThrdProc */
@@ -121,7 +121,7 @@ void mwPlyInitSfdFx(MwsInitParam *parameter) {
         MWSFD_SetCond(0, 7, 1);
         LSC_Init();
         LSC_EntryErrFunc(mwsflib_LscErrFunc, 0);
-        fn_12_35E04();
+        MWSFSFX_Init();
         MWSFSVM_EntryIdVfunc(2, MWSFSVR_VsyncThrdProc, 0);
         MWSFSVM_EntryMainFunc(MWSFSVR_MainThrdProc, 0);
         MWSFSVM_EntryIdleFunc(MWSFSVR_IdleThrdProc, 0);
