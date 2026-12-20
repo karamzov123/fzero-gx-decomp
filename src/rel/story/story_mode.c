@@ -224,7 +224,7 @@ extern void fn_1_12B4(void);
 extern void fn_1_12FC(void);
 extern void fn_1_1300(void);
 
-void fn_7_4108(StoryContext *context, StoryTrigger *triggers, GameTask *task);
+void Scenario_Init(StoryContext *context, StoryTrigger *triggers, GameTask *task);
 void Scenario_Main(StoryContext *context);
 void Scenario_Disp(void);
 void fn_7_244(void);
@@ -5077,7 +5077,7 @@ void fn_7_1400(void) {
     fn_1_3EFF0(fn_7_2114, 1);
     lbl_7_bss_24 = 0;
     lbl_7_bss_48.unk_248 = lbl_7_bss_10->difficulty;
-    fn_7_4108(&lbl_7_bss_48, lbl_7_bss_14->triggers[0], NULL);
+    Scenario_Init(&lbl_7_bss_48, lbl_7_bss_14->triggers[0], NULL);
     Scenario_Main(&lbl_7_bss_48);
     lbl_1_bss_96A = 140;
 }
@@ -5440,7 +5440,7 @@ void fn_7_2114(GameTask *task) {
 /* fzgx:begin fn_7_2170 */
 s32 fn_7_2170(GameTask *task) {
     if (lbl_7_bss_14->triggers[1] != NULL) {
-        fn_7_4108(&lbl_7_bss_48, lbl_7_bss_14->triggers[1], task);
+        Scenario_Init(&lbl_7_bss_48, lbl_7_bss_14->triggers[1], task);
         Scenario_Main(&lbl_7_bss_48);
     }
     return 0;
@@ -5462,10 +5462,10 @@ s32 fn_7_21C8(GameTask *task) {
     task->flags |= 8;
     fn_7_3FCC();
     if (lbl_7_bss_14->triggers[2] != NULL) {
-        fn_7_4108(&lbl_7_bss_48, lbl_7_bss_14->triggers[2], task);
+        Scenario_Init(&lbl_7_bss_48, lbl_7_bss_14->triggers[2], task);
         Scenario_Main(&lbl_7_bss_48);
     }
-    fn_7_4108(&lbl_7_bss_48, lbl_7_bss_14->triggers[3], task);
+    Scenario_Init(&lbl_7_bss_48, lbl_7_bss_14->triggers[3], task);
     fn_1_435C(lbl_7_bss_18);
     lbl_7_data_12E68 = fn_1_3F8C("Scenario_Main", Scenario_Main, &lbl_7_bss_48, 1);
     fn_1_435C(lbl_7_bss_1C);

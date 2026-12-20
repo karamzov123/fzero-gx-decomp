@@ -15487,12 +15487,12 @@
     ],
     "split_next_for": {
       "GFZJ01": {
-        ".text": "fn_7_4108",
+        ".text": "Scenario_Init",
         ".rodata": "0x460",
         ".data": "lbl_7_data_13FE0"
       },
       "GFZP01": {
-        ".text": "fn_7_4108",
+        ".text": "Scenario_Init",
         ".rodata": "lbl_7_rodata_780",
         ".data": "lbl_7_data_13FE0"
       }
@@ -15502,13 +15502,13 @@
     "module": "story",
     "source": "rel/story/story_mode_b.c",
     "symbols": [
-      "fn_7_4108",
+      "Scenario_Init",
       "Scenario_Main",
       "Scenario_Disp",
-      "fn_7_4648",
-      "fn_7_4E28",
-      "fn_7_4EF8",
-      "fn_7_4FD0"
+      "Scenario_EvalTrigger",
+      "Scenario_CompareS32",
+      "Scenario_CompareF32",
+      "Scenario_RunAction"
     ],
     "status": "matching",
     "mw_version": null,

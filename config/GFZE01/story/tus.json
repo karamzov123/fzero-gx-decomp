@@ -100,13 +100,13 @@
    ],
    "anchor_refs": [],
    "functions": [
-    "fn_7_4108",
+    "Scenario_Init",
     "Scenario_Main",
     "Scenario_Disp",
-    "fn_7_4648",
-    "fn_7_4E28",
-    "fn_7_4EF8",
-    "fn_7_4FD0"
+    "Scenario_EvalTrigger",
+    "Scenario_CompareS32",
+    "Scenario_CompareF32",
+    "Scenario_RunAction"
    ],
    "confidence": {
     "text+data": 7,
