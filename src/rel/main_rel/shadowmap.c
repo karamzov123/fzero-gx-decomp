@@ -108,11 +108,11 @@ extern void *fn_1_54384(f32);
 extern int fn_1_56724(void);
 extern s32 fn_1_66B8(s32, f32);
 extern void fn_1_870BC(void *, s32, void *, s32, s32, f32);
-void fn_1_571E8(ShadowQuad *quad);
+void shadowmap_draw_quad(ShadowQuad *quad);
 
 static const ShadowColor lbl_1_rodata_28B0 = {0, 0, 0, 0};
 
-void fn_1_5672C(ShadowMap *maps, int count) {
+void shadowmap_init(ShadowMap *maps, int count) {
     void *size;
     int i;
     ShadowMap *map;
@@ -136,7 +136,7 @@ void fn_1_5672C(ShadowMap *maps, int count) {
 }
 
 // Register each entry's resources, then clear it for reuse.
-void fn_1_56858(ShadowMap *maps, u32 count) {
+void shadowmap_free(ShadowMap *maps, u32 count) {
     u32 i;
     ShadowMap *map;
 
@@ -147,7 +147,7 @@ void fn_1_56858(ShadowMap *maps, u32 count) {
     }
 }
 
-void fn_1_568EC(ShadowMap *map, ShadowTarget *target, ShadowModel *model) {
+void shadowmap_set_target(ShadowMap *map, ShadowTarget *target, ShadowModel *model) {
     map->target = target;
     map->model = model;
 }
@@ -160,7 +160,7 @@ static inline void shadow_set_chan(ShadowColor color) {
     fn_800725DC(color);
 }
 
-void fn_1_568F8(ShadowMap *map) {
+void shadowmap_render(ShadowMap *map) {
     ShadowTarget *target;
     ShadowModel *model;
     s32 flag;
@@ -277,7 +277,7 @@ static inline void fn_1_56D4C_negate(ShadowVec *src, ShadowVec *dst) {
     dst->z = -src->z;
 }
 /* locked-cache current matrix (translation column) */
-void fn_1_56D4C(ShadowMap *entry) {
+void shadowmap_update(ShadowMap *entry) {
     ShadowTarget *target;
     f32 (*m)[4];
     f32 dist;
@@ -387,7 +387,7 @@ void fn_1_56D4C(ShadowMap *entry) {
     }
 }
 
-void fn_1_571E8(ShadowQuad *quad) {
+void shadowmap_draw_quad(ShadowQuad *quad) {
     ShadowColor color;
 
     fn_80073778(quad->texObj, 0);
@@ -432,7 +432,7 @@ void fn_1_571E8(ShadowQuad *quad) {
 /* The two FLAG_BIT tests: F-Zero AX (disc GFZJ8P Rev C, main.dol, address 800b4a00) tests the same two bits as
  * one-bit fields compared as signed, next to ordinary mask tests. With plain shifts 5 rows differ: the flag word and
  * the literal pool's base change registers. */
-void fn_1_5745C(ShadowMap *src, ShadowColor *color) {
+void shadowmap_queue_quad(ShadowMap *src, ShadowColor *color) {
     u32 flags;
     void *list;
     ShadowQuad *quad;
@@ -459,7 +459,7 @@ void fn_1_5745C(ShadowMap *src, ShadowColor *color) {
     }
     lbl_8006DFC4(src->mtx);
     list = fn_1_54384(lbl_801A6D00->mtxA[2][3]);
-    quad->draw = fn_1_571E8;
+    quad->draw = shadowmap_draw_quad;
     /* The camera position is the locked-cache matrix's translation. */
     mathutil_mtxA_get_translate_vec((f32 *)LC_BASE, &lbl_801A66CC->scratchVec);
     lbl_801A66CC->scratchVec.z = -lbl_801A66CC->scratchVec.z;

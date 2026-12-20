@@ -2265,12 +2265,12 @@ extern void fn_1_56298(f32, f32, f32, f32);
 extern void fn_1_5631C(GXColor *);
 extern void fn_1_5634C(u32);
 extern void fn_1_566EC(s32, s32);
-extern void fn_1_5672C(void *, int);
-extern void fn_1_56858(void *, int);
-extern void fn_1_568EC(void *, void *, void *);
-extern void fn_1_568F8(void *);
-extern void fn_1_56D4C(void *);
-extern void fn_1_5745C(void *, GXColor *);
+extern void shadowmap_init(void *, int);
+extern void shadowmap_free(void *, int);
+extern void shadowmap_set_target(void *, void *, void *);
+extern void shadowmap_render(void *);
+extern void shadowmap_update(void *);
+extern void shadowmap_queue_quad(void *, GXColor *);
 extern void fn_1_591A0(s32 id);
 extern void fn_1_68B6C(s8, s8);
 extern void fn_1_6914(u32 index, u32 *output);
@@ -4968,7 +4968,7 @@ void fn_1_82724(void *arg0, void *arg1, CarInitInput *input, u32 count, u32 arg4
     {
         int shadowMode = lbl_1_bss_6D84A;
         lbl_1_bss_6D844 = shadow;
-        fn_1_5672C(shadow, shadowMode);
+        shadowmap_init(shadow, shadowMode);
     }
     fn_1_A7294(lbl_1_bss_6D83C, count);
     fn_1_A744C(lbl_1_bss_6D83C, count);
@@ -4994,10 +4994,10 @@ void fn_1_82724(void *arg0, void *arg1, CarInitInput *input, u32 count, u32 arg4
     objectBase = lbl_1_bss_6D83C;
     for (i = 0; i < count; i++, runtimeBase++, shadowBase++, objectBase++) {
         fn_1_435C(arg0);
-        fn_1_3F8C((char *)(data + 0x14d4), fn_1_56D4C, shadowBase, 0x16);
+        fn_1_3F8C((char *)(data + 0x14d4), shadowmap_update, shadowBase, 0x16);
         fn_1_435C(arg1);
-        fn_1_568EC(shadowBase, runtimeBase, objectBase);
-        fn_1_3F8C((char *)(data + 0x14e4), fn_1_568F8, shadowBase, 0);
+        shadowmap_set_target(shadowBase, runtimeBase, objectBase);
+        fn_1_3F8C((char *)(data + 0x14e4), shadowmap_render, shadowBase, 0);
         fn_1_3F8C((char *)(data + 0x14f8), fn_1_84860, objectBase, 0x11);
         if (lbl_1_bss_960 == 10)
             continue;
@@ -6126,7 +6126,7 @@ void fn_1_84860(Car *car) {
             shadow.g = 0;
             shadow.b = 0;
             shadow.a = 128.0f * scale;
-            fn_1_5745C((u8 *)lbl_1_bss_6D844 + body->index * 0x4c, &shadow);
+            shadowmap_queue_quad((u8 *)lbl_1_bss_6D844 + body->index * 0x4c, &shadow);
         }
     }
 
@@ -6309,7 +6309,7 @@ void fn_1_85688(void) {
     s32 cnt;
     u32 t;
 
-    fn_1_56858((void *)lbl_1_bss_6D844, lbl_1_bss_6D84A);
+    shadowmap_free((void *)lbl_1_bss_6D844, lbl_1_bss_6D84A);
     fn_1_46B4(__OSCurrHeap, lbl_1_bss_6D844, lbl_1_data_1FFF0, 0xdfa);
 
     i = 0;

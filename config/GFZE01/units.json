@@ -12226,13 +12226,13 @@
     "module": "main_rel",
     "source": "rel/main_rel/shadowmap.c",
     "symbols": [
-      "fn_1_5672C",
-      "fn_1_56858",
-      "fn_1_568EC",
-      "fn_1_568F8",
-      "fn_1_56D4C",
-      "fn_1_571E8",
-      "fn_1_5745C"
+      "shadowmap_init",
+      "shadowmap_free",
+      "shadowmap_set_target",
+      "shadowmap_render",
+      "shadowmap_update",
+      "shadowmap_draw_quad",
+      "shadowmap_queue_quad"
     ],
     "status": "matching",
     "mw_version": null,
