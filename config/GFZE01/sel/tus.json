@@ -269,14 +269,14 @@
     154568
    ],
    "functions": [
-    "fn_10_2325C",
-    "fn_10_23990",
-    "fn_10_2406C",
-    "fn_10_24BD0",
-    "fn_10_25610",
-    "fn_10_25888",
-    "fn_10_25BC8",
-    "fn_10_25CB0"
+    "name_entry_fixed_letter_task",
+    "name_entry_line_task",
+    "name_entry_main_task",
+    "name_entry_disp_main_task",
+    "name_entry_init",
+    "name_entry_update",
+    "name_entry_finish",
+    "name_entry_confirm_default"
    ],
    "confidence": {
     "text+data": 2,

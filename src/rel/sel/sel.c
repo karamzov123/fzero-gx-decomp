@@ -1167,10 +1167,10 @@ extern void fn_1_8F494(void *);
 extern void fn_80071718(void *);
 extern void fn_10_1B65C(void);
 extern void SelMagNameInputDisp(void);
-extern u32 fn_10_25610(u32, u32, u32);
-extern void fn_10_25CB0(void);
-extern s32 fn_10_25888(void);
-extern void fn_10_25BC8(void);
+extern u32 name_entry_init(u32, u32, u32);
+extern void name_entry_confirm_default(void);
+extern s32 name_entry_update(void);
+extern void name_entry_finish(void);
 extern void SelChallengerStandbyDisp(void);
 extern u8 fn_1_D6688(void);
 u8 lbl_10_bss_52EFC[0x2700];
@@ -4744,7 +4744,7 @@ void fn_10_8314(void) {
     lbl_10_bss_51744 = 0;
     lbl_10_bss_14 = -1;
     lbl_1_bss_8B3A0.unk_129 = 1;
-    fn_10_25610(lbl_10_bss_49384, lbl_10_bss_49388, lbl_1_bss_8B3A0.port);
+    name_entry_init(lbl_10_bss_49384, lbl_10_bss_49388, lbl_1_bss_8B3A0.port);
 }
 /* fzgx:end fn_10_8314 */
 
@@ -4774,9 +4774,9 @@ void fn_10_83C0(void) {
         } else {
             if (fn_1_12F228() != 0) {
                 fn_1_12F1E8(0);
-                fn_10_25CB0();
+                name_entry_confirm_default();
             }
-            if (fn_10_25888() != 0) {
+            if (name_entry_update() != 0) {
                 lbl_1_bss_8B3A0.unk_129 = 0;
                 fn_1_12F1E8(0);
                 fn_1_4A00(0, lbl_10_bss_4938C, lbl_10_bss_49388);
@@ -4790,7 +4790,7 @@ void fn_10_83C0(void) {
 
 /* fzgx:begin fn_10_84DC */
 void fn_10_84DC(void) {
-    fn_10_25BC8();
+    name_entry_finish();
     if ((lbl_10_bss_51740) != -1) {
         fn_1_435C((void *)(lbl_10_bss_49388));
         fn_1_426C(lbl_10_bss_51740);

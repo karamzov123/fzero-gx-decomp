@@ -1,8 +1,8 @@
 # Local symbols that the dead-stripping link may remove (tools/rel_strip_check.py).
 # Each entry is a static helper that MWCC inlined at every call. Retail holds the inlined copy.
-name_entry_glyph_size        # name_entry.c, inlined four times in fn_10_23990
-name_entry_set_default_name  # name_entry.c, inlined in fn_10_25888 and fn_10_25CB0
-name_entry_add_letter        # name_entry.c, inlined in fn_10_25888 (two times) and fn_10_25CB0
+name_entry_glyph_size        # name_entry.c, inlined four times in name_entry_line_task
+name_entry_set_default_name  # name_entry.c, inlined in name_entry_update and name_entry_confirm_default
+name_entry_add_letter        # name_entry.c, inlined in name_entry_update (two times) and name_entry_confirm_default
 sel_draw_radar_rings         # sel.c, inlined in fn_10_19924
 sel_update_noise             # sel.c, inlined in fn_10_12E34
 sel_draw_wide_bar            # sel.c, inlined in fn_10_19F70
