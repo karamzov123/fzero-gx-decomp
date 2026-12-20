@@ -278,7 +278,7 @@ extern void fn_1_FA01C(void);
 extern s32 fn_1_FA088(void);
 extern void fn_1_FA0A0(void);
 extern void get_line_update(void);
-extern void fn_1_129D9C(void *, Vec3 *, u8 *, void *, u8, u8, u8, f32);
+extern void accessory_b_draw_marker_tag(void *, Vec3 *, u8 *, void *, u8, u8, u8, f32);
 extern s16 fn_1_12C710(s32);
 extern s16 fn_1_12C7B8(s32);
 extern s16 fn_1_12C930(s16);
@@ -1658,7 +1658,7 @@ void fn_15_2D74(void) {
         lbl_8006D7DC(&lbl_15_bss_9C[i]->unk_A8);
         lbl_8006DFC4(motion + 0x214);
         lbl_8006DB74(mtx);
-        fn_1_129D9C(mtx, &pos, 0, lbl_1_bss_38458->entries[table[lbl_15_bss_2C->order[i]]].model, 0, 0, 1, scale);
+        accessory_b_draw_marker_tag(mtx, &pos, 0, lbl_1_bss_38458->entries[table[lbl_15_bss_2C->order[i]]].model, 0, 0, 1, scale);
     }
 }
 /* fzgx:end fn_15_2D74 */

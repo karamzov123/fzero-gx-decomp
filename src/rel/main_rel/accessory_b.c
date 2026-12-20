@@ -105,20 +105,20 @@ extern void mathutil_mtxA_rotate_z_s_c(f32, f32);
 #include "game/game_main.h"
 #include "mathutil_data.h"
 
-void fn_1_128F10(void);
+void accessory_b_reset(void);
 void Check(void);
 void CheckDisp(void);
-void fn_1_12999C(void);
-void fn_1_129D9C(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4, u8 arg5, u8 arg6, u8 arg7, f32 arg3);
-void fn_1_12A080(void);
-void fn_1_12A0E0(DisplayData *arg0);
-s8 fn_1_12A24C(s8 arg);
+void accessory_b_draw_overhead_tags(void);
+void accessory_b_draw_marker_tag(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4, u8 arg5, u8 arg6, u8 arg7, f32 arg3);
+void accessory_b_setup_tag_ortho(void);
+void accessory_b_draw_tag_text(DisplayData *arg0);
+s8 accessory_b_filter_car_index(s8 arg);
 
 u32 lbl_1_bss_89760[4];
 f32 lbl_1_bss_89770[4];
 u8 lbl_1_bss_89780[32];
 
-void fn_1_128F10(void) {
+void accessory_b_reset(void) {
     lbl_1_bss_89760[0] = 0;
     lbl_1_bss_89770[0] = 0.0f;
     lbl_1_bss_89760[1] = 0;
@@ -235,7 +235,7 @@ void CheckDisp(void) {
     if (fn_1_6EC0(player) == 0) {
         return;
     }
-    fn_1_12999C();
+    accessory_b_draw_overhead_tags();
     if (dist < -100.0f) {
         return;
     }
@@ -484,7 +484,7 @@ void CheckDisp(void) {
 
 
 
-void fn_1_12999C(void) {
+void accessory_b_draw_overhead_tags(void) {
  s32 i;
 #if VERSION == VERSION_JPN
  u32 t3C[3] = {0x2F, 0x30, 0x31};
@@ -527,7 +527,7 @@ void fn_1_12999C(void) {
  if(o->unk_0 & 0x8000880) continue;
  sub=(u8 *)o->unk_49C;
  if(o->unk_475 != -1 && fn_1_5910() == o->unk_475) continue;
- idx=fn_1_12A24C(i);
+ idx=accessory_b_filter_car_index(i);
  self=(i==n);
  if(mode==0 || sub[0x115]>=3) {
  if(idx==-1 && !self) continue;
@@ -537,27 +537,27 @@ void fn_1_12999C(void) {
  if(idx!=-1) {
  if(((0)[lbl_1_bss_89780]) != 0) {
  if(fn_1_D66BC((void *)(u8)idx,o48)!=0) {
- fn_1_129D9C((void *)o->unk_14C,(void *)&v20,(void *)o48,(void *)0,0,self,0,val);
+ accessory_b_draw_marker_tag((void *)o->unk_14C,(void *)&v20,(void *)o48,(void *)0,0,self,0,val);
  continue;
  }
  }
- fn_1_129D9C((void *)o->unk_14C,(void *)&v20,(void *)0,lbl_1_bss_38458->entries[t2C[idx]].model,0,self,0,val);
+ accessory_b_draw_marker_tag((void *)o->unk_14C,(void *)&v20,(void *)0,lbl_1_bss_38458->entries[t2C[idx]].model,0,self,0,val);
  continue;
  }
  if(mode!=0) {
  u8 lvl=sub[0x115];
  if(lvl<3) {
- fn_1_129D9C((void *)o->unk_14C,(void *)&v20,(void *)0,lbl_1_bss_38458->entries[t3C[lvl]].model,0,self,0,val);
+ accessory_b_draw_marker_tag((void *)o->unk_14C,(void *)&v20,(void *)0,lbl_1_bss_38458->entries[t3C[lvl]].model,0,self,0,val);
  continue;
  }
  }
  if(!self) continue;
- fn_1_129D9C((void *)o->unk_14C,(void *)&v20,(void *)0,(void *)0,0,self,0,val);
+ accessory_b_draw_marker_tag((void *)o->unk_14C,(void *)&v20,(void *)0,(void *)0,0,self,0,val);
  }
  if(fn_1_F1D60()!=0) {
  if(lbl_1_bss_960==9 && lbl_1_bss_9C.unk_6==-2) {
  v14.x=0.0f; v14.y=1.0f; v14.z=0.0f;
- fn_1_129D9C((void *)lbl_1_bss_7CA58,(void *)&v14,(void *)0,(void *)0,1,1,0,val);
+ accessory_b_draw_marker_tag((void *)lbl_1_bss_7CA58,(void *)&v14,(void *)0,(void *)0,1,1,0,val);
  return;
  }
  }
@@ -567,7 +567,7 @@ void fn_1_12999C(void) {
  for(j=0;j<fn_1_EB0B0();j++) {
  q=fn_1_F1C54(j);
  if(lbl_801A66B4!=5 && strstr((char *)q,"\x8A\x4A\x94\xAD\x8E\xD2")!=0) q=(u8 *)staff_ghost;
- fn_1_129D9C((void *)&lbl_1_bss_7CA58[j],(void *)&v8,(void *)q,(void *)0,1,0,0,val);
+ accessory_b_draw_marker_tag((void *)&lbl_1_bss_7CA58[j],(void *)&v8,(void *)q,(void *)0,1,0,0,val);
  }
  }
  }
@@ -577,7 +577,7 @@ end:
 }
 
 
-void fn_1_129D9C(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4,
+void accessory_b_draw_marker_tag(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4,
                  u8 arg5, u8 arg6, u8 arg7, f32 arg3) {
     f32 v1;
     f32 v2;
@@ -652,7 +652,7 @@ void fn_1_129D9C(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4,
     DisplayData *data = (DisplayData *)arg4;
             lbl_8006DB74(data->unk_08);
             data->unk_38 = 1.0f / v2;
-            data->unk_04 = (void *)fn_1_12A0E0;
+            data->unk_04 = (void *)accessory_b_draw_tag_text;
             strcpy(data->unk_3C, (const char *)arg2);
             fn_1_5489C(fn_1_5448C(loc_8), data);
 }
@@ -666,7 +666,7 @@ void fn_1_129D9C(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4,
 
 
 
-void fn_1_12A080(void) {
+void accessory_b_setup_tag_ortho(void) {
     Mtx44 out;
 
     C_MTXOrtho(&out, 0.0f, 480.0f, 0.0f, 640.0f, 0.1f, 90000.0f);
@@ -678,7 +678,7 @@ void fn_1_12A080(void) {
 
 
 
-void fn_1_12A0E0(DisplayData *arg0)
+void accessory_b_draw_tag_text(DisplayData *arg0)
 {
     f32 z;
     f32 scale;
@@ -701,7 +701,7 @@ void fn_1_12A0E0(DisplayData *arg0)
     fn_1_4954C(-depth);
     fn_8006F78C(&vec, (void *)&vec, scale);
     fn_1_496FC(vec.value0, vec.value1);
-    fn_1_49738((FontVertexCallback)fn_1_12A080);
+    fn_1_49738((FontVertexCallback)accessory_b_setup_tag_ortho);
     fn_1_495FC();
     fn_1_495C8(0x11);
     if (arg0->unk_38 < 0.5f) {
@@ -718,7 +718,7 @@ void fn_1_12A0E0(DisplayData *arg0)
 
 #undef CLAMP
 
-s8 fn_1_12A24C(s8 arg) {
+s8 accessory_b_filter_car_index(s8 arg) {
     if ((s8)fn_1_86678(arg) == -1) {
         return -1;
     }

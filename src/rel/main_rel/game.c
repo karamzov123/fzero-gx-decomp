@@ -1606,7 +1606,7 @@ extern void StarterDisp(void);
 extern void fn_1_105724(void);
 extern void get_line_update(void *);
 extern void fn_1_1280(s32);
-extern void fn_1_128F10(void);
+extern void accessory_b_reset(void);
 extern void Check(void);
 extern void CheckDisp(void);
 extern void fn_1_12AB38(void *arg0);
@@ -6355,7 +6355,7 @@ void fn_1_3522C(void) {
         fn_1_3F8C("EffectDispAfter", EffectDispAfter, 0, 27);
     }
     if (lbl_1_bss_960 != 10 && lbl_1_bss_960 != 12) {
-        fn_1_128F10();
+        accessory_b_reset();
         fn_1_435C(lbl_1_bss_25B88);
         fn_1_3F8C("Check", Check, 0, 12);
         fn_1_435C(lbl_1_bss_25CA4);

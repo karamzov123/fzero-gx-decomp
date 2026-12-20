@@ -2051,14 +2051,14 @@ void fn_1_128B60(u8 *a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4, u8 *a5, u8 *a6, u8 *a7,
 u8 fn_1_128DD8(u8 value);
 u8 fn_1_128E10(u8 value);
 void fn_1_128E8C(u32 unused, FnData *data);
-void fn_1_128F10(void);
+void accessory_b_reset(void);
 void Check(void);
 void CheckDisp(void);
-void fn_1_12999C(void);
-void fn_1_129D9C(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4, u8 arg5, u8 arg6, u8 arg7, f32 arg3);
-void fn_1_12A080(void);
-void fn_1_12A0E0(DisplayData *arg0);
-s8 fn_1_12A24C(s8 arg);
+void accessory_b_draw_overhead_tags(void);
+void accessory_b_draw_marker_tag(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4, u8 arg5, u8 arg6, u8 arg7, f32 arg3);
+void accessory_b_setup_tag_ortho(void);
+void accessory_b_draw_tag_text(DisplayData *arg0);
+s8 accessory_b_filter_car_index(s8 arg);
 
 /* TU A (retail accessory.c 107900..128DD8): .data 3F510..405C0 and .bss 86ED0..8975C. The string literals used by the
    functions (4050C "_vtx" .. 405B8 "WIN_3RD", "accessory.c" at 40530) follow these objects in first-use order. */

@@ -4392,14 +4392,14 @@
       ],
       "anchor_refs": [],
       "functions": [
-        "fn_1_128F10",
+        "accessory_b_reset",
         "Check",
         "CheckDisp",
-        "fn_1_12999C",
-        "fn_1_129D9C",
-        "fn_1_12A080",
-        "fn_1_12A0E0",
-        "fn_1_12A24C"
+        "accessory_b_draw_overhead_tags",
+        "accessory_b_draw_marker_tag",
+        "accessory_b_setup_tag_ortho",
+        "accessory_b_draw_tag_text",
+        "accessory_b_filter_car_index"
       ],
       "confidence": {
         "text+data": 8,
