@@ -94,16 +94,16 @@ char *lbl_1_data_3F110[3] = {
 
 Obj_1_bss_85250 lbl_1_bss_85250 __attribute__((aligned(16)));
 
-void fn_1_10161C(void);
-void fn_1_1018BC(void);
-void fn_1_101BC4(u32 arg0);
-void fn_1_10240C(u32 arg0, u32 arg1, s32 arg2);
-f32 fn_1_1024C4(Point1024C4 *a, Point1024C4 *b);
-void fn_1_1024F8(void);
-void fn_1_102750(void);
-void fn_1_102C08(void);
+void cloth_calc_task(void);
+void cloth_disp_task(void);
+void cloth_build_mesh(u32 arg0);
+void cloth_swap_records(u32 arg0, u32 arg1, s32 arg2);
+f32 cloth_point_distance_sq(Point1024C4 *a, Point1024C4 *b);
+void cloth_update_wave_mode(void);
+void cloth_update_dangle_mode(void);
+void cloth_update_spin_mode(void);
 
-void fn_1_1014B4(u32 arg0, u32 arg1) {
+void cloth_init(u32 arg0, u32 arg1) {
     Obj_1_bss_85250 *p = (Obj_1_bss_85250 *)&lbl_1_bss_85250;
     
     char buf[0x108];
@@ -121,9 +121,9 @@ void fn_1_1014B4(u32 arg0, u32 arg1) {
     p->unk_10 = (Obj_1_bss_85250_At10 *)fn_80070F44(buf, (void *)p->unk_C);
     GXInvalidateTexAll();
     fn_1_435C(arg0);
-    fn_1_3F8C( "ClothCalc", (void *)(u32 (*)(void))(fn_1_10161C), (void *)(u32)(0), 5);
+    fn_1_3F8C( "ClothCalc", (void *)(u32 (*)(void))(cloth_calc_task), (void *)(u32)(0), 5);
     fn_1_435C(arg1);
-    fn_1_3F8C( "ClothDisp", (void *)(u32 (*)(void))(fn_1_1018BC), (void *)(u32)(0), 5);
+    fn_1_3F8C( "ClothDisp", (void *)(u32 (*)(void))(cloth_disp_task), (void *)(u32)(0), 5);
     p->unk_14 = 1;
     d = *(u32 *)(((u8 *)lbl_1_data_3EFB8) + p->unk_8 * 0x104);
     idx = (p->unk_4 + d) % d;
@@ -131,7 +131,7 @@ void fn_1_1014B4(u32 arg0, u32 arg1) {
     obj = *(u32 **)(((u8 *)p->unk_10) + 8) ;
     obj = *(u32 **)((u8 *)obj + idx * 8);
     if (obj != 0 && (obj[1] & 0x10)) {
-        fn_1_101BC4( (u32)(void *)(obj));
+        cloth_build_mesh( (u32)(void *)(obj));
     }
 }
 
@@ -219,7 +219,7 @@ s32 unk_14;
 fn_1_10161C_CasEntry *unk_18;
 u32 unk_1C;
 } CasState;
-void fn_1_10161C(void) {
+void cloth_calc_task(void) {
 CasState *st = &(*((CasState *)&(*((fn_1_10161C_Obj_1_bss_85250 *)&lbl_1_bss_85250))));
 CasObj *obj;
 CasMtx *mtx;
@@ -262,19 +262,19 @@ if (obj->unk_4 & 0x10) {
 switch (st->unk_14) {
 case 0:
 default:
-fn_1_1024F8();
+cloth_update_wave_mode();
 break;
 case 1:
-fn_1_102750();
+cloth_update_dangle_mode();
 break;
 case 2:
-fn_1_102C08();
+cloth_update_spin_mode();
 break;
 }
 }
 }
 
-void fn_1_1018BC(void) {
+void cloth_disp_task(void) {
     fn_1_1018BC_State *st = (fn_1_1018BC_State *)&lbl_1_bss_85250;
     fn_1_1018BC_Camera *cam;
     fn_1_1018BC_Table *table;
@@ -347,7 +347,7 @@ struct fn_1_101AE8_lbl_1_bss_85250 {
 };
 
 
-void fn_1_101AE8(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
+void cloth_free(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     struct fn_1_101AE8_lbl_1_bss_85250 *p_lbl_1_bss_85250;
     u32 v0;
     u32 v1;
@@ -399,7 +399,7 @@ static inline f32 cloth_distance_sq(const Vec3 *a, const Vec3 *b) {
 
 struct fn_1_101BC4_Vtx { u8 pad_0[0x35]; u8 unk_35; };
 
-void fn_1_101BC4(u32 arg0) {
+void cloth_build_mesh(u32 arg0) {
     Obj_1_bss_85250 *p_lbl_1_bss_85250;
     u32 v0;
     u32 v4;
@@ -538,7 +538,7 @@ void fn_1_101BC4(u32 arg0) {
             v1 = (u32)p_lbl_1_bss_85250->unk_18 + v2 * 68 + 68;
             while (v12 < p_lbl_1_bss_85250->unk_1C) {
                 if (((Obj_1_bss_85250_At18 *)v33)->unk_1 > ((Obj_1_bss_85250_At18 *)v1)->unk_1)
-                    fn_1_10240C(v33, v1, 68);
+                    cloth_swap_records(v33, v1, 68);
                 v12++;
                 v1 += 68;
             }
@@ -553,7 +553,7 @@ void fn_1_101BC4(u32 arg0) {
             while (v6 < p_lbl_1_bss_85250->unk_1C) {
                 if (((Obj_1_bss_85250_At18 *)v1)->unk_1 == ((Obj_1_bss_85250_At18 *)v35)->unk_1 &&
                     ((Obj_1_bss_85250_At18 *)v1)->unk_14 > ((Obj_1_bss_85250_At18 *)v35)->unk_14)
-                    fn_1_10240C(v1, v35, 68);
+                    cloth_swap_records(v1, v35, 68);
                 v6++;
                 v35 += 68;
             }
@@ -570,7 +570,7 @@ void fn_1_101BC4(u32 arg0) {
                 if (((Obj_1_bss_85250_At18 *)v1)->unk_1 == ((Obj_1_bss_85250_At18 *)v37)->unk_1 &&
                     PPC_FABS((((Obj_1_bss_85250_At18 *)v1)->unk_14 - ((Obj_1_bss_85250_At18 *)v37)->unk_14)) < v3 &&
                     ((Obj_1_bss_85250_At18 *)v1)->unk_18 > ((Obj_1_bss_85250_At18 *)v37)->unk_18)
-                    fn_1_10240C(v1, v37, 68);
+                    cloth_swap_records(v1, v37, 68);
                 v6++;
                 v37 += 68;
             }
@@ -588,7 +588,7 @@ void fn_1_101BC4(u32 arg0) {
                     if (PPC_FABS((((Obj_1_bss_85250_At18 *)v1)->unk_14 - ((Obj_1_bss_85250_At18 *)v39)->unk_14)) < v40 &&
                         PPC_FABS((((Obj_1_bss_85250_At18 *)v1)->unk_18 - ((Obj_1_bss_85250_At18 *)v39)->unk_18)) < v40 &&
                         ((Obj_1_bss_85250_At18 *)v1)->unk_10 > ((Obj_1_bss_85250_At18 *)v39)->unk_10)
-                        fn_1_10240C(v1, v39, 68);
+                        cloth_swap_records(v1, v39, 68);
                 }
                 v6++;
                 v39 += 68;
@@ -630,7 +630,7 @@ void fn_1_101BC4(u32 arg0) {
                     v51 = v4 + 68;
                     *(u32 *)((u32)p_lbl_1_bss_85250->unk_20 + v6_2 * 24) = v4;
                     *(u32 *)((u32)p_lbl_1_bss_85250->unk_20 + v6_2 * 24 + 4) = v51;
-                    v15 = fn_1_1024C4( (Point1024C4 *)v4, (Point1024C4 *)v51);
+                    v15 = cloth_point_distance_sq( (Point1024C4 *)v4, (Point1024C4 *)v51);
                     v0 = (u32)p_lbl_1_bss_85250->unk_20;
                     v53 = 1.0f;
                     *(f32 *)(v0 + v6_2 * 24 + 8) = v15;
@@ -657,7 +657,7 @@ void fn_1_101BC4(u32 arg0) {
                     PPC_FABS((((Obj_1_bss_85250_At18 *)v4)->unk_18 - ((Obj_1_bss_85250_At18 *)v59)->unk_18)) < v3) {
                     *(u32 *)((u32)p_lbl_1_bss_85250->unk_20 + v6_2 * 24) = v4;
                     *(u32 *)((u32)p_lbl_1_bss_85250->unk_20 + v6_2 * 24 + 4) = v59;
-                    v15 = fn_1_1024C4( (Point1024C4 *)v4, (Point1024C4 *)v59);
+                    v15 = cloth_point_distance_sq( (Point1024C4 *)v4, (Point1024C4 *)v59);
                     v0 = (u32)p_lbl_1_bss_85250->unk_20;
                     v62 = 1.0f;
                     *(f32 *)(v0 + v6_2 * 24 + 8) = v15;
@@ -679,7 +679,7 @@ void fn_1_101BC4(u32 arg0) {
 
 
 
-void fn_1_10240C(u32 arg0, u32 arg1, s32 arg2) {
+void cloth_swap_records(u32 arg0, u32 arg1, s32 arg2) {
     u32 t0;
     t0 = (u32)fn_1_45D0(__OSCurrHeap, arg2, "cloth.c", 561);
     fn_80008BA8((void *)t0, (const void *)arg0, arg2);
@@ -689,7 +689,7 @@ void fn_1_10240C(u32 arg0, u32 arg1, s32 arg2) {
 }
 
 
-f32 fn_1_1024C4(Point1024C4 *a, Point1024C4 *b) {
+f32 cloth_point_distance_sq(Point1024C4 *a, Point1024C4 *b) {
     return cloth_distance_sq(&a->pos, &b->pos);
 }
 
@@ -736,7 +736,7 @@ typedef struct {
 #define B ((u8 *)N)
 #define NF ((NodeF1024F8 *)B)
 
-void fn_1_1024F8(void) {
+void cloth_update_wave_mode(void) {
     Obj_1_bss_85250 *p = (Obj_1_bss_85250 *)&lbl_1_bss_85250;
     struct Slot8 *tab;
     struct Obj1024F8 *obj;
@@ -825,11 +825,11 @@ struct Sig_fn_80077B14_fn_80077B14_Arg0;
 /* retail .rodata 0x77F8-0x789F ahead of this function's constants, so they land at their retail offsets; the
  * function reuses the literal 1.0f (0x7888) */
 
-/* Cloth test mode 1 ("buranburan (dangling) mode" in the mode-name table), run by fn_1_10161C's switch on unk_14:
+/* Cloth test mode 1 ("buranburan (dangling) mode" in the mode-name table), run by cloth_calc_task's switch on unk_14:
  * moves the nodes of kind 1 with bit 0 clear by their y velocity, which drops 0.0027 a step, pulls together the
  * two nodes of each edge whose squared length passes unk_8, pushes nodes out to 0.55 from the camera, stores each
  * node's displacement this step in unk_34 and copies the positions into the model's vertices */
-void fn_1_102750(void) {
+void cloth_update_dangle_mode(void) {
     fn_1_102750_State *st = (fn_1_102750_State *)&lbl_1_bss_85250;
     struct Sig_fn_80077B14_fn_80077B14_Arg0 *model;
     fn_1_102750_Vertex *out;
@@ -990,14 +990,14 @@ struct Sig_fn_80077B14_fn_80077B14_Arg0;
 
 
 /* retail .rodata 0x77F8-0x78B7 ahead of this function's constants, so they land at their retail offsets; the
- * function reuses the literals 0.0f (0x784C) and 1.0f (0x7888) and fn_1_102750's constants (0x78A0-0x78B4) */
+ * function reuses the literals 0.0f (0x784C) and 1.0f (0x7888) and cloth_update_dangle_mode's constants (0x78A0-0x78B4) */
 
-/* Cloth test mode 2 ("guruguru (spinning) mode (PAD1)" in the mode-name table), run by fn_1_10161C's switch on
+/* Cloth test mode 2 ("guruguru (spinning) mode (PAD1)" in the mode-name table), run by cloth_calc_task's switch on
  * unk_14: builds a matrix that turns by port 1's C-stick (lbl_1_bss_BF0[1].substickX and substickY) between the
  * calls with (16.4, 0.75, 0) and (-16.4, -0.75, 0), steps the nodes of kind 1 with bit 0 clear as mode 1 does,
  * places every other node at its unk_28 point through that matrix, applies the edges, stores each node's
  * displacement this step in unk_34 and copies all positions into the model's vertices */
-void fn_1_102C08(void) {
+void cloth_update_spin_mode(void) {
     fn_1_102C08_State *st = (fn_1_102C08_State *)&lbl_1_bss_85250;
     struct Sig_fn_80077B14_fn_80077B14_Arg0 *model;
     fn_1_102C08_Vertex *out;

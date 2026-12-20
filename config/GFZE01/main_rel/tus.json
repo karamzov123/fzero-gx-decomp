@@ -4107,9 +4107,9 @@
         "fn_1_101448",
         "fn_1_10144C",
         "fn_1_101454",
-        "fn_1_1014B4",
-        "fn_1_10161C",
-        "fn_1_1018BC"
+        "cloth_init",
+        "cloth_calc_task",
+        "cloth_disp_task"
       ],
       "confidence": {
         "text+data": 32,
@@ -4134,13 +4134,13 @@
         1057804
       ],
       "functions": [
-        "fn_1_101AE8",
-        "fn_1_101BC4",
-        "fn_1_10240C",
-        "fn_1_1024C4",
-        "fn_1_1024F8",
-        "fn_1_102750",
-        "fn_1_102C08"
+        "cloth_free",
+        "cloth_build_mesh",
+        "cloth_swap_records",
+        "cloth_point_distance_sq",
+        "cloth_update_wave_mode",
+        "cloth_update_dangle_mode",
+        "cloth_update_spin_mode"
       ],
       "confidence": {
         "text+data": 4,
