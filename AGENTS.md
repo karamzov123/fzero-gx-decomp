@@ -10,73 +10,10 @@ functions with MWCC, retail object diffs, `fzgx lint`, and the 16-target hash ch
 Commit completed work locally before reporting it finished. Include the tooling,
 provenance, and dependent source changes needed to reproduce generated matches.
 Matchers and integration tooling must never push. The user-authorized
-`tools/fleet_integrator.py` publisher is the sole exception for publishing `main`: it may publish a
+`tools/fleet_integrator.py` publisher is the sole exception: it may publish a
 clean, hash/lint-verified pinned local `main` commit to the approved fork using
 a normal fast-forward push. It must never accept candidates, merge, rebase,
 force-push, or change worker ownership.
-
-## Local fork PR authorization (owner, 2026-11-27)
-
-For this fork, when the user requests an upstream pull request, the coordinating
-assistant may create an isolated PR branch, normally push that non-`main` branch
-only to `https://github.com/jacerle/fzero-gx-decomp.git`, and open a PR against
-`karamzov123/fzero-gx-decomp:main` without asking for additional push authorization.
-Before pushing, verify the exact committed branch contents with all sixteen USA
-target hashes and `fzgx lint`, then independently confirm the remote branch SHA.
-Include only the requested changes and their dependent source and provenance.
-Keep this local policy and other fork-specific changes out of upstream PRs.
-`tools/pr_branch.sh BASE BRANCH COMMIT...` does all of this in a throwaway worktree.
-When basing on `upstream/main`, check `git rev-list --count upstream/main..origin/main` first so commits that depend on unmerged fork changes are excluded or rebased cleanly.
-
-This is a scoped exception to the publisher-only push restriction for the
-coordinating assistant's PR branches, not for matchers or integration tooling.
-Publishing `main` still requires the approved publisher and its unchanged gates.
-No force pushes, direct upstream pushes, automatic PR merges, tool-approval
-configuration changes, or source-import policy exceptions are authorized.
-Preserve dirty user checkouts through isolated worktrees.
-
-## Local build and publisher environment
-
-These machine-specific notes are local-only; exclude them from upstream PRs.
-
-Use `tools/sdk_run.sh` to run MWCC/Wibo, Ninja, `tools/consolidate/gate.sh`,
-`tools/pr_branch.sh --no-push`, or `tools/fleet_integrator.py once` inside
-`org.gnome.Sdk//51` (`--command=sh --devel --allow=multiarch --share=network`
-with home/`/tmp` mounts and host `uv` on `PATH`). The multiarch permission is
-required for Wibo's x86 thread setup; do not change persistent Flatpak overrides.
-Retain the existing verifier/build locks when invoking configure, Ninja, or DTK.
-
-If `tools/sdk_run.sh python3 tools/fleet_integrator.py once` passes its
-committed-snapshot gate inside the SDK but cannot authenticate its push, retry
-`python3 tools/fleet_integrator.py once` on the host, where Git credentials are
-available. The publisher reuses its receipt only for the exact verified SHA and
-gate version. Never edit the receipt, bypass verification, or substitute a direct
-`main` push.
-
-## Local multi-agent workflow notes (2026-12-19)
-
-These notes are local-only; exclude them from upstream PRs. They apply to any
-parallel multi-agent harness (e.g., Antigravity, Codex, om-my-mi) using
-isolated git worktrees.
-
-- **Isolated worktrees + symlinked `orig/` and `build/`:** gitignored
-  `orig/` and `build/` are absent in fresh worktrees. Have each worker run
-  `ln -sfn /home/erlend/Projects/fzero-gx-decomp/orig orig && ln -sfn /home/erlend/Projects/fzero-gx-decomp/build build`
-  first so MWCC and `tryfile.py` work without copying data or touching `main`.
-- **Never run `ninja` concurrently in worker worktrees:** workers verify only
-  their own file with `tools/sdk_run.sh python3 tools/consolidate/tryfile.py`;
-  the coordinator runs `ninja` (`16 files OK`) and `diff_fn.py` serially on
-  `main` after cherry-picking.
-- **`tryfile.py --vs-build`:** `build/` only contains `GFZE01` built `.o` files
-  (no `GFZJ01`/`GFZP01`), so `--vs-build` reports missing objects for the other
-  regions. Workers should use `tryfile.py` against `main` as a fast filter, and
-  treat the coordinator's post-cherry-pick `ninja` + `diff_fn.py` as the
-  authoritative gate.
-- **Batching sweet spot:** 20–30 clusters per round across 5–7 non-overlapping
-  file workers keeps rounds to ~2–3 minutes with zero file conflicts.
-- **Parity hard gate:** require every worker completion report to include
-  `tryfile.py` / MWCC parity output, and reject reports that skip it. If the
-  harness uses a stall monitor, emit an unaddressed done marker at round end.
 
 ## Standing delivery authorization and target (owner, 2026-11-14)
 
@@ -84,7 +21,7 @@ The owner authorizes and expects every completed, verified progress batch to be
 committed and published without asking again. Consolidate work already merged
 into the approved GitHub main before continuing, preserving both upstream and
 local accepted work. The active completion target is the USA version, GFZE01.
-Publication of `main` must still use the approved publisher above, with its clean pinned
+Publication must still use the approved publisher above, with its clean pinned
 main, full 16-target hash/lint gates, fast-forward-only push and exact remote
 readback. Do not weaken guards, change tool approval configuration, or treat nonmatching
 experiments as publishable source progress. Any agent may pull and merge open PRs unless the owner says otherwise (owner, 2026-11-27). Merge each
@@ -174,11 +111,65 @@ For functions with `attempts >= 3`: `fzgx block SYMBOL --reason "..."`
 and a row in `state/blocked.md`. Triage is local only. Never create GitHub issues
 for this repository; issue creation is not part of the workflow.
 
-## Orchestrator and near-match repair
+## Orchestrator
 
-Orchestrator priorities, repair-engine rules and the near-match evidence checklist are in
-`docs/AGENT_REFERENCE.md` ("Orchestrator (from AGENTS.md)", "Large near-match evidence"). Read them
-before running batches or repairing saved candidates.
+Prioritize deterministic SDK C imports (CARD, then OS, EXI, SI) regardless of
+function size. Under-256-byte functions (`--max-size 255`) remain useful repair
+corpora, not a gate on identified larger functions. Prefer deterministic work: `fzgx trivial`, `fzgx reuse`, and size-filtered `fzgx fixup`/`fzgx stuck`;
+fix recurring failure modes in the tooling before spending agents on them.
+SDK imports must preserve inferred array bounds and callback forward declarations.
+Try native section objects with measured gaps and BSS first-access primers when
+extern aggregate views lose TU addressing. Keep primers in `.fzgxpool`, normalize
+promoted symbol names, and bind interior globals through the existing verified
+subobject-relocation path. Recheck generated candidates after importer changes.
+Register-field similarity is not proof of an allocation problem: inspect value-flow
+and operand-order diagnostics first. `fzgx fixup --capture` captures/replays
+the stock allocator; selection-order witnesses require a source-realizability
+check and a stock-compiler oracle result before integration.
+`fzgx fixup --captures PATH` projects captured PCode constraints into generated C;
+recapture after changing source, headers or compiler settings. All deterministic
+fixups use this engine, including release and lifter callers. Add candidate
+generators to it; never add another standalone repair/search runner. Target-object
+indexes and normalized-object caches must retain module identity, including REL
+entrypoints. Reject stale frozen targets before accepting their scores.
+Prioritize the largest unresolved regions and their saved near-match corpus.
+Inspect value flow, control flow, data layout and compiler evidence; fix the
+structural causes directly. Do not launch Luna agents or swarms. Record measured
+repairs in `docs/batches/<date>.md`, which is intentionally untracked (see
+`79a5ea74`), so it is a local report and not a deliverable; committed provenance
+goes to `state/ledger.json` via `fzgx snapshot` and to `state/repairs/`.
+
+Model sessions (`--parallel`) and local tool processes (`--tool-parallel`) have
+separate limits. App-server JSON-RPC command backpressure is separate again;
+a burst of thread starts must not prevent completed turns from being stopped.
+Never modify personal Codex configuration or auth. All worker overrides stay
+inside the runner. Do not use in-process subagents. See
+`docs/CODEX_APP_SERVER.md` for transport, diagnostics, and failure handling.
+
+## Large near-match evidence
+
+Refresh saved candidates against current retail objects before ranking them; raw
+objdiff percentages can hide hundreds of differing words in large functions.
+Keep source structure and compiler settings in portable repair archives. Shared
+BSS members accessed through a section base still require individual module,
+section, address and size proofs before their definitions can be externalized.
+Compiler-response cache keys must include allocated symbol definitions, even when
+all accesses use a section base. Portable archives must retain word-scored frontier
+candidates that have not received a full objdiff score. When attempting to link an
+already accepted pool match, retain its prior C and compiler settings; a rejected
+upgrade must not erase the previously accepted pool reconstruction.
+Anonymous DTK `pad_` and `gap_` objects can contain initialized pointer tables;
+use `dataimport.pool_objects` and `payload` for their bytes and relocations.
+Do not infer zero padding from a label. Split grouped scalar declarations before
+capturing allocation constraints so every local is visible. Arithmetic repairs
+must preserve operator precedence; `x = input * a + b` is not `x = input; x *= a + b`.
+Repeated candidate batches require evidence of a shared cause across a measured
+cohort and an explicit stopping condition. Stop when measured closure yield fails
+that condition; improving a near-match score does not count as closing a region.
+Before a manual compiler probe, assert that the intended source edit occurred and
+inspect existing pragmas that may override a newly inserted setting.
+Temporary reuse requires liveness through loop back edges; a variable's last
+textual occurrence, especially a `for` increment, does not prove it is dead.
 
 ## Productive execution
 
