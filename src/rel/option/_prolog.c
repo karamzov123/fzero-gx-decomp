@@ -225,7 +225,7 @@ typedef struct OptionLabel {
 
 
 extern void ADXT_Stop(struct ADXTHandle *);
-extern void fn_1_1280(u32);
+extern void mode_set_draw_flag(u32);
 extern void fn_1_133DBC(void);
 extern void fn_1_134AD4(void);
 extern void fn_1_1380F0(const char *);
@@ -1296,7 +1296,7 @@ void fn_4_D7C(void) {
     if (lbl_1_bss_970.unk_0 <= 0) {
         if (lbl_4_bss_10 != 0) {
             if (fn_1_4C10() == 0) {
-                fn_1_1280(1);
+                mode_set_draw_flag(1);
                 lbl_1_bss_96A = lbl_4_bss_10;
                 lbl_4_bss_10 = 0;
             }
@@ -2151,7 +2151,7 @@ void fn_4_3568(void) {
 
     if (lbl_4_bss_10 != 0) {
         if (fn_1_4C10() == 0) {
-            fn_1_1280(1);
+            mode_set_draw_flag(1);
             lbl_1_bss_96A = lbl_4_bss_10;
             lbl_4_bss_10 = 0;
         }
@@ -2586,7 +2586,7 @@ void fn_4_4834(void) {
         if (fn_1_4C10() != 0) {
             return;
         }
-        fn_1_1280(1);
+        mode_set_draw_flag(1);
         lbl_1_bss_96A = lbl_4_bss_10;
         lbl_4_bss_10 = 0;
         return;
@@ -4055,7 +4055,7 @@ void fn_4_6720(void) {
 
     if (lbl_4_bss_10 != 0) {
         if (fn_1_4C10() == 0) {
-            fn_1_1280(1);
+            mode_set_draw_flag(1);
             lbl_1_bss_96A = lbl_4_bss_10;
             lbl_4_bss_10 = 0;
         }
@@ -4365,7 +4365,7 @@ void fn_4_7C38(void) {
 void fn_4_7CA4(void) {
     if (lbl_4_bss_10 != 0) {
         if (fn_1_4C10() == 0) {
-            fn_1_1280(1);
+            mode_set_draw_flag(1);
             lbl_1_bss_96A = lbl_4_bss_10;
             lbl_4_bss_10 = 0;
         }
@@ -4431,7 +4431,7 @@ void fn_4_8158(void) {
 
     if (lbl_4_bss_10 != 0) {
         if (fn_1_4C10() == 0) {
-            fn_1_1280(1);
+            mode_set_draw_flag(1);
             lbl_1_bss_96A = lbl_4_bss_10;
             lbl_4_bss_10 = 0;
         }
@@ -4544,7 +4544,7 @@ void fn_4_869C(void) {
 void fn_4_8720(void) {
     if (lbl_4_bss_10 != 0) {
         if (fn_1_4C10() == 0) {
-            fn_1_1280(1);
+            mode_set_draw_flag(1);
             lbl_1_bss_96A = lbl_4_bss_10;
             lbl_4_bss_10 = 0;
         }
@@ -4620,7 +4620,7 @@ void fn_4_8A54(void) {
 
     if (lbl_4_bss_10 != 0) {
         if (fn_1_4C10() == 0) {
-            fn_1_1280(1);
+            mode_set_draw_flag(1);
             value = lbl_4_bss_10;
             lbl_1_bss_96A = value;
             lbl_4_bss_10 = 0;
@@ -4800,7 +4800,7 @@ void fn_4_8E38(void) {
     }
     if (lbl_4_bss_10 != 0) {
         if (fn_1_4C10() == 0) {
-            fn_1_1280(1);
+            mode_set_draw_flag(1);
             lbl_1_bss_96A = lbl_4_bss_10;
             lbl_4_bss_10 = 0;
         }
@@ -5043,7 +5043,7 @@ void fn_4_9C14(void) {
     }
     if (lbl_4_bss_10 != 0) {
         if (fn_1_4C10() == 0) {
-            fn_1_1280(1);
+            mode_set_draw_flag(1);
             lbl_1_bss_96A = lbl_4_bss_10;
             lbl_4_bss_10 = 0;
         }
@@ -5370,7 +5370,7 @@ void option_language_init(void) {
 void option_language_main(void) {
     if (lbl_4_bss_10 != 0) {
         if (fn_1_4C10() == 0) {
-            fn_1_1280(1);
+            mode_set_draw_flag(1);
             lbl_1_bss_96A = lbl_4_bss_10;
             lbl_4_bss_10 = 0;
         }

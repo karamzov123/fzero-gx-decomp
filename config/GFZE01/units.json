@@ -7441,7 +7441,7 @@
     "extra_cflags": [],
     "split_next_for": {
       "GFZP01": {
-        ".text": "fn_1_E9C",
+        ".text": "mode_init",
         ".data": "lbl_1_data_460",
         ".bss": "lbl_1_bss_960"
       }
@@ -10943,13 +10943,13 @@
     "module": "main_rel",
     "source": "rel/main_rel/mode.c",
     "symbols": [
-      "fn_1_E9C",
-      "fn_1_ECC",
-      "fn_1_1280",
-      "fn_1_128C",
-      "fn_1_12B4",
-      "fn_1_12FC",
-      "fn_1_1300"
+      "mode_init",
+      "mode_update",
+      "mode_set_draw_flag",
+      "mode_reset_camera_window",
+      "mode_submode_error_init",
+      "mode_submode_noop_main",
+      "mode_submode_noop_exit"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",

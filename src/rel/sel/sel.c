@@ -1099,7 +1099,7 @@ extern void fn_1_FDC00(void);
 extern void fn_1_FD27C(void);
 extern u32 fn_1_FD844(MachineRecord *, void *);
 extern void fn_10_2323C(void);
-extern void fn_1_1280(u32);
+extern void mode_set_draw_flag(u32);
 extern void fn_1_FDFF4(void);
 extern void fn_1_4BB0(void);
 extern void fn_1_12C000(void *, s32);
@@ -2940,7 +2940,7 @@ lbl_10_bss_A = pressed ;
 if (lbl_1_bss_8B3A0.flags & 0x400) {
 sound_se_play(0xA9010100);
 lbl_10_bss_14 = (20);
-fn_1_1280(1);
+mode_set_draw_flag(1);
 fn_10_2323C();
 fn_1_FDFF4();
 lbl_10_bss_8 = pressed ;
@@ -2967,7 +2967,7 @@ sound_se_play(0xA9010100);
 fn_10_2323C();
 fn_1_FDFF4();
 lbl_10_bss_14 = (20);
-fn_1_1280(1);
+mode_set_draw_flag(1);
 lbl_10_bss_8 = pressed ;
 if (lbl_10_bss_C == 0) {
 fn_1_46BFC();
@@ -6661,7 +6661,7 @@ void fn_10_C328(void) {
         lbl_10_bss_55660 = 0;
         if (a != 0) {
             lbl_10_bss_14 = (0x14);
-            fn_1_1280(1);
+            mode_set_draw_flag(1);
         } else {
             lbl_10_bss_14 = (0x10);
             fn_1_4A00(0, lbl_10_bss_4938C, lbl_10_bss_49388);
@@ -7087,12 +7087,12 @@ void fn_10_CFDC(void) {
     state->flags_140 = 0;
 }
 
-extern void fn_1_12B4(void);
-extern void fn_1_12FC(void);
-extern void fn_1_1300(void);
+extern void mode_submode_error_init(void);
+extern void mode_submode_noop_main(void);
+extern void mode_submode_noop_exit(void);
 
 SelScene lbl_10_data_908[] = {
-    { "SMD_SEL_TOP", fn_1_12B4, fn_1_12FC, fn_1_1300 },
+    { "SMD_SEL_TOP", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit },
     { "SMD_SEL_MODE", fn_10_12D8, fn_10_1544, fn_10_1F28 },
     { "SMD_SEL_COURSE", fn_10_1F9C, fn_10_21EC, fn_10_3268 },
     { "SMD_SEL_MACHINE", fn_10_3350, fn_10_3F54, fn_10_436C },
@@ -7114,6 +7114,6 @@ SelScene lbl_10_data_908[] = {
     { "SMD_SEL_SINGLECHECK", fn_10_CDE8, fn_10_CE5C, fn_10_CE6C },
     { "SMD_SEL_RECORD", fn_10_4790, fn_10_4838, fn_10_4A84 },
     { "SMD_SEL_START_YOUR_ENGINE", fn_10_4568, fn_10_4600, fn_10_472C },
-    { "SMD_SEL_BOTTOM", fn_1_12B4, fn_1_12FC, fn_1_1300 },
+    { "SMD_SEL_BOTTOM", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit },
 };
 /* fzgx:end fn_10_CFDC */

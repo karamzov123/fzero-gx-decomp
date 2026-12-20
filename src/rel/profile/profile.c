@@ -29,9 +29,9 @@ typedef struct {
 #include "game/game_main.h"
 #include "game/mode.h"
 
-extern void fn_1_12B4(void);
-extern void fn_1_12FC(void);
-extern void fn_1_1300(void);
+extern void mode_submode_error_init(void);
+extern void mode_submode_noop_main(void);
+extern void mode_submode_noop_exit(void);
 extern void fn_16_B24(void);
 extern void fn_16_CAC(void);
 extern void fn_16_DC8(void);
@@ -3927,12 +3927,12 @@ void _prolog(void) {
 }
 
 ProfileMode lbl_16_data_82C1C[6] = {
-        { "SMD_PROFILE_TOP", fn_1_12B4, fn_1_12FC, fn_1_1300 },
+        { "SMD_PROFILE_TOP", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit },
         { "SMD_PROFILE_MENU", fn_16_B24, fn_16_CAC, fn_16_DC8 },
         { "SMD_DRIVER_PROFILE", fn_16_1038, fn_16_14D4, fn_16_18CC },
         { "SMD_MACHINE_PROFILE", fn_16_1D18, fn_16_1F1C, fn_16_2054 },
         { "SMD_MOVIE_PROFILE", fn_16_2328, fn_16_23A8, fn_16_24A4 },
-        { "SMD_PROFILE_BOTTOM", fn_1_12B4, fn_1_12FC, fn_1_1300 },
+        { "SMD_PROFILE_BOTTOM", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit },
 };
 char lbl_16_data_82D24[12] = "vehicle/";
 char lbl_16_data_82D30[4] = "..";

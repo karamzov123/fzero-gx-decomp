@@ -118,9 +118,9 @@ extern void light_load_obj(LightObj *, int);
 extern void light_set_mask(int);
 extern void fn_1_80058(s8, CarEntry *);
 extern void fn_1_80C18(void *, CarEntry *, s8);
-extern void fn_1_12B4(void);
-extern void fn_1_12FC(void);
-extern void fn_1_1300(void);
+extern void mode_submode_error_init(void);
+extern void mode_submode_noop_main(void);
+extern void mode_submode_noop_exit(void);
 
 void fn_9_298(void);
 void fn_9_2E0(void);
@@ -795,7 +795,7 @@ void fn_9_1BCC(void) {
 
 /* fzgx:begin fn_9_1C54 */
 ColchgScene lbl_9_data_1B8[9] = {
-    {"SMD_CARCOLCHG_TOP", fn_1_12B4, fn_1_12FC, fn_1_1300},
+    {"SMD_CARCOLCHG_TOP", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit},
     {"SMD_CARCOLCHG_MENU", colchg_menu_init, fn_9_454, fn_9_534},
     {"SMD_CARCOLCHG_SELCAR", colchg_selcar_init, fn_9_5D8, fn_9_6F0},
     {"SMD_CARCOLCHG_LOAD", fn_9_1054, fn_9_10BC, fn_9_1124},
@@ -803,7 +803,7 @@ ColchgScene lbl_9_data_1B8[9] = {
     {"SMD_CARCOLCHG_SELTEX", colchg_selmate_init, fn_9_7DC, fn_9_A18},
     {"SMD_CARCOLCHG_CHGCOL", colchg_chgcol_init, fn_9_AF0, fn_9_DC0},
     {"SMD_CARCOLCHG_EZSEL", colchg_ezsel_init, fn_9_E4C, fn_9_F38},
-    {"SMD_CARCOLCHG_BOTTOM", fn_1_12B4, fn_1_12FC, fn_1_1300},
+    {"SMD_CARCOLCHG_BOTTOM", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit},
 };
 
 // Select the color-change entry for the current car and invoke its handler.

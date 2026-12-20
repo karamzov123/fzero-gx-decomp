@@ -1605,7 +1605,7 @@ extern void Starter(void);
 extern void StarterDisp(void);
 extern void fn_1_105724(void);
 extern void get_line_update(void *);
-extern void fn_1_1280(s32);
+extern void mode_set_draw_flag(s32);
 extern void accessory_b_reset(void);
 extern void Check(void);
 extern void CheckDisp(void);
@@ -6562,7 +6562,7 @@ void fn_1_35BC4(void)
     lbl_801A66CC->unk_8B5 = 0;
     lbl_801A66CC->unk_8B6 = 0;
     lbl_1_bss_26B1C = 0;
-    fn_1_1280(1);
+    mode_set_draw_flag(1);
     lbl_1_bss_3C30.unk_0 &= 0xFFF7BF59;
     lbl_1_bss_3C30.unk_A = lbl_1_bss_3C30.unk_9;
     lbl_1_bss_3C30.unk_B = 0;
@@ -7038,7 +7038,7 @@ void fn_1_36B10(void)
         }
             lbl_1_bss_3C0C = 0;
         }
-        fn_1_1280(0);
+        mode_set_draw_flag(0);
         lbl_1_bss_26C58 = 1;
         if (lbl_1_bss_3C10 == 0) {
             lbl_1_bss_968 = lbl_1_bss_53F4;
@@ -8317,7 +8317,7 @@ void fn_1_3B11C(void)
     }
     lbl_1_bss_26B14 = 0;
     fn_1_D0790();
-    fn_1_1280(0);
+    mode_set_draw_flag(0);
     {
         GXColor color = {0x00, 0x00, 0x00, 0x00};
 
@@ -8623,7 +8623,7 @@ void fn_1_3C880(void)
 /* Obj3C30: see Obj3C30 */
 
 void fn_1_3CDB0(void) {
-    fn_1_1280(0);
+    mode_set_draw_flag(0);
     if (lbl_1_bss_3C30.unk_5 != 5) {
         fn_1_D0790();
     }

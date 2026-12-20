@@ -220,9 +220,9 @@ extern s32 fn_1_F9CA0(u8, u8);
 extern void fn_1_F9CD0(u8, u8);
 extern s32 fn_1_F9E80(u8, u8);
 extern void fn_1_F9EB0(u8, u8);
-extern void fn_1_12B4(void);
-extern void fn_1_12FC(void);
-extern void fn_1_1300(void);
+extern void mode_submode_error_init(void);
+extern void mode_submode_noop_main(void);
+extern void mode_submode_noop_exit(void);
 
 void Scenario_Init(StoryContext *context, StoryTrigger *triggers, GameTask *task);
 void Scenario_Main(StoryContext *context);
@@ -4565,7 +4565,7 @@ void _epilog(void) {
 
 /* fzgx:begin fn_7_388 */
 StoryModeEntry lbl_7_data_13A58[19] = {
-    {"SMD_STORY_TOP", fn_1_12B4, fn_1_12FC, fn_1_1300},
+    {"SMD_STORY_TOP", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit},
     {"SMD_STORY_START", fn_7_3E4, fn_7_50C, fn_7_51C},
     {"SMD_STORY_SEL_SCN", fn_7_520, fn_7_72C, fn_7_D20},
     {"SMD_STORY_OPENING", fn_7_E50, fn_7_E84, fn_7_FB0},
@@ -4574,16 +4574,16 @@ StoryModeEntry lbl_7_data_13A58[19] = {
     {"SMD_STORY_RACE_START", fn_7_1400, fn_7_1538, fn_7_153C},
     {"SMD_STORY_RACE", fn_7_1540, fn_7_1544, fn_7_15B8},
     {"SMD_STORY_RACE_RESULT", fn_7_15BC, fn_7_16FC, fn_7_170C},
-    {"SMD_STORY_RACE_FALLOUT", fn_1_12B4, fn_1_12FC, fn_1_1300},
-    {"SMD_STORY_RACE_BROKEN", fn_1_12B4, fn_1_12FC, fn_1_1300},
+    {"SMD_STORY_RACE_FALLOUT", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit},
+    {"SMD_STORY_RACE_BROKEN", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit},
     {"SMD_STORY_NEXT", fn_7_1710, fn_7_1BA8, fn_7_1C0C},
-    {"SMD_STORY_FAIL", fn_1_12B4, fn_1_12FC, fn_1_1300},
+    {"SMD_STORY_FAIL", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit},
     {"SMD_STORY_MOVIE", fn_7_1C30, fn_7_1DB4, fn_7_1DB8},
     {"SMD_STORY_ENDING", fn_7_1DBC, fn_7_20DC, fn_7_20E0},
     {"SMD_STORY_AFT_ENDING", fn_7_20E4, fn_7_20F4, fn_7_20F8},
     {"SMD_STORY_GAMEOVER", fn_7_20FC, fn_7_2100, fn_7_2110},
-    {"SMD_STORY_DMY1", fn_1_12B4, fn_1_12FC, fn_1_1300},
-    {"SMD_STORY_BOTTOM", fn_1_12B4, fn_1_12FC, fn_1_1300},
+    {"SMD_STORY_DMY1", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit},
+    {"SMD_STORY_BOTTOM", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit},
 };
 
 void fn_7_388(void) {

@@ -134,9 +134,9 @@ extern void (*lbl_1_bss_180)(MoviePlayer *);
 extern s32 (*lbl_1_bss_170)(MoviePlayer *);
 
 
-extern void fn_1_12B4(void);
-extern void fn_1_12FC(void);
-extern void fn_1_1300(void);
+extern void mode_submode_error_init(void);
+extern void mode_submode_noop_main(void);
+extern void mode_submode_noop_exit(void);
 extern void fn_1_3CF0(u32, u32);
 extern u32 timer_set_flag_da6(u32);
 extern u32 fn_1_407C(u32);
@@ -366,10 +366,10 @@ void _epilog(void) {
 /* fzgx:end _epilog */
 
 MovieTask lbl_5_data_40[4] = {
-    { "SMD_MOVIE_TOP", fn_1_12B4, fn_1_12FC, fn_1_1300 },
+    { "SMD_MOVIE_TOP", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit },
     { "SMD_MOVIE_TEST", fn_5_6E8, fn_5_7A0, fn_5_13B0 },
     { "SMD_MOVIE_MPEG", fn_5_37C, fn_5_4C8, fn_5_684 },
-    { "SMD_MOVIE_BOTTOM", fn_1_12B4, fn_1_12FC, fn_1_1300 },
+    { "SMD_MOVIE_BOTTOM", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit },
 };
 
 MovieMenuEntry lbl_5_data_F0[63] = {
