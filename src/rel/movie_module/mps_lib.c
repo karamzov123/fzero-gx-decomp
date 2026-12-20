@@ -30,7 +30,7 @@ typedef struct fn_12_6DE8_MovieObject {
     MovieItem items[];
 } fn_12_6DE8_MovieObject;
 extern void fn_12_33428(u32 *dst, u32 value, u32 count);
-extern void fn_12_6704(void);
+extern void mps_dec_noop_6704(void);
 extern void MPS_Noop6A88(void);
 
 
@@ -351,12 +351,12 @@ void fn_12_6DE8(void) {
             }
         }
     }
-    fn_12_6704();
+    mps_dec_noop_6704();
     MPS_Noop6A88();
 }
 
 extern const char lbl_12_rodata_668[];
-extern void fn_12_6708(void);
+extern void mps_dec_noop_6708(void);
 extern void MPS_Noop6A8C(void);
 
 static inline void initialize_entry_range(MovieEntry *entries, s32 count, s32 first) {
@@ -387,7 +387,7 @@ s32 fn_12_6ECC(s32 count, void *memory) {
     if (result != 0) {
         return result;
     }
-    fn_12_6708();
+    mps_dec_noop_6708();
     MPS_Noop6A8C();
     return 0;
 }

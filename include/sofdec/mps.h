@@ -62,7 +62,7 @@ typedef struct MpsLibWork {
 #define MPS_DELIM_PKET 0x40000
 #define MPS_DELIM_END 0x80000
 
-int fn_12_654C(MpsHandle *handle, const u8 *data, int size, int *consumed, int *header_flags); /* MPS_DecHd */
+int mps_decode_stream(MpsHandle *handle, const u8 *data, int size, int *consumed, int *header_flags); /* MPS_DecHd */
 int fn_12_67A4(const u8 *data);                                      /* MPS_CheckDelim */
 int MPS_GetValuesAtA0(MpsHandle *handle, MpsPacketHeader *header);          /* MPS_GetPketHd */
 int MPS_GetValuesAt20(MpsHandle *handle, MpsSystemHeader *header);          /* MPS_GetLastSysHd */

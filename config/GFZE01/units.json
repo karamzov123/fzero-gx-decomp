@@ -12945,12 +12945,12 @@
     "module": "movie_module",
     "source": "rel/movie_module/mps_dec.c",
     "symbols": [
-      "fn_12_5810",
-      "fn_12_5FA0",
-      "fn_12_62F8",
-      "fn_12_654C",
-      "fn_12_6704",
-      "fn_12_6708"
+      "mps_parse_packet_header",
+      "mps_parse_system_header",
+      "mps_parse_pack_header",
+      "mps_decode_stream",
+      "mps_dec_noop_6704",
+      "mps_dec_noop_6708"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",

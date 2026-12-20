@@ -316,7 +316,7 @@ int sfmps_DecodeOneUnit(SfdHandle *handle, const u8 *data, int size, int *consum
     if (sfmps_IsDecodable(handle, data, size, readable) == 0) {
         return 0;
     }
-    if (fn_12_654C(decoder, data, size, &decoded, &header_flags) != 0) {
+    if (mps_decode_stream(decoder, data, size, &decoded, &header_flags) != 0) {
         result = fn_12_24A88(handle, 0xFF000D03);
     }
     if ((header_flags & MPS_DELIM_SYSHD) != 0) {
@@ -923,8 +923,8 @@ static inline int sfmps_DecodeSystemHeaders(SfdHandle *handle, SfmpsWork *work, 
     int header_flags;
     int consumed;
 
-    first = fn_12_654C(decoder, headers->data[0], headers->length[0], &consumed, &header_flags);
-    second = fn_12_654C(decoder, headers->data[1], headers->length[1], &consumed, &header_flags);
+    first = mps_decode_stream(decoder, headers->data[0], headers->length[0], &consumed, &header_flags);
+    second = mps_decode_stream(decoder, headers->data[1], headers->length[1], &consumed, &header_flags);
     if (first != 0 || second != 0) {
         return fn_12_24A88(handle, 0xFF000D0D);
     }

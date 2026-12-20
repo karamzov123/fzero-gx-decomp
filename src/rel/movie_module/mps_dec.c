@@ -37,12 +37,12 @@ struct fn_12_5810_Arg0 {
 extern s32 fn_12_670C(const u8 *data);
 extern s32 fn_12_6C78(u32 arg0);
 extern int fn_12_6D5C(int, int);
-extern void fn_12_62F8(movie_bitstream_out *out, const u8 *data, u32 *kind);
-extern void fn_12_5FA0(void *, const void *, int *);
-extern void fn_12_5810();
+extern void mps_parse_pack_header(movie_bitstream_out *out, const u8 *data, u32 *kind);
+extern void mps_parse_system_header(void *, const void *, int *);
+extern void mps_parse_packet_header();
 
 
-/* --- rel/movie_module/fn_12_5810.c --- */
+/* --- rel/movie_module/mps_parse_packet_header.c --- */
 
 #undef READ_BITS
 #define READ_BITS(n, dst) \
@@ -80,7 +80,7 @@ extern void fn_12_5810();
         (dst) |= v7 >> (64 - (n) - v5); \
     }
 
-void fn_12_5810(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7)
+void mps_parse_packet_header(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7)
 struct fn_12_5810_Arg0 *arg0;
 const void *arg1;
 int *arg2;
@@ -268,7 +268,7 @@ u32 arg7;
         current <<= (n); \
     }
 
-void fn_12_5FA0(void *output, const void *data, int *count) {
+void mps_parse_system_header(void *output, const void *data, int *count) {
     int bits;
     u32 current;
     u32 next;
@@ -339,7 +339,7 @@ void fn_12_5FA0(void *output, const void *data, int *count) {
         word <<= (n); \
     }
 
-void fn_12_62F8(movie_bitstream_out *out, const u8 *data, u32 *kind)
+void mps_parse_pack_header(movie_bitstream_out *out, const u8 *data, u32 *kind)
 {
     const u8 *start = data + 4;
     const u32 *p = (const u32 *)((u32)start & ~3);
@@ -379,11 +379,11 @@ void fn_12_62F8(movie_bitstream_out *out, const u8 *data, u32 *kind)
     *kind = 12;
 }
 
-/* --- rel/movie_module/fn_12_654C.c --- */
+/* --- rel/movie_module/mps_decode_stream.c --- */
 
 
 
-int fn_12_654C(MovieModule *movie, const u8 *data, int size, int *offset, int *flags) {
+int mps_decode_stream(MovieModule *movie, const u8 *data, int size, int *offset, int *flags) {
     int count;
     int processed;
     int kind;
@@ -399,15 +399,15 @@ int fn_12_654C(MovieModule *movie, const u8 *data, int size, int *offset, int *f
         kind = fn_12_670C( (const u8 *)(const void *)(data));
         switch (kind) {
         case 0x10000:
-            fn_12_62F8( (movie_bitstream_out *)(void *)(&movie->field14), (const u8 *)(const void *)(data), (u32 *)(int *)(&count));
+            mps_parse_pack_header( (movie_bitstream_out *)(void *)(&movie->field14), (const u8 *)(const void *)(data), (u32 *)(int *)(&count));
             processed = 1;
             break;
         case 0x20000:
-            fn_12_5FA0(&movie->values, data, &count);
+            mps_parse_system_header(&movie->values, data, &count);
             processed = 1;
             break;
         case 0x40000:
-            fn_12_5810(&movie->fielda0, data, &count, movie->field10);
+            mps_parse_packet_header(&movie->fielda0, data, &count, movie->field10);
             break;
         case 0x80000:
             break;
@@ -433,13 +433,13 @@ int fn_12_654C(MovieModule *movie, const u8 *data, int size, int *offset, int *f
     return 0;
 }
 
-/* --- rel/movie_module/fn_12_6704.c --- */
-/* --- rel/movie_module/fn_12_6704.c --- */
-// fn_12_6704: empty in retail (single blr).
-void fn_12_6704(void) {
+/* --- rel/movie_module/mps_dec_noop_6704.c --- */
+/* --- rel/movie_module/mps_dec_noop_6704.c --- */
+// mps_dec_noop_6704: empty in retail (single blr).
+void mps_dec_noop_6704(void) {
 }
 
-/* --- rel/movie_module/fn_12_6708.c --- */
-// fn_12_6708: empty in retail (single blr).
-void fn_12_6708(void) {
+/* --- rel/movie_module/mps_dec_noop_6708.c --- */
+// mps_dec_noop_6708: empty in retail (single blr).
+void mps_dec_noop_6708(void) {
 }
