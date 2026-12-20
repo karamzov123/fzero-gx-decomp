@@ -226,8 +226,8 @@ extern f32 fn_1_8CA70(u32 a, s32 b);
 extern f32 fn_1_8CAF4(s32 a, s32 b);
 extern s32 fn_1_8DB94(void);
 extern u32 fn_1_F47AC(void);
-extern void fn_1_12F4A8(Machine *m);
-extern void fn_1_130C84(Machine *car);
+extern void enemy_ctrl_d_update_mode(Machine *m);
+extern void enemy_ctrl_d_update_formation(Machine *car);
 extern void fn_80006E10(u32 arg0);
 extern s16 lbl_8006D24C(f32 x, f32 y);
 extern u32 fn_800793D4(void *arg0, u32 arg1, u32 arg2);
@@ -1064,11 +1064,11 @@ void fn_1_C4ABC(Machine *car) {
         return;
     }
     if (ai->flags & 1) {
-        fn_1_12F4A8(car);
+        enemy_ctrl_d_update_mode(car);
         return;
     }
     if ((ai->flags >> 1) & 1) {
-        fn_1_130C84(car);
+        enemy_ctrl_d_update_formation(car);
         return;
     }
 

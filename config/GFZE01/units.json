@@ -9960,9 +9960,9 @@
     "module": "main_rel",
     "source": "rel/main_rel/enemy_ctrl_d.c",
     "symbols": [
-      "fn_1_12F4A8",
-      "fn_1_130B8C",
-      "fn_1_130C84"
+      "enemy_ctrl_d_update_mode",
+      "enemy_ctrl_d_update_steering",
+      "enemy_ctrl_d_update_formation"
     ],
     "status": "matching",
     "mw_version": "GC/2.5",

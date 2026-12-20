@@ -62,7 +62,7 @@ typedef struct {
 extern u32 lbl_801A63C0;
 extern Progress *fn_1_8627C(s32 index);
 extern void *fn_1_86254(int index);
-extern void fn_1_130B8C(CpuBlock *ai, Progress *progress);
+extern void enemy_ctrl_d_update_steering(CpuBlock *ai, Progress *progress);
 extern void fn_1_C4ABC(Machine *car);
 extern void * fn_1_E54A8(s16 type, s16 index);
 extern u8 *fn_1_E5750(u8 *self);
@@ -73,7 +73,7 @@ extern s16 fn_1_E5430(s16 index);
 extern u32 fn_1_864E8(int index);
 extern f32 fn_1_8652C(int index);
 extern f32 lbl_8006D534(Vec3 *, Vec3 *);
-/* fzgx:begin fn_1_12F4A8 */
+/* fzgx:begin enemy_ctrl_d_update_mode */
 typedef struct {
     f32 lateral;
     f32 distance;
@@ -148,7 +148,7 @@ static inline f32 progress_ratio(Progress *self) {
  * (see there) until register allocation. Removing this pragma, removing the dead compare, or removing
  * both leaves 27 aligned word errors with the current source and recorded compiler settings. */
 #pragma opt_dead_assignments off
-void fn_1_12F4A8(Machine *m) {
+void enemy_ctrl_d_update_mode(Machine *m) {
     CpuBlock *ai;
     Progress *self;
     s8 level;
@@ -198,12 +198,12 @@ void fn_1_12F4A8(Machine *m) {
     case 1:
         cpu_pedals(ai, 1.0f, 0.0f);
         ai->lateral = 0.0f;
-        fn_1_130B8C(ai, self);
+        enemy_ctrl_d_update_steering(ai, self);
         break;
     case 2:
         cpu_pedals(ai, 0.0f, 0.5f);
         ai->lateral = 0.0f;
-        fn_1_130B8C(ai, self);
+        enemy_ctrl_d_update_steering(ai, self);
         break;
     case 3:
         near = PPC_FABS(leader->distance - self->distance) < 40.0;
@@ -215,7 +215,7 @@ void fn_1_12F4A8(Machine *m) {
             ai->throttle = 0.3f;
             ai->lateral = -0.225f + (f32)(0.15f * (m->id % 4));
         }
-        fn_1_130B8C(ai, self);
+        enemy_ctrl_d_update_steering(ai, self);
         break;
     case 4:
         ai->flags &= ~1;
@@ -323,7 +323,7 @@ void fn_1_12F4A8(Machine *m) {
             break;
         }
         ai->lateral = CLAMP(ai->lateral, -0.48f, 0.48f);
-        fn_1_130B8C(ai, self);
+        enemy_ctrl_d_update_steering(ai, self);
         break;
     case 9:
     case 10:
@@ -414,7 +414,7 @@ void fn_1_12F4A8(Machine *m) {
         if (second->distance - leader->distance < frac * (lbl_1_data_40BD8[0].distance - lbl_1_data_40BD8[1].distance)) {
             m->flags |= 0x40;
         }
-        fn_1_130B8C(ai, self);
+        enemy_ctrl_d_update_steering(ai, self);
         break;
     }
     case 18:
@@ -462,7 +462,7 @@ void fn_1_12F4A8(Machine *m) {
             ai->lateral += laneOfs;
         }
         ai->lateral = CLAMP(ai->lateral, -0.4f, 0.4f);
-        fn_1_130B8C(ai, self);
+        enemy_ctrl_d_update_steering(ai, self);
         break;
     }
     case 20:
@@ -483,7 +483,7 @@ void fn_1_12F4A8(Machine *m) {
                 ai->throttle = 1.0f;
             }
         }
-        fn_1_130B8C(ai, self);
+        enemy_ctrl_d_update_steering(ai, self);
         break;
     case 21:
     case 22:
@@ -505,7 +505,7 @@ void fn_1_12F4A8(Machine *m) {
             cpu_pedals(ai, 1.0f, 0.0f);
         }
         ai->lateral = -0.38f + (f32)(0.76f * ((m->id >> 1) & 1));
-        fn_1_130B8C(ai, self);
+        enemy_ctrl_d_update_steering(ai, self);
         break;
     case 25: {
         f32 prev;
@@ -600,7 +600,7 @@ void fn_1_12F4A8(Machine *m) {
             ai->lateral -= 0.1f;
         }
         ai->lateral = CLAMP(ai->lateral, -0.45f, 0.45f);
-        fn_1_130B8C(ai, self);
+        enemy_ctrl_d_update_steering(ai, self);
         break;
     case 30:
     case 31:
@@ -649,7 +649,7 @@ void fn_1_12F4A8(Machine *m) {
                 m->flags |= 8;
             }
             ai->lateral = CLAMP(ai->lateral, -0.45f, 0.45f);
-            fn_1_130B8C(ai, self);
+            enemy_ctrl_d_update_steering(ai, self);
         }
         if (m->speed < 50.0f) {
             m->flags &= ~0x20;
@@ -660,10 +660,10 @@ void fn_1_12F4A8(Machine *m) {
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
-/* fzgx:end fn_1_12F4A8 */
+/* fzgx:end enemy_ctrl_d_update_mode */
 
-/* fzgx:begin fn_1_130B8C */
-void fn_1_130B8C(CpuBlock *ai, Progress *progress) {
+/* fzgx:begin enemy_ctrl_d_update_steering */
+void enemy_ctrl_d_update_steering(CpuBlock *ai, Progress *progress) {
     f32 v;
     u16 t;
 
@@ -683,10 +683,10 @@ void fn_1_130B8C(CpuBlock *ai, Progress *progress) {
         ai->steer = v;
     }
 }
-/* fzgx:end fn_1_130B8C */
+/* fzgx:end enemy_ctrl_d_update_steering */
 
-/* fzgx:begin fn_1_130C84 */
-void fn_1_130C84(Machine *machine) {
+/* fzgx:begin enemy_ctrl_d_update_formation */
+void enemy_ctrl_d_update_formation(Machine *machine) {
     Progress *racer;
     Progress *player;
     CpuBlock *ai;
@@ -719,6 +719,6 @@ void fn_1_130C84(Machine *machine) {
         ai->throttle = 0.0f;
         ai->unk_10 = 100.0f * -ai->throttle;
     }
-    fn_1_130B8C(ai, racer);
+    enemy_ctrl_d_update_steering(ai, racer);
 }
-/* fzgx:end fn_1_130C84 */
+/* fzgx:end enemy_ctrl_d_update_formation */

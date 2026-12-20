@@ -4543,11 +4543,11 @@
       ],
       "anchor_refs": [],
       "functions": [
-        "fn_1_12F4A8",
-        "fn_1_130B8C",
-        "fn_1_130C84"
+        "enemy_ctrl_d_update_mode",
+        "enemy_ctrl_d_update_steering",
+        "enemy_ctrl_d_update_formation"
       ],
-      "notes": "Descriptive file name. enemy_ctrl.c dispatches CPU flags 1 and 2 to fn_1_12F4A8 and fn_1_130C84. They share steering helper fn_1_130B8C. Together they emit the literal pool at 0x83C0, the 30 lane pairs at 0x40BD8 and the switch table at 0x40CC8.",
+      "notes": "Descriptive file name. enemy_ctrl.c dispatches CPU flags 1 and 2 to enemy_ctrl_d_update_mode and enemy_ctrl_d_update_formation. They share steering helper enemy_ctrl_d_update_steering. Together they emit the literal pool at 0x83C0, the 30 lane pairs at 0x40BD8 and the switch table at 0x40CC8.",
       "confidence": {
         "text+data": 1,
         "text-range": 2,
