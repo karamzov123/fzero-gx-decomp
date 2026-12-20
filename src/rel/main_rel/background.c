@@ -436,15 +436,15 @@ extern void fn_1_153AB0(void);
 extern void fn_1_153AF4(void);
 extern s32 fn_1_1543E8(u32, void *);
 extern s32 fn_1_154410(s32, NameEntry *);
-extern void fn_1_1586A8(void);
-extern void fn_1_1586AC(void);
-extern void fn_1_158980(void);
-extern void fn_1_158984(void);
-extern void fn_1_15903C(void);
-extern void fn_1_159040(void);
-extern void fn_1_159060(void);
-extern s32 fn_1_159064(u32, void *);
-extern s32 fn_1_15906C(s32, NameEntry *);
+extern void ranking_c_noop_1586A8(void);
+extern void ranking_c_init(void);
+extern void ranking_c_noop_158980(void);
+extern void ranking_c_update(void);
+extern void ranking_c_noop_15903C(void);
+extern void ranking_c_finish(void);
+extern void ranking_c_noop_159060(void);
+extern s32 ranking_c_return_zero(u32, void *);
+extern s32 ranking_c_spawn_object(s32, NameEntry *);
 extern void fn_1_15B428(void);
 extern void fn_1_15B42C(void);
 extern void fn_1_15B4F8(void);
@@ -806,7 +806,7 @@ BackgroundHandlers lbl_1_data_2ABAC[22] = {
     {fn_1_150500, fn_1_150518, fn_1_150570, fn_1_1505B4, fn_1_150574, fn_1_150608, fn_1_150650, fn_1_151764, fn_1_15176C},
     {fn_1_1013C0, fn_1_1013C4, fn_1_101400, fn_1_101404, fn_1_101424, fn_1_101428, fn_1_101448, fn_1_10144C, fn_1_101454},
     {fn_1_1013C0, fn_1_1013C4, fn_1_101400, fn_1_101404, fn_1_101424, fn_1_101428, fn_1_101448, fn_1_10144C, fn_1_101454},
-    {fn_1_1586A8, fn_1_1586AC, fn_1_158980, fn_1_158984, fn_1_15903C, fn_1_159040, fn_1_159060, fn_1_159064, fn_1_15906C},
+    {ranking_c_noop_1586A8, ranking_c_init, ranking_c_noop_158980, ranking_c_update, ranking_c_noop_15903C, ranking_c_finish, ranking_c_noop_159060, ranking_c_return_zero, ranking_c_spawn_object},
     {fn_1_15B428, fn_1_15B42C, fn_1_15B4F8, fn_1_15B4FC, fn_1_15B51C, fn_1_15B520, fn_1_15B540, fn_1_15B698, bg_win_register_entry},
     {0},
 };

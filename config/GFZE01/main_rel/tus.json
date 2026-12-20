@@ -5220,15 +5220,15 @@
       ],
       "anchor_refs": [],
       "functions": [
-        "fn_1_1586A8",
-        "fn_1_1586AC",
-        "fn_1_158980",
-        "fn_1_158984",
-        "fn_1_15903C",
-        "fn_1_159040",
-        "fn_1_159060",
-        "fn_1_159064",
-        "fn_1_15906C"
+        "ranking_c_noop_1586A8",
+        "ranking_c_init",
+        "ranking_c_noop_158980",
+        "ranking_c_update",
+        "ranking_c_noop_15903C",
+        "ranking_c_finish",
+        "ranking_c_noop_159060",
+        "ranking_c_return_zero",
+        "ranking_c_spawn_object"
       ],
       "confidence": {
         "text+data": 9,

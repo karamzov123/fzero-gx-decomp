@@ -61,7 +61,7 @@ extern u32 lbl_801A63C0;
 #include "game/game_main.h"
 #include "game/scene_work.h"
 
-/* Auto-inlined into fn_1_15906C; -inline auto also emits an out-of-line copy
+/* Auto-inlined into ranking_c_spawn_object; -inline auto also emits an out-of-line copy
  * whose literals land at the head of .rodata (0xD958..0xD977) and whose code
  * is stripped by the linker (strip_allow.txt). */
 static void snap_to_grid(RankingSlot *record) {
@@ -89,10 +89,10 @@ static void snap_to_grid(RankingSlot *record) {
     *z_component = 100.0f * (f32)iz - 2000.0f;
 }
 
-void fn_1_1586A8(void) {
+void ranking_c_noop_1586A8(void) {
 }
 
-void fn_1_1586AC(void) {
+void ranking_c_init(void) {
     Obj_1_data_2A7E0_At3C *manager;
     s32 record_index;
     RankingSlot *record;
@@ -126,10 +126,10 @@ void fn_1_1586AC(void) {
     fn_1_9A508();
 }
 
-void fn_1_158980(void) {
+void ranking_c_noop_158980(void) {
 }
 
-void fn_1_158984(void) {
+void ranking_c_update(void) {
     Obj_1_data_2A7E0_At3C *data;
     s32 count;
     s32 i;
@@ -250,17 +250,17 @@ no_wrap:
     }
 }
 
-void fn_1_15903C(void) {
+void ranking_c_noop_15903C(void) {
 }
 
-void fn_1_159040(void) {
+void ranking_c_finish(void) {
     fn_1_9AD88();
 }
 
-void fn_1_159060(void) {
+void ranking_c_noop_159060(void) {
 }
 
-int fn_1_159064(void) {
+int ranking_c_return_zero(void) {
     return 0;
 }
 
@@ -287,7 +287,7 @@ static inline void set_direction_z(RankingSlot *record, f32 magnitude) {
     record->velocity = vec;
 }
 
-s8 fn_1_15906C(u32 arg0, RankingModel *arg1, f32 arg2) {
+s8 ranking_c_spawn_object(u32 arg0, RankingModel *arg1, f32 arg2) {
     Obj_1_data_2A7E0_At3C *effects;
     RankingSlot *record;
     f32 magnitude;
