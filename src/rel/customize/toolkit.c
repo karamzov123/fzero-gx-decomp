@@ -85,7 +85,7 @@ extern void fn_3_152BC(u8 *canvas, s16 y0, s16 x0, s16 y1, s16 x1, GXColor color
 extern void fn_3_1560C(void);
 extern void fn_3_15620(void);
 extern void fn_3_156A8(void);
-extern GXColor fn_3_17820(void);
+extern GXColor color_picker_get_color(void);
 
 u8 fn_3_19C94(void);
 void fn_3_19CB8(void);
@@ -682,7 +682,7 @@ void fn_3_19D88(EmblemEditor *editor) {
 
 /* 10: flip */
 void fn_3_19DC8(EmblemEditor *editor) {
-    editor->color = fn_3_17820();
+    editor->color = color_picker_get_color();
     if ((editor->turn & 0x80000000) | (editor->turn & 0x40000000)) {
         fn_3_1ADA4(editor->canvas, 0, 0, 64, 64);
     } else if (editor->turn & 0x30000000) {
@@ -692,7 +692,7 @@ void fn_3_19DC8(EmblemEditor *editor) {
 
 /* 9: rotate */
 void fn_3_19E40(EmblemEditor *editor) {
-    editor->color = fn_3_17820();
+    editor->color = color_picker_get_color();
     if (editor->turn & 0x20000000) {
         fn_3_1AEE4(editor->canvas, 0, 0, 64, 64);
     } else if (editor->turn & 0x10000000) {

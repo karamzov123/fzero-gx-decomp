@@ -35,11 +35,11 @@ void rel_loader_load(void) {
     fn_1_A5AA0(buffer, &lbl_1_bss_71674);
 }
 
-void fn_1_A9764(void) {
+void rel_loader_call_hook_0(void) {
     lbl_1_bss_7167C();
 }
 
-void fn_1_A9790(void) {
+void rel_loader_call_hook_1(void) {
     lbl_1_bss_71680();
 }
 
@@ -47,7 +47,7 @@ void rel_loader_unload(void) {
     fn_1_A5C98(&lbl_1_bss_71674);
 }
 
-void fn_1_A97E4(void) {
+void rel_loader_call_hook_2(void) {
     lbl_1_bss_71684();
 }
 
@@ -55,6 +55,6 @@ void rel_loader_scene_main(void) {
     lbl_1_bss_71688();
 }
 
-void fn_1_A983C(void) {
+void rel_loader_call_hook_3(void) {
     lbl_1_bss_7168C();
 }

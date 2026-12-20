@@ -171,7 +171,7 @@ static void sfd_GetMuxRate(u8 *data, int size, int *mux_rate) {
     if (decoder != 0) {
         fn_12_654C(decoder, data, size, &consumed, &header_flags);
         if ((header_flags & MPS_DELIM_PACK) != 0) {
-            fn_12_6A18(decoder, &pack);
+            MPS_GetValuesAt14(decoder, &pack);
             fn_12_6A90(decoder);
             *mux_rate = pack.mux_rate;
         }

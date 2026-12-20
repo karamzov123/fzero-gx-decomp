@@ -116,7 +116,7 @@ void fn_12_750(Fn12750Object *self, u32 value) {
 
 /* --- rel/movie_module/fn_12_758.c --- */
 /* --- rel/movie_module/fn_12_758.c --- */
-extern void fn_12_34A8(void *);
+extern void SFXA_GetLuminance(void *);
 
 typedef struct MovieModule_u2 {
     u8 pad2c[0x2c];
@@ -124,14 +124,14 @@ typedef struct MovieModule_u2 {
 } MovieModule_u2;
 
 void fn_12_758(MovieModule_u2 *self) {
-    fn_12_34A8(self->value);
+    SFXA_GetLuminance(self->value);
 }
 
 /* --- rel/movie_module/fn_12_77C.c --- */
-extern void fn_12_34C4(void *value);
+extern void SFXA_SetLuminance(void *value);
 
 void fn_12_77C(MovieModule_u2 *self) {
-    fn_12_34C4(self->value);
+    SFXA_SetLuminance(self->value);
 }
 
 /* --- rel/movie_module/fn_12_7A0.c --- */

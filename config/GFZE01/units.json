@@ -202,13 +202,13 @@
     "module": "customize",
     "source": "rel/customize/editor_b.c",
     "symbols": [
-      "fn_3_17098",
-      "fn_3_170E0",
-      "fn_3_17100",
-      "fn_3_177AC",
-      "fn_3_17820",
-      "fn_3_17830",
-      "fn_3_17854"
+      "color_picker_init",
+      "color_picker_update",
+      "color_picker_handle_input",
+      "color_picker_set_color",
+      "color_picker_get_color",
+      "color_picker_reset_blend",
+      "color_picker_draw"
     ],
     "status": "matching",
     "mw_version": "GC/2.5",
@@ -224,7 +224,7 @@
     "split_resize_for": {
       "GFZP01": {
         ".text": [
-          "fn_3_17854"
+          "color_picker_draw"
         ]
       }
     }
@@ -11463,12 +11463,12 @@
     "source": "rel/main_rel/rel_loader.c",
     "symbols": [
       "rel_loader_load",
-      "fn_1_A9764",
-      "fn_1_A9790",
+      "rel_loader_call_hook_0",
+      "rel_loader_call_hook_1",
       "rel_loader_unload",
-      "fn_1_A97E4",
+      "rel_loader_call_hook_2",
       "rel_loader_scene_main",
-      "fn_1_A983C"
+      "rel_loader_call_hook_3"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2"
@@ -12673,13 +12673,13 @@
     "module": "main_rel",
     "source": "rel/main_rel/stcoli.c",
     "symbols": [
-      "fn_1_1384C",
+      "stcoli_bind_groups",
       "adjust_model_tree_ptrs",
       "stcoli_load",
       "stcoli_unload",
       "stcoli_preload",
-      "fn_1_14DC4",
-      "fn_1_14DE8"
+      "stcoli_get_unk14",
+      "stcoli_patch_course_models"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -12814,14 +12814,14 @@
     "module": "movie_module",
     "source": "rel/movie_module/cftyp422_ppc.c",
     "symbols": [
-      "fn_12_3B65C",
-      "fn_12_3BEF0",
-      "fn_12_3C17C",
-      "fn_12_3C4A8",
-      "fn_12_3C8CC",
+      "CFT_InitSplitLumaArgbTable",
+      "CFT_InitAlphaRampArgbTable",
+      "CFT_Ycc420plnToY84C44",
+      "CFT_Ycc420plnToYcc422Tbl",
+      "CFT_Ycc420plnToYcc422",
       "fn_12_3CB74",
       "fn_12_3D144",
-      "fn_12_3D624"
+      "CFT_Ycc420plnToArgb8888Init"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -12874,12 +12874,12 @@
     "source": "rel/movie_module/dct_fsri.c",
     "symbols": [
       "DCT_FsriInitScanTbl",
-      "fn_12_4F18",
-      "fn_12_4F3C",
-      "fn_12_52C4",
+      "DCT_FsriIdctCbp",
+      "DCT_FsriIdctMask",
+      "DCT_FsriIdctAll",
       "fn_12_52E8",
       "DCT_FsriInitSparseTbl",
-      "fn_12_5548",
+      "DCT_FsriClearParams",
       "DCT_FsriInitScaleTbl",
       "DCT_FsriInit"
     ]
@@ -12979,12 +12979,12 @@
     "module": "movie_module",
     "source": "rel/movie_module/mps_get.c",
     "symbols": [
-      "fn_12_683C",
-      "fn_12_68D4",
-      "fn_12_696C",
-      "fn_12_6A18",
-      "fn_12_6A88",
-      "fn_12_6A8C"
+      "MPS_GetValuesAtA0",
+      "MPS_GetValuesAt20",
+      "MPS_GetValuesAt40Indexed",
+      "MPS_GetValuesAt14",
+      "MPS_Noop6A88",
+      "MPS_Noop6A8C"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -13077,13 +13077,13 @@
     "module": "movie_module",
     "source": "rel/movie_module/mpv_dec.c",
     "symbols": [
-      "fn_12_8BD8",
-      "fn_12_8F80",
-      "fn_12_9594",
-      "fn_12_9730",
-      "fn_12_9744",
-      "fn_12_975C",
-      "fn_12_9D08"
+      "mpvdec_DecodeDMacroblocks",
+      "mpvdec_DecodeBMacroblocks",
+      "mpvdec_MotionSub",
+      "mpvdec_ResetDcPredictors",
+      "mpvdec_ResetMotionInfo",
+      "mpvdec_DecodePMacroblocks",
+      "mpvdec_DecodeIMacroblocks"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -13142,9 +13142,9 @@
     "module": "movie_module",
     "source": "rel/movie_module/mpv_frm.c",
     "symbols": [
-      "fn_12_A7B0",
-      "fn_12_A858",
-      "fn_12_A9C0"
+      "MPV_SkipToFrame",
+      "MPV_DecFrame",
+      "MPV_FrmStub"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -13722,7 +13722,7 @@
     "source": "rel/movie_module/mwsfdsvr.c",
     "symbols": [
       "mwlSfdSleepDecSvr",
-      "fn_12_3A92C",
+      "MWSFSVR_IsMwsfdSvrIdle",
       "MWSFSVR_SetHnSfdSvrFlg",
       "MWSFSVR_SetHnMwplySvrFlg",
       "MWSFSVR_SetMwsfdSvrFlg",
@@ -14492,15 +14492,15 @@
     ],
     "source": "rel/movie_module/sfx_alp.c",
     "symbols": [
-      "fn_12_34A8",
-      "fn_12_34C4",
-      "fn_12_34DC",
-      "fn_12_34E4",
-      "fn_12_3508",
-      "fn_12_354C",
-      "fn_12_3570",
-      "fn_12_35EC",
-      "fn_12_35F0"
+      "SFXA_GetLuminance",
+      "SFXA_SetLuminance",
+      "SFXA_NeedLuminanceUpdate",
+      "SFXA_ApplyDefaultTable",
+      "SFXA_UpdateLuminanceTable",
+      "SFXA_Destroy",
+      "SFXA_Create",
+      "SFXA_Finish",
+      "SFXA_Init"
     ]
   },
   {
@@ -14604,12 +14604,12 @@
     "module": "movie_module",
     "source": "rel/movie_module/sfx_sud.c",
     "symbols": [
-      "fn_12_4980",
-      "fn_12_49AC",
-      "fn_12_49D8",
-      "fn_12_49EC",
-      "fn_12_49F8",
-      "fn_12_4A18"
+      "SFX_SUD_IsTypeC",
+      "SFX_SUD_IsTypeD",
+      "SFX_SUD_IsSet",
+      "SFX_SUD_SetData",
+      "SFX_SUD_Finish",
+      "SFX_SUD_Init"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -14668,7 +14668,7 @@
     "symbols": [
       "fn_12_33664",
       "fn_12_33698",
-      "fn_12_336CC"
+      "UTY_GetHeaderInfo"
     ],
     "status": "matching",
     "mw_version": null,

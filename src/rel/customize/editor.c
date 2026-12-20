@@ -33,12 +33,12 @@ typedef struct EditWindow {
 
 extern void (*lbl_3_data_3738[18])(EmblemEditor *);
 extern u8 fn_3_19C94(void);
-extern GXColor fn_3_17820(void);
+extern GXColor color_picker_get_color(void);
 extern void fn_3_1445C(void);
 extern u8 fn_3_14600(void);
 extern GXColor fn_3_19F7C(u8 *, s16, s16);
-extern void fn_3_17830(void);
-void fn_3_177AC(GXColor color);
+extern void color_picker_reset_blend(void);
+void color_picker_set_color(GXColor color);
 void fn_3_16FD0(u8 *canvas);
 extern void fn_3_19CA4(void);
 extern void fn_3_19CCC(void);
@@ -132,7 +132,7 @@ void fn_3_156D0(void) {
             editor = fn_3_14074();
             canvas = editor->canvas;
             editor->canvas = PREVIEW;
-            editor->color = fn_3_17820();
+            editor->color = color_picker_get_color();
             RUN_TOOL(0);
             editor->canvas = canvas;
             WINDOW.flags = 0x80000000;
@@ -141,7 +141,7 @@ void fn_3_156D0(void) {
         if (PAD_BIT(PAD.held.buttons, 8) && (WINDOW.flags & 0x80000000)) {
             switch (editor->tool) {
             case 1:
-                editor->color = fn_3_17820();
+                editor->color = color_picker_get_color();
                 RUN_TOOL(editor->tool);
                 if (WINDOW.hold > 39) {
                     editor->flags |= 0x04000000;
@@ -152,7 +152,7 @@ void fn_3_156D0(void) {
                 }
                 break;
             case 0:
-                editor->color = fn_3_17820();
+                editor->color = color_picker_get_color();
                 RUN_TOOL(editor->tool);
                 if (WINDOW.hold > 39) {
                     editor->flags |= 0x04000000;
@@ -167,7 +167,7 @@ void fn_3_156D0(void) {
             }
         }
         if ((PAD_BIT(PAD.pressed.buttons, 8)) && (WINDOW.flags & 0x80000000)) {
-            editor->color = fn_3_17820();
+            editor->color = color_picker_get_color();
             switch (editor->tool) {
             case 2:
                 RUN_TOOL(editor->tool);
@@ -221,8 +221,8 @@ void fn_3_156D0(void) {
         color = fn_3_19F7C(editor->canvas, editor->x, editor->y);
         editor->color = color;
         if (color.a) {
-            fn_3_17830();
-            fn_3_177AC(color);
+            color_picker_reset_blend();
+            color_picker_set_color(color);
         }
     }
     switch (editor->tool) {
@@ -234,7 +234,7 @@ void fn_3_156D0(void) {
         if (WINDOW.dragging) {
             canvas = editor->canvas;
             editor->canvas = PREVIEW;
-            editor->color = fn_3_17820();
+            editor->color = color_picker_get_color();
             DCInvalidateRange(PREVIEW, 0x2000);
             if (editor->tool == 7) {
                 RUN_TOOL(4);
@@ -247,7 +247,7 @@ void fn_3_156D0(void) {
             DCStoreRange(PREVIEW, 0x2000);
             editor->canvas = canvas;
         } else {
-            editor->color = fn_3_17820();
+            editor->color = color_picker_get_color();
             canvas = editor->canvas;
             editor->canvas = PREVIEW;
             RUN_TOOL(0);
@@ -256,7 +256,7 @@ void fn_3_156D0(void) {
         break;
     default:
         canvas = editor->canvas;
-        editor->color = fn_3_17820();
+        editor->color = color_picker_get_color();
         editor->canvas = PREVIEW;
         RUN_TOOL(0);
         editor->canvas = canvas;
@@ -410,7 +410,7 @@ void fn_3_15F44(s16 time) {
     p.flags = 5;
     fn_1_4FC50(&p, 5, 64, 64, editor->canvas);
 
-    color = fn_3_17820();
+    color = color_picker_get_color();
     off_x = WINDOW.unk_17 * WINDOW.zoom;
     off_y = WINDOW.unk_18 * WINDOW.zoom;
     pulse = 64.0f * (1.0f + lbl_8006D188(65535.0f * (lbl_801A66A0 % 120) / 119.0f));

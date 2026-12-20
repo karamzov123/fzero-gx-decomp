@@ -70,9 +70,9 @@ extern SFXHandle *fn_12_3148(void *buffer, int size);                        /* 
 extern void fn_12_33BC(void (*callback)(void *object, const char *message), void *object); /* SFX_SetErrFn */
 extern void fn_12_33D0(void);                                                /* SFX_Finish */
 extern void fn_12_341C(void);                                                /* SFX_Init */
-extern int fn_12_4980(SFXHandle *sfx);                                       /* SFX_GetTypeCcs */
-extern int fn_12_49AC(SFXHandle *sfx);                                       /* SFX_GetTypeDivField */
-extern void fn_12_49EC(SFXHandle *sfx, const void *data, int size);          /* SFX_SetPicUsrDat */
+extern int SFX_SUD_IsTypeC(SFXHandle *sfx);                                       /* SFX_GetTypeCcs */
+extern int SFX_SUD_IsTypeD(SFXHandle *sfx);                                       /* SFX_GetTypeDivField */
+extern void SFX_SUD_SetData(SFXHandle *sfx, const void *data, int size);          /* SFX_SetPicUsrDat */
 extern int SFD_SetUsrSj(SfdHandle *sfd, int index, SJ *sj, int value);        /* SFD_SetUsrSj */
 extern void fn_12_339B4(void *buffer, int width, int height, MwsYccPlane *plane); /* mwPlyCalcYccPlane */
 
@@ -616,15 +616,15 @@ void fn_12_35084(MwsPlayer *player, int *value_a, int *value_b, int *flag) {
 }
 
 void MWSFSFX_SetPicUsrDat(MwsPlayer *player, const void *data, int size) {
-    fn_12_49EC(player->sfx, data, size);
+    SFX_SUD_SetData(player->sfx, data, size);
 }
 
 int MWSFSFX_IsFrmCcs(MwsPlayer *player) {
-    return fn_12_4980(player->sfx);
+    return SFX_SUD_IsTypeC(player->sfx);
 }
 
 int MWSFD_IsFrmDivField(MwsPlayer *player) {
-    return fn_12_49AC(player->sfx);
+    return SFX_SUD_IsTypeD(player->sfx);
 }
 
 /* Not in the retail code. */

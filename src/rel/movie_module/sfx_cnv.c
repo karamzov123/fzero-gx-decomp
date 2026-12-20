@@ -203,12 +203,12 @@ extern s32 fn_12_3630(const MovieData *movie);
 extern void fn_12_A5C(Fn12_A5C_0 *param0, Fn12_A5C_1 *param1, s32 type, s32 param3);
 extern void fn_12_8E4(Fn12_8E4_Self *self, Fn12_8E4_Arg1 *arg1, s32 arg2, void *arg3);
 extern void fn_12_C60(MovieModule *module, MovieArg *arg1, s32 arg2, void *arg3);
-extern void fn_12_3C17C(fn_12_D88_Loc *, s32, s32, s32, s32);
-extern void fn_12_3C4A8(void *, void *, u32);
-extern void fn_12_3C8CC(void *, void *);
+extern void CFT_Ycc420plnToY84C44(fn_12_D88_Loc *, s32, s32, s32, s32);
+extern void CFT_Ycc420plnToYcc422Tbl(void *, void *, u32);
+extern void CFT_Ycc420plnToYcc422(void *, void *);
 extern int fn_12_740(MovieModule *self);
-extern int fn_12_49D8(MovieState *state);
-extern int fn_12_49AC(struct fn_12_F70_Arg0 *);
+extern int SFX_SUD_IsSet(MovieState *state);
+extern int SFX_SUD_IsTypeD(struct fn_12_F70_Arg0 *);
 extern int fn_12_738(struct MovieData *movie);
 extern int fn_12_748(Sig_fn_12_748_MovieModule *);
 extern void fn_12_F70();
@@ -485,7 +485,7 @@ static inline void cnv_to(fn_12_D88_Arg0 *arg0, fn_12_D88_Arg1 *arg1, s32 arg2, 
         if (t == 1) {
             height /= 2;
         }
-        fn_12_3C17C(&loc, arg2, arg3, width, height);
+        CFT_Ycc420plnToY84C44(&loc, arg2, arg3, width, height);
         break;
     case 0x21:
     case 0x31:
@@ -590,8 +590,8 @@ s32 arg4;
     switch (fn_12_740( (MovieModule *)(struct fn_12_F70_Arg0 *)(arg0))) {
     case -1:
         var = 0;
-        if (fn_12_49D8( (MovieState *)(struct fn_12_F70_Arg0 *)(arg0)) == 1) {
-            if (fn_12_49AC(arg0) == 1) {
+        if (SFX_SUD_IsSet( (MovieState *)(struct fn_12_F70_Arg0 *)(arg0)) == 1) {
+            if (SFX_SUD_IsTypeD(arg0) == 1) {
                 if (fn_12_738( (struct MovieData *)(struct fn_12_F70_Arg0 *)(arg0)) == 0) {
                     var = 1;
                 }
@@ -618,11 +618,11 @@ s32 arg4;
     if (arg3 == 1) {
         u32 x = arg0->unk_38;
         if (flag != 1) {
-            fn_12_3C4A8(&loc24, &loc8, x);
+            CFT_Ycc420plnToYcc422Tbl(&loc24, &loc8, x);
         }
     } else {
         if (flag != 1) {
-            fn_12_3C8CC(&loc24, &loc8);
+            CFT_Ycc420plnToYcc422(&loc24, &loc8);
         }
     }
 }
@@ -749,7 +749,7 @@ void fn_12_147C(Sig_fn_12_740_MovieModule *arg0, struct Sig_fn_12_13D0_fn_12_13D
         switch (temp_r3) {                          /* irregular */
         case -1:
             var_r31 = 0;
-            if ((fn_12_49D8((MovieState *)arg0) == 1) && (fn_12_49AC((struct fn_12_F70_Arg0 *)arg0) == 1) && (fn_12_738((struct MovieData *)arg0) == 0)) {
+            if ((SFX_SUD_IsSet((MovieState *)arg0) == 1) && (SFX_SUD_IsTypeD((struct fn_12_F70_Arg0 *)arg0) == 1) && (fn_12_738((struct MovieData *)arg0) == 0)) {
                 var_r31 = 1;
             }
             break;
@@ -1007,7 +1007,7 @@ case 257:
     v13 = 0;
     } else if ((s32)v12 == 2) {
     v1 = (u32)arg0->alpha_obj;
-    t9 = fn_12_34DC((SFXAObject *)v1);
+    t9 = SFXA_NeedLuminanceUpdate((SFXAObject *)v1);
     v1 = t9;
     if ((s32)v1 != 1) {
     v13 = 0;
@@ -1016,7 +1016,7 @@ case 257:
     if (v13 == 1) {
     arg0->table_mode = 2;
     v1 = (u32)arg0->alpha_obj;
-    fn_12_3508((SFXAObject *)v1, arg1->unk_4C, (void *)arg0->table);
+    SFXA_UpdateLuminanceTable((SFXAObject *)v1, arg1->unk_4C, (void *)arg0->table);
     }
     loc_20[0] = ((Sig_fn_12_1578_MovieData *)(arg1))->value;
     v1 = arg1->field44;
@@ -1067,7 +1067,7 @@ case 257:
     if (v0 == 1) {
     *(u32 *)((u8 *)arg0 + 52) = 3;
     v1 = (u32)arg0->alpha_obj;
-    fn_12_34E4((SFXAObject *)v1, arg1->unk_4C, (void *)arg0->table);
+    SFXA_ApplyDefaultTable((SFXAObject *)v1, arg1->unk_4C, (void *)arg0->table);
     }
     loc_14[0] = ((Sig_fn_12_1578_MovieData *)(arg1))->value;
     v1 = arg1->field44;
@@ -1296,7 +1296,7 @@ static inline void SFX_MakeTable(SFXHandle *handle, SFXFrameInfo *frame, s32 com
     } else if (cur == compo) {
         switch (compo) {
         case 2:
-            if (fn_12_34DC(handle->alpha) != 1) {
+            if (SFXA_NeedLuminanceUpdate(handle->alpha) != 1) {
                 make_table = 0;
             }
             break;
@@ -1313,10 +1313,10 @@ static inline void SFX_MakeTable(SFXHandle *handle, SFXFrameInfo *frame, s32 com
     handle->table_type = compo;
     switch (compo) {
     case 2:
-        fn_12_3508(handle->alpha, frame->color_adjustment, (CFTArgbTable *)handle->work_buffers[0]);
+        SFXA_UpdateLuminanceTable(handle->alpha, frame->color_adjustment, (CFTArgbTable *)handle->work_buffers[0]);
         break;
     case 3:
-        fn_12_34E4(handle->alpha, frame->color_adjustment, (CFTArgbTable *)handle->work_buffers[0]);
+        SFXA_ApplyDefaultTable(handle->alpha, frame->color_adjustment, (CFTArgbTable *)handle->work_buffers[0]);
         break;
     case 0x15:
         fn_12_3D740(handle->work_buffers[0]);

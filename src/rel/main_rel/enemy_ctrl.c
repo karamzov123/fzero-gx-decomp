@@ -207,7 +207,7 @@ typedef struct Fn1C6ED4Enemy {
 
 
 extern void fn_1_17920(u32 a, s32 b, f32 c);
-extern void *fn_1_14DC4(void);
+extern void *stcoli_get_unk14(void);
 extern void *fn_1_14F04(void);
 extern void fn_1_207DC(struct Sig_fn_1_207DC_A *lane, f32 t, f32 *dst);
 extern u32 fn_1_214C4(f32 *out, f32 pos, u32 prev);
@@ -662,7 +662,7 @@ void fn_1_C3A0C(Machine *arg0, f32 arg1) {
         }
     }
 
-    lbl_1_bss_7AC8C = (CpuZone *)fn_1_14DC4();
+    lbl_1_bss_7AC8C = (CpuZone *)stcoli_get_unk14();
     {
         s32 mode = lbl_1_bss_960;
         if (mode == 9) {

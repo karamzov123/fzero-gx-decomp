@@ -1,7 +1,7 @@
 #ifndef SOFDEC_CFT_YUYV_PPC_H
 #define SOFDEC_CFT_YUYV_PPC_H
 
-/* CRI CFT/GC, Ycc420 planar -> Ycc422 (YUYV) packing kernel of movie_module fn_12_3C8CC.
+/* CRI CFT/GC, Ycc420 planar -> Ycc422 (YUYV) packing kernel of movie_module CFT_Ycc420plnToYcc422.
  *
  * This is inline assembly on the caller's register variables, like the Sofdec kernels in mpvidct_ppc.h and
  * mpvmc_ppc.h. The compiler allocates the registers and schedules the instructions together with the C

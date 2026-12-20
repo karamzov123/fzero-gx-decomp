@@ -270,7 +270,7 @@ extern u32 fn_80077BD4();
 extern void stcoli_load(s32 course, s32 initModels);
 extern void fn_1_F6A8(void);
 extern void fn_1_9AABC(int mode);
-extern void fn_1_1384C(void *);
+extern void stcoli_bind_groups(void *);
 extern u16 fn_1_12EF24(s16 value, s16 index);
 extern void fn_1_7B4C0(void);
 extern void *fn_1_D38C4(void *name);
@@ -1703,7 +1703,7 @@ void fn_1_7ACDC(u32 course) {
     if (!s_bss_6D601) {
         args.c = (void *)&lbl_1_bss_384B4;
     }
-    fn_1_1384C(&args);
+    stcoli_bind_groups(&args);
     lbl_1_data_1DFA4.unk_8 = course;
     s_bss_6D601 = 0;
     fn_1_79810();

@@ -25,10 +25,10 @@
 #include "rel/main_rel/camera.h"
 #include "rel/main_rel/car_test.h"
 #include "game/main_rel/car_types.h"
-/* fn_1_1384C */
+/* stcoli_bind_groups */
 typedef struct Fn1_1384C_Found Fn1_1384C_Found;
 
-/* fn_1_1384C */
+/* stcoli_bind_groups */
 struct Fn1_1384C_Found {
     u8 pad_00[0x1A];
     u16 unk_1A;
@@ -38,20 +38,20 @@ struct Fn1_1384C_Found {
 };
 
 
-/* fn_1_1384C */
+/* stcoli_bind_groups */
 typedef struct {
     Fn1_1384C_Found *unk_0;
     u8 *unk_4;
 } Fn1_1384C_Ent;
 
-/* fn_1_1384C */
+/* stcoli_bind_groups */
 typedef struct {
     s32 unk_0;
     u32 unk_4;
     Fn1_1384C_Ent *unk_8;
 } Fn1_1384C_Sub;
 
-/* fn_1_1384C */
+/* stcoli_bind_groups */
 typedef struct {
     Fn1_1384C_Sub *unk_0;
     u32 unk_4;
@@ -59,10 +59,10 @@ typedef struct {
 
 
 
-/* fn_1_1384C */
+/* stcoli_bind_groups */
 typedef struct Fn1_13A28 Fn1_13A28;
 
-/* fn_1_1384C */
+/* stcoli_bind_groups */
 struct Fn1_13A28 {
     u8 unk_00[4];
     Fn1_13A28 *unk_04;
@@ -2293,13 +2293,13 @@ extern void mathutil_mtxA_from_quat(void *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
-void fn_1_1384C(Fn1_1384C_List **arg0);
+void stcoli_bind_groups(Fn1_1384C_List **arg0);
 void adjust_model_tree_ptrs(Fn1_13A28 *arg0, s32 arg1);
 void stcoli_load(s32 course, s32 initModels);
 void stcoli_unload(void);
 void stcoli_preload(char *arg0, int arg1);
-u32 fn_1_14DC4(void);
-void fn_1_14DE8(s32 index);
+u32 stcoli_get_unk14(void);
+void stcoli_patch_course_models(s32 index);
 ColiState *fn_1_14F04(void);
 s32 fn_1_14F18(Vec3 *pos, void *arg1, Vec3 *dir, f32 *outT, fn_1_14F18_Poly *poly, s32 count, u32 flags, f32 radius);
 s32 fn_1_15248(Vec3 *pos, Vec3 *arg1, fn_1_15248_Poly *poly, s32 n, f32 radius);

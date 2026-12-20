@@ -304,7 +304,7 @@ void MWSFSVR_SetHnSfdSvrFlg(MwsPlayer *player, int enabled) {
     player->in_sfd_server = enabled;
 }
 
-int fn_12_3A92C(void) {
+int MWSFSVR_IsMwsfdSvrIdle(void) {
     MwsLibraryWork *work = MWSFLIB_GetLibWorkPtr();
 
     return work->server_lock != 1;

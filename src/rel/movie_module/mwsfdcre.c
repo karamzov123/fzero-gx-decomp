@@ -920,7 +920,7 @@ void mwPlyGetHdrInf(const void *data, int size, MwsHeaderInf *output) {
     inf.field_10 = header.frame_rate;
     inf.field_14 = header.sample_rate;
     inf.field_18 = header.channel_count;
-    fn_12_336CC(data, size, &inf);
+    UTY_GetHeaderInfo(data, size, &inf);
     if (inf.file_type == 0) {
         playable = 0;
     } else if (inf.width * inf.height > 0x65400) {

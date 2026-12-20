@@ -763,7 +763,7 @@ extern void *SFMPVF_AllocFrm(void *);
 extern u32 SFMPVF_EndRefFrm(void *);
 extern s64 UTY_TmrGetTick(void);
 extern u32 SJRBF_GetFlowCnt(void *, s32, s32);
-extern int fn_12_A858(void *, void *, void *);
+extern int MPV_DecFrame(void *, void *, void *);
 extern void SFTMR_AddTsum(void *, long long elapsed);
 extern void SFBUF_AddRtotSj(void *, s32 buffer, s32 size);
 extern void SFMPVF_FreeFrm(void *);
@@ -804,7 +804,7 @@ extern int SFCON_IsVideoEndcodeSkip(void *);
 extern int SFBUF_GetTermFlg(void *, s32 buffer);
 extern void SFMPVF_TermDec(void *);
 extern int SFBUF_RingGetRead(void *, int, void *);
-extern int fn_12_A7B0(void *, void *);
+extern int MPV_SkipToFrame(void *, void *);
 extern void SFPLY_AddSkipPic(void *, s32 count, s32 picture_type);
 extern void SFBUF_RingAddRead(void *, s32 buffer, s32 size);
 extern int fn_12_29524(fn_12_29524_SfdBufferTransfer *, int, const unsigned char *);
@@ -1632,7 +1632,7 @@ static inline int sfmpv_SkipFrm(b_fn_12_28CC4_SfdHandle *handle, b_fn_12_28CC4_S
         *previous = *current;
     }
     flow_before = SJRBF_GetFlowCnt(stream, 0, 1);
-    result = fn_12_A7B0(decoder, stream);
+    result = MPV_SkipToFrame(decoder, stream);
     consumed = SJRBF_GetFlowCnt(stream, 0, 1) - flow_before;
     switch (result) {
     case 0:
@@ -3095,7 +3095,7 @@ int fn_12_27478(b_fn_12_27478_SfdHandle *handle, b_fn_12_27478_SJ *stream) {
 
     start = UTY_TmrGetTick();
     flow_before = SJRBF_GetFlowCnt(stream, 0, 1);
-    result = fn_12_A858(decoder, stream, &buffers);
+    result = MPV_DecFrame(decoder, stream, &buffers);
     consumed = SJRBF_GetFlowCnt(stream, 0, 1) - flow_before;
     SFTMR_AddTsum(&handle->timer_summaries[picture->picture_type], UTY_TmrGetTick() - start);
     handle->error_field_0C += buffers.decoded_dct_count;

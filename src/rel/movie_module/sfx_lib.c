@@ -6,13 +6,13 @@ SFXZObject *fn_12_48C4(void);
 void fn_12_48A0(SFXZObject *object);
 void fn_12_4934(void);
 void fn_12_4938(void);
-SFXAObject *fn_12_3570(void);
-void fn_12_354C(SFXAObject *object);
-void fn_12_35EC(void);
-void fn_12_35F0(void);
-void fn_12_49F8(void);
-void fn_12_4A18(void);
-void fn_12_3D624(SFXLibraryWork *work);
+SFXAObject *SFXA_Create(void);
+void SFXA_Destroy(SFXAObject *object);
+void SFXA_Finish(void);
+void SFXA_Init(void);
+void SFX_SUD_Finish(void);
+void SFX_SUD_Init(void);
+void CFT_Ycc420plnToArgb8888Init(SFXLibraryWork *work);
 
 const char lbl_12_rodata_448[] = "\nCRI SFX/GC Ver.1.24 Build:May  9 2003 15:19:50\n";
 
@@ -46,7 +46,7 @@ void fn_12_30E8(SFXHandle *handle) {
 
         handle->active = 0;
         fn_12_48A0(depth);
-        fn_12_354C(alpha);
+        SFXA_Destroy(alpha);
         lbl_12_bss_10.active_count--;
     }
 }
@@ -101,7 +101,7 @@ SFXHandle *fn_12_3148(void *buffer, s32 buffer_size) {
         return 0;
     }
     handle->depth = depth;
-    alpha = fn_12_3570();
+    alpha = SFXA_Create();
     if (alpha == 0) {
         fn_12_309C(0, 0, "E202011: SfxAHn: can't create.");
         fn_12_30E8(handle);
@@ -120,8 +120,8 @@ void fn_12_33BC(SFXErrorCallback callback, void *object) {
 void fn_12_33D0(void) {
     if (lbl_12_bss_8 > 0) {
         fn_12_4934();
-        fn_12_35EC();
-        fn_12_49F8();
+        SFXA_Finish();
+        SFX_SUD_Finish();
         lbl_12_bss_8--;
     }
 }
@@ -132,10 +132,10 @@ void fn_12_341C(void) {
         memset(&lbl_12_bss_10, 0, sizeof(lbl_12_bss_10));
         lbl_12_bss_10.handle_count = 8;
         lbl_12_bss_10.ccir_fx = 1;
-        fn_12_3D624(&lbl_12_bss_10);
-        fn_12_4A18();
+        CFT_Ycc420plnToArgb8888Init(&lbl_12_bss_10);
+        SFX_SUD_Init();
         fn_12_4938();
-        fn_12_35F0();
+        SFXA_Init();
         lbl_12_bss_C = 0;
         lbl_12_bss_8++;
     }

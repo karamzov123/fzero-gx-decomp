@@ -23,7 +23,7 @@ extern void mwPlyGetNumSkipDisp(void);
 extern void mwPlyGetNumSkipEmptyB(void);
 extern void mwPlyGetNumTotalDec(void);
 extern void mwPlyGetNumDecPool(void);
-extern void fn_12_3A92C(void);
+extern void MWSFSVR_IsMwsfdSvrIdle(void);
 extern void mwPlyGetHdrInf(void);
 extern void mwPlyGetNumAudioCh(void);
 extern void mwPlyGetNumVideoCh(void);
@@ -147,7 +147,7 @@ void _prolog(void) {
     lbl_1_bss_14C = (u32)mwPlyGetNumSkipEmptyB;
     lbl_1_bss_148 = (u32)mwPlyGetNumTotalDec;
     lbl_1_bss_144 = (u32)mwPlyGetNumDecPool;
-    lbl_1_bss_140 = (u32)fn_12_3A92C;
+    lbl_1_bss_140 = (u32)MWSFSVR_IsMwsfdSvrIdle;
     lbl_1_bss_13C = (u32)mwPlyGetHdrInf;
     lbl_1_bss_138 = (u32)mwPlyGetNumAudioCh;
     lbl_1_bss_134 = (u32)mwPlyGetNumVideoCh;

@@ -50,7 +50,7 @@ typedef struct {
     fn_12_68D4_MovieValues values;
 } fn_12_683C_MovieModule;
 
-int fn_12_683C(fn_12_683C_MovieModule *module, fn_12_68D4_MovieValues *result) {
+int MPS_GetValuesAtA0(fn_12_683C_MovieModule *module, fn_12_68D4_MovieValues *result) {
     if (fn_12_6C78((u32)module)) {
         return fn_12_6D5C(0, 0xff020203);
     }
@@ -59,7 +59,7 @@ int fn_12_683C(fn_12_683C_MovieModule *module, fn_12_68D4_MovieValues *result) {
 }
 
 
-int fn_12_68D4(fn_12_68D4_MovieModule *module, fn_12_68D4_MovieValues *result) {
+int MPS_GetValuesAt20(fn_12_68D4_MovieModule *module, fn_12_68D4_MovieValues *result) {
     if (fn_12_6C78( (u32)(fn_12_68D4_MovieModule *)(module))) {
         return fn_12_6D5C(0, 0xff020202);
     }
@@ -70,7 +70,7 @@ int fn_12_68D4(fn_12_68D4_MovieModule *module, fn_12_68D4_MovieValues *result) {
 
 
 
-int fn_12_696C(fn_12_696C_MovieModule *module, fn_12_696C_MovieValues *result, int index) {
+int MPS_GetValuesAt40Indexed(fn_12_696C_MovieModule *module, fn_12_696C_MovieValues *result, int index) {
     if (fn_12_6C78( (u32)(fn_12_696C_MovieModule *)(module))) {
         return fn_12_6D5C(0, 0xff020202);
     }
@@ -78,12 +78,12 @@ int fn_12_696C(fn_12_696C_MovieModule *module, fn_12_696C_MovieValues *result, i
     return 0;
 }
 
-/* --- rel/movie_module/fn_12_6A18.c --- */
-/* --- rel/movie_module/fn_12_6A18.c --- */
+/* --- rel/movie_module/MPS_GetValuesAt14.c --- */
+/* --- rel/movie_module/MPS_GetValuesAt14.c --- */
 
 
 
-int fn_12_6A18(fn_12_6A18_MovieModule *module, fn_12_6A18_MovieValues *result) {
+int MPS_GetValuesAt14(fn_12_6A18_MovieModule *module, fn_12_6A18_MovieValues *result) {
     if (fn_12_6C78( (u32)(fn_12_6A18_MovieModule *)(module))) {
         return fn_12_6D5C(0, 0xff020201);
     }
@@ -91,12 +91,12 @@ int fn_12_6A18(fn_12_6A18_MovieModule *module, fn_12_6A18_MovieValues *result) {
     return 0;
 }
 
-/* --- rel/movie_module/fn_12_6A88.c --- */
-// fn_12_6A88: empty in retail (single blr).
-void fn_12_6A88(void) {
+/* --- rel/movie_module/MPS_Noop6A88.c --- */
+// MPS_Noop6A88: empty in retail (single blr).
+void MPS_Noop6A88(void) {
 }
 
-/* --- rel/movie_module/fn_12_6A8C.c --- */
-// fn_12_6A8C: empty in retail (single blr).
-void fn_12_6A8C(void) {
+/* --- rel/movie_module/MPS_Noop6A8C.c --- */
+// MPS_Noop6A8C: empty in retail (single blr).
+void MPS_Noop6A8C(void) {
 }

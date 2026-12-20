@@ -6,7 +6,7 @@
 extern int MPV_GoNextDelimSj(SJ *sj);
 extern int MPV_MoveChunk(SJ *sj, int count, int size);
 
-void fn_12_A7B0(void *handle, SJ *sj) {
+void MPV_SkipToFrame(void *handle, SJ *sj) {
     MPVContext *mpv = handle;
     u32 state;
 
@@ -50,7 +50,7 @@ extern void MPV_CMC_SetBlockCounts(MPVContext *context);
 
 extern void fn_12_1258C(MPVContext *context);
 
-int fn_12_A858(void *handle, SJ *stream, MPVFrameBuffers *buffers) {
+int MPV_DecFrame(void *handle, SJ *stream, MPVFrameBuffers *buffers) {
     MPVContext *context = handle;
     u32 saved_gqr[8];
     int result;
@@ -82,6 +82,6 @@ int fn_12_A858(void *handle, SJ *stream, MPVFrameBuffers *buffers) {
     return result;
 }
 
-// fn_12_A9C0: empty in retail (single blr).
-void fn_12_A9C0(void) {
+// MPV_FrmStub: empty in retail (single blr).
+void MPV_FrmStub(void) {
 }

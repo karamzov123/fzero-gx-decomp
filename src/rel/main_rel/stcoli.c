@@ -307,7 +307,7 @@ extern f32 lbl_1_bss_7AC88;
 extern f32 lbl_1_bss_7AC9C;
 
 void adjust_model_tree_ptrs(Fn1_13A28 *arg0, s32 arg1);
-void fn_1_14DE8(s32 index);
+void stcoli_patch_course_models(s32 index);
 
 ColiHeader *lbl_1_bss_3BE0;
 ColiRuntime *lbl_1_bss_3BE4;
@@ -344,7 +344,7 @@ static inline Fn1_1384C_Found *fn_1_1384C_find(ColiElem *elem, Fn1_1384C_List **
     return 0;
 }
 
-void fn_1_1384C(Fn1_1384C_List **arg0) {
+void stcoli_bind_groups(Fn1_1384C_List **arg0) {
     Fn1_1384C_Bit *bits;
     u16 *idx;
     u8 *hdr;
@@ -732,7 +732,7 @@ void stcoli_load(s32 course, s32 initModels) {
     lbl_1_bss_7AC88 = *lbl_1_bss_3BE0->unk_90 / 512.0f;
     lbl_1_bss_7AC9C = 512.0f / *lbl_1_bss_3BE0->unk_90;
     if (lbl_1_bss_3BE0->models != NULL) {
-        fn_1_14DE8(course);
+        stcoli_patch_course_models(course);
     }
 }
 #undef OFFSET_TO_PTR
@@ -762,7 +762,7 @@ void stcoli_preload(char *arg0, int arg1) {
     }
 }
 
-u32 fn_1_14DC4(void) {
+u32 stcoli_get_unk14(void) {
     if (lbl_1_bss_3BE0 != 0) {
         return (u32)lbl_1_bss_3BE0->unk_14;
     }
@@ -833,7 +833,7 @@ typedef struct StcoliPart {
     u8 pad_4E[2];
 } StcoliPart;
 
-void fn_1_14DE8(s32 index) {
+void stcoli_patch_course_models(s32 index) {
     StcoliEntry *entry;
     ColiModelRef *record;
     StcoliPart *part;

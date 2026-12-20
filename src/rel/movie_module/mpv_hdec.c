@@ -5,8 +5,8 @@
 #include "sofdec/sj.h"
 #include "sofdec/mpv_context.h"
 
-extern void fn_12_9730(MPVContext *context);
-extern void fn_12_9744(MPVMotionInfo *motion);
+extern void mpvdec_ResetDcPredictors(MPVContext *context);
+extern void mpvdec_ResetMotionInfo(MPVMotionInfo *motion);
 extern void SJ_SplitChunk(const SJCK *chunk, s32 size, SJCK *head, SJCK *tail);
 extern u8 *mpv_find_start_code_fwd(u8 *data, s32 size, u32 mask);
 extern u32 mpv_classify_start_code(const u8 *data);
@@ -39,15 +39,15 @@ extern void fn_12_879C(MPVContext *context);
 extern void fn_12_87FC(MPVContext *context);
 extern void fn_12_89D4(MPVContext *context);
 extern void fn_12_8A10(MPVContext *context);
-extern void fn_12_8BD8(MPVContext *context, SJ *stream);
-extern void fn_12_8F80(MPVContext *context, SJ *stream);
-extern void fn_12_975C(MPVContext *context, SJ *stream);
-extern void fn_12_9D08(MPVContext *context, SJ *stream);
+extern void mpvdec_DecodeDMacroblocks(MPVContext *context, SJ *stream);
+extern void mpvdec_DecodeBMacroblocks(MPVContext *context, SJ *stream);
+extern void mpvdec_DecodePMacroblocks(MPVContext *context, SJ *stream);
+extern void mpvdec_DecodeIMacroblocks(MPVContext *context, SJ *stream);
 extern void fn_12_33364(u32 *dst, u32 *src, u32 size);
 extern void fn_12_33428(u32 *dst, u32 value, u32 count);
 
 static void (*const mpvhdec_tbl_768[5])(MPVContext *, SJ *) = {
-    0, fn_12_9D08, fn_12_975C, fn_12_8F80, fn_12_8BD8
+    0, mpvdec_DecodeIMacroblocks, mpvdec_DecodePMacroblocks, mpvdec_DecodeBMacroblocks, mpvdec_DecodeDMacroblocks
 };
 static void (*const mpvhdec_tbl_77C[2][5])(MPVContext *, s32) = {
     { 0, 0, fn_12_11860, fn_12_11254, 0 },
@@ -143,9 +143,9 @@ SJ *stream;
         bits <<= 5;
         bit_offset += 5;
     }
-    fn_12_9744(&context->forward_motion);
-    fn_12_9744(&context->backward_motion);
-    fn_12_9730(context);
+    mpvdec_ResetMotionInfo(&context->forward_motion);
+    mpvdec_ResetMotionInfo(&context->backward_motion);
+    mpvdec_ResetDcPredictors(context);
 
     for (;;) {
         if ((bits >> 31) == 0) {

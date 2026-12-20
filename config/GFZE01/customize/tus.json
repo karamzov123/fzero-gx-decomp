@@ -343,13 +343,13 @@
    ],
    "anchor_refs": [],
    "functions": [
-    "fn_3_17098",
-    "fn_3_170E0",
-    "fn_3_17100",
-    "fn_3_177AC",
-    "fn_3_17820",
-    "fn_3_17830",
-    "fn_3_17854"
+    "color_picker_init",
+    "color_picker_update",
+    "color_picker_handle_input",
+    "color_picker_set_color",
+    "color_picker_get_color",
+    "color_picker_reset_blend",
+    "color_picker_draw"
    ],
    "confidence": {
     "text+data": 7,

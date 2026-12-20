@@ -1,7 +1,7 @@
 #ifndef SOFDEC_CFT_Y84C44_PPC_H
 #define SOFDEC_CFT_Y84C44_PPC_H
 
-/* CRI CFT/GC, Ycc420 planar -> Y8/C44 tile converter (movie_module fn_12_3C17C): cache control and the
+/* CRI CFT/GC, Ycc420 planar -> Y8/C44 tile converter (movie_module CFT_Ycc420plnToY84C44): cache control and the
  * luma tile store, written as inline assembly on the caller's register variables like the Sofdec kernels
  * in mpvidct_ppc.h and mpvmc_ppc.h. All operands must be `register` variables. A macro is one logical
  * line, hence the ';' after each instruction.

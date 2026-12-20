@@ -64,10 +64,10 @@ typedef struct MpsLibWork {
 
 int fn_12_654C(MpsHandle *handle, const u8 *data, int size, int *consumed, int *header_flags); /* MPS_DecHd */
 int fn_12_67A4(const u8 *data);                                      /* MPS_CheckDelim */
-int fn_12_683C(MpsHandle *handle, MpsPacketHeader *header);          /* MPS_GetPketHd */
-int fn_12_68D4(MpsHandle *handle, MpsSystemHeader *header);          /* MPS_GetLastSysHd */
-int fn_12_696C(MpsHandle *handle, MpsSystemHeader *header, int index); /* MPS_GetSysHd */
-int fn_12_6A18(MpsHandle *handle, MpsPackHeader *header);            /* MPS_GetPackHd */
+int MPS_GetValuesAtA0(MpsHandle *handle, MpsPacketHeader *header);          /* MPS_GetPketHd */
+int MPS_GetValuesAt20(MpsHandle *handle, MpsSystemHeader *header);          /* MPS_GetLastSysHd */
+int MPS_GetValuesAt40Indexed(MpsHandle *handle, MpsSystemHeader *header, int index); /* MPS_GetSysHd */
+int MPS_GetValuesAt14(MpsHandle *handle, MpsPackHeader *header);            /* MPS_GetPackHd */
 int fn_12_6A90(MpsHandle *handle);                                   /* MPS_Destroy */
 MpsHandle *fn_12_6B28(void);                                         /* MPS_Create */
 int fn_12_6CA8(MpsHandle *handle, MpsErrorFn callback, void *object); /* MPS_SetErrFn */

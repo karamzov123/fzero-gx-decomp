@@ -244,7 +244,7 @@ static inline void sfmps_SaveSystemHeader(MpsHandle *decoder, SfdSeeSystem *seek
     u8 *destination;
     int copy_size;
 
-    fn_12_68D4(decoder, &system);
+    MPS_GetValuesAt20(decoder, &system);
     copy_size = 0xB0;
     if (size < copy_size) {
         copy_size = size;
@@ -399,7 +399,7 @@ int sfmps_CopyPketData(SfdHandle *handle, const u8 *data, int available, int *co
     *consumed = 0;
     *copied = 0;
     work = SFMPS_WORK(handle);
-    if (fn_12_683C(work->decoder, &header) != 0) {
+    if (MPS_GetValuesAtA0(work->decoder, &header) != 0) {
         result = fn_12_24A88(handle, 0xFF000D06);
     }
     payload_length = header.payload_length;
@@ -536,7 +536,7 @@ static inline void sfmps_UpdateBounds(SfdHandle *handle) {
     MpsSystemHeader header;
 
     for (i = 0; i < 3; i++) {
-        fn_12_696C(decoder, &header, i);
+        MPS_GetValuesAt40Indexed(decoder, &header, i);
         max_audio = (max_audio > header.audio_bound) ? max_audio : header.audio_bound;
         max_video = (max_video > header.video_bound) ? max_video : header.video_bound;
     }
@@ -737,11 +737,11 @@ static inline void sfmps_GetHeaders(SfdHandle *handle) {
 
     work = SFMPS_WORK(handle);
     decoder = work->decoder;
-    fn_12_6A18(decoder, &pack);
+    MPS_GetValuesAt14(decoder, &pack);
     if (pack.mux_rate != -1 && pack.mux_rate > 0) {
         handle->playback_settings.values_18[0] = pack.mux_rate;
     }
-    fn_12_696C(decoder, &system, 1);
+    MPS_GetValuesAt40Indexed(decoder, &system, 1);
     if (system.fixed_flag != -1) {
         handle->playback_settings.values_18[1] = system.fixed_flag;
     }

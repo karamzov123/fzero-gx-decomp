@@ -27,7 +27,7 @@ extern void MPV_CMC_InitSecondaryBlocks(MPVContext *handle);
 extern void fn_12_CA84(MPVContext *handle, void *buffer, s32 capacity);
 extern void fn_12_CA98(MPVContext *handle, s32 index, SJ *stream, void *callback, void *argument);
 #include "sofdec/mpv.h"
-extern void fn_12_5548(DctFsriParams *params);
+extern void DCT_FsriClearParams(DctFsriParams *params);
 extern int MPVM2V_Create(void);
 extern void MPVM2V_Finish(void);
 
@@ -197,7 +197,7 @@ MPVContext *fn_12_CCC4(MPVContext *handle) {
     MPV_InitErrInfo(&handle->error_info);
     MPV_CMC_InitSecondaryBlocks(handle);
     dct = &handle->dct_state;
-    fn_12_5548(dct);
+    DCT_FsriClearParams(dct);
     dct->workspace = (f32 *)handle->prediction;
     dct->coefficients = handle->transform.coefficients[0];
     dct->output_blocks = handle->dct_output_blocks;
@@ -286,7 +286,7 @@ void fn_12_D038(void) {
 extern s32 fn_12_11168(void);
 extern void fn_12_33428(u32 *dst, u32 value, u32 count);
 extern void MPV_ResetGlobalErrInfo(void);
-extern void fn_12_A9C0(void);
+extern void MPV_FrmStub(void);
 extern void fn_12_10F3C(u8 *vlc);
 extern void fn_12_6FEC(MPVIndexWork *work);
 extern void fn_12_12624(void);
@@ -397,7 +397,7 @@ s32 fn_12_D0B8(s32 max_handles, void *work_buf) {
     lbl_12_bss_528C.objects = (MPVContext *)aligned;
 
     MPV_ResetGlobalErrInfo();
-    fn_12_A9C0();
+    MPV_FrmStub();
     fn_12_10F3C(lc_buf + 0x1B0);
     fn_12_6FEC((MPVIndexWork *)lc_buf);
     fn_12_12624();
