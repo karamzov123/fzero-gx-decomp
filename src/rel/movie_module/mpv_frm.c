@@ -11,7 +11,7 @@ void fn_12_A7B0(void *handle, SJ *sj) {
     u32 state;
 
     if (fn_12_CAB4(mpv)) {
-        fn_12_A660(0, 0xFF03020A);
+        MPV_ReportError(0, 0xFF03020A);
         return;
     }
 
@@ -31,7 +31,7 @@ void fn_12_A7B0(void *handle, SJ *sj) {
         }
     }
 
-    fn_12_A660(mpv, state);
+    MPV_ReportError(mpv, state);
 }
 
 extern int MPVHDEC_DecPicture(MPVContext *context, SJ *stream);
@@ -58,7 +58,7 @@ int fn_12_A858(void *handle, SJ *stream, MPVFrameBuffers *buffers) {
     int initial_skipped;
 
     if (fn_12_CAB4(context) != 0) {
-        return fn_12_A660(0, 0xFF030209);
+        return MPV_ReportError(0, 0xFF030209);
     }
     fn_12_33698(saved_gqr);
     fn_12_12564();

@@ -30,7 +30,7 @@ extern int SFTRN_InitHn(SfdHandle *handle, SfdTransportState *transports, SfdBuf
 extern void fn_12_2FE30(SfdTimerSummary *summary);                              /* SFTMR_InitTsum */
 extern int fn_12_332DC(int lhs_value, int lhs_scale, int rhs_value, int rhs_scale); /* UTY_CmpTime */
 extern void fn_12_33428(u32 *destination, u32 value, u32 count);                /* UTY_MemsetDword */
-extern s64 fn_12_335B8(void);                                                   /* UTY_GetTmr */
+extern s64 UTY_TmrGetTick(void);                                                   /* UTY_GetTmr */
 extern void *fn_12_57F0(void *destination, const void *source, u32 size);       /* MEM_Copy */
 
 const u32 lbl_12_rodata_C78[102] = { /* SFPLY_cond_dfl */
@@ -175,7 +175,7 @@ void sfply_ExecOne(SfdHandle *handle) {
         return;
     }
     handle->server_request = 0;
-    start = fn_12_335B8();
+    start = UTY_TmrGetTick();
     if ((u32)(state - 2) <= 1 || state == 4) {
         SFTRN_CallTrSetup(handle, 2);
         SFSEE_ExecServer(handle);
@@ -212,7 +212,7 @@ void sfply_ExecOne(SfdHandle *handle) {
         break;
     }
     handle->playback_state = state;
-    SFTMR_AddTsum(&handle->timer_summaries[5], fn_12_335B8() - start);
+    SFTMR_AddTsum(&handle->timer_summaries[5], UTY_TmrGetTick() - start);
 }
 
 static int sfply_IsPrepared(SfdHandle *handle) {

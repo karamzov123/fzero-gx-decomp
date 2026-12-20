@@ -8,8 +8,8 @@
 extern void fn_12_9730(MPVContext *context);
 extern void fn_12_9744(MPVMotionInfo *motion);
 extern void SJ_SplitChunk(const SJCK *chunk, s32 size, SJCK *head, SJCK *tail);
-extern u8 *fn_12_A0D8(u8 *data, s32 size, u32 mask);
-extern u32 fn_12_A2C4(const u8 *data);
+extern u8 *mpv_find_start_code_fwd(u8 *data, s32 size, u32 mask);
+extern u32 mpv_classify_start_code(const u8 *data);
 extern void fn_12_ABDC();
 
 extern int atoi(const char *str);
@@ -211,7 +211,7 @@ static inline int mpvhdec_ReadDelimSj(SJ *stream) {
                                                                                          &chunk);
             return 0;
         }
-        delimiter = fn_12_A0D8(chunk.data, chunk.len, -1);
+        delimiter = mpv_find_start_code_fwd(chunk.data, chunk.len, -1);
         if (delimiter != 0) {
             break;
         }
@@ -220,7 +220,7 @@ static inline int mpvhdec_ReadDelimSj(SJ *stream) {
         stream->interface->unget_chunk(stream, 1,
                                                                                      &remainder);
     }
-    delimiter_type = fn_12_A2C4(delimiter);
+    delimiter_type = mpv_classify_start_code(delimiter);
     SJ_SplitChunk(&chunk, delimiter - chunk.data, &chunk, &remainder);
     stream->interface->put_chunk(stream, 0, &chunk);
     stream->interface->unget_chunk(stream, 1,
@@ -234,16 +234,16 @@ static inline int mpvhdec_DetectDecoderMode(MPVContext *context, const u8 *data,
     if (context->field_12D4 != 0) {
         return context->field_12D4;
     }
-    delimiter = fn_12_A0D8((u8 *)data, length, 0x40);
+    delimiter = mpv_find_start_code_fwd((u8 *)data, length, 0x40);
     if (delimiter == 0) {
         return context->field_12D4;
     }
     delimiter += 4;
-    delimiter = fn_12_A0D8((u8 *)delimiter, length - (delimiter - data), -1);
+    delimiter = mpv_find_start_code_fwd((u8 *)delimiter, length - (delimiter - data), -1);
     if (delimiter == 0) {
         return context->field_12D4;
     }
-    delimiter_type = fn_12_A2C4(delimiter);
+    delimiter_type = mpv_classify_start_code(delimiter);
     if (delimiter_type & 0x10) {
         context->field_12D4 = 2;
     } else if (delimiter_type != 0) {
@@ -298,11 +298,11 @@ int MPVHDEC_DecPicture(MPVContext *context, SJ *stream) {
 
         error = mpvhdec_SeekPictureData((MPVContext *)context, stream, -1);
         if (error != 0) {
-            return fn_12_A660(context, error);
+            return MPV_ReportError(context, error);
         }
         stream->interface->get_chunk(stream, 1, 0x7FFFFFFF, &chunk);
         stream->interface->unget_chunk(stream, 1, &chunk);
-        if (chunk.len >= 4 && (fn_12_A2C4(chunk.data) & 1) != 0) {
+        if (chunk.len >= 4 && (mpv_classify_start_code(chunk.data) & 1) != 0) {
             fn_12_ABDC(context, stream);
         } else {
             return 0;
@@ -322,14 +322,14 @@ int MPV_GoNextDelimSj(SJ *stream) {
             delimiter_type = 0;
             break;
         }
-        delimiter = ((const unsigned char *)fn_12_A0D8( (u8 *)(const unsigned char *)(chunk.data), chunk.len, -1));
+        delimiter = ((const unsigned char *)mpv_find_start_code_fwd( (u8 *)(const unsigned char *)(chunk.data), chunk.len, -1));
         if (delimiter == 0) {
             SJ_SplitChunk( &chunk, chunk.len - 3, &chunk, &remainder);
             stream->interface->put_chunk(stream, 0, &chunk);
             stream->interface->unget_chunk(stream, 1, &remainder);
             continue;
         }
-        delimiter_type = ((int)fn_12_A2C4( (const u8 *)(const unsigned char *)(delimiter)));
+        delimiter_type = ((int)mpv_classify_start_code( (const u8 *)(const unsigned char *)(delimiter)));
         SJ_SplitChunk( &chunk, delimiter - chunk.data, &chunk, &remainder);
         stream->interface->put_chunk(stream, 0, &chunk);
         stream->interface->unget_chunk(stream, 1, &remainder);
@@ -358,7 +358,7 @@ int fn_12_B254(MPVContext *context, const u8 *data, int length) {
             context->stc_code_1 = atoi((const char *)current + 0x18);
             context->stc_code_2 = atoi((const char *)current + 0x20);
         }
-        if (((int)fn_12_A2C4( (const u8 *)(const unsigned char *)(current))) != 0) {
+        if (((int)mpv_classify_start_code( (const u8 *)(const unsigned char *)(current))) != 0) {
             break;
         }
         offset++;
@@ -400,7 +400,7 @@ int fn_12_B3E0(MPVContext *context, const u8 *data, int length) {
     delimiter_offset = 4;
     index = context->user_data_index;
     while (delimiter_offset < length - 3) {
-        if ((int)fn_12_A2C4(data + delimiter_offset) != 0) {
+        if ((int)mpv_classify_start_code(data + delimiter_offset) != 0) {
             break;
         }
         delimiter_offset++;
@@ -812,7 +812,7 @@ static inline int C2C8_MPV_GoNextDelimSj(SJ *stream) {
             delimiter_type = 0;
             break;
         }
-        delimiter = fn_12_A0D8(chunk.data, chunk.len, -1);
+        delimiter = mpv_find_start_code_fwd(chunk.data, chunk.len, -1);
         if (delimiter == 0) {
             SJ_SplitChunk(&chunk, chunk.len - 3, &chunk, &remainder);
             stream->interface->put_chunk(stream, 0,
@@ -821,7 +821,7 @@ static inline int C2C8_MPV_GoNextDelimSj(SJ *stream) {
                 stream, 1, &remainder);
             continue;
         }
-        delimiter_type = fn_12_A2C4(delimiter);
+        delimiter_type = mpv_classify_start_code(delimiter);
         SJ_SplitChunk(&chunk, delimiter - chunk.data, &chunk, &remainder);
         stream->interface->put_chunk(stream, 0, &chunk);
         stream->interface->unget_chunk(stream, 1,
@@ -900,7 +900,7 @@ int fn_12_C2C8(void *handle, SJ *stream) {
     int delimiter_type;
     int error;
     if (fn_12_CAB4(context) != 0) {
-        return fn_12_A660(0, 0xFF03020C);
+        return MPV_ReportError(0, 0xFF03020C);
     }
     context->picture_user.size = 0;
     stream->interface->get_chunk(stream, 1, 0x7FFFFFFF,
@@ -915,14 +915,14 @@ int fn_12_C2C8(void *handle, SJ *stream) {
     for (;;) {
         error = mpvhdec_SeekPictureData(context, stream, -1);
         if (error != 0) {
-            return fn_12_A660(context, error);
+            return MPV_ReportError(context, error);
         }
         stream->interface->get_chunk(
             stream, 1, 0x7FFFFFFF, &chunk);
         stream->interface->unget_chunk(stream, 1,
                                                                                      &chunk);
         delimiter_type =
-            chunk.len < 4 ? 0 : fn_12_A2C4(chunk.data);
+            chunk.len < 4 ? 0 : mpv_classify_start_code(chunk.data);
         if (delimiter_type == 0 || (delimiter_type & 3) != 0) {
             break;
         }

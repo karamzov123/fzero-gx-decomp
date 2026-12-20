@@ -106,9 +106,9 @@ void SFTST_SetAdjStart(SFTST_Work *work, SFTST_Time *value);                   /
 void SFTST_SetExcessErr(SFTST_Work *work, SFTST_Time *value);                   /* SFTST_SetExcessErr */
 void SFTST_SetTolerance(SFTST_Work *work, SFTST_Time *value);                   /* SFTST_SetTolerance */
 void SFTST_SetTstFlg(SFTST_Work *work, int value);                           /* SFTST_SetTstFlg */
-s64 fn_12_335A4(void);                                                   /* UTY_GetTmrUnit */
-s64 fn_12_335B8(void);                                                   /* UTY_GetTmr */
-void fn_12_33604(int kind);                                              /* UTY_InitTmr */
+s64 UTY_TmrGetFreq(void);                                                   /* UTY_GetTmrUnit */
+s64 UTY_TmrGetTick(void);                                                   /* UTY_GetTmr */
+void UTY_TmrSetMovieId(int kind);                                              /* UTY_InitTmr */
 void fn_12_33428(u32 *destination, u32 value, u32 count);                /* UTY_MemsetDword */
 void *fn_12_57F0(void *destination, const void *source, u32 size);       /* MEM_Copy */
 
@@ -726,7 +726,7 @@ int sfadxt_InitInf(SfdHandle *handle, SfadxtWork *work) {
     SFTST_SetAdjStart(test, &adjustment_start);
     SFTST_SetAdjPoff(test, &adjustment_offset);
     SFTST_SetMovaveRange(test, SFSET_GetCond(handle, 0x3E));
-    fn_12_33604(SFSET_GetCond(handle, 0x3D));
+    UTY_TmrSetMovieId(SFSET_GetCond(handle, 0x3D));
     return 0;
 }
 
@@ -743,8 +743,8 @@ static void sfadxt_UpdateTime(SfadxtWork *work, ADXTHandle *decoder, SFTST_Work 
     ADXT_GetTime(decoder, &value, &scale);
     master.value = value;
     master.scale = scale;
-    sample.value = fn_12_335B8();
-    sample.scale = fn_12_335A4();
+    sample.value = UTY_TmrGetTick();
+    sample.scale = UTY_TmrGetFreq();
     SFTST_Calc(test, &master, &sample, &output);
     count = output.value;
     unit = output.scale;

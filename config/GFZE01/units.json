@@ -13096,9 +13096,9 @@
     "module": "movie_module",
     "source": "rel/movie_module/mpv_deli.c",
     "symbols": [
-      "fn_12_A0D8",
-      "fn_12_A1C4",
-      "fn_12_A2C4"
+      "mpv_find_start_code_fwd",
+      "mpv_find_start_code_bwd",
+      "mpv_classify_start_code"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -13126,10 +13126,10 @@
     "module": "movie_module",
     "source": "rel/movie_module/mpv_err.c",
     "symbols": [
-      "fn_12_A660",
-      "fn_12_A6E8",
-      "fn_12_A774",
-      "fn_12_A790"
+      "MPV_ReportError",
+      "MPV_SetErrCallback",
+      "MPV_InitErrInfo",
+      "MPV_ResetGlobalErrInfo"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -13164,10 +13164,10 @@
     ],
     "source": "rel/movie_module/mpv_get.c",
     "symbols": [
-      "fn_12_A9C4",
-      "fn_12_AA38",
-      "fn_12_AB00",
-      "fn_12_AB60"
+      "MPV_GetLinkFlags",
+      "MPV_GetVbvInfo",
+      "MPV_GetBitRate",
+      "MPV_GetPictureAttrs"
     ]
   },
   {
@@ -13692,10 +13692,10 @@
       "MWSFSVM_GotoIdleBorder",
       "MWSFSVM_Error",
       "MWSFSVM_TestAndSet",
-      "fn_12_34C64",
-      "fn_12_34C84",
-      "fn_12_34CA8",
-      "fn_12_34CC8",
+      "MWSFSVM_UnlockCb0",
+      "MWSFSVM_LockCb0",
+      "MWSFSVM_UnlockCb1",
+      "MWSFSVM_LockCb1",
       "MWSFSVM_DeleteMainFunc",
       "MWSFSVM_EntryMainFunc",
       "MWSFSVM_DeleteIdleFunc",
@@ -14681,9 +14681,9 @@
     "module": "movie_module",
     "source": "rel/movie_module/uty_tmr.c",
     "symbols": [
-      "fn_12_335A4",
-      "fn_12_335B8",
-      "fn_12_33604"
+      "UTY_TmrGetFreq",
+      "UTY_TmrGetTick",
+      "UTY_TmrSetMovieId"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",

@@ -93,7 +93,7 @@ s32 fn_12_CAE4(MPVContext *movie, s32 index, s32 value) {
             result = 0;
         }
         if (result != 0) {
-            return fn_12_A660(0, 0xff030202);
+            return MPV_ReportError(0, 0xff030202);
         }
         conditions = movie->condition_state.conditions;
     }
@@ -121,7 +121,7 @@ s32 fn_12_CBC8(MPVContext *handle) {
         t0 = 0;
     }
     if (t0 != 0) {
-        return fn_12_A660(0, 0xFF030201);
+        return MPV_ReportError(0, 0xFF030201);
     }
     fn_12_20178(movie);
     if ((lbl_12_bss_528C.hid2 & 0x10000000) != 0) {
@@ -194,7 +194,7 @@ MPVContext *fn_12_CCC4(MPVContext *handle) {
     handle->field_2B8 = 0;
     handle->field_18C = 0;
     fn_12_33364((u32 *)handle->condition_state.conditions, (u32 *)lbl_12_bss_528C.callbacks, 16);
-    fn_12_A774(&handle->error_info);
+    MPV_InitErrInfo(&handle->error_info);
     fn_12_8B4C(handle);
     dct = &handle->dct_state;
     fn_12_5548(dct);
@@ -285,7 +285,7 @@ void fn_12_D038(void) {
 
 extern s32 fn_12_11168(void);
 extern void fn_12_33428(u32 *dst, u32 value, u32 count);
-extern void fn_12_A790(void);
+extern void MPV_ResetGlobalErrInfo(void);
 extern void fn_12_A9C0(void);
 extern void fn_12_10F3C(u8 *vlc);
 extern void fn_12_6FEC(MPVIndexWork *work);
@@ -308,16 +308,16 @@ static inline s32 mpv_chk_env(void) {
     u32 block_size = 0x340;
     u32 handle_size = sizeof(MPVContext);
     if ((block_size & 0x1F) != 0) {
-        return fn_12_A660(0, (s32)0xFF03FF01);
+        return MPV_ReportError(0, (s32)0xFF03FF01);
     }
     if (fn_12_11168() != 0) {
-        return fn_12_A660(0, (s32)0xFF03FF03);
+        return MPV_ReportError(0, (s32)0xFF03FF03);
     }
     if (handle_size > 0x2000) {
-        return fn_12_A660(0, (s32)0xFF03FF01);
+        return MPV_ReportError(0, (s32)0xFF03FF01);
     }
     if (lbl_12_rodata_8E4.magic != 0x5A5A5A5A) {
-        return fn_12_A660(0, (s32)0xFF03FF02);
+        return MPV_ReportError(0, (s32)0xFF03FF02);
     }
     return 0;
 }
@@ -396,7 +396,7 @@ s32 fn_12_D0B8(s32 max_handles, void *work_buf) {
     lbl_12_bss_528C.count = max_handles;
     lbl_12_bss_528C.objects = (MPVContext *)aligned;
 
-    fn_12_A790();
+    MPV_ResetGlobalErrInfo();
     fn_12_A9C0();
     fn_12_10F3C(lc_buf + 0x1B0);
     fn_12_6FEC((MPVIndexWork *)lc_buf);

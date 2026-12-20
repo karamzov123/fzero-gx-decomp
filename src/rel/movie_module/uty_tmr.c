@@ -6,24 +6,24 @@ s32 lbl_12_bss_1B770 = 0;
 s32 lbl_12_bss_1B774 = 0;
 s64 lbl_12_bss_1B778 = 0;
 
-/* --- rel/movie_module/fn_12_335A4.c --- */
+/* --- rel/movie_module/UTY_TmrGetFreq.c --- */
 
-s64 fn_12_335A4(void) {
+s64 UTY_TmrGetFreq(void) {
     return lbl_12_bss_1B778;
 }
 
-/* --- rel/movie_module/fn_12_335B8.c --- */
+/* --- rel/movie_module/UTY_TmrGetTick.c --- */
 
-s64 fn_12_335B8(void) {
+s64 UTY_TmrGetTick(void) {
     if (lbl_12_bss_1B778 == 1) {
         return 0;
     }
     return ppc_get_time_base();
 }
 
-/* --- rel/movie_module/fn_12_33604.c --- */
+/* --- rel/movie_module/UTY_TmrSetMovieId.c --- */
 
-void fn_12_33604(s32 movie_id) {
+void UTY_TmrSetMovieId(s32 movie_id) {
     if (lbl_12_bss_1B774 != 0 && lbl_12_bss_1B770 == movie_id) {
         return;
     }

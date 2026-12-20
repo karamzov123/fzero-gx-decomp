@@ -1,9 +1,9 @@
 #include "types.h"
 
-/* --- rel/movie_module/fn_12_A0D8.c --- */
-u32 fn_12_A2C4(const u8 *data);
+/* --- rel/movie_module/mpv_find_start_code_fwd.c --- */
+u32 mpv_classify_start_code(const u8 *data);
 
-u8 *fn_12_A0D8(u8 *data, s32 size, u32 mask) {
+u8 *mpv_find_start_code_fwd(u8 *data, s32 size, u32 mask) {
     u8 *end = data + size;
     int c;
     s32 state = 0;
@@ -31,7 +31,7 @@ u8 *fn_12_A0D8(u8 *data, s32 size, u32 mask) {
             }
             break;
         case 3:
-            if (fn_12_A2C4(data - 4) & mask) {
+            if (mpv_classify_start_code(data - 4) & mask) {
                 return data - 4;
             }
             state = 0;
@@ -43,8 +43,8 @@ u8 *fn_12_A0D8(u8 *data, s32 size, u32 mask) {
     return 0;
 }
 
-/* --- rel/movie_module/fn_12_A1C4.c --- */
-char *fn_12_A1C4(char *text, s32 length, u32 mask) {
+/* --- rel/movie_module/mpv_find_start_code_bwd.c --- */
+char *mpv_find_start_code_bwd(char *text, s32 length, u32 mask) {
     char *limit = text - length;
     char c;
     s32 state = 0;
@@ -70,7 +70,7 @@ char *fn_12_A1C4(char *text, s32 length, u32 mask) {
             break;
         case 3:
             if (c == 0) {
-                if (mask & fn_12_A2C4((const unsigned char *)text)) {
+                if (mask & mpv_classify_start_code((const unsigned char *)text)) {
                     return text;
                 }
                 state = 0;
@@ -86,9 +86,9 @@ char *fn_12_A1C4(char *text, s32 length, u32 mask) {
     return 0;
 }
 
-/* --- rel/movie_module/fn_12_A2C4.c --- */
-/* --- rel/movie_module/fn_12_A2C4.c --- */
-u32 fn_12_A2C4(const u8 *data) {
+/* --- rel/movie_module/mpv_classify_start_code.c --- */
+/* --- rel/movie_module/mpv_classify_start_code.c --- */
+u32 mpv_classify_start_code(const u8 *data) {
     s32 value = (data[0] << 8) | data[1];
     u32 result;
 

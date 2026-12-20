@@ -457,9 +457,9 @@
     41844
    ],
    "functions": [
-    "fn_12_A0D8",
-    "fn_12_A1C4",
-    "fn_12_A2C4"
+    "mpv_find_start_code_fwd",
+    "mpv_find_start_code_bwd",
+    "mpv_classify_start_code"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/mpv/mpv_deli.c",
    "how": {
@@ -488,10 +488,10 @@
     42928
    ],
    "functions": [
-    "fn_12_A660",
-    "fn_12_A6E8",
-    "fn_12_A774",
-    "fn_12_A790"
+    "MPV_ReportError",
+    "MPV_SetErrCallback",
+    "MPV_InitErrInfo",
+    "MPV_ResetGlobalErrInfo"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/mpv/mpv_err.c",
    "how": {
@@ -523,10 +523,10 @@
     43996
    ],
    "functions": [
-    "fn_12_A9C4",
-    "fn_12_AA38",
-    "fn_12_AB00",
-    "fn_12_AB60"
+    "MPV_GetLinkFlags",
+    "MPV_GetVbvInfo",
+    "MPV_GetBitRate",
+    "MPV_GetPictureAttrs"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/mpv/mpv_get.c",
    "how": {
@@ -1495,9 +1495,9 @@
     210532
    ],
    "functions": [
-    "fn_12_335A4",
-    "fn_12_335B8",
-    "fn_12_33604"
+    "UTY_TmrGetFreq",
+    "UTY_TmrGetTick",
+    "UTY_TmrSetMovieId"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/uty/uty_tmr.c",
    "how": {
@@ -1630,10 +1630,10 @@
     "MWSFSVM_GotoIdleBorder",
     "MWSFSVM_Error",
     "MWSFSVM_TestAndSet",
-    "fn_12_34C64",
-    "fn_12_34C84",
-    "fn_12_34CA8",
-    "fn_12_34CC8",
+    "MWSFSVM_UnlockCb0",
+    "MWSFSVM_LockCb0",
+    "MWSFSVM_UnlockCb1",
+    "MWSFSVM_LockCb1",
     "MWSFSVM_DeleteMainFunc",
     "MWSFSVM_EntryMainFunc",
     "MWSFSVM_DeleteIdleFunc",

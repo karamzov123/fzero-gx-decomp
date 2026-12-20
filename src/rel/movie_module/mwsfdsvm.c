@@ -64,21 +64,21 @@ void MWSFSVM_DeleteMainFunc(void) {
     SVM_DelCbSvr(5, mwg_main_fid);
 }
 
-int fn_12_34CC8(void) {
+int MWSFSVM_LockCb1(void) {
     fn_800599E4();
     return 1;
 }
 
-void fn_12_34CA8(int state) {
+void MWSFSVM_UnlockCb1(int state) {
     fn_800597F4();
 }
 
-int fn_12_34C84(void) {
+int MWSFSVM_LockCb0(void) {
     fn_80059914();
     return 1;
 }
 
-void fn_12_34C64(int state) {
+void MWSFSVM_UnlockCb0(int state) {
     fn_800596D4();
 }
 

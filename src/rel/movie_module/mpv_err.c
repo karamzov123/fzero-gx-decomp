@@ -4,7 +4,7 @@
 MPVErrorInfo lbl_12_bss_4E60 __attribute__((aligned(32)));
 s32 lbl_12_bss_4E74;
 
-s32 fn_12_A660(MPVContext *movie, s32 state) {
+s32 MPV_ReportError(MPVContext *movie, s32 state) {
     if (movie == 0) {
         lbl_12_bss_4E60.first_error = state;
         if (state != 0 && lbl_12_bss_4E60.callback != 0) {
@@ -19,16 +19,16 @@ s32 fn_12_A660(MPVContext *movie, s32 state) {
     return state;
 }
 
-int fn_12_A6E8(MPVContext *handle, MPVErrorCallback callback, void *object) {
+int MPV_SetErrCallback(MPVContext *handle, MPVErrorCallback callback, void *object) {
     if (fn_12_CAB4(handle) != 0) {
-        return fn_12_A660(0, 0xFF030203);
+        return MPV_ReportError(0, 0xFF030203);
     }
     handle->error_info.callback = callback;
     handle->error_info.callback_object = object;
     return 0;
 }
 
-void fn_12_A774(MPVErrorInfo *info) {
+void MPV_InitErrInfo(MPVErrorInfo *info) {
     info->callback = 0;
     info->callback_object = 0;
     info->first_error = 0;
@@ -36,7 +36,7 @@ void fn_12_A774(MPVErrorInfo *info) {
     info->skipped_count = 0;
 }
 
-void fn_12_A790(void) {
+void MPV_ResetGlobalErrInfo(void) {
     lbl_12_bss_4E60.callback = 0;
     lbl_12_bss_4E60.callback_object = 0;
     lbl_12_bss_4E60.first_error = 0;

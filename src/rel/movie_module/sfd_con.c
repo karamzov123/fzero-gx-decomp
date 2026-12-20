@@ -26,7 +26,7 @@ extern const SfdTransportInterface lbl_12_rodata_BD8; /* SFD_tr_vd_mpv */
 
 void *memcpy(void *destination, const void *source, u32 size);
 void *memset(void *destination, int value, u32 size);
-u8 *fn_12_A0D8(u8 *data, int size, u32 mask);          /* MPV_SearchDelim */
+u8 *mpv_find_start_code_fwd(u8 *data, int size, u32 mask);          /* MPV_SearchDelim */
 int fn_12_215F4(u8 *data, int size, int *header_size);       /* ADX header test */
 void fn_12_24570(SfdHeaderState *header);
 int fn_12_24760(u8 *data, int size);                         /* SFHDS_IsSfdHeader */
@@ -368,7 +368,7 @@ int fn_12_232DC(u8 *data, int size, SfdHeaderInf *inf) {
     int skipped;
 
     while (size > 0) {
-        header = fn_12_A0D8(data, size, 0x40);
+        header = mpv_find_start_code_fwd(data, size, 0x40);
         if (header == 0) {
             return 0;
         }
