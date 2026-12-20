@@ -5192,14 +5192,14 @@
       ],
       "anchor_refs": [],
       "functions": [
-        "fn_1_1577D0",
+        "StaffRollInit",
         "StaffRollMain",
         "StaffRollDisp",
-        "fn_1_157920",
-        "fn_1_157930",
-        "fn_1_157940",
-        "fn_1_157950",
-        "fn_1_157FC8"
+        "StaffRollIsActive",
+        "StaffRollIsFinished",
+        "StaffRollStop",
+        "StaffRollDispScroll",
+        "StaffRollDispPage"
       ],
       "confidence": {
         "text+data": 8,

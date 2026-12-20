@@ -21,9 +21,9 @@ extern void fn_1_1568C4(void *);
 extern void fn_1_1574E0();
 extern void fn_8006B7B4();
 extern void fn_8006B870(void);
-extern void fn_1_157950(void);
-extern void fn_1_157FC8(void);
-extern u32 fn_1_157920(void);
+extern void StaffRollDispScroll(void);
+extern void StaffRollDispPage(void);
+extern u32 StaffRollIsActive(void);
 extern void fn_1_4060(void);
 extern void fn_1_9AD88(void);
 extern void fn_1_1594AC(int index, int flag);
@@ -80,7 +80,7 @@ CreditLine lbl_1_data_4BDCC[] = {
 #endif
 u32 lbl_1_data_4C788[3] = {(u32)lbl_1_data_4A430, (u32)lbl_1_data_4B368, (u32)lbl_1_data_4BDCC};
 
-f32 fn_1_1577D0(u32 arg0, u32 arg1, f32 arg2) {
+f32 StaffRollInit(u32 arg0, u32 arg1, f32 arg2) {
     lbl_1_bss_8F568 = arg0;
     lbl_1_bss_8F56C = 0.0f;
     lbl_1_bss_8F570 = arg2;
@@ -108,7 +108,7 @@ void StaffRollMain(void) {
         }
     }
 
-    if ((s32)fn_1_157920() == 0) {
+    if ((s32)StaffRollIsActive() == 0) {
         fn_1_4060();
     }
 }
@@ -119,27 +119,27 @@ void StaffRollDisp(void) {
     v0 = lbl_1_bss_8F568;
     switch (v0) {
     case 0:
-    fn_1_157950();
+    StaffRollDispScroll();
     break;
     case 1:
-    fn_1_157FC8();
+    StaffRollDispPage();
     }
-    t2 = fn_1_157920();
+    t2 = StaffRollIsActive();
     if ((s32)t2 == 0) {
     fn_1_4060();
     }
 }
 
 // Return the current ranking value.
-u32 fn_1_157920(void) {
+u32 StaffRollIsActive(void) {
     return lbl_1_bss_8F578;
 }
 
-u32 fn_1_157930(void) {
+u32 StaffRollIsFinished(void) {
     return lbl_1_bss_8F57C;
 }
 
-void fn_1_157940(void) {
+void StaffRollStop(void) {
     lbl_1_bss_8F578 = 0;
 }
 
@@ -156,9 +156,9 @@ extern void fn_1_1568C4(void *);
 extern void fn_1_1574E0();
 extern void fn_8006B7B4();
 extern void fn_8006B870(void);
-extern void fn_1_157950(void);
-extern void fn_1_157FC8(void);
-extern u32 fn_1_157920(void);
+extern void StaffRollDispScroll(void);
+extern void StaffRollDispPage(void);
+extern u32 StaffRollIsActive(void);
 extern void fn_1_4060(void);
 extern void fn_1_9AD88(void);
 extern void fn_1_1594AC(int index, int flag);
@@ -182,7 +182,7 @@ extern void fn_1_49514(u32*);
 extern void fn_1_51678(FontDrawPacket*,u32,s16,s16,s16,s16);
 extern int fn_1_4F734(FontDrawPacket*);
 extern void fn_1_4CF3C(f32,const char*,...);
-void fn_1_157950(void) {
+void StaffRollDispScroll(void) {
     f32 v0;
     Obj_1_bss_8F574_At0 *v1;
     f32 v3;
@@ -338,9 +338,9 @@ extern void fn_1_1568C4(void *);
 extern void fn_1_1574E0();
 extern void fn_8006B7B4();
 extern void fn_8006B870(void);
-extern void fn_1_157950(void);
-extern void fn_1_157FC8(void);
-extern u32 fn_1_157920(void);
+extern void StaffRollDispScroll(void);
+extern void StaffRollDispPage(void);
+extern u32 StaffRollIsActive(void);
 extern void fn_1_4060(void);
 extern void fn_1_9AD88(void);
 extern void fn_1_1594AC(int index, int flag);
@@ -363,7 +363,7 @@ extern void fn_1_9A508(void);
 extern void fn_1_49514(u32 *);
 extern void fn_1_51678(FontDrawPacket *, u32, s16, s16, s16, s16);
 extern int fn_1_4F734(FontDrawPacket *);
-void fn_1_157FC8(void) {
+void StaffRollDispPage(void) {
     Obj_1_bss_8F574_At0 *v2;
     s32 v3;
     f32 v4;

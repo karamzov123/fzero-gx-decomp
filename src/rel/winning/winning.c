@@ -292,7 +292,7 @@ extern void fn_1_15B5CC(void);
 extern void fn_1_15B610(void);
 extern void fn_1_15B654(void);
 extern void StaffRollMain(void);
-extern void fn_1_1577D0(u32, u32, f32);
+extern void StaffRollInit(u32, u32, f32);
 extern void StaffRollDisp(void);
 extern void fn_1_22E8C(WinCar *, MachineParameterRecord *);
 extern void fn_80007AB4(GXColor *);
@@ -901,7 +901,7 @@ void fn_15_FCC(void) {
         }
     }
     if (lbl_15_bss_14 & 2) {
-        fn_1_1577D0(1, 1, 1.0f);
+        StaffRollInit(1, 1, 1.0f);
         fn_1_435C(lbl_15_bss_C);
         fn_1_3F8C("StaffRollMain", StaffRollMain, NULL, 2);
         fn_1_435C(lbl_15_bss_10);

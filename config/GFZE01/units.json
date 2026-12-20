@@ -11370,14 +11370,14 @@
     "module": "main_rel",
     "source": "rel/main_rel/ranking_b.c",
     "symbols": [
-      "fn_1_1577D0",
+      "StaffRollInit",
       "StaffRollMain",
       "StaffRollDisp",
-      "fn_1_157920",
-      "fn_1_157930",
-      "fn_1_157940",
-      "fn_1_157950",
-      "fn_1_157FC8"
+      "StaffRollIsActive",
+      "StaffRollIsFinished",
+      "StaffRollStop",
+      "StaffRollDispScroll",
+      "StaffRollDispPage"
     ],
     "status": "matching",
     "mw_version": null,
@@ -11385,7 +11385,7 @@
     "split_resize_for": {
       "GFZP01": {
         ".text": [
-          "fn_1_157950"
+          "StaffRollDispScroll"
         ]
       }
     },

@@ -145,10 +145,10 @@ extern void fn_1_41A8(u32);
 extern void timer_clear_flag_da4(void);
 extern s32 fn_1_3F8C(const char *, void (*)(void), u32, u32);
 extern void fn_1_4A00(s32, u8, u32);
-extern void fn_1_157940(void);
-extern s32 fn_1_157920(void);
-extern s32 fn_1_157930(void);
-extern f32 fn_1_1577D0(u32, u32, f32);
+extern void StaffRollStop(void);
+extern s32 StaffRollIsActive(void);
+extern s32 StaffRollIsFinished(void);
+extern f32 StaffRollInit(u32, u32, f32);
 extern void StaffRollMain(void);
 extern void StaffRollDisp(void);
 extern void fn_1_479F0(s16);
@@ -305,7 +305,7 @@ void _prolog(void) {
     sHeap3 = heap;
     fn_1_3CF0(sHeap2, 2);
     fn_1_3CF0(sHeap3, 2);
-    fn_1_157940();
+    StaffRollStop();
     if (lbl_1_bss_964 != 9) {
         fn_1_479F0(8);
     }
@@ -350,7 +350,7 @@ void fn_5_220(void) {
 void _epilog(void) {
     fn_8006CE1C(0.0f);
     timer_clear_flag_da4();
-    fn_1_157940();
+    StaffRollStop();
     fn_1_41A8(fn_1_435C(sHeap0));
     fn_1_41A8(fn_1_435C(sHeap1));
     fn_1_41A8(fn_1_435C(sHeap2));
@@ -636,7 +636,7 @@ void fn_5_7A0(void) {
         }
     } else if (sMode == -1) {
         fn_5_3C44();
-    } else if (fn_1_157920() == 0 && sMode == -2) {
+    } else if (StaffRollIsActive() == 0 && sMode == -2) {
         delta = 0;
         if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 4)) {
             sLanguage++;
@@ -662,7 +662,7 @@ void fn_5_7A0(void) {
     }
 
     if (sMode != -2 && PAD_BIT(lbl_1_bss_D58.pressed.buttons, 9)) {
-        fn_1_157940();
+        StaffRollStop();
         ADXT_Stop(lbl_1_bss_6EAD0->bgm);
         fn_5_3C44();
     }
@@ -1133,9 +1133,9 @@ void movie_mpeg_play_main(void) {
         case 10:
             if (sStaffRoll == 0) {
 #if VERSION == VERSION_PAL
-                fn_1_1577D0(0, 0, OSGetEuRgb60Mode() == 1 ? 0.79f : 0.86f);
+                StaffRollInit(0, 0, OSGetEuRgb60Mode() == 1 ? 0.79f : 0.86f);
 #else
-                fn_1_1577D0(0, 0, 0.75f);
+                StaffRollInit(0, 0, 0.75f);
 #endif
                 fn_1_435C(sHeap0);
                 fn_1_3F8C("StaffRollMain", StaffRollMain, 0, 2);
@@ -1230,7 +1230,7 @@ void movie_mpeg_play_main(void) {
     }
     switch (command->type) {
     case 11:
-        if (fn_1_157930() != 0) {
+        if (StaffRollIsFinished() != 0) {
             sAdvance = 1;
         }
         break;
@@ -1702,7 +1702,7 @@ void fn_5_3C44(void) {
         fn_1_46B4(__OSCurrHeap, sCapture, "movie.c", VERSION_SELECT(1960, 2016, 1926));
         sCapture = 0;
     }
-    fn_1_157940();
+    StaffRollStop();
     fn_1_41A8(fn_1_435C(sHeap0));
     fn_1_41A8(fn_1_435C(sHeap1));
     fn_1_41A8(fn_1_435C(sHeap2));
