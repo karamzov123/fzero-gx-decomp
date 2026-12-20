@@ -299,7 +299,7 @@ typedef struct ColiRuntime {
 } ColiRuntime;
 
 extern void fn_800793D4(void *, int, u32);
-extern void fn_1_12860(void *, void *);
+extern void som_decode_mem(void *, void *);
 extern void fn_1_9D420(void *, s32);
 extern void fn_1_9D77C(void *, s32);
 extern u8 lbl_1_bss_3BC0[32];
@@ -538,7 +538,7 @@ void stcoli_load(s32 course, s32 initModels) {
     if (fn_1_45850(file) == 0) {
         OSPanic((void *)("stcoli.c"), 0x185, (void *)("cannot Close"));
     }
-    fn_1_12860(compData, uncompData);
+    som_decode_mem(compData, uncompData);
     fn_1_46B4(__OSCurrHeap, compData, "stcoli.c", 0x189);
 
     lbl_1_bss_3BE0 = uncompData;

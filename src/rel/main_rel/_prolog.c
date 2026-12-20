@@ -140,7 +140,7 @@ extern u32 bg_win_load_string_table(u32);
 extern void fn_80006E10(void *);
 extern u32 fn_1_48780(void);
 extern u32 fn_1_37E98(void);
-extern u32 fn_1_12B88(char *path, u8 *dest, u8 *work);
+extern u32 som_decode_file_sync(char *path, u8 *dest, u8 *work);
 extern void fn_800074C4(u32 mapped, u8 *data, u32 size, u32 arg3, u32 arg4, u32 arg5);
 extern void fn_800075AC(u8 *data, u32 size, u32 arg2);
 extern s32 fn_1_15C35C(s32 a, s32 b, s32 c, s32 d);
@@ -784,7 +784,7 @@ void fn_1_95C(void) {
 
     size = fn_1_15C35C(60, 400, 0, 576); /* 0x6000 */
     data = (u8 *)(((u32)OSGetArenaHi() - size) & ~0xFFF);
-    if (fn_1_12B88(path, data, data - 0x2000) != 0) {
+    if (som_decode_file_sync(path, data, data - 0x2000) != 0) {
         OSSetArenaHi(data);
         fn_80008BEC(path, 0, 12);
         /* 0x23800000, 0x6000 */

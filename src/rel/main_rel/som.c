@@ -25,19 +25,19 @@ typedef struct SomSource {
     u8 pad_88[0x4];
 } SomSource;
 
-// REVIEW NOTE: inferred. The request object is volatile because retail keeps the three stores of fn_1_12FD4 in source
+// REVIEW NOTE: inferred. The request object is volatile because retail keeps the three stores of som_decode_image_async in source
 // order, name[0] first (it becomes the stbu). MWCC's scheduler keeps that order only if the byte store has to stay
 // ahead of another instruction, and only two things make that so: the stores are volatile, or they go past the end
 // of the declared object (an object declared smaller than 0x80 bytes also matches, measured). With a plain object
 // the store of arg1 comes first (5 rows). The other state of this file next to the object (cursor, offset, buffer
-// toggle, ready flag) is volatile in retail too. A pointer to volatile inside fn_1_12FD4 gives the same bytes; they
-// cannot tell which of the two the original had. fn_1_1304C reads through a plain pointer (a volatile one is 2 rows
+// toggle, ready flag) is volatile in retail too. A pointer to volatile inside som_decode_image_async gives the same bytes; they
+// cannot tell which of the two the original had. som_decode_lzss_stream reads through a plain pointer (a volatile one is 2 rows
 // off).
 extern volatile SomSource lbl_1_bss_3B30; /* fzgx-allow: S2 see the REVIEW NOTE above */
 
-extern u8 fn_1_1361C(void *file, void *buffers);
+extern u8 som_read_byte_async(void *file, void *buffers);
 extern u8 lbl_1_bss_1800[];
-/* The stream reader's byte index and file position (fn_1_1350C) are volatile like the rest of this file's streaming
+/* The stream reader's byte index and file position (som_read_byte_sync) are volatile like the rest of this file's streaming
  * state: retail reloads the index after each access, with no store in between. */
 extern volatile u32 lbl_1_bss_3B28; /* fzgx-allow: S2 retail reloads it at every access */
 extern volatile u32 lbl_1_bss_3B2C; /* fzgx-allow: S2 retail reloads it at every access */
@@ -45,18 +45,18 @@ extern u8 lbl_1_bss_1810[8984];
 extern void fn_8000659C(void);
 extern u32 OSIsThreadTerminated(u8 *);
 
-u32 *fn_1_1289C(u32 *raw_args);
-u32 *fn_1_1304C(SomSource *source, void *image);
-u8 fn_1_1350C(void *arg0, u8 *arg1);
+u32 *som_decode_lzss_mem(u32 *raw_args);
+u32 *som_decode_lzss_stream(SomSource *source, void *image);
+u8 som_read_byte_sync(void *arg0, u8 *arg1);
 
 // Decodes a stream from memory: fills in the decoder's arguments and returns the decoded size.
-u32 fn_1_12860(u32 arg0, u32 arg1) {
+u32 som_decode_mem(u32 arg0, u32 arg1) {
     u32 *state = (u32 *)lbl_1_bss_1800;
 
     state[0] = arg0;
     state[1] = arg1;
     state[2] = 0;
-    return fn_1_1289C(state)[0];
+    return som_decode_lzss_mem(state)[0];
 }
 
 typedef struct SomLzssArgs {
@@ -65,7 +65,7 @@ typedef struct SomLzssArgs {
     void (*callback)(u32 size);
 } SomLzssArgs;
 
-u32 *fn_1_1289C(u32 *raw_args) {
+u32 *som_decode_lzss_mem(u32 *raw_args) {
     u8 c;
     s32 k;
     u32 size;
@@ -135,7 +135,7 @@ u32 *fn_1_1289C(u32 *raw_args) {
     if (callback != NULL) {
         callback(size);
     }
-    /* Retail returns this stack-slot address; fn_1_12860 immediately reads it.
+    /* Retail returns this stack-slot address; som_decode_mem immediately reads it.
      * Preserve the original lifetime bug rather than inventing static storage. */
     return &size;
 }
@@ -145,7 +145,7 @@ u32 *fn_1_1289C(u32 *raw_args) {
 // start position N - F): an 8-byte header (compressed size, decompressed size)
 // followed by flag-byte coded literals and 12/4-bit back references.
 // Returns the decompressed size, or 0 on failure.
-u32 fn_1_12B88(char *path, u8 *out, u8 *ctx) {
+u32 som_decode_file_sync(char *path, u8 *out, u8 *ctx) {
     u8 file[0x5c];
     u32 hdr[2];
     u8 window[0x1000 + 18 - 1];
@@ -168,14 +168,14 @@ u32 fn_1_12B88(char *path, u8 *out, u8 *ctx) {
         return 0;
     }
     // Header words are stored big-endian in the stream and read back little-endian.
-    hdr[0] = fn_1_1350C(&file, ctx) << 24;
-    hdr[0] |= fn_1_1350C(&file, ctx) << 16;
-    hdr[0] |= fn_1_1350C(&file, ctx) << 8;
-    hdr[0] |= fn_1_1350C(&file, ctx);
-    hdr[1] = fn_1_1350C(&file, ctx) << 24;
-    hdr[1] |= fn_1_1350C(&file, ctx) << 16;
-    hdr[1] |= fn_1_1350C(&file, ctx) << 8;
-    hdr[1] |= fn_1_1350C(&file, ctx);
+    hdr[0] = som_read_byte_sync(&file, ctx) << 24;
+    hdr[0] |= som_read_byte_sync(&file, ctx) << 16;
+    hdr[0] |= som_read_byte_sync(&file, ctx) << 8;
+    hdr[0] |= som_read_byte_sync(&file, ctx);
+    hdr[1] = som_read_byte_sync(&file, ctx) << 24;
+    hdr[1] |= som_read_byte_sync(&file, ctx) << 16;
+    hdr[1] |= som_read_byte_sync(&file, ctx) << 8;
+    hdr[1] |= som_read_byte_sync(&file, ctx);
     end = PPC_LWBRX(hdr, 0) + 8;
     size = PPC_LWBRX(hdr, 4);
     if (end == 0 || size == 0) {
@@ -194,14 +194,14 @@ u32 fn_1_12B88(char *path, u8 *out, u8 *ctx) {
             if (pos >= end) {
                 break;
             }
-            flags = fn_1_1350C(&file, ctx) | 0xFF00;
+            flags = som_read_byte_sync(&file, ctx) | 0xFF00;
             pos++;
         }
         if (flags & 1) {
             if (pos >= end) {
                 break;
             }
-            c = fn_1_1350C(&file, ctx);
+            c = som_read_byte_sync(&file, ctx);
             *dst++ = c;
             pos++;
             window[r++] = c;
@@ -210,11 +210,11 @@ u32 fn_1_12B88(char *path, u8 *out, u8 *ctx) {
             if (pos >= end) {
                 break;
             }
-            offset = fn_1_1350C(&file, ctx);
+            offset = som_read_byte_sync(&file, ctx);
             if (pos + 1 >= end) {
                 break;
             }
-            c = fn_1_1350C(&file, ctx);
+            c = som_read_byte_sync(&file, ctx);
             offset |= (c & 0xF0) << 4;
             len = (c & 0x0F) + 2;
             pos += 2;
@@ -230,29 +230,29 @@ u32 fn_1_12B88(char *path, u8 *out, u8 *ctx) {
     return size;
 }
 
-u32 fn_1_12F78(void *arg0, u32 arg1) {
+u32 som_decode_file_async(void *arg0, u32 arg1) {
     strcpy((char *)&lbl_1_bss_3B30, (const char *)arg0);
     lbl_1_bss_3B30.dst = (u8 *)arg1;
     lbl_1_bss_3B30.callback = 0;
-    return *fn_1_1304C((SomSource *)&lbl_1_bss_3B30, 0);
+    return *som_decode_lzss_stream((SomSource *)&lbl_1_bss_3B30, 0);
 }
 
-u32 fn_1_12FD4(u32 arg0, u32 arg1, u32 arg2) {
+u32 som_decode_image_async(u32 arg0, u32 arg1, u32 arg2) {
     u32 *t0;
     lbl_1_bss_3B30.name[0] = 0;
     lbl_1_bss_3B30.dst = (u8 *)arg1;
     lbl_1_bss_3B30.callback = 0;
-    t0 = fn_1_1304C((SomSource *)&lbl_1_bss_3B30, (void *)arg0);
+    t0 = som_decode_lzss_stream((SomSource *)&lbl_1_bss_3B30, (void *)arg0);
     return *t0;
 }
 
-u32 fn_1_13018(void) {
+u32 som_is_thread_running(void) {
     fn_8000659C();
     return OSIsThreadTerminated(lbl_1_bss_1810) == 0;
 }
 
 /* LZSS decoder: 4 KB ring buffer, 12-bit offsets, 4-bit lengths (threshold 2). */
-u32 *fn_1_1304C(SomSource *source, void *image) {
+u32 *som_decode_lzss_stream(SomSource *source, void *image) {
     u32 size;
     void *buffers[2];
     u32 header[2];
@@ -294,14 +294,14 @@ u32 *fn_1_1304C(SomSource *source, void *image) {
     buffers[0] = fn_1_45D0(__OSCurrHeap, lbl_1_data_5184, lbl_1_data_5188, 0x243);
     buffers[1] = fn_1_45D0(__OSCurrHeap, lbl_1_data_5184, lbl_1_data_5188, 0x244);
 
-    header[0] = fn_1_1361C(file, buffers) << 24;
-    header[0] |= fn_1_1361C(file, buffers) << 16;
-    header[0] |= fn_1_1361C(file, buffers) << 8;
-    header[0] |= fn_1_1361C(file, buffers);
-    header[1] = fn_1_1361C(file, buffers) << 24;
-    header[1] |= fn_1_1361C(file, buffers) << 16;
-    header[1] |= fn_1_1361C(file, buffers) << 8;
-    header[1] |= fn_1_1361C(file, buffers);
+    header[0] = som_read_byte_async(file, buffers) << 24;
+    header[0] |= som_read_byte_async(file, buffers) << 16;
+    header[0] |= som_read_byte_async(file, buffers) << 8;
+    header[0] |= som_read_byte_async(file, buffers);
+    header[1] = som_read_byte_async(file, buffers) << 24;
+    header[1] |= som_read_byte_async(file, buffers) << 16;
+    header[1] |= som_read_byte_async(file, buffers) << 8;
+    header[1] |= som_read_byte_async(file, buffers);
 
     end = PPC_LWBRX(header, 0) + 8;
     size = PPC_LWBRX(header, 4);
@@ -322,14 +322,14 @@ u32 *fn_1_1304C(SomSource *source, void *image) {
             if (pos >= end) {
                 break;
             }
-            flags = fn_1_1361C(file, buffers) | 0xff00;
+            flags = som_read_byte_async(file, buffers) | 0xff00;
             pos++;
         }
         if (flags & 1) {
             if (pos >= end) {
                 break;
             }
-            c = fn_1_1361C(file, buffers);
+            c = som_read_byte_async(file, buffers);
             *out++ = c;
             pos++;
             window[r] = c;
@@ -339,11 +339,11 @@ u32 *fn_1_1304C(SomSource *source, void *image) {
             if (pos >= end) {
                 break;
             }
-            offset = fn_1_1361C(file, buffers);
+            offset = som_read_byte_async(file, buffers);
             if (pos + 1 >= end) {
                 break;
             }
-            len = fn_1_1361C(file, buffers);
+            len = som_read_byte_async(file, buffers);
             pos += 2;
             offset |= (len & 0xf0) << 4;
             len = (len & 0xf) + 2;
@@ -369,7 +369,7 @@ u32 *fn_1_1304C(SomSource *source, void *image) {
 
 
 
-u8 fn_1_1350C(void *arg0, u8 *arg1) {
+u8 som_read_byte_sync(void *arg0, u8 *arg1) {
     s32 size;
     u8 result;
     if (lbl_1_bss_3B28 == 0) {
@@ -391,7 +391,7 @@ u8 fn_1_1350C(void *arg0, u8 *arg1) {
 }
 
 extern void fn_1_45964(void *a, void *buf, int n, u32 off, void *cb);
-extern void fn_1_1383C(void);
+extern void som_dma_callback(void);
 extern void fn_8000659C(void);
 extern void fn_1_3308(void);
 extern void reset_exec(void);
@@ -406,7 +406,7 @@ typedef struct {
 } SomRing;
 
 
-u8 fn_1_1361C(void *a, void *b_ptr) {
+u8 som_read_byte_async(void *a, void *b_ptr) {
     u32 *b = (u32 *)b_ptr;
     SomRing *s = (SomRing *)lbl_1_bss_1800;
     int n;
@@ -420,7 +420,7 @@ u8 fn_1_1361C(void *a, void *b_ptr) {
         if (n > 0) {
             DCInvalidateRange((void *)b[s->b23b8], lbl_1_data_5184);
             s->w23bc = 0;
-            fn_1_45964(a, (void *)b[s->b23b8], n, s->w232c, fn_1_1383C);
+            fn_1_45964(a, (void *)b[s->b23b8], n, s->w232c, som_dma_callback);
         }
         s->w232c += lbl_1_data_5184;
         s->b23b8 = 1 - s->b23b8;
@@ -440,7 +440,7 @@ u8 fn_1_1361C(void *a, void *b_ptr) {
         if (n > 0) {
             DCInvalidateRange((void *)b[s->b23b8], lbl_1_data_5184);
             s->w23bc = 0;
-            fn_1_45964(a, (void *)b[s->b23b8], n, s->w232c, fn_1_1383C);
+            fn_1_45964(a, (void *)b[s->b23b8], n, s->w232c, som_dma_callback);
         }
         s->w232c += lbl_1_data_5184;
         s->b23b8 = 1 - s->b23b8;
@@ -455,7 +455,7 @@ u8 fn_1_1361C(void *a, void *b_ptr) {
     }
 }
 
-void fn_1_1383C(void) {
+void som_dma_callback(void) {
     lbl_1_bss_3BBC = 1;
 }
 

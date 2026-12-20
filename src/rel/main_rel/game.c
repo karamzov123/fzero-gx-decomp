@@ -34,7 +34,7 @@
 
 /* Accepted shortcut (for now): the prototypes of functions of other translation units in this file follow the
  * retail call sites of game.c. Some differ from the definition that main has in the other file:
- * s32 result where the other file returns u32 (fn_1_467F4, fn_1_13018, ghost_test_record_flag0, fn_1_F9D44,
+ * s32 result where the other file returns u32 (fn_1_467F4, som_is_thread_running, ghost_test_record_flag0, fn_1_F9D44,
  * fn_1_F22D4), u8 fn_1_F45B4, s8 parameter of fn_1_86900 (each call sign-extends the argument), int parameter of
  * fn_1_8627C, GXColor * parameter of fn_1_49F0 and fn_1_49514, char * result of fn_1_7F58C, typed parameters of
  * fn_1_3F8C, fn_1_45D0, fn_1_12F28C, fn_1_12F30C, fn_800713E0 and ADXT_Create. */
@@ -1629,7 +1629,7 @@ extern void fn_1_12F28C(u32 heap, s32 *task, s32 priority, u8 *arg3);
 extern void fn_1_12F30C(u32 heap, s32 *task);
 extern void fn_1_12F308(void);
 extern u32 fn_1_12F358(u32);
-extern s32 fn_1_13018(void);
+extern s32 som_is_thread_running(void);
 extern void fn_1_14A00C(void);
 extern void GameResultCtrl(void);
 extern void fn_1_14A17C(void);
@@ -9511,7 +9511,7 @@ void fn_1_3F5F8(void)
 
 /* fzgx:begin fn_1_3F75C */
 void fn_1_3F75C(void) {
-    while (fn_1_467F4() || fn_1_13018()) {
+    while (fn_1_467F4() || som_is_thread_running()) {
         fn_1_451E4();
         reset_exec();
         VIWaitForRetrace();

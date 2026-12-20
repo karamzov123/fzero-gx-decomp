@@ -193,7 +193,7 @@ extern void fn_1_46BA0(u32, s32);
 extern void fn_1_46BFC(void);
 extern void fn_1_4706C(void);
 extern void fn_1_47E54(u32);
-extern s32 fn_1_13018(void);
+extern s32 som_is_thread_running(void);
 extern void light_init_buf(void);
 extern void LightMain(void);
 extern u32 light_calc_buf_size(s32, s32, s32);
@@ -6159,7 +6159,7 @@ void fn_7_3FCC(void) {
 
 /* fzgx:begin fn_7_4050 */
 void fn_7_4050(void) {
-    while (fn_1_467F4() || fn_1_13018()) {
+    while (fn_1_467F4() || som_is_thread_running()) {
         fn_1_451E4();
         reset_exec();
         VIWaitForRetrace();

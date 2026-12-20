@@ -13,7 +13,7 @@
 extern s32 lbl_1_bss_897A4;
 extern s32 lbl_1_bss_897A8;
 extern u32 fn_1_12A4B0(void *arg0, s32 arg1, s32 arg2);
-extern u32 fn_1_12FD4();
+extern u32 som_decode_image_async();
 extern void *fn_1_D38A4(void *data, void *base);
 extern void *fn_1_D3884(void *name);
 extern u32 fn_1_12A350(char *name, u32 arg1);
@@ -164,7 +164,7 @@ u32 fn_1_12A4B0(void *arg0, s32 arg1, s32 arg2) {
             OSPanic(lbl_1_data_40608, 0xD2, closeError);
             return 0;
         }
-        fn_1_12FD4(arg0, lbl_1_bss_897AC.entries[lbl_1_bss_897A0].data);
+        som_decode_image_async(arg0, lbl_1_bss_897AC.entries[lbl_1_bss_897A0].data);
         DCFlushRange(lbl_1_bss_897AC.entries[lbl_1_bss_897A0].data, aligned);
     } else {
         u32 aligned;

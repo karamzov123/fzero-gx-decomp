@@ -292,14 +292,14 @@
     "fn_1_1212C",
     "fn_1_12620",
     "fn_1_12850",
-    "fn_1_12860",
-    "fn_1_1289C",
-    "fn_1_12B88",
-    "fn_1_12F78",
-    "fn_1_12FD4",
-    "fn_1_13018",
-    "fn_1_1350C",
-    "fn_1_1361C"
+    "som_decode_mem",
+    "som_decode_lzss_mem",
+    "som_decode_file_sync",
+    "som_decode_file_async",
+    "som_decode_image_async",
+    "som_is_thread_running",
+    "som_read_byte_sync",
+    "som_read_byte_async"
    ],
    "confidence": {
     "text+data": 12,
@@ -322,8 +322,8 @@
     77900
    ],
    "functions": [
-    "fn_1_1304C",
-    "fn_1_1383C",
+    "som_decode_lzss_stream",
+    "som_dma_callback",
     "stcoli_bind_groups",
     "adjust_model_tree_ptrs",
     "stcoli_load",

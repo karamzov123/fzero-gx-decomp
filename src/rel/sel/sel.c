@@ -1222,7 +1222,7 @@ extern void fn_1_131004(void);
 extern void fn_1_451E4(void);
 extern void fn_1_3308(void);
 extern void reset_exec(void);
-extern s32 fn_1_13018(void);
+extern s32 som_is_thread_running(void);
 extern void fn_8006FDEC(void);
 extern u32 fn_1_46C60(void);
 u32 lbl_10_bss_5565C;
@@ -6720,7 +6720,7 @@ check:
     if (fn_1_467F4() != 0) {
         goto body; // Continue the irreducible retail loop.
     }
-    if (fn_1_13018() != 0) {
+    if (som_is_thread_running() != 0) {
         goto body; // Continue the irreducible retail loop.
     }
     fn_8006FDEC();
