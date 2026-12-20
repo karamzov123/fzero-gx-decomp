@@ -44,8 +44,8 @@ typedef struct CarTest {
 
 extern void *fn_800793D4(void *dst, int value, u32 size);
 extern s8 fn_1_816E8(Car *car, s8 lod);
-void fn_1_7C13C(Car *cars);
-void fn_1_7C1E8(CarTestLight *lights);
+void car_test_init_cars(Car *cars);
+void car_test_init_lights(CarTestLight *lights);
 
 typedef struct Line3 {
     Vec3 a;
@@ -106,14 +106,14 @@ extern void light_load_obj(GXLightObj *lt, s32 id);
 extern void light_set_mask(s32);
 extern void fn_80074CF4(f32 r, f32 g, f32 b);
 
-/* fzgx:begin fn_1_7BF9C */
+/* fzgx:begin car_test_init */
 static char *mode_names[6] = {"CAR_TESTTOP", "CAR_SELECT", "CAR_CHECK", "LIGHT_CHG", "BGCOL_CHG", "ALL_DISP"};
 static char *mode_help[6] = {"(Menu:exit)", "(A:Check)\n(B:Top)", "(B:Select)", "(B:Top)", "(B:Top)", "(B:Top)"};
 
 CarTest *lbl_1_bss_6D7E8;
 
 // Initialize the shared light state and its required resources.
-void fn_1_7BF9C(Car *cars, s8 flag) {
+void car_test_init(Car *cars, s8 flag) {
     u8 *bg_color;
     CarTestLight *lights;
     u32 *masks;
@@ -123,8 +123,8 @@ void fn_1_7BF9C(Car *cars, s8 flag) {
     lights = fn_1_4630(__OSCurrHeap, 2 * sizeof(CarTestLight), "car_test.c", 53);
     masks = fn_1_4630(__OSCurrHeap, 41 * sizeof(u32), "car_test.c", 54);
     fn_800793D4(masks, 0xFF, 41 * sizeof(u32));
-    fn_1_7C13C(cars);
-    fn_1_7C1E8(lights);
+    car_test_init_cars(cars);
+    car_test_init_lights(lights);
     lbl_1_bss_6D7E8->cars = cars;
     lbl_1_bss_6D7E8->sel = 2;
     lbl_1_bss_6D7E8->mode = 2;
@@ -141,10 +141,10 @@ void fn_1_7BF9C(Car *cars, s8 flag) {
     fn_1_495D8(2, 2, 1.0f);
     fn_1_495FC();
 }
-/* fzgx:end fn_1_7BF9C */
+/* fzgx:end car_test_init */
 
-/* fzgx:begin fn_1_7C13C */
-void fn_1_7C13C(Car *cars) {
+/* fzgx:begin car_test_init_cars */
+void car_test_init_cars(Car *cars) {
     f32 unk_184;
     Car *car;
     int i;
@@ -159,10 +159,10 @@ void fn_1_7C13C(Car *cars) {
         car++;
     }
 }
-/* fzgx:end fn_1_7C13C */
+/* fzgx:end car_test_init_cars */
 
-/* fzgx:begin fn_1_7C1E8 */
-void fn_1_7C1E8(CarTestLight *lights) {
+/* fzgx:begin car_test_init_lights */
+void car_test_init_lights(CarTestLight *lights) {
     CarTestLight *light;
     s8 i;
 
@@ -176,12 +176,12 @@ void fn_1_7C1E8(CarTestLight *lights) {
         light++;
     }
 }
-/* fzgx:end fn_1_7C1E8 */
+/* fzgx:end car_test_init_lights */
 
-/* fzgx:begin fn_1_7C2A0 */
+/* fzgx:begin car_test_draw_car */
 /* The model and texture statistics of the selected machine. MWCC inlines the two functions in
-   fn_1_7C7CC and the link removes these copies. Their strings are made here: they are in .data
-   after "car_test.c" and before the strings of fn_1_7C2A0. */
+   car_test_draw_hud and the link removes these copies. Their strings are made here: they are in .data
+   after "car_test.c" and before the strings of car_test_draw_car. */
 static void disp_model_info(CarTest *test, CarModelInfo *info) {
     s8 n;
     s8 i;
@@ -219,7 +219,7 @@ static void disp_tex_info(CarTexList *tex) {
     }
 }
 
-void fn_1_7C2A0(Car *car) {
+void car_test_draw_car(Car *car) {
     s8 count;
     Line3 l0, l1, l2;
     s16 i, k;
@@ -316,10 +316,10 @@ void fn_1_7C2A0(Car *car) {
         lbl_8006DB30();
     }
 }
-/* fzgx:end fn_1_7C2A0 */
+/* fzgx:end car_test_draw_car */
 
-/* fzgx:begin fn_1_7C7CC */
-void fn_1_7C7CC(CarTest *test) {
+/* fzgx:begin car_test_draw_hud */
+void car_test_draw_hud(CarTest *test) {
     s8 car = test->car;
     s8 i;
 
@@ -590,24 +590,24 @@ void fn_1_7C7CC(CarTest *test) {
         fn_1_4AE0C("%2d/%2d:[%s](%s)\n", car, 40, lbl_1_data_1F318[car], cv_names[test->cars[test->car].cv] + 3);
     }
 }
-/* fzgx:end fn_1_7C7CC */
+/* fzgx:end car_test_draw_hud */
 
-/* fzgx:begin fn_1_7D694 */
+/* fzgx:begin car_test_check_car */
 // Compares the object's entry selector with the active global selector.
-void fn_1_7D694(Car *car) {
+void car_test_check_car(Car *car) {
     if (car->body->index == lbl_1_bss_6D7E8->car) {
         return;
     }
 }
-/* fzgx:end fn_1_7D694 */
+/* fzgx:end car_test_check_car */
 
-/* fzgx:begin fn_1_7D6B8 */
+/* fzgx:begin car_test_update */
 /* step a colour channel, held at the ends of its range */
 #define STEP_CHANNEL(c, step) \
     (c) += (step);            \
     (c) = ((c) > 0xFFU) ? 0xFF : (c)
 
-void fn_1_7D6B8(CarTest *test) {
+void car_test_update(CarTest *test) {
     s8 dx;
     s8 dy;
     s8 danim;
@@ -873,13 +873,13 @@ void fn_1_7D6B8(CarTest *test) {
         break;
     }
 }
-/* fzgx:end fn_1_7D6B8 */
+/* fzgx:end car_test_update */
 
-/* fzgx:begin fn_1_7E1DC */
+/* fzgx:begin car_test_update_lights */
 /* .bss 0x9F8 is four 0x14-byte button records (held, previous, pressed, released); this reads the second */
 #define CLAMP(x, lo, hi) (((x) < (lo)) ? (lo) : (((x) > (hi)) ? (hi) : (x)))
 
-void fn_1_7E1DC(void) {
+void car_test_update_lights(void) {
     Vec3 v;
     GXLightObj light;
     Vec3 pts[21];
@@ -978,10 +978,10 @@ void fn_1_7E1DC(void) {
     light_set_mask(1);
     fn_80074CF4(0.6f, 0.6f, 0.6f);
 }
-/* fzgx:end fn_1_7E1DC */
+/* fzgx:end car_test_update_lights */
 
-/* fzgx:begin fn_1_7E7A4 */
-void fn_1_7E7A4(CarTest *test) {
+/* fzgx:begin car_test_free */
+void car_test_free(CarTest *test) {
     s8 i;
 
     for (i = 0; i < 41; i++) {
@@ -998,4 +998,4 @@ void fn_1_7E7A4(CarTest *test) {
     fn_80074D68(1.0f, 1.0f, 1.0f);
     fn_80074D78(1);
 }
-/* fzgx:end fn_1_7E7A4 */
+/* fzgx:end car_test_free */

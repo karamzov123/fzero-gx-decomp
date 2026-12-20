@@ -4,7 +4,7 @@
 
 /* Partial physical view, not a claim about field semantics.
  * Retail 0x440 indexing and widths are independently witnessed by
- * fn_1_7D6B8, fn_1_12C110 and fn_1_38CF4. Unknown bytes are never initialized
+ * car_test_update, fn_1_12C110 and fn_1_38CF4. Unknown bytes are never initialized
  * or used to force compiler layout; preserve their storage in this view.
  */
 typedef struct FZGXSelectionRow {

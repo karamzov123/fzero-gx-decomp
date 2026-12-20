@@ -1570,8 +1570,8 @@
     "light_load_spec",
     "light_get_cur_set",
     "light_apply_set",
-    "fn_1_7BF9C",
-    "fn_1_7C7CC"
+    "car_test_init",
+    "car_test_draw_hud"
    ],
    "confidence": {
     "text+data": 2,
@@ -1596,13 +1596,13 @@
     518052
    ],
    "functions": [
-    "fn_1_7C13C",
-    "fn_1_7C1E8",
-    "fn_1_7C2A0",
-    "fn_1_7D694",
-    "fn_1_7D6B8",
-    "fn_1_7E1DC",
-    "fn_1_7E7A4",
+    "car_test_init_cars",
+    "car_test_init_lights",
+    "car_test_draw_car",
+    "car_test_check_car",
+    "car_test_update",
+    "car_test_update_lights",
+    "car_test_free",
     "FogInit",
     "FogMain",
     "FogOff",
