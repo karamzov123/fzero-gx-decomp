@@ -569,15 +569,15 @@
     54316
    ],
    "functions": [
-    "fn_12_CAB4",
-    "fn_12_CAE4",
-    "fn_12_CBC4",
-    "fn_12_CBC8",
-    "fn_12_CCB0",
-    "fn_12_CCC4",
-    "fn_12_CF2C",
-    "fn_12_D038",
-    "fn_12_D0B8"
+    "MPV_CheckHandle",
+    "MPV_SetCondition",
+    "MPV_DefaultCallback",
+    "MPV_Destroy",
+    "MPV_GetDecodeCounts",
+    "MPV_InitHandle",
+    "MPV_Create",
+    "MPV_Finish",
+    "MPV_Init"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/mpv/mpv_lib.c",
    "how": {

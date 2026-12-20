@@ -10,7 +10,7 @@ void MPV_SkipToFrame(void *handle, SJ *sj) {
     MPVContext *mpv = handle;
     u32 state;
 
-    if (fn_12_CAB4(mpv)) {
+    if (MPV_CheckHandle(mpv)) {
         MPV_ReportError(0, 0xFF03020A);
         return;
     }
@@ -57,7 +57,7 @@ int MPV_DecFrame(void *handle, SJ *stream, MPVFrameBuffers *buffers) {
     int initial_decoded;
     int initial_skipped;
 
-    if (fn_12_CAB4(context) != 0) {
+    if (MPV_CheckHandle(context) != 0) {
         return MPV_ReportError(0, 0xFF030209);
     }
     fn_12_33698(saved_gqr);

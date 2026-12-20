@@ -3,7 +3,7 @@
 #include "sofdec/mpv_context.h"
 
 int MPV_GetLinkFlags(MPVContext *movie, s32 *first, s32 *second) {
-    if (fn_12_CAB4(movie)) {
+    if (MPV_CheckHandle(movie)) {
         return MPV_ReportError(0, 0xff03020e);
     }
 
@@ -15,7 +15,7 @@ int MPV_GetLinkFlags(MPVContext *movie, s32 *first, s32 *second) {
 int MPV_GetVbvInfo(MPVContext *movie, s32 *buffer_size, s32 *delay, s32 *byte_rate) {
     s32 rate;
 
-    if (fn_12_CAB4(movie)) {
+    if (MPV_CheckHandle(movie)) {
         return MPV_ReportError(0, 0xff03020f);
     }
 
@@ -33,7 +33,7 @@ int MPV_GetVbvInfo(MPVContext *movie, s32 *buffer_size, s32 *delay, s32 *byte_ra
 }
 
 s32 MPV_GetBitRate(MPVContext *movie, s32 *bit_rate) {
-    if (fn_12_CAB4(movie)) {
+    if (MPV_CheckHandle(movie)) {
         return MPV_ReportError(0, 0xff03020d);
     }
     *bit_rate = movie->bit_rate;
@@ -41,7 +41,7 @@ s32 MPV_GetBitRate(MPVContext *movie, s32 *bit_rate) {
 }
 
 s32 MPV_GetPictureAttrs(MPVContext *movie, MPVPictureAttributes *picture) {
-    if (fn_12_CAB4(movie) != 0) {
+    if (MPV_CheckHandle(movie) != 0) {
         return MPV_ReportError(0, 0xFF03020C);
     }
     *picture = movie->condition_state.picture;

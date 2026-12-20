@@ -755,10 +755,10 @@ extern void sflib_Unlock();
 extern void SFMPVF_EndDrawFrm(void *);
 extern void sflib_Lock();
 extern void fn_12_33428(u32 *dst, u32 value, u32 count);
-extern void *fn_12_CF2C(void);
+extern void *MPV_Create(void);
 extern int MPV_SetErrCallback(void *, void *, void *);
-extern int fn_12_CBC8(void *);
-extern int fn_12_CAE4();
+extern int MPV_Destroy(void *);
+extern int MPV_SetCondition();
 extern void *SFMPVF_AllocFrm(void *);
 extern u32 SFMPVF_EndRefFrm(void *);
 extern s64 UTY_TmrGetTick(void);
@@ -770,7 +770,7 @@ extern void SFMPVF_FreeFrm(void *);
 extern void SFMPVF_SetGopStat(void *, int state);
 extern void SFMPVF_RefStbyFrm(void *);
 extern void SFMPVF_StbyFrm(void *);
-extern void fn_12_CCB0(void *, void *, void *);
+extern void MPV_GetDecodeCounts(void *, void *, void *);
 extern void SFPLY_AddDecPic(void *, int count, int picture_type);
 extern int fn_12_332DC(int a, int b, int c, int d);
 extern s32 fn_12_A374(s32 arg0, s32 length, s32 count);
@@ -822,8 +822,8 @@ extern int SFTRN_IsSetup(void *, int value);
 extern void SFBUF_SetPrepFlg(void *, int value, int flag);
 extern void SFBUF_SetTermFlg(void *base, int index, int value);
 extern int fn_12_29FF8();
-extern void fn_12_D038(void);
-extern s32 fn_12_D0B8(s32 id, void *buf);
+extern void MPV_Finish(void);
+extern s32 MPV_Init(s32 id, void *buf);
 extern u32 SFMPVF_IsNextFrmReady(u32);
 
 extern void (*const lbl_12_rodata_BD8[14])(void);
@@ -982,7 +982,7 @@ int fn_12_2A5C8(fn_12_2A5C8_MovieModule *arg0, int arg1, int arg2) {
     if (arg1 == 5) {
         arg2 = 0;
     }
-    if (fn_12_CAE4(result, arg1, arg2)) {
+    if (MPV_SetCondition(result, arg1, arg2)) {
         return sflib_RecordError((void *)arg0, 0xff000f12);
     }
     return 0;
@@ -1089,7 +1089,7 @@ s32 fn_12_2A34C(void) {
         }
     }
 
-    err = fn_12_D0B8(8, lbl_12_bss_9710);
+    err = MPV_Init(8, lbl_12_bss_9710);
     if (err != 0) {
         sflib_RecordError((void *)(void *)(0), err == 0xff03ff05 ? 0xff000f13 : 0xff000f01);
     } else {
@@ -1104,7 +1104,7 @@ s32 fn_12_2A34C(void) {
 /* --- rel/movie_module/fn_12_2A328.c --- */
 
 int fn_12_2A328(void) {
-    fn_12_D038();
+    MPV_Finish();
     return 0;
 }
 
@@ -1137,7 +1137,7 @@ static inline int sfmpv_SetMpvCondCore(fn_12_29FF8_2_MovieModule *handle, int co
     if (condition == 5) {
         value = 0;
     }
-    if (fn_12_CAE4(decoder, condition, value) != 0) {
+    if (MPV_SetCondition(decoder, condition, value) != 0) {
         return sflib_RecordError(handle, 0xFF000F12);
     }
     return 0;
@@ -3124,7 +3124,7 @@ int fn_12_27478(b_fn_12_27478_SfdHandle *handle, b_fn_12_27478_SJ *stream) {
             } else {
                 SFMPVF_StbyFrm(frame);
             }
-            fn_12_CCB0(decoder, &handle->runtime_field_08, &handle->runtime_field_0C);
+            MPV_GetDecodeCounts(decoder, &handle->runtime_field_08, &handle->runtime_field_0C);
             SFPLY_AddDecPic(handle, 1, picture->picture_type);
             work->field_084 = 0;
         }
@@ -3288,25 +3288,25 @@ int fn_12_270AC(b_fn_12_270AC_MovieObject *movie) {
         return result;
     }
 
-    movie_slot = fn_12_CF2C();
+    movie_slot = MPV_Create();
     if (movie_slot == 0) {
         return sflib_RecordError(movie, (int)0xff000f0a);
     }
 
     if (MPV_SetErrCallback(movie_slot, fn_12_26D24, movie) != 0) {
-        fn_12_CBC8(movie_slot);
+        MPV_Destroy(movie_slot);
         return sflib_RecordError(movie, (int)0xff000f0b);
     }
 
-    fn_12_CAE4(movie_slot, 1, SFSET_GetCond(movie, 0));
-    fn_12_CAE4(movie_slot, 2, SFSET_GetCond(movie, 1));
-    fn_12_CAE4(movie_slot, 3, 0);
-    fn_12_CAE4(movie_slot, 4, 0);
-    fn_12_CAE4(movie_slot, 5, 0);
-    fn_12_CAE4(movie_slot, 6, movie->field_0038);
-    fn_12_CAE4(movie_slot, 7, 0x7fffffff);
-    fn_12_CAE4(movie_slot, 8, 0);
-    fn_12_CAE4(movie_slot, 9, 0);
+    MPV_SetCondition(movie_slot, 1, SFSET_GetCond(movie, 0));
+    MPV_SetCondition(movie_slot, 2, SFSET_GetCond(movie, 1));
+    MPV_SetCondition(movie_slot, 3, 0);
+    MPV_SetCondition(movie_slot, 4, 0);
+    MPV_SetCondition(movie_slot, 5, 0);
+    MPV_SetCondition(movie_slot, 6, movie->field_0038);
+    MPV_SetCondition(movie_slot, 7, 0x7fffffff);
+    MPV_SetCondition(movie_slot, 8, 0);
+    MPV_SetCondition(movie_slot, 9, 0);
     *(void **)movie_data = movie_slot;
     return 0;
 }
@@ -3524,7 +3524,7 @@ int fn_12_26C2C(fn_12_26C2C_MovieModule *module) {
     memcpy(&globals[17], &entry->field28, 8);
     memcpy(&globals[1], entry->payload, 0x40);
 
-    if (fn_12_CBC8(movie) != 0) {
+    if (MPV_Destroy(movie) != 0) {
         return sflib_RecordError(module, 0xff000f0c);
     } else {
         entry->data = 0;

@@ -1277,7 +1277,7 @@
   ],
   "src/rel/movie_module/mpv_lib.c": [
     {
-      "symbol": "fn_12_D0B8",
+      "symbol": "MPV_Init",
       "form": "inline-block",
       "sha256": "c205dd9986d13b9e18a7e9481a184c177cb0d2c4c1ce13d52e4397b8f47ed136",
       "evidence": "GFZE01 movie_module 0xD190 and 0xD198 read Gekko HID2 (SPR 920) and store it in the local tested for locked-cache enable. MWCC schedules the flag load between them. The cache clear uses ppc_dcbi and ppc_dcbz_l. The remaining initializer is C."

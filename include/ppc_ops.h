@@ -15,7 +15,7 @@
 #ifdef __MWERKS__
 
 /* dcbi base, offset. Validated 2026-11-04 (probe compile, GC/1.3.2 -O4,p): retail movie_module
- * fn_12_D038's thirteen-iteration loop of seven `dcbi r4, r3; addi r3, r3, 0x20` is reproduced
+ * MPV_Finish's thirteen-iteration loop of seven `dcbi r4, r3; addi r3, r3, 0x20` is reproduced
  * instruction for instruction by `off += 0x20` around seven calls per iteration. */
 static inline void ppc_dcbi(register void *base, register s32 offset) {
     asm { dcbi base, offset }

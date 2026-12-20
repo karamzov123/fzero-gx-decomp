@@ -899,7 +899,7 @@ int fn_12_C2C8(void *handle, SJ *stream) {
     int chunk_len;
     int delimiter_type;
     int error;
-    if (fn_12_CAB4(context) != 0) {
+    if (MPV_CheckHandle(context) != 0) {
         return MPV_ReportError(0, 0xFF03020C);
     }
     context->picture_user.size = 0;

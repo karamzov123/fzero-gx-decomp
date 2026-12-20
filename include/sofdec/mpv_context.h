@@ -302,7 +302,7 @@ struct MPVContext {
 };
 
 s32 MPV_ReportError(MPVContext *handle, s32 error); /* MPVERR_SetCode */
-s32 fn_12_CAB4(MPVContext *handle);            /* MPVLIB_CheckHn: 0 when the handle is in use, else -1 */
+s32 MPV_CheckHandle(MPVContext *handle);            /* MPVLIB_CheckHn: 0 when the handle is in use, else -1 */
 void MPV_InitErrInfo(MPVErrorInfo *info);           /* MPVERR_InitErrInf */
 
 typedef char MPVIndexWorkSizeCheck[sizeof(MPVIndexWork) == 0x1B0 ? 1 : -1];

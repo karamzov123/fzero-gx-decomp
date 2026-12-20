@@ -20,7 +20,7 @@ s32 MPV_ReportError(MPVContext *movie, s32 state) {
 }
 
 int MPV_SetErrCallback(MPVContext *handle, MPVErrorCallback callback, void *object) {
-    if (fn_12_CAB4(handle) != 0) {
+    if (MPV_CheckHandle(handle) != 0) {
         return MPV_ReportError(0, 0xFF030203);
     }
     handle->error_info.callback = callback;
