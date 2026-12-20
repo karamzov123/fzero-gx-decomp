@@ -299,14 +299,14 @@
     157012
    ],
    "functions": [
-    "fn_10_25E1C",
-    "fn_10_26000",
-    "fn_10_260D4",
-    "fn_10_261E4",
-    "fn_10_26424",
-    "fn_10_26434",
-    "fn_10_26554",
-    "fn_10_266AC"
+    "record_init",
+    "record_update",
+    "record_cleanup",
+    "record_draw_yes_no",
+    "record_dialog_init",
+    "record_dialog_update",
+    "record_erase_course",
+    "record_draw"
    ],
    "confidence": {
     "text+data": 8,

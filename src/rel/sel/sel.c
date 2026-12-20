@@ -1111,13 +1111,13 @@ extern void fn_1_34E08(void);
 #include "game/game_main.h"
 extern s32 fn_1_467F4(void);
 extern void SelRecordDisp(void);
-extern void fn_10_25E1C(void);
+extern void record_init(void);
 extern u32 cmd_code_init(void *);
 extern u8 lbl_10_bss_55CE0;
 extern u32 cmd_code_update(void);
-extern u8 fn_10_26000(void);
+extern u8 record_update(void);
 extern void fn_1_14BD44(void *, void *);
-extern void fn_10_260D4(void);
+extern void record_cleanup(void);
 extern u32 lbl_1_bss_980[4];
 extern int fn_1_152840(s16, fn_10_4AE0_Sig_fn_1_152840_Entry *, s16, s16);
 extern void SelComDisp(void);
@@ -3181,7 +3181,7 @@ void fn_10_4790(void) {
     fn_1_4A00(1, lbl_10_bss_4938C, lbl_10_bss_49388);
     lbl_10_bss_51744 = 0;
     lbl_10_bss_14 = (-1);
-    fn_10_25E1C();
+    record_init();
     cmd_code_init((*(u8 (*)[8])&lbl_10_data_54C));
     lbl_1_bss_8B3A0.courses->unk_22 = 0;
 }
@@ -3229,7 +3229,7 @@ void fn_10_4838(void) {
     }
     state = &lbl_1_bss_8B3A0;
     if (state->courses->unk_22 == 0) {
-        busy = fn_10_26000();
+        busy = record_update();
     } else {
         fn_1_14BD44(&lbl_10_bss_55CE0, (void *)state->port);
         busy = 0;
@@ -3261,7 +3261,7 @@ void fn_10_4A84(void) {
         fn_1_426C(lbl_10_bss_51740);
         lbl_10_bss_51740 = -1;
     }
-    fn_10_260D4();
+    record_cleanup();
 }
 /* fzgx:end fn_10_4A84 */
 

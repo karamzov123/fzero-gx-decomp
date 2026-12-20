@@ -901,7 +901,7 @@ extern void fn_1_52070(u32 value);
 extern void fn_1_1461C8(s32 mode, u32 index);
 extern void fn_10_2287C(void);
 extern void fn_1_144F40(int, u8 *);
-extern void fn_10_266AC(void);
+extern void record_draw(void);
 extern u32 *fn_1_156198(u32 arg0);
 extern u64 fn_1_15AC10(void);
 extern void fn_1_1598C4(s32 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, u32 arg7, u64 arg8, u8 arg10);
@@ -8258,7 +8258,7 @@ void SelRecordDisp(void) {
         fn_1_52088();
     } else {
         fn_1_144F40(6, &lbl_10_bss_55CE0);
-        fn_10_266AC();
+        record_draw();
     }
 }
 /* fzgx:end SelRecordDisp */

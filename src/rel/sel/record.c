@@ -52,10 +52,10 @@ extern void fn_1_49528(Color);
 #if VERSION == VERSION_JPN
 static
 #endif
-void fn_10_261E4(s32 arg0, u8 arg1);
-void fn_10_26424(void);
-u8 fn_10_26434(void);
-void fn_10_26554(void);
+void record_draw_yes_no(s32 arg0, u8 arg1);
+void record_dialog_init(void);
+u8 record_dialog_update(void);
+void record_erase_course(void);
 
 typedef struct {
     s16 v[14];
@@ -126,7 +126,7 @@ u8 lbl_10_bss_55CE0 __attribute__((aligned(32)));
 u8 lbl_10_bss_55CE1;
 u8 lbl_10_bss_55CE2 __attribute__((aligned(2)));
 
-void fn_10_25E1C(void) {
+void record_init(void) {
     RaceSelect *state = &lbl_1_bss_8B3A0;
     s32 i;
     s16 result;
@@ -183,7 +183,7 @@ void fn_10_25E1C(void) {
     lbl_10_bss_55CE1 = 0;
 }
 
-u8 fn_10_26000(void) {
+u8 record_update(void) {
     u8 result;
     u16 flags;
 
@@ -192,9 +192,9 @@ u8 fn_10_26000(void) {
     }
 
     if (lbl_10_bss_55CE1 != 0) {
-        result = fn_10_26434();
+        result = record_dialog_update();
         if (result == 1) {
-            fn_10_26554();
+            record_erase_course();
             fn_1_14BD94(&lbl_10_bss_55CE0);
         }
         if (result != 0) {
@@ -207,14 +207,14 @@ u8 fn_10_26000(void) {
     if (((flags >> 11) & 1) != 0) {
         // fzgx-allow: A1 target hardware address
         sound_se_play(0xA9011100);
-        fn_10_26424();
+        record_dialog_init();
         lbl_10_bss_55CE1 = 1;
     }
     fn_1_14BCBC(&lbl_10_bss_55CE0, lbl_1_bss_8B3A0.port);
     return 0;
 }
 
-void fn_10_260D4(void) {
+void record_cleanup(void) {
     RaceSelect *state = &lbl_1_bss_8B3A0;
     s32 i;
 
@@ -238,9 +238,9 @@ void fn_10_260D4(void) {
 }
 
 /* The erase-confirmation dialog as a function of its own. Nothing in the retail module calls it (the link
- * strips it, strip_allow.txt) and fn_10_266AC draws the same dialog in line, but its literals are the ones at
- * .rodata 0x1DA8..0x1DE8 in this order, ahead of fn_10_261E4's, ending with the signed int-to-float constant
- * that only the int `y` conversion needs (fn_10_266AC passes the constant 220.0f instead). */
+ * strips it, strip_allow.txt) and record_draw draws the same dialog in line, but its literals are the ones at
+ * .rodata 0x1DA8..0x1DE8 in this order, ahead of record_draw_yes_no's, ending with the signed int-to-float constant
+ * that only the int `y` conversion needs (record_draw passes the constant 220.0f instead). */
 static void record_draw_dialog_box(const char *str, s32 y) {
     FontDrawPacket packet;
 
@@ -269,11 +269,11 @@ static void record_draw_dialog_box(const char *str, s32 y) {
 }
 
 /* GFZJ01 draws the dialog without the centring calls, which makes this helper small enough for the
- * compiler to inline into fn_10_266AC; its out-of-line copy is then stripped by the link (strip_allow.txt). */
+ * compiler to inline into record_draw; its out-of-line copy is then stripped by the link (strip_allow.txt). */
 #if VERSION == VERSION_JPN
 static
 #endif
-void fn_10_261E4(s32 arg0, u8 arg1) {
+void record_draw_yes_no(s32 arg0, u8 arg1) {
     Color col = fn_800081C8((Color){0xA0, 0x50, 0x50, 0x00}, (Color){0xA0, 0xA0, 0xA0, 0x00}, 1.0f);
 
     fn_1_49410();
@@ -310,11 +310,11 @@ void fn_10_261E4(s32 arg0, u8 arg1) {
     }
 }
 
-void fn_10_26424(void) {
+void record_dialog_init(void) {
     lbl_10_bss_55CE2 = 1;
 }
 
-u8 fn_10_26434(void) {
+u8 record_dialog_update(void) {
     if ((lbl_1_bss_9F8[0].repeat.buttons & 1) ||
         (lbl_1_bss_9F8[0].repeat.analog & 1)) {
         if (lbl_10_bss_55CE2 == 1) {
@@ -349,7 +349,7 @@ u8 fn_10_26434(void) {
     return 0;
 }
 
-void fn_10_26554(void) {
+void record_erase_course(void) {
     s16 b;
     u8 work[0x100];
     s16 a;
@@ -386,7 +386,7 @@ void fn_10_26554(void) {
     }
 }
 
-void fn_10_266AC(void) {
+void record_draw(void) {
     FontDrawPacket packet;
     Color color;
     const char *str;
@@ -440,6 +440,6 @@ void fn_10_266AC(void) {
         fn_1_4A0D8(str);
         fn_1_4AEC0(0);
         fn_1_4AEB4(0.0f);
-        fn_10_261E4(0x118, lbl_10_bss_55CE2);
+        record_draw_yes_no(0x118, lbl_10_bss_55CE2);
     }
 }
