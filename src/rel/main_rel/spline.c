@@ -11,13 +11,13 @@ extern f64 sin(f32);
 extern f64 fn_80087E80(f32);
 extern void fn_8006E8DC(void *);
 
-void fn_1_F55C4(f32 *out, f32 *arg1, f32 *in, f32 *arg3);
-void fn_1_F56F8(f32 *out, f32 *in);
-void fn_1_F57A8(f32 *out, f32 *in);
-void fn_1_F588C(f32 *out, f32 *a, f32 *b, f32 t);
-void fn_1_F5A2C(void *dst_p, const void *a_p, const void *b_p, f32 t);
+void spline_quat_squad_tangent(f32 *out, f32 *arg1, f32 *in, f32 *arg3);
+void spline_quat_log(f32 *out, f32 *in);
+void spline_quat_exp(f32 *out, f32 *in);
+void spline_quat_slerp(f32 *out, f32 *a, f32 *b, f32 t);
+void spline_quat_nlerp(void *dst_p, const void *a_p, const void *b_p, f32 t);
 
-f32 fn_1_F4E3C(s32 count, f32 *x, f32 *z, f32 *y, f32 value) {
+f32 spline_eval(s32 count, f32 *x, f32 *z, f32 *y, f32 value) {
     s32 lo;
     s32 hi;
     s32 mid;
@@ -83,7 +83,7 @@ f32 fn_1_F4E3C(s32 count, f32 *x, f32 *z, f32 *y, f32 value) {
     return z0 + sum;
 }
 
-void fn_1_F4F08(u32 count, f32 *x, f32 *z, f32 *y) {
+void spline_init(u32 count, f32 *x, f32 *z, f32 *y) {
     s32 tmp_cse1;
     f32 *diff;
     f32 *slope;
@@ -121,7 +121,7 @@ void fn_1_F4F08(u32 count, f32 *x, f32 *z, f32 *y) {
     fn_1_46B4(__OSCurrHeap, slope, "spline.c", 0x4d);
 }
 
-void fn_1_F5458(void *arg0, u32 count, f32 value, f32 *samples, void *table) {
+void spline_squad_eval(void *arg0, u32 count, f32 value, f32 *samples, void *table) {
     u32 index;
     s32 offset;
     f32 lower;
@@ -166,18 +166,18 @@ void fn_1_F5458(void *arg0, u32 count, f32 value, f32 *samples, void *table) {
     if (index < 1 || count - 3 < index) {
         fn_8006EB4C(arg0, (u8 *)table + (index << 4), (16) + ((u8 *)table + (index << 4)), ratio);
     } else {
-        fn_1_F55C4((f32 *)work2, (f32 *)((u8 *)table + (index << 4)), (f32 *)((u8 *)table + (index << 4) + 16),
+        spline_quat_squad_tangent((f32 *)work2, (f32 *)((u8 *)table + (index << 4)), (f32 *)((u8 *)table + (index << 4) + 16),
                    (f32 *)((u8 *)table + (index << 4) + 32));
-        fn_1_F55C4((f32 *)work3, (f32 *)((u8 *)table + (index << 4) - 16), (f32 *)((u8 *)table + (index << 4)),
+        spline_quat_squad_tangent((f32 *)work3, (f32 *)((u8 *)table + (index << 4) - 16), (f32 *)((u8 *)table + (index << 4)),
                    (f32 *)((u8 *)table + (index << 4) + 16));
-        fn_1_F588C((f32 *)work1, (f32 *)((u8 *)table + (index << 4)), (f32 *)((u8 *)table + (index << 4) + 16), ratio);
-        fn_1_F588C((f32 *)work0, (f32 *)work3, (f32 *)work2, ratio);
+        spline_quat_slerp((f32 *)work1, (f32 *)((u8 *)table + (index << 4)), (f32 *)((u8 *)table + (index << 4) + 16), ratio);
+        spline_quat_slerp((f32 *)work0, (f32 *)work3, (f32 *)work2, ratio);
         lab_t3 = (2.0f * ratio) * (1.0f - ratio);
-        fn_1_F588C(arg0, (f32 *)work1, (f32 *)work0, lab_t3);
+        spline_quat_slerp(arg0, (f32 *)work1, (f32 *)work0, lab_t3);
     }
 }
 
-void fn_1_F55C4(f32 *out, f32 *arg1, f32 *in, f32 *arg3) {
+void spline_quat_squad_tangent(f32 *out, f32 *arg1, f32 *in, f32 *arg3) {
     f32 temp[4];
 
     temp[0] = -in[0];
@@ -186,8 +186,8 @@ void fn_1_F55C4(f32 *out, f32 *arg1, f32 *in, f32 *arg3) {
     temp[3] = in[3];
     mathutil_quat_mult(out, temp, arg1);
     mathutil_quat_mult(temp, temp, arg3);
-    fn_1_F56F8(out, out);
-    fn_1_F56F8(temp, temp);
+    spline_quat_log(out, out);
+    spline_quat_log(temp, temp);
     out[0] += temp[0];
     out[1] += temp[1];
     out[2] += temp[2];
@@ -196,11 +196,11 @@ void fn_1_F55C4(f32 *out, f32 *arg1, f32 *in, f32 *arg3) {
     out[1] /= -4.0f;
     out[2] /= -4.0f;
     out[3] /= -4.0f;
-    fn_1_F57A8(out, out);
+    spline_quat_exp(out, out);
     mathutil_quat_mult(out, in, out);
 }
 
-void fn_1_F56F8(f32 *out, f32 *in) {
+void spline_quat_log(f32 *out, f32 *in) {
     f32 value;
     f32 scale;
     f32 zero;
@@ -220,7 +220,7 @@ void fn_1_F56F8(f32 *out, f32 *in) {
     }
 }
 
-void fn_1_F57A8(f32 *out, f32 *in) {
+void spline_quat_exp(f32 *out, f32 *in) {
     f32 length;
     f32 scale;
     f32 angle;
@@ -240,7 +240,7 @@ void fn_1_F57A8(f32 *out, f32 *in) {
     }
 }
 
-void fn_1_F588C(f32 *out, f32 *a, f32 *b, f32 t) {
+void spline_quat_slerp(f32 *out, f32 *a, f32 *b, f32 t) {
     f32 dot;
     f32 angle;
     f32 sin_angle;
@@ -258,7 +258,7 @@ void fn_1_F588C(f32 *out, f32 *a, f32 *b, f32 t) {
         out[2] = (a[2] * sin_rem_angle + b[2] * sin_t_angle) / sin_angle;
         out[3] = (a[3] * sin_rem_angle + b[3] * sin_t_angle) / sin_angle;
     } else {
-        fn_1_F5A2C(out, a, b, t);
+        spline_quat_nlerp(out, a, b, t);
     }
 }
 
@@ -269,7 +269,7 @@ typedef struct Vec4 {
     f32 w;
 } Vec4;
 
-void fn_1_F5A2C(void *dst_p, const void *a_p, const void *b_p, f32 t) {
+void spline_quat_nlerp(void *dst_p, const void *a_p, const void *b_p, f32 t) {
     Vec4 *dst = (Vec4 *)dst_p;
     const Vec4 *a = (const Vec4 *)a_p;
     const Vec4 *b = (const Vec4 *)b_p;

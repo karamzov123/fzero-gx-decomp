@@ -520,15 +520,15 @@ extern void ARQSetChunkSize(u32);
 extern u32 ARGetDMAStatus(void);
 extern f64 pow(f64, f64);
 extern void fn_1_14F46C(GhostDisplayState *, void *);
-extern void fn_1_F4F08(u32, void *, f32 *, void *);
+extern void spline_init(u32, void *, f32 *, void *);
 void fn_1_F1300(u32 count, GhostVec4 *records, const u8 *xbytes, const s16 *values, const u8 *zbytes);
-extern f32 fn_1_F4E3C(f32, s32, f32 *, f32 *, f32 *);
+extern f32 spline_eval(f32, s32, f32 *, f32 *, f32 *);
 extern void mathutil_mtxA_rotate_z(s16 value);
 extern void mathutil_mtxA_rotate_y(s16 value);
 extern void mathutil_mtxA_rotate_x(s16 value);
 extern void fn_8006E5FC(void *);
 extern void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, u32 source, u32 dest, u32 length, ARQCallback callback);
-extern void fn_1_F5458(void *arg0, u32 count, f32 value, f32 *samples, void *table);
+extern void spline_squad_eval(void *arg0, u32 count, f32 value, f32 *samples, void *table);
 extern void mathutil_mtxA_from_quat(void *);
 void fn_1_F190C(s32 slot);
 extern void fn_1_48418(int index);
@@ -4771,19 +4771,19 @@ void fn_1_F0168(void)
             fn_1_46B4(__OSCurrHeap, *outX, "ghost.c", GHOST_LINE(0x1039));
         }
         *outX = fn_1_4630(__OSCurrHeap, *frames << 2, "ghost.c", GHOST_LINE(0x103a));
-        fn_1_F4F08(*frames, *times, *xs, *outX);
+        spline_init(*frames, *times, *xs, *outX);
 
         if (*outY != NULL) {
             fn_1_46B4(__OSCurrHeap, *outY, "ghost.c", GHOST_LINE(0x103d));
         }
         *outY = fn_1_4630(__OSCurrHeap, *frames << 2, "ghost.c", GHOST_LINE(0x103e));
-        fn_1_F4F08(*frames, *times, *ys, *outY);
+        spline_init(*frames, *times, *ys, *outY);
 
         if (*outZ != NULL) {
             fn_1_46B4(__OSCurrHeap, *outZ, "ghost.c", GHOST_LINE(0x1041));
         }
         *outZ = fn_1_4630(__OSCurrHeap, *frames << 2, "ghost.c", GHOST_LINE(0x1042));
-        fn_1_F4F08(*frames, *times, *zs, *outZ);
+        spline_init(*frames, *times, *zs, *outZ);
 
         if (*outRot != NULL) {
             fn_1_46B4(__OSCurrHeap, *outRot, "ghost.c", GHOST_LINE(0x1047));
@@ -5075,9 +5075,9 @@ s32 fn_1_F0B5C(s32 i, V3 *out) {
     s32 *counts;
     V3 def = {0.0f, 10000.0f, 0.0f};
     frames = lbl_1_bss_7C980;
-    out->x = fn_1_F4E3C(frames[i], (counts = lbl_1_bss_7C9A4)[i], lbl_1_bss_7C780[i], lbl_1_bss_7C794[i], ((f32 *)lbl_1_bss_7C86C[i]));
-    out->y = fn_1_F4E3C(frames[i], counts[i], lbl_1_bss_7C780[i], lbl_1_bss_7C7A8[i], ((f32 *)lbl_1_bss_7C880[i]));
-    out->z = fn_1_F4E3C(frames[i], counts[i], lbl_1_bss_7C780[i], lbl_1_bss_7C7BC[i], ((f32 *)lbl_1_bss_7C894[i]));
+    out->x = spline_eval(frames[i], (counts = lbl_1_bss_7C9A4)[i], lbl_1_bss_7C780[i], lbl_1_bss_7C794[i], ((f32 *)lbl_1_bss_7C86C[i]));
+    out->y = spline_eval(frames[i], counts[i], lbl_1_bss_7C780[i], lbl_1_bss_7C7A8[i], ((f32 *)lbl_1_bss_7C880[i]));
+    out->z = spline_eval(frames[i], counts[i], lbl_1_bss_7C780[i], lbl_1_bss_7C7BC[i], ((f32 *)lbl_1_bss_7C894[i]));
     if (frames[i] >= lbl_1_bss_7C780[i][counts[i] - 1]) {
         *out = def;
         return 0;
@@ -5214,7 +5214,7 @@ s32 fn_1_F0B5C(s32 i, V3 *out) {
 s32 fn_1_F0D10(s32 i, void *mtx) {
     Quat q;
 
-    fn_1_F5458((void *)((GhostQuat *)(Quat *)(&q)), (u32)(lbl_1_bss_7C9A4[i]), lbl_1_bss_7C980[i], (f32 *)((u32)(f32 *)(lbl_1_bss_7C780[i])), (void *)((u32)(void *)(lbl_1_bss_7C8A8[i])));
+    spline_squad_eval((void *)((GhostQuat *)(Quat *)(&q)), (u32)(lbl_1_bss_7C9A4[i]), lbl_1_bss_7C980[i], (f32 *)((u32)(f32 *)(lbl_1_bss_7C780[i])), (void *)((u32)(void *)(lbl_1_bss_7C8A8[i])));
     if (lbl_1_bss_7C980[i] >=
         lbl_1_bss_7C780[i][lbl_1_bss_7C9A4[i] - 1]) {
         fn_80008BEC(mtx, 0, 0x30);
@@ -6143,13 +6143,13 @@ void StoryGhostStartDisp(void) {
 
     if (lbl_1_bss_960 == 9 && lbl_1_bss_7C848 != -1) {
         lab_t4_ = 0.0f;
-        fn_1_F5458((void *)(&quat), (u32)(ghostFrame), lab_t4_, (f32 *)(lbl_1_bss_7C780[0]), (void *)(lbl_1_bss_7C8A8[0]));
+        spline_squad_eval((void *)(&quat), (u32)(ghostFrame), lab_t4_, (f32 *)(lbl_1_bss_7C780[0]), (void *)(lbl_1_bss_7C8A8[0]));
         lab_t4 = 0.0f;
-        pos.x = fn_1_F4E3C(lab_t4, ghostFrame, (f32 *)lbl_1_bss_7C780[0], (f32 *)lbl_1_bss_7C794[0], (f32 *)lbl_1_bss_7C86C[0]);
+        pos.x = spline_eval(lab_t4, ghostFrame, (f32 *)lbl_1_bss_7C780[0], (f32 *)lbl_1_bss_7C794[0], (f32 *)lbl_1_bss_7C86C[0]);
         lab_t4 = 0.0f;
-        pos.y = fn_1_F4E3C(lab_t4, ghostFrame, (f32 *)lbl_1_bss_7C780[0], (f32 *)lbl_1_bss_7C7A8[0], (f32 *)lbl_1_bss_7C880[0]);
+        pos.y = spline_eval(lab_t4, ghostFrame, (f32 *)lbl_1_bss_7C780[0], (f32 *)lbl_1_bss_7C7A8[0], (f32 *)lbl_1_bss_7C880[0]);
         lab_t4 = 0.0f;
-        pos.z = fn_1_F4E3C(lab_t4, ghostFrame, (f32 *)lbl_1_bss_7C780[0], (f32 *)lbl_1_bss_7C7BC[0], (f32 *)lbl_1_bss_7C894[0]);
+        pos.z = spline_eval(lab_t4, ghostFrame, (f32 *)lbl_1_bss_7C780[0], (f32 *)lbl_1_bss_7C7BC[0], (f32 *)lbl_1_bss_7C894[0]);
 
         if (ghostTimer > 180 && ghostTimer < 300) {
             height = ghostTimer - 180;

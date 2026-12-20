@@ -3733,14 +3733,14 @@
         1003272
       ],
       "functions": [
-        "fn_1_F4E3C",
-        "fn_1_F4F08",
-        "fn_1_F5458",
-        "fn_1_F55C4",
-        "fn_1_F56F8",
-        "fn_1_F57A8",
-        "fn_1_F588C",
-        "fn_1_F5A2C"
+        "spline_eval",
+        "spline_init",
+        "spline_squad_eval",
+        "spline_quat_squad_tangent",
+        "spline_quat_log",
+        "spline_quat_exp",
+        "spline_quat_slerp",
+        "spline_quat_nlerp"
       ],
       "confidence": {
         "text+data": 8,
