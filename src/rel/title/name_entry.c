@@ -14,7 +14,7 @@
 
 typedef unsigned long size_t;
 
-/* The work object of the name entry screen (one per screen, allocated in fn_8_F9E4). */
+/* The work object of the name entry screen (one per screen, allocated in title_name_entry_init). */
 typedef struct {
     u32 unk_0; /* flags */
     u32 unk_4;
@@ -67,7 +67,7 @@ extern void fn_1_435C(u32);
 extern u32 fn_1_4060(void);
 extern void fn_1_49514(NameEntryRGBA);
 extern void *fn_800793D4(void *, s32, u32);
-void fn_8_D630();
+void title_name_entry_fixed_letter_task();
 /* Character pages of the name entry screen: the page title, then the letters of each case
    (Shift JIS, two bytes per letter). The Japanese pages come first, then the English pages. */
 static const char lbl_8_rodata_408[] = "\x89p\x90\x94";
@@ -230,7 +230,7 @@ Obj_4_bss_5680_Target *lbl_8_bss_550 = 0;
 u8 lbl_8_bss_554;
 u8 lbl_8_bss_555;
 
-/* fzgx:begin fn_8_D630 */
+/* fzgx:begin title_name_entry_fixed_letter_task */
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 struct NameEntryLetter {
 u8 unk_0;
@@ -244,7 +244,7 @@ u8 unk_C;
 NameEntryRGBA color;
 };
 static inline s32 fn_4_ADF4_sign(s32 x) { return x < 0 ? -1 : x > 0; }
-void fn_8_D630(struct NameEntryLetter *arg0)
+void title_name_entry_fixed_letter_task(struct NameEntryLetter *arg0)
 {
 struct NameEntryLetter *p;
 u8 name[4];
@@ -385,10 +385,10 @@ fn_1_495B0(0x80000000U);
 fn_1_4A0D8((const char *)name);
 p->unk_1--;
 }
-/* fzgx:end fn_8_D630 */
+/* fzgx:end title_name_entry_fixed_letter_task */
 
-/* fzgx:begin fn_8_DD64 */
-/* One line of letters on the screen (one per alphabet page), created in fn_8_F9E4. */
+/* fzgx:begin title_name_entry_line_task */
+/* One line of letters on the screen (one per alphabet page), created in title_name_entry_init. */
 typedef struct NameEntryLine {
     u8 page;
     s8 offset_x;
@@ -413,7 +413,7 @@ static f32 name_entry_glyph_size(s32 index) {
 }
 
 /* Draws one line of the letter strip: 21 letters centred on the page's cursor. */
-void fn_8_DD64(NameEntryLine *line) {
+void title_name_entry_line_task(NameEntryLine *line) {
     NameEntryAlphabet *alphabet;
     char *text;
     s32 target_y;
@@ -556,9 +556,9 @@ void fn_8_DD64(NameEntryLine *line) {
     fn_1_4954C(10.0f);
     fn_1_4A0D8(text);
 }
-/* fzgx:end fn_8_DD64 */
+/* fzgx:end title_name_entry_line_task */
 
-/* fzgx:begin fn_8_E440 */
+/* fzgx:begin title_name_entry_main_task */
 /* Creates the letter object that flies from the strip to its place in the name. */
 static inline void name_entry_fly_letter(u8 index, const char *letter, NameEntryRGBA color) {
     struct NameEntryLetter *e = fn_1_45D0(__OSCurrHeap, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
@@ -574,10 +574,10 @@ static inline void name_entry_fly_letter(u8 index, const char *letter, NameEntry
     e->color = color;
     e->unk_C = index;
     fn_1_435C(lbl_8_bss_550->unk_8);
-    fn_1_3F8C("name_entry_fixed_letter", (TaskCallback)fn_8_D630, e, 0xB);
+    fn_1_3F8C("name_entry_fixed_letter", (TaskCallback)title_name_entry_fixed_letter_task, e, 0xB);
 }
 
-void fn_8_E440(void) {
+void title_name_entry_main_task(void) {
     char letter[2];
     NameEntryAlphabet *page;
     const char *src;
@@ -807,9 +807,9 @@ void fn_8_E440(void) {
     }
     lbl_8_bss_555 = 0;
 }
-/* fzgx:end fn_8_E440 */
+/* fzgx:end title_name_entry_main_task */
 
-/* fzgx:begin fn_8_EFA4 */
+/* fzgx:begin title_name_entry_disp_task */
 /* Colors use a packed word at the font boundary and signed byte channels internally. */
 struct NameEntryColor {
     s8 channels[4];
@@ -835,7 +835,7 @@ static inline f32 name_entry_pulse_scale(u8 c) {
     }
     return (0.5 + (f32)(10 - c) / 20.0);
 }
-void fn_8_EFA4(void) {
+void title_name_entry_disp_task(void) {
     FontDrawPacket packet;
     u8 buf[3];
     f32 pulse_scale;
@@ -1079,9 +1079,9 @@ void fn_8_EFA4(void) {
         fn_1_133DBC((void *)1);
     }
 }
-/* fzgx:end fn_8_EFA4 */
+/* fzgx:end title_name_entry_disp_task */
 
-/* fzgx:begin fn_8_F9E4 */
+/* fzgx:begin title_name_entry_init */
 /* Creates the letter object for one character of the name. */
 static void name_entry_add_letter(u8 index, const u8 *ch, NameEntryRGBA color) {
     struct NameEntryLetter *e;
@@ -1097,7 +1097,7 @@ static void name_entry_add_letter(u8 index, const u8 *ch, NameEntryRGBA color) {
     e->name[1] = ch[1];
     e->color = color;
     e->unk_C = index;
-    fn_1_3F8C("name_entry_fixed_letter", (TaskCallback)fn_8_D630, e, 0xB);
+    fn_1_3F8C("name_entry_fixed_letter", (TaskCallback)title_name_entry_fixed_letter_task, e, 0xB);
 }
 
 /* Gives an empty name the default name and creates its letter objects. */
@@ -1125,9 +1125,9 @@ static void name_entry_set_default_name(void) {
 }
 extern void fn_1_435C(u32);
 extern void fn_1_411A4(u32);
-extern void fn_8_DD64();
-extern void fn_8_E440(void);
-extern void fn_8_EFA4(void);
+extern void title_name_entry_line_task();
+extern void title_name_entry_main_task(void);
+extern void title_name_entry_disp_task(void);
 
 typedef union Word8 {
 u32 w;
@@ -1148,7 +1148,7 @@ u8 pad_20[0x1b];
 u8 unk_3b;
 u32 unk_3c;
 } Node;
-void fn_8_F9E4(u32 arg0, u32 arg1, u8 arg2) {
+void title_name_entry_init(u32 arg0, u32 arg1, u8 arg2) {
 Node *n;
 u32 i;
 u16 *clear;
@@ -1157,7 +1157,7 @@ fn_800793D4(lbl_8_bss_550, 0, 0x40);
 lbl_8_bss_550->unk_4 = arg0;
 lbl_8_bss_550->unk_8 = arg1;
 fn_1_435C(arg0);
-lbl_8_bss_550->unk_18 = fn_1_3F8C("name_entry_main", (TaskCallback)fn_8_E440, 0, 0xa);
+lbl_8_bss_550->unk_18 = fn_1_3F8C("name_entry_main", (TaskCallback)title_name_entry_main_task, 0, 0xa);
 fn_1_47F74(0x8f);
 if (lbl_1_bss_960 != 1) {
 fn_1_47F74(0x9a);
@@ -1165,7 +1165,7 @@ fn_1_47F74(0x9e);
 fn_1_411A4(1);
 }
 fn_1_435C(arg1);
-lbl_8_bss_550->unk_1C = fn_1_3F8C("name_entry_disp_main", (TaskCallback)fn_8_EFA4, 0, 0xa);
+lbl_8_bss_550->unk_1C = fn_1_3F8C("name_entry_disp_main", (TaskCallback)title_name_entry_disp_task, 0, 0xa);
 #if VERSION == VERSION_PAL
 lbl_8_bss_550->unk_3C = (u32)name_entry_pages[lbl_801A66B4];
 lbl_8_bss_550->unk_3B = name_entry_page_counts[lbl_801A66B4];
@@ -1201,7 +1201,7 @@ n->unk_4 = 0x54;
 n->unk_8.f = (24.0f);
 break;
 }
-fn_1_3F8C("name_entry_line", (TaskCallback)fn_8_DD64, n, 0xb);
+fn_1_3F8C("name_entry_line", (TaskCallback)title_name_entry_line_task, n, 0xb);
 i++;
 }
 lbl_8_bss_550->unk_C = arg2;
@@ -1216,9 +1216,9 @@ sound_se_play(0xa9100000U);
 lbl_8_bss_554 = 0;
 lbl_8_bss_555 = 0;
 }
-/* fzgx:end fn_8_F9E4 */
+/* fzgx:end title_name_entry_init */
 
-/* fzgx:begin fn_8_FC5C */
+/* fzgx:begin title_name_entry_update */
 
 
 
@@ -1234,7 +1234,7 @@ lbl_8_bss_555 = 0;
 
 extern s32 fn_1_14CEB8(u32);
 
-s32 fn_8_FC5C(void) {
+s32 title_name_entry_update(void) {
     s32 bit;
     s32 res;
     u32 i;
@@ -1275,12 +1275,12 @@ s32 fn_8_FC5C(void) {
     return res;
 }
 
-/* fzgx:end fn_8_FC5C */
+/* fzgx:end title_name_entry_update */
 
-/* fzgx:begin fn_8_FF9C */
+/* fzgx:begin title_name_entry_cleanup */
 extern void fn_1_A8F78(void);
 extern void fn_1_412A0(int value);
-void fn_8_FF9C(void) {
+void title_name_entry_cleanup(void) {
     lbl_8_bss_554 = 1;
     fn_1_435C(lbl_8_bss_550->unk_4);
     fn_1_426C(lbl_8_bss_550->unk_18);
@@ -1300,12 +1300,12 @@ void fn_8_FF9C(void) {
     fn_1_46B4(__OSCurrHeap, lbl_8_bss_550, "name_entry.c", VERSION_SELECT(0x562, 0x5CA, 0x560));
     lbl_8_bss_550 = 0;
 }
-/* fzgx:end fn_8_FF9C */
+/* fzgx:end title_name_entry_cleanup */
 
-void fn_8_10084(u32 arg0) {
+void title_name_entry_get_name(u32 arg0) {
     strcpy((char *)arg0, (const char *)lbl_8_bss_550->name);
 }
 
-void fn_8_100B4(void) {
+void title_name_entry_cancel(void) {
     lbl_8_bss_555 = 1;
 }

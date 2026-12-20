@@ -199,15 +199,15 @@
     65436
    ],
    "functions": [
-    "fn_8_D630",
-    "fn_8_DD64",
-    "fn_8_E440",
-    "fn_8_EFA4",
-    "fn_8_F9E4",
-    "fn_8_FC5C",
-    "fn_8_FF9C",
-    "fn_8_10084",
-    "fn_8_100B4"
+    "title_name_entry_fixed_letter_task",
+    "title_name_entry_line_task",
+    "title_name_entry_main_task",
+    "title_name_entry_disp_task",
+    "title_name_entry_init",
+    "title_name_entry_update",
+    "title_name_entry_cleanup",
+    "title_name_entry_get_name",
+    "title_name_entry_cancel"
    ],
    "confidence": {
     "text+data": 9,

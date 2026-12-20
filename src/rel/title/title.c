@@ -175,11 +175,11 @@ extern void OperationCardDisp(void);
 extern void fn_8_D024(void);
 extern void fn_8_D034(void);
 extern void fn_8_D5F4(void);
-extern u32 fn_8_F9E4(void *, void *, u32);
-extern s32 fn_8_FC5C(void);
-extern void fn_8_FF9C(void);
-extern void fn_8_10084(char *);
-extern void fn_8_100B4(void);
+extern u32 title_name_entry_init(void *, void *, u32);
+extern s32 title_name_entry_update(void);
+extern void title_name_entry_cleanup(void);
+extern void title_name_entry_get_name(char *);
+extern void title_name_entry_cancel(void);
 
 void fn_8_784(TitleDemoObj *obj);
 
@@ -5682,7 +5682,7 @@ void fn_8_2660(void) {
         }
         break;
     case 26:
-        fn_8_F9E4(lbl_8_bss_234, lbl_8_bss_238, lbl_1_bss_8B3A0.port);
+        title_name_entry_init(lbl_8_bss_234, lbl_8_bss_238, lbl_1_bss_8B3A0.port);
         lbl_8_bss_260 = 1;
         lbl_8_bss_250[0] = 27;
         break;
@@ -5691,10 +5691,10 @@ void fn_8_2660(void) {
             break;
         }
         if (fn_1_B7E98(0) == 0) {
-            fn_8_FF9C();
+            title_name_entry_cleanup();
             lbl_8_bss_264 = 120;
             lbl_8_bss_250[0] = 28;
-        } else if (fn_8_FC5C() != 0) {
+        } else if (title_name_entry_update() != 0) {
                 move_yes_no(&lbl_8_bss_260);
             if (PAD_PRESSED(9)) {
                 lbl_8_bss_260 = 1;
@@ -5702,11 +5702,11 @@ void fn_8_2660(void) {
             }
             if (PAD_PRESSED(8) || PAD_PRESSED(9)) {
                 if (lbl_8_bss_260 == 0) {
-                    fn_8_10084((char *)lbl_8_bss_268);
-                    fn_8_FF9C();
+                    title_name_entry_get_name((char *)lbl_8_bss_268);
+                    title_name_entry_cleanup();
                     lbl_8_bss_250[0] = 24;
                 } else {
-                    fn_8_100B4();
+                    title_name_entry_cancel();
                 }
             }
             fn_1_4FD64();
