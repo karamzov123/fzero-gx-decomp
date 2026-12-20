@@ -1817,10 +1817,10 @@ extern void fn_1_A8F78(void);
 extern void fn_1_A96DC(void);
 extern void fn_1_A96EC(void);
 extern int fn_1_B7E98(int);
-extern u32 fn_1_C3A0C(void);
+extern u32 enemy_ctrl_init(void);
 extern void EnemyTotalControlMain(void);
-extern void fn_1_C47B4(void);
-extern void fn_1_C6F80(u8);
+extern void enemy_ctrl_cleanup(void);
+extern void enemy_ctrl_set_mode_flag(u8);
 extern void fn_1_C6F8C(void);
 extern void fn_1_C7224(void);
 extern void fn_1_CB404(u8 value);
@@ -4473,7 +4473,7 @@ void fn_1_30054(void)
     fn_1_154708(lbl_1_bss_25CA4);
     game_heap_report(__OSCurrHeap);
     fn_1_86254(0);
-    fn_1_C3A0C();
+    enemy_ctrl_init();
     fn_1_435C(lbl_1_bss_25B88);
     fn_1_43E8(0x101);
     lbl_1_bss_3C14 = fn_1_3F8C("EnemyTotalControlMain", EnemyTotalControlMain, fn_1_86254(0), 2);
@@ -6585,7 +6585,7 @@ void fn_1_35BC4(void)
             fn_1_4310(0);
         }
     }
-    fn_1_C6F80(1);
+    enemy_ctrl_set_mode_flag(1);
     fn_1_4A00(1, 0x1E, lbl_1_bss_5100);
 }
 /* fzgx:end fn_1_35BC4 */
@@ -7207,7 +7207,7 @@ void fn_1_37E98(void) {
             }
         }
         fn_1_1547FC();
-        fn_1_C47B4();
+        enemy_ctrl_cleanup();
         fn_1_435C(lbl_1_bss_25B88);
         if (lbl_1_bss_3C14 != 0) {
             fn_1_426C(lbl_1_bss_3C14);
@@ -7218,7 +7218,7 @@ void fn_1_37E98(void) {
             fn_1_426C(lbl_1_bss_3C18);
             lbl_1_bss_3C18 = 0;
         }
-        fn_1_C6F80(0);
+        enemy_ctrl_set_mode_flag(0);
         saved = OSSetCurrentHeap(lbl_1_bss_25CCC);
         fn_1_79100();
         OSSetCurrentHeap(saved);
@@ -7964,7 +7964,7 @@ void fn_1_3A044(void) {
         lbl_1_bss_3C30.unk_1470 = 0;
         lbl_1_bss_3C30.unk_146E = 0x5DC;
         fn_1_1547FC();
-        fn_1_C47B4();
+        enemy_ctrl_cleanup();
         fn_1_435C(lbl_1_bss_25B88);
         if (lbl_1_bss_3C14 != 0) {
             fn_1_426C(lbl_1_bss_3C14);
@@ -7975,7 +7975,7 @@ void fn_1_3A044(void) {
             fn_1_426C(lbl_1_bss_3C18);
             lbl_1_bss_3C18 = 0;
         }
-        fn_1_C6F80(0);
+        enemy_ctrl_set_mode_flag(0);
         v = OSSetCurrentHeap(lbl_1_bss_25CCC);
         fn_1_79100();
         OSSetCurrentHeap(v);
@@ -8214,7 +8214,7 @@ void fn_1_3AEC4(void) {
         lbl_1_bss_3C30.unk_1470 = 0;
         lbl_1_bss_3C30.unk_146E = 0x5DC;
         fn_1_1547FC();
-        fn_1_C47B4();
+        enemy_ctrl_cleanup();
         fn_1_435C(lbl_1_bss_25B88);
         if (lbl_1_bss_3C14 != 0) {
             fn_1_426C(lbl_1_bss_3C14);
@@ -8225,7 +8225,7 @@ void fn_1_3AEC4(void) {
             fn_1_426C(lbl_1_bss_3C18);
             lbl_1_bss_3C18 = 0;
         }
-        fn_1_C6F80(0);
+        enemy_ctrl_set_mode_flag(0);
         game_stage_release();
         fn_1_412A0(2);
         fn_1_E35F0();
@@ -8563,7 +8563,7 @@ void fn_1_3C880(void)
         lbl_1_bss_3C30.unk_1470 = 0;
         lbl_1_bss_3C30.unk_146E = 1500;
         fn_1_1547FC();
-        fn_1_C47B4();
+        enemy_ctrl_cleanup();
         fn_1_435C(lbl_1_bss_25B88);
         if (lbl_1_bss_3C14 != 0) {
             fn_1_426C(lbl_1_bss_3C14);
@@ -8574,7 +8574,7 @@ void fn_1_3C880(void)
             fn_1_426C(lbl_1_bss_3C18);
             lbl_1_bss_3C18 = 0;
         }
-        fn_1_C6F80(0);
+        enemy_ctrl_set_mode_flag(0);
         game_stage_release();
         fn_1_412A0(2);
         fn_1_E35F0();
@@ -8773,7 +8773,7 @@ void fn_1_3DB9C(void) {
         lbl_1_bss_3C30.unk_1470 = 0;
         lbl_1_bss_3C30.unk_146E = 0x5DC;
         fn_1_1547FC();
-        fn_1_C47B4();
+        enemy_ctrl_cleanup();
         fn_1_435C(lbl_1_bss_25B88);
         if (lbl_1_bss_3C14 != 0) {
             fn_1_426C(lbl_1_bss_3C14);
@@ -8784,7 +8784,7 @@ void fn_1_3DB9C(void) {
             fn_1_426C(lbl_1_bss_3C18);
             lbl_1_bss_3C18 = 0;
         }
-        fn_1_C6F80(0);
+        enemy_ctrl_set_mode_flag(0);
         game_stage_release();
         fn_1_412A0(2);
         fn_1_E35F0();

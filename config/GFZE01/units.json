@@ -9842,17 +9842,17 @@
     "module": "main_rel",
     "source": "rel/main_rel/enemy_ctrl.c",
     "symbols": [
-      "fn_1_C39FC",
-      "fn_1_C3A0C",
-      "fn_1_C40A0",
+      "enemy_ctrl_get_unk_3d230",
+      "enemy_ctrl_init",
+      "enemy_ctrl_setup_racers",
       "EnemyTotalControlMain",
-      "fn_1_C47B4",
-      "fn_1_C487C",
-      "fn_1_C489C",
-      "fn_1_C4ABC",
-      "fn_1_C6ED4",
-      "fn_1_C6F70",
-      "fn_1_C6F80"
+      "enemy_ctrl_cleanup",
+      "enemy_ctrl_reset_ai_wrapper",
+      "enemy_ctrl_reset_ai",
+      "enemy_ctrl_update_ai",
+      "enemy_ctrl_apply_ai_output",
+      "enemy_ctrl_get_line_data",
+      "enemy_ctrl_set_mode_flag"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -10917,13 +10917,13 @@
     "status": "matching",
     "split_next_for": {
       "GFZP01": {
-        ".text": "fn_1_C39FC",
+        ".text": "enemy_ctrl_get_unk_3d230",
         ".rodata": "lbl_1_rodata_5168",
         ".data": "lbl_1_data_3D138",
         ".bss": "lbl_1_bss_7AC48"
       },
       "GFZJ01": {
-        ".text": "fn_1_C39FC",
+        ".text": "enemy_ctrl_get_unk_3d230",
         ".rodata": "lbl_1_rodata_5168",
         ".data": "lbl_1_data_3D138",
         ".bss": "lbl_1_bss_7AC48"

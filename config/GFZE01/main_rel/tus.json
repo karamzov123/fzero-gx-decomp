@@ -2940,17 +2940,17 @@
         804788
       ],
       "functions": [
-        "fn_1_C39FC",
-        "fn_1_C3A0C",
-        "fn_1_C40A0",
+        "enemy_ctrl_get_unk_3d230",
+        "enemy_ctrl_init",
+        "enemy_ctrl_setup_racers",
         "EnemyTotalControlMain",
-        "fn_1_C47B4",
-        "fn_1_C487C",
-        "fn_1_C489C",
-        "fn_1_C4ABC",
-        "fn_1_C6ED4",
-        "fn_1_C6F70",
-        "fn_1_C6F80"
+        "enemy_ctrl_cleanup",
+        "enemy_ctrl_reset_ai_wrapper",
+        "enemy_ctrl_reset_ai",
+        "enemy_ctrl_update_ai",
+        "enemy_ctrl_apply_ai_output",
+        "enemy_ctrl_get_line_data",
+        "enemy_ctrl_set_mode_flag"
       ],
       "confidence": {
         "text+data": 7,

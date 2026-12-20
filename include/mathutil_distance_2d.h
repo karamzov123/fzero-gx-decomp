@@ -5,7 +5,7 @@
 
 /* The distance between the points (x1, y1) and (x2, y2).
  *
- * Retail site: fn_1_C4ABC (enemy_ctrl.c). The body is what retail has there: the two differences, the square of the
+ * Retail site: enemy_ctrl_update_ai (enemy_ctrl.c). The body is what retail has there: the two differences, the square of the
  * first, a fused add of the square of the second, then the square root call. It is the only fused multiply-add of a
  * file that fuses nothing else (68 separate multiplies), so it does not come from a C expression: C spellings either
  * never fuse here or fuse 20 more places.

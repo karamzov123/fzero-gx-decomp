@@ -269,7 +269,7 @@ struct Sig_GXPeekZ_GXPeekZ_Arg2 {
 
 
 
-/* fn_1_C6ED4 */
+/* enemy_ctrl_apply_ai_output */
 typedef struct Fn1C6ED4Data {
     u32 flags;
     f32 value_4;
@@ -279,7 +279,7 @@ typedef struct Fn1C6ED4Data {
     f32 value_14;
 } Fn1C6ED4Data;
 
-/* fn_1_C6ED4 */
+/* enemy_ctrl_apply_ai_output */
 typedef struct Fn1C6ED4Enemy {
     u32 flags;
     u8 pad_4[0x1f0];
@@ -363,12 +363,12 @@ extern void debug_draw_rect_fill(s16 x, s16 y, s16 w, s16 h, GXColor color);
 extern void debug_draw_end(void);
 /* The result is signed for its caller: fn_1_C8294 tests it with cmpwi. face.c defines it as u32 (lwz, blr fits both). */
 extern void GXPeekARGB(u16 x, u16 y, u32 *color);
-void fn_1_C47B4(void);
-void fn_1_C487C(void *arg0);
-void fn_1_C4ABC(Machine *car);
-void fn_1_C6ED4(Fn1C6ED4Enemy *self);
-u32 fn_1_C6F70(void);
-void fn_1_C6F80(u8 value);
+void enemy_ctrl_cleanup(void);
+void enemy_ctrl_reset_ai_wrapper(void *arg0);
+void enemy_ctrl_update_ai(Machine *car);
+void enemy_ctrl_apply_ai_output(Fn1C6ED4Enemy *self);
+u32 enemy_ctrl_get_line_data(void);
+void enemy_ctrl_set_mode_flag(u8 value);
 void fn_1_C6F8C(void);
 void fn_1_C7224(void);
 extern void fn_1_C742C(void);

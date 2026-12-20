@@ -267,10 +267,10 @@ extern void fn_1_A8F40(u8);
 extern u8 fn_1_B7C00(void);
 extern void fn_1_C2454(void);
 extern s32 fn_1_C24A4(void);
-extern void fn_1_C3A0C(void *);
+extern void enemy_ctrl_init(void *);
 extern void EnemyTotalControlMain(void);
-extern void fn_1_C47B4(void);
-extern void fn_1_C6F80(u32);
+extern void enemy_ctrl_cleanup(void);
+extern void enemy_ctrl_set_mode_flag(u32);
 extern void fn_1_CFCA4(f32, f32, const char *, f32);
 extern void bg_for_set_camera_pose(Vec3 *, Vec3 *, Vec3 *);
 extern s32 fn_1_FA004(void);
@@ -2007,13 +2007,13 @@ void fn_15_3B24(void) {
         fn_1_86194(0.0f);
         fn_1_817C0();
     }
-    fn_1_C3A0C(fn_1_86254(0));
+    enemy_ctrl_init(fn_1_86254(0));
     fn_1_435C(lbl_15_bss_24);
     fn_1_3F8C("EnemyTotalControlMain", EnemyTotalControlMain, fn_1_86254(0), 2);
     fn_1_4310(0);
     fn_1_861B4();
     if (lbl_15_bss_14 & 0x40000000) {
-        fn_1_C6F80(1);
+        enemy_ctrl_set_mode_flag(1);
     }
 
     preset = &lbl_1_data_28060.entries[6];
@@ -2056,9 +2056,9 @@ void fn_15_3B24(void) {
 /* fzgx:begin fn_15_401C */
 void fn_15_401C(void) {
     if (lbl_15_bss_14 & 0x40000000) {
-        fn_1_C6F80(1);
+        enemy_ctrl_set_mode_flag(1);
     } else {
-        fn_1_C6F80(0);
+        enemy_ctrl_set_mode_flag(0);
     }
 }
 /* fzgx:end fn_15_401C */
@@ -2074,8 +2074,8 @@ void fn_15_4060(void) {
     fn_1_85878();
     fn_1_982C4();
     fn_1_58854();
-    fn_1_C47B4();
-    fn_1_C6F80(0);
+    enemy_ctrl_cleanup();
+    enemy_ctrl_set_mode_flag(0);
     fn_1_46B4(__OSCurrHeap, lbl_15_bss_150, "winning.c", 0xB21);
     fn_1_435C(lbl_15_bss_24);
     fn_1_41A8();

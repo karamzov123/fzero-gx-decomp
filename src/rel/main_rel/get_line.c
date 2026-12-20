@@ -50,7 +50,7 @@ extern f32 lbl_1_bss_7AC88;
 extern f32 lbl_1_bss_7AC9C;
 
 extern f32 fn_1_20258(LineEntry *, f32 *);
-extern u8 *fn_1_C6F70(void);
+extern u8 *enemy_ctrl_get_line_data(void);
 extern u8 *fn_1_14F04(void);
 extern u32 fn_1_17920(u32, void *, f32);
 extern u32 fn_1_214C4(void *, u32, f32);
@@ -85,7 +85,7 @@ static inline void get_line_init(GetLineObj *obj) {
     if (lbl_1_bss_86EC0 != NULL) {
         OSPanic("get_line.c", 0x3b, "get_line.c: il is already used.");
     }
-    lbl_1_bss_86EC0 = fn_1_C6F70();
+    lbl_1_bss_86EC0 = enemy_ctrl_get_line_data();
     lbl_1_bss_86EC5 = 0;
     lbl_1_bss_86EC6 = 0;
     lbl_1_bss_86EC7 = 0;

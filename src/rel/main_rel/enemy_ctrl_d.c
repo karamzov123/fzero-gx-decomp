@@ -63,7 +63,7 @@ extern u32 lbl_801A63C0;
 extern Progress *fn_1_8627C(s32 index);
 extern void *fn_1_86254(int index);
 extern void enemy_ctrl_d_update_steering(CpuBlock *ai, Progress *progress);
-extern void fn_1_C4ABC(Machine *car);
+extern void enemy_ctrl_update_ai(Machine *car);
 extern void * fn_1_E54A8(s16 type, s16 index);
 extern u8 *fn_1_E5750(u8 *self);
 extern u8 *fn_1_E5748(u8 *self);
@@ -220,7 +220,7 @@ void enemy_ctrl_d_update_mode(Machine *m) {
     case 4:
         ai->flags &= ~1;
         ai->flags |= 0x10;
-        fn_1_C4ABC(m);
+        enemy_ctrl_update_ai(m);
         ai->flags &= ~0x10;
         ai->throttle *= 0.35f;
         m->flags &= ~0x60;
@@ -344,7 +344,7 @@ void enemy_ctrl_d_update_mode(Machine *m) {
             ai->flags |= 4;
         }
         ai->unk_24 = 0.0f;
-        fn_1_C4ABC(m);
+        enemy_ctrl_update_ai(m);
         if (ai->mode == 9) {
             ai->throttle *= 1.5f;
         } else if (ai->mode == 10) {
@@ -492,7 +492,7 @@ void enemy_ctrl_d_update_mode(Machine *m) {
         ai->flags &= ~1;
         ai->flags |= 0x10;
         m->unk_6 = m->id;
-        fn_1_C4ABC(m);
+        enemy_ctrl_update_ai(m);
         m->unk_6 = savedId;
         ai->flags &= ~0x10;
         m->flags &= ~0x60;
@@ -513,7 +513,7 @@ void enemy_ctrl_d_update_mode(Machine *m) {
         ai->flags &= ~1;
         ai->flags &= ~0x08000000;
         ai->unk_24 = 0.0f;
-        fn_1_C4ABC(m);
+        enemy_ctrl_update_ai(m);
         ai->throttle *= 1.0 + (f64)(0.02 * level);
         ai->throttle = mind(ai->throttle, 1.3);
         ai->unk_24 = prev;
@@ -526,7 +526,7 @@ void enemy_ctrl_d_update_mode(Machine *m) {
         ai->flags &= ~1;
         ai->flags &= ~0x08000000;
         ai->unk_24 = 0.0f;
-        fn_1_C4ABC(m);
+        enemy_ctrl_update_ai(m);
         ai->throttle *= 1.01f + (f64)(0.02 * level);
         ai->throttle = mind(ai->throttle, 1.3);
         ai->unk_24 = prev;
@@ -539,7 +539,7 @@ void enemy_ctrl_d_update_mode(Machine *m) {
         ai->flags &= ~1;
         ai->flags &= ~0x08000000;
         ai->unk_24 = 0.0f;
-        fn_1_C4ABC(m);
+        enemy_ctrl_update_ai(m);
         ai->throttle *= 1.02f + (f64)(0.02 * level);
         if (leader->distance > self->distance - 100.0f) {
             ai->throttle *= 1.05f;
@@ -555,7 +555,7 @@ void enemy_ctrl_d_update_mode(Machine *m) {
         ai->flags &= ~1;
         ai->flags &= ~0x08000000;
         ai->unk_24 = 0.0f;
-        fn_1_C4ABC(m);
+        enemy_ctrl_update_ai(m);
         ai->throttle *= 1.03f + (f64)(0.02 * level);
         ai->throttle = mind(ai->throttle, 1.3);
         ai->unk_24 = prev;
@@ -572,7 +572,7 @@ void enemy_ctrl_d_update_mode(Machine *m) {
             saved = ai->unk_24;
             ai->flags &= ~1;
             ai->unk_24 = 0.0f;
-            fn_1_C4ABC(m);
+            enemy_ctrl_update_ai(m);
             ai->throttle *= 1.1f + (f64)(0.05 * level);
             ai->throttle = mind(ai->throttle, 1.3);
             ai->unk_24 = saved;
@@ -618,7 +618,7 @@ void enemy_ctrl_d_update_mode(Machine *m) {
         ai->flags |= 0xC;
         m->unk_6 = 6;
         ai->unk_24 = 0.0f;
-        fn_1_C4ABC(m);
+        enemy_ctrl_update_ai(m);
         m->unk_6 = savedId30;
         switch (ai->mode) {
         case 33:

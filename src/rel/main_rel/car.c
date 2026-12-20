@@ -2290,12 +2290,12 @@ extern void fn_1_A77DC(void *);
 extern void fn_1_A7854(void *, void *);
 extern void fn_1_A8DD4(const char *format, ...);
 extern void fn_1_A8EF8(s16, s16);
-extern void fn_1_C40A0(CarBody *);
-extern void fn_1_C487C(CarBody *);
-extern void fn_1_C489C(CarBody *);
-extern void fn_1_C4ABC(void);
-extern void fn_1_C6ED4(CarBody *);
-extern void fn_1_C6F80(u8);
+extern void enemy_ctrl_setup_racers(CarBody *);
+extern void enemy_ctrl_reset_ai_wrapper(CarBody *);
+extern void enemy_ctrl_reset_ai(CarBody *);
+extern void enemy_ctrl_update_ai(void);
+extern void enemy_ctrl_apply_ai_output(CarBody *);
+extern void enemy_ctrl_set_mode_flag(u8);
 extern CarTexList *fn_1_D3884(char *);
 extern int fn_1_F7BE4(s16 arg0);
 extern void fn_1_FC414(void *, u32);
@@ -5234,9 +5234,9 @@ CarBody *fn_1_83070(void *arg0, u32 unused, F83070Setup *items, u32 count)
             car->unk_484 = (u32)fn_1_45D0(__OSCurrHeap, 0x88, lbl_1_data_1FFF0, 0x919);
             ((CarUnk484 *)car->unk_484)->heap = __OSCurrHeap;
             car->unk_50E = 0;
-            fn_1_C487C(car);
+            enemy_ctrl_reset_ai_wrapper(car);
             fn_1_43E8(1);
-            fn_1_3F8C(lbl_1_data_20700, fn_1_C4ABC, car, 3);
+            fn_1_3F8C(lbl_1_data_20700, enemy_ctrl_update_ai, car, 3);
             fn_1_43F4();
         } else {
             car->unk_0 &= 0xFBFFFDFF;
@@ -5248,7 +5248,7 @@ CarBody *fn_1_83070(void *arg0, u32 unused, F83070Setup *items, u32 count)
     fn_1_8176C(0);
     lbl_1_bss_6D970 = 0;
     DCFlushRange(lbl_1_bss_6D838, lbl_1_bss_6D84A * 0x620);
-    fn_1_C6F80(0);
+    enemy_ctrl_set_mode_flag(0);
     return lbl_1_bss_6D838;
 }
 /* fzgx:end fn_1_83070 */
@@ -5397,7 +5397,7 @@ void fn_1_83858(CarBody *car) {
     if (car->unk_0 & 0x80) {
         fn_1_83858_clear(car);
     } else if (car->unk_0 & 0x4000000) {
-        fn_1_C6ED4(car);
+        enemy_ctrl_apply_ai_output(car);
         if (lbl_1_bss_6D820 != 0 && ((lbl_1_bss_9F8.unk_1C >> 10) & 1)) {
             fn_1_8DAB4();
         }
@@ -6611,12 +6611,12 @@ void fn_1_861B4(void) {
     car = lbl_1_bss_6D838;
     while (i < (s8)lbl_1_bss_6D84A) {
         if (car->unk_0 & 0x04000000) {
-            fn_1_C489C(car);
+            enemy_ctrl_reset_ai(car);
         }
         i++;
         car++;
     }
-    fn_1_C40A0(lbl_1_bss_6D838);
+    enemy_ctrl_setup_racers(lbl_1_bss_6D838);
 }
 /* fzgx:end fn_1_861B4 */
 
@@ -10746,9 +10746,9 @@ void fn_1_8D894(CarBody *car) {
     } else {
         ((CarUnk484 *)obj)->heap = __OSCurrHeap;
         *((u8 *)car + 0x50E) = 1;
-        fn_1_C487C((void *)car);
+        enemy_ctrl_reset_ai_wrapper((void *)car);
         fn_1_43E8(1);
-        obj = (u32)fn_1_3F8C(lbl_1_data_20700, fn_1_C4ABC, car, 3);
+        obj = (u32)fn_1_3F8C(lbl_1_data_20700, enemy_ctrl_update_ai, car, 3);
         lbl_1_bss_6D86C[(s8)car->unk_474] = obj;
         fn_1_43F4();
         lbl_1_bss_6D868[(s8)car->unk_474] = car->index;
@@ -10775,9 +10775,9 @@ void fn_1_8D988(void) {
         }
         ((CarUnk484 *)car->unk_484)->heap = __OSCurrHeap;
         car->unk_50E = 1;
-        fn_1_C487C(car);
+        enemy_ctrl_reset_ai_wrapper(car);
         fn_1_43E8(1);
-        lbl_1_bss_6D86C[car->unk_474] = (u32)fn_1_3F8C(lbl_1_data_20700, fn_1_C4ABC, car, 3);
+        lbl_1_bss_6D86C[car->unk_474] = (u32)fn_1_3F8C(lbl_1_data_20700, enemy_ctrl_update_ai, car, 3);
         fn_1_43F4();
         lbl_1_bss_6D868[car->unk_474] = car->index;
         car->unk_474 = -1;
