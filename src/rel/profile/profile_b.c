@@ -43,7 +43,7 @@ extern s32 lbl_1_data_416B8[][3];
 
 extern s8 fn_1_A5DC4(void);
 extern u16 fn_1_A5DB0(void);
-/* Old-style declaration: fn_16_2560 calls it without the image argument (r3 still holds the image there). */
+/* Old-style declaration: profile_draw_title_bar calls it without the image argument (r3 still holds the image there). */
 extern u16 fn_1_486C4();
 extern void fn_1_50164(FontDrawPacket *, f32, f32, f32, f32);
 extern void fn_1_50190(FontDrawPacket *, f32, f32, f32, f32, f32, f32);
@@ -170,7 +170,7 @@ static inline char *profile_car_name(char **table, s16 car) {
     return table[fn_1_12C930(car)];
 }
 
-void fn_16_2560(s16 car) {
+void profile_draw_title_bar(s16 car) {
     s16 shift = 0;
     s16 extra = 0;
     FontDrawPacket packet;
@@ -290,7 +290,7 @@ void fn_16_2560(s16 car) {
     fn_1_4A0D8("\201\364");
 }
 
-void fn_16_2B68(s16 index) {
+void profile_draw_selection_footer(s16 index) {
     FontDrawPacket packet;
     f32 alpha;
     f32 ratio;
@@ -372,7 +372,7 @@ void fn_16_2B68(s16 index) {
     fn_1_4AE0C(lbl_1_data_212A8[fn_1_12C930(index)]);
 }
 
-void fn_16_2EEC(s16 index, s16 x, s16 y) {
+void profile_draw_machine_emblem_panel(s16 index, s16 x, s16 y) {
     FontDrawPacket packet;
     char name[64];
     f32 alpha;
@@ -452,7 +452,7 @@ void fn_16_2EEC(s16 index, s16 x, s16 y) {
     }
 }
 
-void fn_16_3340(s16 pilot) {
+void profile_draw_pilot_bio_panel(s16 pilot) {
     FontDrawPacket packet;
     f32 alpha;
     f32 offset;
@@ -622,9 +622,9 @@ void fn_16_3340(s16 pilot) {
 #define SPEC_TEXT_HEIGHT VERSION_SELECT(75.0f, (height - 17.0f), 74.0f)
 
 #if VERSION == VERSION_JPN
-void fn_16_3BCC(s16 machine)
+void profile_draw_machine_specs_panel(s16 machine)
 #else
-void fn_16_3BCC(s16 machine, s16 x, s16 y)
+void profile_draw_machine_specs_panel(s16 machine, s16 x, s16 y)
 #endif
 {
 #if VERSION != VERSION_JPN
@@ -780,7 +780,7 @@ static inline void profile_digit(FontDrawPacket *packet, u32 image, s32 number, 
     fn_1_5158C(packet, image, digit % 10, digit / 10);
 }
 
-void fn_16_4490(s16 pilot, s32 x, s32 y, s32 z, f32 alpha, f32 scale, f32 portraitScale) {
+void profile_draw_pilot_card(s16 pilot, s32 x, s32 y, s32 z, f32 alpha, f32 scale, f32 portraitScale) {
     s32 number;
     s16 i;
     f32 top;
@@ -1064,7 +1064,7 @@ void ProfileMenuDisp(void *context) {
             break;
         }
     }
-    fn_16_4490(selected, 320.0f + offset, 216, 200, alpha, brightness, depth);
+    profile_draw_pilot_card(selected, 320.0f + offset, 216, 200, alpha, brightness, depth);
 
     position -= 1.0f;
     flags = state->unk_4C;
@@ -1087,7 +1087,7 @@ void ProfileMenuDisp(void *context) {
     if (neighbor < 0) {
         neighbor += lbl_16_bss_B0B2;
     }
-    fn_16_4490(lbl_16_bss_B060[neighbor], 320.0f + displacement + offset, 216, 210, alpha, brightness, depth);
+    profile_draw_pilot_card(lbl_16_bss_B060[neighbor], 320.0f + displacement + offset, 216, 210, alpha, brightness, depth);
     if (fn_1_F7B80() >= 5) {
         position -= 1.0f;
         flags = state->unk_4C;
@@ -1103,7 +1103,7 @@ void ProfileMenuDisp(void *context) {
         if (neighbor < 0) {
             neighbor += lbl_16_bss_B0B2;
         }
-        fn_16_4490(lbl_16_bss_B060[neighbor], 320.0f + displacement + offset, 216, 220, alpha, 0.9f, depth);
+        profile_draw_pilot_card(lbl_16_bss_B060[neighbor], 320.0f + displacement + offset, 216, 220, alpha, 0.9f, depth);
         position -= 1.0f;
         flags = state->unk_4C;
         displacement = 102.0f * position;
@@ -1116,7 +1116,7 @@ void ProfileMenuDisp(void *context) {
         if (neighbor < 0) {
             neighbor += lbl_16_bss_B0B2;
         }
-        fn_16_4490(lbl_16_bss_B060[neighbor], 320.0f + displacement + offset, 216, 220, alpha, 0.9f, depth);
+        profile_draw_pilot_card(lbl_16_bss_B060[neighbor], 320.0f + displacement + offset, 216, 220, alpha, 0.9f, depth);
     }
 
     flags = state->unk_4C;
@@ -1139,7 +1139,7 @@ void ProfileMenuDisp(void *context) {
     if (neighbor > lbl_16_bss_B0B2 - 1) {
         neighbor -= lbl_16_bss_B0B2;
     }
-    fn_16_4490(lbl_16_bss_B060[neighbor], 320.0f + displacement + offset, 216, 210, alpha, brightness, depth);
+    profile_draw_pilot_card(lbl_16_bss_B060[neighbor], 320.0f + displacement + offset, 216, 210, alpha, brightness, depth);
     if (fn_1_F7B80() >= 5) {
         position += 1.0f;
         flags = state->unk_4C;
@@ -1154,7 +1154,7 @@ void ProfileMenuDisp(void *context) {
         if (neighbor > lbl_16_bss_B0B2 - 1) {
             neighbor -= lbl_16_bss_B0B2;
         }
-        fn_16_4490(lbl_16_bss_B060[neighbor], 320.0f + displacement + offset, 216, 220, alpha, 0.9f, 0.66f);
+        profile_draw_pilot_card(lbl_16_bss_B060[neighbor], 320.0f + displacement + offset, 216, 220, alpha, 0.9f, 0.66f);
         position += 1.0f;
         flags = state->unk_4C;
         displacement = 102.0f * position;
@@ -1167,7 +1167,7 @@ void ProfileMenuDisp(void *context) {
         if (neighbor > lbl_16_bss_B0B2 - 1) {
             neighbor -= lbl_16_bss_B0B2;
         }
-        fn_16_4490(lbl_16_bss_B060[neighbor], 320.0f + displacement + offset, 216, 220, alpha, 0.9f, 0.66f);
+        profile_draw_pilot_card(lbl_16_bss_B060[neighbor], 320.0f + displacement + offset, 216, 220, alpha, 0.9f, 0.66f);
     }
 
     state = &lbl_1_bss_8B614;
@@ -1205,7 +1205,7 @@ void ProfileMenuDisp(void *context) {
     packet.y = 16.0f;
     packet.z = 10.0f;
     fn_1_4F734(&packet);
-    fn_16_2B68(lbl_1_bss_8B614.unk_C);
+    profile_draw_selection_footer(lbl_1_bss_8B614.unk_C);
 }
 
 typedef struct Fn165F18Obj {
@@ -1217,7 +1217,7 @@ typedef struct Fn165F18Obj {
     s16 rot_x_28;
 } Fn165F18Obj;
 
-s32 fn_16_5F18(u32 arg0) {
+s32 profile_render_turntable_machine(u32 arg0) {
     Fn165F18Obj *obj = (Fn165F18Obj *)arg0;
     void *model;
 
@@ -1253,7 +1253,7 @@ typedef struct Fn16607CObj {
     f32 pos_11C[3];
 } Fn16607CObj;
 
-s32 fn_16_607C(u32 arg0) {
+s32 profile_render_pilot_model(u32 arg0) {
     Fn16607CObj *obj = (Fn16607CObj *)arg0;
     u32 elem;
     s16 i;
@@ -1297,7 +1297,7 @@ static inline f32 profile_clamp01(f32 x) {
     return x;
 }
 
-void fn_16_61D4(void) {
+void profile_draw_pilot_portrait_or_model(void) {
     FontDrawPacket packet;
     f32 fade;
 
@@ -1309,7 +1309,7 @@ void fn_16_61D4(void) {
         packet.z = 3.0f;
         packet.alpha = fade;
         packet.flags = 14;
-        fn_1_8D3F8(&lbl_16_bss_154[1], &packet, fn_16_607C, &lbl_1_bss_8B614);
+        fn_1_8D3F8(&lbl_16_bss_154[1], &packet, profile_render_pilot_model, &lbl_1_bss_8B614);
         packet = lbl_1_rodata_26F8;
         packet.image = lbl_16_data_830C0[fn_1_12C930(lbl_1_bss_8B614.unk_C)][lbl_1_bss_8B614.unk_30];
         packet.x = 440.0f;
@@ -1329,7 +1329,7 @@ void fn_16_61D4(void) {
         packet.z = 3.0f;
         packet.alpha = 1.0f;
         packet.flags = 14;
-        fn_1_8D3F8(&lbl_16_bss_154[1], &packet, fn_16_607C, &lbl_1_bss_8B614);
+        fn_1_8D3F8(&lbl_16_bss_154[1], &packet, profile_render_pilot_model, &lbl_1_bss_8B614);
         return;
     }
     packet = lbl_1_rodata_26F8;
@@ -1355,10 +1355,10 @@ void DriverProfileDisp(void *context) {
     packet.y = 240.0f + lbl_1_rodata_8558[lbl_1_bss_8B614.unk_C];
     packet.z = 300.0f;
     packet.flags = 10;
-    fn_1_8D3F8(lbl_16_bss_154, &packet, fn_16_5F18, &lbl_1_bss_8B614);
-    fn_16_61D4();
+    fn_1_8D3F8(lbl_16_bss_154, &packet, profile_render_turntable_machine, &lbl_1_bss_8B614);
+    profile_draw_pilot_portrait_or_model();
     fn_1_133DBC(NULL);
-    fn_16_2560(lbl_1_bss_8B614.unk_C);
+    profile_draw_title_bar(lbl_1_bss_8B614.unk_C);
     fn_1_49410();
     fn_1_495B0(0x80000000);
     fn_1_4965C(2);
@@ -1427,15 +1427,15 @@ void DriverProfileDisp(void *context) {
 
 #endif
     if (fn_1_A5DC4()) {
-        fn_16_2EEC(lbl_1_bss_8B614.unk_C, -70, 380);
+        profile_draw_machine_emblem_panel(lbl_1_bss_8B614.unk_C, -70, 380);
     } else {
-        fn_16_2EEC(lbl_1_bss_8B614.unk_C, 24, 380);
+        profile_draw_machine_emblem_panel(lbl_1_bss_8B614.unk_C, 24, 380);
     }
-    fn_16_3340(lbl_1_bss_8B614.unk_C);
+    profile_draw_pilot_bio_panel(lbl_1_bss_8B614.unk_C);
 }
 
 /* Height of a pilot's model above the turntable. */
-f32 fn_16_6834(pilot, unused)
+f32 profile_get_machine_model_height(pilot, unused)
 u32 pilot;
 f32 unused;
 {
@@ -1498,12 +1498,12 @@ typedef struct Fn1669B8Obj {
     s16 rot_y_2A;
 } Fn1669B8Obj;
 
-s32 fn_16_69B8(u32 arg0) {
+s32 profile_render_machine_preview(u32 arg0) {
     Fn1669B8Obj *obj = (Fn1669B8Obj *)arg0;
     ProfileVec offset = { 0.0f, 0.0f, 0.0f };
     void *model;
 
-    offset.y = -fn_16_6834(obj->id_0C);
+    offset.y = -profile_get_machine_model_height(obj->id_0C);
     fn_8006F038(obj->vec_10, obj->vec_1C, 0);
     lbl_8006DCDC();
     CalcSingleLight(&lbl_1_data_1E5C0);
@@ -1532,19 +1532,19 @@ void MachineProfileDisp(void *context) {
         packet.scale_y *= 1.34f;
     }
     packet.flags = 10;
-    fn_1_8D3F8(lbl_16_bss_154, &packet, fn_16_69B8, &lbl_1_bss_8B614);
+    fn_1_8D3F8(lbl_16_bss_154, &packet, profile_render_machine_preview, &lbl_1_bss_8B614);
     fn_1_133DBC(0);
     if (lbl_1_bss_8B614.unk_2C == 0) {
-        fn_16_2560(lbl_1_bss_8B614.unk_C);
+        profile_draw_title_bar(lbl_1_bss_8B614.unk_C);
         if (fn_1_A5DC4() != 0) {
-            fn_16_2EEC(lbl_1_bss_8B614.unk_C, -70, 102);
+            profile_draw_machine_emblem_panel(lbl_1_bss_8B614.unk_C, -70, 102);
         } else {
-            fn_16_2EEC(lbl_1_bss_8B614.unk_C, 24, 102);
+            profile_draw_machine_emblem_panel(lbl_1_bss_8B614.unk_C, 24, 102);
         }
 #if VERSION == VERSION_JPN
-        fn_16_3BCC(lbl_1_bss_8B614.unk_C);
+        profile_draw_machine_specs_panel(lbl_1_bss_8B614.unk_C);
 #else
-        fn_16_3BCC(lbl_1_bss_8B614.unk_C, 616, 439);
+        profile_draw_machine_specs_panel(lbl_1_bss_8B614.unk_C, 616, 439);
 #endif
     }
     fn_1_49410();

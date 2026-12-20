@@ -14971,12 +14971,12 @@
     ],
     "split_next_for": {
       "GFZP01": {
-        ".text": "fn_16_2560",
+        ".text": "profile_draw_title_bar",
         ".bss": "0xB1048",
         ".data": "lbl_16_data_82DB0"
       },
       "GFZJ01": {
-        ".text": "fn_16_2560",
+        ".text": "profile_draw_title_bar",
         ".bss": "0x860C8"
       }
     }
@@ -14985,19 +14985,19 @@
     "module": "profile",
     "source": "rel/profile/profile_b.c",
     "symbols": [
-      "fn_16_2560",
-      "fn_16_2B68",
-      "fn_16_2EEC",
-      "fn_16_3340",
-      "fn_16_3BCC",
-      "fn_16_4490",
+      "profile_draw_title_bar",
+      "profile_draw_selection_footer",
+      "profile_draw_machine_emblem_panel",
+      "profile_draw_pilot_bio_panel",
+      "profile_draw_machine_specs_panel",
+      "profile_draw_pilot_card",
       "ProfileMenuDisp",
-      "fn_16_5F18",
-      "fn_16_607C",
-      "fn_16_61D4",
+      "profile_render_turntable_machine",
+      "profile_render_pilot_model",
+      "profile_draw_pilot_portrait_or_model",
       "DriverProfileDisp",
-      "fn_16_6834",
-      "fn_16_69B8",
+      "profile_get_machine_model_height",
+      "profile_render_machine_preview",
       "MachineProfileDisp",
       "MovieProfileDisp"
     ],
