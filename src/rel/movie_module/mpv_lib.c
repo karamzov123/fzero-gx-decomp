@@ -24,8 +24,8 @@ extern void MPV_DefaultCallback(void);
 extern void MPVM2V_Destroy();
 extern void fn_12_33364(u32 *dst, u32 *src, u32 size);
 extern void MPV_CMC_InitSecondaryBlocks(MPVContext *handle);
-extern void fn_12_CA84(MPVContext *handle, void *buffer, s32 capacity);
-extern void fn_12_CA98(MPVContext *handle, s32 index, SJ *stream, void *callback, void *argument);
+extern void MPV_SetPicUsrBuf(MPVContext *handle, void *buffer, s32 capacity);
+extern void MPV_SetUsrSj(MPVContext *handle, s32 index, SJ *stream, void *callback, void *argument);
 #include "sofdec/mpv.h"
 extern void DCT_FsriClearParams(DctFsriParams *params);
 extern int MPVM2V_Create(void);
@@ -215,9 +215,9 @@ MPVContext *MPV_InitHandle(MPVContext *handle) {
     handle->decode_nonintra_block = (MPVBlockDecoder)MPVABDEC_NintraBlock;
     handle->field_12F4 = handle->condition_state.conditions[7];
     for (i = 0; i < 4; i++) {
-        fn_12_CA98(handle, i, 0, 0, 0);
+        MPV_SetUsrSj(handle, i, 0, 0, 0);
     }
-    fn_12_CA84(handle, 0, 0);
+    MPV_SetPicUsrBuf(handle, 0, 0);
     handle->state = 2;
     return handle;
 }

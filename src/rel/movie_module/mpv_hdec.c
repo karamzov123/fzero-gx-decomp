@@ -10,7 +10,7 @@ extern void mpvdec_ResetMotionInfo(MPVMotionInfo *motion);
 extern void SJ_SplitChunk(const SJCK *chunk, s32 size, SJCK *head, SJCK *tail);
 extern u8 *mpv_find_start_code_fwd(u8 *data, s32 size, u32 mask);
 extern u32 mpv_classify_start_code(const u8 *data);
-extern void fn_12_ABDC();
+extern void mpvhdec_DecSlice();
 
 extern int atoi(const char *str);
 #include "sofdec/mpv.h"
@@ -18,7 +18,7 @@ extern s32 MPVABDEC_IntraBlock(MPVContext *context, MPVCodingBlock *block);
 extern s32 MPVABDEC_IntraBlockDc11(MPVContext *context, MPVCodingBlock *block);
 extern s32 MPVABDEC_NintraBlock(MPVContext *context, MPVCodingBlock *block);
 void *memcpy(void *destination, const void *source, unsigned long size);
-extern int fn_12_B254(MPVContext *context, const u8 *data, int length);
+extern int mpvhdec_ParseSeqUserData(MPVContext *context, const u8 *data, int length);
 extern s32 MPVCDEC_IntraBlocks(MPVContext *context);
 extern s32 fn_12_72F4(MPVContext *context);
 extern void fn_12_11188(MPVContext *context, s32 index, MPVBlockOffsets *offsets, MPVPlaneSet *planes);
@@ -82,15 +82,15 @@ static void (*const mpvhdec_tbl_854[2][5])(MPVContext *) = {
     { 0, 0, 0, fn_12_86B8, 0 }
 };
 extern SJ *SJMEM_Create(void *data, s32 size);
-int fn_12_C2C8(void *handle, SJ *stream);
+int MPVHDEC_DecHeader(void *handle, SJ *stream);
 extern int MPVM2V_DecHeader(void *context, void *stream);
-extern int fn_12_B3E0(MPVContext *context, const u8 *data, int length);
-extern s32 fn_12_B598(MPVContext *context, SJ *stream);
-extern s32 fn_12_B9E8(MPVContext *context, SJ *stream);
-extern int fn_12_BBC0(MPVContext *context, SJ *stream);
+extern int mpvhdec_ReadUserData(MPVContext *context, const u8 *data, int length);
+extern s32 mpvhdec_DecPicHeader(MPVContext *context, SJ *stream);
+extern s32 mpvhdec_DecGscSj(MPVContext *context, SJ *stream);
+extern int mpvhdec_DecSeqHeader(MPVContext *context, SJ *stream);
 
 /* mpvhdec_DecSlice (shape from the CC0 MK Deception decomp, mpv_hdec.c) */
-void fn_12_ABDC(context, stream)
+void mpvhdec_DecSlice(context, stream)
 MPVContext *context;
 SJ *stream;
 {
@@ -303,7 +303,7 @@ int MPVHDEC_DecPicture(MPVContext *context, SJ *stream) {
         stream->interface->get_chunk(stream, 1, 0x7FFFFFFF, &chunk);
         stream->interface->unget_chunk(stream, 1, &chunk);
         if (chunk.len >= 4 && (mpv_classify_start_code(chunk.data) & 1) != 0) {
-            fn_12_ABDC(context, stream);
+            mpvhdec_DecSlice(context, stream);
         } else {
             return 0;
         }
@@ -338,7 +338,7 @@ int MPV_GoNextDelimSj(SJ *stream) {
     return delimiter_type;
 }
 
-int fn_12_B254(MPVContext *context, const u8 *data, int length) {
+int mpvhdec_ParseSeqUserData(MPVContext *context, const u8 *data, int length) {
     const u8 *current;
     int offset;
     int result;
@@ -385,7 +385,7 @@ int fn_12_B254(MPVContext *context, const u8 *data, int length) {
     return result;
 }
 
-int fn_12_B3E0(MPVContext *context, const u8 *data, int length) {
+int mpvhdec_ReadUserData(MPVContext *context, const u8 *data, int length) {
     int delimiter_result;
     int sequence_result;
     int index;
@@ -410,7 +410,7 @@ int fn_12_B3E0(MPVContext *context, const u8 *data, int length) {
     }
     copy_size = delimiter_offset;
     if (index == 1) {
-        sequence_result = fn_12_B254( (MPVContext *)(MPVContext *)(context), data, delimiter_offset);
+        sequence_result = mpvhdec_ParseSeqUserData( (MPVContext *)(MPVContext *)(context), data, delimiter_offset);
     }
     user_sj = ((index)[context->user_streams]).stream;
     if (user_sj != 0) {
@@ -481,7 +481,7 @@ int fn_12_B3E0(MPVContext *context, const u8 *data, int length) {
         shift++;                                                \
     }
 
-s32 fn_12_B598(MPVContext *ctx, SJ *movie) {
+s32 mpvhdec_DecPicHeader(MPVContext *ctx, SJ *movie) {
     SJCK result;
     u32 word;
     s32 shift;
@@ -574,7 +574,7 @@ s32 fn_12_B598(MPVContext *ctx, SJ *movie) {
 
 /* mpvhdec_DecGscSj: the group-of-pictures header (time code and link flags). */
 /* mpvhdec_DecGscSj: the group-of-pictures header (time code and link flags). */
-s32 fn_12_B9E8(MPVContext *context, SJ *stream) {
+s32 mpvhdec_DecGscSj(MPVContext *context, SJ *stream) {
     SJCK remainder;
     u32 next_bits;
     u32 bits;
@@ -690,7 +690,7 @@ s32 fn_12_B9E8(MPVContext *context, SJ *stream) {
         current <<= (n);                                        \
     }
 
-int fn_12_BBC0(MPVContext *context, SJ *stream) {
+int mpvhdec_DecSeqHeader(MPVContext *context, SJ *stream) {
     SJCK remainder;
     s32 width;
     s32 i;
@@ -782,7 +782,7 @@ int fn_12_BBC0(MPVContext *context, SJ *stream) {
     return 0;
 }
 
-s32 fn_12_C218(void *arg0, SJCK *args, s32 *result) {
+s32 MPVHDEC_DecHeaderMem(void *arg0, SJCK *args, s32 *result) {
     s32 status;
     s32 elapsed;
     SJ *movie;
@@ -791,7 +791,7 @@ s32 fn_12_C218(void *arg0, SJCK *args, s32 *result) {
     if (movie == 0) {
         return -1;
     }
-    status = fn_12_C2C8(arg0, movie);
+    status = MPVHDEC_DecHeader(arg0, movie);
     elapsed = movie->interface->get_num_data(movie, 1);
     *result = args->len - elapsed;
     movie->interface->destroy(movie);
@@ -880,7 +880,7 @@ static inline void mpvhdec_ConsumeUserData(MPVContext *context, SJ *stream) {
     if (bits) {
         initial <<= bits;
     }
-    fn_12_B3E0((MPVContext *)context, context->header_chunk.data,
+    mpvhdec_ReadUserData((MPVContext *)context, context->header_chunk.data,
                context->header_chunk.len);
     context->header_bit_offset = bits & 7;
     cnt = (bits - context->header_bit_offset + 7) >> 3;
@@ -891,7 +891,7 @@ static inline void mpvhdec_ConsumeUserData(MPVContext *context, SJ *stream) {
     C2C8_MPV_GoNextDelimSj(stream);
 }
 
-int fn_12_C2C8(void *handle, SJ *stream) {
+int MPVHDEC_DecHeader(void *handle, SJ *stream) {
     MPVContext *context = handle;
     SJCK initial_chunk;
     SJCK chunk;
@@ -928,13 +928,13 @@ int fn_12_C2C8(void *handle, SJ *stream) {
         }
         switch (delimiter_type) {
         case 0x40:
-            fn_12_BBC0(context, stream);
+            mpvhdec_DecSeqHeader(context, stream);
             break;
         case 8:
-            fn_12_B9E8(context, stream);
+            mpvhdec_DecGscSj(context, stream);
             break;
         case 4:
-            fn_12_B598(context, stream);
+            mpvhdec_DecPicHeader(context, stream);
             break;
         case 0x10:
             mpvhdec_ConsumeDelim(context, stream);
@@ -948,7 +948,7 @@ int fn_12_C2C8(void *handle, SJ *stream) {
 }
 
 /* MPV_GetPicUsr */
-void fn_12_CA60(MPVContext *context, void **buffer, s32 *size) {
+void MPV_GetPicUsr(MPVContext *context, void **buffer, s32 *size) {
     if (buffer != 0) {
         *buffer = context->picture_user.buffer;
     }
@@ -958,14 +958,14 @@ void fn_12_CA60(MPVContext *context, void **buffer, s32 *size) {
 }
 
 /* MPV_SetPicUsrBuf */
-void fn_12_CA84(MPVContext *context, void *buffer, s32 capacity) {
+void MPV_SetPicUsrBuf(MPVContext *context, void *buffer, s32 capacity) {
     context->picture_user.buffer = buffer;
     context->picture_user.capacity = capacity;
     context->picture_user.size = 0;
 }
 
 /* MPV_SetUsrSj */
-void fn_12_CA98(MPVContext *context, s32 index, SJ *stream, void (*callback)(void *argument, s32 index), void *argument) {
+void MPV_SetUsrSj(MPVContext *context, s32 index, SJ *stream, void (*callback)(void *argument, s32 index), void *argument) {
     MPVUserStream *user_stream = &context->user_streams[index];
     user_stream->stream = stream;
     user_stream->callback = callback;

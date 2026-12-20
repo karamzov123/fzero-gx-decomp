@@ -748,7 +748,7 @@ typedef struct fn_12_28304_2_MPVPictureInfo {
     int time_code_pictures;
 } fn_12_28304_2_MPVPictureInfo;
 
-extern s32 fn_12_C218(void *arg0, void *, s32 *result);
+extern s32 MPVHDEC_DecHeaderMem(void *arg0, void *, s32 *result);
 extern int sflib_RecordError(void *, int);
 extern int SFSET_GetCond(void *, int);
 extern void sflib_Unlock();
@@ -782,9 +782,9 @@ extern fn_12_26B18_MovieData *SFMPVF_HoldFrm(void *, int *);
 extern void fn_12_269E4(struct fn_12_269E4_Arg0 *arg0, struct fn_12_269E4_Arg1 *arg1, struct fn_12_269E4_Arg2 *arg2);
 extern void SFTIM_InitTtu(void *, s32 value);
 extern s32 fn_12_334FC(s32 a, s32 b, s32 c);
-extern void fn_12_CA84(void *decoder, void *buffer, int capacity); /* MPV_SetPicUsrBuf */
-extern void fn_12_CA60(void *decoder, void **buffer, int *size); /* MPV_GetPicUsr */
-extern int fn_12_C2C8(void *decoder, void *);
+extern void MPV_SetPicUsrBuf(void *decoder, void *buffer, int capacity); /* MPV_SetPicUsrBuf */
+extern void MPV_GetPicUsr(void *decoder, void **buffer, int *size); /* MPV_GetPicUsr */
+extern int MPVHDEC_DecHeader(void *decoder, void *);
 extern s32 MPV_GetPictureAttrs(u32 arg0, u32 arg1);
 extern u8 *mpv_find_start_code_fwd(u8 *data, s32 size, u32 mask);
 extern int SFPTS_ReadPtsQue(void *, int parameter, const unsigned char *delimiter, void *);
@@ -2062,16 +2062,16 @@ int fn_12_284F8(fn_12_284F8_2_SfdHandle *handle, SJCK *chunk, SJ *stream, int fl
     work = handle->video_work;
     decoder = work->decoder;
     picture = &work->picture_info;
-    fn_12_CA84(decoder, work->picture_buffer, work->picture_buffer_capacity);
+    MPV_SetPicUsrBuf(decoder, work->picture_buffer, work->picture_buffer_capacity);
     before = ((int)SJRBF_GetFlowCnt((void *)(SJ *)(stream), 0, 1));
-    error = fn_12_C2C8(decoder, stream);
+    error = MPVHDEC_DecHeader(decoder, stream);
     consumed = ((int)SJRBF_GetFlowCnt((void *)(SJ *)(stream), 0, 1)) - before;
     error = check_result(handle, error, consumed, 0xFF000F04);
     SFBUF_AddRtotSj( (fn_12_28CC4_SfdHandle *)(fn_12_284F8_2_SfdHandle *)(handle), handle->video_parameter, consumed);
     if (error != 0) {
         return error;
     }
-    fn_12_CA60(decoder, 0, &work->picture_buffer_size);
+    MPV_GetPicUsr(decoder, 0, &work->picture_buffer_size);
     if (MPV_GetPictureAttrs( (u32)(void *)(decoder), (u32)(fn_12_284F8_2_MPVPictureInfo *)(picture)) != 0) {
         return sflib_RecordError((void *)(fn_12_284F8_2_SfdHandle *)(handle), 0xFF000F05);
     }
@@ -3729,7 +3729,7 @@ static inline int sfmpv_SeekVhdr(fn_12_267C0_2_MovieObject *self, int *restored)
     raw_header = &cache->raw_header;
     header.data = raw_header->data;
     header.len = raw_header->size;
-    if (fn_12_C218(decoder, &header, &consumed) != 0) {
+    if (MPVHDEC_DecHeaderMem(decoder, &header, &consumed) != 0) {
         return sflib_RecordError(self, 0xff000f1b);
     }
     *restored = 1;
