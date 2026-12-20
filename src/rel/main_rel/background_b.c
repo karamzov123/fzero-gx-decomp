@@ -7,7 +7,7 @@
 #include "game/main_rel/background_types.h"
 
 /* Evaluate a keyframe curve at time t; derivative != 0 returns the slope. */
-f32 fn_1_9DDA8(s32 count, BackgroundCurveKey *keys, s32 derivative, f32 t) {
+f32 eval_background_curve(s32 count, BackgroundCurveKey *keys, s32 derivative, f32 t) {
     BackgroundCurveKey *p;
     s32 i;
     f32 a, dt, d, m0, m1, u, s, u2, u3, w, b, e;
@@ -81,7 +81,7 @@ f32 fn_1_9DDA8(s32 count, BackgroundCurveKey *keys, s32 derivative, f32 t) {
  * keys (docs/findings/gfze01-main-rel-assembly-frontier.md): static branch hints, self-XOR zeroing,
  * locked-cache constant loads through the clobbered derivative register and a dead duplicate branch
  * after the loop, none of which MWCC emits. */
-asm f32 fn_1_9DFB8(register s32 count, register const BackgroundCurveKey *keys, register s32 *cursor, register s32 derivative, register f32 t) {
+asm f32 eval_background_curve_cached(register s32 count, register const BackgroundCurveKey *keys, register s32 *cursor, register s32 derivative, register f32 t) {
     nofralloc
     subic. r7, r3, 0x2
     blt L_0009E130

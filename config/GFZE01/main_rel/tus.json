@@ -2316,8 +2316,8 @@
       ],
       "anchor_refs": [],
       "functions": [
-        "fn_1_9DDA8",
-        "fn_1_9DFB8"
+        "eval_background_curve",
+        "eval_background_curve_cached"
       ],
       "confidence": {
         "text+data": 2,

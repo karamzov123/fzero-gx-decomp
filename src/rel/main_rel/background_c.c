@@ -12,15 +12,15 @@ Obj_1_bss_6EA80_Target *lbl_1_bss_6EA80;
 void *lbl_1_bss_6EA84;
 
 f32 bg_curve_eval(f32 t, s32 count, BackgroundCurveKey *keys) {
-    return fn_1_9DDA8(count, keys, 0, t);
+    return eval_background_curve(count, keys, 0, t);
 }
 
 f32 bg_curve_eval_cursor(s32 count, const BackgroundCurveKey *keys, s32 *cursor, f32 t) {
-    return fn_1_9DFB8(count, keys, cursor, 0, t);
+    return eval_background_curve_cached(count, keys, cursor, 0, t);
 }
 
 f32 fn_1_9E194(f32 t, s32 count, BackgroundCurveKey *keys) {
-    return fn_1_9DDA8(count, keys, 1, t);
+    return eval_background_curve(count, keys, 1, t);
 }
 
 void peek_z_init(void) {
