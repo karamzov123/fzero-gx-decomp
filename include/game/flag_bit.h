@@ -7,7 +7,7 @@
  *
  * F-Zero AX (disc GFZJ8P Rev C) shows the one-bit test. Its debug modules are barely optimized, and they test pads
  * and state flags with a one-bit rlwinm, next to plain masks in the same files: fzD.sel.rel about 200 times, and in
- * fzD.title.rel the function at 90015c84, the counterpart of fn_4_D420. They compare the bit as signed, for words as
+ * fzD.title.rel the function at 90015c84, the counterpart of option_name_entry_update. They compare the bit as signed, for words as
  * well, as __rlwinm does in a probe at -O0; `(x >> n) & 1` of an unsigned word compares as unsigned there.
  *
  * REVIEW NOTE: the macro's name and its text are ours. No retail string or symbol names it, and Super Monkey Ball,

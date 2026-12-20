@@ -139,15 +139,15 @@
     55136
    ],
    "functions": [
-    "fn_4_ADF4",
-    "fn_4_B528",
-    "fn_4_BC04",
-    "fn_4_C768",
-    "fn_4_D1A8",
-    "fn_4_D420",
-    "fn_4_D760",
-    "fn_4_D848",
-    "fn_4_D878"
+    "option_name_entry_fixed_letter_task",
+    "option_name_entry_line_task",
+    "option_name_entry_main_task",
+    "option_name_entry_disp_main_task",
+    "option_name_entry_init",
+    "option_name_entry_update",
+    "option_name_entry_finish",
+    "option_name_entry_get_name",
+    "option_name_entry_request_close"
    ],
    "confidence": {
     "text+data": 1,

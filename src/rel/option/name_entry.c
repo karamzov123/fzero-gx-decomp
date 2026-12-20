@@ -294,7 +294,7 @@ Obj_4_bss_5680_Target *lbl_4_bss_5680 = NULL;
 u8 lbl_4_bss_5684;
 u8 lbl_4_bss_5685;
 
-/* fzgx:begin fn_4_ADF4 */
+/* fzgx:begin option_name_entry_fixed_letter_task */
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 struct fn_8_D630_obj {
 u8 unk_0;
@@ -308,7 +308,7 @@ u8 unk_C;
 MenuColor color;
 };
 static inline s32 fn_4_ADF4_sign(s32 x) { return x < 0 ? -1 : x > 0; }
-void fn_4_ADF4(struct fn_8_D630_obj *arg0)
+void option_name_entry_fixed_letter_task(struct fn_8_D630_obj *arg0)
 {
 struct fn_8_D630_obj *p;
 u8 name[4];
@@ -450,14 +450,14 @@ fn_1_495B0(0x80000000U);
 fn_1_4A0D8((const char *)name);
 p->unk_1--;
 }
-/* fzgx:end fn_4_ADF4 */
+/* fzgx:end option_name_entry_fixed_letter_task */
 
-/* fzgx:begin fn_4_B528 */
+/* fzgx:begin option_name_entry_line_task */
 typedef MenuColor Sig_fn_800081C8_Color;
 extern GXColor fn_800081C8(Sig_fn_800081C8_Color, Sig_fn_800081C8_Color, f32);
 #include "dol/boot_picture.h"
 
-/* One line of letters on the screen (one per character page), created in fn_4_D1A8. */
+/* One line of letters on the screen (one per character page), created in option_name_entry_init. */
 typedef struct NameEntryLine {
     u8 page;
     s8 offset_x;
@@ -480,7 +480,7 @@ static f32 name_entry_glyph_size(s32 index) {
 }
 
 /* Draws one line of the letter strip: 21 letters centred on the page's cursor. */
-void fn_4_B528(NameEntryLine *line) {
+void option_name_entry_line_task(NameEntryLine *line) {
     NameEntryPage *page;
     char *text;
     s32 target_y;
@@ -623,9 +623,9 @@ void fn_4_B528(NameEntryLine *line) {
     fn_1_4954C(10.0f);
     fn_1_4A0D8(text);
 }
-/* fzgx:end fn_4_B528 */
+/* fzgx:end option_name_entry_line_task */
 
-/* fzgx:begin fn_4_BC04 */
+/* fzgx:begin option_name_entry_main_task */
 /* Creates the letter object that flies from the strip to its place in the name. */
 static inline void name_entry_fly_letter(u8 index, const char *letter, MenuColor color) {
     struct fn_8_D630_obj *e = fn_1_45D0(__OSCurrHeap, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
@@ -641,10 +641,10 @@ static inline void name_entry_fly_letter(u8 index, const char *letter, MenuColor
     e->color = color;
     e->unk_C = index;
     fn_1_435C(lbl_4_bss_5680->unk_8);
-    fn_1_3F8C("name_entry_fixed_letter", (TaskCallback)fn_4_ADF4, e, 0xB);
+    fn_1_3F8C("name_entry_fixed_letter", (TaskCallback)option_name_entry_fixed_letter_task, e, 0xB);
 }
 
-void fn_4_BC04(void) {
+void option_name_entry_main_task(void) {
     char letter[2];
     NameEntryPage *page;
     const char *src;
@@ -874,9 +874,9 @@ void fn_4_BC04(void) {
     }
     lbl_4_bss_5685 = 0;
 }
-/* fzgx:end fn_4_BC04 */
+/* fzgx:end option_name_entry_main_task */
 
-/* fzgx:begin fn_4_C768 */
+/* fzgx:begin option_name_entry_disp_main_task */
 /* Retail builds the add colour in signed byte channels (u8 channels reschedule the loads), then copies it as one word. */
 struct NameEntryColor {
     s8 r, g, b, a;
@@ -888,7 +888,7 @@ static inline f32 name_entry_pulse_scale(u8 c) {
     }
     return (0.5 + (f32)(10 - c) / 20.0);
 }
-void fn_4_C768(void) {
+void option_name_entry_disp_main_task(void) {
     FontDrawPacket packet;
     u8 buf[3];
     f32 pulse_scale;
@@ -1132,9 +1132,9 @@ void fn_4_C768(void) {
         fn_1_133DBC((void *)1);
     }
 }
-/* fzgx:end fn_4_C768 */
+/* fzgx:end option_name_entry_disp_main_task */
 
-/* fzgx:begin fn_4_D1A8 */
+/* fzgx:begin option_name_entry_init */
 typedef union Word8 {
 u32 w;
 f32 f;
@@ -1170,7 +1170,7 @@ static inline void name_entry_add_letter(u8 index, const u8 *ch, MenuColor color
     e->name[1] = ch[1];
     e->color = color;
     e->unk_C = index;
-    fn_1_3F8C("name_entry_fixed_letter", (TaskCallback)fn_4_ADF4, e, 0xB);
+    fn_1_3F8C("name_entry_fixed_letter", (TaskCallback)option_name_entry_fixed_letter_task, e, 0xB);
 }
 
 /* Gives an empty name the default name and creates its letter objects. */
@@ -1197,7 +1197,7 @@ static void name_entry_set_default_name(void) {
     }
 }
 
-void fn_4_D1A8(u32 arg0, u32 arg1, u8 arg2) {
+void option_name_entry_init(u32 arg0, u32 arg1, u8 arg2) {
 Node *n;
 u32 i;
 
@@ -1207,7 +1207,7 @@ fn_800793D4(lbl_4_bss_5680, 0, 0x40);
 lbl_4_bss_5680->unk_4 = arg0;
 lbl_4_bss_5680->unk_8 = arg1;
 fn_1_435C(arg0);
-lbl_4_bss_5680->unk_18 = fn_1_3F8C("name_entry_main", (TaskCallback)fn_4_BC04, 0, 0xa);
+lbl_4_bss_5680->unk_18 = fn_1_3F8C("name_entry_main", (TaskCallback)option_name_entry_main_task, 0, 0xa);
 fn_1_47F74(0x8f);
 if (lbl_1_bss_960 != 1) {
 fn_1_47F74(0x9a);
@@ -1215,7 +1215,7 @@ fn_1_47F74(0x9e);
 fn_1_411A4(1);
 }
 fn_1_435C(arg1);
-lbl_4_bss_5680->unk_1C = fn_1_3F8C("name_entry_disp_main", (TaskCallback)fn_4_C768, 0, 0xa);
+lbl_4_bss_5680->unk_1C = fn_1_3F8C("name_entry_disp_main", (TaskCallback)option_name_entry_disp_main_task, 0, 0xa);
 #if VERSION == VERSION_PAL
 lbl_4_bss_5680->unk_3C = (u32)name_entry_pages[lbl_801A66B4];
 lbl_4_bss_5680->unk_3B = name_entry_page_counts[lbl_801A66B4];
@@ -1251,7 +1251,7 @@ n->unk_4 = 0x54;
 n->unk_8.f = name_entry_glyph_size(1);
 break;
 }
-fn_1_3F8C("name_entry_line", (TaskCallback)fn_4_B528, n, 0xb);
+fn_1_3F8C("name_entry_line", (TaskCallback)option_name_entry_line_task, n, 0xb);
 i++;
 }
 lbl_4_bss_5680->unk_C = arg2;
@@ -1266,10 +1266,10 @@ sound_se_play(0xa9100000U);
 lbl_4_bss_5684 = 0;
 lbl_4_bss_5685 = 0;
 }
-/* fzgx:end fn_4_D1A8 */
+/* fzgx:end option_name_entry_init */
 
-/* fzgx:begin fn_4_D420 */
-s32 fn_4_D420(void) {
+/* fzgx:begin option_name_entry_update */
+s32 option_name_entry_update(void) {
     s32 bit;
     s32 res;
     u32 i;
@@ -1309,11 +1309,11 @@ s32 fn_4_D420(void) {
     }
     return res;
 }
-/* fzgx:end fn_4_D420 */
+/* fzgx:end option_name_entry_update */
 
-/* fzgx:begin fn_4_D760 */
+/* fzgx:begin option_name_entry_finish */
 // Initialize the option name-entry state and dispatch the next menu resources.
-void fn_4_D760(void) {
+void option_name_entry_finish(void) {
     lbl_4_bss_5684 = 1;
     fn_1_435C(lbl_4_bss_5680->unk_4);
     fn_1_426C(lbl_4_bss_5680->unk_18);
@@ -1333,17 +1333,17 @@ void fn_4_D760(void) {
     fn_1_46B4(__OSCurrHeap, lbl_4_bss_5680, "name_entry.c", VERSION_SELECT(1378, 1482, 1376));
     lbl_4_bss_5680 = 0;
 }
-/* fzgx:end fn_4_D760 */
+/* fzgx:end option_name_entry_finish */
 
-/* fzgx:begin fn_4_D848 */
+/* fzgx:begin option_name_entry_get_name */
 // Copies the name-entry data into the active name-entry buffer.
-void fn_4_D848(u32 arg0) {
+void option_name_entry_get_name(u32 arg0) {
     strcpy((char *)arg0, (const char *)lbl_4_bss_5680->name);
 }
-/* fzgx:end fn_4_D848 */
+/* fzgx:end option_name_entry_get_name */
 
-/* fzgx:begin fn_4_D878 */
-void fn_4_D878(void) {
+/* fzgx:begin option_name_entry_request_close */
+void option_name_entry_request_close(void) {
     lbl_4_bss_5685 = 1;
 }
-/* fzgx:end fn_4_D878 */
+/* fzgx:end option_name_entry_request_close */

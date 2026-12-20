@@ -386,11 +386,11 @@ void option_b_init(void);
 void option_b_finish(void);
 u32 option_b_update(void);
 void option_b_draw(void);
-void fn_4_D1A8(u32 arg0, u32 arg1, u8 arg2);
-s32 fn_4_D420(void);
-void fn_4_D760(void);
-void fn_4_D848(u8 *arg0);
-void fn_4_D878(void);
+void option_name_entry_init(u32 arg0, u32 arg1, u8 arg2);
+s32 option_name_entry_update(void);
+void option_name_entry_finish(void);
+void option_name_entry_get_name(u8 *arg0);
+void option_name_entry_request_close(void);
 /* .bss, in address order. Zero-initialized definitions keep their source order. */
 u16 lbl_4_bss_0 = 0;
 u8 lbl_4_bss_2 = 0;
@@ -4858,21 +4858,21 @@ void fn_4_8E38(void) {
         break;
     case 3:
         if (fn_1_B7E98(0) == 0) {
-            fn_4_D760();
+            option_name_entry_finish();
             lbl_4_bss_288 = 0x78;
             lbl_4_bss_285 = 0x62;
             break;
         }
-        if (fn_4_D420() != 0) {
+        if (option_name_entry_update() != 0) {
             option_card_yes_no_input(&lbl_4_bss_291);
             if (((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) || ((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1)) {
                 if (lbl_4_bss_291 == 0) {
                     sound_se_play(0xA9011100);
-                    fn_4_D848(lbl_4_bss_294);
-                    fn_4_D760();
+                    option_name_entry_get_name(lbl_4_bss_294);
+                    option_name_entry_finish();
                     lbl_4_bss_285 = 4;
                 } else {
-                    fn_4_D878();
+                    option_name_entry_request_close();
                 }
             }
             fn_1_4FD64();
@@ -4924,7 +4924,7 @@ void fn_4_8E38(void) {
         }
         break;
     case 0x5F:
-        fn_4_D1A8(lbl_4_bss_4, lbl_4_bss_8, lbl_1_bss_8B3A0.port);
+        option_name_entry_init(lbl_4_bss_4, lbl_4_bss_8, lbl_1_bss_8B3A0.port);
         lbl_4_bss_285 = 3;
         break;
     case 0x60:
@@ -5086,11 +5086,11 @@ void fn_4_9C14(void) {
     }
     if (lbl_4_bss_5619 != 0) {
         lbl_4_bss_5619 = 0;
-        fn_4_D1A8(lbl_4_bss_4, lbl_4_bss_8, lbl_1_bss_8B3A0.port);
+        option_name_entry_init(lbl_4_bss_4, lbl_4_bss_8, lbl_1_bss_8B3A0.port);
     }
     if (lbl_4_bss_561B != 0) {
         if (fn_1_B7E98(0) == 0) {
-            fn_4_D760();
+            option_name_entry_finish();
             lbl_4_bss_E = 0;
             lbl_4_bss_10 = lbl_4_bss_B8;
             lbl_4_bss_294[0] = 0;
@@ -5098,16 +5098,16 @@ void fn_4_9C14(void) {
             fn_1_4A00(0, 15, lbl_4_bss_8);
             return;
         }
-        if (fn_4_D420() != 0) {
+        if (option_name_entry_update() != 0) {
             option_card_yes_no_input(&lbl_4_bss_291);
             if (((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) || ((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1)) {
                 if (lbl_4_bss_291 == 0) {
                     sound_se_play(0xA9011100);
-                    fn_4_D848(lbl_4_bss_294);
-                    fn_4_D760();
+                    option_name_entry_get_name(lbl_4_bss_294);
+                    option_name_entry_finish();
                     lbl_4_bss_561B = 0;
                 } else {
-                    fn_4_D878();
+                    option_name_entry_request_close();
                 }
             }
             fn_1_4FD64();
