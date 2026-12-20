@@ -14763,12 +14763,12 @@
     ],
     "split_next_for": {
       "GFZJ01": {
-        ".text": "fn_4_AB30",
+        ".text": "option_b_init",
         ".rodata": "lbl_4_rodata_410",
         ".data": "lbl_4_data_2F00"
       },
       "GFZP01": {
-        ".text": "fn_4_AB30",
+        ".text": "option_b_init",
         ".rodata": "lbl_4_rodata_410",
         ".data": "lbl_4_data_2F00",
         ".bss": "lbl_4_bss_5628"
@@ -14824,16 +14824,16 @@
     "module": "option",
     "source": "rel/option/option_b.c",
     "symbols": [
-      "fn_4_AB30",
-      "fn_4_AB90",
-      "fn_4_ABB0",
-      "fn_4_AC58",
-      "fn_4_ACF0",
-      "fn_4_AD44",
-      "fn_4_AD78",
-      "fn_4_ADAC",
-      "fn_4_ADB0",
-      "fn_4_ADF0"
+      "option_b_init",
+      "option_b_finish",
+      "option_b_update",
+      "option_b_draw",
+      "option_b_state0_update",
+      "option_b_state0_draw",
+      "option_b_state1_update",
+      "option_b_state1_draw",
+      "option_b_state2_update",
+      "option_b_state2_draw"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -14841,7 +14841,7 @@
     "split_resize_for": {
       "GFZJ01": {
         ".text": [
-          "fn_4_AC58"
+          "option_b_draw"
         ]
       }
     },

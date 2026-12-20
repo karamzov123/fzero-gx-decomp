@@ -382,10 +382,10 @@ void rgn_fn_1_A08(s32 language);
 #endif
 
 /* name_entry.c (the next translation unit of the module) */
-void fn_4_AB30(void);
-void fn_4_AB90(void);
-u32 fn_4_ABB0(void);
-void fn_4_AC58(void);
+void option_b_init(void);
+void option_b_finish(void);
+u32 option_b_update(void);
+void option_b_draw(void);
 void fn_4_D1A8(u32 arg0, u32 arg1, u8 arg2);
 s32 fn_4_D420(void);
 void fn_4_D760(void);
@@ -4606,10 +4606,10 @@ void fn_4_898C(void) {
 }
 
 void fn_4_89E4(void) {
-    fn_4_AB30();
+    option_b_init();
     lbl_4_bss_10 = 0;
     fn_1_435C(lbl_4_bss_8);
-    lbl_4_bss_0 = fn_1_3F8C((u32)"OptionGhostDisp", (u32)fn_4_AC58, 0, 5);
+    lbl_4_bss_0 = fn_1_3F8C((u32)"OptionGhostDisp", (u32)option_b_draw, 0, 5);
     fn_1_4A00(1, 15, lbl_4_bss_8);
 }
 
@@ -4626,7 +4626,7 @@ void fn_4_8A54(void) {
             lbl_4_bss_10 = 0;
         }
     } else {
-        value = fn_4_ABB0();
+        value = option_b_update();
         lbl_4_bss_10 = value;
         if (value != 0) {
             fn_1_4A00(0, 15, lbl_4_bss_8);
@@ -4637,7 +4637,7 @@ void fn_4_8A54(void) {
 // Completes the pending option callback and clears its handle.
 
 void fn_4_8AE0(void) {
-    fn_4_AB90();
+    option_b_finish();
 
     if (lbl_4_bss_0 != 0) {
         fn_1_435C(lbl_4_bss_8);

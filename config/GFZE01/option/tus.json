@@ -109,16 +109,16 @@
     22144
    ],
    "functions": [
-    "fn_4_AB30",
-    "fn_4_AB90",
-    "fn_4_ABB0",
-    "fn_4_AC58",
-    "fn_4_ACF0",
-    "fn_4_AD44",
-    "fn_4_AD78",
-    "fn_4_ADAC",
-    "fn_4_ADB0",
-    "fn_4_ADF0"
+    "option_b_init",
+    "option_b_finish",
+    "option_b_update",
+    "option_b_draw",
+    "option_b_state0_update",
+    "option_b_state0_draw",
+    "option_b_state1_update",
+    "option_b_state1_draw",
+    "option_b_state2_update",
+    "option_b_state2_draw"
    ],
    "notes": [
     "Separate retail TU owning .data 0x2F00..0x2F78 and .bss 0x5628..0x5680"
