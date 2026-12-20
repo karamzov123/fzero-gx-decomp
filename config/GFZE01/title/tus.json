@@ -168,15 +168,15 @@
    ],
    "anchor_refs": [],
    "functions": [
-    "fn_8_CF58",
-    "fn_8_CF60",
-    "fn_8_CF68",
-    "fn_8_CF70",
-    "fn_8_CF94",
-    "fn_8_D020",
-    "fn_8_D024",
-    "fn_8_D034",
-    "fn_8_D5F4"
+    "title_operation_task_a8_cb",
+    "title_operation_task_cc_cb",
+    "title_operation_task_c4_cb",
+    "title_operation_task_ac_cb",
+    "title_operation_setup_task",
+    "title_operation_task_noop",
+    "title_operation_init",
+    "title_operation_update",
+    "title_operation_cleanup"
    ],
    "confidence": {
     "text+data": 9,

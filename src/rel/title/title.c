@@ -172,9 +172,9 @@ extern void fn_8_6A50(void);
 extern void fn_8_6A70(void);
 extern void fn_8_6C50(void);
 extern void OperationCardDisp(void);
-extern void fn_8_D024(void);
-extern void fn_8_D034(void);
-extern void fn_8_D5F4(void);
+extern void title_operation_init(void);
+extern void title_operation_update(void);
+extern void title_operation_cleanup(void);
 extern u32 title_name_entry_init(void *, void *, u32);
 extern s32 title_name_entry_update(void);
 extern void title_name_entry_cleanup(void);
@@ -6076,7 +6076,7 @@ void fn_8_5514(void) {
 void fn_8_55CC(void) {
     if (lbl_8_bss_23D == 0) {
         lbl_8_bss_242 = 0;
-        fn_8_D024();
+        title_operation_init();
     }
 }
 
@@ -6098,12 +6098,12 @@ void fn_8_5608(void) {
     }
     draw_copyright();
     draw_press_start();
-    fn_8_D034();
+    title_operation_update();
 }
 
 void fn_8_5810(void) {
     if (lbl_8_bss_23D == 0) {
-        fn_8_D5F4();
+        title_operation_cleanup();
     }
 }
 

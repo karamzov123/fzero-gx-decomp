@@ -6,7 +6,7 @@
 
 typedef struct { u8 r, g, b, a; } Color8;
 
-/* The work object fn_8_CF94 sets up. */
+/* The work object title_operation_setup_task sets up. */
 typedef struct ScreenTask {
     u32 flags;
     u8 pad_4[0xA4];
@@ -53,28 +53,28 @@ s32 lbl_8_bss_544 = 0;
 s32 lbl_8_bss_548 = 0;
 s32 lbl_8_bss_54C = 0;
 
-int fn_8_CF58(void) {
+int title_operation_task_a8_cb(void) {
     return 0;
 }
 
-int fn_8_CF60(void) {
+int title_operation_task_cc_cb(void) {
     return 0;
 }
 
-int fn_8_CF68(void) {
+int title_operation_task_c4_cb(void) {
     return 2;
 }
 
-s32 fn_8_CF70(void) {
+s32 title_operation_task_ac_cb(void) {
     fn_1_D0790();
     return 0;
 }
 
-void fn_8_CF94(ScreenTask *task) {
-    task->handler_A8 = (u32)fn_8_CF58;
-    task->handler_C4 = (u32)fn_8_CF68;
-    task->handler_CC = (u32)fn_8_CF60;
-    task->handler_AC = (u32)fn_8_CF70;
+void title_operation_setup_task(ScreenTask *task) {
+    task->handler_A8 = (u32)title_operation_task_a8_cb;
+    task->handler_C4 = (u32)title_operation_task_c4_cb;
+    task->handler_CC = (u32)title_operation_task_cc_cb;
+    task->handler_AC = (u32)title_operation_task_ac_cb;
     task->flags = task->flags | 513;
     task->flags = (task->flags | 0x200000) | 256;
     task->flags = task->flags | 32768;
@@ -82,14 +82,14 @@ void fn_8_CF94(ScreenTask *task) {
     fn_1_5370(1, 0);
 }
 
-void fn_8_D020(void) {
+void title_operation_task_noop(void) {
 }
 
-void fn_8_D024(void) {
+void title_operation_init(void) {
     lbl_8_bss_544 = 4;
 }
 
-void fn_8_D034(void) {
+void title_operation_update(void) {
     const char *msgs[6] = {
         "By inputting data with the Paddle lever, view\nchange button and/or start button during the\nran"    "king display, you can sort by best laps,\nmaximum speed and machine type ranking. ",
         "GER", "FRA", "SPA", "ITA",
@@ -111,8 +111,8 @@ void fn_8_D034(void) {
         fn_1_3EF8C(6);
         fn_1_3ED8C(0, 3, 1, lbl_8_data_A0C0, 10, 10, 0);
         fn_1_3EB78(0, 0, 0, 0);
-        fn_1_3EFF0((u32)fn_8_CF94, 1);
-        fn_1_3F02C((u32)fn_8_D020);
+        fn_1_3EFF0((u32)title_operation_setup_task, 1);
+        fn_1_3F02C((u32)title_operation_task_noop);
         fn_1_3EF08(0);
         fn_1_14A1AC(lbl_1_bss_8E51D);
         fn_1_14BC40();
@@ -181,7 +181,7 @@ void fn_8_D034(void) {
     }
 }
 
-void fn_8_D5F4(void) {
+void title_operation_cleanup(void) {
     fn_1_48140(149);
     fn_1_48140(152);
     fn_1_48140(151);
