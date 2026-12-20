@@ -65,7 +65,7 @@ extern GXColor color_picker_get_color(void);
 extern void color_picker_reset_blend(void);
 extern void color_picker_draw(s16);
 extern void fn_3_BF1C(void);
-extern void fn_3_14778(u16, u16, u8, u32);
+extern void emblem_canvas_init(u16, u16, u8, u32);
 
 void emblem_maker_calc(void);
 void emblem_maker_disp(void);
@@ -186,7 +186,7 @@ void fn_3_130C8(void) {
     lbl_3_bss_A1778 = 0;
     lbl_3_bss_A1798 = 0;
     lbl_3_bss_A179C = 0;
-    fn_3_14778(0x40, 0x40, 0x10, 5);
+    emblem_canvas_init(0x40, 0x40, 0x10, 5);
     fn_3_1857C();
     fn_3_1552C();
     color_picker_init();

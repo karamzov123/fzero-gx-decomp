@@ -51,7 +51,7 @@ extern void debug_draw_begin(void);
 extern void debug_draw_rect_fill(s16, s16, s16, s16, GXColor);
 extern void debug_draw_end(void);
 extern void fn_1_4E0F4(void);
-extern void fn_3_14794(u8 *canvas, s16 x, s16 y, GXColor color);
+extern void emblem_canvas_set_pixel(u8 *canvas, s16 x, s16 y, GXColor color);
 void fn_3_1683C(const FontDrawPacket *packet, FontVertex *vertices);
 void fn_3_169B8(void);
 void fn_3_16E14(s16, s16);
@@ -605,11 +605,11 @@ void fn_3_16FD0(u8 *canvas) {
     u32 i;
 
     for (i = 0; i < 64; i++) {
-        fn_3_14794(canvas, i, 0, clear);
-        fn_3_14794(canvas, i, 63, clear);
+        emblem_canvas_set_pixel(canvas, i, 0, clear);
+        emblem_canvas_set_pixel(canvas, i, 63, clear);
     }
     for (i = 0; i < 64; i++) {
-        fn_3_14794(canvas, 0, i, clear);
-        fn_3_14794(canvas, 63, i, clear);
+        emblem_canvas_set_pixel(canvas, 0, i, clear);
+        emblem_canvas_set_pixel(canvas, 63, i, clear);
     }
 }

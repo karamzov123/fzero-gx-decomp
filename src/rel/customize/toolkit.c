@@ -76,12 +76,12 @@ extern u8 fn_3_1441C(void);
 extern u8 fn_3_1443C(void);
 extern void fn_3_1445C(void);
 extern void fn_3_146BC(s16 time);
-extern void fn_3_146C0(u8 *canvas, s16 x, s16 y, s16 n, GXColor color);
-extern void fn_3_14794(u8 *canvas, s16 x, s16 y, GXColor color);
-extern GXColor fn_3_149AC(u8 *canvas, s16 x, s16 y);
-extern void fn_3_14E18(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1);
-extern void fn_3_15240(u8 *canvas, s16 x0, s16 y0, u16 n, s16 x1, s16 y1);
-extern void fn_3_152BC(u8 *canvas, s16 y0, s16 x0, s16 y1, s16 x1, GXColor color);
+extern void emblem_canvas_draw_hline_clipped(u8 *canvas, s16 x, s16 y, s16 n, GXColor color);
+extern void emblem_canvas_set_pixel(u8 *canvas, s16 x, s16 y, GXColor color);
+extern GXColor emblem_canvas_get_pixel(u8 *canvas, s16 x, s16 y);
+extern void emblem_canvas_swap_pixels(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1);
+extern void emblem_canvas_swap_hline(u8 *canvas, s16 x0, s16 y0, u16 n, s16 x1, s16 y1);
+extern void emblem_canvas_fill_rect(u8 *canvas, s16 y0, s16 x0, s16 y1, s16 x1, GXColor color);
 extern void fn_3_1560C(void);
 extern void fn_3_15620(void);
 extern void fn_3_156A8(void);
@@ -716,7 +716,7 @@ void fn_3_19F40(EmblemEditor *editor) {
 }
 
 GXColor fn_3_19F7C(u8 *canvas, s16 x, s16 y) {
-    return fn_3_149AC(canvas, x, y);
+    return emblem_canvas_get_pixel(canvas, x, y);
 }
 
 /* 3: line */
@@ -850,7 +850,7 @@ void fn_3_1A488(EmblemEditor *editor) {
         sound_se_play(0xA9150400);
         TOOLKIT.mode = 0x40000000;
         TOOLKIT.tool = 0;
-        fn_3_152BC(fn_3_1401C(), 0, 0, 64, 64, clear);
+        emblem_canvas_fill_rect(fn_3_1401C(), 0, 0, 64, 64, clear);
         TOOLKIT.yes = 0;
         fn_3_1445C();
     }
@@ -975,7 +975,7 @@ void fn_3_1AB34(u8 *canvas, s16 x, s16 y, GXColor color) {
     half = size;
     half /= 2;
     for (i = -half; i <= half; i++) {
-        fn_3_146C0(canvas, x - half, y + i, size, color);
+        emblem_canvas_draw_hline_clipped(canvas, x - half, y + i, size, color);
     }
 }
 
@@ -1024,7 +1024,7 @@ void fn_3_1ADA4(u8 *canvas, s16 left, s16 top, s16 right, s16 bottom) {
 
     half = (bottom - top) / 2;
     for (i = 0; i < half; i++) {
-        fn_3_15240(canvas, left, top + i, right - left, left, bottom - i - 1);
+        emblem_canvas_swap_hline(canvas, left, top + i, right - left, left, bottom - i - 1);
     }
 }
 
@@ -1037,7 +1037,7 @@ void fn_3_1AE40(u8 *canvas, s16 left, s16 top, s16 right, s16 bottom) {
     half = (right - left) / 2;
     for (y = top; y < bottom; y++) {
         for (x = left; x < half; x++) {
-            fn_3_14E18(canvas, x, y, right - left - x - 1, y);
+            emblem_canvas_swap_pixels(canvas, x, y, right - left - x - 1, y);
         }
     }
 }
@@ -1055,7 +1055,7 @@ static inline void canvas_copy(u8 *dst, s16 left, s16 top, s16 right, s16 bottom
     if (dst) {
         for (y = 0; y < height; y++) {
             for (x = 0; x < width; x++) {
-                fn_3_14794(dst, x, y, fn_3_149AC(src, x, y));
+                emblem_canvas_set_pixel(dst, x, y, emblem_canvas_get_pixel(src, x, y));
             }
         }
     }
@@ -1068,7 +1068,7 @@ void fn_3_1AEE4(u8 *canvas, s16 left, s16 top, s16 right, s16 bottom) {
 
     for (y = top; y < bottom; y++) {
         for (x = left; x < right; x++) {
-            fn_3_14794(lbl_3_bss_A2454, y, bottom - 1 - x, fn_3_149AC(canvas, x, y));
+            emblem_canvas_set_pixel(lbl_3_bss_A2454, y, bottom - 1 - x, emblem_canvas_get_pixel(canvas, x, y));
         }
     }
     canvas_copy(canvas, left, top, right, bottom, lbl_3_bss_A2454);
@@ -1081,7 +1081,7 @@ void fn_3_1B008(u8 *canvas, s16 left, s16 top, s16 right, s16 bottom) {
 
     for (y = top; y < bottom; y++) {
         for (x = left; x < right; x++) {
-            fn_3_14794(lbl_3_bss_A2454, right - 1 - y, x, fn_3_149AC(canvas, x, y));
+            emblem_canvas_set_pixel(lbl_3_bss_A2454, right - 1 - y, x, emblem_canvas_get_pixel(canvas, x, y));
         }
     }
     canvas_copy(canvas, left, top, right, bottom, lbl_3_bss_A2454);
@@ -1100,7 +1100,7 @@ void fn_3_1B130(u8 *canvas, s16 x, s16 y, GXColor color) {
     s16 head = 0;
     s16 tail = 1;
 
-    target = fn_3_149AC(canvas, x, y);
+    target = emblem_canvas_get_pixel(canvas, x, y);
     fn_80008BEC(queue_x, 0xFF, sizeof(queue_x));
     fn_80008BEC(queue_y, 0xFF, sizeof(queue_y));
     queue_x[0] = x;
@@ -1112,7 +1112,7 @@ void fn_3_1B130(u8 *canvas, s16 x, s16 y, GXColor color) {
 
     while (head != tail) {
         for (x = queue_x[head]; x >= 0; x--) {
-            pixel = fn_3_149AC(canvas, x, queue_y[head]);
+            pixel = emblem_canvas_get_pixel(canvas, x, queue_y[head]);
             if (!SAME_COLOR(pixel, target)) {
                 left = x + 1;
                 break;
@@ -1122,7 +1122,7 @@ void fn_3_1B130(u8 *canvas, s16 x, s16 y, GXColor color) {
             left = 1;
         }
         for (x = queue_x[head] + 1; x < 63; x++) {
-            pixel = fn_3_149AC(canvas, x, queue_y[head]);
+            pixel = emblem_canvas_get_pixel(canvas, x, queue_y[head]);
             if (!SAME_COLOR(pixel, target)) {
                 right = x;
                 break;
@@ -1131,13 +1131,13 @@ void fn_3_1B130(u8 *canvas, s16 x, s16 y, GXColor color) {
         if (x == 63) {
             right = 63;
         }
-        fn_3_146C0(canvas, left, queue_y[head], right - left, color);
+        emblem_canvas_draw_hline_clipped(canvas, left, queue_y[head], right - left, color);
 
         for (x = left; x < right; x++) {
             if (queue_y[head] - 1 < 1) {
                 break;
             }
-            pixel = fn_3_149AC(canvas, x, queue_y[head] - 1);
+            pixel = emblem_canvas_get_pixel(canvas, x, queue_y[head] - 1);
             if (SAME_COLOR(pixel, target)) {
                 queue_x[tail] = x;
                 queue_y[tail] = queue_y[head] - 1;
@@ -1148,7 +1148,7 @@ void fn_3_1B130(u8 *canvas, s16 x, s16 y, GXColor color) {
             if (queue_y[head] + 1 >= 63) {
                 break;
             }
-            pixel = fn_3_149AC(canvas, x, queue_y[head] + 1);
+            pixel = emblem_canvas_get_pixel(canvas, x, queue_y[head] + 1);
             if (SAME_COLOR(pixel, target)) {
                 queue_x[tail] = x;
                 queue_y[tail] = queue_y[head] + 1;

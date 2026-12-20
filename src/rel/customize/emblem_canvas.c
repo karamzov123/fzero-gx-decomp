@@ -3,9 +3,9 @@
 #include "dolphin/gx/GXStruct.h"
 #include "ppc_intrinsics.h"
 
-void fn_3_14BBC(u8 *canvas, s16 x, s16 y, s16 n, GXColor color);
-GXColor fn_3_149AC(u8 *canvas, s16 x, s16 y);
-void fn_3_14E18(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1);
+void emblem_canvas_draw_hline(u8 *canvas, s16 x, s16 y, s16 n, GXColor color);
+GXColor emblem_canvas_get_pixel(u8 *canvas, s16 x, s16 y);
+void emblem_canvas_swap_pixels(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1);
 
 /* canvas state: file-scope objects of this TU (width, height, a flag byte, texture format) */
 u16 lbl_3_bss_A23D8;
@@ -13,8 +13,8 @@ u16 lbl_3_bss_A23DA;
 u8 lbl_3_bss_A23DC;
 u32 lbl_3_bss_A23E0;
 
-/* fn_3_14BBC clipped to the canvas without its border */
-void fn_3_146C0(u8 *canvas, s16 x, s16 y, s16 n, GXColor color) {
+/* emblem_canvas_draw_hline clipped to the canvas without its border */
+void emblem_canvas_draw_hline_clipped(u8 *canvas, s16 x, s16 y, s16 n, GXColor color) {
     if (x <= 0) {
         if (x + n <= 0) {
             return;
@@ -29,10 +29,10 @@ void fn_3_146C0(u8 *canvas, s16 x, s16 y, s16 n, GXColor color) {
     if (y <= 0 || y >= lbl_3_bss_A23DA - 1) {
         return;
     }
-    fn_3_14BBC(canvas, x, y, n, color);
+    emblem_canvas_draw_hline(canvas, x, y, n, color);
 }
 
-void fn_3_14778(u16 width, u16 height, u8 arg2, u32 format) {
+void emblem_canvas_init(u16 width, u16 height, u8 arg2, u32 format) {
     lbl_3_bss_A23D8 = width;
     lbl_3_bss_A23DA = height;
     lbl_3_bss_A23DC = arg2;
@@ -49,7 +49,7 @@ void fn_3_14778(u16 width, u16 height, u8 arg2, u32 format) {
 /* writes a colour into the canvas pixel at (x, y); lbl_3_bss_A23D8 holds the canvas width and lbl_3_bss_A23E0 its
  * texture format (4 RGB565, 5 RGB5A3), pixels in 4 x 4 tiles of 16-bit texels.
  * The local order and the two-byte texel buffer follow F-Zero AX (GFZJ8P Rev C, customize module, 0x90009640). */
-void fn_3_14794(u8 *canvas, s16 x, s16 y, GXColor color) {
+void emblem_canvas_set_pixel(u8 *canvas, s16 x, s16 y, GXColor color) {
     s16 offset;
     s16 blk;
     s16 bw;
@@ -91,7 +91,7 @@ void fn_3_14794(u8 *canvas, s16 x, s16 y, GXColor color) {
 
 /* reads one texel of the canvas (4 x 4 tiles) as an RGBA8 colour.
  * F-Zero AX (GFZJ8P Rev C, customize module, 0x900099AC) also sets the offset inside the first subscript. */
-GXColor fn_3_149AC(u8 *canvas, s16 x, s16 y) {
+GXColor emblem_canvas_get_pixel(u8 *canvas, s16 x, s16 y) {
     u16 pix;
     GXColor color;
     s16 tileX;
@@ -148,42 +148,42 @@ GXColor fn_3_149AC(u8 *canvas, s16 x, s16 y) {
 }
 
 /* writes a colour into n canvas pixels from (x, y) along the row */
-void fn_3_14BBC(u8 *canvas, s16 x, s16 y, s16 n, GXColor color) {
+void emblem_canvas_draw_hline(u8 *canvas, s16 x, s16 y, s16 n, GXColor color) {
     s16 i;
 
     for (i = 0; i < n; i++) {
-        fn_3_14794(canvas, x + i, y, color);
+        emblem_canvas_set_pixel(canvas, x + i, y, color);
     }
 }
 
 /* swaps the canvas pixels at (x0, y0) and (x1, y1) */
-void fn_3_14E18(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1) {
+void emblem_canvas_swap_pixels(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1) {
     GXColor c1;
     GXColor c0;
 
-    c0 = fn_3_149AC(canvas, x0, y0);
-    c1 = fn_3_149AC(canvas, x1, y1);
-    fn_3_14794(canvas, x0, y0, c1);
-    fn_3_14794(canvas, x1, y1, c0);
+    c0 = emblem_canvas_get_pixel(canvas, x0, y0);
+    c1 = emblem_canvas_get_pixel(canvas, x1, y1);
+    emblem_canvas_set_pixel(canvas, x0, y0, c1);
+    emblem_canvas_set_pixel(canvas, x1, y1, c0);
 }
 
 /* swaps n pixels of a row from (x0, y0) with those from (x1, y1) */
-void fn_3_15240(u8 *canvas, s16 x0, s16 y0, u16 n, s16 x1, s16 y1) {
+void emblem_canvas_swap_hline(u8 *canvas, s16 x0, s16 y0, u16 n, s16 x1, s16 y1) {
     s16 i;
 
     for (i = 0; i < n; i++) {
-        fn_3_14E18(canvas, x0 + i, y0, x1 + i, y1);
+        emblem_canvas_swap_pixels(canvas, x0 + i, y0, x1 + i, y1);
     }
 }
 
 /* fills the canvas pixels x0 <= x < x1, y0 <= y < y1 with a colour, column by column */
-void fn_3_152BC(u8 *canvas, s16 y0, s16 x0, s16 y1, s16 x1, GXColor color) {
+void emblem_canvas_fill_rect(u8 *canvas, s16 y0, s16 x0, s16 y1, s16 x1, GXColor color) {
     s16 x;
     s16 y;
 
     for (x = x0; x < x1; x++) {
         for (y = y0; y < y1; y++) {
-            fn_3_14794(canvas, x, y, color);
+            emblem_canvas_set_pixel(canvas, x, y, color);
         }
     }
 }

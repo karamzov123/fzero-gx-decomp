@@ -281,14 +281,14 @@
    ],
    "anchor_refs": [],
    "functions": [
-    "fn_3_146C0",
-    "fn_3_14778",
-    "fn_3_14794",
-    "fn_3_149AC",
-    "fn_3_14BBC",
-    "fn_3_14E18",
-    "fn_3_15240",
-    "fn_3_152BC"
+    "emblem_canvas_draw_hline_clipped",
+    "emblem_canvas_init",
+    "emblem_canvas_set_pixel",
+    "emblem_canvas_get_pixel",
+    "emblem_canvas_draw_hline",
+    "emblem_canvas_swap_pixels",
+    "emblem_canvas_swap_hline",
+    "emblem_canvas_fill_rect"
    ],
    "confidence": {
     "text+data": 0,
