@@ -12997,13 +12997,13 @@
     "module": "movie_module",
     "source": "rel/movie_module/mps_lib.c",
     "symbols": [
-      "fn_12_6A90",
-      "fn_12_6B28",
-      "fn_12_6C78",
-      "fn_12_6CA8",
-      "fn_12_6D5C",
-      "fn_12_6DE8",
-      "fn_12_6ECC"
+      "mps_free_handle",
+      "mps_alloc_handle",
+      "mps_check_handle_invalid",
+      "mps_set_error_callback",
+      "mps_set_error",
+      "mps_shutdown",
+      "mps_init"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",

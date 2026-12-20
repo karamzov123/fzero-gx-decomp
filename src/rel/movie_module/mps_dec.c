@@ -35,8 +35,8 @@ struct fn_12_5810_Arg0 {
     u32 unk_1C;
 };
 extern s32 fn_12_670C(const u8 *data);
-extern s32 fn_12_6C78(u32 arg0);
-extern int fn_12_6D5C(int, int);
+extern s32 mps_check_handle_invalid(u32 arg0);
+extern int mps_set_error(int, int);
 extern void mps_parse_pack_header(movie_bitstream_out *out, const u8 *data, u32 *kind);
 extern void mps_parse_system_header(void *, const void *, int *);
 extern void mps_parse_packet_header();
@@ -390,8 +390,8 @@ int mps_decode_stream(MovieModule *movie, const u8 *data, int size, int *offset,
 
     *offset = 0;
     *flags = 0;
-    if (fn_12_6C78( (u32)(MovieModule *)(movie))) {
-        return fn_12_6D5C(0, 0xff020301);
+    if (mps_check_handle_invalid( (u32)(MovieModule *)(movie))) {
+        return mps_set_error(0, 0xff020301);
     }
 
     while (size >= 4) {

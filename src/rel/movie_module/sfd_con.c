@@ -167,12 +167,12 @@ static void sfd_GetMuxRate(u8 *data, int size, int *mux_rate) {
     int consumed;
     int header_flags;
 
-    decoder = fn_12_6B28();
+    decoder = mps_alloc_handle();
     if (decoder != 0) {
         mps_decode_stream(decoder, data, size, &consumed, &header_flags);
         if ((header_flags & MPS_DELIM_PACK) != 0) {
             MPS_GetValuesAt14(decoder, &pack);
-            fn_12_6A90(decoder);
+            mps_free_handle(decoder);
             *mux_rate = pack.mux_rate;
         }
     }
@@ -281,13 +281,13 @@ static u8 *sfd_GetPayload(u8 *packet, u8 *end) {
     int header_flags;
     int rest;
 
-    decoder = fn_12_6B28();
+    decoder = mps_alloc_handle();
     if (decoder == 0) {
         rest = end - packet;
         return packet + (rest > 6 ? 6 : rest);
     }
     mps_decode_stream(decoder, packet, end - packet, &consumed, &header_flags);
-    fn_12_6A90(decoder);
+    mps_free_handle(decoder);
     return packet + consumed;
 }
 

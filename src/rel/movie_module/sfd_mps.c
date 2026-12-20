@@ -113,7 +113,7 @@ int SFMPS_Init(SfdHandle *handle) {
         for (;;) {
         }
     }
-    if (fn_12_6ECC(32, &lbl_12_bss_7E8C) != 0) {
+    if (mps_init(32, &lbl_12_bss_7E8C) != 0) {
         return sflib_RecordError(0, 0xFF000D01);
     }
     lbl_12_bss_7E88 = 0;
@@ -121,7 +121,7 @@ int SFMPS_Init(SfdHandle *handle) {
 }
 
 int SFMPS_Finish(SfdHandle *handle) {
-    fn_12_6DE8();
+    mps_shutdown();
     return 0;
 }
 
@@ -860,12 +860,12 @@ int SFMPS_Create(SfdHandle *handle) {
 
     handle->transports[1].context = work;
     sfmps_InitWork(work);
-    decoder = fn_12_6B28();
+    decoder = mps_alloc_handle();
     if (decoder == 0) {
         return sflib_RecordError(handle, 0xFF000D08);
     }
-    if (fn_12_6CA8(decoder, sfmps_ErrFn, handle) != 0) {
-        fn_12_6A90(decoder);
+    if (mps_set_error_callback(decoder, sfmps_ErrFn, handle) != 0) {
+        mps_free_handle(decoder);
         return sflib_RecordError(handle, 0xFF000D09);
     }
     work->decoder = decoder;
@@ -877,7 +877,7 @@ void sfmps_ErrFn(void *object, int error) {
 }
 
 int SFMPS_Destroy(SfdHandle *handle) {
-    if (fn_12_6A90(SFMPS_WORK(handle)->decoder) != 0) {
+    if (mps_free_handle(SFMPS_WORK(handle)->decoder) != 0) {
         return sflib_RecordError(handle, 0xFF000D0A);
     }
     return 0;

@@ -349,13 +349,13 @@
     28652
    ],
    "functions": [
-    "fn_12_6A90",
-    "fn_12_6B28",
-    "fn_12_6C78",
-    "fn_12_6CA8",
-    "fn_12_6D5C",
-    "fn_12_6DE8",
-    "fn_12_6ECC"
+    "mps_free_handle",
+    "mps_alloc_handle",
+    "mps_check_handle_invalid",
+    "mps_set_error_callback",
+    "mps_set_error",
+    "mps_shutdown",
+    "mps_init"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/mps/mps_lib.c",
    "how": {

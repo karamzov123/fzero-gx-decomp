@@ -68,10 +68,10 @@ int MPS_GetValuesAtA0(MpsHandle *handle, MpsPacketHeader *header);          /* M
 int MPS_GetValuesAt20(MpsHandle *handle, MpsSystemHeader *header);          /* MPS_GetLastSysHd */
 int MPS_GetValuesAt40Indexed(MpsHandle *handle, MpsSystemHeader *header, int index); /* MPS_GetSysHd */
 int MPS_GetValuesAt14(MpsHandle *handle, MpsPackHeader *header);            /* MPS_GetPackHd */
-int fn_12_6A90(MpsHandle *handle);                                   /* MPS_Destroy */
-MpsHandle *fn_12_6B28(void);                                         /* MPS_Create */
-int fn_12_6CA8(MpsHandle *handle, MpsErrorFn callback, void *object); /* MPS_SetErrFn */
-void fn_12_6DE8(void);                                               /* MPS_Finish */
-int fn_12_6ECC(int handle_count, void *work);                        /* MPS_Init */
+int mps_free_handle(MpsHandle *handle);                                   /* MPS_Destroy */
+MpsHandle *mps_alloc_handle(void);                                         /* MPS_Create */
+int mps_set_error_callback(MpsHandle *handle, MpsErrorFn callback, void *object); /* MPS_SetErrFn */
+void mps_shutdown(void);                                               /* MPS_Finish */
+int mps_init(int handle_count, void *work);                        /* MPS_Init */
 
 #endif

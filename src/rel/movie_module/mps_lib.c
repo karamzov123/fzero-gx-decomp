@@ -40,7 +40,7 @@ u32 lbl_12_bss_4DB0 = 0;
 const char *lbl_12_bss_4DB4 = 0;
 u32 lbl_12_bss_4DB8[2];
 
-/* --- rel/movie_module/fn_12_6A90.c --- */
+/* --- rel/movie_module/mps_free_handle.c --- */
 typedef struct fn_12_6A90_MovieModule_u1 {
     s32 state;
 } fn_12_6A90_MovieModule_u1;
@@ -61,7 +61,7 @@ static inline s32 fn_12_6A90_report_error(s32 unused, s32 error) {
     return error;
 }
 
-s32 fn_12_6A90(fn_12_6A90_MovieModule_u1 *module) {
+s32 mps_free_handle(fn_12_6A90_MovieModule_u1 *module) {
     s32 invalid;
     lbl_12_bss_4DB0 = (u32)module;
     if (module == 0) {
@@ -78,8 +78,8 @@ s32 fn_12_6A90(fn_12_6A90_MovieModule_u1 *module) {
     return 0;
 }
 
-/* --- rel/movie_module/fn_12_6B28.c --- */
-/* --- rel/movie_module/fn_12_6B28.c --- */
+/* --- rel/movie_module/mps_alloc_handle.c --- */
+/* --- rel/movie_module/mps_alloc_handle.c --- */
 typedef struct MovieEntry {
     s32 state;
     s32 unk04;
@@ -152,7 +152,7 @@ static inline MovieEntry *fn_12_6B28_find(MovieModule *module) {
 }
 
 
-MovieEntry *fn_12_6B28(void) {
+MovieEntry *mps_alloc_handle(void) {
     s32 i;
     MovieModule *module;
     MovieEntry *entry;
@@ -214,9 +214,9 @@ MovieEntry *fn_12_6B28(void) {
     return entry;
 }
 
-/* --- rel/movie_module/fn_12_6C78.c --- */
+/* --- rel/movie_module/mps_check_handle_invalid.c --- */
 
-s32 fn_12_6C78(u32 arg0) {
+s32 mps_check_handle_invalid(u32 arg0) {
     u32 v0;
     u32 v1;
     lbl_12_bss_4DB0 = arg0;
@@ -231,7 +231,7 @@ s32 fn_12_6C78(u32 arg0) {
     return v0;
 }
 
-/* --- rel/movie_module/fn_12_6CA8.c --- */
+/* --- rel/movie_module/mps_set_error_callback.c --- */
 typedef void (*fn_12_6CA8_MovieCallback)(void *, s32);
 
 typedef struct fn_12_6CA8_MovieModule_u1 {
@@ -269,7 +269,7 @@ static inline s32 fn_12_6CA8_report_error(s32 unused, s32 error) {
     return error;
 }
 
-s32 fn_12_6CA8(fn_12_6CA8_MovieModule_u1 *module, fn_12_6CA8_MovieCallback callback, void *argument) {
+s32 mps_set_error_callback(fn_12_6CA8_MovieModule_u1 *module, fn_12_6CA8_MovieCallback callback, void *argument) {
     s32 invalid;
 
     if (module == 0) {
@@ -290,7 +290,7 @@ s32 fn_12_6CA8(fn_12_6CA8_MovieModule_u1 *module, fn_12_6CA8_MovieCallback callb
     return 0;
 }
 
-s32 fn_12_6D5C(fn_12_6D5C_MovieObject *movie, s32 value) {
+s32 mps_set_error(fn_12_6D5C_MovieObject *movie, s32 value) {
     if (movie == 0) {
         movie = (*((fn_12_6D5C_MovieObject * *)&lbl_12_bss_4DB8));
         movie->callback_arg1 = value;
@@ -336,7 +336,7 @@ static inline void fn_12_6DE8_report_error(s32 unused, s32 error) {
     }
 }
 
-void fn_12_6DE8(void) {
+void mps_shutdown(void) {
     MovieItem *item;
     s32 i;
     s32 count;
@@ -382,7 +382,7 @@ static inline s32 initialize_entries(s32 count, void *memory) {
     return 0;
 }
 
-s32 fn_12_6ECC(s32 count, void *memory) {
+s32 mps_init(s32 count, void *memory) {
     s32 result = initialize_entries(count, memory);
     if (result != 0) {
         return result;

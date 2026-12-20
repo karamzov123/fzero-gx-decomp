@@ -42,8 +42,8 @@ typedef struct fn_12_6A18_MovieModule {
     u8 pad[0x14];
     fn_12_6A18_MovieValues values;
 } fn_12_6A18_MovieModule;
-extern s32 fn_12_6C78(u32 arg0);
-extern int fn_12_6D5C(int arg0, int arg1);
+extern s32 mps_check_handle_invalid(u32 arg0);
+extern int mps_set_error(int arg0, int arg1);
 
 typedef struct {
     u8 pad_00[0xa0];
@@ -51,8 +51,8 @@ typedef struct {
 } fn_12_683C_MovieModule;
 
 int MPS_GetValuesAtA0(fn_12_683C_MovieModule *module, fn_12_68D4_MovieValues *result) {
-    if (fn_12_6C78((u32)module)) {
-        return fn_12_6D5C(0, 0xff020203);
+    if (mps_check_handle_invalid((u32)module)) {
+        return mps_set_error(0, 0xff020203);
     }
     *result = module->values;
     return 0;
@@ -60,8 +60,8 @@ int MPS_GetValuesAtA0(fn_12_683C_MovieModule *module, fn_12_68D4_MovieValues *re
 
 
 int MPS_GetValuesAt20(fn_12_68D4_MovieModule *module, fn_12_68D4_MovieValues *result) {
-    if (fn_12_6C78( (u32)(fn_12_68D4_MovieModule *)(module))) {
-        return fn_12_6D5C(0, 0xff020202);
+    if (mps_check_handle_invalid( (u32)(fn_12_68D4_MovieModule *)(module))) {
+        return mps_set_error(0, 0xff020202);
     }
     *result = module->values;
     return 0;
@@ -71,8 +71,8 @@ int MPS_GetValuesAt20(fn_12_68D4_MovieModule *module, fn_12_68D4_MovieValues *re
 
 
 int MPS_GetValuesAt40Indexed(fn_12_696C_MovieModule *module, fn_12_696C_MovieValues *result, int index) {
-    if (fn_12_6C78( (u32)(fn_12_696C_MovieModule *)(module))) {
-        return fn_12_6D5C(0, 0xff020202);
+    if (mps_check_handle_invalid( (u32)(fn_12_696C_MovieModule *)(module))) {
+        return mps_set_error(0, 0xff020202);
     }
     *result = module->values[index];
     return 0;
@@ -84,8 +84,8 @@ int MPS_GetValuesAt40Indexed(fn_12_696C_MovieModule *module, fn_12_696C_MovieVal
 
 
 int MPS_GetValuesAt14(fn_12_6A18_MovieModule *module, fn_12_6A18_MovieValues *result) {
-    if (fn_12_6C78( (u32)(fn_12_6A18_MovieModule *)(module))) {
-        return fn_12_6D5C(0, 0xff020201);
+    if (mps_check_handle_invalid( (u32)(fn_12_6A18_MovieModule *)(module))) {
+        return mps_set_error(0, 0xff020201);
     }
     *result = module->values;
     return 0;
