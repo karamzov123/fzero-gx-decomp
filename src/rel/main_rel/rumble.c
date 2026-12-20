@@ -88,7 +88,7 @@ void RumbleEnd(void) {
     lbl_1_bss_7F028 &= 0xFE;
 }
 
-void fn_1_F7338(int arg0, void *arg1, void *arg2) {
+void RumbleSetIfEnabled(int arg0, void *arg1, void *arg2) {
     s8 value;
 
     value = fn_1_866B4(arg0);

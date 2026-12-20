@@ -24,7 +24,7 @@ typedef struct MwsYccPlane {
     int cr_pitch;
 } MwsYccPlane;
 
-extern void fn_12_4D4(const void *data, int size, void **result, int *result_size);   /* SUD_SearchSudDat */
+extern void SUD_FindHeader(const void *data, int size, void **result, int *result_size);   /* SUD_SearchSudDat */
 extern int fn_12_2A508(SfdHandle *sfd);                                               /* SFD_IsNextFrmReady */
 extern void fn_12_2A674(void *buffer, int width, int height, SfdYccPlane *plane);     /* SFD_CalcYccPlane */
 extern void SFD_RelFrm(SfdHandle *sfd, SfdVideoFrameInfo *frame);                    /* SFD_RelFrm */
@@ -154,7 +154,7 @@ void mwPlyGetCurFrm(void *object, void *frame_output) {
         user_size = picture_user->size;
         if (MWSFD_GetUsePicUsr() == 1 && player->picture_user_buffer != 0) {
             if (user_data != 0 && user_size > 4) {
-                fn_12_4D4(user_data + 4, user_size - 4, &found_data, &found_size);
+                SUD_FindHeader(user_data + 4, user_size - 4, &found_data, &found_size);
             } else {
                 found_data = 0;
                 found_size = 0;

@@ -3,8 +3,8 @@
 #include "sofdec/mpvmc_ppc_h2.h"
 #include "sofdec/mpvmc_ppc.h"
 
-/* --- rel/movie_module/fn_12_D42C.c --- */
-/* --- rel/movie_module/fn_12_D42C.c --- */
+/* --- rel/movie_module/MPVMC08_OneRefHV2.c --- */
+/* --- rel/movie_module/MPVMC08_OneRefHV2.c --- */
 typedef struct MPVMCContext MPVMCContext;
 
 typedef void (*MPVMCFunction)(MPVMCContext *context);
@@ -21,7 +21,7 @@ struct MPVMCContext {
     MPVMCFunction functions16[4];
 };
 
-void fn_12_D42C(MPVMCContext *context) {
+void MPVMC08_OneRefHV2(MPVMCContext *context) {
     s32 row;
     s32 stride;
     const u8 *reference0;
@@ -71,11 +71,11 @@ void fn_12_D42C(MPVMCContext *context) {
     }
 }
 
-/* --- rel/movie_module/fn_12_D55C.c --- */
+/* --- rel/movie_module/MPVMC08_OneRefH2.c --- */
 /* MPVMC08_OneRefH2: 8x8 chroma block from one reference with horizontal half-pel interpolation.
  * The kernel is chosen by the source address modulo 4 (see sofdec/mpvmc_ppc_h2.h). The register
  * variables are declared in the order that gives retail's registers. */
-void fn_12_D55C(MPVMCContext *context) {
+void MPVMC08_OneRefH2(MPVMCContext *context) {
     register u32 y;
     register s32 stride;
     register u32 A;
@@ -126,7 +126,7 @@ static inline u32 mpvmc_avg_masked(u32 w, u32 a, u32 m1, u32 m2) {
     return (w & a) + ((x & m1) >> 1) + (x & m2);
 }
 
-void fn_12_D948(MPVMCContext *context) {
+void MPVMC08_OneRefV2(MPVMCContext *context) {
     s32 row;
     u32 *destination;
     const u8 *reference0;
@@ -219,10 +219,10 @@ void fn_12_D948(MPVMCContext *context) {
     }
 }
 
-/* --- rel/movie_module/fn_12_DC78.c --- */
+/* --- rel/movie_module/MPVMC08_OneRef1p.c --- */
 /* MPVMC08_OneRef1p: copies an 8x8 chroma block from one reference with no interpolation. The kernel
  * is chosen by the source address modulo 8 (see sofdec/mpvmc_ppc.h). */
-void fn_12_DC78(MPVMCContext *context) {
+void MPVMC08_OneRef1p(MPVMCContext *context) {
     register const u8 *s = context->reference0;
     PPC_DCBT((void *)s, 0);
     switch ((u32)s & 7) {
@@ -252,7 +252,7 @@ void fn_12_DC78(MPVMCContext *context) {
     }
 }
 
-/* --- rel/movie_module/fn_12_E0C8.c --- */
+/* --- rel/movie_module/MPVMC_Clear16.c --- */
 typedef struct {
     unsigned int field_0;
     unsigned int field_4;
@@ -262,6 +262,6 @@ typedef struct {
 
 const fn_12_E0C8_struct lbl_12_rodata_928 __attribute__((aligned(8))) = { 0 };
 
-void fn_12_E0C8(fn_12_E0C8_struct *param) {
+void MPVMC_Clear16(fn_12_E0C8_struct *param) {
     *param = lbl_12_rodata_928;
 }

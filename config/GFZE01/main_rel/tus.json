@@ -3102,10 +3102,10 @@
         "fn_1_D2FB0",
         "window_load",
         "window_load_rel",
-        "fn_1_D3144",
-        "fn_1_D3178",
-        "fn_1_D31AC",
-        "fn_1_D31E0"
+        "window_call_hook_0",
+        "window_call_hook_1",
+        "window_call_hook_2",
+        "window_call_hook_3"
       ],
       "confidence": {
         "text+data": 4,
@@ -3796,7 +3796,7 @@
         "RumbleInit",
         "RumbleMain",
         "RumbleEnd",
-        "fn_1_F7338",
+        "RumbleSetIfEnabled",
         "RumbleSet",
         "RumbleSetEnableMask",
         "RumbleGetEnableMask",

@@ -1,7 +1,7 @@
 #include "types.h"
 #include "ppc_intrinsics.h"
 
-/* --- rel/movie_module/fn_12_1EF80.c --- */
+/* --- rel/movie_module/MPVMC_Copy16x16HalfHV.c --- */
 typedef struct MPVMCContext MPVMCContext;
 
 typedef void (*MPVMCFunction)(MPVMCContext *context);
@@ -18,7 +18,7 @@ struct MPVMCContext {
     MPVMCFunction functions16[4];
 };
 
-void fn_12_1EF80(MPVMCContext *context) {
+void MPVMC_Copy16x16HalfHV(MPVMCContext *context) {
     s32 a0, b0, a1, b1, a2, b2;
     u32 p0, p1, p2, p3, p4, p5, p6, p7;
     s32 row;
@@ -99,7 +99,7 @@ void fn_12_1EF80(MPVMCContext *context) {
     }
 }
 
-void fn_12_1F1AC(MPVMCContext *context) {
+void MPVMC_Copy16x16HalfH(MPVMCContext *context) {
     s32 i;
     const u8 *s = context->reference0;
     s32 stride = context->reference_stride;
@@ -214,7 +214,7 @@ void fn_12_1F1AC(MPVMCContext *context) {
     }
 }
 
-void fn_12_1F61C(MPVMCContext *context) {
+void MPVMC_Copy16x16HalfV(MPVMCContext *context) {
     u32 *output;
     const u8 *reference0;
     const u8 *reference1;
@@ -377,7 +377,7 @@ void fn_12_1F61C(MPVMCContext *context) {
     }
 }
 
-void fn_12_1FADC(MPVMCContext *context) {
+void MPVMC_Copy16x16Full(MPVMCContext *context) {
     const u8 *s = context->reference0;
     PPC_DCBT((void *)s, 0);
     switch ((u32)s & 7) {
@@ -598,7 +598,7 @@ void fn_12_1FADC(MPVMCContext *context) {
     }
 }
 
-/* --- rel/movie_module/fn_12_2013C.c --- */
+/* --- rel/movie_module/MPVMC_ClearField34.c --- */
 typedef struct {
     u32 a;
     u32 b;
@@ -613,6 +613,6 @@ typedef struct {
     Quad q;
 } MovieFieldSet;
 
-void fn_12_2013C(MovieFieldSet *p) {
+void MPVMC_ClearField34(MovieFieldSet *p) {
     p->q = lbl_12_rodata_A08;
 }

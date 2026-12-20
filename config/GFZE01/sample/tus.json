@@ -16,9 +16,9 @@
    "anchor_refs": [],
    "functions": [
     "_prolog",
-    "fn_18_3FC",
+    "prolog_calc_key",
     "sample_lz_decode",
-    "fn_18_444"
+    "sample_lz_decode_impl"
    ],
    "notes": [
     "Provisional single-TU grouping: these four functions cover the complete .text section and are together in the current matched source unit.",

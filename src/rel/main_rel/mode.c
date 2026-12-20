@@ -11,7 +11,7 @@ extern void fn_1_12F194(void);
 extern void timer_set_flag_da5(void);
 extern void timer_set_flag_da6(void);
 extern u32 camera_set_state_flag(u32);
-extern u32 fn_1_D31E0(u32);
+extern u32 window_call_hook_3(u32);
 #include "game/game_main.h"
 
 extern void rel_loader_load(void);
@@ -437,7 +437,7 @@ void fn_1_1280(u32 arg0) {
 u32 fn_1_128C(void) {
     u32 t0;
     t0 = camera_set_state_flag(0);
-    return fn_1_D31E0(t0);
+    return window_call_hook_3(t0);
 }
 
 void fn_1_12B4(void) {

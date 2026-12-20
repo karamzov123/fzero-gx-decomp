@@ -27,7 +27,7 @@ extern const SfdTransportInterface lbl_12_rodata_BD8; /* SFD_tr_vd_mpv */
 void *memcpy(void *destination, const void *source, u32 size);
 void *memset(void *destination, int value, u32 size);
 u8 *mpv_find_start_code_fwd(u8 *data, int size, u32 mask);          /* MPV_SearchDelim */
-int fn_12_215F4(u8 *data, int size, int *header_size);       /* ADX header test */
+int SFADXT_IsHeader(u8 *data, int size, int *header_size);       /* ADX header test */
 void fn_12_24570(SfdHeaderState *header);
 int fn_12_24760(u8 *data, int size);                         /* SFHDS_IsSfdHeader */
 void *fn_12_57F0(void *destination, const void *source, u32 size); /* MEM_Copy */
@@ -333,7 +333,7 @@ static int sfd_AnalyzeAdx(u8 *data, int size, SfdHeaderInf *inf) {
     memcpy(lbl_12_bss_7250, data, copy_size);
     adx = lbl_12_bss_7250;
     while (copy_size > 0) {
-        if (fn_12_215F4(adx, copy_size, &header_size) != 0) {
+        if (SFADXT_IsHeader(adx, copy_size, &header_size) != 0) {
             inf->audio = &lbl_12_rodata_A18;
             inf->channel_count = adx[7];
             inf->sample_rate = (adx[8] << 24) | (adx[9] << 16) | (adx[10] << 8) | adx[11];

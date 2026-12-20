@@ -83,7 +83,7 @@ static void (*const mpvhdec_tbl_854[2][5])(MPVContext *) = {
 };
 extern SJ *SJMEM_Create(void *data, s32 size);
 int fn_12_C2C8(void *handle, SJ *stream);
-extern int fn_12_20170(void *context, void *stream);
+extern int MPVM2V_DecHeader(void *context, void *stream);
 extern int fn_12_B3E0(MPVContext *context, const u8 *data, int length);
 extern s32 fn_12_B598(MPVContext *context, SJ *stream);
 extern s32 fn_12_B9E8(MPVContext *context, SJ *stream);
@@ -910,7 +910,7 @@ int fn_12_C2C8(void *handle, SJ *stream) {
     chunk_data = initial_chunk.data;
     chunk_len = initial_chunk.len;
     if (mpvhdec_DetectDecoderMode(context, chunk_data, chunk_len) == 2) {
-        return fn_12_20170(context, stream);
+        return MPVM2V_DecHeader(context, stream);
     }
     for (;;) {
         error = mpvhdec_SeekPictureData(context, stream, -1);

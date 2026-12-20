@@ -36,7 +36,7 @@ void fn_12_A7B0(void *handle, SJ *sj) {
 
 extern int MPVHDEC_DecPicture(MPVContext *context, SJ *stream);
 
-extern int fn_12_20168(MPVContext *context, SJ *stream, MPVFrameBuffers *buffers);
+extern int MPVM2V_DecFrame(MPVContext *context, SJ *stream, MPVFrameBuffers *buffers);
 
 extern void fn_12_12564(void);
 
@@ -44,9 +44,9 @@ extern void fn_12_52E8(void);
 
 extern void MPVUMC_InitOutRfb(MPVContext *context);
 
-extern void fn_12_8B0C(MPVContext *context);
+extern void MPV_CMC_SetOutputStrides(MPVContext *context);
 
-extern void fn_12_8AEC(MPVContext *context);
+extern void MPV_CMC_SetBlockCounts(MPVContext *context);
 
 extern void fn_12_1258C(MPVContext *context);
 
@@ -64,14 +64,14 @@ int fn_12_A858(void *handle, SJ *stream, MPVFrameBuffers *buffers) {
     fn_12_12564();
     fn_12_52E8();
     if (context->field_12D4 == 2) {
-        return fn_12_20168(context, stream, buffers);
+        return MPVM2V_DecFrame(context, stream, buffers);
     }
     initial_decoded = context->error_info.decoded_count;
     initial_skipped = context->error_info.skipped_count;
     context->frame_buffers = *buffers;
     MPVUMC_InitOutRfb(context);
-    fn_12_8B0C(context);
-    fn_12_8AEC(context);
+    MPV_CMC_SetOutputStrides(context);
+    MPV_CMC_SetBlockCounts(context);
 
     result = MPVHDEC_DecPicture(context, stream);
     fn_12_1258C(context);

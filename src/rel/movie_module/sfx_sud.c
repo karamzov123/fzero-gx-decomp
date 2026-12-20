@@ -2,7 +2,7 @@
 #include "sofdec/sfx.h"
 
 /* --- rel/movie_module/fn_12_4980.c --- */
-extern u32 fn_12_59C(u32, u32);
+extern u32 SUD_IsTypeC(u32, u32);
 
 struct fn_12_4980_Arg0 {
     u8 pad_0[0x58];
@@ -11,11 +11,11 @@ struct fn_12_4980_Arg0 {
 };
 
 void fn_12_4980(struct fn_12_4980_Arg0 *arg0) {
-    fn_12_59C(arg0->unk_58, arg0->unk_5C);
+    SUD_IsTypeC(arg0->unk_58, arg0->unk_5C);
 }
 
 /* --- rel/movie_module/fn_12_49AC.c --- */
-extern u32 fn_12_5EC(u32, u32);
+extern u32 SUD_IsTypeD(u32, u32);
 
 struct fn_12_49AC_Arg0 {
     u8 pad_0[0x58];
@@ -24,7 +24,7 @@ struct fn_12_49AC_Arg0 {
 };
 
 void fn_12_49AC(struct fn_12_49AC_Arg0 *arg0) {
-    fn_12_5EC(arg0->unk_58, arg0->unk_5C);
+    SUD_IsTypeD(arg0->unk_58, arg0->unk_5C);
 }
 
 /* --- rel/movie_module/fn_12_49D8.c --- */
@@ -50,15 +50,15 @@ void fn_12_49EC(Fn1249EC *self, u32 value_58, u32 value_5c) {
 }
 
 /* --- rel/movie_module/fn_12_49F8.c --- */
-extern void fn_12_63C(void);
+extern void SUD_Finish(void);
 
 void fn_12_49F8(void) {
-    fn_12_63C();
+    SUD_Finish();
 }
 
 /* --- rel/movie_module/fn_12_4A18.c --- */
-extern void fn_12_65C(void);
+extern void SUD_Init(void);
 
 void fn_12_4A18(void) {
-    fn_12_65C();
+    SUD_Init();
 }

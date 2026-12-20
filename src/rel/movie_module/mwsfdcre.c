@@ -218,7 +218,7 @@ static inline int mwsfcre_CnvBufFmt(int format) {
 
 /* Adds up the sizes that mwsfcre_CreateSfd allocates for these parameters. MWCC folds the constants of a sum only
  * within one type, so the int, long and u32 terms keep retail's three constants (0x20, 0x840, 0x4800). */
-int fn_12_38704(MwsCreateParams *params) {
+int mwsfcre_CalcSfdWork(MwsCreateParams *params) {
     int frame_count;
     long work_sjb;
     int work_sib;
@@ -291,7 +291,7 @@ int mwPlyCalcWorkCprmSfd(MwsCreateParams *params) {
         MWSFSVM_Error("E1122613 mwPlyCalcWorkCprmSfd: cprm is NULL.");
         return 0;
     }
-    size = fn_12_38704(params);
+    size = mwsfcre_CalcSfdWork(params);
     return size + mwsfcre_CalcCompoWork(params);
 }
 

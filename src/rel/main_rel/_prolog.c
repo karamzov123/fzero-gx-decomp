@@ -95,7 +95,7 @@ extern void fn_1_3FCF8(void);
 extern void fn_1_E9680(void);
 extern void fn_1_107900(void);
 extern void fn_8006FD1C(void);
-extern void fn_1_D31AC(void);
+extern void window_call_hook_2(void);
 extern void fn_1_A8FA0(void);
 extern void fn_1_4F724(void);
 extern void fn_1_54320(void);
@@ -121,8 +121,8 @@ extern void fn_1_4FD64(void);
 extern void fn_8006CD50(void);
 extern void fn_8006CDA8(void);
 extern void fn_1_A9250(s32);
-extern void fn_1_D3144(void);
-extern void fn_1_D3178(void);
+extern void window_call_hook_0(void);
+extern void window_call_hook_1(void);
 extern void fn_1_A6E68(void);
 extern s32 fn_1_D0D88(void);
 extern s32 fn_8006FDEC(void);
@@ -436,7 +436,7 @@ void _prolog(void) {
     for (;;) {
         GXClearGPMetric();
         fn_8006FD1C();
-        fn_1_D31AC();
+        window_call_hook_2();
         fn_1_A8FA0();
         fn_1_4F724();
         fn_1_54320();
@@ -478,8 +478,8 @@ void _prolog(void) {
         t2 = fn_8006FFDC();
         fn_1_A9250(0);
         fn_1_4FD64();
-        fn_1_D3144();
-        fn_1_D3178();
+        window_call_hook_0();
+        window_call_hook_1();
         if (lbl_1_bss_6F600 != 0) {
             fn_1_A6E68();
         }

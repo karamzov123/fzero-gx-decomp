@@ -11684,7 +11684,7 @@
       "RumbleInit",
       "RumbleMain",
       "RumbleEnd",
-      "fn_1_F7338",
+      "RumbleSetIfEnabled",
       "RumbleSet",
       "RumbleSetEnableMask",
       "RumbleGetEnableMask",
@@ -12697,10 +12697,10 @@
     "symbols": [
       "window_load",
       "window_load_rel",
-      "fn_1_D3144",
-      "fn_1_D3178",
-      "fn_1_D31AC",
-      "fn_1_D31E0"
+      "window_call_hook_0",
+      "window_call_hook_1",
+      "window_call_hook_2",
+      "window_call_hook_3"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -13062,9 +13062,9 @@
     "module": "movie_module",
     "source": "rel/movie_module/mpv_cmc.c",
     "symbols": [
-      "fn_12_8AEC",
-      "fn_12_8B0C",
-      "fn_12_8B4C"
+      "MPV_CMC_SetBlockCounts",
+      "MPV_CMC_SetOutputStrides",
+      "MPV_CMC_InitSecondaryBlocks"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -13231,23 +13231,23 @@
     "collapsed": true,
     "source": "rel/movie_module/mpv_m2v.c",
     "symbols": [
-      "fn_12_20168",
-      "fn_12_20170",
-      "fn_12_20178",
-      "fn_12_2017C",
-      "fn_12_20184",
-      "fn_12_20188"
+      "MPVM2V_DecFrame",
+      "MPVM2V_DecHeader",
+      "MPVM2V_Destroy",
+      "MPVM2V_Create",
+      "MPVM2V_Finish",
+      "MPVM2V_Init"
     ]
   },
   {
     "module": "movie_module",
     "source": "rel/movie_module/mpv_mc.c",
     "symbols": [
-      "fn_12_D42C",
-      "fn_12_D55C",
-      "fn_12_D948",
-      "fn_12_DC78",
-      "fn_12_E0C8"
+      "MPVMC08_OneRefHV2",
+      "MPVMC08_OneRefH2",
+      "MPVMC08_OneRefV2",
+      "MPVMC08_OneRef1p",
+      "MPVMC_Clear16"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -13268,11 +13268,11 @@
     "collapsed": true,
     "source": "rel/movie_module/mpv_mcy.c",
     "symbols": [
-      "fn_12_1EF80",
-      "fn_12_1F1AC",
-      "fn_12_1F61C",
-      "fn_12_1FADC",
-      "fn_12_2013C"
+      "MPVMC_Copy16x16HalfHV",
+      "MPVMC_Copy16x16HalfH",
+      "MPVMC_Copy16x16HalfV",
+      "MPVMC_Copy16x16Full",
+      "MPVMC_ClearField34"
     ]
   },
   {
@@ -13389,7 +13389,7 @@
       "mwsfcre_MallocRfb",
       "MWSFCRE_SetSupplySj",
       "mwPlyCalcWorkCprmSfd",
-      "fn_12_38704"
+      "mwsfcre_CalcSfdWork"
     ]
   },
   {
@@ -13803,7 +13803,7 @@
       "SFADXT_SetOutVol",
       "SFADXT_GetOutPan",
       "SFADXT_SetOutPan",
-      "fn_12_215F4"
+      "SFADXT_IsHeader"
     ]
   },
   {
@@ -14292,7 +14292,7 @@
       "SFTIM_VbIn",
       "SFTIM_GetNextItime",
       "SFTIM_UpdateItime",
-      "fn_12_2EE48",
+      "SFTIM_InitTtu",
       "SFTIM_InitHn",
       "SFTIM_Finish",
       "SFTIM_Init"
@@ -14649,11 +14649,11 @@
     "module": "movie_module",
     "source": "rel/movie_module/sud_lib.c",
     "symbols": [
-      "fn_12_4D4",
-      "fn_12_59C",
-      "fn_12_5EC",
-      "fn_12_63C",
-      "fn_12_65C"
+      "SUD_FindHeader",
+      "SUD_IsTypeC",
+      "SUD_IsTypeD",
+      "SUD_Finish",
+      "SUD_Init"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -15065,9 +15065,9 @@
     "source": "rel/sample/_prolog.c",
     "symbols": [
       "_prolog",
-      "fn_18_3FC",
+      "prolog_calc_key",
       "sample_lz_decode",
-      "fn_18_444"
+      "sample_lz_decode_impl"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",

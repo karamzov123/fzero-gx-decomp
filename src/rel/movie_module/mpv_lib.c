@@ -21,15 +21,15 @@ typedef struct MovieManager {
 } MovieManager;
 
 extern void fn_12_CBC4(void);
-extern void fn_12_20178();
+extern void MPVM2V_Destroy();
 extern void fn_12_33364(u32 *dst, u32 *src, u32 size);
-extern void fn_12_8B4C(MPVContext *handle);
+extern void MPV_CMC_InitSecondaryBlocks(MPVContext *handle);
 extern void fn_12_CA84(MPVContext *handle, void *buffer, s32 capacity);
 extern void fn_12_CA98(MPVContext *handle, s32 index, SJ *stream, void *callback, void *argument);
 #include "sofdec/mpv.h"
 extern void fn_12_5548(DctFsriParams *params);
-extern int fn_12_2017C(void);
-extern void fn_12_20184(void);
+extern int MPVM2V_Create(void);
+extern void MPVM2V_Finish(void);
 
 typedef struct MovieDefaultConfig {
     u32 unk_0[8];
@@ -123,7 +123,7 @@ s32 fn_12_CBC8(MPVContext *handle) {
     if (t0 != 0) {
         return MPV_ReportError(0, 0xFF030201);
     }
-    fn_12_20178(movie);
+    MPVM2V_Destroy(movie);
     if ((lbl_12_bss_528C.hid2 & 0x10000000) != 0) {
         v1 = 0;
         for (v0 = 256; v0 != 0; v0--) {
@@ -195,7 +195,7 @@ MPVContext *fn_12_CCC4(MPVContext *handle) {
     handle->field_18C = 0;
     fn_12_33364((u32 *)handle->condition_state.conditions, (u32 *)lbl_12_bss_528C.callbacks, 16);
     MPV_InitErrInfo(&handle->error_info);
-    fn_12_8B4C(handle);
+    MPV_CMC_InitSecondaryBlocks(handle);
     dct = &handle->dct_state;
     fn_12_5548(dct);
     dct->workspace = (f32 *)handle->prediction;
@@ -261,7 +261,7 @@ MPVContext *fn_12_CF2C(void) {
     }
     movie_lc_clear(slot);
     slot = fn_12_CCC4(slot);
-    slot->m2v_handle = (void *)fn_12_2017C();
+    slot->m2v_handle = (void *)MPVM2V_Create();
     return slot;
 }
 
@@ -272,7 +272,7 @@ void fn_12_D038(void) {
     s32 v1;
     void *buffer;
 
-    fn_12_20184();
+    MPVM2V_Finish();
     buffer = (void *)lbl_12_bss_528C.cache;
     if ((lbl_12_bss_528C.hid2 & 0x10000000) != 0) {
         v1 = 0;
@@ -292,7 +292,7 @@ extern void fn_12_6FEC(MPVIndexWork *work);
 extern void fn_12_12624(void);
 extern void DCT_FsriInit(void);
 extern void DCT_FsriInitScaleTbl(float scale_table[64]);
-extern void fn_12_20188(void);
+extern void MPVM2V_Init(void);
 
 /* Emit the work area in reverse declaration order as a single section
  * shared by initialization and the handle management functions above. */
@@ -413,6 +413,6 @@ s32 fn_12_D0B8(s32 max_handles, void *work_buf) {
 
     DCT_FsriInit();
     DCT_FsriInitScaleTbl(((MPVIndexWork *)lc_buf)->coefficient_scale);
-    fn_12_20188();
+    MPVM2V_Init();
     return 0;
 }

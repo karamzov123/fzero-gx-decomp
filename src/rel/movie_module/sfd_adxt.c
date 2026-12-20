@@ -140,7 +140,7 @@ int lbl_12_bss_6988 = 0;             /* sfadxt_stat */
 int lbl_12_bss_698C = 0;             /* sfadxt_adxterr */
 SfdAdxtParameters lbl_12_bss_6990;   /* sfadxt_para */
 
-int fn_12_215F4(const u8 *data, int size, int *header_size) {
+int SFADXT_IsHeader(const u8 *data, int size, int *header_size) {
     *header_size = 0x120;
     if (size < 0x120) {
         return 0;

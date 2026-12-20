@@ -32,7 +32,7 @@ int SFTIM_GetTime(SfdHandle *handle, int *value, int *scale);
 int SFTIM_GetTimeSub(SfdHandle *handle, int *value, int *scale);
 int SFTIM_IsGetFrmTimeTunit(SfdHandle *handle, int value, int scale);
 void sftim_IsGetFrmTime(SfdHandle *handle, int value, int scale, int *ready, int adjustment);
-void fn_12_2EE48(SfdTimeUnit *unit, int value);
+void SFTIM_InitTtu(SfdTimeUnit *unit, int value);
 
 const int lbl_12_rodata_E10[9] = { /* SFTIM_prate */
     1, 23976, 24000, 25000, 29970, 30000, 50000, 59940, 60000
@@ -73,12 +73,12 @@ void SFTIM_InitHn(SfdHandle *handle, SfdTimerState *state) {
     handle->timer_state.time_sources[4] = 0;
     handle->timer_state.time_sources[5] = sftim_GetTimeExtClock;
     state->is_skip = 0;
-    fn_12_2EE48(&state->unit_094, 0);
-    fn_12_2EE48(&state->unit_01C, 0x7FFFFFFF);
-    fn_12_2EE48(&state->unit_044, -1);
-    fn_12_2EE48(&state->stream_time, -1);
-    fn_12_2EE48(&state->video_start_time, -1);
-    fn_12_2EE48(&state->elapsed_time, 0x7FFFFFFF);
+    SFTIM_InitTtu(&state->unit_094, 0);
+    SFTIM_InitTtu(&state->unit_01C, 0x7FFFFFFF);
+    SFTIM_InitTtu(&state->unit_044, -1);
+    SFTIM_InitTtu(&state->stream_time, -1);
+    SFTIM_InitTtu(&state->video_start_time, -1);
+    SFTIM_InitTtu(&state->elapsed_time, 0x7FFFFFFF);
     state->start_time_value = 0;
     state->start_time_scale = 0;
     state->field_114 = -1;
@@ -125,7 +125,7 @@ void SFTIM_InitHn(SfdHandle *handle, SfdTimerState *state) {
 }
 
 /* SFTIM_InitTtu */
-void fn_12_2EE48(SfdTimeUnit *unit, int value) {
+void SFTIM_InitTtu(SfdTimeUnit *unit, int value) {
     unit->active = 0;
     unit->fields_04[0] = 0;
     unit->fields_04[1] = 0;

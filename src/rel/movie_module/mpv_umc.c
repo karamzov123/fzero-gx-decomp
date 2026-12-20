@@ -13,14 +13,14 @@ extern void fn_12_11F5C(MPVContext *context, u8 *destination, MPVBlockOffsets *o
 extern void fn_12_118E8(MPVMacroblockSources *sources, MPVOutputBlocks *out, s32 cbp);
 extern u32 fn_12_11CE0(MPVMacroblockSources *sources, MPVOutputBlocks *out, s32 cbp);
 extern void fn_12_12324(u8 *src, MPVOutputBlocks *out, void *unused);
-extern void fn_12_DC78(MPVMCContext *context);
-extern void fn_12_1FADC(MPVMCContext *context);
-extern void fn_12_D55C(MPVMCContext *context);
-extern void fn_12_D948(MPVMCContext *context);
-extern void fn_12_D42C(MPVMCContext *context);
-extern void fn_12_1F1AC(MPVMCContext *context);
-extern void fn_12_1F61C(MPVMCContext *context);
-extern void fn_12_1EF80(MPVMCContext *context);
+extern void MPVMC08_OneRef1p(MPVMCContext *context);
+extern void MPVMC_Copy16x16Full(MPVMCContext *context);
+extern void MPVMC08_OneRefH2(MPVMCContext *context);
+extern void MPVMC08_OneRefV2(MPVMCContext *context);
+extern void MPVMC08_OneRefHV2(MPVMCContext *context);
+extern void MPVMC_Copy16x16HalfH(MPVMCContext *context);
+extern void MPVMC_Copy16x16HalfV(MPVMCContext *context);
+extern void MPVMC_Copy16x16HalfHV(MPVMCContext *context);
 
 /* fzgx:begin fn_12_112D4 */
 
@@ -538,21 +538,21 @@ void MPVUMC_InitOutRfb(MPVContext *m) {
 /* fzgx:begin fn_12_12624 */
 
 void fn_12_12624(void) {
-    lbl_12_bss_6968[0][0][0] = fn_12_DC78;
-    lbl_12_bss_6968[0][0][1] = fn_12_D55C;
-    lbl_12_bss_6968[0][1][0] = fn_12_D948;
-    lbl_12_bss_6968[0][1][1] = fn_12_D42C;
-    lbl_12_bss_6968[1][0][0] = fn_12_DC78;
-    lbl_12_bss_6968[1][0][1] = fn_12_D55C;
-    lbl_12_bss_6968[1][1][0] = fn_12_D948;
-    lbl_12_bss_6968[1][1][1] = fn_12_D948;
-    lbl_12_bss_6948[0][0][0] = fn_12_1FADC;
-    lbl_12_bss_6948[0][0][1] = fn_12_1F1AC;
-    lbl_12_bss_6948[0][1][0] = fn_12_1F61C;
-    lbl_12_bss_6948[0][1][1] = fn_12_1EF80;
-    lbl_12_bss_6948[1][0][0] = fn_12_1FADC;
-    lbl_12_bss_6948[1][0][1] = fn_12_1F1AC;
-    lbl_12_bss_6948[1][1][0] = fn_12_1F61C;
-    lbl_12_bss_6948[1][1][1] = fn_12_1F61C;
+    lbl_12_bss_6968[0][0][0] = MPVMC08_OneRef1p;
+    lbl_12_bss_6968[0][0][1] = MPVMC08_OneRefH2;
+    lbl_12_bss_6968[0][1][0] = MPVMC08_OneRefV2;
+    lbl_12_bss_6968[0][1][1] = MPVMC08_OneRefHV2;
+    lbl_12_bss_6968[1][0][0] = MPVMC08_OneRef1p;
+    lbl_12_bss_6968[1][0][1] = MPVMC08_OneRefH2;
+    lbl_12_bss_6968[1][1][0] = MPVMC08_OneRefV2;
+    lbl_12_bss_6968[1][1][1] = MPVMC08_OneRefV2;
+    lbl_12_bss_6948[0][0][0] = MPVMC_Copy16x16Full;
+    lbl_12_bss_6948[0][0][1] = MPVMC_Copy16x16HalfH;
+    lbl_12_bss_6948[0][1][0] = MPVMC_Copy16x16HalfV;
+    lbl_12_bss_6948[0][1][1] = MPVMC_Copy16x16HalfHV;
+    lbl_12_bss_6948[1][0][0] = MPVMC_Copy16x16Full;
+    lbl_12_bss_6948[1][0][1] = MPVMC_Copy16x16HalfH;
+    lbl_12_bss_6948[1][1][0] = MPVMC_Copy16x16HalfV;
+    lbl_12_bss_6948[1][1][1] = MPVMC_Copy16x16HalfV;
 }
 /* fzgx:end fn_12_12624 */

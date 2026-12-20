@@ -13,11 +13,11 @@
     1676
    ],
    "functions": [
-    "fn_12_4D4",
-    "fn_12_59C",
-    "fn_12_5EC",
-    "fn_12_63C",
-    "fn_12_65C"
+    "SUD_FindHeader",
+    "SUD_IsTypeC",
+    "SUD_IsTypeD",
+    "SUD_Finish",
+    "SUD_Init"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sud/sud_lib.c",
    "how": {
@@ -419,9 +419,9 @@
     35800
    ],
    "functions": [
-    "fn_12_8AEC",
-    "fn_12_8B0C",
-    "fn_12_8B4C"
+    "MPV_CMC_SetBlockCounts",
+    "MPV_CMC_SetOutputStrides",
+    "MPV_CMC_InitSecondaryBlocks"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/mpv/mpv_cmc.c",
    "how": {
@@ -594,11 +594,11 @@
     57588
    ],
    "functions": [
-    "fn_12_D42C",
-    "fn_12_D55C",
-    "fn_12_D948",
-    "fn_12_DC78",
-    "fn_12_E0C8"
+    "MPVMC08_OneRefHV2",
+    "MPVMC08_OneRefH2",
+    "MPVMC08_OneRefV2",
+    "MPVMC08_OneRef1p",
+    "MPVMC_Clear16"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/mpv/mpv_mc.c",
    "how": {
@@ -694,11 +694,11 @@
     131432
    ],
    "functions": [
-    "fn_12_1EF80",
-    "fn_12_1F1AC",
-    "fn_12_1F61C",
-    "fn_12_1FADC",
-    "fn_12_2013C"
+    "MPVMC_Copy16x16HalfHV",
+    "MPVMC_Copy16x16HalfH",
+    "MPVMC_Copy16x16HalfV",
+    "MPVMC_Copy16x16Full",
+    "MPVMC_ClearField34"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/mpv/mpv_mcy.c",
    "how": {
@@ -712,12 +712,12 @@
     131468
    ],
    "functions": [
-    "fn_12_20168",
-    "fn_12_20170",
-    "fn_12_20178",
-    "fn_12_2017C",
-    "fn_12_20184",
-    "fn_12_20188"
+    "MPVM2V_DecFrame",
+    "MPVM2V_DecHeader",
+    "MPVM2V_Destroy",
+    "MPVM2V_Create",
+    "MPVM2V_Finish",
+    "MPVM2V_Init"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/mpv/mpv_m2v.c",
    "how": {
@@ -758,7 +758,7 @@
     "SFADXT_SetOutVol",
     "SFADXT_GetOutPan",
     "SFADXT_SetOutPan",
-    "fn_12_215F4"
+    "SFADXT_IsHeader"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/sfd/sfd_adxt.c",
    "how": {
@@ -767,7 +767,7 @@
     "rodata": 1
    },
    "notes": [
-    "fn_12_215F4: rodata: 0xA78 (\"(c)CRI\") follows sfd_adxt .rodata 0xA50..0xA70"
+    "SFADXT_IsHeader: rodata: 0xA78 (\"(c)CRI\") follows sfd_adxt .rodata 0xA50..0xA70"
    ]
   },
   {
@@ -1240,7 +1240,7 @@
     "SFTIM_VbIn",
     "SFTIM_GetNextItime",
     "SFTIM_UpdateItime",
-    "fn_12_2EE48",
+    "SFTIM_InitTtu",
     "SFTIM_InitHn",
     "SFTIM_Finish",
     "SFTIM_Init"
@@ -1760,7 +1760,7 @@
     "mwsfcre_MallocRfb",
     "MWSFCRE_SetSupplySj",
     "mwPlyCalcWorkCprmSfd",
-    "fn_12_38704"
+    "mwsfcre_CalcSfdWork"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/mwply/mwsfdcre.c",
    "how": {
@@ -1771,7 +1771,7 @@
     "rodata": 2
    },
    "notes": [
-    "mwPlyCalcWorkCprmSfd, fn_12_38704: rodata: 0x2184 inside mwsfdcre .rodata 0x1D88..0x221C; 0x2240 before mwsfdlib 0x2270"
+    "mwPlyCalcWorkCprmSfd, mwsfcre_CalcSfdWork: rodata: 0x2184 inside mwsfdcre .rodata 0x1D88..0x221C; 0x2240 before mwsfdlib 0x2270"
    ]
   },
   {

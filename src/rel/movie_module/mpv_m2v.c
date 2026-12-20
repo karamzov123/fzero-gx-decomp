@@ -1,22 +1,22 @@
 /* mpv_m2v.c (CRI MPV): the MPEG-2 part of the decoder, which this version of the library does not have. */
 
-int fn_12_20168(void) {
+int MPVM2V_DecFrame(void) {
     return -1;
 }
 
-int fn_12_20170(void) {
+int MPVM2V_DecHeader(void) {
     return -1;
 }
 
-void fn_12_20178(void) {
+void MPVM2V_Destroy(void) {
 }
 
-int fn_12_2017C(void) {
+int MPVM2V_Create(void) {
     return 0;
 }
 
-void fn_12_20184(void) {
+void MPVM2V_Finish(void) {
 }
 
-void fn_12_20188(void) {
+void MPVM2V_Init(void) {
 }

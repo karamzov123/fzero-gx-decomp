@@ -2200,7 +2200,7 @@ extern u32 fn_1_8C66C(u32 index);
 extern s32 fn_1_8C6D4(s16);
 extern s32 fn_1_8C704(s16);
 extern void fn_1_A33F0(s32, f32);
-extern void fn_1_F7338(int arg0, void *arg1, void *arg2);
+extern void RumbleSetIfEnabled(int arg0, void *arg1, void *arg2);
 extern void fn_80008DB4(void *, f32, void *, void *);
 extern void fn_8006E2B0(void *, Vec3 *);
 extern void fn_8006E5FC(Quat_29A0C *);
@@ -3189,7 +3189,7 @@ s32 fn_1_239C4(struct fn_1_239C4_Arg0 *arg0, struct fn_1_239C4_Arg0 *arg1) {
         if (v96) damage0 *= 0.00100000005f;
         if (U(arg1,0)&0x80) damage0 *= 0.300000012f;
         if (v98 && !B(arg0,0x4c5) && fn_1_24F10((void *)((Sig_fn_1_24F10_Fn_1_24F10 *)arg0),damage0)) v94 = 1;
-        fn_1_F7338(S(arg0,0x474),(void *)4,(void *)12);
+        RumbleSetIfEnabled(S(arg0,0x474),(void *)4,(void *)12);
         lbl_8006DBAC((void *)&arg1->vecEC);
         psvec_scale(&loc_64,0.5f,&loc_1C);
         fn_8006E2B0(&loc_1C,&loc_1C);
@@ -3208,15 +3208,15 @@ s32 fn_1_239C4(struct fn_1_239C4_Arg0 *arg0, struct fn_1_239C4_Arg0 *arg1) {
             fn_1_2A318((void *)((Sig_fn_1_2A318_Fn_1_2A318 *)arg0));
             if (S(arg0,0x475) != -1 && !(U(arg0,0)&0x4000200)) sound_se_play(0xa9092100);
         }
-        fn_1_F7338(S(arg1,0x474),(void *)4,(void *)12);
+        RumbleSetIfEnabled(S(arg1,0x474),(void *)4,(void *)12);
         v1 = damage0+v1;
         }
         if (v1 > ((f64)(0.40000000000000002))) {
-            fn_1_F7338(S(arg0,0x474),(void *)2,(void *)9);
-            fn_1_F7338(S(arg1,0x474),(void *)2,(void *)9);
+            RumbleSetIfEnabled(S(arg0,0x474),(void *)2,(void *)9);
+            RumbleSetIfEnabled(S(arg1,0x474),(void *)2,(void *)9);
         } else if (v1 > ((f64)(0.10000000000000001))) {
-            fn_1_F7338(S(arg0,0x474),(void *)3,(void *)9);
-            fn_1_F7338(S(arg1,0x474),(void *)3,(void *)9);
+            RumbleSetIfEnabled(S(arg0,0x474),(void *)3,(void *)9);
+            RumbleSetIfEnabled(S(arg1,0x474),(void *)3,(void *)9);
         }
         if (U(arg0,0)&0x80) F(arg0,0x184) = 0.0f;
         if (U(arg1,0)&0x80) F(arg1,0x184) = 0.0f;
@@ -3479,7 +3479,7 @@ void fn_1_25004(Fn_1_25004_Obj *self) {
     result = (Fn_1_25004_Result *)fn_1_868C0(self->field04);
     if ((self->flags58c & 0x10) == 0) {
         if ((s8)self->field474 != -1) {
-            fn_1_F7338((s8)self->field474, (void *)(2), (void *)(0x1e));
+            RumbleSetIfEnabled((s8)self->field474, (void *)(2), (void *)(0x1e));
         }
         zero = (0.0f);
         self->flags00 |= 0x800;
@@ -4121,11 +4121,11 @@ void fn_1_266A8(CollisionObject *obj)
         }
         if ((obj->flags & 0x10) && obj->field_17c > 0.1) {
             if (collisionLength > 2.0) {
-                fn_1_F7338(obj->field_474, (void *)2, (void *)9);
+                RumbleSetIfEnabled(obj->field_474, (void *)2, (void *)9);
             } else if (collisionLength > 0.5) {
-                fn_1_F7338(obj->field_474, (void *)3, (void *)9);
+                RumbleSetIfEnabled(obj->field_474, (void *)3, (void *)9);
             } else {
-                fn_1_F7338(obj->field_474, (void *)4, (void *)9);
+                RumbleSetIfEnabled(obj->field_474, (void *)4, (void *)9);
             }
         }
     }
@@ -4167,11 +4167,11 @@ void fn_1_266A8(CollisionObject *obj)
             }
             if (obj->field_17c > 0.1f) {
                 if (damage > 0.4) {
-                    fn_1_F7338(obj->field_474, (void *)2, (void *)9);
+                    RumbleSetIfEnabled(obj->field_474, (void *)2, (void *)9);
                 } else if (damage > 0.2) {
-                    fn_1_F7338(obj->field_474, (void *)3, (void *)9);
+                    RumbleSetIfEnabled(obj->field_474, (void *)3, (void *)9);
                 } else {
-                    fn_1_F7338(obj->field_474, (void *)4, (void *)9);
+                    RumbleSetIfEnabled(obj->field_474, (void *)4, (void *)9);
                 }
             }
             if ((obj->flags & 0x800000) && obj->field_214 == 0 && obj->field_593 == 0) {
@@ -4393,7 +4393,7 @@ f32 fn_1_26F34(u32 arg0, f32 arg1, f32 arg2, f32 arg3) {
   U(0)&=~0x40; U(0)|=0x20;
   if(v16<K(68)) v16=K(68);
   F(0x228)=(F(0x228)+((K(78)*F(0x230))*v16));
-  fn_1_F7338(((Fn_1_26F34Arg0 *)arg0)->unk_474,(void *)3,(void *)15);
+  RumbleSetIfEnabled(((Fn_1_26F34Arg0 *)arg0)->unk_474,(void *)3,(void *)15);
   if(B(0x4b2)<100) B(0x4b2)++;
  } else if(B(0x18a)) {
   U(0)=v1&~0x40; U(0)|=0x20;
@@ -4406,7 +4406,7 @@ f32 fn_1_26F34(u32 arg0, f32 arg1, f32 arg2, f32 arg3) {
   if(v16<K(68)) v16=K(68);
   if(B(0x217)<100) B(0x217)++;
   F(0x228)=(F(0x228)+(F(0x230)*v16));
-  fn_1_F7338(((Fn_1_26F34Arg0 *)arg0)->unk_474,(void *)1,(void *)15);
+  RumbleSetIfEnabled(((Fn_1_26F34Arg0 *)arg0)->unk_474,(void *)1,(void *)15);
  } else {
   U(0)&=0xffdfff9f;
   F(0x228)=(F(0x228)-((K(34)+(K(1C)*F(0x228)))/K(258)));
@@ -5852,7 +5852,7 @@ int fn_1_2A694(O *self, void *arg1, Vec3 *swap, u32 mask, Vec3 *out0, Vec3 *out1
  if(((0) != swap)){u32 t=*(u32 *)swap;*(u32 *)swap=*(((1) + ((u32 *)swap)));*(((1) + ((u32 *)swap)))=t;}
  if(status!=0){result=fn_1_14F04(); if(result->hits[4].flags==0x100){self->flags|=0x800;status=0;}else{
   *out0=result->hits[4].correction; *out1=local;
-  if((result->hits[4].flags&0x600)!=0){actor=(Fn1_2A694Actor *)fn_1_868C0(self->id);if((self->field58c&0x10)==0){if((s8)self->v474!=-1)fn_1_F7338((s8)self->v474,(void *)2,(void *)30);
+  if((result->hits[4].flags&0x600)!=0){actor=(Fn1_2A694Actor *)fn_1_868C0(self->id);if((self->field58c&0x10)==0){if((s8)self->v474!=-1)RumbleSetIfEnabled((s8)self->v474,(void *)2,(void *)30);
    self->flags|=0x800;self->flags|=0x80;self->flags|=0x00800000;self->flags|=0x40000000;self->field58c|=0x10;
    self->unk_184=0.0f;self->unk_224=0.0f;
    self->unk_94=0.0f;self->unk_98=0.0f;self->unk_9c=0.0f;self->unk_a0=0.0f;self->unk_a4=0.0f;self->unk_a8=0.0f;self->unk_17c=0.0f;
@@ -5922,7 +5922,7 @@ int fn_1_2A8D0(Sig_fn_1_2A694_O_2A8D0 * arg0, u8 * arg1, u32 * arg2, u32 arg3, V
                 t5 = (Fn1_2A694Actor *)fn_1_868C0(arg0->id);
                 if (!(arg0->field58c & 0x10)) {
                     if (arg0->v474 != -1) {
-                        fn_1_F7338(arg0->v474, (void *)(2), (void *)(30));
+                        RumbleSetIfEnabled(arg0->v474, (void *)(2), (void *)(30));
                     }
                     arg0->flags |= 0x800;
                     arg0->flags |= 0x80;
@@ -6383,7 +6383,7 @@ void fn_1_2BA48(St *p) {
 				p->unk_58c = p->unk_58c | 0x100;
 				g->unk_390 = g->unk_390 | 0x200000;
 				if ((s8)p->unk_474 != -1) {
-					fn_1_F7338((s8)p->unk_474, (void *)(2), (void *)(0x1e));
+					RumbleSetIfEnabled((s8)p->unk_474, (void *)(2), (void *)(0x1e));
 				}
 			}
 			if (lbl_801A66C8 + p->unk_4 == 0) {

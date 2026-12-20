@@ -780,7 +780,7 @@ extern int MPV_GetLinkFlags(void *movie, void *out_a, void *out_b);
 extern int SFMPVF_GetNumFrm(void *);
 extern fn_12_26B18_MovieData *SFMPVF_HoldFrm(void *, int *);
 extern void fn_12_269E4(struct fn_12_269E4_Arg0 *arg0, struct fn_12_269E4_Arg1 *arg1, struct fn_12_269E4_Arg2 *arg2);
-void SFTIM_InitTtu(SfdTimerTimeUnit *unit, int scale);
+extern void SFTIM_InitTtu(void *, s32 value);
 extern s32 fn_12_334FC(s32 a, s32 b, s32 c);
 extern void fn_12_CA84(void *decoder, void *buffer, int capacity); /* MPV_SetPicUsrBuf */
 extern void fn_12_CA60(void *decoder, void **buffer, int *size); /* MPV_GetPicUsr */
@@ -799,7 +799,6 @@ extern s32 SFBUF_GetRTot(void *, s32 buffer);
 extern int SFCON_IsEndcodeSkip(void *);
 extern int SFCON_ReadTotSmplQue(void *, s32 *samples, s32 *sample_rate);
 extern void SFCON_UpdateConcatTime(void *arg0, int arg1);
-extern void fn_12_2EE48(void *, s32 value);
 extern int mpv_classify_start_code(const u8 *data);
 extern int SFCON_IsVideoEndcodeSkip(void *);
 extern int SFBUF_GetTermFlg(void *, s32 buffer);
@@ -1605,8 +1604,8 @@ static inline int sfmpv_UpdateConcatTime(b_fn_12_28CC4_SfdHandle *handle) {
         SFCON_UpdateConcatTime(handle, concat_time);
         work->concat_count++;
     }
-    fn_12_2EE48(&timer->initial, 0x7FFFFFFF);
-    fn_12_2EE48(&timer->maximum, -1);
+    SFTIM_InitTtu(&timer->initial, 0x7FFFFFFF);
+    SFTIM_InitTtu(&timer->maximum, -1);
     work->decode_mode = 0xC0;
     return 0;
 }

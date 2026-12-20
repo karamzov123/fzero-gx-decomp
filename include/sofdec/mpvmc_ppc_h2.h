@@ -4,7 +4,7 @@
 #include "types.h"
 
 /* CRI Sofdec MPEG motion compensation, 8x8 chroma block with horizontal half-pel interpolation: the
- * PowerPC kernels of MPVMC08_OneRefH2 (movie_module fn_12_D55C), one per source alignment modulo 4.
+ * PowerPC kernels of MPVMC08_OneRefH2 (movie_module MPVMC08_OneRefH2), one per source alignment modulo 4.
  * Each expansion does two rows: it builds the row and its right neighbour as word pairs (A,B) and (C,D),
  * averages them bytewise with rounding as (p & q) + ((p ^ q) & m2) + (((p ^ q) & m1) >> 1), stores two
  * words, steps the source by the stride, and finally advances the destination by 16 bytes.
