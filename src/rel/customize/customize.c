@@ -58,7 +58,7 @@ void DrawOrdSys(void); /* rel/main_rel/ord_tbl.c */
 void LightMain(void *); /* rel/main_rel/light.c */
 void fn_3_11FA0(void); /* rel/customize/emb_paste_editor.c */
 void fn_3_130A8(void); /* rel/customize/emblem.c */
-void fn_1_3C78(void); /* rel/main_rel/_prolog_b.c */
+void timer_clear_flag_da4(void); /* rel/main_rel/_prolog_b.c */
 void fn_1_41A8(void); /* rel/main_rel/_prolog_b.c */
 void fn_1_6400(void); /* rel/main_rel/camera.c */
 void fn_1_8D168(void *); /* rel/main_rel/car.c */
@@ -90,7 +90,7 @@ void fn_3_2B774(void); /* rel/customize/toolkit_b.c */
 void fn_1_4A00(s32, u8, void *); /* rel/main_rel/alloc.c */
 void sound_se_play(u32); /* rel/main_rel/sound.c */
 void fn_1_407C(void); /* rel/main_rel/_prolog_b.c */
-void fn_1_3CC4(void); /* rel/main_rel/_prolog_b.c */
+void timer_set_flag_da6(void); /* rel/main_rel/_prolog_b.c */
 void camera_update(void); /* rel/main_rel/camera.c */
 void fn_8006CE1C(f32); /* dol/lg/lg_view.c */
 void fn_1_48140(int); /* rel/main_rel/bitmap.c */
@@ -134,7 +134,7 @@ void fn_1_FDC00(void *, void *, f32); /* rel/main_rel/bg_cas_c.c */
 void fn_1_7F3AC(void *); /* rel/main_rel/car.c: defined with four parameters, called with one */
 void fn_3_11FB4(u8, u8, void *); /* rel/customize/emb_paste_editor.c (defined with a u32) */
 f32 get_aspect_ratio(void); /* rel/main_rel/prog_b.c */
-void fn_1_DCE60(void *); /* rel/main_rel/bg_for.c: defined with a second (f32 aspect) parameter; callers pass one */
+void bg_for_init_camera(void *); /* rel/main_rel/bg_for.c: defined with a second (f32 aspect) parameter; callers pass one */
 void fn_1_80F1C(s32, void *); /* rel/main_rel/car.c */
 void fn_1_14DBCC(void *); /* rel/main_rel/sel_static_disp_c.c */
 void fn_80071718(void *); /* dol/av/avload.c */
@@ -1060,7 +1060,7 @@ void fn_3_844(void) {
 void fn_3_8F8(void) {
     fn_1_435C(lbl_3_bss_2084C);
     fn_1_407C();
-    fn_1_3CC4();
+    timer_set_flag_da6();
     camera_update();
     fn_1_435C(lbl_3_bss_20850);
     fn_1_407C();
@@ -1072,7 +1072,7 @@ void _epilog(void) {
     u16 i;
 
     fn_8006CE1C(0.0f);
-    fn_1_3C78();
+    timer_clear_flag_da4();
     fn_1_435C(lbl_3_bss_2084C);
     fn_1_41A8();
     fn_1_435C(lbl_3_bss_20850);
@@ -2928,7 +2928,7 @@ void fn_3_5CE4(Vec3 *pos, Vec3 *target) {
     fn_80008BA8(&lbl_3_bss_6DD78.target, &target, sizeof(Vec3));
     lbl_3_bss_6DD78.up = up;
     get_aspect_ratio();
-    fn_1_DCE60(&lbl_3_bss_6DD78);
+    bg_for_init_camera(&lbl_3_bss_6DD78);
 }
 
 /* ==== fn_3_5D84 ==== */

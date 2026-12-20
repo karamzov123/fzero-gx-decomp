@@ -4075,14 +4075,14 @@ void fn_16_96C(void) {
 /* --- rel/profile/fn_16_9EC.c --- */
 
 #include "rel/profile/profile_shared.h"
-extern void fn_1_3CC4(void);
+extern void timer_set_flag_da6(void);
 extern void fn_1_407C(void);
 
 
 void fn_16_9EC(void) {
     fn_1_435C(lbl_16_bss_14C);
     fn_1_407C();
-    fn_1_3CC4();
+    timer_set_flag_da6();
     fn_1_435C(lbl_16_bss_150);
     fn_1_407C();
 }

@@ -1322,8 +1322,8 @@ extern void GXInitTexObj(void *, void *, u16, u16, s32, s32, s32, u8);
 extern u32 camera_forward_status(void);
 extern s16 camera_get_entry_field_0xa4(u32);
 extern s32 fn_1_15578(Vec3 *from, Vec3 *to, u32 *arg2, Vec3 *normal, u32 mask, s32 *arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9);
-extern void fn_1_3BDC(u32);
-extern u32 fn_1_3C18(s32 arg0);
+extern void timer_slot_start(u32);
+extern u32 timer_slot_elapsed_us(s32 arg0);
 extern s16 fn_1_3F0C8(void);
 extern s32 fn_1_3F164(void);
 extern s32 fn_1_3FC58(void);
@@ -1374,7 +1374,7 @@ extern u32 fn_1_867CC(u32, void *);
 extern void *fn_1_868C0(s8);
 extern s32 fn_1_8C66C(s16 index);
 extern void *fn_1_9CE1C(const char *, s32);
-extern void fn_1_9EA94(void *);
+extern void bg_draw_sprite(void *);
 extern void ptclput_init(void);
 extern void ptclput_free(void);
 extern void ptclput_reset(void);
@@ -1819,7 +1819,7 @@ void Effect(void) {
         lbl_1_bss_6C860 = 0;
         lbl_1_bss_6C864 = 0;
         lbl_1_bss_6C868 = 0;
-        fn_1_3BDC(9);
+        timer_slot_start(9);
         for (count = 0xbe; count > 0; count--) {
             if (entry->state != 0) {
                 entry->timer -= 1;
@@ -1847,7 +1847,7 @@ void Effect(void) {
             }
             entry++;
         }
-        fn_1_3C18(9);
+        timer_slot_elapsed_us(9);
     }
 }
 /* fzgx:end Effect */
@@ -1908,7 +1908,7 @@ void EffectDisp(void) {
     u16 mask;
     u32 best;
 
-    fn_1_3BDC(9);
+    timer_slot_start(9);
     if (fn_1_3F164() != 0) {
         lbl_1_data_1D628 = 1;
     }
@@ -1998,7 +1998,7 @@ void EffectDisp(void) {
         }
     }
 
-    value = fn_1_3C18(9);
+    value = timer_slot_elapsed_us(9);
     best = lbl_1_bss_6C854;
     if (value > best) {
         best = value;
@@ -2043,7 +2043,7 @@ void EffectDispAfter(void) {
     u32 max_count;
 
     if (lbl_1_bss_6C848 != 0) {
-        fn_1_3BDC(9);
+        timer_slot_start(9);
 
         entry = lbl_1_bss_6C848;
         count = 190;
@@ -2071,7 +2071,7 @@ void EffectDispAfter(void) {
             entry++;
         } while (count > 0);
 
-        count = fn_1_3C18(9);
+        count = timer_slot_elapsed_us(9);
         max_count = lbl_1_bss_6C858;
         if (count > max_count) {
             max_count = count;
@@ -4431,7 +4431,7 @@ lbl_8006DB74(&loc_AC); lbl_8006D848((t33-v61)/t33); lbl_8006DFC4(&loc_AC);
 }
 *(Vec3 *)&loc_54=v54->pos;
 (*(f32 *)((u8 *)(&loc_54)+(12))) =0.7071067690849304f*v61; (*(u16 *)((u8 *)(&loc_54)+(16))) =0;
-fn_1_9EA94((struct Sig_fn_1_9EA94_fn_1_9EA94_Arg0 *)&loc_54);
+bg_draw_sprite((struct Sig_fn_1_9EA94_fn_1_9EA94_Arg0 *)&loc_54);
 }
 lbl_8006D9D8((CamEntry *)&loc_3C); lbl_8006D7B0();
 if(test_sphere_in_frustum(&v54->pos,v61)!=0) {
@@ -4442,7 +4442,7 @@ lbl_8006DB74(&loc_AC); lbl_8006D848((t41-v61)/t41); lbl_8006DFC4(&loc_AC);
 }
 *(Vec3 *)&loc_54=v54->pos;
 (*(f32 *)((u8 *)(&loc_54)+(12))) =0.7071067690849304f*v61; (*(u16 *)((u8 *)(&loc_54)+(16))) =0;
-fn_1_9EA94((struct Sig_fn_1_9EA94_fn_1_9EA94_Arg0 *)&loc_54);
+bg_draw_sprite((struct Sig_fn_1_9EA94_fn_1_9EA94_Arg0 *)&loc_54);
 }
 if(v0->unk_B2 == 1) {
 v76=EFFECT_MODEL(EFFECT_MODEL_36) ;
@@ -4662,7 +4662,7 @@ void fn_1_5F9B8(EffectObject *effect) {
         light.pos = glow->pos;
         light.radius = 0.70710677f * radius;
         light.flags = 0;
-        fn_1_9EA94(&light);
+        bg_draw_sprite(&light);
     }
 }
 /* fzgx:end fn_1_5F9B8 */
@@ -6406,7 +6406,7 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
             loc_38.unk_0 = v42->unk_8;
             loc_38.unk_C = 0.7071067690849304f * v54;
             loc_38.unk_10 = 0;
-            fn_1_9EA94(&loc_38);
+            bg_draw_sprite(&loc_38);
         }
         v35++;
         v2 = ((v2 + 1) % 8);
@@ -7100,7 +7100,7 @@ void fn_1_65748(fn_1_65748_Event *event) {
         light.pos = model->pos;
         light.radius = 0.70710677f * radius;
         light.flags = 0;
-        fn_1_9EA94(&light);
+        bg_draw_sprite(&light);
     }
 }
 /* fzgx:end fn_1_65748 */

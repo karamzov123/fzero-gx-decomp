@@ -38,11 +38,11 @@
     "fn_1_3B34",
     "fn_1_3BB0",
     "fn_1_3BC0",
-    "fn_1_3BDC",
-    "fn_1_3C18",
-    "fn_1_3C78",
-    "fn_1_3C98",
-    "fn_1_3CC4",
+    "timer_slot_start",
+    "timer_slot_elapsed_us",
+    "timer_clear_flag_da4",
+    "timer_set_flag_da5",
+    "timer_set_flag_da6",
     "fn_1_3CF0",
     "fn_1_3F8C",
     "fn_1_4010",
@@ -2347,11 +2347,11 @@
         "project_z_to_depth24",
         "peek_z_add_node",
         "peek_z_remove_node",
-        "fn_1_9E608",
-        "fn_1_9EA94",
-        "fn_1_9EDE8",
-        "fn_1_9F164",
-        "fn_1_9F4B4"
+        "bg_draw_sprite_list",
+        "bg_draw_sprite",
+        "bg_draw_quad",
+        "bg_draw_quad_nostate",
+        "bg_draw_sprite_nostate"
       ],
       "confidence": {
         "text+data": 14,
@@ -3250,8 +3250,8 @@
       ],
       "anchor_refs": [],
       "functions": [
-        "fn_1_D6748",
-        "fn_1_D6C10"
+        "bg_lig_spawn_line_particle",
+        "bg_lig_spawn_spark_particle"
       ],
       "confidence": {
         "text+data": 2,
@@ -3431,10 +3431,10 @@
         904180
       ],
       "functions": [
-        "fn_1_DCBF4",
-        "fn_1_DCE60",
+        "bg_for_add_spot_light",
+        "bg_for_init_camera",
         "FixCameraExec",
-        "fn_1_DCF54"
+        "bg_for_set_camera_pose"
       ],
       "confidence": {
         "text+data": 2,
@@ -5298,9 +5298,9 @@
         1423116
       ],
       "functions": [
-        "fn_1_15B70C",
-        "fn_1_15B970",
-        "fn_1_15BA78"
+        "bg_win_register_entry",
+        "bg_win_load_string_table",
+        "bg_win_lookup_string"
       ],
       "confidence": {
         "text+data": 9,

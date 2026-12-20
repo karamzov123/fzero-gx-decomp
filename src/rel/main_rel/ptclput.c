@@ -18,8 +18,8 @@ extern Obj_1_bss_6EA88 lbl_1_bss_6EA88;
 Obj_1_bss_6EA88 lbl_1_bss_6EA88 __attribute__((aligned(8)));
 
 #include "mathutil_data.h"
-extern void fn_1_9F164(void *);
-extern void fn_1_9F4B4(void *);
+extern void bg_draw_quad_nostate(void *);
+extern void bg_draw_sprite_nostate(void *);
 extern void lbl_8006D7B0(void);
 extern void lbl_8006D848(f32);
 extern u16 lbl_1_bss_6EA94;
@@ -179,7 +179,7 @@ void ptclput_draw(void) {
     fn_8007245C(0x2200);
     for (i = 0, off = 0; i < mgr->unk_C; off += 0x40, i++) {
         fn_80073778(*(void **)(mgr->unk_4 + off + 0x24), 0);
-        fn_1_9F164((void *)(mgr->unk_0 + off));
+        bg_draw_quad_nostate((void *)(mgr->unk_0 + off));
     }
     mgr->unk_C = 0;
 
@@ -222,7 +222,7 @@ void ptclput_draw(void) {
         }
         e.pos = model->pos;
         e.unk_C = 0.70710677f * radius;
-        fn_1_9F4B4(&e);
+        bg_draw_sprite_nostate(&e);
     }
     mgr->unk_E = 0;
 }

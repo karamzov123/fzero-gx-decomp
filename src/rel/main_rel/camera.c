@@ -85,7 +85,7 @@ extern s8 lbl_1_bss_6F2C4;
 extern u32 lbl_1_bss_6F2C8[4];
 extern u8 lbl_1_bss_6F520[4];
 extern u8 lbl_1_bss_6F59C[];
-extern void fn_1_DCE60(void *);
+extern void bg_for_init_camera(void *);
 extern u32 fn_1_435C(u32 value);
 extern s32 fn_1_3F8C(char *name, void *func, void *arg, u32 priority);
 extern void FixCameraExec(void);
@@ -2288,7 +2288,7 @@ typedef struct {
 
 
 
-extern void fn_1_DCE60(void *);
+extern void bg_for_init_camera(void *);
 extern void FixCameraExec(void);
 
 void fn_1_857C(s8 arg0) {
@@ -2298,7 +2298,7 @@ void fn_1_857C(s8 arg0) {
     (*(fn_1_857C_Fn847C_CameraState * *)&lbl_1_bss_F68)->unk_48 = 0xb;
     lbl_1_data_3310 = &lbl_1_bss_7ADE8;
     get_aspect_ratio();
-    fn_1_DCE60(lbl_1_data_3310);
+    bg_for_init_camera(lbl_1_data_3310);
     fn_1_435C((*(fn_1_857C_Fn847C_CameraState * *)&lbl_1_bss_F68)->unk_50);
     result = fn_1_3F8C("FixCameraExec", FixCameraExec, lbl_1_data_3310, 0x14);
     {

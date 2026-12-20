@@ -78,7 +78,7 @@ extern u32 fn_1_435C(u32);
 extern void fn_1_407C(void);
 extern s32 fn_1_154C84(void);
 extern u8 fn_1_154E24(void);
-extern void fn_1_3CC4(void);
+extern void timer_set_flag_da6(void);
 extern void fn_1_1596DC(u32);
 extern u32 fn_1_484CC(u32);
 extern void sound_scene_end(u32);
@@ -439,7 +439,7 @@ void fn_13_CDC(void) {
             lbl_1_bss_96A = SCENE_ID(0xA9);
             lbl_13_bss_40 = SCENE_ID(0xA8);
         }
-        fn_1_3CC4();
+        timer_set_flag_da6();
         fn_1_435C(lbl_13_bss_44);
         fn_1_407C();
     }

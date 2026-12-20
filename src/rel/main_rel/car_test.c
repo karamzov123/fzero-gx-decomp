@@ -54,8 +54,8 @@ typedef struct Line3 {
 
 #include "game/game_main.h"
 
-extern u32 fn_1_3C18(u32);
-extern void fn_1_3BDC(u32);
+extern u32 timer_slot_elapsed_us(u32);
+extern void timer_slot_start(u32);
 extern void fn_1_55210(void *);
 extern void fn_1_57714(s32);
 extern void fn_1_5773C(Vec3 *, Vec3 *, GXColor *);
@@ -274,7 +274,7 @@ void fn_1_7C2A0(Car *car) {
         fn_1_A7854(car, NULL);
         lbl_8006DB30();
         car->lod = lbl_1_bss_6D7E8->lod;
-        fn_1_3BDC(3);
+        timer_slot_start(3);
         if (lbl_1_bss_6D7E8->model == count) {
             i = 0;
             k = 0;
@@ -309,7 +309,7 @@ void fn_1_7C2A0(Car *car) {
             fn_1_55210(car->lods[lbl_1_bss_6D7E8->lod].models[lbl_1_bss_6D7E8->model]);
         }
         {
-            s16 r = fn_1_3C18(3);
+            s16 r = timer_slot_elapsed_us(3);
             fn_1_A8EF8(0x140, 0x190);
             fn_1_A8DD4("cpu:%d\n", r);
         }

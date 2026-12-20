@@ -190,7 +190,7 @@ extern void fn_1_3CF0(u32, u32);
 extern u16 fn_1_3F8C(const char *, void (*)(), void *, s32);
 extern u32 fn_1_435C(u32);
 extern void fn_1_407C(void);
-extern void fn_1_3CC4(void);
+extern void timer_set_flag_da6(void);
 extern void fn_1_41A8(void);
 extern void fn_1_4310(u32);
 extern void fn_1_4A00(s32, u8, u32);
@@ -272,7 +272,7 @@ extern void EnemyTotalControlMain(void);
 extern void fn_1_C47B4(void);
 extern void fn_1_C6F80(u32);
 extern void fn_1_CFCA4(f32, f32, const char *, f32);
-extern void fn_1_DCF54(Vec3 *, Vec3 *, Vec3 *);
+extern void bg_for_set_camera_pose(Vec3 *, Vec3 *, Vec3 *);
 extern s32 fn_1_FA004(void);
 extern void fn_1_FA01C(void);
 extern s32 fn_1_FA088(void);
@@ -507,7 +507,7 @@ void fn_15_260(void) {
     }
     fn_1_435C(lbl_15_bss_C);
     fn_1_407C();
-    fn_1_3CC4();
+    timer_set_flag_da6();
     if (fn_1_8DB94() != 0) {
         fn_1_86254(0);
         get_line_update();
@@ -804,7 +804,7 @@ void fn_15_B90(void) {
                     Vec3 look = {-346.419f, 508.693f, 656.996f};
                     Vec3 up = {0.0f, 1.0f, 0.0f};
 
-                    fn_1_DCF54(&pos, &look, &up);
+                    bg_for_set_camera_pose(&pos, &look, &up);
                 }
                 fn_1_4A00(1, 30, lbl_15_bss_10);
             } else {
@@ -823,7 +823,7 @@ void fn_15_B90(void) {
             Vec3 look = {-346.419f, 508.693f, 656.996f};
             Vec3 up = {0.0f, 1.0f, 0.0f};
 
-            fn_1_DCF54(&pos, &look, &up);
+            bg_for_set_camera_pose(&pos, &look, &up);
         }
         fn_1_4A00(1, 30, lbl_15_bss_10);
     } else {

@@ -71,7 +71,7 @@ extern s32 ARCInitHandle(void *header, ArcInfo *info);
 extern s32 ARCConvertPathToEntrynum(ArcInfo *info, const char *path);
 
 extern void reset_exec(void);
-extern void fn_1_3BDC(u32 arg0);
+extern void timer_slot_start(u32 arg0);
 extern u32 lbl_1_bss_958[2];
 
 extern u32 GXSetTevColor(u32, void *);
@@ -784,7 +784,7 @@ s32 fn_1_465D0(const char *path, s32 kind) {
     }
 
     if (lbl_1_bss_384C0 == lbl_1_bss_384C4) {
-        fn_1_3BDC(2);
+        timer_slot_start(2);
     }
 
     index = lbl_1_bss_384C0;

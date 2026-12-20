@@ -2237,8 +2237,8 @@ extern void fn_1_25004(void *);
 extern void fn_1_250F8(CarBody *);
 extern void fn_1_266A8(CarBody *);
 extern MachineRecord *fn_1_36AD0(void);
-extern void fn_1_3BDC(s32);
-extern s16 fn_1_3C18(s32);
+extern void timer_slot_start(s32);
+extern s16 timer_slot_elapsed_us(s32);
 extern void fn_1_3EF14(void *);
 extern s32 fn_1_3EFA8(void);
 extern s16 fn_1_3F0C8(void);
@@ -10886,9 +10886,9 @@ void fn_1_8DBB0(void) {
              * s32 level MWCC takes the counter from it and the result dies before the calls (62 lines). */
             level = got;
             car->lod = level;
-            fn_1_3BDC(0);
+            timer_slot_start(0);
             fn_1_84860((void *)car);
-            row[level] = fn_1_3C18(0);
+            row[level] = timer_slot_elapsed_us(0);
             lod = got;
         }
         row += 5;

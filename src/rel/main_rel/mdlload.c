@@ -77,7 +77,7 @@ extern void fn_1_103264(void *ptr, void *arg);
 extern void fn_1_105AB8(void *base, s32 index);
 extern void fn_1_106084(u32, int, f32, f32, f32);
 extern void fn_1_1067A8(void *obj, f32 value, f32 limit);
-extern void fn_1_D6748(void *obj, u32 *arg1, s16 arg2);
+extern void bg_lig_spawn_line_particle(void *obj, u32 *arg1, s16 arg2);
 
 void *fn_1_D3B6C(AvModelArchive *model);
 void fn_1_D3BE8(void *resource);
@@ -531,7 +531,7 @@ void fn_1_D41D8(void) {
             divisor = (u16)item->unk_C;
             remainder = random_value % divisor;
             if ((remainder >> 7) == 0) {
-                fn_1_D6748(item, &item->unk_14, item->unk_E);
+                bg_lig_spawn_line_particle(item, &item->unk_14, item->unk_E);
             }
         }
         i++;

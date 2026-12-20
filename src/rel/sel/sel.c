@@ -177,7 +177,7 @@ extern s16 fn_1_8D7C8(void);
 extern void fn_1_12F17C(void);
 extern void fn_1_36ADC(void);
 extern void fn_1_407C(void);
-extern void fn_1_3CC4(void);
+extern void timer_set_flag_da6(void);
 extern void fn_1_12C060(void *);
 extern void sound_stream_fade_update(void);
 extern void fn_1_41A8(void);
@@ -1515,7 +1515,7 @@ void fn_10_834(void) {
 void fn_10_AB8(void) {
     fn_1_435C((void *)(lbl_10_bss_49384));
     fn_1_407C();
-    fn_1_3CC4();
+    timer_set_flag_da6();
     fn_1_435C((void *)(lbl_10_bss_49388));
     fn_1_407C();
 }

@@ -493,7 +493,7 @@ void fn_1_D7C44(LigEvt *arg0) {
 	fn_800728A8(1, 3, 1, 7);
 	fn_80074918(1, 3, 0);
 	lbl_8006D758();
-	fn_1_9EDE8(&obj);
+	bg_draw_quad(&obj);
 }
 
 #include "rel/main_rel/bg_lig.h"
@@ -888,7 +888,7 @@ void fn_1_D8878(LigSource *src) {
     fn_800720B0(0);
     fn_800728A8(1, 3, 1, 7);
     lbl_8006D758();
-    fn_1_9EDE8(&packet);
+    bg_draw_quad(&packet);
 }
 
 void fn_1_D8CA8(fn_1_D8CA8_LigObject *obj) {

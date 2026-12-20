@@ -16,7 +16,7 @@ typedef struct {
     } color;
 } BackgroundQuad;
 
-void fn_1_9EDE8(BackgroundQuad *quad);
+void bg_draw_quad(BackgroundQuad *quad);
 
 f32 fn_1_9DDA8(s32 count, BackgroundCurveKey *keys, s32 derivative, f32 t);
 f32 fn_1_9DFB8(s32 count, const BackgroundCurveKey *keys, s32 *cursor, s32 derivative, f32 t);

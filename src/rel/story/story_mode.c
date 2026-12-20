@@ -162,8 +162,8 @@ extern void fn_1_12F30C(u32, u8 *);
 extern u32 fn_1_12F10C(u32);
 extern char *fn_1_12D254(s16, u32);
 extern void fn_1_3CF0(u32, s32);
-extern void fn_1_3CC4(void);
-extern void fn_1_3C78(void);
+extern void timer_set_flag_da6(void);
+extern void timer_clear_flag_da4(void);
 extern void fn_1_41A8(void);
 extern void fn_1_407C(void);
 extern u32 fn_1_426C(u32);
@@ -4536,7 +4536,7 @@ void fn_7_25C(void) {
     if (lbl_7_bss_8 > 0) {
         lbl_7_bss_8--;
     }
-    fn_1_3CC4();
+    timer_set_flag_da6();
     fn_1_435C(lbl_7_bss_1C);
     if ((s8)camera_get_state() == -1) {
         fn_1_407C();
@@ -4552,7 +4552,7 @@ void fn_7_25C(void) {
 
 /* fzgx:begin _epilog */
 void _epilog(void) {
-    fn_1_3C78();
+    timer_clear_flag_da4();
     fn_1_A8F78();
     fn_1_46B4(__OSCurrHeap, (void *)lbl_7_bss_0, "story_mode.c", VERSION_SELECT(478, 478, 458));
     fn_1_435C(lbl_7_bss_18);

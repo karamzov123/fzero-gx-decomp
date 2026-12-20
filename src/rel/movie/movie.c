@@ -138,11 +138,11 @@ extern void fn_1_12B4(void);
 extern void fn_1_12FC(void);
 extern void fn_1_1300(void);
 extern void fn_1_3CF0(u32, u32);
-extern u32 fn_1_3CC4(u32);
+extern u32 timer_set_flag_da6(u32);
 extern u32 fn_1_407C(u32);
 extern u32 fn_1_435C(u32);
 extern void fn_1_41A8(u32);
-extern void fn_1_3C78(void);
+extern void timer_clear_flag_da4(void);
 extern s32 fn_1_3F8C(const char *, void (*)(void), u32, u32);
 extern void fn_1_4A00(s32, u8, u32);
 extern void fn_1_157940(void);
@@ -340,7 +340,7 @@ void fn_5_200(void) {
 /* fzgx:begin fn_5_220 */
 void fn_5_220(void) {
     fn_1_407C(fn_1_435C(sHeap0));
-    fn_1_3CC4(fn_1_407C(fn_1_435C(sHeap2)));
+    timer_set_flag_da6(fn_1_407C(fn_1_435C(sHeap2)));
     fn_1_407C(fn_1_435C(sHeap1));
     fn_1_407C(fn_1_435C(sHeap3));
 }
@@ -349,7 +349,7 @@ void fn_5_220(void) {
 /* fzgx:begin _epilog */
 void _epilog(void) {
     fn_8006CE1C(0.0f);
-    fn_1_3C78();
+    timer_clear_flag_da4();
     fn_1_157940();
     fn_1_41A8(fn_1_435C(sHeap0));
     fn_1_41A8(fn_1_435C(sHeap1));

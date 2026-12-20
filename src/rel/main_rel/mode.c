@@ -8,8 +8,8 @@ typedef struct { u32 name[8]; Fn f20; Fn f24; Fn f28; } T28;
 typedef struct { u32 name[8]; Fn f20; Fn f24; Fn f28; Fn f2c; } T30;
 
 extern void fn_1_12F194(void);
-extern void fn_1_3C98(void);
-extern void fn_1_3CC4(void);
+extern void timer_set_flag_da5(void);
+extern void timer_set_flag_da6(void);
 extern u32 camera_set_state_flag(u32);
 extern u32 fn_1_D31E0(u32);
 #include "game/game_main.h"
@@ -382,8 +382,8 @@ void fn_1_ECC(void) {
             lbl_1_data_460[lbl_1_bss_960].f2c();
             lbl_1_bss_964 = lbl_1_bss_960;
         }
-        fn_1_3C98();
-        fn_1_3CC4();
+        timer_set_flag_da5();
+        timer_set_flag_da6();
         lbl_1_bss_960 = -1;
         lbl_1_bss_962 = -1;
         return;
@@ -404,7 +404,7 @@ void fn_1_ECC(void) {
         lbl_1_data_7C0[lbl_1_bss_962].f24();
     }
     if (lbl_1_bss_96C != 0) {
-        fn_1_3C98();
+        timer_set_flag_da5();
         lbl_1_data_460[lbl_1_bss_960].f28();
     }
 
@@ -419,13 +419,13 @@ void fn_1_ECC(void) {
             lbl_1_bss_960 = -1;
         }
         if (lbl_1_bss_96C == 0) {
-            fn_1_3C98();
-            fn_1_3CC4();
+            timer_set_flag_da5();
+            timer_set_flag_da6();
             return;
         }
     }
     if (lbl_1_bss_96C == 0) {
-        fn_1_3C98();
+        timer_set_flag_da5();
         lbl_1_data_460[lbl_1_bss_960].f28();
     }
 }

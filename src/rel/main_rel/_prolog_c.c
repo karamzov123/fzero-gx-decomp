@@ -18,7 +18,7 @@ u8 lbl_1_bss_DA4 __attribute__((aligned(4)));
 u8 lbl_1_bss_DA5 __attribute__((aligned(1)));
 u8 lbl_1_bss_DA6 __attribute__((aligned(2)));
 
-void fn_1_3BDC(u32 arg0) {
+void timer_slot_start(u32 arg0) {
     u32 t0;
     t0 = OSGetTick();
     *(u32 *)((u8 *)&lbl_1_bss_D7C + (arg0 << 2)) = t0;
@@ -37,23 +37,23 @@ void fn_1_3BDC(u32 arg0) {
  * stores r3 to 8(r1) before OSGetTick and reloads it after, while its start function keeps the index in r31 as
  * here, so the spill comes from the original source. Also measured with no change (11 rows): a void * parameter,
  * a local for the tick, passing arg0 to the unprototyped OSGetTick, and 26 file flag combinations. */
-u32 fn_1_3C18(volatile s32 arg0) /* volatile: retail spills the slot index to the frame across OSGetTick */
+u32 timer_slot_elapsed_us(volatile s32 arg0) /* volatile: retail spills the slot index to the frame across OSGetTick */
 {
     return ((OSGetTick() - ((u32 *)(((u8 *)&lbl_1_bss_D7C)))[arg0]) * 8) / (OS_TIMER_CLOCK / 125000);
 }
 
-void fn_1_3C78(void) {
+void timer_clear_flag_da4(void) {
     if (lbl_1_bss_D78 == 0) { return; }
     lbl_1_bss_DA4 = 0;
 }
 
-void fn_1_3C98(void) {
+void timer_set_flag_da5(void) {
     if (lbl_1_bss_D78 == 0) { return; }
     if (lbl_1_bss_DA5 != 0) { return; }
     lbl_1_bss_DA5 = 1;
 }
 
-void fn_1_3CC4(void) {
+void timer_set_flag_da6(void) {
     if (lbl_1_bss_D78 == 0) {
         return;
     }

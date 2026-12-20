@@ -105,7 +105,7 @@ extern u32 fn_1_914(void);
 extern void fn_1_9A7A8(u32 *value);
 extern void fn_1_9AD54(void);
 extern void fn_1_9AD88(void);
-extern void fn_1_9EDE8(void *);
+extern void bg_draw_quad(void *);
 extern void fn_8006E294(void *);
 extern void fn_8006EDBC(Vec3 *arg0, Vec3 *arg1, s16 *arg2, s16 *arg3);
 extern void lbl_8006D1BC(s32, f32 *, f32 *);
@@ -515,13 +515,13 @@ void fn_1_FF038(void *owner_raw) {
                     sprite.unk0 = 1.3f * (0.70710677f * width);
                     lbl_8006D758();
                     fn_80073778(owner->unk428->texobj, 0);
-                    fn_1_9EDE8(&sprite);
+                    bg_draw_quad(&sprite);
                 } else {
                     sprite.unk4 = width;
                     sprite.unk0 = 0.6f * (0.70710677f * width);
                     lbl_8006D758();
                     fn_80073778(owner->unk42C->texobj, 0);
-                    fn_1_9EDE8(&sprite);
+                    bg_draw_quad(&sprite);
                 }
                 lbl_8006DCA4();
                 if (e->active) {
@@ -742,7 +742,7 @@ void fn_1_FFA0C(void *em_raw) {
                 fn_800728A8(1, 4, 1, 0);
                 lbl_8006D758();
                 fn_80073778(obj->texobj, 0);
-                fn_1_9EDE8(&params);
+                bg_draw_quad(&params);
             }
         }
     }

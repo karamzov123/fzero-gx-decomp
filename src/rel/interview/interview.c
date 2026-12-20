@@ -167,7 +167,7 @@ static inline s32 interview_ticket_shown(void) {
 #include "mathutil_data.h"
 #include "game/scene_work.h"
 extern void fn_1_407C(void);
-extern void fn_1_3CC4(void);
+extern void timer_set_flag_da6(void);
 extern void fn_1_B870(void);
 extern void camera_update_state(void);
 extern void fn_8006F4E0(void *arg0);
@@ -92912,7 +92912,7 @@ void fn_17_2B4(void) {
 
     fn_1_435C((void *)lbl_17_bss_14);
     fn_1_407C();
-    fn_1_3CC4();
+    timer_set_flag_da6();
     lbl_8006DD14(lbl_801A6D00->mtxB, lbl_801A66CC->unk_0);
     fn_1_B870();
     state = camera_get_state_object();

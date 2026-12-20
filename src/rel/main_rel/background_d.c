@@ -31,7 +31,7 @@ extern u32 lbl_8006D7B0(void);
 #include "dolphin/gx.h"
 #include "dolphin/GXVert.h"
 
-void fn_1_9E608(s32 count, BgSprite *list) {
+void bg_draw_sprite_list(s32 count, BgSprite *list) {
     BgSprite *sprites;
     s32 remaining;
     f32 v[4][3];
@@ -137,7 +137,7 @@ void fn_1_9E608(s32 count, BgSprite *list) {
     }
 }
 
-void fn_1_9EA94(BgSprite *sprite) {
+void bg_draw_sprite(BgSprite *sprite) {
     f32 v[4][3];
     BgColor col;
     f32 neg;
@@ -196,7 +196,7 @@ void fn_1_9EA94(BgSprite *sprite) {
     GXTexCoord2f32(0.0f, 1.0f);
 }
 
-void fn_1_9EDE8(BackgroundQuad *quad) {
+void bg_draw_quad(BackgroundQuad *quad) {
     f32 pos[3];
     u32 color;
     f32 v[4][3];
@@ -264,7 +264,7 @@ void fn_1_9EDE8(BackgroundQuad *quad) {
 
 extern void fn_800736C0();
 extern void lbl_8006E1D8(void *, f32, f32, f32);
-void fn_1_9F164(BackgroundQuad *quad) {
+void bg_draw_quad_nostate(BackgroundQuad *quad) {
     f32 pos[3];
     f32 radius;
     f32 v[4][3];
@@ -324,7 +324,7 @@ void fn_1_9F164(BackgroundQuad *quad) {
     }
 }
 
-void fn_1_9F4B4(BgSprite *sprite) {
+void bg_draw_sprite_nostate(BgSprite *sprite) {
     f32 v[4][3];
     BgColor col;
     f32 neg;

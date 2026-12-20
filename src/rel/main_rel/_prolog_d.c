@@ -65,8 +65,8 @@ struct fn_1_4374_Node {
     fn_1_4374_Node *prev;
 };
 
-extern void fn_1_3BDC(u32 arg0);
-extern u32 fn_1_3C18(s32);
+extern void timer_slot_start(u32 arg0);
+extern u32 timer_slot_elapsed_us(s32);
 extern void fn_1_43A4(void);
 extern void fn_1_4370(void);
 extern void fn_1_4374(fn_1_4374_Node **list, fn_1_4374_Node *node);
@@ -359,9 +359,9 @@ void fn_1_407C(void) {
                 (*(struct fn_1_407C_lbl_1_bss_DAC *)&lbl_1_bss_DAC).unk_0 = (s32)temp_r30;
                 (*(struct fn_1_407C_lbl_1_bss_DA8 *)&lbl_1_bss_DA8).unk_0 = (u32)temp_r30;
                 if (((temp_r28 == 0) || ((u8)(temp_r28 & var_r24->mask_14) != 0)) && (temp_r23 != NULL)) {
-                    fn_1_3BDC(5U);
+                    timer_slot_start(5U);
                     temp_r23(var_r24->arg);
-                    var_r24->time_1C = var_r24->time_1C + fn_1_3C18(5);
+                    var_r24->time_1C = var_r24->time_1C + timer_slot_elapsed_us(5);
                 }
                 (*(struct fn_1_407C_lbl_1_bss_DAC *)&lbl_1_bss_DAC).unk_0 = (s32)temp_r30;
                 (*(struct fn_1_407C_lbl_1_bss_DA8 *)&lbl_1_bss_DA8).unk_0 = (u32)temp_r30;

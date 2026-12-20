@@ -136,7 +136,7 @@ extern void GXReadGPMetric(u32 *, u32 *);
 extern u32 fn_8006FFBC(void);
 extern s32 fn_1_3F164(void);
 extern void fn_1_14FCE4(void *data, s32 value);
-extern u32 fn_1_15B970(u32);
+extern u32 bg_win_load_string_table(u32);
 extern void fn_80006E10(void *);
 extern u32 fn_1_48780(void);
 extern u32 fn_1_37E98(void);
@@ -693,7 +693,7 @@ void fn_1_814(void *raw_arg0) {
         OSSetArenaHi((void *)v3);
 #endif
     }
-    fn_1_15B970(v3);
+    bg_win_load_string_table(v3);
     fn_80006E10((".."));
 }
 

@@ -54,8 +54,8 @@ extern u8 lbl_1_data_4C980[0x11];
 extern u8 lbl_1_data_4C994[0xC];
 
 /* String-resource layout shared by the endian conversion and name lookup.
- * fn_1_15B970 swaps header words 08..18 and both words of each 8-byte row;
- * fn_1_15BA78 identifies the name length/offset and result offset fields.
+ * bg_win_load_string_table swaps header words 08..18 and both words of each 8-byte row;
+ * bg_win_lookup_string identifies the name length/offset and result offset fields.
  * The first eight header bytes and result word zero remain uninterpreted. */
 typedef struct {
     u32 length;

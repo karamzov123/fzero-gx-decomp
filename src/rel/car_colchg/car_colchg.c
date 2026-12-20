@@ -90,7 +90,7 @@ extern u32 fn_1_435C(u32);
 extern void fn_1_426C(s16);
 extern void fn_1_4A00(s32, u8, void *);
 extern void fn_1_407C(void);
-extern void fn_1_3CC4(void);
+extern void timer_set_flag_da6(void);
 extern void fn_1_41A8(void);
 extern void fn_1_6400(void);
 extern void fn_1_7FA04(void *);
@@ -196,7 +196,7 @@ void fn_9_298(void) {
 void fn_9_2E0(void) {
     fn_1_435C(lbl_9_bss_C);
     fn_1_407C();
-    fn_1_3CC4();
+    timer_set_flag_da6();
     fn_1_435C(lbl_9_bss_10);
     fn_1_407C();
 }

@@ -434,7 +434,7 @@ void fn_1_DCB10(void) {
     entry = (*global)->entries;
     while (i < (*global)->count) {
         if (entry->flags & 2) {
-            fn_1_D6C10(&entry->position, 6.0f);
+            bg_lig_spawn_spark_particle(&entry->position, 6.0f);
         }
         i++;
         entry++;

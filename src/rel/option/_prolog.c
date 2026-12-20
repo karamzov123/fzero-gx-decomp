@@ -236,8 +236,8 @@ extern void fn_1_1596DC(u32);
 extern void fn_1_17C8(s8 *, s8 *, StickPoint *, StickRange *);
 extern s8 fn_1_1ACC(s8, u8 *, u8 *);
 extern u8 fn_1_3BB0(u32);
-extern void fn_1_3C78(void);
-extern u32 fn_1_3CC4(u32);
+extern void timer_clear_flag_da4(void);
+extern u32 timer_set_flag_da6(u32);
 extern u32 fn_1_3CF0(u32, u32);
 extern u32 fn_1_3F8C(u32, u32, u32, u32);
 extern u32 fn_1_407C(u32);
@@ -1204,7 +1204,7 @@ void fn_4_894(void) {
 
     first_state = fn_1_435C(lbl_4_bss_4);
     first_state = fn_1_407C(first_state);
-    fn_1_3CC4(first_state);
+    timer_set_flag_da6(first_state);
 
     fn_1_407C(fn_1_435C(lbl_4_bss_8));
 }
@@ -1219,7 +1219,7 @@ void _epilog(void) {
     fn_1_484CC(2);
     fn_1_47A60(3);
     fn_1_412A0(1);
-    fn_1_3C78();
+    timer_clear_flag_da4();
     fn_1_435C(((struct OptHandle *)&lbl_4_bss_4)->unk_0);
     fn_1_41A8();
     fn_1_435C(((struct OptHandle *)&lbl_4_bss_8)->unk_0);

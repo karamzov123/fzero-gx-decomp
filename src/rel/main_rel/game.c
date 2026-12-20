@@ -1649,7 +1649,7 @@ extern void fn_1_156754(s32);
 extern void fn_1_1567A8(s32);
 extern void fn_1_159478(s32, s32, s32);
 extern void fn_1_1596DC(int);
-extern char *fn_1_15BA78(char *name);
+extern char *bg_win_lookup_string(char *name);
 extern void GameResultDisp(void);
 extern void fn_1_15E260(s32 arg0);
 extern void fn_1_15E27C(void);
@@ -1665,8 +1665,8 @@ extern void fn_1_22B10(void *, f32);
 extern void fn_1_22E8C(Racer*,MachineParameterRecord*);
 extern void fn_1_3308(void);
 extern u8 fn_1_3BB0(u32);
-extern void fn_1_3C98(void);
-extern void fn_1_3CC4(void);
+extern void timer_set_flag_da5(void);
+extern void timer_set_flag_da6(void);
 extern void fn_1_3CF0(u32 heap, u32 count);
 extern s32 fn_1_3F8C(char *name, void *func, void *arg, s32 priority);
 extern void fn_1_4010(u32 task, void *func);
@@ -1839,7 +1839,7 @@ extern void FaceDisp(void);
 extern u32 fn_1_D2FB0(void);
 extern void reset_exec(void);
 extern void reset_force(void);
-extern void fn_1_DCF54(GameVec *, GameVec *, GameVec *);
+extern void bg_for_set_camera_pose(GameVec *, GameVec *, GameVec *);
 extern u32 fn_1_E3324(void);
 extern void fn_1_E35F0(void);
 extern void fn_1_E3778(void);
@@ -3008,7 +3008,7 @@ void disp_fail_record(void) {
     fn_1_495A0(fade);
     fn_1_495B0(0x80000000);
     if (lbl_1_bss_5230 == 0) {
-        lbl_1_bss_5230 = fn_1_15BA78(lbl_1_data_5BF8[message]);
+        lbl_1_bss_5230 = bg_win_lookup_string(lbl_1_data_5BF8[message]);
     }
     width = fn_1_4B068(lbl_1_bss_5230);
     height = fn_1_4B090(lbl_1_bss_5230);
@@ -3040,12 +3040,12 @@ void fn_1_2D524(TicketMessage *arg0) {
     v0 = arg0->page;
     if (v0 == 0) {
         t0 = fn_1_F8D10();
-        sprintf(arg0->text, fn_1_15BA78(lbl_1_data_5E38), arg0->tickets);
+        sprintf(arg0->text, bg_win_lookup_string(lbl_1_data_5E38), arg0->tickets);
         fn_1_F8D38(t0 + arg0->tickets);
         arg0->tickets = 0;
     } else if (v0 == 1) {
         s = lbl_1_data_2BD54[arg0->staff_ghost][lbl_801A66B4];
-        sprintf(arg0->text, fn_1_15BA78(lbl_1_data_5D18), s);
+        sprintf(arg0->text, bg_win_lookup_string(lbl_1_data_5D18), s);
         fn_1_F2008(lbl_1_bss_3C30.unk_6);
     } else if (v0 == 2) {
 #if VERSION == VERSION_JPN
@@ -3062,7 +3062,7 @@ void fn_1_2D524(TicketMessage *arg0) {
             "\x91\xE6" "9\x98" "b\x81@\x91n[\x83N\x83\x8A]\x91\xA2[\x83G\x83" "C]\x8E\xE5[\x83^\x81[]\x82\xC6\x82\xCC\x8D\xC5[\x82\xB3\x82\xA2 ]\x8FI[\x82\xB5\x82\xE3\x82\xA4]\x8C\x88[ \x82\xAF\x82\xC1]\x90\xED[ \x82\xB9\x82\xF1]",
         };
 
-        sprintf(arg0->text, fn_1_15BA78(lbl_1_data_5DC4), tbl[arg0->chapter & 0xF]);
+        sprintf(arg0->text, bg_win_lookup_string(lbl_1_data_5DC4), tbl[arg0->chapter & 0xF]);
 #else
         char *tbl[10][5] = {
 #if VERSION == VERSION_PAL
@@ -3090,15 +3090,15 @@ void fn_1_2D524(TicketMessage *arg0) {
 #endif
         };
 
-        sprintf(arg0->text, fn_1_15BA78(lbl_1_data_5DC4), tbl[arg0->chapter & 0xF][lbl_801A66B4]);
+        sprintf(arg0->text, bg_win_lookup_string(lbl_1_data_5DC4), tbl[arg0->chapter & 0xF][lbl_801A66B4]);
 #endif
         fn_1_F9D68(arg0->chapter & 0xF);
         fn_1_F9DE8(arg0->chapter & 0xF);
     } else if (v0 == 3) {
         char *t2[2] = {"Mute City", "Big Blue"};
 
-        s = fn_1_15BA78(t2[arg0->music]);
-        sprintf(arg0->text, fn_1_15BA78(lbl_1_data_5E18), s);
+        s = bg_win_lookup_string(t2[arg0->music]);
+        sprintf(arg0->text, bg_win_lookup_string(lbl_1_data_5E18), s);
         fn_1_F8C00(arg0->music);
     } else {
         v8 = v0 - 4;
@@ -3106,19 +3106,19 @@ void fn_1_2D524(TicketMessage *arg0) {
             char buf10[0x20];
 
             fn_1_7F49C(arg0->cars[v8], lbl_801A66B4, buf10);
-            sprintf(arg0->text, fn_1_15BA78(lbl_1_data_5CBC), buf10);
+            sprintf(arg0->text, bg_win_lookup_string(lbl_1_data_5CBC), buf10);
             fn_1_F7F48(arg0->cars[v8]);
         } else if (v8 < arg0->car_count + arg0->part_count) {
             char buf30[0x40];
 
             v8 -= arg0->car_count;
             fn_1_14EA74(arg0->parts[v8], buf30, lbl_801A66B4);
-            sprintf(arg0->text, fn_1_15BA78(lbl_1_data_5C68), buf30);
+            sprintf(arg0->text, bg_win_lookup_string(lbl_1_data_5C68), buf30);
             fn_1_F83F0(arg0->parts[v8]);
         } else {
             v8 -= arg0->car_count + arg0->part_count;
             s = lbl_1_data_2BD54[fn_1_12EF24(6, arg0->arcade_courses[v8])][lbl_801A66B4];
-            sprintf(arg0->text, fn_1_15BA78(lbl_1_data_5D74), s);
+            sprintf(arg0->text, bg_win_lookup_string(lbl_1_data_5D74), s);
             fn_1_F8A58(arg0->arcade_courses[v8]);
         }
     }
@@ -3784,7 +3784,7 @@ s32 fn_1_2EBB8(u32 flags, u8 kind) {
     }
     if (kind == 0 && (lbl_1_bss_3C30.unk_0 & 0x800)) {
         fn_1_4068C(&lbl_1_bss_5108);
-        lbl_1_bss_5108.text = fn_1_15BA78(VERSION_SELECT("Quitting Replay. OK?", "Quitting Replay. OK?", "Exit replay"));
+        lbl_1_bss_5108.text = bg_win_lookup_string(VERSION_SELECT("Quitting Replay. OK?", "Quitting Replay. OK?", "Exit replay"));
         lbl_1_bss_5108.state = 2;
         lbl_1_bss_5108.enabled = 1;
         lbl_1_bss_3C30.unk_C4 = fn_1_2C97C;
@@ -3834,7 +3834,7 @@ s32 fn_1_2EBB8(u32 flags, u8 kind) {
         if (flags & (1 << (i - 1))) {
             lbl_1_bss_5104 = i - 1;
             count++;
-            w = fn_1_4B068(fn_1_15BA78(lbl_1_data_5ED0[i - 1]));
+            w = fn_1_4B068(bg_win_lookup_string(lbl_1_data_5ED0[i - 1]));
             if (width < w) {
                 width = w;
             }
@@ -4070,7 +4070,7 @@ void game_menu_disp(void) {
             a *= lbl_1_bss_25C00[n].a / 255.0f;
             fn_1_495A0(a);
             fn_1_496FC(lbl_1_data_5B6C, 10.0f + (lbl_1_data_5B70 + (n * 24)));
-            name = fn_1_15BA78(lbl_1_data_5ED0[i]);
+            name = bg_win_lookup_string(lbl_1_data_5ED0[i]);
             fn_1_4A0D8(name);
             name_width = fn_1_4B068(name);
             if (width < name_width) {
@@ -4140,14 +4140,14 @@ void game_menu_disp(void) {
             fn_1_495A0(fade);
 #if VERSION == VERSION_PAL
             /* the European text table can leave this line blank, and long questions start 10 units higher */
-            confirm = (u8 *)fn_1_15BA78(VERSION_SELECT("Is this OK?", "Is this OK?", "Are you sure?"));
+            confirm = (u8 *)bg_win_lookup_string(VERSION_SELECT("Is this OK?", "Is this OK?", "Are you sure?"));
             if (*confirm != ' ') {
                 fn_1_496FC(lbl_1_data_5B74, (60.0f + lbl_1_data_5B78) + 20.0f * (1.0f - fade));
                 fn_1_4A0D8((char *)confirm);
             } else {
                 fn_1_4966C(0.0f, 10.0f);
             }
-            question = fn_1_15BA78(lbl_1_bss_25C3C);
+            question = bg_win_lookup_string(lbl_1_bss_25C3C);
             if (strlen(question) < 50) {
                 fn_1_496FC(lbl_1_data_5B74, (30.0f + lbl_1_data_5B78) + 50.0f * (1.0f - fade));
             } else {
@@ -4157,9 +4157,9 @@ void game_menu_disp(void) {
             fn_1_4966C(0.0f, 0.0f);
 #else
             fn_1_496FC(lbl_1_data_5B74, (30.0f + lbl_1_data_5B78) + 50.0f * (1.0f - fade));
-            fn_1_4A0D8(fn_1_15BA78(lbl_1_bss_25C3C));
+            fn_1_4A0D8(bg_win_lookup_string(lbl_1_bss_25C3C));
             fn_1_496FC(lbl_1_data_5B74, (60.0f + lbl_1_data_5B78) + 20.0f * (1.0f - fade));
-            fn_1_4A0D8(fn_1_15BA78(VERSION_SELECT("Is this OK?", "Is this OK?", "Are you sure?")));
+            fn_1_4A0D8(bg_win_lookup_string(VERSION_SELECT("Is this OK?", "Is this OK?", "Are you sure?")));
 #endif
             for (i = 0; i < 2; i++) {
                 char *answers[2] = {"YES", "NO"};
@@ -4173,7 +4173,7 @@ void game_menu_disp(void) {
                 fn_1_495A0(alpha);
                 fn_1_496FC((lbl_1_data_5B74 - 100.0f) + (i * 200),
                            (70.0f + lbl_1_data_5B78) + 30.0f * fade);
-                fn_1_4A0D8(fn_1_15BA78(answers[i]));
+                fn_1_4A0D8(bg_win_lookup_string(answers[i]));
             }
             packet.x = lbl_1_data_5B74;
             packet.y = 75.0f + lbl_1_data_5B78;
@@ -7120,7 +7120,7 @@ void fn_1_37AA8(void)
         lbl_1_bss_3C30.unk_1498 += now - lbl_1_bss_3C30.unk_14A0;
     }
     lbl_1_bss_3C30.unk_14A0 = now;
-    fn_1_3CC4();
+    timer_set_flag_da6();
     fn_1_435C(lbl_1_bss_25CA4);
     if (fn_1_8DB94() != 0) {
         get_line_update(fn_1_86254(0));
@@ -8874,7 +8874,7 @@ void fn_1_3DE80(void)
     up.x = 0.0f;
     up.y = 1.0f;
     up.z = 0.0f;
-    fn_1_DCF54(&eye, &at, &up);
+    bg_for_set_camera_pose(&eye, &at, &up);
 #if VERSION == VERSION_JPN
     lbl_1_bss_26C28++;
 #else
@@ -9211,7 +9211,7 @@ int fn_1_3F038(void) {
     }
 
     fn_1_36B10();
-    fn_1_3C98();
+    timer_set_flag_da5();
     if ((lbl_1_bss_3C30.unk_0 & 4) == 0) {
         fn_1_37AA8();
     }
@@ -10099,7 +10099,7 @@ void fn_1_403D4(Fn40710Object *obj) {
     char *text;
 
     fade = obj->unk_8;
-    text = fn_1_15BA78(obj->text);
+    text = bg_win_lookup_string(obj->text);
     fn_1_49410();
     fn_1_495FC();
     fn_1_4954C(obj->unk_C - 0.001f);
@@ -10126,7 +10126,7 @@ void fn_1_403D4(Fn40710Object *obj) {
     fn_1_4A0D8(text);
     fn_1_496FC(obj->unk_10, h + ((obj->unk_14 - 10.0f) + 10.0f * (1.0f - fade)));
 #if VERSION == VERSION_JPN
-    fn_1_4A0D8(fn_1_15BA78("Are you sure?"));
+    fn_1_4A0D8(bg_win_lookup_string("Are you sure?"));
 #endif
     for (i = 0; i < 2; i++) {
         char *labels[2] = {"YES", "NO"};
@@ -10140,7 +10140,7 @@ void fn_1_403D4(Fn40710Object *obj) {
         }
         fn_1_495A0(alpha);
         fn_1_496FC((obj->unk_10 - 90.0f) + (i * 180), h + (obj->unk_14 + 20.0f * fade));
-        fn_1_4A0D8(fn_1_15BA78(labels[i]));
+        fn_1_4A0D8(bg_win_lookup_string(labels[i]));
     }
 }
 /* fzgx:end fn_1_403D4 */

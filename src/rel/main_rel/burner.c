@@ -853,8 +853,8 @@ extern f32 get_perspective_tan(void);
 extern f32 lbl_8006D534(void *, void *);
 extern u32 fn_1_584AC(void);
 extern int fn_1_6EC0(u8);
-extern void fn_1_9E608(s32, fn_1_98F28_Sprite *);
-extern void fn_1_9EA94(fn_1_98F28_Sprite *);
+extern void bg_draw_sprite_list(s32, fn_1_98F28_Sprite *);
+extern void bg_draw_sprite(fn_1_98F28_Sprite *);
 extern void fn_1_6A0C(u8, void *);
 extern void lbl_8006D7B0(void);
 extern void lbl_8006DF44(void);
@@ -973,7 +973,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
             p.color.g = __OSf32tou8(c.y);
             p.color.b = __OSf32tou8(c.z);
             p.color.a = 255;
-            fn_1_9EA94(&p);
+            bg_draw_sprite(&p);
         }
     }
 
@@ -1006,7 +1006,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
             p.color.g = __OSf32tou8(c.y);
             p.color.b = __OSf32tou8(c.z);
             p.color.a = 255;
-            fn_1_9EA94(&p);
+            bg_draw_sprite(&p);
         }
     }
 
@@ -1044,10 +1044,10 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
                     lbl_8006E15C(1.0f, 0.6f, 1.0f);
                     psvec_set(&pos, LC_MTX[11], LC_MTX[7], LC_MTX[3]);
                     p.rot = (32768.0f * pos.x + 24576.0f * pos.y) / pos.z;
-                    fn_1_9EA94(&p);
+                    bg_draw_sprite(&p);
                     p.rot = (s16)((53248.0f * pos.x + 40960.0f * pos.y) / pos.z) + 0x6000;
                     p.size *= 0.75f;
-                    fn_1_9EA94(&p);
+                    bg_draw_sprite(&p);
                 }
             }
         }
@@ -1131,7 +1131,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
             fn_80073778(em->tex, 0);
             lbl_8006DCA4();
             if (n > 0) {
-                fn_1_9E608(n, buf);
+                bg_draw_sprite_list(n, buf);
             }
         }
     }
@@ -1223,7 +1223,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
                         fn_80073778(em->tex, 0);
                         lbl_8006DCA4();
                         if (n > 0) {
-                            fn_1_9E608(n, buf2);
+                            bg_draw_sprite_list(n, buf2);
                         }
                     }
                 }

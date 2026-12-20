@@ -381,7 +381,7 @@ extern void fn_1_DC2F8(void);
 extern void fn_1_DC33C(void);
 extern void fn_1_DC3A0(void);
 extern s32 fn_1_DCB9C(u32, void *);
-extern s32 fn_1_DCBF4(s32, NameEntry *);
+extern s32 bg_for_add_spot_light(s32, NameEntry *);
 extern void fn_1_F5AAC(void);
 extern void fn_1_F5AB0(void);
 extern void fn_1_F5AEC(void);
@@ -453,7 +453,7 @@ extern void fn_1_15B51C(void);
 extern void fn_1_15B520(void);
 extern void fn_1_15B540(void);
 extern s32 fn_1_15B698(u32, void *);
-extern s32 fn_1_15B70C(s32, NameEntry *);
+extern s32 bg_win_register_entry(s32, NameEntry *);
 extern LightPair lbl_1_data_1E968;
 extern LightPair lbl_1_data_1E974;
 extern LightPair lbl_1_data_1E980;
@@ -797,7 +797,7 @@ BackgroundHandlers lbl_1_data_2ABAC[22] = {
     {fn_1_D3C00, fn_1_D3C04, fn_1_D3C58, fn_1_D3CF4, fn_1_D3DDC, fn_1_D3E08, fn_1_D3E8C, fn_1_D5C68, fn_1_D5C70},
     {fn_1_D720C, fn_1_D7274, fn_1_D744C, fn_1_D74C4, fn_1_D75CC, fn_1_D7688, fn_1_D76EC, fn_1_D8F4C, fn_1_D8FC4},
     {fn_1_D720C, fn_1_D7274, fn_1_D744C, fn_1_D74C4, fn_1_D75CC, fn_1_D7688, fn_1_D76EC, fn_1_D8F4C, fn_1_D8FC4},
-    {fn_1_DC204, fn_1_DC208, fn_1_DC264, fn_1_DC268, fn_1_DC2F8, fn_1_DC33C, fn_1_DC3A0, fn_1_DCB9C, fn_1_DCBF4},
+    {fn_1_DC204, fn_1_DC208, fn_1_DC264, fn_1_DC268, fn_1_DC2F8, fn_1_DC33C, fn_1_DC3A0, fn_1_DCB9C, bg_for_add_spot_light},
     {fn_1_F5AAC, fn_1_F5AB0, fn_1_F5AEC, fn_1_F5AF0, fn_1_F5B38, fn_1_F5B3C, fn_1_F5B84, fn_1_F70C0, fn_1_F70C8},
     {fn_1_F5AAC, fn_1_F5AB0, fn_1_F5AEC, fn_1_F5AF0, fn_1_F5B38, fn_1_F5B3C, fn_1_F5B84, fn_1_F70C0, fn_1_F70C8},
     {fn_1_FA6C0, fn_1_FA75C, fn_1_FA82C, fn_1_FA830, fn_1_FA854, fn_1_FA878, fn_1_FA898, fn_1_FB770, fn_1_FB798},
@@ -807,7 +807,7 @@ BackgroundHandlers lbl_1_data_2ABAC[22] = {
     {fn_1_1013C0, fn_1_1013C4, fn_1_101400, fn_1_101404, fn_1_101424, fn_1_101428, fn_1_101448, fn_1_10144C, fn_1_101454},
     {fn_1_1013C0, fn_1_1013C4, fn_1_101400, fn_1_101404, fn_1_101424, fn_1_101428, fn_1_101448, fn_1_10144C, fn_1_101454},
     {fn_1_1586A8, fn_1_1586AC, fn_1_158980, fn_1_158984, fn_1_15903C, fn_1_159040, fn_1_159060, fn_1_159064, fn_1_15906C},
-    {fn_1_15B428, fn_1_15B42C, fn_1_15B4F8, fn_1_15B4FC, fn_1_15B51C, fn_1_15B520, fn_1_15B540, fn_1_15B698, fn_1_15B70C},
+    {fn_1_15B428, fn_1_15B42C, fn_1_15B4F8, fn_1_15B4FC, fn_1_15B51C, fn_1_15B520, fn_1_15B540, fn_1_15B698, bg_win_register_entry},
     {0},
 };
 char *lbl_1_data_2AF74[22] = {
