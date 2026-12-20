@@ -21,15 +21,15 @@ s32 lbl_12_bss_C = 0;
 SFXLibraryWork lbl_12_bss_10;
 const char *lbl_12_bss_4B8;
 
-s32 fn_12_307C(void) {
+s32 SFX_GetStatus(void) {
     return lbl_12_bss_C;
 }
 
-s32 fn_12_308C(void) {
+s32 SFX_GetCcirFx(void) {
     return lbl_12_bss_10.ccir_fx;
 }
 
-void fn_12_309C(SFXHandle *handle, void *frame, const char *message) {
+void SFX_ReportError(SFXHandle *handle, void *frame, const char *message) {
     SFXErrorCallback callback = lbl_12_bss_10.error_callback;
     void *object = lbl_12_bss_10.error_object;
 
@@ -39,7 +39,7 @@ void fn_12_309C(SFXHandle *handle, void *frame, const char *message) {
     }
 }
 
-void fn_12_30E8(SFXHandle *handle) {
+void SFX_DestroyHandle(SFXHandle *handle) {
     if (handle != 0) {
         SFXZObject *depth = handle->depth;
         SFXAObject *alpha = handle->alpha;
@@ -67,7 +67,7 @@ static inline s32 sfx_IsEnoughWork(s32 size) {
     return size >= 0x301f;
 }
 
-SFXHandle *fn_12_3148(void *buffer, s32 buffer_size) {
+SFXHandle *SFX_CreateHandle(void *buffer, s32 buffer_size) {
     SFXHandle *handle = sfx_FindFreeHandle();
     SFXZObject *depth;
     SFXAObject *alpha;
@@ -76,7 +76,7 @@ SFXHandle *fn_12_3148(void *buffer, s32 buffer_size) {
         return handle;
     }
     if (sfx_IsEnoughWork(buffer_size) != 1) {
-        fn_12_309C(0, 0, "E201194: sfx_InitHn: work size is short.");
+        SFX_ReportError(0, 0, "E201194: sfx_InitHn: work size is short.");
         return 0;
     }
     memset(handle, 0, sizeof(*handle));
@@ -96,15 +96,15 @@ SFXHandle *fn_12_3148(void *buffer, s32 buffer_size) {
     handle->active = 1;
     depth = fn_12_48C4();
     if (depth == 0) {
-        fn_12_309C(0, 0, "E201281: SfxZHn: can't create.");
-        fn_12_30E8(handle);
+        SFX_ReportError(0, 0, "E201281: SfxZHn: can't create.");
+        SFX_DestroyHandle(handle);
         return 0;
     }
     handle->depth = depth;
     alpha = SFXA_Create();
     if (alpha == 0) {
-        fn_12_309C(0, 0, "E202011: SfxAHn: can't create.");
-        fn_12_30E8(handle);
+        SFX_ReportError(0, 0, "E202011: SfxAHn: can't create.");
+        SFX_DestroyHandle(handle);
         return 0;
     }
     handle->alpha = alpha;
@@ -112,12 +112,12 @@ SFXHandle *fn_12_3148(void *buffer, s32 buffer_size) {
     return handle;
 }
 
-void fn_12_33BC(SFXErrorCallback callback, void *object) {
+void SFX_SetErrorCallback(SFXErrorCallback callback, void *object) {
     lbl_12_bss_10.error_callback = callback;
     lbl_12_bss_10.error_object = object;
 }
 
-void fn_12_33D0(void) {
+void SFX_Finish(void) {
     if (lbl_12_bss_8 > 0) {
         fn_12_4934();
         SFXA_Finish();
@@ -126,7 +126,7 @@ void fn_12_33D0(void) {
     }
 }
 
-void fn_12_341C(void) {
+void SFX_Init(void) {
     if (lbl_12_bss_8 < 1) {
         lbl_12_bss_4B8 = lbl_12_rodata_448;
         memset(&lbl_12_bss_10, 0, sizeof(lbl_12_bss_10));

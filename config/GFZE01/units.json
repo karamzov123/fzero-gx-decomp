@@ -14561,14 +14561,14 @@
     ],
     "source": "rel/movie_module/sfx_lib.c",
     "symbols": [
-      "fn_12_307C",
-      "fn_12_308C",
-      "fn_12_309C",
-      "fn_12_30E8",
-      "fn_12_3148",
-      "fn_12_33BC",
-      "fn_12_33D0",
-      "fn_12_341C"
+      "SFX_GetStatus",
+      "SFX_GetCcirFx",
+      "SFX_ReportError",
+      "SFX_DestroyHandle",
+      "SFX_CreateHandle",
+      "SFX_SetErrorCallback",
+      "SFX_Finish",
+      "SFX_Init"
     ]
   },
   {

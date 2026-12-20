@@ -65,11 +65,11 @@ extern void fn_12_D60(SFXHandle *sfx, SFXFrameInfo *frame, void *output);    /* 
 extern void fn_12_D88(SFXHandle *sfx, SFXFrameInfo *frame, void *luma, void *chroma);
 extern void fn_12_147C(SFXHandle *sfx, SFXFrameInfo *frame, void *output);   /* SFX_CnvFrmYUV422 */
 extern void fn_12_3054(SFXHandle *sfx, SFXFrameInfo *frame, void *output);   /* SFX_CnvFrmARGB8888 */
-extern void fn_12_30E8(SFXHandle *sfx);                                      /* SFX_Destroy */
-extern SFXHandle *fn_12_3148(void *buffer, int size);                        /* SFX_Create */
-extern void fn_12_33BC(void (*callback)(void *object, const char *message), void *object); /* SFX_SetErrFn */
-extern void fn_12_33D0(void);                                                /* SFX_Finish */
-extern void fn_12_341C(void);                                                /* SFX_Init */
+extern void SFX_DestroyHandle(SFXHandle *sfx);                                      /* SFX_Destroy */
+extern SFXHandle *SFX_CreateHandle(void *buffer, int size);                        /* SFX_Create */
+extern void SFX_SetErrorCallback(void (*callback)(void *object, const char *message), void *object); /* SFX_SetErrFn */
+extern void SFX_Finish(void);                                                /* SFX_Finish */
+extern void SFX_Init(void);                                                /* SFX_Init */
 extern int SFX_SUD_IsTypeC(SFXHandle *sfx);                                       /* SFX_GetTypeCcs */
 extern int SFX_SUD_IsTypeD(SFXHandle *sfx);                                       /* SFX_GetTypeDivField */
 extern void SFX_SUD_SetData(SFXHandle *sfx, const void *data, int size);          /* SFX_SetPicUsrDat */
@@ -87,8 +87,8 @@ static void mwsftag_SetSfxTag(MwsPlayer *player);
 /* MWSFSFX_Init */
 void mwsfsfx_SfxErrCbFn(void *object, const char *message);
 void MWSFSFX_Init(void) {
-    fn_12_341C();
-    fn_12_33BC(mwsfsfx_SfxErrCbFn, 0);
+    SFX_Init();
+    SFX_SetErrorCallback(mwsfsfx_SfxErrCbFn, 0);
 }
 
 void mwsfsfx_SfxErrCbFn(void *object, const char *message) {
@@ -96,7 +96,7 @@ void mwsfsfx_SfxErrCbFn(void *object, const char *message) {
 }
 
 void MWSFSFX_Finish(void) {
-    fn_12_33D0();
+    SFX_Finish();
 }
 
 int MWSFSFX_CalcHnWorkSiz(void) {
@@ -104,11 +104,11 @@ int MWSFSFX_CalcHnWorkSiz(void) {
 }
 
 SFXHandle *MWSFSFX_Create(void *buffer, int size, int width, int height) {
-    return fn_12_3148(buffer, size);
+    return SFX_CreateHandle(buffer, size);
 }
 
 void MWSFSFX_Destroy(SFXHandle *sfx) {
-    fn_12_30E8(sfx);
+    SFX_DestroyHandle(sfx);
 }
 
 static inline void mwsfsfx_SetPln(SFXPlane *plane, void *pixels, int width, int height) {
