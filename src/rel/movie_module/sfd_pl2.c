@@ -8,8 +8,8 @@ extern void SFTIM_Pause(SfdHandle *handle, int state); /* SFTIM_Pause */
 int SFPL2_Pause(SfdHandle *handle, int state);
 
 int SFD_GetPaStat(SfdHandle *handle) {
-    if (fn_12_24990(handle) != 0) {
-        fn_12_24A88(0, 0xFF000141);
+    if (sflib_CheckHandle(handle) != 0) {
+        sflib_RecordError(0, 0xFF000141);
         return 0;
     }
     return handle->paused;
@@ -20,8 +20,8 @@ int SFD_Pause(SfdHandle *handle, int pause) {
     int transition;
     int result;
 
-    if (fn_12_24990(handle) != 0) {
-        return fn_12_24A88(0, 0xFF000142);
+    if (sflib_CheckHandle(handle) != 0) {
+        return sflib_RecordError(0, 0xFF000142);
     }
     paused = handle->paused;
     if (pause == 0) {
@@ -83,8 +83,8 @@ int SFPL2_Pause(SfdHandle *handle, int state) {
 }
 
 int SFD_Standby(SfdHandle *handle) {
-    if (fn_12_24990(handle) != 0) {
-        return fn_12_24A88(0, 0xFF000143);
+    if (sflib_CheckHandle(handle) != 0) {
+        return sflib_RecordError(0, 0xFF000143);
     }
     handle->requested_state = 3;
     return 0;
@@ -96,16 +96,16 @@ int SFPL2_Standby(SfdHandle *handle) {
 }
 
 int SFD_SetAudioCh(SfdHandle *handle, int channel) {
-    if (fn_12_24990(handle) != 0) {
-        return fn_12_24A88(0, 0xFF000145);
+    if (sflib_CheckHandle(handle) != 0) {
+        return sflib_RecordError(0, 0xFF000145);
     }
     SFSET_SetCond(handle, 0x1E, channel);
     return 0;
 }
 
 int SFD_SetVideoCh(SfdHandle *handle, int channel) {
-    if (fn_12_24990(handle) != 0) {
-        return fn_12_24A88(0, 0xFF000146);
+    if (sflib_CheckHandle(handle) != 0) {
+        return sflib_RecordError(0, 0xFF000146);
     }
     SFSET_SetCond(handle, 0x1D, channel);
     return 0;

@@ -13949,15 +13949,15 @@
     ],
     "source": "rel/movie_module/sfd_lib.c",
     "symbols": [
-      "fn_12_24950",
-      "fn_12_24970",
-      "fn_12_24990",
-      "fn_12_249BC",
-      "fn_12_24A88",
-      "fn_12_24B64",
-      "fn_12_24B80",
-      "fn_12_24C48",
-      "fn_12_24D68"
+      "sflib_Lock",
+      "sflib_Unlock",
+      "sflib_CheckHandle",
+      "sflib_SetErrorCallback",
+      "sflib_RecordError",
+      "sflib_ClearErrorInfo",
+      "SFD_Finish",
+      "SFD_Init",
+      "sflib_CheckHandleSize"
     ]
   },
   {

@@ -46,7 +46,7 @@ void fn_12_23BFC(u8 *data, int size, SfdHeaderInf *inf);
 void fn_12_23E0C(u8 *data, int size, SfdHeaderInf *inf) {
     int token;
 
-    fn_12_24970(&token);
+    sflib_Unlock(&token);
     fn_12_23BFC(data, size, inf);
     if (inf->video != 0 || inf->audio != 0 || inf->pack_size == -1) {
         inf->is_sofdec = 1;
@@ -62,7 +62,7 @@ void fn_12_23E0C(u8 *data, int size, SfdHeaderInf *inf) {
     if (inf->video != 0 || inf->audio != 0) {
         inf->is_valid = 1;
     }
-    fn_12_24950(&token);
+    sflib_Lock(&token);
 }
 
 static u8 *sfd_SearchAudioFrame(u8 *data, int size, SfdAudioFrame *frame) {
@@ -407,8 +407,8 @@ int fn_12_232DC(u8 *data, int size, SfdHeaderInf *inf) {
 }
 
 int SFD_SetConcatPlay(SfdHandle *handle) {
-    if (fn_12_24990(handle) != 0) {
-        return fn_12_24A88(0, 0xFF000161);
+    if (sflib_CheckHandle(handle) != 0) {
+        return sflib_RecordError(0, 0xFF000161);
     }
     SFSET_SetCond(handle, 49, 1);
     return 0;
@@ -437,13 +437,13 @@ void SFCON_UpdateConcatTime(SfdHandle *handle, int concat_time) {
     int token;
     int write_index;
 
-    fn_12_24970(&token);
+    sflib_Unlock(&token);
     timer->history_fields[1] += concat_time;
     write_index = timer->history_fields[2];
     write_index++;
     timer->history_samples[write_index % 32] = timer->history_fields[1];
     timer->history_fields[2] = write_index;
-    fn_12_24950(&token);
+    sflib_Lock(&token);
 }
 
 int SFCON_WriteTotSmplQue(SfdHandle *handle, int samples, int sample_rate) {
@@ -451,7 +451,7 @@ int SFCON_WriteTotSmplQue(SfdHandle *handle, int samples, int sample_rate) {
     int token;
     int result;
 
-    fn_12_24970(&token);
+    sflib_Unlock(&token);
     if (timer->window_fields[1] - timer->window_fields[2] >= 32) {
         result = 0;
     } else {
@@ -460,7 +460,7 @@ int SFCON_WriteTotSmplQue(SfdHandle *handle, int samples, int sample_rate) {
         timer->window_samples[timer->window_fields[1] % 32] = samples;
         timer->window_fields[1]++;
     }
-    fn_12_24950(&token);
+    sflib_Lock(&token);
     return result;
 }
 
@@ -469,7 +469,7 @@ int SFCON_ReadTotSmplQue(SfdHandle *handle, int *samples, int *sample_rate) {
     int token;
     int result;
 
-    fn_12_24970(&token);
+    sflib_Unlock(&token);
     if (timer->window_fields[1] - timer->window_fields[2] <= 0) {
         result = 0;
         *samples = -1;
@@ -479,6 +479,6 @@ int SFCON_ReadTotSmplQue(SfdHandle *handle, int *samples, int *sample_rate) {
         *samples = timer->window_samples[timer->window_fields[2] % 32];
         timer->window_fields[2]++;
     }
-    fn_12_24950(&token);
+    sflib_Lock(&token);
     return result;
 }

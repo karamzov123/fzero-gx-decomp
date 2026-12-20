@@ -24,7 +24,7 @@ int SFMPVF_GetNumFrm(SfdHandle *handle) {
     int i;
     int token;
 
-    fn_12_24970(&token);
+    sflib_Unlock(&token);
     work = SFMPVF_WORK(handle);
     count = 0;
     frame = work->frames;
@@ -36,7 +36,7 @@ int SFMPVF_GetNumFrm(SfdHandle *handle) {
     if (work->decoder_terminated == 1 && count == 0) {
         count = -1;
     }
-    fn_12_24950(&token);
+    sflib_Lock(&token);
     return count;
 }
 
@@ -47,7 +47,7 @@ SfdMpvFrame *SFMPVF_AllocFrm(SfdHandle *handle) {
     int frame_count;
     int token;
 
-    fn_12_24970(&token);
+    sflib_Unlock(&token);
     work = SFMPVF_WORK(handle);
     frame_count = work->frame_count;
     frame = work->frames;
@@ -60,7 +60,7 @@ SfdMpvFrame *SFMPVF_AllocFrm(SfdHandle *handle) {
     if (i == frame_count) {
         frame = 0;
     }
-    fn_12_24950(&token);
+    sflib_Lock(&token);
     return frame;
 }
 
@@ -121,7 +121,7 @@ SfdMpvFrame *SFMPVF_HoldFrm(SfdHandle *handle, int *sole_frame) {
     int i;
     int token;
 
-    fn_12_24970(&token);
+    sflib_Unlock(&token);
     work = SFMPVF_WORK(handle);
     selected = 0;
     ready_count = 0;
@@ -143,7 +143,7 @@ SfdMpvFrame *SFMPVF_HoldFrm(SfdHandle *handle, int *sole_frame) {
             selected = 0;
         }
     }
-    fn_12_24950(&token);
+    sflib_Lock(&token);
     return selected;
 }
 
@@ -159,7 +159,7 @@ int SFMPVF_IsNextFrmReady(SfdHandle *handle) {
     SfdMpvFrameWork *work;
     int result;
 
-    fn_12_24970(&token);
+    sflib_Unlock(&token);
     work = SFMPVF_WORK(handle);
     second = 0;
     first = 0;
@@ -190,6 +190,6 @@ int SFMPVF_IsNextFrmReady(SfdHandle *handle) {
     } else {
         result = 0;
     }
-    fn_12_24950(&token);
+    sflib_Lock(&token);
     return result;
 }

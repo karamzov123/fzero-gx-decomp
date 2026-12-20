@@ -30,13 +30,13 @@ int SFD_SetUsrSj(SfdHandle *handle, int channel, SJ *stream_joint, SfdBufferHand
     SfdUserOutput *output;
     int buffer;
 
-    if (fn_12_24990(handle) != 0) {
-        return fn_12_24A88(0, 0xFF000191);
+    if (sflib_CheckHandle(handle) != 0) {
+        return sflib_RecordError(0, 0xFF000191);
     }
     buffer = handle->transports[8].parameter_10;
     output = handle->transports[8].context;
     if (buffer == 8) {
-        return fn_12_24A88(handle, 0xFF000602);
+        return sflib_RecordError(handle, 0xFF000602);
     }
     output->channels[channel].stream_joint = stream_joint;
     output->channels[channel].handle_callback = callback;
@@ -111,19 +111,19 @@ int SFUO_Pause(SfdHandle *handle, int state) {
 }
 
 int SFUO_GetWrite(SfdHandle *handle, void *transfer) {
-    return fn_12_24A88(handle, 0xFF000601);
+    return sflib_RecordError(handle, 0xFF000601);
 }
 
 int SFUO_AddWrite(SfdHandle *handle, int parameter, int value) {
-    return fn_12_24A88(handle, 0xFF000601);
+    return sflib_RecordError(handle, 0xFF000601);
 }
 
 int SFUO_GetRead(SfdHandle *handle, void *transfer) {
-    return fn_12_24A88(handle, 0xFF000601);
+    return sflib_RecordError(handle, 0xFF000601);
 }
 
 int SFUO_AddRead(SfdHandle *handle, int parameter, int value) {
-    return fn_12_24A88(handle, 0xFF000601);
+    return sflib_RecordError(handle, 0xFF000601);
 }
 
 int SFUO_Seek(SfdHandle *handle, int parameter, int value) {

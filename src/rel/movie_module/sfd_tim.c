@@ -215,13 +215,13 @@ static int sftim_CallTimeFn(SfdHandle *handle, int *value, int *scale) {
     int token;
     int result;
 
-    fn_12_24970(&token);
+    sflib_Unlock(&token);
     get_time = handle->timer_state.time_sources[SFSET_GetCond(handle, 15)];
     if (get_time == 0) {
         get_time = sftim_GetTimeNone;
     }
     result = get_time(handle, value, scale);
-    fn_12_24950(&token);
+    sflib_Lock(&token);
     return result;
 }
 
@@ -294,7 +294,7 @@ static int sftim_CheckStagnant(SfdHandle *handle) {
 
 int SFTIM_IsStagnant(SfdHandle *handle) {
     if (sftim_CheckStagnant(handle) != 0) {
-        fn_12_24A88(handle, 0xFF000222);
+        sflib_RecordError(handle, 0xFF000222);
         return 1;
     }
     return 0;
@@ -339,8 +339,8 @@ void SFTIM_SetStartTime(SfdTimerState *state, int value, int scale) {
 }
 
 int SFD_GetTime(SfdHandle *handle, int *value, int *scale) {
-    if (fn_12_24990(handle) != 0) {
-        return fn_12_24A88(0, 0xFF000121);
+    if (sflib_CheckHandle(handle) != 0) {
+        return sflib_RecordError(0, 0xFF000121);
     }
     return SFTIM_GetTimeSub(handle, value, scale);
 }
@@ -447,7 +447,7 @@ void SFTIM_Tc2Time(SfdTimeCode *timecode, int *value, int *scale) {
     SfdTimeCodeFn convert = lbl_12_rodata_E34[code][timecode->drop_frame];
 
     if (convert == 0) {
-        fn_12_24A88(0, 0xFF000221);
+        sflib_RecordError(0, 0xFF000221);
         *value = 0;
         *scale = 1;
         return;
@@ -552,8 +552,8 @@ int SFD_GetFps(SfdHandle *handle, int *frame_rate) {
     int code;
 
     *frame_rate = -1;
-    if (fn_12_24990(handle) != 0) {
-        return fn_12_24A88(0, 0xFF00011B);
+    if (sflib_CheckHandle(handle) != 0) {
+        return sflib_RecordError(0, 0xFF00011B);
     }
     code = handle->playback_settings.frame_rate_code;
     if (code == 0) {
@@ -647,13 +647,13 @@ void sftim_IsGetFrmTime(SfdHandle *handle, int value, int scale, int *ready, int
 
     library = &lbl_12_bss_7C64.timer_work;
     if (handle->timer_state.current_time_value == -5) {
-        fn_12_24970(&token);
+        sflib_Unlock(&token);
         callback.value = sftim_ReadTimeFn(handle->timer_state.time_sources, SFSET_GetCond(handle, 15));
         if (callback.value == 0) {
             callback.value = sftim_GetTimeNone;
         }
         callback.value(handle, &clock_value, &clock_scale);
-        fn_12_24950(&token);
+        sflib_Lock(&token);
     } else {
         clock_value = handle->timer_state.current_time_value;
         clock_scale = handle->timer_state.current_time_scale;

@@ -277,15 +277,15 @@ static void sfadxt_CheckStat(SfdHandle *handle, int input_size) {
     }
     switch (error) {
     case -1:
-        fn_12_24A88(handle, 0xFF000C08);
+        sflib_RecordError(handle, 0xFF000C08);
         break;
     case -2:
-        fn_12_24A88(handle, 0xFF000C09);
+        sflib_RecordError(handle, 0xFF000C09);
         break;
     case 0:
         break;
     default:
-        fn_12_24A88(handle, 0xFF000C07);
+        sflib_RecordError(handle, 0xFF000C07);
         break;
     }
     if (status == 4 || status == 5) {
@@ -553,7 +553,7 @@ static int sfadxt_SearchFrmTop(SfdHandle *handle, const u8 *data, int size) {
     }
     if (found != 0) {
         if (latest_offset == 0) {
-            fn_12_24A88(handle, 0xFF000C0A);
+            sflib_RecordError(handle, 0xFF000C0A);
             offset = data;
         } else {
             offset = latest_offset;
@@ -656,12 +656,12 @@ static int sfadxt_CreateSub(SfdHandle *handle) {
     }
     decoder = sfadxt_CreateAdxt(work);
     if (decoder == 0) {
-        return fn_12_24A88(handle, 0xFF000C04);
+        return sflib_RecordError(handle, 0xFF000C04);
     }
     sj = SJRBF_Create(work->parameters.stream_buffer, work->parameters.stream_buffer_size,
                      work->parameters.stream_buffer_extra_size);
     if (sj == 0) {
-        return fn_12_24A88(handle, 0xFF000C05);
+        return sflib_RecordError(handle, 0xFF000C05);
     }
     work->decoder = decoder;
     work->stream_joint = sj;
@@ -695,7 +695,7 @@ int sfadxt_InitInf(SfdHandle *handle, SfadxtWork *work) {
     SFTST_Time adjustment_offset;
 
     if (lbl_12_bss_6990.stream_buffer == 0 || lbl_12_bss_6990.decoder_buffer == 0) {
-        return fn_12_24A88(handle, 0xFF000C06);
+        return sflib_RecordError(handle, 0xFF000C06);
     }
     work->parameters = lbl_12_bss_6990;
     work->decoder = 0;
@@ -867,19 +867,19 @@ int SFADXT_Pause(SfdHandle *handle, int state) {
 }
 
 int SFADXT_GetWrite(SfdHandle *handle, void *transfer) {
-    return fn_12_24A88(handle, 0xFF000C03);
+    return sflib_RecordError(handle, 0xFF000C03);
 }
 
 int SFADXT_AddWrite(SfdHandle *handle, int parameter, int value) {
-    return fn_12_24A88(handle, 0xFF000C03);
+    return sflib_RecordError(handle, 0xFF000C03);
 }
 
 int SFADXT_GetRead(SfdHandle *handle, void *transfer) {
-    return fn_12_24A88(handle, 0xFF000C03);
+    return sflib_RecordError(handle, 0xFF000C03);
 }
 
 int SFADXT_AddRead(SfdHandle *handle, int parameter, int value) {
-    return fn_12_24A88(handle, 0xFF000C03);
+    return sflib_RecordError(handle, 0xFF000C03);
 }
 
 int SFADXT_Seek(SfdHandle *handle, int parameter, int value) {

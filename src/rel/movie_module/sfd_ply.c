@@ -48,7 +48,7 @@ SfdHandle *sfply_InitHn(SfdCreateConfig *create, const void *setup);
 
 void SFPLY_Init(void) {
     if (lbl_12_rodata_C78[73] != 0x5A5A5A5A) {
-        fn_12_24A88(0, 0xFF000201);
+        sflib_RecordError(0, 0xFF000201);
     }
 }
 
@@ -89,8 +89,8 @@ int SFD_IsSvrWait(void) {
 }
 
 int SFD_ExecOne(SfdHandle *handle) {
-    if (fn_12_24990(handle) != 0) {
-        return fn_12_24A88(0, 0xFF000138);
+    if (sflib_CheckHandle(handle) != 0) {
+        return sflib_RecordError(0, 0xFF000138);
     }
     handle->server_request = 1;
     sfply_ExecOne(handle);
@@ -463,7 +463,7 @@ int sfply_StatPlay(SfdHandle *handle) {
     if (result != 0) {
         return handle->playback_state;
     }
-    fn_12_24970(&token);
+    sflib_Unlock(&token);
     result = 0;
     if (handle->playback_runtime.buffer_pause == 0) {
         if (sfply_IsBpaOn(handle) != 0) {
@@ -477,7 +477,7 @@ int sfply_StatPlay(SfdHandle *handle) {
             result = SFPL2_Pause(handle, 0);
         }
     }
-    fn_12_24950(&token);
+    sflib_Lock(&token);
     if (result != 0) {
         return handle->playback_state;
     }
@@ -584,7 +584,7 @@ SfdHandle *SFD_Create(SfdCreateConfig *create, const void *setup) {
     int slot;
 
     if (sfply_ChkCrePara(create) != 0) {
-        fn_12_24A88(0, 0xFF000203);
+        sflib_RecordError(0, 0xFF000203);
         return 0;
     }
     slot = sfply_FindFreeHn(handles);
@@ -649,7 +649,7 @@ SfdHandle *sfply_InitHn(SfdCreateConfig *create, const void *setup) {
     handle->playback_runtime.field_24 = 0;
 
     sfply_InitTsum(handle->timer_summaries);
-    fn_12_24B64(&handle->error_info);
+    sflib_ClearErrorInfo(&handle->error_info);
     fn_12_57F0(handle->conditions_primary, lbl_12_bss_7C64.default_conditions, sizeof(handle->conditions_primary));
     fn_12_57F0(handle->conditions_secondary, lbl_12_bss_7C64.default_conditions, sizeof(handle->conditions_secondary));
     SFTIM_InitHn(handle, &handle->timer_state);
@@ -695,8 +695,8 @@ int SFD_Destroy(SfdHandle *handle) {
     int result;
     int i;
 
-    if (fn_12_24990(handle) != 0) {
-        return fn_12_24A88(0, 0xFF000131);
+    if (sflib_CheckHandle(handle) != 0) {
+        return sflib_RecordError(0, 0xFF000131);
     }
     sfply_StopHn(handle);
     fn_12_248D4(&handle->header_state);
@@ -717,8 +717,8 @@ int SFD_Destroy(SfdHandle *handle) {
 int SFD_Start(SfdHandle *handle) {
     int result;
 
-    if (fn_12_24990(handle) != 0) {
-        return fn_12_24A88(0, 0xFF000132);
+    if (sflib_CheckHandle(handle) != 0) {
+        return sflib_RecordError(0, 0xFF000132);
     }
     if (SFSET_GetCond(handle, 0x2F) == 1) {
         result = SFPL2_Standby(handle);
@@ -733,8 +733,8 @@ int SFD_Start(SfdHandle *handle) {
 int SFD_Stop(SfdHandle *handle) {
     int result;
 
-    if (fn_12_24990(handle) != 0) {
-        return fn_12_24A88(0, 0xFF000133);
+    if (sflib_CheckHandle(handle) != 0) {
+        return sflib_RecordError(0, 0xFF000133);
     }
     result = sfply_StopHn(handle);
     handle->server_request = 1;
@@ -754,11 +754,11 @@ static int sfply_StopHn(SfdHandle *handle) {
     if (result != 0) {
         return result;
     }
-    fn_12_24970(&token);
+    sflib_Unlock(&token);
     lbl_12_bss_7C64.reset_in_progress = 1;
     result = sfply_ResetHn(handle);
     lbl_12_bss_7C64.reset_in_progress = 0;
-    fn_12_24950(&token);
+    sflib_Lock(&token);
     if (result != 0) {
         return result;
     }
@@ -795,7 +795,7 @@ static int sfply_ResetHn(SfdHandle *handle) {
     fn_12_57F0(conditions, handle->conditions_secondary, sizeof(conditions));
     handle = sfply_InitHn(&create, 0);
     if (handle == 0) {
-        return fn_12_24A88(0, 0xFF000202);
+        return sflib_RecordError(0, 0xFF000202);
     }
     fn_12_57F0(handle->conditions_primary, conditions, sizeof(conditions));
     fn_12_57F0(handle->conditions_secondary, conditions, sizeof(conditions));
@@ -819,8 +819,8 @@ int SFPLY_GetResetFlg(void) {
 }
 
 int SFD_TermSupply(SfdHandle *handle) {
-    if (fn_12_24990(handle) != 0) {
-        return fn_12_24A88(0, 0xFF000135);
+    if (sflib_CheckHandle(handle) != 0) {
+        return sflib_RecordError(0, 0xFF000135);
     }
     SFBUF_SetTermFlg(handle, handle->transports[0].parameter_14, 1);
     handle->server_request = 1;
@@ -828,8 +828,8 @@ int SFD_TermSupply(SfdHandle *handle) {
 }
 
 static int sfply_SetSupply(SfdHandle *handle, int parameter, int value) {
-    if (fn_12_24990(handle) != 0) {
-        return fn_12_24A88(0, 0xFF000135);
+    if (sflib_CheckHandle(handle) != 0) {
+        return sflib_RecordError(0, 0xFF000135);
     }
     return SFTRN_CallTrtTrif(handle, 0, 10, parameter, value);
 }
@@ -837,8 +837,8 @@ static int sfply_SetSupply(SfdHandle *handle, int parameter, int value) {
 static int sfply_GetSupply(SfdHandle *handle, SfdBufferTransfer *transfer) {
     int result;
 
-    if (fn_12_24990(handle) != 0) {
-        return fn_12_24A88(0, 0xFF000134);
+    if (sflib_CheckHandle(handle) != 0) {
+        return sflib_RecordError(0, 0xFF000134);
     }
     result = SFTRN_CallTrtTrif(handle, 0, 9, (int)transfer, 0);
     return result;
@@ -848,8 +848,8 @@ int SFD_GetFrm(SfdHandle *handle, void **frame) {
     int result;
 
     *frame = 0;
-    if (fn_12_24990(handle) != 0) {
-        return fn_12_24A88(0, 0xFF000136);
+    if (sflib_CheckHandle(handle) != 0) {
+        return sflib_RecordError(0, 0xFF000136);
     }
     result = SFTRN_CallTrtTrif(handle, 6, 11, (int)frame, 0);
     if (*frame != 0) {
@@ -859,16 +859,16 @@ int SFD_GetFrm(SfdHandle *handle, void **frame) {
 }
 
 int SFD_RelFrm(SfdHandle *handle, void *frame) {
-    if (fn_12_24990(handle) != 0) {
-        return fn_12_24A88(0, 0xFF000137);
+    if (sflib_CheckHandle(handle) != 0) {
+        return sflib_RecordError(0, 0xFF000137);
     }
     handle->playback_runtime.frame_outstanding = 0;
     return SFTRN_CallTrtTrif(handle, 6, 12, (int)frame, 0);
 }
 
 int SFD_SetSupplySj(SfdHandle *handle, SfdBufferSupply *supply) {
-    if (fn_12_24990(handle) != 0) {
-        return fn_12_24A88(0, 0xFF000139);
+    if (sflib_CheckHandle(handle) != 0) {
+        return sflib_RecordError(0, 0xFF000139);
     }
     return SFBUF_SetSupplySj(handle, supply);
 }

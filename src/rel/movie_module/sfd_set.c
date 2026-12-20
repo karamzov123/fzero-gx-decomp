@@ -6,8 +6,8 @@
 void SFSET_SetCond(SfdHandle *handle, int condition, int value);
 
 int SFD_GetHnStat(SfdHandle *handle) {
-    if (fn_12_24990(handle) != 0) {
-        fn_12_24A88(0, 0xFF000111);
+    if (sflib_CheckHandle(handle) != 0) {
+        sflib_RecordError(0, 0xFF000111);
     }
     return handle->playback_state;
 }
@@ -47,8 +47,8 @@ int SFD_SetCond(SfdHandle *handle, int condition, int value) {
     if (handle == 0) {
         sfset_SetCondAll(condition, value);
     } else {
-        if (fn_12_24990(handle) != 0) {
-            return fn_12_24A88(0, 0xFF000112);
+        if (sflib_CheckHandle(handle) != 0) {
+            return sflib_RecordError(0, 0xFF000112);
         }
         SFSET_SetCond(handle, condition, value);
         sfset_SetCondDef(handle, condition, value);
@@ -66,8 +66,8 @@ int SFD_GetCond(SfdHandle *handle, int condition, int *value) {
     if (handle == 0) {
         *value = lbl_12_bss_7C64.default_conditions[condition];
     } else {
-        if (fn_12_24990(handle) != 0) {
-            return fn_12_24A88(0, 0xFF000113);
+        if (sflib_CheckHandle(handle) != 0) {
+            return sflib_RecordError(0, 0xFF000113);
         }
         *value = handle->conditions_primary[condition];
     }
@@ -80,16 +80,16 @@ int SFSET_GetCond(SfdHandle *handle, int condition) {
 
 /* SFD_GetHdrInf */
 int fn_12_2D664(SfdHandle *handle, SfdPlaybackSettings *output) {
-    if (fn_12_24990(handle) != 0) {
-        return fn_12_24A88(0, 0xFF000114);
+    if (sflib_CheckHandle(handle) != 0) {
+        return sflib_RecordError(0, 0xFF000114);
     }
     *output = handle->playback_settings;
     return 0;
 }
 
 int SFD_GetPlyInf(SfdHandle *handle, SfdPlaybackRuntime *output) {
-    if (fn_12_24990(handle) != 0) {
-        return fn_12_24A88(0, 0xFF000119);
+    if (sflib_CheckHandle(handle) != 0) {
+        return sflib_RecordError(0, 0xFF000119);
     }
     *output = handle->playback_runtime;
     return 0;
@@ -98,8 +98,8 @@ int SFD_GetPlyInf(SfdHandle *handle, SfdPlaybackRuntime *output) {
 int SFD_GetTrHn(SfdHandle *handle, int transport, void **output) {
     void *context;
 
-    if (fn_12_24990(handle) != 0) {
-        return fn_12_24A88(0, 0xFF000117);
+    if (sflib_CheckHandle(handle) != 0) {
+        return sflib_RecordError(0, 0xFF000117);
     }
     context = handle->transports[transport].context;
     if (context == 0) {
@@ -112,8 +112,8 @@ int SFD_GetTrHn(SfdHandle *handle, int transport, void **output) {
 
 /* Takes the raw bytes of the Sofdec header. */
 int fn_12_2D470(SfdHandle *handle, u8 **data, int *size) {
-    if (fn_12_24990(handle) != 0) {
-        return fn_12_24A88(0, 0xFF00011C);
+    if (sflib_CheckHandle(handle) != 0) {
+        return sflib_RecordError(0, 0xFF00011C);
     }
     if (handle->header_state.processed != 0) {
         *data = handle->header_state.raw_header;

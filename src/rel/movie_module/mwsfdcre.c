@@ -82,7 +82,7 @@ extern void LSC_Destroy(LSC *loader);                                        /* 
 extern LSC *LSC_Create(SJ *sj);                                             /* LSC_Create */
 extern void SFD_SetAdxtPara(SfdAdxtParameters *parameters);                      /* SFD_SetAdxtPara */
 extern void fn_12_23E0C(const void *data, int size, SfdHeaderInf *inf);      /* SFD_GetHdrInf */
-extern int fn_12_249BC(SfdHandle *sfd, void (*callback)(MwsPlayer *player, int error), MwsPlayer *player); /* SFD_SetErrFn */
+extern int sflib_SetErrorCallback(SfdHandle *sfd, void (*callback)(MwsPlayer *player, int error), MwsPlayer *player); /* SFD_SetErrFn */
 extern int fn_12_2A434(SfdHandle *sfd, void *buffer, int count, int element_size); /* SFD_SetPicUsrBuf */
 extern int fn_12_2A5C8(SfdHandle *sfd, int condition, int value);            /* SFD_SetMpvCond */
 extern void fn_12_2A6FC(SfdMpvParameters *parameters, void **reference_buffers, void **frame_buffers); /* SFD_SetMpvParaTbl */
@@ -539,7 +539,7 @@ SfdHandle *mwsfcre_CreateSfd(MwsPlayer *player, MwsCreateParams *params) {
         MWSFSVM_Error("E20010703C mwPlyCreateSofdec: create error");
         return 0;
     }
-    if (fn_12_249BC(sfd, MWSFLIB_SfdErrFunc, player) != 0) {
+    if (sflib_SetErrorCallback(sfd, MWSFLIB_SfdErrFunc, player) != 0) {
         MWSFLIB_SetErrCode(-0x12F);
         MWSFSVM_Error("E20010703D mwPlyCreateSofdec: set errcb");
         return 0;
@@ -596,7 +596,7 @@ int MWSFCRE_ResetSfdHn(MwsPlayer *player) {
         MWSFSVM_Error("E0203261: MWSFCRE_ResetSfdHn: SFD_Stop() failed.");
         return -1;
     }
-    if (fn_12_249BC(sfd, MWSFLIB_SfdErrFunc, player) != 0) {
+    if (sflib_SetErrorCallback(sfd, MWSFLIB_SfdErrFunc, player) != 0) {
         MWSFLIB_SetErrCode(-0x12F);
         MWSFSVM_Error("E0203262: MWSFCRE_ResetSfdHn: SFD_SetErrFn() failed.");
         return -1;
