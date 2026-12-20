@@ -98,7 +98,7 @@ extern void fn_1_DA6C(LiveCamera *);
 extern void fn_1_DE14(LiveCamera *);
 extern void fn_1_E174(void);
 extern void fn_1_F3D0(LiveCamera *);
-extern void fn_1_8D08(void *, f32);
+extern void camera_reset_view(void *, f32);
 extern void fn_1_8A0C(s16 index);
 extern s16 fn_1_6B48(s32 value);
 extern u32 fn_1_6D2C(u32);
@@ -349,7 +349,7 @@ s8 fn_1_5370(s8 arg0, s32 arg1) {
         if ((s8)kind == 0) {
             item->unk_2 = arg1;
         }
-        fn_1_8D08(item, f);
+        camera_reset_view(item, f);
         fn_1_435C(state->unk_0->unk_50);
         state->unk_0->list0[state->unk_0->num0++] =
             fn_1_3F8C("GameCameraExec", GameCameraExec, item, 0x14);
@@ -443,7 +443,7 @@ void fn_1_56B8(void) {
         if ((s8)mode == 2) {
             scale *= 0.5;
         }
-        fn_1_8D08(entry, scale);
+        camera_reset_view(entry, scale);
         fn_1_8A0C(i);
     }
 
@@ -2490,7 +2490,7 @@ void fn_1_8A0C(s16 index) {
 
 // Initialize camera state before passing the shared camera object onward.
 void camera_init(void) {
-    fn_1_8D08(game_camera_entries, get_aspect_ratio());
+    camera_reset_view(game_camera_entries, get_aspect_ratio());
 }
 
 // Return the shared camera object used by the camera system.

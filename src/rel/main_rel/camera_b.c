@@ -219,14 +219,14 @@ typedef struct {
 
 extern void *fn_1_868C0(s8 index);
 extern s8 fn_1_A5DC4(void);
-extern f32 fn_1_A888(void *arg0);
+extern f32 camera_update_clearance_lerp(void *arg0);
 extern s32 fn_1_F2F34(void);
 extern void mathutil_mtxA_rotate_x(s16);
 extern u8 fn_1_FA4C0(void);
 extern void fn_1_862D4(s32, void *);
 extern void fn_1_8636C(int index, void *arg);
 extern void fn_1_8A0C(s16 index);
-extern void fn_1_8B10(fn_1_8B10_CameraObject *camera, CameraOutput *output);
+extern void camera_get_view_preset(fn_1_8B10_CameraObject *camera, CameraOutput *output);
 extern void fn_8006F038(fn_1_90E0_Vec3 *arg0, fn_1_90E0_Vec3 *arg1, s16 arg2);
 extern u16 fn_1_86678(int index);
 extern u8 fn_1_3BB0(u32 arg0);
@@ -234,8 +234,8 @@ extern void *fn_1_86254(int index);
 extern void *fn_1_8627C(s32 index);
 extern f32 fn_1_8652C(int index);
 extern u32 fn_1_864E8(int index);
-extern void fn_1_AA54(void *);
-extern void fn_1_ABAC(ABACObject *arg0);
+extern void camera_update_mode_state(void *);
+extern void camera_handle_view_input(ABACObject *arg0);
 extern s32 camera_get_state(void);
 extern void camera_get_position_delta(u32 index, camera_get_position_delta_Vec3 *out);
 extern u32 fn_1_8677C(u32 arg0);
@@ -246,7 +246,7 @@ extern void fn_1_869E0(int index, u32 *out);
 extern f32 fn_1_86574(int index);
 extern s16 fn_1_7B054(void);
 extern void fn_1_FA450(s32 value);
-extern void fn_1_B4D4(LiveCamera_fn_1_B4D4 *camera);
+extern void camera_update_spring_offset(LiveCamera_fn_1_B4D4 *camera);
 extern void camera_reset_transition(camera_reset_transition_Camera *);
 extern void camera_update_transition(camera_update_transition_Camera *);
 extern u16 fn_1_8664C(int index);
@@ -280,8 +280,8 @@ extern s16 camera_get_entry_field_0xa4(u32 index);
 extern void fn_1_715C(u8 index, s16 value);
 extern s32 fn_1_40BB4(void);
 extern void fn_1_8658C(u8 index, camera_get_position_delta_Vec3 *out);
-extern void fn_1_AEB8(void *camera);
-extern void fn_1_AFC8(fn_1_AFC8_Camera *cam);
+extern void camera_load_transition_preset(void *camera);
+extern void camera_blend_transition_preset(fn_1_AFC8_Camera *cam);
 extern void fn_1_863E4(int index, void *arg);
 #include "mathutil_data.h"
 #include "game/scene_work.h"
@@ -313,7 +313,7 @@ typedef struct fn_1_8B10_CameraEntry {
 
 
 
-void fn_1_8B10(fn_1_8B10_CameraObject *camera, CameraOutput *output) {
+void camera_get_view_preset(fn_1_8B10_CameraObject *camera, CameraOutput *output) {
     CameraTarget *target;
     CameraData *data;
 
@@ -439,7 +439,7 @@ typedef struct fn_1_8D08_Camera {
     mathutil_mtxA_point_z(-10.0f, (Vec3 *)&cam->look); \
 }
 
-void fn_1_8D08(fn_1_8D08_Camera *cam, f32 arg1) {
+void camera_reset_view(fn_1_8D08_Camera *cam, f32 arg1) {
     Sig_fn_1_8B10_CameraOutput out;
     f32 mtx[3][4];
     fn_1_8D08_Vec pos;
@@ -450,7 +450,7 @@ void fn_1_8D08(fn_1_8D08_Camera *cam, f32 arg1) {
         cam->mode = fn_1_FA4C0();
     }
     cam->prevMode = cam->mode;
-    fn_1_8B10( (fn_1_8B10_CameraObject *)((Sig_fn_1_8B10_fn_1_8B10_CameraObject *)cam), (CameraOutput *)(Sig_fn_1_8B10_CameraOutput *)(&out));
+    camera_get_view_preset( (fn_1_8B10_CameraObject *)((Sig_fn_1_8B10_fn_1_8B10_CameraObject *)cam), (CameraOutput *)(Sig_fn_1_8B10_CameraOutput *)(&out));
     fn_1_862D4(cam->index, &pos);
     fn_1_8636C(cam->index, cam->mtx);
     lbl_8006DC6C(cam->mtx);
@@ -496,7 +496,7 @@ void fn_1_8D08(fn_1_8D08_Camera *cam, f32 arg1) {
         lbl_8006DC6C(mtx);
         mathutil_mtxA_set_translate(&pos2);
     }
-    cam->lerp = fn_1_A888( (void *)(fn_1_8D08_Camera *)(cam));
+    cam->lerp = camera_update_clearance_lerp( (void *)(fn_1_8D08_Camera *)(cam));
     cam->unk_78 = 0;
     if (cam->mode < 5) {
         cam->target.y = cam->target.y + (f32)(cam->lerp * (out.x2 - cam->target.y));
@@ -575,7 +575,7 @@ static char *lbl_1_data_36CC[8] = {
     lbl_1_data_3684, lbl_1_data_3690, lbl_1_data_3698, lbl_1_data_36A4,
     lbl_1_data_36AC, lbl_1_data_36B8, lbl_1_data_36C0, lbl_1_data_36C8
 };
-/* the table of fn_1_8B10 */
+/* the table of camera_get_view_preset */
 u32 lbl_1_data_36EC[0x36] = {
     0x3FC00000, 0x0, 0xFF2C0000, 0x3FC00000, 0x0, 0xFF2C0000, 0x3FC00000, 0x0,
     0x1AAA0000, 0x403C28F6, 0x40E6147B, 0xF7EF0000, 0x40800000, 0x40A00000, 0xFA000000, 0x404F5C29,
@@ -686,12 +686,12 @@ if (t4) {
 if (t4->unk_7C & 0x1000000) v3 = 1;
 else v3 = 0;
 } else v3 = 0;
-fn_1_AA54(arg0);
+camera_update_mode_state(arg0);
 switch (arg0->unk_A8) {
 case 0: {
 arg0->unk_1E0 = 0;
-fn_1_ABAC((ABACObject *)arg0);
-fn_1_8B10((fn_1_8B10_CameraObject *)arg0, (CameraOutput *)&loc_110);
+camera_handle_view_input((ABACObject *)arg0);
+camera_get_view_preset((fn_1_8B10_CameraObject *)arg0, (CameraOutput *)&loc_110);
 fovt = CLAMPV90(t7, 0.0f, 1500.0f);
 if (bad90(fovt)) fovt = 0.0f;
 fovt /= 1500.0f;
@@ -708,7 +708,7 @@ y = loc_110.y0;
 angle = loc_110.a0;
 }
 if (arg0->unk_A4 < 5) {
-fn_1_A888(arg0);
+camera_update_clearance_lerp(arg0);
 x += (arg0->unk_70 * (loc_110.x2 - x));
 y += (arg0->unk_70 * (loc_110.y2 - y));
 angle = angle + (arg0->unk_70 * (loc_110.a2 - angle)) / 2.0;
@@ -881,12 +881,12 @@ fn_8006E250((Vec3f *)&arg0->unk_28, (Vec3f *)&loc_A4);
 lbl_8006E1B0(&loc_A4, &arg0->unk_28);
 }
 if ((u32)fn_1_58C4() == 1 && fn_1_F2F34() == 0) fn_1_FA450(arg0->unk_A6);
-fn_1_B4D4((LiveCamera_fn_1_B4D4 *)arg0);
+camera_update_spring_offset((LiveCamera_fn_1_B4D4 *)arg0);
 break;
 }
 case 1: {
 u8 *entry;
-fn_1_ABAC((ABACObject *)arg0);
+camera_handle_view_input((ABACObject *)arg0);
 entry = ((u8 *)lbl_1_data_37C4);
 entry += arg0->unk_A4 * 0x20;
 lbl_8006DC6C(&loc_134);
@@ -908,7 +908,7 @@ arg0->unk_1F0 = 0.0f;
 arg0->unk_1F4 = 0.0f;
 }
 entry = (u8 *)fn_1_86254(arg0->unk_2);
-fn_1_8B10((fn_1_8B10_CameraObject *)arg0, (CameraOutput *)&loc_110);
+camera_get_view_preset((fn_1_8B10_CameraObject *)arg0, (CameraOutput *)&loc_110);
 {
 #undef OBJ90
 #define OBJ90 ((Sig_camera_get_target_orientation_camera_get_target_orientation_CameraObject *)entry)
@@ -944,7 +944,7 @@ break;
 case 5:
 if (!(t3->unk_58C & 0x10))
 lbl_8006D5A4(&arg0->unk_28, &loc_D4, &arg0->unk_28, 0.2f );
-fn_1_B4D4((LiveCamera_fn_1_B4D4 *)arg0);
+camera_update_spring_offset((LiveCamera_fn_1_B4D4 *)arg0);
 break;
 case 6: {
 if (arg0->unk_1F8 < 0) {
@@ -960,7 +960,7 @@ mathutil_mtxA_set_translate((Vec3 *)&loc_D4);
 { V90 up = {0.0f, 1.0f, 0.0f}; loc_C8 = up; }
 lbl_8006E1C0(&loc_C8, &loc_C8);
 arg0->unk_A4 = 5;
-fn_1_8B10((fn_1_8B10_CameraObject *)arg0, (CameraOutput *)&loc_110);
+camera_get_view_preset((fn_1_8B10_CameraObject *)arg0, (CameraOutput *)&loc_110);
 {
 V90 v = {0.0f, 0.0f, 0.0f};
 v.y = loc_110.x0;
@@ -985,7 +985,7 @@ lbl_8006D5A4(&arg0->unk_28, &loc_74, &arg0->unk_28, 0.2f );
 lbl_8006D5A4(&arg0->unk_64, &loc_C8, &arg0->unk_64, 0.2f );
 lbl_8006DD14(&t3->unk_EC, &arg0->unk_34);
 arg0->unk_8 = ((f32)((arg0->unk_8) + ((55.0) - (arg0->unk_8)) * (0.3)));
-fn_1_B4D4((LiveCamera_fn_1_B4D4 *)arg0);
+camera_update_spring_offset((LiveCamera_fn_1_B4D4 *)arg0);
 break;
 }
 }
@@ -1090,7 +1090,7 @@ struct Big {
 };
 
 
-f32 fn_1_A888(void *arg0) {
+f32 camera_update_clearance_lerp(void *arg0) {
     struct Self *self = (struct Self *)arg0;
     struct Ent *ent;
     s32 flag;
@@ -1156,7 +1156,7 @@ typedef struct fn_1_AA54_Obj {
     s16 unk_02;
 } fn_1_AA54_Obj;
 
-void fn_1_AA54(void *arg0) {
+void camera_update_mode_state(void *arg0) {
     fn_1_AA54_Obj *obj = (fn_1_AA54_Obj *)arg0;
     s16 temp_r28;
     u16 temp_r31;
@@ -1210,7 +1210,7 @@ typedef union {
     } bits;
 } ABACFlags;
 
-void fn_1_ABAC(ABACObject *arg0) {
+void camera_handle_view_input(ABACObject *arg0) {
     u16 controller;
     ABACState *state;
     s16 value;
@@ -1279,7 +1279,7 @@ void camera_get_position_delta(u32 index, camera_get_position_delta_Vec3 *out) {
 // Resets the camera transition state before refreshing the camera.
 void camera_reset_transition(camera_reset_transition_Camera *camera) {
     camera->unk_A4 = 0;
-    fn_1_AEB8(camera);
+    camera_load_transition_preset(camera);
 }
 
 
@@ -1291,10 +1291,10 @@ void camera_update_transition(camera_update_transition_Camera *camera) {
         if (camera->unk_A4 >= camera_transition_count) {
             camera->unk_A4 = 0;
         }
-        fn_1_AEB8( (fn_1_AEB8_Camera *)(camera_update_transition_Camera *)(camera));
+        camera_load_transition_preset( (fn_1_AEB8_Camera *)(camera_update_transition_Camera *)(camera));
     }
 
-    fn_1_AFC8( (fn_1_AFC8_Camera *)(camera_update_transition_Camera *)(camera));
+    camera_blend_transition_preset( (fn_1_AFC8_Camera *)(camera_update_transition_Camera *)(camera));
 
     if (camera->unk_78 != 0) {
         camera->unk_78--;
@@ -1325,7 +1325,7 @@ f32 unk_4;
 TransitionConfig config;
 u8 pad_2C[0x28];
 } TransitionPreset;
-void fn_1_AEB8(void *raw_camera) {
+void camera_load_transition_preset(void *raw_camera) {
     fn_1_AEB8_Camera *camera = (fn_1_AEB8_Camera *)raw_camera;
 TransitionPreset *preset;
 TransitionConfig config;
@@ -1389,11 +1389,11 @@ typedef struct {
 /* LOST CODE (docs/LOST_CODE.md): the code that used these numbers and zero vectors is gone. Nothing shows what it
  * did.
  * STRIPPED-FUNCTION STAND-IN, not original code. Retail .rodata holds 0.02, 64.0f, 135.0 and then 24 zero
- * bytes (two vector templates) between fn_1_A888's literals and fn_1_AFC8's 1.0, and no function of this file
+ * bytes (two vector templates) between camera_update_clearance_lerp's literals and camera_blend_transition_preset's 1.0, and no function of this file
  * reads them. The functions that used them were dead-stripped from the retail link (strip_allow.txt). These two
  * stubs only put the values back; what the originals did is unknown.
- * Measured: two unused initialised vectors in fn_1_AFC8 leave the same image as camera_b_stripped_vectors. fn_1_B870 has
- * such a pair but uses it, so nothing shows that fn_1_AFC8 had one. */
+ * Measured: two unused initialised vectors in camera_blend_transition_preset leave the same image as camera_b_stripped_vectors. fn_1_B870 has
+ * such a pair but uses it, so nothing shows that camera_blend_transition_preset had one. */
 static f32 camera_b_stripped_literals(f32 value) {
     value = 0.02 * value;
     value += 64.0f;
@@ -1408,7 +1408,7 @@ static void camera_b_stripped_vectors(Vec3 *out) {
     out[1] = b;
 }
 
-void fn_1_AFC8(fn_1_AFC8_Camera *cam) {
+void camera_blend_transition_preset(fn_1_AFC8_Camera *cam) {
     CamPreset *preset;
     CamKey from;
     CamKey to;
@@ -1490,7 +1490,7 @@ f32 camera_get_target_orientation(camera_get_target_orientation_CameraObject *ca
     return lbl_8006D6FC(&lbl_801A66CC->scratchVec, &target->unk_50);
 }
 
-void fn_1_B4D4(LiveCamera_fn_1_B4D4 *camera) {
+void camera_update_spring_offset(LiveCamera_fn_1_B4D4 *camera) {
     f64 damping;
     f64 scale;
     f64 scale2;
