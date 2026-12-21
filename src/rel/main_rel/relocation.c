@@ -19,7 +19,7 @@ u8 lbl_1_data_34140[0x54] __attribute__((aligned(8))) = {
 char lbl_1_data_34194[31] __attribute__((aligned(4))) = "RelDest: illeagal purge order\n";
 
 extern u32 lbl_1_bss_6F5C0;
-extern u8 lbl_1_bss_6F5C4[44];
+extern void *lbl_1_bss_6F5C4[11];
 extern void OSUnlink(void *);
 #include "types.h"
 
@@ -31,14 +31,11 @@ typedef struct Fn1A5C98Object {
 } Fn1A5C98Object;
 
 void rel_unlink_module(Fn1A5C98Object *self) {
-    u32 v1;
     if (self->unk0 != 0) {
         ((Fn1A5C98Object *)self->unk0)->unk38(self->unk0);
         OSUnlink(self->unk0);
 
-        v1 = (u32)lbl_1_bss_6F5C4;
-        v1 = (v1 + (lbl_1_bss_6F5C0 << 2));
-        if (*(u32 *)(v1 - 4) != (u32)self) {
+        if (lbl_1_bss_6F5C4[lbl_1_bss_6F5C0 - 1] != self) {
             OSPanic((const char *)&lbl_1_data_34140, 0x78, (const char *)&lbl_1_data_34194);
         }
 
@@ -55,5 +52,5 @@ void rel_unlink_module(Fn1A5C98Object *self) {
 }
 
 /* MWCC emits .bss objects defined after code in reverse definition order. */
-u8 lbl_1_bss_6F5C4[44] __attribute__((aligned(4)));
+void *lbl_1_bss_6F5C4[11] __attribute__((aligned(4)));
 u32 lbl_1_bss_6F5C0 __attribute__((aligned(32)));

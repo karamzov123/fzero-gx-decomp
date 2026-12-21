@@ -288,7 +288,7 @@ extern void MIXQuit(void);
 extern void AXQuit(void);
 extern void sound_load_mode_bank(void);
 extern u32 lbl_1_bss_6F5C0;
-extern u8 lbl_1_bss_6F5C4[44];
+extern void *lbl_1_bss_6F5C4[11];
 extern s32 fn_1_3F864();
 extern void fn_1_A3A1C(void);
 extern void fn_1_A31E4(void);
@@ -4274,7 +4274,7 @@ void fn_1_A5AA0(const char *arg0, Fn1A5AA0Object *arg1) {
 
     count = lbl_1_bss_6F5C0;
     lbl_1_bss_6F5C0 = count + 1;
-    *(u32 *)((u8 *)&lbl_1_bss_6F5C4 + (count << 2)) = (u32)arg1;
+    lbl_1_bss_6F5C4[count] = arg1;
     arg1->unk0 = 0;
     arg1->unk4 = 0;
 

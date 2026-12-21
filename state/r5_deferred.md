@@ -25,13 +25,14 @@ Clusters checked during R5 typing batches that should be skipped by routine `vie
 | `src/rel/main_rel/ranking_d.c:fn_1_15B654` | 1 | Typing `entry` adds `addi r4, r6, 0x60` (2-row diff) under full `ninja` build. |
 | `src/rel/main_rel/ghost.c:fn_1_EB8F4` | 1 | Typing `entry` causes a 4-row diff under full `ninja` build. |
 | `src/rel/main_rel/ghost.c:fn_1_F1A24` | 1 | Typing `buffer` causes a 3-row diff under full `ninja` build. |
-| `src/rel/main_rel/relocation.c:fn_1_A5C98` | 1 | Typing `v1` swaps `cmplw r0, r31` / `cmplw r31, r0` (1-row diff). |
 | `src/rel/main_rel/bg_win_c.c:fn_1_15E7F4` | 1 | Typing `arg0` causes a 21-row diff under full `ninja` build. |
 | `src/rel/main_rel/bg_san.c:fn_1_DA3A0` | 1 | Typing `v16` as `u16 *` causes a 2-word diff across all 3 regions. |
 | `src/rel/movie_module/sfd_mpv.c:fn_12_2692C` | 2 | Typing `entry`/`context` causes a 1-word diff. |
-| `src/rel/main_rel/bg_lig.c:macro:IDX` | 1 | Part of `fn_1_D5C70` `+0x10000` base register / negative displacement trick. |
-| `src/rel/main_rel/bg_lig.c:macro:SB0` | 1 | Part of `fn_1_D5C70` `+0x10000` base register / negative displacement trick. |
-| `src/rel/main_rel/bg_lig.c:macro:SB1` | 1 | Part of `fn_1_D5C70` `+0x10000` base register / negative displacement trick. |
+| `src/rel/main_rel/bg_lig.c:macro:IDX` | 1 | Part of `bg_lig_select_light` (`fn_1_D5C70`) `+0x10000` base register / negative displacement trick. |
+| `src/rel/main_rel/bg_lig.c:macro:SB0` | 1 | Part of `bg_lig_select_light` (`fn_1_D5C70`) `+0x10000` base register / negative displacement trick. |
+| `src/rel/main_rel/bg_lig.c:macro:SB1` | 1 | Part of `bg_lig_select_light` (`fn_1_D5C70`) `+0x10000` base register / negative displacement trick. |
+| `src/rel/main_rel/bg_lig.c:bg_lig_select_light` | 3 | Part of `fn_1_D5C70` `+0x10000` base register / negative displacement trick. |
+| `src/rel/movie_module/sfx_cnv.c:sfxcnv_CnvToArgb8888Legacy` | 8 | Replacing `*(u32 *)((u8 *)arg0 + 52)` with `arg0->table_mode` drops `sfx_cnv` to 74.61% match. |
 | `src/rel/main_rel/memcard.c:fn_1_AECCC` | 3 | Uses `u8 *` buffer `arg0->unk_24->unk_94` / `card2->unk_94` with typed `MemcardSerialBuf` in one branch. |
 | `src/rel/main_rel/memcard.c:fn_1_B277C` | 1 | Remaining `u16 *` view on `dc`, left unchanged during R5 sweep. |
 | `src/rel/main_rel/screen_effect.c:fn_1_76218` | 1 | Remaining `u32 *` view on `temp_r28`. |

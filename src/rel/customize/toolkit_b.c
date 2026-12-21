@@ -97,7 +97,7 @@ typedef struct {
 extern CustomizeItem lbl_3_bss_6D8C0[75];
 extern CustomizeItem lbl_3_bss_7E6F0[75];
 extern s16 lbl_3_bss_7EBA0;
-extern u8 lbl_3_bss_6DE20[25][0xA20];
+extern u8 lbl_3_bss_6DE20[0xFD40];
 /* an entry of the other shop list, filled by fn_1_F8D5C */
 typedef struct {
     s16 id;
@@ -1310,13 +1310,13 @@ s32 fn_3_1EC2C(void) {
 
         switch (item->kind) {
         case 0:
-            fn_1_14DE80(lbl_3_bss_6DE20[fn_1_14F118(item->id, item->kind)], &booster, &cockpit, lbl_3_bss_20848, 1.0f);
+            fn_1_14DE80(lbl_3_bss_6DE20 + fn_1_14F118(item->id, item->kind) * 0xA20, &booster, &cockpit, lbl_3_bss_20848, 1.0f);
             break;
         case 1:
-            fn_1_14E054(lbl_3_bss_6DE20[fn_1_14F118(item->id, item->kind)], &origin, lbl_3_bss_20848, 1.0f);
+            fn_1_14E054(lbl_3_bss_6DE20 + fn_1_14F118(item->id, item->kind) * 0xA20, &origin, lbl_3_bss_20848, 1.0f);
             break;
         case 2:
-            fn_1_14E198(lbl_3_bss_6DE20[fn_1_14F118(item->id, item->kind)], &origin, lbl_3_bss_20848, 1.0f);
+            fn_1_14E198(lbl_3_bss_6DE20 + fn_1_14F118(item->id, item->kind) * 0xA20, &origin, lbl_3_bss_20848, 1.0f);
             break;
         }
     }
@@ -1491,7 +1491,7 @@ s32 fn_3_1F958(void) {
             } else {
                 alpha = 0.25f;
             }
-            fn_1_14DEA4(lbl_3_bss_6DE20[lbl_3_bss_20.variants[0]], &cockpit, &booster, lbl_3_bss_20848, alpha);
+            fn_1_14DEA4(lbl_3_bss_6DE20 + lbl_3_bss_20.variants[0] * 0xA20, &cockpit, &booster, lbl_3_bss_20848, alpha);
             lbl_8006DAEC();
 
             fn_1_151BDC(NULL);
@@ -1505,7 +1505,7 @@ s32 fn_3_1F958(void) {
             } else {
                 alpha = 0.25f;
             }
-            fn_1_14E078(lbl_3_bss_6DE20[lbl_3_bss_20.variants[1]], cockpit, lbl_3_bss_20848, alpha);
+            fn_1_14E078(lbl_3_bss_6DE20 + lbl_3_bss_20.variants[1] * 0xA20, cockpit, lbl_3_bss_20848, alpha);
             lbl_8006DB30();
 
             fn_1_151BDC(NULL);
@@ -1519,7 +1519,7 @@ s32 fn_3_1F958(void) {
             } else {
                 alpha = 0.25f;
             }
-            fn_1_14E1BC(lbl_3_bss_6DE20[lbl_3_bss_20.variants[2]], booster, lbl_3_bss_20848, alpha);
+            fn_1_14E1BC(lbl_3_bss_6DE20 + lbl_3_bss_20.variants[2] * 0xA20, booster, lbl_3_bss_20848, alpha);
         }
     }
     if (lbl_3_bss_20.category < 3) {

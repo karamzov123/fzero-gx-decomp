@@ -24,8 +24,24 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
 
 ## Open R5–R7 items
 
-- **R5 (`unk_views`: 1):** `src/rel/main_rel/memcard.c:10237` (`fn_1_B40C0`); removing the cast shrinks `fn_1_B40C0` by 8 bytes due to MWCC CSE.
-- **R5 (`offset_views`: 1,797, `ptr_to_int`: 140, REL game code; measured 2026-12-17, first count 2,719):** `unk_views`/`addr_to_int` only
+**Current verified baseline (`uv run tools/scope_metrics.py`, 2026-12-21):**
+- **R1 (TU fidelity)**: DONE (`rel_tu_files_multi_unit: 0`, `dol_tus_one_unit: 274/274`, `noprologue: 0`).
+- **R2 (Data ownership)**: DONE (8 hand-owned typed data-only TUs, `scaffolding_names: 0`).
+- **R3 (Build independence)**: DONE (`pool_remapped_units: 0`, `primer: 0`).
+- **R4 (Platform boundary)**: `hw_literals: 0`, `intrinsics: 0`; **505/505 `src/**/*.c` files (219/219 REL + 286/286 DOL) compile cleanly under host 64-bit GCC `-std=c11 -fsyntax-only`** (portable `#ifdef __MWERKS__` fallbacks in `ppc_intrinsics.h`, `runtime/va_list.h`, `types.h` `AT_ADDRESS`/`FZGX_SECTION`/`FZGX_WEAK`, Sofdec/math/OS/TRK units).
+- **R5 (Portable game C)**:
+  - `addr_to_int`: **0**
+  - `decl_census`: **1** remaining (`lbl_1_bss_8B5F4` volatile blocker in `sel.c`; `lbl_3_bss_6DE20` unified as `u8[0xFD40]`; `lbl_1_bss_6F5C4` unified as `void *[11]`; `0` integer/pointer conflicts across 1,612 objects).
+  - `offset_views`: **255** (down from 2,719; only 1 active cluster in `views_census.py --skip state/r5_deferred.md`: `src/rel/movie_module/mpv_mcy.c:MPVMC_Copy16x16Full`, 13 unaligned MC loads).
+  - `ptr_to_int`: **56** (review queue; remaining real 64-bit hazard is `-Wpointer-to-int-cast` / `-Wint-to-pointer-cast` casts in `src/rel/` and `src/dol/`).
+  - `unk_views`: **22** (18 in `src/rel/main_rel/effect_car.c` where retail `fn_1_6E62C` emits `lwz`/`stw` before `lfs`, 3 in `src/rel/main_rel/coli_b.c` `unk_4A0..4A8` where `car.c:fn_1_867CC` switches `lwz` to `lfs`, and 1 in `src/rel/main_rel/memcard.c` `fn_1_B40C0`).
+- **R6 (Natural C, no devices)**: `devices: 46`, `lost_code: 39`, `pragma_setters: 17` (all audited on shipped MWCC compilers).
+- **R7 (Naming & interfaces)**: `fn_named: 4,262 / 7,384` (paused per owner instruction).
+
+### History & blocker notes
+
+- **R5 (`unk_views`: 22):** `src/rel/main_rel/memcard.c` (`fn_1_B40C0`; removing the cast shrinks it by 8 bytes due to MWCC CSE), `src/rel/main_rel/effect_car.c` (18 sites), and `src/rel/main_rel/coli_b.c` (3 sites, `unk_4A0..4A8`).
+- **R5 (`offset_views`: 255, `ptr_to_int`: 56, REL game code; first count 2,719):** `unk_views`/`addr_to_int` only
   caught two spellings. Dereferences of a cast at a constant offset (`*(u32 *)(sound + 0x38)`, `*(f32 *)((u8 *)obj + 8)`)
   are layouts not typed yet, and many hold pointers in `u32`, which a port to another pointer size cannot keep. Largest:
   memcard.c, coli_b.c, effect.c, accessory.c, rob.c, bg_cas_d.c, effect_car.c, sel_static_disp.c. Some sites are
@@ -113,8 +129,7 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   table `lbl_1_bss_77380` (`card_file.h`), the fixed camera `lbl_1_bss_7ADE8` (`bg_for_camera.h`) and the course light
   tables `lbl_1_data_2A8D8`/`2A92C` (`LightPair` in `light.h`). sel.c's `lbl_1_bss_8B5F4` stays volatile: without it
   `_prolog` and `fn_10_5230` differ. The mode modules' conflicts are gone too (`customize_view.h`, `sofdec/mpv_tables.h`,
-  `trk_state.h`). `decl_census.py` should list only `lbl_1_bss_8B5F4` and `lbl_3_bss_6DE20`: toolkit_b.c reads the second as
-  25 records of 0xA20 bytes, 0x20 short of its 0xFD40, so the tail may be another object. Offset views, by `views_census.py`: driver.c's default
+  `trk_state.h`). `decl_census.py` now lists only `lbl_1_bss_8B5F4` (`lbl_3_bss_6DE20` is unified as `u8[0xFD40]`; `toolkit_b.c` indexes it by `0xA20` stride, preserving the `0x20`-byte tail). Offset views, by `views_census.py`: driver.c's default
   poses (`DriverPose` in `driver_pose.h`, 44 entries) and the effects (`EffectObject` in `effect.h`: every
   handler in effect.c, its two arrays, and 19 spawn records in effect_car.c). All callers of `fn_1_58E3C` now use
   its shared `EffectObject` declaration, including bg_aur.c, bg_lig_b.c, burner.c and car.c.
@@ -129,8 +144,8 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   `macroblock_positions` reuses dead bit-window locals as a `u32` cursor (a typed cursor: 40 placements, at best 14 words off).
   Next: sfd_mpv.c's own records (`b_fn_12_27478_*`, `fn_12_284F8_*`: frame work, picture info, frame buffers),
   `fn_1_1091D4` and `fn_1_4270C`.
-- **R6 (`devices`: 45, `lost_code`: 39 stripped-function stand-ins that are not devices (docs/ASM_POLICY.md 3a, owner 2026-12-17), `pragma_setters`: 17 non-SDK):** all 17 non-SDK pragmas audited on shipped MWCC compilers (6 CRI ADX, 2 CRI Sofdec, 3 DOL AV/THP, 6 `main_rel`); remaining devices are CRI ADX compiler-diff workarounds, and documented scheduling/regalloc sites.
-- **R7 (naming & interfaces):** 4,977 of 7,384 functions still `fn_` named (`fn_named` in `tools/scope_metrics.py`); name a collapsed file with `tools/consolidate/name_bundle.py FILE`, apply with `fzgx rename --map MAP` then `tools/consolidate/rename_regions.py MAP`; pasted `/* begin ... */` header blocks in `src/` are now at 0.
+- **R6 (`devices`: 46, `lost_code`: 39 stripped-function stand-ins that are not devices (docs/ASM_POLICY.md 3a, owner 2026-12-17), `pragma_setters`: 17 non-SDK):** all 17 non-SDK pragmas audited on shipped MWCC compilers (6 CRI ADX, 2 CRI Sofdec, 3 DOL AV/THP, 6 `main_rel`); remaining devices are CRI ADX compiler-diff workarounds, and documented scheduling/regalloc sites.
+- **R7 (naming & interfaces):** 4,262 of 7,384 functions still `fn_` named (`fn_named` in `tools/scope_metrics.py`); name a collapsed file with `tools/consolidate/name_bundle.py FILE`, apply with `fzgx rename --map MAP` then `tools/consolidate/rename_regions.py MAP`; pasted `/* begin ... */` header blocks in `src/` are now at 0.
 
 ## Tools for this work
 
