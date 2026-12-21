@@ -266,6 +266,8 @@ u32 som_is_thread_running(void) {
     return OSIsThreadTerminated(lbl_1_bss_1810) == 0;
 }
 
+enum { SOM_READ_FAILED = -1, SOM_READ_PENDING = 0, SOM_READ_READY = 1 };
+
 typedef struct {
     u8 _0[0x2328];
     volatile u32 w2328;   // 0x2328  read cursor (active buffer)
@@ -273,7 +275,7 @@ typedef struct {
     u8 _pad1[0x23b8 - 0x232c - 4];
     volatile u8 b23b8;    // 0x23b8  buffer toggle
     u8 _pad2[3];
-    volatile s32 w23bc;   // 0x23bc  DMA-ready flag
+    volatile s32 read_status;   // 0x23bc
 } SomRing;
 
 /* Only the retail linker places the cursor and DMA flag at these offsets. */
@@ -284,7 +286,23 @@ static SomRing som_ring;
 #define SOM_RING (&som_ring)
 #endif
 
+extern void pad_update_connections(void);
+extern void reset_exec(void);
+
+static inline void som_wait_for_read(SomRing *s) {
+    while (s->read_status == SOM_READ_PENDING) {
+        fn_8000659C();
+        pad_update_connections();
+        reset_exec();
+        VIWaitForRetrace();
+    }
+}
+
 static inline void som_close_stream(void *file, void **buffers) {
+#ifndef __MWERKS__
+    /* A resident file close does not drain the next buffer's prefetch. */
+    som_wait_for_read(SOM_RING);
+#endif
     fn_1_45850(file);
     fn_1_46B4(__OSCurrHeap, buffers[1], lbl_1_data_5188, 0x277);
     fn_1_46B4(__OSCurrHeap, buffers[0], lbl_1_data_5188, 0x278);
@@ -322,6 +340,13 @@ SomResult som_decode_lzss_stream(SomSource *source, const void *image) {
     } else if (fn_1_45730(source, file) == 0) {
         return 0;
     }
+#ifndef __MWERKS__
+    som_state->read_status = SOM_READ_READY;
+    if (fn_1_45B2C(file) < 8) {
+        fn_1_45850(file);
+        return 0;
+    }
+#endif
 
     buffers[0] = fn_1_45D0(__OSCurrHeap, lbl_1_data_5184, lbl_1_data_5188, 0x243);
     buffers[1] = fn_1_45D0(__OSCurrHeap, lbl_1_data_5184, lbl_1_data_5188, 0x244);
@@ -364,6 +389,11 @@ SomResult som_decode_lzss_stream(SomSource *source, const void *image) {
     r = 0xfee;
     flags = 0;
     for (;;) {
+#ifndef __MWERKS__
+        if (som_state->read_status == SOM_READ_FAILED) {
+            break;
+        }
+#endif
         flags >>= 1;
         if ((flags & 0x100) == 0) {
             if (pos >= end) {
@@ -405,6 +435,11 @@ SomResult som_decode_lzss_stream(SomSource *source, const void *image) {
     }
 
     som_close_stream(file, buffers);
+#ifndef __MWERKS__
+    if (som_state->read_status == SOM_READ_FAILED) {
+        return 0;
+    }
+#endif
     if (callback != 0) {
         callback(size);
     }
@@ -437,9 +472,19 @@ u8 som_read_byte_sync(void *arg0, u8 *arg1) {
 
 extern u32 fn_1_45964(void *a, void *buf, s32 n, u32 off, void (*cb)(u32));
 extern void som_dma_callback(u32 request);
-extern void fn_8000659C(void);
-extern void pad_update_connections(void);
-extern void reset_exec(void);
+
+static inline void som_start_read(SomRing *s, void *file, void **buffers, int n) {
+    u32 queued;
+    DCInvalidateRange(buffers[s->b23b8], lbl_1_data_5184);
+    s->read_status = SOM_READ_PENDING;
+    queued = fn_1_45964(file, buffers[s->b23b8], n, s->w232c, som_dma_callback);
+#ifndef __MWERKS__
+    /* A refused request has no callback. A successful one may already have completed. */
+    if (!queued) {
+        s->read_status = SOM_READ_FAILED;
+    }
+#endif
+}
 
 u8 som_read_byte_async(void *a, void **b) {
     SomRing *s = SOM_RING;
@@ -452,9 +497,7 @@ u8 som_read_byte_async(void *a, void **b) {
             n = ((fn_1_45B2C(a) - s->w232c) + 0x1f) & ~0x1f;
         }
         if (n > 0) {
-            DCInvalidateRange(b[s->b23b8], lbl_1_data_5184);
-            s->w23bc = 0;
-            fn_1_45964(a, b[s->b23b8], n, s->w232c, som_dma_callback);
+            som_start_read(s, a, b, n);
         }
         s->w232c += lbl_1_data_5184;
         s->b23b8 = 1 - s->b23b8;
@@ -465,16 +508,14 @@ u8 som_read_byte_async(void *a, void **b) {
         if (s->w232c + lbl_1_data_5184 > fn_1_45B2C(a)) {
             n = ((fn_1_45B2C(a) - s->w232c) + 0x1f) & ~0x1f;
         }
-        while (s->w23bc == 0) {
-            fn_8000659C();
-            pad_update_connections();
-            reset_exec();
-            VIWaitForRetrace();
+        som_wait_for_read(s);
+#ifndef __MWERKS__
+        if (s->read_status == SOM_READ_FAILED) {
+            return 0;
         }
+#endif
         if (n > 0) {
-            DCInvalidateRange(b[s->b23b8], lbl_1_data_5184);
-            s->w23bc = 0;
-            fn_1_45964(a, b[s->b23b8], n, s->w232c, som_dma_callback);
+            som_start_read(s, a, b, n);
         }
         s->w232c += lbl_1_data_5184;
         s->b23b8 = 1 - s->b23b8;
@@ -494,7 +535,7 @@ void som_dma_callback(u32 request) {
 #ifdef __MWERKS__
     lbl_1_bss_3BBC = 1;
 #else
-    som_ring.w23bc = 1;
+    som_ring.read_status = SOM_READ_READY;
 #endif
 }
 
