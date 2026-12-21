@@ -2,6 +2,10 @@
 #include <dolphin/types.h>
 #include <dolphin/os.h>
 #include <dolphin/os/OSAlarm.h>
+extern void OSCreateAlarm(OSAlarm *alarm);
+extern void OSSetAlarm(OSAlarm *alarm, OSTime tick, OSAlarmHandler handler);
+extern void OSInitAlarm(void);
+extern void OSCancelAlarm(OSAlarm *alarm);
 #include <dolphin/os/OSInterrupt.h>
 #include <dolphin/os/OSTime.h>
 #include <dolphin/dvd.h>
@@ -26,7 +30,7 @@ typedef struct DVDCommand {
     DVDLowCallback callback;
 } DVDCommand;
 
-u32 __OSBusClock : FZGX_ADDR___OSBusClock;
+u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
 
 vu32 NextCommandNumber;
 volatile BOOL lbl_801A6898; /* fzgx-allow: S2 SDK asynchronous state */

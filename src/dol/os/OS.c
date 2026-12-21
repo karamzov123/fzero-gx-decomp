@@ -127,11 +127,11 @@ extern u32 __DVDLongFileNameFlag;
 
 extern u32 __PADSpec;
 
-extern u32 BOOT_REGION_START : FZGX_ADDR_BOOT_REGION_START;
+extern u32 BOOT_REGION_START AT_ADDRESS(FZGX_ADDR_BOOT_REGION_START);
 
-extern u32 BOOT_REGION_END : FZGX_ADDR_BOOT_REGION_END;
+extern u32 BOOT_REGION_END AT_ADDRESS(FZGX_ADDR_BOOT_REGION_END);
 
-vu16 __OSDeviceCode : FZGX_ADDR___OSDeviceCode;
+vu16 __OSDeviceCode AT_ADDRESS(FZGX_ADDR___OSDeviceCode);
 
 static DVDDriveInfo DriveInfo __attribute__((aligned(32)));
 

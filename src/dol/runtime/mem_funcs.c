@@ -6,6 +6,7 @@ void __copy_longs_rev_aligned(void *dst, const void *src, size_t n);
 void __copy_longs_unaligned(void *dst, const void *src, size_t n);
 void __copy_longs_rev_unaligned(void *dst, const void *src, size_t n);
 
+#ifdef __MWERKS__
 #define cps ((unsigned char *)src)
 #define cpd ((unsigned char *)dst)
 #define lps ((unsigned long *)src)
@@ -213,3 +214,28 @@ void __copy_longs_rev_unaligned(void *dst, const void *src, size_t n) {
         while (--n);
     }
 }
+#else
+void __copy_longs_aligned(void *dst, const void *src, size_t n) {
+    unsigned char *d = (unsigned char *)dst;
+    const unsigned char *s = (const unsigned char *)src;
+    while (n-- > 0) {
+        *d++ = *s++;
+    }
+}
+
+void __copy_longs_rev_aligned(void *dst, const void *src, size_t n) {
+    unsigned char *d = (unsigned char *)dst + n;
+    const unsigned char *s = (const unsigned char *)src + n;
+    while (n-- > 0) {
+        *--d = *--s;
+    }
+}
+
+void __copy_longs_unaligned(void *dst, const void *src, size_t n) {
+    __copy_longs_aligned(dst, src, n);
+}
+
+void __copy_longs_rev_unaligned(void *dst, const void *src, size_t n) {
+    __copy_longs_rev_aligned(dst, src, n);
+}
+#endif

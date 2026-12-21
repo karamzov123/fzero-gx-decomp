@@ -17,10 +17,10 @@ void __RAS_OSDisableInterrupts_begin(void);
 void __RAS_OSDisableInterrupts_end(void);
 
 // Hardware or OS state can change asynchronously.
-volatile OSContext *__OSCurrentContext : FZGX_ADDR___OSCurrentContext; // fzgx-allow: S2 SDK asynchronous state
+volatile OSContext *__OSCurrentContext AT_ADDRESS(FZGX_ADDR___OSCurrentContext); // fzgx-allow: S2 SDK asynchronous state
 
 // Hardware or OS state can change asynchronously.
-volatile OSContext *__OSFPUContext : FZGX_ADDR___OSFPUContext; // fzgx-allow: S2 SDK asynchronous state
+volatile OSContext *__OSFPUContext AT_ADDRESS(FZGX_ADDR___OSFPUContext); // fzgx-allow: S2 SDK asynchronous state
 
 void OSClearContext(register OSContext *context);
 

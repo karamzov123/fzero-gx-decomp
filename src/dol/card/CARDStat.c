@@ -107,7 +107,7 @@ CARDDir *fn_8002C4BC(CARDControl *card);
 
 void UpdateIconOffsets(CARDDir *ent, CARDStat *stat);
 
-u32 __OSBusClock : FZGX_ADDR___OSBusClock;
+u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
 
 s32 CARDSetStatusAsync(s32 chan, s32 fileNo, CARDStat *stat, CARDCallback callback) {
     CARDControl *card;

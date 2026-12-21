@@ -7,6 +7,7 @@
 #include <dolphin/os/OSThread.h>
 #include <dolphin/os/OSTime.h>
 #include "sdk_addresses.h"
+extern void OSWakeupThread(OSThreadQueue *queue);
 
 CARDControl lbl_80177960[2];
 DVDDiskID lbl_80177B80;
@@ -200,7 +201,7 @@ void OSSetAlarm(OSAlarm *alarm, OSTime tick, OSAlarmHandler handler);
 
 void TimeoutHandler(OSAlarm *alarm, OSContext *context);
 
-u32 __OSBusClock : FZGX_ADDR___OSBusClock;
+u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
 
 static inline void SetupTimeoutAlarm(CARDControl *card) {
     OSCancelAlarm(&card->alarm);

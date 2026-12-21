@@ -85,7 +85,7 @@ void GetDates(s32 days, OSCalendarTime *cal) {
 }
 
 #pragma dont_inline on
-u32 __OSBusClock : FZGX_ADDR___OSBusClock;
+u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
 
 void OSTicksToCalendarTime(OSTime ticks, OSCalendarTime *td) {
     int days;

@@ -35,9 +35,9 @@ extern u8 _stack_end[];
 extern OSErrorHandler __OSErrorTable[17];
 extern u32 __OSFpscrEnableBits;
 
-OSThread *__OSCurrentThread : FZGX_ADDR___OSCurrentThread;
-OSThreadQueue __OSActiveThreadQueue : FZGX_ADDR___OSActiveThreadQueue;
-OSContext *__OSFPUContext : FZGX_ADDR___OSFPUContext;
+OSThread *__OSCurrentThread AT_ADDRESS(FZGX_ADDR___OSCurrentThread);
+OSThreadQueue __OSActiveThreadQueue AT_ADDRESS(FZGX_ADDR___OSActiveThreadQueue);
+OSContext *__OSFPUContext AT_ADDRESS(FZGX_ADDR___OSFPUContext);
 
 void OSInitThreadQueue(OSThreadQueue *queue);
 void UnsetRun(OSThread *thread);

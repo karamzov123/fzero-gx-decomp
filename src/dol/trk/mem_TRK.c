@@ -1,11 +1,11 @@
 #include "dol/trk_memory.h"
 
-__declspec(section ".init") void *TRK_memset(void *dst, int value, size_t size) {
+FZGX_SECTION(".init") void *TRK_memset(void *dst, int value, size_t size) {
     TRK_fill_mem(dst, value, size);
     return dst;
 }
 
-__declspec(section ".init") void *TRK_memcpy(void *dest, const void *src, size_t n) {
+FZGX_SECTION(".init") void *TRK_memcpy(void *dest, const void *src, size_t n) {
     const u8 *s = src;
     u8 *d = dest;
 
@@ -18,6 +18,7 @@ __declspec(section ".init") void *TRK_memcpy(void *dest, const void *src, size_t
     return dest;
 }
 
+#ifdef __MWERKS__
 void TRK_fill_mem(void *dst, int val, size_t n) {
     u32 v, i, j;
     v = (u8)val;
@@ -55,3 +56,12 @@ void TRK_fill_mem(void *dst, int val, size_t n) {
             *++((u8 *)dst) = v;
         } while (--n);
 }
+#else
+void TRK_fill_mem(void *dst, int val, size_t n) {
+    u8 *d = (u8 *)dst;
+    u8 v = (u8)val;
+    while (n-- > 0) {
+        *d++ = v;
+    }
+}
+#endif

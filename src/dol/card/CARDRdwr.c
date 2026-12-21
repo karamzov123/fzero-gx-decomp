@@ -19,7 +19,7 @@ void BlockReadCallback(s32 chan, s32 result) {
     }
     card->xferred += 512u;
     card->addr += 512u;
-    (u8 *)card->buffer += 512u;
+    card->buffer = (u8 *)card->buffer + 512u;
     if (--card->repeat <= 0) {
         goto error; // fzgx-allow: S1 SDK error cleanup path
     }
@@ -61,7 +61,7 @@ void BlockWriteCallback(s32 chan, s32 result) {
     }
     card->xferred += 128u;
     card->addr += 128u;
-    (u8 *)card->buffer += 128u;
+    card->buffer = (u8 *)card->buffer + 128u;
     if (--card->repeat <= 0) {
         goto error; // fzgx-allow: S1 SDK error cleanup path
     }

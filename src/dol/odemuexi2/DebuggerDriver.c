@@ -297,7 +297,12 @@ BOOL DBGEXIImm(void *buf, s32 len, u32 type) {
     if (type == 0) {
         data = __EXIRegs[2 * 5 + 4];
         for (i = 0; i < len; i++) {
+#ifdef __MWERKS__
             *((u8 *)buf)++ = (u8)(data >> ((3 - i) * 8));
+#else
+            *((u8 *)buf) = (u8)(data >> ((3 - i) * 8));
+            buf = (u8 *)buf + 1;
+#endif
         }
     }
     return TRUE;

@@ -6,7 +6,7 @@ CARDDir *fn_8002C4BC(CARDControl *card);
 u16 *__CARDGetFatBlock(CARDControl *card);
 void DCStoreRange(void *addr, u32 nBytes);
 void __CARDDefaultApiCallback(s32 chan, s32 result);
-extern u32 __OSBusClock : FZGX_ADDR___OSBusClock;
+extern u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
 extern CARDControl lbl_80177960[2];
 
 void EraseCallback_CARDWrite(s32 chan, s32 result);

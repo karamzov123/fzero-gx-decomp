@@ -9,8 +9,9 @@
 #include "dolphin/types.h"
 #include "dolphin/hw_regs.h"
 #include "sdk_addresses.h"
+#include "ppc_intrinsics.h"
 
-u32 __OSBusClock : FZGX_ADDR___OSBusClock;
+u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
 #define OS_BUS_CLOCK __OSBusClock
 #define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
 
@@ -1154,7 +1155,7 @@ s32 fn_8006C570(LGEffect *arg0, struct LGEnvelope *arg1, s32 arg2) {
     u32 end;
 
     current = arg0->unk_2C;
-    magnitude = __abs(arg2);
+    magnitude = PPC_ABS(arg2);
     negative = (u32)arg2 >> 31;
     result = magnitude;
     duration = arg1->unk_0;

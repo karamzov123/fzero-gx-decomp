@@ -16,17 +16,17 @@ u8 Debug_BBA;
 
 extern void OSResetSystem(int, u32, int);
 
-__declspec(section ".init") void __check_pad3(void) {
+FZGX_SECTION(".init") void __check_pad3(void) {
     if ((*(volatile u16 *)0x800030E4 & 0xEEF) == 0xEEF) {  /* fzgx-allow: A1,A2 unnamed OS memory */
         OSResetSystem(0, 0, 0);
     }
 }
 
-__declspec(section ".init") void __set_debug_bba(void) {
+FZGX_SECTION(".init") void __set_debug_bba(void) {
     Debug_BBA = 1;
 }
 
-__declspec(section ".init") u8 __get_debug_bba(void) {
+FZGX_SECTION(".init") u8 __get_debug_bba(void) {
     return Debug_BBA;
 }
 
@@ -34,7 +34,7 @@ __declspec(section ".init") u8 __get_debug_bba(void) {
  * These are the original frameless SDK assembly routines, transcribed from
  * the matched GX assembly. See config/original_assembly.json. */
 
-__declspec(weak) __declspec(section ".init") asm void __start(void) {
+FZGX_WEAK FZGX_SECTION(".init") asm void __start(void) {
     nofralloc
     bl __init_registers
     bl __init_hardware
@@ -135,7 +135,7 @@ L_8000329C:
     b exit
 }
 
-__declspec(section ".init") asm void __init_registers(void) {
+FZGX_SECTION(".init") asm void __init_registers(void) {
     nofralloc
     li r0, 0x0
     li r3, 0x0
@@ -190,7 +190,7 @@ extern RomCopyInfo _rom_copy_info[];
 extern BssInitInfo _bss_init_info[];
 extern void __flush_cache(void *, u32);
 
-__declspec(section ".init") void __init_data(void) {
+FZGX_SECTION(".init") void __init_data(void) {
     void *src;
     void *dst;
     void *addr;

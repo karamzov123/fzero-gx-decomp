@@ -72,6 +72,7 @@ char *strcpy(char *dst, const char *src) {
     if (t) {
         goto bytecopy; /* MSL: unaligned operands take the byte loop */
     }
+#ifdef __MWERKS__
     --((int *)(destb));
 
     do {
@@ -89,6 +90,20 @@ adjust:
     ++((int *)(destb));
 
 bytecopy:
+#else
+    {
+        unsigned int *wd = (unsigned int *)destb;
+        const unsigned int *ws = (const unsigned int *)fromb;
+        while (!(t = w + k2, t & k1)) {
+            *wd++ = w;
+            w = *++ws;
+        }
+        destb = (unsigned char *)wd;
+        fromb = (const unsigned char *)ws;
+    }
+
+bytecopy:
+#endif
     if ((*destb = *fromb) == 0) {
         return dst;
     }
@@ -195,6 +210,7 @@ int strcmp(const char *str1, const char *str2) {
         goto adjust; /* MSL: the word holds the end of the string */
     }
 
+#ifdef __MWERKS__
     while (l1 == r1) {
         l1 = *(++((int *)(left)));
         r1 = *(++((int *)(right)));
@@ -203,6 +219,22 @@ int strcmp(const char *str1, const char *str2) {
             goto adjust; /* MSL: the word holds the end of the string */
         }
     }
+#else
+    {
+        const unsigned int *wl = (const unsigned int *)left;
+        const unsigned int *wr = (const unsigned int *)right;
+        while (l1 == r1) {
+            l1 = *++wl;
+            r1 = *++wr;
+            x = l1 + k2;
+            if (x & k1) {
+                left = (const unsigned char *)wl;
+                right = (const unsigned char *)wr;
+                goto adjust; /* MSL: the word holds the end of the string */
+            }
+        }
+    }
+#endif
 
     if (l1 > r1) {
         return 1;

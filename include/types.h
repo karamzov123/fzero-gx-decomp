@@ -41,4 +41,14 @@ typedef __INTPTR_TYPE__ intptr_t;
 #define TRUE 1
 #define FALSE 0
 
+#ifdef __MWERKS__
+#define AT_ADDRESS(addr) : (addr)
+#define FZGX_SECTION(s) __declspec(section s)
+#define FZGX_WEAK __declspec(weak)
+#else
+#define AT_ADDRESS(addr)
+#define FZGX_SECTION(s)
+#define FZGX_WEAK
+#endif
+
 #endif

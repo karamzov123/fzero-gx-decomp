@@ -62,7 +62,7 @@ s32 EXIProbeEx(s32 chan);
 s32 EXIGetID(s32 chan, u32 dev, u32 *id);
 BOOL IsCard(u32 id);
 
-u8 GameChoice : FZGX_ADDR_GameChoice;
+u8 GameChoice AT_ADDRESS(FZGX_ADDR_GameChoice);
 
 s32 CARDProbeEx(s32 chan, s32 *memSize, s32 *sectorSize) {
     u32 id;

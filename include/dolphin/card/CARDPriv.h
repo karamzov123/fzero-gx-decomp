@@ -136,6 +136,8 @@ void __CARDUnlockedHandler(s32 chan, OSContext *context);
 s32 __CARDUpdateDir(s32 chan, CARDCallback callback);
 s32 __CARDUpdateFatBlock(s32 chan, u16 *fat, CARDCallback callback);
 s32 __CARDVerify(CARDControl *card);
+s32 __CARDUnlock(s32 chan, u8 flashID[12]);
+s32 __CARDEnableInterrupt(s32 chan, BOOL enable);
 s32 __CARDWrite(s32 chan, u32 addr, s32 length, void *dst, CARDCallback callback);
 s32 __CARDWritePage(s32 chan, CARDCallback callback);
 

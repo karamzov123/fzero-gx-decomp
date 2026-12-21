@@ -6,6 +6,13 @@
 #include <dolphin/si.h>
 #include <dolphin/pad.h>
 #include "sdk_addresses.h"
+#include "ppc_intrinsics.h"
+extern BOOL SISetCommand(s32 chan, u32 cmd);
+extern BOOL SIBusy(void);
+extern u32 SIGetType(s32 chan);
+extern void SIRefreshSamplingRate(void);
+extern BOOL SIIsChanBusy(s32 chan);
+extern u32 SIGetStatus(s32 chan);
 #include "version.h"
 
 /* SDK assertions: checked in the debug library, empty statements in this release one. */
@@ -22,8 +29,8 @@ extern u32 lbl_801A699C;
 extern u32 lbl_801A69A0;
 extern BOOL lbl_801A69A4;
 
-u8 __gUnknown800030E3 : FZGX_ADDR___gUnknown800030E3;
-u16 __OSWirelessPadFixMode : FZGX_ADDR___OSWirelessPadFixMode;
+u8 __gUnknown800030E3 AT_ADDRESS(FZGX_ADDR___gUnknown800030E3);
+u16 __OSWirelessPadFixMode AT_ADDRESS(FZGX_ADDR___OSWirelessPadFixMode);
 
 static BOOL Initialized;
 static u32 EnabledBits;
@@ -116,7 +123,7 @@ static inline void PADDisable(s32 chan) {
 
 static inline void DoReset(void) {
     u32 chanBit;
-    ResettingChan = __cntlzw(ResettingBits);
+    ResettingChan = PPC_CNTLZW(ResettingBits);
     if (ResettingChan == 32) {
         return;
     }

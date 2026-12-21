@@ -4,6 +4,8 @@
 #include <dolphin/os/OSRtc.h>
 #include <dolphin/types.h>
 #include "sdk_addresses.h"
+#include "msl/string.h"
+extern void __OSEnableBarnacle(s32 chan, u32 dev);
 #include "dolphin/hw_regs.h"
 #include <dolphin/os/OSTime.h>
 #include <dolphin/os/OSContext.h>
@@ -91,7 +93,7 @@ BOOL EXIImmEx(s32 chan, void *buf, s32 len, u32 mode) {
         if (!EXISync(chan)) {
             return 0;
         }
-        (u8 *)buf += xLen;
+        buf = (u8 *)buf + xLen;
         len -= xLen;
     }
     return 1;
@@ -143,7 +145,7 @@ static inline void CompleteTransfer(s32 chan) {
 
 extern u32 __OSGetDIConfig(void);
 
-vu16 __OSDeviceCode : FZGX_ADDR___OSDeviceCode;
+vu16 __OSDeviceCode AT_ADDRESS(FZGX_ADDR___OSDeviceCode);
 
 BOOL EXISync(s32 chan) {
     EXIControl *exi = &Ecb[chan];
@@ -207,11 +209,11 @@ EXICallback EXISetExiCallback(s32 chan, EXICallback exiCallback) {
 }
 
 /* --- dol/__EXIProbe.c --- */
-u32 __OSBusClock : FZGX_ADDR___OSBusClock;
+u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
 
 OSTime OSGetTime(void);
 
-s32 __EXIProbeStartTime[2] : FZGX_ADDR___EXIProbeStartTime;
+s32 __EXIProbeStartTime[2] AT_ADDRESS(FZGX_ADDR___EXIProbeStartTime);
 
 BOOL __EXIProbe(s32 chan) {
     EXIControl *exi = &Ecb[chan];

@@ -2,7 +2,7 @@
 #include "sdk_addresses.h"
 
 /* --- dol/CARDCreate.c --- */
-u32 __OSBusClock : FZGX_ADDR___OSBusClock;
+u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
 
 void __CARDDefaultApiCallback(s32 chan, s32 result);
 

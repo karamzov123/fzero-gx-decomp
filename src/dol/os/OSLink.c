@@ -3,8 +3,8 @@
 #include <dolphin/os/OSModule.h>
 #include "sdk_addresses.h"
 
-void *__OSStringTable : FZGX_ADDR___OSStringTable;
-OSModuleQueue __OSModuleInfoList : FZGX_ADDR___OSModuleInfoList;
+void *__OSStringTable AT_ADDRESS(FZGX_ADDR___OSStringTable);
+OSModuleQueue __OSModuleInfoList AT_ADDRESS(FZGX_ADDR___OSModuleInfoList);
 
 void OSReport(const char *msg, ...);
 void *memset(void *dest, int val, size_t count);
@@ -43,7 +43,7 @@ BOOL Relocate(OSModuleHeader *newModule, OSModuleHeader *module) {
 Found:
     siFlush = 0;
     for (rel = (OSRel *)imp->offset; rel->type != 203; rel++) {
-        (u8 *)p += rel->offset;
+        p = (u32 *)((u8 *)p + rel->offset);
         if (idNew) {
             si = &(
                 (OSSectionInfo *)(((OSModuleInfo *)(newModule))->sectionInfoOffset))[rel->section];
@@ -241,7 +241,7 @@ BOOL Undo(OSModuleHeader *newModule, OSModuleHeader *module) {
 Found:
     siFlush = 0;
     for (rel = (OSRel *)imp->offset; rel->type != 203; rel++) {
-        (u8 *)p += rel->offset;
+        p = (u32 *)((u8 *)p + rel->offset);
         si = &((OSSectionInfo *)(((OSModuleInfo *)(newModule))->sectionInfoOffset))[rel->section];
         offset = ((si->offset) & ~0x1);
         x = 0;

@@ -82,7 +82,7 @@ L_8008CF40:
     blr
 }
 
-__declspec(weak) asm void InitMetroTRK_BBA(void) {
+FZGX_WEAK asm void InitMetroTRK_BBA(void) {
     nofralloc
     subi r1, r1, 0x4
     stw r3, 0x0(r1)
@@ -321,6 +321,6 @@ void EnableMetroTRKInterrupts(void) {
 extern void OSResetSystem(int, u32, int);
 
 /* MetroTRK reset entry reached from the .init vector table. */
-__declspec(section ".init") void __TRK_reset(void) {
+FZGX_SECTION(".init") void __TRK_reset(void) {
     OSResetSystem(0, 0, 0);
 }
