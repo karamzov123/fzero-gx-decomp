@@ -20,9 +20,18 @@ typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
 typedef int BOOL;
+
+#ifdef __MWERKS__
 typedef unsigned long size_t;
 typedef unsigned long uintptr_t;
 typedef signed long intptr_t;
+#else
+/* Request only size_t where supported: MSL declares its own wchar_t. */
+#define __need_size_t
+#include <stddef.h>
+#undef __need_size_t
+#include <stdint.h>
+#endif
 
 #ifndef NULL
 #define NULL ((void *)0)
