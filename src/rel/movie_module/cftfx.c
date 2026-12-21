@@ -426,8 +426,8 @@ void CFTFX_Ycc420ToRgba8Tile(const CFTYcc420Planar *source, const MovieDst *dest
 /* Build setting, not a device: this unit is built with -use_lmw_stmw on, like every other C unit of movie_module
  * (79 units). Retail evidence (2026-12-04, all movie_module objects): all 113 functions that save 5 or more GPRs use
  * stmw/lmw and none saves them with individual stw or _savegpr; functions saving 1-4 GPRs use stw (MWCC's threshold
- * under this flag). In this file: 4 stmw functions (6-11 registers: fn_12_3D968, CFTFX_Ycc420ToRgba8Tile, CFTFX_Ycc420ToArgb8888Tbl,
- * CFTFX_Ycc420ToYuyv) and 2 functions saving 1-2 registers with stw (fn_12_3D740, CFTFX_Ycc420ToArgb8888).
+ * under this flag). In this file: 4 stmw functions (6-11 registers: CFTFX_MakeYcc422ColAdjTbl, CFTFX_Ycc420ToRgba8Tile, CFTFX_Ycc420ToArgb8888Tbl,
+ * CFTFX_Ycc420ToYuyv) and 2 functions saving 1-2 registers with stw (CFT_MakeYcc422DefaultTbl, CFTFX_Ycc420ToArgb8888).
  * So the CRI Sofdec objects were built with lmw/stmw on. */
 
 /* --- rel/movie_module/CFTFX_NoopB.c --- */
@@ -436,7 +436,7 @@ void CFTFX_NoopB(void) {
 }
 
 
-/* --- rel/movie_module/fn_12_3D968.c --- */
+/* --- rel/movie_module/CFTFX_MakeYcc422ColAdjTbl.c --- */
 /* CFT_MakeYcc422ColAdjTbl, from the CC0 MK Deception decomp (cftfx.c) */
 
 
@@ -449,7 +449,7 @@ void CFTFX_NoopB(void) {
     }
 
 
-void fn_12_3D968(void* table)
+void CFTFX_MakeYcc422ColAdjTbl(void* table)
 {
     u32* alpha_high = (u32*)table;
     u32* alpha_low = alpha_high + 0x100;
@@ -492,11 +492,11 @@ void fn_12_3D968(void* table)
 }
 
 
-/* --- rel/movie_module/fn_12_3D740.c --- */
+/* --- rel/movie_module/CFT_MakeYcc422DefaultTbl.c --- */
 /* CFT_MakeArgb8888ColAdjTbl, from the CC0 MK Deception decomp (cftfx.c) */
 
 
-void fn_12_3D740(void* buffer)
+void CFT_MakeYcc422DefaultTbl(void* buffer)
 {
     s32 index;
 

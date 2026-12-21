@@ -76,9 +76,9 @@ extern u32 fn_80077B14(void *);
 extern void *fn_80077B64(void *);
 extern void fn_1_A8EB0(s32, s32);
 extern void fn_1_A8DD4(const char *, ...);
-extern void fn_1_57714(u32);
-extern void fn_1_57720(u32, u32, u32, u32);
-extern void fn_1_57BBC(fn_1_1018BC_Vertex *, fn_1_1018BC_Vertex *);
+extern void avline_set_zmode(u32);
+extern void avline_set_blend(u32, u32, u32, u32);
+extern void avline_queue_seg(fn_1_1018BC_Vertex *, fn_1_1018BC_Vertex *);
 extern void *camera_get_state_object(void);
 extern f32 lbl_8006D188(u32);
 extern f32 lbl_8006D118(f32, f32 *);
@@ -314,8 +314,8 @@ void cloth_disp_task(void) {
     if (st->unk_0 == 0) {
         return;
     }
-    fn_1_57714(0xC);
-    fn_1_57720(1, 1, 1, 0);
+    avline_set_zmode(0xC);
+    avline_set_blend(1, 1, 1, 0);
     lbl_8006DCA4();
     lbl_8006E14C(0.9999f);
     fn_80072558();
@@ -332,7 +332,7 @@ void cloth_disp_task(void) {
         } else {
             { static const fn_1_1018BC_Color c = { 0x00, 0xFF, 0x00, 0xFF }; v[1].unk_C = c; }
         }
-        fn_1_57BBC(&v[0], &v[1]);
+        avline_queue_seg(&v[0], &v[1]);
     }
 }
 

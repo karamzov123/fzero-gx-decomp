@@ -103,7 +103,7 @@ extern u32 fn_1_3F854(void);
 extern void fn_1_55210(void *value);
 extern void *fn_1_563B8(void *);
 extern void fn_1_566EC(int enable, u8 alpha);
-extern void fn_1_57720(u32 type, u32 src, u32 dst, u32 op);
+extern void avline_set_blend(u32 type, u32 src, u32 dst, u32 op);
 extern void fn_1_7EB8C(void *, f32);
 extern void fn_1_7F1E8(void *arg0, u32 arg1, f32 arg2);
 extern void fn_1_7F20C(void *arg0, u32 arg1, f32 arg2);
@@ -554,7 +554,7 @@ void fn_1_FD3A8(MachineEmblem *arg0, f32 arg1) {
     fn_80072558();
     lbl_8006DB74(lbl_801A6D00->unk_60);
     lbl_8006DD7C(); lbl_8006DB74(&loc_78); lbl_8006DCA4(); lbl_8006DFC4(&loc_78);
-    fn_80072558(); fn_1_57720(1, 1, 1, 0);
+    fn_80072558(); avline_set_blend(1, 1, 1, 0);
     v9 = cas_depth(0.0f);
     lbl_8006DBAC(&loc_78);
     mathutil_mtxA_translate_z(-v9);

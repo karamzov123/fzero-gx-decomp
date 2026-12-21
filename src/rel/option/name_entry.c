@@ -62,8 +62,8 @@ typedef struct {
 
 extern void fn_1_435C(u32);
 extern u32 fn_1_4060(void);
-extern void fn_1_411A4(u32);
-extern u32 fn_1_412A0(u32);
+extern void game_b_load_extra_by_index(u32);
+extern u32 game_b_free_extra(u32);
 extern u32 fn_1_A8F78(void);
 extern s32 fn_1_14CEB8(u8 *);
 extern u32 fn_1_134AD4(void);
@@ -1212,7 +1212,7 @@ fn_1_47F74(0x8f);
 if (lbl_1_bss_960 != 1) {
 fn_1_47F74(0x9a);
 fn_1_47F74(0x9e);
-fn_1_411A4(1);
+game_b_load_extra_by_index(1);
 }
 fn_1_435C(arg1);
 lbl_4_bss_5680->unk_1C = fn_1_3F8C("name_entry_disp_main", (TaskCallback)option_name_entry_disp_main_task, 0, 0xa);
@@ -1322,7 +1322,7 @@ void option_name_entry_finish(void) {
 
     if (lbl_1_bss_960 != 1) {
         if (lbl_1_bss_960 != 3) {
-            fn_1_412A0(1);
+            game_b_free_extra(1);
             fn_1_48140(154);
         }
         fn_1_48140(158);

@@ -18,10 +18,10 @@ extern void fn_1_9A508(Obj_1_data_2A7E0 *arg0);
 extern void fn_1_9AD88(void);
 extern void fn_1_76BF8(void);
 extern void fn_1_72648(void);
-extern void fn_1_FB0B4(Obj_1_bss_84428 *data);
-extern void fn_1_FB180(int *value);
+extern void bg_cas_init_state(Obj_1_bss_84428 *data);
+extern void bg_cas_set_flag_one(int *value);
 extern void fn_1_9AD54(void);
-extern void fn_1_FB18C(void);
+extern void bg_cas_update_spline_obj(void);
 
 #include "game/game_main.h"
 
@@ -49,7 +49,7 @@ typedef struct SplineMain {
     f32 unk_168;
 } SplineMain;
 
-void fn_1_FA89C(SplineMain *arg0);
+void bg_cas_draw_spline_main(SplineMain *arg0);
 
 Obj_1_bss_84428 lbl_1_bss_84428;
 
@@ -72,25 +72,25 @@ Obj_1_data_3EF30 lbl_1_data_3EF30 = {
 extern u32 fn_1_76504(s32, void *, s32);
 extern void fn_1_7269C(u32, u32, void *);
 extern void fn_1_72768(u32, u32);
-extern void fn_1_FAB40(void);
+extern void bg_cas_draw_views(void);
 
-void fn_1_FA6C0(void) {
+void bg_cas_setup_view(void) {
     u32 local[4] = {0, 0x028001E0, 0, 1};
     Obj_1_data_2A7E0_At3C *obj = lbl_1_data_2A7E0.unk_3C;
 
     obj->unk_16C = (u8)fn_1_76504(35, local, 0);
     fn_1_7269C((u8)obj->unk_16C, 0, lbl_801A63D0);
-    fn_1_72768((u8)obj->unk_16C, (u32)fn_1_FAB40);
+    fn_1_72768((u8)obj->unk_16C, (u32)bg_cas_draw_views);
 }
 
 extern void fn_1_76BF8(void);
 extern void fn_1_72648(void);
 extern void fn_1_9A508(Obj_1_data_2A7E0 *arg0);
-extern void fn_1_FB0B4(Obj_1_bss_84428 *data);
-extern void fn_1_FB180(int *value);
+extern void bg_cas_init_state(Obj_1_bss_84428 *data);
+extern void bg_cas_set_flag_one(int *value);
 
 // Reset spline state while preserving the active spline entry.
-void fn_1_FA75C(void) {
+void bg_cas_reset_splines(void) {
     s32 spline_index;
     Obj_1_data_2A7E0_At3C *obj;
     u8 *status;
@@ -104,7 +104,7 @@ void fn_1_FA75C(void) {
     obj->unk_170 = saved_entry;
 
     if (obj->unk_170 != 0 && spline_index <= 1) {
-        fn_1_FA89C((SplineMain *)obj);
+        bg_cas_draw_spline_main((SplineMain *)obj);
     } else {
         fn_1_76BF8();
         fn_1_72648();
@@ -116,8 +116,8 @@ void fn_1_FA75C(void) {
         extern void fn_1_9A508(void);
         fn_1_9A508();
     }
-    fn_1_FB0B4(&lbl_1_bss_84428);
-    fn_1_FB180((int *)&lbl_1_bss_84428);
+    bg_cas_init_state(&lbl_1_bss_84428);
+    bg_cas_set_flag_one((int *)&lbl_1_bss_84428);
 
     if (*status == 0) {
         fn_1_76BF8();
@@ -126,31 +126,31 @@ void fn_1_FA75C(void) {
     }
 }
 
-// fn_1_FA82C: empty in retail (single blr).
-void fn_1_FA82C(void) {
+// bg_cas_stub_a: empty in retail (single blr).
+void bg_cas_stub_a(void) {
 }
 
-void fn_1_FA830(void) {
+void bg_cas_scene_enter(void) {
     fn_1_9AD54();
-    fn_1_FB18C();
+    bg_cas_update_spline_obj();
 }
 
-void fn_1_FA854(void) {
+void bg_cas_scene_update(void) {
     fn_1_76BF8();
     fn_1_72648();
 }
 
-void fn_1_FA878(void) {
+void bg_cas_scene_exit(void) {
     fn_1_9AD88();
 }
 
-// fn_1_FA898: empty in retail (single blr).
-void fn_1_FA898(void) {
+// bg_cas_stub_b: empty in retail (single blr).
+void bg_cas_stub_b(void) {
 }
 
 extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
 extern void C_MTXLightPerspective(f32 *, f32, f32, f32, f32, f32, f32);
-void fn_1_FA89C(SplineMain *arg0) {
+void bg_cas_draw_spline_main(SplineMain *arg0) {
     SplineEntry *v4;
     u8 *v3;
     f32 v1;
@@ -255,7 +255,7 @@ typedef struct {
 #include "dolphin/GXVert.h"
 #include "game/rand.h"
 
-void fn_1_FAB40(void) {
+void bg_cas_draw_views(void) {
     s32 view;
     Vec3 vertices[4];
     f32 matrix[12];
@@ -382,7 +382,7 @@ done:
     }
 }
 
-Obj_1_bss_84428 *fn_1_FB0A8(void) {
+Obj_1_bss_84428 *bg_cas_get_state(void) {
     return &lbl_1_bss_84428;
 }
 
@@ -390,7 +390,7 @@ typedef struct {
     f32 x, y, z;
 } SplineVec;
 
-void fn_1_FB0B4(Obj_1_bss_84428 *data) {
+void bg_cas_init_state(Obj_1_bss_84428 *data) {
     SplineVec first = {0.0f, 20.0f, 0.0f};
     SplineVec second = {20.0f, 0.0f, 0.0f};
 
@@ -406,7 +406,7 @@ void fn_1_FB0B4(Obj_1_bss_84428 *data) {
 }
 
 // Set the destination value to one.
-void fn_1_FB180(int *value) {
+void bg_cas_set_flag_one(int *value) {
     *value = 1;
 }
 
@@ -531,7 +531,7 @@ static inline void spline_spawn_loop(s16 n) {
     }
 }
 
-void fn_1_FB18C(void) {
+void bg_cas_update_spline_obj(void) {
     SplineObj *obj1;
     s16 i1;
     s16 n;
@@ -573,7 +573,7 @@ void fn_1_FB18C(void) {
     }
 }
 
-int fn_1_FB770(int flag, u32 *value) {
+int bg_cas_event_a(int flag, u32 *value) {
     Obj_1_data_2A7E0_At3C *object = lbl_1_data_2A7E0.unk_3C;
 
     switch (flag) {
@@ -588,7 +588,7 @@ int fn_1_FB770(int flag, u32 *value) {
     return 1;
 }
 
-int fn_1_FB798(int mode, u32 *value) {
+int bg_cas_event_b(int mode, u32 *value) {
     Obj_1_data_2A7E0_At3C *entry = lbl_1_data_2A7E0.unk_3C;
 
     switch (mode) {

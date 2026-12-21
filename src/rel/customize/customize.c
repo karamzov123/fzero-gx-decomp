@@ -50,7 +50,7 @@ void fn_1_5124(void *, void *); /* rel/main_rel/camera.c */
 void fn_80074CF4(f32, f32, f32); /* dol/av/avmaterial.c */
 u16 fn_1_A5DB0(void); /* rel/main_rel/prog.c */
 u16 fn_1_A5D88(void); /* rel/main_rel/prog.c */
-void fn_1_411A4(u32); /* rel/main_rel/game_b.c */
+void game_b_load_extra_by_index(u32); /* rel/main_rel/game_b.c */
 u32 light_calc_buf_size(u16, u16, u16); /* rel/main_rel/light.c */
 void light_init_buf(void *); /* rel/main_rel/light.c */
 s32 fn_1_465D0(char *, s32); /* rel/main_rel/load.c */
@@ -62,7 +62,7 @@ void timer_clear_flag_da4(void); /* rel/main_rel/_prolog_b.c */
 void fn_1_41A8(void); /* rel/main_rel/_prolog_b.c */
 void fn_1_6400(void); /* rel/main_rel/camera.c */
 void fn_1_8D168(void *); /* rel/main_rel/car.c */
-void fn_1_412A0(u32); /* rel/main_rel/game_b.c */
+void game_b_free_extra(u32); /* rel/main_rel/game_b.c */
 void fn_1_56298(f32, f32, f32, f32); /* rel/main_rel/objput.c */
 void sound_scene_end(void); /* rel/main_rel/sound.c */
 s32 fn_1_46DC4(const char *path); /* rel/main_rel/load.c (defined with an s32 parameter) */
@@ -1009,8 +1009,8 @@ void _prolog(void) {
     fn_1_47F74(0x9A);
     fn_1_47F74(0xA0);
     fn_1_47F74(0x89);
-    fn_1_411A4(1);
-    fn_1_411A4(3);
+    game_b_load_extra_by_index(1);
+    game_b_load_extra_by_index(3);
     lbl_3_bss_10 = fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "customize.c", VERSION_SELECT(0x40F, 0x436, 0x3F6));
     light_init_buf(lbl_3_bss_10);
     fn_1_435C(lbl_3_bss_20850);
@@ -1090,8 +1090,8 @@ void _epilog(void) {
     }
     fn_1_48140(0x9A);
     fn_1_48140(0x89);
-    fn_1_412A0(1);
-    fn_1_412A0(3);
+    game_b_free_extra(1);
+    game_b_free_extra(3);
     fn_80008BEC(&lbl_3_bss_140, 0, 0x20700);
     fn_3_11FA0();
     fn_3_130A8();

@@ -168,7 +168,7 @@ static inline s32 interview_ticket_shown(void) {
 #include "game/scene_work.h"
 extern void fn_1_407C(void);
 extern void timer_set_flag_da6(void);
-extern void fn_1_B870(void);
+extern void camera_c_update_free_cam(void);
 extern void camera_update_state(void);
 extern void fn_8006F4E0(void *arg0);
 extern f32 get_aspect_ratio(void);
@@ -92829,7 +92829,7 @@ extern f32 lbl_17_rodata_0[80];
 
 
 extern void fn_1_4A00(s32, u8, void *);
-extern u32 fn_1_B724(void *, void *, u32, f32);
+extern u32 camera_c_set_view_pers(void *, void *, u32, f32);
 
 /* the camera origin; first object of the TU .rodata */
 static const Vec3 iv_origin = {0.0f, 0.0f, 0.0f};
@@ -92872,7 +92872,7 @@ void _prolog(void) {
         Vec3 sA;
         sA = dir;
         sB = iv_origin;
-        fn_1_B724(&sB, &sA, 0, 30.0f);
+        camera_c_set_view_pers(&sB, &sA, 0, 30.0f);
     }
 }
 
@@ -92914,7 +92914,7 @@ void fn_17_2B4(void) {
     fn_1_407C();
     timer_set_flag_da6();
     lbl_8006DD14(lbl_801A6D00->mtxB, lbl_801A66CC->unk_0);
-    fn_1_B870();
+    camera_c_update_free_cam();
     state = camera_get_state_object();
     camera_update_state();
     lbl_8006DCA4();
@@ -93949,7 +93949,7 @@ void fn_17_2D24(void) {
 
 
 extern u32 sound_scene_begin(void);
-extern void fn_1_41048(void);
+extern void game_b_init_effect_archive(void);
 extern u32 light_calc_buf_size(u32,u32,u32);
 extern u32 light_init_buf(u32);
 extern void LightMain(void);
@@ -93975,7 +93975,7 @@ void fn_17_2D5C(u32 arg0, u32 arg1) {
     lbl_17_bss_144 = lbl_17_bss_148 = 0;
     owner = lbl_17_bss_10->entries;
     sound_scene_begin();
-    fn_1_41048();
+    game_b_init_effect_archive();
     lbl_17_bss_14C = arg0;
     lbl_17_bss_150 = arg1;
     fn_17_3C5C();
@@ -94111,7 +94111,7 @@ extern void sound_scene_end(void);
 
 
 extern void fn_1_41A8(void);
-extern void fn_1_410A0(void);
+extern void game_b_free_effect_archive(void);
 
 void fn_17_3270(void *arg0, void *arg1) {
     ADXT_Stop(lbl_1_bss_6EAD0->bgm);
@@ -94132,7 +94132,7 @@ void fn_17_3270(void *arg0, void *arg1) {
     fn_1_41A8();
     fn_1_435C(arg1);
     fn_1_41A8();
-    fn_1_410A0();
+    game_b_free_effect_archive();
     fn_17_602C();
 }
 
@@ -95153,7 +95153,7 @@ GXColor c[3];
 
 extern int camera_get_state_flag(void);
 extern void fn_1_49514(GXColor);
-extern char *fn_1_41418(IvTextList *, fn_17_58E0_u32);
+extern char *game_b_strtable_get(IvTextList *, fn_17_58E0_u32);
 
 static inline GXColor fn_17_58E0_array_read(GXColor *array, fn_17_58E0_s32 index) { return array[index]; }
 void fn_17_58E0(void) {
@@ -95211,7 +95211,7 @@ sprintf(buf, "a_%s[%d]", name, lbl_17_bss_140);
 fn_1_4AE0C("\x93\x9A\x82\xA6[%2d] \x81" "F %s \n", lbl_17_bss_140 + 1, buf);
 break;
 case 4:
-fn_1_4AE0C("\x83\x82\x81[\x83V\x83\x87\x83\x93[%2d] \x81" "F %s ", entry->unk_148.unk_0, fn_1_41418(entry->unk_148.unk_C, entry->unk_148.unk_0));
+fn_1_4AE0C("\x83\x82\x81[\x83V\x83\x87\x83\x93[%2d] \x81" "F %s ", entry->unk_148.unk_0, game_b_strtable_get(entry->unk_148.unk_C, entry->unk_148.unk_0));
 fn_1_49514(white);
 fn_1_4AE0C("[%5.1f/%5.1f][%3d]\n", lbl_17_bss_148, entry->unk_148.unk_8->unk_4C, entry->unk_148.unk_8->unk_50);
 break;
@@ -95226,7 +95226,7 @@ fn_1_4AE0C("Voice Volume:[%4d]\n", lbl_17_bss_D6);
 break;
 case 8:
 entry = lbl_17_bss_D8[1];
-fn_1_4AE0C("INT\x83\x82\x81[\x83V\x83\x87\x83\x93[%2d]\x81" "F %s ", entry->unk_148.unk_0, fn_1_41418(entry->unk_148.unk_C, entry->unk_148.unk_0));
+fn_1_4AE0C("INT\x83\x82\x81[\x83V\x83\x87\x83\x93[%2d]\x81" "F %s ", entry->unk_148.unk_0, game_b_strtable_get(entry->unk_148.unk_C, entry->unk_148.unk_0));
 fn_1_49514(white);
 fn_1_4AE0C("[%5.1f/%5.1f][%3d]\n", lbl_17_bss_148, entry->unk_148.unk_8->unk_4C, entry->unk_148.unk_8->unk_50);
 break;

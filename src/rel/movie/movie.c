@@ -153,8 +153,8 @@ extern void StaffRollMain(void);
 extern void StaffRollDisp(void);
 extern void fn_1_479F0(s16);
 extern void fn_1_47A60(u32);
-extern void fn_1_411A4(u32);
-extern void fn_1_412A0(u32);
+extern void game_b_load_extra_by_index(u32);
+extern void game_b_free_extra(u32);
 extern void sound_scene_begin(void);
 extern void sound_scene_end(void);
 extern void fn_1_A5AA0(const char *, void *);
@@ -478,7 +478,7 @@ void fn_5_37C(void) {
         fn_1_47F74(0x9a);
         fn_1_47F74(0x9b);
         fn_1_47F74(0x93);
-        fn_1_411A4(1);
+        game_b_load_extra_by_index(1);
     }
     if (sLogo) {
         fn_1_47F74(1);
@@ -579,7 +579,7 @@ void fn_5_684(void) {
         fn_1_48140(154);
         fn_1_48140(155);
         fn_1_48140(147);
-        fn_1_412A0(1);
+        game_b_free_extra(1);
     }
     if (sLogo != 0) {
         fn_1_48140(1);
@@ -614,7 +614,7 @@ void fn_5_6E8(void) {
     fn_1_47F74(154);
     fn_1_47F74(155);
     fn_1_47F74(147);
-    fn_1_411A4(1);
+    game_b_load_extra_by_index(1);
     fn_8006CE1C(0.0f);
 }
 /* fzgx:end fn_5_6E8 */
@@ -872,7 +872,7 @@ void fn_5_13B0(void) {
     fn_1_48140(154);
     fn_1_48140(155);
     fn_1_48140(147);
-    fn_1_412A0(1);
+    game_b_free_extra(1);
 }
 /* fzgx:end fn_5_13B0 */
 

@@ -64,29 +64,29 @@ extern void *ord_tbl_get_entry_for_pos(void *);
 extern void ord_tbl_insert_node(void *, void *);
 extern void *ord_tbl_alloc_node(u32 size);
 
-void fn_1_57DC0(void);
-void fn_1_57E84(AvLineDraw *draw);
+void avline_apply_state(void);
+void avline_render_item(AvLineDraw *draw);
 
 AvLineState lbl_1_data_1C670 = {6, 0, 1, 0, 0, 0, 0};
 AvLine *lbl_1_bss_6C840;
 u16 lbl_1_bss_6C844;
 
 // Updates the shadow-map enable flag.
-void fn_1_57714(u8 zMode) {
+void avline_set_zmode(u8 zMode) {
     lbl_1_data_1C670.zMode = zMode;
 }
 
-void fn_1_57720(u32 type, u32 src, u32 dst, u32 op) {
+void avline_set_blend(u32 type, u32 src, u32 dst, u32 op) {
     lbl_1_data_1C670.blendType = type;
     lbl_1_data_1C670.blendSrc = src;
     lbl_1_data_1C670.blendDst = dst;
     lbl_1_data_1C670.blendOp = op;
 }
 
-void fn_1_5773C(AvVec *a, AvVec *b, AvColor *color) {
+void avline_draw_seg_color(AvVec *a, AvVec *b, AvColor *color) {
     AvColor c;
 
-    fn_1_57DC0();
+    avline_apply_state();
     c = *color;
     GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     GXBegin(0xA8, 0, 2);
@@ -96,7 +96,7 @@ void fn_1_5773C(AvVec *a, AvVec *b, AvColor *color) {
     GXColor4u8(c.r, c.g, c.b, c.a);
 }
 
-void fn_1_57810(u16 n, AvVec *verts, AvColor *color) {
+void avline_draw_strip_color(u16 n, AvVec *verts, AvColor *color) {
     AvColor c;
     int i;
     AvVec *p;
@@ -104,7 +104,7 @@ void fn_1_57810(u16 n, AvVec *verts, AvColor *color) {
     if (n < 2) {
         return;
     }
-    fn_1_57DC0();
+    avline_apply_state();
     c = *color;
     GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     GXBegin(0xB0, 0, n);
@@ -116,8 +116,8 @@ void fn_1_57810(u16 n, AvVec *verts, AvColor *color) {
     }
 }
 
-void fn_1_579A0(AvVertex *a, AvVertex *b) {
-    fn_1_57DC0();
+void avline_draw_seg_vtx(AvVertex *a, AvVertex *b) {
+    avline_apply_state();
     GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     GXBegin(0xA8, 0, 2);
     GXPosition3f32(a->x, a->y, a->z);
@@ -126,14 +126,14 @@ void fn_1_579A0(AvVertex *a, AvVertex *b) {
     GXColor4u8(b->color.r, b->color.g, b->color.b, a->color.a);
 }
 
-void fn_1_57A70(u16 n, AvVertex *verts) {
+void avline_draw_strip_vtx(u16 n, AvVertex *verts) {
     s32 i;
     AvVertex *p;
 
     if (n < 2) {
         return;
     }
-    fn_1_57DC0();
+    avline_apply_state();
     GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     GXBegin(0xB0, 0, n);
     p = verts;
@@ -144,7 +144,7 @@ void fn_1_57A70(u16 n, AvVertex *verts) {
     }
 }
 
-void fn_1_57BBC(AvVertex *a, AvVertex *b) {
+void avline_queue_seg(AvVertex *a, AvVertex *b) {
     AvLineDraw *draw;
     AvVertex *verts;
     void *list;
@@ -158,7 +158,7 @@ void fn_1_57BBC(AvVertex *a, AvVertex *b) {
         return;
     }
     list = ord_tbl_get_entry_for_pos(a);
-    draw->draw = fn_1_57E84;
+    draw->draw = avline_render_item;
     draw->prim = 0xA8;
     draw->count = 2;
     draw->state = lbl_1_data_1C670;
@@ -169,7 +169,7 @@ void fn_1_57BBC(AvVertex *a, AvVertex *b) {
     ord_tbl_insert_node(list, draw);
 }
 
-void fn_1_57CD0(u16 n, AvVertex *src) {
+void avline_queue_strip(u16 n, AvVertex *src) {
     u32 size;
     AvLineDraw *draw;
     void *list;
@@ -188,7 +188,7 @@ void fn_1_57CD0(u16 n, AvVertex *src) {
         return;
     }
     list = ord_tbl_get_entry_for_pos(src);
-    draw->draw = fn_1_57E84;
+    draw->draw = avline_render_item;
     draw->prim = 0xA8;
     draw->count = n;
     draw->state = lbl_1_data_1C670;
@@ -198,7 +198,7 @@ void fn_1_57CD0(u16 n, AvVertex *src) {
     ord_tbl_insert_node(list, draw);
 }
 
-void fn_1_57DC0(void) {
+void avline_apply_state(void) {
     fn_800746A8(lbl_1_data_1C670.zMode, lbl_1_data_1C670.zFunc);
     fn_8007245C(0xA00);
     fn_800728A8(lbl_1_data_1C670.blendType, lbl_1_data_1C670.blendSrc, lbl_1_data_1C670.blendDst,
@@ -214,7 +214,7 @@ void fn_1_57DC0(void) {
     fn_80074788(1);
 }
 
-void fn_1_57E84(AvLineDraw *draw) {
+void avline_render_item(AvLineDraw *draw) {
     AvLineState saved;
     AvVertex *v;
     s32 i;
@@ -222,7 +222,7 @@ void fn_1_57E84(AvLineDraw *draw) {
 
     saved = lbl_1_data_1C670;
     lbl_1_data_1C670 = draw->state;
-    fn_1_57DC0(); /* retail inlines this same-TU function here */
+    avline_apply_state(); /* retail inlines this same-TU function here */
     fn_80074918(1, 3, 1);
     GXLoadPosMtxImm(draw->mtx, 0);
     GXBegin(draw->prim, 0, draw->count);
@@ -236,20 +236,20 @@ void fn_1_57E84(AvLineDraw *draw) {
     lbl_1_data_1C670 = saved;
 }
 
-void fn_1_58114(void) {
+void avline_init_pool(void) {
     lbl_1_bss_6C840 = fn_1_45D0(__OSCurrHeap, 100 * sizeof(AvLine), "avline.c", 0x39F);
 }
 
-// fn_1_58158: loads global values and calls fn_1_46B4.
-void fn_1_58158(void) {
+// avline_free_pool: loads global values and calls fn_1_46B4.
+void avline_free_pool(void) {
     fn_1_46B4(__OSCurrHeap, lbl_1_bss_6C840, "avline.c", 0x3A6);
 }
 
-void fn_1_5819C(void) {
+void avline_reset_pool(void) {
     lbl_1_bss_6C844 = 0;
 }
 
-s32 fn_1_581AC(u16 zMode, u16 count, AvVertex *verts) {
+s32 avline_add_buffered(u16 zMode, u16 count, AvVertex *verts) {
     if (lbl_1_bss_6C844 == 100) {
         return 0;
     }
@@ -273,7 +273,7 @@ static inline void AvLine_draw(u16 count, AvVertex *v) {
     }
 }
 
-void fn_1_58248(void) {
+void avline_flush_buffered(void) {
     s32 i;
     AvLine *line;
 
@@ -283,7 +283,7 @@ void fn_1_58248(void) {
     lbl_1_data_1C670.blendOp = 0;
     lbl_8006DCA4();
     fn_80074918(1, 3, 1);
-    fn_1_57DC0();
+    avline_apply_state();
     GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     for (i = 0; i < lbl_1_bss_6C844; i++) {
         line = &lbl_1_bss_6C840[i];

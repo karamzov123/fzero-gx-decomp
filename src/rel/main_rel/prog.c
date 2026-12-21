@@ -49,7 +49,7 @@ extern void fn_8006CE1C(f32 value);
 extern void fn_80070620(s32 value);
 extern void fn_8007423C(u32 x, u32 y, u32 w, u32 h);
 extern void fn_800743C4(s32 w, u32 h);
-extern void fn_1_3308(void);
+extern void pad_update_connections(void);
 extern void fn_1_4A00(s32 arg0, s32 arg1, u32 arg2);
 extern void fn_1_49514(ProgColor *color);
 #if VERSION == VERSION_PAL
@@ -153,12 +153,12 @@ void fn_1_A5DEC(void) {
     u32 start;
 
     if (VIGetDTVStatus() != 0) {
-        fn_1_3308();
+        pad_update_connections();
         start = OSGetTick();
         do {
             ticks = (OS_BUS_CLOCK >> 2) / 1000;
         } while (((OSGetTick() / ticks) - (start / ticks)) < 500);
-        fn_1_3308();
+        pad_update_connections();
         if (PAD_BIT(lbl_1_bss_9F8[0].held.buttons, 9) || PAD_BIT(lbl_1_bss_9F8[1].held.buttons, 9) ||
             PAD_BIT(lbl_1_bss_9F8[2].held.buttons, 9) || PAD_BIT(lbl_1_bss_9F8[3].held.buttons, 9) ||
             OSGetProgressiveMode() != 0) {

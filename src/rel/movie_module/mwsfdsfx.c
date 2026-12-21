@@ -60,11 +60,11 @@ extern void fn_12_8B4(SFXHandle *sfx, int *width, int *height);              /* 
 extern void fn_12_8C8(SFXHandle *sfx, int width, int height);                /* SFX_SetOutBufSize */
 extern int fn_12_8D4(SFXHandle *sfx);                                        /* SFX_GetCompoMode */
 extern void fn_12_8DC(SFXHandle *sfx, int mode);                             /* SFX_SetCompoMode */
-extern void fn_12_D38(SFXHandle *sfx, SFXFrameInfo *frame, void *output);    /* SFX_CnvFrmZ32 */
-extern void fn_12_D60(SFXHandle *sfx, SFXFrameInfo *frame, void *output);    /* SFX_CnvFrmZ16 */
-extern void fn_12_D88(SFXHandle *sfx, SFXFrameInfo *frame, void *luma, void *chroma);
-extern void fn_12_147C(SFXHandle *sfx, SFXFrameInfo *frame, void *output);   /* SFX_CnvFrmYUV422 */
-extern void fn_12_3054(SFXHandle *sfx, SFXFrameInfo *frame, void *output);   /* SFX_CnvFrmARGB8888 */
+extern void sfxcnv_CnvFrmZ32(SFXHandle *sfx, SFXFrameInfo *frame, void *output);    /* SFX_CnvFrmZ32 */
+extern void sfxcnv_CnvFrmZ16(SFXHandle *sfx, SFXFrameInfo *frame, void *output);    /* SFX_CnvFrmZ16 */
+extern void sfxcnv_CnvFrmY84C44(SFXHandle *sfx, SFXFrameInfo *frame, void *luma, void *chroma);
+extern void sfxcnv_CnvFrmYUV422Dispatch(SFXHandle *sfx, SFXFrameInfo *frame, void *output);   /* SFX_CnvFrmYUV422 */
+extern void sfxcnv_Cleanup(SFXHandle *sfx, SFXFrameInfo *frame, void *output);   /* SFX_CnvFrmARGB8888 */
 extern void SFX_DestroyHandle(SFXHandle *sfx);                                      /* SFX_Destroy */
 extern SFXHandle *SFX_CreateHandle(void *buffer, int size);                        /* SFX_Create */
 extern void SFX_SetErrorCallback(void (*callback)(void *object, const char *message), void *object); /* SFX_SetErrFn */
@@ -255,7 +255,7 @@ void mwPlyFxCnvFrmARGB8888(MwsPlayer *player, MwsFrame *frame, void *output) {
     }
     sfx = player->sfx;
     MWSFSFX_CnvFrmInfToSfx(player, frame, &info);
-    fn_12_3054(sfx, &info, output);
+    sfxcnv_Cleanup(sfx, &info, output);
 }
 
 void mwPlyFxCnvFrmYUV422(MwsPlayer *player, MwsFrame *frame, void *output) {
@@ -272,7 +272,7 @@ void mwPlyFxCnvFrmYUV422(MwsPlayer *player, MwsFrame *frame, void *output) {
     }
     sfx = player->sfx;
     MWSFSFX_CnvFrmInfToSfx(player, frame, &info);
-    fn_12_147C(sfx, &info, output);
+    sfxcnv_CnvFrmYUV422Dispatch(sfx, &info, output);
 }
 
 /* mwPlyFxCnvFrmYUV422 to two planes */
@@ -290,7 +290,7 @@ void mwPlyFxCnvFrmYUV422TwoPlane(MwsPlayer *player, MwsFrame *frame, void *luma,
     }
     sfx = player->sfx;
     MWSFSFX_CnvFrmInfToSfx(player, frame, &info);
-    fn_12_D88(sfx, &info, luma, chroma);
+    sfxcnv_CnvFrmY84C44(sfx, &info, luma, chroma);
 }
 
 /* Not in the retail code. */
@@ -337,7 +337,7 @@ void mwPlyFxCnvFrmZ16(MwsPlayer *player, MwsFrame *frame, void *output) {
     }
     sfx = player->sfx;
     MWSFSFX_CnvFrmInfToSfx(player, frame, &info);
-    fn_12_D60(sfx, &info, output);
+    sfxcnv_CnvFrmZ16(sfx, &info, output);
 }
 
 void mwPlyFxCnvFrmZ32(MwsPlayer *player, MwsFrame *frame, void *output) {
@@ -354,7 +354,7 @@ void mwPlyFxCnvFrmZ32(MwsPlayer *player, MwsFrame *frame, void *output) {
     }
     sfx = player->sfx;
     MWSFSFX_CnvFrmInfToSfx(player, frame, &info);
-    fn_12_D38(sfx, &info, output);
+    sfxcnv_CnvFrmZ32(sfx, &info, output);
 }
 
 void mwPlyFxSetCompoMode(MwsPlayer *player, int mode) {

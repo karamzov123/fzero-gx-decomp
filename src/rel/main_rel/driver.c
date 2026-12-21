@@ -375,7 +375,7 @@ typedef struct RelModule {
 
 extern VIRetraceCallback VISetPreRetraceCallback(VIRetraceCallback callback);
 extern VIRetraceCallback VISetPostRetraceCallback(VIRetraceCallback callback);
-extern void fn_1_3920(void);
+extern void pad_update_merged(void);
 extern s16 fn_1_12C930(s16 arg0);
 extern s16 fn_1_12CCB0(s16 arg0, s16 arg1);
 extern void *fn_1_14DD68(void *arg0);
@@ -1370,7 +1370,7 @@ void fn_1_A8D4C(u32 retraceCount) {
 }
 
 void fn_1_A8D64(u32 retraceCount) {
-    fn_1_3920();
+    pad_update_merged();
 }
 
 void fn_1_A8D84(void) {

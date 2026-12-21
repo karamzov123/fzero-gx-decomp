@@ -13,7 +13,7 @@
  * loop), so `blelr`/`beqlr` and the 4x/8x copies in retail are compiler output. A kernel's
  * physical registers are fixed; its `register` locals are colored by the allocator.
  *
- * Validated byte-exact 2026-11-07: fn_12_12324 (psq3_row), fn_8003B9AC (psq2_merge4),
+ * Validated byte-exact 2026-11-07: MPVUMC_CopyOutputBlock (psq3_row), fn_8003B9AC (psq2_merge4),
  * fn_8003BB30 (psq27_merge2). */
 
 /* Four qr3 pairs from src+0,4,8,12 to dst+0,2,4,6. Declaring the locals d, c, b, a gives retail's

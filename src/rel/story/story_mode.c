@@ -182,9 +182,9 @@ extern s16 fn_1_3F0C8(void);
 extern StoryClock *fn_1_3F0D8(u8, u8 *, f32 *);
 extern void fn_1_3FDA8(u32, u32);
 extern u8 *fn_1_40B14(void);
-extern void fn_1_41104(s32);
-extern void fn_1_411A4(s32);
-extern void fn_1_412A0(s32);
+extern void game_b_load_stage_by_index(s32);
+extern void game_b_load_extra_by_index(s32);
+extern void game_b_free_extra(s32);
 extern void fn_1_451E4(void);
 extern s32 fn_1_467F4(void);
 extern void fn_1_46A60(void);
@@ -4646,8 +4646,8 @@ void fn_7_520(void) {
     fn_1_47F74(0xBA);
     fn_1_47F74(0x9A);
     fn_1_47F74(0x9B);
-    fn_1_411A4(1);
-    fn_1_411A4(6);
+    game_b_load_extra_by_index(1);
+    game_b_load_extra_by_index(6);
     fn_1_4706C();
     fn_1_46A60();
     {
@@ -4669,8 +4669,8 @@ void fn_7_520(void) {
         fn_1_47E54(0xBA);
         fn_1_47E54(0x9A);
         fn_1_47E54(0x9B);
-        fn_1_41104(1);
-        fn_1_41104(6);
+        game_b_load_stage_by_index(1);
+        game_b_load_stage_by_index(6);
         if (lbl_7_data_12E74 != -1) {
             fn_1_46BFC();
             fn_1_46B44(fn_7_4094, (u32 *)&lbl_7_data_12E74);
@@ -4848,8 +4848,8 @@ void fn_7_D20(void) {
     s32 n;
     u32 index;
 
-    fn_1_412A0(6);
-    fn_1_412A0(1);
+    game_b_free_extra(6);
+    game_b_free_extra(1);
     fn_1_48140(100);
     fn_1_48140(155);
     fn_1_48140(154);
@@ -4943,7 +4943,7 @@ void fn_7_FB4(void) {
     index = n < 0 ? 0 : (n > 9 ? 9 : n);
     fn_1_47F74(lbl_7_data_13A14[index]);
     fn_1_465D0("vehicle/vehicle_sel.arc.lz", 1);
-    fn_1_411A4(1);
+    game_b_load_extra_by_index(1);
     fn_1_12F28C(lbl_7_bss_1C, lbl_7_bss_44, 7, (const char *)&lbl_7_bss_14->course);
     fn_1_4A00(1, 0x1E, lbl_7_bss_1C);
     arg.unk_2 = lbl_7_bss_10->unk_4;
@@ -5020,7 +5020,7 @@ void fn_7_12FC(void) {
 
     fn_7_4050();
     fn_1_12F30C(lbl_7_bss_1C, lbl_7_bss_44);
-    fn_1_412A0(1);
+    game_b_free_extra(1);
     n = lbl_7_bss_14->course - 0x24;
     index = n < 0 ? 0 : (n > 9 ? 9 : n);
     fn_1_48140(lbl_7_data_13A14[index]);

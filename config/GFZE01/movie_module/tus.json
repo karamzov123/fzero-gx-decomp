@@ -65,22 +65,22 @@
     12404
    ],
    "functions": [
-    "fn_12_8E4",
-    "fn_12_A5C",
-    "fn_12_C60",
-    "fn_12_D38",
-    "fn_12_D60",
-    "fn_12_D88",
-    "fn_12_F70",
-    "fn_12_11A8",
-    "fn_12_132C",
-    "fn_12_13D0",
-    "fn_12_147C",
-    "fn_12_1578",
-    "fn_12_1F84",
-    "fn_12_21C8",
+    "sfxcnv_CnvZbitToCft16",
+    "sfxcnv_CnvZbitToCft32",
+    "sfxcnv_CnvFrmZcmnImpl",
+    "sfxcnv_CnvFrmZ32",
+    "sfxcnv_CnvFrmZ16",
+    "sfxcnv_CnvFrmY84C44",
+    "sfxcnv_CnvToYuv422",
+    "sfxcnv_DispatchYuv422",
+    "sfxcnv_CnvFrmYUV422",
+    "sfxcnv_CnvFrmYUV422Field",
+    "sfxcnv_CnvFrmYUV422Dispatch",
+    "sfxcnv_CnvToArgb8888Legacy",
+    "sfxcnv_CnvNormalYcc420ToArgb8888",
+    "sfxcnv_CnvToArgb8888",
     "fn_12_2F04",
-    "fn_12_3054"
+    "sfxcnv_Cleanup"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfx/sfx_cnv.c",
    "how": {
@@ -89,8 +89,8 @@
     "interior": 1
    },
    "notes": [
-    "fn_12_8E4, fn_12_A5C: rodata: pool 0x194 inside sfx_cnv .rodata 0x60..0x448; called by sfx_cnv fn_12_C60",
-    "fn_12_D88, fn_12_F70, fn_12_11A8, fn_12_132C, fn_12_13D0, fn_12_147C, fn_12_1578, fn_12_1F84, fn_12_21C8, fn_12_2F04, fn_12_3054: rodata: sfx_cnv pool 0x60 (0xC0/0x28C/0x2BC inside its range); one static call chain"
+    "sfxcnv_CnvZbitToCft16, sfxcnv_CnvZbitToCft32: rodata: pool 0x194 inside sfx_cnv .rodata 0x60..0x448; called by sfx_cnv sfxcnv_CnvFrmZcmnImpl",
+    "sfxcnv_CnvFrmY84C44, sfxcnv_CnvToYuv422, sfxcnv_DispatchYuv422, sfxcnv_CnvFrmYUV422, sfxcnv_CnvFrmYUV422Field, sfxcnv_CnvFrmYUV422Dispatch, sfxcnv_CnvToArgb8888Legacy, sfxcnv_CnvNormalYcc420ToArgb8888, sfxcnv_CnvToArgb8888, fn_12_2F04, sfxcnv_Cleanup: rodata: sfx_cnv pool 0x60 (0xC0/0x28C/0x2BC inside its range); one static call chain"
    ]
   },
   {
@@ -616,21 +616,21 @@
     "mpvvlc_InitIntRunLevel",
     "mpvvlc2_InitDcSizC",
     "mpvvlc2_InitDcSizY",
-    "fn_12_ED30",
-    "fn_12_EFA4",
+    "MPVVLC_InitCbpSub2",
+    "MPVVLC_InitCbpSub1",
     "mpvvlc_InitCbpSub2",
     "fn_12_FA5C",
-    "fn_12_FC04",
+    "MPVVLC_InitRunLevelTbl",
     "mpvvlc_InitMbTypeBpic",
-    "fn_12_1014C",
-    "fn_12_10200",
-    "fn_12_105BC",
-    "fn_12_10980",
-    "fn_12_10F3C",
-    "fn_12_11168",
-    "fn_12_11188",
-    "fn_12_11204",
-    "fn_12_11254"
+    "MPVVLC_InitScaleTbl",
+    "MPVVLC_InitCoeffTblC",
+    "MPVVLC_InitCoeffTblB",
+    "MPVVLC_InitCoeffTblA",
+    "MPVVLC_InitTables",
+    "MPVVLC_IsVlcSizErr",
+    "MPVVLC_IndexToCoord",
+    "MPVVLC_GetMacroblockOffset",
+    "MPVVLC_SetEndFrame"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/mpv/mpv_vlc.c",
    "how": {
@@ -639,7 +639,7 @@
     "unresolved": 4
    },
    "notes": [
-    "fn_12_11168, fn_12_11188, fn_12_11204, fn_12_11254: unresolved: no data, no callers; mpv_umc starts at its donor second function"
+    "MPVVLC_IsVlcSizErr, MPVVLC_IndexToCoord, MPVVLC_GetMacroblockOffset, MPVVLC_SetEndFrame: unresolved: no data, no callers; mpv_umc starts at its donor second function"
    ]
   },
   {
@@ -649,20 +649,20 @@
     75440
    ],
    "functions": [
-    "fn_12_112D4",
-    "fn_12_11860",
-    "fn_12_118E8",
-    "fn_12_11CE0",
-    "fn_12_11F5C",
-    "fn_12_120E4",
-    "fn_12_121BC",
-    "fn_12_12270",
-    "fn_12_12324",
-    "fn_12_124A0",
+    "MPVUMC_CalcBlockOffsets",
+    "MPVUMC_CopyIntraBlocks",
+    "MPVUMC_PredictBlocks",
+    "MPVUMC_AddResidualBlocks",
+    "MPVUMC_DecodeMotionBlocks",
+    "MPVUMC_ReconstructI",
+    "MPVUMC_ReconstructP",
+    "MPVUMC_ReconstructB",
+    "MPVUMC_CopyOutputBlock",
+    "MPVUMC_ReconstructSkipped",
     "fn_12_12564",
-    "fn_12_1258C",
+    "MPVUMC_Noop",
     "MPVUMC_InitOutRfb",
-    "fn_12_12624"
+    "MPVUMC_InitFuncTables"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/mpv/mpv_umc.c",
    "how": {
@@ -1960,8 +1960,8 @@
     "CFTFX_NoopE",
     "CFTFX_NoopD",
     "CFTFX_NoopC",
-    "fn_12_3D740",
-    "fn_12_3D968",
+    "CFT_MakeYcc422DefaultTbl",
+    "CFTFX_MakeYcc422ColAdjTbl",
     "CFTFX_NoopB",
     "CFTFX_Ycc420ToRgba8Tile",
     "CFTFX_NoopA",

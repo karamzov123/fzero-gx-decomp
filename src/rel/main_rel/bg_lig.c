@@ -26,7 +26,7 @@ typedef struct {
 #define SB0 (*(s16 *)(p - 0x1888))
 #define SB1 (*(s16 *)(p - 0x1886))
 
-s32 fn_1_D5C70(u32 arg0, u32 *arg1) {
+s32 bg_lig_select_light(u32 arg0, u32 *arg1) {
     u8 *p;
     u8 *scan;
 
@@ -120,7 +120,7 @@ u32 size;
 typedef struct HeapView { f32 x, y, z; } HeapView;
 typedef struct HeapColor { u8 r, g, b, a; } HeapColor;
 static inline void VERT(f32 x, f32 y, f32 z) { GXPosition3f32(x, y, z); }
-void fn_1_D5FA8(s32 heap, HeapView *pos, f32 width, f32 height) {
+void bg_lig_draw_quad(s32 heap, HeapView *pos, f32 width, f32 height) {
 HeapBlock *head;
 u32 lo;
 u32 hi;
@@ -222,46 +222,46 @@ head = head->next;
 }
 }
 
-// fn_1_D6680: returns a constant.
-int fn_1_D6680(void) {
+// bg_lig_const_zero_a: returns a constant.
+int bg_lig_const_zero_a(void) {
     return 0;
 }
 
-// fn_1_D6688: returns a constant.
-int fn_1_D6688(void) {
+// bg_lig_const_one_a: returns a constant.
+int bg_lig_const_one_a(void) {
     return 1;
 }
 
-// fn_1_D6690: returns a constant.
-int fn_1_D6690(void) {
+// bg_lig_const_zero_b: returns a constant.
+int bg_lig_const_zero_b(void) {
     return 0;
 }
 
-// fn_1_D6698: returns a constant.
-int fn_1_D6698(void) {
+// bg_lig_const_zero_c: returns a constant.
+int bg_lig_const_zero_c(void) {
     return 0;
 }
 
-// fn_1_D66A0: returns a constant.
-int fn_1_D66A0(void) {
+// bg_lig_const_zero_d: returns a constant.
+int bg_lig_const_zero_d(void) {
     return 0;
 }
 
-// fn_1_D66A8: returns a constant.
-int fn_1_D66A8(void) {
+// bg_lig_const_zero_e: returns a constant.
+int bg_lig_const_zero_e(void) {
     return 0;
 }
 
-// fn_1_D66B0: returns a constant.
-int fn_1_D66B0(void) {
+// bg_lig_const_zero_f: returns a constant.
+int bg_lig_const_zero_f(void) {
     return 0;
 }
 
-// fn_1_D66B8: empty in retail (single blr).
-void fn_1_D66B8(void) {
+// bg_lig_noop_a: empty in retail (single blr).
+void bg_lig_noop_a(void) {
 }
 
-int fn_1_D66BC(void *unused, void *arg)
+int bg_lig_callback_a(void *unused, void *arg)
 {
     /* Shift-JIS: アミューズメント. The caller gets the 16 encoded bytes. */
     static char label[] __attribute__((aligned(8))) =
@@ -271,18 +271,18 @@ int fn_1_D66BC(void *unused, void *arg)
     return 1;
 }
 
-// fn_1_D66F4: empty in retail (single blr).
-void fn_1_D66F4(void) {
+// bg_lig_noop_b: empty in retail (single blr).
+void bg_lig_noop_b(void) {
 }
 
-void fn_1_D66F8(u8 arg0, u8 *arg1, s8 *arg2) {
+void bg_lig_map_index(u8 arg0, u8 *arg1, s8 *arg2) {
     u8 table[4] = { 6, 2, 5, 4 };
 
     *arg1 = table[arg0];
     *arg2 = (lbl_801A66A0 / ((arg0 + 1) * 0x1E)) & 3;
 }
 
-// fn_1_D6740: returns a constant.
-int fn_1_D6740(void) {
+// bg_lig_const_one_b: returns a constant.
+int bg_lig_const_one_b(void) {
     return 1;
 }

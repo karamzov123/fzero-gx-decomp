@@ -4,15 +4,15 @@
 #include "psvec_quant.h"
 #include "sofdec/mpv_context.h"
 
-extern void fn_12_112D4(MPVBlockOffsets *offsets, MPVPlaneSet *source, MPVPlaneSet *destination);
-/* The (1, 0) pair fn_12_118E8 loads to bias its paired-single averages. */
+extern void MPVUMC_CalcBlockOffsets(MPVBlockOffsets *offsets, MPVPlaneSet *source, MPVPlaneSet *destination);
+/* The (1, 0) pair MPVUMC_PredictBlocks loads to bias its paired-single averages. */
 const f32 lbl_12_rodata_9E8[2] = {1.0f, 0.0f};
 MPVMCFunction lbl_12_bss_6948[2][2][2];
 MPVMCFunction lbl_12_bss_6968[2][2][2];
-extern void fn_12_11F5C(MPVContext *context, u8 *destination, MPVBlockOffsets *offsets, MPVPlaneSet *planes, const MPVMotionInfo *motion);
-extern void fn_12_118E8(MPVMacroblockSources *sources, MPVOutputBlocks *out, s32 cbp);
-extern u32 fn_12_11CE0(MPVMacroblockSources *sources, MPVOutputBlocks *out, s32 cbp);
-extern void fn_12_12324(u8 *src, MPVOutputBlocks *out, void *unused);
+extern void MPVUMC_DecodeMotionBlocks(MPVContext *context, u8 *destination, MPVBlockOffsets *offsets, MPVPlaneSet *planes, const MPVMotionInfo *motion);
+extern void MPVUMC_PredictBlocks(MPVMacroblockSources *sources, MPVOutputBlocks *out, s32 cbp);
+extern u32 MPVUMC_AddResidualBlocks(MPVMacroblockSources *sources, MPVOutputBlocks *out, s32 cbp);
+extern void MPVUMC_CopyOutputBlock(u8 *src, MPVOutputBlocks *out, void *unused);
 extern void MPVMC08_OneRef1p(MPVMCContext *context);
 extern void MPVMC_Copy16x16Full(MPVMCContext *context);
 extern void MPVMC08_OneRefH2(MPVMCContext *context);
@@ -22,7 +22,7 @@ extern void MPVMC_Copy16x16HalfH(MPVMCContext *context);
 extern void MPVMC_Copy16x16HalfV(MPVMCContext *context);
 extern void MPVMC_Copy16x16HalfHV(MPVMCContext *context);
 
-/* fzgx:begin fn_12_112D4 */
+/* fzgx:begin MPVUMC_CalcBlockOffsets */
 
 /* One 8x8 block row pair: two 8-byte rows a stride apart, then advance two rows. */
 #define ROW2_DCBZ(_n) \
@@ -61,7 +61,7 @@ extern void MPVMC_Copy16x16HalfHV(MPVMCContext *context);
     ((f64 *)d)[1] = f1; \
     d += (_n) * 8
 
-void fn_12_112D4(MPVBlockOffsets *offsets, MPVPlaneSet *source, MPVPlaneSet *destination) {
+void MPVUMC_CalcBlockOffsets(MPVBlockOffsets *offsets, MPVPlaneSet *source, MPVPlaneSet *destination) {
     s32 n;
     u8 *s;
     u8 *d;
@@ -102,23 +102,23 @@ void fn_12_112D4(MPVBlockOffsets *offsets, MPVPlaneSet *source, MPVPlaneSet *des
         ROW16(n); ROW16(n); ROW16(n); ROW16(n);
     }
 }
-/* fzgx:end fn_12_112D4 */
+/* fzgx:end MPVUMC_CalcBlockOffsets */
 
-/* fzgx:begin fn_12_11860 */
-void fn_12_11860(MPVContext *context, s32 count) {
+/* fzgx:begin MPVUMC_CopyIntraBlocks */
+void MPVUMC_CopyIntraBlocks(MPVContext *context, s32 count) {
     MPVBlockOffsets offsets;
     MPVPlaneSet *forward = &context->frame_buffers.forward;
     MPVPlaneSet *backward = forward + 1;
 
     while (--count) {
         context->get_offsets(context, context->macroblock_index - count, &offsets, forward);
-        fn_12_112D4(&offsets, forward, backward);
+        MPVUMC_CalcBlockOffsets(&offsets, forward, backward);
     }
 }
-/* fzgx:end fn_12_11860 */
+/* fzgx:end MPVUMC_CopyIntraBlocks */
 
-/* fzgx:begin fn_12_118E8 */
-void fn_12_118E8(MPVMacroblockSources *src, MPVOutputBlocks *out, s32 cbp) {
+/* fzgx:begin MPVUMC_PredictBlocks */
+void MPVUMC_PredictBlocks(MPVMacroblockSources *src, MPVOutputBlocks *out, s32 cbp) {
     u8 *pred1;
     u8 *d;
     u32 stride;
@@ -187,10 +187,10 @@ void fn_12_118E8(MPVMacroblockSources *src, MPVOutputBlocks *out, s32 cbp) {
         cbp <<= 1;
     }
 }
-/* fzgx:end fn_12_118E8 */
+/* fzgx:end MPVUMC_PredictBlocks */
 
-/* fzgx:begin fn_12_11CE0 */
-u32 fn_12_11CE0(MPVMacroblockSources *src, MPVOutputBlocks *out, s32 cbp) {
+/* fzgx:begin MPVUMC_AddResidualBlocks */
+u32 MPVUMC_AddResidualBlocks(MPVMacroblockSources *src, MPVOutputBlocks *out, s32 cbp) {
     s16 * coef_base;
     u8 *d;
     s16 *coef;
@@ -304,14 +304,14 @@ u32 fn_12_11CE0(MPVMacroblockSources *src, MPVOutputBlocks *out, s32 cbp) {
     }
     return (u32)pred;
 }
-/* fzgx:end fn_12_11CE0 */
+/* fzgx:end MPVUMC_AddResidualBlocks */
 
-/* fzgx:begin fn_12_11F5C */
+/* fzgx:begin MPVUMC_DecodeMotionBlocks */
 static inline MPVMCFunction *mpvumc_ChromaRow(u32 mc_table, u32 vertical) {
     return lbl_12_bss_6968[mc_table][vertical & 1];
 }
 
-void fn_12_11F5C(MPVContext *context, u8 *destination, MPVBlockOffsets *offsets,
+void MPVUMC_DecodeMotionBlocks(MPVContext *context, u8 *destination, MPVBlockOffsets *offsets,
                  MPVPlaneSet *planes, const MPVMotionInfo *motion) {
     s32 horizontal;
     s32 vertical;
@@ -360,16 +360,16 @@ void fn_12_11F5C(MPVContext *context, u8 *destination, MPVBlockOffsets *offsets,
     mc->reference1 = luma_stride + luma_extra + reference;
     luma_function(mc);
 }
-/* fzgx:end fn_12_11F5C */
+/* fzgx:end MPVUMC_DecodeMotionBlocks */
 
-/* fzgx:begin fn_12_120E4 */
-void fn_12_120E4(MPVContext *context) {
+/* fzgx:begin MPVUMC_ReconstructI */
+void MPVUMC_ReconstructI(MPVContext *context) {
     MPVBlockOffsets offsets;
     MPVPlaneSet *data = &context->frame_buffers.forward;
     MPVMacroblockSources *sources = &context->sources;
     MPVMotionInfo *motion = &context->forward_motion;
-    fn_12_11F5C(context, context->sources.prediction0, &offsets, data, motion);
-    fn_12_11F5C(context, sources->prediction1, &offsets, data + 1, &context->backward_motion);
+    MPVUMC_DecodeMotionBlocks(context, context->sources.prediction0, &offsets, data, motion);
+    MPVUMC_DecodeMotionBlocks(context, sources->prediction1, &offsets, data + 1, &context->backward_motion);
     {
         MPVOutputBlocks *dst = &context->output_blocks;
         dst->blocks[0].destination = context->output.chroma0 + offsets.chroma;
@@ -378,17 +378,17 @@ void fn_12_120E4(MPVContext *context) {
         dst->blocks[3].destination = dst->blocks[2].destination + 8;
         dst->blocks[4].destination = dst->blocks[2].destination + ((s32)context->output.luma_stride << 3);
         dst->blocks[5].destination = dst->blocks[4].destination + 8;
-        fn_12_118E8(sources, dst, context->cbp_mask);
+        MPVUMC_PredictBlocks(sources, dst, context->cbp_mask);
     }
 }
-/* fzgx:end fn_12_120E4 */
+/* fzgx:end MPVUMC_ReconstructI */
 
-/* fzgx:begin fn_12_121BC */
-void fn_12_121BC(MPVContext *context) {
+/* fzgx:begin MPVUMC_ReconstructP */
+void MPVUMC_ReconstructP(MPVContext *context) {
     MPVBlockOffsets offsets;
     MPVMacroblockSources *sources = &context->sources;
     MPVOutputBlocks *dst;
-    fn_12_11F5C(context, sources->prediction0, &offsets, &context->frame_buffers.backward, &context->backward_motion);
+    MPVUMC_DecodeMotionBlocks(context, sources->prediction0, &offsets, &context->frame_buffers.backward, &context->backward_motion);
     dst = &context->output_blocks;
     dst->blocks[0].destination = context->output.chroma0 + offsets.chroma;
     dst->blocks[1].destination = context->output.chroma1 + offsets.chroma;
@@ -396,16 +396,16 @@ void fn_12_121BC(MPVContext *context) {
     dst->blocks[3].destination = dst->blocks[2].destination + 8;
     dst->blocks[4].destination = dst->blocks[2].destination + ((s32)context->output.luma_stride << 3);
     dst->blocks[5].destination = dst->blocks[4].destination + 8;
-    fn_12_11CE0(sources, dst, context->cbp_mask);
+    MPVUMC_AddResidualBlocks(sources, dst, context->cbp_mask);
 }
-/* fzgx:end fn_12_121BC */
+/* fzgx:end MPVUMC_ReconstructP */
 
-/* fzgx:begin fn_12_12270 */
-void fn_12_12270(MPVContext *context) {
+/* fzgx:begin MPVUMC_ReconstructB */
+void MPVUMC_ReconstructB(MPVContext *context) {
     MPVBlockOffsets offsets;
     MPVMacroblockSources *sources = &context->sources;
     MPVOutputBlocks *dst;
-    fn_12_11F5C(context, sources->prediction0, &offsets, &context->frame_buffers.forward, &context->forward_motion);
+    MPVUMC_DecodeMotionBlocks(context, sources->prediction0, &offsets, &context->frame_buffers.forward, &context->forward_motion);
     dst = &context->output_blocks;
     dst->blocks[0].destination = context->output.chroma0 + offsets.chroma;
     dst->blocks[1].destination = context->output.chroma1 + offsets.chroma;
@@ -413,13 +413,13 @@ void fn_12_12270(MPVContext *context) {
     dst->blocks[3].destination = dst->blocks[2].destination + 8;
     dst->blocks[4].destination = dst->blocks[2].destination + ((s32)context->output.luma_stride << 3);
     dst->blocks[5].destination = dst->blocks[4].destination + 8;
-    fn_12_11CE0(sources, dst, context->cbp_mask);
+    MPVUMC_AddResidualBlocks(sources, dst, context->cbp_mask);
 }
-/* fzgx:end fn_12_12270 */
+/* fzgx:end MPVUMC_ReconstructB */
 
-/* fzgx:begin fn_12_12324 */
+/* fzgx:begin MPVUMC_CopyOutputBlock */
 
-void fn_12_12324(u8 *src, MPVOutputBlocks *out, void *unused) {
+void MPVUMC_CopyOutputBlock(u8 *src, MPVOutputBlocks *out, void *unused) {
     MPVOutputBlock *q;
     s32 count;
     u32 stride;
@@ -463,10 +463,10 @@ void fn_12_12324(u8 *src, MPVOutputBlocks *out, void *unused) {
         }
     } while (--count > 0);
 }
-/* fzgx:end fn_12_12324 */
+/* fzgx:end MPVUMC_CopyOutputBlock */
 
-/* fzgx:begin fn_12_124A0 */
-void fn_12_124A0(MPVContext *context) {
+/* fzgx:begin MPVUMC_ReconstructSkipped */
+void MPVUMC_ReconstructSkipped(MPVContext *context) {
     MPVBlockOffsets offsets;
     MPVOutputBlocks *output = &context->output_blocks;
     MPVYccPlane *data = &context->output;
@@ -480,9 +480,9 @@ void fn_12_124A0(MPVContext *context) {
     output->blocks[3].destination = output->blocks[2].destination + 8;
     output->blocks[4].destination = output->blocks[2].destination + offset;
     output->blocks[5].destination = output->blocks[4].destination + 8;
-    fn_12_12324((u8 *)context->transform.blocks, output, context->clip_base);
+    MPVUMC_CopyOutputBlock((u8 *)context->transform.blocks, output, context->clip_base);
 }
-/* fzgx:end fn_12_124A0 */
+/* fzgx:end MPVUMC_ReconstructSkipped */
 
 /* fzgx:begin fn_12_12564 */
 /* GQR4/GQR3/GQR5 = the motion-compensation quantization formats: frameless li/oris/mtspr leaf
@@ -502,11 +502,11 @@ asm void fn_12_12564(void) {
 }
 /* fzgx:end fn_12_12564 */
 
-/* fzgx:begin fn_12_1258C */
-// fn_12_1258C: empty in retail (single blr).
-void fn_12_1258C(void) {
+/* fzgx:begin MPVUMC_Noop */
+// MPVUMC_Noop: empty in retail (single blr).
+void MPVUMC_Noop(void) {
 }
-/* fzgx:end fn_12_1258C */
+/* fzgx:end MPVUMC_Noop */
 
 /* fzgx:begin MPVUMC_InitOutRfb */
 
@@ -535,9 +535,9 @@ void MPVUMC_InitOutRfb(MPVContext *m) {
 }
 /* fzgx:end MPVUMC_InitOutRfb */
 
-/* fzgx:begin fn_12_12624 */
+/* fzgx:begin MPVUMC_InitFuncTables */
 
-void fn_12_12624(void) {
+void MPVUMC_InitFuncTables(void) {
     lbl_12_bss_6968[0][0][0] = MPVMC08_OneRef1p;
     lbl_12_bss_6968[0][0][1] = MPVMC08_OneRefH2;
     lbl_12_bss_6968[0][1][0] = MPVMC08_OneRefV2;
@@ -555,4 +555,4 @@ void fn_12_12624(void) {
     lbl_12_bss_6948[1][1][0] = MPVMC_Copy16x16HalfV;
     lbl_12_bss_6948[1][1][1] = MPVMC_Copy16x16HalfV;
 }
-/* fzgx:end fn_12_12624 */
+/* fzgx:end MPVUMC_InitFuncTables */

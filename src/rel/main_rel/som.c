@@ -393,7 +393,7 @@ u8 som_read_byte_sync(void *arg0, u8 *arg1) {
 extern void fn_1_45964(void *a, void *buf, int n, u32 off, void *cb);
 extern void som_dma_callback(void);
 extern void fn_8000659C(void);
-extern void fn_1_3308(void);
+extern void pad_update_connections(void);
 extern void reset_exec(void);
 typedef struct {
     u8 _0[0x2328];
@@ -433,7 +433,7 @@ u8 som_read_byte_async(void *a, void *b_ptr) {
         }
         while (s->w23bc == 0) {
             fn_8000659C();
-            fn_1_3308();
+            pad_update_connections();
             reset_exec();
             VIWaitForRetrace();
         }

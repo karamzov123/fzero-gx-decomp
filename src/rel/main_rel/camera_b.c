@@ -229,7 +229,7 @@ extern void fn_1_8A0C(s16 index);
 extern void camera_get_view_preset(fn_1_8B10_CameraObject *camera, CameraOutput *output);
 extern void fn_8006F038(fn_1_90E0_Vec3 *arg0, fn_1_90E0_Vec3 *arg1, s16 arg2);
 extern u16 fn_1_86678(int index);
-extern u8 fn_1_3BB0(u32 arg0);
+extern u8 pad_get_port_map(u32 arg0);
 extern void *fn_1_86254(int index);
 extern void *fn_1_8627C(s32 index);
 extern f32 fn_1_8652C(int index);
@@ -669,7 +669,7 @@ v0 = fn_1_86678(arg0->unk_2);
 if (v0 == 0xFFFFFFFF) {
 v1 = 0;
 } else {
-switch (fn_1_3BB0(v0) & 0xFF) {
+switch (pad_get_port_map(v0) & 0xFF) {
 case 2: case 3: case 4: v1 = 1; break;
 default: v1 = 0; break;
 }
@@ -1392,7 +1392,7 @@ typedef struct {
  * bytes (two vector templates) between camera_update_clearance_lerp's literals and camera_blend_transition_preset's 1.0, and no function of this file
  * reads them. The functions that used them were dead-stripped from the retail link (strip_allow.txt). These two
  * stubs only put the values back; what the originals did is unknown.
- * Measured: two unused initialised vectors in camera_blend_transition_preset leave the same image as camera_b_stripped_vectors. fn_1_B870 has
+ * Measured: two unused initialised vectors in camera_blend_transition_preset leave the same image as camera_b_stripped_vectors. camera_c_update_free_cam has
  * such a pair but uses it, so nothing shows that camera_blend_transition_preset had one. */
 static f32 camera_b_stripped_literals(f32 value) {
     value = 0.02 * value;

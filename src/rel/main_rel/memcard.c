@@ -1953,7 +1953,7 @@ extern void fn_1_14FEAC(u8, u8, u8, u32 *, s16);
 extern u32 fn_1_154E34(s32 *);
 extern u32 fn_1_1563E8(u32, u32);
 extern void fn_1_1596DC(u32);
-extern void fn_1_3B34(void);
+extern void pad_init_state(void);
 
 
 extern void fn_1_484CC(u32);
@@ -14799,7 +14799,7 @@ s32 fn_1_C24A4(void) {
 
 // Sets the save block's defaults: clears it, then copies in the game's controller options, the button settings
 
-// after fn_1_3B34 has put the stock ones back.
+// after pad_init_state has put the stock ones back.
 
 void fn_1_C3378(void) {
     static s16 lbl_1_data_3D11C[4] = {6, 2, 5, 4};
@@ -14822,7 +14822,7 @@ void fn_1_C3378(void) {
     fn_80008BA8(lbl_1_bss_718E0.cal_max, lbl_1_data_2B50, 0x8);
     fn_80008BA8(lbl_1_bss_718E0.cal_dead, lbl_1_data_2B58, 0x8);
     lbl_1_bss_718E0.display_mode = VERSION_SELECT(fn_1_A6F1C(), fn_1_A6F1C(), 0);
-    fn_1_3B34();
+    pad_init_state();
     fn_80008BA8(lbl_1_bss_718E0.pad_cfg, lbl_1_bss_AA0, 0x150);
     fn_80008BA8(lbl_1_bss_718E0.unk_5556, lbl_1_data_2B60, 0x4);
 

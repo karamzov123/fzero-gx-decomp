@@ -200,8 +200,8 @@ extern void fn_1_627C(s16);
 extern void fn_1_6400(void);
 extern void fn_1_3FDA8(u32, u32);
 extern void fn_1_3EF14(void *);
-extern void fn_1_41048(void);
-extern void fn_1_410A0(void);
+extern void game_b_init_effect_archive(void);
+extern void game_b_free_effect_archive(void);
 extern void fn_1_469BC(void);
 extern s32 fn_1_467F4(void);
 extern void fn_1_4706C(void);
@@ -1252,7 +1252,7 @@ void fn_15_1F28(u32 arg0, u32 arg1) {
     lbl_15_bss_70 = 0;
     lbl_15_bss_3E = 0;
     sound_scene_begin();
-    fn_1_41048();
+    game_b_init_effect_archive();
     lbl_15_bss_74 = arg0;
     lbl_15_bss_78 = arg1;
     fn_15_2AE4();
@@ -1381,7 +1381,7 @@ void fn_15_236C(u32 arg0, u32 arg1) {
     fn_1_41A8();
     fn_1_435C(arg1);
     fn_1_41A8();
-    fn_1_410A0();
+    game_b_free_effect_archive();
     fn_1_6400();
 }
 /* fzgx:end fn_15_236C */

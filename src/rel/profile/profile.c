@@ -57,7 +57,7 @@ extern s32 fn_1_3F8C(const char *, void (*)(), void *, u32);
 extern u32 light_calc_buf_size(u16, u16, u16);
 extern void light_init_buf(u8 *buf);
 extern void sound_scene_begin(void);
-extern void fn_1_411A4(u32);
+extern void game_b_load_extra_by_index(u32);
 extern u16 fn_1_A5D88(void);
 extern void fn_1_8CED0(void *, u16, u16);
 extern void fn_1_8D0A4(void *);
@@ -3915,7 +3915,7 @@ void _prolog(void) {
     fn_1_47F74(0x9A);
     fn_1_47F74(0x89);
     fn_1_47F74(0x93);
-    fn_1_411A4(1);
+    game_b_load_extra_by_index(1);
     for (i = 0; i < sizeof(lbl_16_bss_154) / sizeof(lbl_16_bss_154[0]); i++) {
         fn_1_8CED0(&lbl_16_bss_154[i], fn_1_A5D88(), 0x1E0);
         fn_1_8D0A4(&lbl_16_bss_154[i]);
@@ -3961,11 +3961,11 @@ extern s32 fn_1_F7BE4(s16);
 
 /* --- rel/profile/_epilog.c --- */
 
-extern u32 fn_1_412A0(u32);
+extern u32 game_b_free_extra(u32);
 #include "rel/main_rel/task_manager.h"
 extern s32 fn_1_467F4(void);
 extern u32 sound_scene_end(void);
-extern void fn_1_3308(void);
+extern void pad_update_connections(void);
 extern void fn_1_41A8(void);
 extern void fn_1_451E4(void);
 extern void fn_1_469BC(void);
@@ -3978,7 +3978,7 @@ void _epilog(void) {
     for (i = 0; i < sizeof(lbl_16_bss_154) / sizeof(lbl_16_bss_154[0]); i++) {
         fn_1_8D168(&lbl_16_bss_154[i]);
     }
-    fn_1_412A0(1);
+    game_b_free_extra(1);
     fn_1_48140(0x93);
     fn_1_48140(0x89);
     fn_1_48140(0x9a);
@@ -4033,7 +4033,7 @@ void _epilog(void) {
     fn_1_469BC();
     while (fn_1_467F4() != 0) {
         fn_1_451E4();
-        fn_1_3308();
+        pad_update_connections();
         reset_exec();
         VIWaitForRetrace();
     }
@@ -4528,7 +4528,7 @@ void fn_16_1038(void) {
 extern s16 fn_16_1A24(void);
 extern s16 fn_1_12C930(s16);
 extern void fn_1_8F198(void *, s32, u32, u32);
-extern int fn_1_41488(StringTable *, const char *);
+extern int game_b_strtable_find(StringTable *, const char *);
 extern void fn_1_933D8(void *, Slot *, u16);
 #include "rel/main_rel/task_manager.h"
 #include "rel/main_rel/task.h"
@@ -4561,7 +4561,7 @@ void fn_16_14D4(void) {
         Car *car;
         car = &lbl_1_bss_8B614.pilot.car;
         fn_1_8F198(car, t, lbl_1_bss_8B614.unk_5C, lbl_1_bss_8B614.unk_60);
-        name = fn_1_41488(lbl_1_bss_8B614.pilot.car.slot.field_8->table, lbl_16_data_82B34[0]);
+        name = game_b_strtable_find(lbl_1_bss_8B614.pilot.car.slot.field_8->table, lbl_16_data_82B34[0]);
         fn_1_933D8(car, &lbl_1_bss_8B614.pilot.car.slot, name);
         fn_1_435C(lbl_16_bss_14C);
         lbl_16_data_82B04 = fn_1_3F8C(lbl_16_data_82D34, RobExec, car, 8);
@@ -4678,7 +4678,7 @@ void fn_16_18CC(void) {
 
 #include "game/pad.h"
 #include "rel/profile/profile_state.h"
-extern int fn_1_41488(StringTable *, const char *);
+extern int game_b_strtable_find(StringTable *, const char *);
 extern s16 lbl_16_bss_860B8[4];
 extern s32 fn_1_95120(Slot *);
 extern s32 fn_1_FA1A8(u32);
@@ -4753,7 +4753,7 @@ s16 fn_16_1A24(void) {
     if (lbl_1_bss_8B614.busy == 4) {
         car = &lbl_1_bss_8B614.pilot.car;
         if (fn_1_95120(&car->slot) != 0) {
-            name = fn_1_41488(car->slot.field_8->table, lbl_16_data_82B34[lbl_1_bss_8B614.unk_0]);
+            name = game_b_strtable_find(car->slot.field_8->table, lbl_16_data_82B34[lbl_1_bss_8B614.unk_0]);
             fn_1_933D8(car, &car->slot, name);
             for (i = 0; i < fn_1_12CB04(lbl_1_bss_8B614.unk_C); i++) {
                 fn_1_933D8(&lbl_1_bss_8B614.partners[i].car, &lbl_1_bss_8B614.partners[i].car.slot, name);

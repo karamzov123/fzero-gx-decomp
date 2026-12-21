@@ -57,8 +57,8 @@ typedef struct Line3 {
 extern u32 timer_slot_elapsed_us(u32);
 extern void timer_slot_start(u32);
 extern void fn_1_55210(void *);
-extern void fn_1_57714(s32);
-extern void fn_1_5773C(Vec3 *, Vec3 *, GXColor *);
+extern void avline_set_zmode(s32);
+extern void avline_draw_seg_color(Vec3 *, Vec3 *, GXColor *);
 extern void fn_1_87238(Car *, s8, f32);
 extern void fn_1_87610(Car *, Car *);
 extern void fn_1_A77DC(Car *);
@@ -93,8 +93,8 @@ typedef struct GXLightObj {
 extern u32 lbl_801A6CE0;
 
 extern void mathutil_mtxA_rotate_z(s32 angle);
-extern void fn_1_57720(s32, s32, s32, s32);
-extern void fn_1_57810(s32 n, Vec3 *pts, GXColor *c);
+extern void avline_set_blend(s32, s32, s32, s32);
+extern void avline_draw_strip_color(s32 n, Vec3 *pts, GXColor *c);
 extern void fn_80077F8C(void *);
 extern void light_load_spec(Vec3 *v);
 extern void GXInitLightPos(GXLightObj *lt, f32 x, f32 y, f32 z);
@@ -245,11 +245,11 @@ void car_test_draw_car(Car *car) {
             l1.b.y = 100.0f;
             l2.a.z = -100.0f;
             l2.b.z = 100.0f;
-            fn_1_57714(2);
+            avline_set_zmode(2);
             fn_80072558();
-            fn_1_5773C(&l0.a, &l0.b, &c0);
-            fn_1_5773C(&l1.a, &l1.b, &c1);
-            fn_1_5773C(&l2.a, &l2.b, &c2);
+            avline_draw_seg_color(&l0.a, &l0.b, &c0);
+            avline_draw_seg_color(&l1.a, &l1.b, &c1);
+            avline_draw_seg_color(&l2.a, &l2.b, &c2);
         }
         if (lbl_1_bss_6D7E8->mode == 5) {
             s8 v = car->body->index;
@@ -934,9 +934,9 @@ void car_test_update_lights(void) {
         w.z = 0.0f;
         w.y = 0.0f;
         lbl_8006DCA4();
-        fn_1_57714(6);
-        fn_1_57720(1, 1, 1, 0);
-        fn_1_5773C(&origin, &v, &green);
+        avline_set_zmode(6);
+        avline_set_blend(1, 1, 1, 0);
+        avline_draw_seg_color(&origin, &v, &green);
         lbl_8006E0A4(&v);
         fn_80072558();
         if (lbl_801A6CE0 & 1) {
@@ -951,7 +951,7 @@ void car_test_update_lights(void) {
         }
         memcpy(&pts[20], &pts[0], sizeof(Vec3));
         lbl_8006DCA4();
-        fn_1_57810(21, pts, &white);
+        avline_draw_strip_color(21, pts, &white);
         for (i = 0; i < 20; i++) {
             lbl_8006D758();
             mathutil_mtxA_rotate_y(lbl_1_bss_6D7E8->lights->rot_x);
@@ -960,7 +960,7 @@ void car_test_update_lights(void) {
         }
         memcpy(&pts[20], &pts[0], sizeof(Vec3));
         lbl_8006DCA4();
-        fn_1_57810(21, pts, &white);
+        avline_draw_strip_color(21, pts, &white);
     }
 
     lbl_8006DCA4();

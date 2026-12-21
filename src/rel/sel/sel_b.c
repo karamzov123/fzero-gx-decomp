@@ -874,7 +874,7 @@ extern void fn_10_19F1C(const FontDrawPacket *packet, FontVertex *vertices);
 extern void fn_10_1B6CC(void);
 extern s32 vsprintf(void *arg0, const void *arg1, void *arg2);
 extern void fn_1_4CE48(f32, Obj_1_bss_4B9CC *);
-extern int fn_1_D66B0(void);
+extern int bg_lig_const_zero_f(void);
 extern u8 fn_1_128DD8(u8 value);
 extern void *__cvt_fp2unsigned(f64);
 extern void *fn_1_5417C(u32 number); /* ordinal suffix of a number: font.c fn_1_541A8 reads it as u32 */
@@ -5435,7 +5435,7 @@ void fn_10_19040(void) {
     desc.unk_14 = lbl_10_data_454;
     desc.unk_1C = lbl_1_bss_8B3A0.courses[(s16)(lbl_1_bss_962 - 14)].unk_24;
     desc.idx = lbl_1_bss_8B3A0.port;
-    desc.unk_64 = (u8)fn_1_D66B0();
+    desc.unk_64 = (u8)bg_lig_const_zero_f();
     kind = lbl_1_bss_8B3A0.players[desc.idx].car;
     init = lbl_1_rodata_26F8;
     init.x = 320.0f;
@@ -6081,7 +6081,7 @@ void SelMagCardDataDisp(void) {
     config.a44 = 0.5f;
     config.a48 = 0.0f;
     config.a4c = 0.0f;
-    config.flag = (u8)fn_1_D66B0();
+    config.flag = (u8)bg_lig_const_zero_f();
     fn_1_8D3F8(&lbl_10_bss_517EC, &desc, fn_1_131C08, &config);
     desc = lbl_1_rodata_26F8;
     desc.x = 442.0f;
@@ -6690,7 +6690,7 @@ void fn_10_1C2D8(struct Arg0 *arg0) {
     loc_54 = lbl_1_rodata_26F8;
     loc_54.image = 0x9E2B;
     loc_54.flags = 5;
-    if ((s32)arg0->unk_0 == (s32)((u32)fn_1_D66B0() & 0xFF)) {
+    if ((s32)arg0->unk_0 == (s32)((u32)bg_lig_const_zero_f() & 0xFF)) {
         loc_50 = color0;
         loc_50.r = (u8)(s32)((120.0) * PPC_FABS(((f64)lbl_8006D188((s16)(lbl_801A66A0 << 9)))));
         loc_50.g = (u8)(s32)((80.0) * PPC_FABS(((f64)lbl_8006D188((s16)(lbl_801A66A0 << 9)))));
@@ -6918,7 +6918,7 @@ void fn_10_1D314(struct fn_10_1D314_Arg0 *arg0) {
     sp.image = 0x9E2B;
     sp.flags = 5;
 
-    if (arg0->unk_0 == (fn_1_D66B0() & 0xFF)) {
+    if (arg0->unk_0 == (bg_lig_const_zero_f() & 0xFF)) {
         GXColor color = {0, 0, 0, 0};
         color.r = (u8)(s32)((120.0) * PPC_FABS(lbl_8006D188((s16)(lbl_801A66A0 << 9))));
         color.g = (u8)(s32)((80.0) * PPC_FABS(lbl_8006D188((s16)(lbl_801A66A0 << 9))));
@@ -6949,7 +6949,7 @@ void fn_10_1D314(struct fn_10_1D314_Arg0 *arg0) {
         } else {
             s32 d;
             s32 n;
-            n = fn_1_D66B0();
+            n = bg_lig_const_zero_f();
             d = arg0->unk_4;
             if (d == (n & 0xFF)) {
                 s32 c;

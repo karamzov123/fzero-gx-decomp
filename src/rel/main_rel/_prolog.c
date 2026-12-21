@@ -67,7 +67,7 @@ extern void reset_exec(void);
 extern void fn_1_B7E48(void);
 extern void fn_1_AA590(void);
 extern void sound_aram_init(void);
-extern void fn_1_3238(void);
+extern void pad_sync_rumble(void);
 extern void fn_1_4B8DC(void);
 extern void fn_1_487EC(void);
 extern void fn_1_479B0(void);
@@ -83,7 +83,7 @@ extern void fn_1_55118(void);
 extern void fn_80074CF4(f32, f32, f32);
 extern void fn_1_4502C(void);
 extern void peek_z_init(void);
-extern void fn_1_40F78(void);
+extern void game_b_init_resources(void);
 extern void *CARDGetDiskID(s32);
 extern s32 CARDSetDiskID(s32, CardSlot);
 extern void fn_8006FEFC(void);
@@ -100,7 +100,7 @@ extern void debug_print_flush_buffer(void);
 extern void fn_1_4F724(void);
 extern void ord_tbl_reset(void);
 extern void fn_8000659C(void);
-extern void fn_1_3308(void);
+extern void pad_update_connections(void);
 extern void fn_1_B4AC0(void);
 extern void fn_1_4FFC(void);
 extern void fn_1_451E4(void);
@@ -361,7 +361,7 @@ void _prolog(void) {
     lbl_801A66A4 = 0;
     lbl_801A63C0 = OSGetTick() ^ 0xCAE87FB5;
     sound_aram_init();
-    fn_1_3238();
+    pad_sync_rumble();
     fn_1_4B8DC();
     fn_1_487EC();
     fn_1_479B0();
@@ -386,7 +386,7 @@ void _prolog(void) {
     fn_80074CF4(0.4f, 0.4f, 0.4f);
     fn_1_4502C();
     peek_z_init();
-    fn_1_40F78();
+    game_b_init_resources();
     lbl_801A66C8++;
     lbl_801A66A0++;
     lbl_801A66A4++;
@@ -441,7 +441,7 @@ void _prolog(void) {
         fn_1_4F724();
         ord_tbl_reset();
         fn_8000659C();
-        fn_1_3308();
+        pad_update_connections();
         if (lbl_1_bss_7180C != 0) {
             fn_1_B4AC0();
         }
@@ -838,13 +838,13 @@ void fn_1_E34(void) {
 }
 
 
-extern u32 fn_1_3BC0(u32);
+extern u32 pad_reset_rumble_flag(u32);
 extern u32 sound_streams_resume(void);
 
 void fn_1_E78(void) {
     u32 t0;
     t0 = sound_streams_resume();
-    fn_1_3BC0(t0);
+    pad_reset_rumble_flag(t0);
 }
 
 

@@ -48,7 +48,7 @@ extern void MPV_CMC_SetOutputStrides(MPVContext *context);
 
 extern void MPV_CMC_SetBlockCounts(MPVContext *context);
 
-extern void fn_12_1258C(MPVContext *context);
+extern void MPVUMC_Noop(MPVContext *context);
 
 int MPV_DecFrame(void *handle, SJ *stream, MPVFrameBuffers *buffers) {
     MPVContext *context = handle;
@@ -74,7 +74,7 @@ int MPV_DecFrame(void *handle, SJ *stream, MPVFrameBuffers *buffers) {
     MPV_CMC_SetBlockCounts(context);
 
     result = MPVHDEC_DecPicture(context, stream);
-    fn_12_1258C(context);
+    MPVUMC_Noop(context);
     *buffers->picture_info = context->condition_state.picture;
     buffers->decoded_dct_count = context->error_info.decoded_count - initial_decoded;
     buffers->skipped_dct_count = context->error_info.skipped_count - initial_skipped;

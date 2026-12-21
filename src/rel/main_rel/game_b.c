@@ -45,17 +45,17 @@ s32 lbl_1_bss_3847C[7];
 void *lbl_1_bss_38498[7];
 u32 lbl_1_bss_384B4;
 
-void fn_1_41134(u32 index, char *name);
-void fn_1_411D4(u32 index, char *name);
-void fn_1_412A0(u32 index);
+void game_b_load_stage_named(u32 index, char *name);
+void game_b_load_extra_named(u32 index, char *name);
+void game_b_free_extra(u32 index);
 
 // Initializes the related game state with the standard allocation size.
-void fn_1_40F54(void *arg0) {
+void game_b_alloc_state(void *arg0) {
     fn_1_48B0((u32)arg0, 0x20);
 }
 
 // Initializes the shared resource handles when the subsystem is enabled.
-void fn_1_40F78(void) {
+void game_b_init_resources(void) {
     u32 previous;
     void *decoded_data;
     if ((lbl_801A6CE0 & 1) == 0) {
@@ -63,7 +63,7 @@ void fn_1_40F78(void) {
         lbl_1_bss_38454 = 0;
         return;
     }
-    previous = fn_80070DE0((u32)fn_1_40F54);
+    previous = fn_80070DE0((u32)game_b_alloc_state);
     decoded_data = fn_1_D3884("init/common.tpl");
     lbl_1_bss_38450 = (u32)decoded_data;
     lbl_1_bss_38454 = fn_1_D358C("init/common.gma", decoded_data);
@@ -71,12 +71,12 @@ void fn_1_40F78(void) {
 }
 
 // Initializes both shared data blocks with their default state.
-void fn_1_4100C(void) {
+void game_b_load_efcmdl(void) {
     fn_1_465D0("init/efcmdl.tpl", 1);
     fn_1_465D0("init/efcmdl.gma", 1);
 }
 
-void fn_1_41048(void) {
+void game_b_init_effect_archive(void) {
     void *value;
     if (lbl_1_bss_38458 == 0) {
         value = fn_1_D3884("init/efcmdl.tpl");
@@ -85,7 +85,7 @@ void fn_1_41048(void) {
     }
 }
 
-void fn_1_410A0(void) {
+void game_b_free_effect_archive(void) {
     if (lbl_1_bss_38458 != 0) {
         fn_800711A8(lbl_1_bss_38458);
         lbl_1_bss_38458 = 0;
@@ -97,12 +97,12 @@ void fn_1_410A0(void) {
 }
 
 // Forwards the selected message entry to the formatter.
-void fn_1_41104(u32 index) {
-    fn_1_41134(index, lbl_1_data_66A0[index]);
+void game_b_load_stage_by_index(u32 index) {
+    game_b_load_stage_named(index, lbl_1_data_66A0[index]);
 }
 
 // Format the value with each registered template and publish both results.
-void fn_1_41134(u32 index, char *name) {
+void game_b_load_stage_named(u32 index, char *name) {
     char buffer[128];
     sprintf(buffer, "%s.tpl", name);
     fn_1_465D0(buffer, 1);
@@ -111,18 +111,18 @@ void fn_1_41134(u32 index, char *name) {
 }
 
 // Forwards the indexed message entry to the follow-up handler.
-void fn_1_411A4(u32 index) {
-    fn_1_411D4(index, lbl_1_data_66A0[index]);
+void game_b_load_extra_by_index(u32 index) {
+    game_b_load_extra_named(index, lbl_1_data_66A0[index]);
 }
 
-void fn_1_411D4(u32 index, char *name) {
+void game_b_load_extra_named(u32 index, char *name) {
     char tpl_path[128];
     char gma_path[128];
     s32 entry;
     sprintf(gma_path, "%s.gma", name);
     entry = DVDConvertPathToEntrynum(gma_path);
     if (lbl_1_bss_38460[index] == 0 || lbl_1_bss_3847C[index] != entry) {
-        fn_1_412A0(index);
+        game_b_free_extra(index);
         lbl_1_bss_3847C[index] = entry;
         sprintf(tpl_path, "%s.tpl", name);
         lbl_1_bss_38498[index] = fn_1_D3884(tpl_path);
@@ -130,7 +130,7 @@ void fn_1_411D4(u32 index, char *name) {
     }
 }
 
-void fn_1_412A0(u32 index) {
+void game_b_free_extra(u32 index) {
     if (lbl_1_bss_38498[index] != 0) {
         fn_80071718(lbl_1_bss_38498[index]);
     }
@@ -142,7 +142,7 @@ void fn_1_412A0(u32 index) {
     lbl_1_bss_3847C[index] = -1;
 }
 
-void fn_1_41328(RelocData *data) {
+void game_b_reloc_table(RelocData *data) {
     u32 *values = data->values;
     u32 count = data->count;
     u32 i = 0;
@@ -158,7 +158,7 @@ void fn_1_41328(RelocData *data) {
     data->count |= ((u32)1 << 31);
 }
 
-char *fn_1_41418(StringTable *table, u32 index) {
+char *game_b_strtable_get(StringTable *table, u32 index) {
     u32 count = table->count & 0x7fffffff;
     char *str = table->strings;
 
@@ -174,7 +174,7 @@ char *fn_1_41418(StringTable *table, u32 index) {
     return str;
 }
 
-int fn_1_41488(StringTable *table, const char *value) {
+int game_b_strtable_find(StringTable *table, const char *value) {
     u32 count = table->count & 0x7fffffff;
     char *str = table->strings;
     u32 index = 0;

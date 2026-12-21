@@ -21,14 +21,14 @@ void *memcpy(void *destination, const void *source, unsigned long size);
 extern int mpvhdec_ParseSeqUserData(MPVContext *context, const u8 *data, int length);
 extern s32 MPVCDEC_IntraBlocks(MPVContext *context);
 extern s32 fn_12_72F4(MPVContext *context);
-extern void fn_12_11188(MPVContext *context, s32 index, MPVBlockOffsets *offsets, MPVPlaneSet *planes);
-extern void fn_12_11204(MPVContext *context, s32 index, MPVBlockOffsets *offsets, MPVPlaneSet *planes);
-extern void fn_12_11254(MPVContext *context, s32 count);
-extern void fn_12_11860(MPVContext *context, s32 count);
-extern void fn_12_120E4(MPVContext *context);
-extern void fn_12_121BC(MPVContext *context);
-extern void fn_12_12270(MPVContext *context);
-extern void fn_12_124A0(MPVContext *context);
+extern void MPVVLC_IndexToCoord(MPVContext *context, s32 index, MPVBlockOffsets *offsets, MPVPlaneSet *planes);
+extern void MPVVLC_GetMacroblockOffset(MPVContext *context, s32 index, MPVBlockOffsets *offsets, MPVPlaneSet *planes);
+extern void MPVVLC_SetEndFrame(MPVContext *context, s32 count);
+extern void MPVUMC_CopyIntraBlocks(MPVContext *context, s32 count);
+extern void MPVUMC_ReconstructI(MPVContext *context);
+extern void MPVUMC_ReconstructP(MPVContext *context);
+extern void MPVUMC_ReconstructB(MPVContext *context);
+extern void MPVUMC_ReconstructSkipped(MPVContext *context);
 extern void fn_12_77F4(MPVContext *context, s32 index, MPVBlockOffsets *offsets, MPVPlaneSet *planes);
 extern void fn_12_7870(MPVContext *context, s32 index, MPVBlockOffsets *offsets, MPVPlaneSet *planes);
 extern void fn_12_78C0(MPVContext *context, s32 count);
@@ -50,35 +50,35 @@ static void (*const mpvhdec_tbl_768[5])(MPVContext *, SJ *) = {
     0, mpvdec_DecodeIMacroblocks, mpvdec_DecodePMacroblocks, mpvdec_DecodeBMacroblocks, mpvdec_DecodeDMacroblocks
 };
 static void (*const mpvhdec_tbl_77C[2][5])(MPVContext *, s32) = {
-    { 0, 0, fn_12_11860, fn_12_11254, 0 },
+    { 0, 0, MPVUMC_CopyIntraBlocks, MPVVLC_SetEndFrame, 0 },
     { 0, 0, fn_12_7940, fn_12_78C0, 0 }
 };
 static const MPVOffsetFunction mpvhdec_tbl_7A4[2] = {
-    fn_12_11204, fn_12_7870
+    MPVVLC_GetMacroblockOffset, fn_12_7870
 };
 static const MPVOffsetFunction mpvhdec_tbl_7AC[2] = {
-    fn_12_11188, fn_12_77F4
+    MPVVLC_IndexToCoord, fn_12_77F4
 };
 static void (*const mpvhdec_tbl_7B4[2][2][5])(MPVContext *) = {
     {
-        { 0, fn_12_124A0, fn_12_124A0, fn_12_124A0, fn_12_124A0 },
+        { 0, MPVUMC_ReconstructSkipped, MPVUMC_ReconstructSkipped, MPVUMC_ReconstructSkipped, MPVUMC_ReconstructSkipped },
         { 0, fn_12_8A10, fn_12_8A10, fn_12_89D4, fn_12_8A10 }
     },
     {
-        { 0, fn_12_124A0, fn_12_124A0, fn_12_124A0, fn_12_124A0 },
+        { 0, MPVUMC_ReconstructSkipped, MPVUMC_ReconstructSkipped, MPVUMC_ReconstructSkipped, MPVUMC_ReconstructSkipped },
         { 0, fn_12_89D4, fn_12_89D4, fn_12_89D4, fn_12_89D4 }
     }
 };
 static void (*const mpvhdec_tbl_804[2][5])(MPVContext *) = {
-    { 0, 0, fn_12_12270, fn_12_12270, 0 },
+    { 0, 0, MPVUMC_ReconstructB, MPVUMC_ReconstructB, 0 },
     { 0, 0, fn_12_87FC, fn_12_879C, 0 }
 };
 static void (*const mpvhdec_tbl_82C[2][5])(MPVContext *) = {
-    { 0, 0, 0, fn_12_121BC, 0 },
+    { 0, 0, 0, MPVUMC_ReconstructP, 0 },
     { 0, 0, 0, fn_12_873C, 0 }
 };
 static void (*const mpvhdec_tbl_854[2][5])(MPVContext *) = {
-    { 0, 0, 0, fn_12_120E4, 0 },
+    { 0, 0, 0, MPVUMC_ReconstructI, 0 },
     { 0, 0, 0, fn_12_86B8, 0 }
 };
 extern SJ *SJMEM_Create(void *data, s32 size);

@@ -233,16 +233,16 @@ extern void fn_1_13ABA8(u32);
 extern void fn_1_156884(s32);
 extern void fn_1_159440(int, int);
 extern void fn_1_1596DC(u32);
-extern void fn_1_17C8(s8 *, s8 *, StickPoint *, StickRange *);
-extern s8 fn_1_1ACC(s8, u8 *, u8 *);
-extern u8 fn_1_3BB0(u32);
+extern void pad_clamp_stick_gate(s8 *, s8 *, StickPoint *, StickRange *);
+extern s8 pad_clamp_axis(s8, u8 *, u8 *);
+extern u8 pad_get_port_map(u32);
 extern void timer_clear_flag_da4(void);
 extern u32 timer_set_flag_da6(u32);
 extern u32 fn_1_3CF0(u32, u32);
 extern u32 fn_1_3F8C(u32, u32, u32, u32);
 extern u32 fn_1_407C(u32);
-extern void fn_1_411A4(u32);
-extern void fn_1_412A0(u32);
+extern void game_b_load_extra_by_index(u32);
+extern void game_b_free_extra(u32);
 extern void fn_1_41A8(void);
 extern u32 fn_1_426C(u32);
 extern u32 fn_1_435C(u32);
@@ -1146,7 +1146,7 @@ void _prolog(void) {
     lbl_1_bss_7167C = fn_4_800;
     lbl_1_bss_71680 = fn_4_894;
     lbl_1_bss_71684 = fn_4_9B0;
-    fn_1_411A4(1);
+    game_b_load_extra_by_index(1);
     fn_1_479F0(3);
     fn_1_48418(2);
     fn_1_159440(2, 0);
@@ -1218,7 +1218,7 @@ void _epilog(void) {
     fn_1_1596DC(2);
     fn_1_484CC(2);
     fn_1_47A60(3);
-    fn_1_412A0(1);
+    game_b_free_extra(1);
     timer_clear_flag_da4();
     fn_1_435C(((struct OptHandle *)&lbl_4_bss_4)->unk_0);
     fn_1_41A8();
@@ -1326,7 +1326,7 @@ void fn_4_EA0(void) {
 }
 
 static void option_cal_kind(s32 port) {
-    switch (fn_1_3BB0(port)) {
+    switch (pad_get_port_map(port)) {
     default:
     case 1:
         lbl_4_bss_12 = 0;
@@ -1390,10 +1390,10 @@ static inline void fn_4_EF8_set_gate(s32 k, s32 x, s32 y) {
     lbl_4_bss_20[k].y = y;
 }
 
-/* fn_1_17C8 maps the stick position at p through the measured gate (0x20) and dead zone (0x14) */
+/* pad_clamp_stick_gate maps the stick position at p through the measured gate (0x20) and dead zone (0x14) */
 
 static inline void fn_4_EF8_remap(s8 *p) {
-    fn_1_17C8(p, p + 1, lbl_4_bss_20, &lbl_4_bss_14);
+    pad_clamp_stick_gate(p, p + 1, lbl_4_bss_20, &lbl_4_bss_14);
 }
 
 void fn_4_EF8(s32 port) {
@@ -1730,7 +1730,7 @@ void fn_4_18B8(void) {
         y0 = CLAMP(y0, -125.0f, 125.0f);
         x1 = CLAMP(x1, -125.0f, 125.0f);
         y1 = CLAMP(y1, -125.0f, 125.0f);
-        fn_1_17C8(&sx, &sy, lbl_4_bss_20, &lbl_4_bss_14);
+        pad_clamp_stick_gate(&sx, &sy, lbl_4_bss_20, &lbl_4_bss_14);
         x0 *= 0.8f;
         y0 *= 0.8f;
         x1 *= 0.8f;
@@ -1755,7 +1755,7 @@ void fn_4_18B8(void) {
     draw_marker(160.0f, 0.8f * tx, 0.8f * ty);
     option_print_stick(1, tx, ty);
 
-    fn_1_17C8(&tx, &ty, lbl_4_bss_20, &lbl_4_bss_14);
+    pad_clamp_stick_gate(&tx, &ty, lbl_4_bss_20, &lbl_4_bss_14);
     draw_marker(480.0f, tx, ty);
     option_print_stick(0, tx, ty);
 
@@ -1995,7 +1995,7 @@ void fn_4_28FC(void) {
     bar_marker(lbl_4_bss_58, 0, c5, c1);
     fn_4_2394(lbl_4_data_D6C[lbl_801A66B4], 1, 4, c0, c2, lbl_4_bss_58);
 
-    value = fn_1_1ACC(lbl_4_bss_58, &lbl_4_bss_18.x, &lbl_4_bss_1C.x);
+    value = pad_clamp_axis(lbl_4_bss_58, &lbl_4_bss_18.x, &lbl_4_bss_1C.x);
     bar_marker(1.28f * value, 1, c5, c1);
     fn_4_2394(lbl_4_data_DA0[lbl_801A66B4], 0, 4, c0, c2, value);
 
@@ -3327,7 +3327,7 @@ void fn_4_4DF8(void) {
         GXColor bg = {0xFF, 0xFF, 0xFF, 0xA0};
         fn_1_53BD8(&bg, 320.0f, 274.0f, VERSION_SELECT(573.0f, 610.0f, 489.0f), 271.0f, 0.15f);
     }
-    kind = fn_1_3BB0(lbl_4_bss_118);
+    kind = pad_get_port_map(lbl_4_bss_118);
     fn_1_49410();
     fn_1_4955C(0.8333333f, 0.8333333f);
     fn_1_49738(fn_1_5233C);
@@ -4129,7 +4129,7 @@ void fn_4_6720(void) {
         }
         old = lbl_4_bss_11A;
         lbl_4_bss_11A = option_step_selection(old, 0, 10, lbl_4_bss_118, 0);
-        if (lbl_4_bss_11A == 9 && fn_1_3BB0(lbl_4_bss_118) == 1) {
+        if (lbl_4_bss_11A == 9 && pad_get_port_map(lbl_4_bss_118) == 1) {
             if (old > lbl_4_bss_11A) {
                 lbl_4_bss_11A--;
             } else {
@@ -4148,7 +4148,7 @@ void fn_4_6720(void) {
                 lbl_4_bss_274 = 4;
                 return;
             }
-            lbl_4_bss_278 = fn_1_3BB0(lbl_4_bss_118);
+            lbl_4_bss_278 = pad_get_port_map(lbl_4_bss_118);
             lbl_4_bss_27C = opt_cfg_get_bit(lbl_4_bss_C4, lbl_4_bss_278, lbl_4_bss_11A);
             lbl_4_bss_274 = 3;
             return;
@@ -4173,7 +4173,7 @@ void fn_4_6720(void) {
             lbl_4_bss_274 = 7;
             return;
         }
-        type = fn_1_3BB0(lbl_4_bss_118);
+        type = pad_get_port_map(lbl_4_bss_118);
         bit = opt_cfg_get_bit(lbl_4_bss_C4, type, lbl_4_bss_11A);
         if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_118].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_118].repeat.analog, 0)) {
             idx = opt_type_index(type);
@@ -4268,7 +4268,7 @@ void fn_4_6720(void) {
         if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_118].pressed.buttons, 8)) {
             sound_se_play(0xA9010100);
             if (lbl_4_bss_11C == 0) {
-                idx = opt_type_index(fn_1_3BB0(lbl_4_bss_118));
+                idx = opt_type_index(pad_get_port_map(lbl_4_bss_118));
                 fn_80008BA8(&lbl_4_bss_C4[idx], &lbl_1_rodata_108[idx], sizeof(PadConfig));
                 if (idx == 1 || idx == 2) {
                     lbl_4_bss_11D = 1;

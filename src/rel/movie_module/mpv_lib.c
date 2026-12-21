@@ -283,13 +283,13 @@ void MPV_Finish(void) {
     }
 }
 
-extern s32 fn_12_11168(void);
+extern s32 MPVVLC_IsVlcSizErr(void);
 extern void UTY_MemsetD(u32 *dst, u32 value, u32 count);
 extern void MPV_ResetGlobalErrInfo(void);
 extern void MPV_FrmStub(void);
-extern void fn_12_10F3C(u8 *vlc);
+extern void MPVVLC_InitTables(u8 *vlc);
 extern void MPV_InitBlockDecode(MPVIndexWork *work);
-extern void fn_12_12624(void);
+extern void MPVUMC_InitFuncTables(void);
 extern void DCT_FsriInit(void);
 extern void DCT_FsriInitScaleTbl(float scale_table[64]);
 extern void MPVM2V_Init(void);
@@ -310,7 +310,7 @@ static inline s32 mpv_chk_env(void) {
     if ((block_size & 0x1F) != 0) {
         return MPV_ReportError(0, (s32)0xFF03FF01);
     }
-    if (fn_12_11168() != 0) {
+    if (MPVVLC_IsVlcSizErr() != 0) {
         return MPV_ReportError(0, (s32)0xFF03FF03);
     }
     if (handle_size > 0x2000) {
@@ -398,9 +398,9 @@ s32 MPV_Init(s32 max_handles, void *work_buf) {
 
     MPV_ResetGlobalErrInfo();
     MPV_FrmStub();
-    fn_12_10F3C(lc_buf + 0x1B0);
+    MPVVLC_InitTables(lc_buf + 0x1B0);
     MPV_InitBlockDecode((MPVIndexWork *)lc_buf);
-    fn_12_12624();
+    MPVUMC_InitFuncTables();
 
     mpv_init_clip(lc_buf + 0x760);
 

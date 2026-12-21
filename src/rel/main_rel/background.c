@@ -76,7 +76,7 @@ extern void fn_1_D7758(void *pos, f32 scale);
 extern void fn_80007AB4(GXColor *color);
 typedef struct NameEntry NameEntry;
 extern void fn_1_9D0EC(NameEntry *objects, s32 count, BackgroundNameRule *rules, s32 (*filter)(s32, NameEntry *));
-extern u32 fn_1_41488(void *table, char *name);
+extern u32 game_b_strtable_find(void *table, char *name);
 extern void fn_1_9DB04(void);
 extern s32 fn_1_3FC48(void);
 extern s32 fn_1_9D230();
@@ -345,7 +345,7 @@ extern void fn_1_D3DDC(void);
 extern void fn_1_D3E08(void);
 extern void fn_1_D3E8C(void);
 extern s32 fn_1_D5C68(u32, void *);
-extern s32 fn_1_D5C70(s32, NameEntry *);
+extern s32 bg_lig_select_light(s32, NameEntry *);
 extern void fn_1_D720C(void);
 extern void fn_1_D7274(void);
 extern void fn_1_D744C(void);
@@ -391,15 +391,15 @@ extern void spline_b_stage_b(void);
 extern void spline_b_noop_d(void);
 extern s32 spline_b_const_a(u32, void *);
 extern s32 spline_b_const_b(s32, NameEntry *);
-extern void fn_1_FA6C0(void);
-extern void fn_1_FA75C(void);
-extern void fn_1_FA82C(void);
-extern void fn_1_FA830(void);
-extern void fn_1_FA854(void);
-extern void fn_1_FA878(void);
-extern void fn_1_FA898(void);
-extern s32 fn_1_FB770(u32, void *);
-extern s32 fn_1_FB798(s32, NameEntry *);
+extern void bg_cas_setup_view(void);
+extern void bg_cas_reset_splines(void);
+extern void bg_cas_stub_a(void);
+extern void bg_cas_scene_enter(void);
+extern void bg_cas_scene_update(void);
+extern void bg_cas_scene_exit(void);
+extern void bg_cas_stub_b(void);
+extern s32 bg_cas_event_a(u32, void *);
+extern s32 bg_cas_event_b(s32, NameEntry *);
 extern void fn_1_FE5E0(void);
 extern void fn_1_FE5E4(void);
 extern void fn_1_FE640(void);
@@ -793,14 +793,14 @@ BackgroundHandlers lbl_1_data_2ABAC[22] = {
     {fn_1_DAD68, fn_1_DAD6C, fn_1_DADA8, fn_1_DAE24, fn_1_DAEF8, fn_1_DAEFC, fn_1_DAF90, fn_1_DC1B8, fn_1_DC1C0},
     {bg_san_dispatch_init, bg_san_setup_lights, bg_san_apply_transition, bg_san_update_scene, bg_san_reset_cas_slots, bg_san_draw_scene, bg_san_noop, bg_san_handle_event_a, bg_san_handle_event_b},
     {bg_san_dispatch_init, bg_san_setup_lights, bg_san_apply_transition, bg_san_update_scene, bg_san_reset_cas_slots, bg_san_draw_scene, bg_san_noop, bg_san_handle_event_a, bg_san_handle_event_b},
-    {fn_1_D3C00, fn_1_D3C04, fn_1_D3C58, fn_1_D3CF4, fn_1_D3DDC, fn_1_D3E08, fn_1_D3E8C, fn_1_D5C68, fn_1_D5C70},
-    {fn_1_D3C00, fn_1_D3C04, fn_1_D3C58, fn_1_D3CF4, fn_1_D3DDC, fn_1_D3E08, fn_1_D3E8C, fn_1_D5C68, fn_1_D5C70},
+    {fn_1_D3C00, fn_1_D3C04, fn_1_D3C58, fn_1_D3CF4, fn_1_D3DDC, fn_1_D3E08, fn_1_D3E8C, fn_1_D5C68, bg_lig_select_light},
+    {fn_1_D3C00, fn_1_D3C04, fn_1_D3C58, fn_1_D3CF4, fn_1_D3DDC, fn_1_D3E08, fn_1_D3E8C, fn_1_D5C68, bg_lig_select_light},
     {fn_1_D720C, fn_1_D7274, fn_1_D744C, fn_1_D74C4, fn_1_D75CC, fn_1_D7688, fn_1_D76EC, fn_1_D8F4C, fn_1_D8FC4},
     {fn_1_D720C, fn_1_D7274, fn_1_D744C, fn_1_D74C4, fn_1_D75CC, fn_1_D7688, fn_1_D76EC, fn_1_D8F4C, fn_1_D8FC4},
     {fn_1_DC204, fn_1_DC208, fn_1_DC264, fn_1_DC268, fn_1_DC2F8, fn_1_DC33C, fn_1_DC3A0, fn_1_DCB9C, bg_for_add_spot_light},
     {spline_b_noop_a, spline_b_stage_a, spline_b_noop_b, spline_b_update, spline_b_noop_c, spline_b_stage_b, spline_b_noop_d, spline_b_const_a, spline_b_const_b},
     {spline_b_noop_a, spline_b_stage_a, spline_b_noop_b, spline_b_update, spline_b_noop_c, spline_b_stage_b, spline_b_noop_d, spline_b_const_a, spline_b_const_b},
-    {fn_1_FA6C0, fn_1_FA75C, fn_1_FA82C, fn_1_FA830, fn_1_FA854, fn_1_FA878, fn_1_FA898, fn_1_FB770, fn_1_FB798},
+    {bg_cas_setup_view, bg_cas_reset_splines, bg_cas_stub_a, bg_cas_scene_enter, bg_cas_scene_update, bg_cas_scene_exit, bg_cas_stub_b, bg_cas_event_a, bg_cas_event_b},
     {fn_1_FE5E0, fn_1_FE5E4, fn_1_FE640, fn_1_FE644, fn_1_FE780, fn_1_FE784, fn_1_FE7D4, fn_1_101348, fn_1_1013A0},
     {fn_1_153988, fn_1_15398C, fn_1_1539D0, fn_1_153A28, fn_1_153AAC, fn_1_153AB0, fn_1_153AF4, fn_1_1543E8, fn_1_154410},
     {fn_1_150500, fn_1_150518, fn_1_150570, fn_1_1505B4, fn_1_150574, fn_1_150608, fn_1_150650, fn_1_151764, fn_1_15176C},
@@ -1576,7 +1576,7 @@ void fn_1_9ADCC(Obj_1_data_2A7E0_At3C *arg0, s32 arg1) {
                     temp[0] = 0x4d;
                     temp[1] = (c + 0x30);
                     temp[2] = 0;
-                    ret = fn_1_41488((void *)((BurnerParent *)arg0)->unk_24, (char *)temp);
+                    ret = game_b_strtable_find((void *)((BurnerParent *)arg0)->unk_24, (char *)temp);
                     if (ret == 0xffffffff) {
                         ret = 0;
                     }
@@ -2755,7 +2755,7 @@ static inline void fn_1_9D420_motion(fn_1_9D420_Animator *anim) {
     key[0] = 'M';
     key[1] = c + '0';
     key[2] = 0;
-    index = fn_1_41488(skel->unk_24, key);
+    index = game_b_strtable_find(skel->unk_24, key);
     if (index == 0xFFFFFFFF) {
         index = 0;
     }

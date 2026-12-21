@@ -16,7 +16,7 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/motasglist.h"
 
-extern void fn_1_41328(void *arg0);
+extern void game_b_reloc_table(void *arg0);
 extern void lbl_8006D7B0(void);
 extern void lbl_8006D5A4(void *a, void *b, void *out, f32 t);
 extern void lbl_8006DD7C(void);
@@ -537,7 +537,7 @@ void fn_1_426AC(Fn1426ACObject *object, void *value) {
 
 void fn_1_426E4(Fn1426E4Object *object, void *value) {
     object->value = value;
-    fn_1_41328(value);
+    game_b_reloc_table(value);
 }
 
 void fn_1_4270C(void *arg0, struct fn_1_4270C_Arg1 *arg1, u32 arg2) {

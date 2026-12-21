@@ -121,8 +121,8 @@ typedef struct {
 } HitPoint;
 
 
-extern void fn_1_57714(u8 zMode);
-extern void fn_1_57810(u32, void *, void *);
+extern void avline_set_zmode(u8 zMode);
+extern void avline_draw_strip_color(u32, void *, void *);
 extern void fn_1_DDF80(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f32 along_scale, f32 side_scale);
 extern void fn_1_56298(f32 r, f32 g, f32 b, f32 a);
 extern void fn_8006EE70(const Vec3 *input, s16 *output);
@@ -181,7 +181,7 @@ extern void fn_1_E252C(s16 arg0, s16 arg1, PhysObj * arg2);
 extern void fn_1_E2AE8(void);
 extern s16 fn_1_7B054(void);
 extern void fn_1_E5930(void *base, u64 mask);
-extern Obj_1_bss_84428 *fn_1_FB0A8(void);
+extern Obj_1_bss_84428 *bg_cas_get_state(void);
 extern void fn_1_E1C10(void);
 extern void fn_1_E87A4(f32, f32);
 #include "game/story_progress.h"
@@ -236,7 +236,7 @@ extern void * fn_1_E57D4(void *base);
 extern void * fn_1_E57DC(void *base);
 extern f32 fn_1_E57E4(void *base);
 extern f32 fn_1_E57EC(void *base);
-extern void fn_1_5773C(Vec3 *a, Vec3 *b, u8 *c);
+extern void avline_draw_seg_color(Vec3 *a, Vec3 *b, u8 *c);
 extern void fn_1_E5AE0(s16 a, s16 b, f32 w, f32 h);
 extern void fn_80077E0C(void *);
 extern void fn_80076134(void);
@@ -420,7 +420,7 @@ void fn_1_DCFA4(u32 arg0) {
         } else {
             return;
         }
-        fn_1_57714(20);
+        avline_set_zmode(20);
         lbl_8006D758();
         lbl_8006E1B0(&obj->unk_54, &screen1);
         lbl_8006E1B0(&loc_74, &screen2);
@@ -428,7 +428,7 @@ void fn_1_DCFA4(u32 arg0) {
         fn_80072558();
         {
             GXColor color = {0, 255, 0, 255};
-            fn_1_57810(2, &screen1, &color);
+            avline_draw_strip_color(2, &screen1, &color);
         }
         psvec_sub(&loc_74, &obj->unk_54, &delta1);
         lbl_8006D784(&m1);
@@ -2911,7 +2911,7 @@ void fn_1_E3324(void) {
 
     switch (lbl_1_data_2B0D4[(s16)fn_1_7B054()]) {
     case 13:
-        lbl_1_bss_7AEAC = fn_1_FB0A8()->unk_A;
+        lbl_1_bss_7AEAC = bg_cas_get_state()->unk_A;
         break;
     }
     fn_1_E3324_count_flagged_misc_triggers();
@@ -3907,7 +3907,7 @@ void fn_1_E5AE0(s16 a, s16 b, f32 w, f32 h) {
     f32 stepz;
     f32 cur;
 
-    fn_1_57714(6);
+    avline_set_zmode(6);
     stepx = w / a;
     stepz = h / b;
     xpos = 0.5f * -w;
@@ -3920,7 +3920,7 @@ void fn_1_E5AE0(s16 a, s16 b, f32 w, f32 h) {
         o1.x = cur;
         o1.z = zpos;
         o2.z = -zpos;
-        fn_1_5773C(&o1, &o2, (u8 *)&color);
+        avline_draw_seg_color(&o1, &o2, (u8 *)&color);
         cur += stepx;
     }
     for (i = 0; i < b + 1; i++) {
@@ -3930,7 +3930,7 @@ void fn_1_E5AE0(s16 a, s16 b, f32 w, f32 h) {
         o1.z = zpos;
         o1.x = xpos;
         o2.x = -xpos;
-        fn_1_5773C(&o1, &o2, (u8 *)&color);
+        avline_draw_seg_color(&o1, &o2, (u8 *)&color);
         zpos += stepz;
     }
 }
@@ -4567,7 +4567,7 @@ void fn_1_E7F88(void) {
         }
         {
             Vec3 origin = {0.0f, 0.0f, 0.0f};
-            fn_1_5773C( (Vec3 *)(&origin), (Vec3 *)(&lbl_1_bss_7B15C), (u8 *)(E7F88Color *)(color));
+            avline_draw_seg_color( (Vec3 *)(&origin), (Vec3 *)(&lbl_1_bss_7B15C), (u8 *)(E7F88Color *)(color));
         }
     }
     E7F88Objects();

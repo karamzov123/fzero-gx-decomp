@@ -51,16 +51,16 @@ u32 lbl_12_bss_52F0[0x80];       /* mpvvlt_run_level_8 */
 
 extern void UTY_MemcpyD(unsigned int *destination, unsigned int *source, unsigned int count);
 extern DivResult div(s32 numer, s32 denom);
-void fn_12_10980(void);
-void fn_12_105BC(void);
-void fn_12_10200(void);
-void fn_12_1014C(void);
+void MPVVLC_InitCoeffTblA(void);
+void MPVVLC_InitCoeffTblB(void);
+void MPVVLC_InitCoeffTblC(void);
+void MPVVLC_InitScaleTbl(void);
 void mpvvlc_InitMbTypeBpic(void);
-void fn_12_FC04(void);
+void MPVVLC_InitRunLevelTbl(void);
 signed short *fn_12_FA5C(signed short *output);
 signed short *mpvvlc_InitCbpSub2(signed short *output);
-void fn_12_EFA4(void);
-void fn_12_ED30(void);
+void MPVVLC_InitCbpSub1(void);
+void MPVVLC_InitCbpSub2(void);
 void mpvvlc2_InitDcSizY(void);
 void mpvvlc2_InitDcSizC(void);
 void mpvvlc_InitIntRunLevel(void);
@@ -95,7 +95,7 @@ typedef struct MovieModule {
     s32 field_314;
 } MovieModule;
 
-void fn_12_11254(MovieModule *movie, s32 frame) {
+void MPVVLC_SetEndFrame(MovieModule *movie, s32 frame) {
     s32 end_frame;
     s32 current_frame;
     void (*callback)(MovieModule *);
@@ -133,7 +133,7 @@ typedef struct MacroblockTable {
 } MacroblockTable;
 
 /* Gives the offset of a macroblock in a chroma plane (8 lines) and in the luma plane (16 lines). */
-void fn_12_11204(MacroblockTable *movie, s32 index, struct fn_12_7870_Arg2 *offset, struct fn_12_7870_Arg3 *stride) {
+void MPVVLC_GetMacroblockOffset(MacroblockTable *movie, s32 index, struct fn_12_7870_Arg2 *offset, struct fn_12_7870_Arg3 *stride) {
     MacroblockPos *position;
     s16 column;
     s32 chroma_line;
@@ -161,7 +161,7 @@ typedef struct MovieDimensions {
     s16 height;
 } MovieDimensions;
 
-void fn_12_11188(MovieContext *movie, u32 value, u32 *out, const MovieDimensions *dimensions) {
+void MPVVLC_IndexToCoord(MovieContext *movie, u32 value, u32 *out, const MovieDimensions *dimensions) {
     DivResult d = div(value, movie->unk_1d8);
     s32 width = dimensions->width;
     s32 height = dimensions->height;
@@ -172,7 +172,7 @@ void fn_12_11188(MovieContext *movie, u32 value, u32 *out, const MovieDimensions
 #define MPVVLC_VLC_AREA_SIZE 0x5B0
 
 /* MPVVLC_IsVlcSizErr: tests the size of the tables that fn_12_10D68 copies to the work area. */
-s32 fn_12_11168(void) {
+s32 MPVVLC_IsVlcSizErr(void) {
     s32 size = MPVVLC_VLC_AREA_SIZE;
 
     return size > MPVVLC_VLC_AREA_SIZE;
@@ -203,16 +203,16 @@ static inline void mpvvlc_InitCbp(void) {
     mpvvlc_InitCbpSub2(p);
 }
 
-void fn_12_10F3C(u8 *vlc) {
-    fn_12_10980();
-    fn_12_105BC();
-    fn_12_10200();
-    fn_12_1014C();
+void MPVVLC_InitTables(u8 *vlc) {
+    MPVVLC_InitCoeffTblA();
+    MPVVLC_InitCoeffTblB();
+    MPVVLC_InitCoeffTblC();
+    MPVVLC_InitScaleTbl();
     mpvvlc_InitMbTypeBpic();
-    fn_12_FC04();
+    MPVVLC_InitRunLevelTbl();
     mpvvlc_InitCbp();
-    fn_12_EFA4();
-    fn_12_ED30();
+    MPVVLC_InitCbpSub1();
+    MPVVLC_InitCbpSub2();
     mpvvlc2_InitDcSizY();
     mpvvlc2_InitDcSizC();
     mpvvlc_InitIntRunLevel();
@@ -290,7 +290,7 @@ void fn_12_10F3C(u8 *vlc) {
         UTY_MemcpyD((unsigned int *)p, (unsigned int *)lbl_12_bss_6330, sizeof(lbl_12_bss_6330) / 4);
     }
 }
-void fn_12_10980(void) {
+void MPVVLC_InitCoeffTblA(void) {
     s16 *p;
     s32 i;
     p = lbl_12_bss_66F0;
@@ -412,7 +412,7 @@ void fn_12_10980(void) {
         }
     };
 }
-void fn_12_105BC(void) {
+void MPVVLC_InitCoeffTblB(void) {
     s16 *p;
     s32 i;
     p = lbl_12_bss_6570;
@@ -504,7 +504,7 @@ void fn_12_105BC(void) {
         }
     };
 }
-void fn_12_10200(void) {
+void MPVVLC_InitCoeffTblC(void) {
     s16 *p;
     s32 i;
     p = lbl_12_bss_6430;
@@ -608,7 +608,7 @@ void fn_12_10200(void) {
         }
     };
 }
-void fn_12_1014C(void) {
+void MPVVLC_InitScaleTbl(void) {
     u16 *table = lbl_12_bss_63B0;
     s32 i = 0;
 
@@ -673,8 +673,8 @@ void mpvvlc_InitMbTypeBpic(void) {
         *output++ = 0x0E02;
 }
 
-/* --- rel/movie_module/fn_12_1014C.c --- */
-void fn_12_FC04(void) {
+/* --- rel/movie_module/MPVVLC_InitScaleTbl.c --- */
+void MPVVLC_InitRunLevelTbl(void) {
     s16 *p;
     s32 i;
     p = lbl_12_bss_6230;
@@ -902,7 +902,7 @@ signed short *mpvvlc_InitCbpSub2(signed short *output) {
 }
 
 /* --- rel/movie_module/fn_12_FA5C.c --- */
-void fn_12_EFA4(void) {
+void MPVVLC_InitCbpSub1(void) {
     signed char *output = (signed char *)lbl_12_bss_5D70;
     mpvvlc_fill_u8(&output, 32, 0x12);
     mpvvlc_fill_u8(&output, 32, 0x22);
@@ -917,7 +917,7 @@ void fn_12_EFA4(void) {
 }
 
 /* --- rel/movie_module/mpvvlc_InitCbpSub2.c --- */
-void fn_12_ED30(void) {
+void MPVVLC_InitCbpSub2(void) {
     signed char *output = (signed char *)lbl_12_bss_5CF0;
     mpvvlc_fill_u8(&output, 32, 0x02);
     mpvvlc_fill_u8(&output, 32, 0x12);

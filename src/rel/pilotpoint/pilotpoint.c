@@ -81,8 +81,8 @@ extern u32 timer_set_flag_da6(u32);
 extern void fn_1_41A8(void);
 extern s32 fn_1_3F8C(const char *, void (*)(void *), void *, u32);
 extern void LightMain(void *);
-extern void fn_1_411A4(u32);
-extern void fn_1_412A0(u32);
+extern void game_b_load_extra_by_index(u32);
+extern void game_b_free_extra(u32);
 extern void fn_1_48418(int);
 extern void fn_1_484CC(int);
 extern void fn_1_479F0(s16);
@@ -209,7 +209,7 @@ extern s16 fn_1_12C930(s16);
 extern s16 fn_1_12CB04(s16);
 extern s16 fn_1_12CCB0(s16, s16);
 extern u16 fn_1_A5D88(void);
-extern u32 fn_1_41488(void *, const char *);
+extern u32 game_b_strtable_find(void *, const char *);
 extern MachineRecord *fn_1_36AD0(void);
 extern void fn_1_12BF7C(void *, s16, u32, u32);
 extern void fn_1_8F198(fn_14_2C80_Elem *, s32, u32, u32);
@@ -591,7 +591,7 @@ void _prolog(void) {
     fn_1_435C(lbl_14_bss_20);
     fn_1_3F8C("LightMain", LightMain, (void *)lbl_14_bss_14, 2);
 
-    fn_1_411A4(1);
+    game_b_load_extra_by_index(1);
     fn_1_48418(2);
     fn_1_479F0(13);
     fn_1_479F0(1);
@@ -619,7 +619,7 @@ void _epilog(void) {
     fn_1_47A60(1);
     fn_1_47A60(13);
     fn_1_484CC(2);
-    fn_1_412A0(1);
+    game_b_free_extra(1);
     sound_scene_end();
     fn_1_46B4(__OSCurrHeap, (void *)lbl_14_bss_14, "pilotpoint.c", 860);
     lbl_14_bss_14 = 0;
@@ -1704,26 +1704,26 @@ void fn_14_2C80(void) {
         fn_1_8F198(elem, fn_1_12C930(machine), lbl_14_data_2F40, lbl_14_data_2F44);
         fn_1_435C(lbl_14_bss_1C);
         lbl_14_data_2F4C[n++] = fn_1_3F8C("RobExec", RobExec, elem, 8);
-        fn_1_933D8(elem, elem->unk_148, fn_1_41488(elem->unk_150->unk_24, name));
+        fn_1_933D8(elem, elem->unk_148, game_b_strtable_find(elem->unk_150->unk_24, name));
         for (j = 0; j < fn_1_12CB04(machine); j++) {
             elem = &elem[j] + 1;
             fn_1_8F198(elem, fn_1_12CCB0(machine, j), lbl_14_data_2F40, lbl_14_data_2F44);
             fn_1_435C(lbl_14_bss_1C);
             lbl_14_data_2F4C[n++] = fn_1_3F8C("RobExec", RobExec, elem, 8);
-            fn_1_933D8(elem, elem->unk_148, fn_1_41488(elem->unk_150->unk_24, name));
+            fn_1_933D8(elem, elem->unk_148, game_b_strtable_find(elem->unk_150->unk_24, name));
         }
         for (i = 0; i < lbl_14_bss_162; i++) {
             elem = lbl_14_bss_8350[i].unk_0;
             fn_1_8F198(elem, fn_1_12C930(machines[i]), lbl_14_data_2F40, lbl_14_data_2F44);
             fn_1_435C(lbl_14_bss_1C);
             lbl_14_data_2F4C[n++] = fn_1_3F8C("RobExec", RobExec, elem, 8);
-            fn_1_933D8(elem, elem->unk_148, fn_1_41488(elem->unk_150->unk_24, name));
+            fn_1_933D8(elem, elem->unk_148, game_b_strtable_find(elem->unk_150->unk_24, name));
             for (j = 0; j < fn_1_12CB04(machines[i]); j++) {
                 elem = &lbl_14_bss_8350[i].unk_0[j] + 1;
                 fn_1_8F198(elem, fn_1_12CCB0(machines[i], j), lbl_14_data_2F40, lbl_14_data_2F44);
                 fn_1_435C(lbl_14_bss_1C);
                 lbl_14_data_2F4C[n++] = fn_1_3F8C("RobExec", RobExec, elem, 8);
-                fn_1_933D8(elem, elem->unk_148, fn_1_41488(elem->unk_150->unk_24, name));
+                fn_1_933D8(elem, elem->unk_148, game_b_strtable_find(elem->unk_150->unk_24, name));
             }
         }
     }
@@ -3582,12 +3582,12 @@ void fn_14_8600(void) {
     sound_bgm_play(lbl_1_bss_6EAD0->bgm, 29);
 
     if (lbl_801A66B4 == 5) {
-        fn_1_411A4(4);
+        game_b_load_extra_by_index(4);
         if (lbl_1_bss_38460[SCENE_MODELS_OPERATION] != NULL) {
             lbl_14_bss_18 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[10].model;
         }
     } else {
-        fn_1_411A4(5);
+        game_b_load_extra_by_index(5);
         if (lbl_1_bss_38460[SCENE_MODELS_OPERATION_US] != NULL) {
             lbl_14_bss_18 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[10].model;
         }
@@ -4041,9 +4041,9 @@ void fn_14_A1F4(void) {
     fn_1_48140(151);
     fn_1_48140(141);
     if (lbl_801A66B4 == 5) {
-        fn_1_412A0(4);
+        game_b_free_extra(4);
     } else {
-        fn_1_412A0(5);
+        game_b_free_extra(5);
     }
 }
 /* fzgx:end fn_14_A1F4 */

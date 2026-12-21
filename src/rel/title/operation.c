@@ -93,7 +93,7 @@ extern void (*lbl_1_bss_26C60)(void);
 
 extern void fn_1_14DBCC(void *);
 extern void fn_1_2C688(void *);
-extern void fn_1_3308(void);
+extern void pad_update_connections(void);
 extern MachineRecord *fn_1_36AD0(void);
 extern void fn_1_3EB78(s32, void *, void *, u32);
 extern void fn_1_3EC88(s32, void *);
@@ -107,8 +107,8 @@ extern int fn_1_3F038(void);
 extern void fn_1_3F894(void);
 extern u32 fn_1_3F8C0(void);
 extern void fn_1_3FBF4(u32);
-extern u32 fn_1_411A4(u32);
-extern u32 fn_1_412A0(u32);
+extern u32 game_b_load_extra_by_index(u32);
+extern u32 game_b_free_extra(u32);
 extern void fn_1_469BC(void);
 extern u32 fn_1_46EE8(void);
 extern void fn_1_49514(void *);
@@ -574,9 +574,9 @@ void fn_8_68F4(void) {
         }
         lbl_8_bss_2B0 = (u8 *)fn_1_4630(__OSCurrHeap, 0x90000 - 0x4000, "operation.c", 1154);
         if (lbl_801A66B4 == 5) {
-            fn_1_411A4(4);
+            game_b_load_extra_by_index(4);
         } else {
-            fn_1_411A4(5);
+            game_b_load_extra_by_index(5);
         }
         fn_8_988C();
         fn_8_9B04();
@@ -589,9 +589,9 @@ void fn_8_68F4(void) {
 
 void fn_8_69D8(void) {
     if (lbl_801A66B4 == 5) {
-        fn_1_412A0(4);
+        game_b_free_extra(4);
     } else {
-        fn_1_412A0(5);
+        game_b_free_extra(5);
     }
     if (lbl_8_bss_2B0 != 0) {
         fn_1_46B4(__OSCurrHeap, lbl_8_bss_2B0, "operation.c", 1199);
@@ -636,9 +636,9 @@ void fn_8_6A70(void) {
         fn_1_3EF08(0);
         lbl_8_bss_2C8 = 0;
         if (lbl_801A66B4 == 5) {
-            fn_1_411A4(4);
+            game_b_load_extra_by_index(4);
         } else {
-            fn_1_411A4(5);
+            game_b_load_extra_by_index(5);
         }
         lbl_8_bss_2C0--;
         fn_80008BEC(&lbl_8_bss_2CC, 0, sizeof(OpSprite));
@@ -658,9 +658,9 @@ void fn_8_6A70(void) {
 
 void fn_8_6C50(void) {
     if (lbl_801A66B4 == 5) {
-        fn_1_412A0(4);
+        game_b_free_extra(4);
     } else {
-        fn_1_412A0(5);
+        game_b_free_extra(5);
     }
 }
 
@@ -1389,7 +1389,7 @@ void fn_8_8E00(void) {
                 fn_1_F38C0();
                 fn_1_F2EB8();
                 camera_init();
-                fn_1_3308();
+                pad_update_connections();
             }
         }
     }

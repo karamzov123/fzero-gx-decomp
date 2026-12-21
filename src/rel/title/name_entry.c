@@ -1124,7 +1124,7 @@ static void name_entry_set_default_name(void) {
     }
 }
 extern void fn_1_435C(u32);
-extern void fn_1_411A4(u32);
+extern void game_b_load_extra_by_index(u32);
 extern void title_name_entry_line_task();
 extern void title_name_entry_main_task(void);
 extern void title_name_entry_disp_task(void);
@@ -1162,7 +1162,7 @@ fn_1_47F74(0x8f);
 if (lbl_1_bss_960 != 1) {
 fn_1_47F74(0x9a);
 fn_1_47F74(0x9e);
-fn_1_411A4(1);
+game_b_load_extra_by_index(1);
 }
 fn_1_435C(arg1);
 lbl_8_bss_550->unk_1C = fn_1_3F8C("name_entry_disp_main", (TaskCallback)title_name_entry_disp_task, 0, 0xa);
@@ -1279,7 +1279,7 @@ s32 title_name_entry_update(void) {
 
 /* fzgx:begin title_name_entry_cleanup */
 extern void fn_1_A8F78(void);
-extern void fn_1_412A0(int value);
+extern void game_b_free_extra(int value);
 void title_name_entry_cleanup(void) {
     lbl_8_bss_554 = 1;
     fn_1_435C(lbl_8_bss_550->unk_4);
@@ -1289,7 +1289,7 @@ void title_name_entry_cleanup(void) {
 
     if (lbl_1_bss_960 != 1) {
         if (lbl_1_bss_960 != 3) {
-            fn_1_412A0(1);
+            game_b_free_extra(1);
             fn_1_48140(0x9a);
         }
         fn_1_48140(0x9e);

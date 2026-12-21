@@ -34,7 +34,7 @@ typedef struct {
 
 #include "game/scene_work.h"
 extern void ptclput_draw(void);
-extern void fn_1_58248(void);
+extern void avline_flush_buffered(void);
 
 void ord_tbl_reset(void);
 void clear_ord_table(OrdTblNode *ordTbl, s32 count, u32 order);
@@ -154,7 +154,7 @@ void DrawOrdSys(void) {
     }
     ord_tbl_reset();
     ptclput_draw();
-    fn_1_58248();
+    avline_flush_buffered();
 }
 
 /* Clears the nodes and links them first-to-last or last-to-first (SMB1 clear_ord_table). */

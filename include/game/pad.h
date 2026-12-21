@@ -4,16 +4,16 @@
 #include "types.h"
 #include "game/flag_bit.h"
 
-/* One word of pad buttons: the controller's own button bits, and the bits fn_1_1C00 derives from
+/* One word of pad buttons: the controller's own button bits, and the bits pad_update_analog_bits derives from
  * its sticks, triggers and analog buttons (stick direction thresholds, shoulder levels). */
 typedef struct GamePadWord {
     u16 buttons;
     u16 analog;
 } GamePadWord;
 
-/* lbl_1_bss_9F8[port]: the per-port button state fn_1_3308 rebuilds every frame (0x14 bytes, four ports).
+/* lbl_1_bss_9F8[port]: the per-port button state pad_update_connections rebuilds every frame (0x14 bytes, four ports).
  * Evidence: input_update_buttons writes held/prev/pressed/released (prev = held; held.buttons = pad;
- * pressed = held & ~prev; released = prev & ~held; held.analog from fn_1_1C00), fn_1_2F04 writes
+ * pressed = held & ~prev; released = prev & ~held; held.analog from pad_update_analog_bits), pad_update_all writes
  * `repeat` from `pressed` (press, then auto-repeat timers 20/4 frames). */
 typedef struct GamePad {
     GamePadWord held;     /* +0x00 buttons down this frame */

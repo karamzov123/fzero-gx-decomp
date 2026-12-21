@@ -15,8 +15,8 @@
 
 /* The free debug camera and its key editor: fly the camera with the sticks, store two keys and
  * play them back (NORMAL, EASE_OUT, EASE_IN_OUT), print them as table rows for the camera data.
- * Built with -inline on,noauto: retail calls camera_save_slot, camera_snapshot, fn_1_C10C,
- * fn_1_C178... from fn_1_C770 instead of inlining them. */
+ * Built with -inline on,noauto: retail calls camera_save_slot, camera_snapshot, camera_c_select_key,
+ * camera_c_dump_key_full... from camera_c_editor_input instead of inlining them. */
 
 typedef Vec3 CamVec;
 
@@ -68,18 +68,18 @@ extern void fn_1_49514(CamColor);
 extern void fn_1_55210(void *value);
 extern void fn_1_55FC4(f32 scale);
 extern void fn_1_55FF0(f32 scale);
-void fn_1_BD54(void);
-void fn_1_C038(f32 start, f32 end, s32 frames);
+void camera_c_update_orbit_cam(void);
+void camera_c_start_lerp(f32 start, f32 end, s32 frames);
 void camera_save_slot(u8 index);
-void fn_1_C10C(u8 index);
-void fn_1_C178(const char *name);
+void camera_c_select_key(u8 index);
+void camera_c_dump_key_full(const char *name);
 void camera_report_position(void);
-void fn_1_C268(const char *name);
-void fn_1_C304(const char *name);
+void camera_c_dump_key_short(const char *name);
+void camera_c_dump_key_raw(const char *name);
 void camera_snapshot(void);
-void fn_1_C3B8(void);
-void fn_1_C770(void);
-void fn_1_CC5C(void);
+void camera_c_play_keyframe(void);
+void camera_c_editor_input(void);
+void camera_c_editor_draw(void);
 
 u16 lbl_1_data_4068 = 0xF000;  /* the editor's pitch */
 u8 lbl_1_data_406A = 9;         /* the editor's screen position */
@@ -102,7 +102,7 @@ CamKey lbl_1_bss_10D8[2];
 CamKey lbl_1_bss_1120;
 u32 lbl_1_bss_1144;             /* an editor item without a value points here */
 
-void fn_1_B724(CamVec *pos, CamVec *at, s16 roll, f32 pers) {
+void camera_c_set_view_pers(CamVec *pos, CamVec *at, s16 roll, f32 pers) {
     f32 dist;
 
     camera_state.pos = *pos;
@@ -123,7 +123,7 @@ void fn_1_B724(CamVec *pos, CamVec *at, s16 roll, f32 pers) {
     lbl_1_bss_104C.rate = 0.01f;
 }
 
-void fn_1_B81C(CamVec *pos, CamVec *at, s16 roll) {
+void camera_c_set_view(CamVec *pos, CamVec *at, s16 roll) {
     camera_state.pos = *pos;
     camera_state.at = *at;
     camera_state.roll = roll;
@@ -132,8 +132,8 @@ void fn_1_B81C(CamVec *pos, CamVec *at, s16 roll) {
 /* LOST CODE (docs/LOST_CODE.md): the code that first used 55.0 is gone. Only the position of the number shows that
  * it existed.
  * STRIPPED-FUNCTION STAND-IN, not original code. Retail .rodata holds 55.0f right after
- * fn_1_B724's literals and ahead of fn_1_B870's zero aggregates, which MWCC creates when it parses
- * fn_1_B870: only a function compiled between the two creates it there. Retail has no such
+ * camera_c_set_view_pers's literals and ahead of camera_c_update_free_cam's zero aggregates, which MWCC creates when it parses
+ * camera_c_update_free_cam: only a function compiled between the two creates it there. Retail has no such
  * function (the dead-stripping link removed it; strip_allow.txt), F-Zero AX neither. */
 static void camera_c_stripped_pers(void) {
     camera_state.pers = 55.0f;
@@ -144,7 +144,7 @@ void camera_save_parameters(f32 first_parameter, f32 second_parameter) {
     lbl_1_bss_1044 = second_parameter;
 }
 
-void fn_1_B870(void) {
+void camera_c_update_free_cam(void) {
     f32 speed;
     f32 clamped;
     f32 scale;
@@ -156,7 +156,7 @@ void fn_1_B870(void) {
         camera_flag_0 ^= 1;
     }
     if (lbl_1_bss_1014 != 0) {
-        fn_1_C770();
+        camera_c_editor_input();
         return;
     }
     fn_8006EDBC(&camera_state.pos, &camera_state.at, &rotX, &rotY);
@@ -239,7 +239,7 @@ static inline void track_follow(CamVec *t, CamVec *a) {
     dst[2][3] = z;
 }
 
-void fn_1_BD54(void) {
+void camera_c_update_orbit_cam(void) {
     s16 rotY;
     s16 rotX;
     CamVec t;
@@ -267,9 +267,9 @@ void fn_1_BD54(void) {
     lbl_8006DB74(lbl_1_bss_108C);
 }
 
-void fn_1_BFA0(void) {
+void camera_c_update_playback(void) {
     if (lbl_1_bss_1014 != 0) {
-        fn_1_CC5C();
+        camera_c_editor_draw();
     }
     if (camera_flag_0 != 0) {
         lbl_8006D9D8(&camera_state.at);
@@ -283,7 +283,7 @@ void fn_1_BFA0(void) {
     }
 }
 
-void fn_1_C038(f32 start, f32 end, s32 frames) {
+void camera_c_start_lerp(f32 start, f32 end, s32 frames) {
     f32 difference;
     f32 ratio;
     f32 converted;
@@ -301,11 +301,11 @@ void fn_1_C038(f32 start, f32 end, s32 frames) {
 
 /* LOST CODE (docs/LOST_CODE.md): the code that first used 0.5 is gone. Only the position of the number shows that it
  * existed.
- * STRIPPED-FUNCTION STAND-IN, not original code. Retail .rodata holds 0.5f between fn_1_C038's
- * 0.0f and fn_1_C268's 55.0, while its first users (fn_1_C3B8, fn_1_CC5C) come later. Stripped
+ * STRIPPED-FUNCTION STAND-IN, not original code. Retail .rodata holds 0.5f between camera_c_start_lerp's
+ * 0.0f and camera_c_dump_key_short's 55.0, while its first users (camera_c_play_keyframe, camera_c_editor_draw) come later. Stripped
  * like camera_c_stripped_pers.
- * Measured for both: under -inline auto a plain static lens reset before fn_1_B870 and a plain static easing step
- * before camera_save_slot create these two words and fn_1_B870 and fn_1_C3B8 still match, but fn_1_C770 then
+ * Measured for both: under -inline auto a plain static lens reset before camera_c_update_free_cam and a plain static easing step
+ * before camera_save_slot create these two words and camera_c_update_free_cam and camera_c_play_keyframe still match, but camera_c_editor_input then
  * inlines four functions that retail calls, so the file keeps -inline on,noauto and the helpers stay calls. */
 static f32 camera_c_stripped_half(f32 value) {
     return value * 0.5f;
@@ -329,12 +329,12 @@ void camera_save_slot(u8 index) {
     dst->w[8] = src->w[8];
 }
 
-void fn_1_C10C(u8 index) {
+void camera_c_select_key(u8 index) {
     lbl_1_bss_1015 = 0;
     camera_state = lbl_1_bss_10D8[index];
 }
 
-void fn_1_C178(const char *name) {
+void camera_c_dump_key_full(const char *name) {
     OSReport("\t{ %3d, %1.3f, {  0,{  %8.3f, %8.3f, %8.3f }, {  %8.3f, %8.3f, %8.3f },  %5.1f, %5d, 0,},\n",
              lbl_1_bss_104C.total, lbl_1_bss_104C.rate,
              lbl_1_bss_10D8[0].pos.x, lbl_1_bss_10D8[0].pos.y, lbl_1_bss_10D8[0].pos.z,
@@ -351,7 +351,7 @@ void camera_report_position(void) {
              lbl_1_bss_10D8[0].at.z);
 }
 
-void fn_1_C268(const char *name) {
+void camera_c_dump_key_short(const char *name) {
     if (55.0 == lbl_1_bss_10D8[0].pers) {
         OSReport("\t{ 00,{  %8.3f, %8.3f, %8.3f }, {  %8.3f, %8.3f, %8.3f }, %5d,  PERS_DEGREE, %s},\n",
                  lbl_1_bss_10D8[0].pos.x, lbl_1_bss_10D8[0].pos.y, lbl_1_bss_10D8[0].pos.z,
@@ -365,7 +365,7 @@ void fn_1_C268(const char *name) {
     }
 }
 
-void fn_1_C304(const char *name) {
+void camera_c_dump_key_raw(const char *name) {
     OSReport("\t{ 00,{  %8.3f, %8.3f, %8.3f }, {  %8.3f, %8.3f, %8.3f }, %5d,  %11.3f, %s},\n",
              lbl_1_bss_10D8[0].pos.x, lbl_1_bss_10D8[0].pos.y, lbl_1_bss_10D8[0].pos.z,
              lbl_1_bss_10D8[0].at.x, lbl_1_bss_10D8[0].at.y, lbl_1_bss_10D8[0].at.z,
@@ -377,7 +377,7 @@ void camera_snapshot(void) {
     lbl_1_bss_104C.counter = 0;
 }
 
-void fn_1_C3B8(void) {
+void camera_c_play_keyframe(void) {
     CamKey from = lbl_1_bss_10D8[0];
     CamKey to = lbl_1_bss_10D8[1];
     f32 t;
@@ -434,7 +434,7 @@ static inline s32 menu_next(s32 item) {
 }
 
 /* The camera editor's input: up/down picks an item, left/right edits or runs it. */
-void fn_1_C770(void) {
+void camera_c_editor_input(void) {
     GamePad *pad = &lbl_1_bss_D58;
     s32 item;
     s32 dir;
@@ -491,7 +491,7 @@ void fn_1_C770(void) {
         lbl_1_bss_1015 = 1;
         lbl_1_bss_1120 = camera_state;
         lbl_1_bss_104C.state = 3;  /* EASE_IN_OUT */
-        fn_1_C038(0.0f, 1.0f, lbl_1_bss_104C.total);
+        camera_c_start_lerp(0.0f, 1.0f, lbl_1_bss_104C.total);
         camera_snapshot();
     }
     if ((s32)lbl_1_data_406B == 9 && dir != 0) {
@@ -501,31 +501,31 @@ void fn_1_C770(void) {
         camera_snapshot();
     }
     if ((s32)lbl_1_data_406B == 10 && dir != 0) {
-        fn_1_C10C(0);
+        camera_c_select_key(0);
     }
     if ((s32)lbl_1_data_406B == 11 && dir != 0) {
-        fn_1_C10C(1);
+        camera_c_select_key(1);
     }
     if ((s32)lbl_1_data_406B == 12 && dir != 0) {
         lbl_1_bss_1014 = 0;
     }
     if ((s32)lbl_1_data_406B == 13 && dir != 0) {
-        fn_1_C178("NORMAL");
+        camera_c_dump_key_full("NORMAL");
     }
     if ((s32)lbl_1_data_406B == 14 && dir != 0) {
-        fn_1_C178("EASE_OUT");
+        camera_c_dump_key_full("EASE_OUT");
     }
     if ((s32)lbl_1_data_406B == 15 && dir != 0) {
-        fn_1_C178("EASE_IN_OUT");
+        camera_c_dump_key_full("EASE_IN_OUT");
     }
     if ((s32)lbl_1_data_406B == 16 && dir != 0) {
         camera_report_position();
     }
     if ((s32)lbl_1_data_406B == 17 && dir != 0) {
-        fn_1_C268("STATIC_MOVE_PERS");
+        camera_c_dump_key_short("STATIC_MOVE_PERS");
     }
     if ((s32)lbl_1_data_406B == 18 && dir != 0) {
-        fn_1_C304("STATIC_FIX");
+        camera_c_dump_key_raw("STATIC_FIX");
     }
     if ((pad->repeat.buttons >> 3) & 1) {
         lbl_1_data_406B = menu_prev(lbl_1_data_406B);
@@ -533,7 +533,7 @@ void fn_1_C770(void) {
         lbl_1_data_406B = menu_next(lbl_1_data_406B);
     }
     if (lbl_1_bss_1015 != 0) {
-        fn_1_C3B8();
+        camera_c_play_keyframe();
     }
     if (((lbl_1_bss_D58.held.buttons >> 10) & 1) && ((lbl_1_bss_D58.pressed.buttons >> 11) & 1)) {
         lbl_1_bss_1015 = 0;
@@ -561,7 +561,7 @@ void fn_1_C770(void) {
         if (p == END_ADDR) fn_1_4AE0C(fmt, val); else fn_1_4AE0C(fmt, val); \
     } else fn_1_4A0D8(fmt)
 
-void fn_1_CC5C(void) {
+void camera_c_editor_draw(void) {
     CamColor colors[3] = { { 0x00, 0xFF, 0x00, 0xFF }, { 0x80, 0x80, 0x80, 0xFF }, { 0xFF, 0xFF, 0xFF, 0xFF } };
     u8 idx;
     u16 x;

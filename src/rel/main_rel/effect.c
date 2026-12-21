@@ -1343,14 +1343,14 @@ extern void fn_1_56000(u8, u8, u8);
 extern u32 fn_1_56018(s32);
 extern void fn_1_560F0(s32, void *);
 extern void fn_1_5621C(f32, f32, f32, f32);
-extern void fn_1_57714(u8);
-extern void fn_1_57720(u32, u32, u32, u32);
-extern void fn_1_579A0(void *, void *);
-extern void fn_1_57A70(u16, void *);
-extern void fn_1_58114(void);
-extern void fn_1_58158(void);
-extern void fn_1_5819C(void);
-extern s32 fn_1_581AC(u16, u16, void *);
+extern void avline_set_zmode(u8);
+extern void avline_set_blend(u32, u32, u32, u32);
+extern void avline_draw_seg_vtx(void *, void *);
+extern void avline_draw_strip_vtx(u16, void *);
+extern void avline_init_pool(void);
+extern void avline_free_pool(void);
+extern void avline_reset_pool(void);
+extern s32 avline_add_buffered(u16, u16, void *);
 extern s32 fn_1_66B8(void *, f32);
 extern void fn_1_680F8(void);
 extern void fn_1_68248(void);
@@ -1802,7 +1802,7 @@ void fn_1_584D4(void) {
     }
 
     ptclput_init();
-    fn_1_58114();
+    avline_init_pool();
     lbl_1_bss_6C854 = 0;
     lbl_1_bss_6C858 = 0;
 }
@@ -1860,7 +1860,7 @@ void fn_1_58854(void) {
     EffectHandler callback;
 
     ptclput_free();
-    fn_1_58158();
+    avline_free_pool();
 
     obj = lbl_1_bss_6C848;
     count = 0xbe;
@@ -1913,7 +1913,7 @@ void EffectDisp(void) {
         lbl_1_data_1D628 = 1;
     }
     ptclput_reset();
-    fn_1_5819C();
+    avline_reset_pool();
     mode = fn_1_58C4();
     if (mode >= 1 && mode <= 4) {
         mask = 1 << (mode - 1);
@@ -2828,7 +2828,7 @@ void fn_1_59EE4(EffectObject *effect) {
         n = effect->unk_AC;
     }
     count = n;
-    fn_1_581AC(count, 12, verts);
+    avline_add_buffered(count, 12, verts);
 
     size = 0.25f * effect->unk_B4;
     spark = 255.0f * ((0.125f + (0.5f * size)) * (1.0f + (fn_1_584AC() / 32767.0f)));
@@ -3392,28 +3392,28 @@ void fn_1_5B7F8(EffectObject *e) {
         } else {
             n = e->timer;
         }
-        fn_1_57714(n);
-        fn_1_57720(1, 1, 1, 0);
+        avline_set_zmode(n);
+        avline_set_blend(1, 1, 1, 0);
         lbl_8006DCA4();
         if (e->unk_AC > 4) {
-            fn_1_57A70(e->unk_AC - 3, pts);
+            avline_draw_strip_vtx(e->unk_AC - 3, pts);
             seg[0] = pts[e->unk_AC - 4];
             seg[1] = pts[e->unk_AC - 3];
             n *= 0.7;
-            fn_1_57714(n);
-            fn_1_57A70(2, seg);
+            avline_set_zmode(n);
+            avline_draw_strip_vtx(2, seg);
             seg[0] = pts[e->unk_AC - 3];
             seg[1] = pts[e->unk_AC - 2];
             n *= 0.5;
-            fn_1_57714(n);
-            fn_1_57A70(2, seg);
+            avline_set_zmode(n);
+            avline_draw_strip_vtx(2, seg);
             seg[0] = pts[e->unk_AC - 2];
             seg[1] = pts[e->unk_AC - 1];
             n *= 0.5;
-            fn_1_57714(n);
-            fn_1_57A70(2, seg);
+            avline_set_zmode(n);
+            avline_draw_strip_vtx(2, seg);
         } else {
-            fn_1_57A70(e->unk_AC, pts);
+            avline_draw_strip_vtx(e->unk_AC, pts);
         }
     } while (--i > 0);
     }
@@ -3545,30 +3545,30 @@ void fn_1_5C058(EffectObject *arg0) {
     } else {
         v42 = arg0->timer;
     }
-    fn_1_57714(v42);
-    fn_1_57720(1, 1, 1, 0);
+    avline_set_zmode(v42);
+    avline_set_blend(1, 1, 1, 0);
     lbl_8006DCA4();
     if (arg0->unk_AC > 4) {
-        fn_1_57A70(arg0->unk_AC - 3, loc_98);
+        avline_draw_strip_vtx(arg0->unk_AC - 3, loc_98);
         loc_48[0] = loc_98[arg0->unk_AC - 4];
         tail3 = &loc_98[-3];
         loc_48[1] = tail3[arg0->unk_AC];
         v42 *= 0.7;
-        fn_1_57714(v42);
-        fn_1_57A70(2, loc_48);
+        avline_set_zmode(v42);
+        avline_draw_strip_vtx(2, loc_48);
         loc_48[0] = tail3[arg0->unk_AC];
         tail2 = &loc_98[-2];
         loc_48[1] = tail2[arg0->unk_AC];
         v42 *= 0.5;
-        fn_1_57714(v42);
-        fn_1_57A70(2, loc_48);
+        avline_set_zmode(v42);
+        avline_draw_strip_vtx(2, loc_48);
         loc_48[0] = tail2[arg0->unk_AC];
         loc_48[1] = loc_98[arg0->unk_AC - 1];
         v42 *= 0.5;
-        fn_1_57714(v42);
-        fn_1_57A70(2, loc_48);
+        avline_set_zmode(v42);
+        avline_draw_strip_vtx(2, loc_48);
     } else {
-        fn_1_57A70(arg0->unk_AC, loc_98);
+        avline_draw_strip_vtx(arg0->unk_AC, loc_98);
     }
 }
 
@@ -4172,9 +4172,9 @@ void fn_1_5DFA4(EffectObject *effect) {
             if ((effect->flags >> 12) & 1) {
                 t *= 2.0f;
             }
-            fn_1_57714(6.0f * t);
-            fn_1_57720(1, 1, 1, 0);
-            fn_1_579A0(&a, bp);
+            avline_set_zmode(6.0f * t);
+            avline_set_blend(1, 1, 1, 0);
+            avline_draw_seg_vtx(&a, bp);
         }
     }
     return;
@@ -4396,11 +4396,11 @@ vout->pos.z=t6+(v43*v50);
 vout->color=loc_20; vout++;
 }
 vout->pos=loc_30; vout->color=loc_20;
-if((s32)((v0->unk_10 <<1)+3)>v0->unk_AC) fn_1_57714(v0->unk_AC);
-else fn_1_57714(((v0->unk_10 <<1)+3));
-fn_1_57720(1,1,1,0);
+if((s32)((v0->unk_10 <<1)+3)>v0->unk_AC) avline_set_zmode(v0->unk_AC);
+else avline_set_zmode(((v0->unk_10 <<1)+3));
+avline_set_blend(1,1,1,0);
 lbl_8006DCA4();
-fn_1_57A70(16,verts);
+avline_draw_strip_vtx(16,verts);
 v52=lbl_1_data_1D628;
 v52*=0x41C64E6D;
 v52+=12345;

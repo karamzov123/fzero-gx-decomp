@@ -1572,19 +1572,19 @@ typedef struct {
 
 
 
-/* fn_1_41328 */
+/* game_b_reloc_table */
 typedef struct RelocData {
     u32 count;
     u32 values[1];
 } RelocData;
 
-/* fn_1_41418 */
+/* game_b_strtable_get */
 typedef struct Fn41418Data {
     u32 count;
     char *strings;
 } Fn41418Data;
 
-/* fn_1_41488 */
+/* game_b_strtable_find */
 typedef struct Fn41488Data {
     u32 count;
     char *strings;
@@ -1663,8 +1663,8 @@ extern void fn_1_15E688(s32 index, u32 value, u8 state, u32 heap);
 extern void fn_1_15E764(s32, u32);
 extern void fn_1_22B10(void *, f32);
 extern void fn_1_22E8C(Racer*,MachineParameterRecord*);
-extern void fn_1_3308(void);
-extern u8 fn_1_3BB0(u32);
+extern void pad_update_connections(void);
+extern u8 pad_get_port_map(u32);
 extern void timer_set_flag_da5(void);
 extern void timer_set_flag_da6(void);
 extern void fn_1_3CF0(u32 heap, u32 count);
@@ -2142,19 +2142,19 @@ u8 fn_1_40ED4(void);
 u32 fn_1_40EE4(void);
 u32 fn_1_40F34(void);
 u8 fn_1_40F44(void);
-void fn_1_40F54(void *arg0);
-void fn_1_40F78(void);
-void fn_1_4100C(void);
-void fn_1_41048(void);
-void fn_1_410A0(void);
-void fn_1_41104(u32 message_index);
-void fn_1_41134(void *unused, char *value);
-void fn_1_411A4(u32 index);
-void fn_1_411D4(u32 index, char *value);
-void fn_1_412A0(u32 index);
-void fn_1_41328(RelocData *data);
-char *fn_1_41418(Fn41418Data *data, u32 index);
-int fn_1_41488(Fn41488Data *data, const char *value);
+void game_b_alloc_state(void *arg0);
+void game_b_init_resources(void);
+void game_b_load_efcmdl(void);
+void game_b_init_effect_archive(void);
+void game_b_free_effect_archive(void);
+void game_b_load_stage_by_index(u32 message_index);
+void game_b_load_stage_named(void *unused, char *value);
+void game_b_load_extra_by_index(u32 index);
+void game_b_load_extra_named(u32 index, char *value);
+void game_b_free_extra(u32 index);
+void game_b_reloc_table(RelocData *data);
+char *game_b_strtable_get(Fn41418Data *data, u32 index);
+int game_b_strtable_find(Fn41488Data *data, const char *value);
 
 struct GameCar {
     u8 pad_0[0x324];
@@ -4444,7 +4444,7 @@ void fn_1_30054(void)
         fn_1_46B44(fn_1_3F7A0, &lbl_1_bss_8B5F4[5]);
     }
 
-    fn_1_411A4(2);
+    game_b_load_extra_by_index(2);
     game_heap_report(__OSCurrHeap);
     t = OSSetCurrentHeap(lbl_1_bss_25CCC);
     fn_1_7ACDC(lbl_1_bss_3C30.unk_6);
@@ -5693,7 +5693,7 @@ void fn_1_331EC(struct Racer *r) {
  if(r->unk_474!=-1 && lbl_1_bss_26B48 && !r->unk_590) {
   if(lbl_1_bss_3C30.unk_0&0x800000) {
    if(!fn_1_F2F34()) {
-    r->unk_590=fn_1_3BB0(r->unk_474);
+    r->unk_590=pad_get_port_map(r->unk_474);
     lbl_1_bss_7EFD8.unk_38[r->unk_4]=r->unk_590;
     lbl_1_bss_7EFD8.unk_3C[r->unk_4]=lbl_1_data_2B60[r->unk_4];
     lbl_1_bss_D70[r->unk_4]=lbl_1_data_2B60[r->unk_4];
@@ -5703,10 +5703,10 @@ void fn_1_331EC(struct Racer *r) {
    }
   } else {
    lbl_1_bss_D70[r->unk_4]=lbl_1_data_2B60[r->unk_4];
-   r->unk_590=fn_1_3BB0(r->unk_474);
+   r->unk_590=pad_get_port_map(r->unk_474);
   }
  } else if(!(lbl_1_bss_3C30.unk_0&0x800) && lbl_1_bss_26B48 && r->unk_474!=-1) {
-  s8 state=fn_1_3BB0(r->unk_474);
+  s8 state=pad_get_port_map(r->unk_474);
   if(state && r->unk_590!=state) {lbl_1_bss_5224=1; r->unk_590=state;}
  }
  controller=r->unk_474; slot=r->unk_6;
@@ -6625,7 +6625,7 @@ void fn_1_36330(void) {
     fn_1_4310(0x2C0);
     fn_1_3CF0(lbl_1_bss_25CA4, 120);
     game_heap_report(__OSCurrHeap);
-    fn_1_41048();
+    game_b_init_effect_archive();
     game_heap_report(__OSCurrHeap);
     if (lbl_1_data_5B7C == 1) {
         lbl_1_bss_26C34 = (GXGetTexBufferSize(320, 224, 1, 0, 0) + 0x1F) & ~0x1F;
@@ -7104,7 +7104,7 @@ void fn_1_37AA8(void)
             fn_1_4324(1);
             debug_print_disable();
             while (lbl_1_bss_7EFD8.unk_C != 0) {
-                fn_1_3308();
+                pad_update_connections();
                 fn_1_435C(lbl_1_bss_25B88);
                 fn_1_407C();
                 lbl_1_bss_7EFD8.unk_C--;
@@ -7222,7 +7222,7 @@ void fn_1_37E98(void) {
         saved = OSSetCurrentHeap(lbl_1_bss_25CCC);
         fn_1_79100();
         OSSetCurrentHeap(saved);
-        fn_1_412A0(2);
+        game_b_free_extra(2);
         fn_1_E35F0();
         fn_1_435C(lbl_1_bss_25CA4);
         fn_1_41A8();
@@ -7252,7 +7252,7 @@ void fn_1_37E98(void) {
             fn_1_46B4(__OSCurrHeap, lbl_1_bss_3C1C, "game.c", VERSION_SELECT(7380, 7393, 7329));
             lbl_1_bss_3C1C = 0;
         }
-        fn_1_410A0();
+        game_b_free_effect_archive();
         OSDestroyHeap(lbl_1_bss_25CCC);
         fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_26C40, "game.c", VERSION_SELECT(7392, 7405, 7341));
         fn_1_D17E8();
@@ -7316,7 +7316,7 @@ void fn_1_382C4(void) {
     fn_1_47E54(0x9A);
     fn_1_47E54(0x9B);
     fn_1_47E54(0xA1);
-    fn_1_41104(1);
+    game_b_load_stage_by_index(1);
     fn_1_3F75C();
     saved = OSSetCurrentHeap(lbl_1_bss_25CCC);
     fn_1_47F74(0x9A);
@@ -7327,7 +7327,7 @@ void fn_1_382C4(void) {
     }
     fn_1_47F74(0xA1);
     fn_1_47F74(fn_1_402A4(lbl_1_bss_3C30.unk_6));
-    fn_1_411A4(1);
+    game_b_load_extra_by_index(1);
     fn_1_12F28C(lbl_1_bss_25CA4, &lbl_1_bss_26C6C, 7, &lbl_1_bss_3C30.unk_6);
     OSSetCurrentHeap(saved);
     fn_1_159478(2, 0, 1);
@@ -7370,7 +7370,7 @@ void fn_1_385A4(void)
     fn_1_1596DC(2);
     saved = OSSetCurrentHeap(lbl_1_bss_25CCC);
     fn_1_12F30C(lbl_1_bss_25CA4, &lbl_1_bss_26C6C);
-    fn_1_412A0(1);
+    game_b_free_extra(1);
     fn_1_48140(0xa1);
     fn_1_48140(fn_1_402A4(lbl_1_bss_3C30.unk_6));
     if (lbl_1_bss_3C30.unk_8 == 1) {
@@ -7475,7 +7475,7 @@ void fn_1_3867C(void) {
     } else {
         fn_1_47F74(0x9D);
     }
-    fn_1_411A4(1);
+    game_b_load_extra_by_index(1);
     OSSetCurrentHeap(saved);
     fn_1_159478(2, 0, 1);
     fn_1_3F75C();
@@ -7637,7 +7637,7 @@ void fn_1_38CF4(void) {
     fn_1_1596DC(2);
     fn_1_48140(0xA1);
     save2 = OSSetCurrentHeap(lbl_1_bss_25CCC);
-    fn_1_412A0(1);
+    game_b_free_extra(1);
     if (single) {
         fn_1_48140(0x9B);
     } else {
@@ -7979,7 +7979,7 @@ void fn_1_3A044(void) {
         v = OSSetCurrentHeap(lbl_1_bss_25CCC);
         fn_1_79100();
         OSSetCurrentHeap(v);
-        fn_1_412A0(2);
+        game_b_free_extra(2);
         fn_1_E35F0();
         fn_1_435C(lbl_1_bss_25B88);
         fn_1_426C(lbl_1_bss_25CB4);
@@ -8227,7 +8227,7 @@ void fn_1_3AEC4(void) {
         }
         enemy_ctrl_set_mode_flag(0);
         game_stage_release();
-        fn_1_412A0(2);
+        game_b_free_extra(2);
         fn_1_E35F0();
         fn_1_435C(lbl_1_bss_25B88);
         fn_1_426C(lbl_1_bss_25CB4);
@@ -8576,7 +8576,7 @@ void fn_1_3C880(void)
         }
         enemy_ctrl_set_mode_flag(0);
         game_stage_release();
-        fn_1_412A0(2);
+        game_b_free_extra(2);
         fn_1_E35F0();
         fn_1_435C(lbl_1_bss_25B88);
         fn_1_426C(lbl_1_bss_25CB4);
@@ -8786,7 +8786,7 @@ void fn_1_3DB9C(void) {
         }
         enemy_ctrl_set_mode_flag(0);
         game_stage_release();
-        fn_1_412A0(2);
+        game_b_free_extra(2);
         fn_1_E35F0();
         fn_1_435C(lbl_1_bss_25B88);
         fn_1_426C(lbl_1_bss_25CB4);

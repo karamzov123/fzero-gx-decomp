@@ -349,8 +349,8 @@ typedef struct Sig_fn_1_41488_Fn41488Data {
 } Sig_fn_1_41488_Fn41488Data;
 
 
-extern int fn_1_41488(Sig_fn_1_41488_Fn41488Data *, const char *);
-extern void fn_1_41328(Sig_fn_1_41328_RelocData *);
+extern int game_b_strtable_find(Sig_fn_1_41488_Fn41488Data *, const char *);
+extern void game_b_reloc_table(Sig_fn_1_41328_RelocData *);
 
 void motasglist_bind_data(MotaList *arg0, u32 arg1) {
     s32 i;
@@ -358,11 +358,11 @@ void motasglist_bind_data(MotaList *arg0, u32 arg1) {
     s32 index;
 
     arg0->unk_04 = arg1;
-    fn_1_41328((Sig_fn_1_41328_RelocData *)arg1);
+    game_b_reloc_table((Sig_fn_1_41328_RelocData *)arg1);
     if (arg0->unk_02 & 4) {
         for (i = 0; i < arg0->unk_10; i++) {
             entry = &arg0->unk_0C[i];
-            index = fn_1_41488((Sig_fn_1_41488_Fn41488Data *)arg1,
+            index = game_b_strtable_find((Sig_fn_1_41488_Fn41488Data *)arg1,
                              (const char *)arg0->unk_14 + entry->unk_1C);
             entry->unk_02 = index;
             if (entry->unk_02 == 65535) {

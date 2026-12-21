@@ -102,8 +102,8 @@ extern void fn_1_3EFF0(void (*)(TitleDemoObj *), u8);
 extern int fn_1_3F038(void);
 extern s32 fn_1_3FC38(void);
 extern void fn_1_3FC68(s32);
-extern void fn_1_4100C(void);
-extern void fn_1_41104(u32);
+extern void game_b_load_efcmdl(void);
+extern void game_b_load_stage_by_index(u32);
 extern void fn_1_46A60(void);
 extern u32 fn_1_4706C(void);
 extern void fn_1_479F0(s32);
@@ -750,8 +750,8 @@ void fn_8_BE4(void) {
             sprintf(name, "vehicle/%s_e.arc.lz", fn_1_7F518(i, tmp, 0));
             fn_1_465D0(name, 1);
         }
-        fn_1_4100C();
-        fn_1_41104(2);
+        game_b_load_efcmdl();
+        game_b_load_stage_by_index(2);
     } else {
         fn_1_4706C();
         fn_1_47E54(1);
@@ -759,7 +759,7 @@ void fn_8_BE4(void) {
         fn_1_465D0("movie/story00.txt", 1);
         fn_1_465D0("movie/story01A.txt", 1);
         fn_1_465D0("vehicle/vehicle_sel.arc.lz", 1);
-        fn_1_41104(1);
+        game_b_load_stage_by_index(1);
         fn_1_47E54(0x9A);
         fn_1_47E54(0x9B);
         fn_1_47E54(0x9D);
@@ -5018,7 +5018,7 @@ void fn_8_1394(void) {
     fn_1_52088();
     if (!lbl_8_bss_4) {
         fn_1_465D0("vehicle/vehicle_sel.arc.lz", 1);
-        fn_1_41104(1);
+        game_b_load_stage_by_index(1);
         fn_1_47E54(0x9A);
         fn_1_47E54(0x9B);
         fn_1_47E54(0x9D);

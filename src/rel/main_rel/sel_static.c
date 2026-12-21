@@ -148,8 +148,8 @@ extern void sound_counter_tick(u8 value, s16 index);
 extern void fn_1_12B664(s16 idx, RaceSelect *obj, MachinePlayerState *slots);
 extern s32 fn_1_12F228(void);
 extern void fn_1_12ECA8(s16, s16, void *, void *, void *);
-extern u8 fn_1_D6698(void);
-extern u8 fn_1_D6690(void);
+extern u8 bg_lig_const_zero_c(void);
+extern u8 bg_lig_const_zero_b(void);
 extern void fn_1_12F17C(void);
 extern void fn_1_80058(s8 arg0, u8 *arg1);
 extern void fn_1_80270(void *arg0, void *arg1);
@@ -166,7 +166,7 @@ extern void fn_1_8F45C(Fn1_8F45C_Object *obj, s32 idx, u32 mask, u32 mask2);
 extern void RobExec(void *context);
 extern void fn_1_12CEA8(s16 arg0, Fn12E0B8_Car *cars, u32 arg2, u32 arg3, s32 arg4);
 extern void fn_1_8F494(void *);
-extern int fn_1_41488(Sig_fn_1_41488_Fn41488Data *, const char *);
+extern int game_b_strtable_find(Sig_fn_1_41488_Fn41488Data *, const char *);
 extern void fn_1_933D8(Fn12E0B8_Car *, void *, u16);
 extern void fn_1_934CC(void *arg0, void *arg1, void *arg2);
 extern u8 lbl_1_bss_8B5CC[32];
@@ -694,7 +694,7 @@ s32 fn_1_12BB18(Fn12E0B8_Car *cars, fn_1_12BB18_Car2 *cars2, RaceSelect *data,
                 st->state = 1;
                 fn_1_12ECA8(i, id, car, car2, st);
                 fn_1_12F150(i, 7, 1);
-                if (fn_1_D6698() || !fn_1_D6690()) {
+                if (bg_lig_const_zero_c() || !bg_lig_const_zero_b()) {
                     sound_se_play(0xA9010100);
                 }
             }
@@ -1301,15 +1301,15 @@ u8 table8[8] = { 0, 0, 0, 1, 0, 0, 0, 2 };
 u8 table3[3] = { 1, 0, 2 };
 u32 cnt;
 if ((u8)index == 1) {
-index = fn_1_41488(car->names->strings, names[0]);
+index = game_b_strtable_find(car->names->strings, names[0]);
 } else {
 do {
 if (mgr->flags & 0x40000000) {
-index = fn_1_41488(car->names->strings, names[table3[lbl_1_data_40BA0[slot] % 3]]);
+index = game_b_strtable_find(car->names->strings, names[table3[lbl_1_data_40BA0[slot] % 3]]);
 cnt = lbl_1_data_40BA0[slot] + 1;
 lbl_1_data_40BA0[slot] = (cnt > 3) ? 0 : cnt;
 } else {
-index = fn_1_41488(car->names->strings, names[table8[lbl_1_data_40BA0[slot] % 8]]);
+index = game_b_strtable_find(car->names->strings, names[table8[lbl_1_data_40BA0[slot] % 8]]);
 cnt = lbl_1_data_40BA0[slot] + 1;
 lbl_1_data_40BA0[slot] = (cnt > 8) ? 0 : cnt;
 }
@@ -1435,7 +1435,7 @@ int fn_1_12E468(struct fn_1_12E468_Arg0 *arg0, void *arg1) {
                 cars->extra[i].unk_18 |= 0x80000000;
             }
         } else {
-            name = fn_1_41488(cars->first->unk_150->unk_24, lbl_1_data_40BB0);
+            name = game_b_strtable_find(cars->first->unk_150->unk_24, lbl_1_data_40BB0);
             fn_1_933D8( (Fn12E0B8_Car *)((Sig_fn_1_933D8_Fn933D8Car *)cars->first), (void *)((Sig_fn_1_933D8_Fn933D8Slot *)&cars->first->unk_148), name);
             for (i=0; i<count_extra(cars->first->unk_88); i++) {
                 fn_1_933D8( (Fn12E0B8_Car *)((Sig_fn_1_933D8_Fn933D8Car *)&cars->extra[i]), (void *)((Sig_fn_1_933D8_Fn933D8Slot *)&cars->extra[i].unk_148), name);

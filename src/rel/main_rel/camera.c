@@ -50,8 +50,8 @@ typedef struct {
     u8 pad_0[0x475];
     s8 active;
 } fn_1_6BC0_2_CameraObject;
-extern void fn_1_BD54(void);
-extern void fn_1_B870(void);
+extern void camera_c_update_orbit_cam(void);
+extern void camera_c_update_free_cam(void);
 extern void fn_8006F038(void *, void *, s16);
 extern void fn_1_A2DF4(s32, u32, s32);
 extern s8 fn_1_86624();
@@ -943,9 +943,9 @@ void camera_update(void) {
     __typeof__(lbl_1_bss_F68) state = camera_get_state_object();
 
     if (((state->unk_0 >> 30) & 1) != 0) {
-        fn_1_BD54();
+        camera_c_update_orbit_cam();
     } else {
-        fn_1_B870();
+        camera_c_update_free_cam();
     }
 }
 

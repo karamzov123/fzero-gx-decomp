@@ -153,7 +153,7 @@ extern void sound_scene_begin(void);
 extern u32 light_calc_buf_size(u16, u16, u16);
 extern void light_init_buf(void *);
 extern void fn_1_5124(u32, u32);
-extern void fn_1_411A4(u32);
+extern void game_b_load_extra_by_index(u32);
 extern void fn_1_48418(int);
 extern void fn_1_479F0(s16);
 extern void fn_1_469BC(void);
@@ -166,7 +166,7 @@ extern void fn_1_46BA0(void *, u32);
 extern u32 fn_1_46ED8(void);
 extern void fn_1_46A8C(u32);
 extern void fn_1_46B44(void *, volatile void *);  /* fzgx-allow: S2 the queued callback writes its argument later (the two handle slots below) */
-extern void fn_1_41104(u32);
+extern void game_b_load_stage_by_index(u32);
 extern void fn_1_47E54(s32);
 extern void fn_1_46BFC(void);
 extern void fn_8006CE1C(f32);
@@ -189,7 +189,7 @@ extern void sound_scene_end(void);
 extern void fn_1_1596DC(int);
 extern void fn_1_47A60(s16);
 extern void fn_1_484CC(s32);
-extern void fn_1_412A0(u32);
+extern void game_b_free_extra(u32);
 
 /* functions of this file used before their definition */
 void fn_10_834(void);
@@ -1057,8 +1057,8 @@ extern int fn_1_F89E4(u8);
 u16 lbl_10_bss_5174E;
 u8 lbl_10_bss_51750;
 u16 lbl_10_bss_51752;
-extern u8 fn_1_D6690(void);
-extern u8 fn_1_D6698(void);
+extern u8 bg_lig_const_zero_b(void);
+extern u8 bg_lig_const_zero_c(void);
 extern s32 fn_1_12F228(void);
 extern u32 fn_1_EB4BC(void);
 extern u8 fn_1_B7C00(void);
@@ -1128,7 +1128,7 @@ extern void fn_1_12B120(u8 *, u32, u32, s32 *, void *, s32 *);
 extern void fn_1_7B084(void *, int);
 extern void fn_1_9A958(int, int);
 extern void fn_1_46EA8(u32);
-extern void fn_1_4100C(void);
+extern void game_b_load_efcmdl(void);
 extern void fn_1_8001C(void);
 s32 lbl_10_bss_51B0C;
 s32 lbl_10_bss_51B10;
@@ -1138,10 +1138,10 @@ extern int fn_1_13FB24(u32);
 extern u32 fn_1_F9FEC(void);
 extern void fn_1_12F128(s16);
 extern fn_10_5E94_u32 fn_1_13FA88(fn_10_5E94_s16);
-extern u8 fn_1_D6740(u8);
-extern u8 fn_1_D66B0(void);
-extern void fn_1_D66F8(u8, s8 *, s8 *);
-extern u8 fn_1_D66B8(u8);
+extern u8 bg_lig_const_one_b(u8);
+extern u8 bg_lig_const_zero_f(void);
+extern void bg_lig_map_index(u8, s8 *, s8 *);
+extern u8 bg_lig_noop_a(u8);
 extern void fn_1_12B5B4(s16, s16);
 extern s16 fn_1_12B3BC(void *, void *, void *, void *, void *, s32 *, s32);
 extern void fn_1_7B184(s32);
@@ -1172,11 +1172,11 @@ extern void name_entry_confirm_default(void);
 extern s32 name_entry_update(void);
 extern void name_entry_finish(void);
 extern void SelChallengerStandbyDisp(void);
-extern u8 fn_1_D6688(void);
+extern u8 bg_lig_const_one_a(void);
 u8 lbl_10_bss_52EFC[0x2700];
 s32 lbl_10_bss_555FC;
-extern u8 fn_1_D66A8(void);
-extern u8 fn_1_D66A0(int);
+extern u8 bg_lig_const_zero_e(void);
+extern u8 bg_lig_const_zero_d(int);
 extern void SelChallengerWaitDisp(void);
 extern u32 SelCautionDisp(void);
 extern void SelCardAllDisp(void);
@@ -1194,8 +1194,8 @@ extern void fn_1_12C5E4(void *);
 extern void fn_1_12A734(s32);
 extern void fn_1_14DBCC(void *);
 extern u32 sound_stream_fade(u32, u32);
-extern int fn_1_D6680(void);
-extern void fn_1_D66F4(void);
+extern int bg_lig_const_zero_a(void);
+extern void bg_lig_noop_b(void);
 u8 lbl_10_bss_55601;
 extern int fn_1_FA070(void);
 extern int fn_1_FA0BC(int);
@@ -1220,7 +1220,7 @@ extern int fn_1_1317B4(void);
 extern int fn_1_B7C5C(void);
 extern void fn_1_131004(void);
 extern void fn_1_451E4(void);
-extern void fn_1_3308(void);
+extern void pad_update_connections(void);
 extern void reset_exec(void);
 extern s32 som_is_thread_running(void);
 extern void fn_8006FDEC(void);
@@ -1298,7 +1298,7 @@ void _prolog(void) {
     lbl_10_bss_49388 = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, lbl_10_data_57C, 0x2AE);
     fn_1_3CF0((struct fn_1_3CF0_Mgr *)lbl_10_bss_49388, 0x80);
     fn_1_5124(lbl_10_bss_49384, lbl_10_bss_49388);
-    fn_1_411A4(1);
+    game_b_load_extra_by_index(1);
     if (state->flags & 0x40000000) {
         fn_1_48418(2);
         fn_1_479F0(lbl_1_bss_960);
@@ -1335,8 +1335,8 @@ void _prolog(void) {
         fn_1_465D0("vehicle/vehicle_sel.arc.lz", 2);
         fn_1_46B44(fn_10_C654, lbl_1_bss_8B5F4);
         if (!(state->flags & 0x20)) {
-            fn_1_41104(1);
-            fn_1_41104(6);
+            game_b_load_stage_by_index(1);
+            game_b_load_stage_by_index(6);
             fn_1_47E54(0x9A);
             fn_1_47E54(0x9B);
             fn_1_47E54(0xBA);
@@ -1574,7 +1574,7 @@ void _epilog(void) {
         fn_1_48140(0x95);
         fn_1_484CC(2);
     }
-    fn_1_412A0(1);
+    game_b_free_extra(1);
     if (lbl_1_bss_968 == 2) {
         fn_10_D2C();
     }
@@ -2237,7 +2237,7 @@ void fn_10_21EC(void) {
                             lbl_1_bss_8B3A0.courses->unk_1A = 1;
                         }
                         fn_1_12F1E8(0);
-                        if (fn_1_D6698() != 0 || fn_1_D6690() == 0) {
+                        if (bg_lig_const_zero_c() != 0 || bg_lig_const_zero_b() == 0) {
                             if (lbl_10_bss_51752 == 1) {
                                 fn_1_7B2E8(lbl_1_bss_8B3A0.unk_90);
                                 lbl_10_bss_5174E = 180;
@@ -2324,7 +2324,7 @@ void fn_10_21EC(void) {
                 }
                 if (count > 0) {
                     fn_1_12F1E8(0);
-                    if (fn_1_D6698() != 0 || fn_1_D6690() == 0) {
+                    if (bg_lig_const_zero_c() != 0 || bg_lig_const_zero_b() == 0) {
                         if (lbl_10_bss_51752 == 1) {
                             fn_1_7B2E8(lbl_1_bss_8B3A0.unk_90);
                             lbl_10_bss_5174E = 180;
@@ -3562,8 +3562,8 @@ void fn_10_5230(void) {
         /* fzgx-allow: S2 retail reads unk_4 again off a fresh base after the call */
         lbl_1_bss_8B5F4[2] = lbl_1_bss_8B5F4[1];
         fn_1_46EA8(1);
-        fn_1_4100C();
-        fn_1_41104(2);
+        game_b_load_efcmdl();
+        game_b_load_stage_by_index(2);
         fn_1_47E54(0xBA);
         fn_1_47E54(0xBB);
         fn_1_8001C();
@@ -3578,8 +3578,8 @@ void fn_10_5230(void) {
         fn_1_46B44(fn_10_C654, &lbl_1_bss_8B5F4[1]);
         /* fzgx-allow: S2 retail reads unk_4 again off a fresh base after the call */
         lbl_1_bss_8B5F4[2] = lbl_1_bss_8B5F4[1];
-        fn_1_4100C();
-        fn_1_41104(2);
+        game_b_load_efcmdl();
+        game_b_load_stage_by_index(2);
         fn_1_47E54(0xBB);
         fn_1_46B44(fn_10_C654, &lbl_1_bss_8B5F4[3]);
     }
@@ -3990,24 +3990,24 @@ void fn_10_6518(void) {
         sound_se_play(0xA9120500);
     }
     gs = &lbl_1_bss_8B3A0;
-    if ((gs->flags & 0x40000000) && !fn_1_D6698()) {
+    if ((gs->flags & 0x40000000) && !bg_lig_const_zero_c()) {
         for (j = 0; j < 4; j++) {
-            if (!fn_1_D6740(j)) {
+            if (!bg_lig_const_one_b(j)) {
                 continue;
             }
-            if (j == fn_1_D66B0()) {
+            if (j == bg_lig_const_zero_f()) {
                 continue;
             }
-            fn_1_D66F8(j, &level, &slot);
+            bg_lig_map_index(j, &level, &slot);
             if (slot < 0 || slot > 3) {
                 slot = CLAMP(slot, 0, 3);
             }
             if (level >= 41) {
-                level = fn_1_36AD0()[fn_1_D66B8(j)].entrant.car;
+                level = fn_1_36AD0()[bg_lig_noop_a(j)].entrant.car;
                 if (level == 49) {
-                    fn_1_12B4EC(fn_1_D66B8(j), slot);
+                    fn_1_12B4EC(bg_lig_noop_a(j), slot);
                 } else if (level > 40) {
-                    fn_1_12B5B4(fn_1_D66B8(j), slot);
+                    fn_1_12B5B4(bg_lig_noop_a(j), slot);
                 }
             }
         }
@@ -4844,7 +4844,7 @@ void fn_10_8600(void) {
             lbl_10_bss_14 = (-1);
             lbl_1_bss_96A = value;
         } else {
-            result = fn_1_D6688();
+            result = bg_lig_const_one_a();
             if (result != 0 || lbl_10_bss_55600 < 0xb4) {
                 if (lbl_10_bss_55600 != 0) {
                     lbl_10_bss_55600--;
@@ -4881,8 +4881,8 @@ u8 fn_10_8780(void) {
     if (lbl_10_bss_55601 == 0) {
         return 0;
     }
-    if (fn_1_D66A8() == 0) {
-        if (fn_1_D66A0(0x10) == 0) {
+    if (bg_lig_const_zero_e() == 0) {
+        if (bg_lig_const_zero_d(0x10) == 0) {
             /* Retail converges both failure paths here. */
             goto fail;
         }
@@ -4965,7 +4965,7 @@ void fn_10_8930(void) {
         if (lbl_10_bss_14 != 21) {
             lbl_1_bss_6EAB4 |= 0x24;
         }
-    } else if (fn_1_12F228() != 0 && fn_1_D66A0(13) == 0 && fn_1_D66A0(15) == 0) {
+    } else if (fn_1_12F228() != 0 && bg_lig_const_zero_d(13) == 0 && bg_lig_const_zero_d(15) == 0) {
         lbl_1_bss_8B3A0.flags |= 0x4000000;
     }
 }
@@ -5514,8 +5514,8 @@ void fn_10_9788(RaceSelect *menu) {
         sound_stream_fade(44, 60);
         break;
     case 9:
-        if (((lbl_1_bss_9F8[lbl_1_bss_8B3A0.port].held.analog >> 8) & 1) || !(u8)fn_1_D6680()) {
-            fn_1_D66F4();
+        if (((lbl_1_bss_9F8[lbl_1_bss_8B3A0.port].held.analog >> 8) & 1) || !(u8)bg_lig_const_zero_a()) {
+            bg_lig_noop_b();
             lbl_10_bss_14 = (15);
         } else {
             lbl_10_bss_14 = (21);
@@ -6358,12 +6358,12 @@ s16 fn_10_B2C8(RaceSelect *arg0) {
                 }
             } else {
                 stage = fn_1_12EF24(lbl_1_bss_8B3A0.group, 0);
-                fn_1_4100C();
+                game_b_load_efcmdl();
                 fn_1_47E54(0xBB);
                 fn_1_47E54(0x9A);
                 fn_1_47E54(0x9B);
                 fn_1_47E54(0xA1);
-                fn_1_41104(1);
+                game_b_load_stage_by_index(1);
                 sprintf(tpl, "stage/selst%02d.tpl.lz", stage);
                 sprintf(gma, "stage/selst%02d.gma.lz", stage);
                 fn_1_465D0( tpl, 1);
@@ -6713,7 +6713,7 @@ void fn_10_C594(void) {
     goto check;
 body:
     fn_1_451E4();
-    fn_1_3308();
+    pad_update_connections();
     reset_exec();
     VIWaitForRetrace();
 check:

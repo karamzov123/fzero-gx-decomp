@@ -2956,9 +2956,9 @@ extern u32 fn_1_12AAC8(char *);
 extern void fn_1_12AB38(void *);
 extern void fn_1_12ABB4(void *);
 extern u32 fn_1_12AC00(unsigned char *value);
-extern void fn_1_41328(void *arg0);
-extern s32 fn_1_41418(void *resource, u16 id);
-extern s32 fn_1_41488(void *arg0, void *arg1);
+extern void game_b_reloc_table(void *arg0);
+extern s32 game_b_strtable_get(void *resource, u16 id);
+extern s32 game_b_strtable_find(void *arg0, void *arg1);
 extern struct Fn1967A8Resource *motasglist_eval_node(void *arg0);
 extern void motasglist_apply_track(void *arg0);
 extern struct Fn197174Entry *motasglist_get_track_item(struct Fn197174Owner *owner, void *arg1, s32 index);
@@ -2991,7 +2991,7 @@ extern void get_perspective(f32 *, s32, s32, f32 *);
 extern void fn_1_A8DD4(const char *format, ...);
 extern void fn_1_A8EB0(int, int);
 extern void fn_1_A8F40(u8 arg0);
-extern void fn_1_B81C(Vec3 *, Vec3 *, s32);
+extern void camera_c_set_view(Vec3 *, Vec3 *, s32);
 extern void fn_80007AB4(u8 *arg0);
 extern void fn_80009CAC(void *, u32);
 extern u32 fn_80009FB4(void *);
@@ -4750,8 +4750,8 @@ void RobExec(void *context) {
     }
     for (i = 0; i < 20; i++) {
         if (car->unk_208[i].unk_8 != NULL && car->unk_208[i].unk_C != NULL
-            && ((char *)strstr((void *)(((char *)fn_1_41418((void *)car->unk_208[i].unk_C, car->unk_208[i].unk_0))),
-                           (void *)(((char *)fn_1_41418((void *)car->unk_148.unk_C, car->unk_148.unk_0))))) != NULL) {
+            && ((char *)strstr((void *)(((char *)game_b_strtable_get((void *)car->unk_208[i].unk_C, car->unk_208[i].unk_0))),
+                           (void *)(((char *)game_b_strtable_get((void *)car->unk_148.unk_C, car->unk_148.unk_0))))) != NULL) {
             match[i] = 1;
         } else {
             match[i] = 0;
@@ -4785,7 +4785,7 @@ void RobExec(void *context) {
         fn_1_8F62C_part(car, &car->unk_188, 0);
     }
     if (car->unk_1A8.unk_8 != NULL && car->unk_1A8.unk_C != NULL) {
-        if (strcmp((void *)(((char *)fn_1_41418((void *)car->unk_1A8.unk_C, car->unk_1A8.unk_0))), (void *)((char *)"FACE_LAUGH")) == 0) {
+        if (strcmp((void *)(((char *)game_b_strtable_get((void *)car->unk_1A8.unk_C, car->unk_1A8.unk_0))), (void *)((char *)"FACE_LAUGH")) == 0) {
             Fn8F62CModel *model = car->unk_1A8.unk_8;
 
             if (model->unk_4C >= model->unk_50 - 1.0f) {
@@ -4882,7 +4882,7 @@ void fn_1_8FE74(Fn8FE74Obj *arg0, Fn8FE74Entry *arg1, s32 arg2) {
     fn_1_A8F40(0xF3);
     fn_1_A8DD4("[%5.1f/%5.1f]", arg1->unk_8->unk_4C, arg1->unk_8->unk_50);
     fn_1_A8F40(0xFF);
-    fn_1_A8DD4("%s \n", fn_1_41418( (Sig_fn_1_41418_Fn41418Data *)(arg1->unk_C), arg1->unk_0));
+    fn_1_A8DD4("%s \n", game_b_strtable_get( (Sig_fn_1_41418_Fn41418Data *)(arg1->unk_C), arg1->unk_0));
 }
 /* fzgx:end fn_1_8FE74 */
 
@@ -5540,7 +5540,7 @@ void fn_1_913FC(Fn9012CCar *car) {
         if (i == lbl_1_data_27920->unk_1) {
             fn_1_A8F40(0xF3);
         }
-        fn_1_A8DD4("[%s]\n", fn_1_41418(car->unk_148[0].unk_C, lbl_1_data_27920->unk_2[i]));
+        fn_1_A8DD4("[%s]\n", game_b_strtable_get(car->unk_148[0].unk_C, lbl_1_data_27920->unk_2[i]));
         fn_1_A8F40(0xFF);
         fn_1_A8DD4(lbl_1_bss_6E960 == i * 2 + 7 ? ">" : " ");
         fn_1_A8DD4("   \037 %4.1lf\n", lbl_1_data_27920->unk_18[i]);
@@ -5574,7 +5574,7 @@ void fn_1_913FC(Fn9012CCar *car) {
     if ((car->unk_148[0].unk_C->unk_0 & 0x7FFFFFFF) != lbl_1_data_27920->unk_2[lbl_1_data_27920->unk_0]) {
         if (lbl_801A66A0 % 60 > 20) {
             fn_1_A8DD4("[%s]\n",
-                       fn_1_41418(car->unk_148[0].unk_C, lbl_1_data_27920->unk_2[lbl_1_data_27920->unk_0]));
+                       game_b_strtable_get(car->unk_148[0].unk_C, lbl_1_data_27920->unk_2[lbl_1_data_27920->unk_0]));
         }
         keep = 0;
     } else {
@@ -5734,14 +5734,14 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
         for (j = 0; j < 20; j++) {
             if (car->unk_208[j].unk_8 != NULL && car->unk_208[j].unk_C != NULL && slot_part != 0) {
                 if (strcmp(part->unk_4, lbl_1_data_23190) == 0) {
-                    sprintf(buf, "%s_TUE", ((char *)fn_1_41418((void *)car->unk_148[0].unk_C, car->unk_148[0].unk_0)));
+                    sprintf(buf, "%s_TUE", ((char *)game_b_strtable_get((void *)car->unk_148[0].unk_C, car->unk_148[0].unk_0)));
                 } else {
-                    sprintf(buf, "%s%s", ((char *)fn_1_41418((void *)car->unk_148[0].unk_C, car->unk_148[0].unk_0)), part->unk_4);
+                    sprintf(buf, "%s%s", ((char *)game_b_strtable_get((void *)car->unk_148[0].unk_C, car->unk_148[0].unk_0)), part->unk_4);
                 }
-                if (strcmp(((char *)fn_1_41418((void *)car->unk_208[j].unk_C, car->unk_208[j].unk_0)), buf) == 0) {
+                if (strcmp(((char *)game_b_strtable_get((void *)car->unk_208[j].unk_C, car->unk_208[j].unk_0)), buf) == 0) {
                     found = 1;
                 }
-                if (strncmp(((char *)fn_1_41418((void *)car->unk_148[0].unk_C, car->unk_148[0].unk_0)), "INT_", 4) == 0 &&
+                if (strncmp(((char *)game_b_strtable_get((void *)car->unk_148[0].unk_C, car->unk_148[0].unk_0)), "INT_", 4) == 0 &&
                     ((char *)strstr((void *)part->unk_4, (void *)lbl_1_data_24318)) != NULL) {
                     found = 1;
                 }
@@ -5785,7 +5785,7 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
         mathutil_mtxA_rotate_y(182.04445f * part->unk_10);
         mathutil_mtxA_rotate_x(182.04445f * part->unk_C);
         if (((char *)strstr((void *)part->unk_4, (void *)lbl_1_data_272E4)) != NULL &&
-            ((char *)strstr((void *)(((char *)fn_1_41418((void *)car->unk_148[0].unk_C, car->unk_148[0].unk_0))), (void *)("INT_"))) != NULL) {
+            ((char *)strstr((void *)(((char *)game_b_strtable_get((void *)car->unk_148[0].unk_C, car->unk_148[0].unk_0))), (void *)("INT_"))) != NULL) {
             fn_80077A20(node, 0);
             lbl_8006DFC4(car->unk_148[0].unk_8->unk_8 + 0x214);
             lbl_8006E0B4(0.2025f, 0.065f, 0.085f);
@@ -5802,13 +5802,13 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
                 model = car->unk_148[1].unk_8;
             } else if (slot_part != 0) {
                 if (strcmp(part->unk_4, lbl_1_data_23190) == 0) {
-                    sprintf(buf3, "%s_TUE", ((char *)fn_1_41418((void *)car->unk_148[0].unk_C, car->unk_148[0].unk_0)));
+                    sprintf(buf3, "%s_TUE", ((char *)game_b_strtable_get((void *)car->unk_148[0].unk_C, car->unk_148[0].unk_0)));
                 } else {
-                    sprintf(buf3, "%s%s", ((char *)fn_1_41418((void *)car->unk_148[0].unk_C, car->unk_148[0].unk_0)), part->unk_4);
+                    sprintf(buf3, "%s%s", ((char *)game_b_strtable_get((void *)car->unk_148[0].unk_C, car->unk_148[0].unk_0)), part->unk_4);
                 }
                 for (j = 0; j < 20; j++) {
                     if (car->unk_208[j].unk_8 != NULL && car->unk_208[j].unk_C != NULL &&
-                        strcmp(((char *)fn_1_41418((void *)car->unk_208[j].unk_C, car->unk_208[j].unk_0)), buf3) == 0) {
+                        strcmp(((char *)game_b_strtable_get((void *)car->unk_208[j].unk_C, car->unk_208[j].unk_0)), buf3) == 0) {
                         model = car->unk_208[j].unk_8;
                         break;
                     }
@@ -5871,7 +5871,7 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
     }
     if (car->unk_88 == 16 && (car->unk_8C == 0 || car->unk_8C == 1)) {
         flag = 1;
-        if (strncmp(((char *)fn_1_41418((void *)car->unk_148[0].unk_C, car->unk_148[0].unk_0)), "INT_14", 6) == 0) {
+        if (strncmp(((char *)game_b_strtable_get((void *)car->unk_148[0].unk_C, car->unk_148[0].unk_0)), "INT_14", 6) == 0) {
             n = car->unk_148[0].unk_8->unk_4C;
             if (n >= 0 && n < 72) {
                 node2 = ((AvModel *)fn_80071268(car->unk_E4[car->unk_8C], (void *)("GUSTER_HELMET")));
@@ -5910,7 +5910,7 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
         }
     }
     if (car->unk_88 == 35 && car->unk_8C == 0 &&
-        strncmp(((char *)fn_1_41418((void *)car->unk_148[0].unk_C, car->unk_148[0].unk_0)), "INT_15", 6) == 0) {
+        strncmp(((char *)game_b_strtable_get((void *)car->unk_148[0].unk_C, car->unk_148[0].unk_0)), "INT_15", 6) == 0) {
         n = car->unk_148[0].unk_8->unk_4C;
         node2 = ((AvModel *)fn_80071268(car->unk_E4[car->unk_8C], (void *)("GOROH_FIGURE")));
         if (node2 != NULL && n >= 86 && n <= 357) {
@@ -5981,7 +5981,7 @@ void fn_1_933D8(CarObject *arg0, EventObject *arg1, s32 arg2) {
         node = (EventNode *)arg0->field_1c;
         fn_1_95158((void *)arg0);
         if (node != 0) {
-            value = fn_1_97174((void *)node, (void *)0, ((void *)fn_1_41418((void *)arg1->field_8->field_24, arg2)));
+            value = fn_1_97174((void *)node, (void *)0, ((void *)game_b_strtable_get((void *)arg1->field_8->field_24, arg2)));
             if (value < 0) {
                 value = 0;
             }
@@ -5993,7 +5993,7 @@ void fn_1_933D8(CarObject *arg0, EventObject *arg1, s32 arg2) {
             }
             target->field_A = (u16)value;
         }
-        fn_1_93734((void *)arg0, (void *)(((void *)fn_1_41418((void *)arg1->field_c, arg2))));
+        fn_1_93734((void *)arg0, (void *)(((void *)game_b_strtable_get((void *)arg1->field_c, arg2))));
     }
     fn_1_4270C(arg1->field_8, 0, arg2);
     *(u16 *)arg1 = (u16)arg2;
@@ -6007,7 +6007,7 @@ void fn_1_934CC(CarObject *arg0, EventObject *arg1, char *name) {
     s32 result;
     EventNodeTarget *target;
 
-    result = fn_1_41488(arg1->field_8->field_24, name);
+    result = game_b_strtable_find(arg1->field_8->field_24, name);
     if (result + 0x10000u == 0xffff) {
         result = 0;
     }
@@ -6015,7 +6015,7 @@ void fn_1_934CC(CarObject *arg0, EventObject *arg1, char *name) {
         node = (EventNode *)arg0->field_1c;
         fn_1_95158( (struct Fn195158Car *)(CarObject *)(arg0));
         if (node != 0) {
-            value = fn_1_97174((void *)node, (void *)0, (void *)fn_1_41418(arg1->field_8->field_24, result & 0xffff));
+            value = fn_1_97174((void *)node, (void *)0, (void *)game_b_strtable_get(arg1->field_8->field_24, result & 0xffff));
             if (value < 0) {
                 value = 0;
             }
@@ -6027,7 +6027,7 @@ void fn_1_934CC(CarObject *arg0, EventObject *arg1, char *name) {
             }
             target->field_A = (u16)value;
         }
-        fn_1_93734( (void *)((u32)(CarObject *)(arg0)), (void *)((fn_1_41418(arg1->field_c, result & 0xffff))));
+        fn_1_93734( (void *)((u32)(CarObject *)(arg0)), (void *)((game_b_strtable_get(arg1->field_c, result & 0xffff))));
     }
     fn_1_4270C(arg1->field_8, 0, result & 0xffff);
     *(u16 *)arg1 = (u16)result;
@@ -6045,7 +6045,7 @@ void fn_1_935E4(Fn935E4Car *arg0, void *arg1, void *arg2, f32 arg3) {
     Fn935E4Slot *slot;
     s32 value;
 
-    id = fn_1_41488(((Fn935E4Obj *)arg1)->field_8->field_24, arg2);
+    id = game_b_strtable_find(((Fn935E4Obj *)arg1)->field_8->field_24, arg2);
     if (id + 0x10000 == 0xffff) {
         id = 0;
     }
@@ -6055,7 +6055,7 @@ void fn_1_935E4(Fn935E4Car *arg0, void *arg1, void *arg2, f32 arg3) {
         node = arg0->field_1c;
         if (node != 0) {
             value = fn_1_97174( (void *)((EventNode *)(Fn935E4Node *)(node)), (void *)0,
-                (void *)fn_1_41418(((Fn935E4Obj *)arg1)->field_8->field_24, id));
+                (void *)game_b_strtable_get(((Fn935E4Obj *)arg1)->field_8->field_24, id));
             if (value < 0) {
                 value = 0;
             }
@@ -6073,7 +6073,7 @@ void fn_1_935E4(Fn935E4Car *arg0, void *arg1, void *arg2, f32 arg3) {
 
         fn_1_943F8(
             (void *)arg0,
-            (void *)fn_1_41418(((Fn935E4Obj *)arg1)->field_c, id), arg3);
+            (void *)game_b_strtable_get(((Fn935E4Obj *)arg1)->field_c, id), arg3);
     }
 
     if (arg3 > 50.0f) {
@@ -6107,7 +6107,7 @@ static inline char *lookup(PartEntry *tbl, u32 n, u32 kind, u32 idx) {
             EventNode *node = car->node; s32 value; EventNodeTarget *target; \
             fn_1_95158((void *)car); \
             if (node != 0) { \
-                value = fn_1_97174((void *)node, (void *)0, ((void *)fn_1_41418((void *)((S)->data->field_24), (ID) & 0xffff))); \
+                value = fn_1_97174((void *)node, (void *)0, ((void *)game_b_strtable_get((void *)((S)->data->field_24), (ID) & 0xffff))); \
                 if (value < 0) { \
                     value = 0; \
                 } \
@@ -6119,7 +6119,7 @@ static inline char *lookup(PartEntry *tbl, u32 n, u32 kind, u32 idx) {
                 } \
                 target->field_A = (u16)value; \
             } \
-            fn_1_93734((void *)car, (void *)(((void *)fn_1_41418((void *)((S)->strs), (ID) & 0xffff)))); \
+            fn_1_93734((void *)car, (void *)(((void *)game_b_strtable_get((void *)((S)->strs), (ID) & 0xffff)))); \
         } \
         fn_1_4270C((S)->data, 0, (ID) & 0xffff); \
         (S)->id = ID; \
@@ -6140,12 +6140,12 @@ void fn_1_93734(CarObject_93734 *car, void *name) {
     sa = &car->slots[2];
     if (sa->data != 0 && sa->strs != 0) {
         sprintf(buf, "%s_TE_RM", name);
-        id = ((int)fn_1_41488((void *)sa->data->field_24, (void *)buf));
+        id = ((int)game_b_strtable_find((void *)sa->data->field_24, (void *)buf));
         if (id != -1) {
             APPLY(sa, id, 1);
         } else {
             strcpy(buf, "TE_RM");
-            id = ((int)fn_1_41488((void *)sa->data->field_24, (void *)buf));
+            id = ((int)game_b_strtable_find((void *)sa->data->field_24, (void *)buf));
             if (id == -1) {
                 APPLY(sa, 0, 0);
             } else {
@@ -6157,12 +6157,12 @@ void fn_1_93734(CarObject_93734 *car, void *name) {
     sb = &car->slots[1];
     if (sb->data != 0 && sb->strs != 0) {
         sprintf(buf, "%s_TE_R", name);
-        id = ((int)fn_1_41488((void *)sb->data->field_24, (void *)buf));
+        id = ((int)game_b_strtable_find((void *)sb->data->field_24, (void *)buf));
         if (id != -1) {
             APPLY(sb, id, 1);
         } else {
             strcpy(buf, "TE_R");
-            id = ((int)fn_1_41488((void *)sb->data->field_24, (void *)buf));
+            id = ((int)game_b_strtable_find((void *)sb->data->field_24, (void *)buf));
             if (id == -1) {
                 id = 0;
             }
@@ -6174,11 +6174,11 @@ void fn_1_93734(CarObject_93734 *car, void *name) {
     if (sc->data != 0 && sc->strs != 0) {
         sprintf(buf, "%s_FACE", name);
         if (((char *)strstr((void *)name, (void *)"INT")) != 0 && car->driver_id != 0x2c) {
-            if ((u32)((int)fn_1_41488((void *)sc->data->field_24, (void *)buf)) == -1) {
+            if ((u32)((int)game_b_strtable_find((void *)sc->data->field_24, (void *)buf)) == -1) {
                 sprintf(buf, "INT_FACE_TEST", lbl_1_data_26D50);
             }
         }
-        id = ((int)fn_1_41488((void *)sc->data->field_24, (void *)buf));
+        id = ((int)game_b_strtable_find((void *)sc->data->field_24, (void *)buf));
         if (id != -1) {
             APPLY(sc, id, 1);
         } else {
@@ -6189,7 +6189,7 @@ void fn_1_93734(CarObject_93734 *car, void *name) {
     sd = &car->slots[4];
     if (sd->data != 0 && sd->strs != 0) {
         sprintf(buf, "%s_LIP", name);
-        id = ((int)fn_1_41488((void *)sd->data->field_24, (void *)buf));
+        id = ((int)game_b_strtable_find((void *)sd->data->field_24, (void *)buf));
         if (id != -1) {
             APPLY(sd, id, 1);
         } else {
@@ -6200,7 +6200,7 @@ void fn_1_93734(CarObject_93734 *car, void *name) {
     se = &car->slots[5];
     if (se->data != 0 && se->strs != 0) {
         sprintf(buf, "%s_EYE", name);
-        id = ((int)fn_1_41488((void *)se->data->field_24, (void *)buf));
+        id = ((int)game_b_strtable_find((void *)se->data->field_24, (void *)buf));
         if (id != -1) {
             APPLY(se, id, 1);
         } else {
@@ -6214,7 +6214,7 @@ void fn_1_93734(CarObject_93734 *car, void *name) {
             strcpy((char *)buf2, lookup(lbl_1_data_274D4, lbl_1_data_277EC, car->driver_id, i));
             if (buf2[0] != 0) {
                 sprintf(buf, "%s_%s", name, buf2);
-                id = ((int)fn_1_41488((void *)slot->data->field_24, (void *)buf));
+                id = ((int)game_b_strtable_find((void *)slot->data->field_24, (void *)buf));
                 if (id != -1) {
                     APPLY(slot, id, 1);
                 } else {
@@ -6236,7 +6236,7 @@ void fn_1_93734(CarObject_93734 *car, void *name) {
             EventNode *node = car->node; s32 value; EventNodeTarget *target; \
             fn_1_95158((void *)car); \
             if (node != 0) { \
-                value = fn_1_97174((void *)node, (void *)0, ((void *)fn_1_41418((void *)((S)->data->field_24), (ID) & 0xffff))); \
+                value = fn_1_97174((void *)node, (void *)0, ((void *)game_b_strtable_get((void *)((S)->data->field_24), (ID) & 0xffff))); \
                 if (value < 0) { \
                     value = 0; \
                 } \
@@ -6248,7 +6248,7 @@ void fn_1_93734(CarObject_93734 *car, void *name) {
                 } \
                 target->field_A = (u16)value; \
             } \
-            fn_1_93734((void *)car, (void *)(((void *)fn_1_41418((void *)((S)->strs), (ID) & 0xffff)))); \
+            fn_1_93734((void *)car, (void *)(((void *)game_b_strtable_get((void *)((S)->strs), (ID) & 0xffff)))); \
         } \
         fn_1_4270C((S)->data, 0, (ID) & 0xffff); \
         (S)->id = ID; \
@@ -6260,7 +6260,7 @@ void fn_1_93734(CarObject_93734 *car, void *name) {
         if (S == &car->slots[0]) { \
             EventNode *node = car->node; s32 value; EventNodeTarget *target; \
             if (node != 0) { \
-                value = fn_1_97174((void *)node, (void *)0, ((void *)fn_1_41418((void *)((S)->data->field_24), (ID) & 0xffff))); \
+                value = fn_1_97174((void *)node, (void *)0, ((void *)game_b_strtable_get((void *)((S)->data->field_24), (ID) & 0xffff))); \
                 if (value < 0) { \
                     value = 0; \
                 } \
@@ -6272,7 +6272,7 @@ void fn_1_93734(CarObject_93734 *car, void *name) {
                 } \
                 target->field_A = (u16)value; \
             } \
-            fn_1_943F8((void *)car, (void *)(((void *)fn_1_41418((void *)((S)->strs), (ID) & 0xffff))), blend); \
+            fn_1_943F8((void *)car, (void *)(((void *)game_b_strtable_get((void *)((S)->strs), (ID) & 0xffff))), blend); \
         } \
         if (blend > 50.0f) flags |= 0xc0; else flags |= 0x60; \
         fn_1_42AD0((S)->data, 0, ID, blend, flags); \
@@ -6295,13 +6295,13 @@ void fn_1_943F8(CarObject_93734 *car, void *name, f32 blend) {
     sa = &car->slots[2];
     if (sa->data != 0 && sa->strs != 0) {
         sprintf(buf, "%s_TE_RM", name);
-        id = ((int)fn_1_41488((void *)sa->data->field_24, (void *)buf));
+        id = ((int)game_b_strtable_find((void *)sa->data->field_24, (void *)buf));
         if (id != -1) {
             APPLYF(sa, id, 1);
         } else {
             u32 fallback;
             strcpy(buf, "TE_RM");
-            fallback = ((int)fn_1_41488((void *)sa->data->field_24, (void *)buf));
+            fallback = ((int)game_b_strtable_find((void *)sa->data->field_24, (void *)buf));
             if (fallback == -1) fallback = 0;
             APPLYF(sa, fallback, 0);
         }
@@ -6310,13 +6310,13 @@ void fn_1_943F8(CarObject_93734 *car, void *name, f32 blend) {
     sb = &car->slots[1];
     if (sb->data != 0 && sb->strs != 0) {
         sprintf(buf, "%s_TE_R", name);
-        id = ((int)fn_1_41488((void *)sb->data->field_24, (void *)buf));
+        id = ((int)game_b_strtable_find((void *)sb->data->field_24, (void *)buf));
         if (id != -1) {
             APPLYF(sb, id, 1);
         } else {
             u32 fallback;
             strcpy(buf, "TE_R");
-            fallback = ((int)fn_1_41488((void *)sb->data->field_24, (void *)buf));
+            fallback = ((int)game_b_strtable_find((void *)sb->data->field_24, (void *)buf));
             if (fallback == -1) {
                 fallback = 0;
             }
@@ -6328,11 +6328,11 @@ void fn_1_943F8(CarObject_93734 *car, void *name, f32 blend) {
     if (sc->data != 0 && sc->strs != 0) {
         sprintf(buf, "%s_FACE", name);
         if (((char *)strstr((void *)name, (void *)"INT")) != 0 && car->driver_id != 0x2c) {
-            if ((u32)((int)fn_1_41488((void *)sc->data->field_24, (void *)buf)) == -1) {
+            if ((u32)((int)game_b_strtable_find((void *)sc->data->field_24, (void *)buf)) == -1) {
                 sprintf(buf, "INT_FACE_TEST", lbl_1_data_26D50);
             }
         }
-        id = ((int)fn_1_41488((void *)sc->data->field_24, (void *)buf));
+        id = ((int)game_b_strtable_find((void *)sc->data->field_24, (void *)buf));
         if (id != -1) {
             APPLY(sc, id, 1);
         } else {
@@ -6343,7 +6343,7 @@ void fn_1_943F8(CarObject_93734 *car, void *name, f32 blend) {
     sd = &car->slots[4];
     if (sd->data != 0 && sd->strs != 0) {
         sprintf(buf, "%s_LIP", name);
-        id = ((int)fn_1_41488((void *)sd->data->field_24, (void *)buf));
+        id = ((int)game_b_strtable_find((void *)sd->data->field_24, (void *)buf));
         if (id != -1) {
             APPLY(sd, id, 1);
         } else {
@@ -6354,7 +6354,7 @@ void fn_1_943F8(CarObject_93734 *car, void *name, f32 blend) {
     se = &car->slots[5];
     if (se->data != 0 && se->strs != 0) {
         sprintf(buf, "%s_EYE", name);
-        id = ((int)fn_1_41488((void *)se->data->field_24, (void *)buf));
+        id = ((int)game_b_strtable_find((void *)se->data->field_24, (void *)buf));
         if (id != -1) {
             APPLY(se, id, 1);
         } else {
@@ -6368,7 +6368,7 @@ void fn_1_943F8(CarObject_93734 *car, void *name, f32 blend) {
             strcpy((char *)buf2, lookup(lbl_1_data_274D4, lbl_1_data_277EC, car->driver_id, i));
             if (buf2[0] != 0) {
                 sprintf(buf, "%s_%s", name, buf2);
-                id = ((int)fn_1_41488((void *)slot->data->field_24, (void *)buf));
+                id = ((int)game_b_strtable_find((void *)slot->data->field_24, (void *)buf));
                 if (id != -1) {
                     APPLY(slot, id, 1);
                 } else {
@@ -6387,7 +6387,7 @@ s32 fn_1_950E8(struct Fn1950E8Data *data) {
     if (data == 0) {
         return 0;
     }
-    return fn_1_41418(data->resource, data->id);
+    return game_b_strtable_get(data->resource, data->id);
 }
 /* fzgx:end fn_1_950E8 */
 
@@ -6506,7 +6506,7 @@ static inline void fn_1_95238_setPart(RobPartCtx *arg0, u16 id) {
     arg0->pos_x = x;
     arg0->pos_z = z;
     if (node) {
-        v7 = fn_1_97174((void *)node, (void *)0, (char *)fn_1_41418(arg0->anim->unk_24, id));
+        v7 = fn_1_97174((void *)node, (void *)0, (char *)game_b_strtable_get(arg0->anim->unk_24, id));
         if (v7 < 0) {
             v7 = 0;
         }
@@ -6518,7 +6518,7 @@ static inline void fn_1_95238_setPart(RobPartCtx *arg0, u16 id) {
         }
         v9->unk_A = (u16)v7;
     }
-    fn_1_93734((void *)arg0, (void *)fn_1_41418(arg0->parts, id));
+    fn_1_93734((void *)arg0, (void *)game_b_strtable_get(arg0->parts, id));
     fn_1_4270C((void *)arg0->anim, 0, id);
     arg0->part_id = id;
 }
@@ -6580,7 +6580,7 @@ void fn_1_9550C(Owner *owner, Config *config) {
                     EventNodeTarget *target;
                     s32 result;
 
-                    result = fn_1_97174( (void *)((EventNode *)(Node *)(state)), (void *)0, (void *)fn_1_41418(owner->field_150->field_24, id));
+                    result = fn_1_97174( (void *)((EventNode *)(Node *)(state)), (void *)0, (void *)game_b_strtable_get(owner->field_150->field_24, id));
                     if (result < 0) {
                         result = 0;
                     }
@@ -6593,7 +6593,7 @@ void fn_1_9550C(Owner *owner, Config *config) {
                     }
                     target->field_A = (u16)result;
                 }
-                fn_1_943F8((void *)((Fn935E4Car *)(owner)), (void *)fn_1_41418(owner->field_154, id), current_value);
+                fn_1_943F8((void *)((Fn935E4Car *)(owner)), (void *)game_b_strtable_get(owner->field_154, id), current_value);
                 if (current_value > (50.0f)) {
                     flags |= 0xc0;
                 } else {
@@ -6889,7 +6889,7 @@ void fn_1_96130(void *arg0) {
 void fn_1_9617C(struct CarResourceState *car, void *resource) {
     fn_1_12AB38((void *)"motion");
     if (fn_1_12A8A4( (void *)((u32)(resource)), (void *)&car->unk_0C) != 0) {
-        fn_1_41328(car->unk_0C);
+        game_b_reloc_table(car->unk_0C);
         fn_1_426E4(car->unk_08, car->unk_0C);
     }
     fn_1_12AB38((void *)"..");
@@ -7141,8 +7141,8 @@ u16 fn_1_96968(void *arg, void *arg1) {
     struct Fn196968Object *object = arg;
 
     if (object->unk_170 != 0 && object->unk_174 != 0) {
-        object->unk_28 = fn_1_41488(object->unk_174, "TE_R");
-        return (fn_1_41488(object->unk_174, arg1) + 1);
+        object->unk_28 = game_b_strtable_find(object->unk_174, "TE_R");
+        return (game_b_strtable_find(object->unk_174, arg1) + 1);
     }
 
     object->unk_28 = 0;
@@ -7157,8 +7157,8 @@ u16 fn_1_969E8(void *arg, void *arg1) {
     struct Fn1969E8Owner *owner = arg;
 
     if (owner->unk_1b0 != 0 && owner->unk_1b4 != 0) {
-        owner->unk_2c = fn_1_41488(owner->unk_1b4, &lbl_1_data_22A24);
-        return (fn_1_41488(owner->unk_1b4, arg1) + 1);
+        owner->unk_2c = game_b_strtable_find(owner->unk_1b4, &lbl_1_data_22A24);
+        return (game_b_strtable_find(owner->unk_1b4, arg1) + 1);
     }
 
     owner->unk_2c = 0;
@@ -7173,8 +7173,8 @@ u16 fn_1_96A68(void *arg, void *arg1) {
     struct Fn196A68Object *object = arg;
 
     if (object->unk_1F0 != 0 && object->unk_1F4 != 0) {
-        object->unk_34 = fn_1_41488(object->unk_1F4, "EYE");
-        return (fn_1_41488(object->unk_1F4, arg1) + 1);
+        object->unk_34 = game_b_strtable_find(object->unk_1F4, "EYE");
+        return (game_b_strtable_find(object->unk_1F4, arg1) + 1);
     }
     object->unk_34 = 0;
     return 0;
@@ -7195,8 +7195,8 @@ u16 fn_1_96B14(void *base, void *arg1, s32 index) {
 
     if (entry->unk_210 != 0 && entry->unk_214 != 0) {
         ((u32 *)((u8 *)base + 0x38))[index] =
-            fn_1_41488(entry->unk_214, "ACCE");
-        return (fn_1_41488(entry->unk_214, arg1) + 1);
+            game_b_strtable_find(entry->unk_214, "ACCE");
+        return (game_b_strtable_find(entry->unk_214, arg1) + 1);
     }
 
     ((u32 *)((u8 *)base + 0x38))[index] = 0;
@@ -7211,9 +7211,9 @@ u16 fn_1_96BC0(void *arg, void *arg1) {
     struct Fn196BC0Object *object = arg;
 
     if (object->resource_1D0 != 0 && object->resource_1D4 != 0) {
-        object->value_30 = (void *)fn_1_41488(
+        object->value_30 = (void *)game_b_strtable_find(
             object->resource_1D4, "LIP");
-        return (fn_1_41488(object->resource_1D4, arg1) + 1);
+        return (game_b_strtable_find(object->resource_1D4, arg1) + 1);
     }
 
     object->value_30 = 0;
@@ -7367,7 +7367,7 @@ void fn_1_96F20(CarData_96F20 *car) {
     sp34.y = sp40.y + sp1C.y;
     sp34.z = sp40.z + sp1C.z;
 
-    fn_1_B81C(&sp40, &sp34, 0);
+    camera_c_set_view(&sp40, &sp34, 0);
 }
 /* fzgx:end fn_1_96F20 */
 
@@ -7424,7 +7424,7 @@ void fn_1_97288(struct fn_1_97288_Arg0 *arg0) {
 
     arg0->unk_1E4 = 0;
     if (arg0->start != 0) {
-        id = fn_1_41488(arg0->obj->names, lbl_1_data_26DC0[arg0->track[arg0->index].kind]);
+        id = game_b_strtable_find(arg0->obj->names, lbl_1_data_26DC0[arg0->track[arg0->index].kind]);
         if (id == -1) {
             id = 0;
         }
@@ -7473,7 +7473,7 @@ void fn_1_97288(struct fn_1_97288_Arg0 *arg0) {
             arg0->volume = 0.0f;
         }
         if (arg0->blend > 0.0f) {
-            id = fn_1_41488(arg0->obj->names, lbl_1_data_26DC0[arg0->prevKind]);
+            id = game_b_strtable_find(arg0->obj->names, lbl_1_data_26DC0[arg0->prevKind]);
             if (id == -1) {
                 id = 0;
             }
@@ -7484,7 +7484,7 @@ void fn_1_97288(struct fn_1_97288_Arg0 *arg0) {
             fn_1_4270C(arg0->obj, &blendIn, arg0->motion = id);
             fn_1_42E74(arg0->obj);
         }
-        id = fn_1_41488(arg0->obj->names, lbl_1_data_26DC0[arg0->kind]);
+        id = game_b_strtable_find(arg0->obj->names, lbl_1_data_26DC0[arg0->kind]);
         if (id == -1) {
             id = 0;
         }
@@ -7528,7 +7528,7 @@ RobPart lbl_1_data_27CF0[8] = {
     {{0.009785f, 0.046005f, -0.0165f}, "FIRE2"},
 };
 static inline char *rob_name(RobAnim *anim) {
-    return anim == 0 ? 0 : ((char *)fn_1_41418((void *)anim->names, anim->id));
+    return anim == 0 ? 0 : ((char *)game_b_strtable_get((void *)anim->names, anim->id));
 }
 
 static inline void rob_transform(Rob *rob, RobJoint *joint) {
