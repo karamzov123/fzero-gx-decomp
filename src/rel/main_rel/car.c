@@ -3935,8 +3935,11 @@ void fn_1_80270(void *arg0, void *arg1) {
 
 /* fzgx:begin fn_1_80294 */
 /* percentage of the arena that *size bytes take */
+extern void *OSGetArenaHi(void);
+extern void *OSGetArenaLo(void);
+
 static f32 fn_1_80294_share(u32 *size) {
-    return 100.0f * (s32)*size / ((u32)OSGetArenaHi() - OSGetArenaLo());
+    return 100.0f * (s32)*size / (u32)((u8 *)OSGetArenaHi() - (u8 *)OSGetArenaLo());
 }
 
 static inline void fn_1_80294_table(CarModelInfo *model) {
@@ -8447,6 +8450,7 @@ void fn_1_8901C(Car *car) {
 /* fzgx:begin fn_1_892CC */
 /* Original assembly (CodeWarrior asm function): copies three words. a and b are scratch
  * registers that every caller passes as 0 (retail fn_1_8A1B4 loads r5/r6 = 0 before each call). */
+#ifdef __MWERKS__
 asm void fn_1_892CC(register V3 *dst, register V3 *src, register u32 a, register u32 b) {
     nofralloc
     lwz a, 0(src)
@@ -8457,12 +8461,22 @@ asm void fn_1_892CC(register V3 *dst, register V3 *src, register u32 a, register
     stw a, 8(dst)
     blr
 }
+#else
+void fn_1_892CC(V3 *dst, V3 *src, u32 a, u32 b) {
+    (void)a;
+    (void)b;
+    dst->a = src->a;
+    dst->b = src->b;
+    dst->c = src->c;
+}
+#endif
 /* fzgx:end fn_1_892CC */
 
 /* fzgx:begin fn_1_892E8 */
 /* Original assembly (CodeWarrior asm function): clears three words. val is a scratch register
  * that every caller passes as 0; the zero is made with subf, an idiom compiled code in this game
  * never emits (it appears only here; SMB1's asm mathutil zeroes by self-subtraction too). */
+#ifdef __MWERKS__
 asm void fn_1_892E8(register u32 *p, register u32 val) {
     nofralloc
     subf val, val, val
@@ -8471,6 +8485,14 @@ asm void fn_1_892E8(register u32 *p, register u32 val) {
     stw val, 8(p)
     blr
 }
+#else
+void fn_1_892E8(u32 *p, u32 val) {
+    (void)val;
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0;
+}
+#endif
 /* fzgx:end fn_1_892E8 */
 
 /* fzgx:begin fn_1_892FC */

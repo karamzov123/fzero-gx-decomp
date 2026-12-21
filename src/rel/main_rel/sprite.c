@@ -1954,8 +1954,9 @@ void fn_1_52968(s32 x, s32 y, f32 depth, const char *format, ...) {
     u32 i;
     f32 step;
 
-    __builtin_va_info(&args);
+    PPC_VA_START(args, format);
     vsprintf(buffer, format, args);
+    PPC_VA_END(args);
 
     for (i = 0; i < 4; i++) {
         fn_1_496FC(x, y);

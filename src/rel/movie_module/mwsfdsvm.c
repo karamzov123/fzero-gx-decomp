@@ -90,8 +90,9 @@ void MWSFSVM_Error(const char *format, ...) {
     __va_list arguments;
 
     memset(errstr, 0, sizeof(errstr));
-    ((void)(format), __builtin_va_info(&(arguments)));
+    ((void)(format), PPC_VA_START(arguments, format));
     vsprintf(errstr, format, arguments);
+    PPC_VA_END(arguments);
     SVM_CallErr1(errstr);
     ((void)0);
 }

@@ -275,6 +275,8 @@ typedef struct CasEmitterGroup {
 /* Literal pool of the retail TU (lbl_1_rodata_76A8): MWCC pools literals in
  * first-use order across the TU, so the earlier functions' literals come first. */
 
+extern void lbl_8006D5F0(void *, void *, f32);
+
 void fn_1_FE7D8(CasEmitter *p, s32 arg1) {
     FE7D8_Spawn *e;
     Vec3 d;
@@ -290,7 +292,6 @@ void fn_1_FE7D8(CasEmitter *p, s32 arg1) {
         d.y = e->to.y - e->from.y;
         d.z = e->to.z - e->from.z;
         {
-            extern void lbl_8006D5F0(void *, void *, f32);
             lbl_8006D5F0(&d, &p->vel, (e->unk_E >> 7) * (15.0f + 4.0f * RANDF()) / 10.0f);
         }
         p->size = 2.0f + 2.0f * RANDF();

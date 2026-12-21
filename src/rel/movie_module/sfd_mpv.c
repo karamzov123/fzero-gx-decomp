@@ -2,6 +2,7 @@
 #include "msl/string.h"
 #include "sofdec/sfd_tim.h"
 #include "sofdec/sfd_mpv_tables.h"
+extern int SFTIM_GetTime(void *handle, int *value, int *scale);
 
 typedef struct SfdMpvTimeCodeSnapshot {
     int valid;

@@ -2330,8 +2330,9 @@ void fn_1_4AC20(FontDrawPacket *value) {
 void fn_1_4AE0C(const char* format, ...) {
     char buffer[512];
     __va_list args;
-    __builtin_va_info(&args);
+    PPC_VA_START(args, format);
     vsprintf(buffer, format, args);
+    PPC_VA_END(args);
     fn_1_4A0D8(buffer);
 }
 
@@ -2371,8 +2372,9 @@ void fn_1_4AF64(const char *format, ...) {
     char buffer[512];
     u32 previous = lbl_1_bss_3E058;
 
-    __builtin_va_info(&args);
+    PPC_VA_START(args, format);
     vsprintf(buffer, format, args);
+    PPC_VA_END(args);
 
     lbl_1_bss_3E058 = 1;
     lbl_1_bss_3E05C = 0.0f;
@@ -3193,9 +3195,10 @@ void fn_1_4CF3C(f32 x, const char *format, ...) {
     f32 adjusted;
     s32 count;
 
-    __builtin_va_info(&list);
+    PPC_VA_START(list, format);
 
     vsprintf(buffer, format, list);
+    PPC_VA_END(list);
 
     p_lbl_1_bss_4B9CC = &lbl_1_bss_4B9CC;
     saved = p_lbl_1_bss_4B9CC->scale_x;
@@ -3362,8 +3365,9 @@ u8 *fn_1_4D784(s32 hyphenate, s32 kinsoku, s32 width, u8 *out, const char *fmt, 
     s16 single;
     u8 c;
 
-    __builtin_va_info(&args);
+    PPC_VA_START(args, fmt);
     vsprintf((char *)text, fmt, args);
+    PPC_VA_END(args);
     q = line;
     i = 0;
     while ((c = *(p = text + i)) != 0) {
@@ -3508,8 +3512,9 @@ u8 *fn_1_4D784(s32 wordWrap, s32 hyphenate, s32 kinsoku, s32 width, u8 *out, con
     s16 single;
 #endif
 
-    __builtin_va_info(&args);
+    PPC_VA_START(args, fmt);
     vsprintf((char *)text, fmt, args);
+    PPC_VA_END(args);
     q = line;
     i = 0;
     while ((c = *(p = text + i)) != 0) {

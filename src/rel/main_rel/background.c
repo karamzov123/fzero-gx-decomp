@@ -1312,6 +1312,8 @@ void fn_1_9A508(void) {
     fn_1_9D0EC((NameEntry *)lbl_1_bss_3BE0->unk_54, lbl_1_bss_3BE0->unk_48, lbl_1_data_2B07C[index], lbl_1_data_2ABAC[index].unk_20);
 }
 
+extern void fn_1_10302C(void);
+
 void fn_1_9A578(void) {
     if (lbl_1_data_2A7E0.unk_0 > 0) {
         fn_1_10302C();

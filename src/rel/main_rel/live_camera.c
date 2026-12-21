@@ -760,15 +760,15 @@ u8 lbl_1_data_4420[0xE] = "live_camera.c";
 u8 lbl_1_data_4430[0xF] = "livecam error\n";
 /* the handler tables: two tables of seven handlers (retail addresses the second off the .data base) and a trailing
  * word triple */
-u32 lbl_1_data_4440[7] = {
-    (u32)fn_1_1138C, (u32)fn_1_11748, (u32)fn_1_11ABC,
-    (u32)fn_1_11E98, (u32)fn_1_107B8, (u32)fn_1_10268,
-    (u32)fn_1_DA34,
+void (*lbl_1_data_4440[7])(void) = {
+    (void (*)(void))fn_1_1138C, (void (*)(void))fn_1_11748, (void (*)(void))fn_1_11ABC,
+    (void (*)(void))fn_1_11E98, (void (*)(void))fn_1_107B8, (void (*)(void))fn_1_10268,
+    (void (*)(void))fn_1_DA34,
 };
-u32 lbl_1_data_445C[7] = {
-    (u32)fn_1_11544, (u32)fn_1_1189C,
-    (u32)fn_1_11C08, (u32)fn_1_1212C, (u32)fn_1_10AF0,
-    (u32)fn_1_103B0, (u32)fn_1_DA34,
+void (*lbl_1_data_445C[7])(void) = {
+    (void (*)(void))fn_1_11544, (void (*)(void))fn_1_1189C,
+    (void (*)(void))fn_1_11C08, (void (*)(void))fn_1_1212C, (void (*)(void))fn_1_10AF0,
+    (void (*)(void))fn_1_103B0, (void (*)(void))fn_1_DA34,
 };
 u32 lbl_1_data_4478[3] = {0x00110000U, 0x000C1100U, 0x000C1100U};
 s16 lbl_1_data_4484 = 1;

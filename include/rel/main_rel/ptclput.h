@@ -22,10 +22,10 @@ extern u16 lbl_1_bss_6EA96;
 
 // lbl_1_data_33F0C: .data size 0x10, 1 refs from ptclput.c (own data block)
 typedef struct {
-    u32 unk_0;  // 2 loads, 0 stores
-    u32 unk_4;  // 1 loads, 0 stores
-    u32 unk_8;  // 1 loads, 0 stores
-    u32 unk_C;  // 2 loads, 0 stores
+    const char *unk_0;  // 2 loads, 0 stores
+    const char *unk_4;  // 1 loads, 0 stores
+    const char *unk_8;  // 1 loads, 0 stores
+    const char *unk_C;  // 2 loads, 0 stores
 } Obj_1_data_33F0C;
 extern Obj_1_data_33F0C lbl_1_data_33F0C;
 

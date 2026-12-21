@@ -123,6 +123,7 @@ extern void fn_1_13C1A0(u8 *arg0);
 extern void fn_1_7B4C0(void);
 extern void *fn_1_435C(void *manager);
 extern void fn_1_12DAEC(fn_1_12DAEC_Object *objs, fn_1_12DAEC_Object *subObjs, u32 arg2, void *owner, s32 *handles, s32 *subHandles, s32 tracked);
+struct SelStaticEntry;
 extern void fn_1_12C524(struct SelStaticEntry *entries);
 extern void fn_1_12C000(void *arg, s16 count);
 extern void fn_1_8CED0(void *arg, u16 a, u16 b);

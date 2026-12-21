@@ -872,7 +872,11 @@ extern u16 fn_1_A5DB0(void);
 extern void fn_10_19EC8(const FontDrawPacket *packet, FontVertex *vertices);
 extern void fn_10_19F1C(const FontDrawPacket *packet, FontVertex *vertices);
 extern void fn_10_1B6CC(void);
+#ifdef __MWERKS__
 extern s32 vsprintf(void *arg0, const void *arg1, void *arg2);
+#else
+extern int vsprintf(char *buf, const char *format, va_list args);
+#endif
 extern void fn_1_4CE48(f32, Obj_1_bss_4B9CC *);
 extern int bg_lig_const_zero_f(void);
 extern u8 fn_1_128DD8(u8 value);
@@ -6584,6 +6588,7 @@ static inline const char * fn_10_1BFC4_read_pointer(const struct fn_10_1BFC4_arg
 void fn_10_1BFC4(u32 arg0, u32 arg1, const struct fn_10_1BFC4_arg2 *arg2, ...) {
     char loc_D0[512];
     FontDrawPacket loc_78;
+#ifdef __MWERKS__
     Sig_parse_format_va_list loc_6C;
     u32 loc_68;
     static const GXColor color = {0xA0, 0xFF, 0x00, 0xFF};
@@ -6593,6 +6598,18 @@ void fn_10_1BFC4(u32 arg0, u32 arg1, const struct fn_10_1BFC4_arg2 *arg2, ...) {
     const char *label = fn_10_1BFC4_read_pointer(arg2);
     __builtin_va_info(&loc_6C);
     vsprintf(loc_D0, format, &loc_6C);
+#else
+    va_list loc_6C;
+    u32 loc_68;
+    static const GXColor color = {0xA0, 0xFF, 0x00, 0xFF};
+    s32 r30 = (s32)arg2->unk_0;
+    f32 f;
+    const char *format = arg2->unk_8;
+    const char *label = fn_10_1BFC4_read_pointer(arg2);
+    va_start(loc_6C, arg2);
+    vsprintf(loc_D0, format, loc_6C);
+    va_end(loc_6C);
+#endif
 
     fn_1_49410();
     fn_1_496FC((f32)(s32)(arg0 + 14), (f32)(s32)(arg1 - 4));

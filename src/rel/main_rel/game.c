@@ -236,7 +236,8 @@ struct StcoliNode_fn_1_2D888 {
 typedef u32 (*GameStepFn)(void *gs);
 
 /* fn_1_2DE00 */
-typedef int (*GameModeFn)(struct Obj3C30 *gs);
+typedef struct Obj3C30 Obj3C30;
+typedef int (*GameModeFn)(Obj3C30 *gs);
 
 /* fn_1_2DE00 */
 /* Obj3C30: see Obj3C30 */
@@ -1590,7 +1591,7 @@ typedef struct Fn41488Data {
     char *strings;
 } Fn41488Data;
 
-extern void ADXT_Pause(struct ADXTHandle *, s32);
+extern void ADXT_Pause(void *, s32);
 extern void ADXT_Stop(void *);
 extern void ARQPostRequest(u8 *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u32 arg6, u32 arg7);
 extern u32 GXGetTexBufferSize(u32, u32, u32, u32, u32);
@@ -1911,7 +1912,7 @@ extern void fn_1_FCF74(void);
 extern void fn_80006E10(const char *path);
 extern u32 fn_800075AC(u32, u32, u32);
 extern u32 fn_80008F88(u32 start, u32 end);
-extern s32 ADXT_IsReadyPlayStart(struct ADXTHandle *);
+extern s32 ADXT_IsReadyPlayStart(void *);
 extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
 extern void fn_80067344(int arg0, int arg1, u32 arg2, int arg3);
 extern void fn_8006CE1C(f32);

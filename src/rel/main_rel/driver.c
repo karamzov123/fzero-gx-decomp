@@ -411,7 +411,12 @@ extern void fn_1_55FC4(f32 scale);
 extern void fn_1_A861C(FnA861CCamera *cam, FnA861CVehicle *veh);
 extern void fn_1_A8834(FnA8834Camera *cam, FnA8834Vehicle *veh);
 extern void debug_print_set_flag_0(u8 value);
+#ifdef __MWERKS__
 extern s32 vsprintf(u32 arg0, u32 arg1, u32 arg2);
+#else
+#include <stdarg.h>
+extern int vsprintf(char *buf, const char *format, va_list args);
+#endif
 extern int debug_print_puts(const char *str);
 extern void fn_8006F6A8(void *arg0);
 extern void fn_1_A89B0(fn_1_A89B0_Obj *obj, fn_1_A89B0_Arg1 *arg1, s32 side);
@@ -1386,11 +1391,20 @@ u32 fn_1_A8DC4(void) {
 
 void fn_1_A8DD4(const char *format, ...) {
     char buffer[0x200];
+#ifdef __MWERKS__
     Sig_parse_format_va_list args;
 
     debug_print_set_flag_0(0);
     __builtin_va_info(&args);
     vsprintf((u32)buffer, (u32)(format), (u32)(Sig_parse_format_va_list *)(&args));
+#else
+    va_list args;
+
+    debug_print_set_flag_0(0);
+    va_start(args, format);
+    vsprintf(buffer, format, args);
+    va_end(args);
+#endif
     debug_print_puts(buffer);
 }
 

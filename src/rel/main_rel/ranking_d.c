@@ -508,7 +508,10 @@ typedef struct {
     u32 unk_8;
 } Fn_1_15B42C_Chunk;
 
-__declspec(section ".rodata") u32 lbl_1_rodata_DAF8[16] __attribute__((aligned(8))) = {
+#ifdef __MWERKS__
+__declspec(section ".rodata")
+#endif
+u32 lbl_1_rodata_DAF8[16] __attribute__((aligned(8))) = {
     0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U
 };
 const u8 lbl_1_rodata_DB38[32] __attribute__((aligned(8))) = {

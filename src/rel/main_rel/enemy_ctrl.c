@@ -6,6 +6,8 @@
 #include "rel/main_rel/heap.h"
 #include "game/pad.h"
 extern GamePad lbl_1_bss_9F8[4];
+extern void fn_8006E250(void *, void *);
+extern void fn_8006E2B0(void *, void *);
 #include "ppc_intrinsics.h"
 #include "lc_mtx.h"
 #include "mathutil_distance_2d.h"

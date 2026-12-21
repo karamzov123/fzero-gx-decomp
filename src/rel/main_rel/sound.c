@@ -1468,10 +1468,10 @@ char lbl_1_data_33EB8[25] = "/snd/normal_se/PACK1.bin";
 char lbl_1_data_33ED4[25] = "/snd/normal_se/PACK2.bin";
 char lbl_1_data_33EF0[25] = "/snd/normal_se/PACK3.bin";
 Obj_1_data_33F0C lbl_1_data_33F0C = {
-    (u32)lbl_1_data_33E9C,
-    (u32)lbl_1_data_33EB8,
-    (u32)lbl_1_data_33ED4,
-    (u32)lbl_1_data_33EF0
+    lbl_1_data_33E9C,
+    lbl_1_data_33EB8,
+    lbl_1_data_33ED4,
+    lbl_1_data_33EF0
 };
 #if VERSION == VERSION_PAL
 /* GFZP01 only: one table-file path per language pack and two 0x40-byte settings blocks. */
@@ -1480,10 +1480,10 @@ char lbl_1_data_34584[25] = "/snd/normal_se/PACK1.tbl";
 char lbl_1_data_345A0[25] = "/snd/normal_se/PACK2.tbl";
 char lbl_1_data_345BC[25] = "/snd/normal_se/PACK3.tbl";
 Obj_1_data_33F0C lbl_1_data_345D8 = {
-    (u32)lbl_1_data_34568,
-    (u32)lbl_1_data_34584,
-    (u32)lbl_1_data_345A0,
-    (u32)lbl_1_data_345BC
+    lbl_1_data_34568,
+    lbl_1_data_34584,
+    lbl_1_data_345A0,
+    lbl_1_data_345BC
 };
 s32 lbl_1_data_345E8[16] = {0x10000, 0x10000};
 s32 lbl_1_data_34628[16] = {0x7A140, 0x635F00};

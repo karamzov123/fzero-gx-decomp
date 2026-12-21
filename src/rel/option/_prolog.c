@@ -224,7 +224,8 @@ typedef struct OptionLabel {
 /* fn_4_9B20 */
 
 
-extern void ADXT_Stop(struct ADXTHandle *);
+extern void ADXT_Stop(void *);
+extern s32 option_step_selection(u32 out0, u32 a, u32 b, s32 index, u32 select);
 extern void mode_set_draw_flag(u32);
 extern void fn_1_133DBC(void);
 extern void fn_1_134AD4(void);

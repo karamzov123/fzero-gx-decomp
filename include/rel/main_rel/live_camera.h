@@ -99,7 +99,7 @@ extern u8 lbl_1_bss_115C;
 extern u8 lbl_1_bss_1800[0x10];
 
 // lbl_1_data_4440: .data size 0x1C, 2 refs from live_camera.c (own data block)
-extern u32 lbl_1_data_4440[0x7];
+extern void (*lbl_1_data_4440[0x7])(void);
 
 // lbl_1_data_4AA0: .data size 0x6E0, 2 refs from live_camera.c (own data block)
 typedef struct {

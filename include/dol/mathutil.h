@@ -20,7 +20,7 @@ void lbl_8006DBAC(void *mtx);
 void lbl_8006DBE4(void);
 void lbl_8006DC20(void);
 void lbl_8006DC6C(void *mtx);
-void lbl_8006DCA4(void);
+void lbl_8006DCA4();
 void lbl_8006DCDC(void);
 void lbl_8006DD14(void *a, void *b);
 void lbl_8006DFC4(void *mtx);

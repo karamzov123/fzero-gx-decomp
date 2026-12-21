@@ -78,7 +78,7 @@ CreditLine lbl_1_data_4BDCC[] = {
     {-2, 1820, 0, 0, 0, 0, 0, 0, 0x00FFFFFF, 0},
 };
 #endif
-u32 lbl_1_data_4C788[3] = {(u32)lbl_1_data_4A430, (u32)lbl_1_data_4B368, (u32)lbl_1_data_4BDCC};
+CreditLine *lbl_1_data_4C788[3] = {lbl_1_data_4A430, lbl_1_data_4B368, lbl_1_data_4BDCC};
 
 f32 StaffRollInit(u32 arg0, u32 arg1, f32 arg2) {
     lbl_1_bss_8F568 = arg0;
