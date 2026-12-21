@@ -1232,7 +1232,7 @@ lbl_8_bss_555 = 0;
 
 
 
-extern s32 fn_1_14CEB8(u32);
+extern s32 fn_1_14CEB8(u8 *);
 
 s32 title_name_entry_update(void) {
     s32 bit;
@@ -1261,7 +1261,7 @@ s32 title_name_entry_update(void) {
         FLAG_CLEAR(lbl_8_bss_550->unk_0, 29);
         FLAG_CLEAR(lbl_8_bss_550->unk_0, 28);
         lbl_8_bss_550->unk_0 |= 0x80000000;
-        if (fn_1_14CEB8((u32)lbl_8_bss_550 + 0x28) != 0) {
+        if (fn_1_14CEB8((u8 *)lbl_8_bss_550 + 0x28) != 0) {
             bit = 0;
             lbl_8_bss_550->unk_0 |= 0x40000000;
             while (((u8 *)lbl_8_bss_550)[0x28 + bit * 2] != 0) {

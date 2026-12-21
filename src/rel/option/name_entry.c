@@ -65,7 +65,7 @@ extern u32 fn_1_4060(void);
 extern void fn_1_411A4(u32);
 extern u32 fn_1_412A0(u32);
 extern u32 fn_1_A8F78(void);
-extern s32 fn_1_14CEB8(u32);
+extern s32 fn_1_14CEB8(u8 *);
 extern u32 fn_1_134AD4(void);
 extern void fn_1_133DBC(void *);
 extern void fn_1_1380F0(const void *);
@@ -1296,7 +1296,7 @@ s32 option_name_entry_update(void) {
         FLAG_CLEAR(lbl_4_bss_5680->unk_0, 29);
         FLAG_CLEAR(lbl_4_bss_5680->unk_0, 28);
         lbl_4_bss_5680->unk_0 |= 0x80000000;
-        if (fn_1_14CEB8((u32)lbl_4_bss_5680->name) != 0) {
+        if (fn_1_14CEB8((u8 *)lbl_4_bss_5680->name) != 0) {
             bit = 0;
             lbl_4_bss_5680->unk_0 |= 0x40000000;
             while (lbl_4_bss_5680->name[bit * 2] != 0) {

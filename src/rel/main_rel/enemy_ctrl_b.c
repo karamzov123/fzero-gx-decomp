@@ -417,7 +417,7 @@ typedef struct fn_1_CD6C0_object {
     u8 pad8[0x2c];
     f32 value;
     u8 pad38[0x28];
-    void *controller;
+    s32 controller;
 } fn_1_CD6C0_object;
 
 /* _prologue */
@@ -1947,7 +1947,7 @@ void fn_1_CA2A4(int self) {
     if (((lbl_1_data_3D544[fn_1_5910()] >> 29) & 1) == 0) {
         return;
     }
-    count = fn_1_86810( (int)(void *)(self)) + 1;
+    count = fn_1_86810(self) + 1;
     max = fn_1_3F7E0();
     if (count > max) {
         return;
@@ -2821,7 +2821,7 @@ void fn_1_CD51C(int object) {
 /* fzgx:begin fn_1_CD6C0 */
 void fn_1_CD6C0(fn_1_CD6C0_object *object) {
     s32 state;
-    void *controller;
+    s32 controller;
     fn_1_CD6C0_target *target;
 
     state = object->state;
@@ -2831,18 +2831,18 @@ void fn_1_CD6C0(fn_1_CD6C0_object *object) {
     } else {
         object->value = 0.0f;
     }
-    if (fn_1_8664C( (int)(void *)(object->controller)) != 0) {
+    if (fn_1_8664C(object->controller) != 0) {
         object->value = 0.0f;
         object->flags = 0;
     }
     if (object->state == 0x1e) {
         controller = object->controller;
-        target = ((void *)fn_1_8627C( (s32)(void *)(controller)));
+        target = ((void *)fn_1_8627C(controller));
         if (target != 0) {
             if (target->flags == 0) {
                 object->flags = 0;
             }
-            if ((fn_1_864E8( (int)(void *)(controller)) & 0x10010880) != 0) {
+            if ((fn_1_864E8(controller) & 0x10010880) != 0) {
                 object->flags = 0;
             }
         }

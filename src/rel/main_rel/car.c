@@ -2317,7 +2317,7 @@ extern void GXGetTexObjAll(Sig_fn_80036070_Fn80036070Data *, u32 *, u16 *, u16 *
 extern s16 fn_8006F394(void);
 extern s32 fn_8006FDEC(void);
 extern void fn_8006FEFC(void);
-extern void fn_800711A8(u32);
+extern void fn_800711A8(void *);
 extern void fn_800712E4(void *arg0, void *arg1, void *arg2);
 extern void fn_800713E0(u32, u32);
 extern u32 fn_80071470(u32, u32);
@@ -3528,7 +3528,7 @@ static inline void fn_1_7F658_freeE2(Car *car) {
     while (i < 5) {
         v0 = (u32)car->lods[i].info;
         if (v0 != 0) {
-            fn_800711A8(v0);
+            fn_800711A8((void *)v0);
             car->lods[i].info = 0;
         }
         v0 = (u32)car->lods[i].models;
@@ -4302,7 +4302,7 @@ void fn_1_810E4(u32 arg0) {
             }
             v3 = v1->unk_00;
             if (v3 != 0) {
-                fn_800711A8(v3);
+                fn_800711A8((void *)v3);
                 v1->unk_00 = 0;
             }
             v1++;
@@ -6345,7 +6345,7 @@ loop1_test:
     lbl_1_bss_6D83C = 0;
     if (q->unk_4) {
         fn_80071718((void *)q->unk_4);
-        fn_800711A8(lbl_1_bss_6D85C.unk_0);
+        fn_800711A8((void *)lbl_1_bss_6D85C.unk_0);
         q->unk_4 = 0;
         lbl_1_bss_6D85C.unk_0 = 0;
     }
@@ -11031,7 +11031,7 @@ void fn_1_8E188(void) {
 void fn_1_8E1E8(void) {
     if (lbl_1_bss_6E958.texture != 0) {
         fn_80071718((void *)lbl_1_bss_6E958.texture);
-        fn_800711A8((u32)lbl_1_bss_6E958.list);
+        fn_800711A8(lbl_1_bss_6E958.list);
         lbl_1_bss_6E958.texture = 0;
         lbl_1_bss_6E958.list = 0;
     }

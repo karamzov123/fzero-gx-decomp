@@ -201,10 +201,10 @@ struct fn_1_1598C4_lbl_1_bss_8F878 {
 };
 extern s16 fn_1_14F01C(s16);
 
-void fn_1_1598C4(s32 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, u32 arg7, u64 arg8, u8 arg10) {
+void fn_1_1598C4(s32 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, const void *arg7, u64 arg8, u8 arg10) {
     s32 i;
 
-    fn_80008BA8(&lbl_1_bss_8F878, (void *)arg7, 0x10);
+    fn_80008BA8(&lbl_1_bss_8F878, arg7, 0x10);
 
     for (i = 0; i < 0x10; i += 2) {
         if (*((u8 *)(&lbl_1_bss_8F878) + i) == 0) {

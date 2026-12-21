@@ -246,7 +246,7 @@ extern void AXARTServiceSounds(void);
 extern void MIXUpdateSettings(void);
 extern u32 ARInit(u32 *stack_index_addr, u32 num_entries);
 extern void ARQInit(void);
-extern void fn_1_A2DF4(s32, void *, s32);
+extern void fn_1_A2DF4(s32, u32, s32);
 extern void sound_scene_begin(void);
 extern s32 fn_80067898(u32 value);
 extern void fn_800674FC(u16 arg0, u32 arg1, s16 arg2);
@@ -1827,7 +1827,7 @@ void sound_system_restart(void) {
 
 /* fn_1_A2DF4 passes its second argument, a sound command code, on as a pointer */
 static inline void sound_send_command(s32 channel, u32 command, s32 value) {
-    fn_1_A2DF4(channel, (void *)command, value);
+    fn_1_A2DF4(channel, command, value);
 }
 
 /* volatile: the wait loop's start tick and flag; the flag is cleared by the sound_ax_frame_callback callback (sound_system_restart registers it) */
@@ -2011,8 +2011,8 @@ void fn_1_A0C68(void) {
     s32 i;
 
     if (lbl_1_bss_6EAC6 != 0) {
-        fn_1_A2DF4(0x10, (void *)ADDR_A6000000, 0);
-        fn_1_A2DF4(0x10, (void *)ADDR_A5100000, 0);
+        fn_1_A2DF4(0x10, ADDR_A6000000, 0);
+        fn_1_A2DF4(0x10, ADDR_A5100000, 0);
 
         for (i = 1; i < SOUND_SLOTS; i++) {
             fn_1_A2E24(i, ADDR_A0000300, 0);
@@ -2843,10 +2843,10 @@ void sound_stream_fade_update(void) {
             level -= 2;
             if (level < 0) {
                 level = 0;
-                fn_1_A2DF4(i, (void *)ADDR_A6000000, 0);
+                fn_1_A2DF4(i, ADDR_A6000000, 0);
                 fadedOut++;
             }
-            fn_1_A2DF4(i, (void *)ADDR_A5100000, level);
+            fn_1_A2DF4(i, ADDR_A5100000, level);
             lbl_1_bss_6F1E4[i].unk_2 = level;
         }
         if (fadedOut >= 4) {
@@ -2945,9 +2945,9 @@ void sound_se_play_always(u32 arg0) {
 }
 
 // Forwards the sound event while sound processing is enabled.
-void fn_1_A2DF4(s32 arg0, void *arg1, s32 arg2) {
+void fn_1_A2DF4(s32 arg0, u32 arg1, s32 arg2) {
     if (lbl_1_bss_6EAC6 != 0) {
-        fn_80063094(arg0, (s32)(void *)(arg1), arg2);
+        fn_80063094(arg0, (s32)arg1, arg2);
     }
 }
 
@@ -3511,9 +3511,9 @@ u8 fn_1_A3D5C(void *obj, s8 *pan, s8 *span, u8 *vol) {
     if ((((CarBody *)(car))->unk_244[2].unk_0 & 0x4) != 0) { n++; }   \
     if ((((CarBody *)(car))->unk_244[3].unk_0 & 0x4) != 0) { n++; }
 
-static inline u8 fn_1_A4268_CountUnits(void *id) {
+static inline u8 fn_1_A4268_CountUnits(s32 id) {
     u8 count = 0;
-    CarBody *car = (CarBody *)fn_1_86254( (int)(void *)(id));
+    CarBody *car = (CarBody *)fn_1_86254(id);
     u32 unit;
     for (unit = 0; unit < 4; unit++) {
         if ((car->unk_244[unit].unk_0 & 0x4) != 0) {
@@ -3523,7 +3523,7 @@ static inline u8 fn_1_A4268_CountUnits(void *id) {
     return count;
 }
 
-void fn_1_A4268(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
+void fn_1_A4268(s32 arg0, u32 arg1, u32 arg2, u32 arg3) {
 #if VERSION == VERSION_JPN
     u8 v23;
 #endif
@@ -3590,9 +3590,9 @@ void fn_1_A4268(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
     if (v5 == arg2) {
         v13 = 1;
     }
-    v14 = fn_1_86254( (int)(void *)(arg0));
+    v14 = fn_1_86254(arg0);
     if (v12 != 0) {
-        if (fn_1_8652C(arg0) > 5.0f && fn_1_3F864() != 0 && (arg1 & 0x880) == 0 && (arg1 & 0x2) != 0) {
+        if (fn_1_8652C((void *)arg0) > 5.0f && fn_1_3F864() != 0 && (arg1 & 0x880) == 0 && (arg1 & 0x2) != 0) {
             v15 = ((CarBody *)v14)->unk_180;
             if (v15 < 0.0f) {
                 v1 = 30.0f - (f32)(-0.600000024f * v15);

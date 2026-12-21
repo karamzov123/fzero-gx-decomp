@@ -785,7 +785,7 @@ extern s32 fn_12_334FC(s32 a, s32 b, s32 c);
 extern void MPV_SetPicUsrBuf(void *decoder, void *buffer, int capacity); /* MPV_SetPicUsrBuf */
 extern void MPV_GetPicUsr(void *decoder, void **buffer, int *size); /* MPV_GetPicUsr */
 extern int MPVHDEC_DecHeader(void *decoder, void *);
-extern s32 MPV_GetPictureAttrs(u32 arg0, u32 arg1);
+extern s32 MPV_GetPictureAttrs(void *arg0, void *arg1);
 extern u8 *mpv_find_start_code_fwd(u8 *data, s32 size, u32 mask);
 extern int SFPTS_ReadPtsQue(void *, int parameter, const unsigned char *delimiter, void *);
 extern unsigned int UTY_MulDiv(int multiplicand, int multiplier, int divisor);
@@ -2072,7 +2072,7 @@ int fn_12_284F8(fn_12_284F8_2_SfdHandle *handle, SJCK *chunk, SJ *stream, int fl
         return error;
     }
     MPV_GetPicUsr(decoder, 0, &work->picture_buffer_size);
-    if (MPV_GetPictureAttrs( (u32)(void *)(decoder), (u32)(fn_12_284F8_2_MPVPictureInfo *)(picture)) != 0) {
+    if (MPV_GetPictureAttrs((void *)decoder, (void *)picture) != 0) {
         return sflib_RecordError((void *)(fn_12_284F8_2_SfdHandle *)(handle), 0xFF000F05);
     }
     if (work->unk_DC != picture->unk_30) {

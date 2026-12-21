@@ -96,7 +96,7 @@ Obj_1_bss_85250 lbl_1_bss_85250 __attribute__((aligned(16)));
 
 void cloth_calc_task(void);
 void cloth_disp_task(void);
-void cloth_build_mesh(u32 arg0);
+void cloth_build_mesh(void *arg0);
 void cloth_swap_records(u32 arg0, u32 arg1, s32 arg2);
 f32 cloth_point_distance_sq(Point1024C4 *a, Point1024C4 *b);
 void cloth_update_wave_mode(void);
@@ -131,7 +131,7 @@ void cloth_init(u32 arg0, u32 arg1) {
     obj = *(u32 **)(((u8 *)p->unk_10) + 8) ;
     obj = *(u32 **)((u8 *)obj + idx * 8);
     if (obj != 0 && (obj[1] & 0x10)) {
-        cloth_build_mesh( (u32)(void *)(obj));
+        cloth_build_mesh(obj);
     }
 }
 
@@ -399,7 +399,7 @@ static inline f32 cloth_distance_sq(const Vec3 *a, const Vec3 *b) {
 
 struct fn_1_101BC4_Vtx { u8 pad_0[0x35]; u8 unk_35; };
 
-void cloth_build_mesh(u32 arg0) {
+void cloth_build_mesh(void *arg0) {
     Obj_1_bss_85250 *p_lbl_1_bss_85250;
     u32 v0;
     u32 v4;

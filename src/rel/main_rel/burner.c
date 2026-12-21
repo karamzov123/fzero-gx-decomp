@@ -411,7 +411,7 @@ void *fn_1_986A4(void) {
 }
 
 void fn_1_987D0(BurnerObj *obj) {
-    lbl_1_bss_6EA04->used[((u32)obj - (u32)lbl_1_bss_6EA04->objs) / sizeof(BurnerObj)] = 0;
+    lbl_1_bss_6EA04->used[((uintptr_t)obj - (uintptr_t)lbl_1_bss_6EA04->objs) / sizeof(BurnerObj)] = 0;
 }
 
 void fn_1_98804(BurnerObj *obj) {

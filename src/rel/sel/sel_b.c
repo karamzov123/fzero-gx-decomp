@@ -904,7 +904,7 @@ extern void fn_1_144F40(int, u8 *);
 extern void record_draw(void);
 extern u32 *fn_1_156198(u32 arg0);
 extern u64 fn_1_15AC10(void);
-extern void fn_1_1598C4(s32 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, u32 arg7, u64 arg8, u8 arg10);
+extern void fn_1_1598C4(s32 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, const void *arg7, u64 arg8, u8 arg10);
 extern void fn_1_159AE0(void);
 extern void fn_10_22998(u32 * arg0);
 extern void fn_10_10CA8(void);
@@ -8387,7 +8387,7 @@ void fn_10_2287C(void) {
         }
         fn_1_1598C4((((object->value & 0xfff)) + ((((object->value >> 12) & 0xff) * 1000) + (((object->value >> 20) & 0xff) * 60000))),
                     object->type, a, b, c, object->field_1c,
-                    lbl_10_bss_55CE0, (u32)lbl_1_bss_718E0.name, pair, 0);
+                    lbl_10_bss_55CE0, lbl_1_bss_718E0.name, pair, 0);
         fn_1_159AE0();
         fn_10_22998( (u32 *)(fn_10_2287C_SelObject *)(object));
     }

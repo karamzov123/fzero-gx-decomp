@@ -616,11 +616,11 @@ void stcoli_load(s32 course, s32 initModels) {
     RELOC(lbl_1_bss_3BE0->unk_44);
     RELOC(lbl_1_bss_3BE0->rec24);
     for (i = 0; i < lbl_1_bss_3BE0->rec24Count; i++) {
-        lbl_1_bss_3BE0->rec24[i].unk_0 = (void *)((u32)lbl_1_bss_3BE0 + (u32)lbl_1_bss_3BE0->rec24[i].unk_0);
+        lbl_1_bss_3BE0->rec24[i].unk_0 = OFFSET_TO_PTR(lbl_1_bss_3BE0, lbl_1_bss_3BE0->rec24[i].unk_0);
     }
     RELOC(lbl_1_bss_3BE0->words);
     for (i = 0; i < lbl_1_bss_3BE0->wordCount; i++) {
-        lbl_1_bss_3BE0->words[i] = (void *)((u32)lbl_1_bss_3BE0 + (u32)lbl_1_bss_3BE0->words[i]);
+        lbl_1_bss_3BE0->words[i] = OFFSET_TO_PTR(lbl_1_bss_3BE0, lbl_1_bss_3BE0->words[i]);
     }
     if (lbl_1_bss_3BE0->unk_80 != NULL) {
         ColiAnim *anim;
