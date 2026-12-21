@@ -167,7 +167,8 @@ u32 som_decode_file_sync(char *path, u8 *out, u8 *ctx) {
     if (fn_1_45730(path, &file) == 0) {
         return 0;
     }
-    // Header words are stored big-endian in the stream and read back little-endian.
+    /* Packing the first byte high preserves file order only on big-endian hosts. */
+#ifdef __MWERKS__
     hdr[0] = som_read_byte_sync(&file, ctx) << 24;
     hdr[0] |= som_read_byte_sync(&file, ctx) << 16;
     hdr[0] |= som_read_byte_sync(&file, ctx) << 8;
@@ -176,6 +177,11 @@ u32 som_decode_file_sync(char *path, u8 *out, u8 *ctx) {
     hdr[1] |= som_read_byte_sync(&file, ctx) << 16;
     hdr[1] |= som_read_byte_sync(&file, ctx) << 8;
     hdr[1] |= som_read_byte_sync(&file, ctx);
+#else
+    for (i = 0; i < 8; i++) {
+        ((u8 *)hdr)[i] = som_read_byte_sync(&file, ctx);
+    }
+#endif
     end = PPC_LWBRX(hdr, 0) + 8;
     size = PPC_LWBRX(hdr, 4);
     if (end == 0 || size == 0) {
@@ -294,6 +300,7 @@ u32 *som_decode_lzss_stream(SomSource *source, void *image) {
     buffers[0] = fn_1_45D0(__OSCurrHeap, lbl_1_data_5184, lbl_1_data_5188, 0x243);
     buffers[1] = fn_1_45D0(__OSCurrHeap, lbl_1_data_5184, lbl_1_data_5188, 0x244);
 
+#ifdef __MWERKS__
     header[0] = som_read_byte_async(file, buffers) << 24;
     header[0] |= som_read_byte_async(file, buffers) << 16;
     header[0] |= som_read_byte_async(file, buffers) << 8;
@@ -302,6 +309,11 @@ u32 *som_decode_lzss_stream(SomSource *source, void *image) {
     header[1] |= som_read_byte_async(file, buffers) << 16;
     header[1] |= som_read_byte_async(file, buffers) << 8;
     header[1] |= som_read_byte_async(file, buffers);
+#else
+    for (i = 0; i < 8; i++) {
+        ((u8 *)header)[i] = som_read_byte_async(file, buffers);
+    }
+#endif
 
     end = PPC_LWBRX(header, 0) + 8;
     size = PPC_LWBRX(header, 4);
