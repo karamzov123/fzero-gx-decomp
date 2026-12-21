@@ -1,5 +1,6 @@
 #include "types.h"
 #include "rel/main_rel/load_api.h"
+#include "rel/main_rel/som_api.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dolphin/os/OSArena.h"
 #include "dolphin/os/OSCache.h"
@@ -23,10 +24,8 @@ extern int fn_80008F88(int, int);
 extern void fn_8006FDEC(void);
 extern void fn_1_4DDC0(void);
 extern void fn_1_4F724(void);
-extern u32 OSAllocFromArenaLo(u32, u32);
-extern u32 OSAllocFromArenaHi(u32, u32);
-extern u32 som_decode_mem(u32, u32);
-extern u32 som_decode_file_async(void *, u32);
+extern void *OSAllocFromArenaLo(u32, u32);
+extern void *OSAllocFromArenaHi(u32, u32);
 typedef enum { GX_TF_I4, GX_TF_I8, GX_TF_IA4, GX_TF_IA8, GX_TF_RGB565, GX_TF_RGB5A3, GX_TF_RGBA8, GX_TF_CMPR=14 } GXTexFmt;
 typedef struct { u32 dummy[8]; } GXTexObj;
 typedef enum { GX_CLAMP, GX_REPEAT, GX_MIRROR, GX_MAX_TEXWRAPMODE } GXTexWrapMode;
@@ -53,39 +52,29 @@ char lbl_1_data_1A3AC[5] = "none";
    (four for the fallback lookup, two for the arg3 guard in fn_1_47AD4). */
 #define BITMAP_LINE(usa) ((usa) + VERSION_SELECT(0, 6, 0))
 
-typedef struct {
- u32 unk_0;
- u32 unk_4[1];
- u8 pad_8[0x18];
- u32 unk_20;
- u8 unk_24;
- u8 pad_25[3];
-} Obj_1_47AD4_Arg0;
 typedef struct { u32 unk_0; u8 pad_4[0x58]; } Sig_1_47AD4_Info;
 typedef struct { u32 unk_0; u32 unk_4; u16 unk_8; u16 unk_A; } Tex_1_47AD4_Entry;
-typedef struct { u32 count; u32 entries; u8 pad_8[4]; u32 tex_objs; } Bmp_1_47AD4_Dst;
-s32 fn_1_47AD4(BitmapResource *arg0_bmp,s32 arg1,s32 arg2,s32 arg3) {
- Obj_1_47AD4_Arg0 *arg0 = (Obj_1_47AD4_Arg0 *)arg0_bmp;
- Tex_1_47AD4_Entry *entry;
+s32 fn_1_47AD4(BitmapResource *arg0,s32 arg1,s32 arg2,s32 arg3) {
+ BitmapImageInfo *entry;
  Sig_1_47AD4_Info info;
- Bmp_1_47AD4_Dst *dst;
- u32 hdr;
- u32 arena;
+ BitmapImages *dst;
+ u8 *hdr;
+ void *arena;
  const char *name;
  u32 sizeA;
  u32 sizeB;
  u32 sizeC;
  u32 handle;
  u32 i;
- u32 tmp;
+ void *tmp;
  s32 len;
  s32 tmp_fn_1_45850;
  fn_8006FDEC();
- name=(const char *)(*((lbl_801A66B4) + arg0->unk_4));
+ name=arg0->paths[lbl_801A66B4];
 #if VERSION == VERSION_PAL
  /* PAL falls back to the first language's file when the selected one is missing. */
  if(fn_1_45730((void *)name,&info)==0) {
-  name=(const char *)arg0->unk_4[0];
+  name=arg0->paths[0];
   if(fn_1_45730((void *)name,&info)==0) return 0;
  }
 #else
@@ -100,28 +89,28 @@ s32 fn_1_47AD4(BitmapResource *arg0_bmp,s32 arg1,s32 arg2,s32 arg3) {
   sizeB=(PPC_LWBRX(lbl_1_bss_3E000,4)+0x1F)&~0x1F;
   if(arg3!=0) {
    if(arg2!=0) {
-    arena=(u32)OSGetArenaHi();
-    dst=(Bmp_1_47AD4_Dst *)OSAllocFromArenaLo(sizeB+0x10,0x20);
+    arena=OSGetArenaHi();
+    dst=OSAllocFromArenaLo(sizeB+sizeof(*dst),0x20);
     tmp=OSAllocFromArenaHi(sizeA,0x20);
-   } else dst=(Bmp_1_47AD4_Dst *)fn_1_45D0(handle,sizeB+0x10, (const char *)lbl_1_data_1A368,VERSION_SELECT(0x12F, 307, 0x12F));
-  } else dst=(Bmp_1_47AD4_Dst *)arg0->unk_20;
-  hdr=((u32)dst+0x2F)&~0x1F;
+   } else dst=fn_1_45D0(handle,sizeB+sizeof(*dst), (const char *)lbl_1_data_1A368,VERSION_SELECT(0x12F, 307, 0x12F));
+  } else dst=arg0->images;
+  hdr=(u8 *)(((uintptr_t)(dst+1)+0x1F)&~(uintptr_t)0x1F);
   if(arg2!=0) {
-   if(fn_1_458A0(&info,(void *)tmp,sizeA,0)<0) return 0;
+   if(fn_1_458A0(&info,tmp,sizeA,0)<0) return 0;
    tmp_fn_1_45850 = fn_1_45850(&info);
    if(tmp_fn_1_45850==0) return 0;
    som_decode_mem(tmp,hdr);
-  } else if(som_decode_file_async((void *)name,hdr)==0) return 0;
-  DCFlushRange((void *)hdr,sizeB);
-  if(arg2!=0) OSSetArenaHi((void *)arena);
+  } else if(som_decode_file_async(name,hdr)==0) return 0;
+  DCFlushRange(hdr,sizeB);
+  if(arg2!=0) OSSetArenaHi(arena);
  } else {
   sizeC=(fn_1_45B2C(&info)+0x1F)&~0x1F;
   if(arg3!=0) {
-   if(arg2!=0) dst=(Bmp_1_47AD4_Dst *)OSAllocFromArenaLo(sizeC+0x20,0x20);
-   else dst=(Bmp_1_47AD4_Dst *)fn_1_45D0(handle,sizeC+0x20, (const char *)lbl_1_data_1A368,VERSION_SELECT(0x156, 346, 0x156));
-  } else dst=(Bmp_1_47AD4_Dst *)arg0->unk_20;
-  hdr=((u32)dst+0x2F)&~0x1F;
-  fn_1_458A0(&info,(void *)hdr,sizeC,0);
+   if(arg2!=0) dst=OSAllocFromArenaLo(sizeC+0x20,0x20);
+   else dst=fn_1_45D0(handle,sizeC+0x20, (const char *)lbl_1_data_1A368,VERSION_SELECT(0x156, 346, 0x156));
+  } else dst=arg0->images;
+  hdr=(u8 *)(((uintptr_t)(dst+1)+0x1F)&~(uintptr_t)0x1F);
+  fn_1_458A0(&info,hdr,sizeC,0);
   tmp_fn_1_45850 = fn_1_45850(&info);
   tmp_fn_1_45850;
  }
@@ -129,29 +118,29 @@ s32 fn_1_47AD4(BitmapResource *arg0_bmp,s32 arg1,s32 arg2,s32 arg3) {
  /* PAL rebuilds the texture header only when it allocated a new buffer. */
  if(arg3!=0) {
   dst->count=*(u32 *)hdr;
-  dst->entries=hdr+4;
-  if(arg2!=0) dst->tex_objs=OSAllocFromArenaLo(dst->count<<5,0x20);
-  else dst->tex_objs=(u32)fn_1_45D0(handle,dst->count<<5, (const char *)lbl_1_data_1A368,365);
+  dst->info=(BitmapImageInfo *)(hdr+4);
+  if(arg2!=0) dst->textures=OSAllocFromArenaLo(dst->count<<5,0x20);
+  else dst->textures=fn_1_45D0(handle,dst->count<<5, (const char *)lbl_1_data_1A368,365);
  }
 #else
  dst->count=*(u32 *)hdr;
- dst->entries=hdr+4;
- if(arg2!=0) dst->tex_objs=OSAllocFromArenaLo(dst->count<<5,0x20);
- else dst->tex_objs=(u32)fn_1_45D0(handle,dst->count<<5, (const char *)lbl_1_data_1A368,0x168);
+ dst->info=(BitmapImageInfo *)(hdr+4);
+ if(arg2!=0) dst->textures=OSAllocFromArenaLo(dst->count<<5,0x20);
+ else dst->textures=fn_1_45D0(handle,dst->count<<5, (const char *)lbl_1_data_1A368,0x168);
 #endif
  for(i=0;i<dst->count;i++) {
   u32 flags;
   u8 *data;
-  entry=(Tex_1_47AD4_Entry *)(dst->entries+i*0x10);
-  flags=entry->unk_0;
-  data=(u8 *)hdr+entry->unk_4;
-  if((flags&0x100)==0 && entry->unk_8!=0 && entry->unk_A!=0)
-   GXInitTexObj((GXTexObj *)(dst->tex_objs+i*0x20),data,entry->unk_8,entry->unk_A,(GXTexFmt)(flags&0x1F),GX_CLAMP,GX_CLAMP,0);
+  entry=&dst->info[i];
+  flags=entry->flags;
+  data=hdr+entry->offset;
+  if((flags&0x100)==0 && entry->width!=0 && entry->height!=0)
+   GXInitTexObj((GXTexObj *)dst->textures[i],data,entry->width,entry->height,(GXTexFmt)(flags&0x1F),GX_CLAMP,GX_CLAMP,0);
  }
  GXInvalidateTexAll();
- arg0->unk_24=arg1;
- arg0->unk_0=1;
- arg0->unk_20=(u32)dst;
+ arg0->heap=arg1;
+ arg0->loaded=1;
+ arg0->images=dst;
  fn_1_4877C();
  return 1;
 }

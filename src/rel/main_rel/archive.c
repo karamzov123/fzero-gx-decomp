@@ -1,5 +1,6 @@
 #include "types.h"
 #include "rel/main_rel/load_api.h"
+#include "rel/main_rel/som_api.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
@@ -12,8 +13,7 @@
 
 extern s32 lbl_1_bss_897A4;
 extern s32 lbl_1_bss_897A8;
-extern u32 fn_1_12A4B0(void *arg0, s32 arg1, s32 arg2);
-extern u32 som_decode_image_async();
+extern ARCHeader *fn_1_12A4B0(void *arg0, s32 arg1, s32 arg2);
 extern void *fn_1_D38A4(void *data, void *base);
 extern void *fn_1_D3884(void *name);
 extern u32 fn_1_12A350(char *name, u32 arg1);
@@ -113,7 +113,7 @@ found:
         } else {
             flag = 0;
         }
-        if (ARCInitHandle((ARCHeader *)fn_1_12A4B0(buf, flag, arg1),
+        if (ARCInitHandle(fn_1_12A4B0(buf, flag, arg1),
                         &lbl_1_bss_897AC.entries[lbl_1_bss_897A0].handle) == 0) {
             OSPanic(lbl_1_data_40608, 0x94, badFormat);
         }
@@ -129,7 +129,7 @@ found:
 /* fzgx:end fn_1_12A350 */
 
 /* fzgx:begin fn_1_12A4B0 */
-u32 fn_1_12A4B0(void *arg0, s32 arg1, s32 arg2) {
+ARCHeader *fn_1_12A4B0(void *arg0, s32 arg1, s32 arg2) {
     void *tmp2;
     u32 size;
     void *hp;
@@ -180,7 +180,7 @@ u32 fn_1_12A4B0(void *arg0, s32 arg1, s32 arg2) {
         fn_1_45850(arg0);
     }
 
-    return (uintptr_t)lbl_1_bss_897AC.entries[lbl_1_bss_897A0].data;
+    return lbl_1_bss_897AC.entries[lbl_1_bss_897A0].data;
 }
 /* fzgx:end fn_1_12A4B0 */
 

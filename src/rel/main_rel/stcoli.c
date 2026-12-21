@@ -1,5 +1,6 @@
 #include "types.h"
 #include "rel/main_rel/load_api.h"
+#include "rel/main_rel/som_api.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
@@ -299,7 +300,6 @@ typedef struct ColiRuntime {
 } ColiRuntime;
 
 extern void fn_800793D4(void *, int, u32);
-extern void som_decode_mem(void *, void *);
 extern void fn_1_9D420(void *, s32);
 extern void fn_1_9D77C(void *, s32);
 extern u8 lbl_1_bss_3BC0[32];
