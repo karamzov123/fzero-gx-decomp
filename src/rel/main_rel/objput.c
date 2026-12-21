@@ -89,10 +89,10 @@ extern u32 fn_80070DE0(u32);
 extern u32 fn_80070DF0(u32);
 extern void fn_800749B0(s32 index, void *mtx);
 extern void fn_800780A4(ObjPutObject *obj);
-extern void *fn_1_5448C(ObjPutVec *pos);
-extern void *fn_1_54448(s32 index);
-extern void *fn_1_548AC(s32 size);
-extern void fn_1_5489C(void *entry, void *node);
+extern void *ord_tbl_get_entry_for_pos(ObjPutVec *pos);
+extern void *ord_tbl_get_entry(s32 index);
+extern void *ord_tbl_alloc_node(s32 size);
+extern void ord_tbl_insert_node(void *entry, void *node);
 extern u16 light_get_cur_set(void);
 extern void light_apply_set(u16 value);
 extern s32 test_scaled_sphere_in_frustum(ObjPutVec *center, f32 radius, f32 scale);
@@ -186,8 +186,8 @@ void fn_1_55210(ObjPutObject *obj) {
             fn_1_563E4(&lbl_1_bss_6C7A4);
             fn_800780A4(obj);
         }
-        entry = fn_1_5448C(&obj->pos);
-        node = fn_1_548AC(sizeof(ObjPutNode));
+        entry = ord_tbl_get_entry_for_pos(&obj->pos);
+        node = ord_tbl_alloc_node(sizeof(ObjPutNode));
         if (node != NULL) {
             node->drawFunc = fn_1_55EA0;
             node->obj = obj;
@@ -198,7 +198,7 @@ void fn_1_55210(ObjPutObject *obj) {
             for (i = 0; i < 4; i++) {
                 /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
                 if (PPC_RLWNM(lbl_1_bss_6C7CC.lightMask, (i + 1) & 31, 31, 31) != 0) {
-                    node->lights[i] = fn_1_548AC(sizeof(ObjPutMtx));
+                    node->lights[i] = ord_tbl_alloc_node(sizeof(ObjPutMtx));
                     if (node->lights[i] != NULL) {
                         lbl_8006DD14(&lbl_801A66CC->lights[i], node->lights[i]);
                     } else {
@@ -209,7 +209,7 @@ void fn_1_55210(ObjPutObject *obj) {
                 }
             }
             if (ok != 0) {
-                fn_1_5489C(entry, node);
+                ord_tbl_insert_node(entry, node);
             }
         }
         fn_1_56530();
@@ -233,8 +233,8 @@ void fn_1_553C4(ObjPutObject *obj, s32 index) {
             fn_1_563E4(&lbl_1_bss_6C7A4);
             fn_800780A4(obj);
         }
-        entry = fn_1_54448(index);
-        node = fn_1_548AC(sizeof(ObjPutNode));
+        entry = ord_tbl_get_entry(index);
+        node = ord_tbl_alloc_node(sizeof(ObjPutNode));
         if (node != NULL) {
             node->drawFunc = fn_1_55EA0;
             node->obj = obj;
@@ -245,7 +245,7 @@ void fn_1_553C4(ObjPutObject *obj, s32 index) {
             for (i = 0; i < 4; i++) {
                 /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
                 if (PPC_RLWNM(lbl_1_bss_6C7CC.lightMask, (i + 1) & 31, 31, 31) != 0) {
-                    node->lights[i] = fn_1_548AC(sizeof(ObjPutMtx));
+                    node->lights[i] = ord_tbl_alloc_node(sizeof(ObjPutMtx));
                     if (node->lights[i] != NULL) {
                         lbl_8006DD14(&lbl_801A66CC->lights[i], node->lights[i]);
                     } else {
@@ -256,7 +256,7 @@ void fn_1_553C4(ObjPutObject *obj, s32 index) {
                 }
             }
             if (ok != 0) {
-                fn_1_5489C(entry, node);
+                ord_tbl_insert_node(entry, node);
             }
         }
         fn_1_56530();
@@ -331,8 +331,8 @@ void fn_1_557C4(ObjPutObject *obj) {
     s32 ok;
     s32 i;
 
-    entry = fn_1_5448C(&obj->pos);
-    node = fn_1_548AC(sizeof(ObjPutNode));
+    entry = ord_tbl_get_entry_for_pos(&obj->pos);
+    node = ord_tbl_alloc_node(sizeof(ObjPutNode));
     if (node != NULL) {
         ok = 1;
         node->drawFunc = fn_1_55C48;
@@ -343,7 +343,7 @@ void fn_1_557C4(ObjPutObject *obj) {
         for (i = 0; i < 4; i++) {
             /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
             if (PPC_RLWNM(lbl_1_bss_6C7CC.lightMask, (i + 1) & 31, 31, 31) != 0) {
-                node->lights[i] = fn_1_548AC(sizeof(ObjPutMtx));
+                node->lights[i] = ord_tbl_alloc_node(sizeof(ObjPutMtx));
                 if (node->lights[i] != NULL) {
                     lbl_8006DD14(&lbl_801A66CC->lights[i], node->lights[i]);
                 } else {
@@ -354,7 +354,7 @@ void fn_1_557C4(ObjPutObject *obj) {
             }
         }
         if (ok != 0) {
-            fn_1_5489C(entry, node);
+            ord_tbl_insert_node(entry, node);
         }
     }
     fn_1_56530();
@@ -367,8 +367,8 @@ void fn_1_55924(ObjPutObject *obj, s32 index) {
     s32 ok;
     s32 i;
 
-    entry = fn_1_54448(index);
-    node = fn_1_548AC(sizeof(ObjPutNode));
+    entry = ord_tbl_get_entry(index);
+    node = ord_tbl_alloc_node(sizeof(ObjPutNode));
     if (node != NULL) {
         node->drawFunc = fn_1_55C48;
         node->obj = obj;
@@ -379,7 +379,7 @@ void fn_1_55924(ObjPutObject *obj, s32 index) {
         for (i = 0; i < 4; i++) {
             /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
             if (PPC_RLWNM(lbl_1_bss_6C7CC.lightMask, (i + 1) & 31, 31, 31)) {
-                node->lights[i] = fn_1_548AC(sizeof(ObjPutMtx));
+                node->lights[i] = ord_tbl_alloc_node(sizeof(ObjPutMtx));
                 if (node->lights[i] != NULL) {
                     lbl_8006DD14(&lbl_801A66CC->lights[i], node->lights[i]);
                 } else {
@@ -390,7 +390,7 @@ void fn_1_55924(ObjPutObject *obj, s32 index) {
             }
         }
         if (ok != 0) {
-            fn_1_5489C(entry, node);
+            ord_tbl_insert_node(entry, node);
         }
     }
     fn_1_56530();
@@ -404,8 +404,8 @@ void fn_1_55A84(ObjPutCallback callback, ObjPutObject *obj, void *arg0, void *ar
     s32 i;
 
     if (obj->unk_1C != 0 || 1.0f != lbl_1_bss_6C7A4.scale) {
-        entry = fn_1_5448C(&obj->pos);
-        node = fn_1_548AC(sizeof(ObjPutCallbackNode));
+        entry = ord_tbl_get_entry_for_pos(&obj->pos);
+        node = ord_tbl_alloc_node(sizeof(ObjPutCallbackNode));
         if (node != NULL) {
             ok = 1;
             node->node.drawFunc = (void (*)(ObjPutNode *))fn_1_55D6C;
@@ -416,7 +416,7 @@ void fn_1_55A84(ObjPutCallback callback, ObjPutObject *obj, void *arg0, void *ar
             for (i = 0; i < 4; i++) {
                 /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
                 if (PPC_RLWNM(lbl_1_bss_6C7CC.lightMask, (i + 1) & 31, 31, 31) != 0) {
-                    node->node.lights[i] = fn_1_548AC(sizeof(ObjPutMtx));
+                    node->node.lights[i] = ord_tbl_alloc_node(sizeof(ObjPutMtx));
                     if (node->node.lights[i] != NULL) {
                         lbl_8006DD14(&lbl_801A66CC->lights[i], node->node.lights[i]);
                     } else {
@@ -430,7 +430,7 @@ void fn_1_55A84(ObjPutCallback callback, ObjPutObject *obj, void *arg0, void *ar
             node->arg1 = arg1;
             node->callback = callback;
             if (ok != 0) {
-                fn_1_5489C(entry, node);
+                ord_tbl_insert_node(entry, node);
             }
         }
         fn_1_56530();

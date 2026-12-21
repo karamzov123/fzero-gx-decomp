@@ -55,7 +55,7 @@ extern float *cft_ptr_cb_rgb;
 extern float *cft_ptr_cr_rgb;
 extern CFTMtx3D cft_yuv_rgb_coeff;
 extern CFTMtx3D cft_basic_ccir601;
-extern void fn_12_3E09C(const void *, void *, s32, s32);
+extern void CFTFX_Ycc420ToYuyv(const void *, void *, s32, s32);
 void mwPlyCalcYccPlaneFromBuf(void *buffer, int width, int height, MwsYccPlane *output);
 
 /* The functions are in reverse order because the unit is built with -inline auto,deferred, which emits them from the
@@ -82,7 +82,7 @@ CFTMtx3D lbl_12_bss_1E088;
 
 #define cft_rgb_yuv_ccir601 lbl_12_data_EC4
 
-/* --- rel/movie_module/fn_12_3E09C.c --- */
+/* --- rel/movie_module/CFTFX_Ycc420ToYuyv.c --- */
 
 
 static inline u32 cftPackEvenPixels(u32 luma, u16 chroma) {
@@ -101,7 +101,7 @@ static inline void cftStorePixelQuad(u32 *first_output, u32 *second_output, u32 
     second_output[0] = cftPackEvenPixels(second_luma, second_chroma);
 }
 
-void fn_12_3E09C(const void *source, void *destination, s32 width, s32 height) {
+void CFTFX_Ycc420ToYuyv(const void *source, void *destination, s32 width, s32 height) {
     MwsYccPlane planes;
     u8 *y0;
     u8 *y1;
@@ -187,11 +187,11 @@ void fn_12_3E09C(const void *source, void *destination, s32 width, s32 height) {
 }
 
 
-/* --- rel/movie_module/fn_12_3DF08.c --- */
-/* fn_12_3DF08, from the CC0 MK Deception decomp (cftfx.c) */
+/* --- rel/movie_module/CFTFX_Ycc420ToArgb8888.c --- */
+/* CFTFX_Ycc420ToArgb8888, from the CC0 MK Deception decomp (cftfx.c) */
 
 
-void fn_12_3DF08(const CFTYcc420Planar *source, const CFTArgb8888Output *destination) {
+void CFTFX_Ycc420ToArgb8888(const CFTYcc420Planar *source, const CFTArgb8888Output *destination) {
     s32 block_y;
     s32 block_x;
     s32 width_in_blocks = destination->width / 4;
@@ -239,12 +239,12 @@ void fn_12_3DF08(const CFTYcc420Planar *source, const CFTArgb8888Output *destina
 }
 
 
-/* --- rel/movie_module/fn_12_3DCF0.c --- */
-/* fn_12_3DCF0, from the CC0 MK Deception decomp (cftfx.c) */
+/* --- rel/movie_module/CFTFX_Ycc420ToArgb8888Tbl.c --- */
+/* CFTFX_Ycc420ToArgb8888Tbl, from the CC0 MK Deception decomp (cftfx.c) */
 
 typedef float CFTArgbTable[3][256][4];
 
-u32 fn_12_3DCF0(const CFTYcc420Planar *source, const CFTArgb8888Output *destination, const u8 *table) { s32 rewind;
+u32 CFTFX_Ycc420ToArgb8888Tbl(const CFTYcc420Planar *source, const CFTArgb8888Output *destination, const u8 *table) { s32 rewind;
     s32 output_skip;
     const u8 *y = source->y;
     const u8 *row4;
@@ -306,13 +306,13 @@ u32 fn_12_3DCF0(const CFTYcc420Planar *source, const CFTArgb8888Output *destinat
 }
 
 
-/* --- rel/movie_module/fn_12_3DCEC.c --- */
-// fn_12_3DCEC: empty in retail (single blr).
-void fn_12_3DCEC(void) {
+/* --- rel/movie_module/CFTFX_NoopA.c --- */
+// CFTFX_NoopA: empty in retail (single blr).
+void CFTFX_NoopA(void) {
 }
 
 
-/* --- rel/movie_module/fn_12_3DBE0.c --- */
+/* --- rel/movie_module/CFTFX_Ycc420ToRgba8Tile.c --- */
 typedef struct MovieDst {
     u32 pad0;
     u8 *data;
@@ -334,7 +334,7 @@ static inline void cftPackHighPair(const u32 *table, u32 high, u32 low, u32 *out
 
 /* Packs the luma of every 4x4 pixel block through a table of 32-bit entries: the high halves go to the first 32 bytes
  * of the GX RGBA8 tile (alpha, red) and the low halves to the second 32 bytes (green, blue). */
-void fn_12_3DBE0(const CFTYcc420Planar *source, const MovieDst *destination, const u32 *table) {
+void CFTFX_Ycc420ToRgba8Tile(const CFTYcc420Planar *source, const MovieDst *destination, const u32 *table) {
     s32 width;
     u32 offset3;
     s32 x;
@@ -422,17 +422,17 @@ void fn_12_3DBE0(const CFTYcc420Planar *source, const MovieDst *destination, con
 }
 
 
-/* --- rel/movie_module/fn_12_3DBDC.c --- */
+/* --- rel/movie_module/CFTFX_NoopB.c --- */
 /* Build setting, not a device: this unit is built with -use_lmw_stmw on, like every other C unit of movie_module
  * (79 units). Retail evidence (2026-12-04, all movie_module objects): all 113 functions that save 5 or more GPRs use
  * stmw/lmw and none saves them with individual stw or _savegpr; functions saving 1-4 GPRs use stw (MWCC's threshold
- * under this flag). In this file: 4 stmw functions (6-11 registers: fn_12_3D968, fn_12_3DBE0, fn_12_3DCF0,
- * fn_12_3E09C) and 2 functions saving 1-2 registers with stw (fn_12_3D740, fn_12_3DF08).
+ * under this flag). In this file: 4 stmw functions (6-11 registers: fn_12_3D968, CFTFX_Ycc420ToRgba8Tile, CFTFX_Ycc420ToArgb8888Tbl,
+ * CFTFX_Ycc420ToYuyv) and 2 functions saving 1-2 registers with stw (fn_12_3D740, CFTFX_Ycc420ToArgb8888).
  * So the CRI Sofdec objects were built with lmw/stmw on. */
 
-/* --- rel/movie_module/fn_12_3DBDC.c --- */
-// fn_12_3DBDC: empty in retail (single blr).
-void fn_12_3DBDC(void) {
+/* --- rel/movie_module/CFTFX_NoopB.c --- */
+// CFTFX_NoopB: empty in retail (single blr).
+void CFTFX_NoopB(void) {
 }
 
 
@@ -521,26 +521,26 @@ void fn_12_3D740(void* buffer)
 }
 
 
-/* --- rel/movie_module/fn_12_3D73C.c --- */
-// fn_12_3D73C: empty in retail (single blr).
-void fn_12_3D73C(void) {
+/* --- rel/movie_module/CFTFX_NoopC.c --- */
+// CFTFX_NoopC: empty in retail (single blr).
+void CFTFX_NoopC(void) {
 }
 
 
-/* --- rel/movie_module/fn_12_3D738.c --- */
-// fn_12_3D738: empty in retail (single blr).
-void fn_12_3D738(void) {
+/* --- rel/movie_module/CFTFX_NoopD.c --- */
+// CFTFX_NoopD: empty in retail (single blr).
+void CFTFX_NoopD(void) {
 }
 
 
-/* --- rel/movie_module/fn_12_3D734.c --- */
-// fn_12_3D734: empty in retail (single blr).
-void fn_12_3D734(void) {
+/* --- rel/movie_module/CFTFX_NoopE.c --- */
+// CFTFX_NoopE: empty in retail (single blr).
+void CFTFX_NoopE(void) {
 }
 
 
-/* --- rel/movie_module/fn_12_3D730.c --- */
-// fn_12_3D730: empty in retail (single blr).
-void fn_12_3D730(void) {
+/* --- rel/movie_module/CFTFX_NoopF.c --- */
+// CFTFX_NoopF: empty in retail (single blr).
+void CFTFX_NoopF(void) {
 }
 

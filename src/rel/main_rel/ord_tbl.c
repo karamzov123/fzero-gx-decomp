@@ -36,34 +36,34 @@ typedef struct {
 extern void ptclput_draw(void);
 extern void fn_1_58248(void);
 
-void fn_1_54320(void);
-void fn_1_54668(OrdTblNode *ordTbl, s32 count, u32 order);
-void fn_1_547F8(OrdTblNode *node);
-void fn_1_54848(void);
+void ord_tbl_reset(void);
+void clear_ord_table(OrdTblNode *ordTbl, s32 count, u32 order);
+void ord_tbl_draw_nodes(OrdTblNode *node);
+void ord_tbl_reset_alloc(void);
 
-/* The table's entries (0x1000 nodes); _prolog passes it to fn_1_542C4. */
+/* The table's entries (0x1000 nodes); _prolog passes it to ord_tbl_init. */
 OrdTblNode lbl_1_bss_64710[0x1000];
 
 /* Sets the table buffer and depth range, then resets the table (SMB1 ord_tbl_init). */
-void fn_1_542C4(OrdTblNode *buffer, s32 maxEntries, f32 depthOffset, f32 minDepth, f32 maxDepth) {
+void ord_tbl_init(OrdTblNode *buffer, s32 maxEntries, f32 depthOffset, f32 minDepth, f32 maxDepth) {
     lbl_801A66CC->entries = buffer;
     lbl_801A66CC->maxEntries = maxEntries;
     lbl_801A66CC->depthOffset = depthOffset;
     lbl_801A66CC->minDepth = minDepth;
     lbl_801A66CC->maxDepth = maxDepth;
     lbl_801A66CC->depthRange = maxDepth - minDepth;
-    fn_1_54320();
+    ord_tbl_reset();
 }
 
 /* Relinks every entry and resets the used range (SMB1 ord_tbl_reset). */
-void fn_1_54320(void) {
-    fn_1_54668(lbl_801A66CC->entries, lbl_801A66CC->maxEntries, 1);
+void ord_tbl_reset(void) {
+    clear_ord_table(lbl_801A66CC->entries, lbl_801A66CC->maxEntries, 1);
     lbl_801A66CC->lastEntry = &lbl_801A66CC->entries[lbl_801A66CC->maxEntries - 1];
     lbl_801A66CC->firstEntry = &lbl_801A66CC->entries[0];
 }
 
 /* Returns the entry for a view-space depth z. */
-OrdTblNode *fn_1_54384(f32 z) {
+OrdTblNode *ord_tbl_get_entry_for_z(f32 z) {
     f32 depth;
     s32 index;
     OrdTblNode *entry;
@@ -89,7 +89,7 @@ OrdTblNode *fn_1_54384(f32 z) {
 }
 
 /* Returns the entry at a fixed index. */
-OrdTblNode *fn_1_54448(s32 index) {
+OrdTblNode *ord_tbl_get_entry(s32 index) {
     OrdTblNode *entry;
 
     entry = &lbl_801A66CC->entries[index];
@@ -103,7 +103,7 @@ OrdTblNode *fn_1_54448(s32 index) {
 }
 
 /* Returns the entry for the view depth of pos (SMB1 ord_tbl_get_entry_for_pos). */
-OrdTblNode *fn_1_5448C(OrdTblVec *pos) {
+OrdTblNode *ord_tbl_get_entry_for_pos(OrdTblVec *pos) {
     OrdTblVec posView;
     f32 x, y, z;
     f32 minDepth;
@@ -150,15 +150,15 @@ void DrawOrdSys(void) {
         if (lbl_801A66CC->lastEntry > &lbl_801A66CC->entries[0]) {
             lbl_801A66CC->lastEntry[-1].next = NULL;
         }
-        fn_1_547F8(lbl_801A66CC->firstEntry);
+        ord_tbl_draw_nodes(lbl_801A66CC->firstEntry);
     }
-    fn_1_54320();
+    ord_tbl_reset();
     ptclput_draw();
     fn_1_58248();
 }
 
 /* Clears the nodes and links them first-to-last or last-to-first (SMB1 clear_ord_table). */
-void fn_1_54668(OrdTblNode *ordTbl, s32 count, u32 order) {
+void clear_ord_table(OrdTblNode *ordTbl, s32 count, u32 order) {
     s32 i;
     OrdTblNode *node;
 
@@ -181,11 +181,11 @@ void fn_1_54668(OrdTblNode *ordTbl, s32 count, u32 order) {
         node->next = NULL;
         node->drawFunc = NULL;
     }
-    fn_1_54848();
+    ord_tbl_reset_alloc();
 }
 
 /* Calls the draw callback of each node in the list (SMB1 draw_nodes). */
-void fn_1_547F8(OrdTblNode *node) {
+void ord_tbl_draw_nodes(OrdTblNode *node) {
     while (node != NULL) {
         if (node->drawFunc != NULL) {
             node->drawFunc(node);
@@ -195,26 +195,26 @@ void fn_1_547F8(OrdTblNode *node) {
 }
 
 /* Rewinds the node allocator (SMB1 reset_alloc_info). */
-void fn_1_54848(void) {
+void ord_tbl_reset_alloc(void) {
     lbl_801A66CC->currPtr = lbl_801A66CC->initPtr;
     lbl_801A66CC->currSize = lbl_801A66CC->initSize;
 }
 
 /* Sets the node allocator's buffer (SMB1 ord_tbl_init_buffer). */
-void fn_1_54868(void *addr, u32 size) {
+void ord_tbl_init_buffer(void *addr, u32 size) {
     lbl_801A66CC->initPtr = addr;
     lbl_801A66CC->initSize = size;
-    fn_1_54848();
+    ord_tbl_reset_alloc();
 }
 
 /* Inserts a node after a table entry (SMB1 ord_tbl_insert_node). */
-void fn_1_5489C(OrdTblNode *tblEntry, OrdTblNode *newNode) {
+void ord_tbl_insert_node(OrdTblNode *tblEntry, OrdTblNode *newNode) {
     newNode->next = tblEntry->next;
     tblEntry->next = newNode;
 }
 
 /* Allocates from the node buffer; NULL when it is full (SMB1 ord_tbl_alloc_node panics instead). */
-void *fn_1_548AC(u32 size) {
+void *ord_tbl_alloc_node(u32 size) {
     void *ptr;
 
     if (lbl_801A66CC->currSize < size) {
@@ -227,7 +227,7 @@ void *fn_1_548AC(u32 size) {
 }
 
 /* Returns the index of a table entry, or -1. */
-s32 fn_1_548EC(OrdTblNode *entry) {
+s32 ord_tbl_get_entry_index(OrdTblNode *entry) {
     s32 i;
 
     for (i = 0; i < 0x1000; i++) {

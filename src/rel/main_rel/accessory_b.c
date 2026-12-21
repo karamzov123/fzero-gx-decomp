@@ -71,9 +71,9 @@ extern void fn_1_49514(void *);
 extern void fn_1_52070(u32);
 extern void fn_1_520A0(void);
 extern void fn_1_520CC(void);
-extern void *fn_1_5448C(void *);
-extern void fn_1_5489C(void *, void *);
-extern void *fn_1_548AC(u32);
+extern void *ord_tbl_get_entry_for_pos(void *);
+extern void ord_tbl_insert_node(void *, void *);
+extern void *ord_tbl_alloc_node(u32);
 extern void *fn_1_55210(void *);
 extern s32 fn_1_6B48(u32 index);
 extern s32 fn_1_6EC0(u8);
@@ -645,7 +645,7 @@ void accessory_b_draw_marker_tag(void *arg0, struct Vec3 *arg1, u8 *arg2, void *
     lbl_8006E14C(v2);
     if (arg2 != 0) {
         arg2[0x10] = 0;
-        arg4 = fn_1_548AC(0x50);
+        arg4 = ord_tbl_alloc_node(0x50);
         if (arg4 != 0) {
 {
     u32 loc_8[3] = {0, 0, 0};
@@ -654,7 +654,7 @@ void accessory_b_draw_marker_tag(void *arg0, struct Vec3 *arg1, u8 *arg2, void *
             data->unk_38 = 1.0f / v2;
             data->unk_04 = (void *)accessory_b_draw_tag_text;
             strcpy(data->unk_3C, (const char *)arg2);
-            fn_1_5489C(fn_1_5448C(loc_8), data);
+            ord_tbl_insert_node(ord_tbl_get_entry_for_pos(loc_8), data);
 }
         }
     } else {

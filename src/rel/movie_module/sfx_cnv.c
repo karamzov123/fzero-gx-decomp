@@ -194,9 +194,9 @@ typedef struct MovieArgs {
 } MovieArgs;
 extern void SFX_ReportError(void *handle, void *frame, const char *message);
 extern void SFXZ_MakeZ32Table(u32, u32, u32);
-extern void fn_12_3DBDC();
-extern void fn_12_3DCEC();
-extern void fn_12_3DBE0(Fn12_A5C_3 *, Fn12_A5C_2 *, s32);
+extern void CFTFX_NoopB();
+extern void CFTFX_NoopA();
+extern void CFTFX_Ycc420ToRgba8Tile(Fn12_A5C_3 *, Fn12_A5C_2 *, s32);
 extern void SFXZ_MakeZ16Table(s32, s32, s32);
 extern int SFX_GetCompoType();
 extern s32 SFXZ_IsClipRangeValid(const MovieData *movie);
@@ -221,17 +221,17 @@ extern u32 fn_12_6B8(u32, u32);
 extern void fn_12_8B4(void *, void *, void *);
 extern u32 SFX_GetStatus(void);
 extern void fn_12_13D0(u32 arg0, struct fn_12_13D0_Arg1 *arg1, u32 arg2);
-extern void fn_12_3D730();
-extern void fn_12_3D734();
-extern void fn_12_3D73C();
+extern void CFTFX_NoopF();
+extern void CFTFX_NoopE();
+extern void CFTFX_NoopC();
 extern u32 SFX_GetCcirFx(void);
-extern u32 fn_12_3DCF0(const CFTYcc420Planar *source, const CFTArgb8888Output *destination, const u8 *table);
-extern void fn_12_3DF08(const CFTYcc420Planar *source, const CFTArgb8888Output *destination);
-extern void fn_12_3E09C(const void *source, void *destination, s32 width, s32 height);
+extern u32 CFTFX_Ycc420ToArgb8888Tbl(const CFTYcc420Planar *source, const CFTArgb8888Output *destination, const u8 *table);
+extern void CFTFX_Ycc420ToArgb8888(const CFTYcc420Planar *source, const CFTArgb8888Output *destination);
+extern void CFTFX_Ycc420ToYuyv(const void *source, void *destination, s32 width, s32 height);
 extern void fn_12_1F84(SFXHandle *handle, SFXFrameInfo *frame, void *output);
 extern void fn_12_21C8(SFXHandle *handle, SFXFrameInfo *frame, void *output);
 extern void fn_12_1578(MovieState *state, MovieData *data, int arg);
-extern void fn_12_3D738();
+extern void CFTFX_NoopD();
 extern void fn_12_2F04();
 
 /* Dead-stripped CRI Sofdec SFX library functions whose literals remain in retail .rodata 0x60..0x194 */
@@ -316,7 +316,7 @@ void fn_12_8E4(Fn12_8E4_Self *self, Fn12_8E4_Arg1 *arg1, s32 arg2, void *arg3) {
             self->field_34 = 13;
             SFXZ_MakeZ32Table(self->field_20, arg1->unk_4c, self->field_38);
         }
-        fn_12_3DBDC(&vec_a, &vec_b, self->field_38);
+        CFTFX_NoopB(&vec_a, &vec_b, self->field_38);
         break;
     }
 }
@@ -383,7 +383,7 @@ void fn_12_A5C(Fn12_A5C_0 *param0, Fn12_A5C_1 *param1, s32 type, s32 param3) {
             param0->field_34 = 11;
             SFXZ_MakeZ16Table(param0->field_20, param1->field_4C, param0->field_38);
         }
-        fn_12_3DCEC(&var3, &var2, param0->field_38);
+        CFTFX_NoopA(&var3, &var2, param0->field_38);
         break;
     }
     case 0x20: {
@@ -392,7 +392,7 @@ void fn_12_A5C(Fn12_A5C_0 *param0, Fn12_A5C_1 *param1, s32 type, s32 param3) {
             param0->field_34 = 13;
             SFXZ_MakeZ32Table(param0->field_20, param1->field_4C, param0->field_38);
         }
-        fn_12_3DBE0(&var3, &var2, param0->field_38);
+        CFTFX_Ycc420ToRgba8Tile(&var3, &var2, param0->field_38);
         break;
     }
     }
@@ -897,7 +897,7 @@ case 257:
     } else {
     loc_C8[3] = arg0->stride;
     }
-    fn_12_3D730(loc_44, loc_C8);
+    CFTFX_NoopF(loc_44, loc_C8);
     } else {
     v1 = *(u32 *)((u8 *)arg0 + 52);
     v0 = 1;
@@ -947,7 +947,7 @@ case 257:
     } else {
     loc_B0[3] = arg0->stride;
     }
-    fn_12_3D73C(loc_38, loc_B0, (void *)arg0->table);
+    CFTFX_NoopC(loc_38, loc_B0, (void *)arg0->table);
     break;
     case 4097:
     v1 = *(u32 *)((u8 *)arg0 + 52);
@@ -998,7 +998,7 @@ case 257:
     } else {
     loc_98[3] = arg0->stride;
     }
-    fn_12_3D73C(loc_2C, loc_98, (void *)arg0->table);
+    CFTFX_NoopC(loc_2C, loc_98, (void *)arg0->table);
     break;
     case 49:
     v12 = arg0->table_mode;
@@ -1054,7 +1054,7 @@ case 257:
     } else {
     loc_80[3] = arg0->stride;
     }
-    fn_12_3D73C(loc_20, loc_80, (void *)arg0->table);
+    CFTFX_NoopC(loc_20, loc_80, (void *)arg0->table);
     break;
     case 65:
     v1 = *(u32 *)((u8 *)arg0 + 52);
@@ -1105,7 +1105,7 @@ case 257:
     } else {
     loc_68[3] = arg0->stride;
     }
-    fn_12_3D73C(loc_14, loc_68, (void *)arg0->table);
+    CFTFX_NoopC(loc_14, loc_68, (void *)arg0->table);
     break;
     case 33:
     v1 = *(u32 *)((u8 *)arg0 + 52);
@@ -1131,7 +1131,7 @@ case 257:
     } else {
     loc_50[3] = arg0->stride;
     }
-    fn_12_3D730(loc_8, loc_50);
+    CFTFX_NoopF(loc_8, loc_50);
     loc_8[0] = ((Sig_fn_12_1578_MovieData *)(arg1))->value;
     v1 = arg1->field44;
     loc_8[1] = v1;
@@ -1146,7 +1146,7 @@ case 257:
     } else {
     loc_50[3] = arg0->stride;
     }
-    fn_12_3D734(loc_8, loc_50, (void *)arg0->table);
+    CFTFX_NoopE(loc_8, loc_50, (void *)arg0->table);
     break;
     default:
     case 241:
@@ -1251,10 +1251,10 @@ void fn_12_1F84(SFXHandle *handle, SFXFrameInfo *frame, void *output)
     }
 
     if (((s32)SFX_GetCcirFx()) == 1) {
-        fn_12_3DCF0(&second_source, &second_destination, handle->work_buffers[0]);
+        CFTFX_Ycc420ToArgb8888Tbl(&second_source, &second_destination, handle->work_buffers[0]);
     }
     else {
-        fn_12_3DF08(&second_source, &second_destination);
+        CFTFX_Ycc420ToArgb8888(&second_source, &second_destination);
     }
 }
 
@@ -1409,7 +1409,7 @@ void fn_12_21C8(SFXHandle *handle, SFXFrameInfo *frame, void *output)
         sfxcnv_CnvNormalYcc420plnToArgb8888(handle, frame, output, 0);
         break;
     case 0xF1:
-        fn_12_3E09C(frame->y.pixels, output, frame->y.width, frame->y.height);
+        CFTFX_Ycc420ToYuyv(frame->y.pixels, output, frame->y.width, frame->y.height);
         break;
     case 0x21:
         SFX_MakeTable(handle, frame, 1);
@@ -1465,7 +1465,7 @@ int arg;
             local1.a = arg;
             local1.b = data->field44;
             local1.c = data->field48;
-            fn_12_3D738(&local0, &local1);
+            CFTFX_NoopD(&local0, &local1);
             break;
         case 0x31:
         case 0x41:

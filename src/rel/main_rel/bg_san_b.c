@@ -6,22 +6,22 @@
 #include "rel/main_rel/bg_san.h"
 
 extern void fn_1_9AD54(void);
-extern void fn_1_FBEA8(void);
+extern void bg_cas_update_entries(void);
 extern void fn_1_103F58(void *arg);
 extern void fn_1_9AD88(void);
 extern void fn_1_9A508(void);
 extern void fn_1_103D28(void *arg0, u32 arg1, f32 arg2);
-extern void fn_1_FB87C(u32 *, u32);
-extern u32 fn_1_FBFE4();
-extern void fn_1_FB96C(int);
+extern void bg_cas_init_entries(u32 *, u32);
+extern u32 bg_cas_draw_entries();
+extern void bg_cas_activate_slot(int);
 
 #include "rel/main_rel/bg_san.h"
 
-extern void fn_1_DAAFC();
+extern void bg_san_stage_init();
 
 // Forwards the active background state to the next processing stage.
-void fn_1_DA7B8(void) {
-    fn_1_DAAFC(lbl_1_data_2A7E0.unk_3C);
+void bg_san_dispatch_init(void) {
+    bg_san_stage_init(lbl_1_data_2A7E0.unk_3C);
 }
 
 struct fn_1_DA7E4_Sub {
@@ -32,7 +32,7 @@ struct fn_1_DA7E4_Sub {
 };
 
 
-void fn_1_DA7E4(void) {
+void bg_san_setup_lights(void) {
     struct fn_1_DA7E4_Sub *obj;
     u32 tmp[4];
     s32 n;
@@ -49,78 +49,78 @@ void fn_1_DA7E4(void) {
         obj->blk[i] = tmp[i];
     }
     if (obj->unk_BD4 != 0) {
-        fn_1_FB87C(&obj->unk_BD4, 1);
-        fn_1_FB96C(0);
-        fn_1_FB96C(1);
-        fn_1_FB96C(2);
-        fn_1_FB96C(4);
+        bg_cas_init_entries(&obj->unk_BD4, 1);
+        bg_cas_activate_slot(0);
+        bg_cas_activate_slot(1);
+        bg_cas_activate_slot(2);
+        bg_cas_activate_slot(4);
     }
-    lbl_1_data_2A7E0.unk_2C = (u32)fn_1_FBFE4;
+    lbl_1_data_2A7E0.unk_2C = (u32)bg_cas_draw_entries;
     fn_1_103D28(&obj->unk_BD8, 10, 0.6f);
 }
 
 #include "rel/main_rel/bg_san.h"
 
-extern void fn_1_DAB1C();
+extern void bg_san_stage_update();
 
 // Applies the background transition after the scene reports readiness.
-void fn_1_DA9F0(void) {
+void bg_san_apply_transition(void) {
     Obj_1_data_2A7E0_At3C *background_state = lbl_1_data_2A7E0.unk_3C;
 
     if (fn_1_58C4() == 1) {
-        fn_1_DAB1C(background_state);
+        bg_san_stage_update(background_state);
     }
 }
 
-void fn_1_DAA34(void) {
+void bg_san_update_scene(void) {
     fn_1_9AD54();
-    fn_1_FBEA8();
+    bg_cas_update_entries();
 }
 
 #include "rel/main_rel/bg_san.h"
 
-extern void fn_1_FB9C0(u32 value);
+extern void bg_cas_deactivate_slot(u32 value);
 extern void fn_1_103F10(void *state);
-extern void fn_1_DAB3C();
+extern void bg_san_stage_step();
 
 // Loads pending background resources before advancing the scene state.
-void fn_1_DAA58(void) {
+void bg_san_reset_cas_slots(void) {
     Obj_1_data_2A7E0_At3C *state = lbl_1_data_2A7E0.unk_3C;
 
     if (state->unk_BD4 != 0) {
-        fn_1_FB9C0(0);
-        fn_1_FB9C0(1);
-        fn_1_FB9C0(2);
-        fn_1_FB9C0(4);
+        bg_cas_deactivate_slot(0);
+        bg_cas_deactivate_slot(1);
+        bg_cas_deactivate_slot(2);
+        bg_cas_deactivate_slot(4);
     }
 
     fn_1_103F10(&state->unk_BD8);
-    fn_1_DAB3C(state);
+    bg_san_stage_step(state);
 }
 
 #include "rel/main_rel/bg_san.h"
 
-void fn_1_DAAC4(void) {
+void bg_san_draw_scene(void) {
     fn_1_103F58(&lbl_1_data_2A7E0.unk_3C->unk_BD8);
     fn_1_9AD88();
 }
 
-// fn_1_DAAF8: empty in retail (single blr).
-void fn_1_DAAF8(void) {
+// bg_san_noop: empty in retail (single blr).
+void bg_san_noop(void) {
 }
 
 // Initialize the background-san subsystem through its shared setup routine.
-void fn_1_DAAFC(void) {
+void bg_san_stage_init(void) {
     fn_1_58C4();
 }
 
 // Runs the background sanitation update.
-void fn_1_DAB1C(void) {
+void bg_san_stage_update(void) {
     fn_1_58C4();
 }
 
 // Perform the background sanitation step.
-void fn_1_DAB3C(void) {
+void bg_san_stage_step(void) {
     fn_1_58C4();
 }
 
@@ -131,7 +131,7 @@ typedef struct {
     u32 unk_24;
 } Fn1DAB5C_Obj;
 
-s32 fn_1_DAB5C(s32 mode, Fn1DAB5C_Obj **arg) {
+s32 bg_san_handle_event_a(s32 mode, Fn1DAB5C_Obj **arg) {
     Obj_1_data_2A7E0_At3C *dest;
     Fn1DAB5C_Obj *obj;
     u32 val;
@@ -195,7 +195,7 @@ typedef struct {
 
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
 
-u32 fn_1_DABB4(s32 mode, Fn1DABB4_Obj *arg1) {
+u32 bg_san_handle_event_b(s32 mode, Fn1DABB4_Obj *arg1) {
     Obj_1_data_2A7E0_At3C *manager;
 
     manager = lbl_1_data_2A7E0.unk_3C;

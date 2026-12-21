@@ -64,7 +64,7 @@ extern void color_picker_set_color(GXColor);
 extern GXColor color_picker_get_color(void);
 extern void color_picker_reset_blend(void);
 extern void color_picker_draw(s16);
-extern void fn_3_BF1C(void);
+extern void emb_memcard_draw_preview(void);
 extern void emblem_canvas_init(u16, u16, u8, u32);
 
 void emblem_maker_calc(void);
@@ -389,7 +389,7 @@ void emblem_maker_disp(void) {
         fn_3_18960(c);
         customize_editor_draw_window(EDITOR.unk_14);
         color_picker_draw(EDITOR.unk_14);
-        fn_3_BF1C();
+        emb_memcard_draw_preview();
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (PPC_RLWNM(EDITOR.flags, 7, 31, 31)) {
             fn_3_139F0();

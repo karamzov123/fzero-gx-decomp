@@ -4,7 +4,7 @@
  * this file is in the opposite order of the retail code. */
 
 extern int SFCON_IsEndcodeSkip(SfdHandle *handle); /* SFCON_IsEndcodeSkip */
-extern int fn_12_23F34(SfdHandle *handle); /* SFHDS_GetMuxVerNum */
+extern int sfhds_GetMuxVersion(SfdHandle *handle); /* SFHDS_GetMuxVerNum */
 extern int UTY_MulDiv(int value, int multiplier, int divisor);
 
 void SFSEE_InitHn(SfdSeekState *state) {
@@ -146,7 +146,7 @@ void sfsee_ExecHeadAnaly(SfdHandle *handle) {
             } else {
                 byte_rate = work->header.byte_rate;
             }
-        } else if (work->header.processed != 0 && fn_12_23F34(handle) < 108) {
+        } else if (work->header.processed != 0 && sfhds_GetMuxVersion(handle) < 108) {
             byte_rate = (work->system.byte_rate * 2048) / 2018;
         } else {
             byte_rate = work->system.byte_rate;

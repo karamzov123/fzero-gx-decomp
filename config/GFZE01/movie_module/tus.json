@@ -880,18 +880,18 @@
     149840
    ],
    "functions": [
-    "fn_12_23F00",
-    "fn_12_23F34",
-    "fn_12_23F5C",
-    "fn_12_24570",
-    "fn_12_245C4",
-    "fn_12_24670",
-    "fn_12_24760",
-    "fn_12_247BC",
-    "fn_12_248D4",
-    "fn_12_248E8",
-    "fn_12_24904",
-    "fn_12_24924"
+    "sfhds_GetVideoInfoStatus",
+    "sfhds_GetMuxVersion",
+    "sfhds_ParseHeader",
+    "sfhds_ReparseHeader",
+    "sfhds_LoadSeekHeader",
+    "sfhds_ProcessHeaderData",
+    "sfhds_CheckSfdHeader",
+    "sfhds_HandleHeaderChunk",
+    "sfhds_ResetHeaderState",
+    "sfhds_ClearHeaderState",
+    "sfhds_InitDecoderPool",
+    "sfhds_SetupWorkArea"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/sfd/sfd_hds.c",
    "how": {
@@ -1956,18 +1956,18 @@
     254868
    ],
    "functions": [
-    "fn_12_3D730",
-    "fn_12_3D734",
-    "fn_12_3D738",
-    "fn_12_3D73C",
+    "CFTFX_NoopF",
+    "CFTFX_NoopE",
+    "CFTFX_NoopD",
+    "CFTFX_NoopC",
     "fn_12_3D740",
     "fn_12_3D968",
-    "fn_12_3DBDC",
-    "fn_12_3DBE0",
-    "fn_12_3DCEC",
-    "fn_12_3DCF0",
-    "fn_12_3DF08",
-    "fn_12_3E09C"
+    "CFTFX_NoopB",
+    "CFTFX_Ycc420ToRgba8Tile",
+    "CFTFX_NoopA",
+    "CFTFX_Ycc420ToArgb8888Tbl",
+    "CFTFX_Ycc420ToArgb8888",
+    "CFTFX_Ycc420ToYuyv"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/cft/srcgc/cftfx.c",
    "how": {
@@ -1978,7 +1978,7 @@
     "name": 1
    },
    "notes": [
-    "fn_12_3D730, fn_12_3D734, fn_12_3D738, fn_12_3D73C: inferred: 4-byte stubs before cftfx CFT_MakeArgb8888ColAdjTbl"
+    "CFTFX_NoopF, CFTFX_NoopE, CFTFX_NoopD, CFTFX_NoopC: inferred: 4-byte stubs before cftfx CFT_MakeArgb8888ColAdjTbl"
    ]
   },
   {

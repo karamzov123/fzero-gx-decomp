@@ -77,8 +77,8 @@ extern void window_load(void);
 extern void fn_1_A8F40(s32);
 extern void fn_1_A5DEC(void);
 extern void mode_init(void);
-extern void fn_1_54868(u32, u32);
-extern void fn_1_542C4(void *, u32, f32, f32, f32);
+extern void ord_tbl_init_buffer(u32, u32);
+extern void ord_tbl_init(void *, u32, f32, f32, f32);
 extern void fn_1_55118(void);
 extern void fn_80074CF4(f32, f32, f32);
 extern void fn_1_4502C(void);
@@ -98,7 +98,7 @@ extern void fn_8006FD1C(void);
 extern void window_call_hook_2(void);
 extern void debug_print_flush_buffer(void);
 extern void fn_1_4F724(void);
-extern void fn_1_54320(void);
+extern void ord_tbl_reset(void);
 extern void fn_8000659C(void);
 extern void fn_1_3308(void);
 extern void fn_1_B4AC0(void);
@@ -111,9 +111,9 @@ extern void sound_system_update(void);
 extern void fn_1_76218(s32);
 extern void fn_1_728B0(void);
 extern void fn_1_B6B28(void);
-extern s32 *fn_1_FB870(void);
-extern void fn_1_FC40C(void);
-extern void fn_1_FC410(void);
+extern s32 *bg_cas_get_flag(void);
+extern void bg_cas_noop_a(void);
+extern void bg_cas_noop_b(void);
 extern void fn_1_79654(void);
 extern void fn_1_4DE44(void);
 extern void fn_1_4DEC0(void);
@@ -380,8 +380,8 @@ void _prolog(void) {
     lbl_1_bss_968 = 10;
     fn_1_6D4(&lbl_1_bss_8B3A0);
     fn_1_798();
-    fn_1_54868(lbl_1_bss_C, 0x18000);
-    fn_1_542C4(lbl_1_bss_64710, 0x1000, 0.0f, 0.0f, 400.0f);
+    ord_tbl_init_buffer(lbl_1_bss_C, 0x18000);
+    ord_tbl_init(lbl_1_bss_64710, 0x1000, 0.0f, 0.0f, 400.0f);
     fn_1_55118();
     fn_80074CF4(0.4f, 0.4f, 0.4f);
     fn_1_4502C();
@@ -439,7 +439,7 @@ void _prolog(void) {
         window_call_hook_2();
         debug_print_flush_buffer();
         fn_1_4F724();
-        fn_1_54320();
+        ord_tbl_reset();
         fn_8000659C();
         fn_1_3308();
         if (lbl_1_bss_7180C != 0) {
@@ -461,9 +461,9 @@ void _prolog(void) {
         if (lbl_801A66BB == 0 && lbl_1_bss_7180C != 0) {
             fn_1_B6B28();
         }
-        if (*fn_1_FB870() != 0) {
-            fn_1_FC40C();
-            fn_1_FC410();
+        if (*bg_cas_get_flag() != 0) {
+            bg_cas_noop_a();
+            bg_cas_noop_b();
         }
         if (lbl_801A66BB == 0) {
             fn_1_79654();

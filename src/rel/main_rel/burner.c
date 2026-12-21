@@ -717,7 +717,7 @@ struct EntryTable {
 
 
 
-extern void *fn_1_5448C(fn_1_98E18_Vec *pos);
+extern void *ord_tbl_get_entry_for_pos(fn_1_98E18_Vec *pos);
 
 
 
@@ -725,9 +725,9 @@ extern void *fn_1_868C0(s8 index);
 extern void *fn_1_14DDF4(u32 arg0);
 extern u32 fn_1_584AC(void);
 
-extern void * fn_1_548AC(u32 amount);
+extern void * ord_tbl_alloc_node(u32 amount);
 void fn_1_98F28();
-extern void fn_1_5489C(void **arg0, void **arg1);
+extern void ord_tbl_insert_node(void **arg0, void **arg1);
 extern u8 lbl_1_rodata_EB4[124];
 extern void fn_1_9AF80(u32 arg0, u32 arg1, u32 arg2);
 extern u32 lbl_1_rodata_4210;
@@ -782,12 +782,12 @@ void fn_1_98E18(fn_1_98E18_Burner *b) {
     lbl_8006DCA4();
     if (test_sphere_in_frustum( (fn_1_98E18_Vec *)(&p), r)) {
         lbl_8006DCA4();
-        data = fn_1_5448C(&b->pos);
-        event = (fn_1_98E18_Event *)fn_1_548AC(0xc);
+        data = ord_tbl_get_entry_for_pos(&b->pos);
+        event = (fn_1_98E18_Event *)ord_tbl_alloc_node(0xc);
         if (event != 0) {
             event->callback = fn_1_98F28;
             event->entry = b;
-            fn_1_5489C( (void **)(data), (void **)(event));
+            ord_tbl_insert_node( (void **)(data), (void **)(event));
         }
     }
 }

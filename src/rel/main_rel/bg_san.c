@@ -26,9 +26,9 @@ extern void *fn_1_9D260();
 extern void fn_1_72648(void);
 extern void fn_1_103090(void *);
 extern void fn_1_1030A4(void *);
-extern void *fn_1_54448(s32);
-extern void *fn_1_548AC(s32);
-extern void fn_1_5489C(void *, void *);
+extern void *ord_tbl_get_entry(s32);
+extern void *ord_tbl_alloc_node(s32);
+extern void ord_tbl_insert_node(void *, void *);
 extern void fn_1_103264(void *, void *);
 
 #include "rel/main_rel/bg_lig.h"
@@ -398,7 +398,7 @@ typedef struct {
 
 
 
-extern void *fn_1_5448C(LigDrawEntry *entry);
+extern void *ord_tbl_get_entry_for_pos(LigDrawEntry *entry);
 extern void fn_1_D7C44(struct LigEvt *);
 
 void fn_1_D7B7C(LigDrawEntry *base) {
@@ -413,12 +413,12 @@ void fn_1_D7B7C(LigDrawEntry *base) {
         entry = base + i + 1;
         if (entry->count > 0 &&
             test_sphere_in_frustum(entry, 0.70710677f * entry->value)) {
-            data = fn_1_5448C(entry);
-            event = fn_1_548AC(0xc);
+            data = ord_tbl_get_entry_for_pos(entry);
+            event = ord_tbl_alloc_node(0xc);
             if (event != 0) {
                 event->callback = fn_1_D7C44;
                 event->entry = entry;
-                fn_1_5489C(data, event);
+                ord_tbl_insert_node(data, event);
             }
         }
     }
@@ -772,13 +772,13 @@ void fn_1_D8784(fn_1_D8784_LigObject *obj) {
         entry = (fn_1_D8784_LigEntry *)((u8 *)obj + (i * 0x30));
         callback_data = entry->callback_data;
         if (test_sphere_in_frustum(callback_data, factor * entry->scale) != 0) {
-            owner = fn_1_54448(0);
+            owner = ord_tbl_get_entry(0);
             {
-                LigCallbackObject *callback = (LigCallbackObject *)fn_1_548AC(0xc);
+                LigCallbackObject *callback = (LigCallbackObject *)ord_tbl_alloc_node(0xc);
                 if (callback != 0) {
                     callback->callback = fn_1_D8878;
                     callback->data = callback_data;
-                    fn_1_5489C(owner, callback);
+                    ord_tbl_insert_node(owner, callback);
                 }
             }
         }

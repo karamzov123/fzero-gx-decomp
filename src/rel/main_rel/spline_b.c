@@ -25,57 +25,57 @@ extern void fn_1_9AD54(void);
 extern void fn_1_9AD88(void);
 
 struct fn_1_F65A0_Arg0;
-void fn_1_F5B88(Obj_1_data_2A7E0_At3C *arg0);
-void fn_1_F5D94(void *arg0);
-void fn_1_F65A0(struct fn_1_F65A0_Arg0 *obj);
+void spline_b_init_state(Obj_1_data_2A7E0_At3C *arg0);
+void spline_b_process_node(void *arg0);
+void spline_b_draw_obj(struct fn_1_F65A0_Arg0 *obj);
 
 
-// fn_1_F5AAC: empty in retail (single blr).
-void fn_1_F5AAC(void) {
+// spline_b_noop_a: empty in retail (single blr).
+void spline_b_noop_a(void) {
 }
 
 
-void fn_1_F5AB0(void) {
+void spline_b_stage_a(void) {
     Obj_1_data_2A7E0_At3C *arg0 = lbl_1_data_2A7E0.unk_3C;
     fn_1_9A508(&lbl_1_data_2A7E0);
-    fn_1_F5B88(arg0);
+    spline_b_init_state(arg0);
 }
 
 
-// fn_1_F5AEC: empty in retail (single blr).
-void fn_1_F5AEC(void) {
+// spline_b_noop_b: empty in retail (single blr).
+void spline_b_noop_b(void) {
 }
 
 
 // Update the spline state after refreshing the shared data.
-void fn_1_F5AF0(void) {
+void spline_b_update(void) {
     Obj_1_data_2A7E0_At3C *state;
 
     state = lbl_1_data_2A7E0.unk_3C;
     fn_1_9AD54();
     if ((s32)state->unk_10 != 0) {
-        fn_1_F5D94(state);
+        spline_b_process_node(state);
     }
 }
 
 
-// fn_1_F5B38: empty in retail (single blr).
-void fn_1_F5B38(void) {
+// spline_b_noop_c: empty in retail (single blr).
+void spline_b_noop_c(void) {
 }
 
 
-void fn_1_F5B3C(void) {
+void spline_b_stage_b(void) {
     Obj_1_data_2A7E0_At3C *obj = lbl_1_data_2A7E0.unk_3C;
 
     fn_1_9AD88();
     if ((s32)obj->unk_10 != 0) {
-        fn_1_F65A0((struct fn_1_F65A0_Arg0 *)obj);
+        spline_b_draw_obj((struct fn_1_F65A0_Arg0 *)obj);
     }
 }
 
 
-// fn_1_F5B84: empty in retail (single blr).
-void fn_1_F5B84(void) {
+// spline_b_noop_d: empty in retail (single blr).
+void spline_b_noop_d(void) {
 }
 
 
@@ -108,7 +108,7 @@ typedef struct {
     SplineNode nodes[36];
 } SplineBState;
 
-void fn_1_F5B88(Obj_1_data_2A7E0_At3C *arg0_in) {
+void spline_b_init_state(Obj_1_data_2A7E0_At3C *arg0_in) {
     SplineBState *arg0 = (SplineBState *)arg0_in;
     s32 i;
     SplineNode *node;
@@ -185,7 +185,7 @@ typedef struct Fn1_F5D94Entry {
     fn_1_9CCE8_Vec3 unk_0C; /* 0x0C */
 } Fn1_F5D94Entry;
 
-void fn_1_F5D94(void *arg0) {
+void spline_b_process_node(void *arg0) {
     f32 v5;
     f32 v0, v2;
     s32 v12;
@@ -351,7 +351,7 @@ static inline f32 F65Fade(f32 age, f32 rate, f32 low) {
     return CLAMP(1.0f - (age - 1.0f) * rate, low, 1.0f);
 }
 
-void fn_1_F65A0(struct fn_1_F65A0_Arg0 *obj) {
+void spline_b_draw_obj(struct fn_1_F65A0_Arg0 *obj) {
 #define arg0 effect
     F65Vec quad[4];
     F65Mtx mtxA;
@@ -554,13 +554,13 @@ void fn_1_F65A0(struct fn_1_F65A0_Arg0 *obj) {
 }
 
 
-// fn_1_F70C0: returns a constant.
-int fn_1_F70C0(void) {
+// spline_b_const_a: returns a constant.
+int spline_b_const_a(void) {
     return 1;
 }
 
 
-// fn_1_F70C8: returns a constant.
-int fn_1_F70C8(void) {
+// spline_b_const_b: returns a constant.
+int spline_b_const_b(void) {
     return 1;
 }

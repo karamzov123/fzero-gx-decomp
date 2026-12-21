@@ -13,8 +13,8 @@ extern int SFBUF_GetRTot(SfdHandle *handle, int buffer);                        
 extern int SFBUF_SetSupplySj(SfdHandle *handle, SfdBufferSupply *supply);             /* SFBUF_SetSupplySj */
 extern void SFBUF_DestroySj(SfdHandle *handle);                                     /* SFBUF_DestroySj */
 extern int SFBUF_InitHn(SfdHandle *handle, SfdBufferState *buffers, SfdBufferCreateConfig *create); /* SFBUF_InitHn */
-extern void fn_12_248D4(SfdHeaderState *state);                                 /* SFHDS_FinishFhd */
-extern void fn_12_248E8(SfdHeaderState *state);                                 /* SFHDS_InitFhd */
+extern void sfhds_ResetHeaderState(SfdHeaderState *state);                                 /* SFHDS_FinishFhd */
+extern void sfhds_ClearHeaderState(SfdHeaderState *state);                                 /* SFHDS_InitFhd */
 extern int SFPL2_Standby(SfdHandle *handle);                                      /* SFPL2_Standby */
 extern int SFPL2_Pause(SfdHandle *handle, int paused);                          /* SFPL2_Pause */
 extern void SFSEE_ExecServer(SfdHandle *handle);                                     /* SFSEE_ExecServer */
@@ -620,7 +620,7 @@ SfdHandle *sfply_InitHn(SfdCreateConfig *create, const void *setup) {
     handle->server_request = 1;
     handle->paused = 0;
     handle->pause_count = 0;
-    fn_12_248E8(&handle->header_state);
+    sfhds_ClearHeaderState(&handle->header_state);
 
     UTY_MemsetD((u32 *)&handle->playback_settings, 0, sizeof(handle->playback_settings) / sizeof(u32));
     handle->playback_settings.values_00[0] = 0;
@@ -699,7 +699,7 @@ int SFD_Destroy(SfdHandle *handle) {
         return sflib_RecordError(0, 0xFF000131);
     }
     sfply_StopHn(handle);
-    fn_12_248D4(&handle->header_state);
+    sfhds_ResetHeaderState(&handle->header_state);
     SFBUF_DestroySj(handle);
     handle->playback_state = 0;
     handle->requested_state = 0;
@@ -784,7 +784,7 @@ static int sfply_ResetHn(SfdHandle *handle) {
         sfply_GetSupply(handle, &supply);
         old_total = supply.total;
     }
-    fn_12_248D4(&handle->header_state);
+    sfhds_ResetHeaderState(&handle->header_state);
     SFBUF_DestroySj(handle);
     handle->playback_state = 0;
     handle->requested_state = 0;

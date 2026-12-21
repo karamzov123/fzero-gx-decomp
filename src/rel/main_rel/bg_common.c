@@ -112,7 +112,7 @@ typedef struct {
 
 extern void fn_1_103B00();
 extern void peek_z_remove_node(void *);
-extern void *fn_1_54448(s32 arg0);
+extern void *ord_tbl_get_entry(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
 extern void fn_1_106B68(void);
@@ -698,7 +698,7 @@ void fn_1_103AD4(void) {
 
 extern void fn_1_103B00();
 extern void peek_z_remove_node(void *);
-extern void *fn_1_54448(s32 arg0);
+extern void *ord_tbl_get_entry(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
 extern void fn_1_106B68(void);
@@ -883,20 +883,20 @@ typedef struct Fn1_103F58_Object {
     void *context;
 } Fn1_103F58_Object;
 
-extern Fn1_103F58_Object *fn_1_548AC(s32 arg0);
-extern void fn_1_5489C(void *arg0, Fn1_103F58_Object *arg1);
+extern Fn1_103F58_Object *ord_tbl_alloc_node(s32 arg0);
+extern void ord_tbl_insert_node(void *arg0, Fn1_103F58_Object *arg1);
 
 void fn_1_103F58(void *arg0) {
     void *value;
     Fn1_103F58_Object *object;
 
     if (*(u32 *)arg0 != 0) {
-        value = fn_1_54448(0);
-        object = fn_1_548AC(12);
+        value = ord_tbl_get_entry(0);
+        object = ord_tbl_alloc_node(12);
         if (object != 0) {
             object->callback = fn_1_103FCC;
             object->context = arg0;
-            fn_1_5489C(value, object);
+            ord_tbl_insert_node(value, object);
         }
     }
 }
@@ -1173,7 +1173,7 @@ void fn_1_104710(void) {
 #include "mathutil_lc.h"
 extern void fn_1_103B00();
 extern void peek_z_remove_node(void *);
-extern void *fn_1_54448(s32 arg0);
+extern void *ord_tbl_get_entry(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
 extern void fn_1_106B68(void);
@@ -1312,7 +1312,7 @@ void fn_1_104730(int index, int use_matrix) {
 
 extern void fn_1_103B00();
 extern void peek_z_remove_node(void *);
-extern void *fn_1_54448(s32 arg0);
+extern void *ord_tbl_get_entry(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
 extern void fn_1_106B68(void);
@@ -1609,7 +1609,7 @@ void fn_1_105768(void) {
 
 extern void fn_1_103B00();
 extern void peek_z_remove_node(void *);
-extern void *fn_1_54448(s32 arg0);
+extern void *ord_tbl_get_entry(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
 extern void fn_1_106B68(void);

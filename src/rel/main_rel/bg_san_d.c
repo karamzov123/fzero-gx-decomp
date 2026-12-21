@@ -21,10 +21,10 @@ extern void fn_1_103D28(void *arg0, u32 arg1, f32 arg2);
 extern void fn_1_72648(void);
 extern void fn_1_103090(void *);
 extern void fn_1_1030A4(void *);
-extern void *fn_1_54448(s32);
-extern void *fn_1_548AC(s32);
+extern void *ord_tbl_get_entry(s32);
+extern void *ord_tbl_alloc_node(s32);
 extern void fn_1_DC764();
-extern void fn_1_5489C(void *, void *);
+extern void ord_tbl_insert_node(void *, void *);
 extern void fn_1_103264(void *, void *);
 
 // fn_1_DC204: empty in retail (single blr).
@@ -264,12 +264,12 @@ void fn_1_DC6FC(void *context) {
     void *value;
     Handler *handler;
 
-    value = fn_1_54448(0);
-    handler = fn_1_548AC(12);
+    value = ord_tbl_get_entry(0);
+    handler = ord_tbl_alloc_node(12);
     if (handler != 0) {
         handler->unk_04 = fn_1_DC764;
         handler->unk_08 = context;
-        fn_1_5489C(value, handler);
+        ord_tbl_insert_node(value, handler);
     }
 }
 

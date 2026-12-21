@@ -6,12 +6,12 @@
  * flag does not change its code; it is kept as the module setting. So the CRI Sofdec objects were built with
  * lmw/stmw on. */
 
-/* --- rel/movie_module/fn_12_3DBDC.c --- */
-/* --- rel/movie_module/fn_12_3DBDC.c --- */
-// fn_12_3DBDC: empty in retail (single blr).
-void fn_12_3DBDC(void);
+/* --- rel/movie_module/CFTFX_NoopB.c --- */
+/* --- rel/movie_module/CFTFX_NoopB.c --- */
+// CFTFX_NoopB: empty in retail (single blr).
+void CFTFX_NoopB(void);
 
-/* --- rel/movie_module/fn_12_3DBE0.c --- */
+/* --- rel/movie_module/CFTFX_Ycc420ToRgba8Tile.c --- */
 typedef struct MovieSrc {
     u32 *data;
     u8 pad4[8];
@@ -26,15 +26,15 @@ typedef struct MovieDst {
     s32 width;
 } MovieDst;
 
-void fn_12_3DBE0(MovieSrc *source, MovieDst *dest, u32 *palette);
+void CFTFX_Ycc420ToRgba8Tile(MovieSrc *source, MovieDst *dest, u32 *palette);
 
-/* --- rel/movie_module/fn_12_3DCEC.c --- */
-// fn_12_3DCEC: empty in retail (single blr).
-void fn_12_3DCEC(void);
+/* --- rel/movie_module/CFTFX_NoopA.c --- */
+// CFTFX_NoopA: empty in retail (single blr).
+void CFTFX_NoopA(void);
 
-/* --- rel/movie_module/fn_12_3DCF0.c --- */
-/* --- rel/movie_module/fn_12_3DCF0.c --- */
-/* fn_12_3DCF0, from the CC0 MK Deception decomp (cftfx.c) */
+/* --- rel/movie_module/CFTFX_Ycc420ToArgb8888Tbl.c --- */
+/* --- rel/movie_module/CFTFX_Ycc420ToArgb8888Tbl.c --- */
+/* CFTFX_Ycc420ToArgb8888Tbl, from the CC0 MK Deception decomp (cftfx.c) */
 
 typedef struct CFTYcc420Planar {
     const u8 *y;
@@ -69,16 +69,16 @@ extern void CFT_MakeInvConvTableCustom(CFTConvTable luma, CFTConvTable chroma_u,
 extern void cnvStaticYcc420plnToA256V(const CFTYcc420Planar *source,
                                       const CFTArgb8888Output *destination);
 
-u32 fn_12_3DCF0(const CFTYcc420Planar *source, const CFTArgb8888Output *destination, const u8 *table);
+u32 CFTFX_Ycc420ToArgb8888Tbl(const CFTYcc420Planar *source, const CFTArgb8888Output *destination, const u8 *table);
 
-/* --- rel/movie_module/fn_12_3DF08.c --- */
-/* fn_12_3DF08, from the CC0 MK Deception decomp (cftfx.c) */
+/* --- rel/movie_module/CFTFX_Ycc420ToArgb8888.c --- */
+/* CFTFX_Ycc420ToArgb8888, from the CC0 MK Deception decomp (cftfx.c) */
 
 
-void fn_12_3DF08(const CFTYcc420Planar *source, const CFTArgb8888Output *destination);
+void CFTFX_Ycc420ToArgb8888(const CFTYcc420Planar *source, const CFTArgb8888Output *destination);
 
-/* --- rel/movie_module/fn_12_3E09C.c --- */
-void fn_12_3E09C(const void *source, void *destination, s32 width, s32 height);
+/* --- rel/movie_module/CFTFX_Ycc420ToYuyv.c --- */
+void CFTFX_Ycc420ToYuyv(const void *source, void *destination, s32 width, s32 height);
 
 void mwPlyCalcYccPlaneFromBuf(void *buffer, int width, int height, MwsYccPlane *output);
 
@@ -100,7 +100,7 @@ static inline void cftStorePixelQuad(u32 *first_output, u32 *second_output, u32 
     second_output[0] = cftPackEvenPixels(second_luma, second_chroma);
 }
 
-void fn_12_3E09C(const void *source, void *destination, s32 width, s32 height);
+void CFTFX_Ycc420ToYuyv(const void *source, void *destination, s32 width, s32 height);
 
 /* --- rel/movie_module/CFT_Mat3Mul.c --- */
 typedef struct Matrix3 {

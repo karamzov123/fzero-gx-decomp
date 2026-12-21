@@ -63,10 +63,10 @@ extern s32 fn_1_4FC50(const FontDrawPacket *packet, u32 format, u16 width, u16 h
 extern s8 fn_1_A5DC4(void);
 extern f32 lbl_8006D188(s32 angle);
 extern f32 lbl_8006D118(f32 *scale, f32 value);
-extern void fn_3_BD98(void);
-extern void fn_3_BE10(void);
-extern void fn_3_BE88(void);
-extern void fn_3_BEF0(void);
+extern void emb_memcard_start_save(void);
+extern void emb_memcard_start_load(void);
+extern void emb_memcard_update(void);
+extern void emb_memcard_cleanup(void);
 extern void fn_3_14008(void);
 extern u8 *fn_3_1401C(void);
 extern u8 *fn_3_1402C(u8 index);
@@ -737,16 +737,16 @@ void fn_3_1A024(EmblemEditor *editor) {
 /* 16: save the emblem */
 void fn_3_1A068(EmblemEditor *editor) {
     if (lbl_3_bss_A2458[0]) {
-        fn_3_BD98();
+        emb_memcard_start_save();
         lbl_3_bss_A2458[0] = 0;
     } else if (lbl_3_bss_A179C != 0) {
-        fn_3_BEF0();
+        emb_memcard_cleanup();
         lbl_3_bss_A2458[0] = 1;
         TOOLKIT.mode = 0x40000000;
         TOOLKIT.tool = 0;
         lbl_3_bss_A179C = 0;
     } else {
-        fn_3_BE88();
+        emb_memcard_update();
     }
 }
 
@@ -754,10 +754,10 @@ void fn_3_1A068(EmblemEditor *editor) {
 void fn_3_1A0F4(EmblemEditor *editor) {
     if (lbl_3_bss_A2458[0]) {
         fn_80008BA8(lbl_3_bss_A2454, editor->canvas, 0x2000);
-        fn_3_BE10();
+        emb_memcard_start_load();
         lbl_3_bss_A2458[0] = 0;
     } else if (lbl_3_bss_A179C != 0) {
-        fn_3_BEF0();
+        emb_memcard_cleanup();
         lbl_3_bss_A2458[0] = 1;
         TOOLKIT.mode = 0x40000000;
         TOOLKIT.tool = 0;
@@ -766,7 +766,7 @@ void fn_3_1A0F4(EmblemEditor *editor) {
             fn_3_1445C();
         }
     } else {
-        fn_3_BE88();
+        emb_memcard_update();
     }
 }
 

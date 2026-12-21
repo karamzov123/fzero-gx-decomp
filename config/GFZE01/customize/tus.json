@@ -134,17 +134,17 @@
     49960
    ],
    "functions": [
-    "fn_3_BD98",
-    "fn_3_BE10",
-    "fn_3_BE88",
-    "fn_3_BEF0",
-    "fn_3_BF1C",
-    "fn_3_C128",
-    "fn_3_C188",
-    "fn_3_C234",
-    "fn_3_C28C",
-    "fn_3_C328",
-    "fn_3_C3B4"
+    "emb_memcard_start_save",
+    "emb_memcard_start_load",
+    "emb_memcard_update",
+    "emb_memcard_cleanup",
+    "emb_memcard_draw_preview",
+    "emb_memcard_wait_ready",
+    "emb_memcard_prepare_buffer",
+    "emb_memcard_wait_done",
+    "emb_memcard_finish_load",
+    "emb_memcard_finish_save",
+    "emb_memcard_close"
    ],
    "confidence": {
     "text+data": 2,

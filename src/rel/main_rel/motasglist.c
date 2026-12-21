@@ -10,10 +10,10 @@ struct Fn42044Key;
 struct Fn42254Data;
 struct Fn42254Key;
 
-void *fn_1_41BDC(struct fn_1_41BDC_MotasglistData *data, s32 index);
-struct Fn42044Key *fn_1_42044(struct Fn42044Data *data, s32 track);
-struct Fn42254Key *fn_1_42254(struct Fn42254Data *data, s32 track);
-void fn_1_42458(SigData *dst, const SigData *src);
+void *motasglist_get_entry(struct fn_1_41BDC_MotasglistData *data, s32 index);
+struct Fn42044Key *motasglist_find_key_a(struct Fn42044Data *data, s32 track);
+struct Fn42254Key *motasglist_find_key_b(struct Fn42254Data *data, s32 track);
+void motasglist_copy_sig(SigData *dst, const SigData *src);
 extern void fn_1_42E74(void *object);
 
 typedef MotaEntry Elem;
@@ -73,7 +73,7 @@ struct SigPtr {
 
 u8 lbl_1_data_6710[0x10] = {0};
 
-Out *fn_1_41518(In *p) {
+Out *motasglist_eval_node(In *p) {
     Out *out = (Out *)fn_1_45D0(__OSCurrHeap, 0x60, "motasglist.c", 0x63);
     In *arg0 = p;
     struct SigPtr sig;
@@ -111,8 +111,8 @@ Out *fn_1_41518(In *p) {
     out->unk_30 = (SigData *)fn_1_45D0(__OSCurrHeap, ((arg0->unk_21 << 4) + 31) & ~31, "motasglist.c", 0x83);
     sig.value = (const SigData *)lbl_1_data_6710;
     for (i = 0; i < arg0->unk_21; i++) {
-        fn_1_42458((SigData *)((u8 *)out->unk_2C + i * 16), sig.value);
-        fn_1_42458((SigData *)((u8 *)out->unk_30 + i * 16), sig.value);
+        motasglist_copy_sig((SigData *)((u8 *)out->unk_2C + i * 16), sig.value);
+        motasglist_copy_sig((SigData *)((u8 *)out->unk_30 + i * 16), sig.value);
     }
     {
         s32 k;
@@ -183,7 +183,7 @@ struct fn_1_41850_Obj {
     u8 unk_4C;
 };
 
-void fn_1_41850(void *arg0, s32 arg_sp0) {
+void motasglist_apply_track(void *arg0, s32 arg_sp0) {
     struct fn_1_41850_Obj *obj = (struct fn_1_41850_Obj *)arg0;
     void *temp_r4;
     void *temp_r4_2;
@@ -288,12 +288,12 @@ typedef struct Object {
 } Object;
 
 
-void *fn_1_41B18(Object *obj, s32 track, s32 index) {
+void *motasglist_get_track_item(Object *obj, s32 track, s32 index) {
     Object *result;
     Node_41B18 *node;
     int i;
 
-    result = fn_1_41BDC((struct fn_1_41BDC_MotasglistData *)obj, track);
+    result = motasglist_get_entry((struct fn_1_41BDC_MotasglistData *)obj, track);
     if ((obj->flags & 1) != 0) {
         return (char *)result->data + index * 0x34;
     }
@@ -316,7 +316,7 @@ typedef struct fn_1_41BDC_MotasglistData {
     u8 fallback_base;
 } fn_1_41BDC_MotasglistData;
 
-void *fn_1_41BDC(fn_1_41BDC_MotasglistData *data, s32 index) {
+void *motasglist_get_entry(fn_1_41BDC_MotasglistData *data, s32 index) {
     if (index < data->count) {
         return (u8 *)data->entries + index * 0xc;
     }
@@ -352,7 +352,7 @@ typedef struct Sig_fn_1_41488_Fn41488Data {
 extern int fn_1_41488(Sig_fn_1_41488_Fn41488Data *, const char *);
 extern void fn_1_41328(Sig_fn_1_41328_RelocData *);
 
-void fn_1_41C18(MotaList *arg0, u32 arg1) {
+void motasglist_bind_data(MotaList *arg0, u32 arg1) {
     s32 i;
     MotaEntry *entry;
     s32 index;
@@ -416,7 +416,7 @@ static inline void fn_1_41CB8_walk(Fn41CB8Entry *entry, int n) {
 }
 
 
-void fn_1_41CB8(Fn41CB8Data *data) {
+void motasglist_reloc_entries(Fn41CB8Data *data) {
     Fn41CB8Entry *entry;
     u32 offset;
     int i;
@@ -442,19 +442,19 @@ void fn_1_41CB8(Fn41CB8Data *data) {
     i = 0;
     offset = 0;
     while (i < data->count) {
-        a = fn_1_42044((struct Fn42044Data *)data, i);
+        a = motasglist_find_key_a((struct Fn42044Data *)data, i);
         b = (u8 *)data->items_a + offset;
         c = (u8 *)data->items_b + offset;
         if (a != 0) {
-            resource = fn_1_42254((struct Fn42254Data *)data, i);
+            resource = motasglist_find_key_b((struct Fn42254Data *)data, i);
         } else {
             a = lbl_1_data_6710;
             resource = lbl_1_data_6710;
         }
         if (((0) == ((*(u16 *)b & 4)))) {
-            fn_1_42458(b, resource);
+            motasglist_copy_sig(b, resource);
         }
-        fn_1_42458(c, a);
+        motasglist_copy_sig(c, a);
         offset += 16;
         i++;
     }
@@ -489,7 +489,7 @@ typedef struct MotasglistResult {
     u16 third;
 } MotasglistResult;
 
-void fn_1_41E34(fn_1_41E34_MotasglistData *data, u32 index, MotasglistResult *result) {
+void motasglist_interp_entry(fn_1_41E34_MotasglistData *data, u32 index, MotasglistResult *result) {
     MotasglistEntry *entry_a = &data->entries_a[index];
     MotasglistEntry *entry_b = &data->entries_b[index];
     f32 delta;
@@ -536,7 +536,7 @@ typedef struct Fn41F58Data {
     u16 second_count;
 } Fn41F58Data;
 
-void fn_1_41F58(Fn41F58Data *data, int type, Fn41F58Callback callback, void *arg) {
+void motasglist_for_each_type(Fn41F58Data *data, int type, Fn41F58Callback callback, void *arg) {
     Fn41F58Entry *entry;
     int i;
 
@@ -624,7 +624,7 @@ static inline Fn42044Node *fn_1_42044_node(Fn42044Entry *entry, u16 flags) {
     return node;
 }
 
-Fn42044Key *fn_1_42044(Fn42044Data *data, s32 track) {
+Fn42044Key *motasglist_find_key_a(Fn42044Data *data, s32 track) {
     u16 index = data->index;
     u8 count = data->entryCount;
     Fn42044Entry *entry;
@@ -773,7 +773,7 @@ static inline Fn42254Node *fn_1_42254_node(Fn42254Entry *entry, u16 flags) {
     return node;
 }
 
-Fn42254Key *fn_1_42254(Fn42254Data *data, s32 track) {
+Fn42254Key *motasglist_find_key_b(Fn42254Data *data, s32 track) {
     u16 index = data->index;
     u8 count = data->entryCount;
     Fn42254Entry *entry;
@@ -850,7 +850,7 @@ Fn42254Key *fn_1_42254(Fn42254Data *data, s32 track) {
     return NULL;
 }
 
-void fn_1_42458(SigData *dst, const SigData *src) {
+void motasglist_copy_sig(SigData *dst, const SigData *src) {
     dst->value0 = src->value0;
     dst->value8 = src->value8;
     dst->value2 = src->value2;

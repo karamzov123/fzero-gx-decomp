@@ -94598,8 +94598,8 @@ void fn_17_4540(void) {
 
 
 extern void *fn_80071268(void *, char *);
-extern void *fn_1_5448C(void *);
-extern s32 fn_1_548EC(void *);
+extern void *ord_tbl_get_entry_for_pos(void *);
+extern s32 ord_tbl_get_entry_index(void *);
 extern void RobDispClip(void *);
 
 void fn_17_456C(void) {
@@ -94624,7 +94624,7 @@ void fn_17_456C(void) {
                 arg = pos;
                 lbl_8006D9D8(&arg);
                 fn_80072558();
-                fn_1_548EC(fn_1_5448C(model + 8));
+                ord_tbl_get_entry_index(ord_tbl_get_entry_for_pos(model + 8));
                 fn_1_556B8(model);
             }
         }

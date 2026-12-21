@@ -355,15 +355,15 @@ extern void fn_1_D7688(void);
 extern void fn_1_D76EC(void);
 extern s32 fn_1_D8F4C(u32, void *);
 extern s32 fn_1_D8FC4(s32, NameEntry *);
-extern void fn_1_DA7B8(void);
-extern void fn_1_DA7E4(void);
-extern void fn_1_DA9F0(void);
-extern void fn_1_DAA34(void);
-extern void fn_1_DAA58(void);
-extern void fn_1_DAAC4(void);
-extern void fn_1_DAAF8(void);
-extern s32 fn_1_DAB5C(u32, void *);
-extern s32 fn_1_DABB4(s32, NameEntry *);
+extern void bg_san_dispatch_init(void);
+extern void bg_san_setup_lights(void);
+extern void bg_san_apply_transition(void);
+extern void bg_san_update_scene(void);
+extern void bg_san_reset_cas_slots(void);
+extern void bg_san_draw_scene(void);
+extern void bg_san_noop(void);
+extern s32 bg_san_handle_event_a(u32, void *);
+extern s32 bg_san_handle_event_b(s32, NameEntry *);
 extern void fn_1_DAD68(void);
 extern void fn_1_DAD6C(void);
 extern void fn_1_DADA8(void);
@@ -382,15 +382,15 @@ extern void fn_1_DC33C(void);
 extern void fn_1_DC3A0(void);
 extern s32 fn_1_DCB9C(u32, void *);
 extern s32 bg_for_add_spot_light(s32, NameEntry *);
-extern void fn_1_F5AAC(void);
-extern void fn_1_F5AB0(void);
-extern void fn_1_F5AEC(void);
-extern void fn_1_F5AF0(void);
-extern void fn_1_F5B38(void);
-extern void fn_1_F5B3C(void);
-extern void fn_1_F5B84(void);
-extern s32 fn_1_F70C0(u32, void *);
-extern s32 fn_1_F70C8(s32, NameEntry *);
+extern void spline_b_noop_a(void);
+extern void spline_b_stage_a(void);
+extern void spline_b_noop_b(void);
+extern void spline_b_update(void);
+extern void spline_b_noop_c(void);
+extern void spline_b_stage_b(void);
+extern void spline_b_noop_d(void);
+extern s32 spline_b_const_a(u32, void *);
+extern s32 spline_b_const_b(s32, NameEntry *);
 extern void fn_1_FA6C0(void);
 extern void fn_1_FA75C(void);
 extern void fn_1_FA82C(void);
@@ -791,15 +791,15 @@ BackgroundHandlers lbl_1_data_2ABAC[22] = {
     {fn_1_1013C0, fn_1_1013C4, fn_1_101400, fn_1_101404, fn_1_101424, fn_1_101428, fn_1_101448, fn_1_10144C, fn_1_101454},
     {fn_1_DAD68, fn_1_DAD6C, fn_1_DADA8, fn_1_DAE24, fn_1_DAEF8, fn_1_DAEFC, fn_1_DAF90, fn_1_DC1B8, fn_1_DC1C0},
     {fn_1_DAD68, fn_1_DAD6C, fn_1_DADA8, fn_1_DAE24, fn_1_DAEF8, fn_1_DAEFC, fn_1_DAF90, fn_1_DC1B8, fn_1_DC1C0},
-    {fn_1_DA7B8, fn_1_DA7E4, fn_1_DA9F0, fn_1_DAA34, fn_1_DAA58, fn_1_DAAC4, fn_1_DAAF8, fn_1_DAB5C, fn_1_DABB4},
-    {fn_1_DA7B8, fn_1_DA7E4, fn_1_DA9F0, fn_1_DAA34, fn_1_DAA58, fn_1_DAAC4, fn_1_DAAF8, fn_1_DAB5C, fn_1_DABB4},
+    {bg_san_dispatch_init, bg_san_setup_lights, bg_san_apply_transition, bg_san_update_scene, bg_san_reset_cas_slots, bg_san_draw_scene, bg_san_noop, bg_san_handle_event_a, bg_san_handle_event_b},
+    {bg_san_dispatch_init, bg_san_setup_lights, bg_san_apply_transition, bg_san_update_scene, bg_san_reset_cas_slots, bg_san_draw_scene, bg_san_noop, bg_san_handle_event_a, bg_san_handle_event_b},
     {fn_1_D3C00, fn_1_D3C04, fn_1_D3C58, fn_1_D3CF4, fn_1_D3DDC, fn_1_D3E08, fn_1_D3E8C, fn_1_D5C68, fn_1_D5C70},
     {fn_1_D3C00, fn_1_D3C04, fn_1_D3C58, fn_1_D3CF4, fn_1_D3DDC, fn_1_D3E08, fn_1_D3E8C, fn_1_D5C68, fn_1_D5C70},
     {fn_1_D720C, fn_1_D7274, fn_1_D744C, fn_1_D74C4, fn_1_D75CC, fn_1_D7688, fn_1_D76EC, fn_1_D8F4C, fn_1_D8FC4},
     {fn_1_D720C, fn_1_D7274, fn_1_D744C, fn_1_D74C4, fn_1_D75CC, fn_1_D7688, fn_1_D76EC, fn_1_D8F4C, fn_1_D8FC4},
     {fn_1_DC204, fn_1_DC208, fn_1_DC264, fn_1_DC268, fn_1_DC2F8, fn_1_DC33C, fn_1_DC3A0, fn_1_DCB9C, bg_for_add_spot_light},
-    {fn_1_F5AAC, fn_1_F5AB0, fn_1_F5AEC, fn_1_F5AF0, fn_1_F5B38, fn_1_F5B3C, fn_1_F5B84, fn_1_F70C0, fn_1_F70C8},
-    {fn_1_F5AAC, fn_1_F5AB0, fn_1_F5AEC, fn_1_F5AF0, fn_1_F5B38, fn_1_F5B3C, fn_1_F5B84, fn_1_F70C0, fn_1_F70C8},
+    {spline_b_noop_a, spline_b_stage_a, spline_b_noop_b, spline_b_update, spline_b_noop_c, spline_b_stage_b, spline_b_noop_d, spline_b_const_a, spline_b_const_b},
+    {spline_b_noop_a, spline_b_stage_a, spline_b_noop_b, spline_b_update, spline_b_noop_c, spline_b_stage_b, spline_b_noop_d, spline_b_const_a, spline_b_const_b},
     {fn_1_FA6C0, fn_1_FA75C, fn_1_FA82C, fn_1_FA830, fn_1_FA854, fn_1_FA878, fn_1_FA898, fn_1_FB770, fn_1_FB798},
     {fn_1_FE5E0, fn_1_FE5E4, fn_1_FE640, fn_1_FE644, fn_1_FE780, fn_1_FE784, fn_1_FE7D4, fn_1_101348, fn_1_1013A0},
     {fn_1_153988, fn_1_15398C, fn_1_1539D0, fn_1_153A28, fn_1_153AAC, fn_1_153AB0, fn_1_153AF4, fn_1_1543E8, fn_1_154410},

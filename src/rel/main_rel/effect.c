@@ -1328,11 +1328,11 @@ extern s16 fn_1_3F0C8(void);
 extern s32 fn_1_3F164(void);
 extern s32 fn_1_3FC58(void);
 extern u32 fn_1_3FC8C(void);
-extern void fn_1_41F58(Fn1967A8Resource_635BC *arg0, s32 arg1, void (*arg2)(void), void *arg3);
+extern void motasglist_for_each_type(Fn1967A8Resource_635BC *arg0, s32 arg1, void (*arg2)(void), void *arg3);
 extern void fn_1_4730(u32 value, u32 count, u32 size, const char *file, int line);
-extern void *fn_1_5448C(void *);
-extern void fn_1_5489C(void *, void *);
-extern void *fn_1_548AC(u32 size);
+extern void *ord_tbl_get_entry_for_pos(void *);
+extern void ord_tbl_insert_node(void *, void *);
+extern void *ord_tbl_alloc_node(u32 size);
 extern void fn_1_55210(void *);
 extern void fn_1_5557C(void *object);
 extern void fn_1_555D0(void *object);
@@ -4285,12 +4285,12 @@ void fn_1_5EB08(EffectObject *object) {
     fn_1_862D4(object->id, &local);
     lbl_8006DCA4();
     if (test_sphere_in_frustum(&object->pos.x, 4.0f)) {
-        node = fn_1_5448C(&local);
-        allocated = fn_1_548AC(0xc);
+        node = ord_tbl_get_entry_for_pos(&local);
+        allocated = ord_tbl_alloc_node(0xc);
         if (allocated != 0) {
             allocated->callback = (void *)fn_1_5EB98;
             allocated->object = object;
-            fn_1_5489C( (void **)(node), (void **)(allocated));
+            ord_tbl_insert_node( (void **)(node), (void **)(allocated));
         }
     }
 }
@@ -4697,12 +4697,12 @@ void fn_1_5FE30(EffectObject *object) {
     fn_1_862D4(object->id, result);
     lbl_8006DCA4();
     if (test_sphere_in_frustum(&object->pos, object->scale) != 0) {
-        callback = fn_1_5448C(result);
-        event = (FZeroEvent *)fn_1_548AC(12);
+        callback = ord_tbl_get_entry_for_pos(result);
+        event = (FZeroEvent *)ord_tbl_alloc_node(12);
         if (event != 0) {
             event->callback = (void *)fn_1_5FEBC;
             event->owner = object;
-            fn_1_5489C(callback, event);
+            ord_tbl_insert_node(callback, event);
         }
     }
 }
@@ -6217,12 +6217,12 @@ void fn_1_63858(EffectObject *object) {
     fn_1_862D4(object->id, &local);
     lbl_8006DCA4();
     if (test_sphere_in_frustum(&local, 6.0f) != 0) {
-        target = fn_1_5448C(&local);
-        event = (struct fn_1_63858_Event *)fn_1_548AC(0xc);
+        target = ord_tbl_get_entry_for_pos(&local);
+        event = (struct fn_1_63858_Event *)ord_tbl_alloc_node(0xc);
         if (event != 0) {
             event->callback = (void *)fn_1_638E8;
             event->owner = object;
-            fn_1_5489C( (void **)(target), (void **)(event));
+            ord_tbl_insert_node( (void **)(target), (void **)(event));
         }
     }
 }
@@ -6497,12 +6497,12 @@ void fn_1_642E8(EffectObject *self) {
     value = self->scale / 1e+01f;
     lbl_8006DCA4();
     if (test_sphere_in_frustum(&self->pos, value)) {
-        state = fn_1_5448C(&self->pos);
-        node = fn_1_548AC(0xc);
+        state = ord_tbl_get_entry_for_pos(&self->pos);
+        node = ord_tbl_alloc_node(0xc);
         if (node != 0) {
             node->callback = (void *)fn_1_64388;
             node->owner = self;
-            fn_1_5489C( (void **)(state), (void **)(node));
+            ord_tbl_insert_node( (void **)(state), (void **)(node));
         }
     }
 }
@@ -6892,12 +6892,12 @@ void fn_1_65268(EffectObject *object) {
     fn_1_862D4(object->id, local);
     lbl_8006DCA4();
     if (test_sphere_in_frustum(&object->pos.x, object->scale) != 0) {
-        result = fn_1_5448C(local);
-        event = (Event *)fn_1_548AC(0xc);
+        result = ord_tbl_get_entry_for_pos(local);
+        event = (Event *)ord_tbl_alloc_node(0xc);
         if (event != 0) {
             event->vtable = (void *)fn_1_652F4;
             event->owner = object;
-            fn_1_5489C(result, event);
+            ord_tbl_insert_node(result, event);
         }
     }
 }
@@ -7021,12 +7021,12 @@ void fn_1_656C8(EffectObject *object) {
 
     lbl_8006DCA4();
     if (test_sphere_in_frustum(&object->pos, object->scale) != 0) {
-        result = fn_1_5448C(&object->pos);
-        event = (EffectEvent *)fn_1_548AC(0xc);
+        result = ord_tbl_get_entry_for_pos(&object->pos);
+        event = (EffectEvent *)ord_tbl_alloc_node(0xc);
         if (event != 0) {
             event->unk_04 = (void *)fn_1_65748;
             event->unk_08 = object;
-            fn_1_5489C( (void **)(result), (void **)(event));
+            ord_tbl_insert_node( (void **)(result), (void **)(event));
         }
     }
 }
@@ -7909,15 +7909,15 @@ void fn_1_68054(EffectObject *effect) {
         return;
     }
 
-    source = fn_1_5448C(&effect->pos);
-    completion = (fn_1_68054_EffectEntry *)fn_1_548AC(0xc);
+    source = ord_tbl_get_entry_for_pos(&effect->pos);
+    completion = (fn_1_68054_EffectEntry *)ord_tbl_alloc_node(0xc);
     if (completion == 0) {
         return;
     }
 
     completion->callback = (void *)fn_1_64388;
     completion->owner = effect;
-    fn_1_5489C( (void **)(source), (void **)(completion));
+    ord_tbl_insert_node( (void **)(source), (void **)(completion));
 }
 /* fzgx:end fn_1_68054 */
 

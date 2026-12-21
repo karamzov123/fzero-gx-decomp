@@ -88,7 +88,7 @@ int SFBUF_RingGetSj(SfdHandle *handle, int index, SJ **output);              /* 
 int SFBUF_RingAddRead(SfdHandle *handle, int index, int amount);               /* SFBUF_RingAddRead */
 int SFBUF_RingGetRead(SfdHandle *handle, int index, SfdBufferTransfer *transfer); /* SFBUF_RingGetRead */
 int SFCON_WriteTotSmplQue(SfdHandle *handle, int samples, int sample_rate);        /* SFCON_WriteTotSmplQue */
-int fn_12_23F34(SfdHandle *handle);                                      /* SFHDS_GetMuxVerNum */
+int sfhds_GetMuxVersion(SfdHandle *handle);                                      /* SFHDS_GetMuxVerNum */
 int SFPLY_GetResetFlg(void);                                                   /* SFPLY_GetResetFlg */
 void SFTIM_GetTimeOneFrmVideo(SfdHandle *handle, int *value, int *scale);
 void SFTIM_SetTimeFn(SfdHandle *handle, SfdTimeSourceFn callback, int index); /* SFTIM_SetTimeFn */
@@ -574,7 +574,7 @@ void sfadxt_ExcludeHdr(SfdHandle *handle, const u8 *data, int size, int *consume
     }
     if (ADXT_IsHeader(data, size, &header_size) != 0) {
         excluded = header_size;
-    } else if (fn_12_23F34(handle) >= 108) {
+    } else if (sfhds_GetMuxVersion(handle) >= 108) {
         excluded = 0;
     } else {
         excluded = sfadxt_SearchFrmTop(handle, data, size);
@@ -592,7 +592,7 @@ void sfadxt_ExcludeSilence(SfdHandle *handle, const u8 *data, int size, int *con
 
     *consumed = 0;
     work = SFADXT_WORK(handle);
-    if (fn_12_23F34(handle) >= 108) {
+    if (sfhds_GetMuxVersion(handle) >= 108) {
         work->copy = sfadxt_ExcludeHdr;
         return;
     }

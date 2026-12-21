@@ -23,7 +23,7 @@ void *MEM_Copy(void *destination, const void *source, u32 size);
 
 u8 lbl_12_bss_7A50[0x208];
 
-s32 fn_12_23F00(SfdHandle *handle) {
+s32 sfhds_GetVideoInfoStatus(SfdHandle *handle) {
     SfdHeaderState *header = &handle->header_state;
     SfdHeaderVideoInfo *video = &header->video;
 
@@ -36,7 +36,7 @@ s32 fn_12_23F00(SfdHandle *handle) {
     return -1;
 }
 
-s32 fn_12_23F34(SfdHandle *handle) {
+s32 sfhds_GetMuxVersion(SfdHandle *handle) {
     SfdHeaderState *header = &handle->header_state;
 
     if (header->processed != 0) {
@@ -54,7 +54,7 @@ static inline s32 sfhds_SearchStmId(SFHHandle *decoder, s32 first, s32 last, s32
     }
     return 0;
 }
-void fn_12_23F5C(SFHHandle *decoder, SfdHeaderState *header) {
+void sfhds_ParseHeader(SFHHandle *decoder, SfdHeaderState *header) {
     s32 index;
     s32 value;
     s32 is_sfd_header;
@@ -275,11 +275,11 @@ void fn_12_23F5C(SFHHandle *decoder, SfdHeaderState *header) {
     header->processed = 1;
 }
 
-void fn_12_24570(SfdHeaderState *header) {
+void sfhds_ReparseHeader(SfdHeaderState *header) {
     SFHHandle *decoder = fn_12_3310C(header->raw_header, header->raw_header_size);
 
     if (decoder != 0) {
-        fn_12_23F5C(decoder, header);
+        sfhds_ParseHeader(decoder, header);
         fn_12_330E0(decoder);
     }
 }
@@ -300,17 +300,17 @@ static inline void sfhds_PublishElementCounts(SfdHandle *handle) {
     handle->private_element_count = handle->header_state.private_element_count;
 }
 
-void fn_12_245C4(SfdHandle *handle) {
+void sfhds_LoadSeekHeader(SfdHandle *handle) {
     SfdHeaderState *seek_header = sfhds_GetSeekHeader(handle);
 
     if (seek_header != 0) {
         handle->header_state = *seek_header;
-        fn_12_24570(&handle->header_state);
+        sfhds_ReparseHeader(&handle->header_state);
         sfhds_PublishElementCounts(handle);
     }
 }
 
-s32 fn_12_24670(SfdHandle *handle, const u8 *data, s32 size) {
+s32 sfhds_ProcessHeaderData(SfdHandle *handle, const u8 *data, s32 size) {
     SfdHeaderState *seek_header;
     s32 copy_size;
 
@@ -323,7 +323,7 @@ s32 fn_12_24670(SfdHandle *handle, const u8 *data, s32 size) {
     }
     MEM_Copy(handle->header_state.raw_header, data, copy_size);
     handle->header_state.raw_header_size = copy_size;
-    fn_12_24570(&handle->header_state);
+    sfhds_ReparseHeader(&handle->header_state);
     sfhds_PublishElementCounts(handle);
     seek_header = sfhds_GetSeekHeader(handle);
     if (seek_header != 0) {
@@ -347,7 +347,7 @@ static inline s32 sfhds_IsSfdHeader(const u8 *data, s32 size) {
     return is_sfd_header;
 }
 
-s32 fn_12_24760(const u8 *data, s32 size) {
+s32 sfhds_CheckSfdHeader(const u8 *data, s32 size) {
     return sfhds_IsSfdHeader(data, size);
 }
 
@@ -362,7 +362,7 @@ static inline s32 sfhds_ReadBytes(const u8 *data, s32 count) {
     return value;
 }
 
-s32 fn_12_247BC(SfdHandle *handle, s32 type, const u8 *data, s32 size, s32 *header_flag) {
+s32 sfhds_HandleHeaderChunk(SfdHandle *handle, s32 type, const u8 *data, s32 size, s32 *header_flag) {
     s32 code;
 
     *header_flag = 0;
@@ -383,17 +383,17 @@ s32 fn_12_247BC(SfdHandle *handle, s32 type, const u8 *data, s32 size, s32 *head
     if (sfhds_IsSfdHeader(data - 12, size + 12) == 0) {
         return 0;
     }
-    *header_flag = fn_12_24670(handle, data - 12, size + 12);
+    *header_flag = sfhds_ProcessHeaderData(handle, data - 12, size + 12);
     return 1;
 }
 
-void fn_12_248D4(SfdHeaderState *header) {
+void sfhds_ResetHeaderState(SfdHeaderState *header) {
     header->processed = 0;
     header->byte_rate = 0;
     header->raw_header_size = 0;
 }
 
-void fn_12_248E8(SfdHeaderState *header) {
+void sfhds_ClearHeaderState(SfdHeaderState *header) {
     header->processed = 0;
     header->mux_version_major = 0;
     header->mux_version_minor = 0;
@@ -401,10 +401,10 @@ void fn_12_248E8(SfdHeaderState *header) {
     header->raw_header_size = 0;
 }
 
-void fn_12_24904(void) {
+void sfhds_InitDecoderPool(void) {
     fn_12_33178();
 }
 
-void fn_12_24924(void) {
+void sfhds_SetupWorkArea(void) {
     fn_12_331A8(0x20, (SFHHandle *)lbl_12_bss_7A50);
 }

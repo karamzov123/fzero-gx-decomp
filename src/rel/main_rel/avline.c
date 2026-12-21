@@ -60,9 +60,9 @@ typedef struct {
 #include "mathutil_data.h"
 
 extern void fn_800746A8(u8, u32);
-extern void *fn_1_5448C(void *);
-extern void fn_1_5489C(void *, void *);
-extern void *fn_1_548AC(u32 size);
+extern void *ord_tbl_get_entry_for_pos(void *);
+extern void ord_tbl_insert_node(void *, void *);
+extern void *ord_tbl_alloc_node(u32 size);
 
 void fn_1_57DC0(void);
 void fn_1_57E84(AvLineDraw *draw);
@@ -149,15 +149,15 @@ void fn_1_57BBC(AvVertex *a, AvVertex *b) {
     AvVertex *verts;
     void *list;
 
-    draw = fn_1_548AC(sizeof(AvLineDraw));
+    draw = ord_tbl_alloc_node(sizeof(AvLineDraw));
     if (draw == NULL) {
         return;
     }
-    verts = fn_1_548AC(2 * sizeof(AvVertex));
+    verts = ord_tbl_alloc_node(2 * sizeof(AvVertex));
     if (verts == NULL) {
         return;
     }
-    list = fn_1_5448C(a);
+    list = ord_tbl_get_entry_for_pos(a);
     draw->draw = fn_1_57E84;
     draw->prim = 0xA8;
     draw->count = 2;
@@ -166,7 +166,7 @@ void fn_1_57BBC(AvVertex *a, AvVertex *b) {
     verts[1] = *b;
     draw->verts = verts;
     lbl_8006DB74(draw->mtx);
-    fn_1_5489C(list, draw);
+    ord_tbl_insert_node(list, draw);
 }
 
 void fn_1_57CD0(u16 n, AvVertex *src) {
@@ -178,16 +178,16 @@ void fn_1_57CD0(u16 n, AvVertex *src) {
     if (n < 2) {
         return;
     }
-    draw = fn_1_548AC(sizeof(AvLineDraw));
+    draw = ord_tbl_alloc_node(sizeof(AvLineDraw));
     if (draw == NULL) {
         return;
     }
     size = n * sizeof(AvVertex);
-    verts = fn_1_548AC(size);
+    verts = ord_tbl_alloc_node(size);
     if (verts == NULL) {
         return;
     }
-    list = fn_1_5448C(src);
+    list = ord_tbl_get_entry_for_pos(src);
     draw->draw = fn_1_57E84;
     draw->prim = 0xA8;
     draw->count = n;
@@ -195,7 +195,7 @@ void fn_1_57CD0(u16 n, AvVertex *src) {
     fn_80008BA8(verts, src, size);
     draw->verts = verts;
     lbl_8006DB74(draw->mtx);
-    fn_1_5489C(list, draw);
+    ord_tbl_insert_node(list, draw);
 }
 
 void fn_1_57DC0(void) {

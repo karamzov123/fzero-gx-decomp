@@ -19,8 +19,8 @@ extern void *fn_1_9D260();
 extern s16 fn_1_7B054();
 extern s16 fn_1_3F0C8(void);
 extern void fn_1_1067A8(void *arg0, f32 arg1, f32 arg2);
-extern void *fn_1_548AC(s32);
-extern void fn_1_5489C(void *, void *);
+extern void *ord_tbl_alloc_node(s32);
+extern void ord_tbl_insert_node(void *, void *);
 extern void fn_1_DB53C(void *, f32);
 extern u32 fn_1_105AB8(u32, u32);
 
@@ -217,7 +217,7 @@ typedef struct BgSanAllocation {
     void *unk_08;
 } BgSanAllocation;
 
-extern void *fn_1_5448C(BgSanPosition *position);
+extern void *ord_tbl_get_entry_for_pos(BgSanPosition *position);
 extern void fn_1_DB53C(void *, f32);
 
 // Builds a scaled position event when the object is active.
@@ -231,12 +231,12 @@ void fn_1_DB198(BgSanObject *object, void *arg1) {
         position.unk_04 = (((f32 *)object->unk_14)[4] + object->unk_828) * 0.5f;
         position.unk_08 = (((f32 *)object->unk_14)[5] + object->unk_82c) * 0.5f;
         lbl_8006DCA4();
-        result = fn_1_5448C(&position);
-        allocation = (BgSanAllocation *)fn_1_548AC(12);
+        result = ord_tbl_get_entry_for_pos(&position);
+        allocation = (BgSanAllocation *)ord_tbl_alloc_node(12);
         if (allocation != 0) {
             allocation->unk_04 = (void (*)(void))fn_1_DB53C;
             allocation->unk_08 = arg1;
-            fn_1_5489C(result, allocation);
+            ord_tbl_insert_node(result, allocation);
         }
     }
 }

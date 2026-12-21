@@ -102,9 +102,9 @@ extern void fn_80074300(u32, u32, u32, u32);
 extern void fn_80074438(u32, u32, u32, u32);
 extern void fn_800744F8(ShadowColor, u32);
 extern void fn_80077BAC(void *);
-extern void fn_1_5489C(void *, void *);
-extern void *fn_1_548AC(u32 size);
-extern void *fn_1_54384(f32);
+extern void ord_tbl_insert_node(void *, void *);
+extern void *ord_tbl_alloc_node(u32 size);
+extern void *ord_tbl_get_entry_for_z(f32);
 extern int fn_1_56724(void);
 extern s32 fn_1_66B8(s32, f32);
 extern void fn_1_870BC(void *, s32, void *, s32, s32, f32);
@@ -446,7 +446,7 @@ void shadowmap_queue_quad(ShadowMap *src, ShadowColor *color) {
     if (!(flags & 1) && !(flags & 2)) {
         return;
     }
-    quad = (ShadowQuad *)fn_1_548AC(sizeof(ShadowQuad));
+    quad = (ShadowQuad *)ord_tbl_alloc_node(sizeof(ShadowQuad));
     if (quad == NULL) {
         return;
     }
@@ -458,7 +458,7 @@ void shadowmap_queue_quad(ShadowMap *src, ShadowColor *color) {
         return;
     }
     lbl_8006DFC4(src->mtx);
-    list = fn_1_54384(lbl_801A6D00->mtxA[2][3]);
+    list = ord_tbl_get_entry_for_z(lbl_801A6D00->mtxA[2][3]);
     quad->draw = shadowmap_draw_quad;
     /* The camera position is the locked-cache matrix's translation. */
     mathutil_mtxA_get_translate_vec((f32 *)LC_BASE, &lbl_801A66CC->scratchVec);
@@ -488,5 +488,5 @@ void shadowmap_queue_quad(ShadowMap *src, ShadowColor *color) {
     quad->texObj = src->texObj;
     quad->color = *color;
     quad->color.a = quad->color.a * src->alpha;
-    fn_1_5489C(list, quad);
+    ord_tbl_insert_node(list, quad);
 }

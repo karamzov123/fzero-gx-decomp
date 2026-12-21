@@ -45,8 +45,8 @@ int SFBUF_RingGetWrite(SfdHandle *handle, int index, SfdBufferTransfer *transfer
 void SFBUF_GetUoch(SfdHandle *handle, int index, int channel, SfdBufferChannel *output); /* SFBUF_GetUoch */
 int SFCON_IsSystemEndcodeSkip(SfdHandle *handle);                                   /* SFCON_IsSystemEndcodeSkip */
 int SFCON_IsEndcodeSkip(SfdHandle *handle);                                   /* SFCON_IsEndcodeSkip */
-void fn_12_245C4(SfdHandle *handle);                                  /* SFHDS_ReprocessHdr */
-int fn_12_247BC(SfdHandle *handle, int type, const u8 *data, int size, int *header_flag); /* SFHDS_SetHdr */
+void sfhds_LoadSeekHeader(SfdHandle *handle);                                  /* SFHDS_ReprocessHdr */
+int sfhds_HandleHeaderChunk(SfdHandle *handle, int type, const u8 *data, int size, int *header_flag); /* SFHDS_SetHdr */
 int SFPTS_WritePtsQue(SfdHandle *handle, int index, SfdPtsEntry *entry);    /* SFPTS_WritePtsQue */
 void *MEM_Copy(void *destination, const void *source, u32 size);    /* MEM_Copy */
 
@@ -659,7 +659,7 @@ static inline int sfmps_CopyUo(SfdHandle *handle, int stream_index, const u8 *da
 int sfmps_CopyPrvate(SfdHandle *handle, int stream_index, const u8 *data, int size, int pts) {
     int header_flag;
 
-    if (fn_12_247BC(handle, stream_index, data, size, &header_flag) != 0) {
+    if (sfhds_HandleHeaderChunk(handle, stream_index, data, size, &header_flag) != 0) {
         if (header_flag != 0) {
             data -= 0x12;
             size += 0x12;
@@ -943,7 +943,7 @@ int SFMPS_Seek(SfdHandle *handle, int parameter, int value) {
         return 0;
     }
     work = SFMPS_WORK(handle);
-    fn_12_245C4(handle);
+    sfhds_LoadSeekHeader(handle);
     result = sfmps_DecodeSystemHeaders(handle, work, system);
     if (result != 0) {
         return result;

@@ -2959,15 +2959,15 @@ extern u32 fn_1_12AC00(unsigned char *value);
 extern void fn_1_41328(void *arg0);
 extern s32 fn_1_41418(void *resource, u16 id);
 extern s32 fn_1_41488(void *arg0, void *arg1);
-extern struct Fn1967A8Resource *fn_1_41518(void *arg0);
-extern void fn_1_41850(void *arg0);
-extern struct Fn197174Entry *fn_1_41B18(struct Fn197174Owner *owner, void *arg1, s32 index);
-extern struct Fn197174Root *fn_1_41BDC(void);
-extern void fn_1_41C18(struct Fn1967A8Resource *arg0, void *arg1);
-extern void fn_1_41CB8(Fn8F62CMotion *data);
-extern void fn_1_41E34(void *, u32, void *);
+extern struct Fn1967A8Resource *motasglist_eval_node(void *arg0);
+extern void motasglist_apply_track(void *arg0);
+extern struct Fn197174Entry *motasglist_get_track_item(struct Fn197174Owner *owner, void *arg1, s32 index);
+extern struct Fn197174Root *motasglist_get_entry(void);
+extern void motasglist_bind_data(struct Fn1967A8Resource *arg0, void *arg1);
+extern void motasglist_reloc_entries(Fn8F62CMotion *data);
+extern void motasglist_interp_entry(void *, u32, void *);
 typedef u16 (*Fn41F58Callback)(void *arg, void *entry);
-extern void fn_1_41F58(void *data, s32 type, Fn41F58Callback callback, void *arg);
+extern void motasglist_for_each_type(void *data, s32 type, Fn41F58Callback callback, void *arg);
 extern void fn_1_4247C(void *, u8 *, void *);
 extern void fn_1_426AC(Sig_fn_1_426AC_Fn1426ACObject *, void *);
 extern void fn_1_426E4(void *arg0, void *arg1);
@@ -2976,8 +2976,8 @@ extern void fn_1_42AD0(void *, const void *, u16, s32, u16);
 extern void fn_1_42E74(void *);
 extern void fn_1_43058(Fn8F62CModel *model, u32 arg1, u32 arg2, f32 value);
 extern void fn_1_43120(void *object, u32 index, Vec3 *vector);
-extern void *fn_1_5448C(void *);
-extern s32 fn_1_548EC(void *arg0);
+extern void *ord_tbl_get_entry_for_pos(void *);
+extern s32 ord_tbl_get_entry_index(void *arg0);
 extern void fn_1_557C4(AvModel *);
 extern void fn_1_55924(AvModel *, s32);
 extern void fn_1_56018(s32);
@@ -4720,7 +4720,7 @@ static inline void fn_1_8F62C_part(Fn8F62CCar *car, Fn8F62CPart *part, u32 index
         }
         return;
     }
-    fn_1_41E34((void *)car->unk_1C, index, (void *)&result);
+    motasglist_interp_entry((void *)car->unk_1C, index, (void *)&result);
     if (part->unk_10.unk_2 != result.unk_2 || part->unk_10.unk_8 != result.unk_8 || part->unk_10.unk_4 != result.unk_4) {
         fn_1_933D8((void *)car, (void *)part, result.unk_2 != 0 ? (u16)(result.unk_2 - 1) : 0);
         part->unk_10 = result;
@@ -4763,7 +4763,7 @@ void RobExec(void *context) {
         }
     }
     if (car->unk_148.unk_8 != NULL && car->unk_148.unk_C != NULL) {
-        fn_1_41CB8(car->unk_1C);
+        motasglist_reloc_entries(car->unk_1C);
         if (car->unk_18 & 0x10000000) {
             object = car->unk_1C->unk_8;
             lbl_8006DAEC();
@@ -5225,12 +5225,12 @@ void fn_1_9012C(Fn9012CCar *car) {
     if (lbl_1_bss_6E96C != car->unk_98) {
         fn_1_8E728((struct Unk_1_8E728 *)car, lbl_1_bss_6E96C);
     }
-    fn_1_41E34((void *)car->unk_1C, 0, (void *)&result0);
-    fn_1_41E34((void *)car->unk_1C, 1, (void *)&result1);
-    fn_1_41E34((void *)car->unk_1C, 2, (void *)&result1);
-    fn_1_41E34((void *)car->unk_1C, 3, (void *)&result1);
-    fn_1_41E34((void *)car->unk_1C, 4, (void *)&result1);
-    fn_1_41E34((void *)car->unk_1C, 5, (void *)&result1);
+    motasglist_interp_entry((void *)car->unk_1C, 0, (void *)&result0);
+    motasglist_interp_entry((void *)car->unk_1C, 1, (void *)&result1);
+    motasglist_interp_entry((void *)car->unk_1C, 2, (void *)&result1);
+    motasglist_interp_entry((void *)car->unk_1C, 3, (void *)&result1);
+    motasglist_interp_entry((void *)car->unk_1C, 4, (void *)&result1);
+    motasglist_interp_entry((void *)car->unk_1C, 5, (void *)&result1);
     fn_1_A8EB0(1, 3);
     fn_1_A8DD4(lbl_1_bss_6E960 == 0 ? ">" : " ");
     fn_1_A8F40(0xC3);
@@ -5483,12 +5483,12 @@ void fn_1_913FC(Fn9012CCar *car) {
         fn_1_8E728((struct Unk_1_8E728 *)car, lbl_1_bss_6E96C);
     }
 
-    fn_1_41E34((void *)car->unk_1C, 0, (void *)&motion0);
-    fn_1_41E34((void *)car->unk_1C, 1, (void *)&motion);
-    fn_1_41E34((void *)car->unk_1C, 2, (void *)&motion);
-    fn_1_41E34((void *)car->unk_1C, 3, (void *)&motion);
-    fn_1_41E34((void *)car->unk_1C, 4, (void *)&motion);
-    fn_1_41E34((void *)car->unk_1C, 5, (void *)&motion);
+    motasglist_interp_entry((void *)car->unk_1C, 0, (void *)&motion0);
+    motasglist_interp_entry((void *)car->unk_1C, 1, (void *)&motion);
+    motasglist_interp_entry((void *)car->unk_1C, 2, (void *)&motion);
+    motasglist_interp_entry((void *)car->unk_1C, 3, (void *)&motion);
+    motasglist_interp_entry((void *)car->unk_1C, 4, (void *)&motion);
+    motasglist_interp_entry((void *)car->unk_1C, 5, (void *)&motion);
 
     fn_1_A8EB0(1, 3);
     fn_1_A8DD4(lbl_1_bss_6E960 == 0 ? ">" : " ");
@@ -5901,7 +5901,7 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
             mathutil_mtxA_rotate_y(0);
             mathutil_mtxA_rotate_x(0);
             fn_80072558();
-            n = fn_1_548EC(fn_1_5448C(&node2->center));
+            n = ord_tbl_get_entry_index(ord_tbl_get_entry_for_pos(&node2->center));
             if (flag) {
                 fn_1_556B8((void *)node2);
             } else {
@@ -7100,19 +7100,19 @@ void fn_1_967A8(struct Fn1967A8Object *arg0, void *arg1) {
 
     fn_1_12AB38((void *)"motion");
     fn_1_12A8A4((void *)arg1, (void *)&arg0->unk_20);
-    arg0->unk_1C = fn_1_41518(arg0->unk_20);
+    arg0->unk_1C = motasglist_eval_node(arg0->unk_20);
     arg0->unk_1C->unk_1C = arg0->unk_14C;
     arg0->unk_1C->unk_08 = arg0->unk_150;
     arg0->unk_1C->unk_00 = arg0->unk_88;
-    fn_1_41C18(arg0->unk_1C, arg0->unk_154);
-    fn_1_41F58(arg0->unk_1C, 0, fn_1_96968, arg0);
-    fn_1_41F58(arg0->unk_1C, 1, fn_1_96968, arg0);
-    fn_1_41F58(arg0->unk_1C, 2, fn_1_969E8, arg0);
-    fn_1_41F58(arg0->unk_1C, 3, fn_1_96BC0, arg0);
-    fn_1_41F58(arg0->unk_1C, 4, fn_1_96A68, arg0);
+    motasglist_bind_data(arg0->unk_1C, arg0->unk_154);
+    motasglist_for_each_type(arg0->unk_1C, 0, fn_1_96968, arg0);
+    motasglist_for_each_type(arg0->unk_1C, 1, fn_1_96968, arg0);
+    motasglist_for_each_type(arg0->unk_1C, 2, fn_1_969E8, arg0);
+    motasglist_for_each_type(arg0->unk_1C, 3, fn_1_96BC0, arg0);
+    motasglist_for_each_type(arg0->unk_1C, 4, fn_1_96A68, arg0);
     for (i = 0; i < 0x14; i++) {
         lbl_1_bss_6E98C = i;
-        fn_1_41F58(arg0->unk_1C, 5, fn_1_96AE8, arg0);
+        motasglist_for_each_type(arg0->unk_1C, 5, fn_1_96AE8, arg0);
     }
     fn_1_12AB38((void *)"..");
 }
@@ -7128,7 +7128,7 @@ void fn_1_968FC(struct Fn1968FCObject *object) {
     if (object->unk_1c != 0) {
         object->unk_1c->unk_1c = 0;
         object->unk_1c->unk_08 = 0;
-        fn_1_41850(object->unk_1c);
+        motasglist_apply_track(object->unk_1c);
         object->unk_1c = 0;
     }
 }
@@ -7373,11 +7373,11 @@ void fn_1_96F20(CarData_96F20 *car) {
 
 /* fzgx:begin fn_1_97174 */
 s32 fn_1_97174(struct Fn197174Owner *owner, void *arg1, void *arg2) {
-    struct Fn197174Root *root = fn_1_41BDC();
+    struct Fn197174Root *root = motasglist_get_entry();
     s32 index = 0;
 
     while (index < root->count) {
-        struct Fn197174Entry *entry = fn_1_41B18(owner, arg1, index);
+        struct Fn197174Entry *entry = motasglist_get_track_item(owner, arg1, index);
         if (((s32)strcmp((void *)(owner->base + entry->offset), (void *)arg2)) == 0) {
             return index;
         }
@@ -7635,7 +7635,7 @@ void fn_1_977BC(Rob *rob, RobView *arg1) {
         lbl_8006E15C(scale * (2.5f + (f32)(0.4f * (rand15() / 32767.0f))),
                     scale * (1.4f + (f32)(0.5f * (rand15() / 32767.0f))), 1.0f);
         fn_80072558();
-        if (draw_i == 0) index = fn_1_548EC(fn_1_5448C((u8 *)model + 8));
+        if (draw_i == 0) index = ord_tbl_get_entry_index(ord_tbl_get_entry_for_pos((u8 *)model + 8));
         if (index + draw_i < 0x1000) fn_1_55924((void *)model, index + draw_i);
 }
     }

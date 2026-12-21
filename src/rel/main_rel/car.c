@@ -2245,7 +2245,7 @@ extern s16 fn_1_3F0C8(void);
 extern u32 fn_1_3F854(void);
 extern s32 fn_1_3F8C(char *name, void *func, void *arg, u32 priority);
 extern s32 fn_1_3FC18(void);
-extern void fn_1_41F58(void *, s32, void (*arg2)(void), void *arg3);
+extern void motasglist_for_each_type(void *, s32, void (*arg2)(void), void *arg3);
 extern void fn_1_426C(s32 value);
 extern void *fn_1_435C(void *);
 extern void fn_1_43E8(u32);

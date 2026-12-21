@@ -812,7 +812,7 @@ extern char *mpv_find_start_code_bwd(char *text, s32 length, u32 mask);
 int SFBUF_RingGetDataSiz(fn_12_298AC_SfdHandle *handle, int buffer_index);
 extern void SFBUF_RingSetDlm(u8 *module, int index, void *movie, void *stream);
 void SFBUF_RingGetDlm(fn_12_298AC_SfdHandle *handle, int buffer_index, unsigned char **position, unsigned char **end_position);
-extern int fn_12_23F00(void *);
+extern int sfhds_GetVideoInfoStatus(void *);
 extern s32 sflib_CheckHandle();
 extern int fn_12_298AC(fn_12_298AC_SfdHandle *handle, int *active_size, int *delimiter_type);
 extern int SFBUF_GetPrepFlg(void *, int value);
@@ -1246,7 +1246,7 @@ fn_12_29FF8_2_MovieModule *handle;
     if (SFBUF_GetTermFlg(handle, handle->field_1b3c) == 1) {
         return 0;
     }
-    if (SFSET_GetCond(handle, 0x1c) != 0 && fn_12_23F00(handle) != -1) {
+    if (SFSET_GetCond(handle, 0x1c) != 0 && sfhds_GetVideoInfoStatus(handle) != -1) {
         sfmpv_SetMpvCondCore(handle, 5, 0);
     }
     result = sfmpv_DecodeSomePic(handle);

@@ -4,7 +4,7 @@
 #include "types.h"
 #include "rel/main_rel/globals.h"
 
-/* Recovered from fn_1_41518 construction and fn_1_41C18 name binding.
+/* Recovered from motasglist_eval_node construction and motasglist_bind_data name binding.
  * MotaList is the accessed 0x50-byte prefix of a 0x60-byte allocation. */
 typedef struct MotaSignal {
     u16 value0;

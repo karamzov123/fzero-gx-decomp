@@ -39,12 +39,12 @@ extern void fn_1_C0510(MemcardWork *);
 extern void fn_1_C1394(MemcardWork *);
 extern u32 fn_3_1307C(void);
 extern void GXSetTevColor(s32, GXColor);
-void fn_3_C128(void);
-void fn_3_C188(void);
-void fn_3_C234(void);
-void fn_3_C28C(void);
-void fn_3_C328(void);
-void fn_3_C3B4(void);
+void emb_memcard_wait_ready(void);
+void emb_memcard_prepare_buffer(void);
+void emb_memcard_wait_done(void);
+void emb_memcard_finish_load(void);
+void emb_memcard_finish_save(void);
+void emb_memcard_close(void);
 
 MemcardWork lbl_3_bss_7ED58;
 u8 **lbl_3_bss_7EDA0;
@@ -52,7 +52,7 @@ u8 **lbl_3_bss_7EDA0;
 u8 lbl_3_bss_7EDA4[0x1C];
 
 void (*lbl_3_data_1958[6])(void) = {
-    fn_3_C128, fn_3_C188, fn_3_C234, fn_3_C28C, fn_3_C328, fn_3_C3B4,
+    emb_memcard_wait_ready, emb_memcard_prepare_buffer, emb_memcard_wait_done, emb_memcard_finish_load, emb_memcard_finish_save, emb_memcard_close,
 };
 char *lbl_3_data_19F8[6] = {
     "EMB_MEMCARD_WAIT",
@@ -66,7 +66,7 @@ s32 lbl_3_data_1A10 = -1;
 s32 lbl_3_data_1A14 = -1;
 s32 lbl_3_data_1A18 = -1;
 
-void fn_3_BD98(void) {
+void emb_memcard_start_save(void) {
     fn_1_B9BE0();
     fn_1_B9DE8(&lbl_3_bss_7ED58);
     lbl_3_bss_7ED58.flags |= 0x10;
@@ -76,7 +76,7 @@ void fn_3_BD98(void) {
     lbl_3_bss_7EDA0 = lbl_3_bss_A1784;
 }
 
-void fn_3_BE10(void) {
+void emb_memcard_start_load(void) {
     fn_1_B9BE0();
     fn_1_B9DE8(&lbl_3_bss_7ED58);
     lbl_3_bss_7ED58.flags |= 0x10;
@@ -90,7 +90,7 @@ void fn_3_BE10(void) {
     lbl_3_bss_7EDA0 = lbl_3_bss_A1784;
 }
 
-void fn_3_BE88(void) {
+void emb_memcard_update(void) {
     if (fn_1_4C10() == 0) {
         if (lbl_3_data_1A18 >= 0) {
             lbl_3_data_1A14 = lbl_3_data_1A18;
@@ -100,12 +100,12 @@ void fn_3_BE88(void) {
     }
 }
 
-void fn_3_BEF0(void) {
+void emb_memcard_cleanup(void) {
     fn_1_BC29C(&lbl_3_bss_7ED58);
     fn_1_B9C0C();
 }
 
-void fn_3_BF1C(void) {
+void emb_memcard_draw_preview(void) {
     if (lbl_3_bss_A1798 == 0) {
         return;
     }
@@ -144,7 +144,7 @@ void fn_3_BF1C(void) {
     fn_1_BC310(&lbl_3_bss_7ED58);
 }
 
-void fn_3_C128(void) {
+void emb_memcard_wait_ready(void) {
     s16 result;
 
     lbl_3_bss_A179C = 0;
@@ -156,7 +156,7 @@ void fn_3_C128(void) {
     }
 }
 
-void fn_3_C188(void) {
+void emb_memcard_prepare_buffer(void) {
     s8 status;
 
     status = lbl_3_bss_7ED58.status;
@@ -173,7 +173,7 @@ void fn_3_C188(void) {
     fn_1_C0510(&lbl_3_bss_7ED58);
 }
 
-void fn_3_C234(void) {
+void emb_memcard_wait_done(void) {
     if (!fn_1_B7C00()) {
         if (fn_1_B7CD4() == 0) {
             OSReport("result_code: %d\n", fn_1_B7C5C());
@@ -182,7 +182,7 @@ void fn_3_C234(void) {
     }
 }
 
-void fn_3_C28C(void) {
+void emb_memcard_finish_load(void) {
     MemcardWork *work = &lbl_3_bss_7ED58;
 
     fn_80008BA8(lbl_3_bss_7EDA0[lbl_3_data_1A10], work->buffer, work->size);
@@ -194,7 +194,7 @@ void fn_3_C28C(void) {
     lbl_3_data_1A18 = 5;
 }
 
-void fn_3_C328(void) {
+void emb_memcard_finish_save(void) {
     MemcardWork *work;
 
     if (!fn_1_B7C00()) {
@@ -209,7 +209,7 @@ void fn_3_C328(void) {
     }
 }
 
-void fn_3_C3B4(void) {
+void emb_memcard_close(void) {
     fn_1_BC29C(&lbl_3_bss_7ED58);
     fn_1_B9C0C();
     lbl_3_bss_A179C = 1;

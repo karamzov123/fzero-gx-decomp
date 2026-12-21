@@ -53,8 +53,8 @@ void SJRBF_Finish(void);
 void SJRBF_Init(void);
 void SFBUF_Finish(s32 *work);
 void SFBUF_Init(s32 *work);
-void fn_12_24904(void);
-void fn_12_24924(void);
+void sfhds_InitDecoderPool(void);
+void sfhds_SetupWorkArea(void);
 s32 SFD_Destroy(SfdHandle *handle);
 void SFPLY_Init(void);
 void SFTIM_Finish(SfdTimerLibraryWork *work);
@@ -173,7 +173,7 @@ s32 SFD_Finish(void) {
     SFTIM_Finish(&lbl_12_bss_7C64.timer_work);
     SFBUF_Finish(&lbl_12_bss_7C64.buffer_work);
     transport_error = SFTRN_Finish(&lbl_12_bss_7C64.transport_registry);
-    fn_12_24904();
+    sfhds_InitDecoderPool();
     SJRBF_Finish();
     if (transport_error != 0) {
         return transport_error;
@@ -214,7 +214,7 @@ s32 SFD_Init(SfdLibraryConfig *config) {
         return error;
     }
     SFPLY_Init();
-    fn_12_24924();
+    sfhds_SetupWorkArea();
     return 0;
 }
 

@@ -378,7 +378,7 @@ void fn_1_150D3C(BgAurWork *work, u32 arg) {
 /* REVIEW NOTE: the next three functions are reconstructed. Nothing calls them and the linker strips them
  * (strip_allow.txt).
  * Evidence: retail .rodata keeps 22 constants here (0xCFC8..0xD028) that no code reads. The start, update and draw
- * functions of the motes in spline_b.c (fn_1_F5B88, fn_1_F5D94, fn_1_F65A0) and bg_cas_d.c (fn_1_FFC60, fn_1_FFE7C,
+ * functions of the motes in spline_b.c (spline_b_init_state, spline_b_process_node, spline_b_draw_obj) and bg_cas_d.c (fn_1_FFC60, fn_1_FFE7C,
  * fn_1_10069C) read the same constants in the same order, apart from those that this file had already pooled. Their work
  * area is five words and an array of 0x34-byte motes: with ten motes it is 0x21C bytes, the size of the part of
  * BgAurWork that nothing else uses.
