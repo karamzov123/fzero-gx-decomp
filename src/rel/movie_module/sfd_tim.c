@@ -13,7 +13,7 @@ typedef struct SfdFrameTime {
 } SfdFrameTime;
 
 extern unsigned int UTY_MulDiv(int multiplicand, int multiplier, int divisor);
-extern int fn_12_332DC(int lhs_value, int lhs_scale, int rhs_value, int rhs_scale); /* UTY_CmpTime */
+extern int UTY_CmpTime(int lhs_value, int lhs_scale, int rhs_value, int rhs_scale); /* UTY_CmpTime */
 
 void sftim_Tc2Time59D(int rate, SfdTimeCode *timecode, int *value, int *scale);
 void sftim_Tc2Time29D(int rate, SfdTimeCode *timecode, int *value, int *scale);
@@ -434,7 +434,7 @@ int SFTIM_ChkRegularTime(SfdHandle *handle, int *value, int *scale) {
 }
 
 int SFD_CmpTime(int lhs_value, int lhs_scale, int rhs_value, int rhs_scale) {
-    return fn_12_332DC(lhs_value, lhs_scale, rhs_value, rhs_scale);
+    return UTY_CmpTime(lhs_value, lhs_scale, rhs_value, rhs_scale);
 }
 
 void SFTIM_SetTimeFn(SfdHandle *handle, SfdTimeSourceFn callback, int index) {
@@ -664,7 +664,7 @@ void sftim_IsGetFrmTime(SfdHandle *handle, int value, int scale, int *ready, int
         } else if (handle->timer_state.frame_clock < 0) {
             handle->timer_state.frame_clock = 0;
             *ready = 1;
-        } else if (fn_12_332DC(value, scale, handle->timer_state.frame_clock, library->source) != 0) {
+        } else if (UTY_CmpTime(value, scale, handle->timer_state.frame_clock, library->source) != 0) {
             *ready = 1;
         } else {
             *ready = 0;
@@ -724,7 +724,7 @@ int SFTIM_IsVideoTerm(SfdHandle *handle) {
     }
     SFTIM_GetTime(handle, &value, &scale);
     end_value += (end_scale * 2000) / 59940;
-    if (fn_12_332DC(end_value, end_scale, value, scale) != 0) {
+    if (UTY_CmpTime(end_value, end_scale, value, scale) != 0) {
         return 1;
     }
     return 0;

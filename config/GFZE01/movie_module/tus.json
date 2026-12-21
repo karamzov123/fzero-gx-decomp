@@ -100,7 +100,7 @@
     12412
    ],
    "functions": [
-    "fn_12_3074"
+    "SFX_GetCompoType"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfx/sfx_inf.c",
    "how": {
@@ -220,7 +220,7 @@
     19988
    ],
    "functions": [
-    "fn_12_4A38",
+    "DCT_AcTransform",
     "DCT_AcIdctDouble",
     "DCT_AcInit"
    ],
@@ -237,7 +237,7 @@
     20008
    ],
    "functions": [
-    "fn_12_4E14"
+    "DCT_GetVersion"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/dct/dct_ver.c",
    "how": {
@@ -275,7 +275,7 @@
     22544
    ],
    "functions": [
-    "fn_12_57F0"
+    "MEM_Copy"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/memcpy/mcp_not.c",
    "how": {
@@ -370,7 +370,7 @@
     29428
    ],
    "functions": [
-    "fn_12_6FEC"
+    "MPV_InitBlockDecode"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/mpv/mpv_bdec.c",
    "how": {
@@ -474,7 +474,7 @@
     42592
    ],
    "functions": [
-    "fn_12_A374"
+    "MPV_CheckEmptyMacroblocks"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/mpv/mpv_emp.c",
    "how": {
@@ -1343,7 +1343,7 @@
    ],
    "functions": [
     "SFTMR_AddTsum",
-    "fn_12_2FE30"
+    "SFD_ResetTimerSummary"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/sfd/sfd_tmr.c",
    "how": {
@@ -1434,7 +1434,7 @@
     209764
    ],
    "functions": [
-    "fn_12_332DC"
+    "UTY_CmpTime"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/uty/cmptime.c",
    "how": {
@@ -1448,7 +1448,7 @@
     209960
    ],
    "functions": [
-    "fn_12_33364"
+    "UTY_MemcpyD"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/uty/memcpyd.c",
    "how": {
@@ -1462,7 +1462,7 @@
     210080
    ],
    "functions": [
-    "fn_12_33428"
+    "UTY_MemsetD"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/uty/memsetd.c",
    "how": {
@@ -1477,7 +1477,7 @@
    ],
    "functions": [
     "UTY_MulDiv",
-    "fn_12_334FC"
+    "UTY_MulDivRound"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/uty/muldiv.c",
    "how": {
@@ -1485,7 +1485,7 @@
     "inferred": 1
    },
    "notes": [
-    "fn_12_334FC: inferred: rodata 0x1108/0x1110; the GX analogue of donor muldivr.o, which follows muldiv.o"
+    "UTY_MulDivRound: inferred: rodata 0x1108/0x1110; the GX analogue of donor muldivr.o, which follows muldiv.o"
    ]
   },
   {
@@ -1577,7 +1577,7 @@
    "functions": [
     "mwPlyRestoreRsc",
     "mwPlySaveRsc",
-    "fn_12_341C4"
+    "MWSFD_WaitVsync"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/mwply/mwsfdrsc.c",
    "how": {
@@ -1585,7 +1585,7 @@
     "inferred": 1
    },
    "notes": [
-    "fn_12_341C4: inferred: 0x20 stub after mwPlySaveRsc"
+    "MWSFD_WaitVsync: inferred: 0x20 stub after mwPlySaveRsc"
    ]
   },
   {
@@ -1813,7 +1813,7 @@
     "mwSfdStartMem",
     "mwSfdStartFnameSub",
     "mwSfdStartFname",
-    "fn_12_399B4",
+    "mwPlyIsPaused",
     "mwPlySfdStart"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/mwply/mwsfdply.c",

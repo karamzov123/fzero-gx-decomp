@@ -5,7 +5,7 @@
 
 extern GamePad lbl_1_bss_9F8[4];
 
-s32 fn_4_0(u32 out0, u32 a, u32 b, s32 index, u32 select)
+s32 option_step_selection(u32 out0, u32 a, u32 b, s32 index, u32 select)
 {
     u32 x, y;
     s32 n;

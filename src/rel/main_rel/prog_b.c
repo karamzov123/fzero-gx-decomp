@@ -78,7 +78,7 @@ void restore_perspective(void) {
     lbl_1_bss_6F608 = lbl_1_bss_6F620;
 }
 
-// fn_1_A728C: returns a constant.
-int fn_1_A728C(void) {
+// prog_is_disabled: returns a constant.
+int prog_is_disabled(void) {
     return 0;
 }

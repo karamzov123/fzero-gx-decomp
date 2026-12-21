@@ -11,7 +11,7 @@ typedef struct RelModule {
 
 extern u32 fn_1_451C(void);
 extern void fn_1_A5AA0(const char *path, RelModule *rel);
-extern void fn_1_A5C98(RelModule *rel);
+extern void rel_unlink_module(RelModule *rel);
 
 char *lbl_1_data_35A70[18] = {
     "advertise", "sel", "", "option", "test", "customize", "car_colchg", "acsetup", "movie",
@@ -44,7 +44,7 @@ void rel_loader_call_hook_1(void) {
 }
 
 void rel_loader_unload(void) {
-    fn_1_A5C98(&lbl_1_bss_71674);
+    rel_unlink_module(&lbl_1_bss_71674);
 }
 
 void rel_loader_call_hook_2(void) {

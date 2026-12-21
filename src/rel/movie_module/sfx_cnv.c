@@ -198,7 +198,7 @@ extern void fn_12_3DBDC();
 extern void fn_12_3DCEC();
 extern void fn_12_3DBE0(Fn12_A5C_3 *, Fn12_A5C_2 *, s32);
 extern void fn_12_3A64(s32, s32, s32);
-extern int fn_12_3074();
+extern int SFX_GetCompoType();
 extern s32 fn_12_3630(const MovieData *movie);
 extern void fn_12_A5C(Fn12_A5C_0 *param0, Fn12_A5C_1 *param1, s32 type, s32 param3);
 extern void fn_12_8E4(Fn12_8E4_Self *self, Fn12_8E4_Arg1 *arg1, s32 arg2, void *arg3);
@@ -214,7 +214,7 @@ extern int fn_12_748(Sig_fn_12_748_MovieModule *);
 extern void fn_12_F70();
 extern void fn_12_3D968(void* table);
 extern void fn_12_3D740(void* buffer);
-extern void fn_12_11A8(Sig_fn_12_748_MovieModule *arg0, u32 arg1, void *arg2);
+extern void fn_12_11A8(Sig_fn_12_748_MovieModule *arg0, void *arg1, void *arg2);
 extern void fn_12_132C(void *arg0, void *arg1, void *arg2);
 extern u32 fn_12_68C(u32, u32);
 extern u32 fn_12_6B8(u32, u32);
@@ -400,7 +400,7 @@ void fn_12_A5C(Fn12_A5C_0 *param0, Fn12_A5C_1 *param1, s32 type, s32 param3) {
 
 void fn_12_C60(MovieModule *module, MovieArg *arg1, s32 arg2, void *arg3) {
     if (module->field4 == 0) {
-        module->field4 = ((u32)fn_12_3074(arg1, "COMPO"));
+        module->field4 = ((u32)SFX_GetCompoType(arg1, "COMPO"));
     }
 
     if (fn_12_3630( (const MovieData *)(u32)(module->field20)) != 1) {
@@ -503,7 +503,7 @@ void fn_12_D88(fn_12_D88_Arg0 *arg0, fn_12_D88_Arg1 *arg1, s32 arg2, s32 arg3) {
 
     mode = arg1->unk_0;
     if (arg0->unk_4 == 0) {
-        arg0->unk_4 = fn_12_3074(arg1, "COMPO");
+        arg0->unk_4 = SFX_GetCompoType(arg1, "COMPO");
     }
 
     switch (mode) {
@@ -627,7 +627,7 @@ s32 arg4;
     }
 }
 
-void fn_12_11A8(Sig_fn_12_748_MovieModule *arg0, u32 arg1, void *arg2) {
+void fn_12_11A8(Sig_fn_12_748_MovieModule *arg0, void *arg1, void *arg2) {
     s32 temp_r0;
     s32 var_r0;
     s32 temp_r3;
@@ -676,7 +676,7 @@ void fn_12_11A8(Sig_fn_12_748_MovieModule *arg0, u32 arg1, void *arg2) {
     case 0xF1:
     case 0x21:
     case 0x31:
-        SFX_ReportError((void *)arg0, (void *)arg1, "E201182: CnvToYuv422 : compo is not support.");
+        SFX_ReportError((void *)arg0, arg1, "E201182: CnvToYuv422 : compo is not support.");
         return;
     }
 }
@@ -685,11 +685,11 @@ void fn_12_132C(void *arg0, void *arg1, void *arg2) {
     s32 value;
     value = *(s32 *)arg1;
     if (((Sig_fn_12_748_MovieModule *)arg0)->mode == 0) {
-        ((Sig_fn_12_748_MovieModule *)arg0)->mode = (s32)fn_12_3074(arg1, "COMPO");
+        ((Sig_fn_12_748_MovieModule *)arg0)->mode = (s32)SFX_GetCompoType(arg1, "COMPO");
     }
     switch (value) {
     case 3:
-        fn_12_11A8( (Sig_fn_12_748_MovieModule *)(void *)(arg0), (u32)(void *)(arg1), arg2);
+        fn_12_11A8( (Sig_fn_12_748_MovieModule *)(arg0), arg1, arg2);
         break;
     case 2:
     default:
@@ -1444,7 +1444,7 @@ int arg;
 
     value = data->mode;
     if (state->value == 0) {
-        state->value = fn_12_3074(data, "COMPO");
+        state->value = SFX_GetCompoType(data, "COMPO");
     }
 
     switch (value) {

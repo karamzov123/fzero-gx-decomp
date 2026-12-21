@@ -2282,7 +2282,7 @@ static void fn_1_96C40_grid(s32 cx, s32 cz);
 extern void fn_1_983CC(void *, void *);
 extern s32 fn_1_A5DC4(void);
 extern f32 get_perspective_tan(void);
-extern s32 fn_1_A728C(u8);
+extern s32 prog_is_disabled(u8);
 extern void fn_1_A7294(void *, u32);
 extern void fn_1_A744C(void *, u32);
 extern void fn_1_A7728(Car *);
@@ -6108,7 +6108,7 @@ void fn_1_84860(Car *car) {
                 fn_80072558();
                 fn_1_55210(((BurnerList *)lbl_1_bss_6D85C.unk_0)->items[fn_1_847A8(car->kind, ((BurnerList *)lbl_1_bss_6D85C.unk_0)->count) * 2]);
             } else {
-                if (fn_1_A728C(body->index)) {
+                if (prog_is_disabled(body->index)) {
                     idx = burner_pick_slot(car);
                 }
                 fn_1_870BC((void *)car, idx, (s32)car, 1, car->cv, scale);

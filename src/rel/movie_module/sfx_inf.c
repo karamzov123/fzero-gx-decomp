@@ -1,7 +1,7 @@
 #include "types.h"
 
-/* --- rel/movie_module/fn_12_3074.c --- */
-// fn_12_3074: returns a constant.
-int fn_12_3074(void) {
+/* --- rel/movie_module/SFX_GetCompoType.c --- */
+// SFX_GetCompoType: returns a constant.
+int SFX_GetCompoType(void) {
     return 17;
 }

@@ -61,8 +61,8 @@ void SFTIM_Finish(SfdTimerLibraryWork *work);
 void SFTIM_Init(SfdTimerLibraryWork *work, s32 source);
 s32 SFTRN_Finish(SfdTransportRegistry *registry);
 s32 SFTRN_Init(SfdTransportRegistry *registry, const SfdTransportRegistry *source);
-void fn_12_33428(void *destination, u32 value, u32 count);
-void *fn_12_57F0(void *destination, const void *source, u32 size);
+void UTY_MemsetD(void *destination, u32 value, u32 count);
+void *MEM_Copy(void *destination, const void *source, u32 size);
 
 const char lbl_12_rodata_B00[] = "\nCRI SFD/GC Ver.1.852 Build:May  9 2003 15:19:20\n\0"
                                  "Append: MW2407 GC05Sep2002Patch3\n";
@@ -194,8 +194,8 @@ s32 SFD_Init(SfdLibraryConfig *config) {
     lbl_12_bss_7C58 = sizeof(SfdHandle);
     lbl_12_bss_7C60 = lbl_12_rodata_B00;
     SJRBF_Init();
-    fn_12_33428(&lbl_12_bss_7C64, 0, sizeof(lbl_12_bss_7C64) / sizeof(u32));
-    fn_12_57F0(lbl_12_bss_7C64.default_conditions, lbl_12_rodata_C78, sizeof(lbl_12_bss_7C64.default_conditions));
+    UTY_MemsetD(&lbl_12_bss_7C64, 0, sizeof(lbl_12_bss_7C64) / sizeof(u32));
+    MEM_Copy(lbl_12_bss_7C64.default_conditions, lbl_12_rodata_C78, sizeof(lbl_12_bss_7C64.default_conditions));
     timer_source = config->timer_source;
     registry_source = config->transport_registry;
     lbl_12_bss_7C64.transport_registry_source = registry_source;

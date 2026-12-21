@@ -158,7 +158,7 @@ extern void fn_1_412A0(u32);
 extern void sound_scene_begin(void);
 extern void sound_scene_end(void);
 extern void fn_1_A5AA0(const char *, void *);
-extern void fn_1_A5C98(void *);
+extern void rel_unlink_module(void *);
 extern s32 fn_1_A5DC4(void);
 extern u32 fn_1_FA638(void);
 extern void fn_1_FA650(void);
@@ -361,7 +361,7 @@ void _epilog(void) {
     fn_80006904(sPrevDisp);
     sPrevMain = 0;
     sPrevDisp = 0;
-    fn_1_A5C98(sRelInfo);
+    rel_unlink_module(sRelInfo);
 }
 /* fzgx:end _epilog */
 

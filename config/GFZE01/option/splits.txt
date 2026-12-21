@@ -17,7 +17,7 @@ rel/option/_prolog.c:
 	.data       start:0x00000000 end:0x00002F00 align:8
 	.bss        start:0x00000000 end:0x00005628 align:8
 
-rel/option/fn_4_0.c:
+rel/option/option_step_selection.c:
 	.text       start:0x00000000 end:0x00000250 align:4
 
 rel/option/name_entry.c:

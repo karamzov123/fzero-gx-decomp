@@ -17,7 +17,7 @@ void SFTMR_AddTsum(SfdTimerSummary *summary, long long elapsed) {
     summary->count++;
 }
 
-/* --- rel/movie_module/fn_12_2FE30.c --- */
+/* --- rel/movie_module/SFD_ResetTimerSummary.c --- */
 struct fn_12_2FE30_Arg0 {
     u32 unk_0;
     u32 unk_4;
@@ -28,7 +28,7 @@ struct fn_12_2FE30_Arg0 {
     u32 unk_18;
 };
 
-void fn_12_2FE30(struct fn_12_2FE30_Arg0 *arg0) {
+void SFD_ResetTimerSummary(struct fn_12_2FE30_Arg0 *arg0) {
     arg0->unk_4 = 0;
     arg0->unk_0 = 0;
     arg0->unk_C = -1;

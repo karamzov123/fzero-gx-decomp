@@ -2340,7 +2340,7 @@
       "functions": [
         "bg_curve_eval",
         "bg_curve_eval_cursor",
-        "fn_1_9E194",
+        "bg_curve_eval_one",
         "peek_z_init",
         "peek_z_exec",
         "project_points_to_screen",
@@ -2496,7 +2496,7 @@
         679064
       ],
       "functions": [
-        "fn_1_A5C98"
+        "rel_unlink_module"
       ],
       "confidence": {
         "text+data": 1,
@@ -2564,7 +2564,7 @@
         "get_perspective_inv_tan",
         "save_perspective",
         "restore_perspective",
-        "fn_1_A728C"
+        "prog_is_disabled"
       ],
       "confidence": {
         "text+data": 8,
@@ -5327,7 +5327,7 @@
         "cmd_code_find_match",
         "cmd_code_combine_mask",
         "cmd_code_poll_pads",
-        "fn_1_15C35C"
+        "calc_linear_offset"
       ],
       "confidence": {
         "text+data": 7,

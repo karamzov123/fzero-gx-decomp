@@ -19,7 +19,7 @@ f32 bg_curve_eval_cursor(s32 count, const BackgroundCurveKey *keys, s32 *cursor,
     return eval_background_curve_cached(count, keys, cursor, 0, t);
 }
 
-f32 fn_1_9E194(f32 t, s32 count, BackgroundCurveKey *keys) {
+f32 bg_curve_eval_one(f32 t, s32 count, BackgroundCurveKey *keys) {
     return eval_background_curve(count, keys, 1, t);
 }
 

@@ -12,7 +12,7 @@ typedef struct DctFsriParams {
 } DctFsriParams;
 
 void *memset(void *dst, int value, u32 size);
-const char *fn_12_4E14(void);
+const char *DCT_GetVersion(void);
 void DCT_AcInit(void);
 void DCT_AcIdctDouble(const double *input, double *output);
 
@@ -247,7 +247,7 @@ void DCT_FsriInitScaleTbl(float scale_table[64]) {
 
 /* fzgx:begin DCT_FsriInit */
 void DCT_FsriInit(void) {
-    lbl_12_bss_BA8 = fn_12_4E14();
+    lbl_12_bss_BA8 = DCT_GetVersion();
     dctFsriInitTbl();
     DCT_FsriInitSparseTbl();
 }

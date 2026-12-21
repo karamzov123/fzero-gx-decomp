@@ -4,7 +4,7 @@
 #include "msl/string.h"
 
 extern void DCT_FsriInitScanTbl(const signed char *, signed char *);
-extern void fn_12_33364(u32 *, u32 *, u32);
+extern void UTY_MemcpyD(u32 *, u32 *, u32);
 
 /* The tables of CRI's mpv_bdec.c. Names from the CC0 MK Deception decomp (sfdcore/mpv/mpv_bdec.c). */
 static const u16 mpvbdec_bitmsk[16] = {
@@ -27,7 +27,7 @@ static const u8 group_tbl[32] = {
     5, 4, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1,
 };
 
-void fn_12_6FEC(MPVIndexWork *work) {
+void MPV_InitBlockDecode(MPVIndexWork *work) {
     signed char tbl[64];
     signed char scan[64];
     s32 i;
@@ -43,10 +43,10 @@ void fn_12_6FEC(MPVIndexWork *work) {
     }
     q = work->scan;
     if (q != 0) {
-        fn_12_33364((u32 *)q, (u32 *)lbl_12_bss_4E00, 16);
+        UTY_MemcpyD((u32 *)q, (u32 *)lbl_12_bss_4E00, 16);
     }
     if (work != 0) {
-        fn_12_33364((u32 *)work->dc_sign_masks, (u32 *)mpvbdec_bitmsk, 8);
+        UTY_MemcpyD((u32 *)work->dc_sign_masks, (u32 *)mpvbdec_bitmsk, 8);
     }
     memcpy(work->group_table, group_tbl, 32);
     work->run_levels[0].table = lbl_12_bss_68F4 - 8;

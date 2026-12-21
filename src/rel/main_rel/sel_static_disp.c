@@ -198,7 +198,7 @@ extern void fn_1_13ABA8(u32 arg0);
 extern u16 fn_1_A5DB0(void);
 extern u16 fn_1_A5D88(void);
 extern void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale);
-extern void fn_1_138144(s32 arg0, s32 arg1);
+extern void fn_1_138144(const char *arg0, s32 arg1);
 extern void fn_1_13C5EC(u8 arg0);
 extern void fn_1_141360(u8 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5);
 extern void fn_1_1375C0(u32 arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4);
@@ -3401,11 +3401,11 @@ void fn_1_1375C0(u32 arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4) {
 }
 
 void fn_1_1380F0(void* arg0) {
-    fn_1_138144( (s32)(void*)(arg0), lbl_1_bss_8B3A0.flags & 0x40000000);
+    fn_1_138144((const char *)arg0, lbl_1_bss_8B3A0.flags & 0x40000000);
 }
 
 void fn_1_138120(void* arg0) {
-    fn_1_138144( (s32)(void*)(arg0), 0);
+    fn_1_138144((const char *)arg0, 0);
 }
 
 /* the sizes of the bar: PAL has its own */
@@ -3430,7 +3430,7 @@ static const GXColor lbl_1_rodata_8B50 = {0x00, 0x00, 0x00, 0xFF};
 
 static const GXColor lbl_1_rodata_8B54 = {0x00, 0x00, 0x00, 0xFF};
 
-void fn_1_138144(s32 arg0, s32 arg1) {
+void fn_1_138144(const char *arg0, s32 arg1) {
     FontDrawPacket p;
     s32 v0;
     f32 f31;
@@ -3453,13 +3453,13 @@ void fn_1_138144(s32 arg0, s32 arg1) {
         fn_1_49590(0.5f);
         fn_1_495B0(0x80000000);
     }
-    f31 = fn_1_4B068( (const char *)(s32)(arg0));
+    f31 = fn_1_4B068(arg0);
 #if VERSION == VERSION_PAL
     f31 += 1.0e2f;
 #else
     if ((s32)lbl_801A66B4 != 5 && f31 > 2.0e2f) {
         fn_1_4955C(0.53333336f, 0.6666667f);
-        f31 = fn_1_4B068( (const char *)(s32)(arg0));
+        f31 = fn_1_4B068(arg0);
     }
     f31 += 8.0e1f;
 #endif
@@ -4914,7 +4914,7 @@ void fn_1_13C1A0(u8 *arg0) {
     f32 top = 1.1e2f;
     f32 right = 1.0f;
 
-    fn_1_133E04( (s32)(void*)((void *)1), 0);
+    fn_1_133E04(1, 0);
     fn_1_134AD4();
     if (lbl_1_bss_960 == 9) {
         loc_B8 = *(struct Copy200 *)lbl_1_rodata_8CB0;
@@ -4940,7 +4940,7 @@ void fn_1_13C1A0(u8 *arg0) {
 #else
         sprintf(buf, lbl_1_data_41DE4, loc_B8.words[tempbyte][lbl_801A66B4]);
 #endif
-        fn_1_138144( (s32)(void*)(buf), lbl_1_bss_8B3A0.flags & 0x40000000);
+        fn_1_138144(buf, lbl_1_bss_8B3A0.flags & 0x40000000);
         return;
     }
     loc_8 = lbl_1_rodata_26F8;
@@ -4961,7 +4961,7 @@ void fn_1_13C1A0(u8 *arg0) {
     sprintf(buf, fn_1_13F7F8(0x13, idx),
             lbl_1_data_2BD54[arg0[0]][idx]);
 #endif
-    fn_1_138144( (s32)(void*)(buf), lbl_1_bss_8B3A0.flags & 0x40000000);
+    fn_1_138144(buf, lbl_1_bss_8B3A0.flags & 0x40000000);
 }
 
 void fn_1_13C5EC(u8 arg0) {

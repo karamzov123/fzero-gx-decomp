@@ -5214,7 +5214,7 @@ s32 fn_1_F0B5C(s32 i, V3 *out) {
 s32 fn_1_F0D10(s32 i, void *mtx) {
     Quat q;
 
-    spline_squad_eval((void *)((GhostQuat *)(Quat *)(&q)), (u32)(lbl_1_bss_7C9A4[i]), lbl_1_bss_7C980[i], (f32 *)((u32)(f32 *)(lbl_1_bss_7C780[i])), (void *)((u32)(void *)(lbl_1_bss_7C8A8[i])));
+    spline_squad_eval(&q, lbl_1_bss_7C9A4[i], lbl_1_bss_7C980[i], lbl_1_bss_7C780[i], lbl_1_bss_7C8A8[i]);
     if (lbl_1_bss_7C980[i] >=
         lbl_1_bss_7C780[i][lbl_1_bss_7C9A4[i] - 1]) {
         fn_80008BEC(mtx, 0, 0x30);

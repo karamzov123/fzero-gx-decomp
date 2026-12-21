@@ -3,13 +3,13 @@
  "unassigned_prefix": [],
  "tus": [
   {
-   "file": "fn_4_0.c",
+   "file": "option_step_selection.c",
    "text": [
     0,
     592
    ],
    "functions": [
-    "fn_4_0"
+    "option_step_selection"
    ],
    "notes": [
     "Single-function pad menu cursor helper; builds in USA/JPN/PAL"

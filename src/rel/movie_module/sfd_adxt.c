@@ -109,8 +109,8 @@ void SFTST_SetTstFlg(SFTST_Work *work, int value);                           /* 
 s64 UTY_TmrGetFreq(void);                                                   /* UTY_GetTmrUnit */
 s64 UTY_TmrGetTick(void);                                                   /* UTY_GetTmr */
 void UTY_TmrSetMovieId(int kind);                                              /* UTY_InitTmr */
-void fn_12_33428(u32 *destination, u32 value, u32 count);                /* UTY_MemsetDword */
-void *fn_12_57F0(void *destination, const void *source, u32 size);       /* MEM_Copy */
+void UTY_MemsetD(u32 *destination, u32 value, u32 count);                /* UTY_MemsetDword */
+void *MEM_Copy(void *destination, const void *source, u32 size);       /* MEM_Copy */
 
 int SFADXT_Init(SfdHandle *handle);
 int SFADXT_Finish(SfdHandle *handle);
@@ -194,7 +194,7 @@ void SFD_SetAdxtPara(SfdAdxtParameters *parameters) {
 int SFADXT_Init(SfdHandle *handle) {
     ADXT_Init();
     SFA_Init();
-    fn_12_33428((u32 *)&lbl_12_bss_6990, 0, sizeof(lbl_12_bss_6990) / sizeof(u32));
+    UTY_MemsetD((u32 *)&lbl_12_bss_6990, 0, sizeof(lbl_12_bss_6990) / sizeof(u32));
     return 0;
 }
 
@@ -393,7 +393,7 @@ void sfadxt_CopyData(SfdHandle *handle, const u8 *data, int size, int *consumed)
     destination = chunk.data;
     copy_size = size < chunk.len ? size : chunk.len;
     copy_size = copy_size < 0x19000 ? copy_size : 0x19000;
-    fn_12_57F0(destination, data, copy_size);
+    MEM_Copy(destination, data, copy_size);
     if (copy_size == 0) {
         sj->interface->unget_chunk(sj, 0, &chunk);
     } else {

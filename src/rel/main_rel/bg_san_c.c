@@ -71,9 +71,9 @@ void fn_1_DAE24(void) {
     s32 count;
     f32 *value;
     s32 index;
-    u32 object;
+    u8 *object;
 
-    object = (u32)lbl_1_data_2A7E0.unk_3C;
+    object = (u8 *)lbl_1_data_2A7E0.unk_3C;
     fn_1_9AD54();
     count = fn_1_58C4();
     value = (f32 *)object;

@@ -7819,7 +7819,7 @@
     "symbols": [
       "bg_curve_eval",
       "bg_curve_eval_cursor",
-      "fn_1_9E194",
+      "bg_curve_eval_one",
       "peek_z_init",
       "peek_z_exec",
       "project_points_to_screen",
@@ -8295,7 +8295,7 @@
       "cmd_code_find_match",
       "cmd_code_combine_mask",
       "cmd_code_poll_pads",
-      "fn_1_15C35C"
+      "calc_linear_offset"
     ],
     "status": "matching",
     "mw_version": "GC/2.0",
@@ -11264,7 +11264,7 @@
       "get_perspective_inv_tan",
       "save_perspective",
       "restore_perspective",
-      "fn_1_A728C"
+      "prog_is_disabled"
     ],
     "status": "matching",
     "mw_version": null,
@@ -11477,7 +11477,7 @@
     "module": "main_rel",
     "source": "rel/main_rel/relocation.c",
     "symbols": [
-      "fn_1_A5C98"
+      "rel_unlink_module"
     ],
     "status": "matching",
     "mw_version": null,
@@ -12338,7 +12338,7 @@
         ".bss": "lbl_1_bss_6F5C0"
       },
       "GFZP01": {
-        ".text": "fn_1_A5C98",
+        ".text": "rel_unlink_module",
         ".data": "lbl_1_data_33FF0",
         ".bss": "lbl_1_bss_6F5C0"
       }
@@ -12835,7 +12835,7 @@
     "module": "movie_module",
     "source": "rel/movie_module/cmptime.c",
     "symbols": [
-      "fn_12_332DC"
+      "UTY_CmpTime"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -12856,7 +12856,7 @@
     "collapsed": true,
     "source": "rel/movie_module/dct_ac.c",
     "symbols": [
-      "fn_12_4A38",
+      "DCT_AcTransform",
       "DCT_AcIdctDouble",
       "DCT_AcInit"
     ]
@@ -12896,14 +12896,14 @@
     ],
     "source": "rel/movie_module/dct_ver.c",
     "symbols": [
-      "fn_12_4E14"
+      "DCT_GetVersion"
     ]
   },
   {
     "module": "movie_module",
     "source": "rel/movie_module/mcp_not.c",
     "symbols": [
-      "fn_12_57F0"
+      "MEM_Copy"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -12917,7 +12917,7 @@
     "module": "movie_module",
     "source": "rel/movie_module/memcpyd.c",
     "symbols": [
-      "fn_12_33364"
+      "UTY_MemcpyD"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -12931,7 +12931,7 @@
     "module": "movie_module",
     "source": "rel/movie_module/memsetd.c",
     "symbols": [
-      "fn_12_33428"
+      "UTY_MemsetD"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -13016,7 +13016,7 @@
     "module": "movie_module",
     "source": "rel/movie_module/mpv_bdec.c",
     "symbols": [
-      "fn_12_6FEC"
+      "MPV_InitBlockDecode"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -13112,7 +13112,7 @@
     "module": "movie_module",
     "source": "rel/movie_module/mpv_emp.c",
     "symbols": [
-      "fn_12_A374"
+      "MPV_CheckEmptyMacroblocks"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -13354,7 +13354,7 @@
     "source": "rel/movie_module/muldiv.c",
     "symbols": [
       "UTY_MulDiv",
-      "fn_12_334FC"
+      "UTY_MulDivRound"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -13468,7 +13468,7 @@
       "mwSfdStartMem",
       "mwSfdStartFnameSub",
       "mwSfdStartFname",
-      "fn_12_399B4",
+      "mwPlyIsPaused",
       "mwPlySfdStart"
     ]
   },
@@ -13506,7 +13506,7 @@
     "symbols": [
       "mwPlyRestoreRsc",
       "mwPlySaveRsc",
-      "fn_12_341C4"
+      "MWSFD_WaitVsync"
     ]
   },
   {
@@ -14303,7 +14303,7 @@
     "source": "rel/movie_module/sfd_tmr.c",
     "symbols": [
       "SFTMR_AddTsum",
-      "fn_12_2FE30"
+      "SFD_ResetTimerSummary"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -14539,7 +14539,7 @@
     "module": "movie_module",
     "source": "rel/movie_module/sfx_inf.c",
     "symbols": [
-      "fn_12_3074"
+      "SFX_GetCompoType"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -14777,9 +14777,9 @@
   },
   {
     "module": "option",
-    "source": "rel/option/fn_4_0.c",
+    "source": "rel/option/option_step_selection.c",
     "symbols": [
-      "fn_4_0"
+      "option_step_selection"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",

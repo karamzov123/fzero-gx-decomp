@@ -29,7 +29,7 @@ typedef struct fn_12_6DE8_MovieObject {
     s32 count;
     MovieItem items[];
 } fn_12_6DE8_MovieObject;
-extern void fn_12_33428(u32 *dst, u32 value, u32 count);
+extern void UTY_MemsetD(u32 *dst, u32 value, u32 count);
 extern void mps_dec_noop_6704(void);
 extern void MPS_Noop6A88(void);
 
@@ -162,7 +162,7 @@ MovieEntry *mps_alloc_handle(void) {
     if (NULL == entry) {
         return NULL;
     }
-    fn_12_33428( (u32 *)(void *)(entry), 0, 0x30);
+    UTY_MemsetD( (u32 *)(void *)(entry), 0, 0x30);
     entry->state = 2;
     entry->unk04 = 0;
     entry->unk08 = 0;
@@ -372,7 +372,7 @@ static inline s32 initialize_entries(s32 count, void *memory) {
     lbl_12_bss_4DB4 = lbl_12_rodata_668;
     lbl_12_bss_4DB8[0] = (u32)memory;
     word_count = (u32)((count - 1) * 0xc0 + 0xd0) >> 2;
-    fn_12_33428((u32 *)memory, 0, word_count);
+    UTY_MemsetD((u32 *)memory, 0, word_count);
     workspace = (MovieModule *)lbl_12_bss_4DB8[0];
     workspace->callback_words[0] = 0;
     workspace->callback_words[1] = 0;

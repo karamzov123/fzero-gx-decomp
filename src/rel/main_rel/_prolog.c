@@ -143,7 +143,7 @@ extern u32 fn_1_37E98(void);
 extern u32 som_decode_file_sync(char *path, u8 *dest, u8 *work);
 extern void fn_800074C4(u32 mapped, u8 *data, u32 size, u32 arg3, u32 arg4, u32 arg5);
 extern void fn_800075AC(u8 *data, u32 size, u32 arg2);
-extern s32 fn_1_15C35C(s32 a, s32 b, s32 c, s32 d);
+extern s32 calc_linear_offset(s32 a, s32 b, s32 c, s32 d);
 extern u32 sound_streams_pause(void);
 extern u32 RumbleStopAll(void);
 extern u32 fn_1_156754(u32);
@@ -749,7 +749,7 @@ void fn_1_958(void) {
 /*
  * Loads game/cardata.lz once before the first frame into 0x6000 bytes below the arena top, turns every
  * word of each 0xB4-byte block high byte first except the four bytes at 0x48, puts each block's name
- * address in its word 0, and maps the table at 0x23800000. fn_1_15C35C(a, b, c, d) is a * b - c + d:
+ * address in its word 0, and maps the table at 0x23800000. calc_linear_offset(a, b, c, d) is a * b - c + d:
  * every constant goes through it.
  */
 void fn_1_95C(void) {
@@ -782,18 +782,18 @@ void fn_1_95C(void) {
     path[9] += 0x19;
     path[10] = 0;
 
-    size = fn_1_15C35C(60, 400, 0, 576); /* 0x6000 */
+    size = calc_linear_offset(60, 400, 0, 576); /* 0x6000 */
     data = (u8 *)(((u32)OSGetArenaHi() - size) & ~0xFFF);
     if (som_decode_file_sync(path, data, data - 0x2000) != 0) {
         OSSetArenaHi(data);
         fn_80008BEC(path, 0, 12);
         /* 0x23800000, 0x6000 */
-        fn_800074C4(fn_1_15C35C(224, 0x280000, 0xFF953892, 0x153892), data, fn_1_15C35C(60, 400, 0, 576), 0, 0, 3);
+        fn_800074C4(calc_linear_offset(224, 0x280000, 0xFF953892, 0x153892), data, calc_linear_offset(60, 400, 0, 576), 0, 0, 3);
 
         /* the 41 machines, last id first, each taking the next name from 0x23801CE0 */
-        name = (char *)(fn_1_15C35C(458, 0x140000, 0x645892, 0x1C5892) + 0x1CE0);
-        for (i = 0; i < fn_1_15C35C(10, 8, 54, 15); i++) {
-            machine = (u32 *)(data + fn_1_15C35C(3, 8, 4, 20) * 0xB4 - i * 0xB4);
+        name = (char *)(calc_linear_offset(458, 0x140000, 0x645892, 0x1C5892) + 0x1CE0);
+        for (i = 0; i < calc_linear_offset(10, 8, 54, 15); i++) {
+            machine = (u32 *)(data + calc_linear_offset(3, 8, 4, 20) * 0xB4 - i * 0xB4);
             for (w = 0, dst = machine; w < 45; dst++, w++) {
                 if (w != 18) {
                     *dst = PPC_LWBRX(machine, w * 4);
@@ -804,12 +804,12 @@ void fn_1_95C(void) {
         }
 
         /* the custom parts from 0x1F04: 25 bodies, 25 cockpits, 25 boosters, all named 0x238053C0 */
-        name = (char *)(fn_1_15C35C(458, 0x140000, 0x645892, 0x1C5892) + 0x53C0);
+        name = (char *)(calc_linear_offset(458, 0x140000, 0x645892, 0x1C5892) + 0x53C0);
         size = (u32)data + 0x1F04; /* size is free again: it holds the parts base (retail register order) */
         for (j = 0; j < 3; j++) {
-            group = (u8 *)size + j * fn_1_15C35C(6, 2, j + 7, j + 20) * 0xB4;
-            for (i = 0; i < fn_1_15C35C(2, 6, 7, 20); i++) {
-                part = (u32 *)(group + fn_1_15C35C(10, 3, 8, 2) * 0xB4 - i * 0xB4);
+            group = (u8 *)size + j * calc_linear_offset(6, 2, j + 7, j + 20) * 0xB4;
+            for (i = 0; i < calc_linear_offset(2, 6, 7, 20); i++) {
+                part = (u32 *)(group + calc_linear_offset(10, 3, 8, 2) * 0xB4 - i * 0xB4);
                 for (w = 0, dst = part; w < 45; dst++, w++) {
                     if (w != 18) {
                         *dst = PPC_LWBRX(part, w * 4);
@@ -819,8 +819,8 @@ void fn_1_95C(void) {
             }
         }
 
-        DCFlushRange(data, fn_1_15C35C(60, 400, 0, 576));
-        fn_800075AC(data, fn_1_15C35C(60, 400, 0, 576), 1);
+        DCFlushRange(data, calc_linear_offset(60, 400, 0, 576));
+        fn_800075AC(data, calc_linear_offset(60, 400, 0, 576), 1);
     }
     fn_80006E10("..");
 }

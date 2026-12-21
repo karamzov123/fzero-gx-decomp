@@ -43,8 +43,8 @@ extern void mpvdec_DecodeDMacroblocks(MPVContext *context, SJ *stream);
 extern void mpvdec_DecodeBMacroblocks(MPVContext *context, SJ *stream);
 extern void mpvdec_DecodePMacroblocks(MPVContext *context, SJ *stream);
 extern void mpvdec_DecodeIMacroblocks(MPVContext *context, SJ *stream);
-extern void fn_12_33364(u32 *dst, u32 *src, u32 size);
-extern void fn_12_33428(u32 *dst, u32 value, u32 count);
+extern void UTY_MemcpyD(u32 *dst, u32 *src, u32 size);
+extern void UTY_MemsetD(u32 *dst, u32 value, u32 count);
 
 static void (*const mpvhdec_tbl_768[5])(MPVContext *, SJ *) = {
     0, mpvdec_DecodeIMacroblocks, mpvdec_DecodePMacroblocks, mpvdec_DecodeBMacroblocks, mpvdec_DecodeDMacroblocks
@@ -735,7 +735,7 @@ int mpvhdec_DecSeqHeader(MPVContext *context, SJ *stream) {
             context->intra_quant_matrix[lbl_12_bss_4E00[i]] = value;
         }
     } else {
-        fn_12_33364((u32 *)context->intra_quant_matrix, (u32 *)lbl_12_bss_4DC0, 16);
+        UTY_MemcpyD((u32 *)context->intra_quant_matrix, (u32 *)lbl_12_bss_4DC0, 16);
     }
     GET_BIT(flag)
     if (flag != 0) {
@@ -744,7 +744,7 @@ int mpvhdec_DecSeqHeader(MPVContext *context, SJ *stream) {
             context->nonintra_quant_matrix[lbl_12_bss_4E00[j]] = value;
         }
     } else {
-        fn_12_33428((u32 *)context->nonintra_quant_matrix, 0x10101010, 16);
+        UTY_MemsetD((u32 *)context->nonintra_quant_matrix, 0x10101010, 16);
     }
 
     context->condition_state.picture.macroblocks_per_row = (context->condition_state.picture.width + 15) >> 4;

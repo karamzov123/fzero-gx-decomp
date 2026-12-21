@@ -19,7 +19,7 @@ typedef struct SfdHandle {
 } SfdHandle;
 
 s32 SFMPS_GetConcatCnt(SfdHandle *handle);
-void *fn_12_57F0(void *destination, const void *source, u32 size);
+void *MEM_Copy(void *destination, const void *source, u32 size);
 
 u8 lbl_12_bss_7A50[0x208];
 
@@ -321,7 +321,7 @@ s32 fn_12_24670(SfdHandle *handle, const u8 *data, s32 size) {
     if (size < copy_size) {
         copy_size = size;
     }
-    fn_12_57F0(handle->header_state.raw_header, data, copy_size);
+    MEM_Copy(handle->header_state.raw_header, data, copy_size);
     handle->header_state.raw_header_size = copy_size;
     fn_12_24570(&handle->header_state);
     sfhds_PublishElementCounts(handle);

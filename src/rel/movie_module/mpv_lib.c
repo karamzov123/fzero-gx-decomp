@@ -22,7 +22,7 @@ typedef struct MovieManager {
 
 extern void MPV_DefaultCallback(void);
 extern void MPVM2V_Destroy();
-extern void fn_12_33364(u32 *dst, u32 *src, u32 size);
+extern void UTY_MemcpyD(u32 *dst, u32 *src, u32 size);
 extern void MPV_CMC_InitSecondaryBlocks(MPVContext *handle);
 extern void MPV_SetPicUsrBuf(MPVContext *handle, void *buffer, s32 capacity);
 extern void MPV_SetUsrSj(MPVContext *handle, s32 index, SJ *stream, void *callback, void *argument);
@@ -193,7 +193,7 @@ MPVContext *MPV_InitHandle(MPVContext *handle) {
     handle->dct_output_blocks[5] = &handle->transform.blocks[1];
     handle->field_2B8 = 0;
     handle->field_18C = 0;
-    fn_12_33364((u32 *)handle->condition_state.conditions, (u32 *)lbl_12_bss_528C.callbacks, 16);
+    UTY_MemcpyD((u32 *)handle->condition_state.conditions, (u32 *)lbl_12_bss_528C.callbacks, 16);
     MPV_InitErrInfo(&handle->error_info);
     MPV_CMC_InitSecondaryBlocks(handle);
     dct = &handle->dct_state;
@@ -284,11 +284,11 @@ void MPV_Finish(void) {
 }
 
 extern s32 fn_12_11168(void);
-extern void fn_12_33428(u32 *dst, u32 value, u32 count);
+extern void UTY_MemsetD(u32 *dst, u32 value, u32 count);
 extern void MPV_ResetGlobalErrInfo(void);
 extern void MPV_FrmStub(void);
 extern void fn_12_10F3C(u8 *vlc);
-extern void fn_12_6FEC(MPVIndexWork *work);
+extern void MPV_InitBlockDecode(MPVIndexWork *work);
 extern void fn_12_12624(void);
 extern void DCT_FsriInit(void);
 extern void DCT_FsriInitScaleTbl(float scale_table[64]);
@@ -336,7 +336,7 @@ static inline void mpv_init_clip(u8 *lc_clip) {
     }
     lbl_12_bss_527C = &mpv_clip[384];
     if (lc_clip != 0) {
-        fn_12_33364((u32 *)lc_clip, (u32 *)mpv_clip, 0x100);
+        UTY_MemcpyD((u32 *)lc_clip, (u32 *)mpv_clip, 0x100);
         lbl_12_bss_527C = lc_clip + 384;
     }
 }
@@ -377,7 +377,7 @@ s32 MPV_Init(s32 max_handles, void *work_buf) {
         buf |= 0x02000000;
     }
     aligned = (buf + 0x1F) & ~0x1F;
-    fn_12_33428((u32 *)aligned, 0, (u32)(max_handles * 0x2000 + 0x2000) >> 2);
+    UTY_MemsetD((u32 *)aligned, 0, (u32)(max_handles * 0x2000 + 0x2000) >> 2);
 
     work_end = (u8 *)aligned + max_handles * 0x2000;
     lc_buf = work_end + 0x14A0;
@@ -390,7 +390,7 @@ s32 MPV_Init(s32 max_handles, void *work_buf) {
         }
     }
 
-    fn_12_33364((u32 *)lbl_12_bss_528C.callbacks, (u32 *)&lbl_12_rodata_8E4, 0x10);
+    UTY_MemcpyD((u32 *)lbl_12_bss_528C.callbacks, (u32 *)&lbl_12_rodata_8E4, 0x10);
     lbl_12_bss_528C.work = work_end;
     lbl_12_bss_528C.cache = lc_buf;
     lbl_12_bss_528C.count = max_handles;
@@ -399,7 +399,7 @@ s32 MPV_Init(s32 max_handles, void *work_buf) {
     MPV_ResetGlobalErrInfo();
     MPV_FrmStub();
     fn_12_10F3C(lc_buf + 0x1B0);
-    fn_12_6FEC((MPVIndexWork *)lc_buf);
+    MPV_InitBlockDecode((MPVIndexWork *)lc_buf);
     fn_12_12624();
 
     mpv_init_clip(lc_buf + 0x760);

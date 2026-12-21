@@ -4,7 +4,7 @@
 
 extern void ADXM_WaitVsync(void); /* ADXM_WaitVsync */
 
-void fn_12_341C4(void) {
+void MWSFD_WaitVsync(void) {
     ADXM_WaitVsync();
 }
 

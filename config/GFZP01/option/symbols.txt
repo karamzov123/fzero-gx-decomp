@@ -1,4 +1,4 @@
-fn_4_0 = .text:0x00000000; // type:function size:0x250
+option_step_selection = .text:0x00000000; // type:function size:0x250
 lbl_4_rodata_0 = .rodata:0x00000000; // type:object size:0x4 scope:global align:4 data:float
 @250 = .rodata:0x00000004; // type:object size:0x4 scope:local
 @251 = .rodata:0x00000008; // type:object size:0x4 scope:local

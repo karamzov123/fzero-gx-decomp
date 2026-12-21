@@ -30,7 +30,7 @@ typedef struct Fn1A5C98Object {
     void (*unk38)(void *);
 } Fn1A5C98Object;
 
-void fn_1_A5C98(Fn1A5C98Object *self) {
+void rel_unlink_module(Fn1A5C98Object *self) {
     u32 v1;
     if (self->unk0 != 0) {
         ((Fn1A5C98Object *)self->unk0)->unk38(self->unk0);

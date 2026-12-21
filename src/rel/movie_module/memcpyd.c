@@ -1,8 +1,8 @@
 #include "types.h"
 
-/* --- rel/movie_module/fn_12_33364.c --- */
-/* --- rel/movie_module/fn_12_33364.c --- */
-void fn_12_33364(u32 *dst, u32 *src, u32 size) {
+/* --- rel/movie_module/UTY_MemcpyD.c --- */
+/* --- rel/movie_module/UTY_MemcpyD.c --- */
+void UTY_MemcpyD(u32 *dst, u32 *src, u32 size) {
     u32 n;
     u32 a;
     u32 b;

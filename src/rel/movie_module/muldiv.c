@@ -11,7 +11,7 @@ unsigned int UTY_MulDiv(int multiplicand, int multiplier, int divisor) {
 }
 extern f64 floor(f64);
 
-s32 fn_12_334FC(s32 a, s32 b, s32 c) {
+s32 UTY_MulDivRound(s32 a, s32 b, s32 c) {
     if (c == 0) {
         u32 limit = 0x80000000u;
         u32 sign = (u32)(a ^ b) >> 31;

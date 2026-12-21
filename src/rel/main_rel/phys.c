@@ -1060,8 +1060,8 @@ void fn_1_DE9C4(PhysObj *arg0) {
     if ((arg0->unk_138 & 8192) == 0) arg0->unk_15C++;
     if (lbl_1_bss_960 == 9 && arg0->unk_A == 2) {
         next = arg0->unk_15C / 60.0f;
-        v16 = fn_1_9E194(v4, v2[4].count, v2[4].keys);
-        v17 = fn_1_9E194(next, v2[4].count, v2[4].keys);
+        v16 = bg_curve_eval_one(v4, v2[4].count, v2[4].keys);
+        v17 = bg_curve_eval_one(next, v2[4].count, v2[4].keys);
         if (v16 < v17) {
             t19 = fn_1_86254(0);
             v19 = phys_vec_distance_sq(&((CarBody *)t19)->pos, &arg0->unk_54);

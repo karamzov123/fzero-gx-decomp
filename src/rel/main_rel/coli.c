@@ -5699,7 +5699,7 @@ static inline void fn_1_1C0D0_project(Vec3 *a, Vec3 *b, Vec3 *pa,
 static inline s16 fn_1_1C0D0_angle(fn_1_1C0D0_Cfg *cfg, f32 at, f32 *scale, f32 span)
 {
     if (cfg->unk_40 != NULL) {
-        f32 k = fn_1_9E194(at, cfg->unk_1C, cfg->unk_40);
+        f32 k = bg_curve_eval_one(at, cfg->unk_1C, cfg->unk_40);
         return lbl_8006D2AC(k * (scale[1] * span / scale[0]));
     }
     return 0;

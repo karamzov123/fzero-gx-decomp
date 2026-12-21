@@ -27,11 +27,11 @@ extern int SFTIM_IsStagnant(SfdHandle *handle);                                 
 extern void SFTIM_VbIn(void);                                                  /* SFTIM_VbIn */
 extern void SFTIM_InitHn(SfdHandle *handle, SfdTimerState *state);               /* SFTIM_InitHn */
 extern int SFTRN_InitHn(SfdHandle *handle, SfdTransportState *transports, SfdBufferCreateConfig *create, const void *setup); /* SFTRN_InitHn */
-extern void fn_12_2FE30(SfdTimerSummary *summary);                              /* SFTMR_InitTsum */
-extern int fn_12_332DC(int lhs_value, int lhs_scale, int rhs_value, int rhs_scale); /* UTY_CmpTime */
-extern void fn_12_33428(u32 *destination, u32 value, u32 count);                /* UTY_MemsetDword */
+extern void SFD_ResetTimerSummary(SfdTimerSummary *summary);                              /* SFTMR_InitTsum */
+extern int UTY_CmpTime(int lhs_value, int lhs_scale, int rhs_value, int rhs_scale); /* UTY_CmpTime */
+extern void UTY_MemsetD(u32 *destination, u32 value, u32 count);                /* UTY_MemsetDword */
 extern s64 UTY_TmrGetTick(void);                                                   /* UTY_GetTmr */
-extern void *fn_12_57F0(void *destination, const void *source, u32 size);       /* MEM_Copy */
+extern void *MEM_Copy(void *destination, const void *source, u32 size);       /* MEM_Copy */
 
 const u32 lbl_12_rodata_C78[102] = { /* SFPLY_cond_dfl */
     1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0xFFFFFFFD, 1, 0xFFFFFFFC, 1, 0, 3,
@@ -348,7 +348,7 @@ static int sfply_IsEndTime(SfdHandle *handle) {
     if (value < 0) {
         return 0;
     }
-    if (fn_12_332DC(value, scale, end_value, end_scale) != 0) {
+    if (UTY_CmpTime(value, scale, end_value, end_scale) != 0) {
         return 0;
     }
     return 1;
@@ -599,11 +599,11 @@ SfdHandle *SFD_Create(SfdCreateConfig *create, const void *setup) {
 static void sfply_InitTsum(SfdTimerSummary *summaries) {
     int i;
 
-    fn_12_33428((u32 *)summaries, 0, sizeof(SfdTimerSummary) * 6 / sizeof(u32));
+    UTY_MemsetD((u32 *)summaries, 0, sizeof(SfdTimerSummary) * 6 / sizeof(u32));
     for (i = 0; i < 5; i++) {
-        fn_12_2FE30(&summaries[i]);
+        SFD_ResetTimerSummary(&summaries[i]);
     }
-    fn_12_2FE30(&summaries[5]);
+    SFD_ResetTimerSummary(&summaries[5]);
 }
 
 SfdHandle *sfply_InitHn(SfdCreateConfig *create, const void *setup) {
@@ -611,7 +611,7 @@ SfdHandle *sfply_InitHn(SfdCreateConfig *create, const void *setup) {
     u8 *work;
 
     work = create->handle_memory;
-    fn_12_33428((u32 *)work, 0, create->handle_memory_size >> 2);
+    UTY_MemsetD((u32 *)work, 0, create->handle_memory_size >> 2);
     handle = (SfdHandle *)(((u32)work + 0x1F) & ~0x1F);
     handle->requested_state = 0;
     handle->playback_state = 0;
@@ -622,7 +622,7 @@ SfdHandle *sfply_InitHn(SfdCreateConfig *create, const void *setup) {
     handle->pause_count = 0;
     fn_12_248E8(&handle->header_state);
 
-    fn_12_33428((u32 *)&handle->playback_settings, 0, sizeof(handle->playback_settings) / sizeof(u32));
+    UTY_MemsetD((u32 *)&handle->playback_settings, 0, sizeof(handle->playback_settings) / sizeof(u32));
     handle->playback_settings.values_00[0] = 0;
     handle->playback_settings.values_00[1] = 0;
     handle->playback_settings.values_00[2] = 0;
@@ -636,7 +636,7 @@ SfdHandle *sfply_InitHn(SfdCreateConfig *create, const void *setup) {
     handle->playback_settings.values_18[4] = -1;
     handle->playback_settings.values_18[5] = -1;
 
-    fn_12_33428((u32 *)&handle->playback_runtime, 0, sizeof(handle->playback_runtime) / sizeof(u32));
+    UTY_MemsetD((u32 *)&handle->playback_runtime, 0, sizeof(handle->playback_runtime) / sizeof(u32));
     handle->playback_runtime.decoded_pictures = 0;
     handle->playback_runtime.skipped_pictures = 0;
     handle->playback_runtime.field_08 = 0;
@@ -650,8 +650,8 @@ SfdHandle *sfply_InitHn(SfdCreateConfig *create, const void *setup) {
 
     sfply_InitTsum(handle->timer_summaries);
     sflib_ClearErrorInfo(&handle->error_info);
-    fn_12_57F0(handle->conditions_primary, lbl_12_bss_7C64.default_conditions, sizeof(handle->conditions_primary));
-    fn_12_57F0(handle->conditions_secondary, lbl_12_bss_7C64.default_conditions, sizeof(handle->conditions_secondary));
+    MEM_Copy(handle->conditions_primary, lbl_12_bss_7C64.default_conditions, sizeof(handle->conditions_primary));
+    MEM_Copy(handle->conditions_secondary, lbl_12_bss_7C64.default_conditions, sizeof(handle->conditions_secondary));
     SFTIM_InitHn(handle, &handle->timer_state);
     if (SFBUF_InitHn(handle, handle->buffers, &create->buffer) != 0) {
         return 0;
@@ -792,13 +792,13 @@ static int sfply_ResetHn(SfdHandle *handle) {
     if (error != 0) {
         return error;
     }
-    fn_12_57F0(conditions, handle->conditions_secondary, sizeof(conditions));
+    MEM_Copy(conditions, handle->conditions_secondary, sizeof(conditions));
     handle = sfply_InitHn(&create, 0);
     if (handle == 0) {
         return sflib_RecordError(0, 0xFF000202);
     }
-    fn_12_57F0(handle->conditions_primary, conditions, sizeof(conditions));
-    fn_12_57F0(handle->conditions_secondary, conditions, sizeof(conditions));
+    MEM_Copy(handle->conditions_primary, conditions, sizeof(conditions));
+    MEM_Copy(handle->conditions_secondary, conditions, sizeof(conditions));
     if (preserve_supply != 0) {
         error = sfply_GetSupply(handle, &supply);
         if (error != 0) {

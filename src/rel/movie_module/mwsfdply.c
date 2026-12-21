@@ -48,7 +48,7 @@ int mwPlySfdStart(MwsPlayer *player) {
     return 0;
 }
 
-int fn_12_399B4(MwsPlayer *player) {
+int mwPlyIsPaused(MwsPlayer *player) {
     int status = SFD_GetPaStat(player->sfd);
 
     switch (status) {

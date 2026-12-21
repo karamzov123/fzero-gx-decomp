@@ -48,7 +48,7 @@ int SFCON_IsEndcodeSkip(SfdHandle *handle);                                   /*
 void fn_12_245C4(SfdHandle *handle);                                  /* SFHDS_ReprocessHdr */
 int fn_12_247BC(SfdHandle *handle, int type, const u8 *data, int size, int *header_flag); /* SFHDS_SetHdr */
 int SFPTS_WritePtsQue(SfdHandle *handle, int index, SfdPtsEntry *entry);    /* SFPTS_WritePtsQue */
-void *fn_12_57F0(void *destination, const void *source, u32 size);    /* MEM_Copy */
+void *MEM_Copy(void *destination, const void *source, u32 size);    /* MEM_Copy */
 
 int SFMPS_Init(SfdHandle *handle);
 int SFMPS_Finish(SfdHandle *handle);
@@ -258,7 +258,7 @@ static inline void sfmps_SaveSystemHeader(MpsHandle *decoder, SfdSeeSystem *seek
     } else {
         return;
     }
-    fn_12_57F0(destination, data, copy_size);
+    MEM_Copy(destination, data, copy_size);
 }
 
 int sfmps_IsDecodable(SfdHandle *handle, const u8 *data, int size, int readable);
@@ -354,7 +354,7 @@ static inline int sfmps_CopyToSj(SJ *sj, const u8 *data, int size) {
         return 0;
     }
     sj->interface->get_chunk(sj, 0, size, &first);
-    fn_12_57F0(first.data, data, first.len);
+    MEM_Copy(first.data, data, first.len);
     sj->interface->put_chunk(sj, 1, &first);
     if (first.len == 0) {
         return 0;
@@ -363,7 +363,7 @@ static inline int sfmps_CopyToSj(SJ *sj, const u8 *data, int size) {
     data += first.len;
     if (size > 0) {
         sj->interface->get_chunk(sj, 0, size, &second);
-        fn_12_57F0(second.data, data, second.len);
+        MEM_Copy(second.data, data, second.len);
         sj->interface->put_chunk(sj, 1, &second);
         if (second.len != size) {
             lbl_12_bss_7E88++;
@@ -458,10 +458,10 @@ static inline int sfmps_CopyToBuffer(SfdHandle *handle, int index, const u8 *dat
         return 0;
     }
     if (size <= first_length) {
-        fn_12_57F0(first_data, data, size);
+        MEM_Copy(first_data, data, size);
     } else {
-        fn_12_57F0(first_data, data, first_length);
-        fn_12_57F0(second_data, data + first_length, size - first_length);
+        MEM_Copy(first_data, data, first_length);
+        MEM_Copy(second_data, data + first_length, size - first_length);
     }
     result = SFBUF_RingAddWrite(handle, index, size, total);
     if (result != 0) {
