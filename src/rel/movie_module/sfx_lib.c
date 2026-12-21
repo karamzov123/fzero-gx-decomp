@@ -2,10 +2,10 @@
 #include "sofdec/sfx.h"
 
 void *memset(void *dst, int value, u32 size);
-SFXZObject *fn_12_48C4(void);
-void fn_12_48A0(SFXZObject *object);
-void fn_12_4934(void);
-void fn_12_4938(void);
+SFXZObject *SFXZ_Create(void);
+void SFXZ_Destroy(SFXZObject *object);
+void SFXZ_StubA(void);
+void SFXZ_StubB(void);
 SFXAObject *SFXA_Create(void);
 void SFXA_Destroy(SFXAObject *object);
 void SFXA_Finish(void);
@@ -45,7 +45,7 @@ void SFX_DestroyHandle(SFXHandle *handle) {
         SFXAObject *alpha = handle->alpha;
 
         handle->active = 0;
-        fn_12_48A0(depth);
+        SFXZ_Destroy(depth);
         SFXA_Destroy(alpha);
         lbl_12_bss_10.active_count--;
     }
@@ -94,7 +94,7 @@ SFXHandle *SFX_CreateHandle(void *buffer, s32 buffer_size) {
     handle->work_size = buffer_size;
     handle->frame_number = -1;
     handle->active = 1;
-    depth = fn_12_48C4();
+    depth = SFXZ_Create();
     if (depth == 0) {
         SFX_ReportError(0, 0, "E201281: SfxZHn: can't create.");
         SFX_DestroyHandle(handle);
@@ -119,7 +119,7 @@ void SFX_SetErrorCallback(SFXErrorCallback callback, void *object) {
 
 void SFX_Finish(void) {
     if (lbl_12_bss_8 > 0) {
-        fn_12_4934();
+        SFXZ_StubA();
         SFXA_Finish();
         SFX_SUD_Finish();
         lbl_12_bss_8--;
@@ -134,7 +134,7 @@ void SFX_Init(void) {
         lbl_12_bss_10.ccir_fx = 1;
         CFT_Ycc420plnToArgb8888Init(&lbl_12_bss_10);
         SFX_SUD_Init();
-        fn_12_4938();
+        SFXZ_StubB();
         SFXA_Init();
         lbl_12_bss_C = 0;
         lbl_12_bss_8++;

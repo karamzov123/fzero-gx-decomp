@@ -312,17 +312,17 @@
     87612
    ],
    "functions": [
-    "fn_3_1552C",
-    "fn_3_1560C",
-    "fn_3_15620",
-    "fn_3_1563C",
-    "fn_3_156A8",
-    "fn_3_156D0",
-    "fn_3_15F44",
-    "fn_3_1683C",
-    "fn_3_169B8",
-    "fn_3_16E14",
-    "fn_3_16FD0"
+    "customize_editor_init",
+    "customize_editor_open",
+    "customize_editor_close",
+    "customize_editor_free_previews",
+    "customize_editor_cycle_zoom",
+    "customize_editor_refresh_preview",
+    "customize_editor_draw_window",
+    "customize_editor_draw_checkerboard",
+    "customize_editor_draw_grid",
+    "customize_editor_draw_cursor",
+    "customize_editor_update_canvas"
    ],
    "confidence": {
     "text+data": 6,

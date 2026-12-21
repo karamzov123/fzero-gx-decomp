@@ -288,7 +288,7 @@ static inline void sfmps_SearchDelim(SfdHandle *handle, const u8 *data, int size
         return;
     }
     for (amount = 0; size >= 4; amount++, data++, size--) {
-        if ((fn_12_67A4(data) & (MPS_DELIM_END | MPS_DELIM_PKET | MPS_DELIM_PACK)) != 0) {
+        if ((MPS_ClassifyStartCodeExact(data) & (MPS_DELIM_END | MPS_DELIM_PKET | MPS_DELIM_PACK)) != 0) {
             *skip = amount;
             return;
         }
@@ -686,7 +686,7 @@ int sfmps_IsDecodable(SfdHandle *handle, const u8 *data, int size, int readable)
     unit = handle->create_config.buffer.ring_alignment;
 
     if (size >= 4) {
-        delimiter = fn_12_67A4(data);
+        delimiter = MPS_ClassifyStartCodeExact(data);
         if (delimiter == MPS_DELIM_END) {
             if (handle->transports[1].state < 0) {
                 handle->transports[1].state = SFBUF_GetRTot(handle, index) + 4;

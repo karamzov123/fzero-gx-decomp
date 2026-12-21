@@ -2,7 +2,7 @@
 /* Build setting, not a device: this unit is built with -use_lmw_stmw on, like every other C unit of movie_module
  * (79 units). Retail evidence (2026-12-04, all movie_module objects): all 113 functions that save 5 or more GPRs use
  * stmw/lmw and none saves them with individual stw or _savegpr; functions saving 1-4 GPRs use stw (MWCC's threshold
- * under this flag). In this file no function saves a GPR (fn_12_3E500 saves FPRs only), so the
+ * under this flag). In this file no function saves a GPR (CFT_InvertMtx3D saves FPRs only), so the
  * flag does not change its code; it is kept as the module setting. So the CRI Sofdec objects were built with
  * lmw/stmw on. */
 
@@ -80,7 +80,7 @@ void fn_12_3DF08(const CFTYcc420Planar *source, const CFTArgb8888Output *destina
 /* --- rel/movie_module/fn_12_3E09C.c --- */
 void fn_12_3E09C(const void *source, void *destination, s32 width, s32 height);
 
-void fn_12_339B4(void *buffer, int width, int height, MwsYccPlane *output);
+void mwPlyCalcYccPlaneFromBuf(void *buffer, int width, int height, MwsYccPlane *output);
 
 static inline u32 cftPackEvenPixels(u32 luma, u16 chroma) {
     return (luma & 0xFF000000) | ((luma >> 8) & 0x0000FF00) | (((u32)chroma << 8) & 0x00FF0000) |
@@ -102,12 +102,12 @@ static inline void cftStorePixelQuad(u32 *first_output, u32 *second_output, u32 
 
 void fn_12_3E09C(const void *source, void *destination, s32 width, s32 height);
 
-/* --- rel/movie_module/fn_12_3E394.c --- */
+/* --- rel/movie_module/CFT_Mat3Mul.c --- */
 typedef struct Matrix3 {
     f32 m[9];
 } Matrix3;
 
-void fn_12_3E394(const Matrix3 *a, const Matrix3 *b, Matrix3 *out) {
+void CFT_Mat3Mul(const Matrix3 *a, const Matrix3 *b, Matrix3 *out) {
     out->m[0] = a->m[0] * b->m[0] + a->m[1] * b->m[3] + a->m[2] * b->m[6];
     out->m[1] = a->m[0] * b->m[1] + a->m[1] * b->m[4] + a->m[2] * b->m[7];
     out->m[2] = a->m[0] * b->m[2] + a->m[1] * b->m[5] + a->m[2] * b->m[8];
@@ -119,10 +119,10 @@ void fn_12_3E394(const Matrix3 *a, const Matrix3 *b, Matrix3 *out) {
     out->m[8] = a->m[6] * b->m[2] + a->m[7] * b->m[5] + a->m[8] * b->m[8];
 }
 
-/* --- rel/movie_module/fn_12_3E500.c --- */
-void fn_12_3E500(CFTMtx3D matrix, CFTMtx3D inverse);
+/* --- rel/movie_module/CFT_InvertMtx3D.c --- */
+void CFT_InvertMtx3D(CFTMtx3D matrix, CFTMtx3D inverse);
 
-void fn_12_3E500(CFTMtx3D matrix, CFTMtx3D inverse) {
+void CFT_InvertMtx3D(CFTMtx3D matrix, CFTMtx3D inverse) {
     float determinant;
     float scale;
     float a;
@@ -156,10 +156,10 @@ void fn_12_3E500(CFTMtx3D matrix, CFTMtx3D inverse) {
     inverse[2][2] = scale * ((a * e - b * d) / determinant);
 }
 
-/* --- rel/movie_module/fn_12_3E688.c --- */
-void fn_12_3E688(CFTConvTable luma, CFTConvTable chroma_u, CFTConvTable chroma_v);
+/* --- rel/movie_module/CFT_BuildColorAdjTables.c --- */
+void CFT_BuildColorAdjTables(CFTConvTable luma, CFTConvTable chroma_u, CFTConvTable chroma_v);
 
-void fn_12_3E688(CFTConvTable luma, CFTConvTable chroma_u, CFTConvTable chroma_v) {
+void CFT_BuildColorAdjTables(CFTConvTable luma, CFTConvTable chroma_u, CFTConvTable chroma_v) {
     int i;
     int j;
     int v;

@@ -2641,17 +2641,17 @@
         693388
       ],
       "functions": [
-        "fn_1_A8FA0",
-        "fn_1_A9250",
-        "fn_1_A93C4",
-        "fn_1_A9420",
-        "fn_1_A942C",
-        "fn_1_A943C",
-        "fn_1_A9464",
-        "fn_1_A948C",
-        "fn_1_A96BC",
-        "fn_1_A96DC",
-        "fn_1_A96EC"
+        "debug_print_flush_buffer",
+        "debug_print_set_color",
+        "debug_print_number",
+        "debug_print_set_flag_0",
+        "debug_print_set_flag_1",
+        "debug_print_set_pos_raw",
+        "debug_print_set_pos",
+        "debug_print_puts",
+        "debug_print_init",
+        "debug_print_enable",
+        "debug_print_disable"
       ],
       "confidence": {
         "text+data": 11,

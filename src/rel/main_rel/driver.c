@@ -410,15 +410,15 @@ extern void fn_80077A20(struct fn_1_A8270_Rec *, void *);
 extern void fn_1_55FC4(f32 scale);
 extern void fn_1_A861C(FnA861CCamera *cam, FnA861CVehicle *veh);
 extern void fn_1_A8834(FnA8834Camera *cam, FnA8834Vehicle *veh);
-extern void fn_1_A9420(u8 value);
+extern void debug_print_set_flag_0(u8 value);
 extern s32 vsprintf(u32 arg0, u32 arg1, u32 arg2);
-extern int fn_1_A948C(const char *str);
+extern int debug_print_puts(const char *str);
 extern void fn_8006F6A8(void *arg0);
 extern void fn_1_A89B0(fn_1_A89B0_Obj *obj, fn_1_A89B0_Arg1 *arg1, s32 side);
-extern void fn_1_A943C(u32 arg0, u32 arg1);
-extern void fn_1_A9464(u16 arg0, u16 arg1);
-extern void fn_1_A942C(u8 value);
-extern void fn_1_A96BC(void);
+extern void debug_print_set_pos_raw(u32 arg0, u32 arg1);
+extern void debug_print_set_pos(u16 arg0, u16 arg1);
+extern void debug_print_set_flag_1(u8 value);
+extern void debug_print_init(void);
 extern void fn_1_44884(Vec3 *dir);
 
 Obj_1_data_34348 lbl_1_data_34348 = {0x00, 0x01, 0x05, 0x07, 0x08, 0x0C, 0x0D, 0x10, 0x12, 0x17};
@@ -1388,39 +1388,39 @@ void fn_1_A8DD4(const char *format, ...) {
     char buffer[0x200];
     Sig_parse_format_va_list args;
 
-    fn_1_A9420(0);
+    debug_print_set_flag_0(0);
     __builtin_va_info(&args);
     vsprintf((u32)buffer, (u32)(format), (u32)(Sig_parse_format_va_list *)(&args));
-    fn_1_A948C(buffer);
+    debug_print_puts(buffer);
 }
 
-// fn_1_A8E78: Take an argument, call fn_1_A9420(0), then fn_1_A948C with original arg.
+// fn_1_A8E78: Take an argument, call debug_print_set_flag_0(0), then debug_print_puts with original arg.
 
 void fn_1_A8E78(int arg) {
-    fn_1_A9420(0);
-    fn_1_A948C( (const char *)(arg));
+    debug_print_set_flag_0(0);
+    debug_print_puts( (const char *)(arg));
 }
 
 void fn_1_A8EB0(int arg0, int arg1) {
-    fn_1_A9420(0);
-    fn_1_A943C(arg0, arg1);
+    debug_print_set_flag_0(0);
+    debug_print_set_pos_raw(arg0, arg1);
 }
 
 // Reset the current selection before applying the two provided values.
 void fn_1_A8EF8(u16 arg0, u16 arg1) {
-    fn_1_A9420(0);
-    fn_1_A9464(arg0, arg1);
+    debug_print_set_flag_0(0);
+    debug_print_set_pos(arg0, arg1);
 }
 
 // Reset the mode before forwarding the supplied value.
 void fn_1_A8F40(u8 arg0) {
-    fn_1_A9420(0);
-    fn_1_A942C(arg0);
+    debug_print_set_flag_0(0);
+    debug_print_set_flag_1(arg0);
 }
 
 void fn_1_A8F78(void) {
-    fn_1_A9420(0);
-    fn_1_A96BC();
+    debug_print_set_flag_0(0);
+    debug_print_init();
 }
 
 

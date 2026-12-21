@@ -430,7 +430,7 @@ void fn_1_155120(void) {
              * and by name). That is the original's habit elsewhere: game.c fn_1_2E268 holds `state =
              * &lbl_1_bss_3C30` and still writes `lbl_1_bss_3C30.unk_1394[id] = i` beside `state->unk_D4[i]`, and
              * its retail code materialises the object's address a second time (lis/addi) for the named store
-             * (sel.c fn_10_834 and print.c fn_1_A948C mix the two the same way). Which site used
+             * (sel.c fn_10_834 and print.c debug_print_puts mix the two the same way). Which site used
              * which spelling is not known; this one is the only assignment found that gives 0 lines (the
              * inline function's second-byte read goes through `state` and merges with the test's load).
              * Measured: `*state->unk_10` or `ch` here 36 and 10 lines; the object named in the test and

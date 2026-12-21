@@ -162,17 +162,17 @@
     "module": "customize",
     "source": "rel/customize/editor.c",
     "symbols": [
-      "fn_3_1552C",
-      "fn_3_1560C",
-      "fn_3_15620",
-      "fn_3_1563C",
-      "fn_3_156A8",
-      "fn_3_156D0",
-      "fn_3_15F44",
-      "fn_3_1683C",
-      "fn_3_169B8",
-      "fn_3_16E14",
-      "fn_3_16FD0"
+      "customize_editor_init",
+      "customize_editor_open",
+      "customize_editor_close",
+      "customize_editor_free_previews",
+      "customize_editor_cycle_zoom",
+      "customize_editor_refresh_preview",
+      "customize_editor_draw_window",
+      "customize_editor_draw_checkerboard",
+      "customize_editor_draw_grid",
+      "customize_editor_draw_cursor",
+      "customize_editor_update_canvas"
     ],
     "status": "matching",
     "mw_version": "GC/2.5",
@@ -180,10 +180,10 @@
     "split_resize_for": {
       "GFZJ01": {
         ".text": [
-          "fn_3_1552C",
-          "fn_3_156D0",
-          "fn_3_15F44",
-          "fn_3_169B8"
+          "customize_editor_init",
+          "customize_editor_refresh_preview",
+          "customize_editor_draw_window",
+          "customize_editor_draw_grid"
         ]
       }
     },
@@ -11187,17 +11187,17 @@
     "module": "main_rel",
     "source": "rel/main_rel/print.c",
     "symbols": [
-      "fn_1_A8FA0",
-      "fn_1_A9250",
-      "fn_1_A93C4",
-      "fn_1_A9420",
-      "fn_1_A942C",
-      "fn_1_A943C",
-      "fn_1_A9464",
-      "fn_1_A948C",
-      "fn_1_A96BC",
-      "fn_1_A96DC",
-      "fn_1_A96EC"
+      "debug_print_flush_buffer",
+      "debug_print_set_color",
+      "debug_print_number",
+      "debug_print_set_flag_0",
+      "debug_print_set_flag_1",
+      "debug_print_set_pos_raw",
+      "debug_print_set_pos",
+      "debug_print_puts",
+      "debug_print_init",
+      "debug_print_enable",
+      "debug_print_disable"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2"
@@ -12772,9 +12772,9 @@
     "module": "movie_module",
     "source": "rel/movie_module/cftcoladj.c",
     "symbols": [
-      "fn_12_3E394",
-      "fn_12_3E500",
-      "fn_12_3E688"
+      "CFT_Mat3Mul",
+      "CFT_InvertMtx3D",
+      "CFT_BuildColorAdjTables"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -12964,8 +12964,8 @@
     "module": "movie_module",
     "source": "rel/movie_module/mps_del.c",
     "symbols": [
-      "fn_12_670C",
-      "fn_12_67A4"
+      "MPS_ClassifyStartCode",
+      "MPS_ClassifyStartCodeExact"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -13407,11 +13407,11 @@
     "collapsed": true,
     "source": "rel/movie_module/mwsfdfrm.c",
     "symbols": [
-      "fn_12_3379C",
+      "mwPlyGetMaxFrameCount",
       "mwPlyGetNumSkipDisp",
       "mwPlyIsNextFrmReady",
       "mwPlyRelCurFrm",
-      "fn_12_339B4",
+      "mwPlyCalcYccPlaneFromBuf",
       "MWSFFRM_InitSfhInfTable",
       "mwl_convFrmInfFromSFD",
       "mwPlyGetCurFrm",
@@ -14233,10 +14233,10 @@
     "collapsed": true,
     "source": "rel/movie_module/sfd_set.c",
     "symbols": [
-      "fn_12_2D470",
+      "SFD_GetRawHeader",
       "SFD_GetTrHn",
       "SFD_GetPlyInf",
-      "fn_12_2D664",
+      "SFD_GetPlaybackSettings",
       "SFSET_GetCond",
       "SFD_GetCond",
       "SFSET_SetCond",
@@ -14631,18 +14631,18 @@
     ],
     "source": "rel/movie_module/sfx_zmv.c",
     "symbols": [
-      "fn_12_3630",
-      "fn_12_365C",
-      "fn_12_3670",
-      "fn_12_3710",
-      "fn_12_3A64",
-      "fn_12_3DB8",
+      "SFXZ_IsClipRangeValid",
+      "SFXZ_GetClipRange",
+      "SFXZ_SetClipRange",
+      "SFXZ_MakeZ32Table",
+      "SFXZ_MakeZ16Table",
+      "SFXZ_MakeOrgZ32Table",
       "sfxzmv_MakeOrgZ32TblByDirect",
-      "fn_12_47C8",
-      "fn_12_48A0",
-      "fn_12_48C4",
-      "fn_12_4934",
-      "fn_12_4938"
+      "SFXZ_ParseTagInfo",
+      "SFXZ_Destroy",
+      "SFXZ_Create",
+      "SFXZ_StubA",
+      "SFXZ_StubB"
     ]
   },
   {

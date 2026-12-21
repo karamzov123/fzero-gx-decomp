@@ -1,6 +1,6 @@
 #include "sofdec/mps.h"
 
-s32 fn_12_670C(const u8 *data) {
+s32 MPS_ClassifyStartCode(const u8 *data) {
     s32 value = (data[0] << 8) | data[1];
 
     value <<= 8;
@@ -28,7 +28,7 @@ s32 fn_12_670C(const u8 *data) {
     }
 }
 
-int fn_12_67A4(const u8 *data) {
+int MPS_ClassifyStartCodeExact(const u8 *data) {
     s32 value = (data[0] << 8) | data[1];
 
     value <<= 8;

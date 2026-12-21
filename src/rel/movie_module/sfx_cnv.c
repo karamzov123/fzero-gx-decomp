@@ -193,13 +193,13 @@ typedef struct MovieArgs {
     int pad[3];
 } MovieArgs;
 extern void SFX_ReportError(void *handle, void *frame, const char *message);
-extern void fn_12_3710(u32, u32, u32);
+extern void SFXZ_MakeZ32Table(u32, u32, u32);
 extern void fn_12_3DBDC();
 extern void fn_12_3DCEC();
 extern void fn_12_3DBE0(Fn12_A5C_3 *, Fn12_A5C_2 *, s32);
-extern void fn_12_3A64(s32, s32, s32);
+extern void SFXZ_MakeZ16Table(s32, s32, s32);
 extern int SFX_GetCompoType();
-extern s32 fn_12_3630(const MovieData *movie);
+extern s32 SFXZ_IsClipRangeValid(const MovieData *movie);
 extern void fn_12_A5C(Fn12_A5C_0 *param0, Fn12_A5C_1 *param1, s32 type, s32 param3);
 extern void fn_12_8E4(Fn12_8E4_Self *self, Fn12_8E4_Arg1 *arg1, s32 arg2, void *arg3);
 extern void fn_12_C60(MovieModule *module, MovieArg *arg1, s32 arg2, void *arg3);
@@ -314,7 +314,7 @@ void fn_12_8E4(Fn12_8E4_Self *self, Fn12_8E4_Arg1 *arg1, s32 arg2, void *arg3) {
         cond = (self->field_34 != 100);
         if (cond == 1) {
             self->field_34 = 13;
-            fn_12_3710(self->field_20, arg1->unk_4c, self->field_38);
+            SFXZ_MakeZ32Table(self->field_20, arg1->unk_4c, self->field_38);
         }
         fn_12_3DBDC(&vec_a, &vec_b, self->field_38);
         break;
@@ -381,7 +381,7 @@ void fn_12_A5C(Fn12_A5C_0 *param0, Fn12_A5C_1 *param1, s32 type, s32 param3) {
         s32 flag = (param0->field_34 != 100);
         if (flag == 1) {
             param0->field_34 = 11;
-            fn_12_3A64(param0->field_20, param1->field_4C, param0->field_38);
+            SFXZ_MakeZ16Table(param0->field_20, param1->field_4C, param0->field_38);
         }
         fn_12_3DCEC(&var3, &var2, param0->field_38);
         break;
@@ -390,7 +390,7 @@ void fn_12_A5C(Fn12_A5C_0 *param0, Fn12_A5C_1 *param1, s32 type, s32 param3) {
         s32 flag = (param0->field_34 != 100);
         if (flag == 1) {
             param0->field_34 = 13;
-            fn_12_3710(param0->field_20, param1->field_4C, param0->field_38);
+            SFXZ_MakeZ32Table(param0->field_20, param1->field_4C, param0->field_38);
         }
         fn_12_3DBE0(&var3, &var2, param0->field_38);
         break;
@@ -403,7 +403,7 @@ void fn_12_C60(MovieModule *module, MovieArg *arg1, s32 arg2, void *arg3) {
         module->field4 = ((u32)SFX_GetCompoType(arg1, "COMPO"));
     }
 
-    if (fn_12_3630( (const MovieData *)(u32)(module->field20)) != 1) {
+    if (SFXZ_IsClipRangeValid( (const MovieData *)(u32)(module->field20)) != 1) {
         SFX_ReportError( (void *)(module), (void *)(arg1), "E201315: sfxcnv_CnvFrmZcmn : zclip is not set.");
     } else {
         switch (arg1->value) {

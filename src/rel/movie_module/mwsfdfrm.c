@@ -29,7 +29,7 @@ extern int fn_12_2A508(SfdHandle *sfd);                                         
 extern void fn_12_2A674(void *buffer, int width, int height, SfdYccPlane *plane);     /* SFD_CalcYccPlane */
 extern void SFD_RelFrm(SfdHandle *sfd, SfdVideoFrameInfo *frame);                    /* SFD_RelFrm */
 extern void SFD_GetFrm(SfdHandle *sfd, SfdVideoFrameInfo **frame);                   /* SFD_GetFrm */
-extern int fn_12_2D470(SfdHandle *sfd, void **data, u32 *size);
+extern int SFD_GetRawHeader(SfdHandle *sfd, void **data, u32 *size);
 extern int SFD_GetFps(SfdHandle *sfd, int *frame_rate);                              /* SFD_GetFps */
 extern SFHHandle *fn_12_3310C(const void *data, u32 size);                            /* SFH_Create */
 extern void fn_12_330E0(SFHHandle *header);                                           /* SFH_Destroy */
@@ -133,7 +133,7 @@ void mwPlyGetCurFrm(void *object, void *frame_output) {
         if (player->sfh_analyzed != 1) {
             player->sfh_color_adjustment = 0;
             player->sfh_analyzed = 1;
-            if (fn_12_2D470(player->sfd, &data, &size) == 0 && size >= 0x800 && data != 0) {
+            if (SFD_GetRawHeader(player->sfd, &data, &size) == 0 && size >= 0x800 && data != 0) {
                 mwsffrm_AnalySofdecHeader(player, data, size);
             }
         }
@@ -359,7 +359,7 @@ void MWSFFRM_InitSfhInfTable(MwsPlayer *player) {
 }
 
 /* mwPlyCalcYccPlane */
-void fn_12_339B4(void *buffer, int width, int height, MwsYccPlane *output) {
+void mwPlyCalcYccPlaneFromBuf(void *buffer, int width, int height, MwsYccPlane *output) {
     SfdYccPlane plane;
 
     fn_12_2A674(buffer, width, height, &plane);
@@ -417,14 +417,14 @@ static int mwsffrm_AnalyMaxFrmNum(SFHHandle *header) {
     return count;
 }
 
-int fn_12_3379C(MwsPlayer *player) {
+int mwPlyGetMaxFrameCount(MwsPlayer *player) {
     u32 size;
     void *data;
     int is_header;
     int result;
     SFHHandle *header;
 
-    if (fn_12_2D470(player->sfd, &data, &size) != 0) {
+    if (SFD_GetRawHeader(player->sfd, &data, &size) != 0) {
         return -1;
     }
     if (size < 0x800 || data == 0) {

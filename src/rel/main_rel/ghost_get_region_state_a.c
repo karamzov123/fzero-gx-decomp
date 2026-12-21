@@ -6,10 +6,10 @@
 u32 rgn_lbl_1_bss_7B144;
 u32 rgn_lbl_1_bss_7B140;
 
-u32 fn_1_E6B28(void) {
+u32 ghost_get_region_state_a(void) {
     return rgn_lbl_1_bss_7B140;
 }
 
-u32 fn_1_E6B38(void) {
+u32 ghost_get_region_state_b(void) {
     return rgn_lbl_1_bss_7B144;
 }

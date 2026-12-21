@@ -39,7 +39,7 @@ extern u8 fn_3_14600(void);
 extern GXColor fn_3_19F7C(u8 *, s16, s16);
 extern void color_picker_reset_blend(void);
 void color_picker_set_color(GXColor color);
-void fn_3_16FD0(u8 *canvas);
+void customize_editor_update_canvas(u8 *canvas);
 extern void fn_3_19CA4(void);
 extern void fn_3_19CCC(void);
 extern void DCStoreRange(void *, u32);
@@ -52,9 +52,9 @@ extern void debug_draw_rect_fill(s16, s16, s16, s16, GXColor);
 extern void debug_draw_end(void);
 extern void fn_1_4E0F4(void);
 extern void emblem_canvas_set_pixel(u8 *canvas, s16 x, s16 y, GXColor color);
-void fn_3_1683C(const FontDrawPacket *packet, FontVertex *vertices);
-void fn_3_169B8(void);
-void fn_3_16E14(s16, s16);
+void customize_editor_draw_checkerboard(const FontDrawPacket *packet, FontVertex *vertices);
+void customize_editor_draw_grid(void);
+void customize_editor_draw_cursor(s16, s16);
 
 #if VERSION != VERSION_JPN
 u8 lbl_3_bss_A23E8 = 0;
@@ -72,7 +72,7 @@ const GXColor lbl_3_rodata_538 = {0xFF, 0xFF, 0xFF, 0xFF};
 /* the preview canvas being drawn */
 #define PREVIEW WINDOW.preview[(WINDOW.page + 1) % 2]
 
-void fn_3_1552C(void) {
+void customize_editor_init(void) {
     EmblemEditor *editor;
 
     editor = fn_3_14074();
@@ -91,21 +91,21 @@ void fn_3_1552C(void) {
     lbl_3_bss_A2408 = 0;
 }
 
-void fn_3_1560C(void) {
+void customize_editor_open(void) {
     WINDOW.flags = 0x80000000;
 }
 
-void fn_3_15620(void) {
+void customize_editor_close(void) {
     WINDOW.dragging = 0;
     WINDOW.flags = 0x40000000;
 }
 
-void fn_3_1563C(void) {
+void customize_editor_free_previews(void) {
     fn_1_46B4(__OSCurrHeap, WINDOW.preview[0], "editor.c", VERSION_SELECT(0x71, 0x71, 0x6D));
     fn_1_46B4(__OSCurrHeap, WINDOW.preview[1], "editor.c", VERSION_SELECT(0x72, 0x72, 0x6E));
 }
 
-void fn_3_156A8(void) {
+void customize_editor_cycle_zoom(void) {
     WINDOW.zoom *= 2;
     if (WINDOW.zoom > 6) {
         WINDOW.zoom = 1;
@@ -115,7 +115,7 @@ void fn_3_156A8(void) {
 #define PAD lbl_1_bss_9F8[WINDOW.port]
 #define RUN_TOOL(n) lbl_3_data_3738[n](editor)
 
-void fn_3_156D0(void) {
+void customize_editor_refresh_preview(void) {
     EmblemEditor *editor;
     u8 *canvas;
     GXColor color;
@@ -124,7 +124,7 @@ void fn_3_156D0(void) {
     fn_80008BEC(PREVIEW, 0, 0x2000);
     if (!(WINDOW.flags & 0x20000000)) {
         if (fn_3_19C94() != 9 && fn_3_19C94() != 10) {
-            fn_3_169B8();
+            customize_editor_draw_grid();
         } else {
             editor->tool = fn_3_19C94();
         }
@@ -243,7 +243,7 @@ void fn_3_156D0(void) {
             } else {
                 RUN_TOOL(editor->tool);
             }
-            fn_3_16FD0(PREVIEW);
+            customize_editor_update_canvas(PREVIEW);
             DCStoreRange(PREVIEW, 0x2000);
             editor->canvas = canvas;
         } else {
@@ -295,7 +295,7 @@ void fn_3_156D0(void) {
 }
 
 /* draws the editing window: the grid, its frame, the canvas at the current zoom, the cursor and the small view */
-void fn_3_15F44(s16 time) {
+void customize_editor_draw_window(s16 time) {
     s16 half_w;
     s16 half_h;
     s16 x;
@@ -339,7 +339,7 @@ void fn_3_15F44(s16 time) {
     p.scale_y = 32.0f;
     p.flags = 0x400000A;
     p.alpha = 0.0f;
-    p.vertex_callback = fn_3_1683C;
+    p.vertex_callback = customize_editor_draw_checkerboard;
     fn_1_4F734(&p);
 
     p = lbl_1_rodata_26F8;
@@ -353,7 +353,7 @@ void fn_3_15F44(s16 time) {
     p.flags |= 0x80000;
     fn_1_4F734(&p);
     if (editor->flags & 0x80000000) {
-        fn_3_16E14(192, 105);
+        customize_editor_draw_cursor(192, 105);
     }
 
     p = lbl_1_rodata_26F8;
@@ -463,7 +463,7 @@ void fn_3_15F44(s16 time) {
 }
 
 /* draws the checkerboard behind the canvas (vertex callback of the grid's packet) */
-void fn_3_1683C(const FontDrawPacket *packet, FontVertex *vertices) {
+void customize_editor_draw_checkerboard(const FontDrawPacket *packet, FontVertex *vertices) {
     s16 x;
     s16 y;
     u8 i;
@@ -497,7 +497,7 @@ void fn_3_1683C(const FontDrawPacket *packet, FontVertex *vertices) {
 }
 
 /* moves the cursor with the stick and the direction buttons */
-void fn_3_169B8(void) {
+void customize_editor_draw_grid(void) {
     EmblemEditor *editor;
     u8 moved;
     f32 x;
@@ -568,7 +568,7 @@ void fn_3_169B8(void) {
 }
 
 /* draws the pixel grid over the canvas */
-void fn_3_16E14(s16 x, s16 y) {
+void customize_editor_draw_cursor(s16 x, s16 y) {
     u16 width;
     FontDrawPacket p;
     u8 count;
@@ -600,7 +600,7 @@ void fn_3_16E14(s16 x, s16 y) {
 }
 
 /* clears the outermost pixels of a canvas */
-void fn_3_16FD0(u8 *canvas) {
+void customize_editor_update_canvas(u8 *canvas) {
     GXColor clear = {0, 0, 0, 0};
     u32 i;
 

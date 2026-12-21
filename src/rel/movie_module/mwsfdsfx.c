@@ -74,7 +74,7 @@ extern int SFX_SUD_IsTypeC(SFXHandle *sfx);                                     
 extern int SFX_SUD_IsTypeD(SFXHandle *sfx);                                       /* SFX_GetTypeDivField */
 extern void SFX_SUD_SetData(SFXHandle *sfx, const void *data, int size);          /* SFX_SetPicUsrDat */
 extern int SFD_SetUsrSj(SfdHandle *sfd, int index, SJ *sj, int value);        /* SFD_SetUsrSj */
-extern void fn_12_339B4(void *buffer, int width, int height, MwsYccPlane *plane); /* mwPlyCalcYccPlane */
+extern void mwPlyCalcYccPlaneFromBuf(void *buffer, int width, int height, MwsYccPlane *plane); /* mwPlyCalcYccPlane */
 
 void MWSFSFX_CnvFrmInfToSfx(void *object, MwsFrame *frame, void *sfx_frame);
 void mwsftag_GetAinfFromSj(MwsPlayer *player);
@@ -141,7 +141,7 @@ void MWSFSFX_CnvFrmInfToSfx(void *object, MwsFrame *frame, void *sfx_frame) {
         void *cb;
         int cb_pitch;
 
-        fn_12_339B4(frame->buffer, width, height, &plane);
+        mwPlyCalcYccPlaneFromBuf(frame->buffer, width, height, &plane);
         mwsfsfx_SetPln(&output->y, plane.y, plane.y_pitch, height);
         cb = plane.cb;
         cb_pitch = plane.cb_pitch;

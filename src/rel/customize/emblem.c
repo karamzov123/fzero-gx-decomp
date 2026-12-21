@@ -54,10 +54,10 @@ extern void fn_3_19C50(void);
 extern u8 fn_3_19C94(void);
 extern u8 fn_3_19CE0(void);
 extern void fn_3_19D50(void);
-extern void fn_3_1552C(void);
-extern void fn_3_1563C(void);
-extern void fn_3_156D0(void);
-extern void fn_3_15F44(s16);
+extern void customize_editor_init(void);
+extern void customize_editor_free_previews(void);
+extern void customize_editor_refresh_preview(void);
+extern void customize_editor_draw_window(s16);
 extern void color_picker_init(void);
 extern void color_picker_update(void);
 extern void color_picker_set_color(GXColor);
@@ -188,7 +188,7 @@ void fn_3_130C8(void) {
     lbl_3_bss_A179C = 0;
     emblem_canvas_init(0x40, 0x40, 0x10, 5);
     fn_3_1857C();
-    fn_3_1552C();
+    customize_editor_init();
     color_picker_init();
     fn_3_14080();
     lbl_3_bss_A1784 = &EDITOR.canvas;
@@ -231,7 +231,7 @@ void fn_3_1338C(void) {
     fn_1_426C(lbl_3_bss_A1788);
     fn_1_435C(lbl_3_bss_A1780);
     fn_1_426C(lbl_3_bss_A178C[1]);
-    fn_3_1563C();
+    customize_editor_free_previews();
     fn_3_19C50();
     fn_3_142C4();
     fn_1_46B4(__OSCurrHeap, EDITOR.canvas, "emblem.c", VERSION_SELECT(0xd1, 0xd1, 0xd3));
@@ -319,7 +319,7 @@ void emblem_maker_calc(void) {
     if (saved != 0 && fn_3_19CE0() == 0) {
         color_picker_update();
     } else {
-        fn_3_156D0();
+        customize_editor_refresh_preview();
         color_picker_update();
     }
 }
@@ -387,7 +387,7 @@ void emblem_maker_disp(void) {
             }
         }
         fn_3_18960(c);
-        fn_3_15F44(EDITOR.unk_14);
+        customize_editor_draw_window(EDITOR.unk_14);
         color_picker_draw(EDITOR.unk_14);
         fn_3_BF1C();
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */

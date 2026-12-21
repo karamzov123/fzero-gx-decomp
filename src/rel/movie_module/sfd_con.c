@@ -152,7 +152,7 @@ void sfd_AnalyzeHeaderInf(u8 *data, int size, SfdHeaderInf *inf) {
 
 static u8 *sfd_SearchPack(u8 *data, int size) {
     while (size >= 4) {
-        if (fn_12_67A4(data) == MPS_DELIM_PACK) {
+        if (MPS_ClassifyStartCodeExact(data) == MPS_DELIM_PACK) {
             return data;
         }
         data++;
@@ -266,7 +266,7 @@ int sfd_AnalyzeSystemStream(u8 *data, int size, SfdHeaderInf *inf) {
 
 static u8 *sfd_SearchPacket(u8 *data, int size) {
     while (size >= 4) {
-        if (fn_12_67A4(data) == MPS_DELIM_PKET) {
+        if (MPS_ClassifyStartCodeExact(data) == MPS_DELIM_PKET) {
             return data;
         }
         data++;

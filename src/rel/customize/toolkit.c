@@ -82,9 +82,9 @@ extern GXColor emblem_canvas_get_pixel(u8 *canvas, s16 x, s16 y);
 extern void emblem_canvas_swap_pixels(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1);
 extern void emblem_canvas_swap_hline(u8 *canvas, s16 x0, s16 y0, u16 n, s16 x1, s16 y1);
 extern void emblem_canvas_fill_rect(u8 *canvas, s16 y0, s16 x0, s16 y1, s16 x1, GXColor color);
-extern void fn_3_1560C(void);
-extern void fn_3_15620(void);
-extern void fn_3_156A8(void);
+extern void customize_editor_open(void);
+extern void customize_editor_close(void);
+extern void customize_editor_cycle_zoom(void);
 extern GXColor color_picker_get_color(void);
 
 u8 fn_3_19C94(void);
@@ -244,10 +244,10 @@ void fn_3_18614(void) {
         }
         if (id == 0 || id == 1) {
             fn_3_19CB8();
-            fn_3_15620();
+            customize_editor_close();
         } else {
             fn_3_19CB8();
-            fn_3_1560C();
+            customize_editor_open();
         }
     } else if (PAD_BIT(PAD.pressed.buttons, 9)) {
         sound_se_play(0xA9150500);
@@ -772,7 +772,7 @@ void fn_3_1A0F4(EmblemEditor *editor) {
 
 /* 6: zoom */
 void fn_3_1A1B8(EmblemEditor *editor) {
-    fn_3_156A8();
+    customize_editor_cycle_zoom();
 }
 
 /* 13: undo */

@@ -1814,8 +1814,8 @@ extern u32 set_perspective(f32, f32, f32, f32);
 extern void get_perspective(f32 *a, f32 *b, f32 *c, f32 *d);
 extern void fn_1_A75DC(struct GameCar *, s32);
 extern void fn_1_A8F78(void);
-extern void fn_1_A96DC(void);
-extern void fn_1_A96EC(void);
+extern void debug_print_enable(void);
+extern void debug_print_disable(void);
 extern int fn_1_B7E98(int);
 extern u32 enemy_ctrl_init(void);
 extern void EnemyTotalControlMain(void);
@@ -7102,14 +7102,14 @@ void fn_1_37AA8(void)
         if ((lbl_1_bss_3C30.unk_0 & 0x800000) && lbl_1_bss_7EFD8.unk_C != 0) {
             value = fn_1_4338();
             fn_1_4324(1);
-            fn_1_A96EC();
+            debug_print_disable();
             while (lbl_1_bss_7EFD8.unk_C != 0) {
                 fn_1_3308();
                 fn_1_435C(lbl_1_bss_25B88);
                 fn_1_407C();
                 lbl_1_bss_7EFD8.unk_C--;
             }
-            fn_1_A96DC();
+            debug_print_enable();
             fn_1_4324(value);
         }
         if (lbl_1_bss_3C2A >= 0x29 && lbl_1_bss_3C30.unk_1474 < 0x57E40) {

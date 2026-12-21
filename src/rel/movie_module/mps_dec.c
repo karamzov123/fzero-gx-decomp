@@ -34,7 +34,7 @@ struct fn_12_5810_Arg0 {
     u8 pad_10[0xC];
     u32 unk_1C;
 };
-extern s32 fn_12_670C(const u8 *data);
+extern s32 MPS_ClassifyStartCode(const u8 *data);
 extern s32 mps_check_handle_invalid(u32 arg0);
 extern int mps_set_error(int, int);
 extern void mps_parse_pack_header(movie_bitstream_out *out, const u8 *data, u32 *kind);
@@ -304,7 +304,7 @@ void mps_parse_system_header(void *output, const void *data, int *count) {
     }
     end = (const u8 *)(words - 2) + ((bits + 7) >> 3);
     *count = end - (const u8 *)data;
-    if (fn_12_670C( (const u8 *)(const void *)(end)) == 0 && fn_12_670C( (const u8 *)(const void *)(end + 1)) == 0x40000) {
+    if (MPS_ClassifyStartCode( (const u8 *)(const void *)(end)) == 0 && MPS_ClassifyStartCode( (const u8 *)(const void *)(end + 1)) == 0x40000) {
         (*count)++;
     }
 }
@@ -396,7 +396,7 @@ int mps_decode_stream(MovieModule *movie, const u8 *data, int size, int *offset,
 
     while (size >= 4) {
         count = processed = 0;
-        kind = fn_12_670C( (const u8 *)(const void *)(data));
+        kind = MPS_ClassifyStartCode( (const u8 *)(const void *)(data));
         switch (kind) {
         case 0x10000:
             mps_parse_pack_header( (movie_bitstream_out *)(void *)(&movie->field14), (const u8 *)(const void *)(data), (u32 *)(int *)(&count));

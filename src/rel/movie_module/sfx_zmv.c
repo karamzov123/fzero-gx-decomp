@@ -17,11 +17,11 @@ s32 SFX_GetCcirFx(void);
 
 SFXZWork lbl_12_bss_568;
 
-void fn_12_3DB8(SFXZObject *object, u32 near_z, u32 far_z, u32 *table);
+void SFXZ_MakeOrgZ32Table(SFXZObject *object, u32 near_z, u32 far_z, u32 *table);
 void sfxzmv_MakeOrgZ32TblByDirect(SFXZObject *object, u32 near_z, u32 far_z, u32 *table);
 
-/* fzgx:begin fn_12_3630 */
-s32 fn_12_3630(const SFXZObject *object) {
+/* fzgx:begin SFXZ_IsClipRangeValid */
+s32 SFXZ_IsClipRangeValid(const SFXZObject *object) {
     f32 near_clip = object->near_clip;
     f32 far_clip = object->far_clip;
     s32 result = 1;
@@ -31,17 +31,17 @@ s32 fn_12_3630(const SFXZObject *object) {
     }
     return result;
 }
-/* fzgx:end fn_12_3630 */
+/* fzgx:end SFXZ_IsClipRangeValid */
 
-/* fzgx:begin fn_12_365C */
-void fn_12_365C(SFXZObject *object, f32 *near_clip, f32 *far_clip) {
+/* fzgx:begin SFXZ_GetClipRange */
+void SFXZ_GetClipRange(SFXZObject *object, f32 *near_clip, f32 *far_clip) {
     *near_clip = object->near_clip;
     *far_clip = object->far_clip;
 }
-/* fzgx:end fn_12_365C */
+/* fzgx:end SFXZ_GetClipRange */
 
-/* fzgx:begin fn_12_3670 */
-void fn_12_3670(SFXZObject *object, f32 near_clip, f32 far_clip) {
+/* fzgx:begin SFXZ_SetClipRange */
+void SFXZ_SetClipRange(SFXZObject *object, f32 near_clip, f32 far_clip) {
     s32 valid = 1;
 
     if (far_clip <= near_clip) {
@@ -56,9 +56,9 @@ void fn_12_3670(SFXZObject *object, f32 near_clip, f32 far_clip) {
     object->near_clip = near_clip;
     object->far_clip = far_clip;
 }
-/* fzgx:end fn_12_3670 */
+/* fzgx:end SFXZ_SetClipRange */
 
-/* fzgx:begin fn_12_3710 */
+/* fzgx:begin SFXZ_MakeZ32Table */
 static void sfxz_MakeZ32Tbl(SFXZObject *object, u32 near_z, u32 far_z, u32 *table) {
     u32 *z_table;
     f64 near_clip;
@@ -70,7 +70,7 @@ static void sfxz_MakeZ32Tbl(SFXZObject *object, u32 near_z, u32 far_z, u32 *tabl
 
     z_table = table + 0x100;
     if (SFX_GetCcirFx() == 1) {
-        fn_12_3DB8(object, near_z, far_z, z_table);
+        SFXZ_MakeOrgZ32Table(object, near_z, far_z, z_table);
     } else {
         sfxzmv_MakeOrgZ32TblByDirect(object, near_z, far_z, z_table);
     }
@@ -107,7 +107,7 @@ static inline unsigned char *sfxz_SearchTag(SFXZObject *object, const char *tag)
     return found.data;
 }
 
-void fn_12_3710(SFXZObject *object, s32 index, u32 *table) {
+void SFXZ_MakeZ32Table(SFXZObject *object, s32 index, u32 *table) {
     u32 z_max;
     u32 z_min;
     u32 first;
@@ -135,9 +135,9 @@ void fn_12_3710(SFXZObject *object, s32 index, u32 *table) {
     }
     sfxz_MakeZ32Tbl(object, near_z, far_z, table);
 }
-/* fzgx:end fn_12_3710 */
+/* fzgx:end SFXZ_MakeZ32Table */
 
-/* fzgx:begin fn_12_3A64 */
+/* fzgx:begin SFXZ_MakeZ16Table */
 static void sfxz_MakeZ16Tbl(SFXZObject *object, u32 near_z, u32 far_z, u16 *table) {
     u32 *z_table;
     f64 near_clip;
@@ -149,7 +149,7 @@ static void sfxz_MakeZ16Tbl(SFXZObject *object, u32 near_z, u32 far_z, u16 *tabl
 
     z_table = (u32 *)(table + 0x100);
     if (SFX_GetCcirFx() == 1) {
-        fn_12_3DB8(object, near_z, far_z, z_table);
+        SFXZ_MakeOrgZ32Table(object, near_z, far_z, z_table);
     } else {
         sfxzmv_MakeOrgZ32TblByDirect(object, near_z, far_z, z_table);
     }
@@ -172,7 +172,7 @@ static void sfxz_MakeZ16Tbl(SFXZObject *object, u32 near_z, u32 far_z, u16 *tabl
     }
 }
 
-void fn_12_3A64(SFXZObject *object, s32 index, u16 *table) {
+void SFXZ_MakeZ16Table(SFXZObject *object, s32 index, u16 *table) {
     u32 z_max;
     u32 z_min;
     u32 first;
@@ -200,10 +200,10 @@ void fn_12_3A64(SFXZObject *object, s32 index, u16 *table) {
     }
     sfxz_MakeZ16Tbl(object, near_z, far_z, table);
 }
-/* fzgx:end fn_12_3A64 */
+/* fzgx:end SFXZ_MakeZ16Table */
 
-/* fzgx:begin fn_12_3DB8 */
-void fn_12_3DB8(SFXZObject *object, u32 near_z, u32 far_z, u32 *table) {
+/* fzgx:begin SFXZ_MakeOrgZ32Table */
+void SFXZ_MakeOrgZ32Table(SFXZObject *object, u32 near_z, u32 far_z, u32 *table) {
     s32 i, j, k, l, m, n, o, p;
     u8 *ccir_table;
     u32 *z_table;
@@ -250,7 +250,7 @@ void fn_12_3DB8(SFXZObject *object, u32 near_z, u32 far_z, u32 *table) {
         table[p] = z_table[ccir_table[p]];
     }
 }
-/* fzgx:end fn_12_3DB8 */
+/* fzgx:end SFXZ_MakeOrgZ32Table */
 
 /* fzgx:begin sfxzmv_MakeOrgZ32TblByDirect */
 void sfxzmv_MakeOrgZ32TblByDirect(SFXZObject *object, u32 near_z, u32 far_z, u32 *table) {
@@ -285,8 +285,8 @@ void sfxzmv_MakeOrgZ32TblByDirect(SFXZObject *object, u32 near_z, u32 far_z, u32
 }
 /* fzgx:end sfxzmv_MakeOrgZ32TblByDirect */
 
-/* fzgx:begin fn_12_47C8 */
-void fn_12_47C8(SFXZObject *object, u8 *data, s32 size) {
+/* fzgx:begin SFXZ_ParseTagInfo */
+void SFXZ_ParseTagInfo(SFXZObject *object, u8 *data, s32 size) {
     SJCK result;
     SJCK source;
 
@@ -313,18 +313,18 @@ void fn_12_47C8(SFXZObject *object, u8 *data, s32 size) {
     object->frame_data = result.data;
     object->frame_size = result.len;
 }
-/* fzgx:end fn_12_47C8 */
+/* fzgx:end SFXZ_ParseTagInfo */
 
-/* fzgx:begin fn_12_48A0 */
-void fn_12_48A0(SFXZObject *object) {
+/* fzgx:begin SFXZ_Destroy */
+void SFXZ_Destroy(SFXZObject *object) {
     if (object != 0) {
         object->active = 0;
         lbl_12_bss_568.active_count--;
     }
 }
-/* fzgx:end fn_12_48A0 */
+/* fzgx:end SFXZ_Destroy */
 
-/* fzgx:begin fn_12_48C4 */
+/* fzgx:begin SFXZ_Create */
 static inline SFXZObject *sfxz_FindFreeObject(void) {
     SFXZObject *object = lbl_12_bss_568.objects;
     s32 remaining = lbl_12_bss_568.capacity;
@@ -339,7 +339,7 @@ static inline SFXZObject *sfxz_FindFreeObject(void) {
     return 0;
 }
 
-SFXZObject *fn_12_48C4(void) {
+SFXZObject *SFXZ_Create(void) {
     SFXZObject *object = sfxz_FindFreeObject();
 
     if (object != 0) {
@@ -350,17 +350,17 @@ SFXZObject *fn_12_48C4(void) {
     }
     return object;
 }
-/* fzgx:end fn_12_48C4 */
+/* fzgx:end SFXZ_Create */
 
-/* fzgx:begin fn_12_4934 */
-void fn_12_4934(void) {
+/* fzgx:begin SFXZ_StubA */
+void SFXZ_StubA(void) {
 }
-/* fzgx:end fn_12_4934 */
+/* fzgx:end SFXZ_StubA */
 
-/* fzgx:begin fn_12_4938 */
-void fn_12_4938(void) {
+/* fzgx:begin SFXZ_StubB */
+void SFXZ_StubB(void) {
     memset(&lbl_12_bss_568, 0, sizeof(lbl_12_bss_568));
     lbl_12_bss_568.capacity = 8;
     lbl_12_bss_568.use_direct_conversion = 0;
 }
-/* fzgx:end fn_12_4938 */
+/* fzgx:end SFXZ_StubB */

@@ -29,8 +29,8 @@ typedef struct CFTArgb8888Output {
     s32 height;
     s32 stride;
 } CFTArgb8888Output;
-extern void fn_12_3E688(CFTConvTable luma, CFTConvTable chroma_u, CFTConvTable chroma_v);
-extern void fn_12_3E500(CFTMtx3D matrix, CFTMtx3D inverse);
+extern void CFT_BuildColorAdjTables(CFTConvTable luma, CFTConvTable chroma_u, CFTConvTable chroma_v);
+extern void CFT_InvertMtx3D(CFTMtx3D matrix, CFTMtx3D inverse);
 CFTMtx3D lbl_12_data_EA0 = {
     { 0.30078125f, 0.5859375f, 0.11328125f },
     { -0.171875f, -0.33984375f, 0.51171875f },
@@ -41,7 +41,7 @@ CFTMtx3D lbl_12_data_EC4 = {
     { -0.148000002f, -0.291000009f, 0.43900001f },
     { 0.43900001f, -0.368000001f, -0.0710000023f }
 };
-extern void fn_12_3E394(CFTMtx3D left, CFTMtx3D right, CFTMtx3D product);
+extern void CFT_Mat3Mul(CFTMtx3D left, CFTMtx3D right, CFTMtx3D product);
 void CFT_MakeArgb8888ColAdjTbl(void *table);
 void CFT_MakeYcc422ColAdjTbl(void *table);
 void mwPlyCalcYccPlane(void *buffer, int width, int height, MwsYccPlane *output);
@@ -56,7 +56,7 @@ extern float *cft_ptr_cr_rgb;
 extern CFTMtx3D cft_yuv_rgb_coeff;
 extern CFTMtx3D cft_basic_ccir601;
 extern void fn_12_3E09C(const void *, void *, s32, s32);
-void fn_12_339B4(void *buffer, int width, int height, MwsYccPlane *output);
+void mwPlyCalcYccPlaneFromBuf(void *buffer, int width, int height, MwsYccPlane *output);
 
 /* The functions are in reverse order because the unit is built with -inline auto,deferred, which emits them from the
  * last one to the first and lays .bss out the same way. With the objects in this order that gives retail's layout, as
@@ -119,7 +119,7 @@ void fn_12_3E09C(const void *source, void *destination, s32 width, s32 height) {
     u16 *cb_next;
     u16 chroma_u;
     u16 chroma_v;
-    fn_12_339B4((void *)source, width, height, &planes);
+    mwPlyCalcYccPlaneFromBuf((void *)source, width, height, &planes);
     blocks_across = width / 4;
     y0 = planes.y;
     chroma_base = planes.cb;
@@ -464,10 +464,10 @@ void fn_12_3D968(void* table)
     u32 converted;
     s32 index;
 
-    fn_12_3E688(cft_conv_y_itbl, cft_conv_u_itbl,
+    CFT_BuildColorAdjTables(cft_conv_y_itbl, cft_conv_u_itbl,
                                cft_conv_v_itbl);
-    fn_12_3E500(cft_rgb_yuv_coeff, cft_yuv_rgb_coeff);
-    fn_12_3E394(cft_rgb_yuv_ccir601, cft_yuv_rgb_coeff,
+    CFT_InvertMtx3D(cft_rgb_yuv_coeff, cft_yuv_rgb_coeff);
+    CFT_Mat3Mul(cft_rgb_yuv_ccir601, cft_yuv_rgb_coeff,
                   cft_basic_ccir601);
     y_coefficient = cft_basic_ccir601[0][0];
     u_coefficient = cft_basic_ccir601[1][1];
@@ -503,9 +503,9 @@ void fn_12_3D740(void* buffer)
     cft_ptr_y__rgb = (float*)buffer;
     cft_ptr_cb_rgb = (float*)((u8*)buffer + 0x1000);
     cft_ptr_cr_rgb = (float*)((u8*)buffer + 0x2000);
-    fn_12_3E688(cft_conv_y_itbl, cft_conv_u_itbl,
+    CFT_BuildColorAdjTables(cft_conv_y_itbl, cft_conv_u_itbl,
                                cft_conv_v_itbl);
-    fn_12_3E500(cft_rgb_yuv_coeff, cft_yuv_rgb_coeff);
+    CFT_InvertMtx3D(cft_rgb_yuv_coeff, cft_yuv_rgb_coeff);
     for (index = 0; index < 256; index++) {
         cft_ptr_y__rgb[(index << 2) + 1] = cft_yuv_rgb_coeff[0][0] * (float)cft_conv_y_itbl[index];
         cft_ptr_y__rgb[(index << 2) + 2] = cft_yuv_rgb_coeff[1][0] * (float)cft_conv_y_itbl[index];

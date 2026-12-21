@@ -30,9 +30,9 @@ extern void fn_1_520A0(void);
 extern void fn_1_520CC(void);
 extern char *strchr(const char *, int);
 extern char *strrchr(const char *, int);
-extern void fn_1_A93C4(u32 arg0);
+extern void debug_print_number(u32 arg0);
 
-/* .data 0x35990..0x359D8 (string literals from fn_1_A948C follow at 0x359A0..0x359D8) */
+/* .data 0x35990..0x359D8 (string literals from debug_print_puts follow at 0x359A0..0x359D8) */
 u32 lbl_1_data_35990[3] = { 3, 3, 0 };
 s32 lbl_1_data_3599C = 1;
 
@@ -45,7 +45,7 @@ s32 print_all_str_warned;
 s32 print_ps_comm_warned;
 s32 print_bss_pad[3];
 
-void fn_1_A8FA0(void) {
+void debug_print_flush_buffer(void) {
     s32 dup[0x100];
     s32 i;
     s32 n;
@@ -105,7 +105,7 @@ void fn_1_A8FA0(void) {
     lbl_1_bss_71658 = n;
 }
 
-void fn_1_A9250(int arg) {
+void debug_print_set_color(int arg) {
     int i;
 
     fn_1_49410();
@@ -125,7 +125,7 @@ void fn_1_A9250(int arg) {
                     (lbl_1_bss_70658[i].unk_4 + lbl_1_bss_70658[i].unk_8),
                     lbl_1_bss_70658[i].unk_6);
             }
-            fn_1_A93C4(lbl_1_bss_70658[i].unk_1);
+            debug_print_number(lbl_1_bss_70658[i].unk_1);
             fn_1_4A0D8( (const char *)(const u8 *)((lbl_1_bss_70658[i].name)));
         }
     }
@@ -134,7 +134,7 @@ void fn_1_A9250(int arg) {
     fn_1_520CC();
 }
 
-void fn_1_A93C4(u32 arg0) {
+void debug_print_number(u32 arg0) {
     u32 v0;
     u32 v1;
     u32 v2;
@@ -151,12 +151,12 @@ void fn_1_A93C4(u32 arg0) {
 }
 
 // Stores the current value in the driver's status byte.
-void fn_1_A9420(u8 value) {
+void debug_print_set_flag_0(u8 value) {
     lbl_1_bss_6F648.unk_0 = value;
 }
 
 // Stores the value in the driver's secondary byte-sized state field.
-void fn_1_A942C(u8 value) {
+void debug_print_set_flag_1(u8 value) {
     lbl_1_bss_6F648.unk_1 = value;
 }
 
@@ -169,7 +169,7 @@ struct fn_1_A943C_lbl_1_bss_6F648 {
     u16 unk_8;
 };
 
-void fn_1_A943C(u32 arg0, u32 arg1) {
+void debug_print_set_pos_raw(u32 arg0, u32 arg1) {
     u8 v0;
     v0 = (*((struct fn_1_A943C_lbl_1_bss_6F648 *)&lbl_1_bss_6F648)).unk_2;
     (*((struct fn_1_A943C_lbl_1_bss_6F648 *)&lbl_1_bss_6F648)).unk_4 = arg0;
@@ -179,7 +179,7 @@ void fn_1_A943C(u32 arg0, u32 arg1) {
 }
 
 // Set the two values and mark the shared state as ready.
-void fn_1_A9464(u16 arg0, u16 arg1) {
+void debug_print_set_pos(u16 arg0, u16 arg1) {
     u8 flags;
 
     flags = lbl_1_bss_6F648.unk_2;
@@ -190,7 +190,7 @@ void fn_1_A9464(u16 arg0, u16 arg1) {
 }
 
 
-int fn_1_A948C(const char *str) {
+int debug_print_puts(const char *str) {
     size_t len = strlen(str);
     char *dst = lbl_1_bss_6F648.name;
     char *end = dst + len + 1;
@@ -244,17 +244,17 @@ int fn_1_A948C(const char *str) {
 }
 
 
-void fn_1_A96BC(void) {
+void debug_print_init(void) {
     lbl_1_bss_71658 = 0;
     lbl_1_bss_6F648.name = print_str_buf;
 }
 
-void fn_1_A96DC(void) {
+void debug_print_enable(void) {
     lbl_1_data_3599C = 1;
 }
 
 // Clear the driver's first state field.
-void fn_1_A96EC(void) {
+void debug_print_disable(void) {
     lbl_1_data_3599C = 0;
 }
 

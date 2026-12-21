@@ -140,10 +140,10 @@ typedef struct Fn127A0Object {
     void *value;
 } Fn127A0Object;
 
-extern void fn_12_365C(void *value);
+extern void SFXZ_GetClipRange(void *value);
 
 void fn_12_7A0(Fn127A0Object *self) {
-    fn_12_365C(self->value);
+    SFXZ_GetClipRange(self->value);
 }
 
 /* --- rel/movie_module/fn_12_7C4.c --- */
@@ -153,10 +153,10 @@ typedef struct MovieModule_u3 {
     void *value;
 } MovieModule_u3;
 
-extern void fn_12_3670(void *value);
+extern void SFXZ_SetClipRange(void *value);
 
 void fn_12_7C4(MovieModule_u3 *self) {
-    fn_12_3670(self->value);
+    SFXZ_SetClipRange(self->value);
 }
 
 /* --- rel/movie_module/fn_12_7E8.c --- */
@@ -204,7 +204,7 @@ typedef struct Sig_SJ_SearchTag_SJCK {
 } Sig_SJ_SearchTag_SJCK;
 
 extern unsigned char *SJ_SearchTag(const Sig_SJ_SearchTag_SJCK *needle, const char *name, const char *tag, Sig_SJ_SearchTag_SJCK *out);
-extern void fn_12_47C8(void *value, u32 arg1, u32 arg2);
+extern void SFXZ_ParseTagInfo(void *value, u32 arg1, u32 arg2);
 
 void fn_12_818(MovieModule_u4 *self, u32 arg1, u32 arg2) {
     void *value = self->value;
@@ -216,9 +216,9 @@ void fn_12_818(MovieModule_u4 *self, u32 arg1, u32 arg2) {
     tag.data = (unsigned char *)arg1;
     tag.len = arg2;
     if (SJ_SearchTag(&tag, lbl_12_rodata_50, lbl_12_rodata_58, &out) == 0) {
-        fn_12_47C8(value, 0, 0);
+        SFXZ_ParseTagInfo(value, 0, 0);
     } else {
-        fn_12_47C8(value, (u32)out.data, (u32)out.len);
+        SFXZ_ParseTagInfo(value, (u32)out.data, (u32)out.len);
     }
     self->state = 1;
 }

@@ -79,7 +79,7 @@ int SFSET_GetCond(SfdHandle *handle, int condition) {
 }
 
 /* SFD_GetHdrInf */
-int fn_12_2D664(SfdHandle *handle, SfdPlaybackSettings *output) {
+int SFD_GetPlaybackSettings(SfdHandle *handle, SfdPlaybackSettings *output) {
     if (sflib_CheckHandle(handle) != 0) {
         return sflib_RecordError(0, 0xFF000114);
     }
@@ -111,7 +111,7 @@ int SFD_GetTrHn(SfdHandle *handle, int transport, void **output) {
 }
 
 /* Takes the raw bytes of the Sofdec header. */
-int fn_12_2D470(SfdHandle *handle, u8 **data, int *size) {
+int SFD_GetRawHeader(SfdHandle *handle, u8 **data, int *size) {
     if (sflib_CheckHandle(handle) != 0) {
         return sflib_RecordError(0, 0xFF00011C);
     }
