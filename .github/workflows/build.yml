@@ -16,6 +16,20 @@ jobs:
     - name: fzgx lint
       run: uv run tools/fzgx.py lint
 
+  host-c11:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+    - name: Check host C11 syntax (GFZE01)
+      run: |
+        python3 configure.py --version GFZE01
+        # The boot texture only needs an array initializer for syntax checking.
+        mkdir -p "$RUNNER_TEMP/assets"
+        echo 0 > "$RUNNER_TEMP/assets/lbl_80095EC0.inc"
+        find src -type f -name '*.c' -exec gcc -std=c11 -fsyntax-only \
+          -DBUILD_VERSION=0 -DVERSION_GFZE01 -Iinclude -Ibuild/GFZE01/include -I"$RUNNER_TEMP" {} +
+
   build:
     # The build image holds game files: never run it for pull requests from other repositories.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository

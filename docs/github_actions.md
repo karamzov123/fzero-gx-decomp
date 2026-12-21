@@ -1,7 +1,13 @@
 # GitHub Actions and decomp.dev
 
-The public repository never contains game files, so CI builds inside a **private**
-container image that does. This follows dtk-template's pattern exactly.
+`lint` and `host-c11` run on every push and pull request, including fork PRs, without
+game files. `host-c11` checks each C file under `src/` independently with 64-bit Linux
+GCC in C11 mode. To reproduce it, set `RUNNER_TEMP` to an empty temporary directory
+and run the `host-c11` commands in [build.yml](../.github/workflows/build.yml).
+`configure.py` generates the GFZE01 SDK addresses; a zero initializer stands in for
+the disc-only boot texture outside the retail build tree.
+
+Only the retail builds need the **private** container image with game files.
 
 ## 1. The private build repository (`rayanht/fzgx-build`)
 
