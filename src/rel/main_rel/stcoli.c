@@ -762,9 +762,9 @@ void stcoli_preload(char *arg0, int arg1) {
     }
 }
 
-u32 stcoli_get_unk14(void) {
+void *stcoli_get_unk14(void) {
     if (lbl_1_bss_3BE0 != 0) {
-        return (u32)lbl_1_bss_3BE0->unk_14;
+        return lbl_1_bss_3BE0->unk_14;
     }
     return 0;
 }

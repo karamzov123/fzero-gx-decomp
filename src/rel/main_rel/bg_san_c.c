@@ -22,7 +22,7 @@ extern void fn_1_1067A8(void *arg0, f32 arg1, f32 arg2);
 extern void *ord_tbl_alloc_node(s32);
 extern void ord_tbl_insert_node(void *, void *);
 extern void fn_1_DB53C(void *, f32);
-extern u32 fn_1_105AB8(u32, u32);
+extern void fn_1_105AB8(u8 *base, s32 value);
 
 // fn_1_DAD68: empty in retail (single blr).
 void fn_1_DAD68(void) {
@@ -42,28 +42,20 @@ void fn_1_DAD6C(void) {
 
 extern void fn_1_627C();
 
-struct fn_1_DADA8_lbl_1_data_2A7E0 {
-    u8 pad_0[0x3C];
-    u32 unk_3C;
-};
-
 void fn_1_DADA8(void) {
-    u32 v0;
-    s32 v1;
-    u32 t0;
-    v0 = (*(struct fn_1_DADA8_lbl_1_data_2A7E0 *)&lbl_1_data_2A7E0).unk_3C;
-    t0 = fn_1_58C4();
-    v1 = 0;
-    while (v1 < (s32)t0) {
-    fn_1_5948(v1);
-    fn_1_105AB8(((v0 + 0x10000) + 17056), v1);
-    fn_1_627C(v1);
-    v1++;
+    u8 *object = (u8 *)lbl_1_data_2A7E0.unk_3C;
+    s32 index;
+    s32 count = fn_1_58C4();
+
+    for (index = 0; index < count; index++) {
+        fn_1_5948(index);
+        fn_1_105AB8(object + 0x142A0, index);
+        fn_1_627C(index);
     }
 }
 
 
-extern void fn_1_106084(void *target, s32 index, f32 x, f32 y, f32 z);
+extern void fn_1_106084(u8 *target, s32 index, f32 x, f32 y, f32 z);
 extern void fn_1_627C();
 extern void fn_1_DB138();
 
@@ -81,7 +73,7 @@ void fn_1_DAE24(void) {
         fn_1_5948(index);
         if (fn_1_7B054() == 42) {
             if (fn_1_3F0C8() != 39) {
-                fn_1_106084((void *)(object + 0x142a0), index,
+                fn_1_106084(object + 0x142a0, index,
                     0.0f, *value, 30.0f);
             }
         }

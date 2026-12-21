@@ -74,8 +74,8 @@ extern void fn_1_103090(void *ptr);
 extern void fn_1_1030A4(void *ptr);
 extern void fn_1_1030D4(void *ptr, void *arg);
 extern void fn_1_103264(void *ptr, void *arg);
-extern void fn_1_105AB8(void *base, s32 index);
-extern void fn_1_106084(u32, int, f32, f32, f32);
+extern void fn_1_105AB8(u8 *base, s32 index);
+extern void fn_1_106084(u8 *base, s32 index, f32 t, f32 num, f32 den);
 extern void fn_1_1067A8(void *obj, f32 value, f32 limit);
 extern void bg_lig_spawn_line_particle(void *obj, u32 *arg1, s16 arg2);
 
@@ -87,9 +87,9 @@ s32 fn_1_D3E90(void);
 void fn_1_D4174(void *base, void *arg);
 void fn_1_D47D8(void *state, s32 index);
 void fn_1_D4360(void *state);
-void fn_1_D4964(u32 arg0);
+void fn_1_D4964(u8 *base);
 void fn_1_D5958(void *state);
-void fn_1_D42A8(u32, int);
+void fn_1_D42A8(f32 *distances, int index);
 void fn_1_D4FFC(u8 *base, u32 index);
 void fn_1_D47F0(void *base, u32 index);
 struct fn_1_D59A8_obj;
@@ -204,7 +204,7 @@ void *fn_1_D38C4(void *name) {
     u32 size2;
     u32 size;
     void *data2;
-    void *aligned;
+    s32 *aligned;
     void *data;
     struct AvTextureList *result;
 
@@ -219,7 +219,7 @@ void *fn_1_D38C4(void *name) {
     size2 = (PPC_LWBRX(lbl_1_bss_3BC0, 4) + 0x1f) & ~0x1f;
 
     data = fn_1_45D0(__OSCurrHeap, ((size2 + 0x1f) & ~0x1f) + 0x20, "mdlload.c", 0x1d6);
-    aligned = (void *)(((u32)data + 0x3f) & ~0x1f);
+    aligned = (s32 *)(((uintptr_t)data + 0x3f) & ~(uintptr_t)0x1f);
     if (aligned == 0) {
         return 0;
     }
@@ -245,9 +245,9 @@ void *fn_1_D38C4(void *name) {
 
 void *fn_1_D3A4C(void *name) {
     u8 buffer[96];
-    u32 result;
+    s32 *aligned;
     u32 size;
-    u32 ptr;
+    struct AvTextureList *list;
     u32 value0;
     u32 value1;
 
@@ -261,20 +261,20 @@ void *fn_1_D3A4C(void *name) {
     value0 = PPC_LWBRX(lbl_1_bss_3BC0, 0);
     value1 = PPC_LWBRX(lbl_1_bss_3BC0, 4);
     size = (value1 + 31) & ~31;
-    ptr = (u32)fn_1_45D0(__OSCurrHeap, (((size + 31) & ~31) + 32), "mdlload.c", 470);
-    result = (ptr + 63) & ~31;
-    if (result == 0) {
+    list = fn_1_45D0(__OSCurrHeap, (((size + 31) & ~31) + 32), "mdlload.c", 470);
+    aligned = (s32 *)(((uintptr_t)list + 63) & ~(uintptr_t)31);
+    if (aligned == NULL) {
         return 0;
     }
     if (fn_1_45850(buffer) == 0) {
         return 0;
     }
 
-    som_decode_file_async(name, (void *)result);
-    DCFlushRange((void *)result, size);
-    ptr = (u32)fn_80071678((void *)result, (void *)ptr);
-    ((struct AvTextureList *)ptr)->flags = 0;
-    return (void *)ptr;
+    som_decode_file_async(name, aligned);
+    DCFlushRange(aligned, size);
+    list = fn_80071678(aligned, list);
+    list->flags = 0;
+    return list;
 }
 
 void *fn_1_D3B6C(AvModelArchive *model) {
@@ -324,39 +324,39 @@ void fn_1_D3C58(void) {
     count = fn_1_58C4();
     for (index = 0; index < count; index++) {
         fn_1_5948(index);
-        fn_1_105AB8(&state->unk_20, index);
+        fn_1_105AB8((u8 *)&state->unk_20, index);
         fn_1_D47D8(state, index);
         fn_1_627C(index);
     }
     fn_1_D5958(state);
     fn_1_D4360(state);
-    fn_1_D4964((u32)state);
+    fn_1_D4964((u8 *)state);
 }
 
 void fn_1_D3CF4(void) {
     int count;
     int i;
-    u32 obj;
+    u8 *obj;
     void *t1;
 
-    obj = (u32)lbl_1_data_2A7E0.unk_3C;
+    obj = (u8 *)lbl_1_data_2A7E0.unk_3C;
     fn_1_9AD54();
     t1 = fn_1_9D260();
     count = fn_1_58C4();
     for (i = 0; i < count; i++) {
         fn_1_5948(i);
-        fn_1_D42A8(obj, i);
+        fn_1_D42A8((f32 *)obj, i);
         if (fn_1_D3E90() == 0) {
             fn_1_106084(obj + 0x20, i, *(f32 *)(obj + 0xC040), ((f32 *)obj)[i], 30.0f);
         }
-        fn_1_D4FFC((u8 *)obj, i);
-        fn_1_D47F0((void *)obj, i);
+        fn_1_D4FFC(obj, i);
+        fn_1_D47F0(obj, i);
         fn_1_627C(i);
     }
-    fn_1_D59A8((void *)obj);
-    fn_1_D4370((void *)obj);
+    fn_1_D59A8((struct fn_1_D59A8_obj *)obj);
+    fn_1_D4370(obj);
     fn_1_D41D8();
-    fn_1_D3FDC((void *)obj, t1);
+    fn_1_D3FDC(obj, t1);
 }
 
 void fn_1_D3DDC(void) {
@@ -539,12 +539,12 @@ void fn_1_D41D8(void) {
     }
 }
 
-void fn_1_D42A8(u32 arg0, int arg1) {
+void fn_1_D42A8(f32 *distances, int index) {
     Vec3 a;
     Vec3 b;
-    fn_1_681C(arg1, &a);
-    fn_1_6898(arg1, &b);
-    ((f32 *)arg0)[arg1] = mathutil_vec_distance_sq(&a, &b) < 30.0f ? mathutil_vec_distance_sq(&a, &b) : 30.0f;
+    fn_1_681C(index, &a);
+    fn_1_6898(index, &b);
+    distances[index] = mathutil_vec_distance_sq(&a, &b) < 30.0f ? mathutil_vec_distance_sq(&a, &b) : 30.0f;
 }
 
 struct D4370State {
@@ -711,8 +711,8 @@ void fn_1_D47F0(void *base, u32 index) {
     }
 }
 
-void fn_1_D4964(u32 arg0) {
-    u8 *v0 = (u8 *)(arg0 + 0xC140);
+void fn_1_D4964(u8 *base) {
+    u8 *v0 = base + 0xC140;
     s32 loc_C8[16] = {0, 0, 14, 14, 0, 0, 14, 14, 12, 12, 9, 9, 12, 12, 9, 9};
     s32 loc_88[16] = {0, 0, -180, -180, 0, 0, -180, -180, -30, -30, 0, 0, -30, -30, 0, 0};
     s32 loc_48[16] = {0, 0, 20, -20, 0, 0, 20, -20, 10, -10, -10, 10, 10, -10, -10, 10};

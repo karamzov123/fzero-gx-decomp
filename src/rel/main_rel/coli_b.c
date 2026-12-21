@@ -2298,7 +2298,7 @@ void adjust_model_tree_ptrs(Fn1_13A28 *arg0, s32 arg1);
 void stcoli_load(s32 course, s32 initModels);
 void stcoli_unload(void);
 void stcoli_preload(char *arg0, int arg1);
-u32 stcoli_get_unk14(void);
+void *stcoli_get_unk14(void);
 void stcoli_patch_course_models(s32 index);
 ColiState *fn_1_14F04(void);
 s32 fn_1_14F18(Vec3 *pos, void *arg1, Vec3 *dir, f32 *outT, fn_1_14F18_Poly *poly, s32 count, u32 flags, f32 radius);
