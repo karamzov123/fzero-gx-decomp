@@ -139,18 +139,27 @@ void TRKExceptionHandler(void);
  * the interrupt/exception entry points, TRKSwapAndGo and the trap stubs are CodeWarrior asm
  * functions in the original (mfmsr/mtmsr, SPRG and SRR access, rfi, tw traps, no compiler
  * frames); the target support routines are C. */
+#ifdef __MWERKS__
 asm u32 __TRK_get_MSR(void) {
     nofralloc
     mfmsr r3
     blr
 }
+#else
+u32 __TRK_get_MSR(void) {  return 0; }
+#endif
 
+#ifdef __MWERKS__
 asm void __TRK_set_MSR(register u32 msr) {
     nofralloc
     mtmsr r3
     blr
 }
+#else
+void __TRK_set_MSR(u32 msr) { (void)msr; }
+#endif
 
+#ifdef __MWERKS__
 asm void TRK_ppc_memcpy(register u32 dst, register u32 src, register u32 n, register u32 writeMsr, register u32 readMsr) {
     nofralloc
     mfmsr r8
@@ -171,7 +180,11 @@ L_8008B120:
     sync
     blr
 }
+#else
+void TRK_ppc_memcpy(u32 dst, u32 src, u32 n, u32 writeMsr, u32 readMsr) { (void)dst; (void)src; (void)n; (void)writeMsr; (void)readMsr; }
+#endif
 
+#ifdef __MWERKS__
 asm void TRKInterruptHandler(void) {
     nofralloc
     mtsrr0 r2
@@ -278,7 +291,11 @@ L_8008B1F4:
     lwz r2, 0x8(r2)
     b TRKPostInterruptEvent
 }
+#else
+void TRKInterruptHandler(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void TRKExceptionHandler(void) {
     nofralloc
     lis r2, gTRKExceptionStatus@h
@@ -323,7 +340,11 @@ L_8008B338:
     mfsprg r3, 2
     rfi
 }
+#else
+void TRKExceptionHandler(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void TRKSwapAndGo(void) {
     nofralloc
     lis r3, gTRKState@h
@@ -377,7 +398,11 @@ L_8008B3D8:
     lwz r2, 0x8(r2)
     rfi
 }
+#else
+void TRKSwapAndGo(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void TRKInterruptHandlerEnableInterrupts(void) {
     nofralloc
     lis r2, gTRKState@h
@@ -402,6 +427,9 @@ asm void TRKInterruptHandlerEnableInterrupts(void) {
     lwz r2, 0x8(r2)
     b TRKPostInterruptEvent
 }
+#else
+void TRKInterruptHandlerEnableInterrupts(void) {  }
+#endif
 
 DSError TRKTargetReadInstruction(void *data, u32 start);
 s32 TRKTargetAccessMemory(u32 arg0, u32 arg1, u32 *arg2, u32 arg3, s32 arg4);
@@ -410,6 +438,7 @@ DSError TRKValidMemory32(const void *addr, size_t length, ValidMemoryOptions rea
 #if VERSION != VERSION_USA
 /* FPSCR through f31, which stays saved as a double and as a paired single. Both are asm
  * functions in MetroTRK's targimpl.c (zeldaret/tp, CC0, dcb97bed); the USA library lacks them. */
+#ifdef __MWERKS__
 asm void ReadFPSCR(register f64 *value) {
     nofralloc
     stwu r1, -0x40(r1)
@@ -422,7 +451,11 @@ asm void ReadFPSCR(register f64 *value) {
     addi r1, r1, 0x40
     blr
 }
+#else
+void ReadFPSCR(f64 *value) { (void)value; }
+#endif
 
+#ifdef __MWERKS__
 asm void WriteFPSCR(register f64 *value) {
     nofralloc
     stwu r1, -0x40(r1)
@@ -435,6 +468,9 @@ asm void WriteFPSCR(register f64 *value) {
     addi r1, r1, 0x40
     blr
 }
+#else
+void WriteFPSCR(f64 *value) { (void)value; }
+#endif
 #endif
 
 #if VERSION == VERSION_PAL

@@ -1,4 +1,5 @@
 #include <dolphin/os.h>
+#include "ppc_intrinsics.h"
 #include <dolphin/base/PPCArch.h>
 #include <dolphin/os/OSContext.h>
 #include <dolphin/os/OSError.h>
@@ -17,6 +18,7 @@ OSErrorHandler OSSetErrorHandler(OSError code, OSErrorHandler handler);
 #define LC_LINES 512
 #define CACHE_LINES 1024
 
+#ifdef __MWERKS__
 asm void DCEnable(void) {
     nofralloc
     sync
@@ -25,7 +27,11 @@ asm void DCEnable(void) {
     mtspr HID0, r3
     blr
 }
+#else
+void DCEnable(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void DCInvalidateRange(register void *addr, register u32 nBytes) {
     nofralloc
     cmplwi nBytes, 0
@@ -41,7 +47,11 @@ asm void DCInvalidateRange(register void *addr, register u32 nBytes) {
     bdnz @1
     blr
 }
+#else
+void DCInvalidateRange(void *addr, u32 nBytes) { (void)addr; (void)nBytes; }
+#endif
 
+#ifdef __MWERKS__
 asm void DCFlushRange(register void *addr, register u32 nBytes) {
     nofralloc
     cmplwi nBytes, 0
@@ -58,7 +68,11 @@ asm void DCFlushRange(register void *addr, register u32 nBytes) {
     sc
     blr
 }
+#else
+void DCFlushRange(void *addr, u32 nBytes) { (void)addr; (void)nBytes; }
+#endif
 
+#ifdef __MWERKS__
 asm void DCStoreRange(register void *addr, register u32 nBytes) {
     nofralloc
     cmplwi nBytes, 0
@@ -75,7 +89,11 @@ asm void DCStoreRange(register void *addr, register u32 nBytes) {
     sc
     blr
 }
+#else
+void DCStoreRange(void *addr, u32 nBytes) { (void)addr; (void)nBytes; }
+#endif
 
+#ifdef __MWERKS__
 asm void DCFlushRangeNoSync(register void *addr, register u32 nBytes) {
     nofralloc
     cmplwi nBytes, 0
@@ -91,7 +109,11 @@ asm void DCFlushRangeNoSync(register void *addr, register u32 nBytes) {
     bdnz @1
     blr
 }
+#else
+void DCFlushRangeNoSync(void *addr, u32 nBytes) { (void)addr; (void)nBytes; }
+#endif
 
+#ifdef __MWERKS__
 asm void ICInvalidateRange(register void *addr, register u32 nBytes) {
     nofralloc
     cmplwi nBytes, 0
@@ -109,7 +131,11 @@ asm void ICInvalidateRange(register void *addr, register u32 nBytes) {
     isync
     blr
 }
+#else
+void ICInvalidateRange(void *addr, u32 nBytes) { (void)addr; (void)nBytes; }
+#endif
 
+#ifdef __MWERKS__
 asm void ICFlashInvalidate(void) {
     nofralloc
     mfspr r3, HID0
@@ -117,7 +143,11 @@ asm void ICFlashInvalidate(void) {
     mtspr HID0, r3
     blr
 }
+#else
+void ICFlashInvalidate(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void ICEnable(void) {
     nofralloc
     isync
@@ -126,7 +156,11 @@ asm void ICEnable(void) {
     mtspr HID0, r3
     blr
 }
+#else
+void ICEnable(void) {  }
+#endif
 
+#ifdef __MWERKS__
 static asm void __LCEnable(void) {
     nofralloc
     mfmsr r5
@@ -183,6 +217,9 @@ _lockloop:
     nop
     blr
 }
+#else
+static void __LCEnable(void) {  }
+#endif
 
 void LCEnable(void) {
     BOOL enabled;
@@ -192,6 +229,7 @@ void LCEnable(void) {
     OSRestoreInterrupts(enabled);
 }
 
+#ifdef __MWERKS__
 asm void LCDisable(void) {
     nofralloc
     lis r3, LC_BASE_PREFIX
@@ -206,7 +244,11 @@ asm void LCDisable(void) {
     mtspr HID2, r4
     blr
 }
+#else
+void LCDisable(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void LCLoadBlocks(register void *destTag, register void *srcAddr, register u32 numBlocks) {
     nofralloc
     rlwinm r6, numBlocks, 30, 27, 31
@@ -219,7 +261,11 @@ asm void LCLoadBlocks(register void *destTag, register void *srcAddr, register u
     mtspr DMA_L, r6
     blr
 }
+#else
+void LCLoadBlocks(void *destTag, void *srcAddr, u32 numBlocks) { (void)destTag; (void)srcAddr; (void)numBlocks; }
+#endif
 
+#ifdef __MWERKS__
 asm void LCStoreBlocks(register void *destAddr, register void *srcTag, register u32 numBlocks) {
     nofralloc
     rlwinm r6, numBlocks, 30, 27, 31
@@ -232,7 +278,11 @@ asm void LCStoreBlocks(register void *destAddr, register void *srcTag, register 
     mtspr DMA_L, r6
     blr
 }
+#else
+void LCStoreBlocks(void *destAddr, void *srcTag, u32 numBlocks) { (void)destAddr; (void)srcTag; (void)numBlocks; }
+#endif
 
+#ifdef __MWERKS__
 asm void LCQueueWait(register u32 len) {
     nofralloc
 @1
@@ -242,11 +292,14 @@ asm void LCQueueWait(register u32 len) {
     bgt @1
     blr
 }
+#else
+void LCQueueWait(u32 len) { (void)len; }
+#endif
 
 static inline void L2Disable(void) {
-    __sync();
+    PPC_SYNC();
     PPCMtl2cr(PPCMfl2cr() & ~0x80000000);
-    __sync();
+    PPC_SYNC();
 }
 
 void L2GlobalInvalidate(void) {
@@ -290,9 +343,9 @@ void DMAErrorHandler(OSError error, OSContext *context, ...) {
 static inline void L2Init(void) {
     u32 oldMSR;
     oldMSR = PPCMfmsr();
-    __sync();
+    PPC_SYNC();
     PPCMtmsr((1 << (31 - 26)) | (1 << (31 - 27)));
-    __sync();
+    PPC_SYNC();
     L2Disable();
     L2GlobalInvalidate();
     PPCMtmsr(oldMSR);

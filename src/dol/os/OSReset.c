@@ -53,6 +53,7 @@ void OSRegisterResetFunction(OSResetFunctionInfo *func) {
  * HID0[ICFI] and syncs, waits on the time base, then writes the reset code to the processor
  * interface reset register and spins; the forward branches pull each stage into the
  * instruction cache before it runs. No compiler frame. */
+#ifdef __MWERKS__
 static asm void Reset(register s32 resetCode) {
     nofralloc
     b prefetch_wait
@@ -93,6 +94,9 @@ spin:
 start:
     b flush
 }
+#else
+static void Reset(s32 resetCode) { (void)resetCode; }
+#endif
 
 
 /* Keep the reset path's linker relocation rather than the absolute declaration in hw_regs.h. */

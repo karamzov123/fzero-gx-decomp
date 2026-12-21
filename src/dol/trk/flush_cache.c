@@ -3,6 +3,7 @@
 /* MetroTRK Os/dolphin/flush_cache.c. TRK_flush_cache is CodeWarrior asm in the original:
  * dcbst/dcbf/sync/icbi over the 8-byte-aligned range, then isync, with no compiler frame.
  * The loop is the same as the runtime's __flush_cache with an added dcbf. */
+#ifdef __MWERKS__
 asm void TRK_flush_cache(register void *address, register u32 size) {
     nofralloc
     lis r5, 0xffff
@@ -21,3 +22,6 @@ flush_line:
     isync
     blr
 }
+#else
+void TRK_flush_cache(void *address, u32 size) { (void)address; (void)size; }
+#endif

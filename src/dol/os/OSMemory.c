@@ -8,6 +8,7 @@
 #include <dolphin/os/OSError.h>
 #include "sdk_addresses.h"
 #include "dolphin/hw_regs.h"
+extern void __OSUnhandledException(u8 exception, OSContext *context, u32 dsisr, u32 dar);
 #include "types.h"
 
 u32 OSGetPhysicalMemSize(void) {
@@ -45,6 +46,7 @@ void MEMIntrruptHandler(__OSInterrupt interrupt, OSContext *context) {
 /* Dolphin SDK os/OSMemory.c: Config24MB, Config48MB and RealMode are CodeWarrior asm
  * functions in the original. They program the instruction and data BATs (mtspr IBAT/DBAT)
  * and leave real mode with rfi through SRR0/SRR1, with no compiler frame. */
+#ifdef __MWERKS__
 static asm void Config24MB(void) {
     nofralloc
     li r7, 0x0
@@ -80,7 +82,11 @@ static asm void Config24MB(void) {
     mtsrr0 r3
     rfi
 }
+#else
+static void Config24MB(void) {  }
+#endif
 
+#ifdef __MWERKS__
 static asm void Config48MB(void) {
     nofralloc
     li r7, 0x0
@@ -116,7 +122,11 @@ static asm void Config48MB(void) {
     mtsrr0 r3
     rfi
 }
+#else
+static void Config48MB(void) {  }
+#endif
 
+#ifdef __MWERKS__
 static asm void RealMode(register u32 addr) {
     nofralloc
     clrlwi addr, addr, 2
@@ -126,6 +136,9 @@ static asm void RealMode(register u32 addr) {
     mtsrr1 addr
     rfi
 }
+#else
+static void RealMode(u32 addr) { (void)addr; }
+#endif
 
 
 __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);

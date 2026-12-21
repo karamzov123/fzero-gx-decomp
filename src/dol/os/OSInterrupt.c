@@ -2,6 +2,10 @@
 #include <dolphin/os/OSContext.h>
 #include <dolphin/os/OSError.h>
 #include <dolphin/os/OSInterrupt.h>
+#include "ppc_intrinsics.h"
+extern void *__OSSetExceptionHandler(u8 exception, void *handler);
+extern void OSLoadContext(OSContext *context);
+extern void __OSReschedule(void);
 #include <dolphin/types.h>
 #include "dolphin/hw_regs.h"
 #include <dolphin/os/OSTime.h>
@@ -13,6 +17,7 @@
 void __RAS_OSDisableInterrupts_begin(void);
 void __RAS_OSDisableInterrupts_end(void);
 
+#ifdef __MWERKS__
 asm BOOL OSDisableInterrupts(void) {
     nofralloc
 entry __RAS_OSDisableInterrupts_begin
@@ -23,7 +28,11 @@ entry __RAS_OSDisableInterrupts_end
     rlwinm r3, r3, 17, 31, 31
     blr
 }
+#else
+BOOL OSDisableInterrupts(void) {  return 0; }
+#endif
 
+#ifdef __MWERKS__
 asm BOOL OSEnableInterrupts(void) {
     nofralloc
     mfmsr r3
@@ -32,7 +41,11 @@ asm BOOL OSEnableInterrupts(void) {
     rlwinm r3, r3, 17, 31, 31
     blr
 }
+#else
+BOOL OSEnableInterrupts(void) {  return 0; }
+#endif
 
+#ifdef __MWERKS__
 asm BOOL OSRestoreInterrupts(register BOOL level) {
     nofralloc
     cmpwi level, 0
@@ -47,6 +60,9 @@ restore:
     rlwinm r3, r4, 17, 31, 31
     blr
 }
+#else
+BOOL OSRestoreInterrupts(BOOL level) { (void)level; return 0; }
+#endif
 
 /* --- dol/__OSInterruptInit.c --- */
 void *memset(void *dest, int value, size_t n);
@@ -98,7 +114,7 @@ void __OSInterruptInit(void) {
 
 u32 SetInterruptMask(OSInterruptMask mask, OSInterruptMask current) {
     u32 reg;
-    switch (__cntlzw(mask)) {
+    switch (PPC_CNTLZW(mask)) {
     case 0:
     case 1:
     case 2:
@@ -282,7 +298,7 @@ OSInterruptMask __OSUnmaskInterrupts(OSInterruptMask global) {
 
 // Hardware or OS state can change asynchronously.
 
-__OSInterruptHandler GetInterruptHandlerInline(__OSInterrupt interrupt);
+static inline __OSInterruptHandler GetInterruptHandlerInline(__OSInterrupt interrupt);
 
 s32 OSDisableScheduler();
 
@@ -390,7 +406,7 @@ void __OSDispatchInterrupt(__OSException exception, OSContext *context) {
     if (unmasked) {
         for (prio = lbl_80123A60;; ++prio) {
             if (unmasked & *prio) {
-                interrupt = (__OSInterrupt)__cntlzw(unmasked & *prio);
+                interrupt = (__OSInterrupt)PPC_CNTLZW(unmasked & *prio);
                 break;
             }
         }
@@ -411,6 +427,7 @@ void __OSDispatchInterrupt(__OSException exception, OSContext *context) {
     OSLoadContext(context);
 }
 
+#ifdef __MWERKS__
 static asm void ExternalInterruptHandler(register __OSException exception, register OSContext *context) {
     nofralloc
     stw r0, 0x0(context)
@@ -434,3 +451,6 @@ static asm void ExternalInterruptHandler(register __OSException exception, regis
     stwu r1, -0x8(r1)
     b __OSDispatchInterrupt
 }
+#else
+static void ExternalInterruptHandler(__OSException exception, OSContext *context) { (void)exception; (void)context; }
+#endif

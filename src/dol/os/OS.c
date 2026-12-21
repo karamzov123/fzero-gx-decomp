@@ -1,4 +1,11 @@
 #include "version.h"
+#include "msl/string.h"
+#include "ppc_intrinsics.h"
+extern void __OSInterruptInit(void);
+extern void EXIInit(void);
+extern void SIInit(void);
+extern void __OSThreadInit(void);
+extern void EnableMetroTRKInterrupts(void);
 #include <dolphin/os.h>
 #include <dolphin/dvd.h>
 #include <dolphin/os/OSCache.h>
@@ -158,6 +165,7 @@ OSBootInfo *BootInfo_801A6748;
 
 /* Assembly in the original: the SDK's os.c writes __OSFPRInit as a CodeWarrior asm
  * function (MSR/HID2 access, paired-single and FPSCR initialisation, no compiler frame). */
+#ifdef __MWERKS__
 asm void __OSFPRInit(void) {
     nofralloc
     mfmsr r3
@@ -236,6 +244,9 @@ no_paired_singles:
     mtfsf 0xff, f0
     blr
 }
+#else
+void __OSFPRInit(void) {  }
+#endif
 
 u32 OSGetConsoleType() {
     if (BootInfo_801A6748 == ((void *)0) || BootInfo_801A6748->consoleType == 0) {
@@ -259,12 +270,12 @@ void ClearArena(void) {
     }
     if ((u32)OSGetArenaLo() < (u32)__OSSavedRegionStart) {
         if ((u32)OSGetArenaHi() <= (u32)__OSSavedRegionStart) {
-            memset((u32)OSGetArenaLo(), 0U, (u32)OSGetArenaHi() - (u32)OSGetArenaLo());
+            memset((void *)OSGetArenaLo(), 0U, (u32)OSGetArenaHi() - (u32)OSGetArenaLo());
             return;
         }
         memset(OSGetArenaLo(), 0U, (u32)__OSSavedRegionStart - (u32)OSGetArenaLo());
         if ((u32)OSGetArenaHi() > (u32)__OSSavedRegionEnd) {
-            memset((u32)__OSSavedRegionEnd, 0, (u32)OSGetArenaHi() - (u32)__OSSavedRegionEnd);
+            memset((void *)__OSSavedRegionEnd, 0, (u32)OSGetArenaHi() - (u32)__OSSavedRegionEnd);
         }
     }
 }
@@ -418,7 +429,7 @@ void OSExceptionInit(void) {
         DBPrintf("Installing OSDBIntegrator\n");
         memcpy(destAddr, (void *)__OSDBINTSTART, (u32)__OSDBINTEND - (u32)__OSDBINTSTART);
         DCFlushRangeNoSync(destAddr, (u32)__OSDBINTEND - (u32)__OSDBINTSTART);
-        __sync();
+        PPC_SYNC();
         ICInvalidateRange(destAddr, (u32)__OSDBINTEND - (u32)__OSDBINTSTART);
     }
     for (exception = 0; exception < (14 + 1); exception++) {
@@ -443,7 +454,7 @@ void OSExceptionInit(void) {
             (void *)((void *)((u32)(__OSExceptionLocations[(u32)exception]) + (0x8000 << 16)));
         memcpy(destAddr, handlerStart, handlerSize);
         DCFlushRangeNoSync(destAddr, handlerSize);
-        __sync();
+        PPC_SYNC();
         ICInvalidateRange(destAddr, handlerSize);
     }
     OSExceptionTable = ((void *)((u32)(0x3000) + (0x8000 << 16)));
@@ -459,6 +470,7 @@ void OSExceptionInit(void) {
  * save slot and mtmsr (privileged), no MWCC prologue or epilogue (nofralloc).
  * OSExceptionInit copies it to 0x60 between the __OSDBINTSTART/__OSDBINTEND labels, so it
  * is position-independent code, not a C function. */
+#ifdef __MWERKS__
 static asm void __OSDBIntegrator(void) {
     nofralloc
 entry __OSDBINTSTART
@@ -473,15 +485,22 @@ entry __OSDBINTSTART
     blr
 entry __OSDBINTEND
 }
+#else
+static void __OSDBIntegrator(void) {  }
+#endif
 
 /* __OSDBJump. Assembly in the original: `bla 0x60` is an absolute branch that MWCC never
  * emits from C. It is a one-word trampoline that OSExceptionInit copies into the exception
  * vectors between __OSDBINTEND and __OSDBJUMPEND. */
+#ifdef __MWERKS__
 asm void __OSDBJump(void) {
     nofralloc
     bla     0x60
 entry __OSDBJUMPEND
 }
+#else
+void __OSDBJump(void) {  }
+#endif
 
 __OSExceptionHandler __OSSetExceptionHandler(__OSException exception, __OSExceptionHandler handler) {
     __OSExceptionHandler oldHandler;
@@ -499,6 +518,7 @@ __OSExceptionHandler __OSGetExceptionHandler(__OSException exception) {
  * mtsrr0/mtsrr1 and rfi (privileged; MWCC never emits them from C), no MWCC prologue or
  * epilogue. OSExceptionInit copies it to every exception vector between the
  * __OSEVStart/__OSEVEnd labels and patches the word at __OSEVSetNumber. */
+#ifdef __MWERKS__
 static asm void OSExceptionVector(void) {
     nofralloc
 entry __OSEVStart
@@ -546,12 +566,16 @@ recoverable:
 entry __OSEVEnd
     nop
 }
+#else
+static void OSExceptionVector(void) {  }
+#endif
 
 /* Assembly in the original: the SDK's os.c writes this routine as a CodeWarrior asm
  * function. Evidence (docs/ASM_POLICY.md section 1): mfspr GQR1-GQR7, mfdsisr/mfdar
  * (special-purpose registers MWCC never emits from C), stores into the context from the
  * incoming registers with no MWCC prologue (nofralloc), and a hand-made stwu frame before
  * the tail branch to __OSUnhandledException. */
+#ifdef __MWERKS__
 asm void OSDefaultExceptionHandler(register __OSException exception, register OSContext *context) {
     nofralloc
     stw     r0, 0x0(context)
@@ -577,6 +601,9 @@ asm void OSDefaultExceptionHandler(register __OSException exception, register OS
     stwu    r1, -8(r1)
     b       __OSUnhandledException
 }
+#else
+void OSDefaultExceptionHandler(__OSException exception, OSContext *context) { (void)exception; (void)context; }
+#endif
 
 /* The SDK writes this function in C with an asm block. Evidence for the block
  * (docs/ASM_POLICY.md section 1): mtspr GQR0-GQR7, special-purpose register writes that
@@ -584,7 +611,8 @@ asm void OSDefaultExceptionHandler(register __OSException exception, register OS
 void __OSPSInit(void) {
     PPCMthid2(PPCMfhid2() | 0xA0000000);
     ICFlashInvalidate();
-    __sync();
+    PPC_SYNC();
+#ifdef __MWERKS__
     asm {
         li      r3, 0
         mtspr   912, r3        /* GQR0 */
@@ -596,6 +624,7 @@ void __OSPSInit(void) {
         mtspr   918, r3        /* GQR6 */
         mtspr   919, r3        /* GQR7 */
     }
+#endif
 }
 
 u32 __OSGetDIConfig(void) {

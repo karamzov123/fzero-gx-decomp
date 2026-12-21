@@ -3,6 +3,7 @@
 #include <dolphin/os/OSError.h>
 #include <dolphin/os/OSInterrupt.h>
 #include <dolphin/os/OSThread.h>
+#include "ppc_intrinsics.h"
 #include <dolphin/types.h>
 #include "sdk_addresses.h"
 
@@ -319,7 +320,7 @@ OSThread *SelectThread(BOOL yield) {
     if (currentThread) {
         if (currentThread->state == OS_THREAD_STATE_RUNNING) {
             if (!yield) {
-                priority = __cntlzw(RunQueueBits);
+                priority = PPC_CNTLZW(RunQueueBits);
                 if (currentThread->priority <= priority) {
                     return 0;
                 }
@@ -357,7 +358,7 @@ OSThread *SelectThread(BOOL yield) {
         OSClearContext(&IdleContext);
     }
     RunQueueHint = 0;
-    priority = __cntlzw(RunQueueBits);
+    priority = PPC_CNTLZW(RunQueueBits);
     queue = &RunQueue[priority];
     do {
         OSThread *__next;

@@ -39,6 +39,7 @@ extern u8 _db_stack_addr[];
  * stmw, disable external interrupts in the MSR, switch r1 to the debugger stack and enter
  * TRK_main, with no compiler frame. The register file is reloaded with `lmw r0`, an invalid
  * form GNU as rejects but CodeWarrior assembles. */
+#ifdef __MWERKS__
 asm void InitMetroTRK(void) {
     nofralloc
     subi r1, r1, 0x4
@@ -81,7 +82,11 @@ L_8008CF40:
     b TRK_main
     blr
 }
+#else
+void InitMetroTRK(void) {  }
+#endif
 
+#ifdef __MWERKS__
 FZGX_WEAK asm void InitMetroTRK_BBA(void) {
     nofralloc
     subi r1, r1, 0x4
@@ -123,6 +128,9 @@ L_8008CFD4:
     b TRK_main
     blr
 }
+#else
+void InitMetroTRK_BBA(void) {  }
+#endif
 
 #if VERSION == VERSION_PAL
 extern u32 ARGetDMAStatus(void);

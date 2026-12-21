@@ -84,6 +84,7 @@ void _restgpr_29(void);
 void _restgpr_30(void);
 void _restgpr_31(void);
 
+#ifdef __MWERKS__
 asm void __cvt_fp2unsigned(void) {
     nofralloc
     stwu r1, -0x10(r1)
@@ -112,7 +113,11 @@ L_800797B8:
     addi r1, r1, 0x10
     blr
 }
+#else
+void __cvt_fp2unsigned(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void __save_fpr(void) {
     nofralloc
 entry _savefpr_14
@@ -153,7 +158,11 @@ entry _savefpr_31
     stfd f31, -0x8(r11)
     blr
 }
+#else
+void __save_fpr(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void __restore_fpr(void) {
     nofralloc
 entry _restfpr_14
@@ -194,7 +203,11 @@ entry _restfpr_31
     lfd f31, -0x8(r11)
     blr
 }
+#else
+void __restore_fpr(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void __save_gpr(void) {
     nofralloc
 entry _savegpr_14
@@ -235,7 +248,11 @@ entry _savegpr_31
     stw r31, -0x4(r11)
     blr
 }
+#else
+void __save_gpr(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void __restore_gpr(void) {
     nofralloc
 entry _restgpr_14
@@ -276,7 +293,11 @@ entry _restgpr_31
     lwz r31, -0x4(r11)
     blr
 }
+#else
+void __restore_gpr(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void __div2u(void) {
     nofralloc
     cmpwi r3, 0x0
@@ -348,7 +369,11 @@ L_800799D0:
     li r3, 0x0
     blr
 }
+#else
+void __div2u(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void __div2i(void) {
     nofralloc
     stwu r1, -0x10(r1)
@@ -442,7 +467,11 @@ L_80079B0C:
     addi r1, r1, 0x10
     blr
 }
+#else
+void __div2i(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void __mod2u(void) {
     nofralloc
     cmpwi r3, 0x0
@@ -511,7 +540,11 @@ L_80079BE4:
     blr
     blr
 }
+#else
+void __mod2u(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void __mod2i(void) {
     nofralloc
     cmpwi cr7, r3, 0x0
@@ -593,7 +626,11 @@ L_80079CF4:
     subfze r3, r3
     blr
 }
+#else
+void __mod2i(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void __shl2i(void) {
     nofralloc
     subfic r8, r5, 0x20
@@ -606,7 +643,11 @@ asm void __shl2i(void) {
     slw r4, r4, r5
     blr
 }
+#else
+void __shl2i(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void __shr2u(void) {
     nofralloc
     subfic r8, r5, 0x20
@@ -619,7 +660,11 @@ asm void __shr2u(void) {
     srw r3, r3, r5
     blr
 }
+#else
+void __shr2u(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void __shr2i(void) {
     nofralloc
     subfic r8, r5, 0x20
@@ -634,7 +679,11 @@ L_80079D6C:
     sraw r3, r3, r5
     blr
 }
+#else
+void __shr2i(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void __cvt_sll_dbl(void) {
     nofralloc
     stwu r1, -0x10(r1)
@@ -686,7 +735,11 @@ L_80079E10:
     addi r1, r1, 0x10
     blr
 }
+#else
+void __cvt_sll_dbl(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void __cvt_dbl_usll(void) {
     nofralloc
     stwu r1, -0x10(r1)
@@ -747,4 +800,7 @@ L_80079EE8:
     addi r1, r1, 0x10
     blr
 }
+#else
+void __cvt_dbl_usll(void) {  }
+#endif
 

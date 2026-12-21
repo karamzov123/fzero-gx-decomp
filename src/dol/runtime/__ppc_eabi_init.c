@@ -11,6 +11,7 @@ extern void __OSCacheInit(void);
 /* The SDK's mixed startup unit enters these routines without a C frame.
  * The instructions below are from the GX .init routines; see the TU map
  * and the scoped entries in config/original_assembly.json. */
+#ifdef __MWERKS__
 FZGX_SECTION(".init") asm void __init_hardware(void) {
     nofralloc
     mfmsr r0
@@ -23,7 +24,11 @@ FZGX_SECTION(".init") asm void __init_hardware(void) {
     mtlr r31
     blr
 }
+#else
+void __init_hardware(void) {  }
+#endif
 
+#ifdef __MWERKS__
 FZGX_SECTION(".init") asm void __flush_cache(void *addr, u32 size) {
     nofralloc
     lis r5, 0xffff
@@ -41,6 +46,9 @@ flush_line:
     isync
     blr
 }
+#else
+void __flush_cache(void *addr, u32 size) { (void)addr; (void)size; }
+#endif
 
 void __init_cpp(void);
 

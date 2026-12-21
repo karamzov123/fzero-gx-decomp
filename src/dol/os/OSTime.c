@@ -8,6 +8,7 @@
  * time-base leaves (OSGetTime rereads the upper half until it is stable). The
  * corresponding Sunshine OSTime.c also writes OSGetTime and OSGetTick as asm/nofralloc;
  * see docs/RECONSTRUCTION_STANDARDS.md. */
+#ifdef __MWERKS__
 asm OSTime OSGetTime(void) {
     nofralloc
 @1:
@@ -18,12 +19,19 @@ asm OSTime OSGetTime(void) {
     bne @1
     blr
 }
+#else
+OSTime OSGetTime(void) {  return 0; }
+#endif
 
+#ifdef __MWERKS__
 asm u32 OSGetTick(void) {
     nofralloc
     mftb r3, 268
     blr
 }
+#else
+u32 OSGetTick(void) {  return 0; }
+#endif
 
 OSTime __OSGetSystemTime(void) {
     BOOL enabled;

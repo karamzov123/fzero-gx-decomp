@@ -1,6 +1,8 @@
 #include "version.h"
 #include <dolphin/os.h>
 #include <dolphin/os/OSAlarm.h>
+extern void OSLoadContext(OSContext *context);
+extern void __OSReschedule(void);
 #include <dolphin/os/OSContext.h>
 #include <dolphin/os/OSError.h>
 #include <dolphin/os/OSInterrupt.h>
@@ -180,6 +182,7 @@ void DecrementerExceptionCallback(register __OSException exception, register OSC
 /* Dolphin SDK os/OSAlarm.c: the decrementer exception entry is a CodeWarrior asm function
  * (it saves the interrupted context's GPRs and GQRs without a compiler frame, then branches
  * to the C callback). */
+#ifdef __MWERKS__
 static asm void DecrementerExceptionHandler(register __OSException exception, register OSContext *context) {
     nofralloc
     stw r0, 0x0(context)
@@ -203,6 +206,9 @@ static asm void DecrementerExceptionHandler(register __OSException exception, re
     stwu r1, -0x8(r1)
     b DecrementerExceptionCallback
 }
+#else
+static void DecrementerExceptionHandler(__OSException exception, OSContext *context) { (void)exception; (void)context; }
+#endif
 
 #if VERSION == VERSION_PAL
 static BOOL OnReset_OSAlarm(BOOL final) {

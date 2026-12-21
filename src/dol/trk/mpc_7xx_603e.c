@@ -9,6 +9,7 @@
 
 extern u8 gTRKRestoreFlags[];
 
+#ifdef __MWERKS__
 asm void TRKSaveExtended1Block(void) {
     nofralloc
     lis r2, gTRKCPUState@h
@@ -123,7 +124,11 @@ L_8008CC90:
     stw r31, 0x278(r2)
     blr
 }
+#else
+void TRKSaveExtended1Block(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void TRKRestoreExtended1Block(void) {
     nofralloc
     lis r2, gTRKCPUState@h
@@ -241,4 +246,7 @@ L_8008CDEC:
     mtear r31
     blr
 }
+#else
+void TRKRestoreExtended1Block(void) {  }
+#endif
 

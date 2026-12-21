@@ -26,6 +26,7 @@
 #define PPC_STWBRX(val, base, off) __stwbrx((val), (base), (off))
 #define PPC_DCBZ(base, off) __dcbz((base), (off))
 #define PPC_DCBT(base, off) __dcbt((base), (off))
+#define PPC_SYNC() __sync()
 
 #else
 
@@ -118,6 +119,7 @@ static inline void ppc_dcbt(const void *base, s32 off) {
 #define PPC_STWBRX(val, base, off) ppc_stwbrx((u32)(val), (base), (off))
 #define PPC_DCBZ(base, off) ppc_dcbz((base), (off))
 #define PPC_DCBT(base, off) ppc_dcbt((base), (off))
+#define PPC_SYNC() __sync_synchronize()
 
 #endif
 

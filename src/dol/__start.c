@@ -34,6 +34,7 @@ FZGX_SECTION(".init") u8 __get_debug_bba(void) {
  * These are the original frameless SDK assembly routines, transcribed from
  * the matched GX assembly. See config/original_assembly.json. */
 
+#ifdef __MWERKS__
 FZGX_WEAK FZGX_SECTION(".init") asm void __start(void) {
     nofralloc
     bl __init_registers
@@ -134,7 +135,11 @@ L_8000329C:
     bl main
     b exit
 }
+#else
+void __start(void) {  }
+#endif
 
+#ifdef __MWERKS__
 FZGX_SECTION(".init") asm void __init_registers(void) {
     nofralloc
     li r0, 0x0
@@ -174,6 +179,9 @@ FZGX_SECTION(".init") asm void __init_registers(void) {
     ori r13, r13, _SDA_BASE_@l
     blr
 }
+#else
+void __init_registers(void) {  }
+#endif
 
 typedef struct {
     void *src;  /* 0x0 */

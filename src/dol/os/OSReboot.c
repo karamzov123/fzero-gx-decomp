@@ -5,6 +5,7 @@
 #include <dolphin/os/OSInterrupt.h>
 #include <dolphin/os/OSTime.h>
 #include "sdk_addresses.h"
+extern void ICFlashInvalidate(void);
 
 typedef struct _ApploaderHeader {
     char date[16];
@@ -80,6 +81,7 @@ static inline BOOL IsStreamEnabled(void) {
 
 /* Dolphin SDK os/OSReboot.c. Run is a CodeWarrior asm function in the original (sync/isync,
  * then a jump through LR to the reboot buffer, no compiler frame); the rest is C. */
+#ifdef __MWERKS__
 asm void Run(register void *entryPoint) {
     nofralloc
     sync
@@ -87,6 +89,9 @@ asm void Run(register void *entryPoint) {
     mtlr entryPoint
     blr
 }
+#else
+void Run(void *entryPoint) { (void)entryPoint; }
+#endif
 
 void Callback_OSReboot(s32 result, DVDCommandBlock *block) {
     lbl_801A67C8 = 1;

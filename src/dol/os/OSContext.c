@@ -27,6 +27,7 @@ void OSClearContext(register OSContext *context);
 typedef void (*__OSExceptionHandler)(__OSException exception, OSContext *context);
 __OSExceptionHandler __OSSetExceptionHandler(__OSException exception, __OSExceptionHandler handler);
 
+#ifdef __MWERKS__
 static asm void __OSLoadFPUContext(register u32 dummy, register OSContext *fpuContext) {
     nofralloc
     lhz r5, 0x1a2(r4)
@@ -105,7 +106,11 @@ L_8000BC4C:
 L_8000BCCC:
     blr
 }
+#else
+static void __OSLoadFPUContext(u32 dummy, OSContext *fpuContext) { (void)dummy; (void)fpuContext; }
+#endif
 
+#ifdef __MWERKS__
 static asm void __OSSaveFPUContext(register u32 dummy1, register u32 dummy2, register OSContext *fpuContext) {
     nofralloc
     lhz r3, 0x1a2(r5)
@@ -184,13 +189,21 @@ static asm void __OSSaveFPUContext(register u32 dummy1, register u32 dummy2, reg
 L_8000BDF4:
     blr
 }
+#else
+static void __OSSaveFPUContext(u32 dummy1, u32 dummy2, OSContext *fpuContext) { (void)dummy1; (void)dummy2; (void)fpuContext; }
+#endif
 
+#ifdef __MWERKS__
 asm void OSSaveFPUContext(register OSContext *fpuContext) {
     nofralloc
     addi r5, r3, 0x0
     b __OSSaveFPUContext
 }
+#else
+void OSSaveFPUContext(OSContext *fpuContext) { (void)fpuContext; }
+#endif
 
+#ifdef __MWERKS__
 asm void OSSetCurrentContext(register OSContext *context) {
     nofralloc
     lis r4, 0x8000
@@ -218,11 +231,15 @@ L_8000BE38:
     isync
     blr
 }
+#else
+void OSSetCurrentContext(OSContext *context) { (void)context; }
+#endif
 
 OSContext *OSGetCurrentContext(void) {
     return (OSContext *)__OSCurrentContext;
 }
 
+#ifdef __MWERKS__
 asm u32 OSSaveContext(register OSContext *context) {
     nofralloc
     stmw r13, 0x34(r3)
@@ -258,7 +275,11 @@ asm u32 OSSaveContext(register OSContext *context) {
     li r3, 0x0
     blr
 }
+#else
+u32 OSSaveContext(OSContext *context) { (void)context; return 0; }
+#endif
 
+#ifdef __MWERKS__
 asm void OSLoadContext(register OSContext *context) {
     nofralloc
     lis r4, __RAS_OSDisableInterrupts_begin@ha
@@ -319,12 +340,19 @@ L_8000BF3C:
     lwz r3, 0xc(r3)
     rfi
 }
+#else
+void OSLoadContext(OSContext *context) { (void)context; }
+#endif
 
+#ifdef __MWERKS__
 asm u32 OSGetStackPointer(void) {
     nofralloc
     mr r3, r1
     blr
 }
+#else
+u32 OSGetStackPointer(void) {  return 0; }
+#endif
 
 void OSClearContext(register OSContext *context) {
     context->mode = 0;
@@ -333,6 +361,7 @@ void OSClearContext(register OSContext *context) {
         __OSFPUContext = ((void *)0);
 }
 
+#ifdef __MWERKS__
 asm void OSInitContext(register OSContext *context, register u32 pc, register u32 newsp) {
     nofralloc
     stw r4, 0x198(r3)
@@ -383,6 +412,9 @@ asm void OSInitContext(register OSContext *context, register u32 pc, register u3
     stw r0, 0x1c0(r3)
     b OSClearContext
 }
+#else
+void OSInitContext(OSContext *context, u32 pc, u32 newsp) { (void)context; (void)pc; (void)newsp; }
+#endif
 
 void OSDumpContext(OSContext *context) {
     u32 i;
@@ -427,6 +459,7 @@ void OSDumpContext(OSContext *context) {
     }
 }
 
+#ifdef __MWERKS__
 static asm void OSSwitchFPUContext(register __OSException exception, register OSContext *context) {
     nofralloc
     mfmsr r5
@@ -465,6 +498,9 @@ L_8000C390:
     lwz r4, 0x10(r4)
     rfi
 }
+#else
+static void OSSwitchFPUContext(__OSException exception, OSContext *context) { (void)exception; (void)context; }
+#endif
 
 void __OSContextInit(void) {
     __OSSetExceptionHandler(7, OSSwitchFPUContext);
