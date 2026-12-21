@@ -20,9 +20,20 @@ typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
 typedef int BOOL;
+
+#ifdef __MWERKS__
 typedef unsigned long size_t;
 typedef unsigned long uintptr_t;
 typedef signed long intptr_t;
+#elif defined(__SIZE_TYPE__) && defined(__UINTPTR_TYPE__) && defined(__INTPTR_TYPE__)
+/* Bionic's <stdint.h> also brings in wchar_t, which conflicts with MSL. */
+typedef __SIZE_TYPE__ size_t;
+typedef __UINTPTR_TYPE__ uintptr_t;
+typedef __INTPTR_TYPE__ intptr_t;
+#else
+#include <stddef.h>
+#include <stdint.h>
+#endif
 
 #ifndef NULL
 #define NULL ((void *)0)
