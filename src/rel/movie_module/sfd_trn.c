@@ -72,7 +72,7 @@ int SFTRN_InitHn(SfdHandle *handle, SfdTransportState *transports, SfdBufferCrea
         state->state = -1;
     }
     if (sftrn_BuildAll(handle, setup) != 0) {
-        return fn_12_24A88(handle, 0xFF000302);
+        return sflib_RecordError(handle, 0xFF000302);
     }
     return 0;
 }

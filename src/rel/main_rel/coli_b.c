@@ -25,10 +25,10 @@
 #include "rel/main_rel/camera.h"
 #include "rel/main_rel/car_test.h"
 #include "game/main_rel/car_types.h"
-/* fn_1_1384C */
+/* stcoli_bind_groups */
 typedef struct Fn1_1384C_Found Fn1_1384C_Found;
 
-/* fn_1_1384C */
+/* stcoli_bind_groups */
 struct Fn1_1384C_Found {
     u8 pad_00[0x1A];
     u16 unk_1A;
@@ -38,20 +38,20 @@ struct Fn1_1384C_Found {
 };
 
 
-/* fn_1_1384C */
+/* stcoli_bind_groups */
 typedef struct {
     Fn1_1384C_Found *unk_0;
     u8 *unk_4;
 } Fn1_1384C_Ent;
 
-/* fn_1_1384C */
+/* stcoli_bind_groups */
 typedef struct {
     s32 unk_0;
     u32 unk_4;
     Fn1_1384C_Ent *unk_8;
 } Fn1_1384C_Sub;
 
-/* fn_1_1384C */
+/* stcoli_bind_groups */
 typedef struct {
     Fn1_1384C_Sub *unk_0;
     u32 unk_4;
@@ -59,10 +59,10 @@ typedef struct {
 
 
 
-/* fn_1_1384C */
+/* stcoli_bind_groups */
 typedef struct Fn1_13A28 Fn1_13A28;
 
-/* fn_1_1384C */
+/* stcoli_bind_groups */
 struct Fn1_13A28 {
     u8 unk_00[4];
     Fn1_13A28 *unk_04;
@@ -101,7 +101,7 @@ struct Fn1_13A28 {
 
 
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct Node {
     u32 unk_0;
     u8 pad_4[0x8];
@@ -110,10 +110,10 @@ typedef struct Node {
     u8 pad_14[0x50 - 0x14];
 } Node;
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct StcoliNode StcoliNode;
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 struct StcoliNode {
     u32 flags;
     u8 pad[8];
@@ -122,14 +122,14 @@ struct StcoliNode {
     u8 rest[0x3c];
 };
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct StcoliVec {
     u32 x;
     u32 y;
     u32 z;
 } StcoliVec;
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct {
     unsigned char pad0[0x0c];
     int count;
@@ -137,13 +137,13 @@ typedef struct {
 } Fn118F28Object;
 
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct {
     u32 f00, f04, f08, f0c, f10, f14, f18, f1c, f20, f24;
     u32 f28, f2c, f30, f34, f38, f3c, f40, f44;
 } Cfg;
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct {
     u8 pad_0[0x4];
     Cfg *cfg;
@@ -159,13 +159,13 @@ typedef struct {
     f32 szv;
 } Entity;
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct {
     u32 count;
     u32 entries[1];
 } Stack;
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct {
     f32 m[10];
     f64 d;
@@ -175,7 +175,7 @@ typedef struct {
 
 
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct {
     u32 f00;
     u32 f04;
@@ -197,7 +197,7 @@ typedef struct {
     u32 f44;
 } fn_1_18784_Cfg;
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct {
     u32 f00;
     fn_1_18784_Cfg *cfg;
@@ -208,7 +208,7 @@ typedef struct {
     f32 f18;
 } Src;
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct {
     u32 f00;
     fn_1_18784_Cfg *cfg;
@@ -224,13 +224,13 @@ typedef struct {
     f32 f2c;
 } Motion;
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 struct fn_1_2D524_Copy200 { char *a[10][5]; };
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 struct fn_1_2D524_Copy8 { char *a[2]; };
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 struct fn_1_2D524_lbl_1_rodata_BD8 {
     u8 pad_0[0x24];
     f32 unk_24;
@@ -245,10 +245,10 @@ struct fn_1_2D524_lbl_1_rodata_BD8 {
 
 
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct StcoliNode_fn_1_14F18 StcoliNode_fn_1_14F18;
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 struct StcoliNode_fn_1_14F18 {
     u32 flags;
     u8 pad[8];
@@ -264,7 +264,7 @@ struct StcoliNode_fn_1_14F18 {
 
 
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct {
     f32 d;
     Vec3 n;
@@ -1487,7 +1487,9 @@ typedef struct CollisionObject {
     u32 flags;
     u8 pad4[4];
     f32 scale;
-    u8 padC[0x70];
+    u8 padC[0x24];
+    f32 field_30;
+    u8 pad34[0x48];
     Vec3 position;
     u8 pad88[0xC];
     Vec3 velocity;
@@ -1924,7 +1926,20 @@ typedef struct Fn_1_2A41C {
 } Fn_1_2A41C;
 
 
+/* fn_1_2A500 */
+typedef struct Fn1_2A500Self {
+    u8 pad_000[0x4];
+    s16 id;
+    u8 pad_006[0x492];
+    s32 field498;
+} Fn1_2A500Self;
+
 /* fn_1_2A694 */
+typedef struct Fn1_2A694Actor {
+    u8 pad_000[0x390];
+    u32 flags_390;
+} Fn1_2A694Actor;
+
 typedef struct O {
     u32 flags;
     s16 id;
@@ -2185,7 +2200,7 @@ extern u32 fn_1_8C66C(u32 index);
 extern s32 fn_1_8C6D4(s16);
 extern s32 fn_1_8C704(s16);
 extern void fn_1_A33F0(s32, f32);
-extern void fn_1_F7338(int arg0, void *arg1, void *arg2);
+extern void RumbleSetIfEnabled(int arg0, void *arg1, void *arg2);
 extern void fn_80008DB4(void *, f32, void *, void *);
 extern void fn_8006E2B0(void *, Vec3 *);
 extern void fn_8006E5FC(Quat_29A0C *);
@@ -2278,13 +2293,13 @@ extern void mathutil_mtxA_from_quat(void *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
-void fn_1_1384C(Fn1_1384C_List **arg0);
-void fn_1_13A28(Fn1_13A28 *arg0, s32 arg1);
-void fn_1_13B98(s32 course, s32 initModels);
-void fn_1_14CB4(void);
-void fn_1_14D5C(char *arg0, int arg1);
-u32 fn_1_14DC4(void);
-void fn_1_14DE8(s32 index);
+void stcoli_bind_groups(Fn1_1384C_List **arg0);
+void adjust_model_tree_ptrs(Fn1_13A28 *arg0, s32 arg1);
+void stcoli_load(s32 course, s32 initModels);
+void stcoli_unload(void);
+void stcoli_preload(char *arg0, int arg1);
+u32 stcoli_get_unk14(void);
+void stcoli_patch_course_models(s32 index);
 ColiState *fn_1_14F04(void);
 s32 fn_1_14F18(Vec3 *pos, void *arg1, Vec3 *dir, f32 *outT, fn_1_14F18_Poly *poly, s32 count, u32 flags, f32 radius);
 s32 fn_1_15248(Vec3 *pos, Vec3 *arg1, fn_1_15248_Poly *poly, s32 n, f32 radius);
@@ -3174,7 +3189,7 @@ s32 fn_1_239C4(struct fn_1_239C4_Arg0 *arg0, struct fn_1_239C4_Arg0 *arg1) {
         if (v96) damage0 *= 0.00100000005f;
         if (U(arg1,0)&0x80) damage0 *= 0.300000012f;
         if (v98 && !B(arg0,0x4c5) && fn_1_24F10((void *)((Sig_fn_1_24F10_Fn_1_24F10 *)arg0),damage0)) v94 = 1;
-        fn_1_F7338(S(arg0,0x474),(void *)4,(void *)12);
+        RumbleSetIfEnabled(S(arg0,0x474),(void *)4,(void *)12);
         lbl_8006DBAC((void *)&arg1->vecEC);
         psvec_scale(&loc_64,0.5f,&loc_1C);
         fn_8006E2B0(&loc_1C,&loc_1C);
@@ -3193,15 +3208,15 @@ s32 fn_1_239C4(struct fn_1_239C4_Arg0 *arg0, struct fn_1_239C4_Arg0 *arg1) {
             fn_1_2A318((void *)((Sig_fn_1_2A318_Fn_1_2A318 *)arg0));
             if (S(arg0,0x475) != -1 && !(U(arg0,0)&0x4000200)) sound_se_play(0xa9092100);
         }
-        fn_1_F7338(S(arg1,0x474),(void *)4,(void *)12);
+        RumbleSetIfEnabled(S(arg1,0x474),(void *)4,(void *)12);
         v1 = damage0+v1;
         }
         if (v1 > ((f64)(0.40000000000000002))) {
-            fn_1_F7338(S(arg0,0x474),(void *)2,(void *)9);
-            fn_1_F7338(S(arg1,0x474),(void *)2,(void *)9);
+            RumbleSetIfEnabled(S(arg0,0x474),(void *)2,(void *)9);
+            RumbleSetIfEnabled(S(arg1,0x474),(void *)2,(void *)9);
         } else if (v1 > ((f64)(0.10000000000000001))) {
-            fn_1_F7338(S(arg0,0x474),(void *)3,(void *)9);
-            fn_1_F7338(S(arg1,0x474),(void *)3,(void *)9);
+            RumbleSetIfEnabled(S(arg0,0x474),(void *)3,(void *)9);
+            RumbleSetIfEnabled(S(arg1,0x474),(void *)3,(void *)9);
         }
         if (U(arg0,0)&0x80) F(arg0,0x184) = 0.0f;
         if (U(arg1,0)&0x80) F(arg1,0x184) = 0.0f;
@@ -3464,7 +3479,7 @@ void fn_1_25004(Fn_1_25004_Obj *self) {
     result = (Fn_1_25004_Result *)fn_1_868C0(self->field04);
     if ((self->flags58c & 0x10) == 0) {
         if ((s8)self->field474 != -1) {
-            fn_1_F7338((s8)self->field474, (void *)(2), (void *)(0x1e));
+            RumbleSetIfEnabled((s8)self->field474, (void *)(2), (void *)(0x1e));
         }
         zero = (0.0f);
         self->flags00 |= 0x800;
@@ -4106,11 +4121,11 @@ void fn_1_266A8(CollisionObject *obj)
         }
         if ((obj->flags & 0x10) && obj->field_17c > 0.1) {
             if (collisionLength > 2.0) {
-                fn_1_F7338(obj->field_474, (void *)2, (void *)9);
+                RumbleSetIfEnabled(obj->field_474, (void *)2, (void *)9);
             } else if (collisionLength > 0.5) {
-                fn_1_F7338(obj->field_474, (void *)3, (void *)9);
+                RumbleSetIfEnabled(obj->field_474, (void *)3, (void *)9);
             } else {
-                fn_1_F7338(obj->field_474, (void *)4, (void *)9);
+                RumbleSetIfEnabled(obj->field_474, (void *)4, (void *)9);
             }
         }
     }
@@ -4152,17 +4167,17 @@ void fn_1_266A8(CollisionObject *obj)
             }
             if (obj->field_17c > 0.1f) {
                 if (damage > 0.4) {
-                    fn_1_F7338(obj->field_474, (void *)2, (void *)9);
+                    RumbleSetIfEnabled(obj->field_474, (void *)2, (void *)9);
                 } else if (damage > 0.2) {
-                    fn_1_F7338(obj->field_474, (void *)3, (void *)9);
+                    RumbleSetIfEnabled(obj->field_474, (void *)3, (void *)9);
                 } else {
-                    fn_1_F7338(obj->field_474, (void *)4, (void *)9);
+                    RumbleSetIfEnabled(obj->field_474, (void *)4, (void *)9);
                 }
             }
             if ((obj->flags & 0x800000) && obj->field_214 == 0 && obj->field_593 == 0) {
                 f32 amount;
                 f32 limit;
-                amount = damage * *(f32 *)((u8 *)obj + 0x30);
+                amount = damage * obj->field_30;
                 if (!(obj->flags & 0x200) && amount > 20.0f) {
                     amount = 20.0f;
                 }
@@ -4378,7 +4393,7 @@ f32 fn_1_26F34(u32 arg0, f32 arg1, f32 arg2, f32 arg3) {
   U(0)&=~0x40; U(0)|=0x20;
   if(v16<K(68)) v16=K(68);
   F(0x228)=(F(0x228)+((K(78)*F(0x230))*v16));
-  fn_1_F7338(((Fn_1_26F34Arg0 *)arg0)->unk_474,(void *)3,(void *)15);
+  RumbleSetIfEnabled(((Fn_1_26F34Arg0 *)arg0)->unk_474,(void *)3,(void *)15);
   if(B(0x4b2)<100) B(0x4b2)++;
  } else if(B(0x18a)) {
   U(0)=v1&~0x40; U(0)|=0x20;
@@ -4391,7 +4406,7 @@ f32 fn_1_26F34(u32 arg0, f32 arg1, f32 arg2, f32 arg3) {
   if(v16<K(68)) v16=K(68);
   if(B(0x217)<100) B(0x217)++;
   F(0x228)=(F(0x228)+(F(0x230)*v16));
-  fn_1_F7338(((Fn_1_26F34Arg0 *)arg0)->unk_474,(void *)1,(void *)15);
+  RumbleSetIfEnabled(((Fn_1_26F34Arg0 *)arg0)->unk_474,(void *)1,(void *)15);
  } else {
   U(0)&=0xffdfff9f;
   F(0x228)=(F(0x228)-((K(34)+(K(1C)*F(0x228)))/K(258)));
@@ -5777,9 +5792,16 @@ f32 fn_1_2A41C(Fn_1_2A41C *self, int arg) {
 /* fzgx:begin fn_1_2A500 */
 /* result block passed to the helper; the helper fills scale and vec */
 
+typedef struct Fn1_2A500Mgr {
+    u8 pad_0[0x98];
+    s32 unk_98;
+    s32 unk_9C;
+} Fn1_2A500Mgr;
+
 s32 fn_1_2A500(void *self, Vec3 *out, Vec3 *pos, void *a, void *b, f32 *outF)
 {
-    void *mgr = (void *)fn_1_8627C(*(s16 *)((u8 *)self + 4));
+    Fn1_2A500Self *s = (Fn1_2A500Self *)self;
+    Fn1_2A500Mgr *mgr = (Fn1_2A500Mgr *)fn_1_8627C(s->id);
     Vec3 v;
     f32 scale;
     s32 found_2;
@@ -5789,8 +5811,8 @@ s32 fn_1_2A500(void *self, Vec3 *out, Vec3 *pos, void *a, void *b, f32 *outF)
     lbl_8006DAEC();
 
     v = *out;
-    found = fn_1_15578(&v, pos, &scale, a, (u32)b, (s32 *)((u8 *)mgr + 0x9C), *(s32 *)((u8 *)mgr + 0x98), 0,
-                       *(s32 *)((u8 *)self + 0x498), self);
+    found = fn_1_15578(&v, pos, &scale, a, (u32)b, &mgr->unk_9C, mgr->unk_98, 0,
+                       s->field498, self);
 
     if (found != 0) {
         f = (1.0f - scale) * coli_vec_distance(out, pos);
@@ -5823,18 +5845,18 @@ void fn_1_2A678(Fn_1_2A678_Source *self, Fn_1_2A678_Dest *dest) {
 
 /* fzgx:begin fn_1_2A694 */
 int fn_1_2A694(O *self, void *arg1, Vec3 *swap, u32 mask, Vec3 *out0, Vec3 *out1) {
- Vec3 local; f32 work[4]; ColiState *result; int status; int actor;
+ Vec3 local; f32 work[4]; ColiState *result; int status; Fn1_2A694Actor *actor;
  if ((self->flags&2)==0) mask&=0xfffff8ff;
  { psvec_set(&local.x, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]); } lbl_8006DAEC();
  status=((int)fn_1_15578((void *)&local,(void *)arg1,(void *)&work[0],(void *)&work[1],mask,(void *)&self->field49c->v9c,(s32)((void *)self->field49c->v98),(s32)swap,self->field498,(void *)self)); lbl_8006DB30();
  if(((0) != swap)){u32 t=*(u32 *)swap;*(u32 *)swap=*(((1) + ((u32 *)swap)));*(((1) + ((u32 *)swap)))=t;}
  if(status!=0){result=fn_1_14F04(); if(result->hits[4].flags==0x100){self->flags|=0x800;status=0;}else{
   *out0=result->hits[4].correction; *out1=local;
-  if((result->hits[4].flags&0x600)!=0){actor=((int)fn_1_868C0(self->id));if((self->field58c&0x10)==0){if((s8)self->v474!=-1)fn_1_F7338((s8)self->v474,(void *)2,(void *)30);
+  if((result->hits[4].flags&0x600)!=0){actor=(Fn1_2A694Actor *)fn_1_868C0(self->id);if((self->field58c&0x10)==0){if((s8)self->v474!=-1)RumbleSetIfEnabled((s8)self->v474,(void *)2,(void *)30);
    self->flags|=0x800;self->flags|=0x80;self->flags|=0x00800000;self->flags|=0x40000000;self->field58c|=0x10;
    self->unk_184=0.0f;self->unk_224=0.0f;
    self->unk_94=0.0f;self->unk_98=0.0f;self->unk_9c=0.0f;self->unk_a0=0.0f;self->unk_a4=0.0f;self->unk_a8=0.0f;self->unk_17c=0.0f;
-   self->field58c&=~0x80;*(u32 *)(actor+0x390)&=~0x200000;*(u32 *)(actor+0x390)|=0x01000000;}} if((result->hits[4].flags&0x100)!=0)self->flags|=0x800;}}
+   self->field58c&=~0x80;actor->flags_390&=~0x200000;actor->flags_390|=0x01000000;}} if((result->hits[4].flags&0x100)!=0)self->flags|=0x800;}}
  if(status==0){f32 z=0.0f;out0->x=z;out0->y=z;out0->z=z;out1->x=z;out1->y=z;out1->z=z;} return status;
 }
 /* fzgx:end fn_1_2A694 */
@@ -5848,7 +5870,7 @@ int fn_1_2A8D0(Sig_fn_1_2A694_O_2A8D0 * arg0, u8 * arg1, u32 * arg2, u32 arg3, V
     u32 v3;
     int v2;
     ColiState *t4;
-    u8 * t5;
+    Fn1_2A694Actor *t5;
     Sig_fn_1_2A694_N *v0;
 
     lbl_8006E1B0(arg1, arg1 + 24);
@@ -5897,10 +5919,10 @@ int fn_1_2A8D0(Sig_fn_1_2A694_O_2A8D0 * arg0, u8 * arg1, u32 * arg2, u32 arg3, V
                 v2 = 0;
             } else if (v3 & 0x600) {
                 arg4[2] = t4->hits[4].correction;
-                t5 = fn_1_868C0(arg0->id);
+                t5 = (Fn1_2A694Actor *)fn_1_868C0(arg0->id);
                 if (!(arg0->field58c & 0x10)) {
                     if (arg0->v474 != -1) {
-                        fn_1_F7338(arg0->v474, (void *)(2), (void *)(30));
+                        RumbleSetIfEnabled(arg0->v474, (void *)(2), (void *)(30));
                     }
                     arg0->flags |= 0x800;
                     arg0->flags |= 0x80;
@@ -5917,8 +5939,8 @@ int fn_1_2A8D0(Sig_fn_1_2A694_O_2A8D0 * arg0, u8 * arg1, u32 * arg2, u32 arg3, V
                     arg0->unk_a8 = 0.0f;
                     arg0->unk_17c = 0.0f;
                     arg0->field58c &= ~0x80;
-                    *(u32 *)(t5 + 912) &= ~0x200000;
-                    *(u32 *)(t5 + 912) |= 0x1000000;
+                    t5->flags_390 &= ~0x200000;
+                    t5->flags_390 |= 0x1000000;
                 }
             } else {
                 arg4[2] = t4->hits[4].correction;
@@ -6158,25 +6180,32 @@ s32 fn_1_2AF0C(HoverMachine *racer, Vec3 *normal) {
 /* fzgx:end fn_1_2AF0C */
 
 /* fzgx:begin fn_1_2B478 */
+typedef struct Fn_1_2B478Ref {
+    u8 pad_0[0x50];
+    Vec3 unk_50;
+    u8 pad_5C[0x20];
+    s32 unk_7C;
+} Fn_1_2B478Ref;
+
 typedef struct Fn_1_2B478Arg0 {
     u8 pad_0[0x1C8];
     f32 unk_1C8;
     u8 pad_1CC[0x2D0];
-    void *unk_49C;
+    Fn_1_2B478Ref *unk_49C;
 } Fn_1_2B478Arg0;
 
 f32 fn_1_2B478(void *arg0) {
     Fn_1_2B478Arg0 *obj = (Fn_1_2B478Arg0 *)arg0;
-    void *temp_r5;
+    Fn_1_2B478Ref *temp_r5;
 
     temp_r5 = obj->unk_49C;
-    if (!((*(s32 *)((u8 *)(temp_r5) + 124)) & 0x01800000) || (obj->unk_1C8 <= 0.0f)) {
+    if (!(temp_r5->unk_7C & 0x01800000) || (obj->unk_1C8 <= 0.0f)) {
         return (1.0f);
     }
     lbl_801A66CC->scratchVec.x = -lbl_801A6D00->mtxA[0][2];
     lbl_801A66CC->scratchVec.y = -lbl_801A6D00->mtxA[1][2];
     lbl_801A66CC->scratchVec.z = -lbl_801A6D00->mtxA[2][2];
-    return lbl_8006D6FC(&lbl_801A66CC->scratchVec, ((u8 *)(temp_r5) + 0x50));
+    return lbl_8006D6FC(&lbl_801A66CC->scratchVec, &temp_r5->unk_50);
 }
 /* fzgx:end fn_1_2B478 */
 
@@ -6354,7 +6383,7 @@ void fn_1_2BA48(St *p) {
 				p->unk_58c = p->unk_58c | 0x100;
 				g->unk_390 = g->unk_390 | 0x200000;
 				if ((s8)p->unk_474 != -1) {
-					fn_1_F7338((s8)p->unk_474, (void *)(2), (void *)(0x1e));
+					RumbleSetIfEnabled((s8)p->unk_474, (void *)(2), (void *)(0x1e));
 				}
 			}
 			if (lbl_801A66C8 + p->unk_4 == 0) {

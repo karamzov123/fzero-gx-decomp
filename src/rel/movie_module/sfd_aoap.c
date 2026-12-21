@@ -27,8 +27,8 @@ const SfdTransportInterface lbl_12_rodata_A80 = { /* SFD_tr_ao_auto_p */
 void SFD_SetOutPan(SfdHandle *handle, int channel, int pan) {
     SfdAudioOutput *output;
 
-    if (fn_12_24990(handle) != 0) {
-        fn_12_24A88(0, 0xFF0001A1);
+    if (sflib_CheckHandle(handle) != 0) {
+        sflib_RecordError(0, 0xFF0001A1);
         return;
     }
     if (SFSET_GetCond(handle, 6) != 0) {
@@ -40,8 +40,8 @@ void SFD_SetOutPan(SfdHandle *handle, int channel, int pan) {
 int SFD_GetOutPan(SfdHandle *handle, int channel) {
     SfdAudioOutput *output;
 
-    if (fn_12_24990(handle) != 0) {
-        fn_12_24A88(0, 0xFF0001A2);
+    if (sflib_CheckHandle(handle) != 0) {
+        sflib_RecordError(0, 0xFF0001A2);
         return 0;
     }
     if (SFSET_GetCond(handle, 6) == 0) {
@@ -54,8 +54,8 @@ int SFD_GetOutPan(SfdHandle *handle, int channel) {
 void SFD_SetOutVol(SfdHandle *handle, int volume) {
     SfdAudioOutput *output;
 
-    if (fn_12_24990(handle) != 0) {
-        fn_12_24A88(0, 0xFF0001A3);
+    if (sflib_CheckHandle(handle) != 0) {
+        sflib_RecordError(0, 0xFF0001A3);
         return;
     }
     if (SFSET_GetCond(handle, 6) != 0) {
@@ -67,8 +67,8 @@ void SFD_SetOutVol(SfdHandle *handle, int volume) {
 int SFD_GetOutVol(SfdHandle *handle) {
     SfdAudioOutput *output;
 
-    if (fn_12_24990(handle) != 0) {
-        fn_12_24A88(0, 0xFF0001A4);
+    if (sflib_CheckHandle(handle) != 0) {
+        sflib_RecordError(0, 0xFF0001A4);
         return 0;
     }
     if (SFSET_GetCond(handle, 6) == 0) {
@@ -155,19 +155,19 @@ static int sfaoap_ChkRet(int value) {
 }
 
 int SFAOAP_GetWrite(SfdHandle *handle, void *transfer) {
-    return fn_12_24A88(handle, 0xFF000A01);
+    return sflib_RecordError(handle, 0xFF000A01);
 }
 
 int SFAOAP_AddWrite(SfdHandle *handle, int parameter, int value) {
-    return fn_12_24A88(handle, 0xFF000A01);
+    return sflib_RecordError(handle, 0xFF000A01);
 }
 
 int SFAOAP_GetRead(SfdHandle *handle, void *transfer) {
-    return fn_12_24A88(handle, 0xFF000A01);
+    return sflib_RecordError(handle, 0xFF000A01);
 }
 
 int SFAOAP_AddRead(SfdHandle *handle, int parameter, int value) {
-    return fn_12_24A88(handle, 0xFF000A01);
+    return sflib_RecordError(handle, 0xFF000A01);
 }
 
 int SFAOAP_Seek(SfdHandle *handle, int parameter, int value) {

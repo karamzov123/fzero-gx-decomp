@@ -105,10 +105,10 @@ extern s32 fn_1_8C66C(u32);
 extern f32 fn_1_8C6A0(u32);
 extern u32 fn_1_F1B94(void);
 
-s32 fn_7_4648(StoryContext *context, StoryTrigger *trigger);
-void fn_7_4FD0(StoryContext *context, StoryTrigger *trigger);
-s32 fn_7_4E28(s32 op, s32 a, s32 b);
-s32 fn_7_4EF8(u32 op, f32 a, f32 b);
+s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger);
+void Scenario_RunAction(StoryContext *context, StoryTrigger *trigger);
+s32 Scenario_CompareS32(s32 op, s32 a, s32 b);
+s32 Scenario_CompareF32(u32 op, f32 a, f32 b);
 
 
 typedef struct { f32 x,y,z; } ActionVec;
@@ -190,7 +190,7 @@ u32 lbl_7_bss_19F8[30];
 /* Unknown retail object: .bss 0x1A70, 1 bytes. No code or data in any REL refers to it. */
 u8 lbl_7_bss_1A70;
 
-void fn_7_4108(StoryContext *context, StoryTrigger *triggers, StoryCourse *course) {
+void Scenario_Init(StoryContext *context, StoryTrigger *triggers, StoryCourse *course) {
 #if VERSION != VERSION_JPN
     GXColor colors[2];
 #endif
@@ -272,11 +272,11 @@ void Scenario_Main(StoryContext *context) {
                 break;
             }
             if (t->type == 2 || t->type == 3) {
-                if (fn_7_4648(context, t)) {
+                if (Scenario_EvalTrigger(context, t)) {
                     ok = 0;
                     break;
                 }
-            } else if (!fn_7_4648(context, t)) {
+            } else if (!Scenario_EvalTrigger(context, t)) {
                 ok = 0;
                 break;
             }
@@ -295,7 +295,7 @@ void Scenario_Main(StoryContext *context) {
                 j--;
             }
             while (t->type == 4) {
-                fn_7_4FD0(context, t);
+                Scenario_RunAction(context, t);
                 t++;
             }
         } else {
@@ -387,7 +387,7 @@ static inline f32 storyDistanceSquared(const Vec *a, const Vec *b) {
     return result;
 }
 
-s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
+s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *arg1) {
     u16 v0;
     s32 v1;
     StoryTrigger *trigger;
@@ -412,7 +412,7 @@ s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
         break;
     }
     case 1:
-        v1 = fn_7_4E28(trigger->unk_8, context->counters[trigger->unk_4], trigger->unk_C);
+        v1 = Scenario_CompareS32(trigger->unk_8, context->counters[trigger->unk_4], trigger->unk_C);
         break;
     case 6:
         if (lbl_7_bss_1964->unk_D == 0) v1 = 1;
@@ -455,7 +455,7 @@ s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
         } else {
             current = context->timers[kind];
         }
-        v1 = fn_7_4E28(op, current, value);
+        v1 = Scenario_CompareS32(op, current, value);
         break;
     }
     case 8: {
@@ -470,7 +470,7 @@ s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
         radius = trigger->unk_14;
         switch (trigger->unk_4) {
         case 0:
-            v1 = fn_7_4E28(b, fn_1_E5568(a), c);
+            v1 = Scenario_CompareS32(b, fn_1_E5568(a), c);
             break;
         case 1:
             if (b == -1) {
@@ -512,7 +512,7 @@ s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
         case 5: {
             StoryEventObject *object = fn_1_E54A8(a, b);
             StoryVehicle *vehicle = fn_1_86254(c);
-            v1 = fn_7_4EF8(4, storyDistanceSquared(&object->pos, &vehicle->pos), radius*radius);
+            v1 = Scenario_CompareF32(4, storyDistanceSquared(&object->pos, &vehicle->pos), radius*radius);
             break;
         }
         default:
@@ -525,7 +525,7 @@ s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
         s32 op = trigger->unk_8;
         f32 value = trigger->unk_14;
         StoryVehicle *vehicle = fn_1_86254(trigger->unk_4);
-        v1 = fn_7_4EF8(op, vehicle->unk_17C, value);
+        v1 = Scenario_CompareF32(op, vehicle->unk_17C, value);
         break;
     }
     case 10: {
@@ -536,7 +536,7 @@ s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
         StoryVehicle *vehicle;
         if ((s32)pos == 0) pos = &fn_1_86254(lbl_7_bss_1994)->pos;
         vehicle = fn_1_86254(id);
-        v1 = fn_7_4EF8(op, storyDistanceSquared(pos, &vehicle->pos), radius*radius);
+        v1 = Scenario_CompareF32(op, storyDistanceSquared(pos, &vehicle->pos), radius*radius);
         break;
     }
     case 11: {
@@ -549,15 +549,15 @@ s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
         value = trigger->unk_14;
         switch (trigger->unk_8) {
         case 0:
-            v1 = fn_7_4E28(op, fn_1_8C66C(id), trigger->unk_10);
+            v1 = Scenario_CompareS32(op, fn_1_8C66C(id), trigger->unk_10);
             break;
         case 1:
-            v1 = fn_7_4E28(op, fn_1_8C66C(id), *(s32 *)trigger->unk_10);
+            v1 = Scenario_CompareS32(op, fn_1_8C66C(id), *(s32 *)trigger->unk_10);
             break;
         case 2:
             other = trigger->unk_10;
             if (other == fn_1_8C66C(id)) {
-                v1 = fn_7_4EF8(op, fn_1_8C6A0(id), value);
+                v1 = Scenario_CompareF32(op, fn_1_8C6A0(id), value);
             }
             break;
         default:
@@ -583,7 +583,7 @@ s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
         case 1: current = fn_1_86810(id); break;
         default: OSReport("Trigger Error\n"); break;
         }
-        v1 = fn_7_4EF8(op, current, value);
+        v1 = Scenario_CompareF32(op, current, value);
         break;
     }
     case 13: {
@@ -621,11 +621,11 @@ s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
         s32 value = trigger->unk_C;
         StoryPlayerList *slot = (StoryPlayerList *)((u8 *)lbl_7_bss_1964 + fn_1_86810(trigger->unk_4) * 4);
         StoryPlayer *player = slot->unk_2C[0];
-        v1 = fn_7_4E28(op, player->unk_118, value);
+        v1 = Scenario_CompareS32(op, player->unk_118, value);
         break;
     }
     case 16:
-        v1 = fn_7_4E28(trigger->unk_4, context->unk_248, trigger->unk_8);
+        v1 = Scenario_CompareS32(trigger->unk_4, context->unk_248, trigger->unk_8);
         break;
     case 17: {
         s32 id = trigger->unk_4;
@@ -637,7 +637,7 @@ s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
 }
 
 
-s32 fn_7_4E28(s32 op, s32 a, s32 b) {
+s32 Scenario_CompareS32(s32 op, s32 a, s32 b) {
     s32 result = 0;
 
     switch (op) {
@@ -678,7 +678,7 @@ s32 fn_7_4E28(s32 op, s32 a, s32 b) {
     return result;
 }
 
-s32 fn_7_4EF8(u32 op, f32 a, f32 b) {
+s32 Scenario_CompareF32(u32 op, f32 a, f32 b) {
     s32 result = 0;
 
     switch (op) {
@@ -727,7 +727,7 @@ static inline void set_slot(u8 *a,u8 *b,u32 *c,s32 slot,u32 x,u32 y,u32 flags) {
 static inline void clear_object_flags(StoryEventObject *obj,u32 high,u32 low) {
     *(u64 *)&obj->flags138 &= ~(((u64)high << 32) | low);
 }
-void fn_7_4FD0(StoryContext *arg0,StoryTrigger *arg1) {
+void Scenario_RunAction(StoryContext *arg0,StoryTrigger *arg1) {
     s32 i;
     s32 j;
     s32 end;

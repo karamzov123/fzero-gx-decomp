@@ -29,9 +29,9 @@ typedef struct {
 #include "game/game_main.h"
 #include "game/mode.h"
 
-extern void fn_1_12B4(void);
-extern void fn_1_12FC(void);
-extern void fn_1_1300(void);
+extern void mode_submode_error_init(void);
+extern void mode_submode_noop_main(void);
+extern void mode_submode_noop_exit(void);
 extern void fn_16_B24(void);
 extern void fn_16_CAC(void);
 extern void fn_16_DC8(void);
@@ -54,8 +54,8 @@ extern void fn_8006CE1C(f32);
 #include "rel/main_rel/task_manager.h"
 /* Startup still registers DrawOrdSys, also called directly without a context. */
 extern s32 fn_1_3F8C(const char *, void (*)(), void *, u32);
-extern u32 fn_1_7BA08(u16, u16, u16);
-extern void fn_1_7BA48(u8 *buf);
+extern u32 light_calc_buf_size(u16, u16, u16);
+extern void light_init_buf(u8 *buf);
 extern void sound_scene_begin(void);
 extern void fn_1_411A4(u32);
 extern u16 fn_1_A5D88(void);
@@ -3866,8 +3866,8 @@ void _prolog(void) {
     fn_1_435C(lbl_16_bss_14C);
     fn_1_435C(lbl_16_bss_150);
     fn_1_3F8C("DrawOrdSys", DrawOrdSys, 0, 14);
-    lbl_16_bss_0 = fn_1_45D0(__OSCurrHeap, fn_1_7BA08(0x20, 0x20, 0x40), "profile.c", VERSION_SELECT(171, 171, 168));
-    fn_1_7BA48(lbl_16_bss_0);
+    lbl_16_bss_0 = fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "profile.c", VERSION_SELECT(171, 171, 168));
+    light_init_buf(lbl_16_bss_0);
     fn_1_435C(lbl_16_bss_150);
     fn_1_3F8C("LightMain", LightMain, lbl_16_bss_0, 2);
     sound_scene_begin();
@@ -3927,12 +3927,12 @@ void _prolog(void) {
 }
 
 ProfileMode lbl_16_data_82C1C[6] = {
-        { "SMD_PROFILE_TOP", fn_1_12B4, fn_1_12FC, fn_1_1300 },
+        { "SMD_PROFILE_TOP", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit },
         { "SMD_PROFILE_MENU", fn_16_B24, fn_16_CAC, fn_16_DC8 },
         { "SMD_DRIVER_PROFILE", fn_16_1038, fn_16_14D4, fn_16_18CC },
         { "SMD_MACHINE_PROFILE", fn_16_1D18, fn_16_1F1C, fn_16_2054 },
         { "SMD_MOVIE_PROFILE", fn_16_2328, fn_16_23A8, fn_16_24A4 },
-        { "SMD_PROFILE_BOTTOM", fn_1_12B4, fn_1_12FC, fn_1_1300 },
+        { "SMD_PROFILE_BOTTOM", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit },
 };
 char lbl_16_data_82D24[12] = "vehicle/";
 char lbl_16_data_82D30[4] = "..";
@@ -3971,7 +3971,7 @@ extern void fn_1_451E4(void);
 extern void fn_1_469BC(void);
 #include "rel/main_rel/heap.h"
 extern void fn_1_8D168(ProfileSlot *);
-extern void fn_1_D3214(void);
+extern void reset_exec(void);
 void _epilog(void) {
     s16 i;
 
@@ -4034,7 +4034,7 @@ void _epilog(void) {
     while (fn_1_467F4() != 0) {
         fn_1_451E4();
         fn_1_3308();
-        fn_1_D3214();
+        reset_exec();
         VIWaitForRetrace();
     }
 #if VERSION == VERSION_PAL
@@ -4075,14 +4075,14 @@ void fn_16_96C(void) {
 /* --- rel/profile/fn_16_9EC.c --- */
 
 #include "rel/profile/profile_shared.h"
-extern void fn_1_3CC4(void);
+extern void timer_set_flag_da6(void);
 extern void fn_1_407C(void);
 
 
 void fn_16_9EC(void) {
     fn_1_435C(lbl_16_bss_14C);
     fn_1_407C();
-    fn_1_3CC4();
+    timer_set_flag_da6();
     fn_1_435C(lbl_16_bss_150);
     fn_1_407C();
 }

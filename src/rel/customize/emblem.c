@@ -58,14 +58,14 @@ extern void fn_3_1552C(void);
 extern void fn_3_1563C(void);
 extern void fn_3_156D0(void);
 extern void fn_3_15F44(s16);
-extern void fn_3_17098(void);
-extern void fn_3_170E0(void);
-extern void fn_3_177AC(GXColor);
-extern GXColor fn_3_17820(void);
-extern void fn_3_17830(void);
-extern void fn_3_17854(s16);
+extern void color_picker_init(void);
+extern void color_picker_update(void);
+extern void color_picker_set_color(GXColor);
+extern GXColor color_picker_get_color(void);
+extern void color_picker_reset_blend(void);
+extern void color_picker_draw(s16);
 extern void fn_3_BF1C(void);
-extern void fn_3_14778(u16, u16, u8, u32);
+extern void emblem_canvas_init(u16, u16, u8, u32);
 
 void emblem_maker_calc(void);
 void emblem_maker_disp(void);
@@ -186,10 +186,10 @@ void fn_3_130C8(void) {
     lbl_3_bss_A1778 = 0;
     lbl_3_bss_A1798 = 0;
     lbl_3_bss_A179C = 0;
-    fn_3_14778(0x40, 0x40, 0x10, 5);
+    emblem_canvas_init(0x40, 0x40, 0x10, 5);
     fn_3_1857C();
     fn_3_1552C();
-    fn_3_17098();
+    color_picker_init();
     fn_3_14080();
     lbl_3_bss_A1784 = &EDITOR.canvas;
     fn_1_47F74(0x86);
@@ -317,10 +317,10 @@ void emblem_maker_calc(void) {
         return;
     }
     if (saved != 0 && fn_3_19CE0() == 0) {
-        fn_3_170E0();
+        color_picker_update();
     } else {
         fn_3_156D0();
-        fn_3_170E0();
+        color_picker_update();
     }
 }
 
@@ -388,7 +388,7 @@ void emblem_maker_disp(void) {
         }
         fn_3_18960(c);
         fn_3_15F44(EDITOR.unk_14);
-        fn_3_17854(EDITOR.unk_14);
+        color_picker_draw(EDITOR.unk_14);
         fn_3_BF1C();
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (PPC_RLWNM(EDITOR.flags, 7, 31, 31)) {
@@ -569,7 +569,7 @@ void fn_3_14080(void) {
         lbl_3_bss_A17D4[i].canvas = lbl_3_bss_A1770[i];
         lbl_3_bss_A17D4[i].x = 31;
         lbl_3_bss_A17D4[i].y = 31;
-        lbl_3_bss_A17D4[i].color = fn_3_17820();
+        lbl_3_bss_A17D4[i].color = color_picker_get_color();
         lbl_3_bss_A17D4[i].unk_10 = 0;
     }
 }
@@ -599,8 +599,8 @@ void fn_3_141A8(u32 flags) {
     fn_80008BA8(EDITOR.canvas, UNDO.canvas, 0x2000);
     EDITOR.x = UNDO.x;
     EDITOR.y = UNDO.y;
-    fn_3_17830();
-    fn_3_177AC(UNDO.color);
+    color_picker_reset_blend();
+    color_picker_set_color(UNDO.color);
 }
 
 void fn_3_142C4(void) {
@@ -673,7 +673,7 @@ void fn_3_1445C(void) {
     }
     UNDO.x = EDITOR.x;
     UNDO.y = EDITOR.y;
-    UNDO.color = fn_3_17820();
+    UNDO.color = color_picker_get_color();
     UNDO.tool = fn_3_19C94();
     fn_80008BA8(UNDO.canvas, EDITOR.canvas, 0x2000);
 }

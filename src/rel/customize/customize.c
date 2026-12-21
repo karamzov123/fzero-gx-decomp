@@ -51,14 +51,14 @@ void fn_80074CF4(f32, f32, f32); /* dol/av/avmaterial.c */
 u16 fn_1_A5DB0(void); /* rel/main_rel/prog.c */
 u16 fn_1_A5D88(void); /* rel/main_rel/prog.c */
 void fn_1_411A4(u32); /* rel/main_rel/game_b.c */
-u32 fn_1_7BA08(u16, u16, u16); /* rel/main_rel/light.c */
-void fn_1_7BA48(void *); /* rel/main_rel/light.c */
+u32 light_calc_buf_size(u16, u16, u16); /* rel/main_rel/light.c */
+void light_init_buf(void *); /* rel/main_rel/light.c */
 s32 fn_1_465D0(char *, s32); /* rel/main_rel/load.c */
 void DrawOrdSys(void); /* rel/main_rel/ord_tbl.c */
 void LightMain(void *); /* rel/main_rel/light.c */
 void fn_3_11FA0(void); /* rel/customize/emb_paste_editor.c */
 void fn_3_130A8(void); /* rel/customize/emblem.c */
-void fn_1_3C78(void); /* rel/main_rel/_prolog_b.c */
+void timer_clear_flag_da4(void); /* rel/main_rel/_prolog_b.c */
 void fn_1_41A8(void); /* rel/main_rel/_prolog_b.c */
 void fn_1_6400(void); /* rel/main_rel/camera.c */
 void fn_1_8D168(void *); /* rel/main_rel/car.c */
@@ -70,7 +70,7 @@ void fn_1_53C9C(GXColor *, const char *, f32, f32, f32, f32, f32); /* rel/main_r
 u8 fn_1_F8C50(s32); /* rel/main_rel/spline_d.c */
 void CustomizeMemcardDisp(void); /* rel/customize/toolkit_b.c */
 u32 fn_1_B7F08(void); /* rel/main_rel/memcard.c */
-s32 fn_1_F7954(void); /* rel/main_rel/spline_c.c */
+s32 sync_game_progress_save(void); /* rel/main_rel/spline_c.c */
 void CD_PartsShopDisp(void); /* rel/customize/toolkit_b.c */
 s16 fn_1_F7B80(void); /* rel/main_rel/spline_d.c */
 void fn_80008BA8(void *, void *, u32); /* dol/render/render_util.c */
@@ -90,7 +90,7 @@ void fn_3_2B774(void); /* rel/customize/toolkit_b.c */
 void fn_1_4A00(s32, u8, void *); /* rel/main_rel/alloc.c */
 void sound_se_play(u32); /* rel/main_rel/sound.c */
 void fn_1_407C(void); /* rel/main_rel/_prolog_b.c */
-void fn_1_3CC4(void); /* rel/main_rel/_prolog_b.c */
+void timer_set_flag_da6(void); /* rel/main_rel/_prolog_b.c */
 void camera_update(void); /* rel/main_rel/camera.c */
 void fn_8006CE1C(f32); /* dol/lg/lg_view.c */
 void fn_1_48140(int); /* rel/main_rel/bitmap.c */
@@ -125,7 +125,7 @@ u32 fn_1_8D5F0(s16); /* rel/main_rel/car.c */
 s32 fn_1_F7BE4(s16); /* rel/main_rel/spline_d.c */
 s32 fn_1_152970(s16 *, s16 *, s16, u32, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
 int fn_1_4C10(void); /* rel/main_rel/alloc.c */
-void fn_1_1280(u32); /* rel/main_rel/mode.c */
+void mode_set_draw_flag(u32); /* rel/main_rel/mode.c */
 int fn_1_FD324(void *); /* rel/main_rel/bg_cas_c.c */
 int fn_1_FD844(void *, void *); /* rel/main_rel/bg_cas_c.c */
 void * fn_1_7F254(void *, s16); /* rel/main_rel/car.c */
@@ -133,8 +133,8 @@ void fn_1_FD27C(void *, void *); /* rel/main_rel/bg_cas_c.c */
 void fn_1_FDC00(void *, void *, f32); /* rel/main_rel/bg_cas_c.c */
 void fn_1_7F3AC(void *); /* rel/main_rel/car.c: defined with four parameters, called with one */
 void fn_3_11FB4(u8, u8, void *); /* rel/customize/emb_paste_editor.c (defined with a u32) */
-f32 fn_1_A6FE8(void); /* rel/main_rel/prog_b.c */
-void fn_1_DCE60(void *); /* rel/main_rel/bg_for.c: defined with a second (f32 aspect) parameter; callers pass one */
+f32 get_aspect_ratio(void); /* rel/main_rel/prog_b.c */
+void bg_for_init_camera(void *); /* rel/main_rel/bg_for.c: defined with a second (f32 aspect) parameter; callers pass one */
 void fn_1_80F1C(s32, void *); /* rel/main_rel/car.c */
 void fn_1_14DBCC(void *); /* rel/main_rel/sel_static_disp_c.c */
 void fn_80071718(void *); /* dol/av/avload.c */
@@ -145,7 +145,7 @@ void fn_1_80C18(void *, void *, s8); /* rel/main_rel/car.c */
 void fn_1_12A734(s32); /* rel/main_rel/archive.c */
 void fn_1_12A2D0(s32); /* rel/main_rel/archive.c */
 void fn_1_7F934(void *); /* rel/main_rel/car.c */
-void fn_1_15BB34(void *); /* rel/main_rel/bg_win.c */
+void cmd_code_init(void *); /* rel/main_rel/bg_win.c */
 s32 fn_8006FDEC(void); /* dol/av/avframe.c */
 void fn_1_F7D6C(void); /* rel/main_rel/spline_d.c */
 void fn_1_F7E24(void); /* rel/main_rel/spline_d.c */
@@ -157,7 +157,7 @@ void fn_1_F8A58(u32); /* rel/main_rel/spline_d.c */
 void fn_1_F83F0(s16); /* rel/main_rel/spline_d.c */
 void fn_1_F8C74(s32); /* rel/main_rel/spline_d.c */
 void fn_1_F8C00(s32); /* rel/main_rel/spline_d.c */
-u32 fn_1_15BBC4(void); /* rel/main_rel/bg_win.c (defined returning u16) */
+u32 cmd_code_update(void); /* rel/main_rel/bg_win.c (defined returning u16) */
 void fn_1_FDFF4(void); /* rel/main_rel/bg_cas_c.c */
 void fn_1_FC4E0(void *, int); /* rel/main_rel/bg_cas_c.c */
 u8 fn_1_B7C00(void); /* rel/main_rel/memcard.c */
@@ -193,9 +193,9 @@ void fn_1_B8E84(s32, u8 *, s32 *, s32 *); /* rel/main_rel/memcard.c */
 void fn_1_131084(void *, s32); /* rel/main_rel/custom_memcard.c */
 int fn_1_B7E98(int); /* rel/main_rel/memcard.c */
 void fn_1_131050(void *, s32); /* rel/main_rel/custom_memcard.c */
-void fn_1_12B4(void); /* rel/main_rel/mode.c */
-void fn_1_12FC(void); /* rel/main_rel/mode.c */
-void fn_1_1300(void); /* rel/main_rel/mode.c */
+void mode_submode_error_init(void); /* rel/main_rel/mode.c */
+void mode_submode_noop_main(void); /* rel/main_rel/mode.c */
+void mode_submode_noop_exit(void); /* rel/main_rel/mode.c */
 void fn_3_11FF0(void); /* rel/customize/emb_paste_editor.c */
 void fn_3_12910(void); /* rel/customize/emb_paste_editor.c */
 void fn_3_12B14(void); /* rel/customize/emb_paste_editor.c */
@@ -456,7 +456,7 @@ extern char *lbl_3_data_E1C[6];
 extern char *lbl_3_data_E40[6];
 extern const char *lbl_3_data_E80[2][6];
 extern char *lbl_3_data_F00[6];
-/* the shop's item table list (fn_1_15BB34) */
+/* the shop's item table list (cmd_code_init) */
 typedef struct {
     s32 count;
     u32 **tables;
@@ -1011,8 +1011,8 @@ void _prolog(void) {
     fn_1_47F74(0x89);
     fn_1_411A4(1);
     fn_1_411A4(3);
-    lbl_3_bss_10 = fn_1_45D0(__OSCurrHeap, fn_1_7BA08(0x20, 0x20, 0x40), "customize.c", VERSION_SELECT(0x40F, 0x436, 0x3F6));
-    fn_1_7BA48(lbl_3_bss_10);
+    lbl_3_bss_10 = fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "customize.c", VERSION_SELECT(0x40F, 0x436, 0x3F6));
+    light_init_buf(lbl_3_bss_10);
     fn_1_435C(lbl_3_bss_20850);
     fn_1_3F8C("LightMain", (TaskCallback)LightMain, lbl_3_bss_10, 2);
     {
@@ -1060,7 +1060,7 @@ void fn_3_844(void) {
 void fn_3_8F8(void) {
     fn_1_435C(lbl_3_bss_2084C);
     fn_1_407C();
-    fn_1_3CC4();
+    timer_set_flag_da6();
     camera_update();
     fn_1_435C(lbl_3_bss_20850);
     fn_1_407C();
@@ -1072,7 +1072,7 @@ void _epilog(void) {
     u16 i;
 
     fn_8006CE1C(0.0f);
-    fn_1_3C78();
+    timer_clear_flag_da4();
     fn_1_435C(lbl_3_bss_2084C);
     fn_1_41A8();
     fn_1_435C(lbl_3_bss_20850);
@@ -1134,7 +1134,7 @@ s32 fn_3_B68(s16 *index) {
 }
 
 CustomizeScene lbl_3_data_1230[21] = {
-    {"SMD_CUST_TOP", {fn_1_12B4, fn_1_12FC, fn_1_1300}},
+    {"SMD_CUST_TOP", {mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit}},
     {"SMD_CUST_MENU", {fn_3_3E58, fn_3_3F20, fn_3_41B0}},
     {"SMD_CUST_MEMCARD_SAVE", {fn_3_368C, fn_3_381C, fn_3_39F0}},
     {"SMD_CUST_MEMCARD_LOAD", {fn_3_14E4, fn_3_15A0, fn_3_33A0}},
@@ -2049,7 +2049,7 @@ void fn_3_39F0(void) {
     if ((s32)fn_1_B7F08() == 1 && save_unk_28 == 0 || save_unk_24 == 0) {
         fn_80008BA8(&lbl_3_bss_140[lbl_3_bss_F0.index], &lbl_3_bss_243C0, sizeof(MachineRecord));
     } else if ((s32)fn_1_B7F08() != 0 && save_unk_28 != 0) {
-        fn_1_F7954();
+        sync_game_progress_save();
     } else {
         if (lbl_3_bss_24374 != 0) {
             lbl_3_bss_24374(lbl_3_bss_24378);
@@ -2437,7 +2437,7 @@ void fn_3_48E0(void) {
     case 12:
         lbl_3_bss_0 = 1;
         lbl_3_bss_120 = 0x5d;
-        fn_1_1280(1);
+        mode_set_draw_flag(1);
         lbl_3_data_B4 = 0x60;
         customize_set_confirm(fn_3_AF8);
         lbl_3_bss_F0.flags |= 0x10000000;
@@ -2445,7 +2445,7 @@ void fn_3_48E0(void) {
     case 11:
         lbl_3_bss_0 = 1;
         lbl_3_bss_120 = 0x5d;
-        fn_1_1280(1);
+        mode_set_draw_flag(1);
         lbl_3_data_B4 = 0x5f;
         customize_set_confirm(fn_3_AF8);
         lbl_3_bss_F0.flags |= 0x10000000;
@@ -2839,7 +2839,7 @@ void fn_3_5500(void) {
         lbl_3_bss_6DD70 |= 1 << lbl_3_bss_F0.index;
         lbl_3_bss_0 = 1;
         lbl_3_bss_120 = 0x5D;
-        fn_1_1280(1);
+        mode_set_draw_flag(1);
         fn_1_FDFF4();
         lbl_3_data_B4 = 0x5F;
         lbl_3_bss_F0.flags |= 0x04000000;
@@ -2927,8 +2927,8 @@ void fn_3_5CE4(Vec3 *pos, Vec3 *target) {
     fn_80008BA8(&lbl_3_bss_6DD78.pos, &pos, sizeof(Vec3));
     fn_80008BA8(&lbl_3_bss_6DD78.target, &target, sizeof(Vec3));
     lbl_3_bss_6DD78.up = up;
-    fn_1_A6FE8();
-    fn_1_DCE60(&lbl_3_bss_6DD78);
+    get_aspect_ratio();
+    bg_for_init_camera(&lbl_3_bss_6DD78);
 }
 
 /* ==== fn_3_5D84 ==== */
@@ -3030,7 +3030,7 @@ void fn_3_61B8(void) {
     lbl_3_bss_120 = -1;
     fn_1_47F74(163);
     sound_bgm_play_new(lbl_1_bss_6EAD0->bgm, 15);
-    fn_1_15BB34(&lbl_3_data_115C);
+    cmd_code_init(&lbl_3_data_115C);
 }
 
 /* ==== fn_3_6270 ==== */
@@ -3068,7 +3068,7 @@ static inline void shop_input(void) {
     if (horiz == -1) {
         if (lbl_3_bss_8 != 0) {
             lbl_3_bss_120 = 0x5D;
-            fn_1_1280(1);
+            mode_set_draw_flag(1);
             lbl_3_data_B4 = 0x5C;
             lbl_3_bss_F0.flags |= 0x1000000;
         } else {
@@ -3224,7 +3224,7 @@ void fn_3_65B0(u32 value) {
 /* ==== fn_3_679C ==== */
 
 void fn_3_679C(void) {
-    u32 button = fn_1_15BBC4();
+    u32 button = cmd_code_update();
 
     if ((u16)button != 0xFFFF) {
         if (lbl_3_bss_7E080 == 0) {
@@ -4037,7 +4037,7 @@ void fn_3_8A90(void) {
                 sound_se_play(0xA9011100);
                 fn_1_FDFF4();
                 lbl_3_bss_120 = 0x5D;
-                fn_1_1280(1);
+                mode_set_draw_flag(1);
                 lbl_3_data_B4 = 0x5F;
                 customize_set_confirm(fn_3_B30);
                 lbl_3_bss_F0.flags |= 0x40000000;
@@ -4053,7 +4053,7 @@ void fn_3_8A90(void) {
             if (lbl_3_bss_6DD74 == 0) {
                 lbl_3_bss_0 = 1;
                 lbl_3_bss_120 = 0x5D;
-                fn_1_1280(1);
+                mode_set_draw_flag(1);
                 lbl_3_data_B4 = 0x5F;
                 customize_set_confirm(fn_3_B30);
                 lbl_3_bss_F0.flags |= 0x40000000;
@@ -4072,7 +4072,7 @@ void fn_3_8A90(void) {
             if (lbl_3_bss_6DD74 == 0) {
                 lbl_3_bss_0 = 1;
                 lbl_3_bss_120 = 0x5D;
-                fn_1_1280(1);
+                mode_set_draw_flag(1);
                 lbl_3_data_B4 = 0x6B;
                 customize_set_confirm(fn_3_B30);
                 lbl_3_bss_F0.flags |= 0x40000000;
@@ -4105,7 +4105,7 @@ void fn_3_8A90(void) {
                 lbl_3_bss_1A = 1;
             } else {
                 lbl_3_bss_120 = 0x5F;
-                fn_1_1280(1);
+                mode_set_draw_flag(1);
             }
             return;
         }
@@ -4120,7 +4120,7 @@ void fn_3_8A90(void) {
                 lbl_3_bss_1B = 1;
             } else {
                 lbl_3_bss_120 = 0x5F;
-                fn_1_1280(1);
+                mode_set_draw_flag(1);
             }
             return;
         }
@@ -4139,7 +4139,7 @@ void fn_3_8A90(void) {
             }
             fn_1_FDFF4();
             lbl_3_bss_120 = 0x5D;
-            fn_1_1280(1);
+            mode_set_draw_flag(1);
             lbl_3_data_B4 = 0x5F;
             customize_set_confirm(fn_3_B30);
             lbl_3_bss_F0.flags |= 0x40000000;
@@ -4150,7 +4150,7 @@ void fn_3_8A90(void) {
                     lbl_3_bss_0 = 1;
                 }
                 lbl_3_bss_120 = 0x5D;
-                fn_1_1280(1);
+                mode_set_draw_flag(1);
                 lbl_3_data_B4 = 0x6B;
                 customize_set_confirm(fn_3_B30);
                 lbl_3_bss_F0.flags |= 0x40000000;
@@ -4400,7 +4400,7 @@ void fn_3_A12C(void) {
         if (PAD_BIT(lbl_1_bss_9F8[ctrl].pressed.buttons, 8) || PAD_BIT(lbl_1_bss_9F8[ctrl].pressed.buttons, 9)) {
             if (lbl_3_bss_6DD74 == 0) {
                 lbl_3_bss_120 = 0x5D;
-                fn_1_1280(1);
+                mode_set_draw_flag(1);
                 fn_1_FDFF4();
                 lbl_3_data_B4 = 0x5F;
                 customize_set_confirm(fn_3_B30);
@@ -4419,7 +4419,7 @@ void fn_3_A12C(void) {
             if (lbl_3_bss_6DD74 == 0) {
                 lbl_3_bss_0 = 1;
                 lbl_3_bss_120 = 0x5D;
-                fn_1_1280(1);
+                mode_set_draw_flag(1);
                 fn_1_FDFF4();
                 lbl_3_data_B4 = 0x5F;
                 customize_set_confirm(fn_3_B30);
@@ -4438,7 +4438,7 @@ void fn_3_A12C(void) {
             if (lbl_3_bss_6DD74 == 0) {
                 lbl_3_bss_0 = 1;
                 lbl_3_bss_120 = 0x5D;
-                fn_1_1280(1);
+                mode_set_draw_flag(1);
                 fn_1_FDFF4();
                 lbl_3_data_B4 = 0x6C;
                 customize_set_confirm(fn_3_B30);
@@ -4466,7 +4466,7 @@ void fn_3_A12C(void) {
                         lbl_3_bss_1A = 1;
                     } else {
                         lbl_3_bss_120 = 0x5F;
-                        fn_1_1280(1);
+                        mode_set_draw_flag(1);
                     }
                 } else if ((s16)result == 12 &&
                            fn_3_837C(idx) == 1) {
@@ -4478,7 +4478,7 @@ void fn_3_A12C(void) {
                         lbl_3_bss_1B = 1;
                     } else {
                         lbl_3_bss_120 = 0x5F;
-                        fn_1_1280(1);
+                        mode_set_draw_flag(1);
                     }
                 } else if ((s16)result == -1) {
                     if (fn_3_837C(idx) == 1) {
@@ -4486,7 +4486,7 @@ void fn_3_A12C(void) {
                     }
                     fn_1_FDFF4();
                     lbl_3_bss_120 = 0x5D;
-                    fn_1_1280(1);
+                    mode_set_draw_flag(1);
                     lbl_3_data_B4 = 0x5F;
                     customize_set_confirm(fn_3_B30);
                     lbl_3_bss_F0.flags |= 0x20000000;
@@ -4497,7 +4497,7 @@ void fn_3_A12C(void) {
                             lbl_3_bss_0 = 1;
                         }
                         lbl_3_bss_120 = 0x5D;
-                        fn_1_1280(1);
+                        mode_set_draw_flag(1);
                         fn_1_FDFF4();
                         lbl_3_data_B4 = 0x6C;
                         customize_set_confirm(fn_3_B30);

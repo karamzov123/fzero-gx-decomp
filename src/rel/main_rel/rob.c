@@ -2984,10 +2984,10 @@ extern void fn_1_56018(s32);
 extern void fn_1_560F0(s32, void *);
 extern void fn_1_5616C(s32 value, f32 value1, f32 value2);
 extern void fn_1_56298(f32, f32, f32, f32);
-void fn_1_7C13C(Car *cars);
-void fn_1_7C1E8(CarTestLight *lights);
+void car_test_init_cars(Car *cars);
+void car_test_init_lights(CarTestLight *lights);
 static void fn_1_96C40_grid(s32 cx, s32 cz);
-extern void fn_1_A714C(f32 *, s32, s32, f32 *);
+extern void get_perspective(f32 *, s32, s32, f32 *);
 extern void fn_1_A8DD4(const char *format, ...);
 extern void fn_1_A8EB0(int, int);
 extern void fn_1_A8F40(u8 arg0);
@@ -5770,7 +5770,7 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
         } else {
             lbl_8006DFC4(car->unk_148[0].unk_8->unk_8 + part->unk_2 * 0x18C + 0x88);
         }
-        if (fn_1_54E34(&node->center, node->radius) != 0 || active != 0) {
+        if (test_sphere_in_frustum(&node->center, node->radius) != 0 || active != 0) {
             active = 1;
         } else {
             active = 0;
@@ -6524,25 +6524,25 @@ static inline void fn_1_95238_setPart(RobPartCtx *arg0, u16 id) {
 }
 
 void fn_1_95238(u32 arg0, EventList_95158 *arg1) {
-    u8 *v2;
-    u8 *v1;
+    EventList_95158 *v2;
+    EventList_95158 *v1;
     u32 v0;
 
     arg1->field_1 = 0;
     arg1->field_68 = 0.0f;
     arg1->field_6c = 0.0f;
-    v2 = (u8 *)arg1;
-    v1 = (u8 *)arg1;
+    v2 = arg1;
+    v1 = arg1;
     v0 = 0;
     while (v0 < arg1->count) {
-        fn_1_95238_setPart((RobPartCtx *)arg0, *(u16 *)(v2 + 2));
+        fn_1_95238_setPart((RobPartCtx *)arg0, v2->field_2);
         arg1->field_6c = arg1->field_6c + ((RobPartCtx *)arg0)->anim->unk_50;
-        *(f32 *)(v1 + 0x40) = ((RobPartCtx *)arg0)->anim->unk_50;
-        v2 += 2;
-        v1 += 4;
+        v1->field_40 = ((RobPartCtx *)arg0)->anim->unk_50;
+        v2 = (EventList_95158 *)((u8 *)v2 + 2);
+        v1 = (EventList_95158 *)((u8 *)v1 + 4);
         v0++;
     }
-    fn_1_95238_setPart((RobPartCtx *)arg0, *(u16 *)((u8 *)arg1 + 2));
+    fn_1_95238_setPart((RobPartCtx *)arg0, arg1->field_2);
 }
 /* fzgx:end fn_1_95238 */
 
@@ -7332,7 +7332,7 @@ void fn_1_96F20(CarData_96F20 *car) {
 
     camera_update_state(cam);
     lbl_8006E1F0(&sp10, 0.0f, 1.0f, 0.0f);
-    fn_1_A714C(&spC, 0, 0, &sp8);
+    get_perspective(&spC, 0, 0, &sp8);
 
     f31_val = lbl_8006D21C((0.5f * spC * 182.04445f));
 

@@ -10,33 +10,33 @@ void *memset(void *dst, int value, u32 size);
 
 SFXAWork lbl_12_bss_4C0;
 
-void fn_12_34A8(SFXAObject *object, s32 *low, s32 *high, s32 *reverse) {
+void SFXA_GetLuminance(SFXAObject *object, s32 *low, s32 *high, s32 *reverse) {
     *reverse = object->reverse_luminance;
     *low = object->luminance_low;
     *high = object->luminance_high;
 }
 
-void fn_12_34C4(SFXAObject *object, s32 low, s32 high, s32 reverse) {
+void SFXA_SetLuminance(SFXAObject *object, s32 low, s32 high, s32 reverse) {
     object->reverse_luminance = reverse;
     object->luminance_low = low;
     object->luminance_high = high;
     object->need_luminance_update = 1;
 }
 
-s32 fn_12_34DC(SFXAObject *object) {
+s32 SFXA_NeedLuminanceUpdate(SFXAObject *object) {
     return object->need_luminance_update;
 }
 
-void fn_12_34E4(SFXAObject *object, s32 adjustment, CFTArgbTable *table) {
-    fn_12_3B65C(table);
+void SFXA_ApplyDefaultTable(SFXAObject *object, s32 adjustment, CFTArgbTable *table) {
+    CFT_InitSplitLumaArgbTable(table);
 }
 
-void fn_12_3508(SFXAObject *object, s32 adjustment, CFTArgbTable *table) {
-    fn_12_3BEF0(object->reverse_luminance, object->luminance_low, object->luminance_high, table);
+void SFXA_UpdateLuminanceTable(SFXAObject *object, s32 adjustment, CFTArgbTable *table) {
+    CFT_InitAlphaRampArgbTable(object->reverse_luminance, object->luminance_low, object->luminance_high, table);
     object->need_luminance_update = 0;
 }
 
-void fn_12_354C(SFXAObject *object) {
+void SFXA_Destroy(SFXAObject *object) {
     if (object != 0) {
         object->active = 0;
         lbl_12_bss_4C0.active_count--;
@@ -56,7 +56,7 @@ static inline SFXAObject *sfxa_FindFreeObject(void) {
     return 0;
 }
 
-SFXAObject *fn_12_3570(void) {
+SFXAObject *SFXA_Create(void) {
     SFXAObject *object = sfxa_FindFreeObject();
 
     if (object == 0) {
@@ -71,10 +71,10 @@ SFXAObject *fn_12_3570(void) {
     return object;
 }
 
-void fn_12_35EC(void) {
+void SFXA_Finish(void) {
 }
 
-void fn_12_35F0(void) {
+void SFXA_Init(void) {
     memset(&lbl_12_bss_4C0, 0, sizeof(lbl_12_bss_4C0));
     lbl_12_bss_4C0.capacity = 8;
 }

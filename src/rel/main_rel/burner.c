@@ -780,7 +780,7 @@ void fn_1_98E18(fn_1_98E18_Burner *b) {
     r += 1.7f;
 
     lbl_8006DCA4();
-    if (fn_1_54E34( (fn_1_98E18_Vec *)(&p), r)) {
+    if (test_sphere_in_frustum( (fn_1_98E18_Vec *)(&p), r)) {
         lbl_8006DCA4();
         data = fn_1_5448C(&b->pos);
         event = (fn_1_98E18_Event *)fn_1_548AC(0xc);
@@ -849,12 +849,12 @@ typedef struct {
 
 
 extern f32 fn_1_9A0A8(fn_1_98F28_Owner *owner);
-extern f32 fn_1_A71AC(void);
+extern f32 get_perspective_tan(void);
 extern f32 lbl_8006D534(void *, void *);
 extern u32 fn_1_584AC(void);
 extern int fn_1_6EC0(u8);
-extern void fn_1_9E608(s32, fn_1_98F28_Sprite *);
-extern void fn_1_9EA94(fn_1_98F28_Sprite *);
+extern void bg_draw_sprite_list(s32, fn_1_98F28_Sprite *);
+extern void bg_draw_sprite(fn_1_98F28_Sprite *);
 extern void fn_1_6A0C(u8, void *);
 extern void lbl_8006D7B0(void);
 extern void lbl_8006DF44(void);
@@ -916,7 +916,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
         size *= 1.0f + (b->boost * b->boost) / 900.0f / 5.0f;
     }
     fade = 1.0f - 0.05f * (b->flags & 1);
-    dist = fn_1_A71AC();
+    dist = get_perspective_tan();
     dir = b->dir;
     lbl_8006DCA4();
     lbl_8006E1C0(&dir, &fwd);
@@ -956,7 +956,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
         if (owner->kind == 4) {
             sz *= 0.6f;
         }
-        if (fn_1_54E34(&emit->pos, sz)) {
+        if (test_sphere_in_frustum(&emit->pos, sz)) {
             fn_1_98F28_Sprite p;
             fn_1_98F28_Vec c;
             fn_80073778(emit->tex, 0);
@@ -973,7 +973,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
             p.color.g = __OSf32tou8(c.y);
             p.color.b = __OSf32tou8(c.z);
             p.color.a = 255;
-            fn_1_9EA94(&p);
+            bg_draw_sprite(&p);
         }
     }
 
@@ -985,7 +985,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
         if (owner->kind == 4) {
             sz *= 0.6f;
         }
-        if (fn_1_54E34(&emit->pos, sz)) {
+        if (test_sphere_in_frustum(&emit->pos, sz)) {
             fn_1_98F28_Sprite p;
             fn_1_98F28_Vec c;
             z = LC_MTX[11];
@@ -1006,7 +1006,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
             p.color.g = __OSf32tou8(c.y);
             p.color.b = __OSf32tou8(c.z);
             p.color.a = 255;
-            fn_1_9EA94(&p);
+            bg_draw_sprite(&p);
         }
     }
 
@@ -1021,7 +1021,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
             psvec_set(&pos, LC_MTX[11], LC_MTX[7], LC_MTX[3]);
             if (pos.z < 0.0f) {
                 sz = dist * (sz * (-0.2f * pos.z));
-                if (fn_1_54E34(&emit->pos, sz)) {
+                if (test_sphere_in_frustum(&emit->pos, sz)) {
                     fn_1_98F28_Sprite p;
                     fn_1_98F28_Vec c;
                     z = pos.z;
@@ -1044,10 +1044,10 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
                     lbl_8006E15C(1.0f, 0.6f, 1.0f);
                     psvec_set(&pos, LC_MTX[11], LC_MTX[7], LC_MTX[3]);
                     p.rot = (32768.0f * pos.x + 24576.0f * pos.y) / pos.z;
-                    fn_1_9EA94(&p);
+                    bg_draw_sprite(&p);
                     p.rot = (s16)((53248.0f * pos.x + 40960.0f * pos.y) / pos.z) + 0x6000;
                     p.size *= 0.75f;
-                    fn_1_9EA94(&p);
+                    bg_draw_sprite(&p);
                 }
             }
         }
@@ -1131,7 +1131,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
             fn_80073778(em->tex, 0);
             lbl_8006DCA4();
             if (n > 0) {
-                fn_1_9E608(n, buf);
+                bg_draw_sprite_list(n, buf);
             }
         }
     }
@@ -1223,7 +1223,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
                         fn_80073778(em->tex, 0);
                         lbl_8006DCA4();
                         if (n > 0) {
-                            fn_1_9E608(n, buf2);
+                            bg_draw_sprite_list(n, buf2);
                         }
                     }
                 }

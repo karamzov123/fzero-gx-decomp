@@ -38,7 +38,7 @@ int SFPTS_WritePtsQue(SfdHandle *handle, int buffer, SfdPtsEntry *entry) {
         return 0;
     }
     if (sfpts_Write(&handle->buffers[buffer].work.ring.pts_queue, entry) == -1) {
-        return fn_12_24A88(handle, 0xFF000421);
+        return sflib_RecordError(handle, 0xFF000421);
     }
     return 0;
 }

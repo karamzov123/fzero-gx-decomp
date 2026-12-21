@@ -159,7 +159,7 @@ extern void fn_1_870BC(u32, u32, u32, u32, u32, f32);
 extern void fn_1_87238(void *, s32, f32);
 extern void fn_1_151BDC(void *);
 extern u32 fn_1_14E2DC(u32, u32, f32);
-extern f32 fn_1_A6FE8(void);
+extern f32 get_aspect_ratio(void);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern void fn_800737E4(void *, s32);
 extern void fn_1_FD844(void *, void *);
@@ -179,14 +179,14 @@ extern void fn_1_FCFA4(void *);
 extern void fn_1_FD388(void *, f32);
 extern void fn_3_2C73C(void *, void *, Vec3, Vec3, S16Vec3, f32, f32);
 extern void lbl_8006E1D8(Vec3 *, f32, f32, f32);
-extern void fn_1_7BCCC(Vec3 *);
+extern void light_load_spec(Vec3 *);
 extern void GXInitLightPos(GXLightObj *, f32, f32, f32);
 extern void GXInitLightDir(GXLightObj *, f32, f32, f32);
 extern void GXInitLightSpot(GXLightObj *, f32, int);
 extern void GXInitLightColor(GXLightObj *, GXColor *);
 extern void GXInitLightDistAttn(GXLightObj *, f32, f32, int);
-extern void fn_1_7BB80(GXLightObj *, int);
-extern void fn_1_7BD6C(int);
+extern void light_load_obj(GXLightObj *, int);
+extern void light_set_mask(int);
 extern void fn_80074CF4(f32, f32, f32);
 extern void fn_1_FC414(void *, void *);
 extern void lbl_8006D5A4(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
@@ -1012,7 +1012,7 @@ void emblem_paste_disp(void) {
     u32 flags;
     S16Vec3 rot;
 
-    C_MTXPerspective(&projection, 55.0f, fn_1_A6FE8(), 0.1f, 90000.0f);
+    C_MTXPerspective(&projection, 55.0f, get_aspect_ratio(), 0.1f, 90000.0f);
     fn_800737E4(&projection, 0);
     fn_3_F878();
     if ((BIT(STATE.unk_C, 7) && STATE.unk_24 <= -15) || (BIT(STATE.unk_10, 8) && BIT(STATE.unk_C, 7))) {
@@ -1272,15 +1272,15 @@ void fn_3_F878(void) {
     lbl_8006DCA4();
     scale = 200.0f;
     lbl_8006E1D8(&pos, scale, scale, scale);
-    fn_1_7BCCC(&pos);
+    light_load_spec(&pos);
     GXInitLightPos(&light, pos.x, pos.y, pos.z);
     GXInitLightDir(&light, pos.x, pos.y, pos.z);
     GXInitLightSpot(&light, 0.0f, 0);
     color = (GXColor){255, 255, 255, 255};
     GXInitLightColor(&light, &color);
     GXInitLightDistAttn(&light, 0.0f, 0.0f, 0);
-    fn_1_7BB80(&light, 1);
-    fn_1_7BD6C(1);
+    light_load_obj(&light, 1);
+    light_set_mask(1);
     scale = 0.6f;
     fn_80074CF4(scale, scale, scale);
 }

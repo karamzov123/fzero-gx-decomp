@@ -88,11 +88,11 @@ int SFVOM_Pause(SfdHandle *handle, int state) {
 }
 
 int SFVOM_GetWrite(SfdHandle *handle, void *transfer) {
-    return fn_12_24A88(handle, 0xFF000701);
+    return sflib_RecordError(handle, 0xFF000701);
 }
 
 int SFVOM_AddWrite(SfdHandle *handle, int parameter, int value) {
-    return fn_12_24A88(handle, 0xFF000701);
+    return sflib_RecordError(handle, 0xFF000701);
 }
 
 int SFVOM_GetRead(SfdHandle *handle, SfdFrameTime **frame) {

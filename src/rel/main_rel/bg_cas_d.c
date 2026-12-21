@@ -105,7 +105,7 @@ extern u32 fn_1_914(void);
 extern void fn_1_9A7A8(u32 *value);
 extern void fn_1_9AD54(void);
 extern void fn_1_9AD88(void);
-extern void fn_1_9EDE8(void *);
+extern void bg_draw_quad(void *);
 extern void fn_8006E294(void *);
 extern void fn_8006EDBC(Vec3 *arg0, Vec3 *arg1, s16 *arg2, s16 *arg3);
 extern void lbl_8006D1BC(s32, f32 *, f32 *);
@@ -483,7 +483,7 @@ void fn_1_FF038(void *owner_raw) {
             mid.y = 0.5f * (a.y + b.y);
             mid.z = 0.5f * (a.z + b.z);
             dist = 0.9 * lbl_8006D0B4(mathutil_vec_distance_sq((Vec3 *)&a, (Vec3 *)&b));
-            if (fn_1_54E34(&mid, dist)) {
+            if (test_sphere_in_frustum(&mid, dist)) {
                 lbl_8006E1B0(&mid, &mid);
                 lbl_8006E1B0(&a, &a);
                 lbl_8006E1B0(&b, &b);
@@ -515,13 +515,13 @@ void fn_1_FF038(void *owner_raw) {
                     sprite.unk0 = 1.3f * (0.70710677f * width);
                     lbl_8006D758();
                     fn_80073778(owner->unk428->texobj, 0);
-                    fn_1_9EDE8(&sprite);
+                    bg_draw_quad(&sprite);
                 } else {
                     sprite.unk4 = width;
                     sprite.unk0 = 0.6f * (0.70710677f * width);
                     lbl_8006D758();
                     fn_80073778(owner->unk42C->texobj, 0);
-                    fn_1_9EDE8(&sprite);
+                    bg_draw_quad(&sprite);
                 }
                 lbl_8006DCA4();
                 if (e->active) {
@@ -722,7 +722,7 @@ void fn_1_FFA0C(void *em_raw) {
         if (p->life > 0) {
             size = p->size;
             lbl_8006DCA4();
-            if (fn_1_54E34(&p->pos, size)) {
+            if (test_sphere_in_frustum(&p->pos, size)) {
                 lbl_8006D9D8(&p->pos);
                 lbl_8006D7B0();
                 mathutil_mtxA_rotate_z(p->rot);
@@ -742,7 +742,7 @@ void fn_1_FFA0C(void *em_raw) {
                 fn_800728A8(1, 4, 1, 0);
                 lbl_8006D758();
                 fn_80073778(obj->texobj, 0);
-                fn_1_9EDE8(&params);
+                bg_draw_quad(&params);
             }
         }
     }
@@ -1172,7 +1172,7 @@ void fn_1_10069C(void *obj_raw) {
                     ratio = 3.8f * arg0->unk_8 + 1.0f;
                     grow = ratio < 1.0f ? 1.0f : ratio > 20.0f ? 20.0f : ratio;
                     lbl_8006DBAC((Vec3 *)&mtxC);
-                    if (fn_1_54E34(node, size * grow) == 0) {
+                    if (test_sphere_in_frustum(node, size * grow) == 0) {
                         goto next; /* goto: loop step */
                     }
                     lbl_8006E1B0((Fn183D28Vec3 *)node, (Fn183D28Vec3 *)&pos);

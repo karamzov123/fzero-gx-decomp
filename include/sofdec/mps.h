@@ -62,16 +62,16 @@ typedef struct MpsLibWork {
 #define MPS_DELIM_PKET 0x40000
 #define MPS_DELIM_END 0x80000
 
-int fn_12_654C(MpsHandle *handle, const u8 *data, int size, int *consumed, int *header_flags); /* MPS_DecHd */
+int mps_decode_stream(MpsHandle *handle, const u8 *data, int size, int *consumed, int *header_flags); /* MPS_DecHd */
 int fn_12_67A4(const u8 *data);                                      /* MPS_CheckDelim */
-int fn_12_683C(MpsHandle *handle, MpsPacketHeader *header);          /* MPS_GetPketHd */
-int fn_12_68D4(MpsHandle *handle, MpsSystemHeader *header);          /* MPS_GetLastSysHd */
-int fn_12_696C(MpsHandle *handle, MpsSystemHeader *header, int index); /* MPS_GetSysHd */
-int fn_12_6A18(MpsHandle *handle, MpsPackHeader *header);            /* MPS_GetPackHd */
-int fn_12_6A90(MpsHandle *handle);                                   /* MPS_Destroy */
-MpsHandle *fn_12_6B28(void);                                         /* MPS_Create */
-int fn_12_6CA8(MpsHandle *handle, MpsErrorFn callback, void *object); /* MPS_SetErrFn */
-void fn_12_6DE8(void);                                               /* MPS_Finish */
-int fn_12_6ECC(int handle_count, void *work);                        /* MPS_Init */
+int MPS_GetValuesAtA0(MpsHandle *handle, MpsPacketHeader *header);          /* MPS_GetPketHd */
+int MPS_GetValuesAt20(MpsHandle *handle, MpsSystemHeader *header);          /* MPS_GetLastSysHd */
+int MPS_GetValuesAt40Indexed(MpsHandle *handle, MpsSystemHeader *header, int index); /* MPS_GetSysHd */
+int MPS_GetValuesAt14(MpsHandle *handle, MpsPackHeader *header);            /* MPS_GetPackHd */
+int mps_free_handle(MpsHandle *handle);                                   /* MPS_Destroy */
+MpsHandle *mps_alloc_handle(void);                                         /* MPS_Create */
+int mps_set_error_callback(MpsHandle *handle, MpsErrorFn callback, void *object); /* MPS_SetErrFn */
+void mps_shutdown(void);                                               /* MPS_Finish */
+int mps_init(int handle_count, void *work);                        /* MPS_Init */
 
 #endif

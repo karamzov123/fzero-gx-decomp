@@ -6,12 +6,12 @@
 extern int MPV_GoNextDelimSj(SJ *sj);
 extern int MPV_MoveChunk(SJ *sj, int count, int size);
 
-void fn_12_A7B0(void *handle, SJ *sj) {
+void MPV_SkipToFrame(void *handle, SJ *sj) {
     MPVContext *mpv = handle;
     u32 state;
 
-    if (fn_12_CAB4(mpv)) {
-        fn_12_A660(0, 0xFF03020A);
+    if (MPV_CheckHandle(mpv)) {
+        MPV_ReportError(0, 0xFF03020A);
         return;
     }
 
@@ -31,12 +31,12 @@ void fn_12_A7B0(void *handle, SJ *sj) {
         }
     }
 
-    fn_12_A660(mpv, state);
+    MPV_ReportError(mpv, state);
 }
 
 extern int MPVHDEC_DecPicture(MPVContext *context, SJ *stream);
 
-extern int fn_12_20168(MPVContext *context, SJ *stream, MPVFrameBuffers *buffers);
+extern int MPVM2V_DecFrame(MPVContext *context, SJ *stream, MPVFrameBuffers *buffers);
 
 extern void fn_12_12564(void);
 
@@ -44,34 +44,34 @@ extern void fn_12_52E8(void);
 
 extern void MPVUMC_InitOutRfb(MPVContext *context);
 
-extern void fn_12_8B0C(MPVContext *context);
+extern void MPV_CMC_SetOutputStrides(MPVContext *context);
 
-extern void fn_12_8AEC(MPVContext *context);
+extern void MPV_CMC_SetBlockCounts(MPVContext *context);
 
 extern void fn_12_1258C(MPVContext *context);
 
-int fn_12_A858(void *handle, SJ *stream, MPVFrameBuffers *buffers) {
+int MPV_DecFrame(void *handle, SJ *stream, MPVFrameBuffers *buffers) {
     MPVContext *context = handle;
     u32 saved_gqr[8];
     int result;
     int initial_decoded;
     int initial_skipped;
 
-    if (fn_12_CAB4(context) != 0) {
-        return fn_12_A660(0, 0xFF030209);
+    if (MPV_CheckHandle(context) != 0) {
+        return MPV_ReportError(0, 0xFF030209);
     }
     fn_12_33698(saved_gqr);
     fn_12_12564();
     fn_12_52E8();
     if (context->field_12D4 == 2) {
-        return fn_12_20168(context, stream, buffers);
+        return MPVM2V_DecFrame(context, stream, buffers);
     }
     initial_decoded = context->error_info.decoded_count;
     initial_skipped = context->error_info.skipped_count;
     context->frame_buffers = *buffers;
     MPVUMC_InitOutRfb(context);
-    fn_12_8B0C(context);
-    fn_12_8AEC(context);
+    MPV_CMC_SetOutputStrides(context);
+    MPV_CMC_SetBlockCounts(context);
 
     result = MPVHDEC_DecPicture(context, stream);
     fn_12_1258C(context);
@@ -82,6 +82,6 @@ int fn_12_A858(void *handle, SJ *stream, MPVFrameBuffers *buffers) {
     return result;
 }
 
-// fn_12_A9C0: empty in retail (single blr).
-void fn_12_A9C0(void) {
+// MPV_FrmStub: empty in retail (single blr).
+void MPV_FrmStub(void) {
 }

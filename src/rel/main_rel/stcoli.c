@@ -299,15 +299,15 @@ typedef struct ColiRuntime {
 } ColiRuntime;
 
 extern void fn_800793D4(void *, int, u32);
-extern void fn_1_12860(void *, void *);
+extern void som_decode_mem(void *, void *);
 extern void fn_1_9D420(void *, s32);
 extern void fn_1_9D77C(void *, s32);
 extern u8 lbl_1_bss_3BC0[32];
 extern f32 lbl_1_bss_7AC88;
 extern f32 lbl_1_bss_7AC9C;
 
-void fn_1_13A28(Fn1_13A28 *arg0, s32 arg1);
-void fn_1_14DE8(s32 index);
+void adjust_model_tree_ptrs(Fn1_13A28 *arg0, s32 arg1);
+void stcoli_patch_course_models(s32 index);
 
 ColiHeader *lbl_1_bss_3BE0;
 ColiRuntime *lbl_1_bss_3BE4;
@@ -344,7 +344,7 @@ static inline Fn1_1384C_Found *fn_1_1384C_find(ColiElem *elem, Fn1_1384C_List **
     return 0;
 }
 
-void fn_1_1384C(Fn1_1384C_List **arg0) {
+void stcoli_bind_groups(Fn1_1384C_List **arg0) {
     Fn1_1384C_Bit *bits;
     u16 *idx;
     u8 *hdr;
@@ -377,7 +377,7 @@ void fn_1_1384C(Fn1_1384C_List **arg0) {
     }
 }
 
-void fn_1_13A28(Fn1_13A28 *arg0, s32 arg1) {
+void adjust_model_tree_ptrs(Fn1_13A28 *arg0, s32 arg1) {
     Fn1_13A28 *child;
 
     if (arg0->unk_04 != 0) {
@@ -423,7 +423,7 @@ void fn_1_13A28(Fn1_13A28 *arg0, s32 arg1) {
         s32 i;
         Fn1_13A28 *entry = arg0->unk_10;
         for (i = 0; i < arg0->unk_0c; entry += 1) {
-            fn_1_13A28(entry, arg1);
+            adjust_model_tree_ptrs(entry, arg1);
             i++;
         }
     }
@@ -510,7 +510,7 @@ static inline void init_runtimes(void) {
         }
 }
 
-void fn_1_13B98(s32 course, s32 initModels) {
+void stcoli_load(s32 course, s32 initModels) {
     char path[32];
     u8 file[0x5C];
     u32 compSize;
@@ -538,7 +538,7 @@ void fn_1_13B98(s32 course, s32 initModels) {
     if (fn_1_45850(file) == 0) {
         OSPanic((void *)("stcoli.c"), 0x185, (void *)("cannot Close"));
     }
-    fn_1_12860(compData, uncompData);
+    som_decode_mem(compData, uncompData);
     fn_1_46B4(__OSCurrHeap, compData, "stcoli.c", 0x189);
 
     lbl_1_bss_3BE0 = uncompData;
@@ -551,7 +551,7 @@ void fn_1_13B98(s32 course, s32 initModels) {
             RELOC(model->base);
             RELOC(model->unk_8);
             if (prev != model->unk_8) {
-                fn_1_13A28((struct Fn1_13A28 *)model->unk_8, (s32)lbl_1_bss_3BE0);
+                adjust_model_tree_ptrs((struct Fn1_13A28 *)model->unk_8, (s32)lbl_1_bss_3BE0);
             }
             prev = model->unk_8;
         }
@@ -732,13 +732,13 @@ void fn_1_13B98(s32 course, s32 initModels) {
     lbl_1_bss_7AC88 = *lbl_1_bss_3BE0->unk_90 / 512.0f;
     lbl_1_bss_7AC9C = 512.0f / *lbl_1_bss_3BE0->unk_90;
     if (lbl_1_bss_3BE0->models != NULL) {
-        fn_1_14DE8(course);
+        stcoli_patch_course_models(course);
     }
 }
 #undef OFFSET_TO_PTR
 #undef RELOC
 
-void fn_1_14CB4(void) {
+void stcoli_unload(void) {
     if (lbl_1_bss_3BE0 != NULL) {
         if (lbl_1_bss_3BE0->sub54 != NULL) {
             fn_1_9D77C(lbl_1_bss_3BE0->sub54, lbl_1_bss_3BE0->sub54Count);
@@ -751,7 +751,7 @@ void fn_1_14CB4(void) {
     }
 }
 
-void fn_1_14D5C(char *arg0, int arg1) {
+void stcoli_preload(char *arg0, int arg1) {
     char buffer[32];
 
     sprintf(buffer, "stage/COLI_COURSE%02d.lz", arg0);
@@ -762,7 +762,7 @@ void fn_1_14D5C(char *arg0, int arg1) {
     }
 }
 
-u32 fn_1_14DC4(void) {
+u32 stcoli_get_unk14(void) {
     if (lbl_1_bss_3BE0 != 0) {
         return (u32)lbl_1_bss_3BE0->unk_14;
     }
@@ -833,7 +833,7 @@ typedef struct StcoliPart {
     u8 pad_4E[2];
 } StcoliPart;
 
-void fn_1_14DE8(s32 index) {
+void stcoli_patch_course_models(s32 index) {
     StcoliEntry *entry;
     ColiModelRef *record;
     StcoliPart *part;

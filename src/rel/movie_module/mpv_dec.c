@@ -8,7 +8,7 @@ extern s16 *lbl_12_bss_6930;
 extern s16 *lbl_12_bss_6928;
 extern s16 *lbl_12_bss_691C;
 extern int MPV_GoNextDelimSj(SJ *stream);
-extern s32 fn_12_9594(MPVBitReader *state, MPVMotionInfo *code, s32 *out, s32 *base);
+extern s32 mpvdec_MotionSub(MPVBitReader *state, MPVMotionInfo *code, s32 *out, s32 *base);
 extern s16 *lbl_12_bss_6944;
 extern s16 *lbl_12_bss_6940;
 extern u32 lbl_12_bss_6924;
@@ -20,7 +20,7 @@ static inline void mpvdec_CallMacroblockCallback(MPVContext *context) {
     callback(argument);
 }
 
-void fn_12_8BD8(MPVContext *arg0, SJ *arg1) {
+void mpvdec_DecodeDMacroblocks(MPVContext *arg0, SJ *arg1) {
     SJCK localA;
     SJCK localB;
     s32 sh8;
@@ -191,7 +191,7 @@ static inline void mpvdec_InitMacroblockReader(const u8 *data, int extra_offset,
     }
 }
 
-void fn_12_8F80(MPVContext *context, SJ *stream) {
+void mpvdec_DecodeBMacroblocks(MPVContext *context, SJ *stream) {
     SJCK refill_remainder;
     SJCK final_remainder;
     int bit_offset;
@@ -323,10 +323,10 @@ void fn_12_8F80(MPVContext *context, SJ *stream) {
                 bit_offset;
             context->bit_reader.words = words;
             horizontal_result =
-                fn_12_9594( &context->bit_reader, &context->forward_motion,
+                mpvdec_MotionSub( &context->bit_reader, &context->forward_motion,
                            &context->forward_motion.horizontal,
                            &context->forward_motion.previous_horizontal);
-            vertical_result = fn_12_9594( &context->bit_reader, &context->forward_motion,
+            vertical_result = mpvdec_MotionSub( &context->bit_reader, &context->forward_motion,
                 &context->forward_motion.vertical,
                 &context->forward_motion.previous_vertical);
             bits = context->bit_reader.bits;
@@ -347,10 +347,10 @@ void fn_12_8F80(MPVContext *context, SJ *stream) {
                 bit_offset;
             context->bit_reader.words = words;
             horizontal_result =
-                fn_12_9594( &context->bit_reader, &context->backward_motion,
+                mpvdec_MotionSub( &context->bit_reader, &context->backward_motion,
                            &context->backward_motion.horizontal,
                            &context->backward_motion.previous_horizontal);
-            vertical_result = fn_12_9594( &context->bit_reader, &context->backward_motion,
+            vertical_result = mpvdec_MotionSub( &context->bit_reader, &context->backward_motion,
                 &context->backward_motion.vertical,
                 &context->backward_motion.previous_vertical);
             bits = context->bit_reader.bits;
@@ -453,7 +453,7 @@ void fn_12_8F80(MPVContext *context, SJ *stream) {
 }
 
 /* mpvdec_MotionSub, from the CC0 MK Deception reconstruction (mpv_dec.c); no pragma. */
-s32 fn_12_9594(MPVBitReader *state, MPVMotionInfo *code, s32 *out, s32 *base) {
+s32 mpvdec_MotionSub(MPVBitReader *state, MPVMotionInfo *code, s32 *out, s32 *base) {
     u32 bits = state->bits;
     s32 bit_offset = state->bit_offset;
     u32 next_bits = state->next_bits;
@@ -537,13 +537,13 @@ s32 fn_12_9594(MPVBitReader *state, MPVMotionInfo *code, s32 *out, s32 *base) {
     return result;
 }
 
-void fn_12_9730(MPVContext *context) {
+void mpvdec_ResetDcPredictors(MPVContext *context) {
     context->dc_predictor_y = 0x400;
     context->dc_predictor_cr = 0x400;
     context->dc_predictor_cb = 0x400;
 }
 
-void fn_12_9744(MPVMotionInfo *motion) {
+void mpvdec_ResetMotionInfo(MPVMotionInfo *motion) {
     motion->previous_horizontal = 0;
     motion->previous_vertical = 0;
     motion->horizontal = 0;
@@ -556,7 +556,7 @@ extern s16 *lbl_12_bss_692C;
 extern int MPV_GoNextDelimSj(SJ *);
 
 /* Decodes the macroblocks of a P picture (forward prediction only). */
-void fn_12_975C(MPVContext *context, SJ *stream) {
+void mpvdec_DecodePMacroblocks(MPVContext *context, SJ *stream) {
     SJCK refill_remainder;
     SJCK final_remainder;
     int bit_offset;
@@ -692,10 +692,10 @@ void fn_12_975C(MPVContext *context, SJ *stream) {
                 bit_offset;
             context->bit_reader.words = words;
             horizontal_result =
-                fn_12_9594( &context->bit_reader, &context->forward_motion,
+                mpvdec_MotionSub( &context->bit_reader, &context->forward_motion,
                            &context->forward_motion.horizontal,
                            &context->forward_motion.previous_horizontal);
-            vertical_result = fn_12_9594( &context->bit_reader, &context->forward_motion,
+            vertical_result = mpvdec_MotionSub( &context->bit_reader, &context->forward_motion,
                 &context->forward_motion.vertical,
                 &context->forward_motion.previous_vertical);
             bits = context->bit_reader.bits;
@@ -789,7 +789,7 @@ void fn_12_975C(MPVContext *context, SJ *stream) {
     MPV_GoNextDelimSj( stream);
 }
 
-void fn_12_9D08(MPVContext *arg0, SJ *arg1) {
+void mpvdec_DecodeIMacroblocks(MPVContext *arg0, SJ *arg1) {
     SJCK localA;
     SJCK localB;
     s32 sh8;

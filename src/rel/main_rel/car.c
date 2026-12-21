@@ -2191,7 +2191,7 @@ extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 arg2, u32 arg3, u32 arg
 extern s32 __cvt_fp2unsigned(f32);
 extern s16 camera_get_entry_field_0xa4(u32);
 extern s32 camera_get_values(f32 *, f32 *);
-extern void fn_1_1071C0(void);
+extern void get_line_clear(void);
 extern void fn_1_12A2B8(u32 value);
 extern void fn_1_12A2C4(u32);
 extern void fn_1_12A2D0(s32);
@@ -2237,8 +2237,8 @@ extern void fn_1_25004(void *);
 extern void fn_1_250F8(CarBody *);
 extern void fn_1_266A8(CarBody *);
 extern MachineRecord *fn_1_36AD0(void);
-extern void fn_1_3BDC(s32);
-extern s16 fn_1_3C18(s32);
+extern void timer_slot_start(s32);
+extern s16 timer_slot_elapsed_us(s32);
 extern void fn_1_3EF14(void *);
 extern s32 fn_1_3EFA8(void);
 extern s16 fn_1_3F0C8(void);
@@ -2253,8 +2253,8 @@ extern void fn_1_43F4(void);
 extern s32 fn_1_46C70();
 extern void fn_1_4FC50(u32, u32, u16, u16, u32);
 extern void DrawOrdSys(void);
-extern void fn_1_550A8(void);
-extern void fn_1_550E0(void);
+extern void frustum_save(void);
+extern void frustum_restore(void);
 extern void fn_1_55210(void *);
 extern void fn_1_55628(Sig_fn_1_55628_Fn1_55628Object *);
 extern void fn_1_55FD0(f32, f32, f32);
@@ -2265,23 +2265,23 @@ extern void fn_1_56298(f32, f32, f32, f32);
 extern void fn_1_5631C(GXColor *);
 extern void fn_1_5634C(u32);
 extern void fn_1_566EC(s32, s32);
-extern void fn_1_5672C(void *, int);
-extern void fn_1_56858(void *, int);
-extern void fn_1_568EC(void *, void *, void *);
-extern void fn_1_568F8(void *);
-extern void fn_1_56D4C(void *);
-extern void fn_1_5745C(void *, GXColor *);
+extern void shadowmap_init(void *, int);
+extern void shadowmap_free(void *, int);
+extern void shadowmap_set_target(void *, void *, void *);
+extern void shadowmap_render(void *);
+extern void shadowmap_update(void *);
+extern void shadowmap_queue_quad(void *, GXColor *);
 extern void fn_1_591A0(s32 id);
 extern void fn_1_68B6C(s8, s8);
 extern void fn_1_6914(u32 index, u32 *output);
 extern u32 fn_1_6EC0(u8);
 extern s16 fn_1_7B054(void);
-void fn_1_7C13C(Car *cars);
-void fn_1_7C1E8(CarTestLight *lights);
+void car_test_init_cars(Car *cars);
+void car_test_init_lights(CarTestLight *lights);
 static void fn_1_96C40_grid(s32 cx, s32 cz);
 extern void fn_1_983CC(void *, void *);
 extern s32 fn_1_A5DC4(void);
-extern f32 fn_1_A71AC(void);
+extern f32 get_perspective_tan(void);
 extern s32 fn_1_A728C(u8);
 extern void fn_1_A7294(void *, u32);
 extern void fn_1_A744C(void *, u32);
@@ -2290,12 +2290,12 @@ extern void fn_1_A77DC(void *);
 extern void fn_1_A7854(void *, void *);
 extern void fn_1_A8DD4(const char *format, ...);
 extern void fn_1_A8EF8(s16, s16);
-extern void fn_1_C40A0(CarBody *);
-extern void fn_1_C487C(CarBody *);
-extern void fn_1_C489C(CarBody *);
-extern void fn_1_C4ABC(void);
-extern void fn_1_C6ED4(CarBody *);
-extern void fn_1_C6F80(u8);
+extern void enemy_ctrl_setup_racers(CarBody *);
+extern void enemy_ctrl_reset_ai_wrapper(CarBody *);
+extern void enemy_ctrl_reset_ai(CarBody *);
+extern void enemy_ctrl_update_ai(void);
+extern void enemy_ctrl_apply_ai_output(CarBody *);
+extern void enemy_ctrl_set_mode_flag(u8);
 extern CarTexList *fn_1_D3884(char *);
 extern int fn_1_F7BE4(s16 arg0);
 extern void fn_1_FC414(void *, u32);
@@ -4966,7 +4966,7 @@ void fn_1_82724(void *arg0, void *arg1, CarInitInput *input, u32 count, u32 arg4
     {
         int shadowMode = lbl_1_bss_6D84A;
         lbl_1_bss_6D844 = shadow;
-        fn_1_5672C(shadow, shadowMode);
+        shadowmap_init(shadow, shadowMode);
     }
     fn_1_A7294(lbl_1_bss_6D83C, count);
     fn_1_A744C(lbl_1_bss_6D83C, count);
@@ -4992,10 +4992,10 @@ void fn_1_82724(void *arg0, void *arg1, CarInitInput *input, u32 count, u32 arg4
     objectBase = lbl_1_bss_6D83C;
     for (i = 0; i < count; i++, runtimeBase++, shadowBase++, objectBase++) {
         fn_1_435C(arg0);
-        fn_1_3F8C((char *)(data + 0x14d4), fn_1_56D4C, shadowBase, 0x16);
+        fn_1_3F8C((char *)(data + 0x14d4), shadowmap_update, shadowBase, 0x16);
         fn_1_435C(arg1);
-        fn_1_568EC(shadowBase, runtimeBase, objectBase);
-        fn_1_3F8C((char *)(data + 0x14e4), fn_1_568F8, shadowBase, 0);
+        shadowmap_set_target(shadowBase, runtimeBase, objectBase);
+        fn_1_3F8C((char *)(data + 0x14e4), shadowmap_render, shadowBase, 0);
         fn_1_3F8C((char *)(data + 0x14f8), fn_1_84860, objectBase, 0x11);
         if (lbl_1_bss_960 == 10)
             continue;
@@ -5232,9 +5232,9 @@ CarBody *fn_1_83070(void *arg0, u32 unused, F83070Setup *items, u32 count)
             car->unk_484 = (u32)fn_1_45D0(__OSCurrHeap, 0x88, lbl_1_data_1FFF0, 0x919);
             ((CarUnk484 *)car->unk_484)->heap = __OSCurrHeap;
             car->unk_50E = 0;
-            fn_1_C487C(car);
+            enemy_ctrl_reset_ai_wrapper(car);
             fn_1_43E8(1);
-            fn_1_3F8C(lbl_1_data_20700, fn_1_C4ABC, car, 3);
+            fn_1_3F8C(lbl_1_data_20700, enemy_ctrl_update_ai, car, 3);
             fn_1_43F4();
         } else {
             car->unk_0 &= 0xFBFFFDFF;
@@ -5246,7 +5246,7 @@ CarBody *fn_1_83070(void *arg0, u32 unused, F83070Setup *items, u32 count)
     fn_1_8176C(0);
     lbl_1_bss_6D970 = 0;
     DCFlushRange(lbl_1_bss_6D838, lbl_1_bss_6D84A * 0x620);
-    fn_1_C6F80(0);
+    enemy_ctrl_set_mode_flag(0);
     return lbl_1_bss_6D838;
 }
 /* fzgx:end fn_1_83070 */
@@ -5395,7 +5395,7 @@ void fn_1_83858(CarBody *car) {
     if (car->unk_0 & 0x80) {
         fn_1_83858_clear(car);
     } else if (car->unk_0 & 0x4000000) {
-        fn_1_C6ED4(car);
+        enemy_ctrl_apply_ai_output(car);
         if (lbl_1_bss_6D820 != 0 && ((lbl_1_bss_9F8.unk_1C >> 10) & 1)) {
             fn_1_8DAB4();
         }
@@ -5516,14 +5516,14 @@ s8 fn_1_83D28(Car *car, f32 scale)
     }
     diameter = 2.0f * object->radius * scale;
     lbl_8006DFE8(car->body->mtx);
-    if (fn_1_54E34(&object->center, object->radius) == 0) {
+    if (test_sphere_in_frustum(&object->center, object->radius) == 0) {
         return 5;
     }
     lbl_8006E1B0(&object->center, &vector);
     if (vector.z > -1.1920928955078125e-7f) {
         return level;
     }
-    depth = -vector.z * fn_1_A71AC();
+    depth = -vector.z * get_perspective_tan();
     mode = fn_1_84644(car->body);
     lbl_1_bss_6D980[car->index] = 0;
     distance = 240.0f * diameter / depth;
@@ -5599,7 +5599,7 @@ f32 fn_1_84038(Car *obj, s16 index, u8 use_table, f32 value) {
         return (1000.0f);
     }
 
-    return (240.0f) * ((2.0f) * model->radius * saved_value) / (-result.value * fn_1_A71AC());
+    return (240.0f) * ((2.0f) * model->radius * saved_value) / (-result.value * get_perspective_tan());
 }
 /* fzgx:end fn_1_84038 */
 
@@ -6086,7 +6086,7 @@ void fn_1_84860(Car *car) {
     }
     if (0.0f != scale) {
         lbl_8006DFE8((void *)body->mtx);
-        if (fn_1_54E34((void *)&target->center, target->radius) != 0) {
+        if (test_sphere_in_frustum((void *)&target->center, target->radius) != 0) {
             fn_1_566EC(1, 0xff);
             if (!(car->unk_390 & 0x200000) && 1.0f == scale) {
                 if (fn_1_3EFA8() == 0) {
@@ -6124,7 +6124,7 @@ void fn_1_84860(Car *car) {
             shadow.g = 0;
             shadow.b = 0;
             shadow.a = 128.0f * scale;
-            fn_1_5745C((u8 *)lbl_1_bss_6D844 + body->index * 0x4c, &shadow);
+            shadowmap_queue_quad((u8 *)lbl_1_bss_6D844 + body->index * 0x4c, &shadow);
         }
     }
 
@@ -6289,7 +6289,7 @@ void fn_1_854D4(void) {
             car->unk_49C = 0;
         }
     }
-    fn_1_1071C0();
+    get_line_clear();
     fn_1_46B4(__OSCurrHeap, lbl_1_bss_6D838, (const char *)lbl_1_data_1FFF0, 0xdeb);
     lbl_1_bss_6D838 = 0;
     lbl_1_bss_6D84A = 0;
@@ -6307,7 +6307,7 @@ void fn_1_85688(void) {
     s32 cnt;
     u32 t;
 
-    fn_1_56858((void *)lbl_1_bss_6D844, lbl_1_bss_6D84A);
+    shadowmap_free((void *)lbl_1_bss_6D844, lbl_1_bss_6D84A);
     fn_1_46B4(__OSCurrHeap, lbl_1_bss_6D844, lbl_1_data_1FFF0, 0xdfa);
 
     i = 0;
@@ -6609,12 +6609,12 @@ void fn_1_861B4(void) {
     car = lbl_1_bss_6D838;
     while (i < (s8)lbl_1_bss_6D84A) {
         if (car->unk_0 & 0x04000000) {
-            fn_1_C489C(car);
+            enemy_ctrl_reset_ai(car);
         }
         i++;
         car++;
     }
-    fn_1_C40A0(lbl_1_bss_6D838);
+    enemy_ctrl_setup_racers(lbl_1_bss_6D838);
 }
 /* fzgx:end fn_1_861B4 */
 
@@ -10570,7 +10570,7 @@ s32 fn_1_8D210(fn_1_8D210_car *car, fn_1_8D210_callback callback, u32 arg, s32 e
     GXGetViewportv( (f32*)(local_34));
     GXGetScissor( (u32 *)(local_14), (u32 *)(local_10), (u32 *)(local_c), (u32 *)(local_8));
     GXGetProjectionv( (f32*)(local_18));
-    fn_1_550A8();
+    frustum_save();
     C_MTXPerspective( (f32 *)(local_4c), car->field_44, car->field_48, car->field_4c, car->field_50);
     fn_800737E4(local_4c, 0);
     GXSetViewport(car->position[0], car->position[1], car->position[2], car->position[3], car->position[4], car->position[5]);
@@ -10590,7 +10590,7 @@ s32 fn_1_8D210(fn_1_8D210_car *car, fn_1_8D210_callback callback, u32 arg, s32 e
         GXInvalidateTexAll();
     }
     fn_80074918(1, 3, 0);
-    fn_1_550E0();
+    frustum_restore();
     lbl_8006DD14(local_8c, lbl_801A6D00->mtxB);
     GXSetViewport(*(f32 *)&local_34[0], *(f32 *)&local_34[4], *(f32 *)&local_34[8], *(f32 *)&local_34[12],
                 *(f32 *)&local_34[16], *(f32 *)&local_34[20]);
@@ -10616,7 +10616,7 @@ u32 fn_1_8D3F8(Fn1_8D3F8Car *car, u32 arg1, u32 (*callback)(u32), u32 arg3) {
     GXGetViewportv(local_18);
     GXGetScissor( &local_08, &local_0c, &local_10, &local_14);
     GXGetProjectionv((f32 *)local_30);
-    fn_1_550A8();
+    frustum_save();
     C_MTXPerspective( (f32 *)(local_7c), car->field_44, car->field_48, car->field_4c, car->field_50);
     fn_800737E4(local_7c, 0);
     GXSetViewport(car->field_00, car->field_04, car->field_08, car->field_0c, car->field_10, car->field_14);
@@ -10636,7 +10636,7 @@ u32 fn_1_8D3F8(Fn1_8D3F8Car *car, u32 arg1, u32 (*callback)(u32), u32 arg3) {
     GXCopyTex(car->field_60, car->field_38);
     GXInvalidateTexAll();
     fn_80074918(1, 3, 0);
-    fn_1_550E0();
+    frustum_restore();
     lbl_8006DD14(local_4c, lbl_801A6D00->mtxB);
     GXSetViewport(local_18[0], local_18[1], local_18[2], local_18[3], local_18[4], local_18[5]);
     fn_80074188(local_08, local_0c, local_10, local_14);
@@ -10742,9 +10742,9 @@ void fn_1_8D894(CarBody *car) {
     } else {
         ((CarUnk484 *)obj)->heap = __OSCurrHeap;
         *((u8 *)car + 0x50E) = 1;
-        fn_1_C487C((void *)car);
+        enemy_ctrl_reset_ai_wrapper((void *)car);
         fn_1_43E8(1);
-        obj = (u32)fn_1_3F8C(lbl_1_data_20700, fn_1_C4ABC, car, 3);
+        obj = (u32)fn_1_3F8C(lbl_1_data_20700, enemy_ctrl_update_ai, car, 3);
         lbl_1_bss_6D86C[(s8)car->unk_474] = obj;
         fn_1_43F4();
         lbl_1_bss_6D868[(s8)car->unk_474] = car->index;
@@ -10771,9 +10771,9 @@ void fn_1_8D988(void) {
         }
         ((CarUnk484 *)car->unk_484)->heap = __OSCurrHeap;
         car->unk_50E = 1;
-        fn_1_C487C(car);
+        enemy_ctrl_reset_ai_wrapper(car);
         fn_1_43E8(1);
-        lbl_1_bss_6D86C[car->unk_474] = (u32)fn_1_3F8C(lbl_1_data_20700, fn_1_C4ABC, car, 3);
+        lbl_1_bss_6D86C[car->unk_474] = (u32)fn_1_3F8C(lbl_1_data_20700, enemy_ctrl_update_ai, car, 3);
         fn_1_43F4();
         lbl_1_bss_6D868[car->unk_474] = car->index;
         car->unk_474 = -1;
@@ -10882,9 +10882,9 @@ void fn_1_8DBB0(void) {
              * s32 level MWCC takes the counter from it and the result dies before the calls (62 lines). */
             level = got;
             car->lod = level;
-            fn_1_3BDC(0);
+            timer_slot_start(0);
             fn_1_84860((void *)car);
-            row[level] = fn_1_3C18(0);
+            row[level] = timer_slot_elapsed_us(0);
             lod = got;
         }
         row += 5;

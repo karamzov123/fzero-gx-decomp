@@ -207,7 +207,7 @@ typedef struct Fn1C6ED4Enemy {
 
 
 extern void fn_1_17920(u32 a, s32 b, f32 c);
-extern void *fn_1_14DC4(void);
+extern void *stcoli_get_unk14(void);
 extern void *fn_1_14F04(void);
 extern void fn_1_207DC(struct Sig_fn_1_207DC_A *lane, f32 t, f32 *dst);
 extern u32 fn_1_214C4(f32 *out, f32 pos, u32 prev);
@@ -226,8 +226,8 @@ extern f32 fn_1_8CA70(u32 a, s32 b);
 extern f32 fn_1_8CAF4(s32 a, s32 b);
 extern s32 fn_1_8DB94(void);
 extern u32 fn_1_F47AC(void);
-extern void fn_1_12F4A8(Machine *m);
-extern void fn_1_130C84(Machine *car);
+extern void enemy_ctrl_d_update_mode(Machine *m);
+extern void enemy_ctrl_d_update_formation(Machine *car);
 extern void fn_80006E10(u32 arg0);
 extern s16 lbl_8006D24C(f32 x, f32 y);
 extern u32 fn_800793D4(void *arg0, u32 arg1, u32 arg2);
@@ -460,8 +460,8 @@ f32 lbl_1_bss_7AC9C;
 #define cpu_seed lbl_1_data_3D230
 #define cpu_params lbl_1_rodata_51A8
 
-void fn_1_C40A0(Machine *racer);
-void fn_1_C489C(void *arg0);
+void enemy_ctrl_setup_racers(Machine *racer);
+void enemy_ctrl_reset_ai(void *arg0);
 
 #define LINE(lane, i) cpu_lines[((lane) << 9) + (i)]
 
@@ -521,7 +521,7 @@ static void cpu_deal_slots(Machine *car, CpuBlock *ai) {
     }
 }
 
-u32 fn_1_C39FC(void) {
+u32 enemy_ctrl_get_unk_3d230(void) {
     return lbl_1_data_3D230;
 }
 
@@ -604,7 +604,7 @@ static inline void GenerateLines(s32 index) {
     }
 }
 
-void fn_1_C3A0C(Machine *arg0, f32 arg1) {
+void enemy_ctrl_init(Machine *arg0, f32 arg1) {
     EnemyTrack *track;
     s32 loaded;
     EnemyFile *fp;
@@ -662,7 +662,7 @@ void fn_1_C3A0C(Machine *arg0, f32 arg1) {
         }
     }
 
-    lbl_1_bss_7AC8C = (CpuZone *)fn_1_14DC4();
+    lbl_1_bss_7AC8C = (CpuZone *)stcoli_get_unk14();
     {
         s32 mode = lbl_1_bss_960;
         if (mode == 9) {
@@ -698,10 +698,10 @@ void fn_1_C3A0C(Machine *arg0, f32 arg1) {
         lbl_1_bss_7AC48 = newLines;
         GenerateLines(0);
     }
-    fn_1_C40A0(arg0);
+    enemy_ctrl_setup_racers(arg0);
 }
 
-void fn_1_C40A0(Machine *racer) {
+void enemy_ctrl_setup_racers(Machine *racer) {
     CpuBlock *sub;
     s32 offset;
     u32 i;
@@ -857,7 +857,7 @@ void EnemyTotalControlMain(Machine *cars) {
     }
 }
 
-void fn_1_C47B4(void) {
+void enemy_ctrl_cleanup(void) {
     if (lbl_1_bss_7AC48 != NULL) {
         fn_1_46B4(__OSCurrHeap, lbl_1_bss_7AC48, "enemy_ctrl.c", 0x4af);
     }
@@ -870,8 +870,8 @@ void fn_1_C47B4(void) {
     lbl_1_bss_7AC50 = NULL;
 }
 
-void fn_1_C487C(void *arg0) {
-    fn_1_C489C(arg0);
+void enemy_ctrl_reset_ai_wrapper(void *arg0) {
+    enemy_ctrl_reset_ai(arg0);
 }
 
 static inline f64 clamp_value(f32 x) {
@@ -880,7 +880,7 @@ static inline f64 clamp_value(f32 x) {
     return x;
 }
 
-void fn_1_C489C(void *arg0) {
+void enemy_ctrl_reset_ai(void *arg0) {
     Machine *car = (Machine *)arg0;
     CpuBlock *ai;
     u32 saved_40;
@@ -945,7 +945,7 @@ void fn_1_C489C(void *arg0) {
 
 /* the CPU random generator */
 
-/* the strings of fn_1_C47B4 */
+/* the strings of enemy_ctrl_cleanup */
 
 #define abs(x) PPC_ABS(x)
 
@@ -986,7 +986,7 @@ static inline u8 cpu_wanted_state(Progress *prog) {
     }
 }
 
-void fn_1_C4ABC(Machine *car) {
+void enemy_ctrl_update_ai(Machine *car) {
     f32 boost;
     f32 a[3];
     f32 b[3];
@@ -1064,11 +1064,11 @@ void fn_1_C4ABC(Machine *car) {
         return;
     }
     if (ai->flags & 1) {
-        fn_1_12F4A8(car);
+        enemy_ctrl_d_update_mode(car);
         return;
     }
     if ((ai->flags >> 1) & 1) {
-        fn_1_130C84(car);
+        enemy_ctrl_d_update_formation(car);
         return;
     }
 
@@ -1859,7 +1859,7 @@ void fn_1_C4ABC(Machine *car) {
     ai->last_pos = prog->unk_100;
 }
 
-void fn_1_C6ED4(Fn1C6ED4Enemy *self) {
+void enemy_ctrl_apply_ai_output(Fn1C6ED4Enemy *self) {
     Fn1C6ED4Data *data = self->data;
 
     self->output_1fc = data->value_4;
@@ -1882,11 +1882,11 @@ void fn_1_C6ED4(Fn1C6ED4Enemy *self) {
     }
 }
 
-u32 fn_1_C6F70(void) {
+u32 enemy_ctrl_get_line_data(void) {
     return (u32)lbl_1_bss_7AC54;
 }
 
-void fn_1_C6F80(u8 value) {
+void enemy_ctrl_set_mode_flag(u8 value) {
     lbl_1_bss_7AC90 = value;
 }
 

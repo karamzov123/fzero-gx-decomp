@@ -190,7 +190,7 @@ extern void fn_1_3CF0(u32, u32);
 extern u16 fn_1_3F8C(const char *, void (*)(), void *, s32);
 extern u32 fn_1_435C(u32);
 extern void fn_1_407C(void);
-extern void fn_1_3CC4(void);
+extern void timer_set_flag_da6(void);
 extern void fn_1_41A8(void);
 extern void fn_1_4310(u32);
 extern void fn_1_4A00(s32, u8, u32);
@@ -215,12 +215,12 @@ extern void fn_1_520CC(void);
 extern char *fn_1_5415C(s32, s32);
 extern void fn_1_584D4(void);
 extern void fn_1_58854(void);
-extern void fn_1_7BA48(u32);
-extern u32 fn_1_7BA08(u32, u32, u32);
+extern void light_init_buf(u32);
+extern u32 light_calc_buf_size(u32, u32, u32);
 extern void LightMain(void);
-extern void fn_1_7BB80(LightObj *, int);
-extern void fn_1_7BCCC(Vec3 *);
-extern void fn_1_7BD6C(int);
+extern void light_load_obj(LightObj *, int);
+extern void light_load_spec(Vec3 *);
+extern void light_set_mask(int);
 extern void StageCalc(void);
 extern void StageDisp(void);
 extern u32 fn_1_79100(void);
@@ -259,7 +259,7 @@ extern void sound_scene_begin(void);
 extern void sound_scene_end(void);
 extern void sound_bgm_play(void *, u32);
 extern void sound_stream_fade(s32, s16);
-extern f32 fn_1_A71AC(void);
+extern f32 get_perspective_tan(void);
 extern void fn_1_A8DD4(const char *, ...);
 extern void fn_1_A8E78(const char *);
 extern void fn_1_A8EB0(int, int);
@@ -267,18 +267,18 @@ extern void fn_1_A8F40(u8);
 extern u8 fn_1_B7C00(void);
 extern void fn_1_C2454(void);
 extern s32 fn_1_C24A4(void);
-extern void fn_1_C3A0C(void *);
+extern void enemy_ctrl_init(void *);
 extern void EnemyTotalControlMain(void);
-extern void fn_1_C47B4(void);
-extern void fn_1_C6F80(u32);
+extern void enemy_ctrl_cleanup(void);
+extern void enemy_ctrl_set_mode_flag(u32);
 extern void fn_1_CFCA4(f32, f32, const char *, f32);
-extern void fn_1_DCF54(Vec3 *, Vec3 *, Vec3 *);
+extern void bg_for_set_camera_pose(Vec3 *, Vec3 *, Vec3 *);
 extern s32 fn_1_FA004(void);
 extern void fn_1_FA01C(void);
 extern s32 fn_1_FA088(void);
 extern void fn_1_FA0A0(void);
-extern void fn_1_106EB0(void);
-extern void fn_1_129D9C(void *, Vec3 *, u8 *, void *, u8, u8, u8, f32);
+extern void get_line_update(void);
+extern void accessory_b_draw_marker_tag(void *, Vec3 *, u8 *, void *, u8, u8, u8, f32);
 extern s16 fn_1_12C710(s32);
 extern s16 fn_1_12C7B8(s32);
 extern s16 fn_1_12C930(s16);
@@ -292,7 +292,7 @@ extern void fn_1_15B5CC(void);
 extern void fn_1_15B610(void);
 extern void fn_1_15B654(void);
 extern void StaffRollMain(void);
-extern void fn_1_1577D0(u32, u32, f32);
+extern void StaffRollInit(u32, u32, f32);
 extern void StaffRollDisp(void);
 extern void fn_1_22E8C(WinCar *, MachineParameterRecord *);
 extern void fn_80007AB4(GXColor *);
@@ -507,10 +507,10 @@ void fn_15_260(void) {
     }
     fn_1_435C(lbl_15_bss_C);
     fn_1_407C();
-    fn_1_3CC4();
+    timer_set_flag_da6();
     if (fn_1_8DB94() != 0) {
         fn_1_86254(0);
-        fn_1_106EB0();
+        get_line_update();
     }
     if (camera_get_flags() != 0) {
         camera_update();
@@ -804,7 +804,7 @@ void fn_15_B90(void) {
                     Vec3 look = {-346.419f, 508.693f, 656.996f};
                     Vec3 up = {0.0f, 1.0f, 0.0f};
 
-                    fn_1_DCF54(&pos, &look, &up);
+                    bg_for_set_camera_pose(&pos, &look, &up);
                 }
                 fn_1_4A00(1, 30, lbl_15_bss_10);
             } else {
@@ -823,7 +823,7 @@ void fn_15_B90(void) {
             Vec3 look = {-346.419f, 508.693f, 656.996f};
             Vec3 up = {0.0f, 1.0f, 0.0f};
 
-            fn_1_DCF54(&pos, &look, &up);
+            bg_for_set_camera_pose(&pos, &look, &up);
         }
         fn_1_4A00(1, 30, lbl_15_bss_10);
     } else {
@@ -901,7 +901,7 @@ void fn_15_FCC(void) {
         }
     }
     if (lbl_15_bss_14 & 2) {
-        fn_1_1577D0(1, 1, 1.0f);
+        StaffRollInit(1, 1, 1.0f);
         fn_1_435C(lbl_15_bss_C);
         fn_1_3F8C("StaffRollMain", StaffRollMain, NULL, 2);
         fn_1_435C(lbl_15_bss_10);
@@ -1259,11 +1259,11 @@ void fn_15_1F28(u32 arg0, u32 arg1) {
     if (!(lbl_15_bss_14 & 0x80)) {
         fn_15_2E8C();
     }
-    lbl_15_bss_8 = (u32)fn_1_45D0(__OSCurrHeap, fn_1_7BA08(0x20, 0x20, 0x40), "winning.c", 0x647);
+    lbl_15_bss_8 = (u32)fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "winning.c", 0x647);
     fn_1_435C(arg0);
     fn_1_3F8C("WinningCalc", WinningCalc, NULL, 5);
     fn_1_435C(arg1);
-    fn_1_7BA48(lbl_15_bss_8);
+    light_init_buf(lbl_15_bss_8);
     fn_1_3F8C("LightMain", LightMain, (void *)lbl_15_bss_8, 3);
     fn_1_3F8C("mot_light_calc", fn_15_537C, NULL, 5);
     fn_1_3F8C("WinningDisp", WinningDisp, NULL, 10);
@@ -1652,13 +1652,13 @@ void fn_15_2D74(void) {
     s16 i;
     u8 *motion;
 
-    scale = fn_1_A71AC();
+    scale = get_perspective_tan();
     for (i = 0; i < lbl_15_bss_38; i++) {
         motion = lbl_15_bss_9C[i]->anim.motion->data;
         lbl_8006D7DC(&lbl_15_bss_9C[i]->unk_A8);
         lbl_8006DFC4(motion + 0x214);
         lbl_8006DB74(mtx);
-        fn_1_129D9C(mtx, &pos, 0, lbl_1_bss_38458->entries[table[lbl_15_bss_2C->order[i]]].model, 0, 0, 1, scale);
+        accessory_b_draw_marker_tag(mtx, &pos, 0, lbl_1_bss_38458->entries[table[lbl_15_bss_2C->order[i]]].model, 0, 0, 1, scale);
     }
 }
 /* fzgx:end fn_15_2D74 */
@@ -2007,13 +2007,13 @@ void fn_15_3B24(void) {
         fn_1_86194(0.0f);
         fn_1_817C0();
     }
-    fn_1_C3A0C(fn_1_86254(0));
+    enemy_ctrl_init(fn_1_86254(0));
     fn_1_435C(lbl_15_bss_24);
     fn_1_3F8C("EnemyTotalControlMain", EnemyTotalControlMain, fn_1_86254(0), 2);
     fn_1_4310(0);
     fn_1_861B4();
     if (lbl_15_bss_14 & 0x40000000) {
-        fn_1_C6F80(1);
+        enemy_ctrl_set_mode_flag(1);
     }
 
     preset = &lbl_1_data_28060.entries[6];
@@ -2056,9 +2056,9 @@ void fn_15_3B24(void) {
 /* fzgx:begin fn_15_401C */
 void fn_15_401C(void) {
     if (lbl_15_bss_14 & 0x40000000) {
-        fn_1_C6F80(1);
+        enemy_ctrl_set_mode_flag(1);
     } else {
-        fn_1_C6F80(0);
+        enemy_ctrl_set_mode_flag(0);
     }
 }
 /* fzgx:end fn_15_401C */
@@ -2074,8 +2074,8 @@ void fn_15_4060(void) {
     fn_1_85878();
     fn_1_982C4();
     fn_1_58854();
-    fn_1_C47B4();
-    fn_1_C6F80(0);
+    enemy_ctrl_cleanup();
+    enemy_ctrl_set_mode_flag(0);
     fn_1_46B4(__OSCurrHeap, lbl_15_bss_150, "winning.c", 0xB21);
     fn_1_435C(lbl_15_bss_24);
     fn_1_41A8();
@@ -2809,14 +2809,14 @@ void fn_15_4578(void) {
 void fn_15_537C(void) {
     static const GXColor color = {0xFF, 0xFF, 0xFF, 0xFF};
 
-    fn_1_7BCCC(&lbl_15_bss_88);
+    light_load_spec(&lbl_15_bss_88);
     GXInitLightPos(&lbl_15_bss_3F8, lbl_15_bss_88.x, lbl_15_bss_88.y, lbl_15_bss_88.z);
     GXInitLightDir(&lbl_15_bss_3F8, lbl_15_bss_88.x, lbl_15_bss_88.y, lbl_15_bss_88.z);
     GXInitLightSpot(&lbl_15_bss_3F8, 0.0f, 0);
     GXInitLightColor(&lbl_15_bss_3F8, color);
     GXInitLightDistAttn(&lbl_15_bss_3F8, 0.0f, 0.0f, 0);
-    fn_1_7BB80(&lbl_15_bss_3F8, 1);
-    fn_1_7BD6C(1);
+    light_load_obj(&lbl_15_bss_3F8, 1);
+    light_set_mask(1);
 }
 /* fzgx:end fn_15_537C */
 

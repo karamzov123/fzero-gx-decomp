@@ -30,10 +30,10 @@
 #include "rel/main_rel/camera.h"
 #include "rel/main_rel/car_test.h"
 
-/* fn_1_1384C */
+/* stcoli_bind_groups */
 typedef struct Fn1_1384C_Found Fn1_1384C_Found;
 
-/* fn_1_1384C */
+/* stcoli_bind_groups */
 struct Fn1_1384C_Found {
     u8 pad_00[0x1A];
     u16 unk_1A;
@@ -43,20 +43,20 @@ struct Fn1_1384C_Found {
 };
 
 
-/* fn_1_1384C */
+/* stcoli_bind_groups */
 typedef struct {
     Fn1_1384C_Found *unk_0;
     u8 *unk_4;
 } Fn1_1384C_Ent;
 
-/* fn_1_1384C */
+/* stcoli_bind_groups */
 typedef struct {
     s32 unk_0;
     u32 unk_4;
     Fn1_1384C_Ent *unk_8;
 } Fn1_1384C_Sub;
 
-/* fn_1_1384C */
+/* stcoli_bind_groups */
 typedef struct {
     Fn1_1384C_Sub *unk_0;
     u32 unk_4;
@@ -64,10 +64,10 @@ typedef struct {
 
 
 
-/* fn_1_1384C */
+/* stcoli_bind_groups */
 typedef struct Fn1_13A28 Fn1_13A28;
 
-/* fn_1_1384C */
+/* stcoli_bind_groups */
 struct Fn1_13A28 {
     u8 unk_00[4];
     Fn1_13A28 *unk_04;
@@ -106,7 +106,7 @@ struct Fn1_13A28 {
 
 
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct Node {
     u32 unk_0;
     u8 pad_4[0x8];
@@ -115,10 +115,10 @@ typedef struct Node {
     u8 pad_14[0x50 - 0x14];
 } Node;
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct StcoliNode StcoliNode;
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 struct StcoliNode {
     u32 flags;
     u8 pad[8];
@@ -127,7 +127,7 @@ struct StcoliNode {
     u8 rest[0x3c];
 };
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct StcoliVec {
     u32 x;
     u32 y;
@@ -136,13 +136,13 @@ typedef struct StcoliVec {
 
 
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct {
     s32 f00, f04, f08, f0c, f10, f14, f18, f1c, f20; /* key counts of the curves at f24 to f44 */
     BackgroundCurveKey *f24, *f28, *f2c, *f30, *f34, *f38, *f3c, *f40, *f44;
 } Cfg;
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct {
     u8 pad_0[0x4];
     Cfg *cfg;
@@ -158,14 +158,14 @@ typedef struct {
     f32 szv;
 } Entity;
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct {
     u32 count;
     u32 entries[1];
 } Stack;
 
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct {
     f32 m[10];
     f64 d;
@@ -174,7 +174,7 @@ typedef struct {
 
 
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct {
     s32 f00;
     s32 f04;
@@ -196,7 +196,7 @@ typedef struct {
     BackgroundCurveKey *f44;
 } fn_1_18784_Cfg;
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct {
     u32 f00;
     fn_1_18784_Cfg *cfg;
@@ -207,7 +207,7 @@ typedef struct {
     f32 f18;
 } Src;
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct {
     u32 f00;
     fn_1_18784_Cfg *cfg;
@@ -223,13 +223,13 @@ typedef struct {
     f32 f2c;
 } Motion;
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 struct fn_1_2D524_Copy200 { char *a[10][5]; };
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 struct fn_1_2D524_Copy8 { char *a[2]; };
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 struct fn_1_2D524_lbl_1_rodata_BD8 {
     u8 pad_0[0x24];
     f32 unk_24;
@@ -244,10 +244,10 @@ struct fn_1_2D524_lbl_1_rodata_BD8 {
 
 
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct StcoliNode_fn_1_14F18 StcoliNode_fn_1_14F18;
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 struct StcoliNode_fn_1_14F18 {
     u32 flags;
     u8 pad[8];
@@ -263,7 +263,7 @@ struct StcoliNode_fn_1_14F18 {
 
 
 
-/* fn_1_14CB4 */
+/* stcoli_unload */
 typedef struct {
     f32 d;
     Vec3 n;
@@ -2353,13 +2353,13 @@ extern void mathutil_mtxA_rotate_z(s16);
 /* rotation by (sin, cos): entry 0xC bytes into mathutil_mtxA_rotate_z */
 extern void mathutil_mtxA_rotate_z_s_c(f32, f32);
 
-void fn_1_1384C(Fn1_1384C_List **arg0);
-void fn_1_13A28(Fn1_13A28 *arg0, s32 arg1);
-void fn_1_13B98(s32 course, s32 initModels);
-void fn_1_14CB4(void);
-void fn_1_14D5C(char *arg0, int arg1);
-u32 fn_1_14DC4(void);
-void fn_1_14DE8(s32 index);
+void stcoli_bind_groups(Fn1_1384C_List **arg0);
+void adjust_model_tree_ptrs(Fn1_13A28 *arg0, s32 arg1);
+void stcoli_load(s32 course, s32 initModels);
+void stcoli_unload(void);
+void stcoli_preload(char *arg0, int arg1);
+u32 stcoli_get_unk14(void);
+void stcoli_patch_course_models(s32 index);
 ColiState *fn_1_14F04(void);
 s32 fn_1_14F18(Vec3 *pos, void *arg1, Vec3 *dir, f32 *outT, fn_1_14F18_Poly *poly, s32 count, u32 flags, f32 radius);
 s32 fn_1_15248(Vec3 *pos, Vec3 *arg1, fn_1_15248_Poly *poly, s32 n, f32 radius);
@@ -4253,17 +4253,17 @@ void fn_1_18214(Entity *arg0, f32 *arg1, Stack *arg2, f32 t) {
             fn_80008BEC((u8 *)arg2 + arg2->count * 36 + 44, 0, (u32)((void *)36));
         }
         if (v0->f3c != NULL) {
-            a = fn_1_9E170(v0->f18, v0->f3c, slot, t);
+            a = bg_curve_eval_cursor(v0->f18, v0->f3c, slot, t);
         } else {
             a = arg0->sxv;
         }
         if (v0->f40 != NULL) {
-            b = fn_1_9E170(v0->f1c, v0->f40, slot + 1, t);
+            b = bg_curve_eval_cursor(v0->f1c, v0->f40, slot + 1, t);
         } else {
             b = arg0->syv;
         }
         if (v0->f44 != NULL) {
-            c = fn_1_9E170(v0->f20, v0->f44, slot + 2, t);
+            c = bg_curve_eval_cursor(v0->f20, v0->f44, slot + 2, t);
         } else {
             c = arg0->szv;
         }
@@ -4271,17 +4271,17 @@ void fn_1_18214(Entity *arg0, f32 *arg1, Stack *arg2, f32 t) {
             lbl_8006E0B4(arg1[0] * a, arg1[1] * b, arg1[2] * c);
         }
         if (v0->f30 != NULL) {
-            a = fn_1_9E170(v0->f0c, v0->f30, slot + 3, t);
+            a = bg_curve_eval_cursor(v0->f0c, v0->f30, slot + 3, t);
         } else {
             a = arg0->rxv;
         }
         if (v0->f34 != NULL) {
-            b = fn_1_9E170(v0->f10, v0->f34, slot + 4, t);
+            b = bg_curve_eval_cursor(v0->f10, v0->f34, slot + 4, t);
         } else {
             b = arg0->ryv;
         }
         if (v0->f38 != NULL) {
-            c = fn_1_9E170(v0->f14, v0->f38, slot + 5, t);
+            c = bg_curve_eval_cursor(v0->f14, v0->f38, slot + 5, t);
         } else {
             c = arg0->rzv;
         }
@@ -4301,36 +4301,36 @@ void fn_1_18214(Entity *arg0, f32 *arg1, Stack *arg2, f32 t) {
             }
         }
         if (v0->f24 != NULL) {
-            r = fn_1_9E170(v0->f00, v0->f24, slot + 6, t);
+            r = bg_curve_eval_cursor(v0->f00, v0->f24, slot + 6, t);
         } else {
             r = arg0->fx;
         }
         arg1[0] = arg1[0] * r;
         if (v0->f28 != NULL) {
-            r = fn_1_9E170(v0->f04, v0->f28, slot + 7, t);
+            r = bg_curve_eval_cursor(v0->f04, v0->f28, slot + 7, t);
         } else {
             r = arg0->fy;
         }
         arg1[1] = arg1[1] * r;
         if (v0->f2c != NULL) {
-            r = fn_1_9E170(v0->f08, v0->f2c, slot + 8, t);
+            r = bg_curve_eval_cursor(v0->f08, v0->f2c, slot + 8, t);
         } else {
             r = arg0->fz;
         }
         arg1[2] = arg1[2] * r;
     } else {
         if (v0->f3c != NULL) {
-            a = fn_1_9E14C(t, v0->f18, v0->f3c);
+            a = bg_curve_eval(t, v0->f18, v0->f3c);
         } else {
             a = arg0->sxv;
         }
         if (v0->f40 != NULL) {
-            b = fn_1_9E14C(t, v0->f1c, v0->f40);
+            b = bg_curve_eval(t, v0->f1c, v0->f40);
         } else {
             b = arg0->syv;
         }
         if (v0->f44 != NULL) {
-            c = fn_1_9E14C(t, v0->f20, v0->f44);
+            c = bg_curve_eval(t, v0->f20, v0->f44);
         } else {
             c = arg0->szv;
         }
@@ -4338,17 +4338,17 @@ void fn_1_18214(Entity *arg0, f32 *arg1, Stack *arg2, f32 t) {
             lbl_8006E0B4(arg1[0] * a, arg1[1] * b, arg1[2] * c);
         }
         if (v0->f30 != NULL) {
-            b = fn_1_9E14C(t, v0->f0c, v0->f30);
+            b = bg_curve_eval(t, v0->f0c, v0->f30);
         } else {
             b = arg0->rxv;
         }
         if (v0->f34 != NULL) {
-            a = fn_1_9E14C(t, v0->f10, v0->f34);
+            a = bg_curve_eval(t, v0->f10, v0->f34);
         } else {
             a = arg0->ryv;
         }
         if (v0->f38 != NULL) {
-            c = fn_1_9E14C(t, v0->f14, v0->f38);
+            c = bg_curve_eval(t, v0->f14, v0->f38);
         } else {
             c = arg0->rzv;
         }
@@ -4368,19 +4368,19 @@ void fn_1_18214(Entity *arg0, f32 *arg1, Stack *arg2, f32 t) {
             }
         }
         if (v0->f24 != NULL) {
-            r = fn_1_9E14C(t, v0->f00, v0->f24);
+            r = bg_curve_eval(t, v0->f00, v0->f24);
         } else {
             r = arg0->fx;
         }
         arg1[0] = arg1[0] * r;
         if (v0->f28 != NULL) {
-            r = fn_1_9E14C(t, v0->f04, v0->f28);
+            r = bg_curve_eval(t, v0->f04, v0->f28);
         } else {
             r = arg0->fy;
         }
         arg1[1] = arg1[1] * r;
         if (v0->f2c != NULL) {
-            r = fn_1_9E14C(t, v0->f08, v0->f2c);
+            r = bg_curve_eval(t, v0->f08, v0->f2c);
         } else {
             r = arg0->fz;
         }
@@ -4442,9 +4442,9 @@ void fn_1_18784(u32 arg0, Motion *a, Vec3 *b, void *c, f32 d)
     }
     if ((a->f00 & 0x400000) != 0) {
         cf = a->cfg;
-        scx = (cf->f3c != NULL) ? fn_1_9E14C(d, cf->f18, cf->f3c) : a->f2c;
+        scx = (cf->f3c != NULL) ? bg_curve_eval(d, cf->f18, cf->f3c) : a->f2c;
         scx = 2.0f * scx;
-        s2 = (cf->f28 != NULL) ? fn_1_9E14C(d, cf->f04, cf->f28) : a->f18;
+        s2 = (cf->f28 != NULL) ? bg_curve_eval(d, cf->f04, cf->f28) : a->f18;
 {
     f32 bx;
         bx = b->x;
@@ -4468,7 +4468,7 @@ void fn_1_18784(u32 arg0, Motion *a, Vec3 *b, void *c, f32 d)
         if ((a->f00 & 0x800000) != 0 && a->f0c == 1) {
             fn_1_18784_Cfg *c2 = ((Src *)a->f10)->cfg;
             p->d0 = b->x;
-            p->d1 = (c2->f28 != NULL) ? fn_1_9E14C(d, c2->f04, c2->f28) : ((Src *)a->f10)->f18;
+            p->d1 = (c2->f28 != NULL) ? bg_curve_eval(d, c2->f04, c2->f28) : ((Src *)a->f10)->f18;
         } else if ((a->f00 & 0x200000) == 0) {
             p->d0 = (a->f00 & 0x400000) ? px : b->x;
             p->d1 = 1.0f;
@@ -5494,7 +5494,7 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
             } else {
                 place = p0.x;
             }
-            h = fn_1_9E14C(first + ((0.5f + place) * span), child->unk_1C, keys);
+            h = bg_curve_eval(first + ((0.5f + place) * span), child->unk_1C, keys);
         } else {
             h = seg->unk_30;
         }
@@ -5909,7 +5909,7 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
         if (end < at) {
             h = keys[cfg->unk_1C - 1].value + (keys[cfg->unk_1C - 1].tanIn * (at - end));
         } else {
-            h = fn_1_9E14C(at, cfg->unk_1C, keys);
+            h = bg_curve_eval(at, cfg->unk_1C, keys);
         }
     } else {
         h = wall->unk_30;
@@ -6406,7 +6406,7 @@ static inline int fn_1_1DCD8_finite(f32 x)
 static inline f32 fn_1_1DCD8_seg_fraction(Segment_1DCD8 *seg, f32 t)
 {
     SegSrc *src = seg->unk_10;
-    return src->unk_4->unk_28 != NULL ? fn_1_9E14C(t, src->unk_4->unk_4, src->unk_4->unk_28) : src->unk_18;
+    return src->unk_4->unk_28 != NULL ? bg_curve_eval(t, src->unk_4->unk_4, src->unk_4->unk_28) : src->unk_18;
 }
 
 static inline int fn_1_1DCD8_allowed(CollCtx *ctx, Segment_1DCD8 *seg, s32 id, int side)
@@ -8108,7 +8108,7 @@ void fn_1_21F18(StcoliDrawEntity *entity, f32 *scale, f32 time) {
         owner = entity->owner;
         src = owner->src;
         if (src->curve != NULL) {
-            t = fn_1_9E14C(time, src->key, src->curve);
+            t = bg_curve_eval(time, src->key, src->curve);
         } else {
             t = owner->value;
         }
@@ -8153,13 +8153,13 @@ void fn_1_2221C(fn_1_2221C_Obj *obj, Vec3 *scale, f32 t) {
 
     anim = obj->anim;
     if (anim->unk_3C != NULL) {
-        value = fn_1_9E14C(t, anim->unk_18, anim->unk_3C);
+        value = bg_curve_eval(t, anim->unk_18, anim->unk_3C);
     } else {
         value = obj->unk_2C;
     }
     width = PPC_FABS(value * (2.0f * scale->x));
     if (anim->unk_28 != NULL) {
-        value = fn_1_9E14C(t, anim->unk_4, anim->unk_28);
+        value = bg_curve_eval(t, anim->unk_4, anim->unk_28);
     } else {
         value = obj->unk_18;
     }

@@ -260,6 +260,11 @@ typedef struct {
     s32 unk_34;
 } SelStaticCtx;
 
+typedef struct {
+    s32 unk_0;
+    s32 unk_4;
+} Fn112B120Entry;
+
 void fn_1_12B120(SelStaticCtx *arg0, u32 arg1, u32 arg2, s32 *arg3, void *arg4, s32 *arg5, s32 arg_sp0) {
     s32 *var_r31;
     s16 var_r31_2;
@@ -275,7 +280,7 @@ void fn_1_12B120(SelStaticCtx *arg0, u32 arg1, u32 arg2, s32 *arg3, void *arg4, 
     while (var_r21 < 4) {
         (*var_r31) = -1;
         (*(s32 *)(var_r23)) = -1;
-        (*(s32 *)((u8 *)(var_r23) + 4)) = -1;
+        ((Fn112B120Entry *)var_r23)->unk_4 = -1;
         fn_1_12C0EC((fn_1_12C0EC_FnData *)((u8 *)arg0->unk_1C + var_r22));
         var_r31 = (s32 *)((u8 *)(var_r31) + 4);
         var_r23 = ((u8 *)(var_r23) + 8);

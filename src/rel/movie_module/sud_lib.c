@@ -18,9 +18,9 @@ const void *lbl_12_bss_4 __attribute__((aligned(4)));
 
 s32 lbl_12_bss_0 __attribute__((aligned(32)));
 
-/* --- rel/movie_module/fn_12_4D4.c --- */
+/* --- rel/movie_module/SUD_FindHeader.c --- */
 
-void fn_12_4D4(u32 movie, s32 count, u32 *result, u32 *duration) {
+void SUD_FindHeader(u32 movie, s32 count, u32 *result, u32 *duration) {
     s32 i;
     u32 p;
 
@@ -42,20 +42,20 @@ void fn_12_4D4(u32 movie, s32 count, u32 *result, u32 *duration) {
     }
 }
 
-/* --- rel/movie_module/fn_12_59C.c --- */
+/* --- rel/movie_module/SUD_IsTypeC.c --- */
 
-s32 fn_12_59C(void *movie, s32 index) {
+s32 SUD_IsTypeC(void *movie, s32 index) {
     if (movie == 0 || index < 0) {
         return 0;
     }
     return strncmp( (const char *)(void *)((char *)movie + 0x13), lbl_12_rodata_38, 1) == 0;
 }
 
-/* --- rel/movie_module/fn_12_5EC.c --- */
-/* --- rel/movie_module/fn_12_5EC.c --- */
-/* --- rel/movie_module/fn_12_5EC.c --- */
+/* --- rel/movie_module/SUD_IsTypeD.c --- */
+/* --- rel/movie_module/SUD_IsTypeD.c --- */
+/* --- rel/movie_module/SUD_IsTypeD.c --- */
 
-u32 fn_12_5EC(u32 arg0, u32 arg1) {
+u32 SUD_IsTypeD(u32 arg0, u32 arg1) {
     u32 v0;
     u32 t0;
     v0 = arg0;
@@ -70,17 +70,17 @@ u32 fn_12_5EC(u32 arg0, u32 arg1) {
     return v0;
 }
 
-/* --- rel/movie_module/fn_12_63C.c --- */
+/* --- rel/movie_module/SUD_Finish.c --- */
 
-void fn_12_63C(void) {
+void SUD_Finish(void) {
     if (lbl_12_bss_0 > 0) {
         lbl_12_bss_0--;
     }
 }
 
-/* --- rel/movie_module/fn_12_65C.c --- */
+/* --- rel/movie_module/SUD_Init.c --- */
 
-void fn_12_65C(void) {
+void SUD_Init(void) {
     if (lbl_12_bss_0 < 1) {
         lbl_12_bss_4 = &lbl_12_rodata_0;
         lbl_12_bss_0 = lbl_12_bss_0 + 1;

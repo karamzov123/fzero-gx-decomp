@@ -134,21 +134,21 @@ extern void (*lbl_1_bss_180)(MoviePlayer *);
 extern s32 (*lbl_1_bss_170)(MoviePlayer *);
 
 
-extern void fn_1_12B4(void);
-extern void fn_1_12FC(void);
-extern void fn_1_1300(void);
+extern void mode_submode_error_init(void);
+extern void mode_submode_noop_main(void);
+extern void mode_submode_noop_exit(void);
 extern void fn_1_3CF0(u32, u32);
-extern u32 fn_1_3CC4(u32);
+extern u32 timer_set_flag_da6(u32);
 extern u32 fn_1_407C(u32);
 extern u32 fn_1_435C(u32);
 extern void fn_1_41A8(u32);
-extern void fn_1_3C78(void);
+extern void timer_clear_flag_da4(void);
 extern s32 fn_1_3F8C(const char *, void (*)(void), u32, u32);
 extern void fn_1_4A00(s32, u8, u32);
-extern void fn_1_157940(void);
-extern s32 fn_1_157920(void);
-extern s32 fn_1_157930(void);
-extern f32 fn_1_1577D0(u32, u32, f32);
+extern void StaffRollStop(void);
+extern s32 StaffRollIsActive(void);
+extern s32 StaffRollIsFinished(void);
+extern f32 StaffRollInit(u32, u32, f32);
 extern void StaffRollMain(void);
 extern void StaffRollDisp(void);
 extern void fn_1_479F0(s16);
@@ -305,7 +305,7 @@ void _prolog(void) {
     sHeap3 = heap;
     fn_1_3CF0(sHeap2, 2);
     fn_1_3CF0(sHeap3, 2);
-    fn_1_157940();
+    StaffRollStop();
     if (lbl_1_bss_964 != 9) {
         fn_1_479F0(8);
     }
@@ -340,7 +340,7 @@ void fn_5_200(void) {
 /* fzgx:begin fn_5_220 */
 void fn_5_220(void) {
     fn_1_407C(fn_1_435C(sHeap0));
-    fn_1_3CC4(fn_1_407C(fn_1_435C(sHeap2)));
+    timer_set_flag_da6(fn_1_407C(fn_1_435C(sHeap2)));
     fn_1_407C(fn_1_435C(sHeap1));
     fn_1_407C(fn_1_435C(sHeap3));
 }
@@ -349,8 +349,8 @@ void fn_5_220(void) {
 /* fzgx:begin _epilog */
 void _epilog(void) {
     fn_8006CE1C(0.0f);
-    fn_1_3C78();
-    fn_1_157940();
+    timer_clear_flag_da4();
+    StaffRollStop();
     fn_1_41A8(fn_1_435C(sHeap0));
     fn_1_41A8(fn_1_435C(sHeap1));
     fn_1_41A8(fn_1_435C(sHeap2));
@@ -366,10 +366,10 @@ void _epilog(void) {
 /* fzgx:end _epilog */
 
 MovieTask lbl_5_data_40[4] = {
-    { "SMD_MOVIE_TOP", fn_1_12B4, fn_1_12FC, fn_1_1300 },
+    { "SMD_MOVIE_TOP", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit },
     { "SMD_MOVIE_TEST", fn_5_6E8, fn_5_7A0, fn_5_13B0 },
     { "SMD_MOVIE_MPEG", fn_5_37C, fn_5_4C8, fn_5_684 },
-    { "SMD_MOVIE_BOTTOM", fn_1_12B4, fn_1_12FC, fn_1_1300 },
+    { "SMD_MOVIE_BOTTOM", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit },
 };
 
 MovieMenuEntry lbl_5_data_F0[63] = {
@@ -636,7 +636,7 @@ void fn_5_7A0(void) {
         }
     } else if (sMode == -1) {
         fn_5_3C44();
-    } else if (fn_1_157920() == 0 && sMode == -2) {
+    } else if (StaffRollIsActive() == 0 && sMode == -2) {
         delta = 0;
         if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 4)) {
             sLanguage++;
@@ -662,7 +662,7 @@ void fn_5_7A0(void) {
     }
 
     if (sMode != -2 && PAD_BIT(lbl_1_bss_D58.pressed.buttons, 9)) {
-        fn_1_157940();
+        StaffRollStop();
         ADXT_Stop(lbl_1_bss_6EAD0->bgm);
         fn_5_3C44();
     }
@@ -1133,9 +1133,9 @@ void movie_mpeg_play_main(void) {
         case 10:
             if (sStaffRoll == 0) {
 #if VERSION == VERSION_PAL
-                fn_1_1577D0(0, 0, OSGetEuRgb60Mode() == 1 ? 0.79f : 0.86f);
+                StaffRollInit(0, 0, OSGetEuRgb60Mode() == 1 ? 0.79f : 0.86f);
 #else
-                fn_1_1577D0(0, 0, 0.75f);
+                StaffRollInit(0, 0, 0.75f);
 #endif
                 fn_1_435C(sHeap0);
                 fn_1_3F8C("StaffRollMain", StaffRollMain, 0, 2);
@@ -1230,7 +1230,7 @@ void movie_mpeg_play_main(void) {
     }
     switch (command->type) {
     case 11:
-        if (fn_1_157930() != 0) {
+        if (StaffRollIsFinished() != 0) {
             sAdvance = 1;
         }
         break;
@@ -1702,7 +1702,7 @@ void fn_5_3C44(void) {
         fn_1_46B4(__OSCurrHeap, sCapture, "movie.c", VERSION_SELECT(1960, 2016, 1926));
         sCapture = 0;
     }
-    fn_1_157940();
+    StaffRollStop();
     fn_1_41A8(fn_1_435C(sHeap0));
     fn_1_41A8(fn_1_435C(sHeap1));
     fn_1_41A8(fn_1_435C(sHeap2));

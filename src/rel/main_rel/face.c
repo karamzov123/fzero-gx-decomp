@@ -787,8 +787,8 @@ typedef struct FaceRacer {
 
 extern void fn_1_D2F50(void);
 extern void fn_1_D2F84(void);
-extern void fn_1_550A8(void);
-extern void fn_1_550E0(void);
+extern void frustum_save(void);
+extern void frustum_restore(void);
 extern void fn_1_56298(f32, f32, f32, f32);
 extern f32 fn_1_867F8(u32);
 extern FaceRacer *fn_1_86254(u32);
@@ -888,7 +888,7 @@ void FaceDisp(void) {
         GXGetViewportv(viewport);
         GXGetScissor(&sx, &sy, &sw, &sh);
         GXGetProjectionv(proj);
-        fn_1_550A8();
+        frustum_save();
         fn_80074918(1, 7, 0);
         face_set_projection(512, 352, 128, 128);
         e = (FaceEntry_2 *)lbl_1_bss_7ACD8;
@@ -940,7 +940,7 @@ void FaceDisp(void) {
             }
         }
         fn_80074918(1, 3, 1);
-        fn_1_550E0();
+        frustum_restore();
         lbl_8006DD14(saved, lbl_801A6D00->mtxB);
         GXSetViewport(viewport[0], viewport[1], viewport[2], viewport[3], viewport[4], viewport[5]);
         fn_80074188(sx, sy, sw, sh);

@@ -3,7 +3,7 @@
 #include "dolphin/types.h"
 
 /* View frustum (retail TU between ord_tbl.c and objput.c; SMB1 has the same functions in its frustum.c).
- * fn_1_549F4 builds the four side planes of the view frustum from the camera; fn_1_54E34 and fn_1_54F5C
+ * frustum_set_camera builds the four side planes of the view frustum from the camera; test_sphere_in_frustum and test_scaled_sphere_in_frustum
  * test a sphere against them. */
 
 
@@ -14,7 +14,7 @@
 
 
 
-/* The frustum state (0x84 bytes, saved and restored as a whole by fn_1_54DCC/fn_1_54E00 and objput.c). */
+/* The frustum state (0x84 bytes, saved and restored as a whole by frustum_get/frustum_set and objput.c). */
 
 
 
@@ -41,12 +41,12 @@ extern void mathutil_mtxA_rotate_z(s32 angle);
 extern void lbl_8006D1B8(s16 angle, f32 *sincos);
 extern void fn_800794F0(void *dst, void *src, u32 size);
 
-/* The frustum saved by fn_1_550A8. */
+/* The frustum saved by frustum_save. */
 Frustum lbl_1_bss_6C710;
 
 /* Sets the camera position, rotation and field of view and computes the frustum's side planes
  * (SMB1 func_80020AB8). */
-void fn_1_549F4(FrustumVec *pos, FrustumAngles *rot, f32 fov, f32 aspect, f32 offsetY, f32 offsetX) {
+void frustum_set_camera(FrustumVec *pos, FrustumAngles *rot, f32 fov, f32 aspect, f32 offsetY, f32 offsetX) {
     f32 tanHalf;
     s16 left, right, top, bottom;
     f32 sincos[2];
@@ -115,17 +115,17 @@ void fn_1_549F4(FrustumVec *pos, FrustumAngles *rot, f32 fov, f32 aspect, f32 of
 }
 
 /* Copies the frustum state out. */
-void fn_1_54DCC(Frustum *out) {
+void frustum_get(Frustum *out) {
     fn_800794F0(out, &lbl_801A66CC->frustum, sizeof(Frustum));
 }
 
-/* Restores a frustum state saved by fn_1_54DCC. */
-void fn_1_54E00(Frustum *in) {
+/* Restores a frustum state saved by frustum_get. */
+void frustum_set(Frustum *in) {
     fn_800794F0(&lbl_801A66CC->frustum, in, sizeof(Frustum));
 }
 
 /* Returns whether a sphere (centre in world space) touches the frustum (SMB1 test_sphere_in_frustum). */
-s32 fn_1_54E34(FrustumVec *center, f32 radius) {
+s32 test_sphere_in_frustum(FrustumVec *center, f32 radius) {
     FrustumVec v;
     f32 x, y, z;
     s32 i;
@@ -154,7 +154,7 @@ s32 fn_1_54E34(FrustumVec *center, f32 radius) {
 
 /* Same test with the radius scaled first; the view-space centre is kept in the work block
  * (SMB1 test_scaled_sphere_in_frustum). */
-s32 fn_1_54F5C(FrustumVec *center, f32 radius, f32 scale) {
+s32 test_scaled_sphere_in_frustum(FrustumVec *center, f32 radius, f32 scale) {
     f32 x, y, z;
     s32 i;
     FrustumVec *n;
@@ -182,11 +182,11 @@ s32 fn_1_54F5C(FrustumVec *center, f32 radius, f32 scale) {
 }
 
 /* Saves the frustum (objput.c pushes it around its draws). */
-void fn_1_550A8(void) {
+void frustum_save(void) {
     fn_800794F0(&lbl_1_bss_6C710, &lbl_801A66CC->frustum, sizeof(Frustum));
 }
 
-/* Restores the frustum saved by fn_1_550A8. */
-void fn_1_550E0(void) {
+/* Restores the frustum saved by frustum_save. */
+void frustum_restore(void) {
     fn_800794F0(&lbl_801A66CC->frustum, &lbl_1_bss_6C710, sizeof(Frustum));
 }

@@ -6,7 +6,7 @@
 const char lbl_12_rodata_2E10[] = "\nCRI CFT/GC Ver.1.29 Build:May  9 2003 15:17:25\n";
 
 /* Split the luma range into two ramps with half and full opacity. */
-void fn_12_3B65C(CFTArgbTable *table) {
+void CFT_InitSplitLumaArgbTable(CFTArgbTable *table) {
     s32 chroma;
     s32 lower;
     s32 upper;
@@ -57,7 +57,7 @@ void fn_12_3B65C(CFTArgbTable *table) {
 }
 
 /* YCbCr -> RGB conversion tables (Y, Cb, Cr) plus an alpha ramp in column 0. */
-void fn_12_3BEF0(s32 reverse, s32 lo, s32 hi, CFTArgbTable *table) {
+void CFT_InitAlphaRampArgbTable(s32 reverse, s32 lo, s32 hi, CFTArgbTable *table) {
     s32 i;
     s32 j;
     f32 scale;
@@ -112,7 +112,7 @@ void fn_12_3BEF0(s32 reverse, s32 lo, s32 hi, CFTArgbTable *table) {
  * The rows of a tile are read at a variable offset from the first row's pointer; the compiler turns the
  * three offsets of each plane into pointers of their own. stride, stride2 and stride3 are used by both
  * halves, in bytes for luma and in words for chroma. */
-void fn_12_3C17C(const CFTYcc420Planar *src, u8 *dst_y, register u32 *c_output, s32 width, s32 height) {
+void CFT_Ycc420plnToY84C44(const CFTYcc420Planar *src, u8 *dst_y, register u32 *c_output, s32 width, s32 height) {
     register f64 *y_output = (f64 *)dst_y;
     register const f64 *y_row;
     const u32 *cb_row;
@@ -229,7 +229,7 @@ typedef struct CFTYcc422Output {
  *   scaled-index temporaries in source order and colours them in reverse; retail's registers in
  *   these two pairs (row 1's high index in r3, row 0's in r4) need row 1's low index scaled before
  *   its high index. With `d1 |= y_lo[i]` after the store instead, 59 of 265 words differ. */
-void fn_12_3C4A8(const CFTYcc420Planar *src, CFTYcc422Output *dst, const u32 *y_hi) {
+void CFT_Ycc420plnToYcc422Tbl(const CFTYcc420Planar *src, CFTYcc422Output *dst, const u32 *y_hi) {
     register s32 prefetch;
     u32 a;
     u32 d0;
@@ -475,12 +475,12 @@ void fn_12_3C4A8(const CFTYcc420Planar *src, CFTYcc422Output *dst, const u32 *y_
  * in sofdec/cft_yuyv_ppc.h, which is why a, b, u, v, row0 and row1 are register variables.
  *
  * The cache prefetch is CFT_CACHE_TOUCH from sofdec/cft_cache_ppc.h (inline assembly, as in the sibling
- * converters fn_12_3C17C and fn_12_3C4A8), so prefetch, y0 and y1 are register variables too. Retail shows
+ * converters CFT_Ycc420plnToY84C44 and CFT_Ycc420plnToYcc422Tbl), so prefetch, y0 and y1 are register variables too. Retail shows
  * a function that got no IR-level optimisation: it reloads dst->buffer_width and src->y_stride in every
  * block, keeps the prefetch distance in a register set at entry, and has the scaled pointer steps hoisted
  * by the back end. The declaration order and the order of the five set-up statements before the loop give
  * retail's registers. */
-void fn_12_3C8CC(const CFTYcc420Planar *src, CFTYcc422Output *dst) {
+void CFT_Ycc420plnToYcc422(const CFTYcc420Planar *src, CFTYcc422Output *dst) {
     register s32 prefetch;
     u32 *out0;
     u32 *out1;
@@ -1305,7 +1305,7 @@ const char *lbl_12_data_E98[2] = { lbl_12_rodata_2E10, 0 };
 /* CFT_Ycc420plnToArgb8888Init. Loop based on the CC0 Shadow the Hedgehog
  * reconstruction (src/CRI/cftcnv.c, fn_80409D20).
  * Builds the five tables of the static YCbCr to RGB conversion, one entry per byte value. */
-void fn_12_3D624(void) {
+void CFT_Ycc420plnToArgb8888Init(void) {
     s32 i;
     f32 *y;
     f32 *cb_g;

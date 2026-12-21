@@ -20,22 +20,22 @@ typedef struct MovieManager {
     MPVContext *objects;
 } MovieManager;
 
-extern void fn_12_CBC4(void);
-extern void fn_12_20178();
+extern void MPV_DefaultCallback(void);
+extern void MPVM2V_Destroy();
 extern void fn_12_33364(u32 *dst, u32 *src, u32 size);
-extern void fn_12_8B4C(MPVContext *handle);
-extern void fn_12_CA84(MPVContext *handle, void *buffer, s32 capacity);
-extern void fn_12_CA98(MPVContext *handle, s32 index, SJ *stream, void *callback, void *argument);
+extern void MPV_CMC_InitSecondaryBlocks(MPVContext *handle);
+extern void MPV_SetPicUsrBuf(MPVContext *handle, void *buffer, s32 capacity);
+extern void MPV_SetUsrSj(MPVContext *handle, s32 index, SJ *stream, void *callback, void *argument);
 #include "sofdec/mpv.h"
-extern void fn_12_5548(DctFsriParams *params);
-extern int fn_12_2017C(void);
-extern void fn_12_20184(void);
+extern void DCT_FsriClearParams(DctFsriParams *params);
+extern int MPVM2V_Create(void);
+extern void MPVM2V_Finish(void);
 
 typedef struct MovieDefaultConfig {
     u32 unk_0[8];
     void (*callback)(void);
     u32 unk_24[7];
-    u32 magic; /* 0x5A5A5A5A, checked by fn_12_D0B8 */
+    u32 magic; /* 0x5A5A5A5A, checked by MPV_Init */
 } MovieDefaultConfig;
 
 const char lbl_12_rodata_890[] =
@@ -44,12 +44,12 @@ const char lbl_12_rodata_890[] =
 
 const MovieDefaultConfig lbl_12_rodata_8E4 = {
     { 0, 1, 1, 0, 0, 0, 1, 0x7FFFFFFF },
-    fn_12_CBC4,
+    MPV_DefaultCallback,
     { 0, 0, 0, 0, 0, 0, 0 },
     0x5A5A5A5A,
 };
 
-s32 fn_12_CAB4(MPVContext *handle) {
+s32 MPV_CheckHandle(MPVContext *handle) {
     s32 state;
 
     lbl_12_bss_5280.movie = handle;
@@ -61,7 +61,7 @@ s32 fn_12_CAB4(MPVContext *handle) {
 }
 
 extern MovieManager lbl_12_bss_528C;
-s32 fn_12_CAE4(MPVContext *movie, s32 index, s32 value) {
+s32 MPV_SetCondition(MPVContext *movie, s32 index, s32 value) {
     s32 *conditions = 0;
     MovieManager *manager;
     s32 count;
@@ -70,7 +70,7 @@ s32 fn_12_CAE4(MPVContext *movie, s32 index, s32 value) {
     s32 result;
 
     if (index == 8 && value == 0) {
-        value = (s32)fn_12_CBC4;
+        value = (s32)MPV_DefaultCallback;
     }
     if (movie == 0) {
         manager = &lbl_12_bss_528C;
@@ -93,7 +93,7 @@ s32 fn_12_CAE4(MPVContext *movie, s32 index, s32 value) {
             result = 0;
         }
         if (result != 0) {
-            return fn_12_A660(0, 0xff030202);
+            return MPV_ReportError(0, 0xff030202);
         }
         conditions = movie->condition_state.conditions;
     }
@@ -101,11 +101,11 @@ s32 fn_12_CAE4(MPVContext *movie, s32 index, s32 value) {
     return 0;
 }
 
-// fn_12_CBC4: empty in retail (single blr).
-void fn_12_CBC4(void) {
+// MPV_DefaultCallback: empty in retail (single blr).
+void MPV_DefaultCallback(void) {
 }
 
-s32 fn_12_CBC8(MPVContext *handle) {
+s32 MPV_Destroy(MPVContext *handle) {
     u32 v0;
     s32 v1;
     s32 t0;
@@ -121,9 +121,9 @@ s32 fn_12_CBC8(MPVContext *handle) {
         t0 = 0;
     }
     if (t0 != 0) {
-        return fn_12_A660(0, 0xFF030201);
+        return MPV_ReportError(0, 0xFF030201);
     }
-    fn_12_20178(movie);
+    MPVM2V_Destroy(movie);
     if ((lbl_12_bss_528C.hid2 & 0x10000000) != 0) {
         v1 = 0;
         for (v0 = 256; v0 != 0; v0--) {
@@ -135,7 +135,7 @@ s32 fn_12_CBC8(MPVContext *handle) {
     return 0;
 }
 
-void fn_12_CCB0(const MPVContext *movie, s32 *decoded, s32 *skipped) {
+void MPV_GetDecodeCounts(const MPVContext *movie, s32 *decoded, s32 *skipped) {
     *decoded = movie->dct_state.decoded;
     *skipped = movie->dct_state.skipped;
 }
@@ -163,7 +163,7 @@ static inline void mpvlib_InitPicAtr(MPVPictureAttributes *picture) {
     picture->field_4C = 1;
 }
 
-MPVContext *fn_12_CCC4(MPVContext *handle) {
+MPVContext *MPV_InitHandle(MPVContext *handle) {
     MPVIndexWork *work = (MPVIndexWork *)lbl_12_bss_528C.cache;
     DctFsriParams *dct;
     s32 i;
@@ -194,10 +194,10 @@ MPVContext *fn_12_CCC4(MPVContext *handle) {
     handle->field_2B8 = 0;
     handle->field_18C = 0;
     fn_12_33364((u32 *)handle->condition_state.conditions, (u32 *)lbl_12_bss_528C.callbacks, 16);
-    fn_12_A774(&handle->error_info);
-    fn_12_8B4C(handle);
+    MPV_InitErrInfo(&handle->error_info);
+    MPV_CMC_InitSecondaryBlocks(handle);
     dct = &handle->dct_state;
-    fn_12_5548(dct);
+    DCT_FsriClearParams(dct);
     dct->workspace = (f32 *)handle->prediction;
     dct->coefficients = handle->transform.coefficients[0];
     dct->output_blocks = handle->dct_output_blocks;
@@ -215,9 +215,9 @@ MPVContext *fn_12_CCC4(MPVContext *handle) {
     handle->decode_nonintra_block = (MPVBlockDecoder)MPVABDEC_NintraBlock;
     handle->field_12F4 = handle->condition_state.conditions[7];
     for (i = 0; i < 4; i++) {
-        fn_12_CA98(handle, i, 0, 0, 0);
+        MPV_SetUsrSj(handle, i, 0, 0, 0);
     }
-    fn_12_CA84(handle, 0, 0);
+    MPV_SetPicUsrBuf(handle, 0, 0);
     handle->state = 2;
     return handle;
 }
@@ -252,7 +252,7 @@ static inline void movie_lc_clear(void *slot) {
     }
 }
 
-MPVContext *fn_12_CF2C(void) {
+MPVContext *MPV_Create(void) {
     MPVContext *slot;
 
     slot = movie_find_slot();
@@ -260,19 +260,19 @@ MPVContext *fn_12_CF2C(void) {
         return NULL;
     }
     movie_lc_clear(slot);
-    slot = fn_12_CCC4(slot);
-    slot->m2v_handle = (void *)fn_12_2017C();
+    slot = MPV_InitHandle(slot);
+    slot->m2v_handle = (void *)MPVM2V_Create();
     return slot;
 }
 
-/* --- rel/movie_module/fn_12_D038.c --- */
+/* --- rel/movie_module/MPV_Finish.c --- */
 
-void fn_12_D038(void) {
+void MPV_Finish(void) {
     u32 v0;
     s32 v1;
     void *buffer;
 
-    fn_12_20184();
+    MPVM2V_Finish();
     buffer = (void *)lbl_12_bss_528C.cache;
     if ((lbl_12_bss_528C.hid2 & 0x10000000) != 0) {
         v1 = 0;
@@ -285,14 +285,14 @@ void fn_12_D038(void) {
 
 extern s32 fn_12_11168(void);
 extern void fn_12_33428(u32 *dst, u32 value, u32 count);
-extern void fn_12_A790(void);
-extern void fn_12_A9C0(void);
+extern void MPV_ResetGlobalErrInfo(void);
+extern void MPV_FrmStub(void);
 extern void fn_12_10F3C(u8 *vlc);
 extern void fn_12_6FEC(MPVIndexWork *work);
 extern void fn_12_12624(void);
 extern void DCT_FsriInit(void);
 extern void DCT_FsriInitScaleTbl(float scale_table[64]);
-extern void fn_12_20188(void);
+extern void MPVM2V_Init(void);
 
 /* Emit the work area in reverse declaration order as a single section
  * shared by initialization and the handle management functions above. */
@@ -308,16 +308,16 @@ static inline s32 mpv_chk_env(void) {
     u32 block_size = 0x340;
     u32 handle_size = sizeof(MPVContext);
     if ((block_size & 0x1F) != 0) {
-        return fn_12_A660(0, (s32)0xFF03FF01);
+        return MPV_ReportError(0, (s32)0xFF03FF01);
     }
     if (fn_12_11168() != 0) {
-        return fn_12_A660(0, (s32)0xFF03FF03);
+        return MPV_ReportError(0, (s32)0xFF03FF03);
     }
     if (handle_size > 0x2000) {
-        return fn_12_A660(0, (s32)0xFF03FF01);
+        return MPV_ReportError(0, (s32)0xFF03FF01);
     }
     if (lbl_12_rodata_8E4.magic != 0x5A5A5A5A) {
-        return fn_12_A660(0, (s32)0xFF03FF02);
+        return MPV_ReportError(0, (s32)0xFF03FF02);
     }
     return 0;
 }
@@ -341,7 +341,7 @@ static inline void mpv_init_clip(u8 *lc_clip) {
     }
 }
 
-s32 fn_12_D0B8(s32 max_handles, void *work_buf) {
+s32 MPV_Init(s32 max_handles, void *work_buf) {
     s32 err;
     u32 hid2;
     u32 buf;
@@ -396,8 +396,8 @@ s32 fn_12_D0B8(s32 max_handles, void *work_buf) {
     lbl_12_bss_528C.count = max_handles;
     lbl_12_bss_528C.objects = (MPVContext *)aligned;
 
-    fn_12_A790();
-    fn_12_A9C0();
+    MPV_ResetGlobalErrInfo();
+    MPV_FrmStub();
     fn_12_10F3C(lc_buf + 0x1B0);
     fn_12_6FEC((MPVIndexWork *)lc_buf);
     fn_12_12624();
@@ -413,6 +413,6 @@ s32 fn_12_D0B8(s32 max_handles, void *work_buf) {
 
     DCT_FsriInit();
     DCT_FsriInitScaleTbl(((MPVIndexWork *)lc_buf)->coefficient_scale);
-    fn_12_20188();
+    MPVM2V_Init();
     return 0;
 }

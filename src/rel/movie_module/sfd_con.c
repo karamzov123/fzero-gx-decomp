@@ -26,8 +26,8 @@ extern const SfdTransportInterface lbl_12_rodata_BD8; /* SFD_tr_vd_mpv */
 
 void *memcpy(void *destination, const void *source, u32 size);
 void *memset(void *destination, int value, u32 size);
-u8 *fn_12_A0D8(u8 *data, int size, u32 mask);          /* MPV_SearchDelim */
-int fn_12_215F4(u8 *data, int size, int *header_size);       /* ADX header test */
+u8 *mpv_find_start_code_fwd(u8 *data, int size, u32 mask);          /* MPV_SearchDelim */
+int SFADXT_IsHeader(u8 *data, int size, int *header_size);       /* ADX header test */
 void fn_12_24570(SfdHeaderState *header);
 int fn_12_24760(u8 *data, int size);                         /* SFHDS_IsSfdHeader */
 void *fn_12_57F0(void *destination, const void *source, u32 size); /* MEM_Copy */
@@ -40,14 +40,14 @@ u8 lbl_12_bss_7250[0x800];
 SfdHeaderState lbl_12_bss_69BC;
 SfdAudioFrame lbl_12_bss_69B0;
 
-void fn_12_23BFC(u8 *data, int size, SfdHeaderInf *inf);
+void sfd_AnalyzeHeaderInf(u8 *data, int size, SfdHeaderInf *inf);
 
 /* SFD_GetHdrInf */
-void fn_12_23E0C(u8 *data, int size, SfdHeaderInf *inf) {
+void SFD_GetHdrInf(u8 *data, int size, SfdHeaderInf *inf) {
     int token;
 
-    fn_12_24970(&token);
-    fn_12_23BFC(data, size, inf);
+    sflib_Unlock(&token);
+    sfd_AnalyzeHeaderInf(data, size, inf);
     if (inf->video != 0 || inf->audio != 0 || inf->pack_size == -1) {
         inf->is_sofdec = 1;
     }
@@ -62,7 +62,7 @@ void fn_12_23E0C(u8 *data, int size, SfdHeaderInf *inf) {
     if (inf->video != 0 || inf->audio != 0) {
         inf->is_valid = 1;
     }
-    fn_12_24950(&token);
+    sflib_Lock(&token);
 }
 
 static u8 *sfd_SearchAudioFrame(u8 *data, int size, SfdAudioFrame *frame) {
@@ -130,19 +130,19 @@ static void sfd_InitHeaderInf(SfdHeaderInf *inf) {
     inf->sample_rate = 0;
 }
 
-int fn_12_2396C(u8 *data, int size, SfdHeaderInf *inf);
-int fn_12_232DC(u8 *data, int size, SfdHeaderInf *inf);
-int fn_12_23410(u8 *data, int size, SfdHeaderInf *inf);
+int sfd_AnalyzeSystemStream(u8 *data, int size, SfdHeaderInf *inf);
+int sfd_AnalyzeMpegVideo(u8 *data, int size, SfdHeaderInf *inf);
+int sfd_AnalyzeAdxAllOffsets(u8 *data, int size, SfdHeaderInf *inf);
 
-void fn_12_23BFC(u8 *data, int size, SfdHeaderInf *inf) {
+void sfd_AnalyzeHeaderInf(u8 *data, int size, SfdHeaderInf *inf) {
     sfd_InitHeaderInf(inf);
-    if (fn_12_2396C(data, size, inf) != 0) {
+    if (sfd_AnalyzeSystemStream(data, size, inf) != 0) {
         return;
     }
-    if (fn_12_232DC(data, size, inf) != 0) {
+    if (sfd_AnalyzeMpegVideo(data, size, inf) != 0) {
         return;
     }
-    if (fn_12_23410(data, size, inf) != 0) {
+    if (sfd_AnalyzeAdxAllOffsets(data, size, inf) != 0) {
         return;
     }
     if (sfd_AnalyzeMpegAudio(data, size, inf) != 0) {
@@ -167,12 +167,12 @@ static void sfd_GetMuxRate(u8 *data, int size, int *mux_rate) {
     int consumed;
     int header_flags;
 
-    decoder = fn_12_6B28();
+    decoder = mps_alloc_handle();
     if (decoder != 0) {
-        fn_12_654C(decoder, data, size, &consumed, &header_flags);
+        mps_decode_stream(decoder, data, size, &consumed, &header_flags);
         if ((header_flags & MPS_DELIM_PACK) != 0) {
-            fn_12_6A18(decoder, &pack);
-            fn_12_6A90(decoder);
+            MPS_GetValuesAt14(decoder, &pack);
+            mps_free_handle(decoder);
             *mux_rate = pack.mux_rate;
         }
     }
@@ -241,9 +241,9 @@ static void sfd_AnalyzeSfdHeader(u8 *data, int size, SfdHeaderInf *inf) {
     }
 }
 
-void fn_12_23700(u8 *data, int size, SfdHeaderInf *inf);
+void sfd_AnalyzeAudioPackets(u8 *data, int size, SfdHeaderInf *inf);
 
-int fn_12_2396C(u8 *data, int size, SfdHeaderInf *inf) {
+int sfd_AnalyzeSystemStream(u8 *data, int size, SfdHeaderInf *inf) {
     int mux_rate = 0;
     int pack_size;
 
@@ -259,8 +259,8 @@ int fn_12_2396C(u8 *data, int size, SfdHeaderInf *inf) {
         inf->byte_rate = mux_rate * 50;
     }
     sfd_AnalyzeSfdHeader(data, size, inf);
-    fn_12_23700(data, size, inf);
-    fn_12_232DC(data, size, inf);
+    sfd_AnalyzeAudioPackets(data, size, inf);
+    sfd_AnalyzeMpegVideo(data, size, inf);
     return 1;
 }
 
@@ -281,13 +281,13 @@ static u8 *sfd_GetPayload(u8 *packet, u8 *end) {
     int header_flags;
     int rest;
 
-    decoder = fn_12_6B28();
+    decoder = mps_alloc_handle();
     if (decoder == 0) {
         rest = end - packet;
         return packet + (rest > 6 ? 6 : rest);
     }
-    fn_12_654C(decoder, packet, end - packet, &consumed, &header_flags);
-    fn_12_6A90(decoder);
+    mps_decode_stream(decoder, packet, end - packet, &consumed, &header_flags);
+    mps_free_handle(decoder);
     return packet + consumed;
 }
 
@@ -295,7 +295,7 @@ static int sfd_Min(int a, int b) {
     return a < b ? a : b;
 }
 
-void fn_12_23700(u8 *data, int size, SfdHeaderInf *inf) {
+void sfd_AnalyzeAudioPackets(u8 *data, int size, SfdHeaderInf *inf) {
     u8 *end = data + size;
     int pack_size = inf->pack_size;
     u8 *packet;
@@ -311,7 +311,7 @@ void fn_12_23700(u8 *data, int size, SfdHeaderInf *inf) {
         if (packet[3] >= 0xC0 && packet[3] <= 0xDF) {
             audio = sfd_GetPayload(packet, end);
             audio_size = sfd_Min(end - audio, pack_size);
-            if (fn_12_23410(audio, audio_size, inf) != 0) {
+            if (sfd_AnalyzeAdxAllOffsets(audio, audio_size, inf) != 0) {
                 break;
             }
             if (sfd_AnalyzeMpegAudio(audio, audio_size, inf) != 0) {
@@ -333,7 +333,7 @@ static int sfd_AnalyzeAdx(u8 *data, int size, SfdHeaderInf *inf) {
     memcpy(lbl_12_bss_7250, data, copy_size);
     adx = lbl_12_bss_7250;
     while (copy_size > 0) {
-        if (fn_12_215F4(adx, copy_size, &header_size) != 0) {
+        if (SFADXT_IsHeader(adx, copy_size, &header_size) != 0) {
             inf->audio = &lbl_12_rodata_A18;
             inf->channel_count = adx[7];
             inf->sample_rate = (adx[8] << 24) | (adx[9] << 16) | (adx[10] << 8) | adx[11];
@@ -345,7 +345,7 @@ static int sfd_AnalyzeAdx(u8 *data, int size, SfdHeaderInf *inf) {
     return 0;
 }
 
-int fn_12_23410(u8 *data, int size, SfdHeaderInf *inf) {
+int sfd_AnalyzeAdxAllOffsets(u8 *data, int size, SfdHeaderInf *inf) {
     if (sfd_AnalyzeAdx(data, size, inf) != 0) {
         return 1;
     }
@@ -362,13 +362,13 @@ int fn_12_23410(u8 *data, int size, SfdHeaderInf *inf) {
 }
 
 /* The sequence header of MPEG video. */
-int fn_12_232DC(u8 *data, int size, SfdHeaderInf *inf) {
+int sfd_AnalyzeMpegVideo(u8 *data, int size, SfdHeaderInf *inf) {
     u8 *header;
     u8 b4, b5, b6, b7, b8, b9, b10, b11;
     int skipped;
 
     while (size > 0) {
-        header = fn_12_A0D8(data, size, 0x40);
+        header = mpv_find_start_code_fwd(data, size, 0x40);
         if (header == 0) {
             return 0;
         }
@@ -407,8 +407,8 @@ int fn_12_232DC(u8 *data, int size, SfdHeaderInf *inf) {
 }
 
 int SFD_SetConcatPlay(SfdHandle *handle) {
-    if (fn_12_24990(handle) != 0) {
-        return fn_12_24A88(0, 0xFF000161);
+    if (sflib_CheckHandle(handle) != 0) {
+        return sflib_RecordError(0, 0xFF000161);
     }
     SFSET_SetCond(handle, 49, 1);
     return 0;
@@ -437,13 +437,13 @@ void SFCON_UpdateConcatTime(SfdHandle *handle, int concat_time) {
     int token;
     int write_index;
 
-    fn_12_24970(&token);
+    sflib_Unlock(&token);
     timer->history_fields[1] += concat_time;
     write_index = timer->history_fields[2];
     write_index++;
     timer->history_samples[write_index % 32] = timer->history_fields[1];
     timer->history_fields[2] = write_index;
-    fn_12_24950(&token);
+    sflib_Lock(&token);
 }
 
 int SFCON_WriteTotSmplQue(SfdHandle *handle, int samples, int sample_rate) {
@@ -451,7 +451,7 @@ int SFCON_WriteTotSmplQue(SfdHandle *handle, int samples, int sample_rate) {
     int token;
     int result;
 
-    fn_12_24970(&token);
+    sflib_Unlock(&token);
     if (timer->window_fields[1] - timer->window_fields[2] >= 32) {
         result = 0;
     } else {
@@ -460,7 +460,7 @@ int SFCON_WriteTotSmplQue(SfdHandle *handle, int samples, int sample_rate) {
         timer->window_samples[timer->window_fields[1] % 32] = samples;
         timer->window_fields[1]++;
     }
-    fn_12_24950(&token);
+    sflib_Lock(&token);
     return result;
 }
 
@@ -469,7 +469,7 @@ int SFCON_ReadTotSmplQue(SfdHandle *handle, int *samples, int *sample_rate) {
     int token;
     int result;
 
-    fn_12_24970(&token);
+    sflib_Unlock(&token);
     if (timer->window_fields[1] - timer->window_fields[2] <= 0) {
         result = 0;
         *samples = -1;
@@ -479,6 +479,6 @@ int SFCON_ReadTotSmplQue(SfdHandle *handle, int *samples, int *sample_rate) {
         *samples = timer->window_samples[timer->window_fields[2] % 32];
         timer->window_fields[2]++;
     }
-    fn_12_24950(&token);
+    sflib_Lock(&token);
     return result;
 }

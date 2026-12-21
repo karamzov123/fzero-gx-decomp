@@ -6,10 +6,10 @@
 
 /* out = matrix A's y axis (column 1, mtxA[0..2][1] of the locked-cache block at 0xE0000000) times scale.
  *
- * The column 1 form of mathutil_mtxA_z_axis_scaled, used by get_line.c fn_1_1071E8 (two sites, scale -1.0f and 1.0f).
+ * The column 1 form of mathutil_mtxA_z_axis_scaled, used by get_line.c get_line_sample_point (two sites, scale -1.0f and 1.0f).
  * Evidence: F-Zero AX (disc GFZJ8P Rev C, main.dol) is built without scheduling, so its inlined kernels keep their
  * own order. It has this block (base, three loads, then a multiply and a store for each component, always in the same
- * registers) for the y axis at seven places, two of them in the counterpart of fn_1_1071E8 (address 8010a3dc), and in
+ * registers) for the y axis at seven places, two of them in the counterpart of get_line_sample_point (address 8010a3dc), and in
  * the same form for the z axis at three places. In GX the C forms leave 12 to 21 differing rows there.
  * REVIEW NOTE: a sibling of the accepted z axis kernel. Its assembly body is inferred from retail and from that
  * sibling; the name is ours.

@@ -1,7 +1,7 @@
 #ifndef GAME_LIGHT_H
 #define GAME_LIGHT_H
 
-/* A light definition, as light.c keeps them in .data and fn_1_F7870 loads them. Hand-owned. */
+/* A light definition, as light.c keeps them in .data and CalcSingleLight loads them. Hand-owned. */
 #include "types.h"
 
 typedef struct LightDef {

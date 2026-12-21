@@ -1937,7 +1937,7 @@ typedef struct {
 
 extern const char *fn_1_950E8(void *);
 extern void fn_1_A8EB0(int, int);
-extern void fn_1_F7870(void *);
+extern void CalcSingleLight(void *);
 extern void fn_8006E978(void *, void *, void *);
 extern void *fn_80077B14(void *);
 extern void *fn_80077B64(void *);
@@ -2051,14 +2051,14 @@ void fn_1_128B60(u8 *a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4, u8 *a5, u8 *a6, u8 *a7,
 u8 fn_1_128DD8(u8 value);
 u8 fn_1_128E10(u8 value);
 void fn_1_128E8C(u32 unused, FnData *data);
-void fn_1_128F10(void);
+void accessory_b_reset(void);
 void Check(void);
 void CheckDisp(void);
-void fn_1_12999C(void);
-void fn_1_129D9C(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4, u8 arg5, u8 arg6, u8 arg7, f32 arg3);
-void fn_1_12A080(void);
-void fn_1_12A0E0(DisplayData *arg0);
-s8 fn_1_12A24C(s8 arg);
+void accessory_b_draw_overhead_tags(void);
+void accessory_b_draw_marker_tag(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4, u8 arg5, u8 arg6, u8 arg7, f32 arg3);
+void accessory_b_setup_tag_ortho(void);
+void accessory_b_draw_tag_text(DisplayData *arg0);
+s8 accessory_b_filter_car_index(s8 arg);
 
 /* TU A (retail accessory.c 107900..128DD8): .data 3F510..405C0 and .bss 86ED0..8975C. The string literals used by the
    functions (4050C "_vtx" .. 405B8 "WIN_3RD", "accessory.c" at 40530) follow these objects in first-use order. */
@@ -2076,7 +2076,7 @@ typedef struct {
 
 typedef void (*AccessoryFunc)();
 
-/* .data 3F510 / 3F544: the two light records passed to fn_1_F7870 */
+/* .data 3F510 / 3F544: the two light records passed to CalcSingleLight */
 static AccessoryLight lbl_1_data_3F510 = {{0.0f, 0.0f, 0.0f}, {2.0f, -1.0f, -1.5f}, {0x87, 0x87, 0x87, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0.0f, 0.0f, 0.95f, 0.0f, 90.0f};
 static AccessoryLight lbl_1_data_3F544 = {{0.0f, 0.0f, 0.0f}, {2.0f, -1.0f, 1.5f}, {0x87, 0x87, 0x87, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0.0f, 0.0f, 0.95f, 0.0f, 90.0f};
 
@@ -2534,17 +2534,17 @@ void fn_1_107F74(BgObj *obj, int flag) {
         mathutil_mtxA_rotate_x(obj->ry);
         lbl_8006E14C(obj->scale);
         lbl_8006DFC4(ent + 0x88);
-        r = fn_1_54E34(e->unk_10->unk_8, e->unk_10->unk_14) ? 1 : 0;
+        r = test_sphere_in_frustum(e->unk_10->unk_8, e->unk_10->unk_14) ? 1 : 0;
         if (flag != 0 && r == 0) continue;
         if ((void *)e->unk_10 == NULL) continue;
         if (lbl_1_bss_960 != 4) {
             names = lbl_1_data_3FCAC;
             if (strstr(names[e->unk_8], "SPADE_MANT") != NULL) {
-                fn_1_F7870(&lbl_1_data_3F544);
+                CalcSingleLight(&lbl_1_data_3F544);
             } else {
                 names2 = lbl_1_data_3FCAC;
                 if (strstr(names2[e->unk_8], "_MANT") != NULL) {
-                    fn_1_F7870(&lbl_1_data_3F510);
+                    CalcSingleLight(&lbl_1_data_3F510);
                 }
             }
         }
@@ -2553,7 +2553,7 @@ void fn_1_107F74(BgObj *obj, int flag) {
         if (lbl_1_bss_960 != 4) {
             names = lbl_1_data_3FCAC;
             if (strstr(names[e->unk_8], "_MANT") != NULL) {
-                fn_1_F7870(&lbl_1_data_1E5C0);
+                CalcSingleLight(&lbl_1_data_1E5C0);
             }
         }
     }

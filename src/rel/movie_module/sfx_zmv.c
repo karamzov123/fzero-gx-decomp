@@ -12,8 +12,8 @@ typedef struct SFXZWork {
 void *memset(void *dst, int value, u32 size);
 s32 sscanf(const char *text, const char *format, ...);
 unsigned char *SJ_SearchTag(const SJCK *source, const char *tag, const char *terminator, SJCK *result);
-void fn_12_309C(void *handle, void *frame, const char *message);
-s32 fn_12_308C(void);
+void SFX_ReportError(void *handle, void *frame, const char *message);
+s32 SFX_GetCcirFx(void);
 
 SFXZWork lbl_12_bss_568;
 
@@ -51,7 +51,7 @@ void fn_12_3670(SFXZObject *object, f32 near_clip, f32 far_clip) {
         valid = 0;
     }
     if (valid != 1) {
-        fn_12_309C(0, 0, "E201314: SFXZ_SetZclip : zclip is invalid.");
+        SFX_ReportError(0, 0, "E201314: SFXZ_SetZclip : zclip is invalid.");
     }
     object->near_clip = near_clip;
     object->far_clip = far_clip;
@@ -69,7 +69,7 @@ static void sfxz_MakeZ32Tbl(SFXZObject *object, u32 near_z, u32 far_z, u32 *tabl
     s32 i;
 
     z_table = table + 0x100;
-    if (fn_12_308C() == 1) {
+    if (SFX_GetCcirFx() == 1) {
         fn_12_3DB8(object, near_z, far_z, z_table);
     } else {
         sfxzmv_MakeOrgZ32TblByDirect(object, near_z, far_z, z_table);
@@ -148,7 +148,7 @@ static void sfxz_MakeZ16Tbl(SFXZObject *object, u32 near_z, u32 far_z, u16 *tabl
     s32 i;
 
     z_table = (u32 *)(table + 0x100);
-    if (fn_12_308C() == 1) {
+    if (SFX_GetCcirFx() == 1) {
         fn_12_3DB8(object, near_z, far_z, z_table);
     } else {
         sfxzmv_MakeOrgZ32TblByDirect(object, near_z, far_z, z_table);

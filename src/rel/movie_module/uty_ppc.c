@@ -42,7 +42,7 @@ extern int fn_12_32EAC(void *, s32 *);
 extern void fn_12_330E0(void *);
 extern int fn_12_321E8(void *, s32 *);
 
-void fn_12_336CC(const void *data, u32 size, MwsHeaderInf *inf) {
+void UTY_GetHeaderInfo(const void *data, u32 size, MwsHeaderInf *inf) {
     s32 value;
     s32 result;
     void *movie;

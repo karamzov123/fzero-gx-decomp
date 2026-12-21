@@ -1263,8 +1263,13 @@ typedef struct B03CC_Work {
     s32 unk_C;
     s32 unk_10;
     s32 unk_14;
-    u32 unk_18;
-    u32 unk_1C;
+    union {
+        u64 unk_18_u64;
+        struct {
+            u32 unk_18;
+            u32 unk_1C;
+        };
+    };
     u8 pad_20[0x20];
     u32 unk_40;
     s32 unk_44;
@@ -1305,8 +1310,13 @@ typedef struct B03CC_State {
     s32 unk_3C;
     u32 unk_40;
     u8 pad_44[4];
-    u32 unk_48;
-    u32 unk_4C;
+    union {
+        u64 unk_48_u64;
+        struct {
+            u32 unk_48;
+            u32 unk_4C;
+        };
+    };
     u32 unk_50;
     u8 unk_54[0x20];
 } B03CC_State;
@@ -1973,10 +1983,10 @@ extern void sound_se_play_always(u32);
 extern void fn_1_A6840(u8 value);
 extern u32 fn_1_A6F1C(void);
 extern u32 fn_1_F4810(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5, void *a6, void *a7, void *a8);
-extern void fn_1_F755C(u8 value);
-extern s32 fn_1_F7904(void);
-extern s32 fn_1_F7954(void);
-extern void fn_1_F79C8(void);
+extern void RumbleSetEnableMask(u8 value);
+extern s32 is_game_progress_dirty(void);
+extern s32 sync_game_progress_save(void);
+extern void load_game_progress_from_save(void);
 extern s32 fn_80006354(void *, void *, u32, u32);
 extern Color fn_80007F70(Color, Color, f32, u32);
 extern Color fn_800081C8(Color, Color, f32);
@@ -2053,7 +2063,7 @@ void fn_1_AC6A8(Fn1AC6A8Data *data);
 void fn_1_AC6C8(void);
 void fn_1_AC6CC(fn_1_AC6CC_MemCardState *self);
 void fn_1_AC6DC(void);
-void fn_1_AC6E0(void *r3);
+void fn_1_AC6E0(Fn1AC6A8Data *data);
 void fn_1_AC700(void);
 void fn_1_AC704(void *r3);
 void fn_1_AC74C(void *r3);
@@ -4663,10 +4673,10 @@ void fn_1_AC6DC(void) {
 
 // fn_1_AC6E0: Write struct fields at offsets 0x8, 0xa, and 0x2a (with OR).
 
-void fn_1_AC6E0(void *r3) {
-    *(u16 *)((u8 *)r3 + 0x8) = MC_RAW(0x34);
-    *(u16 *)((u8 *)r3 + 0xa) = 0xe;
-    *(((u8 *)r3) + 0x2a) |= 0x4;
+void fn_1_AC6E0(Fn1AC6A8Data *data) {
+    data->unk8 = MC_RAW(0x34);
+    data->unka = 0xe;
+    data->unk2a |= 4;
 }
 
 // fn_1_AC700: empty in retail (single blr).
@@ -7467,7 +7477,7 @@ void fn_1_B03CC(B03CC_State *arg0) {
                             + ((u64)sbuf->serial_16 << 16)
                             + ((u64)sbuf->serial_32 << 32)
                             + ((u64)sbuf->serial_48 << 48)
-                        != *(u64 *)((u8 *)arg0->unk_24 + 0x18)) {
+                        != arg0->unk_24->unk_18_u64) {
                         arg0->unk_24->unk_4 = -124;
                         arg0->unk_24->unk_8 |= 2;
                         arg0->unk_24->unk_8 |= 0x800;
@@ -7560,7 +7570,7 @@ void fn_1_B03CC(B03CC_State *arg0) {
         case 0:
             if (arg0->unk_24->unk_0 == 1) {
                 arg0->unk_50 = 1;
-                *(u64 *)((u8 *)arg0 + 0x48) = *(u64 *)((u8 *)arg0->unk_24 + 0x18);
+                arg0->unk_48_u64 = arg0->unk_24->unk_18_u64;
                 lbl_1_bss_7730A = arg0->unk_0;
             }
             if (arg0->unk_24->unk_8 & 0x2000) {
@@ -14531,7 +14541,7 @@ s32 fn_1_C24A4(void) {
         return 1;
     }
     if (lbl_1_bss_716C8[0].unk_1 == -3) {
-        if (!fn_1_F7904()) return 0;
+        if (!is_game_progress_dirty()) return 0;
         if (lbl_1_bss_7730A == -1) {
             present = 0;
         } else if (lbl_1_bss_716C8[lbl_1_bss_7730A].unk_50 == 0) {
@@ -14548,7 +14558,7 @@ s32 fn_1_C24A4(void) {
         return 1;
     }
     if (lbl_1_bss_7ABBC[0] == 0) {
-        if (fn_1_F7954()) {
+        if (sync_game_progress_save()) {
             v3 = lbl_1_bss_718C0;
             v4 = v3->level;
             fn_80008BA8(v4, lbl_1_bss_8B3A0.level, 4);
@@ -14834,7 +14844,7 @@ void fn_1_C34F0(void) {
     SaveRaceSelect *card_buffer;
     u8 *serialized_data;
 
-    fn_1_F755C(lbl_1_bss_718E0.rumble_mask);
+    RumbleSetEnableMask(lbl_1_bss_718E0.rumble_mask);
     fn_80008BA8(lbl_1_data_2AC0, lbl_1_bss_718E0.cal_gate, 0x40);
     fn_80008BA8(lbl_1_data_2B40, lbl_1_bss_718E0.cal_center, 0x8);
     fn_80008BA8(lbl_1_data_2B50, lbl_1_bss_718E0.cal_max, 0x8);
@@ -14854,7 +14864,7 @@ void fn_1_C34F0(void) {
               lbl_1_bss_718C0->level) != 0x8A) {
         OSPanic((void *)"memcard.c", MC_LINE(0x3532), (void *)"OKASII by tokieda\n");
     }
-    fn_1_F79C8();
+    load_game_progress_from_save();
 }
 
 u32 fn_1_C3688(void) {

@@ -278,7 +278,7 @@ u32 fn_1_F2F58(void) {
     return (u32)PPC_CNTLZW(((flags >> 2) & 1)) >> 5;
 }
 
-extern u32 fn_1_C39FC(void);
+extern u32 enemy_ctrl_get_unk_3d230(void);
 extern u32 lbl_801A63C0;
 extern u8 fn_1_3F23C(u8);
 extern u8 fn_1_3F250(u8);
@@ -326,7 +326,7 @@ void fn_1_F2F84(void) {
     lbl_1_bss_7EFD8.repeat[3] = 0;
     lbl_1_bss_7EFD8.buttons[3] = 0;
     lbl_1_bss_7EFD8.done[3] = 0;
-    state->buffer->unk_98 = fn_1_C39FC();
+    state->buffer->unk_98 = enemy_ctrl_get_unk_3d230();
     state->buffer->unk_9C = lbl_801A63C0;
     i = 0;
     while (i < loc_8.a[9]) {

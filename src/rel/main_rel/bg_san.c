@@ -412,7 +412,7 @@ void fn_1_D7B7C(LigDrawEntry *base) {
     for (i = 0; i < 0x14; i++) {
         entry = base + i + 1;
         if (entry->count > 0 &&
-            fn_1_54E34(entry, 0.70710677f * entry->value)) {
+            test_sphere_in_frustum(entry, 0.70710677f * entry->value)) {
             data = fn_1_5448C(entry);
             event = fn_1_548AC(0xc);
             if (event != 0) {
@@ -493,7 +493,7 @@ void fn_1_D7C44(LigEvt *arg0) {
 	fn_800728A8(1, 3, 1, 7);
 	fn_80074918(1, 3, 0);
 	lbl_8006D758();
-	fn_1_9EDE8(&obj);
+	bg_draw_quad(&obj);
 }
 
 #include "rel/main_rel/bg_lig.h"
@@ -505,8 +505,8 @@ extern void fn_1_6914(u8, Vec3 *);
 extern void fn_1_6990(u8, Vec3 *);
 extern f32 fn_1_8652C(s32);
 extern void fn_1_8636C(s32, void *);
-extern void fn_1_A714C(f32 *, f32 *, f32 *, f32 *);
-extern f32 fn_1_A71AC(void);
+extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
+extern f32 get_perspective_tan(void);
 /* SMB1 mathutil_mtxA_tf_vec / mathutil_vec_normalize_len (DOL mathutil asm) */
 #define LIG_CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
@@ -569,18 +569,18 @@ void fn_1_D7EF4(LigParticle *e, u32 index) {
     fn_1_8636C(mode, lbl_801A6D00->mtxA);
     lbl_8006E1C0(&dir, &dir);
     lbl_8006D668(&dir);
-    fn_1_A714C(&a, &b, &c, &d);
+    get_perspective(&a, &b, &c, &d);
     pos = eye;
     t = 1.5f * (rand15() / 32767.0f) - 0.5f;
     base = scale / 10.0f;
     r = rand15();
     dist = base + (c + t * (100.0f - c));
     lig_offset(&pos, &pos, &dir, dist);
-    s = (dist / 10.0f) * fn_1_A71AC() * lig_randf(r);
+    s = (dist / 10.0f) * get_perspective_tan() * lig_randf(r);
     r = rand15();
     lig_offset(&pos, &pos, &up, s);
     mathutil_vec_cross_prod(&dir, &up, &side);
-    s = b * (dist * fn_1_A71AC()) * lig_randf(r);
+    s = b * (dist * get_perspective_tan()) * lig_randf(r);
     lig_offset(&pos, &pos, &side, s);
     pos.x += 5.0f;
     e->pos = pos;
@@ -771,7 +771,7 @@ void fn_1_D8784(fn_1_D8784_LigObject *obj) {
         lbl_8006DCA4();
         entry = (fn_1_D8784_LigEntry *)((u8 *)obj + (i * 0x30));
         callback_data = entry->callback_data;
-        if (fn_1_54E34(callback_data, factor * entry->scale) != 0) {
+        if (test_sphere_in_frustum(callback_data, factor * entry->scale) != 0) {
             owner = fn_1_54448(0);
             {
                 LigCallbackObject *callback = (LigCallbackObject *)fn_1_548AC(0xc);
@@ -888,7 +888,7 @@ void fn_1_D8878(LigSource *src) {
     fn_800720B0(0);
     fn_800728A8(1, 3, 1, 7);
     lbl_8006D758();
-    fn_1_9EDE8(&packet);
+    bg_draw_quad(&packet);
 }
 
 void fn_1_D8CA8(fn_1_D8CA8_LigObject *obj) {

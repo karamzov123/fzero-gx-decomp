@@ -1,7 +1,7 @@
 # Local symbols that the dead-stripping link may remove (tools/rel_strip_check.py).
 # Each entry is a static helper that MWCC inlined at every call. Retail holds the inlined copy.
-disp_model_info  # car_test.c, inlined two times in fn_1_7C7CC
-disp_tex_info  # car_test.c, inlined two times in fn_1_7C7CC
+disp_model_info  # car_test.c, inlined two times in car_test_draw_hud
+disp_tex_info  # car_test.c, inlined two times in car_test_draw_hud
 fn_1_D0428_course_name  # enemy_ctrl_b.c, inlined one time in fn_1_D0428
 game_debug_scenario  # game.c, WARNING: compiler-diff device. Dead function that holds the four debug strings of .data 0x5F0C. Retail has no copy
 game_slot_table_fill  # game.c, inlined in fn_1_304A8 and in the 14 inlined copies of fn_1_304A8

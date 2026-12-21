@@ -73,11 +73,11 @@ int SFMEM_AddWrite(SfdHandle *handle, int parameter, int value) {
 }
 
 int SFMEM_GetRead(SfdHandle *handle, void *transfer) {
-    return fn_12_24A88(handle, 0xFF000501);
+    return sflib_RecordError(handle, 0xFF000501);
 }
 
 int SFMEM_AddRead(SfdHandle *handle, int parameter, int value) {
-    return fn_12_24A88(handle, 0xFF000501);
+    return sflib_RecordError(handle, 0xFF000501);
 }
 
 int SFMEM_Seek(SfdHandle *handle, int parameter, int value) {

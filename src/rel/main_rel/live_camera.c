@@ -622,8 +622,8 @@ extern void fn_1_FB50(fn_1_FB50_LiveCamera *camera);
 extern void fn_8006F1F0(Vec3 *arg0, Vec3 *arg1, Vec3 *arg2);
 extern void fn_8006F038(Vec3 *arg0, Vec3 *arg1, s16 arg2);
 extern void fn_8006F4E0(s16 *arg0);
-extern void fn_1_549F4(void *, void *, f32, f32, f32, f32);
-extern void fn_1_54DCC(u8 *data);
+extern void frustum_set_camera(void *, void *, f32, f32, f32, f32);
+extern void frustum_get(u8 *data);
 extern void fn_1_E688(f32 alpha);
 extern void fn_1_A8F40(u8 arg0);
 extern f32 fn_1_8652C(int index);
@@ -2150,9 +2150,9 @@ mode_done:
         fn_8006F038( (Vec3 *)(void *)(&arg0->unk_1C), (Vec3 *)(void *)(arg0->unk_4C), arg0->unk_5C);
     lbl_8006DB74(arg0->unk_12C);
     fn_8006F4E0(&rotation);
-    fn_1_549F4(&arg0->unk_1C, &rotation, arg0->unk_58, arg0->unk_60,
+    frustum_set_camera(&arg0->unk_1C, &rotation, arg0->unk_58, arg0->unk_60,
         0.0f, 0.0f);
-    fn_1_54DCC(arg0->unk_15C);
+    frustum_get(arg0->unk_15C);
 }
 
 typedef struct {

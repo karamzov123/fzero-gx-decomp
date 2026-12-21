@@ -301,9 +301,9 @@ struct MPVContext {
     MPVMacroblockPosition macroblock_positions[(0x2000 - 0x1344) / 2]; /* 0x1344 */
 };
 
-s32 fn_12_A660(MPVContext *handle, s32 error); /* MPVERR_SetCode */
-s32 fn_12_CAB4(MPVContext *handle);            /* MPVLIB_CheckHn: 0 when the handle is in use, else -1 */
-void fn_12_A774(MPVErrorInfo *info);           /* MPVERR_InitErrInf */
+s32 MPV_ReportError(MPVContext *handle, s32 error); /* MPVERR_SetCode */
+s32 MPV_CheckHandle(MPVContext *handle);            /* MPVLIB_CheckHn: 0 when the handle is in use, else -1 */
+void MPV_InitErrInfo(MPVErrorInfo *info);           /* MPVERR_InitErrInf */
 
 typedef char MPVIndexWorkSizeCheck[sizeof(MPVIndexWork) == 0x1B0 ? 1 : -1];
 typedef char MPVPictureAttributesSizeCheck[sizeof(MPVPictureAttributes) == 0x50 ? 1 : -1];

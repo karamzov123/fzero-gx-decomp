@@ -60,15 +60,15 @@ extern GXRenderModeObj GXPal528IntDf;
 extern GXRenderModeObj GXEurgb60Hz480IntDf;
 extern u32 savedEuRgb60Mode;
 #endif
-extern void fn_1_549F4(void *mtx, void *pos, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
-extern void fn_1_54DCC(u8 *buf);
-extern void fn_1_A9868(void);
-extern void fn_1_A9A28(int x0, int y0, int x1, int y1, ProgColor *color);
-extern void fn_1_AA538(void);
+extern void frustum_set_camera(void *mtx, void *pos, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
+extern void frustum_get(u8 *buf);
+extern void debug_draw_begin(void);
+extern void debug_draw_line(int x0, int y0, int x1, int y1, ProgColor *color);
+extern void debug_draw_end(void);
 
-extern f32 fn_1_A6FE8(void);
-extern void fn_1_A7024(f32 fovy, f32 aspect, f32 near, f32 far);
-extern void fn_1_A714C(f32 *fovy, f32 *aspect, f32 *near, f32 *far);
+extern f32 get_aspect_ratio(void);
+extern void set_perspective(f32 fovy, f32 aspect, f32 near, f32 far);
+extern void get_perspective(f32 *fovy, f32 *aspect, f32 *near, f32 *far);
 
 void fn_1_A5F44(void);
 s32 fn_1_A6480(void);
@@ -700,10 +700,10 @@ void fn_1_A6870(u32 *mode) {
     VIFlush();
 #endif
 
-    fn_1_54DCC(loc_18.unk_0);
-    fn_1_549F4(loc_18.unk_0, loc_18.unk_6c, loc_18.unk_6c[2], fn_1_A6FE8(), loc_18.unk_6c[4], loc_18.unk_6c[5]);
-    fn_1_A714C(&loc_14, &loc_10, &loc_C, &loc_8);
-    fn_1_A7024(loc_14, fn_1_A6FE8(), loc_C, loc_8);
+    frustum_get(loc_18.unk_0);
+    frustum_set_camera(loc_18.unk_0, loc_18.unk_6c, loc_18.unk_6c[2], get_aspect_ratio(), loc_18.unk_6c[4], loc_18.unk_6c[5]);
+    get_perspective(&loc_14, &loc_10, &loc_C, &loc_8);
+    set_perspective(loc_14, get_aspect_ratio(), loc_C, loc_8);
 
     rmode = lbl_801A6CF4;
     GXSetViewport(0.0f, 0.0f, rmode->fbWidth, rmode->efbHeight, 0.0f, 1.0f);
@@ -728,16 +728,16 @@ void fn_1_A6E68(void) {
     if (448.0f == lbl_801A6CF4->xfbHeight)
 #endif
     {
-        fn_1_A9868();
+        debug_draw_begin();
         {
             ProgColor color = {0xFF, 0x00, 0x00, 0xFF};
-            fn_1_A9A28(0, 25, 640, 25, &color);
+            debug_draw_line(0, 25, 640, 25, &color);
         }
         {
             ProgColor color = {0xFF, 0x00, 0x00, 0xFF};
-            fn_1_A9A28(0, 454, 640, 454, &color);
+            debug_draw_line(0, 454, 640, 454, &color);
         }
-        fn_1_AA538();
+        debug_draw_end();
     }
 }
 

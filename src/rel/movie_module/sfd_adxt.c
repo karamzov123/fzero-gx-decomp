@@ -106,9 +106,9 @@ void SFTST_SetAdjStart(SFTST_Work *work, SFTST_Time *value);                   /
 void SFTST_SetExcessErr(SFTST_Work *work, SFTST_Time *value);                   /* SFTST_SetExcessErr */
 void SFTST_SetTolerance(SFTST_Work *work, SFTST_Time *value);                   /* SFTST_SetTolerance */
 void SFTST_SetTstFlg(SFTST_Work *work, int value);                           /* SFTST_SetTstFlg */
-s64 fn_12_335A4(void);                                                   /* UTY_GetTmrUnit */
-s64 fn_12_335B8(void);                                                   /* UTY_GetTmr */
-void fn_12_33604(int kind);                                              /* UTY_InitTmr */
+s64 UTY_TmrGetFreq(void);                                                   /* UTY_GetTmrUnit */
+s64 UTY_TmrGetTick(void);                                                   /* UTY_GetTmr */
+void UTY_TmrSetMovieId(int kind);                                              /* UTY_InitTmr */
 void fn_12_33428(u32 *destination, u32 value, u32 count);                /* UTY_MemsetDword */
 void *fn_12_57F0(void *destination, const void *source, u32 size);       /* MEM_Copy */
 
@@ -140,7 +140,7 @@ int lbl_12_bss_6988 = 0;             /* sfadxt_stat */
 int lbl_12_bss_698C = 0;             /* sfadxt_adxterr */
 SfdAdxtParameters lbl_12_bss_6990;   /* sfadxt_para */
 
-int fn_12_215F4(const u8 *data, int size, int *header_size) {
+int SFADXT_IsHeader(const u8 *data, int size, int *header_size) {
     *header_size = 0x120;
     if (size < 0x120) {
         return 0;
@@ -277,15 +277,15 @@ static void sfadxt_CheckStat(SfdHandle *handle, int input_size) {
     }
     switch (error) {
     case -1:
-        fn_12_24A88(handle, 0xFF000C08);
+        sflib_RecordError(handle, 0xFF000C08);
         break;
     case -2:
-        fn_12_24A88(handle, 0xFF000C09);
+        sflib_RecordError(handle, 0xFF000C09);
         break;
     case 0:
         break;
     default:
-        fn_12_24A88(handle, 0xFF000C07);
+        sflib_RecordError(handle, 0xFF000C07);
         break;
     }
     if (status == 4 || status == 5) {
@@ -553,7 +553,7 @@ static int sfadxt_SearchFrmTop(SfdHandle *handle, const u8 *data, int size) {
     }
     if (found != 0) {
         if (latest_offset == 0) {
-            fn_12_24A88(handle, 0xFF000C0A);
+            sflib_RecordError(handle, 0xFF000C0A);
             offset = data;
         } else {
             offset = latest_offset;
@@ -656,12 +656,12 @@ static int sfadxt_CreateSub(SfdHandle *handle) {
     }
     decoder = sfadxt_CreateAdxt(work);
     if (decoder == 0) {
-        return fn_12_24A88(handle, 0xFF000C04);
+        return sflib_RecordError(handle, 0xFF000C04);
     }
     sj = SJRBF_Create(work->parameters.stream_buffer, work->parameters.stream_buffer_size,
                      work->parameters.stream_buffer_extra_size);
     if (sj == 0) {
-        return fn_12_24A88(handle, 0xFF000C05);
+        return sflib_RecordError(handle, 0xFF000C05);
     }
     work->decoder = decoder;
     work->stream_joint = sj;
@@ -695,7 +695,7 @@ int sfadxt_InitInf(SfdHandle *handle, SfadxtWork *work) {
     SFTST_Time adjustment_offset;
 
     if (lbl_12_bss_6990.stream_buffer == 0 || lbl_12_bss_6990.decoder_buffer == 0) {
-        return fn_12_24A88(handle, 0xFF000C06);
+        return sflib_RecordError(handle, 0xFF000C06);
     }
     work->parameters = lbl_12_bss_6990;
     work->decoder = 0;
@@ -726,7 +726,7 @@ int sfadxt_InitInf(SfdHandle *handle, SfadxtWork *work) {
     SFTST_SetAdjStart(test, &adjustment_start);
     SFTST_SetAdjPoff(test, &adjustment_offset);
     SFTST_SetMovaveRange(test, SFSET_GetCond(handle, 0x3E));
-    fn_12_33604(SFSET_GetCond(handle, 0x3D));
+    UTY_TmrSetMovieId(SFSET_GetCond(handle, 0x3D));
     return 0;
 }
 
@@ -743,8 +743,8 @@ static void sfadxt_UpdateTime(SfadxtWork *work, ADXTHandle *decoder, SFTST_Work 
     ADXT_GetTime(decoder, &value, &scale);
     master.value = value;
     master.scale = scale;
-    sample.value = fn_12_335B8();
-    sample.scale = fn_12_335A4();
+    sample.value = UTY_TmrGetTick();
+    sample.scale = UTY_TmrGetFreq();
     SFTST_Calc(test, &master, &sample, &output);
     count = output.value;
     unit = output.scale;
@@ -867,19 +867,19 @@ int SFADXT_Pause(SfdHandle *handle, int state) {
 }
 
 int SFADXT_GetWrite(SfdHandle *handle, void *transfer) {
-    return fn_12_24A88(handle, 0xFF000C03);
+    return sflib_RecordError(handle, 0xFF000C03);
 }
 
 int SFADXT_AddWrite(SfdHandle *handle, int parameter, int value) {
-    return fn_12_24A88(handle, 0xFF000C03);
+    return sflib_RecordError(handle, 0xFF000C03);
 }
 
 int SFADXT_GetRead(SfdHandle *handle, void *transfer) {
-    return fn_12_24A88(handle, 0xFF000C03);
+    return sflib_RecordError(handle, 0xFF000C03);
 }
 
 int SFADXT_AddRead(SfdHandle *handle, int parameter, int value) {
-    return fn_12_24A88(handle, 0xFF000C03);
+    return sflib_RecordError(handle, 0xFF000C03);
 }
 
 int SFADXT_Seek(SfdHandle *handle, int parameter, int value) {

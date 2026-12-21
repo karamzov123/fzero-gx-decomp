@@ -1322,8 +1322,8 @@ extern void GXInitTexObj(void *, void *, u16, u16, s32, s32, s32, u8);
 extern u32 camera_forward_status(void);
 extern s16 camera_get_entry_field_0xa4(u32);
 extern s32 fn_1_15578(Vec3 *from, Vec3 *to, u32 *arg2, Vec3 *normal, u32 mask, s32 *arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9);
-extern void fn_1_3BDC(u32);
-extern u32 fn_1_3C18(s32 arg0);
+extern void timer_slot_start(u32);
+extern u32 timer_slot_elapsed_us(s32 arg0);
 extern s16 fn_1_3F0C8(void);
 extern s32 fn_1_3F164(void);
 extern s32 fn_1_3FC58(void);
@@ -1374,13 +1374,13 @@ extern u32 fn_1_867CC(u32, void *);
 extern void *fn_1_868C0(s8);
 extern s32 fn_1_8C66C(s16 index);
 extern void *fn_1_9CE1C(const char *, s32);
-extern void fn_1_9EA94(void *);
-extern void fn_1_9F7DC(void);
-extern void fn_1_9F870(void);
-extern void fn_1_9F8FC(void);
-extern int fn_1_9F914(const void *, const void *);
-extern s32 fn_1_9F9A4(void *);
-extern f32 fn_1_A71AC(void);
+extern void bg_draw_sprite(void *);
+extern void ptclput_init(void);
+extern void ptclput_free(void);
+extern void ptclput_reset(void);
+extern int ptclput_add_pair(const void *, const void *);
+extern s32 ptclput_add_entry(void *);
+extern f32 get_perspective_tan(void);
 extern void fn_1_A8E78(const char *);
 extern void GXCopyTex(void *, u8);
 extern void fn_8006E294(void *);
@@ -1801,7 +1801,7 @@ void fn_1_584D4(void) {
         entry++;
     }
 
-    fn_1_9F7DC();
+    ptclput_init();
     fn_1_58114();
     lbl_1_bss_6C854 = 0;
     lbl_1_bss_6C858 = 0;
@@ -1819,7 +1819,7 @@ void Effect(void) {
         lbl_1_bss_6C860 = 0;
         lbl_1_bss_6C864 = 0;
         lbl_1_bss_6C868 = 0;
-        fn_1_3BDC(9);
+        timer_slot_start(9);
         for (count = 0xbe; count > 0; count--) {
             if (entry->state != 0) {
                 entry->timer -= 1;
@@ -1847,7 +1847,7 @@ void Effect(void) {
             }
             entry++;
         }
-        fn_1_3C18(9);
+        timer_slot_elapsed_us(9);
     }
 }
 /* fzgx:end Effect */
@@ -1859,7 +1859,7 @@ void fn_1_58854(void) {
     s32 index;
     EffectHandler callback;
 
-    fn_1_9F870();
+    ptclput_free();
     fn_1_58158();
 
     obj = lbl_1_bss_6C848;
@@ -1908,11 +1908,11 @@ void EffectDisp(void) {
     u16 mask;
     u32 best;
 
-    fn_1_3BDC(9);
+    timer_slot_start(9);
     if (fn_1_3F164() != 0) {
         lbl_1_data_1D628 = 1;
     }
-    fn_1_9F8FC();
+    ptclput_reset();
     fn_1_5819C();
     mode = fn_1_58C4();
     if (mode >= 1 && mode <= 4) {
@@ -1998,7 +1998,7 @@ void EffectDisp(void) {
         }
     }
 
-    value = fn_1_3C18(9);
+    value = timer_slot_elapsed_us(9);
     best = lbl_1_bss_6C854;
     if (value > best) {
         best = value;
@@ -2043,7 +2043,7 @@ void EffectDispAfter(void) {
     u32 max_count;
 
     if (lbl_1_bss_6C848 != 0) {
-        fn_1_3BDC(9);
+        timer_slot_start(9);
 
         entry = lbl_1_bss_6C848;
         count = 190;
@@ -2071,7 +2071,7 @@ void EffectDispAfter(void) {
             entry++;
         } while (count > 0);
 
-        count = fn_1_3C18(9);
+        count = timer_slot_elapsed_us(9);
         max_count = lbl_1_bss_6C858;
         if (count > max_count) {
             max_count = count;
@@ -2545,7 +2545,7 @@ void fn_1_59770(EffectObject *effect)
         sprite.g = 255.0f * effect->color.y;
         sprite.b = 255.0f * effect->color.z;
         sprite.a = 0xff;
-        fn_1_9F914(&sprite, target);
+        ptclput_add_pair(&sprite, target);
     }
 }
 
@@ -2605,7 +2605,7 @@ void fn_1_59B90(EffectObject *arg0) {
     mathutil_mtxA_rotate_y(arg0->rot.y);
     mathutil_mtxA_rotate_x(arg0->rot.x);
     lbl_8006E14C(arg0->scale / r->f14);
-    if (fn_1_54E34(&r->v8, arg0->scale) != 0) {
+    if (test_sphere_in_frustum(&r->v8, arg0->scale) != 0) {
         psvec_set(&dir, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
         lbl_8006DB74(&pos);
         x = dir.x;
@@ -2758,7 +2758,7 @@ void fn_1_59EE4(EffectObject *effect) {
     len *= 0.5f;
     psvec_scale_add(&pts[0], &mid, 0.5f, &mid);
     lbl_8006DCA4();
-    if (fn_1_54E34(&mid, len) == 0) {
+    if (test_sphere_in_frustum(&mid, len) == 0) {
         return;
     }
 
@@ -2800,9 +2800,9 @@ void fn_1_59EE4(EffectObject *effect) {
     step = 1.0f / 12.0f;
     for (i = 5; i > 0; i--) {
         t = 1.0f - ((i + 1) * step);
-        cur.x = fn_1_9E14C(t, 2, lbl_1_data_1D648);
-        cur.y = fn_1_9E14C(t, 2, lbl_1_data_1D670);
-        cur.z = fn_1_9E14C(t, 2, lbl_1_data_1D698);
+        cur.x = bg_curve_eval(t, 2, lbl_1_data_1D648);
+        cur.y = bg_curve_eval(t, 2, lbl_1_data_1D670);
+        cur.z = bg_curve_eval(t, 2, lbl_1_data_1D698);
         {
             Fn59EE4Vertex *v = &out[1];
             v->pos.x = cur.x + fn_1_59EE4_jitter(0.25f);
@@ -2836,7 +2836,7 @@ void fn_1_59EE4(EffectObject *effect) {
     psvec_scale(&effect->color, spark, &lbl_801A66CC->scratchVec);
     fn_1_59EE4_to_color(&glow.color, &lbl_801A66CC->scratchVec);
 
-    depth = fn_1_A71AC();
+    depth = get_perspective_tan();
     lbl_8006E1B0(&pts[0], &lbl_801A66CC->scratchVec);
     radii[0] = size * FN_1_59EE4_CLAMP(-0.4f * lbl_801A66CC->scratchVec.z * depth, 0.2f, 1.5f);
     lbl_8006E1B0(&pts[1], &lbl_801A66CC->scratchVec);
@@ -2846,7 +2846,7 @@ void fn_1_59EE4(EffectObject *effect) {
         if (i == 1 && ((effect->flags >> 16) & 1)) {
             return;
         }
-        if (fn_1_54E34(&pts[i], radii[i])) {
+        if (test_sphere_in_frustum(&pts[i], radii[i])) {
             if ((effect->flags >> 16) & 1) {
                 f32 s = fn_1_8652C(effect->id);
                 f32 k = FN_1_59EE4_CLAMP(s / 250.0f + (i == 0 ? 0.2f : 0.5f), 1.0f, 2.0f);
@@ -2857,7 +2857,7 @@ void fn_1_59EE4(EffectObject *effect) {
             glow.pos = pts[i];
             glow.radius = radius;
             glow.unk_10 = 0;
-            fn_1_9F9A4(&glow);
+            ptclput_add_entry(&glow);
         }
     }
 }
@@ -3053,7 +3053,7 @@ void fn_1_5AF28(EffectObject *arg0) {
     lbl_8006D9D8(&arg0->pos);
     lbl_8006D7B0();
     lbl_8006E14C(arg0->scale / r->f14);
-    if (fn_1_54E34(&r->v8, arg0->scale) != 0) {
+    if (test_sphere_in_frustum(&r->v8, arg0->scale) != 0) {
         psvec_set(&dir, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
         len = lbl_8006D0B4(mathutil_sum_of_sq_3(dir.x, dir.y, dir.z));
         if (len > arg0->scale + 0.1f) {
@@ -3139,7 +3139,7 @@ void fn_1_5B30C(EffectObject *arg0) {
     lbl_8006D9D8(&arg0->pos);
     lbl_8006D7B0();
     lbl_8006E14C((arg0->scale / v0->f14));
-    t3 = fn_1_54E34(&v0->v8, arg0->scale);
+    t3 = test_sphere_in_frustum(&v0->v8, arg0->scale);
     v1 = t3;
     if ((s32)t3 != 0) {
     v1 = arg0->rot.z;
@@ -3219,7 +3219,7 @@ void fn_1_5B578(EffectObject *p)
     child = p->model;
     t = ((lbl_801A66A0 + p->index) & 1) ? 1.0f : 0.9f;
     lbl_8006D9D8(&p->pos);
-    if (fn_1_54E34(&child->vec, p->scale) == 0) {
+    if (test_sphere_in_frustum(&child->vec, p->scale) == 0) {
         return;
     }
     entity = (Obj_1_5B578_Entity_T *)EFFECT_MODEL(EFFECT_MODEL_14);
@@ -3712,7 +3712,7 @@ void fn_1_5CA00(EffectObject *arg0) {
  }
  lbl_8006DB74(draw_mtx);
  d.height=draw_max(length*half,d.width);
- fn_1_9F914(&d,model);
+ ptclput_add_pair(&d,model);
  }
 }
 
@@ -3786,7 +3786,7 @@ scale = s->scale;
 lbl_8006DCA4();
 lbl_8006E1B0(&s->pos, &v);
 if (v.z > -0.00000011920929f) { return; }
-d = 240.0f * ((2.0f * obj->f_14) * scale) / (-v.z * fn_1_A71AC());
+d = 240.0f * ((2.0f * obj->f_14) * scale) / (-v.z * get_perspective_tan());
 fade = 1.0f;
 if (d < 100.0f) { return; }
 if (d < 300.0f) { f32 range = 200.0f; fade = fade * ((d - 100.0f) / range); }
@@ -3805,7 +3805,7 @@ cb = 255.0f * s->color.z;
 out.b = cb * fade;
 out.a = 255.0f * fade;
 out.y = 0.70710677f * scale;
-fn_1_9F914(&out, obj);
+ptclput_add_pair(&out, obj);
 }
 /* fzgx:end fn_1_5D1B8 */
 
@@ -3931,7 +3931,7 @@ work.green = (255.0f * self->color.y);
 work.blue = (255.0f * self->color.z);
 work.alphaByte = 0xff;
 work.alpha2 = alpha;
-fn_1_9F914(&work, object);
+ptclput_add_pair(&work, object);
 }
 /* fzgx:end fn_1_5D718 */
 
@@ -4139,7 +4139,7 @@ void fn_1_5DFA4(EffectObject *effect) {
         draw.color[2] = __OSf32tou8(blue);
         draw.color[3] = 0xFF;
         draw.scale = 0.70710677f * (2.0f * len2);
-        fn_1_9F914(&draw, model);
+        ptclput_add_pair(&draw, model);
     } else {
         lbl_8006DBAC((Vec3 *)lbl_801A66CC->unk_0);
         lbl_8006E1B0((Vec3 *)&effect->prev_pos, (Vec3 *)&prev);
@@ -4152,7 +4152,7 @@ void fn_1_5DFA4(EffectObject *effect) {
         mid.x = 0.5f * ((dx = a.pos.x) + (dy = b.pos.y));
         mid.y = 0.5f * (a.pos.y + dy);
         mid.z = 0.5f * (a.pos.z + b.pos.z);
-        if (fn_1_54E34(&mid, 0.5f * dist) != 0) {
+        if (test_sphere_in_frustum(&mid, 0.5f * dist) != 0) {
             t = a.pos.z;
             a.color[0] = 255.0f * effect->color.x;
             a.color[1] = 255.0f * effect->color.y;
@@ -4284,7 +4284,7 @@ void fn_1_5EB08(EffectObject *object) {
 
     fn_1_862D4(object->id, &local);
     lbl_8006DCA4();
-    if (fn_1_54E34(&object->pos.x, 4.0f)) {
+    if (test_sphere_in_frustum(&object->pos.x, 4.0f)) {
         node = fn_1_5448C(&local);
         allocated = fn_1_548AC(0xc);
         if (allocated != 0) {
@@ -4382,9 +4382,9 @@ verts[0].color=loc_20;
 vout=&verts[1];
 for(v44=14; v44>0; v44--) {
 v42=1.0f - ((v44+1) / 16.0f);
-t4=fn_1_9E14C(v42, 2, lbl_1_data_1D7A8);
-t5=fn_1_9E14C(v42, 2, lbl_1_data_1D7D0);
-t6=fn_1_9E14C(v42, 2, lbl_1_data_1D7F8);
+t4=bg_curve_eval(v42, 2, lbl_1_data_1D7A8);
+t5=bg_curve_eval(v42, 2, lbl_1_data_1D7D0);
+t6=bg_curve_eval(v42, 2, lbl_1_data_1D7F8);
 if(v0->unk_B2 == 1) v43=v31;
 else v43=0.25f;
 v48 = effect_rand_step() / 32767.0f - 0.5f;
@@ -4423,7 +4423,7 @@ memset(&loc_54,0,24);
 colorR=v63*v0->unk_1C.x; colorG=v63*v0->unk_1C.y; colorB=v63*v0->unk_1C.z;
 loc_54.a[20]=__OSf32tou8(colorR); loc_54.a[21]=__OSf32tou8(colorG); loc_54.a[22]=__OSf32tou8(colorB); loc_54.a[23]=255;
 lbl_8006D9D8((CamEntry *)&loc_30); lbl_8006D7B0();
-if(fn_1_54E34(&v54->pos,v61)!=0) {
+if(test_sphere_in_frustum(&v54->pos,v61)!=0) {
 psvec_set(loc_24,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
 t33=Fn5EB98Length(loc_24);
 if(t33>0.1f+v61) {
@@ -4431,10 +4431,10 @@ lbl_8006DB74(&loc_AC); lbl_8006D848((t33-v61)/t33); lbl_8006DFC4(&loc_AC);
 }
 *(Vec3 *)&loc_54=v54->pos;
 (*(f32 *)((u8 *)(&loc_54)+(12))) =0.7071067690849304f*v61; (*(u16 *)((u8 *)(&loc_54)+(16))) =0;
-fn_1_9EA94((struct Sig_fn_1_9EA94_fn_1_9EA94_Arg0 *)&loc_54);
+bg_draw_sprite((struct Sig_fn_1_9EA94_fn_1_9EA94_Arg0 *)&loc_54);
 }
 lbl_8006D9D8((CamEntry *)&loc_3C); lbl_8006D7B0();
-if(fn_1_54E34(&v54->pos,v61)!=0) {
+if(test_sphere_in_frustum(&v54->pos,v61)!=0) {
 psvec_set(loc_24,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
 t41=Fn5EB98Length(loc_24);
 if(t41>0.1f+v61) {
@@ -4442,7 +4442,7 @@ lbl_8006DB74(&loc_AC); lbl_8006D848((t41-v61)/t41); lbl_8006DFC4(&loc_AC);
 }
 *(Vec3 *)&loc_54=v54->pos;
 (*(f32 *)((u8 *)(&loc_54)+(12))) =0.7071067690849304f*v61; (*(u16 *)((u8 *)(&loc_54)+(16))) =0;
-fn_1_9EA94((struct Sig_fn_1_9EA94_fn_1_9EA94_Arg0 *)&loc_54);
+bg_draw_sprite((struct Sig_fn_1_9EA94_fn_1_9EA94_Arg0 *)&loc_54);
 }
 if(v0->unk_B2 == 1) {
 v76=EFFECT_MODEL(EFFECT_MODEL_36) ;
@@ -4457,7 +4457,7 @@ loc_6C.a[60]=(255.0f*v0->unk_1C.x);
 loc_6C.a[61]=(255.0f*v0->unk_1C.y);
 loc_6C.a[62]=(255.0f*v0->unk_1C.z);
 loc_6C.a[63]=255; (*(f32 *)((u8 *)(&loc_6C)+(4))) =v28;
-fn_1_9F914(&loc_6C,v76);
+ptclput_add_pair(&loc_6C,v76);
 }
 }
 #undef GAME_MAIN_REL_CAMERA_TYPES_H
@@ -4613,7 +4613,7 @@ void fn_1_5F9B8(EffectObject *effect) {
     data.color[2] = (color_scale * effect->color.z);
     data.color[3] = 0xff;
     data.scaleY = size;
-    fn_1_9F914(&data, model);
+    ptclput_add_pair(&data, model);
 
     glow = EFFECT_MODEL(EFFECT_MODEL_20);
     base = 0.1f * effect->unk_B4;
@@ -4650,7 +4650,7 @@ void fn_1_5F9B8(EffectObject *effect) {
     light.color[3] = 0xff;
     lbl_8006D9D8(&pos);
     lbl_8006D7B0();
-    if (fn_1_54E34(&glow->pos, radius) != 0) {
+    if (test_sphere_in_frustum(&glow->pos, radius) != 0) {
         /* translation column of the locked-cache matrix */
         psvec_set(&axis, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
         dist = lbl_8006D0B4(mathutil_sum_of_sq_3(axis.x, axis.y, axis.z));
@@ -4662,7 +4662,7 @@ void fn_1_5F9B8(EffectObject *effect) {
         light.pos = glow->pos;
         light.radius = 0.70710677f * radius;
         light.flags = 0;
-        fn_1_9EA94(&light);
+        bg_draw_sprite(&light);
     }
 }
 /* fzgx:end fn_1_5F9B8 */
@@ -4696,7 +4696,7 @@ void fn_1_5FE30(EffectObject *object) {
 
     fn_1_862D4(object->id, result);
     lbl_8006DCA4();
-    if (fn_1_54E34(&object->pos, object->scale) != 0) {
+    if (test_sphere_in_frustum(&object->pos, object->scale) != 0) {
         callback = fn_1_5448C(result);
         event = (FZeroEvent *)fn_1_548AC(12);
         if (event != 0) {
@@ -4735,7 +4735,7 @@ void fn_1_5FEBC(fn_1_5FEBC_EffectObject *object) {
     data.color[2] = (color_scale * effect->color.z);
     data.color[3] = 0xff;
     data.scaleY = size;
-    fn_1_9F914(&data, owner);
+    ptclput_add_pair(&data, owner);
 }
 /* fzgx:end fn_1_5FEBC */
 
@@ -5244,7 +5244,7 @@ void fn_1_61070(EffectObject *self) {
     data.color[2] = (255.0f * self->color.z);
     data.color[3] = 0xff;
     data.field4 = scale;
-    fn_1_9F914(&data, id);
+    ptclput_add_pair(&data, id);
 }
 /* fzgx:end fn_1_61070 */
 
@@ -5446,7 +5446,7 @@ radius = obj->scale;
 lbl_8006DBAC(lbl_801A66CC->unk_0);
 lbl_8006E1B0(&obj->prev_pos, &start);
 lbl_8006DCA4();
-if (fn_1_54E34(&obj->pos, obj->scale)) {
+if (test_sphere_in_frustum(&obj->pos, obj->scale)) {
 lbl_8006E1B0(&obj->pos, &end);
 if (end.z < 0.0f && start.z < 0.0f) {
 dx = end.x - start.x;
@@ -5487,7 +5487,7 @@ param.r = 255.0f * obj->color.x;
 param.g = 255.0f * obj->color.y;
 param.b = 255.0f * obj->color.z;
 param.a = 0xFF;
-fn_1_9F914(&param, model);
+ptclput_add_pair(&param, model);
 }
 }
 }
@@ -5680,7 +5680,7 @@ void fn_1_620C8(void *arg0)
     lbl_8006E0A4(self->pos_3C);
     lbl_8006E14C(self->scale_28 / obj->scale_14);
     mathutil_mtxA_rotate_x(-0x8000);
-    if (fn_1_54E34(obj->sub_08, self->scale_28) != 0) {
+    if (test_sphere_in_frustum(obj->sub_08, self->scale_28) != 0) {
         fn_1_56000(1, 3, 0);
         fn_1_5621C(col, col, col, 1.0f);
         fn_80072558();
@@ -5988,7 +5988,7 @@ void fn_1_62E9C(EffectObject *e) {
     pkt.color[2] = (dist * (255.0f * e->color.z * alpha));
     pkt.color[3] = 255.0f * dist;
     pkt.unk_4 = pkt.unk_0;
-    fn_1_9F914(&pkt, e->model);
+    ptclput_add_pair(&pkt, e->model);
 }
 #undef MIN
 /* fzgx:end fn_1_62E9C */
@@ -6069,7 +6069,7 @@ void fn_1_632D4(EffectObject *obj) {
     data.unk_04 = size;
     data.blue = blue;
 
-    fn_1_9F914(&data, id);
+    ptclput_add_pair(&data, id);
 }
 /* fzgx:end fn_1_632D4 */
 
@@ -6216,7 +6216,7 @@ void fn_1_63858(EffectObject *object) {
 
     fn_1_862D4(object->id, &local);
     lbl_8006DCA4();
-    if (fn_1_54E34(&local, 6.0f) != 0) {
+    if (test_sphere_in_frustum(&local, 6.0f) != 0) {
         target = fn_1_5448C(&local);
         event = (struct fn_1_63858_Event *)fn_1_548AC(0xc);
         if (event != 0) {
@@ -6393,7 +6393,7 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
         loc_14 = *(Vec3 *)v52;
         lbl_8006D7B0();
         mathutil_mtxA_set_translate((Vec3 *)&loc_14);
-        if (fn_1_54E34((void *)&v42->unk_8, v54) != 0) {
+        if (test_sphere_in_frustum((void *)&v42->unk_8, v54) != 0) {
             f32 x = loc_14.x;
             f32 y = loc_14.y;
             f32 z = loc_14.z;
@@ -6406,7 +6406,7 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
             loc_38.unk_0 = v42->unk_8;
             loc_38.unk_C = 0.7071067690849304f * v54;
             loc_38.unk_10 = 0;
-            fn_1_9EA94(&loc_38);
+            bg_draw_sprite(&loc_38);
         }
         v35++;
         v2 = ((v2 + 1) % 8);
@@ -6496,7 +6496,7 @@ void fn_1_642E8(EffectObject *self) {
 
     value = self->scale / 1e+01f;
     lbl_8006DCA4();
-    if (fn_1_54E34(&self->pos, value)) {
+    if (test_sphere_in_frustum(&self->pos, value)) {
         state = fn_1_5448C(&self->pos);
         node = fn_1_548AC(0xc);
         if (node != 0) {
@@ -6527,7 +6527,7 @@ void fn_1_64388(ArgObj *arg0) {
  scale=obj->size/10.0f;
  node=obj->node;
  if(pos.z > -1.1920928955078125e-7f) return;
- ratio=fn_1_A71AC();
+ ratio=get_perspective_tan();
  ratio=(240.0f*((2.0f*node->f14)*scale))/(-pos.z*ratio);
  alpha=1.0f;
  if(ratio<10.0f) return;
@@ -6633,7 +6633,7 @@ work.green = (255.0f * self->color.y);
 work.blue = (255.0f * self->color.z);
 work.alphaByte = 0xff;
 work.alpha2 = alpha;
-fn_1_9F914(&work, object);
+ptclput_add_pair(&work, object);
 }
 /* fzgx:end fn_1_64760 */
 
@@ -6891,7 +6891,7 @@ void fn_1_65268(EffectObject *object) {
 
     fn_1_862D4(object->id, local);
     lbl_8006DCA4();
-    if (fn_1_54E34(&object->pos.x, object->scale) != 0) {
+    if (test_sphere_in_frustum(&object->pos.x, object->scale) != 0) {
         result = fn_1_5448C(local);
         event = (Event *)fn_1_548AC(0xc);
         if (event != 0) {
@@ -6932,7 +6932,7 @@ void fn_1_652F4(fn_1_652F4_Effect *effect) {
     data.color[2] = 255.0f * object->color.z;
     data.color[3] = 0xff;
     data.value2 = data.value;
-    fn_1_9F914(&data, manager);
+    ptclput_add_pair(&data, manager);
 }
 /* fzgx:end fn_1_652F4 */
 
@@ -7020,7 +7020,7 @@ void fn_1_656C8(EffectObject *object) {
     EffectEvent *event;
 
     lbl_8006DCA4();
-    if (fn_1_54E34(&object->pos, object->scale) != 0) {
+    if (test_sphere_in_frustum(&object->pos, object->scale) != 0) {
         result = fn_1_5448C(&object->pos);
         event = (EffectEvent *)fn_1_548AC(0xc);
         if (event != 0) {
@@ -7089,7 +7089,7 @@ void fn_1_65748(fn_1_65748_Event *event) {
     lbl_8006D9D8(&effect->pos);
     lbl_8006D7B0();
     radius = 2.0 * effect->scale;
-    if (fn_1_54E34(&model->pos, radius) != 0) {
+    if (test_sphere_in_frustum(&model->pos, radius) != 0) {
         psvec_set(&axis, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
         dist = lbl_8006D0B4(mathutil_sum_of_sq_3(axis.x, axis.y, axis.z));
         if (dist > 0.1f + radius) {
@@ -7100,7 +7100,7 @@ void fn_1_65748(fn_1_65748_Event *event) {
         light.pos = model->pos;
         light.radius = 0.70710677f * radius;
         light.flags = 0;
-        fn_1_9EA94(&light);
+        bg_draw_sprite(&light);
     }
 }
 /* fzgx:end fn_1_65748 */
@@ -7199,7 +7199,7 @@ if (distance > 0.1f + radius) {
 	work.blue = (255.0f * self->color.z);
 	work.alphaByte = 0xff;
 	work.alpha2 = alpha;
-	fn_1_9F914(&work, object);
+	ptclput_add_pair(&work, object);
 }
 /* fzgx:end fn_1_65CDC */
 
@@ -7602,7 +7602,7 @@ void fn_1_67294(EffectObject *arg0)
 	buf.unk_3E = (255.0f * t->color.z);
 	buf.unk_3F = 0xFF;
 	buf.unk_4 = s;
-	fn_1_9F914(&buf, g);
+	ptclput_add_pair(&buf, g);
 }
 /* fzgx:end fn_1_67294 */
 
@@ -7674,7 +7674,7 @@ void fn_1_6755C(EffectObject *obj) {
     buf.unk_3E = 255.0f * obj->color.z * obj->unk_B4;
     buf.unk_3F = 0xFF;
     buf.unk_4 = s;
-    fn_1_9F914(&buf, manager);
+    ptclput_add_pair(&buf, manager);
 }
 /* fzgx:end fn_1_6755C */
 
@@ -7834,7 +7834,7 @@ void fn_1_67D0C(EffectObject *arg0)
 	buf.unk_3E = (255.0f * t->color.z);
 	buf.unk_3F = 0xFF;
 	buf.unk_4 = s;
-	fn_1_9F914(&buf, g);
+	ptclput_add_pair(&buf, g);
 }
 /* fzgx:end fn_1_67D0C */
 
@@ -7905,7 +7905,7 @@ void fn_1_68054(EffectObject *effect) {
     progress = effect->scale / 1e+01f;
     lbl_8006DCA4();
 
-    if (fn_1_54E34(&effect->pos, progress) == 0) {
+    if (test_sphere_in_frustum(&effect->pos, progress) == 0) {
         return;
     }
 

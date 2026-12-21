@@ -407,11 +407,11 @@ typedef struct SfdLibraryWork {
 
 extern SfdLibraryWork lbl_12_bss_7C64; /* SFLIB_libwork */
 
-int fn_12_24990(SfdHandle *handle);              /* SFLIB_CheckHn */
-int fn_12_24A88(SfdHandle *handle, int error);   /* SFLIB_SetErr */
-void fn_12_24B64(SfdErrorInfo *info);            /* SFLIB_InitErrInf */
-void fn_12_24950(int *token);                    /* SFLIB_UnlockCs */
-void fn_12_24970(int *token);                    /* SFLIB_LockCs */
+int sflib_CheckHandle(SfdHandle *handle);              /* SFLIB_CheckHn */
+int sflib_RecordError(SfdHandle *handle, int error);   /* SFLIB_SetErr */
+void sflib_ClearErrorInfo(SfdErrorInfo *info);            /* SFLIB_InitErrInf */
+void sflib_Lock(int *token);                    /* SFLIB_UnlockCs */
+void sflib_Unlock(int *token);                    /* SFLIB_LockCs */
 int SFBUF_GetTermFlg(SfdHandle *handle, int buffer);                /* SFBUF_GetTermFlg */
 void SFBUF_SetTermFlg(SfdHandle *handle, int buffer, int terminated); /* SFBUF_SetTermFlg */
 int SFBUF_GetPrepFlg(SfdHandle *handle, int buffer);                /* SFBUF_GetPrepFlg */

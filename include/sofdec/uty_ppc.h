@@ -17,6 +17,6 @@ typedef struct MwsHeaderInf {
 /* Platform boundary: save/restore slots 2 through 7 of the GQR image. */
 void fn_12_33664(const u32 saved[8]);
 void fn_12_33698(u32 saved[8]);
-void fn_12_336CC(const void *data, u32 size, MwsHeaderInf *inf);
+void UTY_GetHeaderInfo(const void *data, u32 size, MwsHeaderInf *inf);
 
 #endif

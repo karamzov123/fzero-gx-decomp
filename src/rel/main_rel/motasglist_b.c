@@ -143,6 +143,11 @@ struct fn_1_4270C_Arg1 {
     u16 unk_6;
 };
 
+typedef struct {
+    u16 unk_0;
+    u16 unk_2;
+} Fn14270CAnimHeader;
+
 typedef struct Fn1_42AD0_Key16 {
     u16 cur[3];
     u16 prev[3];
@@ -588,7 +593,7 @@ void fn_1_4270C(void *arg0, struct fn_1_4270C_Arg1 *arg1, u32 arg2) {
     skel->unk_40 = 0;
     skel->unk_50 = (f32)(u32)*(u16 *)((u8 *)v5);
     skel->unk_4C = (f32)(u32)skel->unk_42;
-    v2 = *(u16 *)(v5 + 2);
+    v2 = ((Fn14270CAnimHeader *)v5)->unk_2;
     if (skel->count < v2) {
         v2 = skel->count;
     }

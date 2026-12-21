@@ -8,7 +8,7 @@
 /* the key string lives in .rodata, so the file builds its literals read-only */
 #pragma readonly_strings on
 
-extern int fn_18_3FC(int, int, int, int);
+extern int prolog_calc_key(int, int, int, int);
 struct PrologFile { u8 pad[0x34]; u32 length; u32 callback; };
 struct PrologModule { u8 pad[0x20]; u32 size; u8 pad24[0x10]; u32 entry; u8 pad38[0x10]; u32 offset; };
 struct PrologName { u8 pad0[0x8]; u16 unk08; u8 pad0A[0xA]; u32 unk14; };
@@ -45,9 +45,9 @@ u32 _prolog(void) {
 #else
     magic = "FUCK";
 #endif
-    t0 = fn_18_3FC((0x20000 - 13115), 9561, 324, (0x310000 + 4425));
+    t0 = prolog_calc_key((0x20000 - 13115), 9561, 324, (0x310000 + 4425));
     v0 = t0 * (((OSGetTick()) & (t0 - 1)) + 1);
-    t2 = fn_18_3FC(VERSION_SELECT(0x2CA0000 - 7570, 0x2CA0000 - 7570, 0x920000 + 6476), VERSION_SELECT(0x10000 - 12838, 0x10000 - 12838, 0x10000 + 23899), VERSION_SELECT(24859, 24859, 6172), VERSION_SELECT(0x680000 + 17194, 0x680000 + 17194, 0x270000 - 18963));
+    t2 = prolog_calc_key(VERSION_SELECT(0x2CA0000 - 7570, 0x2CA0000 - 7570, 0x920000 + 6476), VERSION_SELECT(0x10000 - 12838, 0x10000 - 12838, 0x10000 + 23899), VERSION_SELECT(24859, 24859, 6172), VERSION_SELECT(0x680000 + 17194, 0x680000 + 17194, 0x270000 - 18963));
     v1 = -t2;
     name = (u8 *)(((uintptr_t)&loc_47.a[3] & ~0x3));
     lab_t0 = name;
@@ -95,7 +95,7 @@ u32 _prolog(void) {
 
 
 // Key-schedule helper used by the line__.bin loader stub: a + (c * b - d).
-int fn_18_3FC(int a, int b, int c, int d) {
+int prolog_calc_key(int a, int b, int c, int d) {
     return a + (c * b - d);
 }
 
@@ -106,14 +106,14 @@ typedef struct Fn18_444_Args {
     void (*callback)(u32 size);
 } Fn18_444_Args;
 
-u32 *fn_18_444(Fn18_444_Args *args);
+u32 *sample_lz_decode_impl(Fn18_444_Args *args);
 
 u32 sample_lz_decode(void *src, void *dst) {
     Fn18_444_Args args;
     args.src = (u8 *)src;
     args.dst = (u8 *)dst;
     args.callback = 0;
-    return *fn_18_444(&args);
+    return *sample_lz_decode_impl(&args);
 }
 
 #define N 4096
@@ -121,7 +121,7 @@ u32 sample_lz_decode(void *src, void *dst) {
 #define THRESHOLD 2
 
 
-u32 *fn_18_444(Fn18_444_Args *args) {
+u32 *sample_lz_decode_impl(Fn18_444_Args *args) {
     u8 c;
     s32 k;
     u32 size;

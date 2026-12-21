@@ -169,9 +169,9 @@ extern u16 fn_1_A5D88(void);
 extern u16 fn_1_A5DB0(void);
 extern s32 fn_1_A5DC4();
 extern s32 fn_1_A6F1C(void);
-extern f32 fn_1_A6FE8(void);
-extern void fn_1_A71CC(void);
-extern void fn_1_A722C(void);
+extern f32 get_aspect_ratio(void);
+extern void save_perspective(void);
+extern void restore_perspective(void);
 extern void GXSetTevColor(u32, GXColor);
 extern void fn_800729B0(s32, s32, s32, s32, s32);
 extern void fn_800737E4(void *, s32);
@@ -621,7 +621,7 @@ void fn_1_4E220(FontDrawPacket *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
 
 /* fzgx:begin fn_1_4E500 */
 void fn_1_4E500(void) {
-    fn_1_A71CC();
+    save_perspective();
     fn_1_4E0F4();
     lbl_8006D758();
     fn_80072558();
@@ -633,7 +633,7 @@ void fn_1_4E638(s32 arg) {
 
     if (arg != 0) {
         C_MTXPerspective( (void *)((f32 *)(lbl_801A6D00->unk_c8)),
-                    55.0f, fn_1_A6FE8(), 0.1f, 90000.0f);
+                    55.0f, get_aspect_ratio(), 0.1f, 90000.0f);
         fn_800737E4(lbl_801A6D00->unk_c8, 0);
     } else {
         C_MTXOrtho(lbl_801A6D00->unk_c8,
@@ -646,7 +646,7 @@ void fn_1_4E638(s32 arg) {
 
 /* fzgx:begin fn_1_4E6F4 */
 void fn_1_4E6F4(void) {
-    fn_1_A722C();
+    restore_perspective();
     fn_80074918(1, 3, 1);
 }
 /* fzgx:end fn_1_4E6F4 */
@@ -671,7 +671,7 @@ s32 fn_1_4E724(FontDrawPacket *arg) {
         ret = fn_1_4EB74(&local);
     }
 
-    fn_1_A722C();
+    restore_perspective();
     fn_80074918(1, 3, 1);
 
     return ret;
@@ -775,7 +775,7 @@ void fn_1_4EDAC(FontDrawPacket *arg0, f32 arg1, f32 arg2) {
     v2 = (Vec3 *)v0->unk_98;
     psvec_fill4(v2, v1);
     if (perspective) {
-        C_MTXPerspective(lbl_801A6D00->unk_c8, 55.0f, fn_1_A6FE8(),
+        C_MTXPerspective(lbl_801A6D00->unk_c8, 55.0f, get_aspect_ratio(),
             0.1f, 90000.0f);
         fn_800737E4(lbl_801A6D00->unk_c8, 0);
     } else {
@@ -1072,7 +1072,7 @@ void fn_1_4FD64(f32 arg0) {
             fn_1_4EB74(e);
         }
     }
-    fn_1_A722C();
+    restore_perspective();
     fn_80074918(1, 3, 1);
     lbl_1_bss_646D2 = 0;
 }

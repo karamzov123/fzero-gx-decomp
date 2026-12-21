@@ -9,8 +9,8 @@ extern void PADControlMotor(int index, int value);
 extern int fn_1_866B4(s8);
 extern int fn_1_864FC(s8);
 
-void fn_1_F73A8(s32 idx, s32 kind, s32 val);
-void fn_1_F7578(void);
+void RumbleSet(s32 idx, s32 kind, s32 val);
+void RumbleStopAll(void);
 
 u8 lbl_1_data_3E8F0 = 0x0F;
 
@@ -19,7 +19,7 @@ Obj_1_bss_7F02C lbl_1_bss_7F02C;
 Obj_1_bss_7F03C lbl_1_bss_7F03C;
 u32 lbl_1_bss_7F04C;
 
-void fn_1_F70D0(void) {
+void RumbleInit(void) {
     fn_80008BEC(&lbl_1_bss_7F02C, 0, 0x10);
     fn_80008BEC(&lbl_1_bss_7F03C, 0, 0x10);
     lbl_1_bss_7F028 |= 1;
@@ -83,19 +83,19 @@ void RumbleMain(void) {
     }
 }
 
-void fn_1_F7308(void) {
-    fn_1_F7578();
+void RumbleEnd(void) {
+    RumbleStopAll();
     lbl_1_bss_7F028 &= 0xFE;
 }
 
-void fn_1_F7338(int arg0, void *arg1, void *arg2) {
+void RumbleSetIfEnabled(int arg0, void *arg1, void *arg2) {
     s8 value;
 
     value = fn_1_866B4(arg0);
     if (value >= 0) {
         switch (fn_1_864FC(value) & 0x10) {
         case 0:
-            fn_1_F73A8(arg0, (s32)arg1, (s32)arg2);
+            RumbleSet(arg0, (s32)arg1, (s32)arg2);
             break;
         default:
             break;
@@ -103,7 +103,7 @@ void fn_1_F7338(int arg0, void *arg1, void *arg2) {
     }
 }
 
-void fn_1_F73A8(s32 idx, s32 kind, s32 val) {
+void RumbleSet(s32 idx, s32 kind, s32 val) {
     Obj_1_bss_7F02C *p;
     if ((lbl_1_bss_7F028 & 1) == 0) return;
     if (kind == 0) return;
@@ -187,15 +187,15 @@ void fn_1_F73A8(s32 idx, s32 kind, s32 val) {
     }
 }
 
-void fn_1_F755C(u8 value) {
+void RumbleSetEnableMask(u8 value) {
     lbl_1_data_3E8F0 = value;
 }
 
-u8 fn_1_F7568(void) {
+u8 RumbleGetEnableMask(void) {
     return lbl_1_data_3E8F0;
 }
 
-void fn_1_F7578(void) {
+void RumbleStopAll(void) {
     u32 values[4];
 
     values[0] = 2;

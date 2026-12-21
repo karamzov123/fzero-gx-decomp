@@ -37,10 +37,10 @@ extern void SJRBF_Init(void);               /* SJRBF_Init */
 extern void SJRBF_Finish(void);               /* SJRBF_Finish */
 extern void SJUNI_Init(void);               /* SJUNI_Init */
 extern void SJUNI_Finish(void);               /* SJUNI_Finish */
-extern int fn_12_24D68(const char *version, int handle_size);                   /* SFD_IsVersionCompatible */
-extern int fn_12_24C48(SfdLibraryConfig *config);                               /* SFD_Init */
-extern int fn_12_24B80(void);                                                   /* SFD_Finish */
-extern int fn_12_249BC(SfdHandle *handle, void (*callback)(MwsPlayer *object, int error), MwsPlayer *object); /* SFD_SetErrFn */
+extern int sflib_CheckHandleSize(const char *version, int handle_size);                   /* SFD_IsVersionCompatible */
+extern int SFD_Init(SfdLibraryConfig *config);                               /* SFD_Init */
+extern int SFD_Finish(void);                                                   /* SFD_Finish */
+extern int sflib_SetErrorCallback(SfdHandle *handle, void (*callback)(MwsPlayer *object, int error), MwsPlayer *object); /* SFD_SetErrFn */
 extern void MWSFSVM_Init(void);               /* MWSFSVM_Init */
 extern void MWSFSVM_Finish(void);               /* MWSFSVM_Finish */
 extern void MWSFSVM_EntryIdVfunc(int id, int (*function)(void *object), void *object); /* MWSFSVM_EntryIdVfunc */
@@ -51,7 +51,7 @@ extern void MWSFSVM_EntryIdleFunc(int (*function)(void *object), void *object); 
 extern void MWSFSVM_DeleteIdleFunc(void);               /* MWSFSVM_DeleteIdleFunc */
 extern int MWSTM_InitStatic(void);                /* MWSTM_InitStatic */
 extern int MWSTM_FinishStatic(void);                /* MWSTM_FinishStatic */
-extern void fn_12_35E04(void);               /* MWSFSFX_Init */
+extern void MWSFSFX_Init(void);               /* MWSFSFX_Init */
 extern void MWSFSFX_Finish(void);               /* MWSFSFX_Finish */
 extern void MWSFSVR_SetMwsfdSvrFlg(int enabled);        /* MWSFSVR_SetMwsfdSvrFlg */
 extern int MWSFSVR_VsyncThrdProc(void *object);        /* MWSFSVR_VsyncThrdProc */
@@ -121,7 +121,7 @@ void mwPlyInitSfdFx(MwsInitParam *parameter) {
         MWSFD_SetCond(0, 7, 1);
         LSC_Init();
         LSC_EntryErrFunc(mwsflib_LscErrFunc, 0);
-        fn_12_35E04();
+        MWSFSFX_Init();
         MWSFSVM_EntryIdVfunc(2, MWSFSVR_VsyncThrdProc, 0);
         MWSFSVM_EntryMainFunc(MWSFSVR_MainThrdProc, 0);
         MWSFSVM_EntryIdleFunc(MWSFSVR_IdleThrdProc, 0);
@@ -161,14 +161,14 @@ static int mwPlySfdInit(int timer_source) {
     int result;
 
     config.timer_source = timer_source;
-    if (fn_12_24D68("1.852", 0x29D8) != 1) {
+    if (sflib_CheckHandleSize("1.852", 0x29D8) != 1) {
         MWSFSVM_Error("E011081 mwPlySfdInit: Not compatible SFD Version.");
         return -1;
     }
-    if (fn_12_24C48(&config) != 0) {
+    if (SFD_Init(&config) != 0) {
         return MWSFLIB_SetErrCode(-0x12D);
     }
-    if (fn_12_249BC(0, MWSFLIB_SfdErrFunc, 0) != 0) {
+    if (sflib_SetErrorCallback(0, MWSFLIB_SfdErrFunc, 0) != 0) {
         return MWSFLIB_SetErrCode(-0x12F);
     }
     return 0;
@@ -198,7 +198,7 @@ void mwPlyFinishSfdFx(void) {
         MWSFSVM_DeleteIdleFunc();
         MWSFSFX_Finish();
         LSC_Finish();
-        fn_12_24B80();
+        SFD_Finish();
         ADXT_Finish();
         MWSTM_FinishStatic();
         SJUNI_Finish();

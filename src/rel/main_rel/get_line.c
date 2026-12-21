@@ -1,7 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
-/* get_line.c: the course "line" debug probe. fn_1_106EB0 prints the player's lateral position on its
+/* get_line.c: the course "line" debug probe. get_line_update prints the player's lateral position on its
  * line entry and records it, once per position step, in a 512-sample buffer per lap (`il`);
- * fn_1_1071E8 rebuilds a point, its half-width and normal from a recorded sample. */
+ * get_line_sample_point rebuilds a point, its half-width and normal from a recorded sample. */
 #include "types.h"
 #include "dol/mathutil.h"
 #include "dolphin/os/OSError.h"
@@ -50,7 +50,7 @@ extern f32 lbl_1_bss_7AC88;
 extern f32 lbl_1_bss_7AC9C;
 
 extern f32 fn_1_20258(LineEntry *, f32 *);
-extern u8 *fn_1_C6F70(void);
+extern u8 *enemy_ctrl_get_line_data(void);
 extern u8 *fn_1_14F04(void);
 extern u32 fn_1_17920(u32, void *, f32);
 extern u32 fn_1_214C4(void *, u32, f32);
@@ -72,7 +72,7 @@ u16 lbl_1_bss_86ECC;
 s8 lbl_1_bss_86ECE;
 
 /* MWCC auto-inlines this helper at both uses and also emits its own copy first, which creates the
- * int-to-double constant ahead of fn_1_106EB0's literals (retail .rodata 0x7A48); the link strips
+ * int-to-double constant ahead of get_line_update's literals (retail .rodata 0x7A48); the link strips
  * the unreferenced copy (strip_allow.txt). */
 static f32 get_line_pos(LineEntry *line) {
     return fpscr_floor(line->unk_100 * lbl_1_bss_7AC9C);
@@ -85,7 +85,7 @@ static inline void get_line_init(GetLineObj *obj) {
     if (lbl_1_bss_86EC0 != NULL) {
         OSPanic("get_line.c", 0x3b, "get_line.c: il is already used.");
     }
-    lbl_1_bss_86EC0 = fn_1_C6F70();
+    lbl_1_bss_86EC0 = enemy_ctrl_get_line_data();
     lbl_1_bss_86EC5 = 0;
     lbl_1_bss_86EC6 = 0;
     lbl_1_bss_86EC7 = 0;
@@ -95,7 +95,7 @@ static inline void get_line_init(GetLineObj *obj) {
     lbl_1_bss_86EC4 = 1;
 }
 
-void fn_1_106EB0(GetLineObj *obj) {
+void get_line_update(GetLineObj *obj) {
     f32 pos;
     f32 scale;
     s8 val;
@@ -136,7 +136,7 @@ void fn_1_106EB0(GetLineObj *obj) {
     }
 }
 
-void fn_1_1071C0(void) {
+void get_line_clear(void) {
     if (lbl_1_bss_86EC4 != 0) {
         lbl_1_bss_86EC4 = 0;
         lbl_1_bss_86EC0 = 0;
@@ -145,7 +145,7 @@ void fn_1_1071C0(void) {
 
 #define SAMPLE(i) (*(s8 *)(lbl_1_bss_86EC0 + (i) + (lbl_1_bss_86EC7 << 9)))
 #define SAMPLE_AT(i) (*(s8 *)(lbl_1_bss_86EC0 + ((i) + (lbl_1_bss_86EC7 << 9))))
-u32 fn_1_1071E8(u8 *arg0,u32 arg1,void *arg2,void *arg3,void *arg4) {
+u32 get_line_sample_point(u8 *arg0,u32 arg1,void *arg2,void *arg3,void *arg4) {
  LineEntryGroup *group = (LineEntryGroup *)arg0;
  f32 loc_C,loc_8;
  s32 v1,v2;
@@ -205,7 +205,7 @@ u32 fn_1_1071E8(u8 *arg0,u32 arg1,void *arg2,void *arg3,void *arg4) {
  return v4->flags;
 }
 
-void fn_1_10780C(void *arg0, void *arg1, u32 *arg2, void *arg3) {
+void get_line_get_cur_frame(void *arg0, void *arg1, u32 *arg2, void *arg3) {
     u8 *t0;
     struct { u32 a[3]; } loc_14;
     u32 loc_8[3];
@@ -214,10 +214,10 @@ void fn_1_10780C(void *arg0, void *arg1, u32 *arg2, void *arg3) {
     t0 = fn_1_14F04();
     v0 = lbl_1_bss_86ECC - 1;
     v0 = v0 < 0 ? 511 : v0;
-    fn_1_1071E8(t0, v0, &loc_14, 0, 0);
+    get_line_sample_point(t0, v0, &loc_14, 0, 0);
     v1 = lbl_1_bss_86ECC + 1;
-    fn_1_1071E8(t0, v1 < 512 ? v1 : 0, loc_8, 0, 0);
+    get_line_sample_point(t0, v1 < 512 ? v1 : 0, loc_8, 0, 0);
     psvec_sub(loc_8, &loc_14, arg2);
     lbl_8006D668(arg2);
-    fn_1_1071E8(t0, lbl_1_bss_86ECC, arg0, arg1, arg3);
+    get_line_sample_point(t0, lbl_1_bss_86ECC, arg0, arg1, arg3);
 }

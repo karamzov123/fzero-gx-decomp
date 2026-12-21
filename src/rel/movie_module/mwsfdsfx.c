@@ -65,14 +65,14 @@ extern void fn_12_D60(SFXHandle *sfx, SFXFrameInfo *frame, void *output);    /* 
 extern void fn_12_D88(SFXHandle *sfx, SFXFrameInfo *frame, void *luma, void *chroma);
 extern void fn_12_147C(SFXHandle *sfx, SFXFrameInfo *frame, void *output);   /* SFX_CnvFrmYUV422 */
 extern void fn_12_3054(SFXHandle *sfx, SFXFrameInfo *frame, void *output);   /* SFX_CnvFrmARGB8888 */
-extern void fn_12_30E8(SFXHandle *sfx);                                      /* SFX_Destroy */
-extern SFXHandle *fn_12_3148(void *buffer, int size);                        /* SFX_Create */
-extern void fn_12_33BC(void (*callback)(void *object, const char *message), void *object); /* SFX_SetErrFn */
-extern void fn_12_33D0(void);                                                /* SFX_Finish */
-extern void fn_12_341C(void);                                                /* SFX_Init */
-extern int fn_12_4980(SFXHandle *sfx);                                       /* SFX_GetTypeCcs */
-extern int fn_12_49AC(SFXHandle *sfx);                                       /* SFX_GetTypeDivField */
-extern void fn_12_49EC(SFXHandle *sfx, const void *data, int size);          /* SFX_SetPicUsrDat */
+extern void SFX_DestroyHandle(SFXHandle *sfx);                                      /* SFX_Destroy */
+extern SFXHandle *SFX_CreateHandle(void *buffer, int size);                        /* SFX_Create */
+extern void SFX_SetErrorCallback(void (*callback)(void *object, const char *message), void *object); /* SFX_SetErrFn */
+extern void SFX_Finish(void);                                                /* SFX_Finish */
+extern void SFX_Init(void);                                                /* SFX_Init */
+extern int SFX_SUD_IsTypeC(SFXHandle *sfx);                                       /* SFX_GetTypeCcs */
+extern int SFX_SUD_IsTypeD(SFXHandle *sfx);                                       /* SFX_GetTypeDivField */
+extern void SFX_SUD_SetData(SFXHandle *sfx, const void *data, int size);          /* SFX_SetPicUsrDat */
 extern int SFD_SetUsrSj(SfdHandle *sfd, int index, SJ *sj, int value);        /* SFD_SetUsrSj */
 extern void fn_12_339B4(void *buffer, int width, int height, MwsYccPlane *plane); /* mwPlyCalcYccPlane */
 
@@ -86,9 +86,9 @@ static void mwsftag_SetSfxTag(MwsPlayer *player);
 
 /* MWSFSFX_Init */
 void mwsfsfx_SfxErrCbFn(void *object, const char *message);
-void fn_12_35E04(void) {
-    fn_12_341C();
-    fn_12_33BC(mwsfsfx_SfxErrCbFn, 0);
+void MWSFSFX_Init(void) {
+    SFX_Init();
+    SFX_SetErrorCallback(mwsfsfx_SfxErrCbFn, 0);
 }
 
 void mwsfsfx_SfxErrCbFn(void *object, const char *message) {
@@ -96,7 +96,7 @@ void mwsfsfx_SfxErrCbFn(void *object, const char *message) {
 }
 
 void MWSFSFX_Finish(void) {
-    fn_12_33D0();
+    SFX_Finish();
 }
 
 int MWSFSFX_CalcHnWorkSiz(void) {
@@ -104,11 +104,11 @@ int MWSFSFX_CalcHnWorkSiz(void) {
 }
 
 SFXHandle *MWSFSFX_Create(void *buffer, int size, int width, int height) {
-    return fn_12_3148(buffer, size);
+    return SFX_CreateHandle(buffer, size);
 }
 
 void MWSFSFX_Destroy(SFXHandle *sfx) {
-    fn_12_30E8(sfx);
+    SFX_DestroyHandle(sfx);
 }
 
 static inline void mwsfsfx_SetPln(SFXPlane *plane, void *pixels, int width, int height) {
@@ -276,7 +276,7 @@ void mwPlyFxCnvFrmYUV422(MwsPlayer *player, MwsFrame *frame, void *output) {
 }
 
 /* mwPlyFxCnvFrmYUV422 to two planes */
-void fn_12_35914(MwsPlayer *player, MwsFrame *frame, void *luma, void *chroma) {
+void mwPlyFxCnvFrmYUV422TwoPlane(MwsPlayer *player, MwsFrame *frame, void *luma, void *chroma) {
     SFXFrameInfo info;
     SFXHandle *sfx;
 
@@ -588,19 +588,19 @@ static void mwsftag_SetSfxTag(MwsPlayer *player) {
     fn_12_818(sfx, result.data, result.len);
 }
 
-void fn_12_3515C(MwsPlayer *player) {
+void MWSFSFX_ResetSfxState(MwsPlayer *player) {
     fn_12_7C4(player->sfx);
 }
 
-void fn_12_35138(MwsPlayer *player) {
+void MWSFSFX_ClearSfxState(MwsPlayer *player) {
     fn_12_7A0(player->sfx);
 }
 
-void fn_12_35108(MwsPlayer *player, int value_a, int value_b, int flag) {
+void MWSFSFX_SetSfxParams(MwsPlayer *player, int value_a, int value_b, int flag) {
     fn_12_77C(player->sfx, value_a, value_b, flag == 1);
 }
 
-void fn_12_35084(MwsPlayer *player, int *value_a, int *value_b, int *flag) {
+void MWSFSFX_GetSfxParams(MwsPlayer *player, int *value_a, int *value_b, int *flag) {
     int a;
     int b;
     int f;
@@ -616,15 +616,15 @@ void fn_12_35084(MwsPlayer *player, int *value_a, int *value_b, int *flag) {
 }
 
 void MWSFSFX_SetPicUsrDat(MwsPlayer *player, const void *data, int size) {
-    fn_12_49EC(player->sfx, data, size);
+    SFX_SUD_SetData(player->sfx, data, size);
 }
 
 int MWSFSFX_IsFrmCcs(MwsPlayer *player) {
-    return fn_12_4980(player->sfx);
+    return SFX_SUD_IsTypeC(player->sfx);
 }
 
 int MWSFD_IsFrmDivField(MwsPlayer *player) {
-    return fn_12_49AC(player->sfx);
+    return SFX_SUD_IsTypeD(player->sfx);
 }
 
 /* Not in the retail code. */

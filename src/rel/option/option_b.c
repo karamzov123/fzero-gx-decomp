@@ -21,16 +21,16 @@ extern void fn_1_C0510(Obj_4_bss_5630 *);
 extern void fn_1_C1394(Obj_4_bss_5630 *);
 #include "game/game_main.h"
 
-void fn_4_ACF0(void);
-void fn_4_AD78(void);
-void fn_4_ADB0(void);
-void fn_4_AD44(void);
-void fn_4_ADAC(void);
-void fn_4_ADF0(void);
+void option_b_state0_update(void);
+void option_b_state1_update(void);
+void option_b_state2_update(void);
+void option_b_state0_draw(void);
+void option_b_state1_draw(void);
+void option_b_state2_draw(void);
 
-/* per state: the update handlers (fn_4_ABB0) and the draw handlers (fn_4_AC58) */
-void (*lbl_4_data_2F00[3])(void) = {fn_4_ACF0, fn_4_AD78, fn_4_ADB0};
-void (*lbl_4_data_2F0C[3])(void) = {fn_4_AD44, fn_4_ADAC, fn_4_ADF0};
+/* per state: the update handlers (option_b_update) and the draw handlers (option_b_draw) */
+void (*lbl_4_data_2F00[3])(void) = {option_b_state0_update, option_b_state1_update, option_b_state2_update};
+void (*lbl_4_data_2F0C[3])(void) = {option_b_state0_draw, option_b_state1_draw, option_b_state2_draw};
 s32 lbl_4_data_2F18 = -1;  /* current state */
 s32 lbl_4_data_2F1C = -1;  /* next state */
 char *lbl_4_data_2F60[6] = {
@@ -48,7 +48,7 @@ Obj_4_bss_5630 lbl_4_bss_5630;
 s32 lbl_4_bss_5678;  /* result of the frame */
 
 // Initialize the option state and reset its associated data value.
-void fn_4_AB30(void) {
+void option_b_init(void) {
     fn_1_B9BE0();
     fn_1_B9DE8(&lbl_4_bss_5630);
     lbl_4_bss_5630.unk_0 = 4;
@@ -58,11 +58,11 @@ void fn_4_AB30(void) {
     lbl_4_data_2F1C = 0;
 }
 
-void fn_4_AB90(void) {
+void option_b_finish(void) {
     fn_1_B9C0C();
 }
 
-u32 fn_4_ABB0(void) {
+u32 option_b_update(void) {
     lbl_4_bss_5678 = 0;
     if (lbl_4_data_2F1C >= 0 && lbl_4_bss_5628 == 0) {
         lbl_4_data_2F18 = lbl_4_data_2F1C;
@@ -79,7 +79,7 @@ u32 fn_4_ABB0(void) {
     return lbl_4_bss_5678;
 }
 
-void fn_4_AC58(void) {
+void option_b_draw(void) {
     fn_1_1380F0(lbl_4_data_2F60[lbl_801A66B4]);
 #if VERSION == VERSION_JPN
     fn_1_13ABA8(0x28000000);
@@ -99,7 +99,7 @@ void fn_4_AC58(void) {
     }
 }
 
-void fn_4_ACF0(void) {
+void option_b_state0_update(void) {
     s8 result = fn_1_BA144(&lbl_4_bss_5630);
 
     if (result == 0) {
@@ -109,28 +109,28 @@ void fn_4_ACF0(void) {
     }
 }
 
-void fn_4_AD44(void) {
+void option_b_state0_draw(void) {
     if (fn_1_B7C00() == 0) {
         fn_1_BC310(&lbl_4_bss_5630);
     }
 }
 
-void fn_4_AD78(void) {
+void option_b_state1_update(void) {
     fn_1_C0510(&lbl_4_bss_5630);
     lbl_4_data_2F1C = 2;
 }
 
-// fn_4_ADAC: empty in retail (single blr).
-void fn_4_ADAC(void) {
+// option_b_state1_draw: empty in retail (single blr).
+void option_b_state1_draw(void) {
 }
 
-void fn_4_ADB0(void) {
+void option_b_state2_update(void) {
     if (fn_1_B7C00() == 0) {
         lbl_4_data_2F1C = 0;
         fn_1_C1394(&lbl_4_bss_5630);
     }
 }
 
-// fn_4_ADF0: empty in retail (single blr).
-void fn_4_ADF0(void) {
+// option_b_state2_draw: empty in retail (single blr).
+void option_b_state2_draw(void) {
 }

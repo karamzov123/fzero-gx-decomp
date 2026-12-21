@@ -135,7 +135,7 @@ extern void fn_1_55FF0(f32 scale);
 extern f32 fn_1_E5734(PhysObj *self);
 #include "game/game_main.h"
 extern void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Vec3 *arg3);
-extern s32 fn_1_54F5C(void *arg0, f32 arg1, f32 arg2);
+extern s32 test_scaled_sphere_in_frustum(void *arg0, f32 arg1, f32 arg2);
 extern void fn_1_553C4(void *value, void *arg);
 extern void fn_1_A8DD4(const char *format, ...);
 extern void fn_1_E50F0(void *base, Cb arg);
@@ -186,12 +186,12 @@ extern void fn_1_E1C10(void);
 extern void fn_1_E87A4(f32, f32);
 #include "game/story_progress.h"
 extern void fn_1_8D168(Sig_fn_1_8D168_Fn1_8D168State *);
-extern f32 fn_1_A71AC(void);
+extern f32 get_perspective_tan(void);
 extern void fn_1_8CED0(void* object, s32 value0, s32 value1);
 extern void fn_1_8D0A4(void* object);
 extern void C_MTXLightFrustum(f32 *out, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9);
 extern void lbl_8006DFFC(void *, void *, void *);
-extern f32 fn_1_A6FE8(void);
+extern f32 get_aspect_ratio(void);
 extern s32 fn_1_E8938(u32 arg0, u32 arg1);
 extern void fn_1_9C724(void);
 extern void fn_1_DD890(PhysObj *);
@@ -383,10 +383,18 @@ typedef struct DCFA4Obj {
     u32 unk_144;        /* 0x144 (324) */
 } DCFA4Obj;
 
+typedef struct DCFA4Sub {
+    u8 pad_00[0x94];
+    Vec3 unk_94;        /* 0x094 */
+    u8 pad_A0[0xAC];
+    u8 unk_14C[0x30];   /* 0x14C */
+    f32 unk_17C;        /* 0x17C */
+} DCFA4Sub;
+
 void fn_1_DCFA4(u32 arg0) {
     DCFA4Obj *obj = (DCFA4Obj *)arg0;
     u64 flags;
-    u32 v0;
+    DCFA4Sub *v0;
     DCFA4Mtx m1;
     DCFA4Mtx m2;
     Vec3 screen2;
@@ -437,13 +445,13 @@ void fn_1_DCFA4(u32 arg0) {
         draw_vec(&out2, angles2);
         fn_1_56298(0.0f, 0.0f, 0.0f, 0.0f);
         if ((obj->unk_138 & 0x80000000ULL) != 0) {
-            v0 = obj->unk_144;
+            v0 = (DCFA4Sub *)obj->unk_144;
             psvec_sub(&loc_74, &obj->unk_54, &delta2);
             lbl_8006D784(&m2);
-            lbl_8006DBAC((void *)(v0+0x14c));
+            lbl_8006DBAC(&v0->unk_14C);
             matrix_translation(&m2);
             lbl_8006DFE8(&m2);
-            fn_1_DDF80( (((Vec3 *)(v0+0x94))), ((Vec3 *)(&delta2)), ((Vec3 *)(&out3)), ((Vec3 *)(&out4)), *(f32 *)(v0+0x17c), *(f32 *)(v0+0x17c));
+            fn_1_DDF80(&v0->unk_94, ((Vec3 *)(&delta2)), ((Vec3 *)(&out3)), ((Vec3 *)(&out4)), v0->unk_17C, v0->unk_17C);
             lbl_8006DAEC();
             phys_draw_color(1);
             draw_vec(&out3, angles3);
@@ -565,6 +573,12 @@ static inline f32 fn_1_DD890_clamp(f32 value, f32 lower, f32 upper) {
     return value;
 }
 
+typedef struct DD890Entry {
+    u32 unk_00;         /* 0x00 */
+    u8 pad_04[0x28];
+    f32 unk_2C;         /* 0x2C (44) */
+} DD890Entry;
+
 void fn_1_DD890(PhysObj *arg0) {
     u32 v0;
     f32 v1;
@@ -573,7 +587,7 @@ void fn_1_DD890(PhysObj *arg0) {
     f32 v14;
     u32 v17;
     s16 i;
-    u32 v18;
+    DD890Entry *v18;
     s32 v19;
     f32 v20;
     f32 t6;
@@ -613,10 +627,10 @@ void fn_1_DD890(PhysObj *arg0) {
     lbl_8006DFE8(&arg0->unk_C4);
     if ((FLAGS & 0x2000000ULL) != 0) {
         v17 = lbl_1_bss_3BE0->unk_54;
-        v18 = v17 + (S(14) << 6);
-        *(u32 *)v18 &= 0x7FFFFFFF;
+        v18 = (DD890Entry *)(v17 + (S(14) << 6));
+        v18->unk_00 &= 0x7FFFFFFF;
         t6 = fn_1_E5734(arg0);
-        *(f32 *)(v18 + 44) = 1.0f - t6;
+        v18->unk_2C = 1.0f - t6;
         lbl_8006DBAC((Vec3 *)&arg0->unk_C4);
         if (S(10) == 5 || S(10) == 1) {
             v19 = (lbl_801A66A0 * 6) % 360;
@@ -625,22 +639,22 @@ void fn_1_DD890(PhysObj *arg0) {
         }
         lbl_8006DB74(&mtx);
         fn_1_9BBE4((void *)lbl_1_bss_3BE0->unk_54, S(14), S(14), (Vec3 *)&mtx);
-        *(u32 *)v18 |= 0x80000000;
+        v18->unk_00 |= 0x80000000;
         for (i = 0; i < 4; i++) {
             if (*(s16 *)((u8 *)arg0 + i * 2 + 0x10) != -1) {
-                v18 = lbl_1_bss_3BE0->unk_54 + (*(s16 *)((u8 *)arg0 + i * 2 + 0x10) << 6);
-                *(u32 *)v18 &= 0x7FFFFFFF;
+                v18 = (DD890Entry *)(lbl_1_bss_3BE0->unk_54 + (*(s16 *)((u8 *)arg0 + i * 2 + 0x10) << 6));
+                v18->unk_00 &= 0x7FFFFFFF;
                 t6 = fn_1_E5734(arg0);
-                *(f32 *)(v18 + 44) = 1.0f - t6;
+                v18->unk_2C = 1.0f - t6;
                 lbl_8006DBAC((Vec3 *)&arg0->unk_C4);
                 lbl_8006DB74(&mtx);
                 fn_1_9BBE4((void *)lbl_1_bss_3BE0->unk_54, *(s16 *)((u8 *)arg0 + i * 2 + 0x10), *(s16 *)((u8 *)arg0 + i * 2 + 0x10), (Vec3 *)&mtx);
-                *(u32 *)v18 |= 0x80000000;
+                v18->unk_00 |= 0x80000000;
             }
         }
     } else {
         FLAGS |= 0x400000000ULL;
-        if (fn_1_54F5C((u8 *)*(u32 *)arg0 + 8, *(f32 *)(*(u32 *)arg0 + 0x14), MAX(MAX(F(0xF4), F(0xF8)), F(0xFC))) != 0) {
+        if (test_scaled_sphere_in_frustum((u8 *)*(u32 *)arg0 + 8, *(f32 *)(*(u32 *)arg0 + 0x14), MAX(MAX(F(0xF4), F(0xF8)), F(0xFC))) != 0) {
             if (fn_1_E5734(arg0) != 0.0f) {
                 FLAGS &= ~0x400000000ULL;
                 fn_80072558();
@@ -1033,10 +1047,10 @@ void fn_1_DE9C4(PhysObj *arg0) {
     mathutil_mtxA_rotate_z((182.04444885253906f * arg0->unk_168->z));
     mathutil_mtxA_rotate_y((182.04444885253906f * arg0->unk_168->y));
     mathutil_mtxA_rotate_x((182.04444885253906f * arg0->unk_168->x));
-    lbl_8006E0B4(fn_1_9E14C(v4, v2[3].count, v2[3].keys), fn_1_9E14C(v4, v2[4].count, v2[4].keys), fn_1_9E14C(v4, v2[5].count, v2[5].keys));
-    mathutil_mtxA_rotate_z((182.04444885253906f * fn_1_9E14C(v4, v2[2].count, v2[2].keys)));
-    mathutil_mtxA_rotate_y((182.04444885253906f * fn_1_9E14C(v4, v2[1].count, v2[1].keys)));
-    mathutil_mtxA_rotate_x((182.04444885253906f * fn_1_9E14C(v4, v2[0].count, v2[0].keys)));
+    lbl_8006E0B4(bg_curve_eval(v4, v2[3].count, v2[3].keys), bg_curve_eval(v4, v2[4].count, v2[4].keys), bg_curve_eval(v4, v2[5].count, v2[5].keys));
+    mathutil_mtxA_rotate_z((182.04444885253906f * bg_curve_eval(v4, v2[2].count, v2[2].keys)));
+    mathutil_mtxA_rotate_y((182.04444885253906f * bg_curve_eval(v4, v2[1].count, v2[1].keys)));
+    mathutil_mtxA_rotate_x((182.04444885253906f * bg_curve_eval(v4, v2[0].count, v2[0].keys)));
     psvec_set(&arg0->unk_54, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     fn_8006F6A8(&loc_8);
     arg0->unk_78.x = 9.58738019107841e-05f * loc_8.angle_y;
@@ -2807,11 +2821,11 @@ void fn_1_E2DCC(void) {
                 mathutil_mtxA_rotate_z(182.04444885253906f * story->unk_20.z);
                 mathutil_mtxA_rotate_y(182.04444885253906f * story->unk_20.y);
                 mathutil_mtxA_rotate_x(182.04444885253906f * story->unk_20.x);
-                lbl_8006E0B4(fn_1_9E14C(0.0f, curves[3].count, curves[3].keys), fn_1_9E14C(0.0f, curves[4].count, curves[4].keys),
-                             fn_1_9E14C(0.0f, curves[5].count, curves[5].keys));
-                mathutil_mtxA_rotate_z(182.04444885253906f * fn_1_9E14C(0.0f, curves[2].count, curves[2].keys));
-                mathutil_mtxA_rotate_y(182.04444885253906f * fn_1_9E14C(0.0f, curves[1].count, curves[1].keys));
-                mathutil_mtxA_rotate_x(182.04444885253906f * fn_1_9E14C(0.0f, curves[0].count, curves[0].keys));
+                lbl_8006E0B4(bg_curve_eval(0.0f, curves[3].count, curves[3].keys), bg_curve_eval(0.0f, curves[4].count, curves[4].keys),
+                             bg_curve_eval(0.0f, curves[5].count, curves[5].keys));
+                mathutil_mtxA_rotate_z(182.04444885253906f * bg_curve_eval(0.0f, curves[2].count, curves[2].keys));
+                mathutil_mtxA_rotate_y(182.04444885253906f * bg_curve_eval(0.0f, curves[1].count, curves[1].keys));
+                mathutil_mtxA_rotate_x(182.04444885253906f * bg_curve_eval(0.0f, curves[0].count, curves[0].keys));
                 obj->unk_F4.x = story->unk_14.x * story->unk_4.x;
                 obj->unk_F4.y = story->unk_14.y * story->unk_4.y;
                 obj->unk_F4.z = story->unk_14.z * story->unk_4.z;
@@ -3469,7 +3483,7 @@ void fn_1_E50F0(void *base, Cb arg) {
     } locals;
 
     lbl_8006DCA4(base, arg);
-    fn_1_A71AC();
+    get_perspective_tan();
     fn_8006F828((char *)base + 0x54, locals.values);
     fn_1_E4A38(base, locals.values[0], locals.values[1], arg);
 }
@@ -3501,7 +3515,7 @@ void fn_1_E5164(void *arg0, Cb arg1) {
     s16 v0;
 
     lbl_8006DCA4(arg0, arg1);
-    fn_1_A71AC();
+    get_perspective_tan();
     fn_8006F828((u8 *)arg0 + 0x54, &out.v0);
     v1 = out.v1;
     v0 = out.v0;
@@ -3533,7 +3547,7 @@ void fn_1_E52F8(PhysObj *arg0, void (*fmt)(const char *, ...))
     s16 a;
 
     lbl_8006DCA4(arg0, fmt);
-    fn_1_A71AC();
+    get_perspective_tan();
     fn_8006F828(&arg0->unk_54, &v);
     b = v.value1;
     a = v.value0;
@@ -4941,13 +4955,13 @@ sprintf(name,"BIGROCK%02d",sector);
 if (sector==11) sprintf(name,"BIGROCK011");
 entry=E8938_find(name);
 render=entry->model->frames[entry->model->count-1].object;
-if (fn_1_54E34(&render->center,render->radius)) fn_1_556B8(render);
+if (test_sphere_in_frustum(&render->center,render->radius)) fn_1_556B8(render);
 }
 for (j=1;j<=5;j++) {
 sprintf(name,"C38_ROAD%02d",j);
 entry=E8938_find(name);
 render=entry->model->frames[entry->model->count-1].object;
-if (fn_1_54E34(&render->center,render->radius)) fn_1_556B8(render);
+if (test_sphere_in_frustum(&render->center,render->radius)) fn_1_556B8(render);
 }
 f=1.0f;
 fn_1_5621C(f,f,f,f);
@@ -4957,7 +4971,7 @@ for(k=0;k<E8938_count_impl(p_lbl_1_bss_7AE88,i) ;k++) {
 visible=0; near=0; middle=0;
 p=E8938_get_impl(p_lbl_1_bss_7AE88,i,k) ;
 lbl_8006DFE8(&p->matrix);
-if(fn_1_54F5C(&p->render->center,p->render->radius,(((p->sx>p->sy?p->sx:p->sy))>p->sz?((p->sx>p->sy?p->sx:p->sy)):p->sz) )) visible=1;
+if(test_scaled_sphere_in_frustum(&p->render->center,p->render->radius,(((p->sx>p->sy?p->sx:p->sy))>p->sz?((p->sx>p->sy?p->sx:p->sy)):p->sz) )) visible=1;
 difference=p->sector-*v2->field49c->current;
 distance=difference < 0 ? -difference : difference;
 if(distance<2) near=1;
@@ -5049,7 +5063,7 @@ void PhysShadowPreRend(void) {
 
     if (camera_y < 1.0f || camera_y > 179.0f) {
         lbl_1_bss_7AEB8.block.unk_250 = 55.0f;
-        lbl_1_bss_7AEB8.block.unk_254 = fn_1_A6FE8();
+        lbl_1_bss_7AEB8.block.unk_254 = get_aspect_ratio();
     }
 
     lbl_1_bss_7AEB8.block.unk_258 = 0.1f;

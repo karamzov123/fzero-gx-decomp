@@ -21,9 +21,9 @@ typedef struct {
 } WinEntry;
 
 
-extern void fn_1_15C0AC(void);
-extern void fn_1_15BEBC(u16 mask, WinEntry *state);
-extern u32 fn_1_15BE38(void);
+extern void cmd_code_poll_pads(void);
+extern void cmd_code_combine_mask(u16 mask, WinEntry *state);
+extern u32 cmd_code_find_match(void);
 
 WinEntry lbl_1_bss_8F8E0[4];
 WinEntry lbl_1_bss_8F900[16];
@@ -33,7 +33,7 @@ ItemList *lbl_1_bss_8FD60;
 u16 lbl_1_bss_8FD64;
 u16 lbl_1_bss_8FD66;
 
-void fn_1_15BB34(void *value) {
+void cmd_code_init(void *value) {
     u16 unk_484;
     u16 unk_486;
 
@@ -49,7 +49,7 @@ void fn_1_15BB34(void *value) {
     lbl_1_bss_8FD66 = unk_486;
 }
 
-u16 fn_1_15BBC4(void) {
+u16 cmd_code_update(void) {
     s32 i;
     u16 pos;
     u16 *row;
@@ -59,12 +59,12 @@ u16 fn_1_15BBC4(void) {
         lbl_1_bss_8FD66--;
         return lbl_1_bss_8FD64;
     }
-    fn_1_15C0AC();
+    cmd_code_poll_pads();
     for (i = 1; i < 16; i++) {
         e = &lbl_1_bss_8F900[i];
         row = lbl_1_bss_8F9A0[i - 1];
         pos = lbl_1_bss_8F980[i];
-        fn_1_15BEBC(i, e);
+        cmd_code_combine_mask(i, e);
         if (row[pos] == 0) {
             row[pos] = e->unk_4;
         } else if (e->unk_4 != row[pos]) {
@@ -73,7 +73,7 @@ u16 fn_1_15BBC4(void) {
             row[pos] = e->unk_4;
         }
     }
-    lbl_1_bss_8FD64 = fn_1_15BE38();
+    lbl_1_bss_8FD64 = cmd_code_find_match();
     if (lbl_1_bss_8FD64 != 0xFFFF) {
         lbl_1_bss_8FD66 = 120;
         fn_80008BEC(lbl_1_bss_8F9A0, 0, sizeof(lbl_1_bss_8F9A0));
@@ -81,7 +81,7 @@ u16 fn_1_15BBC4(void) {
     return lbl_1_bss_8FD64;
 }
 
-s32 fn_1_15BCDC(u32 *commands) {
+s32 cmd_code_match(u32 *commands) {
     s32 command_index;
     s32 history_index;
     s32 command_count;
@@ -134,14 +134,14 @@ s32 fn_1_15BCDC(u32 *commands) {
     return 1;
 }
 
-u32 fn_1_15BE38(void) {
+u32 cmd_code_find_match(void) {
     u32 offset;
     u32 index;
 
     offset = 0;
     index = 0;
     while (index < lbl_1_bss_8FD60->count) {
-        if (fn_1_15BCDC(lbl_1_bss_8FD60->items[offset >> 2]) != 0) {
+        if (cmd_code_match(lbl_1_bss_8FD60->items[offset >> 2]) != 0) {
             return index & 0xffff;
         }
         offset += 4;
@@ -150,7 +150,7 @@ u32 fn_1_15BE38(void) {
     return 0xffff;
 }
 
-void fn_1_15BEBC(u16 mask, WinEntry *state) {
+void cmd_code_combine_mask(u16 mask, WinEntry *state) {
     WinEntry *p;
     u32 max;
     u32 sel;
@@ -226,7 +226,7 @@ void fn_1_15BEBC(u16 mask, WinEntry *state) {
     }
 }
 
-void fn_1_15C0AC(void) {
+void cmd_code_poll_pads(void) {
     u16 a;
     u16 b;
     u32 i;

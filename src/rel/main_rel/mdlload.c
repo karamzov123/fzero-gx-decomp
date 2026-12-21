@@ -48,8 +48,8 @@ extern void GXInitTexObjLOD(MdlTexObj *obj, int minFilt, int magFilt, f32 minLod
 extern void fn_800738E0(s32, s32, s32);
 extern void fn_800739E0(s32, s32, s32);
 extern void fn_80073E8C(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void fn_1_12860(void *src, void *dst);
-extern void fn_1_12F78(void *file, void *dst);
+extern void som_decode_mem(void *src, void *dst);
+extern void som_decode_file_async(void *file, void *dst);
 extern void fn_1_627C(s32 index);
 extern s32 fn_1_66B8(void *pos, f32 radius);
 extern void fn_1_6898(u8 index, void *out);
@@ -68,8 +68,8 @@ extern void fn_1_9A7A8(GXColor *color);
 extern void fn_1_9AD54(void);
 extern void fn_1_9AD88(Obj_1_data_2A7E0 *obj);
 extern void *fn_1_9D260(void);
-extern void fn_1_A714C(f32 *, f32 *, f32 *, f32 *);
-extern f32 fn_1_A71AC(void);
+extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
+extern f32 get_perspective_tan(void);
 extern void fn_1_103090(void *ptr);
 extern void fn_1_1030A4(void *ptr);
 extern void fn_1_1030D4(void *ptr, void *arg);
@@ -77,7 +77,7 @@ extern void fn_1_103264(void *ptr, void *arg);
 extern void fn_1_105AB8(void *base, s32 index);
 extern void fn_1_106084(u32, int, f32, f32, f32);
 extern void fn_1_1067A8(void *obj, f32 value, f32 limit);
-extern void fn_1_D6748(void *obj, u32 *arg1, s16 arg2);
+extern void bg_lig_spawn_line_particle(void *obj, u32 *arg1, s16 arg2);
 
 void *fn_1_D3B6C(AvModelArchive *model);
 void fn_1_D3BE8(void *resource);
@@ -149,7 +149,7 @@ void *fn_1_D35D4(void *name, void *user) {
     if (fn_1_45850(local) == 0) {
         return 0;
     }
-    fn_1_12860(buffer1, data);
+    som_decode_mem(buffer1, data);
     fn_1_46B4(__OSCurrHeap, buffer1, "mdlload.c", 0x8e);
     DCFlushRange(data, size1);
     object = fn_80071100(data, buffer0, user);
@@ -184,7 +184,7 @@ void *fn_1_D3768(void *name, void *user) {
         return 0;
     }
 
-    fn_1_12F78(name, result);
+    som_decode_file_async(name, result);
     DCFlushRange(result, aligned_size);
     result = fn_80071100(result, data, user);
     result->flags &= ~AV_MODEL_ARCHIVE_CALLER_STORAGE;
@@ -234,7 +234,7 @@ void *fn_1_D38C4(void *name) {
         return 0;
     }
 
-    fn_1_12860(data2, aligned);
+    som_decode_mem(data2, aligned);
     fn_1_46B4(__OSCurrHeap, data2, "mdlload.c", 0x1ea);
     DCFlushRange(aligned, size2);
 
@@ -270,7 +270,7 @@ void *fn_1_D3A4C(void *name) {
         return 0;
     }
 
-    fn_1_12F78(name, (void *)result);
+    som_decode_file_async(name, (void *)result);
     DCFlushRange((void *)result, size);
     ptr = (u32)fn_80071678((void *)result, (void *)ptr);
     ((struct AvTextureList *)ptr)->flags = 0;
@@ -531,7 +531,7 @@ void fn_1_D41D8(void) {
             divisor = (u16)item->unk_C;
             remainder = random_value % divisor;
             if ((remainder >> 7) == 0) {
-                fn_1_D6748(item, &item->unk_14, item->unk_E);
+                bg_lig_spawn_line_particle(item, &item->unk_14, item->unk_E);
             }
         }
         i++;
@@ -955,18 +955,18 @@ void fn_1_D550C(void *arg) {
     fn_1_8636C(mode, lbl_801A6D00->mtxA);
     lbl_8006E1C0(&dir, &dir);
     lbl_8006D668(&dir);
-    fn_1_A714C(&a, &b, &c, &d);
+    get_perspective(&a, &b, &c, &d);
     pos = eye;
     t = 1.5f * (rand15() / 32767.0f) - 0.5f;
     base = fn_1_8652C(mode) / 10.0f;
     r = rand15();
     dist = base + (c + t * (100.0f - c));
     spark_offset(&pos, &dir, dist);
-    spark_rand_range(&s, (dist / 10.0f) * fn_1_A71AC(), r);
+    spark_rand_range(&s, (dist / 10.0f) * get_perspective_tan(), r);
     r = rand15();
     spark_offset(&pos, &up, s);
     mathutil_vec_cross_prod(&dir, &up, &side);
-    spark_rand_range(&s, b * (dist * fn_1_A71AC()), r);
+    spark_rand_range(&s, b * (dist * get_perspective_tan()), r);
     spark_offset(&pos, &side, s);
     e->pos = pos;
     size = 136.0f * (1.0f - t);

@@ -62,7 +62,7 @@ typedef struct PPCamera {
 } PPCamera;
 
 extern void fn_8006F038(PPVec *, PPVec *, s16);
-extern void fn_1_F7870(LightDef *);
+extern void CalcSingleLight(LightDef *);
 extern void fn_1_151BDC(void *);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s16);
@@ -72,12 +72,12 @@ extern void fn_1_A514C(s32);
 #include "game/sound_streams.h"
 
 
-extern u32 fn_1_7BA08(u32, u32, u32);
-extern void fn_1_7BA48(u32);
+extern u32 light_calc_buf_size(u32, u32, u32);
+extern void light_init_buf(u32);
 extern void fn_1_3CF0(u32, u32);
 extern u32 fn_1_435C(u32);
 extern u32 fn_1_407C(u32);
-extern u32 fn_1_3CC4(u32);
+extern u32 timer_set_flag_da6(u32);
 extern void fn_1_41A8(void);
 extern s32 fn_1_3F8C(const char *, void (*)(void *), void *, u32);
 extern void LightMain(void *);
@@ -579,8 +579,8 @@ void _prolog(void) {
     lbl_1_bss_71680 = fn_14_268;
     lbl_1_bss_71684 = fn_14_2A0;
 
-    lbl_14_bss_14 = (u32)fn_1_45D0(__OSCurrHeap, fn_1_7BA08(0x20, 0x20, 0x40), "pilotpoint.c", 787);
-    fn_1_7BA48(lbl_14_bss_14);
+    lbl_14_bss_14 = (u32)fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "pilotpoint.c", 787);
+    light_init_buf(lbl_14_bss_14);
 
     lbl_14_bss_1C = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, "pilotpoint.c", 788);
     fn_1_3CF0(lbl_14_bss_1C, 0x80);
@@ -628,7 +628,7 @@ void _epilog(void) {
 
 /* fzgx:begin fn_14_220 */
 void fn_14_220(void) {
-    fn_1_3CC4(fn_1_407C(fn_1_435C(lbl_14_bss_1C)));
+    timer_set_flag_da6(fn_1_407C(fn_1_435C(lbl_14_bss_1C)));
     fn_1_407C(fn_1_435C(lbl_14_bss_20));
 }
 /* fzgx:end fn_14_220 */
@@ -2081,7 +2081,7 @@ s32 fn_14_3AE8(s16 *arg0) {
     light.dir[0] = m0 - m1;
     light.dir[1] = m0 + m1;
     light.dir[2] = lbl_1_data_1E5C0.dir[2];
-    fn_1_F7870(&light);
+    CalcSingleLight(&light);
     fn_1_151BDC(&lbl_14_bss_180);
     lbl_8006DCA4();
     mathutil_mtxA_rotate_x(0x2000);
@@ -2142,7 +2142,7 @@ s32 fn_14_3DF0(s16 *arg0) {
     light.dir[0] = m0 - m1;
     light.dir[1] = m0 + m1;
     light.dir[2] = lbl_1_data_1E5C0.dir[2];
-    fn_1_F7870(&light);
+    CalcSingleLight(&light);
     lbl_8006DCA4();
 
     obj->unk_A8 = 0.0f;
@@ -2195,7 +2195,7 @@ s32 fn_14_4008(void) {
     light.dir[0] = x - y;
     light.dir[1] = x + y;
     light.dir[2] = camera->dir[2];
-    fn_1_F7870(&light);
+    CalcSingleLight(&light);
 
     lbl_8006DCA4();
     mathutil_mtxA_rotate_x(0x2000);
@@ -2284,7 +2284,7 @@ s32 fn_14_4460(void) {
     light.dir[0] = m0 - m1;
     light.dir[1] = m0 + m1;
     light.dir[2] = lbl_1_data_1E5C0.dir[2];
-    fn_1_F7870(&light);
+    CalcSingleLight(&light);
     lbl_8006DCA4();
 
     obj->unk_A8 = 0.0f;
@@ -3600,11 +3600,11 @@ void fn_14_8600(void) {
 #include "game/rand.h"
 extern s32 fn_1_B7E98(s32);
 extern void fn_1_50A90(FontDrawPacket *, s32, s32, s32, s32);
-extern void fn_1_A71CC(void);
-extern f32 fn_1_A6FE8(void);
-extern void fn_1_A7024(f32, f32, f32, f32);
+extern void save_perspective(void);
+extern f32 get_aspect_ratio(void);
+extern void set_perspective(f32, f32, f32, f32);
 extern void fn_1_56000(u8, u8, u8);
-extern void fn_1_A722C(void);
+extern void restore_perspective(void);
 extern s32 fn_1_F8D10(void);
 extern void fn_1_F8D38(s32);
 extern void fn_1_56298(f32, f32, f32, f32);
@@ -3674,8 +3674,8 @@ static void draw_box(s16 n) {
 const fn_14_1090_Color lbl_14_rodata_314 = {0x00, 0x80, 0x80, 0xFF};
 
 #define FN_14_8A54_DRAW_MODEL(v, scale) \
-    fn_1_A71CC(); \
-    fn_1_A7024(45.0f, fn_1_A6FE8(), 0.001f, 100.0f); \
+    save_perspective(); \
+    set_perspective(45.0f, get_aspect_ratio(), 0.001f, 100.0f); \
     fn_1_56000(1, 7, 1); \
     lbl_8006D758(); \
     lbl_8006E0A4(v); \
@@ -3683,7 +3683,7 @@ const fn_14_1090_Color lbl_14_rodata_314 = {0x00, 0x80, 0x80, 0xFF};
     fn_80072558(); \
     fn_1_556B8(lbl_14_bss_18); \
     fn_1_56000(1, 3, 1); \
-    fn_1_A722C()
+    restore_perspective()
 
 void fn_14_8A54(void) {
     FontDrawPacket pkt;
@@ -3793,7 +3793,7 @@ void fn_14_8A54(void) {
             light.dir[1] = lbl_1_data_1E5C0.dir[0] * k + lbl_1_data_1E5C0.dir[1] * k;
             light.dir[2] = lbl_1_data_1E5C0.dir[2];
         }
-        fn_1_F7870(&light);
+        CalcSingleLight(&light);
         if (pp_frame < 10 && pp_first != 0) {
             FN_14_8A54_DRAW_MODEL(&eye, 0.03f + 0.02f * pp_frame);
             draw_box(pp_frame);
@@ -3957,8 +3957,8 @@ void fn_14_8A54(void) {
         if (pp_frame >= 45 && pp_frame < 65) {
             f32 s = lbl_8006D188(32768.0f * ((s16)(pp_frame - 45) / 20.0f));
 
-            fn_1_A71CC();
-            fn_1_A7024(45.0f, fn_1_A6FE8(), 0.001f, 100.0f);
+            save_perspective();
+            set_perspective(45.0f, get_aspect_ratio(), 0.001f, 100.0f);
             fn_1_56000(1, 7, 1);
             lbl_8006D758();
             lbl_8006E0A4(&eye);
@@ -3969,7 +3969,7 @@ void fn_14_8A54(void) {
             fn_1_556B8(lbl_14_bss_18);
             fn_1_56298(0.0f, 0.0f, 0.0f, 0.0f);
             fn_1_56000(1, 3, 1);
-            fn_1_A722C();
+            restore_perspective();
         }
         if (pp_frame >= 25) {
             f32 sc = 0.2f * (pp_frame - 25);
@@ -4022,7 +4022,7 @@ void fn_14_8A54(void) {
 /* fzgx:begin fn_14_A1F4 */
 extern u8 fn_1_B7C00(void);
 extern s32 fn_1_B7C6C(u32);
-extern void fn_1_F7954(void);
+extern void sync_game_progress_save(void);
 extern u32 fn_1_B7CE4(u32, void *);
 extern u32 fn_1_AA6D8(u32, u32, void *);
 extern s32 fn_1_B7CD4(void);
@@ -4072,7 +4072,7 @@ void fn_14_A2A4(void) {
     }
     if (fn_1_B7E98(1)) {
         if (fn_1_B7C6C(1) == 0 && lbl_14_bss_9454 == 0) {
-            fn_1_F7954();
+            sync_game_progress_save();
             fn_1_B7CE4(1, state);
             cfg.enabled = 1;
             cfg.state_ptr = state;

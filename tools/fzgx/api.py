@@ -1317,9 +1317,9 @@ def restore(p: Project) -> Dict[str, Any]:
 
 
 def lint(p: Project, paths: Optional[List[str]] = None) -> List[Any]:
-    from .lint import orphan_data_headers
+    from .lint import int_ptr_decl_mismatches, orphan_data_headers
     ps = [Path(x) if Path(x).is_absolute() else ROOT / x for x in (paths or ["src"])]
-    findings = lint_paths(ps) + (orphan_data_headers() if not paths else [])
+    findings = lint_paths(ps) + (orphan_data_headers() + int_ptr_decl_mismatches() if not paths else [])
     return [list(f) for f in findings]
 
 

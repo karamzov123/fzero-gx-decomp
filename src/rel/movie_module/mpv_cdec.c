@@ -2,7 +2,7 @@
 #include "msl/stdlib.h"
 #include "sofdec/mpv_context.h"
 
-extern void fn_12_4F18(DctFsriParams *params);
+extern void DCT_FsriIdctCbp(DctFsriParams *params);
 
 s32 fn_12_72F4(MPVContext *context) {
     u32 mask;
@@ -27,12 +27,12 @@ s32 fn_12_72F4(MPVContext *context) {
         }
         mask <<= 1;
     }
-    fn_12_4F18(params);
+    DCT_FsriIdctCbp(params);
     return 0;
 }
 
 
-extern void fn_12_52C4(DctFsriParams *params);
+extern void DCT_FsriIdctAll(DctFsriParams *params);
 
 static inline void MPVCDEC_ClearCoefficients(f64 **cursor) {
     *(*cursor)++ = 0.0;
@@ -103,7 +103,7 @@ s32 MPVCDEC_IntraBlocks(MPVContext *context) {
     block->dc_predictor = &context->dc_predictor_cr;
     block->coefficients = context->transform.coefficients[5];
     params->block_nonzero[5] = context->decode_intra_block(context, block);
-    fn_12_52C4(params);
+    DCT_FsriIdctAll(params);
     return 0;
 }
 

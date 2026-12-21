@@ -17,7 +17,7 @@ extern u32 lbl_801A6CE0;
 extern u32 lbl_801A6CFC;
 extern void* fn_1_48E8(u32, u32);
 extern void OSLink(void*, void*);
-/* fzgx:begin fn_1_D2FC0 */
+/* fzgx:begin window_load */
 typedef struct LocalData {
     u8 unk_0[0x34];
     u32 size;
@@ -33,9 +33,9 @@ typedef struct Allocated {
 extern int DVDOpen(void*, LocalData*);
 extern int fn_80006354(LocalData*, void*, u32, u32);
 extern void DVDClose(LocalData*);
-void fn_1_D3020(void* unused, FaceWindowModule* output);
+void window_load_rel(void* unused, FaceWindowModule* output);
 
-void fn_1_D2FC0(void) {
+void window_load(void) {
     struct {
         u32 a[16];
     } loc_8;
@@ -43,12 +43,12 @@ void fn_1_D2FC0(void) {
     strcpy((char *)&loc_8, VERSION_SELECT("fze.", "fzp.", "fz."));
     strcat((char *)&loc_8, "window");
     strcat((char *)&loc_8, ".rel");
-    fn_1_D3020(&loc_8, &lbl_1_bss_7ACF8);
+    window_load_rel(&loc_8, &lbl_1_bss_7ACF8);
 }
-/* fzgx:end fn_1_D2FC0 */
+/* fzgx:end window_load */
 
-/* fzgx:begin fn_1_D3020 */
-void fn_1_D3020(void* unused, FaceWindowModule* output) {
+/* fzgx:begin window_load_rel */
+void window_load_rel(void* unused, FaceWindowModule* output) {
     LocalData local;
     Allocated* object;
     s32 size;
@@ -85,41 +85,41 @@ void fn_1_D3020(void* unused, FaceWindowModule* output) {
     }
     DVDClose(&local);
 }
-/* fzgx:end fn_1_D3020 */
+/* fzgx:end window_load_rel */
 
-/* fzgx:begin fn_1_D3144 */
-// fn_1_D3144: Conditionally call function pointer from BSS
-void fn_1_D3144(void) {
+/* fzgx:begin window_call_hook_0 */
+// window_call_hook_0: Conditionally call function pointer from BSS
+void window_call_hook_0(void) {
     u32 fn_ptr = lbl_1_bss_7AD00;
     if (fn_ptr != 0) {
         ((void (*)(void))fn_ptr)();
     }
 }
-/* fzgx:end fn_1_D3144 */
+/* fzgx:end window_call_hook_0 */
 
-/* fzgx:begin fn_1_D3178 */
-void fn_1_D3178(void) {
+/* fzgx:begin window_call_hook_1 */
+void window_call_hook_1(void) {
     u32 fn_ptr = lbl_1_bss_7AD04;
     if (fn_ptr != 0) {
         ((void (*)(void))fn_ptr)();
     }
 }
-/* fzgx:end fn_1_D3178 */
+/* fzgx:end window_call_hook_1 */
 
-/* fzgx:begin fn_1_D31AC */
-void fn_1_D31AC(void) {
+/* fzgx:begin window_call_hook_2 */
+void window_call_hook_2(void) {
     u32 fn_ptr = lbl_1_bss_7AD08[0];
     if (fn_ptr != 0) {
         ((void (*)(void))fn_ptr)();
     }
 }
-/* fzgx:end fn_1_D31AC */
+/* fzgx:end window_call_hook_2 */
 
-/* fzgx:begin fn_1_D31E0 */
-void fn_1_D31E0(void) {
+/* fzgx:begin window_call_hook_3 */
+void window_call_hook_3(void) {
     u32 fn_ptr = lbl_1_bss_7AD24[0];
     if (fn_ptr != 0) {
         ((void (*)(void))fn_ptr)();
     }
 }
-/* fzgx:end fn_1_D31E0 */
+/* fzgx:end window_call_hook_3 */

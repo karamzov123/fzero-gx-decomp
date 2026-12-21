@@ -202,13 +202,13 @@
     "module": "customize",
     "source": "rel/customize/editor_b.c",
     "symbols": [
-      "fn_3_17098",
-      "fn_3_170E0",
-      "fn_3_17100",
-      "fn_3_177AC",
-      "fn_3_17820",
-      "fn_3_17830",
-      "fn_3_17854"
+      "color_picker_init",
+      "color_picker_update",
+      "color_picker_handle_input",
+      "color_picker_set_color",
+      "color_picker_get_color",
+      "color_picker_reset_blend",
+      "color_picker_draw"
     ],
     "status": "matching",
     "mw_version": "GC/2.5",
@@ -224,7 +224,7 @@
     "split_resize_for": {
       "GFZP01": {
         ".text": [
-          "fn_3_17854"
+          "color_picker_draw"
         ]
       }
     }
@@ -374,14 +374,14 @@
     "module": "customize",
     "source": "rel/customize/emblem_canvas.c",
     "symbols": [
-      "fn_3_146C0",
-      "fn_3_14778",
-      "fn_3_14794",
-      "fn_3_149AC",
-      "fn_3_14BBC",
-      "fn_3_14E18",
-      "fn_3_15240",
-      "fn_3_152BC"
+      "emblem_canvas_draw_hline_clipped",
+      "emblem_canvas_init",
+      "emblem_canvas_set_pixel",
+      "emblem_canvas_get_pixel",
+      "emblem_canvas_draw_hline",
+      "emblem_canvas_swap_pixels",
+      "emblem_canvas_swap_hline",
+      "emblem_canvas_fill_rect"
     ],
     "status": "matching",
     "mw_version": "GC/2.5",
@@ -7441,7 +7441,7 @@
     "extra_cflags": [],
     "split_next_for": {
       "GFZP01": {
-        ".text": "fn_1_E9C",
+        ".text": "mode_init",
         ".data": "lbl_1_data_460",
         ".bss": "lbl_1_bss_960"
       }
@@ -7477,11 +7477,11 @@
     "module": "main_rel",
     "source": "rel/main_rel/_prolog_c.c",
     "symbols": [
-      "fn_1_3BDC",
-      "fn_1_3C18",
-      "fn_1_3C78",
-      "fn_1_3C98",
-      "fn_1_3CC4"
+      "timer_slot_start",
+      "timer_slot_elapsed_us",
+      "timer_clear_flag_da4",
+      "timer_set_flag_da5",
+      "timer_set_flag_da6"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -7631,14 +7631,14 @@
     "module": "main_rel",
     "source": "rel/main_rel/accessory_b.c",
     "symbols": [
-      "fn_1_128F10",
+      "accessory_b_reset",
       "Check",
       "CheckDisp",
-      "fn_1_12999C",
-      "fn_1_129D9C",
-      "fn_1_12A080",
-      "fn_1_12A0E0",
-      "fn_1_12A24C"
+      "accessory_b_draw_overhead_tags",
+      "accessory_b_draw_marker_tag",
+      "accessory_b_setup_tag_ortho",
+      "accessory_b_draw_tag_text",
+      "accessory_b_filter_car_index"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -7803,8 +7803,8 @@
     "module": "main_rel",
     "source": "rel/main_rel/background_b.c",
     "symbols": [
-      "fn_1_9DDA8",
-      "fn_1_9DFB8"
+      "eval_background_curve",
+      "eval_background_curve_cached"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -7817,15 +7817,15 @@
     "module": "main_rel",
     "source": "rel/main_rel/background_c.c",
     "symbols": [
-      "fn_1_9E14C",
-      "fn_1_9E170",
+      "bg_curve_eval",
+      "bg_curve_eval_cursor",
       "fn_1_9E194",
-      "fn_1_9E1B8",
-      "fn_1_9E1D0",
-      "fn_1_9E29C",
-      "fn_1_9E514",
-      "fn_1_9E598",
-      "fn_1_9E5B8"
+      "peek_z_init",
+      "peek_z_exec",
+      "project_points_to_screen",
+      "project_z_to_depth24",
+      "peek_z_add_node",
+      "peek_z_remove_node"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -7838,11 +7838,11 @@
     "module": "main_rel",
     "source": "rel/main_rel/background_d.c",
     "symbols": [
-      "fn_1_9E608",
-      "fn_1_9EA94",
-      "fn_1_9EDE8",
-      "fn_1_9F164",
-      "fn_1_9F4B4"
+      "bg_draw_sprite_list",
+      "bg_draw_sprite",
+      "bg_draw_quad",
+      "bg_draw_quad_nostate",
+      "bg_draw_sprite_nostate"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -8084,10 +8084,10 @@
     "module": "main_rel",
     "source": "rel/main_rel/bg_for.c",
     "symbols": [
-      "fn_1_DCBF4",
-      "fn_1_DCE60",
+      "bg_for_add_spot_light",
+      "bg_for_init_camera",
       "FixCameraExec",
-      "fn_1_DCF54"
+      "bg_for_set_camera_pose"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -8120,8 +8120,8 @@
     "module": "main_rel",
     "source": "rel/main_rel/bg_lig_b.c",
     "symbols": [
-      "fn_1_D6748",
-      "fn_1_D6C10"
+      "bg_lig_spawn_line_particle",
+      "bg_lig_spawn_spark_particle"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -8274,9 +8274,9 @@
     "module": "main_rel",
     "source": "rel/main_rel/bg_win.c",
     "symbols": [
-      "fn_1_15B70C",
-      "fn_1_15B970",
-      "fn_1_15BA78"
+      "bg_win_register_entry",
+      "bg_win_load_string_table",
+      "bg_win_lookup_string"
     ],
     "status": "matching",
     "mw_version": "GC/2.0",
@@ -8289,12 +8289,12 @@
     "module": "main_rel",
     "source": "rel/main_rel/bg_win_b.c",
     "symbols": [
-      "fn_1_15BB34",
-      "fn_1_15BBC4",
-      "fn_1_15BCDC",
-      "fn_1_15BE38",
-      "fn_1_15BEBC",
-      "fn_1_15C0AC",
+      "cmd_code_init",
+      "cmd_code_update",
+      "cmd_code_match",
+      "cmd_code_find_match",
+      "cmd_code_combine_mask",
+      "cmd_code_poll_pads",
       "fn_1_15C35C"
     ],
     "status": "matching",
@@ -8924,26 +8924,26 @@
     "module": "main_rel",
     "source": "rel/main_rel/camera_b.c",
     "symbols": [
-      "fn_1_8B10",
-      "fn_1_8D08",
+      "camera_get_view_preset",
+      "camera_reset_view",
       "GameCameraExec",
-      "fn_1_A888",
-      "fn_1_AA54",
-      "fn_1_ABAC",
+      "camera_update_clearance_lerp",
+      "camera_update_mode_state",
+      "camera_handle_view_input",
       "camera_get_position_delta",
       "camera_reset_transition",
       "camera_update_transition",
-      "fn_1_AEB8",
-      "fn_1_AFC8",
+      "camera_load_transition_preset",
+      "camera_blend_transition_preset",
       "camera_get_target_orientation",
-      "fn_1_B4D4"
+      "camera_update_spring_offset"
     ],
     "status": "matching",
     "split_resize_for": {
       "GFZP01": {
         ".text": [
-          "fn_1_AEB8",
-          "fn_1_AFC8"
+          "camera_load_transition_preset",
+          "camera_blend_transition_preset"
         ]
       }
     },
@@ -9259,15 +9259,15 @@
     "module": "main_rel",
     "source": "rel/main_rel/car_test.c",
     "symbols": [
-      "fn_1_7BF9C",
-      "fn_1_7C13C",
-      "fn_1_7C1E8",
-      "fn_1_7C2A0",
-      "fn_1_7C7CC",
-      "fn_1_7D694",
-      "fn_1_7D6B8",
-      "fn_1_7E1DC",
-      "fn_1_7E7A4"
+      "car_test_init",
+      "car_test_init_cars",
+      "car_test_init_lights",
+      "car_test_draw_car",
+      "car_test_draw_hud",
+      "car_test_check_car",
+      "car_test_update",
+      "car_test_update_lights",
+      "car_test_free"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -9277,10 +9277,10 @@
     "module": "main_rel",
     "source": "rel/main_rel/car_test_b.c",
     "symbols": [
-      "fn_1_7E8F4",
+      "FogInit",
       "FogMain",
       "FogOff",
-      "fn_1_7EB0C"
+      "FogApply"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -9290,16 +9290,16 @@
     "module": "main_rel",
     "source": "rel/main_rel/cloth.c",
     "symbols": [
-      "fn_1_1014B4",
-      "fn_1_10161C",
-      "fn_1_1018BC",
-      "fn_1_101AE8",
-      "fn_1_101BC4",
-      "fn_1_10240C",
-      "fn_1_1024C4",
-      "fn_1_1024F8",
-      "fn_1_102750",
-      "fn_1_102C08"
+      "cloth_init",
+      "cloth_calc_task",
+      "cloth_disp_task",
+      "cloth_free",
+      "cloth_build_mesh",
+      "cloth_swap_records",
+      "cloth_point_distance_sq",
+      "cloth_update_wave_mode",
+      "cloth_update_dangle_mode",
+      "cloth_update_spin_mode"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -9546,13 +9546,13 @@
     "module": "main_rel",
     "source": "rel/main_rel/driver_b.c",
     "symbols": [
-      "fn_1_A9868",
-      "fn_1_A9A28",
-      "fn_1_A9B70",
-      "fn_1_A9FFC",
-      "fn_1_AA188",
-      "fn_1_AA350",
-      "fn_1_AA538"
+      "debug_draw_begin",
+      "debug_draw_line",
+      "debug_draw_rect_outline",
+      "debug_draw_rect_fill",
+      "debug_draw_rect_grad",
+      "debug_draw_points",
+      "debug_draw_end"
     ],
     "status": "matching",
     "mw_version": "GC/2.5",
@@ -9842,17 +9842,17 @@
     "module": "main_rel",
     "source": "rel/main_rel/enemy_ctrl.c",
     "symbols": [
-      "fn_1_C39FC",
-      "fn_1_C3A0C",
-      "fn_1_C40A0",
+      "enemy_ctrl_get_unk_3d230",
+      "enemy_ctrl_init",
+      "enemy_ctrl_setup_racers",
       "EnemyTotalControlMain",
-      "fn_1_C47B4",
-      "fn_1_C487C",
-      "fn_1_C489C",
-      "fn_1_C4ABC",
-      "fn_1_C6ED4",
-      "fn_1_C6F70",
-      "fn_1_C6F80"
+      "enemy_ctrl_cleanup",
+      "enemy_ctrl_reset_ai_wrapper",
+      "enemy_ctrl_reset_ai",
+      "enemy_ctrl_update_ai",
+      "enemy_ctrl_apply_ai_output",
+      "enemy_ctrl_get_line_data",
+      "enemy_ctrl_set_mode_flag"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -9960,9 +9960,9 @@
     "module": "main_rel",
     "source": "rel/main_rel/enemy_ctrl_d.c",
     "symbols": [
-      "fn_1_12F4A8",
-      "fn_1_130B8C",
-      "fn_1_130C84"
+      "enemy_ctrl_d_update_mode",
+      "enemy_ctrl_d_update_steering",
+      "enemy_ctrl_d_update_formation"
     ],
     "status": "matching",
     "mw_version": "GC/2.5",
@@ -10112,13 +10112,13 @@
     "module": "main_rel",
     "source": "rel/main_rel/frustum.c",
     "symbols": [
-      "fn_1_549F4",
-      "fn_1_54DCC",
-      "fn_1_54E00",
-      "fn_1_54E34",
-      "fn_1_54F5C",
-      "fn_1_550A8",
-      "fn_1_550E0"
+      "frustum_set_camera",
+      "frustum_get",
+      "frustum_set",
+      "test_sphere_in_frustum",
+      "test_scaled_sphere_in_frustum",
+      "frustum_save",
+      "frustum_restore"
     ],
     "status": "matching",
     "mw_version": "GC/2.5",
@@ -10374,10 +10374,10 @@
     "module": "main_rel",
     "source": "rel/main_rel/get_line.c",
     "symbols": [
-      "fn_1_106EB0",
-      "fn_1_1071C0",
-      "fn_1_1071E8",
-      "fn_1_10780C"
+      "get_line_update",
+      "get_line_clear",
+      "get_line_sample_point",
+      "get_line_get_cur_frame"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -10509,14 +10509,14 @@
     "module": "main_rel",
     "source": "rel/main_rel/light.c",
     "symbols": [
-      "fn_1_7BA08",
-      "fn_1_7BA48",
+      "light_calc_buf_size",
+      "light_init_buf",
       "LightMain",
-      "fn_1_7BB80",
-      "fn_1_7BCCC",
-      "fn_1_7BD6C",
-      "fn_1_7BE94",
-      "fn_1_7BEAC"
+      "light_load_obj",
+      "light_load_spec",
+      "light_set_mask",
+      "light_get_cur_set",
+      "light_apply_set"
     ],
     "status": "matching",
     "mw_version": null,
@@ -10917,13 +10917,13 @@
     "status": "matching",
     "split_next_for": {
       "GFZP01": {
-        ".text": "fn_1_C39FC",
+        ".text": "enemy_ctrl_get_unk_3d230",
         ".rodata": "lbl_1_rodata_5168",
         ".data": "lbl_1_data_3D138",
         ".bss": "lbl_1_bss_7AC48"
       },
       "GFZJ01": {
-        ".text": "fn_1_C39FC",
+        ".text": "enemy_ctrl_get_unk_3d230",
         ".rodata": "lbl_1_rodata_5168",
         ".data": "lbl_1_data_3D138",
         ".bss": "lbl_1_bss_7AC48"
@@ -10943,13 +10943,13 @@
     "module": "main_rel",
     "source": "rel/main_rel/mode.c",
     "symbols": [
-      "fn_1_E9C",
-      "fn_1_ECC",
-      "fn_1_1280",
-      "fn_1_128C",
-      "fn_1_12B4",
-      "fn_1_12FC",
-      "fn_1_1300"
+      "mode_init",
+      "mode_update",
+      "mode_set_draw_flag",
+      "mode_reset_camera_window",
+      "mode_submode_error_init",
+      "mode_submode_noop_main",
+      "mode_submode_noop_exit"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -11230,13 +11230,13 @@
     "extra_cflags": [],
     "split_next_for": {
       "GFZJ01": {
-        ".text": "fn_1_A6FE8",
+        ".text": "get_aspect_ratio",
         ".data": "lbl_1_data_34348",
         ".bss": "lbl_1_bss_6F608",
         ".rodata": "lbl_1_rodata_49F8"
       },
       "GFZP01": {
-        ".text": "fn_1_A6FE8",
+        ".text": "get_aspect_ratio",
         ".rodata": "lbl_1_rodata_49F8",
         ".data": "lbl_1_data_34348",
         ".bss": "lbl_1_bss_6F608"
@@ -11257,13 +11257,13 @@
     "module": "main_rel",
     "source": "rel/main_rel/prog_b.c",
     "symbols": [
-      "fn_1_A6FE8",
-      "fn_1_A7024",
-      "fn_1_A714C",
-      "fn_1_A71AC",
-      "fn_1_A71BC",
-      "fn_1_A71CC",
-      "fn_1_A722C",
+      "get_aspect_ratio",
+      "set_perspective",
+      "get_perspective",
+      "get_perspective_tan",
+      "get_perspective_inv_tan",
+      "save_perspective",
+      "restore_perspective",
       "fn_1_A728C"
     ],
     "status": "matching",
@@ -11274,12 +11274,12 @@
     "module": "main_rel",
     "source": "rel/main_rel/ptclput.c",
     "symbols": [
-      "fn_1_9F7DC",
-      "fn_1_9F870",
-      "fn_1_9F8FC",
-      "fn_1_9F914",
-      "fn_1_9F9A4",
-      "fn_1_9FA18"
+      "ptclput_init",
+      "ptclput_free",
+      "ptclput_reset",
+      "ptclput_add_pair",
+      "ptclput_add_entry",
+      "ptclput_draw"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -11370,14 +11370,14 @@
     "module": "main_rel",
     "source": "rel/main_rel/ranking_b.c",
     "symbols": [
-      "fn_1_1577D0",
+      "StaffRollInit",
       "StaffRollMain",
       "StaffRollDisp",
-      "fn_1_157920",
-      "fn_1_157930",
-      "fn_1_157940",
-      "fn_1_157950",
-      "fn_1_157FC8"
+      "StaffRollIsActive",
+      "StaffRollIsFinished",
+      "StaffRollStop",
+      "StaffRollDispScroll",
+      "StaffRollDispPage"
     ],
     "status": "matching",
     "mw_version": null,
@@ -11385,7 +11385,7 @@
     "split_resize_for": {
       "GFZP01": {
         ".text": [
-          "fn_1_157950"
+          "StaffRollDispScroll"
         ]
       }
     },
@@ -11405,15 +11405,15 @@
     "module": "main_rel",
     "source": "rel/main_rel/ranking_c.c",
     "symbols": [
-      "fn_1_1586A8",
-      "fn_1_1586AC",
-      "fn_1_158980",
-      "fn_1_158984",
-      "fn_1_15903C",
-      "fn_1_159040",
-      "fn_1_159060",
-      "fn_1_159064",
-      "fn_1_15906C"
+      "ranking_c_noop_1586A8",
+      "ranking_c_init",
+      "ranking_c_noop_158980",
+      "ranking_c_update",
+      "ranking_c_noop_15903C",
+      "ranking_c_finish",
+      "ranking_c_noop_159060",
+      "ranking_c_return_zero",
+      "ranking_c_spawn_object"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -11462,13 +11462,13 @@
     "module": "main_rel",
     "source": "rel/main_rel/rel_loader.c",
     "symbols": [
-      "fn_1_A96FC",
-      "fn_1_A9764",
-      "fn_1_A9790",
-      "fn_1_A97BC",
-      "fn_1_A97E4",
-      "fn_1_A9810",
-      "fn_1_A983C"
+      "rel_loader_load",
+      "rel_loader_call_hook_0",
+      "rel_loader_call_hook_1",
+      "rel_loader_unload",
+      "rel_loader_call_hook_2",
+      "rel_loader_scene_main",
+      "rel_loader_call_hook_3"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2"
@@ -11579,10 +11579,10 @@
     "module": "main_rel",
     "source": "rel/main_rel/reset.c",
     "symbols": [
-      "fn_1_D3214",
-      "fn_1_D332C",
-      "fn_1_D3474",
-      "fn_1_D357C",
+      "reset_exec",
+      "reset_check",
+      "reset_force",
+      "reset_is_requested",
       "lbl_1_data_3DBC0",
       "lbl_1_data_3DBC8"
     ],
@@ -11593,7 +11593,7 @@
     "split_resize_for": {
       "GFZJ01": {
         ".text": [
-          "fn_1_D332C"
+          "reset_check"
         ]
       }
     }
@@ -11681,14 +11681,14 @@
     "module": "main_rel",
     "source": "rel/main_rel/rumble.c",
     "symbols": [
-      "fn_1_F70D0",
+      "RumbleInit",
       "RumbleMain",
-      "fn_1_F7308",
-      "fn_1_F7338",
-      "fn_1_F73A8",
-      "fn_1_F755C",
-      "fn_1_F7568",
-      "fn_1_F7578"
+      "RumbleEnd",
+      "RumbleSetIfEnabled",
+      "RumbleSet",
+      "RumbleSetEnableMask",
+      "RumbleGetEnableMask",
+      "RumbleStopAll"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -12226,13 +12226,13 @@
     "module": "main_rel",
     "source": "rel/main_rel/shadowmap.c",
     "symbols": [
-      "fn_1_5672C",
-      "fn_1_56858",
-      "fn_1_568EC",
-      "fn_1_568F8",
-      "fn_1_56D4C",
-      "fn_1_571E8",
-      "fn_1_5745C"
+      "shadowmap_init",
+      "shadowmap_free",
+      "shadowmap_set_target",
+      "shadowmap_render",
+      "shadowmap_update",
+      "shadowmap_draw_quad",
+      "shadowmap_queue_quad"
     ],
     "status": "matching",
     "mw_version": null,
@@ -12242,16 +12242,16 @@
     "module": "main_rel",
     "source": "rel/main_rel/som.c",
     "symbols": [
-      "fn_1_12860",
-      "fn_1_1289C",
-      "fn_1_12B88",
-      "fn_1_12F78",
-      "fn_1_12FD4",
-      "fn_1_13018",
-      "fn_1_1304C",
-      "fn_1_1350C",
-      "fn_1_1361C",
-      "fn_1_1383C"
+      "som_decode_mem",
+      "som_decode_lzss_mem",
+      "som_decode_file_sync",
+      "som_decode_file_async",
+      "som_decode_image_async",
+      "som_is_thread_running",
+      "som_decode_lzss_stream",
+      "som_read_byte_sync",
+      "som_read_byte_async",
+      "som_dma_callback"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -12376,14 +12376,14 @@
     "module": "main_rel",
     "source": "rel/main_rel/spline.c",
     "symbols": [
-      "fn_1_F4E3C",
-      "fn_1_F4F08",
-      "fn_1_F5458",
-      "fn_1_F55C4",
-      "fn_1_F56F8",
-      "fn_1_F57A8",
-      "fn_1_F588C",
-      "fn_1_F5A2C"
+      "spline_eval",
+      "spline_init",
+      "spline_squad_eval",
+      "spline_quat_squad_tangent",
+      "spline_quat_log",
+      "spline_quat_exp",
+      "spline_quat_slerp",
+      "spline_quat_nlerp"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -12420,13 +12420,13 @@
     "module": "main_rel",
     "source": "rel/main_rel/spline_c.c",
     "symbols": [
-      "fn_1_F75D8",
-      "fn_1_F7870",
+      "CalcLights",
+      "CalcSingleLight",
       "GameCalcLight",
       "CarCalcLight",
-      "fn_1_F7904",
-      "fn_1_F7954",
-      "fn_1_F79C8"
+      "is_game_progress_dirty",
+      "sync_game_progress_save",
+      "load_game_progress_from_save"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -12673,13 +12673,13 @@
     "module": "main_rel",
     "source": "rel/main_rel/stcoli.c",
     "symbols": [
-      "fn_1_1384C",
-      "fn_1_13A28",
-      "fn_1_13B98",
-      "fn_1_14CB4",
-      "fn_1_14D5C",
-      "fn_1_14DC4",
-      "fn_1_14DE8"
+      "stcoli_bind_groups",
+      "adjust_model_tree_ptrs",
+      "stcoli_load",
+      "stcoli_unload",
+      "stcoli_preload",
+      "stcoli_get_unk14",
+      "stcoli_patch_course_models"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -12695,12 +12695,12 @@
     "module": "main_rel",
     "source": "rel/main_rel/window_loader.c",
     "symbols": [
-      "fn_1_D2FC0",
-      "fn_1_D3020",
-      "fn_1_D3144",
-      "fn_1_D3178",
-      "fn_1_D31AC",
-      "fn_1_D31E0"
+      "window_load",
+      "window_load_rel",
+      "window_call_hook_0",
+      "window_call_hook_1",
+      "window_call_hook_2",
+      "window_call_hook_3"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -12814,14 +12814,14 @@
     "module": "movie_module",
     "source": "rel/movie_module/cftyp422_ppc.c",
     "symbols": [
-      "fn_12_3B65C",
-      "fn_12_3BEF0",
-      "fn_12_3C17C",
-      "fn_12_3C4A8",
-      "fn_12_3C8CC",
+      "CFT_InitSplitLumaArgbTable",
+      "CFT_InitAlphaRampArgbTable",
+      "CFT_Ycc420plnToY84C44",
+      "CFT_Ycc420plnToYcc422Tbl",
+      "CFT_Ycc420plnToYcc422",
       "fn_12_3CB74",
       "fn_12_3D144",
-      "fn_12_3D624"
+      "CFT_Ycc420plnToArgb8888Init"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -12874,12 +12874,12 @@
     "source": "rel/movie_module/dct_fsri.c",
     "symbols": [
       "DCT_FsriInitScanTbl",
-      "fn_12_4F18",
-      "fn_12_4F3C",
-      "fn_12_52C4",
+      "DCT_FsriIdctCbp",
+      "DCT_FsriIdctMask",
+      "DCT_FsriIdctAll",
       "fn_12_52E8",
       "DCT_FsriInitSparseTbl",
-      "fn_12_5548",
+      "DCT_FsriClearParams",
       "DCT_FsriInitScaleTbl",
       "DCT_FsriInit"
     ]
@@ -12945,12 +12945,12 @@
     "module": "movie_module",
     "source": "rel/movie_module/mps_dec.c",
     "symbols": [
-      "fn_12_5810",
-      "fn_12_5FA0",
-      "fn_12_62F8",
-      "fn_12_654C",
-      "fn_12_6704",
-      "fn_12_6708"
+      "mps_parse_packet_header",
+      "mps_parse_system_header",
+      "mps_parse_pack_header",
+      "mps_decode_stream",
+      "mps_dec_noop_6704",
+      "mps_dec_noop_6708"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -12979,12 +12979,12 @@
     "module": "movie_module",
     "source": "rel/movie_module/mps_get.c",
     "symbols": [
-      "fn_12_683C",
-      "fn_12_68D4",
-      "fn_12_696C",
-      "fn_12_6A18",
-      "fn_12_6A88",
-      "fn_12_6A8C"
+      "MPS_GetValuesAtA0",
+      "MPS_GetValuesAt20",
+      "MPS_GetValuesAt40Indexed",
+      "MPS_GetValuesAt14",
+      "MPS_Noop6A88",
+      "MPS_Noop6A8C"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -12997,13 +12997,13 @@
     "module": "movie_module",
     "source": "rel/movie_module/mps_lib.c",
     "symbols": [
-      "fn_12_6A90",
-      "fn_12_6B28",
-      "fn_12_6C78",
-      "fn_12_6CA8",
-      "fn_12_6D5C",
-      "fn_12_6DE8",
-      "fn_12_6ECC"
+      "mps_free_handle",
+      "mps_alloc_handle",
+      "mps_check_handle_invalid",
+      "mps_set_error_callback",
+      "mps_set_error",
+      "mps_shutdown",
+      "mps_init"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -13062,9 +13062,9 @@
     "module": "movie_module",
     "source": "rel/movie_module/mpv_cmc.c",
     "symbols": [
-      "fn_12_8AEC",
-      "fn_12_8B0C",
-      "fn_12_8B4C"
+      "MPV_CMC_SetBlockCounts",
+      "MPV_CMC_SetOutputStrides",
+      "MPV_CMC_InitSecondaryBlocks"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -13077,13 +13077,13 @@
     "module": "movie_module",
     "source": "rel/movie_module/mpv_dec.c",
     "symbols": [
-      "fn_12_8BD8",
-      "fn_12_8F80",
-      "fn_12_9594",
-      "fn_12_9730",
-      "fn_12_9744",
-      "fn_12_975C",
-      "fn_12_9D08"
+      "mpvdec_DecodeDMacroblocks",
+      "mpvdec_DecodeBMacroblocks",
+      "mpvdec_MotionSub",
+      "mpvdec_ResetDcPredictors",
+      "mpvdec_ResetMotionInfo",
+      "mpvdec_DecodePMacroblocks",
+      "mpvdec_DecodeIMacroblocks"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -13096,9 +13096,9 @@
     "module": "movie_module",
     "source": "rel/movie_module/mpv_deli.c",
     "symbols": [
-      "fn_12_A0D8",
-      "fn_12_A1C4",
-      "fn_12_A2C4"
+      "mpv_find_start_code_fwd",
+      "mpv_find_start_code_bwd",
+      "mpv_classify_start_code"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -13126,10 +13126,10 @@
     "module": "movie_module",
     "source": "rel/movie_module/mpv_err.c",
     "symbols": [
-      "fn_12_A660",
-      "fn_12_A6E8",
-      "fn_12_A774",
-      "fn_12_A790"
+      "MPV_ReportError",
+      "MPV_SetErrCallback",
+      "MPV_InitErrInfo",
+      "MPV_ResetGlobalErrInfo"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -13142,9 +13142,9 @@
     "module": "movie_module",
     "source": "rel/movie_module/mpv_frm.c",
     "symbols": [
-      "fn_12_A7B0",
-      "fn_12_A858",
-      "fn_12_A9C0"
+      "MPV_SkipToFrame",
+      "MPV_DecFrame",
+      "MPV_FrmStub"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -13164,30 +13164,30 @@
     ],
     "source": "rel/movie_module/mpv_get.c",
     "symbols": [
-      "fn_12_A9C4",
-      "fn_12_AA38",
-      "fn_12_AB00",
-      "fn_12_AB60"
+      "MPV_GetLinkFlags",
+      "MPV_GetVbvInfo",
+      "MPV_GetBitRate",
+      "MPV_GetPictureAttrs"
     ]
   },
   {
     "module": "movie_module",
     "source": "rel/movie_module/mpv_hdec.c",
     "symbols": [
-      "fn_12_ABDC",
+      "mpvhdec_DecSlice",
       "MPV_MoveChunk",
       "MPVHDEC_DecPicture",
       "MPV_GoNextDelimSj",
-      "fn_12_B254",
-      "fn_12_B3E0",
-      "fn_12_B598",
-      "fn_12_B9E8",
-      "fn_12_BBC0",
-      "fn_12_C218",
-      "fn_12_C2C8",
-      "fn_12_CA60",
-      "fn_12_CA84",
-      "fn_12_CA98"
+      "mpvhdec_ParseSeqUserData",
+      "mpvhdec_ReadUserData",
+      "mpvhdec_DecPicHeader",
+      "mpvhdec_DecGscSj",
+      "mpvhdec_DecSeqHeader",
+      "MPVHDEC_DecHeaderMem",
+      "MPVHDEC_DecHeader",
+      "MPV_GetPicUsr",
+      "MPV_SetPicUsrBuf",
+      "MPV_SetUsrSj"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -13202,15 +13202,15 @@
     "module": "movie_module",
     "source": "rel/movie_module/mpv_lib.c",
     "symbols": [
-      "fn_12_CAB4",
-      "fn_12_CAE4",
-      "fn_12_CBC4",
-      "fn_12_CBC8",
-      "fn_12_CCB0",
-      "fn_12_CCC4",
-      "fn_12_CF2C",
-      "fn_12_D038",
-      "fn_12_D0B8"
+      "MPV_CheckHandle",
+      "MPV_SetCondition",
+      "MPV_DefaultCallback",
+      "MPV_Destroy",
+      "MPV_GetDecodeCounts",
+      "MPV_InitHandle",
+      "MPV_Create",
+      "MPV_Finish",
+      "MPV_Init"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -13231,23 +13231,23 @@
     "collapsed": true,
     "source": "rel/movie_module/mpv_m2v.c",
     "symbols": [
-      "fn_12_20168",
-      "fn_12_20170",
-      "fn_12_20178",
-      "fn_12_2017C",
-      "fn_12_20184",
-      "fn_12_20188"
+      "MPVM2V_DecFrame",
+      "MPVM2V_DecHeader",
+      "MPVM2V_Destroy",
+      "MPVM2V_Create",
+      "MPVM2V_Finish",
+      "MPVM2V_Init"
     ]
   },
   {
     "module": "movie_module",
     "source": "rel/movie_module/mpv_mc.c",
     "symbols": [
-      "fn_12_D42C",
-      "fn_12_D55C",
-      "fn_12_D948",
-      "fn_12_DC78",
-      "fn_12_E0C8"
+      "MPVMC08_OneRefHV2",
+      "MPVMC08_OneRefH2",
+      "MPVMC08_OneRefV2",
+      "MPVMC08_OneRef1p",
+      "MPVMC_Clear16"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -13268,11 +13268,11 @@
     "collapsed": true,
     "source": "rel/movie_module/mpv_mcy.c",
     "symbols": [
-      "fn_12_1EF80",
-      "fn_12_1F1AC",
-      "fn_12_1F61C",
-      "fn_12_1FADC",
-      "fn_12_2013C"
+      "MPVMC_Copy16x16HalfHV",
+      "MPVMC_Copy16x16HalfH",
+      "MPVMC_Copy16x16HalfV",
+      "MPVMC_Copy16x16Full",
+      "MPVMC_ClearField34"
     ]
   },
   {
@@ -13389,7 +13389,7 @@
       "mwsfcre_MallocRfb",
       "MWSFCRE_SetSupplySj",
       "mwPlyCalcWorkCprmSfd",
-      "fn_12_38704"
+      "mwsfcre_CalcSfdWork"
     ]
   },
   {
@@ -13592,10 +13592,10 @@
       "MWSFD_IsFrmDivField",
       "MWSFSFX_IsFrmCcs",
       "MWSFSFX_SetPicUsrDat",
-      "fn_12_35084",
-      "fn_12_35108",
-      "fn_12_35138",
-      "fn_12_3515C",
+      "MWSFSFX_GetSfxParams",
+      "MWSFSFX_SetSfxParams",
+      "MWSFSFX_ClearSfxState",
+      "MWSFSFX_ResetSfxState",
       "mwsftag_GetAinfFromSj",
       "MWSFTAG_UpdateTagInf",
       "MWSFTAG_ResetAinfSj",
@@ -13613,7 +13613,7 @@
       "mwPlyFxSetCompoMode",
       "mwPlyFxCnvFrmZ32",
       "mwPlyFxCnvFrmZ16",
-      "fn_12_35914",
+      "mwPlyFxCnvFrmYUV422TwoPlane",
       "mwPlyFxCnvFrmYUV422",
       "mwPlyFxCnvFrmARGB8888",
       "MWSFSFX_CnvFrmInfToSfx",
@@ -13622,7 +13622,7 @@
       "MWSFSFX_CalcHnWorkSiz",
       "MWSFSFX_Finish",
       "mwsfsfx_SfxErrCbFn",
-      "fn_12_35E04"
+      "MWSFSFX_Init"
     ]
   },
   {
@@ -13692,10 +13692,10 @@
       "MWSFSVM_GotoIdleBorder",
       "MWSFSVM_Error",
       "MWSFSVM_TestAndSet",
-      "fn_12_34C64",
-      "fn_12_34C84",
-      "fn_12_34CA8",
-      "fn_12_34CC8",
+      "MWSFSVM_UnlockCb0",
+      "MWSFSVM_LockCb0",
+      "MWSFSVM_UnlockCb1",
+      "MWSFSVM_LockCb1",
       "MWSFSVM_DeleteMainFunc",
       "MWSFSVM_EntryMainFunc",
       "MWSFSVM_DeleteIdleFunc",
@@ -13722,7 +13722,7 @@
     "source": "rel/movie_module/mwsfdsvr.c",
     "symbols": [
       "mwlSfdSleepDecSvr",
-      "fn_12_3A92C",
+      "MWSFSVR_IsMwsfdSvrIdle",
       "MWSFSVR_SetHnSfdSvrFlg",
       "MWSFSVR_SetHnMwplySvrFlg",
       "MWSFSVR_SetMwsfdSvrFlg",
@@ -13803,7 +13803,7 @@
       "SFADXT_SetOutVol",
       "SFADXT_GetOutPan",
       "SFADXT_SetOutPan",
-      "fn_12_215F4"
+      "SFADXT_IsHeader"
     ]
   },
   {
@@ -13901,12 +13901,12 @@
       "SFCON_IsSystemEndcodeSkip",
       "SFCON_IsEndcodeSkip",
       "SFD_SetConcatPlay",
-      "fn_12_232DC",
-      "fn_12_23410",
-      "fn_12_23700",
-      "fn_12_2396C",
-      "fn_12_23BFC",
-      "fn_12_23E0C"
+      "sfd_AnalyzeMpegVideo",
+      "sfd_AnalyzeAdxAllOffsets",
+      "sfd_AnalyzeAudioPackets",
+      "sfd_AnalyzeSystemStream",
+      "sfd_AnalyzeHeaderInf",
+      "SFD_GetHdrInf"
     ]
   },
   {
@@ -13949,15 +13949,15 @@
     ],
     "source": "rel/movie_module/sfd_lib.c",
     "symbols": [
-      "fn_12_24950",
-      "fn_12_24970",
-      "fn_12_24990",
-      "fn_12_249BC",
-      "fn_12_24A88",
-      "fn_12_24B64",
-      "fn_12_24B80",
-      "fn_12_24C48",
-      "fn_12_24D68"
+      "sflib_Lock",
+      "sflib_Unlock",
+      "sflib_CheckHandle",
+      "sflib_SetErrorCallback",
+      "sflib_RecordError",
+      "sflib_ClearErrorInfo",
+      "SFD_Finish",
+      "SFD_Init",
+      "sflib_CheckHandleSize"
     ]
   },
   {
@@ -14292,7 +14292,7 @@
       "SFTIM_VbIn",
       "SFTIM_GetNextItime",
       "SFTIM_UpdateItime",
-      "fn_12_2EE48",
+      "SFTIM_InitTtu",
       "SFTIM_InitHn",
       "SFTIM_Finish",
       "SFTIM_Init"
@@ -14492,15 +14492,15 @@
     ],
     "source": "rel/movie_module/sfx_alp.c",
     "symbols": [
-      "fn_12_34A8",
-      "fn_12_34C4",
-      "fn_12_34DC",
-      "fn_12_34E4",
-      "fn_12_3508",
-      "fn_12_354C",
-      "fn_12_3570",
-      "fn_12_35EC",
-      "fn_12_35F0"
+      "SFXA_GetLuminance",
+      "SFXA_SetLuminance",
+      "SFXA_NeedLuminanceUpdate",
+      "SFXA_ApplyDefaultTable",
+      "SFXA_UpdateLuminanceTable",
+      "SFXA_Destroy",
+      "SFXA_Create",
+      "SFXA_Finish",
+      "SFXA_Init"
     ]
   },
   {
@@ -14561,14 +14561,14 @@
     ],
     "source": "rel/movie_module/sfx_lib.c",
     "symbols": [
-      "fn_12_307C",
-      "fn_12_308C",
-      "fn_12_309C",
-      "fn_12_30E8",
-      "fn_12_3148",
-      "fn_12_33BC",
-      "fn_12_33D0",
-      "fn_12_341C"
+      "SFX_GetStatus",
+      "SFX_GetCcirFx",
+      "SFX_ReportError",
+      "SFX_DestroyHandle",
+      "SFX_CreateHandle",
+      "SFX_SetErrorCallback",
+      "SFX_Finish",
+      "SFX_Init"
     ]
   },
   {
@@ -14604,12 +14604,12 @@
     "module": "movie_module",
     "source": "rel/movie_module/sfx_sud.c",
     "symbols": [
-      "fn_12_4980",
-      "fn_12_49AC",
-      "fn_12_49D8",
-      "fn_12_49EC",
-      "fn_12_49F8",
-      "fn_12_4A18"
+      "SFX_SUD_IsTypeC",
+      "SFX_SUD_IsTypeD",
+      "SFX_SUD_IsSet",
+      "SFX_SUD_SetData",
+      "SFX_SUD_Finish",
+      "SFX_SUD_Init"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -14649,11 +14649,11 @@
     "module": "movie_module",
     "source": "rel/movie_module/sud_lib.c",
     "symbols": [
-      "fn_12_4D4",
-      "fn_12_59C",
-      "fn_12_5EC",
-      "fn_12_63C",
-      "fn_12_65C"
+      "SUD_FindHeader",
+      "SUD_IsTypeC",
+      "SUD_IsTypeD",
+      "SUD_Finish",
+      "SUD_Init"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -14668,7 +14668,7 @@
     "symbols": [
       "fn_12_33664",
       "fn_12_33698",
-      "fn_12_336CC"
+      "UTY_GetHeaderInfo"
     ],
     "status": "matching",
     "mw_version": null,
@@ -14681,9 +14681,9 @@
     "module": "movie_module",
     "source": "rel/movie_module/uty_tmr.c",
     "symbols": [
-      "fn_12_335A4",
-      "fn_12_335B8",
-      "fn_12_33604"
+      "UTY_TmrGetFreq",
+      "UTY_TmrGetTick",
+      "UTY_TmrSetMovieId"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -14763,12 +14763,12 @@
     ],
     "split_next_for": {
       "GFZJ01": {
-        ".text": "fn_4_AB30",
+        ".text": "option_b_init",
         ".rodata": "lbl_4_rodata_410",
         ".data": "lbl_4_data_2F00"
       },
       "GFZP01": {
-        ".text": "fn_4_AB30",
+        ".text": "option_b_init",
         ".rodata": "lbl_4_rodata_410",
         ".data": "lbl_4_data_2F00",
         ".bss": "lbl_4_bss_5628"
@@ -14789,15 +14789,15 @@
     "module": "option",
     "source": "rel/option/name_entry.c",
     "symbols": [
-      "fn_4_ADF4",
-      "fn_4_B528",
-      "fn_4_BC04",
-      "fn_4_C768",
-      "fn_4_D1A8",
-      "fn_4_D420",
-      "fn_4_D760",
-      "fn_4_D848",
-      "fn_4_D878"
+      "option_name_entry_fixed_letter_task",
+      "option_name_entry_line_task",
+      "option_name_entry_main_task",
+      "option_name_entry_disp_main_task",
+      "option_name_entry_init",
+      "option_name_entry_update",
+      "option_name_entry_finish",
+      "option_name_entry_get_name",
+      "option_name_entry_request_close"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -14824,16 +14824,16 @@
     "module": "option",
     "source": "rel/option/option_b.c",
     "symbols": [
-      "fn_4_AB30",
-      "fn_4_AB90",
-      "fn_4_ABB0",
-      "fn_4_AC58",
-      "fn_4_ACF0",
-      "fn_4_AD44",
-      "fn_4_AD78",
-      "fn_4_ADAC",
-      "fn_4_ADB0",
-      "fn_4_ADF0"
+      "option_b_init",
+      "option_b_finish",
+      "option_b_update",
+      "option_b_draw",
+      "option_b_state0_update",
+      "option_b_state0_draw",
+      "option_b_state1_update",
+      "option_b_state1_draw",
+      "option_b_state2_update",
+      "option_b_state2_draw"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -14841,7 +14841,7 @@
     "split_resize_for": {
       "GFZJ01": {
         ".text": [
-          "fn_4_AC58"
+          "option_b_draw"
         ]
       }
     },
@@ -14971,12 +14971,12 @@
     ],
     "split_next_for": {
       "GFZP01": {
-        ".text": "fn_16_2560",
+        ".text": "profile_draw_title_bar",
         ".bss": "0xB1048",
         ".data": "lbl_16_data_82DB0"
       },
       "GFZJ01": {
-        ".text": "fn_16_2560",
+        ".text": "profile_draw_title_bar",
         ".bss": "0x860C8"
       }
     }
@@ -14985,19 +14985,19 @@
     "module": "profile",
     "source": "rel/profile/profile_b.c",
     "symbols": [
-      "fn_16_2560",
-      "fn_16_2B68",
-      "fn_16_2EEC",
-      "fn_16_3340",
-      "fn_16_3BCC",
-      "fn_16_4490",
+      "profile_draw_title_bar",
+      "profile_draw_selection_footer",
+      "profile_draw_machine_emblem_panel",
+      "profile_draw_pilot_bio_panel",
+      "profile_draw_machine_specs_panel",
+      "profile_draw_pilot_card",
       "ProfileMenuDisp",
-      "fn_16_5F18",
-      "fn_16_607C",
-      "fn_16_61D4",
+      "profile_render_turntable_machine",
+      "profile_render_pilot_model",
+      "profile_draw_pilot_portrait_or_model",
       "DriverProfileDisp",
-      "fn_16_6834",
-      "fn_16_69B8",
+      "profile_get_machine_model_height",
+      "profile_render_machine_preview",
       "MachineProfileDisp",
       "MovieProfileDisp"
     ],
@@ -15065,9 +15065,9 @@
     "source": "rel/sample/_prolog.c",
     "symbols": [
       "_prolog",
-      "fn_18_3FC",
+      "prolog_calc_key",
       "sample_lz_decode",
-      "fn_18_444"
+      "sample_lz_decode_impl"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -15077,14 +15077,14 @@
     "module": "sel",
     "source": "rel/sel/name_entry.c",
     "symbols": [
-      "fn_10_2325C",
-      "fn_10_23990",
-      "fn_10_2406C",
-      "fn_10_24BD0",
-      "fn_10_25610",
-      "fn_10_25888",
-      "fn_10_25BC8",
-      "fn_10_25CB0"
+      "name_entry_fixed_letter_task",
+      "name_entry_line_task",
+      "name_entry_main_task",
+      "name_entry_disp_main_task",
+      "name_entry_init",
+      "name_entry_update",
+      "name_entry_finish",
+      "name_entry_confirm_default"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -15111,14 +15111,14 @@
     "module": "sel",
     "source": "rel/sel/record.c",
     "symbols": [
-      "fn_10_25E1C",
-      "fn_10_26000",
-      "fn_10_260D4",
-      "fn_10_261E4",
-      "fn_10_26424",
-      "fn_10_26434",
-      "fn_10_26554",
-      "fn_10_266AC"
+      "record_init",
+      "record_update",
+      "record_cleanup",
+      "record_draw_yes_no",
+      "record_dialog_init",
+      "record_dialog_update",
+      "record_erase_course",
+      "record_draw"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -15487,12 +15487,12 @@
     ],
     "split_next_for": {
       "GFZJ01": {
-        ".text": "fn_7_4108",
+        ".text": "Scenario_Init",
         ".rodata": "0x460",
         ".data": "lbl_7_data_13FE0"
       },
       "GFZP01": {
-        ".text": "fn_7_4108",
+        ".text": "Scenario_Init",
         ".rodata": "lbl_7_rodata_780",
         ".data": "lbl_7_data_13FE0"
       }
@@ -15502,13 +15502,13 @@
     "module": "story",
     "source": "rel/story/story_mode_b.c",
     "symbols": [
-      "fn_7_4108",
+      "Scenario_Init",
       "Scenario_Main",
       "Scenario_Disp",
-      "fn_7_4648",
-      "fn_7_4E28",
-      "fn_7_4EF8",
-      "fn_7_4FD0"
+      "Scenario_EvalTrigger",
+      "Scenario_CompareS32",
+      "Scenario_CompareF32",
+      "Scenario_RunAction"
     ],
     "status": "matching",
     "mw_version": null,
@@ -15526,15 +15526,15 @@
     "module": "title",
     "source": "rel/title/name_entry.c",
     "symbols": [
-      "fn_8_D630",
-      "fn_8_DD64",
-      "fn_8_E440",
-      "fn_8_EFA4",
-      "fn_8_F9E4",
-      "fn_8_FC5C",
-      "fn_8_FF9C",
-      "fn_8_10084",
-      "fn_8_100B4"
+      "title_name_entry_fixed_letter_task",
+      "title_name_entry_line_task",
+      "title_name_entry_main_task",
+      "title_name_entry_disp_task",
+      "title_name_entry_init",
+      "title_name_entry_update",
+      "title_name_entry_cleanup",
+      "title_name_entry_get_name",
+      "title_name_entry_cancel"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -15545,7 +15545,7 @@
     "split_resize_for": {
       "GFZJ01": {
         ".text": [
-          "fn_8_E440"
+          "title_name_entry_main_task"
         ]
       }
     },
@@ -15626,15 +15626,15 @@
     "module": "title",
     "source": "rel/title/operation_b.c",
     "symbols": [
-      "fn_8_CF58",
-      "fn_8_CF60",
-      "fn_8_CF68",
-      "fn_8_CF70",
-      "fn_8_CF94",
-      "fn_8_D020",
-      "fn_8_D024",
-      "fn_8_D034",
-      "fn_8_D5F4"
+      "title_operation_task_a8_cb",
+      "title_operation_task_cc_cb",
+      "title_operation_task_c4_cb",
+      "title_operation_task_ac_cb",
+      "title_operation_setup_task",
+      "title_operation_task_noop",
+      "title_operation_init",
+      "title_operation_update",
+      "title_operation_cleanup"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",

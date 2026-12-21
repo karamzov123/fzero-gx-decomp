@@ -19,10 +19,10 @@ extern void mwPlySaveRsc(void);                                   /* mwPlySaveRs
 extern int MWSFLSC_IsFsStatErr(LSC *loader);                             /* MWSFLSC_IsFsStatErr */
 extern void MWSFSVM_GotoIdleBorder(void);                                   /* MWSFSVM_GotoIdleBorder */
 extern int MWSFSVM_TestAndSet(int *lock);                               /* MWSFSVM_TestAndSet */
-extern void fn_12_34C64(int state);
-extern int fn_12_34C84(void);
-extern void fn_12_34CA8(int state);
-extern int fn_12_34CC8(void);
+extern void MWSFSVM_UnlockCb0(int state);
+extern int MWSFSVM_LockCb0(void);
+extern void MWSFSVM_UnlockCb1(int state);
+extern int MWSFSVM_LockCb1(void);
 extern int MWSTM_GetStat(ADXStream *stream);                       /* MWSTM_GetStat */
 extern int MWSTM_ReqStart(ADXStream *stream);                       /* MWSTM_ReqStart */
 extern void MWSTM_SetFileRange(ADXStream *stream, const char *filename, int offset, int length, int end_position); /* MWSTM_SetFileRange */
@@ -74,11 +74,11 @@ static inline void mwsfsvr_ExecStart(MwsPlayer *player) {
     int state;
 
     if (player->start_requested == 1) {
-        state = fn_12_34C84();
+        state = MWSFSVM_LockCb0();
         if (mwsfsvr_StartStream(player) == 1) {
             player->start_requested = 0;
         }
-        fn_12_34C64(state);
+        MWSFSVM_UnlockCb0(state);
     }
 }
 
@@ -159,9 +159,9 @@ int MWSFSVR_VsyncThrdProc(void *object) {
     int state;
 
     if (ADXM_IsSetupThrd() == 1) {
-        state = fn_12_34CC8();
+        state = MWSFSVM_LockCb1();
         mwsfsvr_Vsync();
-        fn_12_34CA8(state);
+        MWSFSVM_UnlockCb1(state);
         return 0;
     }
     return 0;
@@ -176,9 +176,9 @@ int MWSFSVR_MainThrdProc(void *object) {
             result = MWSFSVR_DecodeServer(object);
         }
     } else {
-        state = fn_12_34CC8();
+        state = MWSFSVM_LockCb1();
         mwsfsvr_Vsync();
-        fn_12_34CA8(state);
+        MWSFSVM_UnlockCb1(state);
         result = MWSFSVR_DecodeServer(object);
     }
     return result;
@@ -304,7 +304,7 @@ void MWSFSVR_SetHnSfdSvrFlg(MwsPlayer *player, int enabled) {
     player->in_sfd_server = enabled;
 }
 
-int fn_12_3A92C(void) {
+int MWSFSVR_IsMwsfdSvrIdle(void) {
     MwsLibraryWork *work = MWSFLIB_GetLibWorkPtr();
 
     return work->server_lock != 1;

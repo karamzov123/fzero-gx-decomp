@@ -21,14 +21,14 @@ Perspective lbl_1_bss_6F620;
 
 u32 lbl_1_bss_6F638;
 
-f32 fn_1_A6FE8(void) {
+f32 get_aspect_ratio(void) {
     if (fn_1_A5DC4()) {
         return 1.7777778f;
     }
     return 1.3333334f;
 }
 
-void fn_1_A7024(f32 fovy, f32 aspect, f32 near, f32 far) {
+void set_perspective(f32 fovy, f32 aspect, f32 near, f32 far) {
     f32 bits;
 
     fovy = fovy < 0.5 ? 0.5 : (fovy > 135.0 ? 135.0 : fovy);
@@ -45,7 +45,7 @@ void fn_1_A7024(f32 fovy, f32 aspect, f32 near, f32 far) {
     lbl_1_bss_6F608.invTan = 1.0 / lbl_1_bss_6F608.tan;
 }
 
-void fn_1_A714C(f32 *fovy, f32 *aspect, f32 *near, f32 *far) {
+void get_perspective(f32 *fovy, f32 *aspect, f32 *near, f32 *far) {
     if (fovy != NULL) {
         *fovy = lbl_1_bss_6F608.fovy;
     }
@@ -60,20 +60,20 @@ void fn_1_A714C(f32 *fovy, f32 *aspect, f32 *near, f32 *far) {
     }
 }
 
-f32 fn_1_A71AC(void) {
+f32 get_perspective_tan(void) {
     return lbl_1_bss_6F608.tan;
 }
 
-f32 fn_1_A71BC(void) {
+f32 get_perspective_inv_tan(void) {
     return lbl_1_bss_6F608.invTan;
 }
 
-void fn_1_A71CC(void) {
+void save_perspective(void) {
     fn_80072344();
     lbl_1_bss_6F620 = lbl_1_bss_6F608;
 }
 
-void fn_1_A722C(void) {
+void restore_perspective(void) {
     fn_80072378();
     lbl_1_bss_6F608 = lbl_1_bss_6F620;
 }

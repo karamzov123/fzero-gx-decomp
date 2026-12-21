@@ -68,8 +68,8 @@ typedef struct SFXLibraryWork {
     u8 reserved_498[0x10];
 } SFXLibraryWork;
 
-s32 fn_12_34DC(SFXAObject *object);
-void fn_12_34E4(SFXAObject *object, s32 adjustment, CFTArgbTable *table);
-void fn_12_3508(SFXAObject *object, s32 adjustment, CFTArgbTable *table);
+s32 SFXA_NeedLuminanceUpdate(SFXAObject *object);
+void SFXA_ApplyDefaultTable(SFXAObject *object, s32 adjustment, CFTArgbTable *table);
+void SFXA_UpdateLuminanceTable(SFXAObject *object, s32 adjustment, CFTArgbTable *table);
 
 #endif

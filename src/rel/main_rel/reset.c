@@ -13,7 +13,7 @@ extern void fn_8006FDEC(void);
 extern void fn_8006FEFC(void);
 extern void OSSetSaveRegion(void *arg0, void *arg1);
 extern void fn_1_C37A0(void);
-extern void fn_1_F7578(void);
+extern void RumbleStopAll(void);
 extern void sound_scene_end(void);
 extern void sound_system_shutdown(void);
 extern void OSResetSystem(int reset, u32 reset_code, int force);
@@ -28,11 +28,11 @@ Obj_1_bss_7AD48 lbl_1_bss_7AD48;
 
 u8 lbl_1_bss_7AD58;
 
-/* fzgx:begin fn_1_D3214 */
+/* fzgx:begin reset_exec */
 #define RESET_AREA ((u8 *)((u32)0x8070 << 16))
 
 // Completes an accepted reset request and transfers control to the reset system.
-void fn_1_D3214(void) {
+void reset_exec(void) {
     Obj_1_bss_7AD48 *state = &lbl_1_bss_7AD48;
     int result;
     u32 callback;
@@ -51,7 +51,7 @@ void fn_1_D3214(void) {
                 }
             }
             fn_1_C37A0();
-            fn_1_F7578();
+            RumbleStopAll();
             fn_8006B224();
             sound_scene_end();
             sound_system_shutdown();
@@ -67,10 +67,10 @@ void fn_1_D3214(void) {
         }
     }
 }
-/* fzgx:end fn_1_D3214 */
+/* fzgx:end reset_exec */
 
-/* fzgx:begin fn_1_D332C */
-void fn_1_D332C(u16 *data) {
+/* fzgx:begin reset_check */
+void reset_check(u16 *data) {
     u16 *entry;
     Obj_1_bss_7AD48 *state = &lbl_1_bss_7AD48;
     int i;
@@ -116,12 +116,12 @@ void fn_1_D332C(u16 *data) {
     }
 #endif
 }
-/* fzgx:end fn_1_D332C */
+/* fzgx:end reset_check */
 
-/* fzgx:begin fn_1_D3474 */
+/* fzgx:begin reset_force */
 #define RESET_AREA ((u8 *)((u32)0x8070 << 16))
 
-void fn_1_D3474(void) {
+void reset_force(void) {
     Obj_1_bss_7AD48 *state = &lbl_1_bss_7AD48;
     int result;
     u32 callback;
@@ -140,7 +140,7 @@ void fn_1_D3474(void) {
             }
         }
         fn_1_C37A0();
-        fn_1_F7578();
+        RumbleStopAll();
         fn_8006B224();
         sound_scene_end();
         sound_system_shutdown();
@@ -155,10 +155,10 @@ void fn_1_D3474(void) {
         OSPanic("reset.c", VERSION_SELECT(0x76, 0x76, 0xAC), "NANDEYANEN!\077\n");
     }
 }
-/* fzgx:end fn_1_D3474 */
+/* fzgx:end reset_force */
 
-/* fzgx:begin fn_1_D357C */
-u8 fn_1_D357C(void) {
+/* fzgx:begin reset_is_requested */
+u8 reset_is_requested(void) {
     return lbl_1_bss_7AD48.unk_0;
 }
-/* fzgx:end fn_1_D357C */
+/* fzgx:end reset_is_requested */

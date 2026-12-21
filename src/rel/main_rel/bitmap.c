@@ -25,8 +25,8 @@ extern void fn_1_4DDC0(void);
 extern void fn_1_4F724(void);
 extern u32 OSAllocFromArenaLo(u32, u32);
 extern u32 OSAllocFromArenaHi(u32, u32);
-extern u32 fn_1_12860(u32, u32);
-extern u32 fn_1_12F78(void *, u32);
+extern u32 som_decode_mem(u32, u32);
+extern u32 som_decode_file_async(void *, u32);
 typedef enum { GX_TF_I4, GX_TF_I8, GX_TF_IA4, GX_TF_IA8, GX_TF_RGB565, GX_TF_RGB5A3, GX_TF_RGBA8, GX_TF_CMPR=14 } GXTexFmt;
 typedef struct { u32 dummy[8]; } GXTexObj;
 typedef enum { GX_CLAMP, GX_REPEAT, GX_MIRROR, GX_MAX_TEXWRAPMODE } GXTexWrapMode;
@@ -110,8 +110,8 @@ s32 fn_1_47AD4(BitmapResource *arg0_bmp,s32 arg1,s32 arg2,s32 arg3) {
    if(fn_1_458A0(&info,(void *)tmp,sizeA,0)<0) return 0;
    tmp_fn_1_45850 = fn_1_45850(&info);
    if(tmp_fn_1_45850==0) return 0;
-   fn_1_12860(tmp,hdr);
-  } else if(fn_1_12F78((void *)name,hdr)==0) return 0;
+   som_decode_mem(tmp,hdr);
+  } else if(som_decode_file_async((void *)name,hdr)==0) return 0;
   DCFlushRange((void *)hdr,sizeB);
   if(arg2!=0) OSSetArenaHi((void *)arena);
  } else {

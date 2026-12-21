@@ -324,7 +324,7 @@ extern Sig_GXInitTexObj__GXTexFmt GXGetTexObjFmt(Sig_GXInitTexObjLOD_GXTexObj *o
 extern u16 GXGetTexObjHeight(Sig_GXInitTexObjLOD_GXTexObj *obj);
 extern u16 GXGetTexObjWidth(Sig_GXInitTexObjLOD_GXTexObj *obj);
 extern void *GXGetTexObjData(Sig_GXInitTexObjLOD_GXTexObj *obj);
-extern void fn_1_9E598(Node *node);
+extern void peek_z_add_node(Node *node);
 extern u8 fn_1_7879C(u32);
 extern void GXDrawSphere(u8 numMajor, u8 numMinor);
 extern void fn_1_727BC(u8 slot, u8 index);
@@ -2186,7 +2186,7 @@ void fn_1_77C5C(const f32 *pos, const fn_1_77C5C_Rect *rect, const fn_1_77C5C_Si
         sGridInit = 1;
     }
 
-    fn_1_9E598(&sGridNode);
+    peek_z_add_node(&sGridNode);
 
     s[0] = s[3] = (rect->unk_0 - size->unk_0) / (f32)size->unk_4;
     s[1] = s[2] = (rect->unk_0 + rect->unk_4 - size->unk_0) / (f32)size->unk_4;

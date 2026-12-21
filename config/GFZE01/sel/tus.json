@@ -269,14 +269,14 @@
     154568
    ],
    "functions": [
-    "fn_10_2325C",
-    "fn_10_23990",
-    "fn_10_2406C",
-    "fn_10_24BD0",
-    "fn_10_25610",
-    "fn_10_25888",
-    "fn_10_25BC8",
-    "fn_10_25CB0"
+    "name_entry_fixed_letter_task",
+    "name_entry_line_task",
+    "name_entry_main_task",
+    "name_entry_disp_main_task",
+    "name_entry_init",
+    "name_entry_update",
+    "name_entry_finish",
+    "name_entry_confirm_default"
    ],
    "confidence": {
     "text+data": 2,
@@ -299,14 +299,14 @@
     157012
    ],
    "functions": [
-    "fn_10_25E1C",
-    "fn_10_26000",
-    "fn_10_260D4",
-    "fn_10_261E4",
-    "fn_10_26424",
-    "fn_10_26434",
-    "fn_10_26554",
-    "fn_10_266AC"
+    "record_init",
+    "record_update",
+    "record_cleanup",
+    "record_draw_yes_no",
+    "record_dialog_init",
+    "record_dialog_update",
+    "record_erase_course",
+    "record_draw"
    ],
    "confidence": {
     "text+data": 8,

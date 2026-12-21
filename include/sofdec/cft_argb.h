@@ -38,8 +38,8 @@ typedef union CFTArgbTable {
     } planes;
 } CFTArgbTable;
 
-void fn_12_3B65C(CFTArgbTable *table);
-void fn_12_3BEF0(s32 reverse, s32 low, s32 high, CFTArgbTable *table);
+void CFT_InitSplitLumaArgbTable(CFTArgbTable *table);
+void CFT_InitAlphaRampArgbTable(s32 reverse, s32 low, s32 high, CFTArgbTable *table);
 void fn_12_3CB74(const CFTYcc420Planar *src, CFTArgb8888Output *dst, const CFTArgbTable *table);
 void fn_12_3D144(const CFTYcc420Planar *src, CFTArgb8888Output *dst);
 

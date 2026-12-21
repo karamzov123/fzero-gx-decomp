@@ -56,7 +56,7 @@ extern void fn_8006F038(void *, void *, s16);
 extern void fn_1_A2DF4(s32, u32, s32);
 extern s8 fn_1_86624();
 extern s8 fn_1_86634(s32 index);
-extern f32 fn_1_A6FE8(void);
+extern f32 get_aspect_ratio(void);
 extern u8 lbl_1_bss_1014;
 extern s32 fn_1_6514(s32 value);
 extern f32 lbl_1_bss_10C0[6];
@@ -85,20 +85,20 @@ extern s8 lbl_1_bss_6F2C4;
 extern u32 lbl_1_bss_6F2C8[4];
 extern u8 lbl_1_bss_6F520[4];
 extern u8 lbl_1_bss_6F59C[];
-extern void fn_1_DCE60(void *);
+extern void bg_for_init_camera(void *);
 extern u32 fn_1_435C(u32 value);
 extern s32 fn_1_3F8C(char *name, void *func, void *arg, u32 priority);
 extern void FixCameraExec(void);
-extern void fn_1_550A8(void);
-extern void fn_1_550E0(void);
-extern void fn_1_54E00(void *value);
+extern void frustum_save(void);
+extern void frustum_restore(void);
+extern void frustum_set(void *value);
 extern void fn_800793D4(Obj_1_bss_F68_Target *, u32, u32);
 extern void fn_1_DF74(void);
 extern void fn_1_DA6C(LiveCamera *);
 extern void fn_1_DE14(LiveCamera *);
 extern void fn_1_E174(void);
 extern void fn_1_F3D0(LiveCamera *);
-extern void fn_1_8D08(void *, f32);
+extern void camera_reset_view(void *, f32);
 extern void fn_1_8A0C(s16 index);
 extern s16 fn_1_6B48(s32 value);
 extern u32 fn_1_6D2C(u32);
@@ -337,7 +337,7 @@ s8 fn_1_5370(s8 arg0, s32 arg1) {
 
     for (i = 0, item = state->unk_4; i < num;
          i++, item = (Item *)((u8 *)item + 0x1FC)) {
-        f = fn_1_A6FE8();
+        f = get_aspect_ratio();
         kind = (u8)(state->unk_0->unk_48);
         if ((s8)kind == 1 || (i == 0 && (s8)kind == 3) ||
             (i == 1 && (s8)kind == 4) || (i == 2 && (s8)kind == 5)) {
@@ -349,14 +349,14 @@ s8 fn_1_5370(s8 arg0, s32 arg1) {
         if ((s8)kind == 0) {
             item->unk_2 = arg1;
         }
-        fn_1_8D08(item, f);
+        camera_reset_view(item, f);
         fn_1_435C(state->unk_0->unk_50);
         state->unk_0->list0[state->unk_0->num0++] =
             fn_1_3F8C("GameCameraExec", GameCameraExec, item, 0x14);
     }
 
     if (flag) {
-        f = fn_1_A6FE8();
+        f = get_aspect_ratio();
         if (arg0 == 4) {
             fn_1_EBE4(state->unk_8, -1, 1, f);
         } else {
@@ -433,7 +433,7 @@ void fn_1_56B8(void) {
 
     entry = game_camera_entries;
     for (i = 0; i < count; i++, entry++) {
-        scale = fn_1_A6FE8();
+        scale = get_aspect_ratio();
         mode = lbl_1_bss_F68->unk_48;
         if ((s8)mode == 1 || (i == 0 && (s8)mode == 3) ||
             (i == 1 && (s8)mode == 4) ||
@@ -443,7 +443,7 @@ void fn_1_56B8(void) {
         if ((s8)mode == 2) {
             scale *= 0.5;
         }
-        fn_1_8D08(entry, scale);
+        camera_reset_view(entry, scale);
         fn_1_8A0C(i);
     }
 
@@ -452,7 +452,7 @@ void fn_1_56B8(void) {
         fn_1_56B8_Camera *live;
         fn_1_56B8_Camera *s = &saved;
 
-        scale = fn_1_A6FE8();
+        scale = get_aspect_ratio();
         live = (fn_1_56B8_Camera *)live_camera;
         saved = *live;
         fn_1_EBE4(live, 0, 0, scale);
@@ -500,11 +500,11 @@ u32 fn_1_5910(void) {
 
 struct Sig_fn_1_549F4_Sig_fn_8006F1F0_fn_8006F1F0_Arg0 { f32 unk_0; f32 unk_4; f32 unk_8; };
 struct Sig_fn_1_549F4_fn_1_549F4_Arg1 { u32 unk_0; u16 unk_4; };
-extern void fn_1_549F4(struct Sig_fn_1_549F4_Sig_fn_8006F1F0_fn_8006F1F0_Arg0 *, struct Sig_fn_1_549F4_fn_1_549F4_Arg1 *, f32, f32, f32, f32);
+extern void frustum_set_camera(struct Sig_fn_1_549F4_Sig_fn_8006F1F0_fn_8006F1F0_Arg0 *, struct Sig_fn_1_549F4_fn_1_549F4_Arg1 *, f32, f32, f32, f32);
 extern void fn_8006F4E0(s16 *);
-extern u32 fn_1_A7024(f32, f32, f32, f32);
+extern u32 set_perspective(f32, f32, f32, f32);
 extern s32 fn_1_A5DC4(void);
-extern void fn_1_54E00(void *);
+extern void frustum_set(void *);
 extern s32 fn_80007CDC(f32 *);
 extern s32 fn_80007D58(f32 *);
 
@@ -567,8 +567,8 @@ void fn_1_5948(u32 arg0) {
                 f32 unk_1C;
             } Fn15948State;
             Fn15948State *state = (Fn15948State *)v4;
-            fn_1_549F4((void *)&state->unk_4, &loc_10, state->unk_1C, (v6 = fn_1_A6FE8()), 0.0f, 0.0f);
-            fn_1_A7024(state->unk_1C, (v7 = fn_1_A6FE8()), 0.1f, 90000.0f);
+            frustum_set_camera((void *)&state->unk_4, &loc_10, state->unk_1C, (v6 = get_aspect_ratio()), 0.0f, 0.0f);
+            set_perspective(state->unk_1C, (v7 = get_aspect_ratio()), 0.1f, 90000.0f);
         }
         return;
     }
@@ -775,11 +775,11 @@ void fn_1_5948(u32 arg0) {
         v42[2] = 0.0f;
         lbl_8006D784(v41);
         v38 = 55.0f;
-        v40 = fn_1_A6FE8();
+        v40 = get_aspect_ratio();
     }
     lbl_8006DD14(v39, lbl_801A66CC->unk_0);
     lbl_8006DD14(v41, lbl_801A6D00->mtxB);
-    fn_1_54E00(v43);
+    frustum_set(v43);
     v47 = 0.1f;
     if (v38 < 5.0f) v47 *= 100.0;
     else if (v38 < 15.0f) v47 *= 50.0;
@@ -791,7 +791,7 @@ void fn_1_5948(u32 arg0) {
         case 2: v38 *= 0.75f; break;
         }
     }
-    fn_1_A7024(v38, v40, v47, 90000.0f);
+    set_perspective(v38, v40, v47, 90000.0f);
     fn_1_727C();
 }
 
@@ -992,7 +992,7 @@ s32 fn_1_66B8(void *arg0, f32 arg1) {
 		psvec_set(&v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3],
 				 mathutilData->mtxA[0][3]);
 	}
-	fn_1_550A8();
+	frustum_save();
 	lbl_8006DAEC();
 	for (i = 0, off = 0; i < ((fn_1_66B8_Obj *)g->unk_0)->unk_49; i++) {
 		if ((i == 0 && ((s8)((fn_1_66B8_Obj *)g->unk_0)->unk_48 == 9
@@ -1007,16 +1007,16 @@ s32 fn_1_66B8(void *arg0, f32 arg1) {
 			sel = g->unk_4 + off + 0xDC;
 			a = g->unk_4 + off + 0x15C;
 		}
-		fn_1_54E00(a);
+		frustum_set(a);
 		lbl_8006DBAC(sel);
-		if (fn_1_54E34(arg0, arg1) != 0) {
+		if (test_sphere_in_frustum(arg0, arg1) != 0) {
 			ret = 1;
 			break;
 		}
 		off += 0x1FC;
 	}
 	lbl_8006DB30();
-	fn_1_550E0();
+	frustum_restore();
 	return ret;
 }
 
@@ -2288,7 +2288,7 @@ typedef struct {
 
 
 
-extern void fn_1_DCE60(void *);
+extern void bg_for_init_camera(void *);
 extern void FixCameraExec(void);
 
 void fn_1_857C(s8 arg0) {
@@ -2297,8 +2297,8 @@ void fn_1_857C(s8 arg0) {
 
     (*(fn_1_857C_Fn847C_CameraState * *)&lbl_1_bss_F68)->unk_48 = 0xb;
     lbl_1_data_3310 = &lbl_1_bss_7ADE8;
-    fn_1_A6FE8();
-    fn_1_DCE60(lbl_1_data_3310);
+    get_aspect_ratio();
+    bg_for_init_camera(lbl_1_data_3310);
     fn_1_435C((*(fn_1_857C_Fn847C_CameraState * *)&lbl_1_bss_F68)->unk_50);
     result = fn_1_3F8C("FixCameraExec", FixCameraExec, lbl_1_data_3310, 0x14);
     {
@@ -2490,7 +2490,7 @@ void fn_1_8A0C(s16 index) {
 
 // Initialize camera state before passing the shared camera object onward.
 void camera_init(void) {
-    fn_1_8D08(game_camera_entries, fn_1_A6FE8());
+    camera_reset_view(game_camera_entries, get_aspect_ratio());
 }
 
 // Return the shared camera object used by the camera system.

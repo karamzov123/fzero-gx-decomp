@@ -15,7 +15,7 @@ typedef struct Vec {
     f32 z;
 } Vec;
 
-/* 2D debug drawing state: drawing is on, and the projection saved by fn_1_A9868 */
+/* 2D debug drawing state: drawing is on, and the projection saved by debug_draw_begin */
 typedef struct DebugDraw {
     s32 active;
     f32 proj_0;
@@ -27,8 +27,8 @@ typedef struct DebugDraw {
 } DebugDraw;
 
 #include "mathutil_data.h"
-extern void fn_1_A714C(f32 *a, f32 *b, f32 *c, f32 *d);
-extern void fn_1_A7024(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
+extern void get_perspective(f32 *a, f32 *b, f32 *c, f32 *d);
+extern void set_perspective(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
 extern void fn_800737E4(Mtx44 m, s32 type);
 extern void C_MTXOrtho(Mtx44 m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 f);
 extern void GXSetCurrentMtx(u32 value);
@@ -36,15 +36,15 @@ extern void fn_8006F1F0(Vec *pos, Vec *up, Vec *at);
 extern void fn_8007264C(u32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4);
 extern void fn_800746A8(u8 value, s32 arg);
 extern void fn_80074718(u8 value, s32 arg);
-void fn_1_A9FFC(s16 x, s16 y, s16 w, s16 h, GXColor color);
+void debug_draw_rect_fill(s16 x, s16 y, s16 w, s16 h, GXColor color);
 
 DebugDraw lbl_1_bss_71690;
 
-void fn_1_A9868(void) {
+void debug_draw_begin(void) {
     Mtx44 proj;
     DebugDraw *dd = (DebugDraw *)&lbl_1_bss_71690;
 
-    fn_1_A714C(&dd->proj_0, &dd->proj_1, &dd->proj_2, &dd->proj_3);
+    get_perspective(&dd->proj_0, &dd->proj_1, &dd->proj_2, &dd->proj_3);
     fn_8007245C(2560);
     fn_800720B0(0);
     fn_800747D0(4, 0, 1, 1, 0, 2, 1);
@@ -78,7 +78,7 @@ void fn_1_A9868(void) {
 /* Draws one line (GXBegin 0xA8, two vertices) from (x0, y0) to (x1, y1), each coordinate offset by 0.5. */
 /* Draws one line (GXBegin 0xA8, two vertices) from (x0, y0) to (x1, y1), each coordinate offset by 0.5,
  * while lbl_1_bss_71690.unk_0 is set. */
-void fn_1_A9A28(s16 x0, s16 y0, s16 x1, s16 y1, GXColor color) {
+void debug_draw_line(s16 x0, s16 y0, s16 x1, s16 y1, GXColor color) {
     if (lbl_1_bss_71690.active != 0) {
         GXBegin(0xA8, 0, 2);
         GXPosition3f32(0.5f + x0, 0.5f + y0, 0.0f);
@@ -88,29 +88,29 @@ void fn_1_A9A28(s16 x0, s16 y0, s16 x1, s16 y1, GXColor color) {
     }
 }
 
-/* Outlines the w by h rectangle at (x, y) with four lines, filling it first through fn_1_A9FFC when either side
+/* Outlines the w by h rectangle at (x, y) with four lines, filling it first through debug_draw_rect_fill when either side
  * is 2 or less. */
-/* Outlines the w by h rectangle at (x, y) with four lines, filling it first through fn_1_A9FFC when either side
+/* Outlines the w by h rectangle at (x, y) with four lines, filling it first through debug_draw_rect_fill when either side
  * is 2 or less, while lbl_1_bss_71690.unk_0 is set. */
-/* fn_1_A9A28's body (one line, GXBegin 0xA8): retail inlines the calls here four times */
-void fn_1_A9B70(s16 x, s16 y, s16 w, s16 h, GXColor color) {
+/* debug_draw_line's body (one line, GXBegin 0xA8): retail inlines the calls here four times */
+void debug_draw_rect_outline(s16 x, s16 y, s16 w, s16 h, GXColor color) {
     if (lbl_1_bss_71690.active == 0 || w == 0 || h == 0) {
         return;
     }
     if (w <= 2 || h <= 2) {
-        fn_1_A9FFC(x, y, w, h, color);
+        debug_draw_rect_fill(x, y, w, h, color);
     }
-    fn_1_A9A28(x, y, x + w - 1, y, color);
-    fn_1_A9A28(x + w - 1, y, x + w - 1, y + h - 1, color);
-    fn_1_A9A28(x, y + 1, x, y + h, color);
-    fn_1_A9A28(x + 1, y + h - 1, x + w, y + h - 1, color);
+    debug_draw_line(x, y, x + w - 1, y, color);
+    debug_draw_line(x + w - 1, y, x + w - 1, y + h - 1, color);
+    debug_draw_line(x, y + 1, x, y + h, color);
+    debug_draw_line(x + 1, y + h - 1, x + w, y + h - 1, color);
 }
 
 /* Fills the w by h rectangle at (x, y) with one color (GXBegin 0x80, four vertices), each coordinate offset
  * by 0.5. */
 /* Fills the w by h rectangle at (x, y) with one color (GXBegin 0x80, four vertices), each coordinate offset
  * by 0.5, while lbl_1_bss_71690.unk_0 is set. */
-void fn_1_A9FFC(s16 x, s16 y, s16 w, s16 h, GXColor color) {
+void debug_draw_rect_fill(s16 x, s16 y, s16 w, s16 h, GXColor color) {
     if (lbl_1_bss_71690.active != 0) {
         GXBegin(0x80, 0, 4);
         GXPosition3f32(0.5f + x, 0.5f + y, 0.0f);
@@ -128,7 +128,7 @@ void fn_1_A9FFC(s16 x, s16 y, s16 w, s16 h, GXColor color) {
  * (x, y)), each coordinate offset by 0.5. */
 /* Fills the w by h rectangle at (x, y) with one color per corner (GXBegin 0x80, four vertices, clockwise from
  * (x, y)), each coordinate offset by 0.5, while lbl_1_bss_71690.unk_0 is set. */
-void fn_1_AA188(s16 x, s16 y, s16 w, s16 h, GXColor c0, GXColor c1, GXColor c2, GXColor c3) {
+void debug_draw_rect_grad(s16 x, s16 y, s16 w, s16 h, GXColor c0, GXColor c1, GXColor c2, GXColor c3) {
     if (lbl_1_bss_71690.active != 0) {
         GXBegin(0x80, 0, 4);
         GXPosition3f32(0.5f + x, 0.5f + y, 0.0f);
@@ -143,7 +143,7 @@ void fn_1_AA188(s16 x, s16 y, s16 w, s16 h, GXColor c0, GXColor c1, GXColor c2, 
 }
 
 /* Draws n points (GXBegin 0x98) from the x and y arrays, one RGBA color per point. */
-void fn_1_AA350(s16 *x, s16 *y, u8 *color, u32 n) {
+void debug_draw_points(s16 *x, s16 *y, u8 *color, u32 n) {
     u32 i;
     if (lbl_1_bss_71690.active != 0) {
         GXBegin(0x98, 0, (u16)n);
@@ -156,10 +156,10 @@ void fn_1_AA350(s16 *x, s16 *y, u8 *color, u32 n) {
 }
 
 // Initialize the shared rendering state and submit the associated configuration.
-void fn_1_AA538(void) {
+void debug_draw_end(void) {
     DebugDraw *dd = (DebugDraw *)&lbl_1_bss_71690;
 
-    fn_1_A7024(dd->proj_0, dd->proj_1, dd->proj_2, dd->proj_3);
+    set_perspective(dd->proj_0, dd->proj_1, dd->proj_2, dd->proj_3);
     fn_80074918(1, 3, 1);
     dd->active = 1;
 }

@@ -81,8 +81,8 @@ extern void LSC_SetStmHndl(LSC *loader, ADXStream *stream);                     
 extern void LSC_Destroy(LSC *loader);                                        /* LSC_Destroy */
 extern LSC *LSC_Create(SJ *sj);                                             /* LSC_Create */
 extern void SFD_SetAdxtPara(SfdAdxtParameters *parameters);                      /* SFD_SetAdxtPara */
-extern void fn_12_23E0C(const void *data, int size, SfdHeaderInf *inf);      /* SFD_GetHdrInf */
-extern int fn_12_249BC(SfdHandle *sfd, void (*callback)(MwsPlayer *player, int error), MwsPlayer *player); /* SFD_SetErrFn */
+extern void SFD_GetHdrInf(const void *data, int size, SfdHeaderInf *inf);      /* SFD_GetHdrInf */
+extern int sflib_SetErrorCallback(SfdHandle *sfd, void (*callback)(MwsPlayer *player, int error), MwsPlayer *player); /* SFD_SetErrFn */
 extern int fn_12_2A434(SfdHandle *sfd, void *buffer, int count, int element_size); /* SFD_SetPicUsrBuf */
 extern int fn_12_2A5C8(SfdHandle *sfd, int condition, int value);            /* SFD_SetMpvCond */
 extern void fn_12_2A6FC(SfdMpvParameters *parameters, void **reference_buffers, void **frame_buffers); /* SFD_SetMpvParaTbl */
@@ -218,7 +218,7 @@ static inline int mwsfcre_CnvBufFmt(int format) {
 
 /* Adds up the sizes that mwsfcre_CreateSfd allocates for these parameters. MWCC folds the constants of a sum only
  * within one type, so the int, long and u32 terms keep retail's three constants (0x20, 0x840, 0x4800). */
-int fn_12_38704(MwsCreateParams *params) {
+int mwsfcre_CalcSfdWork(MwsCreateParams *params) {
     int frame_count;
     long work_sjb;
     int work_sib;
@@ -291,7 +291,7 @@ int mwPlyCalcWorkCprmSfd(MwsCreateParams *params) {
         MWSFSVM_Error("E1122613 mwPlyCalcWorkCprmSfd: cprm is NULL.");
         return 0;
     }
-    size = fn_12_38704(params);
+    size = mwsfcre_CalcSfdWork(params);
     return size + mwsfcre_CalcCompoWork(params);
 }
 
@@ -539,7 +539,7 @@ SfdHandle *mwsfcre_CreateSfd(MwsPlayer *player, MwsCreateParams *params) {
         MWSFSVM_Error("E20010703C mwPlyCreateSofdec: create error");
         return 0;
     }
-    if (fn_12_249BC(sfd, MWSFLIB_SfdErrFunc, player) != 0) {
+    if (sflib_SetErrorCallback(sfd, MWSFLIB_SfdErrFunc, player) != 0) {
         MWSFLIB_SetErrCode(-0x12F);
         MWSFSVM_Error("E20010703D mwPlyCreateSofdec: set errcb");
         return 0;
@@ -596,7 +596,7 @@ int MWSFCRE_ResetSfdHn(MwsPlayer *player) {
         MWSFSVM_Error("E0203261: MWSFCRE_ResetSfdHn: SFD_Stop() failed.");
         return -1;
     }
-    if (fn_12_249BC(sfd, MWSFLIB_SfdErrFunc, player) != 0) {
+    if (sflib_SetErrorCallback(sfd, MWSFLIB_SfdErrFunc, player) != 0) {
         MWSFLIB_SetErrCode(-0x12F);
         MWSFSVM_Error("E0203262: MWSFCRE_ResetSfdHn: SFD_SetErrFn() failed.");
         return -1;
@@ -894,7 +894,7 @@ void mwPlyGetHdrInf(const void *data, int size, MwsHeaderInf *output) {
         return;
     }
     memset(&inf, 0, sizeof(inf));
-    fn_12_23E0C(data, size, &header);
+    SFD_GetHdrInf(data, size, &header);
     if (header.is_sofdec == 0 || header.is_valid == 0) {
         *output = inf;
         output->is_playable = 0;
@@ -920,7 +920,7 @@ void mwPlyGetHdrInf(const void *data, int size, MwsHeaderInf *output) {
     inf.field_10 = header.frame_rate;
     inf.field_14 = header.sample_rate;
     inf.field_18 = header.channel_count;
-    fn_12_336CC(data, size, &inf);
+    UTY_GetHeaderInfo(data, size, &inf);
     if (inf.file_type == 0) {
         playable = 0;
     } else if (inf.width * inf.height > 0x65400) {

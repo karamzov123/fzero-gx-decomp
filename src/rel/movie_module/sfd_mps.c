@@ -87,8 +87,8 @@ int lbl_12_bss_7E88;          /* copy_sj_error */
 int SFD_SetElementOutSj(SfdHandle *handle, int element_id, SJ *stream, SfmpsElementFn callback, void *argument) {
     SfmpsWork *work;
 
-    if (fn_12_24990(handle) != 0) {
-        return fn_12_24A88(0, 0xFF000171);
+    if (sflib_CheckHandle(handle) != 0) {
+        return sflib_RecordError(0, 0xFF000171);
     }
     if (element_id < 0xBC || element_id > 0xFF) {
         return 0;
@@ -105,7 +105,7 @@ int SFMPS_Init(SfdHandle *handle) {
     s32 size = sizeof(SfmpsWork); /* A long, not an int: retail keeps the test of this constant. */
 
     if (size > (int)sizeof(handle->mps_work)) {
-        result = fn_12_24A88(0, 0xFF000D0C);
+        result = sflib_RecordError(0, 0xFF000D0C);
     } else {
         result = 0;
     }
@@ -113,15 +113,15 @@ int SFMPS_Init(SfdHandle *handle) {
         for (;;) {
         }
     }
-    if (fn_12_6ECC(32, &lbl_12_bss_7E8C) != 0) {
-        return fn_12_24A88(0, 0xFF000D01);
+    if (mps_init(32, &lbl_12_bss_7E8C) != 0) {
+        return sflib_RecordError(0, 0xFF000D01);
     }
     lbl_12_bss_7E88 = 0;
     return 0;
 }
 
 int SFMPS_Finish(SfdHandle *handle) {
-    fn_12_6DE8();
+    mps_shutdown();
     return 0;
 }
 
@@ -244,7 +244,7 @@ static inline void sfmps_SaveSystemHeader(MpsHandle *decoder, SfdSeeSystem *seek
     u8 *destination;
     int copy_size;
 
-    fn_12_68D4(decoder, &system);
+    MPS_GetValuesAt20(decoder, &system);
     copy_size = 0xB0;
     if (size < copy_size) {
         copy_size = size;
@@ -316,8 +316,8 @@ int sfmps_DecodeOneUnit(SfdHandle *handle, const u8 *data, int size, int *consum
     if (sfmps_IsDecodable(handle, data, size, readable) == 0) {
         return 0;
     }
-    if (fn_12_654C(decoder, data, size, &decoded, &header_flags) != 0) {
-        result = fn_12_24A88(handle, 0xFF000D03);
+    if (mps_decode_stream(decoder, data, size, &decoded, &header_flags) != 0) {
+        result = sflib_RecordError(handle, 0xFF000D03);
     }
     if ((header_flags & MPS_DELIM_SYSHD) != 0) {
         system = sfmps_GetSeekSystem(handle);
@@ -334,7 +334,7 @@ int sfmps_DecodeOneUnit(SfdHandle *handle, const u8 *data, int size, int *consum
         sfmps_SearchDelim(handle, data, size, &skip);
         *consumed = skip;
     } else if ((header_flags & MPS_DELIM_PKET) == 0) {
-        result = fn_12_24A88(handle, 0xFF000D05);
+        result = sflib_RecordError(handle, 0xFF000D05);
     } else {
         data += decoded;
         size -= decoded;
@@ -399,8 +399,8 @@ int sfmps_CopyPketData(SfdHandle *handle, const u8 *data, int available, int *co
     *consumed = 0;
     *copied = 0;
     work = SFMPS_WORK(handle);
-    if (fn_12_683C(work->decoder, &header) != 0) {
-        result = fn_12_24A88(handle, 0xFF000D06);
+    if (MPS_GetValuesAtA0(work->decoder, &header) != 0) {
+        result = sflib_RecordError(handle, 0xFF000D06);
     }
     payload_length = header.payload_length;
     stream_id = header.stream_id;
@@ -408,7 +408,7 @@ int sfmps_CopyPketData(SfdHandle *handle, const u8 *data, int available, int *co
     stream_index = header.stream_index;
     pts = header.pts;
     if (payload_length < 0) {
-        return fn_12_24A88(handle, 0xFF000D0E);
+        return sflib_RecordError(handle, 0xFF000D0E);
     }
     if (payload_length == 0) {
         *consumed = 0;
@@ -536,7 +536,7 @@ static inline void sfmps_UpdateBounds(SfdHandle *handle) {
     MpsSystemHeader header;
 
     for (i = 0; i < 3; i++) {
-        fn_12_696C(decoder, &header, i);
+        MPS_GetValuesAt40Indexed(decoder, &header, i);
         max_audio = (max_audio > header.audio_bound) ? max_audio : header.audio_bound;
         max_video = (max_video > header.video_bound) ? max_video : header.video_bound;
     }
@@ -737,11 +737,11 @@ static inline void sfmps_GetHeaders(SfdHandle *handle) {
 
     work = SFMPS_WORK(handle);
     decoder = work->decoder;
-    fn_12_6A18(decoder, &pack);
+    MPS_GetValuesAt14(decoder, &pack);
     if (pack.mux_rate != -1 && pack.mux_rate > 0) {
         handle->playback_settings.values_18[0] = pack.mux_rate;
     }
-    fn_12_696C(decoder, &system, 1);
+    MPS_GetValuesAt40Indexed(decoder, &system, 1);
     if (system.fixed_flag != -1) {
         handle->playback_settings.values_18[1] = system.fixed_flag;
     }
@@ -860,25 +860,25 @@ int SFMPS_Create(SfdHandle *handle) {
 
     handle->transports[1].context = work;
     sfmps_InitWork(work);
-    decoder = fn_12_6B28();
+    decoder = mps_alloc_handle();
     if (decoder == 0) {
-        return fn_12_24A88(handle, 0xFF000D08);
+        return sflib_RecordError(handle, 0xFF000D08);
     }
-    if (fn_12_6CA8(decoder, sfmps_ErrFn, handle) != 0) {
-        fn_12_6A90(decoder);
-        return fn_12_24A88(handle, 0xFF000D09);
+    if (mps_set_error_callback(decoder, sfmps_ErrFn, handle) != 0) {
+        mps_free_handle(decoder);
+        return sflib_RecordError(handle, 0xFF000D09);
     }
     work->decoder = decoder;
     return 0;
 }
 
 void sfmps_ErrFn(void *object, int error) {
-    fn_12_24A88(object, error);
+    sflib_RecordError(object, error);
 }
 
 int SFMPS_Destroy(SfdHandle *handle) {
-    if (fn_12_6A90(SFMPS_WORK(handle)->decoder) != 0) {
-        return fn_12_24A88(handle, 0xFF000D0A);
+    if (mps_free_handle(SFMPS_WORK(handle)->decoder) != 0) {
+        return sflib_RecordError(handle, 0xFF000D0A);
     }
     return 0;
 }
@@ -900,19 +900,19 @@ int SFMPS_Pause(SfdHandle *handle, int state) {
 }
 
 int SFMPS_GetWrite(SfdHandle *handle, void *transfer) {
-    return fn_12_24A88(handle, 0xFF000D0B);
+    return sflib_RecordError(handle, 0xFF000D0B);
 }
 
 int SFMPS_AddWrite(SfdHandle *handle, int parameter, int value) {
-    return fn_12_24A88(handle, 0xFF000D0B);
+    return sflib_RecordError(handle, 0xFF000D0B);
 }
 
 int SFMPS_GetRead(SfdHandle *handle, void *transfer) {
-    return fn_12_24A88(handle, 0xFF000D0B);
+    return sflib_RecordError(handle, 0xFF000D0B);
 }
 
 int SFMPS_AddRead(SfdHandle *handle, int parameter, int value) {
-    return fn_12_24A88(handle, 0xFF000D0B);
+    return sflib_RecordError(handle, 0xFF000D0B);
 }
 
 static inline int sfmps_DecodeSystemHeaders(SfdHandle *handle, SfmpsWork *work, SfdSeeSystem *system) {
@@ -923,10 +923,10 @@ static inline int sfmps_DecodeSystemHeaders(SfdHandle *handle, SfmpsWork *work, 
     int header_flags;
     int consumed;
 
-    first = fn_12_654C(decoder, headers->data[0], headers->length[0], &consumed, &header_flags);
-    second = fn_12_654C(decoder, headers->data[1], headers->length[1], &consumed, &header_flags);
+    first = mps_decode_stream(decoder, headers->data[0], headers->length[0], &consumed, &header_flags);
+    second = mps_decode_stream(decoder, headers->data[1], headers->length[1], &consumed, &header_flags);
     if (first != 0 || second != 0) {
-        return fn_12_24A88(handle, 0xFF000D0D);
+        return sflib_RecordError(handle, 0xFF000D0D);
     }
     return 0;
 }

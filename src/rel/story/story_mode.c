@@ -141,14 +141,14 @@ extern void fn_1_52088(void);
 extern void fn_1_520CC(void);
 extern u16 fn_1_486C4(u32);
 extern void fn_1_4E724(FontDrawPacket *);
-extern void fn_1_A71CC(void);
+extern void save_perspective(void);
 extern s8 fn_1_A5DC4(void);
-extern void fn_1_A7024(f32, f32, f32, f32);
+extern void set_perspective(f32, f32, f32, f32);
 extern void fn_1_56000(u8, u8, u8);
 extern void fn_1_56018(s32);
 extern void fn_1_560F0(s32, void *);
 extern void fn_1_55FF0(f32);
-extern void fn_1_A722C(void);
+extern void restore_perspective(void);
 extern void fn_1_49514(GXColor *);
 extern void fn_1_4CF3C(f32, const char *, ...);
 extern void fn_1_50A90(FontDrawPacket *, u32, u32, u32, u32);
@@ -162,8 +162,8 @@ extern void fn_1_12F30C(u32, u8 *);
 extern u32 fn_1_12F10C(u32);
 extern char *fn_1_12D254(s16, u32);
 extern void fn_1_3CF0(u32, s32);
-extern void fn_1_3CC4(void);
-extern void fn_1_3C78(void);
+extern void timer_set_flag_da6(void);
+extern void timer_clear_flag_da4(void);
 extern void fn_1_41A8(void);
 extern void fn_1_407C(void);
 extern u32 fn_1_426C(u32);
@@ -193,10 +193,10 @@ extern void fn_1_46BA0(u32, s32);
 extern void fn_1_46BFC(void);
 extern void fn_1_4706C(void);
 extern void fn_1_47E54(u32);
-extern s32 fn_1_13018(void);
-extern void fn_1_7BA48(void);
+extern s32 som_is_thread_running(void);
+extern void light_init_buf(void);
 extern void LightMain(void);
-extern u32 fn_1_7BA08(s32, s32, s32);
+extern u32 light_calc_buf_size(s32, s32, s32);
 extern void fn_1_7FD7C(void *);
 extern s32 fn_1_8623C(void);
 extern void fn_1_9A770(void);
@@ -210,7 +210,7 @@ extern u8 fn_1_B7C00(void);
 extern u32 fn_1_C6F8C(u32);
 extern void fn_1_C7224(void);
 extern s32 camera_get_state(void);
-extern void fn_1_D3214(void);
+extern void reset_exec(void);
 extern void fn_1_F1B78(s32);
 extern s32 fn_1_F7EDC(s16);
 extern s32 fn_1_F7BE4(s16);
@@ -220,11 +220,11 @@ extern s32 fn_1_F9CA0(u8, u8);
 extern void fn_1_F9CD0(u8, u8);
 extern s32 fn_1_F9E80(u8, u8);
 extern void fn_1_F9EB0(u8, u8);
-extern void fn_1_12B4(void);
-extern void fn_1_12FC(void);
-extern void fn_1_1300(void);
+extern void mode_submode_error_init(void);
+extern void mode_submode_noop_main(void);
+extern void mode_submode_noop_exit(void);
 
-void fn_7_4108(StoryContext *context, StoryTrigger *triggers, GameTask *task);
+void Scenario_Init(StoryContext *context, StoryTrigger *triggers, GameTask *task);
 void Scenario_Main(StoryContext *context);
 void Scenario_Disp(void);
 void fn_7_244(void);
@@ -4509,8 +4509,8 @@ void _prolog(void) {
         lbl_1_data_414 = lbl_1_bss_7F0C0.story[0].chapters;
         lbl_1_bss_96A = 0x86;
     }
-    lbl_7_bss_0 = (u32)fn_1_45D0(__OSCurrHeap, fn_1_7BA08(0x20, 0x20, 0x40), "story_mode.c", VERSION_SELECT(390, 390, 370));
-    fn_1_7BA48();
+    lbl_7_bss_0 = (u32)fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "story_mode.c", VERSION_SELECT(390, 390, 370));
+    light_init_buf();
     fn_1_3F8C("LightMain", LightMain, (void *)lbl_7_bss_0, 2);
     lbl_1_bss_7167C = fn_7_244;
     lbl_1_bss_71680 = fn_7_25C;
@@ -4536,7 +4536,7 @@ void fn_7_25C(void) {
     if (lbl_7_bss_8 > 0) {
         lbl_7_bss_8--;
     }
-    fn_1_3CC4();
+    timer_set_flag_da6();
     fn_1_435C(lbl_7_bss_1C);
     if ((s8)camera_get_state() == -1) {
         fn_1_407C();
@@ -4552,7 +4552,7 @@ void fn_7_25C(void) {
 
 /* fzgx:begin _epilog */
 void _epilog(void) {
-    fn_1_3C78();
+    timer_clear_flag_da4();
     fn_1_A8F78();
     fn_1_46B4(__OSCurrHeap, (void *)lbl_7_bss_0, "story_mode.c", VERSION_SELECT(478, 478, 458));
     fn_1_435C(lbl_7_bss_18);
@@ -4565,7 +4565,7 @@ void _epilog(void) {
 
 /* fzgx:begin fn_7_388 */
 StoryModeEntry lbl_7_data_13A58[19] = {
-    {"SMD_STORY_TOP", fn_1_12B4, fn_1_12FC, fn_1_1300},
+    {"SMD_STORY_TOP", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit},
     {"SMD_STORY_START", fn_7_3E4, fn_7_50C, fn_7_51C},
     {"SMD_STORY_SEL_SCN", fn_7_520, fn_7_72C, fn_7_D20},
     {"SMD_STORY_OPENING", fn_7_E50, fn_7_E84, fn_7_FB0},
@@ -4574,16 +4574,16 @@ StoryModeEntry lbl_7_data_13A58[19] = {
     {"SMD_STORY_RACE_START", fn_7_1400, fn_7_1538, fn_7_153C},
     {"SMD_STORY_RACE", fn_7_1540, fn_7_1544, fn_7_15B8},
     {"SMD_STORY_RACE_RESULT", fn_7_15BC, fn_7_16FC, fn_7_170C},
-    {"SMD_STORY_RACE_FALLOUT", fn_1_12B4, fn_1_12FC, fn_1_1300},
-    {"SMD_STORY_RACE_BROKEN", fn_1_12B4, fn_1_12FC, fn_1_1300},
+    {"SMD_STORY_RACE_FALLOUT", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit},
+    {"SMD_STORY_RACE_BROKEN", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit},
     {"SMD_STORY_NEXT", fn_7_1710, fn_7_1BA8, fn_7_1C0C},
-    {"SMD_STORY_FAIL", fn_1_12B4, fn_1_12FC, fn_1_1300},
+    {"SMD_STORY_FAIL", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit},
     {"SMD_STORY_MOVIE", fn_7_1C30, fn_7_1DB4, fn_7_1DB8},
     {"SMD_STORY_ENDING", fn_7_1DBC, fn_7_20DC, fn_7_20E0},
     {"SMD_STORY_AFT_ENDING", fn_7_20E4, fn_7_20F4, fn_7_20F8},
     {"SMD_STORY_GAMEOVER", fn_7_20FC, fn_7_2100, fn_7_2110},
-    {"SMD_STORY_DMY1", fn_1_12B4, fn_1_12FC, fn_1_1300},
-    {"SMD_STORY_BOTTOM", fn_1_12B4, fn_1_12FC, fn_1_1300},
+    {"SMD_STORY_DMY1", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit},
+    {"SMD_STORY_BOTTOM", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit},
 };
 
 void fn_7_388(void) {
@@ -5077,7 +5077,7 @@ void fn_7_1400(void) {
     fn_1_3EFF0(fn_7_2114, 1);
     lbl_7_bss_24 = 0;
     lbl_7_bss_48.unk_248 = lbl_7_bss_10->difficulty;
-    fn_7_4108(&lbl_7_bss_48, lbl_7_bss_14->triggers[0], NULL);
+    Scenario_Init(&lbl_7_bss_48, lbl_7_bss_14->triggers[0], NULL);
     Scenario_Main(&lbl_7_bss_48);
     lbl_1_bss_96A = 140;
 }
@@ -5440,7 +5440,7 @@ void fn_7_2114(GameTask *task) {
 /* fzgx:begin fn_7_2170 */
 s32 fn_7_2170(GameTask *task) {
     if (lbl_7_bss_14->triggers[1] != NULL) {
-        fn_7_4108(&lbl_7_bss_48, lbl_7_bss_14->triggers[1], task);
+        Scenario_Init(&lbl_7_bss_48, lbl_7_bss_14->triggers[1], task);
         Scenario_Main(&lbl_7_bss_48);
     }
     return 0;
@@ -5462,10 +5462,10 @@ s32 fn_7_21C8(GameTask *task) {
     task->flags |= 8;
     fn_7_3FCC();
     if (lbl_7_bss_14->triggers[2] != NULL) {
-        fn_7_4108(&lbl_7_bss_48, lbl_7_bss_14->triggers[2], task);
+        Scenario_Init(&lbl_7_bss_48, lbl_7_bss_14->triggers[2], task);
         Scenario_Main(&lbl_7_bss_48);
     }
-    fn_7_4108(&lbl_7_bss_48, lbl_7_bss_14->triggers[3], task);
+    Scenario_Init(&lbl_7_bss_48, lbl_7_bss_14->triggers[3], task);
     fn_1_435C(lbl_7_bss_18);
     lbl_7_data_12E68 = fn_1_3F8C("Scenario_Main", Scenario_Main, &lbl_7_bss_48, 1);
     fn_1_435C(lbl_7_bss_1C);
@@ -5669,11 +5669,11 @@ void fn_7_2538(void) {
         fn_1_4E724(&pkt2);
     }
     fn_1_520CC();
-    fn_1_A71CC();
+    save_perspective();
     if (fn_1_A5DC4()) {
-        fn_1_A7024(55.0f, 1.7777778f, 0.1f, 90000.0f);
+        set_perspective(55.0f, 1.7777778f, 0.1f, 90000.0f);
     } else {
-        fn_1_A7024(55.0f, 1.3333334f, 0.1f, 90000.0f);
+        set_perspective(55.0f, 1.3333334f, 0.1f, 90000.0f);
     }
     fn_1_56000(0, 7, 0);
     {
@@ -5695,7 +5695,7 @@ void fn_7_2538(void) {
         fn_1_556B8(lbl_1_bss_38460[SCENE_MODELS_STORY]->entries[(s8)courses[chapter]].model);
         fn_1_56018(0);
         fn_1_56000(1, 3, 1);
-        fn_1_A722C();
+        restore_perspective();
     }
     fn_1_49410();
     fn_1_4965C(2);
@@ -6159,9 +6159,9 @@ void fn_7_3FCC(void) {
 
 /* fzgx:begin fn_7_4050 */
 void fn_7_4050(void) {
-    while (fn_1_467F4() || fn_1_13018()) {
+    while (fn_1_467F4() || som_is_thread_running()) {
         fn_1_451E4();
-        fn_1_D3214();
+        reset_exec();
         VIWaitForRetrace();
     }
 }

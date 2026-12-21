@@ -30,8 +30,8 @@ typedef struct {
 
 #endif
 extern f32 lbl_8006D188(s32);
-void fn_3_17100(void);
-void fn_3_177AC(GXColor color);
+void color_picker_handle_input(void);
+void color_picker_set_color(GXColor color);
 
 /* editor palette (own data block of the retail TU) */
 GXColor lbl_3_data_35C0[16] = {
@@ -49,7 +49,7 @@ Obj_3_bss_A2410 lbl_3_bss_A2410;
 #define STICK lbl_1_bss_BF0[EDITOR.unk_D]
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
-void fn_3_17098(void) {
+void color_picker_init(void) {
     lbl_3_bss_A2410.unk_8 = 0x40000000;
     lbl_3_bss_A2410.unk_C = 0;
     lbl_3_bss_A2410.cur = lbl_3_data_35C0[lbl_3_bss_A2410.unk_C];
@@ -60,11 +60,11 @@ void fn_3_17098(void) {
     lbl_3_bss_A2410.unk_20 = 0;
 }
 
-void fn_3_170E0(void) {
-    fn_3_17100();
+void color_picker_update(void) {
+    color_picker_handle_input();
 }
 
-void fn_3_17100(void) {
+void color_picker_handle_input(void) {
     s16 old;
     s16 step;
 
@@ -86,7 +86,7 @@ void fn_3_17100(void) {
                 sound_se_play(0xA9150600);
                 EDITOR.unk_C -= 4;
                 EDITOR.unk_1C = 0.0f;
-                fn_3_177AC(PALETTE[EDITOR.unk_C]);
+                color_picker_set_color(PALETTE[EDITOR.unk_C]);
             }
         }
         if (((PAD.repeat.analog >> 6) & 1)) {
@@ -97,7 +97,7 @@ void fn_3_17100(void) {
                 EDITOR.unk_C += 4;
                 EDITOR.unk_1C = 0.0f;
             }
-            fn_3_177AC(PALETTE[EDITOR.unk_C]);
+            color_picker_set_color(PALETTE[EDITOR.unk_C]);
         }
         if (((PAD.repeat.analog >> 4) & 1)) {
             if (EDITOR.unk_C % 4 != 0) {
@@ -107,7 +107,7 @@ void fn_3_17100(void) {
                 EDITOR.unk_1C = 0.0f;
                 EDITOR.unk_C--;
             }
-            fn_3_177AC(PALETTE[EDITOR.unk_C]);
+            color_picker_set_color(PALETTE[EDITOR.unk_C]);
         }
         if (((PAD.repeat.analog >> 5) & 1)) {
             if (EDITOR.unk_C % 4 != 3) {
@@ -117,7 +117,7 @@ void fn_3_17100(void) {
                 EDITOR.unk_1C = 0.0f;
                 EDITOR.unk_C++;
             }
-            fn_3_177AC(PALETTE[EDITOR.unk_C]);
+            color_picker_set_color(PALETTE[EDITOR.unk_C]);
         }
     } else {
         if (((PAD.repeat.analog >> 7) & 1)) {
@@ -127,7 +127,7 @@ void fn_3_17100(void) {
                 sound_se_play(0xA9150600);
                 EDITOR.unk_C--;
             }
-            fn_3_177AC((GXColor){EDITOR.unk_10[0], EDITOR.unk_10[1], EDITOR.unk_10[2], 255});
+            color_picker_set_color((GXColor){EDITOR.unk_10[0], EDITOR.unk_10[1], EDITOR.unk_10[2], 255});
         }
         if (((PAD.repeat.analog >> 6) & 1)) {
             EDITOR.unk_20 = 0;
@@ -140,16 +140,16 @@ void fn_3_17100(void) {
                 EDITOR.prev.g = EDITOR.unk_10[1];
                 EDITOR.prev.b = EDITOR.unk_10[2];
                 EDITOR.unk_1C = 0.0f;
-                fn_3_177AC(PALETTE[EDITOR.unk_C]);
+                color_picker_set_color(PALETTE[EDITOR.unk_C]);
             } else {
                 EDITOR.unk_8 = 0x80000000;
-                fn_3_177AC((GXColor){EDITOR.unk_10[0], EDITOR.unk_10[1], EDITOR.unk_10[2], 255});
+                color_picker_set_color((GXColor){EDITOR.unk_10[0], EDITOR.unk_10[1], EDITOR.unk_10[2], 255});
             }
         }
         /* PAD_BIT (game/pad.h) stands in here only: plain shifts leave 2 diff lines in this test */
         if (PAD_BIT(PAD.held.analog, 4) || PAD_BIT(PAD.held.analog, 5)) {
             old = EDITOR.unk_10[EDITOR.unk_C];
-            fn_3_177AC((GXColor){EDITOR.unk_10[0], EDITOR.unk_10[1], EDITOR.unk_10[2], 255});
+            color_picker_set_color((GXColor){EDITOR.unk_10[0], EDITOR.unk_10[1], EDITOR.unk_10[2], 255});
             if (EDITOR.unk_20 > 40) {
                 step = STICK.substickX < 0.0f ? -8 : 8;
             } else if (EDITOR.unk_20 > 20) {
@@ -174,7 +174,7 @@ void fn_3_17100(void) {
     }
 }
 
-void fn_3_177AC(GXColor color) {
+void color_picker_set_color(GXColor color) {
     lbl_3_bss_A2410.cur = color;
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (PPC_RLWNM(lbl_3_bss_A2410.unk_8, 3, 31, 31)) {
@@ -189,11 +189,11 @@ void fn_3_177AC(GXColor color) {
     }
 }
 
-GXColor fn_3_17820(void) {
+GXColor color_picker_get_color(void) {
     return lbl_3_bss_A2410.cur;
 }
 
-void fn_3_17830(void) {
+void color_picker_reset_blend(void) {
     lbl_3_bss_A2410.unk_1C = 0.0f;
     lbl_3_bss_A2410.unk_8 |= 0x20000000u;
 }
@@ -222,7 +222,7 @@ static inline u8 blue_label(void) {
 }
 #endif
 
-void fn_3_17854(s16 time) {
+void color_picker_draw(s16 time) {
     FontDrawPacket pkt;
     u8 step;
     u8 channel;

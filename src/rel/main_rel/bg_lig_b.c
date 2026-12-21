@@ -40,7 +40,7 @@ static inline f32 nearest_camera(Vec3 *p) {
     return best;
 }
 
-void fn_1_D6748(Vec3 *a, Vec3 *b, s16 kind) {
+void bg_lig_spawn_line_particle(Vec3 *a, Vec3 *b, s16 kind) {
     EffectObject desc;
     f32 s;
 
@@ -80,8 +80,8 @@ void fn_1_D6748(Vec3 *a, Vec3 *b, s16 kind) {
  * left.
  * STRIPPED-FUNCTION STAND-IN, not original code.
  * Retail .rodata 0x63C8..0x643B holds pooled aggregates and literals from dead-stripped
- * particle spawner(s) between fn_1_D6748 and fn_1_D6C10 (800.0f, 60.0f and 182.04444885253906
- * are reused by fn_1_D6C10). The linker strips these functions (strip_allow.txt). */
+ * particle spawner(s) between bg_lig_spawn_line_particle and bg_lig_spawn_spark_particle (800.0f, 60.0f and 182.04444885253906
+ * are reused by bg_lig_spawn_spark_particle). The linker strips these functions (strip_allow.txt). */
 void bg_lig_b_stripped_spawner_a(Vec3 *out_up, Vec3 *out_zero, f64 *out_d, f32 *out_f) {
     Vec3 up = {0.0f, 1.0f, 0.0f};
     Vec3 zero = {0.0f, 0.0f, 0.0f};
@@ -104,7 +104,7 @@ void bg_lig_b_stripped_spawner_a(Vec3 *out_up, Vec3 *out_zero, f64 *out_d, f32 *
 
 /* LOST CODE (docs/LOST_CODE.md): a second function of the same kind is gone. Only one vector is left.
  * STRIPPED-FUNCTION STAND-IN, not original code (see bg_lig_b_stripped_spawner_a).
- * Measured: an unused initialised vector in fn_1_D6C10 leaves the same image. With fn_1_D6C10's zero vector it would
+ * Measured: an unused initialised vector in bg_lig_spawn_spark_particle leaves the same image. With bg_lig_spawn_spark_particle's zero vector it would
  * repeat the up and zero pair of bg_lig_b_stripped_spawner_a, but no function in retail shows such an unused vector. */
 void bg_lig_b_stripped_spawner_b(Vec3 *out_up) {
     Vec3 up = {0.0f, 1.0f, 0.0f};
@@ -118,7 +118,7 @@ static inline Vec3 zero_vec(void) {
 }
 
 
-void fn_1_D6C10(Vec3 *pos, f32 scale) {
+void bg_lig_spawn_spark_particle(Vec3 *pos, f32 scale) {
     EffectObject desc;
     f32 pos_range = 10.0f;
     f32 vel_range = 0.02f;

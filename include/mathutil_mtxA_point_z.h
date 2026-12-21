@@ -15,7 +15,7 @@
  * without the translation). Retail shows the loads x, cx, y, cy, z, cz in that order with
  * MWCC's scheduler interleaving the fmadds between them, which it also does to this asm.
  * Retail sites validated (0 diff): main_rel camera_b.c GameCameraExec (two sites, scale read
- * from the camera distance literal) and fn_1_8D08 (two sites, the look point of a new
+ * from the camera distance literal) and camera_reset_view (two sites, the look point of a new
  * camera: scale -10.0f, stored into cam->look). */
 
 #ifdef __MWERKS__

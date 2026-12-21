@@ -6,8 +6,8 @@
 #include "ppc_intrinsics.h"
 
 /* String-resource layout shared by the endian conversion and name lookup.
- * fn_1_15B970 swaps header words 08..18 and both words of each 8-byte row;
- * fn_1_15BA78 identifies the name length/offset and result offset fields. */
+ * bg_win_load_string_table swaps header words 08..18 and both words of each 8-byte row;
+ * bg_win_lookup_string identifies the name length/offset and result offset fields. */
 typedef struct {
     u32 length;
     u32 name_offset;
@@ -60,7 +60,7 @@ typedef struct {
 extern s32 fn_8006FC1C(const char *a, const char *b);
 BgWinStrings lbl_1_bss_8F8D0;
 
-s32 fn_1_15B70C(s32 kind, fn_1_15B70C_Entry *entry) {
+s32 bg_win_register_entry(s32 kind, fn_1_15B70C_Entry *entry) {
     fn_1_15B70C_Obj *obj;
 
     obj = (fn_1_15B70C_Obj *)lbl_1_data_2A7E0.unk_3C;
@@ -144,7 +144,7 @@ static inline u32 swap32(u32 value) {
     return PPC_LWBRX(&temp, 0);
 }
 
-void fn_1_15B970(BgWinStringTable *obj) {
+void bg_win_load_string_table(BgWinStringTable *obj) {
     u32 count;
 
     lbl_1_bss_8F8D0.unk_0 = (u32)obj;
@@ -170,7 +170,7 @@ void fn_1_15B970(BgWinStringTable *obj) {
     }
 }
 
-char *fn_1_15BA78(char *name) {
+char *bg_win_lookup_string(char *name) {
     u32 index;
     BgWinStringTable *table;
     u32 name_length;

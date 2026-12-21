@@ -11,19 +11,19 @@ extern void GXPeekARGB(u32, u32, u32 *);
 Obj_1_bss_6EA80_Target *lbl_1_bss_6EA80;
 void *lbl_1_bss_6EA84;
 
-f32 fn_1_9E14C(f32 t, s32 count, BackgroundCurveKey *keys) {
-    return fn_1_9DDA8(count, keys, 0, t);
+f32 bg_curve_eval(f32 t, s32 count, BackgroundCurveKey *keys) {
+    return eval_background_curve(count, keys, 0, t);
 }
 
-f32 fn_1_9E170(s32 count, const BackgroundCurveKey *keys, s32 *cursor, f32 t) {
-    return fn_1_9DFB8(count, keys, cursor, 0, t);
+f32 bg_curve_eval_cursor(s32 count, const BackgroundCurveKey *keys, s32 *cursor, f32 t) {
+    return eval_background_curve_cached(count, keys, cursor, 0, t);
 }
 
 f32 fn_1_9E194(f32 t, s32 count, BackgroundCurveKey *keys) {
-    return fn_1_9DDA8(count, keys, 1, t);
+    return eval_background_curve(count, keys, 1, t);
 }
 
-void fn_1_9E1B8(void) {
+void peek_z_init(void) {
     lbl_1_bss_6EA80 = 0;
     lbl_1_bss_6EA84 = &lbl_1_bss_6EA80;
 }
@@ -41,7 +41,7 @@ typedef struct Fn_1_9E1D0_Node {
     Fn_1_9E1D0_Entry *unk_8;
 } Fn_1_9E1D0_Node;
 
-void fn_1_9E1D0(void) {
+void peek_z_exec(void) {
     s32 count;
     Fn_1_9E1D0_Node *node;
     Fn_1_9E1D0_Entry *entry;
@@ -75,7 +75,7 @@ typedef struct {
 } ScreenPoint;
 
 /* Projects camera-space points to clamped screen coordinates. */
-void fn_1_9E29C(s32 count, Vec3f *src, ScreenPoint *dst) {
+void project_points_to_screen(s32 count, Vec3f *src, ScreenPoint *dst) {
     Vec3f p;
     f32 proj[7];
     f32 vp[6];
@@ -137,7 +137,7 @@ typedef struct {
     f32 unk_18;
 } Fn_1_9E514_Data;
 
-s32 fn_1_9E514(f32 arg0) {
+s32 project_z_to_depth24(f32 arg0) {
     Fn_1_9E514_Data data;
     f32 prod;
     f32 value;
@@ -159,7 +159,7 @@ struct Node {
 };
 
 // Append a node to the linked-list tail and terminate the new tail.
-void fn_1_9E598(Node *node) {
+void peek_z_add_node(Node *node) {
     Node *tail;
 
     tail = (Node *)lbl_1_bss_6EA84;
@@ -169,7 +169,7 @@ void fn_1_9E598(Node *node) {
 }
 
 // Removes a node from the background-node chain and updates its tail link.
-void fn_1_9E5B8(Obj_1_bss_6EA80_Target *node) {
+void peek_z_remove_node(Obj_1_bss_6EA80_Target *node) {
     u32 *link;
 
     link = (u32 *)&lbl_1_bss_6EA80;

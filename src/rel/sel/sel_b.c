@@ -901,7 +901,7 @@ extern void fn_1_52070(u32 value);
 extern void fn_1_1461C8(s32 mode, u32 index);
 extern void fn_10_2287C(void);
 extern void fn_1_144F40(int, u8 *);
-extern void fn_10_266AC(void);
+extern void record_draw(void);
 extern u32 *fn_1_156198(u32 arg0);
 extern u64 fn_1_15AC10(void);
 extern void fn_1_1598C4(s32 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, u32 arg7, u64 arg8, u8 arg10);
@@ -933,7 +933,7 @@ extern void mathutil_mtxA_rotate_y(s32);
 extern void fn_1_13C134(void);
 extern void fn_1_13C16C(void);
 extern void fn_1_151BDC(MachineRecord *);
-extern void fn_1_F7870(void *);
+extern void CalcSingleLight(void *);
 extern void fn_1_FCFA4(void *);
 extern void fn_8006F038(Sig_fn_8006F038_Vec3 *, Sig_fn_8006F038_Vec3 *, s16);
 extern s32 fn_1_FA180(u8, u8);
@@ -3475,7 +3475,7 @@ s32 fn_10_13128(fn_10_13128_SelVec *arg0, f32 arg1) {
     xf.rot.y = pos.y;
     fn_8006F038(&xf.origin, &xf.rot, 0);
     lbl_8006DCDC();
-    fn_1_F7870(&lbl_1_data_1E5C0);
+    CalcSingleLight(&lbl_1_data_1E5C0);
     fn_80008BA8(saved, &lbl_10_bss_1C, 0x390);
 
 #define rows ((fn_10_13128_SelRow *)&lbl_10_bss_1C)
@@ -8258,7 +8258,7 @@ void SelRecordDisp(void) {
         fn_1_52088();
     } else {
         fn_1_144F40(6, &lbl_10_bss_55CE0);
-        fn_10_266AC();
+        record_draw();
     }
 }
 /* fzgx:end SelRecordDisp */

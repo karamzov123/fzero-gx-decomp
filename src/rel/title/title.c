@@ -80,7 +80,7 @@ extern GXColor fn_800081C8(GXColor, GXColor, f32);
 extern void fn_8006CE1C(f32);
 extern void fn_800729B0(s32, s32, s32, s32, s32);
 extern u32 fn_1_37E98(void);
-extern void fn_1_3CC4(u32);
+extern void timer_set_flag_da6(u32);
 extern void fn_1_3CF0(void *, u32);
 extern s32 fn_1_3F8C(const char *, void (*)(void), void *, u32);
 extern u32 fn_1_407C(u32);
@@ -124,8 +124,8 @@ extern void fn_1_53BD8(GXColor *, f32, f32, f32, f32, f32);
 extern void fn_1_53C9C(GXColor *, char *, f32, f32, f32, f32, f32);
 extern void fn_1_54278(s32, s32);
 extern void fn_1_5428C(f32);
-extern u32 fn_1_7BA08(s32, s32, s32);
-extern void fn_1_7BA48(void *);
+extern u32 light_calc_buf_size(s32, s32, s32);
+extern void light_init_buf(void *);
 extern void LightMain(void);
 extern void fn_1_7B084(s32, s32);
 extern char *fn_1_7F518(s16, char *, s32);
@@ -162,7 +162,7 @@ extern void fn_1_C3378(void);
 extern void fn_1_C34F0(void);
 extern u32 fn_1_C3688(void);
 extern void fn_1_D0790(void);
-extern s32 fn_1_F7954(void);
+extern s32 sync_game_progress_save(void);
 extern void fn_1_F7A20(void);
 
 extern void fn_8_68D8(void);
@@ -172,14 +172,14 @@ extern void fn_8_6A50(void);
 extern void fn_8_6A70(void);
 extern void fn_8_6C50(void);
 extern void OperationCardDisp(void);
-extern void fn_8_D024(void);
-extern void fn_8_D034(void);
-extern void fn_8_D5F4(void);
-extern u32 fn_8_F9E4(void *, void *, u32);
-extern s32 fn_8_FC5C(void);
-extern void fn_8_FF9C(void);
-extern void fn_8_10084(char *);
-extern void fn_8_100B4(void);
+extern void title_operation_init(void);
+extern void title_operation_update(void);
+extern void title_operation_cleanup(void);
+extern u32 title_name_entry_init(void *, void *, u32);
+extern s32 title_name_entry_update(void);
+extern void title_name_entry_cleanup(void);
+extern void title_name_entry_get_name(char *);
+extern void title_name_entry_cancel(void);
 
 void fn_8_784(TitleDemoObj *obj);
 
@@ -659,7 +659,7 @@ void fn_8_954(void) {
 }
 
 void fn_8_AA8(void) {
-    fn_1_3CC4(fn_1_407C(fn_1_435C(lbl_8_bss_234)));
+    timer_set_flag_da6(fn_1_407C(fn_1_435C(lbl_8_bss_234)));
     fn_1_407C(fn_1_435C(lbl_8_bss_238));
 }
 
@@ -5682,7 +5682,7 @@ void fn_8_2660(void) {
         }
         break;
     case 26:
-        fn_8_F9E4(lbl_8_bss_234, lbl_8_bss_238, lbl_1_bss_8B3A0.port);
+        title_name_entry_init(lbl_8_bss_234, lbl_8_bss_238, lbl_1_bss_8B3A0.port);
         lbl_8_bss_260 = 1;
         lbl_8_bss_250[0] = 27;
         break;
@@ -5691,10 +5691,10 @@ void fn_8_2660(void) {
             break;
         }
         if (fn_1_B7E98(0) == 0) {
-            fn_8_FF9C();
+            title_name_entry_cleanup();
             lbl_8_bss_264 = 120;
             lbl_8_bss_250[0] = 28;
-        } else if (fn_8_FC5C() != 0) {
+        } else if (title_name_entry_update() != 0) {
                 move_yes_no(&lbl_8_bss_260);
             if (PAD_PRESSED(9)) {
                 lbl_8_bss_260 = 1;
@@ -5702,11 +5702,11 @@ void fn_8_2660(void) {
             }
             if (PAD_PRESSED(8) || PAD_PRESSED(9)) {
                 if (lbl_8_bss_260 == 0) {
-                    fn_8_10084((char *)lbl_8_bss_268);
-                    fn_8_FF9C();
+                    title_name_entry_get_name((char *)lbl_8_bss_268);
+                    title_name_entry_cleanup();
                     lbl_8_bss_250[0] = 24;
                 } else {
-                    fn_8_100B4();
+                    title_name_entry_cancel();
                 }
             }
             fn_1_4FD64();
@@ -5770,7 +5770,7 @@ void fn_8_2660(void) {
             sprintf((char *)lbl_8_bss_268, "\x83G\x83t\x83[\x83\x8D");
         }
         strcpy(lbl_1_bss_718E0.name, (char *)lbl_8_bss_268);
-        fn_1_F7954();
+        sync_game_progress_save();
         fn_1_B7CE4(1, card_name);
         card_name[8] = ' ';
         card_name[9] = '\0';
@@ -5963,8 +5963,8 @@ void fn_8_4E90(void) {
             fn_1_46B4(__OSCurrHeap, lbl_8_bss_8, "title.c", VERSION_SELECT(3359, 3479, 3187));
             lbl_8_bss_8 = 0;
         }
-        lbl_8_bss_8 = fn_1_45D0(__OSCurrHeap, fn_1_7BA08(32, 32, 64), "title.c", VERSION_SELECT(3362, 3482, 3190));
-        fn_1_7BA48(lbl_8_bss_8);
+        lbl_8_bss_8 = fn_1_45D0(__OSCurrHeap, light_calc_buf_size(32, 32, 64), "title.c", VERSION_SELECT(3362, 3482, 3190));
+        light_init_buf(lbl_8_bss_8);
         fn_1_435C(lbl_8_bss_238);
         lbl_8_bss_288 = fn_1_3F8C("LightMain", LightMain, lbl_8_bss_8, 2);
     }
@@ -6024,8 +6024,8 @@ void fn_8_5218(void) {
             fn_1_46B4(__OSCurrHeap, lbl_8_bss_8, "title.c", VERSION_SELECT(3506, 3626, 3334));
             lbl_8_bss_8 = 0;
         }
-        lbl_8_bss_8 = fn_1_45D0(__OSCurrHeap, fn_1_7BA08(32, 32, 64), "title.c", VERSION_SELECT(3509, 3629, 3337));
-        fn_1_7BA48(lbl_8_bss_8);
+        lbl_8_bss_8 = fn_1_45D0(__OSCurrHeap, light_calc_buf_size(32, 32, 64), "title.c", VERSION_SELECT(3509, 3629, 3337));
+        light_init_buf(lbl_8_bss_8);
         fn_1_435C(lbl_8_bss_238);
         lbl_8_bss_288 = fn_1_3F8C("LightMain", LightMain, lbl_8_bss_8, 2);
         lbl_8_bss_28C = fn_1_3F8C("OperationCardDisp", OperationCardDisp, 0, 0x1C);
@@ -6076,7 +6076,7 @@ void fn_8_5514(void) {
 void fn_8_55CC(void) {
     if (lbl_8_bss_23D == 0) {
         lbl_8_bss_242 = 0;
-        fn_8_D024();
+        title_operation_init();
     }
 }
 
@@ -6098,12 +6098,12 @@ void fn_8_5608(void) {
     }
     draw_copyright();
     draw_press_start();
-    fn_8_D034();
+    title_operation_update();
 }
 
 void fn_8_5810(void) {
     if (lbl_8_bss_23D == 0) {
-        fn_8_D5F4();
+        title_operation_cleanup();
     }
 }
 

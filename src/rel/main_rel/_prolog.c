@@ -55,15 +55,15 @@ extern u32 lbl_801A63C0;
 
 extern void CARDInit(void);
 extern void GXClearGPMetric(void);
-extern f32 fn_1_A6FE8(void);
-extern void fn_1_A7024(f32, f32, f32, f32);
+extern f32 get_aspect_ratio(void);
+extern void set_perspective(f32, f32, f32, f32);
 extern void fn_8006F774(f32, f32);
 extern void fn_1_A8D84(void);
 extern void fn_80006914(void (*)(void));
 extern void fn_80006AEC(void (*)(void));
 extern void fn_800068F4(void (*)(void));
 extern void fn_80006904(void (*)(void));
-extern void fn_1_D3214(void);
+extern void reset_exec(void);
 extern void fn_1_B7E48(void);
 extern void fn_1_AA590(void);
 extern void sound_aram_init(void);
@@ -73,16 +73,16 @@ extern void fn_1_487EC(void);
 extern void fn_1_479B0(void);
 extern void fn_1_4DDC0(void);
 extern void fn_1_72848(void);
-extern void fn_1_D2FC0(void);
+extern void window_load(void);
 extern void fn_1_A8F40(s32);
 extern void fn_1_A5DEC(void);
-extern void fn_1_E9C(void);
+extern void mode_init(void);
 extern void fn_1_54868(u32, u32);
 extern void fn_1_542C4(void *, u32, f32, f32, f32);
 extern void fn_1_55118(void);
 extern void fn_80074CF4(f32, f32, f32);
 extern void fn_1_4502C(void);
-extern void fn_1_9E1B8(void);
+extern void peek_z_init(void);
 extern void fn_1_40F78(void);
 extern void *CARDGetDiskID(s32);
 extern s32 CARDSetDiskID(s32, CardSlot);
@@ -95,7 +95,7 @@ extern void fn_1_3FCF8(void);
 extern void fn_1_E9680(void);
 extern void fn_1_107900(void);
 extern void fn_8006FD1C(void);
-extern void fn_1_D31AC(void);
+extern void window_call_hook_2(void);
 extern void fn_1_A8FA0(void);
 extern void fn_1_4F724(void);
 extern void fn_1_54320(void);
@@ -104,7 +104,7 @@ extern void fn_1_3308(void);
 extern void fn_1_B4AC0(void);
 extern void fn_1_4FFC(void);
 extern void fn_1_451E4(void);
-extern void fn_1_ECC(void);
+extern void mode_update(void);
 extern void DrawOrdSys(void);
 extern u32 fn_8006FFDC(void);
 extern void sound_system_update(void);
@@ -121,31 +121,31 @@ extern void fn_1_4FD64(void);
 extern void fn_8006CD50(void);
 extern void fn_8006CDA8(void);
 extern void fn_1_A9250(s32);
-extern void fn_1_D3144(void);
-extern void fn_1_D3178(void);
+extern void window_call_hook_0(void);
+extern void window_call_hook_1(void);
 extern void fn_1_A6E68(void);
 extern s32 fn_1_D0D88(void);
 extern s32 fn_8006FDEC(void);
 extern void fn_1_D0E74(void);
 extern void fn_1_D0F60(void);
 extern void fn_80007C60(s32);
-extern void fn_1_D3474(void);
+extern void reset_force(void);
 extern void fn_1_4928(void);
-extern void fn_1_9E1D0(void);
+extern void peek_z_exec(void);
 extern void GXReadGPMetric(u32 *, u32 *);
 extern u32 fn_8006FFBC(void);
 extern s32 fn_1_3F164(void);
 extern void fn_1_14FCE4(void *data, s32 value);
-extern u32 fn_1_15B970(u32);
+extern u32 bg_win_load_string_table(u32);
 extern void fn_80006E10(void *);
 extern u32 fn_1_48780(void);
 extern u32 fn_1_37E98(void);
-extern u32 fn_1_12B88(char *path, u8 *dest, u8 *work);
+extern u32 som_decode_file_sync(char *path, u8 *dest, u8 *work);
 extern void fn_800074C4(u32 mapped, u8 *data, u32 size, u32 arg3, u32 arg4, u32 arg5);
 extern void fn_800075AC(u8 *data, u32 size, u32 arg2);
 extern s32 fn_1_15C35C(s32 a, s32 b, s32 c, s32 d);
 extern u32 sound_streams_pause(void);
-extern u32 fn_1_F7578(void);
+extern u32 RumbleStopAll(void);
 extern u32 fn_1_156754(u32);
 
 void fn_1_668(void);
@@ -323,7 +323,7 @@ void _prolog(void) {
     u32 start;
     u32 now;
 
-    fn_1_A7024(55.0f, fn_1_A6FE8(), 0.1f, 90000.0f);
+    set_perspective(55.0f, get_aspect_ratio(), 0.1f, 90000.0f);
     fn_8006F774(640.0f, 480.0f);
 #if VERSION == VERSION_PAL
     rgn_lbl_1_bss_7031C.euRgb60 = OSGetEuRgb60Mode();
@@ -351,7 +351,7 @@ void _prolog(void) {
 #endif
     fn_1_668();
     fn_1_A8D84();
-    fn_80006914(fn_1_D3214);
+    fn_80006914(reset_exec);
     fn_80006AEC(fn_1_B7E48);
     fn_800068F4(fn_1_E34);
     fn_80006904(fn_1_E78);
@@ -367,7 +367,7 @@ void _prolog(void) {
     fn_1_479B0();
     fn_1_4DDC0();
     fn_1_72848();
-    fn_1_D2FC0();
+    window_load();
     fn_1_A8F40(0xFF);
     fn_1_A5DEC();
     lbl_801A66C0 = 0;
@@ -376,7 +376,7 @@ void _prolog(void) {
     lbl_801A66A4 = 0;
     lbl_801A66A0 = 0;
     lbl_801A66C8 = 0;
-    fn_1_E9C();
+    mode_init();
     lbl_1_bss_968 = 10;
     fn_1_6D4(&lbl_1_bss_8B3A0);
     fn_1_798();
@@ -385,7 +385,7 @@ void _prolog(void) {
     fn_1_55118();
     fn_80074CF4(0.4f, 0.4f, 0.4f);
     fn_1_4502C();
-    fn_1_9E1B8();
+    peek_z_init();
     fn_1_40F78();
     lbl_801A66C8++;
     lbl_801A66A0++;
@@ -436,7 +436,7 @@ void _prolog(void) {
     for (;;) {
         GXClearGPMetric();
         fn_8006FD1C();
-        fn_1_D31AC();
+        window_call_hook_2();
         fn_1_A8FA0();
         fn_1_4F724();
         fn_1_54320();
@@ -445,11 +445,11 @@ void _prolog(void) {
         if (lbl_1_bss_7180C != 0) {
             fn_1_B4AC0();
         }
-        fn_1_D3214();
+        reset_exec();
         fn_1_4FFC();
         fn_1_451E4();
         lbl_801A66BB = 0;
-        fn_1_ECC();
+        mode_update();
         DrawOrdSys();
         t1 = fn_8006FFDC();
         sound_system_update();
@@ -478,8 +478,8 @@ void _prolog(void) {
         t2 = fn_8006FFDC();
         fn_1_A9250(0);
         fn_1_4FD64();
-        fn_1_D3144();
-        fn_1_D3178();
+        window_call_hook_0();
+        window_call_hook_1();
         if (lbl_1_bss_6F600 != 0) {
             fn_1_A6E68();
         }
@@ -492,10 +492,10 @@ void _prolog(void) {
         t3 = fn_8006FFDC();
         if (fn_8006FDEC() != 0) {
             OSReport("Ord ID: %d\n2D ID: %d\nLast ID: %d\n", t1, t2, t3);
-            fn_1_D3474();
+            reset_force();
         }
         fn_1_4928();
-        fn_1_9E1D0();
+        peek_z_exec();
         start = OSGetTick();
         fn_8006FEFC();
         GXReadGPMetric(&s_bss_78, &s_bss_7C);
@@ -693,7 +693,7 @@ void fn_1_814(void *raw_arg0) {
         OSSetArenaHi((void *)v3);
 #endif
     }
-    fn_1_15B970(v3);
+    bg_win_load_string_table(v3);
     fn_80006E10((".."));
 }
 
@@ -784,7 +784,7 @@ void fn_1_95C(void) {
 
     size = fn_1_15C35C(60, 400, 0, 576); /* 0x6000 */
     data = (u8 *)(((u32)OSGetArenaHi() - size) & ~0xFFF);
-    if (fn_1_12B88(path, data, data - 0x2000) != 0) {
+    if (som_decode_file_sync(path, data, data - 0x2000) != 0) {
         OSSetArenaHi(data);
         fn_80008BEC(path, 0, 12);
         /* 0x23800000, 0x6000 */
@@ -829,7 +829,7 @@ void fn_1_95C(void) {
 void fn_1_E34(void) {
     s32 v0;
     sound_streams_pause();
-    fn_1_F7578();
+    RumbleStopAll();
     v0 = 0;
     do {
     fn_1_156754(v0);

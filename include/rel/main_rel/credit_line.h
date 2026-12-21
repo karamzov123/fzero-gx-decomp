@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-/* One line of a credit roll. fn_1_157950 and fn_1_157FC8 read the rolls through
+/* One line of a credit roll. StaffRollDispScroll and StaffRollDispPage read the rolls through
    lbl_1_data_4C788 (Obj_1_bss_8F574_At0 in ranking_b.c, same layout). */
 typedef struct {
     s16 unk_0;

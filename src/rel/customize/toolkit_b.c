@@ -168,7 +168,7 @@ extern s8 fn_1_A5DC4(void);
 extern f32 lbl_8006D188(s16);
 extern void fn_1_50164(void *, f32, f32, f32, f32);
 extern void fn_8006F038(Vec3 *, Vec3 *, s16);
-extern void fn_1_F7870(void *);
+extern void CalcSingleLight(void *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 void fn_3_1F81C(void);
@@ -194,7 +194,7 @@ extern void fn_1_134AD4(void);
 extern u32 fn_1_13ABA8(u32);
 extern void fn_1_138120(void *);
 extern char *fn_1_14EA74(s16, char *, s16);
-extern f32 fn_1_A6FE8(void);
+extern f32 get_aspect_ratio(void);
 s32 fn_3_1EFE4(void);
 void fn_3_2A2F8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4);
 extern void fn_3_7A08(s16 *, s16 *, int);
@@ -208,9 +208,9 @@ s32 fn_3_1EC2C(void);
 void fn_3_23724(s16 x, s16 y, s16 z, f32 width, f32 height, f32 position, f32 length);
 void fn_3_21300(s16 arg0, s16 arg1, s16 arg2);
 extern u32 fn_1_151E20(u32, s16);
-extern void fn_1_A9868(void);
-extern void fn_1_AA188(s16 x, s16 y, s16 w, s16 h, GXColor c0, GXColor c1, GXColor c2, GXColor c3);
-extern void fn_1_AA538(void);
+extern void debug_draw_begin(void);
+extern void debug_draw_rect_grad(s16 x, s16 y, s16 w, s16 h, GXColor c0, GXColor c1, GXColor c2, GXColor c3);
+extern void debug_draw_end(void);
 extern void fn_1_4E0F4(void);
 extern u8 fn_1_B7C00(void);
 extern s32 fn_1_F8158(s32);
@@ -598,7 +598,7 @@ static void toolkit_b_turn_light(void) {
     light.dir[0] = a - b;
     light.dir[1] = a + b;
     light.dir[2] = src->dir[2];
-    fn_1_F7870(&light);
+    CalcSingleLight(&light);
 }
 
 /* Unknown retail object: .rodata 0x76C..0x77B holds four marker colours that no code in this TU reads. */
@@ -2315,7 +2315,7 @@ void CD_PartsShopDisp(void) {
     lbl_3_bss_241E0[0].unk_8 = lbl_3_bss_241E0[0].unk_20;
     lbl_3_bss_241E0[0].unk_C = lbl_3_bss_241E0[0].unk_24;
 #if VERSION != VERSION_JPN
-    lbl_3_bss_241E0[0].unk_48 = fn_1_A6FE8();
+    lbl_3_bss_241E0[0].unk_48 = get_aspect_ratio();
 #endif
     fn_1_8D1EC(&lbl_3_bss_241E0[0], fn_3_1EC2C, 0);
     fn_3_2A2F8(552, 25, 5, 15, lbl_1_bss_7F0C0.tickets);
@@ -3167,13 +3167,13 @@ void fn_3_268D0(const struct FontDrawPacket *packet, struct FontVertex *vertices
     right.g = fn_1_151E20(value, 1);
     right.b = fn_1_151E20(value, 2);
     right.a = 255;
-    fn_1_A9868();
+    debug_draw_begin();
     if (fn_1_A5DC4()) {
-        fn_1_AA188(packet->x - 37.0f, packet->y - 6.0f, 129, 11, packet->color, right, right, packet->color);
+        debug_draw_rect_grad(packet->x - 37.0f, packet->y - 6.0f, 129, 11, packet->color, right, right, packet->color);
     } else {
-        fn_1_AA188(packet->x - 84.0f, packet->y - 6.0f, 170, 11, packet->color, right, right, packet->color);
+        debug_draw_rect_grad(packet->x - 84.0f, packet->y - 6.0f, 170, 11, packet->color, right, right, packet->color);
     }
-    fn_1_AA538();
+    debug_draw_end();
     fn_1_4E0F4();
 }
 
@@ -4126,7 +4126,7 @@ void CD_SaveNoSel(void) {
     lbl_3_bss_241E0[0].unk_8 = lbl_3_bss_241E0[0].unk_20;
     lbl_3_bss_241E0[0].unk_C = lbl_3_bss_241E0[0].unk_24;
 #if VERSION != VERSION_JPN
-    lbl_3_bss_241E0[0].unk_48 = fn_1_A6FE8();
+    lbl_3_bss_241E0[0].unk_48 = get_aspect_ratio();
 #endif
     fn_1_8D1EC(&lbl_3_bss_241E0[0], fn_3_20B3C, &lbl_3_bss_F0.index);
     fn_1_134AD4();
@@ -4388,7 +4388,7 @@ void CD_ItemShopDisp(void) {
     lbl_3_bss_241E0[0].unk_8 = lbl_3_bss_241E0[0].unk_20;
     lbl_3_bss_241E0[0].unk_C = lbl_3_bss_241E0[0].unk_24;
 #if VERSION != VERSION_JPN
-    lbl_3_bss_241E0[0].unk_48 = fn_1_A6FE8();
+    lbl_3_bss_241E0[0].unk_48 = get_aspect_ratio();
 #endif
     fn_1_8D1EC(&lbl_3_bss_241E0[0], fn_3_1EFE4, 0);
     fn_3_2A2F8(552, 25, 5, 15, lbl_1_bss_7F0C0.tickets);

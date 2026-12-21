@@ -301,7 +301,7 @@ extern void fn_1_566EC(int enable, u8 alpha);
 extern void fn_1_9CCE8(s32 arg0);
 extern void fn_1_9CD6C(void *arg0, f32 arg1);
 extern void fn_1_D7724(Sig_fn_1_D7724_Vec3Bits *, s32);
-extern s32 fn_1_54F5C(void *arg0, f32 arg1, f32 arg2);
+extern s32 test_scaled_sphere_in_frustum(void *arg0, f32 arg1, f32 arg2);
 extern void fn_1_5638C(u32 value);
 extern void fn_1_5631C(const u32 *);
 extern void fn_1_5616C(s32 index, f32 x, f32 y);
@@ -381,7 +381,7 @@ extern void fn_1_DC2F8(void);
 extern void fn_1_DC33C(void);
 extern void fn_1_DC3A0(void);
 extern s32 fn_1_DCB9C(u32, void *);
-extern s32 fn_1_DCBF4(s32, NameEntry *);
+extern s32 bg_for_add_spot_light(s32, NameEntry *);
 extern void fn_1_F5AAC(void);
 extern void fn_1_F5AB0(void);
 extern void fn_1_F5AEC(void);
@@ -436,15 +436,15 @@ extern void fn_1_153AB0(void);
 extern void fn_1_153AF4(void);
 extern s32 fn_1_1543E8(u32, void *);
 extern s32 fn_1_154410(s32, NameEntry *);
-extern void fn_1_1586A8(void);
-extern void fn_1_1586AC(void);
-extern void fn_1_158980(void);
-extern void fn_1_158984(void);
-extern void fn_1_15903C(void);
-extern void fn_1_159040(void);
-extern void fn_1_159060(void);
-extern s32 fn_1_159064(u32, void *);
-extern s32 fn_1_15906C(s32, NameEntry *);
+extern void ranking_c_noop_1586A8(void);
+extern void ranking_c_init(void);
+extern void ranking_c_noop_158980(void);
+extern void ranking_c_update(void);
+extern void ranking_c_noop_15903C(void);
+extern void ranking_c_finish(void);
+extern void ranking_c_noop_159060(void);
+extern s32 ranking_c_return_zero(u32, void *);
+extern s32 ranking_c_spawn_object(s32, NameEntry *);
 extern void fn_1_15B428(void);
 extern void fn_1_15B42C(void);
 extern void fn_1_15B4F8(void);
@@ -453,7 +453,7 @@ extern void fn_1_15B51C(void);
 extern void fn_1_15B520(void);
 extern void fn_1_15B540(void);
 extern s32 fn_1_15B698(u32, void *);
-extern s32 fn_1_15B70C(s32, NameEntry *);
+extern s32 bg_win_register_entry(s32, NameEntry *);
 extern LightPair lbl_1_data_1E968;
 extern LightPair lbl_1_data_1E974;
 extern LightPair lbl_1_data_1E980;
@@ -797,7 +797,7 @@ BackgroundHandlers lbl_1_data_2ABAC[22] = {
     {fn_1_D3C00, fn_1_D3C04, fn_1_D3C58, fn_1_D3CF4, fn_1_D3DDC, fn_1_D3E08, fn_1_D3E8C, fn_1_D5C68, fn_1_D5C70},
     {fn_1_D720C, fn_1_D7274, fn_1_D744C, fn_1_D74C4, fn_1_D75CC, fn_1_D7688, fn_1_D76EC, fn_1_D8F4C, fn_1_D8FC4},
     {fn_1_D720C, fn_1_D7274, fn_1_D744C, fn_1_D74C4, fn_1_D75CC, fn_1_D7688, fn_1_D76EC, fn_1_D8F4C, fn_1_D8FC4},
-    {fn_1_DC204, fn_1_DC208, fn_1_DC264, fn_1_DC268, fn_1_DC2F8, fn_1_DC33C, fn_1_DC3A0, fn_1_DCB9C, fn_1_DCBF4},
+    {fn_1_DC204, fn_1_DC208, fn_1_DC264, fn_1_DC268, fn_1_DC2F8, fn_1_DC33C, fn_1_DC3A0, fn_1_DCB9C, bg_for_add_spot_light},
     {fn_1_F5AAC, fn_1_F5AB0, fn_1_F5AEC, fn_1_F5AF0, fn_1_F5B38, fn_1_F5B3C, fn_1_F5B84, fn_1_F70C0, fn_1_F70C8},
     {fn_1_F5AAC, fn_1_F5AB0, fn_1_F5AEC, fn_1_F5AF0, fn_1_F5B38, fn_1_F5B3C, fn_1_F5B84, fn_1_F70C0, fn_1_F70C8},
     {fn_1_FA6C0, fn_1_FA75C, fn_1_FA82C, fn_1_FA830, fn_1_FA854, fn_1_FA878, fn_1_FA898, fn_1_FB770, fn_1_FB798},
@@ -806,8 +806,8 @@ BackgroundHandlers lbl_1_data_2ABAC[22] = {
     {fn_1_150500, fn_1_150518, fn_1_150570, fn_1_1505B4, fn_1_150574, fn_1_150608, fn_1_150650, fn_1_151764, fn_1_15176C},
     {fn_1_1013C0, fn_1_1013C4, fn_1_101400, fn_1_101404, fn_1_101424, fn_1_101428, fn_1_101448, fn_1_10144C, fn_1_101454},
     {fn_1_1013C0, fn_1_1013C4, fn_1_101400, fn_1_101404, fn_1_101424, fn_1_101428, fn_1_101448, fn_1_10144C, fn_1_101454},
-    {fn_1_1586A8, fn_1_1586AC, fn_1_158980, fn_1_158984, fn_1_15903C, fn_1_159040, fn_1_159060, fn_1_159064, fn_1_15906C},
-    {fn_1_15B428, fn_1_15B42C, fn_1_15B4F8, fn_1_15B4FC, fn_1_15B51C, fn_1_15B520, fn_1_15B540, fn_1_15B698, fn_1_15B70C},
+    {ranking_c_noop_1586A8, ranking_c_init, ranking_c_noop_158980, ranking_c_update, ranking_c_noop_15903C, ranking_c_finish, ranking_c_noop_159060, ranking_c_return_zero, ranking_c_spawn_object},
+    {fn_1_15B428, fn_1_15B42C, fn_1_15B4F8, fn_1_15B4FC, fn_1_15B51C, fn_1_15B520, fn_1_15B540, fn_1_15B698, bg_win_register_entry},
     {0},
 };
 char *lbl_1_data_2AF74[22] = {
@@ -1806,43 +1806,43 @@ void fn_1_9AF80(fn_1_9AF80_Obj *obj, s32 count, s32 reset) {
             t -= lbl_1_data_2A7E0.unk_9C;
         }
         if (anim->visible.keys &&
-            fn_1_9E170(anim->visible.count, (const BackgroundCurveKey *)(void *)(anim->visible.keys), &anim->visible.cursor[slot], t) < 0.5) {
+            bg_curve_eval_cursor(anim->visible.count, (const BackgroundCurveKey *)(void *)(anim->visible.keys), &anim->visible.cursor[slot], t) < 0.5) {
             obj->flags &= ~0x800000;
             continue;
         }
         if (anim->alpha.keys) {
-            obj->alpha = fn_1_9E170(anim->alpha.count, (const BackgroundCurveKey *)(void *)(anim->alpha.keys), &anim->alpha.cursor[slot], t);
+            obj->alpha = bg_curve_eval_cursor(anim->alpha.count, (const BackgroundCurveKey *)(void *)(anim->alpha.keys), &anim->alpha.cursor[slot], t);
             if (obj->alpha >= 1.0) {
                 obj->flags &= ~0x800000;
                 continue;
             }
         }
         if (anim->scale[0].keys) {
-            obj->scale.x = fn_1_9E170(anim->scale[0].count, (const BackgroundCurveKey *)(void *)(anim->scale[0].keys), &anim->scale[0].cursor[slot], t);
+            obj->scale.x = bg_curve_eval_cursor(anim->scale[0].count, (const BackgroundCurveKey *)(void *)(anim->scale[0].keys), &anim->scale[0].cursor[slot], t);
         }
         if (anim->scale[1].keys) {
-            obj->scale.y = fn_1_9E170(anim->scale[1].count, (const BackgroundCurveKey *)(void *)(anim->scale[1].keys), &anim->scale[1].cursor[slot], t);
+            obj->scale.y = bg_curve_eval_cursor(anim->scale[1].count, (const BackgroundCurveKey *)(void *)(anim->scale[1].keys), &anim->scale[1].cursor[slot], t);
         }
         if (anim->scale[2].keys) {
-            obj->scale.z = fn_1_9E170(anim->scale[2].count, (const BackgroundCurveKey *)(void *)(anim->scale[2].keys), &anim->scale[2].cursor[slot], t);
+            obj->scale.z = bg_curve_eval_cursor(anim->scale[2].count, (const BackgroundCurveKey *)(void *)(anim->scale[2].keys), &anim->scale[2].cursor[slot], t);
         }
         if (anim->rot[0].keys) {
-            obj->rot[0] = 182.04445f * fn_1_9E170(anim->rot[0].count, (const BackgroundCurveKey *)(void *)(anim->rot[0].keys), &anim->rot[0].cursor[slot], t);
+            obj->rot[0] = 182.04445f * bg_curve_eval_cursor(anim->rot[0].count, (const BackgroundCurveKey *)(void *)(anim->rot[0].keys), &anim->rot[0].cursor[slot], t);
         }
         if (anim->rot[1].keys) {
-            obj->rot[1] = 182.04445f * fn_1_9E170(anim->rot[1].count, (const BackgroundCurveKey *)(void *)(anim->rot[1].keys), &anim->rot[1].cursor[slot], t);
+            obj->rot[1] = 182.04445f * bg_curve_eval_cursor(anim->rot[1].count, (const BackgroundCurveKey *)(void *)(anim->rot[1].keys), &anim->rot[1].cursor[slot], t);
         }
         if (anim->rot[2].keys) {
-            obj->rot[2] = 182.04445f * fn_1_9E170(anim->rot[2].count, (const BackgroundCurveKey *)(void *)(anim->rot[2].keys), &anim->rot[2].cursor[slot], t);
+            obj->rot[2] = 182.04445f * bg_curve_eval_cursor(anim->rot[2].count, (const BackgroundCurveKey *)(void *)(anim->rot[2].keys), &anim->rot[2].cursor[slot], t);
         }
         if (anim->pos[0].keys) {
-            obj->pos.x = fn_1_9E170(anim->pos[0].count, (const BackgroundCurveKey *)(void *)(anim->pos[0].keys), &anim->pos[0].cursor[slot], t);
+            obj->pos.x = bg_curve_eval_cursor(anim->pos[0].count, (const BackgroundCurveKey *)(void *)(anim->pos[0].keys), &anim->pos[0].cursor[slot], t);
         }
         if (anim->pos[1].keys) {
-            obj->pos.y = fn_1_9E170(anim->pos[1].count, (const BackgroundCurveKey *)(void *)(anim->pos[1].keys), &anim->pos[1].cursor[slot], t);
+            obj->pos.y = bg_curve_eval_cursor(anim->pos[1].count, (const BackgroundCurveKey *)(void *)(anim->pos[1].keys), &anim->pos[1].cursor[slot], t);
         }
         if (anim->pos[2].keys) {
-            obj->pos.z = fn_1_9E170(anim->pos[2].count, (const BackgroundCurveKey *)(void *)(anim->pos[2].keys), &anim->pos[2].cursor[slot], t);
+            obj->pos.z = bg_curve_eval_cursor(anim->pos[2].count, (const BackgroundCurveKey *)(void *)(anim->pos[2].keys), &anim->pos[2].cursor[slot], t);
         }
     }
 
@@ -2072,10 +2072,10 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
             v37 = (void *)*(u32 *)(*(u32 *)(v35 + 4) + 8);
             v37 = (u8 *)v37 + lbl_1_data_2C830[*(u32 *)v35].count * sizeof(BurnerModelEntry);
             lbl_8006DFC4(((BurnerModelEntry *)v37)->unk_88);
-            v34 = fn_1_54F5C((void *)(v31 + 8), *(f32 *)(v31 + 0x14), v20);
+            v34 = test_scaled_sphere_in_frustum((void *)(v31 + 8), *(f32 *)(v31 + 0x14), v20);
             lbl_8006DB30();
         } else {
-            v34 = fn_1_54F5C((void *)(v31 + 8), *(f32 *)(v31 + 0x14), v20);
+            v34 = test_scaled_sphere_in_frustum((void *)(v31 + 8), *(f32 *)(v31 + 0x14), v20);
         }
         if ((s32)v34 == 0) goto next; /* Keep the verified branch to next. */
         fn_80072558();
@@ -2993,7 +2993,7 @@ void fn_1_9DB04(void) {
         if (x > keys[4].time) {
             lbl_1_data_2A7E0.unk_74 = 0;
         }
-        angle = (s16)(fn_1_9E14C(x, 5, keys) * 182.04445f);
+        angle = (s16)(bg_curve_eval(x, 5, keys) * 182.04445f);
 #if VERSION == VERSION_JPN
         /* GFZJ01 has no fn_1_3FC48 gate on this trigger. */
         if (3.0 == x && (s16)fn_1_3F0C8() == 0x28) {

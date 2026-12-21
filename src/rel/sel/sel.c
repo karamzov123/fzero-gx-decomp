@@ -150,8 +150,8 @@ extern u8 lbl_1_bss_8CA28;
 
 extern s32 fn_1_152970(s16 *, s16 *, s16, u32, SelCell *, s16, s16);
 extern void sound_scene_begin(void);
-extern u32 fn_1_7BA08(u16, u16, u16);
-extern void fn_1_7BA48(void *);
+extern u32 light_calc_buf_size(u16, u16, u16);
+extern void light_init_buf(void *);
 extern void fn_1_5124(u32, u32);
 extern void fn_1_411A4(u32);
 extern void fn_1_48418(int);
@@ -177,7 +177,7 @@ extern s16 fn_1_8D7C8(void);
 extern void fn_1_12F17C(void);
 extern void fn_1_36ADC(void);
 extern void fn_1_407C(void);
-extern void fn_1_3CC4(void);
+extern void timer_set_flag_da6(void);
 extern void fn_1_12C060(void *);
 extern void sound_stream_fade_update(void);
 extern void fn_1_41A8(void);
@@ -1099,7 +1099,7 @@ extern void fn_1_FDC00(void);
 extern void fn_1_FD27C(void);
 extern u32 fn_1_FD844(MachineRecord *, void *);
 extern void fn_10_2323C(void);
-extern void fn_1_1280(u32);
+extern void mode_set_draw_flag(u32);
 extern void fn_1_FDFF4(void);
 extern void fn_1_4BB0(void);
 extern void fn_1_12C000(void *, s32);
@@ -1111,13 +1111,13 @@ extern void fn_1_34E08(void);
 #include "game/game_main.h"
 extern s32 fn_1_467F4(void);
 extern void SelRecordDisp(void);
-extern void fn_10_25E1C(void);
-extern u32 fn_1_15BB34(void *);
+extern void record_init(void);
+extern u32 cmd_code_init(void *);
 extern u8 lbl_10_bss_55CE0;
-extern u32 fn_1_15BBC4(void);
-extern u8 fn_10_26000(void);
+extern u32 cmd_code_update(void);
+extern u8 record_update(void);
 extern void fn_1_14BD44(void *, void *);
-extern void fn_10_260D4(void);
+extern void record_cleanup(void);
 extern u32 lbl_1_bss_980[4];
 extern int fn_1_152840(s16, fn_10_4AE0_Sig_fn_1_152840_Entry *, s16, s16);
 extern void SelComDisp(void);
@@ -1167,10 +1167,10 @@ extern void fn_1_8F494(void *);
 extern void fn_80071718(void *);
 extern void fn_10_1B65C(void);
 extern void SelMagNameInputDisp(void);
-extern u32 fn_10_25610(u32, u32, u32);
-extern void fn_10_25CB0(void);
-extern s32 fn_10_25888(void);
-extern void fn_10_25BC8(void);
+extern u32 name_entry_init(u32, u32, u32);
+extern void name_entry_confirm_default(void);
+extern s32 name_entry_update(void);
+extern void name_entry_finish(void);
 extern void SelChallengerStandbyDisp(void);
 extern u8 fn_1_D6688(void);
 u8 lbl_10_bss_52EFC[0x2700];
@@ -1221,8 +1221,8 @@ extern int fn_1_B7C5C(void);
 extern void fn_1_131004(void);
 extern void fn_1_451E4(void);
 extern void fn_1_3308(void);
-extern void fn_1_D3214(void);
-extern s32 fn_1_13018(void);
+extern void reset_exec(void);
+extern s32 som_is_thread_running(void);
 extern void fn_8006FDEC(void);
 extern u32 fn_1_46C60(void);
 u32 lbl_10_bss_5565C;
@@ -1230,7 +1230,7 @@ s32 lbl_10_bss_55660;
 extern s32 fn_1_B7C6C(u32);
 extern u32 fn_1_B7CD4(void);
 extern void fn_1_AA6D8(int, int, void *);
-extern void fn_1_F79C8(void);
+extern void load_game_progress_from_save(void);
 u32 lbl_10_bss_55668;
 extern void fn_10_1B660(void);
 extern void SelSinglecheckDisp(void);
@@ -1291,8 +1291,8 @@ void _prolog(void) {
     for (i = 0; i < 41; i++) {
         lbl_10_bss_49380[i].unk_324 = -1;
     }
-    lbl_10_bss_0 = (void *)fn_1_45D0(__OSCurrHeap, fn_1_7BA08(32, 32, 64), lbl_10_data_57C, 0x2AC);
-    fn_1_7BA48(lbl_10_bss_0);
+    lbl_10_bss_0 = (void *)fn_1_45D0(__OSCurrHeap, light_calc_buf_size(32, 32, 64), lbl_10_data_57C, 0x2AC);
+    light_init_buf(lbl_10_bss_0);
     lbl_10_bss_49384 = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, lbl_10_data_57C, 0x2AD);
     fn_1_3CF0((struct fn_1_3CF0_Mgr *)lbl_10_bss_49384, 0x80);
     lbl_10_bss_49388 = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, lbl_10_data_57C, 0x2AE);
@@ -1515,7 +1515,7 @@ void fn_10_834(void) {
 void fn_10_AB8(void) {
     fn_1_435C((void *)(lbl_10_bss_49384));
     fn_1_407C();
-    fn_1_3CC4();
+    timer_set_flag_da6();
     fn_1_435C((void *)(lbl_10_bss_49388));
     fn_1_407C();
 }
@@ -2940,7 +2940,7 @@ lbl_10_bss_A = pressed ;
 if (lbl_1_bss_8B3A0.flags & 0x400) {
 sound_se_play(0xA9010100);
 lbl_10_bss_14 = (20);
-fn_1_1280(1);
+mode_set_draw_flag(1);
 fn_10_2323C();
 fn_1_FDFF4();
 lbl_10_bss_8 = pressed ;
@@ -2967,7 +2967,7 @@ sound_se_play(0xA9010100);
 fn_10_2323C();
 fn_1_FDFF4();
 lbl_10_bss_14 = (20);
-fn_1_1280(1);
+mode_set_draw_flag(1);
 lbl_10_bss_8 = pressed ;
 if (lbl_10_bss_C == 0) {
 fn_1_46BFC();
@@ -3029,6 +3029,10 @@ typedef struct SelBaseTail {
     s32 handle_1740;
 } SelBaseTail;
 
+typedef struct SelBaseNeg6C78 {
+    u32 unk_0;
+} SelBaseNeg6C78;
+
 void fn_10_436C(void) {
     RaceSelect *s;
     u8 *base;
@@ -3054,7 +3058,7 @@ void fn_10_436C(void) {
     }
 
     if (lbl_1_bss_96A != 0x14 && ((SelBaseTail *)base)->handle_1740 != -1) {
-        fn_1_435C((void *)(*(u32 *)(base - 0x6c78)));
+        fn_1_435C((void *)((SelBaseNeg6C78 *)(base - 0x6c78))->unk_0);
         fn_1_426C(((SelBaseTail *)base)->handle_1740);
         ((SelBaseTail *)base)->handle_1740 = -1;
     }
@@ -3177,8 +3181,8 @@ void fn_10_4790(void) {
     fn_1_4A00(1, lbl_10_bss_4938C, lbl_10_bss_49388);
     lbl_10_bss_51744 = 0;
     lbl_10_bss_14 = (-1);
-    fn_10_25E1C();
-    fn_1_15BB34((*(u8 (*)[8])&lbl_10_data_54C));
+    record_init();
+    cmd_code_init((*(u8 (*)[8])&lbl_10_data_54C));
     lbl_1_bss_8B3A0.courses->unk_22 = 0;
 }
 /* fzgx:end fn_10_4790 */
@@ -3192,7 +3196,7 @@ void fn_10_4838(void) {
     s16 mode;
     u16 sub;
 
-    buttons = fn_1_15BBC4();
+    buttons = cmd_code_update();
     fn_1_12EF80(lbl_10_bss_55CE0, &mode, &sub);
     if (fn_1_B7C00() != 0) {
         return;
@@ -3225,7 +3229,7 @@ void fn_10_4838(void) {
     }
     state = &lbl_1_bss_8B3A0;
     if (state->courses->unk_22 == 0) {
-        busy = fn_10_26000();
+        busy = record_update();
     } else {
         fn_1_14BD44(&lbl_10_bss_55CE0, (void *)state->port);
         busy = 0;
@@ -3257,7 +3261,7 @@ void fn_10_4A84(void) {
         fn_1_426C(lbl_10_bss_51740);
         lbl_10_bss_51740 = -1;
     }
-    fn_10_260D4();
+    record_cleanup();
 }
 /* fzgx:end fn_10_4A84 */
 
@@ -4645,7 +4649,7 @@ void fn_10_7E84(void) {
     }
 
     if (((SelBaseTail *)base)->handle_1740 != -1) {
-        fn_1_435C((void *)(*(u32 *)(base - 0x6c78)));
+        fn_1_435C((void *)((SelBaseNeg6C78 *)(base - 0x6c78))->unk_0);
         fn_1_426C(((SelBaseTail *)base)->handle_1740);
         ((SelBaseTail *)base)->handle_1740 = -1;
     }
@@ -4740,7 +4744,7 @@ void fn_10_8314(void) {
     lbl_10_bss_51744 = 0;
     lbl_10_bss_14 = -1;
     lbl_1_bss_8B3A0.unk_129 = 1;
-    fn_10_25610(lbl_10_bss_49384, lbl_10_bss_49388, lbl_1_bss_8B3A0.port);
+    name_entry_init(lbl_10_bss_49384, lbl_10_bss_49388, lbl_1_bss_8B3A0.port);
 }
 /* fzgx:end fn_10_8314 */
 
@@ -4770,9 +4774,9 @@ void fn_10_83C0(void) {
         } else {
             if (fn_1_12F228() != 0) {
                 fn_1_12F1E8(0);
-                fn_10_25CB0();
+                name_entry_confirm_default();
             }
-            if (fn_10_25888() != 0) {
+            if (name_entry_update() != 0) {
                 lbl_1_bss_8B3A0.unk_129 = 0;
                 fn_1_12F1E8(0);
                 fn_1_4A00(0, lbl_10_bss_4938C, lbl_10_bss_49388);
@@ -4786,7 +4790,7 @@ void fn_10_83C0(void) {
 
 /* fzgx:begin fn_10_84DC */
 void fn_10_84DC(void) {
-    fn_10_25BC8();
+    name_entry_finish();
     if ((lbl_10_bss_51740) != -1) {
         fn_1_435C((void *)(lbl_10_bss_49388));
         fn_1_426C(lbl_10_bss_51740);
@@ -6657,7 +6661,7 @@ void fn_10_C328(void) {
         lbl_10_bss_55660 = 0;
         if (a != 0) {
             lbl_10_bss_14 = (0x14);
-            fn_1_1280(1);
+            mode_set_draw_flag(1);
         } else {
             lbl_10_bss_14 = (0x10);
             fn_1_4A00(0, lbl_10_bss_4938C, lbl_10_bss_49388);
@@ -6710,13 +6714,13 @@ void fn_10_C594(void) {
 body:
     fn_1_451E4();
     fn_1_3308();
-    fn_1_D3214();
+    reset_exec();
     VIWaitForRetrace();
 check:
     if (fn_1_467F4() != 0) {
         goto body; // Continue the irreducible retail loop.
     }
-    if (fn_1_13018() != 0) {
+    if (som_is_thread_running() != 0) {
         goto body; // Continue the irreducible retail loop.
     }
     fn_8006FDEC();
@@ -6781,7 +6785,7 @@ void memcard_load_calc(void) {
                 break;
             case 2:
                 lbl_10_bss_55668 = fn_1_B7CD4();
-                fn_1_F79C8();
+                load_game_progress_from_save();
                 if (fn_1_B7C5C() == 0) {
                     fn_80008BEC(&loc_8, 0, 36);
                     loc_8.type = 3;
@@ -6850,7 +6854,7 @@ void fn_10_C958(void) {
 void fn_10_C9B0(void) {
     if (!fn_1_B7C00()) {
         if (!fn_1_B7C5C()) {
-            fn_1_F79C8();
+            load_game_progress_from_save();
         }
         lbl_1_bss_96A = 0x1d;
     }
@@ -7083,12 +7087,12 @@ void fn_10_CFDC(void) {
     state->flags_140 = 0;
 }
 
-extern void fn_1_12B4(void);
-extern void fn_1_12FC(void);
-extern void fn_1_1300(void);
+extern void mode_submode_error_init(void);
+extern void mode_submode_noop_main(void);
+extern void mode_submode_noop_exit(void);
 
 SelScene lbl_10_data_908[] = {
-    { "SMD_SEL_TOP", fn_1_12B4, fn_1_12FC, fn_1_1300 },
+    { "SMD_SEL_TOP", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit },
     { "SMD_SEL_MODE", fn_10_12D8, fn_10_1544, fn_10_1F28 },
     { "SMD_SEL_COURSE", fn_10_1F9C, fn_10_21EC, fn_10_3268 },
     { "SMD_SEL_MACHINE", fn_10_3350, fn_10_3F54, fn_10_436C },
@@ -7110,6 +7114,6 @@ SelScene lbl_10_data_908[] = {
     { "SMD_SEL_SINGLECHECK", fn_10_CDE8, fn_10_CE5C, fn_10_CE6C },
     { "SMD_SEL_RECORD", fn_10_4790, fn_10_4838, fn_10_4A84 },
     { "SMD_SEL_START_YOUR_ENGINE", fn_10_4568, fn_10_4600, fn_10_472C },
-    { "SMD_SEL_BOTTOM", fn_1_12B4, fn_1_12FC, fn_1_1300 },
+    { "SMD_SEL_BOTTOM", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit },
 };
 /* fzgx:end fn_10_CFDC */

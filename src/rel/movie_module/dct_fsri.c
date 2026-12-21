@@ -53,7 +53,7 @@ static inline void dctFsriStoreSparseCoefficient(int coefficient, int index, con
     lbl_12_bss_DB0[dctFsriScanIndex(coefficient)][index] = *value;
 }
 
-void fn_12_4F3C(DctFsriParams *ctx, s32 mask);
+void DCT_FsriIdctMask(DctFsriParams *ctx, s32 mask);
 
 void DCT_FsriInitScanTbl(const signed char source[64], signed char destination[64]) {
     int index;
@@ -64,17 +64,17 @@ void DCT_FsriInitScanTbl(const signed char source[64], signed char destination[6
 }
 /* fzgx:end DCT_FsriInitScanTbl */
 
-/* fzgx:begin fn_12_4F18 */
-void fn_12_4F18(DctFsriParams *params) {
-    fn_12_4F3C(params, params->coded_block_pattern);
+/* fzgx:begin DCT_FsriIdctCbp */
+void DCT_FsriIdctCbp(DctFsriParams *params) {
+    DCT_FsriIdctMask(params, params->coded_block_pattern);
 }
-/* fzgx:end fn_12_4F18 */
+/* fzgx:end DCT_FsriIdctCbp */
 
-/* fzgx:begin fn_12_4F3C */
+/* fzgx:begin DCT_FsriIdctMask */
 /* Inverse DCT of the six blocks of a macroblock. `mask` has one bit per block, top bit first; a block
  * whose `coded` flag is clear has only a DC coefficient and is filled with its rounded value. The
  * register variables are declared in the order that gives retail's registers. */
-void fn_12_4F3C(DctFsriParams *ctx, s32 mask) {
+void DCT_FsriIdctMask(DctFsriParams *ctx, s32 mask) {
     register s32 n;
     s8 *flag;
     f32 *tbl;
@@ -173,13 +173,13 @@ void fn_12_4F3C(DctFsriParams *ctx, s32 mask) {
         flag++;
     }
 }
-/* fzgx:end fn_12_4F3C */
+/* fzgx:end DCT_FsriIdctMask */
 
-/* fzgx:begin fn_12_52C4 */
-void fn_12_52C4(DctFsriParams *params) {
-    fn_12_4F3C(params, -1);
+/* fzgx:begin DCT_FsriIdctAll */
+void DCT_FsriIdctAll(DctFsriParams *params) {
+    DCT_FsriIdctMask(params, -1);
 }
-/* fzgx:end fn_12_52C4 */
+/* fzgx:end DCT_FsriIdctAll */
 
 /* fzgx:begin fn_12_52E8 */
 /* GQR7 = s16 load and store, scale 0: frameless li/oris/mtspr leaf (docs/findings/gfze01-assembly-origin-audit.md). */
@@ -228,12 +228,12 @@ void DCT_FsriInitSparseTbl(void) {
 }
 /* fzgx:end DCT_FsriInitSparseTbl */
 
-/* fzgx:begin fn_12_5548 */
+/* fzgx:begin DCT_FsriClearParams */
 
-void fn_12_5548(DctFsriParams *params) {
+void DCT_FsriClearParams(DctFsriParams *params) {
     memset(params, 0, sizeof(*params));
 }
-/* fzgx:end fn_12_5548 */
+/* fzgx:end DCT_FsriClearParams */
 
 /* fzgx:begin DCT_FsriInitScaleTbl */
 void DCT_FsriInitScaleTbl(float scale_table[64]) {

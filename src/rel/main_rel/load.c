@@ -70,8 +70,8 @@ typedef struct ArcInfo {
 extern s32 ARCInitHandle(void *header, ArcInfo *info);
 extern s32 ARCConvertPathToEntrynum(ArcInfo *info, const char *path);
 
-extern void fn_1_D3214(void);
-extern void fn_1_3BDC(u32 arg0);
+extern void reset_exec(void);
+extern void timer_slot_start(u32 arg0);
 extern u32 lbl_1_bss_958[2];
 
 extern u32 GXSetTevColor(u32, void *);
@@ -412,7 +412,7 @@ s32 fn_1_458A0(LoadHandle *handle, void *addr, s32 length, u32 offset) {
         DCInvalidateRange(addr, length);
         ARQPostRequest(&req, 0, 1, 1, handle->slot.addr + offset, (u32)addr, length, fn_1_45890);
         while (fn_1_45AD4() != 0) {
-            fn_1_D3214();
+            reset_exec();
         }
         return length;
     default:
@@ -502,7 +502,7 @@ void *fn_1_45B68(LoadHandle *handle) {
 }
 
 void fn_1_45BA4(s32 result, DVDFileInfo *info) {
-    fn_1_D3214();
+    reset_exec();
     lbl_1_bss_384C8 = result < 0 ? result : 0;
 }
 
@@ -614,13 +614,13 @@ s32 fn_1_45E98(const char *name, LoadSlot **out) {
     for (i = 0; i < 0x400 && result == -1; i++, e++) {
         if ((e->flags & 0x04000000) != 0) {
             while (fn_1_45AD4()) {
-                fn_1_D3214();
+                reset_exec();
             }
             lbl_1_bss_384D0 = 1;
             DCInvalidateRange(lbl_1_bss_3DD2C, e->size);
             ARQPostRequest(&arq, 0, 1, 1, e->addr, (u32)lbl_1_bss_3DD2C, e->size, fn_1_45890);
             while (fn_1_45AD4()) {
-                fn_1_D3214();
+                reset_exec();
             }
             hdr = (ArcHeader *)lbl_1_bss_3DD2C;
             {
@@ -676,13 +676,13 @@ int fn_1_46144(LoadSlot *archive, s32 locked, s32 named) {
 
     aram = archive->addr;
     while (fn_1_45AD4()) {
-        fn_1_D3214();
+        reset_exec();
     }
     lbl_1_bss_384D0 = 1;
     DCInvalidateRange(lbl_1_bss_3DD2C, 0x20);
     ARQPostRequest(&request, 0, 1, 1, aram, (u32)lbl_1_bss_3DD2C, 0x20, fn_1_45890);
     while (fn_1_45AD4()) {
-        fn_1_D3214();
+        reset_exec();
     }
     header = (ArcHeader *)lbl_1_bss_3DD2C;
     size = (header->size + 0x1f) & ~0x1f;
@@ -692,7 +692,7 @@ int fn_1_46144(LoadSlot *archive, s32 locked, s32 named) {
     DCInvalidateRange(lbl_1_bss_3DD2C + offset, size);
     ARQPostRequest(&request, 0, 1, 1, aram + offset, (u32)(lbl_1_bss_3DD2C + offset), size, fn_1_45890);
     while (fn_1_45AD4()) {
-        fn_1_D3214();
+        reset_exec();
     }
     if (ARCInitHandle(header, &result) == 0) {
         OSReport("Not ARAM Archive File !\n");
@@ -784,7 +784,7 @@ s32 fn_1_465D0(const char *path, s32 kind) {
     }
 
     if (lbl_1_bss_384C0 == lbl_1_bss_384C4) {
-        fn_1_3BDC(2);
+        timer_slot_start(2);
     }
 
     index = lbl_1_bss_384C0;

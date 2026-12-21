@@ -72,15 +72,15 @@ SfdHandle *lbl_12_bss_7C5C = 0;
 const char *lbl_12_bss_7C60 = 0;
 SfdLibraryWork lbl_12_bss_7C64;
 
-void fn_12_24950(void) {
+void sflib_Lock(void) {
     fn_8004EBB4();
 }
 
-void fn_12_24970(void) {
+void sflib_Unlock(void) {
     fn_8004EBD4();
 }
 
-s32 fn_12_24990(SfdHandle *handle) {
+s32 sflib_CheckHandle(SfdHandle *handle) {
     lbl_12_bss_7C5C = handle;
     if (handle == 0) {
         return -1;
@@ -97,12 +97,12 @@ static inline void sflib_CallErrFn(SfdErrorInfo *info, s32 error) {
     }
 }
 
-s32 fn_12_249BC(SfdHandle *handle, SfdErrorCallback callback, void *object) {
+s32 sflib_SetErrorCallback(SfdHandle *handle, SfdErrorCallback callback, void *object) {
     if (handle == 0) {
         lbl_12_bss_7C64.error_info.callback = callback;
         lbl_12_bss_7C64.error_info.callback_object = object;
     } else {
-        if (fn_12_24990(handle) != 0) {
+        if (sflib_CheckHandle(handle) != 0) {
             if (lbl_12_bss_7C64.error_info.first_error == 0) {
                 lbl_12_bss_7C64.error_info.first_error = 0xFF000101;
             }
@@ -115,7 +115,7 @@ s32 fn_12_249BC(SfdHandle *handle, SfdErrorCallback callback, void *object) {
     return 0;
 }
 
-s32 fn_12_24A88(SfdHandle *handle, s32 error) {
+s32 sflib_RecordError(SfdHandle *handle, s32 error) {
     if (error == 0) {
         return 0;
     }
@@ -136,7 +136,7 @@ s32 fn_12_24A88(SfdHandle *handle, s32 error) {
     return error;
 }
 
-void fn_12_24B64(SfdErrorInfo *info) {
+void sflib_ClearErrorInfo(SfdErrorInfo *info) {
     info->callback = 0;
     info->callback_object = 0;
     info->first_error = 0;
@@ -153,7 +153,7 @@ static inline s32 sflib_CheckResult(s32 result) {
     return error;
 }
 
-s32 fn_12_24B80(void) {
+s32 SFD_Finish(void) {
     SfdHandle **slot;
     s32 transport_error;
     s32 destroy_error;
@@ -185,7 +185,7 @@ s32 fn_12_24B80(void) {
     return error;
 }
 
-s32 fn_12_24C48(SfdLibraryConfig *config) {
+s32 SFD_Init(SfdLibraryConfig *config) {
     s32 timer_source;
     const SfdTransportRegistry *registry_source;
     s32 error;
@@ -201,7 +201,7 @@ s32 fn_12_24C48(SfdLibraryConfig *config) {
     lbl_12_bss_7C64.transport_registry_source = registry_source;
     lbl_12_bss_7C64.timer_source = timer_source;
     lbl_12_bss_7C64.field_0198 = 0;
-    fn_12_24B64(&lbl_12_bss_7C64.error_info);
+    sflib_ClearErrorInfo(&lbl_12_bss_7C64.error_info);
     SFTIM_Init(&lbl_12_bss_7C64.timer_work, timer_source);
     SFBUF_Init(&lbl_12_bss_7C64.buffer_work);
     lbl_12_bss_7C64.reset_in_progress = 0;
@@ -218,6 +218,6 @@ s32 fn_12_24C48(SfdLibraryConfig *config) {
     return 0;
 }
 
-s32 fn_12_24D68(const char *version, s32 handle_size) {
+s32 sflib_CheckHandleSize(const char *version, s32 handle_size) {
     return handle_size == sizeof(SfdHandle);
 }

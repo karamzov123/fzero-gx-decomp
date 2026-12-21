@@ -748,50 +748,50 @@ typedef struct fn_12_28304_2_MPVPictureInfo {
     int time_code_pictures;
 } fn_12_28304_2_MPVPictureInfo;
 
-extern s32 fn_12_C218(void *arg0, void *, s32 *result);
-extern int fn_12_24A88(void *, int);
+extern s32 MPVHDEC_DecHeaderMem(void *arg0, void *, s32 *result);
+extern int sflib_RecordError(void *, int);
 extern int SFSET_GetCond(void *, int);
-extern void fn_12_24970();
+extern void sflib_Unlock();
 extern void SFMPVF_EndDrawFrm(void *);
-extern void fn_12_24950();
+extern void sflib_Lock();
 extern void fn_12_33428(u32 *dst, u32 value, u32 count);
-extern void *fn_12_CF2C(void);
-extern int fn_12_A6E8(void *, void *, void *);
-extern int fn_12_CBC8(void *);
-extern int fn_12_CAE4();
+extern void *MPV_Create(void);
+extern int MPV_SetErrCallback(void *, void *, void *);
+extern int MPV_Destroy(void *);
+extern int MPV_SetCondition();
 extern void *SFMPVF_AllocFrm(void *);
 extern u32 SFMPVF_EndRefFrm(void *);
-extern s64 fn_12_335B8(void);
+extern s64 UTY_TmrGetTick(void);
 extern u32 SJRBF_GetFlowCnt(void *, s32, s32);
-extern int fn_12_A858(void *, void *, void *);
+extern int MPV_DecFrame(void *, void *, void *);
 extern void SFTMR_AddTsum(void *, long long elapsed);
 extern void SFBUF_AddRtotSj(void *, s32 buffer, s32 size);
 extern void SFMPVF_FreeFrm(void *);
 extern void SFMPVF_SetGopStat(void *, int state);
 extern void SFMPVF_RefStbyFrm(void *);
 extern void SFMPVF_StbyFrm(void *);
-extern void fn_12_CCB0(void *, void *, void *);
+extern void MPV_GetDecodeCounts(void *, void *, void *);
 extern void SFPLY_AddDecPic(void *, int count, int picture_type);
 extern int fn_12_332DC(int a, int b, int c, int d);
 extern s32 fn_12_A374(s32 arg0, s32 length, s32 count);
 extern void SFTIM_UpdateItime(void *, int);
 extern int SFTIM_GetNextItime(void *, int);
-extern int fn_12_A9C4(void *movie, void *out_a, void *out_b);
+extern int MPV_GetLinkFlags(void *movie, void *out_a, void *out_b);
 extern int SFMPVF_GetNumFrm(void *);
 extern fn_12_26B18_MovieData *SFMPVF_HoldFrm(void *, int *);
 extern void fn_12_269E4(struct fn_12_269E4_Arg0 *arg0, struct fn_12_269E4_Arg1 *arg1, struct fn_12_269E4_Arg2 *arg2);
-void SFTIM_InitTtu(SfdTimerTimeUnit *unit, int scale);
+extern void SFTIM_InitTtu(void *, s32 value);
 extern s32 fn_12_334FC(s32 a, s32 b, s32 c);
-extern void fn_12_CA84(void *decoder, void *buffer, int capacity); /* MPV_SetPicUsrBuf */
-extern void fn_12_CA60(void *decoder, void **buffer, int *size); /* MPV_GetPicUsr */
-extern int fn_12_C2C8(void *decoder, void *);
-extern s32 fn_12_AB60(u32 arg0, u32 arg1);
-extern u8 *fn_12_A0D8(u8 *data, s32 size, u32 mask);
+extern void MPV_SetPicUsrBuf(void *decoder, void *buffer, int capacity); /* MPV_SetPicUsrBuf */
+extern void MPV_GetPicUsr(void *decoder, void **buffer, int *size); /* MPV_GetPicUsr */
+extern int MPVHDEC_DecHeader(void *decoder, void *);
+extern s32 MPV_GetPictureAttrs(u32 arg0, u32 arg1);
+extern u8 *mpv_find_start_code_fwd(u8 *data, s32 size, u32 mask);
 extern int SFPTS_ReadPtsQue(void *, int parameter, const unsigned char *delimiter, void *);
 extern unsigned int UTY_MulDiv(int multiplicand, int multiplier, int divisor);
 extern void SFSET_SetCond(u8 *base, int index, int value);
-extern int fn_12_AB00(void *obj, int *value);
-extern int fn_12_AA38(void *movie, void *out_a, void *out_b, void *out_c);
+extern int MPV_GetBitRate(void *obj, int *value);
+extern int MPV_GetVbvInfo(void *movie, void *out_a, void *out_b, void *out_c);
 extern int SFBUF_GetRingBufSiz(void *, int index);
 extern void *fn_12_57F0(void *dst, const void *src, u32 size);
 extern int SFBUF_RingGetSj(void *, int, void *);
@@ -799,22 +799,21 @@ extern s32 SFBUF_GetRTot(void *, s32 buffer);
 extern int SFCON_IsEndcodeSkip(void *);
 extern int SFCON_ReadTotSmplQue(void *, s32 *samples, s32 *sample_rate);
 extern void SFCON_UpdateConcatTime(void *arg0, int arg1);
-extern void fn_12_2EE48(void *, s32 value);
-extern int fn_12_A2C4(const u8 *data);
+extern int mpv_classify_start_code(const u8 *data);
 extern int SFCON_IsVideoEndcodeSkip(void *);
 extern int SFBUF_GetTermFlg(void *, s32 buffer);
 extern void SFMPVF_TermDec(void *);
 extern int SFBUF_RingGetRead(void *, int, void *);
-extern int fn_12_A7B0(void *, void *);
+extern int MPV_SkipToFrame(void *, void *);
 extern void SFPLY_AddSkipPic(void *, s32 count, s32 picture_type);
 extern void SFBUF_RingAddRead(void *, s32 buffer, s32 size);
 extern int fn_12_29524(fn_12_29524_SfdBufferTransfer *, int, const unsigned char *);
-extern char *fn_12_A1C4(char *text, s32 length, u32 mask);
+extern char *mpv_find_start_code_bwd(char *text, s32 length, u32 mask);
 int SFBUF_RingGetDataSiz(fn_12_298AC_SfdHandle *handle, int buffer_index);
 extern void SFBUF_RingSetDlm(u8 *module, int index, void *movie, void *stream);
 void SFBUF_RingGetDlm(fn_12_298AC_SfdHandle *handle, int buffer_index, unsigned char **position, unsigned char **end_position);
 extern int fn_12_23F00(void *);
-extern s32 fn_12_24990();
+extern s32 sflib_CheckHandle();
 extern int fn_12_298AC(fn_12_298AC_SfdHandle *handle, int *active_size, int *delimiter_type);
 extern int SFBUF_GetPrepFlg(void *, int value);
 extern int SFMPVF_IsTermDec(void *);
@@ -823,8 +822,8 @@ extern int SFTRN_IsSetup(void *, int value);
 extern void SFBUF_SetPrepFlg(void *, int value, int flag);
 extern void SFBUF_SetTermFlg(void *base, int index, int value);
 extern int fn_12_29FF8();
-extern void fn_12_D038(void);
-extern s32 fn_12_D0B8(s32 id, void *buf);
+extern void MPV_Finish(void);
+extern s32 MPV_Init(s32 id, void *buf);
 extern u32 SFMPVF_IsNextFrmReady(u32);
 
 extern void (*const lbl_12_rodata_BD8[14])(void);
@@ -876,9 +875,9 @@ static inline const unsigned char *fn_12_29524_sfmpv_SearchTransferDelimiter(fn_
     long head;
     int i;
     int found_code;
-    delimiter = ((const unsigned char *)fn_12_A0D8( (u8 *)(const unsigned char *)(transfer->chunks[0].data), transfer->chunks[0].len, delimiter_mask));
+    delimiter = ((const unsigned char *)mpv_find_start_code_fwd( (u8 *)(const unsigned char *)(transfer->chunks[0].data), transfer->chunks[0].len, delimiter_mask));
     if (delimiter != 0) {
-        *code = ((int)fn_12_A2C4( (const u8 *)(const unsigned char *)(delimiter)));
+        *code = ((int)mpv_classify_start_code( (const u8 *)(const unsigned char *)(delimiter)));
         return delimiter;
     }
     if (transfer->chunks[1].len == 0) {
@@ -889,15 +888,15 @@ static inline const unsigned char *fn_12_29524_sfmpv_SearchTransferDelimiter(fn_
     memcpy(boundary, transfer->chunks[0].data + transfer->chunks[0].len - tail, tail);
     memcpy(boundary + tail, transfer->chunks[1].data, head);
     for (i = 0; i < tail + head - 3; i++) {
-        found_code = ((int)fn_12_A2C4( (const u8 *)(const unsigned char *)(boundary + i)));
+        found_code = ((int)mpv_classify_start_code( (const u8 *)(const unsigned char *)(boundary + i)));
         if ((found_code & delimiter_mask) != 0) {
             *code = found_code;
             return transfer->chunks[0].data + transfer->chunks[0].len - tail + i;
         }
     }
-    delimiter = ((const unsigned char *)fn_12_A0D8( (u8 *)(const unsigned char *)(transfer->chunks[1].data), transfer->chunks[1].len, delimiter_mask));
+    delimiter = ((const unsigned char *)mpv_find_start_code_fwd( (u8 *)(const unsigned char *)(transfer->chunks[1].data), transfer->chunks[1].len, delimiter_mask));
     if (delimiter != 0) {
-        *code = ((int)fn_12_A2C4( (const u8 *)(const unsigned char *)(delimiter)));
+        *code = ((int)mpv_classify_start_code( (const u8 *)(const unsigned char *)(delimiter)));
         return delimiter;
     }
     return 0;
@@ -974,8 +973,8 @@ int fn_12_2A5C8(fn_12_2A5C8_MovieModule *arg0, int arg1, int arg2) {
 
     if (arg0 == 0) {
         result = 0;
-    } else if (fn_12_24990(arg0, arg1)) {
-        return fn_12_24A88(0, 0xff000181);
+    } else if (sflib_CheckHandle(arg0, arg1)) {
+        return sflib_RecordError(0, 0xff000181);
     } else {
         result = *(int *)arg0->field_1b30;
     }
@@ -983,16 +982,16 @@ int fn_12_2A5C8(fn_12_2A5C8_MovieModule *arg0, int arg1, int arg2) {
     if (arg1 == 5) {
         arg2 = 0;
     }
-    if (fn_12_CAE4(result, arg1, arg2)) {
-        return fn_12_24A88((void *)arg0, 0xff000f12);
+    if (MPV_SetCondition(result, arg1, arg2)) {
+        return sflib_RecordError((void *)arg0, 0xff000f12);
     }
     return 0;
 }
 
 int fn_12_2A55C(void *arg0, int *arg1) {
     *arg1 = 0;
-    if (fn_12_24990(arg0, arg1)) {
-        return fn_12_24A88(0, 0xff000182);
+    if (sflib_CheckHandle(arg0, arg1)) {
+        return sflib_RecordError(0, 0xff000182);
     }
     *arg1 = SFMPVF_GetNumFrm(arg0);
     return 0;
@@ -1001,11 +1000,11 @@ int fn_12_2A55C(void *arg0, int *arg1) {
 u32 fn_12_2A508(u32 arg0) {
     u32 v0;
     u32 t0, t1, t2;
-    t0 = ((u32)fn_12_24990(arg0));
+    t0 = ((u32)sflib_CheckHandle(arg0));
     v0 = t0;
     if ((s32)t0 != 0) {
     v0 = 0;
-    t1 = ((u32)fn_12_24A88((void *)v0, (0xFF000000 + 387)));
+    t1 = ((u32)sflib_RecordError((void *)v0, (0xFF000000 + 387)));
     v0 = t1;
     v0 = 0;
     } else {
@@ -1047,8 +1046,8 @@ int fn_12_2A434(fn_12_2A434_MovieModule *module, void *source, int count, int st
     MovieQueue *queue;
     int i;
 
-    if (fn_12_24990(module, source)) {
-        return fn_12_24A88((void *)(void *)(0), 0xff000185);
+    if (sflib_CheckHandle(module, source)) {
+        return sflib_RecordError((void *)(void *)(0), 0xff000185);
     }
 
     state = module->state;
@@ -1078,9 +1077,9 @@ s32 fn_12_2A34C(void) {
     b = 0x204;
 
     if (a != 0x50) {
-        err = fn_12_24A88((void *)(void *)(0), 0xff000f1a);
+        err = sflib_RecordError((void *)(void *)(0), 0xff000f1a);
     } else if (b > 0x204) {
-        err = fn_12_24A88((void *)(void *)(0), 0xff000f1a);
+        err = sflib_RecordError((void *)(void *)(0), 0xff000f1a);
     } else {
         err = 0;
     }
@@ -1090,9 +1089,9 @@ s32 fn_12_2A34C(void) {
         }
     }
 
-    err = fn_12_D0B8(8, lbl_12_bss_9710);
+    err = MPV_Init(8, lbl_12_bss_9710);
     if (err != 0) {
-        fn_12_24A88((void *)(void *)(0), err == 0xff03ff05 ? 0xff000f13 : 0xff000f01);
+        sflib_RecordError((void *)(void *)(0), err == 0xff03ff05 ? 0xff000f13 : 0xff000f01);
     } else {
         memset((u8 *)state + 0x4c, 0, 0x24);
         memset((u8 *)state + 0x44, 0, 8);
@@ -1105,7 +1104,7 @@ s32 fn_12_2A34C(void) {
 /* --- rel/movie_module/fn_12_2A328.c --- */
 
 int fn_12_2A328(void) {
-    fn_12_D038();
+    MPV_Finish();
     return 0;
 }
 
@@ -1130,16 +1129,16 @@ static inline int sfmpv_SetMpvCondCore(fn_12_29FF8_2_MovieModule *handle, int co
     if (handle == 0) {
         decoder = 0;
     } else {
-        if (fn_12_24990(handle) != 0) {
-            return fn_12_24A88(0, 0xFF000181);
+        if (sflib_CheckHandle(handle) != 0) {
+            return sflib_RecordError(0, 0xFF000181);
         }
         decoder = ((fn_12_29FF8_MovieState *)handle->field_1b30)->field_0;
     }
     if (condition == 5) {
         value = 0;
     }
-    if (fn_12_CAE4(decoder, condition, value) != 0) {
-        return fn_12_24A88(handle, 0xFF000F12);
+    if (MPV_SetCondition(decoder, condition, value) != 0) {
+        return sflib_RecordError(handle, 0xFF000F12);
     }
     return 0;
 }
@@ -1181,7 +1180,7 @@ static inline int sfmpv_IsEnoughData(fn_12_29FF8_2_MovieModule *handle)
     if (handle->field_78 != 0 && handle->field_f4 == 0) {
         return 1;
     }
-    fn_12_AB00(decoder, &bit_rate);
+    MPV_GetBitRate(decoder, &bit_rate);
     if (bit_rate == 0x3FFFF) {
         return 1;
     }
@@ -1285,10 +1284,10 @@ static inline const unsigned char *sfmpv_BsearchTransferDelimiter(const fn_12_29
         long tail;
         long head;
         int i;
-        delimiter = ((void *)fn_12_A1C4( (char *)(const unsigned char *)(transfer->chunks[1].data + transfer->chunks[1].len),
+        delimiter = ((void *)mpv_find_start_code_bwd( (char *)(const unsigned char *)(transfer->chunks[1].data + transfer->chunks[1].len),
                                transfer->chunks[1].len, delimiter_mask));
         if (delimiter != 0) {
-            *code = ((int)fn_12_A2C4( (const u8 *)(const unsigned char *)(delimiter)));
+            *code = ((int)mpv_classify_start_code( (const u8 *)(const unsigned char *)(delimiter)));
             return delimiter;
         }
         tail = transfer->chunks[0].len < 3 ? transfer->chunks[0].len : 3;
@@ -1296,17 +1295,17 @@ static inline const unsigned char *sfmpv_BsearchTransferDelimiter(const fn_12_29
         memcpy(boundary, transfer->chunks[0].data + transfer->chunks[0].len - tail, tail);
         memcpy(boundary + tail, transfer->chunks[1].data, head);
         for (i = 0; i < tail + head - 3; i++) {
-            int found_code = ((int)fn_12_A2C4( (const u8 *)(const unsigned char *)(boundary + i)));
+            int found_code = ((int)mpv_classify_start_code( (const u8 *)(const unsigned char *)(boundary + i)));
             if ((found_code & delimiter_mask) != 0) {
                 *code = found_code;
                 return transfer->chunks[0].data + transfer->chunks[0].len - tail + i;
             }
         }
     }
-    delimiter = ((void *)fn_12_A1C4( (char *)(const unsigned char *)(transfer->chunks[0].data + transfer->chunks[0].len),
+    delimiter = ((void *)mpv_find_start_code_bwd( (char *)(const unsigned char *)(transfer->chunks[0].data + transfer->chunks[0].len),
                            transfer->chunks[0].len, delimiter_mask));
     if (delimiter != 0) {
-        *code = ((int)fn_12_A2C4( (const u8 *)(const unsigned char *)(delimiter)));
+        *code = ((int)mpv_classify_start_code( (const u8 *)(const unsigned char *)(delimiter)));
         return delimiter;
     }
     return 0;
@@ -1316,7 +1315,7 @@ static inline int sfmpv_ChkRingSpace(fn_12_298AC_SfdHandle *handle) {
     int buffer_index = handle->transports[2].parameter_10;
     if (SFBUF_GetRingBufSiz( (fn_12_284F8_SfdHandle *)(fn_12_298AC_SfdHandle *)(handle), buffer_index) - SFBUF_RingGetDataSiz(handle, buffer_index) <
         handle->ring_alignment) {
-        return fn_12_24A88((void *)(fn_12_298AC_SfdHandle *)(handle), 0xFF000F1C);
+        return sflib_RecordError((void *)(fn_12_298AC_SfdHandle *)(handle), 0xFF000F1C);
     }
     return 0;
 }
@@ -1374,7 +1373,7 @@ int fn_12_298AC(fn_12_298AC_SfdHandle *handle, int *active_size, int *delimiter_
     if (cached_delimiter == 0) {
         return sfmpv_ChkRingSpace(handle);
     }
-    switch (((int)fn_12_A2C4( (const u8 *)(const unsigned char *)(cached_delimiter)))) {
+    switch (((int)mpv_classify_start_code( (const u8 *)(const unsigned char *)(cached_delimiter)))) {
     case 8:
         if ((type & 0x40) != 0) {
             const unsigned char *next = fn_12_29524_sfmpv_SearchTransferDelimiter(&transfer, 8, &ignored_code);
@@ -1436,7 +1435,7 @@ int fn_12_29524(fn_12_29524_SfdBufferTransfer *transfer, int current_type, const
     } else {
         return 1;
     }
-    type = ((int)fn_12_A2C4( (const u8 *)(const unsigned char *)(delimiter_bytes)));
+    type = ((int)mpv_classify_start_code( (const u8 *)(const unsigned char *)(delimiter_bytes)));
     switch (type) {
     case 8:
         if ((current_type & 0x40) != 0) {
@@ -1539,7 +1538,7 @@ static inline void sfmpv_SkipEndcode(b_fn_12_28CC4_SfdHandle *handle, b_fn_12_28
         b_fn_12_28CC4_SJCK chunk;
 
         stream->interface->get_chunk(stream, 1, 4, &chunk);
-        if (chunk.len == 4 && fn_12_A2C4(chunk.data) == 0x80) {
+        if (chunk.len == 4 && mpv_classify_start_code(chunk.data) == 0x80) {
             stream->interface->put_chunk(stream, 0, &chunk);
             SFBUF_AddRtotSj(handle, handle->video_buffer, 4);
         } else {
@@ -1605,8 +1604,8 @@ static inline int sfmpv_UpdateConcatTime(b_fn_12_28CC4_SfdHandle *handle) {
         SFCON_UpdateConcatTime(handle, concat_time);
         work->concat_count++;
     }
-    fn_12_2EE48(&timer->initial, 0x7FFFFFFF);
-    fn_12_2EE48(&timer->maximum, -1);
+    SFTIM_InitTtu(&timer->initial, 0x7FFFFFFF);
+    SFTIM_InitTtu(&timer->maximum, -1);
     work->decode_mode = 0xC0;
     return 0;
 }
@@ -1633,7 +1632,7 @@ static inline int sfmpv_SkipFrm(b_fn_12_28CC4_SfdHandle *handle, b_fn_12_28CC4_S
         *previous = *current;
     }
     flow_before = SJRBF_GetFlowCnt(stream, 0, 1);
-    result = fn_12_A7B0(decoder, stream);
+    result = MPV_SkipToFrame(decoder, stream);
     consumed = SJRBF_GetFlowCnt(stream, 0, 1) - flow_before;
     switch (result) {
     case 0:
@@ -1643,18 +1642,18 @@ static inline int sfmpv_SkipFrm(b_fn_12_28CC4_SfdHandle *handle, b_fn_12_28CC4_S
         if (consumed > 0) {
             result = 0;
         } else {
-            result = fn_12_24A88(handle, -2);
+            result = sflib_RecordError(handle, -2);
         }
         break;
     case -3:
         if (consumed > 0) {
             result = 0;
         } else {
-            result = fn_12_24A88(handle, -3);
+            result = sflib_RecordError(handle, -3);
         }
         break;
     default:
-        result = fn_12_24A88(handle, 0xFF000F07);
+        result = sflib_RecordError(handle, 0xFF000F07);
         break;
     }
     SFBUF_AddRtotSj(handle, handle->video_buffer, consumed);
@@ -1683,9 +1682,9 @@ static inline const u8 *sfmpv_SearchTransferDelimiter(b_fn_12_28CC4_SfdBufferTra
     long head;
     int i;
     int found_code;
-    delimiter = fn_12_A0D8(transfer->chunks[0].data, transfer->chunks[0].len, delimiter_mask);
+    delimiter = mpv_find_start_code_fwd(transfer->chunks[0].data, transfer->chunks[0].len, delimiter_mask);
     if (delimiter != 0) {
-        *code = fn_12_A2C4(delimiter);
+        *code = mpv_classify_start_code(delimiter);
         return delimiter;
     }
     if (transfer->chunks[1].len == 0) {
@@ -1696,15 +1695,15 @@ static inline const u8 *sfmpv_SearchTransferDelimiter(b_fn_12_28CC4_SfdBufferTra
     memcpy(boundary, transfer->chunks[0].data + transfer->chunks[0].len - tail, tail);
     memcpy(boundary + tail, transfer->chunks[1].data, head);
     for (i = 0; i < tail + head - 3; i++) {
-        found_code = fn_12_A2C4(boundary + i);
+        found_code = mpv_classify_start_code(boundary + i);
         if ((found_code & delimiter_mask) != 0) {
             *code = found_code;
             return transfer->chunks[0].data + transfer->chunks[0].len - tail + i;
         }
     }
-    delimiter = fn_12_A0D8(transfer->chunks[1].data, transfer->chunks[1].len, delimiter_mask);
+    delimiter = mpv_find_start_code_fwd(transfer->chunks[1].data, transfer->chunks[1].len, delimiter_mask);
     if (delimiter != 0) {
-        *code = fn_12_A2C4(delimiter);
+        *code = mpv_classify_start_code(delimiter);
         return delimiter;
     }
     return 0;
@@ -1836,19 +1835,19 @@ static inline int check_result(fn_12_284F8_2_SfdHandle *handle, int result, int 
         if (consumed > 0) {
             error = 0;
         } else {
-            error = fn_12_24A88((void *)(fn_12_284F8_2_SfdHandle *)(handle), -2);
+            error = sflib_RecordError((void *)(fn_12_284F8_2_SfdHandle *)(handle), -2);
         }
         break;
     case -3:
         if (consumed > 0) {
             error = 0;
         } else {
-            error = fn_12_24A88((void *)(fn_12_284F8_2_SfdHandle *)(handle), -3);
+            error = sflib_RecordError((void *)(fn_12_284F8_2_SfdHandle *)(handle), -3);
         }
         break;
     case -1:
     default:
-        error = fn_12_24A88((void *)(fn_12_284F8_2_SfdHandle *)(handle), error_code);
+        error = sflib_RecordError((void *)(fn_12_284F8_2_SfdHandle *)(handle), error_code);
         break;
     }
     return error;
@@ -1910,7 +1909,7 @@ static inline int get_pts(fn_12_284F8_2_SfdHandle *handle, fn_12_284F8_2_MPVPict
     work = handle->video_work;
     pts = -1;
     parameter = handle->video_parameter;
-    delimiter = ((const unsigned char *)fn_12_A0D8( (u8 *)(const unsigned char *)(chunk->data), chunk->len, 4));
+    delimiter = ((const unsigned char *)mpv_find_start_code_fwd( (u8 *)(const unsigned char *)(chunk->data), chunk->len, 4));
     if (delimiter != 0) {
         SFPTS_ReadPtsQue( (fn_12_284F8_SfdHandle *)(fn_12_284F8_2_SfdHandle *)(handle), parameter, delimiter, &entry);
         if (entry.unk_0 >= 0) {
@@ -2008,10 +2007,10 @@ static inline int set_sequence(fn_12_284F8_2_SfdHandle *handle, void *decoder, f
     if (settings->unk_10 != 0) {
         return 0;
     }
-    if (fn_12_AB00(decoder, &bit_rate) != 0) {
-        return fn_12_24A88((void *)(fn_12_284F8_2_SfdHandle *)(handle), 0xFF000F16);
+    if (MPV_GetBitRate(decoder, &bit_rate) != 0) {
+        return sflib_RecordError((void *)(fn_12_284F8_2_SfdHandle *)(handle), 0xFF000F16);
     }
-    fn_12_AA38(decoder, (void *)(int *)(&value_a), (void *)(int *)(&value_b), (void *)(int *)(&value_c));
+    MPV_GetVbvInfo(decoder, (void *)(int *)(&value_a), (void *)(int *)(&value_b), (void *)(int *)(&value_c));
     if (SFSET_GetCond( (fn_12_270AC_2_MovieObject *)(fn_12_284F8_2_SfdHandle *)(handle), 0x3C) == 0) {
         work->unk_E4 = 0;
     } else {
@@ -2063,18 +2062,18 @@ int fn_12_284F8(fn_12_284F8_2_SfdHandle *handle, SJCK *chunk, SJ *stream, int fl
     work = handle->video_work;
     decoder = work->decoder;
     picture = &work->picture_info;
-    fn_12_CA84(decoder, work->picture_buffer, work->picture_buffer_capacity);
+    MPV_SetPicUsrBuf(decoder, work->picture_buffer, work->picture_buffer_capacity);
     before = ((int)SJRBF_GetFlowCnt((void *)(SJ *)(stream), 0, 1));
-    error = fn_12_C2C8(decoder, stream);
+    error = MPVHDEC_DecHeader(decoder, stream);
     consumed = ((int)SJRBF_GetFlowCnt((void *)(SJ *)(stream), 0, 1)) - before;
     error = check_result(handle, error, consumed, 0xFF000F04);
     SFBUF_AddRtotSj( (fn_12_28CC4_SfdHandle *)(fn_12_284F8_2_SfdHandle *)(handle), handle->video_parameter, consumed);
     if (error != 0) {
         return error;
     }
-    fn_12_CA60(decoder, 0, &work->picture_buffer_size);
-    if (fn_12_AB60( (u32)(void *)(decoder), (u32)(fn_12_284F8_2_MPVPictureInfo *)(picture)) != 0) {
-        return fn_12_24A88((void *)(fn_12_284F8_2_SfdHandle *)(handle), 0xFF000F05);
+    MPV_GetPicUsr(decoder, 0, &work->picture_buffer_size);
+    if (MPV_GetPictureAttrs( (u32)(void *)(decoder), (u32)(fn_12_284F8_2_MPVPictureInfo *)(picture)) != 0) {
+        return sflib_RecordError((void *)(fn_12_284F8_2_SfdHandle *)(handle), 0xFF000F05);
     }
     if (work->unk_DC != picture->unk_30) {
         work->unk_DC = picture->unk_30;
@@ -2697,7 +2696,7 @@ int fn_12_27C58(fn_12_27C58_SfdHandle *handle, SfdMpvPlaybackSettings *settings)
     frame_size = luma_size + chroma_size * 2 + 0x20;
     configured_size = sfmpv_CalcFrameSize(configured_width, configured_height);
     if (frame_size * 2 > configured_size * 2) {
-        return fn_12_24A88((void *)(fn_12_27C58_SfdHandle *)(handle), 0xFF000F17);
+        return sflib_RecordError((void *)(fn_12_27C58_SfdHandle *)(handle), 0xFF000F17);
     }
     frame_buffer =
         (unsigned char *)
@@ -2715,7 +2714,7 @@ int fn_12_27C58(fn_12_27C58_SfdHandle *handle, SfdMpvPlaybackSettings *settings)
             used_size += frame_size;
         }
         if (frame_count < requested_count) {
-            return fn_12_24A88((void *)(fn_12_27C58_SfdHandle *)(handle), 0xFF000F17);
+            return sflib_RecordError((void *)(fn_12_27C58_SfdHandle *)(handle), 0xFF000F17);
         }
         reference_buffer = (unsigned char *)work->fields.view_setup_values.setup_values.fields
                                .view_reference_buffer.reference_buffer;
@@ -2865,7 +2864,7 @@ static inline void update_pic_stat(b_fn_12_27884_MovieModule *movie, void *v0, i
     if (I(work, 0xe0) != 0) {
         int a;
         int b;
-        fn_12_A9C4(decoder, &a, &b);
+        MPV_GetLinkFlags(decoder, &a, &b);
         if (a == 0 && b == 1) state = 2;
         if (a == 1) state = 5;
     }
@@ -3040,19 +3039,19 @@ static inline int sfmpv_ChkDecRet(b_fn_12_27478_SfdHandle *handle, int result, i
         if (consumed > 0) {
             error = 0;
         } else {
-            error = fn_12_24A88(handle, -2);
+            error = sflib_RecordError(handle, -2);
         }
         break;
     case -3:
         if (consumed > 0) {
             error = 0;
         } else {
-            error = fn_12_24A88(handle, -3);
+            error = sflib_RecordError(handle, -3);
         }
         break;
     case -1:
     default:
-        error = fn_12_24A88(handle, error_code);
+        error = sflib_RecordError(handle, error_code);
         break;
     }
     return error;
@@ -3094,11 +3093,11 @@ int fn_12_27478(b_fn_12_27478_SfdHandle *handle, b_fn_12_27478_SJ *stream) {
     }
     sfmpv_SetVofst(handle);
 
-    start = fn_12_335B8();
+    start = UTY_TmrGetTick();
     flow_before = SJRBF_GetFlowCnt(stream, 0, 1);
-    result = fn_12_A858(decoder, stream, &buffers);
+    result = MPV_DecFrame(decoder, stream, &buffers);
     consumed = SJRBF_GetFlowCnt(stream, 0, 1) - flow_before;
-    SFTMR_AddTsum(&handle->timer_summaries[picture->picture_type], fn_12_335B8() - start);
+    SFTMR_AddTsum(&handle->timer_summaries[picture->picture_type], UTY_TmrGetTick() - start);
     handle->error_field_0C += buffers.decoded_dct_count;
     handle->error_field_10 += buffers.skipped_dct_count;
     error = sfmpv_ChkDecRet(handle, result, consumed, 0xFF000F06);
@@ -3125,7 +3124,7 @@ int fn_12_27478(b_fn_12_27478_SfdHandle *handle, b_fn_12_27478_SJ *stream) {
             } else {
                 SFMPVF_StbyFrm(frame);
             }
-            fn_12_CCB0(decoder, &handle->runtime_field_08, &handle->runtime_field_0C);
+            MPV_GetDecodeCounts(decoder, &handle->runtime_field_08, &handle->runtime_field_0C);
             SFPLY_AddDecPic(handle, 1, picture->picture_type);
             work->field_084 = 0;
         }
@@ -3289,25 +3288,25 @@ int fn_12_270AC(b_fn_12_270AC_MovieObject *movie) {
         return result;
     }
 
-    movie_slot = fn_12_CF2C();
+    movie_slot = MPV_Create();
     if (movie_slot == 0) {
-        return fn_12_24A88(movie, (int)0xff000f0a);
+        return sflib_RecordError(movie, (int)0xff000f0a);
     }
 
-    if (fn_12_A6E8(movie_slot, fn_12_26D24, movie) != 0) {
-        fn_12_CBC8(movie_slot);
-        return fn_12_24A88(movie, (int)0xff000f0b);
+    if (MPV_SetErrCallback(movie_slot, fn_12_26D24, movie) != 0) {
+        MPV_Destroy(movie_slot);
+        return sflib_RecordError(movie, (int)0xff000f0b);
     }
 
-    fn_12_CAE4(movie_slot, 1, SFSET_GetCond(movie, 0));
-    fn_12_CAE4(movie_slot, 2, SFSET_GetCond(movie, 1));
-    fn_12_CAE4(movie_slot, 3, 0);
-    fn_12_CAE4(movie_slot, 4, 0);
-    fn_12_CAE4(movie_slot, 5, 0);
-    fn_12_CAE4(movie_slot, 6, movie->field_0038);
-    fn_12_CAE4(movie_slot, 7, 0x7fffffff);
-    fn_12_CAE4(movie_slot, 8, 0);
-    fn_12_CAE4(movie_slot, 9, 0);
+    MPV_SetCondition(movie_slot, 1, SFSET_GetCond(movie, 0));
+    MPV_SetCondition(movie_slot, 2, SFSET_GetCond(movie, 1));
+    MPV_SetCondition(movie_slot, 3, 0);
+    MPV_SetCondition(movie_slot, 4, 0);
+    MPV_SetCondition(movie_slot, 5, 0);
+    MPV_SetCondition(movie_slot, 6, movie->field_0038);
+    MPV_SetCondition(movie_slot, 7, 0x7fffffff);
+    MPV_SetCondition(movie_slot, 8, 0);
+    MPV_SetCondition(movie_slot, 9, 0);
     *(void **)movie_data = movie_slot;
     return 0;
 }
@@ -3414,7 +3413,7 @@ s32 fn_12_26D68(Sig_fn_12_24A88_MovieObject *movie, b_fn_12_26D68_MovieSetup *se
     err = 0;
 done:
     if (err != 0) {
-        return fn_12_24A88(movie, 0xff000f15);
+        return sflib_RecordError(movie, 0xff000f15);
     }
 
     setup->info = *(b_fn_12_26D68_MovieInfo *)&lbl_12_bss_96EC;
@@ -3490,7 +3489,7 @@ void fn_12_26D24(b_fn_12_26D24_Sig_fn_12_24A88_MovieObject *movie, s32 code) {
     case 0:
         break;
     default:
-        fn_12_24A88(movie, code);
+        sflib_RecordError(movie, code);
         break;
     }
 }
@@ -3525,8 +3524,8 @@ int fn_12_26C2C(fn_12_26C2C_MovieModule *module) {
     memcpy(&globals[17], &entry->field28, 8);
     memcpy(&globals[1], entry->payload, 0x40);
 
-    if (fn_12_CBC8(movie) != 0) {
-        return fn_12_24A88(module, 0xff000f0c);
+    if (MPV_Destroy(movie) != 0) {
+        return sflib_RecordError(module, 0xff000f0c);
     } else {
         entry->data = 0;
         return 0;
@@ -3588,13 +3587,13 @@ int fn_12_26C04(void) {
 /* --- rel/movie_module/fn_12_26BDC.c --- */
 
 void fn_12_26BDC(void *arg) {
-    fn_12_24A88((void *)(void *)(arg), 0xff000f0d);
+    sflib_RecordError((void *)(void *)(arg), 0xff000f0d);
 }
 
 /* --- rel/movie_module/fn_12_26BB4.c --- */
 
 void fn_12_26BB4(int arg0) {
-    fn_12_24A88((void *)arg0, 0xff000f0d);
+    sflib_RecordError((void *)arg0, 0xff000f0d);
 }
 
 /* --- rel/movie_module/fn_12_26B18.c --- */
@@ -3630,13 +3629,16 @@ int fn_12_26B18(fn_12_26B18_MovieObject *movie, fn_12_26B18_MovieData **out) {
 
 
 void fn_12_269E4(struct fn_12_269E4_Arg0 *arg0, struct fn_12_269E4_Arg1 *arg1, struct fn_12_269E4_Arg2 *arg2) {
-    u32 v1;
+    struct {
+        u8 pad_0[0x70];
+        u32 unk_70;
+    } *v1;
     SfdMpvFrameEntry *entry;
     entry = (SfdMpvFrameEntry *)arg0->unk_1138[arg0->unk_1B3C].unk_28;
-    v1 = arg0->unk_1B30;
+    v1 = (void *)arg0->unk_1B30;
     arg2->unk_0 = &entry->info;
     entry->state = 1;
-    *(u32 *)((u8 *)v1 + 112) = (u32)arg1;
+    v1->unk_70 = (u32)arg1;
     arg2->unk_0->unk_0 = arg1->unk_28;
     arg2->unk_0->unk_4 = arg1->unk_2C;
     arg2->unk_0->unk_8 = arg1->unk_30;
@@ -3680,21 +3682,21 @@ int fn_12_2692C(void *arg0, void *arg1) {
     void *entry;
     int result;
 
-    fn_12_24970(local);
+    sflib_Unlock(local);
     index = obj->unk_1B3C;
     context = obj->unk_1B30;
     entry = (u8 *)arg0 + index * 0x74;
     entry = *(void **)((u8 *)entry + 0x1160);
     if (*(int *)entry != 1) {
-        result = fn_12_24A88((void *)(fn_12_267C0_2_MovieObject *)(arg0), 0xff000f0e);
+        result = sflib_RecordError((void *)(fn_12_267C0_2_MovieObject *)(arg0), 0xff000f0e);
     } else if ((u8 *)entry + 4 != (u8 *)arg1) {
-        result = fn_12_24A88((void *)(fn_12_267C0_2_MovieObject *)(arg0), 0xff000f0f);
+        result = sflib_RecordError((void *)(fn_12_267C0_2_MovieObject *)(arg0), 0xff000f0f);
     } else {
         *(int *)entry = 0;
         SFMPVF_EndDrawFrm(*(void **)((u8 *)context + 0x70));
         result = 0;
     }
-    fn_12_24950(local);
+    sflib_Lock(local);
     return result;
 }
 
@@ -3727,8 +3729,8 @@ static inline int sfmpv_SeekVhdr(fn_12_267C0_2_MovieObject *self, int *restored)
     raw_header = &cache->raw_header;
     header.data = raw_header->data;
     header.len = raw_header->size;
-    if (fn_12_C218(decoder, &header, &consumed) != 0) {
-        return fn_12_24A88(self, 0xff000f1b);
+    if (MPVHDEC_DecHeaderMem(decoder, &header, &consumed) != 0) {
+        return sflib_RecordError(self, 0xff000f1b);
     }
     *restored = 1;
     return 0;
