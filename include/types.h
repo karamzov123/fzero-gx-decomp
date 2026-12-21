@@ -25,11 +25,13 @@ typedef int BOOL;
 typedef unsigned long size_t;
 typedef unsigned long uintptr_t;
 typedef signed long intptr_t;
+#elif defined(__SIZE_TYPE__) && defined(__UINTPTR_TYPE__) && defined(__INTPTR_TYPE__)
+/* Bionic's <stdint.h> also brings in wchar_t, which conflicts with MSL. */
+typedef __SIZE_TYPE__ size_t;
+typedef __UINTPTR_TYPE__ uintptr_t;
+typedef __INTPTR_TYPE__ intptr_t;
 #else
-/* Request only size_t where supported: MSL declares its own wchar_t. */
-#define __need_size_t
 #include <stddef.h>
-#undef __need_size_t
 #include <stdint.h>
 #endif
 
