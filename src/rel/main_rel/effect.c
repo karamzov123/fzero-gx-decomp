@@ -5503,6 +5503,7 @@ void fn_1_61C84(void) {
 
 /* fzgx:begin fn_1_61C88 */
 void fn_1_61C88(void) {
+    extern int fn_1_61D08(void);
     fn_1_61D08();
 }
 /* fzgx:end fn_1_61C88 */

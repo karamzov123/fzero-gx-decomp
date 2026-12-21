@@ -370,7 +370,10 @@ void screen_effect_create_heap(u32 size) {
     }
     lbl_1_bss_6C8E0 = size;
     lbl_1_bss_6C8DC = (u32)fn_1_45D0(__OSCurrHeap, size, (const char *)lbl_1_data_1DAC0, __LINE__);
-    lbl_1_bss_6C8E4 = fn_80008F88((void *)lbl_1_bss_6C8DC, (void *)(lbl_1_bss_6C8DC + lbl_1_bss_6C8E0));
+    {
+        extern int fn_80008F88(void *start, void *end);
+        lbl_1_bss_6C8E4 = fn_80008F88((void *)lbl_1_bss_6C8DC, (void *)(lbl_1_bss_6C8DC + lbl_1_bss_6C8E0));
+    }
 }
 
 void fn_1_72648(void) {

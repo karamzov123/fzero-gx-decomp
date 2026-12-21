@@ -2410,6 +2410,7 @@ void fn_1_2B684(Fn2B684Obj *obj);
 void fn_1_2BA48(St *p);
 void fn_1_2BBD0(Fn_1_2BBD0 *self, Fn_1_2BBD0Arg *other, f32 threshold);
 f32 fn_1_2BD30(StcoliObj2BD30 *obj, StcoliOut2BD30 *out, Vec3 *src);
+struct Fn_1_2BF8C_Machine;
 s32 fn_1_2BF8C(struct Fn_1_2BF8C_Machine *arg0);
 u32 fn_1_2C688(u32 arg0, u32 arg1, u32 arg2);
 

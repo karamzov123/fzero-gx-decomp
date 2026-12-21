@@ -4553,7 +4553,7 @@ void fn_1_1902C(StcoliNode *node, StcoliVec *vec, void *arg3, f32 value) {
 
 /* fzgx:begin fn_1_192E8 */
 
-#define fabsf(x) __fabsf(x)
+#define fabsf(x) PPC_FABSF(x)
 
 static inline int fn_1_192E8_allowed(struct fn_1_192E8_Context *ctx,
     struct fn_1_192E8_Arg4 *wall, int id, int side)
@@ -4897,8 +4897,8 @@ void fn_1_19AE0(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg *seg, Vec3 *scale, Ctx *ct
         for (i = 0; i < lbl_801A66CC->coli.num_contacts; i++, c++) {
             if (c->flags != 0) {
                 lbl_8006E1B0((void *)&c->position, (void *)&lbl_801A66CC->scratchVec);
-                if (__fabsf(lbl_801A66CC->scratchVec.x) <= half - 0.1f) {
-                    y = __fabsf(lbl_801A66CC->scratchVec.y);
+                if (PPC_FABSF(lbl_801A66CC->scratchVec.x) <= half - 0.1f) {
+                    y = PPC_FABSF(lbl_801A66CC->scratchVec.y);
                     if (y <= seg->unk_40 || y <= seg->unk_3C) {
                         if (ctx != NULL) {
                             ctx->unk_0->unk_3C[lbl_801A66CC->coli.contact_ids[i]] &= 0x3FFF3FFF;
@@ -4982,7 +4982,7 @@ void fn_1_19AE0(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg *seg, Vec3 *scale, Ctx *ct
             c = up;
         }
         psvec_sub_scale_add(&p0, &p1, t, &delta, &pt);
-        if (__fabsf(pt.x) <= w ||
+        if (PPC_FABSF(pt.x) <= w ||
             (!FLAG_BIT(hit, 25) && (arg2 & 0x02000000) && in &&
              ((pt.x > 0.0f && (seg->unk_0 & 0x800) &&
                coli_bit(ctx->unk_4->unk_3C[ctx->unk_0->unk_0], 1)) ||
@@ -5100,7 +5100,7 @@ void fn_1_19AE0(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg *seg, Vec3 *scale, Ctx *ct
         if (arg0->x >= v.x) {
             t2 = (arg1->x - v.x) / (arg1->x - arg0->x);
             if (!fn_1_19AE0_finite(t2)) t2 = 0.0f;
-            if (__fabsf(arg1->y + (t2 * (arg0->y - arg1->y)) - v.y) <= seg->unk_40) {
+            if (PPC_FABSF(arg1->y + (t2 * (arg0->y - arg1->y)) - v.y) <= seg->unk_40) {
                 c = &lbl_801A66CC->coli.contacts[lbl_801A66CC->coli.num_contacts];
                 c->flags = 0;
                 c->t = -1.0f;
@@ -5464,8 +5464,8 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
         for (i = 0; i < lbl_801A66CC->coli.num_contacts; i++, c++) {
             if (c->flags != 0) {
                 lbl_8006E1B0((void *)&c->position, (void *)&lbl_801A66CC->scratchVec);
-                if (__fabsf(lbl_801A66CC->scratchVec.x) <= half - 0.1f) {
-                    y = __fabsf(lbl_801A66CC->scratchVec.y);
+                if (PPC_FABSF(lbl_801A66CC->scratchVec.x) <= half - 0.1f) {
+                    y = PPC_FABSF(lbl_801A66CC->scratchVec.y);
                     if (y <= seg->unk_40 || y <= seg->unk_3C) {
                         if (ctx != NULL) {
                             ctx->unk_0->unk_3C[lbl_801A66CC->coli.contact_ids[i]] &= 0x3FFF3FFF;

@@ -785,6 +785,7 @@ extern s32 UTY_MulDivRound(s32 a, s32 b, s32 c);
 extern void MPV_SetPicUsrBuf(void *decoder, void *buffer, int capacity); /* MPV_SetPicUsrBuf */
 extern void MPV_GetPicUsr(void *decoder, void **buffer, int *size); /* MPV_GetPicUsr */
 extern int MPVHDEC_DecHeader(void *decoder, void *);
+extern int SFTIM_GetSpeed(void *handle);
 extern s32 MPV_GetPictureAttrs(void *arg0, void *arg1);
 extern u8 *mpv_find_start_code_fwd(u8 *data, s32 size, u32 mask);
 extern int SFPTS_ReadPtsQue(void *, int parameter, const unsigned char *delimiter, void *);

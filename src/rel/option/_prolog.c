@@ -295,7 +295,7 @@ extern void fn_1_F7A20(void);
 extern u32 fn_80007F70(GXColor *, GXColor *, u8, f32);
 extern GXColor fn_800081C8(GXColor, GXColor, f32);
 extern void GXSetTevColor(s32, GXColor);
-extern void ADXT_SetOutVol(struct ADXTHandle *, s32);
+extern void ADXT_SetOutVol(void *, s32);
 extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
 extern void fn_8006CD20(f32, f32);
 extern void fn_8006CD2C(f32 *, f32 *);

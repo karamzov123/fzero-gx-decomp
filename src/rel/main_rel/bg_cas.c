@@ -14,7 +14,7 @@
 #include "rel/main_rel/bg_cas.h"
 
 extern void fn_1_627C(s32);
-extern void fn_1_9A508(Obj_1_data_2A7E0 *arg0);
+extern void fn_1_9A508(void);
 extern void fn_1_9AD88(void);
 extern void fn_1_76BF8(void);
 extern void fn_1_72648(void);
@@ -85,7 +85,7 @@ void bg_cas_setup_view(void) {
 
 extern void fn_1_76BF8(void);
 extern void fn_1_72648(void);
-extern void fn_1_9A508(Obj_1_data_2A7E0 *arg0);
+extern void fn_1_9A508(void);
 extern void bg_cas_init_state(Obj_1_bss_84428 *data);
 extern void bg_cas_set_flag_one(int *value);
 
@@ -112,10 +112,7 @@ void bg_cas_reset_splines(void) {
     }
 
     obj->unk_0 = -1;
-    {
-        extern void fn_1_9A508(void);
-        fn_1_9A508();
-    }
+    fn_1_9A508();
     bg_cas_init_state(&lbl_1_bss_84428);
     bg_cas_set_flag_one((int *)&lbl_1_bss_84428);
 

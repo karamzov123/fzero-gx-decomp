@@ -96,6 +96,7 @@ Obj_1_bss_85250 lbl_1_bss_85250 __attribute__((aligned(16)));
 
 void cloth_calc_task(void);
 void cloth_disp_task(void);
+extern void GXInvalidateTexAll(void);
 void cloth_build_mesh(void *arg0);
 void cloth_swap_records(u32 arg0, u32 arg1, s32 arg2);
 f32 cloth_point_distance_sq(Point1024C4 *a, Point1024C4 *b);

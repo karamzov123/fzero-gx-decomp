@@ -289,7 +289,10 @@ void fn_1_FE7D8(CasEmitter *p, s32 arg1) {
         d.x = e->to.x - e->from.x;
         d.y = e->to.y - e->from.y;
         d.z = e->to.z - e->from.z;
-        lbl_8006D5F0(&d, &p->vel, (e->unk_E >> 7) * (15.0f + 4.0f * RANDF()) / 10.0f);
+        {
+            extern void lbl_8006D5F0(void *, void *, f32);
+            lbl_8006D5F0(&d, &p->vel, (e->unk_E >> 7) * (15.0f + 4.0f * RANDF()) / 10.0f);
+        }
         p->size = 2.0f + 2.0f * RANDF();
         p->size *= (e->unk_C >> 7) / 10.0f;
     } else {

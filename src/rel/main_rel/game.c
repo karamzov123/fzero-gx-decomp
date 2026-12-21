@@ -233,7 +233,7 @@ struct StcoliNode_fn_1_2D888 {
 
 
 /* fn_1_2DE00 */
-typedef u32 (*GameStepFn)(struct Obj3C30 *gs);
+typedef u32 (*GameStepFn)(void *gs);
 
 /* fn_1_2DE00 */
 typedef int (*GameModeFn)(struct Obj3C30 *gs);

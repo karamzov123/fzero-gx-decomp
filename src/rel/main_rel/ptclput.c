@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "game/scene_models.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
@@ -212,8 +213,8 @@ void ptclput_draw(void) {
         /* translation column of the current matrix in the locked cache */
         psvec_set(&v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
         len = v.x * v.x;
-        len = __fmadds(v.y, v.y, len);
-        len = __fmadds(v.z, v.z, len);
+        len = PPC_FMADDS(v.y, v.y, len);
+        len = PPC_FMADDS(v.z, v.z, len);
         len = lbl_8006D0B4(len);
         if (len > 0.1f + radius) {
             lbl_8006DB74(m);

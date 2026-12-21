@@ -1256,8 +1256,8 @@ void fn_1_6A7A4(u32 arg0, void *arg1) {
             effect.vel.y = car->vel.y * factor;
             effect.vel.z = car->vel.z * factor;
             dot = effect.vel.x * normal->x;
-            dot = __fmadds(effect.vel.y, normal->y, dot);
-            dot = __fmadds(effect.vel.z, normal->z, dot);
+            dot = PPC_FMADDS(effect.vel.y, normal->y, dot);
+            dot = PPC_FMADDS(effect.vel.z, normal->z, dot);
             dot = -dot;
             effect.vel.x += (dot * normal->x);
             effect.vel.y += (dot * normal->y);
@@ -1888,9 +1888,9 @@ static inline f32 fn_1_6BFB8_mag(Vec3 *v) {
     f32 s, y, z;
     s = v->x * v->x;
     y = v->y;
-    s = __fmadds(y, y, s);
+    s = PPC_FMADDS(y, y, s);
     z = v->z;
-    s = __fmadds(z, z, s);
+    s = PPC_FMADDS(z, z, s);
     return lbl_8006D0B4(s);
 }
 
@@ -2141,8 +2141,8 @@ void fn_1_6CF3C(struct fn_1_6CF3C_Arg0 *arg0, struct fn_1_6CF3C_Vec *arg1, f32 a
     while (v15) {
         v16 = arg0->unk_48.y;
         t2 = arg0->unk_48.x * arg0->unk_48.x;
-        t2 = __fmadds(v16, v16, t2);
-        t2 = lbl_8006D0B4(__fmadds(arg0->unk_48.z, arg0->unk_48.z, t2));
+        t2 = PPC_FMADDS(v16, v16, t2);
+        t2 = lbl_8006D0B4(PPC_FMADDS(arg0->unk_48.z, arg0->unk_48.z, t2));
         if (t2 > v6) {
             lbl_8006D5F0(v6, &arg0->unk_48, &arg0->unk_48);
         }

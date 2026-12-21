@@ -34,6 +34,8 @@ typedef struct {
     const char *name;
 } BackgroundNameRule;
 
+struct NameEntry;
+
 /* one background's callbacks, indexed by background number (row 0 is empty) */
 typedef struct {
     void (*unk_0)(void);

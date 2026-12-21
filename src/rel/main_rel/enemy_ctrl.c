@@ -1072,7 +1072,10 @@ void enemy_ctrl_update_ai(Machine *car) {
         return;
     }
 
-    lbl_8006DC6C(car->mtx);
+    {
+        extern void lbl_8006DC6C(void *);
+        lbl_8006DC6C(car->mtx);
+    }
     {
         f32 x;
 

@@ -206,7 +206,6 @@ extern s32 fn_1_DFBBC(CarBody *car, PhysObj *obj);
 extern s32 fn_1_E07B8(PhysObj *obj);
 extern void fn_1_E3C38(PhysObj *objs, s16 count);
 extern void fn_1_A8EF8(s16, s16);
-extern f32 __fabsf(f32);
 extern void fn_1_49514(void *color);
 extern void fn_1_E733C(u8 *obj, s16 count);
 extern void fn_1_E5CC4(PhysObj *objs, s16 count);
@@ -3556,7 +3555,7 @@ void fn_1_E52F8(PhysObj *arg0, void (*fmt)(const char *, ...))
     } else if (fmt == fn_1_A8DD4) {
         fn_1_A8EF8(a, b);
     }
-    if (__fabsf(arg0->unk_50) < 1.1920928955078125e-07) {
+    if (PPC_FABSF(arg0->unk_50) < 1.1920928955078125e-07) {
         return;
     }
     fmt("%2.2f Km/H\n", 216.0 * arg0->unk_50);

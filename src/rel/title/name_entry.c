@@ -1231,6 +1231,7 @@ lbl_8_bss_555 = 0;
 
 
 
+extern void fn_1_426C(u32);
 extern s32 fn_1_14CEB8(u8 *);
 
 s32 title_name_entry_update(void) {

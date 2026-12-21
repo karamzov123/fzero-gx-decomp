@@ -12,6 +12,7 @@
 #include "rel/main_rel/task.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
+extern void fn_1_426C(u32);
 #include "rel/main_rel/sel_static.h"
 #include "rel/profile/profile_state.h"
 #include "psvec.h"

@@ -95316,6 +95316,7 @@ void fn_17_5C24(void) {
         fn_17_6D60(obj);
     }
     if (obj->unk_0 == desc->unk_84) {
+        extern void fn_1_40E08(u32 arg0);
         fn_17_6F30(obj);
         fn_1_435C((void *)lbl_17_bss_14);
         fn_1_40E08(1);

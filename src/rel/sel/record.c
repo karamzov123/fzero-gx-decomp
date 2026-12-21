@@ -9,6 +9,7 @@
 #include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
 #include "types.h"
+#include "msl/string.h"
 #include "version.h"
 #include "dolphin/gx.h"
 #include "dolphin/GXVert.h"

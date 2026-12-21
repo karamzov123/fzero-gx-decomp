@@ -39,7 +39,7 @@ extern s32 lbl_1_bss_6F600;
 #include "game/mode.h"
 
 extern u8 lbl_1_bss_8E6B0[308];
-extern struct fn_1_798_slot lbl_1_bss_8E7E4[];
+extern u8 lbl_1_bss_8E7E4[];
 extern u32 lbl_801A63C0;
 #include "game/game_main.h"
 

@@ -560,7 +560,7 @@ f32 x2, y2; s16 a2; u8 pad_22[2];
 } Output90;
 
 /* camera.c .data before GameCameraExec's jump table, in retail order */
-static u8 lbl_1_data_3678[0xC] = {
+u8 lbl_1_data_3678[0xC] = {
     0x00, 0x01, 0x05, 0x07, 0x08, 0x0C, 0x0D, 0x10, 0x12, 0x17, 0x00, 0x00
 };
 static char lbl_1_data_3684[9] = "OVERTAKE";

@@ -18,6 +18,7 @@
 #include "ppc_intrinsics.h"
 #include "sofdec/sj.h"
 #include "rel/main_rel/task.h"
+extern void fn_1_426C(u32);
 #include "rel/main_rel/task_manager.h"
 
 /* ---- sel.c: character, course and machine select (fze.sel.rel, first translation unit) ---- */

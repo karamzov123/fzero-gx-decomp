@@ -198,6 +198,7 @@ extern void fn_1_13ABA8(u32 arg0);
 extern u16 fn_1_A5DB0(void);
 extern u16 fn_1_A5D88(void);
 extern void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale);
+extern void CalcSingleLight(void *value);
 extern void fn_1_138144(const char *arg0, s32 arg1);
 extern void fn_1_13C5EC(u8 arg0);
 extern void fn_1_141360(u8 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5);

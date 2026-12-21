@@ -65,6 +65,7 @@ extern u32 fn_1_4060(void);
 extern void game_b_load_extra_by_index(u32);
 extern u32 game_b_free_extra(u32);
 extern u32 fn_1_A8F78(void);
+extern void fn_1_426C(u32);
 extern s32 fn_1_14CEB8(u8 *);
 extern u32 fn_1_134AD4(void);
 extern void fn_1_133DBC(void *);

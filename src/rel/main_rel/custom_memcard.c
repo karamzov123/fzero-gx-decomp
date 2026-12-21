@@ -1,4 +1,5 @@
 #include "types.h"
+extern void OSTicksToCalendarTime(s64 ticks, void *td);
 #include "dol/mem_util.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"

@@ -85,7 +85,10 @@ void fn_1_DC2F8(void) {
     obj = lbl_1_data_2A7E0.unk_3C;
     fn_1_72648();
     fn_1_DC404(obj);
-    fn_1_103F10((u8 *)obj + 0x1588);
+    {
+        extern void fn_1_103F10(void *arg);
+        fn_1_103F10((u8 *)obj + 0x1588);
+    }
 }
 
 // Builds the active background scene and publishes it to the renderer.

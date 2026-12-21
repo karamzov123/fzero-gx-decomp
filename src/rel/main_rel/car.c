@@ -3151,7 +3151,7 @@ void fn_1_7EB8C(Car *arg0) {
 
     arg_f = 0.0f;
 
-    if (__fabsf(mathutilData->mtxA[2][3]) < 0.00000011920928955078125) {
+    if (PPC_FABSF(mathutilData->mtxA[2][3]) < 0.00000011920928955078125) {
         arg_f = 0.0f;
     } else if (mathutilData->mtxA[2][3] < 0.15000000074505807) {
         arg_f = 1.0f + 0.05f / mathutilData->mtxA[2][3];

@@ -36,7 +36,7 @@ extern void fn_1_103264(void *, void *);
 #include "dol/boot_picture.h"
 extern u32 fn_1_76504(s32, void *, s32);
 extern void fn_1_7269C(u32, s32, void *);
-extern void fn_1_D8388(void *obj);
+extern void fn_1_D8388(void *obj, s32 unused);
 extern void fn_1_627C(s32 index);
 struct LigDrawEntry;
 extern void fn_1_D7B7C(struct LigDrawEntry *base);
@@ -136,7 +136,7 @@ void fn_1_D7274(void) {
 #include "dol/boot_picture.h"
 extern u32 fn_1_76504(s32, void *, s32);
 extern void fn_1_7269C(u32, s32, void *);
-extern void fn_1_D8388(void *obj);
+extern void fn_1_D8388(void *obj, s32 unused);
 extern void fn_1_627C(s32 index);
 struct LigDrawEntry;
 extern void fn_1_D7B7C(struct LigDrawEntry *base);
@@ -595,7 +595,7 @@ void fn_1_D7EF4(LigParticle *e, u32 index) {
 }
 
 // Initializes each lighting entry while the lighting system is available.
-void fn_1_D8388(void *obj) {
+void fn_1_D8388(void *obj, s32 unused) {
     u8 *entry = obj;
     s32 i;
 

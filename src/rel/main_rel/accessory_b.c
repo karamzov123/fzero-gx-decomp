@@ -600,8 +600,8 @@ void accessory_b_draw_marker_tag(void *arg0, struct Vec3 *arg1, u8 *arg2, void *
         lbl_8006DBAC(arg0);
     }
     lbl_8006D7B0();
-    if (__fabsf(arg1->x) > 0.00009999999747378752 ||
-        __fabsf(arg1->y) > 0.00009999999747378752) {
+    if (PPC_FABSF(arg1->x) > 0.00009999999747378752 ||
+        PPC_FABSF(arg1->y) > 0.00009999999747378752) {
         arg1->z = 0.0f;
         lbl_8006D668(arg1);
         mathutil_mtxA_rotate_z_s_c(-arg1->x, arg1->y);
