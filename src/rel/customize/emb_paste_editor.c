@@ -148,7 +148,7 @@ typedef struct GXLightObj {
 
 
 extern s8 fn_1_A5DC4(void);
-extern s32 fn_1_4FC50();
+extern s32 fn_1_4FC50(const FontDrawPacket *obj, u32 format, u16 width, u16 height, void *pixels);
 extern f32 lbl_8006D188(s32);
 extern void fn_1_50190(void *, f32, f32, f32, f32, f32, f32);
 extern void fn_1_50164(f32, f32, f32, f32, void *);
@@ -544,7 +544,7 @@ void fn_3_C400(void) {
         pkt.rotation_z = fade * 65535 / 10.0f;
         if (pkt.scale_x != 0.0f && pkt.scale_y != 0.0f) {
             if (lbl_3_bss_7EE40.emblems[i].flags & 0x80000000) {
-                fn_1_4FC50(&pkt, 5, 64, 64, (u32)lbl_3_bss_7EE40.emblems[i].image);
+                fn_1_4FC50(&pkt, 5, 64, 64, lbl_3_bss_7EE40.emblems[i].image);
             } else {
                 pkt.image = 0x8916;
                 pkt.scale_x = fade / 10.0f;
@@ -949,7 +949,7 @@ void fn_3_D9A0(void) {
             pkt.image = 0x8917;
             fn_1_4F734(&pkt);
         } else {
-            fn_1_4FC50(&pkt, 5, 64, 64, (u32)lbl_3_bss_87000[lbl_3_bss_7EDD8.unk_3C].unk_8[i]);
+            fn_1_4FC50(&pkt, 5, 64, 64, lbl_3_bss_87000[lbl_3_bss_7EDD8.unk_3C].unk_8[i]);
         }
     }
 }
