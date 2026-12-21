@@ -33,7 +33,7 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   - `addr_to_int`: **0**
   - `decl_census`: **1** remaining (`lbl_1_bss_8B5F4` volatile blocker in `sel.c`; `lbl_3_bss_6DE20` unified as `u8[0xFD40]`; `lbl_1_bss_6F5C4` unified as `void *[11]`; `0` integer/pointer conflicts across 1,612 objects).
   - `offset_views`: **255** (down from 2,719; only 1 active cluster in `views_census.py --skip state/r5_deferred.md`: `src/rel/movie_module/mpv_mcy.c:MPVMC_Copy16x16Full`, 13 unaligned MC loads).
-  - `ptr_to_int`: **56** (review queue; remaining real 64-bit hazard is `-Wpointer-to-int-cast` / `-Wint-to-pointer-cast` casts in `src/rel/` and `src/dol/`).
+  - `ptr_to_int`: **53** (REL review queue). Of these, 51 cast scalars. The two `-Wpointer-to-int-cast` hits on x86-64 GCC are the model in `effect_car.c:fn_1_6AF70` (a raw 0xE8-byte effect packet) and the output buffer in `sfx_cnv.c:sfxcnv_CnvFrmZcmnImpl` (passed through `s32` into the movie destination record). The pattern misses other casts; check both pointer conversion warnings across the full sources.
   - `unk_views`: **22** (18 in `src/rel/main_rel/effect_car.c` where retail `fn_1_6E62C` emits `lwz`/`stw` before `lfs`, 3 in `src/rel/main_rel/coli_b.c` `unk_4A0..4A8` where `car.c:fn_1_867CC` switches `lwz` to `lfs`, and 1 in `src/rel/main_rel/memcard.c` `fn_1_B40C0`).
 - **R6 (Natural C, no devices)**: `devices: 46`, `lost_code: 39`, `pragma_setters: 17` (all audited on shipped MWCC compilers).
 - **R7 (Naming & interfaces)**: `fn_named: 4,262 / 7,384` (paused per owner instruction).
@@ -41,7 +41,7 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
 ### History & blocker notes
 
 - **R5 (`unk_views`: 22):** `src/rel/main_rel/memcard.c` (`fn_1_B40C0`; removing the cast shrinks it by 8 bytes due to MWCC CSE), `src/rel/main_rel/effect_car.c` (18 sites), and `src/rel/main_rel/coli_b.c` (3 sites, `unk_4A0..4A8`).
-- **R5 (`offset_views`: 255, `ptr_to_int`: 56, REL game code; first count 2,719):** `unk_views`/`addr_to_int` only
+- **R5 (`offset_views`: 255, `ptr_to_int`: 53, REL game code; first count 2,719):** `unk_views`/`addr_to_int` only
   caught two spellings. Dereferences of a cast at a constant offset (`*(u32 *)(sound + 0x38)`, `*(f32 *)((u8 *)obj + 8)`)
   are layouts not typed yet, and many hold pointers in `u32`, which a port to another pointer size cannot keep. Largest:
   memcard.c, coli_b.c, effect.c, accessory.c, rob.c, bg_cas_d.c, effect_car.c, sel_static_disp.c. Some sites are
@@ -61,8 +61,9 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   disjoint ranges of one struct, now `SceneWork` in `include/game/scene_work.h` with the draw-order table, frustum,
   lights and collision state types it embeds (coli.c and coli_b.c had identical private copies); a compile-time size
   check guards it. A block shared by subsystems is usually one struct: check the ranges before treating it as a
-  union. Leftover: background.c saves the order-table pointer in the `u32` `lbl_1_data_2A7E0.unk_68` (generated
-  globals.h), one of the `ptr_to_int` sites.
+  union. In `lbl_1_data_2A7E0`, the saved order table (`unk_68`) and matrix buffer (`unk_78`) are pointers.
+  The model loader and both `bg_san` views use the live `unk_3C` pointer, and `stcoli_get_unk14` returns the
+  relocated zone pointer, not a course-file offset.
   Then `lbl_1_rodata_26F8` (11 spellings, 37 files: `FontDrawPacket`, `f32[22]`, `u32`, `char`, private structs and
   macro-view regions), the default text packet sprite.c defines: one `extern const FontDrawPacket` in font.h; copies
   are plain `packet = lbl_1_rodata_26F8;`. Its private 0x58-byte clones (`*_Copy88`, `PanelPacket`, `DrawPacket`,

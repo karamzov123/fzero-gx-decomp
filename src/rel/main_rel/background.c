@@ -1230,7 +1230,7 @@ void fn_1_9A1E8(void)
     s16 index = lbl_1_data_2A7E0.unk_0;
     Obj_1_data_2A7E0_At3C *s3c = lbl_1_data_2A7E0.unk_3C;
     u32 seed = lbl_1_data_2A7E0.unk_40;
-    u32 s78 = lbl_1_data_2A7E0.unk_78;
+    u8 *matrices = lbl_1_data_2A7E0.unk_78;
     u32 s7c = lbl_1_data_2A7E0.unk_7C;
     u32 s80 = lbl_1_data_2A7E0.unk_80;
     u8 s70 = lbl_1_data_2A7E0.unk_70;
@@ -1245,7 +1245,7 @@ void fn_1_9A1E8(void)
     lbl_1_data_2A7E0.unk_0 = index;
     lbl_1_data_2A7E0.unk_3C = s3c;
     lbl_1_data_2A7E0.unk_40 = seed;
-    lbl_1_data_2A7E0.unk_78 = s78;
+    lbl_1_data_2A7E0.unk_78 = matrices;
     lbl_1_data_2A7E0.unk_7C = s7c;
     lbl_1_data_2A7E0.unk_80 = s80;
     lbl_1_data_2A7E0.unk_70 = s70;
@@ -1408,9 +1408,9 @@ void BackGroundDisp(void) {
 }
 
 void fn_1_9A864(void) {
-    if (lbl_1_data_2A7E0.unk_78 != 0) {
-        fn_1_46B4(__OSCurrHeap, (void *)lbl_1_data_2A7E0.unk_78, "background.c", 0x281);
-        lbl_1_data_2A7E0.unk_78 = 0;
+    if (lbl_1_data_2A7E0.unk_78 != NULL) {
+        fn_1_46B4(__OSCurrHeap, lbl_1_data_2A7E0.unk_78, "background.c", 0x281);
+        lbl_1_data_2A7E0.unk_78 = NULL;
     }
     fn_1_103054();
     if (lbl_1_data_2A7E0.unk_0 > 0) {
@@ -1489,7 +1489,7 @@ void fn_1_9AABC(int mode) {
         }
         lbl_1_data_2ABAC[index].unk_0();
     }
-    lbl_1_data_2A7E0.unk_78 = (u32)fn_1_45D0(__OSCurrHeap, 0x5A0, "background.c", 0x278);
+    lbl_1_data_2A7E0.unk_78 = fn_1_45D0(__OSCurrHeap, 0x5A0, "background.c", 0x278);
     fn_1_9D994(mode);
     lbl_1_data_2A7E0.unk_0 = index;
 }
@@ -2339,7 +2339,7 @@ void fn_1_9C724(void) {
     data->unk_60 = slot;
     off = fn_1_6F84() == 0;
     lbl_1_data_2A7E0.unk_64 = off;
-    lbl_1_data_2A7E0.unk_68 = (u32)lbl_801A66CC->entries;
+    lbl_1_data_2A7E0.unk_68 = lbl_801A66CC->entries;
     lbl_1_data_2A7E0.unk_6C = lbl_801A66CC->maxEntries;
     if (off) {
         lbl_801A66CC->maxEntries = lbl_801A66CC->maxEntries >> 1;
@@ -2358,7 +2358,7 @@ void fn_1_9C724(void) {
 
 
 void fn_1_9CC40(void) {
-    lbl_801A66CC->entries = (OrdTblNode *)lbl_1_data_2A7E0.unk_68;
+    lbl_801A66CC->entries = lbl_1_data_2A7E0.unk_68;
     lbl_801A66CC->maxEntries = lbl_1_data_2A7E0.unk_6C;
 }
 
@@ -2368,7 +2368,7 @@ void fn_1_9CC6C(void *arg0, s32 arg1) {
         fn_1_9DB04();
         fn_1_9C724();
         fn_1_9BBE4(arg0, 0, arg1 - 1, 0);
-        lbl_801A66CC->entries = (OrdTblNode *)lbl_1_data_2A7E0.unk_68;
+        lbl_801A66CC->entries = lbl_1_data_2A7E0.unk_68;
         lbl_801A66CC->maxEntries = lbl_1_data_2A7E0.unk_6C;
     }
 }
@@ -2968,7 +2968,7 @@ void fn_1_9D9E4(void) {
     offset = 0;
     while (i < (s8)lbl_1_data_2A7E0.unk_70) {
         fn_1_85C58(i, value);
-        lbl_8006DB74((u8 *)lbl_1_data_2A7E0.unk_78 + offset);
+        lbl_8006DB74(lbl_1_data_2A7E0.unk_78 + offset);
         offset += 0x30;
         i++;
     }
@@ -3014,7 +3014,7 @@ void fn_1_9DB04(void) {
 
     for (i = 0; i < (s8)lbl_1_data_2A7E0.unk_70; i++) {
         f32 cmp;
-        lbl_8006DFE8((Fn183D28Vec3 *)(lbl_1_data_2A7E0.unk_78 + i * 0x30));
+        lbl_8006DFE8(lbl_1_data_2A7E0.unk_78 + i * 0x30);
         if (lbl_1_data_2A7E0.unk_7C != 0) {
             lbl_8006E1B0((void *)(lbl_1_data_2A7E0.unk_7C + 8), v);
             cmp = ((Sig_fn_1_555D0_Object *)lbl_1_data_2A7E0.unk_7C)->unk_14;
@@ -3047,7 +3047,7 @@ void fn_1_9DB04(void) {
             if (arr[i] <= 0.0f) {
                 continue;
             }
-            lbl_8006DFE8((Fn183D28Vec3 *)(lbl_1_data_2A7E0.unk_78 + ((0x30) * i)));
+            lbl_8006DFE8(lbl_1_data_2A7E0.unk_78 + i * 0x30);
             lbl_8006E0B4(0.0f, 0.05f, 2.75f);
             mathutil_mtxA_rotate_x(angle);
             fn_1_55FF0(arr[i]);
