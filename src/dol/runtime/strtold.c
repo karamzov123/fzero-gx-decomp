@@ -28,7 +28,9 @@ struct lconv {
     char int_n_sign_posn;
 };
 
+#ifdef __MWERKS__
 typedef char LConvSizeCheck[sizeof(struct lconv) == 0x38 ? 1 : -1];
+#endif
 
 enum __ReadProcActions {
     __GetAChar,

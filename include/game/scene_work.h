@@ -116,8 +116,10 @@ typedef struct SceneWork {
 } SceneWork;
 
 /* layout self-check (compile-time, no code) */
+#ifdef __MWERKS__
 typedef char SceneWork_size_check[sizeof(SceneWork) == 0xC00 ? 1 : -1];
 typedef char SceneWork_coli_check[sizeof(ColiState) == 0x704 ? 1 : -1];
+#endif
 
 extern SceneWork *lbl_801A66CC;
 

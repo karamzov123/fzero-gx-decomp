@@ -96,8 +96,10 @@ typedef struct RaceSelect {
     /* +0x14A */ u8 pad_14A[0x2];
 } RaceSelect;
 
+#ifdef __MWERKS__
 typedef char RaceSelectCourseSizeCheck[sizeof(RaceSelectCourse) == 0x94 ? 1 : -1];
 typedef char RaceSelectSizeCheck[sizeof(RaceSelect) == 0x14C ? 1 : -1];
+#endif
 
 extern RaceSelect lbl_1_bss_8B3A0;
 

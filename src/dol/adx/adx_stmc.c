@@ -77,7 +77,9 @@ typedef struct ADXStream {
     u32 transfer_limit;
 } ADXStream;
 
+#ifdef __MWERKS__
 typedef char ADXStreamSizeCheck[sizeof(ADXStream) == 0x5C ? 1 : -1];
+#endif
 
 extern s32 SVM_TestAndSet(s32 *value);
 extern void SVM_Lock(void);

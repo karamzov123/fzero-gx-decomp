@@ -44,7 +44,9 @@ typedef struct ADX_AMP {
 
 typedef ADX_AMP *ADXAMP;
 
+#ifdef __MWERKS__
 typedef char ADXAMPSizeCheck[sizeof(ADX_AMP) == 0x30 ? 1 : -1];
+#endif
 
 extern void ADXCRS_Lock(void);
 extern void ADXCRS_Unlock(void);

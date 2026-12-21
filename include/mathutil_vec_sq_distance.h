@@ -17,6 +17,7 @@
  * the x difference the way mathutil_sum_of_sq_3 does. Validated 2026-11-08 (GC/1.3.2
  * -O4,p) on main_rel fn_1_1177C4 (two vertex-coincidence tests against 1e-07). Plain C
  * gives 22 differing rows there; C differences plus mathutil_sum_of_sq_3 give 11. */
+#ifdef __MWERKS__
 static inline f32 mathutil_vec_sq_distance(register Vec3 *a, register Vec3 *b) {
     register f32 x1, y1, z1, x2, y2, z2;
     asm {
@@ -35,5 +36,13 @@ static inline f32 mathutil_vec_sq_distance(register Vec3 *a, register Vec3 *b) {
     }
     return x1;
 }
+#else
+static inline f32 mathutil_vec_sq_distance(const Vec3 *a, const Vec3 *b) {
+    f32 dx = a->x - b->x;
+    f32 dy = a->y - b->y;
+    f32 dz = a->z - b->z;
+    return __builtin_fmaf(dz, dz, __builtin_fmaf(dy, dy, dx * dx));
+}
+#endif
 
 #endif  // MATHUTIL_VEC_SQ_DISTANCE_H

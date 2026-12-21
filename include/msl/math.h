@@ -8,6 +8,7 @@
 double cos(double x);
 double log(double x);
 
+#ifdef __MWERKS__
 extern inline float sqrtf(float x) {
     static const double _half = .5;
     static const double _three = 3.0;
@@ -24,5 +25,10 @@ extern inline float sqrtf(float x) {
     }
     return x;
 }
+#else
+static inline float sqrtf(float x) {
+    return x > 0.0f ? __builtin_sqrtf(x) : x;
+}
+#endif
 
 #endif

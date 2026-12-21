@@ -952,7 +952,6 @@ typedef unsigned short u16;
 typedef float f32;
 typedef double f64;
 
-typedef unsigned long size_t;
 
 
 extern void fn_1_3EF14(void *);

@@ -54,7 +54,6 @@ typedef unsigned short u16;
 
 
 
-typedef unsigned long size_t;
 
 typedef struct Sig_fn_1_E86FC_StringValueEntry {
     u32 value;

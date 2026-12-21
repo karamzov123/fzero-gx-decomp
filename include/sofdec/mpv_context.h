@@ -305,6 +305,7 @@ s32 MPV_ReportError(MPVContext *handle, s32 error); /* MPVERR_SetCode */
 s32 MPV_CheckHandle(MPVContext *handle);            /* MPVLIB_CheckHn: 0 when the handle is in use, else -1 */
 void MPV_InitErrInfo(MPVErrorInfo *info);           /* MPVERR_InitErrInf */
 
+#ifdef __MWERKS__
 typedef char MPVIndexWorkSizeCheck[sizeof(MPVIndexWork) == 0x1B0 ? 1 : -1];
 typedef char MPVPictureAttributesSizeCheck[sizeof(MPVPictureAttributes) == 0x50 ? 1 : -1];
 typedef char MPVTransformWorkspaceSizeCheck[sizeof(MPVTransformWorkspace) == 0x900 ? 1 : -1];
@@ -312,5 +313,6 @@ typedef char MPVContextOutputCheck[(int)&((MPVContext *)0)->output == 0x264 ? 1 
 typedef char MPVContextPredictionCheck[(int)&((MPVContext *)0)->prediction == 0xCC0 ? 1 : -1];
 typedef char MPVContextPictureUserCheck[(int)&((MPVContext *)0)->picture_user == 0x1338 ? 1 : -1];
 typedef char MPVContextSizeCheck[sizeof(MPVContext) == 0x2000 ? 1 : -1];
+#endif
 
 #endif

@@ -12,7 +12,6 @@
 #include "font.h"
 #include "rel/main_rel/task.h"
 
-typedef unsigned long size_t;
 
 /* The work object of the name entry screen (one per screen, allocated in title_name_entry_init). */
 typedef struct {

@@ -20,6 +20,7 @@
  *
  * It has its own header, not psvec.h: a new inline in psvec.h renumbers the @N literals of the units that include
  * psvec.h and breaks their literal-pool maps (7 units failed). */
+#ifdef __MWERKS__
 static inline void vec_set_xyz(register void *dst, register f32 x, register f32 y, register f32 z) {
     asm {
         stfs x, 0(dst)
@@ -27,5 +28,11 @@ static inline void vec_set_xyz(register void *dst, register f32 x, register f32 
         stfs z, 8(dst)
     }
 }
+#else
+static inline void vec_set_xyz(void *dst, f32 x, f32 y, f32 z) {
+    f32 *o = (f32 *)dst;
+    o[0] = x; o[1] = y; o[2] = z;
+}
+#endif
 
 #endif
