@@ -130,7 +130,9 @@ static inline void psvec_scale(const void *a, f32 s, void *dst) {
 static inline void psvec_scale_add(const void *acc, const void *v, f32 s, void *dst) {
     const f32 *pa = (const f32 *)acc, *pv = (const f32 *)v;
     f32 *o = (f32 *)dst;
-    f32 x = pa[0] + pv[0] * s, y = pa[1] + pv[1] * s, z = pa[2] + pv[2] * s;
+    f32 x = __builtin_fmaf(pv[0], s, pa[0]);
+    f32 y = __builtin_fmaf(pv[1], s, pa[1]);
+    f32 z = __builtin_fmaf(pv[2], s, pa[2]);
     o[0] = x; o[1] = y; o[2] = z;
 }
 
@@ -140,7 +142,9 @@ static inline void psvec_sub_scale_add(const void *a, const void *b, f32 s, void
     f32 bx = pb[0], by = pb[1], bz = pb[2];
     f32 dx = pa[0] - bx, dy = pa[1] - by, dz = pa[2] - bz;
     pd[0] = dx; pd[1] = dy; pd[2] = dz;
-    o[0] = bx + dx * s; o[1] = by + dy * s; o[2] = bz + dz * s;
+    o[0] = __builtin_fmaf(dx, s, bx);
+    o[1] = __builtin_fmaf(dy, s, by);
+    o[2] = __builtin_fmaf(dz, s, bz);
 }
 
 static inline void psvec_set(void *dst, f32 z, f32 y, f32 x) {
