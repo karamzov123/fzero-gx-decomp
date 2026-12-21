@@ -1,5 +1,6 @@
 #include "types.h"
 #include "msl/ctype.h"
+#include "runtime/va_list.h"
 
 typedef struct __InStrCtrl {
     char *NextChar;
@@ -10,17 +11,20 @@ typedef unsigned int uint;
 
 typedef long double f128;
 
+#ifdef __MWERKS__
 typedef unsigned short wchar_t;
-
 typedef struct {
     char gpr;
     char fpr;
     char reserved[2];
     char *input_arg_area;
     char *reg_save_area;
-} __va_list[1];
-
+} __scanf_va_list[1];
+typedef __scanf_va_list va_list;
+#else
+#include <stddef.h>
 typedef __va_list va_list;
+#endif
 
 enum __ReadProcActions { __GetAChar, __UngetAChar, __TestForError };
 
@@ -262,7 +266,7 @@ int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const cha
         }
         format_ptr = parse_format_scanf(format_ptr, &format);
         if (!format.suppress_assignment && format.conversion_char != '%') {
-            arg_ptr = (*((char **)__va_arg(arg, _var_arg_typeof(char *))));
+            arg_ptr = PPC_VA_ARG(arg, char *);
         } else {
             arg_ptr = 0;
         }
@@ -586,8 +590,18 @@ int vsscanf(const char *s, const char *format, va_list arg) {
 }
 
 int sscanf(const char *s, const char *format, ...) {
+#ifdef __MWERKS__
     va_list args;
 
-    ((void)(format), __builtin_va_info(&(args)));
+    ((void)(format), PPC_VA_START(args, format));
     return vsscanf(s, format, args);
+#else
+    int ret;
+    va_list args;
+
+    PPC_VA_START(args, format);
+    ret = vsscanf(s, format, args);
+    PPC_VA_END(args);
+    return ret;
+#endif
 }

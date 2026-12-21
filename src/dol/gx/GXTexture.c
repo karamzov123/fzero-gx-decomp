@@ -1,6 +1,8 @@
 #include <dolphin/gx.h>
 #include <dolphin/gx/GXPriv.h>
 #include "types.h"
+#include "ppc_intrinsics.h"
+#include "msl/string.h"
 #include <types.h>
 #include "sdk_addresses.h"
 #include "dolphin/hw_regs.h"
@@ -168,9 +170,9 @@ void GXInitTexObj(GXTexObj* obj, void* image_ptr, u16 width, u16 height, GXTexFm
         }
 
         if (width > height) {
-            maxLOD = 31 - __cntlzw(width);
+            maxLOD = 31 - PPC_CNTLZW(width);
         } else {
-            maxLOD = 31 - __cntlzw(height);
+            maxLOD = 31 - PPC_CNTLZW(height);
         }
     
         lmax = 16.0f * maxLOD;

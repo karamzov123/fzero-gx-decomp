@@ -21,7 +21,11 @@ typedef unsigned long __file_handle;
 
 typedef unsigned long fpos_t;
 
+#ifdef __MWERKS__
 typedef unsigned short wchar_t;
+#else
+#include <stddef.h>
+#endif
 
 enum __file_kinds {
     __closed_file,

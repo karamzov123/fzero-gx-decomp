@@ -19,7 +19,6 @@ typedef struct fn_8003043C_Entry {
 } fn_8003043C_Entry;
 
 extern s32 __CARDGetControlBlock(s32 chan, CARDControl **card);
-extern u32 __CARDPutControlBlock(CARDControl *card, u32 result);
 
 s32 __CARDSetStatusExAsync(s32 chan, s32 fileNo, fn_8003043C_Entry *src, CARDCallback callback);
 

@@ -92,7 +92,8 @@ typedef struct __InStrCtrl {
     int NullCharDetected;
 } __InStrCtrl;
 
-static double fabs(double x) { return __fabs(x); }
+#include "ppc_intrinsics.h"
+static double fabs(double x) { return PPC_FABS(x); }
 
 double strtod(const char *str, char **end);
 double atof(const char *str);

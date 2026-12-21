@@ -1,6 +1,7 @@
 #include <dolphin/gx.h>
 #include <dolphin/gx/GXPriv.h>
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "psvec_fifo.h"
 #include "dolphin/hw_regs.h"
 #include <types.h>
@@ -161,7 +162,7 @@ void GXLoadLightObjImm(void *light_obj, u32 light_id) {
     u32 index;
     u32 addr;
 
-    index = 31 - __cntlzw(light_id);
+    index = 31 - PPC_CNTLZW(light_id);
     addr = (index & 7) * 16 + 0x600;
     GXWGFifo.u8 = 0x10;
     GXWGFifo.u32 = addr | 0xF0000;

@@ -1,21 +1,18 @@
 #include "msl/ctype.h"
 #include "msl/decimal.h"
+#include "runtime/va_list.h"
 
 /* MSL C printf.c (Metrowerks runtime library). The formatter body is adapted
  * from CC0 ShulkMaster/mk-deception, src/runtime/printf.c, donor revision
  * 33b1e0082c7630ee4f20b828559966872ae670e1. The functions are in retail order. */
 
-typedef struct MkVaListState {
-    signed char gpr;
-    signed char fpr;
-    unsigned short reserved;
-    char *input_arg_area;
-    char *reg_save_area;
-} __va_list[1];
-
 typedef __va_list va_list;
 
+#ifdef __MWERKS__
 typedef unsigned short wchar_t;
+#else
+#include <stddef.h>
+#endif
 
 typedef u32 file_handle;
 
@@ -199,7 +196,7 @@ const char *parse_format(const char *format_string, va_list *arg, print_format *
         }
     }
     if (c == '*') {
-        if ((f.field_width = (*((int *)__va_arg((*arg), _var_arg_typeof(int))))) < 0) {
+        if ((f.field_width = PPC_VA_ARG((*arg), int)) < 0) {
             f.justification_options = left_justification;
             f.field_width = -f.field_width;
         }
@@ -218,7 +215,7 @@ const char *parse_format(const char *format_string, va_list *arg, print_format *
     if (c == '.') {
         f.precision_specified = 1;
         if ((c = *++s) == '*') {
-            if ((f.precision = (*((int *)__va_arg((*arg), _var_arg_typeof(int))))) < 0) {
+            if ((f.precision = PPC_VA_ARG((*arg), int)) < 0) {
                 f.precision_specified = 0;
             }
             c = *++s;
@@ -923,11 +920,11 @@ int __pformatter(void *(*WriteProc)(void *, const char *, size_t), void *WritePr
         case 'd':
         case 'i':
             if (format.argument_options == long_argument) {
-                long_num = (*((long *)__va_arg((arg), _var_arg_typeof(long))));
+                long_num = PPC_VA_ARG((arg), long);
             } else if (format.argument_options == long_long_argument) {
-                long_long_num = (*((long long *)__va_arg((arg), _var_arg_typeof(long long))));
+                long_long_num = PPC_VA_ARG((arg), long long);
             } else {
-                long_num = (*((int *)__va_arg((arg), _var_arg_typeof(int))));
+                long_num = PPC_VA_ARG((arg), int);
             }
             if (format.argument_options == short_argument) {
                 long_num = (short)long_num;
@@ -951,11 +948,11 @@ int __pformatter(void *(*WriteProc)(void *, const char *, size_t), void *WritePr
         case 'x':
         case 'X':
             if (format.argument_options == long_argument) {
-                long_num = (*((unsigned long *)__va_arg((arg), _var_arg_typeof(unsigned long))));
+                long_num = PPC_VA_ARG((arg), unsigned long);
             } else if (format.argument_options == long_long_argument) {
-                long_long_num = (*((long long *)__va_arg((arg), _var_arg_typeof(long long))));
+                long_long_num = PPC_VA_ARG((arg), long long);
             } else {
-                long_num = (*((unsigned int *)__va_arg((arg), _var_arg_typeof(unsigned int))));
+                long_num = PPC_VA_ARG((arg), unsigned int);
             }
             if (format.argument_options == short_argument) {
                 long_num = (unsigned short)long_num;
@@ -981,9 +978,9 @@ int __pformatter(void *(*WriteProc)(void *, const char *, size_t), void *WritePr
         case 'g':
         case 'G':
             if (format.argument_options == long_double_argument) {
-                long_double_num = (*((long double *)__va_arg((arg), _var_arg_typeof(long double))));
+                long_double_num = PPC_VA_ARG((arg), long double);
             } else {
-                long_double_num = (*((double *)__va_arg((arg), _var_arg_typeof(double))));
+                long_double_num = PPC_VA_ARG((arg), double);
             }
             if (!(buff_ptr = float2str(long_double_num, buff + 512, format))) {
                 goto conversion_error; // Preserve the verified SDK control flow.
@@ -993,9 +990,9 @@ int __pformatter(void *(*WriteProc)(void *, const char *, size_t), void *WritePr
         case 'a':
         case 'A':
             if (format.argument_options == long_double_argument) {
-                long_double_num = (*((long double *)__va_arg((arg), _var_arg_typeof(long double))));
+                long_double_num = PPC_VA_ARG((arg), long double);
             } else {
-                long_double_num = (*((double *)__va_arg((arg), _var_arg_typeof(double))));
+                long_double_num = PPC_VA_ARG((arg), double);
             }
             if (!(buff_ptr = double2hex(long_double_num, buff + 512, format))) {
                 goto conversion_error; // Preserve the verified SDK control flow.
@@ -1004,7 +1001,7 @@ int __pformatter(void *(*WriteProc)(void *, const char *, size_t), void *WritePr
             break;
         case 's':
             if (format.argument_options == wchar_argument) {
-                wchar_t *wcs_ptr = (*((wchar_t **)__va_arg((arg), _var_arg_typeof(wchar_t *))));
+                wchar_t *wcs_ptr = PPC_VA_ARG((arg), wchar_t *);
                 if (wcs_ptr == 0) {
                     wcs_ptr = L"";
                 }
@@ -1013,7 +1010,7 @@ int __pformatter(void *(*WriteProc)(void *, const char *, size_t), void *WritePr
                 }
                 buff_ptr = &buff[0];
             } else {
-                buff_ptr = (*((char **)__va_arg((arg), _var_arg_typeof(char *))));
+                buff_ptr = PPC_VA_ARG((arg), char *);
             }
             if (buff_ptr == 0) {
                 buff_ptr = "";
@@ -1033,7 +1030,7 @@ int __pformatter(void *(*WriteProc)(void *, const char *, size_t), void *WritePr
             }
             break;
         case 'n':
-            buff_ptr = (*((char **)__va_arg((arg), _var_arg_typeof(char *))));
+            buff_ptr = PPC_VA_ARG((arg), char *);
             switch (format.argument_options) {
             case normal_argument:
                 *(int *)buff_ptr = chars_written;
@@ -1051,7 +1048,7 @@ int __pformatter(void *(*WriteProc)(void *, const char *, size_t), void *WritePr
             continue;
         case 'c':
             buff_ptr = buff;
-            *buff_ptr = (*((int *)__va_arg((arg), _var_arg_typeof(int))));
+            *buff_ptr = PPC_VA_ARG((arg), int);
             num_chars = 1;
             break;
         case '%':
@@ -1130,9 +1127,9 @@ int printf(const char *format, ...) {
         return -1;
     }
     __begin_critical_region(2);
-    ((void)(format), __builtin_va_info(&(args)));
+    ((void)(format), PPC_VA_START(args, format));
     ret = __pformatter(&__FileWrite, (void *)(&__files[1]), format, args);
-    ((void)0);
+    PPC_VA_END(args);
     __end_critical_region(2);
     return ret;
 }
@@ -1144,8 +1141,9 @@ int fprintf(FILE *file, const char *format, ...) {
         return -1;
     }
     __begin_critical_region(2);
-    ((void)(format), __builtin_va_info(&(args)));
+    ((void)(format), PPC_VA_START(args, format));
     ret = __pformatter(&__FileWrite, (void *)file, format, args);
+    PPC_VA_END(args);
     __end_critical_region(2);
     return ret;
 }
@@ -1180,8 +1178,17 @@ int vsprintf(char *s, const char *format, va_list arg) {
 }
 
 int sprintf(char *s, const char *format, ...) {
+#ifdef __MWERKS__
     va_list args;
-    ((void)(format), __builtin_va_info(&(args)));
+    ((void)(format), PPC_VA_START(args, format));
     return vsnprintf(s, 0xFFFFFFFF, format, args);
+#else
+    int ret;
+    va_list args;
+    PPC_VA_START(args, format);
+    ret = vsnprintf(s, 0xFFFFFFFF, format, args);
+    PPC_VA_END(args);
+    return ret;
+#endif
 }
 

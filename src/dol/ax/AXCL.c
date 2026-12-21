@@ -135,7 +135,7 @@ static inline void __AXWriteToCommandList(unsigned short data) {
 }
 
 void __AXNextFrame(void *sbuffer, void *buffer) {
-    unsigned long data;
+    u32 data;
     unsigned short *command_list;
     __AXCommandListCycles = 0x1A9;
     command_list = __AXClWrite;

@@ -1,4 +1,6 @@
 #include "types.h"
+extern void AISetStreamVolLeft(u8 vol);
+extern void AISetStreamVolRight(u8 vol);
 
 
 u32 lbl_801A6B88;

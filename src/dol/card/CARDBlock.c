@@ -36,7 +36,7 @@ void WriteCallback(s32 chan, s32 result) {
 }
 
 
-static inline u16 *__CARDGetFatBlock(CARDControl *card) { return card->currentFat; }
+static inline u16 *__card_get_fat_block_inline(CARDControl *card) { return card->currentFat; }
 
 void EraseCallback(s32 chan, s32 result) {
     CARDControl *card;
@@ -48,7 +48,7 @@ void EraseCallback(s32 chan, s32 result) {
     if (result < 0) {
         goto error; // fzgx-allow: S1 SDK error cleanup path
     }
-    fat = __CARDGetFatBlock(card);
+    fat = __card_get_fat_block_inline(card);
     addr = ((u32)fat - (u32)card->workArea) / (8 * 1024) * card->sectorSize;
     result = __CARDWrite(chan, addr, (8 * 1024), fat, WriteCallback);
     if (result < 0) {
@@ -78,7 +78,7 @@ s32 __CARDAllocBlock(s32 chan, u32 cBlock, CARDCallback callback) {
     if (!card->attached) {
         return -3;
     }
-    fat = __CARDGetFatBlock(card);
+    fat = __card_get_fat_block_inline(card);
     if (fat[3] < cBlock) {
         return -9;
     }
@@ -119,7 +119,7 @@ s32 __CARDFreeBlock(s32 chan, u16 nBlock, CARDCallback callback) {
     if (!card->attached) {
         return -3;
     }
-    fat = __CARDGetFatBlock(card);
+    fat = __card_get_fat_block_inline(card);
     while (nBlock != 0xFFFF) {
         if (!(5 <= (nBlock) && (nBlock) < (card)->cBlock)) {
             return -6;

@@ -1,24 +1,22 @@
 #include "types.h"
-
-typedef struct {
-    u8 gpr;
-    u8 fpr;
-    u8 reserved[2];
-    u8 *input_arg_area;
-    u8 *reg_save_area;
-} va_list_t;
+#include "runtime/va_list.h"
 
 typedef void (*LscErrFn)(u32, char *);
 LscErrFn lbl_80188970 = 0;
 u32 lbl_80188974 = 0;
 char lbl_80188978[256];
+#ifdef __MWERKS__
 extern void vsprintf(char *, const char *, void *);
+#else
+extern int vsprintf(char *, const char *, va_list);
+#endif
 
 void LSC_CallErrFunc(const char *fmt, ...) {
-    va_list_t ap;
+    __va_list ap;
 
-    __builtin_va_info(&ap);
-    vsprintf(lbl_80188978, fmt, &ap);
+    PPC_VA_START(ap, fmt);
+    vsprintf(lbl_80188978, fmt, ap);
+    PPC_VA_END(ap);
     if (lbl_80188970 != 0) {
         lbl_80188970(lbl_80188974, lbl_80188978);
     }

@@ -1,4 +1,6 @@
 #include "types.h"
+extern void __begin_critical_region(int region);
+extern void __end_critical_region(int region);
 
 typedef struct FileMode {
     u32 open_mode : 2;

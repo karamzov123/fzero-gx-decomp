@@ -70,7 +70,7 @@ void __ARQCallbackHack(void) {
 
 void ARStartDMA(u32 type, u32 mainmem_addr, u32 aram_addr, u32 length);
 
-void __ARQPopTaskQueueHi(void);
+static inline void __ARQPopTaskQueueHi(void);
 
 void __ARQServiceQueueLo(void);
 

@@ -10,7 +10,7 @@ extern u32 OSGetConsoleType(void);
 s32 lbl_801A6DE8 __attribute__((aligned(8)));
 extern s32 InitializeUART(u32 arg);
 extern s32 WriteUARTN(void *arg0, u32 arg1);
-extern void __TRK_write_console(void *arg0, void *arg1, u32 *arg2, void *arg3);
+extern void __TRK_write_console(void *arg0, void *arg1, size_t *arg2, void *arg3);
 
 static int __init_uart_console(void);
 

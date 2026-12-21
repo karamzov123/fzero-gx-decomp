@@ -8,6 +8,11 @@
 #include <dolphin/dvd.h>
 #include "sdk_addresses.h"
 #include "dolphin/hw_regs.h"
+#include "msl/string.h"
+extern void *__OSSetInterruptHandler(s16 interrupt, void *handler);
+extern void __DVDPrintFatalMessage(void);
+extern void OSInitThreadQueue(OSThreadQueue *queue);
+extern void __fstLoad(void);
 
 typedef volatile s32 vs32; /* fzgx-allow: S2 SDK asynchronous state */
 typedef void (*DVDLowCallback)(u32 intType);

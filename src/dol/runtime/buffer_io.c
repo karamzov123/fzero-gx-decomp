@@ -28,7 +28,7 @@ typedef struct FileState {
 
 typedef void (*IdleProc)(void);
 typedef int (*PositionProc)(file_handle handle, file_position *position, int mode, IdleProc idle);
-typedef int (*IOProc)(file_handle handle, u8 *buffer, size_t *count, IdleProc idle);
+typedef int (*IOProc)(file_handle handle, u8 *buffer, u32 *count, IdleProc idle);
 typedef int (*CloseProc)(file_handle handle);
 
 typedef struct FILE {
@@ -69,9 +69,9 @@ int __flush_buffer(FILE *file, size_t *bytes_flushed);
 int __load_buffer(FILE *file, size_t *bytes_loaded, int alignment);
 void __prep_buffer(FILE *file);
 
-static void __convert_from_newlines(u8 *buffer, size_t *length) {}
+static void __convert_from_newlines(u8 *buffer, u32 *length) {}
 
-static void __convert_to_newlines(u8 *buffer, size_t *length) {}
+static void __convert_to_newlines(u8 *buffer, u32 *length) {}
 
 void __prep_buffer(FILE *file) {
     file->buffer_ptr = file->buffer;

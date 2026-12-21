@@ -1,5 +1,8 @@
 #include "dolphin/ax.h"
 #include "dolphin/axart.h"
+#include "version.h"
+
+#if VERSION == VERSION_PAL
 
 /* Only the newer Dolphin SDK of the PAL disc has this file. The C follows zeldaret/tp (CC0,
  * state/sdkimports/licenses/tp.txt). */
@@ -38,3 +41,4 @@ void AXARTLpf(AXART_LPF* articulator, AXVPB* voice) {
         articulator->update = 0;
     }
 }
+#endif

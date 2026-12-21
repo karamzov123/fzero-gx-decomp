@@ -136,8 +136,11 @@ void __ARHandler(__OSInterrupt interrupt, OSContext *context) {
 }
 
 void *memset(void *dest, int value, size_t n);
+extern void PPCSync(void);
 
+#if VERSION == VERSION_PAL
 void __ARClearInterrupt(void);
+#endif
 
 
 

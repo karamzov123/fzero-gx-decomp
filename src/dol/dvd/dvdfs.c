@@ -4,6 +4,7 @@
 #include <dolphin/dvd.h>
 #include "sdk_addresses.h"
 #include "dolphin/hw_regs.h"
+extern s32 DVDCancel();
 
 typedef unsigned int uint;
 
