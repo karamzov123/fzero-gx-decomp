@@ -401,6 +401,7 @@ void fn_8007245C(u32 value) {
 void fn_800724C8(void) {
 }
 
+#ifdef __MWERKS__
 asm void u_gxutil_upload_some_mtx(void *matrix, s32 id) {
     nofralloc
     mr r5, r4
@@ -460,7 +461,11 @@ wait3:
 #endif
     blr
 }
+#else
+void u_gxutil_upload_some_mtx(void *matrix, s32 id) { (void)matrix; (void)id; }
+#endif
 
+#ifdef __MWERKS__
 asm void fn_80072558(void) {
     nofralloc
     lis r4, 0xe000
@@ -518,6 +523,9 @@ wait3:
 #endif
     blr
 }
+#else
+void fn_80072558(void) {}
+#endif
 
 void fn_800725DC(GXStateColor color) {
     u32 value = *(u32 *)&color;

@@ -205,6 +205,7 @@ const static f32 value0_6 = 0.6f;
 const static f32 value0_3 = 0.3f;
 const static double i2fMagic = 4503601774854144.0;
 
+#ifdef __MWERKS__
 asm static void HandleReverbDpl2(register s32* sptr, register AXFX_REVHI_WORK_DPL2* rv, register s32 k) {
     nofralloc
     stwu r1, -0xc0(r1)
@@ -561,6 +562,9 @@ L_00000C7C:
     addi r1, r1, 0xc0
     blr
 }
+#else
+static void HandleReverbDpl2(s32 *sptr, AXFX_REVHI_WORK_DPL2 *rv, s32 k) { (void)sptr; (void)rv; (void)k; }
+#endif
 
 static void ReverbHICallbackDpl2(s32* l, s32* r, s32* ls, s32* rs, AXFX_REVHI_WORK_DPL2* rv) {
     HandleReverbDpl2(l, rv, 0);

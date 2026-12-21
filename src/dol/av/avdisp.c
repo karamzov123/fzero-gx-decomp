@@ -108,11 +108,20 @@ extern void u_gxutil_upload_some_mtx(void *matrix, s32 id);
 extern u32 *const gx; /* the GX library context */
 
 void fn_80077848(void);
+#ifdef __MWERKS__
 asm void fn_80078538(void *skin);
+#else
+void fn_80078538(void *skin);
+#endif
 void fn_800786B0(AvModel *model, AvSkinList *skin, AvTexture *textures);
 void fn_80078768(AvModel *model, AvSkinList *skin, AvTexture *textures, s32 opaque);
+#ifdef __MWERKS__
 asm void fn_80078884(u32 attributes, void *vertices, void *list, u32 count);
 asm void fn_80078944(u32 attributes, void *vertices, void *list, u32 count);
+#else
+void fn_80078884(u32 attributes, void *vertices, void *list, u32 count);
+void fn_80078944(u32 attributes, void *vertices, void *list, u32 count);
+#endif
 AvMaterial *fn_800789D8(AvModel *model, AvMaterial *material, AvTexture *textures);
 void fn_80078BC4(u8 *matrices);
 void fn_80078C28(AvModel *model);
@@ -457,6 +466,7 @@ static inline u8 BeginMaterial(AvMaterial *material, AvTexture *textures) {
     return 1;
 }
 
+#ifdef __MWERKS__
 asm void fn_80078344(void *list, u32 size) {
     nofralloc
     li r6, 0x40
@@ -467,6 +477,9 @@ asm void fn_80078344(void *list, u32 size) {
     stw r4, 0x0(r7)
     blr
 }
+#else
+void fn_80078344(void *list, u32 size) { (void)list; (void)size; }
+#endif
 
 u8 *fn_80078360(AvMaterial *material, AvTexture *textures, AvSkinList *skin, u8 *list, AvModel *model) {
     s32 i;
@@ -513,6 +526,7 @@ u8 *fn_80078360(AvMaterial *material, AvTexture *textures, AvSkinList *skin, u8 
     return list;
 }
 
+#ifdef __MWERKS__
 asm void fn_80078538(void *skin) {
     nofralloc
     lwz r4, 0x4(r3)
@@ -614,6 +628,9 @@ L_800786A4:
     bne L_80078594
     blr
 }
+#else
+void fn_80078538(void *skin) { (void)skin; }
+#endif
 
 void fn_800786B0(AvModel *model, AvSkinList *skin, AvTexture *textures) {
     AvMaterial *entry;
@@ -657,6 +674,7 @@ void fn_80078768(AvModel *model, AvSkinList *skin, AvTexture *textures, s32 opaq
     }
 }
 
+#ifdef __MWERKS__
 asm void fn_80078884(u32 attributes, void *vertices, void *list, u32 count) {
     nofralloc
     lis r9, 0xcc00
@@ -715,7 +733,11 @@ L_80078934:
     bgt L_8007888C
     blr
 }
+#else
+void fn_80078884(u32 attributes, void *vertices, void *list, u32 count) { (void)attributes; (void)vertices; (void)list; (void)count; }
+#endif
 
+#ifdef __MWERKS__
 asm void fn_80078944(u32 attributes, void *vertices, void *list, u32 count) {
     nofralloc
     lis r9, 0xcc00
@@ -762,6 +784,9 @@ L_800789C4:
     bgt L_80078950
     blr
 }
+#else
+void fn_80078944(u32 attributes, void *vertices, void *list, u32 count) { (void)attributes; (void)vertices; (void)list; (void)count; }
+#endif
 
 AvMaterial *fn_800789D8(AvModel *model, AvMaterial *material, AvTexture *textures) {
     u8 *next;
@@ -853,6 +878,7 @@ void fn_80078CDC(s32 skinned) {
     fn_8007264C(0, 10, 0, 4, 0);
 }
 
+#ifdef __MWERKS__
 asm void func_8008D6BC(u32 value) {
     nofralloc
     lis r5, 0xcc00
@@ -862,6 +888,9 @@ asm void func_8008D6BC(u32 value) {
     stw r3, 0x0(r5)
     blr
 }
+#else
+void func_8008D6BC(u32 value) { (void)value; }
+#endif
 
 void fn_80078D60(AvCullMode mode) {
     u32 genMode;

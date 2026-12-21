@@ -60,6 +60,7 @@ void fn_8006E2D8(void);
 void mathutil_mtxA_rotate_x_s_c(void);
 void mathutil_mtxA_rotate_z_s_c(void);
 
+#ifdef __MWERKS__
 asm void mathutil_init(void) {
     nofralloc
     li r3, 0x0
@@ -82,7 +83,11 @@ asm void mathutil_init(void) {
     mtspr GQR7, r3
     blr
 }
+#else
+void mathutil_init(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void float_return_values(void) {
     nofralloc
     lis r0, 0x7fff
@@ -108,7 +113,11 @@ entry _rsqrt_return_special
     blt cr1, _return_inf
     b float_return_values
 }
+#else
+void float_return_values(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void approx_rsqrt(void) {
     nofralloc
     fmuls f4, f2, f1
@@ -123,7 +132,11 @@ asm void approx_rsqrt(void) {
     fmuls f1, f1, f5
     blr
 }
+#else
+void approx_rsqrt(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm f32 lbl_8006D0B4(register f32 p0) {
     nofralloc
     frsp f0, f1
@@ -140,7 +153,11 @@ asm f32 lbl_8006D0B4(register f32 p0) {
     fmuls f1, f1, f0
     blr
 }
+#else
+f32 lbl_8006D0B4(f32 p0) { (void)p0; return 0; }
+#endif
 
+#ifdef __MWERKS__
 asm f32 lbl_8006D0E8(register f32 p0) {
     nofralloc
     frsp f1, f1
@@ -156,7 +173,11 @@ asm f32 lbl_8006D0E8(register f32 p0) {
     mtlr r3
     blr
 }
+#else
+f32 lbl_8006D0E8(f32 p0) { (void)p0; return 0; }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006D118(void) {
     nofralloc
     frsp f0, f1
@@ -192,7 +213,11 @@ L_8006D178:
     lfs f1, 0x98(r4)
     blr
 }
+#else
+void lbl_8006D118(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm f32 lbl_8006D188(register s16 p0) {
     nofralloc
     andi. r5, r3, 0x4000
@@ -209,7 +234,11 @@ L_8006D198:
     fneg f1, f1
     blr
 }
+#else
+f32 lbl_8006D188(s16 p0) { (void)p0; return 0; }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006D1B8(void) {
     nofralloc
     addi r5, r4, 0x4
@@ -244,7 +273,11 @@ L_8006D20C:
     stfs f2, 0x0(r5)
     blr
 }
+#else
+void lbl_8006D1B8(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006D21C(void) {
     nofralloc
     lis r4, lbl_80142840@h
@@ -261,7 +294,11 @@ L_8006D244:
     lfsx f1, r5, r4
     blr
 }
+#else
+void lbl_8006D21C(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm s32 lbl_8006D24C(register f32 p0, register f32 p1) {
     nofralloc
     mfcr r6
@@ -379,6 +416,9 @@ L_8006D3C8:
     mtcrf 255, r6
     blr
 }
+#else
+s32 lbl_8006D24C(f32 p0, f32 p1) { (void)p0; (void)p1; return 0; }
+#endif
 
 s16 lbl_8006D3D0(f32 x) {
     f32 c;
@@ -428,6 +468,7 @@ s16 lbl_8006D46C(f32 x) {
     return (0x4000 - angle) & 0xFFFF;
 }
 
+#ifdef __MWERKS__
 asm void lbl_8006D534(void) {
     nofralloc
     lfs f1, 0x0(r3)
@@ -459,6 +500,9 @@ asm void lbl_8006D534(void) {
     fmuls f1, f1, f7
     blr
 }
+#else
+void lbl_8006D534(void) {  }
+#endif
 
 void lbl_8006D5A4(Vec3 *a, Vec3 *b, Vec3 *out, f32 t) {
     out->x = a->x + t * (b->x - a->x);
@@ -466,6 +510,7 @@ void lbl_8006D5A4(Vec3 *a, Vec3 *b, Vec3 *out, f32 t) {
     out->z = a->z + t * (b->z - a->z);
 }
 
+#ifdef __MWERKS__
 asm void lbl_8006D5F0(void) {
     nofralloc
     lis r6, 0xe000
@@ -500,7 +545,11 @@ L_8006D654:
     stfs f6, 0x8(r4)
     blr
 }
+#else
+void lbl_8006D5F0(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm f32 lbl_8006D668(register void *p0) {
     nofralloc
     lis r5, 0xe000
@@ -542,7 +591,11 @@ L_8006D6E8:
     stfs f1, 0x8(r3)
     blr
 }
+#else
+f32 lbl_8006D668(void *p0) { (void)p0; return 0; }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006D6FC(void) {
     nofralloc
     lis r5, 0xe000
@@ -569,7 +622,11 @@ asm void lbl_8006D6FC(void) {
     fmuls f1, f1, f0
     blr
 }
+#else
+void lbl_8006D6FC(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006D758(void) {
     nofralloc
     lis r3, 0xe000
@@ -584,7 +641,11 @@ asm void lbl_8006D758(void) {
     psq_st f2, 0x28(r3), 0, 0
     blr
 }
+#else
+void lbl_8006D758(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006D784(void) {
     nofralloc
     lis r4, 0xe000
@@ -599,7 +660,11 @@ asm void lbl_8006D784(void) {
     psq_st f2, 0x28(r3), 0, 0
     blr
 }
+#else
+void lbl_8006D784(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006D7B0(void) {
     nofralloc
     lis r3, 0xe000
@@ -614,7 +679,11 @@ asm void lbl_8006D7B0(void) {
     psq_st f2, 0x28(r3), 1, 0
     blr
 }
+#else
+void lbl_8006D7B0(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006D7DC(register void *p0) {
     nofralloc
     lis r4, 0xe000
@@ -641,7 +710,11 @@ L_8006D800:
     psq_st f6, 0x0(r4), 0, 0
     blr
 }
+#else
+void lbl_8006D7DC(void *p0) { (void)p0; }
+#endif
 
+#ifdef __MWERKS__
 asm void fn_8006D830(void) {
     nofralloc
     lis r4, 0xe000
@@ -672,7 +745,11 @@ L_8006D86C:
     psq_st f7, 0x28(r4), 0, 0
     blr
 }
+#else
+void fn_8006D830(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006D890(register s16 angle) {
     nofralloc
     mflr r4
@@ -695,7 +772,11 @@ entry lbl_8006D89C
     psq_st f10, 0x28(r4), 0, 0
     blr
 }
+#else
+void lbl_8006D890(s16 angle) { (void)angle; }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006D8D8() {
     nofralloc
     mflr r4
@@ -717,7 +798,11 @@ entry lbl_8006D8E4
     psq_st f5, 0x28(r4), 0, 0
     blr
 }
+#else
+void lbl_8006D8D8() {  }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006D91C(register s16 angle) {
     nofralloc
     mflr r4
@@ -737,7 +822,11 @@ asm void lbl_8006D91C(register s16 angle) {
     psq_st f4, 0x28(r4), 0, 0
     blr
 }
+#else
+void lbl_8006D91C(s16 angle) { (void)angle; }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006D95C(void) {
     nofralloc
     mflr r4
@@ -756,7 +845,11 @@ asm void lbl_8006D95C(void) {
     stfs f2, 0x28(r4)
     blr
 }
+#else
+void lbl_8006D95C(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006D998(void) {
     nofralloc
     mflr r4
@@ -776,7 +869,11 @@ asm void lbl_8006D998(void) {
     psq_st f4, 0x28(r4), 1, 0
     blr
 }
+#else
+void lbl_8006D998(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006D9D8(void) {
     nofralloc
     lis r4, 0xe000
@@ -812,7 +909,11 @@ L_8006D9F8:
     psq_st f9, 0x28(r4), 0, 0
     blr
 }
+#else
+void lbl_8006D9D8(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006DA50(void) {
     nofralloc
     lis r3, 0xe000
@@ -855,7 +956,11 @@ asm void lbl_8006DA50(void) {
     stfs f11, 0x28(r3)
     blr
 }
+#else
+void lbl_8006DA50(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006DAEC() {
     nofralloc
     lis r3, 0xe000
@@ -876,7 +981,11 @@ asm void lbl_8006DAEC() {
     stw r4, 0x94(r3)
     blr
 }
+#else
+void lbl_8006DAEC() {  }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006DB30(void) {
     nofralloc
     lis r3, 0xe000
@@ -897,7 +1006,11 @@ asm void lbl_8006DB30(void) {
     stw r4, 0x94(r3)
     blr
 }
+#else
+void lbl_8006DB30(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006DB74(void) {
     nofralloc
     lis r4, 0xe000
@@ -915,7 +1028,11 @@ asm void lbl_8006DB74(void) {
     psq_st f5, 0x28(r3), 0, 0
     blr
 }
+#else
+void lbl_8006DB74(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006DBAC(register void *p0) {
     nofralloc
     lis r4, 0xe000
@@ -933,7 +1050,11 @@ asm void lbl_8006DBAC(register void *p0) {
     psq_st f5, 0x28(r4), 0, 0
     blr
 }
+#else
+void lbl_8006DBAC(void *p0) { (void)p0; }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006DBE4(void) {
     nofralloc
     lis r3, 0xe000
@@ -952,7 +1073,11 @@ asm void lbl_8006DBE4(void) {
     psq_st f5, 0x28(r3), 0, 0
     blr
 }
+#else
+void lbl_8006DBE4(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006DC20(void) {
     nofralloc
     lis r3, 0xe000
@@ -961,7 +1086,11 @@ asm void lbl_8006DC20(void) {
     stw r4, 0x94(r3)
     blr
 }
+#else
+void lbl_8006DC20(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm u32 lbl_8006DC34(register u32 p0) {
     nofralloc
     lis r4, 0xe000
@@ -979,7 +1108,11 @@ asm u32 lbl_8006DC34(register u32 p0) {
     stfs f5, 0x28(r3)
     blr
 }
+#else
+u32 lbl_8006DC34(u32 p0) { (void)p0; return 0; }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006DC6C(void) {
     nofralloc
     lis r4, 0xe000
@@ -997,7 +1130,11 @@ asm void lbl_8006DC6C(void) {
     stfs f5, 0x28(r4)
     blr
 }
+#else
+void lbl_8006DC6C(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006DCA4(void) {
     nofralloc
     lis r3, 0xe000
@@ -1015,7 +1152,11 @@ asm void lbl_8006DCA4(void) {
     psq_st f5, 0x28(r3), 0, 0
     blr
 }
+#else
+void lbl_8006DCA4(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006DCDC(void) {
     nofralloc
     lis r3, 0xe000
@@ -1033,7 +1174,11 @@ asm void lbl_8006DCDC(void) {
     psq_st f5, 0x58(r3), 0, 0
     blr
 }
+#else
+void lbl_8006DCDC(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006DD14(void) {
     nofralloc
     psq_l f0, 0x0(r3), 0, 0
@@ -1050,7 +1195,11 @@ asm void lbl_8006DD14(void) {
     psq_st f5, 0x28(r4), 0, 0
     blr
 }
+#else
+void lbl_8006DD14(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006DD48(void) {
     nofralloc
     psq_l f0, 0x0(r3), 0, 0
@@ -1067,7 +1216,11 @@ asm void lbl_8006DD48(void) {
     stfs f5, 0x28(r4)
     blr
 }
+#else
+void lbl_8006DD48(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006DD7C(void) {
     nofralloc
     lis r3, 0xe000
@@ -1185,7 +1338,11 @@ asm void lbl_8006DD7C(void) {
     lfd f24, 0xe8(r3)
     blr
 }
+#else
+void lbl_8006DD7C(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006DF44(void) {
     nofralloc
     lis r3, 0xe000
@@ -1221,7 +1378,11 @@ asm void lbl_8006DF44(void) {
     stfs f0, 0x2c(r3)
     blr
 }
+#else
+void lbl_8006DF44(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006DFC4(void) {
     nofralloc
     lis r6, 0xe000
@@ -1285,7 +1446,11 @@ L_8006E000:
     psq_st f10, 0x28(r5), 0, 0
     blr
 }
+#else
+void lbl_8006DFC4(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006E0A4(void) {
     nofralloc
     lis r4, 0xe000
@@ -1332,7 +1497,11 @@ L_8006E0F0:
     stfs f8, 0x2c(r4)
     blr
 }
+#else
+void lbl_8006E0A4(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006E13C(void) {
     nofralloc
     psq_l f1, 0x0(r3), 0, 0
@@ -1368,7 +1537,11 @@ L_8006E164:
     stfs f8, 0x28(r4)
     blr
 }
+#else
+void lbl_8006E13C(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void lbl_8006E1B0(register void *p0, register void *p1) {
     nofralloc
     lis r5, 0xe000
@@ -1417,7 +1590,11 @@ L_8006E204:
     stfs f8, 0x8(r4)
     blr
 }
+#else
+void lbl_8006E1B0(void *p0, void *p1) { (void)p0; (void)p1; }
+#endif
 
+#ifdef __MWERKS__
 asm void fn_8006E250(void) {
     nofralloc
     lfs f1, 0x0(r3)
@@ -1482,7 +1659,11 @@ L_8006E318:
     stfs f5, 0x8(r4)
     blr
 }
+#else
+void fn_8006E250(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void mathutil_mtxA_rotate_x(register s16 p0) {
     nofralloc
     mflr r4
@@ -1516,7 +1697,11 @@ entry mathutil_mtxA_rotate_x_s_c
     stfs f8, 0x28(r4)
     blr
 }
+#else
+void mathutil_mtxA_rotate_x(s16 p0) { (void)p0; }
+#endif
 
+#ifdef __MWERKS__
 asm void mathutil_mtxA_rotate_y(register s16 angle) {
     nofralloc
     mflr r4
@@ -1555,7 +1740,11 @@ asm void mathutil_mtxA_rotate_y(register s16 angle) {
     stfs f8, 0x20(r4)
     blr
 }
+#else
+void mathutil_mtxA_rotate_y(s16 angle) { (void)angle; }
+#endif
 
+#ifdef __MWERKS__
 asm void mathutil_mtxA_rotate_z(void) {
     nofralloc
     mflr r4
@@ -1589,7 +1778,11 @@ entry mathutil_mtxA_rotate_z_s_c
     stfs f8, 0x24(r4)
     blr
 }
+#else
+void mathutil_mtxA_rotate_z(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void mathutil_mtxA_from_quat(register void *p0) {
     nofralloc
     lis r4, 0xe000
@@ -1635,7 +1828,11 @@ asm void mathutil_mtxA_from_quat(register void *p0) {
     stfs f2, 0x10(r4)
     blr
 }
+#else
+void mathutil_mtxA_from_quat(void *p0) { (void)p0; }
+#endif
 
+#ifdef __MWERKS__
 asm void mathutil_quat_mult(void) {
     nofralloc
     lfs f4, 0x0(r4)
@@ -1668,7 +1865,11 @@ asm void mathutil_quat_mult(void) {
     stfs f3, 0xc(r3)
     blr
 }
+#else
+void mathutil_quat_mult(void) {  }
+#endif
 
+#ifdef __MWERKS__
 asm void func_80008378(void) {
     nofralloc
     ps_merge00 f0, f0, f1
@@ -1692,3 +1893,6 @@ L_8006E5F0:
     psq_st f1, 0x8(r3), 0, 0
     blr
 }
+#else
+void func_80008378(void) {  }
+#endif

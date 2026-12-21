@@ -477,6 +477,7 @@ void fn_8006FB20(f32 arg0, u32 arg1) {
     lbl_8006D668(&p[2]);
 }
 
+#ifdef __MWERKS__
 asm void fn_8006FC1C(void) {
     nofralloc
     lbz r6, 0x0(r3)
@@ -497,7 +498,11 @@ L_8006FC34:
     li r3, 0x1
     blr
 }
+#else
+void fn_8006FC1C(void) {}
+#endif
 
+#ifdef __MWERKS__
 asm void fn_8006FC5C(void) {
     nofralloc
     cmpwi r5, 0x0
@@ -525,4 +530,7 @@ L_8006FCAC:
     li r3, 0x1
     blr
 }
+#else
+void fn_8006FC5C(void) {}
+#endif
 

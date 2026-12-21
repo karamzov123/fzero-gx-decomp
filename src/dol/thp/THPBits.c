@@ -11,6 +11,7 @@
  * kept apart in its own file at a lower level. This is circumstantial (owner accepted the form, 2026-12-14); no SDK
  * source for this routine was consulted. Replaces the previous C body with `#pragma opt_propagation off` and
  * `#pragma peephole off`, which only steered the compiler. */
+#ifdef __MWERKS__
 asm u32 fn_8003D42C(register THPDecoder *decoder) {
     nofralloc
     lwz r4, THPDecoder.bitPos(r3)
@@ -56,3 +57,27 @@ done:
     mr r3, r5
     blr
 }
+#else
+u32 fn_8003D42C(THPDecoder *decoder) {
+    u32 bitPos = decoder->bitPos;
+    u32 byte;
+    if (bitPos == 33) {
+        u8 *ptr = decoder->ptr;
+        byte = *ptr++;
+        while (byte == 0xFF) {
+            u8 next = *ptr++;
+            if (next == 0) {
+                break;
+            }
+            byte = *ptr++;
+        }
+        decoder->ptr = ptr;
+        decoder->bitBuffer = byte;
+        decoder->bitPos = 26;
+        return (byte >> 7) & 1U;
+    }
+    byte = decoder->bitBuffer;
+    decoder->bitPos = bitPos + 1;
+    return ((byte << bitPos) >> 31) & 1U;
+}
+#endif

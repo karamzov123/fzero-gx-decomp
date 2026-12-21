@@ -350,6 +350,7 @@ u8 fn_8003AB08(THPDecoder *dec) {
                     q = dec->quant[dec->comps[c].tq];
                     ws = lbl_801788C0 - 2;
                     for (i = 0; i < 8; i++) {
+#ifdef __MWERKS__
                         asm {
                             lwz tmp, 0xc(in)
                             cmpwi tmp, 0x0
@@ -478,12 +479,14 @@ u8 fn_8003AB08(THPDecoder *dec) {
                             psq_stu f9, 0x8(ws), 0, 0
                         pass1_next:
                         }
+#endif
                     }
                     stride = dec->comps[c].w8;
                     obase = dec->comps[c].dest;
                     off = xoff + y * stride;
                     ws = lbl_801788C0;
                     for (i = 0; i < 4; i++) {
+#ifdef __MWERKS__
                         asm {
                             psq_l f9, 0x0(ws), 0, 0
                             psq_l f8, 0x80(ws), 0, 0
@@ -537,6 +540,7 @@ u8 fn_8003AB08(THPDecoder *dec) {
                             psq_stux f8, out, stride, 0, 6
                             psq_stux f9, out, stride, 0, 6
                         }
+#endif
                     }
                     xoff += 8;
                 }
@@ -613,6 +617,7 @@ u8 fn_8003B010(THPDecoder *dec) {
                     in = (s16 *)dec->blocks[blk + col];
                     q = dec->quant[dec->comps[c].tq];
                     ws = lbl_801788C0 - 2;
+#ifdef __MWERKS__
                     asm {
                         li stride, 0x8
                         mtctr stride
@@ -764,9 +769,11 @@ u8 fn_8003B010(THPDecoder *dec) {
                         bdnz p1_1
                     p1_done:
                     }
+#endif
                     stride = dec->comps[c].w8;
                     ws = wsbase;
                     in = (void *)dec->comps[c].dest;
+#ifdef __MWERKS__
                     asm {
                         psq_l f7, 0x0(ws), 0, 0
                         mullw off, stride, y
@@ -880,6 +887,7 @@ u8 fn_8003B010(THPDecoder *dec) {
                         psq_st f3, 0x0(out2), 0, 6
                         psq_st f2, 0x8(out2), 0, 6
                     }
+#endif
                     xoff += 32;
                 }
                 blk += (u8)comp->hs;
@@ -1090,6 +1098,7 @@ static const f32 sCrToG = -0.71414f;
 static const f32 sCbToG = -0.34414f;
 static const f32 sCbToB = 1.772f;
 
+#ifdef __MWERKS__
 asm void fn_8003BCE4(register u8 *out, register u8 *y, register u8 *u, register u8 *v, register u8 *alpha) {
     nofralloc
     lfs f0, sYCbCrBias
@@ -1130,7 +1139,11 @@ asm void fn_8003BCE4(register u8 *out, register u8 *y, register u8 *u, register 
     psq_st f11, 0x26(r3), 0, 2
     blr
 }
+#else
+void fn_8003BCE4(u8 *out, u8 *y, u8 *u, u8 *v, u8 *alpha) { (void)out; (void)y; (void)u; (void)v; (void)alpha; }
+#endif
 
+#ifdef __MWERKS__
 asm void fn_8003BD78(register u8 *out, register u8 *y, register u8 *u, register u8 *v, register u8 *alpha) {
     nofralloc
     lfs f0, sYCbCrBias
@@ -1175,3 +1188,6 @@ asm void fn_8003BD78(register u8 *out, register u8 *y, register u8 *u, register 
     psq_st f7, 0x26(r3), 0, 2
     blr
 }
+#else
+void fn_8003BD78(u8 *out, u8 *y, u8 *u, u8 *v, u8 *alpha) { (void)out; (void)y; (void)u; (void)v; (void)alpha; }
+#endif

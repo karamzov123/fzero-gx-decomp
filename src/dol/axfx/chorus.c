@@ -46,6 +46,7 @@ static f32 lbl_80128190[512] = {
 /* Dolphin SDK axfx/chorus.c: the two delay-line resampling kernels are CodeWarrior asm
  * functions in the original (hand-scheduled FPR code with their own frames and the 2^52
  * int-to-float bias); the rest is C. */
+#ifdef __MWERKS__
 asm void do_src1(register void *info) {
     nofralloc
     stwu r1, -0x40(r1)
@@ -156,7 +157,11 @@ L_80024FCC:
     addi r1, r1, 0x40
     blr
 }
+#else
+void do_src1(void *info) { (void)info; }
+#endif
 
+#ifdef __MWERKS__
 asm void do_src2(register void *info) {
     nofralloc
     stwu r1, -0x40(r1)
@@ -289,6 +294,9 @@ L_800251B0:
     addi r1, r1, 0x40
     blr
 }
+#else
+void do_src2(void *info) { (void)info; }
+#endif
 
 u32 AXFXChorusSettings(AXFXChorus *arg0);
 

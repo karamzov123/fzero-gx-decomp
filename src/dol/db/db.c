@@ -44,6 +44,7 @@ void __DBExceptionDestinationAux(void) {
     PPCHalt();
 }
 
+#ifdef __MWERKS__
 asm void __DBExceptionDestination(void) {
     nofralloc
     mfmsr r3
@@ -51,6 +52,10 @@ asm void __DBExceptionDestination(void) {
     mtmsr r3
     b __DBExceptionDestinationAux
 }
+#else
+void __DBExceptionDestination(void) {
+}
+#endif
 
 u32 __DBIsExceptionMarked(u32 arg0) {
     return (__DBInterface->exceptionMask & (1 << (arg0 & 0xFF)));

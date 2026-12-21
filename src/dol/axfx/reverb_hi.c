@@ -188,6 +188,7 @@ static const f32 lbl_801A6FB8 = 0.6f;
 /* Dolphin SDK axfx/reverb_hi.c: the cross-talk and reverb kernels are CodeWarrior asm
  * functions in the original (hand-scheduled FPR code with their own frames and the 2^52
  * int-to-float bias); the rest is C. */
+#ifdef __MWERKS__
 asm void DoCrossTalk(register u32 left, register u32 right, register f32 a, register f32 b) {
     nofralloc
     stwu r1, -0x30(r1)
@@ -292,7 +293,11 @@ L_80023C08:
     addi r1, r1, 0x30
     blr
 }
+#else
+void DoCrossTalk(u32 left, u32 right, f32 a, f32 b) { (void)left; (void)right; (void)a; (void)b; }
+#endif
 
+#ifdef __MWERKS__
 asm void HandleReverb_reverb_hi(register u32 input, register u32 rv, register u32 channel) {
     nofralloc
     stwu r1, -0xc0(r1)
@@ -648,6 +653,9 @@ L_80024164:
     addi r1, r1, 0xc0
     blr
 }
+#else
+void HandleReverb_reverb_hi(u32 input, u32 rv, u32 channel) { (void)input; (void)rv; (void)channel; }
+#endif
 
 #if VERSION == VERSION_PAL
 static void ReverbHIFree(AXFX_REVHI_WORK* rv) {

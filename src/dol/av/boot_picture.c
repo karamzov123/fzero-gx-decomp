@@ -156,6 +156,7 @@ void fn_80005B10(void *arg0) {
 
 /* The cache/paired-single timing loop is a CodeWarrior asm function in the original
  * (mfibatu and ps_sub in counted loops over a small-data buffer, no compiler frame). */
+#ifdef __MWERKS__
 asm s32 fn_80005E0C(void) {
     nofralloc
     la r3, lbl_801A66D0(r13)
@@ -218,4 +219,9 @@ L_80005EB8:
     bdnz L_80005E20
     blr
 }
+#else
+s32 fn_80005E0C(void) {
+    return 0;
+}
+#endif
 

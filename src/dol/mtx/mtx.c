@@ -28,6 +28,7 @@ void C_MTXIdentity(Mtx m) {
     m[2][3] = 0;
 }
 
+#ifdef __MWERKS__
 asm void PSMTXIdentity(register Mtx m) {
     nofralloc
     lfs f0, 0.0f
@@ -42,6 +43,9 @@ asm void PSMTXIdentity(register Mtx m) {
     psq_st f1, 0x28(r3), 0, 0
     blr
 }
+#else
+void PSMTXIdentity(Mtx m) { s32 i, j; for (i = 0; i < 3; i++) for (j = 0; j < 4; j++) m[i][j] = (i == j) ? 1.0f : 0.0f; }
+#endif
 
 typedef struct Vec { f32 x, y, z; } Vec;
 
@@ -52,6 +56,7 @@ static void __PSMTXRotAxisRadInternal(register Mtx m, const register Vec * axis,
     tmp9 = 0.5f;
     tmp8 = 3.0f;
 
+#ifdef __MWERKS__
     asm {
         frsp cT, cT;
         psq_l tmp0, 0(axis), 0, 0;
@@ -95,8 +100,12 @@ static void __PSMTXRotAxisRadInternal(register Mtx m, const register Vec * axis,
         psq_st tmp4, 32(m), 0, 0;
         psq_st tmp5, 40(m), 0, 0;
     }
+#else
+    (void)m; (void)axis; (void)sT; (void)cT; (void)tT; (void)fc0; (void)tmp0; (void)tmp1; (void)tmp2; (void)tmp3; (void)tmp4; (void)tmp5; (void)tmp6; (void)tmp7; (void)tmp8; (void)tmp9;
+#endif
 }
 
+#ifdef __MWERKS__
 asm void PSMTXScale(register Mtx m, register f32 xS, register f32 yS, register f32 zS) {
     nofralloc
     lfs f0, 0.0f
@@ -110,7 +119,11 @@ asm void PSMTXScale(register Mtx m, register f32 xS, register f32 yS, register f
     stfs f0, 0x2c(r3)
     blr
 }
+#else
+void PSMTXScale(Mtx m, f32 xS, f32 yS, f32 zS) { m[0][0]=xS; m[0][1]=0.0f; m[0][2]=0.0f; m[0][3]=0.0f; m[1][0]=0.0f; m[1][1]=yS; m[1][2]=0.0f; m[1][3]=0.0f; m[2][0]=0.0f; m[2][1]=0.0f; m[2][2]=zS; m[2][3]=0.0f; }
+#endif
 
+#ifdef __MWERKS__
 asm void PSMTXQuat(register Mtx m, register const Quaternion *q) {
     nofralloc
     lfs f1, 1.0f
@@ -155,6 +168,9 @@ asm void PSMTXQuat(register Mtx m, register const Quaternion *q) {
     psq_st f11, 0x20(r3), 0, 0
     blr
 }
+#else
+void PSMTXQuat(Mtx m, const Quaternion *q) { f32 s = 2.0f / (q->x*q->x + q->y*q->y + q->z*q->z + q->w*q->w); f32 xs=q->x*s, ys=q->y*s, zs=q->z*s; f32 wx=q->w*xs, wy=q->w*ys, wz=q->w*zs, xx=q->x*xs, xy=q->x*ys, xz=q->x*zs, yy=q->y*ys, yz=q->y*zs, zz=q->z*zs; m[0][0]=1.0f-(yy+zz); m[0][1]=xy-wz; m[0][2]=xz+wy; m[0][3]=0.0f; m[1][0]=xy+wz; m[1][1]=1.0f-(xx+zz); m[1][2]=yz-wx; m[1][3]=0.0f; m[2][0]=xz-wy; m[2][1]=yz+wx; m[2][2]=1.0f-(xx+yy); m[2][3]=0.0f; }
+#endif
 
 void C_MTXLightFrustum(Mtx m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 scaleS, f32 scaleT, f32 transS, f32 transT) {
     f32 tmp;

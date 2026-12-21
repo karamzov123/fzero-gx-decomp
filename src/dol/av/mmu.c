@@ -85,6 +85,7 @@ void fn_800071B8(void) {
         register u32 msr;
         register u32 mask = ~0x18;
         sdr1 = (arena & 0x0FFF0000) | ((lbl_801A6718 - 1) >> 16);
+#ifdef __MWERKS__
         asm {
             mfmsr msr
             and msr, msr, mask
@@ -98,22 +99,27 @@ void fn_800071B8(void) {
             isync
             sync
         }
+#endif
     }
 
     for (i = 0; i < 16; i++) {
         register u32 sr = (lbl_801A671C >> 4) * ((i + 8) & 0xF);
         register u32 sr_ea = i << 28;
+#ifdef __MWERKS__
         asm {
             mtsrin sr, sr_ea
         }
+#endif
     }
 
+#ifdef __MWERKS__
     asm {
         isync
         sync
         tlbsync
         sync
     }
+#endif
 
     if (lbl_801A6CE0 & 8) {
         for (i = 0; i < 0x3000; i++) {
@@ -123,6 +129,7 @@ void fn_800071B8(void) {
             register u32 zero = 0;
             register u32 dbatu;
             register u32 bl = 0x3F;
+#ifdef __MWERKS__
             asm {
                 isync
                 sync
@@ -136,6 +143,7 @@ void fn_800071B8(void) {
                 isync
                 sync
             }
+#endif
         }
     }
 
@@ -222,6 +230,7 @@ void fn_800075AC(u32 arg0, u32 arg1, u32 arg2) {
 
 /* The segment-register read, TLB/cache invalidation and SDR1 hash-table lookup are
  * CodeWarrior asm functions in the original (mfsrin, tlbie/tlbsync, mfsdr1; no compiler frame). */
+#ifdef __MWERKS__
 asm u32 fn_80007654(register u32 ea) {
     nofralloc
     clrrwi r3, r3, 28
@@ -229,6 +238,9 @@ asm u32 fn_80007654(register u32 ea) {
     clrlwi r3, r3, 8
     blr
 }
+#else
+u32 fn_80007654(u32 ea) { (void)ea; return 0; }
+#endif
 
 /* Original VM PTE update routine: C bitfield updates wrapping TLB/cache invalidation asm. */
 void fn_80007664(register PTE *pte, register u32 ea, u32 pa) {
@@ -239,6 +251,7 @@ void fn_80007664(register PTE *pte, register u32 ea, u32 pa) {
     pte->c = 0;
     pte->m = 0;
     pte->g = 0;
+#ifdef __MWERKS__
     asm {
         sync
         tlbie ea
@@ -246,7 +259,9 @@ void fn_80007664(register PTE *pte, register u32 ea, u32 pa) {
         tlbsync
         sync
     }
+#endif
     pte->valid = 1;
+#ifdef __MWERKS__
     asm {
         dcbf 0, pte
         sync
@@ -255,8 +270,10 @@ void fn_80007664(register PTE *pte, register u32 ea, u32 pa) {
         tlbsync
         sync
     }
+#endif
 }
 
+#ifdef __MWERKS__
 asm void fn_80007700(register Entry *pte, register u32 ea) {
     nofralloc
     sync
@@ -272,6 +289,9 @@ asm void fn_80007700(register Entry *pte, register u32 ea) {
     sync
     blr
 }
+#else
+void fn_80007700(Entry *pte, u32 ea) { (void)pte; (void)ea; }
+#endif
 
 extern u32 fn_800079C4(u32);
 extern u32 fn_80007A00(u32);
@@ -327,6 +347,7 @@ u32 fn_800077E0(u32 key) {
     return 0;
 }
 
+#ifdef __MWERKS__
 asm u8 *fn_800079A0(register u32 hash) {
     nofralloc
     mfsdr1 r4
@@ -339,6 +360,9 @@ asm u8 *fn_800079A0(register u32 hash) {
     mr r3, r4
     blr
 }
+#else
+u8 *fn_800079A0(u32 hash) { (void)hash; return 0; }
+#endif
 
 u32 fn_800079C4(u32 arg0) {
     u32 t0;

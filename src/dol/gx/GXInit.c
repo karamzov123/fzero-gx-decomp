@@ -36,11 +36,18 @@ void __GXSetTmemConfig(u32 config);
 /* The SDK defines this assembly function at this place (CC0 zeldaret/tp, libs/dolphin/src/gx/GXInit.c). Nothing calls it
  * and the linker strips it. MWCC 1.2.5 leaves the peephole pass off after an assembly function, which is how the rest
  * of this file was compiled. */
+#ifdef __MWERKS__
 asm BOOL IsWriteGatherBufferEmpty(void) {
     sync
     mfspr r3, WPAR
     andi. r3, r3, 1
 }
+#else
+BOOL IsWriteGatherBufferEmpty(void) {
+    return TRUE;
+}
+#endif
+extern void GXSetVtxAttrFmtv(GXVtxFmt vtxfmt, const GXVtxAttrFmtList *list);
 
 #if VERSION == VERSION_PAL
 static GXTexRegion *__GXDefaultTexRegionCallback(const GXTexObj *t_obj, GXTexMapID id) {

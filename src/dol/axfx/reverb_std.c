@@ -168,6 +168,7 @@ static const f64 i2fMagic = 4503601774854144.0;
 /* Dolphin SDK axfx/reverb_std.c: the per-frame reverb kernel is a CodeWarrior asm function
  * in the original (hand-scheduled FPR code with its own stmw/stfd frame and the 2^52
  * int-to-float bias); the rest is C. */
+#ifdef __MWERKS__
 asm void HandleReverb_reverb_std(register s32 *input, register Fn800244C8_ReverbStd *rv) {
     nofralloc
     stwu r1, -0x90(r1)
@@ -428,6 +429,9 @@ L_80024C04:
     addi r1, r1, 0x90
     blr
 }
+#else
+void HandleReverb_reverb_std(s32 *input, Fn800244C8_ReverbStd *rv) { (void)input; (void)rv; }
+#endif
 
 #if VERSION == VERSION_PAL
 static void ReverbSTDFree(AXFX_REVSTD_WORK* rv) {
