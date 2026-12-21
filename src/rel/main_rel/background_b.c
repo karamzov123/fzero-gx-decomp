@@ -81,6 +81,7 @@ f32 eval_background_curve(s32 count, BackgroundCurveKey *keys, s32 derivative, f
  * keys (docs/findings/gfze01-main-rel-assembly-frontier.md): static branch hints, self-XOR zeroing,
  * locked-cache constant loads through the clobbered derivative register and a dead duplicate branch
  * after the loop, none of which MWCC emits. */
+#ifdef __MWERKS__
 asm f32 eval_background_curve_cached(register s32 count, register const BackgroundCurveKey *keys, register s32 *cursor, register s32 derivative, register f32 t) {
     nofralloc
     subic. r7, r3, 0x2
@@ -199,3 +200,81 @@ L_0009E138:
     lfs f1, 0x8(r4)
     blr
 }
+#else
+f32 eval_background_curve_cached(s32 count, const BackgroundCurveKey *keys, s32 *cursor, s32 derivative, f32 t) {
+    s32 idx;
+    const BackgroundCurveKey *p;
+    const BackgroundCurveKey *next;
+    f32 a, dt, d, m0, u, s, u2, u3, w, b, e;
+    f64 lin;
+
+    if (count < 2 || t <= keys[0].time) {
+        *cursor = 0;
+        return derivative ? keys[0].tanOut : keys[0].value;
+    }
+    if (t >= keys[count - 1].time) {
+        *cursor = count - 2;
+        return derivative ? keys[count - 1].tanIn : keys[count - 1].value;
+    }
+
+    idx = *cursor;
+    if (idx < 0) {
+        idx = 0;
+    } else if (idx > count - 2) {
+        idx = count - 2;
+    }
+
+    if (keys[idx].time <= t) {
+        while (idx + 1 < count && keys[idx + 1].time <= t) {
+            idx++;
+        }
+    } else {
+        while (idx > 0 && keys[idx].time > t) {
+            idx--;
+        }
+    }
+    *cursor = idx;
+    p = &keys[idx];
+    next = &keys[idx + 1];
+
+    if (derivative) {
+        switch (p->type) {
+        case 0:
+            return 0.0f;
+        case 1:
+            return next->value - p->value;
+        default:
+            a = t - p->time;
+            dt = next->time - p->time;
+            d = p->value - next->value;
+            m0 = (dt * p->tanOut);
+            u = a / dt;
+            s = m0 + (dt * next->tanIn);
+            return m0 + (((u * u) * (((2.0f * d) + s) / 3.0f))
+                         - (u * ((m0 + ((3.0f * d) + s)) / 2.0f)));
+        }
+    } else {
+        switch (p->type) {
+        case 0:
+            return p->value;
+        case 1:
+            dt = next->time - p->time;
+            a = t - p->time;
+            u = a / dt;
+            lin = p->value * (1.0 - u);
+            return lin + (next->value * u);
+        default:
+            a = t - p->time;
+            dt = next->time - p->time;
+            u = a / dt;
+            u2 = (u * u);
+            u3 = (u2 * u);
+            w = u3 - u2;
+            e = (2.0f * w) - u2;
+            b = u + (w - u2);
+            return (((1.0f + e) * p->value) - (e * next->value))
+                   + (dt * ((p->tanOut * b) + (w * next->tanIn)));
+        }
+    }
+}
+#endif

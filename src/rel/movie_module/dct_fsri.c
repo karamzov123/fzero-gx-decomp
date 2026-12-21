@@ -183,6 +183,7 @@ void DCT_FsriIdctAll(DctFsriParams *params) {
 
 /* fzgx:begin fn_12_52E8 */
 /* GQR7 = s16 load and store, scale 0: frameless li/oris/mtspr leaf (docs/findings/gfze01-assembly-origin-audit.md). */
+#ifdef __MWERKS__
 asm void fn_12_52E8(void) {
     nofralloc
     li r0, 7
@@ -190,6 +191,10 @@ asm void fn_12_52E8(void) {
     mtspr GQR7, r0
     blr
 }
+#else
+void fn_12_52E8(void) {
+}
+#endif
 /* fzgx:end fn_12_52E8 */
 
 /* fzgx:begin DCT_FsriInitSparseTbl */

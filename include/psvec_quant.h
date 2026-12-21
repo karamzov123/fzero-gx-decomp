@@ -16,6 +16,7 @@
  * Validated byte-exact 2026-11-07: MPVUMC_CopyOutputBlock (psq3_row), fn_8003B9AC (psq2_merge4),
  * fn_8003BB30 (psq27_merge2). */
 
+#ifdef __MWERKS__
 /* Four qr3 pairs from src+0,4,8,12 to dst+0,2,4,6. Declaring the locals d, c, b, a gives retail's
  * ascending f0..f3. Constant offsets on src fold into the displacement. */
 static inline void psq3_row(const register void *src, register void *dst) {
@@ -77,5 +78,63 @@ static inline void psq3_row(const register void *src, register void *dst) {
         psq_stu t1, 2(d), 0, 2; \
         psq_stu t3, 2(d), 0, 2; \
     }
+#else
+static inline void psq3_row(const void *src, void *dst) {
+    const s16 *s = (const s16 *)src;
+    u8 *d = (u8 *)dst;
+    s32 i;
+    for (i = 0; i < 8; i++) {
+        s32 v = s[i];
+        d[i] = (u8)(v < 0 ? 0 : (v > 255 ? 255 : v));
+    }
+}
+
+static inline u8 psq_clamp_u8(f32 v) {
+    s32 iv = (s32)v;
+    return (u8)(iv < 0 ? 0 : (iv > 255 ? 255 : iv));
+}
+
+#define psq2_merge4(d, a, b, c, k0, k1, k2, k3) \
+    do { \
+        const u8 *pa_ = (const u8 *)(a) + 2; \
+        const u8 *pb_ = (const u8 *)(b) + 2; \
+        const u8 *pc_ = (const u8 *)(c) + 2; \
+        u8 *pd_ = (u8 *)(d) + 2; \
+        f32 a0 = (f32)pa_[0] * (k1) + (k0), a1 = (f32)pa_[1] * (k1) + (k0); \
+        f32 a2 = (f32)pa_[2] * (k1) + (k0), a3 = (f32)pa_[3] * (k1) + (k0); \
+        f32 b0 = (f32)pb_[0] * (k2) + (k0), b1 = (f32)pb_[1] * (k2) + (k0); \
+        f32 c0 = (f32)pc_[0] * (k3) + (k0), c1 = (f32)pc_[1] * (k3) + (k0); \
+        pd_[0] = psq_clamp_u8(a0); pd_[1] = psq_clamp_u8(b0); \
+        pd_[2] = psq_clamp_u8(a1); pd_[3] = psq_clamp_u8(c0); \
+        pd_[4] = psq_clamp_u8(a2); pd_[5] = psq_clamp_u8(b1); \
+        pd_[6] = psq_clamp_u8(a3); pd_[7] = psq_clamp_u8(c1); \
+        (a) = (void *)(pa_ + 2); \
+        (b) = (void *)pb_; \
+        (c) = (void *)pc_; \
+        (d) = (void *)(pd_ + 6); \
+    } while (0);
+
+#define psq27_merge2_setup(k1, k2, k3) \
+    f32 psq27_k1_ = (k1), psq27_k2_ = (k2), psq27_k3_ = (k3);
+
+#define psq27_merge2(d, a, b, c, k0, t1, t2, t3) \
+    do { \
+        const u8 *pa_ = (const u8 *)(a) + 2; \
+        const s8 *pb_ = (const s8 *)(b) + 2; \
+        const s8 *pc_ = (const s8 *)(c) + 2; \
+        u8 *pd_ = (u8 *)(d) + 2; \
+        f32 y0 = (f32)pa_[0], y1 = (f32)pa_[1]; \
+        f32 u0 = (f32)pb_[0], v0 = (f32)pc_[0]; \
+        (void)(t1); (void)(t2); (void)(t3); \
+        pd_[0] = psq_clamp_u8(y0 * psq27_k1_ + (k0)); \
+        pd_[1] = psq_clamp_u8((y0 + u0) * psq27_k2_ + (k0)); \
+        pd_[2] = psq_clamp_u8(y1 * psq27_k1_ + (k0)); \
+        pd_[3] = psq_clamp_u8((y1 + v0) * psq27_k3_ + (k0)); \
+        (a) = (void *)pa_; \
+        (b) = (void *)pb_; \
+        (c) = (void *)pc_; \
+        (d) = (void *)(pd_ + 2); \
+    } while (0);
+#endif
 
 #endif  // PSVEC_QUANT_H

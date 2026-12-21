@@ -19,6 +19,7 @@
  * MPVMCContext pointer and `s` the caller's register variable holding context->reference0; the 1/5 and
  * 3/7 kernels step `s` in place. A macro is one logical line, hence the ';' after each instruction. */
 
+#ifdef __MWERKS__
 /* Source 8-byte aligned: eight rows moved as doubles. */
 #define MPVMC08_COPY_AL0(context, s) \
     register s32 stride; \
@@ -347,5 +348,29 @@
         stw b0, 56(d); \
         stw b2, 60(d); \
     }
+#else
+static inline void mpvmc08_copy_8x8_portable(const u8 *src, s32 stride, u8 *dst) {
+    s32 r;
+    s32 c;
+    for (r = 0; r < 8; r++) {
+        for (c = 0; c < 8; c++) {
+            dst[c] = src[c];
+        }
+        src += stride;
+        dst += 8;
+    }
+}
+
+#define MPVMC08_COPY_AL0(context, s) \
+    mpvmc08_copy_8x8_portable((s), (context)->reference_stride, (u8 *)(context)->destination)
+#define MPVMC08_COPY_AL4(context, s) \
+    mpvmc08_copy_8x8_portable((s), (context)->reference_stride, (u8 *)(context)->destination)
+#define MPVMC08_COPY_AL2(context, s) \
+    mpvmc08_copy_8x8_portable((s), (context)->reference_stride, (u8 *)(context)->destination)
+#define MPVMC08_COPY_AL1(context, s) \
+    mpvmc08_copy_8x8_portable((s), (context)->reference_stride, (u8 *)(context)->destination)
+#define MPVMC08_COPY_AL3(context, s) \
+    mpvmc08_copy_8x8_portable((s), (context)->reference_stride, (u8 *)(context)->destination)
+#endif
 
 #endif

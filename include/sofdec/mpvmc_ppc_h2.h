@@ -15,6 +15,7 @@
  * registers. They are macros, expanded inside the caller's loops, because an inline function's parameter
  * copies change MWCC's register numbering. A macro is one logical line, hence the ';' separators. */
 
+#ifdef __MWERKS__
 /* Source word aligned: the neighbour is the same two words shifted left one byte, completed by a trailing byte. */
 #define MPVMC08_H2_ROWS_AL0(s, stride, d, m1, m2, A, B, C, D, x, y) \
     asm { \
@@ -248,5 +249,53 @@
         stw C, 12(d); \
         addi d, d, 16; \
     }
+#else
+static inline void mpvmc08_h2_rows_portable(const u8 *src, s32 stride, u32 *dst_u32, s32 offset) {
+    u8 *dst = (u8 *)dst_u32;
+    s32 r;
+    s32 c;
+    src += offset;
+    for (r = 0; r < 2; r++) {
+        for (c = 0; c < 8; c++) {
+            dst[c] = (u8)(((u32)src[c] + (u32)src[c + 1] + 1U) >> 1);
+        }
+        src += stride;
+        dst += 8;
+    }
+}
+
+#define MPVMC08_H2_ROWS_AL0(s, stride, d, m1, m2, A, B, C, D, x, y) \
+    do { \
+        (void)(m1); (void)(m2); (void)(A); (void)(B); \
+        (void)(C); (void)(D); (void)(x); (void)(y); \
+        mpvmc08_h2_rows_portable((s), (stride), (d), 0); \
+        (s) += (stride) * 2; \
+        (d) += 4; \
+    } while (0)
+#define MPVMC08_H2_ROWS_AL1(s, stride, d, m1, m2, A, B, C, D, x, y) \
+    do { \
+        (void)(m1); (void)(m2); (void)(A); (void)(B); \
+        (void)(C); (void)(D); (void)(x); (void)(y); \
+        mpvmc08_h2_rows_portable((s), (stride), (d), 1); \
+        (s) += (stride) * 2; \
+        (d) += 4; \
+    } while (0)
+#define MPVMC08_H2_ROWS_AL2(s, stride, d, m1, m2, A, B, C, D, x, y) \
+    do { \
+        (void)(m1); (void)(m2); (void)(A); (void)(B); \
+        (void)(C); (void)(D); (void)(x); (void)(y); \
+        mpvmc08_h2_rows_portable((s), (stride), (d), 2); \
+        (s) += (stride) * 2; \
+        (d) += 4; \
+    } while (0)
+#define MPVMC08_H2_ROWS_AL3(s, stride, d, m1, m2, A, B, C, D, x, y) \
+    do { \
+        (void)(m1); (void)(m2); (void)(A); (void)(B); \
+        (void)(C); (void)(D); (void)(x); (void)(y); \
+        mpvmc08_h2_rows_portable((s), (stride), (d), 3); \
+        (s) += (stride) * 2; \
+        (d) += 4; \
+    } while (0)
+#endif
 
 #endif

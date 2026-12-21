@@ -17,6 +17,7 @@
  *   of the row loop. Retail's code and its register colouring need both; the `__dcbz`/`__dcbt`
  *   intrinsics give neither. */
 
+#ifdef __MWERKS__
 /* Zero the cache line at base + offset before it is written. */
 #define CFT_CACHE_ZERO(base, offset) asm { dcbz base, offset; }
 
@@ -32,5 +33,16 @@
         stfdu row2, 8(out); \
         stfdu row3, 8(out); \
     }
+#else
+#define CFT_CACHE_ZERO(base, offset) ((void)(base), (void)(offset))
+#define CFT_CACHE_TOUCH(base, offset) ((void)(base), (void)(offset))
+#define CFT_STORE_Y8_TILE(out, row0, row1, row2, row3) \
+    do { \
+        *++(out) = (row0); \
+        *++(out) = (row1); \
+        *++(out) = (row2); \
+        *++(out) = (row3); \
+    } while (0)
+#endif
 
 #endif

@@ -12,6 +12,7 @@
  * which retail uses. They are macros, expanded inside the caller, like the quantised kernels in
  * psvec_quant.h; a macro is one logical line, hence the ';' after each instruction. */
 
+#ifdef __MWERKS__
 /* The six constant pairs of the transform, loaded from the table at kp (which is advanced). */
 #define MPVIDCT_LOAD_CONSTANTS(kp, k1, k2, k3, k4, k5, k6) \
     asm { \
@@ -168,5 +169,167 @@
         b pass2; \
         pass2_end: \
     }
+#else
+#define MPVIDCT_LOAD_CONSTANTS(kp, k1, k2, k3, k4, k5, k6) \
+    do { \
+        (k1) = (kp)[0]; \
+        (k2) = (kp)[2]; \
+        (k3) = (kp)[4]; \
+        (k4) = (kp)[6]; \
+        (k5) = (kp)[8]; \
+        (k6) = (kp)[10]; \
+        (kp) += 10; \
+    } while (0)
+
+#define MPVIDCT_PASS1(p, q, n, k1, k2, k3, k4, t0, t7, t8, t9, t10, t11, t12, t13, t31) \
+    do { \
+        (void)(t0); (void)(t7); (void)(t8); (void)(t9); \
+        (void)(t10); (void)(t11); (void)(t12); (void)(t13); (void)(t31); \
+        while ((n)-- > 0) { \
+            f32 lane_r[2][8]; \
+            s32 lane; \
+            f32 x0 = (p)[2],  y0 = (p)[3]; \
+            f32 x1 = (p)[4],  y1 = (p)[5]; \
+            f32 x2 = (p)[6],  y2 = (p)[7]; \
+            f32 x3 = (p)[8],  y3 = (p)[9]; \
+            f32 x4 = (p)[10], y4 = (p)[11]; \
+            f32 x5 = (p)[12], y5 = (p)[13]; \
+            f32 x6 = (p)[14], y6 = (p)[15]; \
+            f32 x7 = (p)[16], y7 = (p)[17]; \
+            (p) += 16; \
+            for (lane = 0; lane < 2; lane++) { \
+                f32 a0 = lane ? y0 : x0; \
+                f32 a7 = lane ? y1 : x1; \
+                f32 a8 = lane ? y2 : x2; \
+                f32 a9 = lane ? y3 : x3; \
+                f32 a10 = lane ? y4 : x4; \
+                f32 a11 = lane ? y5 : x5; \
+                f32 a12 = lane ? y6 : x6; \
+                f32 a13 = lane ? y7 : x7; \
+                f32 a31 = a8 - a12; \
+                a12 = a8 + a12; \
+                a8 = a0 - a10; \
+                a31 *= (k1); \
+                a10 = a0 + a10; \
+                a31 -= a12; \
+                a0 = a10 - a12; \
+                a12 = a10 + a12; \
+                a10 = a8 - a31; \
+                a31 = a8 + a31; \
+                a8 = a11 - a9; \
+                a9 = a11 + a9; \
+                a11 = a7 - a13; \
+                a13 = a7 + a13; \
+                a7 = a13 - a9; \
+                a9 = a13 + a9; \
+                a13 = a8 - a11; \
+                a11 *= (k3); \
+                a8 *= (k2); \
+                a13 *= (k4); \
+                a7 *= (k1); \
+                a11 -= a13; \
+                a8 -= a13; \
+                a13 = a12 - a9; \
+                a11 -= a9; \
+                a9 = a12 + a9; \
+                a7 -= a11; \
+                a12 = a31 - a11; \
+                a11 = a31 + a11; \
+                a8 -= a7; \
+                a31 = a0 - a8; \
+                a8 = a0 + a8; \
+                a0 = a10 - a7; \
+                a7 = a10 + a7; \
+                lane_r[lane][0] = a9;  lane_r[lane][1] = a11; \
+                lane_r[lane][2] = a7;  lane_r[lane][3] = a8; \
+                lane_r[lane][4] = a31; lane_r[lane][5] = a0; \
+                lane_r[lane][6] = a12; lane_r[lane][7] = a13; \
+            } \
+            (q)[2]  = lane_r[0][0]; (q)[3]  = lane_r[0][1]; \
+            (q)[4]  = lane_r[0][2]; (q)[5]  = lane_r[0][3]; \
+            (q)[6]  = lane_r[0][4]; (q)[7]  = lane_r[0][5]; \
+            (q)[8]  = lane_r[0][6]; (q)[9]  = lane_r[0][7]; \
+            (q)[10] = lane_r[1][0]; (q)[11] = lane_r[1][1]; \
+            (q)[12] = lane_r[1][2]; (q)[13] = lane_r[1][3]; \
+            (q)[14] = lane_r[1][4]; (q)[15] = lane_r[1][5]; \
+            (q)[16] = lane_r[1][6]; (q)[17] = lane_r[1][7]; \
+            (q) += 16; \
+        } \
+    } while (0)
+
+#define MPVIDCT_PASS2(p, q, n, k1, k2, k3, k4, k5, k6, t0, t7, t8, t9, t10, t11, t12, t13, t31) \
+    do { \
+        (void)(t0); (void)(t7); (void)(t8); (void)(t9); \
+        (void)(t10); (void)(t11); (void)(t12); (void)(t13); (void)(t31); \
+        while ((n)-- > 0) { \
+            s16 out_r[2][8]; \
+            s32 lane; \
+            f32 *pp = (p); \
+            s16 *qq = (s16 *)(q); \
+            for (lane = 0; lane < 2; lane++) { \
+                f32 a0  = pp[0  + lane]; \
+                f32 a11 = pp[8  + lane]; \
+                f32 a12 = pp[16 + lane]; \
+                f32 a9  = pp[24 + lane]; \
+                f32 a31 = pp[32 + lane]; \
+                f32 a8  = pp[40 + lane]; \
+                f32 a13 = pp[48 + lane]; \
+                f32 a7  = pp[56 + lane]; \
+                f32 a10 = a12 - a13; \
+                a13 = a12 + a13; \
+                a12 = a0 - a31; \
+                a10 *= (k1); \
+                a31 = a0 + a31; \
+                a10 -= a13; \
+                a0 = a31 - a13; \
+                a13 = a31 + a13; \
+                a31 = a12 - a10; \
+                a10 = a12 + a10; \
+                a12 = a8 - a9; \
+                a9 = a8 + a9; \
+                a8 = a11 - a7; \
+                a7 = a11 + a7; \
+                a11 = a7 - a9; \
+                a9 = a7 + a9; \
+                a7 = a12 - a8; \
+                a8 *= (k3); \
+                a12 *= (k2); \
+                a7 *= (k4); \
+                a11 *= (k1); \
+                a8 -= a7; \
+                a12 -= a7; \
+                a7 = a13 - a9; \
+                a8 -= a9; \
+                a9 = a13 + a9; \
+                a11 -= a8; \
+                a13 = a10 - a8; \
+                a8 = a10 + a8; \
+                a12 -= a11; \
+                a10 = a0 - a12; \
+                a12 = a0 + a12; \
+                a0 = a31 - a11; \
+                a11 = a31 + a11; \
+                a9  += (a9  >= 0.0f) ? (k5) : (k6); \
+                a8  += (a8  >= 0.0f) ? (k5) : (k6); \
+                a11 += (a11 >= 0.0f) ? (k5) : (k6); \
+                a12 += (a12 >= 0.0f) ? (k5) : (k6); \
+                a10 += (a10 >= 0.0f) ? (k5) : (k6); \
+                a0  += (a0  >= 0.0f) ? (k5) : (k6); \
+                a13 += (a13 >= 0.0f) ? (k5) : (k6); \
+                a7  += (a7  >= 0.0f) ? (k5) : (k6); \
+                out_r[lane][0] = (s16)a9;  out_r[lane][1] = (s16)a8; \
+                out_r[lane][2] = (s16)a11; out_r[lane][3] = (s16)a12; \
+                out_r[lane][4] = (s16)a10; out_r[lane][5] = (s16)a0; \
+                out_r[lane][6] = (s16)a13; out_r[lane][7] = (s16)a7; \
+            } \
+            for (lane = 0; lane < 8; lane++) { \
+                qq[lane * 8 + 0] = out_r[0][lane]; \
+                qq[lane * 8 + 1] = out_r[1][lane]; \
+            } \
+            (p) = pp + 2; \
+            (q) = (f32 *)(qq + 2); \
+        } \
+    } while (0)
+#endif
 
 #endif

@@ -580,6 +580,7 @@ void CFT_Ycc420plnToYcc422(const CFTYcc420Planar *src, CFTYcc422Output *dst) {
  * paired stores and clear destination cache lines with dcbz. Retain the
  * verified instruction streams, including the still-unrecovered C loops.
  * This variant uses the caller's conversion table. */
+#ifdef __MWERKS__
 asm void fn_12_3CB74(const CFTYcc420Planar *src, CFTArgb8888Output *dst, const CFTArgbTable *table) {
     nofralloc
     stwu r1, -0x150(r1)
@@ -959,6 +960,45 @@ table_check_row:
     addi r1, r1, 0x150
     blr
 }
+#else
+static inline u8 cft_clamp_u8(f32 v) {
+    s32 iv = (s32)v;
+    if (iv < 0) {
+        return 0;
+    }
+    if (iv > 255) {
+        return 255;
+    }
+    return (u8)iv;
+}
+
+void fn_12_3CB74(const CFTYcc420Planar *src, CFTArgb8888Output *dst, const CFTArgbTable *table) {
+    s32 w = dst->plane.width;
+    s32 h = dst->plane.height;
+    u8 *out_row = (u8 *)dst->plane.pixels;
+    const u8 *y_row = src->y;
+    const u8 *cb_row = src->cb;
+    const u8 *cr_row = src->cr;
+    s32 row;
+    s32 col;
+    for (row = 0; row < h; row++) {
+        u8 *out = out_row;
+        const u8 *cb = cb_row + (row >> 1) * src->cb_stride;
+        const u8 *cr = cr_row + (row >> 1) * src->cr_stride;
+        for (col = 0; col < w; col++) {
+            const f32 *ye = &table->planes.y[y_row[col] * CFT_CHANNELS];
+            const f32 *cbe = &table->planes.cb[cb[col >> 1] * CFT_CHANNELS];
+            const f32 *cre = &table->planes.cr[cr[col >> 1] * CFT_CHANNELS];
+            out[col * 4 + 0] = cft_clamp_u8(ye[CFT_ALPHA] + cbe[CFT_ALPHA] + cre[CFT_ALPHA]);
+            out[col * 4 + 1] = cft_clamp_u8(ye[CFT_RED] + cbe[CFT_RED] + cre[CFT_RED]);
+            out[col * 4 + 2] = cft_clamp_u8(ye[CFT_GREEN] + cbe[CFT_GREEN] + cre[CFT_GREEN]);
+            out[col * 4 + 3] = cft_clamp_u8(ye[CFT_BLUE] + cbe[CFT_BLUE] + cre[CFT_BLUE]);
+        }
+        y_row += src->y_stride;
+        out_row += dst->plane.pitch;
+    }
+}
+#endif
 
 extern f32 lbl_12_bss_1CC80[256];
 
@@ -966,6 +1006,7 @@ extern f32 lbl_12_bss_1CC80[256];
  * Its alpha load relocates to the shared 255.0f literal, 0x58 bytes
  * from the CFT banner in this object's read-only section. */
 #define CFT_ALPHA_OFFSET 0x58
+#ifdef __MWERKS__
 asm void fn_12_3D144(const CFTYcc420Planar *src, CFTArgb8888Output *dst) {
     nofralloc
     stwu r1, -0x120(r1)
@@ -1287,6 +1328,41 @@ static_check_row:
 }
 
 #undef CFT_ALPHA_OFFSET
+#else
+#undef CFT_ALPHA_OFFSET
+extern f32 lbl_12_bss_1DC80[256];
+extern f32 lbl_12_bss_1D880[256];
+extern f32 lbl_12_bss_1D480[256];
+extern f32 lbl_12_bss_1D080[256];
+extern f32 lbl_12_bss_1CC80[256];
+
+void fn_12_3D144(const CFTYcc420Planar *src, CFTArgb8888Output *dst) {
+    s32 w = dst->plane.width;
+    s32 h = dst->plane.height;
+    u8 *out_row = (u8 *)dst->plane.pixels;
+    const u8 *y_row = src->y;
+    const u8 *cb_row = src->cb;
+    const u8 *cr_row = src->cr;
+    s32 row;
+    s32 col;
+    for (row = 0; row < h; row++) {
+        u8 *out = out_row;
+        const u8 *cb = cb_row + (row >> 1) * src->cb_stride;
+        const u8 *cr = cr_row + (row >> 1) * src->cr_stride;
+        for (col = 0; col < w; col++) {
+            f32 yv = lbl_12_bss_1DC80[y_row[col]];
+            u8 cbi = cb[col >> 1];
+            u8 cri = cr[col >> 1];
+            out[col * 4 + 0] = 255;
+            out[col * 4 + 1] = cft_clamp_u8(yv + lbl_12_bss_1CC80[cri]);
+            out[col * 4 + 2] = cft_clamp_u8(yv + lbl_12_bss_1D880[cbi] + lbl_12_bss_1D080[cri]);
+            out[col * 4 + 3] = cft_clamp_u8(yv + lbl_12_bss_1D480[cbi]);
+        }
+        y_row += src->y_stride;
+        out_row += dst->plane.pitch;
+    }
+}
+#endif
 
 /* Keep the initializer's existing deferred compilation setting local.
  * Deferring the entire file emits the assembly routines before the C

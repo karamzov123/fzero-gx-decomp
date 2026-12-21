@@ -363,10 +363,14 @@ s32 MPV_Init(s32 max_handles, void *work_buf) {
     }
 
     /* Read Gekko HID2 before testing the locked-cache enable bit. */
+#ifdef __MWERKS__
     asm {
         mfspr r0, 920
         stw r0, hid2
     }
+#else
+    hid2 = 0;
+#endif
     if (mpv_use_locked_cache == 0) {
         hid2 &= ~0x10000000;
     }

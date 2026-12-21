@@ -12,6 +12,7 @@
  * (same approach as psvec.h). The second row of a pair reads its coefficients
  * and prediction at larger displacements, hence the two variants. */
 
+#ifdef __MWERKS__
 static inline void sfxmc_add_row0(const register void *coef, const register void *pred, register void *dst) {
     asm {
         psq_l f0, 0x0(coef), 0, 3
@@ -176,5 +177,68 @@ static inline void sfxmc_avg_add_row1(const register void *coef, const register 
         psq_st f3, 0x6(dst), 0, 5
     }
 }
+
+#else
+static f32 sfxmc_bias_val;
+
+static inline u8 sfxmc_clamp_u8(s32 v) {
+    if (v < 0) {
+        return 0;
+    }
+    if (v > 255) {
+        return 255;
+    }
+    return (u8)v;
+}
+
+static inline void sfxmc_load_bias(const void *bias) {
+    sfxmc_bias_val = *(const f32 *)bias;
+}
+
+static inline void sfxmc_add_row0(const void *coef, const void *pred, void *dst) {
+    const s16 *c = (const s16 *)coef;
+    const u8 *p = (const u8 *)pred;
+    u8 *d = (u8 *)dst;
+    s32 i;
+    for (i = 0; i < 8; i++) {
+        d[i] = sfxmc_clamp_u8((s32)p[i] + (s32)c[i]);
+    }
+}
+
+static inline void sfxmc_add_row1(const void *coef, const void *pred, void *dst) {
+    sfxmc_add_row0((const s16 *)coef + 8, (const u8 *)pred + 8, dst);
+}
+
+static inline void sfxmc_avg_row0(const void *pred0, const void *pred1, void *dst) {
+    const u8 *p0 = (const u8 *)pred0;
+    const u8 *p1 = (const u8 *)pred1;
+    u8 *d = (u8 *)dst;
+    s32 bias = (s32)sfxmc_bias_val;
+    s32 i;
+    for (i = 0; i < 8; i++) {
+        d[i] = sfxmc_clamp_u8(((s32)p0[i] + (s32)p1[i] + bias) >> 1);
+    }
+}
+
+static inline void sfxmc_avg_row1(const void *pred0, const void *pred1, void *dst) {
+    sfxmc_avg_row0((const u8 *)pred0 + 8, (const u8 *)pred1 + 8, dst);
+}
+
+static inline void sfxmc_avg_add_row0(const void *coef, const void *pred0, const void *pred1, void *dst) {
+    const s16 *c = (const s16 *)coef;
+    const u8 *p0 = (const u8 *)pred0;
+    const u8 *p1 = (const u8 *)pred1;
+    u8 *d = (u8 *)dst;
+    s32 bias = (s32)sfxmc_bias_val;
+    s32 i;
+    for (i = 0; i < 8; i++) {
+        d[i] = sfxmc_clamp_u8((((s32)p0[i] + (s32)p1[i] + bias) >> 1) + (s32)c[i]);
+    }
+}
+
+static inline void sfxmc_avg_add_row1(const void *coef, const void *pred0, const void *pred1, void *dst) {
+    sfxmc_avg_add_row0((const s16 *)coef + 8, (const u8 *)pred0 + 8, (const u8 *)pred1 + 8, dst);
+}
+#endif
 
 #endif

@@ -487,6 +487,7 @@ void MPVUMC_ReconstructSkipped(MPVContext *context) {
 /* fzgx:begin fn_12_12564 */
 /* GQR4/GQR3/GQR5 = the motion-compensation quantization formats: frameless li/oris/mtspr leaf
  * (docs/findings/gfze01-assembly-origin-audit.md#movie-gqr). */
+#ifdef __MWERKS__
 asm void fn_12_12564(void) {
     nofralloc
     li r0, 0x4
@@ -500,6 +501,10 @@ asm void fn_12_12564(void) {
     mtspr GQR5, r0
     blr
 }
+#else
+void fn_12_12564(void) {
+}
+#endif
 /* fzgx:end fn_12_12564 */
 
 /* fzgx:begin MPVUMC_Noop */
