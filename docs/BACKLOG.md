@@ -33,8 +33,8 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   - `addr_to_int`: **0**
   - `decl_census`: **1** remaining (`lbl_1_bss_8B5F4` volatile blocker in `sel.c`; `lbl_3_bss_6DE20` unified as `u8[0xFD40]`; `lbl_1_bss_6F5C4` unified as `void *[11]`; `0` integer/pointer conflicts across 1,612 objects).
   - `offset_views`: **196** (down from 2,719; only 1 active cluster in `views_census.py --skip state/r5_deferred.md`: `src/rel/movie_module/mpv_mcy.c:MPVMC_Copy16x16Full`, 13 unaligned MC loads).
-  - **64-bit host pointer loss (`python3 tools/consolidate/host64.py --census`, 2026-12-22): 383 integer-to-pointer casts,
-    268 pointer-to-integer casts, 418 implicit 64-to-32-bit narrowings** (at the start: 1,765, 1,342 and 266). This is the
+  - **64-bit host pointer loss (`python3 tools/consolidate/host64.py --census`, 2026-12-22): 372 integer-to-pointer casts,
+    261 pointer-to-integer casts, 419 implicit 64-to-32-bit narrowings** (at the start: 1,765, 1,342 and 266). This is the
     real size of the item: the `ptr_to_int` pattern (**41**) sees only a few spellings in REL code, and the host C11 check is
     syntax only. Variables, parameters, globals and results that provably receive an address are `uintptr_t`/`intptr_t`
     in every declaration, also where one file declared a pointer interface with integers. Struct fields become `void *`
@@ -54,8 +54,9 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
     and one work area (`CardWork`), which embed the SDK's `CARDFileInfo` and `CARDStat`; 116 private views of these and
     of the file-kind table are gone, and the file has no address casts left. `effect_car.c` uses the shared
     `EffectObject` and `CarBody` throughout, in place of 34 private views. `tools/consolidate/merge_views.py` does this
-    conversion for any object that functions reach through a pointer. Next for it: `Racer` in `game.c`, which is
-    `CarBody` again. Left: 13 fields (68 before), all numbers, flags, stream lengths
+    conversion for any object that functions reach through a pointer. The collision code (`coli.c`,
+    `coli_b.c`), `game.c`, `phys.c`, `accessory_b.c`, `ghost.c` and the cameras use the same `CarBody`, `CarProgress`
+    and `TrackQuery`. `game.c` still has its own `GameCar` (= `Car`; its 8-byte alignment is unexplained). Left: 13 fields (68 before), all numbers, flags, stream lengths
     or CPU contexts, not addresses of the game's objects.
     Also 16 address-taken or callback interfaces, and locals loaded from such fields (`host64.py --list`).
   - **Calls that lose arguments (`python3 tools/consolidate/callargs.py`): 0** in all three regions (157 when first
